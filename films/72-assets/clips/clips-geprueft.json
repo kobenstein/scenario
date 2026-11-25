@@ -1,0 +1,80 @@
+[
+  {
+    "id": "C1",
+    "video_id": "aYn8VKW6vXA",
+    "channel": "Theo Von (This Past Weekend #599)",
+    "upload_date": "2025-07-23",
+    "start": "01:26:16.05",
+    "end": "01:26:23.66",
+    "duration_s": 7.61,
+    "wording": "I don't have what I would call a bunker, but it has been on my mind. Not because of AI, but just because of like, people are dropping bombs in the world again,",
+    "speaker": "Sam Altman, solo medium shot for the whole clip",
+    "music_under": false,
+    "note": "Altman's own answer to the bunker question (2nd attempt, after Theo's interruption). He names AI explicitly as NOT the reason: 'Not because of AI, but just because of like, people are dropping bombs in the world again'. The expected first line exists but reads 'I have like underground concrete, heavy reinforced basements, but I don't have anything I would call a bunker' (not 'something'; 'reinforced', not 'reinforcement'); Theo talks over Altman's last word ('a bunk-/Hold on'), so that sentence cannot be cut on its own. That full exchange is delivered separately as C1-long (16.1 s, OVER the 12 s target). End: Altman runs on without a pause ('again, and you know, like'), so the out point after 'again' has an 80 ms fade instead of 0.2 s air. 1920x1080 23.976p. Studio podcast, no music (room tone only in the pauses). No burned-in subtitles. No channel bug. Context 30 s before (01:25:46-01:26:16): Theo: 'A lot of these guys have bunkers. Zucky has a bunkie... Do you have a bunker?' Altman: basements line; Theo: 'Hold on... I am gonna call that out as a dang bunker, dude. Sam, that's a bunker.' Theo: 'What's the difference between a basement and a bunker? A place you could hide when it all goes off or whatever.' Altman: 'I know, yeah, I have been thinking I should really do a good version of one of those, but I don't have like a...' Context 30 s after (01:26:23-01:26:53): Theo: 'That's a good point, that's a very good point'; producer reads out dictionary definitions of 'basement' and 'bunker' ('...built for protection, often military or emergency related, meant to withstand explosions'); Altman: 'Do you guys do this just for me or do you use ChatGPT as the fact check?'; Theo moves on to ICE raids and documentation (topic change)."
+  },
+  {
+    "id": "C1-long",
+    "video_id": "aYn8VKW6vXA",
+    "channel": "Theo Von (This Past Weekend #599)",
+    "upload_date": "2025-07-23",
+    "start": "01:25:48.85",
+    "end": "01:26:04.95",
+    "duration_s": 16.1,
+    "wording": "[Altman] I have like underground concrete, heavy reinforced basements, but I don't have anything I would call a bunk- [Theo] Hold on, hold on, hold on, dude. Look, I'll let you keep me on the ropes in a lot of this conversation, but I am gonna call that out as a dang bunker, dude. Sam, that's a bunker.",
+    "speaker": "Sam Altman (0-5.6 s, solo), then Theo Von (host), wide two-shot 5.6-7.6 s, Theo solo from 7.6 s",
+    "music_under": false,
+    "note": "OPTIONAL. The exchange the brief expected, complete. 16.1 s = OVER the 12 s target; it can't be shortened without a jump cut, because Theo's 'Hold on...dang bunker, dude' (about 9 s) sits between Altman's line and 'Sam, that's a bunker'. Altman's last word is overlapped by Theo. If shortened in the edit: Altman 00:00-05.9 + Theo 'Sam, that's a bunker.' from 14.6 s (jump cut, cover with a cutaway). Wide shot shows the 'This Past Weekend' sign and a DraftKings product box (sponsor) on the shelf. No music, no burned-in subtitles."
+  },
+  {
+    "id": "C2",
+    "video_id": "NufB1LL_rCU",
+    "channel": "Chris Williamson (Modern Wisdom)",
+    "upload_date": "2026-04-02",
+    "start": "01:08:31.03",
+    "end": "01:08:36.65",
+    "duration_s": 5.62,
+    "wording": "Right now, the AI company leaders are building bunkers. A lot of people who are wealthy are building bunkers.",
+    "speaker": "Tristan Harris, solo medium shot",
+    "music_under": false,
+    "note": "NOT after 1:59:18: the passage is at 01:08:31 (his point 'Number three' of three calls to action). The target sentence alone is 2.6 s, so the following sentence is included (5.6 s, complete). 0.2 s of air at both ends. 1920x1080 23.976p. No music (digital silence in the pauses). No burned-in subtitles. LOGO: 'MODERN | WISDOM' bug bottom left, fades in about 1 s into the clip and stays (bottom-left 300x40 px area). Right after the out point, Tristan: 'I think they are.' / Host: 'All over the place.'"
+  },
+  {
+    "id": "C2b",
+    "video_id": "NufB1LL_rCU",
+    "channel": "Chris Williamson (Modern Wisdom)",
+    "upload_date": "2026-04-02",
+    "start": "01:08:41.95",
+    "end": "01:08:47.75",
+    "duration_s": 5.8,
+    "wording": "Don't build bunkers, write laws. Be invested in the future. Don't defect on the future. Be invested in the future.",
+    "speaker": "Tristan Harris, solo medium shot",
+    "music_under": false,
+    "note": "He literally says 'Don't build bunkers, write laws.' three times: (1) 01:08:27.8 'Number three, don't build bunkers, write laws.' (right before C2; only 1.7 s on its own); (2) 01:08:42.2 (this clip, the cleanest version with a pause before it); (3) at the end of the episode, 02:07:36: 'recognize that we need to, you know, not build bunkers, but write laws to actually steer AI before it's too late.' C2 + C2b = 11.4 s (<= 20 s). Alternative as one continuous clip: 01:08:25.9-01:08:36.65 (10.7 s: 'Number three, don't build bunkers, write laws. Right now, the AI company leaders are building bunkers. A lot of people who are wealthy are building bunkers.'), in point not checked for air. 1920x1080 23.976p, no music, no burned-in subtitles, MODERN | WISDOM bug bottom left for the whole clip."
+  },
+  {
+    "id": "C3",
+    "video_id": "Cx-nW3PcsrA",
+    "channel": "The Smart Cookies Podcast",
+    "upload_date": "2026-11-09",
+    "start": "00:23:46.62",
+    "end": "00:23:56.88",
+    "duration_s": 10.26,
+    "wording": "And they're like, they hadn't even really considered that before. Like, how do I maintain control of my security force once my money is worthless?",
+    "speaker": "Douglas Rushkoff. 0.13-5.13 s split screen Rushkoff + host (host listening, silent); from 5.13 s Rushkoff solo (the whole question is solo)",
+    "music_under": false,
+    "note": "Not in q7grRir4KPQ chapter 1:52-4:48 (that chapter is about narrative arcs, no bunker story; in the rest of that video he only mentions 'five billionaires asking me for bunker strategies', 56:19). lfpe4qCk6V0 (next in order) has the story, but there it is HIS question to them, see C3alt. The rich men's own question in nearly the expected wording is in Cx-nW3PcsrA at 23:51 (OUTSIDE the given 0:00-2:08; the 0:00-2:08 intro only has the 'billionaire bunker fantasy' teaser). Wording is 'maintain control of my security force once my money is worthless' (not 'authority ... after the Event'). Head: 0.3 s breath before 'And'. Tail: 'And that's when...' follows after about 0.3 s, out point with 80 ms fade. Webcam/remote recording, 1920x1080 23.976p, no music (digital silence in the pauses), no burned-in subtitles, no logo bug. Continues: 'I could be the only one who knows the combination to where the food is kept... chips in everybody... a kind of like a shock collar'. His ANSWER to them ('treat your guards like friends / invest in people') is NOT in any of the four videos (auto-captions of all four searched for treat/friends/relationships/guards). Closest: FgOClu_ack4 55:19-55:30 'meet your neighbors, go ultra local' and 56:15 'the way to soften the landing... is to have very resilient local networks. The more you know your neighbors...' (general advice to the audience, not to the five men)."
+  },
+  {
+    "id": "C3alt",
+    "video_id": "lfpe4qCk6V0",
+    "channel": "Chris Williamson (Modern Wisdom)",
+    "upload_date": "2022-11-26",
+    "start": "00:12:13.34",
+    "end": "00:12:20.97",
+    "duration_s": 7.63,
+    "wording": "But the thing of that I asked them was, why do you think your Navy SEALs are gonna protect you once the event, is what they called it, once the event happens?",
+    "speaker": "Douglas Rushkoff, solo webcam shot",
+    "music_under": false,
+    "note": "OPTIONAL alternative from the 2nd source (chapter 08:26). Here it is Rushkoff's question to the five men, with the term 'the event' in it. A faint tail of the preceding 'And' can be heard in the first 0.1 s (no pause before 'But'); a clean in point would be 'why...' at 12:15.22 (5.75 s). 0.15 s of air after 'happens?'. Followed by: 'Your money's going to be worthless at that point, even if it's Bitcoin, right? So why are they not just gonna take over... haven't you like read Machiavelli 101?'. 1920x1080 25p. No music. LOGO: Modern Wisdom bug bottom left. A 'Google' poster on the wall in the background. Footage from 2022."
+  }
+]
