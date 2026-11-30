@@ -219,6 +219,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · Absatz 2 „✨ ☕ If you
 2. **Ton:** Mirelo-SFX präsent, nie unter laufende Sätze (Bibliothek `sfx-bibliothek/`). Musik mystisch (Drones, Pads, Klavier, Glas/Chor, nicht uplifting), ein Track pro Kapitel; Werkzeug laut Projekt-Erinnerung Google Lyria 3.5, `scenario-motion` nennt ElevenLabs Music (offen, Jakob 27.11. gefragt). Ton-Master −14 LUFS. fal-Budget ~2 €, max. 5 € pro Film; fal nur für Audio und Thumbnails.
 3. **Bild:** keine KI-Bilder und kein Image-to-Video im Film, alles aus Code (Ausnahme Kanalgrafik, Thumbnails). Keine primitiven 3D-Formen, kein 3D-Spiel-Look; Figuren bewegen sich natürlich. Zukunftstage zeigen mehr Straße, Stadt, Roboter (8.11.). Keine Leitbilder/Welten früherer Filme wiederholen (9.11.).
 4. **Untertitel:** englisch eingebrannt, ~72 px (ASS FontSize 19, Outline 1.4, MarginV 20), max. 34 Zeichen/Zeile, dazu `.srt`; Wort-Markierung nur in Shorts.
+   **HARTER CHECK VOR JEDEM UPLOAD (Jakob 30.11.: „ab jetzt müssen bei jedem film die subtitles eingebrannt sein“):** Im fertigen Master 3 Bilder mit laufendem Sprechtext ansehen (z. B. bei 0:10, Mitte, kurz vor Abspann; unterer Rand ab y 860) – nur wenn dort die Untertitel sichtbar eingebrannt sind, darf hochgeladen werden. Sonst KEIN Upload: erst `ffmpeg -i master.mp4 -vf subtitles=subtitles.ass -c:v libx264 -crf 18 -c:a copy …` (gleiche ASS wie oben), dann erneut prüfen. Gilt auch für Neu-Uploads/Fassung 2. Grund: #78 und #71 und #70 gingen ohne eingebrannte Untertitel raus (Master nicht über den Zusammenbau-Schritt mit ASS gebaut) und mussten neu hochgeladen werden.
 5. **Master:** 1080p30 (Ausnahme Film 10: 720p), Abspann ~15 s ruhiges Schlussbild mit Platz für Endscreen. Sicherung nach §12.
 6. **Wo gebaut wird:** bevorzugt in der Cloud. Am iMac nur auf „/Volumes/Jakob - 6A“ (interne Platte voll, Jakob 24.11.), nie Desktop, Downloads, ~/Projects oder /tmp; ist 6A nicht angesteckt, nichts Großes am iMac. Projektordner: Dateien über ~500 MB verschwinden still, nur Finale + kleine Quellen ablegen.
 7. **Kontingent:** pro Thread höchstens 3–4 Bau-Agenten, Standard „high“, max nur für Kernaufgaben; keine zwei Filme parallel voll bauen; kein Workflow/Ultracode für Builds (20.10./23.10.).
@@ -227,6 +228,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · Absatz 2 „✨ ☕ If you
 ---
 
 ## Änderungslog
+- 30.11.2026: §14.4 harter Untertitel-Check vor jedem Upload: Master ohne eingebrannte Untertitel wird nicht hochgeladen (Jakob 30.11.; #70, #71, #78 betroffen).
 - 27.11.2026: §12 angepinnter Kommentar beginnt direkt mit der Kurs-Frage („Want to learn how to make films like this?“ + Link), darunter Kaffee-Link; keine Frage zum Filminhalt (Jakob 27.11.).
 - 27.11.2026: §3.8 Kurs-Satz nach dem 2. Abo-Aufruf mit Verweis auf den angepinnten Kommentar; Kurs-Warteliste = Hauptziel der Zuschauer-Links (Jakob 27.11.).
 - 27.11.2026: §12 angepinnter Kanal-Kommentar (Kurs, Kaffee) in jedem Langfilm, auch nachtragen (Jakob 27.11.).
