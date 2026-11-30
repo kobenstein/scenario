@@ -1,6 +1,6 @@
 # REGELN für Text, Story, Hook, Titel und Thumbnail
 
-**Stand 27.11.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread und jeder Texter-, Kritiker-, Hook- und Thumbnail-Agent liest diese Datei, bevor er schreibt. Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
+**Stand 30.11.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread und jeder Texter-, Kritiker-, Hook- und Thumbnail-Agent liest diese Datei, bevor er schreibt. Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
 
 Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/retention-hooks-2026-11-05.md`, `analysen/ausstiegsstellen-2026-10-28.md`, `analysen/nothing-burger-geniuses-2026-10-24.md`, `analysen/kanal-analyse-2026-11-02.md`, `treffer-check.md`, `clip-schritt.md`. Was sich widersprach und wie es hier aufgelöst ist: `regeln-befund-2026-11-06.md`.
 
@@ -219,7 +219,25 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · Absatz 2 „✨ ☕ If you
 
 ---
 
+## 15. Treffer-Schleife: Sendeplätze, Messpunkte, Nachlegen (Jakob 30.11.)
+
+Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wächst“ vom 28.11. (`analysen/grundlast-2026-11-28/`, `analysen/skalierung-2026-11-28/strategie.md`). Kern: 4 Filme bringen 53 % aller Aufrufe; Filme mit Du-Thema haben im Median 48.000 Aufrufe, alle anderen 5.300; nur Treffer mit Woche 1 ≥ 2.500/Tag halten danach über 1.000/Tag.
+
+1. **Themenfamilien.** Jeder Film gehört vor dem Gerüst zu genau einer Familie in `kanalanalyse/familien.json` (Film-ID eintragen, sobald sie feststeht). Stark: Körper und Lebenszeit, Dein Alltag in der Zukunft, Job und Arbeit, Geld und Wirtschaft, Person mit Ansage plus Du-Bezug. Schwach: Wissenschaft/Natur, Firmen-Nachrichten, Macht/Regeln/Politik, Psyche, Ankunft ohne Du-Bezug.
+2. **Plätze pro Woche (7 Filme).** 5 Plätze für die starken Familien Körper, Alltag, Job, Geld (höchstens 2 pro Familie, jeder mit neuer Frage), 1 Platz Person mit Ansage plus Du-Bezug, 1 Versuchsplatz (neues Thema, das bei einem kleinen fremden Kanal in den letzten 30 Tagen über 100.000 geholt hat). Reine Nachrichten ohne Du-Bezug bekommen keinen Platz; mit Datum und Du-Bezug nur als Versuch. **2 Plätze pro Woche bleiben bis 3 Tage vorher frei** für Nachlege-Filme.
+3. **Messpunkte** (`python3 tools/treffer_schleife.py`, täglich im Release-Check, Ergebnis als eine Zeile pro fälligem Film in den Projekt-Chat):
+   - **24 h:** unter 2.000 Aufrufe UND Klickrate unter 6 % (Studio) → Thumbnail-Variante tauschen. **Pflicht**, nicht Kann (lief bis 30.11. nie).
+   - **48 h** (Analytics-Tag 1+2): ab 10.000 = TREFFER → Nachlege-Film derselben Familie in den nächsten freien Platz (Ziel 7–10 Tage), Endscreens der letzten 5 Filme auf diesen Film, Tonspuren (ES, DE, PT) bauen. Unter 3.000 = FLOP, Strich für die Familie.
+   - **Tag 7:** ab 17.500 Treffer, ab 50.000 großer Treffer → Familie bekommt in der Folgewoche 2 Plätze. Zwei Flops in Folge → Familie pausiert 3 Wochen.
+   - **Tag 14 und 21:** Schnitt der 7 Tage davor ab 1.000/Tag = HALTER → bleibt Endscreen- und Playlist-Ziel seiner Familie.
+4. **Harte Prüfung 0:30–1:00.** `tools/regel_check.py` meldet Rückblende, Quellen- oder Zitatwechsel, Clip und Fahrplan-Satz im Fenster 0:30–1:00 als HART (Exit-Code 2). Ein HART-Fund stoppt die Hörfassung, bis der Satz umgeschrieben ist oder Jakob die Ausnahme freigibt. Der Kritiker beantwortet zusätzlich: Ist das Titelversprechen bis 0:45 hörbar eingelöst? Ziel: Halt bei 1:00 ≥ 60 %.
+5. **Verkettung.** Jede starke Familie hat eine Playlist; Endscreen und letzter Satz zeigen auf den stärksten Halter derselben Familie.
+6. **Wöchentlich (Montag):** Klickrate und Impressionen pro Film aus dem Studio-Export (erweiterter Modus) holen, weil die API sie nicht liefert; Familien-Punktestand aus `treffer_schleife.py`; Platzverteilung der Woche in einem Satz an Jakob.
+7. **18-Minuten-Test (einmalig, ab Woche 9.12.).** Ein Film aus Alltag oder Geld bewusst ~18 Minuten, Mid-Roll alle 3–4 Minuten an Szenenwechseln (4–5 Pausen). Vergleich nach 7 Tagen mit dem Familien-Median: Aufrufe, Wiedergabezeit in Minuten, Umsatz pro 1.000 Aufrufe, Anzeigen pro Werbe-Aufruf (heute 1,84). Hält er die Aufrufe und steigt der Umsatz pro Aufruf, werden Treffer-Familien länger.
+8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
+
 ## Änderungslog
+- 30.11.2026: §15 Treffer-Schleife (Themenfamilien, Plätze 5/1/1, Messpunkte 24 h/48 h/Tag 7/14/21, Nachlegen, harte Prüfung 0:30–1:00 in regel_check.py, 18-Minuten-Test, RPM-Lesart). Jakob 30.11. „gern“ zum ganzen Paket.
 - 27.11.2026: §12 angepinnter Kommentar beginnt direkt mit der Kurs-Frage („Want to learn how to make films like this?“ + Link), darunter Kaffee-Link; keine Frage zum Filminhalt (Jakob 27.11.).
 - 27.11.2026: §3.8 Kurs-Satz nach dem 2. Abo-Aufruf mit Verweis auf den angepinnten Kommentar; Kurs-Warteliste = Hauptziel der Zuschauer-Links (Jakob 27.11.).
 - 27.11.2026: §12 angepinnter Kanal-Kommentar (Kurs, Kaffee) in jedem Langfilm, auch nachtragen (Jakob 27.11.).

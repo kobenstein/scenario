@@ -7,6 +7,11 @@ Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl.
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
 (z. B. Dialog einer Figur in einer markierten Szene ist erlaubt).
+
+HART (REGELN §4 + §15, Jakob 30.11.): Im Fenster 0:30–1:00 sind Rückblende,
+Quellen-/Zitatwechsel, Clip und Fahrplan-Sätze verboten. Jeder HART-Fund stoppt
+die Hörfassung (Exit-Code 2), bis der Satz umgeschrieben ist oder Jakob die
+Ausnahme ausdrücklich freigibt.
 """
 import re
 import sys
@@ -29,9 +34,42 @@ ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|
             r"thousand|million|billion|trillion|percent)\b")
 
 
+FENSTER = (int(WPM * 0.5), WPM)  # Wörter ≈ 0:30 bis 1:00
+HART = [
+    (r"\b(1[5-9]\d\d|20[01]\d|202[0-5])\b", "Jahreszahl der Vergangenheit (Rückblende)"),
+    (r"\b(years|decades|centuries) ago\b|\bback in\b|\bremember when\b|\bit all (began|started)\b|"
+     r"\bin the (19|20)\d0s\b", "Rückblende"),
+    (r"\b(said|says|told|tells|wrote|writes|according to|in an interview|on a podcast|a (new )?study|"
+     r"a report|researchers (found|say)|put it)\b", "Quellen- oder Zitatwechsel"),
+    (r"\[CLIP[^\]]*\]", "Clip im Fenster 0:30–1:00"),
+    (r"\bin the next (\w+ )?minutes\b|\bin this (video|film)\b|\bbut first\b|\bbefore we (get|go|dive)\b|"
+     r"\blet'?s (start|begin|go back)\b|\bfirst,? (we|let)\b", "Fahrplan-Satz"),
+]
+
+
+def pruefe_fenster(roh):
+    """HART-Prüfung 0:30–1:00 auf dem Rohtext (Clips zählen hier mit)."""
+    teile = re.findall(r"\[[^\]]*\]|[^\s\[]+", roh)
+    pos, fenster = 0, []
+    for t in teile:
+        if t.startswith("["):
+            if FENSTER[0] <= pos < FENSTER[1]:
+                fenster.append(t)
+            continue
+        if FENSTER[0] <= pos < FENSTER[1]:
+            fenster.append(t)
+        pos += 1
+    abschnitt = " ".join(fenster)
+    funde = []
+    for muster, grund in HART:
+        for m in re.finditer(muster, abschnitt, re.I):
+            funde.append((grund, m.group(0)))
+    return abschnitt, funde
+
+
 def pruefe(pfad):
     roh = open(pfad, encoding="utf-8").read()
-    text = re.sub(r"\[[^\]]*\]", " ", roh)
+    text = re.sub(r"\[[^\]]*\]", " ", roh).replace("A.I.", "AI")
     woerter = text.split()
     minute1 = " ".join(woerter[:WPM])
     print(f"===== {pfad}  ({len(woerter)} Wörter ≈ {len(woerter)/WPM:.1f} Min)")
@@ -68,12 +106,21 @@ def pruefe(pfad):
         funde += 1
     if not 1150 <= len(woerter) <= 1650:
         print(f"  LÄNGE  {len(woerter)} Wörter (Richtwert 1.300–1.500)")
-    print(f"  → {funde} Hinweis(e)")
-    return funde
+    abschnitt, harte = pruefe_fenster(roh)
+    for grund, wort in harte:
+        print(f"  HART 0:30–1:00  {grund}: „{wort}“")
+    if harte:
+        print(f"    Fenster: …{abschnitt[:220]}…")
+    print("  KRITIKER 0:30–1:00  Ist das Versprechen des Titels bis 0:45 hörbar eingelöst (erstes echtes Ergebnis)? ja/nein")
+    print(f"  → {funde} Hinweis(e), {len(harte)} HART")
+    return funde, len(harte)
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    gesamt = sum(pruefe(p) for p in sys.argv[1:])
-    sys.exit(1 if gesamt else 0)
+    ergebnisse = [pruefe(p) for p in sys.argv[1:]]
+    if any(h for _, h in ergebnisse):
+        print("\nSTOPP: HART-Fund zwischen 0:30 und 1:00. Keine Hörfassung, erst umschreiben (REGELN §15.4).")
+        sys.exit(2)
+    sys.exit(1 if any(f for f, _ in ergebnisse) else 0)
