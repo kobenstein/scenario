@@ -1,0 +1,649 @@
+{
+ "stand": "2026-11-23",
+ "film": "#49 You Have Five Years Before Superintelligence",
+ "methode": "Quellen aus Drive (sha256 geprüft). Transkript: Whisper (fal-ai/whisper, word timestamps; lokales faster-whisper ging nicht, weil Hugging Face/Modell-Downloads im Proxy gesperrt sind). Schnitt auf Satzgrenzen in Sprechpausen (Energieprüfung 20 ms), Musikprüfung spektral in allen Sprechpausen.",
+ "summe_s": 47.63,
+ "clips": [
+  {
+   "id": "C13",
+   "quelle_datei": "src_cn9GRAahlLE.mp4",
+   "url": "https://www.youtube.com/watch?v=cn9GRAahlLE",
+   "start_s": 82.82,
+   "ende_s": 97.12,
+   "start": "1:22.82",
+   "ende": "1:37.12",
+   "dauer_s": 14.3,
+   "frames_30fps": 429,
+   "wortlaut": "And having to change again and again throughout your life, you cannot rely on just, okay, now I know, now I have the knowledge that will keep me throughout my life, now I have the profession, the job, I will do this until I'm old.",
+   "wortzeiten": [
+    {
+     "wort": "And",
+     "t_clip": 0.15
+    },
+    {
+     "wort": "having",
+     "t_clip": 0.17
+    },
+    {
+     "wort": "to",
+     "t_clip": 0.45
+    },
+    {
+     "wort": "change",
+     "t_clip": 0.69
+    },
+    {
+     "wort": "again",
+     "t_clip": 1.01
+    },
+    {
+     "wort": "and",
+     "t_clip": 1.39
+    },
+    {
+     "wort": "again",
+     "t_clip": 1.63
+    },
+    {
+     "wort": "throughout",
+     "t_clip": 1.85
+    },
+    {
+     "wort": "your",
+     "t_clip": 2.19
+    },
+    {
+     "wort": "life,",
+     "t_clip": 2.53
+    },
+    {
+     "wort": "you",
+     "t_clip": 3.01
+    },
+    {
+     "wort": "cannot",
+     "t_clip": 3.01
+    },
+    {
+     "wort": "rely",
+     "t_clip": 3.41
+    },
+    {
+     "wort": "on",
+     "t_clip": 4.09
+    },
+    {
+     "wort": "just,",
+     "t_clip": 4.83
+    },
+    {
+     "wort": "okay,",
+     "t_clip": 5.23
+    },
+    {
+     "wort": "now",
+     "t_clip": 5.43
+    },
+    {
+     "wort": "I",
+     "t_clip": 5.71
+    },
+    {
+     "wort": "know,",
+     "t_clip": 5.91
+    },
+    {
+     "wort": "now",
+     "t_clip": 6.83
+    },
+    {
+     "wort": "I",
+     "t_clip": 6.85
+    },
+    {
+     "wort": "have",
+     "t_clip": 7.05
+    },
+    {
+     "wort": "the",
+     "t_clip": 7.23
+    },
+    {
+     "wort": "knowledge",
+     "t_clip": 7.37
+    },
+    {
+     "wort": "that",
+     "t_clip": 7.69
+    },
+    {
+     "wort": "will",
+     "t_clip": 7.97
+    },
+    {
+     "wort": "keep",
+     "t_clip": 8.15
+    },
+    {
+     "wort": "me",
+     "t_clip": 8.43
+    },
+    {
+     "wort": "throughout",
+     "t_clip": 8.63
+    },
+    {
+     "wort": "my",
+     "t_clip": 8.87
+    },
+    {
+     "wort": "life,",
+     "t_clip": 9.17
+    },
+    {
+     "wort": "now",
+     "t_clip": 9.71
+    },
+    {
+     "wort": "I",
+     "t_clip": 9.75
+    },
+    {
+     "wort": "have",
+     "t_clip": 9.93
+    },
+    {
+     "wort": "the",
+     "t_clip": 10.09
+    },
+    {
+     "wort": "profession,",
+     "t_clip": 10.21
+    },
+    {
+     "wort": "the",
+     "t_clip": 10.87
+    },
+    {
+     "wort": "job,",
+     "t_clip": 11.03
+    },
+    {
+     "wort": "I",
+     "t_clip": 11.73
+    },
+    {
+     "wort": "will",
+     "t_clip": 11.79
+    },
+    {
+     "wort": "do",
+     "t_clip": 11.99
+    },
+    {
+     "wort": "this",
+     "t_clip": 12.17
+    },
+    {
+     "wort": "until",
+     "t_clip": 12.35
+    },
+    {
+     "wort": "I'm",
+     "t_clip": 12.63
+    },
+    {
+     "wort": "old.",
+     "t_clip": 13.61
+    }
+   ],
+   "musik": "nein: Pausen ≈ −45 dB breitbandiges Raumrauschen, keine stehenden Akkord-/Melodie-Linien (Spektralprüfung aller Sprechpausen)",
+   "ton": "Originalton",
+   "urteil": "OK",
+   "sprecher": "Yuval Noah Harari",
+   "bauchbinde": "Historian · own channel · \"The end of lifetime careers\" · 1 Aug 2026",
+   "credit": "Yuval Noah Harari (own YouTube channel)",
+   "datei": "clips/C13.mp4",
+   "format": "1080x1920 30 fps H.264 CRF 16 + AAC 256k 48 kHz, Fades 30 ms / 60 ms"
+  },
+  {
+   "id": "C5",
+   "quelle_datei": "src_9WZiKkhI6fM.mp4",
+   "url": "https://www.youtube.com/watch?v=9WZiKkhI6fM",
+   "start_s": 16.36,
+   "ende_s": 28.23,
+   "start": "0:16.36",
+   "ende": "0:28.23",
+   "dauer_s": 11.867,
+   "frames_30fps": 356,
+   "wortlaut": "We feel there's a need to do this because what we see is that there's this growing gap between amazing capabilities going faster and faster and relatively slow changes in our economic institutions and understanding.",
+   "wortzeiten": [
+    {
+     "wort": "We",
+     "t_clip": 0.09
+    },
+    {
+     "wort": "feel",
+     "t_clip": 0.11
+    },
+    {
+     "wort": "there's",
+     "t_clip": 0.29
+    },
+    {
+     "wort": "a",
+     "t_clip": 0.45
+    },
+    {
+     "wort": "need",
+     "t_clip": 0.51
+    },
+    {
+     "wort": "to",
+     "t_clip": 0.71
+    },
+    {
+     "wort": "do",
+     "t_clip": 0.85
+    },
+    {
+     "wort": "this",
+     "t_clip": 1.05
+    },
+    {
+     "wort": "because",
+     "t_clip": 1.25
+    },
+    {
+     "wort": "what",
+     "t_clip": 1.65
+    },
+    {
+     "wort": "we",
+     "t_clip": 1.99
+    },
+    {
+     "wort": "see",
+     "t_clip": 2.31
+    },
+    {
+     "wort": "is",
+     "t_clip": 2.57
+    },
+    {
+     "wort": "that",
+     "t_clip": 2.85
+    },
+    {
+     "wort": "there's",
+     "t_clip": 3.05
+    },
+    {
+     "wort": "this",
+     "t_clip": 3.31
+    },
+    {
+     "wort": "growing",
+     "t_clip": 3.31
+    },
+    {
+     "wort": "gap",
+     "t_clip": 3.65
+    },
+    {
+     "wort": "between",
+     "t_clip": 4.05
+    },
+    {
+     "wort": "amazing",
+     "t_clip": 4.65
+    },
+    {
+     "wort": "capabilities",
+     "t_clip": 5.19
+    },
+    {
+     "wort": "going",
+     "t_clip": 5.91
+    },
+    {
+     "wort": "faster",
+     "t_clip": 6.37
+    },
+    {
+     "wort": "and",
+     "t_clip": 6.87
+    },
+    {
+     "wort": "faster",
+     "t_clip": 7.07
+    },
+    {
+     "wort": "and",
+     "t_clip": 7.83
+    },
+    {
+     "wort": "relatively",
+     "t_clip": 7.97
+    },
+    {
+     "wort": "slow",
+     "t_clip": 8.33
+    },
+    {
+     "wort": "changes",
+     "t_clip": 8.77
+    },
+    {
+     "wort": "in",
+     "t_clip": 9.27
+    },
+    {
+     "wort": "our",
+     "t_clip": 9.45
+    },
+    {
+     "wort": "economic",
+     "t_clip": 9.55
+    },
+    {
+     "wort": "institutions",
+     "t_clip": 9.91
+    },
+    {
+     "wort": "and",
+     "t_clip": 10.55
+    },
+    {
+     "wort": "understanding.",
+     "t_clip": 10.95
+    }
+   ],
+   "musik": "JA, leiser Musikteppich (Töne C/D/A ≈ 262/294/440 Hz, ≈ −42 dB, ≈ 22 dB unter der Stimme, auch vor dem ersten Wort und nach dem letzten)",
+   "ton": "Stimme freigestellt mit ElevenLabs Audio Isolation (fal-ai/elevenlabs/audio-isolation); Musik danach in den Pausen nicht mehr messbar (≈ −55 dB, Töne weg)",
+   "urteil": "OK (mit freigestellter Stimme)",
+   "sprecher": "Erik Brynjolfsson",
+   "bauchbinde": "Stanford Digital Economy Lab · \"We Must Act Now\" · 14 July 2026",
+   "credit": "Stanford Digital Economy Lab (YouTube)",
+   "datei": "clips/C5.mp4",
+   "format": "1080x1920 30 fps H.264 CRF 16 + AAC 256k 48 kHz, Fades 30 ms / 60 ms"
+  },
+  {
+   "id": "C16",
+   "quelle_datei": "src_jAdZHBfjLpU.mp4",
+   "url": "https://www.youtube.com/watch?v=jAdZHBfjLpU",
+   "start_s": 82.33,
+   "ende_s": 96.4,
+   "start": "1:22.33",
+   "ende": "1:36.40",
+   "dauer_s": 14.067,
+   "frames_30fps": 422,
+   "wortlaut": "And we already hear about children. You ask them, who is your best friend in the world? And they say, the AI. There are things I don't tell my mother, there are things I don't tell my friends in school, but I tell the AI.",
+   "wortzeiten": [
+    {
+     "wort": "And",
+     "t_clip": 0.13
+    },
+    {
+     "wort": "we",
+     "t_clip": 0.17
+    },
+    {
+     "wort": "already",
+     "t_clip": 0.31
+    },
+    {
+     "wort": "hear",
+     "t_clip": 0.53
+    },
+    {
+     "wort": "about",
+     "t_clip": 0.85
+    },
+    {
+     "wort": "children.",
+     "t_clip": 1.09
+    },
+    {
+     "wort": "You",
+     "t_clip": 2.01
+    },
+    {
+     "wort": "ask",
+     "t_clip": 2.05
+    },
+    {
+     "wort": "them,",
+     "t_clip": 2.31
+    },
+    {
+     "wort": "who",
+     "t_clip": 2.61
+    },
+    {
+     "wort": "is",
+     "t_clip": 2.99
+    },
+    {
+     "wort": "your",
+     "t_clip": 3.19
+    },
+    {
+     "wort": "best",
+     "t_clip": 3.35
+    },
+    {
+     "wort": "friend",
+     "t_clip": 3.67
+    },
+    {
+     "wort": "in",
+     "t_clip": 4.05
+    },
+    {
+     "wort": "the",
+     "t_clip": 4.21
+    },
+    {
+     "wort": "world?",
+     "t_clip": 4.29
+    },
+    {
+     "wort": "And",
+     "t_clip": 5.09
+    },
+    {
+     "wort": "they",
+     "t_clip": 5.15
+    },
+    {
+     "wort": "say,",
+     "t_clip": 5.31
+    },
+    {
+     "wort": "the",
+     "t_clip": 5.71
+    },
+    {
+     "wort": "AI.",
+     "t_clip": 5.93
+    },
+    {
+     "wort": "There",
+     "t_clip": 7.29
+    },
+    {
+     "wort": "are",
+     "t_clip": 7.41
+    },
+    {
+     "wort": "things",
+     "t_clip": 7.55
+    },
+    {
+     "wort": "I",
+     "t_clip": 7.83
+    },
+    {
+     "wort": "don't",
+     "t_clip": 8.11
+    },
+    {
+     "wort": "tell",
+     "t_clip": 8.51
+    },
+    {
+     "wort": "my",
+     "t_clip": 8.99
+    },
+    {
+     "wort": "mother,",
+     "t_clip": 9.27
+    },
+    {
+     "wort": "there",
+     "t_clip": 10.31
+    },
+    {
+     "wort": "are",
+     "t_clip": 10.31
+    },
+    {
+     "wort": "things",
+     "t_clip": 10.45
+    },
+    {
+     "wort": "I",
+     "t_clip": 10.71
+    },
+    {
+     "wort": "don't",
+     "t_clip": 10.91
+    },
+    {
+     "wort": "tell",
+     "t_clip": 11.23
+    },
+    {
+     "wort": "my",
+     "t_clip": 11.49
+    },
+    {
+     "wort": "friends",
+     "t_clip": 11.79
+    },
+    {
+     "wort": "in",
+     "t_clip": 12.23
+    },
+    {
+     "wort": "school,",
+     "t_clip": 12.37
+    },
+    {
+     "wort": "but",
+     "t_clip": 12.81
+    },
+    {
+     "wort": "I",
+     "t_clip": 12.81
+    },
+    {
+     "wort": "tell",
+     "t_clip": 12.95
+    },
+    {
+     "wort": "the",
+     "t_clip": 13.17
+    },
+    {
+     "wort": "AI.",
+     "t_clip": 13.35
+    }
+   ],
+   "musik": "nein: Sprechpausen bis −60…−72 dB (kein Teppich)",
+   "ton": "Originalton",
+   "urteil": "OK",
+   "sprecher": "Yuval Noah Harari",
+   "bauchbinde": "Historian · own channel · \"Who is raising our children?\" · 28 Sept 2026",
+   "credit": "Yuval Noah Harari (own YouTube channel)",
+   "datei": "clips/C16.mp4",
+   "format": "1080x1920 30 fps H.264 CRF 16 + AAC 256k 48 kHz, Fades 30 ms / 60 ms"
+  },
+  {
+   "id": "C2",
+   "quelle_datei": "src_3lU6TSBOBWw_sec.mp4",
+   "url": "https://www.youtube.com/watch?v=3lU6TSBOBWw",
+   "start_s": 559.45,
+   "ende_s": 566.85,
+   "start": "9:19.45",
+   "ende": "9:26.85",
+   "dauer_s": 7.4,
+   "frames_30fps": 222,
+   "wortlaut": "When a public resource generates wealth, the public should share in that wealth.",
+   "wortzeiten": [
+    {
+     "wort": "When",
+     "t_clip": 0.34
+    },
+    {
+     "wort": "a",
+     "t_clip": 0.42
+    },
+    {
+     "wort": "public",
+     "t_clip": 0.56
+    },
+    {
+     "wort": "resource",
+     "t_clip": 0.9
+    },
+    {
+     "wort": "generates",
+     "t_clip": 1.4
+    },
+    {
+     "wort": "wealth,",
+     "t_clip": 2.32
+    },
+    {
+     "wort": "the",
+     "t_clip": 4.05
+    },
+    {
+     "wort": "public",
+     "t_clip": 4.17
+    },
+    {
+     "wort": "should",
+     "t_clip": 4.61
+    },
+    {
+     "wort": "share",
+     "t_clip": 5.07
+    },
+    {
+     "wort": "in",
+     "t_clip": 5.51
+    },
+    {
+     "wort": "that",
+     "t_clip": 6.17
+    },
+    {
+     "wort": "wealth.",
+     "t_clip": 6.37
+    }
+   ],
+   "musik": "nein: Senatsrede, Pausen ≈ −55 dB, keine Töne",
+   "ton": "Originalton",
+   "urteil": "OK",
+   "sprecher": "Bernie Sanders",
+   "bauchbinde": "U.S. Senator · Senate office channel · 1 June 2026",
+   "credit": "Senator Bernie Sanders (official Senate YouTube channel)",
+   "datei": "clips/C2.mp4",
+   "format": "1920x1080 30 fps H.264 CRF 16 + AAC 256k 48 kHz, Fades 30 ms / 60 ms",
+   "hinweis": "Quelle ist ein Ausschnitt ab ca. 8:55 des Originals; start/ende = Abschnittszeit + 535 s (≈, auf ±1 s)."
+  }
+ ]
+}
