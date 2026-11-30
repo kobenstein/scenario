@@ -1,6 +1,6 @@
 # REGELN für Text, Story, Hook, Titel und Thumbnail
 
-**Stand 27.11.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread und jeder Texter-, Kritiker-, Hook- und Thumbnail-Agent liest diese Datei, bevor er schreibt. Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
+**Stand 30.11.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread und jeder Texter-, Kritiker-, Hook- und Thumbnail-Agent liest diese Datei, bevor er schreibt. Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
 
 Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/retention-hooks-2026-11-05.md`, `analysen/ausstiegsstellen-2026-10-28.md`, `analysen/nothing-burger-geniuses-2026-10-24.md`, `analysen/kanal-analyse-2026-11-02.md`, `treffer-check.md`, `clip-schritt.md`. Was sich widersprach und wie es hier aufgelöst ist: `regeln-befund-2026-11-06.md`.
 
@@ -51,9 +51,11 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 3a. **Countdown/Liste nie als Aufzählung erzählen (Jakob 10.11.):** auch bei 12→1 ist jede Station eine offene Schleife, verknüpft mit but/therefore; jede Geschichte endet mit einer Wendung, die eine Frage in die nächste trägt, und eine große Schleife (Platz 1) bleibt bis zum Schluss offen.
 3b. **Ein roter Faden, wenige Sprünge:** eine zentrale Person oder ein Projekt trägt den Film, wenige Orts- und Themenwechsel; eine Aufzählung erst, wenn der Zuschauer gehookt ist (Jakob 9.11., Film Tiersprache: „ich steig immer wieder aus“).
 3c. **Klickfrage ehrlich beantworten, dann den Rahmen prüfen** (Jakob 23.11., USA–China: „die leute zuerst klicken weil sie wissen wollen wer gewinnt … im laufe des films soll geklärt werden ob es wirklich ein rennen gibt“). Die These trägt den ganzen Film, nicht ein einzelnes Beispiel („nur die eine maschine zu haben is bissl wenig“, 23.11.).
+3d. **Nach dem Hook zuerst das Persönliche, das Systemische später** (Jakob 23.11., #49: „der systemische teil eher später … sonst steigen uns am anfang die leute aus“).
 4. **Dramaturgie wechseln:** „zwei Zukünfte/2035“ höchstens jeder 3. Film, nicht immer „drei/fünf Dinge“ (YPP-Schablonen-Risiko, 26.10.). Die Abzweigung mit zwei Enden ist eine Option, kein Pflichtformat.
 5. **Lösungen bekommen Raum, aber als 2. Akt** in der Ereignis-Geschichte, mit Menschen in Szenen, nicht als Politik-Liste. Versprechen wirklich einlösen; Zweifel bündeln (ein ehrlicher Moment pro Akt), nicht an jeden Absatz hängen. (22.10., 2.11.)
 6. **Szenarien:** ohne Ansage betreten; Kennzeichnung per Einblendung („SCENARIO · 2031“) plus ein Wort im Fluss. **Jeder Zeitwechsel mit hörbarer Brücke, pro Wechsel nur ein Ort, im Hook keine Sprünge;** lieber die Vision am Stück erzählen und Belege von heute einblenden. (28.10., 5.11.)
+6a. **Utopie und Dystopie klar kennzeichnen,** schon im Titel oder in der ersten Einblendung (Jakob 24.11., #74: „klar als utopie kennzeichnen … 2050 if we get AI right“).
 7. **Keine detailreichen Alltagsabläufe** („Montag, der Agent trägt Termine ein“) ohne Staunen oder Einsatz; das Prinzip muss klar sein. (23.10.)
 8. **Ende:** nie ankündigen („to wrap up“, „So how do we get from here to there?“). Kein „Tell me in the comments“ als letzter Satz. Letzter Satz = Pointe/Kernsatz oder Bild, das zum nächsten Film zieht. **Abo-Aufruf PFLICHT in jedem Skript, zweimal (Jakob 26.10., bestätigt 7.11.):** einmal in der Mitte direkt nach einer Auflösung, einmal über dem Schlussbild nach dem Kernsatz, jeweils MIT der Mission (Superintelligenz soll für alle gut ausgehen) und als Frage, z. B. „This channel exists for one reason: so that the arrival of superintelligence goes well for everybody … Want that too? Then subscribe.“ Nie im Hook. Vor der Hörfassung per Textsuche „subscribe“ prüfen (2 Treffer). ~~Support-QR (11.11.)~~ **Kein QR-Overlay mehr in Filmen (Jakob 16.11.: „lenkt vom Abonnieren ab“).** Kaffee-Link nur in der Beschreibung (§12). **Kurs-Satz am Schluss (Jakob 27.11.):** direkt nach dem zweiten Abo-Aufruf genau EIN Satz zur Film-Kurs-Warteliste mit Verweis auf den angepinnten Kommentar, z. B. „Want to learn how films like this are made? The waitlist is in the pinned comment.“ Nie in der Mitte, kein Ich-Satz (YPP). Vor der Hörfassung per Textsuche „pinned comment“ prüfen (1 Treffer, nach dem 2. „subscribe“). Die Kurs-Warteliste ist das Hauptziel aller Zuschauer-Links (Kommentar, Kurs-Satz); Kaffee nur kurz dahinter.
 
@@ -101,7 +103,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 
 ## 7. Interview-Clips (Pflicht seit 6.11.)
 
-3–6 Clips pro Film, je 4–15 s, Summe Ziel ≤8 %, hart ≤10 % der Laufzeit; pro Quellvideo max 2 Clips/20 s; ≥45 s eigener Film zwischen Clips; jeder Clip mit eigenem Einordnungssatz; „ORIGINAL FOOTAGE“ + Name im Bild. Ampel und Ablauf: `clip-schritt.md`, Prüfung `tools/clip_check.py`. Große TV-Sender, TED/NC und Clips mit Musik nur als Zitatkarte. **Sonst echte Clips statt Zitatkarten,** gründlich suchen, auch Reuploads (Jakob 16.11.: „nimm sie statt diesen karten das macht das video stärker“); der Text darf an gute Clips angepasst werden (17.11.). **Jeder Clip endet mit einem vollständigen Satz,** nie mitten im Wort oder Gedanken abgeschnitten (Jakob 11.11., Tiersprache und Elon).
+3–6 Clips pro Film, je 4–15 s, Summe Ziel ≤8 %, hart ≤10 % der Laufzeit; pro Quellvideo max 2 Clips/20 s; ≥45 s eigener Film zwischen Clips; jeder Clip mit eigenem Einordnungssatz; „ORIGINAL FOOTAGE“ + Name im Bild. Ampel und Ablauf: `clip-schritt.md`, Prüfung `tools/clip_check.py`. Große TV-Sender, TED/NC und Clips mit Musik nur als Zitatkarte. **Sonst echte Clips statt Zitatkarten,** gründlich suchen, auch Reuploads (Jakob 16.11.: „nimm sie statt diesen karten das macht das video stärker“); der Text darf an gute Clips angepasst werden (17.11.). **Fachleute selbst zu Wort kommen lassen** (Jakob 23.11., #64: „lass sie zu wort kommen“) und echte Belege ins Bild holen: Posts als Screenshot, Porträts, Interviewausschnitte (23.11., #67). **Jeder Clip endet mit einem vollständigen Satz,** nie mitten im Wort oder Gedanken abgeschnitten (Jakob 11.11., Tiersprache und Elon).
 
 ## 8. Titel
 
@@ -120,6 +122,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 9a. **Personenfilm: Name UND „AI“ im Titel (Jakob 23.11., #41):** „im titel muss bill gates und ai vorkommen sonst schwach“. Gilt für Haupttitel und alle Test-Alternativen.
 10. **24-h-Check Pflicht:** Klickrate unter 6 % nach 24 h → Titel/Bildtext tauschen (Treffer-Check §7). Daten 20.11.: ≥ 6,5 % → 64k–443k Impressionen, < 5 % → ≤ 54k.
 11. **Kurz und wörtlich, für ältere Zuschauer (Jakob 16.–20.11.):** der Titel sagt genau, was im Film ist („die titels sollen sehr kurz sein und genau das aussagen was es ist“); Wörter, die zu 45+ am TV passen („vl nicht mom … die meisten sind älter“); nie ein falsches „zum ersten Mal“ andeuten (#59). Keine Anleitung („How to Protect …“ lief schlecht, #65).
+12. **Dringlichkeit im Titel** (Jakob 23.11., #68: „im texttitel … urgency erzeugen“, „Decided by 2027 … find ich sogar besser“): Frist oder Jahreszahl hilft. Titel benachbarter Filme dürfen sich nicht widersprechen („jetzt“ gegen „in 5 Jahren“, 23.11.).
 
 ## 9. Thumbnails (Skill `good-takeoff-thumbnails`)
 
@@ -134,6 +137,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 7. **Thumbnails sofort nach Drive** (Jakob 20.11.: „nicht dass die über die Zeit verschwinden“): Jede Runde A/B/C gleich nach dem Erstellen in den Drive-Ordner „#NN Titel/2 Thumbnails“ hochladen (2560er Original + 1280er PNG/JPG; spätere Runden in Unterordner „alt-vN“), nicht erst beim Upload. Fehlt der Filmordner, anlegen (1 Film / 2 Thumbnails / 3 Rohmaterial / 4 Texte & Recherche). Nie Thumbnails löschen.
 
 8. **Personen-Thumbnail (Jakob 26.11.):** Name klein in Gelb mit Doppelpunkt (z. B. „GATES:“), darunter 2–4 große Wörter, die allein sagen, worum es geht.
+9. **Wenig Text, klare Rangfolge (Jakob 24.–26.11.):** Bildtext = verkürzte Kernformel des Titels („nur Final Human Invention“, „nur 12 Endings for AI“); ein Schlüsselwort in Gelb, der Rest groß und gleich; Schrift oben mittig, Bild symmetrisch („THE JOB APOCALYPSE einfach nur groß oben und das bild symmetrisch, die haben besser performt“); auf einen Blick lesbar („liest sich noch nicht auf einen blick … weniger wörter“).
 
 ## 10. Ablauf eines Skripts (Stand 5.11.)
 
@@ -205,6 +209,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · Absatz 2 „✨ ☕ If you
 7. **MOTION.md + shots.md** im Film-5-Format, Abschnitt „Nicht wiederholen“ (Welten früherer Filme).
 8. **Im Bau-Plan an Jakob** stehen Skill-Liste und geplanter Anteil immer drin.
 9. **Abnahme pro Abschnitt:** Kontaktbogen gegen Gates UND Skript: Zeigt jedes Bild den Satz, der gerade gesprochen wird? Vor dem Render messen: Schnitte/min, Bewegungsmaß (calm.py), stille Stellen (<5 %, keine >2 s).
+10. **Vorschau-Check:** keine Einblendung abgeschnitten, das erste Musikstück passt zum Hook (Jakob 23.11., #67).
 
 ## 14. Ton, Render, Master (aus der Projekt-Erinnerung übernommen 27.11.)
 
@@ -261,3 +266,4 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · Absatz 2 „✨ ☕ If you
 - 23.11.2026: §10 Freigabe-Stellen: vier Stopps, Hörfassung und Thumbnails als ein Stopp, Leitgedanke eigener Stopp (Jakob, #41).
 - 24.11.2026: §10 Hörfassung immer zusätzlich in 1,5-fach an Jakob (Jakob, #41).
 - 24.11.2026: §13 Bau neu: ein Bild pro Satz, Erklärgrafik-Anteil 60–70 % vor dem Animieren gemessen, Skill-Liste für Lead und Builder, beides im Bau-Plan (Jakob, #63: Drift in Ein-Bild-Szenen); §13.2a keine eine große Szene mit Zooms, §13.2b Maßstab schöner Motion-Design-Film (Jakob, #63).
+- 30.11.2026 (Wochen-Durchsicht): §3.3d erst persönlich, dann systemisch (Jakob 23.11.), §3.6a Utopie kennzeichnen (24.11.), §7 Fachleute als Clip + echte Belege im Bild (23.11.), §8.12 Dringlichkeit, benachbarte Titel abstimmen (23.11.), §9.9 wenig Text, ein Wort gelb, oben mittig, symmetrisch (24.–26.11.), §13.10 Vorschau-Check Einblendungen/Musik (23.11.). Bewusste Ausnahmen ohne neue Regel: „What Did Ilya See?“ (Frage, ohne AI) und „They Are Building Bunkers for a Reason“ (Jakob 24.11.).
