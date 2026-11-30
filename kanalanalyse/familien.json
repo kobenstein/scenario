@@ -1,0 +1,236 @@
+{
+ "stand": "2026-11-30",
+ "erklaerung": "Themenfamilien für die Treffer-Schleife (REGELN.md §15). Jede neue Film-ID hier eintragen, bevor der Film einen Sendeplatz bekommt. Punktestand rechnet tools/treffer_schleife.py aus der Analytics API.",
+ "familien": {
+  "koerper": {
+   "name": "Körper und Lebenszeit",
+   "stark": true
+  },
+  "alltag": {
+   "name": "Dein Alltag in der Zukunft",
+   "stark": true
+  },
+  "job": {
+   "name": "Job und Arbeit",
+   "stark": true
+  },
+  "geld": {
+   "name": "Geld und Wirtschaft",
+   "stark": true
+  },
+  "person": {
+   "name": "Person mit Ansage plus Du-Bezug",
+   "stark": true
+  },
+  "ankunft": {
+   "name": "Ankunft/Tempo der Superintelligenz (Ereignis im Jetzt)",
+   "stark": false
+  },
+  "wissenschaft": {
+   "name": "Wissenschaft, Natur, Technik-Durchbruch",
+   "stark": false
+  },
+  "firmen": {
+   "name": "Firmen- und Branchen-Nachrichten",
+   "stark": false
+  },
+  "macht": {
+   "name": "Macht, Regeln, Politik",
+   "stark": false
+  },
+  "psyche": {
+   "name": "Psyche, Denken, Gefühle",
+   "stark": false
+  }
+ },
+ "filme": [
+  {
+   "video": "f7gCA_dk_g0",
+   "familie": "ankunft"
+  },
+  {
+   "video": "x_lfHqJwyBw",
+   "familie": "ankunft"
+  },
+  {
+   "video": "DFMHW2tnPoA",
+   "familie": "job"
+  },
+  {
+   "video": "5mc-SfxErnU",
+   "familie": "job"
+  },
+  {
+   "video": "RKkNmDgTd7s",
+   "familie": "psyche"
+  },
+  {
+   "video": "xfK7wvBdXsw",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "yLhJuJEDuB0",
+   "familie": "ankunft"
+  },
+  {
+   "video": "bbrROdt6SUE",
+   "familie": "job"
+  },
+  {
+   "video": "XvRIEZTw2oA",
+   "familie": "psyche"
+  },
+  {
+   "video": "CjxjwTG2a7s",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "ZZzg5VLMj1w",
+   "familie": "geld"
+  },
+  {
+   "video": "pELUtjWTwwU",
+   "familie": "macht"
+  },
+  {
+   "video": "_AG3q_63RUU",
+   "familie": "job"
+  },
+  {
+   "video": "6echbi3VZcA",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "CIIivE-85yw",
+   "familie": "macht"
+  },
+  {
+   "video": "i9rTcXGJkpc",
+   "familie": "geld"
+  },
+  {
+   "video": "M-drqvpF33g",
+   "familie": "geld"
+  },
+  {
+   "video": "V_AtD5Z8vCc",
+   "familie": "koerper"
+  },
+  {
+   "video": "gTWNBnMhpdc",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "05AvM4DjAlg",
+   "familie": "ankunft"
+  },
+  {
+   "video": "jkDBk8QFcyY",
+   "familie": "alltag"
+  },
+  {
+   "video": "xSXiEu--jzg",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "zbcbdu2TGjo",
+   "familie": "job"
+  },
+  {
+   "video": "rG4SWSRea7I",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "KTnlD992PaA",
+   "familie": "geld"
+  },
+  {
+   "video": "Tzttxz97Lxc",
+   "familie": "koerper"
+  },
+  {
+   "video": "6eC7pLUo4eM",
+   "familie": "firmen"
+  },
+  {
+   "video": "IO6-9l56jSg",
+   "familie": "alltag"
+  },
+  {
+   "video": "-VWTQPoo8Y8",
+   "familie": "person"
+  },
+  {
+   "video": "X_ZFORcbVgA",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "3LGRxckPbyY",
+   "familie": "psyche"
+  },
+  {
+   "video": "FgI_80-ny8k",
+   "familie": "geld"
+  },
+  {
+   "video": "_OUo4xvQyMQ",
+   "familie": "person"
+  },
+  {
+   "video": "C331gMzZwrw",
+   "familie": "alltag"
+  },
+  {
+   "video": "wkFG5z3R_YM",
+   "familie": "macht"
+  },
+  {
+   "video": "GIa1407KO7c",
+   "familie": "job"
+  },
+  {
+   "video": "aFcLFCuo4WA",
+   "familie": "person"
+  },
+  {
+   "video": "cFUJC__Wyqs",
+   "familie": "macht"
+  },
+  {
+   "video": "a340xi3h04o",
+   "familie": "person"
+  },
+  {
+   "video": "j07Zvy5tri4",
+   "familie": "alltag"
+  },
+  {
+   "video": "V3pH9kY6eiI",
+   "familie": "person"
+  },
+  {
+   "video": "RJhPXezGSSQ",
+   "familie": "alltag"
+  },
+  {
+   "video": "M516TSgrKC8",
+   "familie": "alltag"
+  },
+  {
+   "video": "CUleHDTSFMU",
+   "familie": "psyche"
+  },
+  {
+   "video": "oQ2cZnK_H1c",
+   "familie": "koerper"
+  },
+  {
+   "video": "fmOZpMc3SuU",
+   "familie": "person"
+  },
+  {
+   "video": "9nPYHmqpFk8",
+   "familie": "ankunft"
+  }
+ ]
+}
