@@ -474,25 +474,27 @@
   "nr": 70,
   "ordner": "70-harari-biggest-fear-about-ai",
   "titel": "Harari's Biggest Fear About AI Isn't Robots",
-  "video": "fmOZpMc3SuU",
-  "veroeffentlicht": "2026-11-30",
+  "video": "pnOeoY6hag4",
+  "veroeffentlicht": "2026-12-06",
   "skript_quellen": [
    "film-harari"
   ],
   "thumbnail_quelle": "thumbnails/film-70",
-  "code_herkunft": "claude/project-thread-p4vr3z:films/70-harari-biggest-fear-about-ai"
+  "code_herkunft": "claude/project-thread-p4vr3z:films/70-harari-biggest-fear-about-ai",
+  "video_alt_ohne_untertitel": "fmOZpMc3SuU"
  },
  {
   "nr": 71,
   "ordner": "71-max-tegmarks-12-endings-for-ai",
   "titel": "Max Tegmark's 12 Endings for AI",
-  "video": "V3pH9kY6eiI",
-  "veroeffentlicht": "2026-12-04",
+  "video": "9oR0hyWowPo",
+  "veroeffentlicht": "2026-12-01",
   "skript_quellen": [
    "film-tegmark"
   ],
   "thumbnail_quelle": "thumbnails/film-71",
-  "code_herkunft": "claude/project-thread-pmgo6l:films/71-max-tegmarks-12-endings-for-ai"
+  "code_herkunft": "claude/project-thread-pmgo6l:films/71-max-tegmarks-12-endings-for-ai",
+  "video_alt_ohne_untertitel": "V3pH9kY6eiI"
  },
  {
   "nr": 72,
