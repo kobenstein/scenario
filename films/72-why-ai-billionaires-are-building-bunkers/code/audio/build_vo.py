@@ -79,7 +79,7 @@ for s in SEG:
         slots.append(e); clips.append({k: e[k] for k in ('id', 'kind', 'sec', 'start', 'end', 'under')})
         t += d; prev = ('slot', s)
 cta = [s for s in SEG if s.get('cta')]
-vo_end = secs[cta[-1]['id']]['end']; total = round(vo_end + END_TAIL, 3); end_start = round(total - END_SCREEN, 3)
+vo_end = max(v['end'] for v in secs.values()); total = round(vo_end + END_TAIL, 3); end_start = round(total - END_SCREEN, 3)
 def srms(x): x = x[np.abs(x) > 1e-3]; return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 N = int(total * SR); vo = np.zeros(N, np.float32)
 for x, d in zip(inputs, delays):

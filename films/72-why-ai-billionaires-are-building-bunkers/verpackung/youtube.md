@@ -2,7 +2,7 @@
 
 - Video: (folgt)
 - Geplant: 2026-12-08 17:00 Wien (publishAt 2026-12-08T16:00:00Z), privat
-- Länge: 9:55
+- Länge: 10:00 (599.9 s mit Kurs-Satz §3.8, vo-v5; Clip-Slots noch Platzhalter)
 
 ## Titel
 

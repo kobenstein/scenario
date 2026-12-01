@@ -39,7 +39,7 @@ python3 tools/f72_clips.py check
 for c in c03 c05 c07 c12; do python3 tools/calm.py $S/work/$c.mp4 --scale 1280:720 --sub 170 | tail -1; python3 tools/still72.py $S/work/$c.mp4 | tail -1; python3 tools/smooth.py $S/work/$c.mp4 | head -4; done
 
 # 5 + 6 master (stream copy + mix.m4a, verify inside: aborts if length / frames / loudness are off), contact sheet -> ROOT/bild/f72_kontakt.jpg
-python3 tools/f72_clips.py assemble --name f72 --fresh --calm
+python3 tools/f72_clips.py assemble --name f72 --fresh --calm --burn
 
 # 7 split into fal parts (cat of the parts must equal the master)
 python3 tools/f72_clips.py split --name f72

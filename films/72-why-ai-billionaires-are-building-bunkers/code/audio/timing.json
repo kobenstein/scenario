@@ -1,5 +1,5 @@
 {
-"duration": 594.98,
+"duration": 599.93,
 "levels": {
 "H": {
 "name": "HOOK: the people building AI are building bunkers, a door that only opens for a few, what are they hiding from, the scientist: a bunker before AGI",
@@ -83,9 +83,10 @@
 "A2": {
 "name": "closing call + end screen",
 "start": 565.66,
-"end": 575.98,
+"end": 580.93,
 "segments": [
-"t23"
+"t23",
+"t24"
 ]
 }
 },
@@ -211,6 +212,11 @@
 "end": 575.98,
 "sec": "A2",
 "cta": true
+},
+"t24": {
+"start": 576.89,
+"end": 580.93,
+"sec": "A2"
 }
 },
 "clips": [
@@ -290,9 +296,9 @@
 }
 ],
 "end_screen": {
-"start": 579.98,
+"start": 584.93,
 "dur": 15.0,
-"end": 594.98,
+"end": 599.93,
 "call": "t23",
 "call_start": 565.66,
 "call_end": 575.98,
@@ -8421,6 +8427,102 @@
 "s": 575.4,
 "e": 575.98,
 "sec": "t23"
+},
+{
+"w": "Want",
+"s": 576.89,
+"e": 577.08,
+"sec": "t24"
+},
+{
+"w": "to",
+"s": 577.08,
+"e": 577.17,
+"sec": "t24"
+},
+{
+"w": "learn",
+"s": 577.17,
+"e": 577.41,
+"sec": "t24"
+},
+{
+"w": "how",
+"s": 577.41,
+"e": 577.58,
+"sec": "t24"
+},
+{
+"w": "films",
+"s": 577.58,
+"e": 578.0,
+"sec": "t24"
+},
+{
+"w": "like",
+"s": 578.0,
+"e": 578.19,
+"sec": "t24"
+},
+{
+"w": "this",
+"s": 578.19,
+"e": 578.41,
+"sec": "t24"
+},
+{
+"w": "are",
+"s": 578.41,
+"e": 578.5,
+"sec": "t24"
+},
+{
+"w": "made?",
+"s": 578.5,
+"e": 578.85,
+"sec": "t24"
+},
+{
+"w": "The",
+"s": 579.19,
+"e": 579.3,
+"sec": "t24"
+},
+{
+"w": "waitlist",
+"s": 579.3,
+"e": 579.82,
+"sec": "t24"
+},
+{
+"w": "is",
+"s": 579.82,
+"e": 579.97,
+"sec": "t24"
+},
+{
+"w": "in",
+"s": 579.97,
+"e": 580.08,
+"sec": "t24"
+},
+{
+"w": "the",
+"s": 580.08,
+"e": 580.14,
+"sec": "t24"
+},
+{
+"w": "pinned",
+"s": 580.14,
+"e": 580.46,
+"sec": "t24"
+},
+{
+"w": "comment.",
+"s": 580.46,
+"e": 580.93,
+"sec": "t24"
 }
 ]
 }
