@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Check (and optionally fix) the description head of every long film on The Good Takeoff.
 
-Rule (Jakob, 11.11. and 15.11.2026): every long film description starts with
+Rule (Jakob, 11.11., 15.11., 25.11. and 2.12.2026): every long film description starts with
   paragraph 1: hook
-  paragraph 2: COFFEE line (Buy Me a Coffee, "If you want superintelligence to benefit ...")
-  paragraph 3: SPONSOR line (Passionfroot storefront; Jakob 25.11.2026: directly under
-               the coffee line, clickable link, no longer at the end)
-  paragraph 4: COURSE line (film course)
+  paragraph 2: SPONSOR line (Passionfroot storefront, clickable link)
+  paragraph 3: COURSE line (film course)
+No donation link (Buy Me a Coffee) anywhere: Jakob 2.12.2026 switched to YouTube Super Thanks,
+the description focuses on the film list and sponsors. --fix removes an old coffee line.
 Also flags the old untrue line "corrections get pinned" (Jakob 16.11.); --fix replaces it with
   "Spotted an error? Mention it in the comments."
 This applies to public, private AND scheduled videos. Run it before every release
@@ -28,12 +28,9 @@ import urllib.request
 from datetime import date
 
 CHANNEL = "UCozIWUuVxpyDVkNUXaOqPFg"
-COFFEE = ("✨ ☕ If you want superintelligence to benefit everyone, you can support this "
-          "channel here: https://buymeacoffee.com/thegoodtakeoff")
 COURSE = ("✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: "
           "https://aistronauts.at/film-course")
 SPONSOR = "✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff"
-OLD_SPONSOR = "Want to sponsor a film? passionfroot.me/the-good-takeoff"  # old closing line (19.11.)
 # Jakob 16.11.: the old error line is not true (nothing gets pinned), use the plain one
 OLD_ERROR_LINE = "Spotted an error? Tell us in the comments, corrections get pinned."
 ERROR_LINE = "Spotted an error? Mention it in the comments."
@@ -67,53 +64,24 @@ def is_long(duration):
 
 
 def head_ok(desc):
-    if "corrections get pinned" in desc.lower():
+    # Jakob 2.12.2026: no donation link anywhere in the description
+    if "corrections get pinned" in desc.lower() or "buymeacoffee" in desc.lower():
         return False
     p = desc.split("\n\n")
     # links decide; wording may be shortened where the 5000-character limit forced it
-    # course line is paragraph 3 before the sponsor line is inserted, paragraph 4 after
-    course = [i for i in (2, 3) if len(p) > i and p[i].startswith("✨ 🎬")
-              and "aistronauts.at/film-course" in p[i]]
-    return len(p) >= 3 and p[1].startswith("✨ ☕") and "buymeacoffee.com/thegoodtakeoff" in p[1] and bool(course)
-
-
-def tail_ok(desc, strict=False):
-    # Jakob 25.11.: sponsor line is paragraph 3, directly under the coffee line
-    # (all new and all scheduled films). Films already public before 25.11. may keep
-    # the old closing line (Jakob: "ab jetzt und fuer alle die schon gescheduled sind").
-    p = desc.split("\n\n")
-    if sum("passionfroot.me/the-good-takeoff" in x for x in p) != 1:
-        return False
-    if (len(p) >= 4 and p[2].startswith("✨ 🤝") and "https://passionfroot.me/the-good-takeoff" in p[2]
-            and p[3].startswith("✨ 🎬")):
-        return True
-    if strict:  # private or scheduled: must already have the new placement
-        return False
-    rest = p[:-1] if p and p[-1].lstrip().startswith("#") else p
-    return bool(rest) and rest[-1].strip() == OLD_SPONSOR
+    return (len(p) >= 3 and p[1].startswith("✨ 🤝") and "https://passionfroot.me/the-good-takeoff" in p[1]
+            and p[2].startswith("✨ 🎬") and "aistronauts.at/film-course" in p[2]
+            and sum("passionfroot.me/the-good-takeoff" in x for x in p) == 1)
 
 
 def repaired(desc):
     desc = desc.replace(OLD_ERROR_LINE, ERROR_LINE)
-    if head_ok(desc):
-        return with_sponsor(desc)
-    return with_sponsor(new_head(desc))
-
-
-def with_sponsor(desc):
-    # head must already be hook, coffee, course; insert the sponsor line as paragraph 3,
-    # directly under the coffee line
-    paras = [p for p in desc.rstrip().split("\n\n") if "passionfroot.me/the-good-takeoff" not in p]
-    return "\n\n".join(paras[:2] + [SPONSOR] + paras[2:])
-
-
-def new_head(desc):
-    paras = desc.split("\n\n")
+    paras = desc.rstrip().split("\n\n")
     hook, rest = paras[0], paras[1:]
-    # drop any old coffee / course paragraphs wherever they are
-    rest = [p for p in rest
-            if "buymeacoffee.com/thegoodtakeoff" not in p and "aistronauts.at/film-course" not in p]
-    return "\n\n".join([hook, COFFEE, COURSE] + rest)
+    # drop donation, sponsor and course paragraphs wherever they are, then rebuild the head
+    rest = [p for p in rest if "buymeacoffee" not in p.lower()
+            and "passionfroot.me/the-good-takeoff" not in p and "aistronauts.at/film-course" not in p]
+    return "\n\n".join([hook, SPONSOR, COURSE] + rest)
 
 
 def main():
@@ -140,17 +108,16 @@ def main():
             if not is_long(v["contentDetails"]["duration"]):
                 continue
             s = v["snippet"]
-            # Jakob 25.11.: ALL long films carry the sponsor line under the coffee line
-            ok = head_ok(s["description"]) and tail_ok(s["description"], strict=True)
+            ok = head_ok(s["description"])
             state = v["status"]["privacyStatus"] + (" " + v["status"]["publishAt"] if v["status"].get("publishAt") else "")
             print(f"{'OK    ' if ok else 'FEHLT '} {v['id']} [{state}] {s['title']}")
             if not ok:
                 bad.append(v)
     if not bad:
-        print("Alle Langfilme haben Kaffee-, Sponsor- und Kurs-Zeile als Absatz 2, 3 und 4.")
+        print("Alle Langfilme haben Sponsor- und Kurs-Zeile als Absatz 2 und 3, kein Spendenlink.")
         return 0
     if not fix:
-        print(f"{len(bad)} Film(e) ohne korrekten Beschreibungskopf oder ohne Sponsor-Zeile. Mit --fix reparieren.")
+        print(f"{len(bad)} Film(e) ohne korrekten Beschreibungskopf (Sponsor/Kurs) oder mit Spendenlink. Mit --fix reparieren.")
         return 1
     for v in bad:
         s = v["snippet"]
