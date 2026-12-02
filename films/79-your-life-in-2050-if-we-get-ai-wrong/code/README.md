@@ -11,3 +11,12 @@ the teaser of #74. Script/research: `/mnt/project-files/scenario/film-79-worst-c
 - Render: `SECS=c01 node --expose-gc render.mjs --out /tmp/claude-0/f79v2/c01/c01.mp4 --from 0 --to 45.5` · stills `node render.mjs --snap 1,2 --dir …`.
   Renders never into the repo. Checks: `tools/calm.py`, `tools/smooth.py`, ffmpeg freezedetect.
 - `ref79v1/` = v1 scenes + docs (reference only, not runnable). `ref74/` = #74 reference.
+
+## Final pass (2.12.) · render, clips, master
+- Full render: `tools/shards.sh OUT.mp4` (800-frame shards in parallel, `JOBS=4`, concat; shards in `/tmp/claude-0/f79v2/full`). Seams: `SECS=… node tools/seam.mjs --at t1,t2` + stills.
+- **Clips arrive → one command:** `tools/final.sh CLIPDIR [OUT.mp4]` (CLIPDIR: `C1s.mp4 C2s.mp4 C3s.mp4 C4s.mp4 C6s.mp4` + `clips-kurz.txt`, columns
+  `file  start-in-60s-file  quote-in  quote-out`, in/out inside the short file). It (a) writes in/out to `audio/clips_cfg.json` and runs `audio/rerun.sh CLIPDIR`
+  (real clip lengths → `timing.json`/`slots.json`, mix −14 LUFS, subtitles; overwrites the audio finals in `…/v2/audio/`), (b) extracts the clip frames to `$F79CLIPS` (30 fps 1280×720),
+  deletes only the shards with a clip slot (±3 s) or behind a timing shift (`tools/affected.mjs`) and re-renders those from the real frames, (c) muxes `mix.m4a` and burns `subtitles.ass`
+  (x264 crf 18, audio copy) → `/tmp/claude-0/f79v2/out/f79v2-master-untertitel.mp4`. Needs the last full render's shards in `$WORK` (else renders all once, ~1 h). `SKIP_AUDIO=1` reuses the last audio run.
+- Final-pass fixes: `scenes/clips.mjs` (a long role + year no longer collides with ORIGINAL FOOTAGE: the tag drops under the plate), `scenes/hud.mjs` (HUD fades in after a clip instead of popping, C4 ~354.08 s).

@@ -52,7 +52,11 @@ export function clipPlate(ctx, t, T, id, from, m) {
   if (lu > 0) {
     const by = R.y - 30; maskLine(ctx, [[info.name, 0]], R.x, by, 46, rise(lu), { glow: true });
     maskLine(ctx, [[[info.role, info.year].join(' · ').toUpperCase(), 0]], R.x + measure(info.name, 46, true) + 28, by - 4, 22, rise(lu), { serif: false, weight: 600, col: P.halo2, glow: false });
-    maskLine(ctx, [[`ORIGINAL FOOTAGE (${info.src.toUpperCase()})`, .45]], R.x + R.w, by - 4, 22, rise(span(lu, .15, 1)), { serif: false, weight: 600, align: 'right', col: '#ffe7a8', glow: false });
+    // seam fix (final pass): a long role + year ran into the ORIGINAL FOOTAGE tag (C4) -> the tag drops under the plate, right-aligned
+    const roleTxt = [info.role, info.year].join(' · ').toUpperCase(), srcTxt = `ORIGINAL FOOTAGE (${info.src.toUpperCase()})`;
+    const roleEnd = R.x + measure(info.name, 46, true) + 28 + measure(roleTxt, 22, false, 600) * 1.12, srcW = measure(srcTxt, 22, false, 600) * 1.12;
+    const sy = roleEnd + 30 > R.x + R.w - srcW ? R.y + R.h + 50 : by - 4;
+    maskLine(ctx, [[srcTxt, .45]], R.x + R.w, sy, 22, rise(span(lu, .15, 1)), { serif: false, weight: 600, align: 'right', col: '#ffe7a8', glow: false });
   }
   ctx.restore();
 }

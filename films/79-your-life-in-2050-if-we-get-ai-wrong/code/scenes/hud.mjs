@@ -41,6 +41,8 @@ export function hudState(T, R, t) {
   const hide = [...HIDE.filter(([p, q]) => R[p] != null && R[q] != null).map(([p, q]) => [R[p] - .1, R[q]]),
     ...CLIP_IDS.filter((c) => T.clip(c)).map((c) => [T.clip(c).start - .4, T.clip(c).end + .2]), ...(R.END != null ? [[R.END - 1, 1e9]] : [])];
   for (const [x, y] of hide) if (t >= x && t < y) a = 0;
+  // final-pass fix: after a clip the HUD fades back in (it popped in at once after C4, ~354.08 s)
+  for (const c of CLIP_IDS) { const k = T.clip(c); if (k && t >= k.end + .2 && t < k.end + .75) a *= span(t, k.end + .2, k.end + .75); }
   if (a <= 0) return null;
   let year = null, yearFrom = null, yearU = 1; for (const [t0, s, dt] of EV.year) if (t >= t0 + (dt ?? 0) - .05) { yearFrom = year; year = s; yearU = span(t, t0 + (dt ?? 0), t0 + (dt ?? 0) + 1.1); }
   let place = null, placeU = 1; for (const [t0, s] of EV.place) if (t >= t0 - .1) { place = s; placeU = span(t, t0 - .1, t0 + .6); }
