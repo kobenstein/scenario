@@ -1,0 +1,61 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "H: the empty street, the revolver, the four ways"
+ },
+ {
+  "f": "M1",
+  "from_word": "Start with the street",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "WAY 1 loss of control (C2 ducked under the clip)"
+ },
+ {
+  "f": "M2",
+  "from_word": "But what if the machine",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "WAY 2 bioweapon + subscribe 1"
+ },
+ {
+  "f": "M3",
+  "from_word": "Because safeguards cost time",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "WAY 3 race / war"
+ },
+ {
+  "f": "M4",
+  "from_word": "And if nothing goes wrong",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "WAY 4 the slow slide (C4)"
+ },
+ {
+  "f": "M5",
+  "from_word": "Take it from a player",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "who holds the revolver (C6, C3)"
+ },
+ {
+  "f": "M6",
+  "from_word": "Now look at the revolver",
+  "dt": -0.5,
+  "fin": 3.0,
+  "note": "the way out: tension loosens, still cool"
+ },
+ {
+  "f": "M7",
+  "from_word": "It isn't twenty fifty",
+  "dt": -0.6,
+  "fin": 3.0,
+  "fade_end": {
+   "start_before_end": 16.0,
+   "to_before_end": 1.5
+  },
+  "note": "today + ending + #74 teaser: may warm slightly; fades out over the 15 s end screen"
+ }
+]

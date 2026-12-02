@@ -1,0 +1,83 @@
+{
+ "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C6",
+   "kind": "clip",
+   "speaker": "Elon Musk",
+   "role": "CEO xAI",
+   "source": "(iMac cut; see clips-kurz.txt)",
+   "url": "",
+   "src_start": "",
+   "src_end": "",
+   "lower_third": "",
+   "file": "C6-musk.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 8.26,
+   "slot_start": 407.68,
+   "slot_end": 415.94,
+   "sec": "R",
+   "transcript": "But I somewhat reconciled myself to the fact that even if it wasn't going to be good, I'd at least like to be alive to see it happen.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "But I somewhat reconciled myself"
+    ],
+    [
+     2.08,
+     "to the fact that even if it wasn't"
+    ],
+    [
+     4.14,
+     "going to be good, I'd at least"
+    ],
+    [
+     5.95,
+     "like to be alive to see it happen."
+    ]
+   ],
+   "cue_end": 8.21
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate in physics, A.I. researcher",
+   "source": "(iMac cut; see clips-kurz.txt)",
+   "url": "",
+   "src_start": "",
+   "src_end": "",
+   "lower_third": "",
+   "file": "C3-hinton.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 2.96,
+   "slot_start": 463.08,
+   "slot_end": 466.04,
+   "sec": "R",
+   "transcript": "I often say 10 to 20% chance they'll wipe us out.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "I often say 10 to 20% chance"
+    ],
+    [
+     1.64,
+     "they'll wipe us out."
+    ]
+   ],
+   "cue_end": 2.91
+  }
+ ]
+}

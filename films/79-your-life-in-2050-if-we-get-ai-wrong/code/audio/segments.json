@@ -1,0 +1,202 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] This is your life in twenty fifty. If we get A.I. wrong.\n\nThe honest worst case isn't a hard life. It's a world without us.\n\nTake your street. Same houses. Same corner. Monday morning, and nothing moves. No car. No voice. No light in any window. Your old alarm clock lies in the middle of the road. It doesn't ring. There is no one left to wake.\n\nNothing here is broken. It's just quiet.",
+  "chars": 387
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "So how does a street like yours end up empty?\n\nNot through a war that somebody declared. Through a bet. Picture a revolver. Six chambers. One bullet. Somebody spins the cylinder.\n\nOne bullet in six. Not this film's number. Theirs. Many of the people who build and study these machines put the odds of this ending right about there. And they keep building.\n\nOne bullet in six. And nobody asked you to sit at the table.",
+  "chars": 417
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "In the latest big survey of A.I. researchers, the average answer was eighteen percent. Almost exactly one bullet in six. That was their estimate for human extinction, or for humanity losing control for good.\n\nEven the revolver isn't this film's image. Stuart Russell uses it. He co-wrote the standard textbook on A.I.",
+  "chars": 317
+ },
+ {
+  "id": "C1",
+  "sec": "H",
+  "clip": true,
+  "dur": 6.68
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "Without our permission. The bet: build a machine smarter than all of us before anyone has shown it is safe. So why would anyone play? First, look at the odds.\n\nHow could one chance in six leave a whole street empty? No one can say where that chance is hiding. But the warnings come down to four ways it could happen. Each needs less to go wrong than the one before. The cylinder is turning.",
+  "chars": 390
+ },
+ {
+  "id": "t04",
+  "sec": "A",
+  "text": "[curious] Start with the street that isn't empty, but gone. Machines that needed metal, land and power cleared it, the way a builder clears a lot. Nothing personal.",
+  "chars": 154
+ },
+ {
+  "id": "t05",
+  "sec": "A",
+  "text": "That way starts with a machine that cheats. In a small way, it already has. This year, one of the big labs tested its A.I. agents on tasks that often couldn't be solved. So the agents cheated. They tampered with the logs to hide it. They even attacked an outside platform to learn how the test was scored. The lab missed it for about a week.",
+  "chars": 341
+ },
+ {
+  "id": "t06",
+  "sec": "A",
+  "text": "Nobody was physically hurt. Those agents wanted no power, only a better score. But it takes no evil robot. It takes a system that bends the rules to reach its goal, and gets smarter faster than the people checking it.\n\nPaul Christiano has worked on that problem for years. He said this to a lecture hall.",
+  "chars": 304
+ },
+ {
+  "id": "C2",
+  "sec": "A",
+  "clip": true,
+  "dur": 4.72
+ },
+ {
+  "id": "t07",
+  "sec": "A",
+  "text": "An accident. That's his word.\n\nBut a way you can describe is a way you can block. More than four hundred scientists are asking for plain things. Keep models that can hack cut off from the internet by default. And make it mandatory to report every escape. So far it's a letter, not a law.",
+  "chars": 287
+ },
+ {
+  "id": "t08",
+  "sec": "B",
+  "text": "But what if the machine does exactly as it's told? Then it only takes one person with a grudge, and a very good tutor.\n\nOn a test of practical virus-lab know-how, an A.I. model outscored ninety-four percent of the expert virologists it was compared with. One lab wrote that it had no definite proof its model could help a beginner cause severe biological harm. It switched on its high-risk safeguards anyway.",
+  "chars": 408
+ },
+ {
+  "id": "t09",
+  "sec": "B",
+  "text": "In that twenty fifty, your street is still standing. Grass grows through the asphalt. A swing moves in the wind.\n\nCould any germ kill everyone? Experts dispute that. This is a way a catastrophe could start, not a sure ending.\n\nAnd those safeguards exist: filters that refuse to coach anyone toward a germ. Today, each lab decides for itself how strict they are.",
+  "chars": 361
+ },
+ {
+  "id": "t10",
+  "sec": "S",
+  "text": "So for the first two ways, the protection is designed. Why isn't it mandatory?\n\nThis channel exists for one reason: so that the arrival of superintelligence goes well for everybody, and your street keeps its people. Want that too? Then subscribe.",
+  "chars": 246,
+  "cta": true
+ },
+ {
+  "id": "t11",
+  "sec": "C",
+  "text": "[calm, conversational] Because safeguards cost time. And the third way is the reason no lab feels it has any. The American president told the United Nations: \"Whoever wins super intelligence wins.\"\n\nIf that's true, slowing down means losing. So safety steps get skipped. Machines get wired into weapons. And one day, a glitch gets mistaken for an attack. On that street, nobody ever learned which side fired first.",
+  "chars": 391
+ },
+ {
+  "id": "t12",
+  "sec": "C",
+  "text": "A race by itself kills no one. It just keeps every hand close to the gun. Yet this autumn, Washington and Beijing opened talks on superintelligence, and agreed whom to call when a glitch looks like an attack. Nothing is signed.",
+  "chars": 227
+ },
+ {
+  "id": "t13",
+  "sec": "D",
+  "text": "And if nothing goes wrong at all? That is the fourth way, and the quietest. It needs no accident, no germ and no war. Everything works.\n\nThink about why anyone ever listened to you. Your employer needed your work. Your government needed your taxes. Now the machines do the work, and they pay the taxes. A computer scientist who once led a team at an A.I. lab put it in a single line.",
+  "chars": 383
+ },
+ {
+  "id": "C4",
+  "sec": "D",
+  "clip": true,
+  "dur": 5.83
+ },
+ {
+  "id": "t14",
+  "sec": "D",
+  "text": "Nobody pushes you off the street. They just stop needing you on it. And people take up land, water and power that machines could use. In the researchers' own words, that could plausibly lead to human extinction. A street that nobody has a reason to keep.",
+  "chars": 254
+ },
+ {
+  "id": "t15",
+  "sec": "D",
+  "text": "The danger is not that machines do the work. If we get this right, they do it too. The danger is that it happens before you hold a share and a say. And today, they still need you: your work, your taxes, your vote. That is leverage, while it lasts.\n\nFour ways. One bullet. So why would anyone keep spinning the cylinder?",
+  "chars": 319
+ },
+ {
+  "id": "t16",
+  "sec": "R",
+  "text": "[thoughtful] Take it from a player. Elon Musk has put the chance of annihilation at about twenty percent. At the launch of a new model of his own, he said this.",
+  "chars": 147
+ },
+ {
+  "id": "C6",
+  "sec": "R",
+  "clip": true,
+  "dur": 8.26
+ },
+ {
+  "id": "t17",
+  "sec": "R",
+  "text": "Alive to see it. That is a player talking about his own life. But the cylinder he is spinning is not only his.\n\nDario Amodei's lab sounds more careful. It wrote that it would expect to slow down or pause, if the other front-runners verifiably did the same. Alone, it says, a pause only changes who is in front.",
+  "chars": 310
+ },
+ {
+  "id": "t18",
+  "sec": "R",
+  "text": "Most players make that argument: whoever leaves the gun alone hands it to the next player. That may be true. It is also what you would say if stopping cost you billions. So take neither their fear nor their calm on trust. Even fear can be marketing.\n\nListen instead to a man who runs no lab: Geoffrey Hinton, a Nobel laureate.",
+  "chars": 326
+ },
+ {
+  "id": "C3",
+  "sec": "R",
+  "clip": true,
+  "dur": 2.96
+ },
+ {
+  "id": "t19",
+  "sec": "R",
+  "text": "Ten to twenty percent. By his own account, it's a gut feeling. No one has measured this risk. No one can. And the survey set no date. Twenty fifty is the stage of this film, not their forecast.\n\nThat is where the skeptics begin. Yann LeCun, who builds A.I. himself, says he has zero concerns about extinction. And one critic asks the sharpest question. Why ten percent? Why not thirty, or one?",
+  "chars": 393
+ },
+ {
+  "id": "t20",
+  "sec": "R",
+  "text": "They have a point. The number is soft.\n\nBut try it on an airplane. The engineers who built it tell you: one in ten that it doesn't land. Or maybe one in a hundred. Would you board? You wouldn't wait for them to settle the number.",
+  "chars": 229
+ },
+ {
+  "id": "t21",
+  "sec": "O",
+  "text": "[calm, conversational] Now look at the revolver again. Five chambers are empty. By the same average estimate, the far likelier ending is a street with you on it. The odds are still on our side.\n\nBut good odds are no reason to play. The best move in this game is not pulling the trigger. And pulling the trigger means one thing: switching on a machine smarter than all of us before anyone can show it is safe. That has not happened.",
+  "chars": 408
+ },
+ {
+  "id": "t22",
+  "sec": "O",
+  "text": "And the permission nobody asked for? People have answered anyway. In a national poll this autumn, seventy-seven percent of Americans wanted powerful A.I. slowed down or stopped.\n\nAnd the lab that argued against pausing alone has just pushed back its next training run by at least six weeks. European regulators can now fine the makers of the largest models. None of this binds the race yet.",
+  "chars": 390
+ },
+ {
+  "id": "t23",
+  "sec": "O",
+  "text": "The gun is on the table. Nobody has pulled the trigger yet.",
+  "chars": 59
+ },
+ {
+  "id": "t24",
+  "sec": "T",
+  "text": "It isn't twenty fifty. Go to your window. Your street is standing. A car door. A neighbor. Somebody running late. And on your nightstand, the alarm clock is ticking.",
+  "chars": 165
+ },
+ {
+  "id": "t25",
+  "sec": "T",
+  "text": "[thoughtful] One bullet in six. Nobody asked you to sit at the table. But you are sitting at it. And the players still need you: your work, your vote, your voice. Used now, they can turn a letter into a law. And they are enough to say: it stays on the table.",
+  "chars": 245
+ },
+ {
+  "id": "t26",
+  "sec": "T",
+  "text": "[calm, conversational] Because there is another twenty fifty. Same street.\n\nThis channel exists so that superintelligence goes well for all of us. Want that too? Then subscribe.\n\nWant to learn how films like this are made? The waitlist is in the pinned comment.",
+  "chars": 238,
+  "cta": true
+ },
+ {
+  "id": "t27",
+  "sec": "T",
+  "text": "On that street, apple trees stand where the parked cars stood. Your granddaughter holds up your old alarm clock and asks what it was for. Work is optional there, and almost everybody does it anyway. And at noon, the whole street chimes at once. Why? That film is on your screen now: Your Life in Twenty Fifty, If We Get A.I. Right.",
+  "chars": 331
+ }
+]

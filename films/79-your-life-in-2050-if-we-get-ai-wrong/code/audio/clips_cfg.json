@@ -1,0 +1,81 @@
+{
+ "_comment": "Film 79 v2 clip cuts. clips_wav.py looks for <clips_dir>/<file> or, if missing, <clips_dir>/<id>*.mp4|.mov|.wav|.m4a (so just drop the cut clips there named C1*.mp4 ... C6*.mp4). in/out null = automatic cut (first voiced frame - 0.15 s .. last voiced + 0.25 s); set in/out (seconds inside the file) to cut by hand. cues = subtitle lines <= 34 chars (wording AS HEARD, checked by transcription of the cut); align = the same words for the forced alignment. Fill cues/align when the clips are cut, then run clips_json.py (subs.py skips clips without cues).",
+ "C1": {
+  "file": "C1-russell.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Stuart Russell",
+  "role": "Computer scientist, UC Berkeley; co-author of the standard A.I. textbook",
+  "cues": [],
+  "align": "",
+  "source": "",
+  "url": "",
+  "src_start": "",
+  "src_end": "",
+  "lower_third": ""
+ },
+ "C2": {
+  "file": "C2-christiano.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Paul Christiano",
+  "role": "A.I. safety researcher; Hinton Lectures 2026",
+  "cues": [],
+  "align": "",
+  "source": "",
+  "url": "",
+  "src_start": "",
+  "src_end": "",
+  "lower_third": ""
+ },
+ "C4": {
+  "file": "C4-duvenaud.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "David Duvenaud",
+  "role": "Computer scientist, University of Toronto; former Anthropic team lead",
+  "cues": [],
+  "align": "",
+  "source": "",
+  "url": "",
+  "src_start": "",
+  "src_end": "",
+  "lower_third": ""
+ },
+ "C6": {
+  "file": "C6-musk.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Elon Musk",
+  "role": "CEO xAI",
+  "cues": [
+   "But I somewhat reconciled myself",
+   "to the fact that even if it wasn't",
+   "going to be good, I'd at least",
+   "like to be alive to see it happen."
+  ],
+  "align": "but i somewhat reconciled myself to the fact that even if it wasn't going to be good i'd at least like to be alive to see it happen",
+  "source": "(iMac cut; see clips-kurz.txt)",
+  "url": "",
+  "src_start": "",
+  "src_end": "",
+  "lower_third": ""
+ },
+ "C3": {
+  "file": "C3-hinton.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Geoffrey Hinton",
+  "role": "Nobel laureate in physics, A.I. researcher",
+  "cues": [
+   "I often say 10 to 20% chance",
+   "they'll wipe us out."
+  ],
+  "align": "i often say ten to twenty percent chance they'll wipe us out",
+  "source": "(iMac cut; see clips-kurz.txt)",
+  "url": "",
+  "src_start": "",
+  "src_end": "",
+  "lower_third": ""
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "_comment": "Film 79 v2 sound plan, read by mix.py. Sparse on purpose: the voice and the clips carry the film. Motif = the revolver cylinder (spin / click), quiet, ONLY in the gaps between sentences (never under a running sentence): the hook spin, a click at the end of each way, the spin before 'who holds the revolver', the gun set down on the table before today. Beds (wind, distant data-centre hum) are looped, faded and ducked under the voice like the music. Anchors = script phrases (words of timing.json), dt in seconds from the word's start (at='end': from its end). rel = dB against the voice's speaking level; hits are peak-matched. Sources: Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 2 samples each, seeds 7911-7915, prompts in sfx_prompts.json) and sfx-bibliothek (atmo/moor_wind, atmo/dc, atmo/clockwork).",
+ "beds": [
+  {
+   "f": "wind",
+   "what": "wind over the empty street (hook)",
+   "from": "Take your street",
+   "dt": -0.2,
+   "to": "just quiet",
+   "to_at": "end",
+   "to_dt": 0.3,
+   "rel": -29,
+   "fade": 2.0
+  },
+  {
+   "f": "wind",
+   "what": "a swing moves in the wind (way 2)",
+   "from": "In that twenty fifty",
+   "dt": -0.2,
+   "to": "in the wind",
+   "to_at": "end",
+   "to_dt": 0.4,
+   "rel": -28,
+   "fade": 1.5
+  },
+  {
+   "f": "dc",
+   "what": "distant hum: everything works (way 4)",
+   "from": "And if nothing goes wrong",
+   "dt": -0.2,
+   "to": "single line",
+   "to_at": "end",
+   "to_dt": 0.3,
+   "rel": -29,
+   "fade": 2.0
+  }
+ ],
+ "hits": [
+  {
+   "f": "spin_a",
+   "what": "Somebody spins the cylinder (hook)",
+   "word": "spins the cylinder",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -15,
+   "d": 0.9,
+   "fade": 0.4
+  },
+  {
+   "f": "click_a",
+   "what": "one bullet in six: the chamber locks (hook, in the gap)",
+   "word": "sit at the table",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "turn_a",
+   "what": "The cylinder is turning (end of the intro, before way 1)",
+   "word": "cylinder is turning",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -16,
+   "d": 1.2,
+   "fade": 0.4
+  },
+  {
+   "f": "click_b",
+   "what": "end of way 1",
+   "word": "not a law",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "click_a",
+   "what": "end of way 2",
+   "word": "how strict they are",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "click_b",
+   "what": "end of way 3",
+   "word": "Nothing is signed",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "spin_b",
+   "what": "So why would anyone keep spinning the cylinder? (before the revolver chapter)",
+   "word": "keep spinning the cylinder",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -15,
+   "d": 1.1,
+   "fade": 0.4
+  },
+  {
+   "f": "table_a",
+   "what": "The gun is on the table: set down (in the gap before today)",
+   "word": "pulled the trigger yet",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -13,
+   "d": 1.1,
+   "fade": 0.3
+  },
+  {
+   "f": "clock",
+   "what": "the alarm clock ticks into the end screen",
+   "word": "Right",
+   "at": "end",
+   "dt": 0.4,
+   "rel": -15,
+   "d": 14.0,
+   "fade": 4.0,
+   "after": 630
+  }
+ ],
+ "mutes": [],
+ "files": {
+  "wind": "sfx/wind.mp3",
+  "dc": "sfx/dc.mp3",
+  "spin_a": "sfx/spin_a.wav",
+  "spin_b": "sfx/spin_b.wav",
+  "click_a": "sfx/click_a.wav",
+  "click_b": "sfx/click_b.wav",
+  "turn_a": "sfx/turn_a.wav",
+  "table_a": "sfx/table_a.wav",
+  "clock": "sfx/clock.mp3"
+ }
+}
