@@ -21,6 +21,9 @@ export { ROOT };
 const PROV = new URL('./data/provisional_timing.json', import.meta.url).pathname;
 export const TIMING = process.env.TIMING || (fs.existsSync(ROOT + 'audio/timing.json') ? ROOT + 'audio/timing.json' : PROV);
 export const FLY = .55, REV = .7;
+// Jakob 2.12.2026: no flying carrier object between shots (the small paper plane looping across every boundary was annoying). The disc
+// reveal stays; the plane is no longer drawn in flight or on landing. Shots may still show it as an object (h1, h5).
+const CARRIER = false;
 const PRINT = { grain: 14, floor: 4, vig: .5 };
 const CHAPTERS = ['ch_hook', 'ch_b1', 'ch_b2', 'ch_b3'];
 export function cameraFloat(t) {
@@ -65,9 +68,9 @@ class Seq {
       if (ra > 0 && R > 4) { gx.globalCompositeOperation = 'lighter'; const rg = gx.createRadialGradient(cx, cy, Math.max(0, R - fe * .9), cx, cy, R); rg.addColorStop(0, 'rgba(246,238,214,0)'); rg.addColorStop(.75, `rgba(246,238,214,${.14 * ra})`); rg.addColorStop(1, 'rgba(246,238,214,0)'); gx.fillStyle = rg; gx.fillRect(0, 0, W, H); }
       gx.restore();
       // the plane lands: it settles, flattens and opens into the disc's centre during the first part of the reveal
-      if (rev < .4) { const k = rev / .4; gx.save(); paperPlane(gx, cx, cy, 30 * (1 - .6 * k), -.15 * (1 - k), { open: k, a: 1 - k * k, t }); gx.restore(); }
+      if (CARRIER && rev < .4) { const k = rev / .4; gx.save(); paperPlane(gx, cx, cy, 30 * (1 - .6 * k), -.15 * (1 - k), { open: k, a: 1 - k * k, t }); gx.restore(); }
     } else this.draw(gx, cur, t);
-    if (next && (next.tr ?? 'plane') === 'plane' && t > next.a - FLY) {
+    if (CARRIER && next && (next.tr ?? 'plane') === 'plane' && t > next.a - FLY) {
       const v = sio((t - (next.a - FLY)) / FLY), [x0, y0] = cur.out, [x1, y1] = next.in;
       gx.save(); gx.setTransform(1, 0, 0, 1, 0, 0);
       // a faint dotted trail (pencil dots) behind the plane
