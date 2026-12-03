@@ -1,0 +1,6 @@
+{
+ "_comment": "Film 88 Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 0.01 USD/s, 2 samples per job). padlock_a/b (job 1), unlock_a/b (job 2, trimmed to the clicks: unlock_a 0.8-2.5 s, unlock_b 0.45-2.05 s). Files in /tmp/claude-0/f88/audio/sfx, not in the repo.",
+ "padlock": {"duration": 2, "seed": 8801, "negative_prompt": "music, voices, gunshot, explosion, echo", "prompt": "A small metal padlock is snapped shut: one crisp, clean metallic click of the shackle locking, then silence. Close, dry, clean, quiet, no music, no voices, no echo."},
+ "unlock": {"duration": 3, "seed": 8802, "negative_prompt": "music, voices, gunshot, explosion, echo", "prompt": "A key turns slowly in a heavy old lock: two or three soft metallic tumbler clicks, then the lock springs open with one low clunk, then silence. Close, dry, quiet, no music, no voices, no echo."},
+ "library": "atmo/dc.mp3 (distant data-centre hum), akzent/key.mp3 (trimmed 0.4-1.8 s), akzent/shimmer_rings.mp3 from /mnt/project-files/scenario/sfx-bibliothek"
+}
