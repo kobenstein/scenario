@@ -20,6 +20,7 @@ import * as X from '../lib/f79_x2.mjs';
 import * as B from '../lib/f79v2_b2.mjs';
 import { CARD, adCard, xview } from '../lib/f79v2_b3.mjs';
 import { clipPlate } from './clips.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 import { drawD17 } from './c06.mjs';
 import { drawMarketing } from './c08.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, drift, CARM, expoOut, expoIn, quartIO, sineIO } = K;
@@ -116,8 +117,9 @@ export default function c07(T, R) {
     X.WAYS.forEach(([wy, n], i) => {
       const a = span(u, .2 + i * .12, .5 + i * .12) * (1 - span(ret, (3 - i) * .1, .5 + (3 - i) * .1)); if (a <= 0) return;
       const ty = lerp(230, 790, i / 3), tx = 1180;
-      K.scr(ctx, (c) => { c.strokeStyle = rgba(PALE, .7); c.lineWidth = 3; c.lineCap = 'round'; K.strokeIn(c, [[B0[0] + 100, B0[1]], [B0[0] + 260, B0[1]], [tx - 160, ty], [tx - 30, ty]], expoOut(a)); });
-      txt(ctx, wy, tx, ty - 6, a, { size: 24, col: SUB }); txt(ctx, n, tx, ty + 32, a, { size: 34 });
+      K.scr(ctx, (c) => { c.strokeStyle = rgba(PALE, .7); c.lineWidth = 3; c.lineCap = 'round'; K.strokeIn(c, [[B0[0] + 100, B0[1]], [B0[0] + 260, B0[1]], [tx - 200, ty], [tx - 104, ty]], expoOut(a));
+        Wy.icon(c, t, i, tx - 58, ty + 8, 64, { a: expoOut(a) }); });   // each way's signature (lib/f79_ways.mjs)
+      txt(ctx, wy, tx, ty - 6, a, { size: 24, col: Wy.WAY[i].col }); txt(ctx, n, tx, ty + 32, a, { size: 34 });
     });
   }
   function bullet(ctx, t) { const b = bulletAt(t); if (b.a <= 0 || b.s <= 0) return; K.scr(ctx, (c) => Y.bulletSide(c, b.x, b.y, b.s, { ang: b.ang, a: b.a })); }

@@ -65,17 +65,18 @@ export function grade(ctx, mul = '#4a5384', sat = .55, a = 1) {
 // a low cold haze band over the road (air of a dead night), drawn after the grade
 export function nightHaze(ctx, y0 = 520, y1 = 760, a = .22, col = '#2a3266') { K.scr(ctx, (c) => { c.fillStyle = lin(c, 0, y0, 0, y1, [[0, rgba(col, 0)], [.5, rgba(col, a)], [1, rgba(col, 0)]]); c.fillRect(-W, y0, W * 3, y1 - y0); }); }
 // decay on the asphalt of card 2600 (road band 770–1100): cracks, weeds, drifted leaves and paper; called from street50's near()
+// o.pin (street50's out.pin): glue each piece to the one ground (else they slide over the asphalt on camera moves)
 export function decay(ctx, t, L, o = {}) {
-  const r = K.prng(o.seed ?? 77), VPx = 960, hw = (y) => Math.max(0, (y - 560) * 1.35);
+  const r = K.prng(o.seed ?? 77), VPx = 960, hw = (y) => Math.max(0, (y - 560) * 1.35), pin = o.pin || ((u, v, fn) => fn());
   ctx.save();
   for (let k = 0; k < 11; k++) { const y = lerp(800, 1090, r()), s = (y - 560) / 440, x = VPx + (r() * 2 - 1) * hw(y) * .8;
-    ctx.strokeStyle = rgba('#03040f', .55); ctx.lineWidth = Math.max(1, 2.4 * s); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - 60 * s, y + 2 * s); ctx.lineTo(x - 22 * s, y - 5 * s); ctx.lineTo(x + 8 * s, y + 4 * s); ctx.lineTo(x + 46 * s, y - 3 * s); ctx.lineTo(x + 70 * s, y + 1 * s); ctx.stroke();
-    if (k % 2 === 0) grass(ctx, t, x + 10 * s, y + 3 * s, 30 * s, { ...L, grass: mixHex(L.grass, '#5a6648', .35), light: mixHex(L.light, '#6a7458', .3) }, 6, k + 9); }
+    pin(x, y, () => { ctx.strokeStyle = rgba('#03040f', .55); ctx.lineWidth = Math.max(1, 2.4 * s); ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - 60 * s, y + 2 * s); ctx.lineTo(x - 22 * s, y - 5 * s); ctx.lineTo(x + 8 * s, y + 4 * s); ctx.lineTo(x + 46 * s, y - 3 * s); ctx.lineTo(x + 70 * s, y + 1 * s); ctx.stroke();
+    if (k % 2 === 0) grass(ctx, t, x + 10 * s, y + 3 * s, 30 * s, { ...L, grass: mixHex(L.grass, '#5a6648', .35), light: mixHex(L.light, '#6a7458', .3) }, 6, k + 9); }); }
   for (let k = 0; k < 16; k++) { const y = lerp(880, 1100, r()), s = (y - 560) / 440, x = VPx + (r() * 2 - 1) * hw(y) * 1.05 + Math.sin(t * .4 + k) * 6 * s, rot = r() * 3 + Math.sin(t * .6 + k) * .08;
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s * .5);
+    pin(x, y, () => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s * .5);
     if (k % 4 === 0) { ctx.fillStyle = mixHex('#8a90b0', L.shade, .35); ctx.fillRect(-16, -11, 32, 22); ctx.strokeStyle = rgba('#03040f', .35); ctx.lineWidth = 1.5; for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.moveTo(-11, -5 + j * 6); ctx.lineTo(10, -5 + j * 6); ctx.stroke(); } }
     else { ctx.fillStyle = mixHex(k % 3 ? '#6a4a3a' : '#5a4636', L.shade, .3); ctx.beginPath(); ctx.ellipse(0, 0, 14, 7, 0, 0, 7); ctx.fill(); }
-    ctx.restore(); }
+    ctx.restore(); }); }
   ctx.restore();
 }
 // ---------------------------------------------------------------- RACE LANES: n lanes, a ring per lane at x = pos(i) (0..1 along the lane)

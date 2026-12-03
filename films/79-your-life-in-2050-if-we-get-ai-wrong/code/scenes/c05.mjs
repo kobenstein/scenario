@@ -20,6 +20,7 @@ import * as K from '../lib/f79_kit.mjs';
 import * as Y from '../lib/f79_cyl.mjs';
 import * as X from '../lib/f79_x2.mjs';
 import * as B from '../lib/f79v2_b2.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 import { street50, look, alertScreen } from '../lib/f79_street50.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, cam3, aim, camK, project, CARM, AMBER, expoOut, expoIn, quartIO, sineIO } = K;
 const { txt, serif, env, RISK, YOU, REST, SUB, PALE, CREAM } = B;
@@ -53,7 +54,7 @@ function darkStreet(ctx, t, cam, o = {}) {
       K.carmGlow(ctx, w[0] + w[2] / 2, 800, 520, .14 * clamp(chain - 2)); K.carmGlow(ctx, w[0] + w[2] / 2, w[1] + w[3] / 2, 300, .16 * clamp(chain - 2)); } }],
   ];
   out = street50(ctx, t, cam, L, { v: 'dark', alert: al, grade: DARK_GRADE, lamps: true, post,
-    near: (c, tt, oo) => { out = oo; B.decay(c, tt, L, { seed: 31 }); }, focus: o.focus });
+    near: (c, tt, oo) => { out = oo; B.decay(c, tt, L, { seed: 31, pin: oo.pin }); }, focus: o.focus });
   return out;
 }
 export { darkStreet };
@@ -168,9 +169,7 @@ export default function c05(T, R) {
       // ---- the chapter spin (screen space): the HUD cylinder's clone, WAY 3 · Race and war
       const cc = chapterCyl(t, R, T);
       if (cc.on) { const rot = B.hudRot(t, R); K.scr(ctx, (c) => Y.cylinder(c, t, cc.x, cc.y, cc.r, { rot: rot.a, spd: rot.v, loaded: 0, glow: .8 })); }
-      const ti = env(t, t1 + .15, wTime + .15, .55, .45);
-      txt(ctx, 'WAY 3', 880, 380, ti, { size: 28, col: '#ffd6de' });
-      serif(ctx, 'Race and war', 872, 500, 112, ti);
+      const WC = Wy.cards(T, R)[2]; Wy.cardText(ctx, t, 2, WC.txt, WC.txtOut);   // the chapter card WAY 3 OF 4 · Race and war (lib/f79_ways.mjs)
     },
     out: { k: 'fn', lead: .7, dur: 2.9, fn: (ctx, u, dA, dB) => B.portalLin(ctx, u, lastScreen(), dA, dB) },
   };

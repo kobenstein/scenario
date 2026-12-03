@@ -14,6 +14,7 @@ import * as Y from './f79_cyl.mjs';
 import * as X from './f79_x2.mjs';
 import * as S from './f79_street.mjs';
 import { street50, look, grass } from './f79_street50.mjs';
+import { pinned } from './f79_ground.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, rad, lin, prng, project, CARM, AMBER, expoOut, quartIO, sineIO } = K;
 export const PALE = '#b8c4f0', INK = X.INK, RISK = X.RISK, YOU = X.YOU, REST = X.REST;
 export const PALEFIG = { base: '#c9d2f4', lit: '#eef2ff', shade: '#8f9ad0', deep: '#6a74a8', hem: .44 };
@@ -64,21 +65,23 @@ export function grade2050(ctx, a = 1, o = {}) {
 function machineLights(ctx, t, cam, a = 1) {
   K.card(ctx, cam, 7000, () => {
     const top = 668 - 520, by = top + 52, br = .92 + .08 * Math.sin(t * .9);
-    K.carmGlow(ctx, 960, top + 62, 520, .2 * a * br);
-    K.lightBand(ctx, t, 891, by, 1029, by, 6.75, a); K.lightBand(ctx, t, 1029, by, 1071, by + 12.6, 6, a * .8);
+    pinned(ctx, cam, 7000, 960, 668, () => {   // the tower stands in the road: glued to the ground like street50 draws it
+      K.carmGlow(ctx, 960, top + 62, 520, .2 * a * br);
+      K.lightBand(ctx, t, 891, by, 1029, by, 6.75, a); K.lightBand(ctx, t, 1029, by, 1071, by + 12.6, 6, a * .8); });
     const g = (x, base, h, sp = .35) => { const w = h * .9, tr = x - w * .4 + w * .8 * (.5 + .5 * Math.sin(t * sp + x * .01)); ctx.fillStyle = rgba(CARM.hot, .8 + .2 * Math.sin(t * 2 + x)); ctx.fillRect(tr - 3, base - h + h * .09, 6, 3); K.carmGlow(ctx, tr, base - h + h * .09, 16, .25 * a); };
     g(1250, 600, 230);
   });
   K.card(ctx, cam, 4200, () => {
     const h = 150, x = 600, base = 712, hx = x + h * .15, hy = base - h + h * .03;
+    pinned(ctx, cam, 4200, 600, 712, () => {   // the grid lamp, its pool and cable (glued to the ground like street50 draws them)
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     ctx.fillStyle = lin(ctx, 0, hy, 0, base, [[0, rgba('#ffb8c8', .26 * a)], [1, rgba(CARM.hot, .03 * a)]]);
     ctx.beginPath(); ctx.moveTo(hx - 4.5, hy); ctx.lineTo(hx + 4.5, hy); ctx.lineTo(hx + h * .26, base + 6); ctx.lineTo(hx - h * .26, base + 6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = rad(ctx, hx, base + 4, h * .3, [[0, rgba(CARM.hot, .16 * a)], [1, rgba(CARM.hot, 0)]]); ctx.beginPath(); ctx.ellipse(hx, base + 4, h * .3, h * .07, 0, 0, 7); ctx.fill();
     ctx.restore();
     ctx.fillStyle = mixHex('#ffe3ea', '#ffffff', .4); ctx.fillRect(hx - 4.5, hy - 1.5, 9, 2.4); K.carmGlow(ctx, hx, hy, 34, .38 * a);
-    ctx.strokeStyle = rgba(CARM.hot, .6 * a); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(600, 712); ctx.quadraticCurveTo(780, 730, 960, 690); ctx.stroke();
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, 664, 0, 760, [[0, rgba(CARM.hot, 0)], [1, rgba(CARM.hot, .07 * a)]]); ctx.fillRect(280, 664, 1360, 96); ctx.restore();
+    ctx.strokeStyle = rgba(CARM.hot, .6 * a); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(600, 712); ctx.quadraticCurveTo(780, 730, 960, 690); ctx.stroke(); });
+    pinned(ctx, cam, 4200, 960, 760, () => { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, 664, 0, 760, [[0, rgba(CARM.hot, 0)], [1, rgba(CARM.hot, .07 * a)]]); ctx.fillRect(280, 664, 1360, 96); ctx.restore(); });
     const w = 300 * .9, tr = 330 - w * .4 + w * .8 * (.5 + .5 * Math.sin(t * .35 + 3.3)); ctx.fillStyle = rgba(CARM.hot, .9); ctx.fillRect(tr - 3, 668 - 300 + 27, 6, 3); K.carmGlow(ctx, tr, 668 - 273, 20, .3 * a);
   });
 }
@@ -110,8 +113,9 @@ function decayNear(ctx, t, L, v, out) {
   ctx.strokeStyle = rgba('#05060f', .8); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-200, 470); ctx.quadraticCurveTo(700, 720 + Math.sin(t * .6) * 6, 1500, 520); ctx.stroke();
   ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-200, 500); ctx.quadraticCurveTo(820, 790 + Math.sin(t * .5 + 1) * 8, 1700, 560); ctx.stroke();
   const r = prng(77);
-  for (let k = 0; k < 22; k++) { const x = -150 + r() * 2200, y = 1065 + r() * 50; ctx.fillStyle = mixHex(k % 2 ? '#5a4a3a' : '#40384a', L.shade, .3); ctx.beginPath(); ctx.ellipse(x, y, 10 + r() * 8, 4, r() * 3, 0, 7); ctx.fill(); }
-  if (v === 'overgrown') for (let k = 0; k < 14; k++) grass(ctx, t, 30 + k * 150 + (k % 3) * 30, 1102, 120 + (k % 4) * 30, { ...L, grass: mixHex(L.grass, '#8a8a6a', .35), light: mixHex(L.light, '#9a9a7a', .2) }, 10, k + 90);
+  const pin = out?.pin || ((u, vv, fn) => fn());   // street50's pin: glue a design point of card 2600 to the ground
+  for (let k = 0; k < 22; k++) { const x = -150 + r() * 2200, y = 1065 + r() * 50, rw = 10 + r() * 8, ro = r() * 3; pin(x, y, () => { ctx.fillStyle = mixHex(k % 2 ? '#5a4a3a' : '#40384a', L.shade, .3); ctx.beginPath(); ctx.ellipse(x, y, rw, 4, ro, 0, 7); ctx.fill(); }); }
+  if (v === 'overgrown') for (let k = 0; k < 14; k++) { const gx = 30 + k * 150 + (k % 3) * 30; pin(gx, 1102, () => grass(ctx, t, gx, 1102, 120 + (k % 4) * 30, { ...L, grass: mixHex(L.grass, '#8a8a6a', .35), light: mixHex(L.light, '#9a9a7a', .2) }, 10, k + 90)); }
 }
 // the whole 2050 way-street. o passes through to street50 (gone, swing, cam…); o.grade (0..1, default 1); o.lights (machine light 0..1)
 export function street2050(ctx, t, cam, v, o = {}) {
@@ -130,7 +134,9 @@ export function street2050(ctx, t, cam, v, o = {}) {
 }
 // the swing (way 2) drawn with more body: ropes, a plank with a shadow, slight twist (it is the wow V.08)
 function swingSeat(ctx, t, out, L) {
-  if (!out.swing) return; const [sx, sy] = out.swing, a = .32 * Math.sin(t * 1.55) + .06 * Math.sin(t * 3.7 + 1), len = 210, x0 = sx - Math.sin(a) * len, y0 = sy - Math.cos(a) * len;
+  if (!out.swing) return;
+  if (out.pin && out.swingPin && !out._sw) { out._sw = 1; out.pin(out.swingPin[0], out.swingPin[1], () => swingSeat(ctx, t, out, L)); out._sw = 0; return; }
+  const [sx, sy] = out.swing, a = .32 * Math.sin(t * 1.55) + .06 * Math.sin(t * 3.7 + 1), len = 210, x0 = sx - Math.sin(a) * len, y0 = sy - Math.cos(a) * len;
   ctx.save(); ctx.strokeStyle = mixHex('#a8987a', L.shade, .3); ctx.lineWidth = 3.5;
   for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x0 + k * len * .14, y0); ctx.lineTo(sx + k * len * .15, sy); ctx.stroke(); }
   ctx.translate(sx, sy); ctx.rotate(a * .6); ctx.fillStyle = mixHex('#6a4a34', L.light, .12); ctx.beginPath(); ctx.roundRect(-len * .21, -6, len * .42, 13, 3); ctx.fill();

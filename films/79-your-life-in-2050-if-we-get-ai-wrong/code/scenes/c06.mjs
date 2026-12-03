@@ -21,6 +21,7 @@ import * as K from '../lib/f79_kit.mjs';
 import * as Y from '../lib/f79_cyl.mjs';
 import * as X from '../lib/f79_x2.mjs';
 import * as B from '../lib/f79v2_b2.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 import * as Q from '../lib/f74q_kit.mjs';
 import * as QS from '../lib/f74q_street.mjs';
 import { street50, look, peopleSpots, resident } from '../lib/f79_street50.mjs';
@@ -38,7 +39,7 @@ export function fadeStreet(ctx, t, cam, o = {}) {
   const night = o.night ?? 0, L = look('fading', lerp(19.9, 21.4, night));
   const you = o.you ?? 0;   // 0 present … 1 gone (pale outline in between)
   return street50(ctx, t, cam, L, { v: 'fading', people: o.people ?? 12, fade: o.fade, lamps: false, grade: FADE_GRADE(night), fore: false,
-    near: (c, tt) => { for (const [x, y, s, dir] of podsAt(tt, PODS)) K.pod(c, x, y, s, L, { dir, crates: true, t: tt }); if (o.near) o.near(c, tt); },
+    near: (c, tt, oo) => { for (const [x, y, s, dir] of podsAt(tt, PODS)) oo.pin(x, y, () => K.pod(c, x, y, s, L, { dir, crates: true, t: tt })); if (o.near) o.near(c, tt, oo); },   // pods glued to the one ground (lib/f79_ground.mjs)
     focus: (c, tt) => { if (o.youShow !== false && you < 1) {
       if (you < .6) { c.save(); c.globalAlpha *= 1 - span(you, 0, .6); K.you(c, tt, YOU_AT[0], YOU_AT[1], YOU_AT[2], { look: .15 * Math.sin(tt * .4) }); c.restore(); }
       const g = Math.sin(Math.PI * span(you, .05, 1)) * .85; if (g > .01) { c.save(); c.globalAlpha *= g; K.figureRaw(c, YOU_AT[0], YOU_AT[1] - 8 * span(you, .3, 1), YOU_AT[2], { look: 0 }, B.PALEFIG, false); c.restore(); } }
@@ -108,10 +109,8 @@ export default function c06(T, R) {
       K.dusk(ctx, t, { glow: [W * .45, H * .42] });
       const rot = B.hudRot(t, R), g = expoOut(span(t, d1 - .4, d1 + .5));
       K.scr(ctx, (c) => Y.cylinder(c, t, CH.x, CH.y, CH.r * lerp(.7, 1, g), { rot: rot.a, spd: rot.v, loaded: 0, glow: .8 }));
-      const ti = env(t, d1 + .25, d2 + 1, .55, .4);
-      txt(ctx, 'WAY 4', 880, 380, ti, { size: 28, col: '#ffd6de' });
-      serif(ctx, 'The slow slide', 872, 500, 112, ti);
-      txt(ctx, 'IF NOTHING GOES WRONG AT ALL', 880, 580, env(t, G('wrong', 'D.01') - .2, d2 + 1, .5, .4), { size: 26, col: SUB });
+      const WC = Wy.cards(T, R)[3];   // the chapter card WAY 4 OF 4 · The slow slide (lib/f79_ways.mjs)
+      Wy.cardText(ctx, t, 3, WC.txt, WC.txtOut, { sub: 'IF NOTHING GOES WRONG AT ALL', subAt: G('wrong', 'D.01') - .2 });
     },
     out: { k: 'iris', c: (t) => chamberIris(t), lead: .55, dur: 1.5, pushA: .6, rim: '#b8c4f0' },
   };

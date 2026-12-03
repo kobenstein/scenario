@@ -16,6 +16,7 @@
 import * as K from './f79_kit.mjs';
 import * as S from './f79_street.mjs';
 import * as Q from './f74q_kit.mjs';
+import * as G from './f79_ground.mjs';
 const { W, H, rgba, mixHex, clamp, lerp, span, rad, lin, prng, CARM, AMBER } = K;
 export const VP = [960, 560];
 const hw = (y) => Math.max(0, (y - VP[1]) * 1.35);
@@ -36,31 +37,9 @@ export function look(v = 'empty', h) {
   L.v = v; return L;
 }
 // ---------------------------------------------------------------- pieces
-function roadBand(ctx, t, y0, y1, L, o) {
-  K.band(ctx, y0, y1 + 2, mixHex(L.grass, L.walk, .45), mixHex(L.grass, L.walk, .25));
-  const a0 = hw(y0), a1 = hw(y1 + 2), pav = 1.32;
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.walk, L.haze, .3)], [1, L.walk]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0 * pav, y0); ctx.lineTo(VP[0] + a0 * pav, y0); ctx.lineTo(VP[0] + a1 * pav, y1 + 2); ctx.lineTo(VP[0] - a1 * pav, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.road, L.haze, .35)], [1, L.road]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0, y0); ctx.lineTo(VP[0] + a0, y0); ctx.lineTo(VP[0] + a1, y1 + 2); ctx.lineTo(VP[0] - a1, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = rgba('#e8eefc', .18); ctx.lineWidth = 2; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(VP[0] + s * a0, y0); ctx.lineTo(VP[0] + s * a1, y1 + 2); ctx.stroke(); }
-  ctx.strokeStyle = rgba('#e8eefc', L.v === 'overgrown' ? .12 : .22); ctx.lineWidth = Math.max(1, (y1 - VP[1]) * .006); ctx.setLineDash([14, 22]); ctx.beginPath(); ctx.moveTo(VP[0], y0); ctx.lineTo(VP[0], y1); ctx.stroke(); ctx.setLineDash([]);
-  const bays = [];
-  for (const s of [-1, 1]) for (let y = y0; y < y1; y += Math.max(10, (y - VP[1]) * .42)) {
-    const yb = Math.min(y1, y + Math.max(8, (y - VP[1]) * .3)), xa = VP[0] + s * hw(y) * .97, xb = VP[0] + s * hw(yb) * .97, xc = VP[0] + s * hw(yb) * .78, xd = VP[0] + s * hw(y) * .78;
-    bays.push({ x: (xa + xb + xc + xd) / 4, y: (y + yb) / 2, s: ((y + yb) / 2 - VP[1]) / 440, side: s, q: [xa, y, xb, yb, xc, xd] });
-  }
-  if (L.v === 'overgrown') cracks(ctx, t, y0, y1, L, o.seed ?? 3); else if (L.v === 'empty' && o.decay !== false) cracks(ctx, t, y0, y1, L, o.seed ?? 5, 4, .55);
-  return bays;
-}
-function cracks(ctx, t, y0, y1, L, seed, n = 9, gk = 1) {   // cracks in the asphalt with grass growing through them (way 2: many; the hook: a few, small)
-  const r = prng(seed + Math.round(y0));
-  for (let k = 0; k < n; k++) {
-    const y = lerp(y0, y1, r()), s = (y - VP[1]) / 440, x = VP[0] + (r() * 2 - 1) * hw(y) * .7;
-    ctx.strokeStyle = rgba('#0a0f30', .45); ctx.lineWidth = Math.max(1, 2 * s); ctx.beginPath(); ctx.moveTo(x - 40 * s, y); ctx.lineTo(x - 10 * s, y - 4 * s); ctx.lineTo(x + 22 * s, y + 3 * s); ctx.lineTo(x + 50 * s, y - 2 * s); ctx.stroke();
-    grass(ctx, t, x, y, 34 * s * gk, L, 5, seed + k);
-  }
-}
+// the road no longer lives on the cards: G.ground paints it once per frame (one continuous surface, lib/f79_ground.mjs).
+// roadBand(Z) only hands each card the bays of its own stretch (for what stands in them), laid out once on the ground.
+function roadBand(Z) { return G.bays(600, 1500).filter((b) => G.cardOf(b.y) === Z); }
 export function grass(ctx, t, x, y, h, L, n = 7, seed = 1) {   // a tuft of blades that sway in the wind
   if (h < 2) return; const r = prng(seed * 31 + 7);
   for (let i = 0; i < n; i++) {
@@ -69,17 +48,15 @@ export function grass(ctx, t, x, y, h, L, n = 7, seed = 1) {   // a tuft of blad
     ctx.beginPath(); ctx.moveTo(bx - bh * .06, y); ctx.quadraticCurveTo(bx + sw * .4, y - bh * .5, bx + sw, y - bh); ctx.quadraticCurveTo(bx + sw * .3 + bh * .03, y - bh * .5, bx + bh * .06, y); ctx.closePath(); ctx.fill();
   }
 }
-function bayLife(ctx, t, bays, L, o) {
-  for (const b of bays) {
-    const [xa, y, xb, yb, xc, xd] = b.q;
-    if (L.v === 'overgrown') { grass(ctx, t, b.x, b.y + 4 * b.s, 46 * b.s, L, 8, Math.round(b.x)); continue; }
-    if (L.v === 'today' && prng(Math.round(b.x * 3 + b.y))() < .62) { carRear(ctx, b.x, b.y + 6 * b.s, b.s, ['#8a3a3a', '#3a5a8a', '#c8c2b0', '#2a2e44', '#6a7a5a'][Math.round(b.x + b.y) % 5], L); continue; }
+function bayLife(ctx, t, bays, L, o, cam, Z) {
+  for (const b of bays) G.pinned(ctx, cam, Z, b.x, b.y, () => {
+    if (L.v === 'overgrown') { grass(ctx, t, b.x, b.y + 4 * b.s, 46 * b.s, L, 8, Math.round(b.x)); return; }
+    if (L.v === 'today' && prng(Math.round(b.x * 3 + b.y))() < .62) { carRear(ctx, b.x, b.y + 6 * b.s, b.s, ['#8a3a3a', '#3a5a8a', '#c8c2b0', '#2a2e44', '#6a7a5a'][Math.round(b.x + b.y) % 5], L); return; }
     if (L.v === 'empty' && o.decay !== false) { const rr = prng(Math.round(b.x * 5 + b.y)); if (rr() < .5) { ctx.fillStyle = mixHex('#5a5068', L.shade, .3);   // leaf drifts against the kerb
       for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.ellipse(b.x + b.side * 30 * b.s + (rr() - .5) * 60 * b.s, b.y + 8 * b.s + rr() * 6 * b.s, 9 * b.s, 3.5 * b.s, rr() * 3, 0, 7); ctx.fill(); } }
       if (rr() < .35) grass(ctx, t, b.x + b.side * 40 * b.s, b.y + 10 * b.s, 22 * b.s, L, 5, Math.round(b.x)); }
-    ctx.strokeStyle = rgba('#e8eefc', .1); ctx.lineWidth = Math.max(1, 1.5 * b.s); ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, yb); ctx.moveTo(xd, y); ctx.lineTo(xc, yb); ctx.stroke();   // the old painted bay
-    if (o.ghostCars) S.inkCarRear(ctx, b.x, b.y + 6 * b.s, b.s, o.ghostCars);
-  }
+    if (o.ghostCars) S.inkCarRear(ctx, b.x, b.y + 6 * b.s, b.s, o.ghostCars);   // (the painted bay lines are on the ground: G.ground)
+  });
 }
 export function carRear(ctx, x, base, s, col, L) {   // a parked car of today seen from behind (filled, flat)
   const w = 190 * s, h = 140 * s; K.shadowEl(ctx, x, base, w * .55, L, .3);
@@ -165,14 +142,17 @@ export function street50(ctx, t, cam, L, o = {}) {
   const v = o.v || L.v || 'empty', out = {}, hl = o.hl || (() => 0), gone = typeof o.gone === 'function' ? o.gone : () => o.gone ?? (v === 'machine' ? 1 : 0);
   const lit = v === 'today' ? .35 : 0, people = o.people ?? (v === 'fading' || v === 'today' ? 12 : 0), fade = o.fade || (() => 0);
   const HL = (g, a) => { if (!a || a <= 0 || !g) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(L.light, .2 * a); ctx.fillRect(g.x, g.base - g.h, g.w, g.h); ctx.restore(); };
-  const tree = (x, base, s, i) => (v === 'machine' ? stump(ctx, x, base, s, L) : K.tree(ctx, t, x, base, s, L, { wind: v === 'overgrown' ? 1.6 : 1 }));
+  // everything standing on the ground keeps its card (size, draw order, grade) but its foot is glued to the one ground (G.pinned)
+  const P = (Z, u, vv, fn) => G.pinned(ctx, cam, Z, u, vv, fn);
+  out.cam = cam; out.pin = (u, vv, fn, Z = 2600) => P(Z, u, vv, fn);
+  const tree = (x, base, s, i, Z) => P(Z, x, base, () => (v === 'machine' ? stump(ctx, x, base, s, L) : K.tree(ctx, t, x, base, s, L, { wind: v === 'overgrown' ? 1.6 : 1 })));
   const y50 = v !== 'today', ajar = o.ajar ?? (v === 'empty' ? [6, 2] : []);
   const house = (i, x, base, w, h, ho) => { if (v === 'empty' && ho.col) ho = { ...ho, col: mixHex(ho.col, '#1a1f42', .38) };
     const g = v === 'machine' ? frameHouse(ctx, t, x, base, w, h, L, gone(i), ho) : K.house(ctx, x, base, w, h, L, { lit, ...ho });
     if (y50 && v !== 'machine' && g) darkHouse(ctx, t, g, L, i, ajar.includes(i)); HL(g, hl(i));
     if (v === 'overgrown') vines(ctx, t, g, L, .7, i); if (v === 'dark' && o.alert && (i === 4 || i === 7)) alertScreen(ctx, t, g.win?.[0]?.[0] ?? g.x, g.win?.[0]?.[1] ?? g.base - g.h * .7, g.win?.[0]?.[2] ?? 30, g.win?.[0]?.[3] ?? 24, o.alert * .8, { label: false }); return g; };
-  const folks = (Z) => { PEOPLE.forEach(([pz, x, y, h, d], i) => { if (pz !== Z || i >= people) return; const wx = o.walk ? x + d * ((t * 22 + i * 37) % 160) * (Z === 2600 ? 1 : .6) : x; resident(ctx, t, i, wx, y, h, fade(i), { walk: o.walk ? K.walkPh(t, .5) + i : undefined, dir: d }); }); };
-  const ghosts = (Z) => { if (!o.ghostPeople) return; ctx.save(); ctx.globalAlpha *= o.ghostPeople; PEOPLE.forEach(([pz, x, y, h, d], i) => { if (pz === Z) K.figureRaw(ctx, x, y, h, { dir: d, walk: K.walkPh(t, .4) + i }, { base: '#c9d2f4', lit: '#eef2ff', shade: '#8f9ad0', deep: '#6a74a8', hem: .44 }, false); }); ctx.restore(); };
+  const folks = (Z) => { PEOPLE.forEach(([pz, x, y, h, d], i) => { if (pz !== Z || i >= people) return; const wx = o.walk ? x + d * ((t * 22 + i * 37) % 160) * (Z === 2600 ? 1 : .6) : x; P(Z, wx, y, () => resident(ctx, t, i, wx, y, h, fade(i), { walk: o.walk ? K.walkPh(t, .5) + i : undefined, dir: d })); }); };
+  const ghosts = (Z) => { if (!o.ghostPeople) return; ctx.save(); ctx.globalAlpha *= o.ghostPeople; PEOPLE.forEach(([pz, x, y, h, d], i) => { if (pz === Z) P(Z, x, y, () => K.figureRaw(ctx, x, y, h, { dir: d, walk: K.walkPh(t, .4) + i }, { base: '#c9d2f4', lit: '#eef2ff', shade: '#8f9ad0', deep: '#6a74a8', hem: .44 }, false)); }); ctx.restore(); };
   K.stage(ctx, cam, [
     [40000, () => { K.sky(ctx, t, L, { horizon: 600, sunAt: o.sunAt, clouds: v === 'dark' ? 0 : 3, sunR: 40, sun: v !== 'dark' });
       if (v === 'dark') { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, 380, 0, 640, [[0, rgba(CARM.deep, 0)], [1, rgba(CARM.haze, .18 * (o.alert ?? 1))]]); ctx.fillRect(-1600, 380, W + 3200, 300); ctx.restore(); } }],
@@ -180,37 +160,40 @@ export function street50(ctx, t, cam, L, o = {}) {
       if (v === 'dark') skyline(ctx, t, L);
       if (o.mast ?? v === 'empty') mast(ctx, t, 1230, 596, 300, L);
       K.hills(ctx, 590, 40, null, 4, { grad: [K.hz(mixHex(L.leafS, L.shade, .3), 16000, L), K.hz(L.leafS, 12000, L)] });
+      G.farField(ctx, L, 592);   // the land below the hills runs on in the colour of the street's far end (no flat band when the camera rises)
       if (v === 'machine') { S.machineLand(ctx, t, 420, 1500, 586, L, 1); for (const [x, h] of [[520, 120], [1400, 140]]) gantry(ctx, t, x, 590, h, L, { load: .6, panel: false }); }
       if (v === 'dark' && o.alert) alertScreen(ctx, t, 900, 470, 120, 80, o.alert, { label: 'ALERT' });
     }],
+    [15500, () => G.ground(ctx, cam, L, { v0: 600, kerbA: .18, dash: v === 'overgrown' ? .12 : .22, bayLine: .1,
+      decal: (c, cm) => { if (v === 'overgrown') G.groundCracks(c, cm, t, L, grass, { seed: o.seed ?? 3, n: 26 }); else if (v === 'empty' && o.decay !== false) G.groundCracks(c, cm, t, L, grass, { seed: o.seed ?? 5, n: 11, gk: .55 }); } })],
     [7000, () => {
-      const bays = roadBand(ctx, t, 600, 668, L, o);
+      const bays = roadBand(7000);
       [[470, 1], [620, 1], [1170, -1], [1320, -1]].forEach(([x, side], i) => house(i, x, 600, 140, 120, { col: K.hz(['#a89aa6', '#9c8aa0', '#8e98a6', '#a2949c'][i], 7000, L), side, t }));
-      for (const x of [760, 1150]) tree(x, 606, .32, 0);
-      bayLife(ctx, t, bays, L, o);
-      if (v === 'machine') { S.tower(ctx, t, 960, 668, 150, 520, L, { wake: o.towerWake }); gantry(ctx, t, 1250, 600, 230, L, { load: .7 }); }
+      for (const x of [760, 1150]) tree(x, 606, .32, 0, 7000);
+      bayLife(ctx, t, bays, L, o, cam, 7000);
+      if (v === 'machine') { P(7000, 960, 668, () => S.tower(ctx, t, 960, 668, 150, 520, L, { wake: o.towerWake })); gantry(ctx, t, 1250, 600, 230, L, { load: .7 }); }
       ghosts(7000); folks(7000);
     }],
     [4200, () => {
-      const bays = roadBand(ctx, t, 650, 790, L, o);
+      const bays = roadBand(4200);
       const g1 = house(4, 330, 668, 230, 200, { col: '#9a8aa0', side: 1, t }), g2 = house(5, 1330, 668, 230, 200, { col: '#8a8aa6', side: -1, t }); out.mid = [g1, g2];
-      for (const x of [650, 1250]) tree(x, 690, .55, 1);
-      if (v === 'machine') { S.fence(ctx, t, 280, 1640, 760, 96, L, { glow: 1 }); gridLamp(ctx, t, 600, 712, 150, L, 1);
-        ctx.strokeStyle = rgba(CARM.hot, .55); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(600, 712); ctx.quadraticCurveTo(780, 730, 960, 690); ctx.stroke(); gantry(ctx, t, 330, 668, 300, L, { load: .8 }); }
-      else if (o.lamps !== false) { const lo = v === 'today' || v === 'fading' ? null : 0; S.lamp(ctx, t, 600, 712, 150, L, 1, lo); S.lamp(ctx, t, 1320, 712, 150, L, -1, lo); }
-      bayLife(ctx, t, bays, L, o);
+      for (const x of [650, 1250]) tree(x, 690, .55, 1, 4200);
+      if (v === 'machine') { P(4200, 960, 760, () => S.fence(ctx, t, 280, 1640, 760, 96, L, { glow: 1 })); P(4200, 600, 712, () => { gridLamp(ctx, t, 600, 712, 150, L, 1);
+        ctx.strokeStyle = rgba(CARM.hot, .55); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(600, 712); ctx.quadraticCurveTo(780, 730, 960, 690); ctx.stroke(); }); gantry(ctx, t, 330, 668, 300, L, { load: .8 }); }
+      else if (o.lamps !== false) { const lo = v === 'today' || v === 'fading' ? null : 0; P(4200, 600, 712, () => S.lamp(ctx, t, 600, 712, 150, L, 1, lo)); P(4200, 1320, 712, () => S.lamp(ctx, t, 1320, 712, 150, L, -1, lo)); }
+      bayLife(ctx, t, bays, L, o, cam, 4200);
       ghosts(4200); folks(4200);
     }],
     [2600, () => {
-      const bays = roadBand(ctx, t, 770, 1100, L, o);
+      const bays = roadBand(2600);
       const yours = house(6, -330, 800, 560, 470, { col: '#a2928a', side: 1, door: 'yellow', doorCol: 1, t, roofH: 190 });
       const across = house(7, 1640, 800, 560, 440, { col: '#8e98a0', side: -1, t, roofH: 180, doorCol: 1 });
       out.yours = yours; out.across = across;
-      const tr = [tree(420, 860, 1.05, 2), tree(1530, 860, 1.05, 3)];
-      if (v === 'overgrown' && tr[1]) out.swing = swing(ctx, t, tr[1][0] - 40, tr[1][1] + 60, 210, L, o.swing ?? 1);
-      if (o.lamps !== false && v !== 'machine') S.lamp(ctx, t, 260, 880, 420, L, 1, v === 'today' || v === 'fading' ? null : 0);   // 2050: no light anywhere (the hook)
-      bayLife(ctx, t, bays, L, o);
-      if (v === 'overgrown') for (let k = 0; k < 10; k++) grass(ctx, t, 80 + k * 190, 1100, 70, L, 9, k + 40);
+      const tr = [tree(420, 860, 1.05, 2, 2600), tree(1530, 860, 1.05, 3, 2600)];
+      if (v === 'overgrown' && tr[1]) { out.swing = P(2600, 1530, 860, () => swing(ctx, t, tr[1][0] - 40, tr[1][1] + 60, 210, L, o.swing ?? 1)); out.swingPin = [1530, 860]; }
+      if (o.lamps !== false && v !== 'machine') P(2600, 260, 880, () => S.lamp(ctx, t, 260, 880, 420, L, 1, v === 'today' || v === 'fading' ? null : 0));   // 2050: no light anywhere (the hook)
+      bayLife(ctx, t, bays, L, o, cam, 2600);
+      if (v === 'overgrown') for (let k = 0; k < 10; k++) P(2600, 80 + k * 190, 1100, () => grass(ctx, t, 80 + k * 190, 1100, 70, L, 9, k + 40));
       ghosts(2600); folks(2600);
       if (o.near) o.near(ctx, t, out);
     }],
@@ -220,12 +203,14 @@ export function street50(ctx, t, cam, L, o = {}) {
       ctx.restore();
       for (const [Z, fn] of [...(o.post || []), ...((o.mast ?? v === 'empty') ? [[16000, () => mastBand(ctx, t, 1230, 596, 300)]] : [])]) K.card(ctx, cam, Z, () => fn(ctx, t)); }],
     [1700, () => {
-      for (const p of o.pods || []) K.pod(ctx, p.x, p.y, p.s ?? .95, L, { dir: p.dir ?? -1, crates: p.crates ?? true, t, status: v !== 'today' });
+      for (const p of o.pods || []) P(1700, p.x, p.y, () => K.pod(ctx, p.x, p.y, p.s ?? .95, L, { dir: p.dir ?? -1, crates: p.crates ?? true, t, status: v !== 'today' }));
       if (o.clock) { const c = o.clock; out.clock = [c.x, c.y - 30 * (c.s ?? 1)];
         ctx.fillStyle = rgba(L.ink, .35); ctx.beginPath(); ctx.ellipse(c.x + 10, c.y + 4, 92 * (c.s ?? 1), 14 * (c.s ?? 1), 0, 0, 7); ctx.fill();
-        S.alarmClock(ctx, t, c.x, c.y - 52 * (c.s ?? 1), c.s ?? 1, { rot: c.rot ?? -1.38, ring: c.ring ?? 0, hh: c.hh, mm: c.mm }); }
+        // 2050: the clock lies in the same cold dead light as the street (graded like it: drained, dimmed, cooled; a faint dull brass left)
+        const cg = o.clockGrade === undefined ? (v === 'today' ? null : CLOCK_GRADE) : o.clockGrade;
+        graded(ctx, cg, (cx) => S.alarmClock(cx, t, c.x, c.y - 52 * (c.s ?? 1), c.s ?? 1, { rot: c.rot ?? -1.38, ring: c.ring ?? 0, hh: c.hh, mm: c.mm })); }
       if (o.leaves) leaves(ctx, t, L, o.leaves);
-      if (o.youAt) K.you(ctx, t, o.youAt[0], o.youAt[1], o.youAt[2] ?? 230, { walk: o.youWalk, dir: o.youDir ?? 1, look: o.youLook });
+      if (o.youAt) P(1700, o.youAt[0], o.youAt[1], () => K.you(ctx, t, o.youAt[0], o.youAt[1], o.youAt[2] ?? 230, { walk: o.youWalk, dir: o.youDir ?? 1, look: o.youLook }));
       if (o.focus) o.focus(ctx, t, out);
     }],
     [1150, () => { if (o.fore === false) return; o.foreFn ? o.foreFn(ctx, t) : null; }],
@@ -241,6 +226,20 @@ function leaves(ctx, t, L, a) {   // a few leaves drifting over the asphalt (the
 }
 
 // ---------------------------------------------------------------- 2050 look helpers
+// the grade of the clock lying in the 2050 road (coordinator 3.12.: it popped out of the cold street): saturation, brightness, cold veil
+export const CLOCK_GRADE = { sat: .3, bri: .74, tint: '#56608e', a: .26 };
+let OFF = null;
+// draw fn(ctx) graded as one object (offscreen, so the street behind it is not graded twice); g null = draw as is
+export function graded(ctx, g, fn) {
+  if (!g) return fn(ctx);
+  const cw = ctx.canvas?.width ?? W, ch = ctx.canvas?.height ?? H;
+  if (!OFF || OFF.width !== cw || OFF.height !== ch) OFF = ctx.canvas.constructor ? new ctx.canvas.constructor(cw, ch) : null;
+  if (!OFF) return fn(ctx);
+  const ox = OFF.getContext('2d'); ox.setTransform(1, 0, 0, 1, 0, 0); ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1; ox.filter = 'none'; ox.clearRect(0, 0, cw, ch);
+  ox.setTransform(ctx.getTransform()); fn(ox);
+  ox.setTransform(1, 0, 0, 1, 0, 0); ox.globalCompositeOperation = 'source-atop'; ox.fillStyle = rgba(g.tint, g.a); ox.fillRect(0, 0, cw, ch); ox.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = `saturate(${g.sat}) brightness(${g.bri})`; ctx.drawImage(OFF, 0, 0); ctx.restore();
+}
 export const GRADE = { empty: { desat: .62, cold: .42, tint: '#6f80d0' }, overgrown: { desat: .45, cold: .2 }, dark: { desat: .35, cold: .15 }, machine: { desat: .35, cold: .2 }, fading: { desat: .5, cold: .2 }, today: null };
 // a house of 2050: every window dark, empty glass (no reflection, a cold rim), some blinds half down; the door ajar (a black gap) if asked.
 // Nothing broken (H.15 "Nothing here is broken").

@@ -2,26 +2,13 @@
 // Home view (cam3 at 0,0,0): eye level, looking down the street, vanishing point VP. Cards: sky 40000 · hills/town 16000 · far houses 7000 ·
 // mid 4200 · near 2600 · FOCUS 1700 (people, robot, chalk) · foreground 1150 (branch, bush).
 import * as K from './f74q_kit.mjs';
+import * as G from './f79_ground.mjs';
 const { W, H, rgba, mixHex, clamp, lerp, span, smooth, rad, lin, prng, drift } = K;
 export const VP = [960, 560];
 const hw = (y) => Math.max(0, (y - VP[1]) * 1.35);   // road half width at screen y
-function roadBand(ctx, y0, y1, L, o = {}) {
-  K.band(ctx, y0, y1 + 2, mixHex(L.grass, L.walk, .45), mixHex(L.grass, L.walk, .25));   // verge / pavement
-  const a0 = hw(y0), a1 = hw(y1 + 2), pav = 1.32;
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.walk, L.haze, .3)], [1, L.walk]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0 * pav, y0); ctx.lineTo(VP[0] + a0 * pav, y0); ctx.lineTo(VP[0] + a1 * pav, y1 + 2); ctx.lineTo(VP[0] - a1 * pav, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.road, L.haze, .35)], [1, L.road]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0, y0); ctx.lineTo(VP[0] + a0, y0); ctx.lineTo(VP[0] + a1, y1 + 2); ctx.lineTo(VP[0] - a1, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = rgba('#fffaf0', .35); ctx.lineWidth = 2; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(VP[0] + s * a0, y0); ctx.lineTo(VP[0] + s * a1, y1 + 2); ctx.stroke(); }
-  const bays = [];
-  for (const s of [-1, 1]) for (let y = y0; y < y1; y += Math.max(10, (y - VP[1]) * .42)) {   // the old parking bays (garden beds now)
-    const yb = Math.min(y1, y + Math.max(8, (y - VP[1]) * .3)), xa = VP[0] + s * hw(y) * .97, xb = VP[0] + s * hw(yb) * .97, xc = VP[0] + s * hw(yb) * .78, xd = VP[0] + s * hw(y) * .78;
-    ctx.fillStyle = mixHex('#7a5a3e', L.shade, .3); ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, yb); ctx.lineTo(xc, yb); ctx.lineTo(xd, y); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = mixHex(L.leaf, L.light, .1); for (let k = 0; k < 3; k++) { const u = (k + .5) / 3, xx = lerp(lerp(xd, xa, .5), lerp(xc, xb, .5), u), yy = lerp(y, yb, u); ctx.beginPath(); ctx.arc(xx, yy - 2, Math.max(2, (yy - VP[1]) * .025), 0, 7); ctx.fill(); }
-    bays.push({ x: (xa + xb + xc + xd) / 4, y: (y + yb) / 2, s: ((y + yb) / 2 - VP[1]) / 440, side: s });
-  }
-  return bays;
-}
+// film 79 fix (3.12.): the road is no longer painted per card (the bands slid apart on every camera move); G.ground paints it once,
+// continuous (lib/f79_ground.mjs). roadBand(Z) hands each card the bays of its own stretch (garden beds: the shrubs and what stands in them).
+function roadBand(Z) { return G.bays(588, 1500).filter((b) => G.cardOf(b.y) === Z); }
 // a parked car of 2026 seen from behind, as a thin cold ink outline (the ghost row along the kerb)
 export function inkCarRear(ctx, x, base, s, a = 1, col = '#eef2ff') {
   if (a <= 0) return; const w = 190 * s, h = 150 * s; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, 2.6 * s); ctx.lineJoin = 'round';
@@ -30,11 +17,13 @@ export function inkCarRear(ctx, x, base, s, a = 1, col = '#eef2ff') {
   ctx.fillStyle = rgba('#ff5a4a', .9); ctx.fillRect(x - w * .46, base - h * .46, w * .16, h * .08); ctx.fillRect(x + w * .3, base - h * .46, w * .16, h * .08);
   ctx.restore();
 }
-function bayLife(ctx, t, bays, L, o, Z) {   // what stands in the bays: ghost cars (2026) or apple trees (2050, growing near→far)
-  for (const b of bays) {
+function bayLife(ctx, t, bays, L, o, Z, cam) {   // what stands in the bays: ghost cars (2026) or apple trees (2050, growing near→far)
+  for (const b of bays) G.pinned(ctx, cam, Z, b.x, b.y, () => {
+    const [xa, y, xb, yb, xc, xd] = b.q; ctx.fillStyle = mixHex(L.leaf, L.light, .1);   // the shrubs in the bed (the bed itself is on the ground)
+    for (let k = 0; k < 3; k++) { const u = (k + .5) / 3, xx = lerp(lerp(xd, xa, .5), lerp(xc, xb, .5), u), yy = lerp(y, yb, u); ctx.beginPath(); ctx.arc(xx, yy - 2, Math.max(2, (yy - VP[1]) * .025), 0, 7); ctx.fill(); }
     if (o.ghostCars) inkCarRear(ctx, b.x, b.y + 6 * b.s, b.s, o.ghostCars * (o.ghostWipe ? clamp((o.ghostWipe - (1 - b.s)) * 4) : 1));
     if (o.bayTrees) { const g = K.expoOut(clamp((o.bayTrees - (1 - b.s) * .55) * 2.2)); if (g > .01) K.tree(ctx, t, b.x, b.y, b.s * .78 * g, L, { apples: Math.round(10 * g), leaf: K.hz(L.leaf, Z, L), wind: .6 }); }
-  }
+  });
 }
 const HL = (ctx, g, a, L) => { if (!a || a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(L.light, .32 * a); ctx.fillRect(g.x, g.base - g.h, g.w, g.h); ctx.restore(); };
 // the whole street (leitbild). o: sunAt, fusion, solar, walkers, garage, workers, chime, ghostCars (+ghostWipe), bayTrees, apples, printed, tiles,
@@ -42,38 +31,42 @@ const HL = (ctx, g, a, L) => { if (!a || a <= 0) return; ctx.save(); ctx.globalC
 // youNear [x,y,h] (at your door), girlAt, focus(ctx,t), fore. Returns { yours, across, mid: [g1, g2] } (design coords of their cards).
 export function street(ctx, t, cam, L, o = {}) {
   const out = {}, hl = o.hl || (() => 0);
+  const P = (Z, u, v, fn) => G.pinned(ctx, cam, Z, u, v, fn);   // things standing on the ground: their foot follows the one ground
+  out.cam = cam; out.pin = (u, v, fn, Z = 2600) => P(Z, u, v, fn);
   K.stage(ctx, cam, [
     [40000, () => K.sky(ctx, t, L, { horizon: 600, sunAt: o.sunAt })],
     [16000, () => {
       K.hills(ctx, 590, 40, null, 4, { grad: [K.hz(mixHex(L.leafS, L.shade, .3), 16000, L), K.hz(L.leafS, 12000, L)] });
       K.townLine(ctx, 800, 1120, 592, K.hz(mixHex(L.wallS, L.shade, .4), 16000, L), L, { towerX: 960, seed: 9 });
+      G.farField(ctx, L, 593);   // the land below the hills/town runs on in the colour of the street's far end
       if (o.fusion) fusionFar(ctx, t, 1500, 560, L, o.fusion);
     }],
+    [15500, () => G.ground(ctx, cam, L, { v0: 588, kerbA: .35, kerbCol: '#fffaf0', dash: 0, beds: true, haze: .35 })],
     [7000, () => {
-      const bays = roadBand(ctx, 588, 668, L);
+      const bays = roadBand(7000);
       [[470, 1], [620, 1], [1170, -1], [1320, -1]].forEach(([x, side], i) => { const g = K.house(ctx, x, 600, 140, 120, L, { col: K.hz(['#d8b98a', '#c9a0a0', '#b7c0a0', '#d1b090'][i], 7000, L), side, lit: L.night * .9, solar: o.solar, t }); HL(ctx, g, hl(i), L); });
-      for (const x of [760, 1150]) K.tree(ctx, t, x, 606, .32, L, { leaf: K.hz(L.leaf, 7000, L) });
-      bayLife(ctx, t, bays, L, o, 7000);
-      if (o.walkers) for (let i = 0; i < 3; i++) K.folk(ctx, t, i + 2, 900 + i * 50 + Math.sin(t * .2 + i) * 30, 640 + i * 6, 34, { walk: K.walkPh(t, .5) + i, dir: i % 2 ? 1 : -1 });
+      for (const x of [760, 1150]) P(7000, x, 606, () => K.tree(ctx, t, x, 606, .32, L, { leaf: K.hz(L.leaf, 7000, L) }));
+      bayLife(ctx, t, bays, L, o, 7000, cam);
+      if (o.walkers) for (let i = 0; i < 3; i++) { const fx = 900 + i * 50 + Math.sin(t * .2 + i) * 30, fy = 640 + i * 6; P(7000, fx, fy, () => K.folk(ctx, t, i + 2, fx, fy, 34, { walk: K.walkPh(t, .5) + i, dir: i % 2 ? 1 : -1 })); }
     }],
     [4200, () => {
-      const bays = roadBand(ctx, 650, 790, L);
+      const bays = roadBand(4200);
       const g1 = K.house(ctx, 330, 668, 230, 200, L, { col: '#cfa77e', side: 1, lit: L.night, solar: o.solar, t, garage: o.garage ?? 0 });
       const g2 = K.house(ctx, 1330, 668, 230, 200, L, { col: '#b9a2b8', side: -1, lit: L.night, solar: o.solar, t, garage: o.garage ?? 0 });
       HL(ctx, g1, hl(4), L); HL(ctx, g2, hl(5), L); out.mid = [g1, g2];
-      for (const x of [650, 1250]) K.tree(ctx, t, x, 690, .55, L, { apples: o.apples ? 9 : 0 });
+      for (const x of [650, 1250]) P(4200, x, 690, () => K.tree(ctx, t, x, 690, .55, L, { apples: o.apples ? 9 : 0 }));
       if (o.workers && o.garage) {
         const [ax, ay, aw, ah] = g1.garage, [bx, by, bw, bh] = g2.garage;
         ctx.fillStyle = '#9a6a3e'; ctx.beginPath(); ctx.moveTo(ax + 8, ay + ah * .55); ctx.quadraticCurveTo(ax + aw * .45, ay + ah * 1.05, ax + aw - 30, ay + ah * .55); ctx.closePath(); ctx.fill();   // a wooden hull on trestles
         ctx.fillStyle = '#2b2240'; for (const [cx, r] of [[bx + bw * .3, 11], [bx + bw * .72, 11]]) { ctx.beginPath(); ctx.arc(cx, by + bh - 12, r, 0, 7); ctx.fill(); } ctx.fillRect(bx + bw * .3, by + bh - 28, bw * .42, 8);   // an old motorbike
         K.folk(ctx, t, 3, ax + aw - 22, 668, 66, { pose: 'reach', armR: [1.5 + .25 * Math.sin(t * 3), 1.7 + .25 * Math.sin(t * 3)], look: .2, dir: -1 }); K.folk(ctx, t, 5, bx + 22, 668, 64, { pose: 'hold', look: .3 + .2 * Math.sin(t) });
       }
-      bayLife(ctx, t, bays, L, o, 4200);
-      if (o.walkers) { K.folk(ctx, t, 1, 640 + (t * 14) % 300, 740, 70, { walk: K.walkPh(t, .6), dir: 1 }); K.folk(ctx, t, 4, 1300 - (t * 11) % 260, 735, 66, { walk: K.walkPh(t, .5) + 1, dir: -1 }); }
+      bayLife(ctx, t, bays, L, o, 4200, cam);
+      if (o.walkers) { const ax = 640 + (t * 14) % 300, bx = 1300 - (t * 11) % 260; P(4200, ax, 740, () => K.folk(ctx, t, 1, ax, 740, 70, { walk: K.walkPh(t, .6), dir: 1 })); P(4200, bx, 735, () => K.folk(ctx, t, 4, bx, 735, 66, { walk: K.walkPh(t, .5) + 1, dir: -1 })); }
       if (o.chime) chimeDots(ctx, t, [g1, g2], o.chime);
     }],
     [2600, () => {
-      const bays = roadBand(ctx, 770, 1100, L);
+      const bays = roadBand(2600);
       const yours = K.house(ctx, -330, 800, 560, 470, L, { col: '#d9b58c', side: 1, door: 'yellow', doorCol: 1, lit: L.night, solar: o.solar, t, tiles: o.tiles ?? 0, roofH: 190, garage: o.garage ? 0 : 0 });
       const across = o.printed != null ? printedHouse(ctx, t, 1600, 800, 560, 440, L, o.printed) : K.house(ctx, 1640, 800, 560, 440, L, { col: '#b7c2a8', side: -1, lit: L.night, solar: o.solar, t, roofH: 180, doorCol: 1, garage: o.garage ?? 0, garageAt: .06 });
       HL(ctx, yours, hl(6), L); HL(ctx, across, hl(7), L); out.yours = yours; out.across = across;
@@ -81,17 +74,17 @@ export function street(ctx, t, cam, L, o = {}) {
         ctx.fillStyle = mixHex('#7a5030', L.shade, .2); ctx.fillRect(ax + 30, ay + ah * .72, 10, ah * .28); ctx.fillRect(ax + aw - 60, ay + ah * .72, 10, ah * .28);
         ctx.fillStyle = lin(ctx, 0, ay + ah * .4, 0, ay + ah * .75, [[0, '#c98a52'], [1, '#7a4a28']]); ctx.beginPath(); ctx.moveTo(ax + 10, ay + ah * .45); ctx.quadraticCurveTo(ax + aw * .45, ay + ah * .95, ax + aw - 20, ay + ah * .42); ctx.closePath(); ctx.fill();
         K.folk(ctx, t, 4, ax + aw * .56, ay + ah, ah * .82, { armR: [1.35 + .3 * Math.sin(t * 3.2), 1.6 + .3 * Math.sin(t * 3.2)], armL: [-1.2, -1.4], dir: -1, look: .5 }); }
-      if (o.youNear) K.you(ctx, t, o.youNear[0], o.youNear[1], o.youNear[2], { dir: 1, look: .3 });
-      for (const x of [420, 1530]) K.tree(ctx, t, x, 860, 1.05, L, { apples: o.apples ? 22 : 0 });
-      bayLife(ctx, t, bays, L, o, 2600);
+      if (o.youNear) P(2600, o.youNear[0], o.youNear[1], () => K.you(ctx, t, o.youNear[0], o.youNear[1], o.youNear[2], { dir: 1, look: .3 }));
+      for (const x of [420, 1530]) P(2600, x, 860, () => K.tree(ctx, t, x, 860, 1.05, L, { apples: o.apples ? 22 : 0 }));
+      bayLife(ctx, t, bays, L, o, 2600, cam);
       if (o.lanterns) lanternString(ctx, t, -200, 380, 2100, 360, L, o.lanterns);
       if (o.chime) chimeDots(ctx, t, [yours, across], o.chime);
       if (o.roofBot) roofBot(ctx, t, yours, L, o.roofBot);
       if (o.near) o.near(ctx, t);
     }],
     [1700, () => {
-      if (o.chalk) chalk(ctx, t, 700, 940, o.chalk, L);
-      if (o.kids) { K.folk(ctx, t, 2, 610, 960, 120, { pose: 'sit', look: .4 }); K.girl(ctx, t, 820 + Math.sin(t * .6) * 10, 972, 128, { pose: o.kidsLook ? 'look' : 'reach', look: o.kidsLook ? .8 : -.3, armR: o.kidsLook ? [2.4, 2.6] : undefined }); }
+      if (o.chalk) P(1700, 700, 940, () => chalk(ctx, t, 700, 940, o.chalk, L));
+      if (o.kids) P(1700, 700, 966, () => { K.folk(ctx, t, 2, 610, 960, 120, { pose: 'sit', look: .4 }); K.girl(ctx, t, 820 + Math.sin(t * .6) * 10, 972, 128, { pose: o.kidsLook ? 'look' : 'reach', look: o.kidsLook ? .8 : -.3, armR: o.kidsLook ? [2.4, 2.6] : undefined }); });
       if (o.ladder) {
         K.tree(ctx, t, 1470, 1000, 1.7, L, { apples: 26, wind: .4 });
         const L0 = [1250, 1000], L1 = [1420, 600]; K.ladder(ctx, ...L0, ...L1, L, 44);
@@ -99,9 +92,9 @@ export function street(ctx, t, cam, L, o = {}) {
         if (o.ladder > 1) { const p = (t * .5) % 1, ax = lerp(hnd.L[0], 1090, smooth(p)), ay = lerp(hnd.L[1], 900, p * p); ctx.fillStyle = '#e2553f'; ctx.beginPath(); ctx.arc(ax, ay, 10, 0, 7); ctx.fill();
           K.folk(ctx, t, 0, 1080, 1012, 140, { pose: 'lift', look: -.6 }); }
       }
-      if (o.pod != null) K.pod(ctx, o.pod, 975, .95, L, { dir: o.podDir ?? -1 });
-      if (o.you) K.you(ctx, t, o.you[0], o.you[1], o.you[2] ?? 230, { walk: o.youWalk, pose: o.youPose, dir: o.youDir ?? 1, look: o.youLook });
-      if (o.girlAt) K.girl(ctx, t, o.girlAt[0], o.girlAt[1], o.girlAt[2] ?? 150, { pose: o.girlPose, walk: o.girlWalk, dir: o.girlDir ?? 1 });
+      if (o.pod != null) P(1700, o.pod, 975, () => K.pod(ctx, o.pod, 975, .95, L, { dir: o.podDir ?? -1 }));
+      if (o.you) P(1700, o.you[0], o.you[1], () => K.you(ctx, t, o.you[0], o.you[1], o.you[2] ?? 230, { walk: o.youWalk, pose: o.youPose, dir: o.youDir ?? 1, look: o.youLook }));
+      if (o.girlAt) P(1700, o.girlAt[0], o.girlAt[1], () => K.girl(ctx, t, o.girlAt[0], o.girlAt[1], o.girlAt[2] ?? 150, { pose: o.girlPose, walk: o.girlWalk, dir: o.girlDir ?? 1 }));
       if (o.focus) o.focus(ctx, t);
     }],
     [1150, () => {
