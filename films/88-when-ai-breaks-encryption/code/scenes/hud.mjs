@@ -10,6 +10,36 @@ export const TAGS = [
   ['H.16', 'JOINT STATEMENT · 2 DEC 2026', 'gold'],
   ['H.18', '', ''],
   // B1 (c02-c04), B2 (c05-c07), B3 (c08-c10): add your tags below, in film order
+  // B2 (c05-c07)
+  ['3.12', '', ''],
+  ['3.13', 'MONDAY · 30 NOV 2026', 'gold'],
+  ['3.16', 'HOW IT WORKS · MONDAY’S ATTACK', 'cream'],
+  ['3.19', 'THE TWENTY-ONE · STATEMENT NO. 1 · 30 NOV 2026', 'gold'],
+  ['3.23', '', ''],
+  ['3.25', 'OFFICIAL · 2 DEC 2026', 'gold'],
+  ['3.26', 'UNITED KINGDOM · 3 DEC 2026', 'gold'],
+  ['3.30', 'WHAT IS KNOWN · AS OF 4 DEC 2026', 'gold'],
+  ['3.37', 'REPORTED · 3 DEC 2026', 'cream'],
+  ['3.43', '', ''],
+  ['4.07', 'AUTUMN 2026', 'gold'],
+  ['4.08', 'iOS 26 · macOS 26', 'gold'],
+  ['4.09', '', ''],
+  // B3 (c08-c10)
+  ['5.01', '', ''],
+  ['5.02', 'THIS WEEK · 2–3 DEC 2026', 'gold'],
+  ['5.05', '', ''],
+  ['5.06', 'HOW IT WORKS · HARVEST NOW, DECRYPT LATER', 'cream'],
+  ['5.10', '', ''],
+  ['5.12', 'JOINT STATEMENT · 2 DEC 2026', 'gold'],
+  ['5.13', '', ''],
+  ['6.02', 'ONE OF THE TWENTY-ONE · 29 NOV 2026', 'gold'],
+  ['6.04', '', ''],
+  ['6.12', 'THE TWENTY-ONE · STATEMENT NO. 1 · 30 NOV 2026', 'gold'],
+  ['6.17', '', ''],
+  ['6.22', 'WHAT YOU CAN DO', 'gold'],
+  ['6.27', 'TODAY · AS OF 4 DEC 2026', 'gold'],
+  ['6.31', 'SCENARIO · IF THE LOCK BREAKS', 'crim'],
+  ['6.32', '', ''],
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
