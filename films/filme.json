@@ -582,14 +582,14 @@
  },
  {
   "nr": 79,
-  "ordner": "79-your-life-in-2050-the-ai-worst-case",
-  "titel": "Your Life in 2050: The AI Worst Case",
-  "video": "M516TSgrKC8",
-  "veroeffentlicht": "2026-12-06",
+  "ordner": "79-your-life-in-2050-if-we-get-ai-wrong",
+  "titel": "Your Life in 2050 If We Get AI Wrong",
+  "video": "ODakMrRGPik",
+  "veroeffentlicht": "2026-12-09",
   "skript_quellen": [
-   "film-79-worst-case"
+   "film-79-worst-case/v2"
   ],
-  "thumbnail_quelle": "thumbnails/film-79",
-  "code_herkunft": "claude/project-thread-zyz59c:films/79-your-life-in-2050-the-ai-worst-case"
+  "thumbnail_quelle": "thumbnails/film-79/v2",
+  "code_herkunft": "claude/project-thread-3l1061:films/79-your-life-in-2050-if-we-get-ai-wrong"
  }
 ]

@@ -1,0 +1,28 @@
+{
+ "_comment": "Film 79 v2 Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 0.01 USD/s, 2 samples per job). Used: spin_a/b (job 1), click_a/b (job 2), table_a (job 3), turn_a (job 4). Files in /tmp/claude-0/f79v2/sfx, not in the repo.",
+ "spin": {
+  "duration": 3,
+  "seed": 7911,
+  "negative_prompt": "music, voices, gunshot, explosion, echo",
+  "prompt": "A revolver cylinder is spun once with a finger: a fast metallic ratcheting whirr that slows down and ends with a few separate soft clicks, then silence. Close, dry, clean, quiet, no echo, no music, no voices, no gunshot."
+ },
+ "click": {
+  "duration": 2,
+  "seed": 7912,
+  "negative_prompt": "music, voices, gunshot, explosion, echo",
+  "prompt": "One single soft metallic click of a revolver cylinder locking into place: one short dry steel click, then silence. Close, clean, very quiet, no music, no voices, no gunshot."
+ },
+ "table": {
+  "duration": 2,
+  "seed": 7913,
+  "negative_prompt": "music, voices, gunshot, explosion, echo",
+  "prompt": "A heavy revolver is set down on a wooden table: one low dull wooden thud with a faint metallic ring, then silence. Close, dry, quiet, no music, no voices, no gunshot."
+ },
+ "turn": {
+  "duration": 3,
+  "seed": 7914,
+  "negative_prompt": "music, voices, gunshot, explosion, echo",
+  "prompt": "A revolver cylinder turns slowly by hand: three or four slow separate metallic ratchet clicks with a little space between them, then silence. Close, dry, quiet, no music, no voices, no gunshot."
+ },
+ "library": "atmo/moor_wind.mp3 (wind), atmo/dc.mp3 (distant hum), atmo/clockwork.mp3 (alarm clock) from /mnt/project-files/scenario/sfx-bibliothek"
+}
