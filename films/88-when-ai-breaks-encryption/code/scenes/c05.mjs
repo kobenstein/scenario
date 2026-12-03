@@ -25,8 +25,12 @@ export default async function c05(Tm, R) {
       K.ground(ctx, t, { glow: [960, 470, 900, .5] });
       const z = 1 + .045 * sineIO(span(t, s.a, s.b + .5)), ZX = 960, ZY = 520; ctx.save(); zoom(ctx, z, ZX, ZY);
       const side = quartIO(span(t, t15 - .35, t15 + .75));   // 3.15: the plate moves to the left, the README comes in on the right
-      const coneA = smooth(span(t, tReal - .3, tReal + .5)) * (1 - .45 * bump(t, tReal - .05, .16)) * (1 - .55 * side);
-      K.lightCone(ctx, lerp(960, 520, side), 640, 360, coneA);
+      // the lamp comes on right at the seam (B1's plate folds away upward): a narrow beam swings in from the right, finds its place, opens on "real"
+      const on = smooth(span(t, s.a - .28, s.a + .5)), find = quartIO(span(t, s.a - .28, tReal + .1)), open = smooth(span(t, tReal - .3, tReal + .5));
+      const coneA = (.6 * on + .4 * open) * (1 - .45 * bump(t, tReal - .05, .16)) * (1 - .55 * side);
+      const coneX = lerp(lerp(1330, 960, find) + 26 * (1 - open) * Math.sin(t * 2.3), 520, side);
+      K.lightCone(ctx, coneX, 640, lerp(150, 360, .35 * find + .65 * open), coneA);
+      K.dust(ctx, 12, 120, coneX, 430, 300, 260, t, .55 * on * (1 - side), P.halo0);
       // 3.12 type
       big(ctx, [['Something ', 0], ['real', .9]], W / 2, 330, 130, span(t, tReal - .12, tReal + .4) * (1 - span(t, t13 - .3, t13)), { align: 'center' });
       // the repository plate (3.14) behind the booklets

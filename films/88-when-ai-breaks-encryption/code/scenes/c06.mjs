@@ -27,7 +27,7 @@ export const DOT = [Q2.x + K.measure('but this is no longer a ', Q2.size) + K.me
 export default async function c06(Tm, R) {
   // ================================================================ S5 the US statement → the UK briefing
   const D5 = { x: 800, y: 130, w: 940, h: 680 }, S5SEAL = [D5.x + D5.w - 150, D5.y + D5.h - 140], UK = { x: 880, y: 180, w: 900, h: 620 };
-  const S5 = { id: '3.25', pre: 1.3, out: { k: 'portal', lead: .75, dur: 1.5, win: [1010, 440, 640, 360], radius: 6, fadeTo: .5 },
+  const S5 = { id: '3.25', pre: 1.3, out: { k: 'portal', lead: .95, dur: 1.9, win: [1010, 440, 640, 360], radius: 6, fadeTo: .5 },
     draw(ctx, t, s) {
       const t25 = s.r('3.25'), t26 = s.r('3.26'), tNames = s.w('names'), tLab = s.w('no lab'), tLock = s.w('no lock'), tDay = s.w('day later'), tBr = s.w('Britain'), tFu = s.w('went further');
       const g = 1 - quartIO(span(t, s.a, s.a + 2.0)), o1 = 1 - span(t, t26 - .35, t26 - .05);
