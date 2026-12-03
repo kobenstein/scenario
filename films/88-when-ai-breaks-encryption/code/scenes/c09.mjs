@@ -90,7 +90,7 @@ export default async function c09(Tm, R) {
     } };
   // ================================================================ S4 the row: the crack · C4 · the shelf
   const CR = 4, SH = { y: 205, w: 96 }, DOC5 = { x: 130, y: 130, w: 900, h: 660 };
-  const S4 = { id: '6.10', out: { k: 'pull', lead: .8, dur: 1.6, win: [DOC5.x + 60, DOC5.y + 150, 720, 405], radius: 6 },
+  const S4 = { id: '6.10', out: { k: 'pull', lead: 1.0, dur: 2.0, win: [DOC5.x + 60, DOC5.y + 150, 720, 405], radius: 6 },
     draw(ctx, t, s) {
       const a = s.a, c = s.T.clip('C4'), t11 = s.r('6.11'), tNot = s.w('not survive'), tSp = s.w('spare'), tBu = s.w('built'), tFa = s.w('fails');
       const m = span(t, c.start - .6, c.start) * (1 - span(t, c.end, c.end + .6));
@@ -142,7 +142,7 @@ export default async function c09(Tm, R) {
     draw(ctx, t, s) {
       const a = s.a, t18 = s.r('6.18'), t19 = s.r('6.19'), t20 = s.r('6.20'), tOp = s.w('open'), tSh = s.w('showed'), tTw = s.w('two weeks'), tPu = s.w('publishing'), tBr = s.w('brought'), tGv = s.w('government'), tTh = s.w('themselves');
       K.ground(ctx, t, { glow: [lerp(520, 1300, quartIO(span(t, t20, t20 + 2))), 470, 1000, .5] });
-      B.zoomAt(ctx, 960, 480, B.push(t, a));
+      B.zoomAt(ctx, 960, 480, B.push(t, a), 22 - 3.2 * (t - a), K.drift(t, 4, 2));
       ctx.fillStyle = K.lin(ctx, 0, LAB[1], 0, H + 100, [[0, '#17235c'], [1, P.night0]]); ctx.fillRect(-W, LAB[1], W * 3, H); ctx.fillStyle = rgba(P.halo0, .12); ctx.fillRect(-W, LAB[1] - 1, W * 3, 3);
       const gate = span(t, tOp - 1.2, tOp - .1), gl = span(t, t20 - .2, tGv + .3);
       const gv = B.building(ctx, GOV[0], GOV[1], GOV[2], GOV[3], t, { kind: 'gov', a: .45 + .55 * gl }), lb = B.building(ctx, LAB[0], LAB[1], LAB[2], LAB[3], t, { kind: 'lab', gate });
@@ -167,7 +167,7 @@ export default async function c09(Tm, R) {
       K.source(ctx, 'ACCORDING TO THE NSA · 2 DEC 2026', span(t, t20 + .1, t20 + .6) * (1 - span(t, s.b - .6, s.b - .3)));
     } };
   // ================================================================ S7 the list for every lab
-  const S7 = { id: '6.21', out: { k: 'portal', lead: .85, dur: 1.75, win: LIST_WIN, radius: 8, fadeTo: .5 },
+  const S7 = { id: '6.21', out: { k: 'portal', lead: 1.05, dur: 2.1, win: LIST_WIN, radius: 8, fadeTo: .5 },
     draw(ctx, t, s) { listPic(ctx, t, s); } };
   return [S1, S2, S3, S4, S5, S6, S7];
 }
