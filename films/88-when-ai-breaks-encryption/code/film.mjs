@@ -42,8 +42,8 @@ export function rowTimes(T) {
 }
 export function cameraFloat(t) {   // the camera never stops: a slow breath over the whole picture
   // a slow ellipse (constant speed, the velocity is never zero) + a breathing zoom + a hint of roll
-  const z = 1.036 + .012 * Math.sin(t * .31 + .7) + .004 * Math.sin(t * .83), w = t * .62 + .4 * Math.sin(t * .17);
-  return { z, x: 15 * Math.cos(w), y: 9 * Math.sin(w), r: .0025 * Math.sin(t * .27 + 2) };
+  const z = 1.046 + .012 * Math.sin(t * .31 + .7) + .004 * Math.sin(t * .83), w = t * .8 + .4 * Math.sin(t * .17);
+  return { z, x: 21 * Math.cos(w), y: 12 * Math.sin(w), r: .0025 * Math.sin(t * .27 + 2) };
 }
 export async function build({ timingFile = TIMING } = {}) {
   const T = timing(timingFile);
