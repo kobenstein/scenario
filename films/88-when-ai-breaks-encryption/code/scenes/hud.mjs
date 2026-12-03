@@ -19,7 +19,7 @@ export const TAGS = [
   ['3.25', 'OFFICIAL · 2 DEC 2026', 'gold'],
   ['3.26', 'UNITED KINGDOM · 3 DEC 2026', 'gold'],
   ['3.30', 'WHAT IS KNOWN · AS OF 4 DEC 2026', 'gold'],
-  ['3.37', 'REPORTED · 3 DEC 2026', 'cream'],
+  ['3.37', 'REPORTED · THIS WEEK', 'cream'],
   ['3.43', '', ''],
   ['4.07', 'AUTUMN 2026', 'gold'],
   ['4.08', 'iOS 26 · macOS 26', 'gold'],
