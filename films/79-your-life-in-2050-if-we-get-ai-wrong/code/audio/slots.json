@@ -29,7 +29,10 @@
    "end": 91.81,
    "dur": 6.68,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C1s.mp4",
+   "file_in_s": 1.5,
+   "file_out_s": 8.18
   },
   {
    "id": "C2",
@@ -39,7 +42,10 @@
    "end": 181.25,
    "dur": 4.72,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C2s.mp4",
+   "file_in_s": 1.5,
+   "file_out_s": 6.22
   },
   {
    "id": "C4",
@@ -49,7 +55,10 @@
    "end": 353.88,
    "dur": 5.83,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C4s.mp4",
+   "file_in_s": 1.5,
+   "file_out_s": 7.33
   },
   {
    "id": "C6",
@@ -59,7 +68,10 @@
    "end": 415.94,
    "dur": 8.26,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C6s.mp4",
+   "file_in_s": 1.5,
+   "file_out_s": 9.76
   },
   {
    "id": "C3",
@@ -69,7 +81,10 @@
    "end": 466.04,
    "dur": 2.96,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C3s.mp4",
+   "file_in_s": 1.5,
+   "file_out_s": 4.46
   }
  ],
  "clips": [
