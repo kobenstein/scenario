@@ -1,0 +1,43 @@
+{
+ "_comment": "Film 88 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter (H, A, B, C, D+S, E, O+T); mystical/cold/tense, no drums, no uplift; M6 may warm slightly. Prompt sent = style + \" A <len> track. \" + mood. Every track is checked with fal-ai/demucs for vocals (lesson #79); vocals stem stripped if present. Files in /tmp/claude-0/f88/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a serious, mystical, cold and tense documentary about artificial intelligence breaking the locks of the internet (encryption, secret keys, a hidden discovery): deep slow evolving drones, wide dark pads in long chords, sparse piano notes with long decay and cold reverb, glass harmonica and bowed glass tones, a very distant wordless choir texture that appears only now and then, faint airy shimmer. Slow, patient, quietly suspenseful and mysterious, never horror, no scary stingers, no risers, no drops. No drums, no percussion, no beat, no pulse, no ticking, no impacts. Purely instrumental: no lyrics, no words, no singing, no lead vocals, no spoken voice. Not epic, not cinematic trailer, not triumphant, not uplifting. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:40",
+   "mood": "the hook: a fake bank page, a rumor, a secret discovery; a low drone from the first second, single cold piano notes falling into reverb, faint high glass tones like a lock being turned very slowly; a calm stillness that is wrong; steady, no build-up, ends on a held tone"
+  },
+  "M1": {
+   "chapter": "A",
+   "len": "1:15",
+   "mood": "how the old locks work: two huge prime numbers, a path that only goes one way; curious and clear, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, glass shimmer; thoughtful, cool, a little mysterious"
+  },
+  "M2": {
+   "chapter": "B",
+   "len": "1:20",
+   "mood": "the record falls after six years, then again after sixteen days: a thin mechanical shimmer inside the drone, sparse glass notes, a low pad that slowly gains weight and then settles; tension that creeps, never loud"
+  },
+  "M3": {
+   "chapter": "C",
+   "len": "3:00",
+   "mood": "the discoveries: machines that have ideas, a published attack and a secret one; darker and colder, deep drone, slow bowed glass, minor piano motifs that never complete, a distant choir pad swelling only now and then; grave, patient, mystical, unresolved",
+   "note": "first prompt declined by the Lyria content filter; used: style reworded to \"documentary about artificial intelligence and the hidden mathematics that protects the internet\", mood \"Machines begin to have ideas, and a quiet mystery deepens: darker and colder, ...\" (same instruments)"
+  },
+  "M4": {
+   "chapter": "D+S",
+   "len": "1:00",
+   "mood": "the new locks, started years ago in quiet: the tension loosens a little, a steady low drone with open fifths, soft slow piano, glass harmonica; calm and steady, a little reassuring but still cool; even and quiet in the last third"
+  },
+  "M5": {
+   "chapter": "E",
+   "len": "1:15",
+   "mood": "why the hurry: harvest now, decrypt later, a second clock that may run faster: long suspended chords that do not resolve, a low drone that very slowly rises in pitch, glass shimmer; restless but without any beat or ticking"
+  },
+  "M6": {
+   "chapter": "O+T",
+   "len": "2:40",
+   "mood": "hire the lock-picker, work in the open, the ending: starts cool and focused like the rest, then in the second half the pads slowly warm into soft strings and felt piano with a gentle open chord progression, attention and a thread of resolve, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ },
+ "demucs": "every track run through fal-ai/demucs (htdemucs, stems=[vocals], wav); vocals stem subtracted (strip_vocals.py). Vocals stem vs track: M0 -17.7 dB, M1 -33.7, M2 -14.2, M3 -21.4, M4 -37.7, M5 -12.5, M6 -44.7 (mostly the wordless choir pad); all stripped."
+}

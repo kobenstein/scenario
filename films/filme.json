@@ -591,5 +591,17 @@
   ],
   "thumbnail_quelle": "thumbnails/film-79/v2",
   "code_herkunft": "claude/project-thread-3l1061:films/79-your-life-in-2050-if-we-get-ai-wrong"
+ },
+ {
+  "nr": 88,
+  "ordner": "88-when-ai-breaks-encryption",
+  "titel": "When AI Breaks Encryption, No One's Safe",
+  "video": "qw0FrdrkCv4",
+  "veroeffentlicht": "2026-12-04",
+  "skript_quellen": [
+   "film-88-rsa/skript"
+  ],
+  "thumbnail_quelle": "thumbnails/film-88",
+  "code_herkunft": "claude/project-thread-ut76q5:films/88-when-ai-breaks-encryption"
  }
 ]

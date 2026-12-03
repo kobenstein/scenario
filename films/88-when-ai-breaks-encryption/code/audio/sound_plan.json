@@ -1,0 +1,18 @@
+{
+ "_comment": "Film 88 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = a lock: a padlock click shut, a key turning, a lock springing open; ONLY in the gaps between sentences (never under a running sentence). Bed: distant data-centre hum under 'harvest now, decrypt later' (ducked like the music). Anchors = script phrases (words of timing.json), dt in seconds from the word's start (at='end': from its end). rel = dB against the voice's speaking level; hits are peak-matched. Sources: Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 2 samples each, seeds 8801-8803, prompts in sfx_prompts.json; unlock_* trimmed to the clicks) and sfx-bibliothek (atmo/dc, akzent/key trimmed 0.4-1.8 s, akzent/shimmer_rings).",
+ "files": {"dc": "sfx/dc.mp3", "padlock_a": "sfx/padlock_a.wav", "padlock_b": "sfx/padlock_b.wav", "unlock_a": "sfx/unlock_a_t.wav", "unlock_b": "sfx/unlock_b_t.wav", "key": "sfx/key_t.wav", "shimmer": "sfx/shimmer_rings.mp3"},
+ "beds": [
+  {"f": "dc", "what": "distant server hum: someone copies your locked data and waits (why the hurry)", "from": "Because someone can copy", "dt": -0.3, "to": "get read", "to_at": "end", "to_dt": 0.5, "rel": -30, "fade": 2.0}
+ ],
+ "hits": [
+  {"f": "padlock_a", "what": "the padlock on the fake page (hook, in the gap)", "word": "page is a fake", "at": "end", "dt": 0.12, "rel": -17, "d": 0.5, "fade": 0.2},
+  {"f": "padlock_b", "what": "end of the hook: will the new locks arrive in time (chapter seam)", "word": "arrive in time", "at": "end", "dt": 0.25, "rel": -16, "d": 0.7, "fade": 0.25},
+  {"f": "unlock_a", "what": "the RSA record: 'until the lock gave way'", "word": "lock gave way", "at": "end", "dt": 0.1, "rel": -15, "d": 1.7, "fade": 0.3},
+  {"f": "shimmer", "what": "machines began to have ideas", "word": "have ideas", "at": "end", "dt": 0.08, "rel": -21, "d": 1.0, "fade": 0.5},
+  {"f": "padlock_a", "what": "MID-ROLL 2: 'It is not the only one.' (1.7 s beat)", "word": "not the only one", "at": "end", "dt": 0.2, "rel": -16, "d": 0.5, "fade": 0.2},
+  {"f": "key", "what": "a new lock arrived in an update (end of the new-locks chapter)", "word": "arrived in an update", "at": "end", "dt": 0.2, "rel": -18, "d": 1.1, "fade": 0.3},
+  {"f": "unlock_b", "what": "MID-ROLL 3: the lock-picker question, before 'You hire the lock-picker'", "word": "than the locksmith", "at": "end", "dt": 0.15, "rel": -16, "d": 1.4, "fade": 0.3},
+  {"f": "padlock_b", "what": "the last line: who finishes first (before subscribe 2)", "word": "who finishes first", "at": "end", "dt": 0.25, "rel": -15, "d": 0.7, "fade": 0.25}
+ ],
+ "mutes": []
+}
