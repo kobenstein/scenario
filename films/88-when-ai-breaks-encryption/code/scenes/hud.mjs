@@ -10,6 +10,17 @@ export const TAGS = [
   ['H.16', 'JOINT STATEMENT · 2 DEC 2026', 'gold'],
   ['H.18', '', ''],
   // B1 (c02-c04), B2 (c05-c07), B3 (c08-c10): add your tags below, in film order
+  // B1 (c02-c04)
+  ['1.04', 'SCENARIO · IF THE LOCK BREAKS', 'crim'],
+  ['1.07', '', ''],
+  ['2.01', 'THE PUBLIC RECORD · FEB 2020', 'gold'],
+  ['2.02', 'THE PUBLIC RECORD · SEPT 2026', 'gold'],
+  ['2.08', '', ''],
+  ['2.15', 'OFFICIAL · 2 DEC 2026', 'gold'],
+  ['3.01', '', ''],
+  ['3.05', 'REPORTED · 28 JULY 2026', 'gold'],
+  ['3.07', 'LAST WEEKEND · 29 NOV 2026', 'cream'],
+  ['3.11', '', ''],
   // B2 (c05-c07)
   ['3.12', '', ''],
   ['3.13', 'MONDAY · 30 NOV 2026', 'gold'],
