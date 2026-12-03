@@ -1,0 +1,6 @@
+{
+ "_": "Clip slots. mode 'footage' = original footage frames ($F88CLIPS/<id>/f00001.jpg …, 30 fps 1280x720; a placeholder plate while they are missing) · mode 'card' = the clip is not available: a styled quote card in the same slot (the narrator does not read it; the slot keeps its length). quote = exact wording from the Faktenzettel, never invented.",
+ "C1": {"mode": "footage", "name": "Steve Weis", "role": "Anthropic · broke RSA-896", "year": "2026", "src": "source pending", "quote": "… does not impact the security of deployed RSA-2048 keys."},
+ "C2": {"mode": "footage", "name": "Scott Aaronson", "role": "Computer scientist, UT Austin", "year": "2026", "src": "source pending", "quote": "A rumor is a rumor is a rumor."},
+ "C4": {"mode": "footage", "name": "Vinod Vaikuntanathan", "role": "Cryptographer, MIT", "year": "2026", "src": "source pending", "quote": "Have Plan B and Plan C ready before Plan A breaks."}
+}
