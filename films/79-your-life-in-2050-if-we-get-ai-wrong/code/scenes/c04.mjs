@@ -19,6 +19,7 @@ import * as K from '../lib/f79_kit.mjs';
 import * as B from '../lib/f79v2_b1.mjs';
 import { street50, look, resident, peopleSpots } from '../lib/f79_street50.mjs';
 import { IN_C05 } from './c05.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 const { Y, X } = B;
 const { W, H, P, rgba, mixHex, clamp, lerp, span, cam3, aim, camK, project, CARM, AMBER, expoOut, expoIn, quartIO, sineIO } = K;
 const { RISK, YOU, REST, INK, PALE } = B;
@@ -29,10 +30,12 @@ export default function c04(T, R) {
   const G = (ph, row, n = 0) => T.G(ph, n, R[row] - .2);
 
   // ================================================================ SHOT 1 · WAY 2 explainer (V.01–V.05)
-  const CY = { x: 960, y: 500, r: 230 };
+  const CY = { x: 560, y: 440, r: 220 };   // the chapter card's cylinder (as ways 1, 3, 4)
+  const WC = Wy.cards(T, R)[1];
   const spinT = G('machine', 'V.01') - .1;
   const idle = (t) => .2 * (t - r('V.01'));
-  const cylRot = (t) => { if (t < spinT - .22) return { a: idle(t), v: .2 }; const s = Y.spin(t, spinT, { from: idle(spinT - .22), turns: 1.5, dur: 1.6, ant: .22 }); return s; };
+  const spinC = r('V.01') + .05;   // the chapter spin starts on the row (with the HUD cylinder); the cylinder still leaves at spinT + 1.55
+  const cylRot = (t) => { if (t < spinC - .22) return { a: idle(t), v: .2 }; const s = Y.spin(t, spinC, { from: idle(spinC - .22), turns: 1.5, dur: 1.6, ant: .22 }); return s; };
   const PER = { x: 620, y: 780, h: 300 };   // the one person (feet)
   const ARROW = [[700, 560], [820, 430], [1040, 360], [1260, 390], [1400, 470]];
   const TUT = [960, 520];                   // the ring beside the person (the tutor)
@@ -48,14 +51,12 @@ export default function c04(T, R) {
       const kz = 1 + .03 * sineIO(span(t, a, s.b));
       K.zoomed({ k: kz, e: 960 - 960 * kz, f: 520 - 520 * kz }, () => {
         K.dusk(ctx, t, { glow: [W * .5, H * .45] });
+        Wy.cardText(ctx, t, 1, WC.txt, WC.txtOut);   // the chapter card WAY 2 OF 4 · Bioweapon (lib/f79_ways.mjs)
         K.scr(ctx, (c) => {
           // --- the chapter cylinder: spins (WAY 2), then glides on an arc into the HUD corner
           const dep = quartIO(span(t, spinT + 1.55, spinT + 2.55));
           if (dep < 1) { const ro = cylRot(t), x = lerp(CY.x, HUDCYL[0], dep), y = lerp(CY.y, HUDCYL[1], dep) - Math.sin(Math.PI * dep) * 90, rr = Math.exp(lerp(Math.log(CY.r), Math.log(HUDCYL[2]), dep));
-            Y.cylinder(c, t, x, y, rr, { rot: ro.a, spd: ro.v, loaded: 0, glow: .8 + .4 * K.bump(t, spinT + .3, .9) }); }
-          const lab = span(t, spinT + 1.5, spinT + 1.9);
-          B.T(c, 'WAY 2', 960, 806, 26, span(t, spinT + .35, spinT + .8), lab, { align: 'center', col: '#ffd6de', spacing: .24 });
-          B.T(c, 'BIOWEAPON', 960, 860, 40, span(t, spinT + .5, spinT + 1.0), lab, { align: 'center', spacing: .12 });
+            Y.cylinder(c, t, x, y, rr, { rot: ro.a, spd: ro.v, loaded: 0, glow: .8 + .4 * K.bump(t, spinC + .3, .9) }); }
 
           // --- the one person (pale, faceless) rises from the ground line; sinks at V.03
           const pIn = span(t, spinT + 1.45, spinT + 2.2), pOut = span(t, v3 - .25, v3 + .45);
@@ -83,7 +84,7 @@ export default function c04(T, R) {
           const rOut = quartIO(span(t, v5 - .4, v5 + .3));
           if (ra > 0 && rOut < 1) { if (fol > 0 && fol < 1) for (let k = 1; k <= 5; k++) { const q = ptAlong(ARROW, sineIO(clamp(fol - k * .035))); K.carmGlow(c, q[0], q[1], 26 - k * 3, .12); }
             K.ring(c, t, RP[0], RP[1], ringR * (1 - rOut) * expoOut(ra), 1); }
-          B.T(c, "DOES AS IT'S TOLD", 1400, 560, 28, span(t, g('told', 'V.01') - .25, g('told', 'V.01') + .3), span(t, v2 + .3, v2 + .8), { align: 'center', spacing: .14 });
+          B.T(c, "DOES AS IT'S TOLD", 1400, 560, 28, span(t, g('told', 'V.01') - .1, g('told', 'V.01') + .4), span(t, v2 + .3, v2 + .8), { align: 'center', spacing: .14 });
           // V.02 labels
           const pl = span(t, v3 - .3, v3 + .1);
           B.T(c, 'ONE PERSON', PER.x, 830, 30, span(t, g('one', 'V.02') - .2, g('one', 'V.02') + .3), pl, { align: 'center', spacing: .16 });
@@ -245,7 +246,8 @@ export default function c04(T, R) {
             B.T(c, `LAB ${'ABCD'[i]}`, x, DY + 160, 24, span(t, g('lab', 'V.13') - .3 + i * .06, g('lab', 'V.13') + .2 + i * .06), span(t, v14 - .3, v14), { align: 'center', col: INK.sub, spacing: .2 });
             // the way inside the card
             const [wn, nm] = X.WAYS[i], dim = i < 2 ? 1 : .5;
-            B.T(c, wn, x, y - 30, 24, span(morph, .5 + i * .06, .9 + i * .06), 0, { align: 'center', col: rgba(INK.sub, dim), spacing: .22 });
+            Wy.icon(c, t, i, x, y - 76, 46, { a: span(morph, .5 + i * .06, .9 + i * .06) * dim });
+            B.T(c, wn, x, y - 30, 24, span(morph, .5 + i * .06, .9 + i * .06), 0, { align: 'center', col: rgba(Wy.WAY[i].col, dim), spacing: .22 });
             B.T(c, nm, x, y + 16, 26, span(morph, .55 + i * .06, .95 + i * .06), 0, { align: 'center', col: rgba(P.cream, dim), spacing: .08 });
             // WAY 1 + WAY 2: a dashed amber barrier across the card
             if (i < 2) { const bu = expoOut(span(t, g(i === 0 ? 'first' : 'ways', 'V.14') - .3, g(i === 0 ? 'first' : 'ways', 'V.14') + .25)); if (bu > 0) {

@@ -19,6 +19,7 @@ import * as K from '../lib/f79_kit.mjs';
 import * as B from '../lib/f79v2_b1.mjs';
 import { drawTableCyl, cylRot, CYL01 } from './c01.mjs';
 import { CLIP_RECT, clipPlate } from './clips.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 const { Y, X } = B;
 const { W, H, P, rgba, mixHex, clamp, lerp, span, CARM, AMBER, expoOut, expoIn, quartIO, sineIO } = K;
 const { T: tx, RISK, YOU, REST, INK, PALE } = B;
@@ -244,6 +245,8 @@ export default function c02(T, R) {
 
   // ================================================================ SHOT 4 · ONE IN SIX → WHERE? → FOUR WAYS → LADDER → CHAPTER SPIN
   const FW = { bx: 470, by: 500, tx: 1180, y0: 210, y1: 720 };
+  const CH1 = { x: 560, y: 440, r: 220 };   // the chapter card's cylinder (as ways 2–4)
+  const WC = Wy.cards(T, R)[0];             // way 1's card: the ladder icons fly into the tracker, the HUD takes it over at WC.hand
   const S4 = {
     id: 'F.01',
     draw(ctx, t, s) {
@@ -254,7 +257,7 @@ export default function c02(T, R) {
         K.dusk(ctx, t, { glow: [W * .45, H * .45] });
         // cylinder path: left (F.01) → centre (F.02) → parked left small (F.03–F.04) → centre big (F.05 spin)
         const p2 = quartIO(span(t, f2 - .1, f2 + .8)), p3 = quartIO(span(t, f3 - .1, f3 + .7)), p5 = quartIO(span(t, f5 - .45, f5 + .35));
-        const cx = lerp(lerp(lerp(560, 960, p2), 165, p3), 960, p5), cy = lerp(lerp(lerp(500, 470, p2), FW.by, p3), 470, p5), cr = lerp(lerp(lerp(210, 230, p2), 60, p3), 240, p5);
+        const cx = lerp(lerp(lerp(560, 960, p2), 165, p3), CH1.x, p5), cy = lerp(lerp(lerp(500, 470, p2), FW.by, p3), CH1.y, p5), cr = lerp(lerp(lerp(210, 230, p2), 60, p3), CH1.r, p5);
         const ro = rot(t), spinT = g('turning', 'F.05') - .2, sp = Y.spin(t, spinT, { from: rot(spinT - .22).a, turns: 1.5, dur: 1.7, ant: .22 });
         const rr = t < spinT - .22 ? ro.a : sp.a, vv = t < spinT - .22 ? ro.v : sp.v;
         const hidden = t > f2 - .05;
@@ -283,17 +286,26 @@ export default function c02(T, R) {
             const ai = span(w3, .15 + i * .1, .45 + i * .1); if (ai <= 0) return;
             const ty0 = lerp(FW.y0, FW.y1, i / 3), ly = 250 + i * 140, bw = lerp(760, 70, i / 3) * expoOut(span(lad, .1 + i * .08, .7 + i * .08)) * (1 - expoIn(w5));
             // the line from the bullet to the way retracts as the ladder forms
-            c.save(); c.strokeStyle = rgba('#b8c4f0', .6); c.lineWidth = 3; c.lineCap = 'round'; K.strokeIn(c, [[FW.bx + 100, FW.by], [FW.bx + 260, FW.by], [FW.tx - 160, ty0], [FW.tx - 30, ty0]], expoOut(ai) * (1 - bAway)); c.restore();
+            c.save(); c.strokeStyle = rgba('#b8c4f0', .6); c.lineWidth = 3; c.lineCap = 'round'; K.strokeIn(c, [[FW.bx + 100, FW.by], [FW.bx + 260, FW.by], [FW.tx - 200, ty0], [FW.tx - 104, ty0]], expoOut(ai) * (1 - bAway)); c.restore();
             const lx = lerp(FW.tx, 340 + Math.max(8, bw) + 28, lad), lyy = lerp(ty0, ly + 30, lad);
-            B.T(c, wn, lerp(FW.tx, 340, lad), lerp(ty0 - 6, ly - 16, lad), 22, ai, w5, { col: INK.sub });
+            B.T(c, wn, lerp(FW.tx, 340, lad), lerp(ty0 - 6, ly - 16, lad), 22, ai, w5, { col: Wy.WAY[i].col, spacing: .12 });
+            // the way's signature icon: beside the label (F.03), left of its bar (F.04), then it flies into the tracker (F.05, drawn below)
+            if (t < WC.tIn) Wy.icon(c, t, i, lerp(FW.tx - 58, 290, lad), lerp(ty0 + 8, ly + 20, lad), lerp(64, 54, lad), { a: expoOut(ai) });
             B.T(c, name, lx, lyy + lerp(30, 0, lad), lerp(34, 26, lad), ai, w5, { spacing: .08 });
-            if (lad > 0 && bw > 1) { c.fillStyle = i === 3 ? RISK : rgba(REST, .95); c.beginPath(); c.roundRect(340, ly, Math.max(8, bw), 40, 4); c.fill(); }
+            if (lad > 0 && bw > 1) { c.fillStyle = rgba(Wy.WAY[i].col, .9); c.beginPath(); c.roundRect(340, ly, Math.max(8, bw), 40, 4); c.fill(); }
             const st = X.STEPS[i]; B.T(c, st, 340 + Math.max(8, bw) + 28, ly + 72, 22, span(lad, .5 + i * .1, .9 + i * .1), w5, { col: INK.sub, spacing: .1 });
           });
         });
-        // F.05 WAY 1 · LOSS OF CONTROL stamped under the cylinder
-        K.scr(ctx, (c) => { B.T(c, 'WAY 1', 960, 790, 26, span(t, g('turning', 'F.05') + .3, g('turning', 'F.05') + .8), 0, { align: 'center', col: '#ffd6de', spacing: .24 });
-          B.T(c, 'LOSS OF CONTROL', 960, 846, 40, span(t, g('turning', 'F.05') + .45, g('turning', 'F.05') + 1.0), 0, { align: 'center', spacing: .12 }); });
+        // F.05 the chapter card WAY 1 OF 4 · Loss of control beside the cylinder
+        Wy.cardText(ctx, t, 0, WC.txt, WC.txtOut);   // WAY 1 OF 4 · Loss of control (lib/f79_ways.mjs)
+      });
+      // F.05: the four ladder icons fly into the 4-slot tracker of the chapter card (screen space; the HUD draws it from WC.hand on, same pixels)
+      const fu = span(t, WC.tIn, WC.hand);
+      if (fu > 0 && t < WC.hand) K.scr(ctx, (c) => {
+        const kz = 1 + .03 * sineIO(span(t, s.a, s.r('F.05') + 3)), e0 = 960 - 960 * kz, f0 = 540 - 540 * kz;
+        for (let k = 0; k < 4; k++) { const q = quartIO(span(fu, k * .08, .76 + k * .08)), [x1, y1, s1] = Wy.slotXY(k, 1), ly = 250 + k * 140;
+          const x = lerp(e0 + 290 * kz, x1, q), y = lerp(f0 + (ly + 20) * kz, y1, q) - Math.sin(Math.PI * q) * 50, sz = lerp(54 * kz / .74, s1, q);
+          Wy.slot(c, t, k, x, y, sz, { box: q, cur: k === 0 ? q : 0 }); }
       });
     },
     out: { k: 'iris', c: (t) => topChamber(t), lead: .75, dur: 1.7, pushA: .8, rim: '#ffd0da' },
@@ -302,7 +314,7 @@ export default function c02(T, R) {
   function topChamber(t) {
     const s = { T, r: (id) => R[id] }, f5 = R['F.05'], spinT = T.G('turning', 0, f5 - .2) - .2, ro = rot(t), sp = Y.spin(t, spinT, { from: rot(spinT - .22).a, turns: 1.5, dur: 1.7, ant: .22 });
     const rr = t < spinT - .22 ? ro.a : sp.a; const i = ((Math.round(-sp.to / (Math.PI / 3)) % 6) + 6) % 6;
-    const kz = 1 + .03 * sineIO(span(t, R['F.01'], f5 + 3)); const [hx, hy, hr] = Y.chamberAt(960, 470, 240, rr, i);
+    const kz = 1 + .03 * sineIO(span(t, R['F.01'], f5 + 3)); const [hx, hy, hr] = Y.chamberAt(CH1.x, CH1.y, CH1.r, rr, i);
     void s; return [960 + (hx - 960) * kz, 540 + (hy - 540) * kz, hr * kz];
   }
   return [S1, S2, S3, S4];

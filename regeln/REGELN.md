@@ -216,6 +216,9 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
 8. **Im Bau-Plan an Jakob** stehen Skill-Liste und geplanter Anteil immer drin.
 9. **Abnahme pro Abschnitt:** Kontaktbogen gegen Gates UND Skript: Zeigt jedes Bild den Satz, der gerade gesprochen wird? Vor dem Render messen: Schnitte/min, Bewegungsmaß (calm.py), stille Stellen (<5 %, keine >2 s).
 10. **Vorschau-Check:** keine Einblendung abgeschnitten, das erste Musikstück passt zum Hook (Jakob 23.11., #67).
+11. **Durchgehende Welt (Jakob 3.12., #79):** Eine Straße/Landschaft ist EIN Boden, auf dem alle Häuserreihen stehen; keine Streifen pro Ebene, die bei Kamerafahrten auseinandergleiten. Jede Kamerafahrt vor dem Render als 8-Bild-Streifen prüfen. Requisiten passen sich der Stimmung an (der bunte Wecker in der toten Straße riss raus).
+12. **Mehrere Wege/Szenarien klar trennen (Jakob 3.12., #79):** Wenn ein Film mehrere Wege oder Szenarien zeigt, bekommt jeder eine große Kapitelkarte („WAY n OF 4“ + Name), eine Leiste, die mitzählt, und eine eigene Farbe und ein eigenes Zeichen für das ganze Kapitel. Lieber im Bild trennen als den Text umbauen.
+13. **Vorschau-Raum (Jakob 3.12.):** Thumbnails (mit ihren Paartiteln) und Film-Vorschauen immer im Artefakt „Vorschau-Raum“ zeigen (https://claude.ai/artifact/LJjE44M6kAHrDWTZ13myRM), nicht nur als Anhang.
 
 ## 14. Ton, Render, Master (aus der Projekt-Erinnerung übernommen 27.11.)
 
@@ -232,6 +235,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
 ---
 
 ## Änderungslog
+- 3.12.2026: §13.11 durchgehende Welt, §13.12 Wege/Szenarien per Kapitelkarte trennen, §13.13 Thumbnails und Vorschauen immer im Vorschau-Raum (Jakob 3.12., #79).
 - 2.12.2026: §12 Mid-Roll-Warnsymbol im Studio = dort keine Werbung; an `[MID-ROLL]`-Stellen im Bau einen Bildschnitt setzen (#77).
 - 2.12.2026: §3.9 Werbe-Haken: 3–4 offene Fragen pro Skript als Mid-Roll-Stellen (`[MID-ROLL]`), §12 Mid-Rolls im Studio von Hand genau dorthin, „automatisch“ aus; Werkzeug `tools/midroll_punkte.py` (Jakob 2.12.). Kommende Filme #75, #73, #70, #77 im Studio umgestellt (vorher automatisch z. B. 1:22, 1:41), #72/#79 v2 beim Upload.
 - 2.12.2026: §12/§3.8 Spendenlink (Buy Me a Coffee) gestrichen: nicht mehr in Beschreibung und angepinntem Kommentar; Kopf = Hook · Sponsor · Kurs; Super Thanks im Studio statt Spendenlink. Kaffee-Zeile am 2.12. per API aus allen 52 Langfilmen entfernt (Sicherung `buymeacoffee/backup/beschreibungen-vor-kaffee-entfernung-2026-12-02.json`), `check_descriptions.py` meldet/entfernt sie (Jakob 2.12.).

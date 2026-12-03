@@ -19,6 +19,7 @@
 //   into the chapter spin WAY 2 (c04).
 import * as K from '../lib/f79_kit.mjs';
 import * as B from '../lib/f79v2_b1.mjs';
+import * as Wy from '../lib/f79_ways.mjs';
 import { CLIP_RECT, clipPlate } from './clips.mjs';
 const { Y, X } = B;
 const { W, H, P, rgba, mixHex, clamp, lerp, span, cam3, aim, camK, project, CARM, AMBER, expoOut, expoIn, quartIO, sineIO } = K;
@@ -276,7 +277,8 @@ export default function c03(T, R) {
       // the four-ways strip (bottom, above the subtitles): WAY 1 barred
       K.scr(ctx, (c) => { const u = span(t, s.a + .3, s.a + 1.0);
         c.fillStyle = rgba('#05071c', .55 * u); c.beginPath(); c.roundRect(360, 760, 1200, 84, 10); c.fill();
-        X.WAYS.forEach(([wn, name], i) => { const x = 400 + i * 295; B.T(c, wn, x, 794, 22, span(u, i * .1, .5 + i * .1), 0, { col: i === 0 ? '#ffd6de' : INK.sub, spacing: .18 }); B.T(c, name, x, 826, 22, span(u, i * .1 + .1, .6 + i * .1), 0, { col: i === 0 ? P.cream : rgba(P.cream, .55), spacing: .06 }); });
+        X.WAYS.forEach(([wn, name], i) => { const x = 440 + i * 295; Wy.icon(c, t, i, x - 22, 808, 34, { a: span(u, i * .1, .5 + i * .1) * (i === 0 ? 1 : .55) });
+          B.T(c, wn, x, 794, 22, span(u, i * .1, .5 + i * .1), 0, { col: i === 0 ? Wy.WAY[i].col : rgba(Wy.WAY[i].col, .6), spacing: .18 }); B.T(c, name, x, 826, 22, span(u, i * .1 + .1, .6 + i * .1), 0, { col: i === 0 ? P.cream : rgba(P.cream, .55), spacing: .06 }); });
         const bb = expoOut(span(t, g('block', 'L.19') - .1, g('block', 'L.19') + .4)); if (bb > 0) { c.fillStyle = YOU; c.beginPath(); c.roundRect(372, 802 - 34 * bb, 10, 68 * bb, 4); c.fill(); } });
     },
     out: { k: 'iris', c: (t) => { const p = project(camB(t), BAR.Z, (BAR.x0 + BAR.x1) / 2, BAR.y - 50); return p ? [p[0], p[1], 40] : [960, 700, 40]; }, lead: .4, dur: 1.2, pushA: .5, rim: '#ffe2a0' },

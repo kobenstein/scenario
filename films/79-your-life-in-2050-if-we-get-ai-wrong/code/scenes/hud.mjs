@@ -4,8 +4,8 @@
 // row does not exist are skipped. Builders: append to YEAR / PLACE / SUB / WAYS / SHOW / HIDE, never draw a second stamp yourself.
 import * as K from '../lib/f79_kit.mjs';
 import * as Y from '../lib/f79_cyl.mjs';
-import { WAYS } from '../lib/f79_x2.mjs';
-const { P, rgba, clamp, span, expoOut, CARM } = K;
+import * as Wy from '../lib/f79_ways.mjs';
+const { P, rgba, clamp, span, expoOut, expoIn, CARM } = K;
 export const HUDXY = [96, 104], YEAR_SIZE = 46;
 // [row, year, dt]: the year rolls digit by digit to the new value (no roll for the first entry: it is handed over by c01)
 export const YEAR = [['H.03', '2050', .9], ['T.01', '2026', 0], ['Z.01', '2050', 0]];
@@ -51,7 +51,8 @@ export function hudState(T, R, t) {
   let way = -1, wayU = 1, rot = 0, spd = 0, from = 0;
   for (const [t0, k] of EV.ways) { if (t < t0 - .25) break; const sp = Y.spin(t, t0, { from, turns: 1.5, dur: 1.3 }); rot = sp.a; spd = sp.v; from = sp.to; way = k; wayU = span(t, t0 + .5, t0 + 1.1); }
   if (way >= 0) sub = null;
-  return { a, outU, year, yearFrom: yearU < 1 ? yearFrom : null, yearU, place, placeU, sub, subU, way, wayU, rot, spd };
+  const trk = way >= 0 ? Wy.trackerState(T, R, t) : null;   // the four-ways tracker (lib/f79_ways.mjs): grows into each chapter card, ticks each way off
+  return { a, outU, year, yearFrom: yearU < 1 ? yearFrom : null, yearU, place, placeU, sub, subU, way, wayU, rot, spd, trk };
 }
 export function drawHud(ctx, t, st) {
   if (!st || st.a <= 0) return;
@@ -71,7 +72,17 @@ export function drawHud(ctx, t, st) {
   if (st.sub) line(st.sub, x, y2, st.subU, '#c9cdea', 20);
   if (st.way >= 0) {
     mask(y2 + 6, 40, () => Y.cylinder(ctx, t, x + 20, y2 - 8, 20, { rot: st.rot, spd: st.spd, loaded: 0, glow: .6 }));
-    const [n, name] = WAYS[st.way]; line(n + ' · ' + name, x + 54, y2, st.wayU, '#ffd6de', 20);
+    const tk = st.trk;
+    if (tk) {   // the way line in the way's accent: WAY n OF 4 · NAME (the previous way's line sinks while the tracker grows into the card)
+      const lx = Wy.HUDROW.x + 4 * (Wy.HUDROW.s + Wy.HUDROW.gap) - 2;
+      const sinkLine = (wi, u) => { const w = Wy.WAY[wi]; mask(y2, 20, () => { ctx.save(); ctx.beginPath(); ctx.rect(lx - 4, y2 - 26, 1100, 34); ctx.clip();
+        K.glowText(ctx, `WAY ${w.n} OF 4 · ${w.name}`, lx, y2 + expoIn(u) * 28, { size: 22, weight: 600, col: w.col, spacing: .2, glow: false }); ctx.restore(); }); };
+      if (tk.c > 0 && tk.lineOut < 1) sinkLine(tk.c - 1, tk.lineOut);
+      else { const w = Wy.WAY[tk.c]; line(`WAY ${w.n} OF 4 · ${w.name}`, lx, y2, tk.lineU, w.col, 22); }
+      // the tracker: in the HUD row, it rises out of its mask like the lines; on a chapter card it is drawn big (unmasked, on top of the scene)
+      if (tk.g > .001) Wy.drawTracker(ctx, t, tk);
+      else mask(y2 + 6, 40, () => Wy.drawTracker(ctx, t, tk));
+    }
   }
   ctx.restore();
 }
