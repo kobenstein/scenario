@@ -6,7 +6,7 @@ export const TAGS = [
   ['H.01', 'SCENARIO · IF THE LOCK BREAKS', 'crim'],
   ['H.10', 'LAST WEEKEND · 29 NOV 2026', 'cream'],
   ['H.11', 'OFFICIAL · 2 DEC 2026', 'gold'],
-  ['H.13', 'TODAY · AS OF 3 DEC 2026', 'gold'],
+  ['H.13', 'TODAY · AS OF 4 DEC 2026', 'gold'],
   ['H.16', 'JOINT STATEMENT · 2 DEC 2026', 'gold'],
   ['H.18', '', ''],
   // B1 (c02-c04), B2 (c05-c07), B3 (c08-c10): add your tags below, in film order
