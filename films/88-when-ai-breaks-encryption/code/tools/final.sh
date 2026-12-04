@@ -39,7 +39,7 @@ fi
 # (b) frames of the real clips
 rm -rf "$F88CLIPS"; mkdir -p "$F88CLIPS"
 for id in C1 C2 C4; do
-  j="$W/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
+  j="${F88W:-$W/audio}/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
   read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
   src="$CLIPDIR/$file"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}*.mp4 | head -1)
   mkdir -p "$F88CLIPS/$id"
