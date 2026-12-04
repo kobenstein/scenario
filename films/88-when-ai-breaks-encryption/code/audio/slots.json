@@ -1,12 +1,12 @@
 {
- "duration": 674.72,
+ "duration": 676.02,
  "end_screen": {
-  "start": 659.72,
+  "start": 661.02,
   "dur": 15.0,
-  "end": 674.72,
+  "end": 676.02,
   "call": "t41",
-  "call_start": 647.36,
-  "call_end": 658.72,
+  "call_start": 648.66,
+  "call_end": 660.02,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
@@ -16,8 +16,8 @@
    "end": 441.83
   },
   "t41": {
-   "start": 647.36,
-   "end": 658.72
+   "start": 648.66,
+   "end": 660.02
   }
  },
  "slots": [
@@ -46,10 +46,13 @@
    "kind": "clip",
    "sec": "O",
    "start": 548.89,
-   "end": 555.89,
-   "dur": 7.0,
+   "end": 557.19,
+   "dur": 8.3,
    "under": false,
-   "placeholder": true
+   "placeholder": false,
+   "file": "C4s.mp4",
+   "file_in_s": 24.85,
+   "file_out_s": 33.15
   }
  ],
  "clips": [
@@ -74,7 +77,7 @@
    "kind": "clip",
    "sec": "O",
    "start": 548.89,
-   "end": 555.89,
+   "end": 557.19,
    "under": false
   }
  ]

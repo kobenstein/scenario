@@ -5,7 +5,7 @@
   "name": "Steve Weis",
   "role": "Anthropic · broke RSA-896",
   "year": "2026",
-  "src": "saweis.net · 19 Sep 2026",
+  "src": "saweis.net · Sep 2026",
   "quote": "… does not impact the security of deployed RSA-2048 keys."
  },
  "C2": {
@@ -13,15 +13,15 @@
   "name": "Scott Aaronson",
   "role": "Computer scientist, UT Austin",
   "year": "2026",
-  "src": "Post on X · 26 Nov 2026",
+  "src": "Shtetl-Optimized blog · Nov 2026",
   "quote": "A rumor is a rumor is a rumor …"
  },
  "C4": {
-  "mode": "card",
+  "mode": "footage",
   "name": "Vinod Vaikuntanathan",
   "role": "Cryptographer, MIT",
   "year": "2026",
-  "src": "Post on X · 29 Nov 2026",
-  "quote": "Have Plan B and Plan C ready before Plan A breaks."
+  "src": "Duality Technologies interview · 2 Dec 2026",
+  "quote": "… to be able to swap in, you know, technology, sort of like a plan B in case plan A goes south."
  }
 }
