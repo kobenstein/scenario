@@ -10,7 +10,7 @@ usage: make_segments.py [vo-v4.txt] [out segments.json]"""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('F72ROOT', '/mnt/project-files/scenario/film-bunker/').rstrip('/') + '/'
-SRC = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'vo-v5.txt'
+SRC = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'vo-v6.txt'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 SECS = [('H', 'The people building artificial intelligence'), ('1', 'There are three obvious suspects'), ('2', 'It would make sense.'), ('3', 'Tristan Harris used to work'),
         ('4', 'Some years ago, the writer'), ('M', 'This channel exists'), ('5', 'Remember the answer'), ('E', 'So go back to that door'), ('A2', 'This channel exists')]

@@ -21,7 +21,7 @@ CUES = {'C1': ["I don't have what I would call", 'a bunker, but it has been', 'o
 SPOKEN = {'AI': 'a_i'}   # spoken as the letters A I (alignment only)
 WHO = {'C1': ('Sam Altman', 'CEO, OpenAI', 'podcast'), 'C2': ('Tristan Harris', 'former Google design ethicist', 'podcast'),
        'C3': ('Douglas Rushkoff', 'writer', 'podcast'), 'C2b': ('Tristan Harris', 'former Google design ethicist', 'podcast')}
-GAIN = {'C1': 0.0, 'C2': 0.0, 'C3': 0.0, 'C2b': 0.0}   # ebur128 after the first mix with the real clips: pull each clip to within +-1 LU of the VO around it (see README)
+GAIN = {'C1': -0.4, 'C2': -0.5, 'C3': -0.8, 'C2b': 0.0}   # ebur128 after the first mix with the real clips: pull each clip to within +-1 LU of the VO around it (see README)
 EXTRA = {'a_i': 'EY AY'}
 norm = lambda w: re.sub(r"[^a-z_']", '', w.lower().replace('’', "'"))
 cfg = Config(hmm=get_model_path('en-us/en-us'), dict=get_model_path('en-us/cmudict-en-us.dict'), lm=None, loglevel='FATAL')
