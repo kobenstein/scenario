@@ -2,7 +2,7 @@
 
 - Video: (folgt)
 - Geplant: 2026-12-08 17:00 Wien (publishAt 2026-12-08T16:00:00Z), privat
-- Länge: 10:00 (599.9 s mit Kurs-Satz §3.8, vo-v5; Clip-Slots noch Platzhalter)
+- Länge: 10:02 (601.8 s, echte Clips, Kurs-Satz §3.8 vo-v6)
 
 ## Titel
 
@@ -14,8 +14,6 @@ Test & Compare: Thumbnails A3 „THEY'RE BUILDING BUNKERS“ (Luke + Lichtermeng
 
 ```
 The people building artificial intelligence are building bunkers. OpenAI's chief scientist once told his researchers they'd build one before releasing AGI. But a bunker can't stop a superintelligence. So what are they really hiding from? We check four suspects, follow the floor plans, and land on an answer that is good news for everyone, including them.
-
-✨ ☕ If you want superintelligence to benefit everyone, you can support this channel here: https://buymeacoffee.com/thegoodtakeoff
 
 ✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
 
@@ -31,9 +29,9 @@ CHAPTERS
 2:07 Suspect 2: the machine
 3:18 Suspect 3: the chaos
 4:33 Suspect 4: us
-7:10 Treat your guards like friends
+7:14 Treat your guards like friends
 7:30 A shelter for everyone
-8:11 Bunkers or laws?
+8:14 Bunkers or laws?
 8:58 So what are they hiding from?
 
 What would make the bunker unnecessary? Tell us below.
