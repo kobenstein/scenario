@@ -1,0 +1,216 @@
+{
+ "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Stuart Russell",
+   "role": "Computer scientist, UC Berkeley; co-author of the standard A.I. textbook",
+   "source": "The Diary Of A CEO (P7Y-fynYsgE)",
+   "url": "https://www.youtube.com/watch?v=P7Y-fynYsgE",
+   "src_start": "25:41",
+   "src_end": "25:48",
+   "lower_third": "",
+   "file": "C1s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.68,
+   "slot_start": 85.13,
+   "slot_end": 91.81,
+   "sec": "H",
+   "transcript": "They are playing Russian roulette with every human being on Earth without our permission.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "They are playing Russian roulette"
+    ],
+    [
+     2.53,
+     "with every human being on Earth"
+    ],
+    [
+     4.91,
+     "without our permission."
+    ]
+   ],
+   "cue_end": 6.87
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Paul Christiano",
+   "role": "A.I. safety researcher; Hinton Lectures 2026",
+   "source": "The Hinton Lectures 2026 (-Ef0ocEoBCs)",
+   "url": "https://www.youtube.com/watch?v=-Ef0ocEoBCs",
+   "src_start": "16:13",
+   "src_end": "16:18",
+   "lower_third": "",
+   "file": "C2s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.72,
+   "slot_start": 176.53,
+   "slot_end": 181.25,
+   "sec": "A",
+   "transcript": "I think for most people in this room, the most likely reason they will die is because of an AI accident.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.07,
+     "I think for most people"
+    ],
+    [
+     1.13,
+     "in this room, the most likely"
+    ],
+    [
+     2.46,
+     "reason they will die"
+    ],
+    [
+     3.38,
+     "is because of an AI accident."
+    ]
+   ],
+   "cue_end": 4.91
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "David Duvenaud",
+   "role": "Computer scientist, University of Toronto; former Anthropic team lead",
+   "source": "80,000 Hours (XV3e03yfFW0)",
+   "url": "https://www.youtube.com/watch?v=XV3e03yfFW0",
+   "src_start": "1:00:51",
+   "src_end": "1:00:57",
+   "lower_third": "",
+   "file": "C4s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 5.83,
+   "slot_start": 348.05,
+   "slot_end": 353.88,
+   "sec": "D",
+   "transcript": "Life can only get so bad when you're needed. That's the real key thing that has been keeping governments aligned, and that's the key thing that's going to change.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.04,
+     "Life can only get so bad"
+    ],
+    [
+     0.91,
+     "when you're needed. That's"
+    ],
+    [
+     1.86,
+     "the real key thing that has been"
+    ],
+    [
+     3.02,
+     "keeping governments aligned,"
+    ],
+    [
+     4.03,
+     "and that's the key thing"
+    ],
+    [
+     4.9,
+     "that's going to change."
+    ]
+   ],
+   "cue_end": 5.94
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "speaker": "Elon Musk",
+   "role": "CEO xAI",
+   "source": "Grok 4 launch livestream, xAI (recording b1_M0r2tqGk)",
+   "url": "https://www.youtube.com/watch?v=b1_M0r2tqGk",
+   "src_start": "20:15",
+   "src_end": "20:23",
+   "lower_third": "",
+   "file": "C6s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.26,
+   "slot_start": 407.68,
+   "slot_end": 415.94,
+   "sec": "R",
+   "transcript": "But I somewhat reconciled myself to the fact that even if it wasn't going to be good, I'd at least like to be alive to see it happen.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "But I somewhat reconciled myself"
+    ],
+    [
+     2.02,
+     "to the fact that even if it wasn't"
+    ],
+    [
+     4.16,
+     "going to be good, I'd at least"
+    ],
+    [
+     6.05,
+     "like to be alive to see it happen."
+    ]
+   ],
+   "cue_end": 8.39
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate in physics, A.I. researcher",
+   "source": "The Diary Of A CEO (giT0ytynSqg)",
+   "url": "https://www.youtube.com/watch?v=giT0ytynSqg",
+   "src_start": "08:58",
+   "src_end": "09:01",
+   "lower_third": "",
+   "file": "C3s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 2.96,
+   "slot_start": 463.08,
+   "slot_end": 466.04,
+   "sec": "R",
+   "transcript": "I often say 10 to 20% chance they'll wipe us out.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "I often say 10 to 20% chance"
+    ],
+    [
+     1.66,
+     "they'll wipe us out."
+    ]
+   ],
+   "cue_end": 3.05
+  }
+ ]
+}

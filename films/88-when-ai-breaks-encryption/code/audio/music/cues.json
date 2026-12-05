@@ -1,0 +1,9 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: the fake bank page, the rumor, the secret discovery"},
+ {"f": "M1", "from_word": "The old locks do two jobs", "dt": -0.6, "fin": 3.0, "note": "A the old locks: two jobs, RSA, the bet"},
+ {"f": "M2", "from_word": "For six years, the public record", "dt": -0.8, "fin": 3.0, "note": "B the record (C1 ducked under the clip)"},
+ {"f": "M3", "from_word": "Not about force", "dt": -0.6, "fin": 3.0, "note": "C the discoveries (C2 ducked)"},
+ {"f": "M4", "from_word": "You start early", "dt": -0.6, "fin": 3.0, "note": "D the new locks + subscribe 1"},
+ {"f": "M5", "from_word": "But the job is only half done", "dt": -0.6, "fin": 3.0, "note": "E why the hurry"},
+ {"f": "M6", "from_word": "You hire the lock-picker", "dt": -0.6, "fin": 3.0, "fade_end": {"start_before_end": 16.0, "to_before_end": 1.5}, "note": "O + T: hire the lock-picker, the ending, subscribe 2; warms slightly; fades out over the 15 s end screen"}
+]

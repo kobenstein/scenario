@@ -1,0 +1,44 @@
+{
+ "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Vinod Vaikuntanathan",
+   "role": "Cryptographer, MIT",
+   "source": "Duality Technologies, Anthropic's Lattice Attack Explained, 2 Dec 2026",
+   "url": "https://www.youtube.com/watch?v=8kDZFFSCTXY",
+   "src_start": "16:34.9",
+   "src_end": "16:43.2",
+   "lower_third": "Vinod Vaikuntanathan · MIT",
+   "file": "C4s.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.3,
+   "slot_start": 548.89,
+   "slot_end": 557.19,
+   "sec": "O",
+   "transcript": "To be able to swap in, you know, technology, sort of like a plan B in case plan A goes south.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "To be able to swap in, you know,"
+    ],
+    [
+     2.93,
+     "technology, sort of like a plan B"
+    ],
+    [
+     6.64,
+     "in case plan A goes south."
+    ]
+   ],
+   "cue_end": 8.49
+  }
+ ]
+}

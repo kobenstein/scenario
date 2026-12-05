@@ -1,0 +1,48 @@
+{
+ "_comment": "Film 88 clip cuts (planned lengths in the timeline until real clips exist: C1 8 s, C2 5 s, C4 7 s). clips_wav.py looks for <clips_dir>/<file> or, if missing, <clips_dir>/<id>*.mp4|.mov|.wav|.m4a (drop the cut clips in /mnt/project-files/scenario/film-88-rsa/clips/ named C1*.mp4 ...). in/out null = automatic cut; set in/out (seconds inside the file) to cut by hand. cues = subtitle lines <= 34 chars (wording AS HEARD, check by transcription of the cut); align = the same words for the forced alignment. Fill cues/align when the clips are cut, then run rerun.sh (subs.py skips clips without cues). If a clip stays a quote card of the same length, leave the slot silent: the card text is on screen, no subtitle needed.",
+ "C1": {
+  "file": "C1.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Steve Weis",
+  "role": "Anthropic; holder of the RSA factoring record",
+  "expected": "the record does not impact the security of deployed RSA-2048 keys (Faktenzettel)",
+  "cues": [],
+  "align": "",
+  "source": "",
+  "url": "",
+  "lower_third": "Steve Weis · Anthropic"
+ },
+ "C2": {
+  "file": "C2.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Scott Aaronson",
+  "role": "Computer scientist, UT Austin",
+  "expected": "A rumor is a rumor is a rumor.",
+  "cues": [],
+  "align": "",
+  "source": "",
+  "url": "",
+  "lower_third": "Scott Aaronson · UT Austin"
+ },
+ "C4": {
+  "file": "C4s.mp4",
+  "in": 24.85,
+  "out": 33.15,
+  "speaker": "Vinod Vaikuntanathan",
+  "role": "Cryptographer, MIT",
+  "expected": "Have Plan B and Plan C ready before Plan A breaks.",
+  "cues": [
+   "To be able to swap in, you know,",
+   "technology, sort of like a plan B",
+   "in case plan A goes south."
+  ],
+  "align": "to be able to swap in you know technology sort of like a plan b in case plan a goes south",
+  "source": "Duality Technologies, Anthropic's Lattice Attack Explained, 2 Dec 2026",
+  "url": "https://www.youtube.com/watch?v=8kDZFFSCTXY",
+  "lower_third": "Vinod Vaikuntanathan · MIT",
+  "src_start": "16:34.9",
+  "src_end": "16:43.2"
+ }
+}

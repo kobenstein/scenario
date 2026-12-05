@@ -1,0 +1,46 @@
+{
+ "_comment": "Film 79 v2 Lyria 3.5 prompts (google/lyria-3.5 via fal, 0.10 USD/track assumed from v1). One track per chapter (H, A, B+S, C, D, R, O, T); mystical/cold/tense, no drums, no uplift; M7 may warm slightly. Prompt sent = style + ' A <len> track. ' + mood. Files in /tmp/claude-0/f79v2/music, not in the repo.",
+ "style": "Instrumental underscore for a serious, mystical, cold and tense documentary about a near-future in which humanity might be lost to A.I.: deep slow evolving drones, wide dark pads in long chords, sparse piano notes with long decay and cold reverb, glass harmonica and bowed glass tones, a very distant wordless choir texture that appears only now and then, faint wind-like air. Slow, patient, gently ominous but never horror, no scary stingers, no risers, no drops. No drums, no percussion, no beat, no pulse, no impacts, no lyrics, no words, no vocals with text. Not epic, not cinematic trailer, not triumphant, not uplifting. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "2:00",
+   "mood": "the empty street at dawn, the revolver: a low drone from the first second, single cold piano notes falling into reverb, glass tones, a slow stillness that is wrong; steady, no build-up, ends on a held tone"
+  },
+  "M1": {
+   "chapter": "A",
+   "len": "1:30",
+   "mood": "way 1, a machine that cheats and gets smarter: a thin mechanical shimmer inside the drone, slowly turning pad chords, sparse glass notes; tension that creeps, never loud"
+  },
+  "M2": {
+   "chapter": "B+S",
+   "len": "1:20",
+   "mood": "way 2, the tutor and the virus: darker and colder, low pulsing-free drone, a high thin glass tone, sparse piano, a hint of choir; clinical and quiet; a calmer pad in the last third for the subscribe call"
+  },
+  "M3": {
+   "chapter": "C",
+   "len": "1:00",
+   "mood": "way 3, the race: slightly more strained, long suspended chords that do not resolve, a low drone that very slowly rises in pitch, glass shimmer; restless but without any beat"
+  },
+  "M4": {
+   "chapter": "D",
+   "len": "1:30",
+   "mood": "way 4, the slow slide, everything works: the emptiest and most hollow, smooth slow pads, single piano notes with long gaps, a very quiet drone, distant choir pad; polite on the surface and wrong underneath"
+  },
+  "M5": {
+   "chapter": "R",
+   "len": "2:00",
+   "mood": "who holds the revolver: grave and thoughtful, deep drone, slow bowed glass, minor piano motifs that never complete, a distant choir swell now and then; serious, patient, a little mystical"
+  },
+  "M6": {
+   "chapter": "O",
+   "len": "1:05",
+   "mood": "the way out: the tension loosens a little, a steady low drone with open fifths, slow piano, glass harmonica, attention and a thread of resolve; still cool, not hopeful yet"
+  },
+  "M7": {
+   "chapter": "T",
+   "len": "1:30",
+   "mood": "today and the other twenty fifty: starts cold and quiet like the rest, then in the second half the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a quiet sense of morning, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}
