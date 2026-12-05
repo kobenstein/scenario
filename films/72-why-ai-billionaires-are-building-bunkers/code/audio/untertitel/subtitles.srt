@@ -1371,18 +1371,22 @@ Want that too?
 Then subscribe.
 
 344
-00:09:36,960 --> 00:09:38,030
+00:09:36,940 --> 00:09:38,010
 Want to learn how films
 
 345
-00:09:38,070 --> 00:09:39,170
+00:09:38,050 --> 00:09:39,090
 like this are made?
 
 346
-00:09:39,260 --> 00:09:40,110
-The waitlist is in
+00:09:39,280 --> 00:09:40,870
+I will share my knowledge soon.
 
 347
-00:09:40,150 --> 00:09:41,250
+00:09:41,010 --> 00:09:41,820
+The waitlist is in
+
+348
+00:09:41,860 --> 00:09:43,010
 the pinned comment.
 
