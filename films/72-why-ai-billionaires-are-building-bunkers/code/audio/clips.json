@@ -114,7 +114,7 @@
    "offset": 0,
    "fade_in": 0.01,
    "fade_out": 0.06,
-   "gain_db": -0.8,
+   "gain_db": -1.1,
    "cues": [
     [
      0.31,
