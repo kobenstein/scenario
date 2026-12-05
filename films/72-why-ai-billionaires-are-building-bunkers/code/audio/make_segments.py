@@ -10,7 +10,7 @@ usage: make_segments.py [vo-v4.txt] [out segments.json]"""
 import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('F72ROOT', '/mnt/project-files/scenario/film-bunker/').rstrip('/') + '/'
-SRC = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'vo-v4.txt'
+SRC = sys.argv[1] if len(sys.argv) > 1 else ROOT + 'vo-v5.txt'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 SECS = [('H', 'The people building artificial intelligence'), ('1', 'There are three obvious suspects'), ('2', 'It would make sense.'), ('3', 'Tristan Harris used to work'),
         ('4', 'Some years ago, the writer'), ('M', 'This channel exists'), ('5', 'Remember the answer'), ('E', 'So go back to that door'), ('A2', 'This channel exists')]
@@ -60,7 +60,10 @@ assert [s['id'] for s in seg if s.get('clip')] == list(CLIPIDS)
 tk = [s for s in seg if 'text' in s]
 for s in tk:
     if s['text'].endswith(CTA_END): s['cta'] = True
-assert tk[-1].get('cta') and sum(1 for s in tk if s.get('cta')) == 2
+COURSE = 'Want to learn how films like this are made?'   # REGELN §3.8 course line (vo-v5): own take right after the 2nd subscribe
+for s in tk:
+    if s['text'].startswith(COURSE): s['course'] = True
+assert sum(1 for s in tk if s.get('cta')) == 2 and (tk[-1].get('cta') or (tk[-1].get('course') and tk[-2].get('cta')))
 json.dump(seg, open(OUT, 'w'), indent=1, ensure_ascii=False)
 print(len(seg), 'entries;', sum(s.get('chars', 0) for s in seg), 'chars')
 for s in seg: print(s['id'], s['sec'], s.get('chars', s.get('dur')), 'SAY' if s.get('say') else '', 'PAUSE' if s.get('pause') else '', 'PLACEHOLDER' if s.get('placeholder') else '', (s.get('text') or '')[:80].replace('\n', ' / '))

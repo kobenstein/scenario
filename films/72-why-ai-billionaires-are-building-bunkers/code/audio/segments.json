@@ -189,5 +189,12 @@
   "chars": 157,
   "say": "[warm] This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. All eight billion of us. Want that too? Then subscribe.",
   "cta": true
+ },
+ {
+  "id": "t24",
+  "sec": "A2",
+  "text": "Want to learn how films like this are made? The waitlist is in the pinned comment.",
+  "chars": 82,
+  "course": true
  }
 ]

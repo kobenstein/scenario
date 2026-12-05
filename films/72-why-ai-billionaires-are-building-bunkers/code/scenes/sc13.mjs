@@ -41,7 +41,7 @@ export default async (T, R) => {
     door: R.a, only: G('The one that only'), few1: G('opens for'), reason: G('Now you know'), machine: G('Not the machine'), fear: G('The fear of'), outside: G('left outside'),
     points: G('And that fear'), fut: G('A future where'), unsafe: G("isn't safe"), notEven: G('Not even for'), safeOne: G('The safe one'), cant: G("You can't build"),
     eight: G('eight billion'), only2: G('You can only'), nobody: G('nobody needs'), ch: G('This channel exists'), so2: G('so that the'), all8: G('All eight'), want: G('Want that too'),
-    subs: G('Then subscribe'), endS: T.duration - 15,
+    subs: G('Then subscribe'), course: G('Want to learn'), endS: T.duration - 15,
   };
   // ---------------------------------------------------------------- phases
   const tFly = [A.door + .5, A.door + 1.45];            // the sheet flies into the hatch lid
@@ -174,8 +174,10 @@ export default async (T, R) => {
     F.source(ctx, t, A.eight, A.only2 + 1.6, SRC.eightSrc);
     // A.01–A.04: the mission, the tag (under the Earth)
     X.label(ctx, SRC.mission, 960, 640, lab(t, A.ch + .2, A.want - .3), { size: 32, spacing: .12, gold: .35 });
-    const tu = span(t, A.want - .15, A.want + .5) * (1 - sineIO(span(t, A.endS - 1.1, A.endS - .3)));
+    const tu = span(t, A.want - .15, A.want + .5) * (1 - sineIO(span(t, A.course - .4, A.course + .2)));
     if (tu > 0) tag(ctx, SRC.subscribe, 960, 650, tu, span(t, A.subs + .05, A.subs + .7) * span(tu, .9, 1));
+    // REGELN §3.8 course line (vo-v5): the waitlist label replaces the tag, sinks before the end screen
+    X.label(ctx, SRC.course, 960, 650, lab(t, A.course + .1, A.endS - .4), { size: 30, spacing: .12, gold: .35 });
   }
   function draw(ctx, t) {
     if (t < tFly[1]) return sheetFly(ctx, t, vw(t));
@@ -183,6 +185,6 @@ export default async (T, R) => {
     planet(ctx, t);
   }
   const tP = A.endS;
-  const marks = [R.a + S.SEAM_HALF, A.only, A.reason, A.fear, A.points, A.fut, A.notEven, A.safeOne, A.cant, A.only2, A.ch, A.all8, A.want];
+  const marks = [R.a + S.SEAM_HALF, A.only, A.reason, A.fear, A.points, A.fut, A.notEven, A.safeOne, A.cant, A.only2, A.ch, A.all8, A.want, A.course];
   return [{ t: R.a, draw: (ctx, t) => p1213(ctx, t, T), print: PR }, ...marks.map((t) => ({ t, draw, print: PR })), { t: tP, draw: (ctx, t) => S.endScreen(ctx, t, T), print: PR }];
 };

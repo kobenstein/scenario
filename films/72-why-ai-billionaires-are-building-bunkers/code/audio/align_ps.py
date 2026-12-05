@@ -8,7 +8,7 @@ import json, re, subprocess, sys
 import numpy as np
 from pocketsphinx import Decoder, Config, get_model_path
 A, DL = sys.argv[1].rstrip('/'), sys.argv[2].rstrip('/'); only = set(sys.argv[3:])
-EXTRA = {'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'a_i': 'EY AY', 'a_g_i': 'EY JH IY AY', 'rushkoff': 'R AH SH K AO F',
+EXTRA = {'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'a_i': 'EY AY', 'a_g_i': 'EY JH IY AY', 'rushkoff': 'R AH SH K AO F', 'waitlist': 'W EY T L IH S T',
          'zuckerberg': 'Z AH K ER B ER G', 'openai': 'OW P AH N EY AY', "openai's": 'OW P AH N EY AY Z', "zuckerberg's": 'Z AH K ER B ER G Z',
          'helsinki': 'HH EH L S IH NG K IY', 'cyberattacks': 'S AY B ER AH T AE K S', 'cyberattack': 'S AY B ER AH T AE K', 'pandemics': 'P AE N D EH M IH K S'}
 SUBST = {'ai': 'a_i', 'agi': 'a_g_i'}   # TTS said 'A.I.' / 'A.G.I.' (spelled); the script words stay (cmudict reads 'ai' as a word, 'agi' is unknown)

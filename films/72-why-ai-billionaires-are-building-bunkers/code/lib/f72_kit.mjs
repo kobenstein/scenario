@@ -863,7 +863,7 @@ export const SOURCES = {
   practice: 'PRACTICE, NOT A PREDICTION', drills: '“PREPAREDNESS EXERCISES”',
   // B3 · the turn, the answer
   trail: ['GUARDS', 'LOCKS', 'MUTINY PLANS'], stopsNot: ['A STORM', 'A BOMB', 'A MACHINE'], againstPeople: 'BUILT AGAINST PEOPLE',
-  gains: 'THE GAINS → A FEW', unnecessary: 'WHAT WOULD MAKE THE BUNKER UNNECESSARY?', mission: 'SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY', subscribe: 'SUBSCRIBE',
+  gains: 'THE GAINS → A FEW', unnecessary: 'WHAT WOULD MAKE THE BUNKER UNNECESSARY?', mission: 'SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY', subscribe: 'SUBSCRIBE', course: 'THE WAITLIST · PINNED COMMENT',
   friends: 'LIKE FRIENDS', rushkoff: { text: 'Don’t just invest in ammo and electric fences, invest in people and relationships.', credit: 'Douglas Rushkoff · Survival of the Richest, 2018' },
   thickerDoor: 'A THICKER DOOR', nobodyStorm: 'A WORLD NOBODY WANTS TO STORM',
   swiss: 'SWITZERLAND · PRINCIPLE SINCE 1963: A PROTECTED PLACE FOR EVERY RESIDENT', swissNums: 'ABOUT 9 MILLION PLACES IN ABOUT 370,000 SHELTERS · MORE THAN 100% COVERAGE',
