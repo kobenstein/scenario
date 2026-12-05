@@ -8,7 +8,7 @@
 
 Why AI Billionaires Are Building Bunkers
 
-Test & Compare: Thumbnails A3 „THEY'RE BUILDING BUNKERS“ (Luke + Lichtermenge, Upload-Thumbnail, Jakob 6.12.) · B2 „BUILD AI. THEN HIDE.“ (BUILD AI tiefer, Jakob 6.12.) · C2 Zuckerberg-Bunker (Koordinator 25.11.). Titel-Alternativen (falls Titeltest): „They're Building Bunkers for a Reason“, „The People Building AI Are Building Bunkers“.
+Test & Compare: Thumbnails A3 „THEY'RE BUILDING BUNKERS“ (Luke + Lichtermenge, Upload-Thumbnail, Jakob 6.12.) · B4 „WHY AI LEADERS / BUILD BUNKERS“ (Chip-Bild, Jakob 6.12.; „BUILD AI. THEN HIDE.“ und „WHY THE RICH“ verworfen) · C2 Zuckerberg-Bunker (Koordinator 25.11.). Titel-Alternativen (falls Titeltest): „They're Building Bunkers for a Reason“, „The People Building AI Are Building Bunkers“.
 
 ## Beschreibung
 
@@ -82,4 +82,4 @@ ORIGINAL FOOTAGE: Douglas Rushkoff, The Smart Cookies Podcast, Nov 9, 2026: http
 AI billionaires bunkers, doomsday bunker, Sam Altman bunker, Zuckerberg bunker Hawaii, Ilya Sutskever bunker, Douglas Rushkoff, Survival of the Richest, Tristan Harris, AI safety, superintelligence, AGI, future of AI, the good takeoff, AI and society, billionaire bunkers
 
 ## Thumbnails
-A3 f72-a3-theyre-building-bunkers (Upload) · B2 f72-b2-build-then-hide · C2 f72-c2-zuckerberg-bunker (/mnt/project-files/scenario/thumbnails/film-72/)
+A3 f72-a3-theyre-building-bunkers (Upload) · B4 f72-b4-why-ai-leaders-build-bunkers · C2 f72-c2-zuckerberg-bunker (/mnt/project-files/scenario/thumbnails/film-72/)
