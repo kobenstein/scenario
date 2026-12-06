@@ -1,14 +1,12 @@
 # #72 · Why AI Billionaires Are Building Bunkers
 
-- Video: (folgt)
-- Geplant: 2026-12-08 17:00 Wien (publishAt 2026-12-08T16:00:00Z), privat
-- Länge: 10:02 (601.8 s, echte Clips, Kurs-Satz §3.8 vo-v6)
+- Video: https://youtu.be/LE7adXfKGu4
+- Veröffentlicht: 2026-12-08 (private)
+- Länge: 10m2s
 
 ## Titel
 
 Why AI Billionaires Are Building Bunkers
-
-Test & Compare: Thumbnails A3 „THEY'RE BUILDING BUNKERS“ (Luke + Lichtermenge, Upload-Thumbnail, Jakob 6.12.) · B2 „BUILD AI. THEN HIDE.“ (BUILD AI tiefer, Jakob 6.12.; Varianten „WHY THE RICH“/„WHY AI LEADERS BUILD BUNKERS“ verworfen) · C2 Zuckerberg-Bunker (Koordinator 25.11.). Titel-Alternativen (falls Titeltest): „They're Building Bunkers for a Reason“, „The People Building AI Are Building Bunkers“.
 
 ## Beschreibung
 
@@ -77,7 +75,4 @@ ORIGINAL FOOTAGE: Douglas Rushkoff, The Smart Cookies Podcast, Nov 9, 2026: http
 
 ## Tags
 
-AI billionaires bunkers, doomsday bunker, Sam Altman bunker, Zuckerberg bunker Hawaii, Ilya Sutskever bunker, Douglas Rushkoff, Survival of the Richest, Tristan Harris, AI safety, superintelligence, AGI, future of AI, the good takeoff, AI and society, billionaire bunkers
-
-## Thumbnails
-A3 f72-a3-theyre-building-bunkers (Upload) · B2 f72-b2-build-then-hide · C2 f72-c2-zuckerberg-bunker (/mnt/project-files/scenario/thumbnails/film-72/)
+AGI, AI and society, AI billionaires bunkers, AI safety, Douglas Rushkoff, Ilya Sutskever bunker, Sam Altman bunker, Survival of the Richest, Tristan Harris, Zuckerberg bunker Hawaii, billionaire bunkers, doomsday bunker, future of AI, superintelligence, the good takeoff
