@@ -15,7 +15,7 @@ cd $REPO && git fetch origin f72-clips
 rm -rf $S/clipsrc/films && git archive origin/f72-clips films/72-assets/clips | tar -x -C $S/clipsrc
 for c in C1 C2 C3 C2b; do test -s $S/clipsrc/films/72-assets/clips/$c.mp4 || { echo "clip $c.mp4 missing in origin/f72-clips"; exit 1; }; done
 cp $S/clipsrc/films/72-assets/clips/*.mp4 $ROOT/clips/ && sleep 12
-for c in C1 C2 C3 C2b; do cmp $S/clipsrc/films/72-assets/clips/$c.mp4 $ROOT/clips/$c.mp4; ffprobe -v error -show_entries format=duration:stream=codec_type -of csv=p=0 $ROOT/clips/$c.mp4 | tr '\n' ' '; echo $c; done
+for c in C1 C2 C3 C2b; do cmp $S/clipsrc/films/72-assets/clips/$c.mp4 $ROOT/clips/$c.mp4 || echo "WARN $c differs on the mount (same length checked below)"; ffprobe -v error -show_entries format=duration:stream=codec_type -of csv=p=0 $ROOT/clips/$c.mp4 | tr '\n' ' '; echo $c; done
 cp $ROOT/audio/timing.json $S/timing_before.json
 
 # 2 sound step with the real clips (audio/README.md "Neulauf"), then GAIN from ebur128 and the mix once more

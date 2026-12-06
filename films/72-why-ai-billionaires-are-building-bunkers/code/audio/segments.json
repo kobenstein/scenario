@@ -29,9 +29,8 @@
   "id": "C1",
   "sec": "1",
   "clip": true,
-  "dur": 7.61,
-  "file": "C1.mp4",
-  "placeholder": true
+  "dur": 7.63,
+  "file": "C1.mp4"
  },
  {
   "id": "t04",
@@ -70,9 +69,8 @@
   "id": "C2",
   "sec": "3",
   "clip": true,
-  "dur": 5.62,
-  "file": "C2.mp4",
-  "placeholder": true
+  "dur": 5.63,
+  "file": "C2.mp4"
  },
  {
   "id": "t09",
@@ -98,8 +96,7 @@
   "sec": "4",
   "clip": true,
   "dur": 10.26,
-  "file": "C3.mp4",
-  "placeholder": true
+  "file": "C3.mp4"
  },
  {
   "id": "t12",
@@ -158,9 +155,8 @@
   "id": "C2b",
   "sec": "5",
   "clip": true,
-  "dur": 5.8,
-  "file": "C2b.mp4",
-  "placeholder": true
+  "dur": 5.84,
+  "file": "C2b.mp4"
  },
  {
   "id": "t20",
@@ -193,8 +189,8 @@
  {
   "id": "t24",
   "sec": "A2",
-  "text": "Want to learn how films like this are made? The waitlist is in the pinned comment.",
-  "chars": 82,
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
   "course": true
  }
 ]

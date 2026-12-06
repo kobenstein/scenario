@@ -1,23 +1,23 @@
 {
- "duration": 599.93,
+ "duration": 601.76,
  "end_screen": {
-  "start": 584.93,
+  "start": 586.76,
   "dur": 15.0,
-  "end": 599.93,
+  "end": 601.76,
   "call": "t23",
-  "call_start": 565.66,
-  "call_end": 575.98,
+  "call_start": 565.73,
+  "call_end": 576.05,
   "tail_after_vo": 19.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t16": {
-   "start": 418.96,
-   "end": 429.34
+   "start": 418.99,
+   "end": 429.37
   },
   "t23": {
-   "start": 565.66,
-   "end": 575.98
+   "start": 565.73,
+   "end": 576.05
   }
  },
  "slots": [
@@ -26,40 +26,40 @@
    "kind": "clip",
    "sec": "1",
    "start": 93.77,
-   "end": 101.38,
-   "dur": 7.61,
+   "end": 101.4,
+   "dur": 7.63,
    "under": false,
-   "placeholder": true
+   "file": "C1.mp4"
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 206.51,
-   "end": 212.13,
-   "dur": 5.62,
+   "start": 206.53,
+   "end": 212.16,
+   "dur": 5.63,
    "under": false,
-   "placeholder": true
+   "file": "C2.mp4"
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "4",
-   "start": 288.1,
-   "end": 298.36,
+   "start": 288.13,
+   "end": 298.39,
    "dur": 10.26,
    "under": false,
-   "placeholder": true
+   "file": "C3.mp4"
   },
   {
    "id": "C2b",
    "kind": "clip",
    "sec": "5",
-   "start": 497.18,
-   "end": 502.98,
-   "dur": 5.8,
+   "start": 497.21,
+   "end": 503.05,
+   "dur": 5.84,
    "under": false,
-   "placeholder": true
+   "file": "C2b.mp4"
   }
  ],
  "clips": [
@@ -68,31 +68,31 @@
    "kind": "clip",
    "sec": "1",
    "start": 93.77,
-   "end": 101.38,
+   "end": 101.4,
    "under": false
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 206.51,
-   "end": 212.13,
+   "start": 206.53,
+   "end": 212.16,
    "under": false
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "4",
-   "start": 288.1,
-   "end": 298.36,
+   "start": 288.13,
+   "end": 298.39,
    "under": false
   },
   {
    "id": "C2b",
    "kind": "clip",
    "sec": "5",
-   "start": 497.18,
-   "end": 502.98,
+   "start": 497.21,
+   "end": 503.05,
    "under": false
   }
  ]
