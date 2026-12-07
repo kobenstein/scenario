@@ -1,0 +1,22 @@
+# #71 Max Tegmark's 12 Endings for AI · Master MIT eingebrannten Untertiteln (30.11.2026) · Video 9oR0hyWowPo
+# f71-master-1080p-untertitel.mp4 · 1639586982 Bytes · sha256 63ddb23d87e11a5a92e95572ee35ab6b0c0aa8969c01bbc41d1f0e3f184df623
+# 19 Teile à 85 MiB als zip (store). Zusammensetzen: for u in $(grep -v '^#' master-teile-untertitel.txt | awk '{print $2}'); do curl -sSL -o p.zip $u; unzip -p p.zip >> f71-master-1080p-untertitel.mp4; rm p.zip; done
+00 https://v3b.fal.media/files/b/0ab48d25/LNV_2MyQTP5t5p5EMYleM_f71u.part00.zip
+01 https://v3b.fal.media/files/b/0ab48d25/dg7ky_eMsBUu-7pOJDWwk_f71u.part01.zip
+02 https://v3b.fal.media/files/b/0ab48d25/hsD-yg_Ffc30-RCFxeFzo_f71u.part02.zip
+03 https://v3b.fal.media/files/b/0ab48d25/Jq9Ywsdbl6if4C6-VZKtE_f71u.part03.zip
+04 https://v3b.fal.media/files/b/0ab48d26/RFGpFRadIPerJKpAUKu8U_f71u.part04.zip
+05 https://v3b.fal.media/files/b/0ab48d26/h0AGHWgNUif9mYrSK3I2T_f71u.part05.zip
+06 https://v3b.fal.media/files/b/0ab48d26/1SuB01HgqtvdHX---cEmv_f71u.part06.zip
+07 https://v3b.fal.media/files/b/0ab48d26/VnLre_fRAeYKHC1zzeh0Y_f71u.part07.zip
+08 https://v3b.fal.media/files/b/0ab48d26/FgWA-e2vrF6ubIdprpd5I_f71u.part08.zip
+09 https://v3b.fal.media/files/b/0ab48d26/WP3EKUe4pvtV2DS9lN3wA_f71u.part09.zip
+10 https://v3b.fal.media/files/b/0ab48d27/9sSk1CfbefG5FLmuKd2vr_f71u.part10.zip
+11 https://v3b.fal.media/files/b/0ab48d27/LEi2fMVfhaEXgjK9JgFbH_f71u.part11.zip
+12 https://v3b.fal.media/files/b/0ab48d27/FtD972FBl_JZtpHrEPi6s_f71u.part12.zip
+13 https://v3b.fal.media/files/b/0ab48d27/0nQ5fuzoTGMEAy1pOmXp6_f71u.part13.zip
+14 https://v3b.fal.media/files/b/0ab48d27/18yywxZfULm9lwFl035wH_f71u.part14.zip
+15 https://v3b.fal.media/files/b/0ab48d27/ZVgjcXqOshfrbSZdZEnmV_f71u.part15.zip
+16 https://v3b.fal.media/files/b/0ab48d28/c_YFfyqFzDYrt_7BWSmyf_f71u.part16.zip
+17 https://v3b.fal.media/files/b/0ab48d28/mKpnNmpwrer0Fv9DwxHtX_f71u.part17.zip
+18 https://v3b.fal.media/files/b/0ab48d28/UQx--9exSk_kBEBz68eXI_f71u.part18.zip

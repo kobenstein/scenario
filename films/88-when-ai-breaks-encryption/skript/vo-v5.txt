@@ -1,0 +1,84 @@
+[calm, conversational] When A.I. breaks encryption, no one is safe.
+On that day, you log in to your bank. The address is right. The padlock is there. And the page is a fake.
+Your phone installs an update. It passes every check. And it is malware.
+And your old messages, copied and stored years ago, can now be read.
+Last weekend, a rumor said that day had come.
+Then, this Wednesday, the United States government went public: A.I. companies have reported discoveries that affect the security of some encryption in use today.
+So is the lock on your money still shut?
+For today, yes. No key of the kind that guards your bank has been publicly broken. And the same government says: there is no immediate and widespread threat.
+But the same day, eight of the biggest tech companies, Apple, Google, Microsoft and OpenAI among them, backed the government's call: move to new locks, as soon as possible.
+No broken key. And still, Washington and the tech giants say: change the locks, and do not wait.
+And one discovery is still being kept secret.
+So the real question is what the machines found. And whether the new locks arrive in time.
+
+[calm, conversational] The old locks do two jobs for you, every day. They keep your secrets. And they prove that your bank is really your bank.
+Break them, and both jobs fail at once. What was copied can be read. And the fake bank page and the fake update both pass as real.
+There are two kinds of old lock. The best known is called R.S.A.: more than half of the big websites still rely on it. The second goes by the name elliptic curves.
+[thoughtful] Both rest on the same kind of trick. Take R.S.A. Multiply two enormous prime numbers: your phone does that in an instant. Now go backwards, from the result to the two numbers you started with. In practice, that way back is closed.
+And yet, nobody has ever proven it. Much of the internet's security rests on a bet: that problems like this one are too hard. For anyone.
+[curious] So how close has anyone come, in public, to breaking one?
+
+[calm, conversational] For six years, the public record did not move: the biggest R.S.A. lock anyone had openly broken.
+Then, early this September, it fell, to software that an A.I. agent had helped to build.
+Within sixteen days, it fell again. This time at the A.I. lab Anthropic. Steve Weis worked with Claude, the lab's own A.I. The machine rewrote the lock-breaking software for graphics cards. Then it ran on cards that happened to sit idle, until the lock gave way.
+[thoughtful] Six years of nothing. Then sixteen days.
+[calm, conversational] But this was no new mathematical trick. It was raw computing power, plus engineering. And the climb from there to your bank's lock is many times longer.
+The record-holder says so himself.
+[CLIP C1]
+His record does not touch the keys that protect you today.
+[curious] So if force is nowhere near your lock, what is Washington warning about?
+
+[calm, conversational] Not about force. Force was never the real danger. The bet is that nobody finds a shortcut. And a shortcut is an idea.
+This year, machines began to have ideas.
+In July, Anthropic reported that Claude, with only occasional human guidance, had found an attack on a brand-new lock design, one built to withstand even quantum computers. Its smallest version became many millions of times easier to break.
+So when the rumor came, that an A.I. lab had picked the old lock, it did not sound impossible. Elon Musk, who runs a rival A.I. company, wrote: "I've heard this from a few people." No lab. No proof.
+Days earlier, a leading computer scientist had already said what such talk is worth:
+[CLIP C2]
+[curious] But something real was behind it. On Monday, the first part came out.
+Anthropic published four papers of new mathematics. According to the lab, one of its Claude models discovered it, and A.I. models wrote the proofs so a computer can check every step.
+[calm, conversational] It does not touch the old locks. It goes after the new ones, built to replace them.
+So can it open them? Twenty-one of the world's leading cryptographers answered as a group: not even close. It needs a large quantum computer. And even then, they call its scale "galactic".
+[thoughtful] But they also expect the attack to improve.
+[curious] That is the discovery you can read. It is not the only one.
+[calm, conversational] The American statement names no lab and no lock. But a day later, Britain's cyber security agency went further.
+Its technology chief, Ollie Whitehouse, told reporters: "There has been a discovery, and that discovery is new, and that discovery is valid."
+Not the published one, he said: another, about locks in use today. And he added: "There is no immediate threat." Ordinary people, he reportedly said, should not worry about their bank accounts.
+[thoughtful] So there are two discoveries. One is public, and works only on paper. One is secret, and officials who know of it call it valid.
+What it can do, nobody has said. Whether it needs a quantum computer: left open. Which lab found it: unknown. And nobody has shown a single broken key.
+Matthew Prince, head of Cloudflare, one of the eight, says he was briefed. Asked what is affected, he reportedly wrote: "Assume anything that uses R.S.A. or elliptic curve cryptography." Both old locks.
+A precaution, not a proof. And he added: "We're not doomed." But: "This is no longer a drill."
+[curious] So how do you change every lock on Earth, before anyone else finds what the machines found?
+
+[calm, conversational] You start early. This work began years ago. Quietly.
+The reason, back then, was another machine: the quantum computer, long expected to break the old locks one day. So new locks were designed, built on different mathematics. The same new locks that Monday's attack cannot open.
+About seventy percent of the browser traffic reaching Cloudflare's network travels behind the new locks. On iPhones and Macs, Apple's software now switches them on by default.
+[thoughtful] So you may already carry a new lock in your pocket. It arrived in an update.
+
+[warm] This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+[calm, conversational] But the job is only half done. The new locks already keep your secrets. The proof that your bank is really your bank still hangs on the old ones, almost everywhere.
+And this week, the quiet ended.
+The N.S.A. told the operators of America's national security systems to speed up "immediately". Cloudflare pulled its own finish line forward by two years, to twenty twenty-seven.
+[curious] But why the hurry, if there is no immediate threat?
+[calm, conversational] Because someone can copy your locked data today, store it, and wait. If an old lock falls years from now, they simply read it then. Harvest now, decrypt later. That is how your old messages get read.
+[thoughtful] And because the clock has changed. The comfortable thought was: only a quantum computer can break the old locks, and that machine is still far off.
+This week's warning names a second source: discoveries reported by A.I. companies. A second clock. And it may be the faster one.
+[curious] And what do you do, if the lock-picker learns faster than the locksmith?
+
+[calm, conversational] You hire the lock-picker.
+That is the answer of one of the twenty-one: Vinod Vaikuntanathan, at MIT. He wrote: "Cryptanalysis by A.I. models is a must."
+In plain words: turn the machines on our own locks, first.
+[thoughtful] Because the new locks rest on a bet, too. A lock is only as strong as the cleverest mind that has tried to break it, and failed. Until now, that mind was human. Now there is an attacker that never tires. And a lock that survives it, he argues, has earned more trust than any lock before it.
+[curious] And a lock that does not survive?
+[CLIP C4]
+Spare locks, built before the first one fails.
+[calm, conversational] The twenty-one say the same. Their first statement says: keep changing the locks. Combine locks built on different mathematics. And build systems so a lock can be swapped fast.
+But it only works if the labs work in the open. Anthropic showed its papers to members of the group two weeks before publishing. And the second discovery? According to the N.S.A., the companies brought it to the government themselves.
+Now the group asks every A.I. lab: report what you tried, including the attacks that failed.
+Your own part is small, but real. When your phone or your banking app asks for an update, say yes that night: updates are how the new locks reach you. Add a second step to your logins, a code or a passkey: then a stolen password alone opens nothing. And when a message shouts that you must move your money now: stop. Weeks like this one are bait for fraud.
+[thoughtful] So is the lock on your money still shut?
+For today, yes. And it does not have to hold forever. Only until the next lock is in place.
+When A.I. breaks encryption, no one is safe. Unless it happens in the open, on our side, before anyone else gets there. Then the only locks left are the ones it could not break.
+[pause] Every lock on Earth is being changed. The only question is who finishes first.
+
+[warm] This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe. Want to learn how films like this are made? The waitlist is in the pinned comment.
