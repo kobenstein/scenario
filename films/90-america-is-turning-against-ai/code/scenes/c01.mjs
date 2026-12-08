@@ -160,7 +160,7 @@ export default async function c01(Tm, R) {
       const c1 = span(t, tV - .1, tV + 1) * (1 - span(t, t9 - .2, t9 + .15)), c2 = span(t, tN - .15, tN + .3) * (1 - span(t, t10 - .3, t10 + .2));
       if (c1 > 0) { big(ctx, String(Math.round(55 * sineIO(span(t, tV - .1, tV + 1.2)))), 150, 360, 150, c1, { warm: .9 }); caps(ctx, 'LOCAL VOTES', 156, 410, c1, { size: 22 }); }
       if (c2 > 0) { big(ctx, [[String(Math.round(52 * sineIO(span(t, tN, tN + 1.6)))), .9], [' of 55', 0]], 150, 360, 130, c2); caps(ctx, 'VOTERS HIT THE BRAKE', 156, 410, span(t, tB - .1, tB + .4) * c2, { size: 22 }); }
-      K.source(ctx, 'SOURCE: BALLOTPEDIA, DEC 3', span(t, tVo - .1, tVo + .4) * (1 - span(t, t10 - .3, t10 + .1)));
+      K.source(ctx, 'SOURCE: BALLOTPEDIA, DEC 2', span(t, tVo - .1, tVo + .4) * (1 - span(t, t10 - .3, t10 + .1)));
       // the urn and the question
       const uu = span(t, t10 - .5, t10 + .2);
       K.urn(ctx, URN.x, URN.y + (1 - expoOut(uu)) * 120, URN.w, t, { a: clamp(uu * 2), slot: .4 * uu + .6 * span(t, t10 + .3, t10 + 1.6) });
