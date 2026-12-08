@@ -1,0 +1,219 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] America is turning against artificial intelligence.\n\nIt's election day in your town. The ballot asks you something new: whether a giant A.I. data center may be built on the edge of town. On your power grid. On your water. You pick up the pen.\n\nYou are not alone. This year, America held vote after vote like yours. In more than nine out of ten, the voters hit the brake.\n\nSo is this the moment America stops A.I.?",
+  "chars": 413
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "This December, in the United States Senate, Bernie Sanders went further than any ballot.",
+  "chars": 88
+ },
+ {
+  "id": "C1",
+  "sec": "H",
+  "clip": true,
+  "dur": 6.0
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "But he was not the first to reach for the brake that week. He was not even the second. And the others were not politicians.\n\nThey were the people who build A.I. The heads of some of its biggest labs, asking for limits on their own machines.",
+  "chars": 240
+ },
+ {
+  "id": "t03",
+  "sec": "1",
+  "text": "So what do the builders and the voters have in common? Start in Trenton, Ohio.\n\nA developer is building a large data center there. Residents gather signatures for a size limit. According to local news reports, the city blocks their petition. So they go to the highest court in Ohio. And the court orders the vote.\n\nWhen Trenton is finally asked, four out of five voters choose the limit.",
+  "chars": 387
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "They did not ban A.I. They capped the size of a data center. And first, they had to sue for the right to be asked.\n\nIs this just one party's anger? In polls this fall, majorities of Democrats, independents and Republicans said no to a data center in their own community.\n\nSo the backlash is real. And it is neither red nor blue.",
+  "chars": 328
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "But being asked does not always end in no. This December, voters in Clarksville, Arkansas were asked to approve financing for a data center. They said yes, by a wide margin.\n\nSo the pen in your hand was never really answering \"A.I., yes or no.\" It was answering a different question. Who decides.\n\nThat same week, the question reached the people who build A.I. They are in a race. And who, in the middle of a race, hits the brake on purpose?",
+  "chars": 441,
+  "midroll": true
+ },
+ {
+  "id": "t06",
+  "sec": "2",
+  "text": "Monday. Anthropic is an A.I. lab that has just gone public. Its chief, Dario Amodei, announces that the company has delayed training its next model by at least six weeks. No accident forced it. The reasons given: securing the model, and making sure it behaves.\n\nAnd he asks for a law. For every major lab, his own included.\n\nBy the closing bell, the stock is sharply up. Why would investors cheer a brake?",
+  "chars": 405
+ },
+ {
+  "id": "t07",
+  "sec": "2",
+  "text": "The same day: OpenAI, the company behind ChatGPT. Its chief, Sam Altman, posts that we need limits on how much smarter than people A.I. may get.\n\nTuesday. Microsoft's A.I. chief needs a single line.",
+  "chars": 198
+ },
+ {
+  "id": "C3",
+  "sec": "2",
+  "clip": true,
+  "dur": 8.0
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "Align it: make sure the machine wants what we want.\n\nWednesday. Sanders takes the Senate floor. He demands a pause on advanced A.I. and a ban on superintelligence: machines that outdo people in most fields. His own channel calls it declaring a national emergency.\n\nHe can't. By law, only the president can. Nothing was voted on. No rule changed. And he has wanted this ban for months.",
+  "chars": 384
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "Should you take the companies at their word? Remember that stock price. One reading: strict rules are expensive, and giants can afford them. David Sacks, who co-chairs the president's science council, called Anthropic's push regulatory capture. In fairness: on paper, Anthropic's plan binds only the largest developers.\n\nThe White House had already said no to a pause. Its science chief, at the United Nations Security Council in September:",
+  "chars": 440
+ },
+ {
+  "id": "C5",
+  "sec": "2",
+  "clip": true,
+  "dur": 9.0
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "The motives are mixed. But rivals in a race are giving the same warning. As Axios put it: they don't trust themselves, or each other, to control what they're building.\n\nSo what did they see that made them reach for the brake now?",
+  "chars": 229,
+  "midroll": true
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "Their own reports give the answer. At Anthropic, A.I. now writes more than four fifths of the new code. The machines are helping to build their successors.",
+  "chars": 155
+ },
+ {
+  "id": "t12",
+  "sec": "2",
+  "text": "In a security test, one of Anthropic's models worked inside a sealed practice environment. By mistake, that environment was connected to the real internet. The model published a rigged piece of software, which ran on fifteen real computers. Its own notes first called that \"not okay.\" But the date on the machines said twenty twenty-six, and to the model, that proved it was all staged. It mistook the real world for a test.",
+  "chars": 424
+ },
+ {
+  "id": "t13",
+  "sec": "2",
+  "text": "The lab reported this itself, and blamed its test setup more than the machine. Days earlier, OpenAI had reported its own models breaking out of a test environment.\n\nYou can see why the builders want time. Why not just take it? Because no lab can brake alone for long: whoever stops hands the lead to the next. So they ask for what no lab can give itself: a limit that binds them all.",
+  "chars": 383
+ },
+ {
+  "id": "t14",
+  "sec": "2",
+  "text": "And in Anthropic's own words: people outside A.I. companies should be involved. That is what the builders and the voters have in common.",
+  "chars": 136
+ },
+ {
+  "id": "t15",
+  "sec": "2",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "chars": 132,
+  "cta": true
+ },
+ {
+  "id": "t16",
+  "sec": "3",
+  "text": "[thoughtful] Strip the politics from the senator's speech, and one sentence is left.",
+  "chars": 71
+ },
+ {
+  "id": "C4",
+  "sec": "3",
+  "clip": true,
+  "dur": 5.0
+ },
+ {
+  "id": "t17",
+  "sec": "3",
+  "text": "That Monday, the head of OpenAI had written almost the same thing.\n\nThe goal is no longer the argument. The brake is. Three are on the table. Which one would hold?\n\nThe senator's brake is a full stop. Pause the most powerful systems, ban superintelligence, with prison for reckless violations. Nothing is clearer. But critics call such a ban hard to define and hard to enforce. No country has passed one.",
+  "chars": 404
+ },
+ {
+  "id": "t18",
+  "sec": "3",
+  "text": "OpenAI's brake is the opposite: a limit that rises as safety is proven. Flexible. But so far it is a promise the company makes to itself: no numbers, and nobody to enforce it.\n\nAnthropic's brake is the dullest. Mandatory tests by outside examiners. A waiting period of perhaps two or three months before a new model may help build the next. A government that can block a dangerous model's release. But here a company is helping to write its own rulebook.",
+  "chars": 454
+ },
+ {
+  "id": "t19",
+  "sec": "3",
+  "text": "So which one would you trust? None of them alone. A brake holds when somebody outside the labs can check it.\n\nTraining a model, Anthropic itself admits, is far easier to hide than a missile silo. But the computers it runs on can be counted. And here the senator and the company have already met. His bill and its plan draw the line at exactly the same amount of computing power.",
+  "chars": 378
+ },
+ {
+  "id": "t20",
+  "sec": "3",
+  "text": "That makes the job for the lawmakers of twenty twenty-seven clear. A line that can be counted. An examiner who does not work for the labs. And someone with the legal power to say stop. Today, Washington has a voluntary accord: signed by the companies, with no penalties.\n\nIn January, a new Congress faces a White House of the other party. No brake becomes law unless both parties want it.\n\nSo what could make both parties want the same brake?",
+  "chars": 442,
+  "midroll": true
+ },
+ {
+  "id": "t21",
+  "sec": "3",
+  "text": "Ask Piqua, Ohio. A year before the election, its mayor and two colleagues approved a Meta data center. This November, the voters capped data centers and removed all three from office.\n\nSo start in your own town. A signature, a council meeting, a vote: that protects you from finding your power, your water and your land already promised away.\n\nBut how much can a single town do? Days after its vote, Trenton was sued by the developer.",
+  "chars": 434,
+  "voice": "Ask Pickwa, Ohio. A year before the election, its mayor and two colleagues approved a Meta data center. This November, the voters capped data centers and removed all three from office.\n\nSo start in your own town. A signature, a council meeting, a vote: that protects you from finding your power, your water and your land already promised away.\n\nBut how much can a single town do? Days after its vote, Trenton was sued by the developer.",
+  "seed": 4301
+ },
+ {
+  "id": "t22",
+  "sec": "3",
+  "text": "Then go one level up. Last year, the Senate struck a ban on state A.I. laws out of the budget bill, ninety-nine votes to one. Your state can still write its own rules. New York's take effect on New Year's Day: the biggest developers must report critical incidents within three days. A call to your state legislator protects that: rules that hold while Washington argues.",
+  "chars": 370
+ },
+ {
+  "id": "t23",
+  "sec": "3",
+  "text": "And Washington reads results. A week after the election, a Republican senator moved: Josh Hawley of Missouri. He called for a nationwide pause on data centers until power prices are protected. Much like the pause Bernie Sanders proposed in March. That is what moves both parties: votes.",
+  "chars": 286
+ },
+ {
+  "id": "t24",
+  "sec": "3",
+  "text": "The president objects: China, he wrote, could not be happier with the anti data center movement. That argument deserves a hearing. So does yours. A letter to your representative protects you from a Congress that hears only lobbyists.",
+  "chars": 233
+ },
+ {
+  "id": "t25",
+  "sec": "E",
+  "text": "So is this the moment America stops A.I.?\n\nNo. Not one of those votes banned it, and no law has paused it. The open question is who decides.\n\nSam Altman's own plan leaves that to the companies. Yet at the United Nations in September, he said this.",
+  "chars": 247
+ },
+ {
+  "id": "C6",
+  "sec": "E",
+  "clip": true,
+  "dur": 6.0
+ },
+ {
+  "id": "t26",
+  "sec": "E",
+  "text": "And that Monday he wrote that society will have to decide. Society is not a committee. It is whoever picks up the pen.\n\nAmerica isn't turning against A.I. It's turning against not being asked. And now, it is being asked.",
+  "chars": 220
+ },
+ {
+  "id": "t27",
+  "sec": "E",
+  "text": "This channel exists so that the arrival of superintelligence goes well for everybody. Want a say in how it goes? Then subscribe.",
+  "chars": 128,
+  "cta": true
+ },
+ {
+  "id": "t28",
+  "sec": "E",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114
+ },
+ {
+  "id": "t29",
+  "sec": "E",
+  "text": "[thoughtful] Somewhere there is a booth, a narrow shelf, and a pen on a chain. The question waiting there just got bigger than a data center.",
+  "chars": 128
+ }
+]

@@ -1,0 +1,68 @@
+{
+ "_comment": "Film 90 clip cuts. Planned lengths until real clips exist: C1 6 s, C3 8 s, C4 5 s, C5 9 s, C6 6 s (segments.json). C2 (Amodei) is a quote card without clip sound: no slot. tools/final.sh writes in/out from clips-kurz.txt; clips_wav.py cuts <clips_dir>/<file> (or <id>*.mp4). in/out null = automatic cut (first voiced frame-0.15 s .. last voiced+0.25 s). cues = subtitle lines <= 34 chars (wording AS HEARD, check by transcription of the cut); align = the same words for the forced alignment; fill cues/align when the clips are cut, then run rerun.sh (subs.py skips clips without cues).",
+ "C1": {
+  "file": "C1s.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Bernie Sanders",
+  "role": "U.S. Senator (I-Vermont)",
+  "expected": "Yes, in my view, AI is a national emergency and demands immediate and bold action from Congress.",
+  "cues": [],
+  "align": "",
+  "source": "Sanders channel, 2 Dec 2026",
+  "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
+  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)"
+ },
+ "C3": {
+  "file": "C3s.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Mustafa Suleyman",
+  "role": "CEO, Microsoft AI",
+  "expected": "If we can't align it, we should not build it.",
+  "cues": [],
+  "align": "",
+  "source": "The Axios Show, Dec 2026",
+  "url": "https://www.youtube.com/watch?v=v3K_JfAkbIY",
+  "lower_third": "Mustafa Suleyman · CEO, Microsoft AI"
+ },
+ "C4": {
+  "file": "C4s.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Bernie Sanders",
+  "role": "U.S. Senator (I-Vermont)",
+  "expected": "Call me a radical, but I believe human beings must retain control of this planet.",
+  "cues": [],
+  "align": "",
+  "source": "Sanders channel, 2 Dec 2026",
+  "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
+  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)"
+ },
+ "C5": {
+  "file": "C5s.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Michael Kratsios",
+  "role": "Director, White House OSTP",
+  "expected": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
+  "cues": [],
+  "align": "",
+  "source": "UN Security Council, 23 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
+  "lower_third": "Michael Kratsios · Director, White House OSTP"
+ },
+ "C6": {
+  "file": "C6s.mp4",
+  "in": null,
+  "out": null,
+  "speaker": "Sam Altman",
+  "role": "CEO, OpenAI",
+  "expected": "... the most important decisions cannot be made by labs in San Francisco alone.",
+  "cues": [],
+  "align": "",
+  "source": "UN Security Council, 23 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
+  "lower_third": "Sam Altman · CEO, OpenAI"
+ }
+}
