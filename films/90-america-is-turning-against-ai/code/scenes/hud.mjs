@@ -14,6 +14,26 @@ export const TAGS = [
   // B1 (c02-c04): add your tags below, in film order
   // B2 (c05-c07)
   // B3 (c08-c10)
+  ['5.01', 'PIQUA, OHIO', 'gold'],
+  ['5.04', 'YOUR TOWN', 'gold'],
+  ['5.06', '', ''],
+  ['5.07', 'TRENTON, OHIO · NOV 12, 2026', 'gold'],
+  ['5.08', '', ''],
+  ['5.09', 'U.S. SENATE · JULY 2025', 'steel'],
+  ['5.10', 'YOUR STATE', 'gold'],
+  ['5.11', 'NEW YORK · FROM JAN 1, 2027', 'steel'],
+  ['5.12', 'YOUR STATE', 'gold'],
+  ['5.13', 'WASHINGTON', 'steel'],
+  ['5.14', 'U.S. SENATE · NOV 2026', 'steel'],
+  ['5.17', '', ''],
+  ['5.18', 'TRUTH SOCIAL · AUG 31, 2026', 'cream'],
+  ['5.19', '', ''],
+  ['5.21', 'YOUR REPRESENTATIVE', 'gold'],
+  ['E.01', '', ''],
+  ['E.05', 'OPENAI · NOV 30, 2026', 'cyan'],
+  ['E.06', 'UN SECURITY COUNCIL · SEPT 2026', 'steel'],
+  ['E.07', 'X · NOV 30, 2026', 'cream'],
+  ['E.08', '', ''],
 ];
 const COL = { gold: P.halo0, cream: P.cream, steel: STEEL.lit, cyan: CYAN.body, amber: AMBER.base, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
