@@ -15,6 +15,26 @@ export const TAGS = [
   // B1 (c02-c04): add your tags below, in film order
   // B2 (c05-c07)
   // B3 (c08-c10)
+  ['E.10', '', ''],
+  ['E.13', 'RTAA · U.S. WAGE INSURANCE', 'gold'],
+  ['E.15', 'HOW IT WORKS · ILLUSTRATION', 'sub'],
+  ['E.16', 'NBER WORKING PAPER W32464 · 2024', 'gold'],
+  ['E.17', 'SIEPR · STANFORD · 12 NOV 2026', 'cream'],
+  ['C5', '', ''],
+  ['E.18', 'NBER WORKING PAPER W32464 · 2024', 'gold'],
+  ['E.19', 'CBO · FEB 2026', 'gold'],
+  ['E.20', '', ''],
+  ['F.02', 'OHIO · PUCO · JULY 2025', 'gold'],
+  ['F.03', 'AEP OHIO · DATA CENTER FORECAST', 'gold'],
+  ['F.04', '', ''],
+  ['F.05', 'EEI · NOV 2026', 'gold'],
+  ['F.06', 'YOUR STREET', 'cream'],
+  ['F.08', '', ''],
+  ['F.09', 'BANK OF AMERICA INSTITUTE · JUL–AUG 2026', 'gold'],
+  ['F.10', '', ''],
+  ['F.13', 'BLS · NOVEMBER 2026 · PRELIMINARY', 'gold'],
+  ['F.14', 'YOUR PAY STUB · EXAMPLE', 'cream'],
+  ['F.16', '', ''],
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
