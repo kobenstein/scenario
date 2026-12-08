@@ -57,7 +57,7 @@ def flat(x, target_db=-12, win=2.5, lo=-10, hi=10):
 # ---------------------------------------------------------------- music: seven tracks, cross-faded at the seams
 starts = []
 for c in CUES:
-    t0 = c['from'] if 'from' in c else find(c['from_word'])[0] + c.get('dt', 0)
+    t0 = c['from'] if 'from' in c else find(c['from_word'], c.get('after', 0))[0] + c.get('dt', 0)
     starts.append(max(0.0, t0))
 music = np.zeros((N, 2), np.float32)
 for i, c in enumerate(CUES):
@@ -95,10 +95,14 @@ for b in PLAN['beds']:
 # ---------------------------------------------------------------- accents (peak matched; the voice stays on top)
 for h in PLAN['hits']:
     x = load(D + PLAN['files'][h['f']])
-    if h.get('d'): x = x[: int(h['d'] * SR)]
-    k = min(len(x), int(h.get('fade', .3) * SR)); x[-k:] *= np.linspace(1, 0, k)[:, None]
+    t = at(h['word'], h.get('after', 0), h.get('at', 's')[0] if h.get('at') else 's', h.get('dt', 0)); i0 = int(t * SR)
+    nxt = min([w['s'] for w in WORDS if w['s'] > t + 0.01] + [1e9])   # film 90: a hit never runs into the next spoken word (cap at the gap, 50 ms of air)
+    dmax = min(h.get('d') or 99.0, nxt - t - 0.05)
+    if dmax < (h.get('d') or 0) - 1e-6: print('  hit', h['f'], 'shortened', h.get('d'), '->', round(dmax, 2), 's (gap)')
+    x = x[: int(dmax * SR)]
+    k = min(len(x), int(min(h.get('fade', .3), dmax * .6) * SR)); x[-k:] *= np.linspace(1, 0, k)[:, None]
     pk = np.max(np.abs(x)) + 1e-9; x = x * (vrms * db(h['rel']) * 3 / pk)
-    t = at(h['word'], h.get('after', 0), h.get('at', 's')[0] if h.get('at') else 's', h.get('dt', 0)); i0 = int(t * SR); n = min(len(x), N - i0)
+    n = min(len(x), N - i0)
     out[i0: i0 + n] += x[:n]
     print('hit', h['f'], round(t, 2), h['what'])
 # ---------------------------------------------------------------- loudness: -14 LUFS integrated, true peak <= -1 dBTP

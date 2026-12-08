@@ -34,7 +34,7 @@ def tail_voiced(mp3):
 def dec(f, ch=1):
     return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-']), np.float32).copy()
 # breaths cut into a take: (take, 'last word before|first word after', seconds of silence): the title line of the hook needs a beat, pivots and questions a little more than Eleven gives.
-BREATH = {'t00': [('intelligence.|It\'s', 0.9), ('pen.|You', 0.3), ('brake.|So', 0.4)], 't05': [('decides.|That', 0.4)], 't29': [('chain.|The', 0.4)]}
+BREATH = {'t00': [('intelligence.|It\'s', 0.9), ('pen.|You', 0.3), ('brake.|So', 0.4)], 't03': [('vote.|When', 0.4)], 't05': [('decides.|That', 0.4)], 't21': [('office.|So', 0.3)], 't29': [('chain.|The', 0.4)]}
 def breathe(x, W, ins):
     ins = [(next(i for i in range(1, len(W)) if W[i - 1][0] == k.split('|')[0] and W[i][0] == k.split('|')[1]), g) for k, g in ins if g > 0]
     for k, g in sorted(ins, reverse=True):

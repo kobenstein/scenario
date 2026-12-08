@@ -1,23 +1,23 @@
 {
- "duration": 674.8,
+ "duration": 683.8,
  "end_screen": {
-  "start": 659.8,
+  "start": 668.8,
   "dur": 15.0,
-  "end": 674.8,
+  "end": 683.8,
   "call": "t27",
-  "call_start": 634.14,
-  "call_end": 642.09,
+  "call_start": 643.14,
+  "call_end": 651.09,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t15": {
-   "start": 355.87,
-   "end": 364.89
+   "start": 362.07,
+   "end": 371.09
   },
   "t27": {
-   "start": 634.14,
-   "end": 642.09
+   "start": 643.14,
+   "end": 651.09
   }
  },
  "slots": [
@@ -26,8 +26,8 @@
    "kind": "clip",
    "sec": "H",
    "start": 35.9,
-   "end": 41.9,
-   "dur": 6.0,
+   "end": 48.1,
+   "dur": 12.2,
    "under": false,
    "placeholder": true
   },
@@ -35,9 +35,9 @@
    "id": "C3",
    "kind": "clip",
    "sec": "2",
-   "start": 186.88,
-   "end": 194.88,
-   "dur": 8.0,
+   "start": 193.48,
+   "end": 197.98,
+   "dur": 4.5,
    "under": false,
    "placeholder": true
   },
@@ -45,9 +45,9 @@
    "id": "C5",
    "kind": "clip",
    "sec": "2",
-   "start": 253.75,
-   "end": 262.75,
-   "dur": 9.0,
+   "start": 256.85,
+   "end": 268.95,
+   "dur": 12.1,
    "under": false,
    "placeholder": true
   },
@@ -55,9 +55,9 @@
    "id": "C4",
    "kind": "clip",
    "sec": "3",
-   "start": 371.66,
-   "end": 376.66,
-   "dur": 5.0,
+   "start": 377.86,
+   "end": 385.66,
+   "dur": 7.8,
    "under": false,
    "placeholder": true
   },
@@ -65,9 +65,9 @@
    "id": "C6",
    "kind": "clip",
    "sec": "E",
-   "start": 610.14,
-   "end": 616.14,
-   "dur": 6.0,
+   "start": 619.44,
+   "end": 625.14,
+   "dur": 5.7,
    "under": false,
    "placeholder": true
   }
@@ -78,39 +78,39 @@
    "kind": "clip",
    "sec": "H",
    "start": 35.9,
-   "end": 41.9,
+   "end": 48.1,
    "under": false
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "2",
-   "start": 186.88,
-   "end": 194.88,
+   "start": 193.48,
+   "end": 197.98,
    "under": false
   },
   {
    "id": "C5",
    "kind": "clip",
    "sec": "2",
-   "start": 253.75,
-   "end": 262.75,
+   "start": 256.85,
+   "end": 268.95,
    "under": false
   },
   {
    "id": "C4",
    "kind": "clip",
    "sec": "3",
-   "start": 371.66,
-   "end": 376.66,
+   "start": 377.86,
+   "end": 385.66,
    "under": false
   },
   {
    "id": "C6",
    "kind": "clip",
    "sec": "E",
-   "start": 610.14,
-   "end": 616.14,
+   "start": 619.44,
+   "end": 625.14,
    "under": false
   }
  ]

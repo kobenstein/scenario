@@ -1,0 +1,186 @@
+{
+ "_comment": "Film 90 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the pen on a chain (booth) and the brake. Hits ONLY in the gaps between sentences (never under a running sentence; d <= the gap). One quiet bed (data-centre hum under the security-test paragraph, ducked like the music). Anchors = script phrases (words of timing.json), dt in seconds from the word's end. rel = dB against the voice's speaking level; hits are peak-matched. Sources: Mirelo SFX 2.0 (pen_*, ballot_*, brake_*; seeds 9001-9004, prompts in sfx_prompts.json) and sfx-bibliothek (gavel, stamp, lever_switch, brass_click, shimmer_rings, boom_soft, atmo/dc).",
+ "files": {
+  "dc": "sfx/dc.mp3",
+  "pen_a": "sfx/pen_a.wav",
+  "pen_b": "sfx/pen_b.wav",
+  "ballot_a": "sfx/ballot_a.wav",
+  "ballot_b": "sfx/ballot_b.wav",
+  "brake_a": "sfx/brake_a.wav",
+  "brake_b": "sfx/brake_b.wav",
+  "gavel": "sfx/gavel.mp3",
+  "stamp": "sfx/stamp.mp3",
+  "lever": "sfx/lever_switch.mp3",
+  "click": "sfx/brass_click.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "boom": "sfx/boom_soft.mp3"
+ },
+ "beds": [
+  {
+   "f": "dc",
+   "what": "distant data-centre hum under the security-test paragraph",
+   "from": "In a security test",
+   "dt": -0.2,
+   "to": "real world for a test",
+   "to_at": "end",
+   "to_dt": 0.4,
+   "rel": -30,
+   "fade": 2.0
+  }
+ ],
+ "hits": [
+  {
+   "f": "pen_a",
+   "what": "hook: you pick up the pen (in the gap)",
+   "word": "pick up the pen",
+   "at": "end",
+   "dt": 0.12,
+   "rel": -15,
+   "d": 1.0,
+   "fade": 0.3
+  },
+  {
+   "f": "ballot_a",
+   "what": "hook: the voters hit the brake",
+   "word": "voters hit the brake",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -16,
+   "d": 1.0,
+   "fade": 0.3
+  },
+  {
+   "f": "boom",
+   "what": "hook: Sanders went further than any ballot (before C1)",
+   "word": "than any ballot",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -19,
+   "d": 1.2,
+   "fade": 0.5
+  },
+  {
+   "f": "gavel",
+   "what": "act 1: the court orders the vote",
+   "word": "orders the vote",
+   "at": "end",
+   "dt": 0.12,
+   "rel": -16,
+   "d": 0.9,
+   "fade": 0.3
+  },
+  {
+   "f": "ballot_b",
+   "what": "act 1: four out of five choose the limit",
+   "word": "choose the limit",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 1.0,
+   "fade": 0.3
+  },
+  {
+   "f": "brake_a",
+   "what": "MID-ROLL 1: hits the brake on purpose (1.7 s beat)",
+   "word": "hits the brake on purpose",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -15,
+   "d": 1.6,
+   "fade": 0.4
+  },
+  {
+   "f": "click",
+   "what": "act 2: why would investors cheer a brake",
+   "word": "investors cheer a brake",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -18,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "brake_b",
+   "what": "MID-ROLL 2: reach for the brake now (1.7 s beat)",
+   "word": "reach for the brake now",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -15,
+   "d": 1.6,
+   "fade": 0.4
+  },
+  {
+   "f": "shimmer",
+   "what": "act 2: it mistook the real world for a test",
+   "word": "real world for a test",
+   "at": "end",
+   "dt": 0.25,
+   "rel": -20,
+   "d": 1.4,
+   "fade": 0.6
+  },
+  {
+   "f": "lever",
+   "what": "act 3: which one would hold",
+   "word": "Which one would hold",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.9,
+   "fade": 0.3
+  },
+  {
+   "f": "stamp",
+   "what": "act 3: a company helps write its own rulebook",
+   "word": "own rulebook",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -17,
+   "d": 0.7,
+   "fade": 0.2
+  },
+  {
+   "f": "brake_a",
+   "what": "MID-ROLL 3: want the same brake (1.7 s beat)",
+   "word": "want the same brake",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -15,
+   "d": 1.6,
+   "fade": 0.4
+  },
+  {
+   "f": "ballot_a",
+   "what": "act 3: Piqua removed all three from office",
+   "word": "all three from office",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -16,
+   "d": 1.0,
+   "fade": 0.3
+  },
+  {
+   "f": "pen_b",
+   "what": "close: and now, it is being asked (the pen)",
+   "word": "it is being asked",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -15,
+   "d": 1.2,
+   "fade": 0.4,
+   "after": 500
+  },
+  {
+   "f": "shimmer",
+   "what": "last line: bigger than a data center",
+   "word": "bigger than a data center",
+   "at": "end",
+   "dt": 0.3,
+   "rel": -21,
+   "d": 1.6,
+   "fade": 0.8,
+   "after": 500
+  }
+ ],
+ "mutes": []
+}
