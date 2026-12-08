@@ -33,7 +33,7 @@ export default async function c08(Tm, R) {
     } };
   // ================================================================ S2 the city commission
   const DOC = { x: 1340, y: 170, w: 430, h: 440 };
-  const S2 = { id: '5.02', out: { k: 'pull', lead: .35, dur: 1.15, win: (t) => doorRect(camS3(t, R['5.04']), .7), fadeFrom: .45, fadeTo: .9 },
+  const S2 = { id: '5.02', out: { k: 'pull', lead: .5, dur: 1.6, win: (t) => doorRect(camS3(t, R['5.04']), .7), fadeFrom: .45, fadeTo: .9 },
     draw(ctx, t, s) {
       const a = s.a, t3 = s.r('5.03'), tAp = s.w('approved'), tMe = s.w('Meta'), tNo = s.w('November'), tCa = s.w('capped'), tRe = s.w('removed');
       K.ground(ctx, t, { glow: [800, 300, 1100, .4], stars: 0 });
@@ -61,7 +61,7 @@ export default async function c08(Tm, R) {
       K.source(ctx, 'SOURCES: BALLOTPEDIA, WYSO', span(t, tNo, tNo + .5), { x: px });
     } };
   // ================================================================ S3 your own town (ANCHOR)
-  const S3 = { id: '5.04', out: { k: 'pull', lead: .4, dur: 1.1, win: [928, 452, 64, 36], radius: 18, fadeFrom: .5, fadeTo: .92 },
+  const S3 = { id: '5.04', out: { k: 'pull', lead: .6, dur: 1.7, win: [928, 452, 64, 36], radius: 18, fadeFrom: .5, fadeTo: .92 },
     draw(ctx, t, s) {
       const a = s.a, c = camS3(t, a), tPr = s.w('protects'), tPo = s.w('power'), tWa = s.w('water'), tLa = s.w('land'), tAw = s.w('away');
       const wk = span(t, a - 1, s.b), ux = lerp(700, 965, wk), uy = lerp(935, 866, wk), uh = lerp(74, 52, wk);

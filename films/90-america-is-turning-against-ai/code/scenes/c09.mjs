@@ -180,11 +180,11 @@ export default async function c09(Tm, R) {
       caps(ctx, 'PROTECTS YOU FROM', 960, 190, span(t, g('protects you') - .1, g('protects you') + .4) * (1 - o1), { size: 22, align: 'center', col: GOLD.lit, spacing: .24 });
       caps(ctx, 'A CONGRESS THAT HEARS ONLY LOBBYISTS', 960, 230, span(t, g('Congress') - .1, g('Congress') + .4) * (1 - o1), { size: 24, align: 'center', col: P.cream, spacing: .18 });
       // ================= E.01-E.03 the question, NO, the zeros
-      const q = (ph) => s.T.G(ph, 0, e1 - .2), qOut = span(t, e2 - .25, e2 + .1);
+      const q = (ph) => s.T.G(ph, 0, e1 - .2), qOut = span(t, e2 - .5, e2 - .12);
       sayLine(ctx, t, [['Is', q('is this')], ['this', q('this the')], ['the', q('the moment')], ['moment', q('moment')]], 130, 360, 88, { out: 1 - qOut });
       sayLine(ctx, t, [['America', q('America stops')], ['stops', q('stops'), .9], ['AI?', q('stops') + .45]], 130, 466, 88, { out: 1 - qOut });
       const o4 = span(t, e4 - .2, e4 + .4);
-      big(ctx, [['No.', .9]], 130, 520, 240, span(t, e2 - .08, e2 + .3) * (1 - o4));
+      big(ctx, [['No.', .9]], 130, 520, 240, span(t, e2 - .1, e2 + .28) * (1 - o4));
       [['BANNED AI', g('banned')], ['LAWS THAT PAUSED IT', g('paused')]].forEach(([lb, tw], i) => { const u = span(t, tw - .15, tw + .35) * (1 - o4), x = 970 + i * 400;
         big(ctx, '0', x, 740, 130, u); caps(ctx, lb, x + 4, 790, u, { size: 20, col: INK.sub }); });
       // ================= E.04 WHO DECIDES? → E.05 beside OpenAI's proposal

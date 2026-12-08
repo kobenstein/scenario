@@ -131,7 +131,7 @@ export function ladderScene(ctx, t, T, R) {
   const r6 = R['5.06'], r7 = R['5.07'], r8 = R['5.08'], r9 = R['5.09'], r10 = R['5.10'], r11 = R['5.11'], r12 = R['5.12'], r13 = R['5.13'], r14 = R['5.14'];
   K.ground(ctx, t, { glow: [lerp(960, 700, span(t, r7, r9)), 470, 1100, .42] });
   // ---- the other towns (5.06): faint dots around yours
-  const oa = span(t, r6 - .1, r6 + .9) * (1 - .6 * span(t, g('single') - .2, g('single') + .5)) * (1 - span(t, r7 - .2, r7 + .5));
+  const oa = span(t, r6 + .85, r6 + 1.6) * (1 - .6 * span(t, g('single') - .2, g('single') + .5)) * (1 - span(t, r7 - .2, r7 + .5));
   if (oa > 0) for (const [x, y, s, ph] of OTHERS) { ctx.fillStyle = rgba(STEEL.lit, oa * .6 * s * (.75 + .25 * Math.sin(t * .9 + ph))); ctx.beginPath(); ctx.arc(x + K.drift(t, 3, ph), y + K.drift(t, 2, ph + 1), 3 + 2 * s, 0, 7); ctx.fill(); }
   // ---- the dot (your town → Trenton → the marker on the ladder)
   const m7 = quartIO(span(t, r7 - .1, r7 + .8)), m8 = quartIO(span(t, r8 + .55, r8 + 1.35));
@@ -164,7 +164,7 @@ export function ladderScene(ctx, t, T, R) {
   const dotA = 1 - out14;
   if (dotA > 0) { ctx.save(); ctx.globalAlpha *= dotA; K.halo(ctx, dx, dy, 80 + 8 * Math.sin(t * 1.4), .5, P.halo0, GOLD.core); ctx.fillStyle = GOLD.core; ctx.beginPath(); ctx.arc(dx, dy, 13, 0, 7); ctx.fill(); ctx.restore(); }
   // ---- 5.06 labels: YOUR TOWN · ONE TOWN?
-  caps(ctx, 'YOUR TOWN', dx, dy + 52, span(t, r6 - .1, r6 + .5) * (1 - span(t, r7 - .3, r7)), { size: 22, align: 'center', col: GOLD.lit });
+  caps(ctx, 'YOUR TOWN', dx, dy + 52, span(t, r6 + .85, r6 + 1.3) * (1 - span(t, r7 - .3, r7)), { size: 22, align: 'center', col: GOLD.lit });
   const ring = span(t, g('single') - .1, g('single') + .5) * (1 - span(t, r7 - .3, r7));
   if (ring > 0) { ctx.save(); ctx.globalAlpha *= ring; ctx.strokeStyle = rgba(GOLD.lit, .6); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(dx, dy, lerp(160, 34, expoOut(ring)), 0, 7); ctx.stroke(); ctx.restore();
     caps(ctx, 'ONE TOWN', dx, dy - 60, ring, { size: 22, align: 'center', col: P.cream, spacing: .3 }); }

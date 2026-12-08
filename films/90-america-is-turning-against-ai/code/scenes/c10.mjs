@@ -67,14 +67,14 @@ export default async function c10(Tm, R) {
       }
     } };
   // ================================================================ S2 the booth: the pen
-  const S2 = { id: 'E.09', out: { k: 'pull', lead: .35, dur: 1.2, win: (t) => door16(doorRect(camTown(t, R['E.10']), .55)), fadeFrom: .5, fadeTo: .92 },
+  const S2 = { id: 'E.09', out: { k: 'pull', lead: 1.3, dur: 1.35, win: (t) => door16(doorRect(camTown(t, R['E.10']), .55)), fadeFrom: .5, fadeTo: .92 },
     draw(ctx, t, s) {
       const tP = s.w('picks'), z = 1.04 + .04 * sineIO(span(t, s.a - .3, s.b + .5));
       K.booth(ctx, t, { cam: { z, fx: 960, fy: 640 }, lamp: 1, ballot: (c, w, h) => K.ballotFace(c, t, w, h, { text: QUESTION, u: 1 }),
-        pen: { lift: sineIO(span(t, tP - .2, tP + .8)), at: [.13, .78], swing: 1 - .7 * span(t, tP + .8, tP + 2) } });
+        pen: { lift: sineIO(span(t, tP - .25, tP + .45)), at: [.13, .78], swing: 1 - .7 * span(t, tP + .45, tP + 1.6) } });
     } };
   // ================================================================ S3 the leitbild: the kernsatz, subscribe, waitlist
-  const S3 = { id: 'E.10', out: { k: 'portal', lead: .55, dur: 1.5, win: (t, h) => doorRect(camTown(t, h.a), S3.door(t)), radius: 4, fadeFrom: .35, fadeTo: .7 },
+  const S3 = { id: 'E.10', out: { k: 'portal', lead: .9, dur: 2.3, win: (t, h) => doorRect(camTown(t, h.a), S3.door(t)), radius: 4, fadeFrom: .35, fadeTo: .7 },
     door: (t) => lerp(.55, 1, sineIO(span(t, R['E.12'], R['E.12'] + 1.4))),
     draw(ctx, t, s) {
       const a = s.a, e12 = s.r('E.12'), e13 = s.r('E.13'), e16 = s.r('E.16'), e19 = s.r('E.19'), c = camTown(t, a);
