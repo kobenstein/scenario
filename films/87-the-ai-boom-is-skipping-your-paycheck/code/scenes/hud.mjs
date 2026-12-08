@@ -1,0 +1,29 @@
+// Film 87 · the TAG top left (persistent layer over all shots): WHEN and WHERE FROM (date, source, place) of the picture, so every number
+// carries its "as of" twice (tag + source line). Builders ADD lines for their rows here (id of the row where the tag changes, text, colour key);
+// '' = no tag from that row on. Keep it short: date or kind of source, never a sentence. Colours: gold = official data / documents,
+// cream = a place or a time, sub = how it works (mechanism, no data).
+import { W, H, P, rgba, span, rise, T, CRIM, INK, capsW } from '../lib/f87_kit.mjs';
+export const TAGS = [
+  ['H.01', '', ''],
+  ['H.12', 'THIS PAST SUMMER · Q3 2026', 'gold'],
+  ['H.13', '', ''],
+  ['H.17', 'BLS · Q3 2026 VS. A YEAR EARLIER', 'gold'],
+  ['H.18', 'RECENT MONTHS · 2026', 'cream'],
+  ['H.20', 'BANK OF AMERICA INSTITUTE · MARCH 2026', 'gold'],
+  ['H.21', 'BANK OF AMERICA INSTITUTE · NOVEMBER 2026', 'gold'],
+  ['H.22', '', ''],
+  // B1 (c02-c04): add your tags below, in film order
+  // B2 (c05-c07)
+  // B3 (c08-c10)
+];
+const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
+export function drawHud(ctx, t, Tm, R) {
+  const list = TAGS.filter(([id]) => R[id] != null).map(([id, s, c]) => [id === 'H.01' ? 0 : R[id], s, c]).sort((a, b) => a[0] - b[0]);
+  let i = -1; for (let k = 0; k < list.length; k++) if (t >= list[k][0] - .12) i = k; if (i < 0) return;
+  const [t0, s, c] = list[i], u = span(t, t0 - .12, t0 + .33), prev = i > 0 ? list[i - 1] : null;
+  ctx.save(); ctx.beginPath(); ctx.rect(60, 44, 900, 44); ctx.clip();
+  const one = (txt, col, k, dy) => { if (!txt || k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = COL[col] || P.cream; ctx.fillRect(84, 54 + dy, 6, 24); T(ctx, txt, 104, 75 + dy, { size: 22, weight: 600, col: COL[col] || P.cream, spacing: .16 }); ctx.restore(); };
+  if (prev && u < 1) one(prev[1], prev[2], 1 - u, -44 * rise(u));     // the old tag rolls up and out
+  one(s, c, i === 0 ? span(t, .15, .6) : u, 44 * (1 - rise(i === 0 ? 1 : u)));
+  ctx.restore();
+}

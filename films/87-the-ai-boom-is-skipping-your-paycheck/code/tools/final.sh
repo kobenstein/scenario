@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Film 87 · FINAL: real clips in -> master out. One command, re-runnable.
+#   tools/final.sh [CLIPDIR] [OUT.mp4]
+#   CLIPDIR (default /mnt/project-files/scenario/film-87-k-shaped/clips) = C1*.mp4 C3*.mp4 C2*.mp4 C5*.mp4; in/out per clip in audio/clips_cfg.json
+#   OUT default: /tmp/claude-0/f87/out/f87-master-untertitel.mp4
+# Steps: (a) audio/rerun.sh CLIPDIR (cut wavs -> timing.json / slots.json with the REAL clip lengths -> mix -14 LUFS -> subtitles; work files in
+#   $F87BASE/audio), (b) extract the clip frames (30 fps, 1280x720) to $F87CLIPS/<id>/f#####.jpg (scenes/clips.mjs then draws the real footage
+#   instead of the placeholder), delete only the render shards that contain a clip slot (±3 s) or lie behind a timing shift (tools/affected.mjs),
+#   re-render those (tools/shards.sh, REUSE=1: the other shards of the last full render in $WORK are kept), (c) mux mix.m4a + burn subtitles.ass.
+# Env: F87BASE (/tmp/claude-0/f87) · WORK (shards, $F87BASE/full) · F87CLIPS (frames, $F87BASE/clips) · JOBS (parallel renders, 4) · SKIP_AUDIO=1
+# First time (no shards yet): the whole film is rendered once (~20 400 frames, ~.15-.25 s each: ~20 min on 4 cores).
+set -euo pipefail
+CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CLIPDIR="${1:-/mnt/project-files/scenario/film-87-k-shaped/clips}"
+BASE=${F87BASE:-/tmp/claude-0/f87}; OUTF="${2:-$BASE/out/f87-master-untertitel.mp4}"
+AW="$BASE/audio"; export F87W="$AW"
+export WORK=${WORK:-$BASE/full}; export F87CLIPS=${F87CLIPS:-$BASE/clips}; export JOBS=${JOBS:-4}
+mkdir -p "$BASE/out" "$WORK"; cd "$CODE"
+cp "$CODE/audio/timing.json" "$BASE/timing.prev.json"
+# (a) audio
+[ "${SKIP_AUDIO:-0}" = 1 ] || bash "$CODE/audio/rerun.sh" "$CLIPDIR"
+# (b) frames of the real clips
+rm -rf "$F87CLIPS"; mkdir -p "$F87CLIPS"
+for id in C1 C3 C2 C5; do
+  j="$AW/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
+  read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
+  src="$CLIPDIR/$(basename "$file")"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}*.mp4 | head -1)
+  mkdir -p "$F87CLIPS/$id"
+  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -vf "fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 2 "$F87CLIPS/$id/f%05d.jpg"
+  echo "$id frames: $(ls "$F87CLIPS/$id" | wc -l)"
+done
+# shards to redo
+if ls "$WORK"/s*.mp4 >/dev/null 2>&1; then
+  for i in $(node tools/affected.mjs "$BASE/timing.prev.json" "$CODE/audio/timing.json"); do rm -f "$WORK/s$(printf %03d "$i").mp4"; done
+  export REUSE=1
+else unset REUSE; fi
+tools/shards.sh "$BASE/out/video-full.mp4"
+# (c) mux + burn subtitles (one encode: the picture is re-encoded once with the subs, audio copied)
+ASS="$AW/out/subtitles.ass"; AUDIO="$AW/mix.m4a"
+ffmpeg -v error -y -i "$BASE/out/video-full.mp4" -i "$AUDIO" -map 0:v -map 1:a -vf "ass=$ASS" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart "$OUTF"
+echo "master: $OUTF ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUTF") s)"

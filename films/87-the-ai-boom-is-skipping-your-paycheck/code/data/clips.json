@@ -1,0 +1,35 @@
+{
+ "_": "Film 87 clip slots (order in the film: C1, C3, C2, C5; slot lengths from audio/timing.json). mode 'footage' = original footage frames ($F87CLIPS/<id>/f00001.jpg …, 30 fps 1280x720; a PLACEHOLDER plate while they are missing) · mode 'card' = clip unavailable: a quote card in the same slot (only with a verified quote). quote = wording AS HEARD, only once checked on the audio (skript/ampelseite.md, Clip-Status); empty = unverified, the placeholder shows no words. Sources: skript/clips.json + audio/clips_cfg.json.",
+ "C1": {
+  "mode": "footage",
+  "name": "Rachel Schuh",
+  "role": "Economist, New York Fed",
+  "year": "2026",
+  "src": "New York Fed · Sep 2026",
+  "quote": ""
+ },
+ "C3": {
+  "mode": "footage",
+  "name": "Mary C. Daly",
+  "role": "President, San Francisco Fed",
+  "year": "2026",
+  "src": "SIEPR, Stanford · Nov 2026",
+  "quote": ""
+ },
+ "C2": {
+  "mode": "footage",
+  "name": "Rajashri Chakrabarti",
+  "role": "Economist, New York Fed",
+  "year": "2026",
+  "src": "New York Fed · 2026",
+  "quote": ""
+ },
+ "C5": {
+  "mode": "footage",
+  "name": "Ben Hyman",
+  "role": "Economist, California Policy Lab",
+  "year": "2026",
+  "src": "SIEPR, Stanford · Nov 2026",
+  "quote": ""
+ }
+}
