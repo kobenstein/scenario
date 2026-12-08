@@ -22,6 +22,7 @@ const pages = {
   '10-lanes-bar': (c) => { K.ground(c, t); K.lanes(c, t, { pos: [.7, .45, .8], brake: [-2, .8, -2] }); K.brakeBar(c, 300, 1620, 470, 1, t, { label: 'A LIMIT THAT BINDS THEM ALL' }); ['ANTHROPIC', 'OPENAI', 'MICROSOFT AI'].forEach((n, i) => K.labPlate(c, n, 380 + i * 580, 800, 1)); },
   '11-locator-fronts': (c) => { K.ground(c, t); K.locator(c, t, 'TRENTON', { x: 330, y: 330, s: 360 }); K.locator(c, t, 'CLARKSVILLE', { x: 330, y: 760, s: 240, sub: 'DEC 1' }); K.front(c, 980, 520, 440, 'court', t, { label: 'OHIO SUPREME COURT' }); K.front(c, 1520, 520, 520, 'white', t, { label: 'THE WHITE HOUSE' }); K.front(c, 980, 860, 380, 'cityhall', t); K.front(c, 1520, 860, 480, 'capitol', t); },
   '12-figures-dc': (c) => { K.ground(c, t); K.dataCenter(c, 900, 520, 900, 170, t); K.you(c, 300, 760, 300); K.others(c, t, 640, 760, 3, 260); K.clipboard(c, 740, 560, 120, .6, t); K.senator(c, 1300, 860, 300, t); K.machine(c, 1700, 760, 60, t); },
+  '14-report': (c) => { K.ground(c, t); K.report(c, t, { x: 520, title: 'When AI builds itself', org: 'ANTHROPIC', date: 'JUNE 2026' }); K.report(c, t, { x: 1400, open: .45, title: 'When AI builds itself', org: 'ANTHROPIC', date: 'JUNE 2026' }); },
   '13-clip': (c) => { K.ground(c, t); clipPlate(c, t, fakeT, 'C1', [800, 400, 320, 180], 1); },
 };
 const cv = createCanvas(W, H), c = cv.getContext('2d'), small = createCanvas(960, 540), sx = small.getContext('2d');

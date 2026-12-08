@@ -30,7 +30,7 @@ H.08|This year, America held|M|from the booths the ballots rise as cards and set
 H.09|In more than nine out of ten|E|52 of the 55 cards flip to their gold side with a small brake mark (LIMIT), 3 stay pale; big numeral 52 OF 55 counts up; source BALLOTPEDIA, DEC 3|y|the 52 gold cards slide into a ballot box|*
 H.10|So is this the moment|M|the gold cards stream into the hall's ballot box (urn) on its table, the slot glows; above it the question in big serif: IS THIS THE MOMENT AMERICA STOPS AI?|y|the urn's slot becomes the edge of the Senate desk|
 H.11|This December, in the United|M|THE SENATE: curved rows of desks in flat indigo, one lectern with a microphone in the gold light; an older man's silhouette (upright, no face) steps to it; name card BERNIE SANDERS · U.S. SENATOR (I-VERMONT) · DEC 2, 2026; a small ballot card beside him is outgrown by the lectern ("further than any ballot")|y|the name card opens into the clip plate|
-C1||C|CLIP C1 Bernie Sanders, Senate floor: "Yes, in my view, AI is a national emergency and demands immediate and bold action from Congress." · ORIGINAL FOOTAGE|y|the plate folds back into the lectern|
+C1||C|CLIP C1 Bernie Sanders, Senate floor: "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress." (~12 s) · ORIGINAL FOOTAGE|y|the plate folds back into the lectern|
 H.12|But he was not the first|E|THE WEEK (first appearance): the lectern shrinks to a small icon on a week band MON · TUE · WED (NOV 30 · DEC 1 · DEC 2); a brake lever stands at WED|y|the band|
 H.13|He was not even the second|E|beat: two more levers rise at TUE and at MON, numbered 3RD · 2ND · 1ST from right to left|n|the levers|
 H.14|And the others were not politicians|E|the WED lever keeps its little lectern; the MON and TUE levers have none: NOT POLITICIANS|y|the MON and TUE levers|
@@ -73,7 +73,7 @@ H.16|The heads of some of its biggest|E|three name plates in type (ANTHROPIC · 
 2.11|Its chief, Sam Altman, posts|E|a rebuilt POST: SAM ALTMAN · @sama · NOV 30: "We need limits on how smart superintelligence can get relative to people"; beside it a tiny diagram: a person figure, a machine bar rising, a ceiling line over it|y|the ceiling line|
 2.12|Tuesday|E|the clock hand moves to TUE · DEC 1|y|the TUE segment|
 2.13|Microsoft's A.I. chief|E|name card MUSTAFA SULEYMAN · CEO, MICROSOFT AI; the card opens into the clip plate|y|the card|
-C3||C|CLIP C3 Mustafa Suleyman (Axios Show): "If we can't align it, we should not build it." · ORIGINAL FOOTAGE|y|the plate folds into two arrows|
+C3||C|CLIP C3 Mustafa Suleyman (Axios Show): "If we can't align it, we should not build it. It's pretty straightforward." · ORIGINAL FOOTAGE (6 s; THE AXIOS SHOW logo stays visible)|y|the plate folds into two arrows|
 2.14|Align it|E|ALIGN: two arrows, WHAT THE MACHINE WANTS (cyan) and WHAT WE WANT (gold), turn until they point the same way|y|the arrows|
 2.15|Wednesday|E|the clock hand moves to WED · DEC 2|y|the WED segment|
 2.16|Sanders takes the Senate|M|the Senate lectern again (the hook's picture, now in the day light of the week): his silhouette at the microphone|n|the lectern|
@@ -91,7 +91,7 @@ C3||C|CLIP C3 Mustafa Suleyman (Axios Show): "If we can't align it, we should no
 2.28|In fairness: on paper|E|a doc ANTHROPIC POLICY PAPER: a ring around only the largest developers: APPLIES ABOVE $500M AI REVENUE OR $1B AI R&D|y|the ring|
 2.29|The White House had already|M|a flat columned front THE WHITE HOUSE (no flag) with a sign NO PAUSE|y|the front|
 2.30|Its science chief, at the United|E|name card MICHAEL KRATSIOS · DIRECTOR, WHITE HOUSE OSTP · UN SECURITY COUNCIL, SEPT 23 → opens into the clip plate|y|the card|
-C5||C|CLIP C5 Michael Kratsios (UN Security Council): "The frontier of intelligence is advancing rapidly. That is not a reason to pause …" · ORIGINAL FOOTAGE · UN WEB TV|y|the plate folds into the race lanes|
+C5||C|CLIP C5 Michael Kratsios (UN Security Council): "The frontier of intelligence is advancing rapidly. That is not a reason to pause …" (~14.5 s) · ORIGINAL FOOTAGE · UN WEB TV|y|the plate folds into the race lanes|
 2.31|The motives are mixed|E|tokens drop on a balance and do not settle: SAFETY · ADVANTAGE · RULES FOR OTHERS: MIXED|y|the balance|
 2.32|But rivals in a race|E|the three race lanes again; each disc sends the same warning sign forward|y|the signs|
 2.33|As Axios put it|E|the line in type: "they don't trust themselves, or each other, to control what they're building" · AXIOS, DEC 2|y|the line|
@@ -117,7 +117,7 @@ C5||C|CLIP C5 Michael Kratsios (UN Security Council): "The frontier of intellige
 3.19|Want that too|S|beat: the mark breathes|n|the mark|
 3.20|Then subscribe|S|beat: SUBSCRIBE lights once|n|the bar becomes the speech page|
 4.01|Strip the politics|E|the senator's speech as a page of grey lines; all lines fall away but one, which lights and opens into the clip plate|y|the one line|
-C4||C|CLIP C4 Bernie Sanders: "Call me a radical, but I believe human beings must retain control of this planet." · ORIGINAL FOOTAGE|y|the plate folds into a line beside a post|
+C4||C|CLIP C4 Bernie Sanders: "… there is a real possibility that AI could escape human control and threaten the very existence of humanity." · ORIGINAL FOOTAGE, or (if not spoken in the video) a quote card · SEN. SANDERS, SENATE FLOOR REMARKS, DEC 2, 2026|y|the plate folds into a line beside a post|
 4.02|That Monday, the head of OpenAI|E|a rebuilt POST: SAM ALTMAN · NOV 30 "… we must ensure that people remain in control of the future." next to the Sanders line|y|the two lines|
 4.03|The goal is no longer|E|the two lines slide into one: THE GOAL ✓|y|the tick|
 4.04|The brake is|E|beat: under it THE BRAKE ?|n|the ?|
@@ -178,7 +178,7 @@ E.03|Not one of those votes|E|the cards show their small print: BANNED AI 0 · L
 E.04|The open question is who|E|the gold WHO DECIDES? of 1.21 rises again|y|the question|
 E.05|Sam Altman's own plan|E|doc OPENAI'S PROPOSAL: NO NUMBERS · NO ROLE FOR THE STATE · TECHCRUNCH, NOV 30|y|the doc|
 E.06|Yet at the United Nations|E|name card SAM ALTMAN · CEO, OPENAI · UN SECURITY COUNCIL, SEPT 23 → opens into the clip plate|y|the card|
-C6||C|CLIP C6 Sam Altman (UN Security Council): "… the most important decisions cannot be made by labs in San Francisco alone." · ORIGINAL FOOTAGE · UN WEB TV|y|the plate folds into a post|
+C6||C|CLIP C6 Sam Altman (UN Security Council): "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone." (first sentence only, ~6 s) · ORIGINAL FOOTAGE · UN WEB TV|y|the plate folds into a post|
 E.07|And that Monday he wrote|E|a rebuilt POST: SAM ALTMAN · NOV 30 "… soon society will have to decide how much smarter than people we are comfortable with AI becoming …", SOCIETY marked|y|the word society|
 E.08|Society is not a committee|M|the word SOCIETY over a committee table of silhouettes; the table folds away|y|the empty space|
 E.09|It is whoever picks up|S|ANCHOR: the booth, your hand picks up the pen|y|the pen|A

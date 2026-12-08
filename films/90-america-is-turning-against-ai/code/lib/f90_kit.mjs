@@ -570,3 +570,33 @@ export function clipboard(ctx, x, y, s, u, t) {
   ctx.fillStyle = STEEL.base; ctx.fillRect(-s * .12, -s * .6, s * .24, s * .1);
   ctx.restore();
 }
+
+// ======================================================================= the report (seam c04 → c05: both sides draw report(ctx, t, REPORT0))
+// report(ctx, t, o): a bound report on the night ground, lit from above. o { x, y (centre), w, h, open 0..1 (the cover swings left, the first
+// page shows), title, org, date (cover type; empty = a plain closed cover with a ? stamp left to the caller), u (rises in), a }
+// returns { page: [x, y, w, h] } (the first page's rect once open, to draw on)
+export const REPORT0 = { x: 960, y: 470, w: 380, h: 500 };
+export function report(ctx, t, o = {}) {
+  const x = o.x ?? REPORT0.x, y = o.y ?? REPORT0.y, w = o.w ?? REPORT0.w, h = o.h ?? REPORT0.h, u = clamp(o.u ?? 1), op = clamp(o.open ?? 0), a = o.a ?? 1;
+  if (u <= 0 || a <= 0) return { page: [x - w / 2, y - h / 2, w, h] };
+  const e = expoOut(u);
+  ctx.save(); ctx.globalAlpha *= clamp(u * 3) * a; ctx.translate(x, y + (1 - e) * 70 + drift(t, 1.2, 7)); ctx.rotate(drift(t, .003, 8));
+  halo(ctx, 0, -h * .1, w * 1.2, .35, P.halo0, GOLD.lit);
+  ctx.fillStyle = rgba(P.night0, .55); ctx.beginPath(); ctx.roundRect(-w / 2 + 14, -h / 2 + 18, w, h, 6); ctx.fill();
+  paper(ctx, -w / 2, -h / 2, w, h, .8);   // the pages under the cover
+  for (let i = 0; i < 9; i++) { ctx.fillStyle = rgba(PAPER.ink, .18 * span(op, .4, 1)); ctx.fillRect(-w / 2 + 40, -h / 2 + 150 + i * 30, (w - 80) * (i % 3 === 2 ? .6 : 1), 6); }
+  const cw = w * Math.cos(Math.PI * sineIO(op));   // the cover: swings round its left edge (flat, scaleX through 0)
+  if (Math.abs(cw) > 1) {
+    ctx.save(); ctx.translate(-w / 2, 0); ctx.scale(cw / w, 1);
+    ctx.fillStyle = lin(ctx, 0, -h / 2, w, h / 2, [[0, NIGHT.edge], [1, NIGHT.c]]); ctx.beginPath(); ctx.roundRect(0, -h / 2, w, h, 6); ctx.fill();
+    if (cw > 0) {
+      ctx.fillStyle = GOLD.base; ctx.fillRect(36, -h / 2 + 46, 70, 4);
+      if (o.org) T(ctx, o.org, 36, -h / 2 + 90, { size: 20, weight: 600, col: STEEL.lit, spacing: .18 });
+      if (o.title) wrap(o.title, 36, w - 72, true, 500).forEach((ln, i) => T(ctx, ln, 36, -h / 2 + 160 + i * 44, { size: 36, serif: true, weight: 500, col: P.cream }));
+      if (o.date) T(ctx, o.date, 36, h / 2 - 44, { size: 18, weight: 600, col: INK.sub, spacing: .18 });
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  return { page: [x - w / 2, y - h / 2, w, h] };
+}
