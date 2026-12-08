@@ -1,0 +1,596 @@
+{
+  "film": "The AI Job Apocalypse Has Quietly Begun (#81)",
+  "stand": "2026-11-26",
+  "hinweise": [
+    "Format wie film-bunker/clips.json nach schreibraum/clip-schritt.md. Zusatzfelder: 'kandidat', 'konfidenz', 'konfidenz_grund', 'dauer_s_geschaetzt' (wo Zeitmarken fehlen), 'content_id_risiko', 'personen_check' (§2.5f). 'clips' = Empfehlung je Stelle (zählt für den Anteil), 'alternativen' = Ersatz oder Zusatz, 'zitatkarten' = nur als Text im Bild, 'vermeiden' = nicht verwenden.",
+    "Konfidenz: gruen = Wortlaut und Zeitmarken an Untertiteln geprüft · gelb = Stelle eingegrenzt (offizielles Kapitel, offizieller Kurzclip oder Zeitangabe in einem Bericht) und Inhalt belegt (Berichte, Beschreibung, Abschrift), Wortlaut und Zeitmarke am iMac prüfen · rot = Stelle oder Inhalt offen, ohne iMac-Prüfung nicht einplanen.",
+    "Diese Runde (26.11.2026) kam ich aus der Cloud an keine YouTube-Untertitel und keinen Ton; das habe ich nicht umgangen. Titel, Kanal, Länge, Datum, Lizenz, Beschreibung, Kapitel und 'licensedContent' stammen aus der YouTube-Datenschnittstelle (26.11.2026). Wortlaute kommen aus Beschreibungen offizieller Kurzclips, aus Berichten (Fortune, Axios) und aus Abschriften. Kein Wortlaut und keine Zeitmarke ist am Video geprüft, darum hat kein Clip Konfidenz gruen. Alles am iMac prüfen.",
+    "Quellen-Ampel für diesen Film: gruen = World Economic Forum (Lizenz CC BY), AAAS, Stanford Digital Economy Lab, Harvard Kennedy School (Uni), Revelio Labs (Firmenkanal) · gelb = EO (Medien- und Creator-Kanal), No Priors und Platformer/Casey Newton (Podcasts), Charter (Konferenz), Fortune (Verlag, Konferenzformat), Reuters (Agentur), Charles Schwab (Firmen-Podcast) · rot, nur Zitatkarte = 60 Minutes Australia, CNN (auch der CNN-Mitschnitt auf dem Kanal The Budget Lab), CNBC, France 24, NDTV, Bloomberg, WSJ, Fox, Schwab Network, Business Insider (produzierte Doku eines Medienhauses).",
+    "Abstände bei Empfehlung: C1 ~1:45 · C2 ~3:40 · (C3 ~5:30, optional) · C4 ~6:50 · C5 ~8:15 → überall ≥ 45 s eigener Film. Kein Clip im Hook und im Schluss.",
+    "Jede Empfehlung stammt aus einem anderen Quellvideo. EO FX0De_ccROU kann zusätzlich für Station 5 (Kapitel 06:34 'career lattice') dienen: zusammen höchstens 2 Clips und 20 s.",
+    "Jeder Clip hat einen Einordnungssatz davor. Interesse nennen (§1.9a): McDermott (verkauft KI-Agenten), Garman (verkauft KI-Rechenleistung), Amodei (baut die Technik), Bhusri (verkauft KI-Agenten). §1.10: Amodei nüchtern, nie stärker als Garman; im Film kein Hinweis auf Anthropic als Hersteller von Claude. Personen-Check: Chandar, McDermott, LaMoreaux gruen; Bhusri, Garman, Amodei gelb (Gründe je Clip). Jensen Huang nicht.",
+    "Abweichungen vom Gerüst: C1 Brynjolfsson → Bharat Chandar (Brynjolfsson war Clip in #25, #49, #79). C3 mittelalte Jobsuchende → Zitatkarten (60 Minutes Australia ist TV; Mobley/Workday schon in #70), optional C3 Nela Richardson. C4 Amodei-Axios → WEF Davos 2026 (Stelle offen) oder C4b Bhusri. C5 IBM-Chef Krishna → AWS-Chef Garman (Krishna-Interviews 2026 sind TV oder sagen das Gegenteil: NDTV 17.11.2026, Agenten übernehmen viel Büroarbeit). Siehe faktenzettel.md, Abschnitt 0.",
+    "Abgleich mit früheren Filmen (alle clips.json und Skripte gezielt nach Namen und IDs durchsucht, 26.11.2026): Chandar, McDermott, Bhusri, Garman, LaMoreaux, Richardson nie als Clip. WEF NnVW9epLlTM war Clip in #54 (Amodei, anderer Satz: Krebs heilen) und #74 (Hassabis), in #66 nur Kandidat."
+  ],
+  "anteil": {
+    "summe_empfehlung_s": 38,
+    "summe_ist_schaetzung": true,
+    "laufzeit_annahme_s": 615,
+    "prozent": 6.2,
+    "ziel_prozent": 8,
+    "hart_prozent": 10,
+    "ohne_c4_s": 28,
+    "ohne_c4_prozent": 4.6,
+    "mit_c3_s": 46,
+    "mit_c3_prozent": 7.5,
+    "mit_c4b_statt_c4_s": 36,
+    "mit_c4b_statt_c4_prozent": 5.9
+  },
+  "clips": [
+    {
+      "id": "C1",
+      "kandidat": "Empfehlung (statt Brynjolfsson, schon Clip in #25, #49, #79)",
+      "speaker": "Bharat Chandar",
+      "role": "Economist, Stanford Digital Economy Lab; co-author, Canaries in the Coal Mine",
+      "source_title": "AI Is Killing the Career Ladder. A Stanford Economist Explains What Comes Next | Bharat Chandar",
+      "channel": "EO",
+      "url": "https://www.youtube.com/watch?v=FX0De_ccROU",
+      "date": "2026-04-16",
+      "in": "ungeprüft (Kapitel 01:05 „Canaries in the Coal Mine - What is happening to entry-level workers?“ bis 03:26; Video 15:42)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 10,
+      "transcript": "Wortlaut offen. Laut Videobeschreibung erklärt er, warum junge Beschäftigte in KI-exponierten Jobs „16% slower employment growth“ haben (Zahl der Paper-Fassung von 2025; heute 19 %). Gesucht im Kapitel 01:05: ein Satz, dass es an weniger Einstellungen liegt und nicht an Kündigungen, oder was ein Einstiegsjob ist. Laut Beschreibung gibt es eine volle Abschrift bei eomag.io (aus der Cloud gesperrt).",
+      "ampel": "gelb",
+      "content_id_risiko": "mittel: licensedContent (Kanal EO selbst, 160.000 Aufrufe). EO legt oft Musik unter Interviews: läuft an der Stelle Musik, nur Zitatkarte (clip-schritt.md) oder C1b.",
+      "konfidenz": "gelb",
+      "konfidenz_grund": "Stelle über das offizielle Kapitel eingegrenzt, Inhalt durch Titel, Kapitel und Beschreibung belegt. Wortlaut und Zeitmarken offen. Untertitel laut Schnittstelle vorhanden.",
+      "slot": "Station 1 THE WAY IN (~1:45), nach F5 (Mechanismus: weniger eingestellt, nicht mehr entlassen) und vor dem Staunen über die Erfahrenen (F7).",
+      "einordnung": "One of the Stanford economists behind those numbers explains what changed for beginners.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle vorhanden (caption true), nicht geladen",
+      "musik": "unbekannt; Musikbett bei EO üblich → am iMac prüfen",
+      "kontext_vorher_30s": "ungeprüft. Kapitelanfang 01:05 (Canaries-Studie), davor Intro.",
+      "kontext_nachher_30s": "ungeprüft. Ab 03:26 „Young Workers Lost Their Edge. Where’s the new one?“",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen: keine Schlagzeilen. Heute Forschungsleiter für KI-Ökonomie am Stanford Digital Economy Lab und Research Fellow bei GovAI.",
+      "pruefen": [
+        "Satz ohne alte Zahl wählen. Sagt er „16 percent“, Bildtext „2025 figure“ oder anderen Satz nehmen (heute 19 %, und die 19 % waren schon in #25/#41).",
+        "Musik unter der Stelle? Dann C1b (AAAS, Vortrag ohne Musik erwartet) oder Zitatkarte.",
+        "Clip endet mit vollständigem Satz (§7).",
+        "Bauchbinde: BHARAT CHANDAR · Economist, Stanford Digital Economy Lab · 2026 · ORIGINAL FOOTAGE",
+        "Content ID nach dem privaten Upload prüfen."
+      ]
+    },
+    {
+      "id": "C2",
+      "kandidat": "Empfehlung",
+      "speaker": "Bill McDermott",
+      "role": "Chairman and CEO, ServiceNow",
+      "source_title": "Scaling Global Organizations in the Age of AI with ServiceNow Chairman and CEO Bill McDermott",
+      "channel": "No Priors: AI, Machine Learning, Tech, & Startups",
+      "url": "https://www.youtube.com/watch?v=tNNFJa5pUEg",
+      "date": "2026-04-17",
+      "in": "ungeprüft (vermutlich Kapitel 39:06 „Agents Will Reshape the Workforce“; wiederzufinden über den offiziellen Kurzclip 6qTr3KXZfis, 1:04, 18.04.2026; Folge 57:28)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 8,
+      "transcript": "„90% of our customer service cases now are managed by agents. Only 10% are actually involving people.“ (Wortlaut aus der Beschreibung des offiziellen Kurzclips 6qTr3KXZfis; nicht am Ton geprüft. Laut Beschreibung erklärt er danach, „why this is actually good news“.)",
+      "ampel": "gelb",
+      "content_id_risiko": "niedrig: kein licensedContent (Hauptfolge und Kurzclip). Musik nur im Podcast-Intro erwartet.",
+      "konfidenz": "gelb",
+      "konfidenz_grund": "Wortlaut steht in der Beschreibung des offiziellen Kurzclips desselben Kanals; die Stelle in der Hauptfolge ist über den Kurzclip wiederzufinden, Kapitel vermutet. Zeitmarke und Ton offen.",
+      "slot": "Station 2 THE OPEN ROLE (~3:40), nach F13/F13a (Chefs sagen es offen, Fed-Umfrage) und vor F14 (C-Idee).",
+      "einordnung": "ServiceNow sells A.I. agents to big companies. This spring, its chief executive told investors he won't replace people who leave. On a podcast, he explained why.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle keine hochgeladenen Untertitel (caption false); automatische Untertitel am iMac prüfen",
+      "musik": "keine erwartet (Gespräch); den Kurzclip nicht verwenden, nur aus der Hauptfolge schneiden",
+      "kontext_vorher_30s": "ungeprüft. Kapitel 39:06 über Agenten und Belegschaft.",
+      "kontext_nachher_30s": "ungeprüft. Laut Kurzclip-Beschreibung: warum das „good news“ sei. Prüfen, ob er von Umschulung oder Wachstum spricht, und das im VO in einem Satz fair nennen.",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen mit Interesse: kein Skandal gefunden (Okt./Nov. 2026). Verkauft KI-Agenten; ServiceNow-Aktie 2026 stark gefallen; später einige hundert Stellen gestrichen.",
+      "pruefen": [
+        "Der Titel des Kurzclips („ServiceNow Replaced 90% of Workforce With AI Agents“) ist falsch zugespitzt: Es geht um Kundendienstfälle, nicht um 90 % der Belegschaft. Weder Titel noch Bildtext übernehmen.",
+        "Sinn erhalten: seine Begründung („good news“) im VO in einem Satz nennen.",
+        "Nur aus tNNFJa5pUEg schneiden, 1 s Rand. Satz vollständig (§7).",
+        "McDermott höchstens dieser Clip plus eine Karte (ZK-McDermott-backfill).",
+        "Bauchbinde: BILL McDERMOTT · CEO, ServiceNow · 2026 · ORIGINAL FOOTAGE"
+      ]
+    },
+    {
+      "id": "C4",
+      "kandidat": "Empfehlung, nur wenn die Stelle am iMac gefunden wird; sonst C4b (Bhusri) oder Zitatkarte ZK-Amodei",
+      "speaker": "Dario Amodei",
+      "role": "CEO and co-founder, Anthropic",
+      "source_title": "The Day After AGI | World Economic Forum Annual Meeting 2026",
+      "channel": "World Economic Forum",
+      "url": "https://www.youtube.com/watch?v=NnVW9epLlTM",
+      "date": "2026-01-20",
+      "in": "ungeprüft (Panel 32:11 ohne Kapitel; mit Demis Hassabis, Moderation Zanny Minton Beddoes)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 10,
+      "transcript": "Gesucht: „The signature of this technology is it's going to take us to a world where we have very high GDP growth and potentially also very high unemployment and inequality.“ (Wortlaut nur aus einem Drittbericht über Amodeis Davos-Auftritte; ob der Satz in diesem Panel fiel, ist offen. #66 suchte einen ähnlichen Satz im selben Video und fand ihn nicht.)",
+      "ampel": "gruen",
+      "content_id_risiko": "niedrig: Lizenz CC BY, kein licensedContent.",
+      "konfidenz": "rot",
+      "konfidenz_grund": "Stelle und Panel offen; Wortlaut nur aus einem Drittbericht. Ohne iMac-Prüfung nicht einplanen.",
+      "slot": "Station 4 · 2030 (~6:50), nach F24 (Fenster bis 2030) und vor der Szene (F26).",
+      "einordnung": "The man who put that clock on it builds this technology himself. In Davos this year, he described where he thinks it leads.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle keine (caption false); automatische Untertitel oder WEF-Abschrift am iMac",
+      "musik": "keine erwartet (Panel)",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft. Prüfen, ob er direkt danach Gegenmittel nennt (Sinn erhalten, kein Doom-Schnitt, §1.3).",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gelb: Pentagon-Streit (Feb. 2026, „God-complex“), Angriffe wegen „doomerism“ (Sept. 2026), Widersprüche rund um den Börsengang (Axios 18.11.2026). Interessenkonflikt §1.10. Jakob informieren.",
+      "pruefen": [
+        "Panel nach dem Satz durchsuchen. Findet er sich nicht: C4b (Bhusri) oder ZK-Amodei.",
+        "Anderer Satz als #54 (dort aus demselben Video, 10:11–10:20: Krebs heilen).",
+        "Interesse ankündigen (§1.9a). Garman (C5) widerspricht ihm in Station 5: das Paar bewusst setzen.",
+        "Bauchbinde: DARIO AMODEI · CEO, Anthropic · 2026 · ORIGINAL FOOTAGE"
+      ]
+    },
+    {
+      "id": "C5",
+      "kandidat": "Empfehlung (statt IBM-Chef Krishna aus dem Gerüst)",
+      "speaker": "Matt Garman",
+      "role": "CEO, Amazon Web Services",
+      "source_title": "Why Amazon is hiring 11,000 junior employees",
+      "channel": "Casey Newton (Platformer-Podcast)",
+      "url": "https://www.youtube.com/watch?v=0ii_Fl9R6bw",
+      "date": "2026-06-23",
+      "in": "ungeprüft (Kapitel 38:31 „Why replacing junior workers is 'the dumbest idea'“ bis 41:53; Folge 1:02:12, Garman ab 13:15)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 10,
+      "transcript": "„If you believe that half of jobs get wiped out, the whole economy collapses on itself.“ (laut Fortune 24.06.2026 aus diesem Gespräch; nicht am Ton geprüft). Ob er in der Folge selbst „dumbest“ sagt, ist offen; belegt ist das Wort von ihm aus einem Podcast im August 2025.",
+      "ampel": "gelb",
+      "content_id_risiko": "niedrig: kein licensedContent. Musik nur im Intro erwartet.",
+      "konfidenz": "gelb",
+      "konfidenz_grund": "Stelle über das offizielle Kapitel eingegrenzt, Inhalt durch Kapitel, Beschreibung und Fortune-Bericht belegt. Wortlaut und Zeitmarken offen, keine Untertitel laut Schnittstelle.",
+      "slot": "Station 5 THE NEW DOOR (~8:15), nach IBM (F28) und Amazon (F29), als Antwort auf Amodeis Warnung aus Station 4.",
+      "einordnung": "Amazon cut thousands of office jobs. And yet its cloud chief is hiring eleven thousand young people this year. He has an answer for the warning you heard earlier.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle keine (caption false); automatische Untertitel am iMac",
+      "musik": "keine erwartet (Gespräch)",
+      "kontext_vorher_30s": "ungeprüft. Kapitel 38:31; davor 33:26 Widerstand gegen Rechenzentren.",
+      "kontext_nachher_30s": "ungeprüft. Ab 41:53 „Are developers still coding?“; ab 48:55 „AI recruiters and automating whole jobs“ (Gegenpunkt der Moderatoren).",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gelb: kein Skandal gefunden. Amazon strich seit Okt. 2025 rund 30.000 Bürostellen (im Einordnungssatz nennen). Amazon investiert in Anthropic und OpenAI (§1.10). AWS verkauft KI-Rechenleistung (§1.9a).",
+      "pruefen": [
+        "Den Satz „whole economy collapses on itself“ im Kapitel finden; vollständigen Satz nehmen (§7).",
+        "Einwand (30.000 Stellen) im Satz davor, nicht danach, damit der Clip die Hoffnung trägt.",
+        "Bauchbinde: MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE"
+      ]
+    }
+  ],
+  "alternativen": [
+    {
+      "id": "C1b",
+      "kandidat": "Ersatz für C1 (frischer, Quelle gruen, Stelle offen)",
+      "speaker": "Bharat Chandar",
+      "role": "Research Director for AI Economics and Policy, Stanford Digital Economy Lab",
+      "source_title": "AI and the Labor Market: Canaries in the Coal Mine?",
+      "channel": "AAAS_org",
+      "url": "https://www.youtube.com/watch?v=o_CkCKeK5Ao",
+      "date": "2026-10-29",
+      "aufnahme": "2026-10-27 (AAAS EPI Center)",
+      "in": "ungeprüft (Vortrag 18:32, keine Kapitel; Folien „Bharat Chandar Slides.pdf“ bei aaas.org)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 10,
+      "transcript": "Wortlaut offen. Laut Beschreibung: Vortrag über KI und die Zukunft der Arbeit; laut Titel die Canaries-Studie, vermutlich mit den Zahlen vom Herbst 2026.",
+      "ampel": "gruen",
+      "content_id_risiko": "niedrig: kein licensedContent; wissenschaftliche Gesellschaft.",
+      "konfidenz": "rot",
+      "konfidenz_grund": "Inhalt nur über Titel und Beschreibung, Stelle offen. 70 Aufrufe, Bild- und Tonqualität unbekannt (vermutlich Folien oder Videokonferenz).",
+      "slot": "wie C1",
+      "einordnung": "wie C1",
+      "burned": null,
+      "untertitel": "keine laut Schnittstelle",
+      "musik": "keine erwartet",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen",
+      "pruefen": [
+        "Bild prüfen: Ist er zu sehen oder nur Folien? Nur Folien = schwacher Clip.",
+        "Satz zum Mechanismus suchen (weniger Einstellungen, nicht mehr Kündigungen)."
+      ]
+    },
+    {
+      "id": "C1c",
+      "kandidat": "Ersatz für C1 (Uni-Kanal, mehrere Sprecher)",
+      "speaker": "Bharat Chandar oder Nela Richardson (ADP)",
+      "role": "Stanford Digital Economy Lab / Chief Economist, ADP Research",
+      "source_title": "Webinar | Tracking AI’s Impact: Latest Insights from the AI Economic Indicators",
+      "channel": "Stanford Digital Economy Lab",
+      "url": "https://www.youtube.com/watch?v=WJvNU10hefo",
+      "date": "2026-07-23",
+      "aufnahme": "2026-07-22",
+      "in": "ungeprüft (Webinar 1:00:08, keine Kapitel; mit Brynjolfsson, Richardson, Murphy, Chandar, Chen)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 8,
+      "transcript": "Wortlaut offen. Laut Beschreibung: Einführung in die Plattform und das Juli-Update des Canaries Dashboards.",
+      "ampel": "gruen",
+      "content_id_risiko": "niedrig: kein licensedContent.",
+      "konfidenz": "rot",
+      "konfidenz_grund": "Stelle offen, Videokonferenz-Bild. Brynjolfsson hier nicht nehmen (dreimal Clip).",
+      "slot": "wie C1",
+      "einordnung": "wie C1",
+      "burned": null,
+      "untertitel": "keine laut Schnittstelle",
+      "musik": "keine erwartet",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen",
+      "pruefen": [
+        "Nur wenn C1 und C1b ausfallen. Bildqualität prüfen."
+      ]
+    },
+    {
+      "id": "C3",
+      "kandidat": "Zusatz, optional (Station 3, ehrlicher Moment)",
+      "speaker": "Nela Richardson",
+      "role": "Chief Economist, ADP Research",
+      "source_title": "What 26 Million Paychecks Reveal About the Economy (With Nela Richardson)",
+      "channel": "Charles Schwab (Podcast „On Investing“)",
+      "url": "https://www.youtube.com/watch?v=Te5F1eL5q2A",
+      "date": "2026-10-09",
+      "in": "ungeprüft (Folge 45:03, keine Kapitel; laut Beschreibung „concludes with a deep dive into artificial intelligence and employment“, also im letzten Teil)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 8,
+      "transcript": "Wortlaut offen. Laut Beschreibung: KI könne Chancen für manche Jüngeren in KI-exponierten Feldern verringern und zugleich Produktivität und Jobchancen Erfahrener verbessern; sie bleibt optimistisch.",
+      "ampel": "gelb",
+      "content_id_risiko": "niedrig: kein licensedContent.",
+      "konfidenz": "rot",
+      "konfidenz_grund": "Inhalt durch die Beschreibung belegt, Stelle nur grob (Ende der Folge). Untertitel laut Schnittstelle vorhanden (caption true), nicht geladen.",
+      "slot": "Station 3 (~5:30), ehrlicher Moment (F22): Die Frau, deren Lohndaten den Rückgang zeigen, sagt, dass Erfahrung gerade wertvoller wird. Oder Station 1 beim Staunen (F7), dann ≥ 45 s Abstand zu C1.",
+      "einordnung": "The economist whose payroll data shows the drop sees something else in it, too.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle vorhanden, nicht geladen",
+      "musik": "Podcast; Musik an Segmentwechseln möglich → prüfen",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen (nicht gezielt geprüft, nichts aufgefallen)",
+      "pruefen": [
+        "Am iMac Untertitel laden, Stelle im letzten Teil suchen.",
+        "Alternative Quelle: Reuters „AI at work | Econ World“ eM3lZt3UOcw (07.10.2026, 31:27, Agentur gelb, licensedContent → Content-ID-Risiko mittel, keine Untertitel).",
+        "Bauchbinde: NELA RICHARDSON · Chief Economist, ADP Research · 2026 · ORIGINAL FOOTAGE"
+      ]
+    },
+    {
+      "id": "C4b",
+      "kandidat": "Ersatz für C4 (Stelle eingegrenzt, aber Workday-Doppelrolle)",
+      "speaker": "Aneel Bhusri",
+      "role": "Co-founder and CEO, Workday",
+      "source_title": "Workday CEO Predicts AI Job Displacement And Which Roles May Be Safe | Titans and Disruptors",
+      "channel": "Fortune Magazine",
+      "url": "https://www.youtube.com/watch?v=MhZK1bOqkE4",
+      "date": "2026-10-14",
+      "in": "ungeprüft (Kapitel 04:05 „How AI agents are reshaping the workforce“ oder 18:08 „How AI will replace labor…“; offizieller Kurzclip NzvrTjiagDs, 1:17)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 8,
+      "transcript": "Wortlaut offen. Laut Kurzclip-Beschreibung ist er „absolutely“ besorgt über KI-Verdrängung; laut Fortune (15.10.2026) erwartet er sie innerhalb von fünf Jahren und fordert Umschulung.",
+      "ampel": "gelb",
+      "content_id_risiko": "niedrig für die Hauptfolge (kein licensedContent); der Kurzclip NzvrTjiagDs ist licensedContent → nur aus der Hauptfolge schneiden.",
+      "konfidenz": "gelb",
+      "konfidenz_grund": "Kapitel und offizieller Kurzclip grenzen die Stelle ein, Inhalt durch Fortune-Bericht belegt; Wortlaut offen. Untertitel laut Schnittstelle vorhanden.",
+      "slot": "Station 4 · 2030 (~6:50): ein zweiter Chef, der fünf Jahre nennt (2026 + 5 = 2031).",
+      "einordnung": "Workday makes the software many companies use to hire. Its chief executive sells A.I. agents, and he says this is coming within five years.",
+      "burned": null,
+      "untertitel": "laut Schnittstelle vorhanden, nicht geladen",
+      "musik": "keine erwartet (Interview)",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft. Laut Fortune spricht er über Umschulung → im VO nennen.",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gelb: kein Skandal, aber Workday ist Beklagte in Mobley v. Workday (Altersdiskriminierung, schon in #70). Nur verwenden, wenn Station 3 Workday nicht nennt; Bhusri dann höchstens Clip plus Karte.",
+      "pruefen": [
+        "Workday-Doppelrolle mit Jakob klären (§1.7).",
+        "Bauchbinde: ANEEL BHUSRI · CEO, Workday · 2026 · ORIGINAL FOOTAGE"
+      ]
+    },
+    {
+      "id": "C5b",
+      "kandidat": "Ersatz oder Zusatz für C5 (beste Hoffnungsgeschichte, Stelle offen)",
+      "speaker": "Nickle LaMoreaux",
+      "role": "Chief Human Resources Officer, IBM",
+      "source_title": "Lessons from IBM's nine year AI journey",
+      "channel": "Charter",
+      "url": "https://www.youtube.com/watch?v=VQQSXRL_qdc",
+      "date": "2026-02-11",
+      "aufnahme": "2026-02-10 (Charter Leading with AI Summit, New York)",
+      "in": "ungeprüft (Gespräch 19:28, keine Kapitel; laut Beschreibung drittes Thema „why she's doubling down on entry-level employees“, vermutlich hinteres Drittel)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 10,
+      "transcript": "Gesucht, Wortlaut je Bericht anders: „The companies three to five years from now that are going to be the most successful are those companies that double down on entry-level hiring.“ (TechRadar über Charter) oder „And yes, it's for all these jobs that we're being told AI can do.“ (Fortune/Bloomberg). Nicht am Ton geprüft.",
+      "ampel": "gelb",
+      "content_id_risiko": "niedrig: kein licensedContent; Konferenz, Musik nur am Anfang möglich.",
+      "konfidenz": "rot",
+      "konfidenz_grund": "Inhalt durch mehrere Berichte über genau diese Sitzung belegt, Stelle in 19 Minuten ohne Kapitel nicht eingegrenzt, keine Untertitel laut Schnittstelle.",
+      "slot": "Station 5 (~7:55), bei F28 (IBM). Mit C5 zusammen nur, wenn ≥ 45 s dazwischen liegen.",
+      "einordnung": "IBM's head of people decided to go the other way.",
+      "burned": null,
+      "untertitel": "keine laut Schnittstelle",
+      "musik": "unbekannt",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen: keine Schlagzeilen. Einwand: IBM-Abbau Nov. 2025; IBM-Chef Krishna erwartet laut NDTV (17.11.2026), dass Agenten viel Büroarbeit übernehmen.",
+      "pruefen": [
+        "Stelle suchen; wenn gefunden, ist dies der stärkere Hoffnungs-Clip (IBM zählt Wiedereinsteiger zum Einstieg, Tür 3 → Tür 4).",
+        "Bauchbinde: NICKLE LaMOREAUX · Chief HR Officer, IBM · 2026 · ORIGINAL FOOTAGE"
+      ]
+    },
+    {
+      "id": "C5c",
+      "kandidat": "Zusatz, optional (Station 5, nur mit Jakobs Okay: Brynjolfsson schon dreimal Clip)",
+      "speaker": "Erik Brynjolfsson",
+      "role": "Director, Stanford Digital Economy Lab",
+      "source_title": "Erik Brynjolfsson - Escaping the Turing Trap",
+      "channel": "Revelio Labs",
+      "url": "https://www.youtube.com/watch?v=eDctSfipdDE",
+      "date": "2026-11-18",
+      "in": "ungeprüft (Kapitel 31:02 „AI adopters are hiring. What about everyone else?“; Folge 52:47)",
+      "out": "ungeprüft",
+      "dauer_s": null,
+      "dauer_s_geschaetzt": 8,
+      "transcript": "Wortlaut offen. Laut Beschreibung: warum Einstellungen bei KI-nutzenden Firmen neben Jobverlusten in der Branche bestehen können.",
+      "ampel": "gruen",
+      "content_id_risiko": "niedrig: kein licensedContent; Firmenkanal.",
+      "konfidenz": "gelb",
+      "konfidenz_grund": "Kapitel grenzt die Stelle ein, Inhalt durch die Beschreibung belegt; Wortlaut offen.",
+      "slot": "Station 5, Nuance: Wer KI nutzt, stellt teils mehr ein (passt zu NY Fed 13 %, F13a).",
+      "einordnung": "The Stanford economist who first spotted the drop sees a second pattern.",
+      "burned": null,
+      "untertitel": "keine laut Schnittstelle",
+      "musik": "keine erwartet",
+      "kontext_vorher_30s": "ungeprüft",
+      "kontext_nachher_30s": "ungeprüft",
+      "fair_use": {
+        "kommentiert": true,
+        "kurz_nicht_kern": true,
+        "ersetzt_original_nicht": true,
+        "sinn_erhalten": null
+      },
+      "personen_check": "gruen; Mitgründer von Workhelix (Interesse nennen, falls relevant).",
+      "pruefen": [
+        "Nur mit Jakobs Okay (Wiederholung #25/#49/#79)."
+      ]
+    }
+  ],
+  "zitatkarten": [
+    {
+      "text": "„… frankly, economists don't have a good explanation for what's happening with young workers right now.“",
+      "speaker": "Martha Gimbel, Executive Director, The Budget Lab at Yale",
+      "date": "2026-06-24",
+      "quelle": "CNN, Quest Means Business; Wortlaut aus der Beschreibung des offiziellen Videos r6E9pI-ftfk (25.06.2026)",
+      "slot": "Station 3, ehrlicher Moment (F22)",
+      "hinweis": "CNN = TV → nur Karte. Vollständig: „… the labor market is bad for young workers, for both those with a college degree and without, which suggests that whatever's going on is not AI. I think what makes it particularly hard is, frankly, economists don't have a good explanation …“ Sinn: sie bezweifelt KI als Hauptursache; so einordnen. Yale-Satz aus #41 nicht wiederholen."
+    },
+    {
+      "text": "„We can just make decisions not to hire and let the headcount drift down.“",
+      "speaker": "Brian Moynihan, CEO, Bank of America",
+      "date": "2026-01 (Quartalskonferenz, Mitte Januar)",
+      "quelle": "Axios Charlotte 16.01.2026",
+      "slot": "Station 2 (F13)",
+      "hinweis": "Ähnliche Sätze von ihm schon 2022/23; im Februar 2026 nannte er Bloodbath-Ängste übertrieben. Datum am Original prüfen. Personen-Check gruen."
+    },
+    {
+      "text": "„I don't think we need necessarily more heads.“ … „stay flat with headcount like we do and reinvest that into AI automation.“",
+      "speaker": "Aneel Bhusri, CEO, Workday (Zuordnung prüfen)",
+      "date": "2026-11-24",
+      "quelle": "Quartalskonferenz Q3 FY2027, Abschriften Investing.com und Motley Fool",
+      "slot": "Station 2 (F13, F14)",
+      "hinweis": "Sprecher in der Abschrift prüfen (Bhusri oder Finanzchef). Workday-Doppelrolle (Mobley, #70) beachten."
+    },
+    {
+      "text": "„As you have attrition in the company, you don't have to backfill it.“",
+      "speaker": "Bill McDermott, CEO, ServiceNow",
+      "date": "2026-04-22",
+      "quelle": "Quartalskonferenz Q1 2026, über People Matters und Digital Today",
+      "slot": "Station 2 (F13), als Einordnung vor C2",
+      "hinweis": "Mit C2 zusammen höchstens Clip plus diese Karte."
+    },
+    {
+      "text": "„We are going to meter headcount increases.“",
+      "speaker": "Dara Khosrowshahi, CEO, Uber",
+      "date": "2026-05",
+      "quelle": "Quartalskonferenz Q1 2026 (06.05.2026) und Podcast Invest Like the Best, laut Benzinga und Business Insider",
+      "slot": "Station 2 (F13)",
+      "hinweis": "Zweitquellen; Wortlaut in der Abschrift prüfen. Keine Werkzeugnamen (§1.10). Personen-Check nicht gemacht → vor Nutzung prüfen."
+    },
+    {
+      "text": "„… to allow us to offset the other investments we're making.“",
+      "speaker": "Janelle Gale, Chief People Officer, Meta (internes Memo)",
+      "date": "2026-04-23",
+      "quelle": "CNBC und NPR 23.04.2026",
+      "slot": "Station 2 (F12, F14)",
+      "hinweis": "Gruen (gleicher Wortlaut in mehreren Berichten). Dazu „This is not an easy tradeoff“ für den fairen Ton (§1.7)."
+    },
+    {
+      "text": "„More than a quarter of unemployed workers were searching for six months or longer in October, a share rarely seen outside the aftermath of a recession.“",
+      "speaker": "Cory Stahle, Economist, Indeed Hiring Lab",
+      "date": "2026-11-06",
+      "quelle": "Allwork.Space 06.11.2026",
+      "slot": "Station 3 (F18)",
+      "hinweis": "Nur eine Quelle; am iMac Original suchen. Sonst als VO ohne Anführungszeichen."
+    },
+    {
+      "text": "„Most of them are unaware that this is about to happen. It sounds crazy, and people just don't believe it.“",
+      "speaker": "Dario Amodei, CEO, Anthropic",
+      "date": "2025-05-28",
+      "quelle": "Axios, Behind the Curtain: A white-collar bloodbath",
+      "slot": "Station 4, falls C4 ausfällt (F24)",
+      "hinweis": "Direktes Zitat, nicht die Axios-Wiedergabe „half of all entry-level jobs“ (schon Karte in #25). Personen-Check gelb, §1.9a und §1.10."
+    },
+    {
+      "text": "„And yes, it's for all these jobs that we're being told AI can do.“",
+      "speaker": "Nickle LaMoreaux, Chief Human Resources Officer, IBM",
+      "date": "2026-02-10",
+      "quelle": "Charter Leading with AI Summit, über Fortune 13.02.2026 (nach Bloomberg)",
+      "slot": "Station 5 (F28), falls C5b nicht gefunden",
+      "hinweis": "Wortlaut je Bericht leicht anders; am Original prüfen."
+    },
+    {
+      "text": "„a misreading of the moment“",
+      "speaker": "Cloudflare (Pressemitteilung)",
+      "date": "2025-09-22",
+      "quelle": "BusinessWire 22.09.2025",
+      "slot": "Station 5 (F30)",
+      "hinweis": "Firmentext, kein Personenzitat; Ziel für 2026 (1.111 Praktikanten), ob erreicht offen."
+    },
+    {
+      "text": "„a significantly smaller team using the tools can do more and do it better“",
+      "speaker": "Jack Dorsey, CEO, Block",
+      "date": "2026-02-26",
+      "quelle": "Axios 26.02.2026, American Banker",
+      "slot": "Station 2, ehrlicher Einschub (F15)",
+      "hinweis": "Block war schon in #9 (Karte Dorsey/Botha) → lieber als VO ohne Karte."
+    },
+    {
+      "text": "„could easily go into the mid-30s in the next couple of years“",
+      "speaker": "Bill McDermott, CEO, ServiceNow (über die Arbeitslosigkeit junger Absolventen)",
+      "date": "2026-03-13",
+      "quelle": "CNBC Squawk on the Street",
+      "slot": "Station 4 (F26), eher weglassen",
+      "hinweis": "Warnung eines Verkäufers von KI-Agenten (§1.9a), CNBC = TV. Nur mit klarer Einordnung."
+    },
+    {
+      "text": "Lambart über eine angebliche Anweisung, niemanden über 40 in die engere Wahl zu nehmen (Wortlaut offen)",
+      "speaker": "Leah Lambart, career coach",
+      "date": "2026-10-11",
+      "quelle": "60 Minutes Australia, „Computer Says No“ (DA_IhG1ZFl4)",
+      "slot": "Station 3 (F20)",
+      "hinweis": "TV → nur Karte; Wortlaut am iMac aus den Untertiteln (vorhanden laut Schnittstelle). „angeblich“ mitsagen. Personen-Check nicht gemacht."
+    }
+  ],
+  "vermeiden": [
+    {
+      "videos": "DA_IhG1ZFl4, KBc_tanUo-0, Dz0DK4mm6os, _gh-qFxl9I8, RvFqBNY10y0",
+      "kanal": "60 Minutes Australia",
+      "grund": "TV-Sender (licensedContent). Nur Zitatkarte oder VO mit Quelle im Bild."
+    },
+    {
+      "videos": "r6E9pI-ftfk, hdytGbycFSU",
+      "kanal": "Quest Means Business (CNN), The Budget Lab",
+      "grund": "CNN-Interview mit Martha Gimbel; auch der Upload auf dem Kanal der Budget Lab ist ein CNN-Mitschnitt (Beschreibung: „appeared on CNN on 6/24/2026“). Nur Zitatkarte."
+    },
+    {
+      "videos": "iXUXAcgjFWc, OEMSCZkaK60, j4bARzQmqkU",
+      "kanal": "NDTV, NDTV Profit",
+      "grund": "TV-Sender (IBM-Chef Krishna). Der Titel „AI To Take Over 50% Of White-Collar Jobs In 5 Years“ spitzt zu; Inhalt nur als Einwand in F28."
+    },
+    {
+      "videos": "bS2Jo8m9kz0, exV3avZIa9w",
+      "kanal": "CNN, CNBC Television",
+      "grund": "TV-Sender (Krishna 2025: „I'm hiring!“, „net hiring will be up“). Stand 2025, nur Karte."
+    },
+    {
+      "videos": "_SGuiHDqLFk",
+      "kanal": "France 24",
+      "grund": "TV-Sender (ADP-Daten zu jungen Beschäftigten)."
+    },
+    {
+      "videos": "3I-xv56cBUY",
+      "kanal": "Business Insider",
+      "grund": "Produzierte Doku eines Medienhauses (licensedContent, 4 Mio. Aufrufe); Thema passt nicht genau (Lebenslehren entlassener Big-Tech-Leute, nicht KI und 45+)."
+    },
+    {
+      "videos": "Ln3PTyByci0, zju51INmW7U, AguYtsotGr8, K7F6ohcBJus, VTnGzWlV6X8, x2VHFgyawPE, eu3zL5CKvMA",
+      "kanal": "60 Minutes (CBS), CNN, WSJ, Bloomberg",
+      "grund": "Amodei-Interviews bei TV-Sendern und großen Medienhäusern: nur Zitatkarte."
+    },
+    {
+      "videos": "BjT27aaM_FY, P6tHFR1JnYs, 8whrLENX1EM",
+      "kanal": "Institute of Politics at Harvard Kennedy School, MTS",
+      "grund": "Peter McCrory (Ökonomie-Chef bei Anthropic): Uni-Kanal wäre gruen, aber §1.10 → nicht als Clip; höchstens nüchtern im VO."
+    },
+    {
+      "videos": "6qTr3KXZfis, NzvrTjiagDs",
+      "kanal": "No Priors, Fortune Magazine (Kurzclips)",
+      "grund": "Nur zum Wiederfinden der Stelle. 6qTr3KXZfis hat einen falschen Titel („Replaced 90% of Workforce“); NzvrTjiagDs ist licensedContent. Aus den Hauptfolgen schneiden."
+    },
+    {
+      "videos": "MXtAdQMUjk0, 2WYve60YYNY, ZgwLz3fI_Lo, TUFuUb6-XQE, 95DNR2Bliu4",
+      "kanal": "Slop World Podcast, Given Name, SpeedMVPs u. a.",
+      "grund": "Kommentar-Kanäle über Mobley v. Workday, keine Originalaufnahmen. „No Human Was Awake“ (95DNR2Bliu4) ist nicht belegt."
+    },
+    {
+      "videos": "9Zz2KrBDXUo, uKNK0TT5fW0",
+      "kanal": "DWS News, DRM News",
+      "grund": "Reuploads von Davos-Panels (licensedContent). Nur das WEF-Original NnVW9epLlTM verwenden."
+    },
+    {
+      "videos": "inZAtQb33Fo, uXo3eQFWVjQ, YMgwJruhE9g, RPy82w6WHKE, gASiIvHmrI4",
+      "kanal": "AI Efficiency Talks, What About AI, Human Capital, Plaintensor, AgenticLarper",
+      "grund": "Kleine Erklär- und Kommentar-Kanäle zum selben Thema; nur Marktcheck (Abschnitt 0.4), keine Clips."
+    },
+    {
+      "videos": "Cory Stahle bei Schwab Network",
+      "kanal": "Schwab Network",
+      "grund": "Finanz-TV-Sender → rot. Stahle nur als Zitatkarte (Allwork)."
+    }
+  ],
+  "offen": [
+    "Kein Clip-Wortlaut und keine Zeitmarke ist geprüft. YouTube-Untertitel und Ton waren aus der Cloud nicht erreichbar.",
+    "Am iMac (Remote Control) Untertitel laden und Stellen setzen: C1 FX0De_ccROU (Kapitel 01:05, Musik?) · C2 tNNFJa5pUEg (über Kurzclip 6qTr3KXZfis, Kapitel 39:06) · C4 NnVW9epLlTM (Satz suchen; sonst C4b MhZK1bOqkE4 Kapitel 04:05/18:08) · C5 0ii_Fl9R6bw (Kapitel 38:31) · C5b VQQSXRL_qdc (hinteres Drittel) · C3 Te5F1eL5q2A (letzter Teil).",
+    "Zitatkarten: Bhusri-Zuordnung (Workday-Abschrift 24.11.), Moynihan-Datum, Uber-Wortlaut, Stahle-Original, Lambart-Wortlaut (60 Minutes Australia, Untertitel vorhanden).",
+    "Workday-Doppelrolle mit Jakob klären: Bhusri (Station 2 oder 4) und Mobley/Workday (Station 3) nicht beide; Mobley ohnehin schon in #70.",
+    "Personen-Check vor Nutzung nachholen: Khosrowshahi (Uber), Leah Lambart.",
+    "Anteil nach dem Schnitt mit tools/clip_check.py prüfen (Ziel ≤ 8 %, hart ≤ 10 %).",
+    "Kein Clip im Hook und im Schluss; jeder Clip endet mit vollständigem Satz (§7)."
+  ]
+}
