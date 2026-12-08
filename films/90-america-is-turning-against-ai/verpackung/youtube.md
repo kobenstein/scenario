@@ -1,6 +1,6 @@
 # #90 · America Is Turning Against AI
 
-- Video: (folgt nach Upload)
+- Video: https://youtu.be/jN7tKkCQ5xQ
 - Geplant: 2026-12-09 17:00 Wien (publishAt 2026-12-09T16:00:00Z), privat bis dahin
 - Thumbnail Upload: f90-a6-crowd-flag · T&C: A6 / B f90-b-emergency / C f90-c-pause
 - T&C-Titel: A „America Is Turning Against AI“ · B „A US Senator Just Declared AI an Emergency“ · C „Bernie Sanders: AI Is a National Emergency“
