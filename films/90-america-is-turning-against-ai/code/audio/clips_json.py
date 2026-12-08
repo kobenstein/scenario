@@ -14,7 +14,8 @@ def align(f, text):
         from pocketsphinx import Decoder, Config, get_model_path
         d = Decoder(Config(hmm=get_model_path('en-us/en-us'), dict=get_model_path('en-us/cmudict-en-us.dict'), lm=None, loglevel='FATAL'))
         raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'])
-        d.set_align_text(text); d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
+        import re; d.set_align_text(re.sub(r"[^a-z' ]", '', text.lower()));  # punctuation/caps break the dictionary lookup
+        d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
         return [x.start_frame / 100 for x in d.seg() if not x.word.startswith(('<', '[', '+'))]
     except Exception as e: print('align failed', f, e); return None
 out = []

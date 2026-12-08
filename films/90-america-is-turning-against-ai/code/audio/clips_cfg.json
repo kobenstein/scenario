@@ -1,68 +1,104 @@
 {
  "_comment": "Film 90 clip cuts. Planned lengths until real clips exist: C1 6 s, C3 8 s, C4 5 s, C5 9 s, C6 6 s (segments.json). C2 (Amodei) is a quote card without clip sound: no slot. tools/final.sh writes in/out from clips-kurz.txt; clips_wav.py cuts <clips_dir>/<file> (or <id>*.mp4). in/out null = automatic cut (first voiced frame-0.15 s .. last voiced+0.25 s). cues = subtitle lines <= 34 chars (wording AS HEARD, check by transcription of the cut); align = the same words for the forced alignment; fill cues/align when the clips are cut, then run rerun.sh (subs.py skips clips without cues).",
  "C1": {
-  "file": "C1s.mp4",
-  "in": null,
-  "out": null,
+  "file": "C1_sanders_national-emergency.mp4",
+  "in": 0.95,
+  "out": 13.12,
   "speaker": "Bernie Sanders",
   "role": "U.S. Senator (I-Vermont)",
   "expected": "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
-  "cues": [],
-  "align": "",
+  "cues": [
+   "Yes, in my view, AI is",
+   "a national emergency",
+   "and demands immediate,",
+   "immediate and bold action",
+   "from Congress."
+  ],
+  "align": "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
   "source": "Sanders channel, 2 Dec 2026",
   "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
-  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)"
+  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)",
+  "src_start": 52.05,
+  "src_end": 64.22
  },
  "C3": {
-  "file": "C3s.mp4",
-  "in": null,
-  "out": null,
+  "file": "C3_suleyman_align.mp4",
+  "in": 0.6,
+  "out": 5.0,
   "speaker": "Mustafa Suleyman",
   "role": "CEO, Microsoft AI",
   "expected": "If we can't align it, we should not build it. It's pretty straightforward.",
-  "cues": [],
-  "align": "",
+  "cues": [
+   "If we can't align it,",
+   "we should not build it.",
+   "It's pretty straightforward."
+  ],
+  "align": "If we can't align it, we should not build it. It's pretty straightforward.",
   "source": "The Axios Show, 2 Dec 2026 (@0:45)",
   "url": "https://www.youtube.com/watch?v=-IHgoWzVN2U",
-  "lower_third": "Mustafa Suleyman · CEO, Microsoft AI"
+  "lower_third": "Mustafa Suleyman · CEO, Microsoft AI",
+  "src_start": 45.2,
+  "src_end": 49.6
  },
  "C4": {
-  "file": "C4s.mp4",
-  "in": null,
-  "out": null,
+  "file": "C4_sanders_escape-control.mp4",
+  "in": 4.0,
+  "out": 11.85,
   "speaker": "Bernie Sanders",
   "role": "U.S. Senator (I-Vermont)",
-  "expected": "...there is a real possibility that AI could escape human control and threaten the very existence of humanity. (to be verified in the video; else quote card ~4 s)",
-  "cues": [],
-  "align": "",
+  "expected": "AI could escape human control and threaten the very existence of humanity.",
+  "cues": [
+   "AI could escape human control",
+   "and threaten the very",
+   "existence of humanity."
+  ],
+  "align": "AI could escape human control and threaten the very existence of humanity.",
   "source": "Sanders channel, 2 Dec 2026",
   "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
-  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)"
+  "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)",
+  "src_start": 318.7,
+  "src_end": 326.55
  },
  "C5": {
-  "file": "C5s.mp4",
-  "in": null,
-  "out": null,
+  "file": "C5_kratsios_frontier.mp4",
+  "in": 0.65,
+  "out": 12.72,
   "speaker": "Michael Kratsios",
   "role": "Director, White House OSTP",
   "expected": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
-  "cues": [],
-  "align": "",
+  "cues": [
+   "The frontier of intelligence",
+   "is advancing rapidly.",
+   "That is not a reason to pause",
+   "its further development",
+   "or to constrain it with new",
+   "global governance structures."
+  ],
+  "align": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
   "source": "UN Security Council, 23 Sep 2026 (@1:14:03)",
   "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
-  "lower_third": "Michael Kratsios · Director, White House OSTP"
+  "lower_third": "Michael Kratsios · Director, White House OSTP",
+  "src_start": 4442.85,
+  "src_end": 4454.92
  },
  "C6": {
-  "file": "C6s.mp4",
-  "in": null,
-  "out": null,
+  "file": "C6_altman_san-francisco.mp4",
+  "in": 0.45,
+  "out": 6.15,
   "speaker": "Sam Altman",
   "role": "CEO, OpenAI",
   "expected": "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone.",
-  "cues": [],
-  "align": "",
+  "cues": [
+   "If AI is to be democratic,",
+   "the most important decisions",
+   "cannot be made by labs",
+   "in San Francisco alone."
+  ],
+  "align": "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone.",
   "source": "UN Security Council, 23 Sep 2026 (@15:23)",
   "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
-  "lower_third": "Sam Altman · CEO, OpenAI"
+  "lower_third": "Sam Altman · CEO, OpenAI",
+  "src_start": 923.05,
+  "src_end": 928.75
  }
 }
