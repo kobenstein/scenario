@@ -1,0 +1,78 @@
+#87 Why AI Is Creating a K-Shaped Society – Clip-Zeiten
+Stand: 08.12.2026. Alle Zeiten beziehen sich auf das Originalvideo auf YouTube.
+"Sprache" = erstes bis letztes gesprochenes Wort (Wortzeiten per Whisper, dann jeden fertigen Clip nochmals transkribiert und gegengeprüft).
+"Datei" = Clip inklusive 1 s Vorlauf und 1 s Nachlauf.
+Technik: H.264 CRF 18, AAC 192k, 1080p. C1 und C2 sind Hochformat 1080x1920 (die Quellen sind Shorts), C3 und C5 sind 1920x1080.
+Ton im Vor- und Nachlauf: Wo im Original direkt davor oder danach weitergesprochen wird, ist der Ton dort stummgeschaltet (Blende 60–100 ms), damit keine halben Wörter zu hören sind. Das Bild läuft normal weiter.
+Hauptclips: C1, C2, C3, C5. Dazu Alternativen: C2b, C3b, C5b.
+
+------------------------------------------------------------
+C1.mp4  (8,1 s)
+Quelle:   https://www.youtube.com/watch?v=jjSfNAEuM4I  (NY Fed, "labor share"-Short, 1:13)
+Sprecherin: Rachel Schuh (NY Fed)
+Sprache:  0:46.20 – 0:52.26
+Datei:    0:45.20 – 0:53.26
+Wortlaut: "Even when the economy grows, workers aren't seeing that growth in their paychecks. The money is going somewhere else."
+Kontext davor: "…It also fell after the COVID recession and hasn't recovered since. A declining labor share means that [Clip beginnt hier]"
+Kontext danach: "Aggregate income essentially goes to three sources: labor, capital, and profits."
+Hinweise:
+- "labor share means that" kommt im Ton nicht vor, der Vorlauf ist stumm. ABER: Im Original sind Untertitel eingebrannt, und im Vorlauf steht kurz "means that" im Bild. Am besten den Vorlauf im Schnitt weglassen oder überdecken.
+- Bild: Die ersten ca. 2,5 s zeigen B-Roll (Lohnzettel-Mail), danach ist Schuh on camera.
+- Alternative im selben Video, ebenfalls ohne "labor share": 0:00.00 – 0:03.18 "Workers may be producing more, but it isn't showing up in their pay." (nicht geschnitten, kein Vorlauf möglich, weil das Video damit beginnt)
+
+------------------------------------------------------------
+C2.mp4  (9,8 s)
+Quelle:   https://www.youtube.com/watch?v=LMwBfuFaW2U  (NY Fed, EHI-Short, 1:22)
+Sprecherin: Rajashri (Raji) Chakrabarti, Economic Research Advisor, NY Fed (Bauchbinde im Video)
+Sprache:  0:01.58 – 0:09.34
+Datei:    0:00.58 – 0:10.34 (Vorlauf mit Ton/Musik, Nachlauf stumm)
+Wortlaut: "A K-shaped economy is an economy where higher-income households' income grew at a faster rate than that for lower-income households."
+Kontext davor: Videobeginn (nur Musik).
+Kontext danach: "In our Economic Heterogeneity Indicators, or EHIs, data, we find that U.S. consumer retail spending has exhibited a K-shaped pattern since 2023."
+Hinweis: Untertitel sind eingebrannt, ebenso Bauchbinde und Musik.
+
+C2b.mp4  (15,4 s, Alternative bzw. Ergänzung zu den Konsumausgaben, etwas länger als 12 s)
+Sprache:  0:14.98 – 0:28.38
+Datei:    0:13.98 – 0:29.38 (Ton im Vor- und Nachlauf stumm)
+Wortlaut: "We find that U.S. consumer retail spending has exhibited a K-shaped pattern since 2023. The recent growth in consumption has not been broad-based; rather, it has been driven by the high-income households."
+Kontext davor: "…where higher-income households' income grew at a faster rate than that for lower-income households. In our Economic Heterogeneity Indicators, or EHIs, data,"
+Kontext danach: "In March 2026, real retail spending of low-income households was only slightly higher than its level in January 2023. Specifically, only 1% higher, while that for the high-income households was a large 7.5% higher."
+Bild: Grafiken "High-Income Households Have Experienced Faster Spending Growth" und "Spending by Income Groups", dazu Einkaufszentrum-B-Roll. Sprecherin nur aus dem Off.
+
+------------------------------------------------------------
+C3.mp4  (10,2 s)
+Quelle:   https://www.youtube.com/watch?v=hUyOoMASDfI  (SIEPR-Keynote, 57 min)
+Sprecherin: Mary C. Daly (President, Federal Reserve Bank of San Francisco)
+Sprache:  39:48.40 – 39:56.60
+Datei:    39:47.40 – 39:57.60 (Ton im Vor- und Nachlauf stumm)
+Wortlaut: "And I don't want to hire the wrong person, because it's painful to let people go. So I'm going to 'go skinny' – this is often how they say it – I'm going to go skinny until I've figured that out."
+Kontext davor: Daly berichtet, was die Fed Arbeitgeber fragt ("Why are you hiring so little?"). Eine Antwort: "We don't know who to hire." Beispiel: "We're revamping the entire accounting production chain for a national company. If I hire a newly minted CPA and then I don't need as many newly minted CPAs, I need a CPA plus a person who does cyber or something, then I've hired the wrong person."
+Kontext danach: "So then the next question we ask is, 'When do you think you'll figure that out?' And they say, 'Next year.' So '27."
+Hinweis zur Fundstelle: Die gesuchten Wörter "on hold", "pause" und "human skills" fallen hier nicht. Daly sagt es so: Firmen "go skinny", stellen also kaum ein, bis klar ist, welche Mischung an Fähigkeiten sie mit KI brauchen (CPA plus Cyber). "Human skills" sagt sie erst bei 55:21 im Rat an junge Leute (siehe unten).
+
+C3b.mp4  (21,8 s, Langfassung mit dem CPA-Beispiel davor)
+Sprache:  39:36.86 – 39:56.60
+Datei:    39:35.86 – 39:57.60
+Wortlaut: "If I hire a newly minted CPA, and then I don't need as many newly minted CPAs, I need a CPA plus a person who does cyber or something, then I've hired the wrong person. And I don't want to hire the wrong person, because it's painful to let people go. So I'm going to 'go skinny' – this is often how they say it – I'm going to go skinny until I've figured that out."
+
+Weitere Stellen im selben Video (nicht geschnitten):
+- 39:07.70 – 39:20.26: "…asking our vast network of employers, 'Why are you hiring so little?' … they said, 'We don't know who to hire.'"
+- ca. 55:16 – 55:33: "…today you know you have to have AI skills … I think there's a lot of human skills that AI hasn't been able to replicate yet, that are going to be in high demand." (Zeit aus den YouTube-Untertiteln, nicht per Whisper geprüft)
+
+------------------------------------------------------------
+C5.mp4  (14,1 s, etwas länger als 12 s, weil der Satz sonst nicht vollständig ist)
+Quelle:   https://www.youtube.com/watch?v=9Pk-l_Edot4  (SIEPR-Panel zum sozialen Netz, 50 min)
+Sprecher: Ben Hyman (California Policy Lab, UCLA; früher Fed New York). Er spricht über seine eigene Forschung ("one that I've worked on"), und Marinescu nennt das später ausdrücklich "Ben's research". Im Bild ist Hyman zu sehen.
+Sprache:  15:29.70 – 15:41.80
+Datei:    15:28.70 – 15:42.80 (Ton im Vor- und Nachlauf stumm)
+Wortlaut: "One such policy – one that I've worked on – is called wage insurance, which offers workers the ability to subsidize their earnings if they take a lower-paid job."
+Kontext davor: "…So, again, in the current AI moment, if we think about policies for these structural adjustment frictions,"
+Kontext danach: "So a job that – the subsidy replaces a part of their lost earnings, but they have to be re-employed to receive the subsidy. And what we found is that workers that were randomly offered this wage insurance policy were $18,000 wealthier in total income about four years later…"
+
+C5b.mp4  (16,0 s, Alternative)
+Sprecherin: Ioana Marinescu (University of Pennsylvania). Im Bild ist Marinescu zu sehen.
+Sprache:  25:13.74 – 25:27.76
+Datei:    25:12.74 – 25:28.76 (Ton im Vor- und Nachlauf stumm)
+Wortlaut: "And I think that wage insurance is incredibly important because it supports workers' incomes – since they're getting a subsidy, essentially, from the government – but at the same time it has been shown to speed up that transition."
+Kontext davor: Ihr Vorschlag "AI AI", also eine "AI adjustment insurance": "…to provide workers who lose their jobs due to AI with more unemployment insurance, training and wage insurance."
+Kontext danach: "So remember in my modeling, one of the core parameters that leads to more unemployment over time is the rate at which workers find new jobs after being displaced."
