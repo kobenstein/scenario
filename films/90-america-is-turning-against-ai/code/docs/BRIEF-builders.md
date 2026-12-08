@@ -13,15 +13,15 @@
 
 Release Wed 9.12. 17:00 Vienna. A clean, clear, well-paced chunk beats an ambitious unfinished one.
 
-## 1 · The split (real VO `audio/timing.json`, 674.8 s; `python3 tools/shots90.py` prints the starts, `data/rows.json` has every row time)
+## 1 · The split (real VO `audio/timing.json`, 683.8 s, clip slots of 8.12.; `python3 tools/shots90.py` prints the starts, `data/rows.json` has every row time)
 | builder | files you create | chunk · rows | film time | length |
 |---|---|---|---|---|
-| LEAD (done) | `scenes/c01.mjs` | c01 · H.01–H.16 + C1 | 0:00.0–0:57.8 | 58 s |
-| **B1** | `c02.mjs` · `c03.mjs` · `c04.mjs` (+ `lib/f90_b1.mjs`) | c02 · 1.01–1.24 (MR 1) · c03 · 2.01–2.23 + C3 · c04 · 2.24–2.34 + C5 (MR 2) | 0:57.8–4:39.6 | 222 s |
-| **B2** | `c05.mjs` · `c06.mjs` · `c07.mjs` (+ `lib/f90_b2.mjs`) | c05 · 3.01–3.20 · c06 · 4.01–4.19 + C4 · c07 · 4.20–4.34 (MR 3) | 4:39.6–8:17.2 | 218 s |
-| **B3** | `c08.mjs` · `c09.mjs` · `c10.mjs` (+ `lib/f90_b3.mjs`) | c08 · 5.01–5.12 · c09 · 5.13–E.06 + C6 · c10 · E.07–E.20 + END | 8:17.2–11:14.8 | 178 s (the last 15 s are ONE calm end picture) |
+| LEAD (done) | `scenes/c01.mjs` | c01 · H.01–H.16 + C1 | 0:00.0–1:04.0 | 64 s |
+| **B1** | `c02.mjs` · `c03.mjs` · `c04.mjs` (+ `lib/f90_b1.mjs`) | c02 · 1.01–1.24 (MR 1) · c03 · 2.01–2.23 + C3 · c04 · 2.24–2.34 + C5 (MR 2) | 1:04.0–4:45.8 | 222 s |
+| **B2** | `c05.mjs` · `c06.mjs` · `c07.mjs` (+ `lib/f90_b2.mjs`) | c05 · 3.01–3.20 · c06 · 4.01–4.19 + C4 · c07 · 4.20–4.34 (MR 3) | 4:45.8–8:26.2 | 220 s |
+| **B3** | `c08.mjs` · `c09.mjs` · `c10.mjs` (+ `lib/f90_b3.mjs`) | c08 · 5.01–5.12 · c09 · 5.13–E.06 + C6 · c10 · E.07–E.20 + END | 8:26.2–11:23.8 | 178 s (the last 15 s are ONE calm end picture) |
 
-Chunk starts: c02 0:57.8 · c03 2:20.4 · c04 3:43.1 · c05 4:39.6 · c06 6:06.0 · c07 7:19.6 · c08 8:17.2 · c09 9:13.5 · c10 10:16.5.
+Chunk starts: c02 1:04.0 · c03 2:27.0 · c04 3:46.2 · c05 4:45.8 · c06 6:12.2 · c07 7:28.6 · c08 8:26.2 · c09 9:22.8 · c10 10:25.5 (they move if the audio agent re-times: always take `python3 tools/shots90.py`).
 The builder borders are the mid-roll cuts 2 and 3 (hard cuts with a rhyme, no shared frame needed except the one in §4).
 
 You own ONLY your files. Never edit `lib/f90_kit.mjs`, `lib/base_kit.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `scenes/c01.mjs`, `scenes/clips.mjs`,
@@ -68,9 +68,10 @@ export default async function c02(Tm, R) {
 - Clips: `import { clipPlate, CLIP_RECT } from './clips.mjs'` → `clipPlate(ctx, t, s.T, 'C3', fromRect, m)`; open the plate from the object
   named in the row (`m = K.span(t, s.r('C3') - .6, s.r('C3'))`), fold it back after the slot into the object in "Träger → nächstes". Nothing else
   moves during a clip. The slot shows footage, a placeholder, or (mode 'card' in `data/clips.json`) a quote card: you do nothing different.
-  **Clip state 8.12.** (`clips-update-2026-12-08.md`): C1 ~12 s · C3 6 s (THE AXIOS SHOW logo stays visible in the footage) · C5 ~14.5 s ·
-  C4 NEW sentence "… there is a real possibility that AI could escape human control and threaten the very existence of humanity." (footage or
-  quote card, source SEN. SANDERS, SENATE FLOOR REMARKS, DEC 2, 2026) · C6 first sentence only ~6 s · C2 Amodei stays a quote card in row 2.06.
+  **Clip state 8.12.** (`clips-update-2026-12-08.md` incl. Nachtrag): slot lengths C1 12.2 · C3 4.5 · C4 7.8 · C5 12.1 · C6 5.7 s; all five are
+  real footage. C3 "If we can't align it, we should not build it. It's pretty straightforward." (THE AXIOS SHOW logo stays visible) · C4 NEW
+  sentence "… AI could escape human control and threaten the very existence of humanity." (on-screen line "…AI could escape human control…") ·
+  C6 first sentence only · C2 Amodei stays a quote card in row 2.06.
   The slot lengths come from `audio/timing.json` (audio agent); never hard-code them.
 
 ## 4 · Seams (both sides draw the SAME call at the boundary)

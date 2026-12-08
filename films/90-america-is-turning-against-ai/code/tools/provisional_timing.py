@@ -15,7 +15,7 @@ LEAD, TAIL, GAP_SEC, PAUSE = 0.6, 16.0, 1.1, 0.8   # film 67: TAIL = ~5 s quiet 
 PACE = float(os.environ.get('PACE', 1.14))   # tuned so that the speech runs at ≈ 2.45 words/s incl. pauses (ElevenLabs v4, standard voice)
 WORD, GAP_LINE, GAP_SENT, GAP_COMMA = 0.288 * PACE, 0.32 * PACE, 0.36 * PACE, 0.15 * PACE
 # clip lengths: PROVISIONAL (orchestrator 20.11.); the real cuts come as <ROOT>clips/Cn.mp4 + <ROOT>clips-geprueft.json
-CLIP_LEN = {'C1': 12.0, 'C3': 6.0, 'C4': 6.0, 'C5': 14.5, 'C6': 6.0}   # spoken lengths after the iMac check 8.12. (clips-update-2026-12-08.md); C2 Amodei is a quote card (no slot)
+CLIP_LEN = {'C1': 12.2, 'C3': 4.5, 'C4': 7.8, 'C5': 12.1, 'C6': 5.7}   # spoken lengths after the iMac check 8.12. (clips-update-2026-12-08.md); C2 Amodei is a quote card (no slot)
 # where the slots go (the paragraph that ENDS with this lead-in line is followed by the clip)
 CLIP_AFTER = []   # vo-vN.txt carries [CLIP Cn] tags
 MIDROLL, MR_AIR = ('And who, in the middle of a race', 'So what did they see', 'So what could make both parties'), 1.7   # [MID-ROLL] after these questions: air + hard picture cut
