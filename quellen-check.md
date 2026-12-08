@@ -52,6 +52,6 @@ https://darioamodei.com/post/we-must-pace-the-frontier-part-2 (Seite datiert "No
 - C1 Sanders "national emergency": Original 52,1–64,0 s (Clip 51,1–65,6)
 - C2 Amodei "We will slow down as much as necessary …": UN-Video 20:28 (1227,9 s)
 - C3 Suleyman "If we can't align it …": Axios-Langfassung 0:45 (nicht 3:42–5:49)
-- C4 Sanders "Call me a radical …": nicht vorhanden
+- C4 Sanders "Call me a radical …": nicht vorhanden → neuer C4 "there is a real possibility that AI could escape human control …": Original 5:15 (315,2–326,8 s)
 - C5 Kratsios: UN-Video 1:14:03 (4443,0 s)
 - C6 Altman: UN-Video 15:23 (923,5 s)
