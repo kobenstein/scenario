@@ -1,0 +1,10 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: the letter K, the two arms, the bend"},
+ {"f": "M1", "from_word": "But to bend it, you need", "dt": -0.6, "fin": 3.0, "note": "A what pulls the K apart: raise, machines, bill, first job (C1 + C3 ducked)"},
+ {"f": "M2", "from_word": "March. One of America's", "dt": -0.6, "fin": 3.0, "note": "B the bend from below + subscribe 1 (C2 ducked)"},
+ {"f": "M3", "from_word": "Is the K gone?", "dt": -0.6, "fin": 3.0, "note": "C a first bend, not a repair"},
+ {"f": "M4", "from_word": "In South Korea, it already", "dt": -0.6, "fin": 3.0, "note": "D the boom in the paycheck: SK Hynix"},
+ {"f": "M5", "from_word": "But a contract only helps", "dt": -0.6, "fin": 3.0, "note": "E the way in, wage insurance (C5 ducked)"},
+ {"f": "M6", "from_word": "Start with the power bill", "dt": -0.6, "fin": 3.0, "note": "F what you can move yourself"},
+ {"f": "M7", "from_word": "So why is A.I. splitting us this way? Because", "dt": -0.6, "fin": 3.0, "fade_end": {"start_before_end": 16.0, "to_before_end": 1.5}, "note": "G + T: the answer, subscribe 2, the last line; fades out over the 15 s end screen"}
+]

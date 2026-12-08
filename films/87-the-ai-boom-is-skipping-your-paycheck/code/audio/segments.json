@@ -1,0 +1,278 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] A.I. is creating a K-shaped society.\n\nPicture the letter K. From a single point, its arms split apart. The upper arm climbs: people who live off what they own. Stocks, companies, machines. When A.I. wins, they win. The lower arm slides down: people who live on a paycheck. Most likely, you.\n\nThere have always been rich and poor. A K is something else: the same economy, at the same time, moving in two directions.",
+  "chars": 414
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "[curious] So why is A.I. splitting us this way, and can it still be stopped?",
+  "chars": 66
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "[calm, conversational] This past summer, the economy grew at its fastest pace in years. Then payday comes. You check the number. A raise. A small one. For the typical full-time worker, prices rose more than twice as fast as pay.\n\nBut in recent months, the lower arm did something unexpected. It bent upward.",
+  "chars": 284
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "In March, the gap between the arms was the widest in more than a decade. By November, it had flipped: the smallest paychecks were growing faster than the biggest.",
+  "chars": 162
+ },
+ {
+  "id": "t04",
+  "sec": "H",
+  "text": "[thoughtful] Something bent the K. Find out what, and you know how to bend it again.",
+  "chars": 71
+ },
+ {
+  "id": "t05",
+  "sec": "A",
+  "text": "[calm, conversational] But to bend it, you need to know what pulls it apart. Start with your raise.\n\nIn one survey, more than half of business leaders said their company is trimming pay to fund A.I., or plans to. Where that happens, your raise doesn't just disappear. It's spent on A.I.: on machines that make more from the same hours of work.\n\nOver the summer, American businesses turned out a lot more. The hours people worked barely moved.",
+  "chars": 419
+ },
+ {
+  "id": "t06",
+  "sec": "A",
+  "text": "The official numbers don't say how much of that is A.I. But it is exactly what A.I. promises. And growth that needs no extra hours doesn't have to show up in anyone's paycheck.\n\nAt the New York Fed, economist Rachel Schuh studies where all this growth goes.",
+  "chars": 257,
+  "voice": "The official numbers don't say how much of that is A.I. But it is exactly what A.I. promises. And growth that needs no extra hours doesn't have to show up in anyone's paycheck.\n\nAt the New York Fed, economist Rachel Shoo studies where all this growth goes.",
+  "seed": 4301
+ },
+ {
+  "id": "C1",
+  "sec": "A",
+  "clip": true,
+  "dur": 9.0
+ },
+ {
+  "id": "t07",
+  "sec": "A",
+  "text": "[curious] So where does it go instead?\n\nInto more machines: chips, servers, data centers. And to whoever owns them: the upper arm.\n\nBut one chipmaker at the center of this boom put the opposite in writing.",
+  "chars": 195
+ },
+ {
+  "id": "t08",
+  "sec": "A",
+  "text": "[curious] Do those data centers at least bring jobs? Near Reno, Nevada, one data center company gave the state its own numbers. Construction jobs: more than four thousand. Permanent jobs: seventy-three.\n\nThe boom does send one thing to your house, though: a bill. On America's largest power grid, customers pay to keep power plants on standby. The grid's independent watchdog estimates that data centers drove nearly half of that cost.",
+  "chars": 425
+ },
+ {
+  "id": "t09",
+  "sec": "A",
+  "text": "But state after state is now writing rules to keep it off your bill.",
+  "chars": 68
+ },
+ {
+  "id": "t10",
+  "sec": "A",
+  "text": "[curious] And the people just starting out? Your kids, your grandkids. Mary Daly runs the San Francisco Fed. Here is what she sees some companies doing.",
+  "chars": 142
+ },
+ {
+  "id": "C3",
+  "sec": "A",
+  "clip": true,
+  "dur": 10.0
+ },
+ {
+  "id": "t11",
+  "sec": "A",
+  "text": "[thoughtful] No villain in that story. But the cost of waiting falls on whoever hasn't been hired yet. Starting out was already hard: more than four in ten recent college graduates work in jobs that typically don't require a degree.\n\nStill, there is more than one way in. One pays from day one.",
+  "chars": 281
+ },
+ {
+  "id": "t12",
+  "sec": "A",
+  "text": "[thoughtful] So that is the pull: a raise spent on machines, growth without new hours, a bill that grows, a first job that waits. Not on a chart. In your life. That is what makes it a K-shaped society.",
+  "chars": 188
+ },
+ {
+  "id": "t13",
+  "sec": "A",
+  "text": "[curious] Is that society here for good? Not yet. In twenty twenty-six, against all of that, the lower arm bent upward. What could have done that?",
+  "chars": 136
+ },
+ {
+  "id": "t14",
+  "sec": "B",
+  "text": "[calm, conversational] March. One of America's biggest banks tracks what lands in its customers' accounts. At the top, take-home pay is growing more than five times as fast as at the bottom.\n\nA second team at the New York Fed sees the same letter in household spending.",
+  "chars": 246
+ },
+ {
+  "id": "C2",
+  "sec": "B",
+  "clip": true,
+  "dur": 10.0
+ },
+ {
+  "id": "t15",
+  "sec": "B",
+  "text": "Then summer comes, and take-home pay at the bottom pulls ahead. October: spending at the bottom is growing as fast as the average. A second big bank puts it in writing: the K-shaped pattern has reversed.",
+  "chars": 203
+ },
+ {
+  "id": "t16",
+  "sec": "B",
+  "text": "[curious] So what was pushing from below?\n\nPart of it is dull: taxes. Under a recent law, less tax is withheld from many paychecks, maybe yours. That lifts take-home pay once. After about a year, the extra growth is gone.\n\nAnd part of it is people. At the bottom, workers became scarcer. And people who switch jobs have been getting bigger raises than those who stay.",
+  "chars": 357
+ },
+ {
+  "id": "t17",
+  "sec": "B",
+  "text": "[thoughtful] Now notice what is not on that list: A.I. profits.\n\nSo the K bent where pay rose fastest: at the bottom. And spending followed.\n\nThe K follows the paycheck.",
+  "chars": 156
+ },
+ {
+  "id": "t18",
+  "sec": "S",
+  "text": "[warm] This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not just for the upper arm. Want that too? Then subscribe.",
+  "chars": 160,
+  "cta": true
+ },
+ {
+  "id": "t19",
+  "sec": "C",
+  "text": "[calm, conversational] Is the K gone? No. Measured another way, by hourly wages, the top was still ahead in September. In November, in the middle of a boom, the economy lost jobs. And a bend made by scarce workers ends when workers stop being scarce.\n\nIn what people own, the gap has not closed. And the New York Fed team found that the split in spending came more from wealth and prices than from pay.",
+  "chars": 379
+ },
+ {
+  "id": "t20",
+  "sec": "C",
+  "text": "[thoughtful] Call it a first bend, not a repair. But it shows where the K gives. The upper arm rides on what it owns. The lower arm lives on its paycheck.",
+  "chars": 141
+ },
+ {
+  "id": "t21",
+  "sec": "C",
+  "text": "[curious] So can the A.I. boom itself be put into a paycheck, on purpose?",
+  "chars": 63
+ },
+ {
+  "id": "t22",
+  "sec": "D",
+  "text": "[calm, conversational] In South Korea, it already is. This is the chipmaker that put it in writing: SK Hynix. Ten percent of the company's operating profit goes to its workers. No cap. Locked in for a decade.",
+  "chars": 185,
+  "voice": "[calm, conversational] In South Korea, it already is. This is the chipmaker that put it in writing: S.K. Hynix. Ten percent of the company's operating profit goes to its workers. No cap. Locked in for a decade.",
+  "seed": 4301
+ },
+ {
+  "id": "t23",
+  "sec": "D",
+  "text": "[thoughtful] Put yourself on that payroll. Payday. The pay stub you know: gross pay, taxes. And one more line: the profit bonus. A rough calculation, for one summer quarter alone: more than a hundred fifty thousand dollars per worker, before taxes.\n\nAt Samsung, chip workers voted for a similar deal.",
+  "chars": 287
+ },
+ {
+  "id": "t24",
+  "sec": "D",
+  "text": "[thoughtful] That is not charity. It is pay, written into a contract: when the company wins with A.I., the people on its payroll win too.\n\nThe limit: those companies sit at the center of the boom. Yours probably doesn't. But remember the companies trimming pay to fund A.I. Same technology. Opposite direction.",
+  "chars": 297
+ },
+ {
+  "id": "t25",
+  "sec": "E",
+  "text": "[curious] But a contract only helps people who already have the job. What about those trying to get in?",
+  "chars": 93
+ },
+ {
+  "id": "t26",
+  "sec": "E",
+  "text": "[calm, conversational] Here is the way in that pays from day one. In Germany, young people learn a trade as paid apprentices inside a company. Youth unemployment there runs at about half the European Union's rate.\n\nAmerica has a job-training program called Year Up. Years later, its participants were still earning about eight thousand dollars more a year.",
+  "chars": 333
+ },
+ {
+  "id": "t27",
+  "sec": "E",
+  "text": "So for your kids, count an apprenticeship, a trade, or Year Up as a first-class way in. It protects them from an expensive degree with no job behind it.",
+  "chars": 152
+ },
+ {
+  "id": "t28",
+  "sec": "E",
+  "text": "[curious] And if the job you already have disappears?\n\nThe danger is what follows. The next job pays less, so you hold out, and months go by. Wage insurance is built for that moment. Take the lower-paid job, and it covers half the gap in pay, up to a cap, for up to two years. It helps keep one layoff from turning into a lasting loss.",
+  "chars": 325
+ },
+ {
+  "id": "t29",
+  "sec": "E",
+  "text": "Economist Ben Hyman studied laid-off workers who had this insurance. Here he is, at a Stanford forum in November.",
+  "chars": 113
+ },
+ {
+  "id": "C5",
+  "sec": "E",
+  "clip": true,
+  "dur": 8.0
+ },
+ {
+  "id": "t30",
+  "sec": "E",
+  "text": "[calm, conversational] In his study, people got back to work faster, and the program paid for itself. America ran it for some laid-off workers fifty and older, then stopped taking new cases.",
+  "chars": 167
+ },
+ {
+  "id": "t31",
+  "sec": "E",
+  "text": "[thoughtful] A contract. A first job. An insurance policy. All three sit in other hands: employers, states, Congress. So which part of the K can you move yourself?",
+  "chars": 150
+ },
+ {
+  "id": "t32",
+  "sec": "F",
+  "text": "[calm, conversational] Start with the power bill. In Ohio, one utility now makes data centers pay for most of the power they reserve, used or not. After that, more than half of the demand it had forecast vanished. And what never gets built never lands on your bill.",
+  "chars": 242
+ },
+ {
+  "id": "t33",
+  "sec": "F",
+  "text": "More than twenty states now set special rates for their biggest power users. If a data center is coming your way, your state's utility regulators take public comment. Add your voice: it helps keep the build-out off your bill.",
+  "chars": 225
+ },
+ {
+  "id": "t34",
+  "sec": "F",
+  "text": "[calm, conversational] Then, your paycheck. Part of that bend likely came from people who switched jobs. So get an offer in hand first, then negotiate, or go. That protects you from the quiet pay cut: a raise too small to keep up. But never quit without that offer. Remember November: the economy lost jobs.",
+  "chars": 284
+ },
+ {
+  "id": "t35",
+  "sec": "F",
+  "text": "And read your next pay stub line by line. If take-home is up only because less tax came out, that is the tax effect, not a raise. Knowing the difference protects you from planning on a raise you never got.",
+  "chars": 205
+ },
+ {
+  "id": "t36",
+  "sec": "G",
+  "text": "[thoughtful] So why is A.I. splitting us this way?\n\nBecause growth that needs no extra hours doesn't have to show up in anyone's paycheck. Left alone, the boom builds a lot and mails you the bill. If the machines keep getting better, that pull only grows.",
+  "chars": 242
+ },
+ {
+  "id": "t37",
+  "sec": "G",
+  "text": "[curious] And can it still be stopped? Not by waiting. But twenty twenty-six showed that the K can bend, and where it gives.",
+  "chars": 114
+ },
+ {
+  "id": "t38",
+  "sec": "G",
+  "text": "[thoughtful] A.I. is creating a K-shaped society. But the K follows the paycheck. Move the paycheck, and the K moves with it.",
+  "chars": 112
+ },
+ {
+  "id": "t39",
+  "sec": "T",
+  "text": "[warm] This channel exists so that the arrival of superintelligence goes well for everybody, on both arms of the K. Want a boom that reaches every paycheck? Then subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 281,
+  "cta": true
+ },
+ {
+  "id": "t40",
+  "sec": "T",
+  "text": "[thoughtful] Next payday, check that number again. It is small. And the whole K follows it.",
+  "chars": 78
+ }
+]

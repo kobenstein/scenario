@@ -1,0 +1,59 @@
+{
+ "_comment": "Film 87 clip cuts, in timeline order C1 · C3 · C2 · C5 (planned lengths until real clips exist: C1 9 s, C3 10 s, C2 10 s, C5 8 s). clips_wav.py looks for <clips_dir>/<file> or, if missing, <clips_dir>/<id>*.mp4|.mov|.wav|.m4a (drop the cut clips in /mnt/project-files/scenario/film-87-k-shaped/clips/ named C1*.mp4 ...). in/out null = automatic cut; set in/out (seconds inside the file) to cut by hand. cues = subtitle lines <= 34 chars (wording AS HEARD, check by transcription of the cut); align = the same words for the forced alignment. Fill cues/align when the clips are cut, then run rerun.sh (subs.py skips clips without cues). Wording and in/out are still unchecked (skript/clips.json, Konfidenz gelb).",
+ "C1": {
+  "file": "C1.mp4",
+  "in": null,
+  "out": null,
+  "planned_s": 9,
+  "speaker": "Rachel Schuh",
+  "role": "Research Economist, Federal Reserve Bank of New York",
+  "expected": "„A declining labor share means that even when the economy grows, workers aren't seeing that growth in their paychecks. The money is going somewhere else.“",
+  "cues": [],
+  "align": "",
+  "source": "The Post-COVID Decline in the Labor Share",
+  "url": "https://www.youtube.com/watch?v=jjSfNAEuM4I",
+  "lower_third": "Rachel Schuh · Federal Reserve Bank of New York"
+ },
+ "C3": {
+  "file": "C3.mp4",
+  "in": null,
+  "out": null,
+  "planned_s": 10,
+  "speaker": "Mary C. Daly",
+  "role": "President and CEO, Federal Reserve Bank of San Francisco",
+  "expected": "offen. Inhalt laut SIEPR: Einige Firmen haben Einstellungspläne auf Eis gelegt, bis sie besser wissen, welche menschlichen Fähigkeiten sie in einer KI-Welt brauchen.",
+  "cues": [],
+  "align": "",
+  "source": "Economic Policy in the Age of AI | Keynote (ft. Mary C. Daly)",
+  "url": "https://www.youtube.com/watch?v=hUyOoMASDfI",
+  "lower_third": "Mary C. Daly · Federal Reserve Bank of San Francisco"
+ },
+ "C2": {
+  "file": "C2.mp4",
+  "in": null,
+  "out": null,
+  "planned_s": 10,
+  "speaker": "Rajashri (Raji) Chakrabarti",
+  "role": "Economic Research Advisor, Federal Reserve Bank of New York",
+  "expected": "offen. Inhalt laut Beschreibung: „a ‚K-shaped‘ pattern in household spending growth since 2023 in which high-income households saw faster and more consistent growth than those in middle- and lower-income groups“. Gesucht: der Satz, der das K benennt.",
+  "cues": [],
+  "align": "",
+  "source": "A K-Shaped Pattern in Consumer Spending",
+  "url": "https://www.youtube.com/watch?v=LMwBfuFaW2U",
+  "lower_third": "Rajashri Chakrabarti · Federal Reserve Bank of New York"
+ },
+ "C5": {
+  "file": "C5.mp4",
+  "in": null,
+  "out": null,
+  "planned_s": 8,
+  "speaker": "Ben Hyman",
+  "role": "Hyman: Economist, UCLA California Policy Lab (Mitautor der Lohnversicherungs-Studie, NBER 2024) · Marinescu: Professor, University of Pennsylvania",
+  "expected": "offen. Inhalt laut SIEPR: Reform der Arbeitslosenversicherung, „wage insurance“ für den Wechsel in schlechter bezahlte Jobs, Kurzarbeit („work sharing“) statt Entlassung, KI-Fähigkeiten im eigenen Beruf statt Umschulung auf ganz Neues.",
+  "cues": [],
+  "align": "",
+  "source": "Economic Policy in the Age of AI | What to Do About Labor Market Impacts",
+  "url": "https://www.youtube.com/watch?v=9Pk-l_Edot4",
+  "lower_third": "Ben Hyman · UCLA California Policy Lab"
+ }
+}
