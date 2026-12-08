@@ -180,8 +180,8 @@ export default async function c04(Tm, R) {
         ctx.restore();
         const ttl = span(t, tKs - .25, tKs + .35) * (1 - span(t, t37 - .3, t37 + .1));
         if (ttl > 0) { const segs = [['A ', 0], ['K-shaped', .95], [' society', 0]], sz = 100, tot = segs.reduce((p, [w]) => p + K.measure(w, sz), 0); big(ctx, segs, W / 2 - tot / 2, 200, sz, ttl); }
-        big(ctx, [['Here for good', 0], ['?', .9]], W / 2, 200, 84, span(t, tGood - .35, tGood + .2) * (1 - span(t, t38 - .2, t38 + .1)), { align: 'center' });
-        big(ctx, [['Not ', 0], ['yet.', .9]], W / 2, 200, 96, span(t, tYet - .25, tYet + .2) * (1 - span(t, tY - .1, tY + .3)), { align: 'center' });
+        big(ctx, [['Here for good', 0], ['?', .9]], W / 2, 200, 84, span(t, tGood - .35, tGood + .2) * (1 - span(t, t38 - .38, t38 - .06)), { align: 'center' });   // gone before 'Not yet.' rises (no double text)
+        big(ctx, [['Not ', 0], ['yet.', .9]], W / 2, 200, 96, span(t, Math.max(tYet - .25, t38 - .02), tYet + .2) * (1 - span(t, tY - .1, tY + .3)), { align: 'center' });
       }
       // ---- A.39 stamp 2026, the K stands up and bends; A.40 ? at the bend
       K.stamp(ctx, '2026', 1500, 230, span(t, tY - .05, tY + .45), { col: GOLD.lit, size: 64, rot: -.07, off: span(t, t40 - .2, t40 + .6) });

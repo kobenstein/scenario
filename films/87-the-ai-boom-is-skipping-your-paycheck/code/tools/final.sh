@@ -7,26 +7,32 @@
 #   $F87BASE/audio), (b) extract the clip frames (30 fps, 1280x720) to $F87CLIPS/<id>/f#####.jpg (scenes/clips.mjs then draws the real footage
 #   instead of the placeholder), delete only the render shards that contain a clip slot (±3 s) or lie behind a timing shift (tools/affected.mjs),
 #   re-render those (tools/shards.sh, REUSE=1: the other shards of the last full render in $WORK are kept), (c) mux mix.m4a + burn subtitles.ass.
-# Env: F87BASE (/tmp/claude-0/f87) · WORK (shards, $F87BASE/full) · F87CLIPS (frames, $F87BASE/clips) · JOBS (parallel renders, 4) · SKIP_AUDIO=1
+# Env: F87BASE (/tmp/claude-0/f87) · WORK (shards, $F87BASE/full) · F87CLIPS (frames, $F87BASE/clipframes; never the clip source dir, it is wiped) · JOBS (parallel renders, 4) · SKIP_AUDIO=1
 # First time (no shards yet): the whole film is rendered once (~20 400 frames, ~.15-.25 s each: ~20 min on 4 cores).
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLIPDIR="${1:-/mnt/project-files/scenario/film-87-k-shaped/clips}"
 BASE=${F87BASE:-/tmp/claude-0/f87}; OUTF="${2:-$BASE/out/f87-master-untertitel.mp4}"
 AW="$BASE/audio"; export F87W="$AW"
-export WORK=${WORK:-$BASE/full}; export F87CLIPS=${F87CLIPS:-$BASE/clips}; export JOBS=${JOBS:-4}
+export WORK=${WORK:-$BASE/full}; export F87CLIPS=${F87CLIPS:-$BASE/clipframes}; export JOBS=${JOBS:-4}
 mkdir -p "$BASE/out" "$WORK"; cd "$CODE"
 cp "$CODE/audio/timing.json" "$BASE/timing.prev.json"
 # (a) audio
 [ "${SKIP_AUDIO:-0}" = 1 ] || bash "$CODE/audio/rerun.sh" "$CLIPDIR"
 # (b) frames of the real clips
+[ "$(realpath -m "$F87CLIPS")" != "$(realpath -m "$CLIPDIR")" ] || { echo "F87CLIPS must not be the clip source dir"; exit 1; }
 rm -rf "$F87CLIPS"; mkdir -p "$F87CLIPS"
 for id in C1 C3 C2 C5; do
   j="$AW/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
-  read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
+  read -r file a b ch < <(python3 -c "import json;d=json.load(open('$j'));c=json.load(open('$CODE/audio/clips_cfg.json'))['$id'];print(d['file'],d['file_in_s'],d['file_out_s'],c.get('crop_h') or 0)")
   src="$CLIPDIR/$(basename "$file")"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}*.mp4 | head -1)
   mkdir -p "$F87CLIPS/$id"
-  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -vf "fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 2 "$F87CLIPS/$id/f%05d.jpg"
+  IFS=x read -r vw vh < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$src")
+  if [ "$vh" -gt "$vw" ]; then   # vertical source (a Short): top crop_h px (drops its burned-in captions), full plate height, centred on the night colour (a blurred fill showed hair as a black block)
+    [ "$ch" -gt 0 ] || ch=$vh
+    VF="fps=30,crop=$vw:$ch:0:0,scale=-2:720,pad=1280:720:(ow-iw)/2:0:color=0x0d1538"
+  else VF="fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"; fi
+  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -filter_complex "$VF" -q:v 2 "$F87CLIPS/$id/f%05d.jpg"
   echo "$id frames: $(ls "$F87CLIPS/$id" | wc -l)"
 done
 # shards to redo

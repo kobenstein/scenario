@@ -1,5 +1,5 @@
 // Film 87 clip slots: C1 Rachel Schuh · C3 Mary C. Daly · C2 Rajashri Chakrabarti · C5 Ben Hyman (speaker of C5 OPEN, ampelseite no. 51) (data/clips.json: name, role, year, src, quote, mode).
-// mode 'footage': frames from $F87CLIPS/<id>/f00001.jpg … (30 fps, 1280×720; default /tmp/claude-0/f87/clips/); while they are missing a
+// mode 'footage': frames from $F87CLIPS/<id>/f00001.jpg … (30 fps, 1280×720; default /tmp/claude-0/f87/clipframes/); while they are missing a
 // PLACEHOLDER plate. mode 'card' (clip unavailable): a styled QUOTE CARD in the same slot and rect, exact wording, the words come in evenly.
 // Lower third in both modes: NAME · ROLE · YEAR · ORIGINAL FOOTAGE (SOURCE)  /  for a card: · QUOTE (SOURCE).
 // clipPlate(ctx, t, T, id, from, m): from = [x, y, w, h] the rect of the scene object that becomes the plate (a name plate, a card),
@@ -9,7 +9,7 @@ import { loadImage } from '@napi-rs/canvas';
 import { W, H, P, rgba, clamp, lerp, span, sineIO, rad, lin, T, big, caps, capsW, measure, wrap, rise, maskLine, INK } from '../lib/f87_kit.mjs';
 export const CLIPS = (() => { const j = JSON.parse(fs.readFileSync(new URL('../data/clips.json', import.meta.url), 'utf8')); delete j._; return j; })();
 export const CLIP_RECT = { x: 320, y: 126, w: 1280, h: 720 };   // bottom at 846: the subtitle band below stays free; the name sits above the plate
-const DIR = (process.env.F87CLIPS || '/tmp/claude-0/f87/clips/').replace(/\/?$/, '/');
+const DIR = (process.env.F87CLIPS || '/tmp/claude-0/f87/clipframes/').replace(/\/?$/, '/');
 const nF = new Map(); const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
 const cache = new Map();
@@ -30,7 +30,7 @@ export function clipPlate(ctx, t, Tm, id, from, m) {
   ctx.fillStyle = rgba(P.night0, .55 * e); ctx.beginPath(); ctx.roundRect(x - 4, y + 10, w + 8, h + 14, 12); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.clip();
   const k = frameAt(id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
-  if (fr) { const s = Math.max(w / fr.width, h / fr.height); ctx.drawImage(fr, x + w / 2 - fr.width * s / 2, y + h / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
+  if (fr) { const s = Math.max(w / fr.width, h / fr.height); ctx.save(); ctx.globalAlpha *= sineIO(clamp(m / .45)); ctx.drawImage(fr, x + w / 2 - fr.width * s / 2, y + h / 2 - fr.height * s / 2, fr.width * s, fr.height * s); ctx.restore(); }   // the footage fades in while the plate opens (no pop over the object it grows from)
   else {
     ctx.fillStyle = rad(ctx, x + w * .5, y + h * .42, w * .75, [[0, card ? '#1c2f74' : '#26407e'], [1, '#0b1236']]); ctx.fillRect(x, y, w, h);
     if (e > .7) {
