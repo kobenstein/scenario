@@ -18,7 +18,7 @@ const PIV = [960, 520];
 const camS3 = (t, a) => ({ z: 1.02 + .07 * sineIO(span(t, a - 1, a + 11)), x: K.drift(t, 5, 2), y: 100, fx: 1175, fy: 760 });
 function doorRect(c, door) {
   const dw = 46 + door * 10, dX = 1175 - dw / 2, dY = 830 - 84, p = K.viewPt(c, 1, dX, dY), q = K.viewPt(c, 1, dX + dw, 830);
-  const h = q[1] - p[1], w = h * 16 / 9, cx = (p[0] + q[0]) / 2; return [cx - w / 2, p[1], w, h];
+  const h = (q[1] - p[1]) * 2.2, w = h * 16 / 9, cx = (p[0] + q[0]) / 2, cy = (p[1] + q[1]) / 2; return [cx - w / 2, cy - h / 2, w, h];
 }
 
 export default async function c08(Tm, R) {
@@ -33,7 +33,7 @@ export default async function c08(Tm, R) {
     } };
   // ================================================================ S2 the city commission
   const DOC = { x: 1340, y: 170, w: 430, h: 440 };
-  const S2 = { id: '5.02', out: { k: 'pull', lead: .5, dur: 1.6, win: (t) => doorRect(camS3(t, R['5.04']), .7), fadeFrom: .45, fadeTo: .9 },
+  const S2 = { id: '5.02', out: { k: 'pull', lead: .6, dur: 1.9, win: (t) => doorRect(camS3(t, R['5.04']), .7), fadeFrom: .45, fadeTo: .9 },
     draw(ctx, t, s) {
       const a = s.a, t3 = s.r('5.03'), tAp = s.w('approved'), tMe = s.w('Meta'), tNo = s.w('November'), tCa = s.w('capped'), tRe = s.w('removed');
       K.ground(ctx, t, { glow: [800, 300, 1100, .4], stars: 0 });

@@ -24,6 +24,7 @@ function doorRect(c, door) {
   const dw = 46 + door * 10, dX = 1175 - dw / 2, dY = 830 - 84, p = K.viewPt(c, 1, dX, dY), q = K.viewPt(c, 1, dX + dw, 830);
   return [p[0], p[1], q[0] - p[0], q[1] - p[1]];
 }
+const grow = (r, k) => { const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2; return [cx - r[2] * k / 2, cy - r[3] * k / 2, r[2] * k, r[3] * k]; };
 const door16 = (r) => { const w = r[3] * 16 / 9, cx = r[0] + r[2] / 2; return [cx - w / 2, r[1], w, r[3]]; };
 
 export default async function c10(Tm, R) {
@@ -74,7 +75,7 @@ export default async function c10(Tm, R) {
         pen: { lift: sineIO(span(t, tP - .25, tP + .45)), at: [.13, .78], swing: 1 - .7 * span(t, tP + .45, tP + 1.6) } });
     } };
   // ================================================================ S3 the leitbild: the kernsatz, subscribe, waitlist
-  const S3 = { id: 'E.10', out: { k: 'portal', lead: .9, dur: 2.3, win: (t, h) => doorRect(camTown(t, h.a), S3.door(t)), radius: 4, fadeFrom: .35, fadeTo: .7 },
+  const S3 = { id: 'E.10', out: { k: 'portal', lead: 1.0, dur: 2.5, win: (t, h) => grow(doorRect(camTown(t, h.a), S3.door(t)), 2.6), radius: 10, fadeFrom: .35, fadeTo: .7 },
     door: (t) => lerp(.55, 1, sineIO(span(t, R['E.12'], R['E.12'] + 1.4))),
     draw(ctx, t, s) {
       const a = s.a, e12 = s.r('E.12'), e13 = s.r('E.13'), e16 = s.r('E.16'), e19 = s.r('E.19'), c = camTown(t, a);
