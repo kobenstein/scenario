@@ -133,7 +133,7 @@ export default async function c03(Tm, R) {
 
   // ================================================================ O 2.10–2.15 OpenAI · TUE: Suleyman + C3 · ALIGN · WED
   const WEDP = segPt(2);
-  const O = { id: '2.10', out: { k: 'portal', lead: .4, dur: 1.15, win: [WEDP[0] - 70, WEDP[1] - 40, 140, 80], radius: 20 },
+  const O = { id: '2.10', out: { k: 'portal', lead: .5, dur: 1.5, win: [WEDP[0] - 70, WEDP[1] - 40, 140, 80], radius: 20 },
     draw(ctx, t, s) {
       const a = s.a, tOA = s.w('OpenAI'), tCh = s.w('ChatGPT'), t11 = s.r('2.11'), tPo = s.w('posts'), tLi = s.w('limits'), tSm = s.w('smarter'), t12 = s.r('2.12'), t13 = s.r('2.13'), tLine = s.w('single line');
       const c3 = s.T.clip('C3'), t14 = s.r('2.14'), tAl = s.w('Align'), tWa = s.w('we want'), t15 = s.r('2.15');
@@ -170,7 +170,7 @@ export default async function c03(Tm, R) {
         caps(ctx, 'WHAT THE MACHINE WANTS', ox - 24, 506, au, { size: 18, col: CYAN.body, align: 'right' });
         caps(ctx, 'WHAT WE WANT', ox - 24, 606, au, { size: 18, col: GOLD.lit, align: 'right' });
         bigC(ctx, [['Align', .9]], 1260, 300, 110, span(t, tAl - .15, tAl + .3) * (1 - span(t, t15 + .2, t15 + .7))); }
-      bigC(ctx, [['Wednesday', .9]], 1200, 500, 96, span(t, t15 - .1, t15 + .3) * hideIn(t, s, .4));
+      bigC(ctx, [['Wednesday', .9]], 1200, 500, 96, span(t, t15 - .1, t15 + .3) * hideIn(t, s, .5));
       void t14;
     } };
 

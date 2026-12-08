@@ -59,7 +59,7 @@ export function tilt(dir, o = {}) {
   } };
 }
 export const lerpRect = (p, q, e) => p.map((v, i) => lerp(v, q[i], e));
-export const hideIn = (t, s, lead = LEAD) => 1 - span(t, s.b - lead - .02, s.b - lead + .02);           // A: 0 once its carrier left
+export const hideIn = (t, s, lead = LEAD) => 1 - span(t, s.b - lead - .02, s.b - lead + .22);           // A: fades (.24 s) once its carrier left
 export const showIn = (t, s, lead = LEAD, dur = DUR) => span(t, s.a - lead + dur - .03, s.a - lead + dur + .02);  // B: 1 once the carrier landed
 
 // ---------------------------------------------------------------- night stage

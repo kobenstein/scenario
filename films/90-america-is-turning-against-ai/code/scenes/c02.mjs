@@ -35,7 +35,7 @@ function ballot1(ctx, t, u, o = {}) {
 
 export default async function c02(Tm, R) {
   // ================================================================ A 1.01 IN COMMON?
-  const A = { id: '1.01', pre: .35, out: { k: 'iris', lead: .35, dur: 1.0, c: [BAL1_DOT[0], BAL1_DOT[1], 12] },
+  const A = { id: '1.01', pre: .35, out: { k: 'iris', lead: .5, dur: 1.45, c: [BAL1_DOT[0], BAL1_DOT[1], 12] },
     draw(ctx, t, s) {
       const a = s.a, tV = s.w('voters'), tC = s.w('common');
       const m = sineIO(span(t, a + .25, a + 1.5));
@@ -55,7 +55,7 @@ export default async function c02(Tm, R) {
   // ================================================================ B 1.02 locator Trenton
   const LOC = { x: 820, y: 440, s: 540 };
   const dotB = K.locator({ save() {}, restore() {} }, 0, 'TRENTON', { ...LOC, a: 0 }).dot;
-  const Bs = { id: '1.02', out: { k: 'portal', lead: .4, dur: 1.1, win: [dotB[0] - 64, dotB[1] - 36, 128, 72], radius: 30 },
+  const Bs = { id: '1.02', out: { k: 'portal', lead: .5, dur: 1.45, win: [dotB[0] - 64, dotB[1] - 36, 128, 72], radius: 30 },
     draw(ctx, t, s) {
       const a = s.a, tT = s.w('Trenton');
       stage(ctx, t, [dotB[0], dotB[1], 900, .4]);
@@ -67,7 +67,7 @@ export default async function c02(Tm, R) {
 
   // ================================================================ C 1.03–1.05 the field, the scaffold, the residents, city hall
   const HOR = 660, SC = { x: 600, w: 920, h: 310 }, HALL = 2420;
-  const C = { id: '1.03', out: tilt(1, { lead: .45, dur: 1.15 }),
+  const C = { id: '1.03', out: tilt(1, { lead: .55, dur: 1.5 }),
     draw(ctx, t, s) {
       const a = s.a, t4 = s.r('1.04'), t5 = s.r('1.05'), tDev = s.w('developer'), tL = s.w('large'), tSig = s.w('signatures'), tSz = s.w('size limit'), tBl = s.w('blocks'), tRe = s.w('reports');
       const pan = 1500 * quartIO(span(t, t5 - .1, t5 + 1.9)), push = 1 + .05 * sineIO(span(t, a - .5, t5)) - .05 * sineIO(span(t, t5 - .1, t5 + 1.9));
@@ -89,19 +89,19 @@ export default async function c02(Tm, R) {
       // the petition sheet: SIZE LIMIT · 25 MW, signatures fill; carried to city hall
       const pu = span(t, tSz - .5, tSz + .2);
       if (pu > 0) { const x = lerp(700, HALL - 250, sineIO(walk)), y = lerp(690, 660, sineIO(walk)) - Math.sin(Math.PI * walk) * 30;
-        ctx.save(); ctx.globalAlpha *= clamp(pu * 2) * hideIn(t, s, .45); B.petition(ctx, x, y + (1 - expoOut(pu)) * 60, 190, t, span(t, tSig, t5 - .2)); ctx.restore(); }
+        ctx.save(); ctx.globalAlpha *= clamp(pu * 2) * hideIn(t, s, .55); B.petition(ctx, x, y + (1 - expoOut(pu)) * 60, 190, t, span(t, tSig, t5 - .2)); ctx.restore(); }
       // city hall, its door, the bar
       K.front(ctx, HALL, 860, 620, 'cityhall', t, { lit: .7 });
       caps(ctx, 'TRENTON CITY HALL', HALL, 470, span(t, t5 + .9, t5 + 1.6), { size: 22, align: 'center', col: STEEL.lit, spacing: .24 });
       const bu = span(t, tBl - .1, tBl + .45);
       if (bu > 0) { K.brakeBar(ctx, HALL - 400, HALL - 100, 690, bu, t, { col: STEEL }); }
       ctx.restore();
-      bigC(ctx, [['Petition ', 0], ['blocked', .9]], 960, 250, 96, span(t, tBl, tBl + .4) * hideIn(t, s, .45));
+      bigC(ctx, [['Petition ', 0], ['blocked', .9]], 960, 250, 96, span(t, tBl, tBl + .4) * hideIn(t, s, .55));
       K.source(ctx, 'SOURCE: WCPO (LOCAL NEWS REPORTS)', span(t, tRe - .2, tRe + .4));
     } };
 
   // ================================================================ D 1.06–1.07 the stair to the court
-  const D = { id: '1.06', out: tilt(-1, { lead: .4, dur: 1.05 }),
+  const D = { id: '1.06', out: tilt(-1, { lead: .5, dur: 1.45 }),
     draw(ctx, t, s) {
       const a = s.a, tH = s.w('highest'), tCo = s.w('court'), tO = s.w('orders'), tV = s.w('vote');
       stage(ctx, t, [960, 380, 900, .5]);
@@ -116,9 +116,9 @@ export default async function c02(Tm, R) {
       // the ballot drops down the stair
       const bu = span(t, tO - .1, tV + .4), steps = [[960, 500], [900, 560], [760, 680], [560, 800]];
       if (bu > 0) { const k = bu * 3, j = Math.min(2, Math.floor(k)), g = clamp(k - j), q = [lerp(steps[j][0], steps[j + 1][0], g), lerp(steps[j][1], steps[j + 1][1], g) - Math.sin(Math.PI * g) * 46];
-        K.card55(ctx, q[0], q[1] - 40, 70, t, { flip: 1, mark: false, rot: -.1 * j, a: hideIn(t, s, .4) }); }
+        K.card55(ctx, q[0], q[1] - 40, 70, t, { flip: 1, mark: false, rot: -.1 * j, a: hideIn(t, s, .5) }); }
       ctx.restore();
-      caps(ctx, 'VOTE ORDERED · SEPT 1, 2026', 1440, 640, span(t, tO, tO + .5) * hideIn(t, s, .4), { size: 24, align: 'center', col: GOLD.lit, spacing: .2 });
+      caps(ctx, 'VOTE ORDERED · SEPT 1, 2026', 1440, 640, span(t, tO, tO + .5) * hideIn(t, s, .5), { size: 24, align: 'center', col: GOLD.lit, spacing: .2 });
     } };
 
   // ================================================================ E 1.08 four of five
@@ -163,7 +163,7 @@ export default async function c02(Tm, R) {
       const z = 1.02 + .04 * sineIO(span(t, a, s.b + .5));
       ctx.save(); ctx.translate(720, 560); ctx.scale(z * .82, z * .82); ctx.translate(-720, -560);
       B.stairCourt(ctx, t, { cx: 720, lit: .8 });
-      if (showIn(t, s) > 0) K.others(ctx, t, 720, 580, 4, 130, { seed: 3, gap: 64 });
+      { ctx.save(); ctx.globalAlpha *= span(t, a + .3, a + 1); K.others(ctx, t, 720, 580, 4, 130, { seed: 3, gap: 64 }); ctx.restore(); }
       ctx.restore();
       caps(ctx, 'SUED FOR THE RIGHT TO VOTE', 720, 840, span(t, tSue - .2, tSue + .4), { size: 22, align: 'center', col: STEEL.lit, spacing: .2 });
       // the ballot: the gold word ASKED is written in
@@ -178,7 +178,7 @@ export default async function c02(Tm, R) {
   // ================================================================ H 1.12–1.15 the columns → one band
   const COLX = [660, 960, 1260], CW = 200, BASE = 760, HMAX = 500, VAL = [76, 67, 52], NAMES = ['DEMOCRATS', 'INDEPENDENTS', 'REPUBLICANS'];
   const BANDR = [760, BASE - .64 * HMAX, 400, .64 * HMAX];
-  const Hs = { id: '1.12', out: carry((ctx, e) => { const r = lerpRect(BANDR, [1060, 290, 560, 400], e); ctx.fillStyle = mixHex(GOLD.base, PAPER.body, e); ctx.beginPath(); ctx.roundRect(...r, 6); ctx.fill(); }, { b0: .45 }),
+  const Hs = { id: '1.12', out: carry((ctx, e) => { const r = lerpRect(BANDR, [680, 290, 560, 400], e); ctx.globalAlpha = 1 - span(e, .6, 1); ctx.fillStyle = mixHex(GOLD.base, PAPER.body, e); ctx.beginPath(); ctx.roundRect(...r, 6); ctx.fill(); }, { b0: .45 }),
     draw(ctx, t, s) {
       const a = s.a, t13 = s.r('1.13'), t14 = s.r('1.14'), t15 = s.r('1.15'), tNo = s.w('said no'), tReal = s.w('real'), tRed = s.w('red');
       stage(ctx, t, [960, 470, 1000, .45]);
@@ -211,13 +211,13 @@ export default async function c02(Tm, R) {
   // ================================================================ I 1.16–1.18 being asked → yes (Clarksville)
   const BI = { w: 560, h: 400 };
   let yesI = [1180, 600];
-  const I = { id: '1.16', out: { k: 'iris', lead: .4, dur: 1.05, c: (t) => [yesI[0], yesI[1], 22] },
+  const I = { id: '1.16', out: { k: 'iris', lead: .6, dur: 1.6, c: (t) => [yesI[0], yesI[1], 22] },
     draw(ctx, t, s) {
       const a = s.a, t17 = s.r('1.17'), t18 = s.r('1.18'), tAl = s.w('always'), tCl = s.w('Clarksville'), tFi = s.w('financing'), tYes = s.w('yes'), tWi = s.w('wide');
       stage(ctx, t, [960, 450, 1000, .45]);
       const mv = quartIO(span(t, t17 - .1, t17 + .9)), bx = lerp(680, 1060, mv), by = lerp(290, 200, mv), bs = lerp(1, .92, mv);
       const head = span(t, tFi - .2, tFi + .4);
-      if (showIn(t, s) > 0) {
+      {
         ctx.save(); ctx.translate(bx, by); ctx.scale(bs, bs);
         K.paperCard(ctx, 0, 0, BI.w, BI.h, t, (c, w, h) => {
           K.T(c, 'LOCAL BALLOT QUESTION', 40, 52, { size: 17, weight: 600, col: PAPER.ink2, spacing: .16 }); c.fillStyle = rgba(PAPER.ink, .5); c.fillRect(40, 68, w - 80, 2);

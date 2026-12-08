@@ -28,12 +28,12 @@ function building(ctx, x, base, w, h, t, o = {}) {   // a flat company building:
 export default async function c04(Tm, R) {
   // ================================================================ Q 2.24–2.25 at their word?
   const GIANT = [1030, 340, 300, 420];
-  const Q = { id: '2.24', out: carry((ctx, e) => { const r = lerpRect([PX[0] - 130, PY - 26, 260, 52], GIANT, e); ctx.fillStyle = mixHex(NIGHT.d, NIGHT.c, e); ctx.beginPath(); ctx.roundRect(...r, lerp(8, 0, e)); ctx.fill(); ctx.strokeStyle = rgba(CYAN.body, .55 * (1 - e)); ctx.lineWidth = 1.5; ctx.stroke(); }),
+  const Q = { id: '2.24', out: carry((ctx, e, t, u) => { const r = lerpRect([PX[0] - 130, PY - 26, 260, 52], GIANT, e); ctx.globalAlpha = span(u, 0, .2) * (1 - span(e, .6, 1)); ctx.fillStyle = mixHex(NIGHT.d, NIGHT.c, e); ctx.beginPath(); ctx.roundRect(...r, lerp(8, 0, e)); ctx.fill(); ctx.strokeStyle = rgba(CYAN.body, .55 * (1 - e)); ctx.lineWidth = 1.5; ctx.stroke(); }),
     draw(ctx, t, s) {
       const a = s.a, tWo = s.w('word'), t25 = s.r('2.25'), tSt = s.w('stock price');
       stage(ctx, t, [960, 420, 1000, .45]);
       const dim = span(t, t25 - .2, t25 + .4);
-      PX.forEach((x, i) => { if (i === 0 && hideIn(t, s) <= 0) return; const sh = i === 0 ? 1 : showIn(t, s, .5, 1.1);
+      PX.forEach((x, i) => { if (i === 0 && hideIn(t, s) <= 0) return; const sh = showIn(t, s, .5, 1.1);
         if (sh <= 0) return; ctx.save(); ctx.globalAlpha *= sh * (i === 0 ? 1 : 1 - .65 * dim);
         K.labPlate(ctx, B.HOOK_END.names[i], x, PY, 1);
         K.lever(ctx, x, 620, 120, t, { pull: .6 + .03 * Math.sin(t * 1.4 + i), col: LCY, a: span(t, a + .3 + i * .1, a + .8 + i * .1) * (i === 0 ? 1 - dim : 1) });
@@ -47,7 +47,7 @@ export default async function c04(Tm, R) {
 
   // ================================================================ R 2.26 one reading: giants can afford rules
   const SMALL = [560, 760, 170, 170], POST = [460, 290, 1000, 330];
-  const Rs = { id: '2.26', out: carry((ctx, e) => { const r = lerpRect(GIANT, POST, e); ctx.fillStyle = mixHex(NIGHT.d, '#1d2a62', e); ctx.beginPath(); ctx.roundRect(...r, lerp(0, 18, e)); ctx.fill(); }),
+  const Rs = { id: '2.26', out: carry((ctx, e, t, u) => { const r = lerpRect(GIANT, POST, e); ctx.globalAlpha = span(u, 0, .2) * (1 - span(e, .6, 1)); ctx.fillStyle = mixHex(NIGHT.d, '#1d2a62', e); ctx.beginPath(); ctx.roundRect(...r, lerp(0, 18, e)); ctx.fill(); }),
     draw(ctx, t, s) {
       const a = s.a, tOne = s.w('One reading'), tRu = s.w('rules'), tEx = s.w('expensive'), tGi = s.w('giants'), tAf = s.w('afford');
       stage(ctx, t, [1000, 480, 1000, .45]);
@@ -55,7 +55,7 @@ export default async function c04(Tm, R) {
       const drop = (ts) => back(span(t, ts - .35, ts + .25)), d1 = drop(tRu), d2 = drop(tRu + .18);
       const give = sineIO(span(t, tEx - .1, tEx + .5)), sh = SMALL[3] * (1 - .32 * give);
       building(ctx, SMALL[0], SMALL[1], SMALL[2], sh, t);
-      if (hideIn(t, s) > 0 && showIn(t, s) > 0) building(ctx, GIANT[0], GIANT[1] + GIANT[3], GIANT[2], GIANT[3], t);
+      if (hideIn(t, s) > 0) building(ctx, GIANT[0], GIANT[1] + GIANT[3], GIANT[2], GIANT[3], t);
       const slab = (x, w, topY, u) => { if (u <= 0) return; const y = lerp(topY - 360, topY - 46, u); ctx.save(); ctx.globalAlpha *= clamp(u * 3) * hideIn(t, s);
         ctx.fillStyle = K.lin(ctx, 0, y, 0, y + 46, [[0, STEEL.lit], [1, STEEL.shade]]); ctx.beginPath(); ctx.roundRect(x - 20, y, w + 40, 46, 6); ctx.fill();
         K.T(ctx, 'RULES', x + w / 2, y + 32, { size: 22, weight: 600, col: NIGHT.a, align: 'center', spacing: .3 }); ctx.restore(); };
@@ -68,11 +68,11 @@ export default async function c04(Tm, R) {
 
   // ================================================================ S 2.27 Sacks
   const DOC = [240, 170, 560, 620];
-  const S = { id: '2.27', out: carry((ctx, e) => { const r = lerpRect(POST, DOC, e); ctx.fillStyle = mixHex('#1d2a62', PAPER.body, e); ctx.beginPath(); ctx.roundRect(...r, lerp(18, 6, e)); ctx.fill(); }),
+  const S = { id: '2.27', out: carry((ctx, e, t, u) => { const r = lerpRect(POST, DOC, e); ctx.globalAlpha = span(u, 0, .2) * (1 - span(e, .6, 1)); ctx.fillStyle = mixHex('#1d2a62', PAPER.body, e); ctx.beginPath(); ctx.roundRect(...r, lerp(18, 6, e)); ctx.fill(); }),
     draw(ctx, t, s) {
       const a = s.a, tCo = s.w('co-chairs'), tCa = s.w('called'), tRe = s.w('regulatory');
       stage(ctx, t, [960, 440, 1000, .45]);
-      if (showIn(t, s) > 0 && hideIn(t, s) > 0) {
+      if (hideIn(t, s) > 0) {
         const r = K.post(ctx, t, { x: POST[0], y: POST[1], w: POST[2], u: 1, size: 54, name: 'David Sacks', handle: 'ON X', date: 'NOV 30, 2026', text: 'The regulatory capture could not be more obvious', textU: span(t, a + .5, a + 1.1), mark: [1, 2], markU: span(t, tRe - .1, tRe + .5), via: 'VIA AXIOS, DEC 2' });
         caps(ctx, 'CO-CHAIR, PRESIDENT’S COUNCIL OF ADVISORS ON SCIENCE AND TECHNOLOGY', 960, (r ? r.y + r.h : 620) + 60, span(t, tCo - .2, tCo + .4), { size: 18, align: 'center', col: INK.sub });
       }
@@ -81,11 +81,11 @@ export default async function c04(Tm, R) {
   // ================================================================ T 2.28 in fairness: only the largest
   const DEVS = [12, 15, 18, 22, 26, 31, 52, 74], DX = (i) => 960 + [0, 70, 150, 240, 340, 450, 600, 790][i], DY = 600;
   const RING = [DX(6) + 95, DY - 50, 215];
-  const T2 = { id: '2.28', out: { k: 'iris', lead: .4, dur: 1.05, c: [RING[0], RING[1], 60], rim: GOLD.lit },
+  const T2 = { id: '2.28', out: { k: 'iris', lead: .55, dur: 1.5, c: [RING[0], RING[1], 60], rim: GOLD.lit },
     draw(ctx, t, s) {
       const a = s.a, tFa = s.w('fairness'), tPa = s.w('paper'), tBi = s.w('binds'), tLa = s.w('largest');
       stage(ctx, t, [1100, 480, 1000, .45]);
-      if (showIn(t, s) > 0) K.doc(ctx, t, { x: DOC[0], y: DOC[1], w: DOC[2], h: DOC[3], u: 1, head: 'ANTHROPIC POLICY PAPER · 2026', lines: ['Who must comply:', null, null, null, null, null, null], size: 30,
+      K.doc(ctx, t, { x: DOC[0], y: DOC[1], w: DOC[2], h: DOC[3], u: 1, head: 'ANTHROPIC POLICY PAPER · 2026', lines: ['Who must comply:', null, null, null, null, null, null], size: 30,
         marks: [{ line: 0, u: span(t, tBi - .2, tBi + .4) }] });
       caps(ctx, 'IN FAIRNESS', 1300, 250, span(t, tFa - .2, tFa + .3), { size: 30, align: 'center', col: P.cream, spacing: .3 });
       DEVS.forEach((r, i) => { const u = span(t, tPa - .3 + i * .06, tPa + .2 + i * .06); if (u <= 0) return; K.machine(ctx, DX(i) + r, DY - r, r * expoOut(u), t, { think: .1, a: clamp(u * 2) }); });
@@ -145,7 +145,7 @@ export default async function c04(Tm, R) {
   // ================================================================ W 2.33 as Axios put it
   const WL = [["they", "don't", "trust", "themselves,"], ["or", "each", "other,"], ["to", "control", "what", "they're", "building."]];
   const COVER_BAR = [K.REPORT0.x - K.REPORT0.w / 2 + 36, K.REPORT0.y - K.REPORT0.h / 2 + 46, 70, 4];
-  const Wt = { id: '2.33', out: carry((ctx, e) => { const r = lerpRect([238, 360, 4, 240], COVER_BAR, e); ctx.fillStyle = GOLD.base; ctx.fillRect(...r); }),
+  const Wt = { id: '2.33', out: carry((ctx, e, t, u) => { const r = lerpRect([238, 360, 4, 240], COVER_BAR, e); ctx.fillStyle = GOLD.base; ctx.fillRect(...r); }),
     draw(ctx, t, s) {
       const a = s.a, tAx = s.w('Axios');
       stage(ctx, t, [900, 480, 1000, .45]);
@@ -153,8 +153,8 @@ export default async function c04(Tm, R) {
       caps(ctx, 'AS AXIOS PUT IT · DEC 2, 2026', 290, 300, span(t, tAx - .2, tAx + .3), { size: 24, col: GOLD.lit, spacing: .24 });
       let from = a; const out = hideIn(t, s);
       WL.forEach((line, li) => { const words = line.map((w) => { const tw = s.T.G(w.replace(/[,.]/g, ''), 0, from - .05); from = tw; return [w, tw, /trust|control/.test(w) ? .9 : 0]; });
-        ctx.save(); ctx.globalAlpha *= out; K.wordsIn(ctx, t, words, 290, 420 + li * 96, 82); ctx.restore(); });
-      K.source(ctx, 'SOURCE: AXIOS, DEC 2, 2026 · “AI LEADERS BEG: STOP US, PLEASE!”', span(t, tAx, tAx + .5) * out);
+        K.wordsIn(ctx, t, words, 290, 420 + li * 96, 82); });
+      K.source(ctx, 'SOURCE: AXIOS, DEC 2, 2026 · “AI LEADERS BEG: STOP US, PLEASE!”', span(t, tAx, tAx + .5));
     } };
 
   // ================================================================ X 2.34 the closed report (MID-ROLL 2)
