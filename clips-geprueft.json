@@ -1,0 +1,112 @@
+{
+  "film": "#90 America Is Turning Against AI",
+  "geprueft_am": "2026-12-08",
+  "methode": "YouTube-Auto-Untertitel (en-orig, Wortzeiten) zum Finden, Schnitt per yt-dlp --download-sections mit ca. 1 s Puffer, Wortlaut mit faster-whisper medium.en am Clip-Ton bestätigt, Bild per Frame-Kontaktbogen geprüft, Musik per Pegel in Sprechpausen geprüft.",
+  "hinweis_schnitt": "in/out = Sekunden im Original-Video (inkl. Puffer). sprache_in_clip = wo im Clip der Satz anfängt/endet.",
+  "clips": [
+    {
+      "id": "C1",
+      "datei": "clips/C1_sanders_national-emergency.mp4",
+      "quelle": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
+      "quelle_titel": "Bernie Declares a National Emergency on AI (Senator Bernie Sanders, 2.12.2026)",
+      "in": 51.1, "out": 65.6, "dauer": 14.5,
+      "sprache_in_clip": [0.6, 13.0],
+      "aufloesung": "1920x1080",
+      "wortlaut_gehoert": "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
+      "abweichung": "Sanders sagt 'immediate' zweimal (Versprecher). Gesprochen ca. 12 s, nicht ~6 s. Für eine kurze Fassung den zweiten 'immediate' herausschneiden oder ab 'AI is a national emergency' (Clip ~3,5 s) beginnen.",
+      "satz_davor": "Ja: 'There is a concern that is even greater. And that is the impact that advanced AI may have on the very future existence of the human race.' (Original 35,9–51,0 s) – siehe C1L.",
+      "musik": false, "logo": false, "bauchbinde": false,
+      "status": "ok"
+    },
+    {
+      "id": "C1L",
+      "datei": "clips/C1L_sanders_even-greater-lang.mp4",
+      "quelle": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
+      "in": 34.9, "out": 65.6, "dauer": 30.7,
+      "sprache_in_clip": [1.0, 29.8],
+      "aufloesung": "1920x1080",
+      "wortlaut_gehoert": "There is a concern that is even greater, and that is the impact that advanced AI may have on the very future existence of the human race. Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
+      "abweichung": "Lange Variante inkl. Satz davor. (Whisper hängt am Ende eine Halluzination an, im Ton ist dort Stille.)",
+      "musik": false, "logo": false, "bauchbinde": false,
+      "status": "ok (optional)"
+    },
+    {
+      "id": "C4",
+      "datei": null,
+      "quelle": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
+      "wortlaut_gesucht": "Call me a radical, but I believe human beings must retain control of this planet.",
+      "status": "NICHT GEFUNDEN",
+      "abweichung": "Fällt weder in der Rede (Untertitel komplett durchsucht: 'radical', 'retain', 'human beings' kein Treffer) noch in den Prepared Remarks auf sanders.senate.gov. Nicht als Sanders-Zitat verwenden. Ähnliche echte Sätze: 'there is a real possibility that AI could escape human control and threaten the very existence of humanity' (Original ~315–327 s) oder 'We must control this exploding and dangerous technology' (nur Prepared Remarks)."
+    },
+    {
+      "id": "C3",
+      "datei": "clips/C3_suleyman_align.mp4",
+      "quelle": "https://www.youtube.com/watch?v=-IHgoWzVN2U",
+      "quelle_titel": "Microsoft AI CEO on preparing for an age of abundance | The Axios Show (2.12.2026)",
+      "in": 44.6, "out": 50.6, "dauer": 6.0,
+      "sprache_in_clip": [0.7, 4.8],
+      "aufloesung": "1920x1080",
+      "wortlaut_gehoert": "If we can't align it, we should not build it. It's pretty straightforward.",
+      "abweichung": "Steht in der Langfassung bei 0:45 (gleich nach dem Intro), nicht bei 3:42–5:49. Short nicht nötig.",
+      "musik": false, "logo": true, "logo_detail": "'THE AXIOS SHOW' oben links, durchgehend",
+      "bauchbinde": false,
+      "status": "ok"
+    },
+    {
+      "id": "C3L",
+      "datei": "clips/C3L_suleyman_align-mit-frage.mp4",
+      "quelle": "https://www.youtube.com/watch?v=-IHgoWzVN2U",
+      "in": 40.9, "out": 50.6, "dauer": 9.7,
+      "sprache_in_clip": [0.3, 8.4],
+      "aufloesung": "1920x1080",
+      "wortlaut_gehoert": "[Interviewerin:] And do we have the techniques now or do we need to invent them? [Suleyman:] If we can't align it, we should not build it. It's pretty straightforward.",
+      "abweichung": "6–10-s-Fassung mit der Frage davor. Der Satz danach ('If if we think it is going to end up being a misaligned …') ist stockend und würde den Clip auf ~17 s bringen, daher nicht drin.",
+      "musik": false, "logo": true, "logo_detail": "'THE AXIOS SHOW' oben links",
+      "bauchbinde": false,
+      "status": "ok"
+    },
+    {
+      "id": "C5",
+      "datei": "clips/C5_kratsios_frontier.mp4",
+      "quelle": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
+      "quelle_titel": "Artificial Intelligence and International Security (UN Security Council)",
+      "in": 4442.2, "out": 4456.7, "dauer": 14.5,
+      "zeitmarke": "1:14:02",
+      "sprache_in_clip": [0.0, 12.5],
+      "aufloesung": "1280x720 (1080p für dieses Video nicht abrufbar)",
+      "wortlaut_gehoert": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
+      "abweichung": "keine",
+      "musik": false, "logo": false, "bauchbinde": false,
+      "bild": "Tischschild 'UNITED STATES' im Bild (kein Namensschild)",
+      "status": "ok"
+    },
+    {
+      "id": "C6",
+      "datei": "clips/C6_altman_san-francisco.mp4",
+      "quelle": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
+      "in": 922.6, "out": 935.2, "dauer": 12.6,
+      "zeitmarke": "15:23",
+      "sprache_in_clip": [0.6, 11.4],
+      "aufloesung": "1280x720",
+      "wortlaut_gehoert": "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone. They must be shaped through democratic processes and by governments accountable to the people that they serve.",
+      "abweichung": "Kurzfassung nur erster Satz: Clip 0,0–6,8 s.",
+      "musik": false, "logo": false, "bauchbinde": false,
+      "bild": "Tischschild 'SAM ALTMAN' im Bild (bestätigt Sprecher)",
+      "status": "ok"
+    },
+    {
+      "id": "C2",
+      "datei": "clips/C2_amodei_slow-down.mp4",
+      "quelle": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
+      "in": 1227.0, "out": 1237.8, "dauer": 10.8,
+      "zeitmarke": "20:28",
+      "sprache_in_clip": [0.9, 9.9],
+      "aufloesung": "1280x720",
+      "wortlaut_gehoert": "We will slow down as much as necessary in order to make sure that every successive AI technology that we release is actually safe.",
+      "abweichung": "Clip beginnt mit dem Satzende davor ('…to do better.'), Satz startet bei 0,9 s. Danach folgt direkt 'But regardless of what we do…'.",
+      "musik": false, "logo": false,
+      "bauchbinde": true, "bauchbinde_detail": "UN-Einblendung 'Mr. Dario Amodei' unten (Videozuschaltung)",
+      "status": "ok (für Zitatkarte; Clip optional)"
+    }
+  ]
+}
