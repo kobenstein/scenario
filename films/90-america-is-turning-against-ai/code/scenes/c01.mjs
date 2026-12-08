@@ -49,7 +49,7 @@ export function hookEnd(ctx, t) { endGround(ctx, t); labDiscs(ctx, t); }
 
 export default async function c01(Tm, R) {
   // ================================================================ S1 the leitbild
-  const S1 = { id: 'H.01', out: { k: 'portal', lead: .35, dur: 1.25, win: (t) => S1.door || [1150, 640, 60, 90], radius: 4 },
+  const S1 = { id: 'H.01', out: { k: 'portal', lead: .55, dur: 1.6, win: (t) => S1.door || [1150, 640, 60, 90], radius: 4 },
     draw(ctx, t, s) {
       const tE = s.w('election'), z = 1 + .1 * sineIO(span(t, -.5, tE + .6)) + .25 * quartIO(span(t, tE - .2, tE + .5));
       const r = K.town(ctx, t, { cam: { z, fx: 1175, fy: 760, x: K.drift(t, 6, 1) }, door: lerp(.35, 1, sineIO(span(t, tE - .9, tE))), you: { x: lerp(780, 880, span(t, 0, 6)), walk: t * 4.2, h: 70 } });
@@ -58,7 +58,7 @@ export default async function c01(Tm, R) {
       sayLine(ctx, t, [['America', s.w('America')], ['is', s.w('is')], ['turning', s.w('turning'), .9], ['against', s.w('against')], ['AI', s.w('artificial')]], W / 2, 262, 104, { align: 'center', out });
     } };
   // ================================================================ S2 the booth
-  const S2 = { id: 'H.02', out: { k: 'portal', lead: .45, dur: 1.1, win: (t) => S2.ballot || [650, 585, 620, 175], radius: 4 },
+  const S2 = { id: 'H.02', out: { k: 'portal', lead: .45, dur: 1.2, win: [360, 393, 1200, 675], fadeFrom: .4, fadeTo: .75 },   // B's full ballot (992 px) sits exactly on the shelf's ballot (620 px)
     draw(ctx, t, s) {
       const a = s.a, z = 1 + .06 * sineIO(span(t, a - .5, s.b + .5));
       const lamp = .55 + .45 * span(t, a - .3, a + .25) - .25 * bump(t, a - .05, .18);   // a short flicker as the lamp comes on
@@ -87,25 +87,25 @@ export default async function c01(Tm, R) {
       caps(ctx, 'YOUR WATER', res[0] + 70, res[1] - 18, span(uWater, .4, 1), { size: 20, col: STEEL.lit }); }
     ctx.restore();
   }
-  const S3 = { id: 'H.03', out: { k: 'pull', lead: .35, dur: 1.0, win: [650, 585, 620, 175] },
+  const S3 = { id: 'H.03', out: { k: 'pull', lead: .35, dur: 1.0, win: [360, 393, 1200, 675] },   // A's full ballot (992 px at 1.6) lands on the shelf's ballot (620 px)
     draw(ctx, t, s) {
       const a = s.a, t4 = s.r('H.04'), t5 = s.r('H.05'), t6 = s.r('H.06'), tG = s.w('grid'), tWa = s.w('water');
       K.ground(ctx, t, { glow: [960, 420, 1100, .5] });
       const g = (ph) => s.T.G(ph, 0, a - .2), qT = [g('whether'), g('a giant'), g('giant'), g('A.I. data'), g('data'), g('center'), g('may'), g('built'), g('on the edge'), g('the edge'), g('edge'), g('of town'), g('town')];
       const words = QUESTION.split(' ').map((w, i) => [w, qT[i]]);
-      const down = sineIO(span(t, t4 - .25, t4 + .45)) * (1 - sineIO(span(t, t6 - .75, t6 - .3)));
+      const down = sineIO(span(t, t4 - .25, t4 + .45)) * (1 - sineIO(span(t, t6 - 1.2, t6 - .3)));
       const sc = lerp(BS, 1.0, down), cy = lerp(BC[1], 700, down), push = 1 + .025 * sineIO(span(t, a, t4));
       ctx.save(); ctx.translate(BC[0], cy); ctx.scale(sc * push, sc * push); ctx.translate(-BALLOT.w / 2, -BALLOT.h / 2);
       K.paperCard(ctx, 0, 0, BALLOT.w, BALLOT.h, t, (c, w, h) => K.ballotFace(c, t, w, h, { words }), { u: 1 });
       // "edge of town" glows gold just before the map grows out of it
       ctx.restore();
-      const mapU = span(t, t4 - .2, t4 + .35) * (1 - span(t, t6 - .8, t6 - .4)), shrink = sineIO(span(t, t6 - .8, t6 - .4));
+      const mapU = span(t, t4 - .2, t4 + .35) * (1 - span(t, t6 - 1.0, t6 - .45)), shrink = sineIO(span(t, t6 - 1.2, t6 - .45));
       ctx.save(); ctx.translate(960, lerp(290, 620, shrink)); ctx.scale(1 - .8 * shrink, 1 - .8 * shrink); ctx.translate(-960, -290);
       townMap(ctx, t, 510, 90, 900, 400, mapU, span(t, tG - .45, tG + .25), span(t, tWa - .35, tWa + .3), tG);
       ctx.restore();
     } };
   // ================================================================ S4 the booth close: the pen
-  const S4 = { id: 'H.06', out: { k: 'pull', lead: .3, dur: 1.15, win: [820, 352, 280, 158] },
+  const S4 = { id: 'H.06', out: { k: 'pull', lead: .3, dur: 1.15, win: [720, 369, 480, 270] },   // A's booth (1200 px wide, shelf y 700) lands in the middle booth (300 px, shelf y 544)
     draw(ctx, t, s) {
       const tP = s.w('pick'), z = 1.04 + .05 * sineIO(span(t, s.a - .4, s.b + .5));
       K.booth(ctx, t, { cam: { z, fx: 960, fy: 640 }, lamp: 1, ballot: (c, w, h) => K.ballotFace(c, t, w, h, { text: QUESTION, u: 1 }),
@@ -115,7 +115,7 @@ export default async function c01(Tm, R) {
   const BX = [240, 600, 960, 1320, 1680], BT = 300, BB = 660, BW = 300, PALE = [7, 29, 46];
   const GRID = (i) => [540 + (i % 11) * 84, 150 + Math.floor(i / 11) * 82];
   const URN = { x: 1157, y: 853, w: 260 };
-  function hall(ctx, t, dy, a) {
+  function hall(ctx, t, dy, a, youA = 1) {
     if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(0, dy);
     ctx.fillStyle = rgba(NIGHT.a, .9); ctx.fillRect(-100, BB, W + 200, 400);
     BX.forEach((x, i) => {
@@ -123,7 +123,7 @@ export default async function c01(Tm, R) {
       ctx.fillStyle = NIGHT.c; ctx.fillRect(L + 18, BT, BW - 36, BB - BT); ctx.fillStyle = NIGHT.b; ctx.fillRect(L, BT - 6, 22, BB - BT + 6); ctx.fillRect(L + BW - 22, BT - 6, 22, BB - BT + 6);
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(GOLD.lit, .1 + .02 * Math.sin(t * .9 + i)); ctx.beginPath(); ctx.moveTo(x - 20, BT + 14); ctx.lineTo(x + 20, BT + 14); ctx.lineTo(x + 110, BB - 110); ctx.lineTo(x - 110, BB - 110); ctx.closePath(); ctx.fill(); ctx.restore();
       ctx.fillStyle = NIGHT.edge; ctx.fillRect(x - 26, BT + 6, 52, 10);
-      if (i === 2) K.you(ctx, x - 10, BB, 230, { look: .05 });
+      if (i === 2) { if (youA > 0) { ctx.save(); ctx.globalAlpha *= youA; K.you(ctx, x - 10, BB, 230, { look: .05 }); ctx.restore(); } }
       else K.person(ctx, x + (i % 2 ? 12 : -12), BB, 220 + (i * 17) % 22, { pose: 'stand', dir: i % 2 ? -1 : 1, long: i % 2 === 0, look: .08 + .04 * Math.sin(t * .7 + i), light: 1 });
       ctx.fillStyle = mixHex(NIGHT.edge, GOLD.shade, .3); ctx.fillRect(L + 22, BB - 116, BW - 44, 12);   // the shelf in front of the voter
       ctx.fillStyle = rgba(GOLD.lit, .35); ctx.fillRect(L + 22, BB - 117, BW - 44, 2);
@@ -141,7 +141,7 @@ export default async function c01(Tm, R) {
       K.ground(ctx, t, { glow: [960, lerp(470, 330, span(t, t8 - .3, t8 + 1.2)), 1100, .5] });
       const z = lerp(1.12, 1, sineIO(span(t, a - .4, a + 1.6))), up = sineIO(span(t, t8 - .1, t8 + 1.3));
       ctx.save(); ctx.translate(960, 500); ctx.scale(z, z); ctx.translate(-960, -500);
-      hall(ctx, t, up * 300, 1 - .55 * up - .45 * span(t, t10 - .4, t10 + .3));
+      hall(ctx, t, up * 300, 1 - .55 * up - .45 * span(t, t10 - .4, t10 + .3), span(t, a + .55, a + 1.1));
       ctx.restore();
       // the 55 cards: rise from the booths' shelves into the grid
       const pour = (i) => { const k = PALE.includes(i) ? 99 : i; return span(t, t10 + .05 + (k % 52) * .028, t10 + .6 + (k % 52) * .028); };
@@ -170,7 +170,7 @@ export default async function c01(Tm, R) {
     } };
   // ================================================================ S6 the Senate + C1
   const NAME = [130, 330, 620, 150];
-  const S6 = { id: 'H.11', out: { k: 'pull', lead: .3, dur: 1.15, win: [1240, 532, 160, 90] },
+  const S6 = { id: 'H.11', out: { k: 'pull', lead: .3, dur: 1.15, win: [1190, 569, 160, 90] },   // centred on the lectern icon at WED
     draw(ctx, t, s) {
       const a = s.a, tB = s.w('Bernie'), tF = s.w('further'), c = s.T.clip('C1');
       const z = 1 + .07 * sineIO(span(t, a - .5, c.start)) + .03 * sineIO(span(t, c.end, s.b + .5));

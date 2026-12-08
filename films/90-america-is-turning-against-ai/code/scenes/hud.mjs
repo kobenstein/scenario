@@ -18,6 +18,8 @@ export const TAGS = [
 const COL = { gold: P.halo0, cream: P.cream, steel: STEEL.lit, cyan: CYAN.body, amber: AMBER.base, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
   const list = TAGS.filter(([id]) => R[id] != null).map(([id, s, c]) => [id === 'H.01' ? 0 : R[id], s, c]).sort((a, b) => a[0] - b[0]);
+  const inClip = Object.values(Tm.clips || {}).some((c) => t > c.start - .5 && t < c.end + .5);   // the clip plate's name line owns the top during a clip
+  if (inClip) return;
   let i = -1; for (let k = 0; k < list.length; k++) if (t >= list[k][0] - .12) i = k; if (i < 0) return;
   const [t0, s, c] = list[i], u = span(t, t0 - .12, t0 + .33), prev = i > 0 ? list[i - 1] : null;
   ctx.save(); ctx.beginPath(); ctx.rect(60, 44, 900, 44); ctx.clip();
