@@ -24,11 +24,13 @@ function doorRect(c, door) {
 export default async function c08(Tm, R) {
   // ================================================================ S1 Piqua
   const S1 = { id: '5.01', pre: .4, out: { k: 'iris', lead: .35, dur: 1.05, c: (t) => { const z = S1.z(t); return [PIV[0], PIV[1], 13 * z]; }, pushA: .5 },
-    z: (t) => 1 + .05 * sineIO(span(t, R['5.01'] - .4, R['5.02'] + .5)),
+    z: (t) => 1 + .05 * sineIO(span(t, R['5.01'] - .4, R['5.02'] + .5)) + .012 * (t - R['5.01'] + .4),   // linear push from frame 1: no still frames after the MR-3 cut
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 500, 900, .45] });
-      const z = S1.z(t); ctx.save(); ctx.translate(PIV[0], PIV[1]); ctx.scale(z, z); ctx.translate(-PIV[0], -PIV[1]);
-      ohio(ctx, t, { dot: PIV, s: 420, line: span(t, s.a + .05, s.a + 1.3), fill: span(t, s.a + .3, s.a + 1.2), label: span(t, s.w('Piqua') - .15, s.w('Piqua') + .4), sub: 'META DATA CENTER · RECALL VOTE' });
+      K.ground(ctx, t, { glow: [960 + 40 * Math.sin(t * .7), 500, 900 + 60 * Math.sin(t * 1.1), .45] });
+      const z = S1.z(t);
+      K.halo(ctx, PIV[0], PIV[1], 110 + 40 * Math.sin((t - R['5.01']) * 3.2), .3, P.halo0, GOLD.core);   // the dot breathes (alive from the MR-3 cut on)
+      ctx.save(); ctx.translate(PIV[0], PIV[1]); ctx.scale(z, z); ctx.translate(-PIV[0], -PIV[1]);
+      ohio(ctx, t, { dot: PIV, s: 420, line: span(t, s.a - .33, s.a + 1.2), fill: span(t, s.a + .2, s.a + 1.2), label: span(t, s.w('Piqua') - .15, s.w('Piqua') + .4), sub: 'META DATA CENTER · RECALL VOTE' });
       ctx.restore();
     } };
   // ================================================================ S2 the city commission
