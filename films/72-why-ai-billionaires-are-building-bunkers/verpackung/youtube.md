@@ -1,21 +1,17 @@
 # #72 · Why AI Billionaires Are Building Bunkers
 
-- Video: (folgt)
-- Geplant: 2026-12-08 17:00 Wien (publishAt 2026-12-08T16:00:00Z), privat
-- Länge: 10:00 (599.9 s mit Kurs-Satz §3.8, vo-v5; Clip-Slots noch Platzhalter)
+- Video: https://youtu.be/LE7adXfKGu4
+- Veröffentlicht: 2026-12-08 (private)
+- Länge: 10m2s
 
 ## Titel
 
 Why AI Billionaires Are Building Bunkers
 
-Test & Compare: Thumbnails A2 „AI BILLIONAIRES FEAR YOU“ (Luke + Lichtermenge, Upload-Thumbnail) · B „BUILD AI. THEN HIDE.“ · C2 Zuckerberg-Bunker (Koordinator 25.11.). Titel-Alternativen (falls Titeltest): „They're Building Bunkers for a Reason“, „The People Building AI Are Building Bunkers“.
-
 ## Beschreibung
 
 ```
 The people building artificial intelligence are building bunkers. OpenAI's chief scientist once told his researchers they'd build one before releasing AGI. But a bunker can't stop a superintelligence. So what are they really hiding from? We check four suspects, follow the floor plans, and land on an answer that is good news for everyone, including them.
-
-✨ ☕ If you want superintelligence to benefit everyone, you can support this channel here: https://buymeacoffee.com/thegoodtakeoff
 
 ✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
 
@@ -31,9 +27,9 @@ CHAPTERS
 2:07 Suspect 2: the machine
 3:18 Suspect 3: the chaos
 4:33 Suspect 4: us
-7:10 Treat your guards like friends
+7:14 Treat your guards like friends
 7:30 A shelter for everyone
-8:11 Bunkers or laws?
+8:14 Bunkers or laws?
 8:58 So what are they hiding from?
 
 What would make the bunker unnecessary? Tell us below.
@@ -79,7 +75,4 @@ ORIGINAL FOOTAGE: Douglas Rushkoff, The Smart Cookies Podcast, Nov 9, 2026: http
 
 ## Tags
 
-AI billionaires bunkers, doomsday bunker, Sam Altman bunker, Zuckerberg bunker Hawaii, Ilya Sutskever bunker, Douglas Rushkoff, Survival of the Richest, Tristan Harris, AI safety, superintelligence, AGI, future of AI, the good takeoff, AI and society, billionaire bunkers
-
-## Thumbnails
-A2 f72-a2-fear-you-luke (Upload) · B f72-b-build-then-hide · C2 f72-c2-zuckerberg-bunker (/mnt/project-files/scenario/thumbnails/film-72/)
+AGI, AI and society, AI billionaires bunkers, AI safety, Douglas Rushkoff, Ilya Sutskever bunker, Sam Altman bunker, Survival of the Richest, Tristan Harris, Zuckerberg bunker Hawaii, billionaire bunkers, doomsday bunker, future of AI, superintelligence, the good takeoff

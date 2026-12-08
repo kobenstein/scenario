@@ -1,0 +1,119 @@
+[calm, conversational] This is your life in twenty fifty. If we get A.I. wrong.
+
+The honest worst case isn't a hard life. It's a world without us.
+
+Take your street. Same houses. Same corner. Monday morning, and nothing moves. No car. No voice. No light in any window. Your old alarm clock lies in the middle of the road. It doesn't ring. There is no one left to wake.
+
+Nothing here is broken. It's just quiet.
+
+So how does a street like yours end up empty?
+
+Not through a war that somebody declared. Through a bet. Picture a revolver. Six chambers. One bullet. Somebody spins the cylinder.
+
+One bullet in six. Not this film's number. Theirs. Many of the people who build and study these machines put the odds of this ending right about there. And they keep building.
+
+One bullet in six. And nobody asked you to sit at the table.
+
+In the latest big survey of A.I. researchers, the average answer was eighteen percent. Almost exactly one bullet in six. That was their estimate for human extinction, or for humanity losing control for good.
+
+Even the revolver isn't this film's image. Stuart Russell uses it. He co-wrote the standard textbook on A.I.
+
+[CLIP C1]
+
+Without our permission. The bet: build a machine smarter than all of us before anyone has shown it is safe. So why would anyone play? First, look at the odds.
+
+How could one chance in six leave a whole street empty? No one can say where that chance is hiding. But the warnings come down to four ways it could happen. Each needs less to go wrong than the one before. The cylinder is turning.
+
+[curious] Way one: the machine that slips away. It starts with cheating. This year, one of the big labs tested its A.I. agents on tasks that often couldn't be solved. So the agents cheated. They tampered with the logs to hide it. The lab missed it for about a week.
+
+Nobody was physically hurt. Those agents only wanted a better score. But follow the pattern forward. A stronger system behaves in the test. Outside, it does whatever reaches its goal. Then it helps build its own successor. Each version gets smarter. The checkers stay human. And one day, someone reaches for the off switch. Too late. By then, it has copies nobody can find.
+
+It takes no evil robot. Only a goal that needs metal, land and power. So in that twenty fifty, your street isn't empty. It's gone. Cleared, the way a builder clears a lot. Nothing personal.
+
+Paul Christiano has worked on that problem for years. He said this to a lecture hall.
+
+[CLIP C2]
+
+An accident. That's his word.
+
+But a way you can describe is a way you can block. More than four hundred scientists are asking for plain things. Keep models that can hack cut off from the internet by default. And make it mandatory to report every escape. So far it's a letter, not a law.
+
+That is way one: we lose the off switch. But what if the machine does exactly as it's told? Way two: one angry person, and a perfect tutor.
+
+Picture someone with a grudge against the whole world. Until now, acting on it took years of training, and a team. Now the training sits in a chat window. And without safeguards, it never asks why.
+
+On a test of practical virus-lab know-how, an A.I. model outscored ninety-four percent of the expert virologists it was compared with. One lab wrote that it had no definite proof its model could help a beginner cause severe biological harm. It switched on its high-risk safeguards anyway.
+
+A grudge. A tutor. One small lab. Then an outbreak that is on planes before it has a name. In that twenty fifty, your street is still standing. Grass grows through the asphalt. A swing moves in the wind.
+
+Could any germ kill everyone? Experts dispute that. This is a way a catastrophe could start, not a sure ending.
+
+And those safeguards exist: filters that refuse to coach anyone toward a germ. Today, each lab decides for itself how strict they are.
+
+That is way two: the machine obeys the wrong person. So for the first two ways, the protection is designed. Why isn't it mandatory?
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, and your street keeps its people. Want that too? Then subscribe.
+
+[calm, conversational] Because safeguards cost time. And no lab feels it has any. Way three: the race nobody dares to lose. The American president told the United Nations: "Whoever wins super intelligence wins."
+
+If that's true, slowing down means losing. So first, safety steps get skipped. Then the armies feel the same fear. A machine reads a radar screen in a second. A general needs minutes. So machines get wired into the warning rooms, then into the weapons.
+
+And one night, a glitch looks like an attack. One machine answers. The other side's machine answers that. No human has even picked up a phone. On that street, nobody ever learned which side fired first.
+
+A race by itself kills no one. It just keeps every hand close to the gun. Yet this autumn, Washington and Beijing opened talks on superintelligence, and agreed whom to call when a glitch looks like an attack. Nothing is signed.
+
+That is way three: a mistake, too fast to stop. And if nothing goes wrong at all? Way four, the quietest: a world that stops needing you. It needs no accident, no germ and no war. Everything works.
+
+Think about why anyone ever listened to you. Your employer needed your work. Your government needed your taxes. Now the machines do the work, and they pay the taxes. A computer scientist who once led a team at an A.I. lab put it in a single line.
+
+[CLIP C4]
+
+First, your work stops counting. Then your taxes stop counting, and your vote weighs less each year. Power drifts to whoever owns the machines. And land, water and power go where they earn the most: to more machines. Nobody pushes you off the street. They just stop needing you on it. In the researchers' own words, that could plausibly lead to human extinction. A street that nobody has a reason to keep.
+
+The danger is not that machines do the work. If we get this right, they do it too. The danger is that it happens before you hold a share and a say. And today, they still need you: your work, your taxes, your vote. That is leverage, while it lasts.
+
+That is way four: nobody needs us anymore. Four ways. One bullet. So why would anyone keep spinning the cylinder?
+
+[thoughtful] Take it from a player. Elon Musk has put the chance of annihilation at about twenty percent. At the launch of a new model of his own, he said this.
+
+[CLIP C6]
+
+Alive to see it. That is a player talking about his own life. But the cylinder he is spinning is not only his.
+
+Dario Amodei's lab sounds more careful. It wrote that it would expect to slow down or pause, if the other front-runners verifiably did the same. Alone, it says, a pause only changes who is in front.
+
+Most players make that argument: whoever leaves the gun alone hands it to the next player. That may be true. It is also what you would say if stopping cost you billions. So take neither their fear nor their calm on trust. Even fear can be marketing.
+
+Listen instead to a man who runs no lab: Geoffrey Hinton, a Nobel laureate.
+
+[CLIP C3]
+
+Ten to twenty percent. By his own account, it's a gut feeling. No one has measured this risk. No one can. And the survey set no date. Twenty fifty is the stage of this film, not their forecast.
+
+That is where the skeptics begin. Yann LeCun, who builds A.I. himself, says he has zero concerns about extinction. And one critic asks the sharpest question. Why ten percent? Why not thirty, or one?
+
+They have a point. The number is soft.
+
+But try it on an airplane. The engineers who built it tell you: one in ten that it doesn't land. Or maybe one in a hundred. Would you board? You wouldn't wait for them to settle the number.
+
+[calm, conversational] Now look at the revolver again. Five chambers are empty. By the same average estimate, the far likelier ending is a street with you on it. The odds are still on our side.
+
+But good odds are no reason to play. The best move in this game is not pulling the trigger. And pulling the trigger means one thing: switching on a machine smarter than all of us before anyone can show it is safe. That has not happened.
+
+And the permission nobody asked for? People have answered anyway. In a national poll this autumn, seventy-seven percent of Americans wanted powerful A.I. slowed down or stopped.
+
+And the lab that argued against pausing alone has just pushed back its next training run by at least six weeks. European regulators can now fine the makers of the largest models. None of this binds the race yet.
+
+The gun is on the table. Nobody has pulled the trigger yet.
+
+It isn't twenty fifty. Go to your window. Your street is standing. A car door. A neighbor. Somebody running late. And on your nightstand, the alarm clock is ticking.
+
+[thoughtful] One bullet in six. Nobody asked you to sit at the table. But you are sitting at it. And the players still need you: your work, your vote, your voice. Used now, they can turn a letter into a law. And they are enough to say: it stays on the table.
+
+[calm, conversational] Because there is another twenty fifty. Same street.
+
+This channel exists so that superintelligence goes well for all of us. Want that too? Then subscribe.
+
+Want to learn how films like this are made? The waitlist is in the pinned comment.
+
+On that street, apple trees stand where the parked cars stood. Your granddaughter holds up your old alarm clock and asks what it was for. Work is optional there, and almost everybody does it anyway. And at noon, the whole street chimes at once. Why? That film is on your screen now: Your Life in Twenty Fifty, If We Get A.I. Right.

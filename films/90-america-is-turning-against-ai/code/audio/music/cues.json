@@ -1,0 +1,41 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "H hook: the ballot, the vote count, Sanders (C1), the builders"
+ },
+ {
+  "f": "M1",
+  "from_word": "So what do the builders",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "Act 1: the backlash is real (Trenton, polls, Clarksville), who decides"
+ },
+ {
+  "f": "M2",
+  "from_word": "Monday Anthropic is",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "Act 2: the week (C3, C5 ducked under the clips)"
+ },
+ {
+  "f": "M3",
+  "from_word": "Strip the politics",
+  "dt": -0.8,
+  "fin": 3.0,
+  "note": "Act 3: the three brakes (C4 ducked)"
+ },
+ {
+  "f": "M4",
+  "from_word": "No Not one of those votes",
+  "after": 500,
+  "dt": -6.0,
+  "fin": 3.5,
+  "fade_end": {
+   "start_before_end": 16.0,
+   "to_before_end": 1.5
+  },
+  "note": "Close + end screen: warms slightly; fades out over the 15 s end screen"
+ }
+]

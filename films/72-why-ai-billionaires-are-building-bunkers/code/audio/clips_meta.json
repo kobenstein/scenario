@@ -1,1 +1,134 @@
-{}
+{
+ "C1": {
+  "speaker": "Sam Altman",
+  "role": "CEO, OpenAI",
+  "source": "Theo Von (This Past Weekend #599) (2025-07-23)",
+  "url": "https://www.youtube.com/watch?v=aYn8VKW6vXA&t=5176s",
+  "credit": "Theo Von (This Past Weekend #599)",
+  "lower_third": "Sam Altman · CEO, OpenAI",
+  "transcript": "I don't have what I would call a bunker, but it has been on my mind. Not because of AI, but just because of like, people are dropping bombs in the world again,",
+  "cues": [
+   [
+    0.23,
+    "I don't have what I would call"
+   ],
+   [
+    1.0,
+    "a bunker, but it has been"
+   ],
+   [
+    1.77,
+    "on my mind. Not because of AI,"
+   ],
+   [
+    4.22,
+    "but just because of like,"
+   ],
+   [
+    5.8,
+    "people are dropping bombs"
+   ],
+   [
+    6.77,
+    "in the world again,"
+   ]
+  ],
+  "cue_end": 7.57,
+  "word_end": 7.62,
+  "gain_db": -0.4
+ },
+ "C2": {
+  "speaker": "Tristan Harris",
+  "role": "former Google design ethicist",
+  "source": "Chris Williamson (Modern Wisdom) (2026-04-02)",
+  "url": "https://www.youtube.com/watch?v=NufB1LL_rCU&t=4111s",
+  "credit": "Chris Williamson (Modern Wisdom)",
+  "lower_third": "Tristan Harris · former Google design ethicist",
+  "transcript": "Right now, the AI company leaders are building bunkers. A lot of people who are wealthy are building bunkers.",
+  "cues": [
+   [
+    0.18,
+    "Right now, the AI company leaders"
+   ],
+   [
+    1.78,
+    "are building bunkers."
+   ],
+   [
+    2.68,
+    "A lot of people who are wealthy"
+   ],
+   [
+    4.58,
+    "are building bunkers."
+   ]
+  ],
+  "cue_end": 5.58,
+  "word_end": 5.63,
+  "gain_db": -0.5
+ },
+ "C3": {
+  "speaker": "Douglas Rushkoff",
+  "role": "writer",
+  "source": "The Smart Cookies Podcast (2026-11-09)",
+  "url": "https://www.youtube.com/watch?v=Cx-nW3PcsrA&t=1426s",
+  "credit": "The Smart Cookies Podcast",
+  "lower_third": "Douglas Rushkoff · writer",
+  "transcript": "And they're like, they hadn't even really considered that before. Like, how do I maintain control of my security force once my money is worthless?",
+  "cues": [
+   [
+    0.31,
+    "And they're like, they hadn't even"
+   ],
+   [
+    2.37,
+    "really considered that before."
+   ],
+   [
+    4.52,
+    "Like, how do I maintain control"
+   ],
+   [
+    5.95,
+    "of my security force"
+   ],
+   [
+    7.52,
+    "once my money is worthless?"
+   ]
+  ],
+  "cue_end": 10.21,
+  "word_end": 10.26,
+  "gain_db": -1.1
+ },
+ "C2b": {
+  "speaker": "Tristan Harris",
+  "role": "former Google design ethicist",
+  "source": "Chris Williamson (Modern Wisdom) (2026-04-02)",
+  "url": "https://www.youtube.com/watch?v=NufB1LL_rCU&t=4121s",
+  "credit": "Chris Williamson (Modern Wisdom)",
+  "lower_third": "Tristan Harris · former Google design ethicist",
+  "transcript": "Don't build bunkers, write laws. Be invested in the future. Don't defect on the future. Be invested in the future.",
+  "cues": [
+   [
+    0.37,
+    "Don't build bunkers, write laws."
+   ],
+   [
+    1.96,
+    "Be invested in the future."
+   ],
+   [
+    3.27,
+    "Don't defect on the future."
+   ],
+   [
+    4.35,
+    "Be invested in the future."
+   ]
+  ],
+  "cue_end": 5.75,
+  "word_end": 5.8,
+  "gain_db": 0.0
+ }
+}

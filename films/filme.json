@@ -500,8 +500,8 @@
   "nr": 72,
   "ordner": "72-why-ai-billionaires-are-building-bunkers",
   "titel": "Why AI Billionaires Are Building Bunkers",
-  "video": null,
-  "veroeffentlicht": "2026-12-07",
+  "video": "LE7adXfKGu4",
+  "veroeffentlicht": "2026-12-08",
   "skript_quellen": [
    "film-bunker"
   ],
@@ -524,7 +524,7 @@
   "nr": 74,
   "ordner": "74-your-life-in-2050",
   "titel": "Your Life in 2050 If We Get AI Right",
-  "video": "j07Zvy5tri4",
+  "video": "ALS2aYCl5uQ",
   "veroeffentlicht": "2026-12-03",
   "skript_quellen": [
    "film-leben-2050"
@@ -548,7 +548,7 @@
   "nr": 76,
   "ordner": "76-your-kids-will-grow-up-with-superintelligence",
   "titel": "Your Kids Will Grow Up With Superintelligence",
-  "video": "RJhPXezGSSQ",
+  "video": "gC7H84CzyNE",
   "veroeffentlicht": "2026-12-05",
   "skript_quellen": [
    "film-76-kinder"
@@ -604,5 +604,17 @@
   ],
   "thumbnail_quelle": "thumbnails/film-88",
   "code_herkunft": "claude/project-thread-ut76q5:films/88-when-ai-breaks-encryption"
+ },
+ {
+  "nr": 90,
+  "ordner": "90-america-is-turning-against-ai",
+  "titel": "America Is Turning Against AI",
+  "video": "jN7tKkCQ5xQ",
+  "veroeffentlicht": "2026-12-09",
+  "skript_quellen": [
+   "film-90-sanders-notstand"
+  ],
+  "thumbnail_quelle": "thumbnails/film-90",
+  "code_herkunft": "claude/project-thread-ut068d:films/90-america-is-turning-against-ai"
  }
 ]
