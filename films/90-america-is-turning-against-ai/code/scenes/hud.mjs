@@ -12,6 +12,21 @@ export const TAGS = [
   ['H.12', 'THAT WEEK · NOV 30 – DEC 2', 'gold'],
   ['1.01', '', ''],
   // B1 (c02-c04): add your tags below, in film order
+  ['1.02', 'TRENTON, OHIO', 'gold'],
+  ['1.12', 'POLLS · FALL 2026', 'gold'],
+  ['1.16', '', ''],
+  ['1.17', 'CLARKSVILLE, ARKANSAS · DEC 1', 'gold'],
+  ['1.19', 'ELECTION DAY · YOUR TOWN', 'gold'],
+  ['1.22', 'THAT SAME WEEK', 'gold'],
+  ['2.01', 'MON · NOV 30', 'gold'],
+  ['2.12', 'TUE · DEC 1', 'gold'],
+  ['2.15', 'WED · DEC 2', 'gold'],
+  ['2.16', 'U.S. SENATE · DEC 2, 2026', 'steel'],
+  ['2.24', 'A SECOND LOOK', 'cream'],
+  ['2.29', 'THE WHITE HOUSE', 'steel'],
+  ['2.31', '', ''],
+  ['2.33', 'AXIOS · DEC 2, 2026', 'gold'],
+  ['2.34', '', ''],
   // B2 (c05-c07)
   // B3 (c08-c10)
   ['5.01', 'PIQUA, OHIO', 'gold'],
