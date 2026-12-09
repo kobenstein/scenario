@@ -64,7 +64,7 @@ export function vPlate(ctx, t, Tm, id, rect, lu = 0) {
   const info = CLIPS[id], c = Tm.clip(id) || { start: t, end: t + 1 };
   if (rect[2] < 2) return;
   ctx.save(); ctx.fillStyle = rgba(P.night0, .5 * clamp(rect[2] / 200)); ctx.beginPath(); ctx.roundRect(rect[0] - 6, rect[1] + 12, rect[2] + 12, rect[3] + 14, 12); ctx.fill(); ctx.restore();
-  clipPlate(ctx, t, Tm, id, rect, 0);   // m = 0: the plate sits exactly in rect (the kit's 16:9 slot is not used)
+  clipPlate(ctx, t, Tm, id, rect, 0, clamp(rect[2] / VRECT[2]));   // 8.12. bug fix: with m = 0 the footage alpha was 0 (C1 showed an empty frame)   // m = 0: the plate sits exactly in rect (the kit's 16:9 slot is not used)
   if (!hasFootage(id) && rect[2] > 160) {
     const [x, y, w, h] = rect, k = span(rect[2], 160, 380);
     ctx.save(); ctx.globalAlpha *= k;

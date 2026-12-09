@@ -23,14 +23,14 @@ export async function prepareClipFrames(Tm, t) {
   }
 }
 export const hasFootage = (id) => CLIPS[id].mode !== 'card' && count(id) > 0;
-export function clipPlate(ctx, t, Tm, id, from, m) {
+export function clipPlate(ctx, t, Tm, id, from, m, fa = null) {   // fa: footage alpha override (vPlate passes m = 0, the plate already sits in its rect)
   const R = CLIP_RECT, c = Tm.clip(id) || { start: t, end: t + 1 }, info = CLIPS[id], e = sineIO(clamp(m)), card = info.mode === 'card';
   const x = lerp(from[0], R.x, e), y = lerp(from[1], R.y, e), w = lerp(from[2], R.w, e), h = lerp(from[3], R.h, e);
   ctx.save();
   ctx.fillStyle = rgba(P.night0, .55 * e); ctx.beginPath(); ctx.roundRect(x - 4, y + 10, w + 8, h + 14, 12); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 8); ctx.clip();
   const k = frameAt(id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
-  if (fr) { const s = Math.max(w / fr.width, h / fr.height); ctx.save(); ctx.globalAlpha *= sineIO(clamp(m / .45)); ctx.drawImage(fr, x + w / 2 - fr.width * s / 2, y + h / 2 - fr.height * s / 2, fr.width * s, fr.height * s); ctx.restore(); }   // the footage fades in while the plate opens (no pop over the object it grows from)
+  if (fr) { const s = Math.max(w / fr.width, h / fr.height); ctx.save(); ctx.globalAlpha *= fa ?? sineIO(clamp(m / .45)); ctx.drawImage(fr, x + w / 2 - fr.width * s / 2, y + h / 2 - fr.height * s / 2, fr.width * s, fr.height * s); ctx.restore(); }   // the footage fades in while the plate opens (no pop over the object it grows from)
   else {
     ctx.fillStyle = rad(ctx, x + w * .5, y + h * .42, w * .75, [[0, card ? '#1c2f74' : '#26407e'], [1, '#0b1236']]); ctx.fillRect(x, y, w, h);
     if (e > .7) {
