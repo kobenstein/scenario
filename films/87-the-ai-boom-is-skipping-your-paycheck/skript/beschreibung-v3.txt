@@ -1,0 +1,58 @@
+The A.I. boom is splitting one economy into two directions at once: owners climb, people who live on a paycheck fall behind. That's a K-shaped society. Why is A.I. pulling the K apart, and what would really stop it? Alaska and Norway already show one answer: everyone owns a share.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+CHAPTERS
+0:00 What a K-shaped society is
+1:15 Why AI pulls the K apart
+4:01 2026: something bent the K
+5:37 Is the K gone?
+6:20 AI profits in the paycheck: South Korea
+7:17 The first job and wage insurance
+8:50 What would actually stop the K
+9:35 Alaska: a share for everyone
+10:15 Can it work with AI?
+11:27 The catch
+12:33 Can the K still be stopped?
+
+SOURCES
+Economy grew 4.3% in Q3 2026: https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf
+Typical full-time pay +1.5% vs. prices +3.5% (Q3 2026): https://www.bls.gov/news.release/archives/wkyeng_10212026.htm
+54% of companies cutting pay to fund AI: https://www.resumebuilder.com/half-of-companies-are-cutting-compensation-to-fund-ai-investments/
+Output vs. hours worked, Q3 2026: https://www.bls.gov/news.release/prod2.nr0.htm
+Clip: Rachel Schuh: https://www.youtube.com/watch?v=jjSfNAEuM4I
+Data center near Reno: 4,000+ construction vs. 73 permanent jobs: https://goed.nv.gov/wp-content/uploads/2024/03/8-B.-Vantage-Data-Centers-NV11-LLC-Board-Packet.pdf
+Data centers = 46% of PJM capacity costs: https://www.utilitydive.com/news/pjm-data-centers-capacity-auction-imm-bowring/825626/
+27 states with large-load tariffs: https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs
+Clip: Mary C. Daly: https://www.youtube.com/watch?v=hUyOoMASDfI
+Recent graduates in jobs that don't need a degree: https://www.newyorkfed.org/research/college-labor-market
+After-tax wage growth by income, March 2026: https://institute.bankofamerica.com/economic-insights/monthly-employment-report-march-2026.html
+Job switching and "tightening at the bottom", August 2026: https://institute.bankofamerica.com/economic-insights/monthly-employment-report-august-2026.html
+K-shaped spending since 2023: https://libertystreeteconomics.newyorkfed.org/2026/05/tracking-the-k-shaped-economy-whos-driving-spending/
+Clip: Raji Chakrabarti: https://www.youtube.com/watch?v=LMwBfuFaW2U
+"The K-shaped pattern has reversed": https://www.pnc.com/en/about-pnc/media/economic-reports/consumer-health-check/consumer-health-check-2026-november.html
+Job switchers vs. stayers; wage growth by wage quartile: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+November 2026 jobs report (−6,000): https://www.bls.gov/news.release/empsit.nr0.htm
+SK hynix profit sharing (10% of operating profit): https://www.koreajoongangdaily.com/business/sk-hynix-union-approves-revised-wage-deal-with-higher-cash-profitsharing-bonus/12877665
+SK hynix Q3 2026 operating profit (83.33 trillion won): https://www.koreatimes.co.kr/business/companies/20261028/sk-hynix-logs-record-q3-operating-profit-of-628-bil
+Youth unemployment: Germany 7.6% vs. EU 15.9% (Oct 2026): https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table
+Year Up long-term earnings (as of 2022): https://acf.gov/opre/report/benefits-last-long-term-impact-and-cost-benefit-findings-year-up
+Wage insurance study (2024): https://www.nber.org/papers/w32464
+Clip: Ben Hyman: https://www.youtube.com/watch?v=9Pk-l_Edot4
+Trade Adjustment Assistance expired in 2022: https://www.cbo.gov/system/files/2026-02/51316-2026-02-unemployment.pdf
+Stock ownership by wealth group (Fed DFA): https://fred.stlouisfed.org/series/WFRBSB50203
+Alaska dividend 2026 ($1,200): https://dor.alaska.gov/department-of-revenue/news-detail/2026/09/28/department-of-revenue-announces-2026-permanent-fund-dividend-amount
+Alaska Permanent Fund history (1976 vote, 2016 veto): https://apfc.org/about/history/
+Norway's fund: https://www.nbim.no/en/about-us/about-the-fund/the-history/
+Intel stake: https://www.businesswire.com/news/home/20250822458848/en
+Alaska dividend and work (Jones & Marinescu): https://www.aeaweb.org/doi/10.1257/pol.20190299
+Cash transfer trial: https://www.nber.org/papers/w32719
+Social Security history: https://www.ssa.gov/history/
+
+ORIGINAL FOOTAGE: Rachel Schuh and Rajashri Chakrabarti (Federal Reserve Bank of New York); Mary C. Daly and Ben Hyman (Stanford SIEPR Policy Forum, Nov 12, 2026). Used for commentary and education.
+
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. The narration uses a synthetic voice.
+
+Spotted an error? Mention it in the comments.
