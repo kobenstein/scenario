@@ -593,6 +593,18 @@
   "code_herkunft": "claude/project-thread-3l1061:films/79-your-life-in-2050-if-we-get-ai-wrong"
  },
  {
+  "nr": 81,
+  "ordner": "81-the-ai-job-apocalypse-has-quietly-begun",
+  "titel": "The AI Job Apocalypse Has Quietly Begun",
+  "video": "W25LqiguFLI",
+  "veroeffentlicht": "2026-12-17",
+  "skript_quellen": [
+   "film-81-job-apocalypse"
+  ],
+  "thumbnail_quelle": "thumbnails/film-81",
+  "code_herkunft": "claude/project-thread-dw0t34:films/81-the-ai-job-apocalypse-has-quietly-begun"
+ },
+ {
   "nr": 88,
   "ordner": "88-when-ai-breaks-encryption",
   "titel": "The NSA and 8 Tech Giants Just Sounded the Alarm",
