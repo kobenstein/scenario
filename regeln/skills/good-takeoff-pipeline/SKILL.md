@@ -1,0 +1,45 @@
+---
+name: "good-takeoff-pipeline"
+description: "Einstieg für jeden Film-Thread von The Good Takeoff: Ablauf vom Thema bis zum Archiv, die vier Stopps, Autonom-Modus, Release-Rhythmus, Geräte und Repo. Immer zuerst laden, dann regeln/REGELN.md lesen."
+---
+
+# Film-Pipeline The Good Takeoff
+
+Jeder Film-Thread lädt zuerst diesen Skill, dann liest er `regeln/REGELN.md` im Repo `kobenstein/scenario` (maßgeblich; den Spiegel `schreibraum/REGELN.md` im Projektordner danach überschreiben).
+Bei Widerspruch gilt: neueste Aussage von Jakob > REGELN.md > Skills. Neue Regeln von Jakob sofort mit Datum in REGELN.md, nicht nur ins Gedächtnis.
+Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-motion` (+ `world-class-motion-design`, `fluid-motion-design`, `motion-director-gates`), `good-takeoff-upload`, `wochenanalyse`.
+
+## Thread
+- Titel „#NN Film: <Titel>“. Nummern fortlaufend aus `themen/nummern-liste.md`, nie neu vergeben.
+- Checkliste mit allen Schritten posten und abhaken. Pro Film eine Notiz im Projektgedächtnis (Stand, Video-ID, Termin) und eine Zeile in der Projekt-Erinnerung.
+
+## Ablauf (Details REGELN §2–§15)
+1. Thema + Titel mit Treffer-Tor und Marktcheck (Skill `good-takeoff-thema-titel`, REGELN §2, §8, §15 Themenfamilien) → **Stopp 1**
+2. Leitgedanke (2–3 Varianten) → **Stopp 2**
+3. Gerüst (kein Stopp) → Recherche → Faktenzettel → Texter → Hook (3 Varianten) → Kritiker → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
+4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel im Vorschau-Raum → **Stopp 3**
+5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Vorschau-Raum → **Stopp 4**
+6. Upload + Einplanen (Skill `good-takeoff-upload`), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
+
+Nach Stopp 3 ohne Zwischenstand durchbauen. Bei jedem Stopp eine Marktcheck-Tabelle (ähnliche Filme, Aufrufe, Abos, Datum) und ein Satz, warum genau das geklickt wird.
+Bei Feedback „nur minimal ändern“ Text und Storytelling nicht umschreiben, nur das Benannte.
+
+## Autonom-Modus (Jakob 27.11.)
+Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen alle vier Stopps: an jeder Stelle die eigene Empfehlung, alle Prüfungen laufen (Marktcheck, Regel-Check, Faktencheck, Clip-Check, Beschreibungs-Check), Einplanen am nächsten freien Slot 17:00 Wien inklusive Studio-Schritten und Archiv. Halt nur bei Faktencheck rot, Urheberrechtsanspruch, nicht freigegebenem Sponsor-Block, falschem YouTube-Kanal oder fehlendem Master. Ergebnis mit je einem Satz Begründung pro Entscheidung melden.
+
+## Rhythmus
+- 1 Film pro Tag, fester Slot 17:00 Wien, lückenlos. Freigegebene Filme selbst einplanen und die Release-Slots in der Projekt-Erinnerung nachziehen.
+- Ein Film baut, der nächste schreibt; nie zwei Filme parallel voll bauen.
+- Lehren jedes Films sofort in REGELN.md oder den passenden Skill, mit Datum.
+
+## Modelle
+Texter und Kritiker: Fable 5.2 (vorher kurz testen). Recherche: Opus 5.5 mit maximalem Aufwand.
+
+## Geräte und Ablage
+- Bauen bevorzugt in der Cloud. Am iMac nur auf der externen Platte „Jakob - 6A“ (Ordner `2026_TheGoodTakeoff`), nie Desktop, Downloads oder /tmp. Vor einer „offline“-Meldung die Geräteliste prüfen.
+- Studio-Schritte per Remote Control + Claude in Chrome am iMac; nur eine Studio-Sitzung gleichzeitig.
+- Master: Drive „#NN Titel/1 Film“ (Pflicht) + Sicherung auf 6A, Prüfsumme gleich. Originale nie löschen ohne Vergleich.
+
+## Repo `kobenstein/scenario` (öffentlich)
+- `regeln/REGELN.md` (maßgeblich), `regeln/skills/` (Kopien aller Kanal-Skills, bei Änderungen mitziehen), `tools/` (Prüfskripte), `films/NN-titel/{skript,code,verpackung}`, `films/filme.json` (neuer Film = neuer Eintrag), `analyse/` (Wochenläufe, Logbuch, Learnings).
+- Nie Secrets, keine fremden Clips oder Dateien über 1 MB auf main, keine Umsatzzahlen. Eigene PRs ohne Konflikt selbst mergen; Branches löschen und Ordner umbauen nur mit Jakob.

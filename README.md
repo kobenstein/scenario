@@ -42,7 +42,7 @@ and [`films/filme.json`](films/filme.json).
 | 7 | **Voice + sound** | ElevenLabs voice via fal, forced alignment for word timing, music and SFX cues, subtitles | `films/NN-*/code/audio/` (`build_vo.py`, `align_ps.py`, `mix.py`, `subs.py`) |
 | 8 | **Thumbnails** | Three variants A/B/C in one illustration style, checked at phone size | skill [`good-takeoff-thumbnails`](regeln/skills/good-takeoff-thumbnails/SKILL.md), [`tools/thumbnails/`](tools/thumbnails/) |
 | 9 | **Upload** | YouTube Data API upload, scheduled 17:00 Vienna, description check, Test & Compare for titles and thumbnails | skill [`good-takeoff-upload`](regeln/skills/good-takeoff-upload/SKILL.md), [`tools/check_descriptions.py`](tools/check_descriptions.py) |
-| 10 | **Learn** | Weekly analytics review, at most three changes for the next batch, written back into the rules | skill [`wochenanalyse`](regeln/skills/wochenanalyse/SKILL.md), [`tools/yt_analytics.py`](tools/yt_analytics.py), [`kanalanalyse/`](kanalanalyse/) |
+| 10 | **Learn** | Weekly analytics review, at most three changes for the next batch, written back into the rules | skill [`wochenanalyse`](regeln/skills/wochenanalyse/SKILL.md), [`tools/yt_analytics.py`](tools/yt_analytics.py), [`kanalanalyse/`](kanalanalyse/), data in [`analyse/`](analyse/) |
 
 The four human stops: (1) topic and title, with research and a market check, (2) the core idea of the film,
 (3) a listening version of the script together with the three thumbnails, (4) the preview of the finished film.
@@ -104,7 +104,8 @@ template/   an empty film folder to start from
 regeln/     the rules (REGELN.md first) and all Claude skills of the channel
 stil/       the visual style "Editorial Night" and the style tests it came from
 tools/      check, render, upload, analytics, dubbing and Shorts tools
-kanalanalyse/  channel analyses and competitor notes
+kanalanalyse/  weekly analysis system (script + template)
+analyse/       this channel's data: weekly runs, hypothesis log, competitor snapshots, reports, learnings
 docs/       building-block index and images
 ```
 
