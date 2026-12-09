@@ -210,9 +210,11 @@ const PALS = [
 ];
 export const pal = (i) => PALS[((i % PALS.length) + PALS.length) % PALS.length];
 const breathe = (t, ph = 0) => 1 + .008 * Math.sin(t * 1.9 + ph);
-export function you(ctx, t, x, y, h, o = {}) { return du(ctx, x, y, h * breathe(t, 1), { hood: false, look: o.look ?? .15 * Math.sin(t * .4), ...o }); }
-export function girl(ctx, t, x, y, h, o = {}) { return figureRaw(ctx, x, y, h * breathe(t, 2), { hood: false, look: o.look ?? .2 * Math.sin(t * .5 + 1), ...o }, RUST, false); }
-export function folk(ctx, t, i, x, y, h, o = {}) { return figureRaw(ctx, x, y, h * breathe(t, i), { look: o.look ?? .12 * Math.sin(t * .45 + i), ...o }, pal(i), false); }
+// 30.11. (Jakob): no hunched or crouched figures in the good 2050: 'sit' (head on the knees) becomes an upright stand, standing leans are capped
+const upright = (o) => { const q = { ...o }; if (q.pose === 'sit') { q.pose = 'stand'; q.look = .35; q.lean = 0; } if (q.walk == null && q.lean != null && q.lean > .03) q.lean = .03; return q; };
+export function you(ctx, t, x, y, h, o = {}) { o = upright(o); return du(ctx, x, y, h * breathe(t, 1), { hood: false, look: o.look ?? .15 * Math.sin(t * .4), ...o }); }
+export function girl(ctx, t, x, y, h, o = {}) { o = upright(o); return figureRaw(ctx, x, y, h * breathe(t, 2), { hood: false, look: o.look ?? .2 * Math.sin(t * .5 + 1), ...o }, RUST, false); }
+export function folk(ctx, t, i, x, y, h, o = {}) { o = upright(o); return figureRaw(ctx, x, y, h * breathe(t, i), { look: o.look ?? .12 * Math.sin(t * .45 + i), ...o }, pal(i), false); }
 export function bot(ctx, t, x, y, h, L, o = {}) { return robot(ctx, x, y, h * (1 + .004 * Math.sin(t * 2.3)), { body: mixHex('#e9e6dc', L.shade, .18), rim: mixHex('#fffaf0', L.light, .4), seam: rgba(L.shade, .45), joint: mixHex('#3b4a7e', L.shade, .2), ...o }); }
 // walking phase for a figure that walks with speed v (px/s) and stride s
 export const walkPh = (t, v = 1) => t * 5.2 * v;

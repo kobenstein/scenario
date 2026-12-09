@@ -2,27 +2,38 @@
 // Home view (cam3 at 0,0,0): eye level, looking down the street, vanishing point VP. Cards: sky 40000 · hills/town 16000 · far houses 7000 ·
 // mid 4200 · near 2600 · FOCUS 1700 (people, robot, chalk) · foreground 1150 (branch, bush).
 import * as K from './f74_kit.mjs';
+import { cardM } from './f10_editorial.mjs';
 const { W, H, rgba, mixHex, clamp, lerp, span, smooth, rad, lin, prng, drift } = K;
 export const VP = [960, 560];
 const hw = (y) => Math.max(0, (y - VP[1]) * 1.35);   // road half width at screen y
+// 30.11. (Jakob: "die Straße überlappt sich komisch"): each depth card used to draw its own road trapezoid, and off the home camera the three
+// trapezoids no longer met (steps and overlaps at the seams). Now there is ONE road, defined on the near card (2600) from the horizon down, and
+// every card draws only its own slice of it (clipped to its band), mapped through the two card transforms, so the edges run straight through.
+let ROADCAM = null, ROADZ = 2600;
 function roadBand(ctx, y0, y1, L, o = {}) {
   K.band(ctx, y0, y1 + 2, mixHex(L.grass, L.walk, .45), mixHex(L.grass, L.walk, .25));   // verge / pavement
-  const a0 = hw(y0), a1 = hw(y1 + 2), pav = 1.32;
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.walk, L.haze, .3)], [1, L.walk]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0 * pav, y0); ctx.lineTo(VP[0] + a0 * pav, y0); ctx.lineTo(VP[0] + a1 * pav, y1 + 2); ctx.lineTo(VP[0] - a1 * pav, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = lin(ctx, 0, y0, 0, y1, [[0, mixHex(L.road, L.haze, .35)], [1, L.road]]);
-  ctx.beginPath(); ctx.moveTo(VP[0] - a0, y0); ctx.lineTo(VP[0] + a0, y0); ctx.lineTo(VP[0] + a1, y1 + 2); ctx.lineTo(VP[0] - a1, y1 + 2); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = rgba('#fffaf0', .35); ctx.lineWidth = 2; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(VP[0] + s * a0, y0); ctx.lineTo(VP[0] + s * a1, y1 + 2); ctx.stroke(); }
-  const bays = [];
-  for (const s of [-1, 1]) for (let y = y0; y < y1; y += Math.max(10, (y - VP[1]) * .42)) {   // the old parking bays (garden beds now)
-    const yb = Math.min(y1, y + Math.max(8, (y - VP[1]) * .3)), xa = VP[0] + s * hw(y) * .97, xb = VP[0] + s * hw(yb) * .97, xc = VP[0] + s * hw(yb) * .78, xd = VP[0] + s * hw(y) * .78;
-    ctx.fillStyle = mixHex('#7a5a3e', L.shade, .3); ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb, yb); ctx.lineTo(xc, yb); ctx.lineTo(xd, y); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = mixHex(L.leaf, L.light, .1); for (let k = 0; k < 3; k++) { const u = (k + .5) / 3, xx = lerp(lerp(xd, xa, .5), lerp(xc, xb, .5), u), yy = lerp(y, yb, u); ctx.beginPath(); ctx.arc(xx, yy - 2, Math.max(2, (yy - VP[1]) * .025), 0, 7); ctx.fill(); }
-    bays.push({ x: (xa + xb + xc + xd) / 4, y: (y + yb) / 2, s: ((y + yb) / 2 - VP[1]) / 440, side: s });
+  const m = ROADCAM && cardM(ROADCAM, o.Z), n = ROADCAM && cardM(ROADCAM, ROADZ);
+  // near-card design point -> this card's design point (OUTER and roll are common to all cards, so they cancel)
+  const ku = m && n ? n.k / m.k : 1, du = m && n ? (n.e - m.e) / m.k : 0, dv = m && n ? (n.f - m.f) / m.k : 0;
+  const P = (u, v) => [du + u * ku, dv + v * ku], vN = (v) => (v - dv) / ku;   // vN: this card's y -> near-card y
+  const yt = VP[1] + 2, yb = Math.max(1100, vN(y1 + 2) + 40);
+  ctx.save(); ctx.beginPath(); ctx.rect(-4000, y0, W + 8000, y1 + 2 - y0); ctx.clip();
+  const trap = (sc) => { const a = P(VP[0] - hw(yt) * sc, yt), b = P(VP[0] + hw(yt) * sc, yt), c = P(VP[0] + hw(yb) * sc, yb), d = P(VP[0] - hw(yb) * sc, yb); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...d); ctx.closePath(); };
+  const gy0 = P(0, 588)[1], gy1 = P(0, 1100)[1];   // one gradient for the whole road, haze at the far end
+  ctx.fillStyle = lin(ctx, 0, gy0, 0, gy1, [[0, mixHex(L.walk, L.haze, .3)], [.3, L.walk], [1, L.walk]]); trap(1.32); ctx.fill();
+  ctx.fillStyle = lin(ctx, 0, gy0, 0, gy1, [[0, mixHex(L.road, L.haze, .35)], [.3, L.road], [1, L.road]]); trap(1); ctx.fill();
+  ctx.strokeStyle = rgba('#fffaf0', .35); ctx.lineWidth = 2 / ku; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(...P(VP[0] + sd * hw(yt), yt)); ctx.lineTo(...P(VP[0] + sd * hw(yb), yb)); ctx.stroke(); }
+  const bays = [], n0 = Math.max(yt, vN(y0)), n1 = vN(y1);
+  for (const sd of [-1, 1]) for (let y = n0; y < n1; y += Math.max(10, (y - VP[1]) * .42)) {   // the old parking bays (garden beds now)
+    const ybb = Math.min(n1, y + Math.max(8, (y - VP[1]) * .3));
+    const [xa, ya] = P(VP[0] + sd * hw(y) * .97, y), [xb, yb2] = P(VP[0] + sd * hw(ybb) * .97, ybb), [xc] = P(VP[0] + sd * hw(ybb) * .78, ybb), [xd] = P(VP[0] + sd * hw(y) * .78, y);
+    ctx.fillStyle = mixHex('#7a5a3e', L.shade, .3); ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yb2); ctx.lineTo(xc, yb2); ctx.lineTo(xd, ya); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = mixHex(L.leaf, L.light, .1); for (let k = 0; k < 3; k++) { const u = (k + .5) / 3, xx = lerp(lerp(xd, xa, .5), lerp(xc, xb, .5), u), yy = lerp(ya, yb2, u); ctx.beginPath(); ctx.arc(xx, yy - 2, Math.max(2, (yy - VP[1]) * .025), 0, 7); ctx.fill(); }
+    bays.push({ x: (xa + xb + xc + xd) / 4, y: (ya + yb2) / 2, s: Math.max(.01, ((ya + yb2) / 2 - VP[1]) / 440), side: sd });
   }
+  ctx.restore();
   return bays;
 }
-// a parked car of 2026 seen from behind, as a thin cold ink outline (the ghost row along the kerb)
 export function inkCarRear(ctx, x, base, s, a = 1, col = '#eef2ff') {
   if (a <= 0) return; const w = 190 * s, h = 150 * s; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, 2.6 * s); ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(x - w / 2, base - h * .12); ctx.lineTo(x - w / 2, base - h * .5); ctx.lineTo(x - w * .38, base - h * .56); ctx.lineTo(x - w * .3, base - h); ctx.lineTo(x + w * .3, base - h); ctx.lineTo(x + w * .38, base - h * .56); ctx.lineTo(x + w / 2, base - h * .5); ctx.lineTo(x + w / 2, base - h * .12); ctx.closePath(); ctx.stroke();
@@ -41,7 +52,7 @@ const HL = (ctx, g, a, L) => { if (!a || a <= 0) return; ctx.save(); ctx.globalC
 // lanterns, roofBot, hl(i) house light 0..1 (far 0–3, mid 4–5, near 6–7), chalk, kids, ladder (1 = picking, 2 = hands an apple down), pod, you,
 // youNear [x,y,h] (at your door), girlAt, focus(ctx,t), fore. Returns { yours, across, mid: [g1, g2] } (design coords of their cards).
 export function street(ctx, t, cam, L, o = {}) {
-  const out = {}, hl = o.hl || (() => 0);
+  const out = {}, hl = o.hl || (() => 0); ROADCAM = cam;
   K.stage(ctx, cam, [
     [40000, () => K.sky(ctx, t, L, { horizon: 600, sunAt: o.sunAt })],
     [16000, () => {
@@ -50,14 +61,14 @@ export function street(ctx, t, cam, L, o = {}) {
       if (o.fusion) fusionFar(ctx, t, 1500, 560, L, o.fusion);
     }],
     [7000, () => {
-      const bays = roadBand(ctx, 588, 668, L);
+      const bays = roadBand(ctx, 588, 668, L, { Z: 7000 });
       [[470, 1], [620, 1], [1170, -1], [1320, -1]].forEach(([x, side], i) => { const g = K.house(ctx, x, 600, 140, 120, L, { col: K.hz(['#d8b98a', '#c9a0a0', '#b7c0a0', '#d1b090'][i], 7000, L), side, lit: L.night * .9, solar: o.solar, t }); HL(ctx, g, hl(i), L); });
       for (const x of [760, 1150]) K.tree(ctx, t, x, 606, .32, L, { leaf: K.hz(L.leaf, 7000, L) });
       bayLife(ctx, t, bays, L, o, 7000);
       if (o.walkers) for (let i = 0; i < 3; i++) K.folk(ctx, t, i + 2, 900 + i * 50 + Math.sin(t * .2 + i) * 30, 640 + i * 6, 34, { walk: K.walkPh(t, .5) + i, dir: i % 2 ? 1 : -1 });
     }],
     [4200, () => {
-      const bays = roadBand(ctx, 650, 790, L);
+      const bays = roadBand(ctx, 650, 790, L, { Z: 4200 });
       const g1 = K.house(ctx, 330, 668, 230, 200, L, { col: '#cfa77e', side: 1, lit: L.night, solar: o.solar, t, garage: o.garage ?? 0 });
       const g2 = K.house(ctx, 1330, 668, 230, 200, L, { col: '#b9a2b8', side: -1, lit: L.night, solar: o.solar, t, garage: o.garage ?? 0 });
       HL(ctx, g1, hl(4), L); HL(ctx, g2, hl(5), L); out.mid = [g1, g2];
@@ -73,7 +84,7 @@ export function street(ctx, t, cam, L, o = {}) {
       if (o.chime) chimeDots(ctx, t, [g1, g2], o.chime);
     }],
     [2600, () => {
-      const bays = roadBand(ctx, 770, 1100, L);
+      const bays = roadBand(ctx, 770, 1100, L, { Z: 2600 });
       const yours = K.house(ctx, -330, 800, 560, 470, L, { col: '#d9b58c', side: 1, door: 'yellow', doorCol: 1, lit: L.night, solar: o.solar, t, tiles: o.tiles ?? 0, roofH: 190, garage: o.garage ? 0 : 0 });
       const across = o.printed != null ? printedHouse(ctx, t, 1600, 800, 560, 440, L, o.printed) : K.house(ctx, 1640, 800, 560, 440, L, { col: '#b7c2a8', side: -1, lit: L.night, solar: o.solar, t, roofH: 180, doorCol: 1, garage: o.garage ?? 0, garageAt: .06 });
       HL(ctx, yours, hl(6), L); HL(ctx, across, hl(7), L); out.yours = yours; out.across = across;
