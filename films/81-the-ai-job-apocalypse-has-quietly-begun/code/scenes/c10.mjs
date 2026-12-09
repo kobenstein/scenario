@@ -15,6 +15,7 @@ export default async function c10(Tm, R) {
   const S1 = { id: 'E.08', pre: .25, out: { k: 'fn', lead: .35, dur: 1.2, fn: K.revealFn(SLIT, { edge: GOLD.core, radius: 2, pushA: 1.03 }) },
     draw(ctx, t, s) {
       const tQ = s.w('question of'), tIsnt = s.w("isn't who"), tNext = s.r('E.09');
+      const z = 1 + .012 * (t - s.a); ctx.translate(960, 480); ctx.scale(z, z); ctx.translate(-960, -480);   // a slow push (the shot never freezes)
       K.ground(ctx, t, { glow: [960, 480, 1000, .45], stars: 50 });
       const out = span(t, tNext - .5, tNext - .1);
       caps(ctx, 'THE QUESTION OF THIS DECADE', 960, 360, span(t, tQ - .1, tQ + .4) * (1 - out), { size: 26, col: STEEL.lit, align: 'center' });
@@ -25,7 +26,7 @@ export default async function c10(Tm, R) {
     } };
 
   // ================================================================ S2 THE ANCHOR: the open glass door, you hold it · END
-  const YX = GD.x + 168, YH = 300;
+  const YX = GD.x + 190, YH = 300;
   const S2 = { id: 'E.09',
     draw(ctx, t, s) {
       const a = s.r('E.09'), tOpen = s.w('door open'), t10 = s.r('E.10'), t11 = s.r('E.11'), t13 = s.r('E.13'), tSub = s.w('subscribe.'), t14 = s.r('E.14'), t16 = s.r('E.16'), tEnd = s.r('END');
@@ -39,9 +40,9 @@ export default async function c10(Tm, R) {
         const gx = lerp(560, GD.x + GD.w * .78, sineIO(gk));
         if (gk > 0 && gk < 1) { ctx.save(); if (gx > GD.x + 20) { ctx.beginPath(); ctx.rect(GD.x + 10 + (GD.w - 20) * .22, GD.top, GD.w, GD.gy - GD.top + 40); ctx.clip(); }
           ctx.globalAlpha *= clamp(gk * 6) * (1 - .5 * span(gx, GD.x + GD.w * .5, GD.x + GD.w * .8)); K.person(ctx, gx, GD.gy + 6 - 8 * span(gx, GD.x, GD.x + GD.w), lerp(250, 232, span(gx, GD.x, GD.x + GD.w)), { pose: 'walk', walk: t * 4.2, dir: 1, light: -1 }); ctx.restore(); }
-        if (gk >= 1) { ctx.save(); ctx.beginPath(); ctx.rect(GD.x + 10, GD.top, GD.w - 20, GD.gy - GD.top); ctx.clip(); ctx.globalAlpha *= .5; K.person(ctx, GD.x + GD.w * .78, GD.gy - 2, 232, { pose: 'stand', dir: 1, look: .15 + .04 * Math.sin(t * .6), light: -1 }); ctx.restore(); }
+        if (gk >= 1) { ctx.save(); ctx.beginPath(); ctx.rect(GD.x + 10, GD.top, GD.w - 20, GD.gy - GD.top); ctx.clip(); ctx.globalAlpha *= .9; K.person(ctx, GD.x + GD.w * .78, GD.gy - 2, 232, { pose: 'stand', dir: 1, look: .15 + .04 * Math.sin(t * .6), light: -1 }); ctx.restore(); }
         // you: inside the doorway at the leaf's edge, holding it open, facing the street
-        K.you(ctx, YX, GD.gy + 6, YH, { dir: -1, look: .14 + .05 * Math.sin(t * .5), armR: [1.5 + .03 * Math.sin(t * .7), 1.42], back: .8, light: -1 });
+        K.you(ctx, YX, GD.gy + 6, YH, { dir: -1, look: .14 + .05 * Math.sin(t * .5), armR: [1.0 + .03 * Math.sin(t * .7), .9], back: .8, light: -1 });
       });
       // the type (left third), all gone before END
       const k1 = (1 - span(t, t11 - .4, t11 + .2));

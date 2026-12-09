@@ -124,7 +124,7 @@ export default async function c09(Tm, R) {
     } };
 
   // ================================================================ S5 you inside: you hold the door open
-  const S5 = { id: '5.26', pre: .25, out: { k: 'fn', lead: .5, dur: 1.2, fn: K.revealFn((t) => S5.door || [1366, 216, 348, 618], { edge: GOLD.lit, radius: 4 }) },
+  const S5 = { id: '5.26', pre: .25, out: { k: 'fn', lead: .55, dur: 1.55, fn: K.revealFn((t) => S5.door || [1366, 216, 348, 618], { edge: GOLD.lit, radius: 4 }) },
     draw(ctx, t, s) {
       const tSay = s.w('more say'), t27 = s.r('5.27'), tHold = s.w('holds a door'), t28 = s.r('5.28'), tExp = s.w('experts'), t29 = s.r('5.29'), tKids = s.w('kids get');
       const walk = span(t, t27 - .3, tHold - .3), yx = lerp(1120, 1460, sineIO(walk));
@@ -143,12 +143,12 @@ export default async function c09(Tm, R) {
 
   // ================================================================ S6 the jobs report
   const PX = 470, PY = 190, PW = 980, PH = 520;
-  const S6 = { id: 'E.01', pre: .3, out: { k: 'pull', lead: .5, dur: 1.3, win: (t) => S7.plate || [780, 340, 360, 120], radius: 6, fadeFrom: .5, fadeTo: .98 },
+  const S6 = { id: 'E.01', pre: .3, out: { k: 'pull', lead: .7, dur: 1.9, win: (t) => S7.plate || [780, 340, 360, 120], radius: 6, fadeFrom: .5, fadeTo: .98 },
     draw(ctx, t, s) {
       const tRep = s.w('jobs report'), tLow = s.w('low, remember'), tRem = s.w('remember');
       K.ground(ctx, t, { glow: [960, 480, 1100, .4], stars: 30 });
-      const z = 1.02 + .04 * sineIO(span(t, s.a, s.b + .5));
-      K.view(ctx, { z, fx: 960, fy: 450, x: K.drift(t, 4, 27) }, 1, () => {
+      const z = 1.0 + .012 * (t - s.a);
+      K.view(ctx, { z, fx: 960, fy: 450, x: K.drift(t, 4, 27) + 6 * (t - s.a) }, 1, () => {
         K.plate(ctx, PX, PY, PW, PH, t, span(t, s.a - .2, s.a + .7), { head: 'THE MONTHLY JOBS REPORT · REBUILT' });
         const u = span(t, tRep - .2, tRep + .4);
         K.T(ctx, 'Unemployment rate', PX + 60, PY + 260, { size: 92, serif: true, col: K.PAPER.ink, a: u });
@@ -175,7 +175,7 @@ export default async function c09(Tm, R) {
     } };
 
   // ================================================================ S8 the street: doors are counted somewhere else
-  const S8 = { id: 'E.04', pre: .3, out: { k: 'portal', lead: .5, dur: 1.25, win: (t) => S8.d2 || [845, 390, 230, 400], radius: 2 },
+  const S8 = { id: 'E.04', pre: .3, out: { k: 'portal', lead: .7, dur: 1.8, win: (t) => S8.d2 || [845, 390, 230, 400], radius: 2 },
     draw(ctx, t, s) {
       const tSome = s.w('somewhere else'), t5 = s.r('E.05'), t6 = s.r('E.06'), tCall = s.w('callback'), t7 = s.r('E.07'), tAns = s.w('an answer');
       const cam = { z: 1.0 + .04 * sineIO(span(t, s.a, s.b + .5)), fx: 960, fy: 600, x: K.drift(t, 4, 29) };

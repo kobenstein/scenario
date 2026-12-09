@@ -29,8 +29,8 @@ export default async function c08(Tm, R) {
       const cardOut = span(t, tTech - .3, tTech + .7);
       K.ground(ctx, t, { glow: [960, lerp(470, 600, cardOut), lerp(1300, 1000, span(t, a, a + 2)), .55], col: mixHex(P.blue0, GOLD.shade, .35), stars: 50 });
       // the gold field of 4.21's door light settles into the card's door outline (the first frames read as "inside the lit glass")
-      const field = 1 - quartIO(span(t, a - .3, a + 1.3));
-      if (field > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, 960, 470, lerp(700, 1500, field), [[0, rgba(GOLD.core, .95 * field)], [.45, rgba(GOLD.lit, .7 * field)], [1, rgba(GOLD.base, .25 * field)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      const field = 1 - sineIO(span(t, a - .3, a + 2.2));
+      if (field > 0) { ctx.save(); ctx.fillStyle = K.rad(ctx, 960, 470, lerp(800, 1500, field), [[0, rgba(GOLD.core, .95 * field)], [.35, rgba(GOLD.lit, .9 * field)], [1, rgba(GOLD.base, .75 * field)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
       K.chapterCard(ctx, t, 3, span(t, a - .4, a + .9), { x: 960, y: 470, out: cardOut });
       // the card's door outline stays as the door of light the beginners step out of (it settles onto the ground line)
       const dk = cardOut, dw = lerp(520, 240, sineIO(dk)), dh = lerp(600, 380, sineIO(dk)), dcy = lerp(470, FY - 190, sineIO(dk));
@@ -55,7 +55,7 @@ export default async function c08(Tm, R) {
 
   // ================================================================ S2 the LaMoreaux quote
   const QX = 330, QY = 400, QW = 1260, QS = 74;
-  const S2 = { id: '5.02', pre: .35, out: { k: 'fn', lead: .45, dur: 1.15, fn: K.revealFn((t) => S2.jobs || [800, 400, 200, 80], { edge: GOLD.lit, radius: 4 }) },
+  const S2 = { id: '5.02', pre: .35, out: { k: 'fn', lead: .5, dur: 1.45, fn: K.revealFn((t) => S2.jobs || [800, 400, 200, 80], { edge: GOLD.lit, radius: 4 }) },
     draw(ctx, t, s) {
       const a = s.r('5.02'), w = (p, n = 0) => s.w(p, n);
       K.ground(ctx, t, { glow: [960, 470, 1100, .45], stars: 40 });
@@ -72,7 +72,7 @@ export default async function c08(Tm, R) {
 
   // ================================================================ S3 the job sheet is rewritten
   const SH = { x: 300, y: 150, w: 700, h: 660 };
-  const S3 = { id: '5.03', pre: .3, out: { k: 'pull', lead: .5, dur: 1.3, win: (t) => S4.d3 || STREET_GLASS(2), radius: 4, fadeFrom: .5, fadeTo: .98 },
+  const S3 = { id: '5.03', pre: .3, out: { k: 'fn', lead: .55, dur: 1.5, fn: K.revealFn((t) => S3.tag || [1190, 470, 360, 60], { edge: AMBER.base, radius: 29 }) },
     draw(ctx, t, s) {
       const tRe = s.w('rewritten'), tLess = s.r('5.04'), tCu = s.w('customers'), tJu = s.w('judgment'), tCh = s.w('checking'), t6 = s.r('5.06');
       const tBeg = s.w('beginner'), tCome = s.w('coming back');
@@ -109,14 +109,14 @@ export default async function c08(Tm, R) {
           ctx.save(); ctx.globalAlpha *= clamp(k * 2); ctx.strokeStyle = rgba(col, .8); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x, y - 40, K.capsW(txt, 26, .16) + 44, 58, 29); ctx.stroke();
           if (i === 1) { ctx.fillStyle = rgba(col, .16); ctx.fill(); } caps(ctx, txt, x + 22, y - 2, 1, { size: 26, col }); ctx.restore(); });
         caps(ctx, 'IBM SPOKESPERSON, VIA AXIOS', bx + 4, 730, span(t, tCome, tCome + .5), { size: 15, col: INK.faint });
-        if (t > t6 - 1) S3.tag = K.viewPt({ z, fx: 900, fy: 480 }, 1, bx + 30 + 150, 440 + 86 - 10);
+        S3.tag = K.viewRect({ z, fx: 900, fy: 480, x: K.drift(t, 4, 2) }, 1, bx + 30, 526 - 40, K.capsW('PEOPLE COMING BACK', 26, .16) + 44, 58);
       });
       src(ctx, 'SOURCE: FORTUNE, FEB 13, 2026 · IBM THINK', span(t, tRe, tRe + .6) * (1 - span(t, t6 - .4, t6)));
     } };
 
   // ================================================================ S4 the street: door 3 opens from inside · counterweights · door 1 lights
   const CARDS = [{ x: 420, head: 'IBM · NOV 2025', line: 'CUT SEVERAL THOUSAND JOBS', col: STEEL.lit }, { x: 960, head: 'IBM ALSO', line: 'SELLS AI CONSULTING', col: CYAN.body }];
-  const S4 = { id: '5.07', pre: .3, out: { k: 'fn', lead: .5, dur: 1.2, fn: K.revealFn((t) => S4.d1 || STREET_GLASS(0), { edge: GOLD.lit, radius: 2 }) },
+  const S4 = { id: '5.07', pre: .3, out: { k: 'fn', lead: .7, dur: 1.7, fn: K.panFn({ dir: 1 }) },
     draw(ctx, t, s) {
       const tSw = s.w('swinging'), tIns = s.w('from the inside'), t8 = s.r('5.08'), tThou = s.w('thousands go'), tSells = s.w('sells A.I.'), t9 = s.r('5.09'), tWay = s.w('way in');
       const back = sineIO(span(t, t8 - .2, t8 + 1.6)), toD1 = sineIO(span(t, t9 - .2, t9 + 2.4));
@@ -232,7 +232,7 @@ export default async function c08(Tm, R) {
     } };
 
   // ================================================================ S9 the NY Fed survey returns · the three bars
-  const S9 = { id: '5.16', pre: .3, out: { k: 'pull', lead: .5, dur: 1.3, win: (t) => S10.d2 || STREET_GLASS(1), radius: 4, fadeFrom: .5, fadeTo: .98 },
+  const S9 = { id: '5.16', pre: .3, out: { k: 'pull', lead: .7, dur: 2.0, win: (t) => S10.d2 || STREET_GLASS(1), radius: 4, fadeFrom: .35, fadeTo: .98 },
     draw(ctx, t, s) {
       const tSur = s.w('survey'), tMore = s.w('hiring more'), tFew = s.w('hiring fewer'), t18 = s.r('5.18');
       K.ground(ctx, t, { glow: [1150, 520, 1100, .4], stars: 30 });
@@ -243,13 +243,13 @@ export default async function c08(Tm, R) {
         K.hbars(ctx, t, { x: 1200, y: 330, max: 15, L: 470, rows, gap: 120, th: 24, col: STEEL.base });
         K.hbars(ctx, t, { x: 1200, y: 330 + 240, max: 15, L: 470, rows: [{ label: 'HIRED MORE BECAUSE OF AI', v: 13, text: '13 %', u: span(t, tMore - .2, tMore + 1.0) }], gap: 120, th: 24, col: GOLD.lit });
         const hl = span(t, tFew - .2, tFew + .3); if (hl > 0) { ctx.save(); ctx.strokeStyle = rgba(STEEL.lit, .7 * hl); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(1196, 330 + 120 - 22, 470 + 8, 44, 6); ctx.stroke(); ctx.restore(); }
-        caps(ctx, 'SERVICE FIRMS USING AI · LAST SIX MONTHS', 720, 250, span(t, tSur, tSur + .5), { size: 18, col: INK.sub });
+        caps(ctx, 'SERVICE FIRMS THAT USE AI · NY / NJ', 720, 250, span(t, tSur, tSur + .5), { size: 18, col: INK.sub });
       });
       src(ctx, 'SOURCE: NEW YORK FED, LIBERTY STREET ECONOMICS, SEPT 2026 · NY / NJ SERVICE FIRMS THAT USE AI', span(t, tSur, tSur + .6));
     } };
 
   // ================================================================ S10 the street: door 2 can open
-  const S10 = { id: '5.18', pre: .3,
+  const S10 = { id: '5.18', pre: .3, out: { k: 'fn', lead: .45, dur: 1.3, fn: B3.slotFn(STREET.gy + 4) },
     draw(ctx, t, s) {
       const tOpen = s.w('open, too'), tNext = s.r('5.19');
       const cam = { z: 1.06 - .04 * sineIO(span(t, s.a, tNext + .5)), fx: 960, fy: 600, x: K.drift(t, 4, 15) };
