@@ -144,7 +144,7 @@ export default async function c04(Tm, R) {
 
   // ================================================================ S the dark building → INSIDE
   const PL = { x: 560, y: 200, w: 800, h: 420 };
-  const camS = (t, s) => ({ z: .9 + .05 * sineIO(span(t, s.a, s.b + .5)), fx: 960, fy: 520, x: K.drift(t, 4, 2) });
+  const camS = (t, s) => ({ z: .9 + .05 * sineIO(span(t, s.a - 1.2, s.b + .5)), fx: 960, fy: 520, x: K.drift(t, 4, 2) + 14 * (t - s.a) });
   const BLD = [OFFICE.x - 30, 860 - 170 * 4 - 30, OFFICE.w + 60, 170 * 4 + 30];
   const S = { id: '2.20', pre: R['2.20'] - c2.end, out: { k: 'pull', lead: .55, dur: 1.3, win: [PL.x, PL.y, PL.w, PL.h], radius: 6, fadeFrom: .55 },
     draw(ctx, t, s) {
