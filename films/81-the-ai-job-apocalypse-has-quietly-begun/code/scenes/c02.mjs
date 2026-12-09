@@ -84,7 +84,7 @@ export default async function c02(Tm, R) {
   const CODE = ['function total(cart) {', '  let sum = 0;', '  for (const item of cart) {', '    sum += item.price;', '  }', '  return sum;', '}'];
   const QS = ['WHERE IS MY ORDER?', 'HOW DO I RESET MY PASSWORD?', 'CAN I CHANGE MY PLAN?'];
   // the three summary lines sit where the book's left page will be (D pulls the whole screen into that page)
-  const C = { id: '1.04', pre: .1, out: { k: 'pull', lead: .65, dur: 1.5, win: [440, 440, 230, 129], radius: 4, fadeFrom: .6 },
+  const C = { id: '1.04', pre: .1, out: { k: 'pull', lead: .9, dur: 2.2, win: [440, 440, 230, 129], radius: 4, fadeFrom: .6 },
     draw(ctx, t, s) {
       const t5 = s.r('1.05'), t6 = s.r('1.06'), tSum = s.w('summarize'), z = 1.0 + .035 * sineIO(span(t, s.a - .4, s.b + .5));
       K.ground(ctx, t, { glow: [960, 480, 1100, .4], stars: 0, col: mixHex(P.blue0, CYAN.deep, .3) });
@@ -138,7 +138,7 @@ export default async function c02(Tm, R) {
           ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(k * (2 + i * .3)); ctx.scale(sc, sc); ctx.globalAlpha *= 1 - span(k, .8, 1);
           ctx.fillStyle = mixHex(['#3c4f8f', '#2f3f78', '#56669e', '#6b5a3f'][i % 4], P.cream, .12); ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.fillStyle = rgba(GOLD.lit, .55); ctx.fillRect(-b.w / 2 + 4, -b.h * .3, b.w - 8, 3); ctx.fillRect(-b.w / 2 + 4, b.h * .25, b.w - 8, 3); ctx.restore(); });
         // the open textbook: the left page is there from the start (C lands on it), the right page swings open
-        const op = expoOut(span(t, s.a + .1, s.a + .9));
+        const op = sineIO(span(t, s.a + .5, s.a + 1.7));
         ctx.fillStyle = rgba(P.night0, .5); ctx.fillRect(BK.x - BK.pw - 30 + 10, BK.y + 14, BK.pw * (1 + op) + 40, BK.ph + 10);
         ctx.fillStyle = mixHex(NIGHT.edge, GOLD.shade, .3); ctx.fillRect(BK.x - BK.pw - 16, BK.y - 8, BK.pw + 16 + (BK.pw + 16) * op, BK.ph + 18);
         const page = (x0, w, flip) => { ctx.fillStyle = K.lin(ctx, x0, 0, x0 + w, 0, flip ? [[0, PAPER.edge], [.12, PAPER.body], [1, PAPER.lit]] : [[0, PAPER.lit], [.88, PAPER.body], [1, PAPER.edge]]); ctx.fillRect(x0, BK.y, w, BK.ph); };
@@ -148,6 +148,8 @@ export default async function c02(Tm, R) {
         for (let i = 0; i < 6; i++) { ctx.fillStyle = rgba(PAPER.ink2, .35); ctx.fillRect(BK.x - BK.pw + 40, BK.y + 190 + i * 26, 180 - (i * 23) % 60, 6); }
         if (op > 0) { page(BK.x, BK.pw * op, true); for (let i = 0; i < 10; i++) { ctx.fillStyle = rgba(PAPER.ink2, .35); ctx.fillRect(BK.x + 30 * op, BK.y + 60 + i * 28, (190 - (i * 31) % 70) * op, 6); } }
         K.T(ctx, 'TEXTBOOK', BK.x - BK.pw + 40, BK.y + 40, { size: 15, weight: 700, col: PAPER.ink2, spacing: .2 });
+        // the page starts in shadow and comes up as the pull settles (no navy→cream jump while it fills the frame)
+        const lit = sineIO(span(t, s.a - .3, s.a + 1.2)); if (lit < 1) { ctx.fillStyle = rgba(mixHex(NIGHT.a, CYAN.deep, .3), .72 * (1 - lit)); ctx.fillRect(BK.x - BK.pw - 16, BK.y - 8, (BK.pw + 16) * (1 + op), BK.ph + 18); }
         // the beginner (indigo, never yellow): stays small and quiet
         const dim = span(t, t8 + .3, t8 + 1.4);
         ctx.save(); ctx.globalAlpha *= 1 - .45 * dim; K.person(ctx, YOU[0], YOU[1], 360, { pose: 'stand', dir: -1, look: .15 - .3 * dim + .04 * Math.sin(t * .8), light: 1 }); ctx.restore();
