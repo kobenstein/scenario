@@ -1,0 +1,2446 @@
+{
+ "74": {
+  "nr": 74,
+  "titel": "Your Life in 2050 If We Get AI Right",
+  "gruppe": "stark",
+  "eng_7t": 127468,
+  "dauer_s": 620.0,
+  "ctr": "6.9",
+  "avp": "43.01",
+  "timing_quelle": "films/74-your-life-in-2050/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 93.8,
+  "s10": 91.2,
+  "s30": 75.3,
+  "s60": 66.6,
+  "vo_ende_s": 600,
+  "halt_vo_ende": 23.9,
+  "ende": 13.7,
+  "einstieg": {
+   "hook": "Du-Szene in der Zukunft: „This is your life in twenty fifty. If we get A.I. right.“ Enkelin mit altem Wecker.",
+   "versprechen": "„what else about your life today will she refuse to believe?“",
+   "versprechen_t": "0:30",
+   "einloesung": "Sofort: „You open the front door“ – Straße ohne Autos, Apfelbäume",
+   "einloesung_t": "0:34"
+  },
+  "abfaelle": [
+   {
+    "von_s": 570,
+    "bis_s": 601,
+    "von": "9:30",
+    "bis": "10:01",
+    "pp": 5.6,
+    "ueber_normal_pp": 5.0,
+    "steilster_schritt_s": 595,
+    "steilster_schritt_pp": 3.6,
+    "zitat": "„Want superintelligence to go well for all of us? Then subscribe.“",
+    "baustein": "Abo-Aufruf Ende / Schluss",
+    "vermutung": "Kanal-Satz und Abo-Aufruf kündigen das Ende an; die Schlusspointe (Wecker klingelt) sehen viele nicht mehr.",
+    "clips": []
+   },
+   {
+    "von_s": 248,
+    "bis_s": 279,
+    "von": "4:08",
+    "bis": "4:39",
+    "pp": 6.2,
+    "ueber_normal_pp": 4.5,
+    "steilster_schritt_s": 248,
+    "steilster_schritt_pp": 3.4,
+    "zitat": "„This channel exists for one reason: so that the arrival of superintelligence goes well…“",
+    "baustein": "Abo-Aufruf Mitte (4:06)",
+    "vermutung": "Erster Abo-Aufruf reißt mitten im Szenenfluss heraus; steilster Einzelschritt (3,4 pp) außerhalb des Endes.",
+    "clips": []
+   },
+   {
+    "von_s": 428,
+    "bis_s": 459,
+    "von": "7:08",
+    "bis": "7:39",
+    "pp": 2.9,
+    "ueber_normal_pp": 2.1,
+    "steilster_schritt_s": 428,
+    "steilster_schritt_pp": 1.8,
+    "zitat": "„Last weekend, she was in orbit. Not as an astronaut.“",
+    "baustein": "Szenen-Höhepunkt, danach Experten-Zahl",
+    "vermutung": "Mondstadt/Orbit ist der fantastischste Moment; direkt danach ein Meta-Einschub („the same lab chief put a number…“). Wer den Höhepunkt gesehen hat, geht.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 242,
+    "zeit": "4:02",
+    "pp": 0.8,
+    "zitat": "„The first sign came in your day: parts of Australia already…“",
+    "vermutung": "Echter Gegenwartsbeleg in der Zukunftsszene; kleiner Anstieg (+0,8), direkt danach der Abo-Aufruf."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 568,
+   "start": "9:28",
+   "einstieg_zitat": "None of it was a gift from the machines",
+   "halt_pct": 29.1,
+   "anteil_von_s30_pct": 39,
+   "beschreibung": "Der ganze Film ist das gute Szenario (ab 0:00); der Teil „wie es dazu kam“ (Labs, Regierungen, Wähler) beginnt erst 9:27."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     246
+    ],
+    "exzess": [
+     3.74
+    ],
+    "ueber_p75": 1,
+    "mittel": 3.74,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     585
+    ],
+    "exzess": [
+     1.9
+    ],
+    "ueber_p75": 1,
+    "mittel": 1.9,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 11,
+    "zeiten": [
+     59,
+     104,
+     157,
+     206,
+     257,
+     350,
+     392,
+     402,
+     468,
+     485,
+     535
+    ],
+    "exzess": [
+     -2.38,
+     -1.05,
+     -0.08,
+     -1.06,
+     1.61,
+     -0.08,
+     -0.2,
+     -0.53,
+     -0.65,
+     -0.13,
+     0.18
+    ],
+    "ueber_p75": 2,
+    "mittel": -0.4,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     133,
+     292,
+     450
+    ],
+    "exzess": [
+     1.38,
+     -0.42,
+     0.14
+    ],
+    "ueber_p75": 2,
+    "mittel": 0.36,
+    "anstieg": 0
+   },
+   "frage_n": 10
+  }
+ },
+ "22": {
+  "nr": 22,
+  "titel": "The Singularity Was Predicted for This Friday",
+  "gruppe": "stark",
+  "eng_7t": 66344,
+  "dauer_s": 495.0,
+  "ctr": "8.8",
+  "avp": "31.03",
+  "timing_quelle": "/mnt/project-files/scenario/film-singularity-friday/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 92.2,
+  "s10": 90.3,
+  "s30": 71.5,
+  "s60": 48.5,
+  "vo_ende_s": 478,
+  "halt_vo_ende": 16.1,
+  "ende": 10.0,
+  "einstieg": {
+   "hook": "Datums-Behauptung: „The singularity was predicted for this Friday.“ Formel aus Science 1960, „you were born ahead of schedule“.",
+   "versprechen": "„So what bent the first line? Whatever it was, it can help steer the second one.“",
+   "versprechen_t": "0:41",
+   "einloesung": "Erste Antwort „more choices“",
+   "einloesung_t": "1:55"
+  },
+  "abfaelle": [
+   {
+    "von_s": 40,
+    "bis_s": 64,
+    "von": "0:40",
+    "bis": "1:04",
+    "pp": 21.6,
+    "ueber_normal_pp": 7.8,
+    "steilster_schritt_s": 45,
+    "steilster_schritt_pp": 11.6,
+    "zitat": "„Whatever it was, it can help steer the second one.“",
+    "baustein": "Übergang Hook → Erklärung",
+    "vermutung": "Hook endet, der Film erklärt Bevölkerungswachstum („a loop“) statt KI; 11,6 pp in einem Schritt – größter Einzelabfall aller 8 starken Filme.",
+    "clips": []
+   },
+   {
+    "von_s": 455,
+    "bis_s": 480,
+    "von": "7:35",
+    "bis": "8:00",
+    "pp": 2.3,
+    "ueber_normal_pp": 1.8,
+    "steilster_schritt_s": 465,
+    "steilster_schritt_pp": 0.8,
+    "zitat": "„This Friday, the formula says infinity.“",
+    "baustein": "Abo-Aufruf Ende / Schluss",
+    "vermutung": "Abo-Aufruf bei 7:35, danach Schlussbild – normales Ende.",
+    "clips": []
+   },
+   {
+    "von_s": 312,
+    "bis_s": 337,
+    "von": "5:12",
+    "bis": "5:37",
+    "pp": 2.0,
+    "ueber_normal_pp": 1.2,
+    "steilster_schritt_s": 312,
+    "steilster_schritt_pp": 0.8,
+    "zitat": "„The first line bent when more choices reached billions of families.“",
+    "baustein": "Abo-Aufruf Mitte (≈5:00)",
+    "vermutung": "Abfall direkt nach „If you want that too, subscribe.“",
+    "clips": []
+   }
+  ],
+  "anstiege": [],
+  "loesungsteil": {
+   "start_s": 258,
+   "start": "4:18",
+   "einstieg_zitat": "So the measuring has to grow",
+   "halt_pct": 26.9,
+   "anteil_von_s30_pct": 38,
+   "beschreibung": "„See the road / Many hands / birthday rule“: messen, offen prüfen, viele Hände steuern."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     299
+    ],
+    "exzess": [
+     0.19
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.19,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     455
+    ],
+    "exzess": [
+     -0.43
+    ],
+    "ueber_p75": 0,
+    "mittel": -0.43,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     52,
+     125,
+     204,
+     258,
+     309,
+     390
+    ],
+    "exzess": [
+     -2.56,
+     0.83,
+     0.8,
+     0.25,
+     0.87,
+     -0.02
+    ],
+    "ueber_p75": 4,
+    "mittel": 0.03,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     67,
+     140,
+     192
+    ],
+    "exzess": [
+     -2.73,
+     1.04,
+     -0.42
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.7,
+    "anstieg": 0
+   },
+   "frage_n": 6
+  }
+ },
+ "20": {
+  "nr": 20,
+  "titel": "The First Generation That Won't Grow Old",
+  "gruppe": "stark",
+  "eng_7t": 48088,
+  "dauer_s": 632.0,
+  "ctr": "7.4",
+  "avp": "34.76",
+  "timing_quelle": "/mnt/project-files/scenario/film-altern/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 94.0,
+  "s10": 91.7,
+  "s30": 74.8,
+  "s60": 55.1,
+  "vo_ende_s": 625,
+  "halt_vo_ende": 20.5,
+  "ende": 15.9,
+  "einstieg": {
+   "hook": "Du-Behauptung: „You could be part of the first generation that won't grow old.“ Großeltern, erste Verjüngungs-Behandlung im Auge.",
+   "versprechen": "„If this works, who gets there in time?“",
+   "versprechen_t": "0:30",
+   "einloesung": "„It's a race“ + Uhr (3 → 12 Monate pro Jahr)",
+   "einloesung_t": "0:38"
+  },
+  "abfaelle": [
+   {
+    "von_s": 398,
+    "bis_s": 430,
+    "von": "6:38",
+    "bis": "7:10",
+    "pp": 3.9,
+    "ueber_normal_pp": 3.0,
+    "steilster_schritt_s": 404,
+    "steilster_schritt_pp": 3.1,
+    "zitat": "„But nine in ten drugs that reach a first human trial still fail.“",
+    "baustein": "Relativierung / Gegenstimme",
+    "vermutung": "Das Versprechen wird gedämpft (Skeptiker, Fehlschlag-Quote); kurz davor ein Anstieg bei „KI entwirft Medikamente“.",
+    "clips": [
+     "Q2"
+    ]
+   },
+   {
+    "von_s": 594,
+    "bis_s": 626,
+    "von": "9:54",
+    "bis": "10:26",
+    "pp": 2.9,
+    "ueber_normal_pp": 2.4,
+    "steilster_schritt_s": 619,
+    "steilster_schritt_pp": 1.5,
+    "zitat": "„That is what this channel is for… Want that too? Then subscribe.“",
+    "baustein": "Abo-Aufruf Ende",
+    "vermutung": "Letzter Satz ist der Abo-Aufruf – natürliches Ende.",
+    "clips": []
+   },
+   {
+    "von_s": 335,
+    "bis_s": 367,
+    "von": "5:35",
+    "bis": "6:07",
+    "pp": 3.2,
+    "ueber_normal_pp": 2.1,
+    "steilster_schritt_s": 348,
+    "steilster_schritt_pp": 1.2,
+    "zitat": "„The eye was the easy start… Next, the liver.“",
+    "baustein": "Abo-Aufruf Mitte (≈5:35)",
+    "vermutung": "Abfall direkt nach „Want that too? Then subscribe.“",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 392,
+    "zeit": "6:32",
+    "pp": 1.7,
+    "zitat": "„Artificial intelligence is coming at the illnesses too…“",
+    "vermutung": "KI (Titelthema des Kanals) kehrt nach langem Biologie-Teil zurück; Zitatkarte Q2. +1,7 pp, danach sofort der größte Abfall."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 496,
+   "start": "8:16",
+   "einstieg_zitat": "is a gene therapy",
+   "halt_pct": 25.3,
+   "anteil_von_s30_pct": 34,
+   "beschreibung": "Preis-Teil „a price tag, four decisions“ (Insulin-Patent, Patentpools, Pauschalpreis)."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     331
+    ],
+    "exzess": [
+     0.63
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.63,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     617
+    ],
+    "exzess": [
+     5.98
+    ],
+    "ueber_p75": 1,
+    "mittel": 5.98,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 7,
+    "zeiten": [
+     117,
+     167,
+     223,
+     285,
+     369,
+     429,
+     495
+    ],
+    "exzess": [
+     1.66,
+     -0.16,
+     -0.18,
+     -0.8,
+     -0.67,
+     -0.05,
+     0.22
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.0,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     242,
+     355,
+     435
+    ],
+    "exzess": [
+     0.67,
+     0.13,
+     -0.41
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.13,
+    "anstieg": 0
+   },
+   "frage_n": 5
+  }
+ },
+ "25": {
+  "nr": 25,
+  "titel": "AI Is Taking Jobs in This Order",
+  "gruppe": "stark",
+  "eng_7t": 28421,
+  "dauer_s": 662.0,
+  "ctr": "6.3",
+  "avp": "34.46",
+  "timing_quelle": "films/25-ai-is-taking-jobs-in-this-order/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 93.7,
+  "s10": 90.7,
+  "s30": 68.1,
+  "s60": 52.3,
+  "vo_ende_s": 652,
+  "halt_vo_ende": 18.2,
+  "ende": 11.7,
+  "einstieg": {
+   "hook": "„There will be a last human job.“ + Du-Aufgabe („Think of something you did at work last week“), Dominosteine.",
+   "versprechen": "„So which human job falls last? It's not the one you'd guess.“",
+   "versprechen_t": "0:19",
+   "einloesung": "Countdown startet „Number ten“ (1:17); Platz 1 bei 8:24",
+   "einloesung_t": "1:17"
+  },
+  "abfaelle": [
+   {
+    "von_s": 556,
+    "bis_s": 589,
+    "von": "9:16",
+    "bis": "9:49",
+    "pp": 4.5,
+    "ueber_normal_pp": 4.0,
+    "steilster_schritt_s": 569,
+    "steilster_schritt_pp": 1.1,
+    "zitat": "„It protects you from being the task that gets automated…“",
+    "baustein": "Lösungsteil-Liste nach aufgelöstem Countdown",
+    "vermutung": "Platz 1 ist verraten (8:24); die Fünf-Punkte-Liste danach hat keine offene Frage mehr.",
+    "clips": []
+   },
+   {
+    "von_s": 377,
+    "bis_s": 410,
+    "von": "6:17",
+    "bis": "6:50",
+    "pp": 4.4,
+    "ueber_normal_pp": 3.6,
+    "steilster_schritt_s": 377,
+    "steilster_schritt_pp": 3.2,
+    "zitat": "„A.I. can already explain anything, at any hour, in any language.“",
+    "baustein": "Sprungziel nach Frage (Platz 5)",
+    "vermutung": "Unmittelbar davor +2,4 pp bei „what's left that they can't touch?“ – Zuspringer landen hier und gehen wieder.",
+    "clips": []
+   },
+   {
+    "von_s": 616,
+    "bis_s": 649,
+    "von": "10:16",
+    "bis": "10:49",
+    "pp": 3.8,
+    "ueber_normal_pp": 3.4,
+    "steilster_schritt_s": 636,
+    "steilster_schritt_pp": 1.1,
+    "zitat": "„So the last human job isn't waiting at the end of the row.“",
+    "baustein": "Schluss (Gates-Clip, Jakob-O-Ton, Abo)",
+    "vermutung": "Normales Ende.",
+    "clips": [
+     "J6"
+    ]
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 371,
+    "zeit": "6:11",
+    "pp": 2.4,
+    "zitat": "„what's left that they can't touch? Number five.“",
+    "vermutung": "Frage + nächster Platz im Countdown (+2,4)."
+   },
+   {
+    "zeit_s": 503,
+    "zeit": "8:23",
+    "pp": 1.8,
+    "zitat": "„So what's left when even the doing is gone?“",
+    "vermutung": "Frage direkt vor Platz 1 (+1,8)."
+   },
+   {
+    "zeit_s": 364,
+    "zeit": "6:04",
+    "pp": 1.2,
+    "zitat": "„So far, the data shows fewer hires, not mass layoffs.“",
+    "vermutung": "Vor der Frage zu Platz 5 (+1,2)."
+   },
+   {
+    "zeit_s": 232,
+    "zeit": "3:52",
+    "pp": 0.8,
+    "zitat": "„Surely the creative work is safe?“",
+    "vermutung": "Frage + Platz 7 (+0,8)."
+   },
+   {
+    "zeit_s": 73,
+    "zeit": "1:13",
+    "pp": 0.8,
+    "zitat": "„And yet, he's still here. Ten kinds of work.“",
+    "vermutung": "Countdown-Ankündigung (+0,8)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 547,
+   "start": "9:07",
+   "einstieg_zitat": "So how do you stay on the right side",
+   "halt_pct": 29.8,
+   "anteil_von_s30_pct": 44,
+   "beschreibung": "„Wie bleibst du auf der richtigen Seite“: Urteil, Anleiten, Vertrauen, Hände+Kopf, Lernen in Stufen."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     323
+    ],
+    "exzess": [
+     1.82
+    ],
+    "ueber_p75": 1,
+    "mittel": 1.82,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     646
+    ],
+    "exzess": [
+     5.85
+    ],
+    "ueber_p75": 1,
+    "mittel": 5.85,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 5,
+    "zeiten": [
+     75,
+     233,
+     373,
+     505,
+     547
+    ],
+    "exzess": [
+     -3.68,
+     -0.32,
+     1.0,
+     -1.62,
+     -0.0
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.92,
+    "anstieg": 3
+   },
+   "clip": {
+    "n": 7,
+    "zeiten": [
+     108,
+     146,
+     241,
+     254,
+     312,
+     439,
+     488
+    ],
+    "exzess": [
+     -0.11,
+     0.36,
+     1.28,
+     1.02,
+     0.36,
+     -0.47,
+     -0.74
+    ],
+    "ueber_p75": 2,
+    "mittel": 0.24,
+    "anstieg": 0
+   },
+   "frage_n": 8
+  }
+ },
+ "23": {
+  "nr": 23,
+  "titel": "A Day in 2037 With Superintelligence",
+  "gruppe": "stark",
+  "eng_7t": 25375,
+  "dauer_s": 620.0,
+  "ctr": "7.3",
+  "avp": "40.34",
+  "timing_quelle": "/mnt/project-files/scenario/film-erster-tag/2037/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 96.6,
+  "s10": 92.7,
+  "s30": 78.4,
+  "s60": 66.5,
+  "vo_ende_s": 604,
+  "halt_vo_ende": 20.2,
+  "ende": 12.6,
+  "einstieg": {
+   "hook": "Du-Szene: „Your twenty thirty-seven has already started.“ 6:15 Uhr, Klinik meldet Fund im Scan – früh genug.",
+   "versprechen": "„So why did it go well?“",
+   "versprechen_t": "0:27",
+   "einloesung": "Frage kehrt wörtlich beim Abendessen zurück (5:22), Antworten ab 6:17",
+   "einloesung_t": "5:22"
+  },
+  "abfaelle": [
+   {
+    "von_s": 304,
+    "bis_s": 335,
+    "von": "5:04",
+    "bis": "5:35",
+    "pp": 4.7,
+    "ueber_normal_pp": 3.1,
+    "steilster_schritt_s": 329,
+    "steilster_schritt_pp": 3.0,
+    "zitat": "„‚Why did it go well?‘ she reads. Then she looks up.“",
+    "baustein": "Wechsel Alltagsszenen → Erklär-Dialog",
+    "vermutung": "Kernfrage wird gestellt (+1,1 pp kurz davor), danach beginnt Erklärung – wer nur die Szenen wollte, geht.",
+    "clips": []
+   },
+   {
+    "von_s": 558,
+    "bis_s": 589,
+    "von": "9:18",
+    "bis": "9:49",
+    "pp": 1.9,
+    "ueber_normal_pp": 1.3,
+    "steilster_schritt_s": 558,
+    "steilster_schritt_pp": 0.6,
+    "zitat": "„She fell asleep halfway through a question about what's inside a black hole.“",
+    "baustein": "Schluss (Tagesende)",
+    "vermutung": "Ende angekündigt durch Uhrzeit 22:30.",
+    "clips": []
+   },
+   {
+    "von_s": 453,
+    "bis_s": 484,
+    "von": "7:33",
+    "bis": "8:04",
+    "pp": 2.2,
+    "ueber_normal_pp": 1.3,
+    "steilster_schritt_s": 465,
+    "steilster_schritt_pp": 0.6,
+    "zitat": "„So towns and countries bought it for everyone, the way they once built libraries.“",
+    "baustein": "Politik-Erklärung im Dialog",
+    "vermutung": "Erklärteil mit Finanzierung/Politik; kleiner Abfall.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 322,
+    "zeit": "5:22",
+    "pp": 1.1,
+    "zitat": "„One question, and her tutor wouldn't answer it.“",
+    "vermutung": "Rückkehr der Hook-Frage – vermutlich Zuspringer."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 377,
+   "start": "6:17",
+   "einstieg_zitat": "Because people got stubborn",
+   "halt_pct": 33.1,
+   "anteil_von_s30_pct": 42,
+   "beschreibung": "Frage „Why did it go well?“ ab 5:06 (40 %), erste Antwort 6:17. Ganzer Film ist positives Szenario."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     295
+    ],
+    "exzess": [
+     0.18
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.18,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     594
+    ],
+    "exzess": [
+     2.59
+    ],
+    "ueber_p75": 1,
+    "mittel": 2.59,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     81,
+     127,
+     189,
+     239,
+     306,
+     552
+    ],
+    "exzess": [
+     -0.57,
+     -0.57,
+     -0.33,
+     -0.03,
+     1.06,
+     -0.25
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.12,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     351,
+     436,
+     496
+    ],
+    "exzess": [
+     -0.6,
+     -0.38,
+     -0.17
+    ],
+    "ueber_p75": 0,
+    "mittel": -0.38,
+    "anstieg": 0
+   },
+   "frage_n": 8
+  }
+ },
+ "71": {
+  "nr": 71,
+  "titel": "MIT's 12 Possible Endings for AI",
+  "gruppe": "stark",
+  "eng_7t": 23253,
+  "dauer_s": 707.0,
+  "ctr": "5.2",
+  "avp": "46.25",
+  "timing_quelle": "films/71-max-tegmarks-12-endings-for-ai/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 94.9,
+  "s10": 92.4,
+  "s30": 75.0,
+  "s60": 68.2,
+  "vo_ende_s": 688,
+  "halt_vo_ende": 24.9,
+  "ende": 14.2,
+  "einstieg": {
+   "hook": "„Max Tegmark wrote down twelve endings for AI. You will wake up in one of them.“ Drei Kurz-Morgen.",
+   "versprechen": "„So which ending are we heading for?“",
+   "versprechen_t": "0:15",
+   "einloesung": "Countdown beginnt „Start with the worst“ (0:53); Antwort 9:52",
+   "einloesung_t": "0:53"
+  },
+  "abfaelle": [
+   {
+    "von_s": 650,
+    "bis_s": 686,
+    "von": "10:50",
+    "bis": "11:26",
+    "pp": 4.6,
+    "ueber_normal_pp": 4.0,
+    "steilster_schritt_s": 679,
+    "steilster_schritt_pp": 1.5,
+    "zitat": "„It's being decided this year.“",
+    "baustein": "Schluss (Tegmark-Clip, Abo)",
+    "vermutung": "Normales Ende.",
+    "clips": []
+   },
+   {
+    "von_s": 594,
+    "bis_s": 629,
+    "von": "9:54",
+    "bis": "10:29",
+    "pp": 4.3,
+    "ueber_normal_pp": 3.6,
+    "steilster_schritt_s": 601,
+    "steilster_schritt_pp": 1.4,
+    "zitat": "„After July's breakout, OpenAI's Sam Altman said:“",
+    "baustein": "Lösungsteil nach aufgelöstem Countdown + O-Ton",
+    "vermutung": "Platz 1 ist gezeigt (8:47); „Schalter“-Teil mit Altman-Clip hat keine offene Liste mehr.",
+    "clips": [
+     "C5"
+    ]
+   },
+   {
+    "von_s": 304,
+    "bis_s": 339,
+    "von": "5:04",
+    "bis": "5:39",
+    "pp": 4.8,
+    "ueber_normal_pp": 3.2,
+    "steilster_schritt_s": 304,
+    "steilster_schritt_pp": 3.4,
+    "zitat": "„Tegmark's name for that: the Enslaved God.“",
+    "baustein": "Wechsel dunkle → helle Enden + Abo-Aufruf Mitte (5:37)",
+    "vermutung": "„That was the dark end of the list“ schließt eine Etappe; der Abo-Aufruf folgt 30 s später.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 452,
+    "zeit": "7:32",
+    "pp": 1.0,
+    "zitat": "„And that chip tracking from the surveillance ending?“",
+    "vermutung": "Rückverweis auf früheres Ende (+1,0)."
+   },
+   {
+    "zeit_s": 297,
+    "zeit": "4:57",
+    "pp": 0.6,
+    "zitat": "„From here on, you live. The question is how.“",
+    "vermutung": "Etappenwechsel mit neuem Versprechen (+0,6)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 593,
+   "start": "9:53",
+   "einstieg_zitat": "No single one yet",
+   "halt_pct": 36.6,
+   "anteil_von_s30_pct": 49,
+   "beschreibung": "„Schalter“: Tempo, Chips, gemeinsame Regeln, Besitz – plus Rat „Ask which ending it pushes us toward“. Bestes Ende bereits ab 8:47 (39 %)."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     337
+    ],
+    "exzess": [
+     0.31
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.31,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     679
+    ],
+    "exzess": [
+     5.29
+    ],
+    "ueber_p75": 1,
+    "mittel": 5.29,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 13,
+    "zeiten": [
+     54,
+     157,
+     184,
+     210,
+     257,
+     301,
+     349,
+     376,
+     412,
+     459,
+     485,
+     535,
+     590
+    ],
+    "exzess": [
+     -4.23,
+     0.67,
+     0.49,
+     0.08,
+     -0.1,
+     2.36,
+     0.42,
+     -0.21,
+     0.18,
+     1.11,
+     0.41,
+     -0.26,
+     1.33
+    ],
+    "ueber_p75": 7,
+    "mittel": 0.17,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     129,
+     280,
+     603
+    ],
+    "exzess": [
+     0.01,
+     -1.01,
+     0.95
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.02,
+    "anstieg": 0
+   },
+   "frage_n": 16
+  }
+ },
+ "31": {
+  "nr": 31,
+  "titel": "Superhuman AI Is Coming Next Year",
+  "gruppe": "stark",
+  "eng_7t": 18612,
+  "dauer_s": 665.0,
+  "ctr": "5.5",
+  "avp": "36.7",
+  "timing_quelle": "films/31-superhuman-ai-is-coming-next-year/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 94.8,
+  "s10": 91.5,
+  "s30": 73.0,
+  "s60": 61.8,
+  "vo_ende_s": 646,
+  "halt_vo_ende": 22.0,
+  "ende": 14.1,
+  "einstieg": {
+   "hook": "Du-Behauptung: „You may be using one of the last A.I. models designed by human minds.“ 9 von 10 Code-Änderungen von KI.",
+   "versprechen": "„how close is A.I. to building its successor with no one at the controls?“",
+   "versprechen_t": "0:28",
+   "einloesung": "Sofort Teilantwort („Close enough … 2027“), Leiter ab 0:58, Bilanz 10:01",
+   "einloesung_t": "0:30"
+  },
+  "abfaelle": [
+   {
+    "von_s": 332,
+    "bis_s": 366,
+    "von": "5:32",
+    "bis": "6:06",
+    "pp": 4.4,
+    "ueber_normal_pp": 3.1,
+    "steilster_schritt_s": 332,
+    "steilster_schritt_pp": 3.7,
+    "zitat": "„Tao Lin again, the Anthropic researcher, asked what people most need to understand:“",
+    "baustein": "Langer Interview-Clip (33 s)",
+    "vermutung": "Längster O-Ton der Stichprobe, Sprecher wenig bekannt; davor zwei kleine Anstiege.",
+    "clips": [
+     "T1a"
+    ]
+   },
+   {
+    "von_s": 219,
+    "bis_s": 253,
+    "von": "3:39",
+    "bis": "4:13",
+    "pp": 5.1,
+    "ueber_normal_pp": 2.9,
+    "steilster_schritt_s": 233,
+    "steilster_schritt_pp": 1.5,
+    "zitat": "„that decides one thing: how much time is left to agree on the rules.“",
+    "baustein": "Abo-Aufruf Mitte (3:36) + Messmethoden-Erklärung",
+    "vermutung": "Abo-Aufruf, dann Evaluatoren/Verdopplungszeiten.",
+    "clips": []
+   },
+   {
+    "von_s": 612,
+    "bis_s": 645,
+    "von": "10:12",
+    "bis": "10:45",
+    "pp": 2.0,
+    "ueber_normal_pp": 1.5,
+    "steilster_schritt_s": 638,
+    "steilster_schritt_pp": 0.6,
+    "zitat": "„That's the last rung. And it's still ours.“",
+    "baustein": "Schluss/Abo",
+    "vermutung": "Normales Ende.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 319,
+    "zeit": "5:19",
+    "pp": 1.1,
+    "zitat": "„Their date marks one machine: a superhuman A.I. researcher.“",
+    "vermutung": "Titel-Versprechen wird konkret (+1,1, dann +0,9)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 500,
+   "start": "8:20",
+   "einstieg_zitat": "So who holds the last rung",
+   "halt_pct": 27.9,
+   "anteil_von_s30_pct": 38,
+   "beschreibung": "Monitor, externe Prüfer, vorher vereinbarter Stopp, „who can call a stop?“ an Abgeordnete."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     216
+    ],
+    "exzess": [
+     0.9
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.9,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     640
+    ],
+    "exzess": [
+     3.36
+    ],
+    "ueber_p75": 1,
+    "mittel": 3.36,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 8,
+    "zeiten": [
+     58,
+     117,
+     158,
+     228,
+     295,
+     423,
+     505,
+     601
+    ],
+    "exzess": [
+     -2.38,
+     0.15,
+     0.29,
+     1.29,
+     -0.68,
+     -0.08,
+     0.84,
+     -1.24
+    ],
+    "ueber_p75": 3,
+    "mittel": -0.23,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 4,
+    "zeiten": [
+     80,
+     327,
+     367,
+     544
+    ],
+    "exzess": [
+     -1.5,
+     2.74,
+     -0.75,
+     -0.31
+    ],
+    "ueber_p75": 1,
+    "mittel": 0.04,
+    "anstieg": 0
+   },
+   "frage_n": 14
+  }
+ },
+ "79": {
+  "nr": 79,
+  "titel": "Your Life in 2050 If We Get AI Wrong",
+  "gruppe": "stark",
+  "eng_7t": 15854,
+  "dauer_s": 655.0,
+  "ctr": "7.2",
+  "avp": "43.58",
+  "timing_quelle": "films/79-your-life-in-2050-if-we-get-ai-wrong/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 95.7,
+  "s10": 92.4,
+  "s30": 77.1,
+  "s60": 68.4,
+  "vo_ende_s": 638,
+  "halt_vo_ende": 19.9,
+  "ende": 13.1,
+  "einstieg": {
+   "hook": "Du-Szene: „This is your life in twenty fifty. If we get A.I. wrong.“ Leere Straße, Wecker auf der Fahrbahn.",
+   "versprechen": "„So how does a street like yours end up empty?“",
+   "versprechen_t": "0:30",
+   "einloesung": "Sofort „Through a bet“ – Revolver, 1 von 6; vier Wege ab 2:01",
+   "einloesung_t": "0:38"
+  },
+  "abfaelle": [
+   {
+    "von_s": 603,
+    "bis_s": 635,
+    "von": "10:03",
+    "bis": "10:35",
+    "pp": 9.6,
+    "ueber_normal_pp": 9.0,
+    "steilster_schritt_s": 616,
+    "steilster_schritt_pp": 3.8,
+    "zitat": "„Want to learn how films like this are made? The waitlist is in the pinned…“",
+    "baustein": "Abo-Aufruf + Kurs-Warteliste + Teaser auf #74",
+    "vermutung": "Block aus Abo (1,3 pp), Warteliste (1,9 pp) und Teaser (3,8 pp im Schritt danach) – größter Spät-Abfall aller starken Filme; vom Filmende nicht trennbar.",
+    "clips": []
+   },
+   {
+    "von_s": 400,
+    "bis_s": 432,
+    "von": "6:40",
+    "bis": "7:12",
+    "pp": 4.8,
+    "ueber_normal_pp": 3.7,
+    "steilster_schritt_s": 400,
+    "steilster_schritt_pp": 3.9,
+    "zitat": "„Elon Musk has put the chance of annihilation at about twenty percent.“",
+    "baustein": "Kapitelwechsel zu Akteuren + O-Ton",
+    "vermutung": "Vom Szenario zu „wer hält den Revolver“; davor +1,3 pp bei einer Frage.",
+    "clips": []
+   },
+   {
+    "von_s": 570,
+    "bis_s": 603,
+    "von": "9:30",
+    "bis": "10:03",
+    "pp": 2.4,
+    "ueber_normal_pp": 1.8,
+    "steilster_schritt_s": 583,
+    "steilster_schritt_pp": 0.6,
+    "zitat": "„One bullet in six. Nobody asked you to sit at the table.“",
+    "baustein": "Schluss: Rückkehr in die Gegenwart",
+    "vermutung": "Appell-Teil („your work, your vote, your voice“).",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 393,
+    "zeit": "6:33",
+    "pp": 1.3,
+    "zitat": "„So why would anyone keep spinning the cylinder?“",
+    "vermutung": "Frage-Cliffhanger (+1,3), danach steilster Einzelschritt (3,9 pp)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 512,
+   "start": "8:32",
+   "einstieg_zitat": "Now look at the revolver again",
+   "halt_pct": 34.4,
+   "anteil_von_s30_pct": 45,
+   "beschreibung": "„Five chambers are empty“, nicht abdrücken, 77 % für Verlangsamung, Gegenwart."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     264
+    ],
+    "exzess": [
+     0.2
+    ],
+    "ueber_p75": 0,
+    "mittel": 0.2,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     604
+    ],
+    "exzess": [
+     2.02
+    ],
+    "ueber_p75": 1,
+    "mittel": 2.02,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     121,
+     204,
+     276,
+     320,
+     398,
+     512
+    ],
+    "exzess": [
+     -0.18,
+     0.17,
+     0.42,
+     -0.16,
+     3.33,
+     -0.26
+    ],
+    "ueber_p75": 2,
+    "mittel": 0.56,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 5,
+    "zeiten": [
+     85,
+     177,
+     348,
+     408,
+     463
+    ],
+    "exzess": [
+     -0.06,
+     -0.55,
+     0.16,
+     0.23,
+     0.25
+    ],
+    "ueber_p75": 0,
+    "mittel": 0.01,
+    "anstieg": 0
+   },
+   "frage_n": 12
+  }
+ },
+ "2": {
+  "nr": 2,
+  "titel": "The Plan to Give Everyone a Share of AI",
+  "gruppe": "schwach",
+  "eng_7t": 324,
+  "dauer_s": 530.0,
+  "ctr": "4.1",
+  "avp": "43.64",
+  "timing_quelle": "/mnt/project-files/scenario/film-05-share/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 96.3,
+  "s10": 87.7,
+  "s30": 70.2,
+  "s60": 54.6,
+  "vo_ende_s": 523,
+  "halt_vo_ende": 32.6,
+  "ende": 27.8,
+  "einstieg": {
+   "hook": "Du-Szene: „Your phone buzzes. Not a bill. Not a paycheck. A share.“ Anthropic-Zusage, Musk-Versprechen.",
+   "versprechen": "„Let me show you how it could reach every person on Earth. With a plan…“",
+   "versprechen_t": "0:28",
+   "einloesung": "„So here's the plan.“ erst bei 4:30",
+   "einloesung_t": "4:30"
+  },
+  "abfaelle": [
+   {
+    "von_s": 32,
+    "bis_s": 58,
+    "von": "0:32",
+    "bis": "0:58",
+    "pp": 14.2,
+    "ueber_normal_pp": 7.2,
+    "steilster_schritt_s": 42,
+    "steilster_schritt_pp": 5.9,
+    "zitat": "„That slice can climb as its value climbs, if its board agrees.“",
+    "baustein": "Hook → Erklärung mit Einschränkungen",
+    "vermutung": "Konditionale Details („if its board agrees“, „promises, not contracts“) statt Plan; 5,9 pp in einem Schritt.",
+    "clips": []
+   },
+   {
+    "von_s": 498,
+    "bis_s": 525,
+    "von": "8:18",
+    "bis": "8:45",
+    "pp": 4.4,
+    "ueber_normal_pp": 4.0,
+    "steilster_schritt_s": 519,
+    "steilster_schritt_pp": 2.2,
+    "zitat": "„We just have to agree, now, how to share what's coming.“",
+    "baustein": "Schluss",
+    "vermutung": "Normales Ende (kein Abo-Aufruf).",
+    "clips": []
+   },
+   {
+    "von_s": 270,
+    "bis_s": 297,
+    "von": "4:30",
+    "bis": "4:57",
+    "pp": 3.9,
+    "ueber_normal_pp": 3.2,
+    "steilster_schritt_s": 270,
+    "steilster_schritt_pp": 2.2,
+    "zitat": "„So here's the plan. Plant a share for everyone, now…“",
+    "baustein": "Beginn Lösungsteil, Sprungziel",
+    "vermutung": "Davor +1,4 pp – Zuspringer landen beim Plan und gehen wieder.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 265,
+    "zeit": "4:25",
+    "pp": 1.4,
+    "zitat": "„Not each of us. All of us, together.“",
+    "vermutung": "Pointe vor dem Plan (+1,4)."
+   },
+   {
+    "zeit_s": 403,
+    "zeit": "6:43",
+    "pp": 1.0,
+    "zitat": "„Only the people of one rich country? Step three: harvest.“",
+    "vermutung": "Frage + nächste Stufe (+1,0)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 270,
+   "start": "4:30",
+   "einstieg_zitat": "So here's the plan",
+   "halt_pct": 44.7,
+   "anteil_von_s30_pct": 64,
+   "beschreibung": "Pflanzen – wachsen – ernten (Fonds, gleicher Anteil für alle)."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     72,
+     121,
+     216,
+     270,
+     356,
+     405
+    ],
+    "exzess": [
+     -2.57,
+     0.3,
+     0.02,
+     2.66,
+     -0.67,
+     -0.65
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.15,
+    "anstieg": 1
+   },
+   "clip": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "frage_n": 4
+  }
+ },
+ "65": {
+  "nr": 65,
+  "titel": "AI Can Now Call You in Your Mom's Voice",
+  "gruppe": "schwach",
+  "eng_7t": 368,
+  "dauer_s": 611.0,
+  "ctr": "2.1",
+  "avp": "32.92",
+  "timing_quelle": "films/65-ai-can-now-call-you-in-your-moms-voice/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 98.8,
+  "s10": 92.4,
+  "s30": 66.5,
+  "s60": 56.0,
+  "vo_ende_s": 594,
+  "halt_vo_ende": 20.9,
+  "ende": 12.2,
+  "einstieg": {
+   "hook": "Titel als erster Satz: „A.I. can now call you and sound exactly like your mom.“ 8 Mrd. Verluste, Du-Szene am Ende.",
+   "versprechen": "„So what still protects your mother?“",
+   "versprechen_t": "0:21",
+   "einloesung": "„five steps … One, it cannot“ (0:55), Schritt 1 ab 0:59; Schritt 5 ab 6:39",
+   "einloesung_t": "0:59"
+  },
+  "abfaelle": [
+   {
+    "von_s": 214,
+    "bis_s": 244,
+    "von": "3:34",
+    "bis": "4:04",
+    "pp": 6.1,
+    "ueber_normal_pp": 4.4,
+    "steilster_schritt_s": 214,
+    "steilster_schritt_pp": 4.9,
+    "zitat": "„In Canada, a woman in her eighties saw her prime minister in a video…“",
+    "baustein": "Kapitelwechsel Schritt 3 (Fall-Beispiel)",
+    "vermutung": "Davor zweimal +1,0 pp („And they take a third step“) – Sprungziel; danach Fallgeschichte.",
+    "clips": []
+   },
+   {
+    "von_s": 464,
+    "bis_s": 495,
+    "von": "7:44",
+    "bis": "8:15",
+    "pp": 3.2,
+    "ueber_normal_pp": 2.5,
+    "steilster_schritt_s": 464,
+    "steilster_schritt_pp": 2.2,
+    "zitat": "„That's a lobby speaking, so test it.“",
+    "baustein": "O-Ton Bankenverband + Bank-Details",
+    "vermutung": "Formular-/Bank-Bürokratie; davor +1,7 pp beim Clip.",
+    "clips": [
+     "S2"
+    ]
+   },
+   {
+    "von_s": 532,
+    "bis_s": 562,
+    "von": "8:52",
+    "bis": "9:22",
+    "pp": 2.4,
+    "ueber_normal_pp": 1.9,
+    "steilster_schritt_s": 538,
+    "steilster_schritt_pp": 1.0,
+    "zitat": "„If that holds up, it is an early glimpse of superintelligence…“",
+    "baustein": "Exkurs Studie",
+    "vermutung": "Exkurs weg vom Mutter-Szenario.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 458,
+    "zeit": "7:38",
+    "pp": 1.7,
+    "zitat": "„The banks' own lobby group told the same Senate hearing…“",
+    "vermutung": "O-Ton-Ankündigung (+1,7)."
+   },
+   {
+    "zeit_s": 202,
+    "zeit": "3:22",
+    "pp": 1.0,
+    "zitat": "„And still, the panicked call is not where the biggest losses are.“",
+    "vermutung": "Wendung + „third step“ (+1,0 zweimal)."
+   },
+   {
+    "zeit_s": 562,
+    "zeit": "9:22",
+    "pp": 1.0,
+    "zitat": "„And then the same for yourself.“",
+    "vermutung": "Rückkehr zur Du-Schlussszene (+1,0)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 490,
+   "start": "8:10",
+   "einstieg_zitat": "Because a copy needs an original",
+   "halt_pct": 26.6,
+   "anteil_von_s30_pct": 40,
+   "beschreibung": "Schutz-Schritte laufen ab 0:59 (56 %); Synthese „trust has to move … to what you have agreed“ ab 8:09."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     271
+    ],
+    "exzess": [
+     -0.5
+    ],
+    "ueber_p75": 0,
+    "mittel": -0.5,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     586
+    ],
+    "exzess": [
+     2.97
+    ],
+    "ueber_p75": 1,
+    "mittel": 2.97,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     59,
+     137,
+     210,
+     282,
+     399,
+     490
+    ],
+    "exzess": [
+     -1.08,
+     0.97,
+     3.39,
+     1.75,
+     0.75,
+     0.26
+    ],
+    "ueber_p75": 4,
+    "mittel": 1.0,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 4,
+    "zeiten": [
+     70,
+     314,
+     382,
+     456
+    ],
+    "exzess": [
+     0.69,
+     -1.25,
+     -1.05,
+     0.23
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.34,
+    "anstieg": 2
+   },
+   "frage_n": 7
+  }
+ },
+ "17": {
+  "nr": 17,
+  "titel": "The Rules Written for an AI's Mind",
+  "gruppe": "schwach",
+  "eng_7t": 375,
+  "dauer_s": 583.0,
+  "ctr": "2.2",
+  "avp": "45.52",
+  "timing_quelle": "/mnt/project-files/scenario/film-verfassung/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 95.2,
+  "s10": 92.5,
+  "s30": 72.0,
+  "s60": 63.8,
+  "vo_ende_s": 567,
+  "halt_vo_ende": 34.4,
+  "ende": 26.1,
+  "einstieg": {
+   "hook": "Thema statt Behauptung: „This is Claude's constitution … In ten minutes.“ „these pages aren't for you“.",
+   "versprechen": "„Can you give a mind good values... with words?“",
+   "versprechen_t": "0:23",
+   "einloesung": "Antwort „Partly.“ erst bei 8:28; Beispiele ab 0:32",
+   "einloesung_t": "8:28"
+  },
+  "abfaelle": [
+   {
+    "von_s": 315,
+    "bis_s": 344,
+    "von": "5:15",
+    "bis": "5:44",
+    "pp": 3.4,
+    "ueber_normal_pp": 2.3,
+    "steilster_schritt_s": 315,
+    "steilster_schritt_pp": 2.1,
+    "zitat": "„What happens in a real test?“",
+    "baustein": "Kapitelwechsel (Dokument → Experiment)",
+    "vermutung": "Neues Kapitel L6 mit Versuchsaufbau.",
+    "clips": []
+   },
+   {
+    "von_s": 204,
+    "bis_s": 233,
+    "von": "3:24",
+    "bis": "3:53",
+    "pp": 3.0,
+    "ueber_normal_pp": 1.3,
+    "steilster_schritt_s": 204,
+    "steilster_schritt_pp": 1.1,
+    "zitat": "„Grabbing power illegitimately used to need many hands.“",
+    "baustein": "Erklärung (historisches Prinzip)",
+    "vermutung": "Abstrakte Begründung.",
+    "clips": []
+   },
+   {
+    "von_s": 385,
+    "bis_s": 414,
+    "von": "6:25",
+    "bis": "6:54",
+    "pp": 1.8,
+    "ueber_normal_pp": 1.0,
+    "steilster_schritt_s": 385,
+    "steilster_schritt_pp": 0.7,
+    "zitat": "„It forced a choice between failing and causing harm.“",
+    "baustein": "Relativierung",
+    "vermutung": "Einschränkungen der eigenen Tests.",
+    "clips": []
+   }
+  ],
+  "anstiege": [],
+  "loesungsteil": {
+   "start_s": 468,
+   "start": "7:48",
+   "einstieg_zitat": "Could the rules be written differently",
+   "halt_pct": 36.6,
+   "anteil_von_s30_pct": 51,
+   "beschreibung": "Andere Regelwerke, Bürgerbeteiligung, „Paper alone isn't enough“."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 7,
+    "zeiten": [
+     56,
+     117,
+     173,
+     229,
+     315,
+     421,
+     509
+    ],
+    "exzess": [
+     -4.82,
+     -0.34,
+     -1.11,
+     0.17,
+     2.39,
+     -0.12,
+     -0.33
+    ],
+    "ueber_p75": 1,
+    "mittel": -0.59,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "frage_n": 24
+  }
+ },
+ "7": {
+  "nr": 7,
+  "titel": "AI Is About to Hit the Limits of Physics",
+  "gruppe": "schwach",
+  "eng_7t": 479,
+  "dauer_s": 729.0,
+  "ctr": "3.4",
+  "avp": "39.98",
+  "timing_quelle": "/mnt/project-files/scenario/film-ueberfluss/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 93.1,
+  "s10": 88.6,
+  "s30": 69.4,
+  "s60": 63.4,
+  "vo_ende_s": 700,
+  "halt_vo_ende": 25.6,
+  "ende": 13.1,
+  "einstieg": {
+   "hook": "Abstrakte Frage: „Can superintelligence grow forever?“ – nur 28 gesprochene Wörter in 30 s (Tesla-Clip ab 0:16).",
+   "versprechen": "„What can grow forever, and what can't?“ + „In the next ten minutes: …“",
+   "versprechen_t": "0:41",
+   "einloesung": "„First, the wall.“",
+   "einloesung_t": "0:56"
+  },
+  "abfaelle": [
+   {
+    "von_s": 634,
+    "bis_s": 671,
+    "von": "10:34",
+    "bis": "11:11",
+    "pp": 4.0,
+    "ueber_normal_pp": 3.4,
+    "steilster_schritt_s": 634,
+    "steilster_schritt_pp": 1.7,
+    "zitat": "„Picture it for yourself. A warm home. Food on the table.“",
+    "baustein": "Du-Szene im Lösungsteil, kurz vor Ende",
+    "vermutung": "Bild bleibt allgemein; Ende spürbar nah.",
+    "clips": []
+   },
+   {
+    "von_s": 335,
+    "bis_s": 372,
+    "von": "5:35",
+    "bis": "6:12",
+    "pp": 4.0,
+    "ueber_normal_pp": 2.7,
+    "steilster_schritt_s": 335,
+    "steilster_schritt_pp": 3.8,
+    "zitat": "„Which leaves us with a puzzle.“",
+    "baustein": "Kapitelwechsel nach Sprungziel",
+    "vermutung": "Davor +4,0 pp bei „Tesla builds some of those batteries“ – größter Anstieg der Stichprobe; Zuspringer gehen danach.",
+    "clips": []
+   },
+   {
+    "von_s": 445,
+    "bis_s": 481,
+    "von": "7:25",
+    "bis": "8:01",
+    "pp": 2.9,
+    "ueber_normal_pp": 2.1,
+    "steilster_schritt_s": 445,
+    "steilster_schritt_pp": 1.2,
+    "zitat": "„One planetary limit after another gives way.“",
+    "baustein": "Metaphern-Szenario (Ofen/Ring)",
+    "vermutung": "Abstraktes Gedankenspiel.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 328,
+    "zeit": "5:28",
+    "pp": 4.0,
+    "zitat": "„And Tesla builds some of those batteries. So the goal is right.“",
+    "vermutung": "Tesla/Musk-Bezug als Sprungziel (+4,0)."
+   },
+   {
+    "zeit_s": 182,
+    "zeit": "3:02",
+    "pp": 1.2,
+    "zitat": "„But it shows something real. Our appetite has a ceiling.“",
+    "vermutung": "Kern-Erkenntnis (+1,2)."
+   },
+   {
+    "zeit_s": 401,
+    "zeit": "6:41",
+    "pp": 1.0,
+    "zitat": "„thirty-two countries grew their economies and cut the emissions…“",
+    "vermutung": "Gute Nachricht mit Zahl (+1,0)."
+   },
+   {
+    "zeit_s": 430,
+    "zeit": "7:10",
+    "pp": 1.0,
+    "zitat": "„So picture the same world in twenty sixty.“",
+    "vermutung": "Szenario-Ankündigung (+1,0)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 452,
+   "start": "7:32",
+   "einstieg_zitat": "In the second, abundance flows",
+   "halt_pct": 38.4,
+   "anteil_von_s30_pct": 55,
+   "beschreibung": "„Ring“-Version 7:31, Antworten auf die vier Karten ab 7:57 (37 %)."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 6,
+    "zeiten": [
+     75,
+     135,
+     190,
+     335,
+     429,
+     478
+    ],
+    "exzess": [
+     1.31,
+     -1.32,
+     2.02,
+     2.69,
+     -2.42,
+     -0.74
+    ],
+    "ueber_p75": 3,
+    "mittel": 0.26,
+    "anstieg": 2
+   },
+   "clip": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "frage_n": 13
+  }
+ },
+ "9": {
+  "nr": 9,
+  "titel": "One Person With AI Now Does the Work of a Company",
+  "gruppe": "schwach",
+  "eng_7t": 533,
+  "dauer_s": 617.0,
+  "ctr": "3.6",
+  "avp": "37.15",
+  "timing_quelle": "films/09-one-person-with-ai/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 95.3,
+  "s10": 91.4,
+  "s30": 72.1,
+  "s60": 54.3,
+  "vo_ende_s": 596,
+  "halt_vo_ende": 25.1,
+  "ende": 15.2,
+  "einstieg": {
+   "hook": "Trend-Aussage ohne Du: „A.I.-native companies are rising.“ + Gliederung „Organ by organ“.",
+   "versprechen": "„How is that even possible?“ + „the one question that decides who gets to have one“",
+   "versprechen_t": "0:17",
+   "einloesung": "„First, the memory.“; die Kernfrage erst 5:33",
+   "einloesung_t": "0:34"
+  },
+  "abfaelle": [
+   {
+    "von_s": 352,
+    "bis_s": 383,
+    "von": "5:52",
+    "bis": "6:23",
+    "pp": 5.1,
+    "ueber_normal_pp": 4.2,
+    "steilster_schritt_s": 352,
+    "steilster_schritt_pp": 3.0,
+    "zitat": "„I don't know which one we'll get. Nobody does.“",
+    "baustein": "Ich-Satz / offene Frage am Kapitelende",
+    "vermutung": "Davor +2,3 pp bei „which world would you build?“ – Sprungziel; danach Ich-Meinung.",
+    "clips": []
+   },
+   {
+    "von_s": 31,
+    "bis_s": 62,
+    "von": "0:31",
+    "bis": "1:02",
+    "pp": 17.0,
+    "ueber_normal_pp": 2.5,
+    "steilster_schritt_s": 43,
+    "steilster_schritt_pp": 7.2,
+    "zitat": "„When someone leaves, a piece of the company leaves with them.“",
+    "baustein": "Hook → Erklärung",
+    "vermutung": "Gliederung abgearbeitet wie ein Vortrag; 7,2 pp in einem Schritt.",
+    "clips": []
+   },
+   {
+    "von_s": 179,
+    "bis_s": 210,
+    "von": "2:59",
+    "bis": "3:30",
+    "pp": 3.9,
+    "ueber_normal_pp": 1.9,
+    "steilster_schritt_s": 204,
+    "steilster_schritt_pp": 1.1,
+    "zitat": "„In an A.I.-native company, that's where the people stand.“",
+    "baustein": "Metapher-Erklärung (Dirigent)",
+    "vermutung": "Erklärung ohne neue Spannung.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 346,
+    "zeit": "5:46",
+    "pp": 2.3,
+    "zitat": "„If you could decide, which world would you build?“",
+    "vermutung": "Du-Frage (+2,3)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 358,
+   "start": "5:58",
+   "einstieg_zitat": "So how do many people learn to conduct",
+   "halt_pct": 35.8,
+   "anteil_von_s30_pct": 50,
+   "beschreibung": "Mentoren, billige Werkzeuge, geteilte Firmen-Gedächtnisse."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 9,
+    "zeiten": [
+     81,
+     169,
+     217,
+     289,
+     333,
+     358,
+     424,
+     485,
+     545
+    ],
+    "exzess": [
+     -0.84,
+     0.21,
+     -0.96,
+     0.14,
+     -1.88,
+     1.33,
+     0.93,
+     -0.41,
+     -0.77
+    ],
+    "ueber_p75": 2,
+    "mittel": -0.25,
+    "anstieg": 1
+   },
+   "clip": {
+    "n": 1,
+    "zeiten": [
+     104
+    ],
+    "exzess": [
+     -0.32
+    ],
+    "ueber_p75": 0,
+    "mittel": -0.32,
+    "anstieg": 0
+   },
+   "frage_n": 16
+  }
+ },
+ "19": {
+  "nr": 19,
+  "titel": "How to Survive the AI Crash",
+  "gruppe": "schwach",
+  "eng_7t": 625,
+  "dauer_s": 618.0,
+  "ctr": "3.6",
+  "avp": "37.06",
+  "timing_quelle": "films/19-how-to-survive-the-ai-crash/code/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 96.6,
+  "s10": 88.8,
+  "s30": 68.6,
+  "s60": 57.5,
+  "vo_ende_s": 608,
+  "halt_vo_ende": 23.3,
+  "ende": 16.0,
+  "einstieg": {
+   "hook": "Titel als erster Satz: „Here's how to survive the artificial intelligence crash.“ 2 Billionen an einem Tag, „Five things“.",
+   "versprechen": "„So which ones do you already have?“ (fünf Schutzmaßnahmen)",
+   "versprechen_t": "0:22",
+   "einloesung": "Erste Schutzmaßnahme 2:43, fünfte ≈8:10",
+   "einloesung_t": "2:43"
+  },
+  "abfaelle": [
+   {
+    "von_s": 575,
+    "bis_s": 606,
+    "von": "9:35",
+    "bis": "10:06",
+    "pp": 4.0,
+    "ueber_normal_pp": 3.5,
+    "steilster_schritt_s": 593,
+    "steilster_schritt_pp": 1.3,
+    "zitat": "„This channel will keep walking this road with you, one honest step at a time.“",
+    "baustein": "Schluss/Abo",
+    "vermutung": "Normales Ende.",
+    "clips": []
+   },
+   {
+    "von_s": 377,
+    "bis_s": 408,
+    "von": "6:17",
+    "bis": "6:48",
+    "pp": 2.9,
+    "ueber_normal_pp": 2.1,
+    "steilster_schritt_s": 402,
+    "steilster_schritt_pp": 0.9,
+    "zitat": "„But the great crashes of the past left something behind: safety nets.“",
+    "baustein": "Abo-Aufruf Mitte (6:32) + Rückblende 1930er",
+    "vermutung": "Abo, dann Geschichtsteil.",
+    "clips": []
+   },
+   {
+    "von_s": 235,
+    "bis_s": 266,
+    "von": "3:55",
+    "bis": "4:26",
+    "pp": 3.2,
+    "ueber_normal_pp": 1.6,
+    "steilster_schritt_s": 260,
+    "steilster_schritt_pp": 1.3,
+    "zitat": "„And if the fall keeps going, it reaches paychecks.“",
+    "baustein": "Erklärung + Dotcom-Rückblende",
+    "vermutung": "Erklärteil zwischen Schutzmaßnahmen.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 358,
+    "zeit": "5:58",
+    "pp": 1.1,
+    "zitat": "„Not in the boom. In the hangover.“",
+    "vermutung": "Pointe (+1,1)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 399,
+   "start": "6:39",
+   "einstieg_zitat": "But the great crashes of the past left something behind",
+   "halt_pct": 33.3,
+   "anteil_von_s30_pct": 49,
+   "beschreibung": "Persönliche Schutzmaßnahmen ab 2:43 (46 %); gemeinsame Sicherheitsnetze ab 6:39."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     392
+    ],
+    "exzess": [
+     1.51
+    ],
+    "ueber_p75": 1,
+    "mittel": 1.51,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     602
+    ],
+    "exzess": [
+     7.97
+    ],
+    "ueber_p75": 1,
+    "mittel": 7.97,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 9,
+    "zeiten": [
+     58,
+     130,
+     180,
+     226,
+     295,
+     324,
+     388,
+     466,
+     522
+    ],
+    "exzess": [
+     -0.32,
+     0.42,
+     1.73,
+     -0.13,
+     0.28,
+     0.21,
+     1.19,
+     -0.46,
+     0.14
+    ],
+    "ueber_p75": 2,
+    "mittel": 0.34,
+    "anstieg": 1
+   },
+   "clip": {
+    "n": 3,
+    "zeiten": [
+     71,
+     209,
+     540
+    ],
+    "exzess": [
+     -1.91,
+     0.23,
+     0.27
+    ],
+    "ueber_p75": 0,
+    "mittel": -0.47,
+    "anstieg": 0
+   },
+   "frage_n": 4
+  }
+ },
+ "16": {
+  "nr": 16,
+  "titel": "AI Is Speeding Up Science",
+  "gruppe": "schwach",
+  "eng_7t": 691,
+  "dauer_s": 525.0,
+  "ctr": "4.9",
+  "avp": "47.61",
+  "timing_quelle": "/mnt/project-files/scenario/film-jahrhundert/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 94.9,
+  "s10": 88.3,
+  "s30": 74.7,
+  "s60": 65.1,
+  "vo_ende_s": 508,
+  "halt_vo_ende": 31.9,
+  "ende": 19.5,
+  "einstieg": {
+   "hook": "Großes Versprechen: „a hundred years of progress… in ten.“ „So we checked … Is it?“",
+   "versprechen": "„Not whether it's done. Whether it's starting. Is it?“",
+   "versprechen_t": "0:21",
+   "einloesung": "Sofort Krebsimpfstoff (0:24); Bilanz 7:57",
+   "einloesung_t": "0:24"
+  },
+  "abfaelle": [
+   {
+    "von_s": 483,
+    "bis_s": 509,
+    "von": "8:03",
+    "bis": "8:29",
+    "pp": 4.4,
+    "ueber_normal_pp": 3.8,
+    "steilster_schritt_s": 504,
+    "steilster_schritt_pp": 1.5,
+    "zitat": "„We won't hear the century arrive. We'll notice what stopped.“",
+    "baustein": "Schluss/Abo",
+    "vermutung": "Normales Ende.",
+    "clips": []
+   },
+   {
+    "von_s": 331,
+    "bis_s": 357,
+    "von": "5:31",
+    "bis": "5:57",
+    "pp": 4.2,
+    "ueber_normal_pp": 3.3,
+    "steilster_schritt_s": 331,
+    "steilster_schritt_pp": 3.4,
+    "zitat": "„Guinea worm already showed what reach looks like.“",
+    "baustein": "Rückgriff nach Kernsatz",
+    "vermutung": "Davor +2,7 pp bei „waiting for a cure the world already has“ – Sprungziel.",
+    "clips": []
+   },
+   {
+    "von_s": 142,
+    "bis_s": 168,
+    "von": "2:22",
+    "bis": "2:48",
+    "pp": 4.9,
+    "ueber_normal_pp": 2.4,
+    "steilster_schritt_s": 163,
+    "steilster_schritt_pp": 1.3,
+    "zitat": "„Before it reaches a pharmacy, it has to pass tests in people.“",
+    "baustein": "Erklärung Studienphasen",
+    "vermutung": "Lehrbuch-Erklärung.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 326,
+    "zeit": "5:26",
+    "pp": 2.7,
+    "zitat": "„Most people with it are still waiting for a cure the world already has.“",
+    "vermutung": "Paradox-Satz (+2,7)."
+   },
+   {
+    "zeit_s": 320,
+    "zeit": "5:20",
+    "pp": 0.9,
+    "zitat": "„only about one in five has been treated.“",
+    "vermutung": "(+0,9)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 355,
+   "start": "5:55",
+   "einstieg_zitat": "And reach is something people can build",
+   "halt_pct": 43.7,
+   "anteil_von_s30_pct": 58,
+   "beschreibung": "HIV-Spritze, Lizenz+Preis vorab, „book the test“, Studien."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 1,
+    "zeiten": [
+     235
+    ],
+    "exzess": [
+     0.34
+    ],
+    "ueber_p75": 0,
+    "mittel": 0.34,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 1,
+    "zeiten": [
+     499
+    ],
+    "exzess": [
+     5.13
+    ],
+    "ueber_p75": 1,
+    "mittel": 5.13,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "clip": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "frage_n": 11
+  }
+ },
+ "11": {
+  "nr": 11,
+  "titel": "AI Is Making Us Dumber. It Doesn't Have to.",
+  "gruppe": "schwach",
+  "eng_7t": 699,
+  "dauer_s": 664.0,
+  "ctr": "3.6",
+  "avp": "26.63",
+  "timing_quelle": "/mnt/project-files/scenario/film-klueger/audio/timing.json (Wort-Zeitstempel)",
+  "s6": 95.8,
+  "s10": 90.7,
+  "s30": 66.7,
+  "s60": 43.7,
+  "vo_ende_s": 642,
+  "halt_vo_ende": 16.1,
+  "ende": 9.7,
+  "einstieg": {
+   "hook": "Titel-Behauptung + Experiment: „Superintelligence can make you smarter … Or it can think for you.“ Türkei-Studie.",
+   "versprechen": "„What was the difference? Find it, and you'll know which of those students you're becoming.“",
+   "versprechen_t": "0:30",
+   "einloesung": "„And now you know the small difference“ erst 4:46",
+   "einloesung_t": "4:46"
+  },
+  "abfaelle": [
+   {
+    "von_s": 33,
+    "bis_s": 66,
+    "von": "0:33",
+    "bis": "1:06",
+    "pp": 22.9,
+    "ueber_normal_pp": 7.8,
+    "steilster_schritt_s": 40,
+    "steilster_schritt_pp": 9.1,
+    "zitat": "„In the next ten minutes: what it's already doing to us, and why…“",
+    "baustein": "Inhaltsangabe + Go-Rückblende",
+    "vermutung": "Ankündigung statt Inhalt, dann Rückblende; 9,1 pp in einem Schritt.",
+    "clips": []
+   },
+   {
+    "von_s": 578,
+    "bis_s": 611,
+    "von": "9:38",
+    "bis": "10:11",
+    "pp": 2.4,
+    "ueber_normal_pp": 2.0,
+    "steilster_schritt_s": 591,
+    "steilster_schritt_pp": 0.6,
+    "zitat": "„That's a setting. And these companies can change it tomorrow.“",
+    "baustein": "Schluss-Ratschläge",
+    "vermutung": "Ende spürbar.",
+    "clips": []
+   },
+   {
+    "von_s": 266,
+    "bis_s": 299,
+    "von": "4:26",
+    "bis": "4:59",
+    "pp": 3.0,
+    "ueber_normal_pp": 1.8,
+    "steilster_schritt_s": 286,
+    "steilster_schritt_pp": 0.9,
+    "zitat": "„One strong case, not the last word.“",
+    "baustein": "Relativierung",
+    "vermutung": "Eigene Belege werden abgeschwächt.",
+    "clips": []
+   }
+  ],
+  "anstiege": [
+   {
+    "zeit_s": 365,
+    "zeit": "6:05",
+    "pp": 1.8,
+    "zitat": "„what happens when millions of people choose differently?“",
+    "vermutung": "Frage (+1,8)."
+   }
+  ],
+  "loesungsteil": {
+   "start_s": 457,
+   "start": "7:37",
+   "einstieg_zitat": "Let's imagine twenty thirty-five",
+   "halt_pct": 21.1,
+   "anteil_von_s30_pct": 32,
+   "beschreibung": "Zwei Versionen 2035, danach „So what can you do, starting tomorrow?“ (8:17, 20 %)."
+  },
+  "ereignisse": {
+   "abo_mitte": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "abo_ende": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "kapitel": {
+    "n": 9,
+    "zeiten": [
+     73,
+     127,
+     192,
+     246,
+     361,
+     373,
+     457,
+     498,
+     505
+    ],
+    "exzess": [
+     -2.81,
+     0.16,
+     0.83,
+     -0.84,
+     -0.71,
+     1.02,
+     -0.4,
+     -0.21,
+     0.08
+    ],
+    "ueber_p75": 2,
+    "mittel": -0.32,
+    "anstieg": 2
+   },
+   "clip": {
+    "n": 0,
+    "zeiten": [],
+    "exzess": [],
+    "ueber_p75": 0,
+    "mittel": null,
+    "anstieg": 0
+   },
+   "frage_n": 13
+  }
+ }
+}
