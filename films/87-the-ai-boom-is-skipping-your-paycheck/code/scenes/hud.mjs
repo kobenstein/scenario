@@ -76,8 +76,38 @@ export const TAGS = [
   ['E.19', 'CBO · FEB 2026', 'gold'],
   ['E.20', '', ''],
   // N1 (c09) – append your tags here, in film order
+  ['F.01', '', ''],
+  ['F.04', 'FEDERAL RESERVE · Q2 2026', 'gold'],
+  ['F.06', '', ''],
+  ['F.09', 'UNITED STATES · ALASKA', 'cream'],
+  ['F.11', 'ALASKA DEPT. OF REVENUE · SEP 2026', 'gold'],
+  ['F.13', 'ALASKA PERMANENT FUND', 'cream'],
+  ['F.14', 'ALASKA · THE VOTE OF 1976', 'gold'],
   // N2 (c10) – append your tags here, in film order
+  ['F.15', 'NORWAY · NBIM · Q3 2026', 'gold'],
+  ['F.17', 'NORWAY · NATIONAL BUDGET 2027', 'gold'],
+  ['F.18', '', ''],
+  ['F.21', 'INTEL · AUG 2025', 'gold'],
+  ['F.22', 'BLOOMBERG · APR 2026', 'gold'],
+  ['F.23', 'WHAT IT TAKES', 'sub'],
+  ['F.25', 'ALASKA · 2016', 'cream'],
+  ['F.26', 'WHAT IT TAKES', 'sub'],
+  ['F.27', '', ''],
+  ['F.29', 'GOOD JOBS FIRST', 'gold'],
+  ['F.30', '', ''],
+  ['F.32', 'AP · 6 JUNE 2026', 'gold'],
+  ['F.33', '', ''],
   // N3 (c11) – append your tags here, in film order
+  ['G.01', '', ''],
+  ['G.02', 'JONES & MARINESCU · AEJ 2022', 'gold'],
+  ['G.03', 'NBER WORKING PAPER W32719', 'gold'],
+  ['G.04', 'NPR AUG 2025 · NBIM MANDATE', 'gold'],
+  ['G.05', 'HOW IT WORKS · ILLUSTRATION', 'sub'],
+  ['G.06', 'HOW IT WORKS', 'sub'],
+  ['G.09', '', ''],
+  ['G.11', 'SSA HISTORY · APFC HISTORY', 'gold'],
+  ['G.12', 'ILLUSTRATION', 'sub'],
+  ['G.13', '', ''],
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
