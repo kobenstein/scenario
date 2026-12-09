@@ -16,6 +16,23 @@ export const TAGS = [
   ['H.17', 'THREE DOORS', 'gold'],
   ['1.01', '', ''],
   // B1 (c02-c04): add your tags below, in film order
+  ['1.02', 'DOOR 1 · THE WAY IN', 'door1'],
+  ['1.09', 'STANFORD DIGITAL ECONOMY LAB · AUG 2026', 'steel'],
+  ['1.14', 'DOOR 1 · THE WAY IN', 'door1'],
+  ['1.16', 'ADP PAYROLL DATA · OCT 2026', 'steel'],
+  ['1.18', 'DOOR 1 · THE WAY IN', 'door1'],
+  ['1.21', 'U.S. JOB MARKET · NOV 2026', 'steel'],
+  ['2.01', '', ''],
+  ['2.03', 'DOOR 2 · THE JOB OPENING', 'door2'],
+  ['2.10', 'BLS JOLTS · OCT 2026', 'steel'],
+  ['2.11', 'META · APRIL 23, 2026', 'gold'],
+  ['2.13', 'DOOR 2 · THE JOB OPENING', 'door2'],
+  ['2.15', 'META · APRIL 23, 2026', 'gold'],
+  ['2.18', 'SERVICENOW · APRIL 2026', 'cyan'],
+  ['2.20', 'DOOR 2 · THE JOB OPENING', 'door2'],
+  ['2.22', 'NEW YORK FED · SEPT 2026', 'steel'],
+  ['2.27', 'DOOR 2 · THE JOB OPENING', 'door2'],
+  ['2.28', '', ''],
   // B2 (c05-c07)
   // B3 (c08-c10)
   ['5.01', '', ''],
@@ -40,6 +57,10 @@ export const COUNTER = [
   ['1.01', 0, 0, ['', '', '']],
   ['1.02', 1, 0, ['', '', '']],
   // B1: 1.20 door 1 'closing' … 2.01 card (show 0) … 2.03 show 1, cur 1 … 2.27 door 2 'closed'
+  ['1.20', 1, 0, ['closing', '', '']],
+  ['2.01', 0, 1, ['closing', '', '']],
+  ['2.03', 1, 1, ['closing', '', '']],
+  ['2.27', 1, 1, ['closing', 'closed', '']],
   // B2: 3.01 card (show 0) … 3.03 show 1, cur 2 … 3.20 door 3 'heavy' … 3.28 anchor (show 0) … 3.33 show 1 … 4.01 show 0 (subscribe, 2030, anchor)
   // B3: 5.01 card (show 0) … 5.03 show 1 … 5.07 door 3 'open' … 5.18 door 2 'opening' … E.04 show 1 … E.08 show 0
   ['5.01', 0, -1, ['closed', 'closed', 'heavy']],
