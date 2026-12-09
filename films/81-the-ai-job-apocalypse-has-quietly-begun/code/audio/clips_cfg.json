@@ -1,0 +1,33 @@
+{
+ "_comment": "Film 81 clip cuts. The cuts are made outside this repo (Jakob, iMac) and land as <CLIPDIR>/C1.mp4, C2.mp4, C5.mp4, already trimmed to the slot. clips_wav.py takes the sound from in=0 for exactly 'len' seconds (pads with silence if the file is shorter), so the slot lengths and every time in timing.json stay the same when the real clips replace the silent placeholders. Set 'len' to null to take the file's own length instead (then all times after the slot move: rerun.sh rewrites timing.json, slots.json, the mid-roll table). transcript = wording as delivered with the clip list (check against the cut); cues = subtitle lines <= 34 chars (figures as digits); align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue.",
+ "C1": {
+  "file": "C1.mp4", "in": 0.0, "out": null, "len": 11.93,
+  "speaker": "Bharat Chandar", "role": "Economist, Stanford Digital Economy Lab",
+  "transcript": "We're seeing that the jobs that are more exposed to AI, the young workers in those jobs are seeing 16% slower employment growth. A lot of people just starting off in their careers, and they're finding it a hard time in doing that.",
+  "cues": ["We're seeing that the jobs", "that are more exposed to AI,", "the young workers in those jobs", "are seeing 16% slower", "employment growth.", "A lot of people just starting off", "in their careers, and they're", "finding it a hard time", "in doing that."],
+  "align": ["we're seeing that the jobs", "that are more exposed to a i", "the young workers in those jobs", "are seeing sixteen percent slower", "employment growth", "a lot of people just starting off", "in their careers and they're", "finding it a hard time", "in doing that"],
+  "source": "EO, 16 Apr 2026 (AI Is Killing the Career Ladder. A Stanford Economist Explains What Comes Next)", "url": "https://www.youtube.com/watch?v=FX0De_ccROU",
+  "lower_third": "BHARAT CHANDAR · Economist, Stanford Digital Economy Lab · 2026 · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ },
+ "C2": {
+  "file": "C2.mp4", "in": 0.0, "out": null, "len": 11.93,
+  "speaker": "Bill McDermott", "role": "Chairman and CEO, ServiceNow",
+  "transcript": "90% of our customer service cases now are managed by agents. Mhm. And, you know, that that means like only 10% are actually involving people.",
+  "cues": ["90% of our customer service cases", "now are managed by agents.", "And, you know, that means", "like only 10% are actually", "involving people."],
+  "align": ["ninety percent of our customer service cases", "now are managed by agents hmm", "and you know that that means", "like only ten percent are actually", "involving people"],
+  "note": "'Mhm.' is the host; the stutter 'that that' is kept in align, not in the subtitle",
+  "source": "No Priors podcast, 17 Apr 2026", "url": "https://www.youtube.com/watch?v=tNNFJa5pUEg",
+  "lower_third": "BILL McDERMOTT · Chairman and CEO, ServiceNow · 2026 · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ },
+ "C5": {
+  "file": "C5.mp4", "in": 0.0, "out": null, "len": 11.17,
+  "speaker": "Matt Garman", "role": "CEO, Amazon Web Services",
+  "transcript": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
+  "cues": ["If you believe that half of jobs", "get wiped out, like the whole", "economy collapses on itself", "and everything goes away,", "and then you're not going", "to have AI, and then you have", "to go back to those other jobs", "at some point. Like that just,", "like, the math doesn't work out."],
+  "starts": [0.18, 1.78, 3.40, 4.65, 5.52, 6.00, 6.85, 8.08, 9.56],
+  "starts_note": "C5's forced alignment fails (Garman's 'like that but just'); line starts measured from a free pocketsphinx decode of the cut (9 Dec 2026), used only when the alignment fails",
+  "align": ["if you believe that half of jobs", "get wiped out like the whole", "economy collapses on itself", "and everything goes away", "and then you're not going", "to have a i and then you have", "to go back to those other jobs", "at some point like that just", "like the math doesn't work out"],
+  "source": "Platformer podcast (Casey Newton), 23 Jun 2026", "url": "https://www.youtube.com/watch?v=0ii_Fl9R6bw",
+  "lower_third": "MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ }
+}

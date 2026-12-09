@@ -1,0 +1,20 @@
+{
+ "_comment": "Film 81 Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 0.01 USD/s, 2 samples per job). Motif = the door. Files in /tmp/claude-0/f81/audio/sfx, not in the repo.",
+ "shut": {
+  "duration": 2.5,
+  "seed": 8101,
+  "prompt": "A heavy wooden office door swings shut and the latch clicks closed, in an empty corridor, then silence. Close, clean, quiet, slight natural room tone, no music, no voices."
+ },
+ "knock": {
+  "duration": 2.5,
+  "seed": 8102,
+  "prompt": "Three soft knuckle knocks on a closed wooden door in a quiet hallway, then silence. Close, clean, dry, no music, no voices, no footsteps."
+ },
+ "open": {
+  "duration": 3,
+  "seed": 8103,
+  "prompt": "A door handle turns and a wooden door slowly swings open with a soft low creak, air moving in, then silence. Close, clean, gentle, no music, no voices."
+ },
+ "negative_prompt": "music, voices, speech, footsteps, gunshot, explosion",
+ "library": "door, paper_slide, pages, stamp, key, shimmer_rings, boom_soft, tick, atmo/hall from /mnt/project-files/scenario/sfx-bibliothek"
+}

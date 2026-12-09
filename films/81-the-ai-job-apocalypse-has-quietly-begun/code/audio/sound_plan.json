@@ -1,0 +1,36 @@
+{
+ "_comment": "Film 81 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the door (knock, shut, open). Hits ONLY in the gaps between sentences (never under a running sentence; mix.py caps every hit at the gap to the next word minus 50 ms). One quiet bed (empty hallway under door three, ducked like the music). One mute: music + bed drop out after 'And then the silence starts.' and come back over 1.5 s. Anchors = script phrases (words of timing.json), dt in seconds from the phrase's start/end. rel = dB against the voice's speaking level; hits are peak-matched. Sources: Mirelo SFX 2.0 (shut_*, knock_*, open_*; seeds 8101-8103, prompts in sfx_prompts.json) and sfx-bibliothek (paper_slide, key, boom_soft, shimmer_rings, atmo/hall).",
+ "files": {
+  "hall": "sfx/hall.mp3",
+  "shut_a": "sfx/shut_a.wav",
+  "shut_b": "sfx/shut_b.wav",
+  "knock_a": "sfx/knock_a.wav",
+  "knock_b": "sfx/knock_b.wav",
+  "open_a": "sfx/open_a.wav",
+  "open_b": "sfx/open_b.wav",
+  "paper": "sfx/paper_slide.mp3",
+  "key": "sfx/key.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3"
+ },
+ "beds": [
+  {"f": "hall", "what": "empty hallway room tone under door three (the layoff, the silence)", "from": "Say it's you", "dt": -0.3, "to": "the silence starts", "to_at": "end", "to_dt": 0.6, "rel": -30, "fade": 2.0}
+ ],
+ "hits": [
+  {"f": "knock_a", "what": "hook: not even a no (a knock nobody answers)", "word": "Not even a no", "at": "end", "dt": 0.1, "rel": -16, "d": 0.9, "fade": 0.3},
+  {"f": "shut_a", "what": "hook: they're vanishing at the door", "word": "vanishing at the door", "at": "end", "dt": 0.1, "rel": -16, "d": 0.9, "fade": 0.3},
+  {"f": "knock_b", "what": "door one: three doors named (the way back)", "word": "And the way back", "at": "end", "dt": 0.1, "rel": -18, "d": 0.9, "fade": 0.3},
+  {"f": "shut_b", "what": "MID-ROLL 1: why does the unemployment rate look so calm (1.7 s beat)", "word": "look so calm", "at": "end", "dt": 0.15, "rel": -15, "d": 1.6, "fade": 0.4},
+  {"f": "paper", "what": "door two: that someone will never know (the memo)", "word": "someone will never know", "at": "end", "dt": 0.1, "rel": -20, "d": 0.45, "fade": 0.15},
+  {"f": "shut_a", "what": "MID-ROLL 2: only as long as you keep it (1.7 s beat)", "word": "as long as you keep it", "at": "end", "dt": 0.15, "rel": -15, "d": 1.6, "fade": 0.4},
+  {"f": "key", "what": "door three: it's software", "word": "It's software", "at": "end", "dt": 0.1, "rel": -20, "d": 0.5, "fade": 0.2},
+  {"f": "boom", "what": "MID-ROLL 3: what happens if those doors stay shut (1.7 s beat)", "word": "doors stay shut", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "open_a", "what": "turn: some already have (the door opens, into M5)", "word": "Some already have", "at": "end", "dt": 0.12, "rel": -17, "d": 1.25, "fade": 0.4},
+  {"f": "open_b", "what": "IBM: the third door, swinging open from the inside", "word": "open from the inside", "at": "end", "dt": 0.08, "rel": -19, "d": 0.7, "fade": 0.3},
+  {"f": "shimmer", "what": "Fed: door two can open, too", "word": "Door two can open", "at": "end", "dt": 0.25, "rel": -21, "d": 0.7, "fade": 0.3, "after": 400},
+  {"f": "shimmer", "what": "last line: who keeps the door open", "word": "who keeps the door open", "at": "end", "dt": 0.2, "rel": -21, "d": 0.7, "fade": 0.4}
+ ],
+ "mutes": [
+  {"what": "door three: and then the silence starts (music + bed out, back over 1.5 s)", "word": "the silence starts", "dt": 0.95, "hold": 1.1, "fade_in": 1.5}
+ ]
+}
