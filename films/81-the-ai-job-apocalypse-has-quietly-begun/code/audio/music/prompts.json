@@ -1,31 +1,42 @@
 {
- "_comment": "Film 90 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter (H hook, A1 act 1, A2 the week, A3 three brakes, E close + end screen); mystical/cold, no drums, no uplift, NO choir/voices of any kind (REGELN 13.14). Prompt sent = style + ' A <len> track. ' + mood. Every track is checked with fal-ai/demucs for vocals; vocals stem stripped if present. Files in /tmp/claude-0/f90/audio/music, not in the repo.",
- "style": "Instrumental underscore for a serious, mystical, cold and tense documentary about artificial intelligence and democracy (voters, a data center, a senate speech, the people who build the machines asking for a brake): deep slow evolving drones, wide dark pads in long chords, sparse piano notes with long decay and cold reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, quietly suspenseful and mysterious, never horror, no scary stingers, no risers, no drops. No drums, no percussion, no beat, no pulse, no ticking, no impacts. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no background voices, no lyrics, no words, no singing, no spoken voice. Not epic, not cinematic trailer, not triumphant, not uplifting. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "_comment": "Film 81 Lyria 3.5 prompts (google/lyria-3.5 via fal, 0.10 USD per track). One track per chapter (H hook, D1/D2/D3 the three doors, V verdict + subscribe 1 + 2030, N the new door, E ending + 15 s end screen); mystic/cool, no drums, no uplift, NO choir/voices of any kind (REGELN 14.2, Jakob: not uplifting). Prompt sent = style + ' A <len> track. ' + mood. Every track goes through fal-ai/demucs (htdemucs, stems [vocals]); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f81/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a serious, mystical, quietly tense documentary about artificial intelligence and jobs (closed office doors, empty hallways, unanswered job applications, a young graduate waiting, a quiet hiring freeze): deep slow evolving drones, wide dark pads in long chords, sparse piano notes with long decay and cold reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, never horror, no scary stingers, no risers, no drops. No drums, no percussion, no beat, no pulse, no ticking, no impacts. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no background voices, no lyrics, no words, no singing, no spoken voice. Not epic, not cinematic trailer, not triumphant, not uplifting. Quiet, narrow dynamic range, made to sit under a speaking voice.",
  "tracks": {
   "M0": {
    "chapter": "H",
    "len": "1:10",
-   "mood": "the hook: a voting booth on election day, a pen on a chain, a quiet unease; a low drone from the first second, single cold piano notes falling into reverb, faint high glass tones; stillness that is slightly wrong; steady, no build-up, ends on a held tone"
+   "mood": "the hook: a quiet apocalypse nobody hears, applications sent into silence, a door that never opens; a low drone from the first second, single cold piano notes falling into reverb, faint high glass tones; stillness that is slightly wrong; steady, no build-up, ends on a held tone"
   },
   "M1": {
-   "chapter": "A1",
-   "len": "1:30",
-   "mood": "act 1, the backlash is real: town votes, a court order, polls across parties; curious and clear, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, glass shimmer; thoughtful, cool, a little mysterious, steady"
+   "chapter": "D1",
+   "len": "1:40",
+   "mood": "door one, the way in: young people at the very start of their working lives, a first day at an office, an entrance that stays closed; curious and clear, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, glass shimmer; thoughtful, cool, a little mysterious, steady",
+   "note": "v1 prompt was declined by the Lyria content filter (no output, no charge expected); v2 = this mood"
   },
   "M2": {
-   "chapter": "A2",
-   "len": "3:50",
-   "mood": "act 2, the week everyone reached for the brake: Monday to Wednesday, labs and a senator, a test environment that was mistaken for the real world; darker and colder, a deep drone, slow bowed glass, minor piano motifs that never complete; tension that creeps but never gets loud; grave, patient, unresolved; stays even for the whole length"
+   "chapter": "D2",
+   "len": "2:00",
+   "mood": "door two, the job opening: jobs that are never posted, a memo, a vacancy that disappears without a sound; colder and emptier, a deep drone, slow bowed glass, minor piano motifs that never complete; a feeling of absence; grave, patient, unresolved; stays even for the whole length"
   },
   "M3": {
-   "chapter": "A3",
-   "len": "3:50",
-   "mood": "act 3, which brake holds and who gets it written: three brakes compared, a count of computing power, a town, a state, Washington; focused and analytical, open fifths in the drone, soft slow piano, glass harmonica; calm and steady, cool, a thread of resolve in the last third but never triumphant; even and quiet"
+   "chapter": "D3",
+   "len": "1:30",
+   "mood": "door three, the way back: a mid-career person laid off, the silence after the applications, software reading the CV at night; heavy and lonely but calm, low open fifths in the drone, slow felt piano, distant glass harmonica; even and quiet"
   },
   "M4": {
+   "chapter": "V",
+   "len": "2:20",
+   "mood": "the verdict and a scenario in 2030: the big number is calm, the doors are not; a graduate without a first job, a company full of experts and no beginners; focused and analytical, then darker and colder in the second half, a slow clock-like but beatless piano interval, deep drone, frosted glass; restrained, never loud"
+  },
+  "M5": {
+   "chapter": "N",
+   "len": "2:20",
+   "mood": "the new door: companies that open the door again, beginners hired, people coming back to work, a machine that helps a beginner learn; the drone slowly opens into brighter open chords, warmer felt piano, soft glass shimmer, a careful thread of hope, still mysterious and calm, never triumphant, never uplifting pop"
+  },
+  "M6": {
    "chapter": "E+end",
-   "len": "1:30",
-   "mood": "the close and the end screen: the answer is no, the question is who decides; starts cool and focused, then the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a thread of resolve, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+   "len": "1:40",
+   "mood": "the close and the end screen: who keeps the door open; starts cool and focused, then the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a thread of resolve, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
   }
  }
 }

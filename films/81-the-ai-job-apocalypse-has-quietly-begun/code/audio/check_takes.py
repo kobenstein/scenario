@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 90 (from Film 79 / 63) · listen-check of the ElevenLabs takes by alignment (no ears in the cloud): two independent signals per take
+"""Film 81 (from Film 90 / 79 / 63) · listen-check of the ElevenLabs takes by alignment (no ears in the cloud): two independent signals per take
  1) free recognition with the pocketsphinx en-us language model, aligned against the script words (difflib): runs of >= MISS script words
     the recogniser did not hear are flagged (a dropped or garbled phrase leaves such a run; single misses are normal ASR noise);
  2) the forced alignment of align_ps.py (<dl>/vo-<id>.json): words squeezed below 70 ms per syllable-ish or stretched over 1.6 s are flagged,

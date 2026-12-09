@@ -1,24 +1,24 @@
 {
- "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "_comment": "Film 81 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
  "clips": [
   {
    "id": "C1",
    "kind": "clip",
-   "speaker": "Bernie Sanders",
-   "role": "U.S. Senator (I-Vermont)",
-   "source": "Sanders channel, 2 Dec 2026",
-   "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
-   "src_start": 52.05,
-   "src_end": 64.22,
-   "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)",
-   "file": "C1_sanders_national-emergency.mp4",
-   "placeholder": false,
+   "speaker": "Bharat Chandar",
+   "role": "Economist, Stanford Digital Economy Lab",
+   "source": "EO, 16 Apr 2026 (AI Is Killing the Career Ladder. A Stanford Economist Explains What Comes Next)",
+   "url": "https://www.youtube.com/watch?v=FX0De_ccROU",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "BHARAT CHANDAR · Economist, Stanford Digital Economy Lab · 2026 · ORIGINAL FOOTAGE",
+   "file": "C1.mp4",
+   "placeholder": true,
    "fallback": false,
-   "dur": 12.17,
-   "slot_start": 35.9,
-   "slot_end": 48.07,
-   "sec": "H",
-   "transcript": "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
+   "dur": 11.93,
+   "slot_start": 100.9,
+   "slot_end": 112.83,
+   "sec": "1",
+   "transcript": "We're seeing that the jobs that are more exposed to AI, the young workers in those jobs are seeing 16% slower employment growth. A lot of people just starting off in their careers, and they're finding it a hard time in doing that.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -26,46 +26,62 @@
    "gain_db": 0,
    "cues": [
     [
-     0.03,
-     "Yes, in my view, AI is"
+     0.15,
+     "We're seeing that the jobs"
     ],
     [
-     3.45,
-     "a national emergency"
+     1.5,
+     "that are more exposed to AI,"
     ],
     [
-     5.92,
-     "and demands immediate,"
+     2.95,
+     "the young workers in those jobs"
     ],
     [
-     8.38,
-     "immediate and bold action"
+     4.56,
+     "are seeing 16% slower"
     ],
     [
-     11.36,
-     "from Congress."
+     5.66,
+     "employment growth."
+    ],
+    [
+     6.59,
+     "A lot of people just starting off"
+    ],
+    [
+     8.3,
+     "in their careers, and they're"
+    ],
+    [
+     9.81,
+     "finding it a hard time"
+    ],
+    [
+     10.95,
+     "in doing that."
     ]
    ],
-   "cue_end": 12.36
+   "cue_end": 11.88
   },
   {
-   "id": "C3",
+   "id": "C2",
    "kind": "clip",
-   "speaker": "Mustafa Suleyman",
-   "role": "CEO, Microsoft AI",
-   "source": "The Axios Show, 2 Dec 2026 (@0:45)",
-   "url": "https://www.youtube.com/watch?v=-IHgoWzVN2U",
-   "src_start": 45.2,
-   "src_end": 49.6,
-   "lower_third": "Mustafa Suleyman · CEO, Microsoft AI",
-   "file": "C3_suleyman_align.mp4",
-   "placeholder": false,
+   "speaker": "Bill McDermott",
+   "role": "Chairman and CEO, ServiceNow",
+   "source": "No Priors podcast, 17 Apr 2026",
+   "url": "https://www.youtube.com/watch?v=tNNFJa5pUEg",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "BILL McDERMOTT · Chairman and CEO, ServiceNow · 2026 · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": true,
    "fallback": false,
-   "dur": 4.4,
-   "slot_start": 193.45,
-   "slot_end": 197.85,
+   "dur": 11.93,
+   "slot_start": 199.63,
+   "slot_end": 211.56,
    "sec": "2",
-   "transcript": "If we can't align it, we should not build it. It's pretty straightforward.",
+   "transcript": "90% of our customer service cases now are managed by agents. Mhm. And, you know, that that means like only 10% are actually involving people.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -73,77 +89,46 @@
    "gain_db": 0,
    "cues": [
     [
-     0.11,
-     "If we can't align it,"
+     0.15,
+     "90% of our customer service cases"
     ],
     [
-     1.11,
-     "we should not build it."
+     3.15,
+     "now are managed by agents."
     ],
     [
-     3.1,
-     "It's pretty straightforward."
+     5.51,
+     "And, you know, that means"
+    ],
+    [
+     7.78,
+     "like only 10% are actually"
+    ],
+    [
+     10.14,
+     "involving people."
     ]
    ],
-   "cue_end": 4.39
-  },
-  {
-   "id": "C4",
-   "kind": "clip",
-   "speaker": "Bernie Sanders",
-   "role": "U.S. Senator (I-Vermont)",
-   "source": "Sanders channel, 2 Dec 2026",
-   "url": "https://www.youtube.com/watch?v=XPXtmzaR1BA",
-   "src_start": 318.7,
-   "src_end": 326.55,
-   "lower_third": "Bernie Sanders · U.S. Senator (I-Vermont)",
-   "file": "C4_sanders_escape-control.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 7.85,
-   "slot_start": 377.7,
-   "slot_end": 385.55,
-   "sec": "3",
-   "transcript": "AI could escape human control and threaten the very existence of humanity.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.0,
-     "AI could escape human control"
-    ],
-    [
-     4.03,
-     "and threaten the very"
-    ],
-    [
-     5.89,
-     "existence of humanity."
-    ]
-   ],
-   "cue_end": 7.84
+   "cue_end": 11.88
   },
   {
    "id": "C5",
    "kind": "clip",
-   "speaker": "Michael Kratsios",
-   "role": "Director, White House OSTP",
-   "source": "UN Security Council, 23 Sep 2026 (@1:14:03)",
-   "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
-   "src_start": 4442.85,
-   "src_end": 4454.92,
-   "lower_third": "Michael Kratsios · Director, White House OSTP",
-   "file": "C5_kratsios_frontier.mp4",
-   "placeholder": false,
+   "speaker": "Matt Garman",
+   "role": "CEO, Amazon Web Services",
+   "source": "Platformer podcast (Casey Newton), 23 Jun 2026",
+   "url": "https://www.youtube.com/watch?v=0ii_Fl9R6bw",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE",
+   "file": "C5.mp4",
+   "placeholder": true,
    "fallback": false,
-   "dur": 12.07,
-   "slot_start": 256.72,
-   "slot_end": 268.79,
-   "sec": "2",
-   "transcript": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
+   "dur": 11.17,
+   "slot_start": 485.8,
+   "slot_end": 496.97,
+   "sec": "N",
+   "transcript": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -151,74 +136,43 @@
    "gain_db": 0,
    "cues": [
     [
-     0.09,
-     "The frontier of intelligence"
+     0.15,
+     "If you believe that half of jobs"
     ],
     [
-     1.7,
-     "is advancing rapidly."
+     1.48,
+     "get wiped out, like the whole"
     ],
     [
-     4.3,
-     "That is not a reason to pause"
+     2.69,
+     "economy collapses on itself"
     ],
     [
-     6.24,
-     "its further development"
+     3.81,
+     "and everything goes away,"
     ],
     [
-     8.02,
-     "or to constrain it with new"
+     4.85,
+     "and then you're not going"
     ],
     [
-     10.09,
-     "global governance structures."
+     5.89,
+     "to have AI, and then you have"
+    ],
+    [
+     7.09,
+     "to go back to those other jobs"
+    ],
+    [
+     8.34,
+     "at some point. Like that just,"
+    ],
+    [
+     9.59,
+     "like, the math doesn't work out."
     ]
    ],
-   "cue_end": 12.2
-  },
-  {
-   "id": "C6",
-   "kind": "clip",
-   "speaker": "Sam Altman",
-   "role": "CEO, OpenAI",
-   "source": "UN Security Council, 23 Sep 2026 (@15:23)",
-   "url": "https://www.youtube.com/watch?v=xvAOtdSQUR0",
-   "src_start": 923.05,
-   "src_end": 928.75,
-   "lower_third": "Sam Altman · CEO, OpenAI",
-   "file": "C6_altman_san-francisco.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 5.7,
-   "slot_start": 619.33,
-   "slot_end": 625.03,
-   "sec": "E",
-   "transcript": "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.49,
-     "If AI is to be democratic,"
-    ],
-    [
-     1.74,
-     "the most important decisions"
-    ],
-    [
-     3.15,
-     "cannot be made by labs"
-    ],
-    [
-     4.42,
-     "in San Francisco alone."
-    ]
-   ],
-   "cue_end": 5.65
+   "cue_end": 11.12
   }
  ]
 }

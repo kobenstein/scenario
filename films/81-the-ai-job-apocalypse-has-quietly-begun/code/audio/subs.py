@@ -2,14 +2,14 @@
 """timing.json -> subtitles.srt + subtitles.ass (one line, bottom, phrase by phrase).
 usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters.
-Film 90 (from 79 v2): plain Inter, cream (#F3EFE2); the clips (C1 · C2 · C4) from clips.json cues (none until clips_json.py has run on the real clips) (wording checked by transcription of the cut,
+Film 81 (from 90 / 79 v2): plain Inter, cream (#F3EFE2); the clips (C1 · C2 · C5) from clips.json cues (clips_json.py; spread over the slot while it is a placeholder, aligned on the real cut) (wording checked by transcription of the cut,
 cue times from a forced alignment of the cut clip, clips_json.py); figures as digits. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
 # spoken numbers -> digits (longest patterns first: merge() takes the first pattern that matches at a word)
-NUM = [('twenty twenty-seven', '2027'), ('twenty twenty-six', '2026'), ('ninety-nine', '99'), ('fifteen', '15'),
-       ('A\\.I\\.', 'AI')]   # film 90: spoken figures as digits (years, 99 votes, 15 computers), 'A.I.' (spelled for the voice) as 'AI'
+NUM = [('twenty thirty', '2030'), ('eleven thousand', '11,000'), ('eight thousand', '8,000'), ('six thousand', '6,000'), ('thirty-five', '35'),
+       ('A\\.I\\.', 'AI')]   # film 81: spoken figures as digits (2030, 8,000 / 6,000 Meta jobs, 11,000 interns, over 35), 'A.I.' (spelled for the voice) as 'AI'
 def fix(s):
     for a, b in NUM: s = re.sub(r'\b' + a + r'\b', b, s, flags=re.I)
     return s

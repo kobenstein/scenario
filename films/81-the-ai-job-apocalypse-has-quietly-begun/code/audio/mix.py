@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Film 90 'When AI Breaks Encryption, No One's Safe' · mix (from Film 79 v2's mix.py, anchored on phrases of timing.json).
-vo_master.wav (VO + the clip slots C1 · C2 · C4; silent placeholders until the real clips are cut) + music (Lyria 3.5, music/cues.json: M0..M6, one per chapter, vocals stem removed
-with fal-ai/demucs (strip_vocals.py), each leveled flat, cross-faded at the seams) + bed and accents of sound_plan.json (sfx-bibliothek + Mirelo SFX 2.0). The VO is always on top:
-music and beds duck under the voice (voice envelope of vo_only.wav, attack .12 s, release .6 s), a further 8 dB down under every clip slot.
+"""Film 81 'The AI Job Apocalypse Has Quietly Begun' · mix (from Film 90 / 79 v2's mix.py, anchored on phrases of timing.json).
+vo_master.wav (VO + the clip slots C1 · C2 · C5; silent placeholders until the real clips are cut) + music (Lyria 3.5, music/cues.json: M0..M6, one per chapter: hook, door one,
+door two, door three, verdict + 2030, the new door, ending + end screen; vocals stem removed with fal-ai/demucs (strip_vocals.py), each leveled flat, cross-faded at the seams)
++ bed, accents and one mute of sound_plan.json (sfx-bibliothek + Mirelo SFX 2.0). The VO is always on top: music and beds duck under the voice (voice envelope of vo_only.wav,
+attack .12 s, release .6 s), a further 8 dB down under every clip slot; accents only in the gaps between sentences.
 End: M6 fades out over the 15 s end screen. Then gain + fast limiter to -14.0 LUFS integrated, true peak <= -1 dBTP; the AAC stays <= -1 dBTP after decoding too.
 usage: mix.py <audio_dir (timing.json, sound_plan.json, music/cues.json)> <wav_dir (vo_master.wav, vo_only.wav, music/M*.mp3, sfx/)>  -> <wav_dir>/mix.wav, mix.m4a"""
 import json, re, subprocess, sys
@@ -54,7 +55,7 @@ def flat(x, target_db=-12, win=2.5, lo=-10, hi=10):
     g = np.interp(np.arange(len(x)) / SR, np.arange(len(g)) * h / SR, g)[:, None]
     y = x * g; y *= vrms * db(target_db) / lvl(y)
     return y
-# ---------------------------------------------------------------- music: seven tracks, cross-faded at the seams
+# ---------------------------------------------------------------- music: seven tracks (film 81: M0..M6), cross-faded at the seams
 starts = []
 for c in CUES:
     t0 = c['from'] if 'from' in c else find(c['from_word'], c.get('after', 0))[0] + c.get('dt', 0)

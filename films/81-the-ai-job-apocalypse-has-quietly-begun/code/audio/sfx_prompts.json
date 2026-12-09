@@ -1,20 +1,20 @@
 {
- "_comment": "Film 90 Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 0.01 USD/s, 2 samples per job). Files in /tmp/claude-0/f90/audio/sfx, not in the repo.",
- "pen": {
-  "duration": 2,
-  "seed": 9001,
-  "prompt": "A ballpoint pen on a short metal chain is picked up from a wooden voting-booth shelf: a soft clink of the small chain links, then silence. Close, dry, clean, quiet, no music, no voices, no echo."
+ "_comment": "Film 81 Mirelo SFX 2.0 (mirelo-ai/sfx2.0/text-to-audio, 0.01 USD/s, 2 samples per job). Motif = the door. Files in /tmp/claude-0/f81/audio/sfx, not in the repo.",
+ "shut": {
+  "duration": 2.5,
+  "seed": 8101,
+  "prompt": "A heavy wooden office door swings shut and the latch clicks closed, in an empty corridor, then silence. Close, clean, quiet, slight natural room tone, no music, no voices."
  },
- "ballot": {
-  "duration": 2,
-  "seed": 9002,
-  "prompt": "A paper ballot slides into the slot of a metal ballot box and drops onto other papers with a soft thud, then silence. Close, dry, clean, quiet, no music, no voices, no echo."
+ "knock": {
+  "duration": 2.5,
+  "seed": 8102,
+  "prompt": "Three soft knuckle knocks on a closed wooden door in a quiet hallway, then silence. Close, clean, dry, no music, no voices, no footsteps."
  },
- "brake": {
+ "open": {
   "duration": 3,
-  "seed": 9003,
-  "prompt": "A heavy mechanical brake lever is pulled and locks: a low metallic clunk and a short air-brake hiss, then silence. Close, dry, clean, no music, no voices, no echo."
+  "seed": 8103,
+  "prompt": "A door handle turns and a wooden door slowly swings open with a soft low creak, air moving in, then silence. Close, clean, gentle, no music, no voices."
  },
- "negative_prompt": "music, voices, gunshot, explosion, echo",
- "library": "gavel, stamp, lever_switch, brass_click, shimmer_rings, boom_soft, atmo/dc from /mnt/project-files/scenario/sfx-bibliothek"
+ "negative_prompt": "music, voices, speech, footsteps, gunshot, explosion",
+ "library": "door, paper_slide, pages, stamp, key, shimmer_rings, boom_soft, tick, atmo/hall from /mnt/project-files/scenario/sfx-bibliothek"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 90 (from Film 79 / 63 / 66) · forced alignment of the ElevenLabs takes with pocketsphinx (offline; fal Whisper results can't be written to disk by the MCP tools).
+"""Film 81 (from Film 90 / 79 / 63 / 66) · forced alignment of the ElevenLabs takes with pocketsphinx (offline; fal Whisper results can't be written to disk by the MCP tools).
 segments.json + <dl>/vo-<id>.mp3 -> <dl>/vo-<id>.json {words:[[w,start,end]]} with the SCRIPT's words (tags removed, hyphenated words stay ONE word, 'robot-built').
 The alignment runs on sub-tokens (split at hyphens); OOV names get ARPAbet pronunciations below. Phones are placed by the Viterbi forced alignment of the
 CMU en-us model (10 ms frames); pocketsphinx drops pauses into <sil> entries: word times are the voiced spans. Word end < next start in a gap.
@@ -15,7 +15,9 @@ EXTRA = {'elon': 'IY L AA N', 'waitlist': 'W EY T L IH S T', 'superintelligence'
          'logins': 'L AO G IH N Z', 'nsa': 'EH N EH S EY', 'rsa': 'AA R EH S EY', 'openai': 'OW P AH N EY AY', 'passkey': 'P AE S K IY',
          'vaikuntanathan': 'V AY K UH N T AH N AA TH AH N', 'vinod': 'V IH N OW D', 'm_i_t': 'EH M AY T IY',
          # film 90
-         'amodei': 'AA M AH D EY', "anthropic's": 'AE N TH R AA P IH K S', 'axios': 'AE K S IY OW S', 'chatgpt': 'CH AE T JH IY P IY T IY', "openai's": 'OW P AH N EY AY Z', 'piqua': 'P IH K W AH'}
+         'amodei': 'AA M AH D EY', "anthropic's": 'AE N TH R AA P IH K S', 'axios': 'AE K S IY OW S', 'chatgpt': 'CH AE T JH IY P IY T IY', "openai's": 'OW P AH N EY AY Z', 'piqua': 'P IH K W AH',
+         # film 81
+         'servicenow': 'S ER V IH S N AW'}
 SUBST = {'ai': 'a_i', 'mit': 'm_i_t'}   # spelled 'A.I.' (cmudict reads 'ai' as a word)
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 import os

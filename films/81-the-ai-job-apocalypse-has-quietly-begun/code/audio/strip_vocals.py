@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 90 · strip the vocals stem (fal-ai/demucs htdemucs, stems=[vocals], wav) from each Lyria track: <M>.raw.mp3 - <M>.vocals.wav -> <M>.mp3 (lag checked, 0).
+"""Film 81 (from Film 90) · strip the vocals stem (fal-ai/demucs htdemucs, stems=[vocals], wav) from each Lyria track: <M>.raw.mp3 - <M>.vocals.wav -> <M>.mp3 (lag checked, 0).
 Prints how loud the vocals stem is against the track. usage (in the music dir): strip_vocals.py M0 M1 ..."""
 import subprocess, numpy as np, sys
 SR=44100

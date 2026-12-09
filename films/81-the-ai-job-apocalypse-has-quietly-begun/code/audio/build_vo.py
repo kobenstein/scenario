@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Film 90 'America Is Turning Against AI' · lay the VO takes and the clip slots on one timeline -> vo_master.wav (VO + clip audio) + vo_only.wav (VO alone, for mix.py)
-+ timing.json + slots.json. Method as Film 79 v2 (segments.json from make_segments.py, word times from align_ps.py = pocketsphinx forced alignment + energy refinement;
+"""Film 81 'The AI Job Apocalypse Has Quietly Begun' · lay the VO takes and the clip slots on one timeline -> vo_master.wav (VO + clip audio) + vo_only.wav (VO alone, for mix.py)
++ timing.json + slots.json. Method as Film 90 / 79 v2 (segments.json from make_segments.py, word times from align_ps.py = pocketsphinx forced alignment + energy refinement;
 ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301).
-Slots (own time on the timeline): C1 Sanders · C3 Suleyman · C4 Sanders · C5 Kratsios · C6 Altman (C2 Amodei = quote card, no slot, no clip sound), kind 'clip', video + audio, 0.7 s of air before and 0.6 s after.
-A slot without <clipwav_dir>/<id>.wav is a SILENT PLACEHOLDER of the planned duration in segments.json (C1 6 · C3 8 · C4 5 · C5 9 · C6 6 s): a real clip or a quote card of that length;
+Slots (own time on the timeline): C1 Bharat Chandar (Stanford) · C2 Bill McDermott (ServiceNow) · C5 Matt Garman (AWS), kind 'clip', video + audio, 0.7 s of air before and 0.6 s after.
+A slot without <clipwav_dir>/<id>.wav is a SILENT PLACEHOLDER of the planned duration in segments.json (C1 11.93 · C2 11.93 · C5 11.17 s);
 a slot with a real wav takes ITS duration, so timing.json / slots.json / vo_master.wav are recomputed simply by running this script again (rerun.sh).
 A take whose mp3 is missing is a SILENT PLACEHOLDER of est. duration (chars / 14.4 per s) with evenly spread word times; flagged in timing.json 'missing_takes'.
-BREATH: extra air cut into a take at a paragraph break (prev word | next word). GAP_AFTER: longer beats at the three [MID-ROLL] points of text-v5.md (picture cut there).
+BREATH: extra air cut into a take at a sentence break (prev word | next word). The three [MID-ROLL] questions end their takes: the next take starts MIDROLL_GAP s later (picture cut).
 End: the film ends END_TAIL s after the LAST VO word: ~1 s of room + the 15 s end screen.
 usage: build_vo.py <audio_dir> <wav_dir> [clipwav_dir]   (vo-<id>.mp3 / vo-<id>.json in <wav_dir>/dl; wavs go to wav_dir; timing.json + slots.json go to audio_dir)"""
 import json, os, re, subprocess, sys
@@ -18,8 +18,10 @@ LEAD, END_SCREEN = 0.6, 15.0
 END_TAIL = float(os.environ.get('END_TAIL', 16.0))   # seconds from the last VO word to the end of the film (END_SCREEN of it is the end screen)
 PAUSE, GAP_SUB, GAP_SECTION = 1.2, 0.75, 1.3
 CLIP_IN, CLIP_OUT = 0.7, 0.6
-LEVELS = {'H': 'HOOK: the ballot, the vote count, Sanders (C1), the builders', '1': 'ACT 1: the backlash is real (Trenton, polls, Clarksville), who decides', '2': 'ACT 2: the week (Monday Anthropic/OpenAI, Tuesday Suleyman C3, Wednesday Sanders, Kratsios C5, what they saw), subscribe 1',
-          '3': 'ACT 3: which brake holds (Sanders C4, three brakes, 2027, Piqua, your town, state, Washington)', 'E': 'CLOSE: the answer, Altman (C6), the last line, subscribe 2 + course'}
+LEVELS = {'H': 'HOOK: the quiet apocalypse, the child who gets no answer, where are the jobs going, the first clue (fewer young people), doors', '1': 'THREE DOORS + DOOR ONE: the way in (beginners, the textbook, Stanford, C1 Chandar, late twenties), MID-ROLL 1',
+          '2': 'DOOR TWO: the job opening (small slice, unposted jobs, Meta memo, C2 McDermott, New York Fed), MID-ROLL 2', '3': 'DOOR THREE: the way back (mid-career layoff, Goldman, long-term unemployed, software screening)',
+          'V': 'VERDICT + SUBSCRIBE 1 + 2030: the doubts, the verdict, MID-ROLL 3, subscribe 1, the five-year clock, Goldman downturn, 2030 scenario, no door closes by itself', 'N': 'THE NEW DOOR: IBM, Amazon (C5 Garman), the Fed survey again, the experiment, who decides, you inside',
+          'E': 'ENDING: counts people not doors, who keeps the door open, subscribe 2 + course line'}
 SAME_BLOCK = set()
 GAP_AFTER = {}   # the three [MID-ROLL] questions end their takes (segments.json 'midroll'): the next take gets MIDROLL_GAP s of air for the picture cut
 MIDROLL_GAP = 1.7
@@ -33,8 +35,10 @@ def tail_voiced(mp3):
     return (on[0] * .01, (on[-1] + 1) * .01) if len(on) else (0.0, len(x) / 16000)
 def dec(f, ch=1):
     return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-']), np.float32).copy()
-# breaths cut into a take: (take, 'last word before|first word after', seconds of silence): the title line of the hook needs a beat, pivots and questions a little more than Eleven gives.
-BREATH = {'t00': [('intelligence.|It\'s', 0.9), ('pen.|You', 0.3), ('brake.|So', 0.4)], 't03': [('vote.|When', 0.4)], 't05': [('decides.|That', 0.4)], 't21': [('office.|So', 0.3)], 't29': [('chain.|The', 0.4)]}
+# breaths cut into a take: (take, 'last word before|first word after', seconds of silence): the title line of the hook needs a beat, the 'doors' lines and the 2030 turn a little more than Eleven gives.
+BREATH = {'t00': [('begun.|There\'s', 0.9), ('no.|So', 0.3)], 't01': [('door.|And', 0.3), ('doors.|It\'s', 0.3)], 't02': [('back.|The', 0.4), ('code.|You', 0.15)], 't04': [('tomorrow.|So', 0.3)],
+          't08': [('profile.|Make', 0.15)], 't11': [('enough.|But', 0.2), ('calm.|The', 0.3)], 't12': [('month.|The', 0.3), ('doors.|Which', 0.4)], 't14': [('thirty.|He', 0.3)], 't16': [('fine.|Until', 0.3)],
+          't17': [('it.|Some', 0.3)], 't23': [('remember:|The', 0.4), ('doors.|Doors', 0.4), ('answer.|The', 0.4)], 't25': [('soon.|The', 0.15)]}
 def breathe(x, W, ins):
     ins = [(next(i for i in range(1, len(W)) if W[i - 1][0] == k.split('|')[0] and W[i][0] == k.split('|')[1]), g) for k, g in ins if g > 0]
     for k, g in sorted(ins, reverse=True):
@@ -66,7 +70,7 @@ for s in SEG:
         x = np.zeros(int((W[-1][2] + .2) * SR), np.float32) if miss else dec(mp3)
         if s['id'] in BREATH: x, W = breathe(x, W, BREATH[s['id']])
         first, last = W[0][1], W[-1][2]
-        secs[s['id']] = {'start': round(t + first, 3), 'end': round(t + last, 3), 'sec': s['sec'], **({'cta': True} if s.get('cta') else {})}
+        secs[s['id']] = {'start': round(float(t + first), 3), 'end': round(float(t + last), 3), 'sec': s['sec'], **({'cta': True} if s.get('cta') else {})}
         for w, a, b in W: words.append({'w': w, 's': round(t + a, 3), 'e': round(t + b, 3), 'sec': s['id']})
         if s.get('card'):   # the narrator reads the quote: the card slot = the quoted words (no own time)
             q = [nz(x) for x in QUOTES[s['card']].split()]; wn = [nz(x['w']) for x in words if x['sec'] == s['id']]; ws = [x for x in words if x['sec'] == s['id']]
@@ -102,7 +106,7 @@ for sid, v in secs.items():
     L = levels.setdefault(v['sec'], {'name': LEVELS.get(v['sec'], v['sec']), 'start': v['start'], 'end': v['end'], 'segments': []})
     L['end'] = v['end']; L['segments'].append(sid)
 clips.sort(key=lambda c: c['start'])
-midrolls = [{'take': s['id'], 'question_end': secs[s['id']]['end'], 'studio_time': round(secs[s['id']]['end'] + 0.3, 2)} for s in SEG if s.get('midroll')]   # end of the question + 0.3 s (REGELN 12)
+midrolls = [{'take': s['id'], 'question_end': float(secs[s['id']]['end']), 'studio_time': round(float(secs[s['id']]['end']) + 0.3, 2), 'air_after': round(float(min([v['start'] for v in secs.values() if v['start'] > secs[s['id']]['end']] + [c['start'] for c in clips if c['start'] > secs[s['id']]['end']]) - secs[s['id']]['end']), 2)} for s in SEG if s.get('midroll')]   # end of the question + 0.3 s (REGELN 12)
 out = {'duration': total, 'midrolls': midrolls, 'missing_takes': missing, 'placeholder_clips': [e['id'] for e in slots if e['placeholder']], 'levels': levels, 'sections': secs, 'clips': clips, 'slots': slots,
        'end_screen': {'start': round(end_start, 3), 'dur': END_SCREEN, 'end': total, 'call': cta[-1]['id'], 'call_start': secs[cta[-1]['id']]['start'], 'call_end': secs[cta[-1]['id']]['end'],
                       'tail_after_vo': END_TAIL, 'note': 'after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)'},

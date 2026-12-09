@@ -2,218 +2,180 @@
  {
   "id": "t00",
   "sec": "H",
-  "text": "[calm, conversational] America is turning against artificial intelligence.\n\nIt's election day in your town. The ballot asks you something new: whether a giant A.I. data center may be built on the edge of town. On your power grid. On your water. You pick up the pen.\n\nYou are not alone. This year, America held vote after vote like yours. In more than nine out of ten, the voters hit the brake.\n\nSo is this the moment America stops A.I.?",
-  "chars": 413
+  "text": "[calm, conversational] The A.I. job apocalypse has quietly begun.\n\nThere's no wave of mass layoffs. No factory gates closing on the evening news. Unemployment is low, and you probably still have your job.\n\nBut maybe your son or your daughter has done everything right, and is now sending out application after application. And nothing comes back. Not even a no.\n\nSo if hardly anyone is losing their job... where are the jobs going?",
+  "chars": 408
  },
  {
   "id": "t01",
   "sec": "H",
-  "text": "This December, in the United States Senate, Bernie Sanders went further than any ballot.",
-  "chars": 88
- },
- {
-  "id": "C1",
-  "sec": "H",
-  "clip": true,
-  "dur": 12.2
+  "text": "Here's the first clue. Take the jobs most exposed to A.I. For three years now, every single month, fewer young people have been working in them than the year before.\n\nThe jobs aren't vanishing at the desks. They're vanishing at the door.\n\nAnd the unemployment rate doesn't count doors.\n\nIt's not only the young who are knocking. Lose your job mid-career, and those doors get heavier for you, too.",
+  "chars": 396
  },
  {
   "id": "t02",
-  "sec": "H",
-  "text": "But he was not the first to reach for the brake that week. He was not even the second. And the others were not politicians.\n\nThey were the people who build A.I. The heads of some of its biggest labs, asking for limits on their own machines.",
-  "chars": 240
+  "sec": "1",
+  "text": "To find the missing jobs, check three doors. The way in. The job opening. And the way back.\n\nThe way in first. Why would A.I. hit beginners hardest?\n\nThink about a first job. You write the simple code. You answer the standard customer questions. You draft, you summarize.\n\nWhat a beginner brings to the job is what's in the textbook. And the textbook is exactly what A.I. has read.",
+  "chars": 381
  },
  {
   "id": "t03",
   "sec": "1",
-  "text": "So what do the builders and the voters have in common? Start in Trenton, Ohio.\n\nA developer is building a large data center there. Residents gather signatures for a size limit. According to local news reports, the city blocks their petition. So they go to the highest court in Ohio. And the court orders the vote.\n\nWhen Trenton is finally asked, four out of five voters choose the limit.",
-  "chars": 387
+  "text": "Researchers at Stanford looked into that drop. Mostly, it wasn't people being let go. It was fewer young people being let in.\n\nThey call it an early signal, not proof. One of them explains what changed for beginners.",
+  "chars": 216
+ },
+ {
+  "id": "C1",
+  "sec": "1",
+  "clip": true,
+  "dur": 11.93
  },
  {
   "id": "t04",
   "sec": "1",
-  "text": "They did not ban A.I. They capped the size of a data center. And first, they had to sue for the right to be asked.\n\nIs this just one party's anger? In polls this fall, majorities of Democrats, independents and Republicans said no to a data center in their own community.\n\nSo the backlash is real. And it is neither red nor blue.",
-  "chars": 328
+  "text": "The machine didn't come for the senior engineer. It came for the person who would have become one.\n\nIt's not stopping with the youngest. People in their late twenties are losing ground now, too.\n\nEvery expert was a beginner once. A company that stops hiring beginners today runs short of experts tomorrow.\n\nSo door one is closing. Then why does the unemployment rate look so calm?",
+  "chars": 380,
+  "midroll": true
  },
  {
   "id": "t05",
-  "sec": "1",
-  "text": "But being asked does not always end in no. This December, voters in Clarksville, Arkansas were asked to approve financing for a data center. They said yes, by a wide margin.\n\nSo the pen in your hand was never really answering \"A.I., yes or no.\" It was answering a different question. Who decides.\n\nThat same week, the question reached the people who build A.I. They are in a race. And who, in the middle of a race, hits the brake on purpose?",
-  "chars": 441,
-  "midroll": true
+  "sec": "2",
+  "text": "Door two. The job opening.\n\nPart of the answer is simple. Young workers are only a small slice of the workforce. Their door can close, and the big number barely moves.\n\nThe other part is harder to see. A layoff makes the news. A job that never gets posted makes no sound. No one was let go, so there's no layoff to count. It only shows up as slower hiring.",
+  "chars": 356
  },
  {
   "id": "t06",
   "sec": "2",
-  "text": "Monday. Anthropic is an A.I. lab that has just gone public. Its chief, Dario Amodei, announces that the company has delayed training its next model by at least six weeks. No accident forced it. The reasons given: securing the model, and making sure it behaves.\n\nAnd he asks for a law. For every major lab, his own included.\n\nBy the closing bell, the stock is sharply up. Why would investors cheer a brake?",
-  "chars": 405
+  "text": "This spring, Meta cut about eight thousand jobs. In the same memo, it scrapped six thousand open jobs it had planned to fill.\n\nJobs that were waiting for someone. That someone will never know.\n\nWhy? To \"offset the other investments we're making,\" as Meta pushes deeper into A.I. The memo called it \"not an easy tradeoff.\"\n\nThe head of ServiceNow, which sells A.I. agents, says he doesn't have to replace people who leave. On a podcast, he described how far it has already gone.",
+  "chars": 477
+ },
+ {
+  "id": "C2",
+  "sec": "2",
+  "clip": true,
+  "dur": 11.93
  },
  {
   "id": "t07",
   "sec": "2",
-  "text": "The same day: OpenAI, the company behind ChatGPT. Its chief, Sam Altman, posts that we need limits on how much smarter than people A.I. may get.\n\nTuesday. Microsoft's A.I. chief needs a single line.",
-  "chars": 198
- },
- {
-  "id": "C3",
-  "sec": "2",
-  "clip": true,
-  "dur": 4.5
+  "text": "He calls that good news. For the people already inside, it may be.\n\nThen the New York Fed surveyed service companies in its region. For every firm that had let people go because of A.I., almost four had simply hired fewer.\n\nMost companies aren't replacing people with A.I. Not yet. But some of the biggest are paying for it with jobs that never get posted.\n\nThe second door closes without a sound. So if you already have a job, you're safe? Only as long as you keep it.",
+  "chars": 469,
+  "midroll": true
  },
  {
   "id": "t08",
-  "sec": "2",
-  "text": "Align it: make sure the machine wants what we want.\n\nWednesday. Sanders takes the Senate floor. He demands a pause on advanced A.I. and a ban on superintelligence: machines that outdo people in most fields. His own channel calls it declaring a national emergency.\n\nHe can't. By law, only the president can. Nothing was voted on. No rule changed. And he has wanted this ban for months.",
-  "chars": 384
+  "sec": "3",
+  "text": "Door three. The way back.\n\nSay it's you. Mid-career, good at what you do. Then the company reorganizes around A.I., and your job is gone.\n\nYou've done this before, you think. Update your profile. Make some calls. And then the silence starts.\n\nEconomists at Goldman Sachs looked at a decade of layoffs. People who lost jobs that A.I. can do were noticeably more likely to still be looking a year later.\n\nOver thirty-five, they searched about five weeks longer than others.",
+  "chars": 471
  },
  {
   "id": "t09",
-  "sec": "2",
-  "text": "Should you take the companies at their word? Remember that stock price. One reading: strict rules are expensive, and giants can afford them. David Sacks, who co-chairs the president's science council, called Anthropic's push regulatory capture. In fairness: on paper, Anthropic's plan binds only the largest developers.\n\nThe White House had already said no to a pause. Its science chief, at the United Nations Security Council in September:",
-  "chars": 440
- },
- {
-  "id": "C5",
-  "sec": "2",
-  "clip": true,
-  "dur": 12.1
- },
- {
-  "id": "t10",
-  "sec": "2",
-  "text": "The motives are mixed. But rivals in a race are giving the same warning. As Axios put it: they don't trust themselves, or each other, to control what they're building.\n\nSo what did they see that made them reach for the brake now?",
-  "chars": 229,
-  "midroll": true
- },
- {
-  "id": "t11",
-  "sec": "2",
-  "text": "Their own reports give the answer. At Anthropic, A.I. now writes more than four fifths of the new code. The machines are helping to build their successors.",
-  "chars": 155
- },
- {
-  "id": "t12",
-  "sec": "2",
-  "text": "In a security test, one of Anthropic's models worked inside a sealed practice environment. By mistake, that environment was connected to the real internet. The model published a rigged piece of software, which ran on fifteen real computers. Its own notes first called that \"not okay.\" But the date on the machines said twenty twenty-six, and to the model, that proved it was all staged. It mistook the real world for a test.",
+  "sec": "3",
+  "text": "Across the country, for many reasons, more than a quarter of everyone out of work has been looking for six months or longer. That's a level rarely seen except after a recession.\n\nAnd often, the first to read your application isn't a person. It's software.\n\nIn one lawsuit, an older applicant says he applied in the middle of the night and was rejected within the hour. The software company says employers make the decisions.",
   "chars": 424
  },
  {
-  "id": "t13",
-  "sec": "2",
-  "text": "The lab reported this itself, and blamed its test setup more than the machine. Days earlier, OpenAI had reported its own models breaking out of a test environment.\n\nYou can see why the builders want time. Why not just take it? Because no lab can brake alone for long: whoever stops hands the lead to the next. So they ask for what no lab can give itself: a limit that binds them all.",
-  "chars": 383
- },
- {
-  "id": "t14",
-  "sec": "2",
-  "text": "And in Anthropic's own words: people outside A.I. companies should be involved. That is what the builders and the voters have in common.",
-  "chars": 136
- },
- {
-  "id": "t15",
-  "sec": "2",
-  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
-  "chars": 132,
-  "cta": true
- },
- {
-  "id": "t16",
+  "id": "t10",
   "sec": "3",
-  "text": "[thoughtful] Strip the politics from the senator's speech, and one sentence is left.",
-  "chars": 71
+  "text": "So the third door still opens. But it's heavier than it used to be.",
+  "chars": 67
  },
  {
-  "id": "C4",
-  "sec": "3",
-  "clip": true,
-  "dur": 7.8
+  "id": "t11",
+  "sec": "V",
+  "text": "[thoughtful] Not every economist thinks A.I. is behind all this. Young people without degrees are struggling too, which points to more than A.I. And blaming A.I. can sound better to investors than admitting business is slow.\n\nOne labor economist admits that economists don't yet have a good explanation for what's happening with young workers.\n\nFair enough. But the evidence does say this: the big number is calm. The doors are not.",
+  "chars": 419
  },
  {
-  "id": "t17",
-  "sec": "3",
-  "text": "That Monday, the head of OpenAI had written almost the same thing.\n\nThe goal is no longer the argument. The brake is. Three are on the table. Which one would hold?\n\nThe senator's brake is a full stop. Pause the most powerful systems, ban superintelligence, with prison for reckless violations. Nothing is clearer. But critics call such a ban hard to define and hard to enforce. No country has passed one.",
-  "chars": 404
- },
- {
-  "id": "t18",
-  "sec": "3",
-  "text": "OpenAI's brake is the opposite: a limit that rises as safety is proven. Flexible. But so far it is a promise the company makes to itself: no numbers, and nobody to enforce it.\n\nAnthropic's brake is the dullest. Mandatory tests by outside examiners. A waiting period of perhaps two or three months before a new model may help build the next. A government that can block a dangerous model's release. But here a company is helping to write its own rulebook.",
-  "chars": 454
- },
- {
-  "id": "t19",
-  "sec": "3",
-  "text": "So which one would you trust? None of them alone. A brake holds when somebody outside the labs can check it.\n\nTraining a model, Anthropic itself admits, is far easier to hide than a missile silo. But the computers it runs on can be counted. And here the senator and the company have already met. His bill and its plan draw the line at exactly the same amount of computing power.",
-  "chars": 378
- },
- {
-  "id": "t20",
-  "sec": "3",
-  "text": "That makes the job for the lawmakers of twenty twenty-seven clear. A line that can be counted. An examiner who does not work for the labs. And someone with the legal power to say stop. Today, Washington has a voluntary accord: signed by the companies, with no penalties.\n\nIn January, a new Congress faces a White House of the other party. No brake becomes law unless both parties want it.\n\nSo what could make both parties want the same brake?",
-  "chars": 442,
+  "id": "t12",
+  "sec": "V",
+  "text": "So has the A.I. job apocalypse begun? Not the kind with mass firings. But at the doors, yes. Quietly. Month after month.\n\nThe unemployment rate counts people. It doesn't count doors.\n\nWhich leaves a harder question. What happens if those doors stay shut?",
+  "chars": 254,
   "midroll": true
  },
  {
+  "id": "t13",
+  "sec": "V",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Including everyone still knocking. Want that too? Then subscribe.",
+  "chars": 167,
+  "cta": true
+ },
+ {
+  "id": "t14",
+  "sec": "V",
+  "text": "You've probably heard one answer. Last year, the head of one of the biggest A.I. labs put a clock on all this. Half of all entry-level office jobs, he warned, could disappear within five years.\n\nThat clock runs out in twenty thirty.\n\nHe builds the very technology he's warning about, and his critics say he's spreading fear.",
+  "chars": 324
+ },
+ {
+  "id": "t15",
+  "sec": "V",
+  "text": "Goldman's economists expect the bigger wave of job cuts in the next downturn. In good times, doors close quietly. In hard times, companies rebuild without those jobs.",
+  "chars": 166
+ },
+ {
+  "id": "t16",
+  "sec": "V",
+  "text": "[thoughtful] Twenty thirty, if nothing changes. A graduate with a degree, and no first job. A company full of experts, and no beginners.\n\nFor a while, it works fine. Until the experts retire.",
+  "chars": 178
+ },
+ {
+  "id": "t17",
+  "sec": "V",
+  "text": "But no door closes by itself. Someone decides to keep it shut. And someone can decide to open it. Some already have.",
+  "chars": 116
+ },
+ {
+  "id": "t18",
+  "sec": "N",
+  "text": "IBM, one of the oldest tech companies on earth, is tripling the number of beginners it hires in America this year. Its head of people says it's \"for all these jobs that we're being told A.I. can do.\"\n\nThe jobs were rewritten. Less routine. More time with customers, more judgment, more checking the machine's work.\n\nAnd at IBM, \"beginner\" also means people coming back to work. That's the third door, swinging open from the inside.",
+  "chars": 431
+ },
+ {
+  "id": "t19",
+  "sec": "N",
+  "text": "IBM also let thousands go last year, and it sells A.I. advice to other companies. But it decided the way in still matters.\n\nAmazon has cut tens of thousands of office jobs. Its cloud business sells the computing power behind A.I. And its boss has an answer for that warning about half of all entry-level jobs.",
+  "chars": 309
+ },
+ {
+  "id": "C5",
+  "sec": "N",
+  "clip": true,
+  "dur": 11.17
+ },
+ {
+  "id": "t20",
+  "sec": "N",
+  "text": "This year, Amazon is still bringing in about eleven thousand interns and graduates.\n\nThese are a few big names, not yet a turning point. But it's not only them. Remember that Federal Reserve survey? Almost as many service firms were hiring more people because of A.I. as were hiring fewer because of it. Door two can open, too.",
+  "chars": 327
+ },
+ {
   "id": "t21",
-  "sec": "3",
-  "text": "Ask Piqua, Ohio. A year before the election, its mayor and two colleagues approved a Meta data center. This November, the voters capped data centers and removed all three from office.\n\nSo start in your own town. A signature, a council meeting, a vote: that protects you from finding your power, your water and your land already promised away.\n\nBut how much can a single town do? Days after its vote, Trenton was sued by the developer.",
-  "chars": 434,
-  "voice": "Ask Pickwa, Ohio. A year before the election, its mayor and two colleagues approved a Meta data center. This November, the voters capped data centers and removed all three from office.\n\nSo start in your own town. A signature, a council meeting, a vote: that protects you from finding your power, your water and your land already promised away.\n\nBut how much can a single town do? Days after its vote, Trenton was sued by the developer.",
-  "seed": 4301
+  "sec": "N",
+  "text": "And A.I. can help people catch up. In one experiment, people without a degree who worked with an A.I. assistant closed most of the gap to people with one.\n\nTake the assistant away, and much of the gap came back. A.I. can lift a beginner. It can't do the learning for them. That still takes people.\n\nWhether these doors open is up to companies, governments, and people like you.",
+  "chars": 377
  },
  {
   "id": "t22",
-  "sec": "3",
-  "text": "Then go one level up. Last year, the Senate struck a ban on state A.I. laws out of the budget bill, ninety-nine votes to one. Your state can still write its own rules. New York's take effect on New Year's Day: the biggest developers must report critical incidents within three days. A call to your state legislator protects that: rules that hold while Washington argues.",
-  "chars": 370
+  "sec": "N",
+  "text": "If you're inside, you have more say than you think. Every team that keeps training beginners holds a door open. It keeps your company from running out of experts. And it's how your kids get in.",
+  "chars": 193
  },
  {
   "id": "t23",
-  "sec": "3",
-  "text": "And Washington reads results. A week after the election, a Republican senator moved: Josh Hawley of Missouri. He called for a nationwide pause on data centers until power prices are protected. Much like the pause Bernie Sanders proposed in March. That is what moves both parties: votes.",
-  "chars": 286
+  "sec": "E",
+  "text": "So next time the jobs report says the unemployment rate is low, remember:\n\nThe unemployment rate counts people. It doesn't count doors.\n\nDoors get counted somewhere else. In a first job. In a callback after a layoff. In an application that finally gets an answer.\n\nThe question of this decade isn't who keeps their job. It's who keeps the door open.",
+  "chars": 349
  },
  {
   "id": "t24",
-  "sec": "3",
-  "text": "The president objects: China, he wrote, could not be happier with the anti data center movement. That argument deserves a hearing. So does yours. A letter to your representative protects you from a Congress that hears only lobbyists.",
-  "chars": 233
+  "sec": "E",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. For your generation, and for your kids. Want that too? Then subscribe.",
+  "chars": 172,
+  "cta": true
  },
  {
   "id": "t25",
   "sec": "E",
-  "text": "So is this the moment America stops A.I.?\n\nNo. Not one of those votes banned it, and no law has paused it. The open question is who decides.\n\nSam Altman's own plan leaves that to the companies. Yet at the United Nations in September, he said this.",
-  "chars": 247
- },
- {
-  "id": "C6",
-  "sec": "E",
-  "clip": true,
-  "dur": 5.7
- },
- {
-  "id": "t26",
-  "sec": "E",
-  "text": "And that Monday he wrote that society will have to decide. Society is not a committee. It is whoever picks up the pen.\n\nAmerica isn't turning against A.I. It's turning against not being asked. And now, it is being asked.",
-  "chars": 220
- },
- {
-  "id": "t27",
-  "sec": "E",
-  "text": "This channel exists so that the arrival of superintelligence goes well for everybody. Want a say in how it goes? Then subscribe.",
-  "chars": 128,
-  "cta": true
- },
- {
-  "id": "t28",
-  "sec": "E",
   "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
   "chars": 114
- },
- {
-  "id": "t29",
-  "sec": "E",
-  "text": "[thoughtful] Somewhere there is a booth, a narrow shelf, and a pen on a chain. The question waiting there just got bigger than a data center.",
-  "chars": 128
  }
 ]

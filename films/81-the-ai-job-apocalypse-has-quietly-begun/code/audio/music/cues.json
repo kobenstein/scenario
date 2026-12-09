@@ -1,41 +1,9 @@
 [
- {
-  "f": "M0",
-  "from": 0.0,
-  "fin": 2.0,
-  "note": "H hook: the ballot, the vote count, Sanders (C1), the builders"
- },
- {
-  "f": "M1",
-  "from_word": "So what do the builders",
-  "dt": -0.6,
-  "fin": 3.0,
-  "note": "Act 1: the backlash is real (Trenton, polls, Clarksville), who decides"
- },
- {
-  "f": "M2",
-  "from_word": "Monday Anthropic is",
-  "dt": -0.6,
-  "fin": 3.0,
-  "note": "Act 2: the week (C3, C5 ducked under the clips)"
- },
- {
-  "f": "M3",
-  "from_word": "Strip the politics",
-  "dt": -0.8,
-  "fin": 3.0,
-  "note": "Act 3: the three brakes (C4 ducked)"
- },
- {
-  "f": "M4",
-  "from_word": "No Not one of those votes",
-  "after": 500,
-  "dt": -6.0,
-  "fin": 3.5,
-  "fade_end": {
-   "start_before_end": 16.0,
-   "to_before_end": 1.5
-  },
-  "note": "Close + end screen: warms slightly; fades out over the 15 s end screen"
- }
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: the quiet apocalypse, where are the jobs going, the first clue, the doors"},
+ {"f": "M1", "from_word": "To find the missing jobs", "dt": -0.6, "fin": 3.0, "note": "Door one, the way in (C1 ducked), MID-ROLL 1"},
+ {"f": "M2", "from_word": "Door two. The job", "dt": -0.6, "fin": 3.0, "note": "Door two, the job opening (C2 ducked), MID-ROLL 2"},
+ {"f": "M3", "from_word": "Door three. The way", "dt": -0.6, "fin": 3.0, "note": "Door three, the way back (mute after 'the silence starts')"},
+ {"f": "M4", "from_word": "Not every economist", "dt": -0.8, "fin": 3.0, "note": "Verdict, MID-ROLL 3, subscribe 1, the clock, 2030 scenario"},
+ {"f": "M5", "from_word": "But no door closes", "dt": -0.6, "fin": 3.0, "note": "The new door: IBM, Amazon (C5 ducked), the Fed survey, the experiment, you inside"},
+ {"f": "M6", "from_word": "So next time the jobs report", "dt": -0.8, "fin": 3.5, "fade_end": {"start_before_end": 16.0, "to_before_end": 1.5}, "note": "Ending + subscribe 2 + course line; fades out over the 15 s end screen"}
 ]
