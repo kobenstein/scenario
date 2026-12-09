@@ -35,6 +35,21 @@ for id in C1 C3 C2 C5; do
   ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -filter_complex "$VF" -q:v 2 "$F87CLIPS/$id/f%05d.jpg"
   echo "$id frames: $(ls "$F87CLIPS/$id" | wc -l)"
 done
+# C1 (NY Fed Short): the source opens with ~3 s of the Fed's own B-roll (a web page "Your Pay Stub Is Ready to View"), frames 1-91 of the
+# cut; Rachel Schuh is on camera from frame 92. Fill the B-roll frames with her on-camera frames (92 on) so the plate shows only her (Jakob 9.12.).
+if [ -d "$F87CLIPS/C1" ]; then
+  python3 - "$F87CLIPS/C1" <<'PY'
+import sys, shutil, os
+d = sys.argv[1]; FIRST_FACE = 92; n = len([f for f in os.listdir(d) if f.endswith('.jpg')])
+for i in range(1, FIRST_FACE):
+    src = FIRST_FACE + (i - 1) % (n - FIRST_FACE + 1)
+    shutil.copyfile(f"{d}/f{src:05d}.jpg", f"{d}/f{i:05d}.jpg")
+print("C1: B-roll frames 1-91 replaced by on-camera frames")
+PY
+fi
+# C2 (NY Fed Short): the first 69 frames are stock B-roll of a shopper who is NOT Rajashri Chakrabarti (the lower third names her); hold the
+# Fed's own spending chart (frame 70, the first frame of the chart) over them instead (9.12.).
+if [ -d "$F87CLIPS/C2" ]; then for i in $(seq 1 69); do cp "$F87CLIPS/C2/f00070.jpg" "$F87CLIPS/C2/f$(printf %05d $i).jpg"; done; echo "C2: stock shopper frames 1-69 replaced by the chart"; fi
 # shards to redo
 if ls "$WORK"/s*.mp4 >/dev/null 2>&1; then
   for i in $(node tools/affected.mjs "$BASE/timing.prev.json" "$CODE/audio/timing.json"); do rm -f "$WORK/s$(printf %03d "$i").mp4"; done
