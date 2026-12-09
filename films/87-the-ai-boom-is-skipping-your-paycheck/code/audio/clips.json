@@ -1,0 +1,209 @@
+{
+ "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Rachel Schuh",
+   "role": "Research Economist, Federal Reserve Bank of New York",
+   "source": "The Post-COVID Decline in the Labor Share",
+   "url": "https://www.youtube.com/watch?v=jjSfNAEuM4I",
+   "src_start": "0:46.20",
+   "src_end": "0:52.26",
+   "lower_third": "Rachel Schuh · Federal Reserve Bank of New York",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.43,
+   "slot_start": 120.15,
+   "slot_end": 126.58,
+   "sec": "A",
+   "transcript": "Even when the economy grows, workers aren't seeing that growth in their paychecks. The money is going somewhere else.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "Even when the economy grows,"
+    ],
+    [
+     1.73,
+     "workers aren't seeing that growth"
+    ],
+    [
+     3.26,
+     "in their paychecks."
+    ],
+    [
+     4.37,
+     "The money is going somewhere else."
+    ]
+   ],
+   "cue_end": 6.38
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Mary C. Daly",
+   "role": "President and CEO, Federal Reserve Bank of San Francisco",
+   "source": "Economic Policy in the Age of AI | Keynote (ft. Mary C. Daly)",
+   "url": "https://www.youtube.com/watch?v=hUyOoMASDfI",
+   "src_start": "39:48.40",
+   "src_end": "39:56.60",
+   "lower_third": "Mary C. Daly · Federal Reserve Bank of San Francisco",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.7,
+   "slot_start": 185.73,
+   "slot_end": 194.43,
+   "sec": "A",
+   "transcript": "And I don't want to hire the wrong person, because it's painful to let people go. So I'm going to ‘go skinny’, this is often how they say it, I'm going to go skinny until I've figured that out.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "And I don't want to hire"
+    ],
+    [
+     1.14,
+     "the wrong person, because it's"
+    ],
+    [
+     2.3,
+     "painful to let people go."
+    ],
+    [
+     3.54,
+     "So I'm going to ‘go skinny’,"
+    ],
+    [
+     5.03,
+     "this is often how they say it,"
+    ],
+    [
+     6.24,
+     "I'm going to go skinny"
+    ],
+    [
+     7.12,
+     "until I've figured that out."
+    ]
+   ],
+   "cue_end": 8.64
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Rajashri (Raji) Chakrabarti",
+   "role": "Economic Research Advisor, Federal Reserve Bank of New York",
+   "source": "A K-Shaped Pattern in Consumer Spending",
+   "url": "https://www.youtube.com/watch?v=LMwBfuFaW2U",
+   "src_start": "0:14.98",
+   "src_end": "0:28.38",
+   "lower_third": "Rajashri Chakrabarti · Federal Reserve Bank of New York",
+   "file": "C2b.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 13.88,
+   "slot_start": 256.29,
+   "slot_end": 270.17,
+   "sec": "B",
+   "transcript": "We find that U.S. consumer retail spending has exhibited a K-shaped pattern since 2023. The recent growth in consumption has not been broad-based; rather, it has been driven by the high-income households.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We find that U.S. consumer"
+    ],
+    [
+     1.68,
+     "retail spending has exhibited"
+    ],
+    [
+     4.29,
+     "a K-shaped pattern since 2023."
+    ],
+    [
+     6.04,
+     "The recent growth in consumption"
+    ],
+    [
+     8.82,
+     "has not been broad-based;"
+    ],
+    [
+     10.64,
+     "rather, it has been driven"
+    ],
+    [
+     12.0,
+     "by the high-income households."
+    ]
+   ],
+   "cue_end": 13.86
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "Ben Hyman",
+   "role": "Economist, UCLA California Policy Lab (co-author of the wage insurance study, NBER 2024)",
+   "source": "Economic Policy in the Age of AI | What to Do About Labor Market Impacts",
+   "url": "https://www.youtube.com/watch?v=9Pk-l_Edot4",
+   "src_start": "15:29.70",
+   "src_end": "15:41.80",
+   "lower_third": "Ben Hyman · UCLA California Policy Lab",
+   "file": "C5.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 12.45,
+   "slot_start": 505.94,
+   "slot_end": 518.39,
+   "sec": "E",
+   "transcript": "One such policy, one that I've worked on, is called wage insurance, which offers workers the ability to subsidize their earnings if they take a lower-paid job.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "One such policy,"
+    ],
+    [
+     0.91,
+     "one that I've worked on,"
+    ],
+    [
+     1.78,
+     "is called wage insurance,"
+    ],
+    [
+     3.3,
+     "which offers workers the ability"
+    ],
+    [
+     5.88,
+     "to subsidize their earnings"
+    ],
+    [
+     10.32,
+     "if they take a lower-paid job."
+    ]
+   ],
+   "cue_end": 12.36
+  }
+ ]
+}

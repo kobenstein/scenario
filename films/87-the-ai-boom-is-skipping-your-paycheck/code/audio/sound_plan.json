@@ -1,0 +1,19 @@
+{
+ "_comment": "Film 87 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the paycheck: a few coins (the pay), a stamp (the contract), a glass chime on each MID-ROLL question; hits ONLY in the gaps between sentences (never under a running sentence). One bed: distant data-centre hum under the data-centre passage (ducked like the music, -30 dB). Anchors = script phrases (words of timing.json), dt in seconds from the word's start (at='end': from its end). rel = dB against the voice's speaking level; hits are peak-matched. All sounds from /mnt/project-files/scenario/sfx-bibliothek (no generated SFX).",
+ "files": {"dc": "sfx/dc.mp3", "coin": "sfx/coin.mp3", "chime": "sfx/chime.mp3", "stamp": "sfx/stamp.mp3", "shimmer": "sfx/shimmer_rings.mp3"},
+ "beds": [
+  {"f": "dc", "what": "distant server hum: chips, servers, data centers, the bill they send", "from": "Into more machines", "dt": -0.3, "to": "half of that cost", "to_at": "end", "to_dt": 0.5, "rel": -30, "fade": 2.0}
+ ],
+ "hits": [
+  {"f": "shimmer", "what": "the title line: 'A.I. is creating a K-shaped society.' (1.5 s gap)", "word": "creating a K-shaped society", "at": "end", "dt": 0.05, "rel": -21, "d": 1.25, "fade": 0.5},
+  {"f": "coin", "what": "end of the hook: 'how to bend it again' (chapter seam)", "word": "how to bend it again", "at": "end", "dt": 0.2, "rel": -17, "d": 0.6, "fade": 0.25},
+  {"f": "chime", "what": "MID-ROLL 1: 'What could have done that?' (2.0 s beat)", "word": "What could have done that", "at": "end", "dt": 0.15, "rel": -19, "d": 1.5, "fade": 0.8},
+  {"f": "coin", "what": "'The K follows the paycheck.' (before subscribe 1)", "word": "The K follows the paycheck", "at": "end", "dt": 0.2, "rel": -16, "d": 0.6, "fade": 0.25},
+  {"f": "chime", "what": "MID-ROLL 2: 'put into a paycheck, on purpose?' (1.9 s beat)", "word": "into a paycheck, on purpose", "at": "end", "dt": 0.15, "rel": -19, "d": 1.5, "fade": 0.8},
+  {"f": "stamp", "what": "the contract chapter ends: 'Same technology. Opposite direction.'", "word": "Opposite direction", "at": "end", "dt": 0.2, "rel": -18, "d": 0.5, "fade": 0.2},
+  {"f": "chime", "what": "MID-ROLL 3: 'So what would stop it?' (1.8 s beat)", "word": "So what would stop it", "at": "end", "dt": 0.15, "rel": -19, "d": 1.5, "fade": 0.8},
+  {"f": "coin", "what": "the payoff: 'it follows what you own.'", "word": "it follows what you own", "at": "end", "dt": 0.25, "rel": -16, "d": 0.6, "fade": 0.25},
+  {"f": "coin", "what": "the last line: 'Then when A.I. wins, you win too.' (before the end screen)", "word": "when A.I. wins, you win too", "at": "end", "dt": 0.3, "rel": -15, "d": 1.2, "fade": 0.5}
+ ],
+ "mutes": []
+}

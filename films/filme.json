@@ -628,5 +628,17 @@
   ],
   "thumbnail_quelle": "thumbnails/film-90",
   "code_herkunft": "claude/project-thread-ut068d:films/90-america-is-turning-against-ai"
+ },
+ {
+  "nr": 87,
+  "ordner": "87-the-ai-boom-is-skipping-your-paycheck",
+  "titel": "Why AI Is Creating a K-Shaped Society",
+  "video": "yizBwtL5Mqc",
+  "veroeffentlicht": "2026-12-10",
+  "skript_quellen": [
+   "film-87-k-shaped"
+  ],
+  "thumbnail_quelle": "thumbnails/film-87",
+  "code_herkunft": "claude/project-thread-xxxs5n:films/87-the-ai-boom-is-skipping-your-paycheck"
  }
 ]
