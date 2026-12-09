@@ -56,7 +56,8 @@ export default async function c03(Tm, R) {
   const ZX = 1000, GY = 650, A0 = [ZX, GY], A1 = [1460, GY], EXP = [1289, 1346, 1403, 1460, 1517, 1574, 1631], HAVE = [1, 0, 1, 1, 0, 1, 0];
   const camI = (t) => ({ z: lerp(1.1, 1.0, sineIO(span(t, R['1.20'] - .7, R['1.21'] + .3))), fx: lerp(560, 960, sineIO(span(t, R['1.20'] - .7, R['1.21'] + .3))), fy: 560, x: 0 });
   const D1 = (t) => K.viewRect(camI(t), 1, STREET.xs[0] - STREET.w / 2 + 10, STREET.gy - STREET.h + 10, STREET.w - 20, STREET.h - 20);
-  const Hs = { id: '1.16', out: { k: 'pull', lead: .55, dur: 1.4, win: (t) => D1(t), radius: 4, fadeFrom: .5 },
+  const D1w = (t) => { const r = D1(t), h = r[2] * 9 / 16; return [r[0], r[1] + (r[3] - h) * .45, r[2], h]; };
+  const Hs = { id: '1.16', out: { k: 'pull', lead: .6, dur: 1.5, win: (t) => D1w(t), radius: 4, fadeFrom: .5 },
     draw(ctx, t, s) {
       const tTw = s.w('twenties'), t18 = s.r('1.18'), t19 = s.r('1.19'), tStop = s.w('stops hiring'), tBeg = s.w('beginners today'), tShort = s.w('short of'), tExp = s.w('experts tomorrow');
       K.ground(ctx, t, { glow: [960, 480, 1000, .38], stars: 40 });

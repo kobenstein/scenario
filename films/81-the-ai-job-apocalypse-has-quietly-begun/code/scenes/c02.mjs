@@ -12,7 +12,7 @@
 //    becomes the name card BHARAT CHANDAR · C1 the clip plate opens out of the name card (c03 folds it back into the pyramid)
 import * as K from '../lib/f81_kit.mjs';
 import { clipPlate } from './clips.mjs';
-import { sayLine, pyramid, pyrPts, PYR, ringToLineFn, arrowBand } from '../lib/f81_b1.mjs';
+import { sayLine, pyramid, pyrPts, PYR, ringToLineFn, arrowBand, glyph } from '../lib/f81_b1.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, bump, big, caps, measure, GOLD, STEEL, CYAN, NIGHT, INK, PAPER } = K;
 const src = (ctx, s, u) => K.source(ctx, s, u);
 
@@ -28,19 +28,20 @@ export default async function c02(Tm, R) {
   const A = { id: '1.01', out: { k: 'portal', lead: .6, dur: 1.5, win: BEG_WIN, radius: 6 },
     draw(ctx, t, s) {
       const t2 = s.r('1.02'), tBeg = s.w('beginners'), tHit = s.w('hit'), tWhy = s.w('Why'), tHard = s.w('hardest');
-      const gold = 1 - sineIO(span(t, s.a - .1, s.a + 1.0));
+      const gold = 1 - sineIO(span(t, s.a - .1, s.a + 1.4)), foc = span(t, s.b - 1.3, s.b - .55);
       K.ground(ctx, t, { glow: [960, 480, 1000, .42], stars: 40 });
       // the first frames sit inside the lit gold glass of door 1: a warm field that settles into the night
-      if (gold > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, 960, 470, 1150, [[0, rgba(GOLD.lit, .95 * gold)], [.6, rgba(GOLD.base, .7 * gold)], [1, rgba(GOLD.shade, .5 * gold)]]); ctx.fillRect(-60, -60, W + 120, H + 120); ctx.restore(); }
+      if (gold > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, 960, 470, 1150, [[0, rgba(GOLD.lit, .7 * gold)], [.6, rgba(GOLD.base, .45 * gold)], [1, rgba(GOLD.shade, .3 * gold)]]); ctx.fillRect(-60, -60, W + 120, H + 120); ctx.restore(); }
       K.halo(ctx, 960, 450, 980, .18 + .55 * gold, rgba(GOLD.lit, 1), GOLD.core);
       const out = span(t, t2 - .3, t2 + .35);
+      ctx.save(); ctx.globalAlpha *= 1 - .85 * foc;
       K.chapterCard(ctx, t, 0, span(t, s.a - .45, s.a + .55), { out, y: 470 });
       // the card's frame folds into the outline of the pyramid
       const m = quartIO(span(t, t2 - .3, t2 + .7)), fa = span(t, t2 - .35, t2 - .1);
       if (fa > 0) { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .55 * fa * (1 - .4 * span(t, t2 + 1.4, t2 + 2.4))); ctx.lineWidth = 3; ctx.beginPath();
         RECT.forEach((p, i) => { const x = lerp(p[0], TRI[i][0], m), y = lerp(p[1] - 60 * sineIO(out) * (1 - m), TRI[i][1], m); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.stroke(); ctx.restore(); }
       const lb = span(t, tBeg - .15, tBeg + .4), hl = span(t, s.b - 1.2, s.b - .5);
-      pyramid(ctx, t, { build: span(t, t2 + .1, t2 + 1.5), style: (p, i) => p.r === 4 ? { col: mixHex(mixHex(INK.sub, P.cream, .35), GOLD.lit, lb), glow: i === 22 ? hl : 0, lift: i === 22 ? 4 * hl : 0 } : p.r === 0 ? { col: mixHex(INK.sub, P.cream, .7) } : {} });
+      pyramid(ctx, t, { build: span(t, t2 + .1, t2 + 1.5), style: (p, i) => i === 22 ? { a: 0 } : p.r === 4 ? { col: mixHex(mixHex(INK.sub, P.cream, .35), GOLD.lit, lb) } : p.r === 0 ? { col: mixHex(INK.sub, P.cream, .7) } : {} });
       caps(ctx, 'SENIORS', 1010, 330, span(t, t2 + .5, t2 + 1), { size: 20, col: P.cream });
       caps(ctx, 'BEGINNERS', 512, 800, lb, { size: 20, col: GOLD.lit, align: 'right' });
       // a thin cyan line sweeps in along the base
@@ -48,6 +49,11 @@ export default async function c02(Tm, R) {
       if (sw > 0) { ctx.save(); ctx.strokeStyle = rgba(CYAN.body, .9); ctx.lineWidth = 3; ctx.shadowColor = rgba(CYAN.body, .9); ctx.shadowBlur = 14; ctx.beginPath(); ctx.moveTo(470, 812); ctx.lineTo(lerp(470, 1450, sw), 812 + Math.sin(t * 2) * .8); ctx.stroke(); ctx.restore(); }
       sayLine(ctx, t, [['Why', tWhy], ['beginners', tBeg, .9]], 110, 430, 84);
       sayLine(ctx, t, [['first?', tHard]], 110, 530, 84);
+      ctx.restore();
+      // the beginner the camera enters stays lit
+      const bk = expoOut(clamp(span(t, t2 + .1, t2 + 1.5) * 6 - 4 * 1.1 - 6 * .06));
+      if (hl > 0) K.halo(ctx, BEG.x, BEG.y - BEG.s * .5, BEG.s * 1.6, .3 * hl, rgba(GOLD.lit, 1), GOLD.core);
+      glyph(ctx, BEG.x + K.drift(t, 1.2, 22), BEG.y - (1 - bk) * 14 - 4 * hl, BEG.s, mixHex(mixHex(mixHex(INK.sub, P.cream, .35), GOLD.lit, lb), GOLD.core, .4 * hl), bk);
     } };
 
   // ================================================================ B the first desk
@@ -78,7 +84,7 @@ export default async function c02(Tm, R) {
   const CODE = ['function total(cart) {', '  let sum = 0;', '  for (const item of cart) {', '    sum += item.price;', '  }', '  return sum;', '}'];
   const QS = ['WHERE IS MY ORDER?', 'HOW DO I RESET MY PASSWORD?', 'CAN I CHANGE MY PLAN?'];
   // the three summary lines sit where the book's left page will be (D pulls the whole screen into that page)
-  const C = { id: '1.04', pre: .1, out: { k: 'pull', lead: .65, dur: 1.5, win: [430, 404, 250, 332], radius: 4, fadeFrom: .6 },
+  const C = { id: '1.04', pre: .1, out: { k: 'pull', lead: .65, dur: 1.5, win: [440, 440, 230, 129], radius: 4, fadeFrom: .6 },
     draw(ctx, t, s) {
       const t5 = s.r('1.05'), t6 = s.r('1.06'), tSum = s.w('summarize'), z = 1.0 + .035 * sineIO(span(t, s.a - .4, s.b + .5));
       K.ground(ctx, t, { glow: [960, 480, 1100, .4], stars: 0, col: mixHex(P.blue0, CYAN.deep, .3) });

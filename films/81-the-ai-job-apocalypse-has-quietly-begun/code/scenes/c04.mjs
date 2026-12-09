@@ -37,6 +37,7 @@ export default async function c04(Tm, R) {
     draw(ctx, t, s) {
       const tCut = s.w('cut about'), tEight = s.w('eight thousand'), tSix = s.w('six thousand'), tOpen = s.w('open jobs'), tFill = s.w('fill');
       K.ground(ctx, t, { glow: [1200, 520, 1000, .38], stars: 30 });
+      const foc = span(t, s.b - 1.4, s.b - .6); ctx.save(); ctx.globalAlpha *= 1 - .85 * foc;
       memo(ctx, t, { x: 110, y: 160, w: 620, h: 640, u: span(t, s.a - .9, s.a + .3) });
       K.view(ctx, camN(t, s), 1, () => {
         const fu = span(t, tCut - .4, tEight + .6), dim = span(t, tSix - .4, tSix + .4);
@@ -45,12 +46,14 @@ export default async function c04(Tm, R) {
         caps(ctx, 'JOBS CUT', FG.x - 6, 372, span(t, tEight, tEight + .4) * (1 - .35 * dim), { size: 20, col: STEEL.lit });
         // 2.12 the empty desks: they light up one after another, nobody comes
         for (let i = 0; i < 60; i++) { const [x, y] = deskAt(i), r = Math.floor(i / DG.cols), c = i % DG.cols, k = expoOut(span(t, tSix - .2 + (r + c) * .07, tSix + .4 + (r + c) * .07)); if (k <= 0) continue;
-          deskGlyph(ctx, x, y + (1 - k) * 12, DG.s, { a: k, lamp: span(t, tOpen - .4 + (r * 3 + c) * .03, tOpen + (r * 3 + c) * .03) * (.85 + .15 * Math.sin(t * 1.3 + i)) }); }
+          deskGlyph(ctx, x, y + (1 - k) * 12, DG.s, { a: k * (i === 24 ? 0 : 1), lamp: span(t, tOpen - .4 + (r * 3 + c) * .03, tOpen + (r * 3 + c) * .03) * (.85 + .15 * Math.sin(t * 1.3 + i)) }); }
         big(ctx, [['6,000', .9]], DG.x - 20, 330, 62, span(t, tSix - .3, tSix + .2));
         caps(ctx, 'OPEN ROLES · NEVER FILLED', DG.x - 16, 372, span(t, tFill - .4, tFill + .2), { size: 20, col: GOLD.lit });
       });
       caps(ctx, 'EACH ICON = 100 JOBS', FG.x, 800, span(t, tSix, tSix + .5), { size: 16, col: INK.sub });
       src(ctx, 'SOURCE: META MEMO BY JANELLE GALE, APRIL 23, 2026 (NPR, CNBC)', span(t, s.a, s.a + .6));
+      ctx.restore();
+      K.view(ctx, camN(t, s), 1, () => { const [x, y] = deskAt(24), r = 2, c = 4, k = expoOut(span(t, tSix - .2 + (r + c) * .07, tSix + .4 + (r + c) * .07)); deskGlyph(ctx, x, y + (1 - k) * 12, DG.s, { a: k, lamp: span(t, tOpen - .4 + (r * 3 + c) * .03, tOpen + (r * 3 + c) * .03) }); });
     } };
 
   // ================================================================ O one empty desk, waiting
@@ -183,7 +186,7 @@ export default async function c04(Tm, R) {
   const FX = (i) => [200 + (i % 20) * 58, 330 + Math.floor(i / 20) * 86], MARK = [17, 43, 66, 88], BIG = [[520, 1], [760, 1.15], [1000, .95]], BLK2 = [1440, 360, 300, 200];
   const camV = (t) => ({ z: 1.02 + .02 * Math.sin(t * .2), fx: 960, fy: 560, x: K.drift(t, 3, 4) });
   const D2 = (t) => K.viewRect(camV(t), 1, STREET.xs[1] - STREET.w / 2 + 10, STREET.gy - STREET.h + 10, STREET.w - 20, STREET.h - 20);
-  const U = { id: '2.24', out: { k: 'pull', lead: .55, dur: 1.35, win: (t) => D2(t), radius: 4, fadeFrom: .5 },
+  const U = { id: '2.24', out: { k: 'pull', lead: .6, dur: 1.5, win: (t) => { const r = D2(t), h = r[2] * 9 / 16; return [r[0], r[1] + (r[3] - h) * .45, r[2], h]; }, radius: 4, fadeFrom: .5 },
     draw(ctx, t, s) {
       const tRep = s.w('replacing'), tNot = s.w('Not yet'), t26 = s.r('2.26'), tBig = s.w('biggest'), tPay = s.w('paying'), tNev = s.w('never get');
       K.ground(ctx, t, { glow: [960, 480, 1000, .38], stars: 30 });
