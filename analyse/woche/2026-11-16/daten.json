@@ -1,0 +1,2014 @@
+{
+ "kanal": {
+  "id": "UCozIWUuVxpyDVkNUXaOqPFg",
+  "name": "The Good Takeoff",
+  "abos": 3530,
+  "aufrufe": 420362
+ },
+ "woche": {
+  "von": "2026-11-08",
+  "bis": "2026-11-14",
+  "views": 250220,
+  "estimatedMinutesWatched": 436670,
+  "subscribersGained": 2336,
+  "subscribersLost": 113,
+  "averageViewDuration": 198,
+  "geraet": {
+   "DESKTOP": 18.2,
+   "TV": 36.0,
+   "MOBILE": 43.6,
+   "TABLET": 2.2
+  },
+  "alter": {
+   "age13-17": 1.5,
+   "age18-24": 3.8,
+   "age25-34": 19.1,
+   "age35-44": 29.1,
+   "age45-54": 23.4,
+   "age55-64": 14.5,
+   "age65-": 8.7
+  },
+  "quellen": {
+   "NO_LINK_OTHER": 1.5,
+   "SUBSCRIBER": 92.1,
+   "YT_CHANNEL": 0.9,
+   "YT_SEARCH": 1.0,
+   "RELATED_VIDEO": 2.7,
+   "YT_OTHER_PAGE": 0.7,
+   "EXT_URL": 0.2,
+   "PLAYLIST": 0.5,
+   "NOTIFICATION": 0.0,
+   "END_SCREEN": 0.3,
+   "SHORTS": 0.0
+  },
+  "abo_status": {
+   "UNSUBSCRIBED": 97.2,
+   "SUBSCRIBED": 2.8
+  }
+ },
+ "vorwoche": {
+  "von": "2026-11-01",
+  "bis": "2026-11-07",
+  "views": 23270,
+  "estimatedMinutesWatched": 36511,
+  "subscribersGained": 144,
+  "subscribersLost": 11,
+  "averageViewDuration": 228,
+  "geraet": {
+   "DESKTOP": 29.7,
+   "TV": 20.3,
+   "MOBILE": 48.2,
+   "TABLET": 1.8
+  },
+  "alter": {
+   "age13-17": 1.4,
+   "age18-24": 5.9,
+   "age25-34": 28.9,
+   "age35-44": 28.6,
+   "age45-54": 18,
+   "age55-64": 10.4,
+   "age65-": 6.8
+  },
+  "quellen": {
+   "NO_LINK_OTHER": 1.5,
+   "SUBSCRIBER": 88.5,
+   "YT_CHANNEL": 1.1,
+   "YT_SEARCH": 2.4,
+   "RELATED_VIDEO": 4.3,
+   "YT_OTHER_PAGE": 0.9,
+   "EXT_URL": 0.2,
+   "PLAYLIST": 0.6,
+   "NOTIFICATION": 0.1,
+   "END_SCREEN": 0.2,
+   "SHORTS": 0.0
+  },
+  "abo_status": {
+   "UNSUBSCRIBED": 92.6,
+   "SUBSCRIBED": 7.4
+  }
+ },
+ "filme": [
+  {
+   "id": "KTnlD992PaA",
+   "titel": "Why Elon Says Saving Money Is Pointless",
+   "veroeffentlicht": "2026-11-15",
+   "dauer_s": 665,
+   "aufrufe_live": 12979,
+   "alter_t": 1,
+   "merkmale": {
+    "video_id": "KTnlD992PaA",
+    "nr": "#27",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Person-Zitat",
+    "thumb_text": "STOP SAVING MONEY",
+    "thumb_art": "Befehl",
+    "hook_art": "Person-Claim + Du-Alltag",
+    "untertitel": "film-sparen/untertitel/subtitles.srt"
+   },
+   "views": 1,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 42,
+   "averageViewPercentage": 6.45,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {},
+   "tag1": null,
+   "tag2": null,
+   "tag7": null,
+   "retention": null
+  },
+  {
+   "id": "rG4SWSRea7I",
+   "titel": "They're Using AI to Save the World",
+   "veroeffentlicht": "2026-11-14",
+   "dauer_s": 685,
+   "aufrufe_live": 6544,
+   "alter_t": 2,
+   "merkmale": {
+    "video_id": "rG4SWSRea7I",
+    "nr": "#28",
+    "thema": "Natur & Gutes",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AI IS SAVING THE WORLD",
+    "thumb_art": "Feststellung",
+    "hook_art": "Beispiel-Reihe",
+    "untertitel": "film-gute-ki/audio/subtitles.srt"
+   },
+   "views": 3,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 207,
+   "averageViewPercentage": 30.29,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {},
+   "tag1": null,
+   "tag2": null,
+   "tag7": null,
+   "retention": null,
+   "traffic": {},
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "zbcbdu2TGjo",
+   "titel": "AI Is Taking Jobs in This Order",
+   "veroeffentlicht": "2026-11-13",
+   "dauer_s": 662,
+   "aufrufe_live": 26974,
+   "alter_t": 3,
+   "merkmale": {
+    "video_id": "zbcbdu2TGjo",
+    "nr": "#25",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Liste/Rangfolge",
+    "thumb_text": "EVERY JOB, RANKED",
+    "thumb_art": "Liste",
+    "hook_art": "Titel-Claim + Du-Alltag",
+    "untertitel": "film-last-human-job/audio/subtitles.srt"
+   },
+   "views": 6600,
+   "estimatedMinutesWatched": 14941,
+   "averageViewDuration": 270,
+   "averageViewPercentage": 40.92,
+   "subscribersGained": 48,
+   "subscribersLost": 1,
+   "likes": 108,
+   "comments": 17,
+   "shares": 20,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 6600
+   },
+   "tag1": 6600,
+   "tag2": null,
+   "tag7": null,
+   "retention": {
+    "s30": 0.7177,
+    "s60": 0.5906,
+    "m5": 0.413,
+    "mitte": 0.41119999999999995,
+    "ende": 0.2658,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "1:13",
+      "aenderung_pp": -2.6,
+      "satz": "And yet, he's still here."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:17",
+      "aenderung_pp": 1.7,
+      "satz": "AI can already explain anything,"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "6:24",
+      "aenderung_pp": -3.6,
+      "satz": "A child learns because"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "8:30",
+      "aenderung_pp": 1.6,
+      "satz": "we want a human."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.5,
+    "SUBSCRIBER": 89.1,
+    "YT_CHANNEL": 1.2,
+    "YT_SEARCH": 2.3,
+    "RELATED_VIDEO": 4.0,
+    "YT_OTHER_PAGE": 0.8,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.4,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 0.5
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "xSXiEu--jzg",
+   "titel": "AI Is Starting to Understand Animals",
+   "veroeffentlicht": "2026-11-12",
+   "dauer_s": 639,
+   "aufrufe_live": 8620,
+   "alter_t": 4,
+   "merkmale": {
+    "video_id": "xSXiEu--jzg",
+    "nr": "#24",
+    "thema": "Natur & Gutes",
+    "titel_muster": "Feststellung",
+    "thumb_text": "ANIMALS ARE TALKING",
+    "thumb_art": "Feststellung",
+    "hook_art": "Mitmach-Test",
+    "untertitel": "film-tiersprache/audio/subtitles.srt"
+   },
+   "views": 7554,
+   "estimatedMinutesWatched": 11064,
+   "averageViewDuration": 200,
+   "averageViewPercentage": 31.319999999999997,
+   "subscribersGained": 24,
+   "subscribersLost": 1,
+   "likes": 70,
+   "comments": 10,
+   "shares": 18,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 5540,
+    "2": 7554
+   },
+   "tag1": 5540,
+   "tag2": 7554,
+   "tag7": null,
+   "retention": {
+    "s30": 0.7384999999999999,
+    "s60": 0.5211,
+    "m5": 0.3056,
+    "mitte": 0.301,
+    "ende": 0.1702,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "3:12",
+      "aenderung_pp": -1.5,
+      "satz": "If elephants have names,"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:04",
+      "aenderung_pp": 1.0,
+      "satz": "call for twenty minutes."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "6:11",
+      "aenderung_pp": -1.8,
+      "satz": "One whale."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "8:18",
+      "aenderung_pp": 0.5,
+      "satz": "2030."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:25",
+      "aenderung_pp": -1.0,
+      "satz": "Project hits its target."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.4,
+    "SUBSCRIBER": 91.8,
+    "YT_CHANNEL": 1.4,
+    "YT_SEARCH": 1.4,
+    "RELATED_VIDEO": 1.5,
+    "YT_OTHER_PAGE": 0.8,
+    "EXT_URL": 0.1,
+    "PLAYLIST": 0.4,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 1.1
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "jkDBk8QFcyY",
+   "titel": "A Day in 2037 With Superintelligence",
+   "veroeffentlicht": "2026-11-11",
+   "dauer_s": 620,
+   "aufrufe_live": 26683,
+   "alter_t": 5,
+   "merkmale": {
+    "video_id": "jkDBk8QFcyY",
+    "nr": "#23",
+    "thema": "Zukunfts-Szenario",
+    "titel_muster": "Szenario",
+    "thumb_text": "LIFE IN 2037",
+    "thumb_art": "Thema-Schlagwort",
+    "hook_art": "Du-Szene",
+    "untertitel": "film-erster-tag/2037/audio/untertitel/subtitles.srt"
+   },
+   "views": 14294,
+   "estimatedMinutesWatched": 34827,
+   "averageViewDuration": 256,
+   "averageViewPercentage": 41.39,
+   "subscribersGained": 189,
+   "subscribersLost": 5,
+   "likes": 363,
+   "comments": 35,
+   "shares": 39,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 6126,
+    "2": 10435,
+    "3": 14294
+   },
+   "tag1": 6126,
+   "tag2": 10435,
+   "tag7": null,
+   "retention": {
+    "s30": 0.7686,
+    "s60": 0.6431,
+    "m5": 0.41960000000000003,
+    "mitte": 0.41100000000000003,
+    "ende": 0.2162,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "5:16",
+      "aenderung_pp": -1.2,
+      "satz": "She gets every part of it right."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "5:29",
+      "aenderung_pp": 0.7,
+      "satz": "she reads."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:35",
+      "aenderung_pp": -2.1,
+      "satz": "She has never known anything else."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "10:08",
+      "aenderung_pp": -2.6,
+      "satz": "Your 2037 has already started."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 2.0,
+    "SUBSCRIBER": 85.6,
+    "YT_CHANNEL": 1.7,
+    "YT_SEARCH": 2.4,
+    "RELATED_VIDEO": 4.9,
+    "YT_OTHER_PAGE": 1.1,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.8,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 1.2
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "05AvM4DjAlg",
+   "titel": "The Singularity Was Predicted for This Friday",
+   "veroeffentlicht": "2026-11-10",
+   "dauer_s": 495,
+   "aufrufe_live": 116551,
+   "alter_t": 6,
+   "merkmale": {
+    "video_id": "05AvM4DjAlg",
+    "nr": "#22",
+    "thema": "Superintelligenz allgemein",
+    "titel_muster": "Feststellung",
+    "thumb_text": "THE SINGULARITY IS DUE FRIDAY",
+    "thumb_art": "Feststellung",
+    "hook_art": "Datum/Ereignis",
+    "untertitel": "film-singularity-friday/untertitel/subtitles.srt"
+   },
+   "views": 96644,
+   "estimatedMinutesWatched": 150089,
+   "averageViewDuration": 161,
+   "averageViewPercentage": 32.62,
+   "subscribersGained": 709,
+   "subscribersLost": 12,
+   "likes": 1516,
+   "comments": 129,
+   "shares": 302,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 11952,
+    "2": 36011,
+    "3": 69658,
+    "4": 96644
+   },
+   "tag1": 11952,
+   "tag2": 36011,
+   "tag7": null,
+   "retention": {
+    "s30": 0.7105,
+    "s60": 0.4951,
+    "m5": 0.2618,
+    "mitte": 0.29359999999999997,
+    "ende": 0.1572,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "3:28",
+      "aenderung_pp": -1.0,
+      "satz": "wasn't pure math."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:05",
+      "aenderung_pp": -1.1,
+      "satz": "Happy birthday, Heinz."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.5,
+    "SUBSCRIBER": 93.0,
+    "YT_CHANNEL": 0.2,
+    "YT_SEARCH": 1.2,
+    "RELATED_VIDEO": 2.6,
+    "YT_OTHER_PAGE": 0.7,
+    "EXT_URL": 0.1,
+    "PLAYLIST": 0.5,
+    "NOTIFICATION": 0.0,
+    "END_SCREEN": 0.1,
+    "SHORTS": 0.0
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "gTWNBnMhpdc",
+   "titel": "The Rise of Biocomputers",
+   "veroeffentlicht": "2026-11-09",
+   "dauer_s": 595,
+   "aufrufe_live": 2413,
+   "alter_t": 7,
+   "merkmale": {
+    "video_id": "gTWNBnMhpdc",
+    "nr": "#21",
+    "thema": "Wissenschaft & Technik",
+    "titel_muster": "Thema-Begriff",
+    "thumb_text": "BRAIN CELLS PLAYED DOOM",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim",
+    "untertitel": "film-biocomputer/untertitel/subtitles.srt"
+   },
+   "views": 2325,
+   "estimatedMinutesWatched": 4322,
+   "averageViewDuration": 217,
+   "averageViewPercentage": 36.58,
+   "subscribersGained": 9,
+   "subscribersLost": 0,
+   "likes": 46,
+   "comments": 4,
+   "shares": 12,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 1350,
+    "2": 1901,
+    "3": 2127,
+    "4": 2260,
+    "5": 2325
+   },
+   "tag1": 1350,
+   "tag2": 1901,
+   "tag7": null,
+   "retention": {
+    "s30": 0.6579,
+    "s60": 0.5314,
+    "m5": 0.3506,
+    "mitte": 0.3565,
+    "ende": 0.24109999999999998,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "1:11",
+      "aenderung_pp": -2.1,
+      "satz": "Tiny electrodes underneath"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "1:47",
+      "aenderung_pp": -1.6,
+      "satz": "of neurons to the game."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "4:52",
+      "aenderung_pp": 0.5,
+      "satz": "So can a dish of cells really"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "7:08",
+      "aenderung_pp": 0.7,
+      "satz": "flat, and not wired like a brain."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "7:20",
+      "aenderung_pp": -1.2,
+      "satz": "in these dishes."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 2.3,
+    "SUBSCRIBER": 76.8,
+    "YT_CHANNEL": 5.2,
+    "YT_SEARCH": 1.8,
+    "RELATED_VIDEO": 7.5,
+    "YT_OTHER_PAGE": 1.8,
+    "EXT_URL": 0.3,
+    "PLAYLIST": 0.6,
+    "NOTIFICATION": 0.3,
+    "END_SCREEN": 3.3
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "V_AtD5Z8vCc",
+   "titel": "The First Generation That Won't Grow Old",
+   "veroeffentlicht": "2026-11-08",
+   "dauer_s": 632,
+   "aufrufe_live": 102964,
+   "alter_t": 8,
+   "merkmale": {
+    "video_id": "V_AtD5Z8vCc",
+    "nr": "#20",
+    "thema": "Gesundheit & Langlebigkeit",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AGING STOPS HERE",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Du-Alltag",
+    "untertitel": "film-altern/untertitel/subtitles.srt"
+   },
+   "views": 99885,
+   "estimatedMinutesWatched": 167302,
+   "averageViewDuration": 209,
+   "averageViewPercentage": 33.13,
+   "subscribersGained": 772,
+   "subscribersLost": 4,
+   "likes": 1288,
+   "comments": 105,
+   "shares": 332,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 18546,
+    "2": 49698,
+    "3": 72142,
+    "4": 88972,
+    "5": 97135,
+    "6": 99885
+   },
+   "tag1": 18546,
+   "tag2": 49698,
+   "tag7": null,
+   "retention": {
+    "s30": 0.7339,
+    "s60": 0.5103,
+    "m5": 0.31420000000000003,
+    "mitte": 0.3098,
+    "ende": 0.2086,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "2:06",
+      "aenderung_pp": -2.0,
+      "satz": "After that, it stopped looking."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:54",
+      "aenderung_pp": -1.1,
+      "satz": "its first human trial for 2027."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:38",
+      "aenderung_pp": 1.7,
+      "satz": "from the shapes of proteins."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "6:51",
+      "aenderung_pp": -3.0,
+      "satz": "it wouldn't be enough."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.5,
+    "SUBSCRIBER": 94.8,
+    "YT_CHANNEL": 0.3,
+    "YT_SEARCH": 0.5,
+    "RELATED_VIDEO": 1.7,
+    "YT_OTHER_PAGE": 0.6,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.4,
+    "NOTIFICATION": 0.0,
+    "END_SCREEN": 0.0,
+    "SHORTS": 0.0
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "M-drqvpF33g",
+   "titel": "How to Survive the AI Crash",
+   "veroeffentlicht": "2026-11-07",
+   "dauer_s": 618,
+   "aufrufe_live": 1466,
+   "alter_t": 9,
+   "merkmale": {
+    "video_id": "M-drqvpF33g",
+    "nr": "#19",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Anleitung",
+    "thumb_text": "WHAT PROTECTS YOU",
+    "thumb_art": "Frage/Rätsel",
+    "hook_art": "Datum/Ereignis",
+    "untertitel": "film-ai-crash/untertitel/subtitles.srt"
+   },
+   "views": 1402,
+   "estimatedMinutesWatched": 2315,
+   "averageViewDuration": 219,
+   "averageViewPercentage": 35.48,
+   "subscribersGained": 4,
+   "subscribersLost": 0,
+   "likes": 17,
+   "comments": 3,
+   "shares": 3,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 404,
+    "2": 668,
+    "3": 1159,
+    "4": 1236,
+    "5": 1274,
+    "6": 1360,
+    "7": 1402
+   },
+   "tag1": 404,
+   "tag2": 668,
+   "tag7": 1402,
+   "retention": {
+    "s30": 0.6774,
+    "s60": 0.5698,
+    "m5": 0.3387,
+    "mitte": 0.3371,
+    "ende": 0.2263,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "1:57",
+      "aenderung_pp": -1.4,
+      "satz": "the bubble has already burst."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "2:04",
+      "aenderung_pp": -1.3,
+      "satz": "lost about 40%"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "4:26",
+      "aenderung_pp": -1.5,
+      "satz": "more than halved within a year."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:05",
+      "aenderung_pp": 0.8,
+      "satz": "of using artificial intelligence"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "9:35",
+      "aenderung_pp": 0.8,
+      "satz": "If you stayed calm"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:59",
+      "aenderung_pp": -1.3,
+      "satz": "And you know"
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.1,
+    "SUBSCRIBER": 76.5,
+    "YT_CHANNEL": 9.6,
+    "YT_SEARCH": 1.6,
+    "RELATED_VIDEO": 4.8,
+    "YT_OTHER_PAGE": 1.5,
+    "EXT_URL": 0.1,
+    "PLAYLIST": 0.9,
+    "NOTIFICATION": 1.3,
+    "END_SCREEN": 2.6
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "i9rTcXGJkpc",
+   "titel": "AI Will End Capitalism",
+   "veroeffentlicht": "2026-11-06",
+   "dauer_s": 597,
+   "aufrufe_live": 29036,
+   "alter_t": 10,
+   "merkmale": {
+    "video_id": "i9rTcXGJkpc",
+    "nr": "#18",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Feststellung",
+    "thumb_text": "THE END OF CAPITALISM",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim",
+    "untertitel": "film-kapitalismus/untertitel/subtitles.srt"
+   },
+   "views": 23986,
+   "estimatedMinutesWatched": 52659,
+   "averageViewDuration": 251,
+   "averageViewPercentage": 42.17,
+   "subscribersGained": 156,
+   "subscribersLost": 0,
+   "likes": 323,
+   "comments": 36,
+   "shares": 104,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 4446,
+    "2": 4974,
+    "3": 5303,
+    "4": 5755,
+    "5": 6670,
+    "6": 12072,
+    "7": 19039
+   },
+   "tag1": 4446,
+   "tag2": 4974,
+   "tag7": 19039,
+   "retention": {
+    "s30": 0.7090000000000001,
+    "s60": 0.5387,
+    "m5": 0.41850000000000004,
+    "mitte": 0.4216,
+    "ende": 0.1948,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "4:29",
+      "aenderung_pp": -2.5,
+      "satz": "The ground."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:33",
+      "aenderung_pp": -2.1,
+      "satz": "That's what this channel is for."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:39",
+      "aenderung_pp": -4.0,
+      "satz": "is still ours to decide."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:45",
+      "aenderung_pp": -3.1,
+      "satz": "Your move."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.4,
+    "SUBSCRIBER": 92.3,
+    "YT_CHANNEL": 0.8,
+    "YT_SEARCH": 0.7,
+    "RELATED_VIDEO": 3.4,
+    "YT_OTHER_PAGE": 0.7,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.4,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 0.0,
+    "SHORTS": 0.0
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "CIIivE-85yw",
+   "titel": "The Rules Written for an AI's Mind",
+   "veroeffentlicht": "2026-11-04",
+   "dauer_s": 583,
+   "aufrufe_live": 1015,
+   "alter_t": 12,
+   "merkmale": {
+    "video_id": "CIIivE-85yw",
+    "nr": "#17",
+    "thema": "Macht & Regeln",
+    "titel_muster": "Thema-Begriff",
+    "thumb_text": "THE RULES AI MUST FOLLOW",
+    "thumb_art": "Thema-Schlagwort",
+    "hook_art": "Titel-Claim",
+    "untertitel": "film-verfassung/untertitel/subtitles.srt"
+   },
+   "views": 964,
+   "estimatedMinutesWatched": 1805,
+   "averageViewDuration": 245,
+   "averageViewPercentage": 42.04,
+   "subscribersGained": 5,
+   "subscribersLost": 1,
+   "likes": 17,
+   "comments": 3,
+   "shares": 2,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 486,
+    "2": 667,
+    "3": 726,
+    "4": 746,
+    "5": 788,
+    "6": 828,
+    "7": 874
+   },
+   "tag1": 486,
+   "tag2": 667,
+   "tag7": 874,
+   "retention": {
+    "s30": 0.6667000000000001,
+    "s60": 0.5954,
+    "m5": 0.41609999999999997,
+    "mitte": 0.423,
+    "ende": 0.3034,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "2:32",
+      "aenderung_pp": -1.4,
+      "satz": "for mass casualties,"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "2:43",
+      "aenderung_pp": -1.4,
+      "satz": "A line you can argue"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:21",
+      "aenderung_pp": -1.1,
+      "satz": "This time, researchers watched"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:50",
+      "aenderung_pp": -1.2,
+      "satz": "Later training hadn't removed it."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 2.0,
+    "SUBSCRIBER": 74.9,
+    "YT_CHANNEL": 7.5,
+    "YT_SEARCH": 0.8,
+    "RELATED_VIDEO": 11.6,
+    "YT_OTHER_PAGE": 1.0,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.8,
+    "NOTIFICATION": 0.5,
+    "END_SCREEN": 0.6
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "6echbi3VZcA",
+   "titel": "AI Is Speeding Up Science",
+   "veroeffentlicht": "2026-11-03",
+   "dauer_s": 525,
+   "aufrufe_live": 1416,
+   "alter_t": 13,
+   "merkmale": {
+    "video_id": "6echbi3VZcA",
+    "nr": "#16",
+    "thema": "Wissenschaft & Technik",
+    "titel_muster": "Feststellung",
+    "thumb_text": "SCIENCE IS GOING VERTICAL",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Zitat",
+    "untertitel": "film-jahrhundert/untertitel/subtitles.srt"
+   },
+   "views": 1360,
+   "estimatedMinutesWatched": 3361,
+   "averageViewDuration": 241,
+   "averageViewPercentage": 45.97,
+   "subscribersGained": 13,
+   "subscribersLost": 1,
+   "likes": 31,
+   "comments": 5,
+   "shares": 7,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 802,
+    "2": 981,
+    "3": 998,
+    "4": 1041,
+    "5": 1060,
+    "6": 1119,
+    "7": 1172
+   },
+   "tag1": 802,
+   "tag2": 981,
+   "tag7": 1172,
+   "retention": {
+    "s30": 0.7328,
+    "s60": 0.6324000000000001,
+    "m5": 0.4341,
+    "mitte": 0.4619,
+    "ende": 0.2491,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "2:48",
+      "aenderung_pp": -1.3,
+      "satz": "does it actually help?"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "3:56",
+      "aenderung_pp": 1.0,
+      "satz": "channel asks how this"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "5:31",
+      "aenderung_pp": 2.5,
+      "satz": "Guinea worm already showed"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:36",
+      "aenderung_pp": -3.0,
+      "satz": "Find every case."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:29",
+      "aenderung_pp": -1.7,
+      "satz": "We'll notice what stopped."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:34",
+      "aenderung_pp": -4.1,
+      "satz": "We'll notice what stopped."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 2.6,
+    "SUBSCRIBER": 65.0,
+    "YT_CHANNEL": 9.3,
+    "YT_SEARCH": 3.2,
+    "RELATED_VIDEO": 15.3,
+    "YT_OTHER_PAGE": 1.8,
+    "EXT_URL": 0.3,
+    "PLAYLIST": 0.8,
+    "NOTIFICATION": 0.2,
+    "END_SCREEN": 1.5
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "_AG3q_63RUU",
+   "titel": "AI Isn't Giving Us Free Time",
+   "veroeffentlicht": "2026-11-02",
+   "dauer_s": 626,
+   "aufrufe_live": 4241,
+   "alter_t": 14,
+   "merkmale": {
+    "video_id": "_AG3q_63RUU",
+    "nr": "#15",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AI ISN'T SAVING YOU TIME",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Zitat",
+    "untertitel": "film-zeit/untertitel/subtitles.srt"
+   },
+   "views": 4186,
+   "estimatedMinutesWatched": 4815,
+   "averageViewDuration": 214,
+   "averageViewPercentage": 34.22,
+   "subscribersGained": 17,
+   "subscribersLost": 0,
+   "likes": 43,
+   "comments": 9,
+   "shares": 3,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 2631,
+    "2": 3433,
+    "3": 3733,
+    "4": 3845,
+    "5": 4014,
+    "6": 4026,
+    "7": 4070
+   },
+   "tag1": 2631,
+   "tag2": 3433,
+   "tag7": 4070,
+   "retention": {
+    "s30": 0.6436,
+    "s60": 0.519,
+    "m5": 0.3275,
+    "mitte": 0.3245,
+    "ende": 0.2097,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "3:08",
+      "aenderung_pp": -1.2,
+      "satz": "And people filled"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "4:04",
+      "aenderung_pp": -1.6,
+      "satz": "The Great Depression"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:41",
+      "aenderung_pp": 1.2,
+      "satz": "It starts where you work."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "6:53",
+      "aenderung_pp": 1.0,
+      "satz": "Now carry that idea into"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "6:59",
+      "aenderung_pp": -2.0,
+      "satz": "part of what they"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "10:13",
+      "aenderung_pp": -1.8,
+      "satz": "Only we can decide to keep it."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 0.8,
+    "SUBSCRIBER": 90.9,
+    "YT_CHANNEL": 1.6,
+    "YT_SEARCH": 0.7,
+    "RELATED_VIDEO": 4.2,
+    "YT_OTHER_PAGE": 0.8,
+    "EXT_URL": 0.1,
+    "PLAYLIST": 0.5,
+    "NOTIFICATION": 0.2,
+    "END_SCREEN": 0.2
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "pELUtjWTwwU",
+   "titel": "A Few People Control Superintelligence",
+   "veroeffentlicht": "2026-11-01",
+   "dauer_s": 598,
+   "aufrufe_live": 4192,
+   "alter_t": 15,
+   "merkmale": {
+    "video_id": "pELUtjWTwwU",
+    "nr": "#14",
+    "thema": "Macht & Regeln",
+    "titel_muster": "Feststellung",
+    "thumb_text": "A FEW PEOPLE CONTROL AI",
+    "thumb_art": "Feststellung",
+    "hook_art": "Frage + Zitat",
+    "untertitel": "film-kontrolle/untertitel/subtitles.srt"
+   },
+   "views": 4177,
+   "estimatedMinutesWatched": 4744,
+   "averageViewDuration": 186,
+   "averageViewPercentage": 31.209999999999997,
+   "subscribersGained": 16,
+   "subscribersLost": 3,
+   "likes": 45,
+   "comments": 9,
+   "shares": 11,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 2715,
+    "2": 3950,
+    "3": 4034,
+    "4": 4046,
+    "5": 4062,
+    "6": 4083,
+    "7": 4089
+   },
+   "tag1": 2715,
+   "tag2": 3950,
+   "tag7": 4089,
+   "retention": {
+    "s30": 0.6008,
+    "s60": 0.5017,
+    "m5": 0.2813,
+    "mitte": 0.28600000000000003,
+    "ende": 0.1628,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "3:23",
+      "aenderung_pp": -1.5,
+      "satz": "even backfired."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "3:59",
+      "aenderung_pp": 0.8,
+      "satz": "researchers at the same lab tried."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "4:05",
+      "aenderung_pp": -1.9,
+      "satz": "\"He saw a carrot and had"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "7:58",
+      "aenderung_pp": 0.9,
+      "satz": "Can anyone control"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:04",
+      "aenderung_pp": -1.5,
+      "satz": "Not their critics."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:46",
+      "aenderung_pp": -1.5,
+      "satz": "as we insist on."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.4,
+    "SUBSCRIBER": 89.2,
+    "YT_CHANNEL": 1.4,
+    "YT_SEARCH": 1.6,
+    "RELATED_VIDEO": 4.6,
+    "YT_OTHER_PAGE": 1.0,
+    "EXT_URL": 0.0,
+    "PLAYLIST": 0.5,
+    "NOTIFICATION": 0.2,
+    "END_SCREEN": 0.2
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "ZZzg5VLMj1w",
+   "titel": "The AI Bubble Could Pop. Superintelligence Won't Stop.",
+   "veroeffentlicht": "2026-10-31",
+   "dauer_s": 655,
+   "aufrufe_live": 6788,
+   "alter_t": 16,
+   "merkmale": {
+    "video_id": "ZZzg5VLMj1w",
+    "nr": "#13",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Zwei-Satz-Kontrast",
+    "thumb_text": "AI WON'T STOP.",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Zitat",
+    "untertitel": "film-blase/audio/subtitles.srt"
+   },
+   "views": 6755,
+   "estimatedMinutesWatched": 7539,
+   "averageViewDuration": 204,
+   "averageViewPercentage": 31.3,
+   "subscribersGained": 20,
+   "subscribersLost": 0,
+   "likes": 48,
+   "comments": 15,
+   "shares": 12,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 3751,
+    "2": 5502,
+    "3": 6582,
+    "4": 6639,
+    "5": 6650,
+    "6": 6662,
+    "7": 6681
+   },
+   "tag1": 3751,
+   "tag2": 5502,
+   "tag7": 6681,
+   "retention": {
+    "s30": 0.6506000000000001,
+    "s60": 0.4949,
+    "m5": 0.3257,
+    "mitte": 0.3044,
+    "ende": 0.1478,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "5:28",
+      "aenderung_pp": -1.1,
+      "satz": "to the new data centers."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "9:50",
+      "aenderung_pp": -1.2,
+      "satz": "named the test himself."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "10:42",
+      "aenderung_pp": -2.1,
+      "satz": "hasn't been set yet."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.2,
+    "SUBSCRIBER": 89.1,
+    "YT_CHANNEL": 1.1,
+    "YT_SEARCH": 4.8,
+    "RELATED_VIDEO": 2.6,
+    "YT_OTHER_PAGE": 0.5,
+    "EXT_URL": 0.1,
+    "PLAYLIST": 0.3,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 0.1
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "CjxjwTG2a7s",
+   "titel": "Superintelligence Is Getting a Body",
+   "veroeffentlicht": "2026-10-29",
+   "dauer_s": 656,
+   "aufrufe_live": 6026,
+   "alter_t": 18,
+   "merkmale": {
+    "video_id": "CjxjwTG2a7s",
+    "nr": "#11",
+    "thema": "Wissenschaft & Technik",
+    "titel_muster": "Feststellung",
+    "thumb_text": "WHO OWNS THE ROBOTS?",
+    "thumb_art": "Frage/Rätsel",
+    "hook_art": "Titel-Claim + Ereignis",
+    "untertitel": "film-roboter/render/Superintelligence Is Getting a Body.srt"
+   },
+   "views": 5981,
+   "estimatedMinutesWatched": 7142,
+   "averageViewDuration": 192,
+   "averageViewPercentage": 29.31,
+   "subscribersGained": 20,
+   "subscribersLost": 0,
+   "likes": 59,
+   "comments": 12,
+   "shares": 8,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 1530,
+    "2": 3531,
+    "3": 5213,
+    "4": 5756,
+    "5": 5819,
+    "6": 5829,
+    "7": 5849
+   },
+   "tag1": 1530,
+   "tag2": 3531,
+   "tag7": 5849,
+   "retention": {
+    "s30": 0.6976,
+    "s60": 0.4644,
+    "m5": 0.2799,
+    "mitte": 0.2703,
+    "ende": 0.1675,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "3:23",
+      "aenderung_pp": -1.5,
+      "satz": "A robot won't care for her."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "4:49",
+      "aenderung_pp": 0.7,
+      "satz": "doing things with our own hands?"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "4:55",
+      "aenderung_pp": 0.7,
+      "satz": "This one goes to the planet."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:02",
+      "aenderung_pp": -2.3,
+      "satz": "But look inside the joints."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "8:12",
+      "aenderung_pp": -1.2,
+      "satz": "Shorter working days, same income."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 0.9,
+    "SUBSCRIBER": 92.3,
+    "YT_CHANNEL": 1.5,
+    "YT_SEARCH": 0.5,
+    "RELATED_VIDEO": 3.5,
+    "YT_OTHER_PAGE": 0.9,
+    "EXT_URL": 0.0,
+    "PLAYLIST": 0.3,
+    "NOTIFICATION": 0.1,
+    "END_SCREEN": 0.1
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "XvRIEZTw2oA",
+   "titel": "AI Is Making Us Dumber. It Doesn't Have to.",
+   "veroeffentlicht": "2026-10-28",
+   "dauer_s": 664,
+   "aufrufe_live": 2161,
+   "alter_t": 19,
+   "merkmale": {
+    "video_id": "XvRIEZTw2oA",
+    "nr": "#10",
+    "thema": "Mensch & Psyche",
+    "titel_muster": "Zwei-Satz-Kontrast",
+    "thumb_text": "WE'RE GETTING DUMBER",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Studie",
+    "untertitel": "film-klueger/render/How Superintelligence Will Make You Smarter.srt"
+   },
+   "views": 2132,
+   "estimatedMinutesWatched": 2163,
+   "averageViewDuration": 172,
+   "averageViewPercentage": 25.95,
+   "subscribersGained": 2,
+   "subscribersLost": 0,
+   "likes": 25,
+   "comments": 5,
+   "shares": 2,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 932,
+    "2": 1839,
+    "3": 1968,
+    "4": 2035,
+    "5": 2054,
+    "6": 2063,
+    "7": 2069
+   },
+   "tag1": 932,
+   "tag2": 1839,
+   "tag7": 2069,
+   "retention": {
+    "s30": 0.6579999999999999,
+    "s60": 0.42,
+    "m5": 0.23670000000000002,
+    "mitte": 0.2298,
+    "ende": 0.1423,
+    "stellen": [
+     {
+      "art": "Anstieg",
+      "zeit": "6:12",
+      "aenderung_pp": 1.7,
+      "satz": "of people choose differently?"
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.2,
+    "SUBSCRIBER": 89.3,
+    "YT_CHANNEL": 3.6,
+    "YT_SEARCH": 0.8,
+    "RELATED_VIDEO": 2.3,
+    "YT_OTHER_PAGE": 1.0,
+    "PLAYLIST": 0.8,
+    "NOTIFICATION": 0.4,
+    "END_SCREEN": 0.5
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "bbrROdt6SUE",
+   "titel": "One Person With AI Now Does the Work of a Company",
+   "veroeffentlicht": "2026-10-27",
+   "dauer_s": 617,
+   "aufrufe_live": 1155,
+   "alter_t": 20,
+   "merkmale": {
+    "video_id": "bbrROdt6SUE",
+    "nr": "#9",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Feststellung",
+    "thumb_text": "ONE PERSON. WHOLE COMPANY.",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim",
+    "untertitel": "film-ein-person/render/The Rise of AI-Native Companies.srt"
+   },
+   "views": 1128,
+   "estimatedMinutesWatched": 2311,
+   "averageViewDuration": 220,
+   "averageViewPercentage": 35.71,
+   "subscribersGained": 8,
+   "subscribersLost": 1,
+   "likes": 26,
+   "comments": 5,
+   "shares": 2,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 810,
+    "2": 946,
+    "3": 959,
+    "4": 964,
+    "5": 983,
+    "6": 995,
+    "7": 1002
+   },
+   "tag1": 810,
+   "tag2": 946,
+   "tag7": 1002,
+   "retention": {
+    "s30": 0.7112999999999999,
+    "s60": 0.5257999999999999,
+    "m5": 0.35,
+    "mitte": 0.35,
+    "ende": 0.22579999999999997,
+    "stellen": [
+     {
+      "art": "Anstieg",
+      "zeit": "2:47",
+      "aenderung_pp": 0.7,
+      "satz": "what are people still for?"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "2:59",
+      "aenderung_pp": -1.1,
+      "satz": "what's worth doing."
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "5:52",
+      "aenderung_pp": 2.3,
+      "satz": "Nobody does."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:58",
+      "aenderung_pp": -3.2,
+      "satz": "So how do many people"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "10:05",
+      "aenderung_pp": -1.1,
+      "satz": "Tell me in the comments."
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.6,
+    "SUBSCRIBER": 71.1,
+    "YT_CHANNEL": 6.8,
+    "YT_SEARCH": 6.0,
+    "RELATED_VIDEO": 10.8,
+    "YT_OTHER_PAGE": 1.5,
+    "PLAYLIST": 0.8,
+    "NOTIFICATION": 0.3,
+    "END_SCREEN": 1.1
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "yLhJuJEDuB0",
+   "titel": "How to Survive the Singularity",
+   "veroeffentlicht": "2026-10-26",
+   "dauer_s": 740,
+   "aufrufe_live": 11233,
+   "alter_t": 21,
+   "merkmale": {
+    "video_id": "yLhJuJEDuB0",
+    "nr": "#8",
+    "thema": "Superintelligenz allgemein",
+    "titel_muster": "Anleitung",
+    "thumb_text": "THE SINGULARITY HAS BEGUN",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim + Zitat",
+    "untertitel": "film-singularitaet/m1/render/How to Survive the Singularity.srt"
+   },
+   "views": 10931,
+   "estimatedMinutesWatched": 28115,
+   "averageViewDuration": 251,
+   "averageViewPercentage": 33.99,
+   "subscribersGained": 56,
+   "subscribersLost": 2,
+   "likes": 159,
+   "comments": 15,
+   "shares": 48,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 8155,
+    "2": 9154,
+    "3": 9396,
+    "4": 9757,
+    "5": 10034,
+    "6": 10138,
+    "7": 10198
+   },
+   "tag1": 8155,
+   "tag2": 9154,
+   "tag7": 10198,
+   "retention": {
+    "s30": 0.7206,
+    "s60": 0.5465,
+    "m5": 0.37799999999999995,
+    "mitte": 0.3044,
+    "ende": 0.165,
+    "stellen": [
+     {
+      "art": "Abfall",
+      "zeit": "2:28",
+      "aenderung_pp": -1.9,
+      "satz": "So you do what a navigator does."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "2:58",
+      "aenderung_pp": -1.4,
+      "satz": "You need to know primarily"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "4:34",
+      "aenderung_pp": 0.7,
+      "satz": "that doesn't expire."
+     },
+     {
+      "art": "Abfall",
+      "zeit": "4:49",
+      "aenderung_pp": -1.5,
+      "satz": "So what did all"
+     },
+     {
+      "art": "Anstieg",
+      "zeit": "5:33",
+      "aenderung_pp": 0.8,
+      "satz": "Tonight, take a pen"
+     },
+     {
+      "art": "Abfall",
+      "zeit": "5:40",
+      "aenderung_pp": -4.5,
+      "satz": "what pulls you, who you'd call,"
+     }
+    ]
+   },
+   "traffic": {
+    "NO_LINK_OTHER": 1.5,
+    "SUBSCRIBER": 80.7,
+    "YT_CHANNEL": 1.3,
+    "YT_SEARCH": 3.4,
+    "RELATED_VIDEO": 11.0,
+    "YT_OTHER_PAGE": 1.0,
+    "EXT_URL": 0.2,
+    "PLAYLIST": 0.6,
+    "NOTIFICATION": 0.0,
+    "END_SCREEN": 0.3
+   },
+   "untertitel_gefunden": true
+  },
+  {
+   "id": "xfK7wvBdXsw",
+   "titel": "AI Is About to Hit the Limits of Physics",
+   "veroeffentlicht": "2026-10-25",
+   "dauer_s": 729,
+   "aufrufe_live": 997,
+   "alter_t": 22,
+   "merkmale": {
+    "video_id": "xfK7wvBdXsw",
+    "nr": "#7",
+    "thema": "Wissenschaft & Technik",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AI IS HITTING A WALL",
+    "thumb_art": "Feststellung",
+    "hook_art": "Frage + Zitat",
+    "untertitel": "film-ueberfluss/audio/subtitles.srt"
+   },
+   "views": 976,
+   "estimatedMinutesWatched": 2615,
+   "averageViewDuration": 291,
+   "averageViewPercentage": 40,
+   "subscribersGained": 11,
+   "subscribersLost": 0,
+   "likes": 24,
+   "comments": 3,
+   "shares": 6,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 166,
+    "2": 599,
+    "3": 785,
+    "4": 870,
+    "5": 877,
+    "6": 888,
+    "7": 902
+   },
+   "tag1": 166,
+   "tag2": 599,
+   "tag7": 902,
+   "retention": null
+  },
+  {
+   "id": "RKkNmDgTd7s",
+   "titel": "We're Falling for AI That Feels Nothing",
+   "veroeffentlicht": "2026-10-24",
+   "dauer_s": 634,
+   "aufrufe_live": 4798,
+   "alter_t": 23,
+   "merkmale": {
+    "video_id": "RKkNmDgTd7s",
+    "nr": "#6",
+    "thema": "Mensch & Psyche",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AI FEELS NOTHING",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim",
+    "untertitel": "film-06-mind/render/AI Isn't Conscious. That's the Problem.srt"
+   },
+   "views": 4787,
+   "estimatedMinutesWatched": 3674,
+   "averageViewDuration": 193,
+   "averageViewPercentage": 30.45,
+   "subscribersGained": 5,
+   "subscribersLost": 1,
+   "likes": 35,
+   "comments": 8,
+   "shares": 5,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 240,
+    "2": 1896,
+    "3": 2711,
+    "4": 4677,
+    "5": 4700,
+    "6": 4713,
+    "7": 4721
+   },
+   "tag1": 240,
+   "tag2": 1896,
+   "tag7": 4721,
+   "retention": null
+  },
+  {
+   "id": "5mc-SfxErnU",
+   "titel": "You Don't Have to Work Anymore",
+   "veroeffentlicht": "2026-10-23",
+   "dauer_s": 573,
+   "aufrufe_live": 6088,
+   "alter_t": 24,
+   "merkmale": {
+    "video_id": "5mc-SfxErnU",
+    "nr": "#5",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Feststellung",
+    "thumb_text": "WORK IS OPTIONAL",
+    "thumb_art": "Feststellung",
+    "hook_art": "Du-Szene",
+    "untertitel": "film-04-v2/render/subtitles.srt"
+   },
+   "views": 6052,
+   "estimatedMinutesWatched": 12709,
+   "averageViewDuration": 216,
+   "averageViewPercentage": 37.72,
+   "subscribersGained": 43,
+   "subscribersLost": 2,
+   "likes": 134,
+   "comments": 31,
+   "shares": 39,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 265,
+    "2": 3328,
+    "3": 4125,
+    "4": 5256,
+    "5": 5451,
+    "6": 5661,
+    "7": 5829
+   },
+   "tag1": 265,
+   "tag2": 3328,
+   "tag7": 5829,
+   "retention": null
+  },
+  {
+   "id": "DFMHW2tnPoA",
+   "titel": "1,000,000 Geniuses are joining the workforce very soon",
+   "veroeffentlicht": "2026-10-22",
+   "dauer_s": 630,
+   "aufrufe_live": 4567,
+   "alter_t": 25,
+   "merkmale": {
+    "video_id": "DFMHW2tnPoA",
+    "nr": "#3",
+    "thema": "Superintelligenz allgemein",
+    "titel_muster": "Feststellung",
+    "thumb_text": "1 MILLION GENIUSES",
+    "thumb_art": "Thema-Schlagwort",
+    "hook_art": "Was-wäre-wenn",
+    "untertitel": "film-03-geniuses/render/final/1000000_geniuses_in_a_data_center.en.srt"
+   },
+   "views": 4503,
+   "estimatedMinutesWatched": 9040,
+   "averageViewDuration": 241,
+   "averageViewPercentage": 38.39,
+   "subscribersGained": 38,
+   "subscribersLost": 0,
+   "likes": 80,
+   "comments": 9,
+   "shares": 22,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 55,
+    "2": 651,
+    "3": 1514,
+    "4": 2449,
+    "5": 3279,
+    "6": 3849,
+    "7": 4028
+   },
+   "tag1": 55,
+   "tag2": 651,
+   "tag7": 4028,
+   "retention": null
+  },
+  {
+   "id": "x_lfHqJwyBw",
+   "titel": "AI Progress Is Going Vertical",
+   "veroeffentlicht": "2026-10-21",
+   "dauer_s": 727,
+   "aufrufe_live": 27965,
+   "alter_t": 26,
+   "merkmale": {
+    "video_id": "x_lfHqJwyBw",
+    "nr": "#2",
+    "thema": "Superintelligenz allgemein",
+    "titel_muster": "Feststellung",
+    "thumb_text": "AI PROGRESS IS GOING VERTICAL",
+    "thumb_art": "Feststellung",
+    "hook_art": "Zitat",
+    "untertitel": "film-02-exponential/v2/render/AI Progress Is Going Vertical.srt"
+   },
+   "views": 27857,
+   "estimatedMinutesWatched": 67147,
+   "averageViewDuration": 273,
+   "averageViewPercentage": 37.68,
+   "subscribersGained": 195,
+   "subscribersLost": 1,
+   "likes": 406,
+   "comments": 22,
+   "shares": 99,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 2,
+    "2": 6491,
+    "3": 9484,
+    "4": 11553,
+    "5": 13860,
+    "6": 18607,
+    "7": 20032
+   },
+   "tag1": 2,
+   "tag2": 6491,
+   "tag7": 20032,
+   "retention": null
+  },
+  {
+   "id": "q6CGAq-mTNE",
+   "titel": "The Plan to Give Everyone a Share of AI",
+   "veroeffentlicht": "2026-10-20",
+   "dauer_s": 530,
+   "aufrufe_live": 815,
+   "alter_t": 27,
+   "merkmale": {
+    "video_id": "q6CGAq-mTNE",
+    "nr": "",
+    "thema": "Arbeit & Geld",
+    "titel_muster": "Feststellung",
+    "thumb_text": "A SHARE OF AI FOR EVERYONE",
+    "thumb_art": "Feststellung",
+    "hook_art": "Du-Szene",
+    "untertitel": "film-05-share/render/AI Giants Just Promised to Share.srt"
+   },
+   "views": 786,
+   "estimatedMinutesWatched": 1781,
+   "averageViewDuration": 224,
+   "averageViewPercentage": 42.28,
+   "subscribersGained": 7,
+   "subscribersLost": 0,
+   "likes": 19,
+   "comments": 5,
+   "shares": 3,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 3,
+    "2": 9,
+    "3": 28,
+    "4": 56,
+    "5": 135,
+    "6": 420,
+    "7": 554
+   },
+   "tag1": 3,
+   "tag2": 9,
+   "tag7": 554,
+   "retention": null
+  },
+  {
+   "id": "f7gCA_dk_g0",
+   "titel": "The Arrival of Superintelligence",
+   "veroeffentlicht": "2026-10-19",
+   "dauer_s": 722,
+   "aufrufe_live": 17203,
+   "alter_t": 28,
+   "merkmale": {
+    "video_id": "f7gCA_dk_g0",
+    "nr": "#1",
+    "thema": "Superintelligenz allgemein",
+    "titel_muster": "Thema-Begriff",
+    "thumb_text": "THE TAKEOFF HAS STARTED",
+    "thumb_art": "Feststellung",
+    "hook_art": "Titel-Claim",
+    "untertitel": ""
+   },
+   "views": 17015,
+   "estimatedMinutesWatched": 41953,
+   "averageViewDuration": 257,
+   "averageViewPercentage": 35.6,
+   "subscribersGained": 101,
+   "subscribersLost": 1,
+   "likes": 196,
+   "comments": 14,
+   "shares": 58,
+   "impressionen": null,
+   "ctr": null,
+   "tag": {
+    "1": 16,
+    "2": 18,
+    "3": 1007,
+    "4": 5014,
+    "5": 6601,
+    "6": 9144,
+    "7": 11985
+   },
+   "tag1": 16,
+   "tag2": 18,
+   "tag7": 11985,
+   "retention": null
+  }
+ ],
+ "konkurrenz": [
+  {
+   "kanal": "AI Abyss",
+   "titel": "\"Do Not Have Conversations With AI\" — The Terrifying Rise Of 'Parasitic AI'",
+   "id": "PJhHeCA4A9k",
+   "aufrufe": 671433,
+   "faktor": 36.3,
+   "alter_t": 4,
+   "dauer": "25:22"
+  },
+  {
+   "kanal": "Futurescape Films",
+   "titel": "The World in 10 Years | 5 Changes Nobody Is Ready For",
+   "id": "FD9ziUTgOrs",
+   "aufrufe": 16281,
+   "faktor": 35.7,
+   "alter_t": 8,
+   "dauer": "7:43"
+  },
+  {
+   "kanal": "The Dark Scenario",
+   "titel": "The First 365 Days of an AI Takeover",
+   "id": "OmAE1q_cgWw",
+   "aufrufe": 93954,
+   "faktor": 10.0,
+   "alter_t": 9,
+   "dauer": "35:35"
+  },
+  {
+   "kanal": "Recursive",
+   "titel": "Is God Real? AI May Finally Have an Answer.",
+   "id": "9gjyXl3NK_s",
+   "aufrufe": 4824,
+   "faktor": 3.5,
+   "alter_t": 10,
+   "dauer": "10:42"
+  },
+  {
+   "kanal": "Meerkat Explains",
+   "titel": "The SpaceX Situation Is a Total Sh*tshow...",
+   "id": "zW4Ubu6-hKM",
+   "aufrufe": 38373,
+   "faktor": 3.2,
+   "alter_t": 13,
+   "dauer": "26:01"
+  }
+ ],
+ "datum": "2026-11-16",
+ "hinweise": [
+  "Impressionen/CTR nicht per API verfügbar, für Ausreißer in YouTube Studio (Reichweite) nachsehen"
+ ]
+}

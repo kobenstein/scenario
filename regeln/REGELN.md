@@ -238,6 +238,23 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
 
 ---
 
+## 15. Treffer-Schleife: Sendeplätze, Messpunkte, Nachlegen (Jakob 30.11.)
+
+Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wächst“ vom 28.11. (`analysen/grundlast-2026-11-28/`, `analysen/skalierung-2026-11-28/strategie.md`). Kern: 4 Filme bringen 53 % aller Aufrufe; Filme mit Du-Thema haben im Median 48.000 Aufrufe, alle anderen 5.300; nur Treffer mit Woche 1 ≥ 2.500/Tag halten danach über 1.000/Tag.
+
+1. **Themenfamilien.** Jeder Film gehört vor dem Gerüst zu genau einer Familie in `kanalanalyse/familien.json` (Film-ID eintragen, sobald sie feststeht). Stark: Körper und Lebenszeit, Dein Alltag in der Zukunft, Job und Arbeit, Geld und Wirtschaft, Person mit Ansage plus Du-Bezug. Schwach: Wissenschaft/Natur, Firmen-Nachrichten, Macht/Regeln/Politik, Psyche, Ankunft ohne Du-Bezug.
+2. **Plätze pro Woche (7 Filme).** 5 Plätze für die starken Familien Körper, Alltag, Job, Geld (höchstens 2 pro Familie, jeder mit neuer Frage), 1 Platz Person mit Ansage plus Du-Bezug, 1 Versuchsplatz (neues Thema, das bei einem kleinen fremden Kanal in den letzten 30 Tagen über 100.000 geholt hat). Reine Nachrichten ohne Du-Bezug bekommen keinen Platz; mit Datum und Du-Bezug nur als Versuch. **2 Plätze pro Woche bleiben bis 3 Tage vorher frei** für Nachlege-Filme.
+3. **Messpunkte** (`python3 tools/treffer_schleife.py`, täglich im Release-Check, Ergebnis als eine Zeile pro fälligem Film in den Projekt-Chat):
+   - **24 h:** unter 2.000 Aufrufe UND Klickrate unter 6 % (Studio) → Thumbnail-Variante tauschen. **Pflicht**, nicht Kann (lief bis 30.11. nie).
+   - **48 h** (Analytics-Tag 1+2): ab 10.000 = TREFFER → Nachlege-Film derselben Familie in den nächsten freien Platz (Ziel 7–10 Tage), Endscreens der letzten 5 Filme auf diesen Film, Tonspuren (ES, DE, PT) bauen. Unter 3.000 = FLOP, Strich für die Familie.
+   - **Tag 7:** ab 17.500 Treffer, ab 50.000 großer Treffer → Familie bekommt in der Folgewoche 2 Plätze. Zwei Flops in Folge → Familie pausiert 3 Wochen.
+   - **Tag 14 und 21:** Schnitt der 7 Tage davor ab 1.000/Tag = HALTER → bleibt Endscreen- und Playlist-Ziel seiner Familie.
+4. **Harte Prüfung 0:30–1:00.** `tools/regel_check.py` meldet Rückblende, Quellen- oder Zitatwechsel, Clip und Fahrplan-Satz im Fenster 0:30–1:00 als HART (Exit-Code 2). Ein HART-Fund stoppt die Hörfassung, bis der Satz umgeschrieben ist oder Jakob die Ausnahme freigibt. Der Kritiker beantwortet zusätzlich: Ist das Titelversprechen bis 0:45 hörbar eingelöst? Ziel: Halt bei 1:00 ≥ 60 %.
+5. **Verkettung.** Jede starke Familie hat eine Playlist; Endscreen und letzter Satz zeigen auf den stärksten Halter derselben Familie.
+6. **Wöchentlich (Montag):** Klickrate und Impressionen pro Film aus dem Studio-Export (erweiterter Modus) holen, weil die API sie nicht liefert; Familien-Punktestand aus `treffer_schleife.py`; Platzverteilung der Woche in einem Satz an Jakob.
+7. **18-Minuten-Test (einmalig, ab Woche 9.12.).** Ein Film aus Alltag oder Geld bewusst ~18 Minuten, Mid-Roll alle 3–4 Minuten an Szenenwechseln (4–5 Pausen). Vergleich nach 7 Tagen mit dem Familien-Median: Aufrufe, Wiedergabezeit in Minuten, Umsatz pro 1.000 Aufrufe, Anzeigen pro Werbe-Aufruf (heute 1,84). Hält er die Aufrufe und steigt der Umsatz pro Aufruf, werden Treffer-Familien länger.
+8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
+
 ## Änderungslog
 - 6.12.2026: §3.8 Kurs-Hinweis jetzt fester Wortlaut mit „I will share my knowledge soon.“ vor „The waitlist is in the pinned comment.“, in jedem Film (Jakob 6.12.). Erstmals in #72.
 - 3.12.2026: §13.11 durchgehende Welt, §13.12 Wege/Szenarien per Kapitelkarte trennen, §13.13 Thumbnails und Vorschauen immer im Vorschau-Raum (Jakob 3.12., #79).
@@ -245,6 +262,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
 - 2.12.2026: §3.9 Werbe-Haken: 3–4 offene Fragen pro Skript als Mid-Roll-Stellen (`[MID-ROLL]`), §12 Mid-Rolls im Studio von Hand genau dorthin, „automatisch“ aus; Werkzeug `tools/midroll_punkte.py` (Jakob 2.12.). Kommende Filme #75, #73, #70, #77 im Studio umgestellt (vorher automatisch z. B. 1:22, 1:41), #72/#79 v2 beim Upload.
 - 2.12.2026: §12/§3.8 Spendenlink (Buy Me a Coffee) gestrichen: nicht mehr in Beschreibung und angepinntem Kommentar; Kopf = Hook · Sponsor · Kurs; Super Thanks im Studio statt Spendenlink. Kaffee-Zeile am 2.12. per API aus allen 52 Langfilmen entfernt (Sicherung `buymeacoffee/backup/beschreibungen-vor-kaffee-entfernung-2026-12-02.json`), `check_descriptions.py` meldet/entfernt sie (Jakob 2.12.).
 - 2.12.2026: §13.5a Träger = jedes Mal ein anderes Element aus der Szene davor, das sich in eine Form der nächsten verwandelt; kein erfundenes, wiederkehrendes Objekt (Punkt, Flieger …) (Jakob 2.12., #76 Papierflieger, #68 Lichtpunkt). #76 ohne Flieger neu gerendert (film.mjs CARRIER = false).
+- 30.11.2026: §15 Treffer-Schleife (Themenfamilien, Plätze 5/1/1, Messpunkte 24 h/48 h/Tag 7/14/21, Nachlegen, harte Prüfung 0:30–1:00 in regel_check.py, 18-Minuten-Test, RPM-Lesart). Jakob 30.11. „gern“ zum ganzen Paket.
 - 30.11.2026: §14.4 harter Untertitel-Check vor jedem Upload: Master ohne eingebrannte Untertitel wird nicht hochgeladen (Jakob 30.11.; #70, #71, #78 betroffen).
 - 27.11.2026: §12 angepinnter Kommentar beginnt direkt mit der Kurs-Frage („Want to learn how to make films like this?“ + Link), darunter Kaffee-Link; keine Frage zum Filminhalt (Jakob 27.11.).
 - 27.11.2026: §3.8 Kurs-Satz nach dem 2. Abo-Aufruf mit Verweis auf den angepinnten Kommentar; Kurs-Warteliste = Hauptziel der Zuschauer-Links (Jakob 27.11.).
