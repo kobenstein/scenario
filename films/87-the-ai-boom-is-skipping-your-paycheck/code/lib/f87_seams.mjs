@@ -23,3 +23,28 @@ export function seamE10(ctx, t, lit = 1) {
   const b = K.building(ctx, t, x, y, w, h, { kind: 'office', seed: 10, lit: (k) => (k === YOUR_WIN ? lit : 0) });
   return b;
 }
+
+// ===== new ending (9.12., vo-v6): three new chunks c09 (N1) · c10 (N2) · c11 (N3) =====
+// c09 → c10 (F.15 − .3 s, N1 → N2): THE FUND COIN: night ground, one glowing gold disc (a public fund, the "vault" of Alaska shrunk to a
+// coin) at the centre, nothing else. c09's last shot (F.14, the 1976 lock) ends on exactly this (`out: cut`); c10 `id: 'F.15', pre: .3`
+// starts on it and turns the coin into Norway's globe of company dots.
+export const FUND = { x: 960, y: 470, r: 92 };
+export function seamFund(ctx, t) {
+  K.ground(ctx, t, { glow: [960, 470, 900, .42] });
+  const { x, y, r } = FUND, p = 1 + .015 * Math.sin(t * 1.9);
+  K.halo(ctx, x, y, r * 3.2, .5, K.GOLD.base, K.GOLD.core);
+  ctx.save(); ctx.fillStyle = K.lin(ctx, x - r, y - r, x + r, y + r, [[0, K.GOLD.lit], [.55, K.GOLD.base], [1, K.GOLD.deep || K.GOLD.base]]);
+  ctx.beginPath(); ctx.arc(x, y, r * p, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = K.rgba(K.P.cream, .55); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r * p * .78, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  return { x, y, r: r * p };
+}
+// c10 → c11 (G.01 − .35 s, N2 → N3): THE ANCHOR: the K of light lying on the night plain (KV.ground), you at the knick looking along the arms.
+// c10's last shot (F.33 'They disagree on how. Talk is not a decision.') ends on exactly this (`out: cut`); c11 `id: 'G.01', pre: .35`
+// starts on it (THE CATCH?).
+export function seamG01(ctx, t) {
+  const V = { ...K.KV.ground, x: K.KV.ground.x + K.drift(t, .006, 1) };
+  K.plain(ctx, t, V, { starA: 1 });
+  const k = K.kLetter(ctx, t, { view: V, fork: .4 });
+  K.du(ctx, k.F[0] + k.pw * .12, k.F[1] + k.pw * .01, k.pw * .17, { pose: 'look', look: .35 });
+  return k;
+}

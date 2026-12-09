@@ -75,17 +75,9 @@ export const TAGS = [
   ['E.18', 'NBER WORKING PAPER W32464 · 2024', 'gold'],
   ['E.19', 'CBO · FEB 2026', 'gold'],
   ['E.20', '', ''],
-  ['F.02', 'OHIO · PUCO · JULY 2025', 'gold'],
-  ['F.03', 'AEP OHIO · DATA CENTER FORECAST', 'gold'],
-  ['F.04', '', ''],
-  ['F.05', 'EEI · NOV 2026', 'gold'],
-  ['F.06', 'YOUR STREET', 'cream'],
-  ['F.08', '', ''],
-  ['F.09', 'BANK OF AMERICA INSTITUTE · JUL–AUG 2026', 'gold'],
-  ['F.10', '', ''],
-  ['F.13', 'BLS · NOVEMBER 2026 · PRELIMINARY', 'gold'],
-  ['F.14', 'YOUR PAY STUB · EXAMPLE', 'cream'],
-  ['F.16', '', ''],
+  // N1 (c09) – append your tags here, in film order
+  // N2 (c10) – append your tags here, in film order
+  // N3 (c11) – append your tags here, in film order
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {

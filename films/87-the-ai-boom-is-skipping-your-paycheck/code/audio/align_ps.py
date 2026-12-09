@@ -10,7 +10,7 @@ from pocketsphinx import Decoder, Config, get_model_path
 A, DL = sys.argv[1].rstrip('/'), sys.argv[2].rstrip('/'); only = set(sys.argv[3:])
 EXTRA = {'elon': 'IY L AA N', 'waitlist': 'W EY T L IH S T', 'superintelligence': 'S UW P ER IH N T EH L AH JH AH N S', 'a_i': 'EY AY', 'anthropic': 'AE N TH R AA P IH K',
          # film 87
-         'sk': 'EH S K EY', 'hynix': 'HH AY N IH K S'}   # schuh is in cmudict (SH UW)
+         'sk': 'EH S K EY', 'hynix': 'HH AY N IH K S', 'openai': 'OW P AH N EY AY'}   # schuh is in cmudict (SH UW)
 SUBST = {'ai': 'a_i'}   # spelled 'A.I.' (cmudict reads 'ai' as a word)
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 import os

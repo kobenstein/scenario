@@ -22,11 +22,11 @@ CLIP_IN, CLIP_OUT = 0.7, 0.6
 LEVELS = {'H': 'HOOK / QUESTION ONE: what a K-shaped society is, the question, the summer, the bend', 'A': 'QUESTION TWO: what pulls the K apart (raise, hours, Schuh C1, data centers, the bill, Daly C3, first job)',
           'B': 'QUESTION THREE: the bend as proof (the bank, NY Fed spending C2, taxes, scarce workers, the K follows the paycheck)', 'S': 'SUBSCRIBE 1',
           'C': 'THE HONEST MOMENT: not gone, a first bend, not a repair', 'D': 'LEVER 1: the contract (SK Hynix, the pay stub, Samsung)',
-          'E': 'LEVERS 2+3: the first job (apprentices, Year Up) and the fall (wage insurance, Hyman C5)', 'F': 'LEVER 4: you (power bill, switching jobs, the pay stub)',
-          'G': 'ENDING: the two answers, the K follows the paycheck', 'T': 'SUBSCRIBE 2 + course waitlist + last line'}
+          'E': 'LEVERS 2+3: the first job (apprentices, Year Up) and the fall (wage insurance, Hyman C5)', 'F': 'THE SOLUTION: levers need a job; everyone an owner (Alaska dividend, Norway fund, Intel stake, three steps, who pays, the June week)',
+          'G': 'THE CATCH + ENDING: objections, the missing decision, ask your lawmakers, it follows what you own', 'T': 'SUBSCRIBE 2 + course waitlist + last line'}
 SAME_BLOCK = set()
-GAP_AFTER = {'t14': 1.8, 't22': 1.8, 't32': 1.8, 't40': 1.5}   # after the three [MID-ROLL] questions (skript-v3.md: t13, t21, t31) a beat for the picture cut; a beat before the last line
-MIDROLL = {'t13': 'What could have done that?', 't21': 'be put into a paycheck, on purpose?', 't31': 'So which part of the K can you move yourself?'}
+GAP_AFTER = {'t14': 1.8, 't22': 1.8, 't33': 1.8, 't47': 1.5}   # after the three [MID-ROLL] questions (skript-v3.md: t13, t21, t31) a beat for the picture cut; a beat before the last line
+MIDROLL = {'t13': 'What could have done that?', 't21': 'be put into a paycheck, on purpose?', 't32': 'So what would stop it?'}
 QUOTES = {}   # Film 63: no quote cards
 nz = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'"))
 def tail_voiced(mp3):
@@ -39,7 +39,7 @@ def dec(f, ch=1):
     return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-']), np.float32).copy()
 # breaths cut into a take: (take, 'last word before|first word after', seconds of silence): the title line of the hook needs a beat, pivots and questions a little more than Eleven gives.
 BREATH = {'t00': [('society.|Picture', 0.9), ('you.|There', 0.3)], 't02': [('pay.|But', 0.4)], 't05': [('raise.|In', 0.3)], 't07': [('instead?|Into', 0.3)],
-          't17': [('profits.|So', 0.4), ('followed.|The', 0.6)], 't24': [('too.|The', 0.3)], 't36': [('way?|Because', 0.4)], 't38': [('society.|But', 0.4)], 't39': [('subscribe.|Want', 0.4)]}
+          't17': [('profits.|So', 0.4), ('followed.|The', 0.6)], 't24': [('too.|The', 0.3)], 't31': [('job.|They', 0.3)], 't45': [('alone.|The', 0.5)], 't46': [('subscribe.|Want', 0.4)]}
 def breathe(x, W, ins):
     ins = [(next(i for i in range(1, len(W)) if W[i - 1][0] == k.split('|')[0] and W[i][0] == k.split('|')[1]), g) for k, g in ins if g > 0]
     for k, g in sorted(ins, reverse=True):

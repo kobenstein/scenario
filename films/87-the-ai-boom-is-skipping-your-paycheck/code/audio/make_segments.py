@@ -10,11 +10,11 @@ A take = consecutive paragraphs of ONE chapter up to ~MAXC characters, split at 
 usage: make_segments.py [vo-v4.txt] [out segments.json]"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '../../skript/vo-v4.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '../../skript/vo-v6.txt')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 SECS = [('H', 'A.I. is creating a K-shaped society.'), ('A', 'But to bend it, you need to know'), ('B', 'March. One of America'), ('S', 'This channel exists for one reason'),
-        ('C', 'Is the K gone?'), ('D', 'In South Korea, it already is.'), ('E', 'But a contract only helps'), ('F', 'Start with the power bill.'),
-        ('G', 'So why is A.I. splitting us this way?'), ('T', 'This channel exists so that')]
+        ('C', 'Is the K gone?'), ('D', 'In South Korea, it already is.'), ('E', 'But a contract only helps'), ('F', 'A contract. A first job. An insurance policy. All three pay'),
+        ('G', 'So what is the catch?'), ('T', 'This channel exists so that')]
 CLIP_LEN = {'C1': 9.0, 'C3': 10.0, 'C2': 10.0, 'C5': 8.0}   # planned lengths: silent placeholders until the real clips come (build_vo.py takes the real wav length when <clipwav>/<id>.wav exists)
 # director tags (paragraph start -> tag); a tagged paragraph starts its own take. Sparse: chapter openings calm, the questions curious, pivots thoughtful, the two calls warm.
 TAGS = {'A.I. is creating a K-shaped society.': 'calm, conversational', 'So why is A.I. splitting us this way, and': 'curious', 'This past summer, the economy': 'calm, conversational',
@@ -26,10 +26,10 @@ TAGS = {'A.I. is creating a K-shaped society.': 'calm, conversational', 'So why 
         'Is the K gone?': 'calm, conversational', 'Call it a first bend': 'thoughtful', 'So can the A.I. boom itself': 'curious',
         'In South Korea, it already is.': 'calm, conversational', 'Put yourself on that payroll.': 'thoughtful', 'That is not charity.': 'thoughtful',
         'But a contract only helps': 'curious', 'Here is the way in': 'calm, conversational', 'And if the job you already have': 'curious', 'In his study,': 'calm, conversational',
-        'A contract. A first job.': 'thoughtful',
-        'Start with the power bill.': 'calm, conversational', 'Then, your paycheck.': 'calm, conversational',
-        'So why is A.I. splitting us this way?': 'thoughtful', 'And can it still be stopped?': 'curious', 'A.I. is creating a K-shaped society. But': 'thoughtful',
-        'This channel exists so that': 'warm', 'Next payday, check': 'thoughtful'}
+        'A contract. A first job.': 'thoughtful', 'So what would stop it?': 'curious', 'Remember what A.I. promises': 'calm, conversational',
+        'A share like that already exists.': 'calm, conversational', 'But that is oil.': 'curious', 'Who pays?': 'curious', 'Far-fetched?': 'curious',
+        'So what is the catch?': 'curious', 'The biggest catch': 'thoughtful', 'Ask your lawmakers': 'calm, conversational', 'So can the K still be stopped?': 'thoughtful',
+        'This channel exists so that': 'warm', 'Picture the letter K again.': 'thoughtful'}
 OWN = set()
 MAXC = 430
 # spelled for the voice only (skript-v3.md 'Aussprache': Schuh like shoe, SK Hynix HIGH-nix); value = (voice spelling, seed)

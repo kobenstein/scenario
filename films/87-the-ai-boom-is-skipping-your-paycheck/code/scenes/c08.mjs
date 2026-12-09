@@ -10,12 +10,13 @@
 //    carrier: PORTAL into PAID FOR ITSELF →
 // S4 'E.19' the RTAA line (LAID-OFF WORKERS 50+), people walk it through a door · 1 JULY 2022 · NO NEW CASES: the door closes
 //    carrier: PORTAL into the closed door →
-// S5 'E.20' the upright K: CONTRACT · FIRST JOB · INSURANCE ride the lower arm (E.20-E.22) · three hands take them: EMPLOYERS · STATES ·
-//    CONGRESS (E.23) · E.24 you under the arm, ? → HARD CUT (mid-roll 3) → c09 F.01 starts with the power bill on the place of the ?
+// S5 'E.20' the upright K: CONTRACT · FIRST JOB · INSURANCE ride the lower arm (E.20-E.22) · E.23 each hangs on a pay stub: ALL THREE NEED
+//    A JOB · E.24 the arm keeps sliding, braked: SLOWER · NOT STOPPED · E.25 you under the arm, ? → HARD CUT (mid-roll 3) → c09 F.01 starts
+//    with the machine disc on the place and size of the ?
 import * as K from '../lib/f87_kit.mjs';
 import { seamE10, YOUR_WIN } from '../lib/f87_seams.mjs';
 import { clipPlate } from './clips.mjs';
-import { glowLine, cutPts, curve, cam, camRect, card, hand, monthCells } from '../lib/f87_b3.mjs';
+import { glowLine, cutPts, curve, cam, camRect, card, hand, monthCells, miniStub } from '../lib/f87_b3.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, back, bump, T, big, caps, GOLD, BLUE, LOSS, INK, KV, PAPER } = K;
 
 // the ? of E.24 (c09 F.01 opens the power bill on exactly this place and size): exported for c09
@@ -216,34 +217,40 @@ export default async function c08(Tm, R) {
       K.source(ctx, 'RTAA IS PART OF TRADE ADJUSTMENT ASSISTANCE · EXPIRED 1 JULY 2022, NO NEW CASES SINCE · CBO, FEB 2026', span(t, tSt, tSt + .6));
     } };
 
-  // ================================================================ S5 the K: three cards on the lower arm, three hands take them, you · ?
+  // ================================================================ S5 the K: three cards on the lower arm, each hangs on a paycheck, the arm keeps sliding · ?
+  // (9.12. new ending: E.23 'All three pay only if you have a job' · E.24 'They can slow the K. They cannot stop it.' · E.25 'So what would stop it?')
   const V5 = { ...KV.upright, hy: 450, x: .9, f: 1900 };
   const S5 = { id: 'E.20', out: { k: 'cut' },
     draw(ctx, t, s) {
-      const a = s.a, tC = s.w('contract'), tF = s.w('first job'), tI = s.w('insurance policy'), t23 = s.r('E.23'), tE = s.w('employers'), tS = s.w('states'), tCo = s.w('Congress'), t24 = s.r('E.24'), tY = s.w('yourself'), tMv = s.w('move');
+      const a = s.a, tC = s.w('contract'), tF = s.w('first job'), tI = s.w('insurance policy'), t23 = s.r('E.23'), tJob = s.T.G('job', 0, t23 + .3), t24 = s.r('E.24'),
+        tSl = s.T.G('slow', 0, t24 - .05), tCs = s.T.G('cannot stop', 0, t24 - .05), t25 = s.r('E.25'), tSt = s.T.G('stop', 0, t25 - .05);
       K.ground(ctx, t, { glow: [900, 480, 950, .45] });
       const V = { ...V5, f: V5.f * (1 + .035 * sineIO(span(t, a, s.b)) + .006 * (t - a)), x: V5.x + .006 * (t - a) };
-      const k = K.kLetter(ctx, t, { view: V, geom: { climb: .12, slide: .12 }, fork: .35 });
-      const words = [['CONTRACT', tC, .3], ['FIRST JOB', tF, .6], ['INSURANCE', tI, .9]], who = [['EMPLOYERS', tE], ['STATES', tS], ['CONGRESS', tCo]];
-      const up = quartIO(span(t, t24 + .1, t24 + 1.4));
-      words.forEach(([w, tw, f], i) => {
-        const p = k.low([.2, .54, .88][i]), u = span(t, tw - .25, tw + .45), [lab, th] = who[i];
-        const g = span(t, th + .3, th + .55), take = expoOut(span(t, th + .45, th + 1.1)) * 40 + up * 1300;   // the hand grips, pulls the card a little, takes it away (E.24)
-        const cx = p[0] + 150 + take, cy = p[1] - 30;
-        if (u > 0) card(ctx, t, cx, cy + Math.sin(t * 1.3 + i) * 3, 196, 84, w, u, { size: 23, seed: i + 4, rot: -.03 + .02 * i, glow: .4 * bump(t, tw - .1, 1) });
-        const hu = expoOut(span(t, th - .35, th + .4));
-        if (hu > 0) {
-          const hx = lerp(2150, cx + 96, hu);
-          ctx.save(); ctx.translate(hx, cy); ctx.rotate(Math.PI / 2); hand(ctx, t, 0, 0, 88, { grip: g }); ctx.restore();
-          caps(ctx, lab, Math.max(hx + 110, 1330), cy - 52, span(t, th - .1, th + .35) * (1 - up), { size: 22, col: P.cream });
+      // the lower arm keeps sliding: fast before the cards brake it (E.24 'slow'), slower after, never stops
+      const sl0 = .12 + .05 * smooth(span(t, t24 - .6, tSl)), brake = smooth(span(t, tSl, tSl + .8)), slide = sl0 + .045 * brake * (t - tSl > 0 ? Math.min(1, (t - tSl) / 4) : 0) + .012 * Math.max(0, t - tSl);
+      const k = K.kLetter(ctx, t, { view: V, geom: { climb: .12, slide }, fork: .35 });
+      const words = [['CONTRACT', tC], ['FIRST JOB', tF], ['INSURANCE', tI]];
+      const thr = span(t, tJob - .4, tJob + .5);
+      words.forEach(([w, tw], i) => {
+        const p = k.low([.2, .54, .88][i]), u = span(t, tw - .25, tw + .45);
+        const cx = p[0] + 150, cy = p[1] - 30 + Math.sin(t * 1.3 + i) * 3;
+        // E.23: each card hangs on a thin thread from a small pay stub below it (no stub, no card)
+        if (thr > 0) {
+          const sx = cx + 215, sy = cy + 6;
+          K.thread(ctx, cx + 98, cy, sx - 46, sy, thr, { col: P.cream, w: 1.6, tension: .2, t });
+          miniStub(ctx, t, sx, sy, 92, { a: thr, seed: i });
         }
+        if (u > 0) card(ctx, t, cx, cy, 196, 84, w, u, { size: 23, seed: i + 4, rot: -.03 + .02 * i, glow: .4 * bump(t, tw - .1, 1) });
       });
-      caps(ctx, 'ALL THREE SIT IN OTHER HANDS', 1300, 210, span(t, t23, t23 + .5) * (1 - span(t, tE - .3, tE)), { size: 22 });
-      // E.24: you under the lower arm, looking up · the ?
-      const yu = expoOut(span(t, t24 - .1, t24 + .8));
-      if (yu > 0) { const p = k.low(.55); K.halo(ctx, p[0], p[1] + 110, 190, .3 * yu, P.halo0, P.core1); ctx.save(); ctx.globalAlpha *= yu; K.du(ctx, p[0] - 10, p[1] + 170 + (1 - yu) * 20, 118, { pose: 'look', look: .9 * span(t, t24 + .3, t24 + 1.2) }); ctx.restore(); }
-      const qu = span(t, tY - .2, tY + .45);
-      if (qu > 0) { const dq = -10 * Math.max(0, t - tY - .45) + 4 * Math.sin(t * 1.7); K.halo(ctx, QMARK.x, QMARK.y - QMARK.size * .35 + dq, 260, (.45 + .1 * Math.sin(t * 2.6)) * qu, GOLD.base, GOLD.core); big(ctx, [['?', .9]], QMARK.x, QMARK.y + dq, QMARK.size, qu, { align: 'center' }); }
+      caps(ctx, 'ALL THREE NEED A JOB', 1300, 210, span(t, t23, t23 + .5) * (1 - span(t, t24 - .3, t24)), { size: 22 });
+      // E.24: the brake is not a stop
+      caps(ctx, 'SLOWER', 1300, 210, span(t, tSl - .1, tSl + .4) * (1 - span(t, t25 - .3, t25)), { size: 24, col: P.cream });
+      caps(ctx, 'NOT STOPPED', 1300, 248, span(t, tCs - .1, tCs + .4) * (1 - span(t, t25 - .3, t25)), { size: 24, col: LOSS.hot });
+      // E.25: you under the lower arm, looking up · the ?
+      const yu = expoOut(span(t, t25 - .4, t25 + .5));
+      if (yu > 0) { const p = k.low(.55); K.halo(ctx, p[0], p[1] + 110, 190, .3 * yu, P.halo0, P.core1); ctx.save(); ctx.globalAlpha *= yu; K.du(ctx, p[0] - 10, p[1] + 170 + (1 - yu) * 20, 118, { pose: 'look', look: .9 * span(t, t25, t25 + .9) }); ctx.restore(); }
+      const qu = span(t, tSt - .2, tSt + .45);
+      if (qu > 0) { const dq = -10 * Math.max(0, t - tSt - .45) + 4 * Math.sin(t * 1.7); K.halo(ctx, QMARK.x, QMARK.y - QMARK.size * .35 + dq, 260, (.45 + .1 * Math.sin(t * 2.6)) * qu, GOLD.base, GOLD.core); big(ctx, [['?', .9]], QMARK.x, QMARK.y + dq, QMARK.size, qu, { align: 'center' }); }
     } };
   return [S1, S2, S3, S4, S5];
 }

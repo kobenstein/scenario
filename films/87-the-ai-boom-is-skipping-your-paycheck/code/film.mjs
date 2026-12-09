@@ -19,7 +19,7 @@ export { ROOT };
 const HERE = new URL('.', import.meta.url).pathname;
 const ok = (f) => { try { return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).words.some((w) => /k-shaped/i.test(w.w)); } catch { return false; } };
 export const TIMING = process.env.TIMING || [HERE + 'audio/timing.json', ROOT + 'audio/timing.json'].find(ok) || HERE + 'audio/timing.json';
-export const CHUNKS = ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10'];
+export const CHUNKS = ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11'];
 const ROWS_ALL = JSON.parse(fs.readFileSync(HERE + 'data/rows.json', 'utf8'));
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 // row id → start time (sequential search like tools/shots87.py, so repeated phrases resolve in film order)

@@ -1,12 +1,12 @@
 {
- "duration": 684.72,
+ "duration": 807.41,
  "end_screen": {
-  "start": 669.72,
+  "start": 792.41,
   "dur": 15.0,
-  "end": 684.72,
-  "call": "t39",
-  "call_start": 644.59,
-  "call_end": 660.99,
+  "end": 807.41,
+  "call": "t46",
+  "call_start": 766.4,
+  "call_end": 782.51,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
@@ -15,9 +15,9 @@
    "start": 325.73,
    "end": 335.59
   },
-  "t39": {
-   "start": 644.59,
-   "end": 660.99
+  "t46": {
+   "start": 766.4,
+   "end": 782.51
   }
  },
  "midrolls": [
@@ -34,10 +34,10 @@
    "next_start": 380.62
   },
   {
-   "after": "t31",
-   "question": "So which part of the K can you move yourself?",
-   "at": 542.19,
-   "next_start": 544.11
+   "after": "t32",
+   "question": "So what would stop it?",
+   "at": 543.96,
+   "next_start": 545.9
   }
  ],
  "slots": [

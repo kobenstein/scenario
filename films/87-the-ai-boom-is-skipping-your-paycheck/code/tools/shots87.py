@@ -160,43 +160,70 @@ E.19|America ran it for some|E|timeline RTAA (WORKERS 50+) … 1 JULY 2022: NO N
 E.20|A contract|E|three cards line up on the lower arm: CONTRACT|y|card 1|
 E.21|A first job|E|beat: FIRST JOB|n (beat)|card 2|
 E.22|An insurance policy|E|beat: INSURANCE|n (beat)|card 3|
-E.23|All three sit|E|three hands take the cards: EMPLOYERS · STATES · CONGRESS|y|the hands|
-E.24|So which part of the K|M|you at the K; ?|y|HARD CUT (mid-roll) on the ?|MR
-F.01|Start with the power bill|E|hard cut: your power bill|y|the bill|
-F.02|In Ohio, one utility|E|map OHIO; a data center with a reservation meter: PAY ≥ 85 % OF RESERVED POWER, USED OR NOT · AEP OHIO TARIFF · PUCO, JULY 2025|y|the meter|
-F.03|After that, more than half|E|forecast bar 30 GW → 13 GW (−57 %) · AEP OHIO|y|the shrinking bar|*
-F.04|And what never gets built|M|planned data centers (outlines) fade; the bill line shrinks|y|the bill|
-F.05|More than twenty states|E|tally 27 STATES · LARGE-LOAD TARIFFS · EEI, NOV 2026|y|the tally|
-F.06|If a data center|M|your street, a data center on the hill, a notice board: PUBLIC COMMENT · STATE UTILITY COMMISSION|y|the notice|
-F.07|Add your voice|M|you write a comment card, it flies into the hearing; the bill stays small|y|the card|
-F.08|Then, your paycheck|M|the pay stub returns|y|the stub|
-F.09|Part of that bend likely|E|the bent arm; a figure switching doors (B.15)|y|the doors|
-F.10|So get an offer|E|three steps: OFFER IN HAND → NEGOTIATE → OR GO; you hold an offer letter|y|the steps|
-F.11|That protects you|E|raise bar below the prices bar (H.17): THE QUIET PAY CUT|y|the bars|
-F.12|But never quit|E|beat: a door without an offer stays dark: NEVER WITHOUT THE OFFER|n (beat)|the door|
-F.13|Remember November|E|the −6,000 bar of C.04 returns small|n (beat)|the bar|
-F.14|And read your next|M|the pay stub; a reading line moves down it|y|the line|
-F.15|If take-home is up|E|two stubs side by side: GROSS same, TAX smaller → TAKE-HOME up: TAX EFFECT, NOT A RAISE|y|the stubs|
-F.16|Knowing the difference|E|a budget card, the line RAISE crossed out|y|the card|
-G.01|So why is A.I. splitting|M|the K of light on the ground (anchor); WHY?|y|the K|A
-G.02|Because growth that needs|E|the gold stream passes the pay stub (A.10)|y|the stream|
-G.03|Left alone, the boom|E|data centers build up on the upper arm; a bill envelope flies down to your house on the lower arm|y|the bill|
-G.04|If the machines keep|E|the threads pull the lower arm harder; the gap widens (ghost)|y|the threads|
-G.05|And can it still be stopped|M|you at the knick|y|you|
-G.06|Not by waiting|M|beat: you start to walk|n (beat)|you|
-G.07|But twenty twenty-six|E|the 2026 bend glows: 2026 · WHERE IT GIVES|y|the bend|
-G.08|A.I. is creating|M|the anchor K wide (thumbnail view); type A K-SHAPED SOCIETY|y|the K|A
-G.09|But the K follows|M|the pay stub at the end of the lower arm; the arm lifts with it|y|the stub|
-G.10|Move the paycheck|M|you lift the pay stub, the lower arm rises and warms towards gold|y|the arm|*
+E.23|All three pay only|E|each card hangs on a thin thread from a pay stub; tag ALL THREE NEED A JOB|y|the threads|
+E.24|They can slow the K|E|the lower arm keeps sliding, the cards brake it a little: SLOWER, NOT STOPPED (the slide continues)|y|the arm|
+E.25|So what would stop it|M|you under the lower arm look up; ? (gold)|y|HARD CUT (mid-roll) on the ? → the round machine disc|MR
+F.01|Remember what A.I. promises|E|the machine (cyan disc) in the same place and size as the ?; boxes pour out: GROWTH · NO EXTRA HOURS|y|the disc|
+F.02|It can skip the paycheck|E|the gold stream flows past your pay stub without touching it (A.10 motif)|y|the stream|
+F.03|It goes first to the owners|E|the stream climbs the upper arm to the owners (gold silhouettes)|y|the upper arm|
+F.04|The top ten percent|E|ownership bars: STOCKS & FUNDS OUTSIDE RETIREMENT ACCOUNTS · TOP 10 %: 88 % (counter) · FED DISTRIBUTIONAL FINANCIAL ACCOUNTS, Q2 2026|y|the bars|*
+F.05|The bottom half|E|beat: BOTTOM 50 %: 0.6 % (a hairline sliver, rose accent)|n (beat)|the sliver|
+F.06|So if A.I. does more|E|the K again; the machine does more work on the upper arm; tag ONE THING STOPS THE K|y|the K|
+F.07|everyone has to be an owner|E|the owners' gold spreads: tiny figures along BOTH arms each get a gold share token: EVERYONE AN OWNER|y|the tokens|
+F.08|With a share that pays|E|one share token turns into a small cheque: PAYS · JOB OR NOT|n (beat)|the token|
+F.09|A share like that already|E|the token becomes a pin on a map ALASKA (outline, snow-white)|y|the map|
+F.10|Put yourself in Alaska|S|a snowy street in Alaska at dusk, houses with mailboxes; you in the yellow raincoat at your door; tag OCTOBER|y|your mailbox|
+F.11|A payment arrives|M|an envelope in your mailbox; counter 45TH YEAR IN A ROW; $1,200 (counter) · ALASKA DEPT. OF REVENUE, SEP 2026|y|the envelope|*
+F.12|Not for a job|M|every house on the street gets the SAME envelope at once: NOT FOR A JOB · FOR LIVING THERE|y|the envelopes|
+F.13|It is a dividend|E|diagram: OIL MONEY → FUND (a vault) → SHARES → DIVIDEND → every resident (equal dots)|y|the vault|
+F.14|Before the big money|E|1976 · VOTE: YES 75,588 · NO 38,518 (≈ 2 : 1) bars; the vault door locks: FOR GOOD (AT LEAST 25 % OF OIL ROYALTIES) · ALASKA CONSTITUTION ART. IX §15|y|the vault|
+F.15|Norway built one too|E|map NORWAY; the vault becomes a globe of thousands of tiny company dots (≈ 7,100 COMPANIES · ≈ 1.5 % EACH) · NBIM|y|the dots|
+F.16|worth about four hundred|E|counter $406,000 PER NORWEGIAN · NBIM Q3 2026 · SSB|y|the counter|*
+F.17|It sends no checks|E|a crossed-out cheque; the national budget as a circle, a quarter fills gold: ≈ 1/4 OF THE BUDGET · NORWEGIAN MINISTRY OF FINANCE|y|the quarter|
+F.18|But that is oil|E|an oil derrick (Alaska/Norway) beside the machine disc; ? between them|y|the derrick|
+F.19|It can|E|beat: the derrick morphs into the machine disc; tag IT CAN|n (beat)|the disc|
+F.20|First: whenever public money|E|STEP 1 card: PUBLIC MONEY IN → SHARES BACK; a coin flows into an A.I. building, a share card flows back|y|step 1|
+F.21|That has begun|E|INTEL: $8.9 BN CHIP GRANTS → 433 M SHARES (≈ 10 %) · AUG 2025|y|the shares|
+F.22|Within a year|E|counter $8.9 BN → ≈ $36 BN · BLOOMBERG, APR 2026 (wow)|y|the counter|*
+F.23|Second: those shares go|E|STEP 2 card: ONE FUND · EVERY CITIZEN THE SAME SHARE (dot grid of equal slices)|y|step 2|
+F.24|Third: the payout is locked|E|STEP 3 card: THE PAYOUT LOCKED IN LAW|y|step 3|
+F.25|One veto once cut|E|Alaska's dividend bar ≈ $2,000 cut in half by a red VETO stamp → ≈ $1,000 · 2016|y|the stamp|
+F.26|Those two steps are still|E|the three step cards: 1 lit (BEGUN), 2 and 3 dashed outlines: STILL MISSING|y|the cards|
+F.27|Who pays|E|? over two sides: the A.I. companies (buildings) and the public (houses)|y|the ?|
+F.28|The companies, in shares|E|a share card goes from a company to the public fund: IN SHARES, NOT CASH|y|the share|
+F.29|The public already pays|E|from the houses to the data centers: your power bill + TAX BREAKS FOR DATA CENTERS · ≈ 3 DOZEN STATES · GOOD JOBS FIRST|y|the bill|
+F.30|Any investor would get|E|split: an investor puts money in → gets a SHARE; the public puts money in → gets a BILL|y|share vs bill|*
+F.31|Far-fetched|E|beat: the word FAR-FETCHED? on the night ground|n (beat)|the word|
+F.32|In one week last June|E|a calendar week JUNE 2026; three plain name cards slide in on their words: THE U.S. PRESIDENT · A SENATOR · THE HEAD OF OPENAI (no faces) · AP, 6 JUN 2026|y|the cards|
+F.33|They disagree on how|E|the three cards tilt apart; tag TALK IS NOT A DECISION; the cards fade, the K of light lies on the ground again|y|the K|
+G.01|So what is the catch|M|ANCHOR: the K of light on the ground, you at the knick; tag THE CATCH?|y|the K|A
+G.02|Will people stop working|E|question card WILL PEOPLE STOP WORKING?; Alaska: employment line flat: NO DROP · JONES & MARINESCU 2022|y|the line|
+G.03|In a trial with far|E|OPENRESEARCH TRIAL · $1,000 A MONTH · 3 YEARS: work hours −1 to 2 PER WEEK (a small step down) · NBER W32719|y|the step|
+G.04|Will the government run|E|question card; Intel: NO BOARD SEAT; Norway: MAX 10 % OF VOTES (a capped bar)|y|the cap|
+G.05|And yes, stakes can fall|E|a share line dips (honest risk): STAKES CAN FALL|n (beat)|the line|
+G.06|Will it be enough|E|question card WILL IT BE ENOUGH TO LIVE ON? → NO; a floor plank under the lower arm: A FLOOR, NOT A WAGE|y|the floor|
+G.07|To stop the K|E|the floor rises with the machine's growth (cyan pulse lifts it)|y|the floor|
+G.08|The contract, the first job|E|the three cards of E.20 return on the floor: STILL NEEDED|n (beat)|the cards|
+G.09|The biggest catch|E|beat: an empty decision box: THE DECISION IS MISSING|y|the box|
+G.10|None of this needs|E|NO NEW TECHNOLOGY crossed check; LAWMAKERS + VOTERS (a ballot)|y|the ballot|
+G.11|Alaska decided early|E|timeline: ALASKA 1976 (early, small) · SOCIAL SECURITY 14 AUG 1935 · GREAT DEPRESSION (late, after a crisis)|y|the timeline|
+G.12|Early is cheaper|E|a cost line rising over time; a NOW marker at its low start: EARLY IS NOW|n (beat)|the marker|
+G.13|Ask your lawmakers one|M|you hold a card with ONE QUESTION; it opens: WHEN THE PUBLIC PAYS IN, WHAT DOES IT GET BACK?|y|the card|
+G.14|a bill, or a share|M|two answers: A BILL · A SHARE (gold)|n (beat)|the share|
+G.15|Until voters ask|M|the bill stays on top; your card waits|n (beat)|the bill|
+G.16|So can the K still|M|ANCHOR: the K on the ground, you at the knick: YES|y|the K|A
+G.17|Just not through the paycheck|E|the K upright; the pay stub at the lower arm's end lifts it only a little|y|the stub|
+G.18|The K follows the paycheck|E|type THE K FOLLOWS THE PAYCHECK|n (beat)|the stub|
+G.19|But when machines do|E|the machine works on the upper arm; a share token lands on the lower arm, the arm lifts and warms to gold: IT FOLLOWS WHAT YOU OWN|y|the arm|*
 T.01|This channel exists so|M|both arms lit gold; quiet mark THE GOOD TAKEOFF|y|the K|SUB
-T.02|Want a boom that reaches|M|light runs from the upper arm into the lower arm, the pay stubs along it light up|n (beat)|the K|
+T.02|Want a future where|M|light runs from the upper into the lower arm, share tokens along it light up|n (beat)|the K|
 T.03|Then subscribe|M|beat: SUBSCRIBE lights once|n (beat)|the K|
 T.04|Want to learn how|M|beat: LEARN HOW THESE FILMS ARE MADE|n (beat)|the K|
 T.05|I will share|M|beat|n (beat)|the K|
-T.06|The waitlist is in|M|beat: WAITLIST · PINNED COMMENT|n (beat)|the lamp|
-T.07|Next payday, check|S|the pay stub on the table under the lamp (H.13), your hand, the number|y|the number|
-T.08|It is small|S|close on the number|n (beat)|the number|
-T.09|And the whole K follows|M|pull back: the number's line becomes the lower arm of the K, the whole K in view|y|the K|A
+T.06|The waitlist is in|M|beat: WAITLIST · PINNED COMMENT|n (beat)|the K|
+T.07|Picture the letter K|M|the upright K of light alone, lower arm blue|y|the K|
+T.08|Give the lower arm|M|a share token travels from the machine to the lower arm; the lower arm rises and warms|y|the token|
+T.09|Then when A.I. wins|M|ANCHOR: the K lies down, both arms gold, you at the knick: YOU WIN TOO|y|the K|A
 END||M|~15 s calm end picture: the K at dawn on the left, right half free for the end cards|n||
 """
 ROWS = []
@@ -210,9 +237,10 @@ CHUNKS = [('c01', 'H.01', 'LEAD', 'Hook: the K of light (thumbnail), the letter,
           ('c05', 'B.05', 'B2', 'the turn: July crossing, October spending, PNC "reversed", taxes, scarcer workers, switchers, not A.I. profits, THE K FOLLOWS THE PAYCHECK'),
           ('c06', 'S.01', 'B2', 'subscribe 1, is the K gone? hourly wages, −6,000 jobs, wealth 32.5 %, first bend, where the K gives, the question MR2 · South Korea, SK Hynix 10 %'),
           ('c07', 'D.06', 'B2', 'your pay stub at SK Hynix ($150,000+), Samsung, the contract, the limit, opposite direction, the way in: Germany, Year Up, for your kids'),
-          ('c08', 'E.10', 'B3', 'if your job disappears: wage insurance, Hyman + C5, contract · first job · insurance in other hands MR3'),
-          ('c09', 'F.01', 'B3', 'what you can move: the power bill (Ohio, 27 states, your voice), the offer in hand, read your pay stub'),
-          ('c10', 'G.01', 'B3', 'the two answers, A K-SHAPED SOCIETY, MOVE THE PAYCHECK, subscribe 2, waitlist, next payday, end screen')]
+          ('c08', 'E.10', 'B3', 'if your job disappears: wage insurance, Hyman + C5, three levers all need a job, slow not stop MR3'),
+          ('c09', 'F.01', 'N1', 'the solution: A.I. skips the paycheck, owners 88 % vs 0.6 %, everyone an owner, Alaska dividend, the 1976 lock'),
+          ('c10', 'F.15', 'N2', 'Norway fund, oil vs A.I., three steps (Intel $8.9 bn → $36 bn, one fund, locked payout, the veto), who pays, share vs bill, the June week'),
+          ('c11', 'G.01', 'N3', 'the catch (work, government, enough?), the missing decision, ask your lawmakers, it follows what you own, subscribe 2, waitlist, you win too, end screen')]
 W = {'E': 1.0, 'M': .5, 'S': 0.0, 'C': 0.0}
 NAME = {'S': 'SCENE', 'M': 'MIX', 'E': 'EXPL', 'C': 'CLIP'}
 ABBR = re.compile(r'^(A\.I\.)$')

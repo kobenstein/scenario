@@ -216,63 +216,105 @@
  },
  {
   "id": "t31",
-  "sec": "E",
-  "text": "[thoughtful] A contract. A first job. An insurance policy. All three sit in other hands: employers, states, Congress. So which part of the K can you move yourself?",
-  "chars": 150
+  "sec": "F",
+  "text": "[thoughtful] A contract. A first job. An insurance policy. All three pay only if you have a job.\n\nThey can slow the K. They cannot stop it.",
+  "chars": 126
  },
  {
   "id": "t32",
   "sec": "F",
-  "text": "[calm, conversational] Start with the power bill. In Ohio, one utility now makes data centers pay for most of the power they reserve, used or not. After that, more than half of the demand it had forecast vanished. And what never gets built never lands on your bill.",
-  "chars": 242
+  "text": "[curious] So what would stop it?",
+  "chars": 22
  },
  {
   "id": "t33",
   "sec": "F",
-  "text": "More than twenty states now set special rates for their biggest power users. If a data center is coming your way, your state's utility regulators take public comment. Add your voice: it helps keep the build-out off your bill.",
-  "chars": 225
+  "text": "[calm, conversational] Remember what A.I. promises: growth that needs no extra hours. It can skip the paycheck. It goes first to the owners.\n\nThe top ten percent of American households own nearly ninety percent of the stocks and funds outside workplace retirement plans. The bottom half: less than one percent.",
+  "chars": 287
  },
  {
   "id": "t34",
   "sec": "F",
-  "text": "[calm, conversational] Then, your paycheck. Part of that bend likely came from people who switched jobs. So get an offer in hand first, then negotiate, or go. That protects you from the quiet pay cut: a raise too small to keep up. But never quit without that offer. Remember November: the economy lost jobs.",
-  "chars": 284
+  "text": "So if A.I. does more of the work, only one thing stops the K: everyone has to be an owner. With a share that pays whether you have a job or not.",
+  "chars": 144
  },
  {
   "id": "t35",
   "sec": "F",
-  "text": "And read your next pay stub line by line. If take-home is up only because less tax came out, that is the tax effect, not a raise. Knowing the difference protects you from planning on a raise you never got.",
-  "chars": 205
+  "text": "[calm, conversational] A share like that already exists. Put yourself in Alaska. October. A payment arrives, for the forty-fifth year in a row. This time: twelve hundred dollars. Not for a job. For living there. Your neighbors get exactly the same.\n\nIt is a dividend: your share of a fund. Before the big money flowed, Alaskans voted two to one to lock part of their oil money into it, for good.",
+  "chars": 372
  },
  {
   "id": "t36",
-  "sec": "G",
-  "text": "[thoughtful] So why is A.I. splitting us this way?\n\nBecause growth that needs no extra hours doesn't have to show up in anyone's paycheck. Left alone, the boom builds a lot and mails you the bill. If the machines keep getting better, that pull only grows.",
-  "chars": 242
+  "sec": "F",
+  "text": "Norway built one too. It owns a slice of thousands of companies, and is worth about four hundred thousand dollars for every Norwegian. It sends no checks. It covers about a quarter of the national budget.",
+  "chars": 204
  },
  {
   "id": "t37",
-  "sec": "G",
-  "text": "[curious] And can it still be stopped? Not by waiting. But twenty twenty-six showed that the K can bend, and where it gives.",
-  "chars": 114
+  "sec": "F",
+  "text": "[curious] But that is oil. Can it work with A.I.?\n\nIt can. Here is what it takes. First: whenever public money goes into A.I., shares come back. That has begun. Washington turned almost nine billion dollars in chip grants into Intel shares. Within a year, that stake was worth about thirty-six billion.",
+  "chars": 292
  },
  {
   "id": "t38",
-  "sec": "G",
-  "text": "[thoughtful] A.I. is creating a K-shaped society. But the K follows the paycheck. Move the paycheck, and the K moves with it.",
-  "chars": 112
+  "sec": "F",
+  "text": "Second: those shares go into a fund where every citizen holds the same share. Third: the payout is locked in, not just the fund. One veto once cut Alaska's dividend in half. Those two steps are still missing.",
+  "chars": 208
  },
  {
   "id": "t39",
-  "sec": "T",
-  "text": "[warm] This channel exists so that the arrival of superintelligence goes well for everybody, on both arms of the K. Want a boom that reaches every paycheck? Then subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "chars": 281,
-  "cta": true
+  "sec": "F",
+  "text": "[curious] Who pays? The companies, in shares. And not for nothing. The public already pays in: the bill at your house, and tax breaks for data centers in dozens of states. Any investor would get shares for that. The public gets the bill.",
+  "chars": 227
  },
  {
   "id": "t40",
+  "sec": "F",
+  "text": "[curious] Far-fetched? In one week last June, three people talked about the public owning a piece of A.I. The American president. A senator who rarely agrees with him. And the head of OpenAI. They disagree on how. Talk is not a decision.",
+  "chars": 227
+ },
+ {
+  "id": "t41",
+  "sec": "G",
+  "text": "[curious] So what is the catch?\n\nWill people stop working? In Alaska, employment did not fall. In a trial with far bigger checks, people worked a little less.\n\nWill the government run the companies? At Intel, it took no board seat. Norway's fund is capped at a tenth of any company's votes. And yes, stakes can fall.",
+  "chars": 306
+ },
+ {
+  "id": "t42",
+  "sec": "G",
+  "text": "Will it be enough to live on? No. Alaska's dividend is a floor, not a wage. To stop the K, that floor has to rise as A.I. grows. The contract, the first job, the insurance stay necessary.",
+  "chars": 187
+ },
+ {
+  "id": "t43",
+  "sec": "G",
+  "text": "[thoughtful] The biggest catch: the decision is missing. None of this needs new technology. It needs lawmakers, and the voters behind them. Alaska decided early. It took a Great Depression to get Social Security. Early is cheaper. And early is now.",
+  "chars": 235
+ },
+ {
+  "id": "t44",
+  "sec": "G",
+  "text": "[calm, conversational] Ask your lawmakers one question. When the public pays in, what does it get back: a bill, or a share? Until voters ask, it stays a bill.",
+  "chars": 135
+ },
+ {
+  "id": "t45",
+  "sec": "G",
+  "text": "[thoughtful] So can the K still be stopped? Yes. Just not through the paycheck alone.\n\nThe K follows the paycheck. But when machines do the work, it follows what you own.",
+  "chars": 157
+ },
+ {
+  "id": "t46",
   "sec": "T",
-  "text": "[thoughtful] Next payday, check that number again. It is small. And the whole K follows it.",
-  "chars": 78
+  "text": "[warm] This channel exists so that the arrival of superintelligence goes well for everybody, on both arms of the K. Want a future where everybody owns a share? Then subscribe.\n\nWant to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 284,
+  "cta": true
+ },
+ {
+  "id": "t47",
+  "sec": "T",
+  "text": "[thoughtful] Picture the letter K again. Give the lower arm a share of the machines. Then when A.I. wins, you win too.",
+  "chars": 105
  }
 ]
