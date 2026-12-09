@@ -59,7 +59,7 @@ export default async function c02(Tm, R) {
   // ================================================================ B the first desk
   const DK = { x: 960, y: 800, w: 640 };
   const camB = (t, s) => ({ z: 1.0 + .06 * sineIO(span(t, s.a - .5, s.b + .6)), fx: 1080, fy: 470, x: K.drift(t, 4, 2) });
-  const B = { id: '1.03', pre: .15, out: { k: 'portal', lead: .5, dur: 1.1, win: (t) => B.scr || [947, 372, 269, 166], radius: 3 },
+  const B = { id: '1.03', pre: .15, out: { k: 'portal', lead: .7, dur: 1.6, ease: K.sineIO, win: (t) => B.scr || [947, 372, 269, 166], radius: 3 },
     draw(ctx, t, s) {
       const tFirst = s.w('first job'), cam = camB(t, s);
       K.ground(ctx, t, { glow: [900, 520, 900, .35], stars: 30 });

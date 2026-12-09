@@ -169,9 +169,10 @@ export function lightCone(ctx, x, y, r, a = 1) { if (a <= 0) return; ctx.save();
 // ---------------------------------------------------------------- carriers (film.mjs calls them for shot.out; both shots are drawn live)
 // All take drawA / drawB = (ctx) => draws the full 1920×1080 shot; they wrap them in ctx.transform, so shots must never setTransform.
 const inFrame = (ctx, m, fn) => { ctx.save(); ctx.transform(m.k, 0, 0, m.k, m.e, m.f); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); fn(ctx); ctx.restore(); };
+// o.ease (portal / pull): easing of the move, default quartIO; sineIO halves the peak speed (a long push without a lurch, Film 81).
 // portal: the camera pushes INTO the rect win = [x, y, w, h] of A (a screen, a document line, a plate); B lives inside it.
 export function portal(ctx, u, win, drawA, drawB, o = {}) {
-  const e = quartIO(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, zEnd = Math.max(W / win[2], H / win[3]) * 1.02, z = Math.pow(zEnd, e);
+  const e = (o.ease || quartIO)(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, zEnd = Math.max(W / win[2], H / win[3]) * 1.02, z = Math.pow(zEnd, e);
   const ox = lerp(cx, W / 2, e), oy = lerp(cy, H / 2, e), mA = { k: z, e: ox - cx * z, f: oy - cy * z };
   ctx.save(); ctx.transform(mA.k, 0, 0, mA.k, mA.e, mA.f); drawA(ctx); ctx.restore();
   const kB = lerp(Math.max(win[2] / W, win[3] / H) * z, 1, smooth(span(e, .6, 1)));
@@ -180,7 +181,7 @@ export function portal(ctx, u, win, drawA, drawB, o = {}) {
 }
 // pull: the reverse. The camera pulls BACK: all of A shrinks into the rect win of B (A was "inside" that object of B).
 export function pull(ctx, u, win, drawA, drawB, o = {}) {
-  const e = quartIO(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, z0 = Math.max(W / win[2], H / win[3]), z = Math.pow(z0, 1 - e);
+  const e = (o.ease || quartIO)(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, z0 = Math.max(W / win[2], H / win[3]), z = Math.pow(z0, 1 - e);
   const ox = lerp(W / 2, cx, e), oy = lerp(H / 2, cy, e), mB = { k: z, e: ox - cx * z, f: oy - cy * z };
   ctx.save(); ctx.transform(mB.k, 0, 0, mB.k, mB.e, mB.f); drawB(ctx); ctx.restore();
   const kA = Math.min(win[2] / W, win[3] / H) * z;   // contain: kA = 1 at u = 0 for any window shape (Film 81 fix; max() jumped to 3× on tall windows)

@@ -13,5 +13,5 @@ Engine = film #90's (Canvas 2D via @napi-rs/canvas, every frame a pure function 
   (`tools/provisional_timing.py`, ≈ 2.45 words/s).
 - Setup: `npm install` in this folder. Stills: `node render.mjs --snap 1,2 --dir /tmp/claude-0/f81/snap` + `python3 tools/sheet.py DIR sheet.jpg 4`.
 - Render: `WORK=/tmp/claude-0/f81/full tools/shards.sh OUT.mp4 [FROM TO]`. Checks: `tools/calm.py`, `tools/smooth.py`, `tools/seam.mjs`, ffmpeg freezedetect.
-  Final: `tools/final.sh CLIPDIR [OUT.mp4]` (needs the audio agent's `audio/rerun.sh`).
+  Final: `tools/final.sh CLIPDIR [OUT.mp4]` (CLIPDIR with C1.mp4 C2.mp4 C5.mp4; `none` = placeholder master); runs `audio/rerun.sh`, re-renders only the clip shards, burns subtitles, checks them.
 - Renders never into the repo; no media > 1 MB in git.

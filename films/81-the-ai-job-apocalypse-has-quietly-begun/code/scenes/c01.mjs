@@ -231,7 +231,7 @@ export default async function c01(Tm, R) {
     } };
 
   // ================================================================ S8 the street of three doors
-  const S8 = { id: 'H.17', pre: .3, out: { k: 'portal', lead: .55, dur: 1.3, win: (t) => S8.d1 || C01_DOOR1, radius: 2 },
+  const S8 = { id: 'H.17', pre: .3, out: { k: 'portal', lead: .9, dur: 2.0, ease: K.sineIO, win: (t) => S8.d1 || C01_DOOR1, radius: 2 },
     draw(ctx, t, s) {
       const tE = s.r('1.01'), t18 = s.r('H.18'), t19 = s.r('H.19'), t20 = s.r('H.20'), tThree = s.w('three doors');
       const k = (tt) => span(t, tt - .2, tt + .6);

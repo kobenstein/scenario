@@ -73,7 +73,7 @@ export default async function c04(Tm, R) {
   // ================================================================ P the dark building, a young figure walks past
   const WIN = [1352, 404, 64, 74];
   const camP = (t, s) => ({ z: 1.0 + .04 * sineIO(span(t, s.a - .5, s.b + .5)), fx: 1300, fy: 500, x: K.drift(t, 4, 6) });
-  const Pp = { id: '2.14', pre: .1, out: { k: 'portal', lead: .5, dur: 1.15, radius: 3, win: (t, h) => K.viewRect(camP(t, h), 1, ...WIN) },
+  const Pp = { id: '2.14', pre: .1, out: { k: 'portal', lead: .7, dur: 1.6, ease: K.sineIO, radius: 3, win: (t, h) => K.viewRect(camP(t, h), 1, ...WIN) },
     draw(ctx, t, s) {
       const cam = camP(t, s);
       K.ground(ctx, t, { glow: [1380, 440, 700, .25], stars: 80 });
@@ -146,7 +146,7 @@ export default async function c04(Tm, R) {
   const PL = { x: 560, y: 200, w: 800, h: 420 };
   const camS = (t, s) => ({ z: .9 + .05 * sineIO(span(t, s.a - 1.2, s.b + .5)), fx: 960, fy: 520, x: K.drift(t, 4, 2) + 14 * (t - s.a) });
   const BLD = [OFFICE.x - 30, 860 - 170 * 4 - 30, OFFICE.w + 60, 170 * 4 + 30];
-  const S = { id: '2.20', pre: R['2.20'] - c2.end, out: { k: 'pull', lead: .55, dur: 1.3, win: [PL.x, PL.y, PL.w, PL.h], radius: 6, fadeFrom: .55 },
+  const S = { id: '2.20', pre: R['2.20'] - c2.end, out: { k: 'pull', lead: .7, dur: 1.6, ease: K.sineIO, win: [PL.x, PL.y, PL.w, PL.h], radius: 6, fadeFrom: .55 },
     draw(ctx, t, s) {
       S.h = s; const tGood = s.w('good news'), t21 = s.r('2.21'), tIn = s.w('inside'), cam = camS(t, s);
       K.ground(ctx, t, { stars: 0 });

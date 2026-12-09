@@ -50,9 +50,9 @@ export default async function c09(Tm, R) {
         caps(ctx, 'WIDTH SHOWN: NOT A MEASURED VALUE', XE + 70, (LA + LB) / 2 + 44, span(t, tBack, tBack + .4), { size: 14, col: INK.faint });
       });
       S1.run = K.viewRect(cam, 1, xb - 50, LB - 110, 120, 140);
-      caps(ctx, 'RANDOMIZED EXPERIMENT · 1,174 ADULTS, ARGENTINA', 110, 190, span(t, tExp - .1, tExp + .4), { size: 22, col: STEEL.lit });
-      caps(ctx, 'A BUSINESS TASK · WITH OR WITHOUT AN AI ASSISTANT', 110, 228, span(t, tExp + .3, tExp + .8) * (1 - span(t, t21 - .3, t21)), { size: 18, col: INK.sub });
-      caps(ctx, 'THEN THE SAME KIND OF TASK, WITHOUT THE ASSISTANT', 110, 228, span(t, tAway - .1, tAway + .4), { size: 18, col: GOLD.lit });
+      caps(ctx, 'RANDOMIZED EXPERIMENT · 1,174 ADULTS, ARGENTINA', 110, 236, span(t, tExp - .1, tExp + .4), { size: 22, col: STEEL.lit });
+      caps(ctx, 'A BUSINESS TASK · WITH OR WITHOUT AN AI ASSISTANT', 110, 274, span(t, tExp + .3, tExp + .8) * (1 - span(t, t21 - .3, t21)), { size: 18, col: INK.sub });
+      caps(ctx, 'THEN THE SAME KIND OF TASK, WITHOUT THE ASSISTANT', 110, 274, span(t, tAway - .1, tAway + .4), { size: 18, col: GOLD.lit });
       src(ctx, 'SOURCE: NBER WORKING PAPER 34851, REVISED OCT 2026 · GAP 0.548 → 0.139 SD', span(t, tExp, tExp + .6));
       void tOne;
     } };

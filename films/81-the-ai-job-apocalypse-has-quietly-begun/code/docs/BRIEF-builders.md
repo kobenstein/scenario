@@ -71,7 +71,7 @@ export default async function c03(Tm, R) {
   `doorSign(ctx,i,x,y,s,u)` · `doorLeaf(ctx,x,y,w,h,t,{col,lit,open,heavy,spill,inside,handle})` → `{rect,glass}` (y = ground, bottom left x) ·
   `street(ctx,t,{cam,lit[],open[],heavy[],shut[],names[],nums,you:{x,h,walk,dir,look,pose,a}})` → `{doors (screen rects of the glass), gy}`, `STREET`
   `{gy 800, xs [420,960,1500], w 250, h 420}` · `doorIcon(ctx,x,y,h,i,st,t)` · `chapterCard(ctx,t,i,u,{x,y,out,name})` (DOOR n OF 3 / A NEW DOOR).
-- **The leitbild:** `glassDoor(ctx,t,{cam,open,sign,signTurn,machine,inside,you:{x,y,h,pose,look,walk,dir,a,folder,hold},guest,stars})` →
+- **The leitbild:** `glassDoor(ctx,t,{cam,open,sign,signTurn,machine,inside,you:{x,y,h,pose,look,walk,dir,a,folder,armR,lean},guest,stars})` →
   `{door,sign,handle,you}`, `GD` `{x 1250, w 500, top 70, gy 842, wall 1040}`. Anchors 3.28–3.31 (B2), 4.18–4.21 (B2), E.09–END (B3): always this call.
 - **People and places:** `you(ctx,x,y,h,o)` (yellow coat; o: pose 'stand'|'walk', walk phase, dir, look, lean, armR, back) · `others` ·
   base `person(ctx,x,y,h,{pose,walk,dir,look,long,armR,light})` · `seatedMachine(ctx,x,y,h,t,{a,desk,typing})` ·

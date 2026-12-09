@@ -84,15 +84,17 @@ export function doorLeaf(ctx, x, y, w, h, t, o = {}) {
   ctx.fillStyle = rgba(mixHex(col, GOLD.shade, .5), .3 * lit); ctx.fillRect(gx, gy + gh * .86, gw, gh * .14);   // floor inside
   if (o.inside) o.inside(ctx, gx, gy, gw, gh);
   // the leaf: when it opens, the glass leaf narrows toward the hinge (left) and the gap on the right shows the room brighter
+  // the leaf's darkening, its edge and the sheen cross-fade with how far the door is open (ok = 0 shut … 1 from open ≈ .25): no pop at open > 0
+  const ok = sineIO(clamp(open * 4));
   if (open > 0) { const lw = gw * (1 - .78 * sineIO(open));
     ctx.fillStyle = rgba(mixHex(col, '#ffffff', .7), .22 * lit); ctx.fillRect(gx + lw, gy, gw - lw, gh);
-    ctx.fillStyle = rgba(NIGHT.a, .28); ctx.fillRect(gx, gy, lw, gh); ctx.fillStyle = mixHex(NIGHT.c, NIGHT.a, heavy); ctx.fillRect(gx + lw - 6, gy, 6, gh); }
-  else { ctx.fillStyle = lin(ctx, gx, gy, gx + gw, gy, [[0, rgba('#ffffff', .05)], [.4, rgba('#ffffff', .11)], [.42, rgba('#ffffff', 0)], [1, rgba('#ffffff', .03)]]); ctx.fillRect(gx, gy, gw, gh); }   // a soft glass sheen
+    ctx.fillStyle = rgba(NIGHT.a, .28 * ok); ctx.fillRect(gx, gy, lw, gh); ctx.save(); ctx.globalAlpha *= ok; ctx.fillStyle = mixHex(NIGHT.c, NIGHT.a, heavy); ctx.fillRect(gx + lw - 6, gy, 6, gh); ctx.restore(); }
+  if (ok < 1) { ctx.save(); ctx.globalAlpha *= 1 - ok; ctx.fillStyle = lin(ctx, gx, gy, gx + gw, gy, [[0, rgba('#ffffff', .05)], [.4, rgba('#ffffff', .11)], [.42, rgba('#ffffff', 0)], [1, rgba('#ffffff', .03)]]); ctx.fillRect(gx, gy, gw, gh); ctx.restore(); }   // a soft glass sheen
   ctx.restore();
   // the frame (dark metal), heavier when heavy
   ctx.fillStyle = mixHex(NIGHT.c, P.night0, .3 + .5 * heavy); ctx.beginPath(); ctx.rect(x, top, w, h); ctx.rect(gx, gy, gw, gh); ctx.fill('evenodd');
   ctx.fillStyle = rgba(mixHex(col, '#ffffff', .3), .25 * lit); ctx.fillRect(x, top, w, 2.5);   // light on the top edge
-  if (o.handle !== false && open < .5) { const hx = gx + gw * .1, hy = top + h * .45; ctx.fillStyle = mixHex(NIGHT.a, P.night0, .4); ctx.beginPath(); ctx.roundRect(hx - 5, hy - h * .09, 10, h * .18, 5); ctx.fill(); ctx.fillStyle = rgba(col, .35 * lit); ctx.fillRect(hx - 5, hy - h * .09, 2, h * .18); }
+  if (o.handle !== false && open < .5) { ctx.save(); ctx.globalAlpha *= clamp((.5 - open) / .15); const hx = gx + gw * .1, hy = top + h * .45; ctx.fillStyle = mixHex(NIGHT.a, P.night0, .4); ctx.beginPath(); ctx.roundRect(hx - 5, hy - h * .09, 10, h * .18, 5); ctx.fill(); ctx.fillStyle = rgba(col, .35 * lit); ctx.fillRect(hx - 5, hy - h * .09, 2, h * .18); ctx.restore(); }
   ctx.restore();
   return { rect: [x, top, w, h], glass: [gx, gy, gw, gh] };
 }
@@ -103,7 +105,8 @@ export function doorLeaf(ctx, x, y, w, h, t, o = {}) {
 // glassDoor(ctx, t, o): full frame. o {
 //   cam { x, y, z, fx, fy } · open 0..1 (the door swings open, light floods the street) · sign 0..1 (NOT HIRING visible; 0 = gone) ·
 //   signTurn 0..1 (the sign is being turned by someone inside: 1 = shows its back) · machine 0..1 · inside 0..1 (light) ·
-//   you { x, y, h, pose, look, walk, dir, a, folder (true), hold 0..1 (you hold the door from inside: you stand in the opening) } ·
+//   you { x, y, h, pose, look, walk, dir, a, folder (true), armR, lean } (you holding the door: place you at the opening and pose the arm
+//   with armR / lean, as c09 / c10 do; there is no separate 'hold' switch) ·
 //   guest 0..1 (a young figure steps in through the open door) · stars 0..1 · a }
 // returns { door: [x, y, w, h] (screen, the glass), sign: [x, y, w, h], you: [x, y] (head), handle: [x, y] }
 export const GD = { x: 1250, w: 500, top: 70, gy: 842, wall: 1040 };
@@ -150,7 +153,7 @@ export function glassDoor(ctx, t, o = {}) {
     res.handle = viewPt(c, 1, R.glass[0] + R.glass[2] * .1, GD.top + dh * .45);
     // you, tiny, outside in the yellow coat (or holding the door from inside)
     const Y = o.you || {}; if ((Y.a ?? 1) > 0) {
-      const hold = clamp(Y.hold ?? 0), ux = Y.x ?? 900, uy = Y.y ?? 930, uh = Y.h ?? 150;
+      const ux = Y.x ?? 900, uy = Y.y ?? 930, uh = Y.h ?? 150;
       ctx.save(); ctx.globalAlpha *= Y.a ?? 1;
       const hands = du(ctx, ux, uy, uh, Y.walk != null ? { pose: 'walk', walk: Y.walk, dir: Y.dir ?? 1, light: 1, back: .5 } : { pose: Y.pose || (Y.folder === false ? 'stand' : 'hold'), look: Y.look ?? .35, dir: Y.dir ?? 1, light: 1, back: .55 + .3 * inside, armR: Y.armR, lean: Y.lean });
       if (Y.folder !== false && Y.walk == null && hands && hands.R) { const [hx, hy] = hands.R; ctx.save(); ctx.translate(hx, hy); ctx.rotate(.08); ctx.fillStyle = lin(ctx, -uh * .1, 0, uh * .1, 0, [[0, PAPER.edge], [1, PAPER.lit]]); ctx.fillRect(-uh * .02, -uh * .16, uh * .13, uh * .17); ctx.restore(); }
@@ -427,8 +430,9 @@ export function unitGrid(ctx, t, o = {}) {
 //   thickness 22), col, dir (1 right, -1 left: for negative changes), a, labelW }
 export function hbars(ctx, t, o = {}) {
   const x = o.x ?? 700, y = o.y ?? 400, L = o.L ?? 800, th = o.th ?? 22, gap = o.gap ?? 96, col = o.col || GOLD.lit, dir = o.dir ?? 1;
-  ctx.save(); ctx.globalAlpha *= o.a ?? 1;
-  const n = o.rows.length; ctx.fillStyle = rgba(INK.sub, .5); ctx.fillRect(x - 1, y - gap * .5, 2, gap * n);
+  if ((o.a ?? 1) <= 0) return; ctx.save(); ctx.globalAlpha *= o.a ?? 1;
+  const n = o.rows.length, z = clamp(Math.max(0, ...o.rows.map((r) => r.u ?? 1)) * 3);   // the zero line arrives with the first bar
+  if (z > 0) { ctx.fillStyle = rgba(INK.sub, .5 * z); ctx.fillRect(x - 1, y - gap * .5, 2, gap * n); }
   o.rows.forEach((r, i) => {
     const yy = y + i * gap, u = r.u ?? 1; if (u <= 0) return; const len = L * Math.abs(r.v) / o.max * expoOut(u);
     caps(ctx, r.label, dir > 0 ? x - 24 : x + 24, yy + 8, clamp(u * 3), { size: 22, col: P.cream, align: dir > 0 ? 'right' : 'left' });
