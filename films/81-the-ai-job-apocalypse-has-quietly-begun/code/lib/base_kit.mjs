@@ -183,7 +183,7 @@ export function pull(ctx, u, win, drawA, drawB, o = {}) {
   const e = quartIO(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, z0 = Math.max(W / win[2], H / win[3]), z = Math.pow(z0, 1 - e);
   const ox = lerp(W / 2, cx, e), oy = lerp(H / 2, cy, e), mB = { k: z, e: ox - cx * z, f: oy - cy * z };
   ctx.save(); ctx.transform(mB.k, 0, 0, mB.k, mB.e, mB.f); drawB(ctx); ctx.restore();
-  const kA = Math.max(win[2] / W, win[3] / H) * z;
+  const kA = Math.min(win[2] / W, win[3] / H) * z;   // contain: kA = 1 at u = 0 for any window shape (Film 81 fix; max() jumped to 3× on tall windows)
   ctx.save(); ctx.globalAlpha = 1 - smooth(span(u, o.fadeFrom ?? .55, o.fadeTo ?? .95)); ctx.beginPath(); ctx.roundRect(ox - W / 2 * kA, oy - H / 2 * kA, W * kA, H * kA, (o.radius ?? 0) * e); ctx.clip();
   inFrame(ctx, { k: kA, e: ox - W / 2 * kA, f: oy - H / 2 * kA }, drawA); ctx.restore();
 }

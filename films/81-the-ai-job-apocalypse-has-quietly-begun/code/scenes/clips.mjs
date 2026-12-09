@@ -1,15 +1,16 @@
-// Film 90 clip slots: C1 + C4 Bernie Sanders · C3 Mustafa Suleyman · C5 Michael Kratsios · C6 Sam Altman (data/clips.json: name, role, year, src, quote, mode).
-// mode 'footage': frames from $F90CLIPS/<id>/f00001.jpg … (30 fps, 1280×720; default /tmp/claude-0/f90/clips/); while they are missing a
+// Film 81 clip slots: C1 Bharat Chandar · C2 Bill McDermott · C5 Matt Garman (data/clips.json: name, role, year, src, quote, mode).
+// mode 'footage': frames from $F81CLIPS/<id>/f00001.jpg … (30 fps, 1280×720; default /tmp/claude-0/f81/clips/, extracted from the real
+// C1.mp4 / C2.mp4 / C5.mp4 of branch claude/f81-clips: ffmpeg -i C1.mp4 -vf scale=1280:720 -q:v 3 DIR/C1/f%05d.jpg); while they are missing a
 // PLACEHOLDER plate. mode 'card' (clip unavailable): a styled QUOTE CARD in the same slot and rect, exact wording, the words come in evenly.
 // Lower third in both modes: NAME · ROLE · YEAR · ORIGINAL FOOTAGE (SOURCE)  /  for a card: · QUOTE (SOURCE).
 // clipPlate(ctx, t, T, id, from, m): from = [x, y, w, h] the rect of the scene object that becomes the plate (a name plate, a card),
 // m 0..1 = how far it has opened into CLIP_RECT. Call it from the shot that holds the slot (row id = clip id).
 import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
-import { W, H, P, rgba, clamp, lerp, span, sineIO, rad, lin, T, big, caps, capsW, measure, wrap, rise, maskLine, INK } from '../lib/f90_kit.mjs';
+import { W, H, P, rgba, clamp, lerp, span, sineIO, rad, lin, T, big, caps, capsW, measure, wrap, rise, maskLine, INK } from '../lib/f81_kit.mjs';
 export const CLIPS = (() => { const j = JSON.parse(fs.readFileSync(new URL('../data/clips.json', import.meta.url), 'utf8')); delete j._; return j; })();
 export const CLIP_RECT = { x: 320, y: 126, w: 1280, h: 720 };   // bottom at 846: the subtitle band below stays free; the name sits above the plate
-const DIR = (process.env.F90CLIPS || '/tmp/claude-0/f90/clips/').replace(/\/?$/, '/');
+const DIR = (process.env.F81CLIPS || '/tmp/claude-0/f81/clips/').replace(/\/?$/, '/');
 const nF = new Map(); const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
 const cache = new Map();

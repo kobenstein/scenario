@@ -1,233 +1,249 @@
-// Film 90 · c01 HOOK (H.01–H.16 + C1, LEAD; the quality bar for c02–c10, docs/BRIEF-builders.md).
-// S1 'H.01' THE LEITBILD: the polling station at the edge of town, the flat data center behind it, you on the path; AMERICA IS TURNING AGAINST AI
-//    word by word; the door opens on "election day"                    carrier: PORTAL through the lit door →
-// S2 'H.02' THE BOOTH: lamp, narrow shelf, the ballot, the pen on its chain        carrier: PORTAL into the ballot on the shelf →
-// S3 'H.03' THE BALLOT full frame: the question written on the words · slides down: the town map (YOUR POWER GRID · YOUR WATER) · the map
-//    shrinks back into the ballot                                       carrier: PULL (the full ballot shrinks into the ballot on the shelf) →
-// S4 'H.06' THE BOOTH close: your hand lifts the pen, the chain swings       carrier: PULL (the booth becomes one of a row of booths) →
-// S5 'H.07' THE HALL: five booths, an upright voter in each · the ballots rise into a grid of 55 · 52 turn gold (52 OF 55, BALLOTPEDIA) · the
-//    gold cards pour into the urn · IS THIS THE MOMENT AMERICA STOPS AI?     carrier: the urn's slot line opens as a band (fn) →
-// S6 'H.11' THE SENATE: the lectern in gold light, the senator steps up, name card, the small ballot card outgrown · C1 out of the name card,
-//    folds back into the lectern                                        carrier: PULL (the Senate shrinks into the lectern icon at WED) →
-// S7 'H.12' THE WEEK BAND MON · TUE · WED: a steel lever at WED, cyan levers at TUE and MON (3RD · 2ND · 1ST) · NOT POLITICIANS · the cyan
-//    levers become the builders in front of the data center · three discs with name plates, a clamp closes on each: LIMITS ON THEIR OWN MACHINES
-// Hand-over to c02 (1.01): everything but the discs has left; the last frame is exactly hookEnd(ctx, t) (out: cut, pixel match).
-import * as K from '../lib/f90_kit.mjs';
-import { clipPlate } from './clips.mjs';
-const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, back, bump, big, caps, measure, GOLD, STEEL, CYAN, NIGHT, INK, BALLOT, BOOTH, SENATE } = K;
+// Film 81 · c01 HOOK (H.01–H.20, LEAD; the quality bar for c02–c10, docs/BRIEF-builders.md).
+// S1 'H.01' THE LEITBILD (thumbnail A): the glass door at night, the machine at its desk inside, NOT HIRING on the glass, you outside with a
+//    folder. Frame 0 = the thumbnail (NOBODY IS HIRING); the title rises word by word        carrier: the light on the street → a SLOT that
+//    opens along the ground line (fn) →
+// S2 'H.02' THE CALM LINE: LAYOFF RATE 1.0 %, the dashed wave that never comes · H.03 an evening-news screen grows out of the line, the factory
+//    gate stops half-way, the screen dims · H.04 the screen shrinks into the number plate 4.0 %, the band 4.0–4.3 %, your desk on the line
+//                                                                                carrier: IRIS out of your desk lamp →
+// S3 'H.05' THE KITCHEN TABLE: your kid (no yellow) under one lamp, the cap on the shelf, applications fly off into the dark · H.06 the REPLIES
+//    tray stays empty · H.07 a ghost NO forms and dissolves                        carrier: PAN right, the flying cards travel across (fn) →
+// S4 'H.08' THE QUESTION: the cards swirl into a question mark: WHERE ARE THE JOBS GOING? · H.09 its dot drops onto a baseline: CLUE 1 ·
+//    H.10 two job plates rise (SOFTWARE DEVELOPMENT · CUSTOMER SERVICE, cyan rim: MOST EXPOSED TO AI) · H.11 37 month tiles, each a gold minus,
+//    −4.2 %                                                                         carrier: the strip opens into the office (revealFn) →
+// S5 'H.12' THE OFFICE: AT THE DESKS everyone stays · H.13 the camera sinks to the ground floor: AT THE DOOR, a queue outside
+//                                                                                carrier: PORTAL through the lobby door →
+// S6 'H.14' THE COUNTER: people tick the counter, a door outline glides through uncounted      carrier: the outline opens the next door (reveal) →
+// S7 'H.15' THE DOOR: a queue knocking (young and old) · H.16 you step up and push: the door is heavy        carrier: PULL into door 1 of the street →
+// S8 'H.17' THE STREET OF THREE DOORS: 1 THE WAY IN · 2 THE JOB OPENING · 3 THE WAY BACK; the door counter appears top right
+// Hand-over to c02 (1.01): out = PORTAL into door 1's glass (STREET door 1, rect C01_DOOR1); c02's first shot { id: '1.01' } is the chapter card.
+import * as K from '../lib/f81_kit.mjs';
+const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, back, bump, big, caps, measure, GOLD, STEEL, AMBER, CYAN, NIGHT, INK, PAPER, GD, STREET } = K;
 
 // ---------------------------------------------------------------- shared
-// a line of serif words, each rising on its own spoken word: words = [[text, time, warm]]; align 'left' | 'center'
+// a line of serif words, each rising on its own spoken word: words = [[text, time, warm]]; o { align 'left' | 'center' | 'right', out 0..1 }
 function sayLine(ctx, t, words, x, y, size, o = {}) {
   const ws = words.map(([w]) => measure(w + ' ', size, true)), tot = ws.reduce((a, b) => a + b, 0) - measure(' ', size, true);
-  let xx = o.align === 'center' ? x - tot / 2 : x; const out = o.out ?? 1;
+  let xx = o.align === 'center' ? x - tot / 2 : o.align === 'right' ? x - tot : x; const out = o.out ?? 1;
   words.forEach(([w, tw, warm], i) => { const u = span(t, tw - .1, tw + .35) * out; if (u > 0) big(ctx, [[w, warm ?? 0]], xx, y, size, u); xx += ws[i]; });
 }
-const QUESTION = 'Shall a large AI data center be built at the edge of town?';
-// the three labs of the hook's end picture (seam c01 → c02)
-export const HOOK_END = { y: 430, r: 84, xs: [560, 960, 1360], plateY: 250, names: ['ANTHROPIC', 'OPENAI', 'MICROSOFT AI'] };
-// clampOn(): a brake clamp on a disc: two pads close from the sides, a bridge over the top (u 0..1)
-function clampOn(ctx, x, y, r, u, a = 1) {
-  if (u <= 0 || a <= 0) return; const e = back(clamp(u)), d = lerp(r * 1.9, r * 1.08, e);
-  ctx.save(); ctx.globalAlpha *= clamp(u * 3) * a; ctx.lineCap = 'round';
-  ctx.strokeStyle = rgba(STEEL.base, .75); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - d, y - r * .55); ctx.quadraticCurveTo(x, y - r * 1.75, x + d, y - r * .55); ctx.stroke();
-  for (const s of [-1, 1]) { ctx.strokeStyle = STEEL.lit; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(x + s * (d - r * 1.08), y, r * 1.08 + 4, s > 0 ? -.55 : Math.PI - .55, s > 0 ? .55 : Math.PI + .55); ctx.stroke(); }
-  if (u > .9) K.halo(ctx, x, y - r, r * 1.2, .25 * bump(u, .95, .6), P.halo0, STEEL.core);
-  ctx.restore();
-}
-function labDiscs(ctx, t, o = {}) {   // the discs, their plates and clamps; o { disc(i) 0..1, plate(i) 0..1, clamp(i) 0..1 }
-  const E = HOOK_END;
-  E.xs.forEach((x, i) => {
-    const du = o.disc ? o.disc(i) : 1, yy = E.y + (1 - expoOut(du)) * 120 + K.drift(t, 3, i * 3);
-    K.machine(ctx, x, yy, E.r * (.6 + .4 * expoOut(du)), t, { a: clamp(du * 2), think: .25 });
-    K.labPlate(ctx, E.names[i], x, E.plateY, o.plate ? o.plate(i) : 1);
-    clampOn(ctx, x, yy, E.r, o.clamp ? o.clamp(i) : 1, clamp(du * 2));
-  });
-}
-const endGround = (ctx, t) => K.ground(ctx, t, { glow: [960, 420, 1000, .45] });
-export function hookEnd(ctx, t) { endGround(ctx, t); labDiscs(ctx, t); }
+const src = (ctx, s, u) => K.source(ctx, s, u);
+// the door 1 glass rect of the street (camera at rest): the seam into c02
+export const C01_DOOR1 = [STREET.xs[0] - STREET.w / 2 + 10, STREET.gy - STREET.h + 10, STREET.w - 20, STREET.h - 20];
 
 export default async function c01(Tm, R) {
-  // ================================================================ S1 the leitbild
-  const S1 = { id: 'H.01', out: { k: 'portal', lead: .55, dur: 1.6, win: (t) => S1.door || [1150, 640, 60, 90], radius: 4 },
-    draw(ctx, t, s) {
-      const tE = s.w('election'), z = 1 + .1 * sineIO(span(t, -.5, tE + .6)) + .25 * quartIO(span(t, tE - .2, tE + .5));
-      const r = K.town(ctx, t, { cam: { z, fx: 1175, fy: 760, x: K.drift(t, 6, 1) }, door: lerp(.35, 1, sineIO(span(t, tE - .9, tE))), you: { x: lerp(780, 880, span(t, 0, 6)), walk: t * 4.2, h: 70 } });
-      S1.door = r.door;
-      const out = 1 - span(t, tE - .7, tE - .2);
-      sayLine(ctx, t, [['America', s.w('America')], ['is', s.w('is')], ['turning', s.w('turning'), .9], ['against', s.w('against')], ['AI', s.w('artificial')]], W / 2, 262, 104, { align: 'center', out });
-    } };
-  // ================================================================ S2 the booth
-  const S2 = { id: 'H.02', out: { k: 'portal', lead: .45, dur: 1.2, win: [360, 393, 1200, 675], fadeFrom: .4, fadeTo: .75 },   // B's full ballot (992 px) sits exactly on the shelf's ballot (620 px)
-    draw(ctx, t, s) {
-      const a = s.a, z = 1 + .06 * sineIO(span(t, a - .5, s.b + .5));
-      const lamp = .55 + .45 * span(t, a - .3, a + .25) - .25 * bump(t, a - .05, .18);   // a short flicker as the lamp comes on
-      const r = K.booth(ctx, t, { cam: { z, fx: 960, fy: 640 }, lamp, ballot: (c, w, h) => K.ballotFace(c, t, w, h, { text: QUESTION, u: .0 }), pen: { lift: 0, swing: .5 } });
-      S2.ballot = r.ballot;
-    } };
-  // ================================================================ S3 the ballot, the map
-  const BS = 1.6, BC = [960, 446];   // the full ballot: scale and centre
-  function townMap(ctx, t, x, y, w, h, uMap, uGrid, uWater, tG) {
-    if (uMap <= 0) return; const e = expoOut(uMap), rr = K.prng(11);
-    ctx.save(); ctx.globalAlpha *= clamp(uMap * 2); ctx.translate(x + w / 2, y + h / 2 + (1 - e) * 40); ctx.scale(lerp(.9, 1, e), lerp(.9, 1, e)); ctx.translate(-w / 2, -h / 2);
-    ctx.fillStyle = rgba(NIGHT.b, .92); ctx.beginPath(); ctx.roundRect(0, 0, w, h, 10); ctx.fill(); ctx.strokeStyle = rgba(STEEL.shade, .6); ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.strokeStyle = rgba(STEEL.shade, .35); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(30, h * .55); ctx.lineTo(w - 30, h * .55); ctx.moveTo(w * .42, 20); ctx.lineTo(w * .42, h - 20); ctx.stroke();   // two roads
-    const dim = 1 - .35 * span(t, tG + .1, tG + .5) * uGrid;   // the house lights dim a notch when the grid line arrives
-    for (let i = 0; i < 46; i++) { const hx = 50 + rr() * (w * .62), hy = 40 + rr() * (h - 90); if (Math.abs(hy - h * .55) < 22 || Math.abs(hx - w * .42) < 20) continue;
-      ctx.fillStyle = rgba(GOLD.lit, (.55 + .35 * rr()) * dim); ctx.fillRect(hx, hy, 14, 14); }
-    const bx = w - 190, by = h * .2, bw = 150, bh = h * .58;   // the data center block at the edge
-    ctx.fillStyle = mixHex(NIGHT.d, CYAN.deep, .5); ctx.fillRect(bx, by, bw, bh); for (let k = 0; k < 6; k++) { ctx.fillStyle = rgba(CYAN.body, .55); ctx.fillRect(bx + 16, by + 18 + k * bh / 6.4, bw - 32, 5); }
-    caps(ctx, 'DATA CENTER', bx + bw / 2, by + bh + 30, uMap, { size: 15, align: 'center', col: CYAN.body });
-    const sub = [70, h - 60]; ctx.fillStyle = STEEL.base; ctx.fillRect(sub[0] - 14, sub[1] - 14, 28, 28);   // the substation
-    const pts = [sub, [w * .42, h - 60], [w * .42, h * .55], [bx, h * .55]], seg = (u) => { let L = 0; const ls = []; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); ls.push(l); L += l; } let d = L * u; ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) { const k = Math.min(1, d / ls[i - 1]); ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)); d -= ls[i - 1]; if (d <= 0) break; } ctx.stroke(); };
-    if (uGrid > 0) { ctx.strokeStyle = GOLD.core; ctx.lineWidth = 5; ctx.setLineDash([]); seg(sineIO(uGrid)); caps(ctx, 'YOUR POWER GRID', 40, h - 92, span(uGrid, .4, 1), { size: 20, col: GOLD.lit }); }
-    const res = [w * .2, 70];   // the reservoir
-    ctx.fillStyle = rgba(STEEL.lit, .5 * clamp(uMap * 2)); ctx.beginPath(); ctx.ellipse(res[0], res[1], 46, 24, 0, 0, 7); ctx.fill();
-    if (uWater > 0) { const k = sineIO(uWater); ctx.strokeStyle = STEEL.lit; ctx.lineWidth = 4; ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t * 30; ctx.beginPath(); ctx.moveTo(res[0] + 40, res[1] + 10); ctx.lineTo(lerp(res[0] + 40, bx, k), lerp(res[1] + 10, by + 30, k)); ctx.stroke(); ctx.setLineDash([]);
-      caps(ctx, 'YOUR WATER', res[0] + 70, res[1] - 18, span(uWater, .4, 1), { size: 20, col: STEEL.lit }); }
-    ctx.restore();
-  }
-  const S3 = { id: 'H.03', out: { k: 'pull', lead: .35, dur: 1.0, win: [360, 393, 1200, 675] },   // A's full ballot (992 px at 1.6) lands on the shelf's ballot (620 px)
-    draw(ctx, t, s) {
-      const a = s.a, t4 = s.r('H.04'), t5 = s.r('H.05'), t6 = s.r('H.06'), tG = s.w('grid'), tWa = s.w('water');
-      K.ground(ctx, t, { glow: [960, 420, 1100, .5] });
-      const g = (ph) => s.T.G(ph, 0, a - .2), qT = [g('whether'), g('a giant'), g('giant'), g('A.I. data'), g('data'), g('center'), g('may'), g('built'), g('on the edge'), g('the edge'), g('edge'), g('of town'), g('town')];
-      const words = QUESTION.split(' ').map((w, i) => [w, qT[i]]);
-      const down = sineIO(span(t, t4 - .25, t4 + .45)) * (1 - sineIO(span(t, t6 - 1.2, t6 - .3)));
-      const sc = lerp(BS, 1.0, down), cy = lerp(BC[1], 700, down), push = 1 + .025 * sineIO(span(t, a, t4));
-      ctx.save(); ctx.translate(BC[0], cy); ctx.scale(sc * push, sc * push); ctx.translate(-BALLOT.w / 2, -BALLOT.h / 2);
-      K.paperCard(ctx, 0, 0, BALLOT.w, BALLOT.h, t, (c, w, h) => K.ballotFace(c, t, w, h, { words }), { u: 1 });
-      // "edge of town" glows gold just before the map grows out of it
-      ctx.restore();
-      const mapU = span(t, t4 - .2, t4 + .35) * (1 - span(t, t6 - 1.0, t6 - .45)), shrink = sineIO(span(t, t6 - 1.2, t6 - .45));
-      ctx.save(); ctx.translate(960, lerp(290, 620, shrink)); ctx.scale(1 - .8 * shrink, 1 - .8 * shrink); ctx.translate(-960, -290);
-      townMap(ctx, t, 510, 90, 900, 400, mapU, span(t, tG - .45, tG + .25), span(t, tWa - .35, tWa + .3), tG);
-      ctx.restore();
-    } };
-  // ================================================================ S4 the booth close: the pen
-  const S4 = { id: 'H.06', out: { k: 'pull', lead: .3, dur: 1.15, win: [720, 369, 480, 270] },   // A's booth (1200 px wide, shelf y 700) lands in the middle booth (300 px, shelf y 544)
-    draw(ctx, t, s) {
-      const tP = s.w('pick'), z = 1.04 + .05 * sineIO(span(t, s.a - .4, s.b + .5));
-      K.booth(ctx, t, { cam: { z, fx: 960, fy: 640 }, lamp: 1, ballot: (c, w, h) => K.ballotFace(c, t, w, h, { text: QUESTION, u: 1 }),
-        pen: { lift: sineIO(span(t, tP - .15, tP + .9)), at: [.13, .78], swing: 1 - .7 * span(t, tP + .9, tP + 2) } });
-    } };
-  // ================================================================ S5 the hall of booths → 55 → 52 → the urn
-  const BX = [240, 600, 960, 1320, 1680], BT = 300, BB = 660, BW = 300, PALE = [7, 29, 46];
-  const GRID = (i) => [540 + (i % 11) * 84, 150 + Math.floor(i / 11) * 82];
-  const URN = { x: 1157, y: 853, w: 260 };
-  function hall(ctx, t, dy, a, youA = 1) {
-    if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(0, dy);
-    ctx.fillStyle = rgba(NIGHT.a, .9); ctx.fillRect(-100, BB, W + 200, 400);
-    BX.forEach((x, i) => {
-      const L = x - BW / 2; K.halo(ctx, x, BT + 40, 150, .22, P.halo0, GOLD.lit);
-      ctx.fillStyle = NIGHT.c; ctx.fillRect(L + 18, BT, BW - 36, BB - BT); ctx.fillStyle = NIGHT.b; ctx.fillRect(L, BT - 6, 22, BB - BT + 6); ctx.fillRect(L + BW - 22, BT - 6, 22, BB - BT + 6);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(GOLD.lit, .1 + .02 * Math.sin(t * .9 + i)); ctx.beginPath(); ctx.moveTo(x - 20, BT + 14); ctx.lineTo(x + 20, BT + 14); ctx.lineTo(x + 110, BB - 110); ctx.lineTo(x - 110, BB - 110); ctx.closePath(); ctx.fill(); ctx.restore();
-      ctx.fillStyle = NIGHT.edge; ctx.fillRect(x - 26, BT + 6, 52, 10);
-      if (i === 2) { if (youA > 0) { ctx.save(); ctx.globalAlpha *= youA; K.you(ctx, x - 10, BB, 230, { look: .05 }); ctx.restore(); } }
-      else K.person(ctx, x + (i % 2 ? 12 : -12), BB, 220 + (i * 17) % 22, { pose: 'stand', dir: i % 2 ? -1 : 1, long: i % 2 === 0, look: .08 + .04 * Math.sin(t * .7 + i), light: 1 });
-      ctx.fillStyle = mixHex(NIGHT.edge, GOLD.shade, .3); ctx.fillRect(L + 22, BB - 116, BW - 44, 12);   // the shelf in front of the voter
-      ctx.fillStyle = rgba(GOLD.lit, .35); ctx.fillRect(L + 22, BB - 117, BW - 44, 2);
-    });
-    ctx.restore();
-  }
-  const S5 = { id: 'H.07', out: { k: 'fn', lead: .5, dur: 1.0, fn: (ctx, u, dA, dB) => {
-      const e = quartIO(u), y = 640, hh = (H + 200) * e;   // the urn's slot line opens into a band: inside it the Senate
+  // ================================================================ S1 the glass door (thumbnail A)
+  const S1 = { id: 'H.01', out: { k: 'fn', lead: .5, dur: 1.15, fn: (ctx, u, dA, dB) => {
+      // the lit street in front of the door becomes a thin line of light along the ground; B opens in a slot above and below that line
+      const e = quartIO(u), y = lerp(GD.gy, 760, e), hh = lerp(0, H * 1.6, quartIO(span(u, .15, 1)));
       dA(ctx); ctx.save(); ctx.beginPath(); ctx.rect(0, y - hh * .62, W, hh); ctx.clip(); dB(ctx); ctx.restore();
-      if (e < .98) { ctx.save(); ctx.fillStyle = rgba(GOLD.core, .9 * (1 - e)); ctx.fillRect(0, y - hh * .62 - 2, W, 3); ctx.fillRect(0, y + hh * .38 - 1, W, 3); ctx.restore(); }
+      const x0 = lerp(GD.x - 120, 140, e), x1 = lerp(GD.x + GD.w + 60, 1780, e);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(GOLD.core, .9 * (1 - span(u, .7, 1))); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore();
     } },
     draw(ctx, t, s) {
-      const a = s.a, t8 = s.r('H.08'), t9 = s.r('H.09'), t10 = s.r('H.10');
-      const tV = s.w('vote after'), tN = s.w('nine'), tB = s.w('brake'), tVo = s.w('voters');
-      K.ground(ctx, t, { glow: [960, lerp(470, 330, span(t, t8 - .3, t8 + 1.2)), 1100, .5] });
-      const z = lerp(1.12, 1, sineIO(span(t, a - .4, a + 1.6))), up = sineIO(span(t, t8 - .1, t8 + 1.3));
-      ctx.save(); ctx.translate(960, 500); ctx.scale(z, z); ctx.translate(-960, -500);
-      hall(ctx, t, up * 300, 1 - .55 * up - .45 * span(t, t10 - .4, t10 + .3), span(t, a + .55, a + 1.1));
-      ctx.restore();
-      // the 55 cards: rise from the booths' shelves into the grid
-      const pour = (i) => { const k = PALE.includes(i) ? 99 : i; return span(t, t10 + .05 + (k % 52) * .028, t10 + .6 + (k % 52) * .028); };
-      for (let i = 0; i < 55; i++) {
-        const b = i % 5, k = Math.floor(i / 5), t0 = t8 + .15 + b * .06 + k * .07, u = expoOut(span(t, t0, t0 + .9)); if (u <= 0) continue;
-        const from = [BX[b] + ((k % 3) - 1) * 40, BB - 120 + up * 300], to = GRID(i);
-        const [gx, gy] = GRID(i), d = Math.hypot(gx - 960, gy - 310) / 520, tf = tN + .05 + d * .85;
-        const flip = PALE.includes(i) ? 0 : sineIO(span(t, tf, tf + .35)), p = pour(i);
-        const sx = lerp(from[0], to[0], u), sy = lerp(from[1], to[1], u) - Math.sin(Math.PI * u) * 120;
-        const slot = [URN.x + 23, URN.y - URN.w * .82], q = sineIO(p);
-        const x = lerp(sx, slot[0], q), y = lerp(sy, slot[1], q) - Math.sin(Math.PI * q) * 160;
-        const fade = PALE.includes(i) ? 1 - span(t, t10, t10 + .6) : 1 - span(p, .85, 1);
-        K.card55(ctx, x, y, 46 * (1 - .45 * q), t, { flip, rot: (1 - u) * .3 + q * .4, a: fade });
-      }
-      // counter: 55, then 52 OF 55
-      const c1 = span(t, tV - .1, tV + 1) * (1 - span(t, t9 - .2, t9 + .15)), c2 = span(t, tN - .15, tN + .3) * (1 - span(t, t10 - .3, t10 + .2));
-      if (c1 > 0) { big(ctx, String(Math.round(55 * sineIO(span(t, tV - .1, tV + 1.2)))), 150, 360, 150, c1, { warm: .9 }); caps(ctx, 'LOCAL VOTES', 156, 410, c1, { size: 22 }); }
-      if (c2 > 0) { big(ctx, [[String(Math.round(52 * sineIO(span(t, tN, tN + 1.6)))), .9], [' of 55', 0]], 150, 360, 130, c2); caps(ctx, 'VOTERS HIT THE BRAKE', 156, 410, span(t, tB - .1, tB + .4) * c2, { size: 22 }); }
-      K.source(ctx, 'SOURCE: BALLOTPEDIA, DEC 2', span(t, tVo - .1, tVo + .4) * (1 - span(t, t10 - .3, t10 + .1)));
-      // the urn and the question
-      const uu = span(t, t10 - .5, t10 + .2);
-      K.urn(ctx, URN.x, URN.y + (1 - expoOut(uu)) * 120, URN.w, t, { a: clamp(uu * 2), slot: .4 * uu + .6 * span(t, t10 + .3, t10 + 1.6) });
-      const q = (ph) => s.T.G(ph, 0, t10 - .2);
-      sayLine(ctx, t, [['Is', q('is this')], ['this', q('this the')], ['the', q('the moment')], ['moment', q('moment')]], 150, 330, 92);
-      sayLine(ctx, t, [['America', q('America stops')], ['stops', q('stops'), .9], ['AI?', q('stops') + .5]], 150, 440, 92);
+      const tQ = s.w('quietly'), tB = s.w('begun'), z = 1 + .07 * sineIO(span(t, -.2, s.b + .6));
+      K.glassDoor(ctx, t, { cam: { z, fx: 1450, fy: 520, x: K.drift(t, 5, 1) }, inside: .92 + .08 * span(t, tQ - .2, tQ + .5), you: { x: 900, y: 932, h: 150, look: .35 + .05 * Math.sin(t * .8) } });
+      // frame 0 = the thumbnail: NOBODY IS HIRING (Inter 600 caps, cream with a warm glow); it sinks as the spoken title rises
+      const th = 1 - span(t, .35, .85);
+      if (th > 0) { K.maskLine(ctx, [['NOBODY IS', 0]], 84, 330, 150, K.rise(th), { serif: false, weight: 600, glow: true }); K.maskLine(ctx, [['HIRING', 0]], 84, 490, 150, K.rise(th), { serif: false, weight: 600, glow: true }); }
+      sayLine(ctx, t, [['The', s.w('The')], ['AI', s.w('A.I.')], ['job', s.w('job')], ['apocalypse', s.w('apocalypse')]], 110, 420, 96);
+      sayLine(ctx, t, [['has', s.w('has')], ['quietly', tQ, .95], ['begun', tB]], 110, 530, 96);
     } };
-  // ================================================================ S6 the Senate + C1
-  const NAME = [130, 330, 620, 150];
-  const S6 = { id: 'H.11', out: { k: 'pull', lead: .3, dur: 1.15, win: [1190, 569, 160, 90] },   // centred on the lectern icon at WED
+
+  // ================================================================ S2 the calm line → the news screen → 4.0 % → your desk
+  const Y0 = 760, X0 = 140, X1 = 1780, TV = [560, 150, 800, 450], NUM = [600, 300, 720, 300];
+  const S2 = { id: 'H.02', pre: .2, out: { k: 'iris', lead: .55, dur: 1.15, c: (t) => [...(S2.lamp || [1500, 600]), 10] },
     draw(ctx, t, s) {
-      const a = s.a, tB = s.w('Bernie'), tF = s.w('further'), c = s.T.clip('C1');
-      const z = 1 + .07 * sineIO(span(t, a - .5, c.start)) + .03 * sineIO(span(t, c.end, s.b + .5));
-      const sp = sineIO(span(t, a + .4, tB + .2));
-      const r = K.senate(ctx, t, { cam: { z, fx: SENATE.lx, fy: 560, x: K.drift(t, 4, 2) }, speaker: sp });
-      // the small ballot card beside the lectern, outgrown ("further than any ballot")
-      const cu = span(t, a + .2, a + .9) * (1 - span(t, tF + .2, tF + 1.1)), [lx0, ly, lx1] = r.lectern;
-      K.card55(ctx, lx1 + 60, ly + 40 + span(t, tF + .1, tF + 1.1) * 60, 54 * (1 - .5 * span(t, tF + .1, tF + 1)), t, { flip: 1, mark: false, a: cu });
-      if (t > tF - .2) K.halo(ctx, (lx0 + lx1) / 2, ly - 140, 520, .25 * bump(t, tF + .2, 1.2), P.halo0, GOLD.core);
-      const m = span(t, c.start - .6, c.start) * (1 - span(t, c.end, c.end + .6));
-      const nu = span(t, tB - .1, tB + .5) * (1 - span(t, c.start - .7, c.start - .4));
-      K.nameCard(ctx, 'Bernie Sanders', 'U.S. SENATOR (I-VERMONT) · DEC 2, 2026', 160, 420, nu);
-      if (m > 0) clipPlate(ctx, t, s.T, 'C1', t < c.end ? NAME : [lx0, ly - 120, lx1 - lx0, 130], m);
-    } };
-  // ================================================================ S7 the week band → the builders → the three labs
-  const DX = [560, 960, 1360], BY = 640;
-  function lectern(ctx, x, y, s, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = mixHex(STEEL.shade, GOLD.shade, .35); ctx.beginPath(); ctx.moveTo(x - s * .5, y - s); ctx.lineTo(x + s * .5, y - s); ctx.lineTo(x + s * .4, y); ctx.lineTo(x - s * .4, y); ctx.closePath(); ctx.fill(); ctx.fillStyle = rgba(GOLD.lit, .7); ctx.fillRect(x - s * .55, y - s - 4, s * 1.1, 5); ctx.restore(); }
-  const S7 = { id: 'H.12', out: { k: 'cut' },
-    draw(ctx, t, s) {
-      const a = s.a, tBr = s.w('brake'), tSec = s.w('second'), tNot = s.w('not even'), tPol = s.w('politicians'), tOth = s.w('others');
-      const tPe = s.w('people'), tBu = s.w('build'), tHe = s.w('heads'), tLa = s.w('labs'), tLi = s.w('limits'), tMa = s.w('machines');
-      const tEnd = s.r('1.01') - .35, leave = span(t, tEnd - 1.5, tEnd - .55);   // everything but the discs leaves before the seam
-      endGround(ctx, t);
-      // the data center block rises behind the band (H.15)
-      const dcU = span(t, tPe - .4, tPe + .6) * (1 - leave);
-      if (dcU > 0) { ctx.save(); ctx.globalAlpha *= dcU; K.dataCenter(ctx, 300, BY - 4 + (1 - expoOut(dcU)) * 40, 1320, 120, t, { glow: 1, vents: 1 }); ctx.restore(); }
-      // the band
-      const bandA = span(t, a - .3, a + .5) * (1 - leave), bw = sineIO(span(t, a - .3, a + .7));
-      if (bandA > 0) {
-        ctx.save(); ctx.globalAlpha *= bandA; ctx.fillStyle = rgba(GOLD.lit, .5); ctx.fillRect(960 - 640 * bw, BY, 1280 * bw, 3);
-        DX.forEach((x, d) => { ctx.fillStyle = rgba(GOLD.lit, .7); ctx.fillRect(x - 1, BY - 8, 3, 18); caps(ctx, K.DAYS[d][0], x, BY + 50, span(t, a + d * .1, a + .5 + d * .1), { size: 26, align: 'center', col: d === 2 ? STEEL.lit : P.cream }); caps(ctx, K.DAYS[d][1], x, BY + 80, span(t, a + .1 + d * .1, a + .6 + d * .1), { size: 17, align: 'center', col: INK.sub }); });
+      const t3 = s.r('H.03'), t4 = s.r('H.04'), tWave = s.w('wave'), tLay = s.we('layoffs'), tGate = s.w('gates'), tClose = s.we('closing'), tNews = s.w('evening');
+      const tLow = s.w('low'), tYou = s.w('you probably'), tJob = s.we('your job');
+      K.ground(ctx, t, { glow: [960, 560, 1100, .45] });
+      // the calm line (always), with its labels for H.02
+      K.band(ctx, X0, X1, Y0, t, { u: span(t, s.a - .2, s.a + .6), wave: bump(t, tWave - .25, (tLay + .6) - (tWave - .25)) * (1 - span(t, t3 - .6, t3)), waveH: 260 });
+      const l2 = span(t, s.a + .1, s.a + .6) * (1 - span(t, t3 + .5, t3 + 1.0));
+      caps(ctx, 'LAYOFF RATE · OCT 2026', X0, Y0 - 34, l2, { size: 22, col: STEEL.lit });
+      big(ctx, [['1.0 %', .3]], X1, Y0 - 30, 84, span(t, s.w('mass') - .35, s.w('mass') + .15) * (1 - span(t, t3 + .5, t3 + 1.0)), { align: 'right' });
+      caps(ctx, 'OF WORKERS, A MONTH', X1, Y0 + 44, l2 * span(t, s.w('mass'), s.w('mass') + .4), { size: 18, align: 'right' });
+      src(ctx, 'SOURCE: BLS JOLTS, DEC 1, 2026', l2);
+      // H.03: the evening-news screen grows up out of the line; the gate swings and stops half-way; the screen dims
+      const grow = expoOut(span(t, t3 - .2, t3 + .6)), shrink = quartIO(span(t, t4 - .35, t4 + .45));
+      if (grow > 0) {
+        const r = [lerp(TV[0], NUM[0], shrink), lerp(TV[1], NUM[1], shrink), lerp(TV[2], NUM[2], shrink), lerp(TV[3], NUM[3], shrink)];
+        const hh = r[3] * grow, yy = lerp(Y0 - 4, r[1] + r[3], 0) - hh;   // grows upward from its bottom edge
+        const gate = .5 * sineIO(span(t, tGate - .1, tClose + .5)), dim = span(t, tClose + .4, t4 - .3) * .55 * (1 - shrink);
+        ctx.save(); ctx.beginPath(); ctx.rect(r[0] - 20, Math.min(yy, r[1] + r[3] - hh) - 30, r[2] + 40, hh + 60); ctx.clip();
+        K.tvPlate(ctx, r[0], r[1] + r[3] - hh, r[2], hh, t, (c, x, y, w, h) => {
+          if (shrink > .6) return; ctx.save(); ctx.globalAlpha *= 1 - span(shrink, 0, .6);
+          K.factoryGate(c, x + w / 2, y + h - 80, 380, 200, gate, t);
+          for (let i = 0; i < 4; i++) { c.fillStyle = rgba(STEEL.lit, .5); c.beginPath(); c.arc(x + w * (.12 + i * .03), y + 40, 3, 0, 7); c.fill(); }
+          ctx.restore(); }, { bar: shrink < .3 ? 'EVENING NEWS' : null, dim });
         ctx.restore();
       }
-      // levers: WED (steel, with the lectern: the senator), then TUE and MON (cyan: the builders)
-      const morph = span(t, tPe - .3, tPe + .5);
-      const LCY = { core: CYAN.core, lit: CYAN.core, base: CYAN.body, shade: CYAN.deep }, lv = [[0, s.w('second'), LCY], [1, tNot, LCY], [2, a + .1, STEEL]];
-      lv.forEach(([d, t0, col]) => {
-        const u = expoOut(span(t, t0 - .1, t0 + .5)), keep = d === 2 ? 1 - .7 * morph : 1 - morph; if (u <= 0) return;
-        const pull = d === 2 ? back(span(t, tBr - .15, tBr + .45)) : back(span(t, t0 + .4, t0 + 1));
-        ctx.save(); ctx.globalAlpha *= keep * (1 - leave); K.lever(ctx, DX[d], BY - (1 - u) * 40, 130 * u, t, { pull, col }); ctx.restore();
-        const rk = span(t, tSec - .05 + (2 - d) * .14, tSec + .35 + (2 - d) * .14);
-        caps(ctx, ['1ST', '2ND', '3RD'][d], DX[d], BY - 190, rk * keep * (1 - leave), { size: 22, align: 'center', col: d === 2 ? STEEL.lit : CYAN.body });
-      });
-      lectern(ctx, DX[2] - 90, BY - 2, 52, span(t, a - .2, a + .4) * (1 - .7 * morph) * (1 - leave));
-      // NOT POLITICIANS → THE PEOPLE WHO BUILD AI
-      const np = span(t, tPol - .5, tPol) * (1 - span(t, tPe - .5, tPe - .1));
-      if (np > 0) big(ctx, [['Not ', 0], ['politicians', .9]], W / 2 - measure('Not politicians', 92) / 2, 300, 92, np);
-      sayLine(ctx, t, [['The', tPe - .2], ['people', tPe], ['who', s.w('who')], ['build', tBu, .9], ['AI', tBu + .3]], W / 2, 300, 92, { align: 'center', out: 1 - span(t, tHe - .5, tHe - .1) });
-      // the builders: the MON lever becomes two figures, the TUE lever one (cyan backlight from the block)
-      const fig = [[DX[0] - 44, 0], [DX[0] + 44, .1], [DX[1], .2]];
-      fig.forEach(([x, dl], i) => { const u = span(t, tPe - .2 + dl, tPe + .5 + dl) * (1 - span(t, tHe + .4, tHe + 1.4)); if (u <= 0) return;
-        ctx.save(); ctx.globalAlpha *= u; K.halo(ctx, x, BY - 90, 120, .3, P.halo0, CYAN.body); K.person(ctx, x, BY, 170 * (.7 + .3 * expoOut(u)), { pose: 'stand', dir: i === 1 ? -1 : 1, long: i === 2, look: .1, light: 1 }); ctx.restore(); });
-      // H.16: the three discs rise out of the block, their name plates, the clamps
-      labDiscs(ctx, t, { disc: (i) => span(t, tHe - .1 + i * .15, tHe + .7 + i * .15), plate: (i) => span(t, tLa - .5 + i * .18, tLa + i * .18), clamp: (i) => span(t, tLi - .05 + i * .14, tLi + .5 + i * .14) });
-      const lm = span(t, tLi - .15, tLi + .4) * (1 - span(t, tEnd - 1.4, tEnd - .7));
-      if (lm > 0) big(ctx, [['Limits on their ', 0], ['own', .9], [' machines', 0]], W / 2 - measure('Limits on their own machines', 72) / 2, 790, 72, lm);
-      void tOth; void tMa;
+      // H.04: 4.0 % in the plate, the band relabelled, then your desk on the line
+      const nu = span(t, tLow - .6, tLow - .1);
+      if (nu > 0) {
+        big(ctx, [['4.0 %', .55]], 960, NUM[1] + 190, 150, nu, { align: 'center' });
+        caps(ctx, 'UNEMPLOYMENT · NOV 2026', 960, NUM[1] + 248, span(nu, .3, 1), { size: 20, col: STEEL.lit, align: 'center' });
+        caps(ctx, 'MAR–NOV 2026: BETWEEN 4.0 AND 4.3 %', X0, Y0 - 34, span(t, tLow - .2, tLow + .4), { size: 20, col: STEEL.lit });
+        src(ctx, 'SOURCE: BLS, DEC 4, 2026', span(t, tLow - .2, tLow + .4));
+      }
+      const du = expoOut(span(t, tYou - .3, tYou + .6));
+      if (du > 0) { ctx.save(); ctx.globalAlpha *= clamp(du * 2); const d = K.desk(ctx, 1560, Y0 + (1 - du) * 30, 230, t, { who: 'you', whoH: 210, dir: -1, lamp: .4 + .6 * span(t, tJob - .4, tJob + .2) }); S2.lamp = d.lamp; ctx.restore(); }
     } };
-  return [S1, S2, S3, S4, S5, S6, S7];
+
+  // ================================================================ S3 the kitchen table: your kid's applications
+  const TBL = { x: 760, y: 790, w: 520 }, FLY = (k) => [lerp(TBL.x + 120, 2150, k), 640 - 520 * Math.sin(Math.PI * .5 * k) + 60 * k];
+  const S3 = { id: 'H.05', pre: .25, out: { k: 'fn', lead: .5, dur: 1.2, fn: K.panFn({ dir: -1 }) },
+    draw(ctx, t, s) {
+      const tApp = s.w('application after'), t6 = s.r('H.06'), t7 = s.r('H.07'), tNo = s.T.GE('even a no', 0, s.a);
+      const z = 1.06 - .05 * sineIO(span(t, s.a - .4, s.b + .5));
+      K.ground(ctx, t, { glow: [TBL.x, 520, 900, .3], stars: 0 });
+      K.view(ctx, { z, fx: 900, fy: 620 }, 1, () => {
+        // the room: a back wall, a window with the night outside, a shelf with the graduation cap
+        ctx.fillStyle = mixHex(P.night1, P.ind0, .6); ctx.fillRect(-200, -200, W + 400, TBL.y + 200);
+        ctx.fillStyle = K.lin(ctx, 0, 220, 0, 560, [[0, P.night0], [1, P.ind1]]); ctx.fillRect(1180, 220, 360, 330); K.stars(ctx, 7, 18, t, [1190, 230, 340, 300], .5);
+        ctx.fillStyle = NIGHT.c; ctx.fillRect(1180, 380, 360, 8); ctx.fillRect(1356, 220, 8, 330);
+        ctx.fillStyle = NIGHT.c; ctx.fillRect(300, 470, 300, 10);   // the shelf
+        const cx = 450, cy = 452; ctx.fillStyle = mixHex(NIGHT.edge, GOLD.shade, .35); ctx.fillRect(cx - 34, cy - 2, 68, 20); ctx.beginPath(); ctx.moveTo(cx - 80, cy); ctx.lineTo(cx, cy - 26); ctx.lineTo(cx + 80, cy); ctx.lineTo(cx, cy + 22); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = GOLD.base; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy - 2); ctx.quadraticCurveTo(cx + 56, cy + 6, cx + 54 + Math.sin(t * 1.1) * 2, cy + 44); ctx.stroke();   // the tassel
+        caps(ctx, 'DONE EVERYTHING RIGHT', 450, 520, span(t, s.w('everything') - .2, s.w('everything') + .4) * (1 - span(t, t6 - .4, t6)), { size: 16, align: 'center', col: INK.sub });
+        // the floor
+        ctx.fillStyle = K.lin(ctx, 0, TBL.y, 0, H + 100, [[0, NIGHT.a], [1, P.night0]]); ctx.fillRect(-200, TBL.y, W + 400, 500);
+        // the table, the kid (indigo silhouette, never yellow), the lamp
+        K.desk(ctx, TBL.x, TBL.y, TBL.w, t, { who: 'person', whoH: 420, dir: 1, look: .1 + .05 * Math.sin(t * .7) });
+        // the REPLIES tray: stays empty
+        const tr = [TBL.x + 160, TBL.y - TBL.w * .36 - 14]; ctx.fillStyle = mixHex(NIGHT.edge, GOLD.shade, .3); ctx.fillRect(tr[0] - 60, tr[1], 120, 14); ctx.fillStyle = rgba(GOLD.lit, .35); ctx.fillRect(tr[0] - 60, tr[1], 120, 2);
+        caps(ctx, 'REPLIES', tr[0], tr[1] + 40, span(t, t6 - .2, t6 + .4), { size: 15, align: 'center', col: GOLD.lit });
+      });
+      // the applications: one leaves the table every ~0.45 s from "sending" on, along an arc into the dark at the right
+      const tS = s.w('sending');
+      for (let i = 0; i < 14; i++) { const t0 = tS - .2 + i * .42, k = span(t, t0, t0 + 2.6); if (k <= 0 || k >= 1) continue;
+        const [x, y] = FLY(sineIO(k)); K.appCard(ctx, x, y, lerp(120, 70, k), t, { rot: -.15 + .35 * k + .05 * Math.sin(i), label: 'APPLICATION', a: clamp(k * 6) }); }
+      // H.07: a reply card starts to form far in the dark … and dissolves before it arrives
+      const g = bump(t, t7 - .1, (tNo + .7) - (t7 - .1));
+      if (g > 0) K.appCard(ctx, 1640 - 120 * span(t, t7, tNo + .6), 360 + 60 * span(t, t7, tNo + .6), 110, t, { ghost: true, label: 'NO', a: g * .8, rot: .08 });
+      caps(ctx, 'NO REPLY', 1640, 520, span(t, tNo - .1, tNo + .3) * (1 - span(t, s.b - .5, s.b)), { size: 22, align: 'center', col: P.cream });
+    } };
+
+  // ================================================================ S4 the question → clue 1 → the most exposed jobs → 37 months
+  const QC = [1350, 330], QR = 130;
+  const qPts = (() => { const out = []; for (let i = 0; i < 13; i++) { const a = Math.PI * (1.1 + 1.25 * i / 12); out.push([QC[0] + Math.cos(a) * QR, QC[1] + Math.sin(a) * QR, a + Math.PI / 2]); }
+    out.push([QC[0], QC[1] + QR + 40, Math.PI / 2]); out.push([QC[0], QC[1] + QR + 95, Math.PI / 2]); return out; })();   // the hook + the stem
+  const DOT = [QC[0], QC[1] + QR + 175], BASE = 760, PLATES = [[620, 'SOFTWARE DEVELOPMENT'], [1300, 'CUSTOMER SERVICE']];
+  const STRIP = { x: 146, y: 470, tw: 38, gap: 6, th: 64 };
+  const S4 = { id: 'H.08', pre: .3, out: { k: 'fn', lead: .5, dur: 1.15, fn: K.revealFn([STRIP.x, STRIP.y, 37 * 44 - 6, STRIP.th], { edge: GOLD.lit }) },
+    draw(ctx, t, s) {
+      const a = s.a, t8b = s.r('H.08b'), t9 = s.r('H.09'), t10 = s.r('H.10'), t11 = s.r('H.11');
+      const tClue = s.w('clue'), tExp = s.w('exposed'), tFor = s.w('For three'), tEvery = s.w('every single'), tFew = s.w('fewer'), tBefore = s.we('year before');
+      K.ground(ctx, t, { glow: [lerp(1350, 960, span(t, t9, t10)), 440, 1000, .45] });
+      // the cards arrive from the left (continuing the pan) and settle along the question mark
+      const qOut = span(t, tClue + .2, tClue + 1.0);
+      qPts.forEach(([x, y, ang], i) => { const k = expoOut(span(t, a - .2 + i * .06, a + 1.1 + i * .06)); if (k <= 0) return;
+        const fx = lerp(-200 + i * 30, x, k), fy = lerp(300 + 30 * Math.sin(i), y, k) - 120 * expoIn(qOut) - (i % 3) * 30 * qOut;
+        K.appCard(ctx, fx + K.drift(t, 3, i), fy + K.drift(t, 3, i + 4), 58, t, { rot: lerp(.4, ang, k) + .02 * Math.sin(t + i), a: clamp(k * 3) * (1 - qOut) }); });
+      // the dot: a gold disc; on "clue" it drops onto the baseline and rings once
+      const dk = span(t, t8b - .2, t8b + .4), drop = expoIn(span(t, tClue - .45, tClue - .05)), land = span(t, tClue - .05, tClue + .9);
+      const dx = lerp(DOT[0], 960, quartIO(span(t, t10 - .4, t10 + .4))), dy = lerp(DOT[1], BASE - 16, drop);
+      if (dk > 0 && t < t11 + .3) { K.halo(ctx, dx, dy, 60, .3 * dk, P.halo0, GOLD.core); ctx.fillStyle = rgba(GOLD.core, dk * (1 - span(t, t11 - .3, t11 + .3))); ctx.beginPath(); ctx.arc(dx, dy, 15 * (1 + .25 * bump(t, tClue - .05, .3)), 0, 7); ctx.fill();
+        if (land > 0 && land < 1) { ctx.strokeStyle = rgba(GOLD.lit, .8 * (1 - land)); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(dx, dy, 15 + 120 * expoOut(land), 0, 7); ctx.stroke(); } }
+      // the baseline (from the drop on)
+      const bl = span(t, tClue - .1, tClue + .7) * (1 - span(t, t11 - .3, t11 + .2));
+      if (bl > 0) { ctx.strokeStyle = rgba(P.cream, .45 * bl); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(960 - 820 * sineIO(bl), BASE); ctx.lineTo(960 + 820 * sineIO(bl), BASE); ctx.stroke(); }
+      caps(ctx, 'CLUE 1', 960, BASE + 52, span(t, tClue, tClue + .4) * (1 - span(t, t10 - .3, t10)), { size: 24, align: 'center', col: GOLD.lit });
+      // the question in type (left)
+      const qa = 1 - span(t, tClue - .3, tClue + .3);
+      caps(ctx, 'IF HARDLY ANYONE IS LOSING THEIR JOB …', 140, 300, span(t, a + .1, a + .6) * qa, { size: 24, col: INK.sub });
+      sayLine(ctx, t, [['Where', s.w('where')], ['are', s.w('are the')], ['the', s.w('the jobs')], ['jobs', s.w('jobs going')]], 140, 420, 96, { out: qa });
+      sayLine(ctx, t, [['going?', s.w('going'), .95]], 140, 530, 96, { out: qa });
+      // H.10: two job plates rise from the baseline; a cyan rim lights round both: MOST EXPOSED TO AI
+      const fold = quartIO(span(t, tFor - .3, tFor + .5));
+      PLATES.forEach(([x, name], i) => { const k = expoOut(span(t, t10 - .1 + i * .18, t10 + .8 + i * .18)); if (k <= 0 || fold >= 1) return;
+        ctx.save(); ctx.globalAlpha *= clamp(k * 2) * (1 - fold); ctx.translate(lerp(x, STRIP.x + 19, fold), lerp(BASE, STRIP.y + 32, fold)); ctx.scale(1 - .9 * fold, 1 - .9 * fold); ctx.translate(-x, -BASE);
+        ctx.fillStyle = rgba(NIGHT.b, .85); ctx.beginPath(); ctx.roundRect(x - 230, BASE - 300 * k, 460, 300 * k, 12); ctx.fill();
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 230, BASE - 300 * k, 460, 300 * k); ctx.clip();
+        K.desk(ctx, x, BASE - 70, 230, t, { who: 'person', whoH: 190, dir: i ? 1 : -1, screenFn: (c, sx, sy, sw, sh) => { for (let l = 0; l < 4; l++) { c.fillStyle = rgba(i ? GOLD.lit : CYAN.body, .55); c.fillRect(sx + 6 + (i ? 0 : (l % 2) * 10), sy + 8 + l * sh / 4.4, (sw - 20) * (.4 + .5 * ((l * 7 + i) % 3) / 2) * span(t, t10 + l * .2, t10 + .4 + l * .2), 3); } } });
+        ctx.restore();
+        caps(ctx, name, x, BASE - 26, span(k, .4, 1), { size: 21, align: 'center', col: P.cream });
+        ctx.restore(); });
+      const rim = span(t, tExp - .2, tExp + .5) * (1 - fold);
+      if (rim > 0) { ctx.save(); ctx.strokeStyle = rgba(CYAN.body, .85 * rim); ctx.lineWidth = 3; ctx.shadowColor = rgba(CYAN.body, .8); ctx.shadowBlur = 16; ctx.beginPath(); ctx.roundRect(360, BASE - 330, 1200, 350, 18); ctx.stroke(); ctx.restore();
+        caps(ctx, 'MOST EXPOSED TO AI', 960, BASE - 360, rim, { size: 26, align: 'center', col: CYAN.body }); caps(ctx, 'EXAMPLES NAMED BY THE STANFORD AUTHORS', 960, BASE + 60, rim, { size: 16, align: 'center', col: INK.faint }); }
+      // H.11: the 37 month tiles fill, each turns into a gold minus, the count runs, the last tile opens: −4.2 %
+      const fill = span(t, tFor - .1, tEvery + 1.2), minus = span(t, tFew - .3, tBefore - .2);
+      if (fill > 0) {
+        const r = K.monthTiles(ctx, t, { x: STRIP.x, y: STRIP.y, tw: STRIP.tw, gap: STRIP.gap, th: STRIP.th, fill, minus, from: [2023, 9] });
+        caps(ctx, 'OCT 2023', STRIP.x, STRIP.y - 22, span(fill, 0, .2), { size: 16, col: INK.sub }); caps(ctx, 'OCT 2026', r.x1, STRIP.y - 22, span(fill, .9, 1), { size: 16, col: INK.sub, align: 'right' });
+        const n = Math.round(37 * minus); if (minus > 0) { big(ctx, [[String(n), .5], [n === 1 ? ' month' : ' months', 0]], STRIP.x, 330, 92, span(t, tFew - .3, tFew + .2)); caps(ctx, 'IN A ROW BELOW THE YEAR BEFORE · AGES 22–25 · JOBS MOST EXPOSED TO AI', STRIP.x + 4, 376, span(t, tFew, tFew + .5), { size: 18, col: INK.sub }); }
+        const last = span(t, tBefore - .1, tBefore + .5);
+        if (last > 0) { big(ctx, [['−4.2 %', .7]], r.x1, 330, 92, last, { align: 'right' }); caps(ctx, 'OCT 2026 VS OCT 2025', r.x1, 376, last, { size: 18, align: 'right', col: GOLD.lit });
+          ctx.save(); ctx.strokeStyle = rgba(GOLD.core, .9 * last); ctx.lineWidth = 2.5; const tl = r.tiles[36]; ctx.strokeRect(tl[0] - 4, tl[1] - 4, tl[2] + 8, tl[3] + 8); ctx.restore(); }
+        src(ctx, 'SOURCE: ADP RESEARCH / STANFORD DIGITAL ECONOMY LAB · ADP PAYROLL DATA · NOV 18, 2026', span(t, tFew, tFew + .6));
+      }
+    } };
+
+  // ================================================================ S5 the office: at the desks · at the door
+  const S5 = { id: 'H.12', pre: .3, out: { k: 'portal', lead: .5, dur: 1.2, win: (t) => S5.door || [885, 714, 150, 146], radius: 2 },
+    draw(ctx, t, s) {
+      const t13 = s.r('H.13'), tDesks = s.w('desks'), tDoor = s.w('door');
+      const sink = quartIO(span(t, t13 - .4, t13 + 1.4)), z = lerp(1.02, 2.05, sink) + .015 * Math.sin(t * .3);
+      const r = K.office(ctx, t, { cam: { z, fx: 960, fy: lerp(560, 800, sink), x: K.drift(t, 4, 2) }, queue: span(t, t13 - .1, tDoor + .4), door: { lit: .85 } });
+      S5.door = r.door;
+      const k1 = span(t, s.a + .1, s.a + .6) * (1 - span(t, t13 - .5, t13 - .1));
+      big(ctx, 'At the desks', 110, 380, 72, k1); caps(ctx, 'NOBODY IS LEAVING', 114, 440, span(t, tDesks - .2, tDesks + .4) * k1, { size: 26, col: P.cream });
+      big(ctx, [['At the ', 0], ['door', .95]], 110, 380, 72, span(t, tDoor - .25, tDoor + .2) * (1 - span(t, s.b - .5, s.b - .1)));
+      caps(ctx, 'NOBODY GETS IN', 114, 440, span(t, tDoor + .2, tDoor + .7) * (1 - span(t, s.b - .5, s.b - .1)), { size: 26, col: GOLD.lit });
+    } };
+
+  // ================================================================ S6 the counter that doesn't count doors
+  const DOOR_END = [1460, 470, 120, 230];
+  const S6 = { id: 'H.14', pre: .3, out: { k: 'fn', lead: .45, dur: 1.15, fn: K.revealFn(DOOR_END, { edge: GOLD.lit, radius: 2 }) },
+    draw(ctx, t, s) {
+      const tRate = s.w('unemployment rate'), tDoors = s.w('doors');
+      K.ground(ctx, t, { glow: [900, 500, 1000, .45] });
+      K.countGate(ctx, t, { x: 900, y: 700, pass: span(t, s.a - .6, s.b + .6), door: span(t, tDoors - .7, tDoors + .9) });
+      caps(ctx, 'COUNTS PEOPLE', 900, 800, span(t, tRate - .1, tRate + .4), { size: 22, align: 'center', col: STEEL.lit });
+      caps(ctx, 'DOORS: NOT COUNTED', 1520, 440, span(t, tDoors + .1, tDoors + .6), { size: 22, align: 'center', col: GOLD.lit });
+    } };
+
+  // ================================================================ S7 the door: knocking · your push (heavy)
+  const DX = 1220, DW = 260, DY = 860, DH = 520;
+  const S7 = { id: 'H.15', pre: .3, out: { k: 'pull', lead: .6, dur: 1.6, win: C01_DOOR1, radius: 4, fadeFrom: .45, fadeTo: .98 },
+    draw(ctx, t, s) {
+      const t16 = s.r('H.16'), tKnock = s.w('knocking'), tHeavy = s.w('heavier'), tPush = s.w('those doors');
+      K.ground(ctx, t, { glow: [DX + DW / 2, 420, 900, .35], stars: 40 });
+      const z = 1.03 + .04 * sineIO(span(t, s.a, s.b + .5));
+      K.view(ctx, { z, fx: DX + DW / 2, fy: 640 }, 1, () => {
+        ctx.fillStyle = K.lin(ctx, 980, 0, W + 100, 0, [[0, mixHex(P.ind1, P.blue0, .3)], [.1, P.ind0], [1, P.night1]]); ctx.fillRect(980, -200, W, DY + 200);
+        ctx.fillStyle = K.lin(ctx, 0, DY, 0, H + 100, [[0, NIGHT.a], [1, P.night0]]); ctx.fillRect(-200, DY, W + 400, 400);
+        const heavy = span(t, tHeavy - .3, tHeavy + .6), push = span(t, tPush - .2, tPush + 1.2);
+        K.doorLeaf(ctx, DX, DY, DW, DH, t, { lit: .75, heavy, open: .07 * sineIO(push) * (1 - .6 * heavy) + .02 * bump(t, tHeavy + .4, 1.2), spill: .8 });
+        // the queue: young and old silhouettes knocking (indigo, no yellow); it steps back when you come
+        const back1 = sineIO(span(t, t16 - .4, t16 + 1.0));
+        const Q = [[DX - 90, 210, false], [DX - 200, 230, true], [DX - 300, 196, false], [DX - 410, 250, true]];
+        Q.forEach(([x, h, old], i) => { const k = span(t, s.a - .3 + i * .15, s.a + .4 + i * .15); if (k <= 0) return;
+          const kn = i === 0 ? Math.max(0, Math.sin((t - tKnock) * 9)) * span(t, tKnock - .3, tKnock) * (1 - back1) : 0;
+          ctx.save(); ctx.globalAlpha *= clamp(k * 2) * (1 - .55 * back1); K.person(ctx, x - back1 * (260 + i * 40), DY, h, { pose: 'stand', dir: 1, look: .25, light: 1, long: old, armR: i === 0 ? [2.0 - .25 * kn, 2.3 - .25 * kn] : undefined }); ctx.restore(); });
+        caps(ctx, 'THE YOUNG · AND OLDER', DX - 260, DY + 70, span(t, tKnock - .2, tKnock + .4) * (1 - back1), { size: 18, align: 'center' });
+        // you step up to the door and push (lean in, arm on the frame)
+        const yk = span(t, t16 - .2, t16 + 1.4); if (yk > 0) {
+          const x = lerp(DX - 520, DX - 70, sineIO(yk)), walking = yk < 1;
+          K.you(ctx, x, DY, 230, walking ? { pose: 'walk', walk: t * 4.4, dir: 1, back: .4 } : { pose: 'stand', dir: 1, look: .1, lean: .1 * sineIO(push), armR: [2.2, 2.0], back: .5 }); }
+        caps(ctx, 'HEAVIER', DX + DW / 2, DY + 70, span(t, tHeavy, tHeavy + .5), { size: 22, align: 'center', col: AMBER.base });
+      });
+    } };
+
+  // ================================================================ S8 the street of three doors
+  const S8 = { id: 'H.17', pre: .3, out: { k: 'portal', lead: .55, dur: 1.3, win: (t) => S8.d1 || C01_DOOR1, radius: 2 },
+    draw(ctx, t, s) {
+      const tE = s.r('1.01'), t18 = s.r('H.18'), t19 = s.r('H.19'), t20 = s.r('H.20'), tThree = s.w('three doors');
+      const k = (tt) => span(t, tt - .2, tt + .6);
+      // you walk the street from the right towards door 1 (the way in first); the camera follows you with a lag and slowly closes in
+      const wk = span(t, s.a + .2, tE + .3), yx = lerp(1300, STREET.xs[0] + 190, 1 - Math.pow(1 - wk, 1.6)), ywalk = wk < 1 ? (t - s.a) * 4.2 : null;
+      const lagX = lerp(1300, STREET.xs[0] + 190, 1 - Math.pow(1 - span(t, s.a - .4, tE - .1), 1.6));
+      const cam = { z: 1.0 + .05 * sineIO(span(t, s.a, t20)) + .1 * sineIO(span(t, t20 + .3, tE + .4)), fx: lerp(960, lerp(960, lagX, .55), sineIO(span(t, s.a, s.a + 2))), fy: 600, x: K.drift(t, 4, 3) };
+      const lit = [k(t18), k(t19), k(t20)].map((v, i) => v + .25 * span(t, tThree - .1 + i * .12, tThree + .4 + i * .12) * (1 - v));
+      const r = K.street(ctx, t, { cam, lit, names: [k(t18), k(t19), k(t20)], you: { x: yx, h: 120, walk: ywalk, dir: -1, look: .3, a: 1 } });
+      S8.d1 = r.doors[0];
+      caps(ctx, 'THREE DOORS', 960, 160, span(t, tThree - .1, tThree + .5) * (1 - span(t, t18 - .2, t18 + .3)), { size: 26, align: 'center', col: P.cream });
+    } };
+
+  return [S1, S2, S3, S4, S5, S6, S7, S8];
 }

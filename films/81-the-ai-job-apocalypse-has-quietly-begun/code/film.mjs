@@ -1,5 +1,5 @@
-// Film 90 "America Is Turning Against AI" · one master timeline of SHOTS (scenes/c01.mjs … c10.mjs), each anchored on a row of
-// docs/shots.md (row id → sentence → its time in the VO). Plan: docs/MOTION.md + docs/shots.md (tools/shots90.py) · kit: lib/f90_kit.mjs ·
+// Film 81 "The AI Job Apocalypse Has Quietly Begun" · one master timeline of SHOTS (scenes/c01.mjs … c10.mjs), each anchored on a row of
+// docs/shots.md (row id → sentence → its time in the VO). Plan: docs/MOTION.md + docs/shots.md (tools/shots81.py) · kit: lib/f81_kit.mjs ·
 // builders: docs/BRIEF-builders.md.
 // A shot = { id (its first row), draw(ctx, t, s), out: carrier into the NEXT shot { k: 'portal'|'pull'|'iris'|'slide'|'fn'|'cut', … , lead, dur } }.
 // The carrier runs from (next.a - lead) for dur seconds; both shots are drawn live (no frozen frames, no crossfades).
@@ -12,18 +12,18 @@ import fs from 'node:fs';
 import { Film, W, H, drift } from './engine.mjs';
 import { timing, ROOT } from './lib/kit.mjs';
 import { finish as edFinish } from './lib/f10_editorial.mjs';
-import * as K from './lib/f90_kit.mjs';
+import * as K from './lib/f81_kit.mjs';
 import { drawHud } from './scenes/hud.mjs';
 import { prepareClipFrames } from './scenes/clips.mjs';
 export { ROOT };
 const HERE = new URL('.', import.meta.url).pathname;
 const PROVISIONAL = HERE + 'data/provisional_timing.json';
-const ok = (f) => { try { return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).words.some((w) => /turning/i.test(w.w)); } catch { return false; } };
+const ok = (f) => { try { return fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8')).words.some((w) => /apocalypse/i.test(w.w)); } catch { return false; } };
 export const TIMING = process.env.TIMING || [HERE + 'audio/timing.json', ROOT + 'audio/timing.json', PROVISIONAL].find(ok) || PROVISIONAL;
 export const CHUNKS = ['c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10'];
 const ROWS_ALL = JSON.parse(fs.readFileSync(HERE + 'data/rows.json', 'utf8'));
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-// row id → start time (sequential search like tools/shots90.py, so repeated phrases resolve in film order)
+// row id → start time (sequential search like tools/shots81.py, so repeated phrases resolve in film order)
 export function rowTimes(T) {
   const ws = T.words, out = {}; let after = -1;
   for (const r of ROWS_ALL) {
@@ -35,7 +35,7 @@ export function rowTimes(T) {
       if (ws[i].s < after - 1e-3) continue;
       if (q.every((p, j) => (j < q.length - 1 ? norm(ws[i + j].w) === p : norm(ws[i + j].w).startsWith(p)))) hit = ws[i].s;
     }
-    if (hit == null) throw new Error(`row ${r.id}: phrase not found "${r.phrase}" after ${after.toFixed(2)} (script changed? edit tools/shots90.py and re-run it)`);
+    if (hit == null) throw new Error(`row ${r.id}: phrase not found "${r.phrase}" after ${after.toFixed(2)} (script changed? edit tools/shots81.py and re-run it)`);
     out[r.id] = hit; after = hit;
   }
   return out;
@@ -81,7 +81,7 @@ export async function build({ timingFile = TIMING } = {}) {
     else draw1(ctx, X.u < .5 ? A : B, t);
     return B;
   }
-  const film = new Film([{ a: 0, b: T.duration, draw: (ctx, t) => { master(ctx, t); drawHud(ctx, t, T, R); }, print: K.PRINT90 }], { finish: (ctx, t) => edFinish(ctx, t, K.PRINT90), float: cameraFloat });
+  const film = new Film([{ a: 0, b: T.duration, draw: (ctx, t) => { master(ctx, t); drawHud(ctx, t, T, R); }, print: K.PRINT81 }], { finish: (ctx, t) => edFinish(ctx, t, K.PRINT81), float: cameraFloat });
   film.T = T; film.R = R; film.list = shots;
   film.prepare = async (t) => prepareClipFrames(T, t);
   return film;

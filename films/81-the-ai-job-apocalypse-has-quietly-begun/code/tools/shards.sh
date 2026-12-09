@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Render frame ranges of the film in parallel shards, then concat. Usage:
-#   tools/shards.sh OUT.mp4 [FROM_S TO_S]   whole film (or the window FROM_S..TO_S); env: SHARD=800 frames, JOBS=4, WORK=/tmp/claude-0/f90/full, KEEP=1 keeps shards
-# Shards that already exist in WORK are reused only if REUSE=1 (same code!). Env FILM/F90CLIPS/TIMING pass through to render.mjs.
+#   tools/shards.sh OUT.mp4 [FROM_S TO_S]   whole film (or the window FROM_S..TO_S); env: SHARD=800 frames, JOBS=4, WORK=/tmp/claude-0/f81/full, KEEP=1 keeps shards
+# Shards that already exist in WORK are reused only if REUSE=1 (same code!). Env FILM/F81CLIPS/TIMING pass through to render.mjs.
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$1"; FROM="${2:-0}"; TO="${3:-}"
-WORK="${WORK:-/tmp/claude-0/f90/full}"; SHARD=${SHARD:-800}; JOBS=${JOBS:-4}
+WORK="${WORK:-/tmp/claude-0/f81/full}"; SHARD=${SHARD:-800}; JOBS=${JOBS:-4}
 mkdir -p "$WORK"; cd "$CODE"
 if [ -z "$TO" ]; then TO=$(node --input-type=module -e "const {build}=await import('./film.mjs');console.log((await build()).duration)" 2>/dev/null | tail -1); fi
 F0=$(python3 -c "print(round($FROM*30))"); F1=$(python3 -c "print(round($TO*30))")

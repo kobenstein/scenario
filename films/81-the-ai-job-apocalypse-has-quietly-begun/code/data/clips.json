@@ -1,55 +1,36 @@
 {
- "_": "Film 90 clip slots, state after the iMac check 8.12. (clips-update-2026-12-08.md). Slot lengths (dur) are the spoken lengths; the slots in audio/timing.json belong to the audio agent and must match them (C1 12.2 · C3 4.5 · C4 7.8 · C5 12.1 · C6 5.7 s; in-points in clips-update-2026-12-08.md, Nachtrag). mode 'footage' = original footage frames ($F90CLIPS/<id>/f00001.jpg …, 30 fps; a placeholder plate while missing; real files come via branch f90-clips) · mode 'card' = a styled quote card in the same slot (the narrator does not read it). quote = exact wording, never invented. C2 (Amodei) is NOT a slot: a quote card inside row 2.06 (a third UN clip would break the 20 s rule).",
+ "_": "Film 81 clip slots (cuts of 8.12., branch claude/f81-clips, films/81-assets/clips/clips-81.md). dur = the cut's length; the slots in audio/timing.json belong to the audio agent and must match (C1 11.93 · C2 11.93 · C5 11.17 s). mode 'footage' = original footage frames ($F81CLIPS/<id>/f00001.jpg …, 30 fps; a placeholder plate while missing) · mode 'card' = a quote card in the same slot. quote = exact wording of the cut (transcript of clips-81.md), never invented. The sources carry their own logo bugs (EO top right, NO PRIORS frame): leave them, do not cover them.",
  "C1": {
   "mode": "footage",
-  "name": "Bernie Sanders",
-  "role": "U.S. Senator (I-Vermont)",
-  "year": "U.S. Senate, Dec 2, 2026",
-  "src": "Senator Bernie Sanders",
-  "quote": "Yes, in my view, AI is a national emergency and demands immediate, immediate and bold action from Congress.",
-  "dur": 12.2,
-  "cut": "1.05–13.04"
+  "name": "Bharat Chandar",
+  "role": "Economist, Stanford Digital Economy Lab",
+  "year": "EO, April 2026",
+  "src": "EO",
+  "quote": "We're seeing that the jobs that are more exposed to AI, the young workers in those jobs are seeing 16% slower employment growth. A lot of people just starting off in their careers, and they're finding it a hard time in doing that.",
+  "dur": 11.93,
+  "cut": "FX0De_ccROU 1:49.90–2:01.82",
+  "note": "starts on EO B-roll and the paper's chart; Chandar on camera only the last ~5 s; faint music bed (check by ear)"
  },
- "C3": {
+ "C2": {
   "mode": "footage",
-  "name": "Mustafa Suleyman",
-  "role": "CEO, Microsoft AI",
-  "year": "The Axios Show, Dec 2026",
-  "src": "Axios",
-  "quote": "If we can't align it, we should not build it. It's pretty straightforward.",
-  "dur": 4.5,
-  "note": "the source shows the logo THE AXIOS SHOW top left: leave it, do not cover it",
-  "cut": "0.78–3.28 + 3.86–4.82"
+  "name": "Bill McDermott",
+  "role": "Chairman and CEO, ServiceNow",
+  "year": "No Priors, April 2026",
+  "src": "No Priors",
+  "quote": "90% of our customer service cases now are managed by agents. … And, you know, that that means like only 10% are actually involving people.",
+  "dur": 11.93,
+  "cut": "tNNFJa5pUEg 38:33.33–38:45.25",
+  "note": "NO PRIORS branded purple frame on every frame"
  },
  "C5": {
   "mode": "footage",
-  "name": "Michael Kratsios",
-  "role": "Director, White House OSTP",
-  "year": "UN Security Council, Sept 23, 2026",
-  "src": "UN Web TV",
-  "quote": "The frontier of intelligence is advancing rapidly. That is not a reason to pause its further development or to constrain it with new global governance structures.",
-  "dur": 12.1,
-  "cut": "0.83–3.94 + 4.56–12.52"
- },
- "C4": {
-  "mode": "footage",
-  "name": "Bernie Sanders",
-  "role": "U.S. Senator (I-Vermont)",
-  "year": "U.S. Senate, Dec 2, 2026",
-  "src": "Senator Bernie Sanders",
-  "quote": "… AI could escape human control and threaten the very existence of humanity.",
-  "dur": 7.8,
-  "cut": "4.1–11.7 (XPXtmzaR1BA @5:15)"
- },
- "C6": {
-  "mode": "footage",
-  "name": "Sam Altman",
-  "role": "CEO, OpenAI",
-  "year": "UN Security Council, Sept 23, 2026",
-  "src": "UN Web TV",
-  "quote": "If AI is to be democratic, the most important decisions cannot be made by labs in San Francisco alone.",
-  "dur": 5.7,
-  "note": "first sentence only",
-  "cut": "0.64–5.94"
+  "name": "Matt Garman",
+  "role": "CEO, Amazon Web Services",
+  "year": "Platformer interview, June 2026",
+  "src": "Platformer",
+  "quote": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
+  "dur": 11.17,
+  "cut": "0ii_Fl9R6bw 39:42.55–39:53.70",
+  "note": "remote split screen, Garman left, host right"
  }
 }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
 import { W, H, C, rgba, clamp, lin, mix, sm, eout, eio, text, addGlow, glow, canvas } from '../engine.mjs';
 
-export const ROOT = (process.env.F90ROOT || '/mnt/project-files/scenario/film-90-sanders-notstand/').replace(/\/?$/, '/'); // Film 90 data root (vo-vN.txt, skript, research); the real timing lives in code/audio/timing.json (film.mjs).
+export const ROOT = (process.env.F81ROOT || '/mnt/project-files/scenario/film-81-job-apocalypse/').replace(/\/?$/, '/'); // Film 81 data root (vo-vN.txt, skript, research); the real timing lives in code/audio/timing.json (film.mjs).
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // ---------- timing ----------
@@ -63,7 +63,10 @@ export function timing(file) {
   const linesCache = {}; const lines = (id) => linesCache[id] || (linesCache[id] = sentences(wordsOf(id)));
   const allLines = secs.flatMap((id) => lines(id));
   const T = {
-    duration: TM.duration, words: TM.words, sections: TM.sections, clips: Object.fromEntries(TM.clips.map((c) => [c.id, c])), secs,
+    duration: TM.duration, midrolls: TM.midrolls || [],
+    // Film 81: MR(i) = mid-roll time i (1..3, studio time = end of the question + 0.3 s, audio/timing.json); the HARD picture cut lands here.
+    MR: (i) => { const m = (TM.midrolls || [])[i - 1]; if (!m) throw new Error(`mid-roll ${i} not in the timing file`); return m.studio_time ?? m.t; },
+    words: TM.words, sections: TM.sections, clips: Object.fromEntries(TM.clips.map((c) => [c.id, c])), secs,
     S: (seg, phrase, nth) => (phrase == null ? T.seg(seg).start : find(seg, phrase, nth).s),   // no phrase → section start
     E: (seg, phrase, nth) => (phrase == null ? T.seg(seg).end : find(seg, phrase, nth).e),     // no phrase → section end
     at: (seg, phrase, nth) => (phrase == null ? T.seg(seg).start : find(seg, phrase, nth).s),
