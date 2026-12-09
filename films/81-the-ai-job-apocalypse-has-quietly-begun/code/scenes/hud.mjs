@@ -18,6 +18,18 @@ export const TAGS = [
   // B1 (c02-c04): add your tags below, in film order
   // B2 (c05-c07)
   // B3 (c08-c10)
+  ['5.01', '', ''],
+  ['5.02', 'IBM · FEB 2026', 'gold'],
+  ['5.07', '', ''],
+  ['5.10', 'AMAZON · AWS', 'cyan'],
+  ['5.13', 'AMAZON · 2026 PLAN', 'gold'],
+  ['5.14', '', ''],
+  ['5.16', 'NEW YORK FED · SEPT 2026', 'steel'],
+  ['5.18', '', ''],
+  ['5.19', 'NBER EXPERIMENT · ARGENTINA', 'steel'],
+  ['5.22', '', ''],
+  ['E.04', 'THREE DOORS', 'gold'],
+  ['E.08', '', ''],
 ];
 export const COUNTER = [
   ['H.01', 0, -1, ['', '', '']],
@@ -30,6 +42,19 @@ export const COUNTER = [
   // B1: 1.20 door 1 'closing' … 2.01 card (show 0) … 2.03 show 1, cur 1 … 2.27 door 2 'closed'
   // B2: 3.01 card (show 0) … 3.03 show 1, cur 2 … 3.20 door 3 'heavy' … 3.28 anchor (show 0) … 3.33 show 1 … 4.01 show 0 (subscribe, 2030, anchor)
   // B3: 5.01 card (show 0) … 5.03 show 1 … 5.07 door 3 'open' … 5.18 door 2 'opening' … E.04 show 1 … E.08 show 0
+  ['5.01', 0, -1, ['closed', 'closed', 'heavy']],
+  ['5.03', 1, 2, ['closed', 'closed', 'heavy']],
+  ['5.07', 1, 2, ['closed', 'closed', 'open']],
+  ['5.09', 1, 0, ['opening', 'closed', 'open']],
+  ['5.10', 1, -1, ['opening', 'closed', 'open']],
+  ['5.18', 1, 1, ['opening', 'opening', 'open']],
+  ['5.19', 1, -1, ['opening', 'opening', 'open']],
+  ['5.26', 0, -1, ['opening', 'opening', 'open']],
+  ['E.04', 1, -1, ['opening', 'opening', 'open']],
+  ['E.05', 1, 0, ['open', 'opening', 'open']],
+  ['E.06', 1, 2, ['open', 'opening', 'open']],
+  ['E.07', 1, 1, ['open', 'open', 'open']],
+  ['E.08', 0, -1, ['open', 'open', 'open']],
 ];
 const LABEL = { '': '', closing: 'CLOSING', closed: 'CLOSED', heavy: 'HEAVY', open: 'OPEN', opening: 'CAN OPEN' };
 const ST = { '': {}, closing: { shut: .6, lit: .5 }, closed: { shut: 1, lit: .3 }, heavy: { heavy: 1, lit: .7 }, open: { open: 1, lit: 1 }, opening: { open: .45, lit: .9 } };
