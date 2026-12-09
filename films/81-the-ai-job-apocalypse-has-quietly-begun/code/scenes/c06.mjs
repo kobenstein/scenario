@@ -69,7 +69,7 @@ export default async function c06(Tm, R) {
       K.ground(ctx, t, { glow: [960, 420, 1100, .35], stars: 50 });
       const up = quartIO(span(t, t18 - .3, t18 + .6)), dy = -60 * up;
       caps(ctx, 'IN ONE LAWSUIT, AN OLDER APPLICANT SAYS:', X0, 220 + dy, span(t, tLaw - .2, tLaw + .3), { size: 22, col: P.cream });
-      caps(ctx, 'A CLAIM IN MOBLEY v. WORKDAY · NO RULING', X0, 252 + dy, span(t, tLaw + .2, tLaw + .7), { size: 18, col: GOLD.lit });
+      caps(ctx, 'A CLAIM IN A LAWSUIT · NO RULING', X0, 252 + dy, span(t, tLaw + .2, tLaw + .7), { size: 18, col: GOLD.lit });
       // the strip: the hours after midnight
       const su = span(t, s.a + .1, tApp), yy = SY + dy;
       ctx.save(); ctx.strokeStyle = rgba(STEEL.base, .6); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X0, yy); ctx.lineTo(lerp(X0, X1, sineIO(su)), yy); ctx.stroke(); ctx.restore();
@@ -90,7 +90,7 @@ export default async function c06(Tm, R) {
       const cu = span(t, t18 - .05, t18 + .7);
       B2.card(ctx, t, 1040, 640, 680, 170, cu, { head: 'THE SOFTWARE COMPANY SAYS', lines: ['Employers make the decisions.'], size: 44, hot: .25 * span(t, tDec - .3, tDec + .3) });
       caps(ctx, 'IT DENIES THE CLAIM', 1060, 840, span(t, tDec - .1, tDec + .4), { size: 16, col: INK.sub });
-      src(ctx, 'SOURCE: COURT FILINGS, MOBLEY v. WORKDAY (N.D. CAL.) · THE CASE IS ONGOING', span(t, tLaw, tLaw + .5) * (1 - cu));
+      src(ctx, 'SOURCE: COURT FILINGS (N.D. CAL.) · THE CASE IS ONGOING', span(t, tLaw, tLaw + .5) * (1 - cu));
     } };
 
   // ================================================================ S3 the street: door 3 opens a crack, heavy
