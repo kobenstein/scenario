@@ -12,7 +12,7 @@
    "src_end": null,
    "lower_third": "BHARAT CHANDAR · Economist, Stanford Digital Economy Lab · 2026 · ORIGINAL FOOTAGE",
    "file": "C1.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 11.93,
    "slot_start": 100.9,
@@ -26,43 +26,43 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.14,
      "We're seeing that the jobs"
     ],
     [
-     1.5,
+     1.06,
      "that are more exposed to AI,"
     ],
     [
-     2.95,
+     2.41,
      "the young workers in those jobs"
     ],
     [
-     4.56,
+     3.69,
      "are seeing 16% slower"
     ],
     [
-     5.66,
+     5.62,
      "employment growth."
     ],
     [
-     6.59,
+     6.46,
      "A lot of people just starting off"
     ],
     [
-     8.3,
+     8.16,
      "in their careers, and they're"
     ],
     [
-     9.81,
+     9.12,
      "finding it a hard time"
     ],
     [
-     10.95,
+     11.04,
      "in doing that."
     ]
    ],
-   "cue_end": 11.88
+   "cue_end": 12.04
   },
   {
    "id": "C2",
@@ -75,7 +75,7 @@
    "src_end": null,
    "lower_third": "BILL McDERMOTT · Chairman and CEO, ServiceNow · 2026 · ORIGINAL FOOTAGE",
    "file": "C2.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 11.93,
    "slot_start": 199.63,
@@ -89,27 +89,27 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "90% of our customer service cases"
     ],
     [
-     3.15,
+     2.81,
      "now are managed by agents."
     ],
     [
-     5.51,
+     5.25,
      "And, you know, that means"
     ],
     [
-     7.78,
+     8.16,
      "like only 10% are actually"
     ],
     [
-     10.14,
+     10.57,
      "involving people."
     ]
    ],
-   "cue_end": 11.88
+   "cue_end": 12.0
   },
   {
    "id": "C5",
@@ -122,7 +122,7 @@
    "src_end": null,
    "lower_third": "MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE",
    "file": "C5.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
    "dur": 11.17,
    "slot_start": 485.8,
@@ -136,43 +136,43 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.13,
      "If you believe that half of jobs"
     ],
     [
-     1.48,
+     1.73,
      "get wiped out, like the whole"
     ],
     [
-     2.69,
+     3.35,
      "economy collapses on itself"
     ],
     [
-     3.81,
+     4.6,
      "and everything goes away,"
     ],
     [
-     4.85,
+     5.47,
      "and then you're not going"
     ],
     [
-     5.89,
+     5.95,
      "to have AI, and then you have"
     ],
     [
-     7.09,
+     6.8,
      "to go back to those other jobs"
     ],
     [
-     8.34,
+     8.03,
      "at some point. Like that just,"
     ],
     [
-     9.59,
+     9.51,
      "like, the math doesn't work out."
     ]
    ],
-   "cue_end": 11.12
+   "cue_end": 11.29
   }
  ]
 }

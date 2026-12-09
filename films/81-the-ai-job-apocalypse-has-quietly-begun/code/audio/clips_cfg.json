@@ -24,6 +24,8 @@
   "speaker": "Matt Garman", "role": "CEO, Amazon Web Services",
   "transcript": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
   "cues": ["If you believe that half of jobs", "get wiped out, like the whole", "economy collapses on itself", "and everything goes away,", "and then you're not going", "to have AI, and then you have", "to go back to those other jobs", "at some point. Like that just,", "like, the math doesn't work out."],
+  "starts": [0.18, 1.78, 3.40, 4.65, 5.52, 6.00, 6.85, 8.08, 9.56],
+  "starts_note": "C5's forced alignment fails (Garman's 'like that but just'); line starts measured from a free pocketsphinx decode of the cut (9 Dec 2026), used only when the alignment fails",
   "align": ["if you believe that half of jobs", "get wiped out like the whole", "economy collapses on itself", "and everything goes away", "and then you're not going", "to have a i and then you have", "to go back to those other jobs", "at some point like that just", "like the math doesn't work out"],
   "source": "Platformer podcast (Casey Newton), 23 Jun 2026", "url": "https://www.youtube.com/watch?v=0ii_Fl9R6bw",
   "lower_third": "MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE", "src_start": null, "src_end": null

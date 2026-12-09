@@ -26,7 +26,8 @@ Nach jedem Mid-Roll-Satz 1,7 s Luft vor dem nächsten Take (Pflicht >= 1,5 s erf
 
 CTA-Takes: t13 (363.9-374.8, Abo) und t24 (583.3-595.0, Abo), Kurs-Hinweis t25 (595.8-602.2).
 
-## Clip-Slots (Platzhalter, Längen fest)
+## Clip-Slots (Längen fest)
+Stand 9.12.: echte Clips C1/C2/C5 eingebaut (`tools/final.sh CLIPDIR`), Längen exakt wie die Slots, keine Zeit hat sich verschoben. Untertitel C1/C2 per Forced Alignment; C5 scheitert daran (Garman sagt „like that but just“), dort gelten die gemessenen Zeilenstarts `starts` in clips_cfg.json.
 | Clip | Sprecher | Start | Ende | Dauer |
 |---|---|---|---|---|
 | C1 | Bharat Chandar (Stanford) | 100.90 | 112.83 | 11.93 |

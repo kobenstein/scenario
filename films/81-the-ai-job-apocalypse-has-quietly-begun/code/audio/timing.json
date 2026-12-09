@@ -21,11 +21,7 @@
 }
 ],
 "missing_takes": [],
-"placeholder_clips": [
-"C1",
-"C2",
-"C5"
-],
+"placeholder_clips": [],
 "levels": {
 "H": {
 "name": "HOOK: the quiet apocalypse, the child who gets no answer, where are the jobs going, the first clue (fewer young people), doors",
@@ -272,7 +268,10 @@
 "end": 112.83,
 "dur": 11.93,
 "under": false,
-"placeholder": true
+"placeholder": false,
+"file": "C1.mp4",
+"file_in_s": 0.0,
+"file_out_s": 11.93
 },
 {
 "id": "C2",
@@ -282,7 +281,10 @@
 "end": 211.56,
 "dur": 11.93,
 "under": false,
-"placeholder": true
+"placeholder": false,
+"file": "C2.mp4",
+"file_in_s": 0.0,
+"file_out_s": 11.93
 },
 {
 "id": "C5",
@@ -292,7 +294,10 @@
 "end": 496.97,
 "dur": 11.17,
 "under": false,
-"placeholder": true
+"placeholder": false,
+"file": "C5.mp4",
+"file_in_s": 0.0,
+"file_out_s": 11.17
 }
 ],
 "end_screen": {

@@ -37,6 +37,9 @@ for cid, c in CFG.items():
         n = 0
         for k, line in enumerate(al): cues[k][0] = round(max(0.0, st[n] - .05), 2); n += len(line.split())
         v1 = max(v1, st[-1] + .3)
+    elif os.path.exists(f) and isinstance(c.get('starts'), list) and len(c['starts']) == len(cues):   # alignment failed: measured line starts (clips_cfg 'starts')
+        for k, v in enumerate(c['starts']): cues[k][0] = round(max(0.0, v - .05), 2)
+        print(cid, 'cues from clips_cfg starts (forced alignment failed)')
     assert all(len(l) <= 34 for _, l in cues), cid
     out.append({'id': cid, 'kind': 'clip', 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],

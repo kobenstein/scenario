@@ -19,6 +19,9 @@ CLIPDIR="${1:?usage: tools/final.sh CLIPDIR|none [OUT.mp4]}"
 ROOT=/tmp/claude-0/f81; export F81W=${F81W:-$ROOT/audio}; export WORK=${WORK:-$ROOT/full}; export F81CLIPS=${F81CLIPS:-$ROOT/clips}; export JOBS=${JOBS:-4}
 if [ "$CLIPDIR" = none ]; then OUTF="${2:-$ROOT/out/f81-master-placeholder.mp4}"; SKIP_AUDIO=1; else OUTF="${2:-$ROOT/out/f81-master.mp4}"; fi
 mkdir -p "$ROOT/out" "$WORK"; cd "$CODE"
+# the frames folder is wiped below: if the clips sit in it (e.g. /tmp/claude-0/f81/clips/C1.mp4), move them to a safe source folder first
+if [ "$CLIPDIR" != none ] && [ "$(realpath -m "$CLIPDIR")" = "$(realpath -m "$F81CLIPS")" ]; then
+  mkdir -p "$ROOT/clipsrc"; cp "$CLIPDIR"/C*.mp4 "$ROOT/clipsrc/"; CLIPDIR="$ROOT/clipsrc"; echo "clips copied to $CLIPDIR (the frames folder is rebuilt)"; fi
 cp "$CODE/audio/timing.json" "$ROOT/timing.prev.json"
 # (a) audio
 if [ "${SKIP_AUDIO:-0}" != 1 ]; then
