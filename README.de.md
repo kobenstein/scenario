@@ -97,6 +97,7 @@ Jeder Filmordner hat eine `README.md` mit Link, Herkunft und der Liste der groß
 |---|---|
 | Skripte, Regeln, Code, Titel, Beschreibungen, Thumbnail-Vorschauen | **hier im Repo** |
 | Film-Master, Audio, Musik, große Bilder, Interview-Clips, Quellen-PDFs (alles über 1 MB) | Google Drive, Ordner „#NN Titel“ (1 Film · 2 Thumbnails · 3 Rohmaterial · 4 Texte) |
+| Wochenanalyse, Hypothesen-Logbuch, Konkurrenz-Snapshots, Analyse-Berichte, Learnings | **hier im Repo**, Ordner `analyse/` |
 | Arbeitsstand laufender Filme | Projektordner `/mnt/project-files/scenario/`, mit `tools/sync_projektordner.py` ins Repo holen |
 
 ## Werkzeuge
