@@ -1,0 +1,36 @@
+{
+ "_": "Film 81 clip slots (cuts of 8.12., branch claude/f81-clips, films/81-assets/clips/clips-81.md). dur = the cut's length; the slots in audio/timing.json belong to the audio agent and must match (C1 11.93 · C2 11.93 · C5 11.17 s). mode 'footage' = original footage frames ($F81CLIPS/<id>/f00001.jpg …, 30 fps; a placeholder plate while missing) · mode 'card' = a quote card in the same slot. quote = exact wording of the cut (transcript of clips-81.md), never invented. The sources carry their own logo bugs (EO top right, NO PRIORS frame): leave them, do not cover them.",
+ "C1": {
+  "mode": "footage",
+  "name": "Bharat Chandar",
+  "role": "Economist, Stanford Digital Economy Lab",
+  "year": "EO, April 2026",
+  "src": "EO",
+  "quote": "We're seeing that the jobs that are more exposed to AI, the young workers in those jobs are seeing 16% slower employment growth. A lot of people just starting off in their careers, and they're finding it a hard time in doing that.",
+  "dur": 11.93,
+  "cut": "FX0De_ccROU 1:49.90–2:01.82",
+  "note": "starts on EO B-roll and the paper's chart; Chandar on camera only the last ~5 s; faint music bed (check by ear)"
+ },
+ "C2": {
+  "mode": "footage",
+  "name": "Bill McDermott",
+  "role": "Chairman and CEO, ServiceNow",
+  "year": "No Priors, April 2026",
+  "src": "No Priors",
+  "quote": "90% of our customer service cases now are managed by agents. … And, you know, that that means like only 10% are actually involving people.",
+  "dur": 11.93,
+  "cut": "tNNFJa5pUEg 38:33.33–38:45.25",
+  "note": "NO PRIORS branded purple frame on every frame"
+ },
+ "C5": {
+  "mode": "footage",
+  "name": "Matt Garman",
+  "role": "CEO, Amazon Web Services",
+  "year": "Platformer interview, June 2026",
+  "src": "Platformer",
+  "quote": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
+  "dur": 11.17,
+  "cut": "0ii_Fl9R6bw 39:42.55–39:53.70",
+  "note": "remote split screen, Garman left, host right"
+ }
+}

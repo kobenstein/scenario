@@ -1,0 +1,178 @@
+{
+ "_comment": "Film 81 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Bharat Chandar",
+   "role": "Economist, Stanford Digital Economy Lab",
+   "source": "EO, 16 Apr 2026 (AI Is Killing the Career Ladder. A Stanford Economist Explains What Comes Next)",
+   "url": "https://www.youtube.com/watch?v=FX0De_ccROU",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "BHARAT CHANDAR · Economist, Stanford Digital Economy Lab · 2026 · ORIGINAL FOOTAGE",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.93,
+   "slot_start": 100.9,
+   "slot_end": 112.83,
+   "sec": "1",
+   "transcript": "We're seeing that the jobs that are more exposed to AI, the young workers in those jobs are seeing 16% slower employment growth. A lot of people just starting off in their careers, and they're finding it a hard time in doing that.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.14,
+     "We're seeing that the jobs"
+    ],
+    [
+     1.06,
+     "that are more exposed to AI,"
+    ],
+    [
+     2.41,
+     "the young workers in those jobs"
+    ],
+    [
+     3.69,
+     "are seeing 16% slower"
+    ],
+    [
+     5.62,
+     "employment growth."
+    ],
+    [
+     6.46,
+     "A lot of people just starting off"
+    ],
+    [
+     8.16,
+     "in their careers, and they're"
+    ],
+    [
+     9.12,
+     "finding it a hard time"
+    ],
+    [
+     11.04,
+     "in doing that."
+    ]
+   ],
+   "cue_end": 12.04
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Bill McDermott",
+   "role": "Chairman and CEO, ServiceNow",
+   "source": "No Priors podcast, 17 Apr 2026",
+   "url": "https://www.youtube.com/watch?v=tNNFJa5pUEg",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "BILL McDERMOTT · Chairman and CEO, ServiceNow · 2026 · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.93,
+   "slot_start": 199.63,
+   "slot_end": 211.56,
+   "sec": "2",
+   "transcript": "90% of our customer service cases now are managed by agents. Mhm. And, you know, that that means like only 10% are actually involving people.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "90% of our customer service cases"
+    ],
+    [
+     2.81,
+     "now are managed by agents."
+    ],
+    [
+     5.25,
+     "And, you know, that means"
+    ],
+    [
+     8.16,
+     "like only 10% are actually"
+    ],
+    [
+     10.57,
+     "involving people."
+    ]
+   ],
+   "cue_end": 12.0
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "Matt Garman",
+   "role": "CEO, Amazon Web Services",
+   "source": "Platformer podcast (Casey Newton), 23 Jun 2026",
+   "url": "https://www.youtube.com/watch?v=0ii_Fl9R6bw",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "MATT GARMAN · CEO, Amazon Web Services · 2026 · ORIGINAL FOOTAGE",
+   "file": "C5.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.17,
+   "slot_start": 485.8,
+   "slot_end": 496.97,
+   "sec": "N",
+   "transcript": "If you believe that half of jobs get wiped out, like the whole economy collapses on itself and everything goes away, and then you're not going to have AI, and then you have to go back to those other jobs at some point. Like that just like the math doesn't work out.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.13,
+     "If you believe that half of jobs"
+    ],
+    [
+     1.73,
+     "get wiped out, like the whole"
+    ],
+    [
+     3.35,
+     "economy collapses on itself"
+    ],
+    [
+     4.6,
+     "and everything goes away,"
+    ],
+    [
+     5.47,
+     "and then you're not going"
+    ],
+    [
+     5.95,
+     "to have AI, and then you have"
+    ],
+    [
+     6.8,
+     "to go back to those other jobs"
+    ],
+    [
+     8.03,
+     "at some point. Like that just,"
+    ],
+    [
+     9.51,
+     "like, the math doesn't work out."
+    ]
+   ],
+   "cue_end": 11.29
+  }
+ ]
+}

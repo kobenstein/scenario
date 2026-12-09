@@ -1,0 +1,6 @@
+shut_a https://v3b.fal.media/files/b/0ab5b478/mnBMou_eDn9STNFMyGIrR_generated_audio_1.wav
+shut_b https://v3b.fal.media/files/b/0ab5b478/K81iHkanrMtIbIeyooNe9_generated_audio_2.wav
+knock_a https://v3b.fal.media/files/b/0ab5b478/seYWF-_1gXW3Md3aYrx5H_generated_audio_1.wav
+knock_b https://v3b.fal.media/files/b/0ab5b478/TG_aquJ0fV_8lWHeOZJEU_generated_audio_2.wav
+open_a https://v3b.fal.media/files/b/0ab5b478/iYkPK9CbOya7mUqvxISGC_generated_audio_1.wav
+open_b https://v3b.fal.media/files/b/0ab5b478/f9oayokAjtNgLkviq8dka_generated_audio_2.wav
