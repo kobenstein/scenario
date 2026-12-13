@@ -5,8 +5,8 @@
 //                                                                   carrier: PULL, the door scene shrinks into the heart of the map →
 // C '6.05' WESTERN EUROPE: outline map, the 13 countries of the PNAS study shade steel; MORE EXPOSED TO FACTORY ROBOTS → MORE VOTES FOR
 //    THE RADICAL RIGHT (no red)                                     carrier: the camera pans east (panFn, a steel dot leads) →
-// D '6.06' NANDAN NILEKANI name card · 6.07 the context tag · K2 the card becomes the quote card (the name slides into its plate)
-//                                                                   carrier: PORTAL into the warm word "backlash" →
+// D '6.06' NANDAN NILEKANI name card · 6.07 the context tag              carrier: the clip opens out of the name card (openFn) →
+// K2 THE INTERVIEW CLIP, full frame (scenes/clips95.mjs)              carrier: PULL back into the cold road map →
 // E '6.08' THE COLD ROAD MAP: lever 7's price tag grows: EXPENSIVE LATE · 6.09 NOT TOO LATE · 6.10 a crowd with hot amber edges gathers
 //    round the later levers · 6.11 AN OPEN QUESTION · 6.12 WHO THROWS THEM IN TIME? · 6.13 the receipt rolls in, lines blank, its top edge
 //    at y 468                                                       HARD CUT (MR 3) on the receipt's top edge →
@@ -15,19 +15,10 @@
 //    signs, nobody looks up                                         carrier: PORTAL into the sun at the road's end → c09 (7.09)
 import * as K from '../lib/f95_kit.mjs';
 import * as B3 from '../lib/f95_b3.mjs';
+import { clipShot, openFn } from './clips95.mjs';
 import { yearAt } from './hud.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, caps, big, measure, GOLD, CYAN, INK, STEEL, COLD, AMBER, NIGHT, SUN, ROAD, roadAt, uOfYear } = K;
 const { sayLine, zoomAt, zr, zp } = B3;
-
-// the screen rect of one word of a quote card (same layout as K.quoteCard95)
-function quoteWord(Tm, id, word) {
-  const q = Tm.quote(id), ws = Tm.words.filter((w) => w.s >= q.start - .05 && w.s <= q.end + .05), n = ws.reduce((s, w) => s + w.w.length + 1, 0);
-  const size = n < 90 ? 74 : n < 150 ? 62 : 52, x = 700, w = 1080, lines = []; let cur = [], cw = 0;
-  for (const wd of ws) { const ww = measure(wd.w + ' ', size, true); if (cw + ww > w && cur.length) { lines.push(cur); cur = []; cw = 0; } cur.push(wd); cw += ww; } if (cur.length) lines.push(cur);
-  const lh = size * 1.22, y0 = Math.round(470 - (lines.length - 1) * lh / 2); let hit = null;
-  lines.forEach((ln, li) => { let xx = x; for (const wd of ln) { const ww = measure(wd.w, size, true); if (wd.w.toLowerCase().replace(/[^a-z]/g, '') === word) hit = [xx, y0 + li * lh - size * .82, ww, size * 1.05]; xx += measure(wd.w + ' ', size, true); } });
-  return { rect: hit || [1200, 500, 200, 70], plateY: y0 - size * .2, size };
-}
 
 export default async function c08(Tm, R) {
   // ================================================================ A the cold leitbild, lever 2
@@ -90,23 +81,23 @@ export default async function c08(Tm, R) {
     } };
 
   // ================================================================ D Nilekani → K2
-  const q2 = Tm.quote('K2'), QW = quoteWord(Tm, 'K2', 'backlash');
-  const D = { id: '6.06', out: { k: 'iris', lead: .45, dur: 1.05, pushA: .35, c: () => { const r = QW.rect; return [r[0] + r[2] / 2, r[1] + r[3] / 2, r[2] * .5]; } },
+  const q2 = Tm.clip('K2');
+  const D = { id: '6.06', out: { k: 'fn', lead: .55, dur: .8, fn: openFn([380, 262, 760]) },
     draw(ctx, t, s) {
-      const t7 = s.r('6.07'), k = sineIO(span(t, q2.start - .8, q2.start - .05)), qu = span(t, q2.start - .1, q2.start + .5);
+      const t7 = s.r('6.07'), k = 0;
       K.ground(ctx, t, { glow: [520, 460, 900, .38], stars: 40 });
-      // the name card (6.06) slides into the speaker plate of the quote card (K2)
-      const nx = lerp(420, 170, k), ny = lerp(470, QW.plateY, k), sz = lerp(86, 50, k), na = 1 - span(t, q2.start - .1, q2.start + .2);
+      // the name card (6.06); the clip K2 opens out of it (openFn)
+      const nx = 420, ny = 470, sz = 86, na = t < q2.start ? 1 : 0;
       if (na > 0) { ctx.save(); ctx.globalAlpha *= na; K.nameCard(ctx, 'Nandan Nilekani', 'CO-FOUNDER OF INFOSYS · ARCHITECT OF AADHAAR', nx, ny, span(t, s.a - .2, s.a + .7), { size: sz, sub: lerp(22, 18, k) }); ctx.restore(); }
       // 6.06 'built India's digital identity system': a rebuilt ID card draws in at the right, folds away before the quote
       B3.idCard(ctx, t, 1180 + K.drift(t, 3, 1), 330 + K.drift(t, 2, 3), 470, span(t, s.w('digital identity') - .4, s.w('digital identity') + 1.6), { a: 1 - span(t, q2.start - 1.0, q2.start - .3) });
       // 6.07 the context tag, folds away as the quote begins
       const tg = span(t, t7 - .15, t7 + .5) * (1 - span(t, q2.start - .6, q2.start - .1));
       if (tg > 0) { ctx.fillStyle = rgba(STEEL.lit, .7 * tg); ctx.fillRect(420, 600, 4, 64); caps(ctx, 'ASKED ABOUT ONE LAB AND THE U.S. MILITARY', 442, 624, tg, { size: 20, col: STEEL.lit, spacing: .16 }); caps(ctx, 'HE ANSWERED MORE BROADLY', 442, 656, span(t, s.w('answered') - .2, s.w('answered') + .4) * (tg > 0 ? 1 : 0), { size: 20, col: P.cream, spacing: .16 }); }
-      K.quoteCard95(ctx, t, s.T, 'K2', { u: qu });
-      // the warm word glows as the carrier approaches
-      const g = span(t, q2.end, s.b); if (g > 0) { const r = QW.rect; K.halo(ctx, r[0] + r[2] / 2, r[1] + r[3] / 2, r[2], .25 * g, rgba(AMBER.lit, 1), AMBER.core); }
     } };
+
+  // K2: the clip, full frame; it pulls back into the cold road map (6.08)
+  const Dk = clipShot(Tm, R, 'K2', '6.08', { into: [720, 400, 480] });
 
   // ================================================================ E the cold road map: expensive late → the receipt
   const MY = 640, X = (yr) => K.mapX(yr);
@@ -166,5 +157,5 @@ export default async function c08(Tm, R) {
       caps(ctx, 'AS ORDINARY AS A SPEED LIMIT', 760 + (GXf(2045.4) + tx - 760) * 1.45, y - 380, span(t, tO - .2, tO + .4), { size: 20, col: GOLD.lit, align: 'center', spacing: .22 });
     } };
 
-  return [A, B, C, D, E, G];
+  return [A, B, C, D, Dk, E, G];
 }

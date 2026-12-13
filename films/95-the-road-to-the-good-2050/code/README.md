@@ -7,7 +7,8 @@ Engine = film #81's (Canvas 2D via @napi-rs/canvas, every frame a pure function 
   tags → YOUR BILL; the kitchen table) · shot list `docs/shots.md` (from `tools/shots95.py`, one row = one sentence = one picture) ·
   `docs/BRIEF-builders.md` (B1/B2/B3 split, seams, checks).
 - Chunks `scenes/c01`–`c10` (c01 lead = the hook; c02–04 B1, c05–07 B2, c08–10 B3); `film.mjs` loads whichever exist. HUD (tag + year
-  counter) `scenes/hud.mjs`. Quote cards K4 / K1 / K5 / K2 (narrator reads the quote; no faces, no logos): `K.quoteCard95`.
+  counter) `scenes/hud.mjs`. Interview clips K4 / K1 / K5 / K2 (real footage since 13 Dec 2026; full-frame clip shots, ORIGINAL FOOTAGE tag,
+  lower third): `scenes/clips95.mjs`. Final: `tools/final.sh CLIPDIR` (audio/rerun.sh, clip frames, render, mux, burned subtitles, checks).
 - Kit: `lib/f95_kit.mjs` (road, road map, milestones, levers, switch cards, price tags, bill, year counter, kitchen table, council, parliament,
   2050 street, disc-head machines, quote cards, riders, gauges, net, charts, carriers) on `lib/base_kit.mjs` and `lib/f10_editorial.mjs`.
   Gallery: `node tools/kit95.mjs` → `/tmp/claude-0/f95/kit/` + `/tmp/claude-0/f95/kit.jpg`.

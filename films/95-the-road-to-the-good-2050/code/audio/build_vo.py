@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Film 95 'The Road to the Good 2050, Year by Year' · lay the VO takes on one timeline -> vo_master.wav (= vo_only.wav, no clip audio) + timing.json + slots.json.
-Template: Film 81 build_vo.py (segments.json from make_segments.py, word times from align_ps.py = pocketsphinx forced alignment + energy refinement;
-ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301).
-No interview clips: the four [CLIP Kx] lines are QUOTE CARDS read by the narrator (own take, segments.json 'card'). timing.json carries them twice:
-'quotes' [{id, take, start, end, speaker, text, source}] and in 'clips' as kind 'card' (kit.mjs T.clip('K4') / T.card('direction')). CARD_GAP s of air before and after a card take.
+"""Film 95 'The Road to the Good 2050, Year by Year' · lay the VO takes and the four interview clip slots on one timeline -> vo_master.wav (VO + clip audio)
++ vo_only.wav (VO alone, for mix.py) + timing.json + slots.json. Template: Film 81 build_vo.py (segments.json from make_segments.py, word times from align_ps.py =
+pocketsphinx forced alignment + energy refinement; ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301).
+CLIPS (13 Dec 2026, Jakob: real interview clips instead of quote cards): the four [CLIP Kx] takes of segments.json ('card': K4 Acemoglu · K1 Imas · K5 Suleyman ·
+K2 Nilekani) are NOT voiced any more: each becomes a slot of kind 'clip' (own time on the timeline, original sound), CLIP_IN s of air before and CLIP_OUT s after.
+A slot with <clipwav_dir>/<id>.wav (clips_wav.py) takes ITS duration; without it the slot is a SILENT PLACEHOLDER of CLIP_DUR (K4 6.6 · K1 12.7 · K5 10.0 · K2 11.1 s).
+Everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen: all recomputed here). QUOTE_CARDS=1 restores the old narrator quote cards.
+The lead-in sentences that name the speaker are their own takes and stay. The clip sound is matched to the voice's speech level (rms of the voiced samples).
 BREATH: extra air cut into a take at a sentence break (prev word | next word); every bare year marker ('Twenty forty.', 'Still twenty twenty-seven.') gets YEAR_BREATH automatically.
 The three mid-roll questions end their takes: the next take starts MIDROLL_GAP s later (picture cut). End: the film ends END_TAIL s after the LAST VO word (~1 s + the 15 s end screen).
-usage: build_vo.py <audio_dir> <wav_dir>   (vo-<id>.mp3 / vo-<id>.json in <wav_dir>/dl; wavs go to wav_dir; timing.json + slots.json go to audio_dir)"""
+usage: build_vo.py <audio_dir> <wav_dir> [clipwav_dir]   (vo-<id>.mp3 / vo-<id>.json in <wav_dir>/dl; wavs go to wav_dir; timing.json + slots.json go to audio_dir)"""
 import json, os, re, subprocess, sys
 import numpy as np
 A = sys.argv[1].rstrip('/'); WAV = sys.argv[2].rstrip('/') if len(sys.argv) > 2 else A; DL = WAV + '/dl'
@@ -15,14 +18,18 @@ SEG = json.load(open(f'{A}/segments.json'))
 LEAD, END_SCREEN = 0.6, 15.0
 END_TAIL = float(os.environ.get('END_TAIL', 16.0))   # seconds from the last VO word to the end of the film (END_SCREEN of it is the end screen)
 PAUSE, GAP_SUB, GAP_SECTION = 1.2, 0.75, 1.3
-CLIP_IN, CLIP_OUT = 0.7, 0.6
+CLIP_IN, CLIP_OUT = 0.9, 0.9   # air before / after a clip slot (the quote cards had 0.9 s too)
+CLIP_DUR = {'K4': 6.6, 'K1': 12.7, 'K5': 10.0, 'K2': 11.1}   # placeholder lengths = the source spans in faktenzettel.md
+QUOTE_CARDS = os.environ.get('QUOTE_CARDS') == '1'
+if not QUOTE_CARDS:   # the card takes become clip slots (the take's mp3 is not used)
+    SEG = [{'id': s['card'], 'sec': s['sec'], 'clip': True, 'dur': CLIP_DUR[s['card']], 'take': s['id'], 'speaker': s['speaker'], 'quote': s['quote'], 'source': s['source']} if s.get('card') else s for s in SEG]
 LEVELS = {'H': 'HOOK: the road to the good 2050, the street at the end, eight switches, which year decides, the first in 2027, no machine can throw one',
-          '1': '2027 SWITCH 1: the assistant on the kitchen table (K4 Acemoglu card), ads, the rule, its price, MID-ROLL 1',
-          '2': '2027 SWITCH 2: the net that switches itself on (three gauges, K1 Imas card), the price, insurance not forecast, India riders, Karnataka, subscribe 1',
+          '1': '2027 SWITCH 1: the assistant on the kitchen table (K4 Acemoglu clip), ads, the rule, its price, MID-ROLL 1',
+          '2': '2027 SWITCH 2: the net that switches itself on (three gauges, K1 Imas clip), the price, insurance not forecast, India riders, Karnataka, subscribe 1',
           '3': '2028-2030: the bubble bursts, 2029 the net switches on, 2030 a deadline, MID-ROLL 2',
           '4': '2030 SWITCHES 3-5: land before dividend, the public stake, someone independent must see inside',
-          '5': '2031-2035: the first stake pays out (K5 Suleyman card), 2032 nature, 2035 extreme poverty ends, the plate',
-          '6': '2036 THE ROAD NEXT TO OURS: no net, the door shut, radical right, K2 Nilekani card, expensive late, MID-ROLL 3',
+          '5': '2031-2035: the first stake pays out (K5 Suleyman clip), 2032 nature, 2035 extreme poverty ends, the plate',
+          '6': '2036 THE ROAD NEXT TO OURS: no net, the door shut, radical right, K2 Nilekani clip, expensive late, MID-ROLL 3',
           '7': '2038-2050 ARRIVAL + CLOSE: last villages, 2040, 2045, 2050 the kitchen table, who threw the switches, the bill, the cheapest year, subscribe 2, course, last line'}
 SAME_BLOCK = set()
 CARD_GAP = 0.9
@@ -64,7 +71,7 @@ def breathe(x, W, ins):
 t, secs, words, slots, clips, inputs, delays, missing = LEAD, {}, [], [], [], [], [], []
 prev = None
 for s in SEG:
-    if 'text' in s:
+    if not s.get('clip'):
         if prev:
             if prev[1].get('pause'): g = PAUSE
             elif prev[0] == 'slot': g = CLIP_OUT
@@ -97,7 +104,7 @@ for s in SEG:
         cw = f"{CW}/{s['id']}.wav"; ph = not os.path.exists(cw)
         d = s['dur'] if ph else round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cw])), 3)
         if prev and prev[0] == 'take': t += CLIP_IN
-        e = {'id': s['id'], 'kind': 'clip', 'sec': s['sec'], 'start': round(t, 3), 'end': round(t + d, 3), 'dur': d, 'under': False, 'placeholder': ph}
+        e = {'id': s['id'], 'kind': 'clip', 'sec': s['sec'], 'start': round(t, 3), 'end': round(t + d, 3), 'dur': d, 'under': False, 'placeholder': ph, **{k: s[k] for k in ('take', 'speaker', 'source') if k in s}}
         meta = f"{CW}/{s['id']}.json"   # clips_wav.py: the trim inside <ROOT>clips/<id>.mp4 (the picture uses the same in/out)
         if not ph and os.path.exists(meta): e.update({k: v for k, v in json.load(open(meta)).items() if k in ('file', 'file_in_s', 'file_out_s')})
         slots.append(e); clips.append({k: e[k] for k in ('id', 'kind', 'sec', 'start', 'end', 'under')})
@@ -106,7 +113,10 @@ for i in range(len(words) - 1):   # the 60-ms minimum word length must not run i
     if words[i]['e'] > words[i + 1]['s']: words[i]['e'] = round(max(words[i]['s'] + .02, words[i + 1]['s'] - .005), 3)
 cta = [s for s in SEG if s.get('cta')]
 vo_end = max(v['end'] for v in secs.values()); total = round(vo_end + END_TAIL, 3); end_start = round(total - END_SCREEN, 3)
-def srms(x): x = x[np.abs(x) > 1e-3]; return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
+def srms(x):
+    """speech level: rms of the 50-ms frames within 30 dB of the loudest frames (gates pauses, room tone, breaths), same measure for voice and clips"""
+    h = SR // 20; f = np.sqrt(np.mean(x[: len(x) // h * h].reshape(-1, h) ** 2, axis=1)) + 1e-9; d = 20 * np.log10(f)
+    k = f[d > np.percentile(d, 95) - 30]; return float(np.sqrt(np.mean(k ** 2)))
 N = int(total * SR); vo = np.zeros(N, np.float32)
 for x, d in zip(inputs, delays):
     s0 = int(round(d * SR)); n = min(len(x), N - s0); vo[s0:s0 + n] += x[:n]
@@ -115,7 +125,9 @@ for e in slots:   # clip sound at the voice's speech level, short fades (the cut
     f = f"{CW}/{e['id']}.wav"
     if not os.path.exists(f): print('no clip wav', f); continue
     x = dec(f)[:int(e['dur'] * SR)]; fi, fo = int(.01 * SR), int(.06 * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
-    x *= ref / srms(x); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
+    g = ref / srms(x); x *= g; pk = float(np.max(np.abs(x)))
+    if pk > .97: x *= .97 / pk   # mix.py's limiter does the rest
+    print(f"clip {e['id']}: gain {20 * np.log10(g):+.1f} dB to the voice's speech level"); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
 for name, buf in (('vo_only', vo), ('vo_master', full)):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', f'{WAV}/{name}.wav'], input=buf.astype(np.float32).tobytes(), check=True)
 levels = {}

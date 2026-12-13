@@ -3,7 +3,8 @@
 // S1 '5.01' the road map, counter 2031, SCENARIO · 2031     carrier: PORTAL into 2031 →
 // S2 '5.02' a first coin rolls from the data center into a mailbox · 5.03 the balance (coins vs a heart and a leaf), IS MONEY THE TEST?
 //                                                          carrier: IRIS out of the balance's pivot →
-// S3 '5.04' name card MUSTAFA SULEYMAN · CEO, MICROSOFT AI, PLENTY TO SELL → quote card K5 → 5.05 CAN WE MEASURE THAT? stays lit
+// S3 '5.04' name card MUSTAFA SULEYMAN · CEO, MICROSOFT AI, PLENTY TO SELL → the clip opens out of it → K5 THE INTERVIEW CLIP full frame
+//    (clips95.mjs) → pull back: S3 goes on from 5.05 (cont): CAN WE MEASURE THAT? stays lit
 //                                                          carrier: PORTAL into "measure" →
 // S4 '5.06' the forest from above, a cyan grid lies over it (measuring); boots at the forest edge (acting)   carrier: IRIS out of a crown →
 // S5 '5.07' SWITCH 6 (counter 2032) · 5.08 THE HARDEST DEADLINE · 5.09 a gas plant grows beside the data center, the strip runs into the
@@ -17,6 +18,7 @@
 //           hand-over: PORTAL into the road map's 2036 tick (c08 opens on the cold road, its horizon where the tick was)
 import * as K from '../lib/f95_kit.mjs';
 import * as B from '../lib/f95_b2.mjs';
+import { clipShot, openFn, cont } from './clips95.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, CYAN, INK, NIGHT, STEEL, AMBER, PAPER } = K;
 const { sayLine, zoomAt, zr, slotFn, mapBoard, mapWin, MAPY } = B;
 
@@ -44,20 +46,23 @@ export default async function c07(Tm, R) {
       K.question(ctx, 'But is money the test?', 960, 220, 76, span(t, t03 - .1, t03 + .9), { warm: 'test' });
     } };
 
-  // ================================================================ S3 Suleyman · quote card K5 · CAN WE MEASURE THAT?
-  const S3 = { id: '5.04', out: { k: 'portal', lead: .6, dur: 1.5, win: [760, 420, 480, 270] },
+  // ================================================================ S3 Suleyman → clip K5 · CAN WE MEASURE THAT?
+  const S3 = { id: '5.04', out: { k: 'fn', lead: .55, dur: .8, fn: openFn([150, 262, 760]) },
     draw(ctx, t, s) {
-      const q = s.T.quote('K5'), tPl = s.w('plenty to'), qu = span(t, q.start - .55, q.start + .1), nOut = span(t, q.start - 1.1, q.start - .6), qo = span(t, q.end + .15, q.end + .6), m = span(t, q.end + .55, q.end + 1.1);
+      const q = s.T.clip('K5'), tPl = s.w('plenty to'), qu = t >= q.start ? 1 : 0, nOut = t >= q.start ? 1 : 0, m = span(t, q.end + .55, q.end + 1.1);
       K.ground(ctx, t, { glow: [1300, 460, 900, .3 * (1 - qu * .5)], stars: 40 });
       K.machine(ctx, 1380, 450, 110, t, { a: span(t, s.a, s.a + .8) * (1 - nOut), think: .4 });
       const nu = span(t, s.a + .1, s.a + .9) * (1 - nOut);
       K.nameCard(ctx, 'Mustafa Suleyman', 'CEO, MICROSOFT AI', 200, 470, nu, { size: 72, sub: 24 });
       caps(ctx, 'PLENTY TO SELL', 202, 600, span(t, tPl - .1, tPl + .3) * (1 - nOut), { size: 24, col: GOLD.lit, spacing: .3 }) ;
-      K.quoteCard95(ctx, t, s.T, 'K5', { u: qu, out: qo, x: 800, w: 960 });
       caps(ctx, 'THE TEST', 960, 300, m * (1 - span(t, s.b - .5, s.b)), { size: 24, col: INK.sub, align: 'center', spacing: .3 });
       big(ctx, [['Can we ', 0], ['measure', .9], [' that?', 0]], 960, 520, 104, m, { align: 'center' });
       caps(ctx, 'HOLD HIM TO IT', 960, 640, span(t, s.w('Hold him') - .1, s.w('Hold him') + .3), { size: 24, col: GOLD.lit, align: 'center', spacing: .3 });
     } };
+
+  // K5: the clip, full frame; it pulls back into "Can we measure that?"; S3 goes on from 5.05 (cont) and portals into "measure" as before
+  const S3k = clipShot(Tm, R, 'K5', '5.05', { into: [720, 385, 480] });
+  const S3b = cont(S3, '5.05', R, Tm, { out: { k: 'portal', lead: .6, dur: 1.5, win: [760, 420, 480, 270] } });
 
   // ================================================================ S4 measuring gets cheap, acting stays human
   const S4 = { id: '5.06', out: { k: 'iris', lead: .5, dur: 1.4, c: [960, 300, 40] },
@@ -211,5 +216,5 @@ export default async function c07(Tm, R) {
         ctx.restore(); }
     } };
 
-  return [S1, S2, S3, S4, S5, S6, S7, S8, S9];
+  return [S1, S2, S3, S3k, S3b, S4, S5, S6, S7, S8, S9];
 }

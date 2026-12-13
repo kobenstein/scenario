@@ -1,74 +1,123 @@
 {
- "duration": 693.89,
+ "duration": 699.584,
  "end_screen": {
-  "start": 678.89,
+  "start": 684.584,
   "dur": 15.0,
-  "end": 693.89,
+  "end": 699.584,
   "call": "t34",
-  "call_start": 652.63,
-  "call_end": 663.03,
+  "call_start": 658.324,
+  "call_end": 668.724,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t13": {
-   "start": 280.23,
-   "end": 289.39
+   "start": 281.401,
+   "end": 290.561
   },
   "t34": {
-   "start": 652.63,
-   "end": 663.03
+   "start": 658.324,
+   "end": 668.724
   }
  },
- "slots": [],
- "clips": [
+ "slots": [
   {
    "id": "K4",
-   "take": "t03",
-   "kind": "card",
+   "kind": "clip",
    "sec": "1",
-   "start": 65.53,
-   "end": 70.46,
-   "under": true,
+   "start": 65.48,
+   "end": 70.41,
+   "dur": 4.93,
+   "under": false,
+   "placeholder": false,
+   "take": "t03",
    "speaker": "Daron Acemoglu",
-   "text": "There isn't a single direction of AI We have to shape that direction.",
-   "source": "zAvOo4FrZMI 00:21:17.9–00:21:24.5"
+   "source": "zAvOo4FrZMI 00:21:17.9–00:21:24.5",
+   "file": "K4.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 4.93
   },
   {
    "id": "K1",
-   "take": "t08",
-   "kind": "card",
+   "kind": "clip",
    "sec": "2",
-   "start": 181.15,
-   "end": 192.81,
-   "under": true,
+   "start": 181.01,
+   "end": 193.981,
+   "dur": 12.971,
+   "under": false,
+   "placeholder": false,
+   "take": "t08",
    "speaker": "Alex Imas",
-   "text": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this.",
-   "source": "XIuZWuY_MB0 00:38:23.9–00:38:36.6"
+   "source": "XIuZWuY_MB0 00:38:23.9–00:38:36.6",
+   "file": "K1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 12.971
   },
   {
    "id": "K5",
-   "take": "t21",
-   "kind": "card",
+   "kind": "clip",
    "sec": "5",
-   "start": 423.83,
-   "end": 431.84,
-   "under": true,
+   "start": 424.901,
+   "end": 434.288,
+   "dur": 9.387,
+   "under": false,
+   "placeholder": false,
+   "take": "t21",
    "speaker": "Mustafa Suleyman",
-   "text": "The test of technology is, does it in aggregate improve human well-being and reduce suffering, and can we measure that?",
-   "source": "H43e72-2aAs 00:27:16.1–00:27:26.1"
+   "source": "H43e72-2aAs 00:27:16.1–00:27:26.1",
+   "file": "K5.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.387
   },
   {
    "id": "K2",
-   "take": "t27",
-   "kind": "card",
+   "kind": "clip",
    "sec": "6",
-   "start": 523.86,
-   "end": 531.67,
-   "under": true,
+   "start": 526.228,
+   "end": 537.364,
+   "dur": 11.136,
+   "under": false,
+   "placeholder": false,
+   "take": "t27",
    "speaker": "Nandan Nilekani",
-   "text": "We have to bring AI to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash.",
-   "source": "xQSsRdryzQA 00:21:22.9–00:21:34.0"
+   "source": "xQSsRdryzQA 00:21:22.9–00:21:34.0",
+   "file": "K2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 11.136
+  }
+ ],
+ "clips": [
+  {
+   "id": "K4",
+   "kind": "clip",
+   "sec": "1",
+   "start": 65.48,
+   "end": 70.41,
+   "under": false
+  },
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "2",
+   "start": 181.01,
+   "end": 193.981,
+   "under": false
+  },
+  {
+   "id": "K5",
+   "kind": "clip",
+   "sec": "5",
+   "start": 424.901,
+   "end": 434.288,
+   "under": false
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "6",
+   "start": 526.228,
+   "end": 537.364,
+   "under": false
   }
  ]
 }

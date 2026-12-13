@@ -2,7 +2,7 @@
 """timing.json -> subtitles.srt + subtitles.ass (one line, bottom, phrase by phrase).
 usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters.
-Film 95 (from 81 / 90 / 79 v2): no clips, the quote cards K4/K1/K5/K2 are narrator takes and get normal word cues; plain Inter, cream (#F3EFE2); the clips (C1 · C2 · C5) from clips.json cues (clips_json.py; spread over the slot while it is a placeholder, aligned on the real cut) (wording checked by transcription of the cut,
+Film 95 (from 81 / 90 / 79 v2): the interview clips K4/K1/K5/K2 get the speaker's exact words from clips.json (clips_cfg.json cues); plain Inter, cream (#F3EFE2); the clips (C1 · C2 · C5) from clips.json cues (clips_json.py; spread over the slot while it is a placeholder, aligned on the real cut) (wording checked by transcription of the cut,
 cue times from a forced alignment of the cut clip, clips_json.py); figures as digits. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'

@@ -8,7 +8,7 @@ import { finish } from '../lib/f10_editorial.mjs';
 import { timing } from '../lib/kit.mjs';
 import { TIMING } from '../film.mjs';
 const dir = process.argv[2] || '/tmp/claude-0/f95/kit'; fs.mkdirSync(dir, { recursive: true });
-const { W, H, P } = K, t = 7.3, Tm = timing(TIMING), qK1 = Tm.quote('K1');
+const { W, H, P } = K, t = 7.3, Tm = timing(TIMING), qK1 = Tm.quote('K1') || Tm.clip('K1') || { end: 0 };   // since the real clips the timing has no quote cards (gallery tile stays empty)
 const pages = {
   '01-road': (c) => { K.roadView(c, t, { sun: .65, milestones: 1, levers: 1, throws: [1, 1, 0, 0, 0, 0, 0, 0], lit: [1, .4, .4, .4, .4, .4, .4, .4], you: { u: .1, h: 150, dx: -90 } }); K.caps(c, 'roadView · sun .65 · milestones · levers', 110, 160, 1); },
   '02-road-cold': (c) => { K.roadView(c, t, { cold: 1, sun: .4, milestones: 1, levers: 1 }); K.caps(c, 'roadView · cold 1 (2036, the road next to ours)', 110, 160, 1); },
