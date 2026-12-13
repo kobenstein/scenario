@@ -34,6 +34,23 @@ export const TAGS = [
   ['C2b', '', ''],
   ['F.08', 'SCENARIO · 2050', 'sub'],
   // B3 (c08-c10)
+  ['F.10', 'TAX FOUNDATION · FORTUNE · 5 JUN 2026', 'gold'],
+  ['F.11', 'SCENARIO · IF WE GET A.I. RIGHT', 'sub'],
+  ['F.16', 'SCENARIO · MARCH 2050', 'sub'],
+  ['G.01', 'SCENARIO · IF WE NEVER DECIDE', 'sub'],
+  ['G.05', 'SCENARIO · THE GOOD VERSION', 'sub'],
+  ['G.10', 'TODAY', 'cream'],
+  ['G.12', 'LATER', 'cream'],
+  ['G.13', 'NORWAY · NBIM · 10 JUN 2026', 'gold'],
+  ['C2c', '', ''],
+  ['G.14', 'THREE ASKS', 'sub'],
+  ['T.01', 'THE NEXT 12 MONTHS', 'cream'],
+  ['T.03', 'CNBC · 1 DEC 2026', 'gold'],
+  ['T.05', 'YOUR AREA · TODAY', 'cream'],
+  ['T.08', 'U.S. CONGRESS · 2026', 'gold'],
+  ['T.10', 'SCENARIO · 2050', 'sub'],
+  ['T.13', 'THE GOOD TAKEOFF', 'cream'],
+  ['T.19', 'SCENARIO · MARCH 2050', 'sub'],
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
 export function drawHud(ctx, t, Tm, R) {
