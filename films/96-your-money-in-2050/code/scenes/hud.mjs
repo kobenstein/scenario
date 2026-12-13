@@ -15,6 +15,24 @@ export const TAGS = [
   ['H.18', 'SCENARIO · 2050', 'sub'],
   // B1 (c02-c04): add your tags below, in film order (e.g. ['A.01', 'SCENARIO · THE GOOD VERSION', 'sub'], ['A.02', 'TODAY', 'cream'], ['C4b', '', ''])
   // B2 (c05-c07)
+  ['D.01', 'THE OBJECTION', 'cream'],
+  ['D.02', 'X POST · 5 JUN 2026', 'gold'],
+  ['D.03', 'U.S. SENATE · S. 4825 · 18 JUN 2026', 'gold'],
+  ['C4a', '', ''],
+  ['D.05', 'HOW A SHARE COULD WORK', 'sub'],
+  ['D.14', 'SCENARIO · 2050', 'sub'],
+  ['E.03', 'FRANCE · FACK, 2006', 'gold'],
+  ['E.04', 'SCENARIO · 2050', 'sub'],
+  ['E.06', 'KENYA · EGGER ET AL., NOV 2022', 'gold'],
+  ['E.09', 'HOW RENT CAN STAY SMALL', 'sub'],
+  ['E.11', 'DENMARK · DANMARKS STATISTIK, DEC 2025', 'gold'],
+  ['E.13', 'SWITZERLAND · EGK / BAFU, 2026', 'gold'],
+  ['E.16', 'SCENARIO · 2050', 'sub'],
+  ['F.03', 'TODAY', 'cream'],
+  ['F.04', 'ALASKA · SEP 2026', 'gold'],
+  ['F.05', 'NORWAY · FINANS NORGE, 7 OCT 2026', 'gold'],
+  ['C2b', '', ''],
+  ['F.08', 'SCENARIO · 2050', 'sub'],
   // B3 (c08-c10)
 ];
 const COL = { crim: CRIM.hot, cream: P.cream, gold: P.halo0, sub: INK.sub };
