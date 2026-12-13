@@ -1,0 +1,68 @@
+What has to happen between now and 2050 for artificial intelligence to make life better for everyone? We drive the road year by year, from 2027 to 2050, and stop at eight switches: when each one has to be thrown, who throws it, what it costs and what the first step is. The earlier we decide, the cheaper it gets.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, which had no editorial input. Google, which appears in this film, invests in Anthropic. The years after today are a scenario, not a forecast. Facts as of Dec 12, 2026.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice, which also reads the quotes on screen; each quote is credited below. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 The road to the good 2050
+0:50 2027: an AI that works for you
+2:09 2027: a net that switches itself on
+4:50 2028 to 2030: two hard years and a deadline
+5:45 2030: land, a share, control
+6:50 2031 to 2035: nature, a floor, the plate
+8:14 2036: the road next to ours
+9:09 2038 to 2050: arrival and your bill
+10:31 The cheapest year
+
+Which switch would you throw first? Tell us below.
+
+SOURCES
+
+Where we stand
+• Yale Budget Lab, Dec 2026: https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market
+• Challenger, Nov 2026: https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/
+• US unemployment, FRED: https://fred.stlouisfed.org/series/UNRATE
+• Labor share, FRED: https://fred.stlouisfed.org/series/PRS85006173
+
+Switch 1: an AI that works for you
+• OpenAI, ads test: https://openai.com/index/testing-ads-in-chatgpt/
+• OpenAI, ads approach: https://openai.com/index/our-approach-to-advertising-and-expanding-access/
+• Pew, teens and AI: https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/
+• Australia, minimum age: https://www.infrastructure.gov.au/media-communications/internet/online-safety/social-media-minimum-age
+
+Switch 2: a net that switches itself on
+• NBER: https://www.nber.org/papers/w32487
+• India, national board: https://newsonair.gov.in/govt-notifies-constitution-of-national-social-security-board-for-unorganised-gig-platform-workers/
+• Karnataka welfare fee: https://www.scconline.com/blog/post/2026/02/18/karnataka-government-notifies-gig-workers-welfare-fee-mandatory/
+• Karnataka High Court: https://www.livelaw.in/high-court/karnataka-high-court/karnataka-high-court-refuses-to-stay-state-gig-workers-act-asks-platforms-to-deposit-welfare-fund-with-court-539865
+• Riders' strike: https://www.thequint.com/news/breaking-news/gig-workers-nationwide-strike-disrupts-delivery-services
+• Record orders: https://inc42.com/buzz/delivery-platforms-log-record-festive-orders-despite-gig-workers-strike/
+
+Switches 3 to 5: land, a share, control
+• Knoll, Schularick, Steger, AER 2017: https://www.aeaweb.org/articles?id=10.1257/aer.20150501
+• Baden-Württemberg land tax: https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/baden-wuerttembergisches-grundsteuermodell-bestaetigt
+• Federal Fiscal Court: https://www.lto.de/recht/nachrichten/n/bfh-iir2624-iir2724-grundsteuer-baden-wuerttember-rechtmaessig
+• New York RAISE Act: https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models
+
+Switches 6 to 8: nature, a floor, the plate
+• EIA, power plant ages: https://www.eia.gov/todayinenergy/detail.php?id=64604
+• World Bank, poverty: https://www.worldbank.org/ext/en/topic/poverty
+• OECD, aid 2025: https://www.oecd.org/en/about/news/press-releases/2026/04/international-aid-fell-sharply-in-2025-says-oecd.html
+• Poore & Nemecek, Science 2018: https://josephpoore.com/Science%20360%206392%20987%20-%20Accepted%20Manuscript.pdf
+• Our World in Data: https://ourworldindata.org/land-use-diets
+
+The road next to ours
+• Anelli, Colantone, Stanig, PNAS 2021: https://pubmed.ncbi.nlm.nih.gov/34799451/
+
+QUOTES (read by the narrator)
+• Daron Acemoglu, Nobel laureate in economics, with Sinead Bovell: https://www.youtube.com/watch?v=zAvOo4FrZMI
+• Alex Imas, Google DeepMind: https://www.youtube.com/watch?v=XIuZWuY_MB0
+• Mustafa Suleyman, Microsoft AI, with Yuval Noah Harari: https://www.youtube.com/watch?v=H43e72-2aAs
+• Nandan Nilekani, Infosys co-founder, Observer Research Foundation: https://www.youtube.com/watch?v=xQSsRdryzQA
+
+#AI #future #2050
