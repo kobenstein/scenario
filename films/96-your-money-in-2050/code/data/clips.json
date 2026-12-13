@@ -1,0 +1,35 @@
+{
+ "_": "Film 96 clip slots (order in the film: C4b, C4a, C2b, C2c; slot lengths from audio/timing.json). mode 'footage' = original footage frames ($F96CLIPS/<id>/f00001.jpg …, 30 fps 1280x720; a PLACEHOLDER plate while they are missing) · mode 'card' = clip unavailable: a quote card in the same slot (only with a verified quote). Lower third: NAME · ROLE (line 2) · ORIGINAL FOOTAGE (SRC · DATE). quote = wording AS HEARD (skript/faktencheck.md §4 Clip-Check: C4b official transcript, C4a/C2b/C2c machine transcripts, all word-identical). Roles and dates per faktencheck.md §1 (required on-screen changes, 12.12.2026).",
+ "C4b": {
+  "mode": "footage",
+  "name": "Tyler Cowen",
+  "role": "Economist, George Mason University",
+  "date": "Jan 2025",
+  "src": "Dwarkesh Podcast",
+  "quote": "They'll be smart and they'll be conscientious, that I strongly believe. I think they will boost the rate of economic growth by something like half a percentage point a year. Over 30-40 years, that's an enormous difference. It will transform the entire world."
+ },
+ "C4a": {
+  "mode": "footage",
+  "name": "David Sacks",
+  "role": "Co-chair, President's Council of Advisors on Science and Technology · former White House A.I. & crypto czar",
+  "date": "13 Jun 2026",
+  "src": "All-In Podcast",
+  "quote": "However, I do have sympathy for where it's coming from, and I understand and could support some sort of more voluntary means of allowing the public to participate in this."
+ },
+ "C2b": {
+  "mode": "footage",
+  "name": "Jens Stoltenberg",
+  "role": "Norway's Finance Minister",
+  "date": "10 Jun 2026",
+  "src": "NBIM · In Good Company",
+  "quote": "it was extremely controversial that we didn't spend more because then 3% of a small fund was not a big amount of money. Now 3% of big fund is a big amount of money"
+ },
+ "C2c": {
+  "mode": "footage",
+  "name": "Jens Stoltenberg",
+  "role": "Norway's Finance Minister",
+  "date": "10 Jun 2026",
+  "src": "NBIM · In Good Company",
+  "quote": "This is not luck. This is political decisions that enable the fund to become so big."
+ }
+}
