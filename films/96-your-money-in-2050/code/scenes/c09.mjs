@@ -18,14 +18,21 @@ import { clipPlate } from './clips.mjs';
 import { glowLine, cutPts, qbez, ptAt, arrow, shareCard, askCard, ruleSheet, RULE, veil, qmark } from '../lib/f96_b3.mjs';
 const { P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, bump, big, caps, GOLD, CYAN, INK, PAPER, STMT, SINK, LOSS } = K;
 
-export const CARDS = [{ x: 500, y: 480 }, { x: 960, y: 480 }, { x: 1420, y: 480 }];
+export // an even iris: the circle grows at a steady, eased rate (no exponential burst over the bright paper), B unscaled inside it
+function irisEven(ctx, u, [cx, cy, r0], dA, dB) {
+  const e = sineIO(clamp(u)), R = Math.hypot(Math.max(cx, 1920 - cx), Math.max(cy, 1080 - cy)) * 1.02, r = lerp(r0, R, e), z = 1 + .08 * e;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); dA(ctx); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); dB(ctx); ctx.restore();
+  if (e < .98) { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .8 * (1 - e)); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }
+}
+const CARDS = [{ x: 500, y: 480 }, { x: 960, y: 480 }, { x: 1420, y: 480 }];
 export const CARD_W = 420, CARD_H = 300;
 const ASKS = ['DECIDE WHILE THE SUMS STILL LOOK SMALL', 'SHARE WITH PEOPLE WHO NEVER TOUCHED A.I.', 'LEAVE THE FUND ALONE IN HARD YEARS'];
 
 export default async function c09(Tm, R) {
   const G = K.stmtGeom(STMT), rows = G.rows;
   // ================================================================ S1 the darker statement → YES → four lines → the share
-  const S1 = { id: 'G.01', pre: .35, out: { k: 'portal', lead: .6, dur: 1.4, win: [rows.share.bx + rows.share.bw * .22 - 71, rows.share.y + rows.share.h / 2 - 40, 142, 80], radius: 8, fadeTo: .25 },
+  const S1 = { id: 'G.01', pre: .35, out: { k: 'fn', lead: .8, dur: 2, fn: (ctx, u, dA, dB) => irisEven(ctx, u, [rows.share.bx + rows.share.bw * .44, rows.share.by + rows.share.bh / 2, 22], dA, dB) },   // opens out of the glowing tip of the share bar
     draw(ctx, t, s) {
       const tEats = s.w('eats'), tWage = s.w('wage'), tGains = s.w('gains'), tOwns = s.w('owns'), r04 = s.r('G.04'), tTotal = s.w('total'), r05 = s.r('G.05'), tYes = s.w('yes'),
         r06 = s.r('G.06'), tCheck = s.w('check'), tFour = s.w('four'), tSm = s.w('smaller'), tAc = s.w('account that'), tSh = s.w('share that'), tRe = s.w('rent that'),

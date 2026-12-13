@@ -31,7 +31,7 @@ const GRID = { x: 1060, y: 330, gap: 46 }, PICK = 55, pickXY = [GRID.x + (PICK %
 
 export default async function c10(Tm, R) {
   // ================================================================ S1 three chances · the unclaimed accounts
-  const S1 = { id: 'T.01', pre: .35, out: { k: 'portal', lead: .6, dur: 1.4, win: win16(IDX[1]), radius: 10, fadeTo: .25 },
+  const S1 = { id: 'T.01', pre: .35, out: { k: 'iris', lead: .6, dur: 1.4, c: [IDX[1].x, IDX[1].y, 40] },   // opens out of index card 2
     draw(ctx, t, s) {
       const a = s.a, r01 = s.r('T.01'), tMonths = s.w('months'), r02 = s.r('T.02'), tCheck = s.w('check'), tUn = s.w('unclaimed'), r03 = s.r('T.03'), tDell = s.w('Dell'),
         tBil = s.w('billions'), tNine = s.w('nine'), tCl = s.w('claimed'), r04 = s.r('T.04'), tFree = s.w('free'), tName = s.w('name');
