@@ -1,0 +1,221 @@
+{
+ "_comment": "Film 79 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C4b",
+   "kind": "clip",
+   "speaker": "Tyler Cowen",
+   "role": "Economist, George Mason University",
+   "source": "Dwarkesh Podcast",
+   "url": "https://www.youtube.com/watch?v=GT_sXIUJPUo",
+   "src_start": "0:06:54",
+   "src_end": "0:07:08",
+   "lower_third": "Tyler Cowen · Dwarkesh Podcast",
+   "file": "C4b-cowen.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 12.6,
+   "slot_start": 139.24,
+   "slot_end": 151.84,
+   "sec": "B",
+   "transcript": "They'll be smart and they'll be conscientious, that I strongly believe. I think they will boost the rate of economic growth by something like half a percentage point a year. Over 30-40 years, that's an enormous difference. It will transform the entire world.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "They'll be smart and"
+    ],
+    [
+     0.7,
+     "they'll be conscientious,"
+    ],
+    [
+     1.59,
+     "that I strongly believe."
+    ],
+    [
+     3.47,
+     "I think they will boost the rate"
+    ],
+    [
+     4.78,
+     "of economic growth by something"
+    ],
+    [
+     6.12,
+     "like half a percentage point"
+    ],
+    [
+     7.4,
+     "a year."
+    ],
+    [
+     8.23,
+     "Over 30-40 years,"
+    ],
+    [
+     9.09,
+     "that's an enormous difference."
+    ],
+    [
+     10.26,
+     "It will transform"
+    ],
+    [
+     10.92,
+     "the entire world."
+    ]
+   ],
+   "cue_end": 12.75
+  },
+  {
+   "id": "C4a",
+   "kind": "clip",
+   "speaker": "David Sacks",
+   "role": "Co-chair, PCAST · former White House A.I. & crypto czar",
+   "source": "All-In Podcast",
+   "url": "https://www.youtube.com/watch?v=gH4FTjDm9FQ",
+   "src_start": "0:39:39",
+   "src_end": "0:39:50",
+   "lower_third": "David Sacks · All-In Podcast",
+   "file": "C4a-sacks.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.0,
+   "slot_start": 277.44,
+   "slot_end": 288.44,
+   "sec": "D",
+   "transcript": "However, I do have sympathy for where it's coming from, and I understand and could support some sort of more voluntary means of allowing the public to participate in this.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.23,
+     "However, I do have sympathy"
+    ],
+    [
+     1.92,
+     "for where it's coming from,"
+    ],
+    [
+     3.08,
+     "and I understand and could support"
+    ],
+    [
+     5.75,
+     "some sort of more voluntary means"
+    ],
+    [
+     9.08,
+     "of allowing the public"
+    ],
+    [
+     9.96,
+     "to participate in this."
+    ]
+   ],
+   "cue_end": 11.27
+  },
+  {
+   "id": "C2b",
+   "kind": "clip",
+   "speaker": "Jens Stoltenberg",
+   "role": "Norway's Finance Minister",
+   "source": "NBIM · In Good Company",
+   "url": "https://www.youtube.com/watch?v=pwkIyWbE140",
+   "src_start": "0:08:25",
+   "src_end": "0:08:38",
+   "lower_third": "Jens Stoltenberg · NBIM",
+   "file": "C2b-stoltenberg.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 12.56,
+   "slot_start": 439.95,
+   "slot_end": 452.51,
+   "sec": "F",
+   "transcript": "It was extremely controversial that we didn't spend more, because then 3% of a small fund was not a big amount of money. Now 3% of big fund is a big amount of money.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "It was extremely controversial"
+    ],
+    [
+     3.13,
+     "that we didn't spend more,"
+    ],
+    [
+     5.14,
+     "because then 3% of a small fund"
+    ],
+    [
+     6.69,
+     "was not a big amount of money."
+    ],
+    [
+     9.08,
+     "Now 3% of big fund"
+    ],
+    [
+     10.61,
+     "is a big amount of money."
+    ]
+   ],
+   "cue_end": 12.84
+  },
+  {
+   "id": "C2c",
+   "kind": "clip",
+   "speaker": "Jens Stoltenberg",
+   "role": "Norway's Finance Minister",
+   "source": "NBIM · In Good Company",
+   "url": "https://www.youtube.com/watch?v=pwkIyWbE140",
+   "src_start": "0:08:11",
+   "src_end": "0:08:17",
+   "lower_third": "Jens Stoltenberg · NBIM",
+   "file": "C2c-stoltenberg.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.6,
+   "slot_start": 550.42,
+   "slot_end": 555.02,
+   "sec": "G",
+   "transcript": "This is not luck. This is political decisions that enable the fund to become so big.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.13,
+     "This is not luck."
+    ],
+    [
+     0.87,
+     "This is political decisions"
+    ],
+    [
+     2.43,
+     "that enable the fund"
+    ],
+    [
+     3.71,
+     "to become so big."
+    ]
+   ],
+   "cue_end": 4.79
+  }
+ ]
+}

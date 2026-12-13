@@ -1,0 +1,41 @@
+{
+ "_comment": "Film 96 Lyria 3.5 prompts (google/lyria-3.5 via fal), recipe as Film 87. Prompt sent = style + ' A <len> track. ' + mood. Vocals stem removed with fal-ai/demucs (htdemucs, stems=[vocals], wav) + strip_vocals.py.",
+ "style": "Instrumental underscore for a calm, mystical, hopeful-but-honest documentary about artificial intelligence and money in the year 2050: a monthly statement whose lines fill in one by one, a quiet sense of a fair future being built line by line. Deep slow evolving drones, wide soft pads in long chords, sparse felt piano notes with long decay and soft reverb, glass harmonica and bowed glass tones, faint airy shimmer, a soft warm cello now and then. Slow, patient, thoughtful and mysterious, never horror, no scary stingers, no risers, no drops. No drums, no percussion, no beat, no pulse, no ticking, no impacts. Purely instrumental: no choir, no voices, no humming, no lyrics, no words, no singing, no spoken voice. Not epic, not trailer, not triumphant. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:00",
+   "mood": "the hook: a statement opens in the year 2050, a handful of lines appear; a low drone from the first second, one high glass tone, single piano notes like numbers appearing, a calm stillness with a quiet question in it; steady, no build-up"
+  },
+  "M1": {
+   "chapter": "A+B",
+   "len": "1:50",
+   "mood": "calm reflective section: slowly turning pad chords, a gentle repeating three-note felt piano figure with long gaps, soft glass shimmer, a warm low drone underneath; cool, thoughtful, a little curious, steady"
+  },
+  "M2": {
+   "chapter": "C",
+   "len": "1:45",
+   "mood": "the share line: a small Brazilian city paying its people from oil, public money turned into shares, workers who owned a stake; the drone lightens into open fifths, soft glass harmonica, a slow piano motif that rises a little and rests, a hint of hope, still cool and mysterious"
+  },
+  "M3": {
+   "chapter": "D",
+   "len": "1:05",
+   "mood": "the objection and the four tests: a careful, grave weighing; darker, long suspended chords that do not resolve, sparse minor piano notes, a low cello line; patient and serious"
+  },
+  "M4": {
+   "chapter": "E+S",
+   "len": "1:40",
+   "mood": "the minus line, rent, and how land taxes and shared refunds keep it small: grounded and steady, low drone, slow felt piano, bowed glass, a gentle steadiness that warms slightly toward the end"
+  },
+  "M5": {
+   "chapter": "F",
+   "len": "1:35",
+   "mood": "the total, not yet enough; Norway saving for decades; a timeline from 2030 to 2050: focused and quietly determined, a low drone with a slowly rising pad, sparse clear piano notes, soft bowed glass; attention, not excitement"
+  },
+  "M6": {
+   "chapter": "G+T",
+   "len": "2:45",
+   "mood": "the answer and the ending: starts cool and focused, then in the second half the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a thread of resolve, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}

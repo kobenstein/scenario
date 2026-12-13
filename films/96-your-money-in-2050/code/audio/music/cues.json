@@ -1,0 +1,54 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "H hook"
+ },
+ {
+  "f": "M1",
+  "from_word": "In the good version, your wage",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "A wage + B account (C4b ducked)"
+ },
+ {
+  "f": "M2",
+  "from_word": "So who would pay you a share",
+  "dt": 2.0,
+  "fin": 2.0,
+  "note": "C share, after MID-ROLL 1"
+ },
+ {
+  "f": "M3",
+  "from_word": "But doesn't that hand",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "D objection (C4a ducked)"
+ },
+ {
+  "f": "M4",
+  "from_word": "The next line on your statement has a minus",
+  "dt": -0.8,
+  "fin": 2.0,
+  "note": "E rent + S subscribe 1, after MID-ROLL 2"
+ },
+ {
+  "f": "M5",
+  "from_word": "Which leaves the total.",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "F the total (C2b ducked)"
+ },
+ {
+  "f": "M6",
+  "from_word": "Then the share line stays blank.",
+  "dt": -0.8,
+  "fin": 2.0,
+  "fade_end": {
+   "start_before_end": 16.0,
+   "to_before_end": 1.5
+  },
+  "note": "G + T, after MID-ROLL 3; fades over the end screen"
+ }
+]

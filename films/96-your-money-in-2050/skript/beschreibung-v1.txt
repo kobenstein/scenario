@@ -1,0 +1,51 @@
+What will your pay statement look like in 2050 if we get A.I. right? A wage for fewer hours, an account that grew with you, a share of what the machines earn, and a minus line for rent that stays small. Every line already exists somewhere today, from Maricá in Brazil to Norway's fund. A.I. can fill in the numbers. But we have to write the lines.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+CHAPTERS
+0:00 Payday 2050: your statement
+0:56 Line 1: your wage
+1:34 Line 2: your account
+2:38 Line 3: your share
+4:18 Doesn't that hand the state too much power?
+5:21 The minus line: rent
+6:49 The total: is it enough?
+8:19 If we never decide
+9:28 Three things you can do in the next 12 months
+10:33 Payday 2050
+
+SOURCES
+Two-thirds of federal revenue comes from labor (RAND, Aug 2026): https://www.rand.org/pubs/perspectives/PEA4392-3.html
+Federal revenue "highly vulnerable" if AI replaces labor (RAND): https://www.rand.org/pubs/research_reports/RRA4980-1.html
+Taxing AI: alternative approaches (CRS, Nov 2026): https://www.congress.gov/crs-product/R49520
+$1,000 seed for children's accounts (26 U.S.C. § 6434): https://www.law.cornell.edu/uscode/text/26/6434
+Accounts invested in US index funds (26 U.S.C. § 530A): https://www.law.cornell.edu/uscode/text/26/530A
+The account must be claimed to get the $1,000 (U.S. Treasury): https://home.treasury.gov/news/press-releases/sb0642
+Dell gifts, over 90% unclaimed (CNBC, Dec 1, 2026): https://www.cnbc.com/2026/12/01/trump-accounts-unclaimed-donations.html
+About 72 million accounts (CNBC, Dec 11, 2026): https://www.cnbc.com/2026/12/11/anthropic-trump-accounts.html
+Maricá's basic income: https://www.marica.rj.gov.br/noticia/prefeitura-de-marica-orienta-familias-apos-revisao-da-renda-basica-de-cidadania
+US stake in Intel: https://www.engadget.com/big-tech/the-us-government-is-taking-a-10-percent-stake-in-intel-205047622.html
+Data center tax breaks (Virginia): https://rga.lis.virginia.gov/Published/2026/RD40
+CoolIT employee payout: https://fortune.com/2026/03/29/kkr-coolit-checks-employee-ownership-payout-private-equity/
+Bridgewater on a token levy: https://www.bridgewater.com/research-and-insights/our-thoughts-on-what-is-likely-the-most-important-policy-decision-of-our-lifetime
+David Sacks on X (Jun 5, 2026): https://x.com/DavidSacks/status/2062945826935284011
+S. 4825, American A.I. Sovereign Wealth Fund Act: https://www.govinfo.gov/content/pkg/BILLS-119s4825is/html/BILLS-119s4825is.htm
+Housing benefits and rents in France (Fack, 2006): https://ideas.repec.org/a/eee/labeco/v13y2006i6p747-771.html
+Cash transfers in Kenya (Egger et al., 2022): https://par.nsf.gov/servlets/purl/10445626
+Denmark land tax (Danmarks Statistik): https://www.dst.dk/nyt/50054
+Swiss CO2 + VOC refund 2026: https://www.egk.ch/egk/downloads/ipr/merkblatt_umweltabgaben_2026_de.pdf
+Alaska dividend 2026: https://alaskabeacon.com/2026/09/30/permanent-fund-dividends-will-be-distributed-to-alaskans-starting-this-week/
+Norway's oil money in the 2027 budget: https://www.finansnorge.no/artikler/2026/10/oljepengebruk-som-forventet/
+Tax Foundation on an AI tax: https://fortune.com/2026/06/05/sam-altman-vinod-khosla-ai-tax-wrong-tax-foundation/
+H.R. 10044, AI Tax and Work Protection Act: https://www.govinfo.gov/content/pkg/BILLS-119hr10044ih/html/BILLS-119hr10044ih.htm
+Child account growth: $1,000 × 1.05^65 ≈ $23,840 (assumes 5% a year after inflation, no further deposits).
+
+ORIGINAL FOOTAGE: Tyler Cowen on the Dwarkesh Podcast (Jan 9, 2025): https://www.youtube.com/watch?v=GT_sXIUJPUo · David Sacks on the All-In Podcast (Jun 13, 2026): https://www.youtube.com/watch?v=gH4FTjDm9FQ · Jens Stoltenberg on "In Good Company" by Norges Bank Investment Management (Jun 10, 2026): https://www.youtube.com/watch?v=pwkIyWbE140. Used for commentary and education.
+
+Disclosure: This film was researched and written with the help of Claude, an AI model made by Anthropic. Economist Tyler Cowen, quoted in this film, is a member of Anthropic's Economic Advisory Council. The All-In episode (June 13, 2026) and David Sacks' X post (June 5, 2026) quoted here also discuss Anthropic; Sacks is a public critic of Anthropic. On Dec 11, 2026, Anthropic co-founder Tom Brown announced a gift of personal Anthropic shares to children's Trump Accounts; our advice to check for unclaimed accounts is independent of that gift. The milestones for 2030 to 2050 are a scenario, not a forecast.
+
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. The narration uses a synthetic voice.
+
+Spotted an error? Mention it in the comments.

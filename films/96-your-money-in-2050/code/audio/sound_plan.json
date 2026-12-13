@@ -1,0 +1,83 @@
+{
+ "_comment": "Film 96 sound plan, read by mix.py. Sparse: the voice carries the film. Motif = the statement: paper slide when it opens, a coin on key payoffs, a glass chime on each MID-ROLL question; hits only in gaps. No bed. All sounds from /mnt/project-files/scenario/sfx-bibliothek.",
+ "files": {
+  "coin": "sfx/coin.mp3",
+  "chime": "sfx/chime.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "paper": "sfx/paper_slide.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "paper",
+   "what": "'Payday. You open it.'",
+   "word": "Payday. You open it",
+   "at": "end",
+   "dt": 0.05,
+   "rel": -20,
+   "d": 0.9,
+   "fade": 0.3
+  },
+  {
+   "f": "shimmer",
+   "what": "core line: 'But we have to write the lines.'",
+   "word": "But we have to write the lines",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -21,
+   "d": 1.25,
+   "fade": 0.5
+  },
+  {
+   "f": "chime",
+   "what": "MID-ROLL 1",
+   "word": "So who would pay you a share of that",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.8
+  },
+  {
+   "f": "chime",
+   "what": "MID-ROLL 2",
+   "word": "before you ever spend it",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.8
+  },
+  {
+   "f": "chime",
+   "what": "MID-ROLL 3",
+   "word": "what does your statement say then",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.8
+  },
+  {
+   "f": "coin",
+   "what": "'We write the lines.' payoff",
+   "word": "And the first ones are already being written",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -16,
+   "d": 0.6,
+   "fade": 0.25
+  },
+  {
+   "f": "shimmer",
+   "what": "last line",
+   "word": "began as a question somebody asked out loud",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -21,
+   "d": 1.4,
+   "fade": 0.6
+  }
+ ],
+ "mutes": []
+}

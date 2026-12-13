@@ -1,0 +1,131 @@
+{
+ "duration": 657.73,
+ "end_screen": {
+  "start": 642.73,
+  "dur": 15.0,
+  "end": 657.73,
+  "call": "t38",
+  "call_start": 615.6,
+  "call_end": 631.38,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t24": {
+   "start": 397.74,
+   "end": 408.45
+  },
+  "t38": {
+   "start": 615.6,
+   "end": 631.38
+  }
+ },
+ "midrolls": [
+  {
+   "after": "t11",
+   "question": "So who would pay you a share of that?",
+   "at": 161.31,
+   "next_start": 163.23
+  },
+  {
+   "after": "t19",
+   "question": "before you ever spend it?",
+   "at": 319.9,
+   "next_start": 321.82
+  },
+  {
+   "after": "t29",
+   "question": "what does your statement say then?",
+   "at": 503.72,
+   "next_start": 505.56
+  }
+ ],
+ "slots": [
+  {
+   "id": "C4b",
+   "kind": "clip",
+   "sec": "B",
+   "start": 139.24,
+   "end": 151.84,
+   "dur": 12.6,
+   "under": false,
+   "placeholder": false,
+   "file": "C4b-cowen.mp4",
+   "file_in_s": 242.0,
+   "file_out_s": 254.6
+  },
+  {
+   "id": "C4a",
+   "kind": "clip",
+   "sec": "D",
+   "start": 277.44,
+   "end": 288.44,
+   "dur": 11.0,
+   "under": false,
+   "placeholder": false,
+   "file": "C4a-sacks.mp4",
+   "file_in_s": 6.05,
+   "file_out_s": 17.05
+  },
+  {
+   "id": "C2b",
+   "kind": "clip",
+   "sec": "F",
+   "start": 439.95,
+   "end": 452.51,
+   "dur": 12.56,
+   "under": false,
+   "placeholder": false,
+   "file": "C2b-stoltenberg.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 12.56
+  },
+  {
+   "id": "C2c",
+   "kind": "clip",
+   "sec": "G",
+   "start": 550.42,
+   "end": 555.02,
+   "dur": 4.6,
+   "under": false,
+   "placeholder": false,
+   "file": "C2c-stoltenberg.mp4",
+   "file_in_s": 22.7,
+   "file_out_s": 27.3
+  }
+ ],
+ "clips": [
+  {
+   "id": "C4b",
+   "kind": "clip",
+   "sec": "B",
+   "start": 139.24,
+   "end": 151.84,
+   "under": false
+  },
+  {
+   "id": "C4a",
+   "kind": "clip",
+   "sec": "D",
+   "start": 277.44,
+   "end": 288.44,
+   "under": false
+  },
+  {
+   "id": "C2b",
+   "kind": "clip",
+   "sec": "F",
+   "start": 439.95,
+   "end": 452.51,
+   "under": false
+  },
+  {
+   "id": "C2c",
+   "kind": "clip",
+   "sec": "G",
+   "start": 550.42,
+   "end": 555.02,
+   "under": false
+  }
+ ]
+}

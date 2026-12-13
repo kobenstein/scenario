@@ -640,5 +640,17 @@
   ],
   "thumbnail_quelle": "thumbnails/film-87",
   "code_herkunft": "claude/project-thread-xxxs5n:films/87-the-ai-boom-is-skipping-your-paycheck"
+ },
+ {
+  "nr": 96,
+  "ordner": "96-your-money-in-2050",
+  "titel": "Your Money in 2050 If We Get AI Right",
+  "video": "_ZClCHKgW2w",
+  "veroeffentlicht": "2026-12-13",
+  "skript_quellen": [
+   "film-96-money-2050"
+  ],
+  "thumbnail_quelle": "thumbnails/film-96",
+  "code_herkunft": "claude/project-thread-mlc2pp:films/96-your-money-in-2050"
  }
 ]
