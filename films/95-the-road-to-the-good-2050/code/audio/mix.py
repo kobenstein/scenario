@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Film 95 'The Road to the Good 2050, Year by Year' · mix (template: Film 81 mix.py, anchored on phrases of timing.json).
-vo_master.wav (VO only; the quote cards K4/K1/K5/K2 are narrator takes) + music (Lyria 3.5, music/cues.json: M0..M5 = hook · 2027-2029 · 2030-2032 · 2035-2036 · 2038-2050 arrival · close + end screen;
+vo_master.wav (VO + the interview clips K4/K1/K5/K2 in their slots, silent while placeholders; music ducks a further 8 dB under a clip) + music (Lyria 3.5, music/cues.json: M0..M5 = hook · 2027-2029 · 2030-2032 · 2035-2036 · 2038-2050 arrival · close + end screen;
 vocals stem removed with fal-ai/demucs (strip_vocals.py), each leveled flat, cross-faded at the seams) + bed and accents of sound_plan.json (sfx-bibliothek).
 The VO is always on top: music and beds duck under the voice (voice envelope of vo_only.wav, attack .12 s, release .6 s); accents only in the gaps between sentences.
 End: M5 fades out over the 15 s end screen. Then gain + fast limiter to -14.0 LUFS integrated, true peak <= -1 dBTP; the AAC stays <= -1 dBTP after decoding too.
@@ -96,7 +96,7 @@ for b in PLAN['beds']:
 for h in PLAN['hits']:
     x = load(D + PLAN['files'][h['f']]); x = x[int(h.get('skip', 0) * SR):]   # film 95: 'skip' = seconds cut from the file start (library files with a late transient)
     t = at(h['word'], h.get('after', 0), h.get('at', 's')[0] if h.get('at') else 's', h.get('dt', 0)); i0 = int(t * SR)
-    nxt = min([w['s'] for w in WORDS if w['s'] > t + 0.01] + [1e9])   # film 90: a hit never runs into the next spoken word (cap at the gap, 50 ms of air)
+    nxt = min([w['s'] for w in WORDS if w['s'] > t + 0.01] + [c['start'] for c in T['slots'] if c['start'] > t + 0.01] + [1e9])   # nor into a clip   # film 90: a hit never runs into the next spoken word (cap at the gap, 50 ms of air)
     dmax = min(h.get('d') or 99.0, nxt - t - 0.05)
     if dmax < (h.get('d') or 0) - 1e-6: print('  hit', h['f'], 'shortened', h.get('d'), '->', round(dmax, 2), 's (gap)')
     x = x[: int(dmax * SR)]

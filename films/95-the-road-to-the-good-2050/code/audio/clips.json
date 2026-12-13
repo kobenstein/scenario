@@ -1,0 +1,213 @@
+{
+ "_comment": "Film 95 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "K4",
+   "kind": "clip",
+   "speaker": "Daron Acemoglu",
+   "role": "MIT · Nobel Prize in Economics 2024",
+   "source": "Sinead Bovell, 3 Sep 2026 (zAvOo4FrZMI 00:21:17.9-00:21:24.5)",
+   "url": "https://www.youtube.com/watch?v=zAvOo4FrZMI",
+   "src_start": "00:21:17.9",
+   "src_end": "00:21:24.5",
+   "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE",
+   "file": "K4.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.93,
+   "slot_start": 65.48,
+   "slot_end": 70.41,
+   "sec": "1",
+   "transcript": "There isn't a single direction of AI. We have to shape that direction.",
+   "in": 65.48,
+   "out": 70.41,
+   "ampel": "gelb",
+   "einordnung": "Daron Acemoglu, Nobel economist, has nothing to sell here.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "There isn't a single"
+    ],
+    [
+     0.94,
+     "direction of AI."
+    ],
+    [
+     2.55,
+     "We have to shape that direction."
+    ]
+   ],
+   "cue_end": 4.88
+  },
+  {
+   "id": "K1",
+   "kind": "clip",
+   "speaker": "Alex Imas",
+   "role": "Director of AGI Economics, Google DeepMind",
+   "source": "Google DeepMind podcast with Hannah Fry, 3 Dec 2026 (XIuZWuY_MB0 00:38:23.9-00:38:36.6)",
+   "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0",
+   "src_start": "00:38:23.9",
+   "src_end": "00:38:36.6",
+   "lower_third": "ALEX IMAS · DIRECTOR OF AGI ECONOMICS, GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+   "file": "K1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 12.971,
+   "slot_start": 181.01,
+   "slot_end": 193.981,
+   "sec": "2",
+   "transcript": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this.",
+   "in": 181.01,
+   "out": 193.981,
+   "ampel": "grün",
+   "einordnung": "Alex Imas studies this at Google DeepMind, which builds these machines.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.06,
+     "And the issue is that we need"
+    ],
+    [
+     1.93,
+     "to start thinking about those"
+    ],
+    [
+     4.01,
+     "now, not later, when, you know,"
+    ],
+    [
+     6.75,
+     "we're caught in a scenario"
+    ],
+    [
+     8.55,
+     "where lots of disruption"
+    ],
+    [
+     9.82,
+     "is happening and we don't have"
+    ],
+    [
+     11.22,
+     "the infrastructure"
+    ],
+    [
+     11.88,
+     "to implement this."
+    ]
+   ],
+   "cue_end": 12.93
+  },
+  {
+   "id": "K5",
+   "kind": "clip",
+   "speaker": "Mustafa Suleyman",
+   "role": "CEO, Microsoft AI",
+   "source": "Yuval Noah Harari channel, 18 Nov 2026 (H43e72-2aAs 00:27:16.1-00:27:26.1)",
+   "url": "https://www.youtube.com/watch?v=H43e72-2aAs",
+   "src_start": "00:27:16.1",
+   "src_end": "00:27:26.1",
+   "lower_third": "MUSTAFA SULEYMAN · CEO, MICROSOFT AI · ORIGINAL FOOTAGE",
+   "file": "K5.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.387,
+   "slot_start": 424.901,
+   "slot_end": 434.288,
+   "sec": "5",
+   "transcript": "The test of technology is, does it in aggregate improve human well-being and reduce suffering? And can we measure that?",
+   "in": 424.901,
+   "out": 434.288,
+   "ampel": "gelb",
+   "einordnung": "But is money the test? Mustafa Suleyman, Microsoft's A.I. chief, has plenty to sell, yet names the right one.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.1,
+     "The test of technology is,"
+    ],
+    [
+     2.83,
+     "does it in aggregate"
+    ],
+    [
+     4.6,
+     "improve human well-being"
+    ],
+    [
+     6.44,
+     "and reduce suffering?"
+    ],
+    [
+     7.87,
+     "And can we measure that?"
+    ]
+   ],
+   "cue_end": 9.54
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "speaker": "Nandan Nilekani",
+   "role": "Co-founder of Infosys · Architect of Aadhaar",
+   "source": "Observer Research Foundation, Raisina Dialogue, 16 Mar 2026 (xQSsRdryzQA 00:21:22.9-00:21:34.0)",
+   "url": "https://www.youtube.com/watch?v=xQSsRdryzQA",
+   "src_start": "00:21:22.9",
+   "src_end": "00:21:34.0",
+   "lower_third": "NANDAN NILEKANI · CO-FOUNDER OF INFOSYS · ARCHITECT OF AADHAAR · ORIGINAL FOOTAGE",
+   "file": "K2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.136,
+   "slot_start": 526.228,
+   "slot_end": 537.364,
+   "sec": "6",
+   "transcript": "We have to bring AI to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash.",
+   "in": 526.228,
+   "out": 537.364,
+   "ampel": "gelb",
+   "einordnung": "Nandan Nilekani built India's digital identity system. Asked about one lab's clash with the American military, he answered more broadly.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We have to bring AI to a place"
+    ],
+    [
+     3.16,
+     "where it's benefiting people."
+    ],
+    [
+     6.2,
+     "And if you don't do that,"
+    ],
+    [
+     7.99,
+     "sooner or later there'll be"
+    ],
+    [
+     10.22,
+     "a backlash."
+    ]
+   ],
+   "cue_end": 11.27
+  }
+ ]
+}

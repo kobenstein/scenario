@@ -1,6 +1,7 @@
 // Film 95 "The Road to the Good 2050, Year by Year" · one master timeline of SHOTS (scenes/c01.mjs … c10.mjs), each anchored on a row of
 // docs/shots.md (row id → sentence → its time in the VO). Plan: docs/MOTION.md + docs/shots.md (tools/shots95.py) · kit: lib/f95_kit.mjs ·
-// builders: docs/BRIEF-builders.md. Quote rows (K4, K1, K5, K2) anchor on the 'quotes' spans of the timing file (T.quote(id)).
+// builders: docs/BRIEF-builders.md. Clip rows (K4, K1, K5, K2) anchor on the clip slots of the timing file (T.clip(id)); since 13 Dec 2026 they are
+// real interview clips (scenes/clips95.mjs: one full-frame clip shot each, audio/rerun.sh CLIPDIR, tools/final.sh CLIPDIR).
 // A shot = { id (its first row), draw(ctx, t, s), out: carrier into the NEXT shot { k: 'portal'|'pull'|'iris'|'slide'|'fn'|'cut', … , lead, dur } }.
 // The carrier runs from (next.a - lead) for dur seconds; both shots are drawn live (no frozen frames, no crossfades).
 //   portal: { win: [x,y,w,h] | (t, s) => rect }   push into a rect of A          pull: { win }   A shrinks into a rect of B
@@ -14,6 +15,7 @@ import { timing, ROOT } from './lib/kit.mjs';
 import { finish as edFinish } from './lib/f10_editorial.mjs';
 import * as K from './lib/f95_kit.mjs';
 import { drawHud } from './scenes/hud.mjs';
+import { prepareClipFrames } from './scenes/clips95.mjs';
 export { ROOT };
 const HERE = new URL('.', import.meta.url).pathname;
 const PROVISIONAL = HERE + 'data/provisional_timing.json';
@@ -82,5 +84,6 @@ export async function build({ timingFile = TIMING } = {}) {
   }
   const film = new Film([{ a: 0, b: T.duration, draw: (ctx, t) => { master(ctx, t); drawHud(ctx, t, T, R); }, print: K.PRINT95 }], { finish: (ctx, t) => edFinish(ctx, t, K.PRINT95), float: cameraFloat });
   film.T = T; film.R = R; film.list = shots;
+  film.prepare = async (t) => prepareClipFrames(T, t);   // the clip frames (scenes/clips95.mjs) are loaded before each synchronous frame
   return film;
 }

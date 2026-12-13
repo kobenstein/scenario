@@ -1,5 +1,6 @@
 // Film 95 · c04 IMAS, THE NET, INDIA (2.13–2.34, B1).
-// S1 '2.13' ALEX IMAS name card + HIS EMPLOYER BUILDS THESE MACHINES → quote card K1 · 2.14 INFRASTRUCTURE lifts out of the quote and
+// S1 '2.13' ALEX IMAS name card + HIS EMPLOYER BUILDS THESE MACHINES → the clip opens out of it → K1 THE INTERVIEW CLIP full frame (clips95.mjs)
+//    → pull back: S1 goes on from 2.14 (cont): INFRASTRUCTURE rises and
 //    drops as the net's two anchor posts · 2.15 figures on a ledge; below them the net is woven before anyone falls     carrier: pan →
 // S2 '2.16' PRICE TAG 2, the heaviest on the road: AN INCOME WHILE PEOPLE RETRAIN                   carrier: pan →
 // S3 '2.17' the time strip: NEW TAX BASE 2030–2035 AT THE EARLIEST · ESTIMATE · 2.18 budgets and contributions flow into the net ·
@@ -15,26 +16,25 @@
 //    hand-over to c05 (B2, 2.35): out = fn, the scene narrows to the gold line at y 640 (B.bandCloseFn).
 import * as K from '../lib/f95_kit.mjs';
 import * as B from '../lib/f95_b1.mjs';
+import { clipShot, openFn, cont } from './clips95.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, CYAN, INK, NIGHT, STEEL, PAPER, AMBER } = K;
 const { sayLine, zoomAt, zr, zp } = B;
 const floor = (ctx, y, col = STEEL.lit) => { ctx.fillStyle = K.lin(ctx, 0, y, 0, H, [[0, NIGHT.c], [1, P.night0]]); ctx.fillRect(-300, y, W + 600, H); ctx.fillStyle = rgba(col, .18); ctx.fillRect(-300, y, W + 600, 2); };
 
 export default async function c04(Tm, R) {
   // ================================================================ S1 Imas → K1 → infrastructure → the net woven before the fall
-  const Q1 = { size: 54, y: 380 }, NX0 = 560, NY0 = 470;
+  const NX0 = 560, NY0 = 470;
   const P0 = [520, 1400], NETY = 680;
-  const S1 = { id: '2.13', out: { k: 'fn', lead: .3, dur: .8, fn: K.panFn({ dir: -1 }) },
+  const S1 = { id: '2.13', out: { k: 'fn', lead: .55, dur: .8, fn: openFn([520, 262, 760]) },
     draw(ctx, t, s) {
-      const q = s.T.quote('K1'), tB = s.w('builds these'), t14 = s.r('2.14'), t15 = s.r('2.15'), tWe = s.w('weave'), tFa = s.w('falling');
+      const q = s.T.clip('K1'), tB = s.w('builds these'), t14 = s.r('2.14'), t15 = s.r('2.15'), tWe = s.w('weave'), tFa = s.w('falling');
       ctx.save(); zoomAt(ctx, B.breathe(t, s, .03), 960, 560); K.ground(ctx, t, { glow: [800, 480, 900, .4], stars: 40 }); ctx.restore();
-      // the name card slides into the quote's speaker plate
-      const m = sineIO(span(t, q.start - 1.0, q.start - .25)), py = Q1.y - Q1.size * .2, nx = lerp(NX0, 170, m), ny = lerp(NY0, py, m), ns = lerp(92, 50, m), na = 1 - span(t, q.start - .3, q.start - .05);
-      if (na > 0) { ctx.save(); ctx.globalAlpha *= na; ctx.fillStyle = rgba(GOLD.lit, K.rise(span(t, s.a - .2, s.a + .5))); ctx.fillRect(nx - 26, ny - ns * .9, 5, ns * 1.7);
+      // the name card; the clip K1 opens out of it (openFn), after the clip this shot goes on from 2.14 (cont)
+      const nx = NX0, ny = NY0, ns = 92;
+      if (t < q.start) { ctx.fillStyle = rgba(GOLD.lit, K.rise(span(t, s.a - .2, s.a + .5))); ctx.fillRect(nx - 26, ny - ns * .9, 5, ns * 1.7);
         big(ctx, 'Alex Imas', nx, ny, ns, span(t, s.a - .2, s.a + .6));
-        caps(ctx, 'DIRECTOR OF AGI ECONOMICS, GOOGLE DEEPMIND', nx + 2, ny + ns * .62, span(t, s.a + .1, s.a + .8) * (1 - m), { size: 24 });
-        caps(ctx, 'HIS EMPLOYER BUILDS THESE MACHINES', nx + 2, ny + ns * .62 + 60, span(t, tB - .1, tB + .4) * (1 - m), { size: 24, col: CYAN.body, spacing: .22 });
-        ctx.restore(); }
-      K.quoteCard95(ctx, t, s.T, 'K1', { u: span(t, q.start - .45, q.start), size: Q1.size, y: Q1.y, out: span(t, q.end + .2, t14 - .1) });
+        caps(ctx, 'DIRECTOR OF AGI ECONOMICS, GOOGLE DEEPMIND', nx + 2, ny + ns * .62, span(t, s.a + .1, s.a + .8), { size: 24 });
+        caps(ctx, 'HIS EMPLOYER BUILDS THESE MACHINES', nx + 2, ny + ns * .62 + 60, span(t, tB - .1, tB + .4), { size: 24, col: CYAN.body, spacing: .22 }); }
       // 2.14 INFRASTRUCTURE lifts out; its two ends drop as the anchor posts
       const wU = span(t, t14 - .15, t14 + .35), drop = sineIO(span(t, t14 + .5, t15 + .1)), wA = 1 - span(t, t14 + .5, t14 + 1.0);
       if (wA > 0) big(ctx, [['Infrastructure.', .95]], 960, 300, 110, wU * wA, { align: 'center' });
@@ -50,6 +50,10 @@ export default async function c04(Tm, R) {
       if (drop >= 1) K.net(ctx, P0[0], P0[1], NETY, t, { span: span(t, tWe - .3, tFa + .4), sag: 60, h: 160 });
       caps(ctx, 'BEFORE ANYONE FALLS', 960, 830, span(t, tFa - .1, tFa + .4), { size: 24, col: GOLD.lit, align: 'center', spacing: .26 });
     } };
+
+  // K1: the clip, full frame; it pulls back to where INFRASTRUCTURE rises (2.14); S1 goes on from 2.14 with its own carrier (pan)
+  const S1k = clipShot(Tm, R, 'K1', '2.14', { into: [680, 150, 560] });
+  const S1b = cont(S1, '2.14', R, Tm, { out: { k: 'fn', lead: .3, dur: .8, fn: K.panFn({ dir: -1 }) } });
 
   // ================================================================ S2 price tag 2, the heaviest
   const S2 = { id: '2.16', out: { k: 'fn', lead: .3, dur: .8, fn: K.panFn({ dir: -1 }) },
@@ -198,5 +202,5 @@ export default async function c04(Tm, R) {
       caps(ctx, 'WHILE THE PLATFORMS STILL NEEDED THEM', 960, 310, span(t, tNe - .5, tNe), { size: 20, col: P.cream, align: 'center', spacing: .22 });
     } };
 
-  return [S1, S2, S3, S4, S5, S6, S7, S8, S9];
+  return [S1, S1k, S1b, S2, S3, S4, S5, S6, S7, S8, S9];
 }

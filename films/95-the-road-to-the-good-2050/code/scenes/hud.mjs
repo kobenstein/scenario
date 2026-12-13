@@ -7,6 +7,7 @@
 //   COUNTER: [row id, year, show 0|1, today 0|1]. OWNED BY THE LEAD (complete for the whole film): a year change rolls the digits year by
 //            year (.42 s per year) starting at the row's start; show / hide rises and sinks.
 import { P, rgba, span, rise, T, INK, CYAN, STEEL, GOLD, clamp, yearCounter } from '../lib/f95_kit.mjs';
+import { clipCover } from './clips95.mjs';
 export const TAGS = [
   ['H.01', '', ''],
   ['H.03', 'A PREVIEW · 2050, IF WE GET A.I. RIGHT', 'gold'],
@@ -84,13 +85,17 @@ export function yearAt(t, R) {
   return { year, show: prev[2] + (cur[2] - prev[2]) * u, today: prev[3] + (cur[3] - prev[3]) * u };
 }
 export function drawHud(ctx, t, Tm, R) {
+  const hide = clipCover(t, Tm); if (hide >= 1) return;   // an interview clip owns the frame (its own ORIGINAL FOOTAGE tag sits top left)
+  ctx.save(); ctx.globalAlpha *= 1 - hide; drawHud0(ctx, t, Tm, R); ctx.restore();
+}
+function drawHud0(ctx, t, Tm, R) {
   // (1) the tag
   const list = sorted(TAGS, R);
   let i = -1; for (let k = 0; k < list.length; k++) if (t >= list[k][0] - .12) i = k;
   if (i >= 0) {
     const [t0, s, c] = list[i], u = span(t, t0 - .12, t0 + .33), prev = i > 0 ? list[i - 1] : null;
     ctx.save(); ctx.beginPath(); ctx.rect(60, 44, 1100, 44); ctx.clip();
-    const one = (txt, col, k, dy) => { if (!txt || k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = COL[col] || P.cream; ctx.fillRect(84, 54 + dy, 6, 24); T(ctx, txt, 104, 75 + dy, { size: 22, weight: 600, col: COL[col] || P.cream, spacing: .16 }); ctx.restore(); };
+    const one = (txt, col, k, dy) => { if (!txt || k <= 0) return; ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = COL[col] || P.cream; ctx.fillRect(84, 54 + dy, 6, 24); T(ctx, txt, 104, 75 + dy, { size: 22, weight: 600, col: COL[col] || P.cream, spacing: .16 }); ctx.restore(); };
     if (prev && u < 1) one(prev[1], prev[2], 1 - u, -44 * rise(u));
     one(s, c, u, 44 * (1 - rise(u)));
     ctx.restore();

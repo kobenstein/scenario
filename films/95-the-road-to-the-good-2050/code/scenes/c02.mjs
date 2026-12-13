@@ -2,8 +2,8 @@
 // S1 '1.01' THE KITCHEN TABLE (inside the tablet portal of c01): the SWITCH 1 card beside the lever · 1.02 wider: child, mother, older man,
 //    HOMEWORK · ADVICE · COMPANY float into the assistant's disc · 1.03 the lever's tag WHO DOES IT WORK FOR?, arrows YOU · SOMEONE ELSE
 //                                                                         carrier: PORTAL into the tag →
-// S2 '1.04' DARON ACEMOGLU name card + NOTHING TO SELL HERE → it slides into the speaker plate of quote card K4
-//                                                                         carrier: the camera tilts down to the blueprints (fn) →
+// S2 '1.04' DARON ACEMOGLU name card + NOTHING TO SELL HERE              carrier: the clip opens out of the name card (openFn) →
+// K4 THE INTERVIEW CLIP, full frame (scenes/clips95.mjs: ORIGINAL FOOTAGE tag, lower third)   carrier: PULL back into the blueprints →
 // S3 '1.05' TWO BLUEPRINTS: HELPS, THEN LETS YOU GO (a line out through an open door) · 1.06 LIVES OFF YOUR HOURS (a thread winds a spool)
 //                                                                         carrier: PORTAL into the right blueprint's screen →
 // S4 '1.07' THE CHAT WINDOW (rebuilt, no logo): the AD slot slides in; card CHATGPT · ADS TEST SINCE 9 FEB 2026
@@ -16,6 +16,7 @@
 //    hand-over to c03: IRIS out of the dial into the close-up of lever 1 (PRICE TAG 1).
 import * as K from '../lib/f95_kit.mjs';
 import * as B from '../lib/f95_b1.mjs';
+import { clipShot, openFn } from './clips95.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, measure, GOLD, CYAN, INK, KT, NIGHT, STEEL, PAPER } = K;
 const { sayLine, zoomAt, zr, zp } = B;
 
@@ -95,27 +96,20 @@ export default async function c02(Tm, R) {
       K.switchCard(ctx, t, { n: 1, x: 150, y: 210, w: 760, u: span(t, s.a - .2, s.a + .9), out: span(t, t2 + .2, t2 + .8) });
     } };
 
-  // ================================================================ S2 Acemoglu → quote card K4
-  const Q4 = { size: 74, y: 440 };
-  const S2 = { id: '1.04', out: { k: 'fn', lead: .35, dur: 1.0, fn: B.tiltFn(1) },
+  // ================================================================ S2 Acemoglu → the interview clip K4 (real footage, scenes/clips95.mjs)
+  const S2 = { id: '1.04', out: { k: 'fn', lead: .55, dur: .8, fn: openFn([520, 262, 760]) },
     draw(ctx, t, s) {
-      const q = s.T.quote('K4'), tN = s.w('nothing to sell'), z = B.breathe(t, s, .03);
+      const tN = s.w('nothing to sell'), z = B.breathe(t, s, .03);
       ctx.save(); zoomAt(ctx, z, 960, 520); K.ground(ctx, t, { glow: [700, 480, 900, .4], stars: 40 }); ctx.restore();
-      // the name card moves into the quote's speaker plate (same place, same size) just before the quote starts
-      const m = sineIO(span(t, q.start - 1.0, q.start - .25)), qu = span(t, q.start - .45, q.start), py = Q4.y - Q4.size * .2;
-      const nx = lerp(560, 170, m), ny = lerp(470, py, m), ns = lerp(92, 50, m), na = 1 - span(t, q.start - .3, q.start - .05);
-      if (na > 0) { ctx.save(); ctx.globalAlpha *= na; ctx.fillStyle = rgba(GOLD.lit, rise(span(t, s.a - .2, s.a + .5))); ctx.fillRect(nx - 26, ny - ns * .9, 5, ns * 1.7);
-        big(ctx, 'Daron Acemoglu', nx, ny, ns, span(t, s.a - .2, s.a + .6));
-        caps(ctx, 'MIT · NOBEL PRIZE IN ECONOMICS 2024', nx + 2, ny + ns * .62, span(t, s.a + .1, s.a + .8) * (1 - m), { size: 24 });
-        caps(ctx, 'NOTHING TO SELL HERE', nx + 2, ny + ns * .62 + 60, span(t, tN - .1, tN + .4) * (1 - m), { size: 24, col: GOLD.lit, spacing: .26 });
-        ctx.restore(); }
-      K.quoteCard95(ctx, t, s.T, 'K4', { u: qu, size: Q4.size, y: Q4.y, out: span(t, q.end + .15, q.end + .7) });
-      // the word "direction" lifts out of the quote and splits into two blueprint arrows that point down at the two sheets (1.05)
-      const dU = span(t, q.end + .2, q.end + .6), aU = span(t, q.end + .45, s.b + .2);
-      if (dU > 0) { big(ctx, [['direction', .9]], 960, lerp(470, 430, expoOut(dU)), 96, dU, { align: 'center' });
-        arrow(ctx, [930, 480], [560, 860], aU, rgba(GOLD.lit, .9), 5); arrow(ctx, [990, 480], [1360, 860], span(t, q.end + .55, s.b + .3), rgba(STEEL.lit, .85), 5);
-        caps(ctx, 'TWO BLUEPRINTS', 960, 560, span(t, q.end + .6, q.end + 1), { size: 20, col: INK.sub, align: 'center', spacing: .3 }); }
+      // the name card; the clip opens out of it (openFn)
+      const nx = 560, ny = 470, ns = 92;
+      ctx.fillStyle = rgba(GOLD.lit, rise(span(t, s.a - .2, s.a + .5))); ctx.fillRect(nx - 26, ny - ns * .9, 5, ns * 1.7);
+      big(ctx, 'Daron Acemoglu', nx, ny, ns, span(t, s.a - .2, s.a + .6));
+      caps(ctx, 'MIT · NOBEL PRIZE IN ECONOMICS 2024', nx + 2, ny + ns * .62, span(t, s.a + .1, s.a + .8), { size: 24 });
+      caps(ctx, 'NOTHING TO SELL HERE', nx + 2, ny + ns * .62 + 60, span(t, tN - .1, tN + .4), { size: 24, col: GOLD.lit, spacing: .26 });
     } };
+  // K4: the clip, full frame; it pulls back into the gap between the two blueprints of 1.05
+  const S2k = clipShot(Tm, R, 'K4', '1.05', { into: [760, 420, 400] });
   const rise = K.rise;
 
   // ================================================================ S3 two blueprints
@@ -264,5 +258,5 @@ export default async function c02(Tm, R) {
       caps(ctx, 'NOT THE STATE', 1620, 710, span(t, t16 - .05, t16 + .3), { size: 22, col: P.cream, align: 'center', spacing: .2 });
     } };
 
-  return [S1, S2, S3, S4, S5, S6, S7, S8];
+  return [S1, S2, S2k, S3, S4, S5, S6, S7, S8];
 }
