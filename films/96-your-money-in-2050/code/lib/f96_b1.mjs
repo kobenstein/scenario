@@ -134,7 +134,7 @@ export function lineTwo(ctx, t, s) {
     for (const b of FIELD) {
       const u = span(t, tSp - .4 + b.d * 1.3, tSp + .1 + b.d * 1.3); if (u <= 0) continue;
       const gx = lerp(b.x, ACARD.x - 8, gat * (0.7 + .3 * b.d) / 1), gy = lerp(b.y, ACARD.y, gat), k = expoOut(u);
-      ctx.globalAlpha = k * fa * (.55 + .45 * Math.sin(t * .9 + b.d * 9) ** 2);
+      ctx.globalAlpha = k * fa * (.8 + .2 * Math.sin(t * .6 + b.d * 9));
       ctx.fillStyle = mixHex(K.STEM.deep, K.STEM.base, b.d); ctx.fillRect(gx, gy - b.h * k, b.w * (1 - gat * .6), b.h * k);
     }
     ctx.restore();

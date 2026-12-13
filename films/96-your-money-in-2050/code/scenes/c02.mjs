@@ -15,7 +15,7 @@ import { seamA01 } from '../lib/f87_seams.mjs';
 import { glowLine, cutPts, qbez, ptOn, enoughLine, ask, workers, lineTwo, push, pushK, pushC } from '../lib/f96_b1.mjs';
 const { P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, bump, T, big, caps, GOLD, BLUE, CYAN, PAPER, INK, STMT } = K;
 const G = K.stmtGeom(STMT), WARM = .6;
-const rect = (r) => [r.x, r.y, r.w, r.h], GR = [G.x, G.y, G.w, G.h];
+const rect = (r) => [r.x, r.y, r.w, r.h], GR = [STMT.x - G.h * 8 / 9, G.y, G.h * 16 / 9, G.h];
 
 // S2 layout
 const STUB = { x: 560, y: 450, w: 540 }, BLK = { x: 1040, y: 236, w: 760, h: 156 }, WK = { x0: 1110, y: 650, n: 7, gap: 96, h: 124 };
@@ -36,7 +36,7 @@ function kitchen(ctx, t) {
 
 export default async function c02(Tm, R) {
   // ================================================================ S1 THE GOOD VERSION
-  const S1 = { id: 'A.01', pre: .35, out: { k: 'iris', lead: .5, dur: 1.2, c: [G.rows.wage.bx + G.rows.wage.bw * .34, G.rows.wage.by + G.rows.wage.bh / 2, 18] },
+  const S1 = { id: 'A.01', pre: .35, out: { k: 'iris', lead: .6, dur: 1.6, c: [G.rows.wage.bx + G.rows.wage.bw * .34, G.rows.wage.by + G.rows.wage.bh / 2, 18] },
     draw(ctx, t, s) {
       const tG = s.w('good'), tWa = s.w('wage'), tF = s.w('fewer'), tWo = s.w('work that'), tPe = s.w('person');
       if (t < s.a + .02) { seamA01(ctx, t); return; }
@@ -71,7 +71,7 @@ export default async function c02(Tm, R) {
     } };
 
   // ================================================================ S2 TODAY: the pay stub, taxes on work, highly vulnerable
-  const S2 = { id: 'A.02', out: { k: 'iris', lead: .45, dur: 1.1, c: (t, h) => pushC([...wkDisc(WK.n - 1), 22], pushK(t, h)) },
+  const S2 = { id: 'A.02', out: { k: 'iris', lead: .55, dur: 1.5, c: (t, h) => pushC([...wkDisc(WK.n - 1), 22], pushK(t, h)) },
     draw(ctx, t, s) {
       const tSt = s.w('pay stub'), tIn = s.w('income'), tSo = s.w('Social'), tMe = s.w('Medicare'), tTx = s.w('Taxes on'), tTw = s.w('two-thirds'), tCo = s.w('collects');
       const tSim = s.w('simulations'), tHi = s.w('highly'), tRe = s.w('replaces'), tWk = s.w('workers');
@@ -137,11 +137,12 @@ export default async function c02(Tm, R) {
   // ================================================================ S3 no broad effect yet · lines that don't depend on work · a gap
   const LN = (() => { const r = K.prng(9621), o = []; for (let i = 0; i <= 60; i++) o.push([160 + i * 19.5, 560 + (r() - .5) * 7 + 2 * Math.sin(i * .7)]); return o; })();
   const NEW = [[240, GOLD], [170, K.STEM], [300, GOLD]];
-  const S3 = { id: 'A.05', out: { k: 'pull', lead: .55, dur: 1.2, win: GR, radius: 10 },
+  const S3 = { id: 'A.05', out: { k: 'pull', lead: .65, dur: 1.5, win: GR, radius: 10 },
     draw(ctx, t, s) {
       const tNo = s.w('no broad'), tJo = s.w('jobs'), tBu = s.w('build'), tLi = s.w('lines'), tDe = s.w('depend'), tCd = s.w('Could'), tAd = s.w('add up'), tLf = s.w('life');
       push(ctx, t, s);
       K.ground(ctx, t, { glow: [760, 560, 900, .3], seed: 21 });
+      K.dust(ctx, 921, 80, 960, 520, 820, 330, t, .55);
       // the jobs line, calm and flat, drawn in from the iris
       const lu = sineIO(span(t, s.a - .4, tJo + .2));
       const ruler = span(t, tBu - .3, tBu + .6);

@@ -23,7 +23,7 @@ import * as K from '../lib/f96_kit.mjs';
 import { seamD01, LINES_D01 } from '../lib/f87_seams.mjs';
 import { glowLine, cutPts, qbez, ptOn, enoughLine, token, shareCard, chapterStrip, stripRect, wayCard, workers, derrick, MR1_LIGHT, push, pushK, pushRect, pushC } from '../lib/f96_b1.mjs';
 const { P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, bump, T, big, caps, GOLD, BLUE, CYAN, PAPER, INK, STMT, STEM, SLIP } = K;
-const G = K.stmtGeom(STMT), rect = (r) => [r.x, r.y, r.w, r.h], GR = [G.x, G.y, G.w, G.h];
+const G = K.stmtGeom(STMT), rect = (r) => [r.x, r.y, r.w, r.h], GR = [STMT.x - G.h * 8 / 9, G.y, G.h * 16 / 9, G.h];
 const stripWin = (i) => (t, h) => pushRect(stripRect(i), pushK(t, h));
 const fmt = (v) => Math.round(v).toLocaleString('en-US');
 const poly = (ctx, pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); };
@@ -48,13 +48,14 @@ function marica(ctx, t, o = {}) {
   derrick(ctx, t, lx, HZ - 2, 30, { platform: true, col: '#151c48', glow: 1.6 });
   // the coast: hills, then the city with lit windows
   ctx.fillStyle = '#121845'; poly(ctx, [[-100, 1080], [-100, 470], [160, 430], [380, 470], [560, 440], [760, 490], [980, 500], [1180, 530], [1320, 560], [1320, 1080]]); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#0d1338'; ctx.fillRect(-100, 560, 1500, 520);
+  const coast = [[-100, 1080], [-100, 560], [1120, 560], [1260, 596], [1370, 660], [1450, 760], [1510, 900], [1540, 1080]];
+  ctx.fillStyle = '#0d1338'; poly(ctx, coast); ctx.closePath(); ctx.fill();
   for (const b of CITY) {
     const y = 600; ctx.fillStyle = mixHex('#0b1032', '#1a2258', .4); ctx.fillRect(b.x, y - b.h, b.w, b.h + 120);
     b.win.forEach((r, k) => { if (r > .45) return; const fl = .7 + .3 * Math.sin(t * .4 + b.ph + k); ctx.fillStyle = rgba(GOLD.lit, .8 * fl * (o.lit ?? 1)); ctx.fillRect(b.x + 6 + k * (b.w - 14) / 3, y - b.h + 10 + r * (b.h - 24), 5, 7); });
   }
-  ctx.fillStyle = rgba('#e8d9b0', .15); ctx.fillRect(-100, 696, 1440, 6);   // the beach
-  ctx.fillStyle = K.lin(ctx, 0, 700, 0, 1080, [[0, '#0b1030'], [1, '#060920']]); ctx.fillRect(-100, 700, 1440, 400);
+  ctx.save(); ctx.strokeStyle = rgba('#e8d9b0', .22); ctx.lineWidth = 5; poly(ctx, coast.slice(2)); ctx.stroke(); ctx.restore();   // the beach
+  ctx.fillStyle = K.lin(ctx, 0, 700, 0, 1080, [[0, '#0b1030'], [1, '#060920']]); poly(ctx, [[-100, 1080], [-100, 704], [1300, 704], [1420, 760], [1480, 900], [1500, 1080]]); ctx.closePath(); ctx.fill();
 }
 function stall(ctx, t, z, mu) {
   // the awning and the counter, a hanging bulb (the stall's own light)
@@ -105,7 +106,7 @@ const DISC7 = [300, 430], GATE = 880, STREAM_Y = 430;
 
 export default async function c04(Tm, R) {
   // ================================================================ S1 Maricá
-  const S1 = { id: 'C.01', out: { k: 'portal', lead: .5, dur: 1.2, win: (t, s) => pushRect(phoneRect(zoomAt(t, s)), pushK(t, s, .05), MR1_LIGHT[0], MR1_LIGHT[1]), radius: 6 },
+  const S1 = { id: 'C.01', out: { k: 'portal', lead: .6, dur: 1.6, win: (t, s) => pushRect(phoneRect(zoomAt(t, s)), pushK(t, s, .05), MR1_LIGHT[0], MR1_LIGHT[1]), radius: 6 },
     draw(ctx, t, s) {
       const tCi = s.w('city'), tOi = s.w('oil'), tCu = s.w('currency'), tNo = s.w('nowhere'), tMu = s.w('mumbuca');
       push(ctx, t, s, .05, MR1_LIGHT[0], MR1_LIGHT[1]);
@@ -116,14 +117,14 @@ export default async function c04(Tm, R) {
       if (ol > 0) { glowLine(ctx, cutPts(OUTLINE, ol), GOLD.lit, 2 / k * 1.4, .8 * (1 - span(t, tMu + .3, tMu + .9)), [12, 10]); }
       stall(ctx, t, z, span(t, tMu - .2, tMu + .3));
       ctx.restore();
-      caps(ctx, 'THE PLATFORM · OIL ROYALTIES', MR1_LIGHT[0], MR1_LIGHT[1] - 50, span(t, tOi - .2, tOi + .3) * (1 - span(t, tCu - .6, tCu - .1)), { size: 18, col: GOLD.lit, align: 'center' });
+      caps(ctx, 'THE PLATFORM · OIL ROYALTIES', MR1_LIGHT[0], MR1_LIGHT[1] - 50, span(t, tOi - .2, tOi + .3) * (1 - span(t, s.w('In Mari') - .5, s.w('In Mari'))), { size: 18, col: GOLD.lit, align: 'center' });
       caps(ctx, 'WORKS ONLY IN MARICÁ', 1150, 300, span(t, tNo - .1, tNo + .4) * (1 - span(t, s.b - .7, s.b - .3)), { size: 24, col: GOLD.lit });
       big(ctx, [['Mumbuca', .9]], 1150, 250, 84, span(t, tMu - .15, tMu + .35) * (1 - span(t, s.b - .7, s.b - .3)));
       void tCi;
     } };
 
   // ================================================================ S2 every month, from oil royalties
-  const S2 = { id: 'C.03', out: { k: 'iris', lead: .45, dur: 1.1, c: (t, h) => pushC([HOMES[0], HY - 60, 14], pushK(t, h, .05)) },
+  const S2 = { id: 'C.03', out: { k: 'iris', lead: .55, dur: 1.5, c: (t, h) => pushC([HOMES[0], HY - 60, 14], pushK(t, h, .05)) },
     draw(ctx, t, s) {
       const tTe = s.w('Tens'), tEv = s.w('every month'), tPa = s.w('paid from'), tRo = s.w('royalties'), tTo = s.w('town did'), tIt = s.w('itself'),
         tIs = s.w("isn't"), tEo = s.w('everyone'), tCu = s.w('cut'), tPy = s.w('pays'), tEv2 = s.w('every month', 1);
@@ -175,7 +176,7 @@ export default async function c04(Tm, R) {
 
   // ================================================================ S3 ANCHOR: your share
   const SG = K.stmtGeom({ x: SLIP.x, y: SLIP.y, w: SLIP.w });
-  const S3 = { id: 'C.07', out: { k: 'iris', lead: .5, dur: 1.2, c: [SG.rows.share.bx + 16, SG.rows.share.by + SG.rows.share.bh / 2, 16] },
+  const S3 = { id: 'C.07', out: { k: 'iris', lead: .65, dur: 1.7, c: [SG.rows.share.bx + 16, SG.rows.share.by + SG.rows.share.bh / 2, 16] },
     draw(ctx, t, s) {
       const tSt = s.w('statement'), tLi = s.w('line like'), tSh = s.w('your share');
       const L = K.linesAt('account', { warm: .6 }), pulse = .8 + .2 * Math.sin(t * 2.4);
@@ -189,7 +190,7 @@ export default async function c04(Tm, R) {
     } };
 
   // ================================================================ S4 no oil well · what could fill it
-  const S4 = { id: 'C.08', out: { k: 'portal', lead: .45, dur: 1.1, win: stripWin(0), radius: 22 },
+  const S4 = { id: 'C.08', out: { k: 'portal', lead: .55, dur: 1.6, win: stripWin(0), radius: 22 },
     draw(ctx, t, s) {
       const tAi = s.w('A.I. has'), tNo = s.w('no oil'), tWe = s.w('well'), tFi = s.w('fill'), tIt = s.w('it?');
       push(ctx, t, s);
@@ -220,7 +221,7 @@ export default async function c04(Tm, R) {
     } };
 
   // ================================================================ S5 WAY 1 · public money
-  const S5 = { id: 'C.10', out: { k: 'portal', lead: .45, dur: 1.1, win: stripWin(1), radius: 22 },
+  const S5 = { id: 'C.10', out: { k: 'portal', lead: .55, dur: 1.6, win: stripWin(1), radius: 22 },
     draw(ctx, t, s) {
       const tPm = s.w('public money'), tPu = s.w('public pays'), tSh = s.w('shares back'), tIn = s.w('Intel'), tGe = s.w('Georgia'), tVi = s.w('Virginia'), tTx = s.w('Texas'), tFo = s.w('four billion'), tCe = s.w('centers'),
         tSf = s.w('share for'), tGi = s.w('gift'), tOw = s.w('ownership'), tOn = s.w('only grows'), tFl = s.w('flows');
@@ -231,12 +232,13 @@ export default async function c04(Tm, R) {
       // C.11 a coin of public money flows into an A.I. building, a share card flows back
       const bu = span(t, tPu - .6, tPu + .2), dimB = 1 - .55 * span(t, tGe - .3, tGe + .4);
       if (bu > 0) {
-        ctx.save(); ctx.globalAlpha *= bu * dimB; K.dataCenter(ctx, t, DC.x, DC.y, DC.w, { lit: 1, seed: 11 }); ctx.restore();
+        ctx.save(); ctx.globalAlpha *= bu * dimB; K.halo(ctx, DC.x, DC.y - 120, 520, .35, CYAN.deep, CYAN.body); K.dataCenter(ctx, t, DC.x, DC.y, DC.w, { lit: 1, seed: 11 });
+        K.halo(ctx, 300, 600, 260, .25, P.halo0, P.core1); K.building(ctx, t, 200, 720, 200, 150, { kind: 'bank', seed: 9, lit: () => .8 }); ctx.restore();
         caps(ctx, 'A.I. DATA CENTER', DC.x, DC.y + 50, bu * dimB, { size: 18, col: CYAN.body, align: 'center' });
         const cIn = quartIO(span(t, tPu, tPu + .9)), cBk = quartIO(span(t, tSh - .2, tSh + .8));
-        const pathIn = qbez([300, 640], [800, 380], [DC.x - 140, DC.y - 70]), pathBk = qbez([DC.x - 140, DC.y - 70], [1200, 420], [STACK.x, STACK.y - 60]);
+        const pathIn = qbez([300, 540], [800, 300], [DC.x - 140, DC.y - 90]), pathBk = qbez([DC.x - 140, DC.y - 90], [800, 380], [300, 520]);
         if (cIn > 0 && cIn < 1) { const p = ptOn(pathIn, cIn); token(ctx, p[0], p[1], 22, { col: '#e9dcb0' }); }
-        caps(ctx, 'PUBLIC MONEY', 230, 700, span(t, tPu - .2, tPu + .3) * (1 - span(t, tGe - .5, tGe)), { size: 20, col: P.cream });
+        caps(ctx, 'THE PUBLIC', 300, 760, span(t, tPu - .2, tPu + .3) * (1 - span(t, tGe - .5, tGe)), { size: 20, col: P.cream, align: 'center' });
         if (cBk > 0) { const p = ptOn(pathBk, cBk); shareCard(ctx, p[0], p[1], 120, { a: dimB * (1 - span(t, tSf - .3, tSf)), rot: -.05, head: 'PUBLIC SHARE' }); }
         caps(ctx, 'AS WASHINGTON DID WITH INTEL · AUG 2025', 150, 800, span(t, tIn - .2, tIn + .3) * (1 - span(t, tGe - .5, tGe)), { size: 22, col: GOLD.lit });
         K.source(ctx, 'U.S. STAKE IN INTEL (~10 %) · INTEL / ENGADGET, 22 AUG 2025', span(t, tIn, tIn + .5) * (1 - span(t, tGe - .5, tGe)));
@@ -287,7 +289,7 @@ export default async function c04(Tm, R) {
     } };
 
   // ================================================================ S6 WAY 2 · workers
-  const S6 = { id: 'C.15', out: { k: 'portal', lead: .45, dur: 1.1, win: stripWin(2), radius: 22 },
+  const S6 = { id: 'C.15', out: { k: 'portal', lead: .55, dur: 1.6, win: stripWin(2), radius: 22 },
     draw(ctx, t, s) {
       const tAd = s.w('add the'), tCo = s.w('cooling'), tHu = s.w('hundreds'), tFa = s.w('factory'), tSt = s.w('stake'), tSo = s.w('sold'), tTw = s.w('two hundred'), tAv = s.w('average'),
         tLc = s.w('life-changing'), tOn = s.w('only the'), tPr = s.w('payroll');
@@ -303,8 +305,8 @@ export default async function c04(Tm, R) {
         ctx.fillStyle = K.lin(ctx, 0, y, 0, y + h, [[0, '#0f1640'], [1, '#18215a']]); ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill();
         ctx.strokeStyle = rgba('#2c3a80', .8); ctx.lineWidth = 3; for (let i = 0; i < 7; i++) { const xx = x + 40 + i * (w - 80) / 6; ctx.beginPath(); ctx.moveTo(xx, y + 10); ctx.lineTo(xx + (w - 80) / 12, y + 70); ctx.lineTo(xx + (w - 80) / 6, y + 10); ctx.stroke(); }
         K.halo(ctx, x + w - 150, y + 260, 300, .45, CYAN.deep, CYAN.body);
-        for (let j = 0; j < 3; j++) { const rx = x + w - 230 + j * 56; ctx.fillStyle = '#0b1235'; ctx.fillRect(rx, y + 150, 44, 250); for (let k = 0; k < 9; k++) { ctx.fillStyle = rgba(CYAN.body, .4 + .5 * (Math.sin(t * 2.5 + k * 1.3 + j) > 0)); ctx.fillRect(rx + 30, y + 162 + k * 26, 7, 4); } }
-        for (let i = 0; i < 4; i++) { const ux = x + 70 + i * 190, uy = y + 250; ctx.fillStyle = '#1f2a66'; ctx.beginPath(); ctx.roundRect(ux, uy, 160, 150, 10); ctx.fill(); ctx.save(); ctx.translate(ux + 80, uy + 70); ctx.rotate(t * 2.2 + i); ctx.fillStyle = '#34428c'; for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -24, 12, 26, 0, 0, 7); ctx.fill(); } ctx.restore(); ctx.strokeStyle = rgba(CYAN.body, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ux + 80, uy + 70, 54, 0, 7); ctx.stroke(); }
+        for (let j = 0; j < 3; j++) { const rx = x + w - 230 + j * 56; ctx.fillStyle = '#0b1235'; ctx.fillRect(rx, y + 150, 44, 250); for (let k = 0; k < 9; k++) { ctx.fillStyle = rgba(CYAN.body, .55 + .3 * Math.sin(t * 1.1 + k * 1.3 + j)); ctx.fillRect(rx + 30, y + 162 + k * 26, 7, 4); } }
+        for (let i = 0; i < 4; i++) { const ux = x + 70 + i * 190, uy = y + 250; ctx.fillStyle = '#1f2a66'; ctx.beginPath(); ctx.roundRect(ux, uy, 160, 150, 10); ctx.fill(); ctx.save(); ctx.translate(ux + 80, uy + 70); ctx.rotate(t * 1.1 + i); ctx.fillStyle = '#34428c'; for (let b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -24, 12, 26, 0, 0, 7); ctx.fill(); } ctx.restore(); ctx.strokeStyle = rgba(CYAN.body, .3); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ux + 80, uy + 70, 54, 0, 7); ctx.stroke(); }
         ctx.fillStyle = rgba('#070a24', .8); ctx.fillRect(x, FW.y, w, 6);
         ctx.restore();
         caps(ctx, 'A MAKER OF COOLING SYSTEMS FOR A.I. DATA CENTERS', 150, 160, span(t, tCo - .2, tCo + .4) * (1 - span(t, tHu + 1.2, tHu + 1.7)), { size: 20, col: CYAN.body });
@@ -339,7 +341,7 @@ export default async function c04(Tm, R) {
     } };
 
   // ================================================================ S7 WAY 3 · everyone: a tax on tokens
-  const S7 = { id: 'C.20', out: { k: 'pull', lead: .55, dur: 1.2, win: GR, radius: 10 },
+  const S7 = { id: 'C.20', out: { k: 'pull', lead: .65, dur: 1.5, win: GR, radius: 10 },
     draw(ctx, t, s) {
       const tGr = s.w('grow with'), tTx = s.w('tax on'), tUn = s.w('units'), tBw = s.w('Bridgewater'), tEs = s.w('estimates'), tHu = s.w('hundreds'), tYe = s.w('few years');
       push(ctx, t, s);
@@ -351,9 +353,9 @@ export default async function c04(Tm, R) {
       if (du > 0) {
         const [dx, dy] = DISC7, x0 = lerp(1500, dx, du);
         K.machine(ctx, x0, lerp(620, dy, du), 70, t, { a: du, think: .7 });
-        if (su > 0) for (let i = 0; i < 40; i++) {
-          const ph = ((t * .32 + i / 40) % 1), x = dx + 90 + ph * 1560; if (x > dx + 90 + 1560 * su) continue;
-          const past = x > GATE, y = STREAM_Y + 8 * Math.sin(ph * 12 + i), sz = 16;
+        if (su > 0) for (let i = 0; i < 30; i++) {
+          const ph = ((t * .16 + i / 30) % 1), x = dx + 90 + ph * 1560; if (x > dx + 90 + 1560 * su) continue;
+          const past = x > GATE, y = STREAM_Y + 5 * Math.sin(ph * 6 + i), sz = 16;
           ctx.fillStyle = rgba(CYAN.body, .85 * Math.sin(Math.PI * ph) ** .3); ctx.fillRect(x - sz / 2, y - sz / 2, past ? sz * .8 : sz, sz);
         }
         caps(ctx, 'A.I. WORK, SOLD IN TOKENS', dx - 120, dy + 130, span(t, tTx - .6, tTx), { size: 18, col: CYAN.body });
@@ -363,7 +365,7 @@ export default async function c04(Tm, R) {
       if (gu > 0) {
         ctx.save(); ctx.globalAlpha *= gu; ctx.strokeStyle = GOLD.base; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(GATE - 40, STREAM_Y + 70); ctx.lineTo(GATE - 40, STREAM_Y - 70); ctx.lineTo(GATE + 40, STREAM_Y - 70); ctx.lineTo(GATE + 40, STREAM_Y + 70); ctx.stroke(); ctx.restore();
         K.halo(ctx, GATE, STREAM_Y, 140, .35 * gu, GOLD.base, GOLD.core);
-        for (let i = 0; i < 6; i++) { const ph = (t * .9 + i / 6) % 1; ctx.fillStyle = rgba(GOLD.lit, gu * (1 - ph)); ctx.fillRect(GATE - 3, STREAM_Y + 60 + ph * 120, 6, 6); }
+        for (let i = 0; i < 4; i++) { const ph = (t * .5 + i / 4) % 1; ctx.fillStyle = rgba(GOLD.lit, gu * (1 - ph)); ctx.fillRect(GATE - 3, STREAM_Y + 60 + ph * 120, 6, 6); }
         caps(ctx, 'TAX ON TOKENS', GATE, STREAM_Y - 96, gu, { size: 20, col: GOLD.lit, align: 'center' });
         caps(ctx, 'TOKEN = THE UNIT A.I. SELLS ITS WORK IN', 150, 230, span(t, tUn - .2, tUn + .4) * (1 - span(t, tBw - .4, tBw)), { size: 24, col: P.cream });
       }

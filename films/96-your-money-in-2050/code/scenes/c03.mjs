@@ -15,7 +15,7 @@ import * as K from '../lib/f96_kit.mjs';
 import { clipPlate } from './clips.mjs';
 import { glowLine, cutPts, qbez, ptOn, enoughLine, ask, lineTwo, acardRect, MR1_AT, push } from '../lib/f96_b1.mjs';
 const { P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, bump, T, big, caps, GOLD, BLUE, CYAN, PAPER, INK, STMT, STEM } = K;
-const G = K.stmtGeom(STMT), rect = (r) => [r.x, r.y, r.w, r.h], GR = [G.x, G.y, G.w, G.h];
+const G = K.stmtGeom(STMT), rect = (r) => [r.x, r.y, r.w, r.h], GR = [STMT.x - G.h * 8 / 9, G.y, G.h * 16 / 9, G.h];
 
 // S2 layout: the dot field and the $1,000 card
 const DOT = { x: 150, y: 210, cols: 34, rows: 13, gap: 31 }, PICK = [29, 4], CARD = { x: 1470, y: 470, w: 560 };
@@ -34,10 +34,10 @@ const HI = (() => { const o = []; for (let n = 0; n <= 40; n += .5) o.push([tlX(
 const fmt = (v) => '$' + Math.round(v).toLocaleString('en-US');
 
 export default async function c03(Tm, R) {
-  const S1 = { id: 'B.01', pre: .35, out: { k: 'portal', lead: .5, dur: 1.2, win: acardRect, radius: 8 }, draw(ctx, t, s) { lineTwo(ctx, t, s); } };
+  const S1 = { id: 'B.01', pre: .35, out: { k: 'portal', lead: .6, dur: 1.6, win: acardRect, radius: 8 }, draw(ctx, t, s) { lineTwo(ctx, t, s); } };
 
   // ================================================================ S2 ~70 million accounts · $1,000 to start
-  const S2 = { id: 'B.04', out: { k: 'pull', lead: .5, dur: 1.2, win: START, radius: 12 },
+  const S2 = { id: 'B.04', out: { k: 'pull', lead: .6, dur: 1.5, win: START, radius: 12 },
     draw(ctx, t, s) {
       const tSe = s.w('seventy'), tAc = s.w('accounts'), tCh = s.w('children'), tBa = s.w('babies'), tTh = s.w('thousand'), tSt = s.w('start'), tCl = s.w('claim');
       push(ctx, t, s);
@@ -67,7 +67,7 @@ export default async function c03(Tm, R) {
     } };
 
   // ================================================================ S3 WOW: $1,000 → ~$23,840 at 65 · small · you missed the start
-  const S3 = { id: 'B.06', out: { k: 'pull', lead: .55, dur: 1.2, win: GR, radius: 10 },
+  const S3 = { id: 'B.06', out: { k: 'pull', lead: .65, dur: 1.5, win: GR, radius: 10 },
     draw(ctx, t, s) {
       const tLe = s.w('Left'), tGr = s.w('grow'), tTw = s.w('twenty-four'), tRe = s.w('retirement'), tRl = s.w('Real'), tSm = s.w('small'), tGn = s.w('grown'), tMi = s.w('missed'), tSt = s.w('start');
       push(ctx, t, s);
@@ -124,7 +124,7 @@ export default async function c03(Tm, R) {
     } };
 
   // ================================================================ S4 line 3 · will they earn that much · Tyler Cowen + clip C4b
-  const S4 = { id: 'B.09', out: { k: 'portal', lead: .25, dur: 1.05, win: GLR, radius: 10 },
+  const S4 = { id: 'B.09', out: { k: 'portal', lead: .3, dur: 1.5, win: GLR, radius: 10 },
     draw(ctx, t, s) {
       const tLi = s.w('line that'), tAg = s.w('any age'), tSh = s.w('share of'), tMa = s.w('machines'), tEa = s.w('earn that'), tMu = s.w('much'), tTy = s.w('Tyler'), tIm = s.w('impressive'), tMo = s.w('money to'), tSl = s.w('slowly');
       const C = s.T.clip('C4b');
@@ -143,7 +143,7 @@ export default async function c03(Tm, R) {
       caps(ctx, 'A SHARE OF WHAT THE MACHINES EARN', 150, 470, span(t, tSh, tSh + .45) * out1, { size: 22, col: GOLD.lit });
       // B.10 a short growth line out of the disc; ?
       const gu = sineIO(span(t, tEa - .4, tMu + .2));
-      const m = span(t, C.start - .6, C.start) * (1 - span(t, C.end, C.end + .5));
+      const m = span(t, C.start - .6, C.start) * (1 - span(t, C.end, C.end + .6));
       if (gu > 0) { glowLine(ctx, cutPts(GL, gu), mixHex(CYAN.body, GOLD.base, gu * .7), 4, 1 - m); K.halo(ctx, ptOn(GL, gu)[0], ptOn(GL, gu)[1], 50, .5 * (1 - m), GOLD.base, GOLD.core); }
       ask(ctx, t, 820, 540, 64, span(t, tMu - .2, tMu + .3) * (1 - span(t, tTy - .5, tTy)));
       // B.11 Tyler Cowen: name card, his two claims word by word
