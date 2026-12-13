@@ -6,18 +6,18 @@ What has to happen between now and 2050 for artificial intelligence to make life
 
 Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, which had no editorial input. Google, which appears in this film, invests in Anthropic. The years after today are a scenario, not a forecast. Facts as of Dec 12, 2026.
 
-Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice, which also reads the quotes on screen; each quote is credited below. Sources are listed below. Spotted an error? Mention it in the comments.
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. Sources are listed below. Spotted an error? Mention it in the comments.
 
 CHAPTERS
 0:00 The road to the good 2050
 0:50 2027: an AI that works for you
 2:09 2027: a net that switches itself on
-4:50 2028 to 2030: two hard years and a deadline
-5:45 2030: land, a share, control
-6:50 2031 to 2035: nature, a floor, the plate
-8:14 2036: the road next to ours
-9:09 2038 to 2050: arrival and your bill
-10:31 The cheapest year
+4:51 2028 to 2030: two hard years and a deadline
+5:46 2030: land, a share, control
+6:51 2031 to 2035: nature, a floor, the plate
+8:17 2036: the road next to ours
+9:14 2038 to 2050: arrival and your bill
+10:37 The cheapest year
 
 Which switch would you throw first? Tell us below.
 
@@ -59,10 +59,9 @@ Switches 6 to 8: nature, a floor, the plate
 The road next to ours
 • Anelli, Colantone, Stanig, PNAS 2021: https://pubmed.ncbi.nlm.nih.gov/34799451/
 
-QUOTES (read by the narrator)
-• Daron Acemoglu, Nobel laureate in economics, with Sinead Bovell: https://www.youtube.com/watch?v=zAvOo4FrZMI
-• Alex Imas, Google DeepMind: https://www.youtube.com/watch?v=XIuZWuY_MB0
-• Mustafa Suleyman, Microsoft AI, with Yuval Noah Harari: https://www.youtube.com/watch?v=H43e72-2aAs
-• Nandan Nilekani, Infosys co-founder, Observer Research Foundation: https://www.youtube.com/watch?v=xQSsRdryzQA
+ORIGINAL FOOTAGE: Daron Acemoglu, Nobel laureate in economics, with Sinead Bovell: https://www.youtube.com/watch?v=zAvOo4FrZMI
+ORIGINAL FOOTAGE: Alex Imas, Google DeepMind: https://www.youtube.com/watch?v=XIuZWuY_MB0
+ORIGINAL FOOTAGE: Mustafa Suleyman, Microsoft AI, with Yuval Noah Harari: https://www.youtube.com/watch?v=H43e72-2aAs
+ORIGINAL FOOTAGE: Nandan Nilekani, Infosys co-founder, Observer Research Foundation: https://www.youtube.com/watch?v=xQSsRdryzQA
 
 #AI #future #2050
