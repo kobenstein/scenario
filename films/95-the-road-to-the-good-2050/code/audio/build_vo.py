@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Film 95 'The Road to the Good 2050, Year by Year' · lay the VO takes on one timeline -> vo_master.wav (= vo_only.wav, no clip audio) + timing.json + slots.json.
+Template: Film 81 build_vo.py (segments.json from make_segments.py, word times from align_ps.py = pocketsphinx forced alignment + energy refinement;
+ElevenLabs v4 takes via fal, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301).
+No interview clips: the four [CLIP Kx] lines are QUOTE CARDS read by the narrator (own take, segments.json 'card'). timing.json carries them twice:
+'quotes' [{id, take, start, end, speaker, text, source}] and in 'clips' as kind 'card' (kit.mjs T.clip('K4') / T.card('direction')). CARD_GAP s of air before and after a card take.
+BREATH: extra air cut into a take at a sentence break (prev word | next word); every bare year marker ('Twenty forty.', 'Still twenty twenty-seven.') gets YEAR_BREATH automatically.
+The three mid-roll questions end their takes: the next take starts MIDROLL_GAP s later (picture cut). End: the film ends END_TAIL s after the LAST VO word (~1 s + the 15 s end screen).
+usage: build_vo.py <audio_dir> <wav_dir>   (vo-<id>.mp3 / vo-<id>.json in <wav_dir>/dl; wavs go to wav_dir; timing.json + slots.json go to audio_dir)"""
+import json, os, re, subprocess, sys
+import numpy as np
+A = sys.argv[1].rstrip('/'); WAV = sys.argv[2].rstrip('/') if len(sys.argv) > 2 else A; DL = WAV + '/dl'
+CW = sys.argv[3].rstrip('/') if len(sys.argv) > 3 else WAV + '/clipwav'; SR = 48000
+SEG = json.load(open(f'{A}/segments.json'))
+LEAD, END_SCREEN = 0.6, 15.0
+END_TAIL = float(os.environ.get('END_TAIL', 16.0))   # seconds from the last VO word to the end of the film (END_SCREEN of it is the end screen)
+PAUSE, GAP_SUB, GAP_SECTION = 1.2, 0.75, 1.3
+CLIP_IN, CLIP_OUT = 0.7, 0.6
+LEVELS = {'H': 'HOOK: the road to the good 2050, the street at the end, eight switches, which year decides, the first in 2027, no machine can throw one',
+          '1': '2027 SWITCH 1: the assistant on the kitchen table (K4 Acemoglu card), ads, the rule, its price, MID-ROLL 1',
+          '2': '2027 SWITCH 2: the net that switches itself on (three gauges, K1 Imas card), the price, insurance not forecast, India riders, Karnataka, subscribe 1',
+          '3': '2028-2030: the bubble bursts, 2029 the net switches on, 2030 a deadline, MID-ROLL 2',
+          '4': '2030 SWITCHES 3-5: land before dividend, the public stake, someone independent must see inside',
+          '5': '2031-2035: the first stake pays out (K5 Suleyman card), 2032 nature, 2035 extreme poverty ends, the plate',
+          '6': '2036 THE ROAD NEXT TO OURS: no net, the door shut, radical right, K2 Nilekani card, expensive late, MID-ROLL 3',
+          '7': '2038-2050 ARRIVAL + CLOSE: last villages, 2040, 2045, 2050 the kitchen table, who threw the switches, the bill, the cheapest year, subscribe 2, course, last line'}
+SAME_BLOCK = set()
+CARD_GAP = 0.9
+YEAR_BREATH = 0.3
+YEARW = {'still', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seven', 'eight', 'nine', 'one', 'two', 'five', 'six', 'three', 'four'}
+GAP_AFTER = {'t01': 0.5}   # text-v3 'Für die Hörfassung': no pause after the hook question   # the three [MID-ROLL] questions end their takes (segments.json 'midroll'): the next take gets MIDROLL_GAP s of air for the picture cut
+MIDROLL_GAP = 1.7
+QUOTES = {}
+nz = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'"))
+def tail_voiced(mp3):
+    """seconds in the take where the voice really starts / ends (10-ms frames above -48 dBFS): the TTS tail is silent"""
+    x = np.abs(np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', mp3, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-']), np.float32))
+    fr = np.array([x[i:i + 160].max() for i in range(0, len(x) - 160, 160)]) > 10 ** (-48 / 20)
+    on = np.nonzero(fr)[0]
+    return (on[0] * .01, (on[-1] + 1) * .01) if len(on) else (0.0, len(x) / 16000)
+def dec(f, ch=1):
+    return np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-']), np.float32).copy()
+# breaths cut into a take: (take, 'last word before|first word after', seconds of silence): the title line of the hook needs a beat, the 'doors' lines and the 2030 turn a little more than Eleven gives.
+BREATH = {'t00': [('fifty.|Year', 0.2), ('year.|At', 0.5)], 't31': [('Freer.|Not', 0.15)]}
+def year_breaths(W):
+    """bare year markers ('Twenty twenty-eight.', 'Still twenty twenty-seven.', 'Twenty forty.') get YEAR_BREATH of air after them (text-v3: short breath after every year)"""
+    out, st = [], 0
+    for i, (w, a, b) in enumerate(W):
+        if w.endswith(('.', ',')) and i + 1 < len(W):
+            sent = [x[0].lower().strip('.,') for x in W[st:i + 1]]
+            if 1 <= len(sent) <= 4 and sent[-1].split('-')[0] in YEARW and all(p in YEARW for x in sent for p in x.split('-')) and any(x.startswith('twenty') for x in sent):
+                if W[i + 1][1] - b < .6: out.append((f'{w}|{W[i + 1][0]}', YEAR_BREATH))
+        if w.endswith(('.', '?', '!', ':')): st = i + 1
+    return out
+def breathe(x, W, ins):
+    ins = sorted({next(i for i in range(1, len(W)) if W[i - 1][0] == k.split('|')[0] and W[i][0] == k.split('|')[1]): g for k, g in ins if g > 0}.items())
+    for k, g in sorted(ins, reverse=True):
+        a, b = W[k - 1][2] - .08, W[k][1] + .06; hop = SR // 100   # cut at the quietest 10 ms around the word boundary
+        fr = [float(np.sqrt(np.mean(x[i:i + hop] ** 2))) for i in range(int(a * SR), int(b * SR), hop)]
+        c = int(a * SR) + hop * int(np.argmin(fr)) + hop // 2
+        x = np.concatenate([x[:c], np.zeros(int(g * SR), np.float32), x[c:]])
+        W = [w if i < k else [w[0], round(w[1] + g, 3), round(w[2] + g, 3)] for i, w in enumerate(W)]
+    return x, W
+t, secs, words, slots, clips, inputs, delays, missing = LEAD, {}, [], [], [], [], [], []
+prev = None
+for s in SEG:
+    if 'text' in s:
+        if prev:
+            if prev[1].get('pause'): g = PAUSE
+            elif prev[0] == 'slot': g = CLIP_OUT
+            else: g = GAP_SECTION if prev[1]['sec'] != s['sec'] and (prev[1]['sec'], s['sec']) not in SAME_BLOCK else GAP_SUB
+            if s.get('card') or (prev[0] == 'take' and prev[1].get('card')): g = max(g, CARD_GAP)
+            if prev[0] == 'take' and prev[1].get('midroll'): g = max(g, MIDROLL_GAP)
+            g = GAP_AFTER.get(s['id'], g)
+            t += g
+        mp3 = f"{DL}/vo-{s['id']}.mp3"; miss = not os.path.exists(mp3)
+        if miss:   # no take: silent placeholder, word times spread over the est. duration by characters
+            ws = [w for w in re.sub(r'\[[^\]]*\]', ' ', s['text']).split()]; dur = s['chars'] / 14.4; L = np.cumsum([0] + [len(w) + 1 for w in ws]) / (sum(len(w) + 1 for w in ws))
+            j = {'words': [[w, round(.1 + (dur - .2) * L[i], 3), round(.1 + (dur - .2) * L[i + 1] - .05, 3)] for i, w in enumerate(ws)]}; v0, v1 = .1, dur - .1; missing.append(s['id'])
+        else:
+            j = json.load(open(f"{DL}/vo-{s['id']}.json")); v0, v1 = tail_voiced(mp3)
+        W = [[w, max(a, v0), min(b, v1 + .05)] for w, a, b in j['words']]
+        W = [[w, a, max(b, a + .06)] for w, a, b in W]
+        x = np.zeros(int((W[-1][2] + .2) * SR), np.float32) if miss else dec(mp3)
+        br = BREATH.get(s['id'], []) + year_breaths(W)
+        if br: x, W = breathe(x, W, br)
+        first, last = W[0][1], W[-1][2]
+        secs[s['id']] = {'start': round(float(t + first), 3), 'end': round(float(t + last), 3), 'sec': s['sec'], **({'cta': True} if s.get('cta') else {})}
+        for w, a, b in W: words.append({'w': w, 's': round(t + a, 3), 'e': round(t + b, 3), 'sec': s['id']})
+        if s.get('card'):   # quote card: the narrator reads the quote words; the card span = the whole take
+            ws = [x for x in words if x['sec'] == s['id']]
+            q = {'id': s['card'], 'take': s['id'], 'kind': 'card', 'sec': s['sec'], 'start': ws[0]['s'], 'end': ws[-1]['e'], 'under': True, 'speaker': s['speaker'], 'text': s['text'].replace('A.I.', 'AI'), 'source': s['source']}
+            clips.append(q)
+        inputs.append(x); delays.append(t)
+        t += last; prev = ('take', s)
+    else:
+        cw = f"{CW}/{s['id']}.wav"; ph = not os.path.exists(cw)
+        d = s['dur'] if ph else round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cw])), 3)
+        if prev and prev[0] == 'take': t += CLIP_IN
+        e = {'id': s['id'], 'kind': 'clip', 'sec': s['sec'], 'start': round(t, 3), 'end': round(t + d, 3), 'dur': d, 'under': False, 'placeholder': ph}
+        meta = f"{CW}/{s['id']}.json"   # clips_wav.py: the trim inside <ROOT>clips/<id>.mp4 (the picture uses the same in/out)
+        if not ph and os.path.exists(meta): e.update({k: v for k, v in json.load(open(meta)).items() if k in ('file', 'file_in_s', 'file_out_s')})
+        slots.append(e); clips.append({k: e[k] for k in ('id', 'kind', 'sec', 'start', 'end', 'under')})
+        t += d; prev = ('slot', s)
+for i in range(len(words) - 1):   # the 60-ms minimum word length must not run into the next word
+    if words[i]['e'] > words[i + 1]['s']: words[i]['e'] = round(max(words[i]['s'] + .02, words[i + 1]['s'] - .005), 3)
+cta = [s for s in SEG if s.get('cta')]
+vo_end = max(v['end'] for v in secs.values()); total = round(vo_end + END_TAIL, 3); end_start = round(total - END_SCREEN, 3)
+def srms(x): x = x[np.abs(x) > 1e-3]; return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
+N = int(total * SR); vo = np.zeros(N, np.float32)
+for x, d in zip(inputs, delays):
+    s0 = int(round(d * SR)); n = min(len(x), N - s0); vo[s0:s0 + n] += x[:n]
+ref = srms(vo); full = vo.copy()
+for e in slots:   # clip sound at the voice's speech level, short fades (the cuts end tight)
+    f = f"{CW}/{e['id']}.wav"
+    if not os.path.exists(f): print('no clip wav', f); continue
+    x = dec(f)[:int(e['dur'] * SR)]; fi, fo = int(.01 * SR), int(.06 * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
+    x *= ref / srms(x); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
+for name, buf in (('vo_only', vo), ('vo_master', full)):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', f'{WAV}/{name}.wav'], input=buf.astype(np.float32).tobytes(), check=True)
+levels = {}
+for sid, v in secs.items():
+    L = levels.setdefault(v['sec'], {'name': LEVELS.get(v['sec'], v['sec']), 'start': v['start'], 'end': v['end'], 'segments': []})
+    L['end'] = v['end']; L['segments'].append(sid)
+clips.sort(key=lambda c: c['start'])
+tc = lambda x: f"{int(x // 60)}:{int(x % 60):02d}:{int(round((x % 1) * 30)) if int(round((x % 1) * 30)) < 30 else 29:02d}"
+midrolls = [{'take': s['id'], 'question_end': float(secs[s['id']]['end']), 'studio_time': round(float(secs[s['id']]['end']) + 0.3, 2), 'air_after': round(float(min([v['start'] for v in secs.values() if v['start'] > secs[s['id']]['end']] + [c['start'] for c in clips if c['start'] > secs[s['id']]['end']]) - secs[s['id']]['end']), 2)} for s in SEG if s.get('midroll')]   # end of the question + 0.3 s (REGELN 12)
+for m in midrolls: m['studio_tc'] = tc(m['studio_time']); m['question'] = ' '.join(w['w'] for w in words if w['sec'] == m['take']).split('. ')[-1]
+quotes = [{k: c[k] for k in ('id', 'take', 'start', 'end', 'speaker', 'text', 'source')} for c in clips if c['kind'] == 'card']
+for q in quotes: q['dur'] = round(q['end'] - q['start'], 3)
+course = [s for s in SEG if s.get('course')]
+out = {'duration': total, 'midrolls': midrolls, 'quotes': quotes, 'course_line': {'start': secs[course[0]['id']]['start'], 'end': secs[course[0]['id']]['end']} if course else None, 'missing_takes': missing, 'placeholder_clips': [e['id'] for e in slots if e['placeholder']], 'levels': levels, 'sections': secs, 'clips': clips, 'slots': slots,
+       'end_screen': {'start': round(end_start, 3), 'dur': END_SCREEN, 'end': total, 'call': cta[-1]['id'], 'call_start': secs[cta[-1]['id']]['start'], 'call_end': secs[cta[-1]['id']]['end'],
+                      'tail_after_vo': END_TAIL, 'note': 'after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)'},
+       'channel_calls': {s['id']: {'start': secs[s['id']]['start'], 'end': secs[s['id']]['end']} for s in cta},
+       'words': words}
+json.dump(out, open(f'{A}/timing.json', 'w'), indent=0, ensure_ascii=False)
+print('duration', total, 's;', len(words), 'words; VO ends', round(vo_end, 1))
+for m in midrolls: print('midroll', m)
+for e in slots: print('slot', e['id'], e['sec'], e['start'], e['end'], e['dur'], 'PLACEHOLDER (silent, no clip wav yet)' if e['placeholder'] else 'clip audio')
+json.dump({k: out[k] for k in ('duration', 'end_screen', 'channel_calls', 'slots', 'clips')}, open(f'{A}/slots.json', 'w'), indent=1, ensure_ascii=False)

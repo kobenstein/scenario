@@ -1,0 +1,8 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: the road, the street, eight switches, which year decides"},
+ {"f": "M1", "from_word": "It's the assistant", "dt": -0.6, "fin": 3.0, "note": "2027-2029: kitchen table (K4), MID-ROLL 1, the net (K1), India, subscribe 1, 2028 bubble, 2029 the net switches on (loops once)"},
+ {"f": "M2", "from_word": "Twenty thirty. Not a prophecy", "dt": -0.6, "fin": 3.0, "note": "2030-2032: deadline, MID-ROLL 2, land, stake, control, 2031 (K5), 2032 nature"},
+ {"f": "M3", "from_word": "Twenty thirty-five. On this road", "dt": -0.6, "fin": 3.0, "note": "2035 poverty ends, the plate; 2036 the road next to ours (darker), K2, MID-ROLL 3"},
+ {"f": "M4", "from_word": "Back on our road", "dt": -0.6, "fin": 3.0, "note": "2038-2050 arrival (warm, wonder): villages, 2040, 2045, 2050 kitchen table, who threw the switches, the bill"},
+ {"f": "M5", "from_word": "The cheapest year is", "dt": -0.6, "fin": 3.0, "fade_end": {"start_before_end": 15.0, "to_before_end": 1.0}, "note": "close: next steps, subscribe 2, course line, last line; fades out over the 15 s end screen"}
+]
