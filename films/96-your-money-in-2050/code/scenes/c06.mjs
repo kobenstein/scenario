@@ -18,7 +18,7 @@ import * as K from '../lib/f96_kit.mjs';
 import { qMark, glowLine, cutPts, qbez, ptAt, coin, village, card, house, arrowHead, MR2, SHARE_FULL, LINES_S01 } from '../lib/f96_b2.mjs';
 const { P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, bump, T, big, caps, GOLD, BLUE, LOSS, STMT, INK } = K;
 const G = K.stmtGeom(STMT), RENT = G.rows.rent;
-const RENT_WIN = [RENT.x, RENT.y, RENT.w, RENT.h];
+const RENT_WIN = [RENT.x + RENT.w * .32 - 160, RENT.y + RENT.h / 2 - 90, 320, 180];   // 16:9 window centred on the − RENT row (pull needs the screen's aspect)
 const tipOf = (k, f) => { const r = G.rows[k]; return [r.bx + r.bw * Math.max(f, r.bh / r.bw), r.by + r.bh / 2]; };
 const COIN_END = [380, 520, 72];
 
@@ -170,7 +170,7 @@ export default async function c06(Tm, R) {
 
   // ================================================================ S3 Switzerland: fees on the air, paid back the same to everyone
   const PEOPLE = Array.from({ length: 8 }, (_, i) => [240 + i * 92, 790]);
-  const S3 = { id: 'E.13', out: { k: 'pull', lead: .6, dur: 1.6, win: RENT_WIN, fadeFrom: .45, fadeTo: .92 },
+  const S3 = { id: 'E.13', out: { k: 'pull', lead: .6, dur: 1.6, win: RENT_WIN, fadeFrom: .6, fadeTo: .95 },
     draw(ctx, t, s) {
       const tAir = s.w('air'), tFees = s.w('fees'), tCarb = s.w('carbon'), tSolv = s.w('solvents'), tBack = s.w('paid back'), tSame = s.w('same amount'), tEv = s.w('every resident'),
         tBaby = s.w('baby'), tGran = s.w('grandmother'), tAbout = s.w('About'), tYear = s.w('year'), tUse = s.w('Use little'), tAhead = s.w('ahead');

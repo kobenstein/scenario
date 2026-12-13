@@ -48,7 +48,7 @@ export default async function c05(Tm, R) {
       const g = K.stmtGeom(pos);
       govShadow(ctx, [g.x, g.y, g.w, g.h], span(t, tGov - .95, tGov + .15), .4 * (1 - sineIO(span(t, tFair - .15, tFair + 1.1))));
       // ---- D.02 name card + quote
-      const clipM = c ? sineIO(span(t, c.start - .75, c.start)) * (1 - sineIO(span(t, c.end - .05, c.end + .55))) : 0;
+      const clipM = c ? sineIO(span(t, c.start - .75, c.start)) * (1 - sineIO(span(t, c.end - .05, c.end + .8))) : 0;
       const cardU = span(t, tDav - .15, tDav + .55) * (1 - span(t, tShr - .4, tShr + .1)), tilt = sineIO(span(t, tRej - .1, tRej + .5)) * (1 - sineIO(span(t, tNot - .3, tNot + .3)));
       if (cardU > 0 && clipM < .35) {
         ctx.save(); ctx.globalAlpha *= 1 - clamp(clipM / .35); ctx.translate(140, 230); ctx.rotate(-.045 * tilt); ctx.translate(-140, -230);

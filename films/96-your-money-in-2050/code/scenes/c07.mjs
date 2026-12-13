@@ -63,7 +63,7 @@ export default async function c07(Tm, R) {
       }
       // ---- F.05-F.07 Norway: the oil fund disc, the slice to the state budget, decades, the rule
       const nU = span(t, tNor - .2, tNor + .6), nOut = span(t, tSm - .3, tSm + .5);
-      const clipM = c ? sineIO(span(t, c.start - .75, c.start)) * (1 - sineIO(span(t, c.end - .05, c.end + .55))) : 0;
+      const clipM = c ? sineIO(span(t, c.start - .75, c.start)) * (1 - sineIO(span(t, c.end - .05, c.end + .8))) : 0;
       if (nU > 0 && nOut < 1) {
         ctx.save(); ctx.globalAlpha *= 1 - nOut;
         const [dx, dy, dr] = DISC, r = dr * expoOut(nU), fill = expoOut(span(t, tDec - .2, tSav + 1.6)), replay = span(t, tDec - .3, tDec);
