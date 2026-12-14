@@ -1,0 +1,17 @@
+Film #103 – Interview-Clips (geschnitten 2026-12-14, Quelle 1080p mp4)
+Zeiten = Sekunden in der YouTube-Quelle; Wortlaut per Whisper (large-v3-turbo) am fertigen Clip geprüft.
+
+K1  s0Pu4pS1v-I  (Jared Kaplan, ETH Zürich)
+    Start 476.95  Ende 490.25  (13.3 s)
+    "We've estimated that we're probably making research progress about two times faster than we were before because of AI. And so that means we're doing something like two years of research in a year."
+    Bild: Totale Bühne, Folie "~2x" sichtbar. Davor im Satz: "...very imprecise estimates, but" (abgeschnitten, kein Vorlauf möglich).
+
+K2  owfR2IAV-dk  (Dario Amodei, TIME)
+    Start 1703.85  Ende 1712.35  (8.5 s)
+    "Our next generation of models, we've delayed them by six weeks, which doesn't sound like a lot, but it's an eternity in AI world, right? That's giving up a huge advantage."
+    Bild: Amodei frontal bis 6.3 s, danach Gegenschuss (Amodei von hinten, Interviewer). Für nur Frontalbild bei 6.5 s ("right?") enden.
+
+K3  f-D4266zN_U  (Dwarkesh Patel)
+    Start 1468.45  Ende 1474.85  (6.4 s)
+    "I'd add one more thing to the list. The public deserves to see your internal models."
+    Bild: kurz Essay-Einblendung, dann Dwarkesh frontal. Letzter Satz des Videos, danach Stille.
