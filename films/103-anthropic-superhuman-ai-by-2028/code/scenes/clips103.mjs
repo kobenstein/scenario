@@ -40,7 +40,7 @@ export function clipFull(ctx, t, Tm, id) {
   else {   // no footage: the clip slot shows a quote card (verified wording) or the speaker plate
     K.ground(ctx, t, { glow: [960, 470, 1000, .45], stars: 30 });
     const u = span(t, c.start - .3, c.start + .6);
-    if (info.quote) K.quoteCard(ctx, t, { x: 960, y: 420, w: 1400, u, quote: info.quote, name: info.speaker, src: `${info.role} · ${info.src}`, size: 64 });
+    if (info.quote) K.qcard(ctx, t, { x: 960, y: 400, w: 1400, u, quote: info.quote, name: info.speaker.toUpperCase(), src: `${info.role} · ${info.src}`.toUpperCase(), size: 64 });
     else { big(ctx, info.speaker, 960, 450, 96, u, { align: 'center' }); caps(ctx, `${info.role} · ${info.src}`.toUpperCase(), 960, 520, u, { size: 22, col: GOLD.lit, align: 'center', spacing: .16 });
       caps(ctx, 'ORIGINAL FOOTAGE GOES HERE', 960, 600, u, { size: 18, col: K.INK.sub, align: 'center', spacing: .2 }); }
     ctx.fillStyle = rgba(P.cream, .35); ctx.fillRect(660, 700, 600 * clamp((t - c.start) / (c.end - c.start)), 2);
