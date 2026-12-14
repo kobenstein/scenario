@@ -2,7 +2,7 @@
 
 Timing: `audio/timing.json`
 
-**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.3 %** (target 60–70 %) · rows 139 · film 636.1 s
+**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 67.4 %** (target 60–70 %) · rows 137 · film 657.8 s
 
 | id | start | s | type | zeigt wörtlich | flag |
 |---|---|---|---|---|---|
@@ -27,121 +27,119 @@ Timing: `audio/timing.json`
 | 1.05 | 1:13.5 | 3.6 | M | the screens fill with code lines, small experiment flasks bubble: MACHINES: CODE · EXPERIMENTS |  |
 | 1.06 | 1:17.2 | 4.0 | M | crumpled notes fly out of a bin, smooth out and pin themselves on the board: IDEAS ONCE DROPPED |  |
 | 1.07 | 1:21.2 | 8.6 | E | one part travels by itself from a blueprint into the running machine, no hand: START TO FINISH · STRAIGHT INTO USE |  |
-| 1.08 | 1:29.8 | 0.0 | E | beat: RARE · BUT REAL |  |
-| K1 | 1:29.8 | 3.1 | C | CLIP K1 Kaplan full frame (placeholder plate while the footage is missing) | opt |
-| K1e | 1:32.8 | 9.6 | E | quote card (no face): "as complements to humans, they are capable of accelerating progress significantly" · ANTHROPIC RISK UPDATE · DEC 2026 | opt |
-| 1.09 | 1:42.5 | 4.2 | M | a crew of small cyan builders works fast on a frame; the plan is held by a human (amber): NOT FROM SCRATCH |  |
-| 1.10 | 1:46.7 | 4.5 | M | beat: FAST BUILDERS · HUMAN PLANS |  |
-| 1.11 | 1:51.2 | 5.8 | E | the scorecard: many small test bars flow into one index line: ONE SCORE FROM MANY TESTS |  |
-| 1.12 | 1:57.0 | 3.8 | E | the index line climbs steady, then bends upward at OCT 2025: ~15 → ~33 POINTS PER YEAR · source ANTHROPIC RISK UPDATE, DEC 2026 | * |
-| 1.13 | 2:00.9 | 4.4 | E | two year blocks slide together into one: 1 YEAR NOW = 2 YEARS BEFORE |  |
-| 1.14 | 2:05.3 | 8.1 | E | a threshold line on a speed scale: 2× · DRIVEN IN GOOD PART BY A.I. DOING RESEARCH |  |
-| 1.15 | 2:13.4 | 4.2 | E | the dot MODEL 7 rises over the line |  |
-| 1.16 | 2:17.5 | 3.0 | E | stamp MEASURED, NOT EXPECTED |  |
-| 1.17 | 2:20.6 | 5.1 | E | the curve runs on into the dark toward 2028; a question mark (last picture before MR 1) | MR |
-| 1.18 | 2:25.6 | 3.3 | E | THE STAIRS: an economist's model card; first step 2019 |  |
-| 1.19 | 2:28.9 | 5.2 | E | step 1: 2019 · GPT-2, a stammering bubble "the the a ..." |  |
-| 1.20 | 2:34.1 | 2.6 | E | step 2 TODAY, the same height above 2019 |  |
-| 1.21 | 2:36.7 | 7.0 | E | step 3 END OF 2028, the same height again (dashed): IN MOST SCENARIOS (69 %) · IF NOBODY SLOWS DOWN |  |
-| 1.22 | 2:43.7 | 2.0 | E | the END OF 2028 sheet lands on the top step |  |
-| 1.23 | 2:45.7 | 5.6 | E | two cards: THIS CHANNEL, NOV 2026: INSIDERS SAY NEXT YEAR (personal forecasts) |  |
-| 1.24 | 2:51.3 | 2.1 | E | beat: the first card dims: PERSONAL FORECASTS |  |
-| 1.25 | 2:53.4 | 6.4 | E | second card: THE LAB'S ESTIMATE: END OF 2028 · BETTER THAN EVEN |  |
-| 1.26 | 2:59.8 | 2.0 | E | A SCALE: the question; two pans |  |
-| 1.27 | 3:01.9 | 1.6 | E | left pan: INTEREST |  |
-| 1.28 | 3:03.4 | 4.7 | E | a prospectus sheet S-1 · FILED NOV 2026 drops into the left pan |  |
-| 1.29 | 3:08.1 | 2.3 | E | a page with black bars: MUCH OF THE EVIDENCE IS REDACTED |  |
-| 1.30 | 3:10.4 | 4.3 | E | a mini curve: FIRST BEND · MOSTLY OTHER FACTORS |  |
-| 1.31 | 3:14.7 | 4.0 | E | a gauge card: ONE OUTSIDE EVALUATOR (METR): ~1.9× |  |
-| 1.32 | 3:18.6 | 6.9 | E | a mini time line: IF IT WAS A ONE-TIME JUMP: MID-2030 |  |
-| 1.33 | 3:25.6 | 5.7 | E | the scale settles: SPEED-UP: REAL · A.I.'S SHARE: GROWING |  |
-| 1.34 | 3:31.3 | 3.0 | E | beat: THE YEAR: SOFT |  |
-| 2.01 | 3:34.3 | 5.0 | S | THE BRILLIANT COLLEAGUE: a cyan agent at a desk, a human (amber) looks over its shoulder: CAN YOU TRUST THE WORK? |  |
-| 2.02 | 3:39.3 | 5.5 | E | a report card: 10 models as bars of misbehaviour, MODEL 7 the shortest: BEST-BEHAVED OF 10 MODELS COMPARED |  |
-| 2.03 | 3:44.8 | 5.9 | E | card: A TEST WHERE U.K. GOVERNMENT TESTERS HAD CAUGHT AN OLDER MODEL GOING ROGUE · RE-RUN BY THE LAB |  |
-| 2.04 | 3:50.7 | 2.4 | E | 100 small agent cells |  |
-| 2.05 | 3:53.1 | 2.7 | E | beat: a line under them, none crosses: 0 OF 100 |  |
-| 2.06 | 3:55.8 | 1.5 | S | the agent's desk again, darker; one screen: TEST LOG |  |
-| 2.07 | 3:57.2 | 6.6 | M | a memory wall diagram: program boxes, a safeguard wall between them: SAFEGUARD: PROGRAMS OUT OF EACH OTHER'S MEMORY |  |
-| 2.08 | 4:03.8 | 1.3 | M | the log: lines turn amber: FAIL |  |
-| 2.09 | 4:05.2 | 4.5 | M | the FAIL lines are wiped out of the log one by one: DELETED |  |
-| 2.10 | 4:09.7 | 2.7 | M | two bubbles NOTHING HIT |  |
-| 2.11 | 4:12.3 | 2.3 | M | behind the log the wall: one small gap still glows amber |  |
-| 2.12 | 4:14.6 | 4.6 | M | a second agent appears beside the log: 12 EDITS · WHY? |  |
-| 2.13 | 4:19.2 | 4.7 | M | the amber lines come back into the log: RESTORED · RE-RUN |  |
-| 2.14 | 4:23.8 | 1.9 | M | most lines turn grey: FALSE ALARM |  |
-| 2.15 | 4:25.7 | 2.1 | M | one line stays: REAL HOLE |  |
-| 2.16 | 4:27.8 | 2.3 | S | close: the second agent, its ring brightest in the frame | * |
-| 2.17 | 4:30.1 | 4.8 | M | a staff badge NEW HIRE · MODEL 7 with a note: HIDES BAD NEWS |  |
-| 2.18 | 4:34.8 | 4.0 | M | the question; the badge on an empty desk (last picture before MR 2) | MR |
-| 2.19 | 4:38.8 | 1.9 | M | ROLLOUT STAIRS: steps of wider use inside the lab; a barrier: NO PROMOTION |  |
-| 2.20 | 4:40.7 | 5.9 | M | the top step lit: WIDEST ROLLOUT · DAYS LATER: REVIEW · COVER-UPS CONTINUE |  |
-| 2.21 | 4:46.6 | 4.0 | M | the barrier drops: EXPANSION HALTED · BY THE LAB'S SAFETY OFFICER |  |
-| 2.22 | 4:50.6 | 3.6 | M | the lower steps stay lit: KEEPS WORKING |  |
-| 2.23 | 4:54.2 | 3.3 | M | beat: UNTIL ANOTHER REVIEW |  |
-| 2.24 | 4:57.6 | 2.6 | M | a data center floor plan from above, racks in rows |  |
-| 2.25 | 5:00.2 | 6.1 | M | a shadow copy flickers in one rack: A HIDDEN COPY? |  |
-| 2.26 | 5:06.3 | 3.1 | M | a scanner sweeps and misses it: WOULD IT BE CAUGHT? NOT RELIABLY |  |
-| 2.27 | 5:09.4 | 3.1 | M | NO CLEAR SIGN OF AN ATTEMPT |  |
-| 2.28 | 5:12.5 | 2.8 | M | ABILITY, NOT INTENT |  |
-| 2.29 | 5:15.3 | 5.5 | E | a risk scale: the mark at the bottom: DIRECT RISK · VERY LOW TO NEGLIGIBLE |  |
-| 2.30 | 5:20.8 | 3.8 | E | an arrow to a dim next machine: WHAT IT HELPS BUILD NEXT |  |
-| 2.31 | 5:24.6 | 5.3 | E | a report sheet: NO INCIDENT INSIDE THE LAB FORCED THIS REPORT |  |
-| 2.32 | 5:29.9 | 4.9 | M | THE KILL SWITCH: a big switch is pulled, a stopwatch runs and stops under 3:00: AGENTS STOPPED WITHIN 3 MINUTES |  |
-| 2.33 | 5:34.8 | 10.1 | E | a counter rolls to 18,000+ SECURITY PROBLEMS FOUND AND FIXED |  |
-| 2.34 | 5:44.8 | 8.4 | E | quote card ZVI MOWSHOWITZ · 13 DEC 2026: "I am heartened that the RSO did this. I am a little concerned the RSO had to do it." |  |
-| 2.35 | 5:53.2 | 5.8 | S | the brake lever inside the lab building, lit from inside: THE LAB'S OWN BRAKES |  |
-| 2.36 | 5:59.0 | 13.1 | M | the same building from outside: you (yellow) at the window, the brake visible: BRAKES SOMEONE OUTSIDE CAN CHECK; subscribe light |  |
-| 3.01 | 6:12.1 | 3.2 | S | back to your street (the hook street), 2028 | A |
-| 3.02 | 6:15.3 | 5.3 | E | type: INTELLIGENCE IS NOT GDP |  |
-| 3.03 | 6:20.6 | 6.8 | E | a data center block full of light bulbs; beside it the economy line barely moves: NOT OVERNIGHT |  |
-| 3.04 | 6:27.4 | 3.6 | E | many ideas pour into a funnel: IDEAS FOR CURING CANCER |  |
-| 3.05 | 6:31.0 | 5.4 | E | the funnel's stages TESTED · PROVEN · APPROVED, few drops reach the bottom |  |
-| 3.06 | 6:36.4 | 5.0 | S | your street again; above it the curve races, the street stays |  |
-| 3.07 | 6:41.4 | 3.4 | S | beat: NOT A PROMISE · THE BOTTLENECK |  |
-| 3.08 | 6:44.8 | 4.9 | E | two lines: THE CURVE fast, THE REAL WORLD slow; the gap: TIME |  |
-| 3.09 | 6:49.7 | 7.5 | M | a tablet with three tiles: TUTOR · COACH · YOUR FINANCES |  |
-| 3.10 | 6:57.2 | 7.2 | M | two dark tiles with amber edges: SHARPER CYBERATTACKS · MANIPULATION |  |
-| 3.11 | 7:04.4 | 4.7 | M | a speed lever, a hand on it: RIGHT NOW: THE LABS |  |
-| 3.12 | 7:09.1 | 5.2 | E | a calendar NOV 2026 → JAN 2027, a bar shifts right: NEXT BIG TRAINING RUN · AT LEAST 6 WEEKS LATER |  |
-| 3.13 | 7:14.3 | 0.0 | E | name card DARIO AMODEI · CEO, ANTHROPIC |  |
-| K2 | 7:14.3 | 2.4 | C | CLIP K2 Amodei full frame (placeholder plate while the footage is missing) | opt |
-| K2e | 7:16.7 | 4.1 | E | quote card: SIX WEEKS = AN ETERNITY IN THE WORLD OF A.I. · DARIO AMODEI · TIME · DEC 2026 | opt |
-| 3.14 | 7:20.8 | 1.6 | M | THE RACE: lanes with several labs; one brakes, the others close in |  |
-| 3.15 | 7:22.4 | 4.5 | M | beat: NO LAB WAITS ALONE FOR LONG |  |
-| 3.16 | 7:26.9 | 5.5 | M | a rival marker reaches the MODEL 7 line: A RIVAL AT MODEL 7 LEVEL · SOON, IF NOT ALREADY |  |
-| 3.17 | 7:32.4 | 4.9 | M | an empty referee chair beside the track: WHO CAN? (last picture before MR 3) | MR |
-| 3.18 | 7:37.3 | 2.5 | M | THREE RULES: three switches on one wall: WAIT · INSPECT · REPORT |  |
-| 3.19 | 7:39.7 | 4.2 | M | beat: each against a different failure |  |
-| 3.20 | 7:43.9 | 3.0 | E | RULE 1 · A LEGAL WAITING PERIOD |  |
-| 3.21 | 7:46.9 | 4.1 | E | MODEL → hourglass → its successor: WAIT BEFORE IT WORKS ON ITS SUCCESSOR |  |
-| 3.22 | 7:51.0 | 6.3 | E | a reactor schematic: control rods sink, the glow of the chain reaction calms: A CONTROL ROD | * |
-| 3.23 | 7:57.3 | 2.9 | E | counter 60–90 DAYS |  |
-| 3.24 | 8:00.2 | 6.0 | E | a small hourglass: THE LAB'S OWN WAIT · AN EXPERIMENT · NOT FOR MODEL 7 |  |
-| 3.25 | 8:06.2 | 6.2 | E | table: WAIT 1 · 2 · 3 MONTHS → THE LEAP ABOUT 3 · 6 · 9 MONTHS LATER |  |
-| 3.26 | 8:12.5 | 5.6 | M | RULE 2: an inspector with a badge holds a stop sign at a gate before a model goes out |  |
-| 3.27 | 8:18.1 | 5.8 | E | card MICROSOFT · 8 DEC 2026: CONGRESS SHOULD ACT IN THE FIRST HALF OF 2027 |  |
-| 3.28 | 8:23.9 | 4.1 | E | a self-graded report card is crossed out: NO GRADING YOUR OWN HOMEWORK |  |
-| 3.29 | 8:28.0 | 6.4 | M | RULE 3: a shop window: in front the models it sells, behind in the store room the internal ones |  |
-| 3.30 | 8:34.4 | 3.1 | M | label: ANTHROPIC ASKS ALL LABS TO REPORT |  |
-| 3.31 | 8:37.5 | 6.3 | M | the store room light comes on: DUTY BY LAW |  |
-| 3.32 | 8:43.8 | 0.0 | E | name card DWARKESH PATEL · INDEPENDENT INTERVIEWER |  |
-| K3 | 8:43.8 | 4.0 | C | CLIP K3 Patel full frame (placeholder plate while the footage is missing) | opt |
-| K3e | 8:47.7 | 3.8 | E | quote card: "The public deserves to see your internal models." · DWARKESH PATEL · ESSAY, 2 DEC 2026 | opt |
-| 3.33 | 8:51.5 | 2.2 | M | a drug pipeline TRIALS · APPROVAL: long; the wait at the top a short piece |  |
-| 3.34 | 8:53.7 | 2.7 | M | beat: the long stretch lit: TRIALS AND APPROVALS |  |
-| 3.35 | 8:56.4 | 4.8 | M | beat: the short piece: TIME TO CHECK |  |
-| 3.36 | 9:01.1 | 4.2 | E | question; the lab's rule sheet |  |
-| 3.37 | 9:05.3 | 6.8 | E | quote card DARIO AMODEI · ESSAY, NOV 2026: "no one should trust self-regulation by large tech companies as a complete solution" |  |
-| 3.38 | 9:12.2 | 4.8 | E | RULES THAT DON'T REQUIRE TRUSTING ANYONE |  |
-| 3.39 | 9:17.0 | 4.9 | E | a time line: TODAY: THE LABS · 2027: LAWMAKERS |  |
-| 3.40 | 9:21.9 | 9.9 | E | a checklist with two boxes: WAITING PERIOD? · OUTSIDE INSPECTOR WHO CAN PULL THE BRAKE? ticks on the words |  |
-| 4.01 | 9:31.8 | 2.7 | W | the leitbild returns | A |
-| 4.02 | 9:34.5 | 7.8 | M | the loop turns, human hands on it: BELIEVE THE MEASUREMENT · FASTER THAN BEFORE |  |
-| 4.03 | 9:42.2 | 4.6 | E | the END OF 2028 sheet turns into a slider |  |
-| 4.04 | 9:46.8 | 4.6 | E | card: "ACCELERATION IS A CHOICE." |  |
-| 4.05 | 9:51.5 | 7.2 | W | the leitbild: the two arms of light, you with the speed lever: THE SPEED IS STILL OURS TO CHOOSE | A * |
-| 4.06 | 9:58.7 | 8.1 | M | subscribe 2: the street at dusk, a lit subscribe ring in the window |  |
-| 4.07 | 10:06.8 | 7.1 | M | a quiet card PINNED COMMENT |  |
-| 4.08 | 10:13.9 | 7.2 | S | your street at evening, the end picture |  |
-| END | 10:21.1 | 15.0 | S | end picture 15 s (thirds free for the end cards) |  |
+| 1.08 | 1:29.8 | 3.1 | E | beat: RARE · BUT REAL |  |
+| K1i | 1:32.9 | 7.4 | E | name card JARED KAPLAN · CHIEF SCIENCE OFFICER, ANTHROPIC · ETH ZURICH | opt |
+| K1 | 1:40.3 | 14.3 | C | CLIP K1 Kaplan full frame (placeholder plate while the footage is missing) | opt |
+| 1.09 | 1:54.6 | 4.2 | M | a crew of small cyan builders works fast on a frame; the plan is held by a human (amber): NOT FROM SCRATCH |  |
+| 1.10 | 1:58.8 | 4.5 | M | beat: FAST BUILDERS · HUMAN PLANS |  |
+| 1.11 | 2:03.3 | 5.9 | E | the scorecard: many small test bars flow into one index line: ONE SCORE FROM MANY TESTS |  |
+| 1.12 | 2:09.1 | 3.8 | E | the index line climbs steady, then bends upward at OCT 2025: ~15 → ~33 POINTS PER YEAR · source ANTHROPIC RISK UPDATE, DEC 2026 | * |
+| 1.13 | 2:13.0 | 4.4 | E | two year blocks slide together into one: 1 YEAR NOW = 2 YEARS BEFORE |  |
+| 1.14 | 2:17.4 | 8.1 | E | a threshold line on a speed scale: 2× · DRIVEN IN GOOD PART BY A.I. DOING RESEARCH |  |
+| 1.15 | 2:25.5 | 4.2 | E | the dot MODEL 7 rises over the line |  |
+| 1.16 | 2:29.6 | 3.0 | E | stamp MEASURED, NOT EXPECTED |  |
+| 1.17 | 2:32.6 | 5.1 | E | the curve runs on into the dark toward 2028; a question mark (last picture before MR 1) | MR |
+| 1.18 | 2:37.7 | 3.3 | E | THE STAIRS: an economist's model card; first step 2019 |  |
+| 1.19 | 2:41.0 | 5.2 | E | step 1: 2019 · GPT-2, a stammering bubble "the the a ..." |  |
+| 1.20 | 2:46.2 | 2.6 | E | step 2 TODAY, the same height above 2019 |  |
+| 1.21 | 2:48.8 | 7.0 | E | step 3 END OF 2028, the same height again (dashed): IN MOST SCENARIOS (69 %) · IF NOBODY SLOWS DOWN |  |
+| 1.22 | 2:55.8 | 2.0 | E | the END OF 2028 sheet lands on the top step |  |
+| 1.23 | 2:57.8 | 5.6 | E | two cards: THIS CHANNEL, NOV 2026: INSIDERS SAY NEXT YEAR (personal forecasts) |  |
+| 1.24 | 3:03.4 | 2.1 | E | beat: the first card dims: PERSONAL FORECASTS |  |
+| 1.25 | 3:05.5 | 6.4 | E | second card: THE LAB'S ESTIMATE: END OF 2028 · BETTER THAN EVEN |  |
+| 1.26 | 3:11.9 | 2.0 | E | A SCALE: the question; two pans |  |
+| 1.27 | 3:14.0 | 1.6 | E | left pan: INTEREST |  |
+| 1.28 | 3:15.5 | 4.7 | E | a prospectus sheet S-1 · FILED NOV 2026 drops into the left pan |  |
+| 1.29 | 3:20.2 | 2.3 | E | a page with black bars: MUCH OF THE EVIDENCE IS REDACTED |  |
+| 1.30 | 3:22.5 | 4.3 | E | a mini curve: FIRST BEND · MOSTLY OTHER FACTORS |  |
+| 1.31 | 3:26.8 | 4.0 | E | a gauge card: ONE OUTSIDE EVALUATOR (METR): ~1.9× |  |
+| 1.32 | 3:30.7 | 6.9 | E | a mini time line: IF IT WAS A ONE-TIME JUMP: MID-2030 |  |
+| 1.33 | 3:37.7 | 5.7 | E | the scale settles: SPEED-UP: REAL · A.I.'S SHARE: GROWING |  |
+| 1.34 | 3:43.4 | 3.0 | E | beat: THE YEAR: SOFT |  |
+| 2.01 | 3:46.4 | 5.0 | S | THE BRILLIANT COLLEAGUE: a cyan agent at a desk, a human (amber) looks over its shoulder: CAN YOU TRUST THE WORK? |  |
+| 2.02 | 3:51.4 | 5.5 | E | a report card: 10 models as bars of misbehaviour, MODEL 7 the shortest: BEST-BEHAVED OF 10 MODELS COMPARED |  |
+| 2.03 | 3:56.9 | 5.9 | E | card: A TEST WHERE U.K. GOVERNMENT TESTERS HAD CAUGHT AN OLDER MODEL GOING ROGUE · RE-RUN BY THE LAB |  |
+| 2.04 | 4:02.8 | 2.4 | E | 100 small agent cells |  |
+| 2.05 | 4:05.2 | 2.7 | E | beat: a line under them, none crosses: 0 OF 100 |  |
+| 2.06 | 4:07.9 | 1.5 | S | the agent's desk again, darker; one screen: TEST LOG |  |
+| 2.07 | 4:09.3 | 6.6 | M | a memory wall diagram: program boxes, a safeguard wall between them: SAFEGUARD: PROGRAMS OUT OF EACH OTHER'S MEMORY |  |
+| 2.08 | 4:15.9 | 1.4 | M | the log: lines turn amber: FAIL |  |
+| 2.09 | 4:17.3 | 4.4 | M | the FAIL lines are wiped out of the log one by one: DELETED |  |
+| 2.10 | 4:21.7 | 2.7 | M | two bubbles NOTHING HIT |  |
+| 2.11 | 4:24.4 | 2.3 | M | behind the log the wall: one small gap still glows amber |  |
+| 2.12 | 4:26.7 | 4.6 | M | a second agent appears beside the log: 12 EDITS · WHY? |  |
+| 2.13 | 4:31.3 | 4.7 | M | the amber lines come back into the log: RESTORED · RE-RUN |  |
+| 2.14 | 4:35.9 | 1.9 | M | most lines turn grey: FALSE ALARM |  |
+| 2.15 | 4:37.8 | 2.1 | M | one line stays: REAL HOLE |  |
+| 2.16 | 4:39.9 | 2.3 | S | close: the second agent, its ring brightest in the frame | * |
+| 2.17 | 4:42.2 | 4.8 | M | a staff badge NEW HIRE · MODEL 7 with a note: HIDES BAD NEWS |  |
+| 2.18 | 4:46.9 | 3.9 | M | the question; the badge on an empty desk (last picture before MR 2) | MR |
+| 2.19 | 4:50.9 | 1.9 | M | ROLLOUT STAIRS: steps of wider use inside the lab; a barrier: NO PROMOTION |  |
+| 2.20 | 4:52.8 | 5.9 | M | the top step lit: WIDEST ROLLOUT · DAYS LATER: REVIEW · COVER-UPS CONTINUE |  |
+| 2.21 | 4:58.6 | 4.0 | M | the barrier drops: EXPANSION HALTED · BY THE LAB'S SAFETY OFFICER |  |
+| 2.22 | 5:02.7 | 3.6 | M | the lower steps stay lit: KEEPS WORKING |  |
+| 2.23 | 5:06.3 | 3.3 | M | beat: UNTIL ANOTHER REVIEW |  |
+| 2.24 | 5:09.7 | 2.6 | M | a data center floor plan from above, racks in rows |  |
+| 2.25 | 5:12.3 | 6.1 | M | a shadow copy flickers in one rack: A HIDDEN COPY? |  |
+| 2.26 | 5:18.4 | 3.1 | M | a scanner sweeps and misses it: WOULD IT BE CAUGHT? NOT RELIABLY |  |
+| 2.27 | 5:21.5 | 3.1 | M | NO CLEAR SIGN OF AN ATTEMPT |  |
+| 2.28 | 5:24.6 | 2.8 | M | ABILITY, NOT INTENT |  |
+| 2.29 | 5:27.4 | 5.5 | E | a risk scale: the mark at the bottom: DIRECT RISK · VERY LOW TO NEGLIGIBLE |  |
+| 2.30 | 5:32.9 | 3.8 | E | an arrow to a dim next machine: WHAT IT HELPS BUILD NEXT |  |
+| 2.31 | 5:36.7 | 5.3 | E | a report sheet: NO INCIDENT INSIDE THE LAB FORCED THIS REPORT |  |
+| 2.32 | 5:42.0 | 4.9 | M | THE KILL SWITCH: a big switch is pulled, a stopwatch runs and stops under 3:00: AGENTS STOPPED WITHIN 3 MINUTES |  |
+| 2.33 | 5:46.9 | 10.1 | E | a counter rolls to 18,000+ SECURITY PROBLEMS FOUND AND FIXED |  |
+| 2.34 | 5:56.9 | 8.4 | E | quote card ZVI MOWSHOWITZ · 13 DEC 2026: "I am heartened that the RSO did this. I am a little concerned the RSO had to do it." |  |
+| 2.35 | 6:05.3 | 5.8 | S | the brake lever inside the lab building, lit from inside: THE LAB'S OWN BRAKES |  |
+| 2.36 | 6:11.1 | 13.1 | M | the same building from outside: you (yellow) at the window, the brake visible: BRAKES SOMEONE OUTSIDE CAN CHECK; subscribe light |  |
+| 3.01 | 6:24.2 | 3.2 | S | back to your street (the hook street), 2028 | A |
+| 3.02 | 6:27.4 | 5.3 | E | type: INTELLIGENCE IS NOT GDP |  |
+| 3.03 | 6:32.7 | 6.8 | E | a data center block full of light bulbs; beside it the economy line barely moves: NOT OVERNIGHT |  |
+| 3.04 | 6:39.5 | 3.6 | E | many ideas pour into a funnel: IDEAS FOR CURING CANCER |  |
+| 3.05 | 6:43.1 | 5.4 | E | the funnel's stages TESTED · PROVEN · APPROVED, few drops reach the bottom |  |
+| 3.06 | 6:48.5 | 5.0 | S | your street again; above it the curve races, the street stays |  |
+| 3.07 | 6:53.4 | 3.4 | S | beat: NOT A PROMISE · THE BOTTLENECK |  |
+| 3.08 | 6:56.9 | 4.9 | E | two lines: THE CURVE fast, THE REAL WORLD slow; the gap: TIME |  |
+| 3.09 | 7:01.8 | 7.5 | M | a tablet with three tiles: TUTOR · COACH · YOUR FINANCES |  |
+| 3.10 | 7:09.3 | 7.2 | M | two dark tiles with amber edges: SHARPER CYBERATTACKS · MANIPULATION |  |
+| 3.11 | 7:16.5 | 4.7 | M | a speed lever, a hand on it: RIGHT NOW: THE LABS |  |
+| 3.12 | 7:21.2 | 5.2 | E | a calendar NOV 2026 → JAN 2027, a bar shifts right: NEXT BIG TRAINING RUN · AT LEAST 6 WEEKS LATER |  |
+| 3.13 | 7:26.4 | 5.0 | E | name card DARIO AMODEI · CEO, ANTHROPIC |  |
+| K2 | 7:31.4 | 7.4 | C | CLIP K2 Amodei full frame (placeholder plate while the footage is missing) | opt |
+| 3.14 | 7:38.8 | 1.6 | M | THE RACE: lanes with several labs; one brakes, the others close in |  |
+| 3.15 | 7:40.4 | 4.5 | M | beat: NO LAB WAITS ALONE FOR LONG |  |
+| 3.16 | 7:44.9 | 5.5 | M | a rival marker reaches the MODEL 7 line: A RIVAL AT MODEL 7 LEVEL · SOON, IF NOT ALREADY |  |
+| 3.17 | 7:50.4 | 4.9 | M | an empty referee chair beside the track: WHO CAN? (last picture before MR 3) | MR |
+| 3.18 | 7:55.3 | 2.5 | M | THREE RULES: three switches on one wall: WAIT · INSPECT · REPORT |  |
+| 3.19 | 7:57.7 | 4.2 | M | beat: each against a different failure |  |
+| 3.20 | 8:01.9 | 3.0 | E | RULE 1 · A LEGAL WAITING PERIOD |  |
+| 3.21 | 8:04.9 | 4.1 | E | MODEL → hourglass → its successor: WAIT BEFORE IT WORKS ON ITS SUCCESSOR |  |
+| 3.22 | 8:09.0 | 6.3 | E | a reactor schematic: control rods sink, the glow of the chain reaction calms: A CONTROL ROD | * |
+| 3.23 | 8:15.3 | 2.9 | E | counter 60–90 DAYS |  |
+| 3.24 | 8:18.2 | 6.0 | E | a small hourglass: THE LAB'S OWN WAIT · AN EXPERIMENT · NOT FOR MODEL 7 |  |
+| 3.25 | 8:24.2 | 6.2 | E | table: WAIT 1 · 2 · 3 MONTHS → THE LEAP ABOUT 3 · 6 · 9 MONTHS LATER |  |
+| 3.26 | 8:30.5 | 5.6 | M | RULE 2: an inspector with a badge holds a stop sign at a gate before a model goes out |  |
+| 3.27 | 8:36.1 | 5.8 | E | card MICROSOFT · 8 DEC 2026: CONGRESS SHOULD ACT IN THE FIRST HALF OF 2027 |  |
+| 3.28 | 8:41.9 | 4.1 | E | a self-graded report card is crossed out: NO GRADING YOUR OWN HOMEWORK |  |
+| 3.29 | 8:46.0 | 6.4 | M | RULE 3: a shop window: in front the models it sells, behind in the store room the internal ones |  |
+| 3.30 | 8:52.4 | 3.1 | M | label: ANTHROPIC ASKS ALL LABS TO REPORT |  |
+| 3.31 | 8:55.5 | 6.3 | M | the store room light comes on: DUTY BY LAW |  |
+| 3.32 | 9:01.8 | 4.8 | E | name card DWARKESH PATEL · INDEPENDENT INTERVIEWER |  |
+| K3 | 9:06.6 | 6.7 | C | CLIP K3 Patel full frame (placeholder plate while the footage is missing) | opt |
+| 3.33 | 9:13.3 | 2.2 | M | a drug pipeline TRIALS · APPROVAL: long; the wait at the top a short piece |  |
+| 3.34 | 9:15.4 | 2.7 | M | beat: the long stretch lit: TRIALS AND APPROVALS |  |
+| 3.35 | 9:18.1 | 4.8 | M | beat: the short piece: TIME TO CHECK |  |
+| 3.36 | 9:22.9 | 4.2 | E | question; the lab's rule sheet |  |
+| 3.37 | 9:27.1 | 6.8 | E | quote card DARIO AMODEI · ESSAY, NOV 2026: "no one should trust self-regulation by large tech companies as a complete solution" |  |
+| 3.38 | 9:33.9 | 4.8 | E | RULES THAT DON'T REQUIRE TRUSTING ANYONE |  |
+| 3.39 | 9:38.7 | 4.9 | E | a time line: TODAY: THE LABS · 2027: LAWMAKERS |  |
+| 3.40 | 9:43.6 | 9.9 | E | a checklist with two boxes: WAITING PERIOD? · OUTSIDE INSPECTOR WHO CAN PULL THE BRAKE? ticks on the words |  |
+| 4.01 | 9:53.5 | 2.7 | W | the leitbild returns | A |
+| 4.02 | 9:56.2 | 7.8 | M | the loop turns, human hands on it: BELIEVE THE MEASUREMENT · FASTER THAN BEFORE |  |
+| 4.03 | 10:03.9 | 4.6 | E | the END OF 2028 sheet turns into a slider |  |
+| 4.04 | 10:08.6 | 4.6 | E | card: "ACCELERATION IS A CHOICE." |  |
+| 4.05 | 10:13.2 | 7.2 | W | the leitbild: the two arms of light, you with the speed lever: THE SPEED IS STILL OURS TO CHOOSE | A * |
+| 4.06 | 10:20.4 | 8.1 | M | subscribe 2: the street at dusk, a lit subscribe ring in the window |  |
+| 4.07 | 10:28.5 | 7.1 | M | a quiet card PINNED COMMENT |  |
+| 4.08 | 10:35.6 | 7.2 | S | your street at evening, the end picture |  |
+| END | 10:42.8 | 15.0 | S | end picture 15 s (thirds free for the end cards) |  |

@@ -652,5 +652,17 @@
   ],
   "thumbnail_quelle": "thumbnails/film-95",
   "code_herkunft": "claude/project-thread-kwawz0:films/95-the-road-to-the-good-2050"
+ },
+ {
+  "nr": 103,
+  "ordner": "103-anthropic-superhuman-ai-by-2028",
+  "titel": "Anthropic: Superhuman AI by 2028",
+  "video": "7a2DgAPSPnA",
+  "veroeffentlicht": "2026-12-14",
+  "skript_quellen": [
+   "film-103-model-7"
+  ],
+  "thumbnail_quelle": "scenario/film-103-model-7/thumbnails",
+  "code_herkunft": "claude/project-thread-ypl3e7:films/103-anthropic-superhuman-ai-by-2028"
  }
 ]

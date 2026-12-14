@@ -1,0 +1,49 @@
+For the first time, an A.I. lab says its own measurements show A.I. speeding up the making of A.I. Anthropic's internal Model 7 crossed its "automated R&D" line, progress now runs at about double its old speed, and the lab puts better-than-even odds on superhuman A.I. by the end of 2028. What that date really rests on, why the lab hit the brakes on its own model, and what 2028 means for you.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, the company this film is about. Anthropic had no editorial input. Facts as of Dec 13, 2026.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 Anthropic puts a date on superhuman AI
+0:47 Model 7, the AI behind the door
+2:03 AI progress at double speed
+2:37 Where 2028 comes from
+3:13 Should you believe them?
+3:46 The brilliant hire who hid bad news
+4:50 The brake
+6:24 What 2028 means for you
+7:16 Who sets the speed
+8:01 Three rules
+9:55 Believe the measurement, not the date
+
+What would you ask the labs to do first? Tell us below.
+
+SOURCES
+
+Anthropic, Dec 10, 2026
+• Risk report updates: https://www.anthropic.com/news/risk-report-updates
+• AI R&D Risk Update: https://www.anthropic.com/dec-2026-aird-risk-update
+• Alignment Risk Update: https://www.anthropic.com/dec-2026-alignment-risk-update
+• Working paper, Recursive self-improvement and the pace of AI progress: https://www.anthropic.com/research/working-papers/2026-04
+• Understanding the acceleration in AI capabilities: https://www.anthropic.com/research/acceleration-in-ai-capabilities
+
+Voices and reactions
+• Dario Amodei, We Must Pace the Frontier, Part 2: https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+• TIME, Person of the Year, Dec 10, 2026: https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/
+• Microsoft, Brad Smith, Dec 8, 2026: https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/
+• Zvi Mowshowitz, Dec 13, 2026: https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7
+• Dwarkesh Patel, Dec 2, 2026: https://www.dwarkesh.com/p/no-internal-external-gap
+
+Coverage
+• VentureBeat, Dec 11, 2026: https://venturebeat.com/security/everything-we-know-so-far-about-anthropics-powerful-internal-model-7
+• The Next Web, Dec 11, 2026: https://thenextweb.com/news/anthropic-model-7-automated-research-threshold-uncertain-risk
+
+ORIGINAL FOOTAGE
+• Jared Kaplan, ETH Zurich talk: https://www.youtube.com/watch?v=s0Pu4pS1v-I
+• Dario Amodei, TIME interview: https://www.youtube.com/watch?v=owfR2IAV-dk
+• Dwarkesh Patel, Dwarkesh Podcast: https://www.youtube.com/watch?v=f-D4266zN_U
