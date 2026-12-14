@@ -1,0 +1,47 @@
+[
+{
+"f": "M0",
+"from": 0.0,
+"fin": 2.0,
+"note": "H hook: a date on superhuman AI, the measurement, the loop (film 95 track M0, reused)"
+},
+{
+"f": "M1",
+"from_word": "The first machine to get there",
+"dt": -0.6,
+"fin": 3.0,
+"note": "Model Seven, the work, K1, how much faster, the safety line, MID-ROLL 1"
+},
+{
+"f": "M2",
+"from_word": "Economists working with the lab",
+"dt": -0.6,
+"fin": 3.0,
+"note": "the date, insiders vs the lab, should you believe it, what holds up"
+},
+{
+"f": "M3",
+"from_word": "But if machines now do more",
+"dt": -0.6,
+"fin": 3.0,
+"note": "trust: the cover-up in the log (darker), MID-ROLL 2, the brake, the gap, hope, subscribe 1"
+},
+{
+"f": "M4",
+"from_word": "So what does twenty twenty-eight mean",
+"dt": -0.6,
+"fin": 3.0,
+"note": "what 2028 means for you, who sets the speed, K2, MID-ROLL 3, three rules, K3, steelman"
+},
+{
+"f": "M5",
+"from_word": "Believe the measurement",
+"dt": -3.4,
+"fin": 3.0,
+"fade_end": {
+"start_before_end": 15.0,
+"to_before_end": 1.0
+},
+"note": "close: should you believe them, the speed is ours, subscribe 2, course line, last line; fades out over the 15 s end screen"
+}
+]

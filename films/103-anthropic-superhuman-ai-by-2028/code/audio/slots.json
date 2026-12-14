@@ -1,0 +1,96 @@
+{
+ "duration": 657.805,
+ "end_screen": {
+  "start": 642.805,
+  "dur": 15.0,
+  "end": 657.805,
+  "call": "t40",
+  "call_start": 620.435,
+  "call_end": 627.695,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t20": {
+   "start": 371.105,
+   "end": 382.875
+  },
+  "t40": {
+   "start": 620.435,
+   "end": 627.695
+  }
+ },
+ "slots": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 100.29,
+   "end": 113.595,
+   "dur": 13.305,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Jared Kaplan",
+   "source": "s0Pu4pS1v-I ZEITMARKE OFFEN",
+   "file": "K1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 13.305
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "7",
+   "start": 451.365,
+   "end": 457.865,
+   "dur": 6.5,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Dario Amodei",
+   "source": "owfR2IAV-dk ZEITMARKE OFFEN",
+   "file": "K2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 6.5
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "sec": "8",
+   "start": 546.575,
+   "end": 552.315,
+   "dur": 5.74,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Dwarkesh Patel",
+   "source": "f-D4266zN_U ZEITMARKE OFFEN",
+   "file": "K3.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 5.74
+  }
+ ],
+ "clips": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 100.29,
+   "end": 113.595,
+   "under": false
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "7",
+   "start": 451.365,
+   "end": 457.865,
+   "under": false
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "sec": "8",
+   "start": 546.575,
+   "end": 552.315,
+   "under": false
+  }
+ ]
+}
