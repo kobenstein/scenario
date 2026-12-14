@@ -1,0 +1,6 @@
+{
+ "_comment": "Film 103 clip slots K1 / K2 / K3 (picture side). audio/clips_cfg.json (the audio agent's) wins per id when its speaker matches. quote = what the card shows while there is no footage (only verified wording; K1 has no verified quote yet, so its plate shows the name and the talk).",
+ "K1": { "speaker": "Jared Kaplan", "role": "Chief Science Officer, Anthropic", "src": "ETH Zurich talk", "quote": "" },
+ "K2": { "speaker": "Dario Amodei", "role": "CEO, Anthropic", "src": "TIME · Dec 2026", "quote": "Six weeks doesn't sound like a lot, but it's an eternity in AI world." },
+ "K3": { "speaker": "Dwarkesh Patel", "role": "Independent interviewer", "src": "Dwarkesh Podcast", "quote": "The public deserves to see your internal models." }
+}
