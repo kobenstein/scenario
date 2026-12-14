@@ -30,6 +30,7 @@ export default async function c04(Tm, R) {
       const t19 = s.r('1.19'), tB = s.w('barely string'), t20 = s.r('1.20'), t21 = s.r('1.21'), tN = s.w('if nobody slows'), tT = s.w("beyond today's"), t22 = s.r('1.22');
       K.ground(ctx, t, { glow: [1450, 300, 900, .3], stars: 40 });
       const z = push(t, s, .04); ctx.save(); zoomAt(ctx, z, 960, 600);
+      ctx.save(); ctx.globalAlpha *= .22 * (1 - span(t, t21, t21 + 1)); K.stairs(ctx, t, { x0: 300, y0: 800, sw: 440, sh: 160, steps: [{ top: '', u: 1, dash: true }, { top: '', u: 1, dash: true }, { top: '', u: 1, dash: true }] }); ctx.restore();
       const pts = K.stairs(ctx, t, { x0: 300, y0: 800, sw: 440, sh: 160, steps: [
         { top: '2019', sub: 'GPT-2', u: span(t, t19 - .4, t19 + .6) },
         { top: 'Today', sub: "TODAY'S BEST", u: span(t, t20 - .3, t20 + .7) },
@@ -37,9 +38,9 @@ export default async function c04(Tm, R) {
       ctx.restore();
       lab(ctx, "THE ECONOMISTS' MODEL", 420, 200, env(t, s.a, s.b + 1, .5), { size: 22, col: INK.sub });
       K.stammer(ctx, t, 520, 470, span(t, tB - .2, tB + 1.4) * (1 - span(t, t21, t21 + .5)));
-      lab(ctx, 'IF NOBODY SLOWS DOWN', 1460, 820, span(t, tN - .1, tN + .5), { size: 24 });
+      lab(ctx, 'IF NOBODY SLOWS DOWN', 1400, 850, span(t, tN - .1, tN + .5), { size: 24 });
       lab(ctx, '69 % OF SCENARIOS', 1460, 280, span(t, tT - .2, tT + .5) * (1 - span(t, t22 - .3, t22)), { size: 20, col: INK.sub });
-      K.calSheet(ctx, t, 1435, 128, 170, span(t, t22 - .2, t22 + .6), { top: 'END OF', big: '2028' });
+      K.calSheet(ctx, t, 1315, 128, 170, span(t, t22 - .2, t22 + .6), { top: 'END OF', big: '2028' });
       void pts;
     } };
 
@@ -53,12 +54,13 @@ export default async function c04(Tm, R) {
       lab(ctx, 'PERSONAL FORECASTS', 570, 660, span(t, t24, t24 + .5), { size: 22, col: INK.sub });
       card(ctx, 1040, 300, 620, 300, span(t, t25 - .2, t25 + .5), { top: "THE LAB'S OWN ESTIMATE", big: 'End of 2028', sub: span(t, tE - .1, tE) > 0 ? 'BETTER THAN EVEN' : ' ', gold: 1 });
       lab(ctx, 'LATER · MORE CAREFUL', 1350, 660, span(t, tC - .1, tC + .5), { size: 22 });
+      ctx.restore();
       void tI;
     } };
 
   // ================================================================ S3 THE SCALE (who is talking)
   const LPAN = [960 - 520, 300 + 230];
-  const S3 = { id: '1.26', out: { k: 'portal', lead: .45, dur: 1.15, win: [380, 330, 300, 169] },
+  const S3 = { id: '1.26', out: { k: 'portal', lead: .6, dur: 1.5, win: [380, 330, 300, 169] },
     draw(ctx, t, s) {
       const t27 = s.r('1.27'), t28 = s.r('1.28'), tM = s.w('worth money'), t29 = s.r('1.29');
       K.ground(ctx, t, { glow: [960, 340, 1000, .3], stars: 30 });

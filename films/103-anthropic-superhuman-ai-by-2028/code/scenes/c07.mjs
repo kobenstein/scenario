@@ -38,6 +38,8 @@ export default async function c07(Tm, R) {
       const tI = s.w('intelligence is not');
       K.ground(ctx, t, { glow: [960, 480, 1000, .35], stars: 30 });
       lab(ctx, "THE ECONOMISTS' SURPRISING ANSWER", 960, 300, env(t, s.a, s.b + 1, .4), { size: 22, col: INK.sub });
+      K.calSheet(ctx, t, 1480, 120, 160, span(t, s.a - .2, s.a + .6) * (1 - span(t, tI - .4, tI)), { top: 'END OF', big: '2028', q: span(t, s.a + .4, s.a + 1) });
+      K.question(ctx, 'What does it change?', W / 2, 520, 84, span(t, s.a, s.a + .5) * (1 - span(t, tI - .45, tI - .1)));
       K.sayLine(ctx, t, [['Intelligence', tI], ['is', tI + .35], ['not', tI + .5, .95], ['GDP.', tI + .75]], W / 2, 520, 110, { align: 'center' });
       const lu = span(t, tI + .8, tI + 1.8); if (lu > 0) { ctx.fillStyle = rgba(STEEL.lit, .7); ctx.fillRect(560, 620, 800 * sineIO(lu), 4); }
     } };

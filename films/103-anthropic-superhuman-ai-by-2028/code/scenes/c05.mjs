@@ -40,7 +40,7 @@ export default async function c05(Tm, R) {
     } };
 
   // ================================================================ S3 THE RE-RUN TEST · 100 AGENTS · 0 CROSS
-  const S3 = { id: '2.03', out: { k: 'portal', lead: .45, dur: 1.15, win: [W / 2 - 40, 300 - 22, 80, 45] },
+  const S3 = { id: '2.03', out: { k: 'portal', lead: .55, dur: 1.4, win: [W / 2 - 40, 300 - 22, 80, 45] },
     draw(ctx, t, s) {
       const tB = s.w('British government'), tR = s.w('going rogue'), t4 = s.r('2.04'), t5 = s.r('2.05'), tL = s.w('crossed the line');
       K.ground(ctx, t, { glow: [960, 460, 1000, .3], stars: 20 });
@@ -48,7 +48,7 @@ export default async function c05(Tm, R) {
       const cu = span(t, s.a - .3, s.a + .5) * (1 - up);
       if (cu > 0) { K.panel(ctx, 360, 300, 1200, 380, cu, { fa: .85 }); ctx.save(); ctx.globalAlpha *= cu;
         caps(ctx, 'A TEST THE LAB RE-RAN', 960, 370, 1, { size: 22, col: INK.sub, align: 'center' });
-        K.big(ctx, 'U.K. government testers', 960, 470, 64, span(t, tB - .3, tB + .5), { align: 'center' });
+        K.big(ctx, 'U.K. government testers', 960, 470, 64, span(t, Math.min(tB - .3, s.a + .3), Math.min(tB - .3, s.a + .3) + .8), { align: 'center' });
         K.big(ctx, [['had caught an older model ', 0], ['going rogue', .9]], 960, 560, 52, span(t, tR - .6, tR + .3), { align: 'center' });
         ctx.restore(); }
       lab(ctx, 'THE RE-RUN · 100 MODEL 7 AGENTS', 960, 220, up, { size: 24, col: CYAN.core });

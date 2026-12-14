@@ -15,4 +15,4 @@ for i in range(len(d)):
     if d[i] > 12: bad.append((t, 'LURCH', round(float(d[i]), 1)))
     elif len(nb) and d[i] > 2.5 * nb.mean() + 1.5: bad.append((t, 'POP', round(float(d[i]), 1)))
 print(f'{len(f)} frames, mean diff {d.mean():.2f}, max {d.max():.1f} at {off + (d.argmax() + 1) / 30:.2f} s, flagged {len(bad)}')
-for b in bad[:60]: print(*b)
+for b in bad[:int(sys.argv[3]) if len(sys.argv) > 3 else 60]: print(*b)

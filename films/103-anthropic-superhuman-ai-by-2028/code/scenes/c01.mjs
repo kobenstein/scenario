@@ -19,8 +19,8 @@ export const C01_PLATE = [790, 162, 340, 191];   // the MODEL 7 plate region of 
 
 export default async function c01(Tm, R) {
   // ================================================================ S1 THE LEITBILD
-  const SHEET = [1290, 230, 300, 336];
-  const S1 = { id: 'H.01', out: { k: 'portal', lead: .5, dur: 1.2, ease: sineIO, win: [SHEET[0] - 20, SHEET[1] + 40, 340, 191] },
+  const SHEET = [1110, 470, 250, 280];
+  const S1 = { id: 'H.01', out: { k: 'portal', lead: .6, dur: 1.5, ease: sineIO, win: [SHEET[0] - 20, SHEET[1] + 50, 290, 163] },
     draw(ctx, t, s) {
       const tE = s.w('the end of twenty'), tS = s.w('superhuman');
       const z = 1 + .05 * sineIO(span(t, -.2, s.b + .3));
@@ -100,7 +100,7 @@ export default async function c01(Tm, R) {
   // ================================================================ S6 SOONER
   const TX = (yr) => lerp(260, 1660, (yr - 2025) / 3);
   const MARK = [TX(2025.8), 520];
-  const S6 = { id: 'H.10', out: { k: 'iris', lead: .4, dur: 1.0, c: [MARK[0], MARK[1], 24] },
+  const S6 = { id: 'H.10', out: { k: 'iris', lead: .5, dur: 1.4, c: [MARK[0], MARK[1], 24] },
     draw(ctx, t, s) {
       const tS = s.w('sooner'), tW = s.w('weaker machines'), tE = s.w('expected');
       K.ground(ctx, t, { glow: [MARK[0], 520, 800, .35], stars: 40 });

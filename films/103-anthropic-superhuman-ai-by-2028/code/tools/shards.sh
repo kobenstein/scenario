@@ -15,7 +15,7 @@ for ((a=F0; a<F1; a+=SHARD)); do
   b=$((a+SHARD)); [ $b -gt $F1 ] && b=$F1; n=$(printf %03d $i)
   echo "file '$WORK/s$n.mp4'" >> "$WORK/list.txt"
   if [ "${REUSE:-0}" != 1 ] || [ ! -s "$WORK/s$n.mp4" ]; then
-    echo "node --expose-gc render.mjs --out $WORK/s$n.mp4 --from $(python3 -c "print($a/30)") --to $(python3 -c "print($b/30)") > $WORK/s$n.log 2>&1" >> "$WORK/jobs.txt"
+    echo "node --expose-gc render.mjs ${RARGS:-} --out $WORK/s$n.mp4 --from $(python3 -c "print($a/30)") --to $(python3 -c "print($b/30)") > $WORK/s$n.log 2>&1" >> "$WORK/jobs.txt"
   fi
   i=$((i+1))
 done

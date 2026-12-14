@@ -27,7 +27,7 @@ export default async function c09(Tm, R) {
       K.qcard(ctx, t, { x: W / 2, y: 400, w: 1300, size: 70, u: span(t, s.a - .3, tI + .8), quote: 'The public deserves to see your internal models.', name: 'DWARKESH PATEL · INDEPENDENT INTERVIEWER', src: 'ESSAY · 2 DEC 2026', warm: ['internal'] });
     } };
 
-  const S2 = { id: '3.33', out: { k: 'portal', lead: .45, dur: 1.1, win: [760, 300, 400, 225] },
+  const S2 = { id: '3.33', out: { k: 'portal', lead: .55, dur: 1.4, win: [760, 300, 400, 225] },
     draw(ctx, t, s) {
       const t34 = s.r('3.34'), t35 = s.r('3.35'), tC = s.w('time to check');
       K.ground(ctx, t, { glow: [960, 460, 1000, .3], stars: 20 });

@@ -26,7 +26,7 @@ export default async function c10(Tm, R) {
       K.question(ctx, 'So should you believe them?', W / 2, 230, 84, span(t, s.a - .2, s.a + .4), { warm: 'believe' });
     } };
 
-  const S2 = { id: '4.02', out: { k: 'pull', lead: .45, dur: 1.1, win: [880, 420, 160, 180] },
+  const S2 = { id: '4.02', out: { k: 'pull', lead: .6, dur: 1.6, win: [880, 420, 160, 180] },
     draw(ctx, t, s) {
       const tM = s.w('the measurement'), tS = s.w('started turning'), tN = s.w('not on its own'), tF = s.w('faster than before');
       K.ground(ctx, t, { glow: [960, 500, 900, .35], stars: 40 });
@@ -49,12 +49,12 @@ export default async function c10(Tm, R) {
       lab(ctx, 'IT ASSUMES NOBODY SLOWS DOWN', 960, 220, span(t, tA - .2, tA + .4), { size: 24, col: INK.sub });
     } };
 
-  const S4 = { id: '4.04', out: { k: 'portal', lead: .45, dur: 1.2, win: [760, 520, 400, 225] },
+  const S4 = { id: '4.04', out: { k: 'portal', lead: .6, dur: 1.6, win: [760, 520, 400, 225] },
     draw(ctx, t, s) {
       const tC = s.w('is a choice');
       K.ground(ctx, t, { glow: [960, 480, 1000, .45], stars: 30 });
       lab(ctx, "IN THE ECONOMISTS' OWN WORDS", 960, 330, span(t, s.a - .3, s.a + .3), { size: 22, col: INK.sub });
-      K.sayLine(ctx, t, [['Acceleration', tC - .6], ['is', tC], ['a', tC + .15], ['choice.', tC + .3, .95]], W / 2, 520, 120, { align: 'center' });
+      K.sayLine(ctx, t, [['Acceleration', Math.min(tC - .6, s.a + .35)], ['is', tC], ['a', tC + .15], ['choice.', tC + .3, .95]], W / 2, 520, 120, { align: 'center' });
       const ru = span(t, tC + .5, tC + 1.1); if (ru > 0) { ctx.fillStyle = rgba(GOLD.lit, .8); ctx.fillRect(960 - 120 * sineIO(ru), 600, 240 * sineIO(ru), 3); }
     } };
 
