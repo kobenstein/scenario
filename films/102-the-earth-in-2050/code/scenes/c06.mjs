@@ -68,14 +68,14 @@ function chip(ctx, x, y, label, lvl, u) {
   ctx.restore();
 }
 // flat ground band from y0 down (night), with a soft top line
-function groundBand(ctx, y0, o = {}) {
+export function groundBand(ctx, y0, o = {}) {
   ctx.fillStyle = K.lin(ctx, 0, y0, 0, H, [[0, o.top || '#141d4c'], [1, o.bot || '#090e2c']]); ctx.fillRect(-W, y0, W * 3, H * 2);
   ctx.fillStyle = rgba(o.line || '#4a5aa8', .5); ctx.fillRect(-W, y0, W * 3, 2);
 }
 // a small navy plate behind a label on a busy picture
-const plate = (ctx, cx, cy, w, h, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = rgba(NIGHT.a, .82); ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fill(); ctx.strokeStyle = rgba(P.cream, .14); ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); };
+export const plate = (ctx, cx, cy, w, h, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = rgba(NIGHT.a, .82); ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fill(); ctx.strokeStyle = rgba(P.cream, .14); ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); };
 // a cloud (flat, two-tone)
-function cloud(ctx, x, y, s, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#c9cfe6'; for (const [dx, dy, r] of [[-40, 6, 30], [-8, -12, 40], [34, 2, 32], [62, 12, 22]]) { ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, 7); ctx.fill(); } ctx.fillStyle = '#9aa3c6'; ctx.fillRect(x - 70 * s, y + 10 * s, 150 * s, 24 * s); ctx.restore(); }
+export function cloud(ctx, x, y, s, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#c9cfe6'; for (const [dx, dy, r] of [[-40, 6, 30], [-8, -12, 40], [34, 2, 32], [62, 12, 22]]) { ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, 7); ctx.fill(); } ctx.fillStyle = '#9aa3c6'; ctx.fillRect(x - 70 * s, y + 10 * s, 150 * s, 24 * s); ctx.restore(); }
 
 export default async function c06(Tm, R) {
   const at = (ph, row, d = .5) => { try { return Tm.G(ph, 0, R[row] - .05); } catch { return R[row] + d; } };
