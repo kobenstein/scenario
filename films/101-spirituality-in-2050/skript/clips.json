@@ -1,0 +1,80 @@
+[
+  {
+    "id": "c1-musk-find-out",
+    "person": "Elon Musk",
+    "url": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+    "start": "31:08",
+    "end": "31:20",
+    "quote": "I guess we'll find out.",
+    "channel": "Tablet Magazine",
+    "views": 2290983,
+    "date": "2026-12-01",
+    "ampel": "gelb",
+    "note": "Antwort auf die Frage nach dem Sinn menschlichen Lebens, wenn Maschinen perfektes Glück liefern. Zeit nur ungefähr (Drittanbieter-Transkript ~31:17; liegt im Kapitel 26:30 'Humans as bootloader' ✓K) – im Player prüfen und die Frage des Moderators mitnehmen. Alternative im selben Video: ~08:48–09:03 'people will worship practically anything… some people will worship it.' Musik-Check ⚑. [Interesse: xAI/Grok] – kritisch rahmen (§1.9a). Kein neuer Skandal Dez. 2026 gefunden."
+  },
+  {
+    "id": "c2-hassabis-meaning",
+    "person": "Demis Hassabis",
+    "url": "https://www.youtube.com/watch?v=NnVW9epLlTM",
+    "start": null,
+    "end": null,
+    "quote": "there are even bigger questions than that … to do with meaning and um purpose",
+    "channel": "World Economic Forum",
+    "views": 78821,
+    "date": "2026-01-20",
+    "ampel": "grün",
+    "note": "Lizenz laut YouTube-API: creativeCommon → grün. Wortlaut aus der Bibel ✓, Stelle im 32:11-Video nicht lokalisiert (Transkripte heute blockiert) ⚑ – im Player suchen. Dario Amodei (Anthropic) sitzt mit auf dem Podium → Offenlegung in der Beschreibung. [Interesse: Google DeepMind]"
+  },
+  {
+    "id": "c3-lennox-omniscient",
+    "person": "John Lennox",
+    "url": "https://www.youtube.com/watch?v=b1_7Pt0DJos",
+    "start": null,
+    "end": null,
+    "quote": "It appears to be omniscient. You can ask it any question.",
+    "channel": "The Diary Of A CEO Clips",
+    "views": 978774,
+    "date": "2026-06-05",
+    "ampel": "gelb",
+    "note": "Wortlaut aus dem Transkript der Vollfolge (DOAC, 4.6.2026) ✓; Stelle im 23-Minuten-Clip nicht lokalisiert ⚑. Zweiter möglicher Satz: 'you are bowing down to something that in the end is idolatrous because it is less than God.' Musik unter dem Clip prüfen – mit Musik nur Zitatkarte. Alternative mit Kapitelmarke: Socrates in the City https://www.youtube.com/watch?v=-Pmst8bkRaE, 0:00–1:56 'AI as the new religion and oracle' ✓K (737.006 Aufrufe); 1:56–9:10 meiden (Endzeit-Thema). Kein Skandal gefunden."
+  },
+  {
+    "id": "c4-harari-gods-slaves",
+    "person": "Yuval Noah Harari",
+    "url": "https://www.youtube.com/watch?v=H43e72-2aAs",
+    "start": "27:34",
+    "end": null,
+    "quote": "The market says we will create gods and they will be our slaves. … If they are really gods, they will not remain slaves.",
+    "channel": "Yuval Noah Harari",
+    "views": 760336,
+    "date": "2026-11-18",
+    "ampel": "gelb",
+    "note": "Kapitelstart 27:34 'Creating gods, and keeping them slaves' ✓K; genaue Sekunden ⚑ (Wortlaut aus Transkript-Zusammenfassung). Harari war schon in #70 und #75 → nur nutzen, wenn kein anderer Clip passt; nicht 'collective dementia'. Alternative im selben Video: Kapitel 1:01:07 'Will we still be able to make sense of our lives?' ✓K. Gesprächspartner Suleyman [Interesse: Microsoft AI]."
+  },
+  {
+    "id": "c5-mingyur-monkey-mind",
+    "person": "Yongey Mingyur Rinpoche",
+    "url": "https://www.youtube.com/watch?v=DcmxwOd99sQ",
+    "start": null,
+    "end": null,
+    "quote": "[Wortlaut ⚑ – laut Beschreibung: KI wie der 'monkey mind', weder gut noch schlecht; 'you are the master of yourself']",
+    "channel": "Yongey Mingyur Rinpoche",
+    "views": 62828,
+    "date": "2026-11-20",
+    "ampel": "gelb",
+    "note": "Eigener Kanal (755.000 Abonnenten). Nur 5:14 lang – Stelle schnell im Player findbar; 4–15 s wählen. Wortlaut stammt bisher aus der Beschreibung, nicht aus dem Ton ⚑. Kein Skandal gefunden. Ruhige buddhistische Stimme, passt zu 45+."
+  },
+  {
+    "id": "c6-kimmerer-enough",
+    "person": "Robin Wall Kimmerer",
+    "url": "https://www.youtube.com/watch?v=KZEej03M3_Q",
+    "start": "1:14:06",
+    "end": null,
+    "quote": "[Wortlaut ⚑ – Kapitel 'Abundance as Enoughness']",
+    "channel": "Nate Hagens",
+    "views": 215534,
+    "date": "2026-10-21",
+    "ampel": "gelb",
+    "note": "Für Naturzeile und Weg C. Kimmerer spricht hier nicht über KI – nur als Stimme zu Natur und 'genug' einsetzen, nie als KI-Aussage ausgeben. Kapitel ✓K; einen Satz von 4–15 s im Player wählen. Reserve-Kapitel 52:26 'Governance and Seven Generations' ✓K. Kein Skandal gefunden. Zitatkarten-Reserven (nicht als Clip): Sarvapriyananda NDTV m_qAkP5XFRI (rot, TV); Omar Suleiman gYrru2A2-sc (gelb, Jakobs Okay); Tutu 44xbZ8MN1uk (gelb, Archiv 2013)."
+  }
+]

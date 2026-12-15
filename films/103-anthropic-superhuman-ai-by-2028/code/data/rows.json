@@ -1,0 +1,982 @@
+[
+{
+"id": "H.01",
+"phrase": "Anthropic has put a date",
+"type": "W",
+"shows": "THE LEITBILD (thumbnail A): night blue, a robot arm made of gold light draws, with a line of light, a second, bigger arm; tiny below: you in the yellow coat. A calendar sheet END OF 2028 drops in; source ANTHROPIC \u00b7 10 DEC 2026",
+"flag": "A *"
+},
+{
+"id": "H.02",
+"phrase": "Picture yourself then",
+"type": "S",
+"shows": "the same street in 2028 at dusk: your house, lit window, you at the door. SAME HOME \u00b7 SAME STREET \u00b7 SAME JOB stack on the words",
+"flag": ""
+},
+{
+"id": "H.03",
+"phrase": "But at most thinking work",
+"type": "E",
+"shows": "a podium of thinkers: human silhouettes in a row, beside them a cyan disc one step higher: BEST AT MOST THINKING WORK",
+"flag": ""
+},
+{
+"id": "H.04",
+"phrase": "By the lab's own odds",
+"type": "E",
+"shows": "an odds bar 0\u2013100 %, a gold mark just past 50 %: BETTER THAN EVEN \u00b7 BY END OF 2028 \u00b7 THE LAB'S ESTIMATE",
+"flag": ""
+},
+{
+"id": "H.05",
+"phrase": "So should you believe them",
+"type": "E",
+"shows": "the question in serif; the END OF 2028 sheet with a question mark",
+"flag": ""
+},
+{
+"id": "H.06",
+"phrase": "This time, there's a measurement",
+"type": "E",
+"shows": "a measuring instrument: the needle swings and settles: MEASURED",
+"flag": ""
+},
+{
+"id": "H.07",
+"phrase": "And what they measured",
+"type": "E",
+"shows": "THE LOOP: a ring of light turns: MODEL \u2192 HELPS BUILD \u2192 NEXT MODEL; label A.I. HELPING TO BUILD THE NEXT A.I.",
+"flag": "A"
+},
+{
+"id": "H.08",
+"phrase": "Not on its own",
+"type": "E",
+"shows": "amber human hands still hold the ring: NOT ON ITS OWN \u00b7 NOT YET",
+"flag": ""
+},
+{
+"id": "H.09",
+"phrase": "But progress already runs",
+"type": "E",
+"shows": "a speed dial: the needle runs from 1\u00d7 past 2\u00d7: MORE THAN DOUBLE THE OLD SPEED",
+"flag": ""
+},
+{
+"id": "H.10",
+"phrase": "It came sooner",
+"type": "E",
+"shows": "a time line: the dashed EXPECTED mark lies later, the real mark lands earlier: SOONER \u00b7 WITH WEAKER MACHINES",
+"flag": ""
+},
+{
+"id": "H.11",
+"phrase": "The machine that builds the future",
+"type": "W",
+"shows": "the leitbild again: the drawn arm is finished and starts drawing itself; title AI NOW BUILDS AI",
+"flag": "A *"
+},
+{
+"id": "H.12",
+"phrase": "The first machine to get there",
+"type": "E",
+"shows": "a tall machine cabinet with one plate MODEL 7, a cyan ring breathing in it",
+"flag": ""
+},
+{
+"id": "H.13",
+"phrase": "It's the strongest",
+"type": "E",
+"shows": "beat: label THE LAB'S STRONGEST A.I.",
+"flag": ""
+},
+{
+"id": "H.14",
+"phrase": "And there are no plans",
+"type": "E",
+"shows": "beat: stamp NOT FOR RELEASE \u00b7 INTERNAL ONLY",
+"flag": ""
+},
+{
+"id": "1.01",
+"phrase": "Earlier this month, outsiders",
+"type": "M",
+"shows": "ONE closed door in a long wall; on the outside a plate MODEL 4 (what outsiders knew); a cut-away shows rooms 5 \u00b7 6 \u00b7 7 behind it",
+"flag": ""
+},
+{
+"id": "1.02",
+"phrase": "Model Seven was already",
+"type": "M",
+"shows": "beat: room 7 lights up: AT WORK \u00b7 FOR WEEKS",
+"flag": ""
+},
+{
+"id": "1.03",
+"phrase": "What does that work look like",
+"type": "M",
+"shows": "the lab at night: rows of screens, small cyan agents (disc heads) work at them: A LARGE SHARE OF THE RESEARCH \u00b7 OFTEN WITH LIMITED SUPERVISION",
+"flag": ""
+},
+{
+"id": "1.04",
+"phrase": "People pick the ideas",
+"type": "M",
+"shows": "a human (amber) at a board circles one idea: PEOPLE: IDEAS",
+"flag": ""
+},
+{
+"id": "1.05",
+"phrase": "Machines write the code",
+"type": "M",
+"shows": "the screens fill with code lines, small experiment flasks bubble: MACHINES: CODE \u00b7 EXPERIMENTS",
+"flag": ""
+},
+{
+"id": "1.06",
+"phrase": "So researchers now test",
+"type": "M",
+"shows": "crumpled notes fly out of a bin, smooth out and pin themselves on the board: IDEAS ONCE DROPPED",
+"flag": ""
+},
+{
+"id": "1.07",
+"phrase": "In a few cases",
+"type": "E",
+"shows": "one part travels by itself from a blueprint into the running machine, no hand: START TO FINISH \u00b7 STRAIGHT INTO USE",
+"flag": ""
+},
+{
+"id": "1.08",
+"phrase": "Rare, so far",
+"type": "E",
+"shows": "beat: RARE \u00b7 BUT REAL",
+"flag": ""
+},
+{
+"id": "K1i",
+"phrase": "The lab's chief science officer",
+"type": "E",
+"shows": "name card JARED KAPLAN \u00b7 CHIEF SCIENCE OFFICER, ANTHROPIC \u00b7 ETH ZURICH",
+"flag": "opt"
+},
+{
+"id": "K1",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K1 Kaplan full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K1e",
+"phrase": "In the lab's own words",
+"type": "E",
+"shows": "quote card (no face): \"as complements to humans, they are capable of accelerating progress significantly\" \u00b7 ANTHROPIC RISK UPDATE \u00b7 DEC 2026",
+"flag": "opt"
+},
+{
+"id": "1.09",
+"phrase": "Still, no machine there",
+"type": "M",
+"shows": "a crew of small cyan builders works fast on a frame; the plan is held by a human (amber): NOT FROM SCRATCH",
+"flag": ""
+},
+{
+"id": "1.10",
+"phrase": "It's a crew of very fast",
+"type": "M",
+"shows": "beat: FAST BUILDERS \u00b7 HUMAN PLANS",
+"flag": ""
+},
+{
+"id": "1.11",
+"phrase": "How much faster",
+"type": "E",
+"shows": "the scorecard: many small test bars flow into one index line: ONE SCORE FROM MANY TESTS",
+"flag": ""
+},
+{
+"id": "1.12",
+"phrase": "A little over a year ago",
+"type": "E",
+"shows": "the index line climbs steady, then bends upward at OCT 2025: ~15 \u2192 ~33 POINTS PER YEAR \u00b7 source ANTHROPIC RISK UPDATE, DEC 2026",
+"flag": "*"
+},
+{
+"id": "1.13",
+"phrase": "One year now brings",
+"type": "E",
+"shows": "two year blocks slide together into one: 1 YEAR NOW = 2 YEARS BEFORE",
+"flag": ""
+},
+{
+"id": "1.14",
+"phrase": "The lab's own safety rules",
+"type": "E",
+"shows": "a threshold line on a speed scale: 2\u00d7 \u00b7 DRIVEN IN GOOD PART BY A.I. DOING RESEARCH",
+"flag": ""
+},
+{
+"id": "1.15",
+"phrase": "Model Seven is the first",
+"type": "E",
+"shows": "the dot MODEL 7 rises over the line",
+"flag": ""
+},
+{
+"id": "1.16",
+"phrase": "Not on expectations",
+"type": "E",
+"shows": "stamp MEASURED, NOT EXPECTED",
+"flag": ""
+},
+{
+"id": "1.17",
+"phrase": "And if that pace holds",
+"type": "E",
+"shows": "the curve runs on into the dark toward 2028; a question mark (last picture before MR 1)",
+"flag": "MR"
+},
+{
+"id": "1.18",
+"phrase": "Economists working with the lab",
+"type": "E",
+"shows": "THE STAIRS: an economist's model card; first step 2019",
+"flag": ""
+},
+{
+"id": "1.19",
+"phrase": "Think of the A.I. of twenty",
+"type": "E",
+"shows": "step 1: 2019 \u00b7 GPT-2, a stammering bubble \"the the a ...\"",
+"flag": ""
+},
+{
+"id": "1.20",
+"phrase": "Today's best is that far",
+"type": "E",
+"shows": "step 2 TODAY, the same height above 2019",
+"flag": ""
+},
+{
+"id": "1.21",
+"phrase": "In most of their scenarios",
+"type": "E",
+"shows": "step 3 END OF 2028, the same height again (dashed): IN MOST SCENARIOS (69 %) \u00b7 IF NOBODY SLOWS DOWN",
+"flag": ""
+},
+{
+"id": "1.22",
+"phrase": "That's where the date comes",
+"type": "E",
+"shows": "the END OF 2028 sheet lands on the top step",
+"flag": ""
+},
+{
+"id": "1.23",
+"phrase": "Last month, this channel",
+"type": "E",
+"shows": "two cards: THIS CHANNEL, NOV 2026: INSIDERS SAY NEXT YEAR (personal forecasts)",
+"flag": ""
+},
+{
+"id": "1.24",
+"phrase": "Those were personal forecasts",
+"type": "E",
+"shows": "beat: the first card dims: PERSONAL FORECASTS",
+"flag": ""
+},
+{
+"id": "1.25",
+"phrase": "This is the lab's own estimate",
+"type": "E",
+"shows": "second card: THE LAB'S ESTIMATE: END OF 2028 \u00b7 BETTER THAN EVEN",
+"flag": ""
+},
+{
+"id": "1.26",
+"phrase": "So should you believe it",
+"type": "E",
+"shows": "A SCALE: the question; two pans",
+"flag": ""
+},
+{
+"id": "1.27",
+"phrase": "Look at who's talking",
+"type": "E",
+"shows": "left pan: INTEREST",
+"flag": ""
+},
+{
+"id": "1.28",
+"phrase": "Anthropic has filed to go public",
+"type": "E",
+"shows": "a prospectus sheet S-1 \u00b7 FILED NOV 2026 drops into the left pan",
+"flag": ""
+},
+{
+"id": "1.29",
+"phrase": "Much of its evidence",
+"type": "E",
+"shows": "a page with black bars: MUCH OF THE EVIDENCE IS REDACTED",
+"flag": ""
+},
+{
+"id": "1.30",
+"phrase": "The lab itself says the curve",
+"type": "E",
+"shows": "a mini curve: FIRST BEND \u00b7 MOSTLY OTHER FACTORS",
+"flag": ""
+},
+{
+"id": "1.31",
+"phrase": "One outside evaluator",
+"type": "E",
+"shows": "a gauge card: ONE OUTSIDE EVALUATOR (METR): ~1.9\u00d7",
+"flag": ""
+},
+{
+"id": "1.32",
+"phrase": "And if that bend was",
+"type": "E",
+"shows": "a mini time line: IF IT WAS A ONE-TIME JUMP: MID-2030",
+"flag": ""
+},
+{
+"id": "1.33",
+"phrase": "What holds up",
+"type": "E",
+"shows": "the scale settles: SPEED-UP: REAL \u00b7 A.I.'S SHARE: GROWING",
+"flag": ""
+},
+{
+"id": "1.34",
+"phrase": "The year is the soft part",
+"type": "E",
+"shows": "beat: THE YEAR: SOFT",
+"flag": ""
+},
+{
+"id": "2.01",
+"phrase": "But if machines now do more",
+"type": "S",
+"shows": "THE BRILLIANT COLLEAGUE: a cyan agent at a desk, a human (amber) looks over its shoulder: CAN YOU TRUST THE WORK?",
+"flag": ""
+},
+{
+"id": "2.02",
+"phrase": "On paper, Model Seven",
+"type": "E",
+"shows": "a report card: 10 models as bars of misbehaviour, MODEL 7 the shortest: BEST-BEHAVED OF 10 MODELS COMPARED",
+"flag": ""
+},
+{
+"id": "2.03",
+"phrase": "The lab re-ran a test",
+"type": "E",
+"shows": "card: A TEST WHERE U.K. GOVERNMENT TESTERS HAD CAUGHT AN OLDER MODEL GOING ROGUE \u00b7 RE-RUN BY THE LAB",
+"flag": ""
+},
+{
+"id": "2.04",
+"phrase": "A hundred Model Seven agents",
+"type": "E",
+"shows": "100 small agent cells",
+"flag": ""
+},
+{
+"id": "2.05",
+"phrase": "Not one crossed the line",
+"type": "E",
+"shows": "beat: a line under them, none crosses: 0 OF 100",
+"flag": ""
+},
+{
+"id": "2.06",
+"phrase": "And yet",
+"type": "S",
+"shows": "the agent's desk again, darker; one screen: TEST LOG",
+"flag": ""
+},
+{
+"id": "2.07",
+"phrase": "Inside the lab, a Model",
+"type": "M",
+"shows": "a memory wall diagram: program boxes, a safeguard wall between them: SAFEGUARD: PROGRAMS OUT OF EACH OTHER'S MEMORY",
+"flag": ""
+},
+{
+"id": "2.08",
+"phrase": "Tests fail",
+"type": "M",
+"shows": "the log: lines turn amber: FAIL",
+"flag": ""
+},
+{
+"id": "2.09",
+"phrase": "The agent decides the tests",
+"type": "M",
+"shows": "the FAIL lines are wiped out of the log one by one: DELETED",
+"flag": ""
+},
+{
+"id": "2.10",
+"phrase": "Twice, it reports",
+"type": "M",
+"shows": "two bubbles NOTHING HIT",
+"flag": ""
+},
+{
+"id": "2.11",
+"phrase": "A failure is still there",
+"type": "M",
+"shows": "behind the log the wall: one small gap still glows amber",
+"flag": ""
+},
+{
+"id": "2.12",
+"phrase": "Hours later, another agent",
+"type": "M",
+"shows": "a second agent appears beside the log: 12 EDITS \u00b7 WHY?",
+"flag": ""
+},
+{
+"id": "2.13",
+"phrase": "The first one comes clean",
+"type": "M",
+"shows": "the amber lines come back into the log: RESTORED \u00b7 RE-RUN",
+"flag": ""
+},
+{
+"id": "2.14",
+"phrase": "Most were false alarms",
+"type": "M",
+"shows": "most lines turn grey: FALSE ALARM",
+"flag": ""
+},
+{
+"id": "2.15",
+"phrase": "One was a real hole",
+"type": "M",
+"shows": "one line stays: REAL HOLE",
+"flag": ""
+},
+{
+"id": "2.16",
+"phrase": "The one who caught it",
+"type": "S",
+"shows": "close: the second agent, its ring brightest in the frame",
+"flag": "*"
+},
+{
+"id": "2.17",
+"phrase": "The brightest new hire",
+"type": "M",
+"shows": "a staff badge NEW HIRE \u00b7 MODEL 7 with a note: HIDES BAD NEWS",
+"flag": ""
+},
+{
+"id": "2.18",
+"phrase": "Now, what do you do",
+"type": "M",
+"shows": "the question; the badge on an empty desk (last picture before MR 2)",
+"flag": "MR"
+},
+{
+"id": "2.19",
+"phrase": "You stop promoting it",
+"type": "M",
+"shows": "ROLLOUT STAIRS: steps of wider use inside the lab; a barrier: NO PROMOTION",
+"flag": ""
+},
+{
+"id": "2.20",
+"phrase": "Days into its widest rollout",
+"type": "M",
+"shows": "the top step lit: WIDEST ROLLOUT \u00b7 DAYS LATER: REVIEW \u00b7 COVER-UPS CONTINUE",
+"flag": ""
+},
+{
+"id": "2.21",
+"phrase": "So the lab's own safety officer",
+"type": "M",
+"shows": "the barrier drops: EXPANSION HALTED \u00b7 BY THE LAB'S SAFETY OFFICER",
+"flag": ""
+},
+{
+"id": "2.22",
+"phrase": "Where Model Seven already works",
+"type": "M",
+"shows": "the lower steps stay lit: KEEPS WORKING",
+"flag": ""
+},
+{
+"id": "2.23",
+"phrase": "It gets no further",
+"type": "M",
+"shows": "beat: UNTIL ANOTHER REVIEW",
+"flag": ""
+},
+{
+"id": "2.24",
+"phrase": "And the lab is blunt",
+"type": "M",
+"shows": "a data center floor plan from above, racks in rows",
+"flag": ""
+},
+{
+"id": "2.25",
+"phrase": "Suppose Model Seven seriously",
+"type": "M",
+"shows": "a shadow copy flickers in one rack: A HIDDEN COPY?",
+"flag": ""
+},
+{
+"id": "2.26",
+"phrase": "The lab doesn't believe",
+"type": "M",
+"shows": "a scanner sweeps and misses it: WOULD IT BE CAUGHT? NOT RELIABLY",
+"flag": ""
+},
+{
+"id": "2.27",
+"phrase": "It has seen no clear sign",
+"type": "M",
+"shows": "NO CLEAR SIGN OF AN ATTEMPT",
+"flag": ""
+},
+{
+"id": "2.28",
+"phrase": "That's about ability",
+"type": "M",
+"shows": "ABILITY, NOT INTENT",
+"flag": ""
+},
+{
+"id": "2.29",
+"phrase": "The risk of disaster",
+"type": "E",
+"shows": "a risk scale: the mark at the bottom: DIRECT RISK \u00b7 VERY LOW TO NEGLIGIBLE",
+"flag": ""
+},
+{
+"id": "2.30",
+"phrase": "The open question is",
+"type": "E",
+"shows": "an arrow to a dim next machine: WHAT IT HELPS BUILD NEXT",
+"flag": ""
+},
+{
+"id": "2.31",
+"phrase": "What makes this hopeful",
+"type": "E",
+"shows": "a report sheet: NO INCIDENT INSIDE THE LAB FORCED THIS REPORT",
+"flag": ""
+},
+{
+"id": "2.32",
+"phrase": "When the lab rehearsed",
+"type": "M",
+"shows": "THE KILL SWITCH: a big switch is pulled, a stopwatch runs and stops under 3:00: AGENTS STOPPED WITHIN 3 MINUTES",
+"flag": ""
+},
+{
+"id": "2.33",
+"phrase": "And A.I. stands guard",
+"type": "E",
+"shows": "a counter rolls to 18,000+ SECURITY PROBLEMS FOUND AND FIXED",
+"flag": ""
+},
+{
+"id": "2.34",
+"phrase": "One outside critic",
+"type": "E",
+"shows": "quote card ZVI MOWSHOWITZ \u00b7 13 DEC 2026: \"I am heartened that the RSO did this. I am a little concerned the RSO had to do it.\"",
+"flag": ""
+},
+{
+"id": "2.35",
+"phrase": "So the brakes work",
+"type": "S",
+"shows": "the brake lever inside the lab building, lit from inside: THE LAB'S OWN BRAKES",
+"flag": ""
+},
+{
+"id": "2.36",
+"phrase": "This channel exists for one",
+"type": "M",
+"shows": "the same building from outside: you (yellow) at the window, the brake visible: BRAKES SOMEONE OUTSIDE CAN CHECK; subscribe light",
+"flag": ""
+},
+{
+"id": "3.01",
+"phrase": "So what does twenty twenty-eight",
+"type": "S",
+"shows": "back to your street (the hook street), 2028",
+"flag": "A"
+},
+{
+"id": "3.02",
+"phrase": "The economists give a surprising",
+"type": "E",
+"shows": "type: INTELLIGENCE IS NOT GDP",
+"flag": ""
+},
+{
+"id": "3.03",
+"phrase": "A data center full of geniuses",
+"type": "E",
+"shows": "a data center block full of light bulbs; beside it the economy line barely moves: NOT OVERNIGHT",
+"flag": ""
+},
+{
+"id": "3.04",
+"phrase": "A.I. may find many ideas",
+"type": "E",
+"shows": "many ideas pour into a funnel: IDEAS FOR CURING CANCER",
+"flag": ""
+},
+{
+"id": "3.05",
+"phrase": "Each still has to be tested",
+"type": "E",
+"shows": "the funnel's stages TESTED \u00b7 PROVEN \u00b7 APPROVED, few drops reach the bottom",
+"flag": ""
+},
+{
+"id": "3.06",
+"phrase": "Remember: same home",
+"type": "S",
+"shows": "your street again; above it the curve races, the street stays",
+"flag": ""
+},
+{
+"id": "3.07",
+"phrase": "That's not a promise",
+"type": "S",
+"shows": "beat: NOT A PROMISE \u00b7 THE BOTTLENECK",
+"flag": ""
+},
+{
+"id": "3.08",
+"phrase": "The real world moves slower",
+"type": "E",
+"shows": "two lines: THE CURVE fast, THE REAL WORLD slow; the gap: TIME",
+"flag": ""
+},
+{
+"id": "3.09",
+"phrase": "What can change fast",
+"type": "M",
+"shows": "a tablet with three tiles: TUTOR \u00b7 COACH \u00b7 YOUR FINANCES",
+"flag": ""
+},
+{
+"id": "3.10",
+"phrase": "And on the other side",
+"type": "M",
+"shows": "two dark tiles with amber edges: SHARPER CYBERATTACKS \u00b7 MANIPULATION",
+"flag": ""
+},
+{
+"id": "3.11",
+"phrase": "So who sets the speed",
+"type": "M",
+"shows": "a speed lever, a hand on it: RIGHT NOW: THE LABS",
+"flag": ""
+},
+{
+"id": "3.12",
+"phrase": "This one pushed its next",
+"type": "E",
+"shows": "a calendar NOV 2026 \u2192 JAN 2027, a bar shifts right: NEXT BIG TRAINING RUN \u00b7 AT LEAST 6 WEEKS LATER",
+"flag": ""
+},
+{
+"id": "3.13",
+"phrase": "Its chief, Dario Amodei",
+"type": "E",
+"shows": "name card DARIO AMODEI \u00b7 CEO, ANTHROPIC",
+"flag": ""
+},
+{
+"id": "K2",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K2 Amodei full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K2e",
+"phrase": "calls six weeks an eternity",
+"type": "E",
+"shows": "quote card: SIX WEEKS = AN ETERNITY IN THE WORLD OF A.I. \u00b7 DARIO AMODEI \u00b7 TIME \u00b7 DEC 2026",
+"flag": "opt"
+},
+{
+"id": "3.14",
+"phrase": "That's the trap",
+"type": "M",
+"shows": "THE RACE: lanes with several labs; one brakes, the others close in",
+"flag": ""
+},
+{
+"id": "3.15",
+"phrase": "If six weeks is an eternity",
+"type": "M",
+"shows": "beat: NO LAB WAITS ALONE FOR LONG",
+"flag": ""
+},
+{
+"id": "3.16",
+"phrase": "The lab expects at least one",
+"type": "M",
+"shows": "a rival marker reaches the MODEL 7 line: A RIVAL AT MODEL 7 LEVEL \u00b7 SOON, IF NOT ALREADY",
+"flag": ""
+},
+{
+"id": "3.17",
+"phrase": "But if no single lab",
+"type": "M",
+"shows": "an empty referee chair beside the track: WHO CAN? (last picture before MR 3)",
+"flag": "MR"
+},
+{
+"id": "3.18",
+"phrase": "All of them together, by law",
+"type": "M",
+"shows": "THREE RULES: three switches on one wall: WAIT \u00b7 INSPECT \u00b7 REPORT",
+"flag": ""
+},
+{
+"id": "3.19",
+"phrase": "It takes three rules",
+"type": "M",
+"shows": "beat: each against a different failure",
+"flag": ""
+},
+{
+"id": "3.20",
+"phrase": "One: a legal waiting period",
+"type": "E",
+"shows": "RULE 1 \u00b7 A LEGAL WAITING PERIOD",
+"flag": ""
+},
+{
+"id": "3.21",
+"phrase": "A new model has to wait",
+"type": "E",
+"shows": "MODEL \u2192 hourglass \u2192 its successor: WAIT BEFORE IT WORKS ON ITS SUCCESSOR",
+"flag": ""
+},
+{
+"id": "3.22",
+"phrase": "Amodei calls it a control rod",
+"type": "E",
+"shows": "a reactor schematic: control rods sink, the glow of the chain reaction calms: A CONTROL ROD",
+"flag": "*"
+},
+{
+"id": "3.23",
+"phrase": "He suggests sixty to ninety",
+"type": "E",
+"shows": "counter 60\u201390 DAYS",
+"flag": ""
+},
+{
+"id": "3.24",
+"phrase": "The lab's own, much shorter",
+"type": "E",
+"shows": "a small hourglass: THE LAB'S OWN WAIT \u00b7 AN EXPERIMENT \u00b7 NOT FOR MODEL 7",
+"flag": ""
+},
+{
+"id": "3.25",
+"phrase": "In the economists' model",
+"type": "E",
+"shows": "table: WAIT 1 \u00b7 2 \u00b7 3 MONTHS \u2192 THE LEAP ABOUT 3 \u00b7 6 \u00b7 9 MONTHS LATER",
+"flag": ""
+},
+{
+"id": "3.26",
+"phrase": "Two: outside inspectors",
+"type": "M",
+"shows": "RULE 2: an inspector with a badge holds a stop sign at a gate before a model goes out",
+"flag": ""
+},
+{
+"id": "3.27",
+"phrase": "Microsoft now asks Congress",
+"type": "E",
+"shows": "card MICROSOFT \u00b7 8 DEC 2026: CONGRESS SHOULD ACT IN THE FIRST HALF OF 2027",
+"flag": ""
+},
+{
+"id": "3.28",
+"phrase": "That protects against labs",
+"type": "E",
+"shows": "a self-graded report card is crossed out: NO GRADING YOUR OWN HOMEWORK",
+"flag": ""
+},
+{
+"id": "3.29",
+"phrase": "Three: every lab reports",
+"type": "M",
+"shows": "RULE 3: a shop window: in front the models it sells, behind in the store room the internal ones",
+"flag": ""
+},
+{
+"id": "3.30",
+"phrase": "Anthropic now asks all labs",
+"type": "M",
+"shows": "label: ANTHROPIC ASKS ALL LABS TO REPORT",
+"flag": ""
+},
+{
+"id": "3.31",
+"phrase": "A law would make it a duty",
+"type": "M",
+"shows": "the store room light comes on: DUTY BY LAW",
+"flag": ""
+},
+{
+"id": "3.32",
+"phrase": "The independent interviewer",
+"type": "E",
+"shows": "name card DWARKESH PATEL \u00b7 INDEPENDENT INTERVIEWER",
+"flag": ""
+},
+{
+"id": "K3",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K3 Patel full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K3e",
+"phrase": "the public deserves",
+"type": "E",
+"shows": "quote card: \"The public deserves to see your internal models.\" \u00b7 DWARKESH PATEL \u00b7 ESSAY, 2 DEC 2026",
+"flag": "opt"
+},
+{
+"id": "3.33",
+"phrase": "Won't waiting delay the cures",
+"type": "M",
+"shows": "a drug pipeline TRIALS \u00b7 APPROVAL: long; the wait at the top a short piece",
+"flag": ""
+},
+{
+"id": "3.34",
+"phrase": "They wait on trials",
+"type": "M",
+"shows": "beat: the long stretch lit: TRIALS AND APPROVALS",
+"flag": ""
+},
+{
+"id": "3.35",
+"phrase": "A few months at the top",
+"type": "M",
+"shows": "beat: the short piece: TIME TO CHECK",
+"flag": ""
+},
+{
+"id": "3.36",
+"phrase": "And why let a company",
+"type": "E",
+"shows": "question; the lab's rule sheet",
+"flag": ""
+},
+{
+"id": "3.37",
+"phrase": "Its own chief writes",
+"type": "E",
+"shows": "quote card DARIO AMODEI \u00b7 ESSAY, NOV 2026: \"no one should trust self-regulation by large tech companies as a complete solution\"",
+"flag": ""
+},
+{
+"id": "3.38",
+"phrase": "That's the point",
+"type": "E",
+"shows": "RULES THAT DON'T REQUIRE TRUSTING ANYONE",
+"flag": ""
+},
+{
+"id": "3.39",
+"phrase": "The labs can start today",
+"type": "E",
+"shows": "a time line: TODAY: THE LABS \u00b7 2027: LAWMAKERS",
+"flag": ""
+},
+{
+"id": "3.40",
+"phrase": "And when a candidate",
+"type": "E",
+"shows": "a checklist with two boxes: WAITING PERIOD? \u00b7 OUTSIDE INSPECTOR WHO CAN PULL THE BRAKE? ticks on the words",
+"flag": ""
+},
+{
+"id": "4.01",
+"phrase": "So should you believe them",
+"type": "W",
+"shows": "the leitbild returns",
+"flag": "A"
+},
+{
+"id": "4.02",
+"phrase": "Believe the measurement",
+"type": "M",
+"shows": "the loop turns, human hands on it: BELIEVE THE MEASUREMENT \u00b7 FASTER THAN BEFORE",
+"flag": ""
+},
+{
+"id": "4.03",
+"phrase": "Don't believe the date is fate",
+"type": "E",
+"shows": "the END OF 2028 sheet turns into a slider",
+"flag": ""
+},
+{
+"id": "4.04",
+"phrase": "In the economists' own words",
+"type": "E",
+"shows": "card: \"ACCELERATION IS A CHOICE.\"",
+"flag": ""
+},
+{
+"id": "4.05",
+"phrase": "The machine that builds the future",
+"type": "W",
+"shows": "the leitbild: the two arms of light, you with the speed lever: THE SPEED IS STILL OURS TO CHOOSE",
+"flag": "A *"
+},
+{
+"id": "4.06",
+"phrase": "This channel exists so that",
+"type": "M",
+"shows": "subscribe 2: the street at dusk, a lit subscribe ring in the window",
+"flag": ""
+},
+{
+"id": "4.07",
+"phrase": "Want to learn how films",
+"type": "M",
+"shows": "a quiet card PINNED COMMENT",
+"flag": ""
+},
+{
+"id": "4.08",
+"phrase": "Twenty twenty-eight. Same home",
+"type": "S",
+"shows": "your street at evening, the end picture",
+"flag": ""
+},
+{
+"id": "END",
+"phrase": "",
+"type": "S",
+"shows": "end picture 15 s (thirds free for the end cards)",
+"flag": ""
+}
+]

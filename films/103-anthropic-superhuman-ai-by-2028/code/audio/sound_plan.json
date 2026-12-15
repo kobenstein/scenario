@@ -1,0 +1,105 @@
+{
+ "_comment": "Film 103 sound plan, read by mix.py. Sparse: the voice carries the film. Soft boom at the three mid-roll questions (1.7 s beat); teletype tick when the agent edits the log; lever_switch when the safety officer pulls the brake; powerdown when the agents stop within three minutes; shimmer on the core line 'helps build itself' and on the last 'ours to choose'. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms). Anchors = script phrases (words of timing.json), so they survive the clip insertion. rel = dB against the voice's speaking level; hits are peak-matched. Source: sfx-bibliothek only (no Mirelo, Zeitdruck). Chosen without listening: ear check open.",
+ "files": {
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "switch": "sfx/lever_switch.mp3",
+  "teletype": "sfx/teletype.mp3",
+  "powerdown": "sfx/powerdown.mp3",
+  "glass": "sfx/glass_hum.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "shimmer",
+   "what": "hook: the machine that builds the future now helps build itself",
+   "word": "now helps build itself",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.8,
+   "fade": 0.3
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1: where does it lead by 2028",
+   "word": "where does it lead by twenty twenty-eight",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "teletype",
+   "what": "the agent deletes the failures from the log",
+   "word": "deletes the failures from the log",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -27,
+   "d": 0.7,
+   "fade": 0.25
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2: a worker like that",
+   "word": "what do you do with a worker like that",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "switch",
+   "what": "the safety officer halted the expansion (the brake)",
+   "word": "halted the expansion",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -18,
+   "d": 1.0,
+   "fade": 0.3,
+   "skip": 2.22
+  },
+  {
+   "f": "powerdown",
+   "what": "rehearsed pulling the plug: agents stopped within three minutes",
+   "word": "stopped within three minutes",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -25,
+   "d": 1.0,
+   "fade": 0.4
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3: who can?",
+   "word": "slow down, who can",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "glass",
+   "what": "acceleration is a choice",
+   "word": "acceleration is a choice",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -25,
+   "d": 1.2,
+   "fade": 0.5
+  },
+  {
+   "f": "shimmer",
+   "what": "close: the speed is still ours to choose",
+   "word": "still ours to choose",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 1.0,
+   "fade": 0.4
+  }
+ ]
+}

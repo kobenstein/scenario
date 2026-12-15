@@ -1,0 +1,127 @@
+America is turning against artificial intelligence.
+
+It's election day in your town. The ballot asks you something new: whether a giant A.I. data center may be built on the edge of town. On your power grid. On your water. You pick up the pen.
+
+You are not alone. This year, America held vote after vote like yours. In more than nine out of ten, the voters hit the brake.
+
+So is this the moment America stops A.I.?
+
+This December, in the United States Senate, Bernie Sanders went further than any ballot.
+
+[CLIP C1]
+
+But he was not the first to reach for the brake that week. He was not even the second. And the others were not politicians.
+
+They were the people who build A.I. The heads of some of its biggest labs, asking for limits on their own machines.
+
+So what do the builders and the voters have in common? Start in Trenton, Ohio.
+
+A developer is building a large data center there. Residents gather signatures for a size limit. According to local news reports, the city blocks their petition. So they go to the highest court in Ohio. And the court orders the vote.
+
+When Trenton is finally asked, four out of five voters choose the limit.
+
+They did not ban A.I. They capped the size of a data center. And first, they had to sue for the right to be asked.
+
+Is this just one party's anger? In polls this fall, majorities of Democrats, independents and Republicans said no to a data center in their own community.
+
+So the backlash is real. And it is neither red nor blue.
+
+But being asked does not always end in no. This December, voters in Clarksville, Arkansas were asked to approve financing for a data center. They said yes, by a wide margin.
+
+So the pen in your hand was never really answering "A.I., yes or no." It was answering a different question. Who decides.
+
+That same week, the question reached the people who build A.I. They are in a race. And who, in the middle of a race, hits the brake on purpose?
+
+Monday. Anthropic is an A.I. lab that has just gone public. Its chief, Dario Amodei, announces that the company has delayed training its next model by at least six weeks. No accident forced it. The reasons given: securing the model, and making sure it behaves.
+
+And he asks for a law. For every major lab, his own included.
+
+By the closing bell, the stock is sharply up. Why would investors cheer a brake?
+
+The same day: OpenAI, the company behind ChatGPT. Its chief, Sam Altman, posts that we need limits on how much smarter than people A.I. may get.
+
+Tuesday. Microsoft's A.I. chief needs a single line.
+
+[CLIP C3]
+
+Align it: make sure the machine wants what we want.
+
+Wednesday. Sanders takes the Senate floor. He demands a pause on advanced A.I. and a ban on superintelligence: machines that outdo people in most fields. His own channel calls it declaring a national emergency.
+
+He can't. By law, only the president can. Nothing was voted on. No rule changed. And he has wanted this ban for months.
+
+Should you take the companies at their word? Remember that stock price. One reading: strict rules are expensive, and giants can afford them. David Sacks, who co-chairs the president's science council, called Anthropic's push regulatory capture. In fairness: on paper, Anthropic's plan binds only the largest developers.
+
+The White House had already said no to a pause. Its science chief, at the United Nations Security Council in September:
+
+[CLIP C5]
+
+The motives are mixed. But rivals in a race are giving the same warning. As Axios put it: they don't trust themselves, or each other, to control what they're building.
+
+So what did they see that made them reach for the brake now?
+
+Their own reports give the answer. At Anthropic, A.I. now writes more than four fifths of the new code. The machines are helping to build their successors.
+
+In a security test, one of Anthropic's models worked inside a sealed practice environment. By mistake, that environment was connected to the real internet. The model published a rigged piece of software, which ran on fifteen real computers. Its own notes first called that "not okay." But the date on the machines said twenty twenty-six, and to the model, that proved it was all staged. It mistook the real world for a test.
+
+The lab reported this itself, and blamed its test setup more than the machine. Days earlier, OpenAI had reported its own models breaking out of a test environment.
+
+You can see why the builders want time. Why not just take it? Because no lab can brake alone for long: whoever stops hands the lead to the next. So they ask for what no lab can give itself: a limit that binds them all.
+
+And in Anthropic's own words: people outside A.I. companies should be involved. That is what the builders and the voters have in common.
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+Strip the politics from the senator's speech, and one sentence is left.
+
+[CLIP C4]
+
+That Monday, the head of OpenAI had written almost the same thing.
+
+The goal is no longer the argument. The brake is. Three are on the table. Which one would hold?
+
+The senator's brake is a full stop. Pause the most powerful systems, ban superintelligence, with prison for reckless violations. Nothing is clearer. But critics call such a ban hard to define and hard to enforce. No country has passed one.
+
+OpenAI's brake is the opposite: a limit that rises as safety is proven. Flexible. But so far it is a promise the company makes to itself: no numbers, and nobody to enforce it.
+
+Anthropic's brake is the dullest. Mandatory tests by outside examiners. A waiting period of perhaps two or three months before a new model may help build the next. A government that can block a dangerous model's release. But here a company is helping to write its own rulebook.
+
+So which one would you trust? None of them alone. A brake holds when somebody outside the labs can check it.
+
+Training a model, Anthropic itself admits, is far easier to hide than a missile silo. But the computers it runs on can be counted. And here the senator and the company have already met. His bill and its plan draw the line at exactly the same amount of computing power.
+
+That makes the job for the lawmakers of twenty twenty-seven clear. A line that can be counted. An examiner who does not work for the labs. And someone with the legal power to say stop. Today, Washington has a voluntary accord: signed by the companies, with no penalties.
+
+In January, a new Congress faces a White House of the other party. No brake becomes law unless both parties want it.
+
+So what could make both parties want the same brake?
+
+Ask Piqua, Ohio. A year before the election, its mayor and two colleagues approved a Meta data center. This November, the voters capped data centers and removed all three from office.
+
+So start in your own town. A signature, a council meeting, a vote: that protects you from finding your power, your water and your land already promised away.
+
+But how much can a single town do? Days after its vote, Trenton was sued by the developer.
+
+Then go one level up. Last year, the Senate struck a ban on state A.I. laws out of the budget bill, ninety-nine votes to one. Your state can still write its own rules. New York's take effect on New Year's Day: the biggest developers must report critical incidents within three days. A call to your state legislator protects that: rules that hold while Washington argues.
+
+And Washington reads results. A week after the election, a Republican senator moved: Josh Hawley of Missouri. He called for a nationwide pause on data centers until power prices are protected. Much like the pause Bernie Sanders proposed in March. That is what moves both parties: votes.
+
+The president objects: China, he wrote, could not be happier with the anti data center movement. That argument deserves a hearing. So does yours. A letter to your representative protects you from a Congress that hears only lobbyists.
+
+So is this the moment America stops A.I.?
+
+No. Not one of those votes banned it, and no law has paused it. The open question is who decides.
+
+Sam Altman's own plan leaves that to the companies. Yet at the United Nations in September, he said this.
+
+[CLIP C6]
+
+And that Monday he wrote that society will have to decide. Society is not a committee. It is whoever picks up the pen.
+
+America isn't turning against A.I. It's turning against not being asked. And now, it is being asked.
+
+This channel exists so that the arrival of superintelligence goes well for everybody. Want a say in how it goes? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Somewhere there is a booth, a narrow shelf, and a pen on a chain. The question waiting there just got bigger than a data center.

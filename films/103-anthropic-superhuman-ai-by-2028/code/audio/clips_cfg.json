@@ -1,0 +1,104 @@
+{
+ "_comment": "Film 103 clip cuts. Timestamps still OPEN (vo-v2.txt: ZEITMARKE OFFEN). Cuts land as <CLIPDIR>/K1.mp4, K2.mp4, K3.mp4. in 0.0 = the cut starts on the first word; out null = automatic end (clips_wav.py: last voiced frame + 0.25 s); len null = the slot takes the clip's own length and every time after it moves. transcript/cues/align must be filled with the speaker's EXACT words once the cut exists (K1 has no wording yet -> no clip subtitle). Without a cut the narrator ERSATZ line is used (segments.json 'ersatz').",
+ "K1": {
+  "ampel": "gruen",
+  "einordnung": "The lab's chief science officer, Jared Kaplan, spoke about where this is heading at E.T.H. Zurich.",
+  "file": "K1.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Jared Kaplan",
+  "role": "Anthropic · Chief Science Officer",
+  "year": "2026",
+  "src": "ETH Zurich talk",
+  "transcript": "We've estimated that we're probably making research progress about two times faster than we were before because of AI. And so that means we're doing something like two years of research in a year.",
+  "cues": [
+   "We've estimated that we're",
+   "probably making research",
+   "progress about two times",
+   "faster than we were before",
+   "because of AI.",
+   "And so that means we're doing",
+   "something like two years",
+   "of research in a year."
+  ],
+  "align": [
+   "we've estimated that we're",
+   "probably making research",
+   "progress about two times",
+   "faster than we were before",
+   "because of ai",
+   "and so that means we're doing",
+   "something like two years",
+   "of research in a year"
+  ],
+  "topic": "how A.I. speeds up research in the lab and where humans still steer",
+  "source": "s0Pu4pS1v-I 476.95-490.25",
+  "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
+  "lower_third": "JARED KAPLAN · ANTHROPIC · CHIEF SCIENCE OFFICER · ORIGINAL FOOTAGE",
+  "src_start": 476.95,
+  "src_end": 490.25
+ },
+ "K2": {
+  "ampel": "gruen",
+  "einordnung": "Its chief, Dario Amodei, told TIME what that costs:",
+  "file": "K2.mp4",
+  "in": 0.0,
+  "out": 6.5,
+  "len": null,
+  "speaker": "Dario Amodei",
+  "role": "Anthropic · CEO",
+  "year": "2026",
+  "src": "TIME interview",
+  "transcript": "Our next generation of models, we've delayed them by six weeks, which doesn't sound like a lot, but it's an eternity in AI world, right?",
+  "cues": [
+   "Our next generation of models,",
+   "we've delayed them by six weeks,",
+   "which doesn't sound like a lot,",
+   "but it's an eternity",
+   "in AI world, right?"
+  ],
+  "align": [
+   "our next generation of models",
+   "we've delayed them by six weeks",
+   "which doesn't sound like a lot",
+   "but it's an eternity",
+   "in a i world right"
+  ],
+  "source": "owfR2IAV-dk 1703.85-1712.35",
+  "url": "https://www.youtube.com/watch?v=owfR2IAV-dk",
+  "lower_third": "DARIO AMODEI · ANTHROPIC · CEO · ORIGINAL FOOTAGE",
+  "src_start": 1703.85,
+  "src_end": 1710.35
+ },
+ "K3": {
+  "ampel": "gruen",
+  "einordnung": "The independent interviewer Dwarkesh Patel goes further.",
+  "file": "K3.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Dwarkesh Patel",
+  "role": "Independent interviewer · Dwarkesh Podcast",
+  "year": "2026",
+  "src": "Dwarkesh Podcast",
+  "transcript": "I'd add one more thing to the list. The public deserves to see your internal models.",
+  "cues": [
+   "I'd add one more thing",
+   "to the list.",
+   "The public deserves to see",
+   "your internal models."
+  ],
+  "align": [
+   "i'd add one more thing",
+   "to the list",
+   "the public deserves to see",
+   "your internal models"
+  ],
+  "source": "f-D4266zN_U 1468.45-1474.85",
+  "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+  "lower_third": "DWARKESH PATEL · DWARKESH PODCAST · ORIGINAL FOOTAGE",
+  "src_start": 1468.45,
+  "src_end": 1474.85
+ }
+}

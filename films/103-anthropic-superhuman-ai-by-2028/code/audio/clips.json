@@ -1,0 +1,166 @@
+{
+ "_comment": "Film 103 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "speaker": "Jared Kaplan",
+   "role": "Anthropic · Chief Science Officer",
+   "source": "s0Pu4pS1v-I 476.95-490.25",
+   "url": "https://www.youtube.com/watch?v=s0Pu4pS1v-I",
+   "src_start": 476.95,
+   "src_end": 490.25,
+   "lower_third": "JARED KAPLAN · ANTHROPIC · CHIEF SCIENCE OFFICER · ORIGINAL FOOTAGE",
+   "file": "K1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 13.305,
+   "slot_start": 100.29,
+   "slot_end": 113.595,
+   "sec": "1",
+   "transcript": "We've estimated that we're probably making research progress about two times faster than we were before because of AI. And so that means we're doing something like two years of research in a year.",
+   "in": 100.29,
+   "out": 113.595,
+   "ampel": "gruen",
+   "einordnung": "The lab's chief science officer, Jared Kaplan, spoke about where this is heading at E.T.H. Zurich.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We've estimated that we're"
+    ],
+    [
+     0.97,
+     "probably making research"
+    ],
+    [
+     2.54,
+     "progress about two times"
+    ],
+    [
+     4.16,
+     "faster than we were before"
+    ],
+    [
+     5.91,
+     "because of AI."
+    ],
+    [
+     7.85,
+     "And so that means we're doing"
+    ],
+    [
+     10.5,
+     "something like two years"
+    ],
+    [
+     11.39,
+     "of research in a year."
+    ]
+   ],
+   "cue_end": 13.49
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "speaker": "Dario Amodei",
+   "role": "Anthropic · CEO",
+   "source": "owfR2IAV-dk 1703.85-1712.35",
+   "url": "https://www.youtube.com/watch?v=owfR2IAV-dk",
+   "src_start": 1703.85,
+   "src_end": 1710.35,
+   "lower_third": "DARIO AMODEI · ANTHROPIC · CEO · ORIGINAL FOOTAGE",
+   "file": "K2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.5,
+   "slot_start": 451.365,
+   "slot_end": 457.865,
+   "sec": "7",
+   "transcript": "Our next generation of models, we've delayed them by six weeks, which doesn't sound like a lot, but it's an eternity in AI world, right?",
+   "in": 451.365,
+   "out": 457.865,
+   "ampel": "gruen",
+   "einordnung": "Its chief, Dario Amodei, told TIME what that costs:",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.17,
+     "Our next generation of models,"
+    ],
+    [
+     1.76,
+     "we've delayed them by six weeks,"
+    ],
+    [
+     3.64,
+     "which doesn't sound like a lot,"
+    ],
+    [
+     4.66,
+     "but it's an eternity"
+    ],
+    [
+     5.62,
+     "in AI world, right?"
+    ]
+   ],
+   "cue_end": 6.84
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "speaker": "Dwarkesh Patel",
+   "role": "Independent interviewer · Dwarkesh Podcast",
+   "source": "f-D4266zN_U 1468.45-1474.85",
+   "url": "https://www.youtube.com/watch?v=f-D4266zN_U",
+   "src_start": 1468.45,
+   "src_end": 1474.85,
+   "lower_third": "DWARKESH PATEL · DWARKESH PODCAST · ORIGINAL FOOTAGE",
+   "file": "K3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 5.74,
+   "slot_start": 546.575,
+   "slot_end": 552.315,
+   "sec": "8",
+   "transcript": "I'd add one more thing to the list. The public deserves to see your internal models.",
+   "in": 546.575,
+   "out": 552.315,
+   "ampel": "gruen",
+   "einordnung": "The independent interviewer Dwarkesh Patel goes further.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.5,
+     "I'd add one more thing"
+    ],
+    [
+     1.46,
+     "to the list."
+    ],
+    [
+     2.52,
+     "The public deserves to see"
+    ],
+    [
+     4.31,
+     "your internal models."
+    ]
+   ],
+   "cue_end": 5.69
+  }
+ ]
+}

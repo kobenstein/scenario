@@ -1,0 +1,123 @@
+{
+ "duration": 699.584,
+ "end_screen": {
+  "start": 684.584,
+  "dur": 15.0,
+  "end": 699.584,
+  "call": "t34",
+  "call_start": 658.324,
+  "call_end": 668.724,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t13": {
+   "start": 281.401,
+   "end": 290.561
+  },
+  "t34": {
+   "start": 658.324,
+   "end": 668.724
+  }
+ },
+ "slots": [
+  {
+   "id": "K4",
+   "kind": "clip",
+   "sec": "1",
+   "start": 65.48,
+   "end": 70.41,
+   "dur": 4.93,
+   "under": false,
+   "placeholder": false,
+   "take": "t03",
+   "speaker": "Daron Acemoglu",
+   "source": "zAvOo4FrZMI 00:21:17.9–00:21:24.5",
+   "file": "K4.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 4.93
+  },
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "2",
+   "start": 181.01,
+   "end": 193.981,
+   "dur": 12.971,
+   "under": false,
+   "placeholder": false,
+   "take": "t08",
+   "speaker": "Alex Imas",
+   "source": "XIuZWuY_MB0 00:38:23.9–00:38:36.6",
+   "file": "K1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 12.971
+  },
+  {
+   "id": "K5",
+   "kind": "clip",
+   "sec": "5",
+   "start": 424.901,
+   "end": 434.288,
+   "dur": 9.387,
+   "under": false,
+   "placeholder": false,
+   "take": "t21",
+   "speaker": "Mustafa Suleyman",
+   "source": "H43e72-2aAs 00:27:16.1–00:27:26.1",
+   "file": "K5.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.387
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "6",
+   "start": 526.228,
+   "end": 537.364,
+   "dur": 11.136,
+   "under": false,
+   "placeholder": false,
+   "take": "t27",
+   "speaker": "Nandan Nilekani",
+   "source": "xQSsRdryzQA 00:21:22.9–00:21:34.0",
+   "file": "K2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 11.136
+  }
+ ],
+ "clips": [
+  {
+   "id": "K4",
+   "kind": "clip",
+   "sec": "1",
+   "start": 65.48,
+   "end": 70.41,
+   "under": false
+  },
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "2",
+   "start": 181.01,
+   "end": 193.981,
+   "under": false
+  },
+  {
+   "id": "K5",
+   "kind": "clip",
+   "sec": "5",
+   "start": 424.901,
+   "end": 434.288,
+   "under": false
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "6",
+   "start": 526.228,
+   "end": 537.364,
+   "under": false
+  }
+ ]
+}
