@@ -6,108 +6,208 @@
    "kind": "clip",
    "speaker": "Laura Carstensen",
    "role": "Founding director, Stanford Center on Longevity",
-   "source": "The Midlife Chrysalis Podcast, 2026-06-22 (mkFsZZHB7vw, timestamps open)",
-   "url": "https://www.youtube.com/watch?v=mkFsZZHB7vw",
+   "source": "The Midlife Chrysalis Podcast, 2026 (mkFsZZHB7vw 00:26:25.5-00:26:34.6)",
+   "url": "https://www.youtube.com/watch?v=mkFsZZHB7vw&t=1585s",
+   "src_start": "00:26:25.52",
+   "src_end": "00:26:34.60",
    "lower_third": "LAURA CARSTENSEN · FOUNDING DIRECTOR, STANFORD CENTER ON LONGEVITY · ORIGINAL FOOTAGE",
    "file": "C3.mp4",
-   "placeholder": true,
-   "dur": 9.0,
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.088,
    "slot_start": 149.53,
-   "slot_end": 158.53,
+   "slot_end": 158.618,
    "sec": "1",
-   "transcript": "",
+   "transcript": "The way we think about education and school and families and work and retirement, all of this evolved around lives half as long as they are.",
    "in": 149.53,
-   "out": 158.53,
+   "out": 158.618,
    "ampel": "gelb",
-   "einordnung": "Laura Carstensen founded Stanford's Center on Longevity. She has spent decades asking how longer lives should change work and retirement.",
+   "einordnung": "Laura Carstensen founded Stanford's Center on Longevity. Her question: how should longer lives change work and retirement?",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
    "fade_out": 0.06,
    "gain_db": 0,
-   "cues": [],
-   "cue_end": 9.0
+   "cues": [
+    [
+     0.0,
+     "The way we think about education"
+    ],
+    [
+     2.06,
+     "and school and families"
+    ],
+    [
+     4.02,
+     "and work and retirement,"
+    ],
+    [
+     5.51,
+     "all of this evolved around lives"
+    ],
+    [
+     7.77,
+     "half as long as they are."
+    ]
+   ],
+   "cue_end": 9.29
   },
   {
    "id": "C2",
    "kind": "clip",
    "speaker": "James Wright",
    "role": "Anthropologist · author of “Robots Won’t Save Japan”",
-   "source": "Centre for Care, 2023-04-25 (WiM_N4ns6KY, timestamps open)",
-   "url": "https://www.youtube.com/watch?v=WiM_N4ns6KY",
+   "source": "Japan Society of Northern California, 2023 (ZSEveZHfaSU 00:50:58.2-00:51:04.5)",
+   "url": "https://www.youtube.com/watch?v=ZSEveZHfaSU&t=3058s",
+   "src_start": "00:50:58.16",
+   "src_end": "00:51:04.46",
    "lower_third": "JAMES WRIGHT · ANTHROPOLOGIST · AUTHOR OF “ROBOTS WON’T SAVE JAPAN” · ORIGINAL FOOTAGE",
    "file": "C2.mp4",
-   "placeholder": true,
-   "dur": 9.0,
-   "slot_start": 309.34,
-   "slot_end": 318.34,
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.315,
+   "slot_start": 309.428,
+   "slot_end": 315.743,
    "sec": "3",
-   "transcript": "",
-   "in": 309.34,
-   "out": 318.34,
-   "ampel": "gruen",
-   "einordnung": "Anthropologist James Wright spent months inside a Japanese care home that brought in three robots. Here is what he saw.",
+   "transcript": "The current models don't really save labor, but actually increase the amount of labor that's required.",
+   "in": 309.428,
+   "out": 315.743,
+   "ampel": "gelb",
+   "einordnung": "Anthropologist James Wright studied a Japanese care home that brought in robots.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
    "fade_out": 0.06,
    "gain_db": 0,
-   "cues": [],
-   "cue_end": 9.0
+   "cues": [
+    [
+     0.0,
+     "The current models"
+    ],
+    [
+     0.93,
+     "don't really save labor,"
+    ],
+    [
+     2.42,
+     "but actually increase"
+    ],
+    [
+     3.56,
+     "the amount of labor"
+    ],
+    [
+     5.32,
+     "that's required."
+    ]
+   ],
+   "cue_end": 6.42
   },
   {
    "id": "C1",
    "kind": "clip",
    "speaker": "Ai-jen Poo",
-   "role": "National Domestic Workers Alliance",
-   "source": "The Aspen Institute Economic Opportunities Program, 2025-02-12 (fugng1_HiJs, timestamps open)",
-   "url": "https://www.youtube.com/watch?v=fugng1_HiJs",
-   "lower_third": "AI-JEN POO · NATIONAL DOMESTIC WORKERS ALLIANCE · ORIGINAL FOOTAGE",
+   "role": "President, National Domestic Workers Alliance",
+   "source": "U.S. Senate Special Committee on Aging, hearing \"Empowering People with Disabilities to Live, Work, Learn, and Thrive\", 12 Dec 2024 (aging.senate.gov hearing video 00:41:31.5-00:41:41.5; transcript govinfo CHRG-118shrg58574)",
+   "url": "https://www.aging.senate.gov/hearings/empowering-people-with-disabilities-to-live-work-learn-and-thrive",
+   "src_start": "00:41:31.54",
+   "src_end": "00:41:41.46",
+   "lower_third": "AI-JEN POO · PRESIDENT, NATIONAL DOMESTIC WORKERS ALLIANCE · ORIGINAL FOOTAGE",
    "file": "C1.mp4",
-   "placeholder": true,
-   "dur": 9.0,
-   "slot_start": 377.76,
-   "slot_end": 386.76,
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.92,
+   "slot_start": 375.163,
+   "slot_end": 385.083,
    "sec": "3",
-   "transcript": "",
-   "in": 377.76,
-   "out": 386.76,
-   "ampel": "gelb",
-   "einordnung": "Ai-jen Poo has organized care and domestic workers in America for three decades. Her point: the future of work isn't the robot. It's the people doing the caring.",
-   "burned": false,
+   "transcript": "And the workers, therefore, that we are counting on to care for us, cannot care for themselves or their own families on the wages they earn.",
+   "in": 375.163,
+   "out": 385.083,
+   "ampel": "gruen",
+   "einordnung": "Ai-jen Poo leads America's National Domestic Workers Alliance. She warned the U.S. Senate about exactly this.",
+   "burned": true,
    "offset": 0,
    "fade_in": 0.01,
    "fade_out": 0.06,
    "gain_db": 0,
-   "cues": [],
-   "cue_end": 9.0
+   "cues": [
+    [
+     0.0,
+     "And the workers, therefore,"
+    ],
+    [
+     1.46,
+     "that we are counting on"
+    ],
+    [
+     3.16,
+     "to care for us,"
+    ],
+    [
+     4.85,
+     "cannot care for themselves"
+    ],
+    [
+     6.72,
+     "or their own families"
+    ],
+    [
+     8.38,
+     "on the wages they earn."
+    ]
+   ],
+   "cue_end": 10.06
   },
   {
    "id": "C4",
    "kind": "clip",
    "speaker": "Andrew J. Scott",
    "role": "Economist · co-author of “The 100-Year Life”",
-   "source": "London Business School, 2024-05-22 (kjEqhJNNViM, timestamps open)",
-   "url": "https://www.youtube.com/watch?v=kjEqhJNNViM",
+   "source": "Prof Andrew J Scott, own YouTube channel, 2024 (7RswB2CzTuc 00:01:53.3-00:02:01.2)",
+   "url": "https://www.youtube.com/watch?v=7RswB2CzTuc&t=113s",
+   "src_start": "00:01:53.32",
+   "src_end": "00:02:01.20",
    "lower_third": "ANDREW J. SCOTT · ECONOMIST · CO-AUTHOR OF “THE 100-YEAR LIFE” · ORIGINAL FOOTAGE",
    "file": "C4.mp4",
-   "placeholder": true,
-   "dur": 9.0,
-   "slot_start": 568.17,
-   "slot_end": 577.17,
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.893,
+   "slot_start": 566.493,
+   "slot_end": 574.386,
    "sec": "5",
-   "transcript": "",
-   "in": 568.17,
-   "out": 577.17,
-   "ampel": "gruen",
-   "einordnung": "Economist Andrew Scott co-wrote The 100-Year Life. He argues an ageing society doesn't have to be a declining one.",
+   "transcript": "We need to realise that in the face of an ageing society, investing in health and education of older people is a source of economic growth.",
+   "in": 566.493,
+   "out": 574.386,
+   "ampel": "gelb",
+   "einordnung": "Economist Andrew Scott, co-author of \"The 100-Year Life,\" studies what longer lives do to an economy.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
    "fade_out": 0.06,
    "gain_db": 0,
-   "cues": [],
-   "cue_end": 9.0
+   "cues": [
+    [
+     0.0,
+     "We need to realize that"
+    ],
+    [
+     0.98,
+     "in the face of an aging society,"
+    ],
+    [
+     3.26,
+     "investing in health and education"
+    ],
+    [
+     5.01,
+     "of older people"
+    ],
+    [
+     6.12,
+     "is a source of economic growth."
+    ]
+   ],
+   "cue_end": 7.94
   }
  ]
 }

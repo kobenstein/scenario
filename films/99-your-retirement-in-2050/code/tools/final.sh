@@ -7,12 +7,12 @@
 #   OUT default: /tmp/claude-0/f99/out/f99-master.mp4 (with clips) · /tmp/claude-0/f99/out/f99-master-placeholder.mp4 (none)
 # Steps: (a) bash audio/rerun.sh CLIPDIR (clip sound -> timing.json/slots.json -> mix -14 LUFS / <= -1 dBTP -> subtitles incl. the clip cues; with all four real
 #   clips it copies the finals to /mnt/project-files/scenario/film-99-retirement-2050/audio/), (b) the clip frames (30 fps, 1920x1080, same trim as the sound)
-#   -> $F99CLIPS/<id>/f#####.jpg (scenes/clips99.mjs shows them full frame instead of the placeholder plate), (c) render: only the shards that touch a clip
+#   -> $F99CLIPS/<id>/f#####.jpg (C1: crop from clips_cfg 'crop' removes the Senate's burned captions) (scenes/clips99.mjs shows them full frame instead of the placeholder plate), (c) render: only the shards that touch a clip
 #   slot (±3 s) or lie behind a timing shift (tools/affected.mjs) are re-rendered when REUSE shards of the same code exist in $WORK, else the whole film,
 #   (d) mux mix.wav (AAC 256k) + burn subtitles.ass (x264 crf 18) + checks: 3 frames with speech must show subtitles in the band y > 860; clip share <= 10 %
 #   (tools/clip_check.py of the repo root).
 # Env: WORK (shards, default /tmp/claude-0/f99/full) · F99W (audio work dir, /tmp/claude-0/f99/audio) · F99CLIPS (frames, /tmp/claude-0/f99/clipframes)
-#   · JOBS (parallel renders, 4) · SKIP_AUDIO=1 (reuse the last audio run in $F99W/out) · WINDOWS="62:76 179:200" (TEST: render, mux, burn and check
+#   · JOBS (parallel renders, 4) · SKIP_AUDIO=1 (reuse the last audio run in $F99W/out) · FRAMES_ONLY=1 (stop after step b: only the clip frames) · WINDOWS="62:76 179:200" (TEST: render, mux, burn and check
 #   only these windows, each -> $ROOT/out/win-<a>-<b>.mp4; no full render)
 # Full film on 4 cores: ~35-40 min.
 set -euo pipefail
@@ -33,9 +33,14 @@ for id in C3 C2 C1 C4; do
   read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
   src="$CLIPDIR/$file"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}.* "$CLIPDIR"/${id}[-_]*.mp4 2>/dev/null | grep -v wide | head -1)
   mkdir -p "$F99CLIPS/$id"
-  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 "$F99CLIPS/$id/f%05d.jpg"
+  # per-clip crop from audio/clips_cfg.json 'crop' (C1 only: the Senate source has burned-in captions from y=916; crop=1574:886:113:0 keeps the top 82 %,
+  # face centred, so our burned subtitles never sit on theirs), applied to the 1920x1080 cut, then scaled back to full frame
+  crop=$(python3 -c "import json;print(json.load(open('$CODE/audio/clips_cfg.json'))['$id'].get('crop') or '')")
+  vf="fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080"; [ -z "$crop" ] || vf="$vf,$crop,scale=1920:1080:flags=lanczos,setsar=1"
+  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "$vf" -q:v 2 "$F99CLIPS/$id/f%05d.jpg"
   echo "$id frames: $(ls "$F99CLIPS/$id" | wc -l) (slot $(python3 -c "import json;print([c['dur'] for c in json.load(open('$CODE/audio/timing.json'))['slots'] if c['id']=='$id'][0])") s)"; got=1
 done
+if [ "${FRAMES_ONLY:-0}" = 1 ]; then echo "FRAMES_ONLY: clip frames in $F99CLIPS, stop before the render"; exit 0; fi
 ASS="$F99W/out/subtitles.ass"; AUDIO="$F99W/out/mix.wav"; AC=(-c:a aac -b:a 256k -ar 48000)
 [ -f "$ASS" ] && [ -f "$AUDIO" ] || { echo "no audio run in $F99W/out (run without SKIP_AUDIO)"; exit 1; }
 # subtitle check (REGELN §14.4): 3 frames with speech must show burned-in text in the band y > 860 (compared with the unsubtitled picture)

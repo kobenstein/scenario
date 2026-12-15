@@ -1,5 +1,5 @@
 {
- "_comment": "Film 99 interview clips (original sound + picture) in vo-v3 order C3 Carstensen · C2 Wright · C1 Poo · C4 Scott. The cuts are made on Jakob's iMac and land as <CLIPDIR>/C1.mp4 .. C4.mp4 (branch f99-clips: films/99-your-retirement-in-2050/clips/, notes in clips-99.md). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: build_vo.py CLIP_DUR (9.0 s each). transcript / cues / align / src_start / src_end: EMPTY until the clips arrive (fill from clips-99.md: transcript = the speaker's exact words, cues = subtitle lines <= 34 chars, align = the same words per cue spelled for pocketsphinx, one entry per cue). lower_third / role / src feed the picture.",
+ "_comment": "Film 99 interview clips (original sound + picture) in vo-v3 order C3 Carstensen · C2 Wright · C1 Poo · C4 Scott. The cuts are made on Jakob's iMac and land as <CLIPDIR>/C1.mp4 .. C4.mp4 (branch f99-clips: films/99-your-retirement-in-2050/clips/, notes in clips-99.md). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: build_vo.py CLIP_DUR (9.0 s each). FILLED 15.12.2026 from clips-99.md (whisper-checked on the iMac; transcript = the speaker's exact words, cues = subtitle lines <= 34 chars, align = the same words per cue spelled for pocketsphinx, one entry per cue). lower_third / role / src feed the picture. burned: the source has its own burned-in captions (C1: cropped away in tools/final.sh step b, crop = ffmpeg crop for the frame extraction).",
  "C3": {
   "file": "C3.mp4",
   "in": 0.0,
@@ -8,16 +8,30 @@
   "speaker": "Laura Carstensen",
   "role": "Founding director, Stanford Center on Longevity",
   "lower_third": "LAURA CARSTENSEN · FOUNDING DIRECTOR, STANFORD CENTER ON LONGEVITY · ORIGINAL FOOTAGE",
-  "src": "The Midlife Chrysalis Podcast · 2026-06-22",
-  "source": "The Midlife Chrysalis Podcast, 2026-06-22 (mkFsZZHB7vw, timestamps open)",
-  "url": "https://www.youtube.com/watch?v=mkFsZZHB7vw",
+  "src": "The Midlife Chrysalis Podcast · 2026",
+  "source": "The Midlife Chrysalis Podcast, 2026 (mkFsZZHB7vw 00:26:25.5-00:26:34.6)",
+  "url": "https://www.youtube.com/watch?v=mkFsZZHB7vw&t=1585s",
   "ampel": "gelb",
-  "einordnung": "Laura Carstensen founded Stanford's Center on Longevity. She has spent decades asking how longer lives should change work and retirement.",
-  "transcript": "",
-  "cues": [],
-  "align": [],
-  "src_start": null,
-  "src_end": null
+  "einordnung": "Laura Carstensen founded Stanford's Center on Longevity. Her question: how should longer lives change work and retirement?",
+  "transcript": "The way we think about education and school and families and work and retirement, all of this evolved around lives half as long as they are.",
+  "cues": [
+   "The way we think about education",
+   "and school and families",
+   "and work and retirement,",
+   "all of this evolved around lives",
+   "half as long as they are."
+  ],
+  "align": [
+   "the way we think about education",
+   "and school and families",
+   "and work and retirement",
+   "all of this evolved around lives",
+   "half as long as they are"
+  ],
+  "src_start": "00:26:25.52",
+  "src_end": "00:26:34.60",
+  "year": "2026",
+  "burned": false
  },
  "C2": {
   "file": "C2.mp4",
@@ -27,16 +41,31 @@
   "speaker": "James Wright",
   "role": "Anthropologist · author of “Robots Won’t Save Japan”",
   "lower_third": "JAMES WRIGHT · ANTHROPOLOGIST · AUTHOR OF “ROBOTS WON’T SAVE JAPAN” · ORIGINAL FOOTAGE",
-  "src": "Centre for Care · 2023-04-25",
-  "source": "Centre for Care, 2023-04-25 (WiM_N4ns6KY, timestamps open)",
-  "url": "https://www.youtube.com/watch?v=WiM_N4ns6KY",
-  "ampel": "gruen",
-  "einordnung": "Anthropologist James Wright spent months inside a Japanese care home that brought in three robots. Here is what he saw.",
-  "transcript": "",
-  "cues": [],
-  "align": [],
-  "src_start": null,
-  "src_end": null
+  "src": "Japan Society · 2023",
+  "source": "Japan Society of Northern California, 2023 (ZSEveZHfaSU 00:50:58.2-00:51:04.5)",
+  "url": "https://www.youtube.com/watch?v=ZSEveZHfaSU&t=3058s",
+  "ampel": "gelb",
+  "einordnung": "Anthropologist James Wright studied a Japanese care home that brought in robots.",
+  "transcript": "The current models don't really save labor, but actually increase the amount of labor that's required.",
+  "cues": [
+   "The current models",
+   "don't really save labor,",
+   "but actually increase",
+   "the amount of labor",
+   "that's required."
+  ],
+  "align": [
+   "the current models",
+   "don't really save labor",
+   "but actually increase",
+   "the amount of labor",
+   "that's required"
+  ],
+  "src_start": "00:50:58.16",
+  "src_end": "00:51:04.46",
+  "year": "2023",
+  "burned": false,
+  "src_note": "tag kept short: the burned question overlay of the source sits top right from x=960, y 20-105; 'ORIGINAL FOOTAGE · JAPAN SOCIETY · 2023' ends at x~721 (the full name 'Japan Society of Northern California' would reach x~1105 and collide)."
  },
  "C1": {
   "file": "C1.mp4",
@@ -44,18 +73,36 @@
   "out": null,
   "len": null,
   "speaker": "Ai-jen Poo",
-  "role": "National Domestic Workers Alliance",
-  "lower_third": "AI-JEN POO · NATIONAL DOMESTIC WORKERS ALLIANCE · ORIGINAL FOOTAGE",
-  "src": "The Aspen Institute Economic Opportunities Program · 2025-02-12",
-  "source": "The Aspen Institute Economic Opportunities Program, 2025-02-12 (fugng1_HiJs, timestamps open)",
-  "url": "https://www.youtube.com/watch?v=fugng1_HiJs",
-  "ampel": "gelb",
-  "einordnung": "Ai-jen Poo has organized care and domestic workers in America for three decades. Her point: the future of work isn't the robot. It's the people doing the caring.",
-  "transcript": "",
-  "cues": [],
-  "align": [],
-  "src_start": null,
-  "src_end": null
+  "role": "President, National Domestic Workers Alliance",
+  "lower_third": "AI-JEN POO · PRESIDENT, NATIONAL DOMESTIC WORKERS ALLIANCE · ORIGINAL FOOTAGE",
+  "src": "U.S. Senate Special Committee on Aging · 12 Dec 2024",
+  "source": "U.S. Senate Special Committee on Aging, hearing \"Empowering People with Disabilities to Live, Work, Learn, and Thrive\", 12 Dec 2024 (aging.senate.gov hearing video 00:41:31.5-00:41:41.5; transcript govinfo CHRG-118shrg58574)",
+  "url": "https://www.aging.senate.gov/hearings/empowering-people-with-disabilities-to-live-work-learn-and-thrive",
+  "ampel": "gruen",
+  "einordnung": "Ai-jen Poo leads America's National Domestic Workers Alliance. She warned the U.S. Senate about exactly this.",
+  "transcript": "And the workers, therefore, that we are counting on to care for us, cannot care for themselves or their own families on the wages they earn.",
+  "cues": [
+   "And the workers, therefore,",
+   "that we are counting on",
+   "to care for us,",
+   "cannot care for themselves",
+   "or their own families",
+   "on the wages they earn."
+  ],
+  "align": [
+   "and the workers therefore",
+   "that we are counting on",
+   "to care for us",
+   "cannot care for themselves",
+   "or their own families",
+   "on the wages they earn"
+  ],
+  "src_start": "00:41:31.54",
+  "src_end": "00:41:41.46",
+  "year": "2024",
+  "burned": true,
+  "crop": "crop=1574:886:113:0",
+  "crop_note": "Senate source: burned captions from y=916 (of 1080) and a sign-language interpreter top right. The crop keeps the top 82 % (y 0-886, captions gone, 30 px margin) at 16:9, x 113-1687 so her face (x~900) stays centred, scaled back to 1920x1080 (soft, upscaled 720p). The interpreter stays in the picture (top right, clear of our tag top left)."
  },
  "C4": {
   "file": "C4.mp4",
@@ -65,15 +112,29 @@
   "speaker": "Andrew J. Scott",
   "role": "Economist · co-author of “The 100-Year Life”",
   "lower_third": "ANDREW J. SCOTT · ECONOMIST · CO-AUTHOR OF “THE 100-YEAR LIFE” · ORIGINAL FOOTAGE",
-  "src": "London Business School · 2024-05-22",
-  "source": "London Business School, 2024-05-22 (kjEqhJNNViM, timestamps open)",
-  "url": "https://www.youtube.com/watch?v=kjEqhJNNViM",
-  "ampel": "gruen",
-  "einordnung": "Economist Andrew Scott co-wrote The 100-Year Life. He argues an ageing society doesn't have to be a declining one.",
-  "transcript": "",
-  "cues": [],
-  "align": [],
-  "src_start": null,
-  "src_end": null
+  "src": "Prof Andrew J Scott, own channel · 2024",
+  "source": "Prof Andrew J Scott, own YouTube channel, 2024 (7RswB2CzTuc 00:01:53.3-00:02:01.2)",
+  "url": "https://www.youtube.com/watch?v=7RswB2CzTuc&t=113s",
+  "ampel": "gelb",
+  "einordnung": "Economist Andrew Scott, co-author of \"The 100-Year Life,\" studies what longer lives do to an economy.",
+  "transcript": "We need to realise that in the face of an ageing society, investing in health and education of older people is a source of economic growth.",
+  "cues": [
+   "We need to realize that",
+   "in the face of an aging society,",
+   "investing in health and education",
+   "of older people",
+   "is a source of economic growth."
+  ],
+  "align": [
+   "we need to realize that",
+   "in the face of an aging society",
+   "investing in health and education",
+   "of older people",
+   "is a source of economic growth"
+  ],
+  "src_start": "00:01:53.32",
+  "src_end": "00:02:01.20",
+  "year": "2024",
+  "burned": false
  }
 }

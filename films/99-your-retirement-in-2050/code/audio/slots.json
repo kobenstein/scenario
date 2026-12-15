@@ -1,23 +1,23 @@
 {
- "duration": 676.9,
+ "duration": 674.116,
  "end_screen": {
-  "start": 661.9,
+  "start": 659.116,
   "dur": 15.0,
-  "end": 676.9,
+  "end": 674.116,
   "call": "t48",
-  "call_start": 645.15,
-  "call_end": 654.02,
+  "call_start": 642.366,
+  "call_end": 651.236,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t26": {
-   "start": 340.27,
-   "end": 349.15
+   "start": 337.673,
+   "end": 346.553
   },
   "t48": {
-   "start": 645.15,
-   "end": 654.02
+   "start": 642.366,
+   "end": 651.236
   }
  },
  "slots": [
@@ -26,48 +26,60 @@
    "kind": "clip",
    "sec": "1",
    "start": 149.53,
-   "end": 158.53,
-   "dur": 9.0,
+   "end": 158.618,
+   "dur": 9.088,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Laura Carstensen",
-   "source": "The Midlife Chrysalis Podcast, 2026-06-22 (mkFsZZHB7vw, timestamps open)"
+   "source": "The Midlife Chrysalis Podcast, 2026 (mkFsZZHB7vw 00:26:25.5-00:26:34.6)",
+   "file": "C3.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.088
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 309.34,
-   "end": 318.34,
-   "dur": 9.0,
+   "start": 309.428,
+   "end": 315.743,
+   "dur": 6.315,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "James Wright",
-   "source": "Centre for Care, 2023-04-25 (WiM_N4ns6KY, timestamps open)"
+   "source": "Japan Society of Northern California, 2023 (ZSEveZHfaSU 00:50:58.2-00:51:04.5)",
+   "file": "C2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 6.315
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "3",
-   "start": 377.76,
-   "end": 386.76,
-   "dur": 9.0,
+   "start": 375.163,
+   "end": 385.083,
+   "dur": 9.92,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Ai-jen Poo",
-   "source": "The Aspen Institute Economic Opportunities Program, 2025-02-12 (fugng1_HiJs, timestamps open)"
+   "source": "U.S. Senate Special Committee on Aging, hearing \"Empowering People with Disabilities to Live, Work, Learn, and Thrive\", 12 Dec 2024 (aging.senate.gov hearing video 00:41:31.5-00:41:41.5; transcript govinfo CHRG-118shrg58574)",
+   "file": "C1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.92
   },
   {
    "id": "C4",
    "kind": "clip",
    "sec": "5",
-   "start": 568.17,
-   "end": 577.17,
-   "dur": 9.0,
+   "start": 566.493,
+   "end": 574.386,
+   "dur": 7.893,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Andrew J. Scott",
-   "source": "London Business School, 2024-05-22 (kjEqhJNNViM, timestamps open)"
+   "source": "Prof Andrew J Scott, own YouTube channel, 2024 (7RswB2CzTuc 00:01:53.3-00:02:01.2)",
+   "file": "C4.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 7.893
   }
  ],
  "clips": [
@@ -76,31 +88,31 @@
    "kind": "clip",
    "sec": "1",
    "start": 149.53,
-   "end": 158.53,
+   "end": 158.618,
    "under": false
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 309.34,
-   "end": 318.34,
+   "start": 309.428,
+   "end": 315.743,
    "under": false
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "3",
-   "start": 377.76,
-   "end": 386.76,
+   "start": 375.163,
+   "end": 385.083,
    "under": false
   },
   {
    "id": "C4",
    "kind": "clip",
    "sec": "5",
-   "start": 568.17,
-   "end": 577.17,
+   "start": 566.493,
+   "end": 574.386,
    "under": false
   }
  ]

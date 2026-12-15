@@ -3,34 +3,40 @@
 "Your Retirement in 2050 If We Get AI Right" · Pipeline von Film 95 portiert (f99/F99, Arbeitsordner `/tmp/claude-0/f99/audio`,
 OUT `/mnt/project-files/scenario/film-99-retirement-2050/audio/`).
 
-## Stand (15.12.2026) · PLATZHALTER-Build
-- Ton komplett mit **stillen Clip-Slots** (C3 · C2 · C1 · C4 je 9,0 s). Dauer **676,9 s (11:16,9)**, 1524 Wörter, letztes VO-Wort 660,9 s, danach 16,0 s (Endscreen 661,9–676,9).
-- Mix: **-14,0 LUFS integriert, True Peak -1,4 dBTP** (m4a -1,2 dBTP), LRA 3,8.
-- Finals in `$W/out` (mix.wav, mix.m4a, vo.m4a, subtitles.ass/.srt, timing.json, slots.json, clips.json) und Kopie in `OUT/placeholder/`.
-  Die echten Finals landen erst in `OUT/`, wenn alle 4 Clips da sind.
-- `timing.json`/`slots.json` hier im Ordner sind die Platzhalter-Fassung. Nach dem Clip-Einbau verschiebt sich alles hinter einem Slot um (Cliplänge − 9,0 s).
+## Stand (15.12.2026) · ECHTE CLIPS eingebaut
+- Ton mit den **vier echten Interview-Clips** (C3 · C2 · C1 · C4, zusammen 33,2 s). Dauer **674,1 s (11:14,1)**, 1524 Wörter, letztes VO-Wort 658,1 s,
+  danach 16,0 s (Endscreen 659,1–674,1). Gegenüber dem Platzhalter (676,9 s) 2,8 s kürzer.
+- Mix: **-14,0 LUFS integriert, True Peak -1,4 dBTP** (m4a -1,2 dBTP), LRA 3,6.
+- Clip-Anteil 4,9 % (`tools/clip_check.py`: GRÜN). Abstand zwischen zwei Clips mindestens 59 s.
+- Finals in `$W/out` (mix.wav, mix.m4a, vo.m4a, subtitles.ass/.srt, timing.json, slots.json, clips.json) und in `OUT/` (die Platzhalter-Fassung bleibt in `OUT/placeholder/`).
+- Untertitel: 394 Cues (vorher 373), darin die 21 Clip-Cues mit dem genauen Wortlaut (forced alignment auf dem Schnitt). In den Clip-Untertiteln steht US-Schreibweise
+  (C4 "realize", "aging"; gesprochen hat Scott britisch, das Transkript in clips_cfg bleibt wörtlich).
+- Bild: `tools/final.sh` Schritt b schneidet die Clip-Frames (30 fps, 1920x1080, gleiches in/out wie der Ton) nach `/tmp/claude-0/f99/clipframes/<id>/`.
+  Nur die Frames: `SKIP_AUDIO=1 FRAMES_ONLY=1 bash tools/final.sh CLIPDIR`.
+  **C1** (Senat, 720p): eingebrannte Untertitel ab y=916 und Gebärdendolmetscherin oben rechts. `clips_cfg.json` C1 `crop` = `crop=1574:886:113:0` (obere 82 %, 16:9,
+  Gesicht mittig), danach wieder auf 1920x1080 skaliert, also weich. Die Dolmetscherin bleibt im Bild, das Namensschild "Ai-Jen Poo" ist unten halb angeschnitten. `burned: true`.
+  **C2**: die eingeblendete Frage oben rechts (ab x=960, y 20–105) bleibt. Der Tag oben links heißt deshalb kurz "ORIGINAL FOOTAGE · JAPAN SOCIETY · 2023" (endet bei x≈721).
+  Der volle Name "Japan Society of Northern California" hätte bis x≈1105 gereicht und die Frage überdeckt.
 
-## Echte Clips einbauen (wenn Branch f99-clips da ist)
-1. `clips_cfg.json`: pro C1..C4 `in`/`out`, `transcript`, `cues`, ggf. `src`/`url` aus `clips/clips-99.md` eintragen (Sprecher, Rolle, Lower Third sind schon gesetzt).
-2. `bash rerun.sh <pfad>/films/99-your-retirement-in-2050/clips` (der Ordner enthält C1.mp4 … C4.mp4). Das dauert etwa 3 min. Fehlt der Arbeitsordner, holt `fetch_work.sh` ihn aus `fal_urls.txt`/`music_urls.txt` + sfx-bibliothek.
-3. Mid-Roll-Tabelle unten neu aus `timing.json` (`midrolls[].studio_tc`) übernehmen.
+## Clips (clips_cfg.json, Schnitt vom iMac 15.12.2026, `clips/clips-99.md`)
+| Slot | Sprecher | Lower Third | Quelle (Quellzeit) | Länge | Slot (s) | Gain |
+|---|---|---|---|---|---|---|
+| C3 | Laura Carstensen | FOUNDING DIRECTOR, STANFORD CENTER ON LONGEVITY | Midlife Chrysalis Podcast, mkFsZZHB7vw 26:25.5–26:34.6 | 9,09 s | 149,53–158,62 | -7,9 dB |
+| C2 | James Wright | ANTHROPOLOGIST · AUTHOR OF "ROBOTS WON'T SAVE JAPAN" | Japan Society of Northern California, ZSEveZHfaSU 50:58.2–51:04.5 | 6,32 s | 309,43–315,74 | -1,2 dB |
+| C1 | Ai-jen Poo | PRESIDENT, NATIONAL DOMESTIC WORKERS ALLIANCE | US-Senat, Special Committee on Aging, 12.12.2024, 41:31.5–41:41.5 | 9,92 s | 375,16–385,08 | -5,9 dB |
+| C4 | Andrew J. Scott | ECONOMIST · CO-AUTHOR OF "THE 100-YEAR LIFE" | eigener Kanal, 7RswB2CzTuc 1:53.3–2:01.2 | 7,89 s | 566,49–574,39 | +7,4 dB |
 
-| Slot | Sprecher | Lower Third | Platzhalter (s) |
-|---|---|---|---|
-| C3 | Laura Carstensen | founding director, Stanford Center on Longevity | 149,53–158,53 |
-| C2 | James Wright | anthropologist, author "Robots Won't Save Japan" | 309,34–318,34 |
-| C1 | Ai-jen Poo | National Domestic Workers Alliance | 377,76–386,76 |
-| C4 | Andrew J. Scott | economist, co-author "The 100-Year Life" | 568,17–577,17 |
+Gain = Angleichung an den Sprachpegel der Stimme (build_vo.py). Ampel: C1 grün (US-Senat), C2/C3/C4 gelb (fremde YouTube-Videos, keine Lizenz angegeben).
+Neu einbauen: `bash rerun.sh <pfad>/films/99-your-retirement-in-2050/clips` (etwa 2,5 min), danach diese Tabellen aus `timing.json` nachziehen und `python3 tools/shots99.py`.
 
-## Mid-Roll-Zeitpunkte (Ende der Frage + 0,3 s; Studio m:ss:Frames @30 fps) · PLATZHALTER
+## Mid-Roll-Zeitpunkte (Ende der Frage + 0,3 s; Studio m:ss:Frames @30 fps) · mit echten Clips
 | # | Take | Frage | Frage-Ende | Studio | Anteil |
 |---|---|---|---|---|---|
-| 1 | t11 | "…pay into your old age, too?" | 172,38 | **2:52:20** | 25 % |
-| 2 | t22 | "Who helps you then? A robot?" | 299,07 | **4:59:11** | 44 % |
-| 3 | t36 | "…a bet on a bubble?" | 480,62 | **8:00:28** | 71 % |
+| 1 | t11 | "…pay into your old age, too?" | 172,47 | **2:52:23** | 26 % |
+| 2 | t22 | "Who helps you then? A robot?" | 299,16 | **4:59:14** | 44 % |
+| 3 | t36 | "…a bet on a bubble?" | 478,94 | **7:59:07** | 71 % |
 
-MIDROLL_GAP 1,7 s Luft (+ Glas-Ton). MR2 liegt bei 44 % statt 50 %, weil die Fragen-Enden im Skript so fallen. Die nächste Frage danach
-wäre erst Abschnitt 4 ("So who pays?"). Alle drei verschieben sich mit den echten Clips (MR1 hinter C3, MR2 vor C2, MR3 hinter C1).
+MIDROLL_GAP 1,7 s Luft (+ Glas-Ton). MR1 liegt hinter C3, MR2 vor C2, MR3 hinter C2 und C1. MR2 liegt bei 44 % statt 50 %, weil die Fragen-Enden im Skript so fallen.
 
 ## Stimme
 ElevenLabs v4 (`elevenlabs/tts/eleven-v4`), Voice akQnlreIUIoJxrTrosJj, stability 0,3, similarity 0,75, fester Seed. `[calm, conversational]` steht nur auf t00.
