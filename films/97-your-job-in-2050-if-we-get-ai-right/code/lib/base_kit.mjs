@@ -172,10 +172,15 @@ export function lightCone(ctx, x, y, r, a = 1) { if (a <= 0) return; ctx.save();
 const inFrame = (ctx, m, fn) => { ctx.save(); ctx.transform(m.k, 0, 0, m.k, m.e, m.f); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); fn(ctx); ctx.restore(); };
 // o.ease (portal / pull): easing of the move, default quartIO; sineIO halves the peak speed (a long push without a lurch, Film 81).
 // portal: the camera pushes INTO the rect win = [x, y, w, h] of A (a screen, a document line, a plate); B lives inside it.
-export function portal(ctx, u, win, drawA, drawB, o = {}) {
-  const e = (o.ease || quartIO)(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, zEnd = Math.max(W / win[2], H / win[3]) * 1.02, z = Math.pow(zEnd, e);
+export function portal(ctx, u, win, drawA, drawB, o = {}) {   // o.zlin 0..1 (Film 97): blend the exponential zoom toward a linear one: the window's edges sweep out
+  // of the frame at an even pixel speed instead of fastest at the very end (less lurch on big zooms; smooth.py)
+  const e = (o.ease || quartIO)(clamp(u)), cx = win[0] + win[2] / 2, cy = win[1] + win[3] / 2, zEnd = Math.max(W / win[2], H / win[3]) * 1.02, z = lerp(Math.pow(zEnd, e), 1 + (zEnd - 1) * e, o.zlin ?? 0);
   const ox = lerp(cx, W / 2, e), oy = lerp(cy, H / 2, e), mA = { k: z, e: ox - cx * z, f: oy - cy * z };
   ctx.save(); ctx.transform(mA.k, 0, 0, mA.k, mA.e, mA.f); drawA(ctx); ctx.restore();
+  // o.dimA 0..1 (Film 97): A's surroundings sink into o.dimCol (night) while the window opens: the frame becomes the window's ground, and the
+  // detail streaming out of the frame at the end of a big zoom stops tearing at the eye (smooth.py)
+  const dm = (o.dimA ?? 0) * smooth(span(e, o.dimFrom ?? .2, .85));
+  if (dm > 0) { ctx.save(); ctx.fillStyle = rgba(o.dimCol ?? P.night0, dm); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(mA.e + win[0] * z, mA.f + win[1] * z, win[2] * z, win[3] * z, (o.radius ?? 0) * z * (1 - e)); ctx.fill('evenodd'); ctx.restore(); }
   const kB = lerp(Math.max(win[2] / W, win[3] / H) * z, 1, smooth(span(e, .6, 1)));
   ctx.save(); ctx.beginPath(); ctx.roundRect(mA.e + win[0] * z, mA.f + win[1] * z, win[2] * z, win[3] * z, (o.radius ?? 0) * z * (1 - e)); ctx.clip(); ctx.globalAlpha = smooth(span(u, o.fadeFrom ?? 0, o.fadeTo ?? .35));
   inFrame(ctx, { k: kB, e: ox - W / 2 * kB, f: oy - H / 2 * kB }, drawB); ctx.restore();

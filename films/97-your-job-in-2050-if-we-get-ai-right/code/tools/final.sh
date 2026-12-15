@@ -1,43 +1,43 @@
 #!/usr/bin/env bash
-# Film 95 · FINAL: real interview clips in -> master out. ONE command, re-runnable (port of film 81's tools/final.sh):
+# Film 97 · FINAL: real interview clips in -> master out. ONE command, re-runnable (port of film 95's tools/final.sh):
 #   tools/final.sh CLIPDIR [OUT.mp4]
-#   CLIPDIR = folder with K4.mp4 (Acemoglu) · K1.mp4 (Imas) · K5.mp4 (Suleyman) · K2.mp4 (Nilekani) (branch f95-clips: films/95-the-road-to-the-good-2050/clips/).
+#   CLIPDIR = folder with C3.mp4 (Schor) · C1.mp4 (Acemoglu) · C6.mp4 (Crabtree-Ireland) · C5.mp4 (Sandel) (branch f97-clips: films/97-your-job-in-2050-if-we-get-ai-right/clips/).
 #             clips_wav.py trims each to its voiced span; the slot takes the clip's own length and everything after it moves (audio/timing.json).
-#   CLIPDIR = none -> placeholder master (silent slots K4 6.6 · K1 12.7 · K5 10.0 · K2 11.1 s, placeholder plates; the audio is rebuilt in placeholder mode).
-#   OUT default: /tmp/claude-0/f95/out/f95-master.mp4 (with clips) · /tmp/claude-0/f95/out/f95-master-placeholder.mp4 (none)
+#   CLIPDIR = none -> placeholder master (silent slots C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s, placeholder plates; the audio is rebuilt in placeholder mode).
+#   OUT default: /tmp/claude-0/f97/out/f97-master.mp4 (with clips) · /tmp/claude-0/f97/out/f97-master-placeholder.mp4 (none)
 # Steps: (a) bash audio/rerun.sh CLIPDIR (clip sound -> timing.json/slots.json -> mix -14 LUFS / <= -1 dBTP -> subtitles incl. the clip cues; with all four real
-#   clips it copies the finals to /mnt/project-files/scenario/film-95-road-to-good-2050/audio/), (b) the clip frames (30 fps, 1920x1080, same trim as the sound)
-#   -> $F95CLIPS/<id>/f#####.jpg (scenes/clips95.mjs shows them full frame instead of the placeholder plate), (c) render: only the shards that touch a clip
+#   clips it copies the finals to /mnt/project-files/scenario/film-97-job-2050/audio/), (b) the clip frames (30 fps, 1920x1080, same trim as the sound)
+#   -> $F97CLIPS/<id>/f#####.jpg (scenes/clips97.mjs shows them full frame instead of the placeholder plate), (c) render: only the shards that touch a clip
 #   slot (±3 s) or lie behind a timing shift (tools/affected.mjs) are re-rendered when REUSE shards of the same code exist in $WORK, else the whole film,
 #   (d) mux mix.wav (AAC 256k) + burn subtitles.ass (x264 crf 18) + checks: 3 frames with speech must show subtitles in the band y > 860; clip share <= 10 %
 #   (tools/clip_check.py of the repo root).
-# Env: WORK (shards, default /tmp/claude-0/f95/full) · F95W (audio work dir, /tmp/claude-0/f95/audio) · F95CLIPS (frames, /tmp/claude-0/f95/clipframes)
-#   · JOBS (parallel renders, 4) · SKIP_AUDIO=1 (reuse the last audio run in $F95W/out) · WINDOWS="62:76 179:200" (TEST: render, mux, burn and check
+# Env: WORK (shards, default /tmp/claude-0/f97/full) · F97W (audio work dir, /tmp/claude-0/f97/audio) · F97CLIPS (frames, /tmp/claude-0/f97/clipframes)
+#   · JOBS (parallel renders, 4) · SKIP_AUDIO=1 (reuse the last audio run in $F97W/out) · WINDOWS="62:76 179:200" (TEST: render, mux, burn and check
 #   only these windows, each -> $ROOT/out/win-<a>-<b>.mp4; no full render)
 # Full film on 4 cores: ~35-40 min.
 set -euo pipefail
 CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; REPO="$(cd "$CODE/../../.." && pwd)"
 CLIPDIR="${1:?usage: tools/final.sh CLIPDIR|none [OUT.mp4]}"
-ROOT=/tmp/claude-0/f95; export F95W=${F95W:-$ROOT/audio}; export WORK=${WORK:-$ROOT/full}; export F95CLIPS=${F95CLIPS:-$ROOT/clipframes}; export JOBS=${JOBS:-4}
-if [ "$CLIPDIR" = none ]; then OUTF="${2:-$ROOT/out/f95-master-placeholder.mp4}"; else OUTF="${2:-$ROOT/out/f95-master.mp4}"; fi
+ROOT=/tmp/claude-0/f97; export F97W=${F97W:-$ROOT/audio}; export WORK=${WORK:-$ROOT/full}; export F97CLIPS=${F97CLIPS:-$ROOT/clipframes}; export JOBS=${JOBS:-4}
+if [ "$CLIPDIR" = none ]; then OUTF="${2:-$ROOT/out/f97-master-placeholder.mp4}"; else OUTF="${2:-$ROOT/out/f97-master.mp4}"; fi
 mkdir -p "$ROOT/out" "$WORK"; cd "$CODE"
 [ "$CLIPDIR" = none ] || [ -d "$CLIPDIR" ] || { echo "no clip dir $CLIPDIR"; exit 1; }
 cp "$CODE/audio/timing.json" "$ROOT/timing.prev.json"
 # (a) audio
 if [ "${SKIP_AUDIO:-0}" != 1 ]; then bash "$CODE/audio/rerun.sh" "$CLIPDIR"; fi
-# (b) frames of the real clips (same in/out as the sound: $F95W/clipwav/<id>.json)
-rm -rf "$F95CLIPS"; mkdir -p "$F95CLIPS"; got=0
-for id in K4 K1 K5 K2; do
+# (b) frames of the real clips (same in/out as the sound: $F97W/clipwav/<id>.json)
+rm -rf "$F97CLIPS"; mkdir -p "$F97CLIPS"; got=0
+for id in C3 C1 C6 C5; do
   [ "$CLIPDIR" != none ] || break
-  j="$F95W/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
+  j="$F97W/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
   read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
   src="$CLIPDIR/$file"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}.* "$CLIPDIR"/${id}[-_]*.mp4 2>/dev/null | grep -v wide | head -1)
-  mkdir -p "$F95CLIPS/$id"
-  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 "$F95CLIPS/$id/f%05d.jpg"
-  echo "$id frames: $(ls "$F95CLIPS/$id" | wc -l) (slot $(python3 -c "import json;print([c['dur'] for c in json.load(open('$CODE/audio/timing.json'))['slots'] if c['id']=='$id'][0])") s)"; got=1
+  mkdir -p "$F97CLIPS/$id"
+  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 "$F97CLIPS/$id/f%05d.jpg"
+  echo "$id frames: $(ls "$F97CLIPS/$id" | wc -l) (slot $(python3 -c "import json;print([c['dur'] for c in json.load(open('$CODE/audio/timing.json'))['slots'] if c['id']=='$id'][0])") s)"; got=1
 done
-ASS="$F95W/out/subtitles.ass"; AUDIO="$F95W/out/mix.wav"; AC=(-c:a aac -b:a 256k -ar 48000)
-[ -f "$ASS" ] && [ -f "$AUDIO" ] || { echo "no audio run in $F95W/out (run without SKIP_AUDIO)"; exit 1; }
+ASS="$F97W/out/subtitles.ass"; AUDIO="$F97W/out/mix.wav"; AC=(-c:a aac -b:a 256k -ar 48000)
+[ -f "$ASS" ] && [ -f "$AUDIO" ] || { echo "no audio run in $F97W/out (run without SKIP_AUDIO)"; exit 1; }
 # subtitle check (REGELN §14.4): 3 frames with speech must show burned-in text in the band y > 860 (compared with the unsubtitled picture)
 subcheck() {   # subcheck RAW MASTER OFFSET_S [WINDOW_A WINDOW_B]
 python3 - "$1" "$2" "$ASS" "$ROOT/out" "$3" "${4:-0}" "${5:-1e9}" <<'PY'

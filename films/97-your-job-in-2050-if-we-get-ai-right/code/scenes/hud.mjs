@@ -1,88 +1,46 @@
-// Film 95 · the persistent layer over all shots: (1) the TAG top left (where / when / what kind of source), (2) THE YEAR COUNTER top right
-// (the film's clock: it only ever runs FORWARD, 2026 → 2050, then shows TODAY under 2050).
-//   TAGS:    [row id where the tag changes, text, colour key]; '' = no tag from that row on. A date, a place or the kind of source, never a
-//            sentence. Evidence from today is always a TAG with its date (INDIA · 31 DEC 2025), never the counter. Colour keys: gold (dated
-//            fact / place), cream (neutral), steel (statistics / institutions), cyan (AI companies), scen (a scenario year: SCENARIO · 2028).
-//            Builders ADD lines for their rows, in film order, under their comment.
-//   COUNTER: [row id, year, show 0|1, today 0|1]. OWNED BY THE LEAD (complete for the whole film): a year change rolls the digits year by
-//            year (.42 s per year) starting at the row's start; show / hide rises and sinks.
-import { P, rgba, span, rise, T, INK, CYAN, STEEL, GOLD, clamp, yearCounter } from '../lib/f95_kit.mjs';
-import { clipCover } from './clips95.mjs';
+// Film 97 · the persistent layer over all shots: (1) the TAG top left (where / when / what kind of source), (2) THE TIMESHEET CLOCK top right
+// (a mini timesheet: its four lines fill as the film wins them; it is the film's clock, docs/MOTION.md §5).
+//   TAGS:   [row id where the tag changes, text, colour key]; '' = no tag from that row on. A date, a place or the kind of source, never a
+//           sentence. Evidence from today always carries its date (BELGIUM · ACERTA · 31 MAR 2025). Colour keys: gold (dated fact / place),
+//           cream (neutral), steel (statistics / institutions), cyan (A.I. companies), scen (a scenario: SCENARIO · 2050).
+//           Builders ADD lines for their rows, in film order, under their comment. Nothing else in this file is theirs.
+//   SHEET:  OWNED BY THE LEAD (complete for the whole film). SHOW = [row, show 0|1, offset s]: rises / sinks over .5 s from row start + offset.
+//           FILL = the row where line n is won (the big sheet in the picture fills; the clock follows). CUR = the chapter being told (its line
+//           pulses). BOX = [row, 0 | 1 (pale YOUR CHOICE: a scenario) | 2 (full), offset]. The clock hides during the interview clips.
+import { P, rgba, span, rise, T, INK, CYAN, STEEL, GOLD, clamp, hudSheet } from '../lib/f97_kit.mjs';
+import { clipCover } from './clips97.mjs';
 export const TAGS = [
   ['H.01', '', ''],
-  ['H.03', 'A PREVIEW · 2050, IF WE GET A.I. RIGHT', 'gold'],
-  ['H.09', '', ''],
-  ['H.14', '"DECIDE BY" DATES · A MAP, NOT A FORECAST', 'cream'],
-  ['H.16', '', ''],
-  // B1 (c02-c04): add your tags below, in film order (e.g. ['1.07', 'CHATGPT · ADS TEST SINCE 9 FEB 2026', 'cyan'])
-  ['1.01', '', ''],
-  ['1.07', 'CHATGPT · OPENAI ANNOUNCEMENT · 9 FEB 2026', 'cyan'],
-  ['1.08', '', ''],
-  ['1.12', 'AUSTRALIA · LAW IN FORCE SINCE 10 DEC 2025', 'gold'],
-  ['1.13', '', ''],
-  ['2.03', 'U.S. LABOR MARKET · LATE 2026', 'steel'],
-  ['2.09', '', ''],
-  ['2.27', 'INDIA · 31 DEC 2025', 'gold'],
-  ['2.30', 'KARNATAKA, INDIA · 2025–2026', 'gold'],
-  ['2.31', 'INDIA · 30 OCT 2026', 'gold'],
-  ['2.32', 'KARNATAKA · 2026 · CASE PENDING', 'gold'],
-  ['2.34', '', ''],
+  ['H.02', 'SCENARIO · 2050 · MONDAY MORNING', 'scen'],
+  ['T.01', 'TODAY · 2026', 'cream'],
+  ['T.12', '', ''],
+  // B1 (c02-c04): add your tags below, in film order (e.g. ['1.03', 'BELGIUM · LAW SINCE NOV 2022', 'gold'])
   // B2 (c05-c07)
-  ['2.35', '', ''],
-  ['3.01', 'SCENARIO · 2028', 'scen'],
-  ['3.06', 'SCENARIO · 2029', 'scen'],
-  ['3.15', 'SCENARIO · 2030', 'scen'],
-  ['4.01', '', ''],
-  ['4.07', 'BADEN-WÜRTTEMBERG, GERMANY', 'gold'],
-  ['4.09', '', ''],
-  ['5.01', 'SCENARIO · 2031', 'scen'],
-  ['5.04', '', ''],
-  ['5.15', 'WORLD BANK · 2026', 'steel'],
-  ['5.16', 'OECD · PRELIMINARY FIGURES FOR 2025', 'steel'],
-  ['5.17', '', ''],
-  ['5.19', 'POORE & NEMECEK · SCIENCE 2018', 'steel'],
-  ['5.20', '', ''],
   // B3 (c08-c10)
-  ['6.01', 'SCENARIO · 2036 · THE ROAD NEXT TO OURS · WITHOUT SWITCH 2', 'steel'],
-  ['6.05', 'EVIDENCE · WESTERN EUROPE, 1999–2015', 'steel'],
-  ['6.06', '', ''],
-  ['6.08', 'SCENARIO · 2036 · THE ROAD NEXT TO OURS', 'steel'],
-  ['7.01', '', ''],
-  ['7.02', 'SCENARIO · 2038 · OUR ROAD', 'scen'],
-  ['7.04', 'SCENARIO · 2040', 'scen'],
-  ['7.07', 'SCENARIO · 2045', 'scen'],
-  ['7.09', 'SCENARIO · 2050 · IF WE GET A.I. RIGHT', 'scen'],
-  ['7.20', '', ''],
 ];
-export const COUNTER = [
-  ['H.01', 2026, 0, 0],
-  ['H.02', 2026, 1, 0],
-  ['1.01', 2027, 1, 0],
-  ['3.01', 2028, 1, 0],
-  ['3.06', 2029, 1, 0],
-  ['3.15', 2030, 1, 0],
-  ['5.01', 2031, 1, 0],
-  ['5.07', 2032, 1, 0],
-  ['5.11', 2035, 1, 0],
-  ['6.01', 2036, 1, 0],
-  ['7.02', 2038, 1, 0],
-  ['7.04', 2040, 1, 0],
-  ['7.07', 2045, 1, 0],
-  ['7.09', 2050, 1, 0],
-  ['7.35', 2050, 1, 1],
+export const SHOW = [
+  ['H.01', 0, 0],
+  ['S.07', 1, 1.6],   // the big sheet shrinks into the corner during S.07 (B1 times the shrink to land here)
+  ['1.22', 0, -.25], ['1.24', 1, .6],    // line-fill shots show the big sheet: the clock steps aside
+  ['2.16', 0, -.25], ['2.17', 1, .4],
+  ['3.16', 0, -.25], ['4.05', 1, .4],    // 4.01-4.04 still on the big sheet
+  ['4.10', 0, -.25], ['D.04', 1, .3],    // line 4, leitbild 3, the question, Sandel (C5 hides it anyway)
+  ['W.05', 0, -.25], ['N.01', 1, .3],    // the box glows full in the picture
+  ['E.01', 0, -.25],                     // leitbild 4 to the end
 ];
+export const FILL = ['1.22', '2.16', '3.16', '4.10'];
+export const CUR = [['H.01', 0], ['1.01', 1], ['2.01', 2], ['3.01', 3], ['4.07', 4], ['D.01', 0]];
+export const BOX = [['H.01', 0, 0], ['4.11', 1, 1.5], ['W.05', 2, .8]];
 const COL = { gold: P.halo0, cream: P.cream, steel: STEEL.lit, cyan: CYAN.body, sub: INK.sub, scen: GOLD.lit };
-const sorted = (list, R) => list.filter(([id]) => R[id] != null).map((r) => [r[0] === 'H.01' ? 0 : R[r[0]], ...r.slice(1)]).sort((a, b) => a[0] - b[0]);
-export const STEP = .42;   // seconds per rolled year
-// yearAt(t, R): the counter's value at t (float; the fraction is the roll), its show and today values. Scenes may read it (e.g. a road map
-// that walks you to the current year: roadMap({ now: yearAt(t, s.R).year })).
-export function yearAt(t, R) {
-  const cl = sorted(COUNTER, R); let j = -1; for (let k = 0; k < cl.length; k++) if (t >= cl[k][0] - .05) j = k;
-  if (j < 0) return { year: 2026, show: 0, today: 0 };
-  const cur = cl[j], prev = j > 0 ? cl[j - 1] : cur, n = cur[1] - prev[1], since = t - cur[0];
-  const year = n > 0 ? prev[1] + clamp(since / STEP, 0, n) : cur[1];
-  const u = span(t, cur[0] - .2, cur[0] + .45);
-  return { year, show: prev[2] + (cur[2] - prev[2]) * u, today: prev[3] + (cur[3] - prev[3]) * u };
+const at = (id, R) => (id === 'H.01' ? 0 : R[id]);
+const sorted = (list, R) => list.filter(([id]) => R[id] != null || id === 'H.01').map((r) => [at(r[0], R), ...r.slice(1)]).sort((a, b) => a[0] - b[0]);
+// sheetAt(t, R): the clock's state at t { show, fill [4], cur, box }. Scenes may read it (a big sheet in the picture that must match the clock).
+export function sheetAt(t, R) {
+  let show = 0; for (const [t0, v, off] of sorted(SHOW, R)) { const k = span(t, t0 + off - .25, t0 + off + .25); show = show + (v - show) * k; }
+  const fill = FILL.map((id) => (R[id] == null ? 0 : span(t, R[id] + .3, R[id] + 1.5)));
+  let cur = 0; for (const [t0, n] of sorted(CUR, R)) if (t >= t0 - .1) cur = n;
+  let box = 0; for (const [t0, v, off] of sorted(BOX, R)) { const k = span(t, t0 + off, t0 + off + .9); box = box + (v - box) * k; }
+  return { show, fill, cur, box };
 }
 export function drawHud(ctx, t, Tm, R) {
   const hide = clipCover(t, Tm); if (hide >= 1) return;   // an interview clip owns the frame (its own ORIGINAL FOOTAGE tag sits top left)
@@ -100,7 +58,7 @@ function drawHud0(ctx, t, Tm, R) {
     one(s, c, u, 44 * (1 - rise(u)));
     ctx.restore();
   }
-  // (2) the year counter
-  const y = yearAt(t, R); if (y.show <= 0) return;
-  yearCounter(ctx, t, { year: y.year, u: clamp(y.show), today: y.today });
+  // (2) the timesheet clock
+  const st = sheetAt(t, R); if (st.show <= 0.001) return;
+  hudSheet(ctx, t, { show: clamp(st.show), fill: st.fill, cur: st.cur, box: st.box });
 }

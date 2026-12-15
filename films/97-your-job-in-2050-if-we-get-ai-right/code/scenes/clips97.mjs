@@ -1,19 +1,28 @@
-// Film 95 · the four INTERVIEW CLIPS (13 Dec 2026, Jakob: real footage instead of the narrator quote cards): K4 Acemoglu (c02) · K1 Imas (c04) ·
-// K5 Suleyman (c07) · K2 Nilekani (c08). Each clip is its own SHOT with the clip's row id ('K4' …), anchored on the clip slot of audio/timing.json
-// (kind 'clip', T.clip(id)); the clip's sound sits in the mix (audio/rerun.sh CLIPDIR), its words in the subtitles (audio/clips.json).
-// Picture: the clip frames FULL FRAME from $F95CLIPS/<id>/f00001.jpg … (30 fps, 1920×1080, extracted by tools/final.sh with the same trim as the
-// sound; default /tmp/claude-0/f95/clipframes/). While they are missing: a PLACEHOLDER plate (night ground, speaker name, progress line).
-// Over the footage, house style: a small tag top left ORIGINAL FOOTAGE · SOURCE (where the HUD tag sits; the HUD hides during a clip) and a lower third
-// NAME · ROLE bottom left, above the subtitle band (everything at y < 850). Speaker data: audio/clips_cfg.json (speaker, role, src).
-// Carriers: openFn(rect) = the clip opens out of a 16:9 rect of the shot before (the name card); out of the clip a PULL into a rect of the shot after
-// (clipShot's out, timed so it starts exactly when the clip ends and lands on the next row).
+// Film 97 · the four INTERVIEW CLIPS (real footage, full frame, like #95): C3 Juliet Schor (c03) · C1 Daron Acemoglu (c06) ·
+// C6 Duncan Crabtree-Ireland (c06) · C5 Michael Sandel (c08). Each clip is its own SHOT with the clip's row id ('C3' …), anchored on the clip
+// slot of audio/timing.json (kind 'clip', T.clip(id)); the clip's sound sits in the mix (audio/rerun.sh CLIPDIR), its words in the subtitles.
+// Picture: the clip frames FULL FRAME from $F97CLIPS/<id>/f00001.jpg … (30 fps, 1920×1080, extracted with the same trim as the sound;
+// default /tmp/claude-0/f97/clipframes/). While they are missing: a PLACEHOLDER plate (night ground, speaker name, progress line).
+// Over the footage, house style: a small tag top left ORIGINAL FOOTAGE · SOURCE (where the HUD tag sits; the HUD hides during a clip) and a
+// lower third NAME · ROLE bottom left, above the subtitle band (everything at y < 850). Speaker data: audio/clips_cfg.json (speaker, role, src;
+// owned by the audio agent), FALLBACK below if a key is missing.
+// Carriers: openFn(rect) = the clip opens out of a 16:9 rect of the shot before (a name plate, a screen); out of the clip a PULL into a rect of
+// the shot after (clipShot's out, timed so it starts exactly when the clip ends and lands on the next row).
 import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
-import * as K from '../lib/f95_kit.mjs';
+import * as K from '../lib/f97_kit.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, big, caps, capsW, measure, GOLD, INK } = K;
-export const CFG = JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8'));
-export const CLIP_IDS = ['K4', 'K1', 'K5', 'K2'];
-const DIR = (process.env.F95CLIPS || '/tmp/claude-0/f95/clipframes/').replace(/\/?$/, '/');
+export const CLIP_IDS = ['C3', 'C1', 'C6', 'C5'];
+const FALLBACK = {
+  C3: { speaker: 'Juliet Schor', role: 'Economist and sociologist, Boston College', src: 'No Small Endeavor podcast · Jun 2025' },
+  C1: { speaker: 'Daron Acemoglu', role: 'Economist, MIT · Nobel Prize in Economics 2024', src: 'MIT Stone Center · Jun 2026' },
+  C6: { speaker: 'Duncan Crabtree-Ireland', role: 'National Executive Director & Chief Negotiator, SAG-AFTRA', src: 'Speech at the AFL-CIO convention · Jun 2026' },
+  C5: { speaker: 'Michael Sandel', role: 'Political philosopher, Harvard', src: 'LSE School of Public Policy · Sep 2020' },
+};
+const readCfg = () => { try { return JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8')); } catch { return {}; } };
+const RAW = readCfg();
+export const CFG = Object.fromEntries(CLIP_IDS.map((id) => [id, { ...FALLBACK[id], ...(RAW[id] && RAW[id].speaker ? RAW[id] : {}) }]));
+const DIR = (process.env.F97CLIPS || '/tmp/claude-0/f97/clipframes/').replace(/\/?$/, '/');
 const nF = new Map();
 const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
@@ -53,10 +62,7 @@ export function clipFull(ctx, t, Tm, id) {
     ctx.fillStyle = K.lin(ctx, 0, 600, 0, 880, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .62 * lu)]]); ctx.fillRect(-W, 600, W * 3, H);   // runs on to the bottom (no edge under the subtitles)
     ctx.fillStyle = K.lin(ctx, 0, 0, 0, 150, [[0, rgba('#05070f', .62 * lu)], [1, rgba('#05070f', 0)]]); ctx.fillRect(-W, -H, W * 3, H + 160);
     // lower third: gold rule, NAME (serif), ROLE (caps)
-    const x = 130, y = 778, kk = K.rise(lu);
-    ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 92 * kk);
-    big(ctx, info.speaker, x, y, 52, lu);
-    caps(ctx, info.role.toUpperCase(), x + 2, y + 44, span(lu, .2, 1), { size: 21, col: P.cream, spacing: .14 });
+    K.lowerThird(ctx, info.speaker, info.role, lu);
     // tag top left (the HUD tag's place): ORIGINAL FOOTAGE · SOURCE
     const tg = span(lu, .3, 1);
     ctx.save(); ctx.globalAlpha *= tg; ctx.fillStyle = GOLD.lit; ctx.fillRect(84, 54, 6, 24); ctx.restore();

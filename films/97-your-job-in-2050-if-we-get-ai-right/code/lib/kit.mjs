@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
 import { W, H, C, rgba, clamp, lin, mix, sm, eout, eio, text, addGlow, glow, canvas } from '../engine.mjs';
 
-export const ROOT = (process.env.F95ROOT || new URL('../../skript/', import.meta.url).pathname).replace(/\/?$/, '/'); // Film 95 script folder (vo-v3.txt, text-v3.md); the real timing lives in code/audio/timing.json (film.mjs).
+export const ROOT = (process.env.F97ROOT || new URL('../../skript/', import.meta.url).pathname).replace(/\/?$/, '/'); // Film 97 script folder (vo-v6.txt, text-v6.md); the real timing lives in code/audio/timing.json (film.mjs).
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 // ---------- timing ----------
