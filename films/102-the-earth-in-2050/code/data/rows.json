@@ -1,0 +1,1234 @@
+[
+{
+"id": "H.01",
+"phrase": "This is the Earth",
+"type": "W",
+"shows": "THE LEITBILD (thumbnail A): night indigo, a huge glowing Earth (the Americas, gold rim on the lit limb) rises behind a dark hill; tiny on the hilltop: you in the yellow raincoat, looking up. The year 2050 sets in serif beside the Earth",
+"flag": "A *"
+},
+{
+"id": "H.02",
+"phrase": "If we get A.I",
+"type": "W",
+"shows": "a thin cyan ring (the machine) draws itself round the Earth like an orbit and keeps turning",
+"flag": "A"
+},
+{
+"id": "H.03",
+"phrase": "You step outside",
+"type": "S",
+"shows": "push down into THE VALLEY 2050 at dawn: your porch door opens, you step out (small, from behind)",
+"flag": ""
+},
+{
+"id": "H.04",
+"phrase": "Clean air",
+"type": "S",
+"shows": "the grey haze over the valley lifts; far ridges sharpen, wind turbines turn on them",
+"flag": ""
+},
+{
+"id": "H.05",
+"phrase": "A full river",
+"type": "S",
+"shows": "the river below fills with light, bank to bank",
+"flag": ""
+},
+{
+"id": "H.06",
+"phrase": "And that long, quiet building",
+"type": "M",
+"shows": "the camera follows the highway to a long low building: roof of solar panels, cyan light slits; a pinned label A.I. DATA CENTER",
+"flag": ""
+},
+{
+"id": "H.07",
+"phrase": "It never took a drop",
+"type": "M",
+"shows": "inside the roof a closed cyan cooling loop circles; the river flows past untouched: CLOSED LOOP · NO RIVER WATER",
+"flag": ""
+},
+{
+"id": "H.08",
+"phrase": "In winter, its waste heat",
+"type": "M",
+"shows": "snow falls; an amber heat line runs from the building under the road to the houses, your window glows: WASTE HEAT → HOMES",
+"flag": ""
+},
+{
+"id": "H.09",
+"phrase": "Today, people fight",
+"type": "S",
+"shows": "the same frame, a light line sweeps across: TODAY. The building turns cold steel, a gas stack smokes, a fence; a crowd with crossed-out building signs stands in front",
+"flag": ""
+},
+{
+"id": "H.10",
+"phrase": "Some are sure A.I",
+"type": "M",
+"shows": "THE TWO CAMPS: the Earth between two small crowds; the left half of the Earth greens and glows: HEALS IT",
+"flag": ""
+},
+{
+"id": "H.11",
+"phrase": "Others are just as sure",
+"type": "M",
+"shows": "the right half: a cyan bite eats into the Earth, it greys: EATING IT",
+"flag": ""
+},
+{
+"id": "H.12",
+"phrase": "So who is right",
+"type": "M",
+"shows": "both camps face each other across the Earth; the terminator line between the halves wavers like a question",
+"flag": ""
+},
+{
+"id": "H.13",
+"phrase": "In America, a new A.I",
+"type": "E",
+"shows": "US map; two bars OPPOSE A DATA CENTER NEARBY 71 % · OPPOSE A NUCLEAR PLANT 53 %; source GALLUP · MAY 2026",
+"flag": ""
+},
+{
+"id": "H.14",
+"phrase": "And yet each camp holds",
+"type": "M",
+"shows": "each camp lifts one face-down card",
+"flag": ""
+},
+{
+"id": "H.15",
+"phrase": "Both come from the same year",
+"type": "E",
+"shows": "the year 2025 stamps between the two cards",
+"flag": ""
+},
+{
+"id": "H.16",
+"phrase": "Renewables made more",
+"type": "E",
+"shows": "left card turns: line chart of world electricity, RENEWABLES 33.8 % crosses COAL 33.0 %: FIRST TIME IN 100 YEARS; source EMBER · APR 2026",
+"flag": ""
+},
+{
+"id": "H.17",
+"phrase": "And data centers drew more",
+"type": "E",
+"shows": "right card turns: bars of data-centre electricity 415 TWh (2024) → 485 TWh (2025): RECORD; source IEA",
+"flag": ""
+},
+{
+"id": "H.18",
+"phrase": "Both are true",
+"type": "M",
+"shows": "both cards get a gold tick: TRUE · TRUE",
+"flag": ""
+},
+{
+"id": "H.19",
+"phrase": "So something else decides",
+"type": "W",
+"shows": "pull back to the hill: two possible Earths hang in the sky, a living green one and a hazy grey one; you between them",
+"flag": "A"
+},
+{
+"id": "1.01",
+"phrase": "Picture an old balance scale",
+"type": "M",
+"shows": "THE CLOCK OF THE FILM: an old brass apothecary scale rises out of the dark, huge; you small at its foot",
+"flag": "A"
+},
+{
+"id": "1.02",
+"phrase": "One pan holds everything",
+"type": "M",
+"shows": "the left pan sinks into view: TAKES (steel)",
+"flag": ""
+},
+{
+"id": "1.03",
+"phrase": "The other, everything it gives back",
+"type": "M",
+"shows": "the right pan: GIVES BACK (gold)",
+"flag": ""
+},
+{
+"id": "1.04",
+"phrase": "Start in Louisiana",
+"type": "E",
+"shows": "US map, Louisiana lights up: LOUISIANA",
+"flag": ""
+},
+{
+"id": "1.05",
+"phrase": "For a single data center there",
+"type": "E",
+"shows": "one data-centre block on Louisiana; ten gas plants pop up round it, counted 1 → 10: 10 NEW GAS PLANTS · FOR ONE DATA CENTER; source FORTUNE · MAR 2026",
+"flag": ""
+},
+{
+"id": "1.06",
+"phrase": "Each is built to burn",
+"type": "E",
+"shows": "a year strip 2026 → 2056 burns along beside them: BUILT TO RUN ~30 YEARS",
+"flag": ""
+},
+{
+"id": "1.07",
+"phrase": "The campaigner Erin Brockovich",
+"type": "M",
+"shows": "small towns round the plants send letters that fly to a name card ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER",
+"flag": ""
+},
+{
+"id": "1.08",
+"phrase": "She isn't against data centers",
+"type": "E",
+"shows": "the data-centre block gets a gold tick: NOT AGAINST DATA CENTERS",
+"flag": ""
+},
+{
+"id": "1.09",
+"phrase": "She's against secret deals",
+"type": "E",
+"shows": "a contract slides behind a closed door, a stamp SIGNED lands; the neighbours' question marks arrive too late: SIGNED BEFORE ANYONE ASKED",
+"flag": ""
+},
+{
+"id": "C3",
+"phrase": "",
+"type": "C",
+"shows": "CLIP C3 Brockovich: with footage full frame + lower third; today (ERSATZ) the quote card plate: name card + her verbatim words line by line",
+"flag": ""
+},
+{
+"id": "1.10",
+"phrase": "Now multiply that town",
+"type": "E",
+"shows": "the Louisiana dot multiplies over a world map: hundreds of data-centre dots",
+"flag": ""
+},
+{
+"id": "1.11",
+"phrase": "By twenty thirty, data centers",
+"type": "E",
+"shows": "a bar DATA CENTRES 2030 ≈ 950 TWh grows to the size of a block shaped like JAPAN: AS MUCH AS ALL OF JAPAN TODAY; source IEA",
+"flag": ""
+},
+{
+"id": "1.12",
+"phrase": "Most of their power still comes",
+"type": "E",
+"shows": "a stacked bar of data-centre power: COAL 30 % · GAS 26 % · RENEWABLES 27 % · NUCLEAR 15 %; source IEA (2024)",
+"flag": ""
+},
+{
+"id": "1.13",
+"phrase": "And about a third of A.I.'s computing",
+"type": "E",
+"shows": "world map of compute dots; dry regions shaded amber-ash; 34 % of the dots sit in them: 34 % IN HIGH WATER STRESS; source IEA · SEP 2026",
+"flag": ""
+},
+{
+"id": "1.14",
+"phrase": "Put that on the scale",
+"type": "M",
+"shows": "the three weights (gas plants, the Japan block, the dry drop) fly into the TAKES pan",
+"flag": ""
+},
+{
+"id": "1.15",
+"phrase": "It drops",
+"type": "M",
+"shows": "the TAKES pan drops hard: the one heavy hit (squash, dust, shake)",
+"flag": "*"
+},
+{
+"id": "1.16",
+"phrase": "The industry's answer is efficiency",
+"type": "E",
+"shows": "a chip with a gold efficiency gauge: EFFICIENCY · REAL",
+"flag": ""
+},
+{
+"id": "1.17",
+"phrase": "Google says a question to its A.I",
+"type": "E",
+"shows": "the energy of one question as a bar that shrinks to a 33rd in a year: ÷33 PER PROMPT · 12 MONTHS; source GOOGLE",
+"flag": ""
+},
+{
+"id": "1.18",
+"phrase": "Yet in one year, Google's total",
+"type": "E",
+"shows": "Google's total electricity bar grows: +37 % IN 2025",
+"flag": ""
+},
+{
+"id": "1.19",
+"phrase": "The build-out, the company's own report admits",
+"type": "E",
+"shows": "two lines: BUILD-OUT climbs steeper than GRID GETS CLEAN; the report's words \"accelerating faster than the grid is decarbonizing\"; source GOOGLE ENVIRONMENTAL REPORT 2026",
+"flag": ""
+},
+{
+"id": "1.20",
+"phrase": "So efficiency alone won't lift",
+"type": "M",
+"shows": "the small gold efficiency weight drops into GIVES BACK: the pan barely moves",
+"flag": ""
+},
+{
+"id": "1.21",
+"phrase": "Is that the verdict",
+"type": "M",
+"shows": "a stamp VERDICT? hovers over the tipped scale and does not land",
+"flag": ""
+},
+{
+"id": "2.01",
+"phrase": "Not yet",
+"type": "M",
+"shows": "the stamp is pulled away",
+"flag": ""
+},
+{
+"id": "2.02",
+"phrase": "All of Japan is only",
+"type": "E",
+"shows": "a bar of the world's electricity, 100 %: the Japan slice ≈ 3 %",
+"flag": ""
+},
+{
+"id": "2.03",
+"phrase": "And the other pan isn't empty",
+"type": "M",
+"shows": "the camera swings to the GIVES BACK pan: gold light inside it",
+"flag": ""
+},
+{
+"id": "2.04",
+"phrase": "In India, tens of millions",
+"type": "E",
+"shows": "India map; text messages fly out to farmer dots: 38 MILLION FARMERS · A.I. MONSOON FORECAST BY SMS; source UCHICAGO 2025",
+"flag": ""
+},
+{
+"id": "2.05",
+"phrase": "For a farmer, that can decide",
+"type": "M",
+"shows": "a field under the monsoon sky: the message glows on a phone, the seed goes in as the first rain falls: THE YEAR",
+"flag": ""
+},
+{
+"id": "2.06",
+"phrase": "And A.I. money now pays",
+"type": "E",
+"shows": "gold coins flow from a data centre to clean plants; a 24-hour strip fills: CLEAN POWER AROUND THE CLOCK",
+"flag": ""
+},
+{
+"id": "2.07",
+"phrase": "A new geothermal plant has begun",
+"type": "E",
+"shows": "cross-section: a well drills into hot rock, steam turns a turbine: FIRST POWER SEPT 2026 · GOOGLE: 396 MW FROM 2028",
+"flag": ""
+},
+{
+"id": "2.08",
+"phrase": "The energy analyst Michael Liebreich",
+"type": "E",
+"shows": "name card MICHAEL LIEBREICH · ENERGY ANALYST, FOUNDER BLOOMBERGNEF; an industry skyline whose windows light up",
+"flag": ""
+},
+{
+"id": "2.09",
+"phrase": "This year, he wrote",
+"type": "E",
+"shows": "quote card Z1: \"This year will go down in history as the year the energy sector woke up to AI.\" · MICHAEL LIEBREICH · BLOOMBERGNEF · DEC 2024",
+"flag": ""
+},
+{
+"id": "2.10",
+"phrase": "But awake is not a direction",
+"type": "M",
+"shows": "the skyline awake; a gold needle above it spins and does not settle: NO DIRECTION",
+"flag": ""
+},
+{
+"id": "2.11",
+"phrase": "On the broad savings A.I",
+"type": "E",
+"shows": "a dashed bar A.I. SAVINGS (potential) and a sliver POLICIES: \"STILL LACKING\"; source IEA · APR 2026",
+"flag": ""
+},
+{
+"id": "2.12",
+"phrase": "So the scale swings back",
+"type": "M",
+"shows": "the SMS phone, the geothermal well and the lit skyline fly into GIVES BACK: the beam swings back",
+"flag": ""
+},
+{
+"id": "2.13",
+"phrase": "But not level",
+"type": "M",
+"shows": "it stops short of level: the gap marked",
+"flag": ""
+},
+{
+"id": "2.14",
+"phrase": "Today, the first pan is still heavier",
+"type": "M",
+"shows": "label TODAY on the beam; TAKES still lower",
+"flag": ""
+},
+{
+"id": "2.15",
+"phrase": "If both weights are real",
+"type": "M",
+"shows": "both pans glow; the beam trembles; at its tip the year 2050",
+"flag": "MR"
+},
+{
+"id": "3.01",
+"phrase": "The answer comes from a rainforest",
+"type": "S",
+"shows": "HARD CUT (shape rhyme: the beam's diagonal becomes the Amazon river's diagonal): the forest from above at dawn, river, mist",
+"flag": ""
+},
+{
+"id": "3.02",
+"phrase": "The latest count from Brazil's space",
+"type": "E",
+"shows": "a satellite passes; yearly forest loss bars 2021 13,038 km² … 2025 5,731 … 2026 3,335 km²: LOWEST SINCE RECORDS BEGAN (1988); source INPE · 2026 ESTIMATE",
+"flag": ""
+},
+{
+"id": "3.03",
+"phrase": "About a quarter of what it was",
+"type": "E",
+"shows": "the 2021 bar and the 2026 bar side by side: ≈ ONE QUARTER",
+"flag": ""
+},
+{
+"id": "3.04",
+"phrase": "What changed",
+"type": "M",
+"shows": "the forest map 2021 beside 2026, a gap between them",
+"flag": ""
+},
+{
+"id": "3.05",
+"phrase": "Not the technology",
+"type": "M",
+"shows": "the satellite: SAME SATELLITES",
+"flag": ""
+},
+{
+"id": "3.06",
+"phrase": "The same satellites had watched",
+"type": "M",
+"shows": "years run 2004 … 2019: the satellite's scan lights clearings that keep spreading",
+"flag": ""
+},
+{
+"id": "3.07",
+"phrase": "Seeing it saved nothing",
+"type": "M",
+"shows": "the clearings keep growing under the scan: SEEN · STILL LOST",
+"flag": ""
+},
+{
+"id": "3.08",
+"phrase": "A decision did",
+"type": "E",
+"shows": "a gold decree with a seal lands on the map: the clearings stop, then green over: DECISION",
+"flag": ""
+},
+{
+"id": "3.09",
+"phrase": "That's what both camps miss",
+"type": "M",
+"shows": "back to the scale: the two camps tiny at the two pans",
+"flag": ""
+},
+{
+"id": "3.10",
+"phrase": "They argue about which side",
+"type": "M",
+"shows": "the cyan machine disc is pulled from pan to pan",
+"flag": ""
+},
+{
+"id": "3.11",
+"phrase": "A machine isn't on a side",
+"type": "M",
+"shows": "the disc lifts off the pans and rises to the pivot",
+"flag": ""
+},
+{
+"id": "3.12",
+"phrase": "It speeds up whatever",
+"type": "E",
+"shows": "THE TURN: the pans fall away, the beam becomes a gold needle (DIRECTION), the disc becomes a spinning cyan ring (SPEED)",
+"flag": "*"
+},
+{
+"id": "3.13",
+"phrase": "Point A.I. at more gas",
+"type": "E",
+"shows": "the needle swings to a hazy grey Earth with gas stacks; the ring spins and the haze spreads faster: SOONER",
+"flag": ""
+},
+{
+"id": "3.14",
+"phrase": "Point it at a living planet",
+"type": "E",
+"shows": "the needle swings to the green Earth; the ring spins, the Earth greens faster: SOONER, TOO",
+"flag": ""
+},
+{
+"id": "3.15",
+"phrase": "A.I. won't decide what happens",
+"type": "W",
+"shows": "KERNSATZ: the leitbild, the huge Earth; the cyan ring round it; you on the hill",
+"flag": "A *"
+},
+{
+"id": "3.16",
+"phrase": "It will decide how fast",
+"type": "W",
+"shows": "the ring speeds up: HOW FAST",
+"flag": "A"
+},
+{
+"id": "3.17",
+"phrase": "This channel exists for one reason",
+"type": "M",
+"shows": "subscribe 1: the Earth's gold rim draws into a ring; THE GOOD TAKEOFF",
+"flag": ""
+},
+{
+"id": "3.18",
+"phrase": "Want that too",
+"type": "M",
+"shows": "beat: the ring pulses toward you",
+"flag": ""
+},
+{
+"id": "3.19",
+"phrase": "Then subscribe",
+"type": "M",
+"shows": "the ring clicks: SUBSCRIBE",
+"flag": ""
+},
+{
+"id": "4.01",
+"phrase": "So the direction has to be set first",
+"type": "E",
+"shows": "the gold needle is set first, only then the cyan ring starts: 1 DIRECTION · 2 SPEED",
+"flag": ""
+},
+{
+"id": "4.02",
+"phrase": "Not with a blanket freeze",
+"type": "E",
+"shows": "an ice block freezes a data centre on a map; the building pops up across the border: FREEZE → BUILT ELSEWHERE; source IEA",
+"flag": ""
+},
+{
+"id": "4.03",
+"phrase": "With one rule any city",
+"type": "E",
+"shows": "one rule sheet with a gold seal; three stamps: CITY · STATE · COUNTRY",
+"flag": ""
+},
+{
+"id": "4.04",
+"phrase": "A new data center gets its grid connection",
+"type": "E",
+"shows": "THE RULE: a grid gate opens only when the building brings its own clean-power block; a 24-hour strip fills hour by hour: NEW CLEAN POWER · FOR THE HOURS IT RUNS",
+"flag": ""
+},
+{
+"id": "4.05",
+"phrase": "Where water is scarce",
+"type": "E",
+"shows": "a dry map patch; an evaporation cooling tower is struck through, the closed loop stays: NO EVAPORATIVE COOLING",
+"flag": ""
+},
+{
+"id": "4.06",
+"phrase": "And its waste heat warms the town",
+"type": "M",
+"shows": "an amber heat line runs to the houses: WASTE HEAT → TOWN",
+"flag": ""
+},
+{
+"id": "4.07",
+"phrase": "That's the building from twenty fifty",
+"type": "M",
+"shows": "the three rule parts snap onto the building of the valley 2050: THE BUILDING FROM 2050",
+"flag": "A"
+},
+{
+"id": "4.08",
+"phrase": "In return, whoever brings clean power",
+"type": "E",
+"shows": "THE LINE: data-centre blocks queue at the grid gate; one with its clean-power block moves to the front",
+"flag": ""
+},
+{
+"id": "4.09",
+"phrase": "Ireland already requires",
+"type": "E",
+"shows": "Ireland map; a gauge to 80 %: AT LEAST 80 % NEW IRISH RENEWABLES; source CRU · DEC 2025",
+"flag": ""
+},
+{
+"id": "4.10",
+"phrase": "No country demands the hourly match",
+"type": "E",
+"shows": "the 24-hour strip with only some hours matched; a world map without a single lit country: HOURLY MATCH · NO COUNTRY YET",
+"flag": ""
+},
+{
+"id": "4.11",
+"phrase": "And for everything else that burns",
+"type": "E",
+"shows": "stacks, exhausts and furnaces under one lid: A CAP ON CARBON",
+"flag": ""
+},
+{
+"id": "4.12",
+"phrase": "Europe's has roughly halved",
+"type": "E",
+"shows": "line of EU ETS emissions from 2005 to today, ≈ −50 %; source EU",
+"flag": ""
+},
+{
+"id": "4.13",
+"phrase": "A limit says how much, not how",
+"type": "E",
+"shows": "the cap line (HOW MUCH) above two different tokens below it (HOW)",
+"flag": ""
+},
+{
+"id": "4.14",
+"phrase": "Here, honest people disagree",
+"type": "E",
+"shows": "the two tokens turn into two chapter cards",
+"flag": ""
+},
+{
+"id": "4.15",
+"phrase": "The fast, cheap way is sun",
+"type": "E",
+"shows": "CHAPTER CARD WAY 1 OF 2 (sun sign, gold): sun, wind, batteries; a data-centre load curve dips at the evening peak: EASE OFF AT PEAK",
+"flag": ""
+},
+{
+"id": "4.16",
+"phrase": "But it needs power lines and land",
+"type": "M",
+"shows": "a power line strides across land past a small house: LINES + LAND · NEAR YOU",
+"flag": ""
+},
+{
+"id": "4.17",
+"phrase": "Others want power that doesn't",
+"type": "E",
+"shows": "CHAPTER CARD WAY 2 OF 2 (steady sign, violet): a nuclear plant and a geothermal well",
+"flag": ""
+},
+{
+"id": "4.18",
+"phrase": "Steady, but costly and late",
+"type": "E",
+"shows": "a flat steady output line; cost bar high; a date arrow far right: STEADY · COSTLY · LATE",
+"flag": ""
+},
+{
+"id": "4.19",
+"phrase": "So if the rule is this clear",
+"type": "E",
+"shows": "the rule sheet in full light, its signature line empty",
+"flag": "MR"
+},
+{
+"id": "5.01",
+"phrase": "Because right now, limits are being loosened",
+"type": "E",
+"shows": "HARD CUT (shape rhyme: the sheet's top edge becomes the cap's lid line): the lid's screws turn loose: LIMITS LOOSENED",
+"flag": ""
+},
+{
+"id": "5.02",
+"phrase": "Even the European Commission",
+"type": "E",
+"shows": "the EU cap line falls to zero; the zero point slides later on the year axis: ZERO LATER THAN PLANNED; source EUROPEAN COMMISSION · JUL 2026",
+"flag": ""
+},
+{
+"id": "5.03",
+"phrase": "Nobody in those rooms",
+"type": "S",
+"shows": "a meeting room from above: tiny people round a long table, no villain",
+"flag": ""
+},
+{
+"id": "5.04",
+"phrase": "Every limit costs speed",
+"type": "E",
+"shows": "a speed gauge: a limit notch holds the needle back; beside it the CHINA bar grows: THE RACE",
+"flag": ""
+},
+{
+"id": "5.05",
+"phrase": "Alex Epstein, the author",
+"type": "E",
+"shows": "name card ALEX EPSTEIN · AUTHOR, FOSSIL FUTURE",
+"flag": ""
+},
+{
+"id": "5.06",
+"phrase": "Energy is existential",
+"type": "E",
+"shows": "quote card Z2: \"… energy is existential for AI.\" · ALEX EPSTEIN · SUBSTACK · JUL 2026",
+"flag": ""
+},
+{
+"id": "5.07",
+"phrase": "The right policies, he argues",
+"type": "E",
+"shows": "quote card: \"There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive.\"",
+"flag": ""
+},
+{
+"id": "5.08",
+"phrase": "Some in tech go further",
+"type": "E",
+"shows": "a bet mat with two fields A.I. and LIMITS: the cyan chip slides onto A.I.: GOALS LOST ANYWAY?",
+"flag": ""
+},
+{
+"id": "5.09",
+"phrase": "Cheaper and faster may both",
+"type": "E",
+"shows": "two dials both tick: CHEAPER · FASTER",
+"flag": ""
+},
+{
+"id": "5.10",
+"phrase": "Neither one is a direction",
+"type": "E",
+"shows": "the gold needle above them, unpointed: NOT A DIRECTION",
+"flag": ""
+},
+{
+"id": "5.11",
+"phrase": "And a limit works whether",
+"type": "E",
+"shows": "two small outcomes, BET PAYS OFF · BET FAILS: the cap line holds in both",
+"flag": ""
+},
+{
+"id": "5.12",
+"phrase": "Take an economist known",
+"type": "E",
+"shows": "name card RICHARD TOL · ECONOMIST",
+"flag": ""
+},
+{
+"id": "5.13",
+"phrase": "A recent study he co-wrote",
+"type": "E",
+"shows": "the paper: TOL · YE · WANG · ARXIV AUG 2026 · NOT PEER-REVIEWED; marked: \"AI development is net polluting\"",
+"flag": ""
+},
+{
+"id": "5.14",
+"phrase": "It calls climate policy",
+"type": "E",
+"shows": "the next marked line \"complementary to AI development\"; two pieces A.I. + CLIMATE POLICY click together",
+"flag": ""
+},
+{
+"id": "5.15",
+"phrase": "A partner, not a brake",
+"type": "E",
+"shows": "the joined pieces: PARTNER; a brake icon slides away",
+"flag": ""
+},
+{
+"id": "5.16",
+"phrase": "Yes, the rule costs",
+"type": "E",
+"shows": "a coin stack grows beside the data-centre block: COSTS MORE",
+"flag": ""
+},
+{
+"id": "5.17",
+"phrase": "Data centers get more expensive",
+"type": "E",
+"shows": "the stack splits into many small shares that fly to many users: EVERY A.I. USER PAYS A SHARE",
+"flag": ""
+},
+{
+"id": "5.18",
+"phrase": "But we already pay for the other",
+"type": "E",
+"shows": "a big coin stream pours into a fuel nozzle: $725 BN A YEAR · FOSSIL FUEL SUBSIDIES; source IMF (2024)",
+"flag": ""
+},
+{
+"id": "5.19",
+"phrase": "Of every dollar, eight cents",
+"type": "E",
+"shows": "one dollar of 100 cents: 8 lit go to the poorest fifth, 92 to the rest: 8¢ OF EVERY $",
+"flag": ""
+},
+{
+"id": "5.20",
+"phrase": "And some people aren't waiting",
+"type": "S",
+"shows": "a field path at dawn: a man carries a solar panel toward his well",
+"flag": ""
+},
+{
+"id": "6.01",
+"phrase": "Punjab, Pakistan",
+"type": "M",
+"shows": "from the dawn path down onto the map: Pakistan, Punjab lit, the pin MURIDKE drops onto the fields",
+"flag": ""
+},
+{
+"id": "6.02",
+"phrase": "Karamat Ali grows rice",
+"type": "S",
+"shows": "rice paddies, a well with a pump house; name card KARAMAT ALI · RICE FARMER",
+"flag": ""
+},
+{
+"id": "6.03",
+"phrase": "To power the pump at his well",
+"type": "M",
+"shows": "twelve cows and buffaloes walk off; solar panels slide in by the pump: 12 ANIMALS → SOLAR PANELS",
+"flag": ""
+},
+{
+"id": "6.04",
+"phrase": "Around four hundred thousand",
+"type": "E",
+"shows": "Pakistan fills with small solar dots: ≈ 400,000 PUMPS ON SOLAR; source REUTERS 2025",
+"flag": ""
+},
+{
+"id": "6.05",
+"phrase": "That is abundance, built from below",
+"type": "M",
+"shows": "the dots rise from the ground as columns of light: BUILT FROM BELOW",
+"flag": ""
+},
+{
+"id": "6.06",
+"phrase": "But sunlight sends no bill",
+"type": "E",
+"shows": "the pump meter spins free under the sun, the strokes quicken: NO BILL → MORE PUMPING",
+"flag": ""
+},
+{
+"id": "6.07",
+"phrase": "Under Punjab, the groundwater",
+"type": "E",
+"shows": "cross-section under the fields: the water table sinks; the critical area grows: +25 % (2020–24)",
+"flag": ""
+},
+{
+"id": "6.08",
+"phrase": "Researchers there now steer",
+"type": "E",
+"shows": "recharge wells: water arrows run back down, the table lifts a little: RECHARGE",
+"flag": ""
+},
+{
+"id": "6.09",
+"phrase": "Abundant energy is not abundant",
+"type": "E",
+"shows": "two bars: ENERGY full · NATURE low",
+"flag": ""
+},
+{
+"id": "6.10",
+"phrase": "The living world needs limits",
+"type": "E",
+"shows": "a lid of light settles over the water layer: LIMITS FOR NATURE",
+"flag": ""
+},
+{
+"id": "6.11",
+"phrase": "And after all we've taken",
+"type": "M",
+"shows": "the Earth with the taken parts in ash; a gold ring round the living land",
+"flag": "MR"
+},
+{
+"id": "7.01",
+"phrase": "Ask the green sea turtle",
+"type": "S",
+"shows": "HARD CUT (shape rhyme: the ring becomes the turtle's round shell): a night beach, a green sea turtle crawls up the sand",
+"flag": ""
+},
+{
+"id": "7.02",
+"phrase": "It was listed as endangered",
+"type": "E",
+"shows": "a status scale EX · EW · CR · EN · VU · NT · LC, the marker on EN: ENDANGERED",
+"flag": ""
+},
+{
+"id": "7.03",
+"phrase": "Today it's listed as",
+"type": "E",
+"shows": "the marker slides to LC: LEAST CONCERN; source IUCN · OCT 2025",
+"flag": ""
+},
+{
+"id": "7.04",
+"phrase": "No machine did that",
+"type": "M",
+"shows": "the cyan machine disc dims and drifts out",
+"flag": ""
+},
+{
+"id": "7.05",
+"phrase": "People guarded the nesting beaches",
+"type": "S",
+"shows": "people with lanterns guard the nests along the beach",
+"flag": ""
+},
+{
+"id": "7.06",
+"phrase": "Fishing crews changed their nets",
+"type": "M",
+"shows": "a net with an escape hatch: the turtle slips out: NEW NETS",
+"flag": ""
+},
+{
+"id": "7.07",
+"phrase": "That quiet building takes",
+"type": "M",
+"shows": "the building of 2050 stands on a strip of decision sheets with dates",
+"flag": ""
+},
+{
+"id": "7.08",
+"phrase": "Twenty twenty-seven, the next",
+"type": "E",
+"shows": "THE DATES: the year rolls to 2027 on a year strip",
+"flag": ""
+},
+{
+"id": "7.09",
+"phrase": "Europe starts grading",
+"type": "E",
+"shows": "an energy label A–G slides in beside a data-centre block: EU RATING FROM 2027",
+"flag": ""
+},
+{
+"id": "7.10",
+"phrase": "And in the good version",
+"type": "E",
+"shows": "city pins light with the rule sheet: NO CLEAN POWER → NO CONNECTION",
+"flag": ""
+},
+{
+"id": "7.11",
+"phrase": "Twenty thirty",
+"type": "M",
+"shows": "the valley: the year rolls to 2030 on the strip, the building of 2050 stands half-built",
+"flag": ""
+},
+{
+"id": "7.12",
+"phrase": "Every new data center brings",
+"type": "M",
+"shows": "in the valley each new data-centre block arrives with its own solar and wind block",
+"flag": ""
+},
+{
+"id": "7.13",
+"phrase": "Twenty thirty-five",
+"type": "M",
+"shows": "the valley: 2035, more turbines on the ridge",
+"flag": ""
+},
+{
+"id": "7.14",
+"phrase": "The world's emissions have nearly",
+"type": "E",
+"shows": "an emissions bar against 2025 falls: −45 %; source UNEP PATHWAY",
+"flag": ""
+},
+{
+"id": "7.15",
+"phrase": "Twenty forty",
+"type": "M",
+"shows": "the valley: 2040, the river fuller",
+"flag": ""
+},
+{
+"id": "7.16",
+"phrase": "More than two thirds are gone",
+"type": "E",
+"shows": "the bar falls further: −69 %",
+"flag": ""
+},
+{
+"id": "7.17",
+"phrase": "We're not on track",
+"type": "E",
+"shows": "the pathway line and the current-policy line part ways",
+"flag": ""
+},
+{
+"id": "7.18",
+"phrase": "Today's policies lead toward",
+"type": "E",
+"shows": "a thermometer rises to ≈ 2.8 °C: CURRENT POLICIES; source UNEP · OCT 2026",
+"flag": ""
+},
+{
+"id": "7.19",
+"phrase": "Getting on track asks",
+"type": "M",
+"shows": "you in the yellow coat step forward onto the year strip: YOU",
+"flag": ""
+},
+{
+"id": "7.20",
+"phrase": "Say yes to the power line",
+"type": "M",
+"shows": "a power line and a wind turbine rise behind your house; a gold tick: YES",
+"flag": ""
+},
+{
+"id": "7.21",
+"phrase": "When a data center comes to your town",
+"type": "M",
+"shows": "a town meeting hall; you stand, a card lifts: 2 QUESTIONS · 1 POWER, HOUR BY HOUR?",
+"flag": ""
+},
+{
+"id": "7.22",
+"phrase": "And how does it cool",
+"type": "M",
+"shows": "card 2: COOLING? with a water drop",
+"flag": ""
+},
+{
+"id": "7.23",
+"phrase": "That protects your bill",
+"type": "M",
+"shows": "three icons light: BILL · AIR · RIVER",
+"flag": ""
+},
+{
+"id": "7.24",
+"phrase": "It doesn't ask for guilt",
+"type": "E",
+"shows": "one tiny chat bubble beside the huge data-centre demand",
+"flag": ""
+},
+{
+"id": "7.25",
+"phrase": "Your own chatbot question",
+"type": "E",
+"shows": "the bubble shrinks to a dot: NOT THE PROBLEM; name card HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA",
+"flag": ""
+},
+{
+"id": "C2",
+"phrase": "",
+"type": "C",
+"shows": "CLIP C2 Ritchie: with footage full frame + lower third; today (ERSATZ) the quote card plate: name card + her verbatim words",
+"flag": ""
+},
+{
+"id": "7.26",
+"phrase": "Put the pressure where the permits",
+"type": "E",
+"shows": "a permit stamp over the rule sheet; the pressure arrow pushes it down: PERMITS",
+"flag": ""
+},
+{
+"id": "S.01",
+"phrase": "Twenty fifty. You step",
+"type": "W",
+"shows": "RETURN: the leitbild Earth, 2050 in serif",
+"flag": "A"
+},
+{
+"id": "S.02",
+"phrase": "You step outside again",
+"type": "S",
+"shows": "the porch of the valley 2050, you step out again",
+"flag": ""
+},
+{
+"id": "S.03",
+"phrase": "Clean air",
+"type": "S",
+"shows": "clear air, the turbines turn",
+"flag": ""
+},
+{
+"id": "S.04",
+"phrase": "A full river",
+"type": "S",
+"shows": "the river full of light",
+"flag": ""
+},
+{
+"id": "S.05",
+"phrase": "In the Amazon, the old scars",
+"type": "M",
+"shows": "a window into the forest: the old clearings green over",
+"flag": ""
+},
+{
+"id": "S.06",
+"phrase": "Under Punjab, the groundwater",
+"type": "M",
+"shows": "the cross-section: the water table rises back",
+"flag": ""
+},
+{
+"id": "S.07",
+"phrase": "And the buildings that answer",
+"type": "M",
+"shows": "the building: sun, wind and a geothermal well feed it: SUN · WIND · HEAT OF THE EARTH",
+"flag": ""
+},
+{
+"id": "S.08",
+"phrase": "People want one in their town",
+"type": "S",
+"shows": "the crowd in front of it now holds lit signs with the building and a gold tick",
+"flag": ""
+},
+{
+"id": "S.09",
+"phrase": "Now you know what that long",
+"type": "M",
+"shows": "x-ray of the building: three foundation stones",
+"flag": ""
+},
+{
+"id": "S.10",
+"phrase": "A question, asked at a town",
+"type": "M",
+"shows": "stone 1: the question card · A QUESTION",
+"flag": ""
+},
+{
+"id": "S.11",
+"phrase": "A rule, written before",
+"type": "M",
+"shows": "stone 2: the rule sheet · A RULE",
+"flag": ""
+},
+{
+"id": "S.12",
+"phrase": "A power line somebody said yes",
+"type": "M",
+"shows": "stone 3: the pylon · A YES",
+"flag": ""
+},
+{
+"id": "S.13",
+"phrase": "A.I. won't decide what happens",
+"type": "W",
+"shows": "KERNSATZ: the leitbild, the Earth, the cyan ring",
+"flag": "A *"
+},
+{
+"id": "S.14",
+"phrase": "It will decide how fast",
+"type": "W",
+"shows": "the ring runs: HOW FAST",
+"flag": "A"
+},
+{
+"id": "S.15",
+"phrase": "The direction is ours",
+"type": "W",
+"shows": "you raise the gold needle on the hill, it points at the living Earth",
+"flag": "A"
+},
+{
+"id": "S.16",
+"phrase": "Set it first",
+"type": "W",
+"shows": "the needle clicks into place, only then the ring runs",
+"flag": "A"
+},
+{
+"id": "S.17",
+"phrase": "This channel exists so that",
+"type": "M",
+"shows": "subscribe 2: the ring of light: THE GOOD TAKEOFF · SUBSCRIBE",
+"flag": ""
+},
+{
+"id": "S.18",
+"phrase": "Want that too",
+"type": "M",
+"shows": "beat",
+"flag": ""
+},
+{
+"id": "S.19",
+"phrase": "Then subscribe",
+"type": "M",
+"shows": "the ring clicks",
+"flag": ""
+},
+{
+"id": "S.20",
+"phrase": "Want to learn how films",
+"type": "M",
+"shows": "a quiet card: PINNED COMMENT",
+"flag": ""
+},
+{
+"id": "S.21",
+"phrase": "I will share my knowledge",
+"type": "M",
+"shows": "beat",
+"flag": ""
+},
+{
+"id": "S.22",
+"phrase": "The waitlist is in",
+"type": "M",
+"shows": "beat",
+"flag": ""
+},
+{
+"id": "S.23",
+"phrase": "And on a beach somebody guarded",
+"type": "S",
+"shows": "END PICTURE: under the huge Earth, a green turtle comes ashore; a lantern on the dune",
+"flag": ""
+},
+{
+"id": "END",
+"phrase": "",
+"type": "S",
+"shows": "end picture 15 s (thirds free for the end cards)",
+"flag": ""
+}
+]
