@@ -1,0 +1,4 @@
+{
+ "_comment": "Film 102 clip metadata (clips_json.py). Empty list = ERSATZ version (silent quote cards, no clip cut yet). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": []
+}
