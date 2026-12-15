@@ -32,7 +32,7 @@ So the future of your job isn't a forecast. It's a negotiation. And what's on th
 ## 1 · Musk und die Korrektur, Kernsatz · 1:00–1:25
 
 [BILD: Ab ~1:00. Porträt Musk als Zitatkarte (Screenshot/Foto, ORIGINAL), Zitat: „work will be optional“ · „US-Saudi Investment Forum, Nov 2025“. Daneben kleine Logos-freie Symbole Roboter + Chip = sein Interesse. Dann Split: „UNNECESSARY“ (Maschine) vs. „OPTIONAL“ (Mensch sagt Nein und steht sicher). Bei „doesn't pay your rent“: Mietbeleg ohne Stempel.]
-Elon Musk has a simpler answer. His companies build A.I. and robots, and he promises that in ten to twenty years, work will be optional. A man selling robots has every reason to promise that. And he's mixing up two things. Machines can make work unnecessary. They can't make it optional. Optional means you can say no, and not fall. [pause] A robot that can do your job doesn't pay your rent.
+Elon Musk has a simpler answer. His companies build A.I. and robots, and he promises that in ten to twenty years, work will be optional. A man building robots has every reason to promise that. And he's mixing up two things. Machines can make work unnecessary. They can't make it optional. Optional means you can say no, and not fall. [pause] A robot that can do your job doesn't pay your rent.
 
 [BILD: KERNSATZ als großer Text auf Nachtblau, Gold auf „SAY NO“. Stille 0,5 s danach.]
 Work becomes a choice the day you can afford to say no.
@@ -154,7 +154,7 @@ He's right. So the good twenty fifty isn't a world without work. Dignity comes f
 ## 8 · Preis und Etappen · 7:45–8:50
 
 [BILD: Preisliste als Erklärgrafik, ein Posten pro Satz: Freiwillige Firmen · +25 % pro Stunde · Gewinn · öffentliches Geld · langsamer · Steuer auf A.I.-Gewinne (nur Prinzip) · „YOU: SPEAK UP · LEARN“.]
-None of this is free, or proven everywhere: the trials so far ran in companies that volunteered. Thirty-two hours instead of forty means every hour has to produce a quarter more. Where A.I. can't deliver that, owners give up part of the profit. Retraining pay costs public money. A say slows A.I. down in some places. The floor needs a share of A.I.'s profits, through taxes that voters agree to. And it asks something of you: to speak up, together with others, and to learn something new in your fifties.
+None of this is free, or proven everywhere: the trials so far ran in companies that volunteered. Thirty-two hours instead of forty means every hour has to produce a quarter more. Where A.I. can't deliver that, owners give up profit, or prices rise. Retraining pay costs public money. A say slows A.I. down in some places. The floor needs a public share of what A.I. earns, and voters to agree. And it asks something of you: to speak up, together with others, and to learn something new in your fifties.
 
 [BILD: Zeitleiste. 2027/2030 Mexiko als Fakt (fest); ab 2035 gestrichelt mit Einblendung „SCENARIO · ONE POSSIBLE PATH“: 2035 32 h in Vorreiter-Branchen + Umlernen ab 50 · 2040 kürzere Woche normal + KI nur mit Vereinbarung · 2050 Boden für alle → Feld „HOURS: YOUR CHOICE“ leuchtet voll.]
 Mexico's week starts shrinking in twenty twenty-seven and reaches forty hours by twenty thirty. One possible path from there: by twenty thirty-five, thirty-two hours in the leading industries, and paid retraining from fifty. By twenty forty, the shorter week is normal, and A.I. enters a workplace only with an agreement. By twenty fifty, a floor for everyone. Then the box reads: your choice. For everyone, not just the rich.
