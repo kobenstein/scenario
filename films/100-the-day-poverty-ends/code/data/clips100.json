@@ -1,0 +1,7 @@
+{
+ "_comment": "Film 100 clip slots C1-C4 (picture side). audio/clips_cfg.json (the audio agent's) wins per id when its speaker matches (role, src, transcript). quote = what the QUOTE CARD shows while there is no footage: the verified wording from vo-v3.txt >>> CLIP lines (the timing file's clips[].quote) unless the audio config carries a transcript.",
+ "C1": { "speaker": "Cina Lawson", "role": "Led Togo's digital cash programme", "src": "WEF · 23 Jan 2025" },
+ "C2": { "speaker": "Joshua Blumenstock", "role": "UC Berkeley · co-author of the cost study", "src": "UC Berkeley · 2 Jul 2026" },
+ "C3": { "speaker": "Raghuram Rajan", "role": "Former governor, Reserve Bank of India", "src": "VoxDev · 10 Mar 2026" },
+ "C4": { "speaker": "Mia Mottley", "role": "Prime Minister of Barbados", "src": "EU Debates · 24 Sep 2026" }
+}
