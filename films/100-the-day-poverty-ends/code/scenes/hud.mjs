@@ -19,6 +19,8 @@ export const TAGS = [
   ['H.13', '', ''],
   // B1 (c02-c06): add your tags below, in film order (e.g. ['3.03', 'TOGO · 2020', 'gold']). Pre-filled: the SC / TD rows of docs/shots.md.
   ['2.01', 'TODAY · 2026', 'today'],
+  ['2.08', 'KENYA', 'gold'],
+  ['2.11', '', ''],
   ['3.01', '', ''],
   ['3.03', 'TOGO · 2020', 'gold'],
   ['3.15', 'SCENARIO · 2050', 'scen'],

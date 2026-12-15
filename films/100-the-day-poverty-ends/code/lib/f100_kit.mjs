@@ -13,6 +13,7 @@
 //   · figures stand upright (REGELN §13.14); people are editorial silhouettes without faces
 //   · the ring (leitbild) is an ANCHOR: hook, 3.17, 10.01, 11.01 only (docs/MOTION.md §2). Builders never draw ring() elsewhere.
 import { Path2D } from '@napi-rs/canvas';
+import fs from 'node:fs';
 import * as B from './base_kit.mjs';
 export * from './base_kit.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, rad, lin, prng, drift, halo, stars, T, big, caps, capsW, measure, wrap, rise, maskLine, INK, PAPER, CYAN, du, person, back } = B;
@@ -407,26 +408,35 @@ export function dotField(ctx, t, o = {}) {
 
 // ======================================================================= money, coins, phones
 // coin(ctx, x, y, r, t, o): a gold coin seen from the front (flat, grain gradient). o { label ('$1'), a, sliver: { frac (share of the coin,
-//   e.g. .0046), lift 0..1 (the wedge moves out along its angle), ang (where the wedge sits, -π/2 = top), glow }, tilt (0: round; 1: seen
-//   from above at a slant, an ellipse) } → the wedge tip position [x, y] (for carriers)
+//   e.g. .0046), lift 0..1 (the slice moves out along its angle), ang (where it sits, -π/2 = top), glow, shape ('cap' = a slice cut off the
+//   rim along a chord, default below 3 %; 'wedge' = a pie slice, default from 3 %, e.g. the 6.36 % fee) }, tilt (0: round; 1: seen from
+//   above at a slant, an ellipse) } → the slice's outer tip [x, y] (for carriers)
 export function coin(ctx, x, y, r, t, o = {}) {
   const a = o.a ?? 1; if (a <= 0) return [x, y]; const sl = o.sliver, f = sl ? sl.frac : 0, ang = sl?.ang ?? -Math.PI / 2, ty = 1 - .55 * (o.tilt ?? 0);
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(1, ty);
   halo(ctx, 0, 0, r * 1.7, .25, rgba(GOLD.lit, 1), GOLD.core);
   const body = (a0, a1) => { ctx.beginPath(); if (a1 - a0 < Math.PI * 2 - 1e-4) ctx.moveTo(0, 0); ctx.arc(0, 0, r, a0, a1); ctx.closePath(); };
   const g = rad(ctx, -r * .3, -r * .35, r * 1.4, [[0, GOLD.core], [.45, GOLD.lit], [.85, GOLD.base], [1, GOLD.shade]]);
-  const half = f * Math.PI, a0 = ang + half, a1 = ang - half + Math.PI * 2;
+  const cap = f > 0 && (sl.shape ?? (f < .03 ? 'cap' : 'wedge')) === 'cap', capH = cap ? capAngle(f) : 0;
+  const half = f * Math.PI, a0 = ang + (cap ? capH : half), a1 = ang - (cap ? capH : half) + Math.PI * 2;
   ctx.fillStyle = mixHex(GOLD.shade, P.night0, .4); ctx.beginPath(); ctx.arc(0, r * .05, r, 0, 7); ctx.fill();
-  ctx.fillStyle = g; body(f > 0 ? a0 : 0, f > 0 ? a1 : Math.PI * 2); ctx.fill();
+  ctx.fillStyle = g; if (cap) { ctx.beginPath(); ctx.arc(0, 0, r, a0, a1); ctx.closePath(); } else body(f > 0 ? a0 : 0, f > 0 ? a1 : Math.PI * 2); ctx.fill();
   ctx.strokeStyle = rgba(GOLD.shade, .7); ctx.lineWidth = r * .025; ctx.beginPath(); ctx.arc(0, 0, r * .86, 0, 7); ctx.stroke();
   if (o.label !== '') T(ctx, o.label ?? '$1', 0, r * .2, { size: r * .62, serif: true, col: GOLD.shade, align: 'center' });
   let tip = [x, y];
-  if (f > 0) { const L = (sl.lift ?? 0) * r * .9, dx = Math.cos(ang) * L, dy = Math.sin(ang) * L;
+  if (f > 0 && cap) { const L = (sl.lift ?? 0) * r * .9, dx = Math.cos(ang) * L, dy = Math.sin(ang) * L, mid = r * (1 + Math.cos(capH)) / 2;
+    ctx.save(); ctx.translate(dx, dy); ctx.globalCompositeOperation = 'lighter'; halo(ctx, Math.cos(ang) * mid, Math.sin(ang) * mid, r * .42, .55 * (sl.glow ?? 1), rgba(GOLD.lit, 1), GOLD.core); ctx.restore();
+    ctx.save(); ctx.translate(dx, dy); ctx.fillStyle = GOLD.core; ctx.beginPath(); ctx.arc(0, 0, r, ang - capH, ang + capH); ctx.closePath(); ctx.fill(); ctx.restore();
+    tip = [x + dx + Math.cos(ang) * r, y + (dy + Math.sin(ang) * r) * ty]; }
+  else if (f > 0) { const L = (sl.lift ?? 0) * r * .9, dx = Math.cos(ang) * L, dy = Math.sin(ang) * L;
     ctx.save(); ctx.translate(dx, dy); ctx.globalCompositeOperation = 'lighter'; halo(ctx, Math.cos(ang) * r * .7, Math.sin(ang) * r * .7, r * .35, .5 * (sl.glow ?? 1), rgba(GOLD.lit, 1), GOLD.core); ctx.restore();
     ctx.save(); ctx.translate(dx, dy); ctx.fillStyle = GOLD.core; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, ang - half, ang + half); ctx.closePath(); ctx.fill(); ctx.restore();
     tip = [x + (dx + Math.cos(ang) * r) , y + (dy + Math.sin(ang) * r) * ty]; }
   ctx.restore(); return tip;
 }
+// capAngle(frac): half the central angle of a circular segment (a slice cut off the rim along a chord) whose area is frac of the disc:
+//   θ − sin θ = 2π·frac (Newton). ½ cent of $1 (.0046) → a slice ≈ .55 r wide and ≈ .04 r thick: honest area, reads as a sliver, not a pointer.
+export function capAngle(f) { let th = Math.cbrt(12 * Math.PI * f); for (let i = 0; i < 6; i++) th -= (th - Math.sin(th) - 2 * Math.PI * f) / Math.max(1e-9, 1 - Math.cos(th)); return clamp(th, 0, Math.PI * 2) / 2; }
 // cloth(ctx, x, y, w, h, t): a woven cloth seen from above (the $3 coins lie on it): indigo with fine gold weave lines. Not a kitchen table (#95).
 export function cloth(ctx, x, y, w, h, t, o = {}) {
   ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-.04 + drift(t, .004, 2)); ctx.translate(-w / 2, -h / 2);
@@ -505,15 +515,30 @@ export const GEO = {
   sumatra: [[95, 5.5], [98, 4], [104, -2], [106, -6], [103, -5], [100, -1], [96, 3]], borneo: [[109, 1.5], [111, -3], [116, -4], [119, 1], [117, 7], [113, 3]],
   java: [[105.5, -6], [114, -7], [114, -8.5], [106, -7]], sulawesi: [[119, -5.5], [120, 1], [124, 1], [121, -1], [123, -5]], papua: [[131, -1], [141, -2.5], [141, -9], [138, -8], [135, -4]],
 };
-export const INDONESIA = ['sumatra', 'borneo', 'java', 'sulawesi', 'papua'];
+// GEO_NE (B1, lead-approved map fix): real outlines from Natural Earth (public domain), data/geo100.json, built by tools/geo100.py
+//   (Douglas–Peucker simplified; continents = union of the 1:110m countries; close-up countries from 1:50m). A shape is one ring
+//   [[lon, lat], …] or several rings [[[lon, lat], …], …] (islands). The coarse hand-drawn rings above stay as the fallback.
+//   GEO_NE.eastsouthasia = { iso3: rings } (the East + South Asia highlight of 6.04, also in GEO as 'esa_<iso3>'), GEO_NE.westafrica = keys.
+export const GEO_NE = (() => { try { return JSON.parse(fs.readFileSync(new URL('../data/geo100.json', import.meta.url), 'utf8')); } catch { return null; } })();
+if (GEO_NE) { Object.assign(GEO, GEO_NE.countries, GEO_NE.continents); for (const [k, v] of Object.entries(GEO_NE.eastsouthasia)) GEO['esa_' + k] = v; }
+export const INDONESIA = GEO_NE ? ['indonesia'] : ['sumatra', 'borneo', 'java', 'sulawesi', 'papua'];
 export const WORLD = ['namerica', 'samerica', 'europe', 'africa', 'asia', 'australia'];
 export const geo = ([x, y, w, h], [lo0, la0, lo1, la1]) => (lon, lat) => [x + (lon - lo0) / (lo1 - lo0) * w, y + (la1 - lat) / (la1 - la0) * h];
+const ringsOf = (shp) => (Array.isArray(shp[0][0]) ? shp : [shp]);
+const CENTRE = new Map();   // name → [lon, lat]: area centroid of the largest ring (labels and pins sit inside the shape)
+export function geoCentre(name) {
+  if (CENTRE.has(name)) return CENTRE.get(name); const shp = GEO[name]; if (!shp) return null;
+  let best = null, bestA = -1;
+  for (const r of ringsOf(shp)) { let A = 0, cx = 0, cy = 0; for (let i = 0; i < r.length; i++) { const [x0, y0] = r[i], [x1, y1] = r[(i + 1) % r.length], c = x0 * y1 - x1 * y0; A += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c; }
+    if (Math.abs(A) > bestA) { bestA = Math.abs(A); best = Math.abs(A) > 1e-12 ? [cx / (3 * A), cy / (3 * A)] : r[0]; } }
+  CENTRE.set(name, best); return best;
+}
 export function outline(ctx, name, Pj, o = {}) {
-  const pts = GEO[name]; if (!pts || (o.a ?? 1) <= 0) return null; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.beginPath();
-  pts.forEach(([lo, la], i) => { const [x, y] = Pj(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
+  const shp = GEO[name]; if (!shp || (o.a ?? 1) <= 0) return null; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.beginPath();
+  for (const r of ringsOf(shp)) { r.forEach(([lo, la], i) => { const [x, y] = Pj(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); }
   if (o.fill !== null) { ctx.fillStyle = o.fill || rgba(STEEL.shade, .35); ctx.fill(); }
   if (o.stroke !== null) { ctx.strokeStyle = o.stroke || rgba(STEEL.lit, .55); ctx.lineWidth = o.lw ?? 2; ctx.lineJoin = 'round'; ctx.stroke(); }
-  ctx.restore(); const c = pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]); return Pj(c[0], c[1]);
+  ctx.restore(); const c = geoCentre(name); return Pj(c[0], c[1]);
 }
 // worldMap(ctx, t, o): all continents as quiet outlines in a box. o { box [x,y,w,h], bounds [lo0, la0, lo1, la1] (default the whole world
 //   without the poles), a, fill, stroke } → the projection Pj (lon, lat) → [x, y] (pin dots, labels and highlights with it)
