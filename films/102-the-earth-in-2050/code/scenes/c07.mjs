@@ -25,6 +25,7 @@
 import * as K from '../lib/f102_kit.mjs';
 import * as Q from '../lib/f102_parts.mjs';
 import { needle, plate, groundBand } from './c06.mjs';
+import { win601At } from './c08.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, back, big, caps, GOLD, CYAN, AMBER, INK, STEEL, LEAF, ASH, DRY, NIGHT, PAPER, mixHex } = K;
 const { lab, env } = K;
 
@@ -381,7 +382,8 @@ export default async function c07(Tm, R) {
       ctx.strokeStyle = rgba('#a9c4ff', .5); ctx.lineWidth = 1.2; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-pw / 2 + pw * i / 6, -ph); ctx.lineTo(-pw / 2 + pw * i / 6, 0); ctx.stroke(); }
       ctx.fillStyle = rgba('#ffe2a8', .5 + .2 * Math.sin(t * 1.3)); ctx.fillRect(-pw / 2, -ph, pw, 3); ctx.restore();
       K.halo(ctx, hx + pw * .3, hy - ph, 80, .35, AMBER.base, AMBER.core);
-    } };
+    },
+    out: { k: 'pull', lead: .4, dur: 1.3, ease: sineIO, fadeFrom: .45, fadeTo: .92, radius: 46, win: (t, h) => win601At(t, h.R) } };
 
   return [S501, S503, S508, S512, S516, S520];
 }

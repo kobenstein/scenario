@@ -414,7 +414,7 @@ export function forestTop(ctx, t, o = {}) {
 //   1 high, 0 low), pump 0..1 (pumping arrows up), recharge 0..1 (arrows down), lidA (0..1 a lid of light over the water layer), crit 0..1 }
 export function aquifer(ctx, t, o = {}) {
   const gy = 430, lvl = o.level ?? .8, wt = lerp(860, 600, lvl);
-  ctx.fillStyle = lin(ctx, 0, 0, 0, gy, [[0, '#0c1446'], [1, '#2a2f6a']]); ctx.fillRect(-W, -H, W * 3, gy + H);
+  ctx.fillStyle = lin(ctx, 0, 0, 0, gy, o.sky || [[0, '#0c1446'], [1, '#2a2f6a']]); ctx.fillRect(-W, -H, W * 3, gy + H);
   // fields: rice paddies strip with small plants
   ctx.fillStyle = '#29466a'; ctx.fillRect(-W, gy - 30, W * 3, 30); const r = prng(8); ctx.strokeStyle = LEAF.base; ctx.lineWidth = 3; for (let i = 0; i < 90; i++) { const x = -100 + i * 24, h = 14 + r() * 12; ctx.beginPath(); ctx.moveTo(x, gy - 28); ctx.quadraticCurveTo(x + 3, gy - 28 - h * .6, x + 8 * Math.sin(t * .8 + i), gy - 28 - h); ctx.stroke(); }
   // soil layers
@@ -423,7 +423,7 @@ export function aquifer(ctx, t, o = {}) {
   // water layer (aquifer): from the water table down
   ctx.fillStyle = lin(ctx, 0, wt, 0, 1080, [[0, rgba(SEA.base, .75)], [1, rgba(SEA.deep, .9)]]); ctx.beginPath(); ctx.moveTo(-W, wt); for (let x = -200; x <= 2200; x += 40) ctx.lineTo(x, wt + 6 * Math.sin(x * .01 + t * .6)); ctx.lineTo(2200, 1300); ctx.lineTo(-200, 1300); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = rgba(SEA.core, .7); ctx.lineWidth = 3; ctx.beginPath(); for (let x = -200; x <= 2200; x += 40) { const y = wt + 6 * Math.sin(x * .01 + t * .6); x === -200 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
-  if (o.crit) { const cy = lerp(860, 600, .35); ctx.save(); ctx.setLineDash([12, 10]); ctx.strokeStyle = rgba(GOLD.lit, .8 * o.crit); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-100, cy); ctx.lineTo(2100, cy); ctx.stroke(); ctx.restore(); caps(ctx, 'CRITICAL DEPTH', 1460, cy - 14, o.crit, { size: 18, col: GOLD.lit, spacing: .16 }); }
+  if (o.crit) { const cy = lerp(860, 600, .35); ctx.save(); ctx.setLineDash([12, 10]); ctx.strokeStyle = rgba(GOLD.lit, .8 * o.crit); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-100, cy); ctx.lineTo(2100, cy); ctx.stroke(); ctx.restore(); caps(ctx, o.critLabel || 'CRITICAL DEPTH', o.critX ?? 1460, cy - 14, o.crit, { size: 18, col: GOLD.lit, spacing: .16 }); }
   // wells
   const wells = o.wells || [360, 760, 1160, 1560];
   wells.forEach((x, i) => { ctx.fillStyle = rgba(STEEL.lit, .8); ctx.fillRect(x - 4, gy - 30, 8, 1080 - gy); ctx.fillStyle = '#2b2a52'; ctx.fillRect(x - 26, gy - 70, 52, 40);
