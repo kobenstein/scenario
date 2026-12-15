@@ -1,0 +1,99 @@
+{
+ "duration": 671.97,
+ "end_screen": {
+  "start": 656.97,
+  "dur": 15.0,
+  "end": 671.97,
+  "call": "t29",
+  "call_start": 623.89,
+  "call_end": 635.15,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t12": {
+   "start": 307.09,
+   "end": 317.94
+  },
+  "t29": {
+   "start": 623.89,
+   "end": 635.15
+  }
+ },
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 63.43,
+   "end": 70.43,
+   "dur": 7.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Demis Hassabis",
+   "quote": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area."
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 224.71,
+   "end": 233.71,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Devi Shetty",
+   "quote": "… dissociate healthcare from wealth …"
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "5",
+   "start": 502.25,
+   "end": 510.25,
+   "dur": 8.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Tedros Adhanom Ghebreyesus",
+   "quote": "[wording from the video, to be confirmed]"
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "1",
+   "start": 63.43,
+   "end": 70.43,
+   "under": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 224.71,
+   "end": 233.71,
+   "under": false
+  },
+  {
+   "id": "Q1",
+   "take": "t17",
+   "kind": "card",
+   "sec": "4",
+   "start": 394.37,
+   "end": 401.76,
+   "under": true,
+   "speaker": "Agnes Binagwaho",
+   "text": "Community engagement is the cornerstone of meaningful progress in health equity and the strengthening of health systems.",
+   "source": "quote card (written)"
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "5",
+   "start": 502.25,
+   "end": 510.25,
+   "under": false
+  }
+ ]
+}

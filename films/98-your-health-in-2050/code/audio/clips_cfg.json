@@ -1,0 +1,33 @@
+{
+ "_comment": "Film 98 clip cuts (real footage, the person speaks, not our narrator). The cuts are made outside this repo (iMac, branch f98-clips) and land as <CLIPDIR>/C1.mp4, C2.mp4, C3.mp4. in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: build_vo.py CLIP_DUR (C1 7.0 · C2 9.0 · C3 8.0 s). transcript = the speaker's exact words; cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. PROVISIONAL: C1/C2 cues = the wording in skript/vo-v3.txt (to be confirmed on the video, faktencheck.md section 6); C3 has no wording yet (no subtitle until 'cues' is filled). The Binagwaho line is NOT a clip: quote card Q1, read by the narrator (segments.json t17).",
+ "C1": {
+  "ampel": "gelb", "provisional": true,
+  "file": "C1.mp4", "in": 0.0, "out": null, "len": null,
+  "speaker": "Demis Hassabis", "role": "CEO, Isomorphic Labs", "year": "2026", "src": "Huge Conversations with Cleo Abram · Apr 2026",
+  "transcript": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area.",
+  "cues": ["So I think eventually,", "these types of technologies", "should be able to help across", "almost every therapeutic area."],
+  "align": ["so i think eventually", "these types of technologies", "should be able to help across", "almost every therapeutic area"],
+  "source": "Cleo Abram, Huge Conversations, 7 Apr 2026 (C0gErQtnNFE, ca. 16:15-16:45, to be confirmed)", "url": "https://www.youtube.com/watch?v=C0gErQtnNFE",
+  "lower_third": "DEMIS HASSABIS · CEO, ISOMORPHIC LABS · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ },
+ "C2": {
+  "ampel": "gelb", "provisional": true,
+  "file": "C2.mp4", "in": 0.0, "out": null, "len": null,
+  "speaker": "Devi Shetty", "role": "Chairman, Narayana Health", "year": "2025", "src": "MyGov India · Sept 2025",
+  "transcript": "… dissociate healthcare from wealth …",
+  "cues": ["… dissociate healthcare", "from wealth …"],
+  "align": ["dissociate healthcare", "from wealth"],
+  "source": "MyGov India, 28 Sep 2025 (Gl4ddeWNiKI, chapter 00:48:09-00:49:52, to be confirmed)", "url": "https://www.youtube.com/watch?v=Gl4ddeWNiKI",
+  "lower_third": "DEVI SHETTY · CHAIRMAN, NARAYANA HEALTH · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ },
+ "C3": {
+  "ampel": "gelb", "provisional": true,
+  "file": "C3.mp4", "in": 0.0, "out": null, "len": null,
+  "speaker": "Tedros Adhanom Ghebreyesus", "role": "Director-General, World Health Organization", "year": "2025", "src": "World Health Assembly · 20 May 2025",
+  "transcript": null,
+  "cues": [],
+  "align": [],
+  "source": "WHO, adoption of the pandemic agreement, 20 May 2025 (wording to be confirmed)", "url": null,
+  "lower_third": "TEDROS ADHANOM GHEBREYESUS · DIRECTOR-GENERAL, WHO · ORIGINAL FOOTAGE", "src_start": null, "src_end": null
+ }
+}

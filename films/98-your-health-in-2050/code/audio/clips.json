@@ -1,0 +1,124 @@
+{
+ "_comment": "Film 98 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Demis Hassabis",
+   "role": "CEO, Isomorphic Labs",
+   "provisional": true,
+   "source": "Cleo Abram, Huge Conversations, 7 Apr 2026 (C0gErQtnNFE, ca. 16:15-16:45, to be confirmed)",
+   "url": "https://www.youtube.com/watch?v=C0gErQtnNFE",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "DEMIS HASSABIS · CEO, ISOMORPHIC LABS · ORIGINAL FOOTAGE",
+   "file": "C1.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 7.0,
+   "slot_start": 63.43,
+   "slot_end": 70.43,
+   "sec": "1",
+   "transcript": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area.",
+   "in": 63.43,
+   "out": 70.43,
+   "ampel": "gelb",
+   "einordnung": null,
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "So I think eventually,"
+    ],
+    [
+     1.49,
+     "these types of technologies"
+    ],
+    [
+     3.14,
+     "should be able to help across"
+    ],
+    [
+     4.92,
+     "almost every therapeutic area."
+    ]
+   ],
+   "cue_end": 6.95
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Devi Shetty",
+   "role": "Chairman, Narayana Health",
+   "provisional": true,
+   "source": "MyGov India, 28 Sep 2025 (Gl4ddeWNiKI, chapter 00:48:09-00:49:52, to be confirmed)",
+   "url": "https://www.youtube.com/watch?v=Gl4ddeWNiKI",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "DEVI SHETTY · CHAIRMAN, NARAYANA HEALTH · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 9.0,
+   "slot_start": 224.71,
+   "slot_end": 233.71,
+   "sec": "3",
+   "transcript": "… dissociate healthcare from wealth …",
+   "in": 224.71,
+   "out": 233.71,
+   "ampel": "gelb",
+   "einordnung": null,
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "… dissociate healthcare"
+    ],
+    [
+     5.64,
+     "from wealth …"
+    ]
+   ],
+   "cue_end": 8.95
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Tedros Adhanom Ghebreyesus",
+   "role": "Director-General, World Health Organization",
+   "provisional": true,
+   "source": "WHO, adoption of the pandemic agreement, 20 May 2025 (wording to be confirmed)",
+   "url": null,
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "TEDROS ADHANOM GHEBREYESUS · DIRECTOR-GENERAL, WHO · ORIGINAL FOOTAGE",
+   "file": "C3.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 8.0,
+   "slot_start": 502.25,
+   "slot_end": 510.25,
+   "sec": "5",
+   "transcript": "",
+   "in": 502.25,
+   "out": 510.25,
+   "ampel": "gelb",
+   "einordnung": null,
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [],
+   "cue_end": 7.95
+  }
+ ]
+}
