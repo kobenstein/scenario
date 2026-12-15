@@ -1,0 +1,131 @@
+{
+ "_comment": "Film 100 clip slots C1-C4 (skript-v3.md [CLIP C1..C4]). The cuts are made on Jakob's iMac and land as <CLIPDIR>/C1.mp4 ... C4.mp4 (branch f100-clips: films/100-the-day-poverty-ends/clips/ + clips-100.md). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s); len null = the slot takes the clip's own length and everything after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). All wordings and timestamps are UNCONFIRMED until clips-100.md arrives: then update transcript / cues / align / src_start / src_end / source. fallback true = a quote card (QUOTE_CARDS=1) is ready for this slot.",
+ "C1": {
+  "ampel": "gelb",
+  "einordnung": "Togo's digital minister led the work.",
+  "file": "C1.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Cina Lawson",
+  "role": "Led Togo's digital cash programme",
+  "year": "2025",
+  "src": "WEF, Distributing Digital Cash · 23 Jan 2025",
+  "transcript": "I think it's really important for African countries to have their local teams of data scientists.",
+  "cues": [
+   "I think it's really important",
+   "for African countries",
+   "to have their local teams",
+   "of data scientists."
+  ],
+  "align": [
+   "i think it's really important",
+   "for african countries",
+   "to have their local teams",
+   "of data scientists"
+  ],
+  "source": "World Economic Forum, 23 Jan 2025 (RwikJaG1mWk)",
+  "url": "https://www.youtube.com/watch?v=RwikJaG1mWk",
+  "lower_third": "ORIGINAL FOOTAGE · CINA LAWSON · LED TOGO'S DIGITAL CASH PROGRAM",
+  "src_start": null,
+  "src_end": null,
+  "fallback": true
+ },
+ "C2": {
+  "ampel": "grün",
+  "einordnung": "One of the economists behind the study:",
+  "file": "C2.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Joshua Blumenstock",
+  "role": "UC Berkeley · co-author of the cost study",
+  "year": "2026",
+  "src": "UC Berkeley, 101 in 101 · 2 Jul 2026 (CC BY)",
+  "transcript": "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.",
+  "cues": [
+   "We now have a number that's",
+   "as accurate as possible.",
+   "And it's really not that big,",
+   "which is encouraging."
+  ],
+  "align": [
+   "we now have a number that's",
+   "as accurate as possible",
+   "and it's really not that big",
+   "which is encouraging"
+  ],
+  "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
+  "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
+  "lower_third": "ORIGINAL FOOTAGE · JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY",
+  "src_start": null,
+  "src_end": null,
+  "fallback": true
+ },
+ "C3": {
+  "ampel": "gelb",
+  "einordnung": "He also sees what's coming for those jobs.",
+  "file": "C3.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Raghuram Rajan",
+  "role": "Former governor, Reserve Bank of India",
+  "year": "2026",
+  "src": "VoxDev · 10 Mar 2026",
+  "transcript": "AI is coming for service jobs across the world, which means all of us have to adapt.",
+  "cues": [
+   "AI is coming for service jobs",
+   "across the world, which means",
+   "all of us have to adapt."
+  ],
+  "align": [
+   "a i is coming for service jobs",
+   "across the world which means",
+   "all of us have to adapt"
+  ],
+  "source": "VoxDev, 10 Mar 2026 (blmDjuoyhg4)",
+  "url": "https://www.youtube.com/watch?v=blmDjuoyhg4",
+  "lower_third": "ORIGINAL FOOTAGE · RAGHURAM RAJAN · FORMER GOVERNOR, RESERVE BANK OF INDIA",
+  "src_start": null,
+  "src_end": null,
+  "fallback": true
+ },
+ "C4": {
+  "ampel": "gelb",
+  "einordnung": "Barbados's prime minister has led a push to change how poor countries borrow.",
+  "file": "C4.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Mia Mottley",
+  "role": "Prime Minister of Barbados",
+  "year": "2026",
+  "src": "EU Debates · 24 Sep 2026",
+  "transcript": "Our mission first and foremost is to stop poor people from being poor and to remove injustice wherever it exists to create opportunities for people.",
+  "cues": [
+   "Our mission first and foremost",
+   "is to stop poor people",
+   "from being poor",
+   "and to remove injustice",
+   "wherever it exists",
+   "to create opportunities",
+   "for people."
+  ],
+  "align": [
+   "our mission first and foremost",
+   "is to stop poor people",
+   "from being poor",
+   "and to remove injustice",
+   "wherever it exists",
+   "to create opportunities",
+   "for people"
+  ],
+  "source": "EU Debates, 24 Sep 2026 (LmKGndxbFwM)",
+  "url": "https://www.youtube.com/watch?v=LmKGndxbFwM",
+  "lower_third": "ORIGINAL FOOTAGE · MIA MOTTLEY · PRIME MINISTER OF BARBADOS",
+  "src_start": null,
+  "src_end": null,
+  "fallback": true
+ }
+}

@@ -1,0 +1,9 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "chapters 1-2: hook (the counter falls to zero, 2050 if we get A.I. right) + one in ten (800 million, three dollars a day)"},
+ {"f": "M1", "from_word": "Because first, you have to find them", "dt": -0.6, "fin": 3.0, "note": "chapter 3 finding: Togo, cash in ten days, machine spots poverty, C1 Lawson, flaws, MID-ROLL 1 (so who does?)"},
+ {"f": "M2", "from_word": "Family. Migrants send home", "dt": -0.6, "fin": 3.0, "note": "chapters 4-5 paying + the price: remittances, phones, the plan, subscribe 1, C2 Blumenstock, half a cent, 2030 / mid-2030s"},
+ {"f": "M3", "from_word": "But most of the poverty that has already ended", "dt": -0.6, "fin": 3.0, "note": "chapter 6 counter-voice: growth, the ladder, A.I. saws off the bottom rung, C3 Rajan, MID-ROLL 2 (how does anyone climb out?)"},
+ {"f": "M4", "from_word": "Not with a floor alone", "dt": -0.6, "fin": 3.0, "note": "chapters 7-8 floor and ladder + who pays: new ladder, a sixth of GDP, interest = the floor every year, C4 Mottley, fair rates, forests"},
+ {"f": "M5", "from_word": "By twenty forty, the counter", "dt": -0.6, "fin": 3.0, "note": "chapter 9 the last mile: one in a hundred, war and fragile states, MID-ROLL 3 (zero in a war zone?), Nigeria flood cash"},
+ {"f": "M6", "from_word": "So what has to happen for you to see this day", "dt": -0.6, "fin": 3.0, "fade_end": {"start_before_end": 15.0, "to_before_end": 1.0}, "note": "chapters 10-11 big answer + close: the five things, twelve months, back to that day, subscribe 2, course line, the counter switches off; fades out over the 15 s end screen"}
+]

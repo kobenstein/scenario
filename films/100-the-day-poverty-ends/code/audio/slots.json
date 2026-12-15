@@ -1,0 +1,111 @@
+{
+ "duration": 651.86,
+ "end_screen": {
+  "start": 636.86,
+  "dur": 15.0,
+  "end": 651.86,
+  "call": "t34",
+  "call_start": 612.08,
+  "call_end": 621.75,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t11": {
+   "start": 216.07,
+   "end": 226.38
+  },
+  "t34": {
+   "start": 612.08,
+   "end": 621.75
+  }
+ },
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 125.09,
+   "end": 131.59,
+   "dur": 6.5,
+   "under": false,
+   "placeholder": true,
+   "take": "t05",
+   "speaker": "Cina Lawson",
+   "source": "World Economic Forum, 23 Jan 2025 (RwikJaG1mWk)"
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "5",
+   "start": 242.8,
+   "end": 250.4,
+   "dur": 7.6,
+   "under": false,
+   "placeholder": true,
+   "take": "t13",
+   "speaker": "Joshua Blumenstock",
+   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)"
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "6",
+   "start": 335.54,
+   "end": 342.34,
+   "dur": 6.8,
+   "under": false,
+   "placeholder": true,
+   "take": "t18",
+   "speaker": "Raghuram Rajan",
+   "source": "VoxDev, 10 Mar 2026 (blmDjuoyhg4)"
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "8",
+   "start": 435.72,
+   "end": 445.62,
+   "dur": 9.9,
+   "under": false,
+   "placeholder": true,
+   "take": "t24",
+   "speaker": "Mia Mottley",
+   "source": "EU Debates, 24 Sep 2026 (LmKGndxbFwM)"
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 125.09,
+   "end": 131.59,
+   "under": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "5",
+   "start": 242.8,
+   "end": 250.4,
+   "under": false
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "6",
+   "start": 335.54,
+   "end": 342.34,
+   "under": false
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "8",
+   "start": 435.72,
+   "end": 445.62,
+   "under": false
+  }
+ ]
+}

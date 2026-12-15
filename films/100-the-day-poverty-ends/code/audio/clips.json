@@ -1,0 +1,201 @@
+{
+ "_comment": "Film 100 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Cina Lawson",
+   "role": "Led Togo's digital cash programme",
+   "source": "World Economic Forum, 23 Jan 2025 (RwikJaG1mWk)",
+   "url": "https://www.youtube.com/watch?v=RwikJaG1mWk",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "ORIGINAL FOOTAGE · CINA LAWSON · LED TOGO'S DIGITAL CASH PROGRAM",
+   "file": "C1.mp4",
+   "placeholder": true,
+   "fallback": true,
+   "dur": 6.5,
+   "slot_start": 125.09,
+   "slot_end": 131.59,
+   "sec": "3",
+   "transcript": "I think it's really important for African countries to have their local teams of data scientists.",
+   "in": 125.09,
+   "out": 131.59,
+   "ampel": "gelb",
+   "einordnung": "Togo's digital minister led the work.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "I think it's really important"
+    ],
+    [
+     2.03,
+     "for African countries"
+    ],
+    [
+     3.39,
+     "to have their local teams"
+    ],
+    [
+     5.02,
+     "of data scientists."
+    ]
+   ],
+   "cue_end": 6.45
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Joshua Blumenstock",
+   "role": "UC Berkeley · co-author of the cost study",
+   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
+   "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "ORIGINAL FOOTAGE · JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY",
+   "file": "C2.mp4",
+   "placeholder": true,
+   "fallback": true,
+   "dur": 7.6,
+   "slot_start": 242.8,
+   "slot_end": 250.4,
+   "sec": "5",
+   "transcript": "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.",
+   "in": 242.8,
+   "out": 250.4,
+   "ampel": "grün",
+   "einordnung": "One of the economists behind the study:",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "We now have a number that's"
+    ],
+    [
+     2.07,
+     "as accurate as possible."
+    ],
+    [
+     3.79,
+     "And it's really not that big,"
+    ],
+    [
+     5.85,
+     "which is encouraging."
+    ]
+   ],
+   "cue_end": 7.55
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Raghuram Rajan",
+   "role": "Former governor, Reserve Bank of India",
+   "source": "VoxDev, 10 Mar 2026 (blmDjuoyhg4)",
+   "url": "https://www.youtube.com/watch?v=blmDjuoyhg4",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "ORIGINAL FOOTAGE · RAGHURAM RAJAN · FORMER GOVERNOR, RESERVE BANK OF INDIA",
+   "file": "C3.mp4",
+   "placeholder": true,
+   "fallback": true,
+   "dur": 6.8,
+   "slot_start": 335.54,
+   "slot_end": 342.34,
+   "sec": "6",
+   "transcript": "AI is coming for service jobs across the world, which means all of us have to adapt.",
+   "in": 335.54,
+   "out": 342.34,
+   "ampel": "gelb",
+   "einordnung": "He also sees what's coming for those jobs.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "AI is coming for service jobs"
+    ],
+    [
+     2.41,
+     "across the world, which means"
+    ],
+    [
+     4.68,
+     "all of us have to adapt."
+    ]
+   ],
+   "cue_end": 6.75
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Mia Mottley",
+   "role": "Prime Minister of Barbados",
+   "source": "EU Debates, 24 Sep 2026 (LmKGndxbFwM)",
+   "url": "https://www.youtube.com/watch?v=LmKGndxbFwM",
+   "src_start": null,
+   "src_end": null,
+   "lower_third": "ORIGINAL FOOTAGE · MIA MOTTLEY · PRIME MINISTER OF BARBADOS",
+   "file": "C4.mp4",
+   "placeholder": true,
+   "fallback": true,
+   "dur": 9.9,
+   "slot_start": 435.72,
+   "slot_end": 445.62,
+   "sec": "8",
+   "transcript": "Our mission first and foremost is to stop poor people from being poor and to remove injustice wherever it exists to create opportunities for people.",
+   "in": 435.72,
+   "out": 445.62,
+   "ampel": "gelb",
+   "einordnung": "Barbados's prime minister has led a push to change how poor countries borrow.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "Our mission first and foremost"
+    ],
+    [
+     2.16,
+     "is to stop poor people"
+    ],
+    [
+     3.63,
+     "from being poor"
+    ],
+    [
+     4.63,
+     "and to remove injustice"
+    ],
+    [
+     6.17,
+     "wherever it exists"
+    ],
+    [
+     7.38,
+     "to create opportunities"
+    ],
+    [
+     8.91,
+     "for people."
+    ]
+   ],
+   "cue_end": 9.85
+  }
+ ]
+}
