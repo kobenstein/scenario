@@ -4,7 +4,7 @@ usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters.
 Film 100 (from 95 / 81 / 90): the interview clips C1 Lawson · C2 Blumenstock · C3 Rajan · C4 Mottley get the speaker's exact words from clips.json (clips_cfg.json cues; spread over the slot while
 it is a placeholder, aligned on the real cut by clips_json.py); plain Inter, cream (#F3EFE2); years and figures as digits (twenty fifty -> 2050, the mid-thirties -> the mid-2030s), 'A.I.' -> 'AI', Lomé stays.
-QUOTE_CARDS=1: the narrator's card takes are subtitled like any VO line. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
+QUOTE_CARDS=1: the narrator's card takes are subtitled like any VO line. A per-clip quote card in a slot (C2 since 15.12.2026) is subtitled from clips.json 'cards' like a clip. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
@@ -63,7 +63,7 @@ cues = [[c[0]['s'], c[-1]['e'], fix(' '.join(x['w'] for x in c))] for snt in sen
 # clip slots C2 · C1 · C3 · C4: real wording (clips_cfg.json cues, checked with Whisper) with phrase times (clips.json "cues", seconds from the slot start).
 import os
 CL = json.load(open(A + 'clips.json')) if os.path.exists(A + 'clips.json') else {}
-if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips']}   # clip-schritt.md list form
+if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips'] + CL.get('cards', [])}   # clip-schritt.md list form; 'cards' = quote card slots (C2, the narrator reads the card)
 for c in json.load(open(A + 'timing.json')).get('clips', []):
     cl = CL.get(c['id'], {})   # Film 25: K3 has no 'cues' yet -> no subtitle
     if not cl.get('cues'): continue   # (a quote card with a narrator take has cues; a silent one has none)

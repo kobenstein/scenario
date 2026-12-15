@@ -1,5 +1,5 @@
 {
- "_comment": "Film 100 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "_comment": "Film 100 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars]. cards = quote cards in a slot of their own (the narrator reads them; no footage, not counted as clips).",
  "clips": [
   {
    "id": "C1",
@@ -8,19 +8,19 @@
    "role": "Led Togo's digital cash programme",
    "source": "World Economic Forum, 23 Jan 2025 (RwikJaG1mWk)",
    "url": "https://www.youtube.com/watch?v=RwikJaG1mWk",
-   "src_start": null,
-   "src_end": null,
+   "src_start": "00:00:00.12",
+   "src_end": "00:00:11.40",
    "lower_third": "ORIGINAL FOOTAGE · CINA LAWSON · LED TOGO'S DIGITAL CASH PROGRAM",
-   "file": "C1.mp4",
-   "placeholder": true,
+   "file": "C1-wide.mp4",
+   "placeholder": false,
    "fallback": true,
-   "dur": 6.5,
+   "dur": 11.28,
    "slot_start": 125.09,
-   "slot_end": 131.59,
+   "slot_end": 136.37,
    "sec": "3",
-   "transcript": "I think it's really important for African countries to have their local teams of data scientists.",
+   "transcript": "So COVID was a huge opportunity for us because it enabled us to build a platform to distribute digital cash to the poorest of the Togolese.",
    "in": 125.09,
-   "out": 131.59,
+   "out": 136.37,
    "ampel": "gelb",
    "einordnung": "Togo's digital minister led the work.",
    "burned": false,
@@ -30,70 +30,27 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
-     "I think it's really important"
+     0.03,
+     "So COVID was a huge opportunity"
     ],
     [
-     2.03,
-     "for African countries"
+     3.07,
+     "for us, because it enabled us"
     ],
     [
-     3.39,
-     "to have their local teams"
+     5.74,
+     "to build a platform"
     ],
     [
-     5.02,
-     "of data scientists."
+     7.47,
+     "to distribute digital cash"
+    ],
+    [
+     9.21,
+     "to the poorest of the Togolese."
     ]
    ],
-   "cue_end": 6.45
-  },
-  {
-   "id": "C2",
-   "kind": "clip",
-   "speaker": "Joshua Blumenstock",
-   "role": "UC Berkeley · co-author of the cost study",
-   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
-   "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
-   "src_start": null,
-   "src_end": null,
-   "lower_third": "ORIGINAL FOOTAGE · JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY",
-   "file": "C2.mp4",
-   "placeholder": true,
-   "fallback": true,
-   "dur": 7.6,
-   "slot_start": 242.8,
-   "slot_end": 250.4,
-   "sec": "5",
-   "transcript": "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.",
-   "in": 242.8,
-   "out": 250.4,
-   "ampel": "grün",
-   "einordnung": "One of the economists behind the study:",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.15,
-     "We now have a number that's"
-    ],
-    [
-     2.07,
-     "as accurate as possible."
-    ],
-    [
-     3.79,
-     "And it's really not that big,"
-    ],
-    [
-     5.85,
-     "which is encouraging."
-    ]
-   ],
-   "cue_end": 7.55
+   "cue_end": 11.21
   },
   {
    "id": "C3",
@@ -102,19 +59,19 @@
    "role": "Former governor, Reserve Bank of India",
    "source": "VoxDev, 10 Mar 2026 (blmDjuoyhg4)",
    "url": "https://www.youtube.com/watch?v=blmDjuoyhg4",
-   "src_start": null,
-   "src_end": null,
+   "src_start": "00:17:18.2",
+   "src_end": "00:17:24.7",
    "lower_third": "ORIGINAL FOOTAGE · RAGHURAM RAJAN · FORMER GOVERNOR, RESERVE BANK OF INDIA",
-   "file": "C3.mp4",
-   "placeholder": true,
+   "file": "C3-wide.mp4",
+   "placeholder": false,
    "fallback": true,
-   "dur": 6.8,
-   "slot_start": 335.54,
-   "slot_end": 342.34,
+   "dur": 6.5,
+   "slot_start": 343.31,
+   "slot_end": 349.81,
    "sec": "6",
-   "transcript": "AI is coming for service jobs across the world, which means all of us have to adapt.",
-   "in": 335.54,
-   "out": 342.34,
+   "transcript": "AI is coming for service jobs across the world, uh, which means all of us have to adapt.",
+   "in": 343.31,
+   "out": 349.81,
    "ampel": "gelb",
    "einordnung": "He also sees what's coming for those jobs.",
    "burned": false,
@@ -124,19 +81,23 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.05,
      "AI is coming for service jobs"
     ],
     [
-     2.41,
-     "across the world, which means"
+     1.79,
+     "across the world,"
     ],
     [
-     4.68,
-     "all of us have to adapt."
+     4.29,
+     "which means all of us"
+    ],
+    [
+     5.37,
+     "have to adapt."
     ]
    ],
-   "cue_end": 6.75
+   "cue_end": 6.41
   },
   {
    "id": "C4",
@@ -145,19 +106,19 @@
    "role": "Prime Minister of Barbados",
    "source": "EU Debates, 24 Sep 2026 (LmKGndxbFwM)",
    "url": "https://www.youtube.com/watch?v=LmKGndxbFwM",
-   "src_start": null,
-   "src_end": null,
+   "src_start": "00:03:55.34",
+   "src_end": "00:04:03.81",
    "lower_third": "ORIGINAL FOOTAGE · MIA MOTTLEY · PRIME MINISTER OF BARBADOS",
-   "file": "C4.mp4",
-   "placeholder": true,
+   "file": "C4-wide.mp4",
+   "placeholder": false,
    "fallback": true,
-   "dur": 9.9,
-   "slot_start": 435.72,
-   "slot_end": 445.62,
+   "dur": 8.47,
+   "slot_start": 443.19,
+   "slot_end": 451.66,
    "sec": "8",
-   "transcript": "Our mission first and foremost is to stop poor people from being poor and to remove injustice wherever it exists to create opportunities for people.",
-   "in": 435.72,
-   "out": 445.62,
+   "transcript": "Climate-vulnerable countries pay 1.2 percentage points on average more than other countries to be able to borrow money.",
+   "in": 443.19,
+   "out": 451.66,
    "ampel": "gelb",
    "einordnung": "Barbados's prime minister has led a push to change how poor countries borrow.",
    "burned": false,
@@ -167,35 +128,82 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
-     "Our mission first and foremost"
+     0.0,
+     "Climate-vulnerable countries pay"
     ],
     [
-     2.16,
-     "is to stop poor people"
+     2.14,
+     "1.2 percentage points on average"
     ],
     [
-     3.63,
-     "from being poor"
+     4.58,
+     "more than other countries"
     ],
     [
-     4.63,
-     "and to remove injustice"
-    ],
-    [
-     6.17,
-     "wherever it exists"
-    ],
-    [
-     7.38,
-     "to create opportunities"
-    ],
-    [
-     8.91,
-     "for people."
+     6.89,
+     "to be able to borrow money."
     ]
    ],
-   "cue_end": 9.85
+   "cue_end": 8.44
+  }
+ ],
+ "cards": [
+  {
+   "id": "C2",
+   "kind": "card",
+   "card": true,
+   "take": "t13",
+   "speaker": "Joshua Blumenstock",
+   "role": "UC Berkeley · co-author of the cost study",
+   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
+   "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
+   "src_start": "00:00:00.0",
+   "src_end": "00:00:10.0",
+   "lower_third": "QUOTE · JOSHUA BLUMENSTOCK · UC BERKELEY",
+   "file": null,
+   "placeholder": false,
+   "fallback": true,
+   "dur": 9.82,
+   "slot_start": 247.58,
+   "slot_end": 257.4,
+   "sec": "5",
+   "transcript": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
+   "in": 247.58,
+   "out": 257.4,
+   "ampel": "grün",
+   "einordnung": "One of the economists behind the study:",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "Our results suggest that ending"
+    ],
+    [
+     1.92,
+     "extreme poverty is actually"
+    ],
+    [
+     3.73,
+     "fiscally possible."
+    ],
+    [
+     5.42,
+     "It's really just a question"
+    ],
+    [
+     6.73,
+     "of whether society chooses"
+    ],
+    [
+     8.37,
+     "to prioritize it."
+    ]
+   ],
+   "cue_end": 9.83
   }
  ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Film 100 'The Day Poverty Ends, in 2050' · mix (template: Film 95 mix.py, anchored on phrases of timing.json).
-vo_master.wav (VO + the interview clips C1-C4 in their slots, silent while placeholders; music ducks a further 8 dB under a clip) + music (Lyria 3.5, music/cues.json: M0..M6 = hook + one in ten ·
+vo_master.wav (VO + the interview clips C1/C3/C4 + the C2 quote card take in their slots, silent while placeholders; music ducks a further 8 dB under a real clip) + music (Lyria 3.5, music/cues.json: M0..M6 = hook + one in ten ·
 finding · paying + price · counter-voice · floor/ladder + who pays · last mile · big answer + close + end screen; vocals stem removed with fal-ai/demucs (strip_vocals.py), each leveled flat,
 cross-faded at the seams) + accents of sound_plan.json (sfx-bibliothek, no beds in film 100).
 The VO is always on top: music ducks under the voice (voice envelope of vo_only.wav, attack .12 s, release .6 s); accents only in the gaps between sentences.
@@ -33,7 +33,9 @@ for s in T['slots']: speak[int(s['start'] * 100): int(s['end'] * 100)] = 1   # t
 sm = np.zeros_like(speak); a_up, a_dn = 1 - np.exp(-1 / 12), 1 - np.exp(-1 / 60); v = 0.0
 for i, x in enumerate(speak): v += (x - v) * (a_up if x > v else a_dn); sm[i] = v
 clip = np.zeros_like(speak)
-for s in T['slots']: clip[int((s['start'] - .3) * 100): int((s['end'] + .3) * 100)] = 1
+CARDS = {q['id'] for q in T.get('quotes', [])}   # quote card slots (C2): the narrator reads the card -> music ducks as under any VO line, not the extra 8 dB of a clip
+for s in T['slots']:
+    if s['id'] not in CARDS: clip[int((s['start'] - .3) * 100): int((s['end'] + .3) * 100)] = 1
 clip = np.convolve(clip, np.ones(40) / 40, 'same')
 env = lambda x: np.interp(np.arange(N) / SR, np.arange(len(x)) / 100, x)[:, None]
 SPEAK, CLIP = env(sm), env(clip)

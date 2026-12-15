@@ -87,12 +87,12 @@
  {
   "id": "t13",
   "sec": "5",
-  "text": "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.",
-  "chars": 104,
+  "text": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
+  "chars": 151,
   "card": "C2",
   "speaker": "Joshua Blumenstock",
-  "quote": "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.",
-  "words": 19
+  "quote": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
+  "words": 23
  },
  {
   "id": "t14",
@@ -116,7 +116,8 @@
   "id": "t17",
   "sec": "6",
   "text": "And A.I. could saw off the bottom of that ladder. India's former central bank chief believes countries like India can grow rich through services. He also sees what's coming for those jobs.",
-  "chars": 188
+  "chars": 188,
+  "voice": "And A-I could saw off the bottom of that ladder. India's former central bank chief believes countries like India can grow rich through services. He also sees what's coming for those jobs."
  },
  {
   "id": "t18",

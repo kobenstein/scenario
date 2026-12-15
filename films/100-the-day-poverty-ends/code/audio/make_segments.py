@@ -56,8 +56,9 @@ for s in seg:
     if s['text'].startswith('Want to learn how'): s['course'] = True
 # Retakes (Whisper check): the text SENT to ElevenLabs differs from the script only here; 'text' stays the script (alignment + subtitles).
 # t08 v1/v2 'Family.' swallowed (Whisper dropped it) -> v3 'Family...' (clear word + pause; Whisper hears 'Finally' -> ear check).
-# t36 v1 'Lomé' heard 'Lumi' -> v2 IPA (Whisper: 'Lome'). t17 'A.I.' heard 'I' in v1 'A.I.', v2 'A. I.', v3 'AI' -> v1 kept, ear check.
-VOICE = {'Family. Migrants send home': ('Family. Migrants', 'Family...\n\nMigrants'), 'In Lomé, the team': ('In Lomé,', 'In /loʊˈmeɪ/,')}
+# t36 v1 'Lomé' heard 'Lumi' -> v2 IPA (Whisper: 'Lome'). t17 'A.I.' heard 'I' in v1 'A.I.', v2 'A. I.', v3 'AI'; 15.12. formant check: v1 really says 'I'
+# (F2 low -> high, no EY glide) -> v5 'A-I' (Whisper: 'And AI could saw off', EY -> AY glide like the other A.I.s); v4 IPA /ˌeɪˈaɪ/ had 'A.I.' but an r-coloured 'saw' (Whisper 'soar').
+VOICE = {'Family. Migrants send home': ('Family. Migrants', 'Family...\n\nMigrants'), 'In Lomé, the team': ('In Lomé,', 'In /loʊˈmeɪ/,'), 'And A.I. could saw off': ('And A.I. could', 'And A-I could')}
 for s in seg:
     for k, (a, b) in VOICE.items():
         if s['text'].startswith(k): s['voice'] = s['text'].replace(a, b, 1)

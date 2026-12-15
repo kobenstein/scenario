@@ -7,6 +7,10 @@ each becomes a slot of kind 'clip' (own time on the timeline, original sound), C
 A slot with <clipwav_dir>/<id>.wav (clips_wav.py) takes ITS duration; without it the slot is a SILENT PLACEHOLDER of CLIP_DUR = quote words / 2.6 words/s.
 Everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen: all recomputed here). QUOTE_CARDS=1 = fallback: the narrator voices the
 quote cards (the card takes t05 / t13 / t18 / t24). The lead-in sentences ('Togo's digital minister led the work.' ...) stay in the narrator takes.
+PER-CLIP QUOTE CARD (15.12.2026, C2 Blumenstock): clips_cfg.json 'card': true -> the slot stays a slot of kind 'clip' (film.mjs anchors row C2 on T.clip('C2'), the picture
+shows the quote card because C2 has no frames), but its sound is the narrator's card take (segments.json 'card': C2, text = the >>> CLIP line of vo-v3.txt):
+the take's voiced span + CARD_HEAD / CARD_TAIL, written to <clipwav_dir>/C2.wav (no C2.json: no footage) at the take's own level (no gain match). The card is listed
+in timing.json 'quotes' too (T.quote('C2'): text, speaker, source). Its words are NOT in timing.json 'words' (like clip words): clips_json.py aligns its subtitle cues.
 The clip sound is matched to the voice's speech level (rms of the voiced samples).
 BREATH: extra air cut into a take at a sentence break (prev word | next word): the [pause] marks of skript-v3.md ('Zero.', 'Every year.'); a [pause] at a take end
 ('Because they built this.') is a longer gap after the take (GAP_AFTER_TAKE). Bare year markers ('Twenty fifty,') get YEAR_BREATH automatically.
@@ -28,8 +32,10 @@ CLIP_IN, CLIP_OUT = 0.9, 0.9   # air before / after a clip slot (the quote cards
 WPS = 2.6   # placeholder speaking rate of the interview clips (words per second)
 CLIP_DUR = {x['card']: round(x['words'] / WPS + .3, 1) for x in SEG if x.get('card')}   # placeholder slot = quote words / 2.6 + 0.3 s
 QUOTE_CARDS = os.environ.get('QUOTE_CARDS') == '1'
-if not QUOTE_CARDS:   # the card takes become clip slots (the take's mp3 is not used)
-    SEG = [{'id': s['card'], 'sec': s['sec'], 'clip': True, 'dur': CLIP_DUR[s['card']], 'take': s['id'], 'speaker': s['speaker'], 'quote': s['quote'], 'source': s.get('source', '')} if s.get('card') else s for s in SEG]
+CARD_IDS = {k for k, c in CFG.items() if k.startswith('C') and isinstance(c, dict) and c.get('card')}   # per-clip quote cards (C2): narrator take in its slot
+CARD_HEAD, CARD_TAIL = 0.15, 0.25   # air inside a card slot before the first / after the last voiced frame of the card take (like clips_wav.py's automatic trim)
+if not QUOTE_CARDS:   # the card takes become clip slots (the take's mp3 is not used, except for a per-clip quote card)
+    SEG = [{'id': s['card'], 'sec': s['sec'], 'clip': True, 'dur': CLIP_DUR[s['card']], 'take': s['id'], 'speaker': s['speaker'], 'quote': s['quote'], 'source': s.get('source', ''), **({'card_take': True} if s['card'] in CARD_IDS else {})} if s.get('card') else s for s in SEG]
 LEVELS = {'1': 'HOOK: the day poverty ends (2050, if we get A.I. right), the counter falls to zero, what has to happen; moving further away; half a cent; affordable, not automatic',
           '2': 'ONE IN TEN: the counter today (800 million), three dollars a day, cash in Kenyan villages, why has it not been sent?',
           '3': 'FINDING: Togo, cash system in ten days, machine spots poverty; C1 Lawson clip; flaws; who holds the data; 2050 rules; MID-ROLL 1 (so who does?)',
@@ -87,6 +93,7 @@ def breathe(x, W, ins):
         W = [w if i < k else [w[0], round(w[1] + g, 3), round(w[2] + g, 3)] for i, w in enumerate(W)]
     return x, W
 t, secs, words, slots, clips, inputs, delays, missing = LEAD, {}, [], [], [], [], [], []
+CARD_SLOTS = {}   # per-clip quote cards laid into slots (-> timing.json 'quotes')
 prev = None
 for s in SEG:
     if not s.get('clip'):
@@ -120,10 +127,19 @@ for s in SEG:
         inputs.append(x); delays.append(t)
         t += last; prev = ('take', s)
     else:
-        cw = f"{CW}/{s['id']}.wav"; ph = not os.path.exists(cw)
+        cw = f"{CW}/{s['id']}.wav"
+        if s.get('card_take'):   # per-clip quote card: the narrator's card take fills the slot (voiced span + CARD_HEAD / CARD_TAIL), written like a clip wav
+            mp3 = f"{DL}/vo-{s['take']}.mp3"; v0, v1 = tail_voiced(mp3); wj = json.load(open(f"{DL}/vo-{s['take']}.json"))['words']
+            a0 = max(0.0, max(wj[0][1], v0) - CARD_HEAD); x = dec(mp3)[int(a0 * SR):int((v1 + CARD_TAIL) * SR)]
+            x = np.pad(x, (0, max(0, int((v1 + CARD_TAIL - a0) * SR) - len(x))))
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', cw], input=x.astype(np.float32).tobytes(), check=True)
+            for k in ('.json',):   # never a footage json for a card (tools/final.sh would cut frames)
+                if os.path.exists(cw[:-4] + k): os.remove(cw[:-4] + k)
+        ph = not os.path.exists(cw)
         d = s['dur'] if ph else round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', cw])), 3)
         if prev and prev[0] == 'take': t += CLIP_IN
         e = {'id': s['id'], 'kind': 'clip', 'sec': s['sec'], 'start': round(t, 3), 'end': round(t + d, 3), 'dur': d, 'under': False, 'placeholder': ph, **{k: s[k] for k in ('take', 'speaker', 'source') if k in s}}
+        if s.get('card_take'): CARD_SLOTS[s['id']] = {'id': s['id'], 'take': s['take'], 'start': e['start'], 'end': e['end'], 'speaker': s['speaker'], 'text': CFG[s['id']].get('transcript') or s['quote'], 'source': s.get('source', ''), 'dur': d}
         meta = f"{CW}/{s['id']}.json"   # clips_wav.py: the trim inside <ROOT>clips/<id>.mp4 (the picture uses the same in/out)
         if not ph and os.path.exists(meta): e.update({k: v for k, v in json.load(open(meta)).items() if k in ('file', 'file_in_s', 'file_out_s')})
         slots.append(e); clips.append({k: e[k] for k in ('id', 'kind', 'sec', 'start', 'end', 'under')})
@@ -144,9 +160,9 @@ for e in slots:   # clip sound at the voice's speech level, short fades (the cut
     f = f"{CW}/{e['id']}.wav"
     if not os.path.exists(f): print('no clip wav', f); continue
     x = dec(f)[:int(e['dur'] * SR)]; fi, fo = int(.01 * SR), int(.06 * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
-    g = ref / srms(x); x *= g; pk = float(np.max(np.abs(x)))
+    g = 1.0 if e['id'] in CARD_SLOTS else ref / srms(x); x *= g; pk = float(np.max(np.abs(x)))   # a card is the narrator's own take: its level stays
     if pk > .97: x *= .97 / pk   # mix.py's limiter does the rest
-    print(f"clip {e['id']}: gain {20 * np.log10(g):+.1f} dB to the voice's speech level"); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
+    print(f"clip {e['id']}: " + ('quote card, narrator take ' + CARD_SLOTS[e['id']]['take'] + ' at its own level' if e['id'] in CARD_SLOTS else f"gain {20 * np.log10(g):+.1f} dB to the voice's speech level")); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
 for name, buf in (('vo_only', vo), ('vo_master', full)):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', f'{WAV}/{name}.wav'], input=buf.astype(np.float32).tobytes(), check=True)
 levels = {}
@@ -159,6 +175,7 @@ midrolls = [{'take': s['id'], 'question_end': float(secs[s['id']]['end']), 'stud
 for m in midrolls: m['studio_tc'] = tc(m['studio_time']); m['question'] = ' '.join(w['w'] for w in words if w['sec'] == m['take']).split('. ')[-1]
 quotes = [{k: c[k] for k in ('id', 'take', 'start', 'end', 'speaker', 'text', 'source')} for c in clips if c['kind'] == 'card']
 for q in quotes: q['dur'] = round(q['end'] - q['start'], 3)
+quotes = sorted(quotes + list(CARD_SLOTS.values()), key=lambda q: q['start'])   # per-clip quote cards: span = their slot
 course = [s for s in SEG if s.get('course')]
 # sentences + paragraphs (vo-v3 paragraphs = '\n\n' blocks of the take text; word counts as align_ps.py: whitespace split, tags removed)
 sentences, paragraphs = [], []
@@ -184,5 +201,5 @@ out = {'duration': total, 'midrolls': midrolls, 'quotes': quotes, 'course_line':
 json.dump(out, open(f'{A}/timing.json', 'w'), indent=0, ensure_ascii=False)
 print('duration', total, 's;', len(words), 'words;', len(sentences), 'sentences;', len(paragraphs), 'paragraphs; VO ends', round(vo_end, 1))
 for m in midrolls: print('midroll', m)
-for e in slots: print('slot', e['id'], e['sec'], e['start'], e['end'], e['dur'], 'PLACEHOLDER (silent, no clip wav yet)' if e['placeholder'] else 'clip audio')
+for e in slots: print('slot', e['id'], e['sec'], e['start'], e['end'], e['dur'], 'PLACEHOLDER (silent, no clip wav yet)' if e['placeholder'] else ('QUOTE CARD (narrator take ' + e['take'] + ')' if e['id'] in CARD_SLOTS else 'clip audio'))
 json.dump({k: out[k] for k in ('duration', 'end_screen', 'channel_calls', 'slots', 'clips')}, open(f'{A}/slots.json', 'w'), indent=1, ensure_ascii=False)
