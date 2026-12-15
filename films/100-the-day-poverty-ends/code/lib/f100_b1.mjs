@@ -28,6 +28,26 @@ export function sayLine(ctx, t, words, x, y, size, o = {}) {
 // handOver: B (which starts on the carrier exactly where A leaves it) underneath, A dissolves away on top (o.sink px: A sinks while it goes)
 export const handOver = (o = {}) => ({ k: 'fn', lead: o.lead ?? .3, dur: o.dur ?? .8, fn: (ctx, u, dA, dB) => {
   dB(ctx); const a = 1 - sineIO(clamp(u)); if (a > .002) { ctx.save(); ctx.globalAlpha = a; if (o.sink) ctx.translate(0, o.sink * sineIO(clamp(u))); dA(ctx); ctx.restore(); } } });
+// planChain(ctx, t, o): K.planChain drawn word by word (K.planChain sets globalAlpha = 1 after an arrow, so a fading carrier layer would
+//   lose its fade from PAY on). Same options as K.planChain; the arrows are drawn here with the caller's alpha kept.
+export function planChain(ctx, t, o = {}) {
+  const x = o.x ?? W / 2, y = o.y ?? 420, g = o.gap ?? 420, U = o.u || [1, 1, 1], tk = o.tick || [0, 0, 0];
+  for (let i = 0; i < 3; i++) { if (clamp(U[i]) <= 0) continue; const u = [0, 0, 0], k = [0, 0, 0]; u[i] = U[i]; k[i] = tk[i];
+    ctx.save(); K.planChain(ctx, t, { ...o, u, tick: k, dashed: i === 2 ? o.dashed : 0, stamp: i === 2 ? o.stamp : 0 }); ctx.restore(); }
+  for (let i = 0; i < 2; i++) { const a = clamp(clamp(U[i + 1]) * 2); if (clamp(U[i]) <= 0 || a <= 0) continue; const xx = x + (i - 1) * g, x0 = xx + 130, x1 = xx + g - 130;
+    ctx.save(); ctx.strokeStyle = rgba(P.cream, .7); ctx.lineWidth = 3; ctx.globalAlpha *= a; ctx.beginPath(); ctx.moveTo(x0, y - 32); ctx.lineTo(lerp(x0, x1, sineIO(a)), y - 32); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1 - 14, y - 42); ctx.lineTo(x1, y - 32); ctx.lineTo(x1 - 14, y - 22); ctx.stroke(); ctx.restore(); }
+}
+// expandFn(win, o): a screen of A opens up into B (fn carrier, the shared-element move): the rect win = [x, y, w, h] (or (t) => …, in screen
+//   coordinates) grows to the full frame while A leans in a little behind it; B fills the rect ("cover"), so no bezel or frame edge flies past
+//   (a portrait phone screen cannot portal into a 16:9 frame without one). o { pushA (.2), radius (8), fadeTo (.3) }
+export const expandFn = (win, o = {}) => (ctx, u, dA, dB, t) => {
+  const [x, y, w, h] = typeof win === 'function' ? win(t) : win, e = sineIO(clamp(u)), cx = x + w / 2, cy = y + h / 2, k = 1 + (o.pushA ?? .2) * e;
+  ctx.save(); zoomAt(ctx, k, cx, cy); dA(ctx); ctx.restore();
+  const sx = cx + (x - cx) * k, sy = cy + (y - cy) * k, rx = lerp(sx, 0, e), ry = lerp(sy, 0, e), rw = lerp(w * k, W, e), rh = lerp(h * k, H, e), kb = Math.max(rw / W, rh / H);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, (o.radius ?? 8) * k * (1 - e)); ctx.clip(); ctx.fillStyle = P.night0; ctx.globalAlpha = clamp(u / (o.fadeTo ?? .3)); ctx.fillRect(rx, ry, rw, rh);
+  ctx.transform(kb, 0, 0, kb, rx + rw / 2 - W / 2 * kb, ry + rh / 2 - H / 2 * kb); dB(ctx); ctx.restore();
+};
 // irisFn(c, o): a porthole iris (fn carrier). B opens inside a growing circle that starts as a round object of A at c = [x, y, r0] (or (t) => …);
 //   unlike K.iris, B is NOT clipped to its own (shrunk) frame: it lies behind the hole at near full scale (o.k0 → 1) and slides from the hole's
 //   centre to the frame centre, so no frame edge ever shows inside the circle. o { k0 (1.3), pushA (.5), rim (colour | false) }
@@ -186,4 +206,83 @@ function maize(ctx, x0, x1, gy, t, o = {}) {
   for (let x = x0; x < x1; x += 22) { const h = 150 + r() * 90, sw = drift(t, 3, x * .01), col = mixHex(NIGHT.a, mixHex('#2f5a52', GOLD.shade, .3), .35 + .15 * r());
     ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, gy); ctx.quadraticCurveTo(x + sw * .5, gy - h * .5, x + sw, gy - h); ctx.stroke();
     ctx.fillStyle = col; for (let k = 0; k < 4; k++) { const yy = gy - h * (.3 + k * .17), s = k % 2 ? 1 : -1, lw = 30 + r() * 16; ctx.beginPath(); ctx.moveTo(x + sw * (.3 + k * .17), yy); ctx.quadraticCurveTo(x + s * lw * .6, yy - 18, x + s * lw, yy + 6); ctx.quadraticCurveTo(x + s * lw * .5, yy - 6, x + sw * (.3 + k * .17), yy + 4); ctx.fill(); } }
+}
+
+// ---------------------------------------------------------------- c03: FIND (the scan ring, Togo, the satellite view, data, the server house)
+// scanRing(ctx, x, y, r, t, o): the sign of chapter 1 at any size (K.chapterSign n = 1 is scanRing(r 42, lw 7, dot 1)): a cyan ring, a centre dot
+//   (o.dot 0..1), a sweep line turning (t · 1.3 rad/s) with a soft radar wedge behind it (o.wedge 0..1). o { a, lw, col }
+export function scanRing(ctx, x, y, r, t, o = {}) {
+  const a = o.a ?? 1; if (a <= 0 || r <= 0) return; const col = o.col || CYAN.body, q = t * 1.3, lw = o.lw ?? 7;
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = 'round';
+  const wg = o.wedge ?? 0; if (wg > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 6; i++) { const q0 = q - (i + 1) * .12, q1 = q - i * .12; ctx.fillStyle = rgba(col, .07 * wg * (1 - i / 6)); ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r, q0, q1); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+  ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+  const d = o.dot ?? 1; if (d > 0) { ctx.save(); ctx.globalAlpha *= d; ctx.beginPath(); ctx.arc(x, y, r * .38, 0, 7); ctx.fill(); ctx.restore(); }
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(q) * r, y + Math.sin(q) * r); ctx.stroke();
+  ctx.restore();
+}
+// padlock(ctx, x, y, s, t, o): a flat padlock (body + shackle), (x, y) = body centre, s = body width. o { open 0..1 (the shackle lifts), col, a, glow }
+export function padlock(ctx, x, y, s, t, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; const col = o.col || GOLD.lit, op = clamp(o.open ?? 0), bw = s, bh = s * .82;
+  ctx.save(); ctx.globalAlpha *= a;
+  if (o.glow) halo(ctx, x, y, s * 1.6, .35 * o.glow, rgba(col, 1), GOLD.core);
+  ctx.strokeStyle = mixHex(col, STEEL.base, .35); ctx.lineWidth = s * .13; ctx.lineCap = 'butt';
+  const sy = y - bh / 2 - op * s * .28; ctx.beginPath(); ctx.moveTo(x - bw * .3, y - bh / 2 + 2 - op * s * .28); ctx.lineTo(x - bw * .3, sy - s * .18); ctx.arc(x, sy - s * .18, bw * .3, Math.PI, 0); ctx.lineTo(x + bw * .3, op > 0 ? sy - s * .18 + s * .2 * (1 - op) : y - bh / 2 + 2); ctx.stroke();
+  ctx.fillStyle = lin(ctx, x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2, [[0, mixHex(col, GOLD.core, .35)], [.6, col], [1, mixHex(col, GOLD.shade, .55)]]); ctx.beginPath(); ctx.roundRect(x - bw / 2, y - bh / 2, bw, bh, s * .12); ctx.fill();
+  ctx.fillStyle = mixHex(col, P.night0, .65); ctx.beginPath(); ctx.arc(x, y - bh * .06, s * .09, 0, 7); ctx.fill(); ctx.fillRect(x - s * .035, y - bh * .06, s * .07, bh * .26);
+  ctx.restore();
+}
+// openHand(ctx, x, y, L, ang, t, o): a small open hand (palm up, offering), wrist at (x, y), fingers along ang, palm length L (never giant)
+export function openHand(ctx, x, y, L, ang, t, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; const p = new Path2D(); p.addPath(handPath({ pose: 'open', curl: o.curl ?? .12, spread: o.spread ?? .45 }), handMatrix(x, y, ang + drift(t, .015, 3), L, o.flip ?? 1));
+  ctx.save(); ctx.globalAlpha *= a; ctx.save(); ctx.translate(8, 10); ctx.fillStyle = rgba(P.night0, .35); ctx.fill(p); ctx.restore();
+  ctx.fillStyle = SKIN; ctx.fill(p); ctx.save(); ctx.clip(p); ctx.fillStyle = rgba(o.rim || P.blue1, .35); ctx.translate(-4, -5); ctx.fill(p); ctx.restore(); ctx.restore();
+}
+// satellite(ctx, x, y, s, t, o): a small flat satellite (body + two solar panels), cyan, slowly turning. o { a, rot }
+export function satellite(ctx, x, y, s, t, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate((o.rot ?? -.3) + drift(t, .05, 9));
+  halo(ctx, 0, 0, s * 1.6, .35, rgba(CYAN.body, 1), CYAN.core);
+  ctx.fillStyle = mixHex(CYAN.deep, NIGHT.b, .3); for (const sd of [-1, 1]) { ctx.fillRect(sd > 0 ? s * .3 : -s * 1.3, -s * .22, s, s * .44); }
+  ctx.strokeStyle = rgba(CYAN.body, .8); ctx.lineWidth = 1.5; for (const sd of [-1, 1]) { ctx.strokeRect(sd > 0 ? s * .3 : -s * 1.3, -s * .22, s, s * .44); for (let k = 1; k < 4; k++) { const xx = (sd > 0 ? s * .3 : -s * 1.3) + k * s / 4; ctx.beginPath(); ctx.moveTo(xx, -s * .22); ctx.lineTo(xx, s * .22); ctx.stroke(); } }
+  ctx.fillStyle = mixHex(CYAN.body, STEEL.lit, .4); ctx.beginPath(); ctx.roundRect(-s * .3, -s * .3, s * .6, s * .6, s * .1); ctx.fill();
+  ctx.fillStyle = CYAN.core; ctx.beginPath(); ctx.arc(0, s * .1, s * .1, 0, 7); ctx.fill();
+  ctx.restore();
+}
+// crackPts(x0, y0, x1, y1, n, seed, amp): a hairline crack as a zig-zag polyline (pure, seeded)
+export function crackPts(x0, y0, x1, y1, n = 14, seed = 5, amp = 16) {
+  const r = prng(seed), out = [[x0, y0]], nx = -(y1 - y0), ny = x1 - x0, L = Math.hypot(nx, ny);
+  for (let i = 1; i < n; i++) { const s = i / n, j = (r() - .5) * 2 * amp * Math.sin(Math.PI * s) ** .5; out.push([lerp(x0, x1, s) + nx / L * j, lerp(y0, y1, s) + ny / L * j]); }
+  out.push([x1, y1]); return out;
+}
+// polyPart(ctx, pts, u): strokes the first fraction u of a polyline (by length); returns the head point
+export function polyPart(ctx, pts, u) {
+  if (u <= 0) return pts[0]; let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  let goal = L * clamp(u), head = pts[0]; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) { if (goal <= seg[i - 1]) { head = K.lerpPt(pts[i - 1], pts[i], goal / seg[i - 1]); ctx.lineTo(head[0], head[1]); break; } goal -= seg[i - 1]; head = pts[i]; ctx.lineTo(head[0], head[1]); }
+  ctx.stroke(); return head;
+}
+// lampPost(ctx, x, yb, h, t, o): a pole with one warm bulb (the assembly's light) and its pool of light. o { lit 0..1, a }
+export function lampPost(ctx, x, yb, h, t, o = {}) {
+  const a = o.a ?? 1, lit = o.lit ?? 1; if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.strokeStyle = mixHex(NIGHT.a, P.night0, .3); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x, yb); ctx.lineTo(x, yb - h); ctx.quadraticCurveTo(x, yb - h - 26, x + 40, yb - h - 26); ctx.stroke();
+  const bx = x + 44, by = yb - h - 8, fl = 1 + .03 * Math.sin(t * 7.1) * Math.sin(t * 2.3);
+  if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, by, 0, yb + 30, [[0, rgba(SUN.hot, .2 * lit)], [1, rgba(SUN.gold, 0)]]); ctx.beginPath(); ctx.moveTo(bx - 10, by); ctx.lineTo(bx + 10, by); ctx.lineTo(bx + h * .62, yb + 30); ctx.lineTo(bx - h * .62, yb + 30); ctx.closePath(); ctx.fill(); ctx.restore();
+    halo(ctx, bx, by, 120 * fl, .7 * lit, rgba(SUN.gold, 1), SUN.core); }
+  ctx.fillStyle = mixHex(NIGHT.d, SUN.core, .25 + .75 * lit); ctx.beginPath(); ctx.arc(bx, by, 11, 0, 7); ctx.fill();
+  ctx.restore(); return [bx, by];
+}
+// serverHouse(ctx, x, yb, w, h, t, o): a small flat-roofed data house (Lomé, 2050): one wide window with server racks (cyan LEDs blinking), a lock
+//   plate on its front (no door). o { lit 0..1 (window), lock (true), lockOpen 0..1, a } → { win: [x, y, w, h], lock: [x, y, s] }
+export function serverHouse(ctx, x, yb, w, h, t, o = {}) {
+  const a = o.a ?? 1, lit = o.lit ?? 1, top = yb - h; ctx.save(); ctx.globalAlpha *= a;
+  ctx.fillStyle = rgba(P.night0, .45); ctx.beginPath(); ctx.ellipse(x + w / 2, yb + 4, w * .62, 12, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = lin(ctx, x, 0, x + w, 0, [[0, mixHex(NIGHT.d, SUN.deep, .2)], [1, mixHex(NIGHT.c, P.night0, .3)]]); ctx.fillRect(x, top, w, h);
+  ctx.fillStyle = mixHex(NIGHT.c, STEEL.shade, .3); ctx.fillRect(x - 10, top - 12, w + 20, 14);
+  const win = [x + w * .1, top + h * .2, w * .58, h * .52];
+  ctx.fillStyle = mixHex('#0a1036', CYAN.deep, .35 + .4 * lit); ctx.fillRect(...win);
+  for (let k = 0; k < 4; k++) { const rx = win[0] + 10 + k * (win[2] - 20) / 4, rw = (win[2] - 20) / 4 - 10; ctx.fillStyle = rgba(P.night0, .55); ctx.fillRect(rx, win[1] + 8, rw, win[3] - 16);
+    for (let j = 0; j < 6; j++) { const on = .5 + .5 * Math.sin(t * (2.2 + k * .7) + j * 1.9 + k); ctx.fillStyle = rgba(CYAN.body, (.25 + .7 * on) * lit); ctx.fillRect(rx + 5, win[1] + 14 + j * (win[3] - 28) / 6, 4, 3); ctx.fillStyle = rgba(STEEL.lit, .18); ctx.fillRect(rx + 12, win[1] + 15 + j * (win[3] - 28) / 6, rw - 18, 1.5); } }
+  if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, win[0] + win[2] / 2, win[1] + win[3] / 2, win[2], [[0, rgba(CYAN.body, .22 * lit)], [1, rgba(CYAN.body, 0)]]); ctx.fillRect(win[0] - win[2] / 2, win[1] - win[3], win[2] * 2, win[3] * 3); ctx.restore(); }
+  const ls = Math.min(56, w * .16), lock = [x + w * .84, top + h * .48, ls];
+  if (o.lock !== false) padlock(ctx, lock[0], lock[1], ls, t, { open: o.lockOpen ?? 0, glow: .6 });
+  ctx.restore(); return { win, lock };
 }
