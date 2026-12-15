@@ -48,7 +48,7 @@ Nicht verwenden: Frage, „could“, „promised“, zwei Sätze mit Kontrast (�
 Form: ≤ 45 Zeichen (Ziel ≤ 40), großes Wort vorne, KI/Superintelligence/Singularity erkennbar, konkretes Bild im Kopf.
 
 ## Schritt 5: Bildtext gleich mitdenken
-Zu jedem Titel 1 Bildtext (2–4 Wörter, Feststellung im Jetzt, ergänzt den Titel statt ihn zu wiederholen), z. B. „AGING STOPS HERE“, „THE SINGULARITY IS DUE FRIDAY“, „EVERY JOB, RANKED“, „LIFE IN 2037“. Bild selbst baut später der Skill `good-takeoff-thumbnails`.
+Zu jedem Titel 1 Bildtext (2–5 Wörter, Feststellung im Jetzt, anderer Blickwinkel auf dieselbe These statt Wiederholung, aber NIE ein Satzrest des Titels: kein Pronomen ohne Bezug wie THEY/IT/THEM/THIS, AI/KI oder das Kernding muss drinstehen; REGELN §8.6a), z. B. „AGING STOPS HERE“, „THE SINGULARITY IS DUE FRIDAY“, „EVERY JOB, RANKED“, „LIFE IN 2037“. Bild selbst baut später der Skill `good-takeoff-thumbnails`.
 
 ## Schritt 6: Selbstprüfung (jeder der 3 Titel, schriftlich)
 1. **Fremden-Test:** Ein 45-Jähriger sieht nur den Titel auf dem TV. Weiß er in 2 Sekunden, worum es geht und warum es ihn betrifft? Dasselbe nur mit dem Bildtext.
@@ -61,6 +61,7 @@ Zu jedem Titel 1 Bildtext (2–4 Wörter, Feststellung im Jetzt, ergänzt den Ti
 Eine Nachricht, deutsch, kurz:
 - Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“ und dem Nachweis-Link.
 - Pro Thema 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
+- PFLICHT (Jakob 15.12.): unter jedem Titel UND jedem Bildtext eine Zeile „Allein gelesen: …“ (was ein Fremder ohne den anderen Text versteht). Fällt eine durch, wird sie vor dem Senden ersetzt. Ohne diese Zeilen keine Vorlage.
 - Jakobs eigene Titelideen immer mit in die Auswahl.
 - Kein Titel geht ohne Jakobs Freigabe in Gerüst oder Thumbnails (REGELN §8.5).
 Die gewählten Titel A/B/C gehen in Test & Compare.
