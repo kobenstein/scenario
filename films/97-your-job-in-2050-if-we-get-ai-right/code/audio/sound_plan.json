@@ -1,0 +1,133 @@
+{
+ "_comment": "Film 95 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the switch (lever_switch) on the road; soft boom at the three mid-roll questions (1.7 s beat); a door shuts on the road next to ours; light comes on in the villages; one quiet kitchen bed under the 2050 kitchen-table scene. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms). Anchors = script phrases (words of timing.json). rel = dB against the voice's speaking level; hits are peak-matched. Source: sfx-bibliothek only (no Mirelo this time, Zeitdruck). 'skip' cuts the silent/creaky lead-in of a library file (lever_switch click at 2.3 s, bulb click at 0.5 s).",
+ "files": {
+  "switch": "sfx/lever_switch.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "door": "sfx/train_door.mp3",
+  "bulb": "sfx/bulb.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "kitchen": "sfx/kitchen.mp3"
+ },
+ "beds": [
+  {
+   "f": "kitchen",
+   "what": "2050: a weeknight, the same kitchen table (very low)",
+   "from": "A weeknight, the same kitchen",
+   "dt": -0.4,
+   "to": "works for her too",
+   "to_at": "end",
+   "to_dt": 0.6,
+   "rel": -34,
+   "fade": 2.0
+  }
+ ],
+ "hits": [
+  {
+   "f": "shimmer",
+   "what": "hook: year by year (title beat)",
+   "word": "Year by year",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.6,
+   "fade": 0.3
+  },
+  {
+   "f": "switch",
+   "what": "hook: the first is already on your kitchen table",
+   "word": "already on your kitchen table",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -18,
+   "d": 1.0,
+   "fade": 0.3,
+   "skip": 2.22
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1: what catches you (1.7 s beat)",
+   "word": "your work is worth less",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "switch",
+   "what": "switch 2: help starts by itself",
+   "word": "help starts by itself",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -19,
+   "d": 0.9,
+   "fade": 0.3,
+   "skip": 2.22
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2: who ends up with your share (1.7 s beat)",
+   "word": "ends up with your share",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "door",
+   "what": "2036: a whole generation finds the door shut (train_door: soft rubber stop, the library door.mp3 is a steady creak)",
+   "word": "finds the door shut",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -18,
+   "d": 1.2,
+   "fade": 0.4
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3: what's on your bill (1.7 s beat)",
+   "word": "what's on your bill",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "bulb",
+   "what": "2038: the last villages get power (light on)",
+   "word": "last villages get power",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -20,
+   "d": 0.8,
+   "fade": 0.3,
+   "skip": 0.42
+  },
+  {
+   "f": "glass",
+   "what": "2050: freer, not poorer, not pushed aside",
+   "word": "Not pushed aside",
+   "at": "end",
+   "dt": 0.1,
+   "rel": -24,
+   "d": 0.9,
+   "fade": 0.5,
+   "after": 500
+  },
+  {
+   "f": "shimmer",
+   "what": "last line: tonight",
+   "word": "kitchen table. Tonight",
+   "at": "end",
+   "dt": 0.25,
+   "rel": -21,
+   "d": 1.2,
+   "fade": 0.6,
+   "after": 600
+  }
+ ],
+ "mutes": []
+}
