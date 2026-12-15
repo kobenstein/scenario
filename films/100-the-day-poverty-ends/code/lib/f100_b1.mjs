@@ -146,7 +146,7 @@ export function lane(ctx, t, o = {}) {
   const c = { x: 0, y: 0, z: 1, ...(o.cam || {}) }, L = o.lit || {}, gy = LANE.gy;
   // sky: indigo above, the last warm light of dusk low on the horizon
   ctx.fillStyle = lin(ctx, 0, -260, 0, 820, [[0, P.night0], [.42, NIGHT.b], [.72, mixHex(NIGHT.d, DAWN.b, .55)], [.9, mixHex(DAWN.b, DAWN.c, .55)], [1, mixHex(DAWN.c, DAWN.glow, .45)]]); ctx.fillRect(-W, -H, W * 3, H * 3);
-  K.view(ctx, c, .04, () => K.stars(ctx, 61, 80, t, [0, 0, W, 420], .55));
+  K.view(ctx, c, .04, () => stars(ctx, 61, 80, t, [0, 0, W, 420], .55));
   // far: low hills and acacias against the glow
   K.view(ctx, c, .25, () => { ctx.fillStyle = lin(ctx, 0, 560, 0, 760, [[0, mixHex(NIGHT.c, DAWN.c, .22)], [1, NIGHT.b]]); ctx.beginPath(); ctx.moveTo(-300, 760); ctx.lineTo(-300, 640); ctx.quadraticCurveTo(300, 585, 760, 628); ctx.quadraticCurveTo(1200, 596, 1500, 622); ctx.quadraticCurveTo(1850, 590, 2250, 640); ctx.lineTo(2250, 760); ctx.fill();
     acacia(ctx, 96, 640, 150, t, { seed: 3, rim: 1 }); acacia(ctx, 1290, 616, 104, t, { seed: 5, rim: 1 }); acacia(ctx, 1760, 628, 176, t, { seed: 8, rim: 1 }); });
@@ -285,4 +285,38 @@ export function serverHouse(ctx, x, yb, w, h, t, o = {}) {
   const ls = Math.min(56, w * .16), lock = [x + w * .84, top + h * .48, ls];
   if (o.lock !== false) padlock(ctx, lock[0], lock[1], ls, t, { open: o.lockOpen ?? 0, glow: .6 });
   ctx.restore(); return { win, lock };
+}
+
+// ---------------------------------------------------------------- c05 / c06
+// stars / ground: the kit's look, but the stars keep the caller's alpha (the editorial stars() sets globalAlpha absolutely, so a fading carrier
+//   layer kept its stars at full strength until it stopped drawing: a pop of stars at the end of a hand-over). Same seeds, same positions.
+const STARS = new Map();
+export function stars(ctx, seed, n, t, box = [0, 0, W, H * .7], a = 1) {
+  const key = seed + ':' + n; if (!STARS.has(key)) { const r = prng(seed), s = []; for (let i = 0; i < n; i++) { const bg = r() < .06; s.push([r(), r(), bg ? 2 + r() * 1.1 : .9 + r() * .8, r() * 6.3, .4 + r() * 1.2]); } STARS.set(key, s); }
+  const [x0, y0, bw, bh] = box, ga = ctx.globalAlpha; if (ga * a <= 0) return; ctx.save(); ctx.fillStyle = P.cream;
+  for (const [u, v, s, ph, f] of STARS.get(key)) { ctx.globalAlpha = ga * a * (.6 + .4 * Math.sin(t * f + ph)) * (s > 1.5 ? 1 : .85); ctx.beginPath(); ctx.arc(x0 + u * bw, y0 + v * bh, s, 0, 6.29); ctx.fill(); }
+  ctx.restore();
+}
+export function ground(ctx, t, o = {}) { K.ground(ctx, t, { ...o, stars: 0 }); if (o.stars !== 0) stars(ctx, o.seed || 3, o.stars || 70, t, [0, 0, W, H * .8], .5); }
+// warmSky(ctx, t, k): the warm sky of the scenario frames (3.15's dawn palette, without hills); k 0..1 warmth; o.a = its strength over a ground
+export function warmSky(ctx, t, k = 1, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.fillStyle = lin(ctx, 0, -200, 0, 1150, [[0, P.night0], [.42, mixHex(P.ind1, DAWN.a, .6 * k)], [.78, mixHex(NIGHT.edge, DAWN.b, .75 * k)], [1, mixHex(DAWN.c, DAWN.glow, .42 * k)]]); ctx.fillRect(-W, -H, W * 3, H * 3);
+  stars(ctx, 23, 60, t, [0, 0, W, H * .5], .3); ctx.restore();
+}
+// priceTag(ctx, x, y, s, t, o): the BLANK PRICE TAG of the floor, LYING on the plank (never hanging, #95): a cream tag with a hole and a short
+//   string to the plank (B2's look, f100_b2.priceTag). (x, y) = where the string meets the plank. o { u 0..1 (folds up from the plank), text,
+//   tcol, tsize, textU, a, rot }
+const tagPath = (ctx, w, h, dx, dy) => { const r = h * .5; ctx.moveTo(dx, dy); ctx.lineTo(dx + r, dy - r); ctx.lineTo(dx + w, dy - r); ctx.lineTo(dx + w, dy + r); ctx.lineTo(dx + r, dy + r); ctx.closePath(); };
+export function priceTag(ctx, x, y, s, t, o = {}) {
+  const u = clamp(o.u ?? 1); if (u <= 0 || (o.a ?? 1) <= 0) return; const e = expoOut(u), w = s * 1.5, h = s * .78;
+  ctx.save(); ctx.globalAlpha *= (o.a ?? 1) * clamp(u * 3); ctx.translate(x, y); ctx.rotate((o.rot ?? -.06) + drift(t, .01, 3));
+  ctx.scale(1, lerp(.08, 1, e));
+  ctx.strokeStyle = rgba(GOLD.lit, .8); ctx.lineWidth = Math.max(1.5, s * .03); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * .2, -s * .32, s * .42, -h * .5 - s * .06); ctx.stroke();
+  ctx.translate(s * .36, -h * .5 - s * .06);
+  ctx.fillStyle = rgba(P.night0, .45); ctx.beginPath(); tagPath(ctx, w, h, 6, 8); ctx.fill();
+  ctx.fillStyle = lin(ctx, 0, -h / 2, w, h / 2, [[0, mixHex(P.cream, GOLD.lit, .25)], [1, mixHex(GOLD.lit, GOLD.base, .35)]]); ctx.beginPath(); tagPath(ctx, w, h, 0, 0); ctx.fill();
+  ctx.fillStyle = mixHex(GOLD.shade, P.night0, .3); ctx.beginPath(); ctx.arc(h * .32, 0, s * .06, 0, 7); ctx.fill();
+  if (o.text) T(ctx, o.text, w * .58, s * .1, { size: o.tsize ?? s * .34, serif: true, col: o.tcol || GOLD.deep, align: 'center', a: clamp(o.textU ?? 1) });
+  ctx.restore();
 }

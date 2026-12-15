@@ -29,7 +29,7 @@ export default async function c02(Tm, R) {
   const S1 = { id: '2.01',
     out: { k: 'fn', lead: .3, dur: 1.15, fn: B1.irisFn((t) => { const [hx, hy] = toScreen(s1cam(t), litHand(t)); return [hx + 2, hy - 9, 16]; }, { k0: 1.7 }) },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 560, 950, .42] });
+      B1.ground(ctx, t, { glow: [960, 560, 950, .42] });
       const tc = s.w('counter'), tm = s.we('million'), v = K.rollTo(t, tc - .15, 0, 811e6, tm - (tc - .15));
       const fl = sineIO(span(t, t02 - .42, t02 + .32)), cu = sineIO(span(t, s.a + .3, s.a + .95)), c = s1cam(t);
       // the rule (c01 hands it over at full width) widens into the ground line of the ten people
@@ -79,7 +79,7 @@ export default async function c02(Tm, R) {
   const S2 = { id: '2.03',
     out: { k: 'fn', lead: .38, dur: 1.15, fn: B1.irisFn((t) => { const z = 1 + .05 * sineIO(span(t, t03 - 1, t08)); return [960 + (DROP[0] + shift(t) - 960) * z, 470 + (DROP[1] - 470) * z, 30]; }, { k0: 1.4 }) },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [lerp(700, 960, shift(t) / 280), 470, 900, .5] });
+      B1.ground(ctx, t, { glow: [lerp(700, 960, shift(t) / 280), 470, 900, .5] });
       ctx.save(); B1.push(ctx, t, t03 - 1, t08, { amt: .05, fx: 960, fy: 470, dx: 0, dy: 0 }); ctx.translate(shift(t), 0);
       K.cloth(ctx, CL.x, CL.y, CL.w, CL.h, t);
       // the three coins: they pay out their shares in 2.06 (area = money left)
@@ -166,7 +166,7 @@ export default async function c02(Tm, R) {
   const S4 = { id: '2.11',
     out: B1.handOver({ lead: .2, dur: .6 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 300, 820, .32] });
+      B1.ground(ctx, t, { glow: [960, 300, 820, .32] });
       // the bar of 2.10 folds into one coin that rises to its hanging place
       const fold = span(t, s.a + .1, s.a + .9), e = sineIO(fold), from = [BAR.x + BAR.u * 2.5, BAR.y + BAR.h / 2], to = [COIN4[0], COIN4[1]];
       const cx = lerp(from[0], to[0], e), cy = lerp(from[1], to[1], e) - 40 * Math.sin(Math.PI * e) + 5 * Math.sin(t * 1.1) * e, r = lerp(14, COIN4[2], e);

@@ -122,7 +122,7 @@ export default async function c03(Tm, R) {
   // ================================================================ S1 the coin → the scan ring: CHAPTER 1 OF 5 · FIND
   const S1 = { id: '3.01', out: B1.handOver({ lead: .3, dur: .5 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 300, 820, .32] });
+      B1.ground(ctx, t, { glow: [960, 300, 820, .32] });
       const m = sineIO(span(t, s.a + .1, s.a + .85)), cy = 222 + 5 * Math.sin(t * 1.1) * (1 - m);
       if (m < 1) { ctx.save(); ctx.translate(960, cy); ctx.scale(.82 + .18 * Math.cos(t * .9), 1); B1.lightCoin(ctx, 0, 0, lerp(40, 15, m), t, 1 - m); ctx.restore(); }
       if (m > 0) B1.scanRing(ctx, 960, lerp(cy, 220, m), lerp(40, 42, m), t, { a: m });
@@ -145,7 +145,7 @@ export default async function c03(Tm, R) {
   const phoneScr = (t) => { const m = camMap(t), [x, y] = camPt(m, PHONES[CH]), h = PHW * m.Z, ww = h * .5; return [x - ww * .42, y - h * .43, ww * .84, h * .86]; };
   const S2 = { id: '3.02', out: { k: 'portal', lead: .45, dur: 1.2, ease: sineIO, fadeFrom: 0, fadeTo: .3, radius: 4, win: (t) => phoneScr(t) },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 520, 1000, .3], stars: 40 });
+      B1.ground(ctx, t, { glow: [1100, 520, 1000, .3], stars: 40 });
       const m = camMap(t), rg = ringAt(t);
       // --- the map (3.02), opened by the scan's sweep; it fades as the camera falls into Togo (3.03)
       const rv = Math.exp(lerp(Math.log(40), Math.log(2600), sineIO(span(t, t32 + .35, t32 + 2.1)))), mapA = 1 - sineIO(span(t, t33 + .25, t33 + 1.1));
@@ -207,7 +207,7 @@ export default async function c03(Tm, R) {
   const MX = 1640, machY = (t) => lerp(470, 318, sineIO(span(t, t37 - .1, t37 + .7))), machR = (t) => lerp(50, 40, sineIO(span(t, t37 - .1, t37 + .7)));
   const S3 = { id: '3.06', out: B1.handOver({ lead: .35, dur: .7 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [800, 500, 1100, .22], stars: 50 });
+      B1.ground(ctx, t, { glow: [800, 500, 1100, .22], stars: 50 });
       const m = cam6(t), dots = span(t, tTraces - .15, tTraces + .95), cells = span(t, tPh6 - .55, tPh6 + .85), sel = span(t, tRound + .2, tAlone + .6);
       ctx.save(); c6apply(ctx, m);
       K.roofs(ctx, t, { ...FIELD, u: 1, dots: Math.max(1e-6, dots), cells, select: sel });
@@ -248,7 +248,7 @@ export default async function c03(Tm, R) {
   const SEED = SEL.slice().sort((a, b) => Math.hypot(a[0] - 1150, a[1] - 420) - Math.hypot(b[0] - 1150, b[1] - 420))[0] || [1100, 450, 93, 87];
   const S4 = { id: '3.08', out: { k: 'fn', lead: .4, dur: .9, fn: openFn(FRAME) },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1300, 520, 900, .34], stars: 40 });
+      B1.ground(ctx, t, { glow: [1300, 520, 900, .34], stars: 40 });
       const m6 = cam6(t), [cx, cy] = c6pt(m6, [SEED[0], SEED[1]]), cw = (SEED[2] - 8) * m6.Z * m6.P, ch = (SEED[3] - 8) * m6.Z * m6.P;
       const e = quartIO(span(t, t38 - .35, t38 + .75)), x = lerp(cx - cw / 2, FRAME[0], e), y = lerp(cy - ch / 2, FRAME[1], e), ww = lerp(cw, FRAME[2], e), hh = lerp(ch, FH, e);
       ctx.save(); ctx.fillStyle = rgba(P.night0, .45 * e); ctx.beginPath(); ctx.roundRect(x + 14, y + 18, ww, hh, 10); ctx.fill();
@@ -288,14 +288,14 @@ export default async function c03(Tm, R) {
     crack: sineIO(span(t, tFlaw - .32, tFlaw + .02)), split: sineIO(span(t, tFlaw - .02, tFlaw + .35)) });
   const S5 = { id: '3.09', out: B1.handOver({ lead: .12, dur: .25 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 470, 900, .4], stars: 40 });
+      B1.ground(ctx, t, { glow: [960, 470, 900, .4], stars: 40 });
       ctx.save(); B1.push(ctx, t, s.a + .4, s.b + 2, { amt: .025, fx: 960, fy: 475 }); drawPlate(ctx, t, plateState(t)); ctx.restore();
     } };
 
   // ================================================================ S6 the plate breaks; the crack straightens into the zero line of three bars
   const S6 = { id: '3.11', out: B1.handOver({ lead: .3, dur: .6 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 470, 900, .4], stars: 40 });
+      B1.ground(ctx, t, { glow: [960, 470, 900, .4], stars: 40 });
       const ap = sineIO(span(t, s.a + .05, s.a + .95)), pz = 1 + .025 * sineIO(span(t, t39 + .4, t39 + 2 + (s.b - t39)));
       ctx.save(); B1.zoomAt(ctx, lerp(pz, 1, ap), 960, 475); drawPlate(ctx, t, { ...plateState(t), crack: 1, split: 1, apart: ap }); ctx.restore();
       // the crack → the zero line (x ZX, y 350 … 606)
@@ -323,7 +323,7 @@ export default async function c03(Tm, R) {
       ctx.save(); ctx.globalAlpha = a; ctx.translate(nx, ny); ctx.scale(z, z); ctx.translate(-nx, -ny); dA(ctx); ctx.restore();
       const [px, py, ph] = bigPhone(t); phoneBody(ctx, px, py, ph * .5, ph, t, { lit: 1, glow: false }); } },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 600, 1000, .34], stars: 50 });
+      B1.ground(ctx, t, { glow: [960, 600, 1000, .34], stars: 50 });
       const e = sineIO(span(t, s.a - .3, s.a + .6)), b = BARS[1], bx0 = lerp(ZX + 2, 230, e), bx1 = lerp(ZX + 2 + BL * b.v, 1690, e), by = lerp(b.y, GY, e), bh = lerp(26, 3, e);
       ctx.fillStyle = mixHex(CYAN.body, mixHex(CYAN.deep, NIGHT.d, .3), e * .6); ctx.globalAlpha = lerp(1, .8, e); ctx.beginPath(); ctx.roundRect(bx0, by - bh / 2, bx1 - bx0, bh, lerp(6, 1.5, e)); ctx.fill(); ctx.globalAlpha = 1;
       const sx = nbScan(t);
@@ -364,7 +364,7 @@ export default async function c03(Tm, R) {
   };
   const S8 = { id: '3.13', out: B1.handOver({ lead: .3, dur: .6 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1000, 500, 1000, .3], stars: 50 });
+      B1.ground(ctx, t, { glow: [1000, 500, 1000, .3], stars: 50 });
       const [px, py, ph, e] = bigPhone(t), pw = ph * .5, mu = sineIO(span(t, s.a + .2, s.a + .9)), read = span(t, tRead - .4, tRecords + .5);
       if (mu > 0) K.machine(ctx, MACH[0], MACH[1], MACH[2] * mu, t, { a: clamp(mu * 2), think: read });
       stripDraw(ctx, t, 1);
@@ -382,7 +382,7 @@ export default async function c03(Tm, R) {
   const S9 = { id: '3.14',
     out: B1.handOver({ lead: .35, dur: .8 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 520, 1000, .3], stars: 50 });
+      B1.ground(ctx, t, { glow: [960, 520, 1000, .3], stars: 50 });
       const bend = sineIO(span(t, s.a - .3, s.a + .7)), la = sineIO(span(t, s.a - .1, s.a + .6));
       stripDraw(ctx, t, 1, bend);
       B1.padlock(ctx, LOCK0[0], LOCK0[1], LOCK0[2], t, { a: la, glow: .5 });
@@ -394,7 +394,7 @@ export default async function c03(Tm, R) {
   const lockFly = (t) => { const e = sineIO(span(t, t315 - .3, t315 + .75)); return [lerp(LOCK0[0], HLOCK[0], e), lerp(LOCK0[1], HLOCK[1], e) - 120 * Math.sin(Math.PI * e), lerp(LOCK0[2], HLOCK[2], e), e]; };
   const dawnSky = (ctx, t, k = 1) => {
     ctx.fillStyle = K.lin(ctx, 0, -200, 0, 900, [[0, P.night0], [.4, mixHex(P.ind1, DAWN.a, .6 * k)], [.75, mixHex(NIGHT.edge, DAWN.b, .8 * k)], [1, mixHex(DAWN.c, DAWN.glow, .5 * k)]]); ctx.fillRect(-W, -H, W * 3, H * 3);
-    K.stars(ctx, 19, 70, t, [0, 0, W, H * .5], .35);
+    B1.stars(ctx, 19, 70, t, [0, 0, W, H * .5], .35);
     ctx.fillStyle = K.lin(ctx, 0, 640, 0, 800, [[0, mixHex(NIGHT.d, DAWN.c, .35 * k)], [1, NIGHT.b]]); ctx.beginPath(); ctx.moveTo(-300, 800); ctx.lineTo(-300, 700); ctx.quadraticCurveTo(400, 610, 900, 690); ctx.quadraticCurveTo(1350, 630, 1700, 670); ctx.quadraticCurveTo(1900, 640, 2250, 700); ctx.lineTo(2250, 800); ctx.fill();
     ctx.fillStyle = K.lin(ctx, 0, 785, 0, 1100, [[0, mixHex(NIGHT.c, SUN.deep, .22 * k)], [.3, NIGHT.b], [1, P.night0]]); ctx.fillRect(-W, 785, W * 3, H);
   };
@@ -468,7 +468,7 @@ export default async function c03(Tm, R) {
   // ================================================================ S13 TODAY: FOUND ≠ PAID (a found dot, an empty coin socket)
   const S13 = { id: '3.18', out: B1.handOver({ lead: .2, dur: .4 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
+      B1.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
       if (foundPaid(ctx, t, s, 0)) emptySocket(ctx, SOCK[0], SOCK[1], SOCK[2], t);   // S12's carrier hands the socket over exactly at its end
     } };
   function foundPaid(ctx, t, s, out) {
@@ -483,7 +483,7 @@ export default async function c03(Tm, R) {
   // ================================================================ S14 the money lines: ALL FOREIGN AID (thin), one far thicker without a label · 3.20 ? → MR 1
   const S14 = { id: '3.19', out: { k: 'cut' },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
+      B1.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
       const out = sineIO(span(t, s.a + .05, s.a + .5)); if (out < 1) foundPaid(ctx, t, s, out);
       const thick = span(t, tStream - .25, tStream + 1.35), thin = span(t, tAid - .45, tAid + .85);
       K.streams(ctx, t, { x0: MR1_LINE.x0, x1: MR1_LINE.x1, y: MR1_LINE.y, lines: [{ w: MR1_LINE.thin, dy: MR1_LINE.thinDy, label: 'ALL FOREIGN AID', u: thin, mute: false }, { w: MR1_LINE.thick, dy: 0, u: thick }] });

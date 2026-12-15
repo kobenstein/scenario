@@ -52,7 +52,7 @@ function cardHigh(ctx, t, n, u, out, Y) {
 // the warm sky of the scenario frames (3.15's dawn palette, without hills): k 0..1
 function warmSky(ctx, t, k = 1) {
   ctx.fillStyle = K.lin(ctx, 0, -200, 0, 1150, [[0, P.night0], [.42, mixHex(P.ind1, DAWN.a, .6 * k)], [.78, mixHex(NIGHT.edge, DAWN.b, .75 * k)], [1, mixHex(DAWN.c, DAWN.glow, .42 * k)]]); ctx.fillRect(-W, -H, W * 3, H * 3);
-  K.stars(ctx, 23, 60, t, [0, 0, W, H * .5], .3);
+  B1.stars(ctx, 23, 60, t, [0, 0, W, H * .5], .3);
 }
 // a chat bubble (4.07): rounded box with a tail toward the phone; kind 'text' (three short bars) or 'money' (a coin + a bar)
 function bubble(ctx, x, y, w, h, t, kind, u, o = {}) {
@@ -106,7 +106,7 @@ export default async function c04(Tm, R) {
   };
   const S1 = { id: '4.01', pre: (Rr, T) => Rr['4.01'] - T.MR(1), out: B1.handOver({ lead: .3, dur: .7 }),
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });   // the ground of 3.19/3.20: the cut rhymes
+      B1.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });   // the ground of 3.19/3.20: the cut rhymes
       if (t < t402 - .3) K.streams(ctx, t, { x0: L.x0, x1: L.x1, y: L.y, lines: [{ w: L.thick, dy: 0, u: 1 }] }); else bar1Body(ctx, t);   // = S2's bar under the hand-over
       famParts(ctx, t);
       // CHAPTER CARD 2 OF 5 · PAY (raised: the line stays free)
@@ -124,7 +124,7 @@ export default async function c04(Tm, R) {
   // ================================================================ S2 the line becomes the big bar: $704 BN; four times: one quarter drops into ALL FOREIGN AID $174 BN
   const S2 = { id: '4.02', out: { k: 'fn', lead: .4, dur: .9, fn: (ctx, u, dA, dB) => { dB(ctx); const a = 1 - sineIO(clamp(u * 1.4)); if (a > .002) { ctx.save(); ctx.globalAlpha = a; dA(ctx); ctx.restore(); } } },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
+      B1.ground(ctx, t, { glow: [1100, 560, 1000, .32], stars: 60 });
       const e = barE(t);
       ctx.save(); B1.push(ctx, t, s.a, s.b + 1, { amt: .02, fx: 960, fy: 520 });
       // the zero line, the labels, the source
@@ -161,7 +161,7 @@ export default async function c04(Tm, R) {
   const s3win = (t) => { const { z, fx, fy } = s3z(t), [x, y, w, h] = phScreen(PH3); return [fx + (x - fx) * z, fy + (y - fy) * z, w * z, h * z]; };
   const S3 = { id: '4.03', out: { k: 'fn', lead: .5, dur: 1.15, fn: B1.expandFn(s3win, { pushA: .2, radius: 8 }) },   // the phone's screen opens up into the world
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1000, 460, 1100, .3], stars: 60 });
+      B1.ground(ctx, t, { glow: [1000, 460, 1100, .3], stars: 60 });
       const e = morphE(t), to = textOut(t);
       { const m = s3z(t); ctx.save(); B1.zoomAt(ctx, m.z, m.fx, m.fy); }
       // the transfer path (faint), the family's phone at its end
@@ -199,7 +199,7 @@ export default async function c04(Tm, R) {
   const Pj = K.geo(MAPBOX, [-170, -45, 180, 75]), pinAt = (t, k) => { const m = MAPPUSH(t), [x, y] = Pj(...PINS[k]); return [m.fx + (x - m.fx) * m.z, m.fy + (y - m.fy) * m.z]; };
   const S4 = { id: '4.05', out: { k: 'fn', lead: .5, dur: 1.15, fn: B1.irisFn((t) => { const [x, y] = pinAt(t, 'ke'); return [x, y, 14]; }, { k0: 1.25, pushA: .4 }) },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 480, 1100, .26], stars: 50 });
+      B1.ground(ctx, t, { glow: [960, 480, 1100, .26], stars: 50 });
       const m = MAPPUSH(t); ctx.save(); B1.zoomAt(ctx, m.z, m.fx, m.fy);
       K.worldMap(ctx, t, { box: MAPBOX, fill: rgba(NIGHT.d, .9), stroke: rgba(STEEL.base, .4) });
       const sv = span(t, tSV - .1, tSV + .5), dim = 1 - .45 * span(t, tKe - .2, tKe + .6), [sx, sy] = Pj(...PINS.sv);
@@ -237,7 +237,7 @@ export default async function c04(Tm, R) {
   const S6 = { id: '4.08', out: { k: 'fn', lead: .5, dur: 1.25, fn: (ctx, u, dA, dB) => {   // the plank carries: S7 slides it from under FLOOR into the long row
       dB(ctx); const a = 1 - sineIO(span(u, 0, .45)); if (a <= .003) return; ctx.save(); ctx.globalAlpha = a; dA(ctx); ctx.restore(); } },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [1100, 600, 1100, .36], stars: 50 });
+      B1.ground(ctx, t, { glow: [1100, 600, 1100, .36], stars: 50 });
       { const m = s6z(t); ctx.save(); B1.zoomAt(ctx, m.z, m.fx, m.fy); }
       caps(ctx, 'THE PLAN', PX, 214, span(t, tPlan - .1, tPlan + .4), { size: 26, col: GOLD.lit, align: 'center', spacing: .4 });
       const uF = span(t, tFind - .15, tFind + .6), uP = span(t, tPay - .15, tPay + .6), uL = span(t, tFloor - .15, tFloor + .6);
@@ -261,15 +261,20 @@ export default async function c04(Tm, R) {
   };
   // each figure rises once the sliding plank's left end has passed under it (sampled once: pure)
   const RISE = Array.from({ length: RN }, (_, i) => { for (let k = 0; k <= 240; k++) { const tt = t411 - .5 + k * 1.25 / 240; if (plankAt(tt).x0 <= rX(i) - 10) return Math.max(tt - .05, t411 - .1); } return t411 + .75; });   // not before the plan has faded
-  const S7 = { id: '4.11', out: { k: 'fn', lead: .55, dur: 1.3, fn: (ctx, u, dA, dB) => {   // the plank shrinks into card 3's plank sign (c05 draws the card)
-      dB(ctx); const e = quartIO(u), a = 1 - span(u, .55, .95); if (a <= .003) return; const [sx, sy, sw] = C05_SIGN, k = lerp(1, sw / (ROW.x1 - ROW.x0), e);
-      ctx.save(); ctx.globalAlpha = a; ctx.translate(lerp(960, sx, e), lerp(ROW.y, sy, e)); ctx.scale(k, k); ctx.translate(-960, -ROW.y); dA(ctx); ctx.restore(); } },
+  // the carrier into c05: the picture shrinks toward card 3's plank sign and is gone early (its ground must never show as a box); the plank
+  // itself (drawn here, not by S7, from the carrier's start) shrinks on into the sign (c05 draws the card)
+  const s7push = (ctx, t) => B1.push(ctx, t, t411, t501 + 1, { amt: .03, fx: 960, fy: 620 });   // = S7's push (its s.a, s.b)
+  const S7 = { id: '4.11', out: { k: 'fn', lead: .55, dur: 1.3, fn: (ctx, u, dA, dB, t) => {
+      dB(ctx); const e = quartIO(u), [sx, sy, sw] = C05_SIGN, k = lerp(1, sw / (ROW.x1 - ROW.x0), e);
+      const tr = () => { ctx.translate(lerp(960, sx, e), lerp(ROW.y, sy, e)); ctx.scale(k, k); ctx.translate(-960, -ROW.y); };
+      const a = 1 - sineIO(span(u, .05, .42)); if (a > .003) { ctx.save(); ctx.globalAlpha = a; tr(); dA(ctx); ctx.restore(); }
+      const pa = 1 - span(u, .8, 1); if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; tr(); s7push(ctx, t); K.plank(ctx, ROW.x0, ROW.x1, ROW.y, t, { u: 1, th: 18, dashed: .85, glow: 1.4 }); ctx.restore(); } } },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 640, 1100, .34], stars: 60 });
+      B1.ground(ctx, t, { glow: [960, 640, 1100, .34], stars: 60 });
       // the warm light: a low sun-glow behind the row (rises with the people)
       const wl = sineIO(span(t, t411 - .2, t411 + 1.4));
       if (wl > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(960, ROW.y - 70); ctx.scale(1, .5); ctx.fillStyle = K.rad(ctx, 0, 0, 1150, [[0, rgba(SUN.gold, .42 * wl)], [.4, rgba(SUN.deep, .2 * wl)], [1, rgba(SUN.deep, 0)]]); ctx.fillRect(-1300, -1300, 2600, 2600); ctx.restore(); }
-      ctx.save(); B1.push(ctx, t, s.a, s.b + 1, { amt: .03, fx: 960, fy: 620 });
+      ctx.save(); s7push(ctx, t);
       const pk = plankAt(t), look = .08 + .2 * sineIO(span(t, tWant - .2, tWant + .7)), land = sineIO(span(t, tOne - .25, tOne + .45));
       for (let i = 0; i < RN; i++) {
         const ri = expoOut(span(t, RISE[i], RISE[i] + .8)); if (ri <= 0) continue; const x = rX(i), h = rH(i), lit = i === RLIT;
@@ -281,7 +286,7 @@ export default async function c04(Tm, R) {
       }
       const lx = rX(RLIT);
       caps(ctx, 'THE ONE IN TEN', lx, ROW.y - rH(RLIT) - 46, land * (1 - span(t, tWant - .4, tWant)), { size: 20, col: GOLD.lit, align: 'center', spacing: .26 });
-      K.plank(ctx, pk.x0, pk.x1, pk.y, t, { u: 1, th: pk.th, dashed: .85, glow: pk.glow });
+      if (t < t501 - .55) K.plank(ctx, pk.x0, pk.x1, pk.y, t, { u: 1, th: pk.th, dashed: .85, glow: pk.glow });   // then the carrier draws it
       // the quiet subscribe light: a soft pill that lights once (no logo, no bell)
       const sb = span(t, tSub - .15, tSub + .45); if (sb > 0) { const g = .5 + .5 * Math.sin(Math.PI * span(t, tSub, tSub + 1.2)); ctx.save(); ctx.globalAlpha *= clamp(sb * 2);
         halo(ctx, 960, 318, 220, .3 * g, rgba(GOLD.lit, 1), GOLD.core); ctx.strokeStyle = rgba(GOLD.lit, .85); ctx.lineWidth = 2.5; ctx.fillStyle = rgba(P.night0, .55); ctx.beginPath(); ctx.roundRect(800, 282, 320, 72, 36); ctx.fill(); ctx.stroke(); ctx.restore();
