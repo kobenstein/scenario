@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 95 (from Film 81 / 90 / 79 v2) · cut the clip sound for build_vo.py / mix.py: <clips_dir>/<id>.mp4 (clips_cfg.json 'file', or any <id>*.mp4/.mov/.m4a/.wav)
+"""Film 97 (from Film 95 / 81 / 90 / 79 v2) · cut the clip sound for build_vo.py / mix.py: <clips_dir>/<id>.mp4 (clips_cfg.json 'file', or any <id>*.mp4/.mov/.m4a/.wav)
 -> <out_dir>/<id>.wav (48 kHz stereo) + <out_dir>/<id>.json {file, file_in_s, file_out_s} (the picture uses the same trim).
 Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
 the silent placeholders without moving any time. 'len' null: in/out from clips_cfg.json, null = automatic (first voiced 10-ms frame (-40 dBFS) - 0.15 s .. last voiced + 0.25 s).
@@ -7,11 +7,11 @@ A missing file is skipped: its slot stays a silent placeholder in build_vo.py. L
 usage: clips_wav.py <out_dir> [clips_dir]"""
 import json, os, subprocess, sys
 import numpy as np
-OUT = sys.argv[1].rstrip('/'); CLIPS = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get('F95CLIPSRC', '/tmp/claude-0/f95/clips')).rstrip('/')
+OUT = sys.argv[1].rstrip('/'); CLIPS = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get('F97CLIPSRC', '/tmp/claude-0/f97/clips')).rstrip('/')
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips_cfg.json')))
 os.makedirs(OUT, exist_ok=True)
 for cid, c in CFG.items():
-    if not cid.startswith('K'): continue
+    if not cid.startswith('C'): continue
     src = f"{CLIPS}/{c['file']}"
     if not os.path.exists(src):   # any file named <id>*.{mp4,mov,m4a,wav,mp3} in the clips dir
         import glob; g = sorted(sum((glob.glob(f"{CLIPS}/{cid}[-_.]*{e}") + glob.glob(f"{CLIPS}/{cid}{e}") + glob.glob(f"{CLIPS}/{cid}s{e}") for e in ('.mp4', '.mov', '.m4a', '.wav', '.mp3')), []))

@@ -1,59 +1,70 @@
 #!/usr/bin/env python3
-"""Film 95 'The Road to the Good 2050, Year by Year' · skript/vo-v3.txt -> segments.json (takes for ElevenLabs v4). Template: Film 81 make_segments.py.
-vo-v3 = one paragraph per line; [CLIP Kx: Name, id, times, "quote"] lines become QUOTE CARDS read by the narrator (same voice, quote words only, own take, 'card': 'Kx');
-vo-v3 has NO [MID-ROLL] markers: the three mid-roll questions (from skript/text-v3.md) are matched by MR_ENDS (end of the paragraph); such a paragraph closes its take
-and the next take gets >= 1.7 s of air (build_vo.py). Voice text = script text ('A.I.' as written, years spelled out). NEVER [softly]/[whispers]/[quietly]/[hushed].
-Sections = chapters of text-v3.md: H hook, 1 2027 kitchen table (K4), 2 2027 the net (K1, India, subscribe 1), 3 2028-2030, 4 2030 land/stake/control,
-5 2031-2035 (K5), 6 2036 the road next to ours (K2), 7 2038-2050 arrival + bill + steps + subscribe 2 + course + close.
-usage: make_segments.py [vo-v3.txt] [out segments.json]"""
-import json, os, re, sys
+"""Film 97 'Your Job in 2050 If We Get AI Right' · skript/vo-v6.txt -> segments.json (takes for ElevenLabs v4). Template: Film 95 make_segments.py.
+vo-v6 = one paragraph per line. ONE PARAGRAPH = ONE TAKE (a paragraph over MAXC chars is split at sentence ends), so a fact-check edit re-renders only its own take:
+every take carries 'key' = sha1(voice text + voice settings)[:10]; the mp3 lives in <work>/dl/vo-<key>.mp3 (fal_urls.txt: key url). A changed sentence = a new key = one
+missing take (render_missing.py lists exactly those). 'id' (t00, t01 ...) is only the running number for reading the logs.
+Markers: [CLIP Cx] quote -> clip slot (not voiced; build_vo.py lays the clip sound there, 0.9 s air around it) · [MID-ROLL] (own line) -> the take before it is a mid-roll
+question ('midroll', next take after MIDROLL_GAP) · [pause] -> 0.8 s of silence cut in at that word ('pauses' = word index after which the pause sits; at the paragraph end
+'pause_after'). Voice text = script text ('A.I.' as written, years spelled out), first take with [calm, conversational]. NEVER [softly]/[whispers]/[quietly]/[hushed].
+Sections = chapters of text-v6.md: H hook · 1 Musk + core line · 2 the timesheet · 3 no 1 fifth day (MR1, C3, subscribe 1) · 4 no 2 dropped at 52 (MR2) · 5 no 3 A.I. against you
+(C1, C6) · 6 no 4 the floor (MR3) · 7 Sandel (C5) · 8 price + path · 9 next 12 months, core line, subscribe 2, course, last line.
+usage: make_segments.py [vo-v6.txt] [out segments.json]"""
+import hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '../../skript/vo-v3.txt')
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '../../skript/vo-v6.txt')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
-SECS = [('H', 'This is the road'), ('1', "It's the assistant."), ('2', 'Still twenty twenty-seven.'), ('3', 'Twenty twenty-eight.'), ('4', 'Whoever owns the ground'),
-        ('5', 'Twenty thirty-one.'), ('6', 'Twenty thirty-six, on the road'), ('7', 'Back on our road.')]
-MR_ENDS = ('your work is worth less?', 'who ends up with your share?', "And what's on your bill?")
+VOICE = {'voice': 'akQnlreIUIoJxrTrosJj', 'stability': 0.3, 'similarity_boost': 0.75, 'seed': 4301}
+SECS = [('H', 'Your job in twenty fifty'), ('1', 'Elon Musk has'), ('2', 'That day comes in steps'), ('3', 'First no:'), ('4', 'The second no is harder'),
+        ('5', 'Right now, mostly'), ('6', 'Three lines.'), ('7', 'Harvard philosopher'), ('8', 'None of this is free'), ('9', 'In the next twelve months')]
 DEFAULT_TAG = 'calm, conversational'
-START_TAG = {}
-MAXC = 480
-SPLIT_BEFORE = ('This channel exists', 'Want to learn how', 'Freer. Not poorer. Not pushed aside.', 'Eight switches.', 'Who threw the switches?', 'Twenty fifty. A weeknight',
-                'Twenty twenty-nine.', 'Twenty thirty. Not a prophecy', 'Twenty thirty-two.', 'Twenty thirty-five.', 'India, New Year', 'Hold him to it.', "That's what expensive late",
-                'Infrastructure.', 'So it can be built')
-CLIP = re.compile(r'^\[CLIP\s+(K\d+):\s*([^,]+),\s*([^,]+),\s*([^,]+),\s*"(.*)"\]$')
+MAXC = 700
+CLIP = re.compile(r'^\[CLIP\s+(C\d+)\]\s*(.+)$')
+norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
+def key(text): return hashlib.sha1(json.dumps([text, VOICE], sort_keys=True).encode()).hexdigest()[:10]
+def sentences(p): return re.findall(r'.+?(?:[.?!]["”]?(?:\s+\[pause\])?(?=\s|$)|$)', p.strip())
 paras = [l.strip() for l in open(SRC, encoding='utf8').read().splitlines() if l.strip()]
-def voice_quote(q):
-    q = q.strip(); q = q[0].upper() + q[1:]
-    if q[-1] not in '.?!': q += '.'
-    return re.sub(r'\bAI\b', 'A.I.', q).replace('A.I..', 'A.I.')
-seg, n, si, sec, cur = [], 0, 0, None, []
-def flush():
-    global n, cur
-    if not cur: return
-    text = '\n\n'.join(cur); first = not seg
-    tag = DEFAULT_TAG if first else next((t for k, t in START_TAG.items() if text.startswith(k)), None)
-    seg.append({'id': f't{n:02d}', 'sec': sec, 'text': (f'[{tag}] ' if tag else '') + text, 'chars': len(text)}); n += 1; cur = []
+seg, si, sec = [], 0, None
+def take(raw):
+    raw = raw.strip(); first = not any('text' in s for s in seg)
+    toks, pauses, pause_after = [], [], False
+    for w in raw.split():
+        if w == '[pause]':
+            if toks: pauses.append(len(toks))
+            continue
+        if norm(w): toks.append(w)
+    if pauses and pauses[-1] == len(toks): pauses.pop(); pause_after = True
+    text = re.sub(r'\s+', ' ', raw.replace('[pause]', ' ')).strip()
+    vt = (f'[{DEFAULT_TAG}] ' if first else '') + text
+    s = {'id': f't{len(seg):02d}', 'key': key(vt), 'sec': sec, 'text': vt, 'chars': len(text)}
+    if pauses: s['pauses'] = pauses
+    if pause_after: s['pause_after'] = True
+    seg.append(s)
 for l in paras:
+    if l == '[MID-ROLL]':
+        assert seg and 'text' in seg[-1], 'MID-ROLL must follow a voiced paragraph'; seg[-1]['midroll'] = True; continue
+    if si < len(SECS) and l.startswith(SECS[si][1]): sec = SECS[si][0]; si += 1
     m = CLIP.match(l)
     if m:
-        flush(); k, who, yt, tm, q = m.groups(); vq = voice_quote(q)
-        seg.append({'id': f't{n:02d}', 'sec': sec, 'text': vq, 'chars': len(vq), 'card': k, 'speaker': who.strip(), 'source': f'{yt.strip()} {tm.strip()}', 'quote': q.strip()}); n += 1
-        continue
-    if si < len(SECS) and l.startswith(SECS[si][1]):
-        flush(); sec = SECS[si][0]; si += 1
-    elif cur and l.startswith(SPLIT_BEFORE): flush()
-    elif cur and sum(len(x) + 2 for x in cur) + len(l) > MAXC: flush()
-    cur.append(l)
-    if l.endswith(MR_ENDS):
-        flush(); seg[-1]['midroll'] = True
-flush()
-assert si == len(SECS), (si, SECS[si])
+        seg.append({'id': m.group(1), 'sec': sec, 'clip': True, 'quote': m.group(2).strip()}); continue
+    if len(l) <= MAXC: take(l); continue
+    cur = ''
+    for snt in sentences(l):
+        if cur and len(cur) + len(snt) > MAXC: take(cur); cur = ''
+        cur += ' ' + snt
+    take(cur)
+assert si == len(SECS), (si, SECS[si] if si < len(SECS) else None)
 for s in seg:
-    if s['text'].replace(f'[{DEFAULT_TAG}] ', '').startswith('This channel exists'): s['cta'] = True
-    if s['text'].startswith('Want to learn how'): s['course'] = True
+    if 'text' not in s: continue
+    t = s['text'].replace(f'[{DEFAULT_TAG}] ', '')
+    if t.startswith('This channel exists'): s['cta'] = True
+    if t.startswith('Want to learn how'): s['course'] = True
 assert sum(1 for s in seg if s.get('cta')) == 2, [s['id'] for s in seg if s.get('cta')]
+assert sum(1 for s in seg if s.get('course')) == 1
 assert sum(1 for s in seg if s.get('midroll')) == 3, [s['id'] for s in seg if s.get('midroll')]
-assert sum(1 for s in seg if s.get('card')) == 4
+assert [s['id'] for s in seg if s.get('clip')] == ['C3', 'C1', 'C6', 'C5'], [s['id'] for s in seg if s.get('clip')]
+assert len({s['key'] for s in seg if 'key' in s}) == sum(1 for s in seg if 'key' in s), 'duplicate take text'
 assert not re.search(r'\[(softly|whispers?|quietly|hushed)', json.dumps(seg)), 'forbidden tag'
 json.dump(seg, open(OUT, 'w'), indent=1, ensure_ascii=False)
-print(len(seg), 'takes;', sum(s.get('chars', 0) for s in seg), 'chars')
-for s in seg: print(s['id'], s['sec'], s['chars'], 'CTA' if s.get('cta') else '', 'MR' if s.get('midroll') else '', s.get('card', ''), s['text'][:80].replace('\n', ' / '))
+tk = [s for s in seg if 'text' in s]
+print(len(tk), 'takes;', sum(s['chars'] for s in tk), 'chars;', len(seg) - len(tk), 'clip slots')
+for s in seg: print(s['id'], s['sec'], s.get('key', ''), s.get('chars', ''), 'CTA' if s.get('cta') else '', 'COURSE' if s.get('course') else '', 'MR' if s.get('midroll') else '', 'P' + str(s.get('pauses', '')) if s.get('pauses') else '', 'P_END' if s.get('pause_after') else '', (s.get('text') or s.get('quote'))[:70])

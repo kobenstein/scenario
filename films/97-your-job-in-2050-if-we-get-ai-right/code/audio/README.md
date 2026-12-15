@@ -1,48 +1,81 @@
-# Film 95 · Ton (audio/)
+# Film 97 · Ton (audio/)
 
-Stimme ElevenLabs v4 (fal `elevenlabs/tts/eleven-v4`, Stimme akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301, keine Flüster-Tags, nur ein Regie-Tag `[calm, conversational]` am ersten Take), Musik Lyria 3.5 (ein Track je Kapitelblock, mystisch: Drones, Pads, Klavier, Glas; ohne Chor; Vocals-Stem per Demucs abgezogen), SFX nur aus der sfx-bibliothek (sparsam, kein Mirelo wegen Zeitdruck). Vorlage: Pipeline von #81.
+Voice: ElevenLabs v4 (fal `elevenlabs/tts/eleven-v4`, voice akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301, mp3_44100_192). No whisper tags. Only one direction tag, `[calm, conversational]`, on the first take. Music: Lyria 3.5 (`google/lyria-3.5`), one track per chapter block, mystical (drones, pads, piano, glass), no choir. The vocals stem is removed with Demucs (`fal-ai/demucs`). SFX come only from the sfx-bibliothek: sparse, and only in pauses between sentences. Template: the #95 pipeline.
 
-Ablauf: `make_segments.py` (skript/vo-v3.txt -> segments.json, 37 Takes; Mid-Roll-Fragen per Satzende erkannt, da vo-v3 keine Marker hat) -> Takes über fal (fal_urls.txt) -> `align_ps.py` (pocketsphinx, Wortzeiten) -> `check_takes.py` + Whisper (fal-ai/wizper) -> `build_vo.py` (timing.json, slots.json, vo_master.wav) -> `mix.py` (-14 LUFS) -> `subs.py` (ASS + SRT). Alles neu bauen: `bash rerun.sh` (Arbeitsdateien in /tmp/claude-0/f95/audio, nicht im Repo; `fetch_work.sh` holt sie von den fal-URLs).
+## Pipeline
+`make_segments.py` (skript/vo-v6.txt -> segments.json) -> takes via fal (fal_urls.txt: `key url`) -> `align_ps.py` (pocketsphinx, word times) -> `check_whisper.py` (fal-ai/wizper per take, whisper.json) + `check_takes.py` -> `clips_wav.py` -> `build_vo.py` (timing.json, slots.json, vo_master.wav) -> `clips_json.py` (clips.json) -> `mix.py` (-14 LUFS) -> `subs.py` (ASS + SRT) -> `checks.py`.
 
-## Stand (13.12.2026, ~12:30 UTC) · ECHTE CLIPS statt Zitatkarten
-Jakob will die Original-Clips (Ton + Bild) statt der vier Zitatkarten. Pipeline wie #81: `bash rerun.sh CLIPDIR` (CLIPDIR mit K4.mp4 K1.mp4 K5.mp4 K2.mp4; `none` = stumme Platzhalter K4 6,6 · K1 12,7 · K5 10,0 · K2 11,1 s).
-clips_wav.py (Ton ab 0, Ende automatisch: letzter Sprach-Frame + 0,25 s) -> build_vo.py (die Karten-Takes t03/t08/t21/t27 entfallen, jeder Slot = Clip-Ton, 0,9 s Luft davor/danach, alles danach rückt; Clip auf die Sprechlautheit der Stimme gebracht) -> clips_json.py (Untertitel-Cues mit den exakten Worten aus clips_cfg.json, per pocketsphinx auf den echten Schnitt ausgerichtet) -> mix.py -> subs.py. Finale nach /mnt nur, wenn alle vier Clips echt sind (F95OUT_FORCE=1). `QUOTE_CARDS=1` stellt die alten Erzähler-Karten wieder her.
-Bild: scenes/clips95.mjs (Clip-Shot vollformatig, Tag ORIGINAL FOOTAGE · QUELLE oben links, Bauchbinde NAME · ROLLE unten links über dem Untertitelband; der Clip öffnet sich aus der Namenskarte, am Ende Pull zurück in die nächste Szene); tools/final.sh CLIPDIR (Frames, Render, Mux, Untertitel brennen, Checks).
+Rebuild everything: `bash rerun.sh CLIPDIR`. CLIPDIR holds C3.mp4 C1.mp4 C6.mp4 C5.mp4 from branch `f97-clips`, at films/97-.../clips/. `bash rerun.sh none` builds with silent placeholders of C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s. Each slot takes the real clip's own length; everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen). The clip sound is set to the voice's speech level, with 0.9 s of air before and after each clip. Clip subtitles use the exact words from clips_cfg.json (from skript/clips.json), aligned on the real cut. Work files live in /tmp/claude-0/f97/audio, not in the repo; `fetch_work.sh` downloads them from the fal URLs. The finals go to /mnt/project-files/scenario/film-97-job-2050/audio/ only when all four clips are real, or with `F97OUT_FORCE=1`.
 
-Lauf mit den echten Clips (Branch f95-clips, clips-95.md): Dauer **699,58 s (11:39:18)**, letztes VO-Wort 683,58 s, Endkarte **684,58–699,58 s**. Mix -14,0 LUFS, True Peak -1,4 dBTP (m4a -14,0 / -1,2). Clip-Anteil 38,4 s = 5,5 % (tools/clip_check.py GRÜN).
+**Fact-check edits:** one paragraph of vo-v6 is one take. The take's `key` is a hash of its text plus the voice settings, and the mp3 is stored as `dl/vo-<key>.mp3`. When a sentence changes, its key changes, and `rerun.sh` stops with the message from `render_missing.py`, which prints the ready-made fal request. To fix it:
+1. Render only that take.
+2. Add `key url` to fal_urls.txt.
+3. Run wizper on the new take and add its transcript to whisper.json.
+4. Run `rerun.sh` again.
 
-## Mid-Roll-Zeitpunkte (Ende der Frage + 0,3 s; Studio m:ss:Frames @30 fps), echte Clips
-| Nr | Frage | Frage-Ende | Sekunden | Studio | Luft danach |
+Markers: `[MID-ROLL]` (the take before it ends with the question; the next take follows 1.7 s later) · `[pause]` (0.8 s of silence, cut in at that word) · `[CLIP Cx]` (a slot, not voiced).
+
+## Stand 15.12.2026 · Placeholder run (no real clips yet)
+Duration **640.35 s (10:40:11)**. Last VO word at 624.35 s. End screen **625.35–640.35 s (10:25:11–10:40:11, 15 s)**. These times move once the real clips are in.
+
+### Mid-rolls (end of the question + 0.3 s; studio m:ss:frames @30 fps)
+| No | Question | Question end | Seconds | Studio | Air after |
 |---|---|---|---|---|---|
-| 1 | What catches you on the day your work is worth less? | 127.55 | 127.85 | 2:07:25 | 1,78 s |
-| 2 | Otherwise, who ends up with your share? | 344.55 | 344.85 | 5:44:26 | 1,76 s |
-| 3 | So who throws them in time? And what's on your bill? | 552.97 | 553.27 | 9:13:08 | 1,77 s |
-(Platzhalter-Lauf zum Vergleich: 129.52 / 346.25 / 555.25 s, Dauer 701.56 s.)
+| 1 | So what does turn saved time into free time? | 147.41 | 147.71 | **2:27:21** | 1.81 s |
+| 2 | Who decides whether A.I. pushes you out at all? | 298.34 | 298.64 | **4:58:19** | 1.75 s |
+| 3 | …what if work is exactly what gives a life its worth? | 438.13 | 438.43 | **7:18:13** | 1.79 s |
+Gaps: 150.9 s and 139.8 s. The last mid-roll is 186.9 s before the end screen. None falls inside a clip or a subscribe call. In code: `T.MR(1..3)` = `midrolls[i].studio_time`.
 
-## Clips (echt)
-| ID | Sprecher | Slot | Dauer | Gain auf Stimmpegel | Quelle |
-|---|---|---|---|---|---|
-| K4 | Daron Acemoglu | 65.48–70.41 | 4.93 s | -1.9 dB | zAvOo4FrZMI 21:18.47–21:23.40 |
-| K1 | Alex Imas | 181.01–193.98 | 12.97 s | +3.0 dB | XIuZWuY_MB0 38:23.83–38:36.80 |
-| K5 | Mustafa Suleyman | 424.90–434.29 | 9.39 s | -5.4 dB | H43e72-2aAs 27:15.80–27:25.18 |
-| K2 | Nandan Nilekani | 526.23–537.36 | 11.14 s | -5.9 dB | xQSsRdryzQA 21:22.85–21:33.98 |
-Abo-Aufrufe t13 281.40–290.56, t34 658.32–668.72; Kurs-Satz 669.53–675.77. timing.json: Slots in `slots`/`clips` (kind `clip`, `T.clip('K4')`), `quotes` ist leer.
+### Clip slots (silent placeholders)
+| ID | Speaker | Slot (s) | Studio | Length |
+|---|---|---|---|---|
+| C3 | Juliet Schor | 163.50–169.80 | 2:43:15–2:49:24 | 6.3 s |
+| C1 | Daron Acemoglu | 313.07–321.07 | 5:13:02–5:21:02 | 8.0 s |
+| C6 | Duncan Crabtree-Ireland | 372.78–378.08 | 6:12:23–6:18:02 | 5.3 s |
+| C5 | Michael Sandel | 451.98–460.98 | 7:31:29–7:40:29 | 9.0 s |
+timing.json: `slots` / `clips` (kind `clip`, `T.clip('C3')`). `quotes` is empty.
 
-## Alter Stand (Zitatkarten, bis 13.12. vormittags)
-Dauer 693,89 s; Mid-Rolls 127.90 / 343.68 / 547.58 s; Karten K4 65.53–70.46, K1 181.15–192.81, K5 423.83–431.84, K2 523.86–531.67.
+### Other spans (timing.json)
+- Subscribe calls (`channel_calls`): t17 220.64–229.65 (3:40:19–3:49:20; "Then subscribe." from 228.81) and t46 593.18–602.03 (9:53:05–10:02:01; "Then subscribe." from 601.17).
+- Course line (`course_line`): 602.84–609.08 (10:02:25–10:09:02).
+- `sections` (one per take), `levels` (chapters H, 1–9), `words` (1423 words with s/e).
 
-## Sounddesign (sound_plan.json)
-Leitmotiv Weiche: lever_switch (Klick) nach „already on your kitchen table“ (49.2) und „help starts by itself“ (175.1). Weicher Boom an den drei Mid-Roll-Fragen. train_door nach „finds the door shut“ (505.5; library door.mp3 ist ein Dauerknarren, darum train_door). bulb nach „last villages get power“ (554.3), glass_hum nach „Not pushed aside“ (600.9), shimmer nach „Year by year“ (4.6) und dem letzten „Tonight.“ (678.1). Küchen-Bett sehr leise unter der 2050-Küchentisch-Szene (569.7–596.8). Alles in Satzpausen.
+## Sound design (sound_plan.json)
+- **Timesheet motif:** a soft stamp after each of the four lines: "no to the fifth day" 211.1, "no to being dropped" 291.1, "used against you" 388.6, "you'd rather leave" 426.6.
+- **Mid-rolls:** a soft boom after each of the three questions.
+- **Accents:** glass_hum after the first core line "afford to say no" (90.0). shimmer after "work you chose" (12.4) and after "Your Money in twenty fifty" (624.5, into the end screen).
+- **Bed:** a very quiet kitchen bed under the Monday-morning picture, at the start (4.4–12.9) and at the end (609.5–616.8).
 
-## Musik
-Lyria 3.5, music/prompts.json + music/cues.json, 3 s Überblendung. M2 und M3 v1 vom Lyria-Inhaltsfilter abgelehnt, v2 mit abstrakterer Stimmung. Vocals-Stems (Demucs) gegen den Track: M0 -37,3 dB, M1 -34,7, M2 -39,7, M3 -40,4, **M4 -21,1 dB (17 von 121 Frames, deutlichster Rest)**, M5 -36,3; alle abgezogen.
+## Music (music/prompts.json, music/cues.json)
+| Track | Chapters | Cue (time) |
+|---|---|---|
+| M0 | hook, Musk, timesheet | 0.0 |
+| M1 | line 1 | "First no" 112.0 |
+| M2 | lines 2+3 | 230.5 (the 141 s track is looped with a 3 s cross-fade, total 162 s) |
+| M3 | line 4 + Sandel | 389.3 |
+| M4 | price + path | 473.5 |
+| M5 | close | 539.5; fades out over the end screen |
 
-## Prüfungen
-- Takes: 37 (t00–t36), keiner fehlt. Pocketsphinx meldet viele CHECKs (bei dieser Stimme üblich); Gesamt-Whisper (fal-ai/wizper) über vo_only gegen das Skript gelesen: kein verlorener oder verdrehter Satz. Einzelprüfung t19 („Its price: speed.“ ist da), t17, t22.
-- Whisper-Abweichungen (Ohr-Check): „A.I. can make many things cheap“ (t17, Satzanfang) hört Whisper als „Eh, I can make“; „Hold him to it“ (t22) als „Hold into it“; „Nobel“ als „noble“; „Imas“ als „Ema“, „Nilekani“ als „Nilakani“, „Suleyman“ als „Suleiman“. „A.I.“ sonst überall als zwei Buchstaben.
-- Jahresmarken bekommen automatisch 0,3 s Atem (build_vo.py `year_breaths`); nach der Hook-Frage nur 0,5 s (text-v3: keine Pause).
-- Mix: -14,0 LUFS, True Peak -1,4 dBTP (m4a -14,0 LUFS / -1,1 dBTP), LRA 3,6.
-- Untertitel: ASS FontSize 19, Outline 1.4, MarginV 20, max. 34 Zeichen/Zeile (392 Cues), plus .srt; Jahre als Ziffern (2025–2050, 2060s, 1990), 100,000, AI.
+Every switch has a 3 s cross-fade, and no track was rejected by a content filter. Vocals stem level against the track: M0 -41.2 dB, M1 -42.3, **M2 -24.8**, M3 -40.5, **M4 -28.1**, **M5 -27.2**. All stems are subtracted.
 
-## Ohr-Abnahme
-t17 „A.I. can make“ (Satzanfang), t22 „Hold him to it“, K1 (Imas-Zitat mit „you know“ von der Erzählerstimme gelesen, 195 wpm, schnell), K2 (192 wpm), t35 Kurs-Satz (schnell), M4 (Vocals-Rest), SFX-Auswahl (ohne Hören gewählt).
+## Checks (checks.py, out/checks.txt): all PASS
+- Mid-rolls: MR1 2:27:21 ≥ 2:00 · gaps 2:31 / 2:20 (2–4 min) · last one 3:07 before the end screen (≥ 75 s) · none inside a clip or subscribe call.
+- End screen: 15 s, starting 1.0 s after the last word.
+- Mix: mix.wav -14.0 LUFS, true peak -1.4 dBTP, LRA 3.6 · mix.m4a -14.0 LUFS / -1.2 dBTP.
+- **Whisper word check of every take** (`check_whisper.py`, fal-ai/wizper, 45 takes): 37 match word for word. All 8 differences are homophones or spellings, with no word missing or swapped:
+  - t08 and t34 "box: hours" → "ours"
+  - t12 Schor → "Shor"
+  - t24 Nobel/Daron → "noble/Darren"
+  - t27 camper-van → "campervan"
+  - t27 and t42 **Hymer → "Huma"/"HIMA"**
+  - t28 dockworkers → "dock workers"
+  - t39 "A say slows" → "ASEI slows"
+- check_takes.py (pocketsphinx) flags many CHECKs. This is normal for this voice; Whisper is the reference.
+- Subtitles: 342 cues, at most 34 characters per line, ASS FontSize 19 / Outline 1.4 / MarginV 20 plus SRT. Numbers as digits (2027–2050, 10 to 20, 48, 40, 32-hour, 52, 55, 70,000, 62%, 12, 50s), AI.
+
+## Ear check
+- **Hymer** (t27, t42): the TTS likely says "Huma/Heema". The German pronunciation is close to "Hee-mer". If it sounds wrong, re-render the take with the IPA `/ˈhiːmɐ/`.
+- t39 "A say slows A.I. down": hard to follow aloud.
+- Music: M2/M4/M5 have the strongest vocals residue; M2 is looped.
+- SFX: chosen without listening.
+- The placeholders are silent, so the music sits 8 dB lower in those slots.

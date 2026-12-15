@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 95 (from Film 81 / 90 / 79 v2) · clips_cfg.json + timing.json + <clipwav>/<id>.wav -> clips.json (read by subs.py).
+"""Film 97 (from Film 95 / 81 / 90 / 79 v2) · clips_cfg.json + timing.json + <clipwav>/<id>.wav -> clips.json (read by subs.py).
 Subtitle cues for the clips: [seconds from the slot start, line <= 34 chars]. With the cut clip's wav each line starts on its first word, found by a pocketsphinx forced
 alignment of the cut against 'align' (one spelled line per cue, film 81/95); if the alignment fails, or the slot is still a silent placeholder, each line starts at its
 share of the characters across the voiced span (placeholder: 0.15 s .. slot end - 0.25 s), so the placeholder film already carries the clip subtitles.
@@ -7,7 +7,7 @@ usage: clips_json.py [audio_dir] [clipwav_dir]"""
 import json, os, subprocess, sys
 import numpy as np
 A = (sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))).rstrip('/') + '/'
-CW = (sys.argv[2] if len(sys.argv) > 2 else '/tmp/claude-0/f95/audio/clipwav').rstrip('/')
+CW = (sys.argv[2] if len(sys.argv) > 2 else '/tmp/claude-0/f97/audio/clipwav').rstrip('/')
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips_cfg.json'))); SLOT = {c['id']: c for c in json.load(open(A + 'timing.json'))['slots']}
 def align(f, text):
     """word start times (s) of text in the wav (pocketsphinx forced alignment, en-us); None if it fails"""
@@ -21,7 +21,7 @@ def align(f, text):
     except Exception as e: print('align failed', f, e); return None
 out = []
 for cid, c in CFG.items():
-    if not cid.startswith('K') or cid not in SLOT or not c.get('cues'): continue   # no wording yet -> no clip subtitle
+    if not cid.startswith('C') or cid not in SLOT or not c.get('cues'): continue   # no wording yet -> no clip subtitle
     s = SLOT[cid]; f = f'{CW}/{cid}.wav'
     if os.path.exists(f):
         x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-']), np.float32)
@@ -44,6 +44,6 @@ for cid, c in CFG.items():
     out.append({'id': cid, 'kind': 'clip', 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],
                 'transcript': c.get('transcript') or ' '.join(c['cues']), 'in': s['start'], 'out': s['end'], 'ampel': c.get('ampel'), 'einordnung': c.get('einordnung'), 'burned': False, 'offset': 0, 'fade_in': 0.01, 'fade_out': 0.06, 'gain_db': 0, 'cues': cues, 'cue_end': round(v1 + .2, 2)})
-json.dump({'_comment': 'Film 95 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].',
+json.dump({'_comment': 'Film 97 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].',
            'clips': out}, open(A + 'clips.json', 'w'), indent=1, ensure_ascii=False)
 print('clips.json:', [(c['id'], c['slot_start'], c['dur'], 'PLACEHOLDER' if c['placeholder'] else 'real') for c in out])

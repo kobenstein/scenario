@@ -1,134 +1,75 @@
 {
- "_comment": "Film 95 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "_comment": "Film 97 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
  "clips": [
   {
-   "id": "K4",
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Juliet Schor",
+   "role": "Economist and sociologist, Boston College",
+   "source": "No Small Endeavor, 2025-06-24 (rQSQHabx9EE 00:46:41.6-00:46:47.9)",
+   "url": "https://www.youtube.com/watch?v=rQSQHabx9EE&t=2801",
+   "src_start": "00:46:41.6",
+   "src_end": "00:46:47.9",
+   "lower_third": "JULIET SCHOR · ECONOMIST, BOSTON COLLEGE · ORIGINAL FOOTAGE",
+   "file": "C3.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 6.3,
+   "slot_start": 163.5,
+   "slot_end": 169.8,
+   "sec": "3",
+   "transcript": "And it turns out that the larger the worktime reduction, the bigger the well-being increase.",
+   "in": 163.5,
+   "out": 169.8,
+   "ampel": "gelb",
+   "einordnung": "Juliet Schor, who co-led the research, found a pattern.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "And it turns out that"
+    ],
+    [
+     1.54,
+     "the larger the worktime"
+    ],
+    [
+     3.07,
+     "reduction, the bigger"
+    ],
+    [
+     4.46,
+     "the well-being increase."
+    ]
+   ],
+   "cue_end": 6.25
+  },
+  {
+   "id": "C1",
    "kind": "clip",
    "speaker": "Daron Acemoglu",
-   "role": "MIT · Nobel Prize in Economics 2024",
-   "source": "Sinead Bovell, 3 Sep 2026 (zAvOo4FrZMI 00:21:17.9-00:21:24.5)",
-   "url": "https://www.youtube.com/watch?v=zAvOo4FrZMI",
-   "src_start": "00:21:17.9",
-   "src_end": "00:21:24.5",
+   "role": "Economist, MIT · Nobel Prize in Economics 2024",
+   "source": "MIT Stone Center on Inequality & Shaping Work, 2026-06-11 (09RhZ_X8G14 00:00:51.9-00:00:59.9)",
+   "url": "https://www.youtube.com/watch?v=09RhZ_X8G14&t=51",
+   "src_start": "00:00:51.9",
+   "src_end": "00:00:59.9",
    "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE",
-   "file": "K4.mp4",
-   "placeholder": false,
+   "file": "C1.mp4",
+   "placeholder": true,
    "fallback": false,
-   "dur": 4.93,
-   "slot_start": 65.48,
-   "slot_end": 70.41,
-   "sec": "1",
-   "transcript": "There isn't a single direction of AI. We have to shape that direction.",
-   "in": 65.48,
-   "out": 70.41,
-   "ampel": "gelb",
-   "einordnung": "Daron Acemoglu, Nobel economist, has nothing to sell here.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.0,
-     "There isn't a single"
-    ],
-    [
-     0.94,
-     "direction of AI."
-    ],
-    [
-     2.55,
-     "We have to shape that direction."
-    ]
-   ],
-   "cue_end": 4.88
-  },
-  {
-   "id": "K1",
-   "kind": "clip",
-   "speaker": "Alex Imas",
-   "role": "Director of AGI Economics, Google DeepMind",
-   "source": "Google DeepMind podcast with Hannah Fry, 3 Dec 2026 (XIuZWuY_MB0 00:38:23.9-00:38:36.6)",
-   "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0",
-   "src_start": "00:38:23.9",
-   "src_end": "00:38:36.6",
-   "lower_third": "ALEX IMAS · DIRECTOR OF AGI ECONOMICS, GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
-   "file": "K1.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 12.971,
-   "slot_start": 181.01,
-   "slot_end": 193.981,
-   "sec": "2",
-   "transcript": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this.",
-   "in": 181.01,
-   "out": 193.981,
-   "ampel": "grün",
-   "einordnung": "Alex Imas studies this at Google DeepMind, which builds these machines.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.06,
-     "And the issue is that we need"
-    ],
-    [
-     1.93,
-     "to start thinking about those"
-    ],
-    [
-     4.01,
-     "now, not later, when, you know,"
-    ],
-    [
-     6.75,
-     "we're caught in a scenario"
-    ],
-    [
-     8.55,
-     "where lots of disruption"
-    ],
-    [
-     9.82,
-     "is happening and we don't have"
-    ],
-    [
-     11.22,
-     "the infrastructure"
-    ],
-    [
-     11.88,
-     "to implement this."
-    ]
-   ],
-   "cue_end": 12.93
-  },
-  {
-   "id": "K5",
-   "kind": "clip",
-   "speaker": "Mustafa Suleyman",
-   "role": "CEO, Microsoft AI",
-   "source": "Yuval Noah Harari channel, 18 Nov 2026 (H43e72-2aAs 00:27:16.1-00:27:26.1)",
-   "url": "https://www.youtube.com/watch?v=H43e72-2aAs",
-   "src_start": "00:27:16.1",
-   "src_end": "00:27:26.1",
-   "lower_third": "MUSTAFA SULEYMAN · CEO, MICROSOFT AI · ORIGINAL FOOTAGE",
-   "file": "K5.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 9.387,
-   "slot_start": 424.901,
-   "slot_end": 434.288,
+   "dur": 8.0,
+   "slot_start": 313.07,
+   "slot_end": 321.07,
    "sec": "5",
-   "transcript": "The test of technology is, does it in aggregate improve human well-being and reduce suffering? And can we measure that?",
-   "in": 424.901,
-   "out": 434.288,
-   "ampel": "gelb",
-   "einordnung": "But is money the test? Mustafa Suleyman, Microsoft's A.I. chief, has plenty to sell, yet names the right one.",
+   "transcript": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model.",
+   "in": 313.07,
+   "out": 321.07,
+   "ampel": "grün",
+   "einordnung": "Nobel economist Daron Acemoglu has studied why the biggest of them rarely build tools that make workers more capable.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -136,50 +77,50 @@
    "gain_db": 0,
    "cues": [
     [
-     0.1,
-     "The test of technology is,"
+     0.15,
+     "Creating tools that are"
     ],
     [
-     2.83,
-     "does it in aggregate"
+     1.71,
+     "complementary to workers,"
     ],
     [
-     4.6,
-     "improve human well-being"
+     3.41,
+     "which requires a long journey,"
     ],
     [
-     6.44,
-     "and reduce suffering?"
+     5.44,
+     "isn't part of"
     ],
     [
-     7.87,
-     "And can we measure that?"
+     6.32,
+     "their business model."
     ]
    ],
-   "cue_end": 9.54
+   "cue_end": 7.95
   },
   {
-   "id": "K2",
+   "id": "C6",
    "kind": "clip",
-   "speaker": "Nandan Nilekani",
-   "role": "Co-founder of Infosys · Architect of Aadhaar",
-   "source": "Observer Research Foundation, Raisina Dialogue, 16 Mar 2026 (xQSsRdryzQA 00:21:22.9-00:21:34.0)",
-   "url": "https://www.youtube.com/watch?v=xQSsRdryzQA",
-   "src_start": "00:21:22.9",
-   "src_end": "00:21:34.0",
-   "lower_third": "NANDAN NILEKANI · CO-FOUNDER OF INFOSYS · ARCHITECT OF AADHAAR · ORIGINAL FOOTAGE",
-   "file": "K2.mp4",
-   "placeholder": false,
+   "speaker": "Duncan Crabtree-Ireland",
+   "role": "National Executive Director & Chief Negotiator, SAG-AFTRA",
+   "source": "SAG-AFTRA, 2026-06-15 (KXVtdOq-WWk 00:12:12.7-00:12:18.0)",
+   "url": "https://www.youtube.com/watch?v=KXVtdOq-WWk&t=732",
+   "src_start": "00:12:12.7",
+   "src_end": "00:12:18.0",
+   "lower_third": "DUNCAN CRABTREE-IRELAND · CHIEF NEGOTIATOR, SAG-AFTRA · ORIGINAL FOOTAGE",
+   "file": "C6.mp4",
+   "placeholder": true,
    "fallback": false,
-   "dur": 11.136,
-   "slot_start": 526.228,
-   "slot_end": 537.364,
-   "sec": "6",
-   "transcript": "We have to bring AI to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash.",
-   "in": 526.228,
-   "out": 537.364,
-   "ampel": "gelb",
-   "einordnung": "Nandan Nilekani built India's digital identity system. Asked about one lab's clash with the American military, he answered more broadly.",
+   "dur": 5.3,
+   "slot_start": 372.78,
+   "slot_end": 378.08,
+   "sec": "5",
+   "transcript": "And when workers have power, technology can be governed differently.",
+   "in": 372.78,
+   "out": 378.08,
+   "ampel": "grün",
+   "einordnung": "Duncan Crabtree-Ireland, chief negotiator for the actors' union, put it in one line.",
    "burned": false,
    "offset": 0,
    "fade_in": 0.01,
@@ -187,27 +128,74 @@
    "gain_db": 0,
    "cues": [
     [
-     0.0,
-     "We have to bring AI to a place"
+     0.15,
+     "And when workers have power,"
     ],
     [
-     3.16,
-     "where it's benefiting people."
+     2.23,
+     "technology can be"
     ],
     [
-     6.2,
-     "And if you don't do that,"
-    ],
-    [
-     7.99,
-     "sooner or later there'll be"
-    ],
-    [
-     10.22,
-     "a backlash."
+     3.49,
+     "governed differently."
     ]
    ],
-   "cue_end": 11.27
+   "cue_end": 5.25
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "Michael Sandel",
+   "role": "Political philosopher, Harvard",
+   "source": "LSE School of Public Policy, 2020-09-11 (wQ7ZRuE3CH4 00:00:01.3-00:00:10.3)",
+   "url": "https://www.youtube.com/watch?v=wQ7ZRuE3CH4",
+   "src_start": "00:00:01.3",
+   "src_end": "00:00:10.3",
+   "lower_third": "MICHAEL SANDEL · POLITICAL PHILOSOPHER, HARVARD · ORIGINAL FOOTAGE",
+   "file": "C5.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 9.0,
+   "slot_start": 451.98,
+   "slot_end": 460.98,
+   "sec": "7",
+   "transcript": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work.",
+   "in": 451.98,
+   "out": 460.98,
+   "ampel": "grün",
+   "einordnung": "Harvard philosopher Michael Sandel says work isn't just how we earn a living. Here he is, in twenty twenty.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "In my new book,"
+    ],
+    [
+     1.1,
+     "The Tyranny of Merit:"
+    ],
+    [
+     2.43,
+     "What's Become of the Common Good?"
+    ],
+    [
+     4.51,
+     "I suggest that we need"
+    ],
+    [
+     5.9,
+     "to put a greater focus"
+    ],
+    [
+     7.3,
+     "on the dignity of work."
+    ]
+   ],
+   "cue_end": 8.95
   }
  ]
 }

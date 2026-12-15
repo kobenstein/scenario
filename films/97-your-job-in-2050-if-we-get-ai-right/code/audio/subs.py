@@ -2,13 +2,17 @@
 """timing.json -> subtitles.srt + subtitles.ass (one line, bottom, phrase by phrase).
 usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters.
-Film 95 (from 81 / 90 / 79 v2): the interview clips K4/K1/K5/K2 get the speaker's exact words from clips.json (clips_cfg.json cues); plain Inter, cream (#F3EFE2); the clips (C1 · C2 · C5) from clips.json cues (clips_json.py; spread over the slot while it is a placeholder, aligned on the real cut) (wording checked by transcription of the cut,
+Film 97 (from 95 / 81 / 90 / 79 v2): the interview clips C3/C1/C6/C5 get the speaker's exact words from clips.json (clips_cfg.json cues); plain Inter, cream (#F3EFE2); the clips from clips.json cues (clips_json.py; spread over the slot while it is a placeholder, aligned on the real cut) (wording checked by transcription of the cut,
 cue times from a forced alignment of the cut clip, clips_json.py); figures as digits. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
 # spoken numbers -> digits (longest patterns first: merge() takes the first pattern that matches at a word)
-NUM = [('twenty twenty-one', '2021'), ('twenty twenty-two', '2022'), ('twenty twenty-three', '2023'), ('twenty twenty-four', '2024'), ('twenty twenty-five', '2025'), ('twenty twenty-six', '2026'), ('twenty twenty-seven', '2027'), ('twenty twenty-eight', '2028'), ('twenty twenty-nine', '2029'), ('twenty thirty-one', '2031'), ('twenty thirty-two', '2032'), ('twenty thirty-three', '2033'), ('twenty thirty-four', '2034'), ('twenty thirty-five', '2035'), ('twenty thirty-six', '2036'), ('twenty thirty-seven', '2037'), ('twenty thirty-eight', '2038'), ('twenty thirty-nine', '2039'), ('twenty forty-one', '2041'), ('twenty forty-two', '2042'), ('twenty forty-three', '2043'), ('twenty forty-four', '2044'), ('twenty forty-five', '2045'), ('twenty forty-six', '2046'), ('twenty forty-seven', '2047'), ('twenty forty-eight', '2048'), ('twenty forty-nine', '2049'), ('twenty fifty-one', '2051'), ('twenty fifty-two', '2052'), ('twenty fifty-three', '2053'), ('twenty fifty-four', '2054'), ('twenty fifty-five', '2055'), ('twenty fifty-six', '2056'), ('twenty fifty-seven', '2057'), ('twenty fifty-eight', '2058'), ('twenty fifty-nine', '2059'), ('twenty twenty', '2020'), ('twenty thirty', '2030'), ('twenty forty', '2040'), ('twenty fifty', '2050'), ('twenty sixties', '2060s'), ('nineteen ninety', '1990'), ('a hundred thousand', '100,000'), ('A\\.I\\.', 'AI')]   # film 95: years spoken as words for the voice -> digits (2027, 2050, the 2060s, 1990), 100,000 riders, 'A.I.' -> 'AI'
+NUM = [('twenty twenty-seven', '2027'), ('twenty thirty-five', '2035'), ('twenty twenty', '2020'), ('twenty thirty', '2030'), ('twenty forty', '2040'), ('twenty fifty', '2050'),
+       ('ten to twenty', '10 to 20'), ('sixty-two percent', '62%'), ('seventy thousand', '70,000'), ('thirty-two-hour', '32-hour'), ('forty-eight', '48'), ('thirty-two', '32'),
+       ('fifty-two', '52'), ('fifty-five', '55'), ('twelve', '12'), ('fifties', '50s'), ('forty', '40'), ('fifty', '50'), ("A\\.I\\.'s", "AI's"), ('A\\.I\\.', 'AI')]
+# film 97: years spoken as words for the voice -> digits (2027 ... 2050), ages and hours as digits (52, 55, 40 -> 32, the 32-hour week, your 50s), 62%, 70,000; 'A.I.' -> 'AI'.
+# Small counts stay words (four empty lines, six countries, one in three, two years, a quarter) like the channel standard.
 def fix(s):
     for a, b in NUM: s = re.sub(r'\b' + a + r'\b', b, s, flags=re.I)
     return s
@@ -57,7 +61,7 @@ for i, w in enumerate(W):
     cur.append(w); nxt = W[i + 1] if i + 1 < len(W) else None
     if not nxt or re.search(r'[.?!]["”]?$', w['w']) or nxt['s'] - w['e'] > .6 or nxt['sec'] != w['sec']: sents.append(cur); cur = []
 cues = [[c[0]['s'], c[-1]['e'], fix(' '.join(x['w'] for x in c))] for snt in sents for c in pieces(snt)]
-# clip slots C2 · C1 · C3 · C4: real wording (clips_cfg.json cues, checked with Whisper) with phrase times (clips.json "cues", seconds from the slot start).
+# clip slots C3 · C1 · C6 · C5: real wording (clips_cfg.json cues, checked with Whisper) with phrase times (clips.json "cues", seconds from the slot start).
 import os
 CL = json.load(open(A + 'clips.json')) if os.path.exists(A + 'clips.json') else {}
 if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips']}   # clip-schritt.md list form

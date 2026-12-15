@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Film 95 (from Film 81 / 90 / 79 / 63 / 66) · forced alignment of the ElevenLabs takes with pocketsphinx (offline; fal Whisper results can't be written to disk by the MCP tools).
-segments.json + <dl>/vo-<id>.mp3 -> <dl>/vo-<id>.json {words:[[w,start,end]]} with the SCRIPT's words (tags removed, hyphenated words stay ONE word, 'robot-built').
+"""Film 97 (from Film 95 / 81 / 90 / 79 / 63 / 66) · forced alignment of the ElevenLabs takes with pocketsphinx (offline; fal Whisper results can't be written to disk by the MCP tools).
+segments.json + <dl>/vo-<key>.mp3 -> <dl>/vo-<key>.json (key = hash of the take text, make_segments.py) {words:[[w,start,end]]} with the SCRIPT's words (tags removed, hyphenated words stay ONE word, 'robot-built').
 The alignment runs on sub-tokens (split at hyphens); OOV names get ARPAbet pronunciations below. Phones are placed by the Viterbi forced alignment of the
 CMU en-us model (10 ms frames); pocketsphinx drops pauses into <sil> entries: word times are the voiced spans. Word end < next start in a gap.
-usage: align_ps.py <audio_dir> <dl_dir> [take ids...]"""
+usage: align_ps.py <audio_dir> <dl_dir> [take ids or keys...]   (no ids: only takes without a json yet)"""
 import json, re, subprocess, sys
 import numpy as np
 from pocketsphinx import Decoder, Config, get_model_path
@@ -20,22 +20,25 @@ EXTRA = {'elon': 'IY L AA N', 'waitlist': 'W EY T L IH S T', 'superintelligence'
          'servicenow': 'S ER V IH S N AW',
          # film 95
          'acemoglu': 'AA JH EH M OW L UW', "assistant's": 'AH S IH S T AH N T S', 'daron': 'D AA R AH N', 'deepmind': 'D IY P M AY N D', 'imas': 'IY M AA S',
-         'karnataka': 'K AA R N AA T AH K AH', 'nandan': 'N AH N D AH N', 'nilekani': 'N IH L EH K AA N IY', 'weeknight': 'W IY K N AY T'}
-SUBST = {'ai': 'a_i', 'mit': 'm_i_t'}   # spelled 'A.I.' (cmudict reads 'ai' as a word)
+         'karnataka': 'K AA R N AA T AH K AH', 'nandan': 'N AH N D AH N', 'nilekani': 'N IH L EH K AA N IY', 'weeknight': 'W IY K N AY T',
+         # film 97
+         'a_i_s': 'EY AY Z', "hymer's": 'HH AY M ER Z', 'timesheet': 'T AY M SH IY T'}
+SUBST = {'ai': 'a_i', "ai's": 'a_i_s', 'mit': 'm_i_t'}   # spelled 'A.I.' (cmudict reads 'ai' as a word)
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 import os
-segs = [s for s in json.load(open(f'{A}/segments.json')) if 'text' in s and os.path.exists(f"{DL}/vo-{s['id']}.mp3")]   # a take without an mp3 (t03: declined by the content filter) is skipped
+segs = [s for s in json.load(open(f'{A}/segments.json')) if s.get('key') and os.path.exists(f"{DL}/vo-{s['key']}.mp3")]   # a take without an mp3 (not rendered yet) is skipped
 cfg = Config(hmm=get_model_path('en-us/en-us'), dict=get_model_path('en-us/cmudict-en-us.dict'), lm=None, loglevel='FATAL')
 dec = Decoder(cfg)
 for w, p in EXTRA.items(): dec.add_word(w, p, False)
 for s in segs:
-    if only and s['id'] not in only: continue
+    if only and s['id'] not in only and s['key'] not in only: continue
+    if not only and os.path.exists(f"{DL}/vo-{s['key']}.json"): continue   # already aligned (the key changes when the text changes)
     toks = [w for w in re.sub(r'\[[^\]]*\]', ' ', s['text']).split() if norm(w)]   # script words (hyphens kept)
     sub = []   # (token index, normalised sub-token)
     for i, w in enumerate(toks):
         for p in w.split('-'):
             if norm(p): sub.append((i, SUBST.get(norm(p), norm(p))))
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f"{DL}/vo-{s['id']}.mp3", '-f', 's16le', '-ac', '1', '-ar', '16000', '-'])
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f"{DL}/vo-{s['key']}.mp3", '-f', 's16le', '-ac', '1', '-ar', '16000', '-'])
     dec.set_align_text(' '.join(p for _, p in sub))
     dec.start_utt(); dec.process_raw(raw, full_utt=True); dec.end_utt()
     seg = [(x.word, x.start_frame / 100, (x.end_frame + 1) / 100) for x in dec.seg() if x.word not in ('<s>', '</s>', '<sil>', '[NOISE]', '++NOISE++')]
@@ -61,5 +64,5 @@ for s in segs:
         for a, b in runs:
             if a - .005 <= w[1] < b - .005: w[1] = round(min(b, w[2] - .05), 3)   # starts inside a pause -> after it
             if a + .005 < w[2] <= b + .005: w[2] = round(max(a, w[1] + .05), 3)   # ends inside a pause -> before it
-    json.dump({'words': words}, open(f"{DL}/vo-{s['id']}.json", 'w'))
+    json.dump({'words': words}, open(f"{DL}/vo-{s['key']}.json", 'w'))
     print(s['id'], len(words), 'words, voice', words[0][1], '-', words[-1][2])

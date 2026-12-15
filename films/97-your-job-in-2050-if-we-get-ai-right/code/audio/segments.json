@@ -1,246 +1,366 @@
 [
  {
   "id": "t00",
+  "key": "17f965d23c",
   "sec": "H",
-  "text": "[calm, conversational] This is the road to the good twenty fifty. Year by year.\n\nAt the end of that road is a street. Yours. Superintelligence has arrived, machines do the hard work, and the people who live there are better off for it. Freer. Not poorer. Not pushed aside.\n\nNothing guarantees that street. Between here and there lie eight switches: decisions that are cheap to make early, and expensive to make late.\n\nSo in which year is your twenty fifty decided?",
-  "chars": 441
+  "text": "[calm, conversational] Your job in twenty fifty, if we get A.I. right. Monday morning. Your rent is paid, whether you work or not. You go in anyway. Because this is work you chose.",
+  "chars": 157
  },
  {
   "id": "t01",
+  "key": "d87a895830",
   "sec": "H",
-  "text": "Not in twenty fifty. Not in the forties. The switches come up within the next decade. The first, in twenty twenty-seven.\n\nAnd no machine can throw a single one. A city council can. A parliament can. You can: the first is already on your kitchen table.",
-  "chars": 251
+  "text": "That choice is being decided right now, because A.I. is already saving people hours at work.",
+  "chars": 92
  },
  {
   "id": "t02",
-  "sec": "1",
-  "text": "It's the assistant. The A.I. your family already asks for homework, for advice, for company. The switch is one question: who it works for.\n\nDaron Acemoglu, Nobel economist, has nothing to sell here.",
-  "chars": 198
+  "key": "e741eb74b4",
+  "sec": "H",
+  "text": "So what would it take for work to become something you choose?",
+  "chars": 62
  },
  {
   "id": "t03",
-  "sec": "1",
-  "text": "There isn't a single direction of A.I. We have to shape that direction.",
-  "chars": 71,
-  "card": "K4",
-  "speaker": "Daron Acemoglu",
-  "source": "zAvOo4FrZMI 00:21:17.9–00:21:24.5",
-  "quote": "There isn't a single direction of AI. We have to shape that direction."
+  "key": "c0215901ef",
+  "sec": "H",
+  "text": "So far, it's heading the other way. People who use A.I. at work are working longer days, not shorter. Up to an hour and a half longer.",
+  "chars": 134
  },
  {
   "id": "t04",
-  "sec": "1",
-  "text": "So it can be built to help you, then let you go. Or to live off your hours, and keep you talking. In twenty twenty-six, ChatGPT began testing ads. Social media made that choice once. We still live with it.\n\nWho throws it? You, tonight, in the settings. Or one country, alone, the way Australia set an age limit for those platforms.\n\nThe rule: no ads in a conversation where people open up. And the user sets the goal. Not the company. Not the state.",
-  "chars": 449
+  "key": "09a2afa8c1",
+  "sec": "H",
+  "text": "But how long you work isn't up to the machines. Germans and Americans use the same technology. Germans work far fewer hours. Same machines. Different deals.",
+  "chars": 156
  },
  {
   "id": "t05",
-  "sec": "1",
-  "text": "It costs taxpayers almost nothing. It costs business models that live on screen time. And if free turns into a subscription, the poorest pay first.\n\nEvery switch has a price tag. Together they make one bill. Part of it is yours.\n\nBut an honest assistant doesn't pay the rent. What catches you on the day your work is worth less?",
-  "chars": 328,
-  "midroll": true
+  "key": "7ef41fba2b",
+  "sec": "H",
+  "text": "So the future of your job isn't a forecast. It's a negotiation. And what's on the table isn't just your hours. It's whether you can ever say no to work at all.",
+  "chars": 159
  },
  {
   "id": "t06",
-  "sec": "2",
-  "text": "Still twenty twenty-seven. A bigger table: your country's labor law.\n\nFor now, the job numbers look calm. But the firms now citing A.I. for cuts aren't just tech companies. They make consumer goods. They sell insurance.\n\nThe first sign is quieter than mass unemployment: a door that stops opening. Fewer first jobs in exposed fields. A net that watches only unemployment never notices.",
-  "chars": 385
+  "key": "d92a568bee",
+  "sec": "1",
+  "text": "Elon Musk has a simpler answer. His companies build A.I. and robots, and he promises that in ten to twenty years, work will be optional. A man selling robots has every reason to promise that. And he's mixing up two things. Machines can make work unnecessary. They can't make it optional. Optional means you can say no, and not fall. A robot that can do your job doesn't pay your rent.",
+  "chars": 384,
+  "pauses": [
+   60
+  ]
  },
  {
   "id": "t07",
-  "sec": "2",
-  "text": "So the second switch: a net that switches itself on. Three gauges go into the law as triggers: first jobs, wages in exposed fields, and the share of income paid as wages. When one crosses its line, help starts by itself.\n\nAlex Imas studies this at Google DeepMind, which builds these machines.",
-  "chars": 293
+  "key": "ee77e45aa1",
+  "sec": "1",
+  "text": "Work becomes a choice the day you can afford to say no.",
+  "chars": 55
  },
  {
   "id": "t08",
+  "key": "96d91d6311",
   "sec": "2",
-  "text": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this.",
-  "chars": 212,
-  "card": "K1",
-  "speaker": "Alex Imas",
-  "source": "XIuZWuY_MB0 00:38:23.9–00:38:36.6",
-  "quote": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this."
+  "text": "That day comes in steps. Picture your timesheet for twenty fifty. Four empty lines, each one a no you can afford. And at the bottom, a box: hours. When can that box say: your choice? The first three already exist somewhere on Earth. The fourth is still being fought over.",
+  "chars": 271
  },
  {
   "id": "t09",
-  "sec": "2",
-  "text": "Infrastructure. You can't weave a net while people are falling.\n\nIt's the heaviest price tag on the road: an income while people retrain. Taxes on what machines earn probably won't arrive before the thirties. Until then, budgets and contributions pay. Yours.",
-  "chars": 258
+  "key": "b6dc3d6ef3",
+  "sec": "3",
+  "text": "First no: no to the fifth day. Does a shorter week come by itself? Belgium gave workers the right to ask for a four-day week. Fewer than one in a hundred took it up. It meant the same hours, squeezed into four longer days.",
+  "chars": 222,
+  "pauses": [
+   34
+  ]
  },
  {
   "id": "t10",
-  "sec": "2",
-  "text": "So why build it before the damage shows? Some economists expect a slower upheaval than the labs promise. Then the triggers stay quiet, and the net costs almost nothing. If the wave comes, it's there. Insurance, not a forecast.\n\nAnd who builds such a net? Not always a parliament.",
-  "chars": 279
+  "key": "dd8c18c08f",
+  "sec": "3",
+  "text": "That hour and a half comes from tracking software: a link, not proof. But a large Danish study points the same way. A.I. saved people time, and nothing measurable reached their hours or their pay.",
+  "chars": 196
  },
  {
   "id": "t11",
-  "sec": "2",
-  "text": "India, New Year's Eve, twenty twenty-five. Delivery riders across the country switch off their apps; their unions count well over a hundred thousand. Among their demands: social security.\n\nIn Karnataka, a state law already gives riders seats on a welfare board, funded by a small levy on every payout. Since October, a national board puts their unions next to the platforms.",
-  "chars": 374
+  "key": "4e07d80082",
+  "sec": "3",
+  "text": "So what does turn saved time into free time?",
+  "chars": 44,
+  "midroll": true
  },
  {
   "id": "t12",
-  "sec": "2",
-  "text": "The big delivery apps are fighting the law in court. Whether money reaches riders is still open. But they organized, while the platforms still needed them.\n\nYou know the objection: the powerful never share. Sharing happened where sharing was necessary. Our job: rules that keep it necessary.",
-  "chars": 291
+  "key": "3614a7cf51",
+  "sec": "3",
+  "text": "Cutting the hours on purpose. In the biggest study yet, companies in six countries did. Burnout fell. Satisfaction rose. Juliet Schor, who co-led the research, found a pattern.",
+  "chars": 176
  },
  {
-  "id": "t13",
-  "sec": "2",
-  "text": "This channel exists for one reason: so that superintelligence goes well for everybody, not just a few. Want that too? Then subscribe.",
-  "chars": 133,
-  "cta": true
+  "id": "C3",
+  "sec": "3",
+  "clip": true,
+  "quote": "And it turns out that the larger the worktime reduction, the bigger the well-being increase."
  },
  {
   "id": "t14",
+  "key": "03e0a962c8",
   "sec": "3",
-  "text": "Twenty twenty-eight. In this telling, the A.I. bubble bursts. Funds built on A.I. shares shrink. The kitchen-table rule and the net still stand. Neither needs A.I. profits.",
-  "chars": 172
+  "text": "Mexico is doing it for a whole country: from forty-eight hours a week to forty, step by step, without cutting pay. It's in the constitution.",
+  "chars": 140
  },
  {
   "id": "t15",
+  "key": "9e88dab18f",
   "sec": "3",
-  "text": "Twenty twenty-nine. Share prices fell; the machines kept improving. Now they do much of the desk work, and first jobs drop below the line. Nothing dramatic happens. The net switches on. Maybe it's your desk: you get an income while you retrain. Is that transition brutal? In places, yes. How brutal depends on how late the net is.",
-  "chars": 330
+  "text": "Even OpenAI, the company behind ChatGPT, has proposed testing a thirty-two-hour week at full pay. If output holds, the saved hours become a permanent shorter week, or extra paid time off. A company selling A.I. would say that. But it's in writing.",
+  "chars": 247
  },
  {
   "id": "t16",
+  "key": "ad3152de2f",
   "sec": "3",
-  "text": "Twenty thirty. Not a prophecy. A deadline. A share of what the machines earn, for everyone, comes into view. But one switch must come before any payout. Otherwise, who ends up with your share?",
-  "chars": 192,
-  "midroll": true
+  "text": "So it takes a deal: a law or a contract that turns the hours A.I. saves into a shorter week, at full pay. First line on your timesheet: no to the fifth day. Forty becomes thirty-two. But that's the first step, not the goal. A shorter week is still a week you can't say no to.",
+  "chars": 275,
+  "pauses": [
+   36
+  ]
  },
  {
   "id": "t17",
-  "sec": "4",
-  "text": "Whoever owns the ground under your home. A.I. can make many things cheap. It can't make land.\n\nPay every household a monthly sum, change nothing else, and much of it can end up in the rent.\n\nSo: land before dividend. Tax the land, not the house. One German state already does, and the country's top tax court upheld it.",
-  "chars": 319
- },
- {
-  "id": "t18",
-  "sec": "4",
-  "text": "Its price: owners of expensive, idle land pay. So does a widow in a paid-off house, unless her bill waits until it's sold. Homeowners vote: this switch can cost an election.\n\nFirst step: one council vote to lease the town's land, never sell it.\n\nThen write the share into law: public money in a data center buys the public a stake and a vote. It pays only what's there, never what was promised.",
-  "chars": 394
- },
- {
-  "id": "t19",
-  "sec": "4",
-  "text": "But a stake means little if one company or government controls the strongest machines alone. So someone independent must see inside. Its price: speed.",
-  "chars": 150
- },
- {
-  "id": "t20",
-  "sec": "5",
-  "text": "Twenty thirty-one. The first stake pays out.\n\nBut is money the test? Mustafa Suleyman, Microsoft's A.I. chief, has plenty to sell, yet names the right one.",
-  "chars": 155
- },
- {
-  "id": "t21",
-  "sec": "5",
-  "text": "The test of technology is, does it in aggregate improve human well-being and reduce suffering, and can we measure that?",
-  "chars": 119,
-  "card": "K5",
-  "speaker": "Mustafa Suleyman",
-  "source": "H43e72-2aAs 00:27:16.1–00:27:26.1",
-  "quote": "the test of technology is, does it in aggregate improve human well-being and reduce suffering, and can we measure that?"
- },
- {
-  "id": "t22",
-  "sec": "5",
-  "text": "Hold him to it. Measuring gets cheap; acting stays human.",
-  "chars": 57
- },
- {
-  "id": "t23",
-  "sec": "5",
-  "text": "Twenty thirty-two. The hardest deadline: nature. A gas plant approved today for a data center can still be burning in the twenty sixties. So the guardrails come first: no new data center without new clean power.",
-  "chars": 211
- },
- {
-  "id": "t24",
-  "sec": "5",
-  "text": "Twenty thirty-five. On this road, extreme poverty ends. Everywhere. That switch asks who else counts: people far from the machines. Since nineteen ninety, extreme poverty fell by nearly two thirds. First step: rich countries stop cutting aid. People there aren't waiting. Remember the riders.",
-  "chars": 292
- },
- {
-  "id": "t25",
-  "sec": "5",
-  "text": "And the animals on our plates: they take most of the world's farmland, for under a fifth of our calories. That switch is stuck, so it starts small: fair approval for new proteins, help for farmers who change, no bans either way.",
-  "chars": 228
- },
- {
-  "id": "t26",
-  "sec": "6",
-  "text": "Twenty thirty-six, on the road next to ours. Same machines, but the second switch was never thrown. A whole generation of beginners finds the door shut.\n\nWhat follows? Western Europe has seen it: people more exposed to factory robots voted more often for the radical right.\n\nNandan Nilekani built India's digital identity system. Asked about one lab's clash with the American military, he answered more broadly.",
-  "chars": 411
- },
- {
-  "id": "t27",
-  "sec": "6",
-  "text": "We have to bring A.I. to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash.",
-  "chars": 128,
-  "card": "K2",
-  "speaker": "Nandan Nilekani",
-  "source": "xQSsRdryzQA 00:21:22.9–00:21:34.0",
-  "quote": "we have to bring AI to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash"
- },
- {
-  "id": "t28",
-  "sec": "6",
-  "text": "That's what expensive late means. Not too late. But every later switch must be thrown in an angry country. Whether a net alone prevents that is an open question.\n\nSo who throws them in time? And what's on your bill?",
-  "chars": 215,
-  "midroll": true
- },
- {
-  "id": "t29",
-  "sec": "7",
-  "text": "Back on our road. Twenty thirty-eight. The last villages get power.\n\nTwenty forty. The net is folded away. A share for everyone has taken its place.\n\nTwenty forty-five. The land rule that once cost an election is as ordinary as a speed limit.",
-  "chars": 242
- },
- {
-  "id": "t30",
-  "sec": "7",
-  "text": "Twenty fifty. A weeknight, the same kitchen table. Your assistant knows more than every library on Earth, and still asks what you want. It has never tried to sell you anything. This morning your share arrived, and the rent didn't swallow it. The lamp runs on clean power. And in a village far from any data center, a girl does homework by electric light, on a full stomach. Her assistant works for her too.",
-  "chars": 406
- },
- {
-  "id": "t31",
-  "sec": "7",
-  "text": "Freer. Not poorer. Not pushed aside.",
-  "chars": 36
- },
- {
-  "id": "t32",
-  "sec": "7",
-  "text": "Who threw the switches? No machine. A parent threw the first. A parliament, the second. A council, the third. The rest took countries, and alliances.\n\nAnd your bill? Some screen time. Higher contributions, for a while. Maybe a year of starting over. Part of a land gain you never earned. A different plate. And taxes for people you will never meet.\n\nNone of it was free. All of it was cheaper than waiting.",
-  "chars": 406
- },
- {
-  "id": "t33",
-  "sec": "7",
-  "text": "The cheapest year is the next one. Tonight, open your assistant's settings, and your children's, before a business model sets them. When land or a data center comes before your council, show up and ask what the town keeps. And ask whoever represents you: where are the triggers?\n\nThe earlier we decide, the cheaper it gets.",
-  "chars": 323
- },
- {
-  "id": "t34",
-  "sec": "7",
-  "text": "This channel exists so that superintelligence goes well for everybody: less suffering, more flourishing, on a living Earth. Want that too? Then subscribe.",
-  "chars": 154,
+  "key": "9a15a87f70",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "chars": 132,
   "cta": true
  },
  {
+  "id": "t18",
+  "key": "5933c61546",
+  "sec": "4",
+  "text": "The second no is harder. Somewhere on the way to twenty fifty, you're fifty-two. The work you were best at, A.I. now does. Your bills don't shrink. And retirement is still years away.",
+  "chars": 183,
+  "pauses": [
+   23
+  ]
+ },
+ {
+  "id": "t19",
+  "key": "23d4da9bed",
+  "sec": "4",
+  "text": "Today, in Europe, only about one in three people past fifty-five still gets training. Younger workers: about half. And a year of retraining without pay is a year's salary you don't have.",
+  "chars": 186
+ },
+ {
+  "id": "t20",
+  "key": "d282b26680",
+  "sec": "4",
+  "text": "So who pays for that year? In Singapore, the government does. If you're forty or older and retrain full time, it pays half of what you earned. Up to a cap, for as long as two years.",
+  "chars": 181,
+  "pauses": [
+   11
+  ]
+ },
+ {
+  "id": "t21",
+  "key": "7e429f9593",
+  "sec": "4",
+  "text": "And where would you switch to? America has to fill more than seventy thousand electrician jobs every year for the next decade.",
+  "chars": 126
+ },
+ {
+  "id": "t22",
+  "key": "2f6f7a2285",
+  "sec": "4",
+  "text": "The second deal: lose your job at fifty-two, and you're paid while you retrain, by law. Second line: no to being dropped.",
+  "chars": 121
+ },
+ {
+  "id": "t23",
+  "key": "48ba8fe82d",
+  "sec": "4",
+  "text": "But a safety net only catches you after you fall. Who decides whether A.I. pushes you out at all?",
+  "chars": 97,
+  "midroll": true
+ },
+ {
+  "id": "t24",
+  "key": "6f51b22d1f",
+  "sec": "5",
+  "text": "Right now, mostly the companies that build A.I. or buy it. Nobel economist Daron Acemoglu has studied why the biggest of them rarely build tools that make workers more capable.",
+  "chars": 176
+ },
+ {
+  "id": "C1",
+  "sec": "5",
+  "clip": true,
+  "quote": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model."
+ },
+ {
+  "id": "t26",
+  "key": "8240eb75fb",
+  "sec": "5",
+  "text": "Not malice. Incentives. Which way A.I. goes depends on who has a say. And a say can be won.",
+  "chars": 91
+ },
+ {
+  "id": "t27",
+  "key": "8698fe57b2",
+  "sec": "5",
+  "text": "At Hymer, a German camper-van maker, the works council and management signed an A.I. agreement. No A.I. surveillance of how people behave or perform. No A.I. in personnel decisions without the council's consent, or an arbitration ruling. As the head of Hymer's works council put it: you don't get an agreement like that by smiling.",
+  "chars": 331
+ },
+ {
+  "id": "t28",
+  "key": "5755a95104",
+  "sec": "5",
+  "text": "On America's East Coast, dockworkers won a deal. No fully automated terminals until twenty thirty. And, by their union's count, sixty-two percent more pay over the contract.",
+  "chars": 173
+ },
+ {
+  "id": "t29",
+  "key": "d62c9e05cc",
+  "sec": "5",
+  "text": "Duncan Crabtree-Ireland, chief negotiator for the actors' union, put it in one line.",
+  "chars": 84
+ },
+ {
+  "id": "C6",
+  "sec": "5",
+  "clip": true,
+  "quote": "And when workers have power, technology can be governed differently."
+ },
+ {
+  "id": "t31",
+  "key": "6446bb1280",
+  "sec": "5",
+  "text": "The third deal: no A.I. at work without an agreement with the people who work there. Third line: no to A.I. used against you.",
+  "chars": 125
+ },
+ {
+  "id": "t32",
+  "key": "e7aa5da6ec",
+  "sec": "6",
+  "text": "Three lines. Shorter weeks, softer falls, a say over A.I. That makes work better. It doesn't make it a choice. As long as your rent hangs on your wage alone, leaving a job you'd rather leave isn't a choice. It's a fall.",
+  "chars": 219,
+  "pauses": [
+   20
+  ]
+ },
+ {
+  "id": "t33",
+  "key": "dc152346a5",
+  "sec": "6",
+  "text": "So the fourth no needs a floor under it: an income that doesn't depend on your wage alone. Enough to live on, for everyone, paid out of the gains A.I. brings. With a floor under you, no becomes a word you can afford.",
+  "chars": 216
+ },
+ {
+  "id": "t34",
+  "key": "80c7e80005",
+  "sec": "6",
+  "text": "Fourth line: no to a job you'd rather leave. And the box at the bottom can finally read: hours, your choice.",
+  "chars": 108
+ },
+ {
   "id": "t35",
+  "key": "591faa76f7",
+  "sec": "6",
+  "text": "But some serious thinkers worry: what if work is exactly what gives a life its worth?",
+  "chars": 85,
+  "midroll": true
+ },
+ {
+  "id": "t36",
+  "key": "47a9058153",
   "sec": "7",
+  "text": "Harvard philosopher Michael Sandel says work isn't just how we earn a living. It's how we contribute, and how we're recognized. Here he is, in twenty twenty.",
+  "chars": 157
+ },
+ {
+  "id": "C5",
+  "sec": "7",
+  "clip": true,
+  "quote": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work."
+ },
+ {
+  "id": "t38",
+  "key": "414f19dff1",
+  "sec": "7",
+  "text": "He's right. So the good twenty fifty isn't a world without work. Dignity comes from work you chose, that others value, with a say in how it's done.",
+  "chars": 147
+ },
+ {
+  "id": "t39",
+  "key": "2490195f97",
+  "sec": "8",
+  "text": "None of this is free, or proven everywhere: the trials so far ran in companies that volunteered. Thirty-two hours instead of forty means every hour has to produce a quarter more. Where A.I. can't deliver that, owners give up part of the profit. Retraining pay costs public money. A say slows A.I. down in some places. The floor needs a share of A.I.'s profits, through taxes that voters agree to. And it asks something of you: to speak up, together with others, and to learn something new in your fifties.",
+  "chars": 505
+ },
+ {
+  "id": "t40",
+  "key": "3f3d175a6d",
+  "sec": "8",
+  "text": "Mexico's week starts shrinking in twenty twenty-seven and reaches forty hours by twenty thirty. One possible path from there: by twenty thirty-five, thirty-two hours in the leading industries, and paid retraining from fifty. By twenty forty, the shorter week is normal, and A.I. enters a workplace only with an agreement. By twenty fifty, a floor for everyone. Then the box reads: your choice. For everyone, not just the rich.",
+  "chars": 426
+ },
+ {
+  "id": "t41",
+  "key": "d14a583e9c",
+  "sec": "9",
+  "text": "In the next twelve months: when A.I. saves you time, write it down. Hours you can show are hours you can negotiate.",
+  "chars": 115
+ },
+ {
+  "id": "t42",
+  "key": "5a2047ba61",
+  "sec": "9",
+  "text": "Ask for an A.I. agreement at work, like Hymer's. It protects you from A.I. watching you, or deciding about you, without your say.",
+  "chars": 129
+ },
+ {
+  "id": "t43",
+  "key": "568b9296db",
+  "sec": "9",
+  "text": "Learn your next skill before fifty-five, while employers still invest in you. It protects you from being dropped from training just when you need it.",
+  "chars": 149
+ },
+ {
+  "id": "t44",
+  "key": "c26f92a91f",
+  "sec": "9",
+  "text": "And ask anyone who wants your vote for their plan on hours, retraining and a floor, so twenty fifty isn't decided without you.",
+  "chars": 126
+ },
+ {
+  "id": "t45",
+  "key": "515b0972db",
+  "sec": "9",
+  "text": "So who writes \"your choice\" into that box? Not a machine. You do, with the people you work with. Work becomes a choice the day you can afford to say no. And every no you win together brings that day closer.",
+  "chars": 206,
+  "pause_after": true
+ },
+ {
+  "id": "t46",
+  "key": "d8b397c6c7",
+  "sec": "9",
+  "text": "This channel exists so that the arrival of superintelligence goes well for everybody. Want a future where work is your choice? Then subscribe.",
+  "chars": 142,
+  "cta": true
+ },
+ {
+  "id": "t47",
+  "key": "f46c060069",
+  "sec": "9",
   "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
   "chars": 114,
   "course": true
  },
  {
-  "id": "t36",
-  "sec": "7",
-  "text": "Eight switches. No machine can throw a single one. The first is on your kitchen table. Tonight.",
-  "chars": 95
+  "id": "t48",
+  "key": "6779cbd1ef",
+  "sec": "9",
+  "text": "Monday morning, twenty fifty. Your rent is paid. You go in anyway, because you chose to. If your rent no longer hangs on your wage, where does the money come from? Next film: Your Money in twenty fifty.",
+  "chars": 202
  }
 ]

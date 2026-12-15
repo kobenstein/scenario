@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Film 95 'The Road to the Good 2050, Year by Year' · mix (template: Film 81 mix.py, anchored on phrases of timing.json).
-vo_master.wav (VO + the interview clips K4/K1/K5/K2 in their slots, silent while placeholders; music ducks a further 8 dB under a clip) + music (Lyria 3.5, music/cues.json: M0..M5 = hook · 2027-2029 · 2030-2032 · 2035-2036 · 2038-2050 arrival · close + end screen;
+"""Film 97 'Your Job in 2050 If We Get AI Right' · mix (template: Film 95 mix.py, anchored on phrases of timing.json).
+vo_master.wav (VO + the interview clips C3/C1/C6/C5 in their slots, silent while placeholders; music ducks a further 8 dB under a clip) + music (Lyria 3.5, music/cues.json: M0..M5 = hook-timesheet · line 1 · lines 2-3 · line 4 + dignity · the price + the path · close + end screen;
 vocals stem removed with fal-ai/demucs (strip_vocals.py), each leveled flat, cross-faded at the seams) + bed and accents of sound_plan.json (sfx-bibliothek).
 The VO is always on top: music and beds duck under the voice (voice envelope of vo_only.wav, attack .12 s, release .6 s); accents only in the gaps between sentences.
 End: M5 fades out over the 15 s end screen. Then gain + fast limiter to -14.0 LUFS integrated, true peak <= -1 dBTP; the AAC stays <= -1 dBTP after decoding too.
@@ -39,7 +39,7 @@ SPEAK, CLIP = env(sm), env(clip)
 mk = np.repeat(speak, hop) > 0; vrms = float(np.sqrt(np.mean(vonly[:len(mk)][mk] ** 2)))   # the voice's level while it speaks
 def lvl(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 DUCK = lambda sl: (db(-7) ** SPEAK[sl]) * (db(-8) ** CLIP[sl])
-# ---------------------------------------------------------------- mutes (music + beds only): the kitchen goes dark
+# ---------------------------------------------------------------- mutes (music + beds only), none in film 97
 MUTE = np.ones((N, 1))
 for m in PLAN.get('mutes', []):
     t0 = find(m['word'], m.get('after', 0))[0] + m.get('dt', 0); i0 = int(t0 * SR); i1 = int((t0 + m['hold']) * SR); k = int(m['fade_in'] * SR)
@@ -54,7 +54,7 @@ def flat(x, target_db=-12, win=2.5, lo=-10, hi=10):
     g = np.interp(np.arange(len(x)) / SR, np.arange(len(g)) * h / SR, g)[:, None]
     y = x * g; y *= vrms * db(target_db) / lvl(y)
     return y
-# ---------------------------------------------------------------- music: seven tracks (film 81: M0..M6), cross-faded at the seams
+# ---------------------------------------------------------------- music: six tracks M0..M5, cross-faded at the seams
 starts = []
 for c in CUES:
     t0 = c['from'] if 'from' in c else find(c['from_word'], c.get('after', 0))[0] + c.get('dt', 0)

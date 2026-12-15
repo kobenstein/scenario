@@ -1,43 +1,127 @@
 {
- "_comment": "Film 95 clip cuts (13 Dec 2026: real interview clips instead of the narrator quote cards). The cuts are made outside this repo and land as <CLIPDIR>/K4.mp4, K1.mp4, K5.mp4, K2.mp4 (branch f95-clips: films/95-the-road-to-the-good-2050/clips/). in 0.0 = the delivered cut starts on the first word (clips-95.md: 20 ms fade-in); out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: audio/build_vo.py CLIP_DUR. transcript = the speaker's exact words (faktenzettel.md, channel subtitles / Whisper); cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. lower_third / role / src feed the picture (scenes/clips95.mjs reads this file).",
- "K4": {
-  "ampel": "gelb", "einordnung": "Daron Acemoglu, Nobel economist, has nothing to sell here.",
-  "file": "K4.mp4", "in": 0.0, "out": null, "len": null,
-  "speaker": "Daron Acemoglu", "role": "MIT · Nobel Prize in Economics 2024", "year": "2026", "src": "Interview with Sinead Bovell · Sept 2026",
-  "transcript": "There isn't a single direction of AI. We have to shape that direction.",
-  "cues": ["There isn't a single", "direction of AI.", "We have to shape that direction."],
-  "align": ["there isn't a single", "direction of a i", "we have to shape that direction"],
-  "source": "Sinead Bovell, 3 Sep 2026 (zAvOo4FrZMI 00:21:17.9-00:21:24.5)", "url": "https://www.youtube.com/watch?v=zAvOo4FrZMI",
-  "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE", "src_start": "00:21:17.9", "src_end": "00:21:24.5"
+ "_comment": "Film 97 clip cuts. The cuts are made outside this repo and land as <CLIPDIR>/C3.mp4, C1.mp4, C6.mp4, C5.mp4 (branch f97-clips: films/97-your-job-in-2050-if-we-get-ai-right/clips/). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: audio/build_vo.py CLIP_DUR (C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s = skript/clips.json duration_s). transcript = the speaker's exact words (skript/clips.json); cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. lower_third / role / src feed the picture.",
+ "C3": {
+  "ampel": "gelb",
+  "einordnung": "Juliet Schor, who co-led the research, found a pattern.",
+  "file": "C3.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Juliet Schor",
+  "role": "Economist and sociologist, Boston College",
+  "year": "2025",
+  "src": "No Small Endeavor podcast · Jun 2025",
+  "transcript": "And it turns out that the larger the worktime reduction, the bigger the well-being increase.",
+  "cues": [
+   "And it turns out that",
+   "the larger the worktime",
+   "reduction, the bigger",
+   "the well-being increase."
+  ],
+  "align": [
+   "and it turns out that",
+   "the larger the work time",
+   "reduction the bigger",
+   "the well being increase"
+  ],
+  "source": "No Small Endeavor, 2025-06-24 (rQSQHabx9EE 00:46:41.6-00:46:47.9)",
+  "url": "https://www.youtube.com/watch?v=rQSQHabx9EE&t=2801",
+  "lower_third": "JULIET SCHOR · ECONOMIST, BOSTON COLLEGE · ORIGINAL FOOTAGE",
+  "src_start": "00:46:41.6",
+  "src_end": "00:46:47.9"
  },
- "K1": {
-  "ampel": "grün", "einordnung": "Alex Imas studies this at Google DeepMind, which builds these machines.",
-  "file": "K1.mp4", "in": 0.0, "out": null, "len": null,
-  "speaker": "Alex Imas", "role": "Director of AGI Economics, Google DeepMind", "year": "2026", "src": "Google DeepMind podcast · Dec 2026",
-  "transcript": "And the issue is that we need to start thinking about those now, not later, when, you know, we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this.",
-  "cues": ["And the issue is that we need", "to start thinking about those", "now, not later, when, you know,", "we're caught in a scenario", "where lots of disruption", "is happening and we don't have", "the infrastructure", "to implement this."],
-  "align": ["and the issue is that we need", "to start thinking about those", "now not later when you know", "we're caught in a scenario", "where lots of disruption", "is happening and we don't have", "the infrastructure", "to implement this"],
-  "source": "Google DeepMind podcast with Hannah Fry, 3 Dec 2026 (XIuZWuY_MB0 00:38:23.9-00:38:36.6)", "url": "https://www.youtube.com/watch?v=XIuZWuY_MB0",
-  "lower_third": "ALEX IMAS · DIRECTOR OF AGI ECONOMICS, GOOGLE DEEPMIND · ORIGINAL FOOTAGE", "src_start": "00:38:23.9", "src_end": "00:38:36.6"
+ "C1": {
+  "ampel": "grün",
+  "einordnung": "Nobel economist Daron Acemoglu has studied why the biggest of them rarely build tools that make workers more capable.",
+  "file": "C1.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Daron Acemoglu",
+  "role": "Economist, MIT · Nobel Prize in Economics 2024",
+  "year": "2026",
+  "src": "MIT Stone Center · Jun 2026",
+  "transcript": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model.",
+  "cues": [
+   "Creating tools that are",
+   "complementary to workers,",
+   "which requires a long journey,",
+   "isn't part of",
+   "their business model."
+  ],
+  "align": [
+   "creating tools that are",
+   "complementary to workers",
+   "which requires a long journey",
+   "isn't part of",
+   "their business model"
+  ],
+  "source": "MIT Stone Center on Inequality & Shaping Work, 2026-06-11 (09RhZ_X8G14 00:00:51.9-00:00:59.9)",
+  "url": "https://www.youtube.com/watch?v=09RhZ_X8G14&t=51",
+  "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE",
+  "src_start": "00:00:51.9",
+  "src_end": "00:00:59.9"
  },
- "K5": {
-  "ampel": "gelb", "einordnung": "But is money the test? Mustafa Suleyman, Microsoft's A.I. chief, has plenty to sell, yet names the right one.",
-  "file": "K5.mp4", "in": 0.0, "out": null, "len": null,
-  "speaker": "Mustafa Suleyman", "role": "CEO, Microsoft AI", "year": "2026", "src": "Conversation with Yuval Noah Harari · Nov 2026",
-  "transcript": "The test of technology is, does it in aggregate improve human well-being and reduce suffering? And can we measure that?",
-  "cues": ["The test of technology is,", "does it in aggregate", "improve human well-being", "and reduce suffering?", "And can we measure that?"],
-  "align": ["the test of technology is", "does it in aggregate", "improve human well being", "and reduce suffering", "and can we measure that"],
-  "source": "Yuval Noah Harari channel, 18 Nov 2026 (H43e72-2aAs 00:27:16.1-00:27:26.1)", "url": "https://www.youtube.com/watch?v=H43e72-2aAs",
-  "lower_third": "MUSTAFA SULEYMAN · CEO, MICROSOFT AI · ORIGINAL FOOTAGE", "src_start": "00:27:16.1", "src_end": "00:27:26.1"
+ "C6": {
+  "ampel": "grün",
+  "einordnung": "Duncan Crabtree-Ireland, chief negotiator for the actors' union, put it in one line.",
+  "file": "C6.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Duncan Crabtree-Ireland",
+  "role": "National Executive Director & Chief Negotiator, SAG-AFTRA",
+  "year": "2026",
+  "src": "Speech at the AFL-CIO convention · Jun 2026",
+  "transcript": "And when workers have power, technology can be governed differently.",
+  "cues": [
+   "And when workers have power,",
+   "technology can be",
+   "governed differently."
+  ],
+  "align": [
+   "and when workers have power",
+   "technology can be",
+   "governed differently"
+  ],
+  "source": "SAG-AFTRA, 2026-06-15 (KXVtdOq-WWk 00:12:12.7-00:12:18.0)",
+  "url": "https://www.youtube.com/watch?v=KXVtdOq-WWk&t=732",
+  "lower_third": "DUNCAN CRABTREE-IRELAND · CHIEF NEGOTIATOR, SAG-AFTRA · ORIGINAL FOOTAGE",
+  "src_start": "00:12:12.7",
+  "src_end": "00:12:18.0"
  },
- "K2": {
-  "ampel": "gelb", "einordnung": "Nandan Nilekani built India's digital identity system. Asked about one lab's clash with the American military, he answered more broadly.",
-  "file": "K2.mp4", "in": 0.0, "out": null, "len": null,
-  "speaker": "Nandan Nilekani", "role": "Co-founder of Infosys · Architect of Aadhaar", "year": "2026", "src": "Raisina Dialogue · Mar 2026",
-  "transcript": "We have to bring AI to a place where it's benefiting people. And if you don't do that, sooner or later there'll be a backlash.",
-  "cues": ["We have to bring AI to a place", "where it's benefiting people.", "And if you don't do that,", "sooner or later there'll be", "a backlash."],
-  "align": ["we have to bring a i to a place", "where it's benefiting people", "and if you don't do that", "sooner or later there'll be", "a backlash"],
-  "source": "Observer Research Foundation, Raisina Dialogue, 16 Mar 2026 (xQSsRdryzQA 00:21:22.9-00:21:34.0)", "url": "https://www.youtube.com/watch?v=xQSsRdryzQA",
-  "lower_third": "NANDAN NILEKANI · CO-FOUNDER OF INFOSYS · ARCHITECT OF AADHAAR · ORIGINAL FOOTAGE", "src_start": "00:21:22.9", "src_end": "00:21:34.0"
+ "C5": {
+  "ampel": "grün",
+  "einordnung": "Harvard philosopher Michael Sandel says work isn't just how we earn a living. Here he is, in twenty twenty.",
+  "file": "C5.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Michael Sandel",
+  "role": "Political philosopher, Harvard",
+  "year": "2020",
+  "src": "LSE School of Public Policy · Sep 2020",
+  "transcript": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work.",
+  "cues": [
+   "In my new book,",
+   "The Tyranny of Merit:",
+   "What's Become of the Common Good?",
+   "I suggest that we need",
+   "to put a greater focus",
+   "on the dignity of work."
+  ],
+  "align": [
+   "in my new book",
+   "the tyranny of merit",
+   "what's become of the common good",
+   "i suggest that we need",
+   "to put a greater focus",
+   "on the dignity of work"
+  ],
+  "source": "LSE School of Public Policy, 2020-09-11 (wQ7ZRuE3CH4 00:00:01.3-00:00:10.3)",
+  "url": "https://www.youtube.com/watch?v=wQ7ZRuE3CH4",
+  "lower_third": "MICHAEL SANDEL · POLITICAL PHILOSOPHER, HARVARD · ORIGINAL FOOTAGE",
+  "src_start": "00:00:01.3",
+  "src_end": "00:00:10.3"
  }
 }
