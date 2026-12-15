@@ -1,0 +1,121 @@
+[
+  {
+    "id": "C1",
+    "speaker": "Ai-jen Poo",
+    "role": "President, National Domestic Workers Alliance; Executive Director, Caring Across Generations",
+    "url": "https://www.youtube.com/watch?v=fugng1_HiJs",
+    "start": "Zeitmarke ungeprüft (Suchfenster 0:00–31:58, ganzes Interview)",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "But the real future of work is about ensuring workers — regardless of job classification — have power, rights, and dignity.",
+    "source_channel": "The Aspen Institute Economic Opportunities Program",
+    "date": "2025-02-12",
+    "verified_timestamp": false,
+    "note": "Wortlaut steht als Zitat (\"she notes\") in der offiziellen Videobeschreibung (YouTube Data API, abgerufen 12.12.2026); am Ton nicht geprüft. Video 31:58, 15 Aufrufe, Standard-Lizenz, keine hochgeladenen Untertitel. Geschätzt ca. 6–7 s. Ersatz-Zitatkarte mit bestätigtem Wortlaut: US-Senat, Aging Committee 12.12.2024 (govinfo CHRG-118shrg58574): \"the workers, therefore, that we are counting on to care for us, cannot care for themselves or their own families on the wages they earn\" (Video nur auf Senatsseiten, kein YouTube gefunden).",
+    "ampel": "gelb",
+    "ampel_grund": "Think-Tank-Kanal (Aspen Institute), Interviewformat, kein großer TV-Sender",
+    "slot": "Kapitel Pflege, direkt nach der BLS-Zahl (most new jobs, median under $36,000)",
+    "einordnung": "Ai-jen Poo has organized care and domestic workers in America for three decades. Her point: the future of work isn't the robot. It's the people doing the caring.",
+    "alternativen": [
+      "https://www.youtube.com/watch?v=pzp7Wz7mh4w (Define American, 2025-04-17, 43:11, Untertitel vorhanden; Thema Migration und Pflege)"
+    ]
+  },
+  {
+    "id": "C2",
+    "speaker": "James Wright",
+    "role": "Anthropologe (Alan Turing Institute, Stand 2023); Autor von 'Robots Won't Save Japan' (Cornell UP 2023)",
+    "url": "https://www.youtube.com/watch?v=WiM_N4ns6KY",
+    "start": "Zeitmarke ungeprüft (Suchfenster 0:00–50:28; Kernbefunde vermutlich im Mittelteil des Vortrags)",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "[Wortlaut offen] Gesucht: Wrights Satz, dass die Roboter im Heim zusätzliche Arbeit machten und schließlich zurückgegeben wurden. Bestätigter Bezugstext (Verlag, nicht gesprochen): \"robots cost more money and require additional human labor to tend to the machines\".",
+    "source_channel": "Centre for Care",
+    "date": "2023-04-25",
+    "verified_timestamp": false,
+    "note": "Vortrag vom 18.4.2023, hochgeladene Untertitel vorhanden (caption=true) → am iMac per Transkript schnell durchsuchbar. Keinen Satz in den Film nehmen, bevor er am Ton gefunden ist. Beim Schnitt Fairness: Gegenstudie Lee/Iizuka/Eggleston 2025 (mehr Personal mit Robotern) direkt danach erwähnen.",
+    "ampel": "gruen",
+    "ampel_grund": "akademischer Kanal eines Forschungszentrums, Vortrag ohne Musik",
+    "slot": "Kapitel Pflege, Einstieg (Roboter-Erwartung vs. Realität)",
+    "einordnung": "Anthropologist James Wright spent months inside a Japanese care home that brought in three robots. Here is what he saw.",
+    "alternativen": [
+      "https://www.youtube.com/watch?v=DozxJqByr3U (Oxford Internet Institute, 2023-05-25, 1:01:28, grün)",
+      "Tech Won't Save Us, Folge 159 (16.3.2023), Podcast, gelb"
+    ]
+  },
+  {
+    "id": "C3",
+    "speaker": "Laura Carstensen",
+    "role": "Psychologin, Gründungsdirektorin Stanford Center on Longevity",
+    "url": "https://www.youtube.com/watch?v=mkFsZZHB7vw",
+    "start": "Zeitmarke ungeprüft (Suchfenster 36:57–38:07, Kapitel 'Rethinking Work and Retirement'; Nebenkapitel 34:07 'Financial Security in a 100-Year Life')",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "[Wortlaut offen] Gesucht: Carstensens Satz, dass Arbeitsleben und Ruhestand für viel kürzere Leben entworfen wurden. Die Videobeschreibung formuliert: \"many of today's social norms were designed for lives much shorter than our own\" (Redaktionstext, nicht ihr Wortlaut).",
+    "source_channel": "The Midlife Chrysalis Podcast",
+    "date": "2026-06-22",
+    "verified_timestamp": false,
+    "note": "Kapitelmarken stammen aus der Videobeschreibung (belegt), der Wortlaut nicht. Video 48:25, keine hochgeladenen Untertitel. Aktuellster Carstensen-Auftritt, den ich gefunden habe.",
+    "ampel": "gelb",
+    "ampel_grund": "Podcast (Chip Conley), Gesprächsformat",
+    "slot": "Kapitel Wege, Ruhestand nach Wahl / Etappen",
+    "einordnung": "Laura Carstensen founded Stanford's Center on Longevity. She has spent decades asking how longer lives should change work and retirement.",
+    "alternativen": [
+      "https://www.youtube.com/watch?v=P_ZTwqCCr8A (stanfordlongevity, 'Century Lives' Folge 1 'The New Map of Life', 2022-01-13, 37:21, grün, Universität)"
+    ]
+  },
+  {
+    "id": "C4",
+    "speaker": "Andrew J. Scott",
+    "role": "Ökonom (Oxford, Ellison Institute of Technology; vorher London Business School); Ko-Autor 'The 100-Year Life', Autor 'The Longevity Imperative'",
+    "url": "https://www.youtube.com/watch?v=kjEqhJNNViM",
+    "start": "Zeitmarke ungeprüft (Suchfenster 0:00–50:08)",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "[Wortlaut offen] Gesucht: Scotts Kernthese, dass eine alternde Gesellschaft keine schrumpfende sein muss, wenn wir in Gesundheit und längeres Arbeiten investieren.",
+    "source_channel": "London Business School",
+    "date": "2024-05-22",
+    "verified_timestamp": false,
+    "note": "Vortrag zum Buch 'The Longevity Imperative', Untertitel nicht hochgeladen. Inhaltlich näher am Film (KI vs. längere Karrieren) ist die Alternative von 2026, aber sie ist ein Podcast mit sehr wenig Aufrufen.",
+    "ampel": "gruen",
+    "ampel_grund": "Hochschulkanal (London Business School)",
+    "slot": "Gegenstimmen / Wege: Altern als Dividende statt Last",
+    "einordnung": "Economist Andrew Scott co-wrote The 100-Year Life. He argues an ageing society doesn't have to be a declining one.",
+    "alternativen": [
+      "https://www.youtube.com/watch?v=2YaAlQB3XPE (20-first / 4-Quarter Lives, 'The Longevity Dividend', 2026-10-29, 44:24, gelb; laut Beschreibung u. a. 'the emerging tension between AI and longer careers')"
+    ]
+  },
+  {
+    "id": "C5",
+    "speaker": "Nicolai Tangen (Moderator) – Wortlaut aus NBIM-Videobeschreibung",
+    "role": "CEO Norges Bank Investment Management (verwaltet Norwegens Staatsfonds)",
+    "url": "https://www.youtube.com/watch?v=R9Mnn-HSS4o",
+    "start": "Zeitmarke ungeprüft (Suchfenster 0:00–1:00, Anmoderation)",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "We own almost 1.1% of NVIDIA. This translates to over 38 billion kroner or about 3.9 billion US dollars.",
+    "source_channel": "Norges Bank Investment Management",
+    "date": "2023-11-19",
+    "verified_timestamp": false,
+    "note": "Satz steht wörtlich in der offiziellen Videobeschreibung; ob Tangen ihn spricht, ist offen. Zahlen passen exakt zur NBIM-Bestandsliste 31.12.2022 (3,87 Mrd $, 1,08 %). Wenn nicht gesprochen: Anmoderation 'today I'm with Jensen Huang' als Bild nutzen und die Zahl als Grafik. Laut Auftrag Norwegen nur in einem Satz → optionaler Clip. Video 54:44, 77.357 Aufrufe (12.12.2026).",
+    "ampel": "gruen",
+    "ampel_grund": "offizieller Kanal des Fondsverwalters",
+    "slot": "Kapitel Überraschung, nach GPIF/CalPERS",
+    "einordnung": "In 2023, the man who runs Norway's fund sat down with Nvidia's CEO. At the end of 2022, the fund's slice of Nvidia was worth about 4 billion dollars. By mid-2026: 62 billion.",
+    "alternativen": [
+      "Tangen-Zitat zur Konzentration (Fortune 21.10.2024, nach FT-Podcast Unhedged): 'we have never seen before' → nur Zitatkarte, Stand 2024"
+    ]
+  },
+  {
+    "id": "C6",
+    "speaker": "Jos de Blok",
+    "role": "Gründer von Buurtzorg (Niederlande), ehemaliger Gemeindepfleger",
+    "url": "https://www.youtube.com/watch?v=SSoWtXvqsgg",
+    "start": "Zeitmarke ungeprüft (Suchfenster 0:00–12:38)",
+    "end": "Zeitmarke ungeprüft",
+    "quote": "[Wortlaut offen] Leitsatz des Vortrags (Titel): \"Healthcare: humanity above bureaucracy\".",
+    "source_channel": "TEDx Talks",
+    "date": "2015-05-22",
+    "verified_timestamp": false,
+    "note": "ROT: TEDx-Vortrag (TED-Lizenz) → kein Clip, nur Zitatkarte mit dem Leitsatz 'humanity above bureaucracy'. Keine grüne/gelbe Videoquelle mit de Blok gefunden (Euronews-Feature 26.6.2026 = großer Sender, ebenfalls rot).",
+    "ampel": "rot",
+    "ampel_grund": "TEDx/TED-Lizenz",
+    "slot": "Kapitel Pflege, Buurtzorg-Abschnitt (nur Zitatkarte)",
+    "einordnung": "A Dutch nurse got tired of being told what to do by managers. So he built a home care company without them.",
+    "alternativen": []
+  }
+]

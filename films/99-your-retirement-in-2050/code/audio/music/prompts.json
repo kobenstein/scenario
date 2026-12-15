@@ -1,0 +1,38 @@
+{
+ "_comment": "Film 99 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter block (H hook \u00b7 1 pension funds own A.I. + C3, MR1 \u00b7 2 what it would take, MR2 \u00b7 3 care C2/C1 \u00b7 4-5 who pays, bubble MR3, path C4, what to do now \u00b7 6 back to Tuesday 2050 + 15 s end screen). Mystical/warm, no drums, no uplift-pop, NO choir/voices. Prompt sent = style + ' A <len> long track. ' + mood (music words only: the Lyria filter rejects story words). Every track goes through fal-ai/demucs (stems [vocals]); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f99/audio/music, not in the repo.",
+ "style": "Instrumental ambient underscore, mystical and warm: deep slow evolving drones, wide soft analog pads in long sustained chords, sparse felt piano notes with long decay and gentle reverb, glass harmonica and softly bowed glass tones, faint airy shimmer. Slow, patient, contemplative, around 60 BPM feel but no pulse. No drums, no percussion, no beat, no ticking, no risers, no impacts, no drops. Purely instrumental: no choir, no choral pads, no humming, no vocals, no wordless voices, no singing, no spoken words. Not epic, not cinematic trailer, not uplifting pop, not corporate. Quiet, narrow dynamic range, sits underneath a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:15",
+   "mood": "a gentle morning: a soft warm drone from the first second, single clear piano notes falling into reverb, a faint high glass tone like light through a window; curious, tender and calm, slightly mysterious, no build-up, steady throughout, ends on a held soft chord"
+  },
+  "M1": {
+   "chapter": "1",
+   "len": "2:15",
+   "mood": "Pensive and focused: a low drone under slowly shifting pad chords in a minor key, a sparse three-note felt piano motif with long gaps between, cool glass shimmer high above; serious but gentle, even and steady for the whole length.",
+   "mood_v1_declined": "thoughtful and slightly suspenseful: a low drone with slowly shifting minor-ish pad chords, a sparse three-note piano figure repeating with long gaps, cool glass shimmer above; focused and serious but never dark, even and steady for the whole length",
+   "note": "v1 declined by the Lyria content filter (no output); v2 = this mood with a slightly shorter style block (no 'no choral pads / no wordless voices / around 60 BPM / no drops / cinematic / corporate')"
+  },
+  "M2": {
+   "chapter": "2",
+   "len": "2:30",
+   "mood": "searching and gradually opening: deep drone with open fifths, measured felt piano phrases that move between major and minor, warm bowed glass; a feeling of pieces slowly fitting together, restrained, gently unresolved, steady for the whole length"
+  },
+  "M3": {
+   "chapter": "3",
+   "len": "2:45",
+   "mood": "tender and intimate: warm low pad, soft felt piano with slow simple melody fragments, glass harmonica like breath, a hint of melancholy and much warmth; quiet and human, very calm, even for the whole length"
+  },
+  "M4": {
+   "chapter": "4-5",
+   "len": "3:00",
+   "mood": "grounded and clear-headed: a steady low drone, cool pads with gentle tension at first, sparse piano notes, frosted glass tones; after the first half it slowly brightens into open warmer chords, calm resolve, never triumphant, even dynamics"
+  },
+  "M5": {
+   "chapter": "6+end",
+   "len": "1:40",
+   "mood": "homecoming in soft daylight: the drone opens into warm bright open chords, felt piano with a simple tender phrase, glowing glass shimmer, a quiet sense of wonder and peace; slow and gentle, never triumphant, ends on one long decaying open chord into silence"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: Tuesday morning 2050, the doorbell, the pension in full, who pays (track 54.8 s: loops once with a 3-s cross-fade)"},
+ {"f": "M1", "from_word": "That last part isn't fiction", "dt": -0.6, "fin": 3.0, "note": "1: pension funds own A.I. (Nvidia), the paycheck problem, C3 Carstensen, the knot, MID-ROLL 1"},
+ {"f": "M2", "from_word": "Here's what it would take", "dt": -0.6, "fin": 3.0, "note": "2: what it would take, the pieces (NZ, Mexico, Bolivia, Canada), money is half, MID-ROLL 2"},
+ {"f": "M3", "from_word": "Care homes in Japan", "dt": -0.6, "fin": 3.0, "note": "3: care (C2 Wright), subscribe 1, loneliness, aides (C1 Poo), pay them well, Vietnam clubs"},
+ {"f": "M4", "from_word": "So who pays? The owners", "dt": -0.6, "fin": 3.0, "note": "4-5: who pays, the bill comes twice, MID-ROLL 3 (bubble), spread / lock / basic pension, the path 2030-2040 (C4 Scott), what to do now"},
+ {"f": "M5", "from_word": "Back to that Tuesday", "dt": -0.6, "fin": 3.0, "fade_end": {"start_before_end": 15.0, "to_before_end": 1.0}, "note": "6: back to Tuesday 2050, the doorbell, the park, last line, subscribe 2, course line; fades out over the 15 s end screen"}
+]

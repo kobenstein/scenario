@@ -1,0 +1,107 @@
+{
+ "duration": 676.9,
+ "end_screen": {
+  "start": 661.9,
+  "dur": 15.0,
+  "end": 676.9,
+  "call": "t48",
+  "call_start": 645.15,
+  "call_end": 654.02,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t26": {
+   "start": 340.27,
+   "end": 349.15
+  },
+  "t48": {
+   "start": 645.15,
+   "end": 654.02
+  }
+ },
+ "slots": [
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "1",
+   "start": 149.53,
+   "end": 158.53,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Laura Carstensen",
+   "source": "The Midlife Chrysalis Podcast, 2026-06-22 (mkFsZZHB7vw, timestamps open)"
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 309.34,
+   "end": 318.34,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "James Wright",
+   "source": "Centre for Care, 2023-04-25 (WiM_N4ns6KY, timestamps open)"
+  },
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 377.76,
+   "end": 386.76,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Ai-jen Poo",
+   "source": "The Aspen Institute Economic Opportunities Program, 2025-02-12 (fugng1_HiJs, timestamps open)"
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "5",
+   "start": 568.17,
+   "end": 577.17,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Andrew J. Scott",
+   "source": "London Business School, 2024-05-22 (kjEqhJNNViM, timestamps open)"
+  }
+ ],
+ "clips": [
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "1",
+   "start": 149.53,
+   "end": 158.53,
+   "under": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 309.34,
+   "end": 318.34,
+   "under": false
+  },
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 377.76,
+   "end": 386.76,
+   "under": false
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "5",
+   "start": 568.17,
+   "end": 577.17,
+   "under": false
+  }
+ ]
+}
