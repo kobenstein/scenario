@@ -21,11 +21,10 @@
 //      RITCHIE · DATA SCIENTIST · OUR WORLD IN DATA                  carrier: PORTAL into the name card →
 // C2   CLIP C2 Ritchie (footage full frame, or today the quote card plate)   carrier: PULL back into the hall's screen →
 // S726 '7.26' THE HALL again: the camera moves from the screen down to the council table: the audience's gold arrows press on the
-//      PERMIT, it is signed and sealed                              carrier: PULL (the hall shrinks into a window on the Earth, c10 S.01) →
+//      PERMIT, it is signed and sealed                              carrier: IRIS out of the gold seal (c10 S.01: the Earth fills it) →
 import * as K from '../lib/f102_kit.mjs';
 import * as Q from '../lib/f102_parts.mjs';
 import { clipShot, clipFull } from './clips102.mjs';
-import { winS01At } from './c10.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, back, big, caps, capsW, GOLD, CYAN, AMBER, INK, STEEL, LEAF, SEA, NIGHT, PAPER, mixHex, prng } = K;
 const { lab } = K;
 const frac = (v) => v - Math.floor(v);
@@ -254,23 +253,26 @@ export default async function c09(Tm, R) {
       // 7.07 the quiet building (a thin pin up from its roof)
       const pinU = span(t, tQuiet - .1, tQuiet + .6) * (1 - span(t, tDec - .5, tDec));
       if (pinU > 0) V(.9, () => { const x = 1380, y0 = 626; ctx.strokeStyle = rgba(P.cream, .7 * pinU); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 - 90 * sineIO(pinU)); ctx.stroke(); ctx.fillStyle = rgba(P.cream, pinU); ctx.beginPath(); ctx.arc(x, y0 - 90 * sineIO(pinU), 5, 0, 7); ctx.fill(); });
+      // the rail of dated cards (screen space; leaves upward at 7.19). Drawn early: the A–G label and THE RULE pass in front of it
+      const railOut = expoIn(span(t, t719 - .1, t719 + .7));
+      if (railOut < 1) { ctx.save(); ctx.translate(0, -300 * railOut); rail(ctx, t); ctx.restore(); }
       // 7.09 the A–G label slides out of the 2027 card to the building; a fridge wears the same sticker
       const agIn = span(t, t709 - .15, t709 + .8), agOut = span(t, t710 - .25, t710 + .35);
       if (agIn > 0 && agOut < 1) {
         const cp = [YC[0][0], RY], e = expoOut(agIn), hl = lerp(-1.2, 7.4, span(t, tAG - .25, tAG + 1.5));
-        const ip = S(.9, 1150, 300), s9 = lerp(.12, .55 * ip[2], e) * (1 - .9 * expoIn(agOut));
+        const ip = S(.9, 1150, 352), s9 = lerp(.12, .48 * ip[2], e) * (1 - .9 * expoIn(agOut));
         Q.labelAG(ctx, lerp(cp[0] - 30, ip[0], e), lerp(cp[1] - 20, ip[1], e), s9, span(t, tGrade - .3, tGrade + .7) * (1 - agOut), { hl });
         V(.9, () => {
           const fu = span(t, tLike - .25, tLike + .4) * (1 - agOut);
           if (fu > 0) { ctx.save(); ctx.globalAlpha *= clamp(fu * 2); ctx.translate(0, 30 * (1 - expoOut(fu))); fridge(ctx, 1468, 512, 1); ctx.restore(); }
-          caps(ctx, 'EU RATING FOR DATA CENTERS', 1290, 560, span(t, tGrade + .2, tGrade + .7) * (1 - agOut), { size: 22, col: P.cream, align: 'center', spacing: .16 });
-          const lk = span(t, tGrade + .2, tGrade + .8) * (1 - agOut); if (lk > 0) { ctx.strokeStyle = rgba(P.cream, .45 * lk); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1254, 576); ctx.lineTo(1254, 626); ctx.stroke(); }
+          caps(ctx, 'EU RATING FOR DATA CENTERS', 1290, 580, span(t, tGrade + .2, tGrade + .7) * (1 - agOut), { size: 22, col: P.cream, align: 'center', spacing: .16 });
+          const lk = span(t, tGrade + .2, tGrade + .8) * (1 - agOut); if (lk > 0) { ctx.strokeStyle = rgba(P.cream, .45 * lk); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1254, 594); ctx.lineTo(1254, 628); ctx.stroke(); }
         });
       }
       // 7.10 THE RULE rises from the town and is signed; it flies into the 2030 card at 7.11
       const ru = span(t, tCities - .3, tCities + .7), rFly = span(t, t711 - .55, t711 - .05);
       if (ru > 0 && rFly < 1) {
-        const p0 = S(1, 800, 410), p1 = [YC[1][0], RY], e = sineIO(rFly), px = lerp(p0[0], p1[0], e), py = lerp(p0[1] + (1 - expoOut(ru)) * 260, p1[1], e), sc = lerp(Math.pow(cam.z, 1), CH / 270, e);
+        const p0 = S(1, 800, 500), p1 = [YC[1][0], RY], e = sineIO(rFly), px = lerp(p0[0], p1[0], e), py = lerp(p0[1] + (1 - expoOut(ru)) * 260, p1[1], e), sc = lerp(Math.pow(cam.z, 1), CH / 270, e);
         ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc);
         Q.paper(ctx, 0, 0, t, { w: 210, h: 270, title: 'THE RULE', titleSize: 22, lines: Math.round(5 * sineIO(span(t, tRule - .2, tRule + .5))), sign: span(t, tRule + .35, tNoClean + .2), glow: .6 * ru * (1 - e), a: clamp(ru * 2) });
         ctx.restore();
@@ -297,9 +299,6 @@ export default async function c09(Tm, R) {
       // the spark from each dated card into the building (2030, 2035, 2040)
       for (let i = 1; i < 4; i++) { const s0 = tAct[i] - .05, u = span(t, s0, s0 + .4); if (u <= 0 || u >= 1) continue; const e = expoIn(u), c0 = [YC[i][0], RY + CH / 2], x = lerp(c0[0], bc[0], e), y = lerp(c0[1], bc[1], e) - 80 * Math.sin(Math.PI * e);
         K.halo(ctx, x, y, 50, .9, GOLD.base, GOLD.core); ctx.fillStyle = GOLD.core; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); }
-      // the rail of dated cards (screen space; leaves upward at 7.19)
-      const railOut = expoIn(span(t, t719 - .1, t719 + .7));
-      if (railOut < 1) { ctx.save(); ctx.translate(0, -300 * railOut); rail(ctx, t); ctx.restore(); }
       // the chart panel (7.14–7.17) → the thermometer (7.18); NOT ON TRACK
       const pIn = expoOut(span(t, t714 - .25, t714 + .55)), pOut = expoIn(span(t, t719 - .15, t719 + .6));
       if (pIn > 0 && pOut < 1) { ctx.save(); ctx.translate(720 * (1 - pIn) + 760 * pOut, 0); panel(ctx, t); ctx.restore(); }
@@ -370,7 +369,7 @@ export default async function c09(Tm, R) {
   const standU = (t) => back(span(t, tAsk - .35, tAsk + .45));
   const youHall = (t) => (ctx, x, y, sc) => { const k = standU(t); K.du(ctx, x, lerp(1060, 924, k), 250, { pose: k > .6 ? 'look' : 'stand', view: 'back', dir: 1, light: 1, back: .5, look: .2 + .2 * k }); };
   const S721 = { id: '7.21', pre: .4,
-    out: { k: 'portal', lead: .45, dur: 1.4, ease: sineIO, fadeFrom: .12, fadeTo: .45, radius: 4, win: (t) => { const z = zHall(t); return [960 + (SCR[0] - 960) * z, 330 + (SCR[1] - 330) * z, SCR[2] * z, SCR[3] * z]; } },
+    out: { k: 'portal', lead: .35, dur: 1.4, ease: sineIO, fadeFrom: .12, fadeTo: .45, radius: 4, win: (t) => { const z = zHall(t); return [960 + (SCR[0] - 960) * z, 330 + (SCR[1] - 330) * z, SCR[2] * z, SCR[3] * z]; } },
     draw(ctx, t) {
       ctx.save(); K.zoomAt(ctx, zHall(t), 960, 330);
       hall(ctx, t, { you: youHall(t), screen: (c2) => screen721(c2, t) });
@@ -398,18 +397,19 @@ export default async function c09(Tm, R) {
       ctx.restore();
       // 7.23 BILL · AIR · RIVER (a tick on each word) · 7.24 GUILT, struck
       if (tile > 0) {
-        ctx.save(); ctx.translate(0, sh * (1 - expoOut(span(t, t723 - .2, t723 + .5))));
-        const g = span(t, t724 - .2, t724 + .3);
+        const g = span(t, t724 - .15, t724 + .4);
+        ctx.save(); ctx.translate(0, sh * (1 - expoOut(span(t, t723 - .2, t723 + .5))) - sh * expoIn(g));
         [['BILL', tBill], ['AIR', tAir], ['RIVER', tRiver]].forEach(([s, tw], i) => {
-          const x = cx + (i - 1) * 230, y = sy + 150; ctx.save(); ctx.globalAlpha *= 1 - .7 * g;
+          const x = cx + (i - 1) * 230, y = sy + 150; ctx.save();
           ctx.fillStyle = rgba('#24306a', .9); ctx.beginPath(); ctx.roundRect(x - 95, y - 110, 190, 220, 14); ctx.fill();
           icon723(ctx, i, x, y - 22, t);
           caps(ctx, s, x, y + 82, 1, { size: 24, col: P.cream, align: 'center', spacing: .16 });
           Q.tick(ctx, x + 64, y - 80, 40, span(t, tw - .05, tw + .35));
           ctx.restore();
         });
-        if (g > 0) { const k = span(t, tGuilt - .25, tGuilt + .2); big(ctx, [['GUILT', .1]], cx, sy + 190, 96, k, { align: 'center' }); Q.strike(ctx, cx - 190, sy + 165, cx + 190, sy + 140, span(t, tGuilt + .15, tGuilt + .5), { lw: 10 }); }
         ctx.restore();
+        const gk = span(t, t724 + .05, t724 + .6);
+        if (gk > 0) { ctx.save(); ctx.translate(0, sh * .5 * (1 - expoOut(gk))); big(ctx, [['GUILT', .1]], cx, sy + 200, 96, gk, { align: 'center' }); Q.strike(ctx, cx - 190, sy + 175, cx + 190, sy + 150, span(t, tGuilt + .05, tGuilt + .4), { lw: 10 }); ctx.restore(); }
       }
     }
   }
@@ -422,7 +422,7 @@ export default async function c09(Tm, R) {
   // ================================================================ S725 YOUR QUESTION · ALL OF A.I. · HANNAH RITCHIE (7.25)
   const a725 = R['7.25'] - .4, tChat = at('chatbot', '7.25'), tQuest = at('question', '7.25'), tNotP = at('not the problem', '7.25'), tSays = at('says', '7.25');
   const NC = [960, 770];
-  const S725 = { id: '7.25', pre: .4,
+  const S725 = { id: '7.25', pre: .2,
     out: { k: 'portal', lead: .45, dur: 1.4, ease: sineIO, fadeFrom: .12, fadeTo: .5, radius: 10, win: [NC[0] - 300, NC[1] - 150, 600, 220] },
     draw(ctx, t) {
       ctx.save(); K.zoomAt(ctx, 1 + .04 * sineIO(span(t, a725, a725 + 7)), 820, 520);
@@ -451,17 +451,19 @@ export default async function c09(Tm, R) {
   const a726 = R['7.26'] - .4, tPress = at('pressure', '7.26'), tPermits = at('permits', '7.26'), tSigned = at('signed', '7.26');
   const PM = [960, 470];                                       // the permit on the council table (hall coordinates)
   const camHall = (t) => Q.chain(t, { z: 1, fx: 960, fy: 330 }, [[a726 + .25, 2.0, { z: 1.5, fx: 960, fy: 500 }, quartIO], [tSigned - .2, 3, { z: 1.62, fy: 486 }, sineIO]]);
+  // the gold seal on the permit, in screen space: c10 opens out of it (IRIS: the world of 2050 fills the seal)
+  const sealAt = (t) => { const c = camHall(t), z = c.z * (1 + .012 * Math.sin(Math.PI * span(t, tSigned + .3, tSigned + .55))); return [c.fx + (PM[0] + 23 - c.fx) * z, c.fy + (PM[1] + 54 - c.fy) * z, 36 * z]; };
   const S726 = { id: '7.26', pre: .4,
-    out: { k: 'pull', lead: .4, dur: 1.4, ease: sineIO, fadeFrom: .5, fadeTo: .95, radius: 10, win: (t, h) => winS01At(t, h.R) },
+    out: { k: 'iris', lead: .35, dur: 1.35, pushA: .6, rim: GOLD.core, c: (t) => sealAt(t) },
     draw(ctx, t) {
       const c = camHall(t), bump = .012 * Math.sin(Math.PI * span(t, tSigned + .3, tSigned + .55));
       ctx.save(); K.zoomAt(ctx, c.z * (1 + bump), c.fx, c.fy);
       hall(ctx, t, {
         you: (c2, x, y) => K.du(c2, x, 924, 250, { pose: 'look', view: 'back', dir: 1, light: 1, back: .5, look: .3 }),
-        screen: (c2) => clipMini(c2, t, Tm),
+        screen: (c2) => { clipMini(c2, t, Tm); const dm = sineIO(span(t, a726 + .3, a726 + 1.1)); if (dm > 0) { c2.fillStyle = rgba('#101848', .9 * dm); c2.fillRect(SCR[0], SCR[1], SCR[2], SCR[3]); } lab(c2, 'PERMITS', 960, 318, span(t, tPermits - .15, tPermits + .35), { size: 30 }); },
         table: (c2) => {
           const pu = span(t, a726 + .2, a726 + .9);
-          Q.paper(c2, PM[0], PM[1] + 30 * (1 - expoOut(pu)), t, { w: 150, h: 196, title: 'PERMIT', titleSize: 17, lines: 5, sign: span(t, tSigned - .1, tSigned + .45), seal: span(t, tSigned + .25, tSigned + .65), glow: .5 * span(t, tPress, tPress + .6), a: clamp(pu * 2) });
+          Q.paper(c2, PM[0], PM[1] + 30 * (1 - expoOut(pu)), t, { w: 170, h: 240, title: 'PERMIT', titleSize: 18, lines: 3, sign: span(t, tSigned - .1, tSigned + .45), seal: span(t, tSigned + .25, tSigned + .65), glow: .5 * span(t, tPress, tPress + .6), a: clamp(pu * 2) });
         },
         after: (c2, row) => {   // gold arrows rise from the people toward the permit (pressure), row by row
           if (row !== 3) return; const r = prng(33);
@@ -470,7 +472,6 @@ export default async function c09(Tm, R) {
         },
       });
       ctx.restore();
-      lab(ctx, 'PERMITS', 960, 152, span(t, tPermits - .1, tPermits + .4), { size: 34 });
     } };
   function chevron(ctx, x, y, q, a) { if (a <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(q); ctx.strokeStyle = rgba(GOLD.lit, a); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = rgba(GOLD.base, .8 * a); ctx.shadowBlur = 10; ctx.beginPath(); ctx.moveTo(-10, -12); ctx.lineTo(4, 0); ctx.lineTo(-10, 12); ctx.stroke(); ctx.restore(); }
 
