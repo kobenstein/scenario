@@ -25,6 +25,7 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 - Video-ID, Termin und Titel in die Projekt-Erinnerung (Zeile des Films + RELEASE-SLOTS), in die Film-Notiz, Sheet „Filme und Ideen“ und `themen/nummern-liste.md` eintragen.
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
+**Dauerfreigabe (Jakob 16.12.):** Nie fragen, keine Entscheidungskarte. Alle Schritte gehören selbstverständlich zu jedem Upload. RC mit Jakobs eigener Nachricht aus dem Film-Thread starten.
 Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur EINE Studio-Sitzung gleichzeitig; Erweiterung muss angemeldet und die Claude-Desktop-App beendet sein (sonst hängt Chrome). Alles am iMac nur auf „/Volumes/Jakob - 6A“ ablegen (interne Platte voll).
 **Achtung Beschreibung:** Speichern in Studio schreibt die Beschreibung zurück, die beim Laden der Seite galt. Seite vor jeder Studio-Runde neu laden und danach `python3 tools/check_descriptions.py` (bei Fehlern `--fix`) laufen lassen. Im Auftrag immer: „Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.“ Studio-Klicks gehen nur durch, wenn Jakobs eigene Nachricht die Sitzung erreicht; den Auftrag deshalb mit seiner Nachricht starten.
 1. **Monetarisierung → An**, Anzeigeneignung ehrlich ausfüllen, Mid-Rolls an. API-Uploads starten immer mit Werbung AUS.
@@ -43,5 +44,5 @@ Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur
 2. **Repo:** Eintrag in `films/filme.json` (nr, ordner, titel, video, veroeffentlicht, skript_quellen, thumbnail_quelle, code_herkunft), Code nach `films/NN-titel/code/` (ohne Audio/Video/Dateien > 1 MB, die in der README listen), dann `python3 tools/sync_projektordner.py NN --youtube`.
 3. **Merge:** PR auf main öffnen und ohne Konflikt selbst mergen.
 4. **Filmliste (Jakobs Sheet):** „The Good Takeoff – Filme und Ideen“ (Google Sheets, ID `12yIldvXemnQQF1fD_COAev4Xy6W9XZfVI8VWpUIEKZ8`, Tab „Filme“) in place bearbeiten, nie neue Datei: Zeile #NN mit Status (geplant/online), Titel, Datum TT.MM.JJJJ, YouTube-Link, Notiz. Fehlt die Zeile, anhängen. Zwischen 10.11. und 27.11. wurde das vergessen, weil der Schritt nur in Abschnitt 2 stand.
-5. **Pin:** angepinnter Kanal-Kommentar aus Abschnitt 4 steht oben.
+5. **Pin:** `python3 tools/check_pins.py` grün (Exit 0); fehlt ein Pin, sofort posten + anpinnen (iMac offline → MacBook), nie vertagen. Nach Neu-Upload Pin auf der NEUEN ID (Jakob 16.12.).
 Jakob in der Release-Zeile melden: „Archiv: Drive ✓ Repo ✓ main ✓ Liste ✓ Pin ✓“ (oder was fehlt).

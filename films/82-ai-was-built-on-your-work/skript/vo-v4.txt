@@ -1,0 +1,100 @@
+A.I. was built on your work.
+
+The answer you typed into a forum, late at night, to help a stranger. The review you wrote. The post you shared. The photo, with the caption you thought about for a minute.
+
+It's all in there. Inside a machine that has read more than any human ever could. Nobody asked you. Nobody paid you.
+
+So what are you owed?
+
+Some people are already getting paid. Big platforms that sell access to their users' posts. Book authors and their publishers, about three thousand dollars a book.
+
+But not you. And not because someone forgot. You can't be paid that way at all. There are billions of people like you, and no record of whose words are whose.
+
+So a check will never find you. But a different kind of payment could. Not a check for a few. A share for everyone.
+
+Because it was built from all of us. So a piece of it should belong to all of us.
+
+And inside the companies that built it, some people saw it clearly. Now some of those same companies are putting that share on the table.
+
+Look at what's inside. If you post on Facebook or Instagram, Meta uses your public posts to train its A.I. LinkedIn does the same with your profile and your posts, switched on by default.
+
+One of Microsoft's own scientists wrote it down, in an internal paper that a court case brought into the open in September. He called the training possibly "the largest theft of labor in human history."
+
+That's one employee. Microsoft says his words reflect "one employee's individual perspective, are not a legal analysis, and do not represent the company's views." Fair enough.
+
+Is that theft, or simply how learning works? The builders say it's learning. And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.
+
+[CLIP K2: Sam Altman (OpenAI), Fair Use / ob Urheber bezahlt werden sollen, ZEITMARKE OFFEN]
+[ERSATZ: "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it."]
+
+It's a serious argument. You learn by reading too. And in this case, the court hasn't ruled yet.
+
+But while the lawyers argue, money has started to move. A court has approved Anthropic's deal with book authors: about three thousand dollars per book. Reddit earns from licensing deals with Google and OpenAI. And the internet company Cloudflare now blocks A.I. crawlers by default. It's testing a way to charge them for every page they take.
+
+Now look at who gets paid. The author with a book on the shelf. The platform with a contract. The website with a lock on the door. Each of them can prove what's theirs. Each of them can say no. Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.
+
+[CLIP K1: Matthew Prince (Cloudflare), wer das Netz bezahlt / KI-Firmen sollen zahlen, ZEITMARKE OFFEN]
+[ERSATZ: "In his words: The web has never been free. Someone has always paid for it."]
+
+So what about the billions of people who can't prove a thing? One company wants to be paid more for exactly their words. Would any of that money ever reach you? [MID-ROLL]
+
+That company is Reddit. It reportedly wants A.I. companies to pay it more whenever its posts get quoted in A.I. answers. But that money would go to Reddit, not to the millions whose words taught the machine how we talk.
+
+Try to write their check. Your forum answer has no contract. Your review has no registration number.
+
+And there's a second problem. A one-time payment assumes the machine is finished with you. It isn't.
+
+In those same Microsoft files, staff warned of a "doom loop," a threat to the quality of the machines themselves. On Stack Overflow, the biggest help site for programmers, new questions fell from about two hundred thousand a month at its peak to fewer than a thousand. Many people now ask the machine instead. And on Wikipedia, fewer humans visit than before. Marshall Miller at the Wikimedia Foundation sees it up close.
+
+[CLIP K3: Marshall Miller (Wikimedia Foundation), Rückgang menschlicher Besuche durch generative KI, ZEITMARKE OFFEN]
+[ERSATZ: "In the foundation's own words: these declines reflect the impact of generative A.I. and social media."]
+
+Feed a machine only its own words, and over a few generations it turns to nonsense. Researchers in London found the cure: a single data point from outside that loop, one piece of real human work, was enough to stop the slide. Just one. Those were simple models, but the lesson is hard to miss. The machine can't make that piece for itself. And the companies already pay for it. One firm, Mercor, says it pays experts around a hundred dollars an hour on average to feed the machines fresh human work.
+
+So the machine doesn't need you once. It needs you for as long as it runs. A single payment can't settle a debt that keeps growing.
+
+So if you can't pay everyone once, how do you pay everyone forever? [MID-ROLL]
+
+One place has already answered almost exactly that question. Alaska.
+
+Under Alaska's ground, there is oil. And Alaska decided that this oil belongs to everyone who lives there. So the oil money feeds a fund. And every year, every resident gets a dividend from it. The same amount for each person. This year, twelve hundred dollars.
+
+Nobody has to prove they found the oil. Living there is enough. And nobody calls it charity. It's what owners get.
+
+Now hold that next to A.I. The raw material of these machines isn't oil. It's human writing. Human answers. Human pictures. And unlike oil, we made it ourselves.
+
+So here is what's needed, plainly. A public share of A.I.: a slice of the A.I. companies' shares, put into a fund held for the people whose work built them. And from it, the same dividend for every person, for as long as the machines keep learning from us.
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+It sounds like a dream. Yet this year, versions of it landed on the table, some from the very people building A.I.
+
+OpenAI has sketched a "Public Wealth Fund": a public fund with a stake in A.I.'s growth, paying returns directly to people. How it would work, and who would benefit, is still open.
+
+Anthropic has put five percent of its shares into a new public benefit fund, and possibly more if its share price keeps climbing. Those shares are already in the fund. And it's fair to ask why now. Anthropic announced it one month before its giant stock market debut, OpenAI is preparing its own, and a generous promise looks good before one.
+
+And the idea isn't owned by one side. In the United States, President Trump has floated a public stake in the leading A.I. companies, paid to households as a dividend, with the details still open. Bernie Sanders has proposed a public fund holding half of them, and an earlier film here covered that plan. In South Korea, the president's top policy adviser has raised the idea of an "A.I. national dividend." Left, right, East and West keep arriving at the same answer.
+
+But these are promises, not contracts. Nobody has signed anything that pays you. And there's a catch in every one of these plans. It decides whether you ever see a cent. [MID-ROLL]
+
+The catch is the gap between a fund and a payout. Anthropic's new fund is a company that Anthropic itself owns. A fund can hold shares for decades and never send you anything. A national plan pays the citizens of one country, while the machine learned from people everywhere.
+
+So a fair plan needs one condition above all: the same share for every person. Not more for those with lawyers. Not more for those with platforms. Equal, like Alaska. Paid out, not just held. Run in the open, by people who don't answer to the companies.
+
+The strongest objection deserves a fair hearing: free learning is how A.I. got this good, and a price could slow it down. But a share is not a price. Nobody pays per page, so the learning stays free. What gets split is growth that doesn't exist yet. The only question is who owns a piece of what the machines earn.
+
+So what can you do now?
+
+Check your settings. On LinkedIn, you can switch off A.I. training. It protects what you post from now on, not what's already been taken.
+
+Keep sharing your own work, under your own name. About half of the new articles online are already written by machines, yet most of what people actually find is still written by humans. Your work keeps that human signal alive, and it's the reason a share for you is fair at all.
+
+And whenever a plan to share A.I.'s wealth comes up, ask one question: does every person get the same share? It protects you from plans that sound generous but pay only a few. Ask the people you vote for.
+
+Now picture a morning a few years from now. That answer you typed late at night, for a stranger, is still in the machine. And on your phone, a small payment arrives. Not charity. Your dividend.
+
+It was built from all of us. So a piece of it should belong to all of us.
+
+That's why this channel exists: so that the arrival of superintelligence goes well for everybody, including the people who built it without knowing. Want to help make that happen? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.

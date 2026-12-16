@@ -21,11 +21,17 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Vorschau-Raum → **Stopp 4**
 6. Upload + Einplanen (Skill `good-takeoff-upload`), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
 
+**SKILL-CHECK NACH JEDEM SKILL (Jakob 16.12.):** Jedes Mal, wenn ein Skill benutzt wurde (Fach-Skill oder dieser hier), direkt danach prüfen, ob er wirklich befolgt wurde:
+1. Den Skill neu öffnen (nicht aus dem Gedächtnis) und jeden Schritt, jede Pflichtprüfung und jede Regel abhaken: ✓ erledigt, ✗ nicht erledigt, – trifft nicht zu (mit Grund). Dazu die passenden REGELN-Abschnitte.
+2. Jedes ✗ wiederholen und ausbessern, dann erneut prüfen, bis alles ✓ oder – ist. Nur wenn ein Werkzeug fehlt oder ein Filter blockt, bleibt ein ✗ stehen und wird Jakob beim Namen genannt.
+3. Erst danach geht etwas an Jakob. Jede Nachricht mit Ergebnis aus einem Skill trägt die Zeile „Skill-Check: X von Y erfüllt, offen: …“.
+Gilt auch für Nachbesserungen nach Feedback (z. B. neue Thumbnail-Runde: ganzer Skill-Ablauf, nicht nur schnell neu generieren) und im Autonom-Modus.
+
 Nach Stopp 3 ohne Zwischenstand durchbauen. Bei jedem Stopp eine Marktcheck-Tabelle (ähnliche Filme, Aufrufe, Abos, Datum) und ein Satz, warum genau das geklickt wird.
 Bei Feedback „nur minimal ändern“ Text und Storytelling nicht umschreiben, nur das Benannte.
 
 ## Autonom-Modus (Jakob 27.11.)
-Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen alle vier Stopps: an jeder Stelle die eigene Empfehlung, alle Prüfungen laufen (Marktcheck, Regel-Check, Faktencheck, Clip-Check, Beschreibungs-Check), Einplanen am nächsten freien Slot 17:00 Wien inklusive Studio-Schritten und Archiv. Halt nur bei Faktencheck rot, Urheberrechtsanspruch, nicht freigegebenem Sponsor-Block, falschem YouTube-Kanal oder fehlendem Master. Ergebnis mit je einem Satz Begründung pro Entscheidung melden.
+Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen alle vier Stopps: an jeder Stelle die eigene Empfehlung, alle Prüfungen laufen (Marktcheck, Regel-Check, Faktencheck, Clip-Check, Beschreibungs-Check), Einplanen am nächsten freien Slot 17:00 Wien inklusive Studio-Schritten und Archiv. Halt nur bei Faktencheck rot, Urheberrechtsanspruch, nicht freigegebenem Sponsor-Block, falschem YouTube-Kanal oder fehlendem Master. Ergebnis mit je einem Satz Begründung pro Entscheidung melden. Der Skill-Check läuft auch hier, die Zeile „Skill-Check: X von Y“ steht in der Endmeldung.
 
 ## Rhythmus
 - 1 Film pro Tag, fester Slot 17:00 Wien, lückenlos. Freigegebene Filme selbst einplanen und die Release-Slots in der Projekt-Erinnerung nachziehen.

@@ -1,0 +1,40 @@
+{
+ "C3": {
+  "speaker": "Erin Brockovich",
+  "role": "environmental campaigner",
+  "date": "OCT 2026",
+  "src": "Offline with Jon Favreau (Crooked Media), 3.10.2026",
+  "quote": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+  "cues": [
+   "Look, I don't think this is about",
+   "trying to stop innovation.",
+   "This is about where",
+   "you're building them,",
+   "how you're building them,",
+   "what resources are going",
+   "to be taken without",
+   "any type of questions.",
+   "They don't want you",
+   "to ask questions."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+  "status": "wording from two auto-transcripts, not yet checked against the original sound (clips_cfg.json)"
+ },
+ "C2": {
+  "speaker": "Hannah Ritchie",
+  "role": "data scientist, Our World in Data",
+  "date": "AUG 2026",
+  "src": "The Prof G Pod – Scott Galloway, 20.8.2026",
+  "quote": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+  "cues": [
+   "But I think the second thing",
+   "that I think people",
+   "underappreciate is the challenge",
+   "with energy demand for AI",
+   "is really a geographical",
+   "and localized problem."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+  "status": "wording from two auto-transcripts, not yet checked against the original sound (clips_cfg.json)"
+ }
+}
