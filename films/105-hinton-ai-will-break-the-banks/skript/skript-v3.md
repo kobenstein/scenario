@@ -4,7 +4,7 @@ Sprecherskript für The Good Takeoff, nach der Kritik überarbeitet (siehe kriti
 
 **Lesehilfe.** Gesprochen wird nur, was zwischen den Zeilen SKRIPT START und SKRIPT ENDE steht und weder in eckigen Klammern noch in einem Kommentar steht. In eckigen Klammern stehen Regie-Tags, Bildnotizen, Einblendungen mit Quelle, die Clip-Marken mit exaktem Wortlaut und die Werbe-Marken. Im Sprechtext steht immer A.I. mit Punkten, in Einblendungen AI. Die Notizen rund um das Skript vermeiden die Suchwörter der Regeln und sagen stattdessen Abo-Aufruf, Kurs-Satz, Werbe-Marke und Clip-Marke. So liefert die Textsuche über die ganze Datei genau die geforderten Treffer. Aus demselben Grund stehen die Clip-Stellen in den Hook-Varianten in runden Klammern. Alle Zeiten sind Schätzungen aus der Wortzahl bei üblichem Sprechtempo plus den geschätzten Clip-Längen. Echte Zeiten gibt es erst mit der Stimme.
 
-## Stand 16.12.2026 · Fassung 3 (Faktencheck eingearbeitet, siehe faktencheck.md: Pflicht T2, T4, T5, T6, dazu T3, P2, O2, O3, O5; T1 bewusst nicht, Titelversprechen)
+## Stand 16.12.2026 · Fassung 3 · Clip-Zeilen am 16.12. abends an den Wortlaut der echten Schnitte angepasst (K1 Komma, K3 endet nach „…financial system.“ ohne „At the Fed…“ und sagt „we're right“, K4b „Google Cloud Services“, Einblendung K4b mit „press conference“); Sprechtext unverändert · (Faktencheck eingearbeitet, siehe faktencheck.md: Pflicht T2, T4, T5, T6, dazu T3, P2, O2, O3, O5; T1 bewusst nicht, Titelversprechen)
 
 ## Fassung 2
 
@@ -108,7 +108,7 @@ He helped invent modern A.I. He holds a Nobel Prize. And he keeps his savings in
 
 His reason, in his own words.
 
-[CLIP K1: „These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.“]
+[CLIP K1: „These things can design attacks that we don't understand, or they will be able to soon. I just don't think the banking system's safe.“]
 [ON SCREEN: ORIGINAL FOOTAGE · Geoffrey Hinton · Future of Life Institute · recorded mid-2026]
 
 Now think of your money. Your paycheck. Your savings. It isn't cash in a vault. It's a number on a bank's computer.
@@ -172,7 +172,7 @@ Early December, the United States. Not banks, but systems that pay people. Attac
 
 In the same week, the chair of the Federal Reserve, America's central bank, faced the press. He spoke of “advances in superintelligence”. And he said this.
 
-[CLIP K3: „These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.“]
+[CLIP K3: „These advances hold great promise, though we're right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system.“]
 [ON SCREEN: ORIGINAL FOOTAGE · Chair Warsh, Federal Reserve · press conference, 9 Dec 2026]
 
 [thoughtful] Superintelligence. From the head of the Federal Reserve.
@@ -197,8 +197,8 @@ A second bank also buys you access. Hinton's own example is Canada: its banks ca
 
 And the bigger limit: your three banks may lean on the same supplier. The Governor of the Bank of England has described that weak point.
 
-[CLIP K4b: „Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.“]
-[ON SCREEN: ORIGINAL FOOTAGE · Governor Bailey, Bank of England · 26 Nov 2026]
+[CLIP K4b: „Recent outages with Google Cloud Services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.“]
+[ON SCREEN: ORIGINAL FOOTAGE · Governor Bailey, Bank of England · press conference, 26 Nov 2026]
 
 It showed in America this December: a single contractor took its payment systems offline, and several states lost them at once.
 [ON SCREEN: Associated Press, 10 Dec 2026 · contractor CGI · Arizona, Illinois, Iowa, Wyoming]

@@ -1,5 +1,5 @@
 {
- "_comment": "Film 105 clip cuts (wording = skript-v3.md [CLIP ...] lines; sources and time marks = skript/clips-kandidaten.md, research 15.12.2026). The cuts are made at the iMac and land on this branch as films/105-hinton-ai-will-break-the-banks/clips/K1.mp4, K3.mp4, K4b.mp4, K2.mp4 (+ clips-105.md); bash rerun.sh <that clips dir> puts them in. 'in' 0.0 = the slot starts on the first frame of the cut (the picture starts there too); 'out' null = automatic end (clips_wav.py: last voiced frame + 0.25 s; 'in' null would also trim the start: first voiced frame - 0.15 s); 'len' null = the slot takes the clip's own length and every time after it moves. est_dur = the silent placeholder slot while no cut exists (build_vo.py, default mode). After cutting: listen, correct transcript/cues/align to the EXACT spoken words (K3 from the PRELIMINARY Fed transcript, K4b from Bailey's speech text: both may differ slightly from what was said).",
+ "_comment": "Film 105 clip cuts (wording = skript-v3.md [CLIP ...] lines; sources and time marks of the REAL cuts, made 16.12.2026 and checked by Whisper word times, level curve, spectrogram and stills; the cuts and their notes are private and never go into this public repo: films/105-hinton-ai-will-break-the-banks/clips/ is in .gitignore). bash rerun.sh <that clips dir> puts them in. 'in' 0.0 = the slot starts on the first frame of the cut (the picture starts there too); 'out' null = automatic end (clips_wav.py: last voiced frame + 0.25 s; 'in' null would also trim the start: first voiced frame - 0.15 s); 'out' set = that second of the file; 'len' null = the slot takes the clip's own length and every time after it moves. 'mute' = [[from, to], ...] seconds of the FILE whose sound clips_wav.py replaces with the clip's own room tone (a second speaker in a pause). est_dur = the silent placeholder slot while no cut exists (build_vo.py). transcript/cues/align = what is said in the cut (cues: one subtitle line <= 34 chars each; align: the same lines spelled for the forced alignment).",
  "K1": {
   "ampel": "gelb",
   "einordnung": "His reason, in his own words.",
@@ -11,10 +11,10 @@
   "role": "Nobel laureate, A.I. pioneer",
   "year": "2026",
   "src": "Future of Life Institute interview, recorded mid-2026, released 11.12.2026",
-  "transcript": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+  "transcript": "These things can design attacks that we don't understand, or they will be able to soon. I just don't think the banking system's safe.",
   "cues": [
    "These things can design attacks",
-   "that we don't understand",
+   "that we don't understand,",
    "or they will be able to soon.",
    "I just don't think",
    "the banking system's safe."
@@ -27,12 +27,12 @@
    "the banking system's safe"
   ],
   "topic": "hook: the title in his own voice (why he does not trust the banking system)",
-  "source": "B-HMzJ-ixyg 4:16-5:10",
-  "tc_note": "im Block 4:16-5:10, Wortlaut am Original geprüft (stopp1.md), Sekunde am iMac im Transkript setzen",
-  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=256s",
+  "source": "B-HMzJ-ixyg 4:33.50-4:41.38",
+  "tc_note": "Schnitt 4:33,50–4:41,38 (7,88 s, 1080p24, −15,7 LUFS); im Clip Bildschnitt auf die Totale bei 0:05,33; Wortlaut am Schnitt geprüft (Whisper-Wortzeiten, 16.12.2026)",
+  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=273s",
   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
-  "src_start": 256.0,
-  "src_end": 310.0,
+  "src_start": 273.5,
+  "src_end": 281.38,
   "est_dur": 8.0
  },
  "K3": {
@@ -40,40 +40,36 @@
   "einordnung": "In the same week, the chair of the Federal Reserve, America's central bank, faced the press. He spoke of “advances in superintelligence”. And he said this.",
   "file": "K3.mp4",
   "in": 0.0,
-  "out": null,
+  "out": 11.74,
   "len": null,
   "speaker": "Kevin Warsh",
   "role": "Chair, Federal Reserve",
   "year": "2026",
-  "src": "Federal Reserve, FOMC Introductory Statement, 9.12.2026",
-  "transcript": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+  "src": "Federal Reserve, FOMC Press Conference, 9.12.2026",
+  "transcript": "These advances hold great promise, though we're right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system.",
   "cues": [
    "These advances hold great promise,",
-   "though we are right",
-   "to be concerned that bad actors",
+   "though we're right to be concerned",
+   "that bad actors",
    "are using these new technologies",
-   "to disrupt the U.S.",
-   "financial system.",
-   "At the Fed we are alert",
-   "to these risks."
+   "to disrupt",
+   "the U.S. financial system."
   ],
   "align": [
    "these advances hold great promise",
-   "though we are right",
-   "to be concerned that bad actors",
+   "though we're right to be concerned",
+   "that bad actors",
    "are using these new technologies",
-   "to disrupt the u s",
-   "financial system",
-   "at the fed we are alert",
-   "to these risks"
+   "to disrupt",
+   "the u s financial system"
   ],
-  "topic": "the Fed chair: bad actors use the new technologies to disrupt the financial system; the Fed is alert",
-  "source": "WAB874uMY0o 2:35-3:10",
-  "tc_note": "geschätzt 2:35-3:10 (Wortzählung), Wortlaut aus dem vorläufigen offiziellen Transkript: am iMac abhören und In/Out setzen",
-  "url": "https://www.youtube.com/watch?v=WAB874uMY0o&t=155s",
+  "topic": "the Fed chair: bad actors use the new technologies to disrupt the U.S. financial system",
+  "source": "_R5bWNkOOVY 3:28.64-3:40.38",
+  "tc_note": "Schnitt 3:28,64–3:40,38 (11,74 s, 720p29,97, −29,6 LUFS: build_vo.py hebt ihn wie jeden Clip auf den Sprechpegel der Stimme, hier +5,3 dB statt −9,3 dB bei K1/K2, also ~+14,6 dB mehr); beginnt mit der Saal-Totale, Warsh im Bild ab 0:05,04; endet nach „…financial system.“ (ohne „At the Fed…“); out = Ende des Schnitts (die automatische Endsuche bei −40 dBFS würde den leisen Clip 0,13 s früher beenden)",
+  "url": "https://www.youtube.com/watch?v=_R5bWNkOOVY&t=208s",
   "lower_third": "ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026",
-  "src_start": 155.0,
-  "src_end": 190.0,
+  "src_start": 208.64,
+  "src_end": 220.38,
   "est_dur": 12.0
  },
  "K4b": {
@@ -87,30 +83,30 @@
   "role": "Governor, Bank of England",
   "year": "2026",
   "src": "Bank of England, Financial Stability Report Press Conference, 26.11.2026",
-  "transcript": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+  "transcript": "Recent outages with Google Cloud Services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
   "cues": [
-   "Recent outages with Google",
-   "cloud services and Microsoft",
-   "have illustrated how",
-   "operational dependencies mean",
+   "Recent outages",
+   "with Google Cloud Services",
+   "and Microsoft have illustrated",
+   "how operational dependencies mean",
    "disruption at a single provider",
    "can affect many firms."
   ],
   "align": [
-   "recent outages with google",
-   "cloud services and microsoft",
-   "have illustrated how",
-   "operational dependencies mean",
+   "recent outages",
+   "with google cloud services",
+   "and microsoft have illustrated",
+   "how operational dependencies mean",
    "disruption at a single provider",
    "can affect many firms"
   ],
   "topic": "one supplier, many banks: an outage at a single provider hits many firms at once",
-  "source": "WR9sNt3eIWU 5:20-6:40",
-  "tc_note": "geschätzt 5:20-6:40 (Wortzählung), Wortlaut aus Baileys Redetext (gesprochen evtl. leicht anders): am iMac abhören und In/Out setzen",
-  "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=320s",
-  "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026",
-  "src_start": 320.0,
-  "src_end": 400.0,
+  "source": "WR9sNt3eIWU 6:37.42-6:47.32",
+  "tc_note": "Schnitt 6:37,42–6:47,32 (9,90 s, 1080p30, −19,1 LUFS); Wortlaut am Schnitt geprüft (Whisper-Wortzeiten): „Google Cloud Services“",
+  "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=397s",
+  "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · PRESS CONFERENCE, 26 NOV 2026",
+  "src_start": 397.42,
+  "src_end": 407.32,
   "est_dur": 9.0
  },
  "K2": {
@@ -120,6 +116,12 @@
   "in": 0.0,
   "out": null,
   "len": null,
+  "mute": [
+   [
+    4.27,
+    4.535
+   ]
+  ],
   "speaker": "Geoffrey Hinton",
   "role": "Nobel laureate, A.I. pioneer",
   "year": "2026",
@@ -140,12 +142,12 @@
    "the benefits equally"
   ],
   "topic": "close: for all his warnings, a wonderful technology if we share the benefits equally",
-  "source": "B-HMzJ-ixyg 6:23",
-  "tc_note": "Start 6:23 und Wortlaut am Original geprüft (stopp1.md)",
-  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=383s",
+  "source": "B-HMzJ-ixyg 6:31.25-6:37.88",
+  "tc_note": "Schnitt 6:31,25–6:37,88 (6,63 s, 1080p24); das „Mhm“ des Moderators (0:04,29–0:04,51 im Clip, Pegelkurve 4,28–4,53) liegt in einer Sprechpause und ist im Ton durch Raumton ersetzt (mute); Untertitel ohne „Mhm“; hinten nur 0,03 s Luft",
+  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=391s",
   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
-  "src_start": 383.0,
-  "src_end": 390.0,
+  "src_start": 391.25,
+  "src_end": 397.88,
   "est_dur": 6.0
  }
 }

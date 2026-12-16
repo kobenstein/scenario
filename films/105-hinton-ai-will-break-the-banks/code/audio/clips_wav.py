@@ -3,6 +3,7 @@
 -> <out_dir>/<id>.wav (48 kHz stereo) + <out_dir>/<id>.json {file, file_in_s, file_out_s} (the picture uses the same trim).
 K1 / K3 / K4b / K2 (films/105-hinton-ai-will-break-the-banks/clips/<id>.mp4, cut at the iMac). Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
 the silent placeholders without moving any time. 'len' null: in/out from clips_cfg.json, null = automatic (first voiced 10-ms frame (-40 dBFS) - 0.15 s .. last voiced + 0.25 s).
+'mute' [[from, to], ...] (seconds of the FILE, film 105 K2: the interviewer's "Mhm" in a pause): that sound is replaced with the clip's own room tone (room_tone()).
 A missing file is skipped: its slot stays a silent placeholder in build_vo.py. LISTEN to every wav after the first run.
 usage: clips_wav.py <out_dir> [clips_dir]"""
 import json, os, re, subprocess, sys
@@ -10,6 +11,29 @@ import numpy as np
 OUT = sys.argv[1].rstrip('/'); CLIPS = (sys.argv[2] if len(sys.argv) > 2 else os.environ.get('F105CLIPSRC', '/tmp/claude-0/f105/clips')).rstrip('/')
 CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips_cfg.json')))
 os.makedirs(OUT, exist_ok=True)
+SR = 48000
+def room_tone(wav, t0, t1, xf=.02, tile=.12, near=1.5):
+    """replace t0..t1 (seconds of the cut wav) with the clip's own room tone: the quietest `tile` s within `near` s of the range (outside it), repeated with
+    equal-power cross-fades (room tone is noise: the level stays even), faded in and out over xf s on both sides of the range (outside it, so the range itself
+    is all room tone). Speech in the chosen piece (less than 20 dB under the clip's loud frames) -> silence instead, with the same fades."""
+    y = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', wav, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']), np.float32).reshape(-1, 2).copy()
+    i0, i1, k, n, h = int(t0 * SR), int(t1 * SR), int(xf * SR), int(tile * SR), SR // 100
+    e = np.mean(y[: len(y) // h * h].reshape(-1, h, 2) ** 2, axis=(1, 2)); fdb = 10 * np.log10(e + 1e-12); m = n // h   # 10-ms frame energies
+    lo, hi = max(0, i0 - k - int(near * SR)) // h, min(len(y), i1 + k + int(near * SR)) // h
+    cand = [(float(np.mean(e[j:j + m])), j) for j in range(lo, hi - m) if j * h + n <= i0 - k or j * h >= i1 + k]
+    lv, j = min(cand) if cand else (1.0, 0); lv = 10 * np.log10(lv + 1e-12); loud = float(np.percentile(fdb, 95))   # no candidate -> silence
+    L = i1 - i0 + 2 * k; fill = np.zeros((L, 2), np.float32)
+    if lv < loud - 20:
+        piece, c = y[j * h: j * h + n].copy(), int(.03 * SR); fill, w = piece.copy(), np.sin(np.linspace(0, np.pi / 2, c))[:, None]
+        while len(fill) < L: fill = np.concatenate([fill[:-c], fill[-c:] * w[::-1] + piece[:c] * w, piece[c:]])   # equal-power seam
+        fill = fill[:L]
+    w = np.sin(np.linspace(0, np.pi / 2, k))[:, None]; a, b = i0 - k, i1 + k
+    seg = y[a:b].copy(); out = fill.copy()
+    out[:k] = seg[:k] * w[::-1] + fill[:k] * w; out[-k:] = seg[-k:] * w + fill[-k:] * w[::-1]   # in and out over k samples outside the range
+    y[a:b] = out
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-c:a', 'pcm_s24le', wav], input=y.astype(np.float32).tobytes(), check=True)
+    return (f'room tone {lv:.1f} dB from {j * h / SR:.2f}-{(j * h + n) / SR:.2f} s (clip loud frames {loud:.1f} dB)' if lv < loud - 20
+            else f'SILENCE (no room tone 20 dB under the speech within {near} s: best {lv:.1f} dB, loud {loud:.1f} dB)')
 for cid, c in CFG.items():
     if not re.match(r'K\d+[a-z]?$', cid): continue   # K1 Hinton, K3 Warsh, K4b Bailey, K2 Hinton
     src = f"{CLIPS}/{c['file']}"
@@ -33,5 +57,8 @@ for cid, c in CFG.items():
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', '-af', 'apad', '-t', f"{c['len']:.3f}", f'{OUT}/{cid}.wav'])
     else:
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', f'{OUT}/{cid}.wav'])
+    for m0, m1 in c.get('mute') or []:   # file seconds -> seconds of the cut wav
+        if a < m0 < m1 < b: print(cid, f'mute {m0:.3f}-{m1:.3f} s of the file:', room_tone(f'{OUT}/{cid}.wav', m0 - a, m1 - a))
+        else: print(cid, f'mute {m0}-{m1} s lies outside the cut {a:.2f}-{b:.2f} s: skipped')
     json.dump({'file': c['file'], 'file_in_s': round(a, 3), 'file_out_s': round(b, 3)}, open(f'{OUT}/{cid}.json', 'w'))
     print(cid, f'{a:.2f}-{b:.2f} s of {dur:.2f} s ->', round(b - a, 2), 's')

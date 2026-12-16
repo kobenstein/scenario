@@ -19,7 +19,7 @@ H.02|E|the crack light becomes the lines of a small neural network (3 layers of 
 H.03|E|a plain gold medal disc (no face) turns in beside the network|NOBEL PRIZE IN PHYSICS · 2024|
 H.04|M|one coin stack slides down and splits into three stacks, each lands in front of a small bank temple|3 STACKS → 3 BANKS|
 H.05|M|the middle bank's door opens to warm light, the camera pushes into it|HIS REASON · IN HIS OWN WORDS → the clip|
-K1|C|ORIGINAL FOOTAGE Hinton (today: quote card plate, his words line by line)|lower third ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026|
+K1|C|ORIGINAL FOOTAGE Hinton: the real cut full frame (7.9 s, cuts to the wide shot at 0:05.3; quote card plate only while no cut exists)|lower third ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026|
 H.06|S|night window, you on a chair with the phone, its glow on the yellow coat|your phone lights up (your money)|
 H.07|M|the phone screen grows: a banking app, the first row slides in|PAYCHECK + 2,840.00|
 H.08|M|second row|SAVINGS 12,480.00|
@@ -94,7 +94,7 @@ H.21|M|the bank stays bare; a golden crack runs down it|DOES NOT PROTECT THE BAN
 2.24|S|a press room: lectern with microphones, rows of reporters from behind, cameras flash|THE CHAIR OF THE FEDERAL RESERVE FACES THE PRESS|
 2.25|M|the words rise over the press room|“ADVANCES IN SUPERINTELLIGENCE”|
 2.26|M|push into the room's screen|AND HE SAID THIS → the clip|
-K3|C|ORIGINAL FOOTAGE Warsh (today: quote card plate)|lower third ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026|
+K3|C|ORIGINAL FOOTAGE Warsh: the real cut full frame (11.7 s, opens on the press room, Warsh from 0:05.0)|lower third ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026|
 2.27|E|wow: the one word, huge, in gold light|SUPERINTELLIGENCE.|*
 2.28|E|attribution under the word|— THE HEAD OF THE FEDERAL RESERVE|
 2.29|E|a row of voices lights one after another|HINTON · BANK OF ENGLAND · BANK OF GHANA · FEDERAL RESERVE|
@@ -127,7 +127,7 @@ K3|C|ORIGINAL FOOTAGE Warsh (today: quote card plate)|lower third ORIGINAL FOOTA
 3.24|E|the EU line|EU · MAX €50|
 3.25|E|the three banks on the street; a line runs up from each to one supplier box above them|THE BIGGER LIMIT · THE SAME SUPPLIER|
 3.26|M|the Bank of England front again, a name card|THE GOVERNOR OF THE BANK OF ENGLAND → the clip|
-K4b|C|ORIGINAL FOOTAGE Bailey (today: quote card plate)|lower third ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026|
+K4b|C|ORIGINAL FOOTAGE Bailey: the real cut full frame (9.9 s)|lower third ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · PRESS CONFERENCE, 26 NOV 2026|
 3.27|E|US map: one contractor node, lines to four states that go dark at once|A SINGLE CONTRACTOR · CGI · ARIZONA · ILLINOIS · IOWA · WYOMING (tag AP · 10 DEC 2026)|
 3.28|M|the street with the three banks, two gold ticks beside them|THREE BANKS PROTECT YOU FROM · FAILURE ✓ · LOCKOUT ✓|
 3.29|M|lines from all three banks to the one supplier box, it cracks cyan|NOT FROM · SHARED WEAK POINT ✗|
@@ -170,7 +170,7 @@ K4b|C|ORIGINAL FOOTAGE Bailey (today: quote card plate)|lower third ORIGINAL FOO
 4.29|E|two notes hang on the dashed arc, each crossed|NOVEMBER MEETING · did not happen ✗ · THE CHANNEL · no word ✗ (tag FINANCIAL TIMES · 13 DEC 2026)|
 4.30|E|the arc fills solid gold, signals run along it|IT SHOULD EXIST · BEFORE THE DAY IT IS NEEDED|
 4.31|M|the network of H.02 again, three warning marks light and dim, the name card; the camera pushes into it|GEOFFREY HINTON · FOR ALL HIS WARNINGS · STILL SAYS THIS → the clip|
-K2|C|ORIGINAL FOOTAGE Hinton (today: quote card plate)|lower third ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026|
+K2|C|ORIGINAL FOOTAGE Hinton: the real cut full frame (6.6 s, the interviewer's 'Mhm' replaced with room tone)|lower third ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026|
 S.01|E|the clip shrinks into a frame: the first picture of the film again (the bank, HINTON: AI WILL BREAK THE BANKS)|IS HE RIGHT ABOUT THE BANKS?|
 S.02|E|a stamp lands on the thesis in the frame|FORECAST · A.I. WILL BREAK THEM · STILL A FORECAST|
 S.03|E|the crack in the frame flares; a tick; three central banks with a bank icon each|THE DANGER IS REAL ✓ · BANK OF ENGLAND · FEDERAL RESERVE · BANK OF GHANA · CENTRAL BANKS SAY SO|

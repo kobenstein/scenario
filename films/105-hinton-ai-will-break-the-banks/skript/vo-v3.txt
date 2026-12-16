@@ -4,7 +4,7 @@ He helped invent modern A.I. He holds a Nobel Prize. And he keeps his savings in
 
 His reason, in his own words.
 
-[CLIP K1: Geoffrey Hinton, B-HMzJ-ixyg 4:16-5:10, "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe."]
+[CLIP K1: Geoffrey Hinton, B-HMzJ-ixyg 4:33.50-4:41.38, "These things can design attacks that we don't understand, or they will be able to soon. I just don't think the banking system's safe."]
 
 Now think of your money. Your paycheck. Your savings. It isn't cash in a vault. It's a number on a bank's computer.
 
@@ -56,7 +56,7 @@ Early December, the United States. Not banks, but systems that pay people. Attac
 
 In the same week, the chair of the Federal Reserve, America's central bank, faced the press. He spoke of “advances in superintelligence”. And he said this.
 
-[CLIP K3: Kevin Warsh, WAB874uMY0o 2:35-3:10, "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks."]
+[CLIP K3: Kevin Warsh, _R5bWNkOOVY 3:28.64-3:40.38, "These advances hold great promise, though we're right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system."]
 
 [thoughtful] Superintelligence. From the head of the Federal Reserve.
 
@@ -76,7 +76,7 @@ A second bank also buys you access. Hinton's own example is Canada: its banks ca
 
 And the bigger limit: your three banks may lean on the same supplier. The Governor of the Bank of England has described that weak point.
 
-[CLIP K4b: Andrew Bailey, WR9sNt3eIWU 5:20-6:40, "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms."]
+[CLIP K4b: Andrew Bailey, WR9sNt3eIWU 6:37.42-6:47.32, "Recent outages with Google Cloud Services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms."]
 
 It showed in America this December: a single contractor took its payment systems offline, and several states lost them at once.
 
@@ -106,7 +106,7 @@ On paper. The meeting planned for November did not happen, the Financial Times r
 
 And Hinton, for all his warnings, still says this.
 
-[CLIP K2: Geoffrey Hinton, B-HMzJ-ixyg 6:23, "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally."]
+[CLIP K2: Geoffrey Hinton, B-HMzJ-ixyg 6:31.25-6:37.88, "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally."]
 
 [thoughtful] So is he right about the banks?
 

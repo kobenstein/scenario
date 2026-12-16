@@ -59,11 +59,12 @@ Shot `pre` = `R[id] - T.MR(i)`, so the cut sits exactly at the mid-roll in the t
 ## Clips and quote plates
 
 `K1` Hinton (after H.05), `K3` Warsh / Federal Reserve (after 2.26), `K4b` Bailey / Bank of England (after 3.26), `K2` Hinton (after 4.31)
-are slots of `audio/timing.json` (`slots`). Today they are silent placeholders: the picture shows a final-quality **quote plate** (the
-words line by line at reading pace, name card, `CLIP SLOT` lower third; `scenes/clips105.mjs`). With the real clip
+are slots of `audio/timing.json` (`slots`). Without a cut they are silent placeholders: the picture shows a final-quality **quote plate** (the
+words line by line at reading pace, name card, `CLIP SLOT` lower third; `scenes/clips105.mjs`). Since 16.12. evening all four real cuts are in. With the real clip
 (`clips/<id>.mp4` → `audio/rerun.sh` sets `file`, `file_in_s`, `file_out_s` → `tools/clipframes.py` extracts the trim as 30 fps frames
 to `$F105CLIPS/<id>/`) the same shot shows the footage full frame with the lower third **ORIGINAL FOOTAGE · NAME · SOURCE · DATE**
-(the HUD hides under it). The carriers stay: K1 in through the middle bank's door, out into the night window; K3 in through the press
+(the name big, the caps line under it, over a soft dark elliptical scrim so it reads on busy footage such as the Bank of England backdrop
+lettering behind K4b; the HUD hides under it). The carriers stay: K1 in through the middle bank's door, out into the night window; K3 in through the press
 room screen, out into the dark screen of SUPERINTELLIGENCE; K4b in through the Bank of England door, out into the contractor box;
 K2 in through Hinton's name card, out into frame F1 of S.01. Every row after a clip anchors on the timing file, so a rerun moves it all.
 

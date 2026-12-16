@@ -15,12 +15,12 @@
   "slot": true,
   "speaker": "Geoffrey Hinton",
   "role": "Nobel laureate, A.I. pioneer",
-  "source": "B-HMzJ-ixyg 4:16-5:10",
-  "tc_note": "im Block 4:16-5:10, Wortlaut am Original geprüft (stopp1.md), Sekunde am iMac im Transkript setzen",
-  "wording": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+  "source": "B-HMzJ-ixyg 4:33.50-4:41.38",
+  "tc_note": "Schnitt 4:33,50–4:41,38 (7,88 s, 1080p24, −15,7 LUFS); im Clip Bildschnitt auf die Totale bei 0:05,33; Wortlaut am Schnitt geprüft (Whisper-Wortzeiten, 16.12.2026)",
+  "wording": "These things can design attacks that we don't understand, or they will be able to soon. I just don't think the banking system's safe.",
   "est_dur": 8.0,
   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
-  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=256s"
+  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=273s"
  },
  {
   "id": "t01",
@@ -185,12 +185,12 @@
   "slot": true,
   "speaker": "Kevin Warsh",
   "role": "Chair, Federal Reserve",
-  "source": "WAB874uMY0o 2:35-3:10",
-  "tc_note": "geschätzt 2:35-3:10 (Wortzählung), Wortlaut aus dem vorläufigen offiziellen Transkript: am iMac abhören und In/Out setzen",
-  "wording": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+  "source": "_R5bWNkOOVY 3:28.64-3:40.38",
+  "tc_note": "Schnitt 3:28,64–3:40,38 (11,74 s, 720p29,97, −29,6 LUFS: build_vo.py hebt ihn wie jeden Clip auf den Sprechpegel der Stimme, hier +5,3 dB statt −9,3 dB bei K1/K2, also ~+14,6 dB mehr); beginnt mit der Saal-Totale, Warsh im Bild ab 0:05,04; endet nach „…financial system.“ (ohne „At the Fed…“); out = Ende des Schnitts (die automatische Endsuche bei −40 dBFS würde den leisen Clip 0,13 s früher beenden)",
+  "wording": "These advances hold great promise, though we're right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system.",
   "est_dur": 12.0,
   "lower_third": "ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026",
-  "url": "https://www.youtube.com/watch?v=WAB874uMY0o&t=155s"
+  "url": "https://www.youtube.com/watch?v=_R5bWNkOOVY&t=208s"
  },
  {
   "id": "t18",
@@ -273,12 +273,12 @@
   "slot": true,
   "speaker": "Andrew Bailey",
   "role": "Governor, Bank of England",
-  "source": "WR9sNt3eIWU 5:20-6:40",
-  "tc_note": "geschätzt 5:20-6:40 (Wortzählung), Wortlaut aus Baileys Redetext (gesprochen evtl. leicht anders): am iMac abhören und In/Out setzen",
-  "wording": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+  "source": "WR9sNt3eIWU 6:37.42-6:47.32",
+  "tc_note": "Schnitt 6:37,42–6:47,32 (9,90 s, 1080p30, −19,1 LUFS); Wortlaut am Schnitt geprüft (Whisper-Wortzeiten): „Google Cloud Services“",
+  "wording": "Recent outages with Google Cloud Services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
   "est_dur": 9.0,
-  "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026",
-  "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=320s"
+  "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · PRESS CONFERENCE, 26 NOV 2026",
+  "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=397s"
  },
  {
   "id": "t26",
@@ -370,12 +370,12 @@
   "slot": true,
   "speaker": "Geoffrey Hinton",
   "role": "Nobel laureate, A.I. pioneer",
-  "source": "B-HMzJ-ixyg 6:23",
-  "tc_note": "Start 6:23 und Wortlaut am Original geprüft (stopp1.md)",
+  "source": "B-HMzJ-ixyg 6:31.25-6:37.88",
+  "tc_note": "Schnitt 6:31,25–6:37,88 (6,63 s, 1080p24); das „Mhm“ des Moderators (0:04,29–0:04,51 im Clip, Pegelkurve 4,28–4,53) liegt in einer Sprechpause und ist im Ton durch Raumton ersetzt (mute); Untertitel ohne „Mhm“; hinten nur 0,03 s Luft",
   "wording": "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally.",
   "est_dur": 6.0,
   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
-  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=383s"
+  "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=391s"
  },
  {
   "id": "t35",

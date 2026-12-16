@@ -61,6 +61,12 @@ export function clipFull(ctx, t, Tm, id) {
     if (lu > 0) {
       ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
       const x = 120, y = 772, kk = rise(lu), parts = I.lower.split(' · ').filter((q) => q.toUpperCase() !== I.speaker.toUpperCase()), head = parts.shift();   // the name stands big above: not twice
+      // a soft elliptical scrim behind name + caps line, so the lower third stays legible over busy footage (K4b: the BANK OF ENGLAND backdrop lettering)
+      const tw = 10 + capsW(head, 20, .16) + capsW('· ' + parts.join(' · '), 20, .14), cx = x + tw * .4, cy = y + 10, ry = 125, rx = tw * .6 + 260;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / ry, 1);
+      const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+      sg.addColorStop(0, rgba('#05070f', .42 * lu)); sg.addColorStop(.55, rgba('#05070f', .32 * lu)); sg.addColorStop(1, rgba('#05070f', 0));
+      ctx.fillStyle = sg; ctx.fillRect(-ry, -ry, ry * 2, ry * 2); ctx.restore();
       ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 96 * kk);
       big(ctx, I.speaker, x, y, 52, lu);
       caps(ctx, head, x + 2, y + 44, span(lu, .2, 1), { size: 20, col: GOLD.lit, spacing: .16 });
