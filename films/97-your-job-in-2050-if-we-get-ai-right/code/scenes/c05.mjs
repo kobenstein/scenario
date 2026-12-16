@@ -7,11 +7,11 @@
 // S3 '2.06' ONE EXPLAINER (you stand at its left): 32 % / 49 % GET TRAINING (OECD) · 2.08 the bars drop, your brochure unfolds a strip of
 //    twelve months with empty pay slots: A YEAR WITHOUT PAY = A YEAR'S SALARY · 2.09 Who pays for that year? · 2.10 Singapore rises behind,
 //    a seal slides under the strip: THE GOVERNMENT PAYS · 2.11 the slots fill to half: AGE 40+ · FULL TIME · 50 % OF WHAT YOU EARNED ·
-//    2.12 CAPPED, a second row: UP TO 24 MONTHS · 2.13 Switch to what?    carrier: the two rows shrink into the switchboard (shrinkFn) →
+//    2.12 CAPPED, a second row: UP TO 24 MONTHS · 2.13 Switch to where?   carrier: the two rows shrink into the switchboard (shrinkFn) →
 // S4 '2.14' WIRING A NEW HOUSE: an electrician at the board (two rows of twelve breakers), ~72,700 ELECTRICIAN OPENINGS A YEAR (BLS)
 //                                                                       carrier: PULL back: the room is the NEW JOB plate of →
 // S5 '2.15' THE MECHANISM: JOB LOST AT 52 (your desk) | NEW JOB (the electrician); the span arcs over (PAID WHILE YOU RETRAIN), you walk
-//    onto it, the seal BY LAW lands under it                             carrier: the span shrinks into line 2 of the timesheet (shrinkFn) →
+//    onto it, the seal BY LAW lands under it                             carrier: the sheet opens round the mechanism; it lands in line 2 (liftFn) →
 // S6 '2.16' THE TIMESHEET: line 2 fills apricot on "no to being dropped" (the wow of c05)
 //                                                                       carrier: line 2 grows into the safety net (morphFn) →
 // S7 '2.17' THE NET under a ledge, you stand in it (caught; nobody falls): ONLY AFTER YOU FALL · 2.18 the camera rises to the ledge: the
@@ -72,7 +72,7 @@ function drawS3(ctx, t, s) {
   ctx.save(); B.camApply(ctx, c);
   ctx.fillStyle = lin2(ctx); ctx.fillRect(-300, YOU3[1], W + 600, 400);   // the ground you stand on
   // the bars (2.06 / 2.07), dropping away on 2.08
-  const drop = (k) => expoIn(span(t, t8 + .25 + k * .08, t8 + .8 + k * .08));
+  const drop = (k) => span(t, t8 + .15 + k * .08, t8 + 1.05 + k * .08) ** 2;   // quad-in over .9 s (an expoIn whip lurched: smooth.py 13–16)
   if (drop(1) < 1) {
     ctx.save(); ctx.translate(0, 340 * drop(0)); ctx.globalAlpha *= 1 - smooth(span(drop(0), .3, 1));
     B.bars97(ctx, t, { axis: span(t, s.w('in Europe') - .1, s.w('in Europe') + .6), title: 'GET TRAINING', rows: [
@@ -156,6 +156,9 @@ const cam6 = (t, R) => { const e = sineIO(span(t, R['2.16'] - .4, R['2.17'] + .2
 const line2Band = (t, R) => { const c = cam6(t, R), g = K.sheetGeom(B.BIGS.x, B.BIGS.y, B.BIGS.w), [tx, ly, tw, lh] = g.texts[1], w = g.w;
   return B.zr([tx - w * .02, ly + lh * .1, tw + w * .045, lh * .8], c.z, c.f[0], c.f[1]); };
 const line2Rect = (t, R) => { const c = cam6(t, R), g = K.sheetGeom(B.BIGS.x, B.BIGS.y, B.BIGS.w); return B.zr(g.lines[1], c.z, c.f[0], c.f[1]); };
+// the whole mechanism (both plates, the span, you on it) lifts out and lands in line 2, at the line's height, centred
+const MECH_ALL = [230, 255, 1460, 391];
+const mechIn2 = (t, R) => { const r = line2Rect(t, R), w = r[3] * MECH_ALL[2] / MECH_ALL[3]; return [r[0] + r[2] / 2 - w / 2, r[1], w, r[3]]; };
 function drawS6(ctx, t, s) {
   const tN = s.w('no to being'), f = span(t, tN - .1, tN + .95), c = cam6(t, s.R), settle = B.pulse(t, tN + .8, .6);
   K.ground(ctx, t, { glow: [960, 470, 1050, .5], col: mixHex(P.blue0, CH[2].col, .22 * smooth(f)), stars: 40, seed: 18 });
@@ -196,7 +199,7 @@ export default async function c05(Tm, R) {
   const S2 = { id: '2.02', out: { k: 'iris', lead: .6, dur: 1.9, c: retS, pushA: .35 }, draw: drawS2 };
   const S3 = { id: '2.06', out: { k: 'fn', lead: .45, dur: 1.35, fn: K.shrinkFn((t) => strip3(t, S3.h), (t) => B.rectS(cam4(t, R), B.BRK), { fadeFrom: .55, fadeTo: .93, radius: 16 }) }, draw: drawS3 };
   const S4 = { id: '2.14', out: { k: 'pull', lead: .5, dur: 2.3, ease: K.trapEase(.3), fadeFrom: .6, fadeTo: .97, radius: 8, win: (t) => B.rectS(cam5(t, R), B.MECH.plate.r) }, draw: drawS4 };
-  const S5 = { id: '2.15', out: { k: 'fn', lead: .35, dur: 1.3, fn: K.shrinkFn((t) => B.rectS(cam5(t, R), B.MECH_SPAN), (t) => line2Rect(t, R), { fadeFrom: .5, fadeTo: .92, radius: 18 }) }, draw: drawS5 };
+  const S5 = { id: '2.15', out: { k: 'fn', lead: .35, dur: 1.6, fn: B.liftFn((t) => B.rectS(cam5(t, R), MECH_ALL), (t) => mechIn2(t, R), { ease: (u) => quartIO(clamp(u / .8)), aspect: true, arc: 24, radius: 18, bg: .5, reveal: true, ring: CH[2].col, fadeFrom: .84, fadeTo: 1 }) }, draw: drawS5 };
   const S6 = { id: '2.16', out: { k: 'fn', lead: .2, dur: 1.35, fn: K.morphFn((t) => line2Band(t, R), (t) => netRect(t, S7.h), { pushA: .95, fade: .2, radius: 18 }) }, draw: drawS6 };
   const S7 = { id: '2.17', out: { k: 'cut' }, draw: drawS7 };
   return [S1, S2, S3, S4, S5, S6, S7];

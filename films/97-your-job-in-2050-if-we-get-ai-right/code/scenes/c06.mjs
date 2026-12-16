@@ -13,12 +13,12 @@
 //    pulls back into a 16:9 frame, DUNCAN CRABTREE-IRELAND (lower third)  carrier: C6 opens out of it (openFn) →
 // C6 Crabtree-Ireland (full frame)                                        carrier: PULL into the agreement frame →
 // S7 '3.15' THE AGREEMENT FRAME: the disc knocks at the frame, two signatures, the frame opens, the disc enters the workplace:
-//    NO A.I. WITHOUT AN AGREEMENT                                         carrier: the frame shrinks into line 3 (shrinkFn) →
+//    NO A.I. WITHOUT AN AGREEMENT                                         carrier: the sheet opens round the signed frame; it lands as line 3's sign (liftFn) →
 // S8 '3.16' THE TIMESHEET: line 3 fills ice blue on "no to A.I." (the wow of c06); c07 continues the same picture (B.sheet34).
 import * as K from '../lib/f97_kit.mjs';
 import * as B from '../lib/f97_b2.mjs';
 import { clipShot, openFn, cont } from './clips97.mjs';
-const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, drift, big, caps, T, halo, GOLD, STEEL, CH, NIGHT, INK, PAPER } = K;
+const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, drift, big, caps, T, halo, GOLD, STEEL, CH, NIGHT, INK, PAPER, SHEET } = K;
 const C3 = CH[3];
 const GROUND = { glow: [960, 470, 1150, .45], col: mixHex(P.blue0, C3.col, .18), stars: 60, seed: 12 };   // = chapterCard(3)'s own ground
 const [CBX, CBY, CBW, CBH] = K.CARD.band;
@@ -29,7 +29,7 @@ const CFR = [B.CF[0], B.CF[1], B.CF[2], B.CF[2] * 9 / 16];
 // ---------------------------------------------------------------- S1 / S3: the card, the company blocks, the tool, the balance
 const FZ = [960, 600];   // the camera's zoom centre on the company picture
 const camZ = (t, s) => 1 + .03 * sineIO(span(t, s.r('3.01') + 2.2, s.r('3.02') + 7.5)) + .03 * sineIO(span(t, s.r('3.03') + .4, s.r('3.06') + 1.4));
-const TL = (s) => { const r1 = s.r('3.01'); return { r1, lift: r1 + .86, sink0: r1 + 1.0, sink1: r1 + 1.86, land: r1 + 2.25, bl: r1 + 1.42, br: r1 + 1.55 }; };
+const TL = (s) => { const r1 = s.r('3.01'); return { r1, lift: r1 + .86, sink0: r1 + .85, sink1: r1 + 2.25, land: r1 + 2.6, bl: r1 + 1.85, br: r1 + 1.98 }; };   // the blocks rise once the band is under the floor
 function discCo(t, s) {   // [x, y, r] of the disc (world = screen while the camera is 1)
   const k = TL(s), D = B.CO.disc, P0 = [SG3.x, SG3.y + drift(t, 3, 3)];
   if (t < k.lift) return [P0[0], P0[1], SG3.r];
@@ -61,10 +61,10 @@ function drawCompany(ctx, t, s) {
   const tb = s.w('build A.I.'), tbuy = s.w('buy it'), tT = s.w('tools that');
   K.ground(ctx, t, GROUND);
   // the chapter card (sinks into the floor line)
-  const sk = quartIO(span(t, k.sink0, k.sink1));
+  const sk = sineIO(span(t, k.sink0, k.sink1));   // 1.4 s, soft: a quartIO whip here lurched (smooth.py 13–23)
   if (sk < 1) { ctx.save(); ctx.translate(0, 560 * sk); K.chapterCard(ctx, t, 3, { u: 1, text: span(t, mr + .05, mr + .85), sign: lerp(.42, 1, span(t, mr + .15, mr + 1.2)), strip: 1, ground: false }); ctx.restore(); }
   ctx.save(); B.zoomAt(ctx, z, FZ[0], FZ[1]);
-  B.coFloor(ctx, t, { ground: GROUND, line: span(t, k.sink0 + .4, k.sink0 + 1.0) });
+  B.coFloor(ctx, t, { ground: GROUND, line: span(t, k.sink0 + .35, k.sink0 + .95) });
   // after 3.02: the worker (walks in, stands; raises a hand when the handle comes to him)
   const tWk = s.w('has studied'), x0 = CO.wk[0] + 6 * CO.wk[2] * .335, wk = sineIO(span(t, tWk, tWk + 2.1)) * .25 + span(t, tWk, tWk + 2.1) * .75, wx = lerp(x0, CO.wk[0], wk);
   const tA = s.w('And a say'), reach = sineIO(span(t, tA + .75, tA + 1.25));
@@ -133,13 +133,12 @@ const PF = [600, 196, 720], PFR = [PF[0], PF[1], PF[2], PF[2] * 9 / 16];
 const camP = (t, s) => 1 + .035 * sineIO(span(t, s.a + .5, s.r('3.14')));
 const pullP = (t, s) => sineIO(span(t, s.r('3.14') - .1, s.r('3.14') + 1.7));
 function portWorld(ctx, t, s) {
-  const z = camP(t, s), tE = s.w('East Coast'), tN = s.r('3.12'), t62 = s.w('sixty-two'), tU = s.w("union's count"), tO = s.w('over the contract');
+  const z = camP(t, s), tN = s.r('3.12'), t62 = s.w('sixty-two'), tU = s.w("union's count"), tO = s.w('over the contract');
   ctx.save(); B.zoomAt(ctx, z, 960, 430);
   B.portScene(ctx, t, {});
   B.craneSign(ctx, t, span(t, tN - .08, tN + .75));
   B.payBar(ctx, t, { line: span(t, tU - .2, tU + .35), u: span(t, t62 - .1, t62 + 1.0), lab: span(t, tU - .05, tU + .45), lab2: span(t, tO - .1, tO + .4) });
   ctx.restore();
-  caps(ctx, 'U.S. EAST COAST', 118, 712, span(t, tE - .1, tE + .4), { size: 34, col: P.cream, spacing: .24 });
 }
 function drawS5(ctx, t, s) {
   const p = pullP(t, s), t62 = s.w('sixty-two'), tD = s.w('Duncan');
@@ -186,11 +185,11 @@ function drawS8(ctx, t, s) { B.sheet34(ctx, t, s.T, s.R); }
 export default async function c06(Tm, R) {
   const S1 = { id: '3.01', pre: R['3.01'] - Tm.MR(2), out: { k: 'fn', lead: .45, dur: .9, fn: openFn(B.CF) }, draw: drawS1 };
   const C1 = clipShot(Tm, R, 'C1', '3.03', { into: B.CF });
-  const S3 = cont(S1, '3.03', R, Tm, { pre: 0, out: { k: 'portal', lead: .8, dur: 2.2, ease: K.trapEase(.3), zlin: .45, dimA: .8, fadeFrom: .05, fadeTo: .4, radius: 8, win: (t, h) => buyRect(t, h) } });
+  const S3 = cont(S1, '3.03', R, Tm, { pre: 0, out: { k: 'portal', lead: .8, dur: 2.2, ease: K.trapEase(.24), zlin: .45, dimA: .8, fadeFrom: .05, fadeTo: .4, radius: 8, win: (t, h) => buyRect(t, h) } });
   const S4 = { id: '3.07', out: { k: 'fn', lead: .45, dur: 1.35, fn: K.shrinkFn(QRECT, (t) => boxS(t, S5.h), { fadeFrom: .55, fadeTo: .95, radius: 14 }) }, draw: drawS4 };
   const S5 = { id: '3.11', out: { k: 'fn', lead: .45, dur: .9, fn: openFn(PF) }, draw: drawS5 };
   const C6 = clipShot(Tm, R, 'C6', '3.15', { into: B.AF });
-  const S7 = { id: '3.15', out: { k: 'fn', lead: .45, dur: 1.35, fn: K.shrinkFn((t) => frameS(t, S7.h), (t) => B.sheetLineRect(t, R, 3), { fadeFrom: .5, fadeTo: .92, radius: 16 }) }, draw: drawS7 };
+  const S7 = { id: '3.15', out: { k: 'fn', lead: .45, dur: 1.75, fn: B.liftFn((t) => frameS(t, S7.h), (t) => B.sheetSignRect(t, R, 3), { ease: (u) => quartIO(clamp(u / .8)), aspect: true, arc: 40, radius: 16, bg: .5, reveal: true, ring: SHEET.halo, fadeFrom: .8, fadeTo: 1 }) }, draw: drawS7 };
   const S8 = { id: '3.16', out: { k: 'cut' }, draw: drawS8 };
   return [S1, C1, S3, S4, S5, C6, S7, S8];
 }

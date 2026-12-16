@@ -1,7 +1,7 @@
 // Film 97 · builder B2's own helpers for c05–c07 (chapters 2–4). Built ON lib/f97_kit.mjs (never edited); everything here is B2's.
 // Rules as in the kit: pure functions of t, seeded randomness only, no canvas / pattern created per frame, never setTransform,
 // design space 1920×1080, nothing important below y 860, HUD tag zone (x < 1160, y < 100) and clock zone (x > 1660, y < 170) kept free.
-import { Path2D } from '@napi-rs/canvas';
+import { Path2D, createCanvas } from '@napi-rs/canvas';
 import * as K from './f97_kit.mjs';
 import { COAT } from './f10_editorial.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, rad, lin, prng, drift, halo, stars, T, big, caps,
@@ -711,6 +711,8 @@ export function sheetCam(t, R) {
 }
 export const sheetLineRect = (t, R, n) => { const c = sheetCam(t, R); return zr(g34().lines[n - 1], c.z, c.f[0], c.f[1]); };
 export const sheetBoxRect = (t, R) => { const c = sheetCam(t, R); return zr(g34().box, c.z, c.f[0], c.f[1]); };
+// the chapter sign of line n (its frame / plank shape) on screen: where a carrier lands before the sign draws itself
+export const sheetSignRect = (t, R, n) => { const g = g34(), [cx, , cw] = g.cells[n - 1], [, ly, , lh] = g.lines[n - 1], s = lh * .62, X = cx + cw * .55, Y = ly + lh * .5, c = sheetCam(t, R); return zr([X - .32 * s, Y - .4 * s, .64 * s, .6 * s], c.z, c.f[0], c.f[1]); };
 export function sheet34(ctx, t, Tm, R, o = {}) {
   const tN = Tm.G('no to A.I.', 0, R['3.16'] - .5), f = span(t, tN - .1, tN + .95), c = sheetCam(t, R), settle = pulse(t, tN + .8, .6);
   K.ground(ctx, t, { glow: [960, 470, 1050, .5], col: mixHex(P.blue0, CH[3].col, .22 * smooth(f)), stars: 40, seed: 18 });
@@ -719,4 +721,193 @@ export function sheet34(ctx, t, Tm, R, o = {}) {
   if (o.after) o.after(ctx, g);
   ctx.restore();
   return { g, c };
+}
+
+// ================================================================ B2's carrier (c06 3.15 → 3.16 · c07 card 4 → the floor · 4.09 → 4.10)
+let SCR = null;
+const scratch = () => { if (!SCR) { const c = createCanvas(W, H); SCR = [c, c.getContext('2d')]; } return SCR; };   // made once, never per frame
+// A leaves (k 0 → 1): B opens out of (ox, oy) in a circle growing from r0 to the far corner, A stays outside it, pushing in a little (z) about
+//   that point; a ring of colour ring rides the edge. The scratch canvas sc holds A.
+function openOut(ctx, sc, k, ox, oy, r0, z, ring) {
+  const R = lerp(r0, Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)), k);
+  ctx.save(); ctx.beginPath(); ctx.rect(-W, -H, W * 3, H * 3); ctx.arc(ox, oy, R, 0, Math.PI * 2); ctx.clip('evenodd');
+  ctx.translate(ox, oy); ctx.scale(z, z); ctx.translate(-ox, -oy); ctx.drawImage(sc, 0, 0); ctx.restore();
+  const ra = .4 * (1 - k) * smooth(span(k, 0, .1)), rw = 26 + 60 * k;   // a soft band of warm light rides the edge (light spreading, not a lens rim)
+  if (ring && ra > .003) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const R1 = R + rw * .4;
+    ctx.fillStyle = rad(ctx, ox, oy, R1, [[Math.max(0, (R - rw) / R1), rgba(ring, 0)], [R / R1, rgba(ring, ra)], [1, rgba(ring, 0)]]); ctx.fillRect(ox - R1, oy - R1, R1 * 2, R1 * 2); ctx.restore(); }
+}
+// liftFn(src, dst, o): AN OBJECT LIFTS OUT OF A AND LANDS ON B (the signed agreement frame becomes the sign of line 3; the chapter band
+//   becomes the floor). B is drawn whole. A is drawn once per frame into one scratch canvas, so it fades as
+//   ONE layer: around the object it stays in place, pushes in a little (o.push) and fades over the first part (o.bg), the object's place left
+//   empty; the object (A clipped to src) travels on an arc (o.arc px up) and scales onto dst, fading over its last part (fadeFrom → fadeTo).
+//   o.aspect: width and height scale separately (a band flattening into a plank; the height on its own ease power o.yPow). A soft shadow
+//   travels under it. src / dst: [x, y, w, h] or (t) => rect (screen space).
+//   o { ease (quartIO), xEase (= ease: the sideways move and the width on their own curve: the band slides off you fast, then falls),
+//       radius (8), bg (.4), push (1.03), arc, shadow (.3), fadeFrom (.72), fadeTo (1), aspect, yPow (1),
+//       reveal (B opens out of the object in a growing circle instead of A fading: no crossfade where A and B are far apart in light), ring }
+export const liftFn = (src, dst, o = {}) => (ctx, u, dA, dB, t) => {
+  u = clamp(u); const e = (o.ease || quartIO)(u), ex = o.xEase ? o.xEase(u) : e, S = typeof src === 'function' ? src(t) : src, D = typeof dst === 'function' ? dst(t) : dst;
+  const kx = Math.exp(Math.log(D[2] / S[2]) * ex), ky = o.aspect ? Math.exp(Math.log(D[3] / S[3]) * Math.pow(e, o.yPow ?? 1)) : kx, mid = Math.sin(Math.PI * e);
+  const cx = lerp(S[0] + S[2] / 2, D[0] + D[2] / 2, ex), cy = lerp(S[1] + S[3] / 2, D[1] + D[3] / 2, e) - (o.arc ?? 0) * mid;
+  const ix = cx - (S[0] + S[2] / 2) * kx, fy = cy - (S[1] + S[3] / 2) * ky, r = [ix + S[0] * kx, fy + S[1] * ky, S[2] * kx, S[3] * ky];
+  const rr = (o.radius ?? 8) * Math.max(Math.min(kx, ky), .25);
+  dB(ctx);
+  const bgU = smooth(span(u, 0, o.bg ?? .4)), aO = 1 - smooth(span(u, o.fadeFrom ?? .72, o.fadeTo ?? 1)); if (bgU >= 1 && aO <= 0) return;
+  const [sc, sx] = scratch(); sx.clearRect(0, 0, W, H); dA(sx);
+  if (bgU < 1 && o.reveal) openOut(ctx, sc, smooth(span(u, 0, o.bg ?? .4)), S[0] + S[2] / 2, S[1] + S[3] / 2, Math.min(S[2], S[3]) / 2 - 4, lerp(1, o.push ?? 1.03, bgU), o.ring);
+  else if (bgU < 1) {
+    const z = lerp(1, o.push ?? 1.03, bgU), px = S[0] + S[2] / 2, py = S[1] + S[3] / 2;
+    ctx.save(); ctx.globalAlpha = 1 - bgU; ctx.translate(px, py); ctx.scale(z, z); ctx.translate(-px, -py);
+    ctx.beginPath(); ctx.rect(-W, -H, W * 3, H * 3); ctx.roundRect(S[0], S[1], S[2], S[3], o.radius ?? 8); ctx.clip('evenodd');
+    ctx.drawImage(sc, 0, 0); ctx.restore();
+  }
+  if (aO <= 0) return;
+  const sh = (o.shadow ?? .3) * aO * Math.min(1, mid * 2.5);
+  if (sh > 0) { ctx.fillStyle = rgba(P.night0, sh); ctx.beginPath(); ctx.roundRect(r[0] + (8 + 22 * mid) * Math.max(kx, .4), r[1] + (12 + 32 * mid) * Math.max(ky, .4), r[2], r[3], rr); ctx.fill(); }
+  ctx.save(); ctx.globalAlpha = aO; ctx.beginPath(); ctx.roundRect(r[0], r[1], r[2], r[3], rr); ctx.clip(); ctx.drawImage(sc, ix, fy, W * kx, H * ky); ctx.restore();
+};
+// flyFn(from, to, o): ONE GLYPH LEAVES A AND LANDS IN B, drawn as itself (no snapshot rect round it: your No flies into line 4). B opens out
+//   of the glyph's light: a circle from the glyph's start grows over the first part (o.bg) and shows B, A (drawn with o.hide(true) set, so its
+//   own copy of the glyph is left out) stays outside it and pushes in a little; a warm ring rides the edge (o.ring colour). The glyph flies on
+//   an arc (o.arc px up) from from to to, scaling between their sizes, lands at o.land and hands over to B's own copy (fadeFrom → fadeTo).
+//   from / to: [x, y, size] or (t) => [x, y, size] (screen space; x, y = the glyph's anchor, e.g. its left end on the baseline).
+//   o.draw(ctx, x, y, size, e, t) draws it (e: 0 → 1 along the flight).  o { draw, hide, ease (quartIO), land (.85), arc, bg (.45),
+//   push (1.03), origin ([x, y]: the circle's centre, default size * .35 above the anchor), r0 (its first radius: 0), ring,
+//   ctrl ([x, y] or (t) => [x, y]: the flight bends through it, a quadratic curve, instead of the straight line + arc), fadeFrom (.86), fadeTo (1) }
+export const flyFn = (from, to, o = {}) => (ctx, u, dA, dB, t) => {
+  u = clamp(u); const F = typeof from === 'function' ? from(t) : from, D = typeof to === 'function' ? to(t) : to;
+  const e = (o.ease || quartIO)(clamp(u / (o.land ?? .85))), mid = Math.sin(Math.PI * e);
+  dB(ctx);
+  const bgU = smooth(span(u, 0, o.bg ?? .45));   // a soft curve: the circle never sweeps the frame in a few frames
+  if (bgU < 1) {
+    const [sc, sx] = scratch(); sx.clearRect(0, 0, W, H); o.hide?.(true); dA(sx); o.hide?.(false);
+    const [ox, oy] = o.origin || [F[0], F[1] - F[2] * .35];
+    openOut(ctx, sc, bgU, ox, oy, o.r0 ?? 0, lerp(1, o.push ?? 1.03, bgU), o.ring);
+  }
+  const a = 1 - smooth(span(u, o.fadeFrom ?? .86, o.fadeTo ?? 1)); if (a <= 0) return;
+  const C = typeof o.ctrl === 'function' ? o.ctrl(t) : o.ctrl, size = Math.exp(lerp(Math.log(F[2]), Math.log(D[2]), e));
+  const x = C ? (1 - e) ** 2 * F[0] + 2 * e * (1 - e) * C[0] + e * e * D[0] : lerp(F[0], D[0], e), y = C ? (1 - e) ** 2 * F[1] + 2 * e * (1 - e) * C[1] + e * e * D[1] : lerp(F[1], D[1], e) - (o.arc ?? 0) * mid;
+  ctx.save(); ctx.globalAlpha *= a; o.draw(ctx, x, y, size, e, t); ctx.restore();
+};
+// camFor(d, X, Y, SW, sx, sy, sw, fx, fy): the K.view camera that puts a sheet of plane d (world centre X, Y, width SW) on screen with its
+//   centre at (sx, sy) and width sw, zooming about (fx, fy) (B1's formula, kept here so the chunks stay independent)
+export function camFor(d, X, Y, SW, sx, sy, sw, fx = W / 2, fy = H / 2) { const zd = sw / SW; return { x: (X - fx - (sx - fx) / zd) / d, y: (Y - fy - (sy - fy) / zd) / d, z: Math.pow(zd, 1 / d), fx, fy }; }
+
+// ================================================================ c07 · THE JOB YOU'D RATHER LEAVE (4.05–4.09): one place, world coordinates (camera
+// by the caller). A dark slab ends at JOB.edge; right of it the void. On the slab: the desk of a job you'd rather leave (a cold screen with a
+// grey sheet of cells, a cold lamp, a stack of papers) and a pinboard with the WAGE slip. The RENT receipt stands on its corner at the edge,
+// leaning out over the void, held by ONE string tied to the slip (4.05); it tips over and falls (4.06). 4.07–4.09: the FLOOR, a cream plank,
+// lies over the void from the edge; the A.I. GAINS disc feeds it.
+export const JOB = { gy: 760, edge: 1236, desk: [292, 600, 440, 18], scr: [396, 424, 240, 152], board: [360, 186, 336, 206], slip: [420, 216, 214, 142], lamp: [700, 600] };
+export const JOB_KNOT = [JOB.slip[0] + JOB.slip[2] - 12, JOB.slip[1] + JOB.slip[3] * .55];   // where the string is tied to the slip
+export const RCPT = { w: 210, h: 210 * 1.36, piv: [JOB.edge - 2, JOB.gy], lean: .5 };      // the receipt stands on its bottom-right corner
+export const PLANK = [JOB.edge + 2, JOB.gy, 1100, 50];                                   // the floor [x, y, w, h] (world)
+const rot2 = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+// rcptTop(p): the receipt's top centre (where the string is tied) for a pose p = { x, y (its bottom-right corner), th (lean, rad) }
+export const rcptTop = (p) => { const [dx, dy] = rot2(-RCPT.w / 2, -RCPT.h, p.th); return [p.x + dx, p.y + dy]; };
+export const rcptMid = (p) => { const [dx, dy] = rot2(-RCPT.w / 2, -RCPT.h / 2, p.th); return [p.x + dx, p.y + dy]; };
+// the place: sky, void, slab. o { warm 0..1 (the floor's cream light in the sky) }
+export function jobGround(ctx, t, o = {}) {
+  const { gy, edge } = JOB, warm = clamp(o.warm ?? 0);
+  K.ground(ctx, t, { glow: [1500, 600, 1000, .3 + .08 * warm], col: mixHex('#3c4f9c', CH[4].col, .3 * warm), stars: 46, seed: 44 });
+  ctx.fillStyle = lin(ctx, 0, gy - 60, 0, H + 80, [[0, rgba('#070b24', 0)], [.3, rgba('#060a22', .75)], [1, '#03051a']]); ctx.fillRect(edge, gy - 60, W * 2, H);   // the void
+  ctx.fillStyle = lin(ctx, 0, gy, 0, gy + 420, [[0, NIGHT.b], [1, '#070c26']]); ctx.fillRect(-500, gy, edge + 500, 700);                                // the slab
+  ctx.fillStyle = lin(ctx, 0, gy, 0, gy + 42, [[0, NIGHT.edge], [1, NIGHT.c]]); ctx.fillRect(-500, gy, edge + 500, 42);
+  ctx.fillStyle = rgba(STEEL.lit, .5); ctx.fillRect(-500, gy, edge + 500, 3);
+  ctx.fillStyle = lin(ctx, 0, gy, 0, gy + 380, [[0, rgba(STEEL.shade, .7)], [1, rgba(STEEL.shade, 0)]]); ctx.fillRect(edge - 5, gy, 5, 380);         // the edge's face
+}
+// the job: o { scr 0..1 (screen on), flick 0..1 (it flickers before it dies), lamp 0..1, slip 0..1 (1 lit · 0 the wage has stopped), hot 0..1 (the slip glows) }
+export function jobDesk(ctx, t, o = {}) {
+  const { desk: [dx, dy, dw, dh], scr: [sx, sy, sw, sh], board: [bx, by, bw, bh], slip: [px, py, pw, ph], lamp: [lx], gy } = JOB;
+  const fl = clamp(o.flick ?? 0), fk = fl > 0 && fl < 1 && K.hash01(Math.floor(t * 30), 7) < .45 ? .3 : 1, scr = clamp(o.scr ?? 1) * fk, lamp = clamp(o.lamp ?? 1), sl = clamp(o.slip ?? 1);
+  // the pinboard on its post, behind the desk
+  ctx.fillStyle = '#121a48'; ctx.fillRect(bx + bw / 2 - 7, by + bh, 14, gy - by - bh);
+  ctx.fillStyle = rgba(P.night0, .45); ctx.beginPath(); ctx.roundRect(bx + 10, by + 14, bw, bh, 8); ctx.fill();
+  ctx.fillStyle = lin(ctx, 0, by, 0, by + bh, [[0, '#2a3470'], [1, '#1d2656']]); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill();
+  ctx.strokeStyle = '#121a48'; ctx.lineWidth = 6; ctx.stroke();
+  // the WAGE slip (cool grey paper, one pin)
+  ctx.fillStyle = rgba(P.night0, .4); ctx.fillRect(px + 6, py + 8, pw, ph);
+  ctx.fillStyle = lin(ctx, px, py, px + pw, py + ph, [[0, mixHex(PAPER.lit, STEEL.lit, .35)], [1, mixHex(PAPER.body, STEEL.base, .4)]]); ctx.fillRect(px, py, pw, ph);
+  T(ctx, 'WAGE', px + 20, py + 56, { size: 46, serif: true, col: PAPER.ink });
+  T(ctx, 'PAY SLIP · MONTHLY', px + 22, py + 82, { size: 13, weight: 600, col: PAPER.ink2, spacing: .14 });
+  for (let i = 0; i < 2; i++) { ctx.fillStyle = rgba(PAPER.ink2, .3); ctx.fillRect(px + 22, py + 100 + i * 17, (pw - 44) * (.8 - i * .3), 7); }
+  ctx.fillStyle = rgba(PAPER.ink, .8); ctx.beginPath(); ctx.arc(px + pw / 2, py + 12, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = rgba('#ffffff', .6); ctx.beginPath(); ctx.arc(px + pw / 2 - 2, py + 10, 2, 0, 7); ctx.fill();
+  const [kx, ky] = JOB_KNOT; ctx.strokeStyle = rgba(PAPER.ink, .8); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(kx, ky, 5, 0, 7); ctx.stroke();   // the eyelet
+  const hot = clamp(o.hot ?? 0); if (hot > 0) halo(ctx, px + pw / 2, py + ph / 2, pw * .85, .28 * hot, STEEL.lit, '#ffffff');
+  if (sl < 1) { ctx.fillStyle = rgba(P.night0, .6 * (1 - sl)); ctx.fillRect(px - 2, py - 2, pw + 12, ph + 14); }
+  // the desk, a stack of papers
+  ctx.fillStyle = '#141b4a'; ctx.fillRect(dx + 16, dy + dh, 14, gy - dy - dh); ctx.fillRect(dx + dw - 30, dy + dh, 14, gy - dy - dh);
+  ctx.fillStyle = lin(ctx, 0, dy, 0, dy + dh, [[0, '#3a4380'], [1, '#232a5e']]); ctx.fillRect(dx, dy, dw, dh);
+  ctx.fillStyle = rgba(STEEL.lit, .3 + .3 * lamp); ctx.fillRect(dx, dy, dw, 2);
+  for (let i = 0; i < 6; i++) { ctx.fillStyle = mixHex('#6d7398', '#b9bed6', i / 6 * (.4 + .6 * lamp)); ctx.fillRect(dx + 14 + (i % 2) * 5, dy - 5 - i * 5, 96, 5); }
+  // the screen: a grey sheet of cells (the work), a cursor
+  const cx = sx + sw / 2;
+  ctx.fillStyle = '#0d1338'; ctx.fillRect(cx - 9, sy + sh, 18, dy - sy - sh); ctx.fillRect(cx - 44, dy - 6, 88, 6);
+  ctx.fillStyle = '#0b1034'; ctx.beginPath(); ctx.roundRect(sx - 10, sy - 10, sw + 20, sh + 20, 8); ctx.fill();
+  ctx.fillStyle = mixHex('#0c1238', '#5d6c9e', scr); ctx.fillRect(sx, sy, sw, sh);
+  if (scr > 0) {
+    ctx.save(); ctx.globalAlpha *= scr;
+    ctx.fillStyle = rgba('#2a3466', .8); ctx.fillRect(sx + 10, sy + 10, sw - 20, 14);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { ctx.fillStyle = rgba('#26305e', .45 + .1 * ((i + j) % 2)); ctx.fillRect(sx + 12 + j * (sw - 24) / 4, sy + 32 + i * 18, (sw - 24) / 4 - 4, 12); }
+    if (Math.floor(t * 1.6) % 2) { ctx.fillStyle = rgba('#e8eeff', .8); ctx.fillRect(sx + 70, sy + 32 + 3 * 18, 2, 12); }
+    ctx.restore();
+    halo(ctx, cx, sy + sh / 2, sw * .85, .2 * scr, STEEL.lit, STEEL.core);
+  } else { ctx.fillStyle = rgba('#3a4a86', .25); ctx.fillRect(sx + 8, sy + 6, sw * .4, 3); }
+  // the lamp: cold light on the desk
+  ctx.strokeStyle = '#1a2154'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lx, dy); ctx.lineTo(lx + 14, dy - 92); ctx.lineTo(lx - 18, dy - 128); ctx.stroke();
+  ctx.fillStyle = '#1a2154'; ctx.beginPath(); ctx.ellipse(lx, dy - 2, 26, 6, 0, 0, 7); ctx.fill();
+  if (lamp > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, dy - 118, 0, dy, [[0, rgba(STEEL.core, .2 * lamp)], [1, rgba(STEEL.core, .05 * lamp)]]);
+    ctx.beginPath(); ctx.moveTo(lx - 34, dy - 116); ctx.lineTo(lx - 8, dy - 108); ctx.lineTo(lx - 40, dy); ctx.lineTo(lx - 210, dy); ctx.closePath(); ctx.fill(); ctx.restore();
+    halo(ctx, lx - 24, dy - 112, 44, .55 * lamp, STEEL.lit, STEEL.core);
+  }
+  ctx.save(); ctx.translate(lx - 18, dy - 128); ctx.rotate(-.55); ctx.fillStyle = '#222a62'; ctx.beginPath(); ctx.moveTo(-30, 18); ctx.lineTo(-14, -8); ctx.lineTo(14, -8); ctx.lineTo(30, 18); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+// the rent receipt on the edge and its string. o { pose { x, y, th }, a, glow 0..1 (its warm light: "rent"), str { from [x, y], sag (px),
+//   a, run 0..1 (a light runs along it from the receipt to the slip: "hangs on") } | null }
+export function rentOnString(ctx, t, o = {}) {
+  const p = o.pose, S = o.str, a = o.a ?? 1;
+  if (S && (S.a ?? 1) > 0) {
+    const [ax, ay] = S.from, [bx, by] = rcptTop(p), mx = (ax + bx) / 2, my = (ay + by) / 2 + (S.sag ?? 4);
+    ctx.save(); ctx.globalAlpha *= S.a ?? 1; ctx.strokeStyle = rgba(P.cream, .85); ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx, by); ctx.stroke(); ctx.restore();
+    const run = clamp(S.run ?? 0); if (run > 0 && run < 1) { const v = 1 - run, q = 1 - v, x = q * q * ax + 2 * q * v * mx + v * v * bx, y = q * q * ay + 2 * q * v * my + v * v * by; halo(ctx, x, y, 38, .7 * Math.sin(Math.PI * run), WIN.lit, WIN.core); }
+  }
+  if (a <= 0) return;
+  const [mx, my] = rcptMid(p);
+  halo(ctx, mx, my, 250, (.14 + .22 * clamp(o.glow ?? 0)) * a, WIN.base, WIN.core);
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.th); ctx.translate(-RCPT.w / 2, -RCPT.h / 2);
+  K.receipt(ctx, t, { x: 0, y: 0, w: RCPT.w, rot: 0, u: 1, month: 'EVERY MONTH', empty: .85, a });
+  ctx.restore();
+}
+// the FLOOR: a plank from the edge over the void. o { m 0..1 (its colour: the chapter band's paper → cream), sq 0..1 (squashed on landing),
+//   dip px (it gives under you at dipX), glow 0..1, feed 0..1 + feedX (where the stream of the A.I. gains hits it), a }
+export function floorPlank(ctx, t, o = {}) {
+  const [x, y, w, h] = PLANK, C = CH[4], m = clamp(o.m ?? 1), th = h * (1 - .45 * clamp(o.sq ?? 0)), dip = o.dip ?? 0, dX = o.dipX ?? x + 400, gl = clamp(o.glow ?? 1), a = o.a ?? 1;
+  if (a <= 0) return;
+  const top = (xx) => y + dip * Math.exp(-(((xx - dX) / 200) ** 2)) * clamp((xx - x) / 140);
+  ctx.save(); ctx.globalAlpha *= a;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, x + 420, y + 20, 700, [[0, rgba(C.col, .17 * gl)], [.5, rgba(C.col, .05 * gl)], [1, rgba(C.col, 0)]]); ctx.fillRect(x - 400, y - 700, 1600, 1200); ctx.restore();
+  const shape = (ox, oy) => { ctx.beginPath(); const N = 28; for (let i = 0; i <= N; i++) { const xx = x + w * i / N; i ? ctx.lineTo(xx + ox, top(xx) + oy) : ctx.moveTo(xx + ox, top(xx) + oy); } for (let i = N; i >= 0; i--) { const xx = x + w * i / N; ctx.lineTo(xx + ox, top(xx) + th + oy); } ctx.closePath(); };
+  shape(8, 18); ctx.fillStyle = rgba(P.night0, .45); ctx.fill();
+  shape(0, 0); ctx.fillStyle = lin(ctx, 0, y, 0, y + th, [[0, mixHex(SHEET.hi, C.col, m)], [.6, mixHex(SHEET.paper, mixHex(C.col, C.deep, .22), m)], [1, mixHex(SHEET.paperLo, mixHex(C.col, C.deep, .5), m)]]); ctx.fill();
+  ctx.strokeStyle = rgba(SHEET.core, .85); ctx.lineWidth = 2.5; ctx.beginPath(); for (let i = 0; i <= 28; i++) { const xx = x + w * i / 28; i ? ctx.lineTo(xx, top(xx) + 1) : ctx.moveTo(xx, top(xx) + 1); } ctx.stroke();
+  const fd = clamp(o.feed ?? 0); if (fd > 0) halo(ctx, o.feedX, top(o.feedX) + 4, 120, .5 * fd, C.col, '#ffffff');
+  ctx.restore();
+  return top;
+}
+// the A.I. GAINS feed: the machine disc at (x, y), its label above it, its stream down into the floor. o { x, y, r, a, lab 0..1, flow 0..1 (the stream runs down), y1 }
+export function gainsFeed(ctx, t, o) {
+  const { x, y } = o, r = o.r ?? 40, fl = clamp(o.flow ?? 0), y0 = y + r + 12, y1 = o.y1 ?? PLANK[1] - 4;
+  if (fl > 0) {
+    const ye = lerp(y0 + 20, y1, sineIO(fl));
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = lin(ctx, 0, y0, 0, y1, [[0, rgba(CYAN.body, .9)], [1, rgba(CH[4].col, .95)]]); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, ye - 16); ctx.stroke();
+    ctx.setLineDash([10, 24]); ctx.lineDashOffset = -t * 110; ctx.strokeStyle = rgba('#ffffff', .65); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, ye - 16); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = CH[4].col; ctx.beginPath(); ctx.moveTo(x - 17, ye - 24); ctx.lineTo(x + 17, ye - 24); ctx.lineTo(x, ye); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  K.machine(ctx, x, y, r, t, { think: .5, a: o.a ?? 1 });
+  caps(ctx, 'A.I. GAINS', x, y - r - 26, o.lab ?? 0, { size: 26, col: CYAN.body, align: 'center', spacing: .18 });
 }
