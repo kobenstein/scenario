@@ -1,0 +1,41 @@
+{
+ "_comment": "Film 100 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter block of skript-v3.md (M0 hook + one in ten · M1 finding: Togo · M2 paying + the price · M3 counter-voice: growth · M4 floor and ladder + who pays · M5 the last mile · M6 big answer + close + 15 s end screen); mystic, no drums, no uplift-pop, NO choir/voices (REGELN 14.2). Prompt sent = style + ' A <len> track. ' + mood. Every track goes through fal-ai/demucs (htdemucs, stems [vocals], wav); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f100/audio/music, not in the repo. Moods stay abstract (no war/poverty words) because the Lyria content filter declined two concrete prompts in film 95.",
+ "style": "Instrumental underscore for a calm, mystical documentary about a hopeful future day in the year 2050 (a glowing counter on every screen slowly falling to zero, villages at dawn, phones lighting up, a ladder being built, a quiet celebration): deep slow evolving drones, wide soft pads in long chords, sparse piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "1-2",
+   "len": "1:45",
+   "mood": "the hook: a single glowing number on every screen in the world, counting down like the last seconds of a year, then stopping; then the quiet present day, a small sum of money in a hand; a low drone from the first second, single clear piano notes falling into reverb, faint high glass tones like distant lights; held breath, wonder, still and steady, no build-up, ends on a held tone"
+  },
+  "M1": {
+   "chapter": "3",
+   "len": "1:45",
+   "mood": "finding people: a small West African country builds something new in ten days, maps seen from space, phones lighting up one by one across a landscape at night; curious and focused, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, soft glass shimmer like points of light; quietly inventive, even and steady, slightly unresolved at the end"
+  },
+  "M2": {
+   "chapter": "4-5",
+   "len": "2:20",
+   "mood": "money travelling home across borders as small glowing threads, families connected, then a calm ledger of numbers and a careful calculation; warm and grounded, deep drone with open fifths, measured felt piano, cool bowed glass, a gentle sense of possibility; restrained, patient, even for the whole length"
+  },
+  "M3": {
+   "chapter": "6",
+   "len": "1:30",
+   "mood": "the counter-argument: a tall ladder of growth that lifted whole countries, and a shadow falling across its lowest rung; more serious and cooler, a low deep drone, minor piano motifs that never complete, frosted glass tones, thoughtful and grave, calm, never frightening, never loud"
+  },
+  "M4": {
+   "chapter": "7-8",
+   "len": "2:10",
+   "mood": "building a new ladder where people stand: local engineers, farmers asking a quiet machine for advice, fair rules for borrowing, green forests kept standing; the drone opens again into warmer open chords, felt piano with a slow rising line, soft glowing glass shimmer; hopeful but honest, measured, mysterious and calm"
+  },
+  "M5": {
+   "chapter": "9",
+   "len": "1:20",
+   "mood": "the last mile: the hardest, most remote places where systems are missing, a long dusk, then a small light of help arriving before a flood; grave and spacious at first, a very low drone, sparse distant piano, thin glass tones, then a faint warm chord at the end like a lamp coming on; calm, never dramatic"
+  },
+  "M6": {
+   "chapter": "10-11+end",
+   "len": "2:30",
+   "mood": "the big answer and the close: the same counter finally reads zero, people dancing in the streets of two West African cities at night, a team quietly switching the counter off; starts calm and focused, then the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a thread of quiet joy, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}

@@ -25,6 +25,7 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 - Video-ID, Termin und Titel in die Projekt-Erinnerung (Zeile des Films + RELEASE-SLOTS), in die Film-Notiz, Sheet „Filme und Ideen“ und `themen/nummern-liste.md` eintragen.
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
+**Dauerfreigabe (Jakob 16.12.):** Nie fragen, keine Entscheidungskarte. Alle Schritte gehören selbstverständlich zu jedem Upload. RC mit Jakobs eigener Nachricht aus dem Film-Thread starten.
 Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur EINE Studio-Sitzung gleichzeitig; Erweiterung muss angemeldet und die Claude-Desktop-App beendet sein (sonst hängt Chrome). Alles am iMac nur auf „/Volumes/Jakob - 6A“ ablegen (interne Platte voll).
 **Achtung Beschreibung:** Speichern in Studio schreibt die Beschreibung zurück, die beim Laden der Seite galt. Seite vor jeder Studio-Runde neu laden und danach `python3 tools/check_descriptions.py` (bei Fehlern `--fix`) laufen lassen. Im Auftrag immer: „Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.“ Studio-Klicks gehen nur durch, wenn Jakobs eigene Nachricht die Sitzung erreicht; den Auftrag deshalb mit seiner Nachricht starten.
 1. **Monetarisierung → An**, Anzeigeneignung ehrlich ausfüllen, Mid-Rolls an. API-Uploads starten immer mit Werbung AUS.

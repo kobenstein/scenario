@@ -1,0 +1,249 @@
+[
+ {
+  "id": "t00",
+  "sec": "1",
+  "text": "[calm, conversational] This is the day poverty ends. Twenty fifty, if we get A.I. right.\n\nOn every screen on Earth, the same number is falling. It counts every person still living in extreme poverty. You count down with everybody else, like the last seconds of New Year's Eve. Then the number stops. Zero.\n\nFor the first time in human history, nobody has to live on almost nothing.\n\nSo what has to happen, starting now, for you to see this day?",
+  "chars": 421
+ },
+ {
+  "id": "t01",
+  "sec": "1",
+  "text": "Because right now, this day is moving further away. At today's slow growth, there will be more people in extreme poverty at the end of this decade than today.\n\nAnd yet, ending it has a price tag now, and it's small: less than half a cent of every dollar the world earns.\n\nEnding poverty is affordable. It just isn't automatic.",
+  "chars": 326
+ },
+ {
+  "id": "t02",
+  "sec": "2",
+  "text": "Today, that counter would read just over eight hundred million. One person in ten.\n\nEach of them lives on less than three dollars a day. Not three dollars in a cheap country. What three dollars buy where you live. For food, water, soap, the bus, school. For everything.",
+  "chars": 269
+ },
+ {
+  "id": "t03",
+  "sec": "2",
+  "text": "Now picture money arriving. When cash reached poor villages in Kenya, it was spent nearby, then spent again. The whole village economy grew.\n\nSo if cash works, and the world can afford it, why hasn't it been sent?",
+  "chars": 213
+ },
+ {
+  "id": "t04",
+  "sec": "3",
+  "text": "Because first, you have to find them. One country has already done it: Togo, in West Africa. When the pandemic hit, it had no list of its poorest citizens.\n\nSo Togo built a cash system in ten days. Money went straight to people's phones. Then its government and a team of researchers taught a machine to spot poverty from space, and in the traces people leave on their phones. In one round, the machine alone chose who got paid.\n\nTogo's digital minister led the work.",
+  "chars": 467
+ },
+ {
+  "id": "t05",
+  "sec": "3",
+  "text": "I think it's really important for African countries to have their local teams of data scientists.",
+  "chars": 97,
+  "card": "C1",
+  "speaker": "Cina Lawson",
+  "quote": "I think it's really important for African countries to have their local teams of data scientists.",
+  "words": 16
+ },
+ {
+  "id": "t06",
+  "sec": "3",
+  "text": "In all, the system paid nearly a million people. It wasn't flawless. It still left out poor people, but fewer than picking the poorest regions would have. If you had no phone, you got nothing. To find the poor, the machine read their phone records. Who should hold data like that?",
+  "chars": 280
+ },
+ {
+  "id": "t07",
+  "sec": "3",
+  "text": "In this twenty fifty, the people being counted write those rules, and their data stays in their own country. The same kind of A.I. now counts every poor family, live. That's the number you watched fall.\n\nBut finding someone isn't paying them. And today, one stream of money into poorer countries is bigger than all foreign aid, and no government sends it. So who does?",
+  "chars": 368,
+  "midroll": true
+ },
+ {
+  "id": "t08",
+  "sec": "4",
+  "text": "Family. Migrants send home four times more than all foreign aid combined.\n\nBut on a typical transfer, more than six cents of every dollar goes to fees.\n\nPaying by phone could change that. And it didn't take off in Silicon Valley. It took off in Kenya, India and Brazil.",
+  "chars": 269,
+  "voice": "Family...\n\nMigrants send home four times more than all foreign aid combined.\n\nBut on a typical transfer, more than six cents of every dollar goes to fees.\n\nPaying by phone could change that. And it didn't take off in Silicon Valley. It took off in Kenya, India and Brazil."
+ },
+ {
+  "id": "t09",
+  "sec": "4",
+  "text": "In this twenty fifty, sending money home costs about as much as sending a text.",
+  "chars": 79
+ },
+ {
+  "id": "t10",
+  "sec": "4",
+  "text": "So here's the plan: find every family below the line, pay them by phone, and keep a floor under them until they can climb. The finding works. The paying works.",
+  "chars": 159
+ },
+ {
+  "id": "t11",
+  "sec": "4",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, including the one in ten. Want that too? Then subscribe.",
+  "chars": 158,
+  "cta": true
+ },
+ {
+  "id": "t12",
+  "sec": "5",
+  "text": "So who pays for the floor, and how much?\n\nEconomists have done the math: cash only for people below the line, enough to bring extreme poverty down to about one in a hundred.\n\nOne of the economists behind the study:",
+  "chars": 214
+ },
+ {
+  "id": "t13",
+  "sec": "5",
+  "text": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
+  "chars": 151,
+  "card": "C2",
+  "speaker": "Joshua Blumenstock",
+  "quote": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
+  "words": 23
+ },
+ {
+  "id": "t14",
+  "sec": "5",
+  "text": "The study's number is for the old, lower poverty line. Scaled up to today's line, it comes to roughly half a trillion dollars a year. That sounds huge. It's still less than half a cent of every dollar the world earns.\n\nAnd yet, rich countries just made the biggest cut to aid ever recorded. This year, aid is set to fall again. The rich countries' own club calls it a policy choice.",
+  "chars": 382
+ },
+ {
+  "id": "t15",
+  "sec": "5",
+  "text": "In this future, the cuts stop before twenty thirty. The counter stops rising. Once the floor is paid for, it falls fast. By the mid-thirties, it's halved.",
+  "chars": 154
+ },
+ {
+  "id": "t16",
+  "sec": "6",
+  "text": "But most of the poverty that has already ended didn't end with cash. So what did end it, and could A.I. take that away?\n\nGrowth. In your lifetime, more than a billion people left extreme poverty, most of them in East and South Asia. The World Bank credits broad economic growth that brought new jobs.\n\nThat's the strongest objection to the plan. Cash can stop people from falling. Growth is the ladder that lifts a whole country.",
+  "chars": 429
+ },
+ {
+  "id": "t17",
+  "sec": "6",
+  "text": "And A.I. could saw off the bottom of that ladder. India's former central bank chief believes countries like India can grow rich through services. He also sees what's coming for those jobs.",
+  "chars": 188,
+  "voice": "And A-I could saw off the bottom of that ladder. India's former central bank chief believes countries like India can grow rich through services. He also sees what's coming for those jobs."
+ },
+ {
+  "id": "t18",
+  "sec": "6",
+  "text": "A.I. is coming for service jobs across the world, which means all of us have to adapt.",
+  "chars": 86,
+  "card": "C3",
+  "speaker": "Raghuram Rajan",
+  "quote": "AI is coming for service jobs across the world, which means all of us have to adapt.",
+  "words": 17
+ },
+ {
+  "id": "t19",
+  "sec": "6",
+  "text": "He isn't against A.I. But the lowest rung, routine work done cheaply for rich countries, is exactly what A.I. is learning to do.\n\nSo if A.I. takes the bottom rung, how does anyone climb out?",
+  "chars": 190,
+  "midroll": true
+ },
+ {
+  "id": "t20",
+  "sec": "7",
+  "text": "Not with a floor alone. The critics are right: a floor is not a ladder. But growth alone won't get there in time either. Even if growth doubled for decades, the World Bank finds, extreme poverty would only get close to ending by twenty fifty. And the floor feeds the climb, like in those Kenyan villages.",
+  "chars": 304
+ },
+ {
+  "id": "t21",
+  "sec": "7",
+  "text": "In this twenty fifty, the new ladder is built where the climbing happens. Local engineers train A.I. in local languages. Farmers and shopkeepers ask it for advice, and learn to use it well. Today, that's a hope, not a promise: an early big test of an A.I. adviser found no gain on average.",
+  "chars": 289
+ },
+ {
+  "id": "t22",
+  "sec": "8",
+  "text": "So who pays where countries can't?\n\nThe poorest countries would need about a sixth of everything they produce. They can't pay for this alone. That's what makes it a decision for the rest of us.",
+  "chars": 193
+ },
+ {
+  "id": "t23",
+  "sec": "8",
+  "text": "Then there's interest. Developing countries pay about half a trillion dollars a year more in interest than they would at the rates rich countries pay. That's roughly the price of the whole floor. Every year.\n\nBarbados's prime minister has led a push to change how poor countries borrow.",
+  "chars": 286
+ },
+ {
+  "id": "t24",
+  "sec": "8",
+  "text": "Our mission first and foremost is to stop poor people from being poor and to remove injustice wherever it exists to create opportunities for people.",
+  "chars": 148,
+  "card": "C4",
+  "speaker": "Mia Mottley",
+  "quote": "Our mission first and foremost is to stop poor people from being poor and to remove injustice wherever it exists to create opportunities for people.",
+  "words": 25
+ },
+ {
+  "id": "t25",
+  "sec": "8",
+  "text": "In this twenty fifty, poor countries borrow at fair rates, and what they save helps pay for the floor. The floor can even help forests: in Indonesia, villages where poor families got cash lost less forest. In Mexico, the opposite happened. So in this future, forests get their own protection.",
+  "chars": 292
+ },
+ {
+  "id": "t26",
+  "sec": "9",
+  "text": "By twenty forty, the counter is down to about one in a hundred. Who's left? Almost all of them live where there is war, or no state that works.",
+  "chars": 143
+ },
+ {
+  "id": "t27",
+  "sec": "9",
+  "text": "Today's trend already points there. By the end of this decade, nearly nine in ten of the poorest people on Earth will live in Sub-Saharan Africa, or in fragile and conflict-hit countries. Where states are weakest, lists are missing, and many people have no phone.\n\nSo how does a counter reach zero in a war zone?",
+  "chars": 312,
+  "midroll": true
+ },
+ {
+  "id": "t28",
+  "sec": "9",
+  "text": "Not with a machine. A.I. can't end a war. That part is people, and peace.\n\nBut where peace holds, the tools already exist. In Nigeria, an A.I. flood forecast let a charity pay thousands of people weeks before the worst of the flood. It was a small test, and not everyone was paid in time. But most were.",
+  "chars": 303
+ },
+ {
+  "id": "t29",
+  "sec": "10",
+  "text": "So what has to happen for you to see this day? A machine that finds. A phone that pays. A floor, at half a cent on the dollar. A ladder people build themselves. And peace where there is war.",
+  "chars": 190
+ },
+ {
+  "id": "t30",
+  "sec": "10",
+  "text": "The tools are the easy part. The hard part is what this asks of us. Voters, to keep paying when budgets are tight. Rich countries, to lend at fair rates. Poor countries, to build systems that reach everyone. And all of us, to see people in poverty not as a cost, but as the ones building the way out.",
+  "chars": 300
+ },
+ {
+  "id": "t31",
+  "sec": "10",
+  "text": "The first steps fit into the next twelve months. Next year's budgets decide whether aid falls again. Tell your representatives it's a choice, because cuts put people back on that counter. If you send money home, use a fully digital service: it usually costs less, so more reaches your family. And when your country talks about debt, back fair rates for poor countries, so their money builds floors instead of paying interest.",
+  "chars": 425
+ },
+ {
+  "id": "t32",
+  "sec": "11",
+  "text": "Back to that day in twenty fifty. The counter reads zero. On the news, people are dancing in the streets of Lomé and Lagos. Not because a gift arrived. Because they built this.",
+  "chars": 176
+ },
+ {
+  "id": "t33",
+  "sec": "11",
+  "text": "Ending poverty was affordable long before that day. It was never automatic.",
+  "chars": 75
+ },
+ {
+  "id": "t34",
+  "sec": "11",
+  "text": "This channel exists so that the arrival of superintelligence goes well for everybody, down to the last person on that counter. Want that too? Then subscribe.",
+  "chars": 157,
+  "cta": true
+ },
+ {
+  "id": "t35",
+  "sec": "11",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t36",
+  "sec": "11",
+  "text": "In Lomé, the team that built the counter switches it off. There's nothing left to count.",
+  "chars": 88,
+  "voice": "In /loʊˈmeɪ/, the team that built the counter switches it off. There's nothing left to count."
+ }
+]

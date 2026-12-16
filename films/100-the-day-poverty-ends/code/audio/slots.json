@@ -1,0 +1,123 @@
+{
+ "duration": 656.79,
+ "end_screen": {
+  "start": 641.79,
+  "dur": 15.0,
+  "end": 656.79,
+  "call": "t34",
+  "call_start": 617.01,
+  "call_end": 626.68,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t11": {
+   "start": 220.85,
+   "end": 231.16
+  },
+  "t34": {
+   "start": 617.01,
+   "end": 626.68
+  }
+ },
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 125.09,
+   "end": 136.37,
+   "dur": 11.28,
+   "under": false,
+   "placeholder": false,
+   "take": "t05",
+   "speaker": "Cina Lawson",
+   "source": "World Economic Forum, 23 Jan 2025 (RwikJaG1mWk)",
+   "file": "C1-wide.mp4",
+   "file_in_s": 0.12,
+   "file_out_s": 11.4
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "5",
+   "start": 247.58,
+   "end": 255.89,
+   "dur": 8.31,
+   "under": false,
+   "placeholder": false,
+   "take": "t13",
+   "speaker": "Joshua Blumenstock",
+   "source": "The Borgen Project Podcast, 21 Dec 2025 (Spreaker 69157628)",
+   "file": "C2-wide.wav",
+   "file_in_s": 3.64,
+   "file_out_s": 11.95
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "6",
+   "start": 342.2,
+   "end": 348.7,
+   "dur": 6.5,
+   "under": false,
+   "placeholder": false,
+   "take": "t18",
+   "speaker": "Raghuram Rajan",
+   "source": "VoxDev, 10 Mar 2026 (blmDjuoyhg4)",
+   "file": "C3-wide.mp4",
+   "file_in_s": 3.0,
+   "file_out_s": 9.5
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "8",
+   "start": 442.08,
+   "end": 450.55,
+   "dur": 8.47,
+   "under": false,
+   "placeholder": false,
+   "take": "t24",
+   "speaker": "Mia Mottley",
+   "source": "EU Debates, 24 Sep 2026 (LmKGndxbFwM)",
+   "file": "C4-wide.mp4",
+   "file_in_s": 3.0,
+   "file_out_s": 11.47
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "3",
+   "start": 125.09,
+   "end": 136.37,
+   "under": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "5",
+   "start": 247.58,
+   "end": 255.89,
+   "under": false
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "6",
+   "start": 342.2,
+   "end": 348.7,
+   "under": false
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "8",
+   "start": 442.08,
+   "end": 450.55,
+   "under": false
+  }
+ ]
+}

@@ -141,6 +141,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 5. Das erste Bild des Films zeigt das Thumbnail-Motiv. **Das Thumbnail zeigt nur, was im Film wirklich vorkommt** (Jakob 9.11. zu 2037: „kommen die Drohnen echt vor?“).
 6. **JEDER Bildtext (A, B UND C) muss ALLEIN funktionieren, ohne den Titel** (Jakob 11.11. zu #24: „IT HEARS THEIR FEAR“ – wer ist it?; „AI IS LEARNING WHALE“ – was ist whale?). Kein „it/they“ ohne Bezug, keine Wortspiele, die erst der Titel erklärt; Subjekt nennen. Kurz: ≤3–4 Wörter („SOON WE'LL UNDERSTAND ANIMALS“ war Jakob zu lang). Nicht mehr versprechen als der Film (kein „speak“, wenn der Film sagt: noch nicht).
 6b. **Bildtexte entstehen nur mit dem Skill `good-takeoff-thumbnails` (Jakob 14.12., #89: „du machst die thumbnail titel immer noch so das sie allein nicht funktionieren … verwendest du dafür nicht den thumbnail skill????“):** kein Bildtext aus dem Titel-Brainstorm übernehmen, ohne den Skill-Test „ohne Titel verständlich“ bestanden zu haben.
+6c. **Natürliche Wortfolge, keine Rechen-Formeln, kein „VS“ ohne echten Gegner (Jakob 15.12. zu #100):** „POVERTY ENDS 2050“ statt „2050 POVERTY ENDS“; „BY 2050 800 MILLION TO ZERO“ versteht man nicht (Zahl ohne Bezug, wer/was geht auf null?); „AI VS POVERTY“: warum „vs“? Ein Fremder muss den Bildtext als normalen Satz lesen können.
 6a. **Kein Bildtext widerspricht dem Titel (Jakob 20.11. zu #66):** alle drei Varianten tragen das Titelversprechen aus anderem Blick; die Wendung/Ausnahme gehört in den Film, nicht ins Thumbnail. Abgelehnt: „NOT EVERYTHING GETS CHEAP“ und „YOUR HOME WON'T GET CHEAP“ zu „Sam Altman Says Everything Will Get Cheap“; „PRICES FALL IN ORDER“ ist für einen Zufallszuseher unklar.
 
 7. **Thumbnails sofort nach Drive** (Jakob 20.11.: „nicht dass die über die Zeit verschwinden“): Jede Runde A/B/C gleich nach dem Erstellen in den Drive-Ordner „#NN Titel/2 Thumbnails“ hochladen (2560er Original + 1280er PNG/JPG; spätere Runden in Unterordner „alt-vN“), nicht erst beim Upload. Fehlt der Filmordner, anlegen (1 Film / 2 Thumbnails / 3 Rohmaterial / 4 Texte & Recherche). Nie Thumbnails löschen.
@@ -198,6 +199,8 @@ Gilt zusätzlich zu §1–10; bei Widerspruch gelten §1–10.
 - NICHT übernommen: Ich-Sätze des Erzählers (widerspricht den YPP-Regeln) und Eleven v4 für die Hörfassung (gilt: Kokoro, §10).
 
 ## 12. Beschreibung und Release-Check (Jakob 11.11. und 15.11.)
+
+**Studio-Schritte ohne Rückfrage (Jakob 16.12.: „ab jetzt … das du mich das nichtmehr fragen musst das muss selbstverständlich sein“):** Monetarisierung mit Mid-Rolls, Anzeigeneignung, Endscreen, Test & Compare, Playlist, Kurs-Pin und Kanal-Standard „Werbung an“ macht Claude nach jedem Upload selbst, ohne Entscheidungskarte und ohne Frage. Die Remote-Control-Sitzung am Mac immer mit einer eigenen Nachricht Jakobs aus dem Film-Thread starten (message_id); nur wenn keine da ist, um eine einzige Zeile im Thread bitten.
 
 Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff“** · Absatz 3 „✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course“ · dann Rest. **KEIN Spendenlink (Buy Me a Coffee o. Ä.), weder im Kopf noch weiter unten (Jakob 2.12.: „superthanks integrieren und den spendenlink rausnehmen, Fokus auf Filmliste und Sponsoren“).** Unterstützung läuft über YouTube Super Thanks (im Studio aktiviert), dafür braucht es keinen Text in der Beschreibung. Gesamt ≤ ~4.850 Zeichen (Grenze 5.000). **Nie „Spotted an error? Corrections get pinned“** (stimmt nicht), stattdessen „Spotted an error? Mention it in the comments.“ (Jakob 16.11.). Gilt auch für Neu-Uploads/Fassung 2 eines Films.
 
@@ -265,6 +268,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
 
 ## Änderungslog
+- 16.12.2026: §12 Studio-Schritte ohne Rückfrage, Dauerfreigabe (Jakob, #100).
 - 16.12.2026: §3.3e höchstens 3–4 Stationen, ein Bildfeld, kein Jahressprung ohne Brücke, Kritik <7/10 nie übergehen (Jakob 16.12., Lehre aus #95).
 - 16.12.2026: §12 Pin-Pflicht verschärft: `tools/check_pins.py` im Release-Check Pflicht, Pin auf neuer ID nach Neu-Upload, MacBook statt Warten, täglicher Automatik-Check 18:00, Dauerauftrag Kurs-Kommentar ohne Einzelfreigabe (Jakob 16.12., 17 Filme ohne Pin gefunden).
 - 16.12.2026: §10 Skill-Check nach jedem Skill (abhaken, ✗ wiederholen und ausbessern) mit Zeile „Skill-Check: X von Y“ (Jakob, #105).
@@ -322,4 +326,5 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 - 30.11.2026: §2.5h Fremden-Test (Ein-Satz-, Selbstbild-, Gefühls-Test) bei Leitgedanken-Wahl, §6.7 im Kritiker (Jakob 30.11., Anlass X-Artikel Tuan Le).
 - 7.12.2026 (Wochen-Durchsicht): §1.6 Ausnahme Kurs-Satz (löst Widerspruch zu §3.8), §3.10 Schluss mit Weg nach vorn + Gegenfilm-Teaser + sachliche Metaphern (Jakob 2./3.12.), §9.10 Schrift-Satz zweizeilig, Gold #F2B632, gleicher Abstand (1.–5.12.), §13.14 Bild-Check Figuren/Straße/Palette/Musik (30.11.–3.12.).
 - 9.12.2026: §1.7a neu (Jakob, Film #87): Lösungen klar benennen und dafür werben, nicht herumdrucksen; Gegenargumente beantworten; keine Annahme über die politische Richtung des Publikums.
+- 15.12.2026: §9.6c natürliche Wortfolge, keine Zahlen-Formeln, kein „VS“ (Jakob zu #100-Thumbnails).
 - 15.12.: §14.7 Animations-/Bau-Agenten laufen immer auf Denkstufe max (Jakob: „animation ist immer auf max!“), ersetzt „Standard high“.

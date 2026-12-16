@@ -1,0 +1,24 @@
+{
+ "_comment": "Film 100 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the counter: a glass tone when it stops at zero (hook), a soft boom at the three mid-roll questions (1.7 s beat), a phone buzz where money goes to phones, a coin after 'Every year.', a shimmer after 'Because they built this.', the screen switching off at the end. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms; REGELN 14: never under running speech). Anchors = script phrases (words of timing.json). rel = dB against the voice's speaking level; hits are peak-matched. Source: sfx-bibliothek/akzent only. 'skip' cuts the lead-in of a library file (phone_buzz peaks at 1.6 s, screen_off clicks at 1.1 s).",
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "phone": "sfx/phone_buzz.mp3",
+  "coin": "sfx/coin.mp3",
+  "screen_off": "sfx/screen_off.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3"
+ },
+ "beds": [],
+ "mutes": [],
+ "hits": [
+  {"f": "glass", "what": "hook: the counter stops. Zero. (0.8 s breath)", "word": "Then the number stops. Zero.", "at": "end", "dt": 0.06, "rel": -21, "d": 0.8, "fade": 0.35},
+  {"f": "boom", "what": "MID-ROLL 1: So who does?", "word": "no government sends it. So who does?", "at": "end", "dt": 0.12, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "phone", "what": "Togo: money straight to people's phones", "word": "Money went straight to people's phones.", "at": "end", "dt": 0.04, "skip": 1.2, "rel": -26, "d": 0.5, "fade": 0.2},
+  {"f": "phone", "what": "2050: sending money home costs as much as sending a text", "word": "costs about as much as sending a text.", "at": "end", "dt": 0.06, "skip": 1.2, "rel": -26, "d": 0.6, "fade": 0.25},
+  {"f": "boom", "what": "MID-ROLL 2: how does anyone climb out?", "word": "how does anyone climb out?", "at": "end", "dt": 0.12, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "coin", "what": "interest = the price of the whole floor. Every year. (0.7 s breath)", "word": "price of the whole floor. Every year.", "at": "end", "dt": 0.06, "rel": -24, "d": 0.65, "fade": 0.3},
+  {"f": "boom", "what": "MID-ROLL 3: zero in a war zone?", "word": "reach zero in a war zone?", "at": "end", "dt": 0.12, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "close: Because they built this. (1.6 s pause)", "word": "Because they built this.", "at": "end", "dt": 0.1, "skip": 0.3, "rel": -22, "d": 1.4, "fade": 0.5},
+  {"f": "screen_off", "what": "the team switches the counter off (0.45 s breath)", "word": "the counter switches it off.", "at": "end", "dt": 0.04, "skip": 0.75, "rel": -22, "d": 0.45, "fade": 0.15}
+ ]
+}
