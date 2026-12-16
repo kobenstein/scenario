@@ -40,6 +40,7 @@ for cid, c in CFG.items():
     elif os.path.exists(f) and isinstance(c.get('starts'), list) and len(c['starts']) == len(cues):   # alignment failed: measured line starts (clips_cfg 'starts')
         for k, v in enumerate(c['starts']): cues[k][0] = round(max(0.0, v - .05), 2)
         print(cid, 'cues from clips_cfg starts (forced alignment failed)')
+    if os.path.exists(f): cues[0][0] = round(min(cues[0][0], max(0.0, v0 - .05)), 2)   # V2: the first line is up when the voice starts (energy onset), even if the alignment put the first word late
     assert all(len(l) <= 34 for _, l in cues), cid
     out.append({'id': cid, 'kind': 'clip', 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],

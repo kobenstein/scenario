@@ -1,20 +1,20 @@
 {
- "_comment": "Film 89 clip cuts (from films/89-power-in-2050/clips.json; wording from the YouTube auto-transcripts, checked against the original sound with Whisper once the cuts exist). The cuts are made at the iMac (yt-dlp, a few seconds of handle on both sides) and land as <CLIPDIR>/K1.mp4 … K5.mp4; 'in'/'out' = seconds inside that file (refined from Whisper word times of the cut). len null = the slot takes the clip's own length and every time after it moves. Without a cut the slot is a silent quote card of dauer_s (build_vo.py ERSATZ).",
+ "_comment": "Film 89 clip cuts (from films/89-power-in-2050/clips.json). The cuts were made at the iMac with yt-dlp (branch f89-clips, commit 69010d4, clips89/K1.mp4 … K5b.mp4, a few seconds of handle on both sides). 'in'/'out' = seconds inside that file, set on sentence boundaries from the energy curve (10-ms frames) and Whisper large-v3 word times (V2, 16.12.2026). 'crop' [x, y, w, h] in source pixels = the 16:9 part of the frame the picture shows (tools/clipframes.py scales it to 1920x1080); 'crop_until' s = the crop applies only to source times before it (K5: the split screen with the host). 'pic_in' s = the picture starts that much after the sound (J-cut; K6: the host is on screen until 3.083 s in the file). len null = the slot takes the clip's own length and every time after it moves.",
  "K1": {
   "ampel": "gruen",
   "file": "K1.mp4",
-  "in": 2.5,
-  "out": 12.9,
+  "in": 2.95,
+  "out": 12.2,
   "len": null,
   "speaker": "Jan Kulveit",
   "role": "researcher, Charles University, Prague",
   "year": "2025",
   "src": "Jan Kulveit: Gradual Disempowerment (HAAISS 2025), channel Alignment of Complex Systems, 6.10.2025",
-  "transcript": "It's not the case that the state, like, loves you or cares about you, but the states care about you because they need you.",
+  "transcript": "It's not the case that the state … loves you or cares about you, but the states care about you because they need you.",
   "cues": [
-   "It's not the case that the state",
-   "loves you or cares about you,",
-   "but states care about you",
+   "It's not the case that the state…",
+   "…loves you or cares about you,",
+   "but the states care about you",
    "because they need you."
   ],
   "align": [
@@ -31,13 +31,31 @@
   "src_end": 440.72,
   "est_dur": 10.04,
   "cut_from": "00:07:08",
-  "cut_to": "00:07:23"
+  "cut_to": "00:07:23",
+  "crop": [
+   0,
+   157,
+   1407,
+   791
+  ],
+  "einordnung": "Jan Kulveit, a researcher in Prague, puts it more bluntly. Listen to how his sentence ends.",
+  "wording_check": "Whisper large-v3 + medium.en on the cut: every word as in the script line except two filler words between 'state' and 'loves' (YouTube transcript 'like in like', not clear in the sound): the subtitles mark them with '…'. Ends cleanly after 'need you.' (silence 12.0-12.66 s in the file, then 'and, uh').",
+  "picture": "speaker left + his slide (book cover on the right and the letterbox cropped away)",
+  "starts": [
+   0.19,
+   2.5,
+   5.32,
+   7.2
+  ],
+  "starts_note": "cue starts (s from the slot start) measured on the energy curve of the cut (the forced alignment fails on the filler words): It's 3.14 · loves 5.45 · but 8.27 · because 10.15 s in the file",
+  "trim_db": -2.0,
+  "trim_note": "trim_db: after the speech-level match the clip measured louder than the voice around it in the -14 LUFS mix (K1 +2.0 LU, K4 +1.1 LU, ffmpeg ebur128 on the clip window vs 11 s of VO before/after): trimmed to match"
  },
  "K4": {
-  "ampel": "gruen",
+  "ampel": "gelb",
   "file": "K4.mp4",
-  "in": 1.9,
-  "out": 9.6,
+  "in": 1.6,
+  "out": 9.54,
   "len": null,
   "speaker": "Geoffrey Hinton",
   "role": "Nobel laureate in physics",
@@ -70,13 +88,18 @@
   "src_end": 3291.41,
   "est_dur": 7.33,
   "cut_from": "00:54:42",
-  "cut_to": "00:54:54"
+  "cut_to": "00:54:54",
+  "einordnung": "Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
+  "wording_check": "Whisper large-v3 word for word as the script line. 1.52-1.62 s in the file is an unvoiced breath (spectral check), 'It' starts 1.63 s, 'apart.' ends 9.47 s; camera cuts in the file at 1.584 s and 9.551 s: the cut 1.60-9.54 keeps only the wide shot with Hinton.",
+  "picture": "wide shot (Hinton left, host right), full frame",
+  "trim_db": -1.1,
+  "trim_note": "trim_db: after the speech-level match the clip measured louder than the voice around it in the -14 LUFS mix (K1 +2.0 LU, K4 +1.1 LU, ffmpeg ebur128 on the clip window vs 11 s of VO before/after): trimmed to match"
  },
  "K6": {
-  "ampel": "gruen",
+  "ampel": "gelb",
   "file": "K6.mp4",
-  "in": 2.3,
-  "out": 10.6,
+  "in": 2.38,
+  "out": 10.32,
   "len": null,
   "speaker": "Erik Brynjolfsson",
   "role": "economist, Stanford",
@@ -107,13 +130,17 @@
   "src_end": 1403.43,
   "est_dur": 8.0,
   "cut_from": "00:23:13",
-  "cut_to": "00:23:26"
+  "cut_to": "00:23:26",
+  "pic_in": 0.71,
+  "einordnung": "The number everybody watches, the unemployment rate, has a blind spot. The Stanford economist Erik Brynjolfsson found it.",
+  "wording_check": "Whisper large-v3 word for word as the script line. 'What' starts 2.51 s, 'much.' ends 10.19 s, the next sentence ('When we first did the papers, about 13 percent, then a…') starts 10.57 s and is cut off.",
+  "picture": "the host is on screen in the file until 3.083 s: the picture starts 0.71 s after the sound (J-cut, the shot before holds), Brynjolfsson full frame from 3.09 s"
  },
  "K5": {
-  "ampel": "gruen",
+  "ampel": "gelb",
   "file": "K5.mp4",
-  "in": 1.9,
-  "out": 7.9,
+  "in": 2.24,
+  "out": 7.12,
   "len": null,
   "speaker": "Erik Brynjolfsson",
   "role": "economist, Stanford",
@@ -141,6 +168,23 @@
   "est_dur": 5.56,
   "cut_from": "00:50:14",
   "cut_to": "00:50:24",
-  "fallback_cut": "00:49:35-00:49:51 (K5b, alternative passage 49:37.6-49:48.7)"
+  "fallback_cut": "K5b.mp4 (00:49:35-00:49:51): 2.56-13.08 s 'If we're on the current path and we don't change anything, it's going to increase inequality. But one of my missions is to explain to people that it doesn't have to be that way.' (not used: the script answers 'Not automatically.')",
+  "crop": [
+   985,
+   250,
+   850,
+   478
+  ],
+  "crop_until": 3.583,
+  "einordnung": "Erik Brynjolfsson again.",
+  "wording_check": "Whisper large-v3 word for word as the script line ('going to'; medium.en hears 'gonna'). 'I' starts 2.32 s, 'automatically.' ends 7.08 s, 'The current path' starts 7.15 s (cut before it).",
+  "picture": "split screen with the host until 3.583 s: only Brynjolfsson's tile, cropped and scaled; full frame from 3.583 s",
+  "starts": [
+   0.08,
+   1.3,
+   3.33,
+   4.05
+  ],
+  "starts_note": "cue starts measured on the energy curve of the cut (the forced alignment fails): I 2.32 · of 3.54 · but 5.57 · automatically 6.29 s in the file"
  }
 }

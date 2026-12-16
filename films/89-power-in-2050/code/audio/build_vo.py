@@ -178,11 +178,12 @@ N = int(total * SR); vo = np.zeros(N, np.float32)
 for x, d in zip(inputs, delays):
     s0 = int(round(d * SR)); n = min(len(x), N - s0); vo[s0:s0 + n] += x[:n]
 ref = srms(vo); full = vo.copy()
+TRIM = {k: float(v.get('trim_db', 0.0)) for k, v in json.load(open(f'{A}/clips_cfg.json')).items() if isinstance(v, dict)}   # per-clip level trim after the speech-level match
 for e in slots:   # clip sound at the voice's speech level, short fades (the cuts end tight)
     f = f"{CW}/{e['id']}.wav"
     if not os.path.exists(f): print('no clip wav', f, '->', 'silent quote card (ERSATZ)' if e['kind'] == 'ersatz' else 'silent placeholder'); continue
     x = dec(f)[:int(e['dur'] * SR)]; fi, fo = int(.01 * SR), int(.06 * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
-    g = ref / srms(x); x *= g; pk = float(np.max(np.abs(x)))
+    g = ref / srms(x) * 10 ** (TRIM.get(e['id'], 0.0) / 20); x *= g; pk = float(np.max(np.abs(x)))   # V2: + clips_cfg 'trim_db' (measured in the mix: the clip's loudness in LUFS = the voice around it)
     if pk > .97: x *= .97 / pk   # mix.py's limiter does the rest
     print(f"clip {e['id']}: gain {20 * np.log10(g):+.1f} dB to the voice's speech level"); s0 = int(round(e['start'] * SR)); full[s0:s0 + len(x)] += x[:N - s0]
 for name, buf in (('vo_only', vo), ('vo_master', full)):

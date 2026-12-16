@@ -1,50 +1,45 @@
 {
 "film": "89 Power in 2050 If We Get AI Right",
-"version": "ERSATZ (quote cards in the clip slots)",
+"version": "CLIPS",
 "format": "sections = VO takes t00…t34 (.sec = chapter H,1..6,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids = code/tools/shots89.py rows) + slot rows K1/K4/K6/K5 + END; clips = slots K1/K4/K6/K5 (kind clip = original footage, kind ersatz = silent quote card while a clip is missing); quotes = none.",
-"duration": 677.85,
+"duration": 676.93,
 "midrolls": [
 {
 "take": "t09",
 "line": "1.35",
 "question": "How did those ever get past the people in power?",
-"question_end": 192.08,
-"studio_time": 192.38,
-"studio_tc": "3:12:11",
+"question_end": 191.9,
+"studio_time": 192.2,
+"studio_tc": "3:12:06",
 "air_after": 1.79
 },
 {
 "take": "t17",
 "line": "4.10",
 "question": "How long do we have?",
-"question_end": 358.03,
-"studio_time": 358.33,
-"studio_tc": "5:58:10",
+"question_end": 357.79,
+"studio_time": 358.09,
+"studio_tc": "5:58:03",
 "air_after": 1.77
 },
 {
 "take": "t26",
 "line": "6.06",
 "question": "So doesn't the good ending die right there?",
-"question_end": 538.94,
-"studio_time": 539.24,
-"studio_tc": "8:59:07",
+"question_end": 538.02,
+"studio_time": 538.32,
+"studio_tc": "8:58:10",
 "air_after": 1.79
 }
 ],
 "quotes": [],
 "course_line": {
 "take": "t33",
-"start": 644.54,
-"end": 650.79
+"start": 643.62,
+"end": 649.87
 },
 "missing_takes": [],
-"placeholder_clips": [
-"K1",
-"K4",
-"K6",
-"K5"
-],
+"placeholder_clips": [],
 "levels": {
 "H": {
 "name": "HOOK: power in 2050 if we get A.I. right; the good street; those machines belong to somebody; they shared because they needed us; the one big danger; the deadline",
@@ -60,7 +55,7 @@
 "1": {
 "name": "WORK, TAXES, VOTE: the ordinary Monday, K1 Kulveit, how power works, the first reason frays (Fed), K4 Hinton, the vote, Holmes, MID-ROLL 1 (how did pensions get past them?)",
 "start": 61.03,
-"end": 192.08,
+"end": 191.9,
 "segments": [
 "t04",
 "t05",
@@ -72,8 +67,8 @@
 },
 "2": {
 "name": "TWO GIFTS: they didn't; Bismarck 1880s, the eight-hour day 1918, Social Security still here",
-"start": 193.87,
-"end": 237.07,
+"start": 193.69,
+"end": 236.89,
 "segments": [
 "t10",
 "t11"
@@ -81,8 +76,8 @@
 },
 "3": {
 "name": "THE LEVERAGE TEST: half right; the owners (compute, the network); everybody else (Senate 99-1, towns, contracts, the hotline strike); it works; subscribe 1",
-"start": 238.43,
-"end": 325.5,
+"start": 238.25,
+"end": 325.32,
 "segments": [
 "t12",
 "t13",
@@ -92,8 +87,8 @@
 },
 "4": {
 "name": "THE DEADLINE: the blind spot, K6 Brynjolfsson, never hired, MID-ROLL 2 (how long?), Acemoglu, the Ruhr vs. the trade help, a deal before the shock",
-"start": 326.87,
-"end": 431.41,
+"start": 326.69,
+"end": 431.17,
 "segments": [
 "t16",
 "t17",
@@ -104,8 +99,8 @@
 },
 "5": {
 "name": "THE TABLE: the labs plan, lobby; the vote (three things in law, a veto); the blank page: taxes; K5 Brynjolfsson; not automatically",
-"start": 432.77,
-"end": 521.89,
+"start": 432.53,
+"end": 520.97,
 "segments": [
 "t21",
 "t22",
@@ -116,8 +111,8 @@
 },
 "6": {
 "name": "THE DEEPER DOUBT: people want to be on top, MID-ROLL 3 (does the good ending die?), Boehm, cutting the top down, a floor and power you can vote out",
-"start": 523.21,
-"end": 580.87,
+"start": 522.29,
+"end": 579.95,
 "segments": [
 "t26",
 "t27",
@@ -126,8 +121,8 @@
 },
 "S": {
 "name": "CLOSE: the street stands on paper; a deal, a tax, a law; they signed; is it in writing?; subscribe 2; course; the granddaughter",
-"start": 582.22,
-"end": 661.85,
+"start": 581.3,
+"end": 660.93,
 "segments": [
 "t29",
 "t30",
@@ -171,212 +166,212 @@
 "lead_for": "K1"
 },
 "t06": {
-"start": 101.47,
-"end": 125.14,
+"start": 100.68,
+"end": 124.35,
 "sec": "1"
 },
 "t07": {
-"start": 125.95,
-"end": 153.44,
+"start": 125.16,
+"end": 152.65,
 "sec": "1",
 "lead_for": "K4"
 },
 "t08": {
-"start": 162.68,
-"end": 170.85,
+"start": 162.5,
+"end": 170.67,
 "sec": "1"
 },
 "t09": {
-"start": 171.7,
-"end": 192.08,
+"start": 171.52,
+"end": 191.9,
 "sec": "1",
 "midroll_after": true
 },
 "t10": {
-"start": 193.87,
-"end": 224.07,
+"start": 193.69,
+"end": 223.89,
 "sec": "2"
 },
 "t11": {
-"start": 224.92,
-"end": 237.07,
+"start": 224.74,
+"end": 236.89,
 "sec": "2"
 },
 "t12": {
-"start": 238.43,
-"end": 257.51,
+"start": 238.25,
+"end": 257.33,
 "sec": "3"
 },
 "t13": {
-"start": 258.32,
-"end": 286.36,
+"start": 258.14,
+"end": 286.18,
 "sec": "3"
 },
 "t14": {
-"start": 287.17,
-"end": 313.76,
+"start": 286.99,
+"end": 313.58,
 "sec": "3"
 },
 "t15": {
-"start": 314.57,
-"end": 325.5,
+"start": 314.39,
+"end": 325.32,
 "sec": "3",
 "cta": true
 },
 "t16": {
-"start": 326.87,
-"end": 340.51,
+"start": 326.69,
+"end": 340.33,
 "sec": "4",
 "lead_for": "K6"
 },
 "t17": {
-"start": 350.37,
-"end": 358.03,
+"start": 350.13,
+"end": 357.79,
 "sec": "4",
 "midroll_after": true
 },
 "t18": {
-"start": 359.8,
-"end": 385.07,
+"start": 359.56,
+"end": 384.83,
 "sec": "4"
 },
 "t19": {
-"start": 385.88,
-"end": 411.85,
+"start": 385.64,
+"end": 411.61,
 "sec": "4"
 },
 "t20": {
-"start": 412.67,
-"end": 431.41,
+"start": 412.43,
+"end": 431.17,
 "sec": "4"
 },
 "t21": {
-"start": 432.77,
-"end": 450.58,
+"start": 432.53,
+"end": 450.34,
 "sec": "5"
 },
 "t22": {
-"start": 451.38,
-"end": 461.98,
+"start": 451.14,
+"end": 461.74,
 "sec": "5"
 },
 "t23": {
-"start": 462.79,
-"end": 488.15,
+"start": 462.55,
+"end": 487.91,
 "sec": "5"
 },
 "t24": {
-"start": 489.04,
-"end": 511.86,
+"start": 488.8,
+"end": 511.62,
 "sec": "5",
 "lead_for": "K5"
 },
 "t25": {
-"start": 519.29,
-"end": 521.89,
+"start": 518.37,
+"end": 520.97,
 "sec": "5"
 },
 "t26": {
-"start": 523.21,
-"end": 538.94,
+"start": 522.29,
+"end": 538.02,
 "sec": "6",
 "midroll_after": true
 },
 "t27": {
-"start": 540.73,
-"end": 565.76,
+"start": 539.81,
+"end": 564.84,
 "sec": "6"
 },
 "t28": {
-"start": 566.56,
-"end": 580.87,
+"start": 565.64,
+"end": 579.95,
 "sec": "6"
 },
 "t29": {
-"start": 582.22,
-"end": 607.9,
+"start": 581.3,
+"end": 606.98,
 "sec": "S"
 },
 "t30": {
-"start": 608.75,
-"end": 626.96,
+"start": 607.83,
+"end": 626.04,
 "sec": "S"
 },
 "t31": {
-"start": 627.83,
-"end": 635.03,
+"start": 626.91,
+"end": 634.11,
 "sec": "S"
 },
 "t32": {
-"start": 635.83,
-"end": 643.73,
+"start": 634.91,
+"end": 642.81,
 "sec": "S",
 "cta": true
 },
 "t33": {
-"start": 644.54,
-"end": 650.79,
+"start": 643.62,
+"end": 649.87,
 "sec": "S",
 "course": true
 },
 "t34": {
-"start": 652.46,
-"end": 661.85,
+"start": 651.54,
+"end": 660.93,
 "sec": "S"
 }
 },
 "clips": [
 {
 "id": "K1",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "1",
 "start": 90.43,
-"end": 100.47,
+"end": 99.68,
 "under": false,
 "speaker": "Jan Kulveit",
-"placeholder": true
+"placeholder": false
 },
 {
 "id": "K4",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "1",
-"start": 154.34,
-"end": 161.67,
+"start": 153.55,
+"end": 161.49,
 "under": false,
 "speaker": "Geoffrey Hinton",
-"placeholder": true
+"placeholder": false
 },
 {
 "id": "K6",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "4",
-"start": 341.41,
-"end": 349.41,
+"start": 341.23,
+"end": 349.17,
 "under": false,
 "speaker": "Erik Brynjolfsson",
-"placeholder": true
+"placeholder": false
 },
 {
 "id": "K5",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "5",
-"start": 512.76,
-"end": 518.32,
+"start": 512.52,
+"end": 517.4,
 "under": false,
 "speaker": "Erik Brynjolfsson",
-"placeholder": true
+"placeholder": false
 }
 ],
 "slots": [
 {
 "id": "K1",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "1",
 "start": 90.43,
-"end": 100.47,
-"dur": 10.04,
+"end": 99.68,
+"dur": 9.25,
 "under": false,
-"placeholder": true,
+"placeholder": false,
 "speaker": "Jan Kulveit",
 "role": "researcher, Charles University, Prague",
 "source": "ulkUIU-Dkkw 00:07:10.680–00:07:20.720",
@@ -384,21 +379,19 @@
 "lead_take": "t05",
 "lower_third": "ORIGINAL FOOTAGE · JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
 "wording": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
-"ersatz_type": "quote_card",
-"silent": true,
-"quote": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
-"card_label": "JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
-"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K1.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+"file": "K1.mp4",
+"file_in_s": 2.95,
+"file_out_s": 12.2
 },
 {
 "id": "K4",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "1",
-"start": 154.34,
-"end": 161.67,
-"dur": 7.33,
+"start": 153.55,
+"end": 161.49,
+"dur": 7.94,
 "under": false,
-"placeholder": true,
+"placeholder": false,
 "speaker": "Geoffrey Hinton",
 "role": "Nobel laureate in physics",
 "source": "KPELRl6y7vY 00:54:44.080–00:54:51.410",
@@ -406,21 +399,19 @@
 "lead_take": "t07",
 "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
 "wording": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
-"ersatz_type": "quote_card",
-"silent": true,
-"quote": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
-"card_label": "GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
-"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K4.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+"file": "K4.mp4",
+"file_in_s": 1.6,
+"file_out_s": 9.54
 },
 {
 "id": "K6",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "4",
-"start": 341.41,
-"end": 349.41,
-"dur": 8.0,
+"start": 341.23,
+"end": 349.17,
+"dur": 7.94,
 "under": false,
-"placeholder": true,
+"placeholder": false,
 "speaker": "Erik Brynjolfsson",
 "role": "economist, Stanford",
 "source": "eDctSfipdDE 00:23:15.430–00:23:23.430",
@@ -428,21 +419,19 @@
 "lead_take": "t16",
 "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
 "wording": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
-"ersatz_type": "quote_card",
-"silent": true,
-"quote": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
-"card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
-"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K6.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+"file": "K6.mp4",
+"file_in_s": 2.38,
+"file_out_s": 10.32
 },
 {
 "id": "K5",
-"kind": "ersatz",
+"kind": "clip",
 "sec": "5",
-"start": 512.76,
-"end": 518.32,
-"dur": 5.56,
+"start": 512.52,
+"end": 517.4,
+"dur": 4.88,
 "under": false,
-"placeholder": true,
+"placeholder": false,
 "speaker": "Erik Brynjolfsson",
 "role": "economist, Stanford",
 "source": "eDctSfipdDE 00:50:16.090–00:50:21.650",
@@ -450,32 +439,30 @@
 "lead_take": "t24",
 "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
 "wording": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
-"ersatz_type": "quote_card",
-"silent": true,
-"quote": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
-"card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
-"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K5.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+"file": "K5.mp4",
+"file_in_s": 2.24,
+"file_out_s": 7.12
 }
 ],
 "end_screen": {
-"start": 662.85,
+"start": 661.93,
 "dur": 15.0,
-"end": 677.85,
+"end": 676.93,
 "call": "t32",
-"call_start": 635.83,
-"call_end": 643.73,
-"last_word_end": 661.85,
+"call_start": 634.91,
+"call_end": 642.81,
+"last_word_end": 660.93,
 "tail_after_vo": 16.0,
 "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
 },
 "channel_calls": {
 "t15": {
-"start": 314.57,
-"end": 325.5
+"start": 314.39,
+"end": 325.32
 },
 "t32": {
-"start": 635.83,
-"end": 643.73
+"start": 634.91,
+"end": 642.81
 }
 },
 "breaths": [
@@ -819,10 +806,10 @@
 {
 "id": "K1",
 "kind": "slot",
-"slot_kind": "ersatz",
+"slot_kind": "clip",
 "sec": "1",
 "start": 90.43,
-"end": 100.47,
+"end": 99.68,
 "speaker": "Jan Kulveit",
 "text": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
 "gap_after": 1.0
@@ -832,8 +819,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 101.47,
-"end": 102.82,
+"start": 100.68,
+"end": 102.03,
 "text": "Because they need you.",
 "gap_after": 0.48
 },
@@ -842,8 +829,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 103.3,
-"end": 104.65,
+"start": 102.51,
+"end": 103.86,
 "text": "That isn't cynicism.",
 "gap_after": 0.42
 },
@@ -852,8 +839,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 105.07,
-"end": 106.45,
+"start": 104.28,
+"end": 105.66,
 "text": "It's how power works.",
 "gap_after": 0.54
 },
@@ -862,8 +849,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 106.99,
-"end": 110.23,
+"start": 106.2,
+"end": 109.44,
 "text": "A strike only bites if the work stops without you.",
 "gap_after": 0.55
 },
@@ -872,8 +859,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 110.78,
-"end": 113.41,
+"start": 109.99,
+"end": 112.62,
 "text": "A tax only flows if you earn.",
 "gap_after": 0.47
 },
@@ -882,8 +869,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 113.88,
-"end": 117.14,
+"start": 113.09,
+"end": 116.35,
 "text": "A vote only counts if somebody has to ask for it.",
 "gap_after": 0.59
 },
@@ -892,8 +879,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 117.73,
-"end": 121.32,
+"start": 116.94,
+"end": 120.53,
 "text": "Three reasons the people at the top can't simply ignore you.",
 "gap_after": 0.71
 },
@@ -902,8 +889,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t06",
-"start": 122.03,
-"end": 125.14,
+"start": 121.24,
+"end": 124.35,
 "text": "How many of them survive a machine that can do your job?",
 "gap_after": 0.81
 },
@@ -912,8 +899,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 125.95,
-"end": 127.68,
+"start": 125.16,
+"end": 126.89,
 "text": "Not all of the work is going.",
 "gap_after": 0.44
 },
@@ -922,8 +909,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 128.12,
-"end": 128.76,
+"start": 127.33,
+"end": 127.97,
 "text": "Not yet.",
 "gap_after": 0.42
 },
@@ -932,8 +919,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 129.18,
-"end": 133.34,
+"start": 128.39,
+"end": 132.55,
 "text": "But a governor of America's central bank says the signs are already there.",
 "gap_after": 0.51
 },
@@ -942,8 +929,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 133.85,
-"end": 140.33,
+"start": 133.06,
+"end": 139.54,
 "text": "Artificial intelligence may be replacing workers in some sectors, especially the young and less experienced.",
 "gap_after": 0.42
 },
@@ -952,8 +939,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 140.75,
-"end": 142.94,
+"start": 139.96,
+"end": 142.15,
 "text": "The first reason is starting to fray.",
 "gap_after": 0.41
 },
@@ -962,8 +949,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 143.35,
-"end": 146.29,
+"start": 142.56,
+"end": 145.5,
 "text": "And when the work goes, the taxes on work go with it.",
 "gap_after": 0.43
 },
@@ -972,8 +959,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 146.72,
-"end": 148.95,
+"start": 145.93,
+"end": 148.16,
 "text": "Your Monday stops paying for the state.",
 "gap_after": 0.55
 },
@@ -982,18 +969,18 @@
 "kind": "vo",
 "sec": "1",
 "take": "t07",
-"start": 149.5,
-"end": 153.44,
+"start": 148.71,
+"end": 152.65,
 "text": "Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
 "gap_after": 0.9
 },
 {
 "id": "K4",
 "kind": "slot",
-"slot_kind": "ersatz",
+"slot_kind": "clip",
 "sec": "1",
-"start": 154.34,
-"end": 161.67,
+"start": 153.55,
+"end": 161.49,
 "speaker": "Geoffrey Hinton",
 "text": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
 "gap_after": 1.01
@@ -1003,8 +990,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t08",
-"start": 162.68,
-"end": 164.59,
+"start": 162.5,
+"end": 164.41,
 "text": "A forecast, not a fact.",
 "gap_after": 0.36
 },
@@ -1013,8 +1000,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t08",
-"start": 164.95,
-"end": 166.51,
+"start": 164.77,
+"end": 166.33,
 "text": "Some analysts doubt it.",
 "gap_after": 0.59
 },
@@ -1023,8 +1010,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t08",
-"start": 167.1,
-"end": 170.85,
+"start": 166.92,
+"end": 170.67,
 "text": "But if he is right, one reason is left: your vote.",
 "gap_after": 0.85
 },
@@ -1033,8 +1020,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 171.7,
-"end": 175.21,
+"start": 171.52,
+"end": 175.03,
 "text": "The scholar Stephen Holmes asks whether that one will hold.",
 "gap_after": 0.61
 },
@@ -1043,8 +1030,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 175.82,
-"end": 178.93,
+"start": 175.64,
+"end": 178.75,
 "text": "\"The owners of the machines may come to need fewer workers.",
 "gap_after": 0.5
 },
@@ -1053,8 +1040,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 179.43,
-"end": 181.6,
+"start": 179.25,
+"end": 181.42,
 "text": "Will they be allowed to need fewer citizens?\"",
 "gap_after": 0.46
 },
@@ -1063,8 +1050,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 182.06,
-"end": 182.68,
+"start": 181.88,
+"end": 182.5,
 "text": "Allowed.",
 "gap_after": 0.54
 },
@@ -1073,8 +1060,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 183.22,
-"end": 185.03,
+"start": 183.04,
+"end": 184.85,
 "text": "As if anyone could tell them no.",
 "gap_after": 0.5
 },
@@ -1083,8 +1070,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 185.53,
-"end": 187.08,
+"start": 185.35,
+"end": 186.9,
 "text": "And yet pensions exist.",
 "gap_after": 0.29
 },
@@ -1093,8 +1080,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 187.37,
-"end": 188.8,
+"start": 187.19,
+"end": 188.62,
 "text": "So does the eight-hour day.",
 "gap_after": 0.56
 },
@@ -1103,8 +1090,8 @@
 "kind": "vo",
 "sec": "1",
 "take": "t09",
-"start": 189.36,
-"end": 192.08,
+"start": 189.18,
+"end": 191.9,
 "text": "How did those ever get past the people in power?",
 "gap_after": 1.79
 },
@@ -1113,8 +1100,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 193.87,
-"end": 194.58,
+"start": 193.69,
+"end": 194.4,
 "text": "They didn't.",
 "gap_after": 1.59
 },
@@ -1123,8 +1110,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 196.17,
-"end": 202.45,
+"start": 195.99,
+"end": 202.27,
 "text": "In the eighteen eighties, Germany's chancellor, Otto von Bismarck, pushes through a pension for workers.",
 "gap_after": 0.54
 },
@@ -1133,8 +1120,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 202.99,
-"end": 208.25,
+"start": 202.81,
+"end": 208.07,
 "text": "And he reportedly said why: a man with a pension is far easier to handle.",
 "gap_after": 1.0
 },
@@ -1143,8 +1130,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 209.25,
-"end": 210.55,
+"start": 209.07,
+"end": 210.37,
 "text": "The eight-hour day.",
 "gap_after": 0.48
 },
@@ -1153,8 +1140,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 211.03,
-"end": 212.24,
+"start": 210.85,
+"end": 212.06,
 "text": "Nineteen eighteen.",
 "gap_after": 0.57
 },
@@ -1163,8 +1150,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 212.81,
-"end": 219.74,
+"start": 212.63,
+"end": 219.56,
 "text": "Soldiers are streaming home, revolution is in the streets, and Germany's industrialists fear losing everything.",
 "gap_after": 0.58
 },
@@ -1173,8 +1160,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 220.32,
-"end": 221.35,
+"start": 220.14,
+"end": 221.17,
 "text": "So they sign.",
 "gap_after": 0.57
 },
@@ -1183,8 +1170,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t10",
-"start": 221.92,
-"end": 224.07,
+"start": 221.74,
+"end": 223.89,
 "text": "In return, they keep their factories.",
 "gap_after": 0.85
 },
@@ -1193,8 +1180,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t11",
-"start": 224.92,
-"end": 227.15,
+"start": 224.74,
+"end": 226.97,
 "text": "Two gifts, and neither was given.",
 "gap_after": 0.67
 },
@@ -1203,8 +1190,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t11",
-"start": 227.82,
-"end": 230.79,
+"start": 227.64,
+"end": 230.61,
 "text": "Each time, the people at the top needed the many.",
 "gap_after": 0.56
 },
@@ -1213,8 +1200,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t11",
-"start": 231.35,
-"end": 233.96,
+"start": 231.17,
+"end": 233.78,
 "text": "And what became law outlived the pressure.",
 "gap_after": 0.56
 },
@@ -1223,8 +1210,8 @@
 "kind": "vo",
 "sec": "2",
 "take": "t11",
-"start": 234.52,
-"end": 237.07,
+"start": 234.34,
+"end": 236.89,
 "text": "America's Social Security is still here.",
 "gap_after": 1.36
 },
@@ -1233,8 +1220,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 238.43,
-"end": 240.63,
+"start": 238.25,
+"end": 240.45,
 "text": "So your objection is half right.",
 "gap_after": 0.46
 },
@@ -1243,8 +1230,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 241.09,
-"end": 243.76,
+"start": 240.91,
+"end": 243.58,
 "text": "The people at the top almost never volunteered.",
 "gap_after": 0.57
 },
@@ -1253,8 +1240,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 244.33,
-"end": 246.31,
+"start": 244.15,
+"end": 246.13,
 "text": "They signed, because they needed us.",
 "gap_after": 0.56
 },
@@ -1263,8 +1250,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 246.87,
-"end": 248.67,
+"start": 246.69,
+"end": 248.49,
 "text": "Being needed was our leverage.",
 "gap_after": 0.57
 },
@@ -1273,8 +1260,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 249.24,
-"end": 251.97,
+"start": 249.06,
+"end": 251.79,
 "text": "And machines that do the work cut straight into it.",
 "gap_after": 0.65
 },
@@ -1283,8 +1270,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 252.62,
-"end": 254.61,
+"start": 252.44,
+"end": 254.43,
 "text": "So is that leverage already gone?",
 "gap_after": 0.56
 },
@@ -1293,8 +1280,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t12",
-"start": 255.17,
-"end": 257.51,
+"start": 254.99,
+"end": 257.33,
 "text": "It has been tested, these last two years.",
 "gap_after": 0.81
 },
@@ -1303,8 +1290,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 258.32,
-"end": 260.22,
+"start": 258.14,
+"end": 260.04,
 "text": "On one side, the owners.",
 "gap_after": 0.47
 },
@@ -1313,8 +1300,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 260.69,
-"end": 265.45,
+"start": 260.51,
+"end": 265.27,
 "text": "A handful of companies hold most of the world's artificial intelligence computing power.",
 "gap_after": 0.46
 },
@@ -1323,8 +1310,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 265.91,
-"end": 271.8,
+"start": 265.73,
+"end": 271.62,
 "text": "And a political network, funded by tech investors and executives, went into the midterm elections.",
 "gap_after": 0.54
 },
@@ -1333,8 +1320,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 272.34,
-"end": 274.66,
+"start": 272.16,
+"end": 274.48,
 "text": "On the other side, everybody else.",
 "gap_after": 0.45
 },
@@ -1343,8 +1330,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 275.11,
-"end": 276.83,
+"start": 274.93,
+"end": 276.65,
 "text": "Senators need voters.",
 "gap_after": 0.42
 },
@@ -1353,8 +1340,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 277.25,
-"end": 282.67,
+"start": 277.07,
+"end": 282.49,
 "text": "A bill in Congress would have frozen every state's own artificial intelligence laws for years.",
 "gap_after": 0.55
 },
@@ -1363,8 +1350,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t13",
-"start": 283.22,
-"end": 286.36,
+"start": 283.04,
+"end": 286.18,
 "text": "The Senate threw that part out, ninety-nine to one.",
 "gap_after": 0.81
 },
@@ -1373,8 +1360,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 287.17,
-"end": 289.23,
+"start": 286.99,
+"end": 289.05,
 "text": "Data centers need towns.",
 "gap_after": 0.55
 },
@@ -1383,8 +1370,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 289.78,
-"end": 297.24,
+"start": 289.6,
+"end": 297.06,
 "text": "In the first half of this year, the people next door blocked or delayed projects worth nearly two hundred billion dollars.",
 "gap_after": 0.55
 },
@@ -1393,8 +1380,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 297.79,
-"end": 299.58,
+"start": 297.61,
+"end": 299.4,
 "text": "Employers need workers.",
 "gap_after": 0.48
 },
@@ -1403,8 +1390,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 300.06,
-"end": 305.58,
+"start": 299.88,
+"end": 305.4,
 "text": "Screenwriters, actors and journalists signed contracts with artificial intelligence clauses.",
 "gap_after": 0.52
 },
@@ -1413,8 +1400,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 306.1,
-"end": 309.17,
+"start": 305.92,
+"end": 308.99,
 "text": "Hotline workers walked out for a day, and won theirs.",
 "gap_after": 0.53
 },
@@ -1423,8 +1410,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 309.7,
-"end": 311.04,
+"start": 309.52,
+"end": 310.86,
 "text": "The leverage isn't gone.",
 "gap_after": 0.39
 },
@@ -1433,8 +1420,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 311.43,
-"end": 312.47,
+"start": 311.25,
+"end": 312.29,
 "text": "They still need you.",
 "gap_after": 0.46
 },
@@ -1443,8 +1430,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t14",
-"start": 312.93,
-"end": 313.76,
+"start": 312.75,
+"end": 313.58,
 "text": "And it works.",
 "gap_after": 0.81
 },
@@ -1453,8 +1440,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t15",
-"start": 314.57,
-"end": 323.01,
+"start": 314.39,
+"end": 322.83,
 "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not just for the owners of the machines.",
 "gap_after": 0.51
 },
@@ -1463,8 +1450,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t15",
-"start": 323.52,
-"end": 324.18,
+"start": 323.34,
+"end": 324.0,
 "text": "Want that too?",
 "gap_after": 0.48
 },
@@ -1473,8 +1460,8 @@
 "kind": "vo",
 "sec": "3",
 "take": "t15",
-"start": 324.66,
-"end": 325.5,
+"start": 324.48,
+"end": 325.32,
 "text": "Then subscribe.",
 "gap_after": 1.37
 },
@@ -1483,8 +1470,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t16",
-"start": 326.87,
-"end": 328.19,
+"start": 326.69,
+"end": 328.01,
 "text": "The leverage holds.",
 "gap_after": 0.45
 },
@@ -1493,8 +1480,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t16",
-"start": 328.64,
-"end": 329.13,
+"start": 328.46,
+"end": 328.95,
 "text": "For now.",
 "gap_after": 0.55
 },
@@ -1503,8 +1490,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t16",
-"start": 329.68,
-"end": 331.95,
+"start": 329.5,
+"end": 331.77,
 "text": "But the first warning is easy to miss.",
 "gap_after": 0.53
 },
@@ -1513,8 +1500,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t16",
-"start": 332.48,
-"end": 337.05,
+"start": 332.3,
+"end": 336.87,
 "text": "The number everybody watches, the unemployment rate, has a blind spot.",
 "gap_after": 0.47
 },
@@ -1523,18 +1510,18 @@
 "kind": "vo",
 "sec": "4",
 "take": "t16",
-"start": 337.52,
-"end": 340.51,
+"start": 337.34,
+"end": 340.33,
 "text": "The Stanford economist Erik Brynjolfsson found it.",
 "gap_after": 0.9
 },
 {
 "id": "K6",
 "kind": "slot",
-"slot_kind": "ersatz",
+"slot_kind": "clip",
 "sec": "4",
-"start": 341.41,
-"end": 349.41,
+"start": 341.23,
+"end": 349.17,
 "speaker": "Erik Brynjolfsson",
 "text": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
 "gap_after": 0.96
@@ -1544,8 +1531,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t17",
-"start": 350.37,
-"end": 351.29,
+"start": 350.13,
+"end": 351.05,
 "text": "Not fired.",
 "gap_after": 0.42
 },
@@ -1554,8 +1541,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t17",
-"start": 351.71,
-"end": 352.94,
+"start": 351.47,
+"end": 352.7,
 "text": "Just never hired.",
 "gap_after": 0.58
 },
@@ -1564,8 +1551,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t17",
-"start": 353.52,
-"end": 354.63,
+"start": 353.28,
+"end": 354.39,
 "text": "You may not notice.",
 "gap_after": 0.23
 },
@@ -1574,8 +1561,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t17",
-"start": 354.86,
-"end": 355.72,
+"start": 354.62,
+"end": 355.48,
 "text": "Your kids will.",
 "gap_after": 1.51
 },
@@ -1584,8 +1571,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t17",
-"start": 357.23,
-"end": 358.03,
+"start": 356.99,
+"end": 357.79,
 "text": "How long do we have?",
 "gap_after": 1.77
 },
@@ -1594,8 +1581,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 359.8,
-"end": 360.76,
+"start": 359.56,
+"end": 360.52,
 "text": "Maybe not long.",
 "gap_after": 0.58
 },
@@ -1604,8 +1591,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 361.34,
-"end": 369.17,
+"start": 361.1,
+"end": 368.93,
 "text": "The Nobel economist Daron Acemoglu draws the comparison: the first phase of the Industrial Revolution took eighty years.",
 "gap_after": 0.45
 },
@@ -1614,8 +1601,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 369.62,
-"end": 372.74,
+"start": 369.38,
+"end": 372.5,
 "text": "This one, he warns, could take one or two.",
 "gap_after": 0.75
 },
@@ -1624,8 +1611,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 373.49,
-"end": 376.89,
+"start": 373.25,
+"end": 376.65,
 "text": "Other economists see no clear break in the job data yet.",
 "gap_after": 0.56
 },
@@ -1634,8 +1621,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 377.45,
-"end": 380.55,
+"start": 377.21,
+"end": 380.31,
 "text": "The honest answer: the deadline has no date.",
 "gap_after": 0.65
 },
@@ -1644,8 +1631,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t18",
-"start": 381.2,
-"end": 385.07,
+"start": 380.96,
+"end": 384.83,
 "text": "But how hard people land was never decided by the shock alone.",
 "gap_after": 0.81
 },
@@ -1654,8 +1641,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 385.88,
-"end": 390.88,
+"start": 385.64,
+"end": 390.64,
 "text": "Germany's coal country, the Ruhr, closed its mines over sixty years.",
 "gap_after": 0.6
 },
@@ -1664,8 +1651,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 391.48,
-"end": 394.91,
+"start": 391.24,
+"end": 394.67,
 "text": "Government, union and company sat at one table.",
 "gap_after": 0.54
 },
@@ -1674,8 +1661,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 395.45,
-"end": 398.06,
+"start": 395.21,
+"end": 397.82,
 "text": "Public money carried miners into retirement.",
 "gap_after": 0.42
 },
@@ -1684,8 +1671,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 398.48,
-"end": 401.21,
+"start": 398.24,
+"end": 400.97,
 "text": "And the end came largely without forced layoffs.",
 "gap_after": 0.91
 },
@@ -1694,8 +1681,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 402.12,
-"end": 404.1,
+"start": 401.88,
+"end": 403.86,
 "text": "America ran the other experiment.",
 "gap_after": 0.48
 },
@@ -1704,8 +1691,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 404.58,
-"end": 410.11,
+"start": 404.34,
+"end": 409.87,
 "text": "When cheap imports hit its factory towns, the federal help for those workers missed most of them.",
 "gap_after": 0.51
 },
@@ -1714,8 +1701,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t19",
-"start": 410.62,
-"end": 411.85,
+"start": 410.38,
+"end": 411.61,
 "text": "Then it expired.",
 "gap_after": 0.82
 },
@@ -1724,8 +1711,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 412.67,
-"end": 413.52,
+"start": 412.43,
+"end": 413.28,
 "text": "Two shocks.",
 "gap_after": 0.35
 },
@@ -1734,8 +1721,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 413.87,
-"end": 414.86,
+"start": 413.63,
+"end": 414.62,
 "text": "Two landings.",
 "gap_after": 0.56
 },
@@ -1744,8 +1731,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 415.42,
-"end": 417.16,
+"start": 415.18,
+"end": 416.92,
 "text": "The difference wasn't technology.",
 "gap_after": 0.49
 },
@@ -1754,8 +1741,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 417.65,
-"end": 422.87,
+"start": 417.41,
+"end": 422.63,
 "text": "It was a deal: time, a seat at the table for everyone, and money as a bridge.",
 "gap_after": 0.63
 },
@@ -1764,8 +1751,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 423.5,
-"end": 426.94,
+"start": 423.26,
+"end": 426.7,
 "text": "Time is the part artificial intelligence may not give us.",
 "gap_after": 0.45
 },
@@ -1774,8 +1761,8 @@
 "kind": "vo",
 "sec": "4",
 "take": "t20",
-"start": 427.39,
-"end": 431.41,
+"start": 427.15,
+"end": 431.17,
 "text": "That means this deal has to be signed before the shock, not after.",
 "gap_after": 1.36
 },
@@ -1784,8 +1771,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t21",
-"start": 432.77,
-"end": 435.26,
+"start": 432.53,
+"end": 435.02,
 "text": "So who is sitting at that table right now?",
 "gap_after": 0.5
 },
@@ -1794,8 +1781,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t21",
-"start": 435.76,
-"end": 438.25,
+"start": 435.52,
+"end": 438.01,
 "text": "The companies arrived first, with plans.",
 "gap_after": 0.54
 },
@@ -1804,8 +1791,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t21",
-"start": 438.79,
-"end": 445.67,
+"start": 438.55,
+"end": 445.43,
 "text": "One big lab has proposed a safety net in steps: the higher unemployment climbs, the more help switches on.",
 "gap_after": 0.45
 },
@@ -1814,8 +1801,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t21",
-"start": 446.12,
-"end": 450.58,
+"start": 445.88,
+"end": 450.34,
 "text": "Another has suggested trials of a thirty-two-hour week with no loss in pay.",
 "gap_after": 0.8
 },
@@ -1824,8 +1811,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t22",
-"start": 451.38,
-"end": 455.19,
+"start": 451.14,
+"end": 454.95,
 "text": "Both labs also lobby the lawmakers who would write the rules.",
 "gap_after": 0.45
 },
@@ -1834,8 +1821,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t22",
-"start": 455.64,
-"end": 456.56,
+"start": 455.4,
+"end": 456.32,
 "text": "Not villainy.",
 "gap_after": 0.46
 },
@@ -1844,8 +1831,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t22",
-"start": 457.02,
-"end": 458.01,
+"start": 456.78,
+"end": 457.77,
 "text": "Incentives.",
 "gap_after": 0.41
 },
@@ -1854,8 +1841,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t22",
-"start": 458.42,
-"end": 460.37,
+"start": 458.18,
+"end": 460.13,
 "text": "And a plan is not a signature.",
 "gap_after": 0.37
 },
@@ -1864,8 +1851,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t22",
-"start": 460.74,
-"end": 461.98,
+"start": 460.5,
+"end": 461.74,
 "text": "None of this is law.",
 "gap_after": 0.81
 },
@@ -1874,8 +1861,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 462.79,
-"end": 464.39,
+"start": 462.55,
+"end": 464.15,
 "text": "Law starts with a vote.",
 "gap_after": 0.5
 },
@@ -1884,8 +1871,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 464.89,
-"end": 469.15,
+"start": 464.65,
+"end": 468.91,
 "text": "In November, voters changed the majority in both chambers of Congress.",
 "gap_after": 0.63
 },
@@ -1894,8 +1881,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 469.78,
-"end": 473.47,
+"start": 469.54,
+"end": 473.23,
 "text": "Leaders of the incoming majority say they want three things in law.",
 "gap_after": 0.62
 },
@@ -1904,8 +1891,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 474.09,
-"end": 476.81,
+"start": 473.85,
+"end": 476.57,
 "text": "Independent tests of the most powerful models.",
 "gap_after": 0.52
 },
@@ -1914,8 +1901,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 477.33,
-"end": 479.14,
+"start": 477.09,
+"end": 478.9,
 "text": "Liability when they do harm.",
 "gap_after": 0.51
 },
@@ -1924,8 +1911,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 479.65,
-"end": 482.58,
+"start": 479.41,
+"end": 482.34,
 "text": "And rules for who pays the data centers' power bill.",
 "gap_after": 0.57
 },
@@ -1934,8 +1921,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 483.15,
-"end": 485.52,
+"start": 482.91,
+"end": 485.28,
 "text": "That is what telling them no looks like.",
 "gap_after": 0.5
 },
@@ -1944,8 +1931,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t23",
-"start": 486.02,
-"end": 488.15,
+"start": 485.78,
+"end": 487.91,
 "text": "And a veto can stop all three.",
 "gap_after": 0.89
 },
@@ -1954,8 +1941,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 489.04,
-"end": 491.98,
+"start": 488.8,
+"end": 491.74,
 "text": "And one page is still blank: taxes.",
 "gap_after": 0.54
 },
@@ -1964,8 +1951,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 492.52,
-"end": 495.03,
+"start": 492.28,
+"end": 494.79,
 "text": "Today the state lives on your paycheck.",
 "gap_after": 0.46
 },
@@ -1974,8 +1961,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 495.49,
-"end": 499.86,
+"start": 495.25,
+"end": 499.62,
 "text": "If the work moves to machines, that money has to come from what the machines earn.",
 "gap_after": 0.57
 },
@@ -1984,8 +1971,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 500.43,
-"end": 502.99,
+"start": 500.19,
+"end": 502.75,
 "text": "So far, that exists only in proposals.",
 "gap_after": 0.45
 },
@@ -1994,8 +1981,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 503.44,
-"end": 509.88,
+"start": 503.2,
+"end": 509.64,
 "text": "And the moment to demand it is now, while your paycheck still pays the bills, and the state still has to listen.",
 "gap_after": 0.64
 },
@@ -2004,18 +1991,18 @@
 "kind": "vo",
 "sec": "5",
 "take": "t24",
-"start": 510.52,
-"end": 511.86,
+"start": 510.28,
+"end": 511.62,
 "text": "Erik Brynjolfsson again.",
 "gap_after": 0.9
 },
 {
 "id": "K5",
 "kind": "slot",
-"slot_kind": "ersatz",
+"slot_kind": "clip",
 "sec": "5",
-"start": 512.76,
-"end": 518.32,
+"start": 512.52,
+"end": 517.4,
 "speaker": "Erik Brynjolfsson",
 "text": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
 "gap_after": 0.97
@@ -2025,8 +2012,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t25",
-"start": 519.29,
-"end": 520.52,
+"start": 518.37,
+"end": 519.6,
 "text": "Not automatically.",
 "gap_after": 0.45
 },
@@ -2035,8 +2022,8 @@
 "kind": "vo",
 "sec": "5",
 "take": "t25",
-"start": 520.97,
-"end": 521.89,
+"start": 520.05,
+"end": 520.97,
 "text": "It never did.",
 "gap_after": 1.32
 },
@@ -2045,8 +2032,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 523.21,
-"end": 526.41,
+"start": 522.29,
+"end": 525.49,
 "text": "But maybe your doubt goes deeper than laws and taxes.",
 "gap_after": 0.57
 },
@@ -2055,8 +2042,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 526.98,
-"end": 529.08,
+"start": 526.06,
+"end": 528.16,
 "text": "Maybe it isn't about the people in power.",
 "gap_after": 0.54
 },
@@ -2065,8 +2052,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 529.62,
-"end": 530.52,
+"start": 528.7,
+"end": 529.6,
 "text": "It's about us.",
 "gap_after": 0.62
 },
@@ -2075,8 +2062,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 531.14,
-"end": 533.46,
+"start": 530.22,
+"end": 532.54,
 "text": "People want to stand above other people.",
 "gap_after": 0.49
 },
@@ -2085,8 +2072,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 533.95,
-"end": 535.87,
+"start": 533.03,
+"end": 534.95,
 "text": "Somebody always ends up on top.",
 "gap_after": 0.58
 },
@@ -2095,8 +2082,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t26",
-"start": 536.45,
-"end": 538.94,
+"start": 535.53,
+"end": 538.02,
 "text": "So doesn't the good ending die right there?",
 "gap_after": 1.79
 },
@@ -2105,8 +2092,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 540.73,
-"end": 541.85,
+"start": 539.81,
+"end": 540.93,
 "text": "Part of that is true.",
 "gap_after": 0.43
 },
@@ -2115,8 +2102,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 542.28,
-"end": 544.48,
+"start": 541.36,
+"end": 543.56,
 "text": "People everywhere hunger for status.",
 "gap_after": 0.46
 },
@@ -2125,8 +2112,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 544.94,
-"end": 546.38,
+"start": 544.02,
+"end": 545.46,
 "text": "Ranks aren't going away.",
 "gap_after": 0.63
 },
@@ -2135,8 +2122,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 547.01,
-"end": 550.28,
+"start": 546.09,
+"end": 549.36,
 "text": "But before farming, humans probably lived as equals.",
 "gap_after": 0.54
 },
@@ -2145,8 +2132,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 550.82,
-"end": 552.57,
+"start": 549.9,
+"end": 551.65,
 "text": "Not because nobody wanted to rule.",
 "gap_after": 0.38
 },
@@ -2155,8 +2142,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 552.95,
-"end": 554.77,
+"start": 552.03,
+"end": 553.85,
 "text": "Because the group wouldn't allow it.",
 "gap_after": 0.68
 },
@@ -2165,8 +2152,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 555.45,
-"end": 559.22,
+"start": 554.53,
+"end": 558.3,
 "text": "The anthropologist Christopher Boehm compared dozens of societies.",
 "gap_after": 0.55
 },
@@ -2175,8 +2162,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t27",
-"start": 559.77,
-"end": 565.76,
+"start": 558.85,
+"end": 564.84,
 "text": "When somebody played the big man, the others mocked him, ignored his orders, and punished him if they had to.",
 "gap_after": 0.8
 },
@@ -2185,8 +2172,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 566.56,
-"end": 568.55,
+"start": 565.64,
+"end": 567.63,
 "text": "Wanting to be on top is human.",
 "gap_after": 0.48
 },
@@ -2195,8 +2182,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 569.03,
-"end": 571.09,
+"start": 568.11,
+"end": 570.17,
 "text": "So is cutting the top down to size.",
 "gap_after": 0.53
 },
@@ -2205,8 +2192,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 571.62,
-"end": 574.76,
+"start": 570.7,
+"end": 573.84,
 "text": "So the good future doesn't need a world without ranks.",
 "gap_after": 0.4
 },
@@ -2215,8 +2202,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 575.16,
-"end": 576.35,
+"start": 574.24,
+"end": 575.43,
 "text": "It needs two things.",
 "gap_after": 0.53
 },
@@ -2225,8 +2212,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 576.88,
-"end": 578.75,
+"start": 575.96,
+"end": 577.83,
 "text": "A floor nobody falls through.",
 "gap_after": 0.4
 },
@@ -2235,8 +2222,8 @@
 "kind": "vo",
 "sec": "6",
 "take": "t28",
-"start": 579.15,
-"end": 580.87,
+"start": 578.23,
+"end": 579.95,
 "text": "And power you can vote out.",
 "gap_after": 1.35
 },
@@ -2245,8 +2232,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 582.22,
-"end": 583.49,
+"start": 581.3,
+"end": 582.57,
 "text": "Go back to that street.",
 "gap_after": 0.55
 },
@@ -2255,8 +2242,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 584.04,
-"end": 586.26,
+"start": 583.12,
+"end": 585.34,
 "text": "Twenty fifty, the good version.",
 "gap_after": 0.49
 },
@@ -2265,8 +2252,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 586.75,
-"end": 587.8,
+"start": 585.83,
+"end": 586.88,
 "text": "The quiet Monday.",
 "gap_after": 0.55
 },
@@ -2275,8 +2262,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 588.35,
-"end": 590.14,
+"start": 587.43,
+"end": 589.22,
 "text": "Now you can see what it stands on.",
 "gap_after": 0.4
 },
@@ -2285,8 +2272,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 590.54,
-"end": 591.68,
+"start": 589.62,
+"end": 590.76,
 "text": "Not generosity.",
 "gap_after": 0.4
 },
@@ -2295,8 +2282,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 592.08,
-"end": 592.53,
+"start": 591.16,
+"end": 591.61,
 "text": "Paper.",
 "gap_after": 1.45
 },
@@ -2305,8 +2292,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 593.98,
-"end": 596.6,
+"start": 593.06,
+"end": 595.68,
 "text": "A deal, signed while work was still needed.",
 "gap_after": 0.41
 },
@@ -2315,8 +2302,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 597.01,
-"end": 600.59,
+"start": 596.09,
+"end": 599.67,
 "text": "A tax, rewritten while paychecks still paid for the state.",
 "gap_after": 0.35
 },
@@ -2325,8 +2312,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 600.94,
-"end": 603.88,
+"start": 600.02,
+"end": 602.96,
 "text": "A law, passed while votes could still force it.",
 "gap_after": 0.41
 },
@@ -2335,8 +2322,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 604.29,
-"end": 605.32,
+"start": 603.37,
+"end": 604.4,
 "text": "And the people in power?",
 "gap_after": 0.42
 },
@@ -2345,8 +2332,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 605.74,
-"end": 606.75,
+"start": 604.82,
+"end": 605.83,
 "text": "They didn't let it happen.",
 "gap_after": 0.45
 },
@@ -2355,8 +2342,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t29",
-"start": 607.2,
-"end": 607.9,
+"start": 606.28,
+"end": 606.98,
 "text": "They signed.",
 "gap_after": 0.85
 },
@@ -2365,8 +2352,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 608.75,
-"end": 611.34,
+"start": 607.83,
+"end": 610.42,
 "text": "Today, only the first pages exist.",
 "gap_after": 0.37
 },
@@ -2375,8 +2362,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 611.71,
-"end": 612.67,
+"start": 610.79,
+"end": 611.75,
 "text": "A few contracts.",
 "gap_after": 0.38
 },
@@ -2385,8 +2372,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 613.05,
-"end": 614.23,
+"start": 612.13,
+"end": 613.31,
 "text": "A few state laws.",
 "gap_after": 0.48
 },
@@ -2395,8 +2382,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 614.71,
-"end": 618.29,
+"start": 613.79,
+"end": 617.37,
 "text": "The rest is up to lawmakers, to companies, and to you.",
 "gap_after": 0.61
 },
@@ -2405,8 +2392,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 618.9,
-"end": 625.36,
+"start": 617.98,
+"end": 624.44,
 "text": "The next time somebody promises you that artificial intelligence will make everyone rich, ask one question.",
 "gap_after": 0.64
 },
@@ -2415,8 +2402,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t30",
-"start": 626.0,
-"end": 626.96,
+"start": 625.08,
+"end": 626.04,
 "text": "Is it in writing?",
 "gap_after": 0.87
 },
@@ -2425,8 +2412,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t31",
-"start": 627.83,
-"end": 630.08,
+"start": 626.91,
+"end": 629.16,
 "text": "They never shared because they were kind.",
 "gap_after": 0.5
 },
@@ -2435,8 +2422,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t31",
-"start": 630.58,
-"end": 632.65,
+"start": 629.66,
+"end": 631.73,
 "text": "They shared because they needed us.",
 "gap_after": 0.52
 },
@@ -2445,8 +2432,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t31",
-"start": 633.17,
-"end": 635.03,
+"start": 632.25,
+"end": 634.11,
 "text": "And right now, they still do.",
 "gap_after": 0.8
 },
@@ -2455,8 +2442,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t32",
-"start": 635.83,
-"end": 641.3,
+"start": 634.91,
+"end": 640.38,
 "text": "This channel exists so that superintelligence goes well for everybody, on every street.",
 "gap_after": 0.49
 },
@@ -2465,8 +2452,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t32",
-"start": 641.79,
-"end": 642.47,
+"start": 640.87,
+"end": 641.55,
 "text": "Want that too?",
 "gap_after": 0.4
 },
@@ -2475,8 +2462,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t32",
-"start": 642.87,
-"end": 643.73,
+"start": 641.95,
+"end": 642.81,
 "text": "Then subscribe.",
 "gap_after": 0.81
 },
@@ -2485,8 +2472,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t33",
-"start": 644.54,
-"end": 646.54,
+"start": 643.62,
+"end": 645.62,
 "text": "Want to learn how films like this are made?",
 "gap_after": 0.55
 },
@@ -2495,8 +2482,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t33",
-"start": 647.09,
-"end": 648.53,
+"start": 646.17,
+"end": 647.61,
 "text": "I will share my knowledge soon.",
 "gap_after": 0.39
 },
@@ -2505,8 +2492,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t33",
-"start": 648.92,
-"end": 650.79,
+"start": 648.0,
+"end": 649.87,
 "text": "The waitlist is in the pinned comment.",
 "gap_after": 1.67
 },
@@ -2515,8 +2502,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t34",
-"start": 652.46,
-"end": 656.23,
+"start": 651.54,
+"end": 655.31,
 "text": "On that street, your granddaughter will ask who gave you all this.",
 "gap_after": 0.43
 },
@@ -2525,8 +2512,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t34",
-"start": 656.66,
-"end": 657.53,
+"start": 655.74,
+"end": 656.61,
 "text": "Tell her the truth.",
 "gap_after": 0.5
 },
@@ -2535,8 +2522,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t34",
-"start": 658.03,
-"end": 658.79,
+"start": 657.11,
+"end": 657.87,
 "text": "Nobody did.",
 "gap_after": 0.45
 },
@@ -2545,8 +2532,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t34",
-"start": 659.24,
-"end": 660.11,
+"start": 658.32,
+"end": 659.19,
 "text": "We were needed.",
 "gap_after": 0.39
 },
@@ -2555,8 +2542,8 @@
 "kind": "vo",
 "sec": "S",
 "take": "t34",
-"start": 660.5,
-"end": 661.85,
+"start": 659.58,
+"end": 660.93,
 "text": "And we got it in writing.",
 "gap_after": 1.0
 },
@@ -2564,8 +2551,8 @@
 "id": "END",
 "kind": "end_screen",
 "sec": "S",
-"start": 662.85,
-"end": 677.85,
+"start": 661.93,
+"end": 676.93,
 "text": "",
 "gap_after": 0.0
 }
@@ -4183,8835 +4170,8835 @@
 },
 {
 "w": "Because",
-"s": 101.47,
-"e": 101.91,
+"s": 100.68,
+"e": 101.12,
 "sec": "t06",
 "line": "1.09"
 },
 {
 "w": "they",
-"s": 101.91,
-"e": 102.08,
+"s": 101.12,
+"e": 101.29,
 "sec": "t06",
 "line": "1.09"
 },
 {
 "w": "need",
-"s": 102.08,
-"e": 102.53,
+"s": 101.29,
+"e": 101.74,
 "sec": "t06",
 "line": "1.09"
 },
 {
 "w": "you.",
-"s": 102.53,
-"e": 102.82,
+"s": 101.74,
+"e": 102.03,
 "sec": "t06",
 "line": "1.09"
 },
 {
 "w": "That",
-"s": 103.3,
-"e": 103.51,
+"s": 102.51,
+"e": 102.72,
 "sec": "t06",
 "line": "1.10"
 },
 {
 "w": "isn't",
-"s": 103.61,
-"e": 103.92,
+"s": 102.82,
+"e": 103.13,
 "sec": "t06",
 "line": "1.10"
 },
 {
 "w": "cynicism.",
-"s": 103.92,
-"e": 104.65,
+"s": 103.13,
+"e": 103.86,
 "sec": "t06",
 "line": "1.10"
 },
 {
 "w": "It's",
-"s": 105.07,
-"e": 105.19,
+"s": 104.28,
+"e": 104.4,
 "sec": "t06",
 "line": "1.11"
 },
 {
 "w": "how",
-"s": 105.19,
-"e": 105.39,
+"s": 104.4,
+"e": 104.6,
 "sec": "t06",
 "line": "1.11"
 },
 {
 "w": "power",
-"s": 105.39,
-"e": 105.85,
+"s": 104.6,
+"e": 105.06,
 "sec": "t06",
 "line": "1.11"
 },
 {
 "w": "works.",
-"s": 105.85,
-"e": 106.45,
+"s": 105.06,
+"e": 105.66,
 "sec": "t06",
 "line": "1.11"
 },
 {
 "w": "A",
-"s": 106.99,
-"e": 107.035,
+"s": 106.2,
+"e": 106.245,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "strike",
-"s": 107.04,
-"e": 107.51,
+"s": 106.25,
+"e": 106.72,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "only",
-"s": 107.6,
-"e": 107.89,
+"s": 106.81,
+"e": 107.1,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "bites",
-"s": 107.89,
-"e": 108.44,
+"s": 107.1,
+"e": 107.65,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "if",
-"s": 108.44,
-"e": 108.62,
+"s": 107.65,
+"e": 107.83,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "the",
-"s": 108.66,
-"e": 108.705,
+"s": 107.87,
+"e": 107.915,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "work",
-"s": 108.71,
-"e": 109.08,
+"s": 107.92,
+"e": 108.29,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "stops",
-"s": 109.08,
-"e": 109.54,
+"s": 108.29,
+"e": 108.75,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "without",
-"s": 109.54,
-"e": 110.07,
+"s": 108.75,
+"e": 109.28,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "you.",
-"s": 110.07,
-"e": 110.23,
+"s": 109.28,
+"e": 109.44,
 "sec": "t06",
 "line": "1.12"
 },
 {
 "w": "A",
-"s": 110.78,
-"e": 110.825,
+"s": 109.99,
+"e": 110.035,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "tax",
-"s": 110.83,
-"e": 111.4,
+"s": 110.04,
+"e": 110.61,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "only",
-"s": 111.4,
-"e": 111.73,
+"s": 110.61,
+"e": 110.94,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "flows",
-"s": 111.73,
-"e": 112.36,
+"s": 110.94,
+"e": 111.57,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "if",
-"s": 112.36,
-"e": 112.57,
+"s": 111.57,
+"e": 111.78,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "you",
-"s": 112.57,
-"e": 113.0,
+"s": 111.78,
+"e": 112.21,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "earn.",
-"s": 113.0,
-"e": 113.41,
+"s": 112.21,
+"e": 112.62,
 "sec": "t06",
 "line": "1.13"
 },
 {
 "w": "A",
-"s": 113.88,
-"e": 113.925,
+"s": 113.09,
+"e": 113.135,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "vote",
-"s": 113.93,
-"e": 114.29,
+"s": 113.14,
+"e": 113.5,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "only",
-"s": 114.41,
-"e": 114.66,
+"s": 113.62,
+"e": 113.87,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "counts",
-"s": 114.66,
-"e": 115.22,
+"s": 113.87,
+"e": 114.43,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "if",
-"s": 115.22,
-"e": 115.37,
+"s": 114.43,
+"e": 114.58,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "somebody",
-"s": 115.37,
-"e": 115.87,
+"s": 114.58,
+"e": 115.08,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "has",
-"s": 115.87,
-"e": 116.14,
+"s": 115.08,
+"e": 115.35,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "to",
-"s": 116.19,
-"e": 116.25,
+"s": 115.4,
+"e": 115.46,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "ask",
-"s": 116.25,
-"e": 116.68,
+"s": 115.46,
+"e": 115.89,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "for",
-"s": 116.68,
-"e": 116.97,
+"s": 115.89,
+"e": 116.18,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "it.",
-"s": 116.97,
-"e": 117.14,
+"s": 116.18,
+"e": 116.35,
 "sec": "t06",
 "line": "1.14"
 },
 {
 "w": "Three",
-"s": 117.73,
-"e": 118.01,
+"s": 116.94,
+"e": 117.22,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "reasons",
-"s": 118.01,
-"e": 118.52,
+"s": 117.22,
+"e": 117.73,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "the",
-"s": 118.59,
-"e": 118.635,
+"s": 117.8,
+"e": 117.845,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "people",
-"s": 118.64,
-"e": 119.04,
+"s": 117.85,
+"e": 118.25,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "at",
-"s": 119.04,
-"e": 119.13,
+"s": 118.25,
+"e": 118.34,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "the",
-"s": 119.17,
-"e": 119.215,
+"s": 118.38,
+"e": 118.425,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "top",
-"s": 119.22,
-"e": 119.63,
+"s": 118.43,
+"e": 118.84,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "can't",
-"s": 119.75,
-"e": 120.07,
+"s": 118.96,
+"e": 119.28,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "simply",
-"s": 120.11,
-"e": 120.65,
+"s": 119.32,
+"e": 119.86,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "ignore",
-"s": 120.65,
-"e": 121.05,
+"s": 119.86,
+"e": 120.26,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "you.",
-"s": 121.05,
-"e": 121.32,
+"s": 120.26,
+"e": 120.53,
 "sec": "t06",
 "line": "1.15"
 },
 {
 "w": "How",
-"s": 122.03,
-"e": 122.16,
+"s": 121.24,
+"e": 121.37,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "many",
-"s": 122.16,
-"e": 122.49,
+"s": 121.37,
+"e": 121.7,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "of",
-"s": 122.49,
-"e": 122.61,
+"s": 121.7,
+"e": 121.82,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "them",
-"s": 122.61,
-"e": 122.77,
+"s": 121.82,
+"e": 121.98,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "survive",
-"s": 122.77,
-"e": 123.23,
+"s": 121.98,
+"e": 122.44,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "a",
-"s": 123.23,
-"e": 123.3,
+"s": 122.44,
+"e": 122.51,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "machine",
-"s": 123.3,
-"e": 123.89,
+"s": 122.51,
+"e": 123.1,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "that",
-"s": 123.89,
-"e": 123.98,
+"s": 123.1,
+"e": 123.19,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "can",
-"s": 124.05,
-"e": 124.19,
+"s": 123.26,
+"e": 123.4,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "do",
-"s": 124.19,
-"e": 124.4,
+"s": 123.4,
+"e": 123.61,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "your",
-"s": 124.4,
-"e": 124.59,
+"s": 123.61,
+"e": 123.8,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "job?",
-"s": 124.59,
-"e": 125.14,
+"s": 123.8,
+"e": 124.35,
 "sec": "t06",
 "line": "1.16"
 },
 {
 "w": "Not",
-"s": 125.95,
-"e": 126.19,
+"s": 125.16,
+"e": 125.4,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "all",
-"s": 126.32,
-"e": 126.53,
+"s": 125.53,
+"e": 125.74,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "of",
-"s": 126.53,
-"e": 126.65,
+"s": 125.74,
+"e": 125.86,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "the",
-"s": 126.65,
-"e": 126.73,
+"s": 125.86,
+"e": 125.94,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "work",
-"s": 126.73,
-"e": 127.07,
+"s": 125.94,
+"e": 126.28,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "is",
-"s": 127.07,
-"e": 127.19,
+"s": 126.28,
+"e": 126.4,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "going.",
-"s": 127.25,
-"e": 127.68,
+"s": 126.46,
+"e": 126.89,
 "sec": "t07",
 "line": "1.17"
 },
 {
 "w": "Not",
-"s": 128.12,
-"e": 128.31,
+"s": 127.33,
+"e": 127.52,
 "sec": "t07",
 "line": "1.18"
 },
 {
 "w": "yet.",
-"s": 128.31,
-"e": 128.76,
+"s": 127.52,
+"e": 127.97,
 "sec": "t07",
 "line": "1.18"
 },
 {
 "w": "But",
-"s": 129.18,
-"e": 129.31,
+"s": 128.39,
+"e": 128.52,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "a",
-"s": 129.31,
-"e": 129.39,
+"s": 128.52,
+"e": 128.6,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "governor",
-"s": 129.39,
-"e": 129.82,
+"s": 128.6,
+"e": 129.03,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "of",
-"s": 129.82,
-"e": 129.93,
+"s": 129.03,
+"e": 129.14,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "America's",
-"s": 129.93,
-"e": 130.39,
+"s": 129.14,
+"e": 129.6,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "central",
-"s": 130.39,
-"e": 130.83,
+"s": 129.6,
+"e": 130.04,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "bank",
-"s": 130.83,
-"e": 131.3,
+"s": 130.04,
+"e": 130.51,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "says",
-"s": 131.3,
-"e": 131.6,
+"s": 130.51,
+"e": 130.81,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "the",
-"s": 131.67,
-"e": 131.715,
+"s": 130.88,
+"e": 130.925,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "signs",
-"s": 131.72,
-"e": 132.26,
+"s": 130.93,
+"e": 131.47,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "are",
-"s": 132.33,
-"e": 132.4,
+"s": 131.54,
+"e": 131.61,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "already",
-"s": 132.4,
-"e": 132.98,
+"s": 131.61,
+"e": 132.19,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "there.",
-"s": 132.98,
-"e": 133.34,
+"s": 132.19,
+"e": 132.55,
 "sec": "t07",
 "line": "1.19"
 },
 {
 "w": "Artificial",
-"s": 133.85,
-"e": 134.39,
+"s": 133.06,
+"e": 133.6,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "intelligence",
-"s": 134.39,
-"e": 135.08,
+"s": 133.6,
+"e": 134.29,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "may",
-"s": 135.08,
-"e": 135.38,
+"s": 134.29,
+"e": 134.59,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "be",
-"s": 135.38,
-"e": 135.53,
+"s": 134.59,
+"e": 134.74,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "replacing",
-"s": 135.53,
-"e": 136.13,
+"s": 134.74,
+"e": 135.34,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "workers",
-"s": 136.13,
-"e": 136.57,
+"s": 135.34,
+"e": 135.78,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "in",
-"s": 136.57,
-"e": 136.7,
+"s": 135.78,
+"e": 135.91,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "some",
-"s": 136.7,
-"e": 137.05,
+"s": 135.91,
+"e": 136.26,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "sectors,",
-"s": 137.05,
-"e": 137.72,
+"s": 136.26,
+"e": 136.93,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "especially",
-"s": 137.93,
-"e": 138.5,
+"s": 137.14,
+"e": 137.71,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "the",
-"s": 138.5,
-"e": 138.61,
+"s": 137.71,
+"e": 137.82,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "young",
-"s": 138.61,
-"e": 139.03,
+"s": 137.82,
+"e": 138.24,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "and",
-"s": 139.03,
-"e": 139.22,
+"s": 138.24,
+"e": 138.43,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "less",
-"s": 139.22,
-"e": 139.49,
+"s": 138.43,
+"e": 138.7,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "experienced.",
-"s": 139.49,
-"e": 140.33,
+"s": 138.7,
+"e": 139.54,
 "sec": "t07",
 "line": "1.20"
 },
 {
 "w": "The",
-"s": 140.75,
-"e": 140.795,
+"s": 139.96,
+"e": 140.005,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "first",
-"s": 140.8,
-"e": 141.23,
+"s": 140.01,
+"e": 140.44,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "reason",
-"s": 141.23,
-"e": 141.65,
+"s": 140.44,
+"e": 140.86,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "is",
-"s": 141.65,
-"e": 141.78,
+"s": 140.86,
+"e": 140.99,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "starting",
-"s": 141.78,
-"e": 142.28,
+"s": 140.99,
+"e": 141.49,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "to",
-"s": 142.28,
-"e": 142.38,
+"s": 141.49,
+"e": 141.59,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "fray.",
-"s": 142.38,
-"e": 142.94,
+"s": 141.59,
+"e": 142.15,
 "sec": "t07",
 "line": "1.21"
 },
 {
 "w": "And",
-"s": 143.35,
-"e": 143.44,
+"s": 142.56,
+"e": 142.65,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "when",
-"s": 143.44,
-"e": 143.58,
+"s": 142.65,
+"e": 142.79,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "the",
-"s": 143.58,
-"e": 143.65,
+"s": 142.79,
+"e": 142.86,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "work",
-"s": 143.65,
-"e": 143.96,
+"s": 142.86,
+"e": 143.17,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "goes,",
-"s": 144.02,
-"e": 144.46,
+"s": 143.23,
+"e": 143.67,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "the",
-"s": 144.63,
-"e": 144.675,
+"s": 143.84,
+"e": 143.885,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "taxes",
-"s": 144.68,
-"e": 145.21,
+"s": 143.89,
+"e": 144.42,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "on",
-"s": 145.21,
-"e": 145.33,
+"s": 144.42,
+"e": 144.54,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "work",
-"s": 145.33,
-"e": 145.65,
+"s": 144.54,
+"e": 144.86,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "go",
-"s": 145.7,
-"e": 145.84,
+"s": 144.91,
+"e": 145.05,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "with",
-"s": 145.84,
-"e": 146.06,
+"s": 145.05,
+"e": 145.27,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "it.",
-"s": 146.06,
-"e": 146.29,
+"s": 145.27,
+"e": 145.5,
 "sec": "t07",
 "line": "1.22"
 },
 {
 "w": "Your",
-"s": 146.72,
-"e": 146.85,
+"s": 145.93,
+"e": 146.06,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "Monday",
-"s": 146.85,
-"e": 147.36,
+"s": 146.06,
+"e": 146.57,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "stops",
-"s": 147.36,
-"e": 147.93,
+"s": 146.57,
+"e": 147.14,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "paying",
-"s": 147.99,
-"e": 148.26,
+"s": 147.2,
+"e": 147.47,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "for",
-"s": 148.26,
-"e": 148.37,
+"s": 147.47,
+"e": 147.58,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "the",
-"s": 148.37,
-"e": 148.48,
+"s": 147.58,
+"e": 147.69,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "state.",
-"s": 148.48,
-"e": 148.95,
+"s": 147.69,
+"e": 148.16,
 "sec": "t07",
 "line": "1.23"
 },
 {
 "w": "Geoffrey",
-"s": 149.5,
-"e": 149.85,
+"s": 148.71,
+"e": 149.06,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "Hinton,",
-"s": 149.85,
-"e": 150.55,
+"s": 149.06,
+"e": 149.76,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "a",
-"s": 150.55,
-"e": 150.62,
+"s": 149.76,
+"e": 149.83,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "Nobel",
-"s": 150.62,
-"e": 150.99,
+"s": 149.83,
+"e": 150.2,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "laureate,",
-"s": 150.99,
-"e": 151.56,
+"s": 150.2,
+"e": 150.77,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "follows",
-"s": 151.8,
-"e": 152.2,
+"s": 151.01,
+"e": 151.41,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "that",
-"s": 152.24,
-"e": 152.38,
+"s": 151.45,
+"e": 151.59,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "thought",
-"s": 152.51,
-"e": 152.7,
+"s": 151.72,
+"e": 151.91,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "to",
-"s": 152.79,
-"e": 152.91,
+"s": 152.0,
+"e": 152.12,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "its",
-"s": 152.91,
-"e": 153.1,
+"s": 152.12,
+"e": 152.31,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "end.",
-"s": 153.1,
-"e": 153.44,
+"s": 152.31,
+"e": 152.65,
 "sec": "t07",
 "line": "1.24"
 },
 {
 "w": "A",
-"s": 162.68,
-"e": 162.705,
+"s": 162.5,
+"e": 162.525,
 "sec": "t08",
 "line": "1.25"
 },
 {
 "w": "forecast,",
-"s": 162.71,
-"e": 163.6,
+"s": 162.53,
+"e": 163.42,
 "sec": "t08",
 "line": "1.25"
 },
 {
 "w": "not",
-"s": 163.76,
-"e": 163.98,
+"s": 163.58,
+"e": 163.8,
 "sec": "t08",
 "line": "1.25"
 },
 {
 "w": "a",
-"s": 163.98,
-"e": 164.015,
+"s": 163.8,
+"e": 163.835,
 "sec": "t08",
 "line": "1.25"
 },
 {
 "w": "fact.",
-"s": 164.02,
-"e": 164.59,
+"s": 163.84,
+"e": 164.41,
 "sec": "t08",
 "line": "1.25"
 },
 {
 "w": "Some",
-"s": 164.95,
-"e": 165.26,
+"s": 164.77,
+"e": 165.08,
 "sec": "t08",
 "line": "1.26"
 },
 {
 "w": "analysts",
-"s": 165.26,
-"e": 165.93,
+"s": 165.08,
+"e": 165.75,
 "sec": "t08",
 "line": "1.26"
 },
 {
 "w": "doubt",
-"s": 165.97,
+"s": 165.79,
+"e": 166.15,
+"sec": "t08",
+"line": "1.26"
+},
+{
+"w": "it.",
+"s": 166.15,
 "e": 166.33,
 "sec": "t08",
 "line": "1.26"
 },
 {
-"w": "it.",
-"s": 166.33,
-"e": 166.51,
-"sec": "t08",
-"line": "1.26"
-},
-{
 "w": "But",
-"s": 167.1,
-"e": 167.17,
+"s": 166.92,
+"e": 166.99,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "if",
-"s": 167.17,
-"e": 167.33,
+"s": 166.99,
+"e": 167.15,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "he",
-"s": 167.33,
-"e": 167.48,
+"s": 167.15,
+"e": 167.3,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "is",
-"s": 167.48,
-"e": 167.62,
+"s": 167.3,
+"e": 167.44,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "right,",
-"s": 167.62,
-"e": 168.13,
+"s": 167.44,
+"e": 167.95,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "one",
-"s": 168.31,
-"e": 168.63,
+"s": 168.13,
+"e": 168.45,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "reason",
-"s": 168.63,
-"e": 169.03,
+"s": 168.45,
+"e": 168.85,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "is",
-"s": 169.03,
-"e": 169.14,
+"s": 168.85,
+"e": 168.96,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "left:",
-"s": 169.14,
-"e": 169.56,
+"s": 168.96,
+"e": 169.38,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "your",
-"s": 170.0,
-"e": 170.29,
+"s": 169.82,
+"e": 170.11,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "vote.",
-"s": 170.29,
-"e": 170.85,
+"s": 170.11,
+"e": 170.67,
 "sec": "t08",
 "line": "1.27"
 },
 {
 "w": "The",
-"s": 171.7,
-"e": 171.78,
+"s": 171.52,
+"e": 171.6,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "scholar",
-"s": 171.78,
-"e": 172.22,
+"s": 171.6,
+"e": 172.04,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "Stephen",
-"s": 172.22,
-"e": 172.65,
+"s": 172.04,
+"e": 172.47,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "Holmes",
-"s": 172.65,
-"e": 173.29,
+"s": 172.47,
+"e": 173.11,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "asks",
-"s": 173.33,
-"e": 173.74,
+"s": 173.15,
+"e": 173.56,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "whether",
-"s": 173.74,
-"e": 174.06,
+"s": 173.56,
+"e": 173.88,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "that",
-"s": 174.06,
-"e": 174.33,
+"s": 173.88,
+"e": 174.15,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "one",
-"s": 174.33,
-"e": 174.54,
+"s": 174.15,
+"e": 174.36,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "will",
-"s": 174.54,
-"e": 174.7,
+"s": 174.36,
+"e": 174.52,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "hold.",
-"s": 174.7,
-"e": 175.21,
+"s": 174.52,
+"e": 175.03,
 "sec": "t09",
 "line": "1.28"
 },
 {
 "w": "\"The",
-"s": 175.82,
-"e": 175.94,
+"s": 175.64,
+"e": 175.76,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "owners",
-"s": 175.94,
-"e": 176.29,
+"s": 175.76,
+"e": 176.11,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "of",
-"s": 176.29,
-"e": 176.39,
+"s": 176.11,
+"e": 176.21,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "the",
-"s": 176.39,
-"e": 176.46,
+"s": 176.21,
+"e": 176.28,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "machines",
-"s": 176.46,
+"s": 176.28,
+"e": 176.89,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "may",
+"s": 176.89,
 "e": 177.07,
 "sec": "t09",
 "line": "1.29"
 },
 {
-"w": "may",
-"s": 177.07,
-"e": 177.25,
-"sec": "t09",
-"line": "1.29"
-},
-{
 "w": "come",
-"s": 177.25,
-"e": 177.52,
+"s": 177.07,
+"e": 177.34,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "to",
-"s": 177.52,
-"e": 177.64,
+"s": 177.34,
+"e": 177.46,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "need",
-"s": 177.64,
-"e": 177.88,
+"s": 177.46,
+"e": 177.7,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "fewer",
-"s": 177.88,
-"e": 178.25,
+"s": 177.7,
+"e": 178.07,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "workers.",
-"s": 178.25,
-"e": 178.93,
+"s": 178.07,
+"e": 178.75,
 "sec": "t09",
 "line": "1.29"
 },
 {
 "w": "Will",
-"s": 179.43,
-"e": 179.57,
+"s": 179.25,
+"e": 179.39,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "they",
-"s": 179.57,
-"e": 179.72,
+"s": 179.39,
+"e": 179.54,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "be",
-"s": 179.72,
-"e": 179.89,
+"s": 179.54,
+"e": 179.71,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "allowed",
-"s": 179.89,
-"e": 180.21,
+"s": 179.71,
+"e": 180.03,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "to",
-"s": 180.27,
-"e": 180.36,
+"s": 180.09,
+"e": 180.18,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "need",
-"s": 180.36,
-"e": 180.59,
+"s": 180.18,
+"e": 180.41,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "fewer",
-"s": 180.59,
-"e": 180.9,
+"s": 180.41,
+"e": 180.72,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "citizens?\"",
-"s": 180.9,
-"e": 181.6,
+"s": 180.72,
+"e": 181.42,
 "sec": "t09",
 "line": "1.30"
 },
 {
 "w": "Allowed.",
-"s": 182.06,
-"e": 182.68,
+"s": 181.88,
+"e": 182.5,
 "sec": "t09",
 "line": "1.31"
 },
 {
 "w": "As",
-"s": 183.22,
-"e": 183.33,
+"s": 183.04,
+"e": 183.15,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "if",
-"s": 183.33,
-"e": 183.5,
+"s": 183.15,
+"e": 183.32,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "anyone",
-"s": 183.6,
-"e": 184.01,
+"s": 183.42,
+"e": 183.83,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "could",
-"s": 184.01,
-"e": 184.16,
+"s": 183.83,
+"e": 183.98,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "tell",
-"s": 184.16,
-"e": 184.44,
+"s": 183.98,
+"e": 184.26,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "them",
-"s": 184.44,
-"e": 184.59,
+"s": 184.26,
+"e": 184.41,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "no.",
-"s": 184.59,
-"e": 185.03,
+"s": 184.41,
+"e": 184.85,
 "sec": "t09",
 "line": "1.32"
 },
 {
 "w": "And",
-"s": 185.53,
-"e": 185.65,
+"s": 185.35,
+"e": 185.47,
 "sec": "t09",
 "line": "1.33"
 },
 {
 "w": "yet",
-"s": 185.65,
-"e": 185.81,
+"s": 185.47,
+"e": 185.63,
 "sec": "t09",
 "line": "1.33"
 },
 {
 "w": "pensions",
-"s": 185.98,
-"e": 186.5,
+"s": 185.8,
+"e": 186.32,
 "sec": "t09",
 "line": "1.33"
 },
 {
 "w": "exist.",
-"s": 186.5,
-"e": 187.08,
+"s": 186.32,
+"e": 186.9,
 "sec": "t09",
 "line": "1.33"
 },
 {
 "w": "So",
-"s": 187.37,
-"e": 187.64,
+"s": 187.19,
+"e": 187.46,
 "sec": "t09",
 "line": "1.34"
 },
 {
 "w": "does",
-"s": 187.64,
-"e": 187.86,
+"s": 187.46,
+"e": 187.68,
 "sec": "t09",
 "line": "1.34"
 },
 {
 "w": "the",
-"s": 187.86,
-"e": 187.99,
+"s": 187.68,
+"e": 187.81,
 "sec": "t09",
 "line": "1.34"
 },
 {
 "w": "eight-hour",
-"s": 187.99,
-"e": 188.43,
+"s": 187.81,
+"e": 188.25,
 "sec": "t09",
 "line": "1.34"
 },
 {
 "w": "day.",
-"s": 188.43,
-"e": 188.8,
+"s": 188.25,
+"e": 188.62,
 "sec": "t09",
 "line": "1.34"
 },
 {
 "w": "How",
-"s": 189.36,
-"e": 189.51,
+"s": 189.18,
+"e": 189.33,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "did",
-"s": 189.51,
-"e": 189.75,
+"s": 189.33,
+"e": 189.57,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "those",
-"s": 189.75,
-"e": 190.17,
+"s": 189.57,
+"e": 189.99,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "ever",
-"s": 190.25,
-"e": 190.49,
+"s": 190.07,
+"e": 190.31,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "get",
-"s": 190.49,
-"e": 190.66,
+"s": 190.31,
+"e": 190.48,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "past",
-"s": 190.77,
-"e": 191.04,
+"s": 190.59,
+"e": 190.86,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "the",
-"s": 191.1,
-"e": 191.145,
+"s": 190.92,
+"e": 190.965,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "people",
-"s": 191.15,
-"e": 191.51,
+"s": 190.97,
+"e": 191.33,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "in",
-"s": 191.51,
-"e": 191.63,
+"s": 191.33,
+"e": 191.45,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "power?",
-"s": 191.63,
-"e": 192.08,
+"s": 191.45,
+"e": 191.9,
 "sec": "t09",
 "line": "1.35"
 },
 {
 "w": "They",
-"s": 193.87,
-"e": 194.06,
+"s": 193.69,
+"e": 193.88,
 "sec": "t10",
 "line": "2.01"
 },
 {
 "w": "didn't.",
-"s": 194.06,
-"e": 194.58,
+"s": 193.88,
+"e": 194.4,
 "sec": "t10",
 "line": "2.01"
 },
 {
 "w": "In",
-"s": 196.17,
-"e": 196.27,
+"s": 195.99,
+"e": 196.09,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "the",
-"s": 196.27,
-"e": 196.44,
+"s": 196.09,
+"e": 196.26,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "eighteen",
-"s": 196.44,
-"e": 196.8,
+"s": 196.26,
+"e": 196.62,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "eighties,",
-"s": 196.8,
-"e": 197.66,
+"s": 196.62,
+"e": 197.48,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "Germany's",
-"s": 197.66,
-"e": 198.17,
+"s": 197.48,
+"e": 197.99,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "chancellor,",
-"s": 198.22,
-"e": 198.9,
+"s": 198.04,
+"e": 198.72,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "Otto",
-"s": 199.02,
-"e": 199.26,
+"s": 198.84,
+"e": 199.08,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "von",
-"s": 199.26,
-"e": 199.52,
+"s": 199.08,
+"e": 199.34,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "Bismarck,",
-"s": 199.52,
-"e": 200.39,
+"s": 199.34,
+"e": 200.21,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "pushes",
-"s": 200.49,
-"e": 200.84,
+"s": 200.31,
+"e": 200.66,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "through",
-"s": 200.89,
-"e": 201.09,
+"s": 200.71,
+"e": 200.91,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "a",
-"s": 201.09,
-"e": 201.135,
+"s": 200.91,
+"e": 200.955,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "pension",
-"s": 201.14,
+"s": 200.96,
+"e": 201.5,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "for",
+"s": 201.5,
 "e": 201.68,
 "sec": "t10",
 "line": "2.02"
 },
 {
-"w": "for",
-"s": 201.68,
-"e": 201.86,
-"sec": "t10",
-"line": "2.02"
-},
-{
 "w": "workers.",
-"s": 201.86,
-"e": 202.45,
+"s": 201.68,
+"e": 202.27,
 "sec": "t10",
 "line": "2.02"
 },
 {
 "w": "And",
-"s": 202.99,
-"e": 203.23,
+"s": 202.81,
+"e": 203.05,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "he",
-"s": 203.23,
-"e": 203.37,
+"s": 203.05,
+"e": 203.19,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "reportedly",
-"s": 203.37,
-"e": 204.0,
+"s": 203.19,
+"e": 203.82,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "said",
-"s": 204.0,
-"e": 204.25,
+"s": 203.82,
+"e": 204.07,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "why:",
-"s": 204.25,
-"e": 204.66,
+"s": 204.07,
+"e": 204.48,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "a",
-"s": 205.34,
-"e": 205.375,
+"s": 205.16,
+"e": 205.195,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "man",
-"s": 205.38,
-"e": 205.67,
+"s": 205.2,
+"e": 205.49,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "with",
-"s": 205.67,
-"e": 205.84,
+"s": 205.49,
+"e": 205.66,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "a",
-"s": 205.84,
-"e": 205.885,
+"s": 205.66,
+"e": 205.705,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "pension",
-"s": 205.89,
-"e": 206.52,
+"s": 205.71,
+"e": 206.34,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "is",
-"s": 206.58,
-"e": 206.73,
+"s": 206.4,
+"e": 206.55,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "far",
-"s": 206.73,
-"e": 207.17,
+"s": 206.55,
+"e": 206.99,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "easier",
-"s": 207.17,
-"e": 207.6,
+"s": 206.99,
+"e": 207.42,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "to",
-"s": 207.6,
-"e": 207.73,
+"s": 207.42,
+"e": 207.55,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "handle.",
-"s": 207.73,
-"e": 208.25,
+"s": 207.55,
+"e": 208.07,
 "sec": "t10",
 "line": "2.03"
 },
 {
 "w": "The",
-"s": 209.25,
-"e": 209.41,
+"s": 209.07,
+"e": 209.23,
 "sec": "t10",
 "line": "2.04"
 },
 {
 "w": "eight-hour",
-"s": 209.51,
-"e": 210.12,
+"s": 209.33,
+"e": 209.94,
 "sec": "t10",
 "line": "2.04"
 },
 {
 "w": "day.",
-"s": 210.12,
-"e": 210.55,
+"s": 209.94,
+"e": 210.37,
 "sec": "t10",
 "line": "2.04"
 },
 {
 "w": "Nineteen",
-"s": 211.03,
-"e": 211.6,
+"s": 210.85,
+"e": 211.42,
 "sec": "t10",
 "line": "2.05"
 },
 {
 "w": "eighteen.",
-"s": 211.6,
-"e": 212.24,
+"s": 211.42,
+"e": 212.06,
 "sec": "t10",
 "line": "2.05"
 },
 {
 "w": "Soldiers",
-"s": 212.81,
-"e": 213.43,
+"s": 212.63,
+"e": 213.25,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "are",
-"s": 213.43,
-"e": 213.455,
+"s": 213.25,
+"e": 213.275,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "streaming",
-"s": 213.46,
-"e": 214.07,
+"s": 213.28,
+"e": 213.89,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "home,",
-"s": 214.07,
-"e": 214.5,
+"s": 213.89,
+"e": 214.32,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "revolution",
-"s": 214.81,
-"e": 215.5,
+"s": 214.63,
+"e": 215.32,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "is",
-"s": 215.5,
-"e": 215.63,
+"s": 215.32,
+"e": 215.45,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "in",
-"s": 215.63,
-"e": 215.74,
+"s": 215.45,
+"e": 215.56,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "the",
-"s": 215.74,
-"e": 215.8,
+"s": 215.56,
+"e": 215.62,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "streets,",
-"s": 215.8,
-"e": 216.38,
+"s": 215.62,
+"e": 216.2,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "and",
-"s": 216.73,
-"e": 216.86,
+"s": 216.55,
+"e": 216.68,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "Germany's",
-"s": 216.86,
-"e": 217.32,
+"s": 216.68,
+"e": 217.14,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "industrialists",
-"s": 217.32,
-"e": 218.26,
+"s": 217.14,
+"e": 218.08,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "fear",
-"s": 218.26,
-"e": 218.59,
+"s": 218.08,
+"e": 218.41,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "losing",
-"s": 218.59,
-"e": 219.06,
+"s": 218.41,
+"e": 218.88,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "everything.",
-"s": 219.19,
-"e": 219.74,
+"s": 219.01,
+"e": 219.56,
 "sec": "t10",
 "line": "2.06"
 },
 {
 "w": "So",
-"s": 220.32,
-"e": 220.6,
+"s": 220.14,
+"e": 220.42,
 "sec": "t10",
 "line": "2.07"
 },
 {
 "w": "they",
-"s": 220.6,
-"e": 220.91,
+"s": 220.42,
+"e": 220.73,
 "sec": "t10",
 "line": "2.07"
 },
 {
 "w": "sign.",
-"s": 220.91,
-"e": 221.35,
+"s": 220.73,
+"e": 221.17,
 "sec": "t10",
 "line": "2.07"
 },
 {
 "w": "In",
-"s": 221.92,
-"e": 222.01,
+"s": 221.74,
+"e": 221.83,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "return,",
-"s": 222.01,
-"e": 222.52,
+"s": 221.83,
+"e": 222.34,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "they",
-"s": 222.52,
-"e": 222.83,
+"s": 222.34,
+"e": 222.65,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "keep",
-"s": 222.83,
-"e": 223.15,
+"s": 222.65,
+"e": 222.97,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "their",
-"s": 223.15,
-"e": 223.29,
+"s": 222.97,
+"e": 223.11,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "factories.",
-"s": 223.29,
-"e": 224.07,
+"s": 223.11,
+"e": 223.89,
 "sec": "t10",
 "line": "2.08"
 },
 {
 "w": "Two",
-"s": 224.92,
-"e": 225.13,
+"s": 224.74,
+"e": 224.95,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "gifts,",
-"s": 225.13,
-"e": 225.7,
+"s": 224.95,
+"e": 225.52,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "and",
-"s": 225.89,
-"e": 226.19,
+"s": 225.71,
+"e": 226.01,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "neither",
-"s": 226.19,
-"e": 226.55,
+"s": 226.01,
+"e": 226.37,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "was",
-"s": 226.55,
-"e": 226.74,
+"s": 226.37,
+"e": 226.56,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "given.",
-"s": 226.8,
-"e": 227.15,
+"s": 226.62,
+"e": 226.97,
 "sec": "t11",
 "line": "2.09"
 },
 {
 "w": "Each",
-"s": 227.82,
-"e": 228.04,
+"s": 227.64,
+"e": 227.86,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "time,",
-"s": 228.09,
-"e": 228.53,
+"s": 227.91,
+"e": 228.35,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "the",
-"s": 228.69,
-"e": 228.735,
+"s": 228.51,
+"e": 228.555,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "people",
-"s": 228.74,
-"e": 229.14,
+"s": 228.56,
+"e": 228.96,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "at",
-"s": 229.14,
-"e": 229.21,
+"s": 228.96,
+"e": 229.03,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "the",
-"s": 229.27,
-"e": 229.315,
+"s": 229.09,
+"e": 229.135,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "top",
-"s": 229.32,
-"e": 229.8,
+"s": 229.14,
+"e": 229.62,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "needed",
-"s": 229.85,
-"e": 230.2,
+"s": 229.67,
+"e": 230.02,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "the",
-"s": 230.27,
-"e": 230.33,
+"s": 230.09,
+"e": 230.15,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "many.",
-"s": 230.33,
-"e": 230.79,
+"s": 230.15,
+"e": 230.61,
 "sec": "t11",
 "line": "2.10"
 },
 {
 "w": "And",
-"s": 231.35,
-"e": 231.49,
+"s": 231.17,
+"e": 231.31,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "what",
-"s": 231.49,
-"e": 231.64,
+"s": 231.31,
+"e": 231.46,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "became",
-"s": 231.7,
-"e": 232.05,
+"s": 231.52,
+"e": 231.87,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "law",
-"s": 232.05,
-"e": 232.55,
+"s": 231.87,
+"e": 232.37,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "outlived",
-"s": 232.7,
-"e": 233.36,
+"s": 232.52,
+"e": 233.18,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "the",
-"s": 233.41,
-"e": 233.455,
+"s": 233.23,
+"e": 233.275,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "pressure.",
-"s": 233.46,
-"e": 233.96,
+"s": 233.28,
+"e": 233.78,
 "sec": "t11",
 "line": "2.11"
 },
 {
 "w": "America's",
-"s": 234.52,
-"e": 234.98,
+"s": 234.34,
+"e": 234.8,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "Social",
-"s": 234.98,
-"e": 235.42,
+"s": 234.8,
+"e": 235.24,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "Security",
-"s": 235.42,
-"e": 236.23,
+"s": 235.24,
+"e": 236.05,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "is",
-"s": 236.23,
-"e": 236.31,
+"s": 236.05,
+"e": 236.13,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "still",
-"s": 236.31,
-"e": 236.7,
+"s": 236.13,
+"e": 236.52,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "here.",
-"s": 236.7,
-"e": 237.07,
+"s": 236.52,
+"e": 236.89,
 "sec": "t11",
 "line": "2.12"
 },
 {
 "w": "So",
-"s": 238.43,
-"e": 238.82,
+"s": 238.25,
+"e": 238.64,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "your",
-"s": 238.87,
-"e": 239.07,
+"s": 238.69,
+"e": 238.89,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "objection",
-"s": 239.07,
-"e": 239.61,
+"s": 238.89,
+"e": 239.43,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "is",
-"s": 239.61,
-"e": 239.77,
+"s": 239.43,
+"e": 239.59,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "half",
-"s": 239.77,
-"e": 240.27,
+"s": 239.59,
+"e": 240.09,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "right.",
-"s": 240.27,
-"e": 240.63,
+"s": 240.09,
+"e": 240.45,
 "sec": "t12",
 "line": "3.01"
 },
 {
 "w": "The",
-"s": 241.09,
-"e": 241.18,
+"s": 240.91,
+"e": 241.0,
 "sec": "t12",
 "line": "3.02"
 },
 {
 "w": "people",
-"s": 241.18,
+"s": 241.0,
+"e": 241.33,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "at",
+"s": 241.33,
+"e": 241.42,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "the",
+"s": 241.42,
 "e": 241.51,
 "sec": "t12",
 "line": "3.02"
 },
 {
-"w": "at",
-"s": 241.51,
-"e": 241.6,
-"sec": "t12",
-"line": "3.02"
-},
-{
-"w": "the",
-"s": 241.6,
-"e": 241.69,
-"sec": "t12",
-"line": "3.02"
-},
-{
 "w": "top",
-"s": 241.69,
-"e": 242.08,
+"s": 241.51,
+"e": 241.9,
 "sec": "t12",
 "line": "3.02"
 },
 {
 "w": "almost",
-"s": 242.18,
-"e": 242.55,
+"s": 242.0,
+"e": 242.37,
 "sec": "t12",
 "line": "3.02"
 },
 {
 "w": "never",
-"s": 242.62,
-"e": 243.06,
+"s": 242.44,
+"e": 242.88,
 "sec": "t12",
 "line": "3.02"
 },
 {
 "w": "volunteered.",
-"s": 243.06,
-"e": 243.76,
+"s": 242.88,
+"e": 243.58,
 "sec": "t12",
 "line": "3.02"
 },
 {
 "w": "They",
-"s": 244.33,
-"e": 244.41,
+"s": 244.15,
+"e": 244.23,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "signed,",
-"s": 244.41,
-"e": 245.02,
+"s": 244.23,
+"e": 244.84,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "because",
-"s": 245.12,
-"e": 245.37,
+"s": 244.94,
+"e": 245.19,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "they",
-"s": 245.37,
-"e": 245.52,
+"s": 245.19,
+"e": 245.34,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "needed",
-"s": 245.52,
-"e": 246.01,
+"s": 245.34,
+"e": 245.83,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "us.",
-"s": 246.01,
-"e": 246.31,
+"s": 245.83,
+"e": 246.13,
 "sec": "t12",
 "line": "3.03"
 },
 {
 "w": "Being",
-"s": 246.87,
-"e": 247.25,
+"s": 246.69,
+"e": 247.07,
 "sec": "t12",
 "line": "3.04"
 },
 {
 "w": "needed",
-"s": 247.25,
-"e": 247.74,
+"s": 247.07,
+"e": 247.56,
 "sec": "t12",
 "line": "3.04"
 },
 {
 "w": "was",
-"s": 247.74,
-"e": 247.98,
+"s": 247.56,
+"e": 247.8,
 "sec": "t12",
 "line": "3.04"
 },
 {
 "w": "our",
-"s": 247.98,
-"e": 248.1,
+"s": 247.8,
+"e": 247.92,
 "sec": "t12",
 "line": "3.04"
 },
 {
 "w": "leverage.",
-"s": 248.1,
-"e": 248.67,
+"s": 247.92,
+"e": 248.49,
 "sec": "t12",
 "line": "3.04"
 },
 {
 "w": "And",
-"s": 249.24,
-"e": 249.35,
+"s": 249.06,
+"e": 249.17,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "machines",
-"s": 249.35,
-"e": 249.88,
+"s": 249.17,
+"e": 249.7,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "that",
-"s": 249.93,
-"e": 250.07,
+"s": 249.75,
+"e": 249.89,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "do",
-"s": 250.07,
-"e": 250.24,
+"s": 249.89,
+"e": 250.06,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "the",
-"s": 250.24,
-"e": 250.31,
+"s": 250.06,
+"e": 250.13,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "work",
-"s": 250.31,
-"e": 250.69,
+"s": 250.13,
+"e": 250.51,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "cut",
-"s": 250.78,
-"e": 250.91,
+"s": 250.6,
+"e": 250.73,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "straight",
-"s": 250.97,
-"e": 251.51,
+"s": 250.79,
+"e": 251.33,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "into",
-"s": 251.51,
-"e": 251.81,
+"s": 251.33,
+"e": 251.63,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "it.",
-"s": 251.81,
-"e": 251.97,
+"s": 251.63,
+"e": 251.79,
 "sec": "t12",
 "line": "3.05"
 },
 {
 "w": "So",
-"s": 252.62,
-"e": 252.96,
+"s": 252.44,
+"e": 252.78,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "is",
-"s": 253.13,
-"e": 253.23,
+"s": 252.95,
+"e": 253.05,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "that",
-"s": 253.23,
-"e": 253.4,
+"s": 253.05,
+"e": 253.22,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "leverage",
-"s": 253.4,
-"e": 253.87,
+"s": 253.22,
+"e": 253.69,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "already",
-"s": 253.87,
-"e": 254.17,
+"s": 253.69,
+"e": 253.99,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "gone?",
-"s": 254.17,
-"e": 254.61,
+"s": 253.99,
+"e": 254.43,
 "sec": "t12",
 "line": "3.06"
 },
 {
 "w": "It",
-"s": 255.17,
-"e": 255.26,
+"s": 254.99,
+"e": 255.08,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "has",
-"s": 255.26,
-"e": 255.41,
+"s": 255.08,
+"e": 255.23,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "been",
-"s": 255.46,
-"e": 255.57,
+"s": 255.28,
+"e": 255.39,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "tested,",
-"s": 255.57,
-"e": 256.15,
+"s": 255.39,
+"e": 255.97,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "these",
-"s": 256.37,
-"e": 256.54,
+"s": 256.19,
+"e": 256.36,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "last",
-"s": 256.54,
-"e": 256.8,
+"s": 256.36,
+"e": 256.62,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "two",
-"s": 256.85,
-"e": 257.06,
+"s": 256.67,
+"e": 256.88,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "years.",
-"s": 257.06,
-"e": 257.51,
+"s": 256.88,
+"e": 257.33,
 "sec": "t12",
 "line": "3.07"
 },
 {
 "w": "On",
-"s": 258.32,
-"e": 258.45,
+"s": 258.14,
+"e": 258.27,
 "sec": "t13",
 "line": "3.08"
 },
 {
 "w": "one",
-"s": 258.45,
-"e": 258.7,
+"s": 258.27,
+"e": 258.52,
 "sec": "t13",
 "line": "3.08"
 },
 {
 "w": "side,",
-"s": 258.7,
-"e": 259.21,
+"s": 258.52,
+"e": 259.03,
 "sec": "t13",
 "line": "3.08"
 },
 {
 "w": "the",
-"s": 259.21,
-"e": 259.63,
+"s": 259.03,
+"e": 259.45,
 "sec": "t13",
 "line": "3.08"
 },
 {
 "w": "owners.",
-"s": 259.63,
-"e": 260.22,
+"s": 259.45,
+"e": 260.04,
 "sec": "t13",
 "line": "3.08"
 },
 {
 "w": "A",
-"s": 260.69,
-"e": 260.725,
+"s": 260.51,
+"e": 260.545,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "handful",
-"s": 260.73,
-"e": 261.16,
+"s": 260.55,
+"e": 260.98,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "of",
-"s": 261.16,
-"e": 261.26,
+"s": 260.98,
+"e": 261.08,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "companies",
-"s": 261.32,
-"e": 261.83,
+"s": 261.14,
+"e": 261.65,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "hold",
-"s": 261.83,
-"e": 262.13,
+"s": 261.65,
+"e": 261.95,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "most",
-"s": 262.13,
+"s": 261.95,
+"e": 262.45,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "of",
+"s": 262.45,
+"e": 262.56,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "the",
+"s": 262.56,
 "e": 262.63,
 "sec": "t13",
 "line": "3.09"
 },
 {
-"w": "of",
-"s": 262.63,
-"e": 262.74,
-"sec": "t13",
-"line": "3.09"
-},
-{
-"w": "the",
-"s": 262.74,
-"e": 262.81,
-"sec": "t13",
-"line": "3.09"
-},
-{
 "w": "world's",
-"s": 262.81,
-"e": 263.21,
+"s": 262.63,
+"e": 263.03,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "artificial",
-"s": 263.27,
-"e": 263.88,
+"s": 263.09,
+"e": 263.7,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "intelligence",
-"s": 263.88,
-"e": 264.48,
+"s": 263.7,
+"e": 264.3,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "computing",
-"s": 264.48,
-"e": 265.04,
+"s": 264.3,
+"e": 264.86,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "power.",
-"s": 265.04,
-"e": 265.45,
+"s": 264.86,
+"e": 265.27,
 "sec": "t13",
 "line": "3.09"
 },
 {
 "w": "And",
-"s": 265.91,
-"e": 266.03,
+"s": 265.73,
+"e": 265.85,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "a",
-"s": 266.03,
-"e": 266.065,
+"s": 265.85,
+"e": 265.885,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "political",
-"s": 266.07,
-"e": 266.65,
+"s": 265.89,
+"e": 266.47,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "network,",
-"s": 266.65,
-"e": 267.25,
+"s": 266.47,
+"e": 267.07,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "funded",
-"s": 267.35,
-"e": 267.74,
+"s": 267.17,
+"e": 267.56,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "by",
-"s": 267.74,
-"e": 267.9,
+"s": 267.56,
+"e": 267.72,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "tech",
-"s": 267.9,
-"e": 268.2,
+"s": 267.72,
+"e": 268.02,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "investors",
-"s": 268.2,
-"e": 268.85,
+"s": 268.02,
+"e": 268.67,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "and",
-"s": 268.85,
-"e": 268.97,
+"s": 268.67,
+"e": 268.79,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "executives,",
-"s": 268.97,
-"e": 269.67,
+"s": 268.79,
+"e": 269.49,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "went",
-"s": 269.96,
-"e": 270.27,
+"s": 269.78,
+"e": 270.09,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "into",
-"s": 270.31,
-"e": 270.56,
+"s": 270.13,
+"e": 270.38,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "the",
-"s": 270.56,
-"e": 270.64,
+"s": 270.38,
+"e": 270.46,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "midterm",
-"s": 270.64,
-"e": 271.14,
+"s": 270.46,
+"e": 270.96,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "elections.",
-"s": 271.14,
-"e": 271.8,
+"s": 270.96,
+"e": 271.62,
 "sec": "t13",
 "line": "3.10"
 },
 {
 "w": "On",
-"s": 272.34,
-"e": 272.47,
+"s": 272.16,
+"e": 272.29,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "the",
-"s": 272.47,
-"e": 272.6,
+"s": 272.29,
+"e": 272.42,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "other",
-"s": 272.6,
-"e": 272.77,
+"s": 272.42,
+"e": 272.59,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "side,",
-"s": 272.77,
-"e": 273.28,
+"s": 272.59,
+"e": 273.1,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "everybody",
-"s": 273.72,
-"e": 274.23,
+"s": 273.54,
+"e": 274.05,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "else.",
-"s": 274.23,
-"e": 274.66,
+"s": 274.05,
+"e": 274.48,
 "sec": "t13",
 "line": "3.11"
 },
 {
 "w": "Senators",
-"s": 275.11,
-"e": 275.77,
+"s": 274.93,
+"e": 275.59,
 "sec": "t13",
 "line": "3.12"
 },
 {
 "w": "need",
-"s": 275.77,
-"e": 276.14,
+"s": 275.59,
+"e": 275.96,
 "sec": "t13",
 "line": "3.12"
 },
 {
 "w": "voters.",
-"s": 276.14,
-"e": 276.83,
+"s": 275.96,
+"e": 276.65,
 "sec": "t13",
 "line": "3.12"
 },
 {
 "w": "A",
-"s": 277.25,
-"e": 277.295,
+"s": 277.07,
+"e": 277.115,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "bill",
-"s": 277.3,
-"e": 277.59,
+"s": 277.12,
+"e": 277.41,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "in",
-"s": 277.59,
-"e": 277.72,
+"s": 277.41,
+"e": 277.54,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "Congress",
-"s": 277.72,
-"e": 278.3,
+"s": 277.54,
+"e": 278.12,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "would",
-"s": 278.3,
-"e": 278.45,
+"s": 278.12,
+"e": 278.27,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "have",
-"s": 278.45,
-"e": 278.54,
+"s": 278.27,
+"e": 278.36,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "frozen",
-"s": 278.54,
-"e": 279.02,
+"s": 278.36,
+"e": 278.84,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "every",
-"s": 279.12,
-"e": 279.44,
+"s": 278.94,
+"e": 279.26,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "state's",
-"s": 279.44,
-"e": 279.86,
+"s": 279.26,
+"e": 279.68,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "own",
-"s": 279.9,
-"e": 280.26,
+"s": 279.72,
+"e": 280.08,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "artificial",
-"s": 280.26,
-"e": 280.9,
+"s": 280.08,
+"e": 280.72,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "intelligence",
-"s": 280.9,
-"e": 281.51,
+"s": 280.72,
+"e": 281.33,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "laws",
-"s": 281.51,
+"s": 281.33,
+"e": 281.66,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "for",
+"s": 281.66,
 "e": 281.84,
 "sec": "t13",
 "line": "3.13"
 },
 {
-"w": "for",
-"s": 281.84,
-"e": 282.02,
-"sec": "t13",
-"line": "3.13"
-},
-{
 "w": "years.",
-"s": 282.02,
-"e": 282.67,
+"s": 281.84,
+"e": 282.49,
 "sec": "t13",
 "line": "3.13"
 },
 {
 "w": "The",
-"s": 283.22,
-"e": 283.265,
+"s": 283.04,
+"e": 283.085,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "Senate",
-"s": 283.27,
-"e": 283.68,
+"s": 283.09,
+"e": 283.5,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "threw",
-"s": 283.78,
-"e": 283.98,
+"s": 283.6,
+"e": 283.8,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "that",
-"s": 283.98,
-"e": 284.15,
+"s": 283.8,
+"e": 283.97,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "part",
-"s": 284.21,
-"e": 284.43,
+"s": 284.03,
+"e": 284.25,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "out,",
-"s": 284.43,
-"e": 284.72,
+"s": 284.25,
+"e": 284.54,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "ninety-nine",
-"s": 284.95,
-"e": 285.75,
+"s": 284.77,
+"e": 285.57,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "to",
-"s": 285.75,
-"e": 285.92,
+"s": 285.57,
+"e": 285.74,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "one.",
-"s": 285.92,
-"e": 286.36,
+"s": 285.74,
+"e": 286.18,
 "sec": "t13",
 "line": "3.14"
 },
 {
 "w": "Data",
-"s": 287.17,
-"e": 287.49,
+"s": 286.99,
+"e": 287.31,
 "sec": "t14",
 "line": "3.15"
 },
 {
 "w": "centers",
-"s": 287.49,
-"e": 288.12,
+"s": 287.31,
+"e": 287.94,
 "sec": "t14",
 "line": "3.15"
 },
 {
 "w": "need",
-"s": 288.12,
-"e": 288.45,
+"s": 287.94,
+"e": 288.27,
 "sec": "t14",
 "line": "3.15"
 },
 {
 "w": "towns.",
-"s": 288.58,
-"e": 289.23,
+"s": 288.4,
+"e": 289.05,
 "sec": "t14",
 "line": "3.15"
 },
 {
 "w": "In",
-"s": 289.78,
-"e": 289.84,
+"s": 289.6,
+"e": 289.66,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "the",
-"s": 289.84,
-"e": 289.9,
+"s": 289.66,
+"e": 289.72,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "first",
-"s": 289.9,
-"e": 290.21,
+"s": 289.72,
+"e": 290.03,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "half",
-"s": 290.21,
-"e": 290.46,
+"s": 290.03,
+"e": 290.28,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "of",
-"s": 290.46,
-"e": 290.57,
+"s": 290.28,
+"e": 290.39,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "this",
-"s": 290.57,
-"e": 290.81,
+"s": 290.39,
+"e": 290.63,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "year,",
-"s": 290.81,
-"e": 291.25,
+"s": 290.63,
+"e": 291.07,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "the",
-"s": 291.31,
-"e": 291.41,
+"s": 291.13,
+"e": 291.23,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "people",
-"s": 291.41,
-"e": 291.81,
+"s": 291.23,
+"e": 291.63,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "next",
-"s": 291.81,
-"e": 292.1,
+"s": 291.63,
+"e": 291.92,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "door",
-"s": 292.18,
-"e": 292.43,
+"s": 292.0,
+"e": 292.25,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "blocked",
-"s": 292.43,
-"e": 293.02,
+"s": 292.25,
+"e": 292.84,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "or",
-"s": 293.06,
-"e": 293.19,
+"s": 292.88,
+"e": 293.01,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "delayed",
-"s": 293.19,
-"e": 293.79,
+"s": 293.01,
+"e": 293.61,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "projects",
-"s": 293.87,
-"e": 294.35,
+"s": 293.69,
+"e": 294.17,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "worth",
-"s": 294.35,
-"e": 294.63,
+"s": 294.17,
+"e": 294.45,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "nearly",
-"s": 294.7,
-"e": 295.04,
+"s": 294.52,
+"e": 294.86,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "two",
-"s": 295.17,
-"e": 295.47,
+"s": 294.99,
+"e": 295.29,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "hundred",
-"s": 295.47,
-"e": 296.03,
+"s": 295.29,
+"e": 295.85,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "billion",
-"s": 296.03,
-"e": 296.64,
+"s": 295.85,
+"e": 296.46,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "dollars.",
-"s": 296.64,
-"e": 297.24,
+"s": 296.46,
+"e": 297.06,
 "sec": "t14",
 "line": "3.16"
 },
 {
 "w": "Employers",
-"s": 297.79,
-"e": 298.58,
+"s": 297.61,
+"e": 298.4,
 "sec": "t14",
 "line": "3.17"
 },
 {
 "w": "need",
-"s": 298.63,
-"e": 298.9,
+"s": 298.45,
+"e": 298.72,
 "sec": "t14",
 "line": "3.17"
 },
 {
 "w": "workers.",
-"s": 298.9,
-"e": 299.58,
+"s": 298.72,
+"e": 299.4,
 "sec": "t14",
 "line": "3.17"
 },
 {
 "w": "Screenwriters,",
-"s": 300.06,
-"e": 301.02,
+"s": 299.88,
+"e": 300.84,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "actors",
-"s": 301.11,
-"e": 301.68,
+"s": 300.93,
+"e": 301.5,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "and",
-"s": 301.68,
-"e": 301.91,
+"s": 301.5,
+"e": 301.73,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "journalists",
-"s": 301.91,
-"e": 302.6,
+"s": 301.73,
+"e": 302.42,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "signed",
-"s": 302.68,
-"e": 303.0,
+"s": 302.5,
+"e": 302.82,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "contracts",
-"s": 303.0,
-"e": 303.6,
+"s": 302.82,
+"e": 303.42,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "with",
-"s": 303.6,
-"e": 303.77,
+"s": 303.42,
+"e": 303.59,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "artificial",
-"s": 303.77,
-"e": 304.41,
+"s": 303.59,
+"e": 304.23,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "intelligence",
-"s": 304.41,
-"e": 305.02,
+"s": 304.23,
+"e": 304.84,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "clauses.",
-"s": 305.02,
-"e": 305.58,
+"s": 304.84,
+"e": 305.4,
 "sec": "t14",
 "line": "3.18"
 },
 {
 "w": "Hotline",
-"s": 306.1,
-"e": 306.52,
+"s": 305.92,
+"e": 306.34,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "workers",
-"s": 306.52,
-"e": 306.98,
+"s": 306.34,
+"e": 306.8,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "walked",
-"s": 306.98,
-"e": 307.35,
+"s": 306.8,
+"e": 307.17,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "out",
-"s": 307.35,
-"e": 307.52,
+"s": 307.17,
+"e": 307.34,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "for",
-"s": 307.52,
-"e": 307.76,
+"s": 307.34,
+"e": 307.58,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "a",
-"s": 307.76,
-"e": 307.785,
+"s": 307.58,
+"e": 307.605,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "day,",
-"s": 307.79,
-"e": 308.11,
+"s": 307.61,
+"e": 307.93,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "and",
-"s": 308.33,
-"e": 308.55,
+"s": 308.15,
+"e": 308.37,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "won",
-"s": 308.55,
-"e": 308.79,
+"s": 308.37,
+"e": 308.61,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "theirs.",
-"s": 308.79,
-"e": 309.17,
+"s": 308.61,
+"e": 308.99,
 "sec": "t14",
 "line": "3.19"
 },
 {
 "w": "The",
-"s": 309.7,
-"e": 309.745,
+"s": 309.52,
+"e": 309.565,
 "sec": "t14",
 "line": "3.20"
 },
 {
 "w": "leverage",
-"s": 309.75,
-"e": 310.23,
+"s": 309.57,
+"e": 310.05,
 "sec": "t14",
 "line": "3.20"
 },
 {
 "w": "isn't",
-"s": 310.23,
-"e": 310.61,
+"s": 310.05,
+"e": 310.43,
 "sec": "t14",
 "line": "3.20"
 },
 {
 "w": "gone.",
-"s": 310.61,
-"e": 311.04,
+"s": 310.43,
+"e": 310.86,
 "sec": "t14",
 "line": "3.20"
 },
 {
 "w": "They",
-"s": 311.43,
-"e": 311.52,
+"s": 311.25,
+"e": 311.34,
 "sec": "t14",
 "line": "3.21"
 },
 {
 "w": "still",
-"s": 311.52,
-"e": 311.96,
+"s": 311.34,
+"e": 311.78,
 "sec": "t14",
 "line": "3.21"
 },
 {
 "w": "need",
-"s": 311.96,
-"e": 312.24,
+"s": 311.78,
+"e": 312.06,
 "sec": "t14",
 "line": "3.21"
 },
 {
 "w": "you.",
-"s": 312.24,
-"e": 312.47,
+"s": 312.06,
+"e": 312.29,
 "sec": "t14",
 "line": "3.21"
 },
 {
 "w": "And",
-"s": 312.93,
-"e": 313.07,
+"s": 312.75,
+"e": 312.89,
 "sec": "t14",
 "line": "3.22"
 },
 {
 "w": "it",
-"s": 313.07,
-"e": 313.14,
+"s": 312.89,
+"e": 312.96,
 "sec": "t14",
 "line": "3.22"
 },
 {
 "w": "works.",
-"s": 313.14,
-"e": 313.76,
+"s": 312.96,
+"e": 313.58,
 "sec": "t14",
 "line": "3.22"
 },
 {
 "w": "This",
-"s": 314.57,
-"e": 314.84,
+"s": 314.39,
+"e": 314.66,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "channel",
-"s": 314.84,
-"e": 315.23,
+"s": 314.66,
+"e": 315.05,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "exists",
-"s": 315.23,
-"e": 315.7,
+"s": 315.05,
+"e": 315.52,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "for",
-"s": 315.7,
-"e": 315.86,
+"s": 315.52,
+"e": 315.68,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "one",
-"s": 315.86,
-"e": 316.24,
+"s": 315.68,
+"e": 316.06,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "reason:",
-"s": 316.24,
-"e": 316.75,
+"s": 316.06,
+"e": 316.57,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "so",
-"s": 317.18,
+"s": 317.0,
+"e": 317.16,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "that",
+"s": 317.16,
 "e": 317.34,
 "sec": "t15",
 "line": "3.23"
 },
 {
-"w": "that",
-"s": 317.34,
-"e": 317.52,
-"sec": "t15",
-"line": "3.23"
-},
-{
 "w": "the",
-"s": 317.52,
-"e": 317.64,
+"s": 317.34,
+"e": 317.46,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "arrival",
-"s": 317.64,
-"e": 318.07,
+"s": 317.46,
+"e": 317.89,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "of",
-"s": 318.07,
-"e": 318.17,
+"s": 317.89,
+"e": 317.99,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "superintelligence",
-"s": 318.17,
-"e": 319.19,
+"s": 317.99,
+"e": 319.01,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "goes",
-"s": 319.26,
-"e": 319.47,
+"s": 319.08,
+"e": 319.29,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "well",
-"s": 319.47,
-"e": 319.74,
+"s": 319.29,
+"e": 319.56,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "for",
-"s": 319.74,
-"e": 319.9,
+"s": 319.56,
+"e": 319.72,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "everybody,",
-"s": 319.9,
-"e": 320.73,
+"s": 319.72,
+"e": 320.55,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "not",
-"s": 321.13,
-"e": 321.32,
+"s": 320.95,
+"e": 321.14,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "just",
-"s": 321.36,
-"e": 321.56,
+"s": 321.18,
+"e": 321.38,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "for",
-"s": 321.56,
-"e": 321.67,
+"s": 321.38,
+"e": 321.49,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "the",
-"s": 321.67,
-"e": 321.83,
+"s": 321.49,
+"e": 321.65,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "owners",
-"s": 321.83,
+"s": 321.65,
+"e": 321.97,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "of",
+"s": 321.97,
+"e": 322.07,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "the",
+"s": 322.07,
 "e": 322.15,
 "sec": "t15",
 "line": "3.23"
 },
 {
-"w": "of",
-"s": 322.15,
-"e": 322.25,
-"sec": "t15",
-"line": "3.23"
-},
-{
-"w": "the",
-"s": 322.25,
-"e": 322.33,
-"sec": "t15",
-"line": "3.23"
-},
-{
 "w": "machines.",
-"s": 322.33,
-"e": 323.01,
+"s": 322.15,
+"e": 322.83,
 "sec": "t15",
 "line": "3.23"
 },
 {
 "w": "Want",
-"s": 323.52,
-"e": 323.67,
+"s": 323.34,
+"e": 323.49,
 "sec": "t15",
 "line": "3.24"
 },
 {
 "w": "that",
-"s": 323.67,
-"e": 323.84,
+"s": 323.49,
+"e": 323.66,
 "sec": "t15",
 "line": "3.24"
 },
 {
 "w": "too?",
-"s": 323.91,
-"e": 324.18,
+"s": 323.73,
+"e": 324.0,
 "sec": "t15",
 "line": "3.24"
 },
 {
 "w": "Then",
-"s": 324.66,
-"e": 324.79,
+"s": 324.48,
+"e": 324.61,
 "sec": "t15",
 "line": "3.25"
 },
 {
 "w": "subscribe.",
-"s": 324.79,
-"e": 325.5,
+"s": 324.61,
+"e": 325.32,
 "sec": "t15",
 "line": "3.25"
 },
 {
 "w": "The",
-"s": 326.87,
-"e": 326.98,
+"s": 326.69,
+"e": 326.8,
 "sec": "t16",
 "line": "4.01"
 },
 {
 "w": "leverage",
-"s": 326.98,
-"e": 327.56,
+"s": 326.8,
+"e": 327.38,
 "sec": "t16",
 "line": "4.01"
 },
 {
 "w": "holds.",
-"s": 327.56,
-"e": 328.19,
+"s": 327.38,
+"e": 328.01,
 "sec": "t16",
 "line": "4.01"
 },
 {
 "w": "For",
-"s": 328.64,
-"e": 328.79,
+"s": 328.46,
+"e": 328.61,
 "sec": "t16",
 "line": "4.02"
 },
 {
 "w": "now.",
-"s": 328.79,
-"e": 329.13,
+"s": 328.61,
+"e": 328.95,
 "sec": "t16",
 "line": "4.02"
 },
 {
 "w": "But",
-"s": 329.68,
-"e": 329.8,
+"s": 329.5,
+"e": 329.62,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "the",
-"s": 329.8,
-"e": 329.89,
+"s": 329.62,
+"e": 329.71,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "first",
-"s": 329.89,
-"e": 330.3,
+"s": 329.71,
+"e": 330.12,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "warning",
-"s": 330.3,
-"e": 330.77,
+"s": 330.12,
+"e": 330.59,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "is",
-"s": 330.83,
-"e": 330.97,
+"s": 330.65,
+"e": 330.79,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "easy",
-"s": 331.11,
-"e": 331.42,
+"s": 330.93,
+"e": 331.24,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "to",
-"s": 331.46,
-"e": 331.56,
+"s": 331.28,
+"e": 331.38,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "miss.",
-"s": 331.56,
-"e": 331.95,
+"s": 331.38,
+"e": 331.77,
 "sec": "t16",
 "line": "4.03"
 },
 {
 "w": "The",
-"s": 332.48,
-"e": 332.525,
+"s": 332.3,
+"e": 332.345,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "number",
-"s": 332.53,
-"e": 332.93,
+"s": 332.35,
+"e": 332.75,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "everybody",
-"s": 333.04,
-"e": 333.56,
+"s": 332.86,
+"e": 333.38,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "watches,",
-"s": 333.56,
-"e": 334.25,
+"s": 333.38,
+"e": 334.07,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "the",
-"s": 334.44,
-"e": 334.64,
+"s": 334.26,
+"e": 334.46,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "unemployment",
-"s": 334.69,
-"e": 335.34,
+"s": 334.51,
+"e": 335.16,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "rate,",
-"s": 335.34,
-"e": 335.67,
+"s": 335.16,
+"e": 335.49,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "has",
-"s": 336.0,
-"e": 336.15,
+"s": 335.82,
+"e": 335.97,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "a",
-"s": 336.15,
-"e": 336.195,
+"s": 335.97,
+"e": 336.015,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "blind",
-"s": 336.2,
-"e": 336.64,
+"s": 336.02,
+"e": 336.46,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "spot.",
-"s": 336.64,
-"e": 337.05,
+"s": 336.46,
+"e": 336.87,
 "sec": "t16",
 "line": "4.04"
 },
 {
 "w": "The",
-"s": 337.52,
-"e": 337.65,
+"s": 337.34,
+"e": 337.47,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "Stanford",
-"s": 337.65,
-"e": 338.13,
+"s": 337.47,
+"e": 337.95,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "economist",
-"s": 338.13,
-"e": 338.71,
+"s": 337.95,
+"e": 338.53,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "Erik",
-"s": 338.81,
-"e": 339.12,
+"s": 338.63,
+"e": 338.94,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "Brynjolfsson",
-"s": 339.22,
-"e": 339.9,
+"s": 339.04,
+"e": 339.72,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "found",
-"s": 339.9,
-"e": 340.31,
+"s": 339.72,
+"e": 340.13,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "it.",
-"s": 340.31,
-"e": 340.51,
+"s": 340.13,
+"e": 340.33,
 "sec": "t16",
 "line": "4.05"
 },
 {
 "w": "Not",
-"s": 350.37,
-"e": 350.6,
+"s": 350.13,
+"e": 350.36,
 "sec": "t17",
 "line": "4.06"
 },
 {
 "w": "fired.",
-"s": 350.6,
-"e": 351.29,
+"s": 350.36,
+"e": 351.05,
 "sec": "t17",
 "line": "4.06"
 },
 {
 "w": "Just",
-"s": 351.71,
-"e": 351.96,
+"s": 351.47,
+"e": 351.72,
 "sec": "t17",
 "line": "4.07"
 },
 {
 "w": "never",
-"s": 352.08,
-"e": 352.42,
+"s": 351.84,
+"e": 352.18,
 "sec": "t17",
 "line": "4.07"
 },
 {
 "w": "hired.",
-"s": 352.42,
-"e": 352.94,
+"s": 352.18,
+"e": 352.7,
 "sec": "t17",
 "line": "4.07"
 },
 {
 "w": "You",
-"s": 353.52,
-"e": 353.64,
+"s": 353.28,
+"e": 353.4,
 "sec": "t17",
 "line": "4.08"
 },
 {
 "w": "may",
-"s": 353.64,
-"e": 353.76,
+"s": 353.4,
+"e": 353.52,
 "sec": "t17",
 "line": "4.08"
 },
 {
 "w": "not",
-"s": 353.76,
-"e": 353.96,
+"s": 353.52,
+"e": 353.72,
 "sec": "t17",
 "line": "4.08"
 },
 {
 "w": "notice.",
-"s": 353.96,
-"e": 354.63,
+"s": 353.72,
+"e": 354.39,
 "sec": "t17",
 "line": "4.08"
 },
 {
 "w": "Your",
-"s": 354.86,
-"e": 355.0,
+"s": 354.62,
+"e": 354.76,
 "sec": "t17",
 "line": "4.09"
 },
 {
 "w": "kids",
-"s": 355.0,
-"e": 355.42,
+"s": 354.76,
+"e": 355.18,
 "sec": "t17",
 "line": "4.09"
 },
 {
 "w": "will.",
-"s": 355.42,
-"e": 355.72,
+"s": 355.18,
+"e": 355.48,
 "sec": "t17",
 "line": "4.09"
 },
 {
 "w": "How",
-"s": 357.23,
-"e": 357.4,
+"s": 356.99,
+"e": 357.16,
 "sec": "t17",
 "line": "4.10"
 },
 {
 "w": "long",
-"s": 357.4,
-"e": 357.61,
+"s": 357.16,
+"e": 357.37,
 "sec": "t17",
 "line": "4.10"
 },
 {
 "w": "do",
-"s": 357.61,
-"e": 357.71,
+"s": 357.37,
+"e": 357.47,
 "sec": "t17",
 "line": "4.10"
 },
 {
 "w": "we",
-"s": 357.71,
-"e": 357.8,
+"s": 357.47,
+"e": 357.56,
 "sec": "t17",
 "line": "4.10"
 },
 {
 "w": "have?",
-"s": 357.8,
-"e": 358.03,
+"s": 357.56,
+"e": 357.79,
 "sec": "t17",
 "line": "4.10"
 },
 {
 "w": "Maybe",
-"s": 359.8,
-"e": 360.11,
+"s": 359.56,
+"e": 359.87,
 "sec": "t18",
 "line": "4.11"
 },
 {
 "w": "not",
-"s": 360.11,
-"e": 360.34,
+"s": 359.87,
+"e": 360.1,
 "sec": "t18",
 "line": "4.11"
 },
 {
 "w": "long.",
-"s": 360.34,
-"e": 360.76,
+"s": 360.1,
+"e": 360.52,
 "sec": "t18",
 "line": "4.11"
 },
 {
 "w": "The",
-"s": 361.34,
-"e": 361.44,
+"s": 361.1,
+"e": 361.2,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "Nobel",
-"s": 361.44,
-"e": 361.82,
+"s": 361.2,
+"e": 361.58,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "economist",
-"s": 361.82,
-"e": 362.43,
+"s": 361.58,
+"e": 362.19,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "Daron",
-"s": 362.5,
-"e": 362.92,
+"s": 362.26,
+"e": 362.68,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "Acemoglu",
-"s": 362.92,
-"e": 363.7,
+"s": 362.68,
+"e": 363.46,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "draws",
-"s": 363.7,
-"e": 364.08,
+"s": 363.46,
+"e": 363.84,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "the",
-"s": 364.12,
-"e": 364.165,
+"s": 363.88,
+"e": 363.925,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "comparison:",
-"s": 364.17,
-"e": 364.93,
+"s": 363.93,
+"e": 364.69,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "the",
-"s": 365.49,
-"e": 365.535,
+"s": 365.25,
+"e": 365.295,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "first",
-"s": 365.54,
-"e": 365.98,
+"s": 365.3,
+"e": 365.74,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "phase",
-"s": 365.98,
-"e": 366.34,
+"s": 365.74,
+"e": 366.1,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "of",
-"s": 366.34,
-"e": 366.44,
+"s": 366.1,
+"e": 366.2,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "the",
-"s": 366.44,
-"e": 366.56,
+"s": 366.2,
+"e": 366.32,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "Industrial",
-"s": 366.56,
-"e": 367.09,
+"s": 366.32,
+"e": 366.85,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "Revolution",
-"s": 367.09,
-"e": 367.81,
+"s": 366.85,
+"e": 367.57,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "took",
-"s": 367.86,
-"e": 368.06,
+"s": 367.62,
+"e": 367.82,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "eighty",
-"s": 368.21,
-"e": 368.58,
+"s": 367.97,
+"e": 368.34,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "years.",
-"s": 368.58,
-"e": 369.17,
+"s": 368.34,
+"e": 368.93,
 "sec": "t18",
 "line": "4.12"
 },
 {
 "w": "This",
-"s": 369.62,
-"e": 369.88,
+"s": 369.38,
+"e": 369.64,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "one,",
-"s": 369.88,
-"e": 370.23,
+"s": 369.64,
+"e": 369.99,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "he",
-"s": 370.23,
-"e": 370.41,
+"s": 369.99,
+"e": 370.17,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "warns,",
-"s": 370.41,
-"e": 370.88,
+"s": 370.17,
+"e": 370.64,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "could",
-"s": 371.22,
-"e": 371.33,
+"s": 370.98,
+"e": 371.09,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "take",
-"s": 371.38,
-"e": 371.62,
+"s": 371.14,
+"e": 371.38,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "one",
-"s": 371.62,
-"e": 372.06,
+"s": 371.38,
+"e": 371.82,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "or",
-"s": 372.06,
-"e": 372.29,
+"s": 371.82,
+"e": 372.05,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "two.",
-"s": 372.39,
-"e": 372.74,
+"s": 372.15,
+"e": 372.5,
 "sec": "t18",
 "line": "4.13"
 },
 {
 "w": "Other",
-"s": 373.49,
-"e": 373.76,
+"s": 373.25,
+"e": 373.52,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "economists",
-"s": 373.76,
-"e": 374.5,
+"s": 373.52,
+"e": 374.26,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "see",
-"s": 374.5,
-"e": 374.68,
+"s": 374.26,
+"e": 374.44,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "no",
-"s": 374.68,
-"e": 375.01,
+"s": 374.44,
+"e": 374.77,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "clear",
-"s": 375.01,
-"e": 375.37,
+"s": 374.77,
+"e": 375.13,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "break",
-"s": 375.37,
-"e": 375.78,
+"s": 375.13,
+"e": 375.54,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "in",
-"s": 375.78,
-"e": 375.88,
+"s": 375.54,
+"e": 375.64,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "the",
-"s": 375.88,
-"e": 375.97,
+"s": 375.64,
+"e": 375.73,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "job",
-"s": 375.97,
-"e": 376.26,
+"s": 375.73,
+"e": 376.02,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "data",
-"s": 376.3,
-"e": 376.59,
+"s": 376.06,
+"e": 376.35,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "yet.",
-"s": 376.59,
-"e": 376.89,
+"s": 376.35,
+"e": 376.65,
 "sec": "t18",
 "line": "4.14"
 },
 {
 "w": "The",
-"s": 377.45,
-"e": 377.55,
+"s": 377.21,
+"e": 377.31,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "honest",
-"s": 377.55,
-"e": 377.85,
+"s": 377.31,
+"e": 377.61,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "answer:",
-"s": 377.85,
-"e": 378.3,
+"s": 377.61,
+"e": 378.06,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "the",
-"s": 378.85,
-"e": 378.91,
+"s": 378.61,
+"e": 378.67,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "deadline",
-"s": 378.91,
-"e": 379.51,
+"s": 378.67,
+"e": 379.27,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "has",
-"s": 379.51,
-"e": 379.89,
+"s": 379.27,
+"e": 379.65,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "no",
-"s": 379.89,
-"e": 380.18,
+"s": 379.65,
+"e": 379.94,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "date.",
-"s": 380.18,
-"e": 380.55,
+"s": 379.94,
+"e": 380.31,
 "sec": "t18",
 "line": "4.15"
 },
 {
 "w": "But",
-"s": 381.2,
-"e": 381.35,
+"s": 380.96,
+"e": 381.11,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "how",
-"s": 381.35,
-"e": 381.63,
+"s": 381.11,
+"e": 381.39,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "hard",
-"s": 381.63,
-"e": 382.04,
+"s": 381.39,
+"e": 381.8,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "people",
-"s": 382.04,
-"e": 382.45,
+"s": 381.8,
+"e": 382.21,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "land",
-"s": 382.45,
-"e": 382.89,
+"s": 382.21,
+"e": 382.65,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "was",
-"s": 382.89,
-"e": 383.09,
+"s": 382.65,
+"e": 382.85,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "never",
-"s": 383.09,
-"e": 383.44,
+"s": 382.85,
+"e": 383.2,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "decided",
-"s": 383.44,
-"e": 383.94,
+"s": 383.2,
+"e": 383.7,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "by",
-"s": 384.01,
-"e": 384.11,
+"s": 383.77,
+"e": 383.87,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "the",
-"s": 384.11,
-"e": 384.19,
+"s": 383.87,
+"e": 383.95,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "shock",
-"s": 384.19,
-"e": 384.55,
+"s": 383.95,
+"e": 384.31,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "alone.",
-"s": 384.55,
-"e": 385.07,
+"s": 384.31,
+"e": 384.83,
 "sec": "t18",
 "line": "4.16"
 },
 {
 "w": "Germany's",
-"s": 385.88,
-"e": 386.43,
+"s": 385.64,
+"e": 386.19,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "coal",
-"s": 386.52,
-"e": 386.81,
+"s": 386.28,
+"e": 386.57,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "country,",
-"s": 386.81,
-"e": 387.39,
+"s": 386.57,
+"e": 387.15,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "the",
-"s": 387.39,
-"e": 387.67,
+"s": 387.15,
+"e": 387.43,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "Ruhr,",
-"s": 387.67,
-"e": 388.17,
+"s": 387.43,
+"e": 387.93,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "closed",
-"s": 388.54,
-"e": 388.86,
+"s": 388.3,
+"e": 388.62,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "its",
-"s": 388.9,
-"e": 389.09,
+"s": 388.66,
+"e": 388.85,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "mines",
-"s": 389.09,
-"e": 389.52,
+"s": 388.85,
+"e": 389.28,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "over",
-"s": 389.56,
-"e": 389.77,
+"s": 389.32,
+"e": 389.53,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "sixty",
-"s": 389.77,
-"e": 390.38,
+"s": 389.53,
+"e": 390.14,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "years.",
-"s": 390.38,
-"e": 390.88,
+"s": 390.14,
+"e": 390.64,
 "sec": "t19",
 "line": "4.17"
 },
 {
 "w": "Government,",
-"s": 391.48,
-"e": 392.11,
+"s": 391.24,
+"e": 391.87,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "union",
-"s": 392.22,
+"s": 391.98,
+"e": 392.51,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "and",
+"s": 392.51,
 "e": 392.75,
 "sec": "t19",
 "line": "4.18"
 },
 {
-"w": "and",
-"s": 392.75,
-"e": 392.99,
-"sec": "t19",
-"line": "4.18"
-},
-{
 "w": "company",
-"s": 392.99,
-"e": 393.57,
+"s": 392.75,
+"e": 393.33,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "sat",
-"s": 393.57,
-"e": 394.0,
+"s": 393.33,
+"e": 393.76,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "at",
-"s": 394.0,
-"e": 394.08,
+"s": 393.76,
+"e": 393.84,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "one",
-"s": 394.08,
-"e": 394.45,
+"s": 393.84,
+"e": 394.21,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "table.",
-"s": 394.45,
-"e": 394.91,
+"s": 394.21,
+"e": 394.67,
 "sec": "t19",
 "line": "4.18"
 },
 {
 "w": "Public",
-"s": 395.45,
-"e": 395.76,
+"s": 395.21,
+"e": 395.52,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "money",
-"s": 395.76,
-"e": 396.12,
+"s": 395.52,
+"e": 395.88,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "carried",
-"s": 396.19,
-"e": 396.58,
+"s": 395.95,
+"e": 396.34,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "miners",
-"s": 396.58,
-"e": 397.05,
+"s": 396.34,
+"e": 396.81,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "into",
-"s": 397.1,
-"e": 397.34,
+"s": 396.86,
+"e": 397.1,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "retirement.",
-"s": 397.34,
-"e": 398.06,
+"s": 397.1,
+"e": 397.82,
 "sec": "t19",
 "line": "4.19"
 },
 {
 "w": "And",
-"s": 398.48,
-"e": 398.59,
+"s": 398.24,
+"e": 398.35,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "the",
-"s": 398.59,
-"e": 398.72,
+"s": 398.35,
+"e": 398.48,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "end",
-"s": 398.72,
-"e": 398.99,
+"s": 398.48,
+"e": 398.75,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "came",
-"s": 398.99,
-"e": 399.28,
+"s": 398.75,
+"e": 399.04,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "largely",
-"s": 399.28,
-"e": 399.84,
+"s": 399.04,
+"e": 399.6,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "without",
-"s": 399.84,
-"e": 400.22,
+"s": 399.6,
+"e": 399.98,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "forced",
-"s": 400.27,
-"e": 400.68,
+"s": 400.03,
+"e": 400.44,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "layoffs.",
-"s": 400.68,
-"e": 401.21,
+"s": 400.44,
+"e": 400.97,
 "sec": "t19",
 "line": "4.20"
 },
 {
 "w": "America",
-"s": 402.12,
-"e": 402.67,
+"s": 401.88,
+"e": 402.43,
 "sec": "t19",
 "line": "4.21"
 },
 {
 "w": "ran",
-"s": 402.67,
-"e": 402.99,
+"s": 402.43,
+"e": 402.75,
 "sec": "t19",
 "line": "4.21"
 },
 {
 "w": "the",
-"s": 402.99,
-"e": 403.11,
+"s": 402.75,
+"e": 402.87,
 "sec": "t19",
 "line": "4.21"
 },
 {
 "w": "other",
-"s": 403.18,
-"e": 403.46,
+"s": 402.94,
+"e": 403.22,
 "sec": "t19",
 "line": "4.21"
 },
 {
 "w": "experiment.",
-"s": 403.46,
-"e": 404.1,
+"s": 403.22,
+"e": 403.86,
 "sec": "t19",
 "line": "4.21"
 },
 {
 "w": "When",
-"s": 404.58,
-"e": 404.72,
+"s": 404.34,
+"e": 404.48,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "cheap",
-"s": 404.72,
-"e": 405.05,
+"s": 404.48,
+"e": 404.81,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "imports",
-"s": 405.05,
-"e": 405.63,
+"s": 404.81,
+"e": 405.39,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "hit",
-"s": 405.63,
-"e": 405.87,
+"s": 405.39,
+"e": 405.63,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "its",
-"s": 405.87,
-"e": 406.04,
+"s": 405.63,
+"e": 405.8,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "factory",
-"s": 406.04,
-"e": 406.47,
+"s": 405.8,
+"e": 406.23,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "towns,",
-"s": 406.47,
-"e": 406.94,
+"s": 406.23,
+"e": 406.7,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "the",
-"s": 407.28,
-"e": 407.325,
+"s": 407.04,
+"e": 407.085,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "federal",
-"s": 407.33,
-"e": 407.78,
+"s": 407.09,
+"e": 407.54,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "help",
-"s": 407.78,
-"e": 408.07,
+"s": 407.54,
+"e": 407.83,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "for",
-"s": 408.07,
-"e": 408.2,
+"s": 407.83,
+"e": 407.96,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "those",
-"s": 408.2,
-"e": 408.44,
+"s": 407.96,
+"e": 408.2,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "workers",
-"s": 408.44,
-"e": 408.92,
+"s": 408.2,
+"e": 408.68,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "missed",
-"s": 408.92,
-"e": 409.47,
+"s": 408.68,
+"e": 409.23,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "most",
-"s": 409.47,
-"e": 409.8,
+"s": 409.23,
+"e": 409.56,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "of",
-"s": 409.8,
-"e": 409.86,
+"s": 409.56,
+"e": 409.62,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "them.",
-"s": 409.96,
-"e": 410.11,
+"s": 409.72,
+"e": 409.87,
 "sec": "t19",
 "line": "4.22"
 },
 {
 "w": "Then",
-"s": 410.62,
-"e": 410.96,
+"s": 410.38,
+"e": 410.72,
 "sec": "t19",
 "line": "4.23"
 },
 {
 "w": "it",
-"s": 411.11,
-"e": 411.21,
+"s": 410.87,
+"e": 410.97,
 "sec": "t19",
 "line": "4.23"
 },
 {
 "w": "expired.",
-"s": 411.21,
-"e": 411.85,
+"s": 410.97,
+"e": 411.61,
 "sec": "t19",
 "line": "4.23"
 },
 {
 "w": "Two",
-"s": 412.67,
-"e": 412.89,
+"s": 412.43,
+"e": 412.65,
 "sec": "t20",
 "line": "4.24"
 },
 {
 "w": "shocks.",
-"s": 412.89,
-"e": 413.52,
+"s": 412.65,
+"e": 413.28,
 "sec": "t20",
 "line": "4.24"
 },
 {
 "w": "Two",
-"s": 413.87,
-"e": 414.11,
+"s": 413.63,
+"e": 413.87,
 "sec": "t20",
 "line": "4.25"
 },
 {
 "w": "landings.",
-"s": 414.11,
-"e": 414.86,
+"s": 413.87,
+"e": 414.62,
 "sec": "t20",
 "line": "4.25"
 },
 {
 "w": "The",
-"s": 415.42,
-"e": 415.5,
+"s": 415.18,
+"e": 415.26,
 "sec": "t20",
 "line": "4.26"
 },
 {
 "w": "difference",
-"s": 415.5,
-"e": 416.01,
+"s": 415.26,
+"e": 415.77,
 "sec": "t20",
 "line": "4.26"
 },
 {
 "w": "wasn't",
-"s": 416.01,
-"e": 416.45,
+"s": 415.77,
+"e": 416.21,
 "sec": "t20",
 "line": "4.26"
 },
 {
 "w": "technology.",
-"s": 416.5,
-"e": 417.16,
+"s": 416.26,
+"e": 416.92,
 "sec": "t20",
 "line": "4.26"
 },
 {
 "w": "It",
-"s": 417.65,
-"e": 417.695,
+"s": 417.41,
+"e": 417.455,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "was",
-"s": 417.7,
-"e": 417.89,
+"s": 417.46,
+"e": 417.65,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "a",
-"s": 417.89,
-"e": 417.95,
+"s": 417.65,
+"e": 417.71,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "deal:",
-"s": 417.95,
-"e": 418.41,
+"s": 417.71,
+"e": 418.17,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "time,",
-"s": 418.9,
-"e": 419.4,
+"s": 418.66,
+"e": 419.16,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "a",
-"s": 419.65,
-"e": 419.695,
+"s": 419.41,
+"e": 419.455,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "seat",
-"s": 419.7,
-"e": 420.02,
+"s": 419.46,
+"e": 419.78,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "at",
-"s": 420.02,
-"e": 420.11,
+"s": 419.78,
+"e": 419.87,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "the",
-"s": 420.11,
-"e": 420.19,
+"s": 419.87,
+"e": 419.95,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "table",
-"s": 420.19,
-"e": 420.56,
+"s": 419.95,
+"e": 420.32,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "for",
-"s": 420.56,
-"e": 420.72,
+"s": 420.32,
+"e": 420.48,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "everyone,",
-"s": 420.72,
-"e": 421.28,
+"s": 420.48,
+"e": 421.04,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "and",
-"s": 421.61,
-"e": 421.75,
+"s": 421.37,
+"e": 421.51,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "money",
-"s": 421.75,
-"e": 422.19,
+"s": 421.51,
+"e": 421.95,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "as",
-"s": 422.19,
-"e": 422.37,
+"s": 421.95,
+"e": 422.13,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "a",
-"s": 422.37,
-"e": 422.405,
+"s": 422.13,
+"e": 422.165,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "bridge.",
-"s": 422.41,
-"e": 422.87,
+"s": 422.17,
+"e": 422.63,
 "sec": "t20",
 "line": "4.27"
 },
 {
 "w": "Time",
-"s": 423.5,
-"e": 423.95,
+"s": 423.26,
+"e": 423.71,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "is",
-"s": 423.95,
-"e": 424.09,
+"s": 423.71,
+"e": 423.85,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "the",
-"s": 424.09,
-"e": 424.17,
+"s": 423.85,
+"e": 423.93,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "part",
-"s": 424.17,
-"e": 424.56,
+"s": 423.93,
+"e": 424.32,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "artificial",
-"s": 424.62,
-"e": 425.19,
+"s": 424.38,
+"e": 424.95,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "intelligence",
-"s": 425.19,
-"e": 425.86,
+"s": 424.95,
+"e": 425.62,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "may",
-"s": 425.86,
-"e": 426.17,
+"s": 425.62,
+"e": 425.93,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "not",
-"s": 426.17,
-"e": 426.39,
+"s": 425.93,
+"e": 426.15,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "give",
-"s": 426.46,
-"e": 426.64,
+"s": 426.22,
+"e": 426.4,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "us.",
-"s": 426.64,
-"e": 426.94,
+"s": 426.4,
+"e": 426.7,
 "sec": "t20",
 "line": "4.28"
 },
 {
 "w": "That",
-"s": 427.39,
-"e": 427.55,
+"s": 427.15,
+"e": 427.31,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "means",
-"s": 427.55,
-"e": 427.93,
+"s": 427.31,
+"e": 427.69,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "this",
-"s": 427.93,
-"e": 428.18,
+"s": 427.69,
+"e": 427.94,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "deal",
-"s": 428.25,
-"e": 428.48,
+"s": 428.01,
+"e": 428.24,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "has",
-"s": 428.48,
-"e": 428.71,
+"s": 428.24,
+"e": 428.47,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "to",
-"s": 428.76,
-"e": 428.805,
+"s": 428.52,
+"e": 428.565,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "be",
-"s": 428.81,
-"e": 428.93,
+"s": 428.57,
+"e": 428.69,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "signed",
-"s": 428.93,
-"e": 429.37,
+"s": 428.69,
+"e": 429.13,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "before",
-"s": 429.49,
-"e": 429.97,
+"s": 429.25,
+"e": 429.73,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "the",
-"s": 429.97,
-"e": 430.08,
+"s": 429.73,
+"e": 429.84,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "shock,",
-"s": 430.08,
-"e": 430.48,
+"s": 429.84,
+"e": 430.24,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "not",
-"s": 430.72,
-"e": 430.95,
+"s": 430.48,
+"e": 430.71,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "after.",
-"s": 430.95,
-"e": 431.41,
+"s": 430.71,
+"e": 431.17,
 "sec": "t20",
 "line": "4.29"
 },
 {
 "w": "So",
-"s": 432.77,
-"e": 433.24,
+"s": 432.53,
+"e": 433.0,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "who",
-"s": 433.24,
-"e": 433.51,
+"s": 433.0,
+"e": 433.27,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "is",
-"s": 433.51,
-"e": 433.59,
+"s": 433.27,
+"e": 433.35,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "sitting",
-"s": 433.59,
-"e": 433.97,
+"s": 433.35,
+"e": 433.73,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "at",
-"s": 433.97,
-"e": 434.06,
+"s": 433.73,
+"e": 433.82,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "that",
-"s": 434.06,
-"e": 434.21,
+"s": 433.82,
+"e": 433.97,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "table",
-"s": 434.32,
-"e": 434.66,
+"s": 434.08,
+"e": 434.42,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "right",
-"s": 434.66,
-"e": 434.88,
+"s": 434.42,
+"e": 434.64,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "now?",
-"s": 434.92,
-"e": 435.26,
+"s": 434.68,
+"e": 435.02,
 "sec": "t21",
 "line": "5.01"
 },
 {
 "w": "The",
-"s": 435.76,
-"e": 435.83,
+"s": 435.52,
+"e": 435.59,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "companies",
-"s": 435.83,
-"e": 436.37,
+"s": 435.59,
+"e": 436.13,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "arrived",
-"s": 436.37,
-"e": 436.7,
+"s": 436.13,
+"e": 436.46,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "first,",
-"s": 436.7,
-"e": 437.39,
+"s": 436.46,
+"e": 437.15,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "with",
-"s": 437.53,
-"e": 437.65,
+"s": 437.29,
+"e": 437.41,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "plans.",
-"s": 437.65,
-"e": 438.25,
+"s": 437.41,
+"e": 438.01,
 "sec": "t21",
 "line": "5.02"
 },
 {
 "w": "One",
-"s": 438.79,
-"e": 439.04,
+"s": 438.55,
+"e": 438.8,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "big",
-"s": 439.04,
-"e": 439.27,
+"s": 438.8,
+"e": 439.03,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "lab",
-"s": 439.27,
-"e": 439.58,
+"s": 439.03,
+"e": 439.34,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "has",
-"s": 439.58,
-"e": 439.79,
+"s": 439.34,
+"e": 439.55,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "proposed",
-"s": 439.86,
-"e": 440.33,
+"s": 439.62,
+"e": 440.09,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "a",
-"s": 440.33,
-"e": 440.365,
+"s": 440.09,
+"e": 440.125,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "safety",
-"s": 440.37,
-"e": 440.85,
+"s": 440.13,
+"e": 440.61,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "net",
-"s": 440.85,
-"e": 441.12,
+"s": 440.61,
+"e": 440.88,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "in",
-"s": 441.12,
-"e": 441.32,
+"s": 440.88,
+"e": 441.08,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "steps:",
-"s": 441.32,
-"e": 441.88,
+"s": 441.08,
+"e": 441.64,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "the",
-"s": 442.34,
-"e": 442.385,
+"s": 442.1,
+"e": 442.145,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "higher",
-"s": 442.39,
-"e": 442.76,
+"s": 442.15,
+"e": 442.52,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "unemployment",
-"s": 442.76,
-"e": 443.42,
+"s": 442.52,
+"e": 443.18,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "climbs,",
-"s": 443.48,
+"s": 443.24,
+"e": 443.82,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "the",
+"s": 443.95,
 "e": 444.06,
 "sec": "t21",
 "line": "5.03"
 },
 {
-"w": "the",
-"s": 444.19,
-"e": 444.3,
-"sec": "t21",
-"line": "5.03"
-},
-{
 "w": "more",
-"s": 444.3,
-"e": 444.62,
+"s": 444.06,
+"e": 444.38,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "help",
-"s": 444.62,
-"e": 445.0,
+"s": 444.38,
+"e": 444.76,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "switches",
-"s": 445.0,
-"e": 445.44,
+"s": 444.76,
+"e": 445.2,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "on.",
-"s": 445.44,
-"e": 445.67,
+"s": 445.2,
+"e": 445.43,
 "sec": "t21",
 "line": "5.03"
 },
 {
 "w": "Another",
-"s": 446.12,
-"e": 446.55,
+"s": 445.88,
+"e": 446.31,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "has",
-"s": 446.55,
-"e": 446.71,
+"s": 446.31,
+"e": 446.47,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "suggested",
-"s": 446.71,
-"e": 447.24,
+"s": 446.47,
+"e": 447.0,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "trials",
-"s": 447.28,
-"e": 447.75,
+"s": 447.04,
+"e": 447.51,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "of",
-"s": 447.75,
-"e": 447.86,
+"s": 447.51,
+"e": 447.62,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "a",
-"s": 447.86,
-"e": 447.905,
+"s": 447.62,
+"e": 447.665,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "thirty-two-hour",
-"s": 447.91,
-"e": 448.84,
+"s": 447.67,
+"e": 448.6,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "week",
-"s": 448.84,
-"e": 449.29,
+"s": 448.6,
+"e": 449.05,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "with",
-"s": 449.29,
-"e": 449.45,
+"s": 449.05,
+"e": 449.21,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "no",
-"s": 449.45,
-"e": 449.74,
+"s": 449.21,
+"e": 449.5,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "loss",
-"s": 449.74,
-"e": 450.04,
+"s": 449.5,
+"e": 449.8,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "in",
-"s": 450.04,
-"e": 450.2,
+"s": 449.8,
+"e": 449.96,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "pay.",
-"s": 450.2,
-"e": 450.58,
+"s": 449.96,
+"e": 450.34,
 "sec": "t21",
 "line": "5.04"
 },
 {
 "w": "Both",
-"s": 451.38,
-"e": 451.72,
+"s": 451.14,
+"e": 451.48,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "labs",
-"s": 451.72,
-"e": 452.19,
+"s": 451.48,
+"e": 451.95,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "also",
-"s": 452.23,
-"e": 452.55,
+"s": 451.99,
+"e": 452.31,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "lobby",
-"s": 452.55,
-"e": 452.95,
+"s": 452.31,
+"e": 452.71,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "the",
-"s": 452.95,
-"e": 453.05,
+"s": 452.71,
+"e": 452.81,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "lawmakers",
-"s": 453.05,
-"e": 453.89,
+"s": 452.81,
+"e": 453.65,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "who",
-"s": 453.89,
-"e": 454.01,
+"s": 453.65,
+"e": 453.77,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "would",
-"s": 454.01,
-"e": 454.23,
+"s": 453.77,
+"e": 453.99,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "write",
-"s": 454.23,
-"e": 454.45,
+"s": 453.99,
+"e": 454.21,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "the",
-"s": 454.52,
-"e": 454.58,
+"s": 454.28,
+"e": 454.34,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "rules.",
-"s": 454.58,
-"e": 455.19,
+"s": 454.34,
+"e": 454.95,
 "sec": "t22",
 "line": "5.05"
 },
 {
 "w": "Not",
-"s": 455.64,
-"e": 455.85,
+"s": 455.4,
+"e": 455.61,
 "sec": "t22",
 "line": "5.06"
 },
 {
 "w": "villainy.",
-"s": 455.85,
-"e": 456.56,
+"s": 455.61,
+"e": 456.32,
 "sec": "t22",
 "line": "5.06"
 },
 {
 "w": "Incentives.",
-"s": 457.02,
-"e": 458.01,
+"s": 456.78,
+"e": 457.77,
 "sec": "t22",
 "line": "5.07"
 },
 {
 "w": "And",
-"s": 458.42,
-"e": 458.51,
+"s": 458.18,
+"e": 458.27,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "a",
-"s": 458.51,
-"e": 458.545,
+"s": 458.27,
+"e": 458.305,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "plan",
-"s": 458.55,
-"e": 459.08,
+"s": 458.31,
+"e": 458.84,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "is",
-"s": 459.08,
-"e": 459.27,
+"s": 458.84,
+"e": 459.03,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "not",
-"s": 459.27,
-"e": 459.65,
+"s": 459.03,
+"e": 459.41,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "a",
-"s": 459.65,
-"e": 459.695,
+"s": 459.41,
+"e": 459.455,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "signature.",
-"s": 459.7,
-"e": 460.37,
+"s": 459.46,
+"e": 460.13,
 "sec": "t22",
 "line": "5.08"
 },
 {
 "w": "None",
-"s": 460.74,
-"e": 461.04,
+"s": 460.5,
+"e": 460.8,
 "sec": "t22",
 "line": "5.09"
 },
 {
 "w": "of",
-"s": 461.04,
-"e": 461.17,
+"s": 460.8,
+"e": 460.93,
 "sec": "t22",
 "line": "5.09"
 },
 {
 "w": "this",
-"s": 461.17,
-"e": 461.38,
+"s": 460.93,
+"e": 461.14,
 "sec": "t22",
 "line": "5.09"
 },
 {
 "w": "is",
-"s": 461.38,
-"e": 461.51,
+"s": 461.14,
+"e": 461.27,
 "sec": "t22",
 "line": "5.09"
 },
 {
 "w": "law.",
-"s": 461.51,
-"e": 461.98,
+"s": 461.27,
+"e": 461.74,
 "sec": "t22",
 "line": "5.09"
 },
 {
 "w": "Law",
-"s": 462.79,
-"e": 463.12,
+"s": 462.55,
+"e": 462.88,
 "sec": "t23",
 "line": "5.10"
 },
 {
 "w": "starts",
-"s": 463.12,
-"e": 463.63,
+"s": 462.88,
+"e": 463.39,
 "sec": "t23",
 "line": "5.10"
 },
 {
 "w": "with",
-"s": 463.63,
-"e": 463.81,
+"s": 463.39,
+"e": 463.57,
 "sec": "t23",
 "line": "5.10"
 },
 {
 "w": "a",
-"s": 463.81,
-"e": 463.855,
+"s": 463.57,
+"e": 463.615,
 "sec": "t23",
 "line": "5.10"
 },
 {
 "w": "vote.",
-"s": 463.86,
-"e": 464.39,
+"s": 463.62,
+"e": 464.15,
 "sec": "t23",
 "line": "5.10"
 },
 {
 "w": "In",
-"s": 464.89,
-"e": 464.96,
+"s": 464.65,
+"e": 464.72,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "November,",
-"s": 464.96,
-"e": 465.63,
+"s": 464.72,
+"e": 465.39,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "voters",
-"s": 465.83,
-"e": 466.33,
+"s": 465.59,
+"e": 466.09,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "changed",
-"s": 466.41,
-"e": 466.76,
+"s": 466.17,
+"e": 466.52,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "the",
-"s": 466.81,
-"e": 466.855,
+"s": 466.57,
+"e": 466.615,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "majority",
-"s": 466.86,
-"e": 467.48,
+"s": 466.62,
+"e": 467.24,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "in",
-"s": 467.48,
-"e": 467.64,
+"s": 467.24,
+"e": 467.4,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "both",
-"s": 467.64,
-"e": 468.01,
+"s": 467.4,
+"e": 467.77,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "chambers",
-"s": 468.05,
-"e": 468.46,
+"s": 467.81,
+"e": 468.22,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "of",
-"s": 468.46,
-"e": 468.55,
+"s": 468.22,
+"e": 468.31,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "Congress.",
-"s": 468.55,
-"e": 469.15,
+"s": 468.31,
+"e": 468.91,
 "sec": "t23",
 "line": "5.11"
 },
 {
 "w": "Leaders",
-"s": 469.78,
-"e": 470.18,
+"s": 469.54,
+"e": 469.94,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "of",
-"s": 470.18,
-"e": 470.27,
+"s": 469.94,
+"e": 470.03,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "the",
-"s": 470.27,
-"e": 470.4,
+"s": 470.03,
+"e": 470.16,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "incoming",
-"s": 470.46,
-"e": 470.95,
+"s": 470.22,
+"e": 470.71,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "majority",
-"s": 470.95,
-"e": 471.56,
+"s": 470.71,
+"e": 471.32,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "say",
-"s": 471.56,
-"e": 471.85,
+"s": 471.32,
+"e": 471.61,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "they",
-"s": 471.85,
-"e": 471.97,
+"s": 471.61,
+"e": 471.73,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "want",
-"s": 471.97,
-"e": 472.27,
+"s": 471.73,
+"e": 472.03,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "three",
-"s": 472.27,
-"e": 472.65,
+"s": 472.03,
+"e": 472.41,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "things",
-"s": 472.65,
-"e": 473.07,
+"s": 472.41,
+"e": 472.83,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "in",
-"s": 473.07,
-"e": 473.19,
+"s": 472.83,
+"e": 472.95,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "law.",
-"s": 473.19,
-"e": 473.47,
+"s": 472.95,
+"e": 473.23,
 "sec": "t23",
 "line": "5.12"
 },
 {
 "w": "Independent",
-"s": 474.09,
-"e": 474.67,
+"s": 473.85,
+"e": 474.43,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "tests",
-"s": 474.73,
-"e": 475.15,
+"s": 474.49,
+"e": 474.91,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "of",
-"s": 475.15,
-"e": 475.29,
+"s": 474.91,
+"e": 475.05,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "the",
-"s": 475.29,
-"e": 475.36,
+"s": 475.05,
+"e": 475.12,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "most",
-"s": 475.36,
-"e": 475.73,
+"s": 475.12,
+"e": 475.49,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "powerful",
-"s": 475.79,
-"e": 476.22,
+"s": 475.55,
+"e": 475.98,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "models.",
-"s": 476.22,
-"e": 476.81,
+"s": 475.98,
+"e": 476.57,
 "sec": "t23",
 "line": "5.13"
 },
 {
 "w": "Liability",
-"s": 477.33,
-"e": 478.1,
+"s": 477.09,
+"e": 477.86,
 "sec": "t23",
 "line": "5.14"
 },
 {
 "w": "when",
-"s": 478.1,
-"e": 478.32,
+"s": 477.86,
+"e": 478.08,
 "sec": "t23",
 "line": "5.14"
 },
 {
 "w": "they",
-"s": 478.32,
-"e": 478.43,
+"s": 478.08,
+"e": 478.19,
 "sec": "t23",
 "line": "5.14"
 },
 {
 "w": "do",
-"s": 478.43,
-"e": 478.61,
+"s": 478.19,
+"e": 478.37,
 "sec": "t23",
 "line": "5.14"
 },
 {
 "w": "harm.",
-"s": 478.61,
-"e": 479.14,
+"s": 478.37,
+"e": 478.9,
 "sec": "t23",
 "line": "5.14"
 },
 {
 "w": "And",
-"s": 479.65,
-"e": 479.91,
+"s": 479.41,
+"e": 479.67,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "rules",
-"s": 479.91,
-"e": 480.32,
+"s": 479.67,
+"e": 480.08,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "for",
-"s": 480.32,
-"e": 480.47,
+"s": 480.08,
+"e": 480.23,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "who",
-"s": 480.47,
-"e": 480.74,
+"s": 480.23,
+"e": 480.5,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "pays",
-"s": 480.81,
-"e": 481.07,
+"s": 480.57,
+"e": 480.83,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "the",
-"s": 481.12,
-"e": 481.18,
+"s": 480.88,
+"e": 480.94,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "data",
-"s": 481.18,
-"e": 481.46,
+"s": 480.94,
+"e": 481.22,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "centers'",
-"s": 481.46,
-"e": 481.9,
+"s": 481.22,
+"e": 481.66,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "power",
-"s": 481.97,
-"e": 482.29,
+"s": 481.73,
+"e": 482.05,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "bill.",
-"s": 482.29,
-"e": 482.58,
+"s": 482.05,
+"e": 482.34,
 "sec": "t23",
 "line": "5.15"
 },
 {
 "w": "That",
-"s": 483.15,
-"e": 483.5,
+"s": 482.91,
+"e": 483.26,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "is",
-"s": 483.54,
-"e": 483.67,
+"s": 483.3,
+"e": 483.43,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "what",
-"s": 483.67,
-"e": 483.83,
+"s": 483.43,
+"e": 483.59,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "telling",
-"s": 483.89,
-"e": 484.21,
+"s": 483.65,
+"e": 483.97,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "them",
-"s": 484.21,
-"e": 484.4,
+"s": 483.97,
+"e": 484.16,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "no",
-"s": 484.4,
-"e": 484.72,
+"s": 484.16,
+"e": 484.48,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "looks",
-"s": 484.72,
-"e": 485.17,
+"s": 484.48,
+"e": 484.93,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "like.",
-"s": 485.17,
-"e": 485.52,
+"s": 484.93,
+"e": 485.28,
 "sec": "t23",
 "line": "5.16"
 },
 {
 "w": "And",
-"s": 486.02,
-"e": 486.14,
+"s": 485.78,
+"e": 485.9,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "a",
-"s": 486.14,
-"e": 486.185,
+"s": 485.9,
+"e": 485.945,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "veto",
-"s": 486.19,
-"e": 486.78,
+"s": 485.95,
+"e": 486.54,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "can",
-"s": 486.86,
-"e": 487.0,
+"s": 486.62,
+"e": 486.76,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "stop",
-"s": 487.0,
-"e": 487.39,
+"s": 486.76,
+"e": 487.15,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "all",
-"s": 487.39,
-"e": 487.72,
+"s": 487.15,
+"e": 487.48,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "three.",
-"s": 487.72,
-"e": 488.15,
+"s": 487.48,
+"e": 487.91,
 "sec": "t23",
 "line": "5.17"
 },
 {
 "w": "And",
-"s": 489.04,
-"e": 489.18,
+"s": 488.8,
+"e": 488.94,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "one",
-"s": 489.18,
-"e": 489.44,
+"s": 488.94,
+"e": 489.2,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "page",
-"s": 489.44,
-"e": 489.82,
+"s": 489.2,
+"e": 489.58,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "is",
-"s": 489.82,
-"e": 489.95,
+"s": 489.58,
+"e": 489.71,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "still",
-"s": 489.95,
-"e": 490.33,
+"s": 489.71,
+"e": 490.09,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "blank:",
-"s": 490.33,
-"e": 490.9,
+"s": 490.09,
+"e": 490.66,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "taxes.",
-"s": 491.36,
-"e": 491.98,
+"s": 491.12,
+"e": 491.74,
 "sec": "t24",
 "line": "5.18"
 },
 {
 "w": "Today",
-"s": 492.52,
-"e": 492.97,
+"s": 492.28,
+"e": 492.73,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "the",
-"s": 492.97,
-"e": 493.07,
+"s": 492.73,
+"e": 492.83,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "state",
-"s": 493.07,
-"e": 493.49,
+"s": 492.83,
+"e": 493.25,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "lives",
-"s": 493.54,
-"e": 493.94,
+"s": 493.3,
+"e": 493.7,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "on",
-"s": 493.94,
-"e": 494.14,
+"s": 493.7,
+"e": 493.9,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "your",
-"s": 494.14,
-"e": 494.41,
+"s": 493.9,
+"e": 494.17,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "paycheck.",
-"s": 494.41,
-"e": 495.03,
+"s": 494.17,
+"e": 494.79,
 "sec": "t24",
 "line": "5.19"
 },
 {
 "w": "If",
-"s": 495.49,
-"e": 495.6,
+"s": 495.25,
+"e": 495.36,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "the",
-"s": 495.6,
-"e": 495.68,
+"s": 495.36,
+"e": 495.44,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "work",
-"s": 495.68,
-"e": 496.0,
+"s": 495.44,
+"e": 495.76,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "moves",
-"s": 496.0,
-"e": 496.31,
+"s": 495.76,
+"e": 496.07,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "to",
-"s": 496.31,
-"e": 496.39,
+"s": 496.07,
+"e": 496.15,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "machines,",
-"s": 496.39,
-"e": 497.12,
+"s": 496.15,
+"e": 496.88,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "that",
-"s": 497.26,
-"e": 497.5,
+"s": 497.02,
+"e": 497.26,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "money",
-"s": 497.5,
-"e": 497.78,
+"s": 497.26,
+"e": 497.54,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "has",
-"s": 497.78,
-"e": 497.99,
+"s": 497.54,
+"e": 497.75,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "to",
-"s": 498.03,
-"e": 498.075,
+"s": 497.79,
+"e": 497.835,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "come",
-"s": 498.08,
-"e": 498.39,
+"s": 497.84,
+"e": 498.15,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "from",
-"s": 498.39,
-"e": 498.59,
+"s": 498.15,
+"e": 498.35,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "what",
-"s": 498.59,
-"e": 498.74,
+"s": 498.35,
+"e": 498.5,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "the",
-"s": 498.78,
-"e": 498.825,
+"s": 498.54,
+"e": 498.585,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "machines",
-"s": 498.83,
-"e": 499.43,
+"s": 498.59,
+"e": 499.19,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "earn.",
-"s": 499.52,
-"e": 499.86,
+"s": 499.28,
+"e": 499.62,
 "sec": "t24",
 "line": "5.20"
 },
 {
 "w": "So",
-"s": 500.43,
-"e": 500.65,
+"s": 500.19,
+"e": 500.41,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "far,",
-"s": 500.65,
-"e": 501.07,
+"s": 500.41,
+"e": 500.83,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "that",
-"s": 501.07,
-"e": 501.32,
+"s": 500.83,
+"e": 501.08,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "exists",
-"s": 501.32,
-"e": 501.79,
+"s": 501.08,
+"e": 501.55,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "only",
-"s": 501.86,
-"e": 502.13,
+"s": 501.62,
+"e": 501.89,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "in",
-"s": 502.13,
-"e": 502.26,
+"s": 501.89,
+"e": 502.02,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "proposals.",
-"s": 502.26,
-"e": 502.99,
+"s": 502.02,
+"e": 502.75,
 "sec": "t24",
 "line": "5.21"
 },
 {
 "w": "And",
-"s": 503.44,
-"e": 503.56,
+"s": 503.2,
+"e": 503.32,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "the",
-"s": 503.56,
-"e": 503.63,
+"s": 503.32,
+"e": 503.39,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "moment",
-"s": 503.63,
-"e": 503.99,
+"s": 503.39,
+"e": 503.75,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "to",
-"s": 504.03,
-"e": 504.11,
+"s": 503.79,
+"e": 503.87,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "demand",
-"s": 504.11,
-"e": 504.54,
+"s": 503.87,
+"e": 504.3,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "it",
-"s": 504.54,
-"e": 504.7,
+"s": 504.3,
+"e": 504.46,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "is",
-"s": 504.78,
-"e": 504.93,
+"s": 504.54,
+"e": 504.69,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "now,",
-"s": 504.93,
-"e": 505.44,
+"s": 504.69,
+"e": 505.2,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "while",
-"s": 505.67,
-"e": 505.83,
+"s": 505.43,
+"e": 505.59,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "your",
-"s": 505.83,
-"e": 505.96,
+"s": 505.59,
+"e": 505.72,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "paycheck",
-"s": 505.96,
-"e": 506.53,
+"s": 505.72,
+"e": 506.29,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "still",
-"s": 506.53,
-"e": 506.95,
+"s": 506.29,
+"e": 506.71,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "pays",
-"s": 506.95,
-"e": 507.25,
+"s": 506.71,
+"e": 507.01,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "the",
-"s": 507.28,
-"e": 507.325,
+"s": 507.04,
+"e": 507.085,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "bills,",
-"s": 507.33,
-"e": 507.82,
+"s": 507.09,
+"e": 507.58,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "and",
-"s": 507.92,
-"e": 508.03,
+"s": 507.68,
+"e": 507.79,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "the",
-"s": 508.03,
-"e": 508.1,
+"s": 507.79,
+"e": 507.86,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "state",
-"s": 508.1,
-"e": 508.57,
+"s": 507.86,
+"e": 508.33,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "still",
-"s": 508.57,
-"e": 509.1,
+"s": 508.33,
+"e": 508.86,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "has",
-"s": 509.1,
-"e": 509.33,
+"s": 508.86,
+"e": 509.09,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "to",
-"s": 509.38,
-"e": 509.45,
+"s": 509.14,
+"e": 509.21,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "listen.",
-"s": 509.45,
-"e": 509.88,
+"s": 509.21,
+"e": 509.64,
 "sec": "t24",
 "line": "5.22"
 },
 {
 "w": "Erik",
-"s": 510.52,
-"e": 510.81,
+"s": 510.28,
+"e": 510.57,
 "sec": "t24",
 "line": "5.23"
 },
 {
 "w": "Brynjolfsson",
-"s": 510.88,
-"e": 511.51,
+"s": 510.64,
+"e": 511.27,
 "sec": "t24",
 "line": "5.23"
 },
 {
 "w": "again.",
-"s": 511.51,
-"e": 511.86,
+"s": 511.27,
+"e": 511.62,
 "sec": "t24",
 "line": "5.23"
 },
 {
 "w": "Not",
-"s": 519.29,
-"e": 519.61,
+"s": 518.37,
+"e": 518.69,
 "sec": "t25",
 "line": "5.24"
 },
 {
 "w": "automatically.",
-"s": 519.61,
-"e": 520.52,
+"s": 518.69,
+"e": 519.6,
 "sec": "t25",
 "line": "5.24"
 },
 {
 "w": "It",
-"s": 520.97,
-"e": 521.04,
+"s": 520.05,
+"e": 520.12,
 "sec": "t25",
 "line": "5.25"
 },
 {
 "w": "never",
-"s": 521.12,
-"e": 521.52,
+"s": 520.2,
+"e": 520.6,
 "sec": "t25",
 "line": "5.25"
 },
 {
 "w": "did.",
-"s": 521.52,
-"e": 521.89,
+"s": 520.6,
+"e": 520.97,
 "sec": "t25",
 "line": "5.25"
 },
 {
 "w": "But",
-"s": 523.21,
-"e": 523.38,
+"s": 522.29,
+"e": 522.46,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "maybe",
-"s": 523.38,
-"e": 523.68,
+"s": 522.46,
+"e": 522.76,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "your",
-"s": 523.68,
-"e": 523.87,
+"s": 522.76,
+"e": 522.95,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "doubt",
-"s": 523.87,
-"e": 524.22,
+"s": 522.95,
+"e": 523.3,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "goes",
-"s": 524.22,
-"e": 524.58,
+"s": 523.3,
+"e": 523.66,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "deeper",
-"s": 524.66,
-"e": 525.07,
+"s": 523.74,
+"e": 524.15,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "than",
-"s": 525.07,
-"e": 525.23,
+"s": 524.15,
+"e": 524.31,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "laws",
-"s": 525.23,
-"e": 525.64,
+"s": 524.31,
+"e": 524.72,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "and",
-"s": 525.64,
-"e": 525.76,
+"s": 524.72,
+"e": 524.84,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "taxes.",
-"s": 525.8,
-"e": 526.41,
+"s": 524.88,
+"e": 525.49,
 "sec": "t26",
 "line": "6.01"
 },
 {
 "w": "Maybe",
-"s": 526.98,
-"e": 527.25,
+"s": 526.06,
+"e": 526.33,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "it",
-"s": 527.25,
-"e": 527.37,
+"s": 526.33,
+"e": 526.45,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "isn't",
-"s": 527.49,
-"e": 527.75,
+"s": 526.57,
+"e": 526.83,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "about",
-"s": 527.75,
-"e": 528.0,
+"s": 526.83,
+"e": 527.08,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "the",
-"s": 528.05,
-"e": 528.11,
+"s": 527.13,
+"e": 527.19,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "people",
-"s": 528.11,
-"e": 528.46,
+"s": 527.19,
+"e": 527.54,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "in",
-"s": 528.46,
-"e": 528.57,
+"s": 527.54,
+"e": 527.65,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "power.",
-"s": 528.57,
-"e": 529.08,
+"s": 527.65,
+"e": 528.16,
 "sec": "t26",
 "line": "6.02"
 },
 {
 "w": "It's",
-"s": 529.62,
-"e": 529.74,
+"s": 528.7,
+"e": 528.82,
 "sec": "t26",
 "line": "6.03"
 },
 {
 "w": "about",
-"s": 529.74,
-"e": 530.03,
+"s": 528.82,
+"e": 529.11,
 "sec": "t26",
 "line": "6.03"
 },
 {
 "w": "us.",
-"s": 530.1,
-"e": 530.52,
+"s": 529.18,
+"e": 529.6,
 "sec": "t26",
 "line": "6.03"
 },
 {
 "w": "People",
-"s": 531.14,
-"e": 531.46,
+"s": 530.22,
+"e": 530.54,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "want",
-"s": 531.46,
-"e": 531.65,
+"s": 530.54,
+"e": 530.73,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "to",
-"s": 531.69,
-"e": 531.75,
+"s": 530.77,
+"e": 530.83,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "stand",
-"s": 531.75,
-"e": 532.25,
+"s": 530.83,
+"e": 531.33,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "above",
-"s": 532.25,
-"e": 532.81,
+"s": 531.33,
+"e": 531.89,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "other",
-"s": 532.81,
-"e": 533.04,
+"s": 531.89,
+"e": 532.12,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "people.",
-"s": 533.04,
-"e": 533.46,
+"s": 532.12,
+"e": 532.54,
 "sec": "t26",
 "line": "6.04"
 },
 {
 "w": "Somebody",
-"s": 533.95,
-"e": 534.41,
+"s": 533.03,
+"e": 533.49,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "always",
-"s": 534.52,
-"e": 535.01,
+"s": 533.6,
+"e": 534.09,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "ends",
-"s": 535.01,
-"e": 535.21,
+"s": 534.09,
+"e": 534.29,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "up",
-"s": 535.21,
-"e": 535.34,
+"s": 534.29,
+"e": 534.42,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "on",
-"s": 535.34,
-"e": 535.48,
+"s": 534.42,
+"e": 534.56,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "top.",
-"s": 535.48,
-"e": 535.87,
+"s": 534.56,
+"e": 534.95,
 "sec": "t26",
 "line": "6.05"
 },
 {
 "w": "So",
-"s": 536.45,
-"e": 536.71,
+"s": 535.53,
+"e": 535.79,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "doesn't",
-"s": 536.71,
-"e": 537.18,
+"s": 535.79,
+"e": 536.26,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "the",
-"s": 537.18,
-"e": 537.25,
+"s": 536.26,
+"e": 536.33,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "good",
-"s": 537.25,
-"e": 537.59,
+"s": 536.33,
+"e": 536.67,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "ending",
-"s": 537.59,
-"e": 537.99,
+"s": 536.67,
+"e": 537.07,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "die",
-"s": 537.99,
-"e": 538.31,
+"s": 537.07,
+"e": 537.39,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "right",
-"s": 538.31,
-"e": 538.53,
+"s": 537.39,
+"e": 537.61,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "there?",
-"s": 538.61,
-"e": 538.94,
+"s": 537.69,
+"e": 538.02,
 "sec": "t26",
 "line": "6.06"
 },
 {
 "w": "Part",
-"s": 540.73,
-"e": 540.94,
+"s": 539.81,
+"e": 540.02,
 "sec": "t27",
 "line": "6.07"
 },
 {
 "w": "of",
-"s": 540.94,
-"e": 541.04,
+"s": 540.02,
+"e": 540.12,
 "sec": "t27",
 "line": "6.07"
 },
 {
 "w": "that",
-"s": 541.04,
-"e": 541.25,
+"s": 540.12,
+"e": 540.33,
 "sec": "t27",
 "line": "6.07"
 },
 {
 "w": "is",
-"s": 541.25,
-"e": 541.42,
+"s": 540.33,
+"e": 540.5,
 "sec": "t27",
 "line": "6.07"
 },
 {
 "w": "true.",
-"s": 541.42,
-"e": 541.85,
+"s": 540.5,
+"e": 540.93,
 "sec": "t27",
 "line": "6.07"
 },
 {
 "w": "People",
-"s": 542.28,
-"e": 542.61,
+"s": 541.36,
+"e": 541.69,
 "sec": "t27",
 "line": "6.08"
 },
 {
 "w": "everywhere",
-"s": 542.73,
-"e": 543.28,
+"s": 541.81,
+"e": 542.36,
 "sec": "t27",
 "line": "6.08"
 },
 {
 "w": "hunger",
-"s": 543.28,
-"e": 543.71,
+"s": 542.36,
+"e": 542.79,
 "sec": "t27",
 "line": "6.08"
 },
 {
 "w": "for",
-"s": 543.71,
-"e": 543.88,
+"s": 542.79,
+"e": 542.96,
 "sec": "t27",
 "line": "6.08"
 },
 {
 "w": "status.",
-"s": 543.88,
-"e": 544.48,
+"s": 542.96,
+"e": 543.56,
 "sec": "t27",
 "line": "6.08"
 },
 {
 "w": "Ranks",
-"s": 544.94,
-"e": 545.39,
+"s": 544.02,
+"e": 544.47,
 "sec": "t27",
 "line": "6.09"
 },
 {
 "w": "aren't",
-"s": 545.39,
-"e": 545.69,
+"s": 544.47,
+"e": 544.77,
 "sec": "t27",
 "line": "6.09"
 },
 {
 "w": "going",
-"s": 545.69,
-"e": 545.96,
+"s": 544.77,
+"e": 545.04,
 "sec": "t27",
 "line": "6.09"
 },
 {
 "w": "away.",
-"s": 545.96,
-"e": 546.38,
+"s": 545.04,
+"e": 545.46,
 "sec": "t27",
 "line": "6.09"
 },
 {
 "w": "But",
-"s": 547.01,
-"e": 547.1,
+"s": 546.09,
+"e": 546.18,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "before",
-"s": 547.1,
-"e": 547.48,
+"s": 546.18,
+"e": 546.56,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "farming,",
-"s": 547.48,
-"e": 548.05,
+"s": 546.56,
+"e": 547.13,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "humans",
-"s": 548.05,
-"e": 548.63,
+"s": 547.13,
+"e": 547.71,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "probably",
-"s": 548.75,
-"e": 549.26,
+"s": 547.83,
+"e": 548.34,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "lived",
-"s": 549.26,
-"e": 549.52,
+"s": 548.34,
+"e": 548.6,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "as",
-"s": 549.52,
-"e": 549.67,
+"s": 548.6,
+"e": 548.75,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "equals.",
-"s": 549.73,
-"e": 550.28,
+"s": 548.81,
+"e": 549.36,
 "sec": "t27",
 "line": "6.10"
 },
 {
 "w": "Not",
-"s": 550.82,
-"e": 550.95,
+"s": 549.9,
+"e": 550.03,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "because",
-"s": 551.0,
-"e": 551.26,
+"s": 550.08,
+"e": 550.34,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "nobody",
-"s": 551.26,
-"e": 551.57,
+"s": 550.34,
+"e": 550.65,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "wanted",
-"s": 551.57,
-"e": 551.91,
+"s": 550.65,
+"e": 550.99,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "to",
-"s": 551.95,
-"e": 552.1,
+"s": 551.03,
+"e": 551.18,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "rule.",
-"s": 552.1,
-"e": 552.57,
+"s": 551.18,
+"e": 551.65,
 "sec": "t27",
 "line": "6.11"
 },
 {
 "w": "Because",
-"s": 552.95,
-"e": 553.19,
+"s": 552.03,
+"e": 552.27,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "the",
-"s": 553.19,
-"e": 553.28,
+"s": 552.27,
+"e": 552.36,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "group",
-"s": 553.28,
-"e": 553.73,
+"s": 552.36,
+"e": 552.81,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "wouldn't",
-"s": 553.73,
-"e": 554.14,
+"s": 552.81,
+"e": 553.22,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "allow",
-"s": 554.14,
-"e": 554.59,
+"s": 553.22,
+"e": 553.67,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "it.",
-"s": 554.59,
-"e": 554.77,
+"s": 553.67,
+"e": 553.85,
 "sec": "t27",
 "line": "6.12"
 },
 {
 "w": "The",
-"s": 555.45,
-"e": 555.57,
+"s": 554.53,
+"e": 554.65,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "anthropologist",
-"s": 555.57,
-"e": 556.39,
+"s": 554.65,
+"e": 555.47,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "Christopher",
-"s": 556.44,
-"e": 556.9,
+"s": 555.52,
+"e": 555.98,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "Boehm",
-"s": 556.9,
-"e": 557.37,
+"s": 555.98,
+"e": 556.45,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "compared",
-"s": 557.37,
-"e": 557.95,
+"s": 556.45,
+"e": 557.03,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "dozens",
-"s": 558.0,
-"e": 558.39,
+"s": 557.08,
+"e": 557.47,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "of",
-"s": 558.39,
-"e": 558.47,
+"s": 557.47,
+"e": 557.55,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "societies.",
-"s": 558.47,
-"e": 559.22,
+"s": 557.55,
+"e": 558.3,
 "sec": "t27",
 "line": "6.13"
 },
 {
 "w": "When",
-"s": 559.77,
-"e": 559.88,
+"s": 558.85,
+"e": 558.96,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "somebody",
-"s": 559.88,
-"e": 560.27,
+"s": 558.96,
+"e": 559.35,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "played",
-"s": 560.27,
-"e": 560.62,
+"s": 559.35,
+"e": 559.7,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "the",
-"s": 560.62,
-"e": 560.68,
+"s": 559.7,
+"e": 559.76,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "big",
-"s": 560.68,
-"e": 561.02,
+"s": 559.76,
+"e": 560.1,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "man,",
-"s": 561.02,
-"e": 561.39,
+"s": 560.1,
+"e": 560.47,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "the",
-"s": 561.66,
-"e": 561.76,
+"s": 560.74,
+"e": 560.84,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "others",
-"s": 561.76,
-"e": 562.05,
+"s": 560.84,
+"e": 561.13,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "mocked",
-"s": 562.05,
-"e": 562.51,
+"s": 561.13,
+"e": 561.59,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "him,",
-"s": 562.51,
-"e": 562.81,
+"s": 561.59,
+"e": 561.89,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "ignored",
-"s": 562.81,
-"e": 563.36,
+"s": 561.89,
+"e": 562.44,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "his",
-"s": 563.36,
-"e": 563.56,
+"s": 562.44,
+"e": 562.64,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "orders,",
-"s": 563.56,
-"e": 564.03,
+"s": 562.64,
+"e": 563.11,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "and",
-"s": 564.17,
-"e": 564.33,
+"s": 563.25,
+"e": 563.41,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "punished",
-"s": 564.33,
-"e": 564.86,
+"s": 563.41,
+"e": 563.94,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "him",
-"s": 564.86,
-"e": 565.01,
+"s": 563.94,
+"e": 564.09,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "if",
-"s": 565.01,
-"e": 565.14,
+"s": 564.09,
+"e": 564.22,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "they",
-"s": 565.14,
-"e": 565.25,
+"s": 564.22,
+"e": 564.33,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "had",
-"s": 565.25,
-"e": 565.51,
+"s": 564.33,
+"e": 564.59,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "to.",
-"s": 565.57,
-"e": 565.76,
+"s": 564.65,
+"e": 564.84,
 "sec": "t27",
 "line": "6.14"
 },
 {
 "w": "Wanting",
-"s": 566.56,
-"e": 566.92,
+"s": 565.64,
+"e": 566.0,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "to",
-"s": 566.92,
-"e": 567.03,
+"s": 566.0,
+"e": 566.11,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "be",
-"s": 567.03,
-"e": 567.2,
+"s": 566.11,
+"e": 566.28,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "on",
-"s": 567.2,
-"e": 567.35,
+"s": 566.28,
+"e": 566.43,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "top",
-"s": 567.35,
-"e": 567.7,
+"s": 566.43,
+"e": 566.78,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "is",
-"s": 567.78,
-"e": 567.99,
+"s": 566.86,
+"e": 567.07,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "human.",
-"s": 567.99,
-"e": 568.55,
+"s": 567.07,
+"e": 567.63,
 "sec": "t28",
 "line": "6.15"
 },
 {
 "w": "So",
-"s": 569.03,
-"e": 569.33,
+"s": 568.11,
+"e": 568.41,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "is",
-"s": 569.33,
-"e": 569.48,
+"s": 568.41,
+"e": 568.56,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "cutting",
-"s": 569.55,
-"e": 569.85,
+"s": 568.63,
+"e": 568.93,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "the",
-"s": 569.85,
-"e": 569.93,
+"s": 568.93,
+"e": 569.01,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "top",
-"s": 569.93,
-"e": 570.25,
+"s": 569.01,
+"e": 569.33,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "down",
-"s": 570.25,
-"e": 570.48,
+"s": 569.33,
+"e": 569.56,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "to",
-"s": 570.48,
-"e": 570.58,
+"s": 569.56,
+"e": 569.66,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "size.",
-"s": 570.58,
-"e": 571.09,
+"s": 569.66,
+"e": 570.17,
 "sec": "t28",
 "line": "6.16"
 },
 {
 "w": "So",
-"s": 571.62,
-"e": 571.78,
+"s": 570.7,
+"e": 570.86,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "the",
-"s": 571.78,
-"e": 571.87,
+"s": 570.86,
+"e": 570.95,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "good",
-"s": 571.87,
-"e": 572.13,
+"s": 570.95,
+"e": 571.21,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "future",
-"s": 572.13,
-"e": 572.64,
+"s": 571.21,
+"e": 571.72,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "doesn't",
-"s": 572.64,
-"e": 573.15,
+"s": 571.72,
+"e": 572.23,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "need",
-"s": 573.15,
-"e": 573.4,
+"s": 572.23,
+"e": 572.48,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "a",
-"s": 573.4,
-"e": 573.435,
+"s": 572.48,
+"e": 572.515,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "world",
-"s": 573.44,
-"e": 573.85,
+"s": 572.52,
+"e": 572.93,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "without",
-"s": 573.85,
-"e": 574.18,
+"s": 572.93,
+"e": 573.26,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "ranks.",
-"s": 574.18,
-"e": 574.76,
+"s": 573.26,
+"e": 573.84,
 "sec": "t28",
 "line": "6.17"
 },
 {
 "w": "It",
-"s": 575.16,
-"e": 575.25,
+"s": 574.24,
+"e": 574.33,
 "sec": "t28",
 "line": "6.18"
 },
 {
 "w": "needs",
-"s": 575.25,
-"e": 575.54,
+"s": 574.33,
+"e": 574.62,
 "sec": "t28",
 "line": "6.18"
 },
 {
 "w": "two",
-"s": 575.63,
-"e": 575.87,
+"s": 574.71,
+"e": 574.95,
 "sec": "t28",
 "line": "6.18"
 },
 {
 "w": "things.",
-"s": 575.87,
-"e": 576.35,
+"s": 574.95,
+"e": 575.43,
 "sec": "t28",
 "line": "6.18"
 },
 {
 "w": "A",
-"s": 576.88,
-"e": 576.925,
+"s": 575.96,
+"e": 576.005,
 "sec": "t28",
 "line": "6.19"
 },
 {
 "w": "floor",
-"s": 576.93,
-"e": 577.45,
+"s": 576.01,
+"e": 576.53,
 "sec": "t28",
 "line": "6.19"
 },
 {
 "w": "nobody",
-"s": 577.45,
-"e": 577.95,
+"s": 576.53,
+"e": 577.03,
 "sec": "t28",
 "line": "6.19"
 },
 {
 "w": "falls",
-"s": 577.95,
-"e": 578.37,
+"s": 577.03,
+"e": 577.45,
 "sec": "t28",
 "line": "6.19"
 },
 {
 "w": "through.",
-"s": 578.37,
-"e": 578.75,
+"s": 577.45,
+"e": 577.83,
 "sec": "t28",
 "line": "6.19"
 },
 {
 "w": "And",
-"s": 579.15,
-"e": 579.27,
+"s": 578.23,
+"e": 578.35,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "power",
-"s": 579.37,
-"e": 579.87,
+"s": 578.45,
+"e": 578.95,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "you",
-"s": 579.87,
-"e": 580.01,
+"s": 578.95,
+"e": 579.09,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "can",
-"s": 580.05,
-"e": 580.19,
+"s": 579.13,
+"e": 579.27,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "vote",
-"s": 580.19,
-"e": 580.52,
+"s": 579.27,
+"e": 579.6,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "out.",
-"s": 580.52,
-"e": 580.87,
+"s": 579.6,
+"e": 579.95,
 "sec": "t28",
 "line": "6.20"
 },
 {
 "w": "Go",
-"s": 582.22,
-"e": 582.42,
+"s": 581.3,
+"e": 581.5,
 "sec": "t29",
 "line": "S.01"
 },
 {
 "w": "back",
-"s": 582.42,
-"e": 582.64,
+"s": 581.5,
+"e": 581.72,
 "sec": "t29",
 "line": "S.01"
 },
 {
 "w": "to",
-"s": 582.69,
-"e": 582.76,
+"s": 581.77,
+"e": 581.84,
 "sec": "t29",
 "line": "S.01"
 },
 {
 "w": "that",
-"s": 582.76,
-"e": 582.91,
+"s": 581.84,
+"e": 581.99,
 "sec": "t29",
 "line": "S.01"
 },
 {
 "w": "street.",
-"s": 582.96,
-"e": 583.49,
+"s": 582.04,
+"e": 582.57,
 "sec": "t29",
 "line": "S.01"
 },
 {
 "w": "Twenty",
-"s": 584.04,
-"e": 584.36,
+"s": 583.12,
+"e": 583.44,
 "sec": "t29",
 "line": "S.02"
 },
 {
 "w": "fifty,",
-"s": 584.36,
-"e": 584.87,
+"s": 583.44,
+"e": 583.95,
 "sec": "t29",
 "line": "S.02"
 },
 {
 "w": "the",
-"s": 585.49,
-"e": 585.59,
+"s": 584.57,
+"e": 584.67,
 "sec": "t29",
 "line": "S.02"
 },
 {
 "w": "good",
-"s": 585.59,
-"e": 585.79,
+"s": 584.67,
+"e": 584.87,
 "sec": "t29",
 "line": "S.02"
 },
 {
 "w": "version.",
-"s": 585.79,
-"e": 586.26,
+"s": 584.87,
+"e": 585.34,
 "sec": "t29",
 "line": "S.02"
 },
 {
 "w": "The",
-"s": 586.75,
-"e": 586.84,
+"s": 585.83,
+"e": 585.92,
 "sec": "t29",
 "line": "S.03"
 },
 {
 "w": "quiet",
-"s": 586.84,
-"e": 587.31,
+"s": 585.92,
+"e": 586.39,
 "sec": "t29",
 "line": "S.03"
 },
 {
 "w": "Monday.",
-"s": 587.31,
-"e": 587.8,
+"s": 586.39,
+"e": 586.88,
 "sec": "t29",
 "line": "S.03"
 },
 {
 "w": "Now",
-"s": 588.35,
-"e": 588.52,
+"s": 587.43,
+"e": 587.6,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "you",
-"s": 588.52,
-"e": 588.71,
+"s": 587.6,
+"e": 587.79,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "can",
-"s": 588.75,
-"e": 588.87,
+"s": 587.83,
+"e": 587.95,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "see",
-"s": 588.87,
-"e": 589.14,
+"s": 587.95,
+"e": 588.22,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "what",
-"s": 589.14,
-"e": 589.31,
+"s": 588.22,
+"e": 588.39,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "it",
-"s": 589.31,
-"e": 589.41,
+"s": 588.39,
+"e": 588.49,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "stands",
-"s": 589.41,
-"e": 589.89,
+"s": 588.49,
+"e": 588.97,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "on.",
-"s": 589.89,
-"e": 590.14,
+"s": 588.97,
+"e": 589.22,
 "sec": "t29",
 "line": "S.04"
 },
 {
 "w": "Not",
-"s": 590.54,
-"e": 590.77,
+"s": 589.62,
+"e": 589.85,
 "sec": "t29",
 "line": "S.05"
 },
 {
 "w": "generosity.",
-"s": 590.82,
-"e": 591.68,
+"s": 589.9,
+"e": 590.76,
 "sec": "t29",
 "line": "S.05"
 },
 {
 "w": "Paper.",
-"s": 592.08,
-"e": 592.53,
+"s": 591.16,
+"e": 591.61,
 "sec": "t29",
 "line": "S.06"
 },
 {
 "w": "A",
-"s": 593.98,
-"e": 594.05,
+"s": 593.06,
+"e": 593.13,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "deal,",
-"s": 594.05,
-"e": 594.52,
+"s": 593.13,
+"e": 593.6,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "signed",
-"s": 594.71,
-"e": 595.15,
+"s": 593.79,
+"e": 594.23,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "while",
-"s": 595.15,
-"e": 595.41,
+"s": 594.23,
+"e": 594.49,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "work",
-"s": 595.41,
-"e": 595.78,
+"s": 594.49,
+"e": 594.86,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "was",
-"s": 595.78,
-"e": 595.87,
+"s": 594.86,
+"e": 594.95,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "still",
-"s": 595.87,
-"e": 596.19,
+"s": 594.95,
+"e": 595.27,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "needed.",
-"s": 596.19,
-"e": 596.6,
+"s": 595.27,
+"e": 595.68,
 "sec": "t29",
 "line": "S.07"
 },
 {
 "w": "A",
-"s": 597.01,
-"e": 597.055,
+"s": 596.09,
+"e": 596.135,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "tax,",
-"s": 597.06,
-"e": 597.66,
+"s": 596.14,
+"e": 596.74,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "rewritten",
-"s": 597.85,
-"e": 598.46,
+"s": 596.93,
+"e": 597.54,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "while",
-"s": 598.46,
-"e": 598.69,
+"s": 597.54,
+"e": 597.77,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "paychecks",
-"s": 598.77,
-"e": 599.34,
+"s": 597.85,
+"e": 598.42,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "still",
-"s": 599.34,
-"e": 599.61,
+"s": 598.42,
+"e": 598.69,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "paid",
-"s": 599.61,
-"e": 599.92,
+"s": 598.69,
+"e": 599.0,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "for",
-"s": 599.92,
-"e": 600.03,
+"s": 599.0,
+"e": 599.11,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "the",
-"s": 600.03,
-"e": 600.13,
+"s": 599.11,
+"e": 599.21,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "state.",
-"s": 600.13,
-"e": 600.59,
+"s": 599.21,
+"e": 599.67,
 "sec": "t29",
 "line": "S.08"
 },
 {
 "w": "A",
-"s": 600.94,
-"e": 600.975,
+"s": 600.02,
+"e": 600.055,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "law,",
-"s": 600.98,
-"e": 601.49,
+"s": 600.06,
+"e": 600.57,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "passed",
-"s": 601.75,
-"e": 602.17,
+"s": 600.83,
+"e": 601.25,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "while",
-"s": 602.17,
-"e": 602.41,
+"s": 601.25,
+"e": 601.49,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "votes",
-"s": 602.41,
-"e": 602.83,
+"s": 601.49,
+"e": 601.91,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "could",
-"s": 602.83,
-"e": 602.98,
+"s": 601.91,
+"e": 602.06,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "still",
-"s": 602.98,
-"e": 603.27,
+"s": 602.06,
+"e": 602.35,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "force",
-"s": 603.27,
-"e": 603.7,
+"s": 602.35,
+"e": 602.78,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "it.",
-"s": 603.7,
-"e": 603.88,
+"s": 602.78,
+"e": 602.96,
 "sec": "t29",
 "line": "S.09"
 },
 {
 "w": "And",
-"s": 604.29,
-"e": 604.39,
+"s": 603.37,
+"e": 603.47,
 "sec": "t29",
 "line": "S.10"
 },
 {
 "w": "the",
-"s": 604.39,
-"e": 604.46,
+"s": 603.47,
+"e": 603.54,
 "sec": "t29",
 "line": "S.10"
 },
 {
 "w": "people",
-"s": 604.46,
-"e": 604.78,
+"s": 603.54,
+"e": 603.86,
 "sec": "t29",
 "line": "S.10"
 },
 {
 "w": "in",
-"s": 604.78,
-"e": 604.9,
+"s": 603.86,
+"e": 603.98,
 "sec": "t29",
 "line": "S.10"
 },
 {
 "w": "power?",
-"s": 604.9,
-"e": 605.32,
+"s": 603.98,
+"e": 604.4,
 "sec": "t29",
 "line": "S.10"
 },
 {
 "w": "They",
-"s": 605.74,
-"e": 605.84,
+"s": 604.82,
+"e": 604.92,
 "sec": "t29",
 "line": "S.11"
 },
 {
 "w": "didn't",
-"s": 605.84,
-"e": 606.05,
+"s": 604.92,
+"e": 605.13,
 "sec": "t29",
 "line": "S.11"
 },
 {
 "w": "let",
-"s": 606.05,
-"e": 606.21,
+"s": 605.13,
+"e": 605.29,
 "sec": "t29",
 "line": "S.11"
 },
 {
 "w": "it",
-"s": 606.21,
-"e": 606.28,
+"s": 605.29,
+"e": 605.36,
 "sec": "t29",
 "line": "S.11"
 },
 {
 "w": "happen.",
-"s": 606.28,
-"e": 606.75,
+"s": 605.36,
+"e": 605.83,
 "sec": "t29",
 "line": "S.11"
 },
 {
 "w": "They",
-"s": 607.2,
-"e": 607.29,
+"s": 606.28,
+"e": 606.37,
 "sec": "t29",
 "line": "S.12"
 },
 {
 "w": "signed.",
-"s": 607.29,
-"e": 607.9,
+"s": 606.37,
+"e": 606.98,
 "sec": "t29",
 "line": "S.12"
 },
 {
 "w": "Today,",
-"s": 608.75,
-"e": 609.3,
+"s": 607.83,
+"e": 608.38,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "only",
-"s": 609.39,
-"e": 609.8,
+"s": 608.47,
+"e": 608.88,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "the",
-"s": 609.8,
-"e": 609.88,
+"s": 608.88,
+"e": 608.96,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "first",
-"s": 609.88,
-"e": 610.27,
+"s": 608.96,
+"e": 609.35,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "pages",
-"s": 610.4,
-"e": 610.77,
+"s": 609.48,
+"e": 609.85,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "exist.",
-"s": 610.77,
-"e": 611.34,
+"s": 609.85,
+"e": 610.42,
 "sec": "t30",
 "line": "S.13"
 },
 {
 "w": "A",
-"s": 611.71,
-"e": 611.755,
+"s": 610.79,
+"e": 610.835,
 "sec": "t30",
 "line": "S.14"
 },
 {
 "w": "few",
-"s": 611.76,
-"e": 611.98,
+"s": 610.84,
+"e": 611.06,
 "sec": "t30",
 "line": "S.14"
 },
 {
 "w": "contracts.",
-"s": 612.02,
-"e": 612.67,
+"s": 611.1,
+"e": 611.75,
 "sec": "t30",
 "line": "S.14"
 },
 {
 "w": "A",
-"s": 613.05,
-"e": 613.095,
+"s": 612.13,
+"e": 612.175,
 "sec": "t30",
 "line": "S.15"
 },
 {
 "w": "few",
-"s": 613.1,
-"e": 613.36,
+"s": 612.18,
+"e": 612.44,
 "sec": "t30",
 "line": "S.15"
 },
 {
 "w": "state",
-"s": 613.36,
-"e": 613.83,
+"s": 612.44,
+"e": 612.91,
 "sec": "t30",
 "line": "S.15"
 },
 {
 "w": "laws.",
-"s": 613.83,
-"e": 614.23,
+"s": 612.91,
+"e": 613.31,
 "sec": "t30",
 "line": "S.15"
 },
 {
 "w": "The",
-"s": 614.71,
-"e": 614.78,
+"s": 613.79,
+"e": 613.86,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "rest",
-"s": 614.78,
-"e": 615.19,
+"s": 613.86,
+"e": 614.27,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "is",
-"s": 615.19,
-"e": 615.38,
+"s": 614.27,
+"e": 614.46,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "up",
-"s": 615.38,
-"e": 615.5,
+"s": 614.46,
+"e": 614.58,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "to",
-"s": 615.5,
-"e": 615.61,
+"s": 614.58,
+"e": 614.69,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "lawmakers,",
-"s": 615.61,
-"e": 616.43,
+"s": 614.69,
+"e": 615.51,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "to",
-"s": 616.62,
-"e": 616.68,
+"s": 615.7,
+"e": 615.76,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "companies,",
-"s": 616.68,
-"e": 617.41,
+"s": 615.76,
+"e": 616.49,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "and",
-"s": 617.67,
-"e": 617.81,
+"s": 616.75,
+"e": 616.89,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "to",
-"s": 617.85,
-"e": 617.92,
+"s": 616.93,
+"e": 617.0,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "you.",
-"s": 617.92,
-"e": 618.29,
+"s": 617.0,
+"e": 617.37,
 "sec": "t30",
 "line": "S.16"
 },
 {
 "w": "The",
-"s": 618.9,
-"e": 618.96,
+"s": 617.98,
+"e": 618.04,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "next",
-"s": 618.96,
-"e": 619.23,
+"s": 618.04,
+"e": 618.31,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "time",
-"s": 619.23,
-"e": 619.49,
+"s": 618.31,
+"e": 618.57,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "somebody",
-"s": 619.49,
-"e": 619.89,
+"s": 618.57,
+"e": 618.97,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "promises",
-"s": 619.89,
-"e": 620.55,
+"s": 618.97,
+"e": 619.63,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "you",
-"s": 620.55,
-"e": 620.74,
+"s": 619.63,
+"e": 619.82,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "that",
-"s": 620.74,
-"e": 620.93,
+"s": 619.82,
+"e": 620.01,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "artificial",
-"s": 621.0,
-"e": 621.57,
+"s": 620.08,
+"e": 620.65,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "intelligence",
-"s": 621.57,
-"e": 622.25,
+"s": 620.65,
+"e": 621.33,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "will",
-"s": 622.25,
-"e": 622.41,
+"s": 621.33,
+"e": 621.49,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "make",
-"s": 622.41,
-"e": 622.66,
+"s": 621.49,
+"e": 621.74,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "everyone",
-"s": 622.77,
-"e": 623.28,
+"s": 621.85,
+"e": 622.36,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "rich,",
-"s": 623.28,
-"e": 623.78,
+"s": 622.36,
+"e": 622.86,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "ask",
-"s": 624.28,
-"e": 624.57,
+"s": 623.36,
+"e": 623.65,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "one",
-"s": 624.57,
-"e": 624.82,
+"s": 623.65,
+"e": 623.9,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "question.",
-"s": 624.82,
-"e": 625.36,
+"s": 623.9,
+"e": 624.44,
 "sec": "t30",
 "line": "S.17"
 },
 {
 "w": "Is",
-"s": 626.0,
-"e": 626.13,
+"s": 625.08,
+"e": 625.21,
 "sec": "t30",
 "line": "S.18"
 },
 {
 "w": "it",
-"s": 626.13,
-"e": 626.24,
+"s": 625.21,
+"e": 625.32,
 "sec": "t30",
 "line": "S.18"
 },
 {
 "w": "in",
-"s": 626.24,
-"e": 626.35,
+"s": 625.32,
+"e": 625.43,
 "sec": "t30",
 "line": "S.18"
 },
 {
 "w": "writing?",
-"s": 626.35,
-"e": 626.96,
+"s": 625.43,
+"e": 626.04,
 "sec": "t30",
 "line": "S.18"
 },
 {
 "w": "They",
-"s": 627.83,
-"e": 627.97,
+"s": 626.91,
+"e": 627.05,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "never",
-"s": 627.97,
-"e": 628.27,
+"s": 627.05,
+"e": 627.35,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "shared",
-"s": 628.27,
-"e": 628.82,
+"s": 627.35,
+"e": 627.9,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "because",
-"s": 628.82,
-"e": 629.22,
+"s": 627.9,
+"e": 628.3,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "they",
-"s": 629.22,
-"e": 629.33,
+"s": 628.3,
+"e": 628.41,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "were",
-"s": 629.33,
-"e": 629.49,
+"s": 628.41,
+"e": 628.57,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "kind.",
-"s": 629.49,
-"e": 630.08,
+"s": 628.57,
+"e": 629.16,
 "sec": "t31",
 "line": "S.19"
 },
 {
 "w": "They",
-"s": 630.58,
-"e": 630.69,
+"s": 629.66,
+"e": 629.77,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "shared",
-"s": 630.69,
-"e": 631.31,
+"s": 629.77,
+"e": 630.39,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "because",
-"s": 631.31,
-"e": 631.69,
+"s": 630.39,
+"e": 630.77,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "they",
-"s": 631.69,
-"e": 631.83,
+"s": 630.77,
+"e": 630.91,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "needed",
-"s": 631.83,
-"e": 632.32,
+"s": 630.91,
+"e": 631.4,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "us.",
-"s": 632.32,
-"e": 632.65,
+"s": 631.4,
+"e": 631.73,
 "sec": "t31",
 "line": "S.20"
 },
 {
 "w": "And",
-"s": 633.17,
-"e": 633.29,
+"s": 632.25,
+"e": 632.37,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "right",
-"s": 633.29,
-"e": 633.49,
+"s": 632.37,
+"e": 632.57,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "now,",
-"s": 633.49,
-"e": 633.89,
+"s": 632.57,
+"e": 632.97,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "they",
-"s": 634.2,
-"e": 634.29,
+"s": 633.28,
+"e": 633.37,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "still",
-"s": 634.29,
-"e": 634.72,
+"s": 633.37,
+"e": 633.8,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "do.",
-"s": 634.72,
-"e": 635.03,
+"s": 633.8,
+"e": 634.11,
 "sec": "t31",
 "line": "S.21"
 },
 {
 "w": "This",
-"s": 635.83,
-"e": 636.08,
+"s": 634.91,
+"e": 635.16,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "channel",
-"s": 636.08,
-"e": 636.42,
+"s": 635.16,
+"e": 635.5,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "exists",
-"s": 636.42,
-"e": 637.06,
+"s": 635.5,
+"e": 636.14,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "so",
-"s": 637.06,
-"e": 637.25,
+"s": 636.14,
+"e": 636.33,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "that",
-"s": 637.25,
-"e": 637.38,
+"s": 636.33,
+"e": 636.46,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "superintelligence",
-"s": 637.43,
-"e": 638.45,
+"s": 636.51,
+"e": 637.53,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "goes",
-"s": 638.45,
-"e": 638.73,
+"s": 637.53,
+"e": 637.81,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "well",
-"s": 638.73,
-"e": 638.95,
+"s": 637.81,
+"e": 638.03,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "for",
-"s": 638.95,
-"e": 639.14,
+"s": 638.03,
+"e": 638.22,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "everybody,",
-"s": 639.28,
-"e": 639.88,
+"s": 638.36,
+"e": 638.96,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "on",
-"s": 640.19,
-"e": 640.33,
+"s": 639.27,
+"e": 639.41,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "every",
-"s": 640.45,
-"e": 640.79,
+"s": 639.53,
+"e": 639.87,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "street.",
-"s": 640.79,
-"e": 641.3,
+"s": 639.87,
+"e": 640.38,
 "sec": "t32",
 "line": "S.22"
 },
 {
 "w": "Want",
-"s": 641.79,
-"e": 641.97,
+"s": 640.87,
+"e": 641.05,
 "sec": "t32",
 "line": "S.23"
 },
 {
 "w": "that",
-"s": 641.97,
-"e": 642.13,
+"s": 641.05,
+"e": 641.21,
 "sec": "t32",
 "line": "S.23"
 },
 {
 "w": "too?",
-"s": 642.18,
-"e": 642.47,
+"s": 641.26,
+"e": 641.55,
 "sec": "t32",
 "line": "S.23"
 },
 {
 "w": "Then",
-"s": 642.87,
-"e": 643.02,
+"s": 641.95,
+"e": 642.1,
 "sec": "t32",
 "line": "S.24"
 },
 {
 "w": "subscribe.",
-"s": 643.02,
-"e": 643.73,
+"s": 642.1,
+"e": 642.81,
 "sec": "t32",
 "line": "S.24"
 },
 {
 "w": "Want",
-"s": 644.54,
-"e": 644.75,
+"s": 643.62,
+"e": 643.83,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "to",
-"s": 644.75,
-"e": 644.83,
+"s": 643.83,
+"e": 643.91,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "learn",
-"s": 644.83,
-"e": 645.08,
+"s": 643.91,
+"e": 644.16,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "how",
-"s": 645.08,
-"e": 645.28,
+"s": 644.16,
+"e": 644.36,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "films",
-"s": 645.28,
-"e": 645.7,
+"s": 644.36,
+"e": 644.78,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "like",
-"s": 645.7,
-"e": 645.86,
+"s": 644.78,
+"e": 644.94,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "this",
-"s": 645.86,
-"e": 646.08,
+"s": 644.94,
+"e": 645.16,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "are",
-"s": 646.08,
-"e": 646.17,
+"s": 645.16,
+"e": 645.25,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "made?",
-"s": 646.17,
-"e": 646.54,
+"s": 645.25,
+"e": 645.62,
 "sec": "t33",
 "line": "S.25"
 },
 {
 "w": "I",
-"s": 647.09,
-"e": 647.135,
+"s": 646.17,
+"e": 646.215,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "will",
-"s": 647.14,
-"e": 647.3,
+"s": 646.22,
+"e": 646.38,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "share",
-"s": 647.3,
-"e": 647.54,
+"s": 646.38,
+"e": 646.62,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "my",
-"s": 647.54,
-"e": 647.68,
+"s": 646.62,
+"e": 646.76,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "knowledge",
-"s": 647.68,
-"e": 648.08,
+"s": 646.76,
+"e": 647.16,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "soon.",
-"s": 648.08,
-"e": 648.53,
+"s": 647.16,
+"e": 647.61,
 "sec": "t33",
 "line": "S.26"
 },
 {
 "w": "The",
-"s": 648.92,
-"e": 648.965,
+"s": 648.0,
+"e": 648.045,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "waitlist",
-"s": 648.97,
-"e": 649.53,
+"s": 648.05,
+"e": 648.61,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "is",
-"s": 649.53,
-"e": 649.67,
+"s": 648.61,
+"e": 648.75,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "in",
-"s": 649.67,
-"e": 649.76,
+"s": 648.75,
+"e": 648.84,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "the",
-"s": 649.76,
-"e": 649.83,
+"s": 648.84,
+"e": 648.91,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "pinned",
-"s": 649.83,
-"e": 650.18,
+"s": 648.91,
+"e": 649.26,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "comment.",
-"s": 650.18,
-"e": 650.79,
+"s": 649.26,
+"e": 649.87,
 "sec": "t33",
 "line": "S.27"
 },
 {
 "w": "On",
-"s": 652.46,
-"e": 652.61,
+"s": 651.54,
+"e": 651.69,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "that",
-"s": 652.61,
-"e": 652.82,
+"s": 651.69,
+"e": 651.9,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "street,",
-"s": 652.82,
-"e": 653.43,
+"s": 651.9,
+"e": 652.51,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "your",
-"s": 653.57,
-"e": 653.75,
+"s": 652.65,
+"e": 652.83,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "granddaughter",
-"s": 653.75,
-"e": 654.38,
+"s": 652.83,
+"e": 653.46,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "will",
-"s": 654.38,
-"e": 654.62,
+"s": 653.46,
+"e": 653.7,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "ask",
-"s": 654.62,
-"e": 655.01,
+"s": 653.7,
+"e": 654.09,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "who",
-"s": 655.01,
-"e": 655.19,
+"s": 654.09,
+"e": 654.27,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "gave",
-"s": 655.19,
-"e": 655.49,
+"s": 654.27,
+"e": 654.57,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "you",
-"s": 655.49,
-"e": 655.64,
+"s": 654.57,
+"e": 654.72,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "all",
-"s": 655.64,
-"e": 655.84,
+"s": 654.72,
+"e": 654.92,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "this.",
-"s": 655.84,
-"e": 656.23,
+"s": 654.92,
+"e": 655.31,
 "sec": "t34",
 "line": "S.28"
 },
 {
 "w": "Tell",
-"s": 656.66,
-"e": 656.84,
+"s": 655.74,
+"e": 655.92,
 "sec": "t34",
 "line": "S.29"
 },
 {
 "w": "her",
-"s": 656.84,
-"e": 656.98,
+"s": 655.92,
+"e": 656.06,
 "sec": "t34",
 "line": "S.29"
 },
 {
 "w": "the",
-"s": 656.98,
-"e": 657.09,
+"s": 656.06,
+"e": 656.17,
 "sec": "t34",
 "line": "S.29"
 },
 {
 "w": "truth.",
-"s": 657.09,
-"e": 657.53,
+"s": 656.17,
+"e": 656.61,
 "sec": "t34",
 "line": "S.29"
 },
 {
 "w": "Nobody",
-"s": 658.03,
-"e": 658.51,
+"s": 657.11,
+"e": 657.59,
 "sec": "t34",
 "line": "S.30"
 },
 {
 "w": "did.",
-"s": 658.51,
-"e": 658.79,
+"s": 657.59,
+"e": 657.87,
 "sec": "t34",
 "line": "S.30"
 },
 {
 "w": "We",
-"s": 659.24,
-"e": 659.39,
+"s": 658.32,
+"e": 658.47,
 "sec": "t34",
 "line": "S.31"
 },
 {
 "w": "were",
-"s": 659.39,
-"e": 659.52,
+"s": 658.47,
+"e": 658.6,
 "sec": "t34",
 "line": "S.31"
 },
 {
 "w": "needed.",
-"s": 659.52,
-"e": 660.11,
+"s": 658.6,
+"e": 659.19,
 "sec": "t34",
 "line": "S.31"
 },
 {
 "w": "And",
-"s": 660.5,
-"e": 660.64,
+"s": 659.58,
+"e": 659.72,
 "sec": "t34",
 "line": "S.32"
 },
 {
 "w": "we",
-"s": 660.64,
-"e": 660.74,
+"s": 659.72,
+"e": 659.82,
 "sec": "t34",
 "line": "S.32"
 },
 {
 "w": "got",
-"s": 660.74,
-"e": 661.0,
+"s": 659.82,
+"e": 660.08,
 "sec": "t34",
 "line": "S.32"
 },
 {
 "w": "it",
-"s": 661.0,
-"e": 661.14,
+"s": 660.08,
+"e": 660.22,
 "sec": "t34",
 "line": "S.32"
 },
 {
 "w": "in",
-"s": 661.14,
-"e": 661.33,
+"s": 660.22,
+"e": 660.41,
 "sec": "t34",
 "line": "S.32"
 },
 {
 "w": "writing.",
-"s": 661.33,
-"e": 661.85,
+"s": 660.41,
+"e": 660.93,
 "sec": "t34",
 "line": "S.32"
 }

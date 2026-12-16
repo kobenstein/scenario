@@ -6,7 +6,7 @@ What would it take for A.I. to make life better for everyone, not just for the p
 
 Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, which had no editorial input. Anthropic's own policy proposal and lobbying appear in this film. The good 2050 is a scenario, not a forecast. Facts as of Dec 16, 2026.
 
-Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Quotes shown on screen are credited below. Sources are listed below. Spotted an error? Mention it in the comments.
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
 
 CHAPTERS
 0:00 Power in 2050, if we get AI right
@@ -15,10 +15,16 @@ CHAPTERS
 3:58 The leverage, tested
 5:26 A deadline with no date
 7:12 Who sits at the table
-8:43 Somebody always ends up on top?
-9:42 The good 2050 stands on paper
+8:42 Somebody always ends up on top?
+9:41 The good 2050 stands on paper
 
 A deal, a tax or a law: which would you fight for first? Tell us below.
+
+ORIGINAL FOOTAGE (marked in the film, nothing in it is generated)
+• Jan Kulveit, Charles University, Prague, HAAISS 2025: https://youtu.be/ulkUIU-Dkkw?t=430
+• Geoffrey Hinton, Nobel laureate, with Sinead Bovell: https://youtu.be/KPELRl6y7vY?t=3283
+• Erik Brynjolfsson, Stanford, Revelio Labs: https://youtu.be/eDctSfipdDE?t=1395
+• Erik Brynjolfsson, Stanford, Revelio Labs: https://youtu.be/eDctSfipdDE?t=3016
 
 SOURCES
 
@@ -61,10 +67,5 @@ On top
 
 The first pages
 • New York RAISE Act: https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models
-
-QUOTES (shown on screen)
-• Jan Kulveit, Charles University, Prague: https://www.youtube.com/watch?v=ulkUIU-Dkkw
-• Geoffrey Hinton, Nobel laureate, with Sinead Bovell: https://www.youtube.com/watch?v=KPELRl6y7vY
-• Erik Brynjolfsson, Stanford, Revelio Labs: https://www.youtube.com/watch?v=eDctSfipdDE
 
 #AI #future #2050

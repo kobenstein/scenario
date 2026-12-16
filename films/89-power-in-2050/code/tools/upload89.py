@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Film 89 upload to The Good Takeoff (skill good-takeoff-upload §1-2).
-usage (from code/tools; env YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN):
-  upload89.py check                     channel id + is the slot 2026-12-24T16:00:00Z (17:00 Wien) still free? (other films that day are listed)
+usage (from code/tools; env YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN; env PUBLISH (default 2026-12-24T16:00:00Z), PLACEHOLDER (video ids that may
+hold the slot: V2 16.12. went up while V1 ZkOebuyimiY still held 2026-12-22T16:00:00Z), UPLOAD_LOG):
+  upload89.py check                     channel id + is the slot PUBLISH (17:00 Wien) still free? (other films that day are listed)
   upload89.py upload MASTER DESC.txt    resumable upload in 32 MB parts, private + publishAt; prints the video id; log -> upload.log
   upload89.py thumb ID IMAGE            thumbnails/set
   upload89.py captions ID SRT           captions.insert (needs youtube.force-ssl; 403 with scope youtube only)
   upload89.py show ID                   status / snippet / fileDetails of the video
+  upload89.py unschedule ID             V2 16.12.: take publishAt off (the video stays PRIVATE, nothing is deleted)
+  upload89.py swap PLAYLIST OLD NEW     V2 16.12.: NEW takes OLD's place in the playlist (insert at OLD's position, then OLD's item is removed)
 """
 import json, os, sys, time, urllib.request, urllib.error
 from yt import token, get
 
 CHANNEL = 'UCozIWUuVxpyDVkNUXaOqPFg'
-PUBLISH = '2026-12-24T16:00:00Z'
-DAY = '2026-12-24'
+PUBLISH = os.environ.get('PUBLISH', '2026-12-24T16:00:00Z')
+DAY = PUBLISH[:10]
+PLACEHOLDER = set(filter(None, os.environ.get('PLACEHOLDER', '').split(',')))
 TITLE = 'Power in 2050 If We Get AI Right'
 API = 'https://youtube.googleapis.com'
 LOG = os.environ.get('UPLOAD_LOG', '/home/user/f89build/upload.log')
@@ -51,7 +55,7 @@ def check():
     for r in rows: print(' ', *r)
     day = [r for r in rows if r[0].startswith(DAY)]
     if day: log('INFO other films on', DAY, day)
-    taken = [r for r in rows if r[0].startswith(PUBLISH[:14])]   # 2026-12-24T16: = 17:00 Wien
+    taken = [r for r in rows if r[0].startswith(PUBLISH[:14]) and r[1] not in PLACEHOLDER]   # 2026-12-24T16: = 17:00 Wien
     if taken: log('SLOT', PUBLISH, 'TAKEN:', taken); sys.exit(2)
     log('SLOT', PUBLISH, 'free')
 
@@ -67,7 +71,7 @@ def upload(path, desc_path):
     desc = open(desc_path, encoding='utf-8').read().rstrip('\n')
     t = token()
     if not channel_ok(t): sys.exit('STOP: wrong channel')
-    rows = scheduled(t); taken = [r for r in rows if r[0].startswith(PUBLISH[:14])]
+    rows = scheduled(t); taken = [r for r in rows if r[0].startswith(PUBLISH[:14]) and r[1] not in PLACEHOLDER]
     if taken: log('SLOT', PUBLISH, 'TAKEN, no upload:', taken); sys.exit(2)
     log('SLOT', PUBLISH, 'free; other films on', DAY, [r for r in rows if r[0].startswith(DAY)])
     log('upload', path, size, 'bytes', 'publishAt', PUBLISH)
@@ -127,8 +131,44 @@ def show(vid):
                           'duration': v['contentDetails'].get('duration'), 'file': v.get('fileDetails', {}), 'processing': v.get('processingDetails', {})}, indent=1))
 
 
+def call(t, method, path, body=None):
+    req = urllib.request.Request(API + '/youtube/v3/' + path, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                 headers={'Authorization': 'Bearer ' + t, 'Content-Type': 'application/json'})
+    raw = urllib.request.urlopen(req).read()
+    return json.loads(raw) if raw else {}
+
+
+def unschedule(vid):
+    t = token()
+    if not channel_ok(t): sys.exit('STOP: wrong channel')
+    st = get(API + '/youtube/v3/videos?part=status&id=' + vid, t)['items'][0]['status']
+    if st['privacyStatus'] != 'private': sys.exit(f'STOP: {vid} is {st["privacyStatus"]}, not private')
+    keep = {k: st[k] for k in ('license', 'embeddable', 'publicStatsViewable', 'selfDeclaredMadeForKids') if k in st}
+    r = call(t, 'PUT', 'videos?part=status', {'id': vid, 'status': {'privacyStatus': 'private', 'containsSyntheticMedia': True, **keep}})
+    log('unschedule', vid, 'publishAt was', st.get('publishAt'), '-> now', r['status'].get('publishAt'), r['status']['privacyStatus'])
+
+
+def swap(pid, old, new):
+    t = token()
+    if not channel_ok(t): sys.exit('STOP: wrong channel')
+    def items():
+        out, page = [], ''
+        while True:
+            r = get(API + f'/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId={pid}' + ('&pageToken=' + page if page else ''), t)
+            out += r['items']; page = r.get('nextPageToken')
+            if not page: return out
+    its = items(); o = [i for i in its if i['snippet']['resourceId']['videoId'] == old]; n = [i for i in its if i['snippet']['resourceId']['videoId'] == new]
+    if not o: sys.exit(f'{old} is not in {pid}')
+    pos = o[0]['snippet']['position']
+    if not n:
+        r = call(t, 'POST', 'playlistItems?part=snippet', {'snippet': {'playlistId': pid, 'position': pos, 'resourceId': {'kind': 'youtube#video', 'videoId': new}}})
+        log('playlist', pid, 'inserted', new, 'at', r['snippet']['position'])
+    call(t, 'DELETE', 'playlistItems?id=' + o[0]['id']); log('playlist', pid, 'removed', old, 'from', pos)
+    for i in items(): print(' %2d  %s  %s' % (i['snippet']['position'], i['snippet']['resourceId']['videoId'], i['snippet']['title']))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if not a: sys.exit(__doc__)
     {'check': lambda: check(), 'upload': lambda: upload(a[1], a[2]), 'thumb': lambda: thumb(a[1], a[2]), 'captions': lambda: captions(a[1], a[2]),
-     'show': lambda: show(a[1])}[a[0]]()
+     'show': lambda: show(a[1]), 'unschedule': lambda: unschedule(a[1]), 'swap': lambda: swap(a[1], a[2], a[3])}[a[0]]()
