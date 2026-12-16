@@ -29,9 +29,12 @@
    "end": 70.43,
    "dur": 7.0,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Demis Hassabis",
-   "quote": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area."
+   "quote": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area.",
+   "file": "C1.mp4",
+   "file_in_s": 5.2,
+   "file_out_s": 12.2
   },
   {
    "id": "C2",
@@ -41,9 +44,12 @@
    "end": 233.71,
    "dur": 9.0,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Devi Shetty",
-   "quote": "… dissociate healthcare from wealth …"
+   "quote": "… dissociate healthcare from wealth …",
+   "file": "C2.mp4",
+   "file_in_s": 2.2,
+   "file_out_s": 11.2
   },
   {
    "id": "C3",
@@ -53,9 +59,12 @@
    "end": 510.25,
    "dur": 8.0,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Tedros Adhanom Ghebreyesus",
-   "quote": "[wording from the video, to be confirmed]"
+   "quote": "[wording from the video, to be confirmed]",
+   "file": "C3.mp4",
+   "file_in_s": 3.2,
+   "file_out_s": 11.2
   }
  ],
  "clips": [
