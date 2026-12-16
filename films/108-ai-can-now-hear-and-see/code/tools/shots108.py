@@ -159,6 +159,7 @@ def main():
             c = clips.get(rid)
             if c: rows.append(dict(id=rid, phrase=None, type=typ, shows=shows, flag=flag, start=c['start'])); after = c['end']
             continue
+        if re.match(r'^K\d[a-z]$', rid) and rid[:2] in clips: continue   # ersatz rows drop once the real clip is in
         q = [norm(x) for x in ph.split()]; hit = None
         for i in range(len(ws) - len(q) + 1):
             if ws[i]['s'] < after - 1e-3: continue

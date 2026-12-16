@@ -10,12 +10,12 @@ Every animation in this film was built from scratch for it, in code. The narrati
 
 CHAPTERS
 0:00 AI reads handwriting it never saw
-1:24 It hears
-2:36 It sees
-3:25 It builds what it sees
-3:55 It doesn't stop
-4:50 Better than us?
-6:00 A new era of uses nobody has found yet
+1:23 It hears
+2:35 It sees
+3:28 It builds what it sees
+4:01 It doesn't stop
+4:56 Better than us?
+6:10 A new era of uses nobody has found yet
 
 What would you point it at first? Tell us below.
 
@@ -37,6 +37,12 @@ What people built (posts on X)
 • @byrohanphilip, the SS Vedamore: https://x.com/byrohanphilip/status/2131592830904918460 · https://github.com/byrohan/Vetamore
 • @itsvladmarian, a Rubik's cube robot: https://x.com/itsvladmarian/status/2132154200046117194
 • @TheMoustafa_: https://x.com/TheMoustafa_/status/2131471102853722370
+
+Interview clips (original footage)
+• OpenAI, Audio and Video Understanding in GPT-6.3 Astra: https://www.youtube.com/watch?v=DGDYHz6j2-8
+• Audrey (Softgirlnocode), AI golf coach: https://www.youtube.com/watch?v=k_0vE_8B8Cs
+• Max Blade, printing Astra's design: https://www.youtube.com/watch?v=JYDjjF-ORdk
+• Every, Dan Shipper's verdict: https://www.youtube.com/watch?v=mwM_jdO-3jc
 
 Tests and critics
 • Every, Vibe Check, Dec 11, 2026: https://every.to/vibe-check/vibe-check-gpt-6-3-astra-is-good-that-s-still-not-enough

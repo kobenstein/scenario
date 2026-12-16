@@ -9,8 +9,8 @@ import * as K from '../lib/f108_kit.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, big, caps, capsW, GOLD } = K;
 let slots = []; try { slots = JSON.parse(fs.readFileSync(new URL('../audio/timing.json', import.meta.url), 'utf8')).slots || []; } catch {}
 export const CLIP_IDS = ['K1', 'K2', 'K3', 'K4'];
-const ROLE = { K1: 'OPENAI · LAUNCH VIDEO · 11 DEC 2026', K2: 'CREATOR · YOUTUBE · 14 DEC 2026', K3: 'STREAMER · YOUTUBE · 12 DEC 2026', K4: 'EVERY · VIBE CHECK · 11 DEC 2026' };
-export const CFG = Object.fromEntries(CLIP_IDS.map((id) => { const s = slots.find((x) => x.id === id) || {}; return [id, { speaker: id === 'K4' ? 'Every' : (s.speaker || id).replace(/\s*\(.*\)\s*/, ''), role: ROLE[id], src: 'YOUTUBE', quote: null }]; }));
+const ROLE = { K1: 'OPENAI · LAUNCH VIDEO · 11 DEC 2026', K2: 'CREATOR · YOUTUBE · 14 DEC 2026', K3: 'STREAMER · YOUTUBE · 12 DEC 2026', K4: 'CEO, EVERY · VIBE CHECK · 11 DEC 2026' };
+export const CFG = Object.fromEntries(CLIP_IDS.map((id) => { const s = slots.find((x) => x.id === id) || {}; return [id, { speaker: id === 'K4' ? 'Dan Shipper' : (s.speaker || id).replace(/\s*\(.*\)\s*/, ''), role: ROLE[id], src: 'YOUTUBE', quote: null }]; }));
 const DIR = (process.env.F108CLIPS || '/tmp/claude-0/f108/clipframes/').replace(/\/?$/, '/');
 const nF = new Map();
 const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };

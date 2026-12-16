@@ -1,153 +1,133 @@
 {
- "duration": 462.06,
+ "duration": 472.263,
  "mode": {
-  "K1": "ersatz",
-  "K2": "ersatz",
-  "K3": "ersatz",
-  "K4": "ersatz"
+  "K1": "clip",
+  "K2": "clip",
+  "K3": "clip",
+  "K4": "clip"
  },
  "end_screen": {
-  "start": 447.06,
+  "start": 457.263,
   "dur": 15.0,
-  "end": 462.06,
+  "end": 472.263,
   "call": "t22",
-  "call_start": 423.56,
-  "call_end": 430.81,
+  "call_start": 433.763,
+  "call_end": 441.013,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet beat, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t10": {
-   "start": 193.18,
-   "end": 202.18
+   "start": 196.357,
+   "end": 205.357
   },
   "t22": {
-   "start": 423.56,
-   "end": 430.81
+   "start": 433.763,
+   "end": 441.013
   }
  },
  "slots": [
   {
    "id": "K1",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 76.09,
-   "end": 81.36,
-   "dur": 5.27,
-   "under": true,
-   "placeholder": true,
-   "take": "t03",
-   "speaker": "OpenAI (Sprecher im Video unbekannt)",
-   "source": "DGDYHz6j2-8 ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26)",
-   "topic": "wie Astra Sprache, Geräusch und Bewegung zusammen versteht",
-   "ersatz_text": "Astra can understand how speech, sound and motion fit together over time.",
+   "start": 76.23,
+   "end": 80.881,
+   "dur": 4.651,
+   "under": false,
+   "placeholder": false,
    "lead_take": "t02",
    "lead_text": "OpenAI, on launch day:",
-   "note": "no clip yet: after the lead-in sentence the narrator says the ersatz line. With <clipwav>/K1.wav, rerun.sh puts the clip here (lead-in stays) and everything after moves."
+   "speaker": "OpenAI (Sprecher im Video unbekannt)",
+   "source": "DGDYHz6j2-8 ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26)",
+   "file": "K1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 4.651
   },
   {
    "id": "K2",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "3",
-   "start": 169.13,
-   "end": 173.03,
-   "dur": 3.9,
-   "under": true,
-   "placeholder": true,
-   "take": "t08",
-   "speaker": "Audrey (Softgirlnocode)",
-   "source": "k_0vE_8B8Cs ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“)",
-   "topic": "zweiter Anlauf, Astra findet etwas an ihrem Knie",
-   "ersatz_text": "The second answer picked up on something she was doing with her knee.",
+   "start": 168.441,
+   "end": 176.057,
+   "dur": 7.616,
+   "under": false,
+   "placeholder": false,
    "lead_take": "t07",
    "lead_text": "So she asked it to think like a golf coach.",
-   "note": "no clip yet: after the lead-in sentence the narrator says the ersatz line. With <clipwav>/K2.wav, rerun.sh puts the clip here (lead-in stays) and everything after moves."
+   "speaker": "Audrey (Softgirlnocode)",
+   "source": "k_0vE_8B8Cs ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“)",
+   "file": "K2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 7.616
   },
   {
    "id": "K3",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "4",
-   "start": 229.29,
-   "end": 233.32,
-   "dur": 4.03,
-   "under": true,
-   "placeholder": true,
-   "take": "t12",
-   "speaker": "Max Blade",
-   "source": "JYDjjF-ORdk ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“)",
-   "topic": "Astras Fidget-Spinner kommt aus seinem eigenen 3D-Drucker",
-   "ersatz_text": "He ran its design through his own 3D printer. Twice.",
+   "start": 232.617,
+   "end": 240.233,
+   "dur": 7.616,
+   "under": false,
+   "placeholder": false,
    "lead_take": "t11",
    "lead_text": "Then the design left the screen.",
-   "note": "no clip yet: after the lead-in sentence the narrator says the ersatz line. With <clipwav>/K3.wav, rerun.sh puts the clip here (lead-in stays) and everything after moves."
+   "speaker": "Max Blade",
+   "source": "JYDjjF-ORdk ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“)",
+   "file": "K3.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 7.616
   },
   {
    "id": "K4",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "6",
-   "start": 340.46,
-   "end": 347.0,
-   "dur": 6.54,
-   "under": true,
-   "placeholder": true,
-   "take": "t17",
-   "speaker": "Dan Shipper oder Katie Parrott (Every)",
-   "source": "mwM_jdO-3jc ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“)",
-   "topic": "gut, aber noch nicht genug, man muss dabeibleiben und ihm sagen, was es als Nächstes versuchen soll",
-   "ersatz_text": "Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.",
+   "start": 347.133,
+   "end": 357.053,
+   "dur": 9.92,
+   "under": false,
+   "placeholder": false,
    "lead_take": "t16",
    "lead_text": "Their verdict:",
-   "note": "no clip yet: after the lead-in sentence the narrator says the ersatz line. With <clipwav>/K4.wav, rerun.sh puts the clip here (lead-in stays) and everything after moves."
+   "speaker": "Dan Shipper oder Katie Parrott (Every)",
+   "source": "mwM_jdO-3jc ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“)",
+   "file": "K4.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.92
   }
  ],
  "clips": [
   {
    "id": "K1",
-   "take": "t03",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 76.09,
-   "end": 81.36,
-   "under": true,
-   "speaker": "OpenAI (Sprecher im Video unbekannt)",
-   "text": "Astra can understand how speech, sound and motion fit together over time.",
-   "source": "DGDYHz6j2-8 ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26)"
+   "start": 76.23,
+   "end": 80.881,
+   "under": false
   },
   {
    "id": "K2",
-   "take": "t08",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "3",
-   "start": 169.13,
-   "end": 173.03,
-   "under": true,
-   "speaker": "Audrey (Softgirlnocode)",
-   "text": "The second answer picked up on something she was doing with her knee.",
-   "source": "k_0vE_8B8Cs ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“)"
+   "start": 168.441,
+   "end": 176.057,
+   "under": false
   },
   {
    "id": "K3",
-   "take": "t12",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "4",
-   "start": 229.29,
-   "end": 233.32,
-   "under": true,
-   "speaker": "Max Blade",
-   "text": "He ran its design through his own 3D printer. Twice.",
-   "source": "JYDjjF-ORdk ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“)"
+   "start": 232.617,
+   "end": 240.233,
+   "under": false
   },
   {
    "id": "K4",
-   "take": "t17",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "6",
-   "start": 340.46,
-   "end": 347.0,
-   "under": true,
-   "speaker": "Dan Shipper oder Katie Parrott (Every)",
-   "text": "Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.",
-   "source": "mwM_jdO-3jc ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“)"
+   "start": 347.133,
+   "end": 357.053,
+   "under": false
   }
  ],
  "markers": [
@@ -275,16 +255,16 @@
    "n": 1,
    "take": "t04",
    "sec": "2",
-   "start": 87.84,
-   "end": 96.61,
+   "start": 86.961,
+   "end": 95.731,
    "anchor": "A user on X gave Astra only the sound. According to the post, it named a worn joint on the drive shaft, and modeled the part in 3D.",
    "sentences": [
-    28,
-    29
+    27,
+    28
    ],
-   "para_start": 87.84,
-   "para_end": 96.61,
-   "next_start": 97.26,
+   "para_start": 86.961,
+   "para_end": 95.731,
+   "next_start": 96.381,
    "text": "@atareh, 13.12.2026, Karte zeigt den Post als Screenshot ohne das Autogeräusch und ohne die erste Zeile: nur Tonaufnahme vom Auto, Antwort „worn outer CV joint“, dazu 3D-Modell des Teils"
   },
   {
@@ -294,17 +274,17 @@
    "n": 2,
    "take": "t05",
    "sec": "2",
-   "start": 112.71,
-   "end": 126.24,
+   "start": 111.831,
+   "end": 125.361,
    "anchor": "Tech writer Trung Phan shared a test: a man types, with the keyboard out of the picture. Astra works out the words from the clicks and his fingers. Then it comes to what may be a password, and chooses not to say it.",
    "sentences": [
+    33,
     34,
-    35,
-    36
+    35
    ],
-   "para_start": 112.71,
-   "para_end": 126.24,
-   "next_start": 126.89,
+   "para_start": 111.831,
+   "para_end": 125.361,
+   "next_start": 126.011,
    "text": "@TrungTPhan, 13.12.2026, nur Post-Text als Zitatkarte (Urheber des Videos unbekannt): „dude films himself typing but the keyboard is out of the recording frame … Even chooses not to reveal what may be a password…“"
   },
   {
@@ -314,18 +294,18 @@
    "n": 2,
    "take": "t06",
    "sec": "2",
-   "start": 138.26,
-   "end": 151.05,
+   "start": 137.381,
+   "end": 150.171,
    "anchor": "Georgios Konstantopoulos has played guitar for twenty-two years. One Jimi Hendrix song cost him countless hours. He gave Astra a live recording. It labeled the guitar, note by note.",
    "sentences": [
+    41,
     42,
     43,
-    44,
-    45
+    44
    ],
-   "para_start": 138.26,
-   "para_end": 151.05,
-   "next_start": 151.7,
+   "para_start": 137.381,
+   "para_end": 150.171,
+   "next_start": 150.821,
    "text": "@gakonst, 11.12.2026, Karte zeigt den Post-Text „I've practiced guitar for 22 years … Little Wing by Jimi Hendrix in Royal Albert Hall 1969, annotated by GPT 6.3 Astra.“, höchstens stummes Standbild mit Quelle, kein Ton und kein Bewegtbild der Aufnahme"
   },
   {
@@ -335,17 +315,17 @@
    "n": 1,
    "take": "t09",
    "sec": "3",
-   "start": 176.92,
-   "end": 192.37,
+   "start": 180.097,
+   "end": 195.547,
    "anchor": "Business professor Ethan Mollick gave it drone footage of a construction site and asked how the safety rules should change. To his surprise, it added close-ups of possible problems. His verdict: “The visual understanding was impressively high.”",
    "sentences": [
-    53,
-    54,
-    55
+    51,
+    52,
+    53
    ],
-   "para_start": 173.85,
-   "para_end": 192.37,
-   "next_start": 193.18,
+   "para_start": 177.027,
+   "para_end": 195.547,
+   "next_start": 196.357,
    "text": "@emollick (Ethan Mollick, Wharton), 14.12.2026, Karte zeigt den Post: Drohnenvideo einer Baustelle, „The visual understanding was impressively high.“"
   },
   {
@@ -355,17 +335,17 @@
    "n": 1,
    "take": "t11",
    "sec": "4",
-   "start": 207.23,
-   "end": 222.53,
+   "start": 210.407,
+   "end": 225.707,
    "anchor": "A.I. investor Justine Moore gave it a link to a house listing and asked for a video tour, with sound. She had tried that on almost every new model. Hours after this one came out, she posted: it's the only one to nail it.",
    "sentences": [
-    61,
-    62,
-    63
+    59,
+    60,
+    61
    ],
-   "para_start": 207.23,
-   "para_end": 222.53,
-   "next_start": 223.18,
+   "para_start": 210.407,
+   "para_end": 225.707,
+   "next_start": 226.357,
    "text": "@venturetwins, 12.12.2026, nur Post-Text, kein Material aus dem Zillow-Inserat: „I gave it a Zillow link and asked for a house walk-through video with audio. … 6.3 is the only one to nail it.“, dazu die Uhrzeit „9 h nach dem Launch“"
   },
   {
@@ -375,19 +355,19 @@
    "n": 1,
    "take": "t13",
    "sec": "5",
-   "start": 237.82,
-   "end": 261.32,
+   "start": 244.333,
+   "end": 267.833,
    "anchor": "Developer Rohan Philip picked one: the steamship Vedamore, sunk off Ireland in the First World War. Decades later, salvage crews brought up its copper. Then the wreck was lost again. Astra rebuilt Earth's magnetic field as it was back then, corrected the old reported position, and landed near an unidentified wreck. It took about an afternoon.",
    "sentences": [
-    69,
-    70,
-    71,
-    72,
-    73
+    65,
+    66,
+    67,
+    68,
+    69
    ],
-   "para_start": 237.82,
-   "para_end": 261.32,
-   "next_start": 261.96,
+   "para_start": 244.333,
+   "para_end": 267.833,
+   "next_start": 268.473,
    "text": "@byrohanphilip, 12.12.2026, Karte zeigt den Post „i used astra 6.3 to pinpoint a lost WW1 ship … ~2.5 hours of usage“, daneben aus seinem README „leading surveyed candidate“, „requires an identifying feature or a salvage record“ und „In 1985, a search team failed to relocate the wreck.“, nie „found“; Seekarte und Wrack selbst animieren"
   },
   {
@@ -397,19 +377,19 @@
    "n": 1,
    "take": "t14",
    "sec": "5",
-   "start": 270.58,
-   "end": 288.66,
+   "start": 277.093,
+   "end": 295.173,
    "anchor": "Then Vlad Marian gave it hands: two robot arms, and a memory. Its first turn of a Rubik's cube took well over an hour. It remembered what worked, and solved the whole cube in about a day. Someone who knows how needs minutes. But he says it had no robot training.",
    "sentences": [
-    77,
-    78,
-    79,
-    80,
-    81
+    73,
+    74,
+    75,
+    76,
+    77
    ],
-   "para_start": 270.58,
-   "para_end": 288.66,
-   "next_start": 290.03,
+   "para_start": 277.093,
+   "para_end": 295.173,
+   "next_start": 296.543,
    "text": "@itsvladmarian, 13.12.2026, Karte zeigt den Post „its first rubik's cube turn took 83 minutes. then it started remembering what worked and solved the whole thing“, zweite Karte „$597 in api calls“, im Bild Rolle „developer“"
   },
   {
@@ -419,15 +399,15 @@
    "n": 1,
    "take": "t15",
    "sec": "6",
-   "start": 309.67,
-   "end": 315.97,
+   "start": 316.183,
+   "end": 322.483,
    "anchor": "And OpenAI's own help page warns it can miss brief events, fast motion and small text.",
    "sentences": [
-    87
+    83
    ],
-   "para_start": 309.67,
-   "para_end": 315.97,
-   "next_start": 316.81,
+   "para_start": 316.183,
+   "para_end": 322.483,
+   "next_start": 323.323,
    "text": "OpenAI Help Center, Seite zu Video-Uploads, gelesen 15.12.2026, „can miss brief events, fast motion, or small text“"
   },
   {
@@ -437,15 +417,15 @@
    "n": 1,
    "take": "t16",
    "sec": "6",
-   "start": 320.13,
-   "end": 324.63,
+   "start": 326.643,
+   "end": 331.143,
    "anchor": "Someone whose profile points to OpenAI shared its breakdown of a Messi goal.",
    "sentences": [
-    89
+    85
    ],
-   "para_start": 316.81,
-   "para_end": 334.77,
-   "next_start": 335.53,
+   "para_start": 323.323,
+   "para_end": 341.283,
+   "next_start": 342.043,
    "text": "@TheMoustafa_ (Moustafa Elhadary), 11.12.2026, nur Post-Text „it made this video 30 mins later!“, im Bild Hinweis „Profil nennt OpenAI“, keine Spielszenen (TV-Rechte)"
   },
   {
@@ -455,16 +435,16 @@
    "n": 1,
    "take": "t16",
    "sec": "6",
-   "start": 325.15,
-   "end": 334.77,
+   "start": 331.663,
+   "end": 341.283,
    "anchor": "A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” The viewer pointed to arrows showing moves that never happened.",
    "sentences": [
-    90,
-    91
+    86,
+    87
    ],
-   "para_start": 316.81,
-   "para_end": 334.77,
-   "next_start": 335.53,
+   "para_start": 323.323,
+   "para_end": 341.283,
+   "next_start": 342.043,
    "text": "@mathburritos („Can of Pringles“), 11.12.2026, Karte zeigt die Antwort „This is incredibly convincing, so much so that you assume it's correct. Some of the lines that are drawn are not even what happens in the play.“"
   },
   {
@@ -474,15 +454,15 @@
    "n": 1,
    "take": "t19",
    "sec": "7",
-   "start": 365.76,
-   "end": 371.62,
+   "start": 375.963,
+   "end": 381.823,
    "anchor": "OpenAI itself asks: what will you build now that your projects can see and hear?",
    "sentences": [
-    101
+    94
    ],
-   "para_start": 365.76,
-   "para_end": 371.62,
-   "next_start": 372.44,
+   "para_start": 375.963,
+   "para_end": 381.823,
+   "next_start": 382.643,
    "text": "OpenAI, YouTube-Beschreibung unter dem eigenen Video DGDYHz6j2-8, 11.12.2026, „What will you build now that your projects can see and hear?“"
   },
   {
@@ -492,20 +472,20 @@
    "n": 2,
    "take": "t20",
    "sec": "7",
-   "start": 372.44,
-   "end": 389.58,
+   "start": 382.643,
+   "end": 399.783,
    "anchor": "People are already answering. Like those smart glasses with no camera. Developer Paolo Rosson turned two built-in buzzers and a microphone into sonar. Now the glasses pick up his hand gestures by the echo, like a bat. No new hardware. Just code.",
    "sentences": [
-    102,
-    103,
-    104,
-    105,
-    106,
-    107
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
    ],
-   "para_start": 372.44,
-   "para_end": 389.58,
-   "next_start": 390.38,
+   "para_start": 382.643,
+   "para_end": 399.783,
+   "next_start": 400.583,
    "text": "@redp314, 13.12.2026, Karte zeigt den Post „I just used Astra 6.3 to teach my Even Realities G2 glasses to see my hands. They don't even have a camera! How? SONAR.“"
   },
   {
@@ -515,16 +495,16 @@
    "n": 1,
    "take": "t21",
    "sec": "7",
-   "start": 410.93,
-   "end": 413.15,
+   "start": 421.133,
+   "end": 423.353,
    "anchor": "Film it. Ask what it notices.",
    "sentences": [
-    116,
-    117
+    109,
+    110
    ],
-   "para_start": 403.9,
-   "para_end": 415.47,
-   "next_start": 416.12,
+   "para_start": 414.103,
+   "para_end": 425.673,
+   "next_start": 426.323,
    "text": "„VIDEO UPLOAD: CHATGPT PLUS AND UP“ bei „Film it. Ask what it notices.“ (Video-Upload nur mit Bezahl-Abo: Plus, Pro, Business, Enterprise; OpenAI Help Center, gelesen 15.12.2026)"
   }
  ]

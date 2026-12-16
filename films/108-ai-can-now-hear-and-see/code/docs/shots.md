@@ -2,7 +2,7 @@
 
 Timing: `audio/timing.json`
 
-**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.9 %** (target 60–70 %) · rows 132 · film 462.1 s
+**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 63.9 %** (target 60–70 %) · rows 129 · film 472.3 s
 
 | id | start | s | type | zeigt wörtlich | flag |
 |---|---|---|---|---|---|
@@ -30,111 +30,108 @@ Timing: `audio/timing.json`
 | 1.01 | 0:55.4 | 6.9 | E | name card GPT-6.3 Astra · OPENAI, THE COMPANY BEHIND CHATGPT; the launch post of @OpenAI (11 DEC 2026), "can perceive motion and sound directly" marked | P |
 | 1.02 | 1:02.3 | 6.6 | E | BEFORE: a recording is cut into a TRANSCRIPT and SINGLE FRAMES with gaps before it reaches the machine |  |
 | 1.03 | 1:08.9 | 4.5 | E | NOW: sound and motion flow in unbroken, straight into the eye: SOUND + MOTION · DIRECTLY |  |
-| 1.04 | 1:13.4 | 2.7 | M | a 16:9 frame: OPENAI · LAUNCH VIDEO · 11 DEC 2026 |  |
-| K1e | 1:16.1 | 6.6 | E | ERSATZ K1: three tracks SPEECH · SOUND · MOTION on one time line lock together: TOGETHER, OVER TIME | opt |
-| 2.01 | 1:22.7 | 2.9 | S | chapter IT HEARS · thumbnail B: a car with the bonnet open on a night road, gold sound rings, you beside it | A |
-| 2.02 | 1:25.6 | 2.3 | S | the cyan eye opens over the road, the rings flow up into it |  |
-| 2.03 | 1:27.8 | 3.4 | E | the real post of @atareh (13 DEC 2026, first line left out), AUDIO ONLY: a waveform, no picture | P |
-| 2.04 | 1:31.2 | 6.1 | E | a drive shaft in cyan wireframe, the outer joint glows: WORN OUTER CV JOINT · ACCORDING TO THE POST; marked in the post |  |
-| 2.05 | 1:37.3 | 8.8 | E | GIOVANNI EGER · CAR-REPAIR SHOP, BRAZIL: three needs SEE THE CAR · TEST IT · READ ITS COMPUTER |  |
-| 2.06 | 1:46.1 | 1.8 | E | stamp A FIRST CLUE |  |
-| 2.07 | 1:47.8 | 2.7 | M | a single sound line runs through the night |  |
-| 2.08 | 1:50.5 | 2.2 | M | inside the wave four hidden dots glow: a secret |  |
-| 2.09 | 1:52.7 | 6.2 | E | the real post of @TrungTPhan (13 DEC 2026); a viewfinder frames hands, the keyboard below the frame | P |
-| 2.10 | 1:58.9 | 3.6 | E | click marks rise from the keys and turn into cyan letters |  |
-| 2.11 | 2:02.5 | 4.3 | E | the answer reaches •••••••• and stops: NOT SAID; marked in the post |  |
-| 2.12 | 2:06.9 | 1.1 | E | stamp A GOOD SIGN |  |
-| 2.13 | 2:08.0 | 1.5 | E | second stamp NOT A GUARANTEE (amber) |  |
-| 2.14 | 2:09.4 | 4.1 | M | a video call window, an amber hand mutes the mic: MUTE BEFORE YOU TYPE A PASSWORD |  |
-| 2.15 | 2:13.5 | 2.1 | M | the key clicks stop at the muted mic |  |
-| 2.16 | 2:15.6 | 2.6 | S | a guitar of gold light, its sound hole sends rings |  |
-| 2.17 | 2:18.3 | 4.5 | E | name card GEORGIOS KONSTANTOPOULOS, counter 22 YEARS ON GUITAR; his real post @gakonst (11 DEC 2026) | P |
-| 2.18 | 2:22.8 | 3.5 | E | LITTLE WING · JIMI HENDRIX: COUNTLESS HOURS (an hour tally) |  |
-| 2.19 | 2:26.3 | 2.4 | E | a live recording (waveform) flows into the eye: LIVE · ROYAL ALBERT HALL 1969 |  |
-| 2.20 | 2:28.7 | 3.0 | E | a six-line tab, cyan note marks appear one by one: NOTE BY NOTE; marked in the post |  |
-| 2.21 | 2:31.7 | 4.8 | S | you in the yellow coat with a guitar under a lamp, a phone glows cyan beside you |  |
-| 3.01 | 2:36.5 | 2.3 | W | chapter IT SEES: the eye opens wide | A |
-| 3.02 | 2:38.8 | 4.7 | M | a golfer (amber silhouette) swings, a phone films it; the swing arc traced |  |
-| 3.03 | 2:43.5 | 2.2 | E | ANSWER 1: a grey bubble of general tips, it dims |  |
-| 3.04 | 2:45.7 | 3.4 | E | her prompt THINK LIKE A GOLF COACH |  |
-| K2e | 2:49.1 | 4.7 | E | ERSATZ K2: the swing freezes, a cyan ring on the knee: ANSWER 2 · HER KNEE | opt |
-| 3.05 | 2:53.8 | 3.1 | W | a construction site at night from a drone, cranes, small workers in amber |  |
-| 3.06 | 2:56.9 | 7.6 | E | the real post of @emollick (Wharton, 14 DEC 2026) | P |
-| 3.07 | 3:04.5 | 4.1 | M | cyan inset zooms pop open on spots of the site |  |
-| 3.08 | 3:08.6 | 4.6 | E | "The visual understanding was impressively high." marked in his post |  |
-| 3.09 | 3:13.2 | 7.0 | S | the leitbild at dusk: SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY |  |
-| 3.10 | 3:20.2 | 1.2 | S | a gold ring forms |  |
-| 3.11 | 3:21.3 | 2.2 | S | SUBSCRIBE |  |
-| 4.01 | 3:23.6 | 1.8 | E | chapter IT BUILDS: the eye's rings become a blueprint grid | A |
-| 4.02 | 3:25.3 | 1.9 | E | the grid draws a house outline |  |
-| 4.03 | 3:27.2 | 7.3 | E | the real post of @venturetwins (12 DEC 2026): a listing link becomes a walk-through (dotted path through a floor plan, sound on) | P |
-| 4.04 | 3:34.5 | 3.1 | E | a row of earlier models, each crossed |  |
-| 4.05 | 3:37.6 | 5.6 | E | the last chip 6.3 lights: 9 H AFTER LAUNCH; "the only one to nail it" marked |  |
-| 4.06 | 3:43.2 | 3.4 | M | a screen: a cyan wireframe fidget spinner turns: MAX BLADE · STREAMER |  |
-| 4.07 | 3:46.6 | 2.7 | M | the spinner lifts out of the screen into the room |  |
-| K3e | 3:49.3 | 3.4 | M | ERSATZ K3: a 3D printer prints the spinner layer by layer (amber filament) | opt |
-| K3f | 3:52.7 | 2.0 | M | ERSATZ K3: a second spinner: ×2 | opt |
-| 5.01 | 3:54.7 | 3.1 | W | chapter IT DOESN'T STOP: a dark sea, a ship's silhouette goes down: LOST TWICE? | A |
-| 5.02 | 3:57.8 | 7.3 | E | a sea chart south of Ireland: SS VEDAMORE · SUNK 7 FEB 1917; the real post of @byrohanphilip (12 DEC 2026) | P |
-| 5.03 | 4:05.1 | 3.6 | M | a salvage boat over the mark, crates rise: COPPER |  |
-| 5.04 | 4:08.7 | 2.4 | E | the mark fades: 1985: A SEARCH TEAM FAILED TO RELOCATE THE WRECK (his README) |  |
-| 5.05 | 4:11.1 | 8.9 | E | cyan field lines over the chart, the old position slides to an unidentified wreck: 18.44 KM → 1.26 KM |  |
-| 5.06 | 4:20.0 | 1.9 | E | ~2.5 HOURS OF USAGE marked in the post |  |
-| 5.07 | 4:22.0 | 2.3 | E | README card: "leading surveyed candidate" |  |
-| 5.08 | 4:24.3 | 2.1 | E | README: "requires an identifying feature or a salvage record" |  |
-| 5.09 | 4:26.4 | 4.2 | E | MAY HAVE FOUND (never "found") |  |
-| 5.10 | 4:30.6 | 5.2 | M | two steel arms with cyan joints and a memory card around a cube; the real post of @itsvladmarian (developer, 13 DEC 2026) | P |
-| 5.11 | 4:35.8 | 3.8 | E | the first turn: 83 MIN |  |
-| 5.12 | 4:39.6 | 4.2 | E | the cube solves face by face: ~25 HOURS |  |
-| 5.13 | 4:43.8 | 2.7 | E | an amber bar MINUTES beside the long cyan bar |  |
-| 5.14 | 4:46.5 | 3.5 | E | NO ROBOT TRAINING · HE SAYS; second card $597 IN API CALLS |  |
-| 6.01 | 4:50.0 | 4.5 | W | chapter BETTER THAN US?: a balance, the cyan eye on one side, you on the other | A |
-| 6.02 | 4:54.6 | 3.9 | E | the scale tips on a narrow pan: NARROW TRICKS · IN PEOPLE'S TESTS |  |
-| 6.03 | 4:58.5 | 5.2 | E | two tiles: HIDDEN HANDWRITING ✓ · HIDDEN KEYBOARD ✓ |  |
-| 6.04 | 5:03.7 | 1.8 | E | US: ✗ ✗ (amber) |  |
-| 6.05 | 5:05.5 | 4.2 | E | SO FAR: SHORT WORDS ONLY (Hello World, small) |  |
-| 6.06 | 5:09.7 | 7.1 | E | the help page (cream paper): "can miss brief events, fast motion, or small text", each marked on its word |  |
-| 6.07 | 5:16.8 | 3.3 | M | a match diagram that looks perfect: player dots, clean arrows |  |
-| 6.08 | 5:20.1 | 5.0 | E | the real post of @TheMoustafa_ (11 DEC 2026), line OPENAI EMPLOYEE (PER HIS PROFILE) | P |
-| 6.09 | 5:25.1 | 6.2 | E | the real reply of @mathburritos, "incredibly convincing" marked | P |
-| 6.10 | 5:31.4 | 4.1 | E | two arrows turn amber and dashed: NEVER HAPPENED |  |
-| 6.11 | 5:35.5 | 3.1 | M | EVERY · VIBE CHECK: tests on real work |  |
-| 6.12 | 5:38.7 | 1.8 | M | the verdict card opens |  |
-| K4e | 5:40.5 | 1.5 | E | ERSATZ K4: the article title "GPT-6.3 Astra is good." ✓ | opt |
-| K4f | 5:42.0 | 1.9 | E | ERSATZ K4: "That's still not enough." | opt |
-| K4g | 5:43.9 | 3.9 | E | ERSATZ K4: a person beside the machine tells it what to try next: NEXT → (their quote) | opt |
-| 6.13 | 5:47.8 | 5.0 | E | two circles of light overlap: cyan IT · amber US |  |
-| 6.14 | 5:52.9 | 2.5 | E | the amber circle: STILL NEEDS US |  |
-| 6.15 | 5:55.3 | 4.8 | E | CATCHES WHAT WE MISS · MISSES WHAT WE'D CATCH |  |
-| 7.01 | 6:00.1 | 5.7 | W | chapter WHAT WILL YOU FIND?: the leitbild, the question | A |
-| 7.02 | 6:05.8 | 6.7 | E | OpenAI's video description (cream paper): "What will you build now that your projects can see and hear?" |  |
-| 7.03 | 6:12.4 | 2.1 | E | the real post of @redp314 in full (13 DEC 2026) | P |
-| 7.04 | 6:14.6 | 2.6 | M | a pair of glasses, NO CAMERA |  |
-| 7.05 | 6:17.2 | 5.8 | M | two built-in buzzers and a microphone light up on the frame: = SONAR |  |
-| 7.06 | 6:23.0 | 4.7 | M | echo rings leave the glasses, bounce off a hand and come back: LIKE A BAT |  |
-| 7.07 | 6:27.7 | 1.2 | E | NO NEW HARDWARE |  |
-| 7.08 | 6:28.9 | 1.4 | E | JUST CODE (cyan code lines) |  |
-| 7.09 | 6:30.4 | 1.7 | M | THE WOW: a vast night ocean; the uses of this film are small lit islands | * |
-| 7.10 | 6:32.1 | 4.3 | M | month marks along the top; with each new model a beam sweeps and new islands rise |  |
-| 7.11 | 6:36.5 | 4.8 | M | pull back: the ocean is huge and mostly dark: EVERY TRADE · EVERY HOBBY | * |
-| 7.12 | 6:41.2 | 2.7 | M | you in a small boat with an amber lantern head for a dark spot: AN AFTERNOON |  |
-| 7.13 | 6:43.9 | 1.8 | M | your phone in your hand, screen on |  |
-| 7.14 | 6:45.7 | 1.5 | M | screen: the car with sound rings |  |
-| 7.15 | 6:47.2 | 1.8 | M | screen: the golf swing arc |  |
-| 7.16 | 6:49.0 | 1.9 | M | screen: the guitar |  |
-| 7.17 | 6:50.9 | 1.0 | M | REC; VIDEO UPLOAD: CHATGPT PLUS AND UP |  |
-| 7.18 | 6:51.9 | 1.7 | M | the prompt WHAT DO YOU NOTICE? |  |
-| 7.19 | 6:53.6 | 2.5 | M | an amber person who knows checks it ✓ |  |
-| 7.20 | 6:56.1 | 1.9 | S | the scroll WHAT IT CAN DO returns, now long and full | A |
-| 7.21 | 6:58.0 | 3.1 | S | more lines keep appearing |  |
-| 7.22 | 7:01.1 | 2.5 | S | an empty line at the bottom; you in the yellow coat hold the pen |  |
-| 7.23 | 7:03.6 | 5.4 | S | the leitbild at dusk: SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY |  |
-| 7.24 | 7:08.9 | 1.1 | S | a gold ring forms |  |
-| 7.25 | 7:10.1 | 1.6 | S | SUBSCRIBE |  |
-| 7.26 | 7:11.6 | 2.6 | E | a quiet card HOW FILMS LIKE THIS ARE MADE |  |
-| 7.27 | 7:14.2 | 1.8 | E | SOON |  |
-| 7.28 | 7:16.0 | 3.2 | E | The waitlist · IN THE PINNED COMMENT |  |
-| 7.29 | 7:19.2 | 1.3 | W | the leitbild finale: the gold pen writes behind the wall, the eye writes back Hello World in cyan in the sky | A |
-| 7.30 | 7:20.5 | 3.4 | M | a tiny program line: print("Hello World") under it |  |
-| 7.31 | 7:23.9 | 3.1 | W | the rings reach the eye, the hand and the eye in one picture | A |
-| END | 7:27.1 | 15.0 | W | the quiet end picture (15 s): the leitbild at rest, room for the end screen | A |
+| 1.04 | 1:13.4 | 2.8 | M | a 16:9 frame: OPENAI · LAUNCH VIDEO · 11 DEC 2026 |  |
+| K1 | 1:16.2 | 5.6 | C | CLIP K1 OpenAI launch video (full frame; placeholder plate while the footage is missing) | opt |
+| 2.01 | 1:21.8 | 2.9 | S | chapter IT HEARS · thumbnail B: a car with the bonnet open on a night road, gold sound rings, you beside it | A |
+| 2.02 | 1:24.7 | 2.3 | S | the cyan eye opens over the road, the rings flow up into it |  |
+| 2.03 | 1:27.0 | 3.4 | E | the real post of @atareh (13 DEC 2026, first line left out), AUDIO ONLY: a waveform, no picture | P |
+| 2.04 | 1:30.3 | 6.0 | E | a drive shaft in cyan wireframe, the outer joint glows: WORN OUTER CV JOINT · ACCORDING TO THE POST; marked in the post |  |
+| 2.05 | 1:36.4 | 8.8 | E | GIOVANNI EGER · CAR-REPAIR SHOP, BRAZIL: three needs SEE THE CAR · TEST IT · READ ITS COMPUTER |  |
+| 2.06 | 1:45.2 | 1.8 | E | stamp A FIRST CLUE |  |
+| 2.07 | 1:47.0 | 2.7 | M | a single sound line runs through the night |  |
+| 2.08 | 1:49.6 | 2.2 | M | inside the wave four hidden dots glow: a secret |  |
+| 2.09 | 1:51.8 | 6.2 | E | the real post of @TrungTPhan (13 DEC 2026); a viewfinder frames hands, the keyboard below the frame | P |
+| 2.10 | 1:58.1 | 3.6 | E | click marks rise from the keys and turn into cyan letters |  |
+| 2.11 | 2:01.7 | 4.3 | E | the answer reaches •••••••• and stops: NOT SAID; marked in the post |  |
+| 2.12 | 2:06.0 | 1.1 | E | stamp A GOOD SIGN |  |
+| 2.13 | 2:07.1 | 1.5 | E | second stamp NOT A GUARANTEE (amber) |  |
+| 2.14 | 2:08.6 | 4.1 | M | a video call window, an amber hand mutes the mic: MUTE BEFORE YOU TYPE A PASSWORD |  |
+| 2.15 | 2:12.6 | 2.1 | M | the key clicks stop at the muted mic |  |
+| 2.16 | 2:14.8 | 2.6 | S | a guitar of gold light, its sound hole sends rings |  |
+| 2.17 | 2:17.4 | 4.5 | E | name card GEORGIOS KONSTANTOPOULOS, counter 22 YEARS ON GUITAR; his real post @gakonst (11 DEC 2026) | P |
+| 2.18 | 2:21.9 | 3.5 | E | LITTLE WING · JIMI HENDRIX: COUNTLESS HOURS (an hour tally) |  |
+| 2.19 | 2:25.4 | 2.4 | E | a live recording (waveform) flows into the eye: LIVE · ROYAL ALBERT HALL 1969 |  |
+| 2.20 | 2:27.8 | 3.0 | E | a six-line tab, cyan note marks appear one by one: NOTE BY NOTE; marked in the post |  |
+| 2.21 | 2:30.8 | 4.8 | S | you in the yellow coat with a guitar under a lamp, a phone glows cyan beside you |  |
+| 3.01 | 2:35.6 | 2.3 | W | chapter IT SEES: the eye opens wide | A |
+| 3.02 | 2:37.9 | 4.7 | M | a golfer (amber silhouette) swings, a phone films it; the swing arc traced |  |
+| 3.03 | 2:42.6 | 2.2 | E | ANSWER 1: a grey bubble of general tips, it dims |  |
+| 3.04 | 2:44.8 | 3.6 | E | her prompt THINK LIKE A GOLF COACH |  |
+| K2 | 2:48.4 | 8.6 | C | CLIP K2 Audrey (full frame; placeholder plate while the footage is missing) | opt |
+| 3.05 | 2:57.0 | 3.1 | W | a construction site at night from a drone, cranes, small workers in amber |  |
+| 3.06 | 3:00.1 | 7.6 | E | the real post of @emollick (Wharton, 14 DEC 2026) | P |
+| 3.07 | 3:07.7 | 4.1 | M | cyan inset zooms pop open on spots of the site |  |
+| 3.08 | 3:11.8 | 4.6 | E | "The visual understanding was impressively high." marked in his post |  |
+| 3.09 | 3:16.4 | 7.0 | S | the leitbild at dusk: SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY |  |
+| 3.10 | 3:23.4 | 1.1 | S | a gold ring forms |  |
+| 3.11 | 3:24.5 | 2.2 | S | SUBSCRIBE |  |
+| 4.01 | 3:26.7 | 1.8 | E | chapter IT BUILDS: the eye's rings become a blueprint grid | A |
+| 4.02 | 3:28.5 | 1.9 | E | the grid draws a house outline |  |
+| 4.03 | 3:30.4 | 7.3 | E | the real post of @venturetwins (12 DEC 2026): a listing link becomes a walk-through (dotted path through a floor plan, sound on) | P |
+| 4.04 | 3:37.7 | 3.1 | E | a row of earlier models, each crossed |  |
+| 4.05 | 3:40.8 | 5.6 | E | the last chip 6.3 lights: 9 H AFTER LAUNCH; "the only one to nail it" marked |  |
+| 4.06 | 3:46.4 | 3.4 | M | a screen: a cyan wireframe fidget spinner turns: MAX BLADE · STREAMER |  |
+| 4.07 | 3:49.8 | 2.8 | M | the spinner lifts out of the screen into the room |  |
+| K3 | 3:52.6 | 8.6 | C | CLIP K3 Max Blade (full frame; placeholder plate while the footage is missing) | opt |
+| 5.01 | 4:01.2 | 3.1 | W | chapter IT DOESN'T STOP: a dark sea, a ship's silhouette goes down: LOST TWICE? | A |
+| 5.02 | 4:04.3 | 7.3 | E | a sea chart south of Ireland: SS VEDAMORE · SUNK 7 FEB 1917; the real post of @byrohanphilip (12 DEC 2026) | P |
+| 5.03 | 4:11.6 | 3.6 | M | a salvage boat over the mark, crates rise: COPPER |  |
+| 5.04 | 4:15.2 | 2.4 | E | the mark fades: 1985: A SEARCH TEAM FAILED TO RELOCATE THE WRECK (his README) |  |
+| 5.05 | 4:17.6 | 8.9 | E | cyan field lines over the chart, the old position slides to an unidentified wreck: 18.44 KM → 1.26 KM |  |
+| 5.06 | 4:26.5 | 1.9 | E | ~2.5 HOURS OF USAGE marked in the post |  |
+| 5.07 | 4:28.5 | 2.3 | E | README card: "leading surveyed candidate" |  |
+| 5.08 | 4:30.8 | 2.1 | E | README: "requires an identifying feature or a salvage record" |  |
+| 5.09 | 4:32.9 | 4.2 | E | MAY HAVE FOUND (never "found") |  |
+| 5.10 | 4:37.1 | 5.2 | M | two steel arms with cyan joints and a memory card around a cube; the real post of @itsvladmarian (developer, 13 DEC 2026) | P |
+| 5.11 | 4:42.3 | 3.8 | E | the first turn: 83 MIN |  |
+| 5.12 | 4:46.1 | 4.2 | E | the cube solves face by face: ~25 HOURS |  |
+| 5.13 | 4:50.3 | 2.7 | E | an amber bar MINUTES beside the long cyan bar |  |
+| 5.14 | 4:53.0 | 3.5 | E | NO ROBOT TRAINING · HE SAYS; second card $597 IN API CALLS |  |
+| 6.01 | 4:56.5 | 4.5 | W | chapter BETTER THAN US?: a balance, the cyan eye on one side, you on the other | A |
+| 6.02 | 5:01.1 | 3.9 | E | the scale tips on a narrow pan: NARROW TRICKS · IN PEOPLE'S TESTS |  |
+| 6.03 | 5:05.0 | 5.2 | E | two tiles: HIDDEN HANDWRITING ✓ · HIDDEN KEYBOARD ✓ |  |
+| 6.04 | 5:10.2 | 1.8 | E | US: ✗ ✗ (amber) |  |
+| 6.05 | 5:12.0 | 4.2 | E | SO FAR: SHORT WORDS ONLY (Hello World, small) |  |
+| 6.06 | 5:16.2 | 7.1 | E | the help page (cream paper): "can miss brief events, fast motion, or small text", each marked on its word |  |
+| 6.07 | 5:23.3 | 3.3 | M | a match diagram that looks perfect: player dots, clean arrows |  |
+| 6.08 | 5:26.6 | 5.0 | E | the real post of @TheMoustafa_ (11 DEC 2026), line OPENAI EMPLOYEE (PER HIS PROFILE) | P |
+| 6.09 | 5:31.7 | 6.2 | E | the real reply of @mathburritos, "incredibly convincing" marked | P |
+| 6.10 | 5:37.9 | 4.1 | E | two arrows turn amber and dashed: NEVER HAPPENED |  |
+| 6.11 | 5:42.0 | 3.1 | M | EVERY · VIBE CHECK: tests on real work |  |
+| 6.12 | 5:45.2 | 2.0 | M | the verdict card opens |  |
+| K4 | 5:47.1 | 10.9 | C | CLIP K4 Every (full frame; placeholder plate while the footage is missing) | opt |
+| 6.13 | 5:58.0 | 5.0 | E | two circles of light overlap: cyan IT · amber US |  |
+| 6.14 | 6:03.1 | 2.5 | E | the amber circle: STILL NEEDS US |  |
+| 6.15 | 6:05.5 | 4.8 | E | CATCHES WHAT WE MISS · MISSES WHAT WE'D CATCH |  |
+| 7.01 | 6:10.3 | 5.7 | W | chapter WHAT WILL YOU FIND?: the leitbild, the question | A |
+| 7.02 | 6:16.0 | 6.7 | E | OpenAI's video description (cream paper): "What will you build now that your projects can see and hear?" |  |
+| 7.03 | 6:22.6 | 2.1 | E | the real post of @redp314 in full (13 DEC 2026) | P |
+| 7.04 | 6:24.8 | 2.6 | M | a pair of glasses, NO CAMERA |  |
+| 7.05 | 6:27.4 | 5.8 | M | two built-in buzzers and a microphone light up on the frame: = SONAR |  |
+| 7.06 | 6:33.2 | 4.7 | M | echo rings leave the glasses, bounce off a hand and come back: LIKE A BAT |  |
+| 7.07 | 6:37.9 | 1.2 | E | NO NEW HARDWARE |  |
+| 7.08 | 6:39.1 | 1.4 | E | JUST CODE (cyan code lines) |  |
+| 7.09 | 6:40.6 | 1.7 | M | THE WOW: a vast night ocean; the uses of this film are small lit islands | * |
+| 7.10 | 6:42.3 | 4.3 | M | month marks along the top; with each new model a beam sweeps and new islands rise |  |
+| 7.11 | 6:46.7 | 4.8 | M | pull back: the ocean is huge and mostly dark: EVERY TRADE · EVERY HOBBY | * |
+| 7.12 | 6:51.4 | 2.7 | M | you in a small boat with an amber lantern head for a dark spot: AN AFTERNOON |  |
+| 7.13 | 6:54.1 | 1.8 | M | your phone in your hand, screen on |  |
+| 7.14 | 6:55.9 | 1.5 | M | screen: the car with sound rings |  |
+| 7.15 | 6:57.5 | 1.8 | M | screen: the golf swing arc |  |
+| 7.16 | 6:59.2 | 1.9 | M | screen: the guitar |  |
+| 7.17 | 7:01.1 | 1.0 | M | REC; VIDEO UPLOAD: CHATGPT PLUS AND UP |  |
+| 7.18 | 7:02.1 | 1.7 | M | the prompt WHAT DO YOU NOTICE? |  |
+| 7.19 | 7:03.8 | 2.5 | M | an amber person who knows checks it ✓ |  |
+| 7.20 | 7:06.3 | 1.9 | S | the scroll WHAT IT CAN DO returns, now long and full | A |
+| 7.21 | 7:08.2 | 3.1 | S | more lines keep appearing |  |
+| 7.22 | 7:11.3 | 2.5 | S | an empty line at the bottom; you in the yellow coat hold the pen |  |
+| 7.23 | 7:13.8 | 5.4 | S | the leitbild at dusk: SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY |  |
+| 7.24 | 7:19.2 | 1.1 | S | a gold ring forms |  |
+| 7.25 | 7:20.3 | 1.5 | S | SUBSCRIBE |  |
+| 7.26 | 7:21.8 | 2.6 | E | a quiet card HOW FILMS LIKE THIS ARE MADE |  |
+| 7.27 | 7:24.4 | 1.8 | E | SOON |  |
+| 7.28 | 7:26.2 | 3.2 | E | The waitlist · IN THE PINNED COMMENT |  |
+| 7.29 | 7:29.4 | 1.3 | W | the leitbild finale: the gold pen writes behind the wall, the eye writes back Hello World in cyan in the sky | A |
+| 7.30 | 7:30.7 | 3.4 | M | a tiny program line: print("Hello World") under it |  |
+| 7.31 | 7:34.1 | 3.1 | W | the rings reach the eye, the hand and the eye in one picture | A |
+| END | 7:37.3 | 15.0 | W | the quiet end picture (15 s): the leitbild at rest, room for the end screen | A |

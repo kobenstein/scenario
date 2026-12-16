@@ -28,6 +28,7 @@ export function rowTimes(T) {
     const c = T.clip(r.id);
     if (c) { out[r.id] = c.start; after = c.end; continue; }
     if (r.id === 'END') { out[r.id] = T.duration - 15; continue; }
+    if (/^K\d[a-z]$/.test(r.id) && T.clip(r.id.slice(0, 2))) continue;   // ersatz rows drop once the real clip is in
     if (!r.phrase) { if (r.flag.includes('opt')) continue; throw new Error(`row ${r.id}: no clip slot in the timing file`); }
     const q = r.phrase.split(/\s+/).map(norm); let hit = null;
     for (let i = 0; i + q.length <= ws.length && hit == null; i++) {
