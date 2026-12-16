@@ -371,7 +371,7 @@ export function chatBubble(ctx, x, y, s, u, o = {}) {
 export function subscribeRing(ctx, cx, cy, r, t, o = {}) {
   const u = clamp(o.u ?? 1); if (u <= 0) return; const click = clamp(o.click ?? 0), pulse = clamp(o.pulse ?? 0);
   ctx.save(); ctx.globalAlpha *= clamp(u * 2);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [lw, al] of [[r * .1, .1], [r * .035, .3], [r * .012, .95]]) { ctx.strokeStyle = rgba(GOLD.lit, al); ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sineIO(u)); ctx.stroke(); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [lw, al] of [[r * .1, .1], [r * .035, .3], [r * .012, .95]]) { ctx.strokeStyle = rgba(GOLD.lit, al); ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(.9999, sineIO(u))); ctx.stroke(); }   // (napi: an exact 2π arc from -π/2 draws nothing)
   if (pulse > 0) { const pr = r * (1 + .35 * pulse); ctx.strokeStyle = rgba(GOLD.lit, .5 * (1 - pulse)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, pr, 0, 7); ctx.stroke(); }
   ctx.restore();
   caps(ctx, 'THE GOOD TAKEOFF', cx, cy - 12, span(u, .3, 1), { size: r * .12, col: GOLD.lit, align: 'center', spacing: .26 });
