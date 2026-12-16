@@ -94,7 +94,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 1. **Für das Ohr:** kurze Sätze, Rhythmuswechsel, keine Schachtelsätze, kein Fachwort ohne Bild. Konkret vor abstrakt. Vertraute Analogie statt Zahl; höchstens ~1 Zahl pro Minute, gesprochen und rund.
 2. **Bann-Liste** (Textsuche im fertigen VO, außer wörtlich belegt): „nobody / no one / almost nobody is talking about / has noticed / knows“ · „what nobody tells you“ · „the real story“, „the hidden truth“, „the secret“ · „I can't stop thinking about“ · „And the strangest part?“, „Here's the thing“, „But here's the twist“ · „X puts it better than anyone“ · „Everything is about to change“ ohne Beleg im selben Satz · „Keep that in mind“ ohne echte Auflösung · Wegweiser „Path one“, „Part two“, „Now let's look at“, „Here's where it gets interesting“ · „Let's imagine it's 2029. Just a scenario.“
 3. **Neuheit zeigen, nie behaupten:** mit Zahl, Ort oder Ereignis.
-4. „AI“ im VO als „artificial intelligence“ oder „A.I.“, je nachdem, was die aktuelle Stimme sauber spricht (George konnte „AI“ nicht). Regie-Tags wie `[thoughtful]`, `[pause]` für Eleven v4. KEIN Flüstern (Jakob 8.11.2026, Kommentare finden es komisch): nie `[softly]`, `[whispers]`, `[quietly]`, `[hushed]`; immer volle, normale Sprechstimme.
+4. **„AI“ im Sprechertext IMMER als „artificial intelligence“ ausschreiben, nie als Kürzel „AI“ oder „A.I.“** (Jakob 16.12., Vorschau-Raum #82: „er spricht ai komisch aus“). Vor jeder Hörfassung Textsuche nach `\bAI\b` und `A.I.` im VO, Treffer = ersetzen. Gilt nur für den gesprochenen Text; Titel, Thumbnails, Untertitel-Kürzungen und Beschreibung dürfen „AI“ behalten. Regie-Tags wie `[thoughtful]`, `[pause]` für Eleven v4. KEIN Flüstern (Jakob 8.11.2026, Kommentare finden es komisch): nie `[softly]`, `[whispers]`, `[quietly]`, `[hushed]`; immer volle, normale Sprechstimme.
 5. **Länge:** ~1.300–1.500 Wörter (8–11 Min), plus 15 s Schlussbild für die Endcards (Musik und Bild laufen weiter, nicht stumm).
 
 ## 6. Payoff-Check (Pflicht vor jeder Hörfassung)
@@ -265,6 +265,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
 
 ## Änderungslog
+- 16.12.2026: §5.4 „AI“ im Sprechertext immer als „artificial intelligence“ ausschreiben, kein Kürzel mehr (Jakob 16.12., Vorschau-Raum-Kommentar zu #82).
 - 16.12.2026: §3.3e höchstens 3–4 Stationen, ein Bildfeld, kein Jahressprung ohne Brücke, Kritik <7/10 nie übergehen (Jakob 16.12., Lehre aus #95).
 - 16.12.2026: §12 Pin-Pflicht verschärft: `tools/check_pins.py` im Release-Check Pflicht, Pin auf neuer ID nach Neu-Upload, MacBook statt Warten, täglicher Automatik-Check 18:00, Dauerauftrag Kurs-Kommentar ohne Einzelfreigabe (Jakob 16.12., 17 Filme ohne Pin gefunden).
 - 16.12.2026: §10 Skill-Check nach jedem Skill (abhaken, ✗ wiederholen und ausbessern) mit Zeile „Skill-Check: X von Y“ (Jakob, #105).
