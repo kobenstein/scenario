@@ -1,5 +1,6 @@
 // Film 97 · B3's own helpers (c08–c10), on top of lib/f97_kit.mjs (the kit is the lead's: never edited from here).
 //   zoomAt / zr / zp / pulse ........ camera helpers (as in c01)
+//   lateEase(c) / calmPan(o) ........ calm carriers (smooth.py <= 12): a late-loaded portal ease, a trapezoid pan instead of K.panFn's whip
 //   sleeve(ctx, x, y, ang, L, t, o) .. a hand out of a sleeve (K.sleeveHand with a palette: o.coat = COAT_YOU (default) | COAT_COLL (indigo:
 //                                      colleagues; only YOU wear yellow); returns the index fingertip)
 //   pen(ctx, x, y, ang, len, t, o) ... a fountain pen, nib at (x, y), the body runs back along ang
@@ -20,6 +21,19 @@ export const zr = (r, z, fx, fy) => [fx + (r[0] - fx) * z, fy + (r[1] - fy) * z,
 export const zp = (p, z, fx, fy) => [fx + (p[0] - fx) * z, fy + (p[1] - fy) * z];
 export const pulse = (t, t0, d = .5) => Math.sin(Math.PI * span(t, t0, t0 + d));
 export const fade = (t, a0, a1, b0, b1) => span(t, a0, a1) * (1 - span(t, b0, b1));
+
+// ---------------------------------------------------------------- calm carriers (smooth.py ≤ 12)
+// lateEase(c, a): K.trapEase(a) on a warped clock w = u - c sin(pi u) / pi: slower at the start (where a big zoom still has the whole detailed
+// picture in frame), faster once the window fills the frame. For portals into small windows (c09 W.06 → N.01, c10 E.12 → E.13).
+export const lateEase = (c, a = .15) => { const tr = K.trapEase(a); return (u) => { u = clamp(u); return tr(u - c * Math.sin(Math.PI * u) / Math.PI); }; };
+// calmPan(o): K.panFn with a trapezoid speed (K.panFn's quartIO peaks at 4x the mean speed: over 1 s a whip pan, smooth.py 25-28).
+// o { dir -1 (everything moves left), a (trapEase ramp, .3), carrier(ctx, u, t) }; give it >= 1.5 s.
+export const calmPan = (o = {}) => (ctx, u, dA, dB, t) => {
+  const e = K.trapEase(o.a ?? .3)(u), d = (o.dir ?? -1) * W;
+  ctx.save(); ctx.translate(d * e, 0); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dA(ctx); ctx.restore();
+  ctx.save(); ctx.translate(-d * (1 - e), 0); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dB(ctx); ctx.restore();
+  if (o.carrier) o.carrier(ctx, u, t, e);
+};
 // a caps line that swaps: a leaves upward, b rises from below inside one mask (c01's swapLine, caps type)
 export function swapCaps(ctx, a, b, x, y, size, u, o = {}) {
   const e = quartIO(u); ctx.save(); ctx.beginPath(); ctx.rect(0, y - size * 1.1, W, size * 1.45); ctx.clip();

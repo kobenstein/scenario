@@ -233,7 +233,7 @@ function camD(t, tt, plan) {
   const base = 1.08 + .08 * sineIO(span(t, tt.none - .9, tt.asks));
   const pic = plan.L.find((l) => l.k === 'pic'), fed = fedAt(t, plan), top = SLOT - fed;
   const wy = top + pic.y + 16 + WIN7[3] / 2, wx = PX0 + WIN7[0] + WIN7[2] / 2;
-  const inn = sineIO(span(t, tt.ofyou + .25, tt.speak + .85)) * (1 - sineIO(span(t, tt.fifties - .1, tt.fifties + .55)));
+  const inn = sineIO(span(t, tt.ofyou + .25, tt.speak + .85)) * (1 - sineIO(span(t, tt.fifties - .45, tt.fifties + .6)));
   const zIn = 1.95;
   return { z: lerp(base, zIn, inn), fx: lerp(960, wx, inn), fy: lerp(SLOT - 40, wy, inn), sx: lerp(960, 960, inn), sy: lerp(SLOT - 40, 520, inn), inn };
 }
@@ -286,21 +286,23 @@ function paper(ctx, t, tt, plan, o = {}) {
 function drawD(ctx, t, s, tt, plan, hC) {
   K.ground(ctx, t, GROUND8);
   const c = camD(t, tt, plan), fed = fedAt(t, plan), top = SLOT - fed;
-  const turn = span(t, tt.fifties + .2, tt.fifties + 1.65);                                 // the receipt tears off, turns, thins into the line
+  const turn = span(t, tt.fifties + .2, tt.fifties + 1.7);                                  // the receipt tears off, turns, thins into the line
   const tear = expoIn(span(t, tt.fifties + .05, tt.fifties + .55));
   const streetOn = vigOnD(t, tt, plan)[1] + VIGP[3] > -40;                                  // skip the live street once it has scrolled away
   const drawStreet = (cx) => { if (streetOn) drawC(cx, t, hC, tt); };
+  const ink = 1 - smooth(span(t, tt.fifties + .2, tt.fifties + .7));   // item 7's picture and the print fade while the turn is still slow
+  // the printer: a dark body under the lip (the paper comes out of the slot); it drops away (tear)
+  const body = () => { ctx.save(); ctx.translate(0, 320 * tear);
+    ctx.fillStyle = K.lin(ctx, 0, SLOT, 0, SLOT + 300, [[0, '#18224e'], [1, '#080c24']]); ctx.beginPath(); ctx.roundRect(PX0 - 70, SLOT + 4, PW + 140, 420, 26); ctx.fill();
+    ctx.fillStyle = rgba(STEEL.base, .35); ctx.fillRect(PX0 - 50, SLOT + 6, PW + 100, 2); ctx.restore(); };
+  const lip = () => { ctx.save(); ctx.translate(0, 320 * tear); ctx.fillStyle = '#05081c'; ctx.beginPath(); ctx.roundRect(PX0 - 40, SLOT - 4, PW + 80, 12, 6); ctx.fill(); ctx.restore(); };
   if (turn <= 0) {
     ctx.save(); camApply(ctx, c);
-    // the printer: a dark body under the lip (the paper comes out of the slot)
-    ctx.save(); ctx.translate(0, 320 * tear);
-    ctx.fillStyle = K.lin(ctx, 0, SLOT, 0, SLOT + 300, [[0, '#18224e'], [1, '#080c24']]); ctx.beginPath(); ctx.roundRect(PX0 - 70, SLOT + 4, PW + 140, 420, 26); ctx.fill();
-    ctx.fillStyle = rgba(STEEL.base, .35); ctx.fillRect(PX0 - 50, SLOT + 6, PW + 100, 2);
-    ctx.restore();
+    body();
     ctx.save(); ctx.beginPath(); ctx.rect(PX0 - 200, -4000, PW + 400, 4000 + SLOT + 2); ctx.clip();
-    ctx.translate(PX0, top); paper(ctx, t, tt, plan, { drawStreet });
+    ctx.translate(PX0, top); paper(ctx, t, tt, plan, { drawStreet, ink });
     ctx.restore();
-    ctx.save(); ctx.translate(0, 320 * tear); ctx.fillStyle = '#05081c'; ctx.beginPath(); ctx.roundRect(PX0 - 40, SLOT - 4, PW + 80, 12, 6); ctx.fill(); ctx.restore();   // the lip
+    lip();
     ctx.restore();
     // item 7's captions (screen space, on the picture: legible while the camera leans in)
     if (c.inn > .02) {
@@ -312,16 +314,20 @@ function drawD(ctx, t, s, tt, plan, hC) {
     }
     return;
   }
-  // the turn: the visible part of the receipt rotates -90° (first items to the left) and thins into the time line of c09
-  const e1 = sineIO(span(turn, 0, .7)), e2 = sineIO(span(turn, .35, 1));
-  const c0 = camD(tt.fifties + .2, tt, plan), visTop = Math.max(0, -top - 40), visBot = Math.max(visTop + 400, SLOT - top);   // paper rows on screen
+  // the turn: the visible part of the receipt rotates -90° (first items to the left) and thins into the time line of c09. The camera keeps
+  // pulling back through it (live camD; a camera frozen at the turn's start stopped the pull-back dead), the rotation runs on a trapezoid
+  // over 1.2 s, and the picture's ink fades while the turn is still slow (`ink` above; a full-size sheet washing to blank at full turning
+  // speed: smooth.py 19)
+  const e1 = K.trapEase(.3)(span(turn, 0, .8)), e2 = sineIO(span(turn, .3, 1));
+  const c0 = c, visTop = Math.max(0, -top - 40), visBot = Math.max(visTop + 400, SLOT - top);   // paper rows on screen
   const Lp = visBot - visTop, cx0 = c0.sx + (PX0 + PW / 2 - c0.fx) * c0.z, cy0 = c0.sy + (top + (visTop + visBot) / 2 - c0.fy) * c0.z;
   const tl = TIMELINE0, tx = (tl.x0 + tl.x1) / 2, ty = tl.y;
   const len = lerp(Lp * c0.z, tl.x1 - tl.x0, e2), th = lerp(PW * c0.z, tl.th, e2), ang = -Math.PI / 2 * e1;
+  ctx.save(); camApply(ctx, c); body(); lip(); ctx.restore();
   ctx.save(); ctx.translate(lerp(cx0, tx, e2), lerp(cy0, ty, e2)); ctx.rotate(ang);
   ctx.scale(th / PW, len / Lp); ctx.translate(-PW / 2, -(visTop + visBot) / 2);
   ctx.beginPath(); ctx.rect(-20, visTop, PW + 40, Lp); ctx.clip();
-  paper(ctx, t, tt, plan, { drawStreet, shadow: e2 < .5, ink: 1 - smooth(span(turn, .02, .42)), vig: streetOn });
+  paper(ctx, t, tt, plan, { drawStreet, shadow: e2 < .5, ink, vig: streetOn });
   ctx.restore();
   if (e2 > .6) { ctx.save(); ctx.globalAlpha *= smooth(span(e2, .6, 1)); ctx.fillStyle = P.cream; ctx.fillRect(lerp(cx0, tx, e2) - len / 2, ty - tl.th / 2, len, tl.th); ctx.restore(); }
 }

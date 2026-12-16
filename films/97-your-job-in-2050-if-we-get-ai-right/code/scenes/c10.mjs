@@ -117,8 +117,9 @@ function drawL(ctx, t, s, tt) {
     }
   });
   caps(ctx, 'NOT A MACHINE', W / 2, 800, span(t, tt.mach - .05, tt.mach + .35) * (1 - span(t, tt.e3 + .2, tt.e3 + .6)), { size: 34, col: P.cream, align: 'center', spacing: .3 });
-  // E.04: night sinks over the town; the kernsatz returns as in M.09 (two lines, "say no." gold); E.05: the night lifts
-  const v = smooth(span(t, tt.e4 - .1, tt.e4 + .6)) * (1 - smooth(span(t, tt.e5 - .25, tt.e5 + .5)));
+  // E.04: night sinks over the town; the kernsatz returns as in M.09 (two lines, "say no." gold); E.05: the night lifts only once the type
+  // has sunk (in the pause before "And every no"): no type ever lies over the bright sheet
+  const v = smooth(span(t, tt.e4 - .1, tt.e4 + .6)) * (1 - smooth(span(t, tt.e5 + .05, tt.e5 + .6)));
   if (v > 0) { ctx.fillStyle = rgba(NIGHT.a, .76 * v); ctx.fillRect(-W, -H, W * 3, H * 3); }
   kernsatz(ctx, t, tt);
   // E.05 THAT DAY COMES CLOSER · E.06 the mission line · E.07 the question · E.08 the subscribe light (the left third, the sun keeps the centre)
@@ -135,7 +136,7 @@ function drawL(ctx, t, s, tt) {
   big(ctx, [['Want a future', 0]], TX, 330, 68, span(t, tt.e7 - .05, tt.e7 + .35) * qo);
   big(ctx, [['where work is', 0]], TX, 412, 68, span(t, tt.where7 - .05, tt.where7 + .35) * qo);
   big(ctx, [['your ', 0], ['choice?', .95]], TX, 494, 68, span(t, tt.choice7 - .05, tt.choice7 + .35) * qo);
-  const su = span(t, tt.subscribe - .1, tt.subscribe + .3) * (1 - span(t, tt.e9 - .55, tt.e9 - .25)), lt = expoOut(span(t, tt.subscribe - .02, tt.subscribe + .3));
+  const su = span(t, tt.subscribe - .1, tt.subscribe + .3) * (1 - span(t, tt.e9 - .75, tt.e9 - .45)), lt = expoOut(span(t, tt.subscribe - .02, tt.subscribe + .3));
   if (su > 0) { const lx = TX + 12, ly = 412; halo(ctx, lx, ly, 90 * (.6 + .4 * lt), .55 * lt * su, WIN.lit, WIN.core); ctx.save(); ctx.globalAlpha *= su; ctx.fillStyle = mixHex(WIN.deep, WIN.core, lt); ctx.beginPath(); ctx.arc(lx, ly, 11, 0, 7); ctx.fill(); ctx.restore();
     caps(ctx, 'SUBSCRIBE', TX + 44, 426, su, { size: 42, col: KG, spacing: .3 }); }
 }
@@ -145,7 +146,8 @@ const L2 = { y: 668, size: 172, words: ['afford ', 'to ', 'say ', 'no.'] };
 const lay = (L) => { const ws = L.words.map((w) => measure(w, L.size)), x0 = 960 - ws.reduce((a, b) => a + b, 0) / 2; return ws.map((w, i) => [x0 + ws.slice(0, i).reduce((a, b) => a + b, 0), w]); };
 const L1X = lay(L1), L2X = lay(L2);
 function kernsatz(ctx, t, tt) {
-  const w = tt.k9, s1 = span(t, tt.e5 - .3, tt.e5 + .15), s2 = span(t, tt.e5 - .15, tt.e5 + .3), s3 = span(t, tt.everyNo - .2, tt.everyNo + .25);
+  // the exit, staggered top → bottom, "say no." last: all of it sinks in the pause after "no." (before the night lifts, see drawL)
+  const w = tt.k9, s1 = span(t, tt.e5 - .5, tt.e5 - .1), s2 = span(t, tt.e5 - .4, tt.e5), s3 = span(t, tt.e5 - .25, tt.e5 + .15);
   L1.words.forEach((wd, i) => { const u = span(t, w[i] - .08, w[i] + .3) * (1 - s1); if (u > 0) maskLine(ctx, [[wd, 0]], L1X[i][0], L1.y, L1.size, rise(u), { glow: true }); });
   L2.words.forEach((wd, i) => { const u = span(t, w[8 + i] - .08, w[8 + i] + .3) * (1 - (i < 2 ? s2 : s3)); if (u > 0) maskLine(ctx, [[wd, 0]], L2X[i][0], L2.y, L2.size, rise(u), { glow: true, col: i >= 2 ? GW : P.cream }); });
   const ru = span(t, w[11] + .3, w[11] + .9) * (1 - s3), x0 = L2X[2][0], x1 = L2X[3][0] + L2X[3][1];
@@ -185,11 +187,16 @@ const SK_NOTE = (() => { const bx = SKG.box[0] + SKG.box[2] * .7, by = SKG.box[1
   const circ = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI * 2.1; circ.push([sx + 52 + Math.cos(a) * 22, sy + Math.sin(a) * 22]); }
   return [[[bx, by + 4], [bx + 18, by + 42], [bx + 6, by + 34]], [[bx + 18, by + 42], [bx + 22, by + 28]], circ, ...ray]; })();
 const SK2 = (() => { const [x, y, w, h] = F2; const L = []; L.push([[x + 6, y + h * .8], [x + w - 6, y + h * .8 + 2]]);   // the street: ground, the halls far, the open front, you with the card
-  L.push([[x + 10, y + h * .55], [x + 40, y + h * .45], [x + 40, y + h * .55], [x + 70, y + h * .45], [x + 70, y + h * .55], [x + 100, y + h * .45], [x + 100, y + h * .55], [x + 200, y + h * .55]]);
+  L.push([[x + 10, y + h * .55], [x + 40, y + h * .45], [x + 40, y + h * .55], [x + 70, y + h * .45], [x + 70, y + h * .55], [x + 100, y + h * .45], [x + 100, y + h * .55], [x + w * .36 - 24, y + h * .55]]);
   L.push(...skRect(x + w * .56, y + h * .28, w * .38, h * .52, 200)); L.push([[x + w * .53, y + h * .25], [x + w * .97, y + h * .25]]);
   L.push([[x + w * .74, y + h * .34], [x + w * .66, y + h * .74], [x + w * .84, y + h * .74], [x + w * .76, y + h * .34]]);
-  const px = x + w * .36, gy = y + h * .8, hh = h * .44, cc = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2; cc.push([px + Math.cos(a) * 9, gy - hh + 10 + Math.sin(a) * 10]); }
-  L.push(cc, [[px, gy - hh + 20], [px - 2, gy - hh * .4]], [[px - 2, gy - hh * .4], [px - 14, gy]], [[px - 2, gy - hh * .4], [px + 12, gy]], [[px, gy - hh * .72], [px + 22, gy - hh * .55]], ...skRect(px + 20, gy - hh * .62, 10, 13, 230));
+  // you, sketched as the film draws you (no stick figure): the head, the long raincoat as one outline with a little hatching, the legs
+  // below the hem, the arm out with the time card
+  const px = x + w * .36, gy = y + h * .8, hh = h * .44, cc = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2; cc.push([px + Math.cos(a) * 8, gy - hh + 10 + Math.sin(a) * 9]); }
+  const sh = gy - hh + 22, hem = gy - hh * .2;
+  L.push(cc, [[px - 9, sh], [px - 12, sh + 8], [px - 17, hem], [px + 15, hem + 1], [px + 11, sh + 8], [px + 8, sh], [px - 9, sh]]);
+  for (let i = 0; i < 4; i++) L.push([[px - 10 + i * 6, hem - 4], [px - 4 + i * 6, hem - 16]]);
+  L.push([[px - 6, hem], [px - 7, gy]], [[px + 6, hem], [px + 8, gy]], [[px + 9, sh + 6], [px + 23, gy - hh * .56]], ...skRect(px + 21, gy - hh * .64, 10, 13, 230));
   return L; })();
 const SK3 = (() => { const [x, y, w, h] = F3; const L = []; const r = (px, py, a) => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)];   // the table: receipt, stamp, cup, the card
   const rc = [[110, 40], [220, 34], [228, 196], [118, 202], [110, 40]].map(([px, py]) => r(px, py, 0)); L.push(rc);
@@ -246,7 +253,9 @@ function drawO(ctx, t, s, tt) {
 
 // ================================================================ P  Monday morning returns: the town at dawn, the camera sinks to your window
 const HWIN = WORLD.home, WC = [HWIN[0] + HWIN[2] / 2, HWIN[1] + HWIN[3] / 2];
-function camP(t, tt) { const e = sineIO(span(t, tt.e12 + .1, tt.morning + 1.45)); return { z: Math.exp(lerp(0, Math.log(3.3), e)), fx: WC[0], fy: WC[1], tx: e * (960 - WC[0]), ty: e * (540 - WC[1]) }; }
+// a breath of a push toward your block while the world grows out of the storyboard frame; the PORTAL then does the whole dive into the
+// window in one even move (a separate push + portal stacked two zooms: seam Δ 22, this way ≤ 12)
+function camP(t, tt) { const e = sineIO(span(t, tt.e12 - .7, tt.e12 + .9)); return { z: 1 + .05 * e, fx: WC[0], fy: WC[1], tx: 0, ty: 0 }; }
 const winP = (t, tt) => { const c = camP(t, tt), r = K.viewRect(camW(c), .8, ...HWIN); return [r[0] + c.tx, r[1] + c.ty, r[2], r[3]]; };
 function drawP(ctx, t, s, tt) {
   world(ctx, t, camP(t, tt), { dawn: .8 + .15 * sineIO(span(t, tt.e12 - .2, tt.morning + 1)), home: span(t, tt.morning - .08, tt.morning + .28), sheet: sunSheet({ glow: BOXGLOW }), you: null });
@@ -262,7 +271,7 @@ function drawQ(ctx, t, s, tt) {
   const c = cardState(t, tt), z = camQ(t, tt);
   ctx.save(); zoomAt(ctx, z, 980, 540);
   K.tableTop(ctx, t, { light: .85 + .15 * smooth(span(t, tt.qA - .4, tt.qA + .8)), cup: [1530, 250] });
-  K.receipt(ctx, t, { x: RC[0], y: RC[1], w: RC[2], rot: -.05, stamp: span(t, tt.paid - .12, tt.paid + .28) });
+  K.receipt(ctx, t, { x: RC[0], y: RC[1], w: RC[2], rot: -.05, stamp: span(t, tt.paid - .02, tt.paid + .38) });
   const sh = 1 + 2.2 * c.lift;
   ctx.save(); ctx.translate(10 * sh, 16 * sh); ctx.globalAlpha *= .4 - .15 * c.lift; ctx.fillStyle = P.night0; ctx.beginPath(); ctx.roundRect(c.x - c.w / 2, c.y - c.w * 1.25 / 2, c.w, c.w * 1.25, c.w * .05); ctx.fill(); ctx.restore();
   K.timesheet(ctx, t, { x: c.x, y: c.y, w: c.w, lit: 0, ink: .6, rot: c.rot, glow: false, lines: [0, 1, 2, 3].map(() => ({ fill: 1 })), box: { text: 'YOUR CHOICE', u: 1, a: .8 } });
@@ -367,15 +376,15 @@ export default async function c10(Tm, R) {
   tt.e16 = R['E.16']; tt.nextFilm = G('next film', tt.e16); tt.yourMoney = G('your money', tt.nextFilm); tt.money = G('money', tt.yourMoney); tt.in50 = G('in twenty', tt.money); tt.y2050 = G('twenty fifty', tt.money);
   tt.end = R['END']; tt.dur = Tm.duration;
   const L = { id: 'E.01', draw: (ctx, t, s) => drawL(ctx, t, s, tt),
-    out: { k: 'fn', lead: .5, dur: 1.3, fn: K.shrinkFn([0, 0, W, H], (t) => frameO(t, tt), { fadeFrom: .45, fadeTo: .95, radius: 10 }) } };
+    out: { k: 'fn', lead: .6, dur: 1.7, fn: K.shrinkFn([0, 0, W, H], (t) => frameO(t, tt), { ease: K.trapEase(.3), fadeFrom: .5, fadeTo: .97, radius: 10 }) } };
   const O = { id: 'E.09', draw: (ctx, t, s) => drawO(ctx, t, s, tt),
-    out: { k: 'fn', lead: .6, dur: 1.2, fn: K.morphFn((t) => frameO(t, tt), [0, 0, W, H], { pushA: .96, radius: 10, fade: .05 }) } };
+    out: { k: 'fn', lead: 1, dur: 1.6, fn: K.morphFn((t) => frameO(t, tt), [0, 0, W, H], { ease: K.trapEase(.3), pushA: .96, radius: 10, fade: .05 }) } };
   const Pp = { id: 'E.12', draw: (ctx, t, s) => drawP(ctx, t, s, tt),
-    out: { k: 'portal', lead: .6, dur: 1.9, ease: K.trapEase(.4), dimA: .75, dimFrom: .1, dimCol: NIGHT.a, fadeTo: .3, win: (t) => winP(t, tt) } };
+    out: { k: 'portal', lead: 1.22, dur: 3.0, ease: B3.lateEase(.5), dimA: 1, dimFrom: 0, dimCol: NIGHT.a, fadeTo: .3, win: (t) => winP(t, tt) } };
   const Q = { id: 'E.13', pre: .55, draw: (ctx, t, s) => drawQ(ctx, t, s, tt), out: { k: 'fn', lead: .35, dur: 1.3, fn: K.revealFn((t) => Qcard(t, tt), { pushA: 1.08, radius: 14 }) } };
   const Rr = { id: 'E.14', pre: -.6, draw: (ctx, t, s) => drawR(ctx, t, s, tt),
-    out: { k: 'fn', lead: .35, dur: 1.15, fn: K.shrinkFn([0, 0, W, H], (t) => stampRect(t, tt), { fadeFrom: .45, fadeTo: .95, radius: 14 }) } };
-  const S = { id: 'E.15', draw: (ctx, t, s) => drawS(ctx, t, s, tt), out: { k: 'fn', lead: .45, dur: 1.25, fn: K.shrinkFn([0, 0, W, H], NF, { fadeFrom: .995, fadeTo: 1, radius: NFR }) } };
+    out: { k: 'fn', lead: .4, dur: 1.35, fn: K.shrinkFn([0, 0, W, H], (t) => stampRect(t, tt), { ease: K.trapEase(.3), fadeFrom: .45, fadeTo: .95, radius: 14 }) } };
+  const S = { id: 'E.15', draw: (ctx, t, s) => drawS(ctx, t, s, tt), out: { k: 'fn', lead: .55, dur: 1.45, fn: K.shrinkFn([0, 0, W, H], NF, { ease: K.trapEase(.3), fadeFrom: .995, fadeTo: 1, radius: NFR }) } };
   const Tt = { id: 'E.16', draw: (ctx, t, s) => drawT(ctx, t, s, tt) };
   return [L, O, Pp, Q, Rr, S, Tt];
 }

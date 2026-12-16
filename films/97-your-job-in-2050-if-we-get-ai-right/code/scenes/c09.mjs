@@ -7,7 +7,7 @@
 //                                                                     carrier: PORTAL into one lit window (your desk tonight) →
 // H 'N.01' NEXT 12 MONTHS · 1: your desk tonight from above: the tablet (the machine disc), the notebook; an hour lifts off the screen and
 //    becomes ink: your hand writes Mon 1.5 h · Wed 2 h · Thu 1 h · N.02 the hours rise and stack into one block: SHOW → NEGOTIATE
-//                                                      carrier: pan right, the block glides along onto the desk of the next shot →
+//                                                      carrier: pan right (B3.calmPan, 1.8 s), the block glides along onto the next desk →
 // I 'N.03' 2: you and two colleagues hand the A.I. AGREEMENT across a desk, LIKE HYMER'S · N.04 the sheet is lifted towards us, a glass
 //    shield rises over it, the machine's beam stops at the shield: NOT WATCHED · NOT DECIDED ABOUT · WITHOUT YOUR SAY       carrier: pan →
 // J 'N.05' 3: the evening class; above it your age line, a mark at 55, your dot well before it · N.06 behind 55 the training employers pay
@@ -132,11 +132,12 @@ function drawF(ctx, t, s, tt) {
 // ================================================================ G: the street at dawn, FOR EVERYONE
 const GY = 810;
 function camG(t, tt) {
-  const k = span(t, tt.gA, tt.n1), push = sineIO(span(t, tt.n1 - 1.6, tt.n1 + .2));
+  const k = span(t, tt.gA, tt.n1), push = sineIO(span(t, tt.n1 - 2.2, tt.n1 + .4));
   const base = { x: -150 + 40 * (t - tt.gA), y: drift(t, 3, 4), z: 1 + .04 * sineIO(k), fx: 960, fy: 700 };
   if (push <= 0 || !tt.gWin) return base;
-  // the last second: lean towards the window the portal will fly into
-  const [wx, wy, ww, wh] = tt.gWin, z = base.z * lerp(1, 1.5, push), fx = lerp(960, wx + ww / 2 - base.x * .8, push), fy = lerp(700, wy + wh / 2, push);
+  // the last seconds: a breath of a lean towards the window; the PORTAL then does the whole dive in one even move (lean 1.5x + portal stacked
+  // two zooms: smooth.py 25.9)
+  const [wx, wy, ww, wh] = tt.gWin, z = base.z * lerp(1, 1.08, push), fx = lerp(960, wx + ww / 2 - base.x * .8, push), fy = lerp(700, wy + wh / 2, push);
   return { ...base, z, fx, fy };
 }
 function skyG(ctx, c, t) {
@@ -185,14 +186,15 @@ const entryPos = (i) => [NB[0] - NB[2] / 2 + 46, NB[1] - NB[3] / 2 + 160 + i * 8
 const BLOCK_H = [1300, 300];                                                              // where the 4.5 h block stacks (right page, top)
 function penPath(t, tt) {   // the nib: writes entry i in [w0, w1]; returns { tip, i, k (0..1 along the entry), down (pen on paper) }
   for (let i = 0; i < 3; i++) {
-    const w0 = tt.write + i * .52 - .05, w1 = w0 + .46, [ex, ey] = entryPos(i), len = measure(ENTRIES[i][0], 46, true) + 4;
-    if (t < w1 + (i < 2 ? .06 : 0)) { const k = clamp((t - w0) / (w1 - w0)), wig = Math.sin(t * 44) * 4 * (k > 0 && k < 1 ? 1 : 0);
-      const pre = i === 0 ? sineIO(span(t, tt.write - .75, w0)) : 1, from = i === 0 ? [ex + 380, ey + 200] : [entryPos(i - 1)[0] + measure(ENTRIES[i - 1][0], 46, true), entryPos(i - 1)[1]];
+    // each entry is written in .38 s; between two entries the nib travels back to the next line start in .14 s (an instant jump was a POP)
+    const w0 = tt.write + i * .52 - .05, w1 = w0 + .38, [ex, ey] = entryPos(i), len = measure(ENTRIES[i][0], 46, true) + 4;
+    if (t < w1) { const k = clamp((t - w0) / (w1 - w0)), wig = Math.sin(t * 44) * 4 * (k > 0 && k < 1 ? 1 : 0);
+      const pre = i === 0 ? sineIO(span(t, tt.write - .75, w0)) : sineIO(span(t, w0 - .14, w0)), from = i === 0 ? [ex + 380, ey + 200] : [entryPos(i - 1)[0] + measure(ENTRIES[i - 1][0], 46, true) + 4, entryPos(i - 1)[1] - 12];
       const tip = k > 0 ? [ex + len * sineIO(k), ey - 12 + wig] : [lerp(from[0], ex, pre), lerp(from[1], ey - 12, pre) - 30 * Math.sin(Math.PI * pre)];
       return { tip, i, k, down: k > 0 && k < 1 }; }
   }
   const last = entryPos(2), away = sineIO(span(t, tt.write + 1.6, tt.write + 2.5));
-  return { tip: [lerp(last[0] + measure(ENTRIES[2][0], 46, true), 1700, away), lerp(last[1] - 12, 1000, away)], i: 3, k: 1, down: false };
+  return { tip: [lerp(last[0] + measure(ENTRIES[2][0], 46, true) + 4, 1700, away), lerp(last[1] - 12, 1000, away)], i: 3, k: 1, down: false };
 }
 function drawH(ctx, t, s, tt, hidePanBlock) {
   const z = 1 + .035 * sineIO(span(t, tt.n1, tt.n3));
@@ -311,7 +313,7 @@ function drawI(ctx, t, s, tt, hideBlock) {
   // ASK FOR AN A.I. AGREEMENT · LIKE HYMER'S (sink when the card comes to us)
   const out = 1 - span(t, tt.n4 - .2, tt.n4 + .3);
   if (out > 0) { ctx.save(); ctx.globalAlpha *= out;
-    caps(ctx, 'ASK FOR AN A.I. AGREEMENT', 960, 236, span(t, tt.n3 + .1, tt.n3 + .6), { size: 40, col: P.cream, align: 'center', spacing: .22 });
+    caps(ctx, 'ASK FOR AN A.I. AGREEMENT', 960, 236, span(t, tt.n3 + .35, tt.n3 + .85), { size: 40, col: P.cream, align: 'center', spacing: .22 });
     caps(ctx, "LIKE HYMER'S", 960, 284, span(t, tt.hymer - .05, tt.hymer + .4), { size: 26, col: GOLD.lit, align: 'center', spacing: .22 });
     ctx.restore(); }
   K.source(ctx, 'SOURCE: HYMER GROUP · GROUP WORKS AGREEMENT ON A.I. · 2025', span(t, tt.hymer, tt.hymer + .5) * (1 - span(t, tt.wsay + 1, tt.wsay + 1.5)));
@@ -360,7 +362,7 @@ function drawJ(ctx, t, s, tt) {
 // ================================================================ K: the town hall: ask for their plan
 const CARD = { x: 960, y: 352, w: 300 };
 // the push on "2050" brings the card to (960, 575) on screen: its top stays below the caps line at y 126
-function camK(t, tt) { const p = trap(span(t, tt.y2050 - .3, tt.without + .6), .3); return { z: lerp(1 + .03 * sineIO(span(t, tt.kA, tt.y2050)), 1.3, p), fx: lerp(960, CARD.x, p), fy: lerp(560, CARD.y, p), sx: 960, sy: lerp(560, 575, p) }; }
+function camK(t, tt) { const p = trap(span(t, tt.y2050 - .3, tt.without + .6), .3); return { z: lerp(1 + .05 * sineIO(span(t, tt.kA, tt.y2050)), 1.3, p), fx: lerp(960, CARD.x, p), fy: lerp(560, CARD.y, p), sx: 960, sy: lerp(560, 575, p) }; }
 const camApply = (ctx, c) => { ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.fx, -c.fy); };
 const cardRectK = (t, tt) => { const c = camK(t, tt), g = K.sheetGeom(CARD.x, CARD.y, CARD.w); return [c.sx + (g.x0 - c.fx) * c.z, c.sy + (g.y0 - c.fy) * c.z, g.w * c.z, g.h * c.z]; };
 function drawK(ctx, t, s, tt) {
@@ -408,9 +410,10 @@ export default async function c09(Tm, R) {
   tt.afloor = G('a floor so', tt.retr); tt.y2050 = G('twenty fifty isn', tt.afloor); tt.without = G('without you', tt.y2050);
   tt.e1 = R['E.01'];
   tt.gWin = null; tt.gWin = pickWindow(tt);
-  // pans between the steps (H → I → J → K): lead .45, dur 1.0; the moving block / strip is drawn by the carrier while a pan runs
-  const PAN = { lead: .45, dur: 1.0 };
-  const panHI = [tt.iA - PAN.lead, tt.iA - PAN.lead + PAN.dur], panIJ = [tt.jA - PAN.lead, tt.jA - PAN.lead + PAN.dur], panJK = [tt.kA - PAN.lead, tt.kA - PAN.lead + PAN.dur];
+  // pans between the steps (H → I → J → K): B3.calmPan (trapEase .25) over 1.8 s, each laid into the pause of the VO before its row (K.panFn's
+  // 1 s quartIO was a whip: smooth.py 25-28); the moving block / strip is drawn by the carrier while a pan runs
+  const PHI = { lead: .7, dur: 1.8 }, PIJ = { lead: .5, dur: 1.8 }, PJK = { lead: .6, dur: 1.8 }, pw = (a, p) => [a - p.lead, a - p.lead + p.dur];
+  const panHI = pw(tt.iA, PHI), panIJ = pw(tt.jA, PIJ), panJK = pw(tt.kA, PJK);
   const inWin = (t, w) => t >= w[0] && t < w[1];
   const stripCarrier = (n, w) => (ctx, u) => strip(ctx, n, 1, sineIO(clamp((u - .2) / .6)));
   const blockCarrier = (ctx, u) => {   // the 4.5 h block glides from the notebook (H) onto the desk (I) while the camera pans
@@ -422,13 +425,13 @@ export default async function c09(Tm, R) {
   const F = { id: 'W.01', pre: R['W.01'] - tt.fA, draw: (ctx, t, s) => drawF(ctx, t, s, tt),
     out: { k: 'fn', lead: .35, dur: 1.15, fn: K.revealFn((t) => boxRect(t, tt), { pushA: 1.04, radius: 14, edge: GOLD.core }) } };
   const Gs = { id: 'W.06', pre: R['W.06'] - tt.gA, draw: (ctx, t, s) => drawG(ctx, t, s, tt),
-    out: { k: 'portal', lead: .6, dur: 1.9, ease: K.trapEase(.4), zlin: .5, dimA: .8, dimFrom: .1, dimCol: NIGHT.a, fadeTo: .3, win: (t) => { const c = camG(t, tt), w = tt.gWin; return K.viewRect(c, .8, w[0], w[1], w[2], w[3]); } } };
+    out: { k: 'portal', lead: 1.65, dur: 3.35, ease: B3.lateEase(.5), dimA: 1, dimFrom: 0, dimCol: NIGHT.a, fadeTo: .3, win: (t) => { const c = camG(t, tt), w = tt.gWin; return K.viewRect(c, .8, w[0], w[1], w[2], w[3]); } } };
   const Hs = { id: 'N.01', draw: (ctx, t, s) => { drawH(ctx, t, s, tt, (tq) => tq >= panHI[0]); if (!inWin(t, panHI)) strip(ctx, 1, span(t, tt.n1 + .7, tt.n1 + 1.3), 1); },
-    out: { k: 'fn', lead: PAN.lead, dur: PAN.dur, fn: K.panFn({ dir: -1, carrier: blockCarrier }) } };
+    out: { k: 'fn', ...PHI, fn: B3.calmPan({ dir: -1, a: .25, carrier: blockCarrier }) } };
   const Is = { id: 'N.03', pre: R['N.03'] - tt.iA, draw: (ctx, t, s) => { drawI(ctx, t, s, tt, (tq) => tq < panHI[1]); if (!inWin(t, panHI) && !inWin(t, panIJ)) strip(ctx, 2, 1, 1); },
-    out: { k: 'fn', lead: PAN.lead, dur: PAN.dur, fn: K.panFn({ dir: -1, carrier: stripCarrier(3, panIJ) }) } };
+    out: { k: 'fn', ...PIJ, fn: B3.calmPan({ dir: -1, a: .25, carrier: stripCarrier(3, panIJ) }) } };
   const Js = { id: 'N.05', pre: R['N.05'] - tt.jA, draw: (ctx, t, s) => { drawJ(ctx, t, s, tt); if (!inWin(t, panIJ) && !inWin(t, panJK)) strip(ctx, 3, 1, 1); },
-    out: { k: 'fn', lead: PAN.lead, dur: PAN.dur, fn: K.panFn({ dir: -1, carrier: stripCarrier(4, panJK) }) } };
+    out: { k: 'fn', ...PJK, fn: B3.calmPan({ dir: -1, a: .25, carrier: stripCarrier(4, panJK) }) } };
   const Ks = { id: 'N.07', pre: R['N.07'] - tt.kA, draw: (ctx, t, s) => { drawK(ctx, t, s, tt); if (!inWin(t, panJK)) strip(ctx, 4, 1 - span(t, tt.y2050 - .2, tt.y2050 + .4), 1); },
     out: { k: 'fn', lead: .9, dur: 1.7, fn: K.shrinkFn((t) => cardRectK(t, tt), SUNRECT, { fadeFrom: .45, fadeTo: .95, radius: 18 }) } };
   return [F, Gs, Hs, Is, Js, Ks];
