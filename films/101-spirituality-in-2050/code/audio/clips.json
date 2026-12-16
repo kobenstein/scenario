@@ -1,0 +1,196 @@
+{
+ "_comment": "Film 101 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Elon Musk",
+   "role": "Founder of xAI",
+   "source": "Tablet Magazine interview, 1 Dec 2026 (-c2zvob2TN0 00:31:14.5-00:31:19.95)",
+   "url": "https://www.youtube.com/watch?v=-c2zvob2TN0",
+   "src_start": "00:31:14.5",
+   "src_end": "00:31:19.95",
+   "lower_third": "ELON MUSK · FOUNDER OF XAI · ORIGINAL FOOTAGE",
+   "lower_third_from": 3.2,
+   "turns": [
+    {
+     "from": 0.0,
+     "who": "Interviewer",
+     "text": "What will be the meaning and purpose of human life?"
+    },
+    {
+     "from": 3.2,
+     "who": "Elon Musk",
+     "text": "I guess we'll find out."
+    }
+   ],
+   "license": null,
+   "year": "2026",
+   "src": "Tablet Magazine interview · Dec 2026",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 5.461,
+   "slot_start": 88.83,
+   "slot_end": 94.291,
+   "sec": "2",
+   "transcript": "What will be the meaning and purpose of human life? I guess we'll find out.",
+   "in": 88.83,
+   "out": 94.291,
+   "ampel": "gelb",
+   "einordnung": "Lead-in: 'And in December, an interviewer put that question to Elon Musk.' After: 'Careful. Musk has A.I. to sell, and every reason to make it sound enormous. But notice what he does not claim: to know.'",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "What will be the meaning"
+    ],
+    [
+     1.89,
+     "and purpose of human life?"
+    ],
+    [
+     3.55,
+     "I guess we'll find out."
+    ]
+   ],
+   "cue_end": 4.7
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Demis Hassabis",
+   "role": "CEO, Google DeepMind",
+   "source": "World Economic Forum, Davos, 20 Jan 2026 (NnVW9epLlTM 00:18:30.45-00:18:39.3)",
+   "url": "https://www.youtube.com/watch?v=NnVW9epLlTM",
+   "src_start": "00:18:30.45",
+   "src_end": "00:18:39.3",
+   "lower_third": "DEMIS HASSABIS · CEO, GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+   "lower_third_from": 0.0,
+   "turns": [
+    {
+     "from": 0.0,
+     "who": "Demis Hassabis",
+     "text": "There are even bigger questions than that at that point, to do with meaning and, um, purpose, and a lot of the things that we get from our jobs, not just economically."
+    }
+   ],
+   "license": "Creative Commons",
+   "year": "2026",
+   "src": "World Economic Forum, Davos · Jan 2026",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.896,
+   "slot_start": 152.211,
+   "slot_end": 161.107,
+   "sec": "3",
+   "transcript": "There are even bigger questions than that at that point, to do with meaning and, um, purpose, and a lot of the things that we get from our jobs, not just economically.",
+   "in": 152.211,
+   "out": 161.107,
+   "ampel": "grün",
+   "einordnung": "Lead-in: 'The head of Google's A.I. lab, who also has A.I. to sell, says the economy is not even the biggest question.' After: 'So the time is coming. The meaning is not included.'",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "There are even bigger questions"
+    ],
+    [
+     1.05,
+     "than that at that point,"
+    ],
+    [
+     2.22,
+     "to do with meaning"
+    ],
+    [
+     3.63,
+     "and, um, purpose,"
+    ],
+    [
+     5.59,
+     "and a lot of the things"
+    ],
+    [
+     6.73,
+     "that we get from our jobs,"
+    ],
+    [
+     7.88,
+     "not just economically."
+    ]
+   ],
+   "cue_end": 9.07
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "John Lennox",
+   "role": "Oxford mathematician",
+   "source": "The Diary Of A CEO Clips, 5 Jun 2026 (b1_7Pt0DJos 00:00:58.9-00:01:08.7)",
+   "url": "https://www.youtube.com/watch?v=b1_7Pt0DJos",
+   "src_start": "00:00:58.9",
+   "src_end": "00:01:08.7",
+   "lower_third": "JOHN LENNOX · OXFORD MATHEMATICIAN · ORIGINAL FOOTAGE",
+   "lower_third_from": 0.0,
+   "turns": [
+    {
+     "from": 0.0,
+     "who": "John Lennox",
+     "text": "Here you have a system, even now, that has got some of the qualities we normally associate with God. It appears to be omniscient. You can ask it any question."
+    }
+   ],
+   "license": null,
+   "year": "2026",
+   "src": "The Diary Of A CEO · June 2026",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.813,
+   "slot_start": 228.837,
+   "slot_end": 238.65,
+   "sec": "5",
+   "transcript": "Here you have a system, even now, that has got some of the qualities we normally associate with God. It appears to be omniscient. You can ask it any question.",
+   "in": 228.837,
+   "out": 238.65,
+   "ampel": "gelb",
+   "einordnung": "Lead-in: 'The Oxford mathematician John Lennox, a Christian, names the temptation.' After: 'For him, bowing to that is idolatry. Believer or not: what seems to know everything is hard to contradict.'",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "Here you have a system, even now,"
+    ],
+    [
+     2.82,
+     "that has got some of the qualities"
+    ],
+    [
+     4.65,
+     "we normally associate with God."
+    ],
+    [
+     6.75,
+     "It appears to be omniscient."
+    ],
+    [
+     8.21,
+     "You can ask it any question."
+    ]
+   ],
+   "cue_end": 9.97
+  }
+ ]
+}
