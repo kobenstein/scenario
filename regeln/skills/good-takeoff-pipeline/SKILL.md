@@ -21,12 +21,11 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Vorschau-Raum → **Stopp 4**
 6. Upload + Einplanen (Skill `good-takeoff-upload`), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
 
-**SKILL-CHECK PFLICHT (Jakob 16.12.):** Am Ende JEDES Schritts, der einen Fach-Skill nutzt (Thema/Titel, Thumbnails, Motion, Upload, Wochenanalyse), und vor JEDEM Stopp:
-1. Den Skill neu öffnen (nicht aus dem Gedächtnis) und jeden Schritt, jede Pflichtprüfung und jede Regel abhaken: ✓ erledigt, ✗ nicht erledigt, – trifft nicht zu (mit Grund).
-2. Genauso diesen Pipeline-Skill und die passenden REGELN-Abschnitte.
-3. Jedes ✗ zuerst nachholen. Geht das nicht (Werkzeug fehlt, Filter blockt), in der Nachricht an Jakob beim Namen nennen.
-4. In jeder Stopp-Nachricht die Zeile „Skill-Check: X von Y erfüllt, offen: …“. Ohne diese Zeile geht kein Stopp raus.
-Das gilt auch für Nachbesserungen nach Feedback (z. B. neue Thumbnail-Runde): den ganzen Skill-Ablauf durchlaufen, nicht nur schnell neu generieren.
+**SKILL-CHECK NACH JEDEM SKILL (Jakob 16.12.):** Jedes Mal, wenn ein Skill benutzt wurde (Fach-Skill oder dieser hier), direkt danach prüfen, ob er wirklich befolgt wurde:
+1. Den Skill neu öffnen (nicht aus dem Gedächtnis) und jeden Schritt, jede Pflichtprüfung und jede Regel abhaken: ✓ erledigt, ✗ nicht erledigt, – trifft nicht zu (mit Grund). Dazu die passenden REGELN-Abschnitte.
+2. Jedes ✗ wiederholen und ausbessern, dann erneut prüfen, bis alles ✓ oder – ist. Nur wenn ein Werkzeug fehlt oder ein Filter blockt, bleibt ein ✗ stehen und wird Jakob beim Namen genannt.
+3. Erst danach geht etwas an Jakob. Jede Nachricht mit Ergebnis aus einem Skill trägt die Zeile „Skill-Check: X von Y erfüllt, offen: …“.
+Gilt auch für Nachbesserungen nach Feedback (z. B. neue Thumbnail-Runde: ganzer Skill-Ablauf, nicht nur schnell neu generieren) und im Autonom-Modus.
 
 Nach Stopp 3 ohne Zwischenstand durchbauen. Bei jedem Stopp eine Marktcheck-Tabelle (ähnliche Filme, Aufrufe, Abos, Datum) und ein Satz, warum genau das geklickt wird.
 Bei Feedback „nur minimal ändern“ Text und Storytelling nicht umschreiben, nur das Benannte.
