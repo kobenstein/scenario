@@ -273,6 +273,7 @@ function drawS5(ctx, t, s) {
     ctx.restore();
   }
   const mp = (lon, lat) => { const p = K.mapPt(MAP, lon, lat), sc = lerp(1, .62, mb); return [960 + (p[0] - 960) * sc, 300 + (p[1] - 300 - 60 * mb) * sc]; };
+  const park = mp(-35, 47);   // FRI's piece parks over the North Atlantic (open water between the six countries), the sparks start there
   // --- the week bar (out of the pile), the cut, FRI's piece
   const wr = weekRect(t, s), segW = wr[2] / 5, cut = span(t, tC - .05, tC + .3), sep = expoOut(span(t, tC + .22, tC + .8));
   const sinkB = quartIO(span(t, t11 - .1, t11 + .7)), fly = span(t, t11 + .05, t11 + 1.0), gone = smooth(span(t, tComp - .12, tComp + .15));
@@ -280,7 +281,7 @@ function drawS5(ctx, t, s) {
     let x = wr[0] + i * segW, y = wr[1], a = 1 - smooth(span(sinkB, .2, 1)) * (i < 4 ? 1 : 0); if (a <= 0) continue; let rot = 0;
     if (i < 4) y += 60 * sinkB;
     if (i === 4) { x += 70 * sep; y += 24 * sep; rot = .05 * sep;
-      if (fly > 0) { const e = sineIO(fly); x = lerp(x, 1250 - segW / 2, e); y = lerp(y, 250 - wr[3] / 2, e); a = 1 - gone; } }
+      if (fly > 0) { const e = sineIO(fly); x = lerp(x, park[0] - segW / 2, e); y = lerp(y, park[1] - wr[3] / 2, e); a = 1 - gone; } }
     ctx.save(); ctx.globalAlpha *= a; ctx.translate(x + segW / 2, y + wr[3] / 2); ctx.rotate(rot);
     const sc = i === 4 && fly > 0 ? lerp(1, .3, sineIO(fly)) : 1; ctx.scale(sc, sc);
     K.hourBlock(ctx, -segW / 2 + 3, -wr[3] / 2, segW - 6, wr[3], { glow: i === 4 ? .5 * sep + .5 * fly : 0 });
@@ -299,14 +300,14 @@ function drawS5(ctx, t, s) {
   // --- six sparks out of the cut piece, each lands on its country (the country lights when it lands)
   SIX.forEach(([key, lon, lat], k) => {
     const t0 = tComp - .1 + k * .1, u = span(t, t0, land(k) + .5); if (u <= 0 || u >= 1.2) return;
-    const from = [1250, 250], to = mp(lon, lat), e = quartIO(clamp(u)), x = lerp(from[0], to[0], e), y = lerp(from[1], to[1], e) - 120 * Math.sin(Math.PI * e);
+    const from = park, to = mp(lon, lat), e = quartIO(clamp(u)), x = lerp(from[0], to[0], e), y = lerp(from[1], to[1], e) - 120 * Math.sin(Math.PI * e);
     const fl = pulse(t, land(k) + .45, .5);
     if (u < 1) { halo(ctx, x, y, 26, .8, GOLD.lit, GOLD.core); ctx.fillStyle = GOLD.core; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
     if (fl > 0) halo(ctx, to[0], to[1], 70, .6 * fl, GOLD.lit, GOLD.core);
   });
   const sixU = span(t, tBig - .1, tBig + .35) * (1 - smooth(span(t, t12 - .4, t12)));
   caps(ctx, 'THE BIGGEST STUDY YET', 960, 768, sixU, { size: 34, col: P.cream, align: 'center', spacing: .22 });
-  caps(ctx, '141 COMPANIES · 2,896 WORKERS · 6 COUNTRIES', 960, 806, span(t, tComp - .1, tComp + .35) * (1 - smooth(span(t, t12 - .4, t12))), { size: 22, col: GOLD.lit, align: 'center', spacing: .18 });
+  caps(ctx, '141 ORGANIZATIONS · 2,896 WORKERS · 6 COUNTRIES', 960, 806, span(t, tComp - .1, tComp + .35) * (1 - smooth(span(t, t12 - .4, t12))), { size: 22, col: GOLD.lit, align: 'center', spacing: .18 });
   K.source(ctx, 'SOURCE: FAN, SCHOR, KELLY & GU · NATURE HUMAN BEHAVIOUR · JUL 2025 · BURNOUT 1–5, SATISFACTION 0–10', span(t, tBig, tBig + .5) * (1 - span(t, t14 - .3, t14)));
   // --- 1.12 / 1.13: the gauges; 1.14 they slide into the 16:9 frame the clip opens from
   const fu = expoOut(span(t, tCo - .15, tCo + .45)), gm = quartIO(span(t, tRes - .2, tRes + .75));
@@ -321,7 +322,8 @@ function drawS5(ctx, t, s) {
     const u = span(t, g.tIn - .55, g.tIn + .25); if (u <= 0) return;
     const mv = quartIO(span(t, g.tMv - .05, g.tMv + .6)), v = lerp(g.v0, g.v1, mv);
     const x = lerp(g.x, FR[0] + FR[2] * (k ? .72 : .28), gm), y = lerp(560, FR[1] + FRH * .66, gm) + drift(t, 2, 4 + k), r = lerp(180, 96, gm);
-    K.gauge(ctx, x, y, r, t, { v, u, line: g.v0, label: gm < .3 ? g.label : null, a: 1 });
+    ctx.save(); ctx.globalAlpha *= clamp(u * 4); ctx.fillStyle = rgba(NIGHT.a, .9); ctx.beginPath(); ctx.arc(x, y, r * 1.08, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.restore();   // the dial's dark face first, so the needle never floats over the map
+    K.gauge(ctx, x, y, r, t, { v, u: span(t, g.tIn - .42, g.tIn + .25), line: g.v0, label: gm < .3 ? g.label : null, a: 1 });
     if (gm >= .3) caps(ctx, g.label, x, y + 34, 1, { size: 14, col: P.cream, align: 'center', spacing: .16 });
     const nu = span(t, g.tMv - .05, g.tMv + .35) * (1 - smooth(span(gm, 0, .4)));
     if (nu > 0) { T(ctx, g.num[0] + ' → ', x, y + 132, { size: 44, serif: true, col: P.cream, align: 'right', a: nu }); T(ctx, g.num[1], x, y + 132, { size: 44, serif: true, col: GW, a: nu }); }

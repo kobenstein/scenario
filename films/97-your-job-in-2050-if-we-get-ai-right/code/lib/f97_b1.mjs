@@ -141,12 +141,13 @@ export function hallInside(ctx, t, r, k, o = {}) {
 }
 
 // irisFn(c, o): K.iris without the clip to B's frame (B's ground already reaches 3× its frame), so the growing circle never shows B's
-// rectangle edge while B is still scaled down. c = (t) => [cx, cy, r0] (or a fixed triple). o.pushA, o.rim as K.iris.
+// rectangle edge while B is still scaled down. c = (t) => [cx, cy, r0] (or a fixed triple). o.pushA, o.rim as K.iris; o.ease (quartIO;
+// sineIO halves the peak speed of the circle's edge: smooth.py)
 export function irisFn(c, o = {}) {
   const { W, H, clamp, lerp, quartIO, rgba, P } = K;
   return (ctx, u, dA, dB, t) => {
     const [cx, cy, r0] = typeof c === 'function' ? c(t) : c;
-    const e = quartIO(clamp(u)), R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.02, r = Math.exp(lerp(Math.log(Math.max(4, r0)), Math.log(R), e));
+    const e = (o.ease || quartIO)(clamp(u)), R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.02, r = Math.exp(lerp(Math.log(Math.max(4, r0)), Math.log(R), e));
     const zA = 1 + e * (o.pushA ?? .6); ctx.save(); ctx.transform(zA, 0, 0, zA, cx - cx * zA, cy - cy * zA); dA(ctx); ctx.restore();
     const k = Math.exp(lerp(Math.log(clamp(r0 * 2.2 / H, .05, 1)), 0, e)), bx = lerp(cx, W / 2, e), by = lerp(cy, H / 2, e);
     ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.fillStyle = P.night0; ctx.fillRect(0, 0, W, H);
@@ -207,4 +208,29 @@ export const objFlyFn = (src, dst, o = {}) => (ctx, u, dA, dB, t) => {
   if (sh > 0) { ctx.fillStyle = rgba(P.night0, sh); ctx.beginPath(); ctx.roundRect(r[0] + (10 + 26 * mid) * Math.max(k, .4), r[1] + (14 + 40 * mid) * Math.max(k, .4), r[2], r[3], rr); ctx.fill(); }
   ctx.globalAlpha = aO; ctx.beginPath(); ctx.roundRect(r[0], r[1], r[2], r[3], rr); ctx.clip(); ctx.drawImage(sc, ex, fy, W * k, H * k);
   ctx.restore();
+};
+
+// revealFn1(rect, o): K.revealFn, but B fades in as ONE layer (drawn once into the scratch canvas). Drawn straight with globalAlpha, B's
+//   own sky and hills show through its sheet during the fade and grey it (S.02: E's paper opens into the leitbild's sheet on the same spot).
+//   o { pushA, radius, edge, fade } as K.revealFn
+export const revealFn1 = (rect, o = {}) => (ctx, u, dA, dB, t) => {
+  const e = quartIO(u), r = typeof rect === 'function' ? rect(t) : rect, x = lerp(r[0], -20, e), y = lerp(r[1], -20, e), w = lerp(r[2], W + 40, e), h = lerp(r[3], H + 40, e), z = lerp(1, o.pushA ?? 1.06, e);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); dA(ctx); ctx.restore();
+  const fa = smooth(span(u, 0, o.fade ?? .16));
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, (o.radius ?? 6) * (1 - e)); ctx.clip();
+  if (fa >= 1) dB(ctx); else if (fa > 0) { const [sc, sx] = scratch(); sx.clearRect(0, 0, W, H); dB(sx); ctx.globalAlpha = fa; ctx.drawImage(sc, 0, 0); }
+  ctx.restore();
+  if (e < .97) { ctx.save(); ctx.strokeStyle = rgba(o.edge || GOLD.core, .8 * (1 - e) * fa); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, y, w, h, (o.radius ?? 6) * (1 - e)); ctx.stroke(); ctx.restore(); }
+};
+// tiltFn(o): a slow camera tilt across the boundary: the page goes on below (A moves up out of the frame, B follows it from below, one
+//   continuous sheet of space). K.panFn eases with quartIO (peak 4× the mean speed: a whip over a full frame height); this one with sineIO
+//   (1.57×) for a calm glide of ≥ 1.6 s. Both pages sink a little into the night while they travel (o.dim × sin(πe), the same for both, so
+//   the seam shows no step) and a soft shadow lies on the seam: text-dense pages moving a full frame height stay under smooth.py's 12.
+//   o { dir -1 (everything moves up) | 1, dim (.35), seam (shadow alpha on the seam, .5), dimCol }
+export const tiltFn = (o = {}) => (ctx, u, dA, dB, t) => {
+  const e = sineIO(clamp(u)), up = (o.dir ?? -1) < 0, d = (up ? -1 : 1) * H, col = o.dimCol ?? NIGHT.a, k = Math.sin(Math.PI * e), m = (o.dim ?? .35) * k;
+  ctx.save(); ctx.translate(0, d * e); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dA(ctx); if (m > 0) { ctx.fillStyle = rgba(col, m); ctx.fillRect(0, 0, W, H); } ctx.restore();
+  ctx.save(); ctx.translate(0, -d * (1 - e)); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dB(ctx); if (m > 0) { ctx.fillStyle = rgba(col, m); ctx.fillRect(0, 0, W, H); } ctx.restore();
+  const ys = up ? H * (1 - e) : H * e, g = 150, sa = (o.seam ?? .5) * k;   // the seam between A's edge and B's edge
+  if (sa > 0) { ctx.fillStyle = lin(ctx, 0, ys - g, 0, ys + g, [[0, rgba(col, 0)], [.5, rgba(col, sa)], [1, rgba(col, 0)]]); ctx.fillRect(0, ys - g, W, 2 * g); }
 };

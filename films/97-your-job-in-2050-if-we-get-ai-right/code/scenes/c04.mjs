@@ -1,20 +1,21 @@
 // Film 97 · c04 (B1) · 1.15–1.28: Mexico's law, OpenAI's proposal, the deal, LINE 1 (wow), Thursday evening, SUBSCRIBE 1. Six shots:
 // S1 '1.15' (the C3 clip pulls back into the map card) MEXICO in a card; five bars fall 48 → 40 (2026–2030): 48 on "forty-eight", 40 on
 //    "forty", the three steps on "step by step"; FULL PAY · 1.16 a document rises under the bars, they stand on its edge: CONSTITUTION ·
-//    ARTICLE 123                                                            (the camera tilts down the page to the next document) →
+//    ARTICLE 123                                                   (the camera tilts down the page to the next document: tiltFn) →
 // S2 '1.17' the OpenAI paper (rebuilt, no logo): its sentence, "32-hour/four-day workweek pilots with no loss in pay" marked gold; small:
 //    "These ideas are intentionally early and exploratory" · 1.18 the paper's own words underlined: IF OUTPUT HOLDS → A PERMANENT SHORTER
-//    WEEK · → OR BANKABLE PAID TIME OFF · 1.19 a cyan stamp SELLS A.I. · 1.20 the marked words glow: IN WRITING
+//    WEEK · → OR EXTRA PAID TIME OFF · 1.19 a cyan stamp SELLS A.I. · 1.20 the marked words glow: IN WRITING
 //                                                                  (pull: the paper shrinks into the contract on the table) →
-// S3 '1.21' a long table, two sides; the gold seal DEAL lands on the contract: A LAW OR A CONTRACT; the hours the machine saves fly
+// S3 '1.21' a long table, two sides; the gold seal DEAL lands on the contract: A LAW OR A CONTRACT (both sides sign); the hours fly
 //    through the seal and come out as a four-day week MON–THU: FULL PAY          (morph: the big sheet grows out of the HUD clock) →
 // S4 '1.22' THE TIMESHEET (paper, no sun): line 1 fills gold (in step with the clock's FILL) · 1.23 WOW: close on line 1, a big 40 rolls
 //    to 32 and drops into the line · 1.24 the camera pulls back: line 1 gold, three grey lines, the empty HOURS box: STEP 1 · NOT THE GOAL
 //                                                                                    (portal into the empty HOURS box) →
 // S5 '1.25' Thursday evening: you at your bench; above you the four-day week MON–THU in a closed frame (no NO box): STILL A WEEK YOU
 //    CAN'T SAY NO TO                                                                     (iris out of the bench lamp) →
-// S6 '1.26' the night town under the sheet (line 1 won), lit windows, people walking home: SO THAT SUPERINTELLIGENCE GOES WELL FOR
-//    EVERYBODY · 1.27 the beat · 1.28 SUBSCRIBE (a soft light, no logo), the clock glows    carrier: line 2 of the clock → card 2 (c05)
+// S6 '1.26' the night town under the halls (no sun: the leitbild is kept for S.02–S.05, 4.11, E.01–END), lit windows, people walking
+//    home: SO THAT SUPERINTELLIGENCE GOES WELL FOR EVERYBODY · 1.27 the beat · 1.28 SUBSCRIBE (a soft light, no logo), the clock glows
+//                                                                          carrier: line 2 of the clock → card 2 (c05)
 import * as K from '../lib/f97_kit.mjs';
 import * as B from '../lib/f97_b1.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, drift, caps, T, halo, GOLD, STEEL, SHEET, KG, CH,
@@ -50,7 +51,7 @@ function drawS1(ctx, t, s) {
   caps(ctx, 'MEXICO', mx + mw / 2, my + mh + 52, span(t, s.a - .1, s.a + .4), { size: 30, col: P.cream, align: 'center', spacing: .26 });
   caps(ctx, 'THE WHOLE COUNTRY', mx + mw / 2, my + mh + 88, span(t, tWhole - .1, tWhole + .35), { size: 20, col: INK.sub, align: 'center', spacing: .2 });
   // 1.16: the page rises under the bars; their base line becomes its top edge
-  const pu = expoOut(span(t, t16 - .35, t16 + .45)), py = lerp(1140, BAR.y, pu);
+  const pu = 1 - (1 - span(t, t16 - .45, t16 + .6)) ** 3, py = lerp(1140, BAR.y, pu);   // cubic out (expoOut started at 139 px a frame)
   if (pu > 0) {
     ctx.fillStyle = rgba(P.night0, .45); ctx.beginPath(); ctx.roundRect(CON.x + 10, py + 14, CON.w, CON.h, 8); ctx.fill();
     ctx.fillStyle = K.lin(ctx, CON.x, py, CON.x + CON.w, py + CON.h, [[0, PAPER.lit], [.7, PAPER.body], [1, PAPER.edge]]); ctx.beginPath(); ctx.roundRect(CON.x, py, CON.w, CON.h, 8); ctx.fill();
@@ -61,7 +62,9 @@ function drawS1(ctx, t, s) {
   const us = [span(t, t48 - .15, t48 + .5), 0, 0, 0, span(t, t40 - .15, t40 + .5)]; for (let i = 1; i <= 3; i++) us[i] = span(t, tStep - .12 + (i - 1) * .24, tStep + .45 + (i - 1) * .24);
   BAR.vals.forEach((v, i) => {
     if (us[i] <= 0) return;
-    K.stepBars(ctx, t, { x: barX(i), y: BAR.y, w: BAR.w, gap: BAR.gap, unit: BAR.unit, vals: [v], u: us[i], hi: i === 4 && us[4] >= 1 ? 0 : -1, col: GOLD.lit });
+    const sb = { x: barX(i), y: BAR.y, w: BAR.w, gap: BAR.gap, unit: BAR.unit, vals: [v], u: us[i], hi: -1, col: GOLD.lit };
+    K.stepBars(ctx, t, sb);
+    if (i === 4) { const hk = smooth(span(t, t40 + .5, t40 + 1)); if (hk > 0) K.stepBars(ctx, t, { ...sb, hi: 0, a: hk }); }   // 40 lights up (a fade, not a switch)
     caps(ctx, BAR.years[i], barX(i) + BAR.w / 2, BAR.y + 36, span(us[i], .3, 1), { size: 20, col: mixHex(INK.sub, PAPER.ink2, pu), align: 'center', spacing: .1 });
   });
   caps(ctx, 'HOURS A WEEK', barX(0) - 24, BAR.y - 48 * BAR.unit + 12, span(t, t48 + .1, t48 + .5), { size: 18, col: INK.sub, align: 'right', spacing: .16 });
@@ -131,7 +134,7 @@ function drawS2(ctx, t, s) {
 // ================================================================ S3 1.21: the deal at the table; saved hours through the seal → a four-day week
 const TB = { cx: 960, cy: 560, w: 1300, depth: 260 };
 const CT = [845, 478, 230, 230 * DOC[3] / DOC[2]];   // the contract on the table (the OpenAI paper lands on it: same aspect as the paper)
-const SEAL = [CT[0] + CT[2] / 2, CT[1] + CT[3] / 2], DISC = [270, 520], ROW = { x: 1190, y: 238, w: 100, h: 84, gap: 16 };
+const SEAL = [CT[0] + CT[2] / 2, CT[1] + CT[3] / 2], DISC = [270, 520], ROW = { x: 1250, y: 215, w: 100, h: 84, gap: 16 };   // the row clears the far side (heads) and the HUD zone
 // the camera: a slow push towards the contract while the deal is struck, holding through the hours and the week
 function camS3(t, s) { return { z: 1 + .1 * sineIO(span(t, s.a + .6, s.w('a law') + .4)), fx: SEAL[0], fy: SEAL[1] - 40 }; }
 const ctS3 = (t, s) => { const c = camS3(t, s); return zr(CT, c.z, c.fx, c.fy); };
@@ -145,6 +148,13 @@ function drawS3(ctx, t, s) {
   ctx.fillStyle = K.lin(ctx, CT[0], CT[1], CT[0] + CT[2], CT[1] + CT[3], [[0, PAPER.lit], [1, PAPER.body]]); ctx.beginPath(); ctx.roundRect(CT[0], CT[1], CT[2], CT[3], 6); ctx.fill();
   ctx.fillStyle = rgba(PAPER.ink2, .55); for (let k = 0; k < 6; k++) ctx.fillRect(CT[0] + 20, CT[1] + 24 + k * 18, CT[2] * (k === 5 ? .4 : .8), 3);
   ctx.strokeStyle = rgba(PAPER.ink, .6); ctx.lineWidth = 2; for (const sx of [CT[0] + 22, CT[0] + CT[2] - 96]) { ctx.beginPath(); ctx.moveTo(sx, CT[1] + CT[3] - 20); ctx.lineTo(sx + 74, CT[1] + CT[3] - 20); ctx.stroke(); }
+  // the two sides sign on "contract": a signature runs along each line, the near side first, then the far side
+  [[CT[0] + 22, s.w('contract') - .1], [CT[0] + CT[2] - 96, s.w('contract') + .2]].forEach(([sx, t0], k) => {
+    const u = span(t, t0, t0 + .6); if (u <= 0) return; const n = 30, m = Math.max(2, Math.ceil(n * sineIO(u))), by = CT[1] + CT[3] - 25;
+    ctx.save(); ctx.strokeStyle = rgba(PAPER.ink, .85); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let i = 0; i < m; i++) { const q = i / (n - 1), x = sx + 4 + q * 64, y = by - 7 * Math.sin(q * 12 + k * 2) * (1 - .5 * q) - 3 * Math.sin(q * 25 + k); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.restore();
+  });
   // the machine (the hours it saves come from here)
   K.machine(ctx, DISC[0], DISC[1], 42, t, { think: .4 + .4 * span(t, tSave - .5, tSave + .3) * (1 - span(t, tSave + 1.6, tSave + 2.2)) });
   // the seal lands on "a deal"
@@ -253,8 +263,8 @@ const lampS5 = (t, s) => { const z = camS5(t, s), p = [900 + (LAMP[0] - 900) * z
 function camS6(t, s) { const u = sineIO(span(t, s.a, s.r('1.28') + 1.5)); return { x: 0, y: lerp(-30, 0, u), z: lerp(1.14, 1.0, u), fx: 960, fy: 640 }; }
 function drawS6(ctx, t, s) {
   const tSo = s.w('so that'), tWant = s.r('1.27'), tSub = s.w('Then subscribe'), c = camS6(t, s);
-  K.sheetWorld(ctx, t, { cam: c, lit: .5, dawn: 0, home: 1, halls: 1, stars: 1,
-    sheet: { lines: [{ fill: 1 }], header: 1 },
+  K.sheetWorld(ctx, t, { cam: c, lit: .3, dawn: 0, home: 1, halls: 1, stars: 1,
+    sheet: { a: 0 },   // the town without its sun (no 5th leitbild visit)
     you: { x: 1180 - 22 * (t - s.a), h: 110, walk: 22 * (t - s.a), dir: -1, look: .1 } });
   // people walking home on the walkway (indigo), you among them
   K.view(ctx, c, 1, () => {
@@ -275,11 +285,11 @@ function drawS6(ctx, t, s) {
 }
 
 export default async function c04(Tm, R) {
-  const S1 = { id: '1.15', out: { k: 'fn', lead: .45, dur: 1.05, fn: K.panFn({ vertical: true, dir: -1 }) }, draw: drawS1 };
+  const S1 = { id: '1.15', out: { k: 'fn', lead: 1, dur: 2.5, fn: B.tiltFn({ dir: -1, dim: .35, seam: .5 }) }, draw: drawS1 };
   const S2 = { id: '1.17', pre: .15, out: { k: 'fn', lead: .5, dur: 1.5, fn: B.objFlyFn((t) => docS2(t, S2.h), (t) => ctS3(t, S3.h), { ease: sineIO, radius: 8, bgTo: .4, fadeFrom: .7, fadeTo: 1, arc: 60, rot: -.05 }) }, draw: drawS2 };
-  const S3 = { id: '1.21', pre: .3, out: { k: 'fn', lead: .5, dur: 1.3, fn: K.morphFn(() => { const g = K.hudGeom(); return [g.x0, g.y0, g.w, g.h]; }, (t) => zr(BGR, camS4(t, S4.h).z, camS4(t, S4.h).fx, camS4(t, S4.h).fy), { pushA: .96, radius: 14, fade: .12 }) }, draw: drawS3 };
-  const S4 = { id: '1.22', out: { k: 'portal', lead: .5, dur: 2.1, ease: K.trapEase(.3), zlin: .45, dimA: .85, dimFrom: .08, dimCol: NIGHT.a, fadeTo: .25, radius: 8, win: (t) => boxS4(t, S4.h) }, draw: drawS4 };
-  const S5 = { id: '1.25', pre: .3, out: { k: 'fn', lead: .4, dur: 1.2, fn: irisFn((t) => lampS5(t, S5.h), { pushA: .4 }) }, draw: drawS5 };
+  const S3 = { id: '1.21', pre: .3, out: { k: 'fn', lead: .55, dur: 1.5, fn: K.morphFn(() => { const g = K.hudGeom(); return [g.x0, g.y0, g.w, g.h]; }, (t) => zr(BGR, camS4(t, S4.h).z, camS4(t, S4.h).fx, camS4(t, S4.h).fy), { ease: sineIO, pushA: .96, radius: 14, fade: .12 }) }, draw: drawS3 };
+  const S4 = { id: '1.22', out: { k: 'portal', lead: .5, dur: 3, ease: K.trapEase(.3), zlin: .25, dimA: .85, dimFrom: .08, dimCol: NIGHT.a, fadeTo: .25, radius: 8, win: (t) => boxS4(t, S4.h) }, draw: drawS4 };
+  const S5 = { id: '1.25', pre: .3, out: { k: 'fn', lead: .4, dur: 1.5, fn: irisFn((t) => lampS5(t, S5.h), { pushA: .4, ease: sineIO }) }, draw: drawS5 };
   const S6 = { id: '1.26', pre: .25, out: { k: 'fn', lead: .5, dur: 1.3, fn: K.lineOutFn(2) }, draw: drawS6 };
   return [S1, S2, S3, S4, S5, S6];
 }

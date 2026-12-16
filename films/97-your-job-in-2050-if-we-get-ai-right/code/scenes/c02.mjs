@@ -152,7 +152,9 @@ const irisC = (t, s) => { const c = camC(t, s), p = K.viewPt(c, 1, STREET.shop +
 
 // ================================================================ D  M.08: the disc and the rent receipt with its empty PAID field
 const RC = { x: 1170, y: 452, w: 380 };
-const rcState = (t, s) => { const u = expoOut(span(t, s.a + .25, s.a + 1.35)); return { x: lerp(2250, RC.x, u), rot: lerp(.16, 0, u) }; };
+// the receipt slides in from the right once the iris has opened; it starts far out (x 3600) so that it stays outside the growing circle
+// and off the frame while the iris zooms B up (from 2250 the zoom carried it right first; from 3000 its edge still showed in the circle)
+const rcState = (t, s) => { const u = sineIO(span(t, s.a + .5, s.a + 1.8)); return { x: lerp(3600, RC.x, u), rot: lerp(.16, 0, u) }; };
 const slotOf = (x) => { const h = RC.w * 1.36; return [x - RC.w * .36, RC.y + h * .06, RC.w * .72, h * .22]; };
 function camD(t, s) { const p = sineIO(span(t, s.w("doesn't pay") + .75, s.r('M.09') + .2)), sl = slotOf(RC.x); return { z: Math.exp(Math.log(1.16) * p) * (1 + .012 * span(t, s.a, s.a + 3)), fx: lerp(960, sl[0] + sl[2] / 2, p), fy: lerp(540, sl[1] + sl[3] / 2, p) }; }
 function discD(t, s) {
@@ -166,6 +168,7 @@ function emptyHole(ctx, t, rc) {
   const h = RC.w * 1.36, sl = slotOf(rc.x), sx = sl[0] - rc.x, sy = sl[1] - RC.y;
   ctx.save(); ctx.translate(rc.x, RC.y); ctx.rotate(rc.rot + drift(t, .006, 2));
   ctx.fillStyle = K.lin(ctx, 0, sy, 0, sy + sl[3], [[0, NIGHT.a], [1, NIGHT.c]]); ctx.beginPath(); ctx.roundRect(sx + 5, sy + 5, sl[2] - 10, sl[3] - 10, 4); ctx.fill();
+  T(ctx, 'PAID', sx + 2, sy - 12, { size: RC.w * .045, weight: 600, col: PAPER.ink2, spacing: .14 });   // the form's own label: this is where the hook's stamp sat
   ctx.restore();
 }
 const slotD = (t, s) => { const c = camD(t, s), r = slotOf(rcState(t, s).x); return zr([r[0] + 7, r[1] + 7, r[2] - 14, r[3] - 14], c.z, c.fx, c.fy); };
@@ -209,6 +212,13 @@ function drawE(ctx, t, s) {
   // line 2: afford · to · say · no. ("say no." gold); the gold rule under SAY NO; then the four words flatten into four tiles
   const ru = span(t, w9[11] + .3, w9[11] + .9) * (1 - span(t, tS1 - .3, tS1)), sx0 = L2X[2][0], sx1 = L2X[3][0] + L2X[3][1];
   if (ru > 0) { ctx.fillStyle = rgba(GOLD.lit, .9); ctx.fillRect(sx0, L2.y + 26, (sx1 - sx0) * expoOut(ru), 5); }
+  // S.02: the paper of THE TIMESHEET unfolds around the four lines (a clip that grows from the lines' block to the whole card); it lies
+  // UNDER the tiles (they land on its lines and drain into them) and fades in over its first third (it used to appear at once: smooth.py)
+  const pu = quartIO(span(t, tS2 + .05, tS2 + .58));
+  if (pu > 0) {
+    const L0 = EG.lines[0], L3 = EG.lines[3], blk = [L0[0] - 6, L0[1] - 6, L0[2] + 12, L3[1] + L3[3] - L0[1] + 12], r = K.lerpRect(blk, [EG.x0 - 4, EG.y0 - EG.notch[2] - 4, EG.w + 8, EG.h + EG.notch[2] + 30], pu);
+    ctx.save(); ctx.globalAlpha *= smooth(span(pu, 0, .35)); ctx.beginPath(); ctx.roundRect(r[0], r[1], r[2], r[3], 14); ctx.clip(); K.timesheet(ctx, t, { ...ES, lit: 0, ink: 1, header: 0 }); ctx.restore();
+  }
   for (let i = 0; i < 4; i++) {
     const u = span(t, w9[8 + i] - .08, w9[8 + i] + .3), m = quartIO(span(t, tS1 - .1 + i * .07, tS1 + .55 + i * .07));
     const lit = smooth(span(t, tSteps - .1 + i * .16, tSteps + .25 + i * .16)), cm = quartIO(span(t, tS2 - .25 + i * .05, tS2 + .45 + i * .05));
@@ -225,12 +235,6 @@ function drawE(ctx, t, s) {
     if (m < 1) { const k = 1 - smooth(span(m, 0, .4)); if (u > 0 && k > 0) { ctx.save(); ctx.globalAlpha *= k; maskLine(ctx, [[L2.words[i], 0]], L2X[i][0], L2.y, L2.size, rise(u), { glow: true, col: i >= 2 ? GW : P.cream }); ctx.restore(); } }
   }
   caps(ctx, 'IN STEPS', 960, TILE.y + TILE.h + 74, span(t, tSteps + .3, tSteps + .8) * (1 - span(t, tS2 - .3, tS2 + .1)), { size: 28, col: P.cream, align: 'center', spacing: .3 });
-  // S.02: the paper of THE TIMESHEET unfolds around the four lines (a clip that grows from the lines' block to the whole card)
-  const pu = quartIO(span(t, tS2 + .05, tS2 + .58));
-  if (pu > 0) {
-    const L0 = EG.lines[0], L3 = EG.lines[3], blk = [L0[0] - 6, L0[1] - 6, L0[2] + 12, L3[1] + L3[3] - L0[1] + 12], r = K.lerpRect(blk, [EG.x0 - 4, EG.y0 - EG.notch[2] - 4, EG.w + 8, EG.h + EG.notch[2] + 30], pu);
-    ctx.save(); ctx.beginPath(); ctx.roundRect(r[0], r[1], r[2], r[3], 14); ctx.clip(); K.timesheet(ctx, t, { ...ES, lit: 0, ink: 1, header: 0 }); ctx.restore();
-  }
   ctx.restore();
 }
 const sheetE = (t, s) => { const c = camE(t, s); return zr(ESR, c.z, c.fx, c.fy); };
@@ -309,10 +313,10 @@ function drawG(ctx, t, s) {
 
 export default async function c02(Tm, R) {
   const A = { id: 'M.01', out: { k: 'fn', lead: .3, dur: 1.25, fn: K.revealFn((t) => fieldR(t, A.h), { pushA: 1.04, radius: 12, edge: GOLD.core }) }, draw: drawA };
-  const C = { id: 'M.07', pre: .25, out: { k: 'fn', lead: .35, dur: 1.1, fn: irisFn((t) => irisC(t, C.h), { pushA: .45 }) }, draw: drawC };
+  const C = { id: 'M.07', pre: .25, out: { k: 'fn', lead: .35, dur: 1.5, fn: irisFn((t) => irisC(t, C.h), { pushA: .45, ease: sineIO }) }, draw: drawC };
   const D = { id: 'M.08', pre: .35, out: { k: 'portal', lead: .5, dur: 2.1, ease: K.trapEase(.3), zlin: .45, dimA: .85, dimFrom: .08, dimCol: NIGHT.a, fadeTo: .2, radius: 6, win: (t, s) => slotD(t, s) }, draw: drawD };
-  const E = { id: 'M.09', pre: .85, out: { k: 'fn', lead: .1, dur: 1.25, fn: K.revealFn((t) => sheetE(t, E.h), { pushA: 1.03, radius: 18, edge: SHEET.halo }) }, draw: drawE };
-  const F = { id: 'S.02', pre: -.72, out: { k: 'fn', lead: .35, dur: 1.2, fn: K.shrinkFn((t) => sheetF(t, F.h), GSR, { fadeFrom: .5, fadeTo: .95, radius: 12 }) }, draw: drawF };
+  const E = { id: 'M.09', pre: .85, out: { k: 'fn', lead: .1, dur: 1.25, fn: B.revealFn1((t) => sheetE(t, E.h), { pushA: 1.03, radius: 18, edge: SHEET.halo, fade: .3 }) }, draw: drawE };
+  const F = { id: 'S.02', pre: -.72, out: { k: 'fn', lead: .45, dur: 1.45, fn: K.shrinkFn((t) => sheetF(t, F.h), GSR, { ease: sineIO, fadeFrom: .5, fadeTo: .95, radius: 12 }) }, draw: drawF };
   const G = { id: 'S.06', pre: .1, out: { k: 'fn', lead: .5, dur: 1.3, fn: K.lineOutFn(1) }, draw: drawG };
   return [A, C, D, E, F, G];
 }
