@@ -1,0 +1,126 @@
+{
+ "duration": 684.01,
+ "version": "ERSATZ (quote cards in the clip slots)",
+ "end_screen": {
+  "start": 669.01,
+  "dur": 15.0,
+  "end": 684.01,
+  "call": "t43",
+  "call_start": 647.44,
+  "call_end": 655.28,
+  "last_word_end": 668.01,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it, the night surf stays)"
+ },
+ "channel_calls": {
+  "t17": {
+   "start": 270.9,
+   "end": 280.83
+  },
+  "t43": {
+   "start": 647.44,
+   "end": 655.28
+  }
+ },
+ "slots": [
+  {
+   "id": "C3",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 91.91,
+   "end": 105.81,
+   "dur": 13.9,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Erin Brockovich",
+   "role": "environmental campaigner",
+   "source": "F0rQlYyjx3o 25:48–26:03",
+   "tc_note": "±3 s, am iMac bestätigen",
+   "lead_take": "t05",
+   "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+   "wording": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+   "ersatz_type": "quote_card",
+   "silent": true,
+   "quote": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+   "card_label": "ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+   "note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/C3.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+  },
+  {
+   "id": "C2",
+   "kind": "ersatz",
+   "sec": "7",
+   "start": 587.23,
+   "end": 597.63,
+   "dur": 10.4,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Hannah Ritchie",
+   "role": "data scientist, Our World in Data",
+   "source": "GkAtcFOudDE 03:16–03:27",
+   "tc_note": "±2 s, am iMac bestätigen",
+   "lead_take": "t38",
+   "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+   "wording": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+   "ersatz_type": "quote_card",
+   "silent": true,
+   "quote": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+   "card_label": "HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+   "note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/C2.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+  }
+ ],
+ "clips": [
+  {
+   "id": "C3",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 91.91,
+   "end": 105.81,
+   "under": false,
+   "speaker": "Erin Brockovich",
+   "placeholder": true
+  },
+  {
+   "id": "Z1",
+   "take": "t11",
+   "kind": "card",
+   "sec": "2",
+   "start": 189.31,
+   "end": 195.78,
+   "under": true,
+   "speaker": "Michael Liebreich",
+   "text": "This year will go down in history as the year the energy sector woke up to AI.",
+   "parts": [
+    "This year will go down in history as the year the energy sector woke up to AI."
+   ],
+   "read": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+   "source": "BloombergNEF, 24.12.2024"
+  },
+  {
+   "id": "Z2",
+   "take": "t26",
+   "kind": "card",
+   "sec": "5",
+   "start": 393.72,
+   "end": 403.34,
+   "under": true,
+   "speaker": "Alex Epstein",
+   "text": "… energy is existential for AI. · There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive.",
+   "parts": [
+    "… energy is existential for AI.",
+    "There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive."
+   ],
+   "read": "\"Energy is existential for A.I.,\" he says. The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\"",
+   "source": "Autor von „Fossil Future“, Substack 16.7.2026 (Roundtable House Oversight Committee, 14.7.2026)"
+  },
+  {
+   "id": "C2",
+   "kind": "ersatz",
+   "sec": "7",
+   "start": 587.23,
+   "end": 597.63,
+   "under": false,
+   "speaker": "Hannah Ritchie",
+   "placeholder": true
+  }
+ ]
+}
