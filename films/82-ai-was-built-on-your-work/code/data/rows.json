@@ -1,0 +1,1304 @@
+[
+{
+"id": "H.01",
+"phrase": "A.I. was built on your work",
+"type": "W",
+"shows": "THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK",
+"flag": "A *"
+},
+{
+"id": "H.02",
+"phrase": "The answer you typed",
+"type": "M",
+"shows": "PORTAL into your tile: you at a desk late at night, lamp, the screen shows a forum thread: a stranger's question, your answer types itself: LATE AT NIGHT \u00b7 FOR A STRANGER",
+"flag": ""
+},
+{
+"id": "H.03",
+"phrase": "The review you wrote",
+"type": "E",
+"shows": "out of the screen: your answer card; a REVIEW card (five marks, text bars) lands beside it",
+"flag": ""
+},
+{
+"id": "H.04",
+"phrase": "The post you shared",
+"type": "E",
+"shows": "a POST card joins the row",
+"flag": ""
+},
+{
+"id": "H.05",
+"phrase": "The photo, with the caption",
+"type": "E",
+"shows": "a PHOTO card (mountains at dusk) joins; its caption bar types itself",
+"flag": ""
+},
+{
+"id": "H.06",
+"phrase": "It's all in there",
+"type": "M",
+"shows": "the four cards shrink back into four tiles of the globe: the globe = billions of such tiles",
+"flag": ""
+},
+{
+"id": "H.07",
+"phrase": "Inside a machine that has read",
+"type": "M",
+"shows": "pull back: the machine's round intake swallows the stream of tiles; beside the stream one human reader with a book, tiny: MORE THAN ANY HUMAN",
+"flag": ""
+},
+{
+"id": "H.08",
+"phrase": "Nobody asked you",
+"type": "M",
+"shows": "you on the rooftop look up while YOUR tile (gold edge) is pulled into the stream: NOBODY ASKED",
+"flag": ""
+},
+{
+"id": "H.09",
+"phrase": "Nobody paid you",
+"type": "M",
+"shows": "the way back from the machine to you stays empty: a dashed line, $0",
+"flag": ""
+},
+{
+"id": "H.10",
+"phrase": "So what are you owed",
+"type": "E",
+"shows": "WHAT ARE YOU OWED? stands over the scene",
+"flag": ""
+},
+{
+"id": "H.11",
+"phrase": "Some people are already getting paid",
+"type": "M",
+"shows": "the machine hull over the night city; gold lines run OUT of it to a few receivers in the city",
+"flag": ""
+},
+{
+"id": "H.12",
+"phrase": "Big platforms that sell access",
+"type": "M",
+"shows": "a platform tower in the city (users' posts stacked in its windows) feeds the intake; gold flows back to it: PLATFORMS",
+"flag": ""
+},
+{
+"id": "H.13",
+"phrase": "Book authors and their publishers",
+"type": "E",
+"shows": "a book; $3,000 \u00b7 PER BOOK",
+"flag": ""
+},
+{
+"id": "H.14",
+"phrase": "But not you",
+"type": "M",
+"shows": "you, tiny; the gold lines pass you by",
+"flag": ""
+},
+{
+"id": "H.15",
+"phrase": "And not because someone forgot",
+"type": "E",
+"shows": "the list PLATFORMS \u2713 \u00b7 AUTHORS \u2713 \u00b7 YOU: not forgotten, the line has no end point",
+"flag": ""
+},
+{
+"id": "H.16",
+"phrase": "You can't be paid that way",
+"type": "E",
+"shows": "a check: PAY TO is empty, AMOUNT empty: NO NAME \u00b7 NO PROOF",
+"flag": ""
+},
+{
+"id": "H.17",
+"phrase": "There are billions of people",
+"type": "M",
+"shows": "zoom out over the night city: every lit window one person, billions of them: BILLIONS",
+"flag": ""
+},
+{
+"id": "H.18",
+"phrase": "and no record of whose words",
+"type": "M",
+"shows": "the threads from all the windows blend into one stream toward the machine, no names: NO RECORD",
+"flag": ""
+},
+{
+"id": "H.19",
+"phrase": "So a check will never find you",
+"type": "M",
+"shows": "a check floats over the city at night, searching, and cannot land",
+"flag": ""
+},
+{
+"id": "H.20",
+"phrase": "But a different kind of payment",
+"type": "E",
+"shows": "the check folds into a slice",
+"flag": ""
+},
+{
+"id": "H.21",
+"phrase": "Not a check for a few",
+"type": "M",
+"shows": "three windows get big checks, the rest of the city stays dark: A FEW",
+"flag": ""
+},
+{
+"id": "H.22",
+"phrase": "A share for everyone",
+"type": "M",
+"shows": "a ring of equal slices hangs over the city; a thread from it to every window: A SHARE FOR EVERYONE",
+"flag": ""
+},
+{
+"id": "H.23",
+"phrase": "Because it was built from all of us",
+"type": "W",
+"shows": "THE CORE (preview of the wow): the globe whole, its tiles are all of us",
+"flag": "A"
+},
+{
+"id": "H.24",
+"phrase": "So a piece of it should belong",
+"type": "W",
+"shows": "orange-segment lines run over the globe; ONE segment lights and its light runs down to you",
+"flag": "A"
+},
+{
+"id": "H.25",
+"phrase": "And inside the companies that built it",
+"type": "M",
+"shows": "the machine hull from outside, lit windows; in one window a person at a desk, a paper glows: SAW IT CLEARLY",
+"flag": ""
+},
+{
+"id": "H.26",
+"phrase": "Now some of those same companies",
+"type": "M",
+"shows": "a gold slice slides out of the hull onto a dark plane: neutral plates COMPANIES \u00b7 ON THE TABLE",
+"flag": ""
+},
+{
+"id": "1.01",
+"phrase": "Look at what's inside",
+"type": "M",
+"shows": "PORTAL into the round intake: inside, layer upon layer of tiles (posts, answers, photos) feed the core",
+"flag": ""
+},
+{
+"id": "1.02",
+"phrase": "If you post on Facebook or Instagram",
+"type": "E",
+"shows": "post cards ride into the core: plate META \u00b7 FACEBOOK \u00b7 INSTAGRAM: PUBLIC POSTS",
+"flag": ""
+},
+{
+"id": "1.03",
+"phrase": "LinkedIn does the same",
+"type": "E",
+"shows": "a profile card + a switch AI TRAINING that stands ON: plate LINKEDIN: ON BY DEFAULT",
+"flag": ""
+},
+{
+"id": "1.04",
+"phrase": "One of Microsoft's own scientists",
+"type": "M",
+"shows": "inside the hull: one lit office, a person writes at a desk at night",
+"flag": ""
+},
+{
+"id": "1.05",
+"phrase": "in an internal paper that a court case",
+"type": "E",
+"shows": "the paper comes forward: INTERNAL PAPER \u00b7 2023; a stamp MADE PUBLIC \u00b7 SEP 2026 (court case)",
+"flag": ""
+},
+{
+"id": "1.06",
+"phrase": "He called the training possibly",
+"type": "E",
+"shows": "quote card, exact words rise as spoken: \"the largest theft of labor in human history\" \u00b7 MICROSOFT SCIENTIST \u00b7 INTERNAL PAPER, 2023",
+"flag": ""
+},
+{
+"id": "1.07",
+"phrase": "That's one employee",
+"type": "E",
+"shows": "the quote shrinks onto one lit window among hundreds: ONE EMPLOYEE",
+"flag": ""
+},
+{
+"id": "1.08",
+"phrase": "Microsoft says his words reflect",
+"type": "E",
+"shows": "statement card (cream paper), exact words: \"one employee's individual perspective, are not a legal analysis, and do not represent the company's views.\" \u00b7 MICROSOFT \u00b7 STATEMENT",
+"flag": ""
+},
+{
+"id": "1.09",
+"phrase": "Fair enough",
+"type": "E",
+"shows": "the statement card is set aside, filed",
+"flag": ""
+},
+{
+"id": "1.10",
+"phrase": "Is that theft, or simply how learning works",
+"type": "E",
+"shows": "the stream from globe to machine between two words: THEFT? \u00b7 LEARNING?",
+"flag": ""
+},
+{
+"id": "1.11",
+"phrase": "The builders say it's learning",
+"type": "E",
+"shows": "LEARNING lights, THEFT dims; the machine reads page after page",
+"flag": ""
+},
+{
+"id": "1.12",
+"phrase": "And one of them has a big stake",
+"type": "E",
+"shows": "name card SAM ALTMAN \u00b7 CEO, OPENAI; below: ONE OF THE COMPANIES BEING SUED",
+"flag": ""
+},
+{
+"id": "K2",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K2 Altman full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K2e",
+"phrase": "His company's case",
+"type": "E",
+"shows": "card FAIR USE: an original page \u2192 a transformed page beside it (not a copy): TRANSFORMS \u00b7 DOESN'T REPLACE \u00b7 OPENAI \u00b7 MICROSOFT",
+"flag": "opt"
+},
+{
+"id": "1.13",
+"phrase": "It's a serious argument",
+"type": "E",
+"shows": "the FAIR USE card stays, a weight settles on it: A SERIOUS ARGUMENT",
+"flag": ""
+},
+{
+"id": "1.14",
+"phrase": "You learn by reading too",
+"type": "S",
+"shows": "you read a book under a lamp, its light on your face side, pages turn",
+"flag": ""
+},
+{
+"id": "1.15",
+"phrase": "And in this case, the court",
+"type": "E",
+"shows": "a court plate with an empty verdict line: NO RULING YET",
+"flag": ""
+},
+{
+"id": "2.01",
+"phrase": "But while the lawyers argue",
+"type": "E",
+"shows": "gold drops start to flow out of the machine: MONEY MOVES",
+"flag": ""
+},
+{
+"id": "2.02",
+"phrase": "A court has approved Anthropic's deal",
+"type": "E",
+"shows": "SETTLEMENT paper, plate ANTHROPIC \u00b7 BOOK AUTHORS, stamp APPROVED",
+"flag": ""
+},
+{
+"id": "2.03",
+"phrase": "about three thousand dollars per book",
+"type": "E",
+"shows": "a book: $3,000 \u00b7 PER BOOK",
+"flag": ""
+},
+{
+"id": "2.04",
+"phrase": "Reddit earns from licensing deals",
+"type": "E",
+"shows": "plate REDDIT, two contract lines to plates GOOGLE \u00b7 OPENAI, gold flows back: LICENSING",
+"flag": ""
+},
+{
+"id": "2.05",
+"phrase": "And the internet company Cloudflare",
+"type": "E",
+"shows": "web pages behind a gate (plate CLOUDFLARE); cyan crawlers stop at it: BLOCKED BY DEFAULT",
+"flag": ""
+},
+{
+"id": "2.06",
+"phrase": "It's testing a way to charge them",
+"type": "E",
+"shows": "a crawler passes, every page it takes drops gold: PAY PER CRAWL \u00b7 TEST",
+"flag": ""
+},
+{
+"id": "2.07",
+"phrase": "Now look at who gets paid",
+"type": "E",
+"shows": "three receivers step forward in a row",
+"flag": ""
+},
+{
+"id": "2.08",
+"phrase": "The author with a book on the shelf",
+"type": "M",
+"shows": "an author by a shelf of books, a gold thread to her book",
+"flag": ""
+},
+{
+"id": "2.09",
+"phrase": "The platform with a contract",
+"type": "E",
+"shows": "the platform block with a signed contract",
+"flag": ""
+},
+{
+"id": "2.10",
+"phrase": "The website with a lock on the door",
+"type": "E",
+"shows": "a web page behind a door with a bolt",
+"flag": ""
+},
+{
+"id": "2.11",
+"phrase": "Each of them can prove what's theirs",
+"type": "E",
+"shows": "each gets a gold tag PROOF",
+"flag": ""
+},
+{
+"id": "2.12",
+"phrase": "Each of them can say no",
+"type": "E",
+"shows": "each closes its gate: NO",
+"flag": ""
+},
+{
+"id": "2.13",
+"phrase": "Cloudflare's chief, Matthew Prince",
+"type": "E",
+"shows": "name card MATTHEW PRINCE \u00b7 CEO, CLOUDFLARE: BUSINESS INTEREST",
+"flag": ""
+},
+{
+"id": "2.14",
+"phrase": "But his point is hard to argue with",
+"type": "E",
+"shows": "the name card moves up, a quote mark opens",
+"flag": ""
+},
+{
+"id": "K1",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K1 Prince full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K1e",
+"phrase": "In his words",
+"type": "E",
+"shows": "quote card, exact words: \"The web has never been free. Someone has always paid for it.\" \u00b7 MATTHEW PRINCE \u00b7 CLOUDFLARE",
+"flag": "opt"
+},
+{
+"id": "2.15",
+"phrase": "So what about the billions",
+"type": "M",
+"shows": "the crowd of billions, nobody holds a tag: CAN'T PROVE A THING",
+"flag": ""
+},
+{
+"id": "2.16",
+"phrase": "One company wants to be paid more",
+"type": "M",
+"shows": "the crowd on a night square; a neutral plate ONE COMPANY; thin threads run from the heads to the company: PAID FOR THEIR WORDS",
+"flag": ""
+},
+{
+"id": "2.17",
+"phrase": "Would any of that money",
+"type": "M",
+"shows": "you in the crowd; the line stops short of you",
+"flag": "MR"
+},
+{
+"id": "3.01",
+"phrase": "That company is Reddit",
+"type": "E",
+"shows": "(hard cut) plate REDDIT over two dim feeds of posts scrolling up (the forum)",
+"flag": ""
+},
+{
+"id": "3.02",
+"phrase": "It reportedly wants A.I. companies",
+"type": "E",
+"shows": "an A.I. answer card (cyan) quotes two posts; gold drops fly to REDDIT: QUOTED IN A.I. ANSWERS",
+"flag": ""
+},
+{
+"id": "3.03",
+"phrase": "But that money would go to Reddit",
+"type": "E",
+"shows": "stamp TO REDDIT",
+"flag": ""
+},
+{
+"id": "3.04",
+"phrase": "not to the millions whose words",
+"type": "M",
+"shows": "the millions on the square stay dark, their words rise into the machine: THE MILLIONS",
+"flag": ""
+},
+{
+"id": "3.06",
+"phrase": "Try to write their check",
+"type": "E",
+"shows": "an empty check, a pen line: PAY TO",
+"flag": ""
+},
+{
+"id": "3.07",
+"phrase": "Your forum answer has no contract",
+"type": "E",
+"shows": "your answer card beside the check: NO CONTRACT",
+"flag": ""
+},
+{
+"id": "3.08",
+"phrase": "Your review has no registration number",
+"type": "E",
+"shows": "your review card: NO REGISTRATION",
+"flag": ""
+},
+{
+"id": "3.09",
+"phrase": "And there's a second problem",
+"type": "E",
+"shows": "2: A SECOND PROBLEM",
+"flag": ""
+},
+{
+"id": "3.10",
+"phrase": "A one-time payment assumes",
+"type": "E",
+"shows": "one payment drop; the machine: FINISHED WITH YOU?",
+"flag": ""
+},
+{
+"id": "3.11",
+"phrase": "It isn't",
+"type": "E",
+"shows": "the stream keeps pulling new tiles: STILL LEARNING",
+"flag": ""
+},
+{
+"id": "4.01",
+"phrase": "In those same Microsoft files",
+"type": "E",
+"shows": "the INTERNAL PAPER again: \"DOOM LOOP\"",
+"flag": ""
+},
+{
+"id": "4.02",
+"phrase": "a threat to the quality",
+"type": "E",
+"shows": "a loop around the machine; a quality bar sinks: QUALITY",
+"flag": ""
+},
+{
+"id": "4.03",
+"phrase": "On Stack Overflow, the biggest help site",
+"type": "E",
+"shows": "plate STACK OVERFLOW \u00b7 HELP SITE FOR PROGRAMMERS; question cards",
+"flag": ""
+},
+{
+"id": "4.04",
+"phrase": "new questions fell from about",
+"type": "E",
+"shows": "chart: NEW QUESTIONS PER MONTH 200,000 (2014 PEAK) \u2192 734 (NOV 2026)",
+"flag": ""
+},
+{
+"id": "4.05",
+"phrase": "Many people now ask the machine",
+"type": "M",
+"shows": "question cards turn away from the site and fly into the machine",
+"flag": ""
+},
+{
+"id": "4.06",
+"phrase": "And on Wikipedia, fewer humans visit",
+"type": "M",
+"shows": "a public reading hall at night (plate WIKIPEDIA): visitors walk in, fewer and fewer: FEWER HUMAN VISITS",
+"flag": ""
+},
+{
+"id": "4.07",
+"phrase": "Marshall Miller at the Wikimedia",
+"type": "E",
+"shows": "name card MARSHALL MILLER \u00b7 WIKIMEDIA FOUNDATION",
+"flag": ""
+},
+{
+"id": "K3",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K3 Miller full frame (placeholder plate while the footage is missing)",
+"flag": "opt"
+},
+{
+"id": "K3e",
+"phrase": "In the foundation's own words",
+"type": "E",
+"shows": "quote card, exact words: \"these declines reflect the impact of generative AI and social media\" \u00b7 WIKIMEDIA FOUNDATION",
+"flag": "opt"
+},
+{
+"id": "4.08",
+"phrase": "Feed a machine only its own words",
+"type": "E",
+"shows": "the machine's own output (cyan cards) loops back into its intake",
+"flag": ""
+},
+{
+"id": "4.09",
+"phrase": "and over a few generations",
+"type": "E",
+"shows": "GEN 1 \u2192 GEN 5: the text bars scramble into noise: NONSENSE",
+"flag": ""
+},
+{
+"id": "4.10",
+"phrase": "Researchers in London found the cure",
+"type": "E",
+"shows": "plate RESEARCHERS \u00b7 LONDON",
+"flag": ""
+},
+{
+"id": "4.11",
+"phrase": "a single data point from outside",
+"type": "E",
+"shows": "ONE gold tile enters the loop from outside",
+"flag": ""
+},
+{
+"id": "4.12",
+"phrase": "one piece of real human work",
+"type": "E",
+"shows": "the bars straighten, the slide stops",
+"flag": ""
+},
+{
+"id": "4.13",
+"phrase": "Just one",
+"type": "E",
+"shows": "1",
+"flag": ""
+},
+{
+"id": "4.14",
+"phrase": "Those were simple models",
+"type": "E",
+"shows": "SIMPLE MODELS \u00b7 THE LESSON",
+"flag": ""
+},
+{
+"id": "4.15",
+"phrase": "The machine can't make that piece",
+"type": "E",
+"shows": "the machine tries to press a gold tile: it comes out cyan",
+"flag": ""
+},
+{
+"id": "4.16",
+"phrase": "And the companies already pay for it",
+"type": "M",
+"shows": "an expert at a desk feeds gold sheets into the intake, gold drops back to her",
+"flag": ""
+},
+{
+"id": "4.17",
+"phrase": "One firm, Mercor, says it pays",
+"type": "M",
+"shows": "plate MERCOR \u00b7 ITS OWN FIGURE: $100 \u00b7 PER HOUR",
+"flag": ""
+},
+{
+"id": "4.18",
+"phrase": "So the machine doesn't need you once",
+"type": "E",
+"shows": "ONCE (a single tile) is struck through",
+"flag": ""
+},
+{
+"id": "4.19",
+"phrase": "It needs you for as long as it runs",
+"type": "E",
+"shows": "the stream runs on along a year line: AS LONG AS IT RUNS",
+"flag": ""
+},
+{
+"id": "4.20",
+"phrase": "A single payment can't settle",
+"type": "E",
+"shows": "one payment block against a debt bar that keeps growing",
+"flag": ""
+},
+{
+"id": "4.21",
+"phrase": "So if you can't pay everyone once",
+"type": "M",
+"shows": "you on the rooftop under the stream of tiles that never stops: EVERYONE \u00b7 FOREVER?",
+"flag": "MR"
+},
+{
+"id": "5.01",
+"phrase": "One place has already answered",
+"type": "S",
+"shows": "(hard cut) a wide northern landscape at dusk: snow mountains, a pipeline line, a few lit houses",
+"flag": ""
+},
+{
+"id": "5.02",
+"phrase": "Alaska",
+"type": "S",
+"shows": "ALASKA over the landscape",
+"flag": "A"
+},
+{
+"id": "5.03",
+"phrase": "Under Alaska's ground, there is oil",
+"type": "M",
+"shows": "the camera sinks below the ground line: a dark-gold pocket of oil",
+"flag": ""
+},
+{
+"id": "5.04",
+"phrase": "And Alaska decided that this oil belongs",
+"type": "M",
+"shows": "from the oil, one thin line to every house: BELONGS TO EVERYONE",
+"flag": ""
+},
+{
+"id": "5.05",
+"phrase": "So the oil money feeds a fund",
+"type": "M",
+"shows": "the pipeline turns oil into gold that fills a fund (a glass reservoir): FUND",
+"flag": ""
+},
+{
+"id": "5.06",
+"phrase": "And every year, every resident gets",
+"type": "M",
+"shows": "a year ticks; from the fund one drop to every house: EVERY YEAR",
+"flag": ""
+},
+{
+"id": "5.07",
+"phrase": "The same amount for each person",
+"type": "E",
+"shows": "equal drops, equal bars: THE SAME FOR EACH",
+"flag": ""
+},
+{
+"id": "5.08",
+"phrase": "This year, twelve hundred dollars",
+"type": "E",
+"shows": "$1,200 \u00b7 2026",
+"flag": ""
+},
+{
+"id": "5.09",
+"phrase": "Nobody has to prove they found",
+"type": "M",
+"shows": "a resident in front of her house, no papers in hand",
+"flag": ""
+},
+{
+"id": "5.10",
+"phrase": "Living there is enough",
+"type": "S",
+"shows": "the lit house in the snow; the drop lands",
+"flag": ""
+},
+{
+"id": "5.11",
+"phrase": "And nobody calls it charity",
+"type": "E",
+"shows": "CHARITY struck through",
+"flag": ""
+},
+{
+"id": "5.12",
+"phrase": "It's what owners get",
+"type": "E",
+"shows": "OWNERS",
+"flag": ""
+},
+{
+"id": "5.13",
+"phrase": "Now hold that next to A.I.",
+"type": "M",
+"shows": "split: Alaska's snow and fund left, the night city with the machine right",
+"flag": ""
+},
+{
+"id": "5.14",
+"phrase": "The raw material of these machines",
+"type": "M",
+"shows": "left: the oil pocket; right: the raw material slot is not oil",
+"flag": ""
+},
+{
+"id": "5.15",
+"phrase": "It's human writing",
+"type": "M",
+"shows": "a writing card fills the slot: HUMAN WRITING",
+"flag": ""
+},
+{
+"id": "5.16",
+"phrase": "Human answers",
+"type": "M",
+"shows": "an answer card: HUMAN ANSWERS",
+"flag": ""
+},
+{
+"id": "5.17",
+"phrase": "Human pictures",
+"type": "M",
+"shows": "a photo card: HUMAN PICTURES",
+"flag": ""
+},
+{
+"id": "5.18",
+"phrase": "And unlike oil, we made it ourselves",
+"type": "M",
+"shows": "you set a tile into the globe with your own hands: WE MADE IT",
+"flag": ""
+},
+{
+"id": "5.19",
+"phrase": "So here is what's needed, plainly",
+"type": "E",
+"shows": "the plan opens: THE PLAN",
+"flag": ""
+},
+{
+"id": "5.20",
+"phrase": "A public share of A.I.",
+"type": "E",
+"shows": "the companies' shares as a ring of slices; ONE slice moves out: PUBLIC SHARE",
+"flag": ""
+},
+{
+"id": "5.21",
+"phrase": "a slice of the A.I. companies' shares",
+"type": "M",
+"shows": "a night square: the slice drops into a glass fund in the middle; around it the people whose work built it: HELD FOR THE PEOPLE",
+"flag": ""
+},
+{
+"id": "5.22",
+"phrase": "And from it, the same dividend",
+"type": "M",
+"shows": "equal drops to every figure: SAME DIVIDEND \u00b7 EVERY PERSON",
+"flag": ""
+},
+{
+"id": "5.23",
+"phrase": "for as long as the machines keep",
+"type": "M",
+"shows": "a loop: tiles in, dividends out, round and round: AS LONG AS IT LEARNS",
+"flag": ""
+},
+{
+"id": "5.24",
+"phrase": "This channel exists for one reason",
+"type": "S",
+"shows": "subscribe 1: you on the rooftop at night, the globe on the horizon",
+"flag": ""
+},
+{
+"id": "5.25",
+"phrase": "Want that too",
+"type": "S",
+"shows": "the city lights warm a little: THE GOOD TAKEOFF",
+"flag": ""
+},
+{
+"id": "6.01",
+"phrase": "It sounds like a dream",
+"type": "S",
+"shows": "the share ring hangs in the clouds like a moon",
+"flag": ""
+},
+{
+"id": "6.02",
+"phrase": "Yet this year, versions of it landed",
+"type": "E",
+"shows": "plan cards land on a dark plane, one after another",
+"flag": ""
+},
+{
+"id": "6.03",
+"phrase": "some from the very people building",
+"type": "E",
+"shows": "the cards carry plates of A.I. companies",
+"flag": ""
+},
+{
+"id": "6.04",
+"phrase": "OpenAI has sketched a",
+"type": "E",
+"shows": "card OPENAI: \"PUBLIC WEALTH FUND\"",
+"flag": ""
+},
+{
+"id": "6.05",
+"phrase": "a public fund with a stake in",
+"type": "E",
+"shows": "a fund with a growth line, drops to people: RETURNS TO PEOPLE",
+"flag": ""
+},
+{
+"id": "6.06",
+"phrase": "How it would work",
+"type": "E",
+"shows": "HOW? \u00b7 WHO? fields empty: STILL OPEN",
+"flag": ""
+},
+{
+"id": "6.07",
+"phrase": "Anthropic has put five percent",
+"type": "E",
+"shows": "card ANTHROPIC: a ring, 5 % gold: PUBLIC BENEFIT FUND",
+"flag": ""
+},
+{
+"id": "6.08",
+"phrase": "and possibly more if its share price",
+"type": "E",
+"shows": "a value line climbs, the slice grows a little: MORE IF SHARES CLIMB",
+"flag": ""
+},
+{
+"id": "6.09",
+"phrase": "Those shares are already in the fund",
+"type": "E",
+"shows": "stamp IN THE FUND",
+"flag": ""
+},
+{
+"id": "6.10",
+"phrase": "And it's fair to ask why now",
+"type": "E",
+"shows": "the promise card (the 5 % ring shrank onto it): WHY NOW? rises above it",
+"flag": ""
+},
+{
+"id": "6.11",
+"phrase": "Anthropic announced it one month",
+"type": "E",
+"shows": "a stock line runs to a gate, the card rides it: STOCK MARKET DEBUT \u00b7 ONE MONTH BEFORE",
+"flag": ""
+},
+{
+"id": "6.12",
+"phrase": "and a generous promise looks good",
+"type": "E",
+"shows": "the promise card shines just before the gate",
+"flag": ""
+},
+{
+"id": "6.13",
+"phrase": "And the idea isn't owned by one side",
+"type": "E",
+"shows": "the ring idea moves between LEFT and RIGHT",
+"flag": ""
+},
+{
+"id": "6.14",
+"phrase": "In the United States, President Trump",
+"type": "M",
+"shows": "a street of houses at night, plate PRESIDENT TRUMP \u00b7 USA: a stake line from the companies to every house: DIVIDEND TO HOUSEHOLDS",
+"flag": ""
+},
+{
+"id": "6.15",
+"phrase": "Bernie Sanders has proposed",
+"type": "E",
+"shows": "plate SEN. BERNIE SANDERS \u00b7 USA: half a ring, 50 %",
+"flag": ""
+},
+{
+"id": "6.16",
+"phrase": "and an earlier film here covered",
+"type": "E",
+"shows": "a small film frame: EARLIER FILM",
+"flag": ""
+},
+{
+"id": "6.17",
+"phrase": "In South Korea, the president's",
+"type": "E",
+"shows": "plate SOUTH KOREA \u00b7 POLICY CHIEF: \"AI NATIONAL DIVIDEND\"",
+"flag": ""
+},
+{
+"id": "6.18",
+"phrase": "Left, right, East and West",
+"type": "E",
+"shows": "four arrows LEFT \u00b7 RIGHT \u00b7 EAST \u00b7 WEST converge on the ring",
+"flag": ""
+},
+{
+"id": "6.19",
+"phrase": "But these are promises, not contracts",
+"type": "E",
+"shows": "PROMISE vs CONTRACT: no signature",
+"flag": ""
+},
+{
+"id": "6.20",
+"phrase": "Nobody has signed anything",
+"type": "E",
+"shows": "the empty signature line",
+"flag": ""
+},
+{
+"id": "6.21",
+"phrase": "And there's a catch in every one",
+"type": "E",
+"shows": "a small amber hook on every card: A CATCH",
+"flag": ""
+},
+{
+"id": "6.22",
+"phrase": "It decides whether you ever see",
+"type": "M",
+"shows": "you; one gold drop hangs above you and does not fall",
+"flag": "MR"
+},
+{
+"id": "7.01",
+"phrase": "The catch is the gap between a fund",
+"type": "M",
+"shows": "(hard cut) the night square: the fund on one side, you on the other, the pipe between has a GAP",
+"flag": ""
+},
+{
+"id": "7.02",
+"phrase": "Anthropic's new fund is a company",
+"type": "M",
+"shows": "the fund sits inside a bigger block: ANTHROPIC OWNS IT",
+"flag": ""
+},
+{
+"id": "7.03",
+"phrase": "A fund can hold shares for decades",
+"type": "M",
+"shows": "years tick 2030 \u00b7 2040 \u00b7 2050 over the fund; the gap stays dry",
+"flag": ""
+},
+{
+"id": "7.04",
+"phrase": "A national plan pays the citizens",
+"type": "W",
+"shows": "THE GLOBE: one country's patch lights, while streams from tiles everywhere flow into the machine: ONE COUNTRY \u00b7 EVERYWHERE",
+"flag": "A"
+},
+{
+"id": "7.05",
+"phrase": "So a fair plan needs one condition",
+"type": "E",
+"shows": "one gold tile (from the lit patch) grows and shows a 1: ONE CONDITION",
+"flag": ""
+},
+{
+"id": "7.06",
+"phrase": "the same share for every person",
+"type": "M",
+"shows": "the night square again: the ring of equal slices over it, one figure under each slice: THE SAME SHARE",
+"flag": ""
+},
+{
+"id": "7.07",
+"phrase": "Not more for those with lawyers",
+"type": "M",
+"shows": "one slice swells toward a figure with a briefcase, snaps back: NOT MORE FOR LAWYERS",
+"flag": ""
+},
+{
+"id": "7.08",
+"phrase": "Not more for those with platforms",
+"type": "M",
+"shows": "a slice swells toward a platform block, snaps back: NOT MORE FOR PLATFORMS",
+"flag": ""
+},
+{
+"id": "7.09",
+"phrase": "Equal, like Alaska",
+"type": "M",
+"shows": "EQUAL \u00b7 LIKE ALASKA (the mountain line in the ring)",
+"flag": ""
+},
+{
+"id": "7.10",
+"phrase": "Paid out, not just held",
+"type": "M",
+"shows": "drops leave the ring to the people: PAID OUT",
+"flag": ""
+},
+{
+"id": "7.11",
+"phrase": "Run in the open",
+"type": "M",
+"shows": "the ring turns to glass, people watch it from all sides; company plates stay outside: IN THE OPEN",
+"flag": ""
+},
+{
+"id": "7.12",
+"phrase": "The strongest objection",
+"type": "E",
+"shows": "OBJECTION",
+"flag": ""
+},
+{
+"id": "7.13",
+"phrase": "free learning is how A.I. got this good",
+"type": "M",
+"shows": "over the night city the stream runs from the globe into the machine, free; the machine grows",
+"flag": ""
+},
+{
+"id": "7.14",
+"phrase": "and a price could slow it down",
+"type": "M",
+"shows": "a toll bar drops on the stream, it slows: A PRICE",
+"flag": ""
+},
+{
+"id": "7.15",
+"phrase": "But a share is not a price",
+"type": "M",
+"shows": "SHARE \u2260 PRICE: the toll bar lifts",
+"flag": ""
+},
+{
+"id": "7.16",
+"phrase": "Nobody pays per page",
+"type": "M",
+"shows": "pages flow freely again: LEARNING STAYS FREE",
+"flag": ""
+},
+{
+"id": "7.17",
+"phrase": "What gets split is growth",
+"type": "E",
+"shows": "the machine's growth line runs on, dashed, into the future and is cut into slices",
+"flag": ""
+},
+{
+"id": "7.18",
+"phrase": "The only question is who owns",
+"type": "E",
+"shows": "the slices form a ring around the machine's earnings: WHO OWNS A PIECE?",
+"flag": ""
+},
+{
+"id": "8.01",
+"phrase": "So what can you do now",
+"type": "S",
+"shows": "you on the rooftop at night, phone in hand",
+"flag": ""
+},
+{
+"id": "8.02",
+"phrase": "Check your settings",
+"type": "M",
+"shows": "your phone close, in your hand on the rooftop: SETTINGS",
+"flag": ""
+},
+{
+"id": "8.03",
+"phrase": "On LinkedIn, you can switch off",
+"type": "M",
+"shows": "plate LINKEDIN: the switch AI TRAINING flips OFF",
+"flag": ""
+},
+{
+"id": "8.04",
+"phrase": "It protects what you post from now on",
+"type": "M",
+"shows": "a line NOW: tiles before it are already inside the machine, tiles after it stay with you: FROM NOW ON",
+"flag": ""
+},
+{
+"id": "8.05",
+"phrase": "Keep sharing your own work",
+"type": "M",
+"shows": "you post a card with your name bar; it joins the globe: UNDER YOUR OWN NAME",
+"flag": ""
+},
+{
+"id": "8.06",
+"phrase": "About half of the new articles",
+"type": "E",
+"shows": "bar NEW ARTICLES: ~50 % MACHINE-WRITTEN",
+"flag": ""
+},
+{
+"id": "8.07",
+"phrase": "yet most of what people actually find",
+"type": "E",
+"shows": "bar WHAT PEOPLE FIND: 86 % HUMAN",
+"flag": ""
+},
+{
+"id": "8.08",
+"phrase": "Your work keeps that human signal alive",
+"type": "E",
+"shows": "a gold signal line runs through grey noise",
+"flag": ""
+},
+{
+"id": "8.09",
+"phrase": "and it's the reason a share for you",
+"type": "E",
+"shows": "the signal ends in your slice, it lights",
+"flag": ""
+},
+{
+"id": "8.10",
+"phrase": "And whenever a plan to share",
+"type": "M",
+"shows": "you on the rooftop, a plan card arrives on your phone",
+"flag": ""
+},
+{
+"id": "8.11",
+"phrase": "does every person get the same share",
+"type": "M",
+"shows": "SAME SHARE FOR EVERY PERSON?",
+"flag": ""
+},
+{
+"id": "8.12",
+"phrase": "It protects you from plans that sound",
+"type": "M",
+"shows": "a big shiny plan, its drops reach only a few: GENEROUS? \u00b7 ONLY A FEW",
+"flag": ""
+},
+{
+"id": "8.13",
+"phrase": "Ask the people you vote for",
+"type": "S",
+"shows": "you in a town hall, hand raised; people's backs, a lectern far ahead",
+"flag": ""
+},
+{
+"id": "9.01",
+"phrase": "Now picture a morning",
+"type": "S",
+"shows": "dawn over the city (warmer palette), you on the rooftop, the phone in your hand",
+"flag": ""
+},
+{
+"id": "9.02",
+"phrase": "That answer you typed late at night",
+"type": "M",
+"shows": "the machine on the horizon, calm; inside it your tile still glows",
+"flag": ""
+},
+{
+"id": "9.03",
+"phrase": "And on your phone, a small payment",
+"type": "S",
+"shows": "the camera leans to the phone in your hand: a gold drop arrives: A SMALL PAYMENT",
+"flag": ""
+},
+{
+"id": "9.04",
+"phrase": "Not charity",
+"type": "S",
+"shows": "NOT CHARITY",
+"flag": ""
+},
+{
+"id": "9.05",
+"phrase": "Your dividend",
+"type": "S",
+"shows": "YOUR DIVIDEND",
+"flag": ""
+},
+{
+"id": "9.06",
+"phrase": "It was built from all of us",
+"type": "W",
+"shows": "THE WOW: the stream reverses, the bite of the globe heals",
+"flag": "A *"
+},
+{
+"id": "9.07",
+"phrase": "So a piece of it should belong",
+"type": "W",
+"shows": "the globe's 12 segments open like a flower (3D) and settle as the flat ring of equal shares; on \"belong\" ONE lights (the slice that points at you), its thread runs down to you on the rooftop; the others to the lit windows",
+"flag": "A *"
+},
+{
+"id": "9.08",
+"phrase": "That's why this channel exists",
+"type": "S",
+"shows": "subscribe 2: the ring over the city at dawn: FOR EVERYBODY",
+"flag": ""
+},
+{
+"id": "9.09",
+"phrase": "including the people who built it",
+"type": "S",
+"shows": "windows of the city light gold, one after another: WHO BUILT IT",
+"flag": ""
+},
+{
+"id": "9.10",
+"phrase": "Want to help make that happen",
+"type": "S",
+"shows": "you look up at the ring: THE GOOD TAKEOFF",
+"flag": ""
+},
+{
+"id": "9.11",
+"phrase": "Want to learn how films like this",
+"type": "S",
+"shows": "a quiet card: PINNED COMMENT",
+"flag": ""
+},
+{
+"id": "9.12",
+"phrase": "The waitlist is in the pinned",
+"type": "S",
+"shows": "the card holds: WAITLIST \u00b7 PINNED COMMENT",
+"flag": ""
+},
+{
+"id": "END",
+"phrase": "",
+"type": "S",
+"shows": "end picture 15 s: the ring in the dawn sky drifts to the left third, you look up at it (the right two thirds free for the end cards)",
+"flag": ""
+}
+]
