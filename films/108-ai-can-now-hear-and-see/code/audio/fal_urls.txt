@@ -1,0 +1,41 @@
+t00 https://v3b.fal.media/files/b/0ab68ac8/drLTgymmdvW-XFnoqF7Gf_output.mp3
+t01 https://v3b.fal.media/files/b/0ab68ac8/gyUxfWbVvCocm-aOKdFC0_output.mp3
+t02 https://v3b.fal.media/files/b/0ab68bbe/xgoQua_qz7iLFW-KA9hWP_output.mp3
+t03 https://v3b.fal.media/files/b/0ab68ac8/-9HsYSniwYHouhYUICYX__output.mp3
+t04 https://v3b.fal.media/files/b/0ab68bbe/Dq7Qh0Ev-E3_vl1qpdMgf_output.mp3
+t05 https://v3b.fal.media/files/b/0ab68ac8/_IHSaERfIaKI7MxTEFxBl_output.mp3
+t06 https://v3b.fal.media/files/b/0ab68ac8/ID6lO5d1T6LgvA6XEdmlC_output.mp3
+t07 https://v3b.fal.media/files/b/0ab68ac8/LQERd4CcZAHSj5RJJatAL_output.mp3
+t08 https://v3b.fal.media/files/b/0ab68ac8/ii61Q8gtBVcwE-I6RKygh_output.mp3
+t09 https://v3b.fal.media/files/b/0ab68bbe/XxLbvPfOnwfVvMvWESQpb_output.mp3
+t10 https://v3b.fal.media/files/b/0ab68ac8/H5C5eLW6iOFVTzpjFl2Xl_output.mp3
+t11 https://v3b.fal.media/files/b/0ab68ac8/7U3oaIz8tFDfb0hoSDov2_output.mp3
+t12 https://v3b.fal.media/files/b/0ab68ac8/uwpNjicNA7w04auqldPmT_output.mp3
+t13 https://v3b.fal.media/files/b/0ab68bbe/k6_WlB-CMWsGGxv5_OQqz_output.mp3
+t14 https://v3b.fal.media/files/b/0ab68bbe/LZt67d0fQ8jJdc_4VMzis_output.mp3
+t15 https://v3b.fal.media/files/b/0ab68bbe/RsFfYw1j-LCAhMIZNdP8R_output.mp3
+t16 https://v3b.fal.media/files/b/0ab68bbe/I-LR2kp4Nbyzzuow7n6Ii_output.mp3
+t17 https://v3b.fal.media/files/b/0ab68aca/6TR3l5ZPuMSdIlJ51bJOG_output.mp3
+t18 https://v3b.fal.media/files/b/0ab68aca/yDehjMlXmpiDAJX0tbJ9f_output.mp3
+t19 https://v3b.fal.media/files/b/0ab68aca/yJpodj4AhOI0eYwtWVFdr_output.mp3
+t20 https://v3b.fal.media/files/b/0ab68aca/2c9AgRKlh4ECXn3YnzYzW_output.mp3
+t21 https://v3b.fal.media/files/b/0ab68aca/XbJIjUsXRDpxdO3_29rSp_output.mp3
+t22 https://v3b.fal.media/files/b/0ab68aca/2LwA_nuzBp02XwnpTVt_3_output.mp3
+t23 https://v3b.fal.media/files/b/0ab68aca/8tANz6r5y_3I2WQDgr4DV_output.mp3
+t24 https://v3b.fal.media/files/b/0ab68aca/pgJLoQhX0VXGpSgJv56x7_output.mp3
+# --- notes (skipped by fetch_work.sh) ---
+# t13 v2a (vo-v2, see "t13 vo-v2" below): VOICE_FIX "sunk off Ire-land", seed 4301 (wizper: "sunk off Ireland"). The vo-v3 t13 above keeps "Ire-land" + seed 4301.
+# t13 v1 (replaced: v4 said "Iland", wizper "sunk off island"), seed 4301: https://v3b.fal.media/files/b/0ab68ac8/81jBl804FZZNLmpSy_4gp_output.mp3
+# t13 v2b (not used: "Ireland" seed 4302, wizper "island"): https://v3b.fal.media/files/b/0ab68b0e/djAjVbxHZH4eCkiSh3ju0_output.mp3
+# t13 v2c (not used: "Ire-land" seed 4302, wizper ok): https://v3b.fal.media/files/b/0ab68b0e/8rotz0Q3YbNksjX5mSkMq_output.mp3
+# pronunciation test A (names as written, seed 4301): https://v3b.fal.media/files/b/0ab68ac1/c9jtJcddJZqB5KcFoV72R_output.mp3
+# pronunciation test B (IPA variants, not used): https://v3b.fal.media/files/b/0ab68ac1/8Qcb0icnjXfmGGUXdNGUf_output.mp3
+# whisper check of vo_only (ERSATZ build 1, 96k mp3): https://v3b.fal.media/files/b/0ab68aed/Nhi-6632kILvia_E9IDBJ_f108_vo_only_check.mp3
+# --- vo-v3 (Ampelseite 15.12.2026): t02 t04 t09 t13 t14 t15 t16 new above (requested 15.12. 17:14 UTC, seed 4301, t13 with "Ire-land"; wizper 16.12.: all complete, "sunk off Ireland"). The vo-v2 takes they replace:
+# t02 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68ac8/BSyRuIixB1mLwIfUEIEBy_output.mp3
+# t04 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68ac8/j7BWMRy3xKGRnRN4OIHVp_output.mp3
+# t09 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68ac8/BXMdEqZvTPqgDGnKQcLSc_output.mp3
+# t13 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68b0e/V_bbDGbg5td_XSzYpcZJ3_output.mp3
+# t14 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68ac8/q2bmR_ATCi9-gqic4CV_E_output.mp3
+# t15 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68ac8/5L2cASZcN4b6DREExC2Nt_output.mp3
+# t16 vo-v2 (replaced by vo-v3): https://v3b.fal.media/files/b/0ab68aca/p68Vr5aDjgTD2f18nFB7Y_output.mp3

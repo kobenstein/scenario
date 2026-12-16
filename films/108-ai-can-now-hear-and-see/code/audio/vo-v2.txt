@@ -1,0 +1,136 @@
+A.I. can now hear and see some things better than us.
+
+A hand writes on paper. The camera never sees the page. Only the hand, and the top of the pen.
+
+The A.I. hears the pen scratch. It watches the hand move.
+
+Then it writes back: Hello World. Capital H. Capital W.
+
+[POST F01: @hqmank (Kai), 13.12.2026, Karte zeigt den nachgestellten Test als Screenshot mit Handle und der Zeile „I replicated this test. The camera only shows my hand and the top half of the pen.“ (Video im Post nur mit Erlaubnis einbetten): Kamera sieht nur Hand und obere Stifthälfte, kein Papier, Ergebnis „Hello World“ mit großem H und W]
+
+You couldn't read that. It did.
+
+So what else can it hear, and see, that we can't?
+
+This trick didn't come from its makers. A user found it, hours after launch. Others repeated it. It worked for them too.
+
+[EINBLENDUNG: Ursprung @techguyver, 12.12.2026, 9 h nach dem Launch (nur Handle und Uhrzeit, Post-Text nicht zeigen, er beginnt mit einem Fluch); darunter nachgestellt von @hqmank, @_wangbooth, @UniverseIce]
+
+The machine came first. The list of what it can do is being written right now, by people like you.
+
+Within days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.
+
+[POST F06: @TrungTPhan, 13.12.2026, Vorschau, kurz angeblitzt: nur Post-Text zum Tippen ohne sichtbare Tastatur]
+[POST F04: @gakonst, 11.12.2026, Vorschau, kurz angeblitzt: nur Post-Text, kein Ton und kein Bewegtbild der Hendrix-Aufnahme]
+[POST F07: @redp314, 13.12.2026, Vorschau, kurz angeblitzt: nur die Zeile „They don't even have a camera!“; das Wie (Sonar) bleibt bis zum Schluss offen]
+
+It's called G.P.T. six point three Astra, from OpenAI, the company behind ChatGPT.
+
+[POST W11: @OpenAI, 11.12.2026, Karte zeigt den Launch-Post „For the first time, GPT-6.3 Astra can perceive motion and sound directly.“ mit Datum]
+
+Until now, its models didn't really listen. They read a transcript and looked at single frames. Astra takes in sound and motion directly, the way we do. OpenAI, on launch day:
+
+[CLIP K1: OpenAI (Sprecher im Video unbekannt), DGDYHz6j2-8, ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26), Thema: wie Astra Sprache, Geräusch und Bewegung zusammen versteht]
+[ERSATZ K1: Astra can understand how speech, sound and motion fit together over time.]
+
+Say your car makes a noise it shouldn't. Can Astra hear what's wrong?
+
+An A.I. creator on X gave Astra only the sound. According to the post, it named a worn joint on the drive shaft, and modeled the part in 3D.
+
+[POST F02: @atareh, 13.12.2026, Karte zeigt den Post als Screenshot ohne das Autogeräusch und ohne die erste Zeile: nur Tonaufnahme vom Auto, Antwort „worn outer CV joint“, dazu 3D-Modell des Teils]
+
+A mechanic in Brazil warns: without a look, a test drive and a diagnostic tool, there's no diagnosis. Call it a first clue.
+
+But a sound can carry more than a fault. It can carry a secret.
+
+Tech writer Trung Phan shared a test: a man types, with the keyboard out of the picture. Astra works out the words from the clicks and his fingers. Then it comes to what may be a password, and chooses not to say it.
+
+[POST F06: @TrungTPhan, 13.12.2026, nur Post-Text als Zitatkarte (Urheber des Videos unbekannt): „dude films himself typing but the keyboard is out of the recording frame … Even chooses not to reveal what may be a password…“]
+
+A good sign. Not a guarantee. For now, mute your mic before you type a password on a call. The clicks can give it away.
+
+It can also hear what's beautiful.
+
+Georgios Konstantopoulos has played guitar for twenty-two years. One Jimi Hendrix song cost him countless hours. He gave Astra a live recording. It labeled the guitar, note by note.
+
+[POST F04: @gakonst, 11.12.2026, Karte zeigt den Post-Text „I've practiced guitar for 22 years … Little Wing by Jimi Hendrix in Royal Albert Hall 1969, annotated by GPT 6.3 Astra.“, höchstens stummes Standbild mit Quelle, kein Ton und kein Bewegtbild der Aufnahme]
+
+The song you never figured out might be one video away.
+
+What happens when it watches?
+
+Creator Audrey filmed her golf swing and asked what she was doing wrong. The first answer didn't help much. So she asked it to think like a golf coach.
+
+[CLIP K2: Audrey (Softgirlnocode), k_0vE_8B8Cs, ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“), Thema: zweiter Anlauf, Astra findet etwas an ihrem Knie]
+[ERSATZ K2: The second answer picked up on something she was doing with her knee.]
+
+Sometimes it sees more than you asked for. Business professor Ethan Mollick gave it drone footage of a construction site and asked how the safety rules should change. Unasked, it added close-ups of possible problems. His verdict: “The visual understanding was impressively high.”
+
+[POST F10: @emollick (Ethan Mollick, Wharton), 14.12.2026, Karte zeigt den Post: Drohnenvideo einer Baustelle, „The visual understanding was impressively high.“]
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+Seeing is one thing. Can it build, too?
+
+A.I. investor Justine Moore gave it a link to a house listing and asked for a video tour, with sound. She had tried that on almost every new model. Hours after this one came out, she posted: it's the only one to nail it.
+
+[POST F14: @venturetwins, 12.12.2026, nur Post-Text, kein Material aus dem Zillow-Inserat: „I gave it a Zillow link and asked for a house walk-through video with audio. … 6.3 is the only one to nail it.“, dazu die Uhrzeit „9 h nach dem Launch“]
+
+Streamer Max Blade had it design a fidget spinner. Then the design left the screen.
+
+[CLIP K3: Max Blade, JYDjjF-ORdk, ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“), Thema: Astras Fidget-Spinner kommt aus seinem eigenen 3D-Drucker]
+[ERSATZ K3: He ran its design through his own 3D printer. Twice.]
+
+Can it crack a mystery that's a century old?
+
+Developer Rohan Philip picked one: the steamship Vedamore, sunk off Ireland in the First World War. Its wreck was never confirmed. Astra rebuilt Earth's magnetic field as it was back then, corrected the old reported position, and landed near an unidentified wreck. It took about an afternoon.
+
+[POST F18: @byrohanphilip, 12.12.2026, Karte zeigt den Post „i used astra 6.3 to pinpoint a lost WW1 ship … ~2.5 hours of usage“, daneben aus seinem README „leading surveyed candidate“ und „requires an identifying feature or a salvage record“, nie „found“; Seekarte und Wrack selbst animieren]
+
+He calls it the leading candidate. Proof still needs a close look. So it may have found a ship lost for over a century.
+
+Then Vlad Marian gave it hands: two robot arms, and a memory. Its first turn of a Rubik's cube took well over an hour. It remembered what worked, and solved the whole cube in about a day. A person needs minutes. But it was never trained for robots.
+
+[POST F19: @itsvladmarian, 13.12.2026, Karte zeigt den Post „its first rubik's cube turn took 83 minutes. then it started remembering what worked and solved the whole thing“, zweite Karte „$597 in api calls“, im Bild Rolle „developer“]
+
+So does it really hear and see better than us?
+
+At a few narrow tricks, in people's tests, yes. It read handwriting it never saw, and words typed on a keyboard it never saw. We can't do that. Though so far, the handwriting was only short words.
+
+And OpenAI's own help page warns it can miss brief events, fast motion and small text.
+
+[KARTE G15: OpenAI Help Center, Seite zu Video-Uploads, gelesen 15.12.2026, „can miss brief events, fast motion, or small text“]
+
+It can even be wrong in a way that looks right. Someone whose profile points to OpenAI shared its breakdown of a Messi goal. A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” But some of its arrows show moves that never happened.
+
+[POST F11: @TheMoustafa_ (Moustafa Elhadary), 11.12.2026, nur Post-Text „it made this video 30 mins later!“, im Bild Hinweis „Profil nennt OpenAI“, keine Spielszenen (TV-Rechte)]
+[POST G01: @mathburritos („Can of Pringles“), 11.12.2026, Karte zeigt die Antwort „This is incredibly convincing, so much so that you assume it's correct. Some of the lines that are drawn are not even what happens in the play.“]
+
+The team at Every tests new models on real work. Their verdict:
+
+[CLIP K4: Dan Shipper oder Katie Parrott (Every), mwM_jdO-3jc, ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“), Thema: gut, aber noch nicht genug, man muss dabeibleiben und ihm sagen, was es als Nächstes versuchen soll]
+[ERSATZ K4: Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.]
+
+So yes: in some places, it hears and sees better than us. In others, it still needs us. It catches what we miss, and misses what we'd catch.
+
+Back to our first question: what else can it hear and see that we can't?
+
+OpenAI itself asks: what will you build now that your projects can see and hear?
+
+[KARTE: OpenAI, YouTube-Beschreibung unter dem eigenen Video DGDYHz6j2-8, 11.12.2026, „What will you build now that your projects can see and hear?“]
+
+People are already answering. Like those smart glasses with no camera. Developer Paolo Rosson turned two built-in buzzers and a microphone into sonar. Now the glasses pick up his hand gestures by the echo, like a bat. No new hardware. Just code.
+
+[POST F07: @redp314, 13.12.2026, Karte zeigt den Post „I just used Astra 6.3 to teach my Even Realities G2 glasses to see my hands. They don't even have a camera! How? SONAR.“]
+
+That's the new era. Every new model opens up uses that didn't work the month before. Many are still waiting to be found, in every trade and every hobby. And finding one can take an afternoon.
+
+Start with your own life. The noise in your car. The swing you can't fix. The song you never learned. Film it. Ask what it notices. Then check with someone who knows.
+
+The machine came first. The list of what it can do is still being written. The next line could be yours.
+
+This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Hello World. The first words programmers teach a computer to say. Now a computer heard a hand write them.

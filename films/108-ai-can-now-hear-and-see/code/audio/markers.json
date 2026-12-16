@@ -1,0 +1,192 @@
+[
+ {
+  "mid": "m01",
+  "kind": "post",
+  "ref": "F01",
+  "n": 1,
+  "after": "Then it writes back: Hello World. Capital H. Capital W.",
+  "text": "@hqmank (Kai), 13.12.2026, Karte zeigt den nachgestellten Test als Screenshot mit Handle und der Zeile „I replicated this test. The camera only shows my hand and the top half of the pen.“ (Video im Post nur mit Erlaubnis einbetten): Kamera sieht nur Hand und obere Stifthälfte, kein Papier, Ergebnis „Hello World“ mit großem H und W",
+  "take": "t00",
+  "sec": "H"
+ },
+ {
+  "mid": "m02",
+  "kind": "einblendung",
+  "ref": "E1",
+  "n": 1,
+  "after": "This trick didn't come from its makers. A user found it, hours after launch. Others repeated it. It worked for them too.",
+  "text": "„FIRST KNOWN POST: @techguyver · 9 H AFTER LAUNCH“ (12.12.2026; nur Handle und Uhrzeit, Post-Text nicht zeigen, er beginnt mit einem Fluch); darunter „REPEATED BY @hqmank · @_wangbooth“ (@UniverseIce weggelassen: hat gezeichnet, nicht geschrieben)",
+  "take": "t00",
+  "sec": "H"
+ },
+ {
+  "mid": "m03",
+  "kind": "post",
+  "ref": "F06",
+  "n": 1,
+  "after": "Within days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.",
+  "text": "@TrungTPhan, 13.12.2026, Vorschau, kurz angeblitzt: nur Post-Text zum Tippen ohne sichtbare Tastatur",
+  "take": "t01",
+  "sec": "H"
+ },
+ {
+  "mid": "m04",
+  "kind": "post",
+  "ref": "F04",
+  "n": 1,
+  "after": "Within days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.",
+  "text": "@gakonst, 11.12.2026, Vorschau, kurz angeblitzt: nur Post-Text, kein Ton und kein Bewegtbild der Hendrix-Aufnahme",
+  "take": "t01",
+  "sec": "H"
+ },
+ {
+  "mid": "m05",
+  "kind": "post",
+  "ref": "F07",
+  "n": 1,
+  "after": "Within days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.",
+  "text": "@redp314, 13.12.2026, Vorschau, kurz angeblitzt: nur die Zeile „They don't even have a camera!“; das Wie (Sonar) bleibt bis zum Schluss offen",
+  "take": "t01",
+  "sec": "H"
+ },
+ {
+  "mid": "m06",
+  "kind": "post",
+  "ref": "W11",
+  "n": 1,
+  "after": "It's called G.P.T. six point three Astra, from OpenAI, the company behind ChatGPT.",
+  "text": "@OpenAI, 11.12.2026, Karte zeigt den Launch-Post „For the first time, GPT-6.3 Astra can perceive motion and sound directly.“ mit Datum",
+  "take": "t02",
+  "sec": "1"
+ },
+ {
+  "mid": "m07",
+  "kind": "post",
+  "ref": "F02",
+  "n": 1,
+  "after": "A user on X gave Astra only the sound. According to the post, it named a worn joint on the drive shaft, and modeled the part in 3D.",
+  "text": "@atareh, 13.12.2026, Karte zeigt den Post als Screenshot ohne das Autogeräusch und ohne die erste Zeile: nur Tonaufnahme vom Auto, Antwort „worn outer CV joint“, dazu 3D-Modell des Teils",
+  "take": "t04",
+  "sec": "2"
+ },
+ {
+  "mid": "m08",
+  "kind": "post",
+  "ref": "F06",
+  "n": 2,
+  "after": "Tech writer Trung Phan shared a test: a man types, with the keyboard out of the picture. Astra works out the words from the clicks and his fingers. Then it comes to what may be a password, and chooses not to say it.",
+  "text": "@TrungTPhan, 13.12.2026, nur Post-Text als Zitatkarte (Urheber des Videos unbekannt): „dude films himself typing but the keyboard is out of the recording frame … Even chooses not to reveal what may be a password…“",
+  "take": "t05",
+  "sec": "2"
+ },
+ {
+  "mid": "m09",
+  "kind": "post",
+  "ref": "F04",
+  "n": 2,
+  "after": "Georgios Konstantopoulos has played guitar for twenty-two years. One Jimi Hendrix song cost him countless hours. He gave Astra a live recording. It labeled the guitar, note by note.",
+  "text": "@gakonst, 11.12.2026, Karte zeigt den Post-Text „I've practiced guitar for 22 years … Little Wing by Jimi Hendrix in Royal Albert Hall 1969, annotated by GPT 6.3 Astra.“, höchstens stummes Standbild mit Quelle, kein Ton und kein Bewegtbild der Aufnahme",
+  "take": "t06",
+  "sec": "2"
+ },
+ {
+  "mid": "m10",
+  "kind": "post",
+  "ref": "F10",
+  "n": 1,
+  "after": "Sometimes it sees more than you asked for. Business professor Ethan Mollick gave it drone footage of a construction site and asked how the safety rules should change. To his surprise, it added close-ups of possible problems. His verdict: “The visual understanding was impressively high.”",
+  "text": "@emollick (Ethan Mollick, Wharton), 14.12.2026, Karte zeigt den Post: Drohnenvideo einer Baustelle, „The visual understanding was impressively high.“",
+  "take": "t09",
+  "sec": "3"
+ },
+ {
+  "mid": "m11",
+  "kind": "post",
+  "ref": "F14",
+  "n": 1,
+  "after": "A.I. investor Justine Moore gave it a link to a house listing and asked for a video tour, with sound. She had tried that on almost every new model. Hours after this one came out, she posted: it's the only one to nail it.",
+  "text": "@venturetwins, 12.12.2026, nur Post-Text, kein Material aus dem Zillow-Inserat: „I gave it a Zillow link and asked for a house walk-through video with audio. … 6.3 is the only one to nail it.“, dazu die Uhrzeit „9 h nach dem Launch“",
+  "take": "t11",
+  "sec": "4"
+ },
+ {
+  "mid": "m12",
+  "kind": "post",
+  "ref": "F18",
+  "n": 1,
+  "after": "Developer Rohan Philip picked one: the steamship Vedamore, sunk off Ireland in the First World War. Decades later, salvage crews brought up its copper. Then the wreck was lost again. Astra rebuilt Earth's magnetic field as it was back then, corrected the old reported position, and landed near an unidentified wreck. It took about an afternoon.",
+  "text": "@byrohanphilip, 12.12.2026, Karte zeigt den Post „i used astra 6.3 to pinpoint a lost WW1 ship … ~2.5 hours of usage“, daneben aus seinem README „leading surveyed candidate“, „requires an identifying feature or a salvage record“ und „In 1985, a search team failed to relocate the wreck.“, nie „found“; Seekarte und Wrack selbst animieren",
+  "take": "t13",
+  "sec": "5"
+ },
+ {
+  "mid": "m13",
+  "kind": "post",
+  "ref": "F19",
+  "n": 1,
+  "after": "Then Vlad Marian gave it hands: two robot arms, and a memory. Its first turn of a Rubik's cube took well over an hour. It remembered what worked, and solved the whole cube in about a day. Someone who knows how needs minutes. But he says it had no robot training.",
+  "text": "@itsvladmarian, 13.12.2026, Karte zeigt den Post „its first rubik's cube turn took 83 minutes. then it started remembering what worked and solved the whole thing“, zweite Karte „$597 in api calls“, im Bild Rolle „developer“",
+  "take": "t14",
+  "sec": "5"
+ },
+ {
+  "mid": "m14",
+  "kind": "karte",
+  "ref": "G15",
+  "n": 1,
+  "after": "And OpenAI's own help page warns it can miss brief events, fast motion and small text.",
+  "text": "OpenAI Help Center, Seite zu Video-Uploads, gelesen 15.12.2026, „can miss brief events, fast motion, or small text“",
+  "take": "t15",
+  "sec": "6"
+ },
+ {
+  "mid": "m15",
+  "kind": "post",
+  "ref": "F11",
+  "n": 1,
+  "after": "It can even be wrong in a way that looks right. Someone whose profile points to OpenAI shared its breakdown of a Messi goal. A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” The viewer pointed to arrows showing moves that never happened.",
+  "text": "@TheMoustafa_ (Moustafa Elhadary), 11.12.2026, nur Post-Text „it made this video 30 mins later!“, im Bild Hinweis „Profil nennt OpenAI“, keine Spielszenen (TV-Rechte)",
+  "take": "t16",
+  "sec": "6"
+ },
+ {
+  "mid": "m16",
+  "kind": "post",
+  "ref": "G01",
+  "n": 1,
+  "after": "It can even be wrong in a way that looks right. Someone whose profile points to OpenAI shared its breakdown of a Messi goal. A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” The viewer pointed to arrows showing moves that never happened.",
+  "text": "@mathburritos („Can of Pringles“), 11.12.2026, Karte zeigt die Antwort „This is incredibly convincing, so much so that you assume it's correct. Some of the lines that are drawn are not even what happens in the play.“",
+  "take": "t16",
+  "sec": "6"
+ },
+ {
+  "mid": "m17",
+  "kind": "karte",
+  "ref": "KX1",
+  "n": 1,
+  "after": "OpenAI itself asks: what will you build now that your projects can see and hear?",
+  "text": "OpenAI, YouTube-Beschreibung unter dem eigenen Video DGDYHz6j2-8, 11.12.2026, „What will you build now that your projects can see and hear?“",
+  "take": "t19",
+  "sec": "7"
+ },
+ {
+  "mid": "m18",
+  "kind": "post",
+  "ref": "F07",
+  "n": 2,
+  "after": "People are already answering. Like those smart glasses with no camera. Developer Paolo Rosson turned two built-in buzzers and a microphone into sonar. Now the glasses pick up his hand gestures by the echo, like a bat. No new hardware. Just code.",
+  "text": "@redp314, 13.12.2026, Karte zeigt den Post „I just used Astra 6.3 to teach my Even Realities G2 glasses to see my hands. They don't even have a camera! How? SONAR.“",
+  "take": "t20",
+  "sec": "7"
+ },
+ {
+  "mid": "m19",
+  "kind": "einblendung",
+  "ref": "E2",
+  "n": 1,
+  "after": "Start with your own life. The noise in your car. The swing you can't fix. The song you never learned. Film it. Ask what it notices. Then check with someone who knows.",
+  "text": "„VIDEO UPLOAD: CHATGPT PLUS AND UP“ bei „Film it. Ask what it notices.“ (Video-Upload nur mit Bezahl-Abo: Plus, Pro, Business, Enterprise; OpenAI Help Center, gelesen 15.12.2026)",
+  "take": "t21",
+  "sec": "7"
+ }
+]

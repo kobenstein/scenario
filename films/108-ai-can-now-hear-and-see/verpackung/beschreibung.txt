@@ -1,0 +1,47 @@
+Five days after OpenAI released GPT-6.3 Astra, people are using it to read handwriting it never saw, to hear what's wrong with a car, to pick a guitar solo apart note by note, and to search for a ship lost twice since 1917. Here are the most stunning things people have built with an A.I. that can hear and see, where it already catches what we miss, where it still fails, and why every new model now opens a field nobody has explored yet.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, a competitor of OpenAI. Neither company had editorial input. Posts shown as of Dec 15, 2026; several demos come from early testers or OpenAI staff, as noted in the film.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 AI reads handwriting it never saw
+1:24 It hears
+2:36 It sees
+3:25 It builds what it sees
+3:55 It doesn't stop
+4:50 Better than us?
+6:00 A new era of uses nobody has found yet
+
+What would you point it at first? Tell us below.
+
+SOURCES
+
+OpenAI, Dec 11, 2026
+• Introducing GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/
+• System Card: https://deploymentsafety.openai.com/gpt-6-3-astra
+• Launch posts: https://x.com/OpenAI/status/2131466959531442389 · https://x.com/OpenAI/status/2131478217202823298
+
+What people built (posts on X)
+• @techguyver, handwriting from the sound of a pen: https://x.com/techguyver/status/2131599554143510807
+• @atareh, a car fault from engine sound: https://x.com/atareh/status/2132229301802295714
+• @gakonst, a guitar solo note by note: https://x.com/gakonst/status/2131513729556815971
+• @TrungTPhan, typing from sound: https://x.com/TrungTPhan/status/2131925071069663676
+• @redp314, sonar glasses: https://x.com/redp314/status/2132156608067076179
+• @emollick, a construction site from a drone: https://x.com/emollick/status/2132310765893759469
+• @venturetwins, a house tour from a listing: https://x.com/venturetwins/status/2131605814012154240
+• @byrohanphilip, the SS Vedamore: https://x.com/byrohanphilip/status/2131592830904918460 · https://github.com/byrohan/Vetamore
+• @itsvladmarian, a Rubik's cube robot: https://x.com/itsvladmarian/status/2132154200046117194
+• @TheMoustafa_: https://x.com/TheMoustafa_/status/2131471102853722370
+
+Tests and critics
+• Every, Vibe Check, Dec 11, 2026: https://every.to/vibe-check/vibe-check-gpt-6-3-astra-is-good-that-s-still-not-enough
+• Simon Willison, Dec 13, 2026: https://simonwillison.net/2026/Dec/13/astra-is-a-beast/
+• Artificial Analysis: https://artificialanalysis.ai · Vals AI: https://vals.ai
+• SS Vedamore history: https://uboat.net/wwi/ships_hit/6274.html
+
+#ai #openai #gpt #chatgpt #superintelligence
