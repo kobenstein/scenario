@@ -41,9 +41,10 @@ function holdRow(ctx, o) {
 function coverCard(ctx, x, y, w, h, t, o = {}) {
   const f = clamp(o.flip ?? 0); if (f >= 1) return; const sy = Math.cos(f * Math.PI / 2), cy = y + h / 2;
   ctx.save(); ctx.translate(0, cy); ctx.scale(1, Math.max(.001, sy)); ctx.translate(0, -cy);
-  halo(ctx, x + w / 2, cy, w * .45, .25, GOLD.lit, GOLD.core);
+  const g = o.glow ?? 1;   // o.glow 0..1: halo + edge (lead pass: they popped in when the morph handed over to the card, 65.87 s)
+  halo(ctx, x + w / 2, cy, w * .45, .25 * g, GOLD.lit, GOLD.core);
   ctx.fillStyle = K.lin(ctx, x, y, x + w, y + h, [[0, GOLD.core], [.5, GOLD.lit], [1, GOLD.base]]); ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill();
-  ctx.strokeStyle = rgba(GOLD.shade, .6); ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = rgba(GOLD.shade, .6 * g); ctx.lineWidth = 2; ctx.stroke();
   if ((o.q ?? 0) > 0) T(ctx, '?', x + w / 2, cy + 30, { size: 92, serif: true, col: PAPER.ink, align: 'center', a: o.q });
   ctx.restore();
 }
@@ -137,7 +138,7 @@ export default async function c02(Tm, R) {
           const tu = i === 2 ? span(t, t04 - .35, t04 + .1) : late;
           holdRow(ctx, { x0: J.x0, y, rank: i + 1, rx: J.rx, ...row, max: J.max, L: J.L, rk: g, ghost: g * (1 - tu) * (i === 1 ? 1 - up : 1), gl: J.L * row.v / J.max, u: tu, lu: tu, vu: late, dy: i === 2 ? -(J.ys[2] - (J.card[1] + J.card[3] + 30)) * up : 0 });
         });
-        if (mo >= 1) coverCard(ctx, ...J.card, t, { q: span(t, tStock + .1, tStock + .5), flip });
+        if (mo >= 1) coverCard(ctx, ...J.card, t, { q: span(t, tStock + .3, tStock + .7), glow: span(t, tStock + .25, tStock + .75), flip });
       }
       // ---------------------------------------------------------- 1.07–1.08 California's public workers' pension fund (CalPERS)
       const bOut = span(t, tToo + .1, tToo + .7);                 // the list makes way for the disc
@@ -165,7 +166,7 @@ export default async function c02(Tm, R) {
         const slices = []; if (iu > 0) slices.push({ a0: IDX[0], a1: IDX[1], col: mixHex(GOLD.lit, NIGHT.d, .55 * mute), u: iu });
         const wid = 1 + (1.28 / 1.08 - 1) * sineIO(span(t, tThree - .2, tThree + .8));
         if (nv > 0 && lift <= 0) slices.push({ a0: Math.PI - .034 * wid, a1: Math.PI + .034 * wid, col: GOLD.core, u: nv });
-        K.econDisc(ctx, dx, dy, dr, t, { u: sweep, slices, a: da });
+        K.econDisc(ctx, dx, dy, dr, t, { u: sweep, slices, a: da, sweep: true });
         if (sweep > 0) caps(ctx, 'NVIDIA', dx, dy + dr + 52, span(sweep, .5, 1) * da, { size: 26, col: CYAN.body, align: 'center', spacing: .3 });
         // the bar of row 1 flies to the centre and becomes the radius that draws the disc
         if (fly > 0 && sweep < 1) { const sx = lerp(B.x0, dx, fly), sy = lerp(B.ys[0], dy, fly), q = lerp(0, -Math.PI / 2, fly) + Math.PI * 2 * sineIO(sweep), l = lerp(B.L, dr, fly), th = lerp(44, 8, fly);
@@ -232,7 +233,10 @@ export default async function c02(Tm, R) {
         // envelopes: money set aside for old age, drifting in along arcs from the left
         for (let i = 0; i < 6; i++) { const t0 = tMoney - .5 + i * .32, k = span(t, t0, t0 + 1.6); if (k <= 0 || k >= 1) continue; const e = sineIO(k);
           K.envelope(ctx, lerp(2130 + (i % 2) * 40, V.x, e), lerp(1400 + i * 70, V.y, e) - Math.sin(e * Math.PI) * 120, 110 * (1 - .65 * e), t, { a: 1 - span(e, .8, 1), rot: (i % 2 ? .1 : -.08) * (1 - e) }); }
-        caps(ctx, 'MONEY SET ASIDE FOR OLD AGE', 2330, 1380, span(t, tMoney - .1, tMoney + .4) * (1 - span(t, tOwner - .3, tOwner + .2)), { size: 24, col: P.cream, spacing: .2 });
+        // two lines (lead pass): on one line its end ran into the vault's own label OLD-AGE SAVINGS (x 2742–3058) for 2 s
+        const mu = span(t, tMoney - .1, tMoney + .4) * (1 - span(t, tOwner - .3, tOwner + .2));
+        caps(ctx, 'MONEY SET ASIDE', 2330, 1380, mu, { size: 24, col: P.cream, spacing: .2 });
+        caps(ctx, 'FOR OLD AGE', 2330, 1414, span(mu, .15, 1), { size: 24, col: P.cream, spacing: .2 });
         big(ctx, [['an owner of A.I.', .8]], V.x + V.r * 1.18 + 50, V.y + 24, 66, ow);
       }
       ctx.restore();

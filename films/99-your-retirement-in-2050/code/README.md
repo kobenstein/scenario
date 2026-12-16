@@ -14,8 +14,11 @@ Engine = film #95's (Canvas 2D via @napi-rs/canvas, every frame a pure function 
 - Kit: `lib/f99_kit.mjs` (people: elder/carer/pair/youNow; helper machine; park, house, city; envelope, pay slip, coin; econ disc, slice, vault;
   hour ring; ratio rows; world map + regions; scenario card, when stamp; circleMatch/tilt carriers) on `lib/f95_kit.mjs`, `lib/base_kit.mjs`,
   `lib/f10_editorial.mjs`. Gallery: `node tools/kit99.mjs` → `/tmp/claude-0/f99/kit/` + `/tmp/claude-0/f99/kit.jpg`.
-- Timing: `audio/timing.json` only (real VO, 676.9 s, mid-rolls `T.MR(1..3)`, clip slots `T.clip(id)`; the audio agent owns `audio/`).
-  Real clips will shift it by a few seconds: anchor on row ids and words, never on seconds.
+- Timing: `audio/timing.json` only (real VO with the four real clips, 674.1 s, mid-rolls `T.MR(1..3)`, clip slots `T.clip(id)`; the audio
+  agent owns `audio/`). Anchor on row ids and words, never on seconds.
+- Master (16.12.): `SKIP_AUDIO=1 tools/final.sh /tmp/claude-0/f99/cliptree/films/99-your-retirement-in-2050/clips` →
+  `/tmp/claude-0/f99/out/f99-master.mp4`; after a local code change delete only the shards it touches (800 frames = 26.7 s each,
+  `$WORK/s000.mp4` …), run `REUSE=1 tools/shards.sh` and mux again as in final.sh step (d).
 - `_f95_reference/`: #95 scenes and builder libs, for reading only (not loaded).
 - Setup: `npm install` in this folder. Stills: `node render.mjs --snap 1,2 --dir /tmp/claude-0/f99/snap` + `python3 tools/sheet.py DIR sheet.jpg 4`.
 - Render: `WORK=/tmp/claude-0/f99/full tools/shards.sh OUT.mp4 [FROM TO]`. Checks: `tools/calm.py`, `tools/smooth.py`, `tools/seam.mjs`, ffmpeg freezedetect.

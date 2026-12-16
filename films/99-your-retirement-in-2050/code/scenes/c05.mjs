@@ -197,8 +197,10 @@ export default async function c05(Tm, R) {
   const halfOpen = (ctx, u, dA, dB, t) => {
     const cx = 960, cy = 540, e = quartIO(clamp(u)), z = 1 + .22 * e, r = Math.exp(lerp(Math.log(300), Math.log(2300), quartIO(span(u, .05, .85)))), x0 = lerp(cx, -80, quartIO(span(u, .35, 1)));
     ctx.save(); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); dA(ctx); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.rect(x0, -100, W + 200, H + 200); ctx.clip(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); dB(ctx); ctx.restore();
-    if (e < .97) { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .7 * (1 - e)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r, Math.max(-PI / 2, -PI / 2 - PI * span(u, .35, 1)), PI / 2); ctx.stroke(); ctx.restore(); }
+    // the bath fades into the empty half over the first 0.22 s (lead pass: it popped in at u = 0, one frame, at 292.57 s)
+    const fin = sineIO(span(u, 0, .15));
+    ctx.save(); ctx.globalAlpha *= fin; ctx.beginPath(); ctx.rect(x0, -100, W + 200, H + 200); ctx.clip(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); dB(ctx); ctx.restore();
+    if (e < .97) { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .7 * (1 - e) * fin); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r, Math.max(-PI / 2, -PI / 2 - PI * span(u, .35, 1)), PI / 2); ctx.stroke(); ctx.restore(); }
   };
   const S_A = { id: '2.25', out: { k: 'fn', lead: .8, dur: 1.45, fn: halfOpen }, draw: drawA };
 
@@ -240,10 +242,18 @@ export default async function c05(Tm, R) {
   const PAIRS = [[660, 840, 210, 0], [1250, 790, 150, 1.3], [760, 760, 110, 2.1], [1120, 752, 92, .7], [930, 745, 70, 2.9], [430, 860, 250, 1.7], [1520, 860, 240, .4], [1010, 738, 56, 3.4]];
   function drawPark(ctx, t) {
     const c = parkCam(t), wide = span(t, r309 - .4, r309 + 1.2);
-    K.park(ctx, t, { cam: c, warm: .55 + .25 * wide, pair: {}, helper: {}, birds: 7, birdsU: .3 + .4 * span(t, r309, r309 + 6), birdsT0: r308 - 1 });   // the flock's own clock (on the film clock it had drifted off screen)
+    K.park(ctx, t, { cam: c, warm: .55 + .25 * wide, pair: false, helper: false, birds: 7, birdsU: .3 + .4 * span(t, r309, r309 + 6), birdsT0: r308 - 1 });   // the flock's own clock (on the film clock it had drifted off screen)
     K.view(ctx, c, 1, () => {
-      PAIRS.forEach(([x, y, h, ph], i) => { const u = span(t, r309 - .2 + i * .22, r309 + .8 + i * .22); if (u <= 0) return; const yy = y + (t - r309) * (h * .006);
-        B.pairI(ctx, x, yy, h, t, { a: u, walk: t * 3.1 + ph, cane: i % 3 === 0, swap: i % 2 === 1, bun: i % 2 === 0 }); });
+      // depth order (lead pass): the many pairs, the helper and YOU + the carer are drawn far to near by their foot line, so a small far pair
+      // never walks over your yellow coat (before: all pairs were drawn after the park's pair, two of them on top of you)
+      const one = ([x, y, h, ph], i) => { const u = span(t, r309 - .2 + i * .22, r309 + .8 + i * .22); if (u <= 0) return; const yy = y + (t - r309) * (h * .006);
+        B.pairI(ctx, x, yy, h, t, { a: u, walk: t * 3.1 + ph, cane: i % 3 === 0, swap: i % 2 === 1, bun: i % 2 === 0 }); };
+      const order = PAIRS.map((p, i) => [p, i]).sort((p, q) => p[0][1] - q[0][1]);
+      for (const [p, i] of order) if (p[1] < PARK.helper[1]) one(p, i);
+      K.helper(ctx, PARK.helper[0], PARK.helper[1], PARK.helper[2], t, { carry: 'bags', step: t * 3.2, dir: -1 });
+      for (const [p, i] of order) if (p[1] >= PARK.helper[1] && p[1] < PARK.pair[1]) one(p, i);
+      K.pair(ctx, PARK.pair[0], PARK.pair[1], PARK.pair[2], t, {});
+      for (const [p, i] of order) if (p[1] >= PARK.pair[1]) one(p, i);
       const lu = span(t, tc.subscribe - .35, tc.subscribe + .3), lp = B.parkLamp(ctx, LAMP[0], LAMP[1], LAMP[2], t, { on: lu, ring: span(t, tc.subscribe, tc.subscribe + .6) });
       if (lu > 0) caps(ctx, 'SUBSCRIBE', LAMP[0] + 46, LAMP[1] - LAMP[2] + 8, lu, { size: 22, col: SUN.hot, spacing: .3 });
     });

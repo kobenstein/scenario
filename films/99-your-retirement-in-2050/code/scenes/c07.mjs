@@ -9,7 +9,7 @@
 //    name card NGUYEN THI TUYEN · 78 · LIVING ALONE WITH PARKINSON'S (WORLD BANK, 2024); her door opens, three volunteers from her club come in:
 //    BATHING (a towel) · THE HOUSE (a broom) · HER MEDICINE (a pill box); the quote “Like our family members.” (NGUYEN THI HIEN, HER DAUGHTER).
 //                                                     carrier: PULL — the house shrinks into one dot of the map →
-// H3 '3.29' THE CLUBS (3.29): the outline of Viet Nam (no flag), the clubs as cream dots, +12,000 CLUBS BY 2035 spread as gold dots from her
+// H3 '3.29' THE CLUBS (3.29): the outline of Viet Nam (no flag), the clubs as cream dots, +12,000 CLUBS PLANNED BY 2035 spread as gold dots from her
 //    dot (STATE PLAN, 1 AUG 2025 · HELPAGE).            carrier: circleMatch — one gold dot → the lantern by a lit door →
 // H4 '3.30' THE DOOR (3.30): night lane, a lit doorway, the warmth inside; the disc-head helper waits outside with a box (it never goes in).
 //                                                     carrier: PORTAL through the door →
@@ -437,7 +437,7 @@ export default async function c07(Tm, R) {
     if (hotU > 0) { const [x, y] = DOTS.nw[HOT]; halo(ctx, x, y, 34 + 10 * hotU, .8 * hotU, SUN.hot, SUN.core); ctx.fillStyle = SUN.hot; ctx.beginPath(); ctx.arc(x, y, 4 + 5 * expoOut(hotU), 0, 7); ctx.fill(); }
     ctx.restore();
     K.bigNum(ctx, '+12,000', 1040, 506, 150, span(t, w.twelve - .1, w.twelve + .6), { align: 'left' });
-    B.capsIn(ctx, 'CLUBS BY 2035', 1048, 572, t, w.clubs2 - .1, r330 + 3, { size: 30, col: GOLD.lit, align: 'left', spacing: .24 });
+    B.capsIn(ctx, 'CLUBS PLANNED BY 2035', 1048, 572, t, w.clubs2 - .1, r330 + 3, { size: 30, col: GOLD.lit, align: 'left', spacing: .24 });
     K.source(ctx, 'STATE PLAN, 1 AUG 2025 · HELPAGE', span(t, w.twelve, w.twelve + .5) * (1 - span(t, r330 - .7, r330 - .4)));
   }
   const hotAt = (t) => { const c = camH3(t), p = B.camPt(c, ...DOTS.nw[HOT]); return [p[0], p[1], 30 * c.z]; };

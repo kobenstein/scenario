@@ -125,7 +125,9 @@ export default async function c01(Tm, R) {
   const tFull = w('full', tPn), tLk = w('Like every month'), tWo = w('In a world');
   const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const S3cam = (t) => { const e = sineIO(span(t, tLk - .35, tLk + 1.25)); return { z: Math.exp(lerp(Math.log(1), Math.log(.255), e)), x: lerp(0, 3300, e) + drift(t, 4, 2), y: drift(t, 3, 5) }; };
-  const S3 = { id: 'H.10', out: { k: 'pull', lead: .8, dur: 2.2, ease: sineIO, fadeFrom: .4, fadeTo: .85, win: (t) => city0(t).row },
+  // the pull lands the twelve envelopes on the twelve windows of your row (lead pass): a 16:9 window as wide as the row, zoom ratio ~3.7×.
+  // Before, the window was the row's thin strip itself (~520×53 px): contain shrank the table to ~95×53 px, a 20× zoom = a 22-frame lurch at 26 s.
+  const S3 = { id: 'H.10', out: { k: 'pull', lead: .8, dur: 2.2, ease: sineIO, fadeFrom: .4, fadeTo: .85, win: (t) => { const r = city0(t).row, ww = r[2]; return [r[0], r[1] + r[3] / 2 - ww * 9 / 32, ww, ww * 9 / 16]; } },
     draw(ctx, t, s) {
       const c = S3cam(t);
       // the table top seen from above: wood, the lamp's pool, two cups
@@ -150,7 +152,8 @@ export default async function c01(Tm, R) {
   const tWho = w('who pays', tWo), tPy = w('pays', tWho), tFor = w('for your', tWho), tYo = w('your old', tWho), tOld = w('old age', tWho), tAge = w('age', tOld), tOP = w('On paper');
   const camCity = (t) => { const e = sineIO(span(t, r('H.12') + .9, r('H.12') + 4.4)); return { x: drift(t, 6, 2), y: drift(t, 3, 1), z: Math.exp(lerp(Math.log(2.1), Math.log(1.03), e)) * (1 + .02 * span(t, r('H.12') + 3, tOP)), fx: 960, fy: 463 }; };
   const city0 = (t) => ({ row: K.viewRect(camCity(t), .6, ...CITY.row), yours: K.viewRect(camCity(t), .6, ...CITY.yours) });
-  const S4 = { id: 'H.12', out: { k: 'portal', lead: .65, dur: 1.6, ease: sineIO, win: (t) => { const y = city0(t).yours; const ww = 420; return [y[0] + y[2] / 2 - ww / 2, y[1] + y[3] / 2 - ww * 9 / 32, ww, ww * 9 / 16]; } },
+  // the portal (lead pass): window 420 → 540 px wide (zoom 4.7× → 3.6×) and 1.6 → 2.2 s (lead .65 → .8): a 10-frame lurch at 31 s
+  const S4 = { id: 'H.12', out: { k: 'portal', lead: .8, dur: 2.2, ease: sineIO, win: (t) => { const y = city0(t).yours; const ww = 540; return [y[0] + y[2] / 2 - ww / 2, y[1] + y[3] / 2 - ww * 9 / 32, ww, ww * 9 / 16]; } },
     draw(ctx, t, s) {
       K.city(ctx, t, { cam: camCity(t), yours: span(t, tOP - 1.2, tOP - .3) });
       sayLine(ctx, t, [['Who', tWho], ['pays', tPy], ['for', tFor], ['your', tYo], ['old', tOld, .95], ['age?', tAge, .95]], W / 2, 190, 92, { align: 'center' });

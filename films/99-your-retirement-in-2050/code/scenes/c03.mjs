@@ -217,7 +217,7 @@ export default async function c03(Tm, R) {
   const vaultU = (t) => sineIO(span(t, t206 - .5, t206 + 1.0)), intoV = (t) => quartIO(span(t, tAlr - .2, tAlr + .8)), shut = (t) => sineIO(span(t, tAlr + .7, tFix6 - .1));
   const pull = (t) => lerp(1, .9, sineIO(span(t, t206 - .5, t206 + 1.5)));
   const VLT = [960, 560, 170];
-  const S4 = { id: '2.01', pre: r('2.01') - MR1, out: { k: 'fn', lead: .6, dur: 1.5, fn: (ctx, u, dA, dB, t) => { const z = pull(t), [x, y, rr] = VLT; K.iris(ctx, u, [W / 2 + (x - W / 2) * z, H / 2 + (y - H / 2) * z, rr * z], dA, dB, { pushA: .4 }); } },
+  const S4 = { id: '2.01', pre: r('2.01') - MR1, out: { k: 'fn', lead: .6, dur: 1.5, fn: (ctx, u, dA, dB, t) => { const z = pull(t), [x, y, rr] = VLT; K.iris(ctx, u, [W / 2 + (x - W / 2) * z, H / 2 + (y - H / 2) * z, rr * z], dA, dB, { pushA: .4, fadeIn: .15 }); } },   // fadeIn (lead pass): the disc's inside popped at 198.27 s
     draw(ctx, t, s) {
       // the pool of light grows while the envelope hangs (MR1 → 'Here's'), so the 1.5 s hold after the cut is never still. It only ever
       // grows here (lead: the old breathing sine cancelled the ramp half the time → near-frozen frames 173.7–174.2); its breath is in the radius

@@ -23,7 +23,10 @@ export const {
   portal, pull, iris, slide, back, bump, ease, INK, PAPER, CYAN, GOLD, STEEL, AMBER, NIGHT, SUN, VIOLET, COLD, lerpPt, view, viewPt, viewRect,
   others, desk, bigNum, unitGrid, hbars, band, plate, revealFn, panFn, machine, discHead, gauge, cells, timeStrip, schematic, question, uiBar, uiCheck,
 } = K95;
-export const PRINT99 = { grain: 12, floor: 3, vig: .5 };
+// the print finish (grain + vignette). Lead calm pass 16.12.: grain 12 → 9, floor 3 → 2.5, new grain every 4th frame (7.5 Hz) instead of every
+// 3rd: the grain flicker drove the mafd median (calm.py, 720p) of the busiest chunks; A/B on 20-s windows: c02 .44 → .33, c07 .33 → .30,
+// c09 .71 → .38, static share unchanged (a calmer camera float was measured too, .23–.29, but doubled the near-static frames: not taken).
+export const PRINT99 = { grain: 9, floor: 2.5, vig: .5, grainHz: 7.5 };
 export const finish = (ctx, t) => edFinish(ctx, t, PRINT99);
 // the warm wood / room tones of the 2050 flat (gold mixed into night blue: no brown blocks)
 export const ROOM = { wall: '#1c2560', wallLit: '#2b3574', floor: '#141c4c', wood: mixHex('#3a2c4e', GOLD.shade, .35), woodLit: mixHex('#5a4660', GOLD.base, .35) };
@@ -400,6 +403,9 @@ export function econDisc(ctx, x, y, r, t, o = {}) {
   const cut = o.cut, hole = cut && (cut.u ?? 1) > 0;
   const body = () => { ctx.fillStyle = rad(ctx, x - r * .2, y - r * .25, r * 1.2, [[0, mixHex(NIGHT.d, CYAN.deep, .35)], [.7, NIGHT.c], [1, NIGHT.a]]); ctx.beginPath(); ctx.arc(x, y, r * (.85 + .15 * expoOut(u)), 0, 7); ctx.fill(); };
   if (hole) { ctx.save(); ctx.beginPath(); ctx.rect(x - r * 2, y - r * 2, r * 4, r * 4); ctx.moveTo(x, y); ctx.arc(x, y, r * 1.3, cut.a0, cut.a1); ctx.closePath(); ctx.clip('evenodd'); body(); parts(1); ctx.restore(); }
+  // o.sweep: the body is drawn by the radius sweeping round with the rim (from 12 o'clock), instead of the whole dark disc appearing at once
+  // (lead pass, c02 1.08: it popped in in one frame at 81.47 s)
+  else if (o.sweep && u < 1) { const q0 = -Math.PI / 2; ctx.save(); ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, r * 1.05, q0, q0 + Math.PI * 2 * sineIO(u)); ctx.closePath(); ctx.clip(); body(); parts(1); ctx.restore(); }
   else { body(); parts(1); }
   function parts(k) { for (const [rr, q, kind, s, ph] of ECON_PARTS) { const qq = q + spin, px = x + Math.cos(qq) * rr * r, py = y + Math.sin(qq) * rr * r, ap = clamp(u * 3 - rr * 1.5) * k; if (ap <= 0) continue; ctx.globalAlpha = a * ap * (.65 + .35 * Math.sin(t * 1.3 + ph));
     if (kind === 0) { ctx.fillStyle = CYAN.body; const sz = r * .035 * s; ctx.fillRect(px - sz / 2, py - sz / 2, sz, sz); } else { ctx.fillStyle = mixHex(CYAN.deep, CYAN.body, .4); ctx.fillRect(px - r * .03, py - r * .05 * s, r * .06, r * .1 * s); } } ctx.globalAlpha = a; }
