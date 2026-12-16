@@ -183,7 +183,11 @@ export default async function c07(Tm, R) {
         const tu = sineIO(span(t, t4 - .1, t4 + 1.2)), sink = sineIO(span(t, t6 - .1, t6 + 1.1)), glow = .25 + .75 * span(t, tFa - .3, tNi + .8);
         glowTown(ctx, t, { a: 1 - span(t, t6 + .4, t6 + 1.1), dy: (1 - tu) * 420 + sink * 460, glow: glow * (1 - sink) });
         caps(ctx, 'THE NIGHT SKY', 960, 160, span(t, tNi - .3, tNi + .3) * fadeOut(t, t5 - .2, .3), { size: 30, col: P.cream, align: 'center', spacing: .3 });
-        source(ctx, 'KYBA ET AL., SCIENCE, JAN. 2023 · DATA 2011–2022', span(t, t4 + .3, t4 + .9) * fadeOut(t, s.r('9.06') + 4.2, .4));
+        // B3: from 9.05 on the source sits under the counter it belongs to and goes with it: at y 838 the roof edge and the child's legs ran
+        //   over it ("JAN. 20[legs]"), and in 9.06 the rising hill covered it (it touched the heads of the first people on the way)
+        const chS = span(t, t5 - .3, t5 + .5) * (1 - span(t, t6 - .1, t6 + .5)), kyU = span(t, t4 + .3, t4 + .9);
+        source(ctx, 'KYBA ET AL., SCIENCE, JAN. 2023 · DATA 2011–2022', kyU * (1 - span(t, t5 - .3, t5 + .5)));
+        caps(ctx, 'KYBA ET AL., SCIENCE, JAN. 2023 · DATA 2011–2022', 1300, 515, kyU * chS, { size: 16, col: K.INK.faint, align: 'center', spacing: .14 });
         // 9.05 the child on a roof grows from 0 to 18; the counter
         const ch = span(t, t5 - .3, t5 + .5) * (1 - span(t, t6 - .1, t6 + .5));
         if (ch > 0) { const age = 18 * cnt, hh = lerp(58, 176, sineIO(age / 18)), dy = sink * 460;

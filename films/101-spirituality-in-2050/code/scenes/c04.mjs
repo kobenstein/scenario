@@ -21,6 +21,7 @@
 import * as K from '../lib/f101_kit.mjs';
 import { kf, fadeOut, openBook, CREAM, PAPERB, INKB, STEELC, STEELD } from '../lib/f101_lead.mjs';
 import { clipShot, openFn } from './clips101.mjs';
+import { library101 } from '../lib/f101_b3.mjs';   // B3: the kit's library() with stable shelf rows (no flicker while it widens)
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, drift, prng, halo, caps, capsW, big, T, measure, lin, rad, stars, sky,
   machine, person, bubble, source, rise, doc, quoteCard101, library, oracle, view, viewPt, GOLD, CYAN, STEEL, INK, PAPER, QG, SPOT } = K;
 
@@ -248,8 +249,9 @@ export default async function c04(Tm, R) {
         caps(ctx, 'OF U.S. ADULTS WANT A.I. TO PLAY NO ROLE', ox + 885, 400, span(t, tNo - .3, tNo + .3), { size: 24, col: P.cream, align: 'center', spacing: .18 });
         caps(ctx, 'IN ADVISING PEOPLE ABOUT FAITH', ox + 885, 436, span(t, tNo - .1, tNo + .5), { size: 24, col: P.cream, align: 'center', spacing: .18 }); }
       // panel 3: the case reports (rebuilt slips, no logos) and the small figure on a downward spiral; Q3 slides in; Lennox
-      if (cx > 1500) { const ox = 2700, qOut = sineIO(span(t, t10 - .2, t10 + .7)), dimR = span(t, q3a - .3, q3a + .4);
-        ctx.save(); ctx.globalAlpha *= 1 - dimR;
+      // (B3: drawn from cx 1000 on, was 1500: the first slip popped in mid-screen; its parts are time-gated anyway)
+      if (cx > 1000) { const ox = 2700, qOut = sineIO(span(t, t10 - .2, t10 + .7)), dimR = span(t, q3a - .3, q3a + .05);   // B3: the panel clears before Q3 lands (no text over text)
+        ctx.save(); ctx.globalAlpha *= 1 - dimR; ctx.translate(0, 60 * expoIn(dimR));
         doc(ctx, t, { x: ox + 170, y: 190, w: 470, h: 300, u: span(t, t9 - .2, t9 + .5), rot: -.04, head: 'ROLLING STONE · MAY 2025', title: 'Case report', lines: [null, null, null], size: 20, seed: 5 });
         doc(ctx, t, { x: ox + 250, y: 470, w: 470, h: 300, u: span(t, t9 + .2, t9 + .9), rot: .03, head: 'THE NEW YORK TIMES · JUNE 2025', title: 'Case report', lines: [null, null, null], size: 20, seed: 6 });
         // the spiral: a path winding down and in; a small figure walks it
@@ -261,7 +263,7 @@ export default async function c04(Tm, R) {
       }
       ctx.restore();
       // the picture-only card Q3 (Altman): it slides in, then moves up and stays readable until its end
-      const qu = span(t, q3a - .25, q3a + .35), qmv = sineIO(span(t, t10 - .2, t10 + .7)), qo = span(t, q3b - .1, q3b + .4);
+      const qu = span(t, q3a, q3a + .5), qmv = sineIO(span(t, t10 - .2, t10 + .7)), qo = span(t, q3b - .1, q3b + .4);
       if (qu > 0 && qo < 1) { ctx.save(); ctx.translate((1 - expoOut(qu)) * 300, -170 * qmv); ctx.translate(960, 470); ctx.scale(lerp(1, .78, qmv), lerp(1, .78, qmv)); ctx.translate(-960, -470);
         quoteCard101(ctx, t, Tm, 'Q3', { u: qu, out: qo, t0: q3a, x: 660, y: 470, w: 1120 }); ctx.restore(); }
       // 5.10 John Lennox: name card + the dark frame the clip opens out of
@@ -273,7 +275,7 @@ export default async function c04(Tm, R) {
         ctx.fillStyle = rgba(GOLD.lit, rise(lu)); ctx.fillRect(nx - 26, ny - 78, 5, 170 * rise(lu)); big(ctx, 'John Lennox', nx, ny, 86, lu);
         caps(ctx, 'OXFORD MATHEMATICIAN', nx + 2, ny + 56, span(lu, .25, 1), { size: 24, col: P.cream, spacing: .18 });
         caps(ctx, 'A CHRISTIAN', nx + 2, ny + 94, span(t, tCh - .2, tCh + .3), { size: 24, col: GOLD.lit, spacing: .2 }); }
-      source(ctx, 'PEW RESEARCH CENTER, SEPT. 2025 · 73 % OF U.S. ADULTS · CASE REPORTS: ROLLING STONE, MAY 2025, AND THE NEW YORK TIMES, JUNE 2025', span(t, a + .3, a + .9) * fadeOut(t, q3a - .5, .4));
+      source(ctx, 'PEW RESEARCH CENTER, SEPT. 2025 · 73 % OF U.S. ADULTS · CASE REPORTS: ROLLING STONE, MAY 2025, AND THE NEW YORK TIMES, JUNE 2025', span(t, t8 + .4, t8 + 1.0) * fadeOut(t, q3a - .5, .4));   // B3: comes with the 73 % panel, after THE CASE FOR NO (y 846) is gone (it ran over this line, 210.3-212.1)
     } };
   const C3 = clipShot(Tm, R, 'C3', '5.11', { into: [780, 140, 360] });
 
@@ -305,7 +307,7 @@ export default async function c04(Tm, R) {
       // 5.13 left half: the library, the disc points INTO the books; 5.15 it takes the whole frame
       const lib = span(t, t13 - .3, t13 + .8), grow = fold;
       if (lib > 0) { const x1 = lerp(860, 1760, grow);
-        library(ctx, t, { x0: 160, x1, y0: lerp(240, 200, grow), y1: lerp(700, 760, grow), lamp: LAMP, lampA: .6 + .4 * span(t, t15 - .2, t15 + .6), reader: span(t, t15, t15 + 1), point: span(t, tHe - .2, tHe + .6), a: clamp(lib * 2), seed: 17 }); }
+        library101(ctx, t, { x0: 160, x1, y0: lerp(240, 200, grow), y1: lerp(700, 760, grow), lamp: LAMP, lampA: .6 + .4 * span(t, t15 - .2, t15 + .6), reader: span(t, t15, t15 + 1), point: span(t, tHe - .2, tHe + .6), a: clamp(lib * 2), seed: 17 }); }
       caps(ctx, 'HELPS YOU UNDERSTAND WHAT HUMANS HAVE BELIEVED', 510, 850, span(t, tHe - .1, tHe + .4) * fadeOut(t, t15 - .2, .4), { size: 20, col: GOLD.lit, align: 'center', spacing: .16 });
       big(ctx, [['Yes.', .9]], 510, 160, 70, span(t, tYes - .2, tYes + .4) * fadeOut(t, t15 - .2, .4), { align: 'center' });
       caps(ctx, 'TELLS YOU WHAT TO BELIEVE', 1450, 850, span(t, tTe - .1, tTe + .4) * fadeOut(t, t15 - .2, .4), { size: 20, col: CYAN.body, align: 'center', spacing: .16 });

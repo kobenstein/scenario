@@ -57,7 +57,12 @@ export default async function c05(Tm, R) {
       const card = sineIO(span(t, t6 - .3, t6 + .9));
       const cam = kf(t, [[a - .6, { z: 1.0 }], [t5, { z: 1.04, fx: 940, fy: 600 }], [t6 - .3, { z: 1.04 }], [t6 + .9, { z: 1.16, fx: 940, fy: 560 }]]);
       candleChip(ctx, t, { cam, flame: 1, chip: 1, figure: 1, work: span(t, t2 - .2, t2 + 1.4), q: span(t, t3 - .4, t3 + .3), ribbon: span(t, t4 - .2, t4 + 1.3),
-        words: [['TO SEARCH', span(t, tSe - .1, tSe + .4)], ['TO DOUBT', span(t, tDo - .1, tDo + .4)], ['TO BELIEVE', span(t, tBe - .1, tBe + .4)]] });
+        words: [] });
+      // B3: the three words as a short column in the free sky over the ribbon's crest (x 998 = the crest), in spoken order, each rising out of
+      //   the ribbon's light on its word. The kit set them 34 px above single points of the sloped ribbon, so the ribbon ran through TO BELIEVE
+      //   and TO SEARCH; side by side they need ~700 px and the gap between candle (x 690) and chip (x 1250) has 540. They go with the card.
+      const words = [['TO BELIEVE', tBe], ['TO DOUBT', tDo], ['TO SEARCH', tSe]];
+      view(ctx, cam, 1, () => words.forEach(([w, tw], i) => caps(ctx, w, 998, 510 + i * 50, span(t, tw - .1, tw + .4), { size: 30, col: P.cream, align: 'center', spacing: .14, a: 1 - card })));
       const capA = 1 - card;
       const cap = (txt, u, col = P.cream) => caps(ctx, txt, 960, 140, u * capA, { size: 30, col, align: 'center', spacing: .26 });
       cap('THE GOOD 2050', span(t, a - .1, a + .4) * fadeOut(t, t2 - .2, .3), GOLD.lit);
@@ -100,7 +105,8 @@ export default async function c05(Tm, R) {
         ctx.restore(); }
       // 6.10 the golden "?" in the centre; the four lanterns rise on one ground line, each in its chapter colour
       const lu = span(t, t10 - .2, t10 + 1.3);
-      if (lu > 0) { K.ground(ctx, t, { glow: [960, 500, 900, .25 * lu], stars: 0 }); lanterns(ctx, t, { u: lu, n: 4, weights: span(t, t11 - .1, t11 + 1.0), a: 1 });
+      if (lu > 0) { ctx.save(); ctx.globalAlpha *= sineIO(span(t, t10 - .2, t10 + .5)); K.ground(ctx, t, { glow: [960, 500, 900, .25 * lu], stars: 0 }); ctx.restore();   // B3: the night comes in with the blueprint going (was a hard jump at t10 - .2)
+        lanterns(ctx, t, { u: lu, n: 4, weights: span(t, t11 - .1, t11 + 1.0), a: 1 });
         bubble(ctx, 960, 290, 88, t, { u: span(t, t10 - .3, t10 + .3), col: 'gold', text: '?', glow: 1, tail: 2.3 });
         caps(ctx, 'FOUR THINGS TO PROTECT', 960, 846, span(t, tFo - .2, tFo + .3) * fadeOut(t, t11 - .1, .3), { size: 30, col: P.cream, align: 'center', spacing: .26 });
         caps(ctx, 'EACH HAS A PRICE', 960, 846, span(t, tPr - .3, tPr + .2), { size: 30, col: GOLD.lit, align: 'center', spacing: .26 }); }

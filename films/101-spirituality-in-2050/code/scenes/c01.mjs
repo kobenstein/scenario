@@ -212,7 +212,7 @@ const S3 = {
       lineL([['ever written down.', 0]], X, 546, 76, span(t, s.w('written down') - .15, s.w('written down') + .45), fadeOut(t, t19 - .1, .35));
       const pa = span(t, tSec - .05, tSec + .95), arcA = fadeOut(t, t20 + .2, .5) * dk, AR = Rs * 1.5;
       if (pa > 0 && arcA > 0) { ctx.save(); ctx.globalAlpha *= arcA; ctx.strokeStyle = rgba(GOLD.lit, .9); ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowColor = rgba(GOLD.base, .8 * ctx.globalAlpha); ctx.shadowBlur = 14;
-        ctx.beginPath(); ctx.arc(dsc[0], dsc[1], AR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * sineIO(pa)); ctx.stroke(); ctx.restore();
+        ctx.beginPath(); ctx.arc(dsc[0], dsc[1], AR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(.9999, sineIO(pa))); ctx.stroke(); ctx.restore();   // B3: a sweep of exactly 2π from -π/2 draws nothing in @napi-rs/canvas
         caps(ctx, '1 SECOND', dsc[0], dsc[1] - AR - 26, span(t, tSec - .1, tSec + .3) * arcA, { align: 'center', size: 28, col: GOLD.lit }); }
       lineL([['Gently.', .35]], AB[0], 600, 66, span(t, t20 - .05, t20 + .45), fadeOut(t, t21 - .15, .25));
       lineL([['Confidently.', 0]], AB[0] - 70, 600, 66, span(t, t21 - .05, t21 + .45), fadeOut(t, t22 - .3, .3));

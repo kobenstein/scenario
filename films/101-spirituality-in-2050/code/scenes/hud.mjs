@@ -38,6 +38,14 @@ export const TAGS = [
   ['9.11', '', ''],
   // B2 (c05-c07)
   // B3 (c08-c09)
+  ['10.03', 'GLOBAL FLOURISHING STUDY · APRIL 2025', 'steel'],
+  ['10.06', '', ''],
+  ['11.12', 'FRANCE · EASTER 2026', 'gold'],
+  ['11.13', '', ''],
+  ['13.03', 'CALIFORNIA · SB 243', 'gold'],
+  ['13.04', '', ''],
+  ['13.05', 'AWE WALKS · EMOTION, 2020', 'steel'],
+  ['13.06', '', ''],
   // LEAD (c10)
   ['14.01', 'SCENARIO · THE GOOD 2050', 'scen'],
   ['14.05', '', ''],

@@ -19,15 +19,15 @@ const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, expo
 // ======================================================================= the round table in 3D (a simple perspective camera)
 // gy is up, gz points towards us. phi = the camera's angle above the ground (90° = straight down), s = px per unit at the target (the ground
 // point under the table centre, drawn at cx, cy), D = distance (mild perspective).
-const cam3 = (phi, s, cx, cy, D = 14) => ({ sp: Math.sin(phi), cp: Math.cos(phi), D, F: s * D, cx, cy });
-function P3(c, gx, gy, gz) { const ry = gy - c.D * c.sp, rz = gz - c.D * c.cp, depth = -(ry * c.sp + rz * c.cp), up = ry * c.cp - rz * c.sp, k = c.F / Math.max(.5, depth); return [c.cx + gx * k, c.cy - up * k, k]; }
+export const cam3 = (phi, s, cx, cy, D = 14) => ({ sp: Math.sin(phi), cp: Math.cos(phi), D, F: s * D, cx, cy });
+export function P3(c, gx, gy, gz) { const ry = gy - c.D * c.sp, rz = gz - c.D * c.cp, depth = -(ry * c.sp + rz * c.cp), up = ry * c.cp - rz * c.sp, k = c.F / Math.max(.5, depth); return [c.cx + gx * k, c.cy - up * k, k]; }
 function path3(ctx, c, pts, close = true) { ctx.beginPath(); pts.forEach(([x, y, z], i) => { const [sx, sy] = P3(c, x, y, z); i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy); }); if (close) ctx.closePath(); }
 const TB = { r: 1, top: .43, seat: .26, back: .62, chairR: 1.62, wallR: 2.35, wallH: 1.55, col: WAYC[2] };
 const CHQ = (i) => i / 7 * Math.PI * 2 - Math.PI / 2;            // the seven chairs of the sign (chair 0 at the back, like waySign 2)
 const TAU = Math.PI * 2;
 // the views: the sign (top view, the chapter card's sign place: table r 46 px at (960, 250)) and the square (the final view)
 const S_SIGN = 46 * (14 - TB.top) / 14;
-const V_END = { phi: .44, s: 236, cx: 960, cy: 655 };
+export const V_END = { phi: .44, s: 236, cx: 960, cy: 655 };
 function viewAt(z, tilt) { return cam3(lerp(Math.PI / 2, V_END.phi, tilt), Math.exp(lerp(Math.log(S_SIGN), Math.log(V_END.s), z)), 960, lerp(250, V_END.cy, z)); }
 
 // the table: top disc (an outline drawn in by e), a thin apron, one pedestal. o { e 0..1 (draw-in), solid 0..1 (sign fill → table), lw, a, glow }
@@ -129,7 +129,7 @@ const PUB = (() => { const r = prng(807), out = []; for (let i = 0; i < 22; i++)
 
 // the whole square: ground, petals, table, chairs, scholars, the public; o { c (camera), sq 0..1 (the square lit), theta (walls), wallA,
 //   e (sign draw-in), tilt, arrive(i) → { u, walk } , extra (the extra chair 0..1), glow (table), dim }
-function square3(ctx, t, c, o = {}) {
+export function square3(ctx, t, c, o = {}) {
   const sq = clamp(o.sq ?? 1), tilt = clamp(o.tilt ?? 1);
   // the square's paving (outside lit by the town once the walls open); a soft warm pool around the table
   if (sq > 0) { ctx.save(); ctx.globalAlpha *= sq;
@@ -167,7 +167,7 @@ function square3(ctx, t, c, o = {}) {
 }
 // the arrival schedule of the scholars (8.04): each walks in over 1.5 s, the seated ones sit down once they arrive
 const arriveAt = (t, t0) => (p) => { const s0 = t0 + p.d * 2.9, u = span(t, s0, s0 + 1.5); return { u, sit: span(t, s0 + 1.35, s0 + 1.75) }; };
-const arrived = () => ({ u: 1, sit: 1 });
+export const arrived = () => ({ u: 1, sit: 1 });
 
 // the curtain (8.05): the front half of a tall ring curtain, drawn round from both ends to the middle (u 0..1)
 function curtain3(ctx, t, c, u) {
@@ -399,7 +399,7 @@ export default async function c06(Tm, R) {
           const filled = span(t, OPEN[i][1], OPEN[i][1] + .4), ca = clamp(inU * 3) * (1 - span(fold, .55, 1));
           cardPanel(ctx, rr, ca, filled);
           smallCard(ctx, t, rr, VOICE[i], filled, ca * (1 - span(o, 0, .25)));
-          if (o > .3) { ctx.save(); ctx.beginPath(); ctx.roundRect(rr[0], rr[1], rr[2], rr[3], 16); ctx.clip(); const qa = span(o, .5, 1);
+          if (o > .3) { ctx.save(); ctx.beginPath(); ctx.roundRect(rr[0], rr[1], rr[2], rr[3], 16); ctx.clip(); const qa = t > OPEN[i][1] - .15 ? 1 - span(t, OPEN[i][1] - .15, OPEN[i][1] + .15) : span(o, .5, 1);   // B3: a closing card's quote fades out (0.3 s) before the next card overtakes it (was a 1-frame pop)
             if (i === 0) { quoteCard101(ctx, t, Tm, 'Q4', { u: span(t, t10 - .1, t10 + .8), a: qa, y: 470, span: [tMu - .05, q4.end] }); }
             if (i === 1) { quoteCard101(ctx, t, Tm, 'Q5', { u: span(t, tQ5 - .2, tQ5 + .6), a: qa, y: 470 }); }
             if (i === 2) { quoteCard101(ctx, t, Tm, 'Q6', { u: span(t, tQ6 - .2, tQ6 + .6), a: qa, y: 470, span: [tIn - .08, q6.end] }); }
