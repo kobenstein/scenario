@@ -605,30 +605,6 @@
   "code_herkunft": "claude/project-thread-dw0t34:films/81-the-ai-job-apocalypse-has-quietly-begun"
  },
  {
-  "nr": 82,
-  "ordner": "82-ai-was-built-on-your-work",
-  "titel": "AI Was Built on Your Work",
-  "video": "G_4bGyj4Ho8",
-  "veroeffentlicht": "2026-12-16",
-  "skript_quellen": [
-   "film-82-theft-of-labor"
-  ],
-  "thumbnail_quelle": "scenario/thumbnails/film-82",
-  "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
- },
- {
-  "nr": 87,
-  "ordner": "87-the-ai-boom-is-skipping-your-paycheck",
-  "titel": "Why AI Is Creating a K-Shaped Society",
-  "video": "yizBwtL5Mqc",
-  "veroeffentlicht": "2026-12-10",
-  "skript_quellen": [
-   "film-87-k-shaped"
-  ],
-  "thumbnail_quelle": "thumbnails/film-87",
-  "code_herkunft": "claude/project-thread-xxxs5n:films/87-the-ai-boom-is-skipping-your-paycheck"
- },
- {
   "nr": 88,
   "ordner": "88-when-ai-breaks-encryption",
   "titel": "The NSA and 8 Tech Giants Just Sounded the Alarm",
@@ -654,6 +630,18 @@
   "code_herkunft": "claude/project-thread-ut068d:films/90-america-is-turning-against-ai"
  },
  {
+  "nr": 87,
+  "ordner": "87-the-ai-boom-is-skipping-your-paycheck",
+  "titel": "Why AI Is Creating a K-Shaped Society",
+  "video": "yizBwtL5Mqc",
+  "veroeffentlicht": "2026-12-10",
+  "skript_quellen": [
+   "film-87-k-shaped"
+  ],
+  "thumbnail_quelle": "thumbnails/film-87",
+  "code_herkunft": "claude/project-thread-xxxs5n:films/87-the-ai-boom-is-skipping-your-paycheck"
+ },
+ {
   "nr": 95,
   "ordner": "95-the-road-to-the-good-2050",
   "titel": "The Road to the Good 2050, Year by Year",
@@ -666,16 +654,28 @@
   "code_herkunft": "claude/project-thread-kwawz0:films/95-the-road-to-the-good-2050"
  },
  {
-  "nr": 98,
-  "ordner": "98-your-health-in-2050",
-  "titel": "Your Health in 2050 If We Get AI Right",
-  "video": "3zTKhi6P4lc",
-  "veroeffentlicht": "2026-12-21",
+  "nr": 103,
+  "ordner": "103-anthropic-superhuman-ai-by-2028",
+  "titel": "Anthropic: Superhuman AI by 2028",
+  "video": "7a2DgAPSPnA",
+  "veroeffentlicht": "2026-12-14",
   "skript_quellen": [
-   "film-98-health-2050"
+   "film-103-model-7"
   ],
-  "thumbnail_quelle": "scenario/thumbnails/film-98",
-  "code_herkunft": "claude/project-thread-20vy54:films/98-your-health-in-2050"
+  "thumbnail_quelle": "scenario/film-103-model-7/thumbnails",
+  "code_herkunft": "claude/project-thread-ypl3e7:films/103-anthropic-superhuman-ai-by-2028"
+ },
+ {
+  "nr": 82,
+  "ordner": "82-ai-was-built-on-your-work",
+  "titel": "AI Was Built on Your Work",
+  "video": "G_4bGyj4Ho8",
+  "veroeffentlicht": "2026-12-16",
+  "skript_quellen": [
+   "film-82-theft-of-labor"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-82",
+  "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
  },
  {
   "nr": 102,
@@ -690,15 +690,15 @@
   "code_herkunft": "claude/project-thread-9m1izj:films/102-the-earth-in-2050"
  },
  {
-  "nr": 103,
-  "ordner": "103-anthropic-superhuman-ai-by-2028",
-  "titel": "Anthropic: Superhuman AI by 2028",
-  "video": "7a2DgAPSPnA",
-  "veroeffentlicht": "2026-12-14",
+  "nr": 98,
+  "ordner": "98-your-health-in-2050",
+  "titel": "Your Health in 2050 If We Get AI Right",
+  "video": "3zTKhi6P4lc",
+  "veroeffentlicht": "2026-12-21",
   "skript_quellen": [
-   "film-103-model-7"
+   "film-98-health-2050"
   ],
-  "thumbnail_quelle": "scenario/film-103-model-7/thumbnails",
-  "code_herkunft": "claude/project-thread-ypl3e7:films/103-anthropic-superhuman-ai-by-2028"
+  "thumbnail_quelle": "scenario/thumbnails/film-98",
+  "code_herkunft": "claude/project-thread-20vy54:films/98-your-health-in-2050"
  }
 ]
