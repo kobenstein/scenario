@@ -60,6 +60,7 @@ def shapes(path, names, key, tol, min_area):
         for r in rings(g):
             if area(r) < min_area: continue
             m = len(r) // 2; r = dp(r[:m + 1], tol) + dp(r[m:], tol)[1:]   # closed ring: simplify the two halves (first == last point)
+            if names[nm] == 'RUS': r = [(x + 360 if x < -100 else x, y) for x, y in r]   # Chukotka east of 180°: keep Russia continuous (no band across the map)
             if len(r) >= 4: rs.append([round(v, 2) for p in r for v in p])
         out[key(names[nm])] = {'name': nm, 'rings': rs}
     return out

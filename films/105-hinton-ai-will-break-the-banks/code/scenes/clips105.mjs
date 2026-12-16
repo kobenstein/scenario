@@ -81,6 +81,6 @@ export default async function clips105(Tm, R) {
     clipShot(Tm, R, 'K1', 'H.06', { into: [1100, 200, 560] }),
     clipShot(Tm, R, 'K3', '2.27', { into: [720, 300, 480] }),
     clipShot(Tm, R, 'K4b', '3.27', { into: [760, 330, 400] }),
-    clipShot(Tm, R, 'K2', 'S.01', { into: [720, 330, 480] }),
+    clipShot(Tm, R, 'K2', 'S.01', { into: [110, 240, 880] }),   // = F1 of c12 S501
   ];
 }

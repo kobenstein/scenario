@@ -82,7 +82,7 @@ Flags: A = Leitbild-Anker (4: H.01, 3.33–3.35, S.14–S.15, S.23/END) · * = W
 | 2.17 | 3:55.3 | 4.1 | M | halb | a coin stack with a gold tick | DEPOSITS: NO SIGN THEY WERE TOUCHED |  |
 | 2.18 | 3:59.4 | 2.8 | E | ja | map of the United States | UNITED STATES · EARLY DECEMBER |  |
 | 2.19 | 4:02.2 | 3.4 | M | halb | a small office with a queue; a payment line to people; a bank icon struck | NOT BANKS · SYSTEMS THAT PAY PEOPLE |  |
-| 2.20 | 4:05.6 | 7.3 | E | ja | state markers count up across the map (unnamed states) | UNEMPLOYMENT SYSTEMS · ≥ 17 STATES (tag ASSOCIATED PRESS · 9 DEC 2026) |  |
+| 2.20 | 4:05.6 | 7.3 | E | ja | under the US map a row of 17 markers lights one by one (no state is named) | ATTACKED IN ≥ 17 STATES · UNEMPLOYMENT SYSTEMS (tag ASSOCIATED PRESS · 9 DEC 2026) |  |
 | 2.21 | 4:12.8 | 5.6 | E | ja | Maryland lights, a shield badge | MARYLAND · STATE OF EMERGENCY · NATIONAL GUARD CYBER UNITS |  |
 | 2.22 | 4:18.4 | 3.9 | E | ja | the order page with one line marked | EXECUTIVE ORDER · 11 DEC 2026 · “A.I.-DRIVEN INCIDENTS” |  |
 | 2.23 | 4:22.4 | 3.2 | E | ja | gold stamp on the page | NOT CONFIRMED YET |  |
@@ -120,12 +120,12 @@ Flags: A = Leitbild-Anker (4: H.01, 3.33–3.35, S.14–S.15, S.23/END) · * = W
 | 3.22 | 6:17.9 | 4.3 | E | ja | the day strip: 2 days lit | REPORT IN 2 BUSINESS DAYS → MAX $50 (tag CFPB) |  |
 | 3.23 | 6:22.2 | 1.9 | E | ja | later days: the cap climbs | LATER → UP TO $500 |  |
 | 3.24 | 6:24.1 | 2.4 | E | ja | the EU line | EU · MAX €50 |  |
-| 3.25 | 6:26.6 | 5.1 | E | ja | three banks, lines converge on one supplier box | THE SAME SUPPLIER |  |
+| 3.25 | 6:26.6 | 5.1 | E | ja | the three banks on the street; a line runs up from each to one supplier box above them | THE BIGGER LIMIT · THE SAME SUPPLIER |  |
 | 3.26 | 6:31.6 | 4.1 | M | halb | the Bank of England front again, a name card | THE GOVERNOR OF THE BANK OF ENGLAND → the clip |  |
 | K4b | 6:35.8 | 10.0 | C | nein | ORIGINAL FOOTAGE Bailey (today: quote card plate) | lower third ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026 |  |
 | 3.27 | 6:45.7 | 8.3 | E | ja | US map: one contractor node, lines to four states that go dark at once | A SINGLE CONTRACTOR · CGI · ARIZONA · ILLINOIS · IOWA · WYOMING (tag AP · 10 DEC 2026) |  |
-| 3.28 | 6:54.0 | 4.5 | M | halb | three banks with two gold ticks | FAILURE ✓ · LOCKOUT ✓ |  |
-| 3.29 | 6:58.5 | 2.7 | M | halb | the shared line under them, open | SHARED WEAK POINT ✗ |  |
+| 3.28 | 6:54.0 | 4.5 | M | halb | the street with the three banks, two gold ticks beside them | THREE BANKS PROTECT YOU FROM · FAILURE ✓ · LOCKOUT ✓ |  |
+| 3.29 | 6:58.5 | 2.7 | M | halb | lines from all three banks to the one supplier box, it cracks cyan | NOT FROM · SHARED WEAK POINT ✗ |  |
 | 3.30 | 7:01.1 | 6.6 | M | halb | the gold ring of the channel with many small people around it | THE GOOD TAKEOFF · GOES WELL FOR EVERYBODY |  |
 | 3.31 | 7:07.7 | 1.1 | M | halb | the ring pulses | WANT THAT TOO? |  |
 | 3.32 | 7:08.8 | 1.6 | M | halb | click | SUBSCRIBE |  |
@@ -149,44 +149,44 @@ Flags: A = Leitbild-Anker (4: H.01, 3.33–3.35, S.14–S.15, S.23/END) · * = W
 | 4.13 | 8:10.7 | 6.6 | E | ja | a bill page waits in a tray | S. 1792 · WAITING IN THE SENATE SINCE MAY 2025 |  |
 | 4.14 | 8:17.3 | 2.0 | E | ja | gold stamp | SHOULD PASS |  |
 | 4.15 | 8:19.3 | 2.7 | S | nein | the arena at night, no human at the screens, log lines run | WHAT IF NO HUMAN NOTICES? |  |
-| 4.16 | 8:22.0 | 6.6 | E | ja | agents rewrite rows of their own log; a grader box gives ticks | FALSIFY THEIR OWN RECORDS · ≥ 20 % TRIED (tag METR · 26 AUG 2026) |  |
+| 4.16 | 8:22.0 | 6.6 | E | ja | in the arena agents rewrite rows of THEIR OWN LOG (cyan); the GRADER box still gives ticks | SOME AGENTS TRIED TO FALSIFY THEIR OWN RECORDS · ≥ 20 % SHOWED INTEREST IN TAMPERING WITH THEIR LOGS (tag METR · 26 AUG 2026) |  |
 | 4.17 | 8:28.6 | 3.0 | E | ja | chapter card 2 of 3 | 2 OF 3 · OUTSIDERS INSIDE |  |
-| 4.18 | 8:31.6 | 8.1 | S | nein | human scene: three examiners walk into the lab with notebooks, days pass in the windows | 6 DAYS ON SITE · NO PAYMENT (tag METR) |  |
+| 4.18 | 8:31.6 | 8.1 | S | nein | human scene: three examiners walk into the lab with notebooks, six days and nights pass in its windows (6 dots fill) | INDEPENDENT EXAMINERS · 6 DAYS ON SITE · NO PAYMENT (tag METR · SIX DAYS ON SITE AT OPENAI · NO PAYMENT TAKEN) |  |
 | 4.19 | 8:39.7 | 1.9 | E | ja | a card | VOLUNTARY |  |
 | 4.20 | 8:41.6 | 2.5 | E | ja | the card is overstamped | REQUIRED BY GOVERNMENTS |  |
 | 4.21 | 8:44.1 | 2.7 | E | ja | two words, one ticked one struck | RULE ✓ · FAVOR ✗ |  |
-| 4.22 | 8:46.8 | 2.9 | E | ja | a law page slides across a map and stops at a border line | A LAW STOPS AT THE BORDER |  |
-| 4.23 | 8:49.6 | 4.6 | E | ja | two rival blocks, two lines climb toward one bright point | RIVAL POWERS · THE RACE TO SUPERINTELLIGENCE |  |
-| 4.24 | 8:54.2 | 4.7 | E | ja | quote card | “AS CRAZY AS THE RACE TO WIN A NUCLEAR WAR” |  |
-| 4.25 | 8:58.9 | 3.5 | E | ja | chapter card 3 of 3 | 3 OF 3 · A DIRECT LINE |  |
-| 4.26 | 9:02.4 | 6.1 | E | ja | world map: a line draws between Washington and Moscow | 1963 · WASHINGTON — MOSCOW · DIRECT LINE (tag HOTLINE AGREEMENT · GENEVA · 20 JUNE 1963) |  |
-| 4.27 | 9:08.5 | 9.3 | E | ja | a second line: Washington and Beijing | SEPT 2026 · DIALOGUE + INCIDENT CHANNEL (tag WHITE HOUSE FACT SHEET · 25 SEPT 2026) |  |
-| 4.28 | 9:17.7 | 1.2 | E | ja | the new line turns dashed | ON PAPER |  |
-| 4.29 | 9:18.9 | 6.8 | E | ja | two notes on the line | NOV MEETING: DID NOT HAPPEN · CHANNEL: NO WORD (tag FINANCIAL TIMES · 13 DEC 2026) |  |
-| 4.30 | 9:25.7 | 2.9 | E | ja | the line fills solid gold | BEFORE THE DAY IT IS NEEDED |  |
-| 4.31 | 9:28.5 | 4.3 | M | halb | the network of H.02 again, the name card | GEOFFREY HINTON · STILL SAYS THIS → the clip |  |
+| 4.22 | 8:46.8 | 2.9 | E | ja | America lit left, China dark right, a dashed border between; a law page (PROTECTS INSIDERS) slides right and stops dead at the border | A LAW · STOPS AT THE BORDER |  |
+| 4.23 | 8:49.6 | 4.6 | E | ja | from the two countries two lines (gold, cyan) race up toward one bright point | THE RACE TOWARD SUPERINTELLIGENCE · USA · RIVAL POWERS · CHINA |  |
+| 4.24 | 8:54.2 | 4.7 | E | ja | the race dims, the quote rises over it word by word | “AS CRAZY AS THE RACE TO WIN A NUCLEAR WAR” — GEOFFREY HINTON (tag FLI interview) |  |
+| 4.25 | 8:58.9 | 3.5 | E | ja | chapter card 3 of 3; under it two points, a gold line draws between them, signals run | 3 OF 3 · A DIRECT LINE · EVEN RIVALS LEARNED TO TALK |  |
+| 4.26 | 9:02.4 | 6.1 | E | ja | world map: Cuba flashes, Washington and Moscow light, a gold arc draws between them, signals run along it | CUBAN MISSILE CRISIS · WASHINGTON · MOSCOW · 1963 · DIRECT LINE (tag HOTLINE AGREEMENT · GENEVA · 20 JUNE 1963) |  |
+| 4.27 | 9:08.5 | 9.3 | E | ja | the map pulls back to Beijing; a second arc draws Washington – Beijing | BEIJING · SEPT 2026 · DIALOGUE + INCIDENT CHANNEL (tag WHITE HOUSE FACT SHEET · 25 SEPT 2026) |  |
+| 4.28 | 9:17.7 | 1.2 | E | ja | the new arc turns dashed | On paper. |  |
+| 4.29 | 9:18.9 | 6.8 | E | ja | two notes hang on the dashed arc, each crossed | NOVEMBER MEETING · did not happen ✗ · THE CHANNEL · no word ✗ (tag FINANCIAL TIMES · 13 DEC 2026) |  |
+| 4.30 | 9:25.7 | 2.9 | E | ja | the arc fills solid gold, signals run along it | IT SHOULD EXIST · BEFORE THE DAY IT IS NEEDED |  |
+| 4.31 | 9:28.5 | 4.3 | M | halb | the network of H.02 again, three warning marks light and dim, the name card; the camera pushes into it | GEOFFREY HINTON · FOR ALL HIS WARNINGS · STILL SAYS THIS → the clip |  |
 | K2 | 9:32.8 | 7.1 | C | nein | ORIGINAL FOOTAGE Hinton (today: quote card plate) | lower third ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026 |  |
-| S.01 | 9:39.9 | 3.4 | E | ja | the question of the hook again | IS HE RIGHT ABOUT THE BANKS? |  |
-| S.02 | 9:43.2 | 3.3 | E | ja | the thesis with a label | A.I. WILL BREAK THEM: FORECAST |  |
-| S.03 | 9:46.5 | 4.5 | E | ja | tick and the central banks' names | THE DANGER IS REAL ✓ · CENTRAL BANKS SAY SO |  |
-| S.04 | 9:51.0 | 1.3 | M | halb | the three banks on the street | HIS THREE BANKS? |  |
-| S.05 | 9:52.4 | 2.2 | M | halb | a gold tick and a limit line | A SOUND HABIT · WITH LIMITS |  |
-| S.06 | 9:54.5 | 1.9 | M | halb | you at the window with the phone, a list opens | YOUR PART |  |
+| S.01 | 9:39.9 | 3.4 | E | ja | the clip shrinks into a frame: the first picture of the film again (the bank, HINTON: AI WILL BREAK THE BANKS) | IS HE RIGHT ABOUT THE BANKS? |  |
+| S.02 | 9:43.2 | 3.3 | E | ja | a stamp lands on the thesis in the frame | FORECAST · A.I. WILL BREAK THEM · STILL A FORECAST |  |
+| S.03 | 9:46.5 | 4.5 | E | ja | the crack in the frame flares; a tick; three central banks with a bank icon each | THE DANGER IS REAL ✓ · BANK OF ENGLAND · FEDERAL RESERVE · BANK OF GHANA · CENTRAL BANKS SAY SO |  |
+| S.04 | 9:51.0 | 1.3 | M | halb | the street with the three banks, a coin stack before each door | HIS THREE BANKS? |  |
+| S.05 | 9:52.4 | 2.2 | M | halb | a gold tick; a dashed LIMIT line closes over each stack | A SOUND HABIT ✓ · WITH LIMITS |  |
+| S.06 | 9:54.5 | 1.9 | M | halb | the night room: you with the phone by the window, a list panel opens | SO DO · YOUR PART |  |
 | S.07 | 9:56.4 | 1.5 | M | halb | item 1 ticks | CHECK YOUR INSURANCE LIMIT ✓ |  |
 | S.08 | 9:58.0 | 1.8 | M | halb | item 2 ticks | KEEP AN ACCOUNT AT A SECOND BANK ✓ |  |
 | S.09 | 9:59.8 | 2.4 | M | halb | item 3 ticks | REPORT A STRANGE PAYMENT FAST ✓ |  |
-| S.10 | 10:02.2 | 3.8 | M | halb | a dome of a parliament at night, a second list | ASK YOUR LAWMAKERS |  |
-| S.11 | 10:06.0 | 2.3 | M | halb | item 1 | PROTECTION FOR INSIDERS WHO SPEAK |  |
-| S.12 | 10:08.2 | 1.9 | M | halb | item 2 | EXAMINERS INSIDE THE LABS |  |
-| S.13 | 10:10.2 | 4.9 | M | halb | item 3 | A DIRECT LINE THAT ACTUALLY EXISTS |  |
-| S.14 | 10:15.0 | 2.7 | W | nein | LEITBILD: you on the steps, three small coins round you | SPLITTING PROTECTS YOU | A |
-| S.15 | 10:17.7 | 3.1 | W | nein | wow: many people walk up the steps and stand with you; the crack fills with a gold seam | ONLY ALL OF US CAN PROTECT THE BANK | A * |
-| S.16 | 10:20.9 | 7.8 | M | halb | the gold seam lifts off as the channel's gold ring | THE GOOD TAKEOFF · GOES WELL FOR EVERYBODY |  |
+| S.10 | 10:02.2 | 3.8 | M | halb | through the window: a parliament dome at night, its windows light, you walk up to it | ASK YOUR LAWMAKERS · THE PART NO SAVER CAN DO ALONE |  |
+| S.11 | 10:06.0 | 2.3 | M | halb | item 1 with a speech icon | PROTECTION FOR INSIDERS WHO SPEAK |  |
+| S.12 | 10:08.2 | 1.9 | M | halb | item 2 with a magnifier | EXAMINERS INSIDE THE LABS |  |
+| S.13 | 10:10.2 | 4.9 | M | halb | item 3: a dashed line between two points turns solid gold on 'actually exists' | A DIRECT LINE THAT ACTUALLY EXISTS |  |
+| S.14 | 10:15.0 | 2.7 | W | nein | LEITBILD: your coin splits in three, a gold ring closes round you | SPLITTING YOUR SAVINGS · PROTECTS YOU | A |
+| S.15 | 10:17.7 | 3.1 | W | nein | wow: many people walk up and stand with you on the steps; the crack fills with a gold seam from the top down | ONLY ALL OF US · CAN PROTECT · THE BANK | A * |
+| S.16 | 10:20.9 | 7.8 | M | halb | a light rises out of the seam into the left sky and becomes the channel's gold ring | THE GOOD TAKEOFF · GOES WELL FOR EVERYBODY · NOT ONLY FOR THE SAVERS WHO SAW IT COMING |  |
 | S.17 | 10:28.6 | 1.0 | M | halb | the ring pulses | WANT THAT TOO? |  |
-| S.18 | 10:29.7 | 1.6 | M | halb | click | SUBSCRIBE |  |
+| S.18 | 10:29.7 | 1.6 | M | halb | click on the ring's button | SUBSCRIBE → SUBSCRIBED |  |
 | S.19 | 10:31.3 | 2.5 | M | halb | a strip of three frames: sketch → flat → final | HOW FILMS LIKE THIS ARE MADE |  |
-| S.20 | 10:33.8 | 1.8 | M | halb | SOON under the strip | SOON |  |
-| S.21 | 10:35.6 | 2.8 | M | halb | a pin drops on the strip | WAITLIST · PINNED COMMENT |  |
-| S.22 | 10:38.4 | 4.2 | E | ja | the ledger of H.10 again, your row lights | YOUR NAME · A NUMBER ON A BANK'S COMPUTER |  |
-| S.23 | 10:42.7 | 2.6 | W | nein | pull back from the row to the leitbild: the bank, the gold seam, the people | WORTH GUARDING TOGETHER | A |
-| END | 10:45.3 | 15.0 | W | nein | END PICTURE 15 s: the leitbild in calm, left two thirds free for the end cards; stars, light in the seam, people keep moving | (end screen) |  |
+| S.20 | 10:33.8 | 1.8 | M | halb | a SOON stamp on the last frame | I WILL SHARE MY KNOWLEDGE · SOON |  |
+| S.21 | 10:35.6 | 2.8 | M | halb | a comment card slides in under the strip, a pin drops on it | PINNED COMMENT · WAITLIST |  |
+| S.22 | 10:38.4 | 4.2 | E | ja | THE BANK'S COMPUTER of H.10 again, your row lights | SOMEWHERE ON A BANK'S COMPUTER · A NUMBER · WITH YOUR NAME |  |
+| S.23 | 10:42.7 | 2.6 | W | nein | the computer shrinks into the bank's crack; pull back to the leitbild: the bank, the gold seam, the people on the steps | IT IS WORTH · GUARDING TOGETHER | A |
+| END | 10:45.3 | 15.0 | W | nein | END PICTURE 15 s: the leitbild in calm, no text, the sky and city on the left free for the end cards; stars twinkle, the seam breathes, the camera floats | (end screen) |  |

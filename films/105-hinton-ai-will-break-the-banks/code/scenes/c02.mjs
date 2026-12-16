@@ -22,7 +22,7 @@ export function attackWeb(ctx, x, y, s, t, u, a = 1) {
 }
 // the night room: wall, window (the clip of K1 shrank into it), lamp; you by the window with the phone
 const WIN = [1100, 200, 560, 315];
-function room(ctx, t, o = {}) {
+export function room(ctx, t, o = {}) {
   ctx.fillStyle = K.lin(ctx, 0, 0, W, H, [[0, '#0c1442'], [1, '#070b28']]); ctx.fillRect(-W, -H, W * 3, H * 3);
   const [x, y, w, h] = WIN; ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
   ctx.fillStyle = K.lin(ctx, 0, y, 0, y + h, [[0, '#060a2a'], [1, '#1a2f7c']]); ctx.fillRect(x, y, w, h); K.stars(ctx, 61, 40, t, [x, y, w, h * .6], .9);
