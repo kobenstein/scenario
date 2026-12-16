@@ -1,0 +1,55 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 0.3,
+  "note": "1 hook: Sunday morning at the kitchen table (intimate); music from the first frame, no creeping in (REGELN 0-3 s); its own held warm ending lies under 'But this is the future that went right.'"
+ },
+ {
+  "f": "M1",
+  "from_word": "It lays out what",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "end of the hook + 2-3 today and the clock: 'It lays out what people have believed', Korea, C1 Musk, Keynes, C2 Hassabis. Starts inside the hook (M0 is 54.7 s long), so the hook end has no break: the music runs straight through into 'That Sunday is far off'"
+ },
+ {
+  "f": "M2",
+  "from_word": "So the time is coming",
+  "dt": -0.6,
+  "fin": 3.0,
+  "stretch": 1.02,
+  "note": "3 end + 4-5: right after C2 on 'So the time is coming ... something new offers to fill the gap', then the chapel in Lucerne, MID-ROLL 1, the case for yes and no, C3 Lennox; its natural phrase end (from ~253 s) lies under 'A library, not an oracle.' 2 % slower so it reaches the next chapter"
+ },
+ {
+  "f": "M3",
+  "from_word": "That is the good twenty fifty",
+  "dt": -2.2,
+  "fin": 1.5,
+  "stretch": 1.055,
+  "note": "6-8 the solution, subscribe 1, way 1 no oracle, MID-ROLL 2, way 2 the traditions at the table. M3 has its own 3-s swell-in, so it starts 2.2 s early under 'not an oracle' with a short 1.5-s cross-fade and is there on 'That is the good twenty fifty'; 5.5 % slower (rubberband, pitch kept) so its own ending falls on the hand-over to M4"
+ },
+ {
+  "f": "M4",
+  "from_word": "But a careful machine",
+  "dt": -1.5,
+  "fin": 1.5,
+  "splice": [
+   [
+    140.0,
+    99.5
+   ]
+  ],
+  "note": "end of 8 + 9-11 wide, starry: comes in under 'confused with wisdom' (own 2-s swell-in, 1.5-s cross-fade), full on 'But a careful machine is only half of that Sunday. The other half is time', then time that produces nothing, the night sky, Bhutan, way 4, MID-ROLL 3, the price, the objections. Its own ending (from ~144 s) is cut: at 140.0 s it cross-fades (4 s) into its own 99.5 s (same E-major colour, chroma similarity 0.99) and plays on; the edit lies under 'Agreed. Spirituality, here, never meant a religion.' (voice on top, music ducked)"
+ },
+ {
+  "f": "M5",
+  "from_word": "The question is getting louder",
+  "dt": -0.6,
+  "fin": 3.0,
+  "fade_end": {
+   "start_before_end": 10.0,
+   "to_before_end": 0.3
+  },
+  "note": "fully in at 'Now run the clock forward': 12-14 hopeful: 2030/2035/2040, the next 12 months, the hilltop under the stars, key line, subscribe 2, course line, last line; its own slow decline starts with the 15 s end screen, which it runs under; out over the last 10 s"
+ }
+]

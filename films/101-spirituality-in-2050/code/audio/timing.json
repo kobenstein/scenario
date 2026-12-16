@@ -1,0 +1,9794 @@
+{
+"duration": 691.3,
+"midrolls": [
+{
+"take": "t07",
+"question_end": 191.877,
+"studio_time": 192.18,
+"air_after": 1.8,
+"studio_tc": "3:12:05",
+"question": "So should a machine answer this question at all?"
+},
+{
+"take": "t15",
+"question_end": 337.51,
+"studio_time": 337.81,
+"air_after": 1.76,
+"studio_tc": "5:37:24",
+"question": "Who decides what a machine should say when your granddaughter asks about God?"
+},
+{
+"take": "t21",
+"question_end": 503.32,
+"studio_time": 503.62,
+"air_after": 1.72,
+"studio_tc": "8:23:19",
+"question": "And if all four hold, who loses?"
+}
+],
+"quotes": [
+{
+"id": "Q1",
+"take": "t05",
+"start": 131.691,
+"end": 140.001,
+"dur": 8.31,
+"speaker": "John Maynard Keynes, 1930",
+"text": "\"for the first time since his creation man will be faced with his real, his permanent problem\"",
+"source": "John Maynard Keynes, 1930",
+"spoken": true
+},
+{
+"id": "Q2",
+"take": "t07",
+"start": 181.987,
+"end": 188.427,
+"dur": 6.44,
+"speaker": "Rayan Krishnan, Vals AI",
+"text": "\"People are matter-of-factly saying that they are looking to build a machine God.\" · The New York Times, May 26, 2026",
+"source": "Rayan Krishnan, Vals AI",
+"spoken": true
+},
+{
+"id": "Q3",
+"take": "t09",
+"start": 222.827,
+"end": 226.827,
+"dur": 4.0,
+"speaker": "Sam Altman, CEO of OpenAI, on X, Oct. 3, 2026",
+"text": "\"I am very uncomfortable about people trying to ascribe religious force or a surrender of human judgment to AI models, and think it is a real safety issue.\"",
+"source": "Sam Altman, CEO of OpenAI, on X, Oct. 3, 2026",
+"spoken": false
+},
+{
+"id": "Q4",
+"take": "t17",
+"start": 375.6,
+"end": 378.04,
+"dur": 2.44,
+"speaker": "Dr. Mohammed Gamal Abdelnour, 2025",
+"text": "\"Muslims can encounter AI not with fear, but with discernment and moral clarity.\"",
+"source": "Dr. Mohammed Gamal Abdelnour, 2025",
+"spoken": true
+},
+{
+"id": "Q5",
+"take": "t17",
+"start": 378.64,
+"end": 381.45,
+"dur": 2.81,
+"speaker": "Swami Sarvapriyananda, Oct. 2026",
+"text": "\"what it is that distinguishes us, makes us unique, and where we should invest ourselves\"",
+"source": "Swami Sarvapriyananda, Oct. 2026",
+"spoken": true
+},
+{
+"id": "Q6",
+"take": "t17",
+"start": 381.96,
+"end": 388.64,
+"dur": 6.68,
+"speaker": "Thabiso Bob Mbuyisa and Nozibusiso Innocentia Bhengu, Mail & Guardian, Sept. 16, 2026, on Ubuntu",
+"text": "\"intelligence should never be confused with wisdom\"",
+"source": "Thabiso Bob Mbuyisa and Nozibusiso Innocentia Bhengu, Mail & Guardian, Sept. 16, 2026, on Ubuntu",
+"spoken": true
+},
+{
+"id": "Q7",
+"take": "t17",
+"start": 388.64,
+"end": 392.64,
+"dur": 4.0,
+"speaker": "The Dalai Lama, Mind & Life dialogue, Oct. 2025",
+"text": "\"If we can hold these kind of dialogues every now and then it will be really wonderful.\"",
+"source": "The Dalai Lama, Mind & Life dialogue, Oct. 2025",
+"spoken": false
+},
+{
+"id": "Q8",
+"take": "t18",
+"start": 400.7,
+"end": 408.24,
+"dur": 7.54,
+"speaker": "Abraham Joshua Heschel, 1951",
+"text": "\"the Sabbaths are our great cathedrals\"",
+"source": "Abraham Joshua Heschel, 1951",
+"spoken": true
+}
+],
+"course_line": {
+"start": 661.35,
+"end": 667.59
+},
+"missing_takes": [],
+"placeholder_clips": [],
+"levels": {
+"1": {
+"name": "HOOK · EIN SONNTAG IM GUTEN 2050 · Variante A",
+"start": 0.67,
+"end": 61.25,
+"segments": [
+"t00",
+"t01"
+]
+},
+"2": {
+"name": "HEUTE · DIE FRAGE IST SCHON DA",
+"start": 62.07,
+"end": 104.511,
+"segments": [
+"t02",
+"C1",
+"t03"
+]
+},
+"3": {
+"name": "DIE UHR · WARUM ES ALLE TRIFFT",
+"start": 105.901,
+"end": 168.767,
+"segments": [
+"t04",
+"t05",
+"C2",
+"t06"
+]
+},
+"4": {
+"name": "DIE MASCHINE IST SCHON DA",
+"start": 170.177,
+"end": 191.877,
+"segments": [
+"t07"
+]
+},
+"5": {
+"name": "DIE OFFENE SPANNUNG · SOLL EINE MASCHINE ANTWORTEN",
+"start": 193.677,
+"end": 258.55,
+"segments": [
+"t08",
+"t09",
+"C3",
+"t10"
+]
+},
+"6": {
+"name": "DIE LÖSUNG",
+"start": 259.87,
+"end": 287.85,
+"segments": [
+"t11",
+"t12",
+"t13"
+]
+},
+"7": {
+"name": "WEG 1 VON 4 · KEIN ORAKEL",
+"start": 289.24,
+"end": 337.51,
+"segments": [
+"t14",
+"t15"
+]
+},
+"8": {
+"name": "WEG 2 VON 4 · DIE TRADITIONEN AM TISCH",
+"start": 339.27,
+"end": 395.83,
+"segments": [
+"t16",
+"t17"
+]
+},
+"9": {
+"name": "WEG 3 VON 4 · ZEIT, DIE NICHTS PRODUZIEREN MUSS",
+"start": 397.25,
+"end": 461.49,
+"segments": [
+"t18",
+"t19"
+]
+},
+"10": {
+"name": "WEG 4 VON 4 · KEINE EINHEITSANTWORT",
+"start": 462.81,
+"end": 503.32,
+"segments": [
+"t20",
+"t21"
+]
+},
+"11": {
+"name": "DER PREIS · DIE GEGENSTIMMEN",
+"start": 505.04,
+"end": 554.22,
+"segments": [
+"t22",
+"t23",
+"t24"
+]
+},
+"12": {
+"name": "ETAPPEN 2030 · 2035 · 2040",
+"start": 555.54,
+"end": 583.87,
+"segments": [
+"t25"
+]
+},
+"13": {
+"name": "DIE NÄCHSTEN ZWÖLF MONATE",
+"start": 585.22,
+"end": 621.26,
+"segments": [
+"t26",
+"t27"
+]
+},
+"14": {
+"name": "ZURÜCK IN DEN SONNTAG",
+"start": 622.67,
+"end": 675.3,
+"segments": [
+"t28",
+"t29",
+"t30",
+"t31",
+"t32"
+]
+}
+},
+"sections": {
+"t00": {
+"start": 0.67,
+"end": 32.44,
+"sec": "1"
+},
+"t01": {
+"start": 33.26,
+"end": 61.25,
+"sec": "1"
+},
+"t02": {
+"start": 62.07,
+"end": 87.93,
+"sec": "2"
+},
+"t03": {
+"start": 95.251,
+"end": 104.511,
+"sec": "2"
+},
+"t04": {
+"start": 105.901,
+"end": 121.261,
+"sec": "3"
+},
+"t05": {
+"start": 122.091,
+"end": 151.311,
+"sec": "3"
+},
+"t06": {
+"start": 162.057,
+"end": 168.767,
+"sec": "3"
+},
+"t07": {
+"start": 170.177,
+"end": 191.877,
+"sec": "4"
+},
+"t08": {
+"start": 193.677,
+"end": 209.137,
+"sec": "5"
+},
+"t09": {
+"start": 209.977,
+"end": 227.937,
+"sec": "5"
+},
+"t10": {
+"start": 239.67,
+"end": 258.55,
+"sec": "5"
+},
+"t11": {
+"start": 259.87,
+"end": 272.7,
+"sec": "6"
+},
+"t12": {
+"start": 273.51,
+"end": 280.75,
+"sec": "6",
+"cta": true
+},
+"t13": {
+"start": 281.56,
+"end": 287.85,
+"sec": "6"
+},
+"t14": {
+"start": 289.24,
+"end": 321.81,
+"sec": "7"
+},
+"t15": {
+"start": 322.63,
+"end": 337.51,
+"sec": "7"
+},
+"t16": {
+"start": 339.27,
+"end": 368.02,
+"sec": "8"
+},
+"t17": {
+"start": 368.88,
+"end": 395.83,
+"sec": "8"
+},
+"t18": {
+"start": 397.25,
+"end": 429.0,
+"sec": "9"
+},
+"t19": {
+"start": 430.31,
+"end": 461.49,
+"sec": "9"
+},
+"t20": {
+"start": 462.81,
+"end": 485.28,
+"sec": "10"
+},
+"t21": {
+"start": 486.08,
+"end": 503.32,
+"sec": "10"
+},
+"t22": {
+"start": 505.04,
+"end": 517.28,
+"sec": "11"
+},
+"t23": {
+"start": 518.12,
+"end": 526.45,
+"sec": "11"
+},
+"t24": {
+"start": 527.26,
+"end": 554.22,
+"sec": "11"
+},
+"t25": {
+"start": 555.54,
+"end": 583.87,
+"sec": "12"
+},
+"t26": {
+"start": 585.22,
+"end": 597.36,
+"sec": "13"
+},
+"t27": {
+"start": 598.19,
+"end": 621.26,
+"sec": "13"
+},
+"t28": {
+"start": 622.67,
+"end": 645.0,
+"sec": "14"
+},
+"t29": {
+"start": 646.67,
+"end": 653.11,
+"sec": "14"
+},
+"t30": {
+"start": 653.94,
+"end": 660.53,
+"sec": "14",
+"cta": true
+},
+"t31": {
+"start": 661.35,
+"end": 667.59,
+"sec": "14"
+},
+"t32": {
+"start": 668.36,
+"end": 675.3,
+"sec": "14"
+}
+},
+"clips": [
+{
+"id": "C1",
+"kind": "clip",
+"sec": "2",
+"start": 88.83,
+"end": 94.291,
+"under": false
+},
+{
+"id": "C2",
+"kind": "clip",
+"sec": "3",
+"start": 152.211,
+"end": 161.107,
+"under": false
+},
+{
+"id": "C3",
+"kind": "clip",
+"sec": "5",
+"start": 228.837,
+"end": 238.65,
+"under": false
+}
+],
+"slots": [
+{
+"id": "C1",
+"kind": "clip",
+"sec": "2",
+"start": 88.83,
+"end": 94.291,
+"dur": 5.461,
+"under": false,
+"placeholder": false,
+"take": "t02",
+"speaker": "Elon Musk",
+"source": "Tablet Magazine interview, 1 Dec 2026 (-c2zvob2TN0 00:31:14.5-00:31:19.95)",
+"file": "C1.mp4",
+"file_in_s": 0.0,
+"file_out_s": 5.461,
+"gain_db": -9.3
+},
+{
+"id": "C2",
+"kind": "clip",
+"sec": "3",
+"start": 152.211,
+"end": 161.107,
+"dur": 8.896,
+"under": false,
+"placeholder": false,
+"take": "t05",
+"speaker": "Demis Hassabis",
+"source": "World Economic Forum, Davos, 20 Jan 2026 (NnVW9epLlTM 00:18:30.45-00:18:39.3)",
+"file": "C2.mp4",
+"file_in_s": 0.0,
+"file_out_s": 8.896,
+"gain_db": 0.9
+},
+{
+"id": "C3",
+"kind": "clip",
+"sec": "5",
+"start": 228.837,
+"end": 238.65,
+"dur": 9.813,
+"under": false,
+"placeholder": false,
+"take": "t09",
+"speaker": "John Lennox",
+"source": "The Diary Of A CEO Clips, 5 Jun 2026 (b1_7Pt0DJos 00:00:58.9-00:01:08.7)",
+"file": "C3.mp4",
+"file_in_s": 0.0,
+"file_out_s": 9.813,
+"gain_db": -9.7
+}
+],
+"end_screen": {
+"start": 676.3,
+"dur": 15.0,
+"end": 691.3,
+"call": "t30",
+"call_start": 653.94,
+"call_end": 660.53,
+"tail_after_vo": 16.0,
+"note": "after the last VO word: ~1 s, then the 15 s end screen (the music and the night bed run on and fade out over it)"
+},
+"channel_calls": {
+"t12": {
+"start": 273.51,
+"end": 280.75
+},
+"t30": {
+"start": 653.94,
+"end": 660.53
+}
+},
+"cards": [
+{
+"kind": "OVERLAY",
+"text": "SCENARIO · THE GOOD 2050",
+"sec": "1",
+"start": 0.67,
+"end": 4.76,
+"spoken": true,
+"anchor": "This is spirituality in twenty fifty. If we get A.I. right."
+},
+{
+"kind": "OVERLAY",
+"text": "TODAY",
+"sec": "2",
+"start": 62.07,
+"end": 69.16,
+"spoken": true,
+"anchor": "That Sunday is far off. The question is not. It is already being put to machines"
+},
+{
+"kind": "SOURCE",
+"text": "YouTube, South Korea · 900,215 views in 5 days (Dec. 7–12, 2026) · small channel, about 10,000 subscribers",
+"sec": "2",
+"start": 69.71,
+"end": 83.67,
+"spoken": true,
+"anchor": "In South Korea, a small channel had an A.I. read the Bible and the Buddhist sutr"
+},
+{
+"kind": "SOURCE",
+"text": "American Time Use Survey · TV 2.6 hours a day, half of all leisure time (2025) · personal religious practice 2.4 minutes a day (2023)",
+"sec": "3",
+"start": 110.331,
+"end": 121.261,
+"spoken": true,
+"anchor": "But free time alone is no answer. In the United States, half of it already goes "
+},
+{
+"kind": "QUOTE CARD",
+"text": "John Maynard Keynes, 1930 – \"for the first time since his creation man will be faced with his real, his permanent problem\"",
+"sec": "3",
+"start": 131.691,
+"end": 140.001,
+"spoken": true,
+"anchor": "The economist John Maynard Keynes named this problem long ago. Within a hundred "
+},
+{
+"kind": "SOURCE",
+"text": "St. Peter's Chapel, Lucerne · Aug.–Oct. 2024 · about 900 conversations · 290 questionnaires: about 6 in 10 found it spiritually stimulating · Lucerne University of Applied Sciences (HSLU), Nov. 2024",
+"sec": "4",
+"start": 170.177,
+"end": 181.557,
+"spoken": true,
+"anchor": "Lucerne, Switzerland. A chapel put an A.I. in its confessional, speaking as Jesu"
+},
+{
+"kind": "QUOTE CARD",
+"text": "Rayan Krishnan, Vals AI – \"People are matter-of-factly saying that they are looking to build a machine God.\" · The New York Times, May 26, 2026",
+"sec": "4",
+"start": 181.987,
+"end": 188.427,
+"spoken": true,
+"anchor": "And an industry insider reports: \"People are matter-of-factly saying that they a"
+},
+{
+"kind": "SOURCE",
+"text": "Pew Research Center, Sept. 2025 · 73 % of U.S. adults · case reports: Rolling Stone, May 2025, and The New York Times, June 2025",
+"sec": "5",
+"start": 209.977,
+"end": 222.827,
+"spoken": true,
+"anchor": "The case for no. Nearly three in four Americans want A.I. to play no role in adv"
+},
+{
+"kind": "QUOTE CARD (picture only)",
+"text": "Sam Altman, CEO of OpenAI, on X, Oct. 3, 2026 – \"I am very uncomfortable about people trying to ascribe religious force or a surrender of human judgment to AI models, and think it is a real safety issue.\"",
+"sec": "5",
+"start": 222.827,
+"end": 226.827,
+"spoken": false,
+"anchor": "The case for no. Nearly three in four Americans want A.I. to play no role in adv"
+},
+{
+"kind": "SOURCE",
+"text": "California SB 243, in force since Jan. 1, 2026 · EU AI Act, Article 5(1)(b): vulnerabilities due to age, disability or a social or economic situation",
+"sec": "7",
+"start": 292.57,
+"end": 307.03,
+"spoken": true,
+"anchor": "California now makes companion chatbots refer people in crisis to help. Europe b"
+},
+{
+"kind": "SOURCE",
+"text": "The New York Times, Sept. 29, 2026",
+"sec": "8",
+"start": 347.94,
+"end": 352.99,
+"spoken": true,
+"anchor": "One big A.I. lab has already met with dozens of religious scholars from many fai"
+},
+{
+"kind": "QUOTE CARD",
+"text": "Dr. Mohammed Gamal Abdelnour, 2025 – \"Muslims can encounter AI not with fear, but with discernment and moral clarity.\"",
+"sec": "8",
+"start": 375.6,
+"end": 378.04,
+"spoken": true,
+"anchor": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims c"
+},
+{
+"kind": "QUOTE CARD",
+"text": "Swami Sarvapriyananda, Oct. 2026 – \"what it is that distinguishes us, makes us unique, and where we should invest ourselves\"",
+"sec": "8",
+"start": 378.64,
+"end": 381.45,
+"spoken": true,
+"anchor": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims c"
+},
+{
+"kind": "QUOTE CARD",
+"text": "Thabiso Bob Mbuyisa and Nozibusiso Innocentia Bhengu, Mail & Guardian, Sept. 16, 2026, on Ubuntu – \"intelligence should never be confused with wisdom\"",
+"sec": "8",
+"start": 381.96,
+"end": 388.64,
+"spoken": true,
+"anchor": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims c"
+},
+{
+"kind": "QUOTE CARD (picture only)",
+"text": "The Dalai Lama, Mind & Life dialogue, Oct. 2025 – \"If we can hold these kind of dialogues every now and then it will be really wonderful.\"",
+"sec": "8",
+"start": 388.64,
+"end": 392.64,
+"spoken": false,
+"anchor": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims c"
+},
+{
+"kind": "QUOTE CARD",
+"text": "Abraham Joshua Heschel, 1951 – \"the Sabbaths are our great cathedrals\"",
+"sec": "9",
+"start": 400.7,
+"end": 408.24,
+"spoken": true,
+"anchor": "The rabbi Abraham Joshua Heschel called the Sabbaths \"our great cathedrals\": bui"
+},
+{
+"kind": "SOURCE",
+"text": "Kyba et al., Science, 2023",
+"sec": "9",
+"start": 412.12,
+"end": 429.0,
+"spoken": true,
+"anchor": "But the oldest place to ask is fading: the night sky. At today's pace, a child b"
+},
+{
+"kind": "SOURCE",
+"text": "Gelephu, Bhutan · Nov. 1, 2026 · 108 stupas, about 15 metres each, built in a single day · AFP and AP via Al Jazeera",
+"sec": "9",
+"start": 430.31,
+"end": 446.53,
+"spoken": true,
+"anchor": "And still, people build. In Bhutan, thousands of volunteers raised one hundred a"
+},
+{
+"kind": "SOURCE",
+"text": "Global Flourishing Study · Nature Mental Health, April 2025 · more than 200,000 people, 22 countries",
+"sec": "10",
+"start": 470.41,
+"end": 479.84,
+"spoken": true,
+"anchor": "When researchers compared how well lives go in twenty-two countries, the rich on"
+},
+{
+"kind": "SOURCE",
+"text": "France · adult baptisms at Easter: 4,124 in 2016, 13,234 in 2026 · French Bishops' Conference · Mass at least once a month: about 5.5 % of adults · Ifop for La Croix, 2025",
+"sec": "11",
+"start": 544.03,
+"end": 554.22,
+"spoken": true,
+"anchor": "And this is no religious revival. In France, adult baptisms more than tripled in"
+},
+{
+"kind": "OVERLAY",
+"text": "SCENARIO · 2030",
+"sec": "12",
+"start": 555.54,
+"end": 567.2,
+"spoken": true,
+"anchor": "Now run the clock forward. Twenty thirty: Keynes's deadline. In this scenario, e"
+},
+{
+"kind": "OVERLAY",
+"text": "SCENARIO · 2035",
+"sec": "12",
+"start": 567.75,
+"end": 575.1,
+"spoken": true,
+"anchor": "Twenty thirty-five. Every big lab has a public council: believers and non-believ"
+},
+{
+"kind": "OVERLAY",
+"text": "SCENARIO · 2040",
+"sec": "12",
+"start": 575.64,
+"end": 583.87,
+"spoken": true,
+"anchor": "Twenty forty. Every city has places built for silence, and good A.I. exists in e"
+},
+{
+"kind": "OVERLAY",
+"text": "TODAY · THE NEXT 12 MONTHS",
+"sec": "13",
+"start": 585.22,
+"end": 597.36,
+"spoken": true,
+"anchor": "None of that is on a calendar. This is: July first, twenty twenty-seven. The fir"
+},
+{
+"kind": "SOURCE",
+"text": "California SB 243 · first annual reports due July 1, 2027 · the state posts the data online",
+"sec": "13",
+"start": 585.22,
+"end": 597.36,
+"spoken": true,
+"anchor": "None of that is on a calendar. This is: July first, twenty twenty-seven. The fir"
+},
+{
+"kind": "SOURCE",
+"text": "\"Awe walks\" · Emotion, 2020 · 15 minutes a week for 8 weeks",
+"sec": "13",
+"start": 598.19,
+"end": 621.26,
+"spoken": true,
+"anchor": "Three steps need no law. A fifteen-minute walk each week, looking for something "
+},
+{
+"kind": "OVERLAY",
+"text": "SCENARIO · THE GOOD 2050",
+"sec": "14",
+"start": 622.67,
+"end": 629.2,
+"spoken": true,
+"anchor": "Twenty fifty. Sunday again. The question is back with you, and your granddaughte"
+}
+],
+"words": [
+{
+"w": "This",
+"s": 0.67,
+"e": 0.93,
+"sec": "t00"
+},
+{
+"w": "is",
+"s": 0.93,
+"e": 1.02,
+"sec": "t00"
+},
+{
+"w": "spirituality",
+"s": 1.02,
+"e": 1.91,
+"sec": "t00"
+},
+{
+"w": "in",
+"s": 1.91,
+"e": 2.05,
+"sec": "t00"
+},
+{
+"w": "twenty",
+"s": 2.05,
+"e": 2.33,
+"sec": "t00"
+},
+{
+"w": "fifty.",
+"s": 2.33,
+"e": 2.89,
+"sec": "t00"
+},
+{
+"w": "If",
+"s": 3.47,
+"e": 3.73,
+"sec": "t00"
+},
+{
+"w": "we",
+"s": 3.73,
+"e": 3.85,
+"sec": "t00"
+},
+{
+"w": "get",
+"s": 3.85,
+"e": 4.08,
+"sec": "t00"
+},
+{
+"w": "A.I.",
+"s": 4.08,
+"e": 4.4,
+"sec": "t00"
+},
+{
+"w": "right.",
+"s": 4.4,
+"e": 4.76,
+"sec": "t00"
+},
+{
+"w": "Superintelligence",
+"s": 5.78,
+"e": 6.73,
+"sec": "t00"
+},
+{
+"w": "came,",
+"s": 6.73,
+"e": 7.24,
+"sec": "t00"
+},
+{
+"w": "and",
+"s": 7.47,
+"e": 7.79,
+"sec": "t00"
+},
+{
+"w": "it",
+"s": 7.79,
+"e": 7.92,
+"sec": "t00"
+},
+{
+"w": "went",
+"s": 7.92,
+"e": 8.15,
+"sec": "t00"
+},
+{
+"w": "well.",
+"s": 8.15,
+"e": 8.53,
+"sec": "t00"
+},
+{
+"w": "The",
+"s": 8.93,
+"e": 8.975,
+"sec": "t00"
+},
+{
+"w": "machines",
+"s": 8.98,
+"e": 9.52,
+"sec": "t00"
+},
+{
+"w": "do",
+"s": 9.56,
+"e": 9.7,
+"sec": "t00"
+},
+{
+"w": "the",
+"s": 9.7,
+"e": 9.77,
+"sec": "t00"
+},
+{
+"w": "work.",
+"s": 9.77,
+"e": 10.23,
+"sec": "t00"
+},
+{
+"w": "What",
+"s": 10.68,
+"e": 10.77,
+"sec": "t00"
+},
+{
+"w": "you",
+"s": 10.77,
+"e": 10.99,
+"sec": "t00"
+},
+{
+"w": "have",
+"s": 10.99,
+"e": 11.16,
+"sec": "t00"
+},
+{
+"w": "now",
+"s": 11.16,
+"e": 11.57,
+"sec": "t00"
+},
+{
+"w": "is",
+"s": 11.77,
+"e": 11.92,
+"sec": "t00"
+},
+{
+"w": "time.",
+"s": 12.0,
+"e": 12.37,
+"sec": "t00"
+},
+{
+"w": "Sunday",
+"s": 12.88,
+"e": 13.23,
+"sec": "t00"
+},
+{
+"w": "morning.",
+"s": 13.23,
+"e": 13.71,
+"sec": "t00"
+},
+{
+"w": "The",
+"s": 14.18,
+"e": 14.225,
+"sec": "t00"
+},
+{
+"w": "whole",
+"s": 14.23,
+"e": 14.75,
+"sec": "t00"
+},
+{
+"w": "day",
+"s": 14.75,
+"e": 15.15,
+"sec": "t00"
+},
+{
+"w": "is",
+"s": 15.15,
+"e": 15.32,
+"sec": "t00"
+},
+{
+"w": "yours.",
+"s": 15.32,
+"e": 15.84,
+"sec": "t00"
+},
+{
+"w": "Your",
+"s": 16.32,
+"e": 16.43,
+"sec": "t00"
+},
+{
+"w": "granddaughter",
+"s": 16.43,
+"e": 16.98,
+"sec": "t00"
+},
+{
+"w": "puts",
+"s": 16.98,
+"e": 17.27,
+"sec": "t00"
+},
+{
+"w": "down",
+"s": 17.31,
+"e": 17.48,
+"sec": "t00"
+},
+{
+"w": "her",
+"s": 17.48,
+"e": 17.61,
+"sec": "t00"
+},
+{
+"w": "spoon.",
+"s": 17.61,
+"e": 18.09,
+"sec": "t00"
+},
+{
+"w": "\"Why",
+"s": 19.03,
+"e": 19.25,
+"sec": "t00"
+},
+{
+"w": "are",
+"s": 19.25,
+"e": 19.33,
+"sec": "t00"
+},
+{
+"w": "we",
+"s": 19.33,
+"e": 19.5,
+"sec": "t00"
+},
+{
+"w": "here?\"",
+"s": 19.5,
+"e": 19.92,
+"sec": "t00"
+},
+{
+"w": "You",
+"s": 20.7,
+"e": 20.84,
+"sec": "t00"
+},
+{
+"w": "open",
+"s": 20.84,
+"e": 21.08,
+"sec": "t00"
+},
+{
+"w": "your",
+"s": 21.08,
+"e": 21.19,
+"sec": "t00"
+},
+{
+"w": "mouth,",
+"s": 21.19,
+"e": 21.53,
+"sec": "t00"
+},
+{
+"w": "and",
+"s": 22.0,
+"e": 22.12,
+"sec": "t00"
+},
+{
+"w": "stop.",
+"s": 22.12,
+"e": 22.58,
+"sec": "t00"
+},
+{
+"w": "All",
+"s": 23.2,
+"e": 23.39,
+"sec": "t00"
+},
+{
+"w": "your",
+"s": 23.39,
+"e": 23.56,
+"sec": "t00"
+},
+{
+"w": "life,",
+"s": 23.56,
+"e": 23.85,
+"sec": "t00"
+},
+{
+"w": "something",
+"s": 24.05,
+"e": 24.45,
+"sec": "t00"
+},
+{
+"w": "else",
+"s": 24.53,
+"e": 24.82,
+"sec": "t00"
+},
+{
+"w": "was",
+"s": 24.82,
+"e": 25.0,
+"sec": "t00"
+},
+{
+"w": "more",
+"s": 25.0,
+"e": 25.19,
+"sec": "t00"
+},
+{
+"w": "urgent.",
+"s": 25.19,
+"e": 25.68,
+"sec": "t00"
+},
+{
+"w": "And",
+"s": 26.13,
+"e": 26.21,
+"sec": "t00"
+},
+{
+"w": "the",
+"s": 26.21,
+"e": 26.27,
+"sec": "t00"
+},
+{
+"w": "family's",
+"s": 26.27,
+"e": 26.89,
+"sec": "t00"
+},
+{
+"w": "A.I.",
+"s": 26.89,
+"e": 27.34,
+"sec": "t00"
+},
+{
+"w": "is",
+"s": 27.34,
+"e": 27.53,
+"sec": "t00"
+},
+{
+"w": "listening.",
+"s": 27.53,
+"e": 28.04,
+"sec": "t00"
+},
+{
+"w": "She",
+"s": 28.5,
+"e": 28.69,
+"sec": "t00"
+},
+{
+"w": "is",
+"s": 28.69,
+"e": 28.79,
+"sec": "t00"
+},
+{
+"w": "about",
+"s": 28.79,
+"e": 29.03,
+"sec": "t00"
+},
+{
+"w": "to",
+"s": 29.09,
+"e": 29.15,
+"sec": "t00"
+},
+{
+"w": "get",
+"s": 29.15,
+"e": 29.32,
+"sec": "t00"
+},
+{
+"w": "an",
+"s": 29.32,
+"e": 29.45,
+"sec": "t00"
+},
+{
+"w": "answer.",
+"s": 29.45,
+"e": 29.83,
+"sec": "t00"
+},
+{
+"w": "From",
+"s": 30.33,
+"e": 30.49,
+"sec": "t00"
+},
+{
+"w": "you.",
+"s": 30.49,
+"e": 30.75,
+"sec": "t00"
+},
+{
+"w": "Or",
+"s": 31.26,
+"e": 31.58,
+"sec": "t00"
+},
+{
+"w": "from",
+"s": 31.72,
+"e": 31.88,
+"sec": "t00"
+},
+{
+"w": "the",
+"s": 31.88,
+"e": 31.94,
+"sec": "t00"
+},
+{
+"w": "machine.",
+"s": 31.94,
+"e": 32.44,
+"sec": "t00"
+},
+{
+"w": "It",
+"s": 33.26,
+"e": 33.35,
+"sec": "t01"
+},
+{
+"w": "has",
+"s": 33.35,
+"e": 33.58,
+"sec": "t01"
+},
+{
+"w": "read",
+"s": 33.58,
+"e": 33.88,
+"sec": "t01"
+},
+{
+"w": "every",
+"s": 34.03,
+"e": 34.38,
+"sec": "t01"
+},
+{
+"w": "scripture.",
+"s": 34.38,
+"e": 35.07,
+"sec": "t01"
+},
+{
+"w": "Every",
+"s": 35.52,
+"e": 35.9,
+"sec": "t01"
+},
+{
+"w": "philosopher.",
+"s": 35.9,
+"e": 36.73,
+"sec": "t01"
+},
+{
+"w": "Every",
+"s": 37.14,
+"e": 37.59,
+"sec": "t01"
+},
+{
+"w": "prayer",
+"s": 37.68,
+"e": 38.14,
+"sec": "t01"
+},
+{
+"w": "ever",
+"s": 38.27,
+"e": 38.5,
+"sec": "t01"
+},
+{
+"w": "written",
+"s": 38.5,
+"e": 38.85,
+"sec": "t01"
+},
+{
+"w": "down.",
+"s": 38.85,
+"e": 39.23,
+"sec": "t01"
+},
+{
+"w": "It",
+"s": 39.66,
+"e": 39.82,
+"sec": "t01"
+},
+{
+"w": "could",
+"s": 39.82,
+"e": 39.98,
+"sec": "t01"
+},
+{
+"w": "answer",
+"s": 39.98,
+"e": 40.39,
+"sec": "t01"
+},
+{
+"w": "her",
+"s": 40.39,
+"e": 40.64,
+"sec": "t01"
+},
+{
+"w": "in",
+"s": 40.64,
+"e": 40.76,
+"sec": "t01"
+},
+{
+"w": "a",
+"s": 40.76,
+"e": 40.795,
+"sec": "t01"
+},
+{
+"w": "second.",
+"s": 40.8,
+"e": 41.44,
+"sec": "t01"
+},
+{
+"w": "Gently.",
+"s": 41.99,
+"e": 42.5,
+"sec": "t01"
+},
+{
+"w": "Confidently.",
+"s": 43.06,
+"e": 43.76,
+"sec": "t01"
+},
+{
+"w": "And",
+"s": 44.35,
+"e": 44.44,
+"sec": "t01"
+},
+{
+"w": "she",
+"s": 44.44,
+"e": 44.58,
+"sec": "t01"
+},
+{
+"w": "might",
+"s": 44.58,
+"e": 44.78,
+"sec": "t01"
+},
+{
+"w": "never",
+"s": 44.78,
+"e": 45.24,
+"sec": "t01"
+},
+{
+"w": "need",
+"s": 45.24,
+"e": 45.44,
+"sec": "t01"
+},
+{
+"w": "to",
+"s": 45.48,
+"e": 45.54,
+"sec": "t01"
+},
+{
+"w": "ask",
+"s": 45.54,
+"e": 45.81,
+"sec": "t01"
+},
+{
+"w": "you",
+"s": 45.9,
+"e": 46.03,
+"sec": "t01"
+},
+{
+"w": "anything",
+"s": 46.12,
+"e": 46.56,
+"sec": "t01"
+},
+{
+"w": "again.",
+"s": 46.56,
+"e": 46.94,
+"sec": "t01"
+},
+{
+"w": "But",
+"s": 47.69,
+"e": 47.79,
+"sec": "t01"
+},
+{
+"w": "this",
+"s": 47.79,
+"e": 48.32,
+"sec": "t01"
+},
+{
+"w": "is",
+"s": 48.32,
+"e": 48.5,
+"sec": "t01"
+},
+{
+"w": "the",
+"s": 48.5,
+"e": 48.58,
+"sec": "t01"
+},
+{
+"w": "future",
+"s": 48.58,
+"e": 49.02,
+"sec": "t01"
+},
+{
+"w": "that",
+"s": 49.02,
+"e": 49.18,
+"sec": "t01"
+},
+{
+"w": "went",
+"s": 49.18,
+"e": 49.42,
+"sec": "t01"
+},
+{
+"w": "right.",
+"s": 49.42,
+"e": 49.95,
+"sec": "t01"
+},
+{
+"w": "It",
+"s": 50.44,
+"e": 50.64,
+"sec": "t01"
+},
+{
+"w": "lays",
+"s": 50.64,
+"e": 51.02,
+"sec": "t01"
+},
+{
+"w": "out",
+"s": 51.02,
+"e": 51.23,
+"sec": "t01"
+},
+{
+"w": "what",
+"s": 51.23,
+"e": 51.37,
+"sec": "t01"
+},
+{
+"w": "people",
+"s": 51.46,
+"e": 51.73,
+"sec": "t01"
+},
+{
+"w": "have",
+"s": 51.73,
+"e": 51.9,
+"sec": "t01"
+},
+{
+"w": "believed,",
+"s": 51.97,
+"e": 52.51,
+"sec": "t01"
+},
+{
+"w": "in",
+"s": 52.69,
+"e": 52.79,
+"sec": "t01"
+},
+{
+"w": "every",
+"s": 52.79,
+"e": 53.3,
+"sec": "t01"
+},
+{
+"w": "tradition",
+"s": 53.3,
+"e": 53.82,
+"sec": "t01"
+},
+{
+"w": "on",
+"s": 53.82,
+"e": 53.98,
+"sec": "t01"
+},
+{
+"w": "Earth.",
+"s": 53.98,
+"e": 54.16,
+"sec": "t01"
+},
+{
+"w": "It",
+"s": 54.79,
+"e": 54.94,
+"sec": "t01"
+},
+{
+"w": "gives",
+"s": 54.94,
+"e": 55.23,
+"sec": "t01"
+},
+{
+"w": "no",
+"s": 55.23,
+"e": 55.51,
+"sec": "t01"
+},
+{
+"w": "answer",
+"s": 55.51,
+"e": 55.92,
+"sec": "t01"
+},
+{
+"w": "of",
+"s": 55.92,
+"e": 56.02,
+"sec": "t01"
+},
+{
+"w": "its",
+"s": 56.02,
+"e": 56.2,
+"sec": "t01"
+},
+{
+"w": "own.",
+"s": 56.2,
+"e": 56.45,
+"sec": "t01"
+},
+{
+"w": "Then",
+"s": 57.34,
+"e": 57.71,
+"sec": "t01"
+},
+{
+"w": "it",
+"s": 57.79,
+"e": 57.88,
+"sec": "t01"
+},
+{
+"w": "turns",
+"s": 57.96,
+"e": 58.27,
+"sec": "t01"
+},
+{
+"w": "to",
+"s": 58.31,
+"e": 58.39,
+"sec": "t01"
+},
+{
+"w": "you.",
+"s": 58.39,
+"e": 58.69,
+"sec": "t01"
+},
+{
+"w": "The",
+"s": 59.31,
+"e": 59.355,
+"sec": "t01"
+},
+{
+"w": "machine",
+"s": 59.36,
+"e": 59.85,
+"sec": "t01"
+},
+{
+"w": "hands",
+"s": 59.85,
+"e": 60.27,
+"sec": "t01"
+},
+{
+"w": "the",
+"s": 60.3,
+"e": 60.345,
+"sec": "t01"
+},
+{
+"w": "question",
+"s": 60.35,
+"e": 60.89,
+"sec": "t01"
+},
+{
+"w": "back.",
+"s": 60.89,
+"e": 61.25,
+"sec": "t01"
+},
+{
+"w": "That",
+"s": 62.07,
+"e": 62.28,
+"sec": "t02"
+},
+{
+"w": "Sunday",
+"s": 62.28,
+"e": 62.81,
+"sec": "t02"
+},
+{
+"w": "is",
+"s": 62.81,
+"e": 62.99,
+"sec": "t02"
+},
+{
+"w": "far",
+"s": 62.99,
+"e": 63.43,
+"sec": "t02"
+},
+{
+"w": "off.",
+"s": 63.43,
+"e": 63.84,
+"sec": "t02"
+},
+{
+"w": "The",
+"s": 64.22,
+"e": 64.31,
+"sec": "t02"
+},
+{
+"w": "question",
+"s": 64.31,
+"e": 64.81,
+"sec": "t02"
+},
+{
+"w": "is",
+"s": 64.81,
+"e": 64.96,
+"sec": "t02"
+},
+{
+"w": "not.",
+"s": 64.96,
+"e": 65.47,
+"sec": "t02"
+},
+{
+"w": "It",
+"s": 65.92,
+"e": 66.0,
+"sec": "t02"
+},
+{
+"w": "is",
+"s": 66.0,
+"e": 66.15,
+"sec": "t02"
+},
+{
+"w": "already",
+"s": 66.15,
+"e": 66.62,
+"sec": "t02"
+},
+{
+"w": "being",
+"s": 66.62,
+"e": 66.89,
+"sec": "t02"
+},
+{
+"w": "put",
+"s": 66.89,
+"e": 67.09,
+"sec": "t02"
+},
+{
+"w": "to",
+"s": 67.18,
+"e": 67.26,
+"sec": "t02"
+},
+{
+"w": "machines,",
+"s": 67.26,
+"e": 67.99,
+"sec": "t02"
+},
+{
+"w": "and",
+"s": 68.09,
+"e": 68.32,
+"sec": "t02"
+},
+{
+"w": "to",
+"s": 68.32,
+"e": 68.43,
+"sec": "t02"
+},
+{
+"w": "their",
+"s": 68.43,
+"e": 68.58,
+"sec": "t02"
+},
+{
+"w": "makers.",
+"s": 68.58,
+"e": 69.16,
+"sec": "t02"
+},
+{
+"w": "In",
+"s": 69.71,
+"e": 69.81,
+"sec": "t02"
+},
+{
+"w": "South",
+"s": 69.81,
+"e": 70.11,
+"sec": "t02"
+},
+{
+"w": "Korea,",
+"s": 70.11,
+"e": 70.65,
+"sec": "t02"
+},
+{
+"w": "a",
+"s": 70.83,
+"e": 70.875,
+"sec": "t02"
+},
+{
+"w": "small",
+"s": 70.88,
+"e": 71.27,
+"sec": "t02"
+},
+{
+"w": "channel",
+"s": 71.27,
+"e": 71.66,
+"sec": "t02"
+},
+{
+"w": "had",
+"s": 71.66,
+"e": 71.86,
+"sec": "t02"
+},
+{
+"w": "an",
+"s": 71.86,
+"e": 72.0,
+"sec": "t02"
+},
+{
+"w": "A.I.",
+"s": 72.05,
+"e": 72.47,
+"sec": "t02"
+},
+{
+"w": "read",
+"s": 72.47,
+"e": 72.77,
+"sec": "t02"
+},
+{
+"w": "the",
+"s": 72.83,
+"e": 72.875,
+"sec": "t02"
+},
+{
+"w": "Bible",
+"s": 72.88,
+"e": 73.44,
+"sec": "t02"
+},
+{
+"w": "and",
+"s": 73.44,
+"e": 73.58,
+"sec": "t02"
+},
+{
+"w": "the",
+"s": 73.58,
+"e": 73.65,
+"sec": "t02"
+},
+{
+"w": "Buddhist",
+"s": 73.65,
+"e": 74.04,
+"sec": "t02"
+},
+{
+"w": "sutras,",
+"s": 74.12,
+"e": 74.75,
+"sec": "t02"
+},
+{
+"w": "then",
+"s": 75.15,
+"e": 75.39,
+"sec": "t02"
+},
+{
+"w": "asked",
+"s": 75.39,
+"e": 75.84,
+"sec": "t02"
+},
+{
+"w": "what",
+"s": 75.98,
+"e": 76.22,
+"sec": "t02"
+},
+{
+"w": "comes",
+"s": 76.29,
+"e": 76.61,
+"sec": "t02"
+},
+{
+"w": "after",
+"s": 76.66,
+"e": 76.97,
+"sec": "t02"
+},
+{
+"w": "death.",
+"s": 76.97,
+"e": 77.39,
+"sec": "t02"
+},
+{
+"w": "The",
+"s": 78.21,
+"e": 78.3,
+"sec": "t02"
+},
+{
+"w": "answer",
+"s": 78.3,
+"e": 78.7,
+"sec": "t02"
+},
+{
+"w": "matters",
+"s": 78.7,
+"e": 79.09,
+"sec": "t02"
+},
+{
+"w": "less",
+"s": 79.09,
+"e": 79.48,
+"sec": "t02"
+},
+{
+"w": "than",
+"s": 79.55,
+"e": 79.66,
+"sec": "t02"
+},
+{
+"w": "the",
+"s": 79.66,
+"e": 79.79,
+"sec": "t02"
+},
+{
+"w": "audience:",
+"s": 79.79,
+"e": 80.39,
+"sec": "t02"
+},
+{
+"w": "nine",
+"s": 80.78,
+"e": 81.15,
+"sec": "t02"
+},
+{
+"w": "hundred",
+"s": 81.15,
+"e": 81.54,
+"sec": "t02"
+},
+{
+"w": "thousand",
+"s": 81.54,
+"e": 82.17,
+"sec": "t02"
+},
+{
+"w": "views",
+"s": 82.17,
+"e": 82.62,
+"sec": "t02"
+},
+{
+"w": "in",
+"s": 82.62,
+"e": 82.75,
+"sec": "t02"
+},
+{
+"w": "under",
+"s": 82.75,
+"e": 83.2,
+"sec": "t02"
+},
+{
+"w": "a",
+"s": 83.2,
+"e": 83.225,
+"sec": "t02"
+},
+{
+"w": "week.",
+"s": 83.23,
+"e": 83.67,
+"sec": "t02"
+},
+{
+"w": "And",
+"s": 84.19,
+"e": 84.3,
+"sec": "t02"
+},
+{
+"w": "in",
+"s": 84.3,
+"e": 84.42,
+"sec": "t02"
+},
+{
+"w": "December,",
+"s": 84.42,
+"e": 85.04,
+"sec": "t02"
+},
+{
+"w": "an",
+"s": 85.25,
+"e": 85.36,
+"sec": "t02"
+},
+{
+"w": "interviewer",
+"s": 85.36,
+"e": 85.95,
+"sec": "t02"
+},
+{
+"w": "put",
+"s": 85.95,
+"e": 86.21,
+"sec": "t02"
+},
+{
+"w": "that",
+"s": 86.21,
+"e": 86.36,
+"sec": "t02"
+},
+{
+"w": "question",
+"s": 86.45,
+"e": 86.92,
+"sec": "t02"
+},
+{
+"w": "to",
+"s": 86.92,
+"e": 87.06,
+"sec": "t02"
+},
+{
+"w": "Elon",
+"s": 87.15,
+"e": 87.44,
+"sec": "t02"
+},
+{
+"w": "Musk.",
+"s": 87.44,
+"e": 87.93,
+"sec": "t02"
+},
+{
+"w": "Careful.",
+"s": 95.251,
+"e": 95.791,
+"sec": "t03"
+},
+{
+"w": "Musk",
+"s": 96.211,
+"e": 96.591,
+"sec": "t03"
+},
+{
+"w": "has",
+"s": 96.591,
+"e": 96.841,
+"sec": "t03"
+},
+{
+"w": "A.I.",
+"s": 96.911,
+"e": 97.271,
+"sec": "t03"
+},
+{
+"w": "to",
+"s": 97.271,
+"e": 97.421,
+"sec": "t03"
+},
+{
+"w": "sell,",
+"s": 97.421,
+"e": 97.831,
+"sec": "t03"
+},
+{
+"w": "and",
+"s": 98.091,
+"e": 98.211,
+"sec": "t03"
+},
+{
+"w": "every",
+"s": 98.391,
+"e": 98.761,
+"sec": "t03"
+},
+{
+"w": "reason",
+"s": 98.761,
+"e": 99.211,
+"sec": "t03"
+},
+{
+"w": "to",
+"s": 99.211,
+"e": 99.321,
+"sec": "t03"
+},
+{
+"w": "make",
+"s": 99.321,
+"e": 99.531,
+"sec": "t03"
+},
+{
+"w": "it",
+"s": 99.531,
+"e": 99.631,
+"sec": "t03"
+},
+{
+"w": "sound",
+"s": 99.631,
+"e": 100.001,
+"sec": "t03"
+},
+{
+"w": "enormous.",
+"s": 100.061,
+"e": 100.861,
+"sec": "t03"
+},
+{
+"w": "But",
+"s": 101.361,
+"e": 101.461,
+"sec": "t03"
+},
+{
+"w": "notice",
+"s": 101.461,
+"e": 101.851,
+"sec": "t03"
+},
+{
+"w": "what",
+"s": 101.851,
+"e": 102.041,
+"sec": "t03"
+},
+{
+"w": "he",
+"s": 102.041,
+"e": 102.201,
+"sec": "t03"
+},
+{
+"w": "does",
+"s": 102.201,
+"e": 102.471,
+"sec": "t03"
+},
+{
+"w": "not",
+"s": 102.471,
+"e": 102.901,
+"sec": "t03"
+},
+{
+"w": "claim:",
+"s": 102.901,
+"e": 103.351,
+"sec": "t03"
+},
+{
+"w": "to",
+"s": 103.861,
+"e": 103.961,
+"sec": "t03"
+},
+{
+"w": "know.",
+"s": 103.961,
+"e": 104.511,
+"sec": "t03"
+},
+{
+"w": "And",
+"s": 105.901,
+"e": 106.031,
+"sec": "t04"
+},
+{
+"w": "once",
+"s": 106.031,
+"e": 106.331,
+"sec": "t04"
+},
+{
+"w": "the",
+"s": 106.371,
+"e": 106.416,
+"sec": "t04"
+},
+{
+"w": "machines",
+"s": 106.421,
+"e": 106.951,
+"sec": "t04"
+},
+{
+"w": "do",
+"s": 106.951,
+"e": 107.101,
+"sec": "t04"
+},
+{
+"w": "the",
+"s": 107.101,
+"e": 107.161,
+"sec": "t04"
+},
+{
+"w": "work,",
+"s": 107.161,
+"e": 107.741,
+"sec": "t04"
+},
+{
+"w": "that",
+"s": 107.741,
+"e": 108.161,
+"sec": "t04"
+},
+{
+"w": "question",
+"s": 108.161,
+"e": 108.681,
+"sec": "t04"
+},
+{
+"w": "reaches",
+"s": 108.681,
+"e": 109.091,
+"sec": "t04"
+},
+{
+"w": "everyone.",
+"s": 109.211,
+"e": 109.741,
+"sec": "t04"
+},
+{
+"w": "But",
+"s": 110.331,
+"e": 110.501,
+"sec": "t04"
+},
+{
+"w": "free",
+"s": 110.501,
+"e": 110.831,
+"sec": "t04"
+},
+{
+"w": "time",
+"s": 110.871,
+"e": 111.101,
+"sec": "t04"
+},
+{
+"w": "alone",
+"s": 111.101,
+"e": 111.631,
+"sec": "t04"
+},
+{
+"w": "is",
+"s": 111.631,
+"e": 111.841,
+"sec": "t04"
+},
+{
+"w": "no",
+"s": 111.841,
+"e": 112.161,
+"sec": "t04"
+},
+{
+"w": "answer.",
+"s": 112.161,
+"e": 112.591,
+"sec": "t04"
+},
+{
+"w": "In",
+"s": 113.061,
+"e": 113.141,
+"sec": "t04"
+},
+{
+"w": "the",
+"s": 113.141,
+"e": 113.231,
+"sec": "t04"
+},
+{
+"w": "United",
+"s": 113.231,
+"e": 113.601,
+"sec": "t04"
+},
+{
+"w": "States,",
+"s": 113.601,
+"e": 114.131,
+"sec": "t04"
+},
+{
+"w": "half",
+"s": 114.251,
+"e": 114.641,
+"sec": "t04"
+},
+{
+"w": "of",
+"s": 114.641,
+"e": 114.781,
+"sec": "t04"
+},
+{
+"w": "it",
+"s": 114.781,
+"e": 114.931,
+"sec": "t04"
+},
+{
+"w": "already",
+"s": 115.011,
+"e": 115.451,
+"sec": "t04"
+},
+{
+"w": "goes",
+"s": 115.451,
+"e": 115.721,
+"sec": "t04"
+},
+{
+"w": "to",
+"s": 115.771,
+"e": 115.841,
+"sec": "t04"
+},
+{
+"w": "television.",
+"s": 115.841,
+"e": 116.481,
+"sec": "t04"
+},
+{
+"w": "Personal",
+"s": 117.521,
+"e": 117.941,
+"sec": "t04"
+},
+{
+"w": "prayer",
+"s": 117.941,
+"e": 118.441,
+"sec": "t04"
+},
+{
+"w": "and",
+"s": 118.481,
+"e": 118.601,
+"sec": "t04"
+},
+{
+"w": "scripture",
+"s": 118.601,
+"e": 119.091,
+"sec": "t04"
+},
+{
+"w": "reading:",
+"s": 119.091,
+"e": 119.481,
+"sec": "t04"
+},
+{
+"w": "under",
+"s": 119.931,
+"e": 120.181,
+"sec": "t04"
+},
+{
+"w": "three",
+"s": 120.181,
+"e": 120.531,
+"sec": "t04"
+},
+{
+"w": "minutes",
+"s": 120.531,
+"e": 120.911,
+"sec": "t04"
+},
+{
+"w": "a",
+"s": 120.911,
+"e": 120.956,
+"sec": "t04"
+},
+{
+"w": "day.",
+"s": 120.961,
+"e": 121.261,
+"sec": "t04"
+},
+{
+"w": "The",
+"s": 122.091,
+"e": 122.241,
+"sec": "t05"
+},
+{
+"w": "economist",
+"s": 122.241,
+"e": 122.901,
+"sec": "t05"
+},
+{
+"w": "John",
+"s": 122.901,
+"e": 123.221,
+"sec": "t05"
+},
+{
+"w": "Maynard",
+"s": 123.221,
+"e": 123.651,
+"sec": "t05"
+},
+{
+"w": "Keynes",
+"s": 123.651,
+"e": 124.311,
+"sec": "t05"
+},
+{
+"w": "named",
+"s": 124.311,
+"e": 124.621,
+"sec": "t05"
+},
+{
+"w": "this",
+"s": 124.621,
+"e": 124.781,
+"sec": "t05"
+},
+{
+"w": "problem",
+"s": 124.861,
+"e": 125.251,
+"sec": "t05"
+},
+{
+"w": "long",
+"s": 125.251,
+"e": 125.611,
+"sec": "t05"
+},
+{
+"w": "ago.",
+"s": 125.611,
+"e": 126.001,
+"sec": "t05"
+},
+{
+"w": "Within",
+"s": 126.591,
+"e": 126.861,
+"sec": "t05"
+},
+{
+"w": "a",
+"s": 126.861,
+"e": 126.886,
+"sec": "t05"
+},
+{
+"w": "hundred",
+"s": 126.891,
+"e": 127.391,
+"sec": "t05"
+},
+{
+"w": "years,",
+"s": 127.391,
+"e": 127.891,
+"sec": "t05"
+},
+{
+"w": "he",
+"s": 127.891,
+"e": 128.001,
+"sec": "t05"
+},
+{
+"w": "wrote,",
+"s": 128.001,
+"e": 128.331,
+"sec": "t05"
+},
+{
+"w": "the",
+"s": 128.771,
+"e": 128.831,
+"sec": "t05"
+},
+{
+"w": "struggle",
+"s": 128.831,
+"e": 129.321,
+"sec": "t05"
+},
+{
+"w": "to",
+"s": 129.321,
+"e": 129.431,
+"sec": "t05"
+},
+{
+"w": "make",
+"s": 129.431,
+"e": 129.671,
+"sec": "t05"
+},
+{
+"w": "a",
+"s": 129.671,
+"e": 129.706,
+"sec": "t05"
+},
+{
+"w": "living",
+"s": 129.711,
+"e": 130.251,
+"sec": "t05"
+},
+{
+"w": "might",
+"s": 130.251,
+"e": 130.531,
+"sec": "t05"
+},
+{
+"w": "be",
+"s": 130.531,
+"e": 130.721,
+"sec": "t05"
+},
+{
+"w": "over.",
+"s": 130.721,
+"e": 131.051,
+"sec": "t05"
+},
+{
+"w": "Then,",
+"s": 131.691,
+"e": 132.121,
+"sec": "t05"
+},
+{
+"w": "\"for",
+"s": 132.581,
+"e": 132.661,
+"sec": "t05"
+},
+{
+"w": "the",
+"s": 132.661,
+"e": 132.741,
+"sec": "t05"
+},
+{
+"w": "first",
+"s": 132.741,
+"e": 133.211,
+"sec": "t05"
+},
+{
+"w": "time",
+"s": 133.261,
+"e": 133.561,
+"sec": "t05"
+},
+{
+"w": "since",
+"s": 133.561,
+"e": 133.901,
+"sec": "t05"
+},
+{
+"w": "his",
+"s": 133.901,
+"e": 134.061,
+"sec": "t05"
+},
+{
+"w": "creation,\"",
+"s": 134.111,
+"e": 134.781,
+"sec": "t05"
+},
+{
+"w": "man",
+"s": 135.101,
+"e": 135.391,
+"sec": "t05"
+},
+{
+"w": "would",
+"s": 135.391,
+"e": 135.571,
+"sec": "t05"
+},
+{
+"w": "face",
+"s": 135.571,
+"e": 136.001,
+"sec": "t05"
+},
+{
+"w": "\"his",
+"s": 136.251,
+"e": 136.441,
+"sec": "t05"
+},
+{
+"w": "permanent",
+"s": 136.571,
+"e": 137.131,
+"sec": "t05"
+},
+{
+"w": "problem\":",
+"s": 137.211,
+"e": 137.541,
+"sec": "t05"
+},
+{
+"w": "how",
+"s": 138.131,
+"e": 138.311,
+"sec": "t05"
+},
+{
+"w": "to",
+"s": 138.311,
+"e": 138.471,
+"sec": "t05"
+},
+{
+"w": "live",
+"s": 138.471,
+"e": 138.671,
+"sec": "t05"
+},
+{
+"w": "wisely",
+"s": 138.671,
+"e": 139.341,
+"sec": "t05"
+},
+{
+"w": "and",
+"s": 139.481,
+"e": 139.631,
+"sec": "t05"
+},
+{
+"w": "well.",
+"s": 139.631,
+"e": 140.001,
+"sec": "t05"
+},
+{
+"w": "His",
+"s": 141.031,
+"e": 141.191,
+"sec": "t05"
+},
+{
+"w": "hundred",
+"s": 141.191,
+"e": 141.511,
+"sec": "t05"
+},
+{
+"w": "years",
+"s": 141.511,
+"e": 141.951,
+"sec": "t05"
+},
+{
+"w": "end",
+"s": 142.001,
+"e": 142.301,
+"sec": "t05"
+},
+{
+"w": "in",
+"s": 142.301,
+"e": 142.481,
+"sec": "t05"
+},
+{
+"w": "twenty",
+"s": 142.481,
+"e": 142.871,
+"sec": "t05"
+},
+{
+"w": "thirty.",
+"s": 142.871,
+"e": 143.431,
+"sec": "t05"
+},
+{
+"w": "The",
+"s": 144.231,
+"e": 144.321,
+"sec": "t05"
+},
+{
+"w": "head",
+"s": 144.321,
+"e": 144.501,
+"sec": "t05"
+},
+{
+"w": "of",
+"s": 144.501,
+"e": 144.641,
+"sec": "t05"
+},
+{
+"w": "Google's",
+"s": 144.641,
+"e": 145.091,
+"sec": "t05"
+},
+{
+"w": "A.I.",
+"s": 145.141,
+"e": 145.521,
+"sec": "t05"
+},
+{
+"w": "lab,",
+"s": 145.521,
+"e": 145.871,
+"sec": "t05"
+},
+{
+"w": "who",
+"s": 146.101,
+"e": 146.211,
+"sec": "t05"
+},
+{
+"w": "also",
+"s": 146.211,
+"e": 146.531,
+"sec": "t05"
+},
+{
+"w": "has",
+"s": 146.531,
+"e": 146.861,
+"sec": "t05"
+},
+{
+"w": "A.I.",
+"s": 146.861,
+"e": 147.211,
+"sec": "t05"
+},
+{
+"w": "to",
+"s": 147.211,
+"e": 147.361,
+"sec": "t05"
+},
+{
+"w": "sell,",
+"s": 147.361,
+"e": 147.831,
+"sec": "t05"
+},
+{
+"w": "says",
+"s": 148.231,
+"e": 148.551,
+"sec": "t05"
+},
+{
+"w": "the",
+"s": 148.641,
+"e": 148.781,
+"sec": "t05"
+},
+{
+"w": "economy",
+"s": 148.781,
+"e": 149.521,
+"sec": "t05"
+},
+{
+"w": "is",
+"s": 149.521,
+"e": 149.651,
+"sec": "t05"
+},
+{
+"w": "not",
+"s": 149.651,
+"e": 149.911,
+"sec": "t05"
+},
+{
+"w": "even",
+"s": 149.911,
+"e": 150.221,
+"sec": "t05"
+},
+{
+"w": "the",
+"s": 150.221,
+"e": 150.291,
+"sec": "t05"
+},
+{
+"w": "biggest",
+"s": 150.291,
+"e": 150.811,
+"sec": "t05"
+},
+{
+"w": "question.",
+"s": 150.851,
+"e": 151.311,
+"sec": "t05"
+},
+{
+"w": "So",
+"s": 162.057,
+"e": 162.417,
+"sec": "t06"
+},
+{
+"w": "the",
+"s": 162.467,
+"e": 162.607,
+"sec": "t06"
+},
+{
+"w": "time",
+"s": 162.607,
+"e": 162.977,
+"sec": "t06"
+},
+{
+"w": "is",
+"s": 162.977,
+"e": 163.117,
+"sec": "t06"
+},
+{
+"w": "coming.",
+"s": 163.167,
+"e": 163.617,
+"sec": "t06"
+},
+{
+"w": "The",
+"s": 163.987,
+"e": 164.097,
+"sec": "t06"
+},
+{
+"w": "meaning",
+"s": 164.097,
+"e": 164.577,
+"sec": "t06"
+},
+{
+"w": "is",
+"s": 164.577,
+"e": 164.767,
+"sec": "t06"
+},
+{
+"w": "not",
+"s": 164.767,
+"e": 165.147,
+"sec": "t06"
+},
+{
+"w": "included.",
+"s": 165.147,
+"e": 165.707,
+"sec": "t06"
+},
+{
+"w": "And",
+"s": 166.337,
+"e": 166.467,
+"sec": "t06"
+},
+{
+"w": "something",
+"s": 166.467,
+"e": 166.977,
+"sec": "t06"
+},
+{
+"w": "new",
+"s": 166.977,
+"e": 167.417,
+"sec": "t06"
+},
+{
+"w": "offers",
+"s": 167.417,
+"e": 167.817,
+"sec": "t06"
+},
+{
+"w": "to",
+"s": 167.867,
+"e": 167.912,
+"sec": "t06"
+},
+{
+"w": "fill",
+"s": 167.917,
+"e": 168.247,
+"sec": "t06"
+},
+{
+"w": "the",
+"s": 168.247,
+"e": 168.327,
+"sec": "t06"
+},
+{
+"w": "gap.",
+"s": 168.327,
+"e": 168.767,
+"sec": "t06"
+},
+{
+"w": "Lucerne,",
+"s": 170.177,
+"e": 170.827,
+"sec": "t07"
+},
+{
+"w": "Switzerland.",
+"s": 171.077,
+"e": 171.777,
+"sec": "t07"
+},
+{
+"w": "A",
+"s": 172.347,
+"e": 172.392,
+"sec": "t07"
+},
+{
+"w": "chapel",
+"s": 172.397,
+"e": 172.927,
+"sec": "t07"
+},
+{
+"w": "put",
+"s": 172.927,
+"e": 173.157,
+"sec": "t07"
+},
+{
+"w": "an",
+"s": 173.157,
+"e": 173.287,
+"sec": "t07"
+},
+{
+"w": "A.I.",
+"s": 173.397,
+"e": 173.977,
+"sec": "t07"
+},
+{
+"w": "in",
+"s": 173.977,
+"e": 174.167,
+"sec": "t07"
+},
+{
+"w": "its",
+"s": 174.167,
+"e": 174.317,
+"sec": "t07"
+},
+{
+"w": "confessional,",
+"s": 174.317,
+"e": 175.057,
+"sec": "t07"
+},
+{
+"w": "speaking",
+"s": 175.147,
+"e": 175.737,
+"sec": "t07"
+},
+{
+"w": "as",
+"s": 175.737,
+"e": 175.897,
+"sec": "t07"
+},
+{
+"w": "Jesus.",
+"s": 175.967,
+"e": 176.487,
+"sec": "t07"
+},
+{
+"w": "Six",
+"s": 176.947,
+"e": 177.317,
+"sec": "t07"
+},
+{
+"w": "in",
+"s": 177.317,
+"e": 177.497,
+"sec": "t07"
+},
+{
+"w": "ten",
+"s": 177.497,
+"e": 177.827,
+"sec": "t07"
+},
+{
+"w": "surveyed",
+"s": 177.827,
+"e": 178.267,
+"sec": "t07"
+},
+{
+"w": "visitors",
+"s": 178.267,
+"e": 178.877,
+"sec": "t07"
+},
+{
+"w": "found",
+"s": 178.877,
+"e": 179.127,
+"sec": "t07"
+},
+{
+"w": "the",
+"s": 179.127,
+"e": 179.187,
+"sec": "t07"
+},
+{
+"w": "conversation",
+"s": 179.187,
+"e": 179.927,
+"sec": "t07"
+},
+{
+"w": "spiritually",
+"s": 179.927,
+"e": 180.677,
+"sec": "t07"
+},
+{
+"w": "stimulating.",
+"s": 180.677,
+"e": 181.557,
+"sec": "t07"
+},
+{
+"w": "And",
+"s": 181.987,
+"e": 182.267,
+"sec": "t07"
+},
+{
+"w": "an",
+"s": 182.267,
+"e": 182.427,
+"sec": "t07"
+},
+{
+"w": "industry",
+"s": 182.427,
+"e": 182.947,
+"sec": "t07"
+},
+{
+"w": "insider",
+"s": 182.947,
+"e": 183.407,
+"sec": "t07"
+},
+{
+"w": "reports:",
+"s": 183.407,
+"e": 183.967,
+"sec": "t07"
+},
+{
+"w": "\"People",
+"s": 184.427,
+"e": 184.787,
+"sec": "t07"
+},
+{
+"w": "are",
+"s": 184.787,
+"e": 184.887,
+"sec": "t07"
+},
+{
+"w": "matter-of-factly",
+"s": 184.887,
+"e": 185.817,
+"sec": "t07"
+},
+{
+"w": "saying",
+"s": 185.817,
+"e": 186.287,
+"sec": "t07"
+},
+{
+"w": "that",
+"s": 186.287,
+"e": 186.437,
+"sec": "t07"
+},
+{
+"w": "they",
+"s": 186.437,
+"e": 186.597,
+"sec": "t07"
+},
+{
+"w": "are",
+"s": 186.597,
+"e": 186.622,
+"sec": "t07"
+},
+{
+"w": "looking",
+"s": 186.627,
+"e": 186.967,
+"sec": "t07"
+},
+{
+"w": "to",
+"s": 186.967,
+"e": 187.077,
+"sec": "t07"
+},
+{
+"w": "build",
+"s": 187.077,
+"e": 187.457,
+"sec": "t07"
+},
+{
+"w": "a",
+"s": 187.457,
+"e": 187.492,
+"sec": "t07"
+},
+{
+"w": "machine",
+"s": 187.497,
+"e": 188.107,
+"sec": "t07"
+},
+{
+"w": "God.\"",
+"s": 188.107,
+"e": 188.427,
+"sec": "t07"
+},
+{
+"w": "So",
+"s": 189.047,
+"e": 189.397,
+"sec": "t07"
+},
+{
+"w": "should",
+"s": 189.547,
+"e": 189.787,
+"sec": "t07"
+},
+{
+"w": "a",
+"s": 189.787,
+"e": 189.822,
+"sec": "t07"
+},
+{
+"w": "machine",
+"s": 189.827,
+"e": 190.337,
+"sec": "t07"
+},
+{
+"w": "answer",
+"s": 190.417,
+"e": 190.757,
+"sec": "t07"
+},
+{
+"w": "this",
+"s": 190.757,
+"e": 190.957,
+"sec": "t07"
+},
+{
+"w": "question",
+"s": 190.957,
+"e": 191.407,
+"sec": "t07"
+},
+{
+"w": "at",
+"s": 191.407,
+"e": 191.577,
+"sec": "t07"
+},
+{
+"w": "all?",
+"s": 191.577,
+"e": 191.877,
+"sec": "t07"
+},
+{
+"w": "The",
+"s": 193.677,
+"e": 193.767,
+"sec": "t08"
+},
+{
+"w": "case",
+"s": 193.767,
+"e": 194.127,
+"sec": "t08"
+},
+{
+"w": "for",
+"s": 194.127,
+"e": 194.307,
+"sec": "t08"
+},
+{
+"w": "yes.",
+"s": 194.307,
+"e": 194.877,
+"sec": "t08"
+},
+{
+"w": "Picture",
+"s": 195.557,
+"e": 195.857,
+"sec": "t08"
+},
+{
+"w": "someone",
+"s": 195.857,
+"e": 196.327,
+"sec": "t08"
+},
+{
+"w": "alone",
+"s": 196.367,
+"e": 196.857,
+"sec": "t08"
+},
+{
+"w": "at",
+"s": 196.857,
+"e": 196.917,
+"sec": "t08"
+},
+{
+"w": "night,",
+"s": 196.997,
+"e": 197.437,
+"sec": "t08"
+},
+{
+"w": "typing:",
+"s": 197.667,
+"e": 198.137,
+"sec": "t08"
+},
+{
+"w": "\"Has",
+"s": 198.767,
+"e": 198.947,
+"sec": "t08"
+},
+{
+"w": "God",
+"s": 199.057,
+"e": 199.287,
+"sec": "t08"
+},
+{
+"w": "given",
+"s": 199.367,
+"e": 199.637,
+"sec": "t08"
+},
+{
+"w": "up",
+"s": 199.637,
+"e": 199.827,
+"sec": "t08"
+},
+{
+"w": "on",
+"s": 199.827,
+"e": 199.967,
+"sec": "t08"
+},
+{
+"w": "me?\"",
+"s": 199.967,
+"e": 200.197,
+"sec": "t08"
+},
+{
+"w": "No",
+"s": 200.927,
+"e": 201.147,
+"sec": "t08"
+},
+{
+"w": "congregation.",
+"s": 201.147,
+"e": 202.027,
+"sec": "t08"
+},
+{
+"w": "No",
+"s": 202.457,
+"e": 202.597,
+"sec": "t08"
+},
+{
+"w": "friend",
+"s": 202.597,
+"e": 202.977,
+"sec": "t08"
+},
+{
+"w": "to",
+"s": 203.017,
+"e": 203.077,
+"sec": "t08"
+},
+{
+"w": "call.",
+"s": 203.077,
+"e": 203.447,
+"sec": "t08"
+},
+{
+"w": "The",
+"s": 204.087,
+"e": 204.132,
+"sec": "t08"
+},
+{
+"w": "machine",
+"s": 204.137,
+"e": 204.597,
+"sec": "t08"
+},
+{
+"w": "answers,",
+"s": 204.597,
+"e": 205.147,
+"sec": "t08"
+},
+{
+"w": "in",
+"s": 205.337,
+"e": 205.477,
+"sec": "t08"
+},
+{
+"w": "any",
+"s": 205.577,
+"e": 205.857,
+"sec": "t08"
+},
+{
+"w": "language.",
+"s": 205.857,
+"e": 206.367,
+"sec": "t08"
+},
+{
+"w": "For",
+"s": 206.997,
+"e": 207.077,
+"sec": "t08"
+},
+{
+"w": "some,",
+"s": 207.077,
+"e": 207.597,
+"sec": "t08"
+},
+{
+"w": "that",
+"s": 207.817,
+"e": 207.957,
+"sec": "t08"
+},
+{
+"w": "is",
+"s": 207.957,
+"e": 208.097,
+"sec": "t08"
+},
+{
+"w": "real",
+"s": 208.097,
+"e": 208.497,
+"sec": "t08"
+},
+{
+"w": "comfort.",
+"s": 208.497,
+"e": 209.137,
+"sec": "t08"
+},
+{
+"w": "The",
+"s": 209.977,
+"e": 210.087,
+"sec": "t09"
+},
+{
+"w": "case",
+"s": 210.087,
+"e": 210.507,
+"sec": "t09"
+},
+{
+"w": "for",
+"s": 210.507,
+"e": 210.777,
+"sec": "t09"
+},
+{
+"w": "no.",
+"s": 210.777,
+"e": 211.137,
+"sec": "t09"
+},
+{
+"w": "Nearly",
+"s": 211.727,
+"e": 212.047,
+"sec": "t09"
+},
+{
+"w": "three",
+"s": 212.047,
+"e": 212.477,
+"sec": "t09"
+},
+{
+"w": "in",
+"s": 212.477,
+"e": 212.627,
+"sec": "t09"
+},
+{
+"w": "four",
+"s": 212.627,
+"e": 213.027,
+"sec": "t09"
+},
+{
+"w": "Americans",
+"s": 213.027,
+"e": 213.707,
+"sec": "t09"
+},
+{
+"w": "want",
+"s": 213.707,
+"e": 213.987,
+"sec": "t09"
+},
+{
+"w": "A.I.",
+"s": 214.077,
+"e": 214.477,
+"sec": "t09"
+},
+{
+"w": "to",
+"s": 214.477,
+"e": 214.617,
+"sec": "t09"
+},
+{
+"w": "play",
+"s": 214.617,
+"e": 214.947,
+"sec": "t09"
+},
+{
+"w": "no",
+"s": 214.947,
+"e": 215.437,
+"sec": "t09"
+},
+{
+"w": "role",
+"s": 215.437,
+"e": 215.877,
+"sec": "t09"
+},
+{
+"w": "in",
+"s": 215.917,
+"e": 216.017,
+"sec": "t09"
+},
+{
+"w": "advising",
+"s": 216.017,
+"e": 216.517,
+"sec": "t09"
+},
+{
+"w": "people",
+"s": 216.517,
+"e": 216.857,
+"sec": "t09"
+},
+{
+"w": "about",
+"s": 216.857,
+"e": 217.087,
+"sec": "t09"
+},
+{
+"w": "faith.",
+"s": 217.147,
+"e": 217.507,
+"sec": "t09"
+},
+{
+"w": "Reporters",
+"s": 218.097,
+"e": 218.647,
+"sec": "t09"
+},
+{
+"w": "have",
+"s": 218.647,
+"e": 218.807,
+"sec": "t09"
+},
+{
+"w": "documented",
+"s": 218.807,
+"e": 219.457,
+"sec": "t09"
+},
+{
+"w": "chatbot",
+"s": 219.517,
+"e": 219.967,
+"sec": "t09"
+},
+{
+"w": "users",
+"s": 220.007,
+"e": 220.397,
+"sec": "t09"
+},
+{
+"w": "sliding",
+"s": 220.397,
+"e": 221.087,
+"sec": "t09"
+},
+{
+"w": "into",
+"s": 221.087,
+"e": 221.327,
+"sec": "t09"
+},
+{
+"w": "spiritual",
+"s": 221.327,
+"e": 222.027,
+"sec": "t09"
+},
+{
+"w": "delusions.",
+"s": 222.027,
+"e": 222.827,
+"sec": "t09"
+},
+{
+"w": "The",
+"s": 223.347,
+"e": 223.447,
+"sec": "t09"
+},
+{
+"w": "Oxford",
+"s": 223.447,
+"e": 223.827,
+"sec": "t09"
+},
+{
+"w": "mathematician",
+"s": 223.827,
+"e": 224.617,
+"sec": "t09"
+},
+{
+"w": "John",
+"s": 224.617,
+"e": 224.837,
+"sec": "t09"
+},
+{
+"w": "Lennox,",
+"s": 224.837,
+"e": 225.507,
+"sec": "t09"
+},
+{
+"w": "a",
+"s": 225.587,
+"e": 225.667,
+"sec": "t09"
+},
+{
+"w": "Christian,",
+"s": 225.727,
+"e": 226.267,
+"sec": "t09"
+},
+{
+"w": "names",
+"s": 226.597,
+"e": 226.987,
+"sec": "t09"
+},
+{
+"w": "the",
+"s": 227.047,
+"e": 227.107,
+"sec": "t09"
+},
+{
+"w": "temptation.",
+"s": 227.107,
+"e": 227.937,
+"sec": "t09"
+},
+{
+"w": "For",
+"s": 239.67,
+"e": 239.82,
+"sec": "t10"
+},
+{
+"w": "him,",
+"s": 239.82,
+"e": 240.22,
+"sec": "t10"
+},
+{
+"w": "bowing",
+"s": 240.22,
+"e": 240.9,
+"sec": "t10"
+},
+{
+"w": "to",
+"s": 240.9,
+"e": 241.05,
+"sec": "t10"
+},
+{
+"w": "that",
+"s": 241.05,
+"e": 241.35,
+"sec": "t10"
+},
+{
+"w": "is",
+"s": 241.35,
+"e": 241.63,
+"sec": "t10"
+},
+{
+"w": "idolatry.",
+"s": 241.63,
+"e": 242.43,
+"sec": "t10"
+},
+{
+"w": "Believer",
+"s": 242.96,
+"e": 243.48,
+"sec": "t10"
+},
+{
+"w": "or",
+"s": 243.48,
+"e": 243.57,
+"sec": "t10"
+},
+{
+"w": "not:",
+"s": 243.57,
+"e": 244.06,
+"sec": "t10"
+},
+{
+"w": "what",
+"s": 244.43,
+"e": 244.57,
+"sec": "t10"
+},
+{
+"w": "seems",
+"s": 244.57,
+"e": 244.92,
+"sec": "t10"
+},
+{
+"w": "to",
+"s": 244.96,
+"e": 245.05,
+"sec": "t10"
+},
+{
+"w": "know",
+"s": 245.05,
+"e": 245.24,
+"sec": "t10"
+},
+{
+"w": "everything",
+"s": 245.36,
+"e": 246.01,
+"sec": "t10"
+},
+{
+"w": "is",
+"s": 246.01,
+"e": 246.2,
+"sec": "t10"
+},
+{
+"w": "hard",
+"s": 246.2,
+"e": 246.57,
+"sec": "t10"
+},
+{
+"w": "to",
+"s": 246.63,
+"e": 246.675,
+"sec": "t10"
+},
+{
+"w": "contradict.",
+"s": 246.68,
+"e": 247.41,
+"sec": "t10"
+},
+{
+"w": "So:",
+"s": 247.83,
+"e": 248.24,
+"sec": "t10"
+},
+{
+"w": "a",
+"s": 248.66,
+"e": 248.705,
+"sec": "t10"
+},
+{
+"w": "machine",
+"s": 248.71,
+"e": 249.19,
+"sec": "t10"
+},
+{
+"w": "that",
+"s": 249.19,
+"e": 249.32,
+"sec": "t10"
+},
+{
+"w": "helps",
+"s": 249.32,
+"e": 249.66,
+"sec": "t10"
+},
+{
+"w": "you",
+"s": 249.66,
+"e": 249.79,
+"sec": "t10"
+},
+{
+"w": "understand",
+"s": 249.79,
+"e": 250.46,
+"sec": "t10"
+},
+{
+"w": "what",
+"s": 250.46,
+"e": 250.63,
+"sec": "t10"
+},
+{
+"w": "humans",
+"s": 250.63,
+"e": 251.16,
+"sec": "t10"
+},
+{
+"w": "have",
+"s": 251.16,
+"e": 251.3,
+"sec": "t10"
+},
+{
+"w": "believed,",
+"s": 251.36,
+"e": 251.84,
+"sec": "t10"
+},
+{
+"w": "yes.",
+"s": 252.16,
+"e": 252.57,
+"sec": "t10"
+},
+{
+"w": "A",
+"s": 253.12,
+"e": 253.165,
+"sec": "t10"
+},
+{
+"w": "machine",
+"s": 253.17,
+"e": 253.57,
+"sec": "t10"
+},
+{
+"w": "that",
+"s": 253.57,
+"e": 253.69,
+"sec": "t10"
+},
+{
+"w": "tells",
+"s": 253.81,
+"e": 254.19,
+"sec": "t10"
+},
+{
+"w": "you",
+"s": 254.19,
+"e": 254.31,
+"sec": "t10"
+},
+{
+"w": "what",
+"s": 254.31,
+"e": 254.44,
+"sec": "t10"
+},
+{
+"w": "to",
+"s": 254.5,
+"e": 254.57,
+"sec": "t10"
+},
+{
+"w": "believe,",
+"s": 254.57,
+"e": 255.06,
+"sec": "t10"
+},
+{
+"w": "no.",
+"s": 255.51,
+"e": 255.85,
+"sec": "t10"
+},
+{
+"w": "A",
+"s": 256.31,
+"e": 256.37,
+"sec": "t10"
+},
+{
+"w": "library,",
+"s": 256.37,
+"e": 257.01,
+"sec": "t10"
+},
+{
+"w": "not",
+"s": 257.38,
+"e": 257.81,
+"sec": "t10"
+},
+{
+"w": "an",
+"s": 257.81,
+"e": 257.95,
+"sec": "t10"
+},
+{
+"w": "oracle.",
+"s": 257.95,
+"e": 258.55,
+"sec": "t10"
+},
+{
+"w": "That",
+"s": 259.87,
+"e": 260.15,
+"sec": "t11"
+},
+{
+"w": "is",
+"s": 260.15,
+"e": 260.29,
+"sec": "t11"
+},
+{
+"w": "the",
+"s": 260.34,
+"e": 260.385,
+"sec": "t11"
+},
+{
+"w": "good",
+"s": 260.39,
+"e": 260.82,
+"sec": "t11"
+},
+{
+"w": "twenty",
+"s": 260.87,
+"e": 261.15,
+"sec": "t11"
+},
+{
+"w": "fifty.",
+"s": 261.15,
+"e": 261.69,
+"sec": "t11"
+},
+{
+"w": "A.I.",
+"s": 262.24,
+"e": 262.63,
+"sec": "t11"
+},
+{
+"w": "takes",
+"s": 262.63,
+"e": 263.03,
+"sec": "t11"
+},
+{
+"w": "our",
+"s": 263.03,
+"e": 263.11,
+"sec": "t11"
+},
+{
+"w": "work.",
+"s": 263.11,
+"e": 263.65,
+"sec": "t11"
+},
+{
+"w": "It",
+"s": 264.03,
+"e": 264.09,
+"sec": "t11"
+},
+{
+"w": "does",
+"s": 264.09,
+"e": 264.26,
+"sec": "t11"
+},
+{
+"w": "not",
+"s": 264.26,
+"e": 264.51,
+"sec": "t11"
+},
+{
+"w": "take",
+"s": 264.59,
+"e": 264.8,
+"sec": "t11"
+},
+{
+"w": "our",
+"s": 264.8,
+"e": 264.9,
+"sec": "t11"
+},
+{
+"w": "question.",
+"s": 264.9,
+"e": 265.54,
+"sec": "t11"
+},
+{
+"w": "It",
+"s": 265.87,
+"e": 265.94,
+"sec": "t11"
+},
+{
+"w": "gives",
+"s": 265.94,
+"e": 266.35,
+"sec": "t11"
+},
+{
+"w": "us",
+"s": 266.35,
+"e": 266.52,
+"sec": "t11"
+},
+{
+"w": "the",
+"s": 266.6,
+"e": 266.645,
+"sec": "t11"
+},
+{
+"w": "time.",
+"s": 266.65,
+"e": 267.15,
+"sec": "t11"
+},
+{
+"w": "What",
+"s": 267.75,
+"e": 267.84,
+"sec": "t11"
+},
+{
+"w": "happens",
+"s": 267.84,
+"e": 268.32,
+"sec": "t11"
+},
+{
+"w": "in",
+"s": 268.32,
+"e": 268.42,
+"sec": "t11"
+},
+{
+"w": "that",
+"s": 268.42,
+"e": 268.57,
+"sec": "t11"
+},
+{
+"w": "time",
+"s": 268.65,
+"e": 268.96,
+"sec": "t11"
+},
+{
+"w": "stays",
+"s": 268.96,
+"e": 269.34,
+"sec": "t11"
+},
+{
+"w": "ours:",
+"s": 269.4,
+"e": 269.88,
+"sec": "t11"
+},
+{
+"w": "to",
+"s": 270.25,
+"e": 270.32,
+"sec": "t11"
+},
+{
+"w": "believe,",
+"s": 270.32,
+"e": 270.88,
+"sec": "t11"
+},
+{
+"w": "to",
+"s": 271.18,
+"e": 271.26,
+"sec": "t11"
+},
+{
+"w": "doubt,",
+"s": 271.26,
+"e": 271.73,
+"sec": "t11"
+},
+{
+"w": "to",
+"s": 272.09,
+"e": 272.16,
+"sec": "t11"
+},
+{
+"w": "search.",
+"s": 272.16,
+"e": 272.7,
+"sec": "t11"
+},
+{
+"w": "This",
+"s": 273.51,
+"e": 273.75,
+"sec": "t12"
+},
+{
+"w": "channel",
+"s": 273.75,
+"e": 274.09,
+"sec": "t12"
+},
+{
+"w": "exists",
+"s": 274.09,
+"e": 274.73,
+"sec": "t12"
+},
+{
+"w": "so",
+"s": 274.73,
+"e": 274.91,
+"sec": "t12"
+},
+{
+"w": "that",
+"s": 274.91,
+"e": 275.08,
+"sec": "t12"
+},
+{
+"w": "the",
+"s": 275.08,
+"e": 275.23,
+"sec": "t12"
+},
+{
+"w": "arrival",
+"s": 275.23,
+"e": 275.67,
+"sec": "t12"
+},
+{
+"w": "of",
+"s": 275.67,
+"e": 275.76,
+"sec": "t12"
+},
+{
+"w": "superintelligence",
+"s": 275.76,
+"e": 276.81,
+"sec": "t12"
+},
+{
+"w": "goes",
+"s": 276.81,
+"e": 277.12,
+"sec": "t12"
+},
+{
+"w": "well",
+"s": 277.12,
+"e": 277.45,
+"sec": "t12"
+},
+{
+"w": "for",
+"s": 277.45,
+"e": 277.62,
+"sec": "t12"
+},
+{
+"w": "everybody.",
+"s": 277.62,
+"e": 278.38,
+"sec": "t12"
+},
+{
+"w": "Want",
+"s": 278.9,
+"e": 279.05,
+"sec": "t12"
+},
+{
+"w": "that",
+"s": 279.05,
+"e": 279.22,
+"sec": "t12"
+},
+{
+"w": "too?",
+"s": 279.28,
+"e": 279.53,
+"sec": "t12"
+},
+{
+"w": "Then",
+"s": 280.02,
+"e": 280.16,
+"sec": "t12"
+},
+{
+"w": "subscribe.",
+"s": 280.16,
+"e": 280.75,
+"sec": "t12"
+},
+{
+"w": "But",
+"s": 281.56,
+"e": 281.78,
+"sec": "t13"
+},
+{
+"w": "that",
+"s": 281.78,
+"e": 282.0,
+"sec": "t13"
+},
+{
+"w": "Sunday",
+"s": 282.05,
+"e": 282.54,
+"sec": "t13"
+},
+{
+"w": "doesn't",
+"s": 282.54,
+"e": 282.89,
+"sec": "t13"
+},
+{
+"w": "build",
+"s": 282.89,
+"e": 283.14,
+"sec": "t13"
+},
+{
+"w": "itself.",
+"s": 283.14,
+"e": 283.73,
+"sec": "t13"
+},
+{
+"w": "We",
+"s": 284.26,
+"e": 284.33,
+"sec": "t13"
+},
+{
+"w": "would",
+"s": 284.33,
+"e": 284.48,
+"sec": "t13"
+},
+{
+"w": "have",
+"s": 284.48,
+"e": 284.67,
+"sec": "t13"
+},
+{
+"w": "to",
+"s": 284.67,
+"e": 284.77,
+"sec": "t13"
+},
+{
+"w": "protect",
+"s": 284.77,
+"e": 285.23,
+"sec": "t13"
+},
+{
+"w": "four",
+"s": 285.23,
+"e": 285.62,
+"sec": "t13"
+},
+{
+"w": "things.",
+"s": 285.62,
+"e": 286.18,
+"sec": "t13"
+},
+{
+"w": "Each",
+"s": 286.57,
+"e": 286.95,
+"sec": "t13"
+},
+{
+"w": "has",
+"s": 286.95,
+"e": 287.22,
+"sec": "t13"
+},
+{
+"w": "a",
+"s": 287.22,
+"e": 287.255,
+"sec": "t13"
+},
+{
+"w": "price.",
+"s": 287.26,
+"e": 287.85,
+"sec": "t13"
+},
+{
+"w": "First:",
+"s": 289.24,
+"e": 289.71,
+"sec": "t14"
+},
+{
+"w": "no",
+"s": 290.1,
+"e": 290.37,
+"sec": "t14"
+},
+{
+"w": "machine",
+"s": 290.37,
+"e": 290.96,
+"sec": "t14"
+},
+{
+"w": "plays",
+"s": 290.96,
+"e": 291.35,
+"sec": "t14"
+},
+{
+"w": "oracle.",
+"s": 291.43,
+"e": 291.9,
+"sec": "t14"
+},
+{
+"w": "California",
+"s": 292.57,
+"e": 293.16,
+"sec": "t14"
+},
+{
+"w": "now",
+"s": 293.16,
+"e": 293.41,
+"sec": "t14"
+},
+{
+"w": "makes",
+"s": 293.41,
+"e": 293.75,
+"sec": "t14"
+},
+{
+"w": "companion",
+"s": 293.79,
+"e": 294.42,
+"sec": "t14"
+},
+{
+"w": "chatbots",
+"s": 294.42,
+"e": 295.04,
+"sec": "t14"
+},
+{
+"w": "refer",
+"s": 295.04,
+"e": 295.52,
+"sec": "t14"
+},
+{
+"w": "people",
+"s": 295.52,
+"e": 295.92,
+"sec": "t14"
+},
+{
+"w": "in",
+"s": 295.92,
+"e": 296.05,
+"sec": "t14"
+},
+{
+"w": "crisis",
+"s": 296.05,
+"e": 296.71,
+"sec": "t14"
+},
+{
+"w": "to",
+"s": 296.78,
+"e": 296.84,
+"sec": "t14"
+},
+{
+"w": "help.",
+"s": 296.84,
+"e": 297.31,
+"sec": "t14"
+},
+{
+"w": "Europe",
+"s": 298.01,
+"e": 298.48,
+"sec": "t14"
+},
+{
+"w": "bans",
+"s": 298.48,
+"e": 299.06,
+"sec": "t14"
+},
+{
+"w": "A.I.",
+"s": 299.06,
+"e": 299.53,
+"sec": "t14"
+},
+{
+"w": "that",
+"s": 299.53,
+"e": 299.67,
+"sec": "t14"
+},
+{
+"w": "manipulates",
+"s": 299.67,
+"e": 300.39,
+"sec": "t14"
+},
+{
+"w": "people",
+"s": 300.46,
+"e": 300.9,
+"sec": "t14"
+},
+{
+"w": "or",
+"s": 300.9,
+"e": 301.09,
+"sec": "t14"
+},
+{
+"w": "exploits",
+"s": 301.09,
+"e": 301.71,
+"sec": "t14"
+},
+{
+"w": "their",
+"s": 301.75,
+"e": 301.85,
+"sec": "t14"
+},
+{
+"w": "vulnerability.",
+"s": 301.85,
+"e": 302.73,
+"sec": "t14"
+},
+{
+"w": "Yet",
+"s": 303.22,
+"e": 303.51,
+"sec": "t14"
+},
+{
+"w": "its",
+"s": 303.6,
+"e": 303.79,
+"sec": "t14"
+},
+{
+"w": "list",
+"s": 303.79,
+"e": 304.16,
+"sec": "t14"
+},
+{
+"w": "of",
+"s": 304.16,
+"e": 304.26,
+"sec": "t14"
+},
+{
+"w": "vulnerabilities",
+"s": 304.26,
+"e": 305.18,
+"sec": "t14"
+},
+{
+"w": "leaves",
+"s": 305.18,
+"e": 305.54,
+"sec": "t14"
+},
+{
+"w": "out",
+"s": 305.54,
+"e": 305.7,
+"sec": "t14"
+},
+{
+"w": "spiritual",
+"s": 305.74,
+"e": 306.39,
+"sec": "t14"
+},
+{
+"w": "crisis.",
+"s": 306.44,
+"e": 307.03,
+"sec": "t14"
+},
+{
+"w": "The",
+"s": 307.61,
+"e": 307.71,
+"sec": "t14"
+},
+{
+"w": "limit:",
+"s": 307.71,
+"e": 308.14,
+"sec": "t14"
+},
+{
+"w": "no",
+"s": 308.59,
+"e": 308.86,
+"sec": "t14"
+},
+{
+"w": "state",
+"s": 308.86,
+"e": 309.3,
+"sec": "t14"
+},
+{
+"w": "should",
+"s": 309.3,
+"e": 309.62,
+"sec": "t14"
+},
+{
+"w": "rule",
+"s": 309.62,
+"e": 309.91,
+"sec": "t14"
+},
+{
+"w": "on",
+"s": 309.91,
+"e": 310.08,
+"sec": "t14"
+},
+{
+"w": "which",
+"s": 310.08,
+"e": 310.39,
+"sec": "t14"
+},
+{
+"w": "answers",
+"s": 310.39,
+"e": 310.83,
+"sec": "t14"
+},
+{
+"w": "about",
+"s": 310.83,
+"e": 311.16,
+"sec": "t14"
+},
+{
+"w": "God",
+"s": 311.26,
+"e": 311.61,
+"sec": "t14"
+},
+{
+"w": "are",
+"s": 311.67,
+"e": 311.83,
+"sec": "t14"
+},
+{
+"w": "allowed.",
+"s": 311.83,
+"e": 312.29,
+"sec": "t14"
+},
+{
+"w": "So",
+"s": 312.73,
+"e": 313.02,
+"sec": "t14"
+},
+{
+"w": "law",
+"s": 313.02,
+"e": 313.62,
+"sec": "t14"
+},
+{
+"w": "can",
+"s": 313.67,
+"e": 313.81,
+"sec": "t14"
+},
+{
+"w": "only",
+"s": 313.81,
+"e": 314.22,
+"sec": "t14"
+},
+{
+"w": "cover",
+"s": 314.22,
+"e": 314.54,
+"sec": "t14"
+},
+{
+"w": "behavior.",
+"s": 314.54,
+"e": 315.27,
+"sec": "t14"
+},
+{
+"w": "A",
+"s": 315.84,
+"e": 315.885,
+"sec": "t14"
+},
+{
+"w": "machine",
+"s": 315.89,
+"e": 316.49,
+"sec": "t14"
+},
+{
+"w": "says",
+"s": 316.49,
+"e": 316.97,
+"sec": "t14"
+},
+{
+"w": "it",
+"s": 317.04,
+"e": 317.21,
+"sec": "t14"
+},
+{
+"w": "is",
+"s": 317.21,
+"e": 317.35,
+"sec": "t14"
+},
+{
+"w": "a",
+"s": 317.35,
+"e": 317.385,
+"sec": "t14"
+},
+{
+"w": "machine.",
+"s": 317.39,
+"e": 317.97,
+"sec": "t14"
+},
+{
+"w": "And",
+"s": 318.43,
+"e": 318.52,
+"sec": "t14"
+},
+{
+"w": "when",
+"s": 318.52,
+"e": 318.67,
+"sec": "t14"
+},
+{
+"w": "that",
+"s": 318.67,
+"e": 318.85,
+"sec": "t14"
+},
+{
+"w": "person",
+"s": 318.9,
+"e": 319.27,
+"sec": "t14"
+},
+{
+"w": "types",
+"s": 319.27,
+"e": 319.68,
+"sec": "t14"
+},
+{
+"w": "at",
+"s": 319.68,
+"e": 319.77,
+"sec": "t14"
+},
+{
+"w": "night,",
+"s": 319.77,
+"e": 320.23,
+"sec": "t14"
+},
+{
+"w": "it",
+"s": 320.57,
+"e": 320.65,
+"sec": "t14"
+},
+{
+"w": "points",
+"s": 320.75,
+"e": 321.11,
+"sec": "t14"
+},
+{
+"w": "to",
+"s": 321.15,
+"e": 321.25,
+"sec": "t14"
+},
+{
+"w": "a",
+"s": 321.25,
+"e": 321.31,
+"sec": "t14"
+},
+{
+"w": "human.",
+"s": 321.31,
+"e": 321.81,
+"sec": "t14"
+},
+{
+"w": "The",
+"s": 322.63,
+"e": 322.74,
+"sec": "t15"
+},
+{
+"w": "rest",
+"s": 322.74,
+"e": 323.1,
+"sec": "t15"
+},
+{
+"w": "is",
+"s": 323.1,
+"e": 323.25,
+"sec": "t15"
+},
+{
+"w": "yours.",
+"s": 323.25,
+"e": 323.78,
+"sec": "t15"
+},
+{
+"w": "To",
+"s": 324.22,
+"e": 324.265,
+"sec": "t15"
+},
+{
+"w": "keep",
+"s": 324.27,
+"e": 324.55,
+"sec": "t15"
+},
+{
+"w": "your",
+"s": 324.55,
+"e": 324.73,
+"sec": "t15"
+},
+{
+"w": "own",
+"s": 324.73,
+"e": 325.05,
+"sec": "t15"
+},
+{
+"w": "judgment,",
+"s": 325.05,
+"e": 325.71,
+"sec": "t15"
+},
+{
+"w": "ask",
+"s": 325.95,
+"e": 326.23,
+"sec": "t15"
+},
+{
+"w": "of",
+"s": 326.23,
+"e": 326.38,
+"sec": "t15"
+},
+{
+"w": "every",
+"s": 326.46,
+"e": 326.79,
+"sec": "t15"
+},
+{
+"w": "answer:",
+"s": 326.79,
+"e": 327.31,
+"sec": "t15"
+},
+{
+"w": "who",
+"s": 327.73,
+"e": 327.96,
+"sec": "t15"
+},
+{
+"w": "is",
+"s": 327.96,
+"e": 328.09,
+"sec": "t15"
+},
+{
+"w": "telling",
+"s": 328.16,
+"e": 328.47,
+"sec": "t15"
+},
+{
+"w": "you",
+"s": 328.47,
+"e": 328.61,
+"sec": "t15"
+},
+{
+"w": "this,",
+"s": 328.61,
+"e": 329.01,
+"sec": "t15"
+},
+{
+"w": "and",
+"s": 329.18,
+"e": 329.42,
+"sec": "t15"
+},
+{
+"w": "how",
+"s": 329.42,
+"e": 329.72,
+"sec": "t15"
+},
+{
+"w": "would",
+"s": 329.72,
+"e": 329.88,
+"sec": "t15"
+},
+{
+"w": "they",
+"s": 329.88,
+"e": 330.03,
+"sec": "t15"
+},
+{
+"w": "know?",
+"s": 330.03,
+"e": 330.46,
+"sec": "t15"
+},
+{
+"w": "But",
+"s": 331.07,
+"e": 331.23,
+"sec": "t15"
+},
+{
+"w": "rules",
+"s": 331.23,
+"e": 331.82,
+"sec": "t15"
+},
+{
+"w": "only",
+"s": 331.86,
+"e": 332.12,
+"sec": "t15"
+},
+{
+"w": "forbid.",
+"s": 332.12,
+"e": 332.72,
+"sec": "t15"
+},
+{
+"w": "Who",
+"s": 333.34,
+"e": 333.5,
+"sec": "t15"
+},
+{
+"w": "decides",
+"s": 333.5,
+"e": 334.05,
+"sec": "t15"
+},
+{
+"w": "what",
+"s": 334.05,
+"e": 334.22,
+"sec": "t15"
+},
+{
+"w": "a",
+"s": 334.22,
+"e": 334.255,
+"sec": "t15"
+},
+{
+"w": "machine",
+"s": 334.26,
+"e": 334.74,
+"sec": "t15"
+},
+{
+"w": "should",
+"s": 334.74,
+"e": 334.92,
+"sec": "t15"
+},
+{
+"w": "say",
+"s": 334.97,
+"e": 335.36,
+"sec": "t15"
+},
+{
+"w": "when",
+"s": 335.36,
+"e": 335.56,
+"sec": "t15"
+},
+{
+"w": "your",
+"s": 335.56,
+"e": 335.7,
+"sec": "t15"
+},
+{
+"w": "granddaughter",
+"s": 335.7,
+"e": 336.4,
+"sec": "t15"
+},
+{
+"w": "asks",
+"s": 336.4,
+"e": 336.81,
+"sec": "t15"
+},
+{
+"w": "about",
+"s": 336.81,
+"e": 337.11,
+"sec": "t15"
+},
+{
+"w": "God?",
+"s": 337.16,
+"e": 337.51,
+"sec": "t15"
+},
+{
+"w": "Today,",
+"s": 339.27,
+"e": 339.85,
+"sec": "t16"
+},
+{
+"w": "the",
+"s": 339.97,
+"e": 340.1,
+"sec": "t16"
+},
+{
+"w": "companies",
+"s": 340.1,
+"e": 340.65,
+"sec": "t16"
+},
+{
+"w": "that",
+"s": 340.65,
+"e": 340.78,
+"sec": "t16"
+},
+{
+"w": "build",
+"s": 340.78,
+"e": 341.19,
+"sec": "t16"
+},
+{
+"w": "it",
+"s": 341.19,
+"e": 341.28,
+"sec": "t16"
+},
+{
+"w": "decide.",
+"s": 341.39,
+"e": 341.9,
+"sec": "t16"
+},
+{
+"w": "So",
+"s": 342.53,
+"e": 342.99,
+"sec": "t16"
+},
+{
+"w": "second:",
+"s": 343.06,
+"e": 343.58,
+"sec": "t16"
+},
+{
+"w": "the",
+"s": 344.07,
+"e": 344.15,
+"sec": "t16"
+},
+{
+"w": "traditions",
+"s": 344.15,
+"e": 344.78,
+"sec": "t16"
+},
+{
+"w": "get",
+"s": 344.84,
+"e": 344.96,
+"sec": "t16"
+},
+{
+"w": "a",
+"s": 344.96,
+"e": 344.995,
+"sec": "t16"
+},
+{
+"w": "seat",
+"s": 345.0,
+"e": 345.42,
+"sec": "t16"
+},
+{
+"w": "at",
+"s": 345.46,
+"e": 345.55,
+"sec": "t16"
+},
+{
+"w": "the",
+"s": 345.62,
+"e": 345.665,
+"sec": "t16"
+},
+{
+"w": "table.",
+"s": 345.67,
+"e": 346.21,
+"sec": "t16"
+},
+{
+"w": "In",
+"s": 346.8,
+"e": 346.96,
+"sec": "t16"
+},
+{
+"w": "public.",
+"s": 346.96,
+"e": 347.44,
+"sec": "t16"
+},
+{
+"w": "One",
+"s": 347.94,
+"e": 348.25,
+"sec": "t16"
+},
+{
+"w": "big",
+"s": 348.25,
+"e": 348.49,
+"sec": "t16"
+},
+{
+"w": "A.I.",
+"s": 348.49,
+"e": 348.89,
+"sec": "t16"
+},
+{
+"w": "lab",
+"s": 348.89,
+"e": 349.24,
+"sec": "t16"
+},
+{
+"w": "has",
+"s": 349.24,
+"e": 349.46,
+"sec": "t16"
+},
+{
+"w": "already",
+"s": 349.46,
+"e": 349.88,
+"sec": "t16"
+},
+{
+"w": "met",
+"s": 349.88,
+"e": 350.12,
+"sec": "t16"
+},
+{
+"w": "with",
+"s": 350.12,
+"e": 350.3,
+"sec": "t16"
+},
+{
+"w": "dozens",
+"s": 350.47,
+"e": 350.91,
+"sec": "t16"
+},
+{
+"w": "of",
+"s": 350.91,
+"e": 351.04,
+"sec": "t16"
+},
+{
+"w": "religious",
+"s": 351.04,
+"e": 351.41,
+"sec": "t16"
+},
+{
+"w": "scholars",
+"s": 351.41,
+"e": 351.91,
+"sec": "t16"
+},
+{
+"w": "from",
+"s": 351.91,
+"e": 352.08,
+"sec": "t16"
+},
+{
+"w": "many",
+"s": 352.08,
+"e": 352.43,
+"sec": "t16"
+},
+{
+"w": "faiths.",
+"s": 352.43,
+"e": 352.99,
+"sec": "t16"
+},
+{
+"w": "The",
+"s": 353.46,
+"e": 353.505,
+"sec": "t16"
+},
+{
+"w": "catch:",
+"s": 353.51,
+"e": 354.0,
+"sec": "t16"
+},
+{
+"w": "at",
+"s": 354.44,
+"e": 354.53,
+"sec": "t16"
+},
+{
+"w": "first,",
+"s": 354.53,
+"e": 355.13,
+"sec": "t16"
+},
+{
+"w": "those",
+"s": 355.23,
+"e": 355.48,
+"sec": "t16"
+},
+{
+"w": "talks",
+"s": 355.53,
+"e": 355.83,
+"sec": "t16"
+},
+{
+"w": "were",
+"s": 355.83,
+"e": 355.92,
+"sec": "t16"
+},
+{
+"w": "confidential.",
+"s": 355.92,
+"e": 356.77,
+"sec": "t16"
+},
+{
+"w": "A",
+"s": 357.32,
+"e": 357.365,
+"sec": "t16"
+},
+{
+"w": "lab",
+"s": 357.37,
+"e": 357.69,
+"sec": "t16"
+},
+{
+"w": "can",
+"s": 357.69,
+"e": 357.92,
+"sec": "t16"
+},
+{
+"w": "collect",
+"s": 357.92,
+"e": 358.3,
+"sec": "t16"
+},
+{
+"w": "blessings",
+"s": 358.41,
+"e": 358.94,
+"sec": "t16"
+},
+{
+"w": "like",
+"s": 358.94,
+"e": 359.11,
+"sec": "t16"
+},
+{
+"w": "trophies.",
+"s": 359.2,
+"e": 359.86,
+"sec": "t16"
+},
+{
+"w": "And",
+"s": 360.43,
+"e": 360.54,
+"sec": "t16"
+},
+{
+"w": "people",
+"s": 360.59,
+"e": 360.87,
+"sec": "t16"
+},
+{
+"w": "of",
+"s": 360.87,
+"e": 360.97,
+"sec": "t16"
+},
+{
+"w": "no",
+"s": 360.97,
+"e": 361.25,
+"sec": "t16"
+},
+{
+"w": "religion",
+"s": 361.25,
+"e": 361.79,
+"sec": "t16"
+},
+{
+"w": "need",
+"s": 361.79,
+"e": 361.98,
+"sec": "t16"
+},
+{
+"w": "a",
+"s": 361.98,
+"e": 362.015,
+"sec": "t16"
+},
+{
+"w": "seat",
+"s": 362.02,
+"e": 362.31,
+"sec": "t16"
+},
+{
+"w": "too.",
+"s": 362.42,
+"e": 362.77,
+"sec": "t16"
+},
+{
+"w": "The",
+"s": 363.3,
+"e": 363.345,
+"sec": "t16"
+},
+{
+"w": "test:",
+"s": 363.35,
+"e": 363.87,
+"sec": "t16"
+},
+{
+"w": "is",
+"s": 364.36,
+"e": 364.5,
+"sec": "t16"
+},
+{
+"w": "the",
+"s": 364.56,
+"e": 364.62,
+"sec": "t16"
+},
+{
+"w": "table",
+"s": 364.62,
+"e": 365.0,
+"sec": "t16"
+},
+{
+"w": "public,",
+"s": 365.0,
+"e": 365.61,
+"sec": "t16"
+},
+{
+"w": "and",
+"s": 365.82,
+"e": 366.1,
+"sec": "t16"
+},
+{
+"w": "does",
+"s": 366.1,
+"e": 366.31,
+"sec": "t16"
+},
+{
+"w": "the",
+"s": 366.37,
+"e": 366.415,
+"sec": "t16"
+},
+{
+"w": "lab",
+"s": 366.42,
+"e": 366.66,
+"sec": "t16"
+},
+{
+"w": "show",
+"s": 366.66,
+"e": 367.1,
+"sec": "t16"
+},
+{
+"w": "what",
+"s": 367.1,
+"e": 367.28,
+"sec": "t16"
+},
+{
+"w": "changed?",
+"s": 367.37,
+"e": 368.02,
+"sec": "t16"
+},
+{
+"w": "And",
+"s": 368.88,
+"e": 369.01,
+"sec": "t17"
+},
+{
+"w": "the",
+"s": 369.01,
+"e": 369.08,
+"sec": "t17"
+},
+{
+"w": "traditions",
+"s": 369.08,
+"e": 369.82,
+"sec": "t17"
+},
+{
+"w": "speak",
+"s": 369.87,
+"e": 370.21,
+"sec": "t17"
+},
+{
+"w": "for",
+"s": 370.21,
+"e": 370.34,
+"sec": "t17"
+},
+{
+"w": "themselves.",
+"s": 370.34,
+"e": 371.13,
+"sec": "t17"
+},
+{
+"w": "An",
+"s": 371.71,
+"e": 371.78,
+"sec": "t17"
+},
+{
+"w": "Islamic",
+"s": 371.78,
+"e": 372.21,
+"sec": "t17"
+},
+{
+"w": "scholar",
+"s": 372.21,
+"e": 372.67,
+"sec": "t17"
+},
+{
+"w": "in",
+"s": 372.67,
+"e": 372.82,
+"sec": "t17"
+},
+{
+"w": "Oxford:",
+"s": 372.82,
+"e": 373.4,
+"sec": "t17"
+},
+{
+"w": "Muslims",
+"s": 373.98,
+"e": 374.45,
+"sec": "t17"
+},
+{
+"w": "can",
+"s": 374.5,
+"e": 374.65,
+"sec": "t17"
+},
+{
+"w": "meet",
+"s": 374.65,
+"e": 374.89,
+"sec": "t17"
+},
+{
+"w": "A.I.",
+"s": 374.97,
+"e": 375.47,
+"sec": "t17"
+},
+{
+"w": "\"not",
+"s": 375.6,
+"e": 375.92,
+"sec": "t17"
+},
+{
+"w": "with",
+"s": 375.92,
+"e": 376.07,
+"sec": "t17"
+},
+{
+"w": "fear,",
+"s": 376.07,
+"e": 376.56,
+"sec": "t17"
+},
+{
+"w": "but",
+"s": 376.56,
+"e": 377.03,
+"sec": "t17"
+},
+{
+"w": "with",
+"s": 377.03,
+"e": 377.17,
+"sec": "t17"
+},
+{
+"w": "discernment.\"",
+"s": 377.25,
+"e": 378.04,
+"sec": "t17"
+},
+{
+"w": "A",
+"s": 378.64,
+"e": 378.7,
+"sec": "t17"
+},
+{
+"w": "Hindu",
+"s": 378.7,
+"e": 379.07,
+"sec": "t17"
+},
+{
+"w": "teacher",
+"s": 379.07,
+"e": 379.49,
+"sec": "t17"
+},
+{
+"w": "asks",
+"s": 379.49,
+"e": 380.1,
+"sec": "t17"
+},
+{
+"w": "what",
+"s": 380.1,
+"e": 380.37,
+"sec": "t17"
+},
+{
+"w": "makes",
+"s": 380.43,
+"e": 380.73,
+"sec": "t17"
+},
+{
+"w": "us",
+"s": 380.73,
+"e": 380.9,
+"sec": "t17"
+},
+{
+"w": "unique.",
+"s": 380.9,
+"e": 381.45,
+"sec": "t17"
+},
+{
+"w": "And",
+"s": 381.96,
+"e": 382.08,
+"sec": "t17"
+},
+{
+"w": "a",
+"s": 382.08,
+"e": 382.105,
+"sec": "t17"
+},
+{
+"w": "South",
+"s": 382.11,
+"e": 382.5,
+"sec": "t17"
+},
+{
+"w": "African",
+"s": 382.5,
+"e": 382.93,
+"sec": "t17"
+},
+{
+"w": "writer,",
+"s": 382.93,
+"e": 383.62,
+"sec": "t17"
+},
+{
+"w": "on",
+"s": 383.66,
+"e": 383.79,
+"sec": "t17"
+},
+{
+"w": "Ubuntu,",
+"s": 383.79,
+"e": 384.46,
+"sec": "t17"
+},
+{
+"w": "warns:",
+"s": 384.63,
+"e": 385.19,
+"sec": "t17"
+},
+{
+"w": "\"intelligence",
+"s": 385.64,
+"e": 386.37,
+"sec": "t17"
+},
+{
+"w": "should",
+"s": 386.44,
+"e": 386.69,
+"sec": "t17"
+},
+{
+"w": "never",
+"s": 386.69,
+"e": 387.16,
+"sec": "t17"
+},
+{
+"w": "be",
+"s": 387.16,
+"e": 387.32,
+"sec": "t17"
+},
+{
+"w": "confused",
+"s": 387.32,
+"e": 387.93,
+"sec": "t17"
+},
+{
+"w": "with",
+"s": 387.98,
+"e": 388.09,
+"sec": "t17"
+},
+{
+"w": "wisdom.\"",
+"s": 388.09,
+"e": 388.64,
+"sec": "t17"
+},
+{
+"w": "But",
+"s": 389.28,
+"e": 389.36,
+"sec": "t17"
+},
+{
+"w": "a",
+"s": 389.36,
+"e": 389.395,
+"sec": "t17"
+},
+{
+"w": "careful",
+"s": 389.4,
+"e": 389.91,
+"sec": "t17"
+},
+{
+"w": "machine",
+"s": 389.91,
+"e": 390.45,
+"sec": "t17"
+},
+{
+"w": "is",
+"s": 390.45,
+"e": 390.67,
+"sec": "t17"
+},
+{
+"w": "only",
+"s": 390.67,
+"e": 390.86,
+"sec": "t17"
+},
+{
+"w": "half",
+"s": 390.86,
+"e": 391.33,
+"sec": "t17"
+},
+{
+"w": "of",
+"s": 391.33,
+"e": 391.43,
+"sec": "t17"
+},
+{
+"w": "that",
+"s": 391.47,
+"e": 391.62,
+"sec": "t17"
+},
+{
+"w": "Sunday.",
+"s": 391.62,
+"e": 392.15,
+"sec": "t17"
+},
+{
+"w": "The",
+"s": 392.65,
+"e": 392.77,
+"sec": "t17"
+},
+{
+"w": "other",
+"s": 392.77,
+"e": 392.95,
+"sec": "t17"
+},
+{
+"w": "half",
+"s": 392.95,
+"e": 393.32,
+"sec": "t17"
+},
+{
+"w": "is",
+"s": 393.54,
+"e": 393.68,
+"sec": "t17"
+},
+{
+"w": "time.",
+"s": 393.75,
+"e": 394.22,
+"sec": "t17"
+},
+{
+"w": "Who",
+"s": 394.83,
+"e": 394.92,
+"sec": "t17"
+},
+{
+"w": "protects",
+"s": 394.98,
+"e": 395.36,
+"sec": "t17"
+},
+{
+"w": "that?",
+"s": 395.42,
+"e": 395.83,
+"sec": "t17"
+},
+{
+"w": "Third:",
+"s": 397.25,
+"e": 397.68,
+"sec": "t18"
+},
+{
+"w": "time",
+"s": 398.2,
+"e": 398.56,
+"sec": "t18"
+},
+{
+"w": "that",
+"s": 398.56,
+"e": 398.7,
+"sec": "t18"
+},
+{
+"w": "has",
+"s": 398.7,
+"e": 398.9,
+"sec": "t18"
+},
+{
+"w": "to",
+"s": 398.95,
+"e": 399.02,
+"sec": "t18"
+},
+{
+"w": "produce",
+"s": 399.02,
+"e": 399.53,
+"sec": "t18"
+},
+{
+"w": "nothing.",
+"s": 399.53,
+"e": 400.1,
+"sec": "t18"
+},
+{
+"w": "The",
+"s": 400.7,
+"e": 400.81,
+"sec": "t18"
+},
+{
+"w": "rabbi",
+"s": 400.81,
+"e": 401.22,
+"sec": "t18"
+},
+{
+"w": "Abraham",
+"s": 401.22,
+"e": 401.92,
+"sec": "t18"
+},
+{
+"w": "Joshua",
+"s": 401.92,
+"e": 402.35,
+"sec": "t18"
+},
+{
+"w": "Heschel",
+"s": 402.35,
+"e": 402.97,
+"sec": "t18"
+},
+{
+"w": "called",
+"s": 402.97,
+"e": 403.34,
+"sec": "t18"
+},
+{
+"w": "the",
+"s": 403.34,
+"e": 403.42,
+"sec": "t18"
+},
+{
+"w": "Sabbaths",
+"s": 403.42,
+"e": 404.0,
+"sec": "t18"
+},
+{
+"w": "\"our",
+"s": 404.26,
+"e": 404.42,
+"sec": "t18"
+},
+{
+"w": "great",
+"s": 404.42,
+"e": 404.96,
+"sec": "t18"
+},
+{
+"w": "cathedrals\":",
+"s": 405.03,
+"e": 405.82,
+"sec": "t18"
+},
+{
+"w": "built",
+"s": 406.33,
+"e": 406.53,
+"sec": "t18"
+},
+{
+"w": "of",
+"s": 406.53,
+"e": 406.64,
+"sec": "t18"
+},
+{
+"w": "time,",
+"s": 406.72,
+"e": 407.26,
+"sec": "t18"
+},
+{
+"w": "not",
+"s": 407.5,
+"e": 407.69,
+"sec": "t18"
+},
+{
+"w": "stone.",
+"s": 407.73,
+"e": 408.24,
+"sec": "t18"
+},
+{
+"w": "Nearly",
+"s": 408.92,
+"e": 409.23,
+"sec": "t18"
+},
+{
+"w": "every",
+"s": 409.34,
+"e": 409.68,
+"sec": "t18"
+},
+{
+"w": "tradition",
+"s": 409.68,
+"e": 410.3,
+"sec": "t18"
+},
+{
+"w": "guards",
+"s": 410.3,
+"e": 410.67,
+"sec": "t18"
+},
+{
+"w": "time",
+"s": 410.71,
+"e": 410.99,
+"sec": "t18"
+},
+{
+"w": "like",
+"s": 410.99,
+"e": 411.15,
+"sec": "t18"
+},
+{
+"w": "that.",
+"s": 411.24,
+"e": 411.52,
+"sec": "t18"
+},
+{
+"w": "But",
+"s": 412.12,
+"e": 412.21,
+"sec": "t18"
+},
+{
+"w": "the",
+"s": 412.21,
+"e": 412.36,
+"sec": "t18"
+},
+{
+"w": "oldest",
+"s": 412.44,
+"e": 412.83,
+"sec": "t18"
+},
+{
+"w": "place",
+"s": 412.91,
+"e": 413.17,
+"sec": "t18"
+},
+{
+"w": "to",
+"s": 413.17,
+"e": 413.31,
+"sec": "t18"
+},
+{
+"w": "ask",
+"s": 413.35,
+"e": 413.74,
+"sec": "t18"
+},
+{
+"w": "is",
+"s": 413.8,
+"e": 413.96,
+"sec": "t18"
+},
+{
+"w": "fading:",
+"s": 413.96,
+"e": 414.49,
+"sec": "t18"
+},
+{
+"w": "the",
+"s": 415.08,
+"e": 415.125,
+"sec": "t18"
+},
+{
+"w": "night",
+"s": 415.13,
+"e": 415.45,
+"sec": "t18"
+},
+{
+"w": "sky.",
+"s": 415.5,
+"e": 415.88,
+"sec": "t18"
+},
+{
+"w": "At",
+"s": 416.69,
+"e": 416.79,
+"sec": "t18"
+},
+{
+"w": "today's",
+"s": 416.84,
+"e": 417.24,
+"sec": "t18"
+},
+{
+"w": "pace,",
+"s": 417.3,
+"e": 417.73,
+"sec": "t18"
+},
+{
+"w": "a",
+"s": 417.82,
+"e": 417.88,
+"sec": "t18"
+},
+{
+"w": "child",
+"s": 417.88,
+"e": 418.37,
+"sec": "t18"
+},
+{
+"w": "born",
+"s": 418.43,
+"e": 418.7,
+"sec": "t18"
+},
+{
+"w": "under",
+"s": 418.7,
+"e": 418.94,
+"sec": "t18"
+},
+{
+"w": "two",
+"s": 418.94,
+"e": 419.3,
+"sec": "t18"
+},
+{
+"w": "hundred",
+"s": 419.3,
+"e": 419.65,
+"sec": "t18"
+},
+{
+"w": "and",
+"s": 419.65,
+"e": 419.76,
+"sec": "t18"
+},
+{
+"w": "fifty",
+"s": 419.76,
+"e": 420.23,
+"sec": "t18"
+},
+{
+"w": "visible",
+"s": 420.23,
+"e": 420.64,
+"sec": "t18"
+},
+{
+"w": "stars",
+"s": 420.64,
+"e": 421.26,
+"sec": "t18"
+},
+{
+"w": "will",
+"s": 421.59,
+"e": 421.66,
+"sec": "t18"
+},
+{
+"w": "see",
+"s": 421.66,
+"e": 421.98,
+"sec": "t18"
+},
+{
+"w": "only",
+"s": 421.98,
+"e": 422.23,
+"sec": "t18"
+},
+{
+"w": "about",
+"s": 422.23,
+"e": 422.51,
+"sec": "t18"
+},
+{
+"w": "a",
+"s": 422.51,
+"e": 422.545,
+"sec": "t18"
+},
+{
+"w": "hundred",
+"s": 422.55,
+"e": 423.23,
+"sec": "t18"
+},
+{
+"w": "at",
+"s": 423.23,
+"e": 423.39,
+"sec": "t18"
+},
+{
+"w": "eighteen.",
+"s": 423.39,
+"e": 423.94,
+"sec": "t18"
+},
+{
+"w": "We",
+"s": 424.62,
+"e": 424.73,
+"sec": "t18"
+},
+{
+"w": "are",
+"s": 424.73,
+"e": 424.755,
+"sec": "t18"
+},
+{
+"w": "losing",
+"s": 424.76,
+"e": 425.31,
+"sec": "t18"
+},
+{
+"w": "the",
+"s": 425.31,
+"e": 425.39,
+"sec": "t18"
+},
+{
+"w": "sky",
+"s": 425.39,
+"e": 425.95,
+"sec": "t18"
+},
+{
+"w": "under",
+"s": 425.95,
+"e": 426.2,
+"sec": "t18"
+},
+{
+"w": "which",
+"s": 426.2,
+"e": 426.57,
+"sec": "t18"
+},
+{
+"w": "humans",
+"s": 426.57,
+"e": 427.0,
+"sec": "t18"
+},
+{
+"w": "first",
+"s": 427.0,
+"e": 427.47,
+"sec": "t18"
+},
+{
+"w": "asked",
+"s": 427.47,
+"e": 427.96,
+"sec": "t18"
+},
+{
+"w": "why",
+"s": 427.96,
+"e": 428.4,
+"sec": "t18"
+},
+{
+"w": "we",
+"s": 428.4,
+"e": 428.6,
+"sec": "t18"
+},
+{
+"w": "are",
+"s": 428.6,
+"e": 428.67,
+"sec": "t18"
+},
+{
+"w": "here.",
+"s": 428.67,
+"e": 429.0,
+"sec": "t18"
+},
+{
+"w": "And",
+"s": 430.31,
+"e": 430.45,
+"sec": "t19"
+},
+{
+"w": "still,",
+"s": 430.45,
+"e": 431.19,
+"sec": "t19"
+},
+{
+"w": "people",
+"s": 431.28,
+"e": 431.63,
+"sec": "t19"
+},
+{
+"w": "build.",
+"s": 431.63,
+"e": 432.12,
+"sec": "t19"
+},
+{
+"w": "In",
+"s": 432.68,
+"e": 432.84,
+"sec": "t19"
+},
+{
+"w": "Bhutan,",
+"s": 432.84,
+"e": 433.45,
+"sec": "t19"
+},
+{
+"w": "thousands",
+"s": 433.76,
+"e": 434.22,
+"sec": "t19"
+},
+{
+"w": "of",
+"s": 434.22,
+"e": 434.32,
+"sec": "t19"
+},
+{
+"w": "volunteers",
+"s": 434.32,
+"e": 435.05,
+"sec": "t19"
+},
+{
+"w": "raised",
+"s": 435.05,
+"e": 435.39,
+"sec": "t19"
+},
+{
+"w": "one",
+"s": 435.39,
+"e": 435.69,
+"sec": "t19"
+},
+{
+"w": "hundred",
+"s": 435.69,
+"e": 436.02,
+"sec": "t19"
+},
+{
+"w": "and",
+"s": 436.02,
+"e": 436.15,
+"sec": "t19"
+},
+{
+"w": "eight",
+"s": 436.24,
+"e": 436.52,
+"sec": "t19"
+},
+{
+"w": "Buddhist",
+"s": 436.52,
+"e": 437.02,
+"sec": "t19"
+},
+{
+"w": "shrines",
+"s": 437.02,
+"e": 437.59,
+"sec": "t19"
+},
+{
+"w": "in",
+"s": 437.64,
+"e": 437.73,
+"sec": "t19"
+},
+{
+"w": "a",
+"s": 437.73,
+"e": 437.775,
+"sec": "t19"
+},
+{
+"w": "single",
+"s": 437.78,
+"e": 438.35,
+"sec": "t19"
+},
+{
+"w": "day,",
+"s": 438.35,
+"e": 438.76,
+"sec": "t19"
+},
+{
+"w": "each",
+"s": 439.19,
+"e": 439.52,
+"sec": "t19"
+},
+{
+"w": "taller",
+"s": 439.65,
+"e": 440.09,
+"sec": "t19"
+},
+{
+"w": "than",
+"s": 440.09,
+"e": 440.25,
+"sec": "t19"
+},
+{
+"w": "a",
+"s": 440.25,
+"e": 440.295,
+"sec": "t19"
+},
+{
+"w": "house.",
+"s": 440.3,
+"e": 440.84,
+"sec": "t19"
+},
+{
+"w": "Officials",
+"s": 441.55,
+"e": 442.02,
+"sec": "t19"
+},
+{
+"w": "called",
+"s": 442.08,
+"e": 442.32,
+"sec": "t19"
+},
+{
+"w": "it",
+"s": 442.32,
+"e": 442.54,
+"sec": "t19"
+},
+{
+"w": "\"a",
+"s": 442.79,
+"e": 442.825,
+"sec": "t19"
+},
+{
+"w": "physical",
+"s": 442.83,
+"e": 443.4,
+"sec": "t19"
+},
+{
+"w": "form",
+"s": 443.4,
+"e": 443.76,
+"sec": "t19"
+},
+{
+"w": "of",
+"s": 443.76,
+"e": 443.85,
+"sec": "t19"
+},
+{
+"w": "prayer",
+"s": 443.98,
+"e": 444.48,
+"sec": "t19"
+},
+{
+"w": "made",
+"s": 444.52,
+"e": 444.72,
+"sec": "t19"
+},
+{
+"w": "permanent",
+"s": 444.83,
+"e": 445.37,
+"sec": "t19"
+},
+{
+"w": "in",
+"s": 445.41,
+"e": 445.52,
+"sec": "t19"
+},
+{
+"w": "stone",
+"s": 445.52,
+"e": 446.09,
+"sec": "t19"
+},
+{
+"w": "and",
+"s": 446.16,
+"e": 446.32,
+"sec": "t19"
+},
+{
+"w": "earth.\"",
+"s": 446.32,
+"e": 446.53,
+"sec": "t19"
+},
+{
+"w": "The",
+"s": 447.6,
+"e": 447.78,
+"sec": "t19"
+},
+{
+"w": "honest",
+"s": 447.78,
+"e": 448.16,
+"sec": "t19"
+},
+{
+"w": "footnote:",
+"s": 448.2,
+"e": 448.72,
+"sec": "t19"
+},
+{
+"w": "they",
+"s": 449.29,
+"e": 449.42,
+"sec": "t19"
+},
+{
+"w": "were",
+"s": 449.42,
+"e": 449.56,
+"sec": "t19"
+},
+{
+"w": "built",
+"s": 449.56,
+"e": 449.88,
+"sec": "t19"
+},
+{
+"w": "for",
+"s": 449.88,
+"e": 450.12,
+"sec": "t19"
+},
+{
+"w": "a",
+"s": 450.12,
+"e": 450.155,
+"sec": "t19"
+},
+{
+"w": "planned",
+"s": 450.16,
+"e": 450.66,
+"sec": "t19"
+},
+{
+"w": "\"mindfulness",
+"s": 450.73,
+"e": 451.55,
+"sec": "t19"
+},
+{
+"w": "city\"",
+"s": 451.55,
+"e": 451.94,
+"sec": "t19"
+},
+{
+"w": "that",
+"s": 452.14,
+"e": 452.24,
+"sec": "t19"
+},
+{
+"w": "also",
+"s": 452.31,
+"e": 452.63,
+"sec": "t19"
+},
+{
+"w": "counts",
+"s": 452.63,
+"e": 453.0,
+"sec": "t19"
+},
+{
+"w": "on",
+"s": 453.0,
+"e": 453.15,
+"sec": "t19"
+},
+{
+"w": "Bitcoin",
+"s": 453.15,
+"e": 453.62,
+"sec": "t19"
+},
+{
+"w": "mining",
+"s": 453.62,
+"e": 454.06,
+"sec": "t19"
+},
+{
+"w": "and",
+"s": 454.16,
+"e": 454.28,
+"sec": "t19"
+},
+{
+"w": "foreign",
+"s": 454.28,
+"e": 454.64,
+"sec": "t19"
+},
+{
+"w": "investors.",
+"s": 454.64,
+"e": 455.32,
+"sec": "t19"
+},
+{
+"w": "Stillness",
+"s": 456.19,
+"e": 456.98,
+"sec": "t19"
+},
+{
+"w": "can",
+"s": 456.98,
+"e": 457.23,
+"sec": "t19"
+},
+{
+"w": "be",
+"s": 457.23,
+"e": 457.33,
+"sec": "t19"
+},
+{
+"w": "sold.",
+"s": 457.33,
+"e": 457.91,
+"sec": "t19"
+},
+{
+"w": "Guarding",
+"s": 458.43,
+"e": 458.87,
+"sec": "t19"
+},
+{
+"w": "time",
+"s": 458.87,
+"e": 459.37,
+"sec": "t19"
+},
+{
+"w": "that",
+"s": 459.37,
+"e": 459.54,
+"sec": "t19"
+},
+{
+"w": "earns",
+"s": 459.54,
+"e": 459.85,
+"sec": "t19"
+},
+{
+"w": "nothing",
+"s": 459.85,
+"e": 460.47,
+"sec": "t19"
+},
+{
+"w": "is",
+"s": 460.53,
+"e": 460.68,
+"sec": "t19"
+},
+{
+"w": "the",
+"s": 460.71,
+"e": 460.755,
+"sec": "t19"
+},
+{
+"w": "hard",
+"s": 460.76,
+"e": 461.03,
+"sec": "t19"
+},
+{
+"w": "part.",
+"s": 461.12,
+"e": 461.49,
+"sec": "t19"
+},
+{
+"w": "Bhutan",
+"s": 462.81,
+"e": 463.38,
+"sec": "t20"
+},
+{
+"w": "is",
+"s": 463.38,
+"e": 463.63,
+"sec": "t20"
+},
+{
+"w": "a",
+"s": 463.63,
+"e": 463.675,
+"sec": "t20"
+},
+{
+"w": "long",
+"s": 463.68,
+"e": 464.2,
+"sec": "t20"
+},
+{
+"w": "way",
+"s": 464.2,
+"e": 464.45,
+"sec": "t20"
+},
+{
+"w": "from",
+"s": 464.45,
+"e": 464.69,
+"sec": "t20"
+},
+{
+"w": "California.",
+"s": 464.69,
+"e": 465.42,
+"sec": "t20"
+},
+{
+"w": "So",
+"s": 466.04,
+"e": 466.4,
+"sec": "t20"
+},
+{
+"w": "fourth:",
+"s": 466.4,
+"e": 467.04,
+"sec": "t20"
+},
+{
+"w": "no",
+"s": 467.49,
+"e": 467.79,
+"sec": "t20"
+},
+{
+"w": "single",
+"s": 467.79,
+"e": 468.19,
+"sec": "t20"
+},
+{
+"w": "answer",
+"s": 468.19,
+"e": 468.61,
+"sec": "t20"
+},
+{
+"w": "for",
+"s": 468.61,
+"e": 468.83,
+"sec": "t20"
+},
+{
+"w": "the",
+"s": 468.83,
+"e": 468.92,
+"sec": "t20"
+},
+{
+"w": "whole",
+"s": 468.92,
+"e": 469.33,
+"sec": "t20"
+},
+{
+"w": "planet.",
+"s": 469.33,
+"e": 469.85,
+"sec": "t20"
+},
+{
+"w": "When",
+"s": 470.41,
+"e": 470.59,
+"sec": "t20"
+},
+{
+"w": "researchers",
+"s": 470.59,
+"e": 471.25,
+"sec": "t20"
+},
+{
+"w": "compared",
+"s": 471.3,
+"e": 471.72,
+"sec": "t20"
+},
+{
+"w": "how",
+"s": 471.72,
+"e": 472.07,
+"sec": "t20"
+},
+{
+"w": "well",
+"s": 472.07,
+"e": 472.35,
+"sec": "t20"
+},
+{
+"w": "lives",
+"s": 472.35,
+"e": 472.76,
+"sec": "t20"
+},
+{
+"w": "go",
+"s": 472.81,
+"e": 473.0,
+"sec": "t20"
+},
+{
+"w": "in",
+"s": 473.0,
+"e": 473.12,
+"sec": "t20"
+},
+{
+"w": "twenty-two",
+"s": 473.18,
+"e": 473.71,
+"sec": "t20"
+},
+{
+"w": "countries,",
+"s": 473.76,
+"e": 474.32,
+"sec": "t20"
+},
+{
+"w": "the",
+"s": 474.72,
+"e": 474.765,
+"sec": "t20"
+},
+{
+"w": "rich",
+"s": 474.77,
+"e": 475.09,
+"sec": "t20"
+},
+{
+"w": "ones",
+"s": 475.09,
+"e": 475.39,
+"sec": "t20"
+},
+{
+"w": "did",
+"s": 475.48,
+"e": 475.61,
+"sec": "t20"
+},
+{
+"w": "not",
+"s": 475.61,
+"e": 475.89,
+"sec": "t20"
+},
+{
+"w": "win.",
+"s": 475.93,
+"e": 476.36,
+"sec": "t20"
+},
+{
+"w": "Indonesia",
+"s": 476.93,
+"e": 477.54,
+"sec": "t20"
+},
+{
+"w": "came",
+"s": 477.54,
+"e": 477.81,
+"sec": "t20"
+},
+{
+"w": "first.",
+"s": 477.81,
+"e": 478.37,
+"sec": "t20"
+},
+{
+"w": "Japan",
+"s": 478.72,
+"e": 479.27,
+"sec": "t20"
+},
+{
+"w": "last.",
+"s": 479.27,
+"e": 479.84,
+"sec": "t20"
+},
+{
+"w": "So",
+"s": 480.46,
+"e": 480.65,
+"sec": "t20"
+},
+{
+"w": "why",
+"s": 480.65,
+"e": 481.0,
+"sec": "t20"
+},
+{
+"w": "should",
+"s": 481.0,
+"e": 481.21,
+"sec": "t20"
+},
+{
+"w": "one",
+"s": 481.21,
+"e": 481.58,
+"sec": "t20"
+},
+{
+"w": "company",
+"s": 481.58,
+"e": 482.05,
+"sec": "t20"
+},
+{
+"w": "in",
+"s": 482.05,
+"e": 482.15,
+"sec": "t20"
+},
+{
+"w": "Silicon",
+"s": 482.15,
+"e": 482.67,
+"sec": "t20"
+},
+{
+"w": "Valley",
+"s": 482.67,
+"e": 483.09,
+"sec": "t20"
+},
+{
+"w": "write",
+"s": 483.09,
+"e": 483.35,
+"sec": "t20"
+},
+{
+"w": "the",
+"s": 483.42,
+"e": 483.465,
+"sec": "t20"
+},
+{
+"w": "default",
+"s": 483.47,
+"e": 484.09,
+"sec": "t20"
+},
+{
+"w": "answer",
+"s": 484.09,
+"e": 484.45,
+"sec": "t20"
+},
+{
+"w": "for",
+"s": 484.45,
+"e": 484.71,
+"sec": "t20"
+},
+{
+"w": "everyone?",
+"s": 484.71,
+"e": 485.28,
+"sec": "t20"
+},
+{
+"w": "The",
+"s": 486.08,
+"e": 486.18,
+"sec": "t21"
+},
+{
+"w": "catch:",
+"s": 486.18,
+"e": 486.72,
+"sec": "t21"
+},
+{
+"w": "a",
+"s": 487.27,
+"e": 487.34,
+"sec": "t21"
+},
+{
+"w": "government",
+"s": 487.34,
+"e": 487.88,
+"sec": "t21"
+},
+{
+"w": "with",
+"s": 487.92,
+"e": 488.05,
+"sec": "t21"
+},
+{
+"w": "its",
+"s": 488.05,
+"e": 488.23,
+"sec": "t21"
+},
+{
+"w": "own",
+"s": 488.32,
+"e": 488.59,
+"sec": "t21"
+},
+{
+"w": "A.I.",
+"s": 488.59,
+"e": 489.16,
+"sec": "t21"
+},
+{
+"w": "can",
+"s": 489.24,
+"e": 489.41,
+"sec": "t21"
+},
+{
+"w": "use",
+"s": 489.41,
+"e": 489.71,
+"sec": "t21"
+},
+{
+"w": "it",
+"s": 489.71,
+"e": 489.83,
+"sec": "t21"
+},
+{
+"w": "to",
+"s": 489.88,
+"e": 489.94,
+"sec": "t21"
+},
+{
+"w": "control",
+"s": 489.94,
+"e": 490.42,
+"sec": "t21"
+},
+{
+"w": "its",
+"s": 490.42,
+"e": 490.58,
+"sec": "t21"
+},
+{
+"w": "people.",
+"s": 490.66,
+"e": 491.12,
+"sec": "t21"
+},
+{
+"w": "So",
+"s": 491.6,
+"e": 492.02,
+"sec": "t21"
+},
+{
+"w": "neither",
+"s": 492.06,
+"e": 492.41,
+"sec": "t21"
+},
+{
+"w": "company",
+"s": 492.41,
+"e": 493.01,
+"sec": "t21"
+},
+{
+"w": "nor",
+"s": 493.01,
+"e": 493.48,
+"sec": "t21"
+},
+{
+"w": "government",
+"s": 493.48,
+"e": 494.01,
+"sec": "t21"
+},
+{
+"w": "should",
+"s": 494.01,
+"e": 494.25,
+"sec": "t21"
+},
+{
+"w": "own",
+"s": 494.31,
+"e": 494.55,
+"sec": "t21"
+},
+{
+"w": "the",
+"s": 494.55,
+"e": 494.62,
+"sec": "t21"
+},
+{
+"w": "big",
+"s": 494.62,
+"e": 494.89,
+"sec": "t21"
+},
+{
+"w": "answers.",
+"s": 494.89,
+"e": 495.45,
+"sec": "t21"
+},
+{
+"w": "That",
+"s": 495.97,
+"e": 496.11,
+"sec": "t21"
+},
+{
+"w": "means",
+"s": 496.11,
+"e": 496.46,
+"sec": "t21"
+},
+{
+"w": "good",
+"s": 496.55,
+"e": 496.86,
+"sec": "t21"
+},
+{
+"w": "A.I.",
+"s": 496.86,
+"e": 497.25,
+"sec": "t21"
+},
+{
+"w": "in",
+"s": 497.25,
+"e": 497.5,
+"sec": "t21"
+},
+{
+"w": "every",
+"s": 497.63,
+"e": 497.95,
+"sec": "t21"
+},
+{
+"w": "language,",
+"s": 497.95,
+"e": 498.53,
+"sec": "t21"
+},
+{
+"w": "and",
+"s": 498.76,
+"e": 498.9,
+"sec": "t21"
+},
+{
+"w": "you",
+"s": 498.9,
+"e": 499.13,
+"sec": "t21"
+},
+{
+"w": "pick",
+"s": 499.2,
+"e": 499.44,
+"sec": "t21"
+},
+{
+"w": "which",
+"s": 499.48,
+"e": 499.64,
+"sec": "t21"
+},
+{
+"w": "one",
+"s": 499.64,
+"e": 499.82,
+"sec": "t21"
+},
+{
+"w": "you",
+"s": 499.82,
+"e": 499.97,
+"sec": "t21"
+},
+{
+"w": "ask.",
+"s": 499.97,
+"e": 500.36,
+"sec": "t21"
+},
+{
+"w": "And",
+"s": 500.89,
+"e": 500.99,
+"sec": "t21"
+},
+{
+"w": "if",
+"s": 500.99,
+"e": 501.12,
+"sec": "t21"
+},
+{
+"w": "all",
+"s": 501.12,
+"e": 501.39,
+"sec": "t21"
+},
+{
+"w": "four",
+"s": 501.39,
+"e": 501.77,
+"sec": "t21"
+},
+{
+"w": "hold,",
+"s": 501.77,
+"e": 502.3,
+"sec": "t21"
+},
+{
+"w": "who",
+"s": 502.66,
+"e": 502.83,
+"sec": "t21"
+},
+{
+"w": "loses?",
+"s": 502.83,
+"e": 503.32,
+"sec": "t21"
+},
+{
+"w": "Every",
+"s": 505.04,
+"e": 505.37,
+"sec": "t22"
+},
+{
+"w": "business",
+"s": 505.37,
+"e": 505.9,
+"sec": "t22"
+},
+{
+"w": "that",
+"s": 505.98,
+"e": 506.1,
+"sec": "t22"
+},
+{
+"w": "lives",
+"s": 506.1,
+"e": 506.47,
+"sec": "t22"
+},
+{
+"w": "on",
+"s": 506.47,
+"e": 506.57,
+"sec": "t22"
+},
+{
+"w": "your",
+"s": 506.57,
+"e": 506.77,
+"sec": "t22"
+},
+{
+"w": "attention:",
+"s": 506.77,
+"e": 507.35,
+"sec": "t22"
+},
+{
+"w": "an",
+"s": 507.91,
+"e": 508.05,
+"sec": "t22"
+},
+{
+"w": "hour",
+"s": 508.09,
+"e": 508.39,
+"sec": "t22"
+},
+{
+"w": "of",
+"s": 508.39,
+"e": 508.47,
+"sec": "t22"
+},
+{
+"w": "silence",
+"s": 508.47,
+"e": 509.26,
+"sec": "t22"
+},
+{
+"w": "earns",
+"s": 509.26,
+"e": 509.51,
+"sec": "t22"
+},
+{
+"w": "it",
+"s": 509.51,
+"e": 509.62,
+"sec": "t22"
+},
+{
+"w": "nothing.",
+"s": 509.67,
+"e": 510.23,
+"sec": "t22"
+},
+{
+"w": "And",
+"s": 510.75,
+"e": 510.9,
+"sec": "t22"
+},
+{
+"w": "you",
+"s": 510.9,
+"e": 511.09,
+"sec": "t22"
+},
+{
+"w": "pay",
+"s": 511.09,
+"e": 511.31,
+"sec": "t22"
+},
+{
+"w": "too:",
+"s": 511.31,
+"e": 511.74,
+"sec": "t22"
+},
+{
+"w": "being",
+"s": 512.2,
+"e": 512.51,
+"sec": "t22"
+},
+{
+"w": "answered",
+"s": 512.51,
+"e": 513.09,
+"sec": "t22"
+},
+{
+"w": "is",
+"s": 513.14,
+"e": 513.27,
+"sec": "t22"
+},
+{
+"w": "easier",
+"s": 513.41,
+"e": 513.86,
+"sec": "t22"
+},
+{
+"w": "than",
+"s": 513.86,
+"e": 514.03,
+"sec": "t22"
+},
+{
+"w": "searching.",
+"s": 514.03,
+"e": 514.64,
+"sec": "t22"
+},
+{
+"w": "The",
+"s": 515.08,
+"e": 515.18,
+"sec": "t22"
+},
+{
+"w": "good",
+"s": 515.18,
+"e": 515.43,
+"sec": "t22"
+},
+{
+"w": "Sunday",
+"s": 515.43,
+"e": 516.0,
+"sec": "t22"
+},
+{
+"w": "costs",
+"s": 516.0,
+"e": 516.59,
+"sec": "t22"
+},
+{
+"w": "comfort.",
+"s": 516.59,
+"e": 517.28,
+"sec": "t22"
+},
+{
+"w": "The",
+"s": 518.12,
+"e": 518.21,
+"sec": "t23"
+},
+{
+"w": "strongest",
+"s": 518.21,
+"e": 518.85,
+"sec": "t23"
+},
+{
+"w": "objection:",
+"s": 518.85,
+"e": 519.47,
+"sec": "t23"
+},
+{
+"w": "none",
+"s": 520.04,
+"e": 520.33,
+"sec": "t23"
+},
+{
+"w": "of",
+"s": 520.33,
+"e": 520.45,
+"sec": "t23"
+},
+{
+"w": "this",
+"s": 520.45,
+"e": 520.73,
+"sec": "t23"
+},
+{
+"w": "needs",
+"s": 520.73,
+"e": 521.05,
+"sec": "t23"
+},
+{
+"w": "the",
+"s": 521.09,
+"e": 521.135,
+"sec": "t23"
+},
+{
+"w": "word",
+"s": 521.14,
+"e": 521.43,
+"sec": "t23"
+},
+{
+"w": "spiritual.",
+"s": 521.43,
+"e": 522.26,
+"sec": "t23"
+},
+{
+"w": "Meaning",
+"s": 522.82,
+"e": 523.34,
+"sec": "t23"
+},
+{
+"w": "comes",
+"s": 523.34,
+"e": 523.68,
+"sec": "t23"
+},
+{
+"w": "from",
+"s": 523.68,
+"e": 523.86,
+"sec": "t23"
+},
+{
+"w": "the",
+"s": 523.86,
+"e": 523.93,
+"sec": "t23"
+},
+{
+"w": "people",
+"s": 523.93,
+"e": 524.34,
+"sec": "t23"
+},
+{
+"w": "you",
+"s": 524.34,
+"e": 524.52,
+"sec": "t23"
+},
+{
+"w": "love",
+"s": 524.52,
+"e": 524.99,
+"sec": "t23"
+},
+{
+"w": "and",
+"s": 525.07,
+"e": 525.2,
+"sec": "t23"
+},
+{
+"w": "the",
+"s": 525.2,
+"e": 525.26,
+"sec": "t23"
+},
+{
+"w": "work",
+"s": 525.26,
+"e": 525.64,
+"sec": "t23"
+},
+{
+"w": "of",
+"s": 525.64,
+"e": 525.76,
+"sec": "t23"
+},
+{
+"w": "your",
+"s": 525.76,
+"e": 525.9,
+"sec": "t23"
+},
+{
+"w": "hands.",
+"s": 525.9,
+"e": 526.45,
+"sec": "t23"
+},
+{
+"w": "Agreed.",
+"s": 527.26,
+"e": 527.77,
+"sec": "t24"
+},
+{
+"w": "Spirituality,",
+"s": 528.3,
+"e": 529.34,
+"sec": "t24"
+},
+{
+"w": "here,",
+"s": 529.34,
+"e": 529.91,
+"sec": "t24"
+},
+{
+"w": "never",
+"s": 530.22,
+"e": 530.62,
+"sec": "t24"
+},
+{
+"w": "meant",
+"s": 530.62,
+"e": 530.9,
+"sec": "t24"
+},
+{
+"w": "a",
+"s": 530.9,
+"e": 530.935,
+"sec": "t24"
+},
+{
+"w": "religion.",
+"s": 530.94,
+"e": 531.51,
+"sec": "t24"
+},
+{
+"w": "It",
+"s": 532.03,
+"e": 532.16,
+"sec": "t24"
+},
+{
+"w": "means",
+"s": 532.16,
+"e": 532.44,
+"sec": "t24"
+},
+{
+"w": "the",
+"s": 532.49,
+"e": 532.59,
+"sec": "t24"
+},
+{
+"w": "open",
+"s": 532.7,
+"e": 533.06,
+"sec": "t24"
+},
+{
+"w": "question.",
+"s": 533.06,
+"e": 533.64,
+"sec": "t24"
+},
+{
+"w": "For",
+"s": 534.27,
+"e": 534.4,
+"sec": "t24"
+},
+{
+"w": "many",
+"s": 534.4,
+"e": 534.69,
+"sec": "t24"
+},
+{
+"w": "believers,",
+"s": 534.69,
+"e": 535.27,
+"sec": "t24"
+},
+{
+"w": "it",
+"s": 535.39,
+"e": 535.49,
+"sec": "t24"
+},
+{
+"w": "isn't",
+"s": 535.49,
+"e": 535.71,
+"sec": "t24"
+},
+{
+"w": "even",
+"s": 535.71,
+"e": 535.98,
+"sec": "t24"
+},
+{
+"w": "open:",
+"s": 535.98,
+"e": 536.5,
+"sec": "t24"
+},
+{
+"w": "it",
+"s": 536.85,
+"e": 536.93,
+"sec": "t24"
+},
+{
+"w": "was",
+"s": 536.93,
+"e": 537.09,
+"sec": "t24"
+},
+{
+"w": "answered",
+"s": 537.09,
+"e": 537.51,
+"sec": "t24"
+},
+{
+"w": "long",
+"s": 537.51,
+"e": 537.8,
+"sec": "t24"
+},
+{
+"w": "ago.",
+"s": 537.8,
+"e": 538.19,
+"sec": "t24"
+},
+{
+"w": "For",
+"s": 538.83,
+"e": 538.97,
+"sec": "t24"
+},
+{
+"w": "them,",
+"s": 538.97,
+"e": 539.44,
+"sec": "t24"
+},
+{
+"w": "the",
+"s": 539.44,
+"e": 539.65,
+"sec": "t24"
+},
+{
+"w": "good",
+"s": 539.65,
+"e": 539.94,
+"sec": "t24"
+},
+{
+"w": "twenty",
+"s": 540.0,
+"e": 540.33,
+"sec": "t24"
+},
+{
+"w": "fifty",
+"s": 540.33,
+"e": 541.03,
+"sec": "t24"
+},
+{
+"w": "means",
+"s": 541.03,
+"e": 541.31,
+"sec": "t24"
+},
+{
+"w": "more",
+"s": 541.31,
+"e": 541.59,
+"sec": "t24"
+},
+{
+"w": "time",
+"s": 541.59,
+"e": 541.94,
+"sec": "t24"
+},
+{
+"w": "for",
+"s": 541.94,
+"e": 542.11,
+"sec": "t24"
+},
+{
+"w": "what",
+"s": 542.11,
+"e": 542.26,
+"sec": "t24"
+},
+{
+"w": "they",
+"s": 542.26,
+"e": 542.58,
+"sec": "t24"
+},
+{
+"w": "hold",
+"s": 542.58,
+"e": 542.87,
+"sec": "t24"
+},
+{
+"w": "sacred.",
+"s": 542.91,
+"e": 543.46,
+"sec": "t24"
+},
+{
+"w": "And",
+"s": 544.03,
+"e": 544.12,
+"sec": "t24"
+},
+{
+"w": "this",
+"s": 544.12,
+"e": 544.27,
+"sec": "t24"
+},
+{
+"w": "is",
+"s": 544.27,
+"e": 544.41,
+"sec": "t24"
+},
+{
+"w": "no",
+"s": 544.41,
+"e": 544.72,
+"sec": "t24"
+},
+{
+"w": "religious",
+"s": 544.72,
+"e": 545.14,
+"sec": "t24"
+},
+{
+"w": "revival.",
+"s": 545.14,
+"e": 545.73,
+"sec": "t24"
+},
+{
+"w": "In",
+"s": 546.42,
+"e": 546.56,
+"sec": "t24"
+},
+{
+"w": "France,",
+"s": 546.56,
+"e": 547.13,
+"sec": "t24"
+},
+{
+"w": "adult",
+"s": 547.27,
+"e": 547.6,
+"sec": "t24"
+},
+{
+"w": "baptisms",
+"s": 547.64,
+"e": 548.26,
+"sec": "t24"
+},
+{
+"w": "more",
+"s": 548.26,
+"e": 548.5,
+"sec": "t24"
+},
+{
+"w": "than",
+"s": 548.5,
+"e": 548.67,
+"sec": "t24"
+},
+{
+"w": "tripled",
+"s": 548.72,
+"e": 549.24,
+"sec": "t24"
+},
+{
+"w": "in",
+"s": 549.24,
+"e": 549.37,
+"sec": "t24"
+},
+{
+"w": "ten",
+"s": 549.37,
+"e": 549.64,
+"sec": "t24"
+},
+{
+"w": "years,",
+"s": 549.64,
+"e": 550.05,
+"sec": "t24"
+},
+{
+"w": "yet",
+"s": 550.46,
+"e": 550.59,
+"sec": "t24"
+},
+{
+"w": "few",
+"s": 550.59,
+"e": 551.02,
+"sec": "t24"
+},
+{
+"w": "go",
+"s": 551.02,
+"e": 551.18,
+"sec": "t24"
+},
+{
+"w": "to",
+"s": 551.18,
+"e": 551.29,
+"sec": "t24"
+},
+{
+"w": "Mass",
+"s": 551.29,
+"e": 551.63,
+"sec": "t24"
+},
+{
+"w": "each",
+"s": 551.63,
+"e": 551.83,
+"sec": "t24"
+},
+{
+"w": "week.",
+"s": 551.83,
+"e": 552.12,
+"sec": "t24"
+},
+{
+"w": "The",
+"s": 552.68,
+"e": 552.725,
+"sec": "t24"
+},
+{
+"w": "question",
+"s": 552.73,
+"e": 553.34,
+"sec": "t24"
+},
+{
+"w": "is",
+"s": 553.34,
+"e": 553.49,
+"sec": "t24"
+},
+{
+"w": "getting",
+"s": 553.55,
+"e": 553.8,
+"sec": "t24"
+},
+{
+"w": "louder.",
+"s": 553.8,
+"e": 554.22,
+"sec": "t24"
+},
+{
+"w": "Now",
+"s": 555.54,
+"e": 555.85,
+"sec": "t25"
+},
+{
+"w": "run",
+"s": 555.85,
+"e": 556.13,
+"sec": "t25"
+},
+{
+"w": "the",
+"s": 556.13,
+"e": 556.2,
+"sec": "t25"
+},
+{
+"w": "clock",
+"s": 556.2,
+"e": 556.49,
+"sec": "t25"
+},
+{
+"w": "forward.",
+"s": 556.49,
+"e": 557.04,
+"sec": "t25"
+},
+{
+"w": "Twenty",
+"s": 557.64,
+"e": 557.97,
+"sec": "t25"
+},
+{
+"w": "thirty:",
+"s": 557.97,
+"e": 558.46,
+"sec": "t25"
+},
+{
+"w": "Keynes's",
+"s": 559.2,
+"e": 559.69,
+"sec": "t25"
+},
+{
+"w": "deadline.",
+"s": 559.76,
+"e": 560.3,
+"sec": "t25"
+},
+{
+"w": "In",
+"s": 560.81,
+"e": 560.92,
+"sec": "t25"
+},
+{
+"w": "this",
+"s": 560.92,
+"e": 561.07,
+"sec": "t25"
+},
+{
+"w": "scenario,",
+"s": 561.07,
+"e": 561.72,
+"sec": "t25"
+},
+{
+"w": "every",
+"s": 561.91,
+"e": 562.32,
+"sec": "t25"
+},
+{
+"w": "A.I.",
+"s": 562.32,
+"e": 562.72,
+"sec": "t25"
+},
+{
+"w": "says",
+"s": 562.72,
+"e": 563.06,
+"sec": "t25"
+},
+{
+"w": "what",
+"s": 563.06,
+"e": 563.24,
+"sec": "t25"
+},
+{
+"w": "it",
+"s": 563.24,
+"e": 563.37,
+"sec": "t25"
+},
+{
+"w": "is,",
+"s": 563.37,
+"e": 563.76,
+"sec": "t25"
+},
+{
+"w": "and",
+"s": 563.97,
+"e": 564.1,
+"sec": "t25"
+},
+{
+"w": "crisis",
+"s": 564.16,
+"e": 564.59,
+"sec": "t25"
+},
+{
+"w": "protocols",
+"s": 564.59,
+"e": 565.26,
+"sec": "t25"
+},
+{
+"w": "are",
+"s": 565.31,
+"e": 565.45,
+"sec": "t25"
+},
+{
+"w": "as",
+"s": 565.45,
+"e": 565.51,
+"sec": "t25"
+},
+{
+"w": "standard",
+"s": 565.51,
+"e": 566.18,
+"sec": "t25"
+},
+{
+"w": "as",
+"s": 566.18,
+"e": 566.29,
+"sec": "t25"
+},
+{
+"w": "smoke",
+"s": 566.29,
+"e": 566.73,
+"sec": "t25"
+},
+{
+"w": "alarms.",
+"s": 566.73,
+"e": 567.2,
+"sec": "t25"
+},
+{
+"w": "Twenty",
+"s": 567.75,
+"e": 568.07,
+"sec": "t25"
+},
+{
+"w": "thirty-five.",
+"s": 568.07,
+"e": 568.87,
+"sec": "t25"
+},
+{
+"w": "Every",
+"s": 569.69,
+"e": 570.0,
+"sec": "t25"
+},
+{
+"w": "big",
+"s": 570.0,
+"e": 570.27,
+"sec": "t25"
+},
+{
+"w": "lab",
+"s": 570.27,
+"e": 570.59,
+"sec": "t25"
+},
+{
+"w": "has",
+"s": 570.59,
+"e": 570.82,
+"sec": "t25"
+},
+{
+"w": "a",
+"s": 570.82,
+"e": 570.855,
+"sec": "t25"
+},
+{
+"w": "public",
+"s": 570.86,
+"e": 571.3,
+"sec": "t25"
+},
+{
+"w": "council:",
+"s": 571.41,
+"e": 571.97,
+"sec": "t25"
+},
+{
+"w": "believers",
+"s": 572.34,
+"e": 572.9,
+"sec": "t25"
+},
+{
+"w": "and",
+"s": 572.97,
+"e": 573.17,
+"sec": "t25"
+},
+{
+"w": "non-believers,",
+"s": 573.17,
+"e": 573.95,
+"sec": "t25"
+},
+{
+"w": "no",
+"s": 574.24,
+"e": 574.47,
+"sec": "t25"
+},
+{
+"w": "secrecy.",
+"s": 574.47,
+"e": 575.1,
+"sec": "t25"
+},
+{
+"w": "Twenty",
+"s": 575.64,
+"e": 575.95,
+"sec": "t25"
+},
+{
+"w": "forty.",
+"s": 575.95,
+"e": 576.53,
+"sec": "t25"
+},
+{
+"w": "Every",
+"s": 577.34,
+"e": 577.65,
+"sec": "t25"
+},
+{
+"w": "city",
+"s": 577.65,
+"e": 578.1,
+"sec": "t25"
+},
+{
+"w": "has",
+"s": 578.1,
+"e": 578.31,
+"sec": "t25"
+},
+{
+"w": "places",
+"s": 578.4,
+"e": 578.82,
+"sec": "t25"
+},
+{
+"w": "built",
+"s": 578.93,
+"e": 579.08,
+"sec": "t25"
+},
+{
+"w": "for",
+"s": 579.12,
+"e": 579.27,
+"sec": "t25"
+},
+{
+"w": "silence,",
+"s": 579.27,
+"e": 580.06,
+"sec": "t25"
+},
+{
+"w": "and",
+"s": 580.31,
+"e": 580.49,
+"sec": "t25"
+},
+{
+"w": "good",
+"s": 580.54,
+"e": 580.7,
+"sec": "t25"
+},
+{
+"w": "A.I.",
+"s": 580.7,
+"e": 581.05,
+"sec": "t25"
+},
+{
+"w": "exists",
+"s": 581.05,
+"e": 581.62,
+"sec": "t25"
+},
+{
+"w": "in",
+"s": 581.62,
+"e": 581.75,
+"sec": "t25"
+},
+{
+"w": "every",
+"s": 581.75,
+"e": 582.22,
+"sec": "t25"
+},
+{
+"w": "major",
+"s": 582.22,
+"e": 582.56,
+"sec": "t25"
+},
+{
+"w": "language",
+"s": 582.56,
+"e": 583.06,
+"sec": "t25"
+},
+{
+"w": "and",
+"s": 583.11,
+"e": 583.23,
+"sec": "t25"
+},
+{
+"w": "tradition.",
+"s": 583.23,
+"e": 583.87,
+"sec": "t25"
+},
+{
+"w": "None",
+"s": 585.22,
+"e": 585.46,
+"sec": "t26"
+},
+{
+"w": "of",
+"s": 585.46,
+"e": 585.62,
+"sec": "t26"
+},
+{
+"w": "that",
+"s": 585.62,
+"e": 585.86,
+"sec": "t26"
+},
+{
+"w": "is",
+"s": 585.86,
+"e": 586.02,
+"sec": "t26"
+},
+{
+"w": "on",
+"s": 586.02,
+"e": 586.12,
+"sec": "t26"
+},
+{
+"w": "a",
+"s": 586.12,
+"e": 586.155,
+"sec": "t26"
+},
+{
+"w": "calendar.",
+"s": 586.16,
+"e": 586.88,
+"sec": "t26"
+},
+{
+"w": "This",
+"s": 587.37,
+"e": 587.65,
+"sec": "t26"
+},
+{
+"w": "is:",
+"s": 587.65,
+"e": 587.9,
+"sec": "t26"
+},
+{
+"w": "July",
+"s": 588.45,
+"e": 588.75,
+"sec": "t26"
+},
+{
+"w": "first,",
+"s": 588.75,
+"e": 589.34,
+"sec": "t26"
+},
+{
+"w": "twenty",
+"s": 589.49,
+"e": 589.74,
+"sec": "t26"
+},
+{
+"w": "twenty-seven.",
+"s": 589.74,
+"e": 590.45,
+"sec": "t26"
+},
+{
+"w": "The",
+"s": 590.93,
+"e": 591.0,
+"sec": "t26"
+},
+{
+"w": "first",
+"s": 591.0,
+"e": 591.36,
+"sec": "t26"
+},
+{
+"w": "reports",
+"s": 591.36,
+"e": 591.86,
+"sec": "t26"
+},
+{
+"w": "under",
+"s": 591.86,
+"e": 592.1,
+"sec": "t26"
+},
+{
+"w": "California's",
+"s": 592.1,
+"e": 592.88,
+"sec": "t26"
+},
+{
+"w": "law",
+"s": 592.88,
+"e": 593.15,
+"sec": "t26"
+},
+{
+"w": "come",
+"s": 593.15,
+"e": 593.52,
+"sec": "t26"
+},
+{
+"w": "due,",
+"s": 593.52,
+"e": 593.91,
+"sec": "t26"
+},
+{
+"w": "and",
+"s": 594.15,
+"e": 594.34,
+"sec": "t26"
+},
+{
+"w": "we",
+"s": 594.34,
+"e": 594.44,
+"sec": "t26"
+},
+{
+"w": "see",
+"s": 594.44,
+"e": 594.71,
+"sec": "t26"
+},
+{
+"w": "how",
+"s": 594.71,
+"e": 594.89,
+"sec": "t26"
+},
+{
+"w": "often",
+"s": 594.89,
+"e": 595.41,
+"sec": "t26"
+},
+{
+"w": "chatbots",
+"s": 595.41,
+"e": 595.99,
+"sec": "t26"
+},
+{
+"w": "referred",
+"s": 595.99,
+"e": 596.4,
+"sec": "t26"
+},
+{
+"w": "people",
+"s": 596.48,
+"e": 596.75,
+"sec": "t26"
+},
+{
+"w": "to",
+"s": 596.75,
+"e": 596.86,
+"sec": "t26"
+},
+{
+"w": "help.",
+"s": 596.86,
+"e": 597.36,
+"sec": "t26"
+},
+{
+"w": "Three",
+"s": 598.19,
+"e": 598.41,
+"sec": "t27"
+},
+{
+"w": "steps",
+"s": 598.41,
+"e": 598.91,
+"sec": "t27"
+},
+{
+"w": "need",
+"s": 598.91,
+"e": 599.19,
+"sec": "t27"
+},
+{
+"w": "no",
+"s": 599.19,
+"e": 599.78,
+"sec": "t27"
+},
+{
+"w": "law.",
+"s": 599.78,
+"e": 599.94,
+"sec": "t27"
+},
+{
+"w": "A",
+"s": 600.58,
+"e": 600.625,
+"sec": "t27"
+},
+{
+"w": "fifteen-minute",
+"s": 600.63,
+"e": 601.44,
+"sec": "t27"
+},
+{
+"w": "walk",
+"s": 601.44,
+"e": 601.77,
+"sec": "t27"
+},
+{
+"w": "each",
+"s": 601.87,
+"e": 602.11,
+"sec": "t27"
+},
+{
+"w": "week,",
+"s": 602.11,
+"e": 602.6,
+"sec": "t27"
+},
+{
+"w": "looking",
+"s": 602.99,
+"e": 603.27,
+"sec": "t27"
+},
+{
+"w": "for",
+"s": 603.27,
+"e": 603.37,
+"sec": "t27"
+},
+{
+"w": "something",
+"s": 603.37,
+"e": 603.9,
+"sec": "t27"
+},
+{
+"w": "bigger",
+"s": 603.9,
+"e": 604.25,
+"sec": "t27"
+},
+{
+"w": "than",
+"s": 604.25,
+"e": 604.46,
+"sec": "t27"
+},
+{
+"w": "you:",
+"s": 604.46,
+"e": 604.68,
+"sec": "t27"
+},
+{
+"w": "in",
+"s": 605.21,
+"e": 605.31,
+"sec": "t27"
+},
+{
+"w": "a",
+"s": 605.31,
+"e": 605.345,
+"sec": "t27"
+},
+{
+"w": "study",
+"s": 605.35,
+"e": 605.77,
+"sec": "t27"
+},
+{
+"w": "of",
+"s": 605.77,
+"e": 605.91,
+"sec": "t27"
+},
+{
+"w": "older",
+"s": 605.91,
+"e": 606.24,
+"sec": "t27"
+},
+{
+"w": "adults,",
+"s": 606.24,
+"e": 606.84,
+"sec": "t27"
+},
+{
+"w": "it",
+"s": 606.97,
+"e": 607.06,
+"sec": "t27"
+},
+{
+"w": "raised",
+"s": 607.06,
+"e": 607.42,
+"sec": "t27"
+},
+{
+"w": "joy",
+"s": 607.53,
+"e": 608.0,
+"sec": "t27"
+},
+{
+"w": "and",
+"s": 608.06,
+"e": 608.24,
+"sec": "t27"
+},
+{
+"w": "eased",
+"s": 608.35,
+"e": 608.65,
+"sec": "t27"
+},
+{
+"w": "distress.",
+"s": 608.76,
+"e": 609.41,
+"sec": "t27"
+},
+{
+"w": "One",
+"s": 610.1,
+"e": 610.34,
+"sec": "t27"
+},
+{
+"w": "day",
+"s": 610.34,
+"e": 610.5,
+"sec": "t27"
+},
+{
+"w": "a",
+"s": 610.5,
+"e": 610.545,
+"sec": "t27"
+},
+{
+"w": "week",
+"s": 610.55,
+"e": 610.96,
+"sec": "t27"
+},
+{
+"w": "without",
+"s": 610.96,
+"e": 611.35,
+"sec": "t27"
+},
+{
+"w": "a",
+"s": 611.35,
+"e": 611.375,
+"sec": "t27"
+},
+{
+"w": "screen,",
+"s": 611.38,
+"e": 612.0,
+"sec": "t27"
+},
+{
+"w": "to",
+"s": 612.32,
+"e": 612.38,
+"sec": "t27"
+},
+{
+"w": "guard",
+"s": 612.38,
+"e": 612.74,
+"sec": "t27"
+},
+{
+"w": "the",
+"s": 612.8,
+"e": 612.88,
+"sec": "t27"
+},
+{
+"w": "time.",
+"s": 612.88,
+"e": 613.38,
+"sec": "t27"
+},
+{
+"w": "And",
+"s": 613.97,
+"e": 614.07,
+"sec": "t27"
+},
+{
+"w": "when",
+"s": 614.07,
+"e": 614.24,
+"sec": "t27"
+},
+{
+"w": "the",
+"s": 614.24,
+"e": 614.31,
+"sec": "t27"
+},
+{
+"w": "big",
+"s": 614.31,
+"e": 614.6,
+"sec": "t27"
+},
+{
+"w": "question",
+"s": 614.66,
+"e": 615.11,
+"sec": "t27"
+},
+{
+"w": "comes,",
+"s": 615.11,
+"e": 615.59,
+"sec": "t27"
+},
+{
+"w": "take",
+"s": 615.86,
+"e": 616.08,
+"sec": "t27"
+},
+{
+"w": "it",
+"s": 616.08,
+"e": 616.16,
+"sec": "t27"
+},
+{
+"w": "to",
+"s": 616.23,
+"e": 616.36,
+"sec": "t27"
+},
+{
+"w": "a",
+"s": 616.36,
+"e": 616.395,
+"sec": "t27"
+},
+{
+"w": "person,",
+"s": 616.4,
+"e": 617.08,
+"sec": "t27"
+},
+{
+"w": "not",
+"s": 617.27,
+"e": 617.44,
+"sec": "t27"
+},
+{
+"w": "only",
+"s": 617.44,
+"e": 617.75,
+"sec": "t27"
+},
+{
+"w": "to",
+"s": 617.79,
+"e": 617.9,
+"sec": "t27"
+},
+{
+"w": "a",
+"s": 617.9,
+"e": 617.96,
+"sec": "t27"
+},
+{
+"w": "machine.",
+"s": 617.96,
+"e": 618.54,
+"sec": "t27"
+},
+{
+"w": "A",
+"s": 619.05,
+"e": 619.11,
+"sec": "t27"
+},
+{
+"w": "person",
+"s": 619.11,
+"e": 619.54,
+"sec": "t27"
+},
+{
+"w": "can",
+"s": 619.54,
+"e": 619.7,
+"sec": "t27"
+},
+{
+"w": "say,",
+"s": 619.7,
+"e": 620.06,
+"sec": "t27"
+},
+{
+"w": "\"I",
+"s": 620.39,
+"e": 620.52,
+"sec": "t27"
+},
+{
+"w": "don't",
+"s": 620.52,
+"e": 620.69,
+"sec": "t27"
+},
+{
+"w": "know",
+"s": 620.69,
+"e": 620.91,
+"sec": "t27"
+},
+{
+"w": "either.\"",
+"s": 620.91,
+"e": 621.26,
+"sec": "t27"
+},
+{
+"w": "Twenty",
+"s": 622.67,
+"e": 623.02,
+"sec": "t28"
+},
+{
+"w": "fifty.",
+"s": 623.02,
+"e": 623.62,
+"sec": "t28"
+},
+{
+"w": "Sunday",
+"s": 624.29,
+"e": 624.73,
+"sec": "t28"
+},
+{
+"w": "again.",
+"s": 624.73,
+"e": 625.16,
+"sec": "t28"
+},
+{
+"w": "The",
+"s": 625.6,
+"e": 625.67,
+"sec": "t28"
+},
+{
+"w": "question",
+"s": 625.67,
+"e": 626.13,
+"sec": "t28"
+},
+{
+"w": "is",
+"s": 626.13,
+"e": 626.28,
+"sec": "t28"
+},
+{
+"w": "back",
+"s": 626.28,
+"e": 626.62,
+"sec": "t28"
+},
+{
+"w": "with",
+"s": 626.62,
+"e": 626.77,
+"sec": "t28"
+},
+{
+"w": "you,",
+"s": 626.77,
+"e": 627.02,
+"sec": "t28"
+},
+{
+"w": "and",
+"s": 627.26,
+"e": 627.38,
+"sec": "t28"
+},
+{
+"w": "your",
+"s": 627.38,
+"e": 627.52,
+"sec": "t28"
+},
+{
+"w": "granddaughter",
+"s": 627.52,
+"e": 628.18,
+"sec": "t28"
+},
+{
+"w": "is",
+"s": 628.18,
+"e": 628.29,
+"sec": "t28"
+},
+{
+"w": "still",
+"s": 628.29,
+"e": 628.68,
+"sec": "t28"
+},
+{
+"w": "waiting.",
+"s": 628.68,
+"e": 629.2,
+"sec": "t28"
+},
+{
+"w": "You",
+"s": 629.86,
+"e": 629.94,
+"sec": "t28"
+},
+{
+"w": "don't",
+"s": 629.94,
+"e": 630.24,
+"sec": "t28"
+},
+{
+"w": "answer",
+"s": 630.24,
+"e": 630.66,
+"sec": "t28"
+},
+{
+"w": "at",
+"s": 630.66,
+"e": 630.72,
+"sec": "t28"
+},
+{
+"w": "breakfast.",
+"s": 630.78,
+"e": 631.36,
+"sec": "t28"
+},
+{
+"w": "That",
+"s": 631.92,
+"e": 632.1,
+"sec": "t28"
+},
+{
+"w": "night,",
+"s": 632.1,
+"e": 632.51,
+"sec": "t28"
+},
+{
+"w": "you",
+"s": 632.7,
+"e": 632.79,
+"sec": "t28"
+},
+{
+"w": "take",
+"s": 632.79,
+"e": 633.07,
+"sec": "t28"
+},
+{
+"w": "her",
+"s": 633.07,
+"e": 633.24,
+"sec": "t28"
+},
+{
+"w": "up",
+"s": 633.24,
+"e": 633.31,
+"sec": "t28"
+},
+{
+"w": "the",
+"s": 633.35,
+"e": 633.45,
+"sec": "t28"
+},
+{
+"w": "hill.",
+"s": 633.45,
+"e": 633.81,
+"sec": "t28"
+},
+{
+"w": "The",
+"s": 634.33,
+"e": 634.39,
+"sec": "t28"
+},
+{
+"w": "town",
+"s": 634.39,
+"e": 634.81,
+"sec": "t28"
+},
+{
+"w": "has",
+"s": 634.81,
+"e": 635.01,
+"sec": "t28"
+},
+{
+"w": "dimmed",
+"s": 635.11,
+"e": 635.42,
+"sec": "t28"
+},
+{
+"w": "its",
+"s": 635.42,
+"e": 635.64,
+"sec": "t28"
+},
+{
+"w": "lights.",
+"s": 635.64,
+"e": 636.24,
+"sec": "t28"
+},
+{
+"w": "The",
+"s": 636.52,
+"e": 636.565,
+"sec": "t28"
+},
+{
+"w": "stars",
+"s": 636.57,
+"e": 637.18,
+"sec": "t28"
+},
+{
+"w": "are",
+"s": 637.18,
+"e": 637.205,
+"sec": "t28"
+},
+{
+"w": "back.",
+"s": 637.21,
+"e": 637.66,
+"sec": "t28"
+},
+{
+"w": "Maybe",
+"s": 638.28,
+"e": 638.6,
+"sec": "t28"
+},
+{
+"w": "you",
+"s": 638.6,
+"e": 638.79,
+"sec": "t28"
+},
+{
+"w": "give",
+"s": 638.79,
+"e": 639.03,
+"sec": "t28"
+},
+{
+"w": "her",
+"s": 639.03,
+"e": 639.13,
+"sec": "t28"
+},
+{
+"w": "the",
+"s": 639.13,
+"e": 639.31,
+"sec": "t28"
+},
+{
+"w": "answer",
+"s": 639.31,
+"e": 639.68,
+"sec": "t28"
+},
+{
+"w": "your",
+"s": 639.68,
+"e": 639.88,
+"sec": "t28"
+},
+{
+"w": "faith",
+"s": 639.88,
+"e": 640.31,
+"sec": "t28"
+},
+{
+"w": "gave",
+"s": 640.31,
+"e": 640.63,
+"sec": "t28"
+},
+{
+"w": "you.",
+"s": 640.63,
+"e": 640.86,
+"sec": "t28"
+},
+{
+"w": "Maybe",
+"s": 641.33,
+"e": 641.61,
+"sec": "t28"
+},
+{
+"w": "your",
+"s": 641.61,
+"e": 641.76,
+"sec": "t28"
+},
+{
+"w": "doubt.",
+"s": 641.76,
+"e": 642.24,
+"sec": "t28"
+},
+{
+"w": "Maybe",
+"s": 642.69,
+"e": 642.98,
+"sec": "t28"
+},
+{
+"w": "you",
+"s": 642.98,
+"e": 643.12,
+"sec": "t28"
+},
+{
+"w": "just",
+"s": 643.12,
+"e": 643.39,
+"sec": "t28"
+},
+{
+"w": "ask:",
+"s": 643.39,
+"e": 643.77,
+"sec": "t28"
+},
+{
+"w": "\"What",
+"s": 644.21,
+"e": 644.35,
+"sec": "t28"
+},
+{
+"w": "do",
+"s": 644.35,
+"e": 644.45,
+"sec": "t28"
+},
+{
+"w": "you",
+"s": 644.45,
+"e": 644.61,
+"sec": "t28"
+},
+{
+"w": "think?\"",
+"s": 644.61,
+"e": 645.0,
+"sec": "t28"
+},
+{
+"w": "A.I.",
+"s": 646.67,
+"e": 647.17,
+"sec": "t29"
+},
+{
+"w": "can",
+"s": 647.17,
+"e": 647.35,
+"sec": "t29"
+},
+{
+"w": "take",
+"s": 647.35,
+"e": 647.61,
+"sec": "t29"
+},
+{
+"w": "our",
+"s": 647.61,
+"e": 647.7,
+"sec": "t29"
+},
+{
+"w": "work.",
+"s": 647.7,
+"e": 648.22,
+"sec": "t29"
+},
+{
+"w": "It",
+"s": 648.57,
+"e": 648.67,
+"sec": "t29"
+},
+{
+"w": "must",
+"s": 648.67,
+"e": 648.93,
+"sec": "t29"
+},
+{
+"w": "not",
+"s": 648.93,
+"e": 649.22,
+"sec": "t29"
+},
+{
+"w": "take",
+"s": 649.35,
+"e": 649.58,
+"sec": "t29"
+},
+{
+"w": "our",
+"s": 649.58,
+"e": 649.7,
+"sec": "t29"
+},
+{
+"w": "question.",
+"s": 649.7,
+"e": 650.34,
+"sec": "t29"
+},
+{
+"w": "That",
+"s": 651.44,
+"e": 651.68,
+"sec": "t29"
+},
+{
+"w": "one",
+"s": 651.68,
+"e": 651.93,
+"sec": "t29"
+},
+{
+"w": "was",
+"s": 651.93,
+"e": 652.1,
+"sec": "t29"
+},
+{
+"w": "always",
+"s": 652.22,
+"e": 652.68,
+"sec": "t29"
+},
+{
+"w": "yours.",
+"s": 652.68,
+"e": 653.11,
+"sec": "t29"
+},
+{
+"w": "This",
+"s": 653.94,
+"e": 654.19,
+"sec": "t30"
+},
+{
+"w": "channel",
+"s": 654.19,
+"e": 654.54,
+"sec": "t30"
+},
+{
+"w": "exists",
+"s": 654.54,
+"e": 655.21,
+"sec": "t30"
+},
+{
+"w": "so",
+"s": 655.21,
+"e": 655.39,
+"sec": "t30"
+},
+{
+"w": "that",
+"s": 655.39,
+"e": 655.52,
+"sec": "t30"
+},
+{
+"w": "superintelligence",
+"s": 655.58,
+"e": 656.63,
+"sec": "t30"
+},
+{
+"w": "goes",
+"s": 656.69,
+"e": 656.94,
+"sec": "t30"
+},
+{
+"w": "well",
+"s": 656.94,
+"e": 657.28,
+"sec": "t30"
+},
+{
+"w": "for",
+"s": 657.28,
+"e": 657.54,
+"sec": "t30"
+},
+{
+"w": "all",
+"s": 657.67,
+"e": 657.88,
+"sec": "t30"
+},
+{
+"w": "of",
+"s": 657.88,
+"e": 658.02,
+"sec": "t30"
+},
+{
+"w": "us.",
+"s": 658.02,
+"e": 658.28,
+"sec": "t30"
+},
+{
+"w": "Want",
+"s": 658.73,
+"e": 658.9,
+"sec": "t30"
+},
+{
+"w": "that",
+"s": 658.94,
+"e": 659.06,
+"sec": "t30"
+},
+{
+"w": "too?",
+"s": 659.13,
+"e": 659.42,
+"sec": "t30"
+},
+{
+"w": "Then",
+"s": 659.83,
+"e": 659.96,
+"sec": "t30"
+},
+{
+"w": "subscribe.",
+"s": 659.96,
+"e": 660.53,
+"sec": "t30"
+},
+{
+"w": "Want",
+"s": 661.35,
+"e": 661.55,
+"sec": "t31"
+},
+{
+"w": "to",
+"s": 661.55,
+"e": 661.63,
+"sec": "t31"
+},
+{
+"w": "learn",
+"s": 661.63,
+"e": 661.89,
+"sec": "t31"
+},
+{
+"w": "how",
+"s": 661.89,
+"e": 662.08,
+"sec": "t31"
+},
+{
+"w": "films",
+"s": 662.08,
+"e": 662.5,
+"sec": "t31"
+},
+{
+"w": "like",
+"s": 662.5,
+"e": 662.66,
+"sec": "t31"
+},
+{
+"w": "this",
+"s": 662.66,
+"e": 662.89,
+"sec": "t31"
+},
+{
+"w": "are",
+"s": 662.89,
+"e": 662.97,
+"sec": "t31"
+},
+{
+"w": "made?",
+"s": 662.97,
+"e": 663.34,
+"sec": "t31"
+},
+{
+"w": "I",
+"s": 663.88,
+"e": 663.95,
+"sec": "t31"
+},
+{
+"w": "will",
+"s": 663.95,
+"e": 664.1,
+"sec": "t31"
+},
+{
+"w": "share",
+"s": 664.1,
+"e": 664.35,
+"sec": "t31"
+},
+{
+"w": "my",
+"s": 664.35,
+"e": 664.47,
+"sec": "t31"
+},
+{
+"w": "knowledge",
+"s": 664.47,
+"e": 664.89,
+"sec": "t31"
+},
+{
+"w": "soon.",
+"s": 664.89,
+"e": 665.32,
+"sec": "t31"
+},
+{
+"w": "The",
+"s": 665.73,
+"e": 665.775,
+"sec": "t31"
+},
+{
+"w": "waitlist",
+"s": 665.78,
+"e": 666.31,
+"sec": "t31"
+},
+{
+"w": "is",
+"s": 666.31,
+"e": 666.48,
+"sec": "t31"
+},
+{
+"w": "in",
+"s": 666.48,
+"e": 666.56,
+"sec": "t31"
+},
+{
+"w": "the",
+"s": 666.56,
+"e": 666.63,
+"sec": "t31"
+},
+{
+"w": "pinned",
+"s": 666.63,
+"e": 666.96,
+"sec": "t31"
+},
+{
+"w": "comment.",
+"s": 666.96,
+"e": 667.59,
+"sec": "t31"
+},
+{
+"w": "On",
+"s": 668.36,
+"e": 668.55,
+"sec": "t32"
+},
+{
+"w": "the",
+"s": 668.55,
+"e": 668.63,
+"sec": "t32"
+},
+{
+"w": "hill,",
+"s": 668.63,
+"e": 669.13,
+"sec": "t32"
+},
+{
+"w": "your",
+"s": 669.29,
+"e": 669.47,
+"sec": "t32"
+},
+{
+"w": "granddaughter",
+"s": 669.47,
+"e": 670.16,
+"sec": "t32"
+},
+{
+"w": "looks",
+"s": 670.16,
+"e": 670.49,
+"sec": "t32"
+},
+{
+"w": "up",
+"s": 670.49,
+"e": 670.59,
+"sec": "t32"
+},
+{
+"w": "for",
+"s": 670.69,
+"e": 670.86,
+"sec": "t32"
+},
+{
+"w": "a",
+"s": 670.86,
+"e": 670.885,
+"sec": "t32"
+},
+{
+"w": "long",
+"s": 670.89,
+"e": 671.37,
+"sec": "t32"
+},
+{
+"w": "time.",
+"s": 671.37,
+"e": 671.87,
+"sec": "t32"
+},
+{
+"w": "Then",
+"s": 672.56,
+"e": 672.82,
+"sec": "t32"
+},
+{
+"w": "she",
+"s": 672.82,
+"e": 673.02,
+"sec": "t32"
+},
+{
+"w": "takes",
+"s": 673.06,
+"e": 673.31,
+"sec": "t32"
+},
+{
+"w": "a",
+"s": 673.31,
+"e": 673.345,
+"sec": "t32"
+},
+{
+"w": "breath,",
+"s": 673.35,
+"e": 674.08,
+"sec": "t32"
+},
+{
+"w": "and",
+"s": 674.08,
+"e": 674.23,
+"sec": "t32"
+},
+{
+"w": "begins",
+"s": 674.23,
+"e": 674.62,
+"sec": "t32"
+},
+{
+"w": "to",
+"s": 674.62,
+"e": 674.8,
+"sec": "t32"
+},
+{
+"w": "answer.",
+"s": 674.8,
+"e": 675.3,
+"sec": "t32"
+}
+]
+}
