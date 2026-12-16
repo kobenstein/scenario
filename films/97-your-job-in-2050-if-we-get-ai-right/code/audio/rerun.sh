@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Film 97 · ONE command to rebuild the audio with the real interview clips (or with silent placeholders):
-#   bash rerun.sh CLIPDIR      CLIPDIR holds C3.mp4 C1.mp4 C6.mp4 C5.mp4 (branch f97-clips: films/97-your-job-in-2050-if-we-get-ai-right/clips/)
+#   bash rerun.sh CLIPDIR      CLIPDIR holds C3.mp4 C1.mp4 C6.mp4 C5.mp4 (local only, e.g. /tmp/claude-0/f97/clips: never in git, the repo is public)
 #   bash rerun.sh none         placeholder mode: silent slots of C3 6.3 s · C1 8.0 s · C6 5.3 s · C5 9.0 s (build_vo.py CLIP_DUR)
 # script check (make_segments.py: a changed sentence = a new key = only that take is missing) -> cut clip sound (clips_wav.py: auto trim to the voiced span,
 # the slot takes the clip's own length) -> timeline (build_vo.py -> timing.json, slots.json, vo_master.wav; everything after a slot moves: mid-rolls,

@@ -43,7 +43,7 @@ for cid, c in CFG.items():
     assert all(len(l) <= 34 for _, l in cues), cid
     out.append({'id': cid, 'kind': 'clip', 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],
-                'transcript': c.get('transcript') or ' '.join(c['cues']), 'in': s['start'], 'out': s['end'], 'ampel': c.get('ampel'), 'einordnung': c.get('einordnung'), 'burned': False, 'offset': 0, 'fade_in': 0.01, 'fade_out': 0.06, 'gain_db': 0, 'cues': cues, 'cue_end': round(v1 + .2, 2)})
+                'transcript': c.get('transcript') or ' '.join(c['cues']), 'in': s['start'], 'out': s['end'], 'ampel': c.get('ampel'), 'einordnung': c.get('einordnung'), 'burned': False, 'offset': 0, 'fade_in': 0.01, 'fade_out': 0.06, 'gain_db': 0, 'cues': cues, 'cue_end': round(v1 + .2, 2), **({'sub_raise_until': c['sub_raise_until']} if c.get('sub_raise_until') else {})})
 json.dump({'_comment': 'Film 97 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].',
            'clips': out}, open(A + 'clips.json', 'w'), indent=1, ensure_ascii=False)
 print('clips.json:', [(c['id'], c['slot_start'], c['dur'], 'PLACEHOLDER' if c['placeholder'] else 'real') for c in out])

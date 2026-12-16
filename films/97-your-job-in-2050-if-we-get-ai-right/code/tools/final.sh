@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Film 97 · FINAL: real interview clips in -> master out. ONE command, re-runnable (port of film 95's tools/final.sh):
 #   tools/final.sh CLIPDIR [OUT.mp4]
-#   CLIPDIR = folder with C3.mp4 (Schor) · C1.mp4 (Acemoglu) · C6.mp4 (Crabtree-Ireland) · C5.mp4 (Sandel) (branch f97-clips: films/97-your-job-in-2050-if-we-get-ai-right/clips/).
+#   CLIPDIR = folder with C3.mp4 (Schor) · C1.mp4 (Acemoglu) · C6.mp4 (Crabtree-Ireland) · C5.mp4 (Sandel) (local only, e.g. /tmp/claude-0/f97/clips: never in git, the repo is public).
 #             clips_wav.py trims each to its voiced span; the slot takes the clip's own length and everything after it moves (audio/timing.json).
 #   CLIPDIR = none -> placeholder master (silent slots C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s, placeholder plates; the audio is rebuilt in placeholder mode).
 #   OUT default: /tmp/claude-0/f97/out/f97-master.mp4 (with clips) · /tmp/claude-0/f97/out/f97-master-placeholder.mp4 (none)
@@ -33,8 +33,13 @@ for id in C3 C1 C6 C5; do
   read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
   src="$CLIPDIR/$file"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}.* "$CLIPDIR"/${id}[-_]*.mp4 2>/dev/null | grep -v wide | head -1)
   mkdir -p "$F97CLIPS/$id"
-  ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 "$F97CLIPS/$id/f%05d.jpg"
-  echo "$id frames: $(ls "$F97CLIPS/$id" | wc -l) (slot $(python3 -c "import json;print([c['dur'] for c in json.load(open('$CODE/audio/timing.json'))['slots'] if c['id']=='$id'][0])") s)"; got=1
+  IFS=x read -r vw vh < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$src")
+  if [ "$vh" -gt "$vw" ]; then   # a vertical source (C1): frames at their own size + a tiny blurred copy b#####.jpg; scenes/clips97.mjs PIC.crop picks the part shown (above its burned-in captions) and lays it on the night ground over that soft fill
+    ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -filter_complex "[0:v]fps=30,split[p][f];[f]scale=108:192,gblur=sigma=3[fo]" -map "[p]" -q:v 2 "$F97CLIPS/$id/f%05d.jpg" -map "[fo]" -q:v 3 "$F97CLIPS/$id/b%05d.jpg"
+  else
+    ffmpeg -v error -y -ss "$a" -t "$(python3 -c "print($b-$a)")" -i "$src" -an -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 "$F97CLIPS/$id/f%05d.jpg"
+  fi
+  echo "$id frames: $(ls "$F97CLIPS/$id" | grep -c "^f") (slot $(python3 -c "import json;print([c['dur'] for c in json.load(open('$CODE/audio/timing.json'))['slots'] if c['id']=='$id'][0])") s)"; got=1
 done
 ASS="$F97W/out/subtitles.ass"; AUDIO="$F97W/out/mix.wav"; AC=(-c:a aac -b:a 256k -ar 48000)
 [ -f "$ASS" ] && [ -f "$AUDIO" ] || { echo "no audio run in $F97W/out (run without SKIP_AUDIO)"; exit 1; }
@@ -45,7 +50,7 @@ import re, subprocess, sys
 import numpy as np
 raw, mst, ass, od, off, wa, wb = sys.argv[1:8]; off, wa, wb = float(off), float(wa), float(wb)
 ts = lambda s: (lambda h, m, x: int(h) * 3600 + int(m) * 60 + float(x))(*s.split(':'))
-cues = [(ts(m[0]), ts(m[1])) for m in re.findall(r'^Dialogue: [^,]*,([^,]+),([^,]+),', open(ass, encoding='utf-8').read(), re.M)]
+cues = [(ts(m[0]), ts(m[1])) for m in re.findall(r'^Dialogue: [^,]*,([^,]+),([^,]+),[^,]*,[^,]*,[^,]*,[^,]*,([^,]*),', open(ass, encoding='utf-8').read(), re.M) if int(m[2] or 0) == 0]   # lifted cues (MarginV > 0: above a clip's own lower third, C5) sit above the band on purpose
 cues = [c for c in cues if c[1] - c[0] > 1.2 and c[0] >= wa and c[1] <= wb]
 if len(cues) < 3: print('subtitle check: fewer than 3 cues in the window'); sys.exit(0 if cues else 1)
 picks = [cues[len(cues) // 20], cues[len(cues) // 2], cues[-3]] if len(cues) > 20 else [cues[0], cues[len(cues) // 2], cues[-1]]

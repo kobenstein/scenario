@@ -1,29 +1,29 @@
 {
- "duration": 641.55,
+ "duration": 640.515,
  "end_screen": {
-  "start": 626.55,
+  "start": 625.515,
   "dur": 15.0,
-  "end": 641.55,
+  "end": 640.515,
   "call": "t46",
-  "call_start": 594.38,
-  "call_end": 603.23,
+  "call_start": 593.345,
+  "call_end": 602.195,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t17": {
    "n": 1,
-   "start": 221.26,
-   "end": 230.27,
-   "subscribe_start": 229.43,
-   "subscribe_end": 230.27
+   "start": 221.232,
+   "end": 230.242,
+   "subscribe_start": 229.402,
+   "subscribe_end": 230.242
   },
   "t46": {
    "n": 2,
-   "start": 594.38,
-   "end": 603.23,
-   "subscribe_start": 602.37,
-   "subscribe_end": 603.23
+   "start": 593.345,
+   "end": 602.195,
+   "subscribe_start": 601.335,
+   "subscribe_end": 602.195
   }
  },
  "slots": [
@@ -32,52 +32,64 @@
    "kind": "clip",
    "sec": "3",
    "start": 164.12,
-   "end": 170.42,
-   "dur": 6.3,
+   "end": 170.392,
+   "dur": 6.272,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Juliet Schor",
    "source": "No Small Endeavor, 2025-06-24 (rQSQHabx9EE 00:46:41.6-00:46:47.9)",
-   "quote": "And it turns out that the larger the worktime reduction, the bigger the well-being increase."
+   "quote": "And it turns out that the larger the worktime reduction, the bigger the well-being increase.",
+   "file": "C3.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 6.272
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "5",
-   "start": 313.69,
-   "end": 321.69,
-   "dur": 8.0,
+   "start": 313.662,
+   "end": 320.862,
+   "dur": 7.2,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Daron Acemoglu",
    "source": "MIT Stone Center on Inequality & Shaping Work, 2026-06-11 (09RhZ_X8G14 00:00:51.9-00:00:59.9)",
-   "quote": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model."
+   "quote": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model.",
+   "file": "C1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 7.2
   },
   {
    "id": "C6",
    "kind": "clip",
    "sec": "5",
-   "start": 373.3,
-   "end": 378.6,
-   "dur": 5.3,
+   "start": 372.472,
+   "end": 377.485,
+   "dur": 5.013,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Duncan Crabtree-Ireland",
    "source": "SAG-AFTRA, 2026-06-15 (KXVtdOq-WWk 00:12:12.7-00:12:18.0)",
-   "quote": "And when workers have power, technology can be governed differently."
+   "quote": "And when workers have power, technology can be governed differently.",
+   "file": "C6.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 5.013
   },
   {
    "id": "C5",
    "kind": "clip",
    "sec": "7",
-   "start": 452.5,
-   "end": 461.5,
-   "dur": 9.0,
+   "start": 451.385,
+   "end": 460.465,
+   "dur": 9.08,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Michael Sandel",
    "source": "LSE School of Public Policy, 2020-09-11 (wQ7ZRuE3CH4 00:00:01.3-00:00:10.3)",
-   "quote": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work."
+   "quote": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work.",
+   "file": "C5.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 9.08
   }
  ],
  "clips": [
@@ -86,31 +98,31 @@
    "kind": "clip",
    "sec": "3",
    "start": 164.12,
-   "end": 170.42,
+   "end": 170.392,
    "under": false
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "5",
-   "start": 313.69,
-   "end": 321.69,
+   "start": 313.662,
+   "end": 320.862,
    "under": false
   },
   {
    "id": "C6",
    "kind": "clip",
    "sec": "5",
-   "start": 373.3,
-   "end": 378.6,
+   "start": 372.472,
+   "end": 377.485,
    "under": false
   },
   {
    "id": "C5",
    "kind": "clip",
    "sec": "7",
-   "start": 452.5,
-   "end": 461.5,
+   "start": 451.385,
+   "end": 460.465,
    "under": false
   }
  ]

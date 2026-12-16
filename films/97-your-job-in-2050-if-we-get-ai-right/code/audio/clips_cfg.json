@@ -1,5 +1,5 @@
 {
- "_comment": "Film 97 clip cuts. The cuts are made outside this repo and land as <CLIPDIR>/C3.mp4, C1.mp4, C6.mp4, C5.mp4 (branch f97-clips: films/97-your-job-in-2050-if-we-get-ai-right/clips/). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: audio/build_vo.py CLIP_DUR (C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s = skript/clips.json duration_s). transcript = the speaker's exact words (skript/clips.json); cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. lower_third / role / src feed the picture.",
+ "_comment": "Film 97 clip cuts. The cuts are made outside this repo and land as <CLIPDIR>/C3.mp4, C1.mp4, C6.mp4, C5.mp4 (local only, e.g. /tmp/claude-0/f97/clips: never in git, the repo is public). in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: audio/build_vo.py CLIP_DUR (C3 6.3 · C1 8.0 · C6 5.3 · C5 9.0 s = skript/clips.json duration_s). transcript = the speaker's exact words (skript/clips.json); cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. lower_third / role / src feed the picture.",
  "C3": {
   "ampel": "gelb",
   "einordnung": "Juliet Schor, who co-led the research, found a pattern.",
@@ -56,6 +56,14 @@
    "isn't part of",
    "their business model"
   ],
+  "starts": [
+   0.08,
+   2.05,
+   3.45,
+   5.82,
+   6.56
+  ],
+  "starts_note": "measured 16.12. on the real cut (pocketsphinx forced alignment fails on this quiet phone recording): word onsets from the 10-ms energy envelope + free decoding + the clip's own burned-in caption changes (that 1.43 · to workers 2.60 · which 3.33 · a long journey 4.50 · of their 6.40 s)",
   "source": "MIT Stone Center on Inequality & Shaping Work, 2026-06-11 (09RhZ_X8G14 00:00:51.9-00:00:59.9)",
   "url": "https://www.youtube.com/watch?v=09RhZ_X8G14&t=51",
   "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE",
@@ -118,6 +126,8 @@
    "to put a greater focus",
    "on the dignity of work"
   ],
+  "sub_raise_until": 5.3,
+  "sub_raise_note": "the cut carries LSE's own lower third (PROFESSOR MICHAEL SANDEL, HARVARD) at y 870-1012: in at 0.13 s, out by 5.3 s (fades from 4.3 s): cues starting before 5.3 s are lifted above it (subs.py MarginV 64 = text bottom at y ~840); the picture shows no second name card (scenes/clips97.mjs PIC)",
   "source": "LSE School of Public Policy, 2020-09-11 (wQ7ZRuE3CH4 00:00:01.3-00:00:10.3)",
   "url": "https://www.youtube.com/watch?v=wQ7ZRuE3CH4",
   "lower_third": "MICHAEL SANDEL · POLITICAL PHILOSOPHER, HARVARD · ORIGINAL FOOTAGE",

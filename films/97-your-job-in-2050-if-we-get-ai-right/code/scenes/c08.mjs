@@ -342,7 +342,7 @@ export default async function c08(Tm, R) {
   tt.none = R['P.01']; tt.free = G('free', tt.none); tt.proven = G('proven everywhere', tt.free); tt.trials = G('trials so far', tt.proven); tt.volunt = G('volunteered', tt.trials);
   tt.t32 = G('Thirty-two hours', R['P.02'] - .3); tt.quarter = G('quarter more', tt.t32); tt.whereAI = G('Where A.I.', R['P.03'] - .3); tt.owners = G('owners give up', tt.whereAI);
   tt.profit = G('profit', tt.owners); tt.retr = G('Retraining pay', R['P.04'] - .3); tt.pubmoney = G('public money', tt.retr); tt.asay = G('A say slows', R['P.05'] - .3);
-  tt.slows = G('slows', tt.asay); tt.floor = G('floor needs', R['P.06'] - .3); tt.share = G('a share', tt.floor); tt.voters = G('voters agree', tt.share);
+  tt.slows = G('slows', tt.asay); tt.floor = G('floor needs', R['P.06'] - .3); tt.share = G('a public share', tt.floor); tt.voters = G('voters to agree', tt.share);   // VO re-rendered 16.12. (faktencheck 15.12.)
   tt.asks = G('asks something', R['P.07'] - .3); tt.ofyou = G('of you', tt.asks); tt.speak = G('speak up', tt.ofyou); tt.together = G('together with', tt.speak);
   tt.learn = G('learn something', tt.together); tt.fifties = G('fifties', tt.learn);
   const plan = receiptPlan(tt);

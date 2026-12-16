@@ -19,13 +19,16 @@ Engine = film #95's (Canvas 2D via @napi-rs/canvas, every frame a pure function 
   see the header of `film.mjs`). **HUD** `scenes/hud.mjs`: the tag top left + the timesheet clock top right (SHOW / FILL / CUR / BOX are
   complete for the whole film and lead-owned). **Interview clips** C3 Schor · C1 Acemoglu · C6 Crabtree-Ireland · C5 Sandel:
   `scenes/clips97.mjs` (real footage full frame, tag ORIGINAL FOOTAGE · SOURCE, lower third NAME · ROLE; a placeholder plate until the
-  frames exist in `$F97CLIPS`).
+  frames exist in `$F97CLIPS`). Per-clip picture notes in its `PIC`: C1 is a vertical phone video (a 3:4 crop above its own burned-in
+  captions as a plate at full height on the night ground over a blurred fill, type in the left margin), C6's picture starts on frame 8
+  (frames 1–7 are a wide stage shot; the shot before holds on while the sound runs), C5 keeps LSE's own name card (no second lower
+  third; the subtitles step up above LSE's bar). The clip files live only in /tmp/claude-0/f97/clips/, never in git (the repo is public: no clips branch either).
 - **Kit** `lib/f97_kit.mjs` (timesheet, sheetWorld + hudSheet, chapter cards, NO cards, 2050 street, workshop, table and negotiation table,
   disc-head machines, the figure in the yellow raincoat + `sleeveHand`, counters, charts, quote / name cards, carriers morphFn · shrinkFn ·
   revealFn · lineOutFn · lineInFn · panFn · trapEase, `SEAM` rects) on `lib/base_kit.mjs` (portal / pull / iris / slide; portal options
   `zlin`, `dimA`, `dimFrom`, `dimCol`) and `lib/f10_editorial.mjs`. Gallery: `node tools/kit97.mjs` → `/tmp/claude-0/f97/kit/`, sheet
   `python3 tools/sheet.py /tmp/claude-0/f97/kit /tmp/claude-0/f97/kit.jpg 3`.
-- **Timing:** `audio/timing.json` (real VO, 640.35 s; mid-rolls `T.MR(1..3)` ≈ 147.7 · 298.6 · 438.4 s, clip slots `T.clip(id)`, quotes
+- **Timing:** `audio/timing.json` (real VO + the four real clips, 640.515 s; mid-rolls `T.MR(1..3)` = 148.33 · 299.23 · 437.84 s, clip slots `T.clip(id)`, quotes
   `T.quote(id)`), fallback `data/provisional_timing.json` (`python3 tools/provisional_timing.py`, ≈ 2.44 words/s, slots C3 6.3 · C1 8.0 ·
   C6 5.3 · C5 9.0 s). `film.mjs` takes the first file that is #97's (env `TIMING` overrides). Code anchors on row ids and phrases
   (`s.r(id)`, `s.w(phrase)`), never on seconds: the clips will shift every later row.

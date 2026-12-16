@@ -12,15 +12,15 @@
    "src_end": "00:46:47.9",
    "lower_third": "JULIET SCHOR · ECONOMIST, BOSTON COLLEGE · ORIGINAL FOOTAGE",
    "file": "C3.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 6.3,
+   "dur": 6.272,
    "slot_start": 164.12,
-   "slot_end": 170.42,
+   "slot_end": 170.392,
    "sec": "3",
    "transcript": "And it turns out that the larger the worktime reduction, the bigger the well-being increase.",
    "in": 164.12,
-   "out": 170.42,
+   "out": 170.392,
    "ampel": "gelb",
    "einordnung": "Juliet Schor, who co-led the research, found a pattern.",
    "burned": false,
@@ -30,15 +30,15 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "And it turns out that"
     ],
     [
-     1.54,
+     1.83,
      "the larger the worktime"
     ],
     [
-     3.07,
+     3.18,
      "reduction, the bigger"
     ],
     [
@@ -46,7 +46,7 @@
      "the well-being increase."
     ]
    ],
-   "cue_end": 6.25
+   "cue_end": 6.47
   },
   {
    "id": "C1",
@@ -59,15 +59,15 @@
    "src_end": "00:00:59.9",
    "lower_third": "DARON ACEMOGLU · MIT · NOBEL PRIZE IN ECONOMICS 2024 · ORIGINAL FOOTAGE",
    "file": "C1.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 8.0,
-   "slot_start": 313.69,
-   "slot_end": 321.69,
+   "dur": 7.2,
+   "slot_start": 313.662,
+   "slot_end": 320.862,
    "sec": "5",
    "transcript": "Creating tools that are complementary to workers, which requires a long journey, isn't part of their business model.",
-   "in": 313.69,
-   "out": 321.69,
+   "in": 313.662,
+   "out": 320.862,
    "ampel": "grün",
    "einordnung": "Nobel economist Daron Acemoglu has studied why the biggest of them rarely build tools that make workers more capable.",
    "burned": false,
@@ -77,27 +77,27 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.03,
      "Creating tools that are"
     ],
     [
-     1.71,
+     2.0,
      "complementary to workers,"
     ],
     [
-     3.41,
+     3.4,
      "which requires a long journey,"
     ],
     [
-     5.44,
+     5.77,
      "isn't part of"
     ],
     [
-     6.32,
+     6.51,
      "their business model."
     ]
    ],
-   "cue_end": 7.95
+   "cue_end": 7.15
   },
   {
    "id": "C6",
@@ -110,15 +110,15 @@
    "src_end": "00:12:18.0",
    "lower_third": "DUNCAN CRABTREE-IRELAND · CHIEF NEGOTIATOR, SAG-AFTRA · ORIGINAL FOOTAGE",
    "file": "C6.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 5.3,
-   "slot_start": 373.3,
-   "slot_end": 378.6,
+   "dur": 5.013,
+   "slot_start": 372.472,
+   "slot_end": 377.485,
    "sec": "5",
    "transcript": "And when workers have power, technology can be governed differently.",
-   "in": 373.3,
-   "out": 378.6,
+   "in": 372.472,
+   "out": 377.485,
    "ampel": "grün",
    "einordnung": "Duncan Crabtree-Ireland, chief negotiator for the actors' union, put it in one line.",
    "burned": false,
@@ -128,19 +128,19 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "And when workers have power,"
     ],
     [
-     2.23,
+     1.83,
      "technology can be"
     ],
     [
-     3.49,
+     3.25,
      "governed differently."
     ]
    ],
-   "cue_end": 5.25
+   "cue_end": 5.21
   },
   {
    "id": "C5",
@@ -153,15 +153,15 @@
    "src_end": "00:00:10.3",
    "lower_third": "MICHAEL SANDEL · POLITICAL PHILOSOPHER, HARVARD · ORIGINAL FOOTAGE",
    "file": "C5.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 9.0,
-   "slot_start": 452.5,
-   "slot_end": 461.5,
+   "dur": 9.08,
+   "slot_start": 451.385,
+   "slot_end": 460.465,
    "sec": "7",
    "transcript": "In my new book, The Tyranny of Merit: What's Become of the Common Good?, I suggest that we need to put a greater focus on the dignity of work.",
-   "in": 452.5,
-   "out": 461.5,
+   "in": 451.385,
+   "out": 460.465,
    "ampel": "grün",
    "einordnung": "Harvard philosopher Michael Sandel says work isn't just how we earn a living. Here he is, in twenty twenty.",
    "burned": false,
@@ -171,31 +171,32 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.23,
      "In my new book,"
     ],
     [
-     1.1,
+     0.92,
      "The Tyranny of Merit:"
     ],
     [
-     2.43,
+     2.07,
      "What's Become of the Common Good?"
     ],
     [
-     4.51,
+     3.88,
      "I suggest that we need"
     ],
     [
-     5.9,
+     5.93,
      "to put a greater focus"
     ],
     [
-     7.3,
+     7.24,
      "on the dignity of work."
     ]
    ],
-   "cue_end": 8.95
+   "cue_end": 9.03,
+   "sub_raise_until": 5.3
   }
  ]
 }

@@ -63,6 +63,7 @@ for i, w in enumerate(W):
 cues = [[c[0]['s'], c[-1]['e'], fix(' '.join(x['w'] for x in c))] for snt in sents for c in pieces(snt)]
 # clip slots C3 · C1 · C6 · C5: real wording (clips_cfg.json cues, checked with Whisper) with phrase times (clips.json "cues", seconds from the slot start).
 import os
+RAISE_MV = 64   # clips.json sub_raise_until (C5: LSE's own lower third at y 870-1012 until 5.3 s): those cues get MarginV 64 (text bottom at y ~840 of 1080) instead of 20
 CL = json.load(open(A + 'clips.json')) if os.path.exists(A + 'clips.json') else {}
 if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips']}   # clip-schritt.md list form
 for c in json.load(open(A + 'timing.json')).get('clips', []):
@@ -73,7 +74,8 @@ for c in json.load(open(A + 'timing.json')).get('clips', []):
         t1 = q[k + 1][0] if k + 1 < len(q) else min(cl.get('cue_end') or cl.get('dur') or (c['end'] - base), c['end'] - base)
         ws = line.split(); n = len(ws); a0, a1 = base + t0, base + t1 - .05   # words spread evenly over the cue, then split to <= MAX characters per line
         pw = [{'w': w, 's': a0 + (a1 - a0) * k / n, 'e': a0 + (a1 - a0) * (k + 1) / n} for k, w in enumerate(ws)]
-        for piece in split(pw): cues.append([piece[0]['s'], piece[-1]['e'], fix(' '.join(x['w'] for x in piece))])
+        lift = RAISE_MV if cl.get('sub_raise_until') and t0 < cl['sub_raise_until'] else 0   # the footage's own lower third is on screen: this cue sits above it
+        for piece in split(pw): cues.append([piece[0]['s'], piece[-1]['e'], fix(' '.join(x['w'] for x in piece)), lift])
 cues.sort(key=lambda c: c[0])
 for i, c in enumerate(cues):  # hold each cue a little, never overlapping the next
     nx = cues[i + 1][0] if i + 1 < len(cues) else c[1] + 2
@@ -83,7 +85,7 @@ def ts(t, sep):
     u = 1000 if sep == ',' else 100; n = int(round(t * u)); f, s = n % u, n // u
     return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}{sep}{f:0{3 if sep == ',' else 2}d}"
 with open(OUT + 'subtitles.srt', 'w') as f:
-    for i, (a, b, s) in enumerate(cues, 1): f.write(f"{i}\n{ts(a, ',')} --> {ts(b, ',')}\n{s}\n\n")
+    for i, (a, b, s, *_) in enumerate(cues, 1): f.write(f"{i}\n{ts(a, ',')} --> {ts(b, ',')}\n{s}\n\n")
 ass = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 384
@@ -100,5 +102,5 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 with open(OUT + 'subtitles.ass', 'w') as f:
     f.write(ass)
-    for a, b, s in cues: f.write(f"Dialogue: 0,{ts(a, '.')[1:]},{ts(b, '.')[1:]},Sub,,0,0,0,,{{\\fad(120,160)}}{s}\n")
+    for a, b, s, *m in cues: f.write(f"Dialogue: 0,{ts(a, '.')[1:]},{ts(b, '.')[1:]},Sub,,0,0,{m[0] if m and m[0] else 0},,{{\\fad(120,160)}}{s}\n")
 print(len(cues), 'cues; longest', max(len(c[2]) for c in cues))
