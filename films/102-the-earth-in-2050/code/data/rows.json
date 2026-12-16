@@ -1038,8 +1038,8 @@
 {
 "id": "7.24",
 "phrase": "It doesn't ask for guilt",
-"type": "E",
-"shows": "one tiny chat bubble beside the huge data-centre demand",
+"type": "M",
+"shows": "on the hall's screen the word GUILT rises and is struck through",
 "flag": ""
 },
 {
@@ -1059,92 +1059,92 @@
 {
 "id": "7.26",
 "phrase": "Put the pressure where the permits",
-"type": "E",
-"shows": "a permit stamp over the rule sheet; the pressure arrow pushes it down: PERMITS",
+"type": "M",
+"shows": "the hall again: the audience's gold arrows press on the PERMIT on the council table, it is signed and sealed; PERMITS on the dimmed screen",
 "flag": ""
 },
 {
 "id": "S.01",
 "phrase": "Twenty fifty. You step",
 "type": "W",
-"shows": "RETURN: the leitbild Earth, 2050 in serif",
+"shows": "RETURN: out of the gold seal the Earth 2050 fills the frame, 2050 in serif",
 "flag": "A"
 },
 {
 "id": "S.02",
 "phrase": "You step outside again",
 "type": "S",
-"shows": "the porch of the valley 2050, you step out again",
+"shows": "iris from the dawn point into the valley 2050: the porch door opens, you step out again",
 "flag": ""
 },
 {
 "id": "S.03",
 "phrase": "Clean air",
 "type": "S",
-"shows": "clear air, the turbines turn",
+"shows": "the camera looks up: clear dawn sky, a flock of birds, the turbines turn",
 "flag": ""
 },
 {
 "id": "S.04",
 "phrase": "A full river",
 "type": "S",
-"shows": "the river full of light",
+"shows": "down to the full river: a gold glint runs along it",
 "flag": ""
 },
 {
 "id": "S.05",
 "phrase": "In the Amazon, the old scars",
 "type": "M",
-"shows": "a window into the forest: the old clearings green over",
+"shows": "the Amazon from above (the glint runs on along its river): the old clearings are ringed (THE OLD SCARS) and green over",
 "flag": ""
 },
 {
 "id": "S.06",
 "phrase": "Under Punjab, the groundwater",
-"type": "M",
-"shows": "the cross-section: the water table rises back",
+"type": "E",
+"shows": "the cross-section under Punjab: recharge pits, solar tube wells, the water table rises back: GROUNDWATER ↑",
 "flag": ""
 },
 {
 "id": "S.07",
 "phrase": "And the buildings that answer",
 "type": "M",
-"shows": "the building: sun, wind and a geothermal well feed it: SUN · WIND · HEAT OF THE EARTH",
+"shows": "the cross-section trucks to the long quiet building: a planet's questions fly in; a gold beam from the sun onto its solar roof, the turbine's line, a well down to the hot rock: SUN · WIND · HEAT OF THE EARTH",
 "flag": ""
 },
 {
 "id": "S.08",
 "phrase": "People want one in their town",
 "type": "S",
-"shows": "the crowd in front of it now holds lit signs with the building and a gold tick",
+"shows": "the town on the same cross-section: the people hold lit signs with the building and a gold tick",
 "flag": ""
 },
 {
 "id": "S.09",
 "phrase": "Now you know what that long",
-"type": "M",
-"shows": "x-ray of the building: three foundation stones",
+"type": "E",
+"shows": "x-ray of the building: the scan line uncovers three foundation stones under it",
 "flag": ""
 },
 {
 "id": "S.10",
 "phrase": "A question, asked at a town",
 "type": "M",
-"shows": "stone 1: the question card · A QUESTION",
+"shows": "stone 1 lights: a question bubble · A QUESTION",
 "flag": ""
 },
 {
 "id": "S.11",
 "phrase": "A rule, written before",
 "type": "M",
-"shows": "stone 2: the rule sheet · A RULE",
+"shows": "stone 2 lights: the rule sheet with its seal · A RULE",
 "flag": ""
 },
 {
 "id": "S.12",
 "phrase": "A power line somebody said yes",
 "type": "M",
-"shows": "stone 3: the pylon · A YES",
+"shows": "stone 3 lights: the pylon, a gold tick · A YES",
 "flag": ""
 },
 {
@@ -1179,56 +1179,56 @@
 "id": "S.17",
 "phrase": "This channel exists so that",
 "type": "M",
-"shows": "subscribe 2: the ring of light: THE GOOD TAKEOFF · SUBSCRIBE",
+"shows": "the camera pulls back, the Earth's rim lifts off as the gold ring of the channel: THE GOOD TAKEOFF · SUBSCRIBE",
 "flag": ""
 },
 {
 "id": "S.18",
 "phrase": "Want that too",
 "type": "M",
-"shows": "beat",
+"shows": "the gold ring pulses",
 "flag": ""
 },
 {
 "id": "S.19",
 "phrase": "Then subscribe",
 "type": "M",
-"shows": "the ring clicks",
+"shows": "click: SUBSCRIBED, the ring answers",
 "flag": ""
 },
 {
 "id": "S.20",
 "phrase": "Want to learn how films",
 "type": "M",
-"shows": "a quiet card: PINNED COMMENT",
+"shows": "a quiet strip of three frames: sketch → flat → final: HOW FILMS LIKE THIS ARE MADE",
 "flag": ""
 },
 {
 "id": "S.21",
 "phrase": "I will share my knowledge",
 "type": "M",
-"shows": "beat",
+"shows": "SOON under the strip",
 "flag": ""
 },
 {
 "id": "S.22",
 "phrase": "The waitlist is in",
 "type": "M",
-"shows": "beat",
+"shows": "a pin drops onto the strip: WAITLIST · PINNED COMMENT",
 "flag": ""
 },
 {
 "id": "S.23",
 "phrase": "And on a beach somebody guarded",
 "type": "S",
-"shows": "END PICTURE: under the huge Earth, a green turtle comes ashore; a lantern on the dune",
+"shows": "END PICTURE: the camera sinks, the Earth rises over a night sea; a guard with a lantern on the dune, stakes on the sand, a green turtle comes ashore and digs",
 "flag": ""
 },
 {
 "id": "END",
 "phrase": "",
 "type": "S",
-"shows": "end picture 15 s (thirds free for the end cards)",
+"shows": "end picture 15 s (the left 60 % calm for the end cards; surf, lantern, stars and the digging turtle keep moving)",
 "flag": ""
 }
 ]

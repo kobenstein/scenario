@@ -2,7 +2,7 @@
 
 Timing: `audio/timing.json`
 
-**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.6 %** (target 60–70 %) · rows 176 · film 684.0 s · C 26 s · E 374 s · M 204 s · S 54 s · W 25 s
+**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.8 %** (target 60–70 %) · rows 176 · film 684.0 s · C 26 s · E 375 s · M 203 s · S 54 s · W 25 s
 
 | id | start | s | type | zeigt wörtlich | flag |
 |---|---|---|---|---|---|
@@ -154,31 +154,31 @@ Timing: `audio/timing.json`
 | 7.21 | 9:26.7 | 7.1 | M | a town meeting hall; you stand, a card lifts: 2 QUESTIONS · 1 POWER, HOUR BY HOUR? |  |
 | 7.22 | 9:33.8 | 1.6 | M | card 2: COOLING? with a water drop |  |
 | 7.23 | 9:35.5 | 3.9 | M | three icons light: BILL · AIR · RIVER |  |
-| 7.24 | 9:39.3 | 1.9 | E | one tiny chat bubble beside the huge data-centre demand |  |
+| 7.24 | 9:39.3 | 1.9 | M | on the hall's screen the word GUILT rises and is struck through |  |
 | 7.25 | 9:41.3 | 6.0 | E | the bubble shrinks to a dot: NOT THE PROBLEM; name card HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA |  |
 | C2 | 9:47.2 | 11.4 | C | CLIP C2 Ritchie: with footage full frame + lower third; today (ERSATZ) the quote card plate: name card + her verbatim words |  |
-| 7.26 | 9:58.6 | 3.7 | E | a permit stamp over the rule sheet; the pressure arrow pushes it down: PERMITS |  |
-| S.01 | 10:02.4 | 1.6 | W | RETURN: the leitbild Earth, 2050 in serif | A |
-| S.02 | 10:03.9 | 1.9 | S | the porch of the valley 2050, you step out again |  |
-| S.03 | 10:05.8 | 1.3 | S | clear air, the turbines turn |  |
-| S.04 | 10:07.1 | 1.8 | S | the river full of light |  |
-| S.05 | 10:08.9 | 3.6 | M | a window into the forest: the old clearings green over |  |
-| S.06 | 10:12.4 | 3.2 | M | the cross-section: the water table rises back |  |
-| S.07 | 10:15.7 | 7.6 | M | the building: sun, wind and a geothermal well feed it: SUN · WIND · HEAT OF THE EARTH |  |
-| S.08 | 10:23.3 | 2.1 | S | the crowd in front of it now holds lit signs with the building and a gold tick |  |
-| S.09 | 10:25.4 | 4.1 | M | x-ray of the building: three foundation stones |  |
-| S.10 | 10:29.5 | 2.9 | M | stone 1: the question card · A QUESTION |  |
-| S.11 | 10:32.5 | 3.3 | M | stone 2: the rule sheet · A RULE |  |
-| S.12 | 10:35.7 | 3.0 | M | stone 3: the pylon · A YES |  |
+| 7.26 | 9:58.6 | 3.7 | M | the hall again: the audience's gold arrows press on the PERMIT on the council table, it is signed and sealed; PERMITS on the dimmed screen |  |
+| S.01 | 10:02.4 | 1.6 | W | RETURN: out of the gold seal the Earth 2050 fills the frame, 2050 in serif | A |
+| S.02 | 10:03.9 | 1.9 | S | iris from the dawn point into the valley 2050: the porch door opens, you step out again |  |
+| S.03 | 10:05.8 | 1.3 | S | the camera looks up: clear dawn sky, a flock of birds, the turbines turn |  |
+| S.04 | 10:07.1 | 1.8 | S | down to the full river: a gold glint runs along it |  |
+| S.05 | 10:08.9 | 3.6 | M | the Amazon from above (the glint runs on along its river): the old clearings are ringed (THE OLD SCARS) and green over |  |
+| S.06 | 10:12.4 | 3.2 | E | the cross-section under Punjab: recharge pits, solar tube wells, the water table rises back: GROUNDWATER ↑ |  |
+| S.07 | 10:15.7 | 7.6 | M | the cross-section trucks to the long quiet building: a planet's questions fly in; a gold beam from the sun onto its solar roof, the turbine's line, a well down to the hot rock: SUN · WIND · HEAT OF THE EARTH |  |
+| S.08 | 10:23.3 | 2.1 | S | the town on the same cross-section: the people hold lit signs with the building and a gold tick |  |
+| S.09 | 10:25.4 | 4.1 | E | x-ray of the building: the scan line uncovers three foundation stones under it |  |
+| S.10 | 10:29.5 | 2.9 | M | stone 1 lights: a question bubble · A QUESTION |  |
+| S.11 | 10:32.5 | 3.3 | M | stone 2 lights: the rule sheet with its seal · A RULE |  |
+| S.12 | 10:35.7 | 3.0 | M | stone 3 lights: the pylon, a gold tick · A YES |  |
 | S.13 | 10:38.7 | 3.0 | W | KERNSATZ: the leitbild, the Earth, the cyan ring | A * |
 | S.14 | 10:41.7 | 2.2 | W | the ring runs: HOW FAST | A |
 | S.15 | 10:43.9 | 1.8 | W | you raise the gold needle on the hill, it points at the living Earth | A |
 | S.16 | 10:45.6 | 1.8 | W | the needle clicks into place, only then the ring runs | A |
-| S.17 | 10:47.4 | 5.9 | M | subscribe 2: the ring of light: THE GOOD TAKEOFF · SUBSCRIBE |  |
-| S.18 | 10:53.4 | 1.1 | M | beat |  |
-| S.19 | 10:54.5 | 1.6 | M | the ring clicks |  |
-| S.20 | 10:56.1 | 2.5 | M | a quiet card: PINNED COMMENT |  |
-| S.21 | 10:58.6 | 1.8 | M | beat |  |
-| S.22 | 11:00.5 | 2.7 | M | beat |  |
-| S.23 | 11:03.2 | 5.8 | S | END PICTURE: under the huge Earth, a green turtle comes ashore; a lantern on the dune |  |
-| END | 11:09.0 | 15.0 | S | end picture 15 s (thirds free for the end cards) |  |
+| S.17 | 10:47.4 | 5.9 | M | the camera pulls back, the Earth's rim lifts off as the gold ring of the channel: THE GOOD TAKEOFF · SUBSCRIBE |  |
+| S.18 | 10:53.4 | 1.1 | M | the gold ring pulses |  |
+| S.19 | 10:54.5 | 1.6 | M | click: SUBSCRIBED, the ring answers |  |
+| S.20 | 10:56.1 | 2.5 | M | a quiet strip of three frames: sketch → flat → final: HOW FILMS LIKE THIS ARE MADE |  |
+| S.21 | 10:58.6 | 1.8 | M | SOON under the strip |  |
+| S.22 | 11:00.5 | 2.7 | M | a pin drops onto the strip: WAITLIST · PINNED COMMENT |  |
+| S.23 | 11:03.2 | 5.8 | S | END PICTURE: the camera sinks, the Earth rises over a night sea; a guard with a lantern on the dune, stakes on the sand, a green turtle comes ashore and digs |  |
+| END | 11:09.0 | 15.0 | S | end picture 15 s (the left 60 % calm for the end cards; surf, lantern, stars and the digging turtle keep moving) |  |

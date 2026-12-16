@@ -1,15 +1,15 @@
 // Film 102 · c10 ACT S: 2050 · WHAT IT STANDS ON · THE KERNSATZ · SUBSCRIBE · THE END PICTURE (S.01–S.23 + END).
 // S01  'S.01' (IRIS out of the gold seal on the permit, c09) THE EARTH 2050: the world fills the seal, glides right: 2050 in serif
 //                                                         carrier: IRIS from the point of dawn light on the lit limb (as H.01 → H.03) →
-// S02  'S.02' THE VALLEY 2050 again: the porch door opens, you step out · S.03 the camera looks up: clear sky, a flock of birds, the
-//      turbines turn · S.04 down to the river: a gold glint runs along the full river   carrier: PORTAL into the glint on the river →
+// S02  'S.02' THE VALLEY 2050 again (wide at dawn, then in to the porch): the door opens, you step out · S.03 the camera looks up:
+//      clear dawn sky, a flock of birds, the turbines turn · S.04 down to the river: a gold glint runs along the full river   carrier: PORTAL into the glint on the river →
 // S05  'S.05' THE AMAZON from above (the river on its diagonal carries the glint on): the old scars are ringed (THE OLD SCARS) and
 //      green over                       carrier: FOLD (the forest map tilts flat into the green field line of the cross-section) →
 // S06  'S.06' THE CROSS-SECTION (one world, the camera trucks along it): under Punjab the water table rises back (PUNJAB · GROUNDWATER)
 //      · S.07 truck right to the long quiet building: a whole planet's questions fly into it; SUN (a gold beam onto the solar roof) ·
 //      WIND (the turbine spins up, its line runs in) · HEAT OF THE EARTH (tilt down the well to the amber rock) · S.08 up and over to
-//      the town: the people lift lit signs with the building and a tick · S.09 back to the building: x-ray, three foundation stones
-//      rise under it · S.10 stone 1: A QUESTION · S.11 stone 2: A RULE · S.12 stone 3: A YES (the pylon, a gold tick)
+//      the town: the people lift lit signs with the building and a tick · S.09 back to the building: x-ray, the scan line uncovers
+//      three foundation stones under it · S.10 stone 1: A QUESTION · S.11 stone 2: A RULE · S.12 stone 3: A YES (the pylon, a gold tick)
 //                                                         carrier: SHRINK into the dawn point of the Earth (the leitbild, c01) →
 // S13  'S.13' THE LEITBILD (the Kernsatz returns): the cyan ring draws round the Earth · S.14 it runs: HOW FAST · S.15 the camera comes
 //      to you: you raise the gold needle, it swings onto the living Earth: DIRECTION · S.16 it locks on "first", a gold track runs to

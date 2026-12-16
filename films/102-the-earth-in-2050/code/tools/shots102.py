@@ -165,34 +165,34 @@ C3||C|CLIP C3 Brockovich: with footage full frame + lower third; today (ERSATZ) 
 7.21|When a data center comes to your town|M|a town meeting hall; you stand, a card lifts: 2 QUESTIONS · 1 POWER, HOUR BY HOUR?|
 7.22|And how does it cool|M|card 2: COOLING? with a water drop|
 7.23|That protects your bill|M|three icons light: BILL · AIR · RIVER|
-7.24|It doesn't ask for guilt|E|one tiny chat bubble beside the huge data-centre demand|
+7.24|It doesn't ask for guilt|M|on the hall's screen the word GUILT rises and is struck through|
 7.25|Your own chatbot question|E|the bubble shrinks to a dot: NOT THE PROBLEM; name card HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA|
 C2||C|CLIP C2 Ritchie: with footage full frame + lower third; today (ERSATZ) the quote card plate: name card + her verbatim words|
-7.26|Put the pressure where the permits|E|a permit stamp over the rule sheet; the pressure arrow pushes it down: PERMITS|
-S.01|Twenty fifty. You step|W|RETURN: the leitbild Earth, 2050 in serif|A
-S.02|You step outside again|S|the porch of the valley 2050, you step out again|
-S.03|Clean air|S|clear air, the turbines turn|
-S.04|A full river|S|the river full of light|
-S.05|In the Amazon, the old scars|M|a window into the forest: the old clearings green over|
-S.06|Under Punjab, the groundwater|M|the cross-section: the water table rises back|
-S.07|And the buildings that answer|M|the building: sun, wind and a geothermal well feed it: SUN · WIND · HEAT OF THE EARTH|
-S.08|People want one in their town|S|the crowd in front of it now holds lit signs with the building and a gold tick|
-S.09|Now you know what that long|M|x-ray of the building: three foundation stones|
-S.10|A question, asked at a town|M|stone 1: the question card · A QUESTION|
-S.11|A rule, written before|M|stone 2: the rule sheet · A RULE|
-S.12|A power line somebody said yes|M|stone 3: the pylon · A YES|
+7.26|Put the pressure where the permits|M|the hall again: the audience's gold arrows press on the PERMIT on the council table, it is signed and sealed; PERMITS on the dimmed screen|
+S.01|Twenty fifty. You step|W|RETURN: out of the gold seal the Earth 2050 fills the frame, 2050 in serif|A
+S.02|You step outside again|S|iris from the dawn point into the valley 2050: the porch door opens, you step out again|
+S.03|Clean air|S|the camera looks up: clear dawn sky, a flock of birds, the turbines turn|
+S.04|A full river|S|down to the full river: a gold glint runs along it|
+S.05|In the Amazon, the old scars|M|the Amazon from above (the glint runs on along its river): the old clearings are ringed (THE OLD SCARS) and green over|
+S.06|Under Punjab, the groundwater|E|the cross-section under Punjab: recharge pits, solar tube wells, the water table rises back: GROUNDWATER ↑|
+S.07|And the buildings that answer|M|the cross-section trucks to the long quiet building: a planet's questions fly in; a gold beam from the sun onto its solar roof, the turbine's line, a well down to the hot rock: SUN · WIND · HEAT OF THE EARTH|
+S.08|People want one in their town|S|the town on the same cross-section: the people hold lit signs with the building and a gold tick|
+S.09|Now you know what that long|E|x-ray of the building: the scan line uncovers three foundation stones under it|
+S.10|A question, asked at a town|M|stone 1 lights: a question bubble · A QUESTION|
+S.11|A rule, written before|M|stone 2 lights: the rule sheet with its seal · A RULE|
+S.12|A power line somebody said yes|M|stone 3 lights: the pylon, a gold tick · A YES|
 S.13|A.I. won't decide what happens|W|KERNSATZ: the leitbild, the Earth, the cyan ring|A *
 S.14|It will decide how fast|W|the ring runs: HOW FAST|A
 S.15|The direction is ours|W|you raise the gold needle on the hill, it points at the living Earth|A
 S.16|Set it first|W|the needle clicks into place, only then the ring runs|A
-S.17|This channel exists so that|M|subscribe 2: the ring of light: THE GOOD TAKEOFF · SUBSCRIBE|
-S.18|Want that too|M|beat|
-S.19|Then subscribe|M|the ring clicks|
-S.20|Want to learn how films|M|a quiet card: PINNED COMMENT|
-S.21|I will share my knowledge|M|beat|
-S.22|The waitlist is in|M|beat|
-S.23|And on a beach somebody guarded|S|END PICTURE: under the huge Earth, a green turtle comes ashore; a lantern on the dune|
-END||S|end picture 15 s (thirds free for the end cards)|
+S.17|This channel exists so that|M|the camera pulls back, the Earth's rim lifts off as the gold ring of the channel: THE GOOD TAKEOFF · SUBSCRIBE|
+S.18|Want that too|M|the gold ring pulses|
+S.19|Then subscribe|M|click: SUBSCRIBED, the ring answers|
+S.20|Want to learn how films|M|a quiet strip of three frames: sketch → flat → final: HOW FILMS LIKE THIS ARE MADE|
+S.21|I will share my knowledge|M|SOON under the strip|
+S.22|The waitlist is in|M|a pin drops onto the strip: WAITLIST · PINNED COMMENT|
+S.23|And on a beach somebody guarded|S|END PICTURE: the camera sinks, the Earth rises over a night sea; a guard with a lantern on the dune, stakes on the sand, a green turtle comes ashore and digs|
+END||S|end picture 15 s (the left 60 % calm for the end cards; surf, lantern, stars and the digging turtle keep moving)|
 """
 rows = []
 for l in R.strip().splitlines():

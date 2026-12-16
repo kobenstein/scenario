@@ -98,8 +98,12 @@ The HUD source tag (top left) only where a number is shown.
 | 3.19 → 4.01 | the ring of subscribe becomes the needle's ring |
 | 4.19 → 5.01 | **HARD CUT** (mid-roll 2, sheet edge → lid line) |
 | 6.11 → 7.01 | **HARD CUT** (mid-roll 3, ring → shell) |
-| 7.26 → S.01 | pull back from the permit stamp into the Earth |
-| S.16 → S.17 | the Earth's rim becomes the subscribe ring |
+| 7.26 → S.01 | iris out of the gold seal on the signed permit: the Earth 2050 fills the seal |
+| S.01 → S.02 | iris from the dawn point on the Earth's lit limb into the valley 2050 |
+| S.04 → S.05 | portal into the gold glint on the full river → the Amazon from above (the glint runs on along its river) |
+| S.05 → S.06 | fold: the forest map tilts flat onto the green ground line of the cross-section |
+| S.12 → S.13 | shrink: the cross-section shrinks into the dawn point of the leitbild Earth |
+| S.16 → S.17 | in-shot: the camera pulls back, the Earth's rim lifts off as the gold ring of the channel |
 
 (Each scene file lists its own shots and carriers in its header comment; inner boundaries use portal / pull / iris / reveal.)
 
