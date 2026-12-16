@@ -688,5 +688,17 @@
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-102",
   "code_herkunft": "claude/project-thread-9m1izj:films/102-the-earth-in-2050"
+ },
+ {
+  "nr": 98,
+  "ordner": "98-your-health-in-2050",
+  "titel": "Your Health in 2050 If We Get AI Right",
+  "video": "3zTKhi6P4lc",
+  "veroeffentlicht": "2026-12-21",
+  "skript_quellen": [
+   "film-98-health-2050"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-98",
+  "code_herkunft": "claude/project-thread-20vy54:films/98-your-health-in-2050"
  }
 ]
