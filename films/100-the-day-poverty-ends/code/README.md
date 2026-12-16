@@ -10,7 +10,8 @@ function of t, frames piped into ffmpeg (1920×1080, 30 fps).
 - Chunks `scenes/c01`–`c11` (c01 LEAD = the hook; c02–c06 B1; c07–c11 B2); `film.mjs` loads whichever exist. HUD (tag, chapter strip, world
   counter) `scenes/hud.mjs`. Interview clips C1 Lawson · C2 Blumenstock · C3 Rajan · C4 Mottley: `scenes/clips100.mjs` (full-frame footage
   from `$F100CLIPS/<id>/f00001.jpg …` with ORIGINAL FOOTAGE tag + lower third; without frames, or with `QUOTE_CARDS=1`, a quote card with the
-  verified wording). Final: `tools/final.sh CLIPDIR` (needs the audio agent's `audio/rerun.sh`).
+  verified wording; an AUDIO-ONLY clip (C2 since 16.12.2026, a podcast) gets the speaker shot: his real voice writes itself onto a gold line).
+  Final: `tools/final.sh CLIPDIR` (needs the audio agent's `audio/rerun.sh`).
 - Kit: `lib/f100_kit.mjs` (counter/odometer, ring + village, market square, four screens, coins + sliver, goods, phones, money paths,
   outline maps, satellite roofs, register, floor plank, ladder, plan chain, chapter cards, value blocks, world field, aid drop, rate gap,
   canopy, flood chart, people) on `lib/base_kit.mjs` and `lib/f10_editorial.mjs`. Gallery: `node tools/kit100.mjs` → `/tmp/claude-0/f100/kit/`.

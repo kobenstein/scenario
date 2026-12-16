@@ -46,6 +46,10 @@ silhouettes), no AI images in the film (everything from code, §14.3). 1920×108
 - Clips: full-frame shots `scenes/clips100.mjs` (ORIGINAL FOOTAGE · source tag, NAME · ROLE lower third); while no footage exists, the
   same slot shows a **quote card** (verified wording from vo-v3 / the audio agent's transcript, speaker + role lower third, QUOTE · source tag).
   A clip opens out of a 16:9 frame next to its name card (`openFn`) and pulls back into an object of the next picture (`clipShot … into`).
+  **Audio-only clip** (C2 Blumenstock since 16.12.2026: his real voice from a podcast, no picture exists): the **speaker shot**. The 16:9
+  frame of 5.03 folds flat into a gold line (`foldFn`, c05), his voice writes itself onto it from left to right while it is heard (loudness
+  envelope of the cut, `audio/clips.json` "env"), a voice light at the write head swells with each syllable; the name card of 5.03 stays,
+  tag AUDIO: THE BORGEN PROJECT PODCAST · 21 DEC 2025; out: the same pull into the price block.
 - Chapter cards (§13.12) `K.chapterCard` at 3.01 / 4.01 / 5.01 / 6.01 / 9.01; the chapter strip under the tag counts along (HUD).
 - One wow per chunk (`*` in shots.md): H.07 · 2.09 · 3.06 · 4.08 · 5.14 · 6.08 · 7.05 · 8.07 · 9.10 · 10.06 · 11.05.
 

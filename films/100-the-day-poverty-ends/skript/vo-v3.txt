@@ -54,7 +54,7 @@ One of the economists behind the study:
 
 >>> CLIP: Joshua Blumenstock: "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it."
 
-Their number is for the old, lower poverty line. Scaled up to today's line, it comes to roughly half a trillion dollars a year. That sounds huge. It's still less than half a cent of every dollar the world earns.
+The study's number is for the old, lower poverty line. Scaled up to today's line, it comes to roughly half a trillion dollars a year. That sounds huge. It's still less than half a cent of every dollar the world earns.
 
 And yet, rich countries just made the biggest cut to aid ever recorded. This year, aid is set to fall again. The rich countries' own club calls it a policy choice.
 

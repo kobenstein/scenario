@@ -3,8 +3,10 @@
 Subtitle cues for the clips: [seconds from the slot start, line <= 34 chars]. With the cut clip's wav each line starts on its first word, found by a pocketsphinx forced
 alignment of the cut against 'align' (one spelled line per cue, film 81/95); if the alignment fails, or the slot is still a silent placeholder, each line starts at its
 share of the characters across the voiced span (placeholder: 0.15 s .. slot end - 0.25 s), so the placeholder film already carries the clip subtitles.
-A QUOTE CARD slot (clips_cfg 'card': true, C2: the narrator reads the card, build_vo.py writes its sound to <clipwav>/C2.wav) is aligned the same way but listed
+A QUOTE CARD slot (clips_cfg 'card': true; C2 until 15.12.2026: the narrator reads the card, build_vo.py writes its sound to <clipwav>/C2.wav) is aligned the same way but listed
 under 'cards', not 'clips' (it is no footage: tools/clip_check.py counts only 'clips'); subs.py reads both. EXTRA = pronunciations of words the CMU dictionary lacks.
+An AUDIO-ONLY clip (clips_cfg 'audio_only': true, C2 since 16.12.2026: a podcast) is a real clip ('clips'); it also gets 'env' = the loudness envelope of the cut
+(10-ms RMS from the slot start, ENV_HZ values per second, a string of integers in hundredths: 100 = the 99th percentile of the speech) that drives the voice line of its speaker shot (scenes/clips100.mjs).
 usage: clips_json.py [audio_dir] [clipwav_dir]"""
 import json, os, subprocess, sys
 import numpy as np
@@ -25,6 +27,13 @@ def align(f, text):
         d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
         return [x.start_frame / 100 for x in d.seg() if not x.word.startswith(('<', '[', '+'))]
     except Exception as e: print('align failed', f, e); return None
+ENV_HZ = 100
+def envelope(f):
+    """10-ms RMS of the cut wav, normalised to the 99th percentile of the voiced frames, in hundredths (0..150), as ONE space-separated string (compact in git)"""
+    x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-']), np.float32)
+    h = 48000 // ENV_HZ; r = np.sqrt(np.mean(x[: len(x) // h * h].reshape(-1, h) ** 2, axis=1))
+    ref = np.percentile(r[r > 10 ** (-45 / 20)], 99) if np.any(r > 10 ** (-45 / 20)) else 1.0
+    return ' '.join(str(int(round(v * 100))) for v in np.clip(r / ref, 0, 1.5))
 out, cards = [], []
 for cid, c in CFG.items():
     if not cid.startswith('C') or cid not in SLOT or not c.get('cues'): continue   # no wording yet -> no clip subtitle
@@ -49,7 +58,7 @@ for cid, c in CFG.items():
     assert all(len(l) <= 34 for _, l in cues), cid
     (cards if c.get('card') else out).append({'id': cid, 'kind': 'card' if c.get('card') else 'clip', **({'card': True, 'take': c.get('take')} if c.get('card') else {}), 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],
-                'transcript': c.get('transcript') or ' '.join(c['cues']), 'in': s['start'], 'out': s['end'], 'ampel': c.get('ampel'), 'einordnung': c.get('einordnung'), 'burned': False, 'offset': 0, 'fade_in': 0.01, 'fade_out': 0.06, 'gain_db': 0, 'cues': cues, 'cue_end': round(v1 + .2, 2)})
+                'transcript': c.get('transcript') or ' '.join(c['cues']), 'in': s['start'], 'out': s['end'], 'ampel': c.get('ampel'), 'einordnung': c.get('einordnung'), 'burned': False, 'offset': 0, 'fade_in': 0.01, 'fade_out': 0.06, 'gain_db': 0, 'cues': cues, 'cue_end': round(v1 + .2, 2), **({'audio_only': True, 'env_hz': ENV_HZ, 'env': envelope(f)} if c.get('audio_only') and os.path.exists(f) else {})})
 json.dump({'_comment': 'Film 100 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars]. cards = quote cards in a slot of their own (the narrator reads them; no footage, not counted as clips).',
            'clips': out, 'cards': cards}, open(A + 'clips.json', 'w'), indent=1, ensure_ascii=False)
 print('clips.json:', [(c['id'], c['slot_start'], c['dur'], 'QUOTE CARD' if c.get('card') else 'PLACEHOLDER' if c['placeholder'] else 'real') for c in out + cards])

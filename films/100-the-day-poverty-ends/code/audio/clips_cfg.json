@@ -1,5 +1,5 @@
 {
- "_comment": "Film 100 clip slots C1-C4 (skript-v3.md [CLIP C1..C4]). Cuts from branch f100-clips, films/100-the-day-poverty-ends/clips/ (clips-100.md, 15.12.2026), copied to CLIPDIR (/tmp/claude-0/f100/clips), never into git. C1 / C3 / C4 are REAL clips: 'file' is the *-wide.mp4 of the cut (same cut with up to 3 s extra) with 'in'/'out' in that file, so the delivered cut's start is kept and the end gets ~0.25 s of the room after the last word (the delivered cuts end 0.02-0.13 s after it); the picture uses the same file and in/out (clipwav/<id>.json -> tools/final.sh). len null = the slot takes the clip's own length and everything after it moves. 'af' = ffmpeg audio filter on the clip sound (C4: 120 Hz mains hum + harmonics). C2 is a QUOTE CARD ('card': true): no footage (the original has music under the speech); the narrator reads the card (take 'take' of segments.json, text = 'transcript' = the >>> CLIP line of vo-v3.txt) in a slot of its own, the picture shows the card (scenes/clips100.mjs fallback). 'original_words' = what Blumenstock says (the card text was given by Jakob's thread: 'chooses', ends before 'over other expenses'). cues = subtitle lines <= 34 chars (fillers like 'uh' left out), align = the spoken words per cue (for the pocketsphinx alignment, fillers included).",
+ "_comment": "Film 100 clip slots C1-C4 (skript-v3.md [CLIP C1..C4]). Cuts from branch f100-clips, films/100-the-day-poverty-ends/clips/ (clips-100.md, 15.12.2026), copied to CLIPDIR (/tmp/claude-0/f100/clips), never into git. C1 / C3 / C4 are REAL clips: 'file' is the *-wide.mp4 of the cut (same cut with up to 3 s extra) with 'in'/'out' in that file, so the delivered cut's start is kept and the end gets ~0.25 s of the room after the last word (the delivered cuts end 0.02-0.13 s after it); the picture uses the same file and in/out (clipwav/<id>.json -> tools/final.sh). len null = the slot takes the clip's own length and everything after it moves. 'af' = ffmpeg audio filter on the clip sound (C4: 120 Hz mains hum + harmonics). C2 (16.12.2026) is Blumenstock's REAL VOICE, AUDIO ONLY ('audio_only': true): The Borgen Project Podcast, 21 Dec 2025; 'file' C2-wide.wav = the episode mp3 decoded from 617.0 to 632.0 s (ffmpeg -ss 617 -to 632 -i ep.mp3 -c:a pcm_s16le C2-wide.wav; episode on Spreaker, 'url'), in/out in that file; no music under the speech (pauses gated to -70 dBFS, every spectral line follows his pitch). No footage: the picture is the speaker shot of scenes/clips100.mjs (name, role, AUDIO tag, a voice line driven by 'env' of clips.json). Until 15.12. C2 was a narrator quote card ('card': true, take t13; build_vo.py still supports 'card' for any slot). cues = subtitle lines <= 34 chars (fillers like 'uh' left out), align = the spoken words per cue (for the pocketsphinx alignment, fillers included).",
  "C1": {
   "ampel": "gelb",
   "einordnung": "Togo's digital minister led the work.",
@@ -35,42 +35,36 @@
   "fallback": true
  },
  "C2": {
-  "card": true,
-  "take": "t13",
-  "ampel": "grün",
+  "audio_only": true,
+  "ampel": "gelb",
   "einordnung": "One of the economists behind the study:",
-  "file": null,
-  "in": null,
-  "out": null,
+  "file": "C2-wide.wav",
+  "in": 3.64,
+  "out": 11.95,
   "len": null,
   "speaker": "Joshua Blumenstock",
-  "role": "UC Berkeley · co-author of the cost study",
-  "year": "2026",
-  "src": "UC Berkeley, 101 in 101 · 2 Jul 2026 (CC BY)",
-  "transcript": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
-  "original_words": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society choose to prioritize it over other expenses.",
+  "role": "UC Berkeley",
+  "year": "2025",
+  "src": "The Borgen Project Podcast · 21 Dec 2025",
+  "transcript": "It's not prohibitively expensive to address, but it's something that's like very politically and institutionally difficult.",
   "cues": [
-   "Our results suggest that ending",
-   "extreme poverty is actually",
-   "fiscally possible.",
-   "It's really just a question",
-   "of whether society chooses",
-   "to prioritize it."
+   "It's not prohibitively expensive",
+   "to address, but it's something",
+   "that's very politically",
+   "and institutionally difficult."
   ],
   "align": [
-   "our results suggest that ending",
-   "extreme poverty is actually",
-   "fiscally possible",
-   "it's really just a question",
-   "of whether society chooses",
-   "to prioritize it"
+   "it's not prohibitively expensive",
+   "to address but it's something",
+   "that's like very politically",
+   "and institutionally difficult"
   ],
-  "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
-  "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
-  "lower_third": "QUOTE · JOSHUA BLUMENSTOCK · UC BERKELEY",
-  "src_start": "00:00:00.0",
-  "src_end": "00:00:10.0",
-  "note": "quote card, not footage: every passage on the cost found in the video has faint music under the speech (clips-100.md, C2-with-music.mp4 not used)",
+  "source": "The Borgen Project Podcast, 21 Dec 2025 (Spreaker 69157628)",
+  "url": "https://www.spreaker.com/episode/how-much-does-it-cost-to-end-global-poverty-with-joshua-blumenstock--69157628",
+  "lower_third": "AUDIO: THE BORGEN PROJECT PODCAST · JOSHUA BLUMENSTOCK · UC BERKELEY",
+  "src_start": "00:10:20.64",
+  "src_end": "00:10:28.95",
+  "note": "episode 'How Much Does It Cost to End Global Poverty with Joshua Blumenstock'; answer to the host's question how ending poverty would be implemented if someone came up with the funding overnight; he goes on: 'In the paper, our estimates abstract from these political constraints and financing challenges.' Words checked with faster-whisper medium.en + large-v3 (fillers: 'like' stays in the sound, not in the subtitle, film-66 rule). First word: no /t/ closure and a voiced sibilant ([ɪz nɑt]): Whisper hears 'is' on the cut alone (medium.en 0.96, large-v3 0.90) and 'It's' with the sentence before it (0.85 / 0.98); subtitle 'It's' (the sentence's grammar). Cut: 0.15 s before the first word (onset 3.79 s in C2-wide.wav = 620.79 s in the episode), 0.15 s after the release of the final /t/ (11.80 s); the next word 'In' starts at 12.16 s. Level about -13 dBFS peaks, lifted or lowered to the voice in build_vo.py like C1/C3/C4.",
   "fallback": true
  },
  "C3": {

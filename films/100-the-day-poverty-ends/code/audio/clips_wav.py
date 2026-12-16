@@ -4,8 +4,9 @@
 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
 the silent placeholders without moving any time. 'len' null: in/out from clips_cfg.json, null = automatic (first voiced 10-ms frame (-40 dBFS) - 0.15 s .. last voiced + 0.25 s).
 A missing file is skipped: its slot stays a silent placeholder in build_vo.py. LISTEN to every wav after the first run.
-'card': true (C2 since 15.12.2026) = a QUOTE CARD, not footage: skipped here (no wav, no json, so tools/final.sh extracts no frames and the picture shows the card);
-build_vo.py fills its slot with the narrator's card take. 'af' = an ffmpeg audio filter applied to the cut (C4: notches for the 120 Hz mains hum).
+'card': true (C2 on 15.12.2026) = a QUOTE CARD, not footage: skipped here (no wav, no json, so tools/final.sh extracts no frames and the picture shows the card);
+build_vo.py fills its slot with the narrator's card take. 'audio_only': true (C2 since 16.12.2026, a podcast) = real sound, no picture: cut like any clip, its json
+carries 'audio_only' so tools/final.sh extracts no frames (scenes/clips100.mjs shows the speaker shot). 'af' = an ffmpeg audio filter applied to the cut (C4: notches for the 120 Hz mains hum).
 usage: clips_wav.py <out_dir> [clips_dir]"""
 import json, os, subprocess, sys
 import numpy as np
@@ -36,5 +37,5 @@ for cid, c in CFG.items():
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000', '-af', ','.join(([c['af']] if c.get('af') else []) + ['apad']), '-t', f"{c['len']:.3f}", f'{OUT}/{cid}.wav'])
     else:   # -ss/-to as input options: in/out are times in the source file
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', src, '-vn', '-ac', '2', '-ar', '48000'] + (['-af', c['af']] if c.get('af') else []) + [f'{OUT}/{cid}.wav'])
-    json.dump({'file': c['file'], 'file_in_s': round(a, 3), 'file_out_s': round(b, 3)}, open(f'{OUT}/{cid}.json', 'w'))
+    json.dump({'file': c['file'], 'file_in_s': round(a, 3), 'file_out_s': round(b, 3), **({'audio_only': True} if c.get('audio_only') else {})}, open(f'{OUT}/{cid}.json', 'w'))
     print(cid, f'{a:.2f}-{b:.2f} s of {dur:.2f} s ->', round(b - a, 2), 's')

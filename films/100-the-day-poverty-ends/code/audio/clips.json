@@ -53,6 +53,56 @@
    "cue_end": 11.21
   },
   {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Joshua Blumenstock",
+   "role": "UC Berkeley",
+   "source": "The Borgen Project Podcast, 21 Dec 2025 (Spreaker 69157628)",
+   "url": "https://www.spreaker.com/episode/how-much-does-it-cost-to-end-global-poverty-with-joshua-blumenstock--69157628",
+   "src_start": "00:10:20.64",
+   "src_end": "00:10:28.95",
+   "lower_third": "AUDIO: THE BORGEN PROJECT PODCAST · JOSHUA BLUMENSTOCK · UC BERKELEY",
+   "file": "C2-wide.wav",
+   "placeholder": false,
+   "fallback": true,
+   "dur": 8.31,
+   "slot_start": 247.58,
+   "slot_end": 255.89,
+   "sec": "5",
+   "transcript": "It's not prohibitively expensive to address, but it's something that's like very politically and institutionally difficult.",
+   "in": 247.58,
+   "out": 255.89,
+   "ampel": "gelb",
+   "einordnung": "One of the economists behind the study:",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.09,
+     "It's not prohibitively expensive"
+    ],
+    [
+     2.55,
+     "to address, but it's something"
+    ],
+    [
+     4.31,
+     "that's very politically"
+    ],
+    [
+     6.43,
+     "and institutionally difficult."
+    ]
+   ],
+   "cue_end": 8.16,
+   "audio_only": true,
+   "env_hz": 100,
+   "env": "0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 21 36 48 44 58 41 34 31 29 22 21 21 22 20 32 38 40 52 48 61 80 97 78 84 78 66 81 76 66 79 78 70 69 78 81 63 79 78 59 71 65 54 62 57 46 40 35 8 5 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 35 39 26 18 27 81 81 94 76 63 54 42 31 21 16 17 10 12 10 9 7 8 11 56 97 89 49 26 26 15 10 7 21 84 112 89 93 69 35 25 15 17 72 96 78 74 55 41 28 14 12 14 18 35 51 56 74 62 71 59 52 61 53 48 61 53 49 62 61 62 67 33 15 3 2 1 10 12 8 8 8 8 7 8 6 2 1 0 0 1 24 88 81 73 76 64 59 56 57 52 53 47 50 42 23 10 3 2 3 5 7 7 6 6 4 19 44 51 64 51 46 52 39 36 30 28 23 15 8 5 2 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 5 6 5 18 57 52 50 53 61 54 50 50 45 43 43 52 49 47 47 37 41 12 27 10 4 2 5 23 27 34 53 50 30 16 16 11 6 9 31 30 26 38 47 57 67 82 87 84 66 67 70 72 59 67 48 50 43 37 29 17 9 6 8 7 7 6 6 7 7 7 6 6 4 3 2 2 2 2 3 3 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 100 108 105 89 71 31 32 24 26 44 48 41 27 10 3 2 4 8 9 10 11 9 9 10 13 15 18 83 77 82 51 39 43 28 8 1 0 0 1 6 24 100 99 79 74 58 46 60 61 58 65 56 62 58 67 86 77 84 73 68 87 69 30 8 3 1 1 0 0 1 4 9 9 7 5 51 90 88 90 78 68 52 29 18 8 2 1 1 1 2 2 6 18 65 83 83 78 89 92 85 82 81 101 82 79 74 83 83 71 65 64 75 74 65 61 62 66 60 56 55 54 56 61 54 54 52 57 59 59 55 54 54 55 59 65 46 30 24 10 6 2 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 20 64 82 70 66 52 55 63 58 61 74 88 106 88 82 76 82 58 27 23 44 93 63 37 14 3 1 0 0 0 1 23 12 38 75 94 89 84 74 72 77 73 64 64 63 62 60 72 71 79 67 64 62 62 63 61 55 50 43 42 41 40 40 44 43 43 33 22 12 4 1 0 0 0 0 0 0 0 1 1 16 46 63 62 58 58 54 49 44 28 13 5 8 10 8 7 6 3 1 1 2 4 13 34 30 18 9 3 1 0 0 2 7 20 22 17 12 10 48 63 50 51 49 50 54 52 43 37 45 37 29 25 34 32 37 27 42 30 9 11 30 37 45 55 52 50 52 52 53 53 53 53 50 47 44 42 42 41 41 40 35 20 12 7 8 7 10 29 52 66 81 77 76 43 13 9 6 8 14 13 14 14 35 32 16 6 2 0 9 16 8 32 31 34 23 23 32 20 29 16 27 16 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+  },
+  {
    "id": "C3",
    "kind": "clip",
    "speaker": "Raghuram Rajan",
@@ -66,12 +116,12 @@
    "placeholder": false,
    "fallback": true,
    "dur": 6.5,
-   "slot_start": 343.31,
-   "slot_end": 349.81,
+   "slot_start": 342.2,
+   "slot_end": 348.7,
    "sec": "6",
    "transcript": "AI is coming for service jobs across the world, uh, which means all of us have to adapt.",
-   "in": 343.31,
-   "out": 349.81,
+   "in": 342.2,
+   "out": 348.7,
    "ampel": "gelb",
    "einordnung": "He also sees what's coming for those jobs.",
    "burned": false,
@@ -113,12 +163,12 @@
    "placeholder": false,
    "fallback": true,
    "dur": 8.47,
-   "slot_start": 443.19,
-   "slot_end": 451.66,
+   "slot_start": 442.08,
+   "slot_end": 450.55,
    "sec": "8",
    "transcript": "Climate-vulnerable countries pay 1.2 percentage points on average more than other countries to be able to borrow money.",
-   "in": 443.19,
-   "out": 451.66,
+   "in": 442.08,
+   "out": 450.55,
    "ampel": "gelb",
    "einordnung": "Barbados's prime minister has led a push to change how poor countries borrow.",
    "burned": false,
@@ -147,63 +197,5 @@
    "cue_end": 8.44
   }
  ],
- "cards": [
-  {
-   "id": "C2",
-   "kind": "card",
-   "card": true,
-   "take": "t13",
-   "speaker": "Joshua Blumenstock",
-   "role": "UC Berkeley · co-author of the cost study",
-   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)",
-   "url": "https://www.youtube.com/watch?v=ndjmR5Iwpgs",
-   "src_start": "00:00:00.0",
-   "src_end": "00:00:10.0",
-   "lower_third": "QUOTE · JOSHUA BLUMENSTOCK · UC BERKELEY",
-   "file": null,
-   "placeholder": false,
-   "fallback": true,
-   "dur": 9.82,
-   "slot_start": 247.58,
-   "slot_end": 257.4,
-   "sec": "5",
-   "transcript": "Our results suggest that ending extreme poverty is actually fiscally possible. It's really just a question of whether society chooses to prioritize it.",
-   "in": 247.58,
-   "out": 257.4,
-   "ampel": "grün",
-   "einordnung": "One of the economists behind the study:",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.0,
-     "Our results suggest that ending"
-    ],
-    [
-     1.92,
-     "extreme poverty is actually"
-    ],
-    [
-     3.73,
-     "fiscally possible."
-    ],
-    [
-     5.42,
-     "It's really just a question"
-    ],
-    [
-     6.73,
-     "of whether society chooses"
-    ],
-    [
-     8.37,
-     "to prioritize it."
-    ]
-   ],
-   "cue_end": 9.83
-  }
- ]
+ "cards": []
 }

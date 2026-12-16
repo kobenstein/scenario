@@ -191,15 +191,15 @@ So who pays for the floor, and how much?
 
 Economists have done the math: cash only for people below the line, enough to bring extreme poverty down to about one in a hundred.
 
-> Bauchbinde: [EINBLENDUNG: ORIGINAL FOOTAGE · JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY]
+> Bauchbinde: [EINBLENDUNG: AUDIO: THE BORGEN PROJECT PODCAST · 21 DEC 2025 · JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY] (seit 16.12.2026: Sprecherbild, seine Stimme schreibt sich auf eine Goldlinie)
 
 One of the economists behind the study:
 
-[CLIP C2: Joshua Blumenstock (UC Berkeley, co-author of the cost study) – ending extreme poverty is now a political question more than a financial one · Quelle E: UC Berkeley „101 in 101“, ndjmR5Iwpgs, 2.7.2026, CC BY = grün · Passage OHNE Zahl wählen (das Video nennt wohl noch die alte Zahl 318 Mrd. $) · Wortlaut offen, ca. 10 s · v2: steht VOR unserer Hochrechnung, damit er nicht wie eine Bestätigung der 500 Mrd. klingt · Fallback-Zitatkarte A2 ✓ (Berkeley News 3.2.2026): „We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.“]
+[CLIP C2: Joshua Blumenstock (UC Berkeley, co-author of the cost study) – ending extreme poverty is now a political question more than a financial one · Quelle E: UC Berkeley „101 in 101“, ndjmR5Iwpgs, 2.7.2026, CC BY = grün · Passage OHNE Zahl wählen (das Video nennt wohl noch die alte Zahl 318 Mrd. $) · Wortlaut offen, ca. 10 s · v2: steht VOR unserer Hochrechnung, damit er nicht wie eine Bestätigung der 500 Mrd. klingt · Fallback-Zitatkarte A2 ✓ (Berkeley News 3.2.2026): „We now have a number that's as accurate as possible. And it's really not that big, which is encouraging.“ · **16.12.2026 (Jakob): seine ECHTE STIMME, nur Ton** – The Borgen Project Podcast, 21.12.2025 (Spreaker 69157628), 10:20.64–10:28.95: „It's not prohibitively expensive to address, but it's something that's like very politically and institutionally difficult.“ (Untertitel ohne „like“)]
 
 > [EINBLENDUNG: $304 BN A YEAR AT THE OLD $2.15 LINE (SAHOO ET AL. 2026) → ≈ $500 BN AT TODAY'S $3 LINE ≈ 0.46% OF WORLD GDP] · klein: OUR ESTIMATE, SCALED UP LIKE THE STUDY'S 34-COUNTRY RESULT (+64%)
 
-Their number is for the old, lower poverty line. Scaled up to today's line, it comes to roughly half a trillion dollars a year. That sounds huge. It's still less than half a cent of every dollar the world earns.
+The study's number is for the old, lower poverty line. Scaled up to today's line, it comes to roughly half a trillion dollars a year. That sounds huge. It's still less than half a cent of every dollar the world earns.
 
 > [EINBLENDUNG: AID 2025: −23% · BIGGEST DROP EVER RECORDED (OECD)] · [EINBLENDUNG: 2026: ANOTHER −7% EXPECTED (OECD)] · [EINBLENDUNG: OECD: “THESE CUTS REFLECT POLICY CHOICES”] (das OECD-Zitat gilt den Kürzungen ab 2026)
 

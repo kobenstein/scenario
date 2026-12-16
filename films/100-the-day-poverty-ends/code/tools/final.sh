@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Film 100 · FINAL (copied from film 95; needs the audio agent's audio/rerun.sh): real interview clips in -> master out. ONE command, re-runnable (port of film 81's tools/final.sh):
 #   tools/final.sh CLIPDIR [OUT.mp4]
-#   CLIPDIR = folder with C1.mp4 (Lawson) · C2.mp4 (Blumenstock) · C3.mp4 (Rajan) · C4.mp4 (Mottley) (branch f100-clips: films/100-the-day-poverty-ends/clips/).
+#   CLIPDIR = folder with the cuts named in audio/clips_cfg.json: C1-wide.mp4 (Lawson) · C2-wide.wav (Blumenstock, AUDIO ONLY since 16.12.2026: a podcast)
+#             · C3-wide.mp4 (Rajan) · C4-wide.mp4 (Mottley) (branch f100-clips: films/100-the-day-poverty-ends/clips/).
 #             clips_wav.py trims each to its voiced span; the slot takes the clip's own length and everything after it moves (audio/timing.json).
 #   CLIPDIR = none -> placeholder master (silent slots C1–C4 from audio/timing.json, quote-card fallback plates; the audio is rebuilt in placeholder mode).
 #   OUT default: /tmp/claude-0/f100/out/f100-master.mp4 (with clips) · /tmp/claude-0/f100/out/f100-master-placeholder.mp4 (none)
 # Steps: (a) bash audio/rerun.sh CLIPDIR (clip sound -> timing.json/slots.json -> mix -14 LUFS / <= -1 dBTP -> subtitles incl. the clip cues; with all four real
 #   clips it copies the finals to /mnt/project-files/scenario/film-100-armut-endet/audio/), (b) the clip frames (30 fps, 1920x1080, same trim as the sound)
-#   -> $F100CLIPS/<id>/f#####.jpg (scenes/clips100.mjs shows them full frame instead of the placeholder plate), (c) render: only the shards that touch a clip
+#   -> $F100CLIPS/<id>/f#####.jpg (scenes/clips100.mjs shows them full frame instead of the placeholder plate; an audio-only clip has no frames: the
+#   SPEAKER SHOT draws its voice from audio/clips.json "env"), (c) render: only the shards that touch a clip
 #   slot (±3 s) or lie behind a timing shift (tools/affected.mjs) are re-rendered when REUSE shards of the same code exist in $WORK, else the whole film,
 #   (d) mux mix.wav (AAC 256k) + burn subtitles.ass (x264 crf 18) + checks: 3 frames with speech must show subtitles in the band y > 860; clip share <= 10 %
 #   (tools/clip_check.py of the repo root).
@@ -30,6 +32,7 @@ rm -rf "$F100CLIPS"; mkdir -p "$F100CLIPS"; got=0
 for id in C1 C2 C3 C4; do
   [ "$CLIPDIR" != none ] || break
   j="$F100W/clipwav/$id.json"; [ -f "$j" ] || { echo "$id: no real clip -> placeholder plate"; continue; }
+  if python3 -c "import json,sys;sys.exit(0 if json.load(open('$j')).get('audio_only') else 1)"; then echo "$id: audio only -> speaker shot (no frames)"; got=1; continue; fi
   read -r file a b < <(python3 -c "import json;d=json.load(open('$j'));print(d['file'],d['file_in_s'],d['file_out_s'])")
   src="$CLIPDIR/$file"; [ -f "$src" ] || src=$(ls "$CLIPDIR"/${id}.* "$CLIPDIR"/${id}[-_]*.mp4 2>/dev/null | grep -v wide | head -1)
   mkdir -p "$F100CLIPS/$id"

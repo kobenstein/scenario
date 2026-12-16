@@ -1,0 +1,10 @@
+{
+ "_comment": "Film 100 · takes built from two ElevenLabs generations (splice_takes.py, run by fetch_work.sh and rerun.sh before align_ps.py). parts = [take file id in <dl> (vo-<id>.mp3, from fal_urls.txt), from s, to s (null = end), gain dB]; the parts are joined with an equal-power crossfade of xfade s, cut inside a sentence pause (10-ms energy minimum), and written to <dl>/vo-<take>.mp3 (libmp3lame 192k). 16.12.2026 C2 = Blumenstock's real voice (Borgen Project Podcast): after it 'Their number is for the old, lower poverty line.' no longer pointed back to anyone (one speaker, no 'our', no number), so its first sentence became 'The study's number is for the old, lower poverty line.' t14.v2 = the whole take regenerated with that sentence (same voice and settings: akQnlreIUIoJxrTrosJj, stability 0.3, similarity 0.75, seed 4301, mp3_44100_128; Whisper medium.en word for word); only its first sentence is used, the rest stays the approved v1 delivery. Pause between the two sentences 0.40 s (v1: 0.39 s). gain +0.4 dB = the speech level of v1's first sentence (v2 -23.0 dBFS, v1 -22.6 dBFS).",
+ "t14": {
+  "parts": [
+   ["t14.v2", 0.0, 3.625, 0.4],
+   ["t14.v1", 3.225, null, 0.0]
+  ],
+  "xfade": 0.02
+ }
+}

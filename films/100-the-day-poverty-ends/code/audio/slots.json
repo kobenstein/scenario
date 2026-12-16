@@ -1,12 +1,12 @@
 {
- "duration": 657.9,
+ "duration": 656.79,
  "end_screen": {
-  "start": 642.9,
+  "start": 641.79,
   "dur": 15.0,
-  "end": 657.9,
+  "end": 656.79,
   "call": "t34",
-  "call_start": 618.12,
-  "call_end": 627.79,
+  "call_start": 617.01,
+  "call_end": 626.68,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
@@ -16,8 +16,8 @@
    "end": 231.16
   },
   "t34": {
-   "start": 618.12,
-   "end": 627.79
+   "start": 617.01,
+   "end": 626.68
   }
  },
  "slots": [
@@ -42,20 +42,23 @@
    "kind": "clip",
    "sec": "5",
    "start": 247.58,
-   "end": 257.4,
-   "dur": 9.82,
+   "end": 255.89,
+   "dur": 8.31,
    "under": false,
    "placeholder": false,
    "take": "t13",
    "speaker": "Joshua Blumenstock",
-   "source": "UC Berkeley, 2 Jul 2026 (ndjmR5Iwpgs)"
+   "source": "The Borgen Project Podcast, 21 Dec 2025 (Spreaker 69157628)",
+   "file": "C2-wide.wav",
+   "file_in_s": 3.64,
+   "file_out_s": 11.95
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "6",
-   "start": 343.31,
-   "end": 349.81,
+   "start": 342.2,
+   "end": 348.7,
    "dur": 6.5,
    "under": false,
    "placeholder": false,
@@ -70,8 +73,8 @@
    "id": "C4",
    "kind": "clip",
    "sec": "8",
-   "start": 443.19,
-   "end": 451.66,
+   "start": 442.08,
+   "end": 450.55,
    "dur": 8.47,
    "under": false,
    "placeholder": false,
@@ -97,23 +100,23 @@
    "kind": "clip",
    "sec": "5",
    "start": 247.58,
-   "end": 257.4,
+   "end": 255.89,
    "under": false
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "6",
-   "start": 343.31,
-   "end": 349.81,
+   "start": 342.2,
+   "end": 348.7,
    "under": false
   },
   {
    "id": "C4",
    "kind": "clip",
    "sec": "8",
-   "start": 443.19,
-   "end": 451.66,
+   "start": 442.08,
+   "end": 450.55,
    "under": false
   }
  ]

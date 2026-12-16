@@ -7,7 +7,8 @@ each becomes a slot of kind 'clip' (own time on the timeline, original sound), C
 A slot with <clipwav_dir>/<id>.wav (clips_wav.py) takes ITS duration; without it the slot is a SILENT PLACEHOLDER of CLIP_DUR = quote words / 2.6 words/s.
 Everything after a slot moves with it (mid-rolls, subscribe calls, course line, end screen: all recomputed here). QUOTE_CARDS=1 = fallback: the narrator voices the
 quote cards (the card takes t05 / t13 / t18 / t24). The lead-in sentences ('Togo's digital minister led the work.' ...) stay in the narrator takes.
-PER-CLIP QUOTE CARD (15.12.2026, C2 Blumenstock): clips_cfg.json 'card': true -> the slot stays a slot of kind 'clip' (film.mjs anchors row C2 on T.clip('C2'), the picture
+PER-CLIP QUOTE CARD (15.12.2026 for C2 Blumenstock; since 16.12.2026 C2 is his REAL VOICE, an audio-only clip, and no slot uses a card: the mechanism
+stays for a clip that can only be a card): clips_cfg.json 'card': true -> the slot stays a slot of kind 'clip' (film.mjs anchors row C2 on T.clip('C2'), the picture
 shows the quote card because C2 has no frames), but its sound is the narrator's card take (segments.json 'card': C2, text = the >>> CLIP line of vo-v3.txt):
 the take's voiced span + CARD_HEAD / CARD_TAIL, written to <clipwav_dir>/C2.wav (no C2.json: no footage) at the take's own level (no gain match). The card is listed
 in timing.json 'quotes' too (T.quote('C2'): text, speaker, source). Its words are NOT in timing.json 'words' (like clip words): clips_json.py aligns its subtitle cues.

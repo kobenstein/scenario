@@ -4,7 +4,7 @@ usage: subs.py <audio_dir> <out_dir>
 Film 14/16/18/19/24/25/28/54/59: channel burn-in standard (FontSize 19 on 384x288, Outline 1.4, MarginV 20), one line of max 34 characters.
 Film 100 (from 95 / 81 / 90): the interview clips C1 Lawson · C2 Blumenstock · C3 Rajan · C4 Mottley get the speaker's exact words from clips.json (clips_cfg.json cues; spread over the slot while
 it is a placeholder, aligned on the real cut by clips_json.py); plain Inter, cream (#F3EFE2); years and figures as digits (twenty fifty -> 2050, the mid-thirties -> the mid-2030s), 'A.I.' -> 'AI', Lomé stays.
-QUOTE_CARDS=1: the narrator's card takes are subtitled like any VO line. A per-clip quote card in a slot (C2 since 15.12.2026) is subtitled from clips.json 'cards' like a clip. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
+QUOTE_CARDS=1: the narrator's card takes are subtitled like any VO line. A per-clip quote card in a slot (C2 on 15.12.2026 only; now a real audio clip) is subtitled from clips.json 'cards' like a clip. Every cue is ONE line of <= 34 characters (longer sentences are split into consecutive cues), so never more than 2 lines on screen."""
 import json, re, sys
 A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
 W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)

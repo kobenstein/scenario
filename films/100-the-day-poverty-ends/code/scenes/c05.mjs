@@ -2,8 +2,9 @@
 // SA '5.01' card 3 OF 5 · FLOOR: its plank sign is where c04's long plank shrank into; the sign drops into the dashed floor plank, a blank price
 //     tag lies on it (how much?) · 5.02 the plank slides into THE LINE ($3 a day): 100 figures, the ten below it (lit, 1 in 10) get coins, nine
 //     rise onto the line, one stays lit: TARGETED CASH → EXTREME POVERTY DOWN TO ≈ 1 IN 100 · 5.03 everything dims but the one lit figure; a 16:9
-//     frame grows out of it beside the name card JOSHUA BLUMENSTOCK → C2 (openFn)
-// C2   the clip slot (a quote card while there is no footage) → pulls back into the price block
+//     frame grows out of it beside the name card JOSHUA BLUMENSTOCK → C2: the frame FOLDS FLAT into his voice line (foldFn)
+// C2   his real voice (podcast, audio only, since 16.12.2026): the SPEAKER SHOT (scenes/clips100.mjs): the name card stays, his voice writes
+//     itself onto the gold line, tag AUDIO: THE BORGEN PROJECT PODCAST → pulls back into the price block
 // SB '5.04' the block $304 BN A YEAR AT THE OLD $2.15 LINE · 5.05 it grows +64 % → ≈ $500 BN AT TODAY'S $3 LINE · OUR ESTIMATE · 5.06 it towers
 //     over a tiny you · 5.07 pull back: the block shrinks into the field of the world economy (1,000 cells): its 4.6 lit cells = ≈ 0.46 % OF WORLD
 //     GDP; the hook's coin returns with its sliver (less than ½ cent of every $1)
@@ -14,7 +15,7 @@
 //     · 5.14 WOW: the lost half dissolves into light: Halved. · carrier into c06: the half bar tilts into the long falling line (C06_LINE)
 import * as K from '../lib/f100_kit.mjs';
 import * as B1 from '../lib/f100_b1.mjs';
-import { clipShot, openFn } from './clips100.mjs';
+import { clipShot, voiceBase } from './clips100.mjs';
 import { C05_SIGN } from './c04.mjs';
 import { counterAt } from './hud.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, caps, capsW, big, T, halo, drift, person, measure, prng, bump, GOLD, STEEL, AMBER, NIGHT, INK, SUN } = K;
@@ -24,7 +25,7 @@ const [SX, SY, SS] = C05_SIGN;                                                  
 const PK1 = { x0: 560, x1: 1360, y: 720, th: 16 };                               // 5.01 the dashed floor plank under the card
 const GX = (c) => 470 + 62 * c, GY = (r) => 236 + 48 * r, FH = 40;               // 5.02 the hundred: columns, the 9 rows above the line (feet), height
 const LN = { x0: 400, x1: 1100, y: 690, th: 12 }, LOW = 780, STAY = 6, CX = 1180; // the line (= the plank), the ten below (feet), the one who stays, captions
-const FRAME = [940, 300, 840];                                                   // 5.03 the 16:9 frame (→ C2), as in c03
+const FRAME = [940, 300, 840], FRH = 840 * 9 / 16, FRY = 300 + FRH / 2;          // 5.03 the 16:9 frame (→ C2), as in c03; its centre line = C2's voice line
 const BLK = { x: 720, y: 700, w: 480, h: 270 }, GROW = 1.64;                     // 5.04 the price block ($304 BN), +64 % (≈ $500 BN)
 const FLD = { x: 150, y: 330, cols: 50, rows: 20, s: 17, g: 4 }, LIT = 4.6;      // 5.07 the world economy: 1,000 cells of 0.1 %, 4.6 lit
 const LITR = [1103, 729, 93, 17];                                                // the lit cells (bottom right corner): the block lands there
@@ -79,6 +80,32 @@ function goldLine(ctx, x0, y0, x1, y1, th, a = 1, glow = 1) {
   ctx.restore();
 }
 
+// the 16:9 frame of 5.03 (screen space): SA draws it while it grows out of the lit figure, foldFn while it folds flat (o.fill: the panel's
+//   strength, o.warm: its outline cream → the gold of the voice line)
+function frame503(ctx, x, y, ww, hh, rr, fe, o = {}) {
+  ctx.save(); ctx.globalAlpha *= clamp(fe * 4);
+  const fill = o.fill ?? 1; if (fill > 0) { ctx.save(); ctx.globalAlpha *= fill;
+    ctx.fillStyle = rgba(P.night0, .45 * fe); ctx.beginPath(); ctx.roundRect(x + 14, y + 18, ww, hh, rr); ctx.fill();
+    ctx.fillStyle = K.lin(ctx, x, y, x + ww, y + hh, [[0, mixHex(NIGHT.b, GOLD.deep, .25)], [1, P.night0]]); ctx.beginPath(); ctx.roundRect(x, y, ww, hh, rr); ctx.fill();
+    ctx.fillStyle = K.rad(ctx, x + ww * .5, y + hh * .45, ww * .6, [[0, rgba(GOLD.lit, .1 * fe)], [1, rgba(GOLD.lit, 0)]]); ctx.fillRect(x, y, ww, hh); ctx.restore(); }
+  ctx.strokeStyle = mixHex(mixHex(GOLD.core, P.cream, fe), GOLD.lit, o.warm ?? 0); ctx.lineWidth = lerp(3, 2, fe); ctx.globalAlpha *= lerp(1, .75, fe); ctx.beginPath(); ctx.roundRect(x, y, ww, hh, rr); ctx.stroke(); ctx.restore();
+}
+// carrier 5.03 → C2 (foldFn): the frame FOLDS FLAT into his voice line: top and bottom edge close onto the centre line (quart), the panel goes,
+//   the outline warms from cream to the gold of the line, then C2's own line takes over in place; the rest of 5.03 (the dimmed hundred, the
+//   one lit figure) hands over under it. The name card stays: during the fold only this fn draws it (on top, once: a text glow ignores
+//   globalAlpha in @napi-rs/canvas, so a second, fading copy would double the glow and pop when it stops); SA before, C2 after (NAME).
+const NAME = ['Joshua Blumenstock', 'UC BERKELEY · CO-AUTHOR OF THE COST STUDY', 150, 560];
+const foldFn = (ctx, u, dA, dB) => {
+  dB(ctx);
+  const aA = 1 - sineIO(span(u, 0, .8)); if (aA > .002) { ctx.save(); ctx.globalAlpha = aA; dA(ctx); ctx.restore(); }
+  const k = quartIO(span(u, 0, .7)), hh = FRH * (1 - k), la = 1 - span(u, .72, .9);
+  if (la > 0) { ctx.save(); ctx.globalAlpha *= la;
+    if (hh > 1.5) frame503(ctx, FRAME[0], FRY - hh / 2, FRAME[2], hh, Math.min(10, hh / 2), 1, { fill: 1 - span(u, .1, .62), warm: k });
+    else voiceBase(ctx, FRAME[0], FRY, FRAME[2], 1);
+    ctx.restore(); }
+  K.nameCard(ctx, ...NAME, 1);
+};
+
 // ---------------------------------------------------------------- THE COUNTER STORY (5.11–6.01): shared by c05 and c06
 // counterStory(Tm, R) → { v(t): the in-picture counter (811 M; its last digits tick up and stop in 5.12; it falls fast to 405 M in 5.13 and has
 //   landed before the HUD shows again at 5.14), bar(ctx, t): the gold bar in all its states (5.11 hold line → 5.12 the counter's bar → it halves
@@ -120,9 +147,12 @@ export default async function c05(Tm, R) {
   const mapA = (m, x, y) => [m.fx + (x - m.fx) * m.z, m.fy + (y - m.fy) * m.z];
   const RISE = Array.from({ length: 10 }, (_, k) => (k === STAY ? null : tEnough + .15 + .14 * (k < STAY ? k : k - 1)));
   const tCoin = (k) => tCash + .12 + .12 * k, tAbs = (k) => (k === STAY ? tEnough + .8 : RISE[k]) + .1;
-  const SA = { id: '5.01', out: { k: 'fn', lead: .4, dur: .9, fn: openFn(FRAME) },
+  const tFold = R['C2'] - .4 - .4;   // the fold starts: C2's pre (.4, clipShot) + this carrier's lead (.4); from then on foldFn draws the frame
+  const SA = { id: '5.01', out: { k: 'fn', lead: .4, dur: .9, fn: foldFn },
     draw(ctx, t, s) {
-      B1.ground(ctx, t, { glow: [960, 600, 1000, .38], stars: 50 });
+      // from tFold on C2 lies under this shot with the same ground: not drawn twice (a gradient drawn again at a low alpha brightens by ~1/255
+      //   in @napi-rs/canvas, which would step back when the fold stops drawing this shot)
+      if (t < tFold) B1.ground(ctx, t, { glow: [960, 600, 1000, .38], stars: 50 });
       const m = cA(t), dim = sineIO(span(t, t503 - .3, t503 + .6)), capA = 1 - dim;
       ctx.save(); B1.zoomAt(ctx, m.z, m.fx, m.fy);
       // the card (its plank sign is c04's plank, landed) · the dashed floor plank draws in under it on "floor", a blank price tag lies on it
@@ -164,17 +194,14 @@ export default async function c05(Tm, R) {
         ctx.restore(); }
       // 5.03: the 16:9 frame grows out of the one lit figure (→ C2), the name card
       const fe = quartIO(span(t, tEcon - .35, tEcon + .75));
-      if (fe > 0) { const [px, py] = mapA(m, GX(STAY) + PPL[90 + STAY].jx, LOW - FH * .5), bw = 46 * m.z, bh = 56 * m.z, FHh = FRAME[2] * 9 / 16;
-        const x = lerp(px - bw / 2, FRAME[0], fe), y = lerp(py - bh / 2, FRAME[1], fe), ww = lerp(bw, FRAME[2], fe), hh = lerp(bh, FHh, fe), rr = lerp(6, 10, fe);
-        ctx.save(); ctx.globalAlpha *= clamp(fe * 4);
-        ctx.fillStyle = rgba(P.night0, .45 * fe); ctx.beginPath(); ctx.roundRect(x + 14, y + 18, ww, hh, rr); ctx.fill();
-        ctx.fillStyle = K.lin(ctx, x, y, x + ww, y + hh, [[0, mixHex(NIGHT.b, GOLD.deep, .25)], [1, P.night0]]); ctx.beginPath(); ctx.roundRect(x, y, ww, hh, rr); ctx.fill();
-        ctx.fillStyle = K.rad(ctx, x + ww * .5, y + hh * .45, ww * .6, [[0, rgba(GOLD.lit, .1 * fe)], [1, rgba(GOLD.lit, 0)]]); ctx.fillRect(x, y, ww, hh);
-        ctx.strokeStyle = mixHex(GOLD.core, P.cream, fe); ctx.lineWidth = lerp(3, 2, fe); ctx.globalAlpha *= lerp(1, .75, fe); ctx.beginPath(); ctx.roundRect(x, y, ww, hh, rr); ctx.stroke(); ctx.restore(); }
-      K.nameCard(ctx, 'Joshua Blumenstock', 'UC BERKELEY · CO-AUTHOR OF THE COST STUDY', 150, 560, span(t, tEcon - .6, tEcon + .2));
+      if (fe > 0 && t < tFold) { const [px, py] = mapA(m, GX(STAY) + PPL[90 + STAY].jx, LOW - FH * .5), bw = 46 * m.z, bh = 56 * m.z;
+        frame503(ctx, lerp(px - bw / 2, FRAME[0], fe), lerp(py - bh / 2, FRAME[1], fe), lerp(bw, FRAME[2], fe), lerp(bh, FRH, fe), lerp(6, 10, fe), fe); }
+      if (t < tFold) K.nameCard(ctx, ...NAME, span(t, tEcon - .6, tEcon + .2));   // from tFold on the fold draws it (see foldFn), then C2
     } };
 
-  const C2 = clipShot(Tm, R, 'C2', '5.04', { into: [BLK.x, BLK.y - BLK.h, BLK.w] });
+  // C2 the speaker shot: SA's ground and name card, the voice line on the frame's centre line (scenes/clips100.mjs)
+  const C2 = clipShot(Tm, R, 'C2', '5.04', { into: [BLK.x, BLK.y - BLK.h, BLK.w], voice: { ground: (ctx, t) => B1.ground(ctx, t, { glow: [960, 600, 1000, .38], stars: 50 }),
+    line: [FRAME[0], FRY, FRAME[2]], name: NAME, nameFrom: tFold + .9, t0: tFold } });
 
   // ================================================================ SB the price block: $304 BN → ≈ $500 BN → a tiny you → the world economy
   const cB = (t) => ({ z: 1 + .05 * sineIO(span(t, t504 + .4, t507 - .2)) - .05 * sineIO(span(t, t507, t507 + 1.6)), fx: 1040 + drift(t, 5, 1), fy: 620 + drift(t, 3, 3) });

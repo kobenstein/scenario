@@ -80,8 +80,8 @@ C1||C|CLIP C1 Cina Lawson (ORIGINAL FOOTAGE · lower third CINA LAWSON / LED TOG
 5.01|So who pays for the|M|CHAPTER CARD 3 OF 5 · FLOOR (cream-gold, sign: a plank); the dashed floor plank with a blank price tag|y|the price tag|K
 5.02|Economists have done the|E|a field of 100 figures, the poorest below a line get coins; only 1 stays lit: TARGETED CASH → EXTREME POVERTY DOWN TO ≈ 1 IN 100 (SAHOO, BLUMENSTOCK ET AL. 2026)|y|the one lit figure|
 5.03|One of the economists behind|E|name card JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY; a 16:9 frame opens|y|the 16:9 frame (openFn)|
-C2||C|CLIP C2 Joshua Blumenstock (ORIGINAL FOOTAGE · lower third); fallback QUOTE CARD: "We now have a number that's as accurate as possible. And it's really not that big, which is encouraging." · UC BERKELEY, 2 JUL 2026|y|pull into the price block|
-5.04|Their number is for the|E|a block $304 BN A YEAR AT THE OLD $2.15 LINE (SAHOO ET AL. 2026)|y|the block|
+C2||C|CLIP C2 Joshua Blumenstock, REAL VOICE, audio only (The Borgen Project Podcast, 21 Dec 2025): SPEAKER SHOT: the 16:9 frame of 5.03 folds flat into a gold voice line that his real voice writes from left to right (loudness envelope of the cut, a voice light at the write head), the name card of 5.03 stays (JOSHUA BLUMENSTOCK · UC BERKELEY · CO-AUTHOR OF THE COST STUDY), tag AUDIO: THE BORGEN PROJECT PODCAST · 21 DEC 2025; subtitles "It's not prohibitively expensive to address, but it's something that's (like) very politically and institutionally difficult."|y|pull into the price block|
+5.04|The study's number is for|E|a block $304 BN A YEAR AT THE OLD $2.15 LINE (SAHOO ET AL. 2026)|y|the block|
 5.05|Scaled up to today's line|E|the block grows +64 % → ≈ $500 BN A YEAR AT TODAY'S $3 LINE · OUR ESTIMATE (+64% AS IN THE STUDY'S 34 COUNTRIES)|n|the block|
 5.06|That sounds huge|M|beat: the block towers over a tiny you (yellow coat)|n|the block shrinks|
 5.07|It's still less than half|E|the block shrinks into a huge field of the world economy (1,000 cells); its share: ≈ 0.46% OF WORLD GDP; the hook's coin sliver returns|y|the field|
