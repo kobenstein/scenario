@@ -216,7 +216,7 @@ export default async function c12(Tm, R) {
   // ================================================================ S522 A NUMBER WITH YOUR NAME → S523 LEITBILD 4: WORTH GUARDING TOGETHER · END
   const LG = { x: 1010, y: 160, w: 680, rows: 9, hi: 4 };
   const cam6 = (t) => { const a = R['S.23'] - .2; return { z: 1.22 - .22 * sineIO(span(t, a, a + 7)), fx: 1440, fy: 640 }; };
-  const PR = [1380, 600, 128, 72];   // where the computer goes: the bank's heart, on the crack (plate space)
+  const PR = [1310, 560, 288, 162];   // where the computer goes: the bank's heart, on the crack (plate space; ~5× pull, not 12×: the plate stays sharp)
   const pullWin = (t) => { const c = cam6(t), [x, y] = toScr(c, PR[0], PR[1]); return [x, y, PR[2] * c.z, PR[3] * c.z]; };
   const S522 = { id: 'S.22', pre: .2, out: { k: 'pull', lead: .45, dur: 1.35, ease: sineIO, fadeFrom: .55, fadeTo: .95, radius: 10, win: (t) => pullWin(t) },
     draw(ctx, t, s) {
