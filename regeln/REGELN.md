@@ -266,6 +266,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
 
 ## Änderungslog
+- 16.12.2026: `clip-schritt.md` Sprecher im Bild (In-Punkt hinter den Kamerawechsel, Kachel-Ausschnitt, J-Schnitt; Ton und Bild aus einer Schnittliste) und Fassung tauschen ohne Lücke (neue privat mit gleichem publishAt, alte erst nach der Verarbeitung ausplanen, Playlist-Platz tauschen) (Lehre aus #89 V2).
 - 16.12.2026: §13.15 Pop-Check über den ganzen Film, `globalAlpha` in Kits nur multiplizieren, nichts voll einschalten (Lehre aus #89: Karten, Turm und Platz ploppten).
 - 16.12.2026: §12 Pin-Termin 1–2 Min nach Release (13:02/17:02 automatisch, Sonder-Slots einmalig publishAt + 2 Min), 18:07-Check bleibt Netz (Jakob 16.12.).
 - 16.12.2026: §5.4 „AI“ im Sprechertext immer als „artificial intelligence“ ausschreiben, kein Kürzel mehr (Jakob 16.12., Vorschau-Raum-Kommentar zu #82).
