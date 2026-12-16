@@ -1,0 +1,818 @@
+[
+{
+"id": "H.01",
+"phrase": "A.I. can now hear",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "H.02",
+"phrase": "A hand writes on",
+"type": "M",
+"flag": ""
+},
+{
+"id": "H.03",
+"phrase": "The camera never sees",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.04",
+"phrase": "Only the hand, and",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.05",
+"phrase": "The A.I. hears the",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.06",
+"phrase": "It watches the hand",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.07",
+"phrase": "Then it writes back:",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "H.08",
+"phrase": "Capital H.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.09",
+"phrase": "Capital W.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.10",
+"phrase": "You couldn't read that.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.11",
+"phrase": "It did.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.12",
+"phrase": "So what else can",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "H.13",
+"phrase": "This trick didn't come",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.14",
+"phrase": "A user found it,",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "H.15",
+"phrase": "Others repeated it.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.16",
+"phrase": "It worked for them",
+"type": "E",
+"flag": ""
+},
+{
+"id": "H.17",
+"phrase": "The machine came first.",
+"type": "S",
+"flag": ""
+},
+{
+"id": "H.18",
+"phrase": "The list of what",
+"type": "S",
+"flag": ""
+},
+{
+"id": "H.19",
+"phrase": "Within days, people got",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "H.20",
+"phrase": "To label Jimi Hendrix's",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "H.21",
+"phrase": "And to teach smart",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "1.01",
+"phrase": "It's called G.P.T.",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "1.02",
+"phrase": "Until now, when its",
+"type": "E",
+"flag": ""
+},
+{
+"id": "1.03",
+"phrase": "Astra takes in sound",
+"type": "E",
+"flag": ""
+},
+{
+"id": "1.04",
+"phrase": "OpenAI, on launch day:",
+"type": "M",
+"flag": ""
+},
+{
+"id": "K1",
+"phrase": null,
+"type": "C",
+"flag": "opt"
+},
+{
+"id": "K1e",
+"phrase": "Astra can understand how",
+"type": "E",
+"flag": "opt"
+},
+{
+"id": "2.01",
+"phrase": "Say your car makes",
+"type": "S",
+"flag": "A"
+},
+{
+"id": "2.02",
+"phrase": "Can Astra hear what's",
+"type": "S",
+"flag": ""
+},
+{
+"id": "2.03",
+"phrase": "A user on X",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "2.04",
+"phrase": "According to the post,",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.05",
+"phrase": "The head of a",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.06",
+"phrase": "Call it a first",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.07",
+"phrase": "But a sound can",
+"type": "M",
+"flag": ""
+},
+{
+"id": "2.08",
+"phrase": "It can carry a",
+"type": "M",
+"flag": ""
+},
+{
+"id": "2.09",
+"phrase": "Tech writer Trung Phan",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "2.10",
+"phrase": "Astra works out the",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.11",
+"phrase": "Then it comes to",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.12",
+"phrase": "A good sign.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.13",
+"phrase": "Not a guarantee.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.14",
+"phrase": "For now, mute your",
+"type": "M",
+"flag": ""
+},
+{
+"id": "2.15",
+"phrase": "The clicks can give",
+"type": "M",
+"flag": ""
+},
+{
+"id": "2.16",
+"phrase": "It can also hear",
+"type": "S",
+"flag": ""
+},
+{
+"id": "2.17",
+"phrase": "Georgios Konstantopoulos has played",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "2.18",
+"phrase": "One Jimi Hendrix song",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.19",
+"phrase": "He gave Astra a",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.20",
+"phrase": "It labeled the guitar,",
+"type": "E",
+"flag": ""
+},
+{
+"id": "2.21",
+"phrase": "The song you never",
+"type": "S",
+"flag": ""
+},
+{
+"id": "3.01",
+"phrase": "What happens when it",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "3.02",
+"phrase": "Creator Audrey filmed her",
+"type": "M",
+"flag": ""
+},
+{
+"id": "3.03",
+"phrase": "The first answer didn't",
+"type": "E",
+"flag": ""
+},
+{
+"id": "3.04",
+"phrase": "So she asked it",
+"type": "E",
+"flag": ""
+},
+{
+"id": "K2",
+"phrase": null,
+"type": "C",
+"flag": "opt"
+},
+{
+"id": "K2e",
+"phrase": "The second answer picked",
+"type": "E",
+"flag": "opt"
+},
+{
+"id": "3.05",
+"phrase": "Sometimes it sees more",
+"type": "W",
+"flag": ""
+},
+{
+"id": "3.06",
+"phrase": "Business professor Ethan Mollick",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "3.07",
+"phrase": "To his surprise, it",
+"type": "M",
+"flag": ""
+},
+{
+"id": "3.08",
+"phrase": "His verdict:",
+"type": "E",
+"flag": ""
+},
+{
+"id": "3.09",
+"phrase": "This channel exists for",
+"type": "S",
+"flag": ""
+},
+{
+"id": "3.10",
+"phrase": "Want that too?",
+"type": "S",
+"flag": ""
+},
+{
+"id": "3.11",
+"phrase": "Then subscribe.",
+"type": "S",
+"flag": ""
+},
+{
+"id": "4.01",
+"phrase": "Seeing is one thing.",
+"type": "E",
+"flag": "A"
+},
+{
+"id": "4.02",
+"phrase": "Can it build, too?",
+"type": "E",
+"flag": ""
+},
+{
+"id": "4.03",
+"phrase": "A.I. investor Justine Moore",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "4.04",
+"phrase": "She had tried that",
+"type": "E",
+"flag": ""
+},
+{
+"id": "4.05",
+"phrase": "Hours after this one",
+"type": "E",
+"flag": ""
+},
+{
+"id": "4.06",
+"phrase": "Streamer Max Blade had",
+"type": "M",
+"flag": ""
+},
+{
+"id": "4.07",
+"phrase": "Then the design left",
+"type": "M",
+"flag": ""
+},
+{
+"id": "K3",
+"phrase": null,
+"type": "C",
+"flag": "opt"
+},
+{
+"id": "K3e",
+"phrase": "He ran its design",
+"type": "M",
+"flag": "opt"
+},
+{
+"id": "K3f",
+"phrase": "Twice.",
+"type": "M",
+"flag": "opt"
+},
+{
+"id": "5.01",
+"phrase": "Can it find a",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "5.02",
+"phrase": "Developer Rohan Philip picked",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "5.03",
+"phrase": "Decades later, salvage crews",
+"type": "M",
+"flag": ""
+},
+{
+"id": "5.04",
+"phrase": "Then the wreck was",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.05",
+"phrase": "Astra rebuilt Earth's magnetic",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.06",
+"phrase": "It took about an",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.07",
+"phrase": "He calls it the",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.08",
+"phrase": "Proof still needs a",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.09",
+"phrase": "So it may have",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.10",
+"phrase": "Then Vlad Marian gave",
+"type": "M",
+"flag": "P"
+},
+{
+"id": "5.11",
+"phrase": "Its first turn of",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.12",
+"phrase": "It remembered what worked,",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.13",
+"phrase": "Someone who knows how",
+"type": "E",
+"flag": ""
+},
+{
+"id": "5.14",
+"phrase": "But he says it",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.01",
+"phrase": "So does it really",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "6.02",
+"phrase": "At a few narrow",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.03",
+"phrase": "It read handwriting it",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.04",
+"phrase": "Most of us can't",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.05",
+"phrase": "Though so far, the",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.06",
+"phrase": "And OpenAI's own help",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.07",
+"phrase": "It can even be",
+"type": "M",
+"flag": ""
+},
+{
+"id": "6.08",
+"phrase": "Someone whose profile points",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "6.09",
+"phrase": "A viewer replied:",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "6.10",
+"phrase": "The viewer pointed to",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.11",
+"phrase": "The team at Every",
+"type": "M",
+"flag": ""
+},
+{
+"id": "6.12",
+"phrase": "Their verdict:",
+"type": "M",
+"flag": ""
+},
+{
+"id": "K4",
+"phrase": null,
+"type": "C",
+"flag": "opt"
+},
+{
+"id": "K4e",
+"phrase": "Astra is good.",
+"type": "E",
+"flag": "opt"
+},
+{
+"id": "K4f",
+"phrase": "That's still not enough.",
+"type": "E",
+"flag": "opt"
+},
+{
+"id": "K4g",
+"phrase": "They generally had to",
+"type": "E",
+"flag": "opt"
+},
+{
+"id": "6.13",
+"phrase": "So yes: in some",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.14",
+"phrase": "In others, it still",
+"type": "E",
+"flag": ""
+},
+{
+"id": "6.15",
+"phrase": "It catches what we",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.01",
+"phrase": "Back to our first",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "7.02",
+"phrase": "OpenAI itself asks: what",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.03",
+"phrase": "People are already answering.",
+"type": "E",
+"flag": "P"
+},
+{
+"id": "7.04",
+"phrase": "Like those smart glasses",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.05",
+"phrase": "Developer Paolo Rosson turned",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.06",
+"phrase": "Now the glasses pick",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.07",
+"phrase": "No new hardware.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.08",
+"phrase": "Just code.",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.09",
+"phrase": "That's the new era.",
+"type": "M",
+"flag": "*"
+},
+{
+"id": "7.10",
+"phrase": "Every new model opens",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.11",
+"phrase": "Many are still waiting",
+"type": "M",
+"flag": "*"
+},
+{
+"id": "7.12",
+"phrase": "And finding one can",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.13",
+"phrase": "Start with your own",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.14",
+"phrase": "The noise in your",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.15",
+"phrase": "The swing you can't",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.16",
+"phrase": "The song you never",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.17",
+"phrase": "Film it.",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.18",
+"phrase": "Ask what it notices.",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.19",
+"phrase": "Then check with someone",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.20",
+"phrase": "The machine came first.",
+"type": "S",
+"flag": "A"
+},
+{
+"id": "7.21",
+"phrase": "The list of what",
+"type": "S",
+"flag": ""
+},
+{
+"id": "7.22",
+"phrase": "The next line could",
+"type": "S",
+"flag": ""
+},
+{
+"id": "7.23",
+"phrase": "This channel exists so",
+"type": "S",
+"flag": ""
+},
+{
+"id": "7.24",
+"phrase": "Want that too?",
+"type": "S",
+"flag": ""
+},
+{
+"id": "7.25",
+"phrase": "Then subscribe.",
+"type": "S",
+"flag": ""
+},
+{
+"id": "7.26",
+"phrase": "Want to learn how",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.27",
+"phrase": "I will share my",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.28",
+"phrase": "The waitlist is in",
+"type": "E",
+"flag": ""
+},
+{
+"id": "7.29",
+"phrase": "Hello World.",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "7.30",
+"phrase": "The first words programmers",
+"type": "M",
+"flag": ""
+},
+{
+"id": "7.31",
+"phrase": "Now a computer heard",
+"type": "W",
+"flag": "A"
+},
+{
+"id": "END",
+"phrase": null,
+"type": "W",
+"flag": "A"
+}
+]

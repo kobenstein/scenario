@@ -1,0 +1,40 @@
+[
+{
+"f": "M0",
+"from": 0.0,
+"fin": 2.0,
+"note": "H hook: the hand and the pen, Hello World, a user found it, the three previews (film 95 track M0, reused; centroid 610 Hz)"
+},
+{
+"f": "M1",
+"from_word": "It's called G.P.T.",
+"dt": -0.6,
+"fin": 3.0,
+"note": "1 the model + K1, 2 IT HEARS: car noise, the typed password, Hendrix note by note (film 95 M1 'focused and grounded'; 172 s, no loop even with K1)"
+},
+{
+"f": "M4",
+"from_word": "What happens when it watches?",
+"dt": -0.6,
+"fin": 3.0,
+"note": "3 IT SEES: golf swing + K2, Mollick, subscribe 1 · 4 IT BUILDS WHAT IT SEES: house tour, fidget spinner + K3 (film 95 M4 'warm and full of wonder'; 121 s)"
+},
+{
+"f": "M2",
+"from_word": "Can it find a ship",
+"dt": -0.6,
+"fin": 3.0,
+"note": "5 IT DOESN'T STOP: the Vedamore, robot hands · 6 BETTER THAN US?: narrow tricks, limits, the Messi arrows + K4, it still needs us (film 95 M2 'clear and deliberate'; 148 s)"
+},
+{
+"f": "M5",
+"from_word": "Back to our first question",
+"dt": -0.6,
+"fin": 3.0,
+"fade_end": {
+"start_before_end": 15.0,
+"to_before_end": 1.0
+},
+"note": "7 WHAT WILL YOU FIND?: OpenAI asks, sonar glasses, the new era, subscribe 2, course line, Hello World; fades out over the 15 s end screen (film 95 M5, the brightest track: centroid 1025 Hz)"
+}
+]

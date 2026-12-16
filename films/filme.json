@@ -676,5 +676,17 @@
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-82",
   "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
+ },
+ {
+  "nr": 108,
+  "ordner": "108-ai-can-now-hear-and-see",
+  "titel": "GPT-6.3's Crazy New Abilities",
+  "video": "HmoY_KIf9uM",
+  "veroeffentlicht": "2026-12-16",
+  "skript_quellen": [
+   "film-108-astra"
+  ],
+  "thumbnail_quelle": "films/108-ai-can-now-hear-and-see/verpackung (Bilder nicht im Repo)",
+  "code_herkunft": "claude/f108-astra:films/108-ai-can-now-hear-and-see"
  }
 ]

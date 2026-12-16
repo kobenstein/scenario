@@ -1,0 +1,233 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] A.I. can now hear and see some things better than us.\n\nA hand writes on paper. The camera never sees the page. Only the hand, and the top of the pen.\n\nThe A.I. hears the pen scratch. It watches the hand move.\n\nThen it writes back: Hello World. Capital H. Capital W.\n\nYou couldn't read that. It did.\n\nSo what else can it hear, and see, that we can't?\n\nThis trick didn't come from its makers. A user found it, hours after launch. Others repeated it. It worked for them too.",
+  "script": "A.I. can now hear and see some things better than us.\n\nA hand writes on paper. The camera never sees the page. Only the hand, and the top of the pen.\n\nThe A.I. hears the pen scratch. It watches the hand move.\n\nThen it writes back: Hello World. Capital H. Capital W.\n\nYou couldn't read that. It did.\n\nSo what else can it hear, and see, that we can't?\n\nThis trick didn't come from its makers. A user found it, hours after launch. Others repeated it. It worked for them too.",
+  "chars": 471
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "The machine came first. The list of what it can do is being written right now, by people like you.\n\nWithin days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.",
+  "script": "The machine came first. The list of what it can do is being written right now, by people like you.\n\nWithin days, people got it to hear words typed on a keyboard it couldn't see. To label Jimi Hendrix's guitar, note by note. And to teach smart glasses with no camera to see hands.",
+  "chars": 279
+ },
+ {
+  "id": "t02",
+  "sec": "1",
+  "text": "It's called G.P.T. six point three Astra, from OpenAI, the company behind ChatGPT.\n\nUntil now, when its models analyzed a recording, they read a transcript and looked at single frames. Astra takes in sound and motion directly, the way we do. OpenAI, on launch day:",
+  "script": "It's called G.P.T. six point three Astra, from OpenAI, the company behind ChatGPT.\n\nUntil now, when its models analyzed a recording, they read a transcript and looked at single frames. Astra takes in sound and motion directly, the way we do. OpenAI, on launch day:",
+  "chars": 264,
+  "lead": "K1"
+ },
+ {
+  "id": "K1",
+  "sec": "1",
+  "slot": true,
+  "speaker": "OpenAI (Sprecher im Video unbekannt)",
+  "source": "DGDYHz6j2-8 ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26)",
+  "yt": "DGDYHz6j2-8",
+  "window": "ZEITMARKE OFFEN (Suchfenster 0:00–1:20, nicht den Klavier/Cello-Teil ab ~1:26)",
+  "topic": "wie Astra Sprache, Geräusch und Bewegung zusammen versteht",
+  "lead_text": "OpenAI, on launch day:"
+ },
+ {
+  "id": "t03",
+  "sec": "1",
+  "text": "Astra can understand how speech, sound and motion fit together over time.",
+  "script": "Astra can understand how speech, sound and motion fit together over time.",
+  "chars": 73,
+  "ersatz": "K1"
+ },
+ {
+  "id": "t04",
+  "sec": "2",
+  "text": "Say your car makes a noise it shouldn't. Can Astra hear what's wrong?\n\nA user on X gave Astra only the sound. According to the post, it named a worn joint on the drive shaft, and modeled the part in 3D.\n\nThe head of a car-repair shop in Brazil warns: without seeing the car, testing it and reading its computer, there's no diagnosis. Call it a first clue.\n\nBut a sound can carry more than a fault. It can carry a secret.",
+  "script": "Say your car makes a noise it shouldn't. Can Astra hear what's wrong?\n\nA user on X gave Astra only the sound. According to the post, it named a worn joint on the drive shaft, and modeled the part in 3D.\n\nThe head of a car-repair shop in Brazil warns: without seeing the car, testing it and reading its computer, there's no diagnosis. Call it a first clue.\n\nBut a sound can carry more than a fault. It can carry a secret.",
+  "chars": 420
+ },
+ {
+  "id": "t05",
+  "sec": "2",
+  "text": "Tech writer Trung Phan shared a test: a man types, with the keyboard out of the picture. Astra works out the words from the clicks and his fingers. Then it comes to what may be a password, and chooses not to say it.\n\nA good sign. Not a guarantee. For now, mute your mic before you type a password on a call. The clicks can give it away.\n\nIt can also hear what's beautiful.",
+  "script": "Tech writer Trung Phan shared a test: a man types, with the keyboard out of the picture. Astra works out the words from the clicks and his fingers. Then it comes to what may be a password, and chooses not to say it.\n\nA good sign. Not a guarantee. For now, mute your mic before you type a password on a call. The clicks can give it away.\n\nIt can also hear what's beautiful.",
+  "chars": 372
+ },
+ {
+  "id": "t06",
+  "sec": "2",
+  "text": "Georgios Konstantopoulos has played guitar for twenty-two years. One Jimi Hendrix song cost him countless hours. He gave Astra a live recording. It labeled the guitar, note by note.\n\nThe song you never figured out might be one video away.",
+  "script": "Georgios Konstantopoulos has played guitar for twenty-two years. One Jimi Hendrix song cost him countless hours. He gave Astra a live recording. It labeled the guitar, note by note.\n\nThe song you never figured out might be one video away.",
+  "chars": 238
+ },
+ {
+  "id": "t07",
+  "sec": "3",
+  "text": "What happens when it watches?\n\nCreator Audrey filmed her golf swing and asked what she was doing wrong. The first answer didn't help much. So she asked it to think like a golf coach.",
+  "script": "What happens when it watches?\n\nCreator Audrey filmed her golf swing and asked what she was doing wrong. The first answer didn't help much. So she asked it to think like a golf coach.",
+  "chars": 182,
+  "lead": "K2"
+ },
+ {
+  "id": "K2",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Audrey (Softgirlnocode)",
+  "source": "k_0vE_8B8Cs ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“)",
+  "yt": "k_0vE_8B8Cs",
+  "window": "ZEITMARKE OFFEN (Suchfenster 4:44–6:26, Kapitel „8. AI Golf Coach“)",
+  "topic": "zweiter Anlauf, Astra findet etwas an ihrem Knie",
+  "lead_text": "So she asked it to think like a golf coach."
+ },
+ {
+  "id": "t08",
+  "sec": "3",
+  "text": "The second answer picked up on something she was doing with her knee.",
+  "script": "The second answer picked up on something she was doing with her knee.",
+  "chars": 69,
+  "ersatz": "K2"
+ },
+ {
+  "id": "t09",
+  "sec": "3",
+  "text": "Sometimes it sees more than you asked for. Business professor Ethan Mollick gave it drone footage of a construction site and asked how the safety rules should change. To his surprise, it added close-ups of possible problems. His verdict: “The visual understanding was impressively high.”",
+  "script": "Sometimes it sees more than you asked for. Business professor Ethan Mollick gave it drone footage of a construction site and asked how the safety rules should change. To his surprise, it added close-ups of possible problems. His verdict: “The visual understanding was impressively high.”",
+  "chars": 287
+ },
+ {
+  "id": "t10",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "script": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "chars": 132,
+  "cta": true
+ },
+ {
+  "id": "t11",
+  "sec": "4",
+  "text": "Seeing is one thing. Can it build, too?\n\nA.I. investor Justine Moore gave it a link to a house listing and asked for a video tour, with sound. She had tried that on almost every new model. Hours after this one came out, she posted: it's the only one to nail it.\n\nStreamer Max Blade had it design a fidget spinner. Then the design left the screen.",
+  "script": "Seeing is one thing. Can it build, too?\n\nA.I. investor Justine Moore gave it a link to a house listing and asked for a video tour, with sound. She had tried that on almost every new model. Hours after this one came out, she posted: it's the only one to nail it.\n\nStreamer Max Blade had it design a fidget spinner. Then the design left the screen.",
+  "chars": 346,
+  "lead": "K3"
+ },
+ {
+  "id": "K3",
+  "sec": "4",
+  "slot": true,
+  "speaker": "Max Blade",
+  "source": "JYDjjF-ORdk ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“)",
+  "yt": "JYDjjF-ORdk",
+  "window": "ZEITMARKE OFFEN (Suchfenster 4:44–6:41, Kapitel „I printed Astra's design“)",
+  "topic": "Astras Fidget-Spinner kommt aus seinem eigenen 3D-Drucker",
+  "lead_text": "Then the design left the screen."
+ },
+ {
+  "id": "t12",
+  "sec": "4",
+  "text": "He ran its design through his own 3D printer. Twice.",
+  "script": "He ran its design through his own 3D printer. Twice.",
+  "chars": 52,
+  "ersatz": "K3"
+ },
+ {
+  "id": "t13",
+  "sec": "5",
+  "text": "Can it find a ship that was lost twice?\n\nDeveloper Rohan Philip picked one: the steamship Vedamore, sunk off Ire-land in the First World War. Decades later, salvage crews brought up its copper. Then the wreck was lost again. Astra rebuilt Earth's magnetic field as it was back then, corrected the old reported position, and landed near an unidentified wreck. It took about an afternoon.\n\nHe calls it the leading candidate. Proof still needs a close look. So it may have found the Vedamore again.",
+  "script": "Can it find a ship that was lost twice?\n\nDeveloper Rohan Philip picked one: the steamship Vedamore, sunk off Ireland in the First World War. Decades later, salvage crews brought up its copper. Then the wreck was lost again. Astra rebuilt Earth's magnetic field as it was back then, corrected the old reported position, and landed near an unidentified wreck. It took about an afternoon.\n\nHe calls it the leading candidate. Proof still needs a close look. So it may have found the Vedamore again.",
+  "chars": 494
+ },
+ {
+  "id": "t14",
+  "sec": "5",
+  "text": "Then Vlad Marian gave it hands: two robot arms, and a memory. Its first turn of a Rubik's cube took well over an hour. It remembered what worked, and solved the whole cube in about a day. Someone who knows how needs minutes. But he says it had no robot training.",
+  "script": "Then Vlad Marian gave it hands: two robot arms, and a memory. Its first turn of a Rubik's cube took well over an hour. It remembered what worked, and solved the whole cube in about a day. Someone who knows how needs minutes. But he says it had no robot training.",
+  "chars": 262
+ },
+ {
+  "id": "t15",
+  "sec": "6",
+  "text": "So does it really hear and see better than us?\n\nAt a few narrow tricks, in people's tests, yes. It read handwriting it never saw, and words typed on a keyboard it never saw. Most of us can't do that. Though so far, the handwriting was only short words.\n\nAnd OpenAI's own help page warns it can miss brief events, fast motion and small text.",
+  "script": "So does it really hear and see better than us?\n\nAt a few narrow tricks, in people's tests, yes. It read handwriting it never saw, and words typed on a keyboard it never saw. Most of us can't do that. Though so far, the handwriting was only short words.\n\nAnd OpenAI's own help page warns it can miss brief events, fast motion and small text.",
+  "chars": 340
+ },
+ {
+  "id": "t16",
+  "sec": "6",
+  "text": "It can even be wrong in a way that looks right. Someone whose profile points to OpenAI shared its breakdown of a Messi goal. A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” The viewer pointed to arrows showing moves that never happened.\n\nThe team at Every tests new models on real work. Their verdict:",
+  "script": "It can even be wrong in a way that looks right. Someone whose profile points to OpenAI shared its breakdown of a Messi goal. A viewer replied: “This is incredibly convincing, so much so that you assume it's correct.” The viewer pointed to arrows showing moves that never happened.\n\nThe team at Every tests new models on real work. Their verdict:",
+  "chars": 345,
+  "lead": "K4"
+ },
+ {
+  "id": "K4",
+  "sec": "6",
+  "slot": true,
+  "speaker": "Dan Shipper oder Katie Parrott (Every)",
+  "source": "mwM_jdO-3jc ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“)",
+  "yt": "mwM_jdO-3jc",
+  "window": "ZEITMARKE OFFEN (Suchfenster 11:19–12:38, Kapitel „Conclusion“)",
+  "topic": "gut, aber noch nicht genug, man muss dabeibleiben und ihm sagen, was es als Nächstes versuchen soll",
+  "lead_text": "Their verdict:"
+ },
+ {
+  "id": "t17",
+  "sec": "6",
+  "text": "Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.",
+  "script": "Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.",
+  "chars": 103,
+  "ersatz": "K4"
+ },
+ {
+  "id": "t18",
+  "sec": "6",
+  "text": "So yes: in some places, it hears and sees better than us. In others, it still needs us. It catches what we miss, and misses what we'd catch.",
+  "script": "So yes: in some places, it hears and sees better than us. In others, it still needs us. It catches what we miss, and misses what we'd catch.",
+  "chars": 140
+ },
+ {
+  "id": "t19",
+  "sec": "7",
+  "text": "Back to our first question: what else can it hear and see that we can't?\n\nOpenAI itself asks: what will you build now that your projects can see and hear?",
+  "script": "Back to our first question: what else can it hear and see that we can't?\n\nOpenAI itself asks: what will you build now that your projects can see and hear?",
+  "chars": 154
+ },
+ {
+  "id": "t20",
+  "sec": "7",
+  "text": "People are already answering. Like those smart glasses with no camera. Developer Paolo Rosson turned two built-in buzzers and a microphone into sonar. Now the glasses pick up his hand gestures by the echo, like a bat. No new hardware. Just code.",
+  "script": "People are already answering. Like those smart glasses with no camera. Developer Paolo Rosson turned two built-in buzzers and a microphone into sonar. Now the glasses pick up his hand gestures by the echo, like a bat. No new hardware. Just code.",
+  "chars": 245
+ },
+ {
+  "id": "t21",
+  "sec": "7",
+  "text": "That's the new era. Every new model opens up uses that didn't work the month before. Many are still waiting to be found, in every trade and every hobby. And finding one can take an afternoon.\n\nStart with your own life. The noise in your car. The swing you can't fix. The song you never learned. Film it. Ask what it notices. Then check with someone who knows.\n\nThe machine came first. The list of what it can do is still being written. The next line could be yours.",
+  "script": "That's the new era. Every new model opens up uses that didn't work the month before. Many are still waiting to be found, in every trade and every hobby. And finding one can take an afternoon.\n\nStart with your own life. The noise in your car. The swing you can't fix. The song you never learned. Film it. Ask what it notices. Then check with someone who knows.\n\nThe machine came first. The list of what it can do is still being written. The next line could be yours.",
+  "chars": 465
+ },
+ {
+  "id": "t22",
+  "sec": "7",
+  "text": "This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "script": "This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "chars": 116,
+  "cta": true
+ },
+ {
+  "id": "t23",
+  "sec": "7",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "pause": true,
+  "course": true
+ },
+ {
+  "id": "t24",
+  "sec": "7",
+  "text": "[thoughtful] Hello World. The first words programmers teach a computer to say. Now a computer heard a hand write them.",
+  "script": "Hello World. The first words programmers teach a computer to say. Now a computer heard a hand write them.",
+  "chars": 105
+ }
+]

@@ -1,0 +1,740 @@
+{
+ "F01": {
+  "url": "https://x.com/hqmank/status/2131982229488492833",
+  "author": "Kai",
+  "scale": 2,
+  "size": [
+   550,
+   364
+  ],
+  "keys": {
+   "The camera only shows my hand and the top half of the pen.": [
+    [
+     213.4,
+     145,
+     311.8,
+     24
+    ],
+    [
+     525.2,
+     145,
+     5.6,
+     24
+    ],
+    [
+     17,
+     169,
+     255.9,
+     24
+    ]
+   ],
+   "It still got \"Hello World\" right.": [
+    [
+     17,
+     265,
+     274.3,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   71.2,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   23.6,
+   19
+  ],
+  "time": {
+   "text": "5:19 AM · Dec 13, 2026",
+   "rect": [
+    17,
+    339,
+    162.7,
+    20
+   ]
+  },
+  "text": "GPT-6.3 Astra read my handwriting without ever seeing a single letter.\n\nI replicated this test. The camera only shows my hand and the top half of the pen.\n\nNo paper. No pen tip.\n\nIt still got \"Hello World\" right. Capital H, capital W.\n\nOpenAI says 6.3 can perceive motion and…",
+  "cut": true
+ },
+ "F06": {
+  "url": "https://x.com/TrungTPhan/status/2131925071069663676",
+  "author": "Trung Phan",
+  "scale": 2,
+  "size": [
+   550,
+   292
+  ],
+  "keys": {
+   "the keyboard is out of the recording frame": [
+    [
+     192.5,
+     97,
+     337.9,
+     24
+    ],
+    [
+     530.3,
+     97,
+     5.6,
+     24
+    ],
+    [
+     17,
+     121,
+     55.3,
+     24
+    ]
+   ],
+   "Even chooses not to reveal what may be a password": [
+    [
+     17,
+     241,
+     496,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   100.6,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   84.1,
+   19
+  ],
+  "time": {
+   "text": "1:32 AM · Dec 13, 2026",
+   "rect": [
+    17,
+    267,
+    162.7,
+    20
+   ]
+  },
+  "text": "New GPT-6.3 Astra test just dropped: dude films himself typing but the keyboard is out of the recording frame…then asks Astra to figure out the words.\n\nAstra correctly guesses them based on sounds and his finger movements. \n\nEven chooses not to reveal what may be a password…",
+  "cut": true
+ },
+ "F04": {
+  "url": "https://x.com/gakonst/status/2131513729556815971",
+  "author": "Georgios Konstantopoulos",
+  "scale": 2,
+  "size": [
+   550,
+   268
+  ],
+  "keys": {
+   "I've practiced guitar for 22 years": [
+    [
+     17,
+     73,
+     308.3,
+     24
+    ]
+   ],
+   "annotated by GPT 6.3 Astra": [
+    [
+     17,
+     193,
+     260.2,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   70.7,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   194.8,
+   19
+  ],
+  "time": {
+   "text": "10:17 PM · Dec 11, 2026",
+   "rect": [
+    17,
+    243,
+    164.8,
+    20
+   ]
+  },
+  "text": "I've practiced guitar for 22 years, wrestled with Guitar Pro, going frame by frame, looking for rare tabs, youtube comments section, you name it.\n\nLittle Wing by Jimi Hendrix in Royal Albert Hall 1969, annotated by GPT 6.3 Astra. I've spent countless hours studying this song, and…",
+  "cut": true
+ },
+ "F07": {
+  "url": "https://x.com/redp314/status/2132156608067076179",
+  "author": "Paolo Rosson",
+  "scale": 2,
+  "size": [
+   550,
+   316
+  ],
+  "keys": {
+   "They don't even have a camera!": [
+    [
+     260.9,
+     97,
+     220.5,
+     24
+    ],
+    [
+     481.4,
+     97,
+     5.6,
+     24
+    ],
+    [
+     17,
+     121,
+     76.5,
+     24
+    ]
+   ],
+   "SONAR.": [
+    [
+     75.7,
+     145,
+     75.6,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   72.1,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   98.5,
+   19
+  ],
+  "time": {
+   "text": "4:52 PM · Dec 13, 2026",
+   "rect": [
+    17,
+    291,
+    165.4,
+    20
+   ]
+  },
+  "text": "I just used Astra 6.3 to teach my Even Realities G2 glasses to see my hands. They don't even have a camera!\nHow? SONAR.\n\nI repurposed two built-in buzzers and a microphone to detect mid-air gestures through sound reflections.\n\nNo hardware modifications. Just code.",
+  "cut": false
+ },
+ "W11": {
+  "url": "https://x.com/OpenAI/status/2131478217202823298",
+  "author": "OpenAI",
+  "scale": 2,
+  "size": [
+   550,
+   364
+  ],
+  "keys": {
+   "can perceive motion and sound directly.": [
+    [
+     321.8,
+     97,
+     192.2,
+     24
+    ],
+    [
+     514,
+     97,
+     5.6,
+     24
+    ],
+    [
+     17,
+     121,
+     180,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   67.1,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   54.7,
+   19
+  ],
+  "time": {
+   "text": "7:56 PM · Dec 11, 2026",
+   "rect": [
+    17,
+    339,
+    161,
+    20
+   ]
+  },
+  "text": "For the first time, GPT-6.3 Astra can perceive motion and sound directly.\n\nIt can connect a shift in someone’s tone or a sound off-camera to what’s happening on screen.\n\nAnd by processing video frames together, it uses fewer tokens so analysis can be faster and cheaper.\n\nIt’s…",
+  "cut": true
+ },
+ "F02": {
+  "url": "https://x.com/atareh/status/2132229301802295714",
+  "author": "atareh",
+  "scale": 2,
+  "size": [
+   550,
+   244
+  ],
+  "keys": {
+   "with just the audio": [
+    [
+     269.9,
+     97,
+     172.4,
+     24
+    ]
+   ],
+   "worn outer CV joint": [
+    [
+     336.9,
+     145,
+     182.4,
+     24
+    ]
+   ],
+   "created a 3D model": [
+    [
+     78.3,
+     169,
+     185.1,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   59.3,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   47,
+   19
+  ],
+  "time": {
+   "text": "9:40 PM · Dec 13, 2026",
+   "rect": [
+    17,
+    219,
+    165.9,
+    20
+   ]
+  },
+  "text": "I gave Astra 6.3 audio from a car and asked it to diagnose what was wrong with just the audio\n\nNot only did it get the issue right (worn outer CV joint), it also created a 3D model to show the exact part that was causing the issue (and…",
+  "cut": true
+ },
+ "F10": {
+  "url": "https://x.com/emollick/status/2132310765893759469",
+  "author": "Ethan Mollick",
+  "scale": 2,
+  "size": [
+   550,
+   268
+  ],
+  "keys": {
+   "The visual understanding was impressively high.": [
+    [
+     17,
+     169,
+     458.4,
+     24
+    ]
+   ],
+   "add inset zooms": [
+    [
+     329.4,
+     193,
+     155.2,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   73.1,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   98.5,
+   19
+  ],
+  "time": {
+   "text": "3:04 AM · Dec 14, 2026",
+   "rect": [
+    17,
+    243,
+    166.9,
+    20
+   ]
+  },
+  "text": "I fed drone footage of a construction site into 6.3 Astra & asked it to determine needed changes to safety policy  and annotate the video.\n\nThe visual understanding was impressively high. And I did not expect it to do things like add inset zooms to illustrate potential problems.",
+  "cut": false
+ },
+ "F14": {
+  "url": "https://x.com/venturetwins/status/2131605814012154240",
+  "author": "Justine Moore",
+  "scale": 2,
+  "size": [
+   550,
+   340
+  ],
+  "keys": {
+   "I gave it a Zillow link": [
+    [
+     17,
+     145,
+     189.4,
+     24
+    ]
+   ],
+   "6.3 is the only one to nail it.": [
+    [
+     72.7,
+     241,
+     257.8,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   106,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   105,
+   19
+  ],
+  "time": {
+   "text": "4:23 AM · Dec 12, 2026",
+   "rect": [
+    17,
+    315,
+    166.5,
+    20
+   ]
+  },
+  "text": "GPT-6.3 Astra lets you render things that you used to have to film.\n\nI gave it a Zillow link and asked for a house walk-through video with audio.\n\nI’ve tried this prompt on pretty much every new model - and 6.3 is the only one to nail it.\n\nA couple of things are particularly…",
+  "cut": true
+ },
+ "F18": {
+  "url": "https://x.com/byrohanphilip/status/2131592830904918460",
+  "author": "rohan philip",
+  "scale": 2,
+  "size": [
+   550,
+   268
+  ],
+  "keys": {
+   "pinpoint a lost WW1 ship.": [
+    [
+     191,
+     73,
+     237.3,
+     24
+    ]
+   ],
+   "~2.5 hours of usage": [
+    [
+     17,
+     217,
+     189.9,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   110.5,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   86.3,
+   19
+  ],
+  "time": {
+   "text": "3:31 AM · Dec 12, 2026",
+   "rect": [
+    17,
+    243,
+    163,
+    20
+   ]
+  },
+  "text": "i used astra 6.3 to pinpoint a lost WW1 ship.\n\nit reconstructed earth's magnetic field when the SS Vedamore vanished and tracked it to an unidentified shipwreck\n\n~2.5 hours of usage",
+  "cut": false
+ },
+ "F19": {
+  "url": "https://x.com/itsvladmarian/status/2132154200046117194",
+  "author": "Vlad Marian",
+  "scale": 2,
+  "size": [
+   550,
+   220
+  ],
+  "keys": {
+   "its first rubik's cube turn took 83 minutes.": [
+    [
+     153.3,
+     121,
+     307.6,
+     24
+    ],
+    [
+     460.9,
+     121,
+     5.6,
+     24
+    ],
+    [
+     17,
+     145,
+     80.3,
+     24
+    ]
+   ],
+   "solved the whole thing": [
+    [
+     57.9,
+     169,
+     213.2,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   108.9,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   88,
+   19
+  ],
+  "time": {
+   "text": "4:42 PM · Dec 13, 2026",
+   "rect": [
+    17,
+    195,
+    166,
+    20
+   ]
+  },
+  "text": "100%. i gave astra 6.3 two robot arms and a memory this weekend. its first rubik's cube turn took 83 minutes. then it started remembering what worked and solved the whole thing",
+  "cut": false
+ },
+ "F11": {
+  "url": "https://x.com/TheMoustafa_/status/2131471102853722370",
+  "author": "Moustafa Elhadary",
+  "scale": 2,
+  "size": [
+   550,
+   268
+  ],
+  "keys": {
+   "it made this video 30 mins later!": [
+    [
+     442.5,
+     145,
+     69.7,
+     24
+    ],
+    [
+     512.2,
+     145,
+     5.6,
+     24
+    ],
+    [
+     17,
+     169,
+     225.3,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   115.1,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   137.9,
+   19
+  ],
+  "time": {
+   "text": "7:28 PM · Dec 11, 2026",
+   "rect": [
+    120.7,
+    243,
+    161,
+    20
+   ]
+  },
+  "text": "i gave GPT 6.3 Astra a video of Messi's goal against Egypt and asked it to analyze where the Egyptian defense went wrong, grade each player and make a video explainer with arrows and a voiceover. it made this video 30 mins later! \n\nEverything you see in the video (the editing,…",
+  "cut": true
+ },
+ "G01": {
+  "url": "https://x.com/mathburritos/status/2131493455021150717",
+  "author": "Can of Pringles",
+  "scale": 2,
+  "size": [
+   550,
+   220
+  ],
+  "keys": {
+   "This is incredibly convincing, so much so that you assume it's correct.": [
+    [
+     17,
+     97,
+     470.5,
+     24
+    ],
+    [
+     487.5,
+     97,
+     5.6,
+     24
+    ],
+    [
+     17,
+     121,
+     186.4,
+     24
+    ]
+   ],
+   "not even what happens in the play.": [
+    [
+     52.7,
+     145,
+     328.1,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   105,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   111.6,
+   19
+  ],
+  "time": {
+   "text": "8:56 PM · Dec 11, 2026",
+   "rect": [
+    17,
+    195,
+    162.3,
+    20
+   ]
+  },
+  "text": "This is incredibly convincing, so much so that you assume it's correct. Some of the lines that are drawn are not even what happens in the play. Weird lack of understanding. For example here",
+  "cut": false
+ },
+ "F19b": {
+  "url": "https://x.com/itsvladmarian/status/2132134475257528752",
+  "author": "Vlad Marian",
+  "scale": 2,
+  "size": [
+   550,
+   220
+  ],
+  "keys": {
+   "$597 in api calls.": [
+    [
+     17,
+     97,
+     159,
+     24
+    ]
+   ],
+   "of the 25 hours, 13 was the model thinking and 7 was motors cooling.": [
+    [
+     181.7,
+     97,
+     319.6,
+     24
+    ],
+    [
+     501.3,
+     97,
+     5.6,
+     24
+    ],
+    [
+     17,
+     121,
+     328.7,
+     24
+    ]
+   ]
+  },
+  "handle": [
+   69,
+   37.5,
+   108.9,
+   19
+  ],
+  "name": [
+   69,
+   16.5,
+   88,
+   19
+  ],
+  "time": {
+   "text": "3:24 PM · Dec 13, 2026",
+   "rect": [
+    17,
+    195,
+    165.3,
+    20
+   ]
+  },
+  "text": "$597 in api calls. of the 25 hours, 13 was the model thinking and 7 was motors cooling. with the skills it has now, i expect it to move much faster. excited to run it a second time with the skills it has now",
+  "cut": false
+ }
+}

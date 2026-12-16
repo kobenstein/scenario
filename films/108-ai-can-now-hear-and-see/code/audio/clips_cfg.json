@@ -1,0 +1,170 @@
+{
+ "_comment": "Film 108 clip cuts (from recherche/clips.json C1-C4, 15.12.2026). NO clip is cut yet: wording and timestamps are OPEN (konfidenz rot/gelb, check on the iMac: speaker on screen? music under it -> rot?). Cuts land as <CLIPDIR>/K1.mp4 .. K4.mp4. in 0.0 = the cut starts where the iMac cut starts; out null = automatic end (clips_wav.py: last voiced frame + 0.25 s); len null = the slot takes the clip's own length and every time after it moves. transcript/cues/align stay EMPTY until the cut exists: fill them with the speaker's EXACT words (cues <= 34 chars per line, align = the same words spelled for pocketsphinx), else the clip gets no subtitle. einordnung = the lead-in sentence the narrator says right before the clip (it stays in both versions, segments.json lead). ersatz = the narrator line used while the clip is missing.",
+ "K1": {
+  "research_id": "C1",
+  "ampel": "gruen",
+  "konfidenz": "rot",
+  "einordnung": "OpenAI, on launch day:",
+  "ersatz": "Astra can understand how speech, sound and motion fit together over time.",
+  "file": "K1.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "OpenAI (Sprecher im Video unbekannt)",
+  "role": "Offizielles Produktvideo, OpenAI",
+  "year": "2026",
+  "src": "Audio and Video Understanding in GPT-6.3 Astra",
+  "transcript": "The model can now deeply understand speech, sound, movement from recordings.",
+  "cues": [
+   "The model can now deeply",
+   "understand speech, sound,",
+   "movement from recordings."
+  ],
+  "align": [
+   "the model can now deeply",
+   "understand speech sound",
+   "movement from recordings"
+  ],
+  "topic": "how speech, sound and motion fit together over time (launch video)",
+  "source": "DGDYHz6j2-8 ZEITMARKE OFFEN (search window 0:00–1:20 (NOT the piano/cello part from ~1:26))",
+  "url": "https://www.youtube.com/watch?v=DGDYHz6j2-8",
+  "lower_third": "OPENAI · LAUNCH VIDEO · DEC 11, 2026 · ORIGINAL FOOTAGE",
+  "src_start": 11.6,
+  "src_end": 16.23,
+  "wording_hint": "offen. Inhalt laut offizieller Beschreibung: „What will you build now that your projects can see and hear? … Astra can understand how speech, sound, and motion fit together over time.“",
+  "music": "Unbekannt. OpenAI-Produktvideos haben oft leise Musik: am iMac anhören. Mit Musik → rot.",
+  "check": [
+   "Gesprochene Stelle suchen",
+   "Musik darunter?",
+   "Wortlaut aus Untertiteln übernehmen"
+  ]
+ },
+ "K2": {
+  "research_id": "C2",
+  "ampel": "gelb",
+  "konfidenz": "gelb",
+  "einordnung": "So she asked it to think like a golf coach.",
+  "ersatz": "The second answer picked up on something she was doing with her knee.",
+  "file": "K2.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Audrey (Softgirlnocode)",
+  "role": "Creatorin, lehrt No-Code-Automatisierung",
+  "year": "2026",
+  "src": "GPT-6.3 Astra Can Watch Video Now: 12 Insane Use Cases",
+  "transcript": "It looks like the main problem is my knee moves toward the ball a little too much, so it's not enough space for my hand clearance.",
+  "cues": [
+   "It looks like the main problem",
+   "is my knee moves toward the",
+   "ball a little too much, so",
+   "it's not enough space for my",
+   "hand clearance."
+  ],
+  "align": [
+   "it looks like the main problem",
+   "is my knee moves toward the",
+   "ball a little too much so",
+   "it's not enough space for my",
+   "hand clearance"
+  ],
+  "topic": "golf swing: the second answer found her knee",
+  "source": "k_0vE_8B8Cs ZEITMARKE OFFEN (search window 4:44–6:26 (chapter \"8. AI Golf Coach\"))",
+  "url": "https://www.youtube.com/watch?v=k_0vE_8B8Cs",
+  "lower_third": "AUDREY · CREATOR (SOFTGIRLNOCODE) · DEC 2026 · ORIGINAL FOOTAGE",
+  "src_start": 325.08,
+  "src_end": 332.68,
+  "wording_hint": "offen. Inhalt laut Beschreibung: „The first answer didn’t help much. So I asked it to break down my swing the way a golf instructor would, and it picked up on something I was doing with my knee.“",
+  "music": "Unbekannt (Creator-Videos oft mit Musikbett): am iMac anhören.",
+  "check": [
+   "Sagt sie 'knee' im Bild?",
+   "Musik?",
+   "licensedContent true: Content-ID-Abgleich ist aktiv"
+  ]
+ },
+ "K3": {
+  "research_id": "C3",
+  "ampel": "gelb",
+  "konfidenz": "gelb",
+  "einordnung": "Then the design left the screen.",
+  "ersatz": "He ran its design through his own 3D printer. Twice.",
+  "file": "K3.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Max Blade",
+  "role": "Streamer und Entwickler (eigene App Katana)",
+  "year": "2026",
+  "src": "I couldn’t stop playing the game GPT-6.3 Astra made on stream",
+  "transcript": "Oh no, it was so beautiful. I mean, it printed like butter, but it just fell apart.",
+  "cues": [
+   "Oh no, it was so beautiful. I",
+   "mean, it printed like butter,",
+   "but it just fell apart."
+  ],
+  "align": [
+   "oh no it was so beautiful i",
+   "mean it printed like butter",
+   "but it just fell apart"
+  ],
+  "topic": "Astra's fidget spinner through his own 3D printer (twice?)",
+  "source": "JYDjjF-ORdk ZEITMARKE OFFEN (search window 4:44–6:41 (chapter \"I printed Astra's design\"); extra 21:47 \"Did the second print work?\")",
+  "url": "https://www.youtube.com/watch?v=JYDjjF-ORdk",
+  "lower_third": "MAX BLADE · STREAMER · DEC 2026 · ORIGINAL FOOTAGE",
+  "src_start": 371.9,
+  "src_end": 379.5,
+  "wording_hint": "offen. Inhalt laut Beschreibung: „I put its fidget spinner through my actual 3D printer twice“.",
+  "music": "Livestreams haben oft Hintergrundmusik: am iMac anhören. Mit Musik → rot, dann C7 (Joe from OpenAI).",
+  "check": [
+   "Zeigt er das gedruckte Teil in der Hand?",
+   "Musik/Chat-Sounds?",
+   "Sprache sauber?"
+  ]
+ },
+ "K4": {
+  "research_id": "C4",
+  "ampel": "gelb",
+  "konfidenz": "gelb",
+  "einordnung": "Their verdict:",
+  "ersatz": "Astra is good. That's still not enough. They generally had to stick around to tell it what to try next.",
+  "file": "K4.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Dan Shipper (Every)",
+  "role": "Gründer und CEO von Every / Autorin bei Every",
+  "year": "2026",
+  "src": "GPT 6.3 Astra Is Good. That’s Still Not Enough.",
+  "transcript": "In conclusion, a good model. They've corrected all of the foibles from 6.2 that made it such a frustrating model. And yet that's kind of not enough these days.",
+  "cues": [
+   "In conclusion, a good model.",
+   "They've corrected all of the",
+   "foibles from 6.2 that made it",
+   "such a frustrating model. And",
+   "yet that's kind of not enough",
+   "these days."
+  ],
+  "align": [
+   "in conclusion a good model",
+   "they've corrected all of the",
+   "foibles from six point two that made it",
+   "such a frustrating model and",
+   "yet that's kind of not enough",
+   "these days"
+  ],
+  "topic": "Astra is good, still not enough: they had to stick around and tell it what to try next",
+  "source": "mwM_jdO-3jc ZEITMARKE OFFEN (search window 11:19–12:38 (chapter \"Conclusion\"))",
+  "url": "https://www.youtube.com/watch?v=mwM_jdO-3jc",
+  "lower_third": "DAN SHIPPER · CEO, EVERY · DEC 11, 2026 · ORIGINAL FOOTAGE",
+  "src_start": 679.61,
+  "src_end": 689.51,
+  "wording_hint": "offen. Inhalt laut Titel und Text: „GPT 6.3 Astra Is Good. That’s Still Not Enough.“ und „With Astra, we generally had to stick around to tell it what to try next.“",
+  "music": "Unbekannt: am iMac anhören.",
+  "check": [
+   "Wer spricht im Schluss?",
+   "Fällt ein Satz wie 'stick around' oder 'not enough'?",
+   "Musik?"
+  ],
+  "lower_third_note": "speaker per video description: Dan Shipper (no name on screen)"
+ }
+}
