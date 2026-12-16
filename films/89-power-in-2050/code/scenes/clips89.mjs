@@ -1,7 +1,7 @@
 // Film 89 · the four INTERVIEW CLIP slots K1 Kulveit (after 1.08) · K4 Hinton (after 1.24) · K6 Brynjolfsson (after 4.05) · K5 Brynjolfsson
 // (after 5.23). Each clip is its own full-frame SHOT with the clip's row id ('K1' …), anchored on the slot of audio/timing.json (T.clip(id): kind 'clip', or kind
 // 'ersatz' = today a SILENT slot of the clip's length; the audio agent swaps in the real clip later, every time after it moves).
-// Picture: the clip frames FULL FRAME from $F89CLIPS/<id>/f00001.jpg … (30 fps, 1920×1080; default /home/user/f89build/clipframes/) with
+// Picture: the clip frames FULL FRAME from $F89CLIPS/<id>/f00001.jpg … (30 fps, 1920×1080, tools/clipframes.py: same trim as the sound, crop per clip; default /home/user/f89build/clipframes/) with
 // the lower third NAME · ROLE and the tag ORIGINAL FOOTAGE · SOURCE. While the frames are missing (ERSATZ): the QUOTE CARD PLATE in final
 // quality (the verbatim words line by line at reading pace + name card). Nothing else changes between the two variants.
 import fs from 'node:fs';
@@ -11,6 +11,9 @@ const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, c
 const own = JSON.parse(fs.readFileSync(new URL('../data/clips89.json', import.meta.url), 'utf8'));
 let aud = {}; try { aud = JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8')); } catch {}
 export const CLIP_IDS = ['K1', 'K4', 'K6', 'K5'];
+// V2 (16.12.): J-cut. audio/clips_cfg.json 'pic_in' = the picture starts that many seconds after the clip's sound (K6: the host is on screen in the file until
+// 3.083 s); the shot before holds, clipShot starts the clip shot at slot start + pic_in, the lower third and the HUD cover follow the picture start.
+export const PIC_IN = (id) => Number((aud[id] && aud[id].pic_in) || 0);
 // the audio agent's clip config wins for the wording once it is checked against the cut (same speaker only)
 export const CFG = Object.fromEntries(CLIP_IDS.map((id) => [id, aud[id] && aud[id].speaker === own[id].speaker ? { ...own[id], quote: own[id].quote, cues: aud[id].cues || own[id].cues } : own[id]]));
 const DIR = (process.env.F89CLIPS || '/home/user/f89build/clipframes/').replace(/\/?$/, '/');
@@ -22,14 +25,14 @@ const cache = new Map();
 export const hasFootage = (id) => count(id) > 0;
 export async function prepareClipFrames(Tm, t) {
   for (const id of CLIP_IDS) {
-    const c = Tm.clip(id); if (!c || t < c.start - 1.2 || t > c.end + 1.5) continue;
+    const c = Tm.clip(id); if (!c || t < c.start + PIC_IN(id) - 1.2 || t > c.end + 1.5) continue;
     const k = frameAt(id, t, c); if (!k) continue; const f = fpath(id, k); if (cache.has(f)) continue;
     if (cache.size > 24) cache.delete(cache.keys().next().value);
     cache.set(f, await loadImage(fs.readFileSync(f)));
   }
 }
 export function clipCover(t, Tm) {
-  let k = 0; for (const id of CLIP_IDS) { const c = Tm.clip(id); if (c && hasFootage(id)) k = Math.max(k, span(t, c.start - .6, c.start - .1) * (1 - span(t, c.end + .15, c.end + .7))); }
+  let k = 0; for (const id of CLIP_IDS) { const c = Tm.clip(id); if (c && hasFootage(id)) { const p0 = c.start + PIC_IN(id); k = Math.max(k, span(t, p0 - .6, p0 - .1) * (1 - span(t, c.end + .15, c.end + .7))); } }
   return k;
 }
 // the quote card plate (ERSATZ, silent slot): words rise one after another over the slot at reading pace (all on screen 1.4 s before the
@@ -62,7 +65,7 @@ export function clipFull(ctx, t, Tm, id) {
   if (fr) { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
   else plate(ctx, t, c, info);
   if (fr) {
-    const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05));
+    const p0 = c.start + PIC_IN(id), lu = span(t, p0 + .25, p0 + 1.0) * (1 - span(t, c.end - .55, c.end - .05));
     if (lu > 0) {
       ctx.fillStyle = K.lin(ctx, 0, 600, 0, 880, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .62 * lu)]]); ctx.fillRect(-W, 600, W * 3, H);
       ctx.fillStyle = K.lin(ctx, 0, 0, 0, 150, [[0, rgba('#05070f', .62 * lu)], [1, rgba('#05070f', 0)]]); ctx.fillRect(-W, -H, W * 3, H + 160);
@@ -82,6 +85,6 @@ export function clipFull(ctx, t, Tm, id) {
 export function clipShot(Tm, R, id, nextId, o = {}) {
   const c = Tm.clip(id); if (!c) return null;
   const lead = Math.max(.3, Math.min(.8, R[nextId] - c.end)), into = o.into || [720, 400, 480];
-  return { id, clip: true, out: { k: 'pull', lead, dur: lead + .5, ease: sineIO, fadeFrom: .45, fadeTo: .95, radius: 10, win: [into[0], into[1], into[2], into[2] * 9 / 16] },
+  return { id, clip: true, pre: -PIC_IN(id), out: { k: 'pull', lead, dur: lead + .5, ease: sineIO, fadeFrom: .45, fadeTo: .95, radius: 10, win: [into[0], into[1], into[2], into[2] * 9 / 16] },
     draw(ctx, t) { clipFull(ctx, t, Tm, id); } };
 }
