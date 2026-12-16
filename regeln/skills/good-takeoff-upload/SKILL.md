@@ -22,6 +22,7 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 - `snippet`: Titel A (von Jakob gewählt), Beschreibung, Kategorie 27 (Education), Sprache en.
 - Danach: Thumbnail A per `thumbnails/set`, `.srt` als Untertitel (wenn der Token es darf), Bytezahl im Log mit der Datei vergleichen.
 - `python3 tools/check_descriptions.py` laufen lassen, bei Fehlern `--fix`.
+- **Serien-Playlist (Jakob 16.12.2026):** Gehört der Film zu einer Reihe, sofort nach dem Upload in deren Playlist, auch solange er privat/geplant ist: `python3 tools/playlist_add.py good2050 <ID>` für „The Good 2050: If We Get AI Right“ (alle „… in 2050 If We Get AI Right“-Filme, Hub „Road to the Good 2050“, #89). Bei Neu-Upload die NEUE ID eintragen und die alte entfernen.
 - Video-ID, Termin und Titel in die Projekt-Erinnerung (Zeile des Films + RELEASE-SLOTS), in die Film-Notiz, Sheet „Filme und Ideen“ und `themen/nummern-liste.md` eintragen.
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
