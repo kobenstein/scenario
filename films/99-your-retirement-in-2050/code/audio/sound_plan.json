@@ -1,0 +1,108 @@
+{
+ "_comment": "Film 99 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Motif = the DOORBELL (library chime: a bright two-tone ring) after 'Now the doorbell rings.' (hook) and 'The doorbell rings.' (close), both with 0.9 s of air cut into the take (build_vo.py BREATH); a soft coin when the pension comes in (0.55 s breath); soft glass hum after the three mid-roll questions (1.7 s beat); a bloom under the title line; a very low dawn-birds bed under the park walk of 2050; shimmer after the last line. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms). Anchors = script phrases (words of timing.json). rel = dB against the voice's speaking level; hits are peak-matched. Source: /mnt/project-files/scenario/sfx-bibliothek/ only (no doorbell file exists there: chime.mp3 stands in, LISTEN).",
+ "files": {
+  "bell": "sfx/chime.mp3",
+  "coin": "sfx/coin.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "bloom": "sfx/bloom.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "birds": "sfx/dawn_birds.mp3"
+ },
+ "beds": [
+  {
+   "f": "birds",
+   "what": "2050: the walk to the park, more birds than when you were young (very low)",
+   "from": "You walk to the park",
+   "dt": -0.5,
+   "to": "Only people can carry the time",
+   "to_at": "end",
+   "to_dt": 1.2,
+   "rel": -33,
+   "fade": 2.0
+  }
+ ],
+ "hits": [
+  {
+   "f": "bloom",
+   "what": "hook: title line 'if we get A.I. right' (soft bloom)",
+   "word": "if we get A.I. right",
+   "at": "end",
+   "dt": 0.05,
+   "rel": -24,
+   "d": 0.7,
+   "fade": 0.4
+  },
+  {
+   "f": "bell",
+   "what": "hook: Now the doorbell rings (0.9 s air)",
+   "word": "Now the doorbell rings",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -17,
+   "d": 0.85,
+   "fade": 0.3
+  },
+  {
+   "f": "coin",
+   "what": "hook: your pension came in full this month (soft coin)",
+   "word": "came in full this month",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -21,
+   "d": 0.5,
+   "fade": 0.2
+  },
+  {
+   "f": "glass",
+   "what": "MID-ROLL 1: what would it take for the machines to pay into your old age (1.7 s beat)",
+   "word": "pay into your old age, too",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -23,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "glass",
+   "what": "MID-ROLL 2: Who helps you then? A robot? (1.7 s beat)",
+   "word": "Who helps you then? A robot",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -23,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "glass",
+   "what": "MID-ROLL 3: a bet on a bubble? (1.7 s beat)",
+   "word": "a bet on a bubble",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -23,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "bell",
+   "what": "close: The doorbell rings (0.9 s air)",
+   "word": "The doorbell rings",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -18,
+   "d": 0.85,
+   "fade": 0.3,
+   "after": 500
+  },
+  {
+   "f": "shimmer",
+   "what": "last line: only people can carry the time",
+   "word": "Only people can carry the time",
+   "at": "end",
+   "dt": 0.2,
+   "rel": -22,
+   "d": 1.3,
+   "fade": 0.6
+  }
+ ],
+ "mutes": []
+}
