@@ -1,0 +1,83 @@
+{
+ "_comment": "Film 82 sound plan, read by mix.py. Sparse: the voice carries the film. Soft boom at the three mid-roll questions (1.7 s beat); shimmer after both core lines 'a piece of it should belong to all of us'; a soft stamp after 'promises, not contracts'; a short phone buzz after 'a small payment arrives'. Hits ONLY in gaps (mix.py caps every hit at the gap to the next word minus 50 ms). Anchors = script phrases (words of timing.json) with 'after' for the repeated core line, so they survive clip insertion. rel = dB against the voice's speaking level. Source: sfx-bibliothek only. Chosen without listening: ear check open.",
+ "files": {
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "stamp": "sfx/stamp.mp3",
+  "buzz": "sfx/phone_buzz.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "shimmer",
+   "what": "hook core line",
+   "word": "should belong to all of us",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.9,
+   "fade": 0.3
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1: would any of that money ever reach you",
+   "word": "that money ever reach you",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2: how do you pay everyone forever",
+   "word": "pay everyone forever",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "stamp",
+   "what": "promises, not contracts",
+   "word": "promises not contracts",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -26,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3: whether you ever see a cent",
+   "word": "ever see a cent",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "buzz",
+   "what": "a small payment arrives on your phone",
+   "word": "a small payment arrives",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -27,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "shimmer",
+   "what": "closing core line",
+   "word": "should belong to all of us",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -21,
+   "d": 1.0,
+   "fade": 0.35,
+   "after": 500.0
+  }
+ ]
+}

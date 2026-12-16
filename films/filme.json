@@ -664,5 +664,17 @@
   ],
   "thumbnail_quelle": "scenario/film-103-model-7/thumbnails",
   "code_herkunft": "claude/project-thread-ypl3e7:films/103-anthropic-superhuman-ai-by-2028"
+ },
+ {
+  "nr": 82,
+  "ordner": "82-ai-was-built-on-your-work",
+  "titel": "AI Was Built on Your Work",
+  "video": "G_4bGyj4Ho8",
+  "veroeffentlicht": "2026-12-16",
+  "skript_quellen": [
+   "film-82-theft-of-labor"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-82",
+  "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
  }
 ]

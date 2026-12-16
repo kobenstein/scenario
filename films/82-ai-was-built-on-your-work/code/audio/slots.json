@@ -1,0 +1,117 @@
+{
+ "duration": 650.34,
+ "end_screen": {
+  "start": 635.34,
+  "dur": 15.0,
+  "end": 650.34,
+  "call": "t50",
+  "call_start": 616.43,
+  "call_end": 627.3,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t35": {
+   "start": 390.41,
+   "end": 399.42
+  },
+  "t50": {
+   "start": 616.43,
+   "end": 627.3
+  }
+ },
+ "slots": [
+  {
+   "id": "K2",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 126.63,
+   "end": 134.18,
+   "dur": 7.55,
+   "under": true,
+   "placeholder": true,
+   "take": "t14",
+   "speaker": "Sam Altman",
+   "org": "OpenAI",
+   "source": "ZEITMARKE OFFEN",
+   "topic": "Fair Use / ob Urheber bezahlt werden sollen",
+   "ersatz_text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+   "lead_take_for_clip": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
+   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K2.wav, rerun.sh puts lead take + clip here and everything after moves."
+  },
+  {
+   "id": "K1",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 187.66,
+   "end": 193.36,
+   "dur": 5.7,
+   "under": true,
+   "placeholder": true,
+   "take": "t19",
+   "speaker": "Matthew Prince",
+   "org": "Cloudflare",
+   "source": "ZEITMARKE OFFEN",
+   "topic": "wer das Netz bezahlt / KI-Firmen sollen zahlen",
+   "ersatz_text": "In his words: The web has never been free. Someone has always paid for it.",
+   "lead_take_for_clip": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
+   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K1.wav, rerun.sh puts lead take + clip here and everything after moves."
+  },
+  {
+   "id": "K3",
+   "kind": "ersatz",
+   "sec": "2",
+   "start": 265.75,
+   "end": 272.77,
+   "dur": 7.02,
+   "under": true,
+   "placeholder": true,
+   "take": "t26",
+   "speaker": "Marshall Miller",
+   "org": "Wikimedia Foundation",
+   "source": "ZEITMARKE OFFEN",
+   "topic": "Rückgang menschlicher Besuche durch generative KI",
+   "ersatz_text": "In the foundation's own words: these declines reflect the impact of generative AI and social media.",
+   "lead_take_for_clip": "Marshall Miller at the Wikimedia Foundation sees it up close.",
+   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K3.wav, rerun.sh puts lead take + clip here and everything after moves."
+  }
+ ],
+ "clips": [
+  {
+   "id": "K2",
+   "take": "t14",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 126.63,
+   "end": 134.18,
+   "under": true,
+   "speaker": "Sam Altman",
+   "text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+   "source": "ZEITMARKE OFFEN"
+  },
+  {
+   "id": "K1",
+   "take": "t19",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 187.66,
+   "end": 193.36,
+   "under": true,
+   "speaker": "Matthew Prince",
+   "text": "In his words: The web has never been free. Someone has always paid for it.",
+   "source": "ZEITMARKE OFFEN"
+  },
+  {
+   "id": "K3",
+   "take": "t26",
+   "kind": "ersatz",
+   "sec": "2",
+   "start": 265.75,
+   "end": 272.77,
+   "under": true,
+   "speaker": "Marshall Miller",
+   "text": "In the foundation's own words: these declines reflect the impact of generative AI and social media.",
+   "source": "ZEITMARKE OFFEN"
+  }
+ ]
+}
