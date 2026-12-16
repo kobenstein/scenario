@@ -21,4 +21,4 @@
 - Endscreen (aus letztem Film importieren, links passender Film, rechts neuester Upload, Abo-Element)
 - Test & Compare mit Thumbnails A/B/C
 - Urheberrechtsprüfung ansehen
-- 24.12. nach 17:00: Kurs-Kommentar posten und anpinnen (tools/check_pins.py)
+- 24.12. 17:02: Kurs-Kommentar posten und anpinnen (REGELN §12: täglicher Task „Kurs-Pin direkt nach Release“ 17:02 Wien, Netz-Check 18:07; danach `tools/check_pins.py`)
