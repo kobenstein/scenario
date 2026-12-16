@@ -700,5 +700,17 @@
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-98",
   "code_herkunft": "claude/project-thread-20vy54:films/98-your-health-in-2050"
+ },
+ {
+  "nr": 89,
+  "ordner": "89-power-in-2050",
+  "titel": "Power in 2050 If We Get AI Right",
+  "video": "ZkOebuyimiY",
+  "veroeffentlicht": "2026-12-24",
+  "skript_quellen": [
+   "film-89-weg-zum-guten-2050"
+  ],
+  "thumbnail_quelle": "drive:#89/2 Thumbnails (V3 aiforall)",
+  "code_herkunft": "claude/project-thread-9iycrj:films/89-power-in-2050"
  }
 ]
