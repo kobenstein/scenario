@@ -2,190 +2,190 @@
 
 Timing: `/tmp/claude-0/f82/audio/out/timing.json` (real VO)
 
-**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.2 %** (target 60–70 %) · rows 183 · film 650.3 s · E 341 s · M 217 s · S 69 s · W 22 s
+**Erklärgrafik-Anteil (E 1 · M .5 · W/S/C 0, per second): 69.1 %** (target 60–70 %) · rows 183 · film 651.4 s · E 341 s · M 217 s · S 69 s · W 24 s
 
 | id | start | s | type | zeigt wörtlich | flag |
 |---|---|---|---|---|---|
-| H.01 | 0:00.0 | 3.5 | W | THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK | A * |
-| H.02 | 0:03.5 | 4.6 | M | PORTAL into your tile: you at a desk late at night, lamp, the screen shows a forum thread: a stranger's question, your answer types itself: LATE AT NIGHT · FOR A STRANGER |  |
-| H.03 | 0:08.1 | 1.5 | E | out of the screen: your answer card; a REVIEW card (five marks, text bars) lands beside it |  |
-| H.04 | 0:09.6 | 1.4 | E | a POST card joins the row |  |
-| H.05 | 0:11.0 | 3.7 | E | a PHOTO card (mountains at dusk) joins; its caption bar types itself |  |
-| H.06 | 0:14.7 | 1.5 | M | the four cards shrink back into four tiles of the globe: the globe = billions of such tiles |  |
-| H.07 | 0:16.2 | 4.3 | M | pull back: the machine's round intake swallows the stream of tiles; beside the stream one human reader with a book, tiny: MORE THAN ANY HUMAN |  |
-| H.08 | 0:20.5 | 1.4 | M | you on the rooftop look up while YOUR tile (gold edge) is pulled into the stream: NOBODY ASKED |  |
-| H.09 | 0:22.0 | 1.8 | M | the way back from the machine to you stays empty: a dashed line, $0 |  |
-| H.10 | 0:23.8 | 2.4 | E | WHAT ARE YOU OWED? stands over the scene |  |
-| H.11 | 0:26.2 | 2.5 | M | the machine hull over the night city; gold lines run OUT of it to a few receivers in the city |  |
-| H.12 | 0:28.7 | 3.6 | M | a platform tower in the city (users' posts stacked in its windows) feeds the intake; gold flows back to it: PLATFORMS |  |
-| H.13 | 0:32.3 | 4.7 | E | a book; $3,000 · PER BOOK |  |
-| H.14 | 0:37.1 | 1.3 | M | you, tiny; the gold lines pass you by |  |
-| H.15 | 0:38.4 | 2.1 | E | the list PLATFORMS ✓ · AUTHORS ✓ · YOU: not forgotten, the line has no end point |  |
-| H.16 | 0:40.5 | 2.3 | E | a check: PAY TO is empty, AMOUNT empty: NO NAME · NO PROOF |  |
-| H.17 | 0:42.7 | 1.9 | M | zoom out over the night city: every lit window one person, billions of them: BILLIONS |  |
-| H.18 | 0:44.6 | 3.3 | M | the threads from all the windows blend into one stream toward the machine, no names: NO RECORD |  |
-| H.19 | 0:47.9 | 2.7 | M | a check floats over the city at night, searching, and cannot land |  |
-| H.20 | 0:50.6 | 2.4 | E | the check folds into a slice |  |
-| H.21 | 0:53.0 | 1.7 | M | three windows get big checks, the rest of the city stays dark: A FEW |  |
-| H.22 | 0:54.7 | 2.2 | M | a ring of equal slices hangs over the city; a thread from it to every window: A SHARE FOR EVERYONE |  |
-| H.23 | 0:56.9 | 2.9 | W | THE CORE (preview of the wow): the globe whole, its tiles are all of us | A |
-| H.24 | 0:59.8 | 3.6 | W | orange-segment lines run over the globe; ONE segment lights and its light runs down to you | A |
-| H.25 | 1:03.4 | 4.4 | M | the machine hull from outside, lit windows; in one window a person at a desk, a paper glows: SAW IT CLEARLY |  |
-| H.26 | 1:07.9 | 5.1 | M | a gold slice slides out of the hull onto a dark plane: neutral plates COMPANIES · ON THE TABLE |  |
-| 1.01 | 1:13.0 | 1.8 | M | PORTAL into the round intake: inside, layer upon layer of tiles (posts, answers, photos) feed the core |  |
-| 1.02 | 1:14.7 | 6.1 | E | post cards ride into the core: plate META · FACEBOOK · INSTAGRAM: PUBLIC POSTS |  |
-| 1.03 | 1:20.8 | 5.3 | E | a profile card + a switch AI TRAINING that stands ON: plate LINKEDIN: ON BY DEFAULT |  |
-| 1.04 | 1:26.2 | 3.3 | M | inside the hull: one lit office, a person writes at a desk at night |  |
-| 1.05 | 1:29.5 | 4.5 | E | the paper comes forward: INTERNAL PAPER · 2023; a stamp MADE PUBLIC · SEP 2026 (court case) |  |
-| 1.06 | 1:34.0 | 5.8 | E | quote card, exact words rise as spoken: "the largest theft of labor in human history" · MICROSOFT SCIENTIST · INTERNAL PAPER, 2023 |  |
-| 1.07 | 1:39.8 | 1.7 | E | the quote shrinks onto one lit window among hundreds: ONE EMPLOYEE |  |
-| 1.08 | 1:41.5 | 9.3 | E | statement card (cream paper), exact words: "one employee's individual perspective, are not a legal analysis, and do not represent the company's views." · MICROSOFT · STATEMENT |  |
-| 1.09 | 1:50.8 | 1.5 | E | the statement card is set aside, filed |  |
-| 1.10 | 1:52.3 | 3.7 | E | the stream from globe to machine between two words: THEFT? · LEARNING? |  |
-| 1.11 | 1:56.0 | 2.7 | E | LEARNING lights, THEFT dims; the machine reads page after page |  |
-| 1.12 | 1:58.7 | 8.0 | E | name card SAM ALTMAN · CEO, OPENAI; below: ONE OF THE COMPANIES BEING SUED |  |
-| K2e | 2:06.6 | 8.4 | E | card FAIR USE: an original page → a transformed page beside it (not a copy): TRANSFORMS · DOESN'T REPLACE · OPENAI · MICROSOFT | opt |
-| 1.13 | 2:15.0 | 1.9 | E | the FAIR USE card stays, a weight settles on it: A SERIOUS ARGUMENT |  |
-| 1.14 | 2:16.9 | 1.8 | S | you read a book under a lamp, its light on your face side, pages turn |  |
-| 1.15 | 2:18.7 | 3.7 | E | a court plate with an empty verdict line: NO RULING YET |  |
-| 2.01 | 2:22.4 | 4.3 | E | gold drops start to flow out of the machine: MONEY MOVES |  |
-| 2.02 | 2:26.7 | 3.5 | E | SETTLEMENT paper, plate ANTHROPIC · BOOK AUTHORS, stamp APPROVED |  |
-| 2.03 | 2:30.2 | 2.6 | E | a book: $3,000 · PER BOOK |  |
-| 2.04 | 2:32.8 | 4.2 | E | plate REDDIT, two contract lines to plates GOOGLE · OPENAI, gold flows back: LICENSING |  |
-| 2.05 | 2:37.0 | 4.9 | E | web pages behind a gate (plate CLOUDFLARE); cyan crawlers stop at it: BLOCKED BY DEFAULT |  |
-| 2.06 | 2:41.9 | 4.2 | E | a crawler passes, every page it takes drops gold: PAY PER CRAWL · TEST |  |
-| 2.07 | 2:46.2 | 2.2 | E | three receivers step forward in a row |  |
-| 2.08 | 2:48.3 | 2.3 | M | an author by a shelf of books, a gold thread to her book |  |
-| 2.09 | 2:50.7 | 2.2 | E | the platform block with a signed contract |  |
-| 2.10 | 2:52.8 | 2.4 | E | a web page behind a door with a bolt |  |
-| 2.11 | 2:55.3 | 2.5 | E | each gets a gold tag PROOF |  |
-| 2.12 | 2:57.8 | 2.4 | E | each closes its gate: NO |  |
-| 2.13 | 3:00.2 | 4.4 | E | name card MATTHEW PRINCE · CEO, CLOUDFLARE: BUSINESS INTEREST |  |
-| 2.14 | 3:04.6 | 3.0 | E | the name card moves up, a quote mark opens |  |
-| K1e | 3:07.7 | 6.5 | E | quote card, exact words: "The web has never been free. Someone has always paid for it." · MATTHEW PRINCE · CLOUDFLARE | opt |
-| 2.15 | 3:14.2 | 4.1 | M | the crowd of billions, nobody holds a tag: CAN'T PROVE A THING |  |
-| 2.16 | 3:18.3 | 4.2 | M | the crowd on a night square; a neutral plate ONE COMPANY; thin threads run from the heads to the company: PAID FOR THEIR WORDS |  |
-| 2.17 | 3:22.5 | 3.8 | M | you in the crowd; the line stops short of you | MR |
-| 3.01 | 3:26.3 | 2.1 | E | (hard cut) plate REDDIT over two dim feeds of posts scrolling up (the forum) |  |
-| 3.02 | 3:28.4 | 6.7 | E | an A.I. answer card (cyan) quotes two posts; gold drops fly to REDDIT: QUOTED IN A.I. ANSWERS |  |
-| 3.03 | 3:35.1 | 1.8 | E | stamp TO REDDIT |  |
-| 3.04 | 3:36.9 | 4.4 | M | the millions on the square stay dark, their words rise into the machine: THE MILLIONS |  |
-| 3.06 | 3:41.3 | 1.6 | E | an empty check, a pen line: PAY TO |  |
-| 3.07 | 3:42.9 | 2.7 | E | your answer card beside the check: NO CONTRACT |  |
-| 3.08 | 3:45.6 | 3.3 | E | your review card: NO REGISTRATION |  |
-| 3.09 | 3:48.9 | 2.0 | E | 2: A SECOND PROBLEM |  |
-| 3.10 | 3:50.9 | 3.9 | E | one payment drop; the machine: FINISHED WITH YOU? |  |
-| 3.11 | 3:54.8 | 1.5 | E | the stream keeps pulling new tiles: STILL LEARNING |  |
-| 4.01 | 3:56.4 | 4.5 | E | the INTERNAL PAPER again: "DOOM LOOP" |  |
-| 4.02 | 4:00.8 | 3.4 | E | a loop around the machine; a quality bar sinks: QUALITY |  |
-| 4.03 | 4:04.2 | 3.7 | E | plate STACK OVERFLOW · HELP SITE FOR PROGRAMMERS; question cards |  |
-| 4.04 | 4:07.9 | 6.3 | E | chart: NEW QUESTIONS PER MONTH 200,000 (2014 PEAK) → 734 (NOV 2026) |  |
-| 4.05 | 4:14.2 | 2.8 | M | question cards turn away from the site and fly into the machine |  |
-| 4.06 | 4:17.0 | 4.2 | M | a public reading hall at night (plate WIKIPEDIA): visitors walk in, fewer and fewer: FEWER HUMAN VISITS |  |
-| 4.07 | 4:21.2 | 4.6 | E | name card MARSHALL MILLER · WIKIMEDIA FOUNDATION |  |
-| K3e | 4:25.8 | 7.9 | E | quote card, exact words: "these declines reflect the impact of generative AI and social media" · WIKIMEDIA FOUNDATION | opt |
-| 4.08 | 4:33.6 | 2.6 | E | the machine's own output (cyan cards) loops back into its intake |  |
-| 4.09 | 4:36.2 | 4.0 | E | GEN 1 → GEN 5: the text bars scramble into noise: NONSENSE |  |
-| 4.10 | 4:40.2 | 2.5 | E | plate RESEARCHERS · LONDON |  |
-| 4.11 | 4:42.7 | 3.0 | E | ONE gold tile enters the loop from outside |  |
-| 4.12 | 4:45.7 | 4.5 | E | the bars straighten, the slide stops |  |
-| 4.13 | 4:50.2 | 1.7 | E | 1 |  |
-| 4.14 | 4:51.9 | 3.7 | E | SIMPLE MODELS · THE LESSON |  |
-| 4.15 | 4:55.6 | 3.2 | E | the machine tries to press a gold tile: it comes out cyan |  |
-| 4.16 | 4:58.8 | 2.5 | M | an expert at a desk feeds gold sheets into the intake, gold drops back to her |  |
-| 4.17 | 5:01.3 | 8.7 | M | plate MERCOR · ITS OWN FIGURE: $100 · PER HOUR |  |
-| 4.18 | 5:09.9 | 2.5 | E | ONCE (a single tile) is struck through |  |
-| 4.19 | 5:12.4 | 2.7 | E | the stream runs on along a year line: AS LONG AS IT RUNS |  |
-| 4.20 | 5:15.1 | 4.1 | E | one payment block against a debt bar that keeps growing |  |
-| 4.21 | 5:19.3 | 6.4 | M | you on the rooftop under the stream of tiles that never stops: EVERYONE · FOREVER? | MR |
-| 5.01 | 5:25.7 | 4.3 | S | (hard cut) a wide northern landscape at dusk: snow mountains, a pipeline line, a few lit houses |  |
-| 5.02 | 5:30.0 | 1.4 | S | ALASKA over the landscape | A |
-| 5.03 | 5:31.4 | 2.9 | M | the camera sinks below the ground line: a dark-gold pocket of oil |  |
-| 5.04 | 5:34.3 | 4.7 | M | from the oil, one thin line to every house: BELONGS TO EVERYONE |  |
-| 5.05 | 5:39.0 | 2.8 | M | the pipeline turns oil into gold that fills a fund (a glass reservoir): FUND |  |
-| 5.06 | 5:41.8 | 3.8 | M | a year ticks; from the fund one drop to every house: EVERY YEAR |  |
-| 5.07 | 5:45.6 | 2.3 | E | equal drops, equal bars: THE SAME FOR EACH |  |
-| 5.08 | 5:47.9 | 2.8 | E | $1,200 · 2026 |  |
-| 5.09 | 5:50.8 | 2.7 | M | a resident in front of her house, no papers in hand |  |
-| 5.10 | 5:53.5 | 1.7 | S | the lit house in the snow; the drop lands |  |
-| 5.11 | 5:55.2 | 2.1 | E | CHARITY struck through |  |
-| 5.12 | 5:57.2 | 2.1 | E | OWNERS |  |
-| 5.13 | 5:59.3 | 2.6 | M | split: Alaska's snow and fund left, the night city with the machine right |  |
-| 5.14 | 6:02.0 | 3.1 | M | left: the oil pocket; right: the raw material slot is not oil |  |
-| 5.15 | 6:05.1 | 1.5 | M | a writing card fills the slot: HUMAN WRITING |  |
-| 5.16 | 6:06.6 | 1.3 | M | an answer card: HUMAN ANSWERS |  |
-| 5.17 | 6:07.9 | 1.5 | M | a photo card: HUMAN PICTURES |  |
-| 5.18 | 6:09.4 | 3.4 | M | you set a tile into the globe with your own hands: WE MADE IT |  |
-| 5.19 | 6:12.8 | 2.8 | E | the plan opens: THE PLAN |  |
-| 5.20 | 6:15.6 | 2.1 | E | the companies' shares as a ring of slices; ONE slice moves out: PUBLIC SHARE |  |
-| 5.21 | 6:17.8 | 6.1 | M | a night square: the slice drops into a glass fund in the middle; around it the people whose work built it: HELD FOR THE PEOPLE |  |
-| 5.22 | 6:23.8 | 3.2 | M | equal drops to every figure: SAME DIVIDEND · EVERY PERSON |  |
-| 5.23 | 6:27.0 | 3.4 | M | a loop: tiles in, dividends out, round and round: AS LONG AS IT LEARNS |  |
-| 5.24 | 6:30.4 | 7.0 | S | subscribe 1: you on the rooftop at night, the globe on the horizon |  |
-| 5.25 | 6:37.4 | 3.4 | S | the city lights warm a little: THE GOOD TAKEOFF |  |
-| 6.01 | 6:40.8 | 2.0 | S | the share ring hangs in the clouds like a moon |  |
-| 6.02 | 6:42.8 | 3.4 | E | plan cards land on a dark plane, one after another |  |
-| 6.03 | 6:46.2 | 3.5 | E | the cards carry plates of A.I. companies |  |
-| 6.04 | 6:49.7 | 3.3 | E | card OPENAI: "PUBLIC WEALTH FUND" |  |
-| 6.05 | 6:53.0 | 5.5 | E | a fund with a growth line, drops to people: RETURNS TO PEOPLE |  |
-| 6.06 | 6:58.5 | 4.0 | E | HOW? · WHO? fields empty: STILL OPEN |  |
-| 6.07 | 7:02.5 | 4.7 | E | card ANTHROPIC: a ring, 5 % gold: PUBLIC BENEFIT FUND |  |
-| 6.08 | 7:07.2 | 3.4 | E | a value line climbs, the slice grows a little: MORE IF SHARES CLIMB |  |
-| 6.09 | 7:10.7 | 2.4 | E | stamp IN THE FUND |  |
-| 6.10 | 7:13.0 | 2.6 | E | the promise card (the 5 % ring shrank onto it): WHY NOW? rises above it |  |
-| 6.11 | 7:15.7 | 6.4 | E | a stock line runs to a gate, the card rides it: STOCK MARKET DEBUT · ONE MONTH BEFORE |  |
-| 6.12 | 7:22.1 | 3.6 | E | the promise card shines just before the gate |  |
-| 6.13 | 7:25.7 | 3.1 | E | the ring idea moves between LEFT and RIGHT |  |
-| 6.14 | 7:28.7 | 9.8 | M | a street of houses at night, plate PRESIDENT TRUMP · USA: a stake line from the companies to every house: DIVIDEND TO HOUSEHOLDS |  |
-| 6.15 | 7:38.6 | 3.7 | E | plate SEN. BERNIE SANDERS · USA: half a ring, 50 % |  |
-| 6.16 | 7:42.2 | 2.6 | E | a small film frame: EARLIER FILM |  |
-| 6.17 | 7:44.9 | 6.8 | E | plate SOUTH KOREA · POLICY CHIEF: "AI NATIONAL DIVIDEND" |  |
-| 6.18 | 7:51.7 | 5.1 | E | four arrows LEFT · RIGHT · EAST · WEST converge on the ring |  |
-| 6.19 | 7:56.8 | 3.0 | E | PROMISE vs CONTRACT: no signature |  |
-| 6.20 | 7:59.9 | 2.8 | E | the empty signature line |  |
-| 6.21 | 8:02.7 | 2.9 | E | a small amber hook on every card: A CATCH |  |
-| 6.22 | 8:05.6 | 4.1 | M | you; one gold drop hangs above you and does not fall | MR |
-| 7.01 | 8:09.6 | 3.7 | M | (hard cut) the night square: the fund on one side, you on the other, the pipe between has a GAP |  |
-| 7.02 | 8:13.3 | 4.6 | M | the fund sits inside a bigger block: ANTHROPIC OWNS IT |  |
-| 7.03 | 8:17.9 | 4.2 | M | years tick 2030 · 2040 · 2050 over the fund; the gap stays dry |  |
-| 7.04 | 8:22.1 | 6.3 | W | THE GLOBE: one country's patch lights, while streams from tiles everywhere flow into the machine: ONE COUNTRY · EVERYWHERE | A |
-| 7.05 | 8:28.4 | 3.7 | E | one gold tile (from the lit patch) grows and shows a 1: ONE CONDITION |  |
-| 7.06 | 8:32.2 | 2.7 | M | the night square again: the ring of equal slices over it, one figure under each slice: THE SAME SHARE |  |
-| 7.07 | 8:34.9 | 1.8 | M | one slice swells toward a figure with a briefcase, snaps back: NOT MORE FOR LAWYERS |  |
-| 7.08 | 8:36.7 | 2.3 | M | a slice swells toward a platform block, snaps back: NOT MORE FOR PLATFORMS |  |
-| 7.09 | 8:39.0 | 2.1 | M | EQUAL · LIKE ALASKA (the mountain line in the ring) |  |
-| 7.10 | 8:41.1 | 2.2 | M | drops leave the ring to the people: PAID OUT |  |
-| 7.11 | 8:43.4 | 4.2 | M | the ring turns to glass, people watch it from all sides; company plates stay outside: IN THE OPEN |  |
-| 7.12 | 8:47.5 | 3.4 | E | OBJECTION |  |
-| 7.13 | 8:51.0 | 2.7 | M | over the night city the stream runs from the globe into the machine, free; the machine grows |  |
-| 7.14 | 8:53.6 | 2.2 | M | a toll bar drops on the stream, it slows: A PRICE |  |
-| 7.15 | 8:55.8 | 2.2 | M | SHARE ≠ PRICE: the toll bar lifts |  |
-| 7.16 | 8:58.0 | 3.9 | M | pages flow freely again: LEARNING STAYS FREE |  |
-| 7.17 | 9:01.9 | 3.5 | E | the machine's growth line runs on, dashed, into the future and is cut into slices |  |
-| 7.18 | 9:05.4 | 5.3 | E | the slices form a ring around the machine's earnings: WHO OWNS A PIECE? |  |
-| 8.01 | 9:10.7 | 2.6 | S | you on the rooftop at night, phone in hand |  |
-| 8.02 | 9:13.3 | 1.5 | M | your phone close, in your hand on the rooftop: SETTINGS |  |
-| 8.03 | 9:14.8 | 3.1 | M | plate LINKEDIN: the switch AI TRAINING flips OFF |  |
-| 8.04 | 9:17.9 | 4.8 | M | a line NOW: tiles before it are already inside the machine, tiles after it stay with you: FROM NOW ON |  |
-| 8.05 | 9:22.7 | 3.3 | M | you post a card with your name bar; it joins the globe: UNDER YOUR OWN NAME |  |
-| 8.06 | 9:26.1 | 4.3 | E | bar NEW ARTICLES: ~50 % MACHINE-WRITTEN |  |
-| 8.07 | 9:30.4 | 4.5 | E | bar WHAT PEOPLE FIND: 86 % HUMAN |  |
-| 8.08 | 9:34.9 | 3.0 | E | a gold signal line runs through grey noise |  |
-| 8.09 | 9:37.9 | 3.5 | E | the signal ends in your slice, it lights |  |
-| 8.10 | 9:41.4 | 5.2 | M | you on the rooftop, a plan card arrives on your phone |  |
-| 8.11 | 9:46.6 | 2.8 | M | SAME SHARE FOR EVERY PERSON? |  |
-| 8.12 | 9:49.4 | 4.6 | M | a big shiny plan, its drops reach only a few: GENEROUS? · ONLY A FEW |  |
-| 8.13 | 9:54.0 | 2.3 | S | you in a town hall, hand raised; people's backs, a lectern far ahead |  |
-| 9.01 | 9:56.3 | 3.3 | S | dawn over the city (warmer palette), you on the rooftop, the phone in your hand |  |
-| 9.02 | 9:59.6 | 4.9 | M | the machine on the horizon, calm; inside it your tile still glows |  |
-| 9.03 | 10:04.6 | 2.8 | S | the camera leans to the phone in your hand: a gold drop arrives: A SMALL PAYMENT |  |
-| 9.04 | 10:07.4 | 1.1 | S | NOT CHARITY |  |
-| 9.05 | 10:08.6 | 1.8 | S | YOUR DIVIDEND |  |
-| 9.06 | 10:10.3 | 2.5 | W | THE WOW: the stream reverses, the bite of the globe heals | A * |
-| 9.07 | 10:12.8 | 3.7 | W | the globe's 12 segments open like a flower (3D) and settle as the flat ring of equal shares; on "belong" ONE lights (the slice that points at you), its thread runs down to you on the rooftop; the others to the lit windows | A * |
-| 9.08 | 10:16.4 | 5.8 | S | subscribe 2: the ring over the city at dawn: FOR EVERYBODY |  |
-| 9.09 | 10:22.2 | 2.7 | S | windows of the city light gold, one after another: WHO BUILT IT |  |
-| 9.10 | 10:24.9 | 3.2 | S | you look up at the ring: THE GOOD TAKEOFF |  |
-| 9.11 | 10:28.1 | 4.4 | S | a quiet card: PINNED COMMENT |  |
-| 9.12 | 10:32.5 | 2.8 | S | the card holds: WAITLIST · PINNED COMMENT |  |
-| END | 10:35.3 | 15.0 | S | end picture 15 s: the ring in the dawn sky drifts to the left third, you look up at it (the right two thirds free for the end cards) |  |
+| H.01 | 0:00.0 | 4.6 | W | THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK | A * |
+| H.02 | 0:04.6 | 4.6 | M | PORTAL into your tile: you at a desk late at night, lamp, the screen shows a forum thread: a stranger's question, your answer types itself: LATE AT NIGHT · FOR A STRANGER |  |
+| H.03 | 0:09.1 | 1.5 | E | out of the screen: your answer card; a REVIEW card (five marks, text bars) lands beside it |  |
+| H.04 | 0:10.6 | 1.5 | E | a POST card joins the row |  |
+| H.05 | 0:12.1 | 3.7 | E | a PHOTO card (mountains at dusk) joins; its caption bar types itself |  |
+| H.06 | 0:15.7 | 1.5 | M | the four cards shrink back into four tiles of the globe: the globe = billions of such tiles |  |
+| H.07 | 0:17.3 | 4.3 | M | pull back: the machine's round intake swallows the stream of tiles; beside the stream one human reader with a book, tiny: MORE THAN ANY HUMAN |  |
+| H.08 | 0:21.6 | 1.4 | M | you on the rooftop look up while YOUR tile (gold edge) is pulled into the stream: NOBODY ASKED |  |
+| H.09 | 0:23.0 | 1.8 | M | the way back from the machine to you stays empty: a dashed line, $0 |  |
+| H.10 | 0:24.8 | 2.4 | E | WHAT ARE YOU OWED? stands over the scene |  |
+| H.11 | 0:27.2 | 2.5 | M | the machine hull over the night city; gold lines run OUT of it to a few receivers in the city |  |
+| H.12 | 0:29.7 | 3.6 | M | a platform tower in the city (users' posts stacked in its windows) feeds the intake; gold flows back to it: PLATFORMS |  |
+| H.13 | 0:33.4 | 4.7 | E | a book; $3,000 · PER BOOK |  |
+| H.14 | 0:38.1 | 1.3 | M | you, tiny; the gold lines pass you by |  |
+| H.15 | 0:39.4 | 2.1 | E | the list PLATFORMS ✓ · AUTHORS ✓ · YOU: not forgotten, the line has no end point |  |
+| H.16 | 0:41.5 | 2.3 | E | a check: PAY TO is empty, AMOUNT empty: NO NAME · NO PROOF |  |
+| H.17 | 0:43.8 | 1.9 | M | zoom out over the night city: every lit window one person, billions of them: BILLIONS |  |
+| H.18 | 0:45.7 | 3.3 | M | the threads from all the windows blend into one stream toward the machine, no names: NO RECORD |  |
+| H.19 | 0:49.0 | 2.7 | M | a check floats over the city at night, searching, and cannot land |  |
+| H.20 | 0:51.6 | 2.4 | E | the check folds into a slice |  |
+| H.21 | 0:54.0 | 1.7 | M | three windows get big checks, the rest of the city stays dark: A FEW |  |
+| H.22 | 0:55.7 | 2.2 | M | a ring of equal slices hangs over the city; a thread from it to every window: A SHARE FOR EVERYONE |  |
+| H.23 | 0:58.0 | 2.9 | W | THE CORE (preview of the wow): the globe whole, its tiles are all of us | A |
+| H.24 | 1:00.9 | 3.6 | W | orange-segment lines run over the globe; ONE segment lights and its light runs down to you | A |
+| H.25 | 1:04.5 | 4.4 | M | the machine hull from outside, lit windows; in one window a person at a desk, a paper glows: SAW IT CLEARLY |  |
+| H.26 | 1:08.9 | 5.1 | M | a gold slice slides out of the hull onto a dark plane: neutral plates COMPANIES · ON THE TABLE |  |
+| 1.01 | 1:14.0 | 1.8 | M | PORTAL into the round intake: inside, layer upon layer of tiles (posts, answers, photos) feed the core |  |
+| 1.02 | 1:15.8 | 6.1 | E | post cards ride into the core: plate META · FACEBOOK · INSTAGRAM: PUBLIC POSTS |  |
+| 1.03 | 1:21.8 | 5.4 | E | a profile card + a switch AI TRAINING that stands ON: plate LINKEDIN: ON BY DEFAULT |  |
+| 1.04 | 1:27.2 | 3.3 | M | inside the hull: one lit office, a person writes at a desk at night |  |
+| 1.05 | 1:30.5 | 4.5 | E | the paper comes forward: INTERNAL PAPER · 2023; a stamp MADE PUBLIC · SEP 2026 (court case) |  |
+| 1.06 | 1:35.0 | 5.8 | E | quote card, exact words rise as spoken: "the largest theft of labor in human history" · MICROSOFT SCIENTIST · INTERNAL PAPER, 2023 |  |
+| 1.07 | 1:40.8 | 1.7 | E | the quote shrinks onto one lit window among hundreds: ONE EMPLOYEE |  |
+| 1.08 | 1:42.5 | 9.3 | E | statement card (cream paper), exact words: "one employee's individual perspective, are not a legal analysis, and do not represent the company's views." · MICROSOFT · STATEMENT |  |
+| 1.09 | 1:51.8 | 1.5 | E | the statement card is set aside, filed |  |
+| 1.10 | 1:53.3 | 3.7 | E | the stream from globe to machine between two words: THEFT? · LEARNING? |  |
+| 1.11 | 1:57.0 | 2.7 | E | LEARNING lights, THEFT dims; the machine reads page after page |  |
+| 1.12 | 1:59.7 | 8.0 | E | name card SAM ALTMAN · CEO, OPENAI; below: ONE OF THE COMPANIES BEING SUED |  |
+| K2e | 2:07.7 | 8.4 | E | card FAIR USE: an original page → a transformed page beside it (not a copy): TRANSFORMS · DOESN'T REPLACE · OPENAI · MICROSOFT | opt |
+| 1.13 | 2:16.1 | 1.9 | E | the FAIR USE card stays, a weight settles on it: A SERIOUS ARGUMENT |  |
+| 1.14 | 2:17.9 | 1.8 | S | you read a book under a lamp, its light on your face side, pages turn |  |
+| 1.15 | 2:19.8 | 3.7 | E | a court plate with an empty verdict line: NO RULING YET |  |
+| 2.01 | 2:23.4 | 4.3 | E | gold drops start to flow out of the machine: MONEY MOVES |  |
+| 2.02 | 2:27.8 | 3.5 | E | SETTLEMENT paper, plate ANTHROPIC · BOOK AUTHORS, stamp APPROVED |  |
+| 2.03 | 2:31.2 | 2.6 | E | a book: $3,000 · PER BOOK |  |
+| 2.04 | 2:33.8 | 4.2 | E | plate REDDIT, two contract lines to plates GOOGLE · OPENAI, gold flows back: LICENSING |  |
+| 2.05 | 2:38.0 | 4.9 | E | web pages behind a gate (plate CLOUDFLARE); cyan crawlers stop at it: BLOCKED BY DEFAULT |  |
+| 2.06 | 2:42.9 | 4.2 | E | a crawler passes, every page it takes drops gold: PAY PER CRAWL · TEST |  |
+| 2.07 | 2:47.2 | 2.2 | E | three receivers step forward in a row |  |
+| 2.08 | 2:49.4 | 2.3 | M | an author by a shelf of books, a gold thread to her book |  |
+| 2.09 | 2:51.7 | 2.2 | E | the platform block with a signed contract |  |
+| 2.10 | 2:53.9 | 2.4 | E | a web page behind a door with a bolt |  |
+| 2.11 | 2:56.3 | 2.5 | E | each gets a gold tag PROOF |  |
+| 2.12 | 2:58.8 | 2.4 | E | each closes its gate: NO |  |
+| 2.13 | 3:01.2 | 4.4 | E | name card MATTHEW PRINCE · CEO, CLOUDFLARE: BUSINESS INTEREST |  |
+| 2.14 | 3:05.7 | 3.0 | E | the name card moves up, a quote mark opens |  |
+| K1e | 3:08.7 | 6.5 | E | quote card, exact words: "The web has never been free. Someone has always paid for it." · MATTHEW PRINCE · CLOUDFLARE | opt |
+| 2.15 | 3:15.2 | 4.1 | M | the crowd of billions, nobody holds a tag: CAN'T PROVE A THING |  |
+| 2.16 | 3:19.3 | 4.2 | M | the crowd on a night square; a neutral plate ONE COMPANY; thin threads run from the heads to the company: PAID FOR THEIR WORDS |  |
+| 2.17 | 3:23.5 | 3.8 | M | you in the crowd; the line stops short of you | MR |
+| 3.01 | 3:27.3 | 2.1 | E | (hard cut) plate REDDIT over two dim feeds of posts scrolling up (the forum) |  |
+| 3.02 | 3:29.4 | 6.7 | E | an A.I. answer card (cyan) quotes two posts; gold drops fly to REDDIT: QUOTED IN A.I. ANSWERS |  |
+| 3.03 | 3:36.2 | 1.8 | E | stamp TO REDDIT |  |
+| 3.04 | 3:38.0 | 4.3 | M | the millions on the square stay dark, their words rise into the machine: THE MILLIONS |  |
+| 3.06 | 3:42.3 | 1.7 | E | an empty check, a pen line: PAY TO |  |
+| 3.07 | 3:44.0 | 2.7 | E | your answer card beside the check: NO CONTRACT |  |
+| 3.08 | 3:46.6 | 3.3 | E | your review card: NO REGISTRATION |  |
+| 3.09 | 3:49.9 | 2.0 | E | 2: A SECOND PROBLEM |  |
+| 3.10 | 3:51.9 | 3.9 | E | one payment drop; the machine: FINISHED WITH YOU? |  |
+| 3.11 | 3:55.9 | 1.5 | E | the stream keeps pulling new tiles: STILL LEARNING |  |
+| 4.01 | 3:57.4 | 4.5 | E | the INTERNAL PAPER again: "DOOM LOOP" |  |
+| 4.02 | 4:01.9 | 3.4 | E | a loop around the machine; a quality bar sinks: QUALITY |  |
+| 4.03 | 4:05.3 | 3.6 | E | plate STACK OVERFLOW · HELP SITE FOR PROGRAMMERS; question cards |  |
+| 4.04 | 4:08.9 | 6.3 | E | chart: NEW QUESTIONS PER MONTH 200,000 (2014 PEAK) → 734 (NOV 2026) |  |
+| 4.05 | 4:15.2 | 2.8 | M | question cards turn away from the site and fly into the machine |  |
+| 4.06 | 4:18.0 | 4.2 | M | a public reading hall at night (plate WIKIPEDIA): visitors walk in, fewer and fewer: FEWER HUMAN VISITS |  |
+| 4.07 | 4:22.2 | 4.6 | E | name card MARSHALL MILLER · WIKIMEDIA FOUNDATION |  |
+| K3e | 4:26.8 | 7.9 | E | quote card, exact words: "these declines reflect the impact of generative AI and social media" · WIKIMEDIA FOUNDATION | opt |
+| 4.08 | 4:34.7 | 2.6 | E | the machine's own output (cyan cards) loops back into its intake |  |
+| 4.09 | 4:37.2 | 4.0 | E | GEN 1 → GEN 5: the text bars scramble into noise: NONSENSE |  |
+| 4.10 | 4:41.3 | 2.5 | E | plate RESEARCHERS · LONDON |  |
+| 4.11 | 4:43.8 | 3.0 | E | ONE gold tile enters the loop from outside |  |
+| 4.12 | 4:46.7 | 4.5 | E | the bars straighten, the slide stops |  |
+| 4.13 | 4:51.2 | 1.7 | E | 1 |  |
+| 4.14 | 4:52.9 | 3.7 | E | SIMPLE MODELS · THE LESSON |  |
+| 4.15 | 4:56.6 | 3.2 | E | the machine tries to press a gold tile: it comes out cyan |  |
+| 4.16 | 4:59.9 | 2.5 | M | an expert at a desk feeds gold sheets into the intake, gold drops back to her |  |
+| 4.17 | 5:02.3 | 8.7 | M | plate MERCOR · ITS OWN FIGURE: $100 · PER HOUR |  |
+| 4.18 | 5:11.0 | 2.5 | E | ONCE (a single tile) is struck through |  |
+| 4.19 | 5:13.5 | 2.7 | E | the stream runs on along a year line: AS LONG AS IT RUNS |  |
+| 4.20 | 5:16.2 | 4.1 | E | one payment block against a debt bar that keeps growing |  |
+| 4.21 | 5:20.3 | 6.4 | M | you on the rooftop under the stream of tiles that never stops: EVERYONE · FOREVER? | MR |
+| 5.01 | 5:26.7 | 4.3 | S | (hard cut) a wide northern landscape at dusk: snow mountains, a pipeline line, a few lit houses |  |
+| 5.02 | 5:31.0 | 1.3 | S | ALASKA over the landscape | A |
+| 5.03 | 5:32.4 | 2.9 | M | the camera sinks below the ground line: a dark-gold pocket of oil |  |
+| 5.04 | 5:35.3 | 4.7 | M | from the oil, one thin line to every house: BELONGS TO EVERYONE |  |
+| 5.05 | 5:40.1 | 2.8 | M | the pipeline turns oil into gold that fills a fund (a glass reservoir): FUND |  |
+| 5.06 | 5:42.9 | 3.8 | M | a year ticks; from the fund one drop to every house: EVERY YEAR |  |
+| 5.07 | 5:46.7 | 2.3 | E | equal drops, equal bars: THE SAME FOR EACH |  |
+| 5.08 | 5:49.0 | 2.8 | E | $1,200 · 2026 |  |
+| 5.09 | 5:51.8 | 2.7 | M | a resident in front of her house, no papers in hand |  |
+| 5.10 | 5:54.5 | 1.7 | S | the lit house in the snow; the drop lands |  |
+| 5.11 | 5:56.2 | 2.1 | E | CHARITY struck through |  |
+| 5.12 | 5:58.3 | 2.1 | E | OWNERS |  |
+| 5.13 | 6:00.4 | 2.6 | M | split: Alaska's snow and fund left, the night city with the machine right |  |
+| 5.14 | 6:03.0 | 3.1 | M | left: the oil pocket; right: the raw material slot is not oil |  |
+| 5.15 | 6:06.1 | 1.5 | M | a writing card fills the slot: HUMAN WRITING |  |
+| 5.16 | 6:07.6 | 1.3 | M | an answer card: HUMAN ANSWERS |  |
+| 5.17 | 6:08.9 | 1.5 | M | a photo card: HUMAN PICTURES |  |
+| 5.18 | 6:10.5 | 3.4 | M | you set a tile into the globe with your own hands: WE MADE IT |  |
+| 5.19 | 6:13.9 | 2.8 | E | the plan opens: THE PLAN |  |
+| 5.20 | 6:16.7 | 2.1 | E | the companies' shares as a ring of slices; ONE slice moves out: PUBLIC SHARE |  |
+| 5.21 | 6:18.8 | 6.1 | M | a night square: the slice drops into a glass fund in the middle; around it the people whose work built it: HELD FOR THE PEOPLE |  |
+| 5.22 | 6:24.9 | 3.1 | M | equal drops to every figure: SAME DIVIDEND · EVERY PERSON |  |
+| 5.23 | 6:28.0 | 3.4 | M | a loop: tiles in, dividends out, round and round: AS LONG AS IT LEARNS |  |
+| 5.24 | 6:31.4 | 7.0 | S | subscribe 1: you on the rooftop at night, the globe on the horizon |  |
+| 5.25 | 6:38.5 | 3.4 | S | the city lights warm a little: THE GOOD TAKEOFF |  |
+| 6.01 | 6:41.9 | 2.0 | S | the share ring hangs in the clouds like a moon |  |
+| 6.02 | 6:43.9 | 3.4 | E | plan cards land on a dark plane, one after another |  |
+| 6.03 | 6:47.2 | 3.5 | E | the cards carry plates of A.I. companies |  |
+| 6.04 | 6:50.8 | 3.3 | E | card OPENAI: "PUBLIC WEALTH FUND" |  |
+| 6.05 | 6:54.0 | 5.5 | E | a fund with a growth line, drops to people: RETURNS TO PEOPLE |  |
+| 6.06 | 6:59.6 | 4.0 | E | HOW? · WHO? fields empty: STILL OPEN |  |
+| 6.07 | 7:03.6 | 4.7 | E | card ANTHROPIC: a ring, 5 % gold: PUBLIC BENEFIT FUND |  |
+| 6.08 | 7:08.3 | 3.4 | E | a value line climbs, the slice grows a little: MORE IF SHARES CLIMB |  |
+| 6.09 | 7:11.7 | 2.4 | E | stamp IN THE FUND |  |
+| 6.10 | 7:14.1 | 2.6 | E | the promise card (the 5 % ring shrank onto it): WHY NOW? rises above it |  |
+| 6.11 | 7:16.7 | 6.4 | E | a stock line runs to a gate, the card rides it: STOCK MARKET DEBUT · ONE MONTH BEFORE |  |
+| 6.12 | 7:23.1 | 3.6 | E | the promise card shines just before the gate |  |
+| 6.13 | 7:26.7 | 3.1 | E | the ring idea moves between LEFT and RIGHT |  |
+| 6.14 | 7:29.8 | 9.8 | M | a street of houses at night, plate PRESIDENT TRUMP · USA: a stake line from the companies to every house: DIVIDEND TO HOUSEHOLDS |  |
+| 6.15 | 7:39.6 | 3.7 | E | plate SEN. BERNIE SANDERS · USA: half a ring, 50 % |  |
+| 6.16 | 7:43.3 | 2.6 | E | a small film frame: EARLIER FILM |  |
+| 6.17 | 7:45.9 | 6.8 | E | plate SOUTH KOREA · POLICY CHIEF: "AI NATIONAL DIVIDEND" |  |
+| 6.18 | 7:52.7 | 5.1 | E | four arrows LEFT · RIGHT · EAST · WEST converge on the ring |  |
+| 6.19 | 7:57.9 | 3.0 | E | PROMISE vs CONTRACT: no signature |  |
+| 6.20 | 8:00.9 | 2.8 | E | the empty signature line |  |
+| 6.21 | 8:03.7 | 2.9 | E | a small amber hook on every card: A CATCH |  |
+| 6.22 | 8:06.6 | 4.1 | M | you; one gold drop hangs above you and does not fall | MR |
+| 7.01 | 8:10.6 | 3.7 | M | (hard cut) the night square: the fund on one side, you on the other, the pipe between has a GAP |  |
+| 7.02 | 8:14.4 | 4.6 | M | the fund sits inside a bigger block: ANTHROPIC OWNS IT |  |
+| 7.03 | 8:18.9 | 4.2 | M | years tick 2030 · 2040 · 2050 over the fund; the gap stays dry |  |
+| 7.04 | 8:23.1 | 6.3 | W | THE GLOBE: one country's patch lights, while streams from tiles everywhere flow into the machine: ONE COUNTRY · EVERYWHERE | A |
+| 7.05 | 8:29.5 | 3.7 | E | one gold tile (from the lit patch) grows and shows a 1: ONE CONDITION |  |
+| 7.06 | 8:33.2 | 2.7 | M | the night square again: the ring of equal slices over it, one figure under each slice: THE SAME SHARE |  |
+| 7.07 | 8:35.9 | 1.8 | M | one slice swells toward a figure with a briefcase, snaps back: NOT MORE FOR LAWYERS |  |
+| 7.08 | 8:37.8 | 2.3 | M | a slice swells toward a platform block, snaps back: NOT MORE FOR PLATFORMS |  |
+| 7.09 | 8:40.0 | 2.1 | M | EQUAL · LIKE ALASKA (the mountain line in the ring) |  |
+| 7.10 | 8:42.2 | 2.2 | M | drops leave the ring to the people: PAID OUT |  |
+| 7.11 | 8:44.4 | 4.2 | M | the ring turns to glass, people watch it from all sides; company plates stay outside: IN THE OPEN |  |
+| 7.12 | 8:48.6 | 3.4 | E | OBJECTION |  |
+| 7.13 | 8:52.0 | 2.7 | M | over the night city the stream runs from the globe into the machine, free; the machine grows |  |
+| 7.14 | 8:54.7 | 2.2 | M | a toll bar drops on the stream, it slows: A PRICE |  |
+| 7.15 | 8:56.9 | 2.2 | M | SHARE ≠ PRICE: the toll bar lifts |  |
+| 7.16 | 8:59.0 | 3.9 | M | pages flow freely again: LEARNING STAYS FREE |  |
+| 7.17 | 9:02.9 | 3.5 | E | the machine's growth line runs on, dashed, into the future and is cut into slices |  |
+| 7.18 | 9:06.4 | 5.3 | E | the slices form a ring around the machine's earnings: WHO OWNS A PIECE? |  |
+| 8.01 | 9:11.7 | 2.6 | S | you on the rooftop at night, phone in hand |  |
+| 8.02 | 9:14.4 | 1.5 | M | your phone close, in your hand on the rooftop: SETTINGS |  |
+| 8.03 | 9:15.8 | 3.1 | M | plate LINKEDIN: the switch AI TRAINING flips OFF |  |
+| 8.04 | 9:19.0 | 4.8 | M | a line NOW: tiles before it are already inside the machine, tiles after it stay with you: FROM NOW ON |  |
+| 8.05 | 9:23.8 | 3.3 | M | you post a card with your name bar; it joins the globe: UNDER YOUR OWN NAME |  |
+| 8.06 | 9:27.1 | 4.4 | E | bar NEW ARTICLES: ~50 % MACHINE-WRITTEN |  |
+| 8.07 | 9:31.5 | 4.5 | E | bar WHAT PEOPLE FIND: 86 % HUMAN |  |
+| 8.08 | 9:35.9 | 3.0 | E | a gold signal line runs through grey noise |  |
+| 8.09 | 9:38.9 | 3.5 | E | the signal ends in your slice, it lights |  |
+| 8.10 | 9:42.5 | 5.2 | M | you on the rooftop, a plan card arrives on your phone |  |
+| 8.11 | 9:47.7 | 2.8 | M | SAME SHARE FOR EVERY PERSON? |  |
+| 8.12 | 9:50.5 | 4.6 | M | a big shiny plan, its drops reach only a few: GENEROUS? · ONLY A FEW |  |
+| 8.13 | 9:55.1 | 2.3 | S | you in a town hall, hand raised; people's backs, a lectern far ahead |  |
+| 9.01 | 9:57.4 | 3.3 | S | dawn over the city (warmer palette), you on the rooftop, the phone in your hand |  |
+| 9.02 | 10:00.7 | 4.9 | M | the machine on the horizon, calm; inside it your tile still glows |  |
+| 9.03 | 10:05.6 | 2.9 | S | the camera leans to the phone in your hand: a gold drop arrives: A SMALL PAYMENT |  |
+| 9.04 | 10:08.5 | 1.1 | S | NOT CHARITY |  |
+| 9.05 | 10:09.6 | 1.8 | S | YOUR DIVIDEND |  |
+| 9.06 | 10:11.4 | 2.5 | W | THE WOW: the stream reverses, the bite of the globe heals | A * |
+| 9.07 | 10:13.8 | 3.7 | W | the globe's 12 segments open like a flower (3D) and settle as the flat ring of equal shares; on "belong" ONE lights (the slice that points at you), its thread runs down to you on the rooftop; the others to the lit windows | A * |
+| 9.08 | 10:17.5 | 5.8 | S | subscribe 2: the ring over the city at dawn: FOR EVERYBODY |  |
+| 9.09 | 10:23.2 | 2.7 | S | windows of the city light gold, one after another: WHO BUILT IT |  |
+| 9.10 | 10:26.0 | 3.2 | S | you look up at the ring: THE GOOD TAKEOFF |  |
+| 9.11 | 10:29.1 | 4.4 | S | a quiet card: PINNED COMMENT |  |
+| 9.12 | 10:33.5 | 2.8 | S | the card holds: WAITLIST · PINNED COMMENT |  |
+| END | 10:36.4 | 15.0 | S | end picture 15 s: the ring in the dawn sky drifts to the left third, you look up at it (the right two thirds free for the end cards) |  |

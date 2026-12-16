@@ -106,6 +106,11 @@ def pruefe(pfad):
         funde += 1
     if not 1150 <= len(woerter) <= 1650:
         print(f"  LÄNGE  {len(woerter)} Wörter (Richtwert 1.300–1.500)")
+    # §5.4 (Jakob 16.12.): das erste „AI“ im Film wird als „Artificial intelligence“ gesprochen, nie „A.I.“/„AI“
+    erst = re.search(r"\bartificial intelligence\b|\bA\.I\.|\bAI\b", re.sub(r"\[[^\]]*\]", " ", roh), re.I)
+    if erst and not erst.group(0).lower().startswith("artificial"):
+        print(f"  ERSTES AI  „{erst.group(0)}“: das erste Mal im Film „Artificial intelligence“ ausschreiben (REGELN §5.4)")
+        funde += 1
     abschnitt, harte = pruefe_fenster(roh)
     for grund, wort in harte:
         print(f"  HART 0:30–1:00  {grund}: „{wort}“")
