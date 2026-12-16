@@ -676,5 +676,17 @@
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-82",
   "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
+ },
+ {
+  "nr": 99,
+  "ordner": "99-your-retirement-in-2050",
+  "titel": "Your Retirement in 2050 If We Get AI Right",
+  "video": null,
+  "veroeffentlicht": "2026-12-20",
+  "skript_quellen": [
+   "film-99-retirement-2050"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-99",
+  "code_herkunft": "claude/project-thread-jm3np4:films/99-your-retirement-in-2050"
  }
 ]
