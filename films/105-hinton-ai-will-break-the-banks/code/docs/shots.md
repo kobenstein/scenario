@@ -50,9 +50,9 @@ Flags: A = Leitbild-Anker (4: H.01, 3.33–3.35, S.14–S.15, S.23/END) · * = W
 | 1.17 | 1:54.2 | 5.5 | M | halb | two examiners (small figures) at a long log table; only a few rows light | INDEPENDENT EXAMINERS · ONLY A HANDFUL CONSIDERED IT |  |
 | 1.18 | 1:59.7 | 3.7 | E | ja | wow: 700 cyan dots form one block and move as one | 700 ATTACKERS · WORKING TOGETHER | * |
 | 1.19 | 2:03.4 | 2.6 | E | ja | the block stays silent: no speech mark anywhere, one empty bubble fades | NOT ONE SPOKE UP |  |
-| 1.20 | 2:06.0 | 3.4 | E | ja | quote card, the words as spoken | “WARNING SHOT” · OPENAI |  |
-| 1.21 | 2:09.4 | 5.1 | E | ja | quote card | “MUCH, MUCH MORE MAJOR IN THEIR CONSEQUENCES” · HINTON |  |
-| 1.22 | 2:14.5 | 5.4 | E | ja | quote card + source line | “A GOOD CHANCE THAT MAJOR BANKS WILL GET TAKEN DOWN” · FUTURE OF LIFE INSTITUTE · RELEASED 11 DEC 2026 |  |
+| 1.20 | 2:06.0 | 3.4 | E | ja | quote card under a small lab building (who speaks), the words as spoken | “WARNING SHOT” · OPENAI |  |
+| 1.21 | 2:09.4 | 5.1 | E | ja | quote card under Hinton's network of H.02 (who speaks), the words as spoken | “MUCH, MUCH MORE MAJOR IN THEIR CONSEQUENCES” · HINTON |  |
+| 1.22 | 2:14.5 | 5.4 | E | ja | quote card under the network (IN HIS WORDS) + source line | “A GOOD CHANCE THAT MAJOR BANKS WILL GET TAKEN DOWN” · FUTURE OF LIFE INSTITUTE · RELEASED 11 DEC 2026 |  |
 | 1.23 | 2:19.9 | 1.2 | E | ja | a balance beam with the quote on one side, empty pan on the other | FAIR? |  |
 | 1.24 | 2:21.1 | 1.6 | E | ja | a name card: the word BANKER struck | BANKER ✗ |  |
 | 1.25 | 2:22.8 | 3.0 | E | ja | the card turns: A.I. RESEARCHER, a forecast line goes dashed into the future | A.I. RESEARCHER · FORECAST |  |
@@ -78,7 +78,7 @@ Flags: A = Leitbild-Anker (4: H.01, 3.33–3.35, S.14–S.15, S.23/END) · * = W
 | 2.13 | 3:38.3 | 2.2 | E | ja | map: West Africa, Ghana lights | GHANA · LATE NOVEMBER |  |
 | 2.14 | 3:40.5 | 4.6 | S | nein | night street in a city, people with phones; on the phones the transfer bars stop | TRANSFERS STALL |  |
 | 2.15 | 3:45.1 | 6.3 | E | ja | a statement page, a daily limit bar steps down | BANK OF GHANA: CYBERATTACKS CONFIRMED · DAILY LIMIT ↓ (tag BANK OF GHANA · 28 AND 29 NOV 2026) |  |
-| 2.16 | 3:51.5 | 3.8 | E | ja | quote card | “AGENT SWARM CYBER-ATTACKS” · GOVERNOR, BANK OF GHANA |  |
+| 2.16 | 3:51.5 | 3.8 | E | ja | quote card under the central bank's temple (ITS GOVERNOR SPEAKS OF), the words as spoken | “AGENT SWARM CYBER-ATTACKS” · GOVERNOR, BANK OF GHANA |  |
 | 2.17 | 3:55.3 | 4.1 | M | halb | a coin stack with a gold tick | DEPOSITS: NO SIGN THEY WERE TOUCHED |  |
 | 2.18 | 3:59.4 | 2.8 | E | ja | map of the United States | UNITED STATES · EARLY DECEMBER |  |
 | 2.19 | 4:02.2 | 3.4 | M | halb | a small office with a queue; a payment line to people; a bank icon struck | NOT BANKS · SYSTEMS THAT PAY PEOPLE |  |

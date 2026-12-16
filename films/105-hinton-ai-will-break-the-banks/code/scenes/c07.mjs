@@ -18,7 +18,7 @@ const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, expoOut, big, caps, GO
 export default async function c07(Tm, R) {
   // ================================================================ S27 SUPERINTELLIGENCE. · FOUR VOICES
   const SCR = [720, 300, 480, 270], NX = [330, 750, 1170, 1590], NY = 560;
-  const S27 = { id: '2.27', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .5, c: [NX[0], NY - 30, 70] },
+  const S27 = { id: '2.27', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .5, flare: false, c: [NX[0], NY - 30, 70] },
     draw(ctx, t, s) {
       const r27 = s.r('2.27'), r28 = s.r('2.28'), r29 = s.r('2.29'), tMan = s.w("man's", 0, r29 + 1.6);
       K.ground(ctx, t, { glow: [960, 470, 1100, .4 + .25 * env(t, r27 - .2, r28 + 1, .3, .8)], stars: 50, seed: 227 });

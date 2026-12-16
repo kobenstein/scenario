@@ -55,9 +55,9 @@ H.21|M|the bank stays bare; a golden crack runs down it|DOES NOT PROTECT THE BAN
 1.17|M|two examiners (small figures) at a long log table; only a few rows light|INDEPENDENT EXAMINERS · ONLY A HANDFUL CONSIDERED IT|
 1.18|E|wow: 700 cyan dots form one block and move as one|700 ATTACKERS · WORKING TOGETHER|*
 1.19|E|the block stays silent: no speech mark anywhere, one empty bubble fades|NOT ONE SPOKE UP|
-1.20|E|quote card, the words as spoken|“WARNING SHOT” · OPENAI|
-1.21|E|quote card|“MUCH, MUCH MORE MAJOR IN THEIR CONSEQUENCES” · HINTON|
-1.22|E|quote card + source line|“A GOOD CHANCE THAT MAJOR BANKS WILL GET TAKEN DOWN” · FUTURE OF LIFE INSTITUTE · RELEASED 11 DEC 2026|
+1.20|E|quote card under a small lab building (who speaks), the words as spoken|“WARNING SHOT” · OPENAI|
+1.21|E|quote card under Hinton's network of H.02 (who speaks), the words as spoken|“MUCH, MUCH MORE MAJOR IN THEIR CONSEQUENCES” · HINTON|
+1.22|E|quote card under the network (IN HIS WORDS) + source line|“A GOOD CHANCE THAT MAJOR BANKS WILL GET TAKEN DOWN” · FUTURE OF LIFE INSTITUTE · RELEASED 11 DEC 2026|
 1.23|E|a balance beam with the quote on one side, empty pan on the other|FAIR?|
 1.24|E|a name card: the word BANKER struck|BANKER ✗|
 1.25|E|the card turns: A.I. RESEARCHER, a forecast line goes dashed into the future|A.I. RESEARCHER · FORECAST|
@@ -83,7 +83,7 @@ H.21|M|the bank stays bare; a golden crack runs down it|DOES NOT PROTECT THE BAN
 2.13|E|map: West Africa, Ghana lights|GHANA · LATE NOVEMBER|
 2.14|S|night street in a city, people with phones; on the phones the transfer bars stop|TRANSFERS STALL|
 2.15|E|a statement page, a daily limit bar steps down|BANK OF GHANA: CYBERATTACKS CONFIRMED · DAILY LIMIT ↓ (tag BANK OF GHANA · 28 AND 29 NOV 2026)|
-2.16|E|quote card|“AGENT SWARM CYBER-ATTACKS” · GOVERNOR, BANK OF GHANA|
+2.16|E|quote card under the central bank's temple (ITS GOVERNOR SPEAKS OF), the words as spoken|“AGENT SWARM CYBER-ATTACKS” · GOVERNOR, BANK OF GHANA|
 2.17|M|a coin stack with a gold tick|DEPOSITS: NO SIGN THEY WERE TOUCHED|
 2.18|E|map of the United States|UNITED STATES · EARLY DECEMBER|
 2.19|M|a small office with a queue; a payment line to people; a bank icon struck|NOT BANKS · SYSTEMS THAT PAY PEOPLE|

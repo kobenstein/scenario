@@ -160,7 +160,7 @@ export default async function c12(Tm, R) {
   // ================================================================ S514 LEITBILD 3: SPLITTING PROTECTS YOU · ONLY ALL OF US · THE RING · SUBSCRIBE
   const cam5 = (t, s) => ({ z: 1 + .08 * sineIO(span(t, s.a, s.b)), fx: 1400, fy: 780 });
   const RG = [520, 380, 150], toScr = (c, x, y) => [c.fx + (x - c.fx) * c.z, c.fy + (y - c.fy) * c.z];
-  const S514 = { id: 'S.14', pre: .2, out: { k: 'iris', lead: .35, dur: 1.2, pushA: .5, rim: GOLD.core, c: RG },
+  const S514 = { id: 'S.14', pre: .2, out: { k: 'iris', lead: .35, dur: 1.2, pushA: .5, rim: GOLD.core, flare: false, c: RG },
     draw(ctx, t, s) {
       const r14 = s.r('S.14'), r15 = s.r('S.15'), r16 = s.r('S.16'), r17 = s.r('S.17'), r18 = s.r('S.18');
       const tProt = s.w('protects', 0, r14 + 1.4), tAll = s.w('all of us', 0, r15 + .3), tPr2 = s.w('protect the bank', 0, r15 + 1.2), tBank = s.w('bank', 0, r15 + 1.7);

@@ -22,7 +22,7 @@ function ringPeople(ctx, t, u, cx, cy, rx, ry, n = 22, seed = 330) {
 export default async function c09(Tm, R) {
   // ================================================================ S330 THE CHANNEL · SUBSCRIBE
   const RC = [600, 430, 240];
-  const S330 = { id: '3.30', out: { k: 'iris', lead: .35, dur: 1.2, pushA: .5, rim: GOLD.core, c: RC },
+  const S330 = { id: '3.30', out: { k: 'iris', lead: .35, dur: 1.2, pushA: .5, rim: GOLD.core, flare: false, c: RC },
     draw(ctx, t, s) {
       const r30 = s.r('3.30'), r31 = s.r('3.31'), r32 = s.r('3.32'), tWell = s.w('goes well', 0, r30 + 4.6), tEv = s.w('everybody', 0, r30 + 5.4), tSub = s.w('subscribe', 0, r32 + .1);
       K.ground(ctx, t, { glow: [RC[0], RC[1], 900, .42], stars: 70, seed: 330 });
