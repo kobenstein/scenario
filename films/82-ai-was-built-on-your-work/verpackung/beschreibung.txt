@@ -1,0 +1,55 @@
+Every A.I. model was trained on things people wrote: forum answers, reviews, posts, photos. A Microsoft scientist called it "the largest theft of labor in history." Some people are already getting paid for it, but you can't be, because nobody can prove whose words taught the machine. So what are you owed? Alaska already answered a version of this question with its oil, and A.I. companies are now sketching plans to share their wealth. Here is the catch in every one of them, and the one condition that would make a share of A.I. reach you.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, one of the companies in this film. Anthropic had no editorial input. Facts as of Dec 15, 2026.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 AI was built on your work
+1:12 The builders knew
+3:26 Why a check will never find you
+5:25 What Alaska did with its oil
+6:40 The plans on the table
+8:09 The catch
+9:10 What you can do now
+
+Should a share of AI belong to everyone? Tell us below.
+
+SOURCES
+
+Training on your work
+• Microsoft memo, court records (ADN/AP, Sep 18, 2026): https://www.adn.com/nation-world/2026/09/18/microsoft-exec-called-ai-the-largest-theft-of-labor-in-history-court-records-show/
+• The unsealed filings, "doom loop": https://windowsforum.com/news/microsoft-copilot-doom-loop-memos-and-nyt-ai-copyright-case-what-the-unsealed-filings-show.446240/
+• Meta, training on public posts in the EU: https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/
+• LinkedIn, data for generative AI: https://www.linkedin.com/help/linkedin/answer/a5538339
+• NYT v. OpenAI, case status: https://gvwire.com/2026/12/08/the-new-york-times-sues-spacexs-ai-unit-for-copyright-infringement
+
+Who gets paid
+• Anthropic settlement with book authors: https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/
+• Reddit and AI licensing: https://www.stanventures.com/news/reddit-wants-more-from-its-ai-deals-with-google-and-openai-4426/
+• Cloudflare pay per crawl: https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/
+• Matthew Prince (Fortune, Sep 19, 2025): https://fortune.com/2025/09/19/cloudflare-matthew-prince-black-mirror-outcome-ai-controls-media/
+
+Why the machine still needs you
+• Stack Overflow questions (Stack Exchange API): https://api.stackexchange.com/2.3/questions?site=stackoverflow&filter=total
+• Wikipedia traffic (TechCrunch): https://techcrunch.com/2025/10/18/wikipedia-says-traffic-is-falling-due-to-ai-search-summaries-and-social-video/
+• Model collapse (Nature): https://www.nature.com/articles/s41586-024-07566-y
+• One human data point (King's College London): https://www.eurekalert.org/news-releases/1127473
+• Mercor pay rates: https://aiworkcentral.com/guides/mercor-pay-rates
+
+Alaska
+• Permanent Fund Dividend 2026: https://alaskabeacon.com/2026/09/30/permanent-fund-dividends-will-be-distributed-to-alaskans-starting-this-week/
+
+The plans
+• OpenAI, Public Wealth Fund: https://officechai.com/ai/openai-proposes-automatic-stake-for-all-us-citizens-in-ai-based-public-wealth-fund
+• Anthropic, Public Benefit Fund: https://www.anthropic.com/news/public-benefit-fund
+• Anthropic S-1 filing: https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+• Anthropic IPO: https://www.anthropic.com/news/ipo-close
+• AI companies sketch plans to share wealth (AP): https://www.wsls.com/business/2026/10/20/ahead-of-massive-ipos-ai-companies-are-sketching-plans-to-share-their-wealth/
+• US public stake in AI companies: https://siliconangle.com/2026/06/05/us-government-take-stakes-major-ai-companies/
+• Sen. Sanders, AI wealth fund: https://www.sanders.senate.gov/?p=102111
+• South Korea, "AI national dividend": https://www.koreatimes.co.kr/amp/southkorea/politics/20260512/top-presidential-aide-floats-ai-national-dividends

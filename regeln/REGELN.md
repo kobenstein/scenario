@@ -238,7 +238,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
    **HARTER CHECK VOR JEDEM UPLOAD (Jakob 30.11.: „ab jetzt müssen bei jedem film die subtitles eingebrannt sein“):** Im fertigen Master 3 Bilder mit laufendem Sprechtext ansehen (z. B. bei 0:10, Mitte, kurz vor Abspann; unterer Rand ab y 860) – nur wenn dort die Untertitel sichtbar eingebrannt sind, darf hochgeladen werden. Sonst KEIN Upload: erst `ffmpeg -i master.mp4 -vf subtitles=subtitles.ass -c:v libx264 -crf 18 -c:a copy …` (gleiche ASS wie oben), dann erneut prüfen. Gilt auch für Neu-Uploads/Fassung 2. Grund: #78 und #71 und #70 gingen ohne eingebrannte Untertitel raus (Master nicht über den Zusammenbau-Schritt mit ASS gebaut) und mussten neu hochgeladen werden.
 5. **Master:** 1080p30 (Ausnahme Film 10: 720p), Abspann ~15 s ruhiges Schlussbild mit Platz für Endscreen. Sicherung nach §12.
 6. **Wo gebaut wird:** bevorzugt in der Cloud. Am iMac nur auf „/Volumes/Jakob - 6A“ (interne Platte voll, Jakob 24.11.), nie Desktop, Downloads, ~/Projects oder /tmp; ist 6A nicht angesteckt, nichts Großes am iMac. Projektordner: Dateien über ~500 MB verschwinden still, nur Finale + kleine Quellen ablegen.
-7. **Kontingent:** pro Thread höchstens 3–4 Bau-Agenten, Standard „high“, max nur für Kernaufgaben; keine zwei Filme parallel voll bauen; kein Workflow/Ultracode für Builds (20.10./23.10.).
+7. **Kontingent:** pro Thread höchstens 3–4 Bau-Agenten, **Animations-/Bau-Agenten immer Denkstufe max (Jakob 15.12.)**; keine zwei Filme parallel voll bauen; kein Workflow/Ultracode für Builds (20.10./23.10.).
 8. **Originale nie löschen** ohne Qualitätsvergleich mit der Sicherung (11.11.).
 
 ---
@@ -316,3 +316,4 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 - 30.11.2026: §2.5h Fremden-Test (Ein-Satz-, Selbstbild-, Gefühls-Test) bei Leitgedanken-Wahl, §6.7 im Kritiker (Jakob 30.11., Anlass X-Artikel Tuan Le).
 - 7.12.2026 (Wochen-Durchsicht): §1.6 Ausnahme Kurs-Satz (löst Widerspruch zu §3.8), §3.10 Schluss mit Weg nach vorn + Gegenfilm-Teaser + sachliche Metaphern (Jakob 2./3.12.), §9.10 Schrift-Satz zweizeilig, Gold #F2B632, gleicher Abstand (1.–5.12.), §13.14 Bild-Check Figuren/Straße/Palette/Musik (30.11.–3.12.).
 - 9.12.2026: §1.7a neu (Jakob, Film #87): Lösungen klar benennen und dafür werben, nicht herumdrucksen; Gegenargumente beantworten; keine Annahme über die politische Richtung des Publikums.
+- 15.12.: §14.7 Animations-/Bau-Agenten laufen immer auf Denkstufe max (Jakob: „animation ist immer auf max!“), ersetzt „Standard high“.

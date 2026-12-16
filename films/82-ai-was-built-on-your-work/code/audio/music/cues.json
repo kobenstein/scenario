@@ -1,0 +1,47 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "H hook: your work inside the machine, who gets paid, the core line (film 95 track M0, reused)"
+ },
+ {
+  "f": "M1",
+  "from_word": "Look at what's inside",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "sec 1: what's inside, theft or learning, K2 Altman, the money moves, K1 Prince, MID-ROLL 1"
+ },
+ {
+  "f": "M3",
+  "from_word": "That company is Reddit",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "sec 2: Reddit's proposal, the check you can't write, the doom loop (warm turning darker), K3 Miller, model collapse, MID-ROLL 2"
+ },
+ {
+  "f": "M4",
+  "from_word": "One place has already answered",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "sec 3: Alaska, the oil dividend, a public share of A.I. (warm, calm wonder), subscribe 1"
+ },
+ {
+  "f": "M2",
+  "from_word": "It sounds like a dream",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "sec 4+5: the plans (OpenAI, Anthropic, Trump, Sanders, Korea), MID-ROLL 3, the catch, the condition, the objection (deliberate, unresolved)"
+ },
+ {
+  "f": "M5",
+  "from_word": "So what can you do now",
+  "dt": -1.2,
+  "fin": 3.0,
+  "fade_end": {
+   "start_before_end": 15.0,
+   "to_before_end": 1.0
+  },
+  "note": "sec 6: what you can do, the morning, core line, subscribe 2, course line; fades out over the 15 s end screen"
+ }
+]
