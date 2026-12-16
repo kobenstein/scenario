@@ -534,8 +534,9 @@ export function mapFrame(view, rect) {
 // draw land (all) and/or shapes in a map frame. o { land (fill colour or null), landA, shapes: [[id, fill, stroke, a]], lw }
 export function mapDraw(ctx, F, o = {}) {
   ctx.save(); ctx.translate(F.ox, F.oy); ctx.scale(F.cx * F.k, F.k);
-  if (o.land) { ctx.globalAlpha = o.landA ?? 1; ctx.fillStyle = o.land; ctx.fill(landPath(), 'evenodd'); ctx.globalAlpha = 1; }
-  for (const [id, fill, stroke, a] of o.shapes || []) { const { p } = shapePath(id); ctx.globalAlpha = a ?? 1; if (fill) { ctx.fillStyle = fill; ctx.fill(p, 'evenodd'); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = (o.lw ?? 1.6) / F.k; ctx.stroke(p); } }
+  const ga = ctx.globalAlpha;   // multiply into the caller's alpha (absolute alpha made faded maps pop in, see #89)
+  if (o.land) { ctx.globalAlpha = ga * (o.landA ?? 1); ctx.fillStyle = o.land; ctx.fill(landPath(), 'evenodd'); ctx.globalAlpha = ga; }
+  for (const [id, fill, stroke, a] of o.shapes || []) { const { p } = shapePath(id); ctx.globalAlpha = ga * (a ?? 1); if (fill) { ctx.fillStyle = fill; ctx.fill(p, 'evenodd'); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = (o.lw ?? 1.6) / F.k; ctx.stroke(p); } }
   ctx.restore();
 }
 // one shape fitted into a rect (icons: the Japan block, Ireland, …)
