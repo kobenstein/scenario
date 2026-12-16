@@ -1,6 +1,6 @@
 # #99 · Your Retirement in 2050 If We Get AI Right
 
-Stand 16.12.2026 · noch NICHT hochgeladen · Beschreibung: `beschreibung.txt` (4.825 Zeichen, Kopf mit `head_ok` aus `tools/check_descriptions.py` geprüft: OK)
+Stand 16.12.2026 · hochgeladen 16.12. als YQ8rTT4nLIg (privat, publishAt 2026-12-20T16:00Z, Thumb A gesetzt; Untertitel-Upload: Token ohne Scope, Untertitel sind eingebrannt) · Beschreibung: `beschreibung.txt` (4.825 Zeichen, Kopf mit `head_ok` aus `tools/check_descriptions.py` geprüft: OK)
 
 ## Upload-Daten (API)
 - Kanal: The Good Takeoff (`UCozIWUuVxpyDVkNUXaOqPFg`)
