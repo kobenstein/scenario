@@ -60,7 +60,7 @@ export function clipFull(ctx, t, Tm, id) {
     const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05));
     if (lu > 0) {
       ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
-      const x = 120, y = 772, kk = rise(lu), parts = I.lower.split(' · '), head = parts.shift();
+      const x = 120, y = 772, kk = rise(lu), parts = I.lower.split(' · ').filter((q) => q.toUpperCase() !== I.speaker.toUpperCase()), head = parts.shift();   // the name stands big above: not twice
       ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 96 * kk);
       big(ctx, I.speaker, x, y, 52, lu);
       caps(ctx, head, x + 2, y + 44, span(lu, .2, 1), { size: 20, col: GOLD.lit, spacing: .16 });
