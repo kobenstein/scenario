@@ -321,11 +321,11 @@ export default async function c10(Tm, R) {
   const t10 = R['S.10'], tMeeting = at('meeting', 'S.10'), t11 = R['S.11'], tMach = at('machines', 'S.11'), t12 = R['S.12'], tLine = at('power line', 'S.12'), tYes = at('yes', 'S.12'), t13 = R['S.13'];
   const ck = (t) => camChain(t, { cx: 600, cy: 680, z: 1.25 }, [
     [t06 - .3, 3.4, { z: 1.3, cx: 660 }, sineIO],
-    [t07 - .2, 2.2, { cx: 2900, cy: 520, z: 1.1 }, quartIO],
-    [t07 + 2.4, 3.2, { cx: 2960, z: 1.12 }, sineIO],
-    [tHeat - .3, 1.5, { cx: 3260, cy: 960, z: .95 }, quartIO],
-    [t08 - .45, 1.7, { cx: 4250, cy: 480, z: 1.85 }, quartIO],
-    [t09 + .3, 2.0, { cx: 2880, cy: 650, z: 1.05 }, quartIO],
+    [t07 - .5, 2.8, { cx: 2900, cy: 520, z: 1.1 }, sineIO],          // along the aquifer to the building (a calm truck, ~48 px/frame peak)
+    [t07 + 2.3, 2.6, { cx: 2960, z: 1.12 }, sineIO],
+    [tHeat - .75, 2.1, { cx: 3260, cy: 960, z: .95 }, sineIO],       // tilt down the well
+    [t08 - 1.0, 2.6, { cx: 4250, cy: 480, z: 1.85 }, sineIO],        // up and over to the town
+    [t09 + .05, 2.7, { cx: 2880, cy: 650, z: 1.05 }, sineIO],        // back to the building
     [t10 - .2, 1.2, { cx: 2580, cy: 640, z: 1.3 }, quartIO],
     [t11 - .2, 1.2, { cx: 2880, cy: 640, z: 1.3 }, quartIO],
     [t12 - .2, 1.2, { cx: 3180, cy: 640, z: 1.3 }, quartIO],

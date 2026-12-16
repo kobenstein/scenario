@@ -303,15 +303,15 @@ export function crowd(ctx, x, y, t, o = {}) {
 // Design space 1920×1080, horizon y 520. Depth planes (B.view): sky 0, far ridge .3, mid hills .55, river .7, fields .8, highway + building
 // .9, houses 1, porch 1.3. Exposed anchors: VAL (positions in plane coordinates) for labels / carriers.
 export const VAL = { hor: 520, bld: [1060, 1700, 706, 74], road: (x) => 770 - (x + 100) * .032, river: (x) => 612 + 18 * Math.sin(x * .004 + .6) - x * .012, houses: [[590, 812, 62], [688, 804, 50], [800, 816, 58], [905, 808, 46], [1000, 800, 40]], porch: [250, 860], door: [262, 664, 116, 196] };
-// valley(ctx, t, o): o { cam {x, y, z, fx, fy}, today 0..1 (0 = 2050), sweep (x of the time-sweep line; with 0 < today < 1 the left of it is
-//   2050, the right is today), air 0..1 (haze lifts), river 0..1 (the river fills from the left), snow 0..1, heat 0..1 (the amber heat line),
+// valley(ctx, t, o): o { cam {x, y, z, fx, fy}, today 0..1 (0 = 2050), sweep (x of the time-sweep line; with 0 < today < 1 the left of it
+//   (already swept) is today, the right is still 2050), air 0..1 (haze lifts), river 0..1 (the river fills from the left), snow 0..1, heat 0..1 (the amber heat line),
 //   loop 0..1 (cooling loop shows), door 0..1 (porch door opens), you { x, y, h, walk, pose, a }, crowd 0..1 (today's protest), welcome 0..1
 //   (2050 crowd with yes signs), label 0..1 (A.I. DATA CENTER pin), turbines 0..1 (count grows), build 0..1 (2050 building drawn), extra(ctx, z) }
 export function valley(ctx, t, o = {}) {
   const sw = o.sweep;
   if (sw == null || (o.today ?? 0) <= 0 || (o.today ?? 0) >= 1) { valleyOne(ctx, t, o, (o.today ?? 0) >= 1 ? 1 : 0); return; }
   valleyOne(ctx, t, o, 0);
-  ctx.save(); ctx.beginPath(); ctx.rect(sw, -H, W * 2, H * 3); ctx.clip(); valleyOne(ctx, t, o, 1); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-W, -H, sw + W, H * 3); ctx.clip(); valleyOne(ctx, t, o, 1); ctx.restore();   // the swept side (left of the line) is today
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, sw - 40, 0, sw + 40, 0, [[0, rgba(P.halo0, 0)], [.5, rgba(P.core1, .55)], [1, rgba(P.halo0, 0)]]); ctx.fillRect(sw - 40, -H, 80, H * 3); ctx.restore();
 }
 function valleyOne(ctx, t, o, today) {

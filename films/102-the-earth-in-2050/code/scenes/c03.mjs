@@ -6,8 +6,9 @@
 //                                                                     carrier: PULL (the picture shrinks into the TAKES pan) →
 // S114 '1.14' THE SCALE: the three weights drop into TAKES one after another (small tilts) · 1.15 IT DROPS (the one heavy hit of act 1:
 //      a fall with a hard stop, dust, the camera shakes)                carrier: PORTAL into the dust of the hit →
-// S116 '1.16' EFFICIENCY: the machine disc, a gauge fills round it, REAL · 1.17 energy per A.I. question: a tall steel bar, a sliver of
-//      gold: ÷33 · 1.18 Google's total electricity: +37 % · 1.19 two lines race: BUILD-OUT outruns CLEAN GRID, the gap opens
+// S116 '1.16' EFFICIENCY: the machine disc, a gauge fills round it, REAL · 1.17 the camera pushes in on energy per A.I. question: a tall
+//      steel bar, a sliver of gold: ÷33 · 1.18 it trucks along the axis to Google's total electricity: +37 % · 1.19 it pulls back: two
+//      lines race under both charts: BUILD-OUT outruns CLEAN GRID, the gap opens
 //                                                                     carrier: PAN right, the gold ÷33 piece travels to the scale →
 // S120 '1.20' THE SCALE: the gold piece lands in GIVES BACK: the beam barely moves · 1.21 VERDICT? hovers over the beam · 2.01 pulled
 //      away · 2.02 the world's electricity as one long bar: Japan is a 3 % sliver · 2.03 the camera turns to the gold pan, its light
@@ -134,9 +135,15 @@ export default async function c03(Tm, R) {
       const tEff = s.w('efficiency', 0, t16 + 1.3), tReal = s.w('real', 0, t16 + 2.9), tQ = s.w('question', 0, t17 + 1.0), t33 = s.w('thirty-three', 0, t17 + 2.6);
       const tTot = s.w('total', 0, t18 + 2.3), tThird = s.w('third', 0, t18 + 4.2), tBuild = s.w('build-out', 0, t19 + .2), tClean = s.w('clean', 0, t19 + 4.6);
       K.ground(ctx, t, { glow: [960, 420, 980, .36], stars: 50 });
+      // the camera (one picture per sentence): 1.16 wide on the disc · 1.17 pushes in on the left chart · 1.18 trucks to the right chart ·
+      // 1.19 pulls back so the race runs under both (identity again well before the out pan)
+      const kIn = sineIO(span(t, t17 - .3, t17 + 1.5)), kTr = sineIO(span(t, t18 - .2, t18 + 1.6)), kOut = sineIO(span(t, t19 - .5, t19 + 1.5));
+      const zk = kIn * (1 - kOut), cz = Math.exp(Math.log(1.38) * zk) * (1 + .03 * zk * span(t, t17 + 1.5, t19)), ccx = lerp(960, lerp(C1.x, C2.x, kTr), zk), ccy = lerp(540, 590, zk);
+      const P2 = (x, y) => [(x - ccx) * cz + 960, (y - ccy) * cz + 540];
       // 1.16 the disc and its efficiency gauge
       const dk = quartIO(span(t, t17 - .4, t17 + .6)), dx = lerp(DISC[0], 960, dk), dy = lerp(DISC[1], 190, dk), dr = lerp(96, 52, dk), fade19 = 1 - .72 * span(t, t19 - .3, t19 + .5);
-      ctx.save(); ctx.globalAlpha *= fade19;
+      const [qx, qy] = P2(dx, dy);   // the disc rides with the world and rises out of the top of the frame in the close-ups; it comes back at 1.19
+      ctx.save(); ctx.globalAlpha *= fade19; ctx.translate(qx - dx, qy - dy - 150 * zk);
       const du = span(t, s.a - .2, s.a + .6);
       K.machine(ctx, dx, dy, dr * expoOut(du), t, { pupil: false, think: .4 });
       const gv = sineIO(span(t, tEff - .3, tEff + 1.6));
@@ -145,6 +152,7 @@ export default async function c03(Tm, R) {
       lab(ctx, 'EFFICIENCY', dx, dy + dr * 2.6, span(t, tEff - .1, tEff + .5) * (1 - dk), { size: 30, col: GOLD.lit });
       const rk = span(t, tReal - .05, tReal + .45) * (1 - dk); Q.tick(ctx, dx - 62, dy + dr * 3.35, 44, rk); lab(ctx, 'REAL', dx + 22, dy + dr * 3.35 + 10, rk, { size: 28, col: GOLD.lit });
       ctx.restore();
+      ctx.save(); ctx.translate(960, 540); ctx.scale(cz, cz); ctx.translate(-ccx, -ccy);
       // 1.17 energy per A.I. question: ÷33 (left chart)
       const c1 = span(t, tQ - .4, tQ + .5);
       if (c1 > 0) { ctx.save(); ctx.globalAlpha *= fade19;
@@ -156,7 +164,9 @@ export default async function c03(Tm, R) {
         if (g > 0) big(ctx, [['÷33', .9]], C1.x + 95, C1.yb - 300 / 33 - 40, 84, span(g, .5, 1), { align: 'center' });
         ctx.restore(); }
       // 1.18 total electricity: +37 % (right chart)
-      const c2 = span(t, tTot - .5, tTot + .4);
+      // the truck runs along one axis: chart 1's baseline draws on to chart 2, whose title and baseline are there when the camera arrives
+      const ax = sineIO(span(t, t18 - .3, t18 + 1.2)), c2 = span(t, t18 + .25, t18 + .95);
+      if (ax > 0) { ctx.save(); ctx.globalAlpha *= fade19; ctx.fillStyle = rgba(P.cream, .2); ctx.fillRect(C1.x + 170, C1.yb, (C2.x - C1.x - 340) * ax, 2); ctx.restore(); }
       if (c2 > 0) { ctx.save(); ctx.globalAlpha *= fade19;
         caps(ctx, 'GOOGLE · TOTAL ELECTRICITY', C2.x, C2.yb - 400, c2, { size: 20, col: INK.sub, align: 'center', spacing: .16 });
         ctx.fillStyle = rgba(P.cream, .35); ctx.fillRect(C2.x - 170, C2.yb, 340 * sineIO(c2), 2);
@@ -176,6 +186,7 @@ export default async function c03(Tm, R) {
         lab(ctx, 'CLEAN GRID', Math.min(ex, 1500) + 20, y0 - slow(k) + 52, cu, { size: 28, col: GOLD.lit, align: 'right' });
         K.halo(ctx, ex, y0 - fast(k), 40, .6, CYAN.deep, CYAN.core); K.halo(ctx, ex, y0 - slow(k), 40, .6, GOLD.base, GOLD.core);
       }
+      ctx.restore();
     } };
 
   // ================================================================ S120 THE SCALE: EFFICIENCY LANDS · VERDICT? · NOT YET · 3 % · THE OTHER PAN

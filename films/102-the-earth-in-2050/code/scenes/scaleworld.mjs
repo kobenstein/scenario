@@ -58,7 +58,7 @@ export function scaleWorld(ctx, t, o = {}) {
   K.view(ctx, cam, PLANE, () => {
     const pans = { L: o.panL || ((c, x, y, s) => panItems(c, t, o.wL, x, y, s)), R: o.panR || ((c, x, y, s) => panItems(c, t, o.wR, x, y, s)) };
     G = K.scale102(ctx, t, { x: SC.x, y: SC.y, s: SC.s, tilt: o.tilt ?? 0, u: o.u ?? 1, pans, glowL: o.glowL, glowR: o.glowR, labL: o.labL, labR: o.labR, drop: o.drop, needle: o.needle, needleRot: o.needleRot });
-    if (G && o.inScale) o.inScale(ctx, G);
+    if (o.inScale) o.inScale(ctx, G || K.scaleGeom({ x: SC.x, y: SC.y, s: SC.s, tilt: o.tilt ?? 0 }));   // (also before the scale has risen: the two Earths of H.19 must not blink out)
   });
   if (!G) G = K.scaleGeom({ x: SC.x, y: SC.y, s: SC.s, tilt: o.tilt ?? 0 });
   // weights in flight: from their graphic (screen) to their slot on the pan (scale plane → screen), on an arc; light on the way, heavy on landing

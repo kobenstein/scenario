@@ -16,8 +16,8 @@
 //      slides in, stamped NOT YET PEER-REVIEWED; its marked line: "AI development is net polluting." · 5.14 "… mitigation is
 //      complementary to AI development.": two puzzle pieces click, A.I. + CLIMATE POLICY · 5.15 PARTNER ✓ · BRAKE struck
 //                                                                   carrier: PAN right →
-// S516 '5.16' THE BILL: the data centre with its rule; a coin stack rises: THE RULE COSTS · 5.17 MORE EXPENSIVE; the stack splits, one
-//      coin to every user · 5.18 the camera pans the other way: governments pour coins into a fuel nozzle: $725 BN A YEAR (IMF,
+// S516 '5.16' THE BILL: the camera pushes in on the data centre with its rule; a coin stack rises: THE RULE COSTS · 5.17 MORE
+//      EXPENSIVE; it pulls back to the users, the stack splits, one coin to every user · 5.18 the camera pans the other way: governments pour coins into a fuel nozzle: $725 BN A YEAR (IMF,
 //      explicit subsidies, 2024) · 5.19 one dollar as 100 cents, 8 lit; they fly to the poorest of five people: POOREST FIFTH
 //                                                                   carrier: PAN right, dawn light →
 // S520 '5.20' DAWN on the fields: a man walks the path to his well with a solar panel on his head (people not waiting)
@@ -318,6 +318,12 @@ export default async function c07(Tm, R) {
       K.ground(ctx, t, { glow: [960, 520, 1000, .3], stars: 45, seed: 27 });
       // the camera pans the other way at 5.18 (the world slides right): the data-centre side leaves, the fossil side arrives
       const pn = sineIO(span(t, tOther - .5, tOther + 1.0)), wx = PANX * pn, dim19 = sineIO(span(t, t19 - .3, t19 + .5)), f18 = 1 - clamp(dim19 * 2);
+      // the camera: the pan arrives wide (the carrier lands on the stack), pushes in on the rule and its bill (5.16), creeps on while the
+      // bill grows (5.17), and pulls back at "everyone" to reveal the users who each pay a share; identity again long before the 5.18 pan
+      const pin = sineIO(span(t, s.a + .55, s.a + 2.4)), pout = sineIO(span(t, tEvery - .75, tEvery + 1.05)), zk = pin * (1 - pout);
+      const cz = Math.exp(Math.log(1.62) * zk) * (1 + .035 * zk * span(t, s.a + 2.4, tEvery)), ccx = lerp(960, 438, zk), ccy = lerp(540, 648, zk);
+      const P2 = (x, y) => [(x - ccx) * cz + 960, (y - ccy) * cz + 540];
+      ctx.save(); ctx.translate(960, 540); ctx.scale(cz, cz); ctx.translate(-ccx, -ccy);
       ctx.save(); ctx.translate(wx, 0); ctx.globalAlpha *= 1 - .72 * dim19;
       groundBand(ctx, GY6, {});
       // the data centre with its rule · 5.16 the coin stack rises · 5.17 the stack splits: one coin to every user
@@ -338,10 +344,14 @@ export default async function c07(Tm, R) {
         const st = span(t, tSeven - .4, tSeven + .2); if (st > 0) for (let i = 0; i < 12; i++) { const ph = (t * .55 + i / 12) % 1, a0 = [GOV[0] + 40, GOV[1] - 345], a1 = [NOZ[0] + 175, NOZ[1] - 75];
           const x = lerp(a0[0], a1[0], ph), y = lerp(a0[1], a1[1], ph) - 120 * Math.sin(Math.PI * ph); Q.coin(ctx, x, y, 15, { flat: .6, a: st * (1 - dim19) * Math.min(1, ph * 8, (1 - ph) * 8) }); } }
       ctx.restore();
-      // labels of the data-centre side (screen space, they leave with the pan)
-      const lo = 1 - pn, mo = span(t, tMore - .15, tMore + .35) * lo * (1 - span(t, tShare - .4, tShare));
-      lab(ctx, 'THE RULE COSTS', 600 + wx, 440, env(t, tCosts - .1, t17 + .2) * lo, { size: 32, col: P.cream });
-      if (mo > 0) { lab(ctx, 'MORE EXPENSIVE', DCX + wx, 440, mo, { size: 28, col: P.cream }); ctx.save(); ctx.globalAlpha *= mo; ctx.fillStyle = GOLD.lit; const ay = 520 - 30 * expoOut(mo); ctx.beginPath(); ctx.moveTo(DCX + 236, ay); ctx.lineTo(DCX + 214, ay + 30); ctx.lineTo(DCX + 258, ay + 30); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      // labels of the data-centre side (screen space at their camera-mapped anchors; they leave with the pan) · the MORE EXPENSIVE arrow
+      // is an object beside the data centre and scales with the camera
+      const lo = 1 - pn, mo = span(t, tMore - .15, tMore + .35) * lo * (1 - span(t, tShare - .4, tShare)), ly = 440 + 60 * zk;
+      if (mo > 0) { ctx.save(); ctx.globalAlpha *= mo; ctx.fillStyle = GOLD.lit; const ay = 520 - 30 * expoOut(mo); ctx.beginPath(); ctx.moveTo(DCX + 236, ay); ctx.lineTo(DCX + 214, ay + 30); ctx.lineTo(DCX + 258, ay + 30); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      ctx.restore();
+      const [rx, ry] = P2(600, ly), [mx, my] = P2(DCX, ly);
+      lab(ctx, 'THE RULE COSTS', rx + wx, ry, env(t, tCosts - .1, t17 + .2) * lo, { size: 32, col: P.cream });
+      if (mo > 0) lab(ctx, 'MORE EXPENSIVE', mx + wx, my, mo, { size: 28, col: P.cream });
       lab(ctx, 'A SHARE FOR EVERY USER', 1340 + wx, 440, span(t, tShare - .15, tShare + .35) * lo, { size: 28, col: P.cream });
       if (pn > 0) { caps(ctx, 'GOVERNMENTS', GOV[0] + wx, GY6 + 46, span(t, tGov - .15, tGov + .35) * f18, { size: 22, col: INK.sub, align: 'center', spacing: .2 });
         const cu = span(t, tSeven - .2, tBil + .3); if (cu > 0 && f18 > 0) { ctx.save(); ctx.globalAlpha *= f18; Q.count(ctx, 725, 1040, 236, 112, cu, { pre: '$', suf: ' BN' }); ctx.restore(); }

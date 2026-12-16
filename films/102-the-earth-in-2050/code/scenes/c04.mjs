@@ -8,7 +8,8 @@
 //                                                                     carrier: PAN right along the power line (a gold light travels) →
 // S208 '2.08' MICHAEL LIEBREICH: an industry skyline wakes up window by window · 2.09 his words (quote card, timed to the voice) ·
 //      2.10 the card sinks into a window; a gold needle spins over the awake city: NOT A DIRECTION · 2.11 the savings A.I. could bring:
-//      a dashed bar, empty; POLICIES "STILL LACKING"                  carrier: PAN, the three gains (phone, geothermal, skyline) travel →
+//      a dashed bar with the three gains as faint ghosts; POLICIES "STILL LACKING"
+//                                                                     carrier: PAN, the three gains (phone, geothermal, skyline) travel →
 // S212 '2.12' THE SCALE: the gains land in GIVES BACK, it swings back · 2.13 a level line: NOT LEVEL · 2.14 TODAY the first pan is
 //      heavier · 2.15 it trembles: 2050 ?                              HARD CUT at mid-roll 1 (c05: the river's diagonal rhymes the beam)
 import * as K from '../lib/f102_kit.mjs';
@@ -123,10 +124,12 @@ export default async function c04(Tm, R) {
   const Z1 = Tm.quote('Z1'), ZW = quoteWords(Tm, Z1 ? Z1.text : 'This year will go down in history as the year the energy sector woke up to AI.', '2.09', 11);
   const WIN = [1180, 640];   // the lit window the quote card sinks into
   const gains = (t, b) => ({ u: span(t, b - .9, b - .45) });
+  // the savings A.I. could bring (2.11): three ghost weights inside the dashed bar; at the end of the shot they turn solid and fly to the pan
+  const GAINS = [['phone', 573, 398], ['geo', 960, 398], ['sky', 1347, 398]], GS = 1.5;
   const S208 = { id: '2.08', pre: .3,
     out: { k: 'fn', lead: .35, dur: 1.0, fn: K.panFn({ dir: -1, carrier: (ctx, u, t) => {
       const e = quartIO(u), to = S212above(t);
-      [['phone', 420, 640], ['geo', 960, 640], ['sky', 1500, 640]].forEach(([kind, x0, y0], i) => { const x = lerp(x0 - W * e, to[0] + (i - 1) * 90, e), y = lerp(y0, to[1], e) - 160 * Math.sin(Math.PI * e); K.weight(ctx, kind, x, y, 1, t); });
+      GAINS.forEach(([kind, x0, y0], i) => { const x = lerp(x0 - W * e, to[0] + (i - 1) * 90, e), y = lerp(y0, to[1], e) - 160 * Math.sin(Math.PI * e); K.weight(ctx, kind, x, y, lerp(GS, 1, e), t); });
     } }) },
     draw(ctx, t, s) {
       const t8 = s.r('2.08'), t9 = s.r('2.09'), t10 = s.r('2.10'), t11 = s.r('2.11');
@@ -154,14 +157,17 @@ export default async function c04(Tm, R) {
         lab(ctx, 'NOT A DIRECTION', 960, 690, span(t, tDir - .1, tDir + .5) * (1 - span(t, t11 - .2, t11 + .3)), { size: 32, col: P.cream }); }
       // 2.11 the savings A.I. could bring: dashed, empty; the policies "still lacking"
       const sv = span(t, tSav - .3, tSav + .6);
-      if (sv > 0) { const x0 = 380, w = 1160, y = 330;
-        caps(ctx, 'SAVINGS A.I. COULD BRING TO ENERGY', x0, y - 52, sv, { size: 22, col: GOLD.lit, spacing: .18 });
-        ctx.save(); ctx.globalAlpha *= sv; ctx.strokeStyle = rgba(GOLD.lit, .9); ctx.lineWidth = 3; ctx.setLineDash([12, 9]); ctx.beginPath(); ctx.roundRect(x0, y - 30, w * expoOut(sv), 60, 8); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = rgba(GOLD.base, .1); ctx.fill(); ctx.restore();
-        const lk = span(t, tLack - .3, tLack + .4);
-        caps(ctx, 'POLICIES TO GET THEM', x0, y + 120, span(t, tLack - 1.6, tLack - 1.0), { size: 22, col: INK.sub, spacing: .18 });
-        if (lk > 0) big(ctx, [['“still lacking”', .2]], x0, y + 200, 74, lk); }
       const gu = gains(t, s.b).u;
-      if (gu > 0) [['phone', 420, 640], ['geo', 960, 640], ['sky', 1500, 640]].forEach(([kind, x, y], i) => { const k = span(gu, i * .15, i * .15 + .7); K.weight(ctx, kind, x, y, expoOut(k), t, { a: k }); });
+      if (sv > 0) { const x0 = 380, w = 1160, y0 = 240, h = 180, lk = span(t, tLack - .3, tLack + .4);
+        caps(ctx, 'SAVINGS A.I. COULD BRING TO ENERGY', x0, y0 - 22, sv, { size: 22, col: GOLD.lit, spacing: .18 });
+        ctx.save(); ctx.globalAlpha *= sv; ctx.strokeStyle = rgba(GOLD.lit, .9); ctx.lineWidth = 3; ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t * 9; ctx.beginPath(); ctx.roundRect(x0, y0, w * expoOut(sv), h, 10); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = rgba(GOLD.base, .08); ctx.fill(); ctx.restore();
+        // the ghosts of what it could bring (phone, heat, city), one by one along the bar; they dim at "still lacking"
+        GAINS.forEach(([kind, x, y], i) => { const k = span(t, tSav + .2 + i * .25, tSav + .9 + i * .25); if (k <= 0) return; const sol = span(gu, i * .15, i * .15 + .7);
+          K.weight(ctx, kind, x, y + 6 * Math.sin(t * 1.3 + i * 2), GS, t, { a: (1 - sol) * k * lerp(.3, .17, lk) * (1 + .15 * Math.sin(t * 2.1 + i)) }); });
+        caps(ctx, 'POLICIES TO GET THEM', x0, y0 + h + 72, span(t, tLack - 1.6, tLack - 1.0), { size: 22, col: INK.sub, spacing: .18 });
+        if (lk > 0) big(ctx, [['“still lacking”', .2]], x0, y0 + h + 152, 74, lk); }
+      // (from the start of the out pan the carrier draws them: no double image)
+      if (gu > 0 && t < s.b - .35) GAINS.forEach(([kind, x, y], i) => { const k = span(gu, i * .15, i * .15 + .7); K.weight(ctx, kind, x, y, GS, t, { a: k }); });
     } };
 
   // ================================================================ S212 THE SCALE SWINGS BACK · NOT LEVEL · TODAY · 2050 ?
