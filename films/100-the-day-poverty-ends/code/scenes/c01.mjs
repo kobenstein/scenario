@@ -60,15 +60,15 @@ export default async function c01(Tm, R) {
         K.T(ctx, '811,000,00', xr, base, { size: S, serif: true, col: mixHex(P.cream, GOLD.lit, .35), align: 'right' }); ctx.restore();
       }
       ctx.restore();
-      // frame 0 = the thumbnail type (2050 gold / POVERTY ENDS cream, bold condensed, top left); it sinks as the card rises
+      // frame 0 = the thumbnail type (POVERTY ENDS cream / 2050 gold, as fixed thumbnail A, bold condensed, top left); it sinks as the card rises
       const ty = 1 - span(t, s.b - 1.55, s.b - 1.05);
       if (ty > 0) {
-        maskLine(ctx, [['2050', 1]], 120, 300, 190, rise(ty), { serif: false, weight: 800, glow: true });
-        maskLine(ctx, [['POVERTY', 0]], 120, 420, 112, rise(ty), { serif: false, weight: 800, glow: true });
-        maskLine(ctx, [['ENDS', 0]], 120, 530, 112, rise(ty), { serif: false, weight: 800, glow: true });
+        maskLine(ctx, [['POVERTY', 0]], 120, 270, 150, rise(ty), { serif: false, weight: 800, glow: true });
+        maskLine(ctx, [['ENDS', 0]], 120, 420, 150, rise(ty), { serif: false, weight: 800, glow: true });
+        maskLine(ctx, [['2050', 0]], 120, 570, 150, rise(ty), { serif: false, weight: 800, glow: true, col: '#F2B632' });
         const cu = span(t, tTw - .1, tTw + .5) * ty;
-        caps(ctx, 'SCENARIO · 2050', 124, 590, cu, { size: 24, col: GOLD.lit, spacing: .3 });
-        caps(ctx, 'IF WE GET A.I. RIGHT', 124, 626, span(t, s.w('if we') - .1, s.w('if we') + .5) * ty, { size: 24, col: P.cream, spacing: .3 });
+        caps(ctx, 'SCENARIO · 2050', 124, 640, cu, { size: 24, col: GOLD.lit, spacing: .3 });
+        caps(ctx, 'IF WE GET A.I. RIGHT', 124, 676, span(t, s.w('if we') - .1, s.w('if we') + .5) * ty, { size: 24, col: P.cream, spacing: .3 });
       }
     } };
 
