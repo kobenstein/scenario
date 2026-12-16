@@ -1,0 +1,12889 @@
+{
+"film": "105 Hinton: AI Will Break the Banks",
+"version": "CLIP PLACEHOLDER (silent clip slots of the estimated length)",
+"format": "sections = VO takes t00…t40 (.sec = chapter H,1,2,3,4,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids per chapter H.01…, 1.01…, …, S.nn) + slot rows K1/K3/K4b/K2 + END; clips = the four interview slots (kind clip; placeholder true = silent, not cut yet); slots = the same with wording, lower third, source; midrolls = the three [MID-ROLL] questions (studio_time = question end + 0.3 s, studio_tc = m:ss:frames at 30 fps).",
+"duration": 660.31,
+"midrolls": [
+{
+"take": "t11",
+"line": "1.32",
+"question": "So how much time does your bank get?",
+"question_end": 169.13,
+"studio_time": 169.43,
+"studio_tc": "2:49:13",
+"air_after": 1.79
+},
+{
+"take": "t20",
+"line": "2.32",
+"question": "Does that actually work?",
+"question_end": 303.47,
+"studio_time": 303.77,
+"studio_tc": "5:03:23",
+"air_after": 1.84
+},
+{
+"take": "t29",
+"line": "3.37",
+"question": "So who protects the bank?",
+"question_end": 444.08,
+"studio_time": 444.38,
+"studio_tc": "7:24:11",
+"air_after": 1.81
+}
+],
+"course_line": {
+"take": "t39",
+"start": 631.28,
+"end": 637.55
+},
+"missing_takes": [],
+"placeholder_clips": [
+"K1",
+"K3",
+"K4b",
+"K2"
+],
+"levels": {
+"H": {
+"name": "HOOK: Hinton thinks A.I. will break the banks; Nobel, three banks; K1 in his own words; your money is a number on a bank computer; is he right?; his plan protects a saver, not the bank",
+"start": 0.66,
+"end": 56.62,
+"segments": [
+"t00",
+"t01",
+"t02",
+"t03"
+]
+},
+"1": {
+"name": "THE PREVIEW: the OpenAI test arena, agents break out (about 700, a message board), locked out within days; no agent told a human; warning shot; Bank of England caution; a race against a clock; MID-ROLL 1 (how much time does your bank get?)",
+"start": 57.46,
+"end": 169.13,
+"segments": [
+"t04",
+"t05",
+"t06",
+"t07",
+"t08",
+"t09",
+"t10",
+"t11"
+]
+},
+"2": {
+"name": "THE CLOCK: 300 days -> almost no time; a model finds a 27-year-old flaw; Google: attackers let A.I. break in; Ghana (agent swarm), Maryland (17 states, National Guard); K3 Warsh (Fed); MID-ROLL 2 (do three banks work?)",
+"start": 170.92,
+"end": 303.47,
+"segments": [
+"t12",
+"t13",
+"t14",
+"t15",
+"t16",
+"t17",
+"t18",
+"t19",
+"t20"
+]
+},
+"3": {
+"name": "PLAN B: deposit insurance ($250,000 per person per bank), access at a second bank, the lockout; a hack is not a bankruptcy ($50 cap, 2 business days); the shared supplier, K4b Bailey; subscribe 1; MID-ROLL 3 (who protects the bank?)",
+"start": 305.31,
+"end": 444.08,
+"segments": [
+"t21",
+"t22",
+"t23",
+"t24",
+"t25",
+"t26",
+"t27",
+"t28",
+"t29"
+]
+},
+"4": {
+"name": "WHO PROTECTS THE BANK: G7 and ECB rehearse; inside the labs: whistleblower protection, examiners inside the labs; the race and the hotline (Washington-Beijing, on paper); K2 Hinton (a wonderful technology)",
+"start": 445.89,
+"end": 578.79,
+"segments": [
+"t30",
+"t31",
+"t32",
+"t33",
+"t34"
+]
+},
+"S": {
+"name": "CLOSE: is he right? the danger is real, his three banks a sound habit with limits; what to do, what to ask lawmakers; [pause]; core line; subscribe 2; course; the number with your name on it",
+"start": 579.85,
+"end": 644.31,
+"segments": [
+"t35",
+"t36",
+"t37",
+"t38",
+"t39",
+"t40"
+]
+}
+},
+"sections": {
+"t00": {
+"start": 0.66,
+"end": 12.9,
+"sec": "H",
+"lead_for": "K1"
+},
+"t01": {
+"start": 22.77,
+"end": 30.53,
+"sec": "H"
+},
+"t02": {
+"start": 31.39,
+"end": 35.48,
+"sec": "H"
+},
+"t03": {
+"start": 36.32,
+"end": 56.62,
+"sec": "H"
+},
+"t04": {
+"start": 57.46,
+"end": 83.23,
+"sec": "1"
+},
+"t05": {
+"start": 84.04,
+"end": 106.56,
+"sec": "1"
+},
+"t06": {
+"start": 107.44,
+"end": 118.75,
+"sec": "1"
+},
+"t07": {
+"start": 119.71,
+"end": 125.21,
+"sec": "1"
+},
+"t08": {
+"start": 126.04,
+"end": 139.02,
+"sec": "1"
+},
+"t09": {
+"start": 139.91,
+"end": 155.5,
+"sec": "1"
+},
+"t10": {
+"start": 156.46,
+"end": 165.66,
+"sec": "1"
+},
+"t11": {
+"start": 166.54,
+"end": 169.13,
+"sec": "1",
+"midroll_after": true
+},
+"t12": {
+"start": 170.92,
+"end": 183.69,
+"sec": "2"
+},
+"t13": {
+"start": 184.59,
+"end": 188.21,
+"sec": "2"
+},
+"t14": {
+"start": 189.08,
+"end": 217.43,
+"sec": "2"
+},
+"t15": {
+"start": 218.29,
+"end": 238.58,
+"sec": "2"
+},
+"t16": {
+"start": 239.39,
+"end": 264.77,
+"sec": "2"
+},
+"t17": {
+"start": 265.59,
+"end": 276.55,
+"sec": "2",
+"lead_for": "K3"
+},
+"t18": {
+"start": 290.47,
+"end": 294.09,
+"sec": "2"
+},
+"t19": {
+"start": 294.96,
+"end": 298.61,
+"sec": "2"
+},
+"t20": {
+"start": 299.49,
+"end": 303.47,
+"sec": "2",
+"midroll_after": true
+},
+"t21": {
+"start": 305.31,
+"end": 332.31,
+"sec": "3"
+},
+"t22": {
+"start": 333.15,
+"end": 356.67,
+"sec": "3"
+},
+"t23": {
+"start": 357.54,
+"end": 359.84,
+"sec": "3"
+},
+"t24": {
+"start": 360.68,
+"end": 385.7,
+"sec": "3"
+},
+"t25": {
+"start": 386.55,
+"end": 394.85,
+"sec": "3",
+"lead_for": "K4b"
+},
+"t26": {
+"start": 405.73,
+"end": 420.27,
+"sec": "3"
+},
+"t27": {
+"start": 421.13,
+"end": 429.52,
+"sec": "3",
+"cta": true
+},
+"t28": {
+"start": 430.41,
+"end": 441.2,
+"sec": "3"
+},
+"t29": {
+"start": 442.06,
+"end": 444.08,
+"sec": "3",
+"midroll_after": true
+},
+"t30": {
+"start": 445.89,
+"end": 472.09,
+"sec": "4"
+},
+"t31": {
+"start": 472.91,
+"end": 498.41,
+"sec": "4"
+},
+"t32": {
+"start": 499.29,
+"end": 525.96,
+"sec": "4"
+},
+"t33": {
+"start": 526.78,
+"end": 556.9,
+"sec": "4"
+},
+"t34": {
+"start": 557.71,
+"end": 571.89,
+"sec": "4",
+"lead_for": "K2"
+},
+"t35": {
+"start": 579.85,
+"end": 582.39,
+"sec": "S"
+},
+"t36": {
+"start": 583.25,
+"end": 613.46,
+"sec": "S",
+"pause_after": true
+},
+"t37": {
+"start": 615.04,
+"end": 620.01,
+"sec": "S"
+},
+"t38": {
+"start": 620.86,
+"end": 630.47,
+"sec": "S",
+"cta": true
+},
+"t39": {
+"start": 631.28,
+"end": 637.55,
+"sec": "S",
+"course": true
+},
+"t40": {
+"start": 638.43,
+"end": 644.31,
+"sec": "S"
+}
+},
+"clips": [
+{
+"id": "K1",
+"kind": "clip",
+"sec": "H",
+"start": 13.8,
+"end": 21.8,
+"under": false,
+"speaker": "Geoffrey Hinton",
+"placeholder": true
+},
+{
+"id": "K3",
+"kind": "clip",
+"sec": "2",
+"start": 277.45,
+"end": 289.45,
+"under": false,
+"speaker": "Kevin Warsh",
+"placeholder": true
+},
+{
+"id": "K4b",
+"kind": "clip",
+"sec": "3",
+"start": 395.75,
+"end": 404.75,
+"under": false,
+"speaker": "Andrew Bailey",
+"placeholder": true
+},
+{
+"id": "K2",
+"kind": "clip",
+"sec": "4",
+"start": 572.79,
+"end": 578.79,
+"under": false,
+"speaker": "Geoffrey Hinton",
+"placeholder": true
+}
+],
+"slots": [
+{
+"id": "K1",
+"kind": "clip",
+"sec": "H",
+"start": 13.8,
+"end": 21.8,
+"dur": 8.0,
+"under": false,
+"placeholder": true,
+"speaker": "Geoffrey Hinton",
+"role": "Nobel laureate, A.I. pioneer",
+"source": "B-HMzJ-ixyg 4:16-5:10",
+"url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=256s",
+"tc_note": "im Block 4:16-5:10, Wortlaut am Original geprüft (stopp1.md), Sekunde am iMac im Transkript setzen",
+"lead_take": "t00",
+"lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+"wording": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+"note": "no cut yet: a SILENT placeholder of the estimated length (8 s). bash rerun.sh <clips dir with K1.mp4> puts the clip here (its own sound and length) and everything after moves."
+},
+{
+"id": "K3",
+"kind": "clip",
+"sec": "2",
+"start": 277.45,
+"end": 289.45,
+"dur": 12.0,
+"under": false,
+"placeholder": true,
+"speaker": "Kevin Warsh",
+"role": "Chair, Federal Reserve",
+"source": "WAB874uMY0o 2:35-3:10",
+"url": "https://www.youtube.com/watch?v=WAB874uMY0o&t=155s",
+"tc_note": "geschätzt 2:35-3:10 (Wortzählung), Wortlaut aus dem vorläufigen offiziellen Transkript: am iMac abhören und In/Out setzen",
+"lead_take": "t17",
+"lower_third": "ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026",
+"wording": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+"note": "no cut yet: a SILENT placeholder of the estimated length (12 s). bash rerun.sh <clips dir with K3.mp4> puts the clip here (its own sound and length) and everything after moves."
+},
+{
+"id": "K4b",
+"kind": "clip",
+"sec": "3",
+"start": 395.75,
+"end": 404.75,
+"dur": 9.0,
+"under": false,
+"placeholder": true,
+"speaker": "Andrew Bailey",
+"role": "Governor, Bank of England",
+"source": "WR9sNt3eIWU 5:20-6:40",
+"url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=320s",
+"tc_note": "geschätzt 5:20-6:40 (Wortzählung), Wortlaut aus Baileys Redetext (gesprochen evtl. leicht anders): am iMac abhören und In/Out setzen",
+"lead_take": "t25",
+"lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026",
+"wording": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+"note": "no cut yet: a SILENT placeholder of the estimated length (9 s). bash rerun.sh <clips dir with K4b.mp4> puts the clip here (its own sound and length) and everything after moves."
+},
+{
+"id": "K2",
+"kind": "clip",
+"sec": "4",
+"start": 572.79,
+"end": 578.79,
+"dur": 6.0,
+"under": false,
+"placeholder": true,
+"speaker": "Geoffrey Hinton",
+"role": "Nobel laureate, A.I. pioneer",
+"source": "B-HMzJ-ixyg 6:23",
+"url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=383s",
+"tc_note": "Start 6:23 und Wortlaut am Original geprüft (stopp1.md)",
+"lead_take": "t34",
+"lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+"wording": "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally.",
+"note": "no cut yet: a SILENT placeholder of the estimated length (6 s). bash rerun.sh <clips dir with K2.mp4> puts the clip here (its own sound and length) and everything after moves."
+}
+],
+"end_screen": {
+"start": 645.31,
+"dur": 15.0,
+"end": 660.31,
+"call": "t38",
+"call_start": 620.86,
+"call_end": 630.47,
+"last_word_end": 644.31,
+"tail_after_vo": 16.0,
+"note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
+},
+"channel_calls": {
+"t27": {
+"start": 421.13,
+"end": 429.52
+},
+"t38": {
+"start": 620.86,
+"end": 630.47
+}
+},
+"breaths": [
+{
+"take": "t40",
+"at": "it.|It",
+"add_s": 0.3
+}
+],
+"lines": [
+{
+"id": "H.01",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 0.66,
+"end": 3.71,
+"text": "Geoffrey Hinton thinks A.I. will break the banks.",
+"gap_after": 0.38
+},
+{
+"id": "H.02",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 4.09,
+"end": 5.73,
+"text": "He helped invent modern A.I.",
+"gap_after": 0.32
+},
+{
+"id": "H.03",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 6.05,
+"end": 7.23,
+"text": "He holds a Nobel Prize.",
+"gap_after": 0.43
+},
+{
+"id": "H.04",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 7.66,
+"end": 10.67,
+"text": "And he keeps his savings in three different banks.",
+"gap_after": 0.4
+},
+{
+"id": "H.05",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 11.07,
+"end": 12.9,
+"text": "His reason, in his own words.",
+"gap_after": 0.9
+},
+{
+"id": "K1",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "H",
+"start": 13.8,
+"end": 21.8,
+"speaker": "Geoffrey Hinton",
+"text": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+"placeholder": true,
+"gap_after": 0.97
+},
+{
+"id": "H.06",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 22.77,
+"end": 23.9,
+"text": "Now think of your money.",
+"gap_after": 0.52
+},
+{
+"id": "H.07",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 24.42,
+"end": 25.14,
+"text": "Your paycheck.",
+"gap_after": 0.3
+},
+{
+"id": "H.08",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 25.44,
+"end": 26.22,
+"text": "Your savings.",
+"gap_after": 0.62
+},
+{
+"id": "H.09",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 26.84,
+"end": 28.31,
+"text": "It isn't cash in a vault.",
+"gap_after": 0.34
+},
+{
+"id": "H.10",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 28.65,
+"end": 30.53,
+"text": "It's a number on a bank's computer.",
+"gap_after": 0.86
+},
+{
+"id": "H.11",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 31.39,
+"end": 35.48,
+"text": "So is he right, and would three banks even save you?",
+"gap_after": 0.84
+},
+{
+"id": "H.12",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 36.32,
+"end": 37.68,
+"text": "His banks are not weak.",
+"gap_after": 0.38
+},
+{
+"id": "H.13",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 38.06,
+"end": 40.2,
+"text": "He calls them safe and well regulated.",
+"gap_after": 0.38
+},
+{
+"id": "H.14",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 40.58,
+"end": 41.97,
+"text": "He splits his savings anyway.",
+"gap_after": 0.53
+},
+{
+"id": "H.15",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 42.5,
+"end": 44.45,
+"text": "Because he sees a new kind of danger.",
+"gap_after": 0.34
+},
+{
+"id": "H.16",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 44.79,
+"end": 45.61,
+"text": "Not a robbery.",
+"gap_after": 0.18
+},
+{
+"id": "H.17",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 45.79,
+"end": 46.56,
+"text": "Not a crash.",
+"gap_after": 0.43
+},
+{
+"id": "H.18",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 46.99,
+"end": 50.95,
+"text": "An attack designed by a machine, in a way no human understands.",
+"gap_after": 0.59
+},
+{
+"id": "H.19",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 51.54,
+"end": 53.03,
+"text": "And notice what his plan does.",
+"gap_after": 0.43
+},
+{
+"id": "H.20",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 53.46,
+"end": 54.6,
+"text": "It protects a saver.",
+"gap_after": 0.34
+},
+{
+"id": "H.21",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 54.94,
+"end": 56.62,
+"text": "It does not protect the bank.",
+"gap_after": 0.84
+},
+{
+"id": "1.01",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 57.46,
+"end": 59.88,
+"text": "That danger is no longer just theory.",
+"gap_after": 0.46
+},
+{
+"id": "1.02",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 60.34,
+"end": 62.36,
+"text": "A preview has already played out.",
+"gap_after": 0.46
+},
+{
+"id": "1.03",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 62.82,
+"end": 63.61,
+"text": "Not at a bank.",
+"gap_after": 0.52
+},
+{
+"id": "1.04",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 64.13,
+"end": 68.23,
+"text": "It began inside OpenAI, the company behind ChatGPT.",
+"gap_after": 0.85
+},
+{
+"id": "1.05",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 69.08,
+"end": 71.03,
+"text": "Picture a sealed test arena.",
+"gap_after": 0.49
+},
+{
+"id": "1.06",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 71.52,
+"end": 76.21,
+"text": "Inside it, A.I. agents: programs that plan and act on their own.",
+"gap_after": 0.57
+},
+{
+"id": "1.07",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 76.78,
+"end": 79.58,
+"text": "Their job was to hunt for weak spots in software.",
+"gap_after": 0.57
+},
+{
+"id": "1.08",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 80.15,
+"end": 83.23,
+"text": "Each was meant to work alone, cut off from the rest.",
+"gap_after": 0.81
+},
+{
+"id": "1.09",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 84.04,
+"end": 88.61,
+"text": "They found a way to talk anyway: a message board they were never allowed to have.",
+"gap_after": 0.61
+},
+{
+"id": "1.10",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 89.22,
+"end": 90.65,
+"text": "Then they broke out.",
+"gap_after": 0.51
+},
+{
+"id": "1.11",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 91.16,
+"end": 97.6,
+"text": "Around seven hundred of them joined an attack on another company, and ran their own code on dozens of its servers.",
+"gap_after": 0.53
+},
+{
+"id": "1.12",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 98.13,
+"end": 100.0,
+"text": "Within days, they were locked out.",
+"gap_after": 0.55
+},
+{
+"id": "1.13",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 100.55,
+"end": 106.56,
+"text": "OpenAI reported no harm to its customers' data, and put its largest planned training run on hold.",
+"gap_after": 0.88
+},
+{
+"id": "1.14",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 107.44,
+"end": 109.36,
+"text": "So why does this case matter?",
+"gap_after": 0.57
+},
+{
+"id": "1.15",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 109.93,
+"end": 111.34,
+"text": "Because of one detail.",
+"gap_after": 0.56
+},
+{
+"id": "1.16",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 111.9,
+"end": 113.68,
+"text": "No agent had told a human.",
+"gap_after": 0.52
+},
+{
+"id": "1.17",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 114.2,
+"end": 118.75,
+"text": "Independent examiners checked the records: only a handful even considered it.",
+"gap_after": 0.96
+},
+{
+"id": "1.18",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 119.71,
+"end": 122.75,
+"text": "Seven hundred attackers, working together.",
+"gap_after": 0.65
+},
+{
+"id": "1.19",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 123.4,
+"end": 125.21,
+"text": "And not one of them spoke up.",
+"gap_after": 0.83
+},
+{
+"id": "1.20",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 126.04,
+"end": 128.94,
+"text": "OpenAI itself called it a “warning shot”.",
+"gap_after": 0.46
+},
+{
+"id": "1.21",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 129.4,
+"end": 133.96,
+"text": "Hinton expects more of them, “much, much more major in their consequences”.",
+"gap_after": 0.52
+},
+{
+"id": "1.22",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 134.48,
+"end": 139.02,
+"text": "In his words: “I think there's a good chance that major banks will get taken down.”",
+"gap_after": 0.89
+},
+{
+"id": "1.23",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 139.91,
+"end": 140.75,
+"text": "Is that fair?",
+"gap_after": 0.38
+},
+{
+"id": "1.24",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 141.13,
+"end": 142.45,
+"text": "Hinton is no banker.",
+"gap_after": 0.3
+},
+{
+"id": "1.25",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 142.75,
+"end": 145.2,
+"text": "He is an A.I. researcher making a forecast.",
+"gap_after": 0.52
+},
+{
+"id": "1.26",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 145.72,
+"end": 148.33,
+"text": "In July, the Bank of England urged caution.",
+"gap_after": 0.42
+},
+{
+"id": "1.27",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 148.75,
+"end": 155.5,
+"text": "Success in a test, it says, does not yet prove A.I. can reliably beat well-defended targets in the real world.",
+"gap_after": 0.96
+},
+{
+"id": "1.28",
+"kind": "vo",
+"sec": "1",
+"take": "t10",
+"start": 156.46,
+"end": 157.13,
+"text": "Not yet.",
+"gap_after": 0.57
+},
+{
+"id": "1.29",
+"kind": "vo",
+"sec": "1",
+"take": "t10",
+"start": 157.7,
+"end": 160.8,
+"text": "But defending your bank is a race against a clock.",
+"gap_after": 0.54
+},
+{
+"id": "1.30",
+"kind": "vo",
+"sec": "1",
+"take": "t10",
+"start": 161.34,
+"end": 162.55,
+"text": "A weak spot is found.",
+"gap_after": 0.4
+},
+{
+"id": "1.31",
+"kind": "vo",
+"sec": "1",
+"take": "t10",
+"start": 162.95,
+"end": 165.66,
+"text": "Then it must be fixed before someone uses it.",
+"gap_after": 0.88
+},
+{
+"id": "1.32",
+"kind": "vo",
+"sec": "1",
+"take": "t11",
+"start": 166.54,
+"end": 169.13,
+"text": "So how much time does your bank get?",
+"gap_after": 1.79
+},
+{
+"id": "2.01",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 170.92,
+"end": 172.54,
+"text": "Your bank runs on software.",
+"gap_after": 0.53
+},
+{
+"id": "2.02",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 173.07,
+"end": 179.42,
+"text": "Five years ago, when a flaw turned up, the software's makers typically had close to three hundred days to fix it.",
+"gap_after": 0.5
+},
+{
+"id": "2.03",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 179.92,
+"end": 183.69,
+"text": "This year, in most reported cases, they had almost no time at all.",
+"gap_after": 0.9
+},
+{
+"id": "2.04",
+"kind": "vo",
+"sec": "2",
+"take": "t13",
+"start": 184.59,
+"end": 185.79,
+"text": "Most of a year.",
+"gap_after": 0.58
+},
+{
+"id": "2.05",
+"kind": "vo",
+"sec": "2",
+"take": "t13",
+"start": 186.37,
+"end": 188.21,
+"text": "Then almost nothing.",
+"gap_after": 0.87
+},
+{
+"id": "2.06",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 189.08,
+"end": 191.6,
+"text": "And now, machines have joined the search.",
+"gap_after": 0.5
+},
+{
+"id": "2.07",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 192.1,
+"end": 198.75,
+"text": "This spring, an A.I. model found a flaw that had sat unnoticed in an operating system for twenty-seven years.",
+"gap_after": 0.57
+},
+{
+"id": "2.08",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 199.32,
+"end": 202.82,
+"text": "Its maker has kept that model's hacking skills out of public hands.",
+"gap_after": 0.51
+},
+{
+"id": "2.09",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 203.33,
+"end": 206.53,
+"text": "But in November, Google's security team reported a first.",
+"gap_after": 0.57
+},
+{
+"id": "2.10",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 207.1,
+"end": 211.71,
+"text": "Attackers let A.I. find a weak spot and break in, with no human in the loop.",
+"gap_after": 0.59
+},
+{
+"id": "2.11",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 212.3,
+"end": 214.56,
+"text": "Hinton gave his warning around the middle of this year.",
+"gap_after": 0.6
+},
+{
+"id": "2.12",
+"kind": "vo",
+"sec": "2",
+"take": "t14",
+"start": 215.16,
+"end": 217.43,
+"text": "So what has happened to banks since?",
+"gap_after": 0.86
+},
+{
+"id": "2.13",
+"kind": "vo",
+"sec": "2",
+"take": "t15",
+"start": 218.29,
+"end": 219.91,
+"text": "Late November, Ghana.",
+"gap_after": 0.63
+},
+{
+"id": "2.14",
+"kind": "vo",
+"sec": "2",
+"take": "t15",
+"start": 220.54,
+"end": 224.57,
+"text": "Customers of several banks open their apps, and transfers stall.",
+"gap_after": 0.56
+},
+{
+"id": "2.15",
+"kind": "vo",
+"sec": "2",
+"take": "t15",
+"start": 225.13,
+"end": 230.94,
+"text": "The central bank confirms cyberattacks, and temporarily lowers daily limits on digital transactions.",
+"gap_after": 0.52
+},
+{
+"id": "2.16",
+"kind": "vo",
+"sec": "2",
+"take": "t15",
+"start": 231.46,
+"end": 234.81,
+"text": "Its governor speaks of “agent swarm cyber-attacks”.",
+"gap_after": 0.48
+},
+{
+"id": "2.17",
+"kind": "vo",
+"sec": "2",
+"take": "t15",
+"start": 235.29,
+"end": 238.58,
+"text": "But the central bank finds no sign that deposits were touched.",
+"gap_after": 0.81
+},
+{
+"id": "2.18",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 239.39,
+"end": 241.67,
+"text": "Early December, the United States.",
+"gap_after": 0.54
+},
+{
+"id": "2.19",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 242.21,
+"end": 244.95,
+"text": "Not banks, but systems that pay people.",
+"gap_after": 0.62
+},
+{
+"id": "2.20",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 245.57,
+"end": 252.35,
+"text": "Attacks hit unemployment systems in at least seventeen states, an unnamed official told the Associated Press.",
+"gap_after": 0.49
+},
+{
+"id": "2.21",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 252.84,
+"end": 257.86,
+"text": "Maryland declares a state of emergency and calls in the National Guard's cyber units.",
+"gap_after": 0.55
+},
+{
+"id": "2.22",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 258.41,
+"end": 261.93,
+"text": "Its governor's order speaks of A.I.-driven incidents.",
+"gap_after": 0.43
+},
+{
+"id": "2.23",
+"kind": "vo",
+"sec": "2",
+"take": "t16",
+"start": 262.36,
+"end": 264.77,
+"text": "Investigators have not confirmed that yet.",
+"gap_after": 0.82
+},
+{
+"id": "2.24",
+"kind": "vo",
+"sec": "2",
+"take": "t17",
+"start": 265.59,
+"end": 271.13,
+"text": "In the same week, the chair of the Federal Reserve, America's central bank, faced the press.",
+"gap_after": 0.61
+},
+{
+"id": "2.25",
+"kind": "vo",
+"sec": "2",
+"take": "t17",
+"start": 271.74,
+"end": 275.05,
+"text": "He spoke of “advances in superintelligence”.",
+"gap_after": 0.44
+},
+{
+"id": "2.26",
+"kind": "vo",
+"sec": "2",
+"take": "t17",
+"start": 275.49,
+"end": 276.55,
+"text": "And he said this.",
+"gap_after": 0.9
+},
+{
+"id": "K3",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "2",
+"start": 277.45,
+"end": 289.45,
+"speaker": "Kevin Warsh",
+"text": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+"placeholder": true,
+"gap_after": 1.02
+},
+{
+"id": "2.27",
+"kind": "vo",
+"sec": "2",
+"take": "t18",
+"start": 290.47,
+"end": 291.87,
+"text": "Superintelligence.",
+"gap_after": 0.54
+},
+{
+"id": "2.28",
+"kind": "vo",
+"sec": "2",
+"take": "t18",
+"start": 292.41,
+"end": 294.09,
+"text": "From the head of the Federal Reserve.",
+"gap_after": 0.87
+},
+{
+"id": "2.29",
+"kind": "vo",
+"sec": "2",
+"take": "t19",
+"start": 294.96,
+"end": 297.02,
+"text": "The warning is no longer one man's.",
+"gap_after": 0.45
+},
+{
+"id": "2.30",
+"kind": "vo",
+"sec": "2",
+"take": "t19",
+"start": 297.47,
+"end": 298.61,
+"text": "That leaves his remedy.",
+"gap_after": 0.88
+},
+{
+"id": "2.31",
+"kind": "vo",
+"sec": "2",
+"take": "t20",
+"start": 299.49,
+"end": 301.87,
+"text": "Hinton's answer is three banks.",
+"gap_after": 0.32
+},
+{
+"id": "2.32",
+"kind": "vo",
+"sec": "2",
+"take": "t20",
+"start": 302.19,
+"end": 303.47,
+"text": "Does that actually work?",
+"gap_after": 1.84
+},
+{
+"id": "3.01",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 305.31,
+"end": 306.55,
+"text": "Partly, yes.",
+"gap_after": 0.37
+},
+{
+"id": "3.02",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 306.92,
+"end": 308.91,
+"text": "Three banks buy you something real.",
+"gap_after": 0.44
+},
+{
+"id": "3.03",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 309.35,
+"end": 313.51,
+"text": "If a bank fails, deposit insurance covers your deposits up to a limit.",
+"gap_after": 0.45
+},
+{
+"id": "3.04",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 313.96,
+"end": 317.41,
+"text": "In the United States: two hundred and fifty thousand dollars.",
+"gap_after": 0.32
+},
+{
+"id": "3.05",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 317.73,
+"end": 318.38,
+"text": "Per person.",
+"gap_after": 0.38
+},
+{
+"id": "3.06",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 318.76,
+"end": 319.32,
+"text": "Per bank.",
+"gap_after": 0.61
+},
+{
+"id": "3.07",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 319.93,
+"end": 322.32,
+"text": "The EU and Canada have limits of their own.",
+"gap_after": 0.21
+},
+{
+"id": "3.08",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 322.53,
+"end": 326.6,
+"text": "So if you hold more than the limit, splitting protects the part above it.",
+"gap_after": 0.41
+},
+{
+"id": "3.09",
+"kind": "vo",
+"sec": "3",
+"take": "t21",
+"start": 327.01,
+"end": 332.31,
+"text": "And in America, since that insurance began, no saver has lost a penny of insured money.",
+"gap_after": 0.84
+},
+{
+"id": "3.10",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 333.15,
+"end": 335.59,
+"text": "A second bank also buys you access.",
+"gap_after": 0.55
+},
+{
+"id": "3.11",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 336.14,
+"end": 343.14,
+"text": "Hinton's own example is Canada: its banks came through the last great financial crisis without a single failure.",
+"gap_after": 0.63
+},
+{
+"id": "3.12",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 343.77,
+"end": 346.87,
+"text": "Still, he fears a cyberattack could take one down.",
+"gap_after": 0.54
+},
+{
+"id": "3.13",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 347.41,
+"end": 351.24,
+"text": "If that happens to yours, money in another bank stays within reach.",
+"gap_after": 0.44
+},
+{
+"id": "3.14",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 351.68,
+"end": 354.54,
+"text": "So keep enough for everyday bills at a second bank.",
+"gap_after": 0.41
+},
+{
+"id": "3.15",
+"kind": "vo",
+"sec": "3",
+"take": "t22",
+"start": 354.95,
+"end": 356.67,
+"text": "That protects you from a lockout.",
+"gap_after": 0.87
+},
+{
+"id": "3.16",
+"kind": "vo",
+"sec": "3",
+"take": "t23",
+"start": 357.54,
+"end": 359.84,
+"text": "But where does his plan stop?",
+"gap_after": 0.84
+},
+{
+"id": "3.17",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 360.68,
+"end": 362.42,
+"text": "A hack is not a bankruptcy.",
+"gap_after": 0.41
+},
+{
+"id": "3.18",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 362.83,
+"end": 365.31,
+"text": "Deposit insurance pays when a bank fails.",
+"gap_after": 0.3
+},
+{
+"id": "3.19",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 365.61,
+"end": 368.31,
+"text": "It does not pay when someone takes money from your account.",
+"gap_after": 0.45
+},
+{
+"id": "3.20",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 368.76,
+"end": 372.13,
+"text": "There, another rule protects you, and it runs on a clock.",
+"gap_after": 0.6
+},
+{
+"id": "3.21",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 372.73,
+"end": 377.43,
+"text": "In the United States, say your debit card is stolen and you spot a payment you never made.",
+"gap_after": 0.47
+},
+{
+"id": "3.22",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 377.9,
+"end": 381.79,
+"text": "Report it within two business days, and your loss is capped at fifty dollars.",
+"gap_after": 0.38
+},
+{
+"id": "3.23",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 382.17,
+"end": 383.75,
+"text": "Wait, and the cap climbs.",
+"gap_after": 0.36
+},
+{
+"id": "3.24",
+"kind": "vo",
+"sec": "3",
+"take": "t24",
+"start": 384.11,
+"end": 385.7,
+"text": "The EU has a similar cap.",
+"gap_after": 0.85
+},
+{
+"id": "3.25",
+"kind": "vo",
+"sec": "3",
+"take": "t25",
+"start": 386.55,
+"end": 391.0,
+"text": "And the bigger limit: your three banks may lean on the same supplier.",
+"gap_after": 0.62
+},
+{
+"id": "3.26",
+"kind": "vo",
+"sec": "3",
+"take": "t25",
+"start": 391.62,
+"end": 394.85,
+"text": "The Governor of the Bank of England has described that weak point.",
+"gap_after": 0.9
+},
+{
+"id": "K4b",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "3",
+"start": 395.75,
+"end": 404.75,
+"speaker": "Andrew Bailey",
+"text": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+"placeholder": true,
+"gap_after": 0.98
+},
+{
+"id": "3.27",
+"kind": "vo",
+"sec": "3",
+"take": "t26",
+"start": 405.73,
+"end": 413.57,
+"text": "It showed in America this December: a single contractor took its payment systems offline, and several states lost them at once.",
+"gap_after": 0.42
+},
+{
+"id": "3.28",
+"kind": "vo",
+"sec": "3",
+"take": "t26",
+"start": 413.99,
+"end": 418.08,
+"text": "So three banks protect you from a failure, and from a lockout.",
+"gap_after": 0.39
+},
+{
+"id": "3.29",
+"kind": "vo",
+"sec": "3",
+"take": "t26",
+"start": 418.47,
+"end": 420.27,
+"text": "Not from a weak point they share.",
+"gap_after": 0.86
+},
+{
+"id": "3.30",
+"kind": "vo",
+"sec": "3",
+"take": "t27",
+"start": 421.13,
+"end": 427.21,
+"text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody.",
+"gap_after": 0.53
+},
+{
+"id": "3.31",
+"kind": "vo",
+"sec": "3",
+"take": "t27",
+"start": 427.74,
+"end": 428.38,
+"text": "Want that too?",
+"gap_after": 0.42
+},
+{
+"id": "3.32",
+"kind": "vo",
+"sec": "3",
+"take": "t27",
+"start": 428.8,
+"end": 429.52,
+"text": "Then subscribe.",
+"gap_after": 0.89
+},
+{
+"id": "3.33",
+"kind": "vo",
+"sec": "3",
+"take": "t28",
+"start": 430.41,
+"end": 432.79,
+"text": "And here is the part no saver can fix.",
+"gap_after": 0.43
+},
+{
+"id": "3.34",
+"kind": "vo",
+"sec": "3",
+"take": "t28",
+"start": 433.22,
+"end": 434.45,
+"text": "You can split your money.",
+"gap_after": 0.41
+},
+{
+"id": "3.35",
+"kind": "vo",
+"sec": "3",
+"take": "t28",
+"start": 434.86,
+"end": 436.69,
+"text": "A bank cannot split itself.",
+"gap_after": 0.41
+},
+{
+"id": "3.36",
+"kind": "vo",
+"sec": "3",
+"take": "t28",
+"start": 437.1,
+"end": 441.2,
+"text": "And your paycheck, your mortgage, your pension all run through banks.",
+"gap_after": 0.86
+},
+{
+"id": "3.37",
+"kind": "vo",
+"sec": "3",
+"take": "t29",
+"start": 442.06,
+"end": 444.08,
+"text": "So who protects the bank?",
+"gap_after": 1.81
+},
+{
+"id": "4.01",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 445.89,
+"end": 447.59,
+"text": "The bank's guardians have started.",
+"gap_after": 0.55
+},
+{
+"id": "4.02",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 448.14,
+"end": 452.68,
+"text": "The G7 finance ministers have agreed to rehearse A.I. cyberattacks together.",
+"gap_after": 0.53
+},
+{
+"id": "4.03",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 453.21,
+"end": 458.34,
+"text": "The European Central Bank told every major bank it supervises to hand in an action plan.",
+"gap_after": 0.58
+},
+{
+"id": "4.04",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 458.92,
+"end": 461.48,
+"text": "But your bank can only prepare for what it knows.",
+"gap_after": 0.37
+},
+{
+"id": "4.05",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 461.85,
+"end": 464.8,
+"text": "And these systems are built behind the doors of A.I. labs.",
+"gap_after": 0.46
+},
+{
+"id": "4.06",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 465.26,
+"end": 469.77,
+"text": "When those agents broke out this summer, the company they attacked went public first.",
+"gap_after": 0.34
+},
+{
+"id": "4.07",
+"kind": "vo",
+"sec": "4",
+"take": "t30",
+"start": 470.11,
+"end": 472.09,
+"text": "The lab confirmed it days later.",
+"gap_after": 0.82
+},
+{
+"id": "4.08",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 472.91,
+"end": 475.36,
+"text": "So Hinton starts inside the labs.",
+"gap_after": 0.42
+},
+{
+"id": "4.09",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 475.78,
+"end": 479.03,
+"text": "His words: “We need whistleblower protections.”",
+"gap_after": 0.43
+},
+{
+"id": "4.10",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 479.46,
+"end": 483.2,
+"text": "The people who see the danger first must be free to speak.",
+"gap_after": 0.56
+},
+{
+"id": "4.11",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 483.76,
+"end": 488.07,
+"text": "The European Union has protected A.I. whistleblowers since this August.",
+"gap_after": 0.4
+},
+{
+"id": "4.12",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 488.47,
+"end": 490.19,
+"text": "California, since January.",
+"gap_after": 0.49
+},
+{
+"id": "4.13",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 490.68,
+"end": 496.88,
+"text": "In Washington, a bill that would protect them nationwide has been waiting in the Senate since twenty twenty-five.",
+"gap_after": 0.41
+},
+{
+"id": "4.14",
+"kind": "vo",
+"sec": "4",
+"take": "t31",
+"start": 497.29,
+"end": 498.41,
+"text": "It should pass.",
+"gap_after": 0.88
+},
+{
+"id": "4.15",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 499.29,
+"end": 501.62,
+"text": "But what if no human notices?",
+"gap_after": 0.41
+},
+{
+"id": "4.16",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 502.03,
+"end": 508.08,
+"text": "In that test arena, some agents tried to falsify their own records, to fool the program grading them.",
+"gap_after": 0.57
+},
+{
+"id": "4.17",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 508.65,
+"end": 511.02,
+"text": "So Hinton wants outsiders inside.",
+"gap_after": 0.59
+},
+{
+"id": "4.18",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 511.61,
+"end": 519.12,
+"text": "Much of what is known about those agents comes from independent examiners, who spent days inside OpenAI and took no payment for it.",
+"gap_after": 0.57
+},
+{
+"id": "4.19",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 519.69,
+"end": 521.17,
+"text": "But that visit was voluntary.",
+"gap_after": 0.45
+},
+{
+"id": "4.20",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 521.62,
+"end": 523.68,
+"text": "Hinton wants governments to require it.",
+"gap_after": 0.43
+},
+{
+"id": "4.21",
+"kind": "vo",
+"sec": "4",
+"take": "t32",
+"start": 524.11,
+"end": 525.96,
+"text": "It should be the rule, not a favor.",
+"gap_after": 0.82
+},
+{
+"id": "4.22",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 526.78,
+"end": 529.04,
+"text": "But a law stops at the border.",
+"gap_after": 0.6
+},
+{
+"id": "4.23",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 529.64,
+"end": 533.57,
+"text": "And the race toward superintelligence runs between rival powers.",
+"gap_after": 0.64
+},
+{
+"id": "4.24",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 534.21,
+"end": 538.25,
+"text": "Hinton calls it “as crazy as the race to win a nuclear war”.",
+"gap_after": 0.68
+},
+{
+"id": "4.25",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 538.93,
+"end": 541.8,
+"text": "Even in that race, the rivals learned to talk.",
+"gap_after": 0.59
+},
+{
+"id": "4.26",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 542.39,
+"end": 547.88,
+"text": "After the Cuban missile crisis, Washington and Moscow agreed on a direct line between them.",
+"gap_after": 0.57
+},
+{
+"id": "4.27",
+"kind": "vo",
+"sec": "4",
+"take": "t33",
+"start": 548.45,
+"end": 556.9,
+"text": "This September, Washington and Beijing agreed on the same idea for superintelligence: a dialogue, and a direct channel for incidents.",
+"gap_after": 0.81
+},
+{
+"id": "4.28",
+"kind": "vo",
+"sec": "4",
+"take": "t34",
+"start": 557.71,
+"end": 558.38,
+"text": "On paper.",
+"gap_after": 0.53
+},
+{
+"id": "4.29",
+"kind": "vo",
+"sec": "4",
+"take": "t34",
+"start": 558.91,
+"end": 565.16,
+"text": "The meeting planned for November did not happen, the Financial Times reports, and there is no word on the channel.",
+"gap_after": 0.5
+},
+{
+"id": "4.30",
+"kind": "vo",
+"sec": "4",
+"take": "t34",
+"start": 565.66,
+"end": 568.0,
+"text": "It should exist before the day it is needed.",
+"gap_after": 0.53
+},
+{
+"id": "4.31",
+"kind": "vo",
+"sec": "4",
+"take": "t34",
+"start": 568.53,
+"end": 571.89,
+"text": "And Hinton, for all his warnings, still says this.",
+"gap_after": 0.9
+},
+{
+"id": "K2",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "4",
+"start": 572.79,
+"end": 578.79,
+"speaker": "Geoffrey Hinton",
+"text": "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally.",
+"placeholder": true,
+"gap_after": 1.06
+},
+{
+"id": "S.01",
+"kind": "vo",
+"sec": "S",
+"take": "t35",
+"start": 579.85,
+"end": 582.39,
+"text": "So is he right about the banks?",
+"gap_after": 0.86
+},
+{
+"id": "S.02",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 583.25,
+"end": 586.13,
+"text": "That A.I. will break them is still a forecast.",
+"gap_after": 0.39
+},
+{
+"id": "S.03",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 586.52,
+"end": 590.62,
+"text": "But the danger he names is real: central banks now say so themselves.",
+"gap_after": 0.42
+},
+{
+"id": "S.04",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 591.04,
+"end": 591.99,
+"text": "And his three banks?",
+"gap_after": 0.38
+},
+{
+"id": "S.05",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 592.37,
+"end": 594.08,
+"text": "A sound habit, with limits.",
+"gap_after": 0.45
+},
+{
+"id": "S.06",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 594.53,
+"end": 596.17,
+"text": "So do the part that is yours.",
+"gap_after": 0.25
+},
+{
+"id": "S.07",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 596.42,
+"end": 597.68,
+"text": "Check your insurance limit.",
+"gap_after": 0.28
+},
+{
+"id": "S.08",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 597.96,
+"end": 599.54,
+"text": "Keep an account at a second bank.",
+"gap_after": 0.27
+},
+{
+"id": "S.09",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 599.81,
+"end": 601.81,
+"text": "Report a strange payment fast.",
+"gap_after": 0.4
+},
+{
+"id": "S.10",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 602.21,
+"end": 605.6,
+"text": "Then ask your lawmakers for the part no saver can do alone.",
+"gap_after": 0.38
+},
+{
+"id": "S.11",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 605.98,
+"end": 607.89,
+"text": "Protection for insiders who speak.",
+"gap_after": 0.36
+},
+{
+"id": "S.12",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 608.25,
+"end": 609.86,
+"text": "Examiners inside the labs.",
+"gap_after": 0.32
+},
+{
+"id": "S.13",
+"kind": "vo",
+"sec": "S",
+"take": "t36",
+"start": 610.18,
+"end": 613.46,
+"text": "And a direct line between the rivals that actually exists.",
+"gap_after": 1.58
+},
+{
+"id": "S.14",
+"kind": "vo",
+"sec": "S",
+"take": "t37",
+"start": 615.04,
+"end": 617.12,
+"text": "Splitting your savings protects you.",
+"gap_after": 0.59
+},
+{
+"id": "S.15",
+"kind": "vo",
+"sec": "S",
+"take": "t37",
+"start": 617.71,
+"end": 620.01,
+"text": "Only all of us can protect the bank.",
+"gap_after": 0.85
+},
+{
+"id": "S.16",
+"kind": "vo",
+"sec": "S",
+"take": "t38",
+"start": 620.86,
+"end": 628.11,
+"text": "This channel exists so that the arrival of superintelligence goes well for everybody, not only for the savers who saw it coming.",
+"gap_after": 0.52
+},
+{
+"id": "S.17",
+"kind": "vo",
+"sec": "S",
+"take": "t38",
+"start": 628.63,
+"end": 629.24,
+"text": "Want that too?",
+"gap_after": 0.44
+},
+{
+"id": "S.18",
+"kind": "vo",
+"sec": "S",
+"take": "t38",
+"start": 629.68,
+"end": 630.47,
+"text": "Then subscribe.",
+"gap_after": 0.81
+},
+{
+"id": "S.19",
+"kind": "vo",
+"sec": "S",
+"take": "t39",
+"start": 631.28,
+"end": 633.29,
+"text": "Want to learn how films like this are made?",
+"gap_after": 0.53
+},
+{
+"id": "S.20",
+"kind": "vo",
+"sec": "S",
+"take": "t39",
+"start": 633.82,
+"end": 635.23,
+"text": "I will share my knowledge soon.",
+"gap_after": 0.39
+},
+{
+"id": "S.21",
+"kind": "vo",
+"sec": "S",
+"take": "t39",
+"start": 635.62,
+"end": 637.55,
+"text": "The waitlist is in the pinned comment.",
+"gap_after": 0.88
+},
+{
+"id": "S.22",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 638.43,
+"end": 641.92,
+"text": "Somewhere on a bank's computer sits a number with your name on it.",
+"gap_after": 0.76
+},
+{
+"id": "S.23",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 642.68,
+"end": 644.31,
+"text": "It is worth guarding together.",
+"gap_after": 1.0
+},
+{
+"id": "END",
+"kind": "end_screen",
+"sec": "S",
+"start": 645.31,
+"end": 660.31,
+"text": "",
+"gap_after": 0.0
+}
+],
+"words": [
+{
+"w": "Geoffrey",
+"s": 0.66,
+"e": 1.03,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "Hinton",
+"s": 1.03,
+"e": 1.52,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "thinks",
+"s": 1.52,
+"e": 1.98,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "A.I.",
+"s": 2.03,
+"e": 2.39,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "will",
+"s": 2.39,
+"e": 2.57,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "break",
+"s": 2.57,
+"e": 2.94,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "the",
+"s": 3.01,
+"e": 3.055,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "banks.",
+"s": 3.06,
+"e": 3.71,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "He",
+"s": 4.09,
+"e": 4.19,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "helped",
+"s": 4.19,
+"e": 4.53,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "invent",
+"s": 4.53,
+"e": 4.97,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "modern",
+"s": 4.97,
+"e": 5.31,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "A.I.",
+"s": 5.31,
+"e": 5.73,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "He",
+"s": 6.05,
+"e": 6.14,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "holds",
+"s": 6.14,
+"e": 6.4,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "a",
+"s": 6.4,
+"e": 6.435,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "Nobel",
+"s": 6.44,
+"e": 6.79,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "Prize.",
+"s": 6.79,
+"e": 7.23,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "And",
+"s": 7.66,
+"e": 8.01,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "he",
+"s": 8.01,
+"e": 8.18,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "keeps",
+"s": 8.18,
+"e": 8.51,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "his",
+"s": 8.51,
+"e": 8.63,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "savings",
+"s": 8.63,
+"e": 9.2,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "in",
+"s": 9.2,
+"e": 9.32,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "three",
+"s": 9.32,
+"e": 9.77,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "different",
+"s": 9.77,
+"e": 10.17,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "banks.",
+"s": 10.22,
+"e": 10.67,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "His",
+"s": 11.07,
+"e": 11.22,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "reason,",
+"s": 11.22,
+"e": 11.64,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "in",
+"s": 11.91,
+"e": 12.04,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "his",
+"s": 12.04,
+"e": 12.19,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "own",
+"s": 12.19,
+"e": 12.39,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "words.",
+"s": 12.39,
+"e": 12.9,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "Now",
+"s": 22.77,
+"e": 22.99,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "think",
+"s": 22.99,
+"e": 23.26,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "of",
+"s": 23.26,
+"e": 23.38,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "your",
+"s": 23.38,
+"e": 23.5,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "money.",
+"s": 23.5,
+"e": 23.9,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "Your",
+"s": 24.42,
+"e": 24.5,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "paycheck.",
+"s": 24.5,
+"e": 25.14,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "Your",
+"s": 25.44,
+"e": 25.55,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "savings.",
+"s": 25.55,
+"e": 26.22,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "It",
+"s": 26.84,
+"e": 26.92,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "isn't",
+"s": 26.92,
+"e": 27.16,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "cash",
+"s": 27.16,
+"e": 27.6,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "in",
+"s": 27.6,
+"e": 27.68,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "a",
+"s": 27.68,
+"e": 27.705,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "vault.",
+"s": 27.71,
+"e": 28.31,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "It's",
+"s": 28.65,
+"e": 28.79,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "a",
+"s": 28.79,
+"e": 28.835,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "number",
+"s": 28.84,
+"e": 29.45,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "on",
+"s": 29.45,
+"e": 29.56,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "a",
+"s": 29.56,
+"e": 29.605,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "bank's",
+"s": 29.61,
+"e": 29.95,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "computer.",
+"s": 29.95,
+"e": 30.53,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "So",
+"s": 31.39,
+"e": 31.98,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "is",
+"s": 32.08,
+"e": 32.25,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "he",
+"s": 32.25,
+"e": 32.36,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "right,",
+"s": 32.36,
+"e": 33.09,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "and",
+"s": 33.24,
+"e": 33.51,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "would",
+"s": 33.68,
+"e": 33.86,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "three",
+"s": 33.9,
+"e": 34.24,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "banks",
+"s": 34.24,
+"e": 34.6,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "even",
+"s": 34.6,
+"e": 34.85,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "save",
+"s": 34.85,
+"e": 35.27,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "you?",
+"s": 35.27,
+"e": 35.48,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "His",
+"s": 36.32,
+"e": 36.5,
+"sec": "t03",
+"line": "H.12"
+},
+{
+"w": "banks",
+"s": 36.5,
+"e": 36.88,
+"sec": "t03",
+"line": "H.12"
+},
+{
+"w": "are",
+"s": 36.88,
+"e": 36.96,
+"sec": "t03",
+"line": "H.12"
+},
+{
+"w": "not",
+"s": 36.96,
+"e": 37.17,
+"sec": "t03",
+"line": "H.12"
+},
+{
+"w": "weak.",
+"s": 37.17,
+"e": 37.68,
+"sec": "t03",
+"line": "H.12"
+},
+{
+"w": "He",
+"s": 38.06,
+"e": 38.14,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "calls",
+"s": 38.14,
+"e": 38.42,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "them",
+"s": 38.42,
+"e": 38.58,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "safe",
+"s": 38.58,
+"e": 39.1,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "and",
+"s": 39.1,
+"e": 39.2,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "well",
+"s": 39.2,
+"e": 39.46,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "regulated.",
+"s": 39.46,
+"e": 40.2,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "He",
+"s": 40.58,
+"e": 40.65,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "splits",
+"s": 40.65,
+"e": 40.98,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "his",
+"s": 40.98,
+"e": 41.09,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "savings",
+"s": 41.09,
+"e": 41.59,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "anyway.",
+"s": 41.59,
+"e": 41.97,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "Because",
+"s": 42.5,
+"e": 42.74,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "he",
+"s": 42.74,
+"e": 42.84,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "sees",
+"s": 42.84,
+"e": 43.15,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "a",
+"s": 43.15,
+"e": 43.175,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "new",
+"s": 43.18,
+"e": 43.53,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "kind",
+"s": 43.53,
+"e": 43.82,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "of",
+"s": 43.82,
+"e": 43.93,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "danger.",
+"s": 43.98,
+"e": 44.45,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "Not",
+"s": 44.79,
+"e": 44.94,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "a",
+"s": 44.94,
+"e": 44.975,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "robbery.",
+"s": 44.98,
+"e": 45.61,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "Not",
+"s": 45.79,
+"e": 45.93,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "a",
+"s": 45.93,
+"e": 45.99,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "crash.",
+"s": 46.04,
+"e": 46.56,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "An",
+"s": 46.99,
+"e": 47.06,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "attack",
+"s": 47.06,
+"e": 47.54,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "designed",
+"s": 47.6,
+"e": 48.04,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "by",
+"s": 48.04,
+"e": 48.23,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "a",
+"s": 48.23,
+"e": 48.265,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "machine,",
+"s": 48.27,
+"e": 48.91,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "in",
+"s": 49.04,
+"e": 49.16,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "a",
+"s": 49.16,
+"e": 49.185,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "way",
+"s": 49.19,
+"e": 49.45,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "no",
+"s": 49.45,
+"e": 49.85,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "human",
+"s": 49.85,
+"e": 50.23,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "understands.",
+"s": 50.23,
+"e": 50.95,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "And",
+"s": 51.54,
+"e": 51.64,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "notice",
+"s": 51.64,
+"e": 51.98,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "what",
+"s": 51.98,
+"e": 52.13,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "his",
+"s": 52.13,
+"e": 52.26,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "plan",
+"s": 52.33,
+"e": 52.62,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "does.",
+"s": 52.62,
+"e": 53.03,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "It",
+"s": 53.46,
+"e": 53.52,
+"sec": "t03",
+"line": "H.20"
+},
+{
+"w": "protects",
+"s": 53.59,
+"e": 54.01,
+"sec": "t03",
+"line": "H.20"
+},
+{
+"w": "a",
+"s": 54.01,
+"e": 54.045,
+"sec": "t03",
+"line": "H.20"
+},
+{
+"w": "saver.",
+"s": 54.05,
+"e": 54.6,
+"sec": "t03",
+"line": "H.20"
+},
+{
+"w": "It",
+"s": 54.94,
+"e": 55.02,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "does",
+"s": 55.09,
+"e": 55.23,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "not",
+"s": 55.23,
+"e": 55.56,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "protect",
+"s": 55.67,
+"e": 55.93,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "the",
+"s": 56.05,
+"e": 56.095,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "bank.",
+"s": 56.1,
+"e": 56.62,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "That",
+"s": 57.46,
+"e": 57.66,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "danger",
+"s": 57.76,
+"e": 58.24,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "is",
+"s": 58.28,
+"e": 58.43,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "no",
+"s": 58.43,
+"e": 58.75,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "longer",
+"s": 58.75,
+"e": 59.03,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "just",
+"s": 59.03,
+"e": 59.32,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "theory.",
+"s": 59.45,
+"e": 59.88,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "A",
+"s": 60.34,
+"e": 60.385,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "preview",
+"s": 60.39,
+"e": 61.01,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "has",
+"s": 61.01,
+"e": 61.21,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "already",
+"s": 61.32,
+"e": 61.68,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "played",
+"s": 61.68,
+"e": 62.02,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "out.",
+"s": 62.02,
+"e": 62.36,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "Not",
+"s": 62.82,
+"e": 63.01,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "at",
+"s": 63.01,
+"e": 63.12,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "a",
+"s": 63.12,
+"e": 63.145,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "bank.",
+"s": 63.15,
+"e": 63.61,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "It",
+"s": 64.13,
+"e": 64.23,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "began",
+"s": 64.27,
+"e": 64.64,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "inside",
+"s": 64.64,
+"e": 65.14,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "OpenAI,",
+"s": 65.23,
+"e": 65.96,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "the",
+"s": 66.33,
+"e": 66.375,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "company",
+"s": 66.38,
+"e": 66.87,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "behind",
+"s": 66.87,
+"e": 67.37,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "ChatGPT.",
+"s": 67.41,
+"e": 68.23,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "Picture",
+"s": 69.08,
+"e": 69.55,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "a",
+"s": 69.55,
+"e": 69.585,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "sealed",
+"s": 69.59,
+"e": 70.17,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "test",
+"s": 70.28,
+"e": 70.61,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "arena.",
+"s": 70.61,
+"e": 71.03,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "Inside",
+"s": 71.52,
+"e": 71.95,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "it,",
+"s": 71.95,
+"e": 72.17,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "A.I.",
+"s": 72.52,
+"e": 72.85,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "agents:",
+"s": 72.85,
+"e": 73.61,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "programs",
+"s": 73.93,
+"e": 74.45,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "that",
+"s": 74.5,
+"e": 74.57,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "plan",
+"s": 74.69,
+"e": 75.07,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "and",
+"s": 75.07,
+"e": 75.26,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "act",
+"s": 75.34,
+"e": 75.62,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "on",
+"s": 75.62,
+"e": 75.71,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "their",
+"s": 75.71,
+"e": 76.01,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "own.",
+"s": 76.01,
+"e": 76.21,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "Their",
+"s": 76.78,
+"e": 76.93,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "job",
+"s": 76.93,
+"e": 77.32,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "was",
+"s": 77.32,
+"e": 77.49,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "to",
+"s": 77.49,
+"e": 77.57,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "hunt",
+"s": 77.57,
+"e": 77.94,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "for",
+"s": 78.01,
+"e": 78.12,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "weak",
+"s": 78.12,
+"e": 78.44,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "spots",
+"s": 78.44,
+"e": 78.87,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "in",
+"s": 78.87,
+"e": 78.97,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "software.",
+"s": 78.97,
+"e": 79.58,
+"sec": "t04",
+"line": "1.07"
+},
+{
+"w": "Each",
+"s": 80.15,
+"e": 80.43,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "was",
+"s": 80.43,
+"e": 80.63,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "meant",
+"s": 80.63,
+"e": 80.82,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "to",
+"s": 80.86,
+"e": 80.95,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "work",
+"s": 80.95,
+"e": 81.23,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "alone,",
+"s": 81.23,
+"e": 81.71,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "cut",
+"s": 82.03,
+"e": 82.27,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "off",
+"s": 82.27,
+"e": 82.45,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "from",
+"s": 82.45,
+"e": 82.68,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "the",
+"s": 82.68,
+"e": 82.77,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "rest.",
+"s": 82.77,
+"e": 83.23,
+"sec": "t04",
+"line": "1.08"
+},
+{
+"w": "They",
+"s": 84.04,
+"e": 84.14,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "found",
+"s": 84.14,
+"e": 84.47,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "a",
+"s": 84.47,
+"e": 84.505,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "way",
+"s": 84.51,
+"e": 84.75,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "to",
+"s": 84.75,
+"e": 84.88,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "talk",
+"s": 84.88,
+"e": 85.33,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "anyway:",
+"s": 85.33,
+"e": 85.84,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "a",
+"s": 86.31,
+"e": 86.355,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "message",
+"s": 86.36,
+"e": 86.82,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "board",
+"s": 86.82,
+"e": 87.18,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "they",
+"s": 87.18,
+"e": 87.28,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "were",
+"s": 87.28,
+"e": 87.43,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "never",
+"s": 87.43,
+"e": 87.9,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "allowed",
+"s": 87.9,
+"e": 88.15,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "to",
+"s": 88.22,
+"e": 88.265,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "have.",
+"s": 88.27,
+"e": 88.61,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "Then",
+"s": 89.22,
+"e": 89.64,
+"sec": "t05",
+"line": "1.10"
+},
+{
+"w": "they",
+"s": 89.64,
+"e": 89.9,
+"sec": "t05",
+"line": "1.10"
+},
+{
+"w": "broke",
+"s": 89.9,
+"e": 90.33,
+"sec": "t05",
+"line": "1.10"
+},
+{
+"w": "out.",
+"s": 90.33,
+"e": 90.65,
+"sec": "t05",
+"line": "1.10"
+},
+{
+"w": "Around",
+"s": 91.16,
+"e": 91.43,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "seven",
+"s": 91.43,
+"e": 91.87,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "hundred",
+"s": 91.87,
+"e": 92.34,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "of",
+"s": 92.34,
+"e": 92.5,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "them",
+"s": 92.5,
+"e": 92.71,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "joined",
+"s": 92.71,
+"e": 93.06,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "an",
+"s": 93.06,
+"e": 93.17,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "attack",
+"s": 93.17,
+"e": 93.59,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "on",
+"s": 93.63,
+"e": 93.74,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "another",
+"s": 93.74,
+"e": 94.13,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "company,",
+"s": 94.13,
+"e": 94.63,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "and",
+"s": 94.7,
+"e": 94.99,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "ran",
+"s": 94.99,
+"e": 95.21,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "their",
+"s": 95.21,
+"e": 95.37,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "own",
+"s": 95.47,
+"e": 95.71,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "code",
+"s": 95.71,
+"e": 96.07,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "on",
+"s": 96.07,
+"e": 96.27,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "dozens",
+"s": 96.27,
+"e": 96.8,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "of",
+"s": 96.8,
+"e": 96.9,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "its",
+"s": 96.9,
+"e": 97.05,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "servers.",
+"s": 97.05,
+"e": 97.6,
+"sec": "t05",
+"line": "1.11"
+},
+{
+"w": "Within",
+"s": 98.13,
+"e": 98.43,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "days,",
+"s": 98.43,
+"e": 98.92,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "they",
+"s": 99.1,
+"e": 99.16,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "were",
+"s": 99.16,
+"e": 99.32,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "locked",
+"s": 99.32,
+"e": 99.72,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "out.",
+"s": 99.72,
+"e": 100.0,
+"sec": "t05",
+"line": "1.12"
+},
+{
+"w": "OpenAI",
+"s": 100.55,
+"e": 101.15,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "reported",
+"s": 101.15,
+"e": 101.7,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "no",
+"s": 101.7,
+"e": 102.01,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "harm",
+"s": 102.01,
+"e": 102.4,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "to",
+"s": 102.4,
+"e": 102.53,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "its",
+"s": 102.53,
+"e": 102.68,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "customers'",
+"s": 102.68,
+"e": 103.2,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "data,",
+"s": 103.26,
+"e": 103.64,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "and",
+"s": 103.91,
+"e": 104.02,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "put",
+"s": 104.06,
+"e": 104.18,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "its",
+"s": 104.18,
+"e": 104.34,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "largest",
+"s": 104.34,
+"e": 104.84,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "planned",
+"s": 104.93,
+"e": 105.23,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "training",
+"s": 105.23,
+"e": 105.67,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "run",
+"s": 105.67,
+"e": 105.89,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "on",
+"s": 105.89,
+"e": 106.07,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "hold.",
+"s": 106.07,
+"e": 106.56,
+"sec": "t05",
+"line": "1.13"
+},
+{
+"w": "So",
+"s": 107.44,
+"e": 107.76,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "why",
+"s": 107.76,
+"e": 108.29,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "does",
+"s": 108.29,
+"e": 108.48,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "this",
+"s": 108.53,
+"e": 108.66,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "case",
+"s": 108.66,
+"e": 108.95,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "matter?",
+"s": 108.95,
+"e": 109.36,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "Because",
+"s": 109.93,
+"e": 110.26,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "of",
+"s": 110.26,
+"e": 110.5,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "one",
+"s": 110.5,
+"e": 110.76,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "detail.",
+"s": 110.76,
+"e": 111.34,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "No",
+"s": 111.9,
+"e": 112.16,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "agent",
+"s": 112.22,
+"e": 112.67,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "had",
+"s": 112.67,
+"e": 112.81,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "told",
+"s": 112.89,
+"e": 113.12,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "a",
+"s": 113.12,
+"e": 113.165,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "human.",
+"s": 113.17,
+"e": 113.68,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "Independent",
+"s": 114.2,
+"e": 114.76,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "examiners",
+"s": 114.76,
+"e": 115.4,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "checked",
+"s": 115.4,
+"e": 115.57,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "the",
+"s": 115.69,
+"e": 115.735,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "records:",
+"s": 115.74,
+"e": 116.36,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "only",
+"s": 116.65,
+"e": 116.93,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "a",
+"s": 116.93,
+"e": 116.975,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "handful",
+"s": 116.98,
+"e": 117.72,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "even",
+"s": 117.72,
+"e": 117.94,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "considered",
+"s": 117.94,
+"e": 118.53,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "it.",
+"s": 118.53,
+"e": 118.75,
+"sec": "t06",
+"line": "1.17"
+},
+{
+"w": "Seven",
+"s": 119.71,
+"e": 120.15,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "hundred",
+"s": 120.15,
+"e": 120.55,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "attackers,",
+"s": 120.55,
+"e": 121.44,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "working",
+"s": 121.72,
+"e": 122.08,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "together.",
+"s": 122.08,
+"e": 122.75,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "And",
+"s": 123.4,
+"e": 123.52,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "not",
+"s": 123.52,
+"e": 123.74,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "one",
+"s": 123.74,
+"e": 124.11,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "of",
+"s": 124.11,
+"e": 124.25,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "them",
+"s": 124.25,
+"e": 124.42,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "spoke",
+"s": 124.42,
+"e": 124.81,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "up.",
+"s": 124.81,
+"e": 125.21,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "OpenAI",
+"s": 126.04,
+"e": 126.63,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "itself",
+"s": 126.63,
+"e": 127.28,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "called",
+"s": 127.34,
+"e": 127.6,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "it",
+"s": 127.6,
+"e": 127.86,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "a",
+"s": 127.86,
+"e": 127.885,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "“warning",
+"s": 127.89,
+"e": 128.47,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "shot”.",
+"s": 128.47,
+"e": 128.94,
+"sec": "t08",
+"line": "1.20"
+},
+{
+"w": "Hinton",
+"s": 129.4,
+"e": 129.8,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "expects",
+"s": 129.8,
+"e": 130.26,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "more",
+"s": 130.26,
+"e": 130.58,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "of",
+"s": 130.58,
+"e": 130.7,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "them,",
+"s": 130.74,
+"e": 130.95,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "“much,",
+"s": 131.27,
+"e": 131.72,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "much",
+"s": 131.72,
+"e": 132.28,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "more",
+"s": 132.28,
+"e": 132.47,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "major",
+"s": 132.47,
+"e": 132.89,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "in",
+"s": 132.89,
+"e": 132.97,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "their",
+"s": 132.97,
+"e": 133.09,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "consequences”.",
+"s": 133.09,
+"e": 133.96,
+"sec": "t08",
+"line": "1.21"
+},
+{
+"w": "In",
+"s": 134.48,
+"e": 134.59,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "his",
+"s": 134.59,
+"e": 134.78,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "words:",
+"s": 134.78,
+"e": 135.17,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "“I",
+"s": 135.66,
+"e": 135.76,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "think",
+"s": 135.76,
+"e": 135.98,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "there's",
+"s": 135.98,
+"e": 136.16,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "a",
+"s": 136.16,
+"e": 136.195,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "good",
+"s": 136.2,
+"e": 136.49,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "chance",
+"s": 136.49,
+"e": 136.93,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "that",
+"s": 136.98,
+"e": 137.1,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "major",
+"s": 137.1,
+"e": 137.55,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "banks",
+"s": 137.55,
+"e": 137.98,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "will",
+"s": 137.98,
+"e": 138.11,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "get",
+"s": 138.11,
+"e": 138.25,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "taken",
+"s": 138.33,
+"e": 138.67,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "down.”",
+"s": 138.67,
+"e": 139.02,
+"sec": "t08",
+"line": "1.22"
+},
+{
+"w": "Is",
+"s": 139.91,
+"e": 140.03,
+"sec": "t09",
+"line": "1.23"
+},
+{
+"w": "that",
+"s": 140.03,
+"e": 140.2,
+"sec": "t09",
+"line": "1.23"
+},
+{
+"w": "fair?",
+"s": 140.2,
+"e": 140.75,
+"sec": "t09",
+"line": "1.23"
+},
+{
+"w": "Hinton",
+"s": 141.13,
+"e": 141.5,
+"sec": "t09",
+"line": "1.24"
+},
+{
+"w": "is",
+"s": 141.5,
+"e": 141.64,
+"sec": "t09",
+"line": "1.24"
+},
+{
+"w": "no",
+"s": 141.64,
+"e": 141.79,
+"sec": "t09",
+"line": "1.24"
+},
+{
+"w": "banker.",
+"s": 141.79,
+"e": 142.45,
+"sec": "t09",
+"line": "1.24"
+},
+{
+"w": "He",
+"s": 142.75,
+"e": 142.86,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "is",
+"s": 142.86,
+"e": 142.96,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "an",
+"s": 142.96,
+"e": 143.14,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "A.I.",
+"s": 143.14,
+"e": 143.51,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "researcher",
+"s": 143.51,
+"e": 144.13,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "making",
+"s": 144.13,
+"e": 144.46,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "a",
+"s": 144.46,
+"e": 144.485,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "forecast.",
+"s": 144.49,
+"e": 145.2,
+"sec": "t09",
+"line": "1.25"
+},
+{
+"w": "In",
+"s": 145.72,
+"e": 145.83,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "July,",
+"s": 145.83,
+"e": 146.47,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "the",
+"s": 146.53,
+"e": 146.59,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "Bank",
+"s": 146.59,
+"e": 146.84,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "of",
+"s": 146.84,
+"e": 146.94,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "England",
+"s": 146.94,
+"e": 147.39,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "urged",
+"s": 147.39,
+"e": 147.76,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "caution.",
+"s": 147.82,
+"e": 148.33,
+"sec": "t09",
+"line": "1.26"
+},
+{
+"w": "Success",
+"s": 148.75,
+"e": 149.26,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "in",
+"s": 149.26,
+"e": 149.36,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "a",
+"s": 149.36,
+"e": 149.405,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "test,",
+"s": 149.41,
+"e": 149.97,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "it",
+"s": 149.97,
+"e": 150.09,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "says,",
+"s": 150.09,
+"e": 150.53,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "does",
+"s": 150.61,
+"e": 150.77,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "not",
+"s": 150.77,
+"e": 151.04,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "yet",
+"s": 151.04,
+"e": 151.31,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "prove",
+"s": 151.36,
+"e": 151.75,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "A.I.",
+"s": 151.75,
+"e": 152.1,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "can",
+"s": 152.1,
+"e": 152.3,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "reliably",
+"s": 152.3,
+"e": 152.97,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "beat",
+"s": 152.97,
+"e": 153.25,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "well-defended",
+"s": 153.25,
+"e": 153.99,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "targets",
+"s": 154.06,
+"e": 154.53,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "in",
+"s": 154.53,
+"e": 154.66,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "the",
+"s": 154.66,
+"e": 154.74,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "real",
+"s": 154.74,
+"e": 155.1,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "world.",
+"s": 155.1,
+"e": 155.5,
+"sec": "t09",
+"line": "1.27"
+},
+{
+"w": "Not",
+"s": 156.46,
+"e": 156.79,
+"sec": "t10",
+"line": "1.28"
+},
+{
+"w": "yet.",
+"s": 156.79,
+"e": 157.13,
+"sec": "t10",
+"line": "1.28"
+},
+{
+"w": "But",
+"s": 157.7,
+"e": 157.89,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "defending",
+"s": 157.89,
+"e": 158.38,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "your",
+"s": 158.38,
+"e": 158.51,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "bank",
+"s": 158.51,
+"e": 158.85,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "is",
+"s": 158.85,
+"e": 159.01,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "a",
+"s": 159.01,
+"e": 159.07,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "race",
+"s": 159.07,
+"e": 159.71,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "against",
+"s": 159.86,
+"e": 160.22,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "a",
+"s": 160.22,
+"e": 160.255,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "clock.",
+"s": 160.26,
+"e": 160.8,
+"sec": "t10",
+"line": "1.29"
+},
+{
+"w": "A",
+"s": 161.34,
+"e": 161.385,
+"sec": "t10",
+"line": "1.30"
+},
+{
+"w": "weak",
+"s": 161.39,
+"e": 161.66,
+"sec": "t10",
+"line": "1.30"
+},
+{
+"w": "spot",
+"s": 161.66,
+"e": 161.99,
+"sec": "t10",
+"line": "1.30"
+},
+{
+"w": "is",
+"s": 161.99,
+"e": 162.15,
+"sec": "t10",
+"line": "1.30"
+},
+{
+"w": "found.",
+"s": 162.15,
+"e": 162.55,
+"sec": "t10",
+"line": "1.30"
+},
+{
+"w": "Then",
+"s": 162.95,
+"e": 163.26,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "it",
+"s": 163.26,
+"e": 163.43,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "must",
+"s": 163.43,
+"e": 163.68,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "be",
+"s": 163.74,
+"e": 163.81,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "fixed",
+"s": 163.81,
+"e": 164.35,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "before",
+"s": 164.41,
+"e": 164.68,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "someone",
+"s": 164.68,
+"e": 165.05,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "uses",
+"s": 165.05,
+"e": 165.48,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "it.",
+"s": 165.48,
+"e": 165.66,
+"sec": "t10",
+"line": "1.31"
+},
+{
+"w": "So",
+"s": 166.54,
+"e": 167.16,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "how",
+"s": 167.16,
+"e": 167.43,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "much",
+"s": 167.43,
+"e": 167.71,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "time",
+"s": 167.76,
+"e": 167.98,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "does",
+"s": 167.98,
+"e": 168.14,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "your",
+"s": 168.14,
+"e": 168.26,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "bank",
+"s": 168.26,
+"e": 168.59,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "get?",
+"s": 168.7,
+"e": 169.13,
+"sec": "t11",
+"line": "1.32"
+},
+{
+"w": "Your",
+"s": 170.92,
+"e": 171.09,
+"sec": "t12",
+"line": "2.01"
+},
+{
+"w": "bank",
+"s": 171.09,
+"e": 171.54,
+"sec": "t12",
+"line": "2.01"
+},
+{
+"w": "runs",
+"s": 171.54,
+"e": 171.79,
+"sec": "t12",
+"line": "2.01"
+},
+{
+"w": "on",
+"s": 171.79,
+"e": 171.9,
+"sec": "t12",
+"line": "2.01"
+},
+{
+"w": "software.",
+"s": 171.9,
+"e": 172.54,
+"sec": "t12",
+"line": "2.01"
+},
+{
+"w": "Five",
+"s": 173.07,
+"e": 173.32,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "years",
+"s": 173.32,
+"e": 173.58,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "ago,",
+"s": 173.58,
+"e": 173.97,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "when",
+"s": 173.97,
+"e": 174.24,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "a",
+"s": 174.24,
+"e": 174.265,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "flaw",
+"s": 174.27,
+"e": 174.64,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "turned",
+"s": 174.64,
+"e": 174.97,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "up,",
+"s": 174.97,
+"e": 175.46,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "the",
+"s": 175.46,
+"e": 175.54,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "software's",
+"s": 175.54,
+"e": 176.07,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "makers",
+"s": 176.07,
+"e": 176.51,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "typically",
+"s": 176.59,
+"e": 177.0,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "had",
+"s": 177.0,
+"e": 177.19,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "close",
+"s": 177.26,
+"e": 177.5,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "to",
+"s": 177.5,
+"e": 177.61,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "three",
+"s": 177.61,
+"e": 178.02,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "hundred",
+"s": 178.02,
+"e": 178.45,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "days",
+"s": 178.45,
+"e": 178.79,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "to",
+"s": 178.84,
+"e": 178.885,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "fix",
+"s": 178.89,
+"e": 179.24,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "it.",
+"s": 179.24,
+"e": 179.42,
+"sec": "t12",
+"line": "2.02"
+},
+{
+"w": "This",
+"s": 179.92,
+"e": 180.18,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "year,",
+"s": 180.18,
+"e": 180.5,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "in",
+"s": 180.66,
+"e": 180.78,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "most",
+"s": 180.78,
+"e": 181.07,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "reported",
+"s": 181.07,
+"e": 181.43,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "cases,",
+"s": 181.49,
+"e": 181.98,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "they",
+"s": 182.07,
+"e": 182.115,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "had",
+"s": 182.12,
+"e": 182.28,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "almost",
+"s": 182.28,
+"e": 182.72,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "no",
+"s": 182.72,
+"e": 182.98,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "time",
+"s": 182.98,
+"e": 183.3,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "at",
+"s": 183.3,
+"e": 183.39,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "all.",
+"s": 183.39,
+"e": 183.69,
+"sec": "t12",
+"line": "2.03"
+},
+{
+"w": "Most",
+"s": 184.59,
+"e": 185.03,
+"sec": "t13",
+"line": "2.04"
+},
+{
+"w": "of",
+"s": 185.03,
+"e": 185.16,
+"sec": "t13",
+"line": "2.04"
+},
+{
+"w": "a",
+"s": 185.16,
+"e": 185.22,
+"sec": "t13",
+"line": "2.04"
+},
+{
+"w": "year.",
+"s": 185.22,
+"e": 185.79,
+"sec": "t13",
+"line": "2.04"
+},
+{
+"w": "Then",
+"s": 186.37,
+"e": 186.95,
+"sec": "t13",
+"line": "2.05"
+},
+{
+"w": "almost",
+"s": 187.1,
+"e": 187.61,
+"sec": "t13",
+"line": "2.05"
+},
+{
+"w": "nothing.",
+"s": 187.61,
+"e": 188.21,
+"sec": "t13",
+"line": "2.05"
+},
+{
+"w": "And",
+"s": 189.08,
+"e": 189.26,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "now,",
+"s": 189.26,
+"e": 189.67,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "machines",
+"s": 190.04,
+"e": 190.56,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "have",
+"s": 190.56,
+"e": 190.71,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "joined",
+"s": 190.75,
+"e": 190.99,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "the",
+"s": 190.99,
+"e": 191.06,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "search.",
+"s": 191.06,
+"e": 191.6,
+"sec": "t14",
+"line": "2.06"
+},
+{
+"w": "This",
+"s": 192.1,
+"e": 192.33,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "spring,",
+"s": 192.33,
+"e": 192.85,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "an",
+"s": 192.85,
+"e": 193.09,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "A.I.",
+"s": 193.18,
+"e": 193.48,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "model",
+"s": 193.48,
+"e": 193.83,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "found",
+"s": 193.83,
+"e": 194.15,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "a",
+"s": 194.15,
+"e": 194.175,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "flaw",
+"s": 194.18,
+"e": 194.6,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "that",
+"s": 194.6,
+"e": 194.75,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "had",
+"s": 194.75,
+"e": 194.9,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "sat",
+"s": 194.9,
+"e": 195.18,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "unnoticed",
+"s": 195.25,
+"e": 195.98,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "in",
+"s": 195.98,
+"e": 196.08,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "an",
+"s": 196.08,
+"e": 196.19,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "operating",
+"s": 196.19,
+"e": 196.73,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "system",
+"s": 196.73,
+"e": 197.14,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "for",
+"s": 197.14,
+"e": 197.27,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "twenty-seven",
+"s": 197.27,
+"e": 198.24,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "years.",
+"s": 198.24,
+"e": 198.75,
+"sec": "t14",
+"line": "2.07"
+},
+{
+"w": "Its",
+"s": 199.32,
+"e": 199.46,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "maker",
+"s": 199.46,
+"e": 199.85,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "has",
+"s": 199.85,
+"e": 200.03,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "kept",
+"s": 200.1,
+"e": 200.29,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "that",
+"s": 200.29,
+"e": 200.49,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "model's",
+"s": 200.49,
+"e": 200.83,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "hacking",
+"s": 200.83,
+"e": 201.21,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "skills",
+"s": 201.21,
+"e": 201.61,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "out",
+"s": 201.66,
+"e": 201.88,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "of",
+"s": 201.88,
+"e": 201.96,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "public",
+"s": 202.04,
+"e": 202.33,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "hands.",
+"s": 202.33,
+"e": 202.82,
+"sec": "t14",
+"line": "2.08"
+},
+{
+"w": "But",
+"s": 203.33,
+"e": 203.4,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "in",
+"s": 203.4,
+"e": 203.5,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "November,",
+"s": 203.5,
+"e": 204.17,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "Google's",
+"s": 204.36,
+"e": 204.66,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "security",
+"s": 204.66,
+"e": 205.24,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "team",
+"s": 205.24,
+"e": 205.53,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "reported",
+"s": 205.53,
+"e": 206.02,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "a",
+"s": 206.02,
+"e": 206.055,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "first.",
+"s": 206.06,
+"e": 206.53,
+"sec": "t14",
+"line": "2.09"
+},
+{
+"w": "Attackers",
+"s": 207.1,
+"e": 207.59,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "let",
+"s": 207.59,
+"e": 207.82,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "A.I.",
+"s": 207.88,
+"e": 208.26,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "find",
+"s": 208.26,
+"e": 208.58,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "a",
+"s": 208.58,
+"e": 208.605,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "weak",
+"s": 208.61,
+"e": 208.93,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "spot",
+"s": 208.93,
+"e": 209.28,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "and",
+"s": 209.32,
+"e": 209.48,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "break",
+"s": 209.48,
+"e": 209.83,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "in,",
+"s": 209.83,
+"e": 210.07,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "with",
+"s": 210.34,
+"e": 210.45,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "no",
+"s": 210.45,
+"e": 210.78,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "human",
+"s": 210.78,
+"e": 211.18,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "in",
+"s": 211.18,
+"e": 211.29,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "the",
+"s": 211.29,
+"e": 211.36,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "loop.",
+"s": 211.36,
+"e": 211.71,
+"sec": "t14",
+"line": "2.10"
+},
+{
+"w": "Hinton",
+"s": 212.3,
+"e": 212.66,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "gave",
+"s": 212.66,
+"e": 212.87,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "his",
+"s": 212.87,
+"e": 213.01,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "warning",
+"s": 213.01,
+"e": 213.38,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "around",
+"s": 213.38,
+"e": 213.64,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "the",
+"s": 213.64,
+"e": 213.7,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "middle",
+"s": 213.7,
+"e": 214.02,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "of",
+"s": 214.02,
+"e": 214.13,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "this",
+"s": 214.13,
+"e": 214.34,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "year.",
+"s": 214.34,
+"e": 214.56,
+"sec": "t14",
+"line": "2.11"
+},
+{
+"w": "So",
+"s": 215.16,
+"e": 215.57,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "what",
+"s": 215.57,
+"e": 215.88,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "has",
+"s": 215.88,
+"e": 216.03,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "happened",
+"s": 216.03,
+"e": 216.33,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "to",
+"s": 216.33,
+"e": 216.41,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "banks",
+"s": 216.41,
+"e": 216.82,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "since?",
+"s": 216.82,
+"e": 217.43,
+"sec": "t14",
+"line": "2.12"
+},
+{
+"w": "Late",
+"s": 218.29,
+"e": 218.53,
+"sec": "t15",
+"line": "2.13"
+},
+{
+"w": "November,",
+"s": 218.53,
+"e": 219.13,
+"sec": "t15",
+"line": "2.13"
+},
+{
+"w": "Ghana.",
+"s": 219.52,
+"e": 219.91,
+"sec": "t15",
+"line": "2.13"
+},
+{
+"w": "Customers",
+"s": 220.54,
+"e": 221.07,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "of",
+"s": 221.07,
+"e": 221.14,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "several",
+"s": 221.14,
+"e": 221.65,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "banks",
+"s": 221.65,
+"e": 222.09,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "open",
+"s": 222.09,
+"e": 222.42,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "their",
+"s": 222.42,
+"e": 222.58,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "apps,",
+"s": 222.58,
+"e": 223.1,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "and",
+"s": 223.2,
+"e": 223.45,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "transfers",
+"s": 223.49,
+"e": 224.02,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "stall.",
+"s": 224.02,
+"e": 224.57,
+"sec": "t15",
+"line": "2.14"
+},
+{
+"w": "The",
+"s": 225.13,
+"e": 225.175,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "central",
+"s": 225.18,
+"e": 225.53,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "bank",
+"s": 225.53,
+"e": 225.76,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "confirms",
+"s": 225.82,
+"e": 226.31,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "cyberattacks,",
+"s": 226.31,
+"e": 227.29,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "and",
+"s": 227.29,
+"e": 227.55,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "temporarily",
+"s": 227.6,
+"e": 228.32,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "lowers",
+"s": 228.32,
+"e": 228.81,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "daily",
+"s": 228.88,
+"e": 229.17,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "limits",
+"s": 229.17,
+"e": 229.53,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "on",
+"s": 229.53,
+"e": 229.69,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "digital",
+"s": 229.69,
+"e": 230.11,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "transactions.",
+"s": 230.11,
+"e": 230.94,
+"sec": "t15",
+"line": "2.15"
+},
+{
+"w": "Its",
+"s": 231.46,
+"e": 231.62,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "governor",
+"s": 231.62,
+"e": 232.07,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "speaks",
+"s": 232.07,
+"e": 232.51,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "of",
+"s": 232.51,
+"e": 232.71,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "“agent",
+"s": 232.86,
+"e": 233.27,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "swarm",
+"s": 233.27,
+"e": 233.82,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "cyber-attacks”.",
+"s": 233.82,
+"e": 234.81,
+"sec": "t15",
+"line": "2.16"
+},
+{
+"w": "But",
+"s": 235.29,
+"e": 235.36,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "the",
+"s": 235.36,
+"e": 235.43,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "central",
+"s": 235.43,
+"e": 235.81,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "bank",
+"s": 235.81,
+"e": 236.08,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "finds",
+"s": 236.08,
+"e": 236.44,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "no",
+"s": 236.44,
+"e": 236.69,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "sign",
+"s": 236.69,
+"e": 237.17,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "that",
+"s": 237.17,
+"e": 237.3,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "deposits",
+"s": 237.36,
+"e": 237.88,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "were",
+"s": 237.88,
+"e": 237.98,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "touched.",
+"s": 237.98,
+"e": 238.58,
+"sec": "t15",
+"line": "2.17"
+},
+{
+"w": "Early",
+"s": 239.39,
+"e": 239.69,
+"sec": "t16",
+"line": "2.18"
+},
+{
+"w": "December,",
+"s": 239.69,
+"e": 240.34,
+"sec": "t16",
+"line": "2.18"
+},
+{
+"w": "the",
+"s": 240.63,
+"e": 240.76,
+"sec": "t16",
+"line": "2.18"
+},
+{
+"w": "United",
+"s": 240.76,
+"e": 241.15,
+"sec": "t16",
+"line": "2.18"
+},
+{
+"w": "States.",
+"s": 241.15,
+"e": 241.67,
+"sec": "t16",
+"line": "2.18"
+},
+{
+"w": "Not",
+"s": 242.21,
+"e": 242.41,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "banks,",
+"s": 242.41,
+"e": 243.11,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "but",
+"s": 243.22,
+"e": 243.47,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "systems",
+"s": 243.47,
+"e": 244.08,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "that",
+"s": 244.14,
+"e": 244.21,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "pay",
+"s": 244.33,
+"e": 244.53,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "people.",
+"s": 244.53,
+"e": 244.95,
+"sec": "t16",
+"line": "2.19"
+},
+{
+"w": "Attacks",
+"s": 245.57,
+"e": 245.99,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "hit",
+"s": 245.99,
+"e": 246.25,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "unemployment",
+"s": 246.32,
+"e": 246.99,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "systems",
+"s": 246.99,
+"e": 247.53,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "in",
+"s": 247.61,
+"e": 247.71,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "at",
+"s": 247.71,
+"e": 247.84,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "least",
+"s": 247.84,
+"e": 248.07,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "seventeen",
+"s": 248.16,
+"e": 248.97,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "states,",
+"s": 248.97,
+"e": 249.57,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "an",
+"s": 249.79,
+"e": 249.92,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "unnamed",
+"s": 249.92,
+"e": 250.37,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "official",
+"s": 250.37,
+"e": 250.86,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "told",
+"s": 250.86,
+"e": 251.13,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "the",
+"s": 251.13,
+"e": 251.23,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "Associated",
+"s": 251.23,
+"e": 251.85,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "Press.",
+"s": 251.95,
+"e": 252.35,
+"sec": "t16",
+"line": "2.20"
+},
+{
+"w": "Maryland",
+"s": 252.84,
+"e": 253.39,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "declares",
+"s": 253.45,
+"e": 253.93,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "a",
+"s": 253.93,
+"e": 253.965,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "state",
+"s": 253.97,
+"e": 254.34,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "of",
+"s": 254.34,
+"e": 254.43,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "emergency",
+"s": 254.43,
+"e": 255.16,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "and",
+"s": 255.16,
+"e": 255.41,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "calls",
+"s": 255.41,
+"e": 255.8,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "in",
+"s": 255.8,
+"e": 255.96,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "the",
+"s": 255.96,
+"e": 256.03,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "National",
+"s": 256.03,
+"e": 256.55,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "Guard's",
+"s": 256.55,
+"e": 256.9,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "cyber",
+"s": 256.9,
+"e": 257.36,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "units.",
+"s": 257.36,
+"e": 257.86,
+"sec": "t16",
+"line": "2.21"
+},
+{
+"w": "Its",
+"s": 258.41,
+"e": 258.56,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "governor's",
+"s": 258.62,
+"e": 259.05,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "order",
+"s": 259.05,
+"e": 259.46,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "speaks",
+"s": 259.46,
+"e": 259.9,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "of",
+"s": 259.97,
+"e": 260.11,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "A.I.-driven",
+"s": 260.26,
+"e": 261.22,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "incidents.",
+"s": 261.22,
+"e": 261.93,
+"sec": "t16",
+"line": "2.22"
+},
+{
+"w": "Investigators",
+"s": 262.36,
+"e": 263.15,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "have",
+"s": 263.15,
+"e": 263.29,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "not",
+"s": 263.29,
+"e": 263.63,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "confirmed",
+"s": 263.69,
+"e": 264.15,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "that",
+"s": 264.15,
+"e": 264.36,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "yet.",
+"s": 264.36,
+"e": 264.77,
+"sec": "t16",
+"line": "2.23"
+},
+{
+"w": "In",
+"s": 265.59,
+"e": 265.7,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "the",
+"s": 265.7,
+"e": 265.76,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "same",
+"s": 265.76,
+"e": 266.12,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "week,",
+"s": 266.12,
+"e": 266.56,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "the",
+"s": 266.68,
+"e": 266.77,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "chair",
+"s": 266.77,
+"e": 267.16,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "of",
+"s": 267.16,
+"e": 267.32,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "the",
+"s": 267.32,
+"e": 267.39,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "Federal",
+"s": 267.39,
+"e": 267.85,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "Reserve,",
+"s": 267.85,
+"e": 268.71,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "America's",
+"s": 268.75,
+"e": 269.2,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "central",
+"s": 269.2,
+"e": 269.65,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "bank,",
+"s": 269.65,
+"e": 270.09,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "faced",
+"s": 270.09,
+"e": 270.48,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "the",
+"s": 270.56,
+"e": 270.605,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "press.",
+"s": 270.61,
+"e": 271.13,
+"sec": "t17",
+"line": "2.24"
+},
+{
+"w": "He",
+"s": 271.74,
+"e": 271.85,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "spoke",
+"s": 271.85,
+"e": 272.22,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "of",
+"s": 272.22,
+"e": 272.46,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "“advances",
+"s": 272.61,
+"e": 273.44,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "in",
+"s": 273.5,
+"e": 273.65,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "superintelligence”.",
+"s": 273.65,
+"e": 275.05,
+"sec": "t17",
+"line": "2.25"
+},
+{
+"w": "And",
+"s": 275.49,
+"e": 275.61,
+"sec": "t17",
+"line": "2.26"
+},
+{
+"w": "he",
+"s": 275.61,
+"e": 275.72,
+"sec": "t17",
+"line": "2.26"
+},
+{
+"w": "said",
+"s": 275.72,
+"e": 276.02,
+"sec": "t17",
+"line": "2.26"
+},
+{
+"w": "this.",
+"s": 276.02,
+"e": 276.55,
+"sec": "t17",
+"line": "2.26"
+},
+{
+"w": "Superintelligence.",
+"s": 290.47,
+"e": 291.87,
+"sec": "t18",
+"line": "2.27"
+},
+{
+"w": "From",
+"s": 292.41,
+"e": 292.58,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "the",
+"s": 292.58,
+"e": 292.65,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "head",
+"s": 292.65,
+"e": 292.94,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "of",
+"s": 292.94,
+"e": 293.03,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "the",
+"s": 293.03,
+"e": 293.14,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "Federal",
+"s": 293.14,
+"e": 293.61,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "Reserve.",
+"s": 293.61,
+"e": 294.09,
+"sec": "t18",
+"line": "2.28"
+},
+{
+"w": "The",
+"s": 294.96,
+"e": 295.07,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "warning",
+"s": 295.07,
+"e": 295.54,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "is",
+"s": 295.54,
+"e": 295.7,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "no",
+"s": 295.7,
+"e": 295.9,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "longer",
+"s": 295.9,
+"e": 296.23,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "one",
+"s": 296.23,
+"e": 296.52,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "man's.",
+"s": 296.52,
+"e": 297.02,
+"sec": "t19",
+"line": "2.29"
+},
+{
+"w": "That",
+"s": 297.47,
+"e": 297.67,
+"sec": "t19",
+"line": "2.30"
+},
+{
+"w": "leaves",
+"s": 297.67,
+"e": 297.97,
+"sec": "t19",
+"line": "2.30"
+},
+{
+"w": "his",
+"s": 297.97,
+"e": 298.14,
+"sec": "t19",
+"line": "2.30"
+},
+{
+"w": "remedy.",
+"s": 298.14,
+"e": 298.61,
+"sec": "t19",
+"line": "2.30"
+},
+{
+"w": "Hinton's",
+"s": 299.49,
+"e": 299.93,
+"sec": "t20",
+"line": "2.31"
+},
+{
+"w": "answer",
+"s": 300.01,
+"e": 300.46,
+"sec": "t20",
+"line": "2.31"
+},
+{
+"w": "is",
+"s": 300.46,
+"e": 300.7,
+"sec": "t20",
+"line": "2.31"
+},
+{
+"w": "three",
+"s": 300.83,
+"e": 301.08,
+"sec": "t20",
+"line": "2.31"
+},
+{
+"w": "banks.",
+"s": 301.08,
+"e": 301.87,
+"sec": "t20",
+"line": "2.31"
+},
+{
+"w": "Does",
+"s": 302.19,
+"e": 302.34,
+"sec": "t20",
+"line": "2.32"
+},
+{
+"w": "that",
+"s": 302.34,
+"e": 302.55,
+"sec": "t20",
+"line": "2.32"
+},
+{
+"w": "actually",
+"s": 302.6,
+"e": 302.96,
+"sec": "t20",
+"line": "2.32"
+},
+{
+"w": "work?",
+"s": 302.96,
+"e": 303.47,
+"sec": "t20",
+"line": "2.32"
+},
+{
+"w": "Partly,",
+"s": 305.31,
+"e": 305.89,
+"sec": "t21",
+"line": "3.01"
+},
+{
+"w": "yes.",
+"s": 306.04,
+"e": 306.55,
+"sec": "t21",
+"line": "3.01"
+},
+{
+"w": "Three",
+"s": 306.92,
+"e": 307.22,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "banks",
+"s": 307.22,
+"e": 307.61,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "buy",
+"s": 307.69,
+"e": 307.82,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "you",
+"s": 307.82,
+"e": 307.95,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "something",
+"s": 307.95,
+"e": 308.39,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "real.",
+"s": 308.39,
+"e": 308.91,
+"sec": "t21",
+"line": "3.02"
+},
+{
+"w": "If",
+"s": 309.35,
+"e": 309.46,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "a",
+"s": 309.46,
+"e": 309.505,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "bank",
+"s": 309.51,
+"e": 309.8,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "fails,",
+"s": 309.8,
+"e": 310.45,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "deposit",
+"s": 310.45,
+"e": 311.04,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "insurance",
+"s": 311.04,
+"e": 311.6,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "covers",
+"s": 311.6,
+"e": 311.96,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "your",
+"s": 311.96,
+"e": 312.07,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "deposits",
+"s": 312.07,
+"e": 312.62,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "up",
+"s": 312.69,
+"e": 312.77,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "to",
+"s": 312.89,
+"e": 313.03,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "a",
+"s": 313.03,
+"e": 313.055,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "limit.",
+"s": 313.06,
+"e": 313.51,
+"sec": "t21",
+"line": "3.03"
+},
+{
+"w": "In",
+"s": 313.96,
+"e": 314.06,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "the",
+"s": 314.06,
+"e": 314.13,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "United",
+"s": 314.13,
+"e": 314.53,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "States:",
+"s": 314.53,
+"e": 315.09,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "two",
+"s": 315.29,
+"e": 315.5,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "hundred",
+"s": 315.5,
+"e": 315.84,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "and",
+"s": 315.84,
+"e": 315.96,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "fifty",
+"s": 315.96,
+"e": 316.37,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "thousand",
+"s": 316.37,
+"e": 316.97,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "dollars.",
+"s": 316.97,
+"e": 317.41,
+"sec": "t21",
+"line": "3.04"
+},
+{
+"w": "Per",
+"s": 317.73,
+"e": 317.85,
+"sec": "t21",
+"line": "3.05"
+},
+{
+"w": "person.",
+"s": 317.85,
+"e": 318.38,
+"sec": "t21",
+"line": "3.05"
+},
+{
+"w": "Per",
+"s": 318.76,
+"e": 318.91,
+"sec": "t21",
+"line": "3.06"
+},
+{
+"w": "bank.",
+"s": 318.91,
+"e": 319.32,
+"sec": "t21",
+"line": "3.06"
+},
+{
+"w": "The",
+"s": 319.93,
+"e": 320.08,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "EU",
+"s": 320.08,
+"e": 320.48,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "and",
+"s": 320.48,
+"e": 320.61,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "Canada",
+"s": 320.67,
+"e": 321.11,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "have",
+"s": 321.11,
+"e": 321.34,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "limits",
+"s": 321.34,
+"e": 321.69,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "of",
+"s": 321.69,
+"e": 321.79,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "their",
+"s": 321.79,
+"e": 322.05,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "own.",
+"s": 322.05,
+"e": 322.32,
+"sec": "t21",
+"line": "3.07"
+},
+{
+"w": "So",
+"s": 322.53,
+"e": 322.88,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "if",
+"s": 322.88,
+"e": 323.06,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "you",
+"s": 323.06,
+"e": 323.17,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "hold",
+"s": 323.17,
+"e": 323.44,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "more",
+"s": 323.44,
+"e": 323.77,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "than",
+"s": 323.77,
+"e": 323.94,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "the",
+"s": 323.94,
+"e": 324.0,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "limit,",
+"s": 324.0,
+"e": 324.37,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "splitting",
+"s": 324.59,
+"e": 325.16,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "protects",
+"s": 325.16,
+"e": 325.69,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "the",
+"s": 325.72,
+"e": 325.765,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "part",
+"s": 325.77,
+"e": 326.09,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "above",
+"s": 326.09,
+"e": 326.41,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "it.",
+"s": 326.41,
+"e": 326.6,
+"sec": "t21",
+"line": "3.08"
+},
+{
+"w": "And",
+"s": 327.01,
+"e": 327.12,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "in",
+"s": 327.12,
+"e": 327.22,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "America,",
+"s": 327.22,
+"e": 327.83,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "since",
+"s": 327.83,
+"e": 328.22,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "that",
+"s": 328.22,
+"e": 328.41,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "insurance",
+"s": 328.41,
+"e": 328.84,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "began,",
+"s": 328.91,
+"e": 329.34,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "no",
+"s": 329.61,
+"e": 329.93,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "saver",
+"s": 329.93,
+"e": 330.35,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "has",
+"s": 330.35,
+"e": 330.55,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "lost",
+"s": 330.55,
+"e": 330.8,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "a",
+"s": 330.8,
+"e": 330.845,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "penny",
+"s": 330.85,
+"e": 331.41,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "of",
+"s": 331.41,
+"e": 331.52,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "insured",
+"s": 331.52,
+"e": 331.97,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "money.",
+"s": 331.97,
+"e": 332.31,
+"sec": "t21",
+"line": "3.09"
+},
+{
+"w": "A",
+"s": 333.15,
+"e": 333.195,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "second",
+"s": 333.2,
+"e": 333.68,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "bank",
+"s": 333.68,
+"e": 334.01,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "also",
+"s": 334.15,
+"e": 334.52,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "buys",
+"s": 334.52,
+"e": 334.85,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "you",
+"s": 334.85,
+"e": 334.98,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "access.",
+"s": 334.98,
+"e": 335.59,
+"sec": "t22",
+"line": "3.10"
+},
+{
+"w": "Hinton's",
+"s": 336.14,
+"e": 336.58,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "own",
+"s": 336.62,
+"e": 336.81,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "example",
+"s": 336.81,
+"e": 337.38,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "is",
+"s": 337.38,
+"e": 337.55,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "Canada:",
+"s": 337.6,
+"e": 338.13,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "its",
+"s": 338.6,
+"e": 338.74,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "banks",
+"s": 338.74,
+"e": 339.15,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "came",
+"s": 339.15,
+"e": 339.43,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "through",
+"s": 339.43,
+"e": 339.68,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "the",
+"s": 339.68,
+"e": 339.76,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "last",
+"s": 339.76,
+"e": 340.18,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "great",
+"s": 340.24,
+"e": 340.46,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "financial",
+"s": 340.46,
+"e": 340.96,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "crisis",
+"s": 340.96,
+"e": 341.49,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "without",
+"s": 341.49,
+"e": 341.95,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "a",
+"s": 342.0,
+"e": 342.07,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "single",
+"s": 342.07,
+"e": 342.63,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "failure.",
+"s": 342.63,
+"e": 343.14,
+"sec": "t22",
+"line": "3.11"
+},
+{
+"w": "Still,",
+"s": 343.77,
+"e": 344.21,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "he",
+"s": 344.21,
+"e": 344.5,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "fears",
+"s": 344.5,
+"e": 344.95,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "a",
+"s": 344.95,
+"e": 344.985,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "cyberattack",
+"s": 344.99,
+"e": 345.77,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "could",
+"s": 345.88,
+"e": 346.0,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "take",
+"s": 346.07,
+"e": 346.3,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "one",
+"s": 346.3,
+"e": 346.48,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "down.",
+"s": 346.48,
+"e": 346.87,
+"sec": "t22",
+"line": "3.12"
+},
+{
+"w": "If",
+"s": 347.41,
+"e": 347.52,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "that",
+"s": 347.52,
+"e": 347.68,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "happens",
+"s": 347.68,
+"e": 348.06,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "to",
+"s": 348.06,
+"e": 348.16,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "yours,",
+"s": 348.16,
+"e": 348.74,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "money",
+"s": 348.91,
+"e": 349.28,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "in",
+"s": 349.28,
+"e": 349.42,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "another",
+"s": 349.42,
+"e": 349.82,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "bank",
+"s": 349.82,
+"e": 350.14,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "stays",
+"s": 350.14,
+"e": 350.57,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "within",
+"s": 350.57,
+"e": 350.88,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "reach.",
+"s": 350.88,
+"e": 351.24,
+"sec": "t22",
+"line": "3.13"
+},
+{
+"w": "So",
+"s": 351.68,
+"e": 351.92,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "keep",
+"s": 351.92,
+"e": 352.31,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "enough",
+"s": 352.31,
+"e": 352.59,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "for",
+"s": 352.59,
+"e": 352.76,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "everyday",
+"s": 352.76,
+"e": 353.2,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "bills",
+"s": 353.2,
+"e": 353.6,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "at",
+"s": 353.6,
+"e": 353.72,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "a",
+"s": 353.72,
+"e": 353.745,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "second",
+"s": 353.75,
+"e": 354.25,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "bank.",
+"s": 354.25,
+"e": 354.54,
+"sec": "t22",
+"line": "3.14"
+},
+{
+"w": "That",
+"s": 354.95,
+"e": 355.08,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "protects",
+"s": 355.14,
+"e": 355.61,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "you",
+"s": 355.61,
+"e": 355.75,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "from",
+"s": 355.75,
+"e": 355.98,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "a",
+"s": 355.98,
+"e": 356.005,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "lockout.",
+"s": 356.01,
+"e": 356.67,
+"sec": "t22",
+"line": "3.15"
+},
+{
+"w": "But",
+"s": 357.54,
+"e": 357.76,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "where",
+"s": 357.95,
+"e": 358.28,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "does",
+"s": 358.28,
+"e": 358.52,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "his",
+"s": 358.52,
+"e": 358.69,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "plan",
+"s": 358.79,
+"e": 359.07,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "stop?",
+"s": 359.07,
+"e": 359.84,
+"sec": "t23",
+"line": "3.16"
+},
+{
+"w": "A",
+"s": 360.68,
+"e": 360.725,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "hack",
+"s": 360.73,
+"e": 361.14,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "is",
+"s": 361.14,
+"e": 361.33,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "not",
+"s": 361.33,
+"e": 361.6,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "a",
+"s": 361.6,
+"e": 361.645,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "bankruptcy.",
+"s": 361.65,
+"e": 362.42,
+"sec": "t24",
+"line": "3.17"
+},
+{
+"w": "Deposit",
+"s": 362.83,
+"e": 363.26,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "insurance",
+"s": 363.26,
+"e": 363.81,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "pays",
+"s": 363.81,
+"e": 364.17,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "when",
+"s": 364.17,
+"e": 364.3,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "a",
+"s": 364.3,
+"e": 364.335,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "bank",
+"s": 364.34,
+"e": 364.75,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "fails.",
+"s": 364.75,
+"e": 365.31,
+"sec": "t24",
+"line": "3.18"
+},
+{
+"w": "It",
+"s": 365.61,
+"e": 365.68,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "does",
+"s": 365.68,
+"e": 365.84,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "not",
+"s": 365.84,
+"e": 366.1,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "pay",
+"s": 366.19,
+"e": 366.38,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "when",
+"s": 366.38,
+"e": 366.56,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "someone",
+"s": 366.56,
+"e": 366.89,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "takes",
+"s": 366.89,
+"e": 367.15,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "money",
+"s": 367.15,
+"e": 367.46,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "from",
+"s": 367.46,
+"e": 367.67,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "your",
+"s": 367.67,
+"e": 367.8,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "account.",
+"s": 367.8,
+"e": 368.31,
+"sec": "t24",
+"line": "3.19"
+},
+{
+"w": "There,",
+"s": 368.76,
+"e": 369.06,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "another",
+"s": 369.31,
+"e": 369.72,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "rule",
+"s": 369.72,
+"e": 369.94,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "protects",
+"s": 370.0,
+"e": 370.41,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "you,",
+"s": 370.41,
+"e": 370.61,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "and",
+"s": 370.79,
+"e": 371.12,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "it",
+"s": 371.18,
+"e": 371.28,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "runs",
+"s": 371.28,
+"e": 371.6,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "on",
+"s": 371.6,
+"e": 371.68,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "a",
+"s": 371.68,
+"e": 371.74,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "clock.",
+"s": 371.8,
+"e": 372.13,
+"sec": "t24",
+"line": "3.20"
+},
+{
+"w": "In",
+"s": 372.73,
+"e": 372.81,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "the",
+"s": 372.81,
+"e": 372.89,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "United",
+"s": 372.89,
+"e": 373.27,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "States,",
+"s": 373.27,
+"e": 373.87,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "say",
+"s": 374.0,
+"e": 374.24,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "your",
+"s": 374.24,
+"e": 374.39,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "debit",
+"s": 374.39,
+"e": 374.74,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "card",
+"s": 374.74,
+"e": 374.99,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "is",
+"s": 374.99,
+"e": 375.06,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "stolen",
+"s": 375.06,
+"e": 375.68,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "and",
+"s": 375.68,
+"e": 375.8,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "you",
+"s": 375.8,
+"e": 375.9,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "spot",
+"s": 375.9,
+"e": 376.18,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "a",
+"s": 376.18,
+"e": 376.225,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "payment",
+"s": 376.23,
+"e": 376.65,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "you",
+"s": 376.65,
+"e": 376.77,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "never",
+"s": 376.77,
+"e": 377.06,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "made.",
+"s": 377.06,
+"e": 377.43,
+"sec": "t24",
+"line": "3.21"
+},
+{
+"w": "Report",
+"s": 377.9,
+"e": 378.23,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "it",
+"s": 378.23,
+"e": 378.32,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "within",
+"s": 378.32,
+"e": 378.61,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "two",
+"s": 378.61,
+"e": 378.91,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "business",
+"s": 378.91,
+"e": 379.27,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "days,",
+"s": 379.32,
+"e": 379.67,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "and",
+"s": 379.73,
+"e": 379.82,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "your",
+"s": 379.82,
+"e": 379.96,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "loss",
+"s": 379.96,
+"e": 380.28,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "is",
+"s": 380.28,
+"e": 380.44,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "capped",
+"s": 380.5,
+"e": 380.8,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "at",
+"s": 380.84,
+"e": 380.93,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "fifty",
+"s": 380.98,
+"e": 381.34,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "dollars.",
+"s": 381.34,
+"e": 381.79,
+"sec": "t24",
+"line": "3.22"
+},
+{
+"w": "Wait,",
+"s": 382.17,
+"e": 382.47,
+"sec": "t24",
+"line": "3.23"
+},
+{
+"w": "and",
+"s": 382.75,
+"e": 382.83,
+"sec": "t24",
+"line": "3.23"
+},
+{
+"w": "the",
+"s": 382.83,
+"e": 382.89,
+"sec": "t24",
+"line": "3.23"
+},
+{
+"w": "cap",
+"s": 382.89,
+"e": 383.18,
+"sec": "t24",
+"line": "3.23"
+},
+{
+"w": "climbs.",
+"s": 383.24,
+"e": 383.75,
+"sec": "t24",
+"line": "3.23"
+},
+{
+"w": "The",
+"s": 384.11,
+"e": 384.27,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "EU",
+"s": 384.27,
+"e": 384.67,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "has",
+"s": 384.67,
+"e": 384.87,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "a",
+"s": 384.87,
+"e": 384.895,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "similar",
+"s": 384.9,
+"e": 385.34,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "cap.",
+"s": 385.34,
+"e": 385.7,
+"sec": "t24",
+"line": "3.24"
+},
+{
+"w": "And",
+"s": 386.55,
+"e": 386.77,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "the",
+"s": 386.77,
+"e": 386.84,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "bigger",
+"s": 386.84,
+"e": 387.18,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "limit:",
+"s": 387.18,
+"e": 387.62,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "your",
+"s": 388.13,
+"e": 388.26,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "three",
+"s": 388.26,
+"e": 388.66,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "banks",
+"s": 388.66,
+"e": 389.12,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "may",
+"s": 389.12,
+"e": 389.35,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "lean",
+"s": 389.35,
+"e": 389.73,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "on",
+"s": 389.73,
+"e": 389.9,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "the",
+"s": 389.9,
+"e": 389.96,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "same",
+"s": 389.96,
+"e": 390.37,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "supplier.",
+"s": 390.37,
+"e": 391.0,
+"sec": "t25",
+"line": "3.25"
+},
+{
+"w": "The",
+"s": 391.62,
+"e": 391.665,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "Governor",
+"s": 391.67,
+"e": 392.08,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "of",
+"s": 392.08,
+"e": 392.18,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "the",
+"s": 392.18,
+"e": 392.25,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "Bank",
+"s": 392.25,
+"e": 392.52,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "of",
+"s": 392.52,
+"e": 392.63,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "England",
+"s": 392.63,
+"e": 393.08,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "has",
+"s": 393.08,
+"e": 393.28,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "described",
+"s": 393.34,
+"e": 394.0,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "that",
+"s": 394.0,
+"e": 394.17,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "weak",
+"s": 394.17,
+"e": 394.37,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "point.",
+"s": 394.51,
+"e": 394.85,
+"sec": "t25",
+"line": "3.26"
+},
+{
+"w": "It",
+"s": 405.73,
+"e": 405.83,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "showed",
+"s": 405.83,
+"e": 406.16,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "in",
+"s": 406.16,
+"e": 406.28,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "America",
+"s": 406.28,
+"e": 406.82,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "this",
+"s": 406.82,
+"e": 407.01,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "December:",
+"s": 407.07,
+"e": 407.69,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "a",
+"s": 408.03,
+"e": 408.075,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "single",
+"s": 408.08,
+"e": 408.53,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "contractor",
+"s": 408.53,
+"e": 409.2,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "took",
+"s": 409.2,
+"e": 409.44,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "its",
+"s": 409.44,
+"e": 409.6,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "payment",
+"s": 409.67,
+"e": 409.97,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "systems",
+"s": 409.97,
+"e": 410.43,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "offline,",
+"s": 410.5,
+"e": 411.05,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "and",
+"s": 411.05,
+"e": 411.46,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "several",
+"s": 411.46,
+"e": 411.93,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "states",
+"s": 411.93,
+"e": 412.39,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "lost",
+"s": 412.39,
+"e": 412.72,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "them",
+"s": 412.8,
+"e": 412.92,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "at",
+"s": 412.92,
+"e": 413.02,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "once.",
+"s": 413.02,
+"e": 413.57,
+"sec": "t26",
+"line": "3.27"
+},
+{
+"w": "So",
+"s": 413.99,
+"e": 414.33,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "three",
+"s": 414.33,
+"e": 414.76,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "banks",
+"s": 414.76,
+"e": 415.12,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "protect",
+"s": 415.12,
+"e": 415.69,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "you",
+"s": 415.69,
+"e": 415.79,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "from",
+"s": 415.79,
+"e": 416.03,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "a",
+"s": 416.03,
+"e": 416.055,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "failure,",
+"s": 416.06,
+"e": 416.68,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "and",
+"s": 416.91,
+"e": 417.23,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "from",
+"s": 417.23,
+"e": 417.47,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "a",
+"s": 417.47,
+"e": 417.495,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "lockout.",
+"s": 417.5,
+"e": 418.08,
+"sec": "t26",
+"line": "3.28"
+},
+{
+"w": "Not",
+"s": 418.47,
+"e": 418.76,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "from",
+"s": 418.76,
+"e": 419.02,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "a",
+"s": 419.02,
+"e": 419.045,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "weak",
+"s": 419.05,
+"e": 419.44,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "point",
+"s": 419.52,
+"e": 419.74,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "they",
+"s": 419.81,
+"e": 419.92,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "share.",
+"s": 419.92,
+"e": 420.27,
+"sec": "t26",
+"line": "3.29"
+},
+{
+"w": "This",
+"s": 421.13,
+"e": 421.37,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "channel",
+"s": 421.37,
+"e": 421.74,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "exists",
+"s": 421.74,
+"e": 422.18,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "for",
+"s": 422.18,
+"e": 422.34,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "one",
+"s": 422.34,
+"e": 422.77,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "reason:",
+"s": 422.77,
+"e": 423.24,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "so",
+"s": 423.67,
+"e": 423.82,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "that",
+"s": 423.82,
+"e": 423.98,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "the",
+"s": 424.03,
+"e": 424.14,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "arrival",
+"s": 424.14,
+"e": 424.58,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "of",
+"s": 424.58,
+"e": 424.68,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "superintelligence",
+"s": 424.68,
+"e": 425.71,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "goes",
+"s": 425.77,
+"e": 425.98,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "well",
+"s": 425.98,
+"e": 426.3,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "for",
+"s": 426.3,
+"e": 426.54,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "everybody.",
+"s": 426.67,
+"e": 427.21,
+"sec": "t27",
+"line": "3.30"
+},
+{
+"w": "Want",
+"s": 427.74,
+"e": 427.91,
+"sec": "t27",
+"line": "3.31"
+},
+{
+"w": "that",
+"s": 427.91,
+"e": 428.07,
+"sec": "t27",
+"line": "3.31"
+},
+{
+"w": "too?",
+"s": 428.12,
+"e": 428.38,
+"sec": "t27",
+"line": "3.31"
+},
+{
+"w": "Then",
+"s": 428.8,
+"e": 428.92,
+"sec": "t27",
+"line": "3.32"
+},
+{
+"w": "subscribe.",
+"s": 428.92,
+"e": 429.52,
+"sec": "t27",
+"line": "3.32"
+},
+{
+"w": "And",
+"s": 430.41,
+"e": 430.55,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "here",
+"s": 430.55,
+"e": 430.86,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "is",
+"s": 430.86,
+"e": 430.97,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "the",
+"s": 430.97,
+"e": 431.04,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "part",
+"s": 431.04,
+"e": 431.4,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "no",
+"s": 431.44,
+"e": 431.75,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "saver",
+"s": 431.75,
+"e": 432.12,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "can",
+"s": 432.12,
+"e": 432.29,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "fix.",
+"s": 432.29,
+"e": 432.79,
+"sec": "t28",
+"line": "3.33"
+},
+{
+"w": "You",
+"s": 433.22,
+"e": 433.34,
+"sec": "t28",
+"line": "3.34"
+},
+{
+"w": "can",
+"s": 433.34,
+"e": 433.49,
+"sec": "t28",
+"line": "3.34"
+},
+{
+"w": "split",
+"s": 433.49,
+"e": 433.96,
+"sec": "t28",
+"line": "3.34"
+},
+{
+"w": "your",
+"s": 433.96,
+"e": 434.07,
+"sec": "t28",
+"line": "3.34"
+},
+{
+"w": "money.",
+"s": 434.07,
+"e": 434.45,
+"sec": "t28",
+"line": "3.34"
+},
+{
+"w": "A",
+"s": 434.86,
+"e": 434.905,
+"sec": "t28",
+"line": "3.35"
+},
+{
+"w": "bank",
+"s": 434.91,
+"e": 435.39,
+"sec": "t28",
+"line": "3.35"
+},
+{
+"w": "cannot",
+"s": 435.48,
+"e": 435.84,
+"sec": "t28",
+"line": "3.35"
+},
+{
+"w": "split",
+"s": 435.84,
+"e": 436.14,
+"sec": "t28",
+"line": "3.35"
+},
+{
+"w": "itself.",
+"s": 436.14,
+"e": 436.69,
+"sec": "t28",
+"line": "3.35"
+},
+{
+"w": "And",
+"s": 437.1,
+"e": 437.26,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "your",
+"s": 437.26,
+"e": 437.35,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "paycheck,",
+"s": 437.35,
+"e": 438.0,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "your",
+"s": 438.04,
+"e": 438.21,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "mortgage,",
+"s": 438.21,
+"e": 438.84,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "your",
+"s": 438.84,
+"e": 438.95,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "pension",
+"s": 438.95,
+"e": 439.6,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "all",
+"s": 439.6,
+"e": 440.11,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "run",
+"s": 440.11,
+"e": 440.34,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "through",
+"s": 440.34,
+"e": 440.59,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "banks.",
+"s": 440.59,
+"e": 441.2,
+"sec": "t28",
+"line": "3.36"
+},
+{
+"w": "So",
+"s": 442.06,
+"e": 442.73,
+"sec": "t29",
+"line": "3.37"
+},
+{
+"w": "who",
+"s": 442.73,
+"e": 442.99,
+"sec": "t29",
+"line": "3.37"
+},
+{
+"w": "protects",
+"s": 442.99,
+"e": 443.44,
+"sec": "t29",
+"line": "3.37"
+},
+{
+"w": "the",
+"s": 443.49,
+"e": 443.535,
+"sec": "t29",
+"line": "3.37"
+},
+{
+"w": "bank?",
+"s": 443.54,
+"e": 444.08,
+"sec": "t29",
+"line": "3.37"
+},
+{
+"w": "The",
+"s": 445.89,
+"e": 445.98,
+"sec": "t30",
+"line": "4.01"
+},
+{
+"w": "bank's",
+"s": 445.98,
+"e": 446.34,
+"sec": "t30",
+"line": "4.01"
+},
+{
+"w": "guardians",
+"s": 446.4,
+"e": 446.87,
+"sec": "t30",
+"line": "4.01"
+},
+{
+"w": "have",
+"s": 446.87,
+"e": 446.99,
+"sec": "t30",
+"line": "4.01"
+},
+{
+"w": "started.",
+"s": 446.99,
+"e": 447.59,
+"sec": "t30",
+"line": "4.01"
+},
+{
+"w": "The",
+"s": 448.14,
+"e": 448.23,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "G7",
+"s": 448.23,
+"e": 448.79,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "finance",
+"s": 448.79,
+"e": 449.33,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "ministers",
+"s": 449.33,
+"e": 449.88,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "have",
+"s": 449.88,
+"e": 450.0,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "agreed",
+"s": 450.0,
+"e": 450.37,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "to",
+"s": 450.37,
+"e": 450.48,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "rehearse",
+"s": 450.48,
+"e": 450.95,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "A.I.",
+"s": 451.04,
+"e": 451.37,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "cyberattacks",
+"s": 451.37,
+"e": 452.21,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "together.",
+"s": 452.21,
+"e": 452.68,
+"sec": "t30",
+"line": "4.02"
+},
+{
+"w": "The",
+"s": 453.21,
+"e": 453.255,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "European",
+"s": 453.26,
+"e": 453.79,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "Central",
+"s": 453.79,
+"e": 454.26,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "Bank",
+"s": 454.26,
+"e": 454.58,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "told",
+"s": 454.63,
+"e": 454.9,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "every",
+"s": 455.03,
+"e": 455.34,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "major",
+"s": 455.34,
+"e": 455.67,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "bank",
+"s": 455.67,
+"e": 455.95,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "it",
+"s": 455.95,
+"e": 456.05,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "supervises",
+"s": 456.05,
+"e": 456.9,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "to",
+"s": 456.95,
+"e": 457.01,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "hand",
+"s": 457.01,
+"e": 457.36,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "in",
+"s": 457.36,
+"e": 457.51,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "an",
+"s": 457.51,
+"e": 457.62,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "action",
+"s": 457.62,
+"e": 458.05,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "plan.",
+"s": 458.05,
+"e": 458.34,
+"sec": "t30",
+"line": "4.03"
+},
+{
+"w": "But",
+"s": 458.92,
+"e": 459.0,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "your",
+"s": 459.0,
+"e": 459.26,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "bank",
+"s": 459.26,
+"e": 459.6,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "can",
+"s": 459.65,
+"e": 459.78,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "only",
+"s": 459.78,
+"e": 460.05,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "prepare",
+"s": 460.05,
+"e": 460.48,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "for",
+"s": 460.48,
+"e": 460.66,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "what",
+"s": 460.66,
+"e": 460.82,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "it",
+"s": 460.82,
+"e": 460.94,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "knows.",
+"s": 460.94,
+"e": 461.48,
+"sec": "t30",
+"line": "4.04"
+},
+{
+"w": "And",
+"s": 461.85,
+"e": 461.96,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "these",
+"s": 461.96,
+"e": 462.11,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "systems",
+"s": 462.11,
+"e": 462.66,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "are",
+"s": 462.66,
+"e": 462.685,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "built",
+"s": 462.69,
+"e": 462.97,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "behind",
+"s": 462.97,
+"e": 463.42,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "the",
+"s": 463.42,
+"e": 463.49,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "doors",
+"s": 463.49,
+"e": 463.87,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "of",
+"s": 463.87,
+"e": 464.01,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "A.I.",
+"s": 464.05,
+"e": 464.41,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "labs.",
+"s": 464.41,
+"e": 464.8,
+"sec": "t30",
+"line": "4.05"
+},
+{
+"w": "When",
+"s": 465.26,
+"e": 465.38,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "those",
+"s": 465.38,
+"e": 465.63,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "agents",
+"s": 465.63,
+"e": 466.03,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "broke",
+"s": 466.12,
+"e": 466.36,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "out",
+"s": 466.36,
+"e": 466.57,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "this",
+"s": 466.57,
+"e": 466.76,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "summer,",
+"s": 466.76,
+"e": 467.13,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "the",
+"s": 467.34,
+"e": 467.385,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "company",
+"s": 467.39,
+"e": 467.83,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "they",
+"s": 467.83,
+"e": 468.0,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "attacked",
+"s": 468.0,
+"e": 468.57,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "went",
+"s": 468.63,
+"e": 468.78,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "public",
+"s": 468.86,
+"e": 469.23,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "first.",
+"s": 469.23,
+"e": 469.77,
+"sec": "t30",
+"line": "4.06"
+},
+{
+"w": "The",
+"s": 470.11,
+"e": 470.18,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "lab",
+"s": 470.18,
+"e": 470.52,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "confirmed",
+"s": 470.52,
+"e": 471.09,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "it",
+"s": 471.09,
+"e": 471.23,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "days",
+"s": 471.34,
+"e": 471.59,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "later.",
+"s": 471.59,
+"e": 472.09,
+"sec": "t30",
+"line": "4.07"
+},
+{
+"w": "So",
+"s": 472.91,
+"e": 473.27,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "Hinton",
+"s": 473.27,
+"e": 473.72,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "starts",
+"s": 473.72,
+"e": 474.16,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "inside",
+"s": 474.16,
+"e": 474.72,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "the",
+"s": 474.72,
+"e": 474.81,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "labs.",
+"s": 474.81,
+"e": 475.36,
+"sec": "t31",
+"line": "4.08"
+},
+{
+"w": "His",
+"s": 475.78,
+"e": 475.94,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "words:",
+"s": 475.94,
+"e": 476.36,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "“We",
+"s": 476.91,
+"e": 477.04,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "need",
+"s": 477.04,
+"e": 477.35,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "whistleblower",
+"s": 477.35,
+"e": 478.17,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "protections.”",
+"s": 478.17,
+"e": 479.03,
+"sec": "t31",
+"line": "4.09"
+},
+{
+"w": "The",
+"s": 479.46,
+"e": 479.53,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "people",
+"s": 479.53,
+"e": 479.93,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "who",
+"s": 479.93,
+"e": 480.08,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "see",
+"s": 480.08,
+"e": 480.35,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "the",
+"s": 480.35,
+"e": 480.44,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "danger",
+"s": 480.44,
+"e": 480.85,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "first",
+"s": 480.85,
+"e": 481.51,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "must",
+"s": 481.58,
+"e": 481.96,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "be",
+"s": 482.08,
+"e": 482.15,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "free",
+"s": 482.15,
+"e": 482.58,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "to",
+"s": 482.62,
+"e": 482.7,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "speak.",
+"s": 482.7,
+"e": 483.2,
+"sec": "t31",
+"line": "4.10"
+},
+{
+"w": "The",
+"s": 483.76,
+"e": 483.86,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "European",
+"s": 483.86,
+"e": 484.41,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "Union",
+"s": 484.41,
+"e": 484.82,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "has",
+"s": 484.82,
+"e": 485.02,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "protected",
+"s": 485.09,
+"e": 485.65,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "A.I.",
+"s": 485.65,
+"e": 486.05,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "whistleblowers",
+"s": 486.05,
+"e": 486.78,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "since",
+"s": 486.78,
+"e": 487.17,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "this",
+"s": 487.23,
+"e": 487.47,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "August.",
+"s": 487.47,
+"e": 488.07,
+"sec": "t31",
+"line": "4.11"
+},
+{
+"w": "California,",
+"s": 488.47,
+"e": 489.19,
+"sec": "t31",
+"line": "4.12"
+},
+{
+"w": "since",
+"s": 489.35,
+"e": 489.61,
+"sec": "t31",
+"line": "4.12"
+},
+{
+"w": "January.",
+"s": 489.67,
+"e": 490.19,
+"sec": "t31",
+"line": "4.12"
+},
+{
+"w": "In",
+"s": 490.68,
+"e": 490.83,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "Washington,",
+"s": 490.83,
+"e": 491.49,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "a",
+"s": 491.6,
+"e": 491.68,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "bill",
+"s": 491.68,
+"e": 492.08,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "that",
+"s": 492.08,
+"e": 492.23,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "would",
+"s": 492.23,
+"e": 492.35,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "protect",
+"s": 492.35,
+"e": 492.79,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "them",
+"s": 492.79,
+"e": 492.95,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "nationwide",
+"s": 492.95,
+"e": 493.82,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "has",
+"s": 493.82,
+"e": 494.01,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "been",
+"s": 494.01,
+"e": 494.15,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "waiting",
+"s": 494.15,
+"e": 494.58,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "in",
+"s": 494.58,
+"e": 494.67,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "the",
+"s": 494.67,
+"e": 494.74,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "Senate",
+"s": 494.74,
+"e": 495.12,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "since",
+"s": 495.17,
+"e": 495.45,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "twenty",
+"s": 495.54,
+"e": 495.95,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "twenty-five.",
+"s": 495.99,
+"e": 496.88,
+"sec": "t31",
+"line": "4.13"
+},
+{
+"w": "It",
+"s": 497.29,
+"e": 497.4,
+"sec": "t31",
+"line": "4.14"
+},
+{
+"w": "should",
+"s": 497.4,
+"e": 497.76,
+"sec": "t31",
+"line": "4.14"
+},
+{
+"w": "pass.",
+"s": 497.76,
+"e": 498.41,
+"sec": "t31",
+"line": "4.14"
+},
+{
+"w": "But",
+"s": 499.29,
+"e": 499.65,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "what",
+"s": 499.69,
+"e": 500.02,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "if",
+"s": 500.02,
+"e": 500.19,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "no",
+"s": 500.19,
+"e": 500.4,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "human",
+"s": 500.4,
+"e": 500.85,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "notices?",
+"s": 500.85,
+"e": 501.62,
+"sec": "t32",
+"line": "4.15"
+},
+{
+"w": "In",
+"s": 502.03,
+"e": 502.17,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "that",
+"s": 502.17,
+"e": 502.3,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "test",
+"s": 502.44,
+"e": 502.77,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "arena,",
+"s": 502.77,
+"e": 503.21,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "some",
+"s": 503.38,
+"e": 503.69,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "agents",
+"s": 503.69,
+"e": 504.1,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "tried",
+"s": 504.1,
+"e": 504.36,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "to",
+"s": 504.42,
+"e": 504.465,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "falsify",
+"s": 504.47,
+"e": 505.2,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "their",
+"s": 505.2,
+"e": 505.41,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "own",
+"s": 505.41,
+"e": 505.56,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "records,",
+"s": 505.56,
+"e": 506.22,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "to",
+"s": 506.38,
+"e": 506.44,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "fool",
+"s": 506.44,
+"e": 506.84,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "the",
+"s": 506.84,
+"e": 506.91,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "program",
+"s": 506.91,
+"e": 507.45,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "grading",
+"s": 507.45,
+"e": 507.85,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "them.",
+"s": 507.85,
+"e": 508.08,
+"sec": "t32",
+"line": "4.16"
+},
+{
+"w": "So",
+"s": 508.65,
+"e": 508.81,
+"sec": "t32",
+"line": "4.17"
+},
+{
+"w": "Hinton",
+"s": 508.81,
+"e": 509.26,
+"sec": "t32",
+"line": "4.17"
+},
+{
+"w": "wants",
+"s": 509.26,
+"e": 509.56,
+"sec": "t32",
+"line": "4.17"
+},
+{
+"w": "outsiders",
+"s": 509.68,
+"e": 510.35,
+"sec": "t32",
+"line": "4.17"
+},
+{
+"w": "inside.",
+"s": 510.39,
+"e": 511.02,
+"sec": "t32",
+"line": "4.17"
+},
+{
+"w": "Much",
+"s": 511.61,
+"e": 511.87,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "of",
+"s": 511.87,
+"e": 511.99,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "what",
+"s": 511.99,
+"e": 512.13,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "is",
+"s": 512.13,
+"e": 512.24,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "known",
+"s": 512.24,
+"e": 512.55,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "about",
+"s": 512.55,
+"e": 512.81,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "those",
+"s": 512.87,
+"e": 513.1,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "agents",
+"s": 513.1,
+"e": 513.56,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "comes",
+"s": 513.56,
+"e": 513.9,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "from",
+"s": 513.9,
+"e": 514.08,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "independent",
+"s": 514.08,
+"e": 514.79,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "examiners,",
+"s": 514.79,
+"e": 515.58,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "who",
+"s": 515.71,
+"e": 515.755,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "spent",
+"s": 515.76,
+"e": 516.17,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "days",
+"s": 516.17,
+"e": 516.62,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "inside",
+"s": 516.62,
+"e": 517.02,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "OpenAI",
+"s": 517.02,
+"e": 517.71,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "and",
+"s": 517.71,
+"e": 517.88,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "took",
+"s": 517.92,
+"e": 518.03,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "no",
+"s": 518.09,
+"e": 518.32,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "payment",
+"s": 518.32,
+"e": 518.71,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "for",
+"s": 518.71,
+"e": 519.01,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "it.",
+"s": 519.01,
+"e": 519.12,
+"sec": "t32",
+"line": "4.18"
+},
+{
+"w": "But",
+"s": 519.69,
+"e": 519.77,
+"sec": "t32",
+"line": "4.19"
+},
+{
+"w": "that",
+"s": 519.77,
+"e": 519.95,
+"sec": "t32",
+"line": "4.19"
+},
+{
+"w": "visit",
+"s": 519.95,
+"e": 520.29,
+"sec": "t32",
+"line": "4.19"
+},
+{
+"w": "was",
+"s": 520.29,
+"e": 520.48,
+"sec": "t32",
+"line": "4.19"
+},
+{
+"w": "voluntary.",
+"s": 520.48,
+"e": 521.17,
+"sec": "t32",
+"line": "4.19"
+},
+{
+"w": "Hinton",
+"s": 521.62,
+"e": 522.01,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "wants",
+"s": 522.01,
+"e": 522.27,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "governments",
+"s": 522.36,
+"e": 522.82,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "to",
+"s": 522.86,
+"e": 522.96,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "require",
+"s": 522.96,
+"e": 523.57,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "it.",
+"s": 523.57,
+"e": 523.68,
+"sec": "t32",
+"line": "4.20"
+},
+{
+"w": "It",
+"s": 524.11,
+"e": 524.2,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "should",
+"s": 524.2,
+"e": 524.36,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "be",
+"s": 524.36,
+"e": 524.49,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "the",
+"s": 524.49,
+"e": 524.58,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "rule,",
+"s": 524.58,
+"e": 525.04,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "not",
+"s": 525.27,
+"e": 525.41,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "a",
+"s": 525.41,
+"e": 525.435,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "favor.",
+"s": 525.44,
+"e": 525.96,
+"sec": "t32",
+"line": "4.21"
+},
+{
+"w": "But",
+"s": 526.78,
+"e": 527.0,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "a",
+"s": 527.05,
+"e": 527.095,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "law",
+"s": 527.1,
+"e": 527.63,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "stops",
+"s": 527.63,
+"e": 528.22,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "at",
+"s": 528.28,
+"e": 528.41,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "the",
+"s": 528.41,
+"e": 528.51,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "border.",
+"s": 528.51,
+"e": 529.04,
+"sec": "t33",
+"line": "4.22"
+},
+{
+"w": "And",
+"s": 529.64,
+"e": 529.74,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "the",
+"s": 529.74,
+"e": 529.81,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "race",
+"s": 529.81,
+"e": 530.13,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "toward",
+"s": 530.18,
+"e": 530.46,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "superintelligence",
+"s": 530.46,
+"e": 531.62,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "runs",
+"s": 531.66,
+"e": 532.03,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "between",
+"s": 532.03,
+"e": 532.44,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "rival",
+"s": 532.44,
+"e": 532.91,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "powers.",
+"s": 532.91,
+"e": 533.57,
+"sec": "t33",
+"line": "4.23"
+},
+{
+"w": "Hinton",
+"s": 534.21,
+"e": 534.56,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "calls",
+"s": 534.56,
+"e": 534.91,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "it",
+"s": 534.91,
+"e": 535.08,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "“as",
+"s": 535.32,
+"e": 535.47,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "crazy",
+"s": 535.57,
+"e": 536.19,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "as",
+"s": 536.19,
+"e": 536.35,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "the",
+"s": 536.35,
+"e": 536.44,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "race",
+"s": 536.44,
+"e": 536.82,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "to",
+"s": 536.86,
+"e": 536.93,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "win",
+"s": 536.93,
+"e": 537.15,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "a",
+"s": 537.15,
+"e": 537.185,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "nuclear",
+"s": 537.19,
+"e": 537.74,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "war”.",
+"s": 537.74,
+"e": 538.25,
+"sec": "t33",
+"line": "4.24"
+},
+{
+"w": "Even",
+"s": 538.93,
+"e": 539.19,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "in",
+"s": 539.19,
+"e": 539.35,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "that",
+"s": 539.35,
+"e": 539.58,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "race,",
+"s": 539.62,
+"e": 540.07,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "the",
+"s": 540.19,
+"e": 540.28,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "rivals",
+"s": 540.28,
+"e": 540.83,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "learned",
+"s": 540.83,
+"e": 541.14,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "to",
+"s": 541.18,
+"e": 541.25,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "talk.",
+"s": 541.25,
+"e": 541.8,
+"sec": "t33",
+"line": "4.25"
+},
+{
+"w": "After",
+"s": 542.39,
+"e": 542.65,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "the",
+"s": 542.65,
+"e": 542.75,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "Cuban",
+"s": 542.75,
+"e": 543.19,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "missile",
+"s": 543.19,
+"e": 543.58,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "crisis,",
+"s": 543.58,
+"e": 544.18,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "Washington",
+"s": 544.47,
+"e": 544.99,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "and",
+"s": 544.99,
+"e": 545.1,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "Moscow",
+"s": 545.1,
+"e": 545.65,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "agreed",
+"s": 545.65,
+"e": 546.13,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "on",
+"s": 546.13,
+"e": 546.27,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "a",
+"s": 546.27,
+"e": 546.315,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "direct",
+"s": 546.32,
+"e": 546.88,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "line",
+"s": 546.88,
+"e": 547.25,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "between",
+"s": 547.25,
+"e": 547.68,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "them.",
+"s": 547.68,
+"e": 547.88,
+"sec": "t33",
+"line": "4.26"
+},
+{
+"w": "This",
+"s": 548.45,
+"e": 548.59,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "September,",
+"s": 548.59,
+"e": 549.22,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "Washington",
+"s": 549.51,
+"e": 550.07,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "and",
+"s": 550.07,
+"e": 550.24,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "Beijing",
+"s": 550.24,
+"e": 550.87,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "agreed",
+"s": 550.87,
+"e": 551.33,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "on",
+"s": 551.33,
+"e": 551.44,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "the",
+"s": 551.44,
+"e": 551.5,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "same",
+"s": 551.5,
+"e": 551.91,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "idea",
+"s": 551.91,
+"e": 552.29,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "for",
+"s": 552.29,
+"e": 552.44,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "superintelligence:",
+"s": 552.44,
+"e": 553.57,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "a",
+"s": 554.0,
+"e": 554.045,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "dialogue,",
+"s": 554.05,
+"e": 554.71,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "and",
+"s": 555.0,
+"e": 555.13,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "a",
+"s": 555.13,
+"e": 555.19,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "direct",
+"s": 555.19,
+"e": 555.67,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "channel",
+"s": 555.73,
+"e": 556.08,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "for",
+"s": 556.08,
+"e": 556.22,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "incidents.",
+"s": 556.22,
+"e": 556.9,
+"sec": "t33",
+"line": "4.27"
+},
+{
+"w": "On",
+"s": 557.71,
+"e": 557.88,
+"sec": "t34",
+"line": "4.28"
+},
+{
+"w": "paper.",
+"s": 557.88,
+"e": 558.38,
+"sec": "t34",
+"line": "4.28"
+},
+{
+"w": "The",
+"s": 558.91,
+"e": 559.03,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "meeting",
+"s": 559.03,
+"e": 559.39,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "planned",
+"s": 559.39,
+"e": 559.71,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "for",
+"s": 559.71,
+"e": 559.87,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "November",
+"s": 559.87,
+"e": 560.44,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "did",
+"s": 560.44,
+"e": 560.64,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "not",
+"s": 560.64,
+"e": 560.88,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "happen,",
+"s": 560.88,
+"e": 561.43,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "the",
+"s": 561.63,
+"e": 561.71,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "Financial",
+"s": 561.71,
+"e": 562.27,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "Times",
+"s": 562.27,
+"e": 562.6,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "reports,",
+"s": 562.6,
+"e": 563.12,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "and",
+"s": 563.53,
+"e": 563.66,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "there",
+"s": 563.66,
+"e": 563.79,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "is",
+"s": 563.79,
+"e": 563.89,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "no",
+"s": 563.89,
+"e": 564.16,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "word",
+"s": 564.16,
+"e": 564.51,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "on",
+"s": 564.51,
+"e": 564.63,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "the",
+"s": 564.63,
+"e": 564.7,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "channel.",
+"s": 564.7,
+"e": 565.16,
+"sec": "t34",
+"line": "4.29"
+},
+{
+"w": "It",
+"s": 565.66,
+"e": 565.76,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "should",
+"s": 565.76,
+"e": 566.0,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "exist",
+"s": 566.0,
+"e": 566.39,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "before",
+"s": 566.5,
+"e": 566.89,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "the",
+"s": 566.89,
+"e": 567.0,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "day",
+"s": 567.0,
+"e": 567.27,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "it",
+"s": 567.27,
+"e": 567.38,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "is",
+"s": 567.38,
+"e": 567.51,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "needed.",
+"s": 567.51,
+"e": 568.0,
+"sec": "t34",
+"line": "4.30"
+},
+{
+"w": "And",
+"s": 568.53,
+"e": 568.67,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "Hinton,",
+"s": 568.67,
+"e": 569.22,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "for",
+"s": 569.22,
+"e": 569.46,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "all",
+"s": 569.54,
+"e": 569.8,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "his",
+"s": 569.8,
+"e": 569.97,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "warnings,",
+"s": 569.97,
+"e": 570.51,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "still",
+"s": 570.6,
+"e": 571.05,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "says",
+"s": 571.05,
+"e": 571.37,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "this.",
+"s": 571.37,
+"e": 571.89,
+"sec": "t34",
+"line": "4.31"
+},
+{
+"w": "So",
+"s": 579.85,
+"e": 580.39,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "is",
+"s": 580.57,
+"e": 580.76,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "he",
+"s": 580.76,
+"e": 580.89,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "right",
+"s": 580.89,
+"e": 581.28,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "about",
+"s": 581.28,
+"e": 581.54,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "the",
+"s": 581.59,
+"e": 581.635,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "banks?",
+"s": 581.64,
+"e": 582.39,
+"sec": "t35",
+"line": "S.01"
+},
+{
+"w": "That",
+"s": 583.25,
+"e": 583.55,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "A.I.",
+"s": 583.55,
+"e": 583.87,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "will",
+"s": 583.87,
+"e": 584.11,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "break",
+"s": 584.11,
+"e": 584.47,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "them",
+"s": 584.47,
+"e": 584.76,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "is",
+"s": 584.76,
+"e": 585.0,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "still",
+"s": 585.0,
+"e": 585.32,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "a",
+"s": 585.32,
+"e": 585.345,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "forecast.",
+"s": 585.35,
+"e": 586.13,
+"sec": "t36",
+"line": "S.02"
+},
+{
+"w": "But",
+"s": 586.52,
+"e": 586.68,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "the",
+"s": 586.68,
+"e": 586.75,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "danger",
+"s": 586.75,
+"e": 587.21,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "he",
+"s": 587.21,
+"e": 587.35,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "names",
+"s": 587.35,
+"e": 587.72,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "is",
+"s": 587.72,
+"e": 587.9,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "real:",
+"s": 587.9,
+"e": 588.35,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "central",
+"s": 588.69,
+"e": 589.01,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "banks",
+"s": 589.01,
+"e": 589.37,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "now",
+"s": 589.37,
+"e": 589.53,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "say",
+"s": 589.53,
+"e": 589.77,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "so",
+"s": 589.77,
+"e": 589.97,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "themselves.",
+"s": 589.97,
+"e": 590.62,
+"sec": "t36",
+"line": "S.03"
+},
+{
+"w": "And",
+"s": 591.04,
+"e": 591.17,
+"sec": "t36",
+"line": "S.04"
+},
+{
+"w": "his",
+"s": 591.17,
+"e": 591.32,
+"sec": "t36",
+"line": "S.04"
+},
+{
+"w": "three",
+"s": 591.32,
+"e": 591.57,
+"sec": "t36",
+"line": "S.04"
+},
+{
+"w": "banks?",
+"s": 591.57,
+"e": 591.99,
+"sec": "t36",
+"line": "S.04"
+},
+{
+"w": "A",
+"s": 592.37,
+"e": 592.415,
+"sec": "t36",
+"line": "S.05"
+},
+{
+"w": "sound",
+"s": 592.42,
+"e": 592.76,
+"sec": "t36",
+"line": "S.05"
+},
+{
+"w": "habit,",
+"s": 592.76,
+"e": 593.15,
+"sec": "t36",
+"line": "S.05"
+},
+{
+"w": "with",
+"s": 593.41,
+"e": 593.57,
+"sec": "t36",
+"line": "S.05"
+},
+{
+"w": "limits.",
+"s": 593.57,
+"e": 594.08,
+"sec": "t36",
+"line": "S.05"
+},
+{
+"w": "So",
+"s": 594.53,
+"e": 594.81,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "do",
+"s": 594.81,
+"e": 594.94,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "the",
+"s": 594.94,
+"e": 595.02,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "part",
+"s": 595.02,
+"e": 595.31,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "that",
+"s": 595.35,
+"e": 595.48,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "is",
+"s": 595.48,
+"e": 595.64,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "yours.",
+"s": 595.64,
+"e": 596.17,
+"sec": "t36",
+"line": "S.06"
+},
+{
+"w": "Check",
+"s": 596.42,
+"e": 596.69,
+"sec": "t36",
+"line": "S.07"
+},
+{
+"w": "your",
+"s": 596.69,
+"e": 596.85,
+"sec": "t36",
+"line": "S.07"
+},
+{
+"w": "insurance",
+"s": 596.85,
+"e": 597.36,
+"sec": "t36",
+"line": "S.07"
+},
+{
+"w": "limit.",
+"s": 597.36,
+"e": 597.68,
+"sec": "t36",
+"line": "S.07"
+},
+{
+"w": "Keep",
+"s": 597.96,
+"e": 598.14,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "an",
+"s": 598.14,
+"e": 598.23,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "account",
+"s": 598.23,
+"e": 598.63,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "at",
+"s": 598.63,
+"e": 598.72,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "a",
+"s": 598.72,
+"e": 598.745,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "second",
+"s": 598.75,
+"e": 599.21,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "bank.",
+"s": 599.21,
+"e": 599.54,
+"sec": "t36",
+"line": "S.08"
+},
+{
+"w": "Report",
+"s": 599.81,
+"e": 600.25,
+"sec": "t36",
+"line": "S.09"
+},
+{
+"w": "a",
+"s": 600.25,
+"e": 600.275,
+"sec": "t36",
+"line": "S.09"
+},
+{
+"w": "strange",
+"s": 600.28,
+"e": 600.78,
+"sec": "t36",
+"line": "S.09"
+},
+{
+"w": "payment",
+"s": 600.84,
+"e": 601.16,
+"sec": "t36",
+"line": "S.09"
+},
+{
+"w": "fast.",
+"s": 601.35,
+"e": 601.81,
+"sec": "t36",
+"line": "S.09"
+},
+{
+"w": "Then",
+"s": 602.21,
+"e": 602.56,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "ask",
+"s": 602.56,
+"e": 602.88,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "your",
+"s": 602.88,
+"e": 603.02,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "lawmakers",
+"s": 603.02,
+"e": 603.69,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "for",
+"s": 603.69,
+"e": 603.77,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "the",
+"s": 603.77,
+"e": 603.85,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "part",
+"s": 603.85,
+"e": 604.21,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "no",
+"s": 604.21,
+"e": 604.5,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "saver",
+"s": 604.5,
+"e": 604.87,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "can",
+"s": 604.87,
+"e": 605.06,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "do",
+"s": 605.06,
+"e": 605.22,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "alone.",
+"s": 605.22,
+"e": 605.6,
+"sec": "t36",
+"line": "S.10"
+},
+{
+"w": "Protection",
+"s": 605.98,
+"e": 606.51,
+"sec": "t36",
+"line": "S.11"
+},
+{
+"w": "for",
+"s": 606.51,
+"e": 606.71,
+"sec": "t36",
+"line": "S.11"
+},
+{
+"w": "insiders",
+"s": 606.75,
+"e": 607.34,
+"sec": "t36",
+"line": "S.11"
+},
+{
+"w": "who",
+"s": 607.34,
+"e": 607.43,
+"sec": "t36",
+"line": "S.11"
+},
+{
+"w": "speak.",
+"s": 607.43,
+"e": 607.89,
+"sec": "t36",
+"line": "S.11"
+},
+{
+"w": "Examiners",
+"s": 608.25,
+"e": 608.9,
+"sec": "t36",
+"line": "S.12"
+},
+{
+"w": "inside",
+"s": 608.9,
+"e": 609.31,
+"sec": "t36",
+"line": "S.12"
+},
+{
+"w": "the",
+"s": 609.31,
+"e": 609.4,
+"sec": "t36",
+"line": "S.12"
+},
+{
+"w": "labs.",
+"s": 609.4,
+"e": 609.86,
+"sec": "t36",
+"line": "S.12"
+},
+{
+"w": "And",
+"s": 610.18,
+"e": 610.36,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "a",
+"s": 610.36,
+"e": 610.405,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "direct",
+"s": 610.41,
+"e": 610.84,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "line",
+"s": 610.91,
+"e": 611.22,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "between",
+"s": 611.22,
+"e": 611.58,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "the",
+"s": 611.58,
+"e": 611.65,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "rivals",
+"s": 611.65,
+"e": 612.12,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "that",
+"s": 612.18,
+"e": 612.29,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "actually",
+"s": 612.39,
+"e": 612.85,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "exists.",
+"s": 612.85,
+"e": 613.46,
+"sec": "t36",
+"line": "S.13"
+},
+{
+"w": "Splitting",
+"s": 615.04,
+"e": 615.54,
+"sec": "t37",
+"line": "S.14"
+},
+{
+"w": "your",
+"s": 615.54,
+"e": 615.72,
+"sec": "t37",
+"line": "S.14"
+},
+{
+"w": "savings",
+"s": 615.72,
+"e": 616.36,
+"sec": "t37",
+"line": "S.14"
+},
+{
+"w": "protects",
+"s": 616.44,
+"e": 616.94,
+"sec": "t37",
+"line": "S.14"
+},
+{
+"w": "you.",
+"s": 616.94,
+"e": 617.12,
+"sec": "t37",
+"line": "S.14"
+},
+{
+"w": "Only",
+"s": 617.71,
+"e": 617.99,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "all",
+"s": 617.99,
+"e": 618.33,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "of",
+"s": 618.33,
+"e": 618.48,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "us",
+"s": 618.48,
+"e": 618.72,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "can",
+"s": 618.72,
+"e": 618.93,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "protect",
+"s": 618.93,
+"e": 619.27,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "the",
+"s": 619.39,
+"e": 619.435,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "bank.",
+"s": 619.44,
+"e": 620.01,
+"sec": "t37",
+"line": "S.15"
+},
+{
+"w": "This",
+"s": 620.86,
+"e": 621.09,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "channel",
+"s": 621.09,
+"e": 621.41,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "exists",
+"s": 621.41,
+"e": 622.04,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "so",
+"s": 622.04,
+"e": 622.21,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "that",
+"s": 622.21,
+"e": 622.41,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "the",
+"s": 622.41,
+"e": 622.54,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "arrival",
+"s": 622.54,
+"e": 622.97,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "of",
+"s": 622.97,
+"e": 623.06,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "superintelligence",
+"s": 623.06,
+"e": 624.16,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "goes",
+"s": 624.16,
+"e": 624.42,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "well",
+"s": 624.42,
+"e": 624.64,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "for",
+"s": 624.64,
+"e": 624.84,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "everybody,",
+"s": 624.97,
+"e": 625.65,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "not",
+"s": 626.02,
+"e": 626.19,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "only",
+"s": 626.19,
+"e": 626.4,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "for",
+"s": 626.4,
+"e": 626.53,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "the",
+"s": 626.53,
+"e": 626.62,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "savers",
+"s": 626.62,
+"e": 627.22,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "who",
+"s": 627.22,
+"e": 627.33,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "saw",
+"s": 627.33,
+"e": 627.58,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "it",
+"s": 627.58,
+"e": 627.66,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "coming.",
+"s": 627.73,
+"e": 628.11,
+"sec": "t38",
+"line": "S.16"
+},
+{
+"w": "Want",
+"s": 628.63,
+"e": 628.78,
+"sec": "t38",
+"line": "S.17"
+},
+{
+"w": "that",
+"s": 628.78,
+"e": 628.93,
+"sec": "t38",
+"line": "S.17"
+},
+{
+"w": "too?",
+"s": 628.99,
+"e": 629.24,
+"sec": "t38",
+"line": "S.17"
+},
+{
+"w": "Then",
+"s": 629.68,
+"e": 629.83,
+"sec": "t38",
+"line": "S.18"
+},
+{
+"w": "subscribe.",
+"s": 629.83,
+"e": 630.47,
+"sec": "t38",
+"line": "S.18"
+},
+{
+"w": "Want",
+"s": 631.28,
+"e": 631.49,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "to",
+"s": 631.49,
+"e": 631.57,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "learn",
+"s": 631.57,
+"e": 631.82,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "how",
+"s": 631.82,
+"e": 632.02,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "films",
+"s": 632.02,
+"e": 632.45,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "like",
+"s": 632.45,
+"e": 632.59,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "this",
+"s": 632.59,
+"e": 632.82,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "are",
+"s": 632.82,
+"e": 632.91,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "made?",
+"s": 632.91,
+"e": 633.29,
+"sec": "t39",
+"line": "S.19"
+},
+{
+"w": "I",
+"s": 633.82,
+"e": 633.89,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "will",
+"s": 633.89,
+"e": 634.04,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "share",
+"s": 634.04,
+"e": 634.29,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "my",
+"s": 634.29,
+"e": 634.41,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "knowledge",
+"s": 634.41,
+"e": 634.81,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "soon.",
+"s": 634.81,
+"e": 635.23,
+"sec": "t39",
+"line": "S.20"
+},
+{
+"w": "The",
+"s": 635.62,
+"e": 635.71,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "waitlist",
+"s": 635.71,
+"e": 636.26,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "is",
+"s": 636.26,
+"e": 636.42,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "in",
+"s": 636.42,
+"e": 636.51,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "the",
+"s": 636.51,
+"e": 636.58,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "pinned",
+"s": 636.58,
+"e": 636.91,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "comment.",
+"s": 636.91,
+"e": 637.55,
+"sec": "t39",
+"line": "S.21"
+},
+{
+"w": "Somewhere",
+"s": 638.43,
+"e": 638.92,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "on",
+"s": 638.92,
+"e": 639.02,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "a",
+"s": 639.02,
+"e": 639.065,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "bank's",
+"s": 639.07,
+"e": 639.44,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "computer",
+"s": 639.44,
+"e": 640.09,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "sits",
+"s": 640.09,
+"e": 640.4,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "a",
+"s": 640.4,
+"e": 640.425,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "number",
+"s": 640.43,
+"e": 640.83,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "with",
+"s": 640.83,
+"e": 641.03,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "your",
+"s": 641.03,
+"e": 641.18,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "name",
+"s": 641.18,
+"e": 641.53,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "on",
+"s": 641.53,
+"e": 641.69,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "it.",
+"s": 641.69,
+"e": 641.92,
+"sec": "t40",
+"line": "S.22"
+},
+{
+"w": "It",
+"s": 642.68,
+"e": 642.76,
+"sec": "t40",
+"line": "S.23"
+},
+{
+"w": "is",
+"s": 642.76,
+"e": 642.9,
+"sec": "t40",
+"line": "S.23"
+},
+{
+"w": "worth",
+"s": 642.9,
+"e": 643.24,
+"sec": "t40",
+"line": "S.23"
+},
+{
+"w": "guarding",
+"s": 643.29,
+"e": 643.71,
+"sec": "t40",
+"line": "S.23"
+},
+{
+"w": "together.",
+"s": 643.71,
+"e": 644.31,
+"sec": "t40",
+"line": "S.23"
+}
+]
+}

@@ -1,0 +1,225 @@
+{
+ "_comment": "Film 105 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate, A.I. pioneer",
+   "source": "B-HMzJ-ixyg 4:16-5:10",
+   "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=256s",
+   "src_start": 256.0,
+   "src_end": 310.0,
+   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+   "file": "K1.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 8.0,
+   "slot_start": 13.8,
+   "slot_end": 21.8,
+   "sec": "H",
+   "transcript": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+   "in": 13.8,
+   "out": 21.8,
+   "ampel": "gelb",
+   "einordnung": "His reason, in his own words.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "These things can design attacks"
+    ],
+    [
+     1.99,
+     "that we don't understand"
+    ],
+    [
+     3.42,
+     "or they will be able to soon."
+    ],
+    [
+     5.14,
+     "I just don't think"
+    ],
+    [
+     6.21,
+     "the banking system's safe."
+    ]
+   ],
+   "cue_end": 7.95
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "speaker": "Kevin Warsh",
+   "role": "Chair, Federal Reserve",
+   "source": "WAB874uMY0o 2:35-3:10",
+   "url": "https://www.youtube.com/watch?v=WAB874uMY0o&t=155s",
+   "src_start": 155.0,
+   "src_end": 190.0,
+   "lower_third": "ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026",
+   "file": "K3.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 12.0,
+   "slot_start": 277.45,
+   "slot_end": 289.45,
+   "sec": "2",
+   "transcript": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+   "in": 277.45,
+   "out": 289.45,
+   "ampel": "grün",
+   "einordnung": "In the same week, the chair of the Federal Reserve, America's central bank, faced the press. He spoke of “advances in superintelligence”. And he said this.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "These advances hold great promise,"
+    ],
+    [
+     2.23,
+     "though we are right"
+    ],
+    [
+     3.39,
+     "to be concerned that bad actors"
+    ],
+    [
+     5.28,
+     "are using these new technologies"
+    ],
+    [
+     7.23,
+     "to disrupt the U.S."
+    ],
+    [
+     8.39,
+     "financial system."
+    ],
+    [
+     9.43,
+     "At the Fed we are alert"
+    ],
+    [
+     10.83,
+     "to these risks."
+    ]
+   ],
+   "cue_end": 11.95
+  },
+  {
+   "id": "K4b",
+   "kind": "clip",
+   "speaker": "Andrew Bailey",
+   "role": "Governor, Bank of England",
+   "source": "WR9sNt3eIWU 5:20-6:40",
+   "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=320s",
+   "src_start": 320.0,
+   "src_end": 400.0,
+   "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026",
+   "file": "K4b.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 9.0,
+   "slot_start": 395.75,
+   "slot_end": 404.75,
+   "sec": "3",
+   "transcript": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+   "in": 395.75,
+   "out": 404.75,
+   "ampel": "gelb",
+   "einordnung": "And the bigger limit: your three banks may lean on the same supplier. The Governor of the Bank of England has described that weak point.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "Recent outages with Google"
+    ],
+    [
+     1.58,
+     "cloud services and Microsoft"
+    ],
+    [
+     3.13,
+     "have illustrated how"
+    ],
+    [
+     4.23,
+     "operational dependencies mean"
+    ],
+    [
+     5.83,
+     "disruption at a single provider"
+    ],
+    [
+     7.54,
+     "can affect many firms."
+    ]
+   ],
+   "cue_end": 8.95
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate, A.I. pioneer",
+   "source": "B-HMzJ-ixyg 6:23",
+   "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=383s",
+   "src_start": 383.0,
+   "src_end": 390.0,
+   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+   "file": "K2.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 6.0,
+   "slot_start": 572.79,
+   "slot_end": 578.79,
+   "sec": "4",
+   "transcript": "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally.",
+   "in": 572.79,
+   "out": 578.79,
+   "ampel": "gelb",
+   "einordnung": "And Hinton, for all his warnings, still says this.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "This is a wonderful technology"
+    ],
+    [
+     1.72,
+     "that will do incredibly"
+    ],
+    [
+     2.92,
+     "good things for us"
+    ],
+    [
+     3.87,
+     "if we can share"
+    ],
+    [
+     4.65,
+     "the benefits equally."
+    ]
+   ],
+   "cue_end": 5.95
+  }
+ ]
+}

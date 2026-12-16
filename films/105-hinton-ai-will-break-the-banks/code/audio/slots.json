@@ -1,0 +1,145 @@
+{
+ "duration": 660.31,
+ "version": "CLIP PLACEHOLDER (silent clip slots of the estimated length)",
+ "end_screen": {
+  "start": 645.31,
+  "dur": 15.0,
+  "end": 660.31,
+  "call": "t38",
+  "call_start": 620.86,
+  "call_end": 630.47,
+  "last_word_end": 644.31,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t27": {
+   "start": 421.13,
+   "end": 429.52
+  },
+  "t38": {
+   "start": 620.86,
+   "end": 630.47
+  }
+ },
+ "slots": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "H",
+   "start": 13.8,
+   "end": 21.8,
+   "dur": 8.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate, A.I. pioneer",
+   "source": "B-HMzJ-ixyg 4:16-5:10",
+   "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=256s",
+   "tc_note": "im Block 4:16-5:10, Wortlaut am Original geprüft (stopp1.md), Sekunde am iMac im Transkript setzen",
+   "lead_take": "t00",
+   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+   "wording": "These things can design attacks that we don't understand or they will be able to soon. I just don't think the banking system's safe.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (8 s). bash rerun.sh <clips dir with K1.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "sec": "2",
+   "start": 277.45,
+   "end": 289.45,
+   "dur": 12.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Kevin Warsh",
+   "role": "Chair, Federal Reserve",
+   "source": "WAB874uMY0o 2:35-3:10",
+   "url": "https://www.youtube.com/watch?v=WAB874uMY0o&t=155s",
+   "tc_note": "geschätzt 2:35-3:10 (Wortzählung), Wortlaut aus dem vorläufigen offiziellen Transkript: am iMac abhören und In/Out setzen",
+   "lead_take": "t17",
+   "lower_third": "ORIGINAL FOOTAGE · CHAIR WARSH, FEDERAL RESERVE · PRESS CONFERENCE, 9 DEC 2026",
+   "wording": "These advances hold great promise, though we are right to be concerned that bad actors are using these new technologies to disrupt the U.S. financial system. At the Fed we are alert to these risks.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (12 s). bash rerun.sh <clips dir with K3.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "K4b",
+   "kind": "clip",
+   "sec": "3",
+   "start": 395.75,
+   "end": 404.75,
+   "dur": 9.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Andrew Bailey",
+   "role": "Governor, Bank of England",
+   "source": "WR9sNt3eIWU 5:20-6:40",
+   "url": "https://www.youtube.com/watch?v=WR9sNt3eIWU&t=320s",
+   "tc_note": "geschätzt 5:20-6:40 (Wortzählung), Wortlaut aus Baileys Redetext (gesprochen evtl. leicht anders): am iMac abhören und In/Out setzen",
+   "lead_take": "t25",
+   "lower_third": "ORIGINAL FOOTAGE · GOVERNOR BAILEY, BANK OF ENGLAND · 26 NOV 2026",
+   "wording": "Recent outages with Google cloud services and Microsoft have illustrated how operational dependencies mean disruption at a single provider can affect many firms.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (9 s). bash rerun.sh <clips dir with K4b.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "4",
+   "start": 572.79,
+   "end": 578.79,
+   "dur": 6.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate, A.I. pioneer",
+   "source": "B-HMzJ-ixyg 6:23",
+   "url": "https://www.youtube.com/watch?v=B-HMzJ-ixyg&t=383s",
+   "tc_note": "Start 6:23 und Wortlaut am Original geprüft (stopp1.md)",
+   "lead_take": "t34",
+   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE · RECORDED MID-2026",
+   "wording": "This is a wonderful technology that will do incredibly good things for us if we can share the benefits equally.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (6 s). bash rerun.sh <clips dir with K2.mp4> puts the clip here (its own sound and length) and everything after moves."
+  }
+ ],
+ "clips": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "sec": "H",
+   "start": 13.8,
+   "end": 21.8,
+   "under": false,
+   "speaker": "Geoffrey Hinton",
+   "placeholder": true
+  },
+  {
+   "id": "K3",
+   "kind": "clip",
+   "sec": "2",
+   "start": 277.45,
+   "end": 289.45,
+   "under": false,
+   "speaker": "Kevin Warsh",
+   "placeholder": true
+  },
+  {
+   "id": "K4b",
+   "kind": "clip",
+   "sec": "3",
+   "start": 395.75,
+   "end": 404.75,
+   "under": false,
+   "speaker": "Andrew Bailey",
+   "placeholder": true
+  },
+  {
+   "id": "K2",
+   "kind": "clip",
+   "sec": "4",
+   "start": 572.79,
+   "end": 578.79,
+   "under": false,
+   "speaker": "Geoffrey Hinton",
+   "placeholder": true
+  }
+ ]
+}
