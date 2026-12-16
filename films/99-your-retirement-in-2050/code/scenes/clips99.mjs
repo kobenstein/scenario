@@ -80,11 +80,14 @@ export function openFn([x, y, w]) {
   };
 }
 // clipShot(Tm, R, id, nextId, o): the shot of clip id. o.into = [x, y, w] 16:9 rect of the next shot the clip pulls back into (default centre).
-// The pull starts when the clip ends (lead = next row - clip end) and finishes .3 s after the next row starts: no frozen frame, no empty frame.
+// The pull starts when the clip ends (lead = next row - clip end) and finishes o.tail (.9) s after the next row starts: no frozen frame, no
+// empty frame. (lead: the tail was .3 → the real footage shrank in ~1.2 s, a lurch of 14–19 on all four pull-outs; .9 s spreads it, the
+// row timing is untouched.) The footage still dissolves on the builders' timing (gone .24 s into the next row), so it never lingers as a
+// double image over the next row's first number or card.
 export function clipShot(Tm, R, id, nextId, o = {}) {
   const c = Tm.clip(id); if (!c) throw new Error(`clip ${id} not in the timing file (audio/rerun.sh writes it)`);
-  const lead = Math.max(.3, R[nextId] - c.end), into = o.into || [720, 400, 480];
-  return { id, clip: true, out: { k: 'pull', lead, dur: lead + .3, ease: sineIO, fadeFrom: .5, fadeTo: .95, radius: 10, win: [into[0], into[1], into[2], into[2] * 9 / 16] },
+  const lead = Math.max(.3, R[nextId] - c.end), into = o.into || [720, 400, 480], dur = lead + (o.tail ?? .9), kf = (lead + .3) / dur;
+  return { id, clip: true, out: { k: 'pull', lead, dur, ease: sineIO, fadeFrom: .5 * kf, fadeTo: .95 * kf, radius: 10, win: [into[0], into[1], into[2], into[2] * 9 / 16] },
     draw(ctx, t) { clipFull(ctx, t, Tm, id); } };
 }
 // cont(shot, id, R, Tm): the same shot again from row id on (after a clip interrupted it); the helpers keep the original shot's start, so

@@ -30,6 +30,13 @@ export const ROOM = { wall: '#1c2560', wallLit: '#2b3574', floor: '#141c4c', woo
 // fixed places (the seams between chunks rhyme on them, docs/MOTION.md §6)
 export const ECON = { x: 960, y: 500, r: 260 };                                       // the machine-economy disc (c04→c05 wedge, c07→c08, MR3)
 export const SEAM_WEDGE = { x: 960, y: 500, r: 260, a0: -Math.PI / 2, a1: -Math.PI / 2 + .9 };   // the hollow wedge of c04→c05
+// the ground of the c04→c05 pause (2.24 "…runs out with it." → 2.25 "What's missing is something that grows"): the pool of light sinks as the
+// gas money runs out and comes back up with the growing disc. c04's end and c05's start draw this same ground, so their blend shows one
+// picture and the pause never freezes (lead fix: the hold was static on both sides). Outside the pause = the default ground. r25 = R['2.25']
+export function seamGround(t, r25) {
+  const k = span(t, r25 - 1.05, r25 + .15) * (1 - sineIO(span(t, r25 + .15, r25 + 1.6)));
+  return { glow: [960, 486, 900 - 110 * k, .5 - .3 * k] };
+}
 export const KNOT = { x: 960, y: 520 };                                              // MR1: the envelope in the knot (1.26 → 2.01)
 export const RAIL_Y = 640;                                                           // MR2: the tub rim → the care-home handrail (2.38 → 3.01)
 const zoomAt = (ctx, z, fx, fy) => { ctx.translate(fx, fy); ctx.scale(z, z); ctx.translate(-fx, -fy); };
@@ -126,7 +133,8 @@ export function chip(ctx, x, y, s, t, o = {}) {
 // park(ctx, t, o): night-blue sky, a HUGE golden sun on the horizon, haze bands, low hills, a far city with warm windows, round trees, the
 //   path toward us; on it the pair (you + the carer) and a step behind the helper with two grocery bags; birds. Parallax via view().
 //   o { cam { x, y, z, fx, fy } (view camera), sun 0..1 (brightness), pair { x, y, h, walk, still } | false, helper { x, y, h, step } | false,
-//   birds (n, 0 = none), birdsU 0..1 (they lift off and fly), warm 0..1 (dawn → full morning), a }
+//   birds (n, 0 = none), birdsU 0..1 (they lift off and fly), birdsT0 (the flock's local clock starts here: pass the shot's start), warm 0..1
+//   (dawn → full morning), a }
 //   Returns { sun: [x, y, r] on screen (for the carriers) }.
 export const PARK = { sun: [960, 560, 330], hor: 700, pair: [960, 835, 285], helper: [1190, 800, 120] };
 export function park(ctx, t, o = {}) {
@@ -169,15 +177,18 @@ export function park(ctx, t, o = {}) {
     const hp = o.helper; if (hp) helper(ctx, hp.x ?? PARK.helper[0], hp.y ?? PARK.helper[1], hp.h ?? PARK.helper[2], t, { carry: 'bags', step: hp.step ?? t * 3.2, dir: -1, ...hp });
     const pp = o.pair; if (pp) pair(ctx, pp.x ?? PARK.pair[0], pp.y ?? PARK.pair[1], pp.h ?? PARK.pair[2], t, pp);
   });
-  if ((o.birds ?? 7) > 0) view(ctx, c, .35, () => birds(ctx, t, { n: o.birds ?? 7, x: o.birdsX ?? 1330, y: o.birdsY ?? 400, u: o.birdsU ?? .3 }));
+  if ((o.birds ?? 7) > 0) view(ctx, c, .35, () => birds(ctx, t, { n: o.birds ?? 7, x: o.birdsX ?? 1330, y: o.birdsY ?? 400, u: o.birdsU ?? .3, t0: o.birdsT0 ?? 0 }));
   return { sun: viewPt(c, .14, sx, sy).slice(0, 2).concat([sr * Math.pow(c.z ?? 1, .14)]) };
 }
 // birds(ctx, t, o): a small flock (flat V shapes, wings beating), drifting slowly left; o.u 0..1 = how far they have flown (0 = settled on
-//   a line, 1 = far up). o { n, x, y, u, spread, col, a }
+//   a line, 1 = far up). o { n, x, y, u, spread, col, a, t0 }
+//   The drift runs on a LOCAL clock t - t0 (o.t0 = when the flock enters, default 0; park() passes o.birdsT0): on the film clock a flock
+//   drawn at t ≈ 340 s had drifted ~4000 px off screen. Past 600 px the drift eases out (max ~800 px): the flock never leaves the sky.
 export function birds(ctx, t, o = {}) {
-  const n = o.n ?? 7, r = prng(o.seed ?? 77), u = clamp(o.u ?? .3), sp = o.spread ?? 260; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.strokeStyle = o.col || mixHex(NIGHT.a, VIOLET.a, .3); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const n = o.n ?? 7, r = prng(o.seed ?? 77), u = clamp(o.u ?? .3), sp = o.spread ?? 260, lt = t - (o.t0 ?? 0); ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.strokeStyle = o.col || mixHex(NIGHT.a, VIOLET.a, .3); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const far = (d) => (d < 600 ? d : 600 + 200 * Math.tanh((d - 600) / 200));
   for (let i = 0; i < n; i++) {
-    const bx = (o.x ?? 1200) + (r() - .5) * sp - t * (8 + r() * 6) - u * 300 * (.6 + r() * .6), by = (o.y ?? 330) + (r() - .5) * sp * .45 - u * 220 * (.6 + r() * .6) + Math.sin(t * .8 + i) * 6, s = 9 + r() * 7, f = Math.sin(t * (7 + r() * 3) + i * 2) * .7;
+    const bx = (o.x ?? 1200) + (r() - .5) * sp - far(lt * (8 + r() * 6)) - u * 300 * (.6 + r() * .6), by = (o.y ?? 330) + (r() - .5) * sp * .45 - u * 220 * (.6 + r() * .6) + Math.sin(t * .8 + i) * 6, s = 9 + r() * 7, f = Math.sin(t * (7 + r() * 3) + i * 2) * .7;
     ctx.lineWidth = Math.max(1.5, s * .22); ctx.beginPath(); ctx.moveTo(bx - s, by - s * .4 * f); ctx.quadraticCurveTo(bx - s * .4, by - s * .5 * f - s * .1, bx, by); ctx.quadraticCurveTo(bx + s * .4, by - s * .5 * f - s * .1, bx + s, by - s * .4 * f); ctx.stroke();
   }
   ctx.restore();
@@ -188,7 +199,8 @@ export function birds(ctx, t, o = {}) {
 //   Left the stairwell (two flights, the round window full of low gold sun), right your flat on the top floor (the coat hook with the old work
 //   bag, the window, the kitchen table with two chairs and a hanging lamp), below a neighbour's flat (dim) and the street door.
 //   o { sun 0..1 (morning light through the round window), door 0..1 (your door opens inward), bell 0..1 (the bell button glows), ring (time
-//   since the ring, for the pulses; null = none), lamp 0..1, dust 0..1 (dust on the old work bag), cups 0..2 (cups on the table), a }
+//   since the ring, for the pulses; null = none), lamp 0..1, dust 0..1 (dust on the old work bag), cups 0..2 (cups on the table),
+//   neighbour (false: no figure in the flat below), a }
 //   Returns HS (the layout) — every point in house space: win [x, y, r], door [x, y, w, h], bell [x, y], table [x, top-y], tableW, chairs,
 //   window [x, y, w, h], hook [x, y], landing [x, y] (in front of your door), stairAt(u) → [x, y] on the stairs (u 0 = street door, .5 =
 //   first-floor landing, 1 = your landing).
@@ -277,7 +289,8 @@ export function house(ctx, t, o = {}) {
   // the floor below: a neighbour's flat (dim, a lamp), the street door
   ctx.fillStyle = lin(ctx, wall, top, x1, f2, [[0, mixHex(ROOM.wall, NIGHT.a, .35)], [1, mixHex(ROOM.wall, NIGHT.a, .15)]]); ctx.fillRect(wall + 10, top + 18, x1 - wall - 10, f2 - top - 18);
   ctx.fillStyle = mixHex(NIGHT.a, VIOLET.a, .2); ctx.fillRect(wall + 10, f2, x1 - wall - 10, 18);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, 1320, f2 - 120, 260, [[0, rgba(GOLD.lit, .16)], [1, rgba(GOLD.lit, 0)]]); ctx.fillRect(1060, top + 18, 520, f2 - top - 18); ctx.restore(); person(ctx, 1320, f2, 150, { pose: 'stand', dir: -1, look: -.2 + drift(t, .05, 5), light: 1, back: .3 });
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, 1320, f2 - 120, 260, [[0, rgba(GOLD.lit, .16)], [1, rgba(GOLD.lit, 0)]]); ctx.fillRect(1060, top + 18, 520, f2 - top - 18); ctx.restore();
+  if (o.neighbour !== false) person(ctx, 1320, f2, 150, { pose: 'stand', dir: -1, look: -.2 + drift(t, .05, 5), light: 1, back: .3 });   // o.neighbour false: the flat below stays empty (a framing that would cut him)
   ctx.fillStyle = lin(ctx, wall, f2, x1, gy, [[0, mixHex(ROOM.wall, NIGHT.a, .45)], [1, mixHex(ROOM.wall, NIGHT.a, .3)]]); ctx.fillRect(wall + 10, f2 + 18, x1 - wall - 10, gy - f2 - 18);
   ctx.restore();
   return HS;

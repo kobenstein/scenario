@@ -556,11 +556,16 @@ const FONTS = [process.env.F67FONTS, new URL('../../../../stil/tests/shared/font
   .find((d) => d && fsx.existsSync(d + 'InstrumentSerif.woff2')) ?? '/home/user/scenario/style-tests/shared/fonts/';
 try { GlobalFonts.registerFromPath(FONTS + 'InstrumentSerif.woff2', 'Instrument Serif'); for (const w of [400, 500, 600]) GlobalFonts.registerFromPath(FONTS + `Inter-${w}-normal.woff2`, 'Inter'); } catch { /* fonts optional */ }
 export const TYPE = { hero: 168, num: 120, mid: 80, label: 34, small: 28, src: 22 };
+// glowShadow(col, a, ga): the shadowColor for a glow of alpha a drawn at globalAlpha ga. @napi-rs/canvas draws shadows IGNORING globalAlpha
+//   (and the fill / stroke colour's alpha) and composites them at the SQUARE of the shadow colour's alpha (measured 15.12.2026: alpha .8 → .64,
+//   .5 → .25, globalAlpha .1 → no change). So a fading glowing line left a full-strength glow ghost. Fix: alpha a·√ga → effective a²·ga, i.e.
+//   the same glow as before at ga = 1 and a glow that fades exactly with the type. Every shadow in this film goes through here.
+export const glowShadow = (col, a, ga = 1) => rgba(col, a * Math.sqrt(clamp(ga)));
 export function glowText(ctx, s, x, y, o = {}) {
   const size = o.size ?? TYPE.label, font = o.serif ? `${size}px "Instrument Serif", Inter` : `${o.weight ?? 600} ${size}px Inter`;
   ctx.save(); ctx.font = font; ctx.textAlign = o.align ?? 'left'; ctx.textBaseline = o.base ?? 'alphabetic'; ctx.globalAlpha *= o.a ?? 1;   // film 16: multiplies (a caller's fade also fades its text and glow)
   if (o.spacing) ctx.letterSpacing = `${o.spacing}em`;
-  if (o.glow !== false) { ctx.shadowColor = rgba(P.halo0, .8); ctx.shadowBlur = size * .45; }
+  if (o.glow !== false) { ctx.shadowColor = glowShadow(P.halo0, .8, o.glowGa ?? ctx.globalAlpha); ctx.shadowBlur = size * .45; }   // o.glowGa: the alpha the glow follows (default: the text's)
   ctx.fillStyle = o.col ?? P.cream; ctx.fillText(s, x, y); ctx.shadowBlur = 0; ctx.fillText(s, x, y); ctx.restore();
 }
 

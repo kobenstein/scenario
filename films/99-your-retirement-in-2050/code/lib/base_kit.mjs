@@ -116,11 +116,12 @@ export function postCard(ctx, t, o) {
   for (let i = lines.length; i < (o.bars || 0); i++) uiBar(ctx, 24, 92 + i * size * 1.4, (w - 48) * (i % 2 ? .6 : .9), 12, rgba('#a9b2d8', .35));
   ctx.restore(); return h;
 }
-// stamp(): a rubber stamp that lands (u 0..1) and can drop off (off 0..1). o { col, size, rot }
+// stamp(): a rubber stamp that lands (u 0..1) and can drop off (off 0..1). o { col (default pale steel: no red in film 99), size, rot }
+const STAMP_COL = '#cfe0f4';
 export function stamp(ctx, s, x, y, u, o = {}) {
-  if (u <= 0 || (o.off ?? 0) >= .98) return; const size = o.size ?? 54, col = o.col || CRIM.hot, off = clamp(o.off ?? 0), k = 1 + (1 - expoOut(clamp(u * 1.6))) * 1.4, w = capsW(s, size, .18) + size * .9;
+  if (u <= 0 || (o.off ?? 0) >= .98) return; const size = o.size ?? 54, col = o.col || STAMP_COL, off = clamp(o.off ?? 0), k = 1 + (1 - expoOut(clamp(u * 1.6))) * 1.4, w = capsW(s, size, .18) + size * .9;
   ctx.save(); ctx.globalAlpha *= clamp(u * 4) * (1 - off); ctx.translate(x, y + expoIn(off) * 260); ctx.rotate((o.rot ?? -.1) + off * .5); ctx.scale(k, k);
-  ctx.strokeStyle = col; ctx.lineWidth = size * .09; ctx.shadowColor = rgba(col, .6); ctx.shadowBlur = 14; ctx.beginPath(); ctx.roundRect(-w / 2, -size * .78, w, size * 1.36, size * .16); ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = col; ctx.lineWidth = size * .09; ctx.shadowColor = E.glowShadow(col, .6, ctx.globalAlpha); ctx.shadowBlur = 14; ctx.beginPath(); ctx.roundRect(-w / 2, -size * .78, w, size * 1.36, size * .16); ctx.stroke(); ctx.shadowBlur = 0;
   T(ctx, s, 0, size * .28, { size, weight: 600, col, align: 'center', spacing: .18 }); ctx.restore();
 }
 // nameCard(): NAME (serif) + ROLE · DATE (caps) with a gold rule on the left; u rises. For every person named in the script.
@@ -195,7 +196,7 @@ export function iris(ctx, u, [cx, cy, r0], drawA, drawB, o = {}) {
   const zA = 1 + e * (o.pushA ?? .6); ctx.save(); ctx.transform(zA, 0, 0, zA, cx - cx * zA, cy - cy * zA); drawA(ctx); ctx.restore();
   const k = Math.exp(lerp(Math.log(clamp(r0 * 2.2 / H, .05, 1)), 0, e)), bx = lerp(cx, W / 2, e), by = lerp(cy, H / 2, e);
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.fillStyle = P.night0; ctx.fillRect(0, 0, W, H); inFrame(ctx, { k, e: bx - W / 2 * k, f: by - H / 2 * k }, drawB); ctx.restore();
-  if (o.rim !== false && e < .98) { ctx.save(); ctx.strokeStyle = rgba(o.rim || '#fff2c4', .9 * (1 - e)); ctx.lineWidth = 4; ctx.shadowColor = rgba('#f2b632', .9); ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }
+  if (o.rim !== false && e < .98) { ctx.save(); ctx.globalAlpha *= 1 - e; ctx.strokeStyle = rgba(o.rim || '#fff2c4', .9); ctx.lineWidth = 4; ctx.shadowColor = E.glowShadow('#f2b632', .9, ctx.globalAlpha); ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }   // the rim fades through globalAlpha (its glow fades with it)
 }
 // slide: a plate / paper of A (drawn by o.plate(ctx, u)) sweeps across the frame and wipes B in behind its trailing edge (dir -1 = right→left)
 export function slide(ctx, u, drawA, drawB, o = {}) {

@@ -79,7 +79,7 @@ export default async function c04(Tm, R) {
 
   const S = { id: '2.08', out: { k: 'fn', lead: .4, dur: 1.0, fn: (ctx, u, dA, dB) => { dA(ctx); ctx.save(); ctx.globalAlpha = K.sineIO(u); dB(ctx); ctx.restore(); } },
     draw(ctx, t, s) {
-      K.ground(ctx, t);
+      K.ground(ctx, t, K.seamGround(t, r('2.25')));   // the pool sinks in the pause after 'runs out with it.' (= c05's start)
       const c = cam(t), b = boardAt(t);
       // ---------------------------------------------------------------- 2.08–2.10 (screen): the question, the world of the pieces
       K.question(ctx, 'Sounds like a fantasy?', 960, 330, 88, span(t, t208 - .25, tFan + .3) * (1 - span(t, tPcs - 1.0, tPcs - .45)), { warm: 'fantasy' });

@@ -103,7 +103,7 @@ export default async function c10(Tm, R) {
     draw(ctx, t, s) {
       const c = camC(t), yp = youC(t), cp = carerC(t);
       ctx.save(); camApply(ctx, c);
-      K.house(ctx, t, { sun: 1, door: sineIO(span(t, tDoor0, tDoor1)), bell: bump(t, tRg - .12, 1.6) + .15, ring: t - tRg, cups: 1, lamp: .7, dust: 1 });
+      K.house(ctx, t, { sun: 1, door: sineIO(span(t, tDoor0, tDoor1)), bell: bump(t, tRg - .12, 1.6) + .15, ring: t - tRg, cups: 1, lamp: .7, dust: 1, neighbour: false });   // no neighbour: this framing cut his head at the frame edge
       envOnTable(ctx, 0);
       K.crate(ctx, BOX[0] - 22, BOX[1] - 30, 44, 30, t, { goods: true });
       K.helper(ctx, 470, 470, 112, t, { carry: null, dir: 1, a: .7 });

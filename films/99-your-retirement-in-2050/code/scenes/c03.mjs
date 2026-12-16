@@ -153,7 +153,7 @@ export default async function c03(Tm, R) {
     } };
 
   // ================================================================ C3 (original footage) → pulls back into the knot
-  const SC3 = clipShot(Tm, R, 'C3', '1.23', { into: [480, 250, 960] });
+  const SC3 = clipShot(Tm, R, 'C3', '1.23', { into: [400, 205, 1120], tail: 1.1 });   // lead: a wider rect + a longer tail (the pull-out lurched)
 
   // ================================================================ S3 THE KNOT (1.23–1.26)
   const grow = (t) => sineIO(span(t, C3.end - .2, C3.end + 1.1));        // the lines grow in while the clip shrinks into the knot
@@ -219,10 +219,11 @@ export default async function c03(Tm, R) {
   const VLT = [960, 560, 170];
   const S4 = { id: '2.01', pre: r('2.01') - MR1, out: { k: 'fn', lead: .6, dur: 1.5, fn: (ctx, u, dA, dB, t) => { const z = pull(t), [x, y, rr] = VLT; K.iris(ctx, u, [W / 2 + (x - W / 2) * z, H / 2 + (y - H / 2) * z, rr * z], dA, dB, { pushA: .4 }); } },
     draw(ctx, t, s) {
-      // the pool of light breathes while the envelope hangs (MR1 → 'Here's'), so the 1.5 s hold after the cut is never still
+      // the pool of light grows while the envelope hangs (MR1 → 'Here's'), so the 1.5 s hold after the cut is never still. It only ever
+      // grows here (lead: the old breathing sine cancelled the ramp half the time → near-frozen frames 173.7–174.2); its breath is in the radius
       const br = Math.sin((t - MR1) * 2.2) * span(t, MR1, MR1 + .5) * (1 - span(t, tHere + .1, tHere + .8));
       const ramp = span(t, MR1, tHere + .3) * (1 - span(t, tHere + .3, tHere + 1.6));   // and slowly grows toward the opening
-      K.ground(ctx, t, { glow: [960, 500, 1000, .5 + .32 * ramp + .05 * br], col: P.blue0 });
+      K.ground(ctx, t, { glow: [960, 500, 1000 + 40 * br, .46 + .42 * ramp], col: P.blue0 });
       // a soft push that leans toward the card being filled (2.02 left, 2.04 right), back to the centre for the certificate
       const bmp = (t0, t1, t2, t3) => span(t, t0, t1) * (1 - span(t, t2, t3));
       const lean1 = bmp(tStop - .7, tStop + .5, tFixed - .7, tFixed + .5), lean3 = bmp(tCare - .7, tCare + .5, tCo - 1.0, tCo - .1);
@@ -231,7 +232,7 @@ export default async function c03(Tm, R) {
       ctx.save(); K.zoomAt(ctx, z, fx, H / 2);
       const op = sineIO(span(t, tHere - .1, tHere + .6)), up = cardsUp(t), mg = merge(t), envOut = span(t, tCo - .6, tCo + .4);
       // the envelope at the knot (2.01's first frame = 1.26's last), opening
-      halo(ctx, KN.x, KN.y, 420, .56 * ramp * (1 - .5 * op) + .08 * br * span(t, MR1, MR1 + .8), GOLD.lit, GOLD.core);   // light gathers round the hanging envelope
+      halo(ctx, KN.x, KN.y, 420, .64 * ramp * (1 - .5 * op), GOLD.lit, GOLD.core);   // light gathers round the hanging envelope
       K.envelope(ctx, KN.x, KN.y + 140 * sineIO(envOut), 300, t, { open: op, glow: op, a: 1 - envOut });
       // gold threads from the envelope to the cards
       if (up > 0 && mg < 1) CARDS.forEach(([x, y]) => { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .6 * (1 - mg) * clamp(up * 2)); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(KN.x, KN.y - 60); ctx.quadraticCurveTo((KN.x + x) / 2, KN.y - 80, lerp(KN.x, x, up), lerp(KN.y - 60, y + CH / 2, up)); ctx.stroke(); ctx.restore(); });

@@ -127,7 +127,7 @@ export default async function c05(Tm, R) {
     K.lock(ctx, lx, ly, 86, u, { closed: 0 }); ctx.restore();
   }
   function drawA(ctx, t) {
-    K.ground(ctx, t, { glow: [960, 486, 900, .5] });
+    K.ground(ctx, t, K.seamGround(t, r25));   // = c04's last picture: the pool comes back up as the disc grows (default glow afterwards)
     const d = disc(t), g = grow0(t), f = fill(t), r = d[2] * (t < r26 ? g : 1), rot = d[3];
     // the disc (its hole stays until the slice has filled the wedge)
     const hole = f < .999 && t < r26;
@@ -240,7 +240,7 @@ export default async function c05(Tm, R) {
   const PAIRS = [[660, 840, 210, 0], [1250, 790, 150, 1.3], [760, 760, 110, 2.1], [1120, 752, 92, .7], [930, 745, 70, 2.9], [430, 860, 250, 1.7], [1520, 860, 240, .4], [1010, 738, 56, 3.4]];
   function drawPark(ctx, t) {
     const c = parkCam(t), wide = span(t, r309 - .4, r309 + 1.2);
-    K.park(ctx, t, { cam: c, warm: .55 + .25 * wide, pair: {}, helper: {}, birds: 7, birdsU: .3 + .4 * span(t, r309, r309 + 6) });
+    K.park(ctx, t, { cam: c, warm: .55 + .25 * wide, pair: {}, helper: {}, birds: 7, birdsU: .3 + .4 * span(t, r309, r309 + 6), birdsT0: r308 - 1 });   // the flock's own clock (on the film clock it had drifted off screen)
     K.view(ctx, c, 1, () => {
       PAIRS.forEach(([x, y, h, ph], i) => { const u = span(t, r309 - .2 + i * .22, r309 + .8 + i * .22); if (u <= 0) return; const yy = y + (t - r309) * (h * .006);
         B.pairI(ctx, x, yy, h, t, { a: u, walk: t * 3.1 + ph, cane: i % 3 === 0, swap: i % 2 === 1, bun: i % 2 === 0 }); });

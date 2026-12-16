@@ -209,7 +209,8 @@ export default async function c01(Tm, R) {
   const [VX, VY, VR] = C01_SLICE.vault;
   const slicePt = (t) => { const lf = .32 * sineIO(span(t, tOwns - .6, tOwns + .9)), m = (C01_SLICE.a0 + C01_SLICE.a1) / 2, rr = VR * .92, push = S6push(t); const x = VX + Math.cos(m) * rr * (lf + .55), y = VY + Math.sin(m) * rr * (lf + .55); return [W / 2 + (x - W / 2) * push, H / 2 + (y - H / 2) * push]; };
   const S6push = (t) => 1 + .05 * sineIO(span(t, tBc, tMach + 2));
-  const S6 = { id: 'H.15', out: { k: 'portal', lead: .6, dur: 1.5, ease: sineIO, win: (t) => { const [x, y] = slicePt(t), ww = 150 * S6push(t); return [x - ww / 2, y - ww * 9 / 32, ww, ww * 9 / 16]; } },
+  // the portal starts right after 'machines.' and runs 2.6 s (lead: was .6 / 1.5 s → a lurch of 18 at 58.6 s; 1.01 still starts on 'That')
+  const S6 = { id: 'H.15', out: { k: 'portal', lead: 1.3, dur: 2.6, ease: sineIO, win: (t) => { const [x, y] = slicePt(t), ww = 150 * S6push(t); return [x - ww / 2, y - ww * 9 / 32, ww, ww * 9 / 16]; } },
     draw(ctx, t, s) {
       const ty = vaultTilt(t), z = S6push(t);
       ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
@@ -234,10 +235,12 @@ export default async function c01(Tm, R) {
       // the slice lifted out of the opening is drawn again on top, so it stands in front of the door's rim
       const lf = sineIO(span(t, tOwns - .6, tOwns + .9)); if (lf > 0) { const m = (C01_SLICE.a0 + C01_SLICE.a1) / 2, rr = VR * .92 * .92; K.slice(ctx, VX + Math.cos(m) * rr * .32 * lf * 1.08, VY + Math.sin(m) * rr * .32 * lf * 1.08, rr, C01_SLICE.a0, C01_SLICE.a1, t, { a: span(lf, .35, .7), glow: .8 }); }
       // the type: YOUR PENSION FUND / OWNS A PIECE / OF THE MACHINES.
-      const tx = 1010;
+      // (lead: the type dissolves while the portal push carries it off: big bright type flying past made the push lurch)
+      const tx = 1010; ctx.save(); ctx.globalAlpha *= 1 - span(t, s.b - .9, s.b - .2);
       sayLine(ctx, t, [['The', tBc + .1], ['fund', tFd, .3], ['that', w('that pays', tBc)], ['pays', tPays], ['your', w('your pension', tBc)], ['pension', tPen]], tx, 360, 56);
       sayLine(ctx, t, [['owns', tOwns, .95], ['a', w('a piece', tOwns)], ['piece', tPc, .95]], tx, 470, 92);
       sayLine(ctx, t, [['of', w('of the machines', tOwns)], ['the', w('the machines', tOwns)], ['machines.', tMach]], tx, 572, 92);
+      ctx.restore();
       ctx.restore();
       ctx.restore(); ctx.restore();
     } };
