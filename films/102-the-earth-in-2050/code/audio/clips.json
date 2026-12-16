@@ -1,4 +1,131 @@
 {
  "_comment": "Film 102 clip metadata (clips_json.py). Empty list = ERSATZ version (silent quote cards, no clip cut yet). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
- "clips": []
+ "clips": [
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Erin Brockovich",
+   "role": "environmental campaigner",
+   "source": "F0rQlYyjx3o 25:44.73-25:58.82",
+   "url": "https://www.youtube.com/watch?v=F0rQlYyjx3o&t=1544s",
+   "src_start": 1544.73,
+   "src_end": 1558.82,
+   "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 14.09,
+   "slot_start": 91.91,
+   "slot_end": 106.0,
+   "sec": "1",
+   "transcript": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+   "in": 91.91,
+   "out": 106.0,
+   "ampel": "gelb",
+   "einordnung": "The campaigner Erin Brockovich hears from towns like that. She isn't against data centers as such. She's against secret deals, signed before the neighbors can ask a question.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "Look, I don't think this is about"
+    ],
+    [
+     2.31,
+     "trying to stop innovation."
+    ],
+    [
+     3.67,
+     "This is about where"
+    ],
+    [
+     5.34,
+     "you're building them,"
+    ],
+    [
+     6.54,
+     "how you're building them,"
+    ],
+    [
+     8.1,
+     "what resources are going"
+    ],
+    [
+     9.52,
+     "to be taken without"
+    ],
+    [
+     10.88,
+     "any type of questions."
+    ],
+    [
+     12.74,
+     "They don't want you"
+    ],
+    [
+     13.49,
+     "to ask questions."
+    ]
+   ],
+   "cue_end": 14.27
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Hannah Ritchie",
+   "role": "data scientist, Our World in Data",
+   "source": "GkAtcFOudDE 03:15.24-03:25.93",
+   "url": "https://www.youtube.com/watch?v=GkAtcFOudDE&t=195s",
+   "src_start": 195.24,
+   "src_end": 205.93,
+   "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 10.69,
+   "slot_start": 587.42,
+   "slot_end": 598.11,
+   "sec": "7",
+   "transcript": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+   "in": 587.42,
+   "out": 598.11,
+   "ampel": "gelb",
+   "einordnung": "It doesn't ask for guilt. Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "But I think the second thing"
+    ],
+    [
+     1.11,
+     "that I think people"
+    ],
+    [
+     1.86,
+     "underappreciate is the challenge"
+    ],
+    [
+     5.03,
+     "with energy demand for AI"
+    ],
+    [
+     6.95,
+     "is really a geographical"
+    ],
+    [
+     8.99,
+     "and localized problem."
+    ]
+   ],
+   "cue_end": 10.74
+  }
+ ]
 }

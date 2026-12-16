@@ -1,8 +1,9 @@
 // Film 102 "The Earth in 2050 If We Get AI Right" (The Good Takeoff) · one master timeline of SHOTS (scenes/c01.mjs … c10.mjs), each anchored
 // on a row of docs/shots.md (row id → sentence → its time in the VO). Engine = film #103's (= #95's). Plan: docs/MOTION.md + docs/shots.md
 // (tools/shots102.py) · kit: lib/f102_kit.mjs (globe, valley, scale, maps) + lib/f102_parts.mjs (charts, cards, icons) on lib/f103_kit.mjs.
-// Clip rows C3 / C2 anchor on the clip slots of the timing file (T.clip(id): kind 'clip', or 'ersatz' = a silent quote card of the clip's
-// length, today): full-frame clip shots (scenes/clips102.mjs) that show the footage once its frames exist, else the quote card plate.
+// Clip rows C3 / C2 anchor on the clip slots of the timing file (T.clip(id): kind 'clip' (since 16.12.2026), or 'ersatz' = a silent quote
+// card of the clip's length): full-frame clip shots (scenes/clips102.mjs) that show the footage in a frame once its frames exist
+// (tools/clipframes.sh), else the quote card plate.
 // Row times: the audio agent's row list (timing.json "lines", one row per sentence with the ids of tools/shots102.py), else a phrase search.
 // A shot = { id (its first row), draw(ctx, t, s), out: carrier into the NEXT shot { k: 'portal'|'pull'|'iris'|'slide'|'fn'|'cut', … , lead, dur } }.
 // The carrier runs from (next.a - lead) for dur seconds; both shots are drawn live (no frozen frames, no crossfades).
@@ -85,7 +86,7 @@ export async function build({ timingFile = TIMING } = {}) {
     else if (o.k === 'pull') K.pull(ctx, X.u, val(o.win), dA, dB, o);
     else if (o.k === 'iris') K.iris(ctx, X.u, val(o.c), dA, dB, o);
     else if (o.k === 'slide') K.slide(ctx, X.u, dA, dB, o);
-    else if (o.k === 'fn') o.fn(ctx, X.u, dA, dB, t);
+    else if (o.k === 'fn') o.fn(ctx, X.u, dA, dB, t, A.h);   // A.h: the helpers of the shot the carrier leaves (s.a, s.b, s.r …)
     else draw1(ctx, X.u < .5 ? A : B, t);
     return B;
   }
