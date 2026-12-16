@@ -1,6 +1,7 @@
 // Film 105 · the persistent layer over all shots: the SOURCE TAG top left (whose source, when; from the [ON SCREEN] notes of skript-v3.md).
 //   TAGS: [row id where the tag changes, text, colour key]; '' = no tag from that row on. Long tags shrink to fit 1060 px (never below 15 px).
 //   Colour keys: gold (a person / a quote) · steel (an institution, a report, statistics). The tag hides while clip footage owns the frame.
+import * as K from '../lib/f105_kit.mjs';
 import { P, rgba, span, rise, T, STEEL, capsW } from '../lib/f105_kit.mjs';
 import { clipCover } from './clips105.mjs';
 export const TAGS = [
@@ -70,7 +71,8 @@ export function drawHud(ctx, t, Tm, R) {
   if (i >= 0) {
     const [t0, s, c] = list[i], u = span(t, t0 - .12, t0 + .33), prev = i > 0 ? list[i - 1] : null;
     ctx.save(); ctx.beginPath(); ctx.rect(60, 44, 1240, 46); ctx.clip();
-    const one = (txt, col, k, dy) => { if (!txt || k <= 0) return; const size = Math.max(15, Math.min(19, 19 * 1060 / capsW(txt, 19, .16))); ctx.save(); ctx.globalAlpha *= k * .92; ctx.fillStyle = COL[col] || P.cream; ctx.fillRect(84, 58 + dy, 5, 18); T(ctx, txt, 102, 74 + dy, { size, weight: 600, col: COL[col] || P.cream, spacing: .16 }); ctx.restore(); };
+    const one = (txt, col, k, dy) => { if (!txt || k <= 0) return; const size = Math.max(15, Math.min(19, 19 * 1060 / capsW(txt, 19, .16))), bw = Math.min(1240, capsW(txt, size, .16) + 110); ctx.save(); ctx.globalAlpha *= k * .92;
+      ctx.fillStyle = K.lin(ctx, 60, 0, 60 + bw, 0, [[0, rgba('#050820', .6)], [.8, rgba('#050820', .45)], [1, rgba('#050820', 0)]]); ctx.fillRect(60, 50 + dy, bw, 34); ctx.fillStyle = COL[col] || P.cream; ctx.fillRect(84, 58 + dy, 5, 18); T(ctx, txt, 102, 74 + dy, { size, weight: 600, col: COL[col] || P.cream, spacing: .16 }); ctx.restore(); };
     if (prev && u < 1 && prev[1] !== s) one(prev[1], prev[2], 1 - u, -44 * rise(u));
     one(s, c, prev && prev[1] === s ? 1 : u, prev && prev[1] === s ? 0 : 44 * (1 - rise(u)));
     ctx.restore();
