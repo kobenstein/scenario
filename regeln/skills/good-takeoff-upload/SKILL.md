@@ -43,5 +43,5 @@ Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur
 2. **Repo:** Eintrag in `films/filme.json` (nr, ordner, titel, video, veroeffentlicht, skript_quellen, thumbnail_quelle, code_herkunft), Code nach `films/NN-titel/code/` (ohne Audio/Video/Dateien > 1 MB, die in der README listen), dann `python3 tools/sync_projektordner.py NN --youtube`.
 3. **Merge:** PR auf main öffnen und ohne Konflikt selbst mergen.
 4. **Filmliste (Jakobs Sheet):** „The Good Takeoff – Filme und Ideen“ (Google Sheets, ID `12yIldvXemnQQF1fD_COAev4Xy6W9XZfVI8VWpUIEKZ8`, Tab „Filme“) in place bearbeiten, nie neue Datei: Zeile #NN mit Status (geplant/online), Titel, Datum TT.MM.JJJJ, YouTube-Link, Notiz. Fehlt die Zeile, anhängen. Zwischen 10.11. und 27.11. wurde das vergessen, weil der Schritt nur in Abschnitt 2 stand.
-5. **Pin:** angepinnter Kanal-Kommentar aus Abschnitt 4 steht oben.
+5. **Pin:** `python3 tools/check_pins.py` grün (Exit 0); fehlt ein Pin, sofort posten + anpinnen (iMac offline → MacBook), nie vertagen. Nach Neu-Upload Pin auf der NEUEN ID (Jakob 16.12.).
 Jakob in der Release-Zeile melden: „Archiv: Drive ✓ Repo ✓ main ✓ Liste ✓ Pin ✓“ (oder was fehlt).
