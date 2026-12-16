@@ -1,0 +1,145 @@
+This is the Earth in twenty fifty. If we get A.I. right.
+
+You step outside. Clean air. A full river. And that long, quiet building by the highway is an A.I. data center. It never took a drop from your river. In winter, its waste heat warms your home.
+
+Today, people fight to keep that same building out of their towns. Some are sure A.I. will heal this planet. Others are just as sure it is eating it.
+
+So who is right?
+
+In America, a new A.I. data center down the road is now less welcome than a nuclear power plant.
+
+And yet each camp holds a fact it loves. Both come from the same year. Renewables made more of the world's electricity than coal, for the first time in a century. And data centers drew more power than ever.
+
+Both are true. So something else decides which Earth you get.
+
+Picture an old balance scale. One pan holds everything A.I. takes from the Earth. The other, everything it gives back.
+
+Start in Louisiana. For a single data center there, Fortune reports, the plan includes ten new gas power plants. Each is built to burn for decades.
+
+The campaigner Erin Brockovich hears from towns like that. She isn't against data centers as such. She's against secret deals, signed before the neighbors can ask a question.
+
+[CLIP C3: Erin Brockovich, F0rQlYyjx3o, 25:44.73–25:58.82 (geprüft 16.12.2026), "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions."]
+
+Now multiply that town. By twenty thirty, data centers are on course to use as much electricity as all of Japan does today. Most of their power still comes from coal and gas. And about a third of A.I.'s computing capacity stands where water is already scarce.
+
+Put that on the scale. It drops.
+
+The industry's answer is efficiency, and it's real. Google says a question to its A.I. became thirty-three times more efficient in a single year. Yet in one year, Google's total electricity use rose by more than a third. The build-out, the company's own report admits, is growing faster than the grid gets clean.
+
+So efficiency alone won't lift that pan. Is that the verdict?
+
+Not yet. All of Japan is only about three percent of the world's electricity. And the other pan isn't empty.
+
+In India, tens of millions of farmers got an A.I. monsoon forecast by text message. For a farmer, that can decide the year.
+
+And A.I. money now pays for clean power around the clock. A new geothermal plant has begun delivering, its builder says, and Google has signed up to buy much more.
+
+The energy analyst Michael Liebreich watched a whole industry wake up.
+
+[ZITATKARTE: Michael Liebreich, BloombergNEF, 24.12.2024: "This year will go down in history as the year the energy sector woke up to AI."]
+
+"This year," he wrote, "will go down in history as the year the energy sector woke up to A.I."
+
+But awake is not a direction. On the broad savings A.I. could bring, the International Energy Agency finds the policies "still lacking."
+
+So the scale swings back. But not level. Today, the first pan is still heavier.
+
+If both weights are real, what decides which way it tips by twenty fifty? [MID-ROLL]
+
+The answer comes from a rainforest.
+
+The latest count from Brazil's space research institute shows the smallest loss of Amazon forest ever recorded. About a quarter of what it was five years before.
+
+[pause]
+
+What changed? Not the technology. The same satellites had watched the forest fall for years. Seeing it saved nothing. A decision did: a government chose to act on what the satellites saw.
+
+That's what both camps miss. They argue about which side the machine is on. A machine isn't on a side. It speeds up whatever we point it at. Point A.I. at more gas, and we get there sooner. Point it at a living planet, and we get there sooner, too.
+
+A.I. won't decide what happens to the Earth. It will decide how fast.
+
+[pause]
+
+This channel exists for one reason: so that superintelligence goes well for everybody, and for the planet we share. Want that too? Then subscribe.
+
+So the direction has to be set first, before the speed arrives. Not with a blanket freeze: that only shifts the building elsewhere, the energy agency warns. With one rule any city, state or country can write.
+
+A new data center gets its grid connection only if it brings new clean power of its own, for the very hours its machines run. Where water is scarce, no cooling by evaporation. And its waste heat warms the town. That's the building from twenty fifty.
+
+In return, whoever brings clean power moves to the front of the line.
+
+Ireland already requires new data centers to cover at least eighty percent of their demand with new Irish renewables. No country demands the hourly match yet.
+
+And for everything else that burns, the same idea, one size larger: a cap on carbon. Europe's has roughly halved the emissions it covers.
+
+A limit says how much, not how. Here, honest people disagree.
+
+The fast, cheap way is sun, wind and batteries, plus data centers that ease off at peak hours. But it needs power lines and land, some of it near you.
+
+Others want power that doesn't depend on the weather: nuclear plants and geothermal heat. Steady, but costly and late.
+
+So if the rule is this clear, why isn't it happening? [MID-ROLL]
+
+Because right now, limits are being loosened. Even the European Commission wants its carbon cap to reach zero later than planned.
+
+Nobody in those rooms is a villain. Every limit costs speed, and no country wants to lose the race with China. Alex Epstein, the author of Fossil Future, makes that case.
+
+[ZITATKARTE: Alex Epstein, Autor von „Fossil Future“, Substack 16.7.2026 (Roundtable House Oversight Committee, 14.7.2026): "… energy is existential for AI." · "There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive."]
+
+"Energy is existential for A.I.," he says. The right policies, he argues, can let data centers make electricity "cheaper, not more expensive." Some in tech go further: the climate goals are lost anyway, so bet on A.I. instead of limits.
+
+Cheaper and faster may both come true. Neither one is a direction. And a limit works whether the bet pays off or not.
+
+Take an economist known for doubting climate alarm, Richard Tol. A recent study he co-wrote, not yet peer-reviewed, finds: "A.I. development is net polluting." It calls climate policy "complementary to A.I. development." A partner, not a brake.
+
+Yes, the rule costs. Data centers get more expensive, so everyone who uses A.I. pays a share.
+
+But we already pay for the other direction: governments spend seven hundred twenty-five billion dollars a year making fossil fuels cheaper. Of every dollar, eight cents reach the poorest fifth.
+
+And some people aren't waiting for governments.
+
+Punjab, Pakistan. Karamat Ali grows rice near Muridke. To power the pump at his well, he sold a dozen cows and buffaloes, and bought solar panels.
+
+Around four hundred thousand well pumps in Pakistan have switched to sunlight. That is abundance, built from below. But sunlight sends no bill, so farmers pump more often. Under Punjab, the groundwater is sinking. Researchers there now steer water back into the ground.
+
+Abundant energy is not abundant nature. The living world needs limits of its own.
+
+And after all we've taken from it, can it still come back? [MID-ROLL]
+
+Ask the green sea turtle. It was listed as endangered. Today it's listed as "least concern."
+
+No machine did that. People guarded the nesting beaches. Fishing crews changed their nets.
+
+[pause]
+
+That quiet building takes the same thing: decisions, with dates on them.
+
+Twenty twenty-seven, the next twelve months. Europe starts grading data centers from A to G, like refrigerators. And in the good version, the first cities write the rule: no clean power, no connection.
+
+Twenty thirty. Every new data center brings its own clean power.
+
+Twenty thirty-five. The world's emissions have nearly halved.
+
+Twenty forty. More than two thirds are gone.
+
+We're not on track. Today's policies lead toward almost three degrees of warming. Getting on track asks something of you.
+
+Say yes to the power line and the wind turbine you'd rather not see. When a data center comes to your town, ask two questions: where does its power come from, hour by hour? And how does it cool? That protects your bill, your air and your river.
+
+It doesn't ask for guilt. Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.
+
+[CLIP C2: Hannah Ritchie, GkAtcFOudDE, 03:15.24–03:25.93 (geprüft 16.12.2026), "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem."]
+
+Put the pressure where the permits are signed.
+
+Twenty fifty. You step outside again. Clean air. A full river. In the Amazon, the old scars have turned green. Under Punjab, the groundwater is coming back. And the buildings that answer a whole planet's questions run on sun, on wind, on the heat of the Earth itself. People want one in their town.
+
+Now you know what that long, quiet building stands on. A question, asked at a town meeting. A rule, written before the machines arrived. A power line somebody said yes to.
+
+A.I. won't decide what happens to the Earth. It will decide how fast. The direction is ours. Set it first.
+
+This channel exists so that superintelligence goes well for everybody, on a living Earth. Want that too? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+And on a beach somebody guarded, a green turtle comes ashore to nest.

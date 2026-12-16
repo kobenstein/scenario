@@ -1,0 +1,393 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] This is the Earth in twenty fifty. If we get A.I. right.",
+  "script": "This is the Earth in twenty fifty. If we get A.I. right.",
+  "chars": 56
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "You step outside. Clean air. A full river. And that long, quiet building by the highway is an A.I. data center. It never took a drop from your river. In winter, its waste heat warms your home.",
+  "script": "You step outside. Clean air. A full river. And that long, quiet building by the highway is an A.I. data center. It never took a drop from your river. In winter, its waste heat warms your home.",
+  "chars": 192
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "Today, people fight to keep that same building out of their towns. Some are sure A.I. will heal this planet. Others are just as sure it is eating it.\n\nSo who is right?",
+  "script": "Today, people fight to keep that same building out of their towns. Some are sure A.I. will heal this planet. Others are just as sure it is eating it.\n\nSo who is right?",
+  "chars": 167
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "In America, a new A.I. data center down the road is now less welcome than a nuclear power plant.\n\nAnd yet each camp holds a fact it loves. Both come from the same year. Renewables made more of the world's electricity than coal, for the first time in a century. And data centers drew more power than ever.\n\nBoth are true. So something else decides which Earth you get.",
+  "script": "In America, a new A.I. data center down the road is now less welcome than a nuclear power plant.\n\nAnd yet each camp holds a fact it loves. Both come from the same year. Renewables made more of the world's electricity than coal, for the first time in a century. And data centers drew more power than ever.\n\nBoth are true. So something else decides which Earth you get.",
+  "chars": 367
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "Picture an old balance scale. One pan holds everything A.I. takes from the Earth. The other, everything it gives back.",
+  "script": "Picture an old balance scale. One pan holds everything A.I. takes from the Earth. The other, everything it gives back.",
+  "chars": 118
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "Start in Louisiana. For a single data center there, Fortune reports, the plan includes ten new gas power plants. Each is built to burn for decades.\n\nThe campaigner Erin Brockovich hears from towns like that. She isn't against data centers as such. She's against secret deals, signed before the neighbors can ask a question.",
+  "script": "Start in Louisiana. For a single data center there, Fortune reports, the plan includes ten new gas power plants. Each is built to burn for decades.\n\nThe campaigner Erin Brockovich hears from towns like that. She isn't against data centers as such. She's against secret deals, signed before the neighbors can ask a question.",
+  "chars": 323,
+  "lead": "C3"
+ },
+ {
+  "id": "C3",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Erin Brockovich",
+  "role": "environmental campaigner",
+  "source": "F0rQlYyjx3o 25:44.73–25:58.82",
+  "tc_note": "geprüft 16.12.2026",
+  "wording": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+  "est_dur": 14.09,
+  "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+  "video": "Erin Brockovich: 4,000 People Asked Me To Investigate Data Centers. Here's What I Found. · Offline with Jon Favreau (Crooked Media) · 3.10.2026 · 1:09:29"
+ },
+ {
+  "id": "C3e",
+  "sec": "1",
+  "ersatz": "C3",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 14.09,
+  "speaker": "Erin Brockovich",
+  "quote": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+  "card_label": "ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+  "source": "F0rQlYyjx3o 25:44.73–25:58.82"
+ },
+ {
+  "id": "t06",
+  "sec": "1",
+  "text": "Now multiply that town. By twenty thirty, data centers are on course to use as much electricity as all of Japan does today. Most of their power still comes from coal and gas. And about a third of A.I.'s computing capacity stands where water is already scarce.\n\nPut that on the scale. It drops.",
+  "script": "Now multiply that town. By twenty thirty, data centers are on course to use as much electricity as all of Japan does today. Most of their power still comes from coal and gas. And about a third of A.I.'s computing capacity stands where water is already scarce.\n\nPut that on the scale. It drops.",
+  "chars": 293
+ },
+ {
+  "id": "t07",
+  "sec": "1",
+  "text": "The industry's answer is efficiency, and it's real. Google says a question to its A.I. became thirty-three times more efficient in a single year. Yet in one year, Google's total electricity use rose by more than a third. The build-out, the company's own report admits, is growing faster than the grid gets clean.\n\nSo efficiency alone won't lift that pan. Is that the verdict?",
+  "script": "The industry's answer is efficiency, and it's real. Google says a question to its A.I. became thirty-three times more efficient in a single year. Yet in one year, Google's total electricity use rose by more than a third. The build-out, the company's own report admits, is growing faster than the grid gets clean.\n\nSo efficiency alone won't lift that pan. Is that the verdict?",
+  "chars": 375
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "Not yet. All of Japan is only about three percent of the world's electricity. And the other pan isn't empty.",
+  "script": "Not yet. All of Japan is only about three percent of the world's electricity. And the other pan isn't empty.",
+  "chars": 108
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "In India, tens of millions of farmers got an A.I. monsoon forecast by text message. For a farmer, that can decide the year.",
+  "script": "In India, tens of millions of farmers got an A.I. monsoon forecast by text message. For a farmer, that can decide the year.",
+  "chars": 123
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "And A.I. money now pays for clean power around the clock. A new geothermal plant has begun delivering, its builder says, and Google has signed up to buy much more.\n\nThe energy analyst Michael Liebreich watched a whole industry wake up.",
+  "script": "And A.I. money now pays for clean power around the clock. A new geothermal plant has begun delivering, its builder says, and Google has signed up to buy much more.\n\nThe energy analyst Michael Liebreich watched a whole industry wake up.",
+  "chars": 235
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+  "script": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+  "chars": 94,
+  "card": "Z1",
+  "speaker": "Michael Liebreich",
+  "card_quote": "This year will go down in history as the year the energy sector woke up to AI.",
+  "card_source": "BloombergNEF, 24.12.2024"
+ },
+ {
+  "id": "t12",
+  "sec": "2",
+  "text": "But awake is not a direction. On the broad savings A.I. could bring, the International Energy Agency finds the policies \"still lacking.\"\n\nSo the scale swings back. But not level. Today, the first pan is still heavier.\n\nIf both weights are real, what decides which way it tips by twenty fifty?",
+  "script": "But awake is not a direction. On the broad savings A.I. could bring, the International Energy Agency finds the policies \"still lacking.\"\n\nSo the scale swings back. But not level. Today, the first pan is still heavier.\n\nIf both weights are real, what decides which way it tips by twenty fifty?",
+  "chars": 292,
+  "midroll": true
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "The answer comes from a rainforest.\n\nThe latest count from Brazil's space research institute shows the smallest loss of Amazon forest ever recorded. About a quarter of what it was five years before.",
+  "script": "The answer comes from a rainforest.\n\nThe latest count from Brazil's space research institute shows the smallest loss of Amazon forest ever recorded. About a quarter of what it was five years before.",
+  "chars": 198,
+  "pause": true
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "What changed? Not the technology. The same satellites had watched the forest fall for years. Seeing it saved nothing. A decision did: a government chose to act on what the satellites saw.",
+  "script": "What changed? Not the technology. The same satellites had watched the forest fall for years. Seeing it saved nothing. A decision did: a government chose to act on what the satellites saw.",
+  "chars": 187
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "That's what both camps miss. They argue about which side the machine is on. A machine isn't on a side. It speeds up whatever we point it at. Point A.I. at more gas, and we get there sooner. Point it at a living planet, and we get there sooner, too.",
+  "script": "That's what both camps miss. They argue about which side the machine is on. A machine isn't on a side. It speeds up whatever we point it at. Point A.I. at more gas, and we get there sooner. Point it at a living planet, and we get there sooner, too.",
+  "chars": 248
+ },
+ {
+  "id": "t16",
+  "sec": "3",
+  "text": "A.I. won't decide what happens to the Earth. It will decide how fast.",
+  "script": "A.I. won't decide what happens to the Earth. It will decide how fast.",
+  "chars": 69,
+  "pause": true
+ },
+ {
+  "id": "t17",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that superintelligence goes well for everybody, and for the planet we share. Want that too? Then subscribe.",
+  "script": "This channel exists for one reason: so that superintelligence goes well for everybody, and for the planet we share. Want that too? Then subscribe.",
+  "chars": 146,
+  "cta": true
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "So the direction has to be set first, before the speed arrives. Not with a blanket freeze: that only shifts the building elsewhere, the energy agency warns. With one rule any city, state or country can write.",
+  "script": "So the direction has to be set first, before the speed arrives. Not with a blanket freeze: that only shifts the building elsewhere, the energy agency warns. With one rule any city, state or country can write.",
+  "chars": 208
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "A new data center gets its grid connection only if it brings new clean power of its own, for the very hours its machines run. Where water is scarce, no cooling by evaporation. And its waste heat warms the town. That's the building from twenty fifty.\n\nIn return, whoever brings clean power moves to the front of the line.",
+  "script": "A new data center gets its grid connection only if it brings new clean power of its own, for the very hours its machines run. Where water is scarce, no cooling by evaporation. And its waste heat warms the town. That's the building from twenty fifty.\n\nIn return, whoever brings clean power moves to the front of the line.",
+  "chars": 320
+ },
+ {
+  "id": "t20",
+  "sec": "4",
+  "text": "Ireland already requires new data centers to cover at least eighty percent of their demand with new Irish renewables. No country demands the hourly match yet.",
+  "script": "Ireland already requires new data centers to cover at least eighty percent of their demand with new Irish renewables. No country demands the hourly match yet.",
+  "chars": 158
+ },
+ {
+  "id": "t21",
+  "sec": "4",
+  "text": "And for everything else that burns, the same idea, one size larger: a cap on carbon. Europe's has roughly halved the emissions it covers.",
+  "script": "And for everything else that burns, the same idea, one size larger: a cap on carbon. Europe's has roughly halved the emissions it covers.",
+  "chars": 137
+ },
+ {
+  "id": "t22",
+  "sec": "4",
+  "text": "A limit says how much, not how. Here, honest people disagree.\n\nThe fast, cheap way is sun, wind and batteries, plus data centers that ease off at peak hours. But it needs power lines and land, some of it near you.",
+  "script": "A limit says how much, not how. Here, honest people disagree.\n\nThe fast, cheap way is sun, wind and batteries, plus data centers that ease off at peak hours. But it needs power lines and land, some of it near you.",
+  "chars": 213
+ },
+ {
+  "id": "t23",
+  "sec": "4",
+  "text": "Others want power that doesn't depend on the weather: nuclear plants and geothermal heat. Steady, but costly and late.\n\nSo if the rule is this clear, why isn't it happening?",
+  "script": "Others want power that doesn't depend on the weather: nuclear plants and geothermal heat. Steady, but costly and late.\n\nSo if the rule is this clear, why isn't it happening?",
+  "chars": 173,
+  "midroll": true
+ },
+ {
+  "id": "t24",
+  "sec": "5",
+  "text": "Because right now, limits are being loosened. Even the European Commission wants its carbon cap to reach zero later than planned.",
+  "script": "Because right now, limits are being loosened. Even the European Commission wants its carbon cap to reach zero later than planned.",
+  "chars": 129
+ },
+ {
+  "id": "t25",
+  "sec": "5",
+  "text": "Nobody in those rooms is a villain. Every limit costs speed, and no country wants to lose the race with China. Alex Epstein, the author of Fossil Future, makes that case.",
+  "script": "Nobody in those rooms is a villain. Every limit costs speed, and no country wants to lose the race with China. Alex Epstein, the author of Fossil Future, makes that case.",
+  "chars": 170
+ },
+ {
+  "id": "t26",
+  "sec": "5",
+  "text": "\"Energy is existential for A.I.,\" he says. The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\" Some in tech go further: the climate goals are lost anyway, so bet on A.I. instead of limits.",
+  "script": "\"Energy is existential for A.I.,\" he says. The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\" Some in tech go further: the climate goals are lost anyway, so bet on A.I. instead of limits.",
+  "chars": 236,
+  "card": "Z2",
+  "speaker": "Alex Epstein",
+  "card_quote": "… energy is existential for AI.\" · \"There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive.",
+  "card_source": "Autor von „Fossil Future“, Substack 16.7.2026 (Roundtable House Oversight Committee, 14.7.2026)"
+ },
+ {
+  "id": "t27",
+  "sec": "5",
+  "text": "Cheaper and faster may both come true. Neither one is a direction. And a limit works whether the bet pays off or not.",
+  "script": "Cheaper and faster may both come true. Neither one is a direction. And a limit works whether the bet pays off or not.",
+  "chars": 117
+ },
+ {
+  "id": "t28",
+  "sec": "5",
+  "text": "Take an economist known for doubting climate alarm, Richard Tol. A recent study he co-wrote, not yet peer-reviewed, finds: \"A.I. development is net polluting.\" It calls climate policy \"complementary to A.I. development.\" A partner, not a brake.",
+  "script": "Take an economist known for doubting climate alarm, Richard Tol. A recent study he co-wrote, not yet peer-reviewed, finds: \"A.I. development is net polluting.\" It calls climate policy \"complementary to A.I. development.\" A partner, not a brake.",
+  "chars": 244
+ },
+ {
+  "id": "t29",
+  "sec": "5",
+  "text": "Yes, the rule costs. Data centers get more expensive, so everyone who uses A.I. pays a share.\n\nBut we already pay for the other direction: governments spend seven hundred twenty-five billion dollars a year making fossil fuels cheaper. Of every dollar, eight cents reach the poorest fifth.\n\nAnd some people aren't waiting for governments.",
+  "script": "Yes, the rule costs. Data centers get more expensive, so everyone who uses A.I. pays a share.\n\nBut we already pay for the other direction: governments spend seven hundred twenty-five billion dollars a year making fossil fuels cheaper. Of every dollar, eight cents reach the poorest fifth.\n\nAnd some people aren't waiting for governments.",
+  "chars": 337
+ },
+ {
+  "id": "t30",
+  "sec": "6",
+  "text": "Punjab, Pakistan. Karamat Ali grows rice near Muridke. To power the pump at his well, he sold a dozen cows and buffaloes, and bought solar panels.",
+  "script": "Punjab, Pakistan. Karamat Ali grows rice near Muridke. To power the pump at his well, he sold a dozen cows and buffaloes, and bought solar panels.",
+  "chars": 146
+ },
+ {
+  "id": "t31",
+  "sec": "6",
+  "text": "Around four hundred thousand well pumps in Pakistan have switched to sunlight. That is abundance, built from below. But sunlight sends no bill, so farmers pump more often. Under Punjab, the groundwater is sinking. Researchers there now steer water back into the ground.",
+  "script": "Around four hundred thousand well pumps in Pakistan have switched to sunlight. That is abundance, built from below. But sunlight sends no bill, so farmers pump more often. Under Punjab, the groundwater is sinking. Researchers there now steer water back into the ground.",
+  "chars": 269
+ },
+ {
+  "id": "t32",
+  "sec": "6",
+  "text": "Abundant energy is not abundant nature. The living world needs limits of its own.\n\nAnd after all we've taken from it, can it still come back?",
+  "script": "Abundant energy is not abundant nature. The living world needs limits of its own.\n\nAnd after all we've taken from it, can it still come back?",
+  "chars": 141,
+  "midroll": true
+ },
+ {
+  "id": "t33",
+  "sec": "7",
+  "text": "Ask the green sea turtle. It was listed as endangered. Today it's listed as \"least concern.\"\n\nNo machine did that. People guarded the nesting beaches. Fishing crews changed their nets.",
+  "script": "Ask the green sea turtle. It was listed as endangered. Today it's listed as \"least concern.\"\n\nNo machine did that. People guarded the nesting beaches. Fishing crews changed their nets.",
+  "chars": 184,
+  "pause": true
+ },
+ {
+  "id": "t34",
+  "sec": "7",
+  "text": "That quiet building takes the same thing: decisions, with dates on them.",
+  "script": "That quiet building takes the same thing: decisions, with dates on them.",
+  "chars": 72
+ },
+ {
+  "id": "t35",
+  "sec": "7",
+  "text": "Twenty twenty-seven, the next twelve months. Europe starts grading data centers from A to G, like refrigerators. And in the good version, the first cities write the rule: no clean power, no connection.\n\nTwenty thirty. Every new data center brings its own clean power.\n\nTwenty thirty-five. The world's emissions have nearly halved.\n\nTwenty forty. More than two thirds are gone.",
+  "script": "Twenty twenty-seven, the next twelve months. Europe starts grading data centers from A to G, like refrigerators. And in the good version, the first cities write the rule: no clean power, no connection.\n\nTwenty thirty. Every new data center brings its own clean power.\n\nTwenty thirty-five. The world's emissions have nearly halved.\n\nTwenty forty. More than two thirds are gone.",
+  "chars": 376
+ },
+ {
+  "id": "t36",
+  "sec": "7",
+  "text": "We're not on track. Today's policies lead toward almost three degrees of warming. Getting on track asks something of you.",
+  "script": "We're not on track. Today's policies lead toward almost three degrees of warming. Getting on track asks something of you.",
+  "chars": 121
+ },
+ {
+  "id": "t37",
+  "sec": "7",
+  "text": "Say yes to the power line and the wind turbine you'd rather not see. When a data center comes to your town, ask two questions: where does its power come from, hour by hour? And how does it cool? That protects your bill, your air and your river.",
+  "script": "Say yes to the power line and the wind turbine you'd rather not see. When a data center comes to your town, ask two questions: where does its power come from, hour by hour? And how does it cool? That protects your bill, your air and your river.",
+  "chars": 244
+ },
+ {
+  "id": "t38",
+  "sec": "7",
+  "text": "It doesn't ask for guilt. Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.",
+  "script": "It doesn't ask for guilt. Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.",
+  "chars": 111,
+  "lead": "C2"
+ },
+ {
+  "id": "C2",
+  "sec": "7",
+  "slot": true,
+  "speaker": "Hannah Ritchie",
+  "role": "data scientist, Our World in Data",
+  "source": "GkAtcFOudDE 03:15.24–03:25.93",
+  "tc_note": "geprüft 16.12.2026",
+  "wording": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+  "est_dur": 10.69,
+  "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+  "video": "AI Uses Less Power Than You Think. The Real Problem Is Worse · The Prof G Pod – Scott Galloway · 20.8.2026 · 47:55"
+ },
+ {
+  "id": "C2e",
+  "sec": "7",
+  "ersatz": "C2",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 10.69,
+  "speaker": "Hannah Ritchie",
+  "quote": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+  "card_label": "HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+  "source": "GkAtcFOudDE 03:15.24–03:25.93"
+ },
+ {
+  "id": "t39",
+  "sec": "7",
+  "text": "Put the pressure where the permits are signed.",
+  "script": "Put the pressure where the permits are signed.",
+  "chars": 46
+ },
+ {
+  "id": "t40",
+  "sec": "S",
+  "text": "Twenty fifty. You step outside again. Clean air. A full river. In the Amazon, the old scars have turned green. Under Punjab, the groundwater is coming back. And the buildings that answer a whole planet's questions run on sun, on wind, on the heat of the Earth itself. People want one in their town.",
+  "script": "Twenty fifty. You step outside again. Clean air. A full river. In the Amazon, the old scars have turned green. Under Punjab, the groundwater is coming back. And the buildings that answer a whole planet's questions run on sun, on wind, on the heat of the Earth itself. People want one in their town.",
+  "chars": 298
+ },
+ {
+  "id": "t41",
+  "sec": "S",
+  "text": "Now you know what that long, quiet building stands on. A question, asked at a town meeting. A rule, written before the machines arrived. A power line somebody said yes to.",
+  "script": "Now you know what that long, quiet building stands on. A question, asked at a town meeting. A rule, written before the machines arrived. A power line somebody said yes to.",
+  "chars": 171
+ },
+ {
+  "id": "t42",
+  "sec": "S",
+  "text": "A.I. won't decide what happens to the Earth. It will decide how fast. The direction is ours. Set it first.",
+  "script": "A.I. won't decide what happens to the Earth. It will decide how fast. The direction is ours. Set it first.",
+  "chars": 106
+ },
+ {
+  "id": "t43",
+  "sec": "S",
+  "text": "This channel exists so that superintelligence goes well for everybody, on a living Earth. Want that too? Then subscribe.",
+  "script": "This channel exists so that superintelligence goes well for everybody, on a living Earth. Want that too? Then subscribe.",
+  "chars": 120,
+  "cta": true
+ },
+ {
+  "id": "t44",
+  "sec": "S",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t45",
+  "sec": "S",
+  "text": "And on a beach somebody guarded, a green turtle comes ashore to nest.",
+  "script": "And on a beach somebody guarded, a green turtle comes ashore to nest.",
+  "chars": 69
+ }
+]

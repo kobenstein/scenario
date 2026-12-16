@@ -1,0 +1,460 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] A.I. was built on your work.",
+  "script": "A.I. was built on your work.",
+  "chars": 51,
+  "hash": "754041c33ef8"
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "The answer you typed into a forum, late at night, to help a stranger. The review you wrote. The post you shared. The photo, with the caption you thought about for a minute.",
+  "script": "The answer you typed into a forum, late at night, to help a stranger. The review you wrote. The post you shared. The photo, with the caption you thought about for a minute.",
+  "chars": 172,
+  "hash": "d8f87aa7870c"
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "It's all in there. Inside a machine that has read more than any human ever could. Nobody asked you. Nobody paid you.",
+  "script": "It's all in there. Inside a machine that has read more than any human ever could. Nobody asked you. Nobody paid you.",
+  "chars": 116,
+  "hash": "8f3c12f2013f"
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "So what are you owed?",
+  "script": "So what are you owed?",
+  "chars": 21,
+  "hash": "bd4a8830373c"
+ },
+ {
+  "id": "t04",
+  "sec": "H",
+  "text": "Some people are already getting paid. Big platforms that sell access to their users' posts. Book authors and their publishers, about three thousand dollars a book.",
+  "script": "Some people are already getting paid. Big platforms that sell access to their users' posts. Book authors and their publishers, about three thousand dollars a book.",
+  "chars": 163,
+  "hash": "8c373c7df33e"
+ },
+ {
+  "id": "t05",
+  "sec": "H",
+  "text": "But not you. And not because someone forgot. You can't be paid that way at all. There are billions of people like you, and no record of whose words are whose.",
+  "script": "But not you. And not because someone forgot. You can't be paid that way at all. There are billions of people like you, and no record of whose words are whose.",
+  "chars": 158,
+  "hash": "396f8fb6f9a3"
+ },
+ {
+  "id": "t06",
+  "sec": "H",
+  "text": "So a check will never find you. But a different kind of payment could. Not a check for a few. A share for everyone.",
+  "script": "So a check will never find you. But a different kind of payment could. Not a check for a few. A share for everyone.",
+  "chars": 115,
+  "hash": "1544ebfda11d"
+ },
+ {
+  "id": "t07",
+  "sec": "H",
+  "text": "Because it was built from all of us. So a piece of it should belong to all of us.",
+  "script": "Because it was built from all of us. So a piece of it should belong to all of us.",
+  "chars": 81,
+  "hash": "cb751671afff"
+ },
+ {
+  "id": "t08",
+  "sec": "H",
+  "text": "And inside the companies that built it, some people saw it clearly. Now some of those same companies are putting that share on the table.",
+  "script": "And inside the companies that built it, some people saw it clearly. Now some of those same companies are putting that share on the table.",
+  "chars": 137,
+  "hash": "479dfb72000b"
+ },
+ {
+  "id": "t09",
+  "sec": "1",
+  "text": "Look at what's inside. If you post on Facebook or Instagram, Meta uses your public posts to train its A.I. LinkedIn does the same with your profile and your posts, switched on by default.",
+  "script": "Look at what's inside. If you post on Facebook or Instagram, Meta uses your public posts to train its A.I. LinkedIn does the same with your profile and your posts, switched on by default.",
+  "chars": 187,
+  "hash": "062f88dde6bb"
+ },
+ {
+  "id": "t10",
+  "sec": "1",
+  "text": "One of Microsoft's own scientists wrote it down, in an internal paper that a court case brought into the open in September. He called the training possibly \"the largest theft of labor in human history.\"",
+  "script": "One of Microsoft's own scientists wrote it down, in an internal paper that a court case brought into the open in September. He called the training possibly \"the largest theft of labor in human history.\"",
+  "chars": 202,
+  "hash": "f4b32296a1c9"
+ },
+ {
+  "id": "t11",
+  "sec": "1",
+  "text": "That's one employee. Microsoft says his words reflect \"one employee's individual perspective, are not a legal analysis, and do not represent the company's views.\" Fair enough.",
+  "script": "That's one employee. Microsoft says his words reflect \"one employee's individual perspective, are not a legal analysis, and do not represent the company's views.\" Fair enough.",
+  "chars": 175,
+  "hash": "5cd7b8fe9e63"
+ },
+ {
+  "id": "t12",
+  "sec": "1",
+  "text": "Is that theft, or simply how learning works? The builders say it's learning.",
+  "script": "Is that theft, or simply how learning works? The builders say it's learning.",
+  "chars": 76,
+  "hash": "f56f728eaa51"
+ },
+ {
+  "id": "t13",
+  "sec": "1",
+  "text": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
+  "script": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
+  "chars": 103,
+  "hash": "3c5ea1159557",
+  "lead": "K2",
+  "lead_mode": "both"
+ },
+ {
+  "id": "K2",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Sam Altman",
+  "org": "OpenAI",
+  "source": "ZEITMARKE OFFEN",
+  "topic": "Fair Use / ob Urheber bezahlt werden sollen"
+ },
+ {
+  "id": "t14",
+  "sec": "1",
+  "text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+  "script": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+  "chars": 110,
+  "hash": "706e1d55456a",
+  "ersatz": "K2"
+ },
+ {
+  "id": "t15",
+  "sec": "1",
+  "text": "It's a serious argument. You learn by reading too. And in this case, the court hasn't ruled yet.",
+  "script": "It's a serious argument. You learn by reading too. And in this case, the court hasn't ruled yet.",
+  "chars": 96,
+  "hash": "12c657aa5756"
+ },
+ {
+  "id": "t16",
+  "sec": "1",
+  "text": "But while the lawyers argue, money has started to move. A court has approved Anthropic's deal with book authors: about three thousand dollars per book. Reddit earns from licensing deals with Google and OpenAI. And the internet company Cloudflare now blocks A.I. crawlers by default. It's testing a way to charge them for every page they take.",
+  "script": "But while the lawyers argue, money has started to move. A court has approved Anthropic's deal with book authors: about three thousand dollars per book. Reddit earns from licensing deals with Google and OpenAI. And the internet company Cloudflare now blocks A.I. crawlers by default. It's testing a way to charge them for every page they take.",
+  "chars": 342,
+  "hash": "564313ae0dba"
+ },
+ {
+  "id": "t17",
+  "sec": "1",
+  "text": "Now look at who gets paid. The author with a book on the shelf. The platform with a contract. The website with a lock on the door. Each of them can prove what's theirs. Each of them can say no.",
+  "script": "Now look at who gets paid. The author with a book on the shelf. The platform with a contract. The website with a lock on the door. Each of them can prove what's theirs. Each of them can say no.",
+  "chars": 193,
+  "hash": "12588496a6b3"
+ },
+ {
+  "id": "t18",
+  "sec": "1",
+  "text": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
+  "script": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
+  "chars": 102,
+  "hash": "e3696e76576a",
+  "lead": "K1",
+  "lead_mode": "both"
+ },
+ {
+  "id": "K1",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Matthew Prince",
+  "org": "Cloudflare",
+  "source": "ZEITMARKE OFFEN",
+  "topic": "wer das Netz bezahlt / KI-Firmen sollen zahlen"
+ },
+ {
+  "id": "t19",
+  "sec": "1",
+  "text": "In his words: The web has never been free. Someone has always paid for it.",
+  "script": "In his words: The web has never been free. Someone has always paid for it.",
+  "chars": 74,
+  "hash": "6e038b955ec1",
+  "ersatz": "K1"
+ },
+ {
+  "id": "t20",
+  "sec": "1",
+  "text": "So what about the billions of people who can't prove a thing? One company wants to be paid more for exactly their words. Would any of that money ever reach you?",
+  "script": "So what about the billions of people who can't prove a thing? One company wants to be paid more for exactly their words. Would any of that money ever reach you?",
+  "chars": 160,
+  "hash": "ad20ae61915a",
+  "midroll": true
+ },
+ {
+  "id": "t21",
+  "sec": "2",
+  "text": "That company is Reddit. It reportedly wants A.I. companies to pay it more whenever its posts get quoted in A.I. answers. But that money would go to Reddit, not to the millions whose words taught the machine how we talk.",
+  "script": "That company is Reddit. It reportedly wants A.I. companies to pay it more whenever its posts get quoted in A.I. answers. But that money would go to Reddit, not to the millions whose words taught the machine how we talk.",
+  "chars": 219,
+  "hash": "8cbb9e84db13"
+ },
+ {
+  "id": "t22",
+  "sec": "2",
+  "text": "Try to write their check. Your forum answer has no contract. Your review has no registration number.",
+  "script": "Try to write their check. Your forum answer has no contract. Your review has no registration number.",
+  "chars": 100,
+  "hash": "6678ece09d56"
+ },
+ {
+  "id": "t23",
+  "sec": "2",
+  "text": "And there's a second problem. A one-time payment assumes the machine is finished with you. It isn't.",
+  "script": "And there's a second problem. A one-time payment assumes the machine is finished with you. It isn't.",
+  "chars": 100,
+  "hash": "6d2a8182397f"
+ },
+ {
+  "id": "t24",
+  "sec": "2",
+  "text": "In those same Microsoft files, staff warned of a \"doom loop,\" a threat to the quality of the machines themselves. On Stack Overflow, the biggest help site for programmers, new questions fell from about two hundred thousand a month at its peak to fewer than a thousand. Many people now ask the machine instead. And on Wikipedia, fewer humans visit than before.",
+  "script": "In those same Microsoft files, staff warned of a \"doom loop,\" a threat to the quality of the machines themselves. On Stack Overflow, the biggest help site for programmers, new questions fell from about two hundred thousand a month at its peak to fewer than a thousand. Many people now ask the machine instead. And on Wikipedia, fewer humans visit than before.",
+  "chars": 359,
+  "hash": "69a2001a602c"
+ },
+ {
+  "id": "t25",
+  "sec": "2",
+  "text": "Marshall Miller at the Wikimedia Foundation sees it up close.",
+  "script": "Marshall Miller at the Wikimedia Foundation sees it up close.",
+  "chars": 61,
+  "hash": "e080cecb2b76",
+  "lead": "K3",
+  "lead_mode": "both"
+ },
+ {
+  "id": "K3",
+  "sec": "2",
+  "slot": true,
+  "speaker": "Marshall Miller",
+  "org": "Wikimedia Foundation",
+  "source": "ZEITMARKE OFFEN",
+  "topic": "Rückgang menschlicher Besuche durch generative KI"
+ },
+ {
+  "id": "t26",
+  "sec": "2",
+  "text": "In the foundation's own words: these declines reflect the impact of generative A.I. and social media.",
+  "script": "In the foundation's own words: these declines reflect the impact of generative A.I. and social media.",
+  "chars": 101,
+  "hash": "0860622690df",
+  "ersatz": "K3"
+ },
+ {
+  "id": "t27",
+  "sec": "2",
+  "text": "Feed a machine only its own words, and over a few generations it turns to nonsense. Researchers in London found the cure: a single data point from outside that loop, one piece of real human work, was enough to stop the slide. Just one. Those were simple models, but the lesson is hard to miss. The machine can't make that piece for itself. And the companies already pay for it. One firm, Mercor, says it pays experts around a hundred dollars an hour on average to feed the machines fresh human work.",
+  "script": "Feed a machine only its own words, and over a few generations it turns to nonsense. Researchers in London found the cure: a single data point from outside that loop, one piece of real human work, was enough to stop the slide. Just one. Those were simple models, but the lesson is hard to miss. The machine can't make that piece for itself. And the companies already pay for it. One firm, Mercor, says it pays experts around a hundred dollars an hour on average to feed the machines fresh human work.",
+  "chars": 499,
+  "hash": "a36bd52fb17c"
+ },
+ {
+  "id": "t28",
+  "sec": "2",
+  "text": "So the machine doesn't need you once. It needs you for as long as it runs. A single payment can't settle a debt that keeps growing.",
+  "script": "So the machine doesn't need you once. It needs you for as long as it runs. A single payment can't settle a debt that keeps growing.",
+  "chars": 131,
+  "hash": "d4848fe64882"
+ },
+ {
+  "id": "t29",
+  "sec": "2",
+  "text": "So if you can't pay everyone once, how do you pay everyone forever?",
+  "script": "So if you can't pay everyone once, how do you pay everyone forever?",
+  "chars": 67,
+  "hash": "b0b49585759b",
+  "midroll": true
+ },
+ {
+  "id": "t30",
+  "sec": "3",
+  "text": "One place has already answered almost exactly that question. Alaska.",
+  "script": "One place has already answered almost exactly that question. Alaska.",
+  "chars": 68,
+  "hash": "dee18578a797"
+ },
+ {
+  "id": "t31",
+  "sec": "3",
+  "text": "Under Alaska's ground, there is oil. And Alaska decided that this oil belongs to everyone who lives there. So the oil money feeds a fund. And every year, every resident gets a dividend from it. The same amount for each person. This year, twelve hundred dollars.",
+  "script": "Under Alaska's ground, there is oil. And Alaska decided that this oil belongs to everyone who lives there. So the oil money feeds a fund. And every year, every resident gets a dividend from it. The same amount for each person. This year, twelve hundred dollars.",
+  "chars": 261,
+  "hash": "1efe568363a1"
+ },
+ {
+  "id": "t32",
+  "sec": "3",
+  "text": "Nobody has to prove they found the oil. Living there is enough. And nobody calls it charity. It's what owners get.",
+  "script": "Nobody has to prove they found the oil. Living there is enough. And nobody calls it charity. It's what owners get.",
+  "chars": 114,
+  "hash": "adf12e908458"
+ },
+ {
+  "id": "t33",
+  "sec": "3",
+  "text": "Now hold that next to A.I. The raw material of these machines isn't oil. It's human writing. Human answers. Human pictures. And unlike oil, we made it ourselves.",
+  "script": "Now hold that next to A.I. The raw material of these machines isn't oil. It's human writing. Human answers. Human pictures. And unlike oil, we made it ourselves.",
+  "chars": 161,
+  "hash": "d835f8006ae8"
+ },
+ {
+  "id": "t34",
+  "sec": "3",
+  "text": "So here is what's needed, plainly. A public share of A.I.: a slice of the A.I. companies' shares, put into a fund held for the people whose work built them. And from it, the same dividend for every person, for as long as the machines keep learning from us.",
+  "script": "So here is what's needed, plainly. A public share of A.I.: a slice of the A.I. companies' shares, put into a fund held for the people whose work built them. And from it, the same dividend for every person, for as long as the machines keep learning from us.",
+  "chars": 256,
+  "hash": "7ff2ccb52e54"
+ },
+ {
+  "id": "t35",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "script": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.",
+  "chars": 132,
+  "hash": "5791d9087582",
+  "cta": true
+ },
+ {
+  "id": "t36",
+  "sec": "4",
+  "text": "It sounds like a dream. Yet this year, versions of it landed on the table, some from the very people building A.I.",
+  "script": "It sounds like a dream. Yet this year, versions of it landed on the table, some from the very people building A.I.",
+  "chars": 114,
+  "hash": "608dfc937ae4"
+ },
+ {
+  "id": "t37",
+  "sec": "4",
+  "text": "OpenAI has sketched a \"Public Wealth Fund\": a public fund with a stake in A.I.'s growth, paying returns directly to people. How it would work, and who would benefit, is still open.",
+  "script": "OpenAI has sketched a \"Public Wealth Fund\": a public fund with a stake in A.I.'s growth, paying returns directly to people. How it would work, and who would benefit, is still open.",
+  "chars": 180,
+  "hash": "0ef3d780f243"
+ },
+ {
+  "id": "t38",
+  "sec": "4",
+  "text": "Anthropic has put five percent of its shares into a new public benefit fund, and possibly more if its share price keeps climbing. Those shares are already in the fund. And it's fair to ask why now. Anthropic announced it one month before its giant stock market debut, OpenAI is preparing its own, and a generous promise looks good before one.",
+  "script": "Anthropic has put five percent of its shares into a new public benefit fund, and possibly more if its share price keeps climbing. Those shares are already in the fund. And it's fair to ask why now. Anthropic announced it one month before its giant stock market debut, OpenAI is preparing its own, and a generous promise looks good before one.",
+  "chars": 342,
+  "hash": "dd605f38eb00"
+ },
+ {
+  "id": "t39",
+  "sec": "4",
+  "text": "And the idea isn't owned by one side. In the United States, President Trump has floated a public stake in the leading A.I. companies, paid to households as a dividend, with the details still open. Bernie Sanders has proposed a public fund holding half of them, and an earlier film here covered that plan. In South Korea, the president's top policy adviser has raised the idea of an \"A.I. national dividend.\" Left, right, East and West keep arriving at the same answer.",
+  "script": "And the idea isn't owned by one side. In the United States, President Trump has floated a public stake in the leading A.I. companies, paid to households as a dividend, with the details still open. Bernie Sanders has proposed a public fund holding half of them, and an earlier film here covered that plan. In South Korea, the president's top policy adviser has raised the idea of an \"A.I. national dividend.\" Left, right, East and West keep arriving at the same answer.",
+  "chars": 468,
+  "hash": "f23468180b6d"
+ },
+ {
+  "id": "t40",
+  "sec": "4",
+  "text": "But these are promises, not contracts. Nobody has signed anything that pays you. And there's a catch in every one of these plans. It decides whether you ever see a cent.",
+  "script": "But these are promises, not contracts. Nobody has signed anything that pays you. And there's a catch in every one of these plans. It decides whether you ever see a cent.",
+  "chars": 169,
+  "hash": "623633726727",
+  "midroll": true
+ },
+ {
+  "id": "t41",
+  "sec": "5",
+  "text": "The catch is the gap between a fund and a payout. Anthropic's new fund is a company that Anthropic itself owns. A fund can hold shares for decades and never send you anything. A national plan pays the citizens of one country, while the machine learned from people everywhere.",
+  "script": "The catch is the gap between a fund and a payout. Anthropic's new fund is a company that Anthropic itself owns. A fund can hold shares for decades and never send you anything. A national plan pays the citizens of one country, while the machine learned from people everywhere.",
+  "chars": 275,
+  "hash": "51c2223c27c6"
+ },
+ {
+  "id": "t42",
+  "sec": "5",
+  "text": "So a fair plan needs one condition above all: the same share for every person. Not more for those with lawyers. Not more for those with platforms. Equal, like Alaska. Paid out, not just held. Run in the open, by people who don't answer to the companies.",
+  "script": "So a fair plan needs one condition above all: the same share for every person. Not more for those with lawyers. Not more for those with platforms. Equal, like Alaska. Paid out, not just held. Run in the open, by people who don't answer to the companies.",
+  "chars": 253,
+  "hash": "be27b41414c0"
+ },
+ {
+  "id": "t43",
+  "sec": "5",
+  "text": "The strongest objection deserves a fair hearing: free learning is how A.I. got this good, and a price could slow it down. But a share is not a price. Nobody pays per page, so the learning stays free. What gets split is growth that doesn't exist yet. The only question is who owns a piece of what the machines earn.",
+  "script": "The strongest objection deserves a fair hearing: free learning is how A.I. got this good, and a price could slow it down. But a share is not a price. Nobody pays per page, so the learning stays free. What gets split is growth that doesn't exist yet. The only question is who owns a piece of what the machines earn.",
+  "chars": 314,
+  "hash": "05435d910f40"
+ },
+ {
+  "id": "t44",
+  "sec": "6",
+  "text": "So what can you do now?",
+  "script": "So what can you do now?",
+  "chars": 23,
+  "hash": "fccfd40e9c6a"
+ },
+ {
+  "id": "t45",
+  "sec": "6",
+  "text": "Check your settings. On LinkedIn, you can switch off A.I. training. It protects what you post from now on, not what's already been taken.",
+  "script": "Check your settings. On LinkedIn, you can switch off A.I. training. It protects what you post from now on, not what's already been taken.",
+  "chars": 137,
+  "hash": "2606fcad9bbb"
+ },
+ {
+  "id": "t46",
+  "sec": "6",
+  "text": "Keep sharing your own work, under your own name. About half of the new articles online are already written by machines, yet most of what people actually find is still written by humans. Your work keeps that human signal alive, and it's the reason a share for you is fair at all.",
+  "script": "Keep sharing your own work, under your own name. About half of the new articles online are already written by machines, yet most of what people actually find is still written by humans. Your work keeps that human signal alive, and it's the reason a share for you is fair at all.",
+  "chars": 278,
+  "hash": "26db5772b994"
+ },
+ {
+  "id": "t47",
+  "sec": "6",
+  "text": "And whenever a plan to share A.I.'s wealth comes up, ask one question: does every person get the same share? It protects you from plans that sound generous but pay only a few. Ask the people you vote for.",
+  "script": "And whenever a plan to share A.I.'s wealth comes up, ask one question: does every person get the same share? It protects you from plans that sound generous but pay only a few. Ask the people you vote for.",
+  "chars": 204,
+  "hash": "98c10327ff9b"
+ },
+ {
+  "id": "t48",
+  "sec": "6",
+  "text": "[thoughtful] Now picture a morning a few years from now. That answer you typed late at night, for a stranger, is still in the machine. And on your phone, a small payment arrives. Not charity. Your dividend.",
+  "script": "Now picture a morning a few years from now. That answer you typed late at night, for a stranger, is still in the machine. And on your phone, a small payment arrives. Not charity. Your dividend.",
+  "chars": 206,
+  "hash": "b163cc4631de"
+ },
+ {
+  "id": "t49",
+  "sec": "6",
+  "text": "It was built from all of us. So a piece of it should belong to all of us.",
+  "script": "It was built from all of us. So a piece of it should belong to all of us.",
+  "chars": 73,
+  "hash": "016cc2a8c1bb"
+ },
+ {
+  "id": "t50",
+  "sec": "6",
+  "text": "That's why this channel exists: so that the arrival of superintelligence goes well for everybody, including the people who built it without knowing. Want to help make that happen? Then subscribe.",
+  "script": "That's why this channel exists: so that the arrival of superintelligence goes well for everybody, including the people who built it without knowing. Want to help make that happen? Then subscribe.",
+  "chars": 195,
+  "hash": "f0a2d1bd29e8",
+  "cta": true
+ },
+ {
+  "id": "t51",
+  "sec": "6",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "hash": "94002a04ec01",
+  "course": true
+ }
+]

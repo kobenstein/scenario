@@ -1,0 +1,6 @@
+{
+ "_comment": "Film 82 clip slots K1 / K2 / K3 (picture side). quote = what the placeholder plate shows while there is no footage (only verified wording; K2 Altman has no verified quote yet, so its plate shows the name and the topic).",
+ "K1": { "speaker": "Matthew Prince", "role": "CEO, Cloudflare", "src": "Interview", "quote": "The web has never been free. Someone has always paid for it." },
+ "K2": { "speaker": "Sam Altman", "role": "CEO, OpenAI", "src": "Interview · fair use", "quote": "" },
+ "K3": { "speaker": "Marshall Miller", "role": "Wikimedia Foundation", "src": "Interview", "quote": "these declines reflect the impact of generative AI and social media" }
+}

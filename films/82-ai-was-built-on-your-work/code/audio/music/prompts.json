@@ -1,0 +1,40 @@
+{
+ "_comment": "FILM 95 tracks (google/lyria-3.5 via fal), reused unchanged for film 82 (as in film 103): mystic, calm, no drums, no uplift, no voices (vocals stem subtracted). Film 82 order: M0 hook, M1 sec 1, M3 sec 2, M4 sec 3, M2 sec 4+5, M5 sec 6 + end screen (music/cues.json). Prompts below are film 95 originals. FILM 95 tracks, reused unchanged for film 103 (Zeitdruck, Release 14.12.2026). Film 95 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter block (hook · 2027-2029 · 2030-2032 · 2035-2036 incl. the road next to ours · 2038-2050 arrival · close + 15 s end screen); mystic, no drums, no uplift-pop, NO choir/voices (REGELN 14.2). Prompt sent = style + ' A <len> track. ' + mood. Every track goes through fal-ai/demucs (stems [vocals]); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f95/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a calm, mystical documentary about the road from today to a good future in the year 2050 (switches on a long road, a kitchen table at night, a town council, years passing like milestones): deep slow evolving drones, wide soft pads in long chords, sparse piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:15",
+   "mood": "the hook: a long road seen from above at dawn, eight switches waiting along it, the question of which year decides everything; a low drone from the first second, single clear piano notes falling into reverb, faint high glass tones; curious and open, still, steady, no build-up, ends on a held tone"
+  },
+  "M1": {
+   "chapter": "1-3",
+   "len": "3:00",
+   "mood": "the first years, 2027 to 2029: an assistant on a kitchen table, a safety net written into law, delivery riders switching off their apps, a bubble that bursts while the net holds; focused and grounded, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, soft glass shimmer, a quiet seriousness; even and steady for the whole length"
+  },
+  "M2": {
+   "chapter": "3-5",
+   "len": "2:30",
+   "mood": "the middle years: careful choices about land and shared ownership, clear cool mornings, a steady walk along a long road; clear and deliberate, deep drone with open fifths, measured felt piano, cool bowed glass, calm concentration; restrained, gently unresolved, even for the whole length",
+   "mood_v1_declined": "2030 to 2032, the deadlines: land under the houses, a public stake in a data center, someone independent looking inside the machines, nature as the hardest deadline; clear and deliberate, deep drone with open fifths, measured felt piano, cool bowed glass, a sense of decisions being made carefully; restrained, unresolved, steady",
+   "note": "v1 prompt declined by the Lyria content filter (no output); v2 = this mood"
+  },
+  "M3": {
+   "chapter": "5-6",
+   "len": "2:15",
+   "mood": "a fork in the road: first a gentle warm stretch with soft light, then a parallel road at dusk that turns grey and lonely, a closed door, a long shadow; starts softly warm and slowly becomes darker and colder, a low deep drone, minor piano motifs that never complete, frosted glass tones, melancholic and grave, calm, never frightening, never loud",
+   "mood_v1_declined": "2035 and 2036: first extreme poverty ending far from the machines, then the darker road next to ours where the net was never built, a generation finding the door shut, anger rising; starts gently warm and then turns darker and colder, a low heavy drone, minor piano motifs that never complete, frosted glass, a feeling of a road not taken; grave, patient, never horror, never loud",
+   "note": "v1 prompt declined by the Lyria content filter (no output); v2 = this mood"
+  },
+  "M4": {
+   "chapter": "7a",
+   "len": "2:00",
+   "mood": "the arrival, 2038 to 2050: the last villages get power, a quiet weeknight at the same kitchen table, a lamp on clean power, a girl doing homework by electric light; warm and full of wonder, the drone opens into brighter open chords, warm felt piano, soft glowing glass shimmer, slow and tender, a feeling of having arrived, still mysterious and calm, never triumphant"
+  },
+  "M5": {
+   "chapter": "7b+end",
+   "len": "1:50",
+   "mood": "the close and the end screen: the cheapest year is the next one, a call to act tonight; starts calm and focused, then the pads slowly warm into soft strings and felt piano with a gentle open chord progression, a thread of resolve, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}
