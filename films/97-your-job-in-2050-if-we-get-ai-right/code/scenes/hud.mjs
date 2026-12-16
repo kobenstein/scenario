@@ -44,7 +44,7 @@ export const TAGS = [
   ['2.14', 'UNITED STATES · BLS PROJECTION 2025–35', 'steel'],
   ['2.15', 'SCENARIO · 2050', 'scen'],
   ['2.16', '', ''],
-  ['3.07', 'GERMANY · HYMER · MITBESTIMMUNG 05/2025', 'gold'],
+  ['3.07', 'GERMANY · HYMER · A.I. AGREEMENT', 'gold'],
   ['3.11', 'U.S. EAST COAST · ILA CONTRACT · FEB 2025', 'gold'],
   ['3.14', '', ''],
   ['3.15', 'SCENARIO · 2050', 'scen'],
