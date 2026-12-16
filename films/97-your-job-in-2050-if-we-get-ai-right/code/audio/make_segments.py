@@ -18,6 +18,7 @@ SECS = [('H', 'Your job in twenty fifty'), ('1', 'Elon Musk has'), ('2', 'That d
         ('5', 'Right now, mostly'), ('6', 'Three lines.'), ('7', 'Harvard philosopher'), ('8', 'None of this is free'), ('9', 'In the next twelve months')]
 DEFAULT_TAG = 'calm, conversational'
 MAXC = 700
+RESPELL = [(r'\bHymer\b', 'Heemer')]   # TTS-only phonetic respelling (Hymer = /ˈhiːmɐ/, HEE-mer); 'text' (subtitles, alignment, checks) keeps the script word
 CLIP = re.compile(r'^\[CLIP\s+(C\d+)\]\s*(.+)$')
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 def key(text): return hashlib.sha1(json.dumps([text, VOICE], sort_keys=True).encode()).hexdigest()[:10]
@@ -35,7 +36,10 @@ def take(raw):
     if pauses and pauses[-1] == len(toks): pauses.pop(); pause_after = True
     text = re.sub(r'\s+', ' ', raw.replace('[pause]', ' ')).strip()
     vt = (f'[{DEFAULT_TAG}] ' if first else '') + text
-    s = {'id': f't{len(seg):02d}', 'key': key(vt), 'sec': sec, 'text': vt, 'chars': len(text)}
+    tts = vt
+    for a, b in RESPELL: tts = re.sub(a, b, tts)
+    s = {'id': f't{len(seg):02d}', 'key': key(tts), 'sec': sec, 'text': vt, 'chars': len(text)}
+    if tts != vt: s['tts'] = tts
     if pauses: s['pauses'] = pauses
     if pause_after: s['pause_after'] = True
     seg.append(s)

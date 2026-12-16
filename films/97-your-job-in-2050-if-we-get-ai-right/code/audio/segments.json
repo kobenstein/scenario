@@ -43,10 +43,10 @@
  },
  {
   "id": "t06",
-  "key": "d92a568bee",
+  "key": "6bd2c1e334",
   "sec": "1",
-  "text": "Elon Musk has a simpler answer. His companies build A.I. and robots, and he promises that in ten to twenty years, work will be optional. A man selling robots has every reason to promise that. And he's mixing up two things. Machines can make work unnecessary. They can't make it optional. Optional means you can say no, and not fall. A robot that can do your job doesn't pay your rent.",
-  "chars": 384,
+  "text": "Elon Musk has a simpler answer. His companies build A.I. and robots, and he promises that in ten to twenty years, work will be optional. A man building robots has every reason to promise that. And he's mixing up two things. Machines can make work unnecessary. They can't make it optional. Optional means you can say no, and not fall. A robot that can do your job doesn't pay your rent.",
+  "chars": 385,
   "pauses": [
    60
   ]
@@ -206,10 +206,11 @@
  },
  {
   "id": "t27",
-  "key": "8698fe57b2",
+  "key": "9fd0d6df2e",
   "sec": "5",
   "text": "At Hymer, a German camper-van maker, the works council and management signed an A.I. agreement. No A.I. surveillance of how people behave or perform. No A.I. in personnel decisions without the council's consent, or an arbitration ruling. As the head of Hymer's works council put it: you don't get an agreement like that by smiling.",
-  "chars": 331
+  "chars": 331,
+  "tts": "At Heemer, a German camper-van maker, the works council and management signed an A.I. agreement. No A.I. surveillance of how people behave or perform. No A.I. in personnel decisions without the council's consent, or an arbitration ruling. As the head of Heemer's works council put it: you don't get an agreement like that by smiling."
  },
  {
   "id": "t28",
@@ -292,10 +293,10 @@
  },
  {
   "id": "t39",
-  "key": "2490195f97",
+  "key": "39355ecebe",
   "sec": "8",
-  "text": "None of this is free, or proven everywhere: the trials so far ran in companies that volunteered. Thirty-two hours instead of forty means every hour has to produce a quarter more. Where A.I. can't deliver that, owners give up part of the profit. Retraining pay costs public money. A say slows A.I. down in some places. The floor needs a share of A.I.'s profits, through taxes that voters agree to. And it asks something of you: to speak up, together with others, and to learn something new in your fifties.",
-  "chars": 505
+  "text": "None of this is free, or proven everywhere: the trials so far ran in companies that volunteered. Thirty-two hours instead of forty means every hour has to produce a quarter more. Where A.I. can't deliver that, owners give up profit, or prices rise. Retraining pay costs public money. A say slows A.I. down in some places. The floor needs a public share of what A.I. earns, and voters to agree. And it asks something of you: to speak up, together with others, and to learn something new in your fifties.",
+  "chars": 502
  },
  {
   "id": "t40",
@@ -313,10 +314,11 @@
  },
  {
   "id": "t42",
-  "key": "5a2047ba61",
+  "key": "5816de2911",
   "sec": "9",
   "text": "Ask for an A.I. agreement at work, like Hymer's. It protects you from A.I. watching you, or deciding about you, without your say.",
-  "chars": 129
+  "chars": 129,
+  "tts": "Ask for an A.I. agreement at work, like Heemer's. It protects you from A.I. watching you, or deciding about you, without your say."
  },
  {
   "id": "t43",

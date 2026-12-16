@@ -15,7 +15,7 @@ for s in json.load(open(f'{A}/segments.json')):
     if s['key'] in URL: subprocess.check_call(['curl', '-sSfL', '-o', f, URL[s['key']]]); print('downloaded', s['id'], s['key']); continue
     miss.append(s)
 for s in miss:
-    print('MISSING', s['id'], s['key'], json.dumps({'endpoint_id': 'elevenlabs/tts/eleven-v4', 'input': {'text': s['text'], 'voice': 'akQnlreIUIoJxrTrosJj', 'stability': 0.3,
+    print('MISSING', s['id'], s['key'], json.dumps({'endpoint_id': 'elevenlabs/tts/eleven-v4', 'input': {'text': s.get('tts', s['text']), 'voice': 'akQnlreIUIoJxrTrosJj', 'stability': 0.3,
           'similarity_boost': 0.75, 'seed': 4301, 'output_format': 'mp3_44100_192'}}, ensure_ascii=False))
 print(len(miss), 'takes missing')
 sys.exit(1 if miss else 0)
