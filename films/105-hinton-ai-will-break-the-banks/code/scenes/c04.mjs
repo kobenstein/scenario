@@ -73,18 +73,22 @@ export default async function c04(Tm, R) {
     } };
 
   // ================================================================ S20 THE QUOTES
-  const Qs = [['1.20', 'warning shot', 'OPENAI · INCIDENT REPORT', 120, 430], ['1.21', 'much, much more major in their consequences', 'GEOFFREY HINTON', 78, 380],
-    ['1.22', "I think there's a good chance that major banks will get taken down.", 'GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE', 70, 340]];
+  const Qs = [['1.20', 'warning shot', 'OPENAI · INCIDENT REPORT', 120, 540], ['1.21', 'much, much more major in their consequences', 'GEOFFREY HINTON', 78, 510],
+    ['1.22', "I think there's a good chance that major banks will get taken down.", 'GEOFFREY HINTON · FUTURE OF LIFE INSTITUTE', 70, 490]];
   const QT = Qs.map(([id, q]) => K.wordTimes(Tm, id, q, R[id]));
   const S20 = { id: '1.20', out: { k: 'slide', lead: .35, dur: 1.1, dir: -1 },
     draw(ctx, t, s) {
-      K.ground(ctx, t, { glow: [960, 440, 1000, .4], stars: 50, seed: 120 });
+      K.ground(ctx, t, { glow: [960, 520, 1000, .4], stars: 50, seed: 120 });
       K.dust(ctx, 8, 40, 960, 450, 900, 300, t, .45);
+      // who speaks, from the label on (no near-empty frame before the first quoted word): the lab (OpenAI), then Hinton's network of H.02
+      const aLab = span(t, R['1.20'] - .1, R['1.20'] + .5) * (1 - span(t, R['1.21'] - .45, R['1.21'] - .05)), aNet = span(t, R['1.21'] - .1, R['1.21'] + .5);
+      if (aLab > 0) K.labBuilding(ctx, 750, 372, 420, 110, t, { lit: .85, seed: 7, a: aLab });
+      if (aNet > 0) K.network(ctx, 810, 222, 300, 140, t, span(t, R['1.21'], R['1.21'] + 1.2), { layers: [3, 4, 4, 2], a: aNet });
       Qs.forEach(([id, q, who, size, y], i) => { const a = i < 2 ? 1 - span(t, R[Qs[i + 1][0]] - .45, R[Qs[i + 1][0]] - .05) : 1; if (t < R[id] - .3 || a <= 0) return;
-        if (i === 0) caps(ctx, 'OPENAI ITSELF CALLED IT', 960, 300, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
-        if (i === 1) caps(ctx, 'HINTON EXPECTS MORE OF THEM', 960, 250, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
-        if (i === 2) caps(ctx, 'IN HIS WORDS', 960, 250, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
-        K.quoteSync(ctx, t, { quote: q, times: QT[i], x: 960, y, size, w: 1500, name: who, a, warm: i === 2 ? ['banks', 'taken', 'down'] : i === 0 ? ['warning', 'shot'] : ['major'] }); });
+        if (i === 0) caps(ctx, 'OPENAI ITSELF CALLED IT', 960, 410, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
+        if (i === 1) caps(ctx, 'HINTON EXPECTS MORE OF THEM', 960, 402, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
+        if (i === 2) caps(ctx, 'IN HIS WORDS', 960, 402, span(t, R[id] - .1, R[id] + .4) * a, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
+        K.quoteSync(ctx, t, { quote: q, times: QT[i], x: 960, y, size, w: i === 2 ? 1150 : 1500, name: who, a, warm: i === 2 ? ['banks', 'taken', 'down'] : i === 0 ? ['warning', 'shot'] : ['major'] }); });
     } };
 
   // ================================================================ S23 FAIR? · NO BANKER · A FORECAST

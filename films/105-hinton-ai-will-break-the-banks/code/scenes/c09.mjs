@@ -40,7 +40,7 @@ export default async function c09(Tm, R) {
 
   // ================================================================ S333 LEITBILD 2: THE PART NO SAVER CAN FIX
   const cam3 = (t, s) => ({ z: 1.02 + .07 * sineIO(span(t, s.a, s.b)), fx: 1440, fy: 520, x: 0, y: -10 * sineIO(span(t, s.a, s.b)) });
-  const S333 = { id: '3.33', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .8, rim: '#fff2c4', c: (t, s) => { const c = cam3(t, s); return [c.fx + (1450 - c.fx) * c.z, c.fy + c.y + (480 - c.fy) * c.z, 34]; } },
+  const S333 = { id: '3.33', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .8, rim: '#fff2c4', flare: true, c: (t, s) => { const c = cam3(t, s); return [c.fx + (1450 - c.fx) * c.z, c.fy + c.y + (480 - c.fy) * c.z, 34]; } },
     draw(ctx, t, s) {
       const r33 = s.r('3.33'), r34 = s.r('3.34'), r35 = s.r('3.35'), tFix = s.w('fix', 0, r33 + 1.9), tSplit = s.w('split', 0, r34 + .3), tItself = s.w('itself', 0, r35 + 1.3);
       K.leitbild(ctx, t, { cam: cam3(t, s), breath: 1 + .8 * span(t, tFix - .4, tFix + .3) + 1.2 * span(t, r35 - .2, r35 + .6), coins: span(t, tSplit - .3, tSplit + 1.1) });

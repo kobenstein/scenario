@@ -130,7 +130,7 @@ export default async function c12(Tm, R) {
     else { K.halo(ctx, x, y, 50, .5 * solid, GOLD.base, GOLD.core); ctx.setLineDash(solid > .5 ? [] : [6, 6]); ctx.beginPath(); ctx.moveTo(x - 24, y); ctx.lineTo(x + 24, y); ctx.stroke(); ctx.setLineDash([]);
       for (const dx of [-26, 26]) { ctx.beginPath(); ctx.arc(x + dx, y, 6, 0, 7); ctx.fill(); } }
     ctx.restore(); };
-  const S510 = { id: 'S.10', pre: .1, out: { k: 'iris', lead: .3, dur: 1.2, pushA: .6, rim: '#fff2c4', c: (t, s) => [DX, 600 + (418 - 600) * zD(t, s), 26] },
+  const S510 = { id: 'S.10', pre: .1, out: { k: 'iris', lead: .3, dur: 1.2, pushA: .6, rim: '#fff2c4', flare: true, c: (t, s) => [DX, 600 + (418 - 600) * zD(t, s), 26] },
     draw(ctx, t, s) {
       const r10 = s.r('S.10'), r11 = s.r('S.11'), r12 = s.r('S.12'), r13 = s.r('S.13');
       const tLaw = s.w('lawmakers', 0, r10 + .8), tSaver = s.w('saver', 0, r10 + 2.3), tAlone = s.w('alone', 0, r10 + 3), tAct = s.w('actually', 0, r13 + 2.2);

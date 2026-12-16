@@ -12,7 +12,7 @@ export default async function c01(Tm, R) {
   // ================================================================ S1 LEITBILD + THESIS
   const cam1 = (t) => ({ z: 1 + .055 * sineIO(span(t, 0, R['H.02'] + .6)), fx: 1452, fy: 430, x: 0, y: 0 });
   const scr = (c, x, y) => [c.fx + (x - c.fx) * c.z, c.fy + (y - c.fy) * c.z];
-  const S1 = { id: 'H.01', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .8, rim: '#fff2c4', c: (t) => { const p = scr(cam1(t), 1450, 400); return [p[0], p[1], 34]; } },
+  const S1 = { id: 'H.01', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .8, rim: '#fff2c4', flare: true, c: (t) => { const p = scr(cam1(t), 1450, 400); return [p[0], p[1], 34]; } },
     draw(ctx, t, s) {
       K.leitbild(ctx, t, { cam: cam1(t), breath: 1 + .6 * span(t, 2.6, 3.6) });
       const tH = s.w('Hinton', 0, .9), tAI = s.w('A.I.', 0, 1.9), tBa = s.w('banks', 0, 3.1);

@@ -92,8 +92,11 @@ export default async function c06(Tm, R) {
           ctx.restore(); }
         ctx.restore(); }
       // 2.16 the governor's words
-      const qa = span(t, r16 - .2, r16 + .2) * (1 - span(t, r17 - .35, r17));
-      if (qa > 0) K.quoteSync(ctx, t, { quote: 'agent swarm cyber-attacks', times: K.wordTimes(Tm, '2.16', 'agent swarm cyber-attacks', r16 + 1.4), x: 960, y: 420, size: 104, w: 1600, name: 'GOVERNOR, BANK OF GHANA', a: qa });
+      const qa = span(t, r16 + .05, r16 + .5) * (1 - span(t, r17 - .35, r17));   // after the page has gone (away ends r16 + .3)
+      if (qa > 0) {   // who speaks, from the row start on (no empty frame before the first quoted word): the central bank, its governor
+        K.bankIcon(ctx, 960, 292, 170, { a: qa, lit: .55, glow: .5, t, seed: 216 });
+        caps(ctx, 'ITS GOVERNOR SPEAKS OF', 960, 352, qa, { size: 30, col: INK.sub, align: 'center', spacing: .2 });
+        K.quoteSync(ctx, t, { quote: 'agent swarm cyber-attacks', times: K.wordTimes(Tm, '2.16', 'agent swarm cyber-attacks', r16 + 1.4), x: 960, y: 486, size: 104, w: 1600, name: 'GOVERNOR, BANK OF GHANA', a: qa }); }
       // 2.17 the deposits: a coin stack, a gold tick
       const du = span(t, r17 - .2, r17 + .5), tk = span(t, r17 + 1.6, r17 + 2.2);
       if (du > 0) { const e = expoOut(du); ctx.save(); ctx.globalAlpha *= du; ctx.translate(0, (1 - e) * 30);

@@ -36,10 +36,10 @@ const info = (id) => { const c = CFG[id] || {}; return { speaker: c.speaker || i
 // the quote plate (placeholder): the words rise one after another over the slot (all on screen 1.4 s before the end), the name card under them
 function plate(ctx, t, c, I) {
   const t0 = c.start, t1 = c.end, dur = t1 - t0;
-  K.ground(ctx, t, { glow: [960, 400, 1100, .42], stars: 50, seed: I.speaker.length });
+  K.ground(ctx, t, { glow: [960, 450, 1100, .42], stars: 50, seed: I.speaker.length });
   K.dust(ctx, 5, 60, 960, 450, 900, 360, t, .5);
-  const words = I.quote.split(' '), N = words.length, size = N > 34 ? 44 : N > 24 ? 50 : 58, wmax = 1460, lines = wrap(I.quote, size, wmax), lh = size * 1.24;
-  const y0 = 300 - (lines.length - 3) * lh * .5, a = t0 + .4, b = Math.max(a + .5, t1 - 1.4);
+  const words = I.quote.split(' '), N = words.length, size = N > 34 ? 50 : N > 24 ? 56 : 62, wmax = 1500, lines = wrap(I.quote, size, wmax), lh = size * 1.24;
+  const y0 = 372 - (lines.length - 3) * lh * .5, a = t0 + .4, b = Math.max(a + .5, t1 - 1.4);
   K.T(ctx, '“', 960 - Math.min(wmax, measure(lines[0], size, true)) / 2 - 46, y0 + 14, { size: 150, serif: true, col: GOLD.lit, a: .55 * span(t, t0 - .2, t0 + .5) });
   let n = 0;
   lines.forEach((ln, i) => { const lw = measure(ln, size, true); let xx = 960 - lw / 2;

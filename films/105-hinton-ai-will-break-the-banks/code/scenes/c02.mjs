@@ -85,7 +85,7 @@ export default async function c02(Tm, R) {
 
   // ================================================================ S11 THE STREET OF THREE BANKS
   const HZ = [960, 640];
-  const S11 = { id: 'H.11', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .5, rim: CYAN.core, c: [HZ[0], HZ[1] - 40, 60] },
+  const S11 = { id: 'H.11', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .5, rim: CYAN.core, flare: ['#d8f7ff', CYAN.core], c: [HZ[0], HZ[1] - 40, 60] },
     draw(ctx, t, s) {
       const t11 = s.r('H.11'), t12 = s.r('H.12'), t13 = s.r('H.13'), t14 = s.r('H.14'), t15 = s.r('H.15'), tSave = s.w('save', 0, t11 + 3.4), tWell = s.w('well', 0, t13 + 1.2);
       const cam = { x: K.drift(t, 6, 1) - 30 * sineIO(span(t, s.a, s.b)), y: K.drift(t, 3, 2), z: 1.03 + .03 * sineIO(span(t, s.a, s.b)), fx: 960, fy: 640 };
@@ -138,7 +138,7 @@ export default async function c02(Tm, R) {
 
   // ================================================================ S19 WHAT HIS PLAN PROTECTS
   const G2 = K.templeGeo(1160, 800, 400);
-  const S19 = { id: 'H.19', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .6, rim: '#fff2c4', c: (t) => [1160, G2.yE + 120, 40] },
+  const S19 = { id: 'H.19', out: { k: 'iris', lead: .3, dur: 1.15, pushA: .6, rim: '#fff2c4', flare: true, c: (t) => [1160, G2.yE + 120, 40] },
     draw(ctx, t, s) {
       const t19 = s.r('H.19'), t20 = s.r('H.20'), t21 = s.r('H.21');
       const cam = { x: K.drift(t, 6, 3) + 20 * sineIO(span(t, s.a, s.b)), y: K.drift(t, 3, 4), z: 1.02 + .05 * sineIO(span(t, t21 - .3, s.b)), fx: 960, fy: 560 };

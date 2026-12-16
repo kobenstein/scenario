@@ -70,6 +70,7 @@ export default async function c07(Tm, R) {
     draw(ctx, t, s) {
       const r1 = s.r('3.01'), r2 = s.r('3.02'), sh = sineIO(span(t, r2 - .45, r2 + .45));
       const cam = { x: K.drift(t, 6, 1), y: K.drift(t, 3, 2), z: 1.02, fx: 960, fy: 620 };
+      if (sh < 1) K.ground(ctx, t, { glow: [960, 430, 900, .45], stars: 40, seed: 301 });   // under the street while it fades in (no one-frame pop)
       // 3.02 the street with the three banks, your coin glows
       if (sh > 0) { ctx.save(); ctx.globalAlpha *= sh;
         K.street(ctx, t, { cam, banks: [0, 1, 2].map(() => ({ lit: .7, glow: .6, door: .6 })), you: { x: 230, y: 905, h: 150, pose: 'hold', look: .2 },
@@ -78,7 +79,7 @@ export default async function c07(Tm, R) {
         caps(ctx, 'THREE BANKS BUY YOU', 960, 190, span(t, r2 - .1, r2 + .4), { size: 36, col: P.cream, align: 'center', spacing: .22 });
         big(ctx, [['something real', .7]], 960, 290, 100, span(t, r2 + .3, r2 + .9), { align: 'center' }); }
       // 3.01 the coin (the question mark's dot) becomes a ring with a half tick: PARTLY
-      if (sh < 1) { ctx.save(); ctx.globalAlpha *= 1 - sh; if (sh <= 0) K.ground(ctx, t, { glow: [960, 430, 900, .45], stars: 40, seed: 301 });
+      if (sh < 1) { ctx.save(); ctx.globalAlpha *= 1 - sh;
         const k = sineIO(span(t, s.a, s.a + .7)), x = lerp(QD[0], 290, sh), y = lerp(QD[1], 760, sh), r = lerp(lerp(20, 110, k), 24, sh);
         K.halo(ctx, x, y, r * 2.2, .55, GOLD.base, GOLD.core);
         ctx.strokeStyle = rgba(GOLD.lit, .9); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
