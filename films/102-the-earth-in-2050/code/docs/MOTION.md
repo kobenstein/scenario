@@ -122,3 +122,11 @@ motifs. No clock face as key image, no robots, brains, matrix code, circuit boar
 
 `tools/sheet.py` contact sheets per chunk (keyframes every ~2 s + every transition), `tools/smooth.py` (lurch / pop), `tools/seam.mjs`
 (black / frozen / pop at every shot boundary), `tools/calm.py` (cuts per minute ≤ 0.9, mafd median at 720p ≤ GF 0.43).
+
+## Render and assembly
+
+`tools/shards.sh /tmp/claude-0/f102/f102_picture.mp4` renders the whole picture (1080p30, shards of 800 frames, `RARGS="--crf 15"`;
+`REUSE=1` keeps unchanged shards). `tools/final.sh` then builds the master (picture + `mix.m4a` copied + `subtitles.ass` burned in,
+x264 crf 18), checks three stills with speech (0:10, the middle, the last cue before the end screen: the band y > 860 must show the
+burned subtitles, `tools/subcheck.py`) and writes the HLS preview (1280 px, crf 28, maxrate 680k, AAC 64k, fmp4 parts of 7 s,
+`index.m3u8.txt`, `init.mp4`, `s000.mp4 …`, `poster.jpg`).
