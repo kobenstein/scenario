@@ -1,68 +1,66 @@
 {
- "duration": 651.38,
+ "duration": 660.065,
  "end_screen": {
-  "start": 636.38,
+  "start": 645.065,
   "dur": 15.0,
-  "end": 651.38,
+  "end": 660.065,
   "call": "t50",
-  "call_start": 617.47,
-  "call_end": 628.34,
+  "call_start": 626.155,
+  "call_end": 637.025,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t35": {
-   "start": 391.45,
-   "end": 400.46
+   "start": 400.135,
+   "end": 409.145
   },
   "t50": {
-   "start": 617.47,
-   "end": 628.34
+   "start": 626.155,
+   "end": 637.025
   }
  },
  "slots": [
   {
    "id": "K2",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 127.67,
-   "end": 135.22,
-   "dur": 7.55,
-   "under": true,
-   "placeholder": true,
-   "take": "t14",
+   "start": 127.72,
+   "end": 138.28,
+   "dur": 10.56,
+   "under": false,
+   "placeholder": false,
    "speaker": "Sam Altman",
    "org": "OpenAI",
    "source": "ZEITMARKE OFFEN",
    "topic": "Fair Use / ob Urheber bezahlt werden sollen",
-   "ersatz_text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
-   "lead_take_for_clip": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
-   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K2.wav, rerun.sh puts lead take + clip here and everything after moves."
+   "file": "K2.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 10.56
   },
   {
    "id": "K1",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 188.7,
-   "end": 194.4,
-   "dur": 5.7,
-   "under": true,
-   "placeholder": true,
-   "take": "t19",
+   "start": 191.97,
+   "end": 202.935,
+   "dur": 10.965,
+   "under": false,
+   "placeholder": false,
    "speaker": "Matthew Prince",
    "org": "Cloudflare",
    "source": "ZEITMARKE OFFEN",
    "topic": "wer das Netz bezahlt / KI-Firmen sollen zahlen",
-   "ersatz_text": "In his words: The web has never been free. Someone has always paid for it.",
-   "lead_take_for_clip": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
-   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K1.wav, rerun.sh puts lead take + clip here and everything after moves."
+   "file": "K1.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 10.965
   },
   {
    "id": "K3",
    "kind": "ersatz",
    "sec": "2",
-   "start": 266.79,
-   "end": 273.81,
+   "start": 275.475,
+   "end": 282.495,
    "dur": 7.02,
    "under": true,
    "placeholder": true,
@@ -79,35 +77,27 @@
  "clips": [
   {
    "id": "K2",
-   "take": "t14",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 127.67,
-   "end": 135.22,
-   "under": true,
-   "speaker": "Sam Altman",
-   "text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
-   "source": "ZEITMARKE OFFEN"
+   "start": 127.72,
+   "end": 138.28,
+   "under": false
   },
   {
    "id": "K1",
-   "take": "t19",
-   "kind": "ersatz",
+   "kind": "clip",
    "sec": "1",
-   "start": 188.7,
-   "end": 194.4,
-   "under": true,
-   "speaker": "Matthew Prince",
-   "text": "In his words: The web has never been free. Someone has always paid for it.",
-   "source": "ZEITMARKE OFFEN"
+   "start": 191.97,
+   "end": 202.935,
+   "under": false
   },
   {
    "id": "K3",
    "take": "t26",
    "kind": "ersatz",
    "sec": "2",
-   "start": 266.79,
-   "end": 273.81,
+   "start": 275.475,
+   "end": 282.495,
    "under": true,
    "speaker": "Marshall Miller",
    "text": "In the foundation's own words: these declines reflect the impact of generative AI and social media.",

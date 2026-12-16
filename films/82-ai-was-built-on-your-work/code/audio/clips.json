@@ -1,4 +1,119 @@
 {
  "_comment": "Film 82 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
- "clips": []
+ "clips": [
+  {
+   "id": "K2",
+   "kind": "clip",
+   "speaker": "Sam Altman",
+   "role": "OpenAI · CEO",
+   "source": "New York Times DealBook Summit 2024",
+   "url": "https://www.youtube.com/watch?v=tn0XpTAD_8Q",
+   "src_start": 1982.2,
+   "src_end": 1992.75,
+   "lower_third": "SAM ALTMAN · OPENAI · NEW YORK TIMES DEALBOOK SUMMIT 2024",
+   "file": "K2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 10.56,
+   "slot_start": 127.72,
+   "slot_end": 138.28,
+   "sec": "1",
+   "transcript": "If an AI reads something, a physics textbook, and learns physics, it can use that for other things like a human can. I think those parts of copyright law and fair use really need to keep applying.",
+   "in": 127.72,
+   "out": 138.28,
+   "ampel": "gruen",
+   "einordnung": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "If an AI reads something, a"
+    ],
+    [
+     2.12,
+     "physics textbook, and learns"
+    ],
+    [
+     3.09,
+     "physics, it can use that for other"
+    ],
+    [
+     4.2,
+     "things like a human can. I think"
+    ],
+    [
+     5.96,
+     "those parts of copyright law and"
+    ],
+    [
+     7.72,
+     "fair use really need to keep"
+    ],
+    [
+     9.92,
+     "applying."
+    ]
+   ],
+   "cue_end": 10.61
+  },
+  {
+   "id": "K1",
+   "kind": "clip",
+   "speaker": "Matthew Prince",
+   "role": "Cloudflare · CEO",
+   "source": "TED 2026",
+   "url": "https://www.youtube.com/watch?v=YCldrsmxi_s",
+   "src_start": 303.5,
+   "src_end": 314.45,
+   "lower_third": "MATTHEW PRINCE · CLOUDFLARE · TED 2026",
+   "file": "K1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 10.965,
+   "slot_start": 191.97,
+   "slot_end": 202.935,
+   "sec": "1",
+   "transcript": "If the internet is built on traffic and this new business model isn't delivering traffic, then I'm not sure how media is going to survive unless we create a new business model.",
+   "in": 191.97,
+   "out": 202.935,
+   "ampel": "gruen",
+   "einordnung": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.1,
+     "If the internet is built on"
+    ],
+    [
+     1.45,
+     "traffic and this new business"
+    ],
+    [
+     3.15,
+     "model isn't delivering traffic,"
+    ],
+    [
+     6.06,
+     "then I'm not sure how media is"
+    ],
+    [
+     7.89,
+     "going to survive unless we create"
+    ],
+    [
+     9.91,
+     "a new business model."
+    ]
+   ],
+   "cue_end": 11.13
+  }
+ ]
 }

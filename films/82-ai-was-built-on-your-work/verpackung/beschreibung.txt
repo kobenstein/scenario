@@ -6,16 +6,16 @@ Every A.I. model was trained on things people wrote: forum answers, reviews, pos
 
 Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, one of the companies in this film. Anthropic had no editorial input. Facts as of Dec 15, 2026.
 
-Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+Every animation in this film was built from scratch for it, in code; the interview clips are original footage, credited below. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
 
 CHAPTERS
 0:00 AI was built on your work
 1:13 The builders knew
-3:27 Why a check will never find you
-5:26 What Alaska did with its oil
-6:41 The plans on the table
-8:10 The catch
-9:11 What you can do now
+3:36 Why a check will never find you
+5:35 What Alaska did with its oil
+6:50 The plans on the table
+8:19 The catch
+9:20 What you can do now
 
 Should a share of AI belong to everyone? Tell us below.
 
@@ -53,3 +53,7 @@ The plans
 • US public stake in AI companies: https://siliconangle.com/2026/06/05/us-government-take-stakes-major-ai-companies/
 • Sen. Sanders, AI wealth fund: https://www.sanders.senate.gov/?p=102111
 • South Korea, "AI national dividend": https://www.koreatimes.co.kr/amp/southkorea/politics/20260512/top-presidential-aide-floats-ai-national-dividends
+
+ORIGINAL FOOTAGE
+• Sam Altman, The New York Times DealBook Summit (Dec 2024): https://www.youtube.com/watch?v=tn0XpTAD_8Q
+• Matthew Prince, TED (2026): https://www.youtube.com/watch?v=YCldrsmxi_s
