@@ -1,0 +1,13019 @@
+{
+"film": "89 Power in 2050 If We Get AI Right",
+"version": "ERSATZ (quote cards in the clip slots)",
+"format": "sections = VO takes t00…t34 (.sec = chapter H,1..6,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids = code/tools/shots89.py rows) + slot rows K1/K4/K6/K5 + END; clips = slots K1/K4/K6/K5 (kind clip = original footage, kind ersatz = silent quote card while a clip is missing); quotes = none.",
+"duration": 677.85,
+"midrolls": [
+{
+"take": "t09",
+"line": "1.35",
+"question": "How did those ever get past the people in power?",
+"question_end": 192.08,
+"studio_time": 192.38,
+"studio_tc": "3:12:11",
+"air_after": 1.79
+},
+{
+"take": "t17",
+"line": "4.10",
+"question": "How long do we have?",
+"question_end": 358.03,
+"studio_time": 358.33,
+"studio_tc": "5:58:10",
+"air_after": 1.77
+},
+{
+"take": "t26",
+"line": "6.06",
+"question": "So doesn't the good ending die right there?",
+"question_end": 538.94,
+"studio_time": 539.24,
+"studio_tc": "8:59:07",
+"air_after": 1.79
+}
+],
+"quotes": [],
+"course_line": {
+"take": "t33",
+"start": 644.54,
+"end": 650.79
+},
+"missing_takes": [],
+"placeholder_clips": [
+"K1",
+"K4",
+"K6",
+"K5"
+],
+"levels": {
+"H": {
+"name": "HOOK: power in 2050 if we get A.I. right; the good street; those machines belong to somebody; they shared because they needed us; the one big danger; the deadline",
+"start": 0.73,
+"end": 60.2,
+"segments": [
+"t00",
+"t01",
+"t02",
+"t03"
+]
+},
+"1": {
+"name": "WORK, TAXES, VOTE: the ordinary Monday, K1 Kulveit, how power works, the first reason frays (Fed), K4 Hinton, the vote, Holmes, MID-ROLL 1 (how did pensions get past them?)",
+"start": 61.03,
+"end": 192.08,
+"segments": [
+"t04",
+"t05",
+"t06",
+"t07",
+"t08",
+"t09"
+]
+},
+"2": {
+"name": "TWO GIFTS: they didn't; Bismarck 1880s, the eight-hour day 1918, Social Security still here",
+"start": 193.87,
+"end": 237.07,
+"segments": [
+"t10",
+"t11"
+]
+},
+"3": {
+"name": "THE LEVERAGE TEST: half right; the owners (compute, the network); everybody else (Senate 99-1, towns, contracts, the hotline strike); it works; subscribe 1",
+"start": 238.43,
+"end": 325.5,
+"segments": [
+"t12",
+"t13",
+"t14",
+"t15"
+]
+},
+"4": {
+"name": "THE DEADLINE: the blind spot, K6 Brynjolfsson, never hired, MID-ROLL 2 (how long?), Acemoglu, the Ruhr vs. the trade help, a deal before the shock",
+"start": 326.87,
+"end": 431.41,
+"segments": [
+"t16",
+"t17",
+"t18",
+"t19",
+"t20"
+]
+},
+"5": {
+"name": "THE TABLE: the labs plan, lobby; the vote (three things in law, a veto); the blank page: taxes; K5 Brynjolfsson; not automatically",
+"start": 432.77,
+"end": 521.89,
+"segments": [
+"t21",
+"t22",
+"t23",
+"t24",
+"t25"
+]
+},
+"6": {
+"name": "THE DEEPER DOUBT: people want to be on top, MID-ROLL 3 (does the good ending die?), Boehm, cutting the top down, a floor and power you can vote out",
+"start": 523.21,
+"end": 580.87,
+"segments": [
+"t26",
+"t27",
+"t28"
+]
+},
+"S": {
+"name": "CLOSE: the street stands on paper; a deal, a tax, a law; they signed; is it in writing?; subscribe 2; course; the granddaughter",
+"start": 582.22,
+"end": 661.85,
+"segments": [
+"t29",
+"t30",
+"t31",
+"t32",
+"t33",
+"t34"
+]
+}
+},
+"sections": {
+"t00": {
+"start": 0.73,
+"end": 21.21,
+"sec": "H"
+},
+"t01": {
+"start": 22.03,
+"end": 34.79,
+"sec": "H"
+},
+"t02": {
+"start": 35.6,
+"end": 51.95,
+"sec": "H"
+},
+"t03": {
+"start": 52.72,
+"end": 60.2,
+"sec": "H"
+},
+"t04": {
+"start": 61.03,
+"end": 82.65,
+"sec": "1"
+},
+"t05": {
+"start": 83.47,
+"end": 89.53,
+"sec": "1",
+"lead_for": "K1"
+},
+"t06": {
+"start": 101.47,
+"end": 125.14,
+"sec": "1"
+},
+"t07": {
+"start": 125.95,
+"end": 153.44,
+"sec": "1",
+"lead_for": "K4"
+},
+"t08": {
+"start": 162.68,
+"end": 170.85,
+"sec": "1"
+},
+"t09": {
+"start": 171.7,
+"end": 192.08,
+"sec": "1",
+"midroll_after": true
+},
+"t10": {
+"start": 193.87,
+"end": 224.07,
+"sec": "2"
+},
+"t11": {
+"start": 224.92,
+"end": 237.07,
+"sec": "2"
+},
+"t12": {
+"start": 238.43,
+"end": 257.51,
+"sec": "3"
+},
+"t13": {
+"start": 258.32,
+"end": 286.36,
+"sec": "3"
+},
+"t14": {
+"start": 287.17,
+"end": 313.76,
+"sec": "3"
+},
+"t15": {
+"start": 314.57,
+"end": 325.5,
+"sec": "3",
+"cta": true
+},
+"t16": {
+"start": 326.87,
+"end": 340.51,
+"sec": "4",
+"lead_for": "K6"
+},
+"t17": {
+"start": 350.37,
+"end": 358.03,
+"sec": "4",
+"midroll_after": true
+},
+"t18": {
+"start": 359.8,
+"end": 385.07,
+"sec": "4"
+},
+"t19": {
+"start": 385.88,
+"end": 411.85,
+"sec": "4"
+},
+"t20": {
+"start": 412.67,
+"end": 431.41,
+"sec": "4"
+},
+"t21": {
+"start": 432.77,
+"end": 450.58,
+"sec": "5"
+},
+"t22": {
+"start": 451.38,
+"end": 461.98,
+"sec": "5"
+},
+"t23": {
+"start": 462.79,
+"end": 488.15,
+"sec": "5"
+},
+"t24": {
+"start": 489.04,
+"end": 511.86,
+"sec": "5",
+"lead_for": "K5"
+},
+"t25": {
+"start": 519.29,
+"end": 521.89,
+"sec": "5"
+},
+"t26": {
+"start": 523.21,
+"end": 538.94,
+"sec": "6",
+"midroll_after": true
+},
+"t27": {
+"start": 540.73,
+"end": 565.76,
+"sec": "6"
+},
+"t28": {
+"start": 566.56,
+"end": 580.87,
+"sec": "6"
+},
+"t29": {
+"start": 582.22,
+"end": 607.9,
+"sec": "S"
+},
+"t30": {
+"start": 608.75,
+"end": 626.96,
+"sec": "S"
+},
+"t31": {
+"start": 627.83,
+"end": 635.03,
+"sec": "S"
+},
+"t32": {
+"start": 635.83,
+"end": 643.73,
+"sec": "S",
+"cta": true
+},
+"t33": {
+"start": 644.54,
+"end": 650.79,
+"sec": "S",
+"course": true
+},
+"t34": {
+"start": 652.46,
+"end": 661.85,
+"sec": "S"
+}
+},
+"clips": [
+{
+"id": "K1",
+"kind": "ersatz",
+"sec": "1",
+"start": 90.43,
+"end": 100.47,
+"under": false,
+"speaker": "Jan Kulveit",
+"placeholder": true
+},
+{
+"id": "K4",
+"kind": "ersatz",
+"sec": "1",
+"start": 154.34,
+"end": 161.67,
+"under": false,
+"speaker": "Geoffrey Hinton",
+"placeholder": true
+},
+{
+"id": "K6",
+"kind": "ersatz",
+"sec": "4",
+"start": 341.41,
+"end": 349.41,
+"under": false,
+"speaker": "Erik Brynjolfsson",
+"placeholder": true
+},
+{
+"id": "K5",
+"kind": "ersatz",
+"sec": "5",
+"start": 512.76,
+"end": 518.32,
+"under": false,
+"speaker": "Erik Brynjolfsson",
+"placeholder": true
+}
+],
+"slots": [
+{
+"id": "K1",
+"kind": "ersatz",
+"sec": "1",
+"start": 90.43,
+"end": 100.47,
+"dur": 10.04,
+"under": false,
+"placeholder": true,
+"speaker": "Jan Kulveit",
+"role": "researcher, Charles University, Prague",
+"source": "ulkUIU-Dkkw 00:07:10.680–00:07:20.720",
+"tc_note": "",
+"lead_take": "t05",
+"lower_third": "ORIGINAL FOOTAGE · JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
+"wording": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
+"ersatz_type": "quote_card",
+"silent": true,
+"quote": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
+"card_label": "JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
+"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K1.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+},
+{
+"id": "K4",
+"kind": "ersatz",
+"sec": "1",
+"start": 154.34,
+"end": 161.67,
+"dur": 7.33,
+"under": false,
+"placeholder": true,
+"speaker": "Geoffrey Hinton",
+"role": "Nobel laureate in physics",
+"source": "KPELRl6y7vY 00:54:44.080–00:54:51.410",
+"tc_note": "",
+"lead_take": "t07",
+"lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
+"wording": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+"ersatz_type": "quote_card",
+"silent": true,
+"quote": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+"card_label": "GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
+"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K4.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+},
+{
+"id": "K6",
+"kind": "ersatz",
+"sec": "4",
+"start": 341.41,
+"end": 349.41,
+"dur": 8.0,
+"under": false,
+"placeholder": true,
+"speaker": "Erik Brynjolfsson",
+"role": "economist, Stanford",
+"source": "eDctSfipdDE 00:23:15.430–00:23:23.430",
+"tc_note": "",
+"lead_take": "t16",
+"lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+"wording": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+"ersatz_type": "quote_card",
+"silent": true,
+"quote": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+"card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K6.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+},
+{
+"id": "K5",
+"kind": "ersatz",
+"sec": "5",
+"start": 512.76,
+"end": 518.32,
+"dur": 5.56,
+"under": false,
+"placeholder": true,
+"speaker": "Erik Brynjolfsson",
+"role": "economist, Stanford",
+"source": "eDctSfipdDE 00:50:16.090–00:50:21.650",
+"tc_note": "",
+"lead_take": "t24",
+"lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+"wording": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+"ersatz_type": "quote_card",
+"silent": true,
+"quote": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+"card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+"note": "no clip yet: a SILENT quote card of the clip's length (her words in the picture, no narrator). With <clipwav>/K5.wav, rerun.sh puts the clip here (its own length) and everything after moves."
+}
+],
+"end_screen": {
+"start": 662.85,
+"dur": 15.0,
+"end": 677.85,
+"call": "t32",
+"call_start": 635.83,
+"call_end": 643.73,
+"last_word_end": 661.85,
+"tail_after_vo": 16.0,
+"note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
+},
+"channel_calls": {
+"t15": {
+"start": 314.57,
+"end": 325.5
+},
+"t32": {
+"start": 635.83,
+"end": 643.73
+}
+},
+"breaths": [
+{
+"take": "t00",
+"at": "fifty,|if",
+"add_s": 0.15
+},
+{
+"take": "t10",
+"at": "didn't.|In",
+"add_s": 1.0
+},
+{
+"take": "t17",
+"at": "will.|How",
+"add_s": 1.0
+},
+{
+"take": "t29",
+"at": "Paper.|A",
+"add_s": 1.0
+},
+{
+"take": "t29",
+"at": "fifty,|the",
+"add_s": 0.3
+}
+],
+"lines": [
+{
+"id": "H.01",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 0.73,
+"end": 4.97,
+"text": "Power in twenty fifty, if we get artificial intelligence right.",
+"gap_after": 0.65
+},
+{
+"id": "H.02",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 5.62,
+"end": 8.55,
+"text": "Artificial intelligence for all, not just a few.",
+"gap_after": 0.68
+},
+{
+"id": "H.03",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 9.23,
+"end": 10.34,
+"text": "Picture the good ending.",
+"gap_after": 0.45
+},
+{
+"id": "H.04",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 10.79,
+"end": 13.4,
+"text": "Superintelligence arrives, and it goes right.",
+"gap_after": 0.44
+},
+{
+"id": "H.05",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 13.84,
+"end": 14.94,
+"text": "Machines do the work.",
+"gap_after": 0.34
+},
+{
+"id": "H.06",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 15.28,
+"end": 17.79,
+"text": "A share of what they earn lands in your account every month.",
+"gap_after": 0.48
+},
+{
+"id": "H.07",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 18.27,
+"end": 21.21,
+"text": "And on your street, nobody dreads Monday morning.",
+"gap_after": 0.82
+},
+{
+"id": "H.08",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 22.03,
+"end": 24.19,
+"text": "But those machines belong to somebody.",
+"gap_after": 0.45
+},
+{
+"id": "H.09",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 24.64,
+"end": 27.77,
+"text": "And that street only exists if their owners share.",
+"gap_after": 0.51
+},
+{
+"id": "H.10",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 28.28,
+"end": 30.07,
+"text": "You already know what you think of that.",
+"gap_after": 0.39
+},
+{
+"id": "H.11",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 30.46,
+"end": 33.02,
+"text": "The people in power would never let this happen.",
+"gap_after": 0.34
+},
+{
+"id": "H.12",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 33.36,
+"end": 34.79,
+"text": "So why would they share?",
+"gap_after": 0.81
+},
+{
+"id": "H.13",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 35.6,
+"end": 37.81,
+"text": "They never shared because they were kind.",
+"gap_after": 0.53
+},
+{
+"id": "H.14",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 38.34,
+"end": 40.32,
+"text": "They shared because they needed us.",
+"gap_after": 0.55
+},
+{
+"id": "H.15",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 40.87,
+"end": 41.52,
+"text": "Our work.",
+"gap_after": 0.31
+},
+{
+"id": "H.16",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 41.83,
+"end": 42.72,
+"text": "Our taxes.",
+"gap_after": 0.23
+},
+{
+"id": "H.17",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 42.95,
+"end": 43.68,
+"text": "Our votes.",
+"gap_after": 0.75
+},
+{
+"id": "H.18",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 44.43,
+"end": 46.6,
+"text": "Now machines are learning to do the work.",
+"gap_after": 0.53
+},
+{
+"id": "H.19",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 47.13,
+"end": 49.43,
+"text": "For the first time, they may not need us.",
+"gap_after": 0.52
+},
+{
+"id": "H.20",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 49.95,
+"end": 51.95,
+"text": "That is the one big danger.",
+"gap_after": 0.77
+},
+{
+"id": "H.21",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 52.72,
+"end": 55.03,
+"text": "So your utopia has a deadline.",
+"gap_after": 0.43
+},
+{
+"id": "H.22",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 55.46,
+"end": 57.91,
+"text": "It has to be won while they still need you.",
+"gap_after": 0.54
+},
+{
+"id": "H.23",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 58.45,
+"end": 60.2,
+"text": "And today, they still do.",
+"gap_after": 0.83
+},
+{
+"id": "1.01",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 61.03,
+"end": 62.56,
+"text": "Take an ordinary Monday.",
+"gap_after": 0.47
+},
+{
+"id": "1.02",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 63.03,
+"end": 65.52,
+"text": "You go to work, because somebody needs it done.",
+"gap_after": 0.5
+},
+{
+"id": "1.03",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 66.02,
+"end": 69.4,
+"text": "Part of your paycheck goes to the government before you ever see it.",
+"gap_after": 0.44
+},
+{
+"id": "1.04",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 69.84,
+"end": 75.71,
+"text": "In America, about two thirds of everything the federal government collects comes from taxes on work.",
+"gap_after": 0.44
+},
+{
+"id": "1.05",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 76.15,
+"end": 78.22,
+"text": "Your Monday pays for the state.",
+"gap_after": 0.43
+},
+{
+"id": "1.06",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 78.65,
+"end": 82.65,
+"text": "And every few years, that state has to come and ask for your vote.",
+"gap_after": 0.82
+},
+{
+"id": "1.07",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 83.47,
+"end": 87.14,
+"text": "Jan Kulveit, a researcher in Prague, puts it more bluntly.",
+"gap_after": 0.51
+},
+{
+"id": "1.08",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 87.65,
+"end": 89.53,
+"text": "Listen to how his sentence ends.",
+"gap_after": 0.9
+},
+{
+"id": "K1",
+"kind": "slot",
+"slot_kind": "ersatz",
+"sec": "1",
+"start": 90.43,
+"end": 100.47,
+"speaker": "Jan Kulveit",
+"text": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
+"gap_after": 1.0
+},
+{
+"id": "1.09",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 101.47,
+"end": 102.82,
+"text": "Because they need you.",
+"gap_after": 0.48
+},
+{
+"id": "1.10",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 103.3,
+"end": 104.65,
+"text": "That isn't cynicism.",
+"gap_after": 0.42
+},
+{
+"id": "1.11",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 105.07,
+"end": 106.45,
+"text": "It's how power works.",
+"gap_after": 0.54
+},
+{
+"id": "1.12",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 106.99,
+"end": 110.23,
+"text": "A strike only bites if the work stops without you.",
+"gap_after": 0.55
+},
+{
+"id": "1.13",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 110.78,
+"end": 113.41,
+"text": "A tax only flows if you earn.",
+"gap_after": 0.47
+},
+{
+"id": "1.14",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 113.88,
+"end": 117.14,
+"text": "A vote only counts if somebody has to ask for it.",
+"gap_after": 0.59
+},
+{
+"id": "1.15",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 117.73,
+"end": 121.32,
+"text": "Three reasons the people at the top can't simply ignore you.",
+"gap_after": 0.71
+},
+{
+"id": "1.16",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 122.03,
+"end": 125.14,
+"text": "How many of them survive a machine that can do your job?",
+"gap_after": 0.81
+},
+{
+"id": "1.17",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 125.95,
+"end": 127.68,
+"text": "Not all of the work is going.",
+"gap_after": 0.44
+},
+{
+"id": "1.18",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 128.12,
+"end": 128.76,
+"text": "Not yet.",
+"gap_after": 0.42
+},
+{
+"id": "1.19",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 129.18,
+"end": 133.34,
+"text": "But a governor of America's central bank says the signs are already there.",
+"gap_after": 0.51
+},
+{
+"id": "1.20",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 133.85,
+"end": 140.33,
+"text": "Artificial intelligence may be replacing workers in some sectors, especially the young and less experienced.",
+"gap_after": 0.42
+},
+{
+"id": "1.21",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 140.75,
+"end": 142.94,
+"text": "The first reason is starting to fray.",
+"gap_after": 0.41
+},
+{
+"id": "1.22",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 143.35,
+"end": 146.29,
+"text": "And when the work goes, the taxes on work go with it.",
+"gap_after": 0.43
+},
+{
+"id": "1.23",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 146.72,
+"end": 148.95,
+"text": "Your Monday stops paying for the state.",
+"gap_after": 0.55
+},
+{
+"id": "1.24",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 149.5,
+"end": 153.44,
+"text": "Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
+"gap_after": 0.9
+},
+{
+"id": "K4",
+"kind": "slot",
+"slot_kind": "ersatz",
+"sec": "1",
+"start": 154.34,
+"end": 161.67,
+"speaker": "Geoffrey Hinton",
+"text": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+"gap_after": 1.01
+},
+{
+"id": "1.25",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 162.68,
+"end": 164.59,
+"text": "A forecast, not a fact.",
+"gap_after": 0.36
+},
+{
+"id": "1.26",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 164.95,
+"end": 166.51,
+"text": "Some analysts doubt it.",
+"gap_after": 0.59
+},
+{
+"id": "1.27",
+"kind": "vo",
+"sec": "1",
+"take": "t08",
+"start": 167.1,
+"end": 170.85,
+"text": "But if he is right, one reason is left: your vote.",
+"gap_after": 0.85
+},
+{
+"id": "1.28",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 171.7,
+"end": 175.21,
+"text": "The scholar Stephen Holmes asks whether that one will hold.",
+"gap_after": 0.61
+},
+{
+"id": "1.29",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 175.82,
+"end": 178.93,
+"text": "\"The owners of the machines may come to need fewer workers.",
+"gap_after": 0.5
+},
+{
+"id": "1.30",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 179.43,
+"end": 181.6,
+"text": "Will they be allowed to need fewer citizens?\"",
+"gap_after": 0.46
+},
+{
+"id": "1.31",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 182.06,
+"end": 182.68,
+"text": "Allowed.",
+"gap_after": 0.54
+},
+{
+"id": "1.32",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 183.22,
+"end": 185.03,
+"text": "As if anyone could tell them no.",
+"gap_after": 0.5
+},
+{
+"id": "1.33",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 185.53,
+"end": 187.08,
+"text": "And yet pensions exist.",
+"gap_after": 0.29
+},
+{
+"id": "1.34",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 187.37,
+"end": 188.8,
+"text": "So does the eight-hour day.",
+"gap_after": 0.56
+},
+{
+"id": "1.35",
+"kind": "vo",
+"sec": "1",
+"take": "t09",
+"start": 189.36,
+"end": 192.08,
+"text": "How did those ever get past the people in power?",
+"gap_after": 1.79
+},
+{
+"id": "2.01",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 193.87,
+"end": 194.58,
+"text": "They didn't.",
+"gap_after": 1.59
+},
+{
+"id": "2.02",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 196.17,
+"end": 202.45,
+"text": "In the eighteen eighties, Germany's chancellor, Otto von Bismarck, pushes through a pension for workers.",
+"gap_after": 0.54
+},
+{
+"id": "2.03",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 202.99,
+"end": 208.25,
+"text": "And he reportedly said why: a man with a pension is far easier to handle.",
+"gap_after": 1.0
+},
+{
+"id": "2.04",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 209.25,
+"end": 210.55,
+"text": "The eight-hour day.",
+"gap_after": 0.48
+},
+{
+"id": "2.05",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 211.03,
+"end": 212.24,
+"text": "Nineteen eighteen.",
+"gap_after": 0.57
+},
+{
+"id": "2.06",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 212.81,
+"end": 219.74,
+"text": "Soldiers are streaming home, revolution is in the streets, and Germany's industrialists fear losing everything.",
+"gap_after": 0.58
+},
+{
+"id": "2.07",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 220.32,
+"end": 221.35,
+"text": "So they sign.",
+"gap_after": 0.57
+},
+{
+"id": "2.08",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 221.92,
+"end": 224.07,
+"text": "In return, they keep their factories.",
+"gap_after": 0.85
+},
+{
+"id": "2.09",
+"kind": "vo",
+"sec": "2",
+"take": "t11",
+"start": 224.92,
+"end": 227.15,
+"text": "Two gifts, and neither was given.",
+"gap_after": 0.67
+},
+{
+"id": "2.10",
+"kind": "vo",
+"sec": "2",
+"take": "t11",
+"start": 227.82,
+"end": 230.79,
+"text": "Each time, the people at the top needed the many.",
+"gap_after": 0.56
+},
+{
+"id": "2.11",
+"kind": "vo",
+"sec": "2",
+"take": "t11",
+"start": 231.35,
+"end": 233.96,
+"text": "And what became law outlived the pressure.",
+"gap_after": 0.56
+},
+{
+"id": "2.12",
+"kind": "vo",
+"sec": "2",
+"take": "t11",
+"start": 234.52,
+"end": 237.07,
+"text": "America's Social Security is still here.",
+"gap_after": 1.36
+},
+{
+"id": "3.01",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 238.43,
+"end": 240.63,
+"text": "So your objection is half right.",
+"gap_after": 0.46
+},
+{
+"id": "3.02",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 241.09,
+"end": 243.76,
+"text": "The people at the top almost never volunteered.",
+"gap_after": 0.57
+},
+{
+"id": "3.03",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 244.33,
+"end": 246.31,
+"text": "They signed, because they needed us.",
+"gap_after": 0.56
+},
+{
+"id": "3.04",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 246.87,
+"end": 248.67,
+"text": "Being needed was our leverage.",
+"gap_after": 0.57
+},
+{
+"id": "3.05",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 249.24,
+"end": 251.97,
+"text": "And machines that do the work cut straight into it.",
+"gap_after": 0.65
+},
+{
+"id": "3.06",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 252.62,
+"end": 254.61,
+"text": "So is that leverage already gone?",
+"gap_after": 0.56
+},
+{
+"id": "3.07",
+"kind": "vo",
+"sec": "3",
+"take": "t12",
+"start": 255.17,
+"end": 257.51,
+"text": "It has been tested, these last two years.",
+"gap_after": 0.81
+},
+{
+"id": "3.08",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 258.32,
+"end": 260.22,
+"text": "On one side, the owners.",
+"gap_after": 0.47
+},
+{
+"id": "3.09",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 260.69,
+"end": 265.45,
+"text": "A handful of companies hold most of the world's artificial intelligence computing power.",
+"gap_after": 0.46
+},
+{
+"id": "3.10",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 265.91,
+"end": 271.8,
+"text": "And a political network, funded by tech investors and executives, went into the midterm elections.",
+"gap_after": 0.54
+},
+{
+"id": "3.11",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 272.34,
+"end": 274.66,
+"text": "On the other side, everybody else.",
+"gap_after": 0.45
+},
+{
+"id": "3.12",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 275.11,
+"end": 276.83,
+"text": "Senators need voters.",
+"gap_after": 0.42
+},
+{
+"id": "3.13",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 277.25,
+"end": 282.67,
+"text": "A bill in Congress would have frozen every state's own artificial intelligence laws for years.",
+"gap_after": 0.55
+},
+{
+"id": "3.14",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 283.22,
+"end": 286.36,
+"text": "The Senate threw that part out, ninety-nine to one.",
+"gap_after": 0.81
+},
+{
+"id": "3.15",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 287.17,
+"end": 289.23,
+"text": "Data centers need towns.",
+"gap_after": 0.55
+},
+{
+"id": "3.16",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 289.78,
+"end": 297.24,
+"text": "In the first half of this year, the people next door blocked or delayed projects worth nearly two hundred billion dollars.",
+"gap_after": 0.55
+},
+{
+"id": "3.17",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 297.79,
+"end": 299.58,
+"text": "Employers need workers.",
+"gap_after": 0.48
+},
+{
+"id": "3.18",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 300.06,
+"end": 305.58,
+"text": "Screenwriters, actors and journalists signed contracts with artificial intelligence clauses.",
+"gap_after": 0.52
+},
+{
+"id": "3.19",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 306.1,
+"end": 309.17,
+"text": "Hotline workers walked out for a day, and won theirs.",
+"gap_after": 0.53
+},
+{
+"id": "3.20",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 309.7,
+"end": 311.04,
+"text": "The leverage isn't gone.",
+"gap_after": 0.39
+},
+{
+"id": "3.21",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 311.43,
+"end": 312.47,
+"text": "They still need you.",
+"gap_after": 0.46
+},
+{
+"id": "3.22",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 312.93,
+"end": 313.76,
+"text": "And it works.",
+"gap_after": 0.81
+},
+{
+"id": "3.23",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 314.57,
+"end": 323.01,
+"text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not just for the owners of the machines.",
+"gap_after": 0.51
+},
+{
+"id": "3.24",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 323.52,
+"end": 324.18,
+"text": "Want that too?",
+"gap_after": 0.48
+},
+{
+"id": "3.25",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 324.66,
+"end": 325.5,
+"text": "Then subscribe.",
+"gap_after": 1.37
+},
+{
+"id": "4.01",
+"kind": "vo",
+"sec": "4",
+"take": "t16",
+"start": 326.87,
+"end": 328.19,
+"text": "The leverage holds.",
+"gap_after": 0.45
+},
+{
+"id": "4.02",
+"kind": "vo",
+"sec": "4",
+"take": "t16",
+"start": 328.64,
+"end": 329.13,
+"text": "For now.",
+"gap_after": 0.55
+},
+{
+"id": "4.03",
+"kind": "vo",
+"sec": "4",
+"take": "t16",
+"start": 329.68,
+"end": 331.95,
+"text": "But the first warning is easy to miss.",
+"gap_after": 0.53
+},
+{
+"id": "4.04",
+"kind": "vo",
+"sec": "4",
+"take": "t16",
+"start": 332.48,
+"end": 337.05,
+"text": "The number everybody watches, the unemployment rate, has a blind spot.",
+"gap_after": 0.47
+},
+{
+"id": "4.05",
+"kind": "vo",
+"sec": "4",
+"take": "t16",
+"start": 337.52,
+"end": 340.51,
+"text": "The Stanford economist Erik Brynjolfsson found it.",
+"gap_after": 0.9
+},
+{
+"id": "K6",
+"kind": "slot",
+"slot_kind": "ersatz",
+"sec": "4",
+"start": 341.41,
+"end": 349.41,
+"speaker": "Erik Brynjolfsson",
+"text": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+"gap_after": 0.96
+},
+{
+"id": "4.06",
+"kind": "vo",
+"sec": "4",
+"take": "t17",
+"start": 350.37,
+"end": 351.29,
+"text": "Not fired.",
+"gap_after": 0.42
+},
+{
+"id": "4.07",
+"kind": "vo",
+"sec": "4",
+"take": "t17",
+"start": 351.71,
+"end": 352.94,
+"text": "Just never hired.",
+"gap_after": 0.58
+},
+{
+"id": "4.08",
+"kind": "vo",
+"sec": "4",
+"take": "t17",
+"start": 353.52,
+"end": 354.63,
+"text": "You may not notice.",
+"gap_after": 0.23
+},
+{
+"id": "4.09",
+"kind": "vo",
+"sec": "4",
+"take": "t17",
+"start": 354.86,
+"end": 355.72,
+"text": "Your kids will.",
+"gap_after": 1.51
+},
+{
+"id": "4.10",
+"kind": "vo",
+"sec": "4",
+"take": "t17",
+"start": 357.23,
+"end": 358.03,
+"text": "How long do we have?",
+"gap_after": 1.77
+},
+{
+"id": "4.11",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 359.8,
+"end": 360.76,
+"text": "Maybe not long.",
+"gap_after": 0.58
+},
+{
+"id": "4.12",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 361.34,
+"end": 369.17,
+"text": "The Nobel economist Daron Acemoglu draws the comparison: the first phase of the Industrial Revolution took eighty years.",
+"gap_after": 0.45
+},
+{
+"id": "4.13",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 369.62,
+"end": 372.74,
+"text": "This one, he warns, could take one or two.",
+"gap_after": 0.75
+},
+{
+"id": "4.14",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 373.49,
+"end": 376.89,
+"text": "Other economists see no clear break in the job data yet.",
+"gap_after": 0.56
+},
+{
+"id": "4.15",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 377.45,
+"end": 380.55,
+"text": "The honest answer: the deadline has no date.",
+"gap_after": 0.65
+},
+{
+"id": "4.16",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 381.2,
+"end": 385.07,
+"text": "But how hard people land was never decided by the shock alone.",
+"gap_after": 0.81
+},
+{
+"id": "4.17",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 385.88,
+"end": 390.88,
+"text": "Germany's coal country, the Ruhr, closed its mines over sixty years.",
+"gap_after": 0.6
+},
+{
+"id": "4.18",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 391.48,
+"end": 394.91,
+"text": "Government, union and company sat at one table.",
+"gap_after": 0.54
+},
+{
+"id": "4.19",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 395.45,
+"end": 398.06,
+"text": "Public money carried miners into retirement.",
+"gap_after": 0.42
+},
+{
+"id": "4.20",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 398.48,
+"end": 401.21,
+"text": "And the end came largely without forced layoffs.",
+"gap_after": 0.91
+},
+{
+"id": "4.21",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 402.12,
+"end": 404.1,
+"text": "America ran the other experiment.",
+"gap_after": 0.48
+},
+{
+"id": "4.22",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 404.58,
+"end": 410.11,
+"text": "When cheap imports hit its factory towns, the federal help for those workers missed most of them.",
+"gap_after": 0.51
+},
+{
+"id": "4.23",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 410.62,
+"end": 411.85,
+"text": "Then it expired.",
+"gap_after": 0.82
+},
+{
+"id": "4.24",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 412.67,
+"end": 413.52,
+"text": "Two shocks.",
+"gap_after": 0.35
+},
+{
+"id": "4.25",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 413.87,
+"end": 414.86,
+"text": "Two landings.",
+"gap_after": 0.56
+},
+{
+"id": "4.26",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 415.42,
+"end": 417.16,
+"text": "The difference wasn't technology.",
+"gap_after": 0.49
+},
+{
+"id": "4.27",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 417.65,
+"end": 422.87,
+"text": "It was a deal: time, a seat at the table for everyone, and money as a bridge.",
+"gap_after": 0.63
+},
+{
+"id": "4.28",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 423.5,
+"end": 426.94,
+"text": "Time is the part artificial intelligence may not give us.",
+"gap_after": 0.45
+},
+{
+"id": "4.29",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 427.39,
+"end": 431.41,
+"text": "That means this deal has to be signed before the shock, not after.",
+"gap_after": 1.36
+},
+{
+"id": "5.01",
+"kind": "vo",
+"sec": "5",
+"take": "t21",
+"start": 432.77,
+"end": 435.26,
+"text": "So who is sitting at that table right now?",
+"gap_after": 0.5
+},
+{
+"id": "5.02",
+"kind": "vo",
+"sec": "5",
+"take": "t21",
+"start": 435.76,
+"end": 438.25,
+"text": "The companies arrived first, with plans.",
+"gap_after": 0.54
+},
+{
+"id": "5.03",
+"kind": "vo",
+"sec": "5",
+"take": "t21",
+"start": 438.79,
+"end": 445.67,
+"text": "One big lab has proposed a safety net in steps: the higher unemployment climbs, the more help switches on.",
+"gap_after": 0.45
+},
+{
+"id": "5.04",
+"kind": "vo",
+"sec": "5",
+"take": "t21",
+"start": 446.12,
+"end": 450.58,
+"text": "Another has suggested trials of a thirty-two-hour week with no loss in pay.",
+"gap_after": 0.8
+},
+{
+"id": "5.05",
+"kind": "vo",
+"sec": "5",
+"take": "t22",
+"start": 451.38,
+"end": 455.19,
+"text": "Both labs also lobby the lawmakers who would write the rules.",
+"gap_after": 0.45
+},
+{
+"id": "5.06",
+"kind": "vo",
+"sec": "5",
+"take": "t22",
+"start": 455.64,
+"end": 456.56,
+"text": "Not villainy.",
+"gap_after": 0.46
+},
+{
+"id": "5.07",
+"kind": "vo",
+"sec": "5",
+"take": "t22",
+"start": 457.02,
+"end": 458.01,
+"text": "Incentives.",
+"gap_after": 0.41
+},
+{
+"id": "5.08",
+"kind": "vo",
+"sec": "5",
+"take": "t22",
+"start": 458.42,
+"end": 460.37,
+"text": "And a plan is not a signature.",
+"gap_after": 0.37
+},
+{
+"id": "5.09",
+"kind": "vo",
+"sec": "5",
+"take": "t22",
+"start": 460.74,
+"end": 461.98,
+"text": "None of this is law.",
+"gap_after": 0.81
+},
+{
+"id": "5.10",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 462.79,
+"end": 464.39,
+"text": "Law starts with a vote.",
+"gap_after": 0.5
+},
+{
+"id": "5.11",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 464.89,
+"end": 469.15,
+"text": "In November, voters changed the majority in both chambers of Congress.",
+"gap_after": 0.63
+},
+{
+"id": "5.12",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 469.78,
+"end": 473.47,
+"text": "Leaders of the incoming majority say they want three things in law.",
+"gap_after": 0.62
+},
+{
+"id": "5.13",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 474.09,
+"end": 476.81,
+"text": "Independent tests of the most powerful models.",
+"gap_after": 0.52
+},
+{
+"id": "5.14",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 477.33,
+"end": 479.14,
+"text": "Liability when they do harm.",
+"gap_after": 0.51
+},
+{
+"id": "5.15",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 479.65,
+"end": 482.58,
+"text": "And rules for who pays the data centers' power bill.",
+"gap_after": 0.57
+},
+{
+"id": "5.16",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 483.15,
+"end": 485.52,
+"text": "That is what telling them no looks like.",
+"gap_after": 0.5
+},
+{
+"id": "5.17",
+"kind": "vo",
+"sec": "5",
+"take": "t23",
+"start": 486.02,
+"end": 488.15,
+"text": "And a veto can stop all three.",
+"gap_after": 0.89
+},
+{
+"id": "5.18",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 489.04,
+"end": 491.98,
+"text": "And one page is still blank: taxes.",
+"gap_after": 0.54
+},
+{
+"id": "5.19",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 492.52,
+"end": 495.03,
+"text": "Today the state lives on your paycheck.",
+"gap_after": 0.46
+},
+{
+"id": "5.20",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 495.49,
+"end": 499.86,
+"text": "If the work moves to machines, that money has to come from what the machines earn.",
+"gap_after": 0.57
+},
+{
+"id": "5.21",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 500.43,
+"end": 502.99,
+"text": "So far, that exists only in proposals.",
+"gap_after": 0.45
+},
+{
+"id": "5.22",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 503.44,
+"end": 509.88,
+"text": "And the moment to demand it is now, while your paycheck still pays the bills, and the state still has to listen.",
+"gap_after": 0.64
+},
+{
+"id": "5.23",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 510.52,
+"end": 511.86,
+"text": "Erik Brynjolfsson again.",
+"gap_after": 0.9
+},
+{
+"id": "K5",
+"kind": "slot",
+"slot_kind": "ersatz",
+"sec": "5",
+"start": 512.76,
+"end": 518.32,
+"speaker": "Erik Brynjolfsson",
+"text": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+"gap_after": 0.97
+},
+{
+"id": "5.24",
+"kind": "vo",
+"sec": "5",
+"take": "t25",
+"start": 519.29,
+"end": 520.52,
+"text": "Not automatically.",
+"gap_after": 0.45
+},
+{
+"id": "5.25",
+"kind": "vo",
+"sec": "5",
+"take": "t25",
+"start": 520.97,
+"end": 521.89,
+"text": "It never did.",
+"gap_after": 1.32
+},
+{
+"id": "6.01",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 523.21,
+"end": 526.41,
+"text": "But maybe your doubt goes deeper than laws and taxes.",
+"gap_after": 0.57
+},
+{
+"id": "6.02",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 526.98,
+"end": 529.08,
+"text": "Maybe it isn't about the people in power.",
+"gap_after": 0.54
+},
+{
+"id": "6.03",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 529.62,
+"end": 530.52,
+"text": "It's about us.",
+"gap_after": 0.62
+},
+{
+"id": "6.04",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 531.14,
+"end": 533.46,
+"text": "People want to stand above other people.",
+"gap_after": 0.49
+},
+{
+"id": "6.05",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 533.95,
+"end": 535.87,
+"text": "Somebody always ends up on top.",
+"gap_after": 0.58
+},
+{
+"id": "6.06",
+"kind": "vo",
+"sec": "6",
+"take": "t26",
+"start": 536.45,
+"end": 538.94,
+"text": "So doesn't the good ending die right there?",
+"gap_after": 1.79
+},
+{
+"id": "6.07",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 540.73,
+"end": 541.85,
+"text": "Part of that is true.",
+"gap_after": 0.43
+},
+{
+"id": "6.08",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 542.28,
+"end": 544.48,
+"text": "People everywhere hunger for status.",
+"gap_after": 0.46
+},
+{
+"id": "6.09",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 544.94,
+"end": 546.38,
+"text": "Ranks aren't going away.",
+"gap_after": 0.63
+},
+{
+"id": "6.10",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 547.01,
+"end": 550.28,
+"text": "But before farming, humans probably lived as equals.",
+"gap_after": 0.54
+},
+{
+"id": "6.11",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 550.82,
+"end": 552.57,
+"text": "Not because nobody wanted to rule.",
+"gap_after": 0.38
+},
+{
+"id": "6.12",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 552.95,
+"end": 554.77,
+"text": "Because the group wouldn't allow it.",
+"gap_after": 0.68
+},
+{
+"id": "6.13",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 555.45,
+"end": 559.22,
+"text": "The anthropologist Christopher Boehm compared dozens of societies.",
+"gap_after": 0.55
+},
+{
+"id": "6.14",
+"kind": "vo",
+"sec": "6",
+"take": "t27",
+"start": 559.77,
+"end": 565.76,
+"text": "When somebody played the big man, the others mocked him, ignored his orders, and punished him if they had to.",
+"gap_after": 0.8
+},
+{
+"id": "6.15",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 566.56,
+"end": 568.55,
+"text": "Wanting to be on top is human.",
+"gap_after": 0.48
+},
+{
+"id": "6.16",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 569.03,
+"end": 571.09,
+"text": "So is cutting the top down to size.",
+"gap_after": 0.53
+},
+{
+"id": "6.17",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 571.62,
+"end": 574.76,
+"text": "So the good future doesn't need a world without ranks.",
+"gap_after": 0.4
+},
+{
+"id": "6.18",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 575.16,
+"end": 576.35,
+"text": "It needs two things.",
+"gap_after": 0.53
+},
+{
+"id": "6.19",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 576.88,
+"end": 578.75,
+"text": "A floor nobody falls through.",
+"gap_after": 0.4
+},
+{
+"id": "6.20",
+"kind": "vo",
+"sec": "6",
+"take": "t28",
+"start": 579.15,
+"end": 580.87,
+"text": "And power you can vote out.",
+"gap_after": 1.35
+},
+{
+"id": "S.01",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 582.22,
+"end": 583.49,
+"text": "Go back to that street.",
+"gap_after": 0.55
+},
+{
+"id": "S.02",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 584.04,
+"end": 586.26,
+"text": "Twenty fifty, the good version.",
+"gap_after": 0.49
+},
+{
+"id": "S.03",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 586.75,
+"end": 587.8,
+"text": "The quiet Monday.",
+"gap_after": 0.55
+},
+{
+"id": "S.04",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 588.35,
+"end": 590.14,
+"text": "Now you can see what it stands on.",
+"gap_after": 0.4
+},
+{
+"id": "S.05",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 590.54,
+"end": 591.68,
+"text": "Not generosity.",
+"gap_after": 0.4
+},
+{
+"id": "S.06",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 592.08,
+"end": 592.53,
+"text": "Paper.",
+"gap_after": 1.45
+},
+{
+"id": "S.07",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 593.98,
+"end": 596.6,
+"text": "A deal, signed while work was still needed.",
+"gap_after": 0.41
+},
+{
+"id": "S.08",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 597.01,
+"end": 600.59,
+"text": "A tax, rewritten while paychecks still paid for the state.",
+"gap_after": 0.35
+},
+{
+"id": "S.09",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 600.94,
+"end": 603.88,
+"text": "A law, passed while votes could still force it.",
+"gap_after": 0.41
+},
+{
+"id": "S.10",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 604.29,
+"end": 605.32,
+"text": "And the people in power?",
+"gap_after": 0.42
+},
+{
+"id": "S.11",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 605.74,
+"end": 606.75,
+"text": "They didn't let it happen.",
+"gap_after": 0.45
+},
+{
+"id": "S.12",
+"kind": "vo",
+"sec": "S",
+"take": "t29",
+"start": 607.2,
+"end": 607.9,
+"text": "They signed.",
+"gap_after": 0.85
+},
+{
+"id": "S.13",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 608.75,
+"end": 611.34,
+"text": "Today, only the first pages exist.",
+"gap_after": 0.37
+},
+{
+"id": "S.14",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 611.71,
+"end": 612.67,
+"text": "A few contracts.",
+"gap_after": 0.38
+},
+{
+"id": "S.15",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 613.05,
+"end": 614.23,
+"text": "A few state laws.",
+"gap_after": 0.48
+},
+{
+"id": "S.16",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 614.71,
+"end": 618.29,
+"text": "The rest is up to lawmakers, to companies, and to you.",
+"gap_after": 0.61
+},
+{
+"id": "S.17",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 618.9,
+"end": 625.36,
+"text": "The next time somebody promises you that artificial intelligence will make everyone rich, ask one question.",
+"gap_after": 0.64
+},
+{
+"id": "S.18",
+"kind": "vo",
+"sec": "S",
+"take": "t30",
+"start": 626.0,
+"end": 626.96,
+"text": "Is it in writing?",
+"gap_after": 0.87
+},
+{
+"id": "S.19",
+"kind": "vo",
+"sec": "S",
+"take": "t31",
+"start": 627.83,
+"end": 630.08,
+"text": "They never shared because they were kind.",
+"gap_after": 0.5
+},
+{
+"id": "S.20",
+"kind": "vo",
+"sec": "S",
+"take": "t31",
+"start": 630.58,
+"end": 632.65,
+"text": "They shared because they needed us.",
+"gap_after": 0.52
+},
+{
+"id": "S.21",
+"kind": "vo",
+"sec": "S",
+"take": "t31",
+"start": 633.17,
+"end": 635.03,
+"text": "And right now, they still do.",
+"gap_after": 0.8
+},
+{
+"id": "S.22",
+"kind": "vo",
+"sec": "S",
+"take": "t32",
+"start": 635.83,
+"end": 641.3,
+"text": "This channel exists so that superintelligence goes well for everybody, on every street.",
+"gap_after": 0.49
+},
+{
+"id": "S.23",
+"kind": "vo",
+"sec": "S",
+"take": "t32",
+"start": 641.79,
+"end": 642.47,
+"text": "Want that too?",
+"gap_after": 0.4
+},
+{
+"id": "S.24",
+"kind": "vo",
+"sec": "S",
+"take": "t32",
+"start": 642.87,
+"end": 643.73,
+"text": "Then subscribe.",
+"gap_after": 0.81
+},
+{
+"id": "S.25",
+"kind": "vo",
+"sec": "S",
+"take": "t33",
+"start": 644.54,
+"end": 646.54,
+"text": "Want to learn how films like this are made?",
+"gap_after": 0.55
+},
+{
+"id": "S.26",
+"kind": "vo",
+"sec": "S",
+"take": "t33",
+"start": 647.09,
+"end": 648.53,
+"text": "I will share my knowledge soon.",
+"gap_after": 0.39
+},
+{
+"id": "S.27",
+"kind": "vo",
+"sec": "S",
+"take": "t33",
+"start": 648.92,
+"end": 650.79,
+"text": "The waitlist is in the pinned comment.",
+"gap_after": 1.67
+},
+{
+"id": "S.28",
+"kind": "vo",
+"sec": "S",
+"take": "t34",
+"start": 652.46,
+"end": 656.23,
+"text": "On that street, your granddaughter will ask who gave you all this.",
+"gap_after": 0.43
+},
+{
+"id": "S.29",
+"kind": "vo",
+"sec": "S",
+"take": "t34",
+"start": 656.66,
+"end": 657.53,
+"text": "Tell her the truth.",
+"gap_after": 0.5
+},
+{
+"id": "S.30",
+"kind": "vo",
+"sec": "S",
+"take": "t34",
+"start": 658.03,
+"end": 658.79,
+"text": "Nobody did.",
+"gap_after": 0.45
+},
+{
+"id": "S.31",
+"kind": "vo",
+"sec": "S",
+"take": "t34",
+"start": 659.24,
+"end": 660.11,
+"text": "We were needed.",
+"gap_after": 0.39
+},
+{
+"id": "S.32",
+"kind": "vo",
+"sec": "S",
+"take": "t34",
+"start": 660.5,
+"end": 661.85,
+"text": "And we got it in writing.",
+"gap_after": 1.0
+},
+{
+"id": "END",
+"kind": "end_screen",
+"sec": "S",
+"start": 662.85,
+"end": 677.85,
+"text": "",
+"gap_after": 0.0
+}
+],
+"words": [
+{
+"w": "Power",
+"s": 0.73,
+"e": 1.17,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "in",
+"s": 1.17,
+"e": 1.34,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "twenty",
+"s": 1.34,
+"e": 1.69,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "fifty,",
+"s": 1.69,
+"e": 2.3,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "if",
+"s": 2.86,
+"e": 3.16,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "we",
+"s": 3.16,
+"e": 3.28,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "get",
+"s": 3.28,
+"e": 3.45,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "artificial",
+"s": 3.45,
+"e": 4.01,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "intelligence",
+"s": 4.01,
+"e": 4.63,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "right.",
+"s": 4.63,
+"e": 4.97,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "Artificial",
+"s": 5.62,
+"e": 6.2,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "intelligence",
+"s": 6.2,
+"e": 6.77,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "for",
+"s": 6.77,
+"e": 6.98,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "all,",
+"s": 6.98,
+"e": 7.42,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "not",
+"s": 7.69,
+"e": 7.87,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "just",
+"s": 7.91,
+"e": 8.14,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "a",
+"s": 8.14,
+"e": 8.165,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "few.",
+"s": 8.17,
+"e": 8.55,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "Picture",
+"s": 9.23,
+"e": 9.52,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "the",
+"s": 9.52,
+"e": 9.62,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "good",
+"s": 9.62,
+"e": 9.91,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "ending.",
+"s": 9.91,
+"e": 10.34,
+"sec": "t00",
+"line": "H.03"
+},
+{
+"w": "Superintelligence",
+"s": 10.79,
+"e": 11.73,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "arrives,",
+"s": 11.73,
+"e": 12.39,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "and",
+"s": 12.47,
+"e": 12.6,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "it",
+"s": 12.6,
+"e": 12.67,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "goes",
+"s": 12.74,
+"e": 12.99,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "right.",
+"s": 12.99,
+"e": 13.4,
+"sec": "t00",
+"line": "H.04"
+},
+{
+"w": "Machines",
+"s": 13.84,
+"e": 14.32,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "do",
+"s": 14.36,
+"e": 14.48,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "the",
+"s": 14.48,
+"e": 14.56,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "work.",
+"s": 14.56,
+"e": 14.94,
+"sec": "t00",
+"line": "H.05"
+},
+{
+"w": "A",
+"s": 15.28,
+"e": 15.325,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "share",
+"s": 15.33,
+"e": 15.68,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "of",
+"s": 15.68,
+"e": 15.78,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "what",
+"s": 15.78,
+"e": 15.94,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "they",
+"s": 15.94,
+"e": 16.11,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "earn",
+"s": 16.11,
+"e": 16.41,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "lands",
+"s": 16.41,
+"e": 16.75,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "in",
+"s": 16.75,
+"e": 16.83,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "your",
+"s": 16.83,
+"e": 16.99,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "account",
+"s": 16.99,
+"e": 17.36,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "every",
+"s": 17.36,
+"e": 17.53,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "month.",
+"s": 17.53,
+"e": 17.79,
+"sec": "t00",
+"line": "H.06"
+},
+{
+"w": "And",
+"s": 18.27,
+"e": 18.39,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "on",
+"s": 18.39,
+"e": 18.52,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "your",
+"s": 18.52,
+"e": 18.65,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "street,",
+"s": 18.65,
+"e": 19.14,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "nobody",
+"s": 19.43,
+"e": 19.92,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "dreads",
+"s": 19.92,
+"e": 20.32,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "Monday",
+"s": 20.32,
+"e": 20.61,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "morning.",
+"s": 20.61,
+"e": 21.21,
+"sec": "t00",
+"line": "H.07"
+},
+{
+"w": "But",
+"s": 22.03,
+"e": 22.17,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "those",
+"s": 22.17,
+"e": 22.45,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "machines",
+"s": 22.45,
+"e": 22.98,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "belong",
+"s": 22.98,
+"e": 23.47,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "to",
+"s": 23.47,
+"e": 23.58,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "somebody.",
+"s": 23.58,
+"e": 24.19,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "And",
+"s": 24.64,
+"e": 24.74,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "that",
+"s": 24.74,
+"e": 24.89,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "street",
+"s": 24.94,
+"e": 25.3,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "only",
+"s": 25.42,
+"e": 25.77,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "exists",
+"s": 25.77,
+"e": 26.4,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "if",
+"s": 26.46,
+"e": 26.59,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "their",
+"s": 26.64,
+"e": 26.81,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "owners",
+"s": 26.85,
+"e": 27.2,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "share.",
+"s": 27.2,
+"e": 27.77,
+"sec": "t01",
+"line": "H.09"
+},
+{
+"w": "You",
+"s": 28.28,
+"e": 28.41,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "already",
+"s": 28.41,
+"e": 28.77,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "know",
+"s": 28.77,
+"e": 29.04,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "what",
+"s": 29.04,
+"e": 29.2,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "you",
+"s": 29.2,
+"e": 29.32,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "think",
+"s": 29.32,
+"e": 29.6,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "of",
+"s": 29.6,
+"e": 29.71,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "that.",
+"s": 29.76,
+"e": 30.07,
+"sec": "t01",
+"line": "H.10"
+},
+{
+"w": "The",
+"s": 30.46,
+"e": 30.52,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "people",
+"s": 30.52,
+"e": 30.88,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "in",
+"s": 30.88,
+"e": 31.0,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "power",
+"s": 31.0,
+"e": 31.44,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "would",
+"s": 31.44,
+"e": 31.71,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "never",
+"s": 31.71,
+"e": 32.24,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "let",
+"s": 32.24,
+"e": 32.36,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "this",
+"s": 32.43,
+"e": 32.58,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "happen.",
+"s": 32.58,
+"e": 33.02,
+"sec": "t01",
+"line": "H.11"
+},
+{
+"w": "So",
+"s": 33.36,
+"e": 33.56,
+"sec": "t01",
+"line": "H.12"
+},
+{
+"w": "why",
+"s": 33.56,
+"e": 33.97,
+"sec": "t01",
+"line": "H.12"
+},
+{
+"w": "would",
+"s": 33.97,
+"e": 34.15,
+"sec": "t01",
+"line": "H.12"
+},
+{
+"w": "they",
+"s": 34.19,
+"e": 34.29,
+"sec": "t01",
+"line": "H.12"
+},
+{
+"w": "share?",
+"s": 34.29,
+"e": 34.79,
+"sec": "t01",
+"line": "H.12"
+},
+{
+"w": "They",
+"s": 35.6,
+"e": 35.74,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "never",
+"s": 35.74,
+"e": 36.07,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "shared",
+"s": 36.07,
+"e": 36.6,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "because",
+"s": 36.6,
+"e": 36.96,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "they",
+"s": 36.96,
+"e": 37.05,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "were",
+"s": 37.05,
+"e": 37.19,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "kind.",
+"s": 37.19,
+"e": 37.81,
+"sec": "t02",
+"line": "H.13"
+},
+{
+"w": "They",
+"s": 38.34,
+"e": 38.45,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "shared",
+"s": 38.45,
+"e": 38.99,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "because",
+"s": 38.99,
+"e": 39.36,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "they",
+"s": 39.36,
+"e": 39.52,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "needed",
+"s": 39.52,
+"e": 39.98,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "us.",
+"s": 39.98,
+"e": 40.32,
+"sec": "t02",
+"line": "H.14"
+},
+{
+"w": "Our",
+"s": 40.87,
+"e": 41.07,
+"sec": "t02",
+"line": "H.15"
+},
+{
+"w": "work.",
+"s": 41.07,
+"e": 41.52,
+"sec": "t02",
+"line": "H.15"
+},
+{
+"w": "Our",
+"s": 41.83,
+"e": 41.95,
+"sec": "t02",
+"line": "H.16"
+},
+{
+"w": "taxes.",
+"s": 41.95,
+"e": 42.72,
+"sec": "t02",
+"line": "H.16"
+},
+{
+"w": "Our",
+"s": 42.95,
+"e": 43.06,
+"sec": "t02",
+"line": "H.17"
+},
+{
+"w": "votes.",
+"s": 43.06,
+"e": 43.68,
+"sec": "t02",
+"line": "H.17"
+},
+{
+"w": "Now",
+"s": 44.43,
+"e": 44.68,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "machines",
+"s": 44.68,
+"e": 45.43,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "are",
+"s": 45.43,
+"e": 45.53,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "learning",
+"s": 45.53,
+"e": 45.88,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "to",
+"s": 45.88,
+"e": 45.99,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "do",
+"s": 45.99,
+"e": 46.16,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "the",
+"s": 46.16,
+"e": 46.23,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "work.",
+"s": 46.23,
+"e": 46.6,
+"sec": "t02",
+"line": "H.18"
+},
+{
+"w": "For",
+"s": 47.13,
+"e": 47.19,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "the",
+"s": 47.19,
+"e": 47.26,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "first",
+"s": 47.26,
+"e": 47.67,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "time,",
+"s": 47.72,
+"e": 48.04,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "they",
+"s": 48.04,
+"e": 48.4,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "may",
+"s": 48.4,
+"e": 48.63,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "not",
+"s": 48.63,
+"e": 48.83,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "need",
+"s": 48.83,
+"e": 49.19,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "us.",
+"s": 49.19,
+"e": 49.43,
+"sec": "t02",
+"line": "H.19"
+},
+{
+"w": "That",
+"s": 49.95,
+"e": 50.37,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "is",
+"s": 50.52,
+"e": 50.66,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "the",
+"s": 50.66,
+"e": 50.74,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "one",
+"s": 50.74,
+"e": 51.19,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "big",
+"s": 51.19,
+"e": 51.46,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "danger.",
+"s": 51.51,
+"e": 51.95,
+"sec": "t02",
+"line": "H.20"
+},
+{
+"w": "So",
+"s": 52.72,
+"e": 53.13,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "your",
+"s": 53.13,
+"e": 53.43,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "utopia",
+"s": 53.43,
+"e": 54.05,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "has",
+"s": 54.05,
+"e": 54.3,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "a",
+"s": 54.3,
+"e": 54.345,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "deadline.",
+"s": 54.35,
+"e": 55.03,
+"sec": "t03",
+"line": "H.21"
+},
+{
+"w": "It",
+"s": 55.46,
+"e": 55.54,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "has",
+"s": 55.54,
+"e": 55.87,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "to",
+"s": 55.91,
+"e": 55.97,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "be",
+"s": 55.97,
+"e": 56.1,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "won",
+"s": 56.1,
+"e": 56.44,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "while",
+"s": 56.44,
+"e": 56.73,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "they",
+"s": 56.73,
+"e": 56.84,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "still",
+"s": 56.84,
+"e": 57.29,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "need",
+"s": 57.29,
+"e": 57.67,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "you.",
+"s": 57.67,
+"e": 57.91,
+"sec": "t03",
+"line": "H.22"
+},
+{
+"w": "And",
+"s": 58.45,
+"e": 58.56,
+"sec": "t03",
+"line": "H.23"
+},
+{
+"w": "today,",
+"s": 58.56,
+"e": 59.05,
+"sec": "t03",
+"line": "H.23"
+},
+{
+"w": "they",
+"s": 59.32,
+"e": 59.41,
+"sec": "t03",
+"line": "H.23"
+},
+{
+"w": "still",
+"s": 59.41,
+"e": 59.88,
+"sec": "t03",
+"line": "H.23"
+},
+{
+"w": "do.",
+"s": 59.88,
+"e": 60.2,
+"sec": "t03",
+"line": "H.23"
+},
+{
+"w": "Take",
+"s": 61.03,
+"e": 61.26,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "an",
+"s": 61.26,
+"e": 61.39,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "ordinary",
+"s": 61.39,
+"e": 61.97,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "Monday.",
+"s": 61.97,
+"e": 62.56,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "You",
+"s": 63.03,
+"e": 63.15,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "go",
+"s": 63.15,
+"e": 63.28,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "to",
+"s": 63.28,
+"e": 63.36,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "work,",
+"s": 63.36,
+"e": 63.89,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "because",
+"s": 63.97,
+"e": 64.24,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "somebody",
+"s": 64.24,
+"e": 64.79,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "needs",
+"s": 64.79,
+"e": 65.05,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "it",
+"s": 65.05,
+"e": 65.17,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "done.",
+"s": 65.17,
+"e": 65.52,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "Part",
+"s": 66.02,
+"e": 66.19,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "of",
+"s": 66.19,
+"e": 66.31,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "your",
+"s": 66.31,
+"e": 66.41,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "paycheck",
+"s": 66.41,
+"e": 66.94,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "goes",
+"s": 67.06,
+"e": 67.28,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "to",
+"s": 67.28,
+"e": 67.38,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "the",
+"s": 67.38,
+"e": 67.47,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "government",
+"s": 67.47,
+"e": 68.02,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "before",
+"s": 68.1,
+"e": 68.41,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "you",
+"s": 68.41,
+"e": 68.6,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "ever",
+"s": 68.67,
+"e": 68.93,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "see",
+"s": 68.93,
+"e": 69.22,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "it.",
+"s": 69.22,
+"e": 69.4,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "In",
+"s": 69.84,
+"e": 69.92,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "America,",
+"s": 69.92,
+"e": 70.56,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "about",
+"s": 70.68,
+"e": 70.93,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "two",
+"s": 71.06,
+"e": 71.29,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "thirds",
+"s": 71.29,
+"e": 71.72,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "of",
+"s": 71.72,
+"e": 71.79,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "everything",
+"s": 71.96,
+"e": 72.46,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "the",
+"s": 72.46,
+"e": 72.52,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "federal",
+"s": 72.52,
+"e": 72.93,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "government",
+"s": 72.93,
+"e": 73.34,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "collects",
+"s": 73.39,
+"e": 74.01,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "comes",
+"s": 74.01,
+"e": 74.35,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "from",
+"s": 74.35,
+"e": 74.51,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "taxes",
+"s": 74.51,
+"e": 75.1,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "on",
+"s": 75.1,
+"e": 75.26,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "work.",
+"s": 75.26,
+"e": 75.71,
+"sec": "t04",
+"line": "1.04"
+},
+{
+"w": "Your",
+"s": 76.15,
+"e": 76.34,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "Monday",
+"s": 76.34,
+"e": 76.99,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "pays",
+"s": 77.13,
+"e": 77.49,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "for",
+"s": 77.49,
+"e": 77.6,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "the",
+"s": 77.6,
+"e": 77.71,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "state.",
+"s": 77.71,
+"e": 78.22,
+"sec": "t04",
+"line": "1.05"
+},
+{
+"w": "And",
+"s": 78.65,
+"e": 78.78,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "every",
+"s": 78.78,
+"e": 79.07,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "few",
+"s": 79.07,
+"e": 79.32,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "years,",
+"s": 79.32,
+"e": 79.85,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "that",
+"s": 80.03,
+"e": 80.19,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "state",
+"s": 80.24,
+"e": 80.69,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "has",
+"s": 80.69,
+"e": 80.91,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "to",
+"s": 80.95,
+"e": 80.995,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "come",
+"s": 81.0,
+"e": 81.41,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "and",
+"s": 81.41,
+"e": 81.56,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "ask",
+"s": 81.64,
+"e": 81.93,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "for",
+"s": 81.93,
+"e": 82.07,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "your",
+"s": 82.07,
+"e": 82.24,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "vote.",
+"s": 82.24,
+"e": 82.65,
+"sec": "t04",
+"line": "1.06"
+},
+{
+"w": "Jan",
+"s": 83.47,
+"e": 83.71,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "Kulveit,",
+"s": 83.71,
+"e": 84.53,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "a",
+"s": 84.57,
+"e": 84.67,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "researcher",
+"s": 84.67,
+"e": 85.23,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "in",
+"s": 85.23,
+"e": 85.36,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "Prague,",
+"s": 85.36,
+"e": 85.95,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "puts",
+"s": 85.95,
+"e": 86.26,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "it",
+"s": 86.26,
+"e": 86.37,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "more",
+"s": 86.37,
+"e": 86.54,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "bluntly.",
+"s": 86.54,
+"e": 87.14,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "Listen",
+"s": 87.65,
+"e": 87.91,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "to",
+"s": 87.91,
+"e": 88.01,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "how",
+"s": 88.01,
+"e": 88.26,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "his",
+"s": 88.26,
+"e": 88.39,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "sentence",
+"s": 88.39,
+"e": 88.95,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "ends.",
+"s": 89.05,
+"e": 89.53,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "Because",
+"s": 101.47,
+"e": 101.91,
+"sec": "t06",
+"line": "1.09"
+},
+{
+"w": "they",
+"s": 101.91,
+"e": 102.08,
+"sec": "t06",
+"line": "1.09"
+},
+{
+"w": "need",
+"s": 102.08,
+"e": 102.53,
+"sec": "t06",
+"line": "1.09"
+},
+{
+"w": "you.",
+"s": 102.53,
+"e": 102.82,
+"sec": "t06",
+"line": "1.09"
+},
+{
+"w": "That",
+"s": 103.3,
+"e": 103.51,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "isn't",
+"s": 103.61,
+"e": 103.92,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "cynicism.",
+"s": 103.92,
+"e": 104.65,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "It's",
+"s": 105.07,
+"e": 105.19,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "how",
+"s": 105.19,
+"e": 105.39,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "power",
+"s": 105.39,
+"e": 105.85,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "works.",
+"s": 105.85,
+"e": 106.45,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "A",
+"s": 106.99,
+"e": 107.035,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "strike",
+"s": 107.04,
+"e": 107.51,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "only",
+"s": 107.6,
+"e": 107.89,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "bites",
+"s": 107.89,
+"e": 108.44,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "if",
+"s": 108.44,
+"e": 108.62,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "the",
+"s": 108.66,
+"e": 108.705,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "work",
+"s": 108.71,
+"e": 109.08,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "stops",
+"s": 109.08,
+"e": 109.54,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "without",
+"s": 109.54,
+"e": 110.07,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "you.",
+"s": 110.07,
+"e": 110.23,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "A",
+"s": 110.78,
+"e": 110.825,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "tax",
+"s": 110.83,
+"e": 111.4,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "only",
+"s": 111.4,
+"e": 111.73,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "flows",
+"s": 111.73,
+"e": 112.36,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "if",
+"s": 112.36,
+"e": 112.57,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "you",
+"s": 112.57,
+"e": 113.0,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "earn.",
+"s": 113.0,
+"e": 113.41,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "A",
+"s": 113.88,
+"e": 113.925,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "vote",
+"s": 113.93,
+"e": 114.29,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "only",
+"s": 114.41,
+"e": 114.66,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "counts",
+"s": 114.66,
+"e": 115.22,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "if",
+"s": 115.22,
+"e": 115.37,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "somebody",
+"s": 115.37,
+"e": 115.87,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "has",
+"s": 115.87,
+"e": 116.14,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "to",
+"s": 116.19,
+"e": 116.25,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "ask",
+"s": 116.25,
+"e": 116.68,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "for",
+"s": 116.68,
+"e": 116.97,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "it.",
+"s": 116.97,
+"e": 117.14,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "Three",
+"s": 117.73,
+"e": 118.01,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "reasons",
+"s": 118.01,
+"e": 118.52,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "the",
+"s": 118.59,
+"e": 118.635,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "people",
+"s": 118.64,
+"e": 119.04,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "at",
+"s": 119.04,
+"e": 119.13,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "the",
+"s": 119.17,
+"e": 119.215,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "top",
+"s": 119.22,
+"e": 119.63,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "can't",
+"s": 119.75,
+"e": 120.07,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "simply",
+"s": 120.11,
+"e": 120.65,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "ignore",
+"s": 120.65,
+"e": 121.05,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "you.",
+"s": 121.05,
+"e": 121.32,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "How",
+"s": 122.03,
+"e": 122.16,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "many",
+"s": 122.16,
+"e": 122.49,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "of",
+"s": 122.49,
+"e": 122.61,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "them",
+"s": 122.61,
+"e": 122.77,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "survive",
+"s": 122.77,
+"e": 123.23,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "a",
+"s": 123.23,
+"e": 123.3,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "machine",
+"s": 123.3,
+"e": 123.89,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "that",
+"s": 123.89,
+"e": 123.98,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "can",
+"s": 124.05,
+"e": 124.19,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "do",
+"s": 124.19,
+"e": 124.4,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "your",
+"s": 124.4,
+"e": 124.59,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "job?",
+"s": 124.59,
+"e": 125.14,
+"sec": "t06",
+"line": "1.16"
+},
+{
+"w": "Not",
+"s": 125.95,
+"e": 126.19,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "all",
+"s": 126.32,
+"e": 126.53,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "of",
+"s": 126.53,
+"e": 126.65,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "the",
+"s": 126.65,
+"e": 126.73,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "work",
+"s": 126.73,
+"e": 127.07,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "is",
+"s": 127.07,
+"e": 127.19,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "going.",
+"s": 127.25,
+"e": 127.68,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "Not",
+"s": 128.12,
+"e": 128.31,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "yet.",
+"s": 128.31,
+"e": 128.76,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "But",
+"s": 129.18,
+"e": 129.31,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "a",
+"s": 129.31,
+"e": 129.39,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "governor",
+"s": 129.39,
+"e": 129.82,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "of",
+"s": 129.82,
+"e": 129.93,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "America's",
+"s": 129.93,
+"e": 130.39,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "central",
+"s": 130.39,
+"e": 130.83,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "bank",
+"s": 130.83,
+"e": 131.3,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "says",
+"s": 131.3,
+"e": 131.6,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "the",
+"s": 131.67,
+"e": 131.715,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "signs",
+"s": 131.72,
+"e": 132.26,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "are",
+"s": 132.33,
+"e": 132.4,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "already",
+"s": 132.4,
+"e": 132.98,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "there.",
+"s": 132.98,
+"e": 133.34,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "Artificial",
+"s": 133.85,
+"e": 134.39,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "intelligence",
+"s": 134.39,
+"e": 135.08,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "may",
+"s": 135.08,
+"e": 135.38,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "be",
+"s": 135.38,
+"e": 135.53,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "replacing",
+"s": 135.53,
+"e": 136.13,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "workers",
+"s": 136.13,
+"e": 136.57,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "in",
+"s": 136.57,
+"e": 136.7,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "some",
+"s": 136.7,
+"e": 137.05,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "sectors,",
+"s": 137.05,
+"e": 137.72,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "especially",
+"s": 137.93,
+"e": 138.5,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "the",
+"s": 138.5,
+"e": 138.61,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "young",
+"s": 138.61,
+"e": 139.03,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "and",
+"s": 139.03,
+"e": 139.22,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "less",
+"s": 139.22,
+"e": 139.49,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "experienced.",
+"s": 139.49,
+"e": 140.33,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "The",
+"s": 140.75,
+"e": 140.795,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "first",
+"s": 140.8,
+"e": 141.23,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "reason",
+"s": 141.23,
+"e": 141.65,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "is",
+"s": 141.65,
+"e": 141.78,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "starting",
+"s": 141.78,
+"e": 142.28,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "to",
+"s": 142.28,
+"e": 142.38,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "fray.",
+"s": 142.38,
+"e": 142.94,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "And",
+"s": 143.35,
+"e": 143.44,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "when",
+"s": 143.44,
+"e": 143.58,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "the",
+"s": 143.58,
+"e": 143.65,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "work",
+"s": 143.65,
+"e": 143.96,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "goes,",
+"s": 144.02,
+"e": 144.46,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "the",
+"s": 144.63,
+"e": 144.675,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "taxes",
+"s": 144.68,
+"e": 145.21,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "on",
+"s": 145.21,
+"e": 145.33,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "work",
+"s": 145.33,
+"e": 145.65,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "go",
+"s": 145.7,
+"e": 145.84,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "with",
+"s": 145.84,
+"e": 146.06,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "it.",
+"s": 146.06,
+"e": 146.29,
+"sec": "t07",
+"line": "1.22"
+},
+{
+"w": "Your",
+"s": 146.72,
+"e": 146.85,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "Monday",
+"s": 146.85,
+"e": 147.36,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "stops",
+"s": 147.36,
+"e": 147.93,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "paying",
+"s": 147.99,
+"e": 148.26,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "for",
+"s": 148.26,
+"e": 148.37,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "the",
+"s": 148.37,
+"e": 148.48,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "state.",
+"s": 148.48,
+"e": 148.95,
+"sec": "t07",
+"line": "1.23"
+},
+{
+"w": "Geoffrey",
+"s": 149.5,
+"e": 149.85,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "Hinton,",
+"s": 149.85,
+"e": 150.55,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "a",
+"s": 150.55,
+"e": 150.62,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "Nobel",
+"s": 150.62,
+"e": 150.99,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "laureate,",
+"s": 150.99,
+"e": 151.56,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "follows",
+"s": 151.8,
+"e": 152.2,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "that",
+"s": 152.24,
+"e": 152.38,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "thought",
+"s": 152.51,
+"e": 152.7,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "to",
+"s": 152.79,
+"e": 152.91,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "its",
+"s": 152.91,
+"e": 153.1,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "end.",
+"s": 153.1,
+"e": 153.44,
+"sec": "t07",
+"line": "1.24"
+},
+{
+"w": "A",
+"s": 162.68,
+"e": 162.705,
+"sec": "t08",
+"line": "1.25"
+},
+{
+"w": "forecast,",
+"s": 162.71,
+"e": 163.6,
+"sec": "t08",
+"line": "1.25"
+},
+{
+"w": "not",
+"s": 163.76,
+"e": 163.98,
+"sec": "t08",
+"line": "1.25"
+},
+{
+"w": "a",
+"s": 163.98,
+"e": 164.015,
+"sec": "t08",
+"line": "1.25"
+},
+{
+"w": "fact.",
+"s": 164.02,
+"e": 164.59,
+"sec": "t08",
+"line": "1.25"
+},
+{
+"w": "Some",
+"s": 164.95,
+"e": 165.26,
+"sec": "t08",
+"line": "1.26"
+},
+{
+"w": "analysts",
+"s": 165.26,
+"e": 165.93,
+"sec": "t08",
+"line": "1.26"
+},
+{
+"w": "doubt",
+"s": 165.97,
+"e": 166.33,
+"sec": "t08",
+"line": "1.26"
+},
+{
+"w": "it.",
+"s": 166.33,
+"e": 166.51,
+"sec": "t08",
+"line": "1.26"
+},
+{
+"w": "But",
+"s": 167.1,
+"e": 167.17,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "if",
+"s": 167.17,
+"e": 167.33,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "he",
+"s": 167.33,
+"e": 167.48,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "is",
+"s": 167.48,
+"e": 167.62,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "right,",
+"s": 167.62,
+"e": 168.13,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "one",
+"s": 168.31,
+"e": 168.63,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "reason",
+"s": 168.63,
+"e": 169.03,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "is",
+"s": 169.03,
+"e": 169.14,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "left:",
+"s": 169.14,
+"e": 169.56,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "your",
+"s": 170.0,
+"e": 170.29,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "vote.",
+"s": 170.29,
+"e": 170.85,
+"sec": "t08",
+"line": "1.27"
+},
+{
+"w": "The",
+"s": 171.7,
+"e": 171.78,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "scholar",
+"s": 171.78,
+"e": 172.22,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "Stephen",
+"s": 172.22,
+"e": 172.65,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "Holmes",
+"s": 172.65,
+"e": 173.29,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "asks",
+"s": 173.33,
+"e": 173.74,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "whether",
+"s": 173.74,
+"e": 174.06,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "that",
+"s": 174.06,
+"e": 174.33,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "one",
+"s": 174.33,
+"e": 174.54,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "will",
+"s": 174.54,
+"e": 174.7,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "hold.",
+"s": 174.7,
+"e": 175.21,
+"sec": "t09",
+"line": "1.28"
+},
+{
+"w": "\"The",
+"s": 175.82,
+"e": 175.94,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "owners",
+"s": 175.94,
+"e": 176.29,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "of",
+"s": 176.29,
+"e": 176.39,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "the",
+"s": 176.39,
+"e": 176.46,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "machines",
+"s": 176.46,
+"e": 177.07,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "may",
+"s": 177.07,
+"e": 177.25,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "come",
+"s": 177.25,
+"e": 177.52,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "to",
+"s": 177.52,
+"e": 177.64,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "need",
+"s": 177.64,
+"e": 177.88,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "fewer",
+"s": 177.88,
+"e": 178.25,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "workers.",
+"s": 178.25,
+"e": 178.93,
+"sec": "t09",
+"line": "1.29"
+},
+{
+"w": "Will",
+"s": 179.43,
+"e": 179.57,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "they",
+"s": 179.57,
+"e": 179.72,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "be",
+"s": 179.72,
+"e": 179.89,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "allowed",
+"s": 179.89,
+"e": 180.21,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "to",
+"s": 180.27,
+"e": 180.36,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "need",
+"s": 180.36,
+"e": 180.59,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "fewer",
+"s": 180.59,
+"e": 180.9,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "citizens?\"",
+"s": 180.9,
+"e": 181.6,
+"sec": "t09",
+"line": "1.30"
+},
+{
+"w": "Allowed.",
+"s": 182.06,
+"e": 182.68,
+"sec": "t09",
+"line": "1.31"
+},
+{
+"w": "As",
+"s": 183.22,
+"e": 183.33,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "if",
+"s": 183.33,
+"e": 183.5,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "anyone",
+"s": 183.6,
+"e": 184.01,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "could",
+"s": 184.01,
+"e": 184.16,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "tell",
+"s": 184.16,
+"e": 184.44,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "them",
+"s": 184.44,
+"e": 184.59,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "no.",
+"s": 184.59,
+"e": 185.03,
+"sec": "t09",
+"line": "1.32"
+},
+{
+"w": "And",
+"s": 185.53,
+"e": 185.65,
+"sec": "t09",
+"line": "1.33"
+},
+{
+"w": "yet",
+"s": 185.65,
+"e": 185.81,
+"sec": "t09",
+"line": "1.33"
+},
+{
+"w": "pensions",
+"s": 185.98,
+"e": 186.5,
+"sec": "t09",
+"line": "1.33"
+},
+{
+"w": "exist.",
+"s": 186.5,
+"e": 187.08,
+"sec": "t09",
+"line": "1.33"
+},
+{
+"w": "So",
+"s": 187.37,
+"e": 187.64,
+"sec": "t09",
+"line": "1.34"
+},
+{
+"w": "does",
+"s": 187.64,
+"e": 187.86,
+"sec": "t09",
+"line": "1.34"
+},
+{
+"w": "the",
+"s": 187.86,
+"e": 187.99,
+"sec": "t09",
+"line": "1.34"
+},
+{
+"w": "eight-hour",
+"s": 187.99,
+"e": 188.43,
+"sec": "t09",
+"line": "1.34"
+},
+{
+"w": "day.",
+"s": 188.43,
+"e": 188.8,
+"sec": "t09",
+"line": "1.34"
+},
+{
+"w": "How",
+"s": 189.36,
+"e": 189.51,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "did",
+"s": 189.51,
+"e": 189.75,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "those",
+"s": 189.75,
+"e": 190.17,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "ever",
+"s": 190.25,
+"e": 190.49,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "get",
+"s": 190.49,
+"e": 190.66,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "past",
+"s": 190.77,
+"e": 191.04,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "the",
+"s": 191.1,
+"e": 191.145,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "people",
+"s": 191.15,
+"e": 191.51,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "in",
+"s": 191.51,
+"e": 191.63,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "power?",
+"s": 191.63,
+"e": 192.08,
+"sec": "t09",
+"line": "1.35"
+},
+{
+"w": "They",
+"s": 193.87,
+"e": 194.06,
+"sec": "t10",
+"line": "2.01"
+},
+{
+"w": "didn't.",
+"s": 194.06,
+"e": 194.58,
+"sec": "t10",
+"line": "2.01"
+},
+{
+"w": "In",
+"s": 196.17,
+"e": 196.27,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "the",
+"s": 196.27,
+"e": 196.44,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "eighteen",
+"s": 196.44,
+"e": 196.8,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "eighties,",
+"s": 196.8,
+"e": 197.66,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "Germany's",
+"s": 197.66,
+"e": 198.17,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "chancellor,",
+"s": 198.22,
+"e": 198.9,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "Otto",
+"s": 199.02,
+"e": 199.26,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "von",
+"s": 199.26,
+"e": 199.52,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "Bismarck,",
+"s": 199.52,
+"e": 200.39,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "pushes",
+"s": 200.49,
+"e": 200.84,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "through",
+"s": 200.89,
+"e": 201.09,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "a",
+"s": 201.09,
+"e": 201.135,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "pension",
+"s": 201.14,
+"e": 201.68,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "for",
+"s": 201.68,
+"e": 201.86,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "workers.",
+"s": 201.86,
+"e": 202.45,
+"sec": "t10",
+"line": "2.02"
+},
+{
+"w": "And",
+"s": 202.99,
+"e": 203.23,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "he",
+"s": 203.23,
+"e": 203.37,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "reportedly",
+"s": 203.37,
+"e": 204.0,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "said",
+"s": 204.0,
+"e": 204.25,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "why:",
+"s": 204.25,
+"e": 204.66,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "a",
+"s": 205.34,
+"e": 205.375,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "man",
+"s": 205.38,
+"e": 205.67,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "with",
+"s": 205.67,
+"e": 205.84,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "a",
+"s": 205.84,
+"e": 205.885,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "pension",
+"s": 205.89,
+"e": 206.52,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "is",
+"s": 206.58,
+"e": 206.73,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "far",
+"s": 206.73,
+"e": 207.17,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "easier",
+"s": 207.17,
+"e": 207.6,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "to",
+"s": 207.6,
+"e": 207.73,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "handle.",
+"s": 207.73,
+"e": 208.25,
+"sec": "t10",
+"line": "2.03"
+},
+{
+"w": "The",
+"s": 209.25,
+"e": 209.41,
+"sec": "t10",
+"line": "2.04"
+},
+{
+"w": "eight-hour",
+"s": 209.51,
+"e": 210.12,
+"sec": "t10",
+"line": "2.04"
+},
+{
+"w": "day.",
+"s": 210.12,
+"e": 210.55,
+"sec": "t10",
+"line": "2.04"
+},
+{
+"w": "Nineteen",
+"s": 211.03,
+"e": 211.6,
+"sec": "t10",
+"line": "2.05"
+},
+{
+"w": "eighteen.",
+"s": 211.6,
+"e": 212.24,
+"sec": "t10",
+"line": "2.05"
+},
+{
+"w": "Soldiers",
+"s": 212.81,
+"e": 213.43,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "are",
+"s": 213.43,
+"e": 213.455,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "streaming",
+"s": 213.46,
+"e": 214.07,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "home,",
+"s": 214.07,
+"e": 214.5,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "revolution",
+"s": 214.81,
+"e": 215.5,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "is",
+"s": 215.5,
+"e": 215.63,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "in",
+"s": 215.63,
+"e": 215.74,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "the",
+"s": 215.74,
+"e": 215.8,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "streets,",
+"s": 215.8,
+"e": 216.38,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "and",
+"s": 216.73,
+"e": 216.86,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "Germany's",
+"s": 216.86,
+"e": 217.32,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "industrialists",
+"s": 217.32,
+"e": 218.26,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "fear",
+"s": 218.26,
+"e": 218.59,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "losing",
+"s": 218.59,
+"e": 219.06,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "everything.",
+"s": 219.19,
+"e": 219.74,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "So",
+"s": 220.32,
+"e": 220.6,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "they",
+"s": 220.6,
+"e": 220.91,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "sign.",
+"s": 220.91,
+"e": 221.35,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "In",
+"s": 221.92,
+"e": 222.01,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "return,",
+"s": 222.01,
+"e": 222.52,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "they",
+"s": 222.52,
+"e": 222.83,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "keep",
+"s": 222.83,
+"e": 223.15,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "their",
+"s": 223.15,
+"e": 223.29,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "factories.",
+"s": 223.29,
+"e": 224.07,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "Two",
+"s": 224.92,
+"e": 225.13,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "gifts,",
+"s": 225.13,
+"e": 225.7,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "and",
+"s": 225.89,
+"e": 226.19,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "neither",
+"s": 226.19,
+"e": 226.55,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "was",
+"s": 226.55,
+"e": 226.74,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "given.",
+"s": 226.8,
+"e": 227.15,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "Each",
+"s": 227.82,
+"e": 228.04,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "time,",
+"s": 228.09,
+"e": 228.53,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "the",
+"s": 228.69,
+"e": 228.735,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "people",
+"s": 228.74,
+"e": 229.14,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "at",
+"s": 229.14,
+"e": 229.21,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "the",
+"s": 229.27,
+"e": 229.315,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "top",
+"s": 229.32,
+"e": 229.8,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "needed",
+"s": 229.85,
+"e": 230.2,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "the",
+"s": 230.27,
+"e": 230.33,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "many.",
+"s": 230.33,
+"e": 230.79,
+"sec": "t11",
+"line": "2.10"
+},
+{
+"w": "And",
+"s": 231.35,
+"e": 231.49,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "what",
+"s": 231.49,
+"e": 231.64,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "became",
+"s": 231.7,
+"e": 232.05,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "law",
+"s": 232.05,
+"e": 232.55,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "outlived",
+"s": 232.7,
+"e": 233.36,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "the",
+"s": 233.41,
+"e": 233.455,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "pressure.",
+"s": 233.46,
+"e": 233.96,
+"sec": "t11",
+"line": "2.11"
+},
+{
+"w": "America's",
+"s": 234.52,
+"e": 234.98,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "Social",
+"s": 234.98,
+"e": 235.42,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "Security",
+"s": 235.42,
+"e": 236.23,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "is",
+"s": 236.23,
+"e": 236.31,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "still",
+"s": 236.31,
+"e": 236.7,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "here.",
+"s": 236.7,
+"e": 237.07,
+"sec": "t11",
+"line": "2.12"
+},
+{
+"w": "So",
+"s": 238.43,
+"e": 238.82,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "your",
+"s": 238.87,
+"e": 239.07,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "objection",
+"s": 239.07,
+"e": 239.61,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "is",
+"s": 239.61,
+"e": 239.77,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "half",
+"s": 239.77,
+"e": 240.27,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "right.",
+"s": 240.27,
+"e": 240.63,
+"sec": "t12",
+"line": "3.01"
+},
+{
+"w": "The",
+"s": 241.09,
+"e": 241.18,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "people",
+"s": 241.18,
+"e": 241.51,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "at",
+"s": 241.51,
+"e": 241.6,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "the",
+"s": 241.6,
+"e": 241.69,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "top",
+"s": 241.69,
+"e": 242.08,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "almost",
+"s": 242.18,
+"e": 242.55,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "never",
+"s": 242.62,
+"e": 243.06,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "volunteered.",
+"s": 243.06,
+"e": 243.76,
+"sec": "t12",
+"line": "3.02"
+},
+{
+"w": "They",
+"s": 244.33,
+"e": 244.41,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "signed,",
+"s": 244.41,
+"e": 245.02,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "because",
+"s": 245.12,
+"e": 245.37,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "they",
+"s": 245.37,
+"e": 245.52,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "needed",
+"s": 245.52,
+"e": 246.01,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "us.",
+"s": 246.01,
+"e": 246.31,
+"sec": "t12",
+"line": "3.03"
+},
+{
+"w": "Being",
+"s": 246.87,
+"e": 247.25,
+"sec": "t12",
+"line": "3.04"
+},
+{
+"w": "needed",
+"s": 247.25,
+"e": 247.74,
+"sec": "t12",
+"line": "3.04"
+},
+{
+"w": "was",
+"s": 247.74,
+"e": 247.98,
+"sec": "t12",
+"line": "3.04"
+},
+{
+"w": "our",
+"s": 247.98,
+"e": 248.1,
+"sec": "t12",
+"line": "3.04"
+},
+{
+"w": "leverage.",
+"s": 248.1,
+"e": 248.67,
+"sec": "t12",
+"line": "3.04"
+},
+{
+"w": "And",
+"s": 249.24,
+"e": 249.35,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "machines",
+"s": 249.35,
+"e": 249.88,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "that",
+"s": 249.93,
+"e": 250.07,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "do",
+"s": 250.07,
+"e": 250.24,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "the",
+"s": 250.24,
+"e": 250.31,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "work",
+"s": 250.31,
+"e": 250.69,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "cut",
+"s": 250.78,
+"e": 250.91,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "straight",
+"s": 250.97,
+"e": 251.51,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "into",
+"s": 251.51,
+"e": 251.81,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "it.",
+"s": 251.81,
+"e": 251.97,
+"sec": "t12",
+"line": "3.05"
+},
+{
+"w": "So",
+"s": 252.62,
+"e": 252.96,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "is",
+"s": 253.13,
+"e": 253.23,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "that",
+"s": 253.23,
+"e": 253.4,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "leverage",
+"s": 253.4,
+"e": 253.87,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "already",
+"s": 253.87,
+"e": 254.17,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "gone?",
+"s": 254.17,
+"e": 254.61,
+"sec": "t12",
+"line": "3.06"
+},
+{
+"w": "It",
+"s": 255.17,
+"e": 255.26,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "has",
+"s": 255.26,
+"e": 255.41,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "been",
+"s": 255.46,
+"e": 255.57,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "tested,",
+"s": 255.57,
+"e": 256.15,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "these",
+"s": 256.37,
+"e": 256.54,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "last",
+"s": 256.54,
+"e": 256.8,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "two",
+"s": 256.85,
+"e": 257.06,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "years.",
+"s": 257.06,
+"e": 257.51,
+"sec": "t12",
+"line": "3.07"
+},
+{
+"w": "On",
+"s": 258.32,
+"e": 258.45,
+"sec": "t13",
+"line": "3.08"
+},
+{
+"w": "one",
+"s": 258.45,
+"e": 258.7,
+"sec": "t13",
+"line": "3.08"
+},
+{
+"w": "side,",
+"s": 258.7,
+"e": 259.21,
+"sec": "t13",
+"line": "3.08"
+},
+{
+"w": "the",
+"s": 259.21,
+"e": 259.63,
+"sec": "t13",
+"line": "3.08"
+},
+{
+"w": "owners.",
+"s": 259.63,
+"e": 260.22,
+"sec": "t13",
+"line": "3.08"
+},
+{
+"w": "A",
+"s": 260.69,
+"e": 260.725,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "handful",
+"s": 260.73,
+"e": 261.16,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "of",
+"s": 261.16,
+"e": 261.26,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "companies",
+"s": 261.32,
+"e": 261.83,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "hold",
+"s": 261.83,
+"e": 262.13,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "most",
+"s": 262.13,
+"e": 262.63,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "of",
+"s": 262.63,
+"e": 262.74,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "the",
+"s": 262.74,
+"e": 262.81,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "world's",
+"s": 262.81,
+"e": 263.21,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "artificial",
+"s": 263.27,
+"e": 263.88,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "intelligence",
+"s": 263.88,
+"e": 264.48,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "computing",
+"s": 264.48,
+"e": 265.04,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "power.",
+"s": 265.04,
+"e": 265.45,
+"sec": "t13",
+"line": "3.09"
+},
+{
+"w": "And",
+"s": 265.91,
+"e": 266.03,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "a",
+"s": 266.03,
+"e": 266.065,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "political",
+"s": 266.07,
+"e": 266.65,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "network,",
+"s": 266.65,
+"e": 267.25,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "funded",
+"s": 267.35,
+"e": 267.74,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "by",
+"s": 267.74,
+"e": 267.9,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "tech",
+"s": 267.9,
+"e": 268.2,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "investors",
+"s": 268.2,
+"e": 268.85,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "and",
+"s": 268.85,
+"e": 268.97,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "executives,",
+"s": 268.97,
+"e": 269.67,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "went",
+"s": 269.96,
+"e": 270.27,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "into",
+"s": 270.31,
+"e": 270.56,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "the",
+"s": 270.56,
+"e": 270.64,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "midterm",
+"s": 270.64,
+"e": 271.14,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "elections.",
+"s": 271.14,
+"e": 271.8,
+"sec": "t13",
+"line": "3.10"
+},
+{
+"w": "On",
+"s": 272.34,
+"e": 272.47,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "the",
+"s": 272.47,
+"e": 272.6,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "other",
+"s": 272.6,
+"e": 272.77,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "side,",
+"s": 272.77,
+"e": 273.28,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "everybody",
+"s": 273.72,
+"e": 274.23,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "else.",
+"s": 274.23,
+"e": 274.66,
+"sec": "t13",
+"line": "3.11"
+},
+{
+"w": "Senators",
+"s": 275.11,
+"e": 275.77,
+"sec": "t13",
+"line": "3.12"
+},
+{
+"w": "need",
+"s": 275.77,
+"e": 276.14,
+"sec": "t13",
+"line": "3.12"
+},
+{
+"w": "voters.",
+"s": 276.14,
+"e": 276.83,
+"sec": "t13",
+"line": "3.12"
+},
+{
+"w": "A",
+"s": 277.25,
+"e": 277.295,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "bill",
+"s": 277.3,
+"e": 277.59,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "in",
+"s": 277.59,
+"e": 277.72,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "Congress",
+"s": 277.72,
+"e": 278.3,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "would",
+"s": 278.3,
+"e": 278.45,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "have",
+"s": 278.45,
+"e": 278.54,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "frozen",
+"s": 278.54,
+"e": 279.02,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "every",
+"s": 279.12,
+"e": 279.44,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "state's",
+"s": 279.44,
+"e": 279.86,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "own",
+"s": 279.9,
+"e": 280.26,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "artificial",
+"s": 280.26,
+"e": 280.9,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "intelligence",
+"s": 280.9,
+"e": 281.51,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "laws",
+"s": 281.51,
+"e": 281.84,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "for",
+"s": 281.84,
+"e": 282.02,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "years.",
+"s": 282.02,
+"e": 282.67,
+"sec": "t13",
+"line": "3.13"
+},
+{
+"w": "The",
+"s": 283.22,
+"e": 283.265,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "Senate",
+"s": 283.27,
+"e": 283.68,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "threw",
+"s": 283.78,
+"e": 283.98,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "that",
+"s": 283.98,
+"e": 284.15,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "part",
+"s": 284.21,
+"e": 284.43,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "out,",
+"s": 284.43,
+"e": 284.72,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "ninety-nine",
+"s": 284.95,
+"e": 285.75,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "to",
+"s": 285.75,
+"e": 285.92,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "one.",
+"s": 285.92,
+"e": 286.36,
+"sec": "t13",
+"line": "3.14"
+},
+{
+"w": "Data",
+"s": 287.17,
+"e": 287.49,
+"sec": "t14",
+"line": "3.15"
+},
+{
+"w": "centers",
+"s": 287.49,
+"e": 288.12,
+"sec": "t14",
+"line": "3.15"
+},
+{
+"w": "need",
+"s": 288.12,
+"e": 288.45,
+"sec": "t14",
+"line": "3.15"
+},
+{
+"w": "towns.",
+"s": 288.58,
+"e": 289.23,
+"sec": "t14",
+"line": "3.15"
+},
+{
+"w": "In",
+"s": 289.78,
+"e": 289.84,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "the",
+"s": 289.84,
+"e": 289.9,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "first",
+"s": 289.9,
+"e": 290.21,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "half",
+"s": 290.21,
+"e": 290.46,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "of",
+"s": 290.46,
+"e": 290.57,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "this",
+"s": 290.57,
+"e": 290.81,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "year,",
+"s": 290.81,
+"e": 291.25,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "the",
+"s": 291.31,
+"e": 291.41,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "people",
+"s": 291.41,
+"e": 291.81,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "next",
+"s": 291.81,
+"e": 292.1,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "door",
+"s": 292.18,
+"e": 292.43,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "blocked",
+"s": 292.43,
+"e": 293.02,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "or",
+"s": 293.06,
+"e": 293.19,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "delayed",
+"s": 293.19,
+"e": 293.79,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "projects",
+"s": 293.87,
+"e": 294.35,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "worth",
+"s": 294.35,
+"e": 294.63,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "nearly",
+"s": 294.7,
+"e": 295.04,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "two",
+"s": 295.17,
+"e": 295.47,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "hundred",
+"s": 295.47,
+"e": 296.03,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "billion",
+"s": 296.03,
+"e": 296.64,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "dollars.",
+"s": 296.64,
+"e": 297.24,
+"sec": "t14",
+"line": "3.16"
+},
+{
+"w": "Employers",
+"s": 297.79,
+"e": 298.58,
+"sec": "t14",
+"line": "3.17"
+},
+{
+"w": "need",
+"s": 298.63,
+"e": 298.9,
+"sec": "t14",
+"line": "3.17"
+},
+{
+"w": "workers.",
+"s": 298.9,
+"e": 299.58,
+"sec": "t14",
+"line": "3.17"
+},
+{
+"w": "Screenwriters,",
+"s": 300.06,
+"e": 301.02,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "actors",
+"s": 301.11,
+"e": 301.68,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "and",
+"s": 301.68,
+"e": 301.91,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "journalists",
+"s": 301.91,
+"e": 302.6,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "signed",
+"s": 302.68,
+"e": 303.0,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "contracts",
+"s": 303.0,
+"e": 303.6,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "with",
+"s": 303.6,
+"e": 303.77,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "artificial",
+"s": 303.77,
+"e": 304.41,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "intelligence",
+"s": 304.41,
+"e": 305.02,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "clauses.",
+"s": 305.02,
+"e": 305.58,
+"sec": "t14",
+"line": "3.18"
+},
+{
+"w": "Hotline",
+"s": 306.1,
+"e": 306.52,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "workers",
+"s": 306.52,
+"e": 306.98,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "walked",
+"s": 306.98,
+"e": 307.35,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "out",
+"s": 307.35,
+"e": 307.52,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "for",
+"s": 307.52,
+"e": 307.76,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "a",
+"s": 307.76,
+"e": 307.785,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "day,",
+"s": 307.79,
+"e": 308.11,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "and",
+"s": 308.33,
+"e": 308.55,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "won",
+"s": 308.55,
+"e": 308.79,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "theirs.",
+"s": 308.79,
+"e": 309.17,
+"sec": "t14",
+"line": "3.19"
+},
+{
+"w": "The",
+"s": 309.7,
+"e": 309.745,
+"sec": "t14",
+"line": "3.20"
+},
+{
+"w": "leverage",
+"s": 309.75,
+"e": 310.23,
+"sec": "t14",
+"line": "3.20"
+},
+{
+"w": "isn't",
+"s": 310.23,
+"e": 310.61,
+"sec": "t14",
+"line": "3.20"
+},
+{
+"w": "gone.",
+"s": 310.61,
+"e": 311.04,
+"sec": "t14",
+"line": "3.20"
+},
+{
+"w": "They",
+"s": 311.43,
+"e": 311.52,
+"sec": "t14",
+"line": "3.21"
+},
+{
+"w": "still",
+"s": 311.52,
+"e": 311.96,
+"sec": "t14",
+"line": "3.21"
+},
+{
+"w": "need",
+"s": 311.96,
+"e": 312.24,
+"sec": "t14",
+"line": "3.21"
+},
+{
+"w": "you.",
+"s": 312.24,
+"e": 312.47,
+"sec": "t14",
+"line": "3.21"
+},
+{
+"w": "And",
+"s": 312.93,
+"e": 313.07,
+"sec": "t14",
+"line": "3.22"
+},
+{
+"w": "it",
+"s": 313.07,
+"e": 313.14,
+"sec": "t14",
+"line": "3.22"
+},
+{
+"w": "works.",
+"s": 313.14,
+"e": 313.76,
+"sec": "t14",
+"line": "3.22"
+},
+{
+"w": "This",
+"s": 314.57,
+"e": 314.84,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "channel",
+"s": 314.84,
+"e": 315.23,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "exists",
+"s": 315.23,
+"e": 315.7,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "for",
+"s": 315.7,
+"e": 315.86,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "one",
+"s": 315.86,
+"e": 316.24,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "reason:",
+"s": 316.24,
+"e": 316.75,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "so",
+"s": 317.18,
+"e": 317.34,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "that",
+"s": 317.34,
+"e": 317.52,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "the",
+"s": 317.52,
+"e": 317.64,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "arrival",
+"s": 317.64,
+"e": 318.07,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "of",
+"s": 318.07,
+"e": 318.17,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "superintelligence",
+"s": 318.17,
+"e": 319.19,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "goes",
+"s": 319.26,
+"e": 319.47,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "well",
+"s": 319.47,
+"e": 319.74,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "for",
+"s": 319.74,
+"e": 319.9,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "everybody,",
+"s": 319.9,
+"e": 320.73,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "not",
+"s": 321.13,
+"e": 321.32,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "just",
+"s": 321.36,
+"e": 321.56,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "for",
+"s": 321.56,
+"e": 321.67,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "the",
+"s": 321.67,
+"e": 321.83,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "owners",
+"s": 321.83,
+"e": 322.15,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "of",
+"s": 322.15,
+"e": 322.25,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "the",
+"s": 322.25,
+"e": 322.33,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "machines.",
+"s": 322.33,
+"e": 323.01,
+"sec": "t15",
+"line": "3.23"
+},
+{
+"w": "Want",
+"s": 323.52,
+"e": 323.67,
+"sec": "t15",
+"line": "3.24"
+},
+{
+"w": "that",
+"s": 323.67,
+"e": 323.84,
+"sec": "t15",
+"line": "3.24"
+},
+{
+"w": "too?",
+"s": 323.91,
+"e": 324.18,
+"sec": "t15",
+"line": "3.24"
+},
+{
+"w": "Then",
+"s": 324.66,
+"e": 324.79,
+"sec": "t15",
+"line": "3.25"
+},
+{
+"w": "subscribe.",
+"s": 324.79,
+"e": 325.5,
+"sec": "t15",
+"line": "3.25"
+},
+{
+"w": "The",
+"s": 326.87,
+"e": 326.98,
+"sec": "t16",
+"line": "4.01"
+},
+{
+"w": "leverage",
+"s": 326.98,
+"e": 327.56,
+"sec": "t16",
+"line": "4.01"
+},
+{
+"w": "holds.",
+"s": 327.56,
+"e": 328.19,
+"sec": "t16",
+"line": "4.01"
+},
+{
+"w": "For",
+"s": 328.64,
+"e": 328.79,
+"sec": "t16",
+"line": "4.02"
+},
+{
+"w": "now.",
+"s": 328.79,
+"e": 329.13,
+"sec": "t16",
+"line": "4.02"
+},
+{
+"w": "But",
+"s": 329.68,
+"e": 329.8,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "the",
+"s": 329.8,
+"e": 329.89,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "first",
+"s": 329.89,
+"e": 330.3,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "warning",
+"s": 330.3,
+"e": 330.77,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "is",
+"s": 330.83,
+"e": 330.97,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "easy",
+"s": 331.11,
+"e": 331.42,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "to",
+"s": 331.46,
+"e": 331.56,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "miss.",
+"s": 331.56,
+"e": 331.95,
+"sec": "t16",
+"line": "4.03"
+},
+{
+"w": "The",
+"s": 332.48,
+"e": 332.525,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "number",
+"s": 332.53,
+"e": 332.93,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "everybody",
+"s": 333.04,
+"e": 333.56,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "watches,",
+"s": 333.56,
+"e": 334.25,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "the",
+"s": 334.44,
+"e": 334.64,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "unemployment",
+"s": 334.69,
+"e": 335.34,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "rate,",
+"s": 335.34,
+"e": 335.67,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "has",
+"s": 336.0,
+"e": 336.15,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "a",
+"s": 336.15,
+"e": 336.195,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "blind",
+"s": 336.2,
+"e": 336.64,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "spot.",
+"s": 336.64,
+"e": 337.05,
+"sec": "t16",
+"line": "4.04"
+},
+{
+"w": "The",
+"s": 337.52,
+"e": 337.65,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "Stanford",
+"s": 337.65,
+"e": 338.13,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "economist",
+"s": 338.13,
+"e": 338.71,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "Erik",
+"s": 338.81,
+"e": 339.12,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "Brynjolfsson",
+"s": 339.22,
+"e": 339.9,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "found",
+"s": 339.9,
+"e": 340.31,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "it.",
+"s": 340.31,
+"e": 340.51,
+"sec": "t16",
+"line": "4.05"
+},
+{
+"w": "Not",
+"s": 350.37,
+"e": 350.6,
+"sec": "t17",
+"line": "4.06"
+},
+{
+"w": "fired.",
+"s": 350.6,
+"e": 351.29,
+"sec": "t17",
+"line": "4.06"
+},
+{
+"w": "Just",
+"s": 351.71,
+"e": 351.96,
+"sec": "t17",
+"line": "4.07"
+},
+{
+"w": "never",
+"s": 352.08,
+"e": 352.42,
+"sec": "t17",
+"line": "4.07"
+},
+{
+"w": "hired.",
+"s": 352.42,
+"e": 352.94,
+"sec": "t17",
+"line": "4.07"
+},
+{
+"w": "You",
+"s": 353.52,
+"e": 353.64,
+"sec": "t17",
+"line": "4.08"
+},
+{
+"w": "may",
+"s": 353.64,
+"e": 353.76,
+"sec": "t17",
+"line": "4.08"
+},
+{
+"w": "not",
+"s": 353.76,
+"e": 353.96,
+"sec": "t17",
+"line": "4.08"
+},
+{
+"w": "notice.",
+"s": 353.96,
+"e": 354.63,
+"sec": "t17",
+"line": "4.08"
+},
+{
+"w": "Your",
+"s": 354.86,
+"e": 355.0,
+"sec": "t17",
+"line": "4.09"
+},
+{
+"w": "kids",
+"s": 355.0,
+"e": 355.42,
+"sec": "t17",
+"line": "4.09"
+},
+{
+"w": "will.",
+"s": 355.42,
+"e": 355.72,
+"sec": "t17",
+"line": "4.09"
+},
+{
+"w": "How",
+"s": 357.23,
+"e": 357.4,
+"sec": "t17",
+"line": "4.10"
+},
+{
+"w": "long",
+"s": 357.4,
+"e": 357.61,
+"sec": "t17",
+"line": "4.10"
+},
+{
+"w": "do",
+"s": 357.61,
+"e": 357.71,
+"sec": "t17",
+"line": "4.10"
+},
+{
+"w": "we",
+"s": 357.71,
+"e": 357.8,
+"sec": "t17",
+"line": "4.10"
+},
+{
+"w": "have?",
+"s": 357.8,
+"e": 358.03,
+"sec": "t17",
+"line": "4.10"
+},
+{
+"w": "Maybe",
+"s": 359.8,
+"e": 360.11,
+"sec": "t18",
+"line": "4.11"
+},
+{
+"w": "not",
+"s": 360.11,
+"e": 360.34,
+"sec": "t18",
+"line": "4.11"
+},
+{
+"w": "long.",
+"s": 360.34,
+"e": 360.76,
+"sec": "t18",
+"line": "4.11"
+},
+{
+"w": "The",
+"s": 361.34,
+"e": 361.44,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "Nobel",
+"s": 361.44,
+"e": 361.82,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "economist",
+"s": 361.82,
+"e": 362.43,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "Daron",
+"s": 362.5,
+"e": 362.92,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "Acemoglu",
+"s": 362.92,
+"e": 363.7,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "draws",
+"s": 363.7,
+"e": 364.08,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "the",
+"s": 364.12,
+"e": 364.165,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "comparison:",
+"s": 364.17,
+"e": 364.93,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "the",
+"s": 365.49,
+"e": 365.535,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "first",
+"s": 365.54,
+"e": 365.98,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "phase",
+"s": 365.98,
+"e": 366.34,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "of",
+"s": 366.34,
+"e": 366.44,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "the",
+"s": 366.44,
+"e": 366.56,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "Industrial",
+"s": 366.56,
+"e": 367.09,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "Revolution",
+"s": 367.09,
+"e": 367.81,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "took",
+"s": 367.86,
+"e": 368.06,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "eighty",
+"s": 368.21,
+"e": 368.58,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "years.",
+"s": 368.58,
+"e": 369.17,
+"sec": "t18",
+"line": "4.12"
+},
+{
+"w": "This",
+"s": 369.62,
+"e": 369.88,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "one,",
+"s": 369.88,
+"e": 370.23,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "he",
+"s": 370.23,
+"e": 370.41,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "warns,",
+"s": 370.41,
+"e": 370.88,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "could",
+"s": 371.22,
+"e": 371.33,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "take",
+"s": 371.38,
+"e": 371.62,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "one",
+"s": 371.62,
+"e": 372.06,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "or",
+"s": 372.06,
+"e": 372.29,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "two.",
+"s": 372.39,
+"e": 372.74,
+"sec": "t18",
+"line": "4.13"
+},
+{
+"w": "Other",
+"s": 373.49,
+"e": 373.76,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "economists",
+"s": 373.76,
+"e": 374.5,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "see",
+"s": 374.5,
+"e": 374.68,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "no",
+"s": 374.68,
+"e": 375.01,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "clear",
+"s": 375.01,
+"e": 375.37,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "break",
+"s": 375.37,
+"e": 375.78,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "in",
+"s": 375.78,
+"e": 375.88,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "the",
+"s": 375.88,
+"e": 375.97,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "job",
+"s": 375.97,
+"e": 376.26,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "data",
+"s": 376.3,
+"e": 376.59,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "yet.",
+"s": 376.59,
+"e": 376.89,
+"sec": "t18",
+"line": "4.14"
+},
+{
+"w": "The",
+"s": 377.45,
+"e": 377.55,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "honest",
+"s": 377.55,
+"e": 377.85,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "answer:",
+"s": 377.85,
+"e": 378.3,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "the",
+"s": 378.85,
+"e": 378.91,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "deadline",
+"s": 378.91,
+"e": 379.51,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "has",
+"s": 379.51,
+"e": 379.89,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "no",
+"s": 379.89,
+"e": 380.18,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "date.",
+"s": 380.18,
+"e": 380.55,
+"sec": "t18",
+"line": "4.15"
+},
+{
+"w": "But",
+"s": 381.2,
+"e": 381.35,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "how",
+"s": 381.35,
+"e": 381.63,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "hard",
+"s": 381.63,
+"e": 382.04,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "people",
+"s": 382.04,
+"e": 382.45,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "land",
+"s": 382.45,
+"e": 382.89,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "was",
+"s": 382.89,
+"e": 383.09,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "never",
+"s": 383.09,
+"e": 383.44,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "decided",
+"s": 383.44,
+"e": 383.94,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "by",
+"s": 384.01,
+"e": 384.11,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "the",
+"s": 384.11,
+"e": 384.19,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "shock",
+"s": 384.19,
+"e": 384.55,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "alone.",
+"s": 384.55,
+"e": 385.07,
+"sec": "t18",
+"line": "4.16"
+},
+{
+"w": "Germany's",
+"s": 385.88,
+"e": 386.43,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "coal",
+"s": 386.52,
+"e": 386.81,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "country,",
+"s": 386.81,
+"e": 387.39,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "the",
+"s": 387.39,
+"e": 387.67,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "Ruhr,",
+"s": 387.67,
+"e": 388.17,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "closed",
+"s": 388.54,
+"e": 388.86,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "its",
+"s": 388.9,
+"e": 389.09,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "mines",
+"s": 389.09,
+"e": 389.52,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "over",
+"s": 389.56,
+"e": 389.77,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "sixty",
+"s": 389.77,
+"e": 390.38,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "years.",
+"s": 390.38,
+"e": 390.88,
+"sec": "t19",
+"line": "4.17"
+},
+{
+"w": "Government,",
+"s": 391.48,
+"e": 392.11,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "union",
+"s": 392.22,
+"e": 392.75,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "and",
+"s": 392.75,
+"e": 392.99,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "company",
+"s": 392.99,
+"e": 393.57,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "sat",
+"s": 393.57,
+"e": 394.0,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "at",
+"s": 394.0,
+"e": 394.08,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "one",
+"s": 394.08,
+"e": 394.45,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "table.",
+"s": 394.45,
+"e": 394.91,
+"sec": "t19",
+"line": "4.18"
+},
+{
+"w": "Public",
+"s": 395.45,
+"e": 395.76,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "money",
+"s": 395.76,
+"e": 396.12,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "carried",
+"s": 396.19,
+"e": 396.58,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "miners",
+"s": 396.58,
+"e": 397.05,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "into",
+"s": 397.1,
+"e": 397.34,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "retirement.",
+"s": 397.34,
+"e": 398.06,
+"sec": "t19",
+"line": "4.19"
+},
+{
+"w": "And",
+"s": 398.48,
+"e": 398.59,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "the",
+"s": 398.59,
+"e": 398.72,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "end",
+"s": 398.72,
+"e": 398.99,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "came",
+"s": 398.99,
+"e": 399.28,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "largely",
+"s": 399.28,
+"e": 399.84,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "without",
+"s": 399.84,
+"e": 400.22,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "forced",
+"s": 400.27,
+"e": 400.68,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "layoffs.",
+"s": 400.68,
+"e": 401.21,
+"sec": "t19",
+"line": "4.20"
+},
+{
+"w": "America",
+"s": 402.12,
+"e": 402.67,
+"sec": "t19",
+"line": "4.21"
+},
+{
+"w": "ran",
+"s": 402.67,
+"e": 402.99,
+"sec": "t19",
+"line": "4.21"
+},
+{
+"w": "the",
+"s": 402.99,
+"e": 403.11,
+"sec": "t19",
+"line": "4.21"
+},
+{
+"w": "other",
+"s": 403.18,
+"e": 403.46,
+"sec": "t19",
+"line": "4.21"
+},
+{
+"w": "experiment.",
+"s": 403.46,
+"e": 404.1,
+"sec": "t19",
+"line": "4.21"
+},
+{
+"w": "When",
+"s": 404.58,
+"e": 404.72,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "cheap",
+"s": 404.72,
+"e": 405.05,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "imports",
+"s": 405.05,
+"e": 405.63,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "hit",
+"s": 405.63,
+"e": 405.87,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "its",
+"s": 405.87,
+"e": 406.04,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "factory",
+"s": 406.04,
+"e": 406.47,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "towns,",
+"s": 406.47,
+"e": 406.94,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "the",
+"s": 407.28,
+"e": 407.325,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "federal",
+"s": 407.33,
+"e": 407.78,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "help",
+"s": 407.78,
+"e": 408.07,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "for",
+"s": 408.07,
+"e": 408.2,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "those",
+"s": 408.2,
+"e": 408.44,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "workers",
+"s": 408.44,
+"e": 408.92,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "missed",
+"s": 408.92,
+"e": 409.47,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "most",
+"s": 409.47,
+"e": 409.8,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "of",
+"s": 409.8,
+"e": 409.86,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "them.",
+"s": 409.96,
+"e": 410.11,
+"sec": "t19",
+"line": "4.22"
+},
+{
+"w": "Then",
+"s": 410.62,
+"e": 410.96,
+"sec": "t19",
+"line": "4.23"
+},
+{
+"w": "it",
+"s": 411.11,
+"e": 411.21,
+"sec": "t19",
+"line": "4.23"
+},
+{
+"w": "expired.",
+"s": 411.21,
+"e": 411.85,
+"sec": "t19",
+"line": "4.23"
+},
+{
+"w": "Two",
+"s": 412.67,
+"e": 412.89,
+"sec": "t20",
+"line": "4.24"
+},
+{
+"w": "shocks.",
+"s": 412.89,
+"e": 413.52,
+"sec": "t20",
+"line": "4.24"
+},
+{
+"w": "Two",
+"s": 413.87,
+"e": 414.11,
+"sec": "t20",
+"line": "4.25"
+},
+{
+"w": "landings.",
+"s": 414.11,
+"e": 414.86,
+"sec": "t20",
+"line": "4.25"
+},
+{
+"w": "The",
+"s": 415.42,
+"e": 415.5,
+"sec": "t20",
+"line": "4.26"
+},
+{
+"w": "difference",
+"s": 415.5,
+"e": 416.01,
+"sec": "t20",
+"line": "4.26"
+},
+{
+"w": "wasn't",
+"s": 416.01,
+"e": 416.45,
+"sec": "t20",
+"line": "4.26"
+},
+{
+"w": "technology.",
+"s": 416.5,
+"e": 417.16,
+"sec": "t20",
+"line": "4.26"
+},
+{
+"w": "It",
+"s": 417.65,
+"e": 417.695,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "was",
+"s": 417.7,
+"e": 417.89,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "a",
+"s": 417.89,
+"e": 417.95,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "deal:",
+"s": 417.95,
+"e": 418.41,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "time,",
+"s": 418.9,
+"e": 419.4,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "a",
+"s": 419.65,
+"e": 419.695,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "seat",
+"s": 419.7,
+"e": 420.02,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "at",
+"s": 420.02,
+"e": 420.11,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "the",
+"s": 420.11,
+"e": 420.19,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "table",
+"s": 420.19,
+"e": 420.56,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "for",
+"s": 420.56,
+"e": 420.72,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "everyone,",
+"s": 420.72,
+"e": 421.28,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "and",
+"s": 421.61,
+"e": 421.75,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "money",
+"s": 421.75,
+"e": 422.19,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "as",
+"s": 422.19,
+"e": 422.37,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "a",
+"s": 422.37,
+"e": 422.405,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "bridge.",
+"s": 422.41,
+"e": 422.87,
+"sec": "t20",
+"line": "4.27"
+},
+{
+"w": "Time",
+"s": 423.5,
+"e": 423.95,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "is",
+"s": 423.95,
+"e": 424.09,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "the",
+"s": 424.09,
+"e": 424.17,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "part",
+"s": 424.17,
+"e": 424.56,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "artificial",
+"s": 424.62,
+"e": 425.19,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "intelligence",
+"s": 425.19,
+"e": 425.86,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "may",
+"s": 425.86,
+"e": 426.17,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "not",
+"s": 426.17,
+"e": 426.39,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "give",
+"s": 426.46,
+"e": 426.64,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "us.",
+"s": 426.64,
+"e": 426.94,
+"sec": "t20",
+"line": "4.28"
+},
+{
+"w": "That",
+"s": 427.39,
+"e": 427.55,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "means",
+"s": 427.55,
+"e": 427.93,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "this",
+"s": 427.93,
+"e": 428.18,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "deal",
+"s": 428.25,
+"e": 428.48,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "has",
+"s": 428.48,
+"e": 428.71,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "to",
+"s": 428.76,
+"e": 428.805,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "be",
+"s": 428.81,
+"e": 428.93,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "signed",
+"s": 428.93,
+"e": 429.37,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "before",
+"s": 429.49,
+"e": 429.97,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "the",
+"s": 429.97,
+"e": 430.08,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "shock,",
+"s": 430.08,
+"e": 430.48,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "not",
+"s": 430.72,
+"e": 430.95,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "after.",
+"s": 430.95,
+"e": 431.41,
+"sec": "t20",
+"line": "4.29"
+},
+{
+"w": "So",
+"s": 432.77,
+"e": 433.24,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "who",
+"s": 433.24,
+"e": 433.51,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "is",
+"s": 433.51,
+"e": 433.59,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "sitting",
+"s": 433.59,
+"e": 433.97,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "at",
+"s": 433.97,
+"e": 434.06,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "that",
+"s": 434.06,
+"e": 434.21,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "table",
+"s": 434.32,
+"e": 434.66,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "right",
+"s": 434.66,
+"e": 434.88,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "now?",
+"s": 434.92,
+"e": 435.26,
+"sec": "t21",
+"line": "5.01"
+},
+{
+"w": "The",
+"s": 435.76,
+"e": 435.83,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "companies",
+"s": 435.83,
+"e": 436.37,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "arrived",
+"s": 436.37,
+"e": 436.7,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "first,",
+"s": 436.7,
+"e": 437.39,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "with",
+"s": 437.53,
+"e": 437.65,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "plans.",
+"s": 437.65,
+"e": 438.25,
+"sec": "t21",
+"line": "5.02"
+},
+{
+"w": "One",
+"s": 438.79,
+"e": 439.04,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "big",
+"s": 439.04,
+"e": 439.27,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "lab",
+"s": 439.27,
+"e": 439.58,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "has",
+"s": 439.58,
+"e": 439.79,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "proposed",
+"s": 439.86,
+"e": 440.33,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "a",
+"s": 440.33,
+"e": 440.365,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "safety",
+"s": 440.37,
+"e": 440.85,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "net",
+"s": 440.85,
+"e": 441.12,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "in",
+"s": 441.12,
+"e": 441.32,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "steps:",
+"s": 441.32,
+"e": 441.88,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "the",
+"s": 442.34,
+"e": 442.385,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "higher",
+"s": 442.39,
+"e": 442.76,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "unemployment",
+"s": 442.76,
+"e": 443.42,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "climbs,",
+"s": 443.48,
+"e": 444.06,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "the",
+"s": 444.19,
+"e": 444.3,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "more",
+"s": 444.3,
+"e": 444.62,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "help",
+"s": 444.62,
+"e": 445.0,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "switches",
+"s": 445.0,
+"e": 445.44,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "on.",
+"s": 445.44,
+"e": 445.67,
+"sec": "t21",
+"line": "5.03"
+},
+{
+"w": "Another",
+"s": 446.12,
+"e": 446.55,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "has",
+"s": 446.55,
+"e": 446.71,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "suggested",
+"s": 446.71,
+"e": 447.24,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "trials",
+"s": 447.28,
+"e": 447.75,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "of",
+"s": 447.75,
+"e": 447.86,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "a",
+"s": 447.86,
+"e": 447.905,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "thirty-two-hour",
+"s": 447.91,
+"e": 448.84,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "week",
+"s": 448.84,
+"e": 449.29,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "with",
+"s": 449.29,
+"e": 449.45,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "no",
+"s": 449.45,
+"e": 449.74,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "loss",
+"s": 449.74,
+"e": 450.04,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "in",
+"s": 450.04,
+"e": 450.2,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "pay.",
+"s": 450.2,
+"e": 450.58,
+"sec": "t21",
+"line": "5.04"
+},
+{
+"w": "Both",
+"s": 451.38,
+"e": 451.72,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "labs",
+"s": 451.72,
+"e": 452.19,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "also",
+"s": 452.23,
+"e": 452.55,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "lobby",
+"s": 452.55,
+"e": 452.95,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "the",
+"s": 452.95,
+"e": 453.05,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "lawmakers",
+"s": 453.05,
+"e": 453.89,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "who",
+"s": 453.89,
+"e": 454.01,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "would",
+"s": 454.01,
+"e": 454.23,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "write",
+"s": 454.23,
+"e": 454.45,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "the",
+"s": 454.52,
+"e": 454.58,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "rules.",
+"s": 454.58,
+"e": 455.19,
+"sec": "t22",
+"line": "5.05"
+},
+{
+"w": "Not",
+"s": 455.64,
+"e": 455.85,
+"sec": "t22",
+"line": "5.06"
+},
+{
+"w": "villainy.",
+"s": 455.85,
+"e": 456.56,
+"sec": "t22",
+"line": "5.06"
+},
+{
+"w": "Incentives.",
+"s": 457.02,
+"e": 458.01,
+"sec": "t22",
+"line": "5.07"
+},
+{
+"w": "And",
+"s": 458.42,
+"e": 458.51,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "a",
+"s": 458.51,
+"e": 458.545,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "plan",
+"s": 458.55,
+"e": 459.08,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "is",
+"s": 459.08,
+"e": 459.27,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "not",
+"s": 459.27,
+"e": 459.65,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "a",
+"s": 459.65,
+"e": 459.695,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "signature.",
+"s": 459.7,
+"e": 460.37,
+"sec": "t22",
+"line": "5.08"
+},
+{
+"w": "None",
+"s": 460.74,
+"e": 461.04,
+"sec": "t22",
+"line": "5.09"
+},
+{
+"w": "of",
+"s": 461.04,
+"e": 461.17,
+"sec": "t22",
+"line": "5.09"
+},
+{
+"w": "this",
+"s": 461.17,
+"e": 461.38,
+"sec": "t22",
+"line": "5.09"
+},
+{
+"w": "is",
+"s": 461.38,
+"e": 461.51,
+"sec": "t22",
+"line": "5.09"
+},
+{
+"w": "law.",
+"s": 461.51,
+"e": 461.98,
+"sec": "t22",
+"line": "5.09"
+},
+{
+"w": "Law",
+"s": 462.79,
+"e": 463.12,
+"sec": "t23",
+"line": "5.10"
+},
+{
+"w": "starts",
+"s": 463.12,
+"e": 463.63,
+"sec": "t23",
+"line": "5.10"
+},
+{
+"w": "with",
+"s": 463.63,
+"e": 463.81,
+"sec": "t23",
+"line": "5.10"
+},
+{
+"w": "a",
+"s": 463.81,
+"e": 463.855,
+"sec": "t23",
+"line": "5.10"
+},
+{
+"w": "vote.",
+"s": 463.86,
+"e": 464.39,
+"sec": "t23",
+"line": "5.10"
+},
+{
+"w": "In",
+"s": 464.89,
+"e": 464.96,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "November,",
+"s": 464.96,
+"e": 465.63,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "voters",
+"s": 465.83,
+"e": 466.33,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "changed",
+"s": 466.41,
+"e": 466.76,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "the",
+"s": 466.81,
+"e": 466.855,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "majority",
+"s": 466.86,
+"e": 467.48,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "in",
+"s": 467.48,
+"e": 467.64,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "both",
+"s": 467.64,
+"e": 468.01,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "chambers",
+"s": 468.05,
+"e": 468.46,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "of",
+"s": 468.46,
+"e": 468.55,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "Congress.",
+"s": 468.55,
+"e": 469.15,
+"sec": "t23",
+"line": "5.11"
+},
+{
+"w": "Leaders",
+"s": 469.78,
+"e": 470.18,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "of",
+"s": 470.18,
+"e": 470.27,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "the",
+"s": 470.27,
+"e": 470.4,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "incoming",
+"s": 470.46,
+"e": 470.95,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "majority",
+"s": 470.95,
+"e": 471.56,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "say",
+"s": 471.56,
+"e": 471.85,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "they",
+"s": 471.85,
+"e": 471.97,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "want",
+"s": 471.97,
+"e": 472.27,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "three",
+"s": 472.27,
+"e": 472.65,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "things",
+"s": 472.65,
+"e": 473.07,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "in",
+"s": 473.07,
+"e": 473.19,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "law.",
+"s": 473.19,
+"e": 473.47,
+"sec": "t23",
+"line": "5.12"
+},
+{
+"w": "Independent",
+"s": 474.09,
+"e": 474.67,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "tests",
+"s": 474.73,
+"e": 475.15,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "of",
+"s": 475.15,
+"e": 475.29,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "the",
+"s": 475.29,
+"e": 475.36,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "most",
+"s": 475.36,
+"e": 475.73,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "powerful",
+"s": 475.79,
+"e": 476.22,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "models.",
+"s": 476.22,
+"e": 476.81,
+"sec": "t23",
+"line": "5.13"
+},
+{
+"w": "Liability",
+"s": 477.33,
+"e": 478.1,
+"sec": "t23",
+"line": "5.14"
+},
+{
+"w": "when",
+"s": 478.1,
+"e": 478.32,
+"sec": "t23",
+"line": "5.14"
+},
+{
+"w": "they",
+"s": 478.32,
+"e": 478.43,
+"sec": "t23",
+"line": "5.14"
+},
+{
+"w": "do",
+"s": 478.43,
+"e": 478.61,
+"sec": "t23",
+"line": "5.14"
+},
+{
+"w": "harm.",
+"s": 478.61,
+"e": 479.14,
+"sec": "t23",
+"line": "5.14"
+},
+{
+"w": "And",
+"s": 479.65,
+"e": 479.91,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "rules",
+"s": 479.91,
+"e": 480.32,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "for",
+"s": 480.32,
+"e": 480.47,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "who",
+"s": 480.47,
+"e": 480.74,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "pays",
+"s": 480.81,
+"e": 481.07,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "the",
+"s": 481.12,
+"e": 481.18,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "data",
+"s": 481.18,
+"e": 481.46,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "centers'",
+"s": 481.46,
+"e": 481.9,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "power",
+"s": 481.97,
+"e": 482.29,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "bill.",
+"s": 482.29,
+"e": 482.58,
+"sec": "t23",
+"line": "5.15"
+},
+{
+"w": "That",
+"s": 483.15,
+"e": 483.5,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "is",
+"s": 483.54,
+"e": 483.67,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "what",
+"s": 483.67,
+"e": 483.83,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "telling",
+"s": 483.89,
+"e": 484.21,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "them",
+"s": 484.21,
+"e": 484.4,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "no",
+"s": 484.4,
+"e": 484.72,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "looks",
+"s": 484.72,
+"e": 485.17,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "like.",
+"s": 485.17,
+"e": 485.52,
+"sec": "t23",
+"line": "5.16"
+},
+{
+"w": "And",
+"s": 486.02,
+"e": 486.14,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "a",
+"s": 486.14,
+"e": 486.185,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "veto",
+"s": 486.19,
+"e": 486.78,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "can",
+"s": 486.86,
+"e": 487.0,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "stop",
+"s": 487.0,
+"e": 487.39,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "all",
+"s": 487.39,
+"e": 487.72,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "three.",
+"s": 487.72,
+"e": 488.15,
+"sec": "t23",
+"line": "5.17"
+},
+{
+"w": "And",
+"s": 489.04,
+"e": 489.18,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "one",
+"s": 489.18,
+"e": 489.44,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "page",
+"s": 489.44,
+"e": 489.82,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "is",
+"s": 489.82,
+"e": 489.95,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "still",
+"s": 489.95,
+"e": 490.33,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "blank:",
+"s": 490.33,
+"e": 490.9,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "taxes.",
+"s": 491.36,
+"e": 491.98,
+"sec": "t24",
+"line": "5.18"
+},
+{
+"w": "Today",
+"s": 492.52,
+"e": 492.97,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "the",
+"s": 492.97,
+"e": 493.07,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "state",
+"s": 493.07,
+"e": 493.49,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "lives",
+"s": 493.54,
+"e": 493.94,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "on",
+"s": 493.94,
+"e": 494.14,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "your",
+"s": 494.14,
+"e": 494.41,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "paycheck.",
+"s": 494.41,
+"e": 495.03,
+"sec": "t24",
+"line": "5.19"
+},
+{
+"w": "If",
+"s": 495.49,
+"e": 495.6,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "the",
+"s": 495.6,
+"e": 495.68,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "work",
+"s": 495.68,
+"e": 496.0,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "moves",
+"s": 496.0,
+"e": 496.31,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "to",
+"s": 496.31,
+"e": 496.39,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "machines,",
+"s": 496.39,
+"e": 497.12,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "that",
+"s": 497.26,
+"e": 497.5,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "money",
+"s": 497.5,
+"e": 497.78,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "has",
+"s": 497.78,
+"e": 497.99,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "to",
+"s": 498.03,
+"e": 498.075,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "come",
+"s": 498.08,
+"e": 498.39,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "from",
+"s": 498.39,
+"e": 498.59,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "what",
+"s": 498.59,
+"e": 498.74,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "the",
+"s": 498.78,
+"e": 498.825,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "machines",
+"s": 498.83,
+"e": 499.43,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "earn.",
+"s": 499.52,
+"e": 499.86,
+"sec": "t24",
+"line": "5.20"
+},
+{
+"w": "So",
+"s": 500.43,
+"e": 500.65,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "far,",
+"s": 500.65,
+"e": 501.07,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "that",
+"s": 501.07,
+"e": 501.32,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "exists",
+"s": 501.32,
+"e": 501.79,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "only",
+"s": 501.86,
+"e": 502.13,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "in",
+"s": 502.13,
+"e": 502.26,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "proposals.",
+"s": 502.26,
+"e": 502.99,
+"sec": "t24",
+"line": "5.21"
+},
+{
+"w": "And",
+"s": 503.44,
+"e": 503.56,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "the",
+"s": 503.56,
+"e": 503.63,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "moment",
+"s": 503.63,
+"e": 503.99,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "to",
+"s": 504.03,
+"e": 504.11,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "demand",
+"s": 504.11,
+"e": 504.54,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "it",
+"s": 504.54,
+"e": 504.7,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "is",
+"s": 504.78,
+"e": 504.93,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "now,",
+"s": 504.93,
+"e": 505.44,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "while",
+"s": 505.67,
+"e": 505.83,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "your",
+"s": 505.83,
+"e": 505.96,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "paycheck",
+"s": 505.96,
+"e": 506.53,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "still",
+"s": 506.53,
+"e": 506.95,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "pays",
+"s": 506.95,
+"e": 507.25,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "the",
+"s": 507.28,
+"e": 507.325,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "bills,",
+"s": 507.33,
+"e": 507.82,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "and",
+"s": 507.92,
+"e": 508.03,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "the",
+"s": 508.03,
+"e": 508.1,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "state",
+"s": 508.1,
+"e": 508.57,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "still",
+"s": 508.57,
+"e": 509.1,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "has",
+"s": 509.1,
+"e": 509.33,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "to",
+"s": 509.38,
+"e": 509.45,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "listen.",
+"s": 509.45,
+"e": 509.88,
+"sec": "t24",
+"line": "5.22"
+},
+{
+"w": "Erik",
+"s": 510.52,
+"e": 510.81,
+"sec": "t24",
+"line": "5.23"
+},
+{
+"w": "Brynjolfsson",
+"s": 510.88,
+"e": 511.51,
+"sec": "t24",
+"line": "5.23"
+},
+{
+"w": "again.",
+"s": 511.51,
+"e": 511.86,
+"sec": "t24",
+"line": "5.23"
+},
+{
+"w": "Not",
+"s": 519.29,
+"e": 519.61,
+"sec": "t25",
+"line": "5.24"
+},
+{
+"w": "automatically.",
+"s": 519.61,
+"e": 520.52,
+"sec": "t25",
+"line": "5.24"
+},
+{
+"w": "It",
+"s": 520.97,
+"e": 521.04,
+"sec": "t25",
+"line": "5.25"
+},
+{
+"w": "never",
+"s": 521.12,
+"e": 521.52,
+"sec": "t25",
+"line": "5.25"
+},
+{
+"w": "did.",
+"s": 521.52,
+"e": 521.89,
+"sec": "t25",
+"line": "5.25"
+},
+{
+"w": "But",
+"s": 523.21,
+"e": 523.38,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "maybe",
+"s": 523.38,
+"e": 523.68,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "your",
+"s": 523.68,
+"e": 523.87,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "doubt",
+"s": 523.87,
+"e": 524.22,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "goes",
+"s": 524.22,
+"e": 524.58,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "deeper",
+"s": 524.66,
+"e": 525.07,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "than",
+"s": 525.07,
+"e": 525.23,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "laws",
+"s": 525.23,
+"e": 525.64,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "and",
+"s": 525.64,
+"e": 525.76,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "taxes.",
+"s": 525.8,
+"e": 526.41,
+"sec": "t26",
+"line": "6.01"
+},
+{
+"w": "Maybe",
+"s": 526.98,
+"e": 527.25,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "it",
+"s": 527.25,
+"e": 527.37,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "isn't",
+"s": 527.49,
+"e": 527.75,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "about",
+"s": 527.75,
+"e": 528.0,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "the",
+"s": 528.05,
+"e": 528.11,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "people",
+"s": 528.11,
+"e": 528.46,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "in",
+"s": 528.46,
+"e": 528.57,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "power.",
+"s": 528.57,
+"e": 529.08,
+"sec": "t26",
+"line": "6.02"
+},
+{
+"w": "It's",
+"s": 529.62,
+"e": 529.74,
+"sec": "t26",
+"line": "6.03"
+},
+{
+"w": "about",
+"s": 529.74,
+"e": 530.03,
+"sec": "t26",
+"line": "6.03"
+},
+{
+"w": "us.",
+"s": 530.1,
+"e": 530.52,
+"sec": "t26",
+"line": "6.03"
+},
+{
+"w": "People",
+"s": 531.14,
+"e": 531.46,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "want",
+"s": 531.46,
+"e": 531.65,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "to",
+"s": 531.69,
+"e": 531.75,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "stand",
+"s": 531.75,
+"e": 532.25,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "above",
+"s": 532.25,
+"e": 532.81,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "other",
+"s": 532.81,
+"e": 533.04,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "people.",
+"s": 533.04,
+"e": 533.46,
+"sec": "t26",
+"line": "6.04"
+},
+{
+"w": "Somebody",
+"s": 533.95,
+"e": 534.41,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "always",
+"s": 534.52,
+"e": 535.01,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "ends",
+"s": 535.01,
+"e": 535.21,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "up",
+"s": 535.21,
+"e": 535.34,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "on",
+"s": 535.34,
+"e": 535.48,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "top.",
+"s": 535.48,
+"e": 535.87,
+"sec": "t26",
+"line": "6.05"
+},
+{
+"w": "So",
+"s": 536.45,
+"e": 536.71,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "doesn't",
+"s": 536.71,
+"e": 537.18,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "the",
+"s": 537.18,
+"e": 537.25,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "good",
+"s": 537.25,
+"e": 537.59,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "ending",
+"s": 537.59,
+"e": 537.99,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "die",
+"s": 537.99,
+"e": 538.31,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "right",
+"s": 538.31,
+"e": 538.53,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "there?",
+"s": 538.61,
+"e": 538.94,
+"sec": "t26",
+"line": "6.06"
+},
+{
+"w": "Part",
+"s": 540.73,
+"e": 540.94,
+"sec": "t27",
+"line": "6.07"
+},
+{
+"w": "of",
+"s": 540.94,
+"e": 541.04,
+"sec": "t27",
+"line": "6.07"
+},
+{
+"w": "that",
+"s": 541.04,
+"e": 541.25,
+"sec": "t27",
+"line": "6.07"
+},
+{
+"w": "is",
+"s": 541.25,
+"e": 541.42,
+"sec": "t27",
+"line": "6.07"
+},
+{
+"w": "true.",
+"s": 541.42,
+"e": 541.85,
+"sec": "t27",
+"line": "6.07"
+},
+{
+"w": "People",
+"s": 542.28,
+"e": 542.61,
+"sec": "t27",
+"line": "6.08"
+},
+{
+"w": "everywhere",
+"s": 542.73,
+"e": 543.28,
+"sec": "t27",
+"line": "6.08"
+},
+{
+"w": "hunger",
+"s": 543.28,
+"e": 543.71,
+"sec": "t27",
+"line": "6.08"
+},
+{
+"w": "for",
+"s": 543.71,
+"e": 543.88,
+"sec": "t27",
+"line": "6.08"
+},
+{
+"w": "status.",
+"s": 543.88,
+"e": 544.48,
+"sec": "t27",
+"line": "6.08"
+},
+{
+"w": "Ranks",
+"s": 544.94,
+"e": 545.39,
+"sec": "t27",
+"line": "6.09"
+},
+{
+"w": "aren't",
+"s": 545.39,
+"e": 545.69,
+"sec": "t27",
+"line": "6.09"
+},
+{
+"w": "going",
+"s": 545.69,
+"e": 545.96,
+"sec": "t27",
+"line": "6.09"
+},
+{
+"w": "away.",
+"s": 545.96,
+"e": 546.38,
+"sec": "t27",
+"line": "6.09"
+},
+{
+"w": "But",
+"s": 547.01,
+"e": 547.1,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "before",
+"s": 547.1,
+"e": 547.48,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "farming,",
+"s": 547.48,
+"e": 548.05,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "humans",
+"s": 548.05,
+"e": 548.63,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "probably",
+"s": 548.75,
+"e": 549.26,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "lived",
+"s": 549.26,
+"e": 549.52,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "as",
+"s": 549.52,
+"e": 549.67,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "equals.",
+"s": 549.73,
+"e": 550.28,
+"sec": "t27",
+"line": "6.10"
+},
+{
+"w": "Not",
+"s": 550.82,
+"e": 550.95,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "because",
+"s": 551.0,
+"e": 551.26,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "nobody",
+"s": 551.26,
+"e": 551.57,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "wanted",
+"s": 551.57,
+"e": 551.91,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "to",
+"s": 551.95,
+"e": 552.1,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "rule.",
+"s": 552.1,
+"e": 552.57,
+"sec": "t27",
+"line": "6.11"
+},
+{
+"w": "Because",
+"s": 552.95,
+"e": 553.19,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "the",
+"s": 553.19,
+"e": 553.28,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "group",
+"s": 553.28,
+"e": 553.73,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "wouldn't",
+"s": 553.73,
+"e": 554.14,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "allow",
+"s": 554.14,
+"e": 554.59,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "it.",
+"s": 554.59,
+"e": 554.77,
+"sec": "t27",
+"line": "6.12"
+},
+{
+"w": "The",
+"s": 555.45,
+"e": 555.57,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "anthropologist",
+"s": 555.57,
+"e": 556.39,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "Christopher",
+"s": 556.44,
+"e": 556.9,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "Boehm",
+"s": 556.9,
+"e": 557.37,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "compared",
+"s": 557.37,
+"e": 557.95,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "dozens",
+"s": 558.0,
+"e": 558.39,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "of",
+"s": 558.39,
+"e": 558.47,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "societies.",
+"s": 558.47,
+"e": 559.22,
+"sec": "t27",
+"line": "6.13"
+},
+{
+"w": "When",
+"s": 559.77,
+"e": 559.88,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "somebody",
+"s": 559.88,
+"e": 560.27,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "played",
+"s": 560.27,
+"e": 560.62,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "the",
+"s": 560.62,
+"e": 560.68,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "big",
+"s": 560.68,
+"e": 561.02,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "man,",
+"s": 561.02,
+"e": 561.39,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "the",
+"s": 561.66,
+"e": 561.76,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "others",
+"s": 561.76,
+"e": 562.05,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "mocked",
+"s": 562.05,
+"e": 562.51,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "him,",
+"s": 562.51,
+"e": 562.81,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "ignored",
+"s": 562.81,
+"e": 563.36,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "his",
+"s": 563.36,
+"e": 563.56,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "orders,",
+"s": 563.56,
+"e": 564.03,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "and",
+"s": 564.17,
+"e": 564.33,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "punished",
+"s": 564.33,
+"e": 564.86,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "him",
+"s": 564.86,
+"e": 565.01,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "if",
+"s": 565.01,
+"e": 565.14,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "they",
+"s": 565.14,
+"e": 565.25,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "had",
+"s": 565.25,
+"e": 565.51,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "to.",
+"s": 565.57,
+"e": 565.76,
+"sec": "t27",
+"line": "6.14"
+},
+{
+"w": "Wanting",
+"s": 566.56,
+"e": 566.92,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "to",
+"s": 566.92,
+"e": 567.03,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "be",
+"s": 567.03,
+"e": 567.2,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "on",
+"s": 567.2,
+"e": 567.35,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "top",
+"s": 567.35,
+"e": 567.7,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "is",
+"s": 567.78,
+"e": 567.99,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "human.",
+"s": 567.99,
+"e": 568.55,
+"sec": "t28",
+"line": "6.15"
+},
+{
+"w": "So",
+"s": 569.03,
+"e": 569.33,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "is",
+"s": 569.33,
+"e": 569.48,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "cutting",
+"s": 569.55,
+"e": 569.85,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "the",
+"s": 569.85,
+"e": 569.93,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "top",
+"s": 569.93,
+"e": 570.25,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "down",
+"s": 570.25,
+"e": 570.48,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "to",
+"s": 570.48,
+"e": 570.58,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "size.",
+"s": 570.58,
+"e": 571.09,
+"sec": "t28",
+"line": "6.16"
+},
+{
+"w": "So",
+"s": 571.62,
+"e": 571.78,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "the",
+"s": 571.78,
+"e": 571.87,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "good",
+"s": 571.87,
+"e": 572.13,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "future",
+"s": 572.13,
+"e": 572.64,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "doesn't",
+"s": 572.64,
+"e": 573.15,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "need",
+"s": 573.15,
+"e": 573.4,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "a",
+"s": 573.4,
+"e": 573.435,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "world",
+"s": 573.44,
+"e": 573.85,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "without",
+"s": 573.85,
+"e": 574.18,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "ranks.",
+"s": 574.18,
+"e": 574.76,
+"sec": "t28",
+"line": "6.17"
+},
+{
+"w": "It",
+"s": 575.16,
+"e": 575.25,
+"sec": "t28",
+"line": "6.18"
+},
+{
+"w": "needs",
+"s": 575.25,
+"e": 575.54,
+"sec": "t28",
+"line": "6.18"
+},
+{
+"w": "two",
+"s": 575.63,
+"e": 575.87,
+"sec": "t28",
+"line": "6.18"
+},
+{
+"w": "things.",
+"s": 575.87,
+"e": 576.35,
+"sec": "t28",
+"line": "6.18"
+},
+{
+"w": "A",
+"s": 576.88,
+"e": 576.925,
+"sec": "t28",
+"line": "6.19"
+},
+{
+"w": "floor",
+"s": 576.93,
+"e": 577.45,
+"sec": "t28",
+"line": "6.19"
+},
+{
+"w": "nobody",
+"s": 577.45,
+"e": 577.95,
+"sec": "t28",
+"line": "6.19"
+},
+{
+"w": "falls",
+"s": 577.95,
+"e": 578.37,
+"sec": "t28",
+"line": "6.19"
+},
+{
+"w": "through.",
+"s": 578.37,
+"e": 578.75,
+"sec": "t28",
+"line": "6.19"
+},
+{
+"w": "And",
+"s": 579.15,
+"e": 579.27,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "power",
+"s": 579.37,
+"e": 579.87,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "you",
+"s": 579.87,
+"e": 580.01,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "can",
+"s": 580.05,
+"e": 580.19,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "vote",
+"s": 580.19,
+"e": 580.52,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "out.",
+"s": 580.52,
+"e": 580.87,
+"sec": "t28",
+"line": "6.20"
+},
+{
+"w": "Go",
+"s": 582.22,
+"e": 582.42,
+"sec": "t29",
+"line": "S.01"
+},
+{
+"w": "back",
+"s": 582.42,
+"e": 582.64,
+"sec": "t29",
+"line": "S.01"
+},
+{
+"w": "to",
+"s": 582.69,
+"e": 582.76,
+"sec": "t29",
+"line": "S.01"
+},
+{
+"w": "that",
+"s": 582.76,
+"e": 582.91,
+"sec": "t29",
+"line": "S.01"
+},
+{
+"w": "street.",
+"s": 582.96,
+"e": 583.49,
+"sec": "t29",
+"line": "S.01"
+},
+{
+"w": "Twenty",
+"s": 584.04,
+"e": 584.36,
+"sec": "t29",
+"line": "S.02"
+},
+{
+"w": "fifty,",
+"s": 584.36,
+"e": 584.87,
+"sec": "t29",
+"line": "S.02"
+},
+{
+"w": "the",
+"s": 585.49,
+"e": 585.59,
+"sec": "t29",
+"line": "S.02"
+},
+{
+"w": "good",
+"s": 585.59,
+"e": 585.79,
+"sec": "t29",
+"line": "S.02"
+},
+{
+"w": "version.",
+"s": 585.79,
+"e": 586.26,
+"sec": "t29",
+"line": "S.02"
+},
+{
+"w": "The",
+"s": 586.75,
+"e": 586.84,
+"sec": "t29",
+"line": "S.03"
+},
+{
+"w": "quiet",
+"s": 586.84,
+"e": 587.31,
+"sec": "t29",
+"line": "S.03"
+},
+{
+"w": "Monday.",
+"s": 587.31,
+"e": 587.8,
+"sec": "t29",
+"line": "S.03"
+},
+{
+"w": "Now",
+"s": 588.35,
+"e": 588.52,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "you",
+"s": 588.52,
+"e": 588.71,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "can",
+"s": 588.75,
+"e": 588.87,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "see",
+"s": 588.87,
+"e": 589.14,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "what",
+"s": 589.14,
+"e": 589.31,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "it",
+"s": 589.31,
+"e": 589.41,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "stands",
+"s": 589.41,
+"e": 589.89,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "on.",
+"s": 589.89,
+"e": 590.14,
+"sec": "t29",
+"line": "S.04"
+},
+{
+"w": "Not",
+"s": 590.54,
+"e": 590.77,
+"sec": "t29",
+"line": "S.05"
+},
+{
+"w": "generosity.",
+"s": 590.82,
+"e": 591.68,
+"sec": "t29",
+"line": "S.05"
+},
+{
+"w": "Paper.",
+"s": 592.08,
+"e": 592.53,
+"sec": "t29",
+"line": "S.06"
+},
+{
+"w": "A",
+"s": 593.98,
+"e": 594.05,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "deal,",
+"s": 594.05,
+"e": 594.52,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "signed",
+"s": 594.71,
+"e": 595.15,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "while",
+"s": 595.15,
+"e": 595.41,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "work",
+"s": 595.41,
+"e": 595.78,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "was",
+"s": 595.78,
+"e": 595.87,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "still",
+"s": 595.87,
+"e": 596.19,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "needed.",
+"s": 596.19,
+"e": 596.6,
+"sec": "t29",
+"line": "S.07"
+},
+{
+"w": "A",
+"s": 597.01,
+"e": 597.055,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "tax,",
+"s": 597.06,
+"e": 597.66,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "rewritten",
+"s": 597.85,
+"e": 598.46,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "while",
+"s": 598.46,
+"e": 598.69,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "paychecks",
+"s": 598.77,
+"e": 599.34,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "still",
+"s": 599.34,
+"e": 599.61,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "paid",
+"s": 599.61,
+"e": 599.92,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "for",
+"s": 599.92,
+"e": 600.03,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "the",
+"s": 600.03,
+"e": 600.13,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "state.",
+"s": 600.13,
+"e": 600.59,
+"sec": "t29",
+"line": "S.08"
+},
+{
+"w": "A",
+"s": 600.94,
+"e": 600.975,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "law,",
+"s": 600.98,
+"e": 601.49,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "passed",
+"s": 601.75,
+"e": 602.17,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "while",
+"s": 602.17,
+"e": 602.41,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "votes",
+"s": 602.41,
+"e": 602.83,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "could",
+"s": 602.83,
+"e": 602.98,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "still",
+"s": 602.98,
+"e": 603.27,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "force",
+"s": 603.27,
+"e": 603.7,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "it.",
+"s": 603.7,
+"e": 603.88,
+"sec": "t29",
+"line": "S.09"
+},
+{
+"w": "And",
+"s": 604.29,
+"e": 604.39,
+"sec": "t29",
+"line": "S.10"
+},
+{
+"w": "the",
+"s": 604.39,
+"e": 604.46,
+"sec": "t29",
+"line": "S.10"
+},
+{
+"w": "people",
+"s": 604.46,
+"e": 604.78,
+"sec": "t29",
+"line": "S.10"
+},
+{
+"w": "in",
+"s": 604.78,
+"e": 604.9,
+"sec": "t29",
+"line": "S.10"
+},
+{
+"w": "power?",
+"s": 604.9,
+"e": 605.32,
+"sec": "t29",
+"line": "S.10"
+},
+{
+"w": "They",
+"s": 605.74,
+"e": 605.84,
+"sec": "t29",
+"line": "S.11"
+},
+{
+"w": "didn't",
+"s": 605.84,
+"e": 606.05,
+"sec": "t29",
+"line": "S.11"
+},
+{
+"w": "let",
+"s": 606.05,
+"e": 606.21,
+"sec": "t29",
+"line": "S.11"
+},
+{
+"w": "it",
+"s": 606.21,
+"e": 606.28,
+"sec": "t29",
+"line": "S.11"
+},
+{
+"w": "happen.",
+"s": 606.28,
+"e": 606.75,
+"sec": "t29",
+"line": "S.11"
+},
+{
+"w": "They",
+"s": 607.2,
+"e": 607.29,
+"sec": "t29",
+"line": "S.12"
+},
+{
+"w": "signed.",
+"s": 607.29,
+"e": 607.9,
+"sec": "t29",
+"line": "S.12"
+},
+{
+"w": "Today,",
+"s": 608.75,
+"e": 609.3,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "only",
+"s": 609.39,
+"e": 609.8,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "the",
+"s": 609.8,
+"e": 609.88,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "first",
+"s": 609.88,
+"e": 610.27,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "pages",
+"s": 610.4,
+"e": 610.77,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "exist.",
+"s": 610.77,
+"e": 611.34,
+"sec": "t30",
+"line": "S.13"
+},
+{
+"w": "A",
+"s": 611.71,
+"e": 611.755,
+"sec": "t30",
+"line": "S.14"
+},
+{
+"w": "few",
+"s": 611.76,
+"e": 611.98,
+"sec": "t30",
+"line": "S.14"
+},
+{
+"w": "contracts.",
+"s": 612.02,
+"e": 612.67,
+"sec": "t30",
+"line": "S.14"
+},
+{
+"w": "A",
+"s": 613.05,
+"e": 613.095,
+"sec": "t30",
+"line": "S.15"
+},
+{
+"w": "few",
+"s": 613.1,
+"e": 613.36,
+"sec": "t30",
+"line": "S.15"
+},
+{
+"w": "state",
+"s": 613.36,
+"e": 613.83,
+"sec": "t30",
+"line": "S.15"
+},
+{
+"w": "laws.",
+"s": 613.83,
+"e": 614.23,
+"sec": "t30",
+"line": "S.15"
+},
+{
+"w": "The",
+"s": 614.71,
+"e": 614.78,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "rest",
+"s": 614.78,
+"e": 615.19,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "is",
+"s": 615.19,
+"e": 615.38,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "up",
+"s": 615.38,
+"e": 615.5,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "to",
+"s": 615.5,
+"e": 615.61,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "lawmakers,",
+"s": 615.61,
+"e": 616.43,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "to",
+"s": 616.62,
+"e": 616.68,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "companies,",
+"s": 616.68,
+"e": 617.41,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "and",
+"s": 617.67,
+"e": 617.81,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "to",
+"s": 617.85,
+"e": 617.92,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "you.",
+"s": 617.92,
+"e": 618.29,
+"sec": "t30",
+"line": "S.16"
+},
+{
+"w": "The",
+"s": 618.9,
+"e": 618.96,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "next",
+"s": 618.96,
+"e": 619.23,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "time",
+"s": 619.23,
+"e": 619.49,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "somebody",
+"s": 619.49,
+"e": 619.89,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "promises",
+"s": 619.89,
+"e": 620.55,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "you",
+"s": 620.55,
+"e": 620.74,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "that",
+"s": 620.74,
+"e": 620.93,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "artificial",
+"s": 621.0,
+"e": 621.57,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "intelligence",
+"s": 621.57,
+"e": 622.25,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "will",
+"s": 622.25,
+"e": 622.41,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "make",
+"s": 622.41,
+"e": 622.66,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "everyone",
+"s": 622.77,
+"e": 623.28,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "rich,",
+"s": 623.28,
+"e": 623.78,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "ask",
+"s": 624.28,
+"e": 624.57,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "one",
+"s": 624.57,
+"e": 624.82,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "question.",
+"s": 624.82,
+"e": 625.36,
+"sec": "t30",
+"line": "S.17"
+},
+{
+"w": "Is",
+"s": 626.0,
+"e": 626.13,
+"sec": "t30",
+"line": "S.18"
+},
+{
+"w": "it",
+"s": 626.13,
+"e": 626.24,
+"sec": "t30",
+"line": "S.18"
+},
+{
+"w": "in",
+"s": 626.24,
+"e": 626.35,
+"sec": "t30",
+"line": "S.18"
+},
+{
+"w": "writing?",
+"s": 626.35,
+"e": 626.96,
+"sec": "t30",
+"line": "S.18"
+},
+{
+"w": "They",
+"s": 627.83,
+"e": 627.97,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "never",
+"s": 627.97,
+"e": 628.27,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "shared",
+"s": 628.27,
+"e": 628.82,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "because",
+"s": 628.82,
+"e": 629.22,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "they",
+"s": 629.22,
+"e": 629.33,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "were",
+"s": 629.33,
+"e": 629.49,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "kind.",
+"s": 629.49,
+"e": 630.08,
+"sec": "t31",
+"line": "S.19"
+},
+{
+"w": "They",
+"s": 630.58,
+"e": 630.69,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "shared",
+"s": 630.69,
+"e": 631.31,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "because",
+"s": 631.31,
+"e": 631.69,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "they",
+"s": 631.69,
+"e": 631.83,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "needed",
+"s": 631.83,
+"e": 632.32,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "us.",
+"s": 632.32,
+"e": 632.65,
+"sec": "t31",
+"line": "S.20"
+},
+{
+"w": "And",
+"s": 633.17,
+"e": 633.29,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "right",
+"s": 633.29,
+"e": 633.49,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "now,",
+"s": 633.49,
+"e": 633.89,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "they",
+"s": 634.2,
+"e": 634.29,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "still",
+"s": 634.29,
+"e": 634.72,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "do.",
+"s": 634.72,
+"e": 635.03,
+"sec": "t31",
+"line": "S.21"
+},
+{
+"w": "This",
+"s": 635.83,
+"e": 636.08,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "channel",
+"s": 636.08,
+"e": 636.42,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "exists",
+"s": 636.42,
+"e": 637.06,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "so",
+"s": 637.06,
+"e": 637.25,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "that",
+"s": 637.25,
+"e": 637.38,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "superintelligence",
+"s": 637.43,
+"e": 638.45,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "goes",
+"s": 638.45,
+"e": 638.73,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "well",
+"s": 638.73,
+"e": 638.95,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "for",
+"s": 638.95,
+"e": 639.14,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "everybody,",
+"s": 639.28,
+"e": 639.88,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "on",
+"s": 640.19,
+"e": 640.33,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "every",
+"s": 640.45,
+"e": 640.79,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "street.",
+"s": 640.79,
+"e": 641.3,
+"sec": "t32",
+"line": "S.22"
+},
+{
+"w": "Want",
+"s": 641.79,
+"e": 641.97,
+"sec": "t32",
+"line": "S.23"
+},
+{
+"w": "that",
+"s": 641.97,
+"e": 642.13,
+"sec": "t32",
+"line": "S.23"
+},
+{
+"w": "too?",
+"s": 642.18,
+"e": 642.47,
+"sec": "t32",
+"line": "S.23"
+},
+{
+"w": "Then",
+"s": 642.87,
+"e": 643.02,
+"sec": "t32",
+"line": "S.24"
+},
+{
+"w": "subscribe.",
+"s": 643.02,
+"e": 643.73,
+"sec": "t32",
+"line": "S.24"
+},
+{
+"w": "Want",
+"s": 644.54,
+"e": 644.75,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "to",
+"s": 644.75,
+"e": 644.83,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "learn",
+"s": 644.83,
+"e": 645.08,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "how",
+"s": 645.08,
+"e": 645.28,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "films",
+"s": 645.28,
+"e": 645.7,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "like",
+"s": 645.7,
+"e": 645.86,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "this",
+"s": 645.86,
+"e": 646.08,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "are",
+"s": 646.08,
+"e": 646.17,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "made?",
+"s": 646.17,
+"e": 646.54,
+"sec": "t33",
+"line": "S.25"
+},
+{
+"w": "I",
+"s": 647.09,
+"e": 647.135,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "will",
+"s": 647.14,
+"e": 647.3,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "share",
+"s": 647.3,
+"e": 647.54,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "my",
+"s": 647.54,
+"e": 647.68,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "knowledge",
+"s": 647.68,
+"e": 648.08,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "soon.",
+"s": 648.08,
+"e": 648.53,
+"sec": "t33",
+"line": "S.26"
+},
+{
+"w": "The",
+"s": 648.92,
+"e": 648.965,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "waitlist",
+"s": 648.97,
+"e": 649.53,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "is",
+"s": 649.53,
+"e": 649.67,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "in",
+"s": 649.67,
+"e": 649.76,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "the",
+"s": 649.76,
+"e": 649.83,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "pinned",
+"s": 649.83,
+"e": 650.18,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "comment.",
+"s": 650.18,
+"e": 650.79,
+"sec": "t33",
+"line": "S.27"
+},
+{
+"w": "On",
+"s": 652.46,
+"e": 652.61,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "that",
+"s": 652.61,
+"e": 652.82,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "street,",
+"s": 652.82,
+"e": 653.43,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "your",
+"s": 653.57,
+"e": 653.75,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "granddaughter",
+"s": 653.75,
+"e": 654.38,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "will",
+"s": 654.38,
+"e": 654.62,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "ask",
+"s": 654.62,
+"e": 655.01,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "who",
+"s": 655.01,
+"e": 655.19,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "gave",
+"s": 655.19,
+"e": 655.49,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "you",
+"s": 655.49,
+"e": 655.64,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "all",
+"s": 655.64,
+"e": 655.84,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "this.",
+"s": 655.84,
+"e": 656.23,
+"sec": "t34",
+"line": "S.28"
+},
+{
+"w": "Tell",
+"s": 656.66,
+"e": 656.84,
+"sec": "t34",
+"line": "S.29"
+},
+{
+"w": "her",
+"s": 656.84,
+"e": 656.98,
+"sec": "t34",
+"line": "S.29"
+},
+{
+"w": "the",
+"s": 656.98,
+"e": 657.09,
+"sec": "t34",
+"line": "S.29"
+},
+{
+"w": "truth.",
+"s": 657.09,
+"e": 657.53,
+"sec": "t34",
+"line": "S.29"
+},
+{
+"w": "Nobody",
+"s": 658.03,
+"e": 658.51,
+"sec": "t34",
+"line": "S.30"
+},
+{
+"w": "did.",
+"s": 658.51,
+"e": 658.79,
+"sec": "t34",
+"line": "S.30"
+},
+{
+"w": "We",
+"s": 659.24,
+"e": 659.39,
+"sec": "t34",
+"line": "S.31"
+},
+{
+"w": "were",
+"s": 659.39,
+"e": 659.52,
+"sec": "t34",
+"line": "S.31"
+},
+{
+"w": "needed.",
+"s": 659.52,
+"e": 660.11,
+"sec": "t34",
+"line": "S.31"
+},
+{
+"w": "And",
+"s": 660.5,
+"e": 660.64,
+"sec": "t34",
+"line": "S.32"
+},
+{
+"w": "we",
+"s": 660.64,
+"e": 660.74,
+"sec": "t34",
+"line": "S.32"
+},
+{
+"w": "got",
+"s": 660.74,
+"e": 661.0,
+"sec": "t34",
+"line": "S.32"
+},
+{
+"w": "it",
+"s": 661.0,
+"e": 661.14,
+"sec": "t34",
+"line": "S.32"
+},
+{
+"w": "in",
+"s": 661.14,
+"e": 661.33,
+"sec": "t34",
+"line": "S.32"
+},
+{
+"w": "writing.",
+"s": 661.33,
+"e": 661.85,
+"sec": "t34",
+"line": "S.32"
+}
+]
+}

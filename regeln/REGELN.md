@@ -231,6 +231,7 @@ Beschreibungskopf in JEDEM Langfilm: Absatz 1 Hook · **Absatz 2 „✨ 🤝 Wan
 12. **Mehrere Wege/Szenarien klar trennen (Jakob 3.12., #79):** Wenn ein Film mehrere Wege oder Szenarien zeigt, bekommt jeder eine große Kapitelkarte („WAY n OF 4“ + Name), eine Leiste, die mitzählt, und eine eigene Farbe und ein eigenes Zeichen für das ganze Kapitel. Lieber im Bild trennen als den Text umbauen.
 13. **Vorschau-Raum (Jakob 3.12.):** Thumbnails (mit ihren Paartiteln) und Film-Vorschauen immer im Artefakt „Vorschau-Raum“ zeigen (https://claude.ai/artifact/LJjE44M6kAHrDWTZ13myRM), nicht nur als Anhang.
 14. **Bild-Check vor Abnahme (Jakob 30.11.–3.12.):** Figuren aufrecht, nicht gebeugt; keine überlappenden oder gestückelten Wege/Straßen; Kanalpalette strikt (kein farbiges Einzelobjekt wie der Wecker in #79); Musik ohne Chöre oder Hintergrundstimmen.
+15. **Pop-Check über den ganzen Film (Lehre aus #89, 16.12.):** Vor dem Master `tools/smooth.py` über das ganze Bild laufen lassen und jede Markierung (POP/LURCH) außerhalb geplanter Übergänge und Mid-Roll-Schnitte als Einzelbilder ansehen. Code: in Kit-Funktionen `globalAlpha` nie absolut setzen, immer mit dem geerbten Wert multiplizieren (`ctx.globalAlpha *= a`), sonst ploppen Elemente in ausblendenden Ebenen (#89: `mapDraw` im f102-Kit, Karten ploppten; dieselbe Stelle steckt noch in `films/102-…/code/lib/f102_kit.mjs`). Nichts per `if (x > 0)` voll einschalten: einblenden, aufbauen oder aus einer Form wachsen lassen (#89: Turm und Platz ploppten).
 
 ## 14. Ton, Render, Master (aus der Projekt-Erinnerung übernommen 27.11.)
 
@@ -265,6 +266,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 8. **Umsatz richtig lesen.** Für Prognosen RPM pro ALLE Aufrufe (API: Umsatz ÷ Aufrufe, ~2,2 $ Ende Nov.), nie den Studio-RPM (der teilt durch engagierte Aufrufe, ~2× höher).
 
 ## Änderungslog
+- 16.12.2026: §13.15 Pop-Check über den ganzen Film, `globalAlpha` in Kits nur multiplizieren, nichts voll einschalten (Lehre aus #89: Karten, Turm und Platz ploppten).
 - 16.12.2026: §5.4 „AI“ im Sprechertext immer als „artificial intelligence“ ausschreiben, kein Kürzel mehr (Jakob 16.12., Vorschau-Raum-Kommentar zu #82).
 - 16.12.2026: §3.3e höchstens 3–4 Stationen, ein Bildfeld, kein Jahressprung ohne Brücke, Kritik <7/10 nie übergehen (Jakob 16.12., Lehre aus #95).
 - 16.12.2026: §12 Pin-Pflicht verschärft: `tools/check_pins.py` im Release-Check Pflicht, Pin auf neuer ID nach Neu-Upload, MacBook statt Warten, täglicher Automatik-Check 18:00, Dauerauftrag Kurs-Kommentar ohne Einzelfreigabe (Jakob 16.12., 17 Filme ohne Pin gefunden).
