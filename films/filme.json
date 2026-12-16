@@ -676,5 +676,17 @@
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-82",
   "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
+ },
+ {
+  "nr": 102,
+  "ordner": "102-the-earth-in-2050",
+  "titel": "The Earth in 2050 If We Get AI Right",
+  "video": "6lWVdv-DWrI",
+  "veroeffentlicht": "2026-12-19",
+  "skript_quellen": [
+   "film-102-earth-2050"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-102",
+  "code_herkunft": "claude/project-thread-9m1izj:films/102-the-earth-in-2050"
  }
 ]

@@ -18,7 +18,7 @@ Start in Louisiana. For a single data center there, Fortune reports, the plan in
 
 The campaigner Erin Brockovich hears from towns like that. She isn't against data centers as such. She's against secret deals, signed before the neighbors can ask a question.
 
-[CLIP C3: Erin Brockovich, F0rQlYyjx3o, 25:48–26:03 (±3 s, am iMac bestätigen), "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions."]
+[CLIP C3: Erin Brockovich, F0rQlYyjx3o, 25:44.73–25:58.82 (geprüft 16.12.2026), "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions."]
 
 Now multiply that town. By twenty thirty, data centers are on course to use as much electricity as all of Japan does today. Most of their power still comes from coal and gas. And about a third of A.I.'s computing capacity stands where water is already scarce.
 
@@ -128,7 +128,7 @@ Say yes to the power line and the wind turbine you'd rather not see. When a data
 
 It doesn't ask for guilt. Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.
 
-[CLIP C2: Hannah Ritchie, GkAtcFOudDE, 03:16–03:27 (±2 s, am iMac bestätigen), "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem."]
+[CLIP C2: Hannah Ritchie, GkAtcFOudDE, 03:15.24–03:25.93 (geprüft 16.12.2026), "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem."]
 
 Put the pressure where the permits are signed.
 
