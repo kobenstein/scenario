@@ -67,6 +67,8 @@ export const COUNTER = [
   ['8.13', 0, 'SCENARIO · 2050', 1],
   ['9.01', 92 * M, 'SCENARIO · 2040 · ≈ 1 IN 100', 1],
   ['9.04', 811 * M, 'TODAY · 2026', 1],
+  ['9.07', 811 * M, 'TODAY · 2026', 0],      // the picture shows the counter plate of the last millions (2040): the HUD sinks …
+  ['9.08', 811 * M, 'TODAY · 2026', 1],      // … and comes back after the MR 3 cut
   ['10.01', 0, 'SCENARIO · 2050', 0],        // the leitbild owns the zero
   ['10.07', 811 * M, 'TODAY · 2026', 1],
   ['11.01', 0, 'SCENARIO · 2050', 0],

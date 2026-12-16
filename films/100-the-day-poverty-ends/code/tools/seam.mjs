@@ -3,7 +3,7 @@
 //   BLACK  (mean luminance < 10 for ≥ 0.3 s), FROZEN (two consecutive frames almost identical), POP (one frame changes much more than
 //   its neighbours: a jump, an element appearing from nowhere, a hard cut that does not match). Double images you must SEE: open the sheet.
 //   cd /home/user/scenario/films/04-v2
-//   SECS=c05,c06 node tools/seam.mjs --at 107.98,120.5 [--half .5] [--dir /tmp/claude-0/me/seam] [--from A --to B]
+//   SECS=c05,c06 node --expose-gc tools/seam.mjs --at 107.98,120.5 [--half .5] [--dir /tmp/claude-0/me/seam] [--from A --to B]
 //     --at   centre times (comma list): renders at-half … at+half;   --from/--to: one window instead
 //     writes <dir>/seam_<t>.jpg (contact sheet: every frame, label = time · luminance · diff to previous) and prints a table + flags.
 // Diff = mean absolute RGB difference to the previous frame on a 240×135 thumbnail (0–255). Typical living hold 0.3–2, camera move 2–8.
@@ -29,6 +29,9 @@ for (const [a, b] of wins) {
   let prev = null; const rowsOut = [];
   for (let f = f0, k = 0; f <= f1; f++, k++) {
     const t = f / fps;
+    // run with node --expose-gc (as render.mjs). Windows spread over the whole film still grow memory (the shots' own caches): give one process
+    // at most ~6 windows (Film 100: 29 windows per process reached 4–11 GB, were OOM-killed and took a render shard's ffmpeg with them)
+    if (global.gc && f % 30 === 0) global.gc();
     if (film.prepare) await film.prepare(t);
     const c = film.frame(t);
     tx.drawImage(c, 0, 0, TW, TH);

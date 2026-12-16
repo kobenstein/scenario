@@ -5,6 +5,8 @@
 // FALLBACK (real clips may not arrive): a QUOTE CARD – night ground, the verified quote word by word, gold rule, SPEAKER, a lower third
 // NAME · ROLE and the tag QUOTE · SOURCE top left. Switch: footage is used automatically as soon as frames exist; QUOTE_CARDS=1 forces cards.
 // Over the footage: tag ORIGINAL FOOTAGE · SOURCE top left, lower third NAME · ROLE (everything at y < 850). The HUD hides under both modes.
+// TILE (data/clips100.json "tile", C3 Rajan): the source is a split screen with the host and the VoxDev logo until 347.84 s, then Rajan
+// alone with the logo top left: the picture shows only Rajan, 1:1 as a tile on the right half, the name and the tag on the night panel left.
 import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
 import * as K from '../lib/f100_kit.mjs';
@@ -21,6 +23,8 @@ const count = (id) => { if (FORCE_CARDS) return 0; if (!nF.has(id)) { let n = 0;
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
 const frameAt = (id, t, c) => { const n = count(id); return n ? Math.max(1, Math.min(n, Math.floor((t - c.start) * 30 + 1e-6) + 1)) : 0; };
 const cache = new Map();
+// tileOf(info, k): the source window [sx, sy, sw, sh] for clip frame k when the clip is shown as a TILE (data/clips100.json "tile"), else null
+const tileOf = (info, k) => { if (!info.tile || !k) return null; for (const p of info.tile) if (p.to_frame == null || k <= p.to_frame) return p.src; return null; };
 export const hasFootage = (id) => count(id) > 0;
 export async function prepareClipFrames(Tm, t) {
   for (const id of CLIP_IDS) {
@@ -69,7 +73,13 @@ export function clipFull(ctx, t, Tm, id) {
   ctx.save();
   ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
   if (fr) {
-    const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s);
+    const tl = tileOf(info, k);
+    if (tl) {   // TILE (C3): only the speaker's part of the source, 1:1 on the right half; the left half is the night panel (name, tag)
+      K.ground(ctx, t, { glow: [470, 480, 860, .38], stars: 26, seed: 11 });
+      const [sx, sy, sw, sh] = tl, f = fr.width / W, dw = sw * H / sh;
+      ctx.drawImage(fr, sx * f, sy * f, sw * f, sh * f, W - dw, 0, dw, H);
+      ctx.fillStyle = rgba(GOLD.lit, .5); ctx.fillRect(W - dw - 1, 0, 2, H);   // a hairline of gold light on the seam
+    } else { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
     if (lu > 0) {
       ctx.fillStyle = K.lin(ctx, 0, 600, 0, 880, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .62 * lu)]]); ctx.fillRect(-W, 600, W * 3, H);
       ctx.fillStyle = K.lin(ctx, 0, 0, 0, 150, [[0, rgba('#05070f', .62 * lu)], [1, rgba('#05070f', 0)]]); ctx.fillRect(-W, -H, W * 3, H + 160);

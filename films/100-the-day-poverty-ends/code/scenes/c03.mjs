@@ -151,7 +151,8 @@ export default async function c03(Tm, R) {
       const rv = Math.exp(lerp(Math.log(40), Math.log(2600), sineIO(span(t, t32 + .35, t32 + 2.1)))), mapA = 1 - sineIO(span(t, t33 + .25, t33 + 1.1));
       const lit = sineIO(span(t, tTogo - .15, tTogo + .5)), back = sineIO(span(t, t35 - .2, t35 + .6)), sq = sineIO(span(t, tNoList - .5, tNoList + .25)) * (1 - back);
       const lw = 1.5 / Math.sqrt(m.Z), land = mixHex(NIGHT.c, NIGHT.d, .45);
-      if (t < t36 && rv > 0) { ctx.save(); ctx.beginPath(); ctx.arc(rg.x, rg.y, rv, 0, 7); ctx.clip();
+      // the map stays until the portal into the phone (which ends ~.75 s after 3.06) has filled the frame: a cut-off AT t36 dropped Togo in one frame mid-push (POP Δ 28)
+      if (t < t36 + 1 && rv > 0) { ctx.save(); ctx.beginPath(); ctx.arc(rg.x, rg.y, rv, 0, 7); ctx.clip();
         if (mapA > 0) { ctx.save(); camApply(ctx, m); K.outline(ctx, 'africa', PJ, { fill: land, stroke: null, a: mapA }); for (const n of WEST) K.outline(ctx, n, PJ, { fill: land, stroke: rgba(STEEL.base, .4), lw, a: mapA }); ctx.restore(); }
         // Togo: lit gold; in 3.03 it squeezes into the register's spine; it returns in 3.05 to carry the phones
         const ta = (1 - sq) * (t < tNoList + .3 ? 1 : back);

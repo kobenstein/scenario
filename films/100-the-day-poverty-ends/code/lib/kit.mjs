@@ -65,7 +65,10 @@ export function timing(file) {
   const T = {
     duration: TM.duration, midrolls: TM.midrolls || [],
     // Film 81: MR(i) = mid-roll time i (1..3, studio time = end of the question + 0.3 s, audio/timing.json); the HARD picture cut lands here.
-    MR: (i) => { const m = (TM.midrolls || [])[i - 1]; if (!m) throw new Error(`mid-roll ${i} not in the timing file`); return m.studio_time ?? m.t; },
+    // Film 100: when the timing file names the studio frame (studio_tc m:ss:ff @30 fps), MR(i) is the boundary half a frame before it, so the
+    // first frame of the new picture IS the studio frame (studio_time 364.51 would cut one frame after 6:04:15).
+    MR: (i) => { const m = (TM.midrolls || [])[i - 1]; if (!m) throw new Error(`mid-roll ${i} not in the timing file`);
+      const tc = /^(\d+):(\d\d):(\d\d)$/.exec(m.studio_tc || ''); return tc ? ((+tc[1] * 60 + +tc[2]) * 30 + +tc[3] - .5) / 30 : m.studio_time ?? m.t; },
     words: TM.words, sections: TM.sections, clips: Object.fromEntries(TM.clips.map((c) => [c.id, c])), secs,
     S: (seg, phrase, nth) => (phrase == null ? T.seg(seg).start : find(seg, phrase, nth).s),   // no phrase → section start
     E: (seg, phrase, nth) => (phrase == null ? T.seg(seg).end : find(seg, phrase, nth).e),     // no phrase → section end
