@@ -160,6 +160,8 @@ Treffer-Check → Verpackung (Titel/Thumbnail-Idee, 2–3 Leitgedanken) → Jako
 
 **Hörfassung immer auch in 1,5-fach (Jakob 24.11.):** Jede Kokoro-Hörfassung zusätzlich als `…-1,5x.mp3` erzeugen (`ffmpeg -i in.mp3 -filter:a atempo=1.5 -b:a 128k out-1,5x.mp3`, Tonhöhe bleibt) und diese an Jakob anhängen. Die normale Fassung bleibt daneben liegen. **Nur für die Kokoro-Vorschau** (billige Stimme): Film, ElevenLabs-Stimme, Vorschau und Upload laufen immer in normalem Tempo.
 
+**Skill-Check nach jedem Skill (Jakob 16.12., #105: „prüfschritt nach jedem mal wenn du einen skill verwendet hast, ob du ihn wirklich befolgt hast … und ausbessern was nicht befolgt wurde“):** Nach jeder Skill-Nutzung den Skill neu öffnen, Punkt für Punkt abhaken (✓/✗/– mit Grund), jedes ✗ wiederholen und ausbessern, erst dann an Jakob; Nachricht trägt „Skill-Check: X von Y erfüllt, offen: …“. Gilt auch für Nachbesserungen und im Autonom-Modus. Ablauf: Skill `good-takeoff-pipeline`.
+
 **Prüfskript vor jeder Hörfassung** (Regeln werden durchgesetzt, nicht nur gelesen): Bann-Liste, „next … minutes“, Jahreszahlen vor 1:00, Zahlen und Fragen in Minute 1, Ich-Sätze, Clip-Anzahl und Clip-Anteil, Wortzahl.
 
 ## 11. Handwerk (übernommen aus dem alten Skill `scenario-script`, 9.11.)
@@ -263,6 +265,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 
 ## Änderungslog
 - 16.12.2026: §12 Pin-Pflicht verschärft: `tools/check_pins.py` im Release-Check Pflicht, Pin auf neuer ID nach Neu-Upload, MacBook statt Warten, täglicher Automatik-Check 18:00, Dauerauftrag Kurs-Kommentar ohne Einzelfreigabe (Jakob 16.12., 17 Filme ohne Pin gefunden).
+- 16.12.2026: §10 Skill-Check nach jedem Skill (abhaken, ✗ wiederholen und ausbessern) mit Zeile „Skill-Check: X von Y“ (Jakob, #105).
 - 14.12.2026 (Wochen-Durchsicht): §8.13 Serien-Titelschema + Kern treffen, §8.14 Redundanz gegen eigene Titel, §9.6b Bildtext nur mit Thumbnail-Skill, §9.11 Einzelgrößen-Test, §10 Jakob hört jede Hörfassung, §15.2a täglicher Release ohne Lücke (Jakob 9.–14.12., #81, #89, #103, Release-Plan).
 - 6.12.2026: §3.8 Kurs-Hinweis jetzt fester Wortlaut mit „I will share my knowledge soon.“ vor „The waitlist is in the pinned comment.“, in jedem Film (Jakob 6.12.). Erstmals in #72.
 - 3.12.2026: §13.11 durchgehende Welt, §13.12 Wege/Szenarien per Kapitelkarte trennen, §13.13 Thumbnails und Vorschauen immer im Vorschau-Raum (Jakob 3.12., #79).
