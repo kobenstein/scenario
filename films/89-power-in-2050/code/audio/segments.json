@@ -1,0 +1,357 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] Power in twenty fifty, if we get artificial intelligence right. Artificial intelligence for all, not just a few.\n\nPicture the good ending. Superintelligence arrives, and it goes right. Machines do the work. A share of what they earn lands in your account every month. And on your street, nobody dreads Monday morning.",
+  "script": "Power in twenty fifty, if we get artificial intelligence right. Artificial intelligence for all, not just a few.\n\nPicture the good ending. Superintelligence arrives, and it goes right. Machines do the work. A share of what they earn lands in your account every month. And on your street, nobody dreads Monday morning.",
+  "chars": 317
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "But those machines belong to somebody. And that street only exists if their owners share.\n\nYou already know what you think of that. The people in power would never let this happen.\n\nSo why would they share?",
+  "script": "But those machines belong to somebody. And that street only exists if their owners share.\n\nYou already know what you think of that. The people in power would never let this happen.\n\nSo why would they share?",
+  "chars": 206
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "They never shared because they were kind. They shared because they needed us. Our work. Our taxes. Our votes.\n\nNow machines are learning to do the work. For the first time, they may not need us. That is the one big danger.",
+  "script": "They never shared because they were kind. They shared because they needed us. Our work. Our taxes. Our votes.\n\nNow machines are learning to do the work. For the first time, they may not need us. That is the one big danger.",
+  "chars": 222
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "So your utopia has a deadline. It has to be won while they still need you. And today, they still do.",
+  "script": "So your utopia has a deadline. It has to be won while they still need you. And today, they still do.",
+  "chars": 100
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "Take an ordinary Monday. You go to work, because somebody needs it done. Part of your paycheck goes to the government before you ever see it. In America, about two thirds of everything the federal government collects comes from taxes on work. Your Monday pays for the state. And every few years, that state has to come and ask for your vote.",
+  "script": "Take an ordinary Monday. You go to work, because somebody needs it done. Part of your paycheck goes to the government before you ever see it. In America, about two thirds of everything the federal government collects comes from taxes on work. Your Monday pays for the state. And every few years, that state has to come and ask for your vote.",
+  "chars": 341
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "Jan Kulveit, a researcher in Prague, puts it more bluntly. Listen to how his sentence ends.",
+  "script": "Jan Kulveit, a researcher in Prague, puts it more bluntly. Listen to how his sentence ends.",
+  "chars": 91,
+  "lead": "K1"
+ },
+ {
+  "id": "K1",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Jan Kulveit",
+  "role": "researcher, Charles University, Prague",
+  "source": "ulkUIU-Dkkw 00:07:10.680–00:07:20.720",
+  "tc_note": "",
+  "wording": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
+  "est_dur": 10.04,
+  "lower_third": "ORIGINAL FOOTAGE · JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
+  "video": "Jan Kulveit: Gradual Disempowerment (HAAISS 2025)"
+ },
+ {
+  "id": "K1e",
+  "sec": "1",
+  "ersatz": "K1",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 10.04,
+  "speaker": "Jan Kulveit",
+  "quote": "It's not the case that the state like in like loves you or cares about you but the states care about you because they need you.",
+  "card_label": "JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
+  "source": "ulkUIU-Dkkw 00:07:10.680–00:07:20.720"
+ },
+ {
+  "id": "t06",
+  "sec": "1",
+  "text": "Because they need you. That isn't cynicism. It's how power works. A strike only bites if the work stops without you. A tax only flows if you earn. A vote only counts if somebody has to ask for it.\n\nThree reasons the people at the top can't simply ignore you. How many of them survive a machine that can do your job?",
+  "script": "Because they need you. That isn't cynicism. It's how power works. A strike only bites if the work stops without you. A tax only flows if you earn. A vote only counts if somebody has to ask for it.\n\nThree reasons the people at the top can't simply ignore you. How many of them survive a machine that can do your job?",
+  "chars": 315
+ },
+ {
+  "id": "t07",
+  "sec": "1",
+  "text": "Not all of the work is going. Not yet. But a governor of America's central bank says the signs are already there. Artificial intelligence may be replacing workers in some sectors, especially the young and less experienced. The first reason is starting to fray.\n\nAnd when the work goes, the taxes on work go with it. Your Monday stops paying for the state. Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
+  "script": "Not all of the work is going. Not yet. But a governor of America's central bank says the signs are already there. Artificial intelligence may be replacing workers in some sectors, especially the young and less experienced. The first reason is starting to fray.\n\nAnd when the work goes, the taxes on work go with it. Your Monday stops paying for the state. Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
+  "chars": 423,
+  "lead": "K4"
+ },
+ {
+  "id": "K4",
+  "sec": "1",
+  "slot": true,
+  "speaker": "Geoffrey Hinton",
+  "role": "Nobel laureate in physics",
+  "source": "KPELRl6y7vY 00:54:44.080–00:54:51.410",
+  "tc_note": "",
+  "wording": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+  "est_dur": 7.33,
+  "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
+  "video": "The Most Productive Hour You'll Spend on AI, Its Dangers, and Potential Solutions | Geoffrey Hinton"
+ },
+ {
+  "id": "K4e",
+  "sec": "1",
+  "ersatz": "K4",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 7.33,
+  "speaker": "Geoffrey Hinton",
+  "quote": "(It) all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+  "card_label": "GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
+  "source": "KPELRl6y7vY 00:54:44.080–00:54:51.410"
+ },
+ {
+  "id": "t08",
+  "sec": "1",
+  "text": "A forecast, not a fact. Some analysts doubt it. But if he is right, one reason is left: your vote.",
+  "script": "A forecast, not a fact. Some analysts doubt it. But if he is right, one reason is left: your vote.",
+  "chars": 98
+ },
+ {
+  "id": "t09",
+  "sec": "1",
+  "text": "The scholar Stephen Holmes asks whether that one will hold. \"The owners of the machines may come to need fewer workers. Will they be allowed to need fewer citizens?\"\n\nAllowed. As if anyone could tell them no.\n\nAnd yet pensions exist. So does the eight-hour day. How did those ever get past the people in power?",
+  "script": "The scholar Stephen Holmes asks whether that one will hold. \"The owners of the machines may come to need fewer workers. Will they be allowed to need fewer citizens?\"\n\nAllowed. As if anyone could tell them no.\n\nAnd yet pensions exist. So does the eight-hour day. How did those ever get past the people in power?",
+  "chars": 310,
+  "midroll": true
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "They didn't. In the eighteen eighties, Germany's chancellor, Otto von Bismarck, pushes through a pension for workers. And he reportedly said why: a man with a pension is far easier to handle.\n\nThe eight-hour day. Nineteen eighteen. Soldiers are streaming home, revolution is in the streets, and Germany's industrialists fear losing everything. So they sign. In return, they keep their factories.",
+  "script": "They didn't. In the eighteen eighties, Germany's chancellor, Otto von Bismarck, pushes through a pension for workers. And he reportedly said why: a man with a pension is far easier to handle.\n\nThe eight-hour day. Nineteen eighteen. Soldiers are streaming home, revolution is in the streets, and Germany's industrialists fear losing everything. So they sign. In return, they keep their factories.",
+  "chars": 395
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "Two gifts, and neither was given. Each time, the people at the top needed the many.\n\nAnd what became law outlived the pressure. America's Social Security is still here.",
+  "script": "Two gifts, and neither was given. Each time, the people at the top needed the many.\n\nAnd what became law outlived the pressure. America's Social Security is still here.",
+  "chars": 168
+ },
+ {
+  "id": "t12",
+  "sec": "3",
+  "text": "So your objection is half right. The people at the top almost never volunteered. They signed, because they needed us. Being needed was our leverage.\n\nAnd machines that do the work cut straight into it. So is that leverage already gone?\n\nIt has been tested, these last two years.",
+  "script": "So your objection is half right. The people at the top almost never volunteered. They signed, because they needed us. Being needed was our leverage.\n\nAnd machines that do the work cut straight into it. So is that leverage already gone?\n\nIt has been tested, these last two years.",
+  "chars": 278
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "On one side, the owners. A handful of companies hold most of the world's artificial intelligence computing power. And a political network, funded by tech investors and executives, went into the midterm elections.\n\nOn the other side, everybody else. Senators need voters. A bill in Congress would have frozen every state's own artificial intelligence laws for years. The Senate threw that part out, ninety-nine to one.",
+  "script": "On one side, the owners. A handful of companies hold most of the world's artificial intelligence computing power. And a political network, funded by tech investors and executives, went into the midterm elections.\n\nOn the other side, everybody else. Senators need voters. A bill in Congress would have frozen every state's own artificial intelligence laws for years. The Senate threw that part out, ninety-nine to one.",
+  "chars": 417
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "Data centers need towns. In the first half of this year, the people next door blocked or delayed projects worth nearly two hundred billion dollars.\n\nEmployers need workers. Screenwriters, actors and journalists signed contracts with artificial intelligence clauses. Hotline workers walked out for a day, and won theirs.\n\nThe leverage isn't gone. They still need you. And it works.",
+  "script": "Data centers need towns. In the first half of this year, the people next door blocked or delayed projects worth nearly two hundred billion dollars.\n\nEmployers need workers. Screenwriters, actors and journalists signed contracts with artificial intelligence clauses. Hotline workers walked out for a day, and won theirs.\n\nThe leverage isn't gone. They still need you. And it works.",
+  "chars": 380
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not just for the owners of the machines. Want that too? Then subscribe.",
+  "script": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not just for the owners of the machines. Want that too? Then subscribe.",
+  "chars": 173,
+  "cta": true
+ },
+ {
+  "id": "t16",
+  "sec": "4",
+  "text": "The leverage holds. For now. But the first warning is easy to miss. The number everybody watches, the unemployment rate, has a blind spot. The Stanford economist Erik Brynjolfsson found it.",
+  "script": "The leverage holds. For now. But the first warning is easy to miss. The number everybody watches, the unemployment rate, has a blind spot. The Stanford economist Erik Brynjolfsson found it.",
+  "chars": 189,
+  "lead": "K6"
+ },
+ {
+  "id": "K6",
+  "sec": "4",
+  "slot": true,
+  "speaker": "Erik Brynjolfsson",
+  "role": "economist, Stanford",
+  "source": "eDctSfipdDE 00:23:15.430–00:23:23.430",
+  "tc_note": "",
+  "wording": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+  "est_dur": 8.0,
+  "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+  "video": "Erik Brynjolfsson - Escaping the Turing Trap"
+ },
+ {
+  "id": "K6e",
+  "sec": "4",
+  "ersatz": "K6",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 8.0,
+  "speaker": "Erik Brynjolfsson",
+  "quote": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+  "card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+  "source": "eDctSfipdDE 00:23:15.430–00:23:23.430"
+ },
+ {
+  "id": "t17",
+  "sec": "4",
+  "text": "Not fired. Just never hired. You may not notice. Your kids will.\n\nHow long do we have?",
+  "script": "Not fired. Just never hired. You may not notice. Your kids will.\n\nHow long do we have?",
+  "chars": 86,
+  "midroll": true
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "Maybe not long. The Nobel economist Daron Acemoglu draws the comparison: the first phase of the Industrial Revolution took eighty years. This one, he warns, could take one or two. Other economists see no clear break in the job data yet.\n\nThe honest answer: the deadline has no date. But how hard people land was never decided by the shock alone.",
+  "script": "Maybe not long. The Nobel economist Daron Acemoglu draws the comparison: the first phase of the Industrial Revolution took eighty years. This one, he warns, could take one or two. Other economists see no clear break in the job data yet.\n\nThe honest answer: the deadline has no date. But how hard people land was never decided by the shock alone.",
+  "chars": 345
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "Germany's coal country, the Ruhr, closed its mines over sixty years. Government, union and company sat at one table. Public money carried miners into retirement. And the end came largely without forced layoffs.\n\nAmerica ran the other experiment. When cheap imports hit its factory towns, the federal help for those workers missed most of them. Then it expired.",
+  "script": "Germany's coal country, the Ruhr, closed its mines over sixty years. Government, union and company sat at one table. Public money carried miners into retirement. And the end came largely without forced layoffs.\n\nAmerica ran the other experiment. When cheap imports hit its factory towns, the federal help for those workers missed most of them. Then it expired.",
+  "chars": 360
+ },
+ {
+  "id": "t20",
+  "sec": "4",
+  "text": "Two shocks. Two landings. The difference wasn't technology. It was a deal: time, a seat at the table for everyone, and money as a bridge.\n\nTime is the part artificial intelligence may not give us. That means this deal has to be signed before the shock, not after.",
+  "script": "Two shocks. Two landings. The difference wasn't technology. It was a deal: time, a seat at the table for everyone, and money as a bridge.\n\nTime is the part artificial intelligence may not give us. That means this deal has to be signed before the shock, not after.",
+  "chars": 263
+ },
+ {
+  "id": "t21",
+  "sec": "5",
+  "text": "So who is sitting at that table right now?\n\nThe companies arrived first, with plans. One big lab has proposed a safety net in steps: the higher unemployment climbs, the more help switches on. Another has suggested trials of a thirty-two-hour week with no loss in pay.",
+  "script": "So who is sitting at that table right now?\n\nThe companies arrived first, with plans. One big lab has proposed a safety net in steps: the higher unemployment climbs, the more help switches on. Another has suggested trials of a thirty-two-hour week with no loss in pay.",
+  "chars": 267
+ },
+ {
+  "id": "t22",
+  "sec": "5",
+  "text": "Both labs also lobby the lawmakers who would write the rules. Not villainy. Incentives. And a plan is not a signature. None of this is law.",
+  "script": "Both labs also lobby the lawmakers who would write the rules. Not villainy. Incentives. And a plan is not a signature. None of this is law.",
+  "chars": 139
+ },
+ {
+  "id": "t23",
+  "sec": "5",
+  "text": "Law starts with a vote. In November, voters changed the majority in both chambers of Congress. Leaders of the incoming majority say they want three things in law. Independent tests of the most powerful models. Liability when they do harm. And rules for who pays the data centers' power bill. That is what telling them no looks like. And a veto can stop all three.",
+  "script": "Law starts with a vote. In November, voters changed the majority in both chambers of Congress. Leaders of the incoming majority say they want three things in law. Independent tests of the most powerful models. Liability when they do harm. And rules for who pays the data centers' power bill. That is what telling them no looks like. And a veto can stop all three.",
+  "chars": 363
+ },
+ {
+  "id": "t24",
+  "sec": "5",
+  "text": "And one page is still blank: taxes. Today the state lives on your paycheck. If the work moves to machines, that money has to come from what the machines earn. So far, that exists only in proposals. And the moment to demand it is now, while your paycheck still pays the bills, and the state still has to listen.\n\nErik Brynjolfsson again.",
+  "script": "And one page is still blank: taxes. Today the state lives on your paycheck. If the work moves to machines, that money has to come from what the machines earn. So far, that exists only in proposals. And the moment to demand it is now, while your paycheck still pays the bills, and the state still has to listen.\n\nErik Brynjolfsson again.",
+  "chars": 336,
+  "lead": "K5"
+ },
+ {
+  "id": "K5",
+  "sec": "5",
+  "slot": true,
+  "speaker": "Erik Brynjolfsson",
+  "role": "economist, Stanford",
+  "source": "eDctSfipdDE 00:50:16.090–00:50:21.650",
+  "tc_note": "",
+  "wording": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+  "est_dur": 5.56,
+  "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+  "video": "Erik Brynjolfsson - Escaping the Turing Trap"
+ },
+ {
+  "id": "K5e",
+  "sec": "5",
+  "ersatz": "K5",
+  "silent": true,
+  "kind": "quote_card",
+  "dur": 5.56,
+  "speaker": "Erik Brynjolfsson",
+  "quote": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+  "card_label": "ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+  "source": "eDctSfipdDE 00:50:16.090–00:50:21.650"
+ },
+ {
+  "id": "t25",
+  "sec": "5",
+  "text": "Not automatically. It never did.",
+  "script": "Not automatically. It never did.",
+  "chars": 32
+ },
+ {
+  "id": "t26",
+  "sec": "6",
+  "text": "But maybe your doubt goes deeper than laws and taxes. Maybe it isn't about the people in power. It's about us. People want to stand above other people. Somebody always ends up on top. So doesn't the good ending die right there?",
+  "script": "But maybe your doubt goes deeper than laws and taxes. Maybe it isn't about the people in power. It's about us. People want to stand above other people. Somebody always ends up on top. So doesn't the good ending die right there?",
+  "chars": 227,
+  "midroll": true
+ },
+ {
+  "id": "t27",
+  "sec": "6",
+  "text": "Part of that is true. People everywhere hunger for status. Ranks aren't going away.\n\nBut before farming, humans probably lived as equals. Not because nobody wanted to rule. Because the group wouldn't allow it. The anthropologist Christopher Boehm compared dozens of societies. When somebody played the big man, the others mocked him, ignored his orders, and punished him if they had to.",
+  "script": "Part of that is true. People everywhere hunger for status. Ranks aren't going away.\n\nBut before farming, humans probably lived as equals. Not because nobody wanted to rule. Because the group wouldn't allow it. The anthropologist Christopher Boehm compared dozens of societies. When somebody played the big man, the others mocked him, ignored his orders, and punished him if they had to.",
+  "chars": 386
+ },
+ {
+  "id": "t28",
+  "sec": "6",
+  "text": "Wanting to be on top is human. So is cutting the top down to size.\n\nSo the good future doesn't need a world without ranks. It needs two things. A floor nobody falls through. And power you can vote out.",
+  "script": "Wanting to be on top is human. So is cutting the top down to size.\n\nSo the good future doesn't need a world without ranks. It needs two things. A floor nobody falls through. And power you can vote out.",
+  "chars": 201
+ },
+ {
+  "id": "t29",
+  "sec": "S",
+  "text": "Go back to that street. Twenty fifty, the good version. The quiet Monday. Now you can see what it stands on. Not generosity. Paper.\n\nA deal, signed while work was still needed. A tax, rewritten while paychecks still paid for the state. A law, passed while votes could still force it.\n\nAnd the people in power? They didn't let it happen. They signed.",
+  "script": "Go back to that street. Twenty fifty, the good version. The quiet Monday. Now you can see what it stands on. Not generosity. Paper.\n\nA deal, signed while work was still needed. A tax, rewritten while paychecks still paid for the state. A law, passed while votes could still force it.\n\nAnd the people in power? They didn't let it happen. They signed.",
+  "chars": 349
+ },
+ {
+  "id": "t30",
+  "sec": "S",
+  "text": "Today, only the first pages exist. A few contracts. A few state laws. The rest is up to lawmakers, to companies, and to you.\n\nThe next time somebody promises you that artificial intelligence will make everyone rich, ask one question. Is it in writing?",
+  "script": "Today, only the first pages exist. A few contracts. A few state laws. The rest is up to lawmakers, to companies, and to you.\n\nThe next time somebody promises you that artificial intelligence will make everyone rich, ask one question. Is it in writing?",
+  "chars": 251
+ },
+ {
+  "id": "t31",
+  "sec": "S",
+  "text": "They never shared because they were kind. They shared because they needed us. And right now, they still do.",
+  "script": "They never shared because they were kind. They shared because they needed us. And right now, they still do.",
+  "chars": 107
+ },
+ {
+  "id": "t32",
+  "sec": "S",
+  "text": "This channel exists so that superintelligence goes well for everybody, on every street. Want that too? Then subscribe.",
+  "script": "This channel exists so that superintelligence goes well for everybody, on every street. Want that too? Then subscribe.",
+  "chars": 118,
+  "cta": true
+ },
+ {
+  "id": "t33",
+  "sec": "S",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t34",
+  "sec": "S",
+  "text": "On that street, your granddaughter will ask who gave you all this. Tell her the truth. Nobody did. We were needed. And we got it in writing.",
+  "script": "On that street, your granddaughter will ask who gave you all this. Tell her the truth. Nobody did. We were needed. And we got it in writing.",
+  "chars": 140
+ }
+]

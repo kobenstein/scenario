@@ -1,0 +1,149 @@
+{
+ "_comment": "Film 98 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Demis Hassabis",
+   "role": "CEO, Isomorphic Labs",
+   "provisional": false,
+   "source": "Cleo Abram, The Hardest Problem AI Ever Solved, with Google DeepMind CEO, 7 Apr 2026 (C0gErQtnNFE, 16:21-16:27)",
+   "url": "https://www.youtube.com/watch?v=C0gErQtnNFE",
+   "src_start": "00:16:20.3",
+   "src_end": "00:16:27.3",
+   "lower_third": "DEMIS HASSABIS · CEO, ISOMORPHIC LABS · ORIGINAL FOOTAGE",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.0,
+   "slot_start": 63.43,
+   "slot_end": 70.43,
+   "sec": "1",
+   "transcript": "I think eventually these types of technologies should be able to help across almost every therapeutic area.",
+   "in": 63.43,
+   "out": 70.43,
+   "ampel": "gelb",
+   "einordnung": "Demis Hassabis runs a company built to design new medicines with A.I. He thinks big.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.26,
+     "I think eventually"
+    ],
+    [
+     1.69,
+     "these types of technologies"
+    ],
+    [
+     3.25,
+     "should be able to help"
+    ],
+    [
+     4.67,
+     "across almost every"
+    ],
+    [
+     5.88,
+     "therapeutic area."
+    ]
+   ],
+   "cue_end": 7.06
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Devi Shetty",
+   "role": "Chairman, Narayana Health",
+   "provisional": false,
+   "source": "MyGov India, GDPpodcast with Dr. Devi Shetty, 28 Sep 2025 (Gl4ddeWNiKI, 48:13-48:22)",
+   "url": "https://www.youtube.com/watch?v=Gl4ddeWNiKI",
+   "src_start": "00:48:13.2",
+   "src_end": "00:48:22.2",
+   "lower_third": "DEVI SHETTY · CHAIRMAN, NARAYANA HEALTH · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.0,
+   "slot_start": 224.71,
+   "slot_end": 233.71,
+   "sec": "3",
+   "transcript": "I believe that India will become the first country in the world to dissociate health care from wealth.",
+   "in": 224.71,
+   "out": 233.71,
+   "ampel": "gelb",
+   "einordnung": "A heart bypass at Devi Shetty's hospital in Bangalore reportedly costs a small fraction of the typical American price. He wants to go further.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.21,
+     "I believe that India"
+    ],
+    [
+     2.61,
+     "will become the first country"
+    ],
+    [
+     4.49,
+     "in the world to dissociate"
+    ],
+    [
+     7.17,
+     "health care from wealth."
+    ]
+   ],
+   "cue_end": 9.05
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Tedros Adhanom Ghebreyesus",
+   "role": "Director-General, World Health Organization",
+   "provisional": false,
+   "source": "WHO, High-level segment of the 78th World Health Assembly, 20 May 2025 (0n3VWCP--Fs, 1:47:47-1:47:55)",
+   "url": "https://www.youtube.com/watch?v=0n3VWCP--Fs",
+   "src_start": "01:47:47.2",
+   "src_end": "01:47:55.2",
+   "lower_third": "TEDROS ADHANOM GHEBREYESUS · DIRECTOR-GENERAL, WHO · ORIGINAL FOOTAGE",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.0,
+   "slot_start": 502.25,
+   "slot_end": 510.25,
+   "sec": "5",
+   "transcript": "You have made the world a safer place. I repeat, a safer place.",
+   "in": 502.25,
+   "out": 510.25,
+   "ampel": "gelb",
+   "einordnung": "The head of the World Health Organization, Tedros Adhanom Ghebreyesus, on the day it passed.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.14,
+     "You have made the world"
+    ],
+    [
+     2.31,
+     "a safer place."
+    ],
+    [
+     4.72,
+     "I repeat, a safer place."
+    ]
+   ],
+   "cue_end": 8.19
+  }
+ ]
+}
