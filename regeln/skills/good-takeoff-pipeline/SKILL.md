@@ -22,12 +22,12 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 - `tools/regel_check.py` prüft Wortzahl, Clips, Abo-Aufrufe, Kurs-Hinweise, Mid-Roll-Marken und die Lage von `[LÖSUNG]`. Im Bauplan die längere Bauzeit einplanen; der tägliche Release-Slot hat Vorrang (REGELN §15.2a).
 
 ## Ablauf (Details REGELN §2–§15)
-1. Thema + Titel mit Treffer-Tor und Marktcheck (Skill `good-takeoff-thema-titel`, REGELN §2, §8, §15 Themenfamilien) → **Stopp 1**
+1. Thema + Titel mit Treffer-Tor, Marktcheck und Haupt-Suchbegriff mit Volumen (Skill `good-takeoff-thema-titel`, REGELN §2.5j, §8.15, §15 Themenfamilien) → **Stopp 1**
 2. Leitgedanke (2–3 Varianten) → **Stopp 2**
-3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → Faktenzettel → Texter → Hook (3 Varianten) → Kritiker → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
+3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → Faktenzettel → Texter (Haupt-Suchbegriff wörtlich in den ersten ~30 s + 2–3× im Film, REGELN §4) → Hook (3 Varianten) → Kritiker → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
 4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung (15–25 Min) normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel im Vorschau-Raum → **Stopp 3**
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Vorschau-Raum → **Stopp 4**
-6. Upload + Einplanen (Skill `good-takeoff-upload`), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
+6. Upload + Einplanen (Skill `good-takeoff-upload`, Beschreibung/Kapitel/Tags auf den Suchbegriff, Themen-Playlist, REGELN §12), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
 
 **SKILL-CHECK NACH JEDEM SKILL (Jakob 16.12.):** Jedes Mal, wenn ein Skill benutzt wurde (Fach-Skill oder dieser hier), direkt danach prüfen, ob er wirklich befolgt wurde:
 1. Den Skill neu öffnen (nicht aus dem Gedächtnis) und jeden Schritt, jede Pflichtprüfung und jede Regel abhaken: ✓ erledigt, ✗ nicht erledigt, – trifft nicht zu (mit Grund). Dazu die passenden REGELN-Abschnitte.
