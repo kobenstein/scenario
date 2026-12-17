@@ -40,6 +40,14 @@ for cid, c in CFG.items():
     elif os.path.exists(f) and isinstance(c.get('starts'), list) and len(c['starts']) == len(cues):   # alignment failed: measured line starts (clips_cfg 'starts')
         for k, v in enumerate(c['starts']): cues[k][0] = round(max(0.0, v - .05), 2)
         print(cid, 'cues from clips_cfg starts (forced alignment failed)')
+    # reading time (16.12.2026, real cuts): a fast phrase must not flash. Every line stays >= MIN_CUE s: the next line starts up to MAX_SHIFT s
+    # after its first word, as long as that line keeps MIN_CUE s too (C3 'They don't want you' was 0.48 s, C2 'that I think people' 0.66 s).
+    MIN_CUE, MAX_SHIFT = .75, .3
+    for k in range(len(cues) - 1):
+        need = cues[k][0] + MIN_CUE
+        if cues[k + 1][0] < need:
+            lim = (cues[k + 2][0] if k + 2 < len(cues) else v1 + .2) - MIN_CUE
+            cues[k + 1][0] = round(min(need, cues[k + 1][0] + MAX_SHIFT, max(cues[k + 1][0], lim)), 2)
     assert all(len(l) <= 34 for _, l in cues), cid
     out.append({'id': cid, 'kind': 'clip', 'speaker': c['speaker'], 'role': c['role'], 'source': c['source'], 'url': c['url'], 'src_start': c.get('src_start'), 'src_end': c.get('src_end'),
                 'lower_third': c['lower_third'], 'file': c['file'], 'placeholder': s.get('placeholder', False), 'fallback': c.get('fallback', False), 'dur': s['dur'], 'slot_start': s['start'], 'slot_end': s['end'], 'sec': s['sec'],

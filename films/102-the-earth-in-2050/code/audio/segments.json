@@ -48,10 +48,10 @@
   "slot": true,
   "speaker": "Erin Brockovich",
   "role": "environmental campaigner",
-  "source": "F0rQlYyjx3o 25:48–26:03",
-  "tc_note": "±3 s, am iMac bestätigen",
+  "source": "F0rQlYyjx3o 25:44.73–25:58.82",
+  "tc_note": "geprüft 16.12.2026",
   "wording": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
-  "est_dur": 13.9,
+  "est_dur": 14.09,
   "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
   "video": "Erin Brockovich: 4,000 People Asked Me To Investigate Data Centers. Here's What I Found. · Offline with Jon Favreau (Crooked Media) · 3.10.2026 · 1:09:29"
  },
@@ -61,11 +61,11 @@
   "ersatz": "C3",
   "silent": true,
   "kind": "quote_card",
-  "dur": 13.9,
+  "dur": 14.09,
   "speaker": "Erin Brockovich",
   "quote": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
   "card_label": "ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
-  "source": "F0rQlYyjx3o 25:48–26:03"
+  "source": "F0rQlYyjx3o 25:44.73–25:58.82"
  },
  {
   "id": "t06",
@@ -320,10 +320,10 @@
   "slot": true,
   "speaker": "Hannah Ritchie",
   "role": "data scientist, Our World in Data",
-  "source": "GkAtcFOudDE 03:16–03:27",
-  "tc_note": "±2 s, am iMac bestätigen",
+  "source": "GkAtcFOudDE 03:15.24–03:25.93",
+  "tc_note": "geprüft 16.12.2026",
   "wording": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
-  "est_dur": 10.4,
+  "est_dur": 10.69,
   "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
   "video": "AI Uses Less Power Than You Think. The Real Problem Is Worse · The Prof G Pod – Scott Galloway · 20.8.2026 · 47:55"
  },
@@ -333,11 +333,11 @@
   "ersatz": "C2",
   "silent": true,
   "kind": "quote_card",
-  "dur": 10.4,
+  "dur": 10.69,
   "speaker": "Hannah Ritchie",
   "quote": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
   "card_label": "HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
-  "source": "GkAtcFOudDE 03:16–03:27"
+  "source": "GkAtcFOudDE 03:15.24–03:25.93"
  },
  {
   "id": "t39",

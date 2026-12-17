@@ -31,12 +31,12 @@ Jede Recherche mit frischer, datierter Quelle (REGELN §2.5b).
 ## Schritt 2a: Thema für die Länge abwandeln (Jakob 17.12.: „du kannst die themen auch so abwandeln das sie für die länge optimal sind“)
 Ziel: ein Thema, das 18–22 Minuten mit echter Substanz füllt, ohne Strecken (REGELN §2.5i, §5.5a). Wege:
 - **Breiter fassen:** vom Einzelfall oder einer Nachricht zur ganzen Entwicklung („Astra hört besser als wir“ → „Was KI 2026 besser kann als wir“).
-- **Zählung oder Rangliste:** „30 AI Breakthroughs of 2026“, „Every Job, Ranked“, „The 10 Jobs AI Takes First“. Zählungen bringen die Länge von selbst und halten mit der Uhr aus REGELN §3.2.
-- **Zeitleiste:** Jahr für Jahr oder Stufe für Stufe („The Road to 2050, Year by Year“).
+- **Zählung oder Rangliste:** „30 AI Breakthroughs of 2026“, „Every Job, Ranked“, „The 10 Jobs AI Takes First“. Zählungen bringen die Länge von selbst und halten mit der Uhr aus REGELN §3.2; im Gerüst in 3–4 große Gruppen bündeln (REGELN §3.3e).
+- **Zeitleiste:** Stufe für Stufe, mit höchstens 3–4 großen Stufen und hörbarer Brücke bei jedem Sprung (REGELN §3.3e; #95 war mit zu vielen Jahren schwer zu folgen).
 - **Mehrere Betroffene:** dieselbe Frage für Job, Geld, Familie, Gesundheit durchspielen.
 - **Zweiter Akt:** Gegenposition, Folgen für dich, Lösungen als eigene Stationen.
 - **Zusammenlegen:** zwei verwandte Kandidaten mit gleichem Kern zu einem Film (z. B. Altman-Tokens + Musk-Einkommen + UBI).
-Die Abwandlung muss das Treffer-Tor und die Titel-Klarheit weiter bestehen; der Titel verspricht, was der lange Film einlöst. In der Vorlage an Jakob pro Thema eine Zeile „Länge: trägt ~NN Min mit N Stationen“ (bei Abwandlung: was geändert wurde und warum).
+Die Abwandlung muss das Treffer-Tor und die Titel-Klarheit weiter bestehen; der Titel verspricht, was der lange Film einlöst. In der Vorlage an Jakob pro Thema eine Zeile „Länge: trägt ~NN Min mit 3–4 Stationen à N Szenen“ (bei Abwandlung: was geändert wurde und warum).
 
 ## Schritt 3: Bewerten (für die Reihenfolge, nicht als Ersatz für das Tor)
 Punkte 0–10 je Kriterium, gewichtet:
@@ -70,7 +70,7 @@ Zu jedem Titel 1 Bildtext (2–4 Wörter, Feststellung im Jetzt, ergänzt den Ti
 
 ## Schritt 7: Vorlage an Jakob
 Eine Nachricht, deutsch, kurz:
-- Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“, dem Nachweis-Link und der Zeile „Länge: trägt ~NN Min mit N Stationen“ (Schritt 2a).
+- Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“, dem Nachweis-Link und der Zeile „Länge: trägt ~NN Min mit 3–4 Stationen à N Szenen“ (Schritt 2a).
 - Pro Thema 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
 - Jakobs eigene Titelideen immer mit in die Auswahl.
 - Kein Titel geht ohne Jakobs Freigabe in Gerüst oder Thumbnails (REGELN §8.5).
