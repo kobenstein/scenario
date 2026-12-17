@@ -28,7 +28,11 @@ MR_AIR = 1.7   # an inline [MID-ROLL] tag after a question: air + hard picture c
 SLOT_IN, SLOT_OUT = 0.6, 0.6
 # sections = the stations of the film (text-v2 Fragen-Kette): id, first words of the sentence that opens it
 # sections = H hook · 1 door 1 · 2 door 2 · 3 door 3 · 4 subscribe 1 + 2030 · 5 the new door · E close
+<<<<<<< HEAD
+SECS = [('H', 'Artificial intelligence was built on your work'), ('1', "Look at what's inside"), ('2', 'But while the lawyers argue'), ('3', 'That company is Reddit'),
+=======
 SECS = [('H', 'A.I. was built on your work'), ('1', "Look at what's inside"), ('2', 'But while the lawyers argue'), ('3', 'That company is Reddit'),
+>>>>>>> origin/main
         ('4', 'In those same Microsoft files'), ('5', 'One place has already answered'), ('6', 'It sounds like a dream'), ('7', 'The catch is the gap'),
         ('8', 'So what can you do now'), ('9', 'Now picture a morning')]
 SECS = [x for x in SECS if x[1] in open(SRC, encoding='utf8').read()]   # v2 may rename stations: only openers that exist

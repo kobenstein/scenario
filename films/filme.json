@@ -669,13 +669,19 @@
   "nr": 82,
   "ordner": "82-ai-was-built-on-your-work",
   "titel": "AI Was Built on Your Work",
+<<<<<<< HEAD
+  "video": "WsMMqtMZo2I",
+=======
   "video": "G_4bGyj4Ho8",
+>>>>>>> origin/main
   "veroeffentlicht": "2026-12-16",
   "skript_quellen": [
    "film-82-theft-of-labor"
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-82",
   "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
+<<<<<<< HEAD
+=======
  },
  {
   "nr": 102,
@@ -712,5 +718,6 @@
   ],
   "thumbnail_quelle": "drive:#89/2 Thumbnails (V3 aiforall)",
   "code_herkunft": "claude/project-thread-9iycrj:films/89-power-in-2050"
+>>>>>>> origin/main
  }
 ]

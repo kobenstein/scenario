@@ -18,7 +18,11 @@ def ok(f):
 CANDS = sys.argv[1:2] + [os.environ.get('TIMING', ''), '/tmp/claude-0/f82/audio/out/timing.json', CODE + '/audio/timing.json', CODE + '/data/provisional_timing.json']
 TF = next((f for f in CANDS if f and os.path.exists(f) and ok(f)), None)
 R = r"""
+<<<<<<< HEAD
+H.01|Artificial intelligence was built on your work|W|THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK|A *
+=======
 H.01|A.I. was built on your work|W|THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK|A *
+>>>>>>> origin/main
 H.02|The answer you typed|M|PORTAL into your tile: you at a desk late at night, lamp, the screen shows a forum thread: a stranger's question, your answer types itself: LATE AT NIGHT · FOR A STRANGER|
 H.03|The review you wrote|E|out of the screen: your answer card; a REVIEW card (five marks, text bars) lands beside it|
 H.04|The post you shared|E|a POST card joins the row|
