@@ -712,5 +712,17 @@
   ],
   "thumbnail_quelle": "drive:#89/2 Thumbnails (V3 aiforall)",
   "code_herkunft": "claude/project-thread-9iycrj:films/89-power-in-2050"
+ },
+ {
+  "nr": 115,
+  "ordner": "115-ai-discoveries",
+  "titel": "AI Discoveries: Anyone Can Be a Scientist Now",
+  "video": null,
+  "veroeffentlicht": null,
+  "skript_quellen": [
+   "films/115-ai-discoveries/skript"
+  ],
+  "thumbnail_quelle": "drive:#115/2 Thumbnails (V1)",
+  "code_herkunft": "claude/project-thread-gduted:films/115-ai-discoveries"
  }
 ]
