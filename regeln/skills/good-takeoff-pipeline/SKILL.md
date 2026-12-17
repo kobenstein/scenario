@@ -16,9 +16,10 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 ## Filmlänge 15–25 Minuten (Jakob 17.12.2026, jeder Bau)
 - Jeder Film wird 15–25 Minuten lang, Ziel 18–22 (≈ 2.600–3.200 Wörter; REGELN §5.5). Vorher 8–11 Minuten.
 - Die Länge kommt nur aus Substanz: höchstens 3–4 große Stationen (REGELN §3.3e), aber 2–3 Szenen pro Station mit mehr Belegen, Beispiele, Clips (5–10) und Tiefe, nie aus Wiederholung oder Füllsätzen (REGELN §5.5a, §3.2a). Trägt ein Thema keine 15 Minuten, wird es schon bei Stopp 1 abgewandelt, nicht gestreckt (REGELN §2.5i).
+- Aufbau: Hook, 3–4 Stationen, Ausweg. Ein Motor (Uhr, Countdown, Zählung, Rätsel mit Fortschritt) trägt durch die Mitte (REGELN §3.2); jede Station endet mit einer kleinen Auflösung, danach die neue Frage mit `[MID-ROLL]` (REGELN §3.4b); der Lösungsteil beginnt spätestens bei ~65 %, markiert mit `[LÖSUNG]` (REGELN §3.4a).
 - Kurs-Hinweis zweimal: nach dem ersten Abo-Aufruf bei 40–60 % der Laufzeit und nach dem zweiten am Schluss, gleicher Wortlaut (REGELN §3.8).
 - Mid-Rolls ungefähr alle 3–4 Minuten: bis 17 min 4, 17–21 min 5, darüber 6 `[MID-ROLL]`-Stellen (REGELN §3.9), im Studio von Hand gesetzt (REGELN §12, `tools/midroll_punkte.py`).
-- `tools/regel_check.py` prüft Wortzahl, Clips, Abo-Aufrufe, Kurs-Hinweise und Mid-Roll-Marken. Im Bauplan die längere Bauzeit einplanen; der tägliche Release-Slot hat Vorrang (REGELN §15.2a).
+- `tools/regel_check.py` prüft Wortzahl, Clips, Abo-Aufrufe, Kurs-Hinweise, Mid-Roll-Marken und die Lage von `[LÖSUNG]`. Im Bauplan die längere Bauzeit einplanen; der tägliche Release-Slot hat Vorrang (REGELN §15.2a).
 
 ## Ablauf (Details REGELN §2–§15)
 1. Thema + Titel mit Treffer-Tor und Marktcheck (Skill `good-takeoff-thema-titel`, REGELN §2, §8, §15 Themenfamilien) → **Stopp 1**
