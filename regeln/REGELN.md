@@ -91,6 +91,8 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 
 **Datenlage 16.11.:** 15 von 15 Filmen verlieren 7–24 Prozentpunkte zwischen 0:30 und 1:00 (größtes Leck). Darum erstes echtes Ergebnis oder Bild vor 0:45, keine Erklärung oder Rückblende vor 1:00. Ziel: Halt bei 1:00 ≥ 60 % (Median jetzt ~53 %). (Wochenanalyse 16.11.)
 
+**Suchbegriff im Sprechertext (Jakob 17.12., §8.15):** Der Haupt-Suchbegriff fällt wörtlich in den ersten ~30 Sekunden (am besten im Titelversprechen der ersten Worte), danach noch zwei- bis dreimal natürlich im Film und in den Kapitelüberschriften der Beschreibung (§12). Verwandte Begriffe aus den Suchvorschlägen nur dort, wo sie ohnehin passen. Kein Keyword-Stopfen: Bindung und Hook-Regeln gehen immer vor. Grund: YouTube liest Untertitel/Transkript mit, das stützt die Suche.
+
 **Gegentest:** Weiß ein Fremder nach 60 s, worum es geht, warum es echt ist, welche Frage offen ist, und hat er bei 0:45 einen stärkeren Grund zu bleiben als bei 0:30?
 
 ## 5. Satz und Sprache
@@ -275,6 +277,7 @@ Herleitung: Grundlast-Analyse und Strategie „Wie The Good Takeoff massiv wäch
 
 ## Änderungslog
 - 17.12.2026: §8.15 Dreifach-Optimierung Suche + Vorschläge + Klick (Haupt-Suchbegriff wörtlich im Titel), §12 Beschreibung auf Suche optimieren (Suchbegriff im ersten Satz, Kapitel, Themen-Playlist, Endscreen auf Halter), Titeländerung alter Filme nur wenn still (Jakob 17.12., Analyse `analyse/suche/`).
+- 17.12.2026: §4 Suchbegriff im Sprechertext (wörtlich in den ersten ~30 s, 2–3× im Film, kein Stopfen).
 - 17.12.2026: Aufbau langer Filme: Motor (Uhr/Zählung/Rätsel) Pflicht bei 15–25 Min (§3.2), Lösungsteil spätestens bei ~65 % mit Marke `[LÖSUNG]` (§3.4a, regel_check.py prüft), kleine Auflösung am Ende jeder Station direkt vor der `[MID-ROLL]`-Frage (§3.4b) (Jakob 17.12.: „ja gern eintragen“).
 - 17.12.2026: Filmlänge jetzt 15–25 Min für jeden Film (§5.5, vorher 8–11), Länge nur aus Substanz (§5.5a), Themen dürfen für die Länge abgewandelt werden (§2.5i), Gerüst mit 3–4 Stationen à 2–3 Szenen (§3.2a, passt zu §3.3e), Mid-Rolls 4–6 je nach Länge (§3.9, §12), Kurs-Hinweis zusätzlich in der Mitte nach dem 1. Abo-Aufruf (§3.8), Clips 5–10 (§7), §15.7 18-Minuten-Test aufgegangen; regel_check.py und midroll_punkte.py angepasst (Jakob 17.12.).
 - 16.12.2026: `clip-schritt.md` Sprecher im Bild (In-Punkt hinter den Kamerawechsel, Kachel-Ausschnitt, J-Schnitt; Ton und Bild aus einer Schnittliste) und Fassung tauschen ohne Lücke (neue privat mit gleichem publishAt, alte erst nach der Verarbeitung ausplanen, Playlist-Platz tauschen) (Lehre aus #89 V2).
