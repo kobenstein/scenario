@@ -5,7 +5,7 @@ description: "Bild- und Bewegungsstil des YouTube-Kanals Scenario (Editorial-Gra
 
 # Scenario Motion
 
-Regeln für jede animierte Szene des Kanals **Scenario** (cineastische Dokus über Superintelligenz und die gesellschaftliche Transformation, Englisch, 8–12 Min.).
+Regeln für jede animierte Szene des Kanals **Scenario** (cineastische Dokus über Superintelligenz und die gesellschaftliche Transformation, Englisch, 15–25 Min. seit 17.12.2026).
 Grundlage: die allgemeinen Prinzipien des Skills `world-class-motion-design` (Träger, Übergabe, Tempo-Kontrast, ein Wow-Moment, Review per Einzelbild). Dieser Skill legt fest, wie sie bei Scenario konkret aussehen. Bei Widerspruch gilt dieser Skill.
 
 Referenzen: Kanal-Bibel (Claude Doc) https://claude.ai/code/artifact/86da6481-04aa-4837-9935-afebf5e5a281 · Stil-Board `/mnt/project-files/scenario/referenzen/pinterest-stil-board.png` · Referenz-Implementierung `style-tests/d2-grain/index.html` im Repo `kobenstein/scenario` (D2 = erster Test mit voller Bewegung; `d-grain` ist die Vorstufe).

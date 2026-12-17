@@ -3,9 +3,10 @@
 
 Liest films/<NN-…>/code/audio/timing.json (Wort-Zeitstempel des fertigen Masters)
 und listet offene Fragen bzw. Cliffhanger-Sätze, hinter die eine Werbeunterbrechung
-passt. Schlägt danach 3 Punkte vor (bei Filmen über 12 min 4):
+passt. Schlägt danach so viele Punkte vor, wie REGELN §3.9 verlangt
+(unter 12 min 3, bis 17 min 4, 17–21 min 5, darüber 6; Jakob 17.12.):
   - erste Unterbrechung frühestens 2:00 (Hook und Leck 0:30–1:00 bleiben frei),
-  - Abstand mindestens 2:00, Ziel 2–4 min,
+  - Abstand mindestens 2:00, Ziel 2,5–4 min,
   - letzte mindestens 75 s vor dem Abspann,
   - nie in einem Interview-Clip, nie im Abo-Aufruf,
   - Zeitpunkt = Ende des Frage-Satzes + 0,3 s (in der Atempause, vor dem nächsten Wort).
@@ -55,7 +56,8 @@ def main():
         # kurze Listen-Fragen („Far away?“) sind schwache Haken
         wert = min(s['pause'], 1.5) + min(len(s['text'].split()), 14) / 10
         kand.append(dict(s, t=round(s['e'] + 0.3, 1), wert=round(wert, 2)))
-    n = 4 if t['duration'] > 12 * 60 else 3
+    m = t['duration'] / 60
+    n = 3 if m < 12 else 4 if m <= 17 else 5 if m <= 21 else 6
     print(f'{os.path.relpath(pfad)}  Dauer {mmss(t["duration"])}  Abspann ab {mmss(ende)}')
     print('Kandidaten (Zeitpunkt für Studio · Wert · Satz):')
     for k in kand:
