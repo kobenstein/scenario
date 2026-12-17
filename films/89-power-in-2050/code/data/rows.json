@@ -1,0 +1,1444 @@
+[
+{
+"id": "H.01",
+"phrase": "Power in twenty fifty",
+"type": "W",
+"shows": "THE LEITBILD (thumbnail A, frame 0): night indigo, the golden orb with two thin cyan orbit rings over the white domed city (domes, arches, cypresses, warm windows); a crowd seen from behind raises hands toward it, in the middle the child in the yellow coat; the title 2050: AI FOR ALL top centre as on the thumbnail, it sinks after the line",
+"flag": "A"
+},
+{
+"id": "H.02",
+"phrase": "Artificial intelligence for all",
+"type": "W",
+"shows": "the orb ignites: thin rays run down from it to every raised hand, nobody stays dark (FOR ALL)",
+"flag": ""
+},
+{
+"id": "H.03",
+"phrase": "Picture the good ending",
+"type": "S",
+"shows": "portal down a ray into the street between the domes: white houses, cypresses, warm windows, the orb low over the roofs",
+"flag": ""
+},
+{
+"id": "H.04",
+"phrase": "Superintelligence arrives",
+"type": "M",
+"shows": "the orb settles over the street like a second sun, its rings turn: SUPERINTELLIGENCE",
+"flag": ""
+},
+{
+"id": "H.05",
+"phrase": "Machines do the work",
+"type": "M",
+"shows": "small cyan machine discs glide along the street and work (a cart of crates, a garden, a crane on a roof); no person at work",
+"flag": ""
+},
+{
+"id": "H.06",
+"phrase": "A share of what they earn",
+"type": "M",
+"shows": "a gold thread runs from each machine into the orb and from the orb into every house; a coin of light drops into each window: YOUR SHARE · EVERY MONTH",
+"flag": ""
+},
+{
+"id": "H.07",
+"phrase": "And on your street",
+"type": "S",
+"shows": "your door opens: the yellow coat steps out on a quiet Monday morning, neighbours stroll, a bench, nobody hurries: MONDAY",
+"flag": ""
+},
+{
+"id": "H.08",
+"phrase": "But those machines belong to somebody",
+"type": "M",
+"shows": "the camera pulls back: the gold threads gather and run up into a tall golden TOWER behind the city (thumbnail C); small figures stand on its top: THE OWNERS",
+"flag": "A"
+},
+{
+"id": "H.09",
+"phrase": "And that street only exists",
+"type": "M",
+"shows": "a tall gate (thumbnail B) swings shut across the street; the orb's light reaches the street only through it: IF THEY SHARE",
+"flag": ""
+},
+{
+"id": "H.10",
+"phrase": "You already know what you think",
+"type": "S",
+"shows": "below the gate the crowd from behind; arms come down slowly",
+"flag": ""
+},
+{
+"id": "H.11",
+"phrase": "The people in power would never",
+"type": "M",
+"shows": "the tower top's figures turn away; the gate's bars throw long shadows over the crowd: NEVER",
+"flag": ""
+},
+{
+"id": "H.12",
+"phrase": "So why would they share",
+"type": "M",
+"shows": "a gold question mark of light hangs between the tower top and the crowd",
+"flag": ""
+},
+{
+"id": "H.13",
+"phrase": "They never shared because they were kind",
+"type": "M",
+"shows": "a tag KIND? hangs from the tower and is crossed out",
+"flag": ""
+},
+{
+"id": "H.14",
+"phrase": "They shared because they needed us",
+"type": "M",
+"shows": "THE CLOCK OF THE FILM: the question mark's tail drops as the first of three ropes from the tower top to the crowd; the crowd holds the tower upright",
+"flag": "A"
+},
+{
+"id": "H.15",
+"phrase": "Our work",
+"type": "E",
+"shows": "rope 1 lights gold, its tag rises: WORK",
+"flag": ""
+},
+{
+"id": "H.16",
+"phrase": "Our taxes",
+"type": "E",
+"shows": "rope 2: TAXES",
+"flag": ""
+},
+{
+"id": "H.17",
+"phrase": "Our votes",
+"type": "E",
+"shows": "rope 3: VOTE; the tower stands on the three ropes",
+"flag": ""
+},
+{
+"id": "H.18",
+"phrase": "Now machines are learning to do the work",
+"type": "M",
+"shows": "a cyan machine disc rolls in and clamps the WORK rope; the hands on it let go one by one",
+"flag": ""
+},
+{
+"id": "H.19",
+"phrase": "For the first time, they may not need us",
+"type": "M",
+"shows": "two more machine anchors slide under the other ropes; the tower would stand without the crowd: NOT NEEDED?",
+"flag": ""
+},
+{
+"id": "H.20",
+"phrase": "That is the one big danger",
+"type": "M",
+"shows": "the crowd sinks into shadow, the tower's light turns cold: THE ONE BIG DANGER",
+"flag": "*"
+},
+{
+"id": "H.21",
+"phrase": "So your utopia has a deadline",
+"type": "M",
+"shows": "a fuse lights at the WORK rope's foot and creeps up it: DEADLINE",
+"flag": ""
+},
+{
+"id": "H.22",
+"phrase": "It has to be won while",
+"type": "M",
+"shows": "the crowd takes hold of the ropes again; the fuse burns slowly",
+"flag": ""
+},
+{
+"id": "H.23",
+"phrase": "And today, they still do",
+"type": "M",
+"shows": "the three ropes tighten in the crowd's hands: TODAY · STILL NEEDED",
+"flag": ""
+},
+{
+"id": "1.01",
+"phrase": "Take an ordinary Monday",
+"type": "S",
+"shows": "today, dusk blue: a plain street of workshops and offices, people walk to work, you in the yellow coat among them",
+"flag": ""
+},
+{
+"id": "1.02",
+"phrase": "You go to work",
+"type": "S",
+"shows": "inside: you at your desk under a lamp, others at theirs",
+"flag": ""
+},
+{
+"id": "1.03",
+"phrase": "Part of your paycheck goes",
+"type": "E",
+"shows": "a paycheck slip slides out of your desk; before it reaches you, a slice flies off to a pale state building: THE GOVERNMENT",
+"flag": ""
+},
+{
+"id": "1.04",
+"phrase": "In America, about two thirds",
+"type": "E",
+"shows": "a ring of all federal revenue fills: TAXES ON WORK ≈ 2/3 (gold), the rest steel; source RAND · NOV 2026",
+"flag": ""
+},
+{
+"id": "1.05",
+"phrase": "Your Monday pays for the state",
+"type": "M",
+"shows": "the state building fills with gold light along a line from your desk: YOUR MONDAY → THE STATE",
+"flag": ""
+},
+{
+"id": "1.06",
+"phrase": "And every few years",
+"type": "M",
+"shows": "the state building's door opens; a ballot card floats down to you: YOUR VOTE",
+"flag": ""
+},
+{
+"id": "1.07",
+"phrase": "Jan Kulveit",
+"type": "E",
+"shows": "name card JAN KULVEIT · RESEARCHER · PRAGUE; a sentence line draws toward its end",
+"flag": ""
+},
+{
+"id": "1.08",
+"phrase": "Listen to how his sentence ends",
+"type": "E",
+"shows": "the end of the line glows: the last words come next",
+"flag": ""
+},
+{
+"id": "K1",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K1 Kulveit: footage full frame + lower third; ERSATZ = the quote card plate (name card + his verbatim words line by line)",
+"flag": ""
+},
+{
+"id": "1.09",
+"phrase": "Because they need you",
+"type": "M",
+"shows": "back to the tower and the three ropes: the crowd's hands hold them: NEED",
+"flag": ""
+},
+{
+"id": "1.10",
+"phrase": "That isn't cynicism",
+"type": "E",
+"shows": "a tag CYNICISM is crossed out",
+"flag": ""
+},
+{
+"id": "1.11",
+"phrase": "It's how power works",
+"type": "E",
+"shows": "the tower and ropes as a clean diagram: tension arrows on the ropes: HOW POWER WORKS",
+"flag": ""
+},
+{
+"id": "1.12",
+"phrase": "A strike only bites",
+"type": "E",
+"shows": "the WORK rope: the hands let go, the tower leans: A STRIKE",
+"flag": ""
+},
+{
+"id": "1.13",
+"phrase": "A tax only flows",
+"type": "E",
+"shows": "the TAXES rope: coins climb it to the tower top: A TAX",
+"flag": ""
+},
+{
+"id": "1.14",
+"phrase": "A vote only counts",
+"type": "E",
+"shows": "the VOTE rope: a ballot climbs it: A VOTE",
+"flag": ""
+},
+{
+"id": "1.15",
+"phrase": "Three reasons the people at the top",
+"type": "M",
+"shows": "the tower top leans toward the three ropes: 3 REASONS",
+"flag": ""
+},
+{
+"id": "1.16",
+"phrase": "How many of them survive a machine",
+"type": "M",
+"shows": "a huge cyan machine disc rises behind the crowd: ? OF 3",
+"flag": ""
+},
+{
+"id": "1.17",
+"phrase": "Not all of the work is going",
+"type": "E",
+"shows": "a grid of desks; some screens turn cyan, most stay warm: NOT ALL",
+"flag": ""
+},
+{
+"id": "1.18",
+"phrase": "Not yet",
+"type": "E",
+"shows": "NOT YET (the cyan spreads one desk further)",
+"flag": ""
+},
+{
+"id": "1.19",
+"phrase": "But a governor of America's central bank",
+"type": "E",
+"shows": "name card MICHAEL S. BARR · GOVERNOR · FEDERAL RESERVE",
+"flag": ""
+},
+{
+"id": "1.20",
+"phrase": "Artificial intelligence may be replacing workers",
+"type": "E",
+"shows": "quote card in his words \"We are already seeing signs that AI may be a labor substitute in some sectors, especially for younger, less-experienced workers.\"; source SPEECH · YALE · 12 NOV 2026",
+"flag": ""
+},
+{
+"id": "1.21",
+"phrase": "The first reason is starting to fray",
+"type": "M",
+"shows": "the WORK rope frays: strands spring loose one after another, the tower sways",
+"flag": "*"
+},
+{
+"id": "1.22",
+"phrase": "And when the work goes",
+"type": "M",
+"shows": "the TAXES rope is tied to the WORK rope: it sags with it",
+"flag": ""
+},
+{
+"id": "1.23",
+"phrase": "Your Monday stops paying",
+"type": "E",
+"shows": "the gold line from your desk to the state building thins to a trickle",
+"flag": ""
+},
+{
+"id": "1.24",
+"phrase": "Geoffrey Hinton, a Nobel laureate",
+"type": "E",
+"shows": "name card GEOFFREY HINTON · NOBEL LAUREATE · PHYSICS 2024",
+"flag": ""
+},
+{
+"id": "K4",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K4 Hinton (ERSATZ: quote card plate)",
+"flag": ""
+},
+{
+"id": "1.25",
+"phrase": "A forecast, not a fact",
+"type": "E",
+"shows": "tag FORECAST ≠ FACT",
+"flag": ""
+},
+{
+"id": "1.26",
+"phrase": "Some analysts doubt it",
+"type": "E",
+"shows": "a few small steel figures with a counter-card: SOME ANALYSTS DOUBT IT; source ITIF · MAY 2026",
+"flag": ""
+},
+{
+"id": "1.27",
+"phrase": "But if he is right",
+"type": "M",
+"shows": "WORK and TAXES hang slack; only the VOTE rope holds the tower: ONE LEFT · YOUR VOTE",
+"flag": ""
+},
+{
+"id": "1.28",
+"phrase": "The scholar Stephen Holmes asks",
+"type": "E",
+"shows": "name card STEPHEN HOLMES · SCHOLAR · NYU",
+"flag": ""
+},
+{
+"id": "1.29",
+"phrase": "The owners of the machines",
+"type": "E",
+"shows": "quote card, line 1 word by word",
+"flag": ""
+},
+{
+"id": "1.30",
+"phrase": "Will they be allowed",
+"type": "E",
+"shows": "line 2; ALLOWED highlighted gold",
+"flag": ""
+},
+{
+"id": "1.31",
+"phrase": "Allowed",
+"type": "M",
+"shows": "the word ALLOWED lifts off the card and hangs before the tower",
+"flag": ""
+},
+{
+"id": "1.32",
+"phrase": "As if anyone could tell them no",
+"type": "M",
+"shows": "a tiny figure raises one hand before the huge tower: NO?",
+"flag": ""
+},
+{
+"id": "1.33",
+"phrase": "And yet pensions exist",
+"type": "E",
+"shows": "a sheet PENSION lands in the crowd's hands",
+"flag": ""
+},
+{
+"id": "1.34",
+"phrase": "So does the eight-hour day",
+"type": "E",
+"shows": "a second sheet EIGHT-HOUR DAY",
+"flag": ""
+},
+{
+"id": "1.35",
+"phrase": "How did those ever get past",
+"type": "M",
+"shows": "both sheets rise toward the tower top: ?",
+"flag": "MR"
+},
+{
+"id": "2.01",
+"phrase": "They didn't",
+"type": "M",
+"shows": "HARD CUT (rectangle rhyme): the 1880s sheet on a heavy desk: THEY DIDN'T",
+"flag": ""
+},
+{
+"id": "2.02",
+"phrase": "In the eighteen eighties",
+"type": "E",
+"shows": "1880s stamp; the German Empire outline (no flag); the chancellor's silhouette (Bismarck) signs: PENSION FOR WORKERS · 1889",
+"flag": ""
+},
+{
+"id": "2.03",
+"phrase": "And he reportedly said why",
+"type": "E",
+"shows": "quote card \"far more easy to handle\" REPORTEDLY · A. J. P. TAYLOR",
+"flag": ""
+},
+{
+"id": "2.04",
+"phrase": "The eight-hour day",
+"type": "E",
+"shows": "a 24-hour day bar; 8 h of it light up gold",
+"flag": ""
+},
+{
+"id": "2.05",
+"phrase": "Nineteen eighteen",
+"type": "E",
+"shows": "1918 stamp",
+"flag": ""
+},
+{
+"id": "2.06",
+"phrase": "Soldiers are streaming home",
+"type": "M",
+"shows": "soldier silhouettes stream home, the crowd fills the square, the industrialists' tower trembles",
+"flag": ""
+},
+{
+"id": "2.07",
+"phrase": "So they sign",
+"type": "M",
+"shows": "the pen signs: EIGHT-HOUR DAY · 15 NOV 1918",
+"flag": ""
+},
+{
+"id": "2.08",
+"phrase": "In return, they keep their factories",
+"type": "M",
+"shows": "the factory roofs stay lit: FACTORIES KEPT",
+"flag": ""
+},
+{
+"id": "2.09",
+"phrase": "Two gifts, and neither was given",
+"type": "E",
+"shows": "two sheets PENSION · EIGHT-HOUR DAY; a tag GIFT is crossed out on each: WON",
+"flag": ""
+},
+{
+"id": "2.10",
+"phrase": "Each time, the people at the top",
+"type": "M",
+"shows": "the tower and its ropes again: the top needed the many",
+"flag": ""
+},
+{
+"id": "2.11",
+"phrase": "And what became law outlived the pressure",
+"type": "E",
+"shows": "the crowd fades, the signed sheets stay lit: LAW OUTLIVES PRESSURE",
+"flag": ""
+},
+{
+"id": "2.12",
+"phrase": "America's Social Security is still here",
+"type": "E",
+"shows": "a plain card SOCIAL SECURITY · SINCE 1935 · STILL PAYING",
+"flag": ""
+},
+{
+"id": "3.01",
+"phrase": "So your objection is half right",
+"type": "E",
+"shows": "a half-filled gold tick: HALF RIGHT",
+"flag": ""
+},
+{
+"id": "3.02",
+"phrase": "The people at the top almost never",
+"type": "E",
+"shows": "VOLUNTEERED: a tally that stays almost empty",
+"flag": ""
+},
+{
+"id": "3.03",
+"phrase": "They signed, because they needed us",
+"type": "M",
+"shows": "a signature line fills, the ropes behind it",
+"flag": ""
+},
+{
+"id": "3.04",
+"phrase": "Being needed was our leverage",
+"type": "M",
+"shows": "the ropes run over a pulley: LEVERAGE",
+"flag": "A"
+},
+{
+"id": "3.05",
+"phrase": "And machines that do the work cut",
+"type": "M",
+"shows": "a cyan disc slides along the rope like a blade",
+"flag": ""
+},
+{
+"id": "3.06",
+"phrase": "So is that leverage already gone",
+"type": "M",
+"shows": "the rope hangs in question: GONE?",
+"flag": ""
+},
+{
+"id": "3.07",
+"phrase": "It has been tested",
+"type": "E",
+"shows": "a test strip 2025 → 2026: TESTED",
+"flag": ""
+},
+{
+"id": "3.08",
+"phrase": "On one side, the owners",
+"type": "M",
+"shows": "the tug of war: the tower on the left: THE OWNERS",
+"flag": ""
+},
+{
+"id": "3.09",
+"phrase": "A handful of companies hold most",
+"type": "E",
+"shows": "world A.I. compute as 100 blocks: 5 companies hold ≈ 71; source EPOCH AI · Q4 2025",
+"flag": ""
+},
+{
+"id": "3.10",
+"phrase": "And a political network",
+"type": "E",
+"shows": "coins from investors run through a net of lines into a ballot box: A POLITICAL NETWORK · $140M+ · MIDTERMS 2026",
+"flag": ""
+},
+{
+"id": "3.11",
+"phrase": "On the other side, everybody else",
+"type": "M",
+"shows": "the right side: the crowd on the rope: EVERYBODY ELSE",
+"flag": ""
+},
+{
+"id": "3.12",
+"phrase": "Senators need voters",
+"type": "E",
+"shows": "a senator's lectern lit by many small voters",
+"flag": ""
+},
+{
+"id": "3.13",
+"phrase": "A bill in Congress would have frozen",
+"type": "E",
+"shows": "a bill sheet: STATE A.I. LAWS FROZEN · 10 YEARS; the states map frosts over",
+"flag": ""
+},
+{
+"id": "3.14",
+"phrase": "The Senate threw that part out",
+"type": "E",
+"shows": "a vote board 99 – 1; the freeze clause is torn out of the bill (gavel); source SENATE · 1 JUL 2025",
+"flag": "*"
+},
+{
+"id": "3.15",
+"phrase": "Data centers need towns",
+"type": "E",
+"shows": "a long data center block beside a small town",
+"flag": ""
+},
+{
+"id": "3.16",
+"phrase": "In the first half of this year",
+"type": "E",
+"shows": "US map, pins pop; counter to $198 BILLION · BLOCKED OR DELAYED · H1 2026; source DATA CENTER WATCH",
+"flag": ""
+},
+{
+"id": "3.17",
+"phrase": "Employers need workers",
+"type": "E",
+"shows": "rows of desks with people",
+"flag": ""
+},
+{
+"id": "3.18",
+"phrase": "Screenwriters, actors and journalists",
+"type": "E",
+"shows": "three contract sheets SCREENWRITERS · ACTORS · JOURNALISTS, each gets an A.I. CLAUSE tick",
+"flag": ""
+},
+{
+"id": "3.19",
+"phrase": "Hotline workers walked out",
+"type": "E",
+"shows": "a headset on an empty chair, a 24 h ring closes: 24-HOUR STRIKE · WON; source CWA · JUL 2026",
+"flag": ""
+},
+{
+"id": "3.20",
+"phrase": "The leverage isn't gone",
+"type": "M",
+"shows": "the tug line pulls taut toward the crowd",
+"flag": ""
+},
+{
+"id": "3.21",
+"phrase": "They still need you",
+"type": "M",
+"shows": "STILL NEEDED",
+"flag": ""
+},
+{
+"id": "3.22",
+"phrase": "And it works",
+"type": "M",
+"shows": "a gold tick on the rope",
+"flag": ""
+},
+{
+"id": "3.23",
+"phrase": "This channel exists for one reason",
+"type": "M",
+"shows": "the good city glows behind; the channel ring draws round the orb",
+"flag": ""
+},
+{
+"id": "3.24",
+"phrase": "Want that too",
+"type": "M",
+"shows": "the subscribe button rises",
+"flag": ""
+},
+{
+"id": "3.25",
+"phrase": "Then subscribe",
+"type": "M",
+"shows": "the button is pressed, the ring closes",
+"flag": ""
+},
+{
+"id": "4.01",
+"phrase": "The leverage holds",
+"type": "M",
+"shows": "the WORK rope taut in the crowd's hands",
+"flag": ""
+},
+{
+"id": "4.02",
+"phrase": "For now",
+"type": "M",
+"shows": "one strand of it springs loose",
+"flag": ""
+},
+{
+"id": "4.03",
+"phrase": "But the first warning is easy to miss",
+"type": "E",
+"shows": "a small warning light blinks at the rope's foot",
+"flag": ""
+},
+{
+"id": "4.04",
+"phrase": "The number everybody watches",
+"type": "E",
+"shows": "a gauge UNEMPLOYMENT RATE 4.0 % (calm); a dark wedge in it: BLIND SPOT; source BLS · NOV 2026",
+"flag": ""
+},
+{
+"id": "4.05",
+"phrase": "The Stanford economist",
+"type": "E",
+"shows": "name card ERIK BRYNJOLFSSON · STANFORD ECONOMIST",
+"flag": ""
+},
+{
+"id": "K6",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K6 Brynjolfsson (ERSATZ: quote card plate)",
+"flag": ""
+},
+{
+"id": "4.06",
+"phrase": "Not fired",
+"type": "E",
+"shows": "a door: nobody is pushed out: NOT FIRED",
+"flag": ""
+},
+{
+"id": "4.07",
+"phrase": "Just never hired",
+"type": "E",
+"shows": "young figures wait at the door; it stays shut: NEVER HIRED",
+"flag": ""
+},
+{
+"id": "4.08",
+"phrase": "You may not notice",
+"type": "S",
+"shows": "you at your desk under the lamp, unbothered",
+"flag": ""
+},
+{
+"id": "4.09",
+"phrase": "Your kids will",
+"type": "S",
+"shows": "the child in the yellow coat at the shut door",
+"flag": ""
+},
+{
+"id": "4.10",
+"phrase": "How long do we have",
+"type": "M",
+"shows": "the fuse burns along the rope toward the hands: ?",
+"flag": "MR"
+},
+{
+"id": "4.11",
+"phrase": "Maybe not long",
+"type": "M",
+"shows": "HARD CUT (line rhyme): the fuse line becomes a timeline: MAYBE NOT LONG",
+"flag": ""
+},
+{
+"id": "4.12",
+"phrase": "The Nobel economist Daron Acemoglu",
+"type": "E",
+"shows": "name card DARON ACEMOGLU · NOBEL ECONOMIST; bar INDUSTRIAL REVOLUTION, FIRST PHASE: 80 YEARS; source 60 MINUTES · OCT 2026",
+"flag": ""
+},
+{
+"id": "4.13",
+"phrase": "This one, he warns",
+"type": "E",
+"shows": "a tiny bar under it: THIS ONE: 1–2 YEARS",
+"flag": "*"
+},
+{
+"id": "4.14",
+"phrase": "Other economists see no clear break",
+"type": "E",
+"shows": "a job-data line runs on without a break: NO CLEAR BREAK YET; source YALE BUDGET LAB",
+"flag": ""
+},
+{
+"id": "4.15",
+"phrase": "The honest answer",
+"type": "E",
+"shows": "a date card with an empty date: DEADLINE · NO DATE",
+"flag": ""
+},
+{
+"id": "4.16",
+"phrase": "But how hard people land",
+"type": "M",
+"shows": "two figures fall from the same height; two landings below (a bridge, bare ground)",
+"flag": ""
+},
+{
+"id": "4.17",
+"phrase": "Germany's coal country, the Ruhr",
+"type": "E",
+"shows": "map of Germany, the Ruhr lit; mine headframes go dark one by one: 1958 → 2018 · 60 YEARS",
+"flag": ""
+},
+{
+"id": "4.18",
+"phrase": "Government, union and company",
+"type": "E",
+"shows": "one table, three chairs: GOVERNMENT · UNION · COMPANY",
+"flag": ""
+},
+{
+"id": "4.19",
+"phrase": "Public money carried miners",
+"type": "E",
+"shows": "a bridge of coins carries the miners into RETIREMENT",
+"flag": ""
+},
+{
+"id": "4.20",
+"phrase": "And the end came largely",
+"type": "E",
+"shows": "NO FORCED LAYOFFS (largely) on the last headframe",
+"flag": ""
+},
+{
+"id": "4.21",
+"phrase": "America ran the other experiment",
+"type": "E",
+"shows": "US map; factory towns",
+"flag": ""
+},
+{
+"id": "4.22",
+"phrase": "When cheap imports hit",
+"type": "E",
+"shows": "containers hit the towns; a help net with big holes: ~130,000 HELPED A YEAR · UP TO 2 MILLION JOBS LOST; source EQUITABLE GROWTH",
+"flag": ""
+},
+{
+"id": "4.23",
+"phrase": "Then it expired",
+"type": "E",
+"shows": "EXPIRED · 2022 stamp on the net",
+"flag": ""
+},
+{
+"id": "4.24",
+"phrase": "Two shocks",
+"type": "E",
+"shows": "two shock arrows side by side",
+"flag": ""
+},
+{
+"id": "4.25",
+"phrase": "Two landings",
+"type": "E",
+"shows": "soft landing (bridge) vs hard landing",
+"flag": ""
+},
+{
+"id": "4.26",
+"phrase": "The difference wasn't technology",
+"type": "E",
+"shows": "TECHNOLOGY tag crossed out",
+"flag": ""
+},
+{
+"id": "4.27",
+"phrase": "It was a deal",
+"type": "E",
+"shows": "one sheet A DEAL: TIME · A SEAT AT THE TABLE · MONEY AS A BRIDGE, signed",
+"flag": "*"
+},
+{
+"id": "4.28",
+"phrase": "Time is the part artificial intelligence may not give us",
+"type": "M",
+"shows": "the TIME line on the sheet burns short",
+"flag": ""
+},
+{
+"id": "4.29",
+"phrase": "That means this deal has to be signed",
+"type": "E",
+"shows": "a line SIGN → SHOCK: the signature sits before the shock, not after",
+"flag": ""
+},
+{
+"id": "5.01",
+"phrase": "So who is sitting at that table right now",
+"type": "M",
+"shows": "a round table seen from above with empty chairs, a lamp",
+"flag": "A"
+},
+{
+"id": "5.02",
+"phrase": "The companies arrived first, with plans",
+"type": "M",
+"shows": "two chairs taken by cyan machine discs, each puts down a plan",
+"flag": ""
+},
+{
+"id": "5.03",
+"phrase": "One big lab has proposed a safety net",
+"type": "E",
+"shows": "steps: UNEMPLOYMENT ~5 % · ~10 % · UNPRECEDENTED; help switches on step by step; source ANTHROPIC · 2026",
+"flag": ""
+},
+{
+"id": "5.04",
+"phrase": "Another has suggested trials",
+"type": "E",
+"shows": "a work week bar 40 h → 32 h · NO LOSS IN PAY · TRIALS; source OPENAI · APR 2026",
+"flag": ""
+},
+{
+"id": "5.05",
+"phrase": "Both labs also lobby the lawmakers",
+"type": "E",
+"shows": "lines from both discs to a legislature building: LOBBYING · RECORD Q2 2026; source CNBC",
+"flag": ""
+},
+{
+"id": "5.06",
+"phrase": "Not villainy",
+"type": "E",
+"shows": "VILLAINY crossed out",
+"flag": ""
+},
+{
+"id": "5.07",
+"phrase": "Incentives",
+"type": "E",
+"shows": "INCENTIVES: arrows bend toward the discs",
+"flag": ""
+},
+{
+"id": "5.08",
+"phrase": "And a plan is not a signature",
+"type": "E",
+"shows": "the plan sheet with an empty signature line",
+"flag": ""
+},
+{
+"id": "5.09",
+"phrase": "None of this is law",
+"type": "E",
+"shows": "NOT LAW",
+"flag": ""
+},
+{
+"id": "5.10",
+"phrase": "Law starts with a vote",
+"type": "E",
+"shows": "a ballot drops into a box",
+"flag": ""
+},
+{
+"id": "5.11",
+"phrase": "In November, voters changed the majority",
+"type": "E",
+"shows": "two chambers HOUSE · SENATE: the majority dots flip; NOV 2026; source NPR / AP",
+"flag": ""
+},
+{
+"id": "5.12",
+"phrase": "Leaders of the incoming majority",
+"type": "E",
+"shows": "three cards rise from the chambers",
+"flag": ""
+},
+{
+"id": "5.13",
+"phrase": "Independent tests of the most powerful",
+"type": "E",
+"shows": "card 1: INDEPENDENT TESTS",
+"flag": ""
+},
+{
+"id": "5.14",
+"phrase": "Liability when they do harm",
+"type": "E",
+"shows": "card 2: LIABILITY",
+"flag": ""
+},
+{
+"id": "5.15",
+"phrase": "And rules for who pays",
+"type": "E",
+"shows": "card 3: WHO PAYS THE POWER BILL; source REUTERS · 6 NOV 2026",
+"flag": ""
+},
+{
+"id": "5.16",
+"phrase": "That is what telling them no looks like",
+"type": "M",
+"shows": "the three cards stand before the tower: NO",
+"flag": ""
+},
+{
+"id": "5.17",
+"phrase": "And a veto can stop all three",
+"type": "E",
+"shows": "a VETO stamp hovers over all three",
+"flag": ""
+},
+{
+"id": "5.18",
+"phrase": "And one page is still blank",
+"type": "E",
+"shows": "a blank sheet: TAXES",
+"flag": "*"
+},
+{
+"id": "5.19",
+"phrase": "Today the state lives on your paycheck",
+"type": "E",
+"shows": "paycheck → state building, gold flow",
+"flag": ""
+},
+{
+"id": "5.20",
+"phrase": "If the work moves to machines",
+"type": "E",
+"shows": "the flow's source moves from paychecks to the machine discs: FROM WHAT MACHINES EARN",
+"flag": ""
+},
+{
+"id": "5.21",
+"phrase": "So far, that exists only in proposals",
+"type": "E",
+"shows": "the sheet gets a stamp PROPOSAL; source H.R. 10044 · RAND · IMF",
+"flag": ""
+},
+{
+"id": "5.22",
+"phrase": "And the moment to demand it is now",
+"type": "M",
+"shows": "the ropes still in the crowd's hands: NOW",
+"flag": ""
+},
+{
+"id": "5.23",
+"phrase": "Erik Brynjolfsson again",
+"type": "E",
+"shows": "name card ERIK BRYNJOLFSSON",
+"flag": ""
+},
+{
+"id": "K5",
+"phrase": "",
+"type": "C",
+"shows": "CLIP K5 Brynjolfsson (ERSATZ: quote card plate)",
+"flag": ""
+},
+{
+"id": "5.24",
+"phrase": "Not automatically",
+"type": "E",
+"shows": "the sheet does not sign itself: NOT AUTOMATIC",
+"flag": ""
+},
+{
+"id": "5.25",
+"phrase": "It never did",
+"type": "M",
+"shows": "the 1889 and 1918 sheets flash past: signed under pressure",
+"flag": ""
+},
+{
+"id": "6.01",
+"phrase": "But maybe your doubt goes deeper",
+"type": "S",
+"shows": "the crowd from behind, close, quiet",
+"flag": ""
+},
+{
+"id": "6.02",
+"phrase": "Maybe it isn't about the people in power",
+"type": "M",
+"shows": "the tower fades into the night",
+"flag": ""
+},
+{
+"id": "6.03",
+"phrase": "It's about us",
+"type": "S",
+"shows": "the crowd alone",
+"flag": ""
+},
+{
+"id": "6.04",
+"phrase": "People want to stand above other people",
+"type": "M",
+"shows": "figures climb on each other's shoulders: a pyramid of people",
+"flag": ""
+},
+{
+"id": "6.05",
+"phrase": "Somebody always ends up on top",
+"type": "M",
+"shows": "one figure stands on top",
+"flag": ""
+},
+{
+"id": "6.06",
+"phrase": "So doesn't the good ending die",
+"type": "M",
+"shows": "the top figure's long shadow falls over the good city: ?",
+"flag": "MR"
+},
+{
+"id": "6.07",
+"phrase": "Part of that is true",
+"type": "E",
+"shows": "HARD CUT (step rhyme): a stepped podium of ranks: TRUE (in part)",
+"flag": ""
+},
+{
+"id": "6.08",
+"phrase": "People everywhere hunger for status",
+"type": "E",
+"shows": "people climb the steps: STATUS",
+"flag": ""
+},
+{
+"id": "6.09",
+"phrase": "Ranks aren't going away",
+"type": "E",
+"shows": "the steps stay",
+"flag": ""
+},
+{
+"id": "6.10",
+"phrase": "But before farming",
+"type": "E",
+"shows": "a campfire circle of equals under the stars: BEFORE FARMING",
+"flag": ""
+},
+{
+"id": "6.11",
+"phrase": "Not because nobody wanted to rule",
+"type": "M",
+"shows": "one figure stands up taller than the rest",
+"flag": ""
+},
+{
+"id": "6.12",
+"phrase": "Because the group wouldn't allow it",
+"type": "M",
+"shows": "the circle turns toward him",
+"flag": ""
+},
+{
+"id": "6.13",
+"phrase": "The anthropologist Christopher Boehm",
+"type": "E",
+"shows": "name card CHRISTOPHER BOEHM · ANTHROPOLOGIST; 48 SOCIETIES as small marks",
+"flag": ""
+},
+{
+"id": "6.14",
+"phrase": "When somebody played the big man",
+"type": "E",
+"shows": "three beats: MOCKED · IGNORED · PUNISHED, the big man shrinks each time",
+"flag": "*"
+},
+{
+"id": "6.15",
+"phrase": "Wanting to be on top is human",
+"type": "M",
+"shows": "the big figure grows again",
+"flag": ""
+},
+{
+"id": "6.16",
+"phrase": "So is cutting the top down to size",
+"type": "M",
+"shows": "the circle cuts him down to everyone's height",
+"flag": ""
+},
+{
+"id": "6.17",
+"phrase": "So the good future doesn't need",
+"type": "E",
+"shows": "the ranks podium returns: A WORLD WITHOUT RANKS crossed out",
+"flag": ""
+},
+{
+"id": "6.18",
+"phrase": "It needs two things",
+"type": "E",
+"shows": "2 THINGS",
+"flag": ""
+},
+{
+"id": "6.19",
+"phrase": "A floor nobody falls through",
+"type": "E",
+"shows": "a gold floor under the lowest step: A FLOOR",
+"flag": ""
+},
+{
+"id": "6.20",
+"phrase": "And power you can vote out",
+"type": "E",
+"shows": "the top step stands on a lever with a ballot: VOTE OUT",
+"flag": ""
+},
+{
+"id": "S.01",
+"phrase": "Go back to that street",
+"type": "W",
+"shows": "the good street of 2050 returns under the orb",
+"flag": "A"
+},
+{
+"id": "S.02",
+"phrase": "Twenty fifty, the good version",
+"type": "W",
+"shows": "2050 sets in serif",
+"flag": ""
+},
+{
+"id": "S.03",
+"phrase": "The quiet Monday",
+"type": "S",
+"shows": "you on your doorstep, the child, neighbours",
+"flag": ""
+},
+{
+"id": "S.04",
+"phrase": "Now you can see what it stands on",
+"type": "W",
+"shows": "the camera sinks below the street: the street rests on huge sheets of paper",
+"flag": "*"
+},
+{
+"id": "S.05",
+"phrase": "Not generosity",
+"type": "E",
+"shows": "GENEROSITY crossed out",
+"flag": ""
+},
+{
+"id": "S.06",
+"phrase": "Paper",
+"type": "E",
+"shows": "PAPER",
+"flag": ""
+},
+{
+"id": "S.07",
+"phrase": "A deal, signed while work was still needed",
+"type": "E",
+"shows": "sheet 1 A DEAL, the signature draws",
+"flag": ""
+},
+{
+"id": "S.08",
+"phrase": "A tax, rewritten",
+"type": "E",
+"shows": "sheet 2 A TAX",
+"flag": ""
+},
+{
+"id": "S.09",
+"phrase": "A law, passed while votes",
+"type": "E",
+"shows": "sheet 3 A LAW, the stamp lands",
+"flag": ""
+},
+{
+"id": "S.10",
+"phrase": "And the people in power",
+"type": "M",
+"shows": "the tower top's figures",
+"flag": ""
+},
+{
+"id": "S.11",
+"phrase": "They didn't let it happen",
+"type": "M",
+"shows": "LET IT HAPPEN crossed out",
+"flag": ""
+},
+{
+"id": "S.12",
+"phrase": "They signed",
+"type": "M",
+"shows": "their pen signs",
+"flag": ""
+},
+{
+"id": "S.13",
+"phrase": "Today, only the first pages exist",
+"type": "E",
+"shows": "a stack of mostly blank pages, the first ones written",
+"flag": ""
+},
+{
+"id": "S.14",
+"phrase": "A few contracts",
+"type": "E",
+"shows": "contract pages",
+"flag": ""
+},
+{
+"id": "S.15",
+"phrase": "A few state laws",
+"type": "E",
+"shows": "state law pages (CALIFORNIA SB 53 · NEW YORK RAISE ACT)",
+"flag": ""
+},
+{
+"id": "S.16",
+"phrase": "The rest is up to lawmakers",
+"type": "E",
+"shows": "blank pages with three names: LAWMAKERS · COMPANIES · YOU",
+"flag": ""
+},
+{
+"id": "S.17",
+"phrase": "The next time somebody promises",
+"type": "M",
+"shows": "a promise bubble: EVERYONE RICH",
+"flag": ""
+},
+{
+"id": "S.18",
+"phrase": "Is it in writing",
+"type": "E",
+"shows": "the stamp IS IT IN WRITING? lands on the bubble",
+"flag": ""
+},
+{
+"id": "S.19",
+"phrase": "They never shared because they were kind",
+"type": "M",
+"shows": "the ropes in the crowd's hands, the tower",
+"flag": ""
+},
+{
+"id": "S.20",
+"phrase": "They shared because they needed us",
+"type": "M",
+"shows": "the ropes tighten",
+"flag": ""
+},
+{
+"id": "S.21",
+"phrase": "And right now, they still do",
+"type": "M",
+"shows": "STILL NEEDED",
+"flag": ""
+},
+{
+"id": "S.22",
+"phrase": "This channel exists so that",
+"type": "M",
+"shows": "the good city; the channel ring draws round the orb",
+"flag": ""
+},
+{
+"id": "S.23",
+"phrase": "Want that too",
+"type": "M",
+"shows": "the subscribe button rises",
+"flag": ""
+},
+{
+"id": "S.24",
+"phrase": "Then subscribe",
+"type": "M",
+"shows": "the button is pressed",
+"flag": ""
+},
+{
+"id": "S.25",
+"phrase": "Want to learn how films like this are made",
+"type": "E",
+"shows": "a film strip of this film's own frames: HOW THIS FILM IS MADE",
+"flag": ""
+},
+{
+"id": "S.26",
+"phrase": "I will share my knowledge soon",
+"type": "E",
+"shows": "SOON",
+"flag": ""
+},
+{
+"id": "S.27",
+"phrase": "The waitlist is in the pinned comment",
+"type": "E",
+"shows": "a pin: WAITLIST · PINNED COMMENT",
+"flag": ""
+},
+{
+"id": "S.28",
+"phrase": "On that street, your granddaughter",
+"type": "S",
+"shows": "the open gate (thumbnail B): an old figure and the granddaughter in the yellow coat walk toward the golden tree",
+"flag": ""
+},
+{
+"id": "S.29",
+"phrase": "Tell her the truth",
+"type": "S",
+"shows": "she looks up at him",
+"flag": ""
+},
+{
+"id": "S.30",
+"phrase": "Nobody did",
+"type": "S",
+"shows": "the gate stands open by itself, nobody at it",
+"flag": ""
+},
+{
+"id": "S.31",
+"phrase": "We were needed",
+"type": "S",
+"shows": "far behind: the crowd that held the ropes",
+"flag": ""
+},
+{
+"id": "S.32",
+"phrase": "And we got it in writing",
+"type": "W",
+"shows": "the light of the street shows the paper beneath it; pull back to the leitbild",
+"flag": ""
+},
+{
+"id": "END",
+"phrase": "",
+"type": "S",
+"shows": "end picture 15 s: the good city under the orb (the left 60 % calm for the end cards; rings turn, windows breathe, the gate stands open)",
+"flag": ""
+}
+]

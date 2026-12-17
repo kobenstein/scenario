@@ -1,0 +1,44 @@
+[
+{
+"f": "M0",
+"from": 0.0,
+"fin": 2.0,
+"note": "H hook: the Earth in 2050, the valley, today the fight, two camps, both facts true (film 95 track M0: dawn, curious and open, low drone, single piano notes, glass)"
+},
+{
+"f": "M1",
+"from_word": "Picture an old balance scale",
+"dt": -0.6,
+"fin": 3.0,
+"note": "acts 1+2: the balance scale, what A.I. takes (C3 card), what it gives back, Z1 Liebreich, up to MID-ROLL 1 (film 95 M1: focused, grounded, turning pads, a three-note piano figure)"
+},
+{
+"f": "M2",
+"from_midroll": 1,
+"fin": 1.4,
+"note": "acts 3+4 from the MID-ROLL 1 cut: the rainforest, the core line, subscribe 1, the rule, up to MID-ROLL 2 (film 95 M2: clear and deliberate, open fifths, felt piano, cool glass; looped once)"
+},
+{
+"f": "M3",
+"from_midroll": 2,
+"fin": 1.4,
+"note": "acts 5+6 from the MID-ROLL 2 cut: limits loosened, the race, Z2 Epstein, Tol, the cost; Punjab, the sinking groundwater, up to MID-ROLL 3 (film 95 M3: softly warm, then darker and colder, minor piano, never loud)"
+},
+{
+"f": "M4",
+"from_midroll": 3,
+"fin": 1.4,
+"note": "act 7 from the MID-ROLL 3 cut: the green sea turtle (least concern), decisions with dates, what you can do, C2 card, the permits (film 95 M4: warm wonder, brighter open chords, never triumphant)"
+},
+{
+"f": "M5",
+"from_word": "Twenty fifty. You step outside again",
+"dt": -1.0,
+"fin": 3.0,
+"fade_end": {
+"start_before_end": 15.0,
+"to_before_end": 1.0
+},
+"note": "close: 2050 again, what the building stands on, the core line, subscribe 2, course, the turtle; fades out over the 15 s end screen (the night surf stays) (film 95 M5: calm, then slightly warm resolve, decaying chord)"
+}
+]

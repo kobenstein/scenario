@@ -1,0 +1,13001 @@
+{
+"film": "102 The Earth in 2050 If We Get AI Right",
+"version": "CLIPS",
+"format": "sections = VO takes t00…t45 (.sec = chapter H,1..7,S); words[].sec = take, words[].line = sentence row id; lines = one row per sentence (ids = code/tools/shots102.py rows) + slot rows C3/C2 + END; clips = quote cards Z1/Z2 (kind card, narrator reads) + slots C3/C2 (kind ersatz = silent quote card today, clip later); quotes = Z1/Z2 only.",
+"duration": 684.49,
+"midrolls": [
+{
+"take": "t12",
+"line": "2.15",
+"question": "If both weights are real, what decides which way it tips by twenty fifty?",
+"question_end": 217.98,
+"studio_time": 218.28,
+"studio_tc": "3:38:08",
+"air_after": 1.76
+},
+{
+"take": "t23",
+"line": "4.19",
+"question": "So if the rule is this clear, why isn't it happening?",
+"question_end": 370.24,
+"studio_time": 370.54,
+"studio_tc": "6:10:16",
+"air_after": 1.78
+},
+{
+"take": "t32",
+"line": "6.11",
+"question": "And after all we've taken from it, can it still come back?",
+"question_end": 503.24,
+"studio_time": 503.54,
+"studio_tc": "8:23:16",
+"air_after": 1.78
+}
+],
+"quotes": [
+{
+"id": "Z1",
+"take": "t11",
+"start": 189.5,
+"end": 195.97,
+"speaker": "Michael Liebreich",
+"text": "This year will go down in history as the year the energy sector woke up to AI.",
+"parts": [
+"This year will go down in history as the year the energy sector woke up to AI."
+],
+"read": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+"source": "BloombergNEF, 24.12.2024",
+"dur": 6.47
+},
+{
+"id": "Z2",
+"take": "t26",
+"start": 393.91,
+"end": 403.53,
+"speaker": "Alex Epstein",
+"text": "… energy is existential for AI. · There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive.",
+"parts": [
+"… energy is existential for AI.",
+"There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive."
+],
+"read": "\"Energy is existential for A.I.,\" he says. The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\"",
+"source": "Autor von „Fossil Future“, Substack 16.7.2026 (Roundtable House Oversight Committee, 14.7.2026)",
+"dur": 9.62
+}
+],
+"course_line": {
+"take": "t44",
+"start": 656.57,
+"end": 662.82
+},
+"missing_takes": [],
+"placeholder_clips": [],
+"levels": {
+"H": {
+"name": "HOOK: the Earth in 2050 if we get A.I. right; the valley (clean air, a full river, the quiet data center); today the fight; two camps; both facts are true; something else decides",
+"start": 0.73,
+"end": 59.12,
+"segments": [
+"t00",
+"t01",
+"t02",
+"t03"
+]
+},
+"1": {
+"name": "THE SCALE, WHAT A.I. TAKES: Louisiana (ten gas plants), C3 Brockovich, all of Japan by 2030, coal and gas, water stress, it drops; efficiency is real but not enough",
+"start": 59.94,
+"end": 153.73,
+"segments": [
+"t04",
+"t05",
+"t06",
+"t07"
+]
+},
+"2": {
+"name": "WHAT IT GIVES BACK: Japan is 3 %, monsoon forecasts, clean power round the clock, Z1 Liebreich, awake is not a direction, MID-ROLL 1 (which way does it tip?)",
+"start": 155.1,
+"end": 217.98,
+"segments": [
+"t08",
+"t09",
+"t10",
+"t11",
+"t12"
+]
+},
+"3": {
+"name": "THE RAINFOREST: smallest Amazon loss, a decision did it, the machine speeds up whatever we point it at, the core line, [pause], subscribe 1",
+"start": 219.74,
+"end": 281.02,
+"segments": [
+"t13",
+"t14",
+"t15",
+"t16",
+"t17"
+]
+},
+"4": {
+"name": "THE RULE: direction first; grid connection only with new clean power for the very hours; Ireland; cap on carbon; sun-wind-batteries vs nuclear-geothermal; MID-ROLL 2 (why isn't it happening?)",
+"start": 282.39,
+"end": 370.24,
+"segments": [
+"t18",
+"t19",
+"t20",
+"t21",
+"t22",
+"t23"
+]
+},
+"5": {
+"name": "WHY NOT YET: limits loosened, the race with China, Z2 Epstein, Tol (a partner, not a brake), the rule costs, 725 billion for fossil fuels",
+"start": 372.02,
+"end": 460.97,
+"segments": [
+"t24",
+"t25",
+"t26",
+"t27",
+"t28",
+"t29"
+]
+},
+"6": {
+"name": "FROM BELOW: Punjab solar pumps, groundwater sinking, abundant energy is not abundant nature, MID-ROLL 3 (can it still come back?)",
+"start": 462.34,
+"end": 503.24,
+"segments": [
+"t30",
+"t31",
+"t32"
+]
+},
+"7": {
+"name": "THE TURTLE AND THE DATES: least concern, [pause], 2027 / 2030 / 2035 / 2040, not on track, what you can do, C2 Ritchie, the permits",
+"start": 505.02,
+"end": 601.44,
+"segments": [
+"t33",
+"t34",
+"t35",
+"t36",
+"t37",
+"t38",
+"t39"
+]
+},
+"S": {
+"name": "CLOSE: 2050 again, what the building stands on, the core line, set it first, subscribe 2, course, the turtle comes ashore",
+"start": 602.84,
+"end": 668.49,
+"segments": [
+"t40",
+"t41",
+"t42",
+"t43",
+"t44",
+"t45"
+]
+}
+},
+"sections": {
+"t00": {
+"start": 0.73,
+"end": 4.92,
+"sec": "H"
+},
+"t01": {
+"start": 5.76,
+"end": 20.77,
+"sec": "H"
+},
+"t02": {
+"start": 21.59,
+"end": 33.72,
+"sec": "H"
+},
+"t03": {
+"start": 34.58,
+"end": 59.12,
+"sec": "H"
+},
+"t04": {
+"start": 59.94,
+"end": 68.23,
+"sec": "1"
+},
+"t05": {
+"start": 69.03,
+"end": 91.01,
+"sec": "1",
+"lead_for": "C3"
+},
+"t06": {
+"start": 106.96,
+"end": 127.18,
+"sec": "1"
+},
+"t07": {
+"start": 127.97,
+"end": 153.73,
+"sec": "1"
+},
+"t08": {
+"start": 155.1,
+"end": 162.56,
+"sec": "2"
+},
+"t09": {
+"start": 163.41,
+"end": 172.14,
+"sec": "2"
+},
+"t10": {
+"start": 173.0,
+"end": 188.53,
+"sec": "2"
+},
+"t11": {
+"start": 189.5,
+"end": 195.97,
+"sec": "2"
+},
+"t12": {
+"start": 196.97,
+"end": 217.98,
+"sec": "2",
+"midroll_after": true
+},
+"t13": {
+"start": 219.74,
+"end": 232.34,
+"sec": "3",
+"pause_after": true
+},
+"t14": {
+"start": 233.9,
+"end": 247.0,
+"sec": "3"
+},
+"t15": {
+"start": 247.8,
+"end": 263.87,
+"sec": "3"
+},
+"t16": {
+"start": 264.69,
+"end": 269.53,
+"sec": "3",
+"pause_after": true
+},
+"t17": {
+"start": 271.09,
+"end": 281.02,
+"sec": "3",
+"cta": true
+},
+"t18": {
+"start": 282.39,
+"end": 296.76,
+"sec": "4"
+},
+"t19": {
+"start": 297.57,
+"end": 319.26,
+"sec": "4"
+},
+"t20": {
+"start": 320.03,
+"end": 330.17,
+"sec": "4"
+},
+"t21": {
+"start": 331.01,
+"end": 340.4,
+"sec": "4"
+},
+"t22": {
+"start": 341.26,
+"end": 357.16,
+"sec": "4"
+},
+"t23": {
+"start": 357.97,
+"end": 370.24,
+"sec": "4",
+"midroll_after": true
+},
+"t24": {
+"start": 372.02,
+"end": 380.26,
+"sec": "5"
+},
+"t25": {
+"start": 381.07,
+"end": 392.9,
+"sec": "5"
+},
+"t26": {
+"start": 393.91,
+"end": 410.32,
+"sec": "5"
+},
+"t27": {
+"start": 411.3,
+"end": 419.09,
+"sec": "5"
+},
+"t28": {
+"start": 419.92,
+"end": 437.23,
+"sec": "5"
+},
+"t29": {
+"start": 438.03,
+"end": 460.97,
+"sec": "5"
+},
+"t30": {
+"start": 462.34,
+"end": 473.01,
+"sec": "6"
+},
+"t31": {
+"start": 473.85,
+"end": 492.65,
+"sec": "6"
+},
+"t32": {
+"start": 493.52,
+"end": 503.24,
+"sec": "6",
+"midroll_after": true
+},
+"t33": {
+"start": 505.02,
+"end": 517.89,
+"sec": "7",
+"pause_after": true
+},
+"t34": {
+"start": 519.47,
+"end": 524.37,
+"sec": "7"
+},
+"t35": {
+"start": 525.19,
+"end": 552.8,
+"sec": "7"
+},
+"t36": {
+"start": 553.62,
+"end": 561.38,
+"sec": "7"
+},
+"t37": {
+"start": 562.17,
+"end": 578.69,
+"sec": "7"
+},
+"t38": {
+"start": 579.52,
+"end": 586.52,
+"sec": "7",
+"lead_for": "C2"
+},
+"t39": {
+"start": 599.12,
+"end": 601.44,
+"sec": "7"
+},
+"t40": {
+"start": 602.84,
+"end": 625.07,
+"sec": "S"
+},
+"t41": {
+"start": 625.88,
+"end": 638.38,
+"sec": "S"
+},
+"t42": {
+"start": 639.2,
+"end": 647.1,
+"sec": "S"
+},
+"t43": {
+"start": 647.92,
+"end": 655.76,
+"sec": "S",
+"cta": true
+},
+"t44": {
+"start": 656.57,
+"end": 662.82,
+"sec": "S",
+"course": true
+},
+"t45": {
+"start": 663.66,
+"end": 668.49,
+"sec": "S"
+}
+},
+"clips": [
+{
+"id": "C3",
+"kind": "clip",
+"sec": "1",
+"start": 91.91,
+"end": 106.0,
+"under": false,
+"speaker": "Erin Brockovich",
+"placeholder": false
+},
+{
+"id": "Z1",
+"take": "t11",
+"kind": "card",
+"sec": "2",
+"start": 189.5,
+"end": 195.97,
+"under": true,
+"speaker": "Michael Liebreich",
+"text": "This year will go down in history as the year the energy sector woke up to AI.",
+"parts": [
+"This year will go down in history as the year the energy sector woke up to AI."
+],
+"read": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+"source": "BloombergNEF, 24.12.2024"
+},
+{
+"id": "Z2",
+"take": "t26",
+"kind": "card",
+"sec": "5",
+"start": 393.91,
+"end": 403.53,
+"under": true,
+"speaker": "Alex Epstein",
+"text": "… energy is existential for AI. · There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive.",
+"parts": [
+"… energy is existential for AI.",
+"There are AI policies that can actually allow data centers to make electricity cheaper, not more expensive."
+],
+"read": "\"Energy is existential for A.I.,\" he says. The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\"",
+"source": "Autor von „Fossil Future“, Substack 16.7.2026 (Roundtable House Oversight Committee, 14.7.2026)"
+},
+{
+"id": "C2",
+"kind": "clip",
+"sec": "7",
+"start": 587.42,
+"end": 598.11,
+"under": false,
+"speaker": "Hannah Ritchie",
+"placeholder": false
+}
+],
+"slots": [
+{
+"id": "C3",
+"kind": "clip",
+"sec": "1",
+"start": 91.91,
+"end": 106.0,
+"dur": 14.09,
+"under": false,
+"placeholder": false,
+"speaker": "Erin Brockovich",
+"role": "environmental campaigner",
+"source": "F0rQlYyjx3o 25:44.73–25:58.82",
+"tc_note": "geprüft 16.12.2026",
+"lead_take": "t05",
+"lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+"wording": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+"file": "C3.mp4",
+"file_in_s": 0.23,
+"file_out_s": 14.32
+},
+{
+"id": "C2",
+"kind": "clip",
+"sec": "7",
+"start": 587.42,
+"end": 598.11,
+"dur": 10.69,
+"under": false,
+"placeholder": false,
+"speaker": "Hannah Ritchie",
+"role": "data scientist, Our World in Data",
+"source": "GkAtcFOudDE 03:15.24–03:25.93",
+"tc_note": "geprüft 16.12.2026",
+"lead_take": "t38",
+"lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+"wording": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+"file": "C2.mp4",
+"file_in_s": 0.21,
+"file_out_s": 10.9
+}
+],
+"end_screen": {
+"start": 669.49,
+"dur": 15.0,
+"end": 684.49,
+"call": "t43",
+"call_start": 647.92,
+"call_end": 655.76,
+"last_word_end": 668.49,
+"tail_after_vo": 16.0,
+"note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it, the night surf stays)"
+},
+"channel_calls": {
+"t17": {
+"start": 271.09,
+"end": 281.02
+},
+"t43": {
+"start": 647.92,
+"end": 655.76
+}
+},
+"breaths": [
+{
+"take": "t00",
+"at": "fifty.|If",
+"add_s": 0.2
+},
+{
+"take": "t35",
+"at": "twenty-seven,|the",
+"add_s": 0.3
+},
+{
+"take": "t35",
+"at": "thirty.|Every",
+"add_s": 0.3
+},
+{
+"take": "t35",
+"at": "thirty-five.|The",
+"add_s": 0.3
+},
+{
+"take": "t35",
+"at": "forty.|More",
+"add_s": 0.3
+}
+],
+"lines": [
+{
+"id": "H.01",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 0.73,
+"end": 2.65,
+"text": "This is the Earth in twenty fifty.",
+"gap_after": 0.81
+},
+{
+"id": "H.02",
+"kind": "vo",
+"sec": "H",
+"take": "t00",
+"start": 3.46,
+"end": 4.92,
+"text": "If we get A.I. right.",
+"gap_after": 0.84
+},
+{
+"id": "H.03",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 5.76,
+"end": 6.79,
+"text": "You step outside.",
+"gap_after": 0.59
+},
+{
+"id": "H.04",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 7.38,
+"end": 8.3,
+"text": "Clean air.",
+"gap_after": 0.45
+},
+{
+"id": "H.05",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 8.75,
+"end": 9.92,
+"text": "A full river.",
+"gap_after": 0.57
+},
+{
+"id": "H.06",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 10.49,
+"end": 15.2,
+"text": "And that long, quiet building by the highway is an A.I. data center.",
+"gap_after": 0.36
+},
+{
+"id": "H.07",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 15.56,
+"end": 17.65,
+"text": "It never took a drop from your river.",
+"gap_after": 0.42
+},
+{
+"id": "H.08",
+"kind": "vo",
+"sec": "H",
+"take": "t01",
+"start": 18.07,
+"end": 20.77,
+"text": "In winter, its waste heat warms your home.",
+"gap_after": 0.82
+},
+{
+"id": "H.09",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 21.59,
+"end": 25.64,
+"text": "Today, people fight to keep that same building out of their towns.",
+"gap_after": 0.48
+},
+{
+"id": "H.10",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 26.12,
+"end": 29.06,
+"text": "Some are sure A.I. will heal this planet.",
+"gap_after": 0.44
+},
+{
+"id": "H.11",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 29.5,
+"end": 32.0,
+"text": "Others are just as sure it is eating it.",
+"gap_after": 0.47
+},
+{
+"id": "H.12",
+"kind": "vo",
+"sec": "H",
+"take": "t02",
+"start": 32.47,
+"end": 33.72,
+"text": "So who is right?",
+"gap_after": 0.86
+},
+{
+"id": "H.13",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 34.58,
+"end": 40.81,
+"text": "In America, a new A.I. data center down the road is now less welcome than a nuclear power plant.",
+"gap_after": 0.5
+},
+{
+"id": "H.14",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 41.31,
+"end": 44.07,
+"text": "And yet each camp holds a fact it loves.",
+"gap_after": 0.45
+},
+{
+"id": "H.15",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 44.52,
+"end": 45.95,
+"text": "Both come from the same year.",
+"gap_after": 0.53
+},
+{
+"id": "H.16",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 46.48,
+"end": 51.7,
+"text": "Renewables made more of the world's electricity than coal, for the first time in a century.",
+"gap_after": 0.36
+},
+{
+"id": "H.17",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 52.06,
+"end": 54.68,
+"text": "And data centers drew more power than ever.",
+"gap_after": 0.55
+},
+{
+"id": "H.18",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 55.23,
+"end": 55.95,
+"text": "Both are true.",
+"gap_after": 0.43
+},
+{
+"id": "H.19",
+"kind": "vo",
+"sec": "H",
+"take": "t03",
+"start": 56.38,
+"end": 59.12,
+"text": "So something else decides which Earth you get.",
+"gap_after": 0.82
+},
+{
+"id": "1.01",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 59.94,
+"end": 61.91,
+"text": "Picture an old balance scale.",
+"gap_after": 0.51
+},
+{
+"id": "1.02",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 62.42,
+"end": 65.45,
+"text": "One pan holds everything A.I. takes from the Earth.",
+"gap_after": 0.63
+},
+{
+"id": "1.03",
+"kind": "vo",
+"sec": "1",
+"take": "t04",
+"start": 66.08,
+"end": 68.23,
+"text": "The other, everything it gives back.",
+"gap_after": 0.8
+},
+{
+"id": "1.04",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 69.03,
+"end": 70.34,
+"text": "Start in Louisiana.",
+"gap_after": 0.58
+},
+{
+"id": "1.05",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 70.92,
+"end": 76.98,
+"text": "For a single data center there, Fortune reports, the plan includes ten new gas power plants.",
+"gap_after": 0.48
+},
+{
+"id": "1.06",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 77.46,
+"end": 79.81,
+"text": "Each is built to burn for decades.",
+"gap_after": 0.55
+},
+{
+"id": "1.07",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 80.36,
+"end": 83.54,
+"text": "The campaigner Erin Brockovich hears from towns like that.",
+"gap_after": 0.46
+},
+{
+"id": "1.08",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 84.0,
+"end": 86.24,
+"text": "She isn't against data centers as such.",
+"gap_after": 0.46
+},
+{
+"id": "1.09",
+"kind": "vo",
+"sec": "1",
+"take": "t05",
+"start": 86.7,
+"end": 91.01,
+"text": "She's against secret deals, signed before the neighbors can ask a question.",
+"gap_after": 0.9
+},
+{
+"id": "C3",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "1",
+"start": 91.91,
+"end": 106.0,
+"speaker": "Erin Brockovich",
+"text": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+"gap_after": 0.96
+},
+{
+"id": "1.10",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 106.96,
+"end": 108.75,
+"text": "Now multiply that town.",
+"gap_after": 0.48
+},
+{
+"id": "1.11",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 109.23,
+"end": 115.54,
+"text": "By twenty thirty, data centers are on course to use as much electricity as all of Japan does today.",
+"gap_after": 0.69
+},
+{
+"id": "1.12",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 116.23,
+"end": 119.02,
+"text": "Most of their power still comes from coal and gas.",
+"gap_after": 0.42
+},
+{
+"id": "1.13",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 119.44,
+"end": 124.38,
+"text": "And about a third of A.I.'s computing capacity stands where water is already scarce.",
+"gap_after": 0.46
+},
+{
+"id": "1.14",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 124.84,
+"end": 125.98,
+"text": "Put that on the scale.",
+"gap_after": 0.45
+},
+{
+"id": "1.15",
+"kind": "vo",
+"sec": "1",
+"take": "t06",
+"start": 126.43,
+"end": 127.18,
+"text": "It drops.",
+"gap_after": 0.79
+},
+{
+"id": "1.16",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 127.97,
+"end": 131.46,
+"text": "The industry's answer is efficiency, and it's real.",
+"gap_after": 0.54
+},
+{
+"id": "1.17",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 132.0,
+"end": 137.59,
+"text": "Google says a question to its A.I. became thirty-three times more efficient in a single year.",
+"gap_after": 0.64
+},
+{
+"id": "1.18",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 138.23,
+"end": 143.33,
+"text": "Yet in one year, Google's total electricity use rose by more than a third.",
+"gap_after": 0.49
+},
+{
+"id": "1.19",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 143.82,
+"end": 149.1,
+"text": "The build-out, the company's own report admits, is growing faster than the grid gets clean.",
+"gap_after": 0.37
+},
+{
+"id": "1.20",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 149.47,
+"end": 152.27,
+"text": "So efficiency alone won't lift that pan.",
+"gap_after": 0.52
+},
+{
+"id": "1.21",
+"kind": "vo",
+"sec": "1",
+"take": "t07",
+"start": 152.79,
+"end": 153.73,
+"text": "Is that the verdict?",
+"gap_after": 1.37
+},
+{
+"id": "2.01",
+"kind": "vo",
+"sec": "2",
+"take": "t08",
+"start": 155.1,
+"end": 155.74,
+"text": "Not yet.",
+"gap_after": 0.55
+},
+{
+"id": "2.02",
+"kind": "vo",
+"sec": "2",
+"take": "t08",
+"start": 156.29,
+"end": 160.29,
+"text": "All of Japan is only about three percent of the world's electricity.",
+"gap_after": 0.58
+},
+{
+"id": "2.03",
+"kind": "vo",
+"sec": "2",
+"take": "t08",
+"start": 160.87,
+"end": 162.56,
+"text": "And the other pan isn't empty.",
+"gap_after": 0.85
+},
+{
+"id": "2.04",
+"kind": "vo",
+"sec": "2",
+"take": "t09",
+"start": 163.41,
+"end": 169.18,
+"text": "In India, tens of millions of farmers got an A.I. monsoon forecast by text message.",
+"gap_after": 0.57
+},
+{
+"id": "2.05",
+"kind": "vo",
+"sec": "2",
+"take": "t09",
+"start": 169.75,
+"end": 172.14,
+"text": "For a farmer, that can decide the year.",
+"gap_after": 0.86
+},
+{
+"id": "2.06",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 173.0,
+"end": 176.67,
+"text": "And A.I. money now pays for clean power around the clock.",
+"gap_after": 0.54
+},
+{
+"id": "2.07",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 177.21,
+"end": 183.62,
+"text": "A new geothermal plant has begun delivering, its builder says, and Google has signed up to buy much more.",
+"gap_after": 0.59
+},
+{
+"id": "2.08",
+"kind": "vo",
+"sec": "2",
+"take": "t10",
+"start": 184.21,
+"end": 188.53,
+"text": "The energy analyst Michael Liebreich watched a whole industry wake up.",
+"gap_after": 0.97
+},
+{
+"id": "2.09",
+"kind": "vo",
+"sec": "2",
+"take": "t11",
+"start": 189.5,
+"end": 195.97,
+"text": "\"This year,\" he wrote, \"will go down in history as the year the energy sector woke up to A.I.\"",
+"card": "Z1",
+"gap_after": 1.0
+},
+{
+"id": "2.10",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 196.97,
+"end": 199.18,
+"text": "But awake is not a direction.",
+"gap_after": 0.65
+},
+{
+"id": "2.11",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 199.83,
+"end": 206.37,
+"text": "On the broad savings A.I. could bring, the International Energy Agency finds the policies \"still lacking.\"",
+"gap_after": 0.49
+},
+{
+"id": "2.12",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 206.86,
+"end": 208.69,
+"text": "So the scale swings back.",
+"gap_after": 0.39
+},
+{
+"id": "2.13",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 209.08,
+"end": 210.03,
+"text": "But not level.",
+"gap_after": 0.48
+},
+{
+"id": "2.14",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 210.51,
+"end": 212.82,
+"text": "Today, the first pan is still heavier.",
+"gap_after": 0.56
+},
+{
+"id": "2.15",
+"kind": "vo",
+"sec": "2",
+"take": "t12",
+"start": 213.38,
+"end": 217.98,
+"text": "If both weights are real, what decides which way it tips by twenty fifty?",
+"gap_after": 1.76
+},
+{
+"id": "3.01",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 219.74,
+"end": 221.88,
+"text": "The answer comes from a rainforest.",
+"gap_after": 0.5
+},
+{
+"id": "3.02",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 222.38,
+"end": 229.09,
+"text": "The latest count from Brazil's space research institute shows the smallest loss of Amazon forest ever recorded.",
+"gap_after": 0.54
+},
+{
+"id": "3.03",
+"kind": "vo",
+"sec": "3",
+"take": "t13",
+"start": 229.63,
+"end": 232.34,
+"text": "About a quarter of what it was five years before.",
+"gap_after": 1.56
+},
+{
+"id": "3.04",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 233.9,
+"end": 234.74,
+"text": "What changed?",
+"gap_after": 0.42
+},
+{
+"id": "3.05",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 235.16,
+"end": 236.24,
+"text": "Not the technology.",
+"gap_after": 0.41
+},
+{
+"id": "3.06",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 236.65,
+"end": 239.84,
+"text": "The same satellites had watched the forest fall for years.",
+"gap_after": 0.6
+},
+{
+"id": "3.07",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 240.44,
+"end": 241.94,
+"text": "Seeing it saved nothing.",
+"gap_after": 0.59
+},
+{
+"id": "3.08",
+"kind": "vo",
+"sec": "3",
+"take": "t14",
+"start": 242.53,
+"end": 247.0,
+"text": "A decision did: a government chose to act on what the satellites saw.",
+"gap_after": 0.8
+},
+{
+"id": "3.09",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 247.8,
+"end": 249.56,
+"text": "That's what both camps miss.",
+"gap_after": 0.36
+},
+{
+"id": "3.10",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 249.92,
+"end": 252.49,
+"text": "They argue about which side the machine is on.",
+"gap_after": 0.49
+},
+{
+"id": "3.11",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 252.98,
+"end": 254.76,
+"text": "A machine isn't on a side.",
+"gap_after": 0.38
+},
+{
+"id": "3.12",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 255.14,
+"end": 257.09,
+"text": "It speeds up whatever we point it at.",
+"gap_after": 0.55
+},
+{
+"id": "3.13",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 257.64,
+"end": 260.4,
+"text": "Point A.I. at more gas, and we get there sooner.",
+"gap_after": 0.48
+},
+{
+"id": "3.14",
+"kind": "vo",
+"sec": "3",
+"take": "t15",
+"start": 260.88,
+"end": 263.87,
+"text": "Point it at a living planet, and we get there sooner, too.",
+"gap_after": 0.82
+},
+{
+"id": "3.15",
+"kind": "vo",
+"sec": "3",
+"take": "t16",
+"start": 264.69,
+"end": 267.32,
+"text": "A.I. won't decide what happens to the Earth.",
+"gap_after": 0.45
+},
+{
+"id": "3.16",
+"kind": "vo",
+"sec": "3",
+"take": "t16",
+"start": 267.77,
+"end": 269.53,
+"text": "It will decide how fast.",
+"gap_after": 1.56
+},
+{
+"id": "3.17",
+"kind": "vo",
+"sec": "3",
+"take": "t17",
+"start": 271.09,
+"end": 278.41,
+"text": "This channel exists for one reason: so that superintelligence goes well for everybody, and for the planet we share.",
+"gap_after": 0.66
+},
+{
+"id": "3.18",
+"kind": "vo",
+"sec": "3",
+"take": "t17",
+"start": 279.07,
+"end": 279.74,
+"text": "Want that too?",
+"gap_after": 0.44
+},
+{
+"id": "3.19",
+"kind": "vo",
+"sec": "3",
+"take": "t17",
+"start": 280.18,
+"end": 281.02,
+"text": "Then subscribe.",
+"gap_after": 1.37
+},
+{
+"id": "4.01",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 282.39,
+"end": 286.45,
+"text": "So the direction has to be set first, before the speed arrives.",
+"gap_after": 0.52
+},
+{
+"id": "4.02",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 286.97,
+"end": 292.38,
+"text": "Not with a blanket freeze: that only shifts the building elsewhere, the energy agency warns.",
+"gap_after": 0.54
+},
+{
+"id": "4.03",
+"kind": "vo",
+"sec": "4",
+"take": "t18",
+"start": 292.92,
+"end": 296.76,
+"text": "With one rule any city, state or country can write.",
+"gap_after": 0.81
+},
+{
+"id": "4.04",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 297.57,
+"end": 305.89,
+"text": "A new data center gets its grid connection only if it brings new clean power of its own, for the very hours its machines run.",
+"gap_after": 0.64
+},
+{
+"id": "4.05",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 306.53,
+"end": 309.62,
+"text": "Where water is scarce, no cooling by evaporation.",
+"gap_after": 0.43
+},
+{
+"id": "4.06",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 310.05,
+"end": 312.0,
+"text": "And its waste heat warms the town.",
+"gap_after": 0.67
+},
+{
+"id": "4.07",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 312.67,
+"end": 314.51,
+"text": "That's the building from twenty fifty.",
+"gap_after": 0.52
+},
+{
+"id": "4.08",
+"kind": "vo",
+"sec": "4",
+"take": "t19",
+"start": 315.03,
+"end": 319.26,
+"text": "In return, whoever brings clean power moves to the front of the line.",
+"gap_after": 0.77
+},
+{
+"id": "4.09",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 320.03,
+"end": 326.99,
+"text": "Ireland already requires new data centers to cover at least eighty percent of their demand with new Irish renewables.",
+"gap_after": 0.55
+},
+{
+"id": "4.10",
+"kind": "vo",
+"sec": "4",
+"take": "t20",
+"start": 327.54,
+"end": 330.17,
+"text": "No country demands the hourly match yet.",
+"gap_after": 0.84
+},
+{
+"id": "4.11",
+"kind": "vo",
+"sec": "4",
+"take": "t21",
+"start": 331.01,
+"end": 336.99,
+"text": "And for everything else that burns, the same idea, one size larger: a cap on carbon.",
+"gap_after": 0.68
+},
+{
+"id": "4.12",
+"kind": "vo",
+"sec": "4",
+"take": "t21",
+"start": 337.67,
+"end": 340.4,
+"text": "Europe's has roughly halved the emissions it covers.",
+"gap_after": 0.86
+},
+{
+"id": "4.13",
+"kind": "vo",
+"sec": "4",
+"take": "t22",
+"start": 341.26,
+"end": 343.85,
+"text": "A limit says how much, not how.",
+"gap_after": 0.6
+},
+{
+"id": "4.14",
+"kind": "vo",
+"sec": "4",
+"take": "t22",
+"start": 344.45,
+"end": 346.43,
+"text": "Here, honest people disagree.",
+"gap_after": 0.55
+},
+{
+"id": "4.15",
+"kind": "vo",
+"sec": "4",
+"take": "t22",
+"start": 346.98,
+"end": 353.42,
+"text": "The fast, cheap way is sun, wind and batteries, plus data centers that ease off at peak hours.",
+"gap_after": 0.41
+},
+{
+"id": "4.16",
+"kind": "vo",
+"sec": "4",
+"take": "t22",
+"start": 353.83,
+"end": 357.16,
+"text": "But it needs power lines and land, some of it near you.",
+"gap_after": 0.81
+},
+{
+"id": "4.17",
+"kind": "vo",
+"sec": "4",
+"take": "t23",
+"start": 357.97,
+"end": 363.31,
+"text": "Others want power that doesn't depend on the weather: nuclear plants and geothermal heat.",
+"gap_after": 0.58
+},
+{
+"id": "4.18",
+"kind": "vo",
+"sec": "4",
+"take": "t23",
+"start": 363.89,
+"end": 366.18,
+"text": "Steady, but costly and late.",
+"gap_after": 0.57
+},
+{
+"id": "4.19",
+"kind": "vo",
+"sec": "4",
+"take": "t23",
+"start": 366.75,
+"end": 370.24,
+"text": "So if the rule is this clear, why isn't it happening?",
+"gap_after": 1.78
+},
+{
+"id": "5.01",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 372.02,
+"end": 374.73,
+"text": "Because right now, limits are being loosened.",
+"gap_after": 0.47
+},
+{
+"id": "5.02",
+"kind": "vo",
+"sec": "5",
+"take": "t24",
+"start": 375.2,
+"end": 380.26,
+"text": "Even the European Commission wants its carbon cap to reach zero later than planned.",
+"gap_after": 0.81
+},
+{
+"id": "5.03",
+"kind": "vo",
+"sec": "5",
+"take": "t25",
+"start": 381.07,
+"end": 383.08,
+"text": "Nobody in those rooms is a villain.",
+"gap_after": 0.6
+},
+{
+"id": "5.04",
+"kind": "vo",
+"sec": "5",
+"take": "t25",
+"start": 383.68,
+"end": 388.26,
+"text": "Every limit costs speed, and no country wants to lose the race with China.",
+"gap_after": 0.68
+},
+{
+"id": "5.05",
+"kind": "vo",
+"sec": "5",
+"take": "t25",
+"start": 388.94,
+"end": 392.9,
+"text": "Alex Epstein, the author of Fossil Future, makes that case.",
+"gap_after": 1.01
+},
+{
+"id": "5.06",
+"kind": "vo",
+"sec": "5",
+"take": "t26",
+"start": 393.91,
+"end": 396.95,
+"text": "\"Energy is existential for A.I.,\" he says.",
+"card": "Z2",
+"gap_after": 0.46
+},
+{
+"id": "5.07",
+"kind": "vo",
+"sec": "5",
+"take": "t26",
+"start": 397.41,
+"end": 403.53,
+"text": "The right policies, he argues, can let data centers make electricity \"cheaper, not more expensive.\"",
+"card": "Z2",
+"gap_after": 0.62
+},
+{
+"id": "5.08",
+"kind": "vo",
+"sec": "5",
+"take": "t26",
+"start": 404.15,
+"end": 410.32,
+"text": "Some in tech go further: the climate goals are lost anyway, so bet on A.I. instead of limits.",
+"gap_after": 0.98
+},
+{
+"id": "5.09",
+"kind": "vo",
+"sec": "5",
+"take": "t27",
+"start": 411.3,
+"end": 413.54,
+"text": "Cheaper and faster may both come true.",
+"gap_after": 0.47
+},
+{
+"id": "5.10",
+"kind": "vo",
+"sec": "5",
+"take": "t27",
+"start": 414.01,
+"end": 415.55,
+"text": "Neither one is a direction.",
+"gap_after": 0.5
+},
+{
+"id": "5.11",
+"kind": "vo",
+"sec": "5",
+"take": "t27",
+"start": 416.05,
+"end": 419.09,
+"text": "And a limit works whether the bet pays off or not.",
+"gap_after": 0.83
+},
+{
+"id": "5.12",
+"kind": "vo",
+"sec": "5",
+"take": "t28",
+"start": 419.92,
+"end": 423.89,
+"text": "Take an economist known for doubting climate alarm, Richard Tol.",
+"gap_after": 0.5
+},
+{
+"id": "5.13",
+"kind": "vo",
+"sec": "5",
+"take": "t28",
+"start": 424.39,
+"end": 430.88,
+"text": "A recent study he co-wrote, not yet peer-reviewed, finds: \"A.I. development is net polluting.\"",
+"gap_after": 0.53
+},
+{
+"id": "5.14",
+"kind": "vo",
+"sec": "5",
+"take": "t28",
+"start": 431.41,
+"end": 435.07,
+"text": "It calls climate policy \"complementary to A.I. development.\"",
+"gap_after": 0.47
+},
+{
+"id": "5.15",
+"kind": "vo",
+"sec": "5",
+"take": "t28",
+"start": 435.54,
+"end": 437.23,
+"text": "A partner, not a brake.",
+"gap_after": 0.8
+},
+{
+"id": "5.16",
+"kind": "vo",
+"sec": "5",
+"take": "t29",
+"start": 438.03,
+"end": 440.01,
+"text": "Yes, the rule costs.",
+"gap_after": 0.45
+},
+{
+"id": "5.17",
+"kind": "vo",
+"sec": "5",
+"take": "t29",
+"start": 440.46,
+"end": 445.32,
+"text": "Data centers get more expensive, so everyone who uses A.I. pays a share.",
+"gap_after": 0.51
+},
+{
+"id": "5.18",
+"kind": "vo",
+"sec": "5",
+"take": "t29",
+"start": 445.83,
+"end": 454.02,
+"text": "But we already pay for the other direction: governments spend seven hundred twenty-five billion dollars a year making fossil fuels cheaper.",
+"gap_after": 0.62
+},
+{
+"id": "5.19",
+"kind": "vo",
+"sec": "5",
+"take": "t29",
+"start": 454.64,
+"end": 457.78,
+"text": "Of every dollar, eight cents reach the poorest fifth.",
+"gap_after": 0.73
+},
+{
+"id": "5.20",
+"kind": "vo",
+"sec": "5",
+"take": "t29",
+"start": 458.51,
+"end": 460.97,
+"text": "And some people aren't waiting for governments.",
+"gap_after": 1.37
+},
+{
+"id": "6.01",
+"kind": "vo",
+"sec": "6",
+"take": "t30",
+"start": 462.34,
+"end": 463.75,
+"text": "Punjab, Pakistan.",
+"gap_after": 0.58
+},
+{
+"id": "6.02",
+"kind": "vo",
+"sec": "6",
+"take": "t30",
+"start": 464.33,
+"end": 466.95,
+"text": "Karamat Ali grows rice near Muridke.",
+"gap_after": 0.57
+},
+{
+"id": "6.03",
+"kind": "vo",
+"sec": "6",
+"take": "t30",
+"start": 467.52,
+"end": 473.01,
+"text": "To power the pump at his well, he sold a dozen cows and buffaloes, and bought solar panels.",
+"gap_after": 0.84
+},
+{
+"id": "6.04",
+"kind": "vo",
+"sec": "6",
+"take": "t31",
+"start": 473.85,
+"end": 478.25,
+"text": "Around four hundred thousand well pumps in Pakistan have switched to sunlight.",
+"gap_after": 0.5
+},
+{
+"id": "6.05",
+"kind": "vo",
+"sec": "6",
+"take": "t31",
+"start": 478.75,
+"end": 481.47,
+"text": "That is abundance, built from below.",
+"gap_after": 0.55
+},
+{
+"id": "6.06",
+"kind": "vo",
+"sec": "6",
+"take": "t31",
+"start": 482.02,
+"end": 485.7,
+"text": "But sunlight sends no bill, so farmers pump more often.",
+"gap_after": 0.51
+},
+{
+"id": "6.07",
+"kind": "vo",
+"sec": "6",
+"take": "t31",
+"start": 486.21,
+"end": 488.88,
+"text": "Under Punjab, the groundwater is sinking.",
+"gap_after": 0.53
+},
+{
+"id": "6.08",
+"kind": "vo",
+"sec": "6",
+"take": "t31",
+"start": 489.41,
+"end": 492.65,
+"text": "Researchers there now steer water back into the ground.",
+"gap_after": 0.87
+},
+{
+"id": "6.09",
+"kind": "vo",
+"sec": "6",
+"take": "t32",
+"start": 493.52,
+"end": 496.49,
+"text": "Abundant energy is not abundant nature.",
+"gap_after": 0.57
+},
+{
+"id": "6.10",
+"kind": "vo",
+"sec": "6",
+"take": "t32",
+"start": 497.06,
+"end": 499.33,
+"text": "The living world needs limits of its own.",
+"gap_after": 0.61
+},
+{
+"id": "6.11",
+"kind": "vo",
+"sec": "6",
+"take": "t32",
+"start": 499.94,
+"end": 503.24,
+"text": "And after all we've taken from it, can it still come back?",
+"gap_after": 1.78
+},
+{
+"id": "7.01",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 505.02,
+"end": 506.6,
+"text": "Ask the green sea turtle.",
+"gap_after": 0.39
+},
+{
+"id": "7.02",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 506.99,
+"end": 508.59,
+"text": "It was listed as endangered.",
+"gap_after": 0.35
+},
+{
+"id": "7.03",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 508.94,
+"end": 511.47,
+"text": "Today it's listed as \"least concern.\"",
+"gap_after": 0.56
+},
+{
+"id": "7.04",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 512.03,
+"end": 513.33,
+"text": "No machine did that.",
+"gap_after": 0.46
+},
+{
+"id": "7.05",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 513.79,
+"end": 515.66,
+"text": "People guarded the nesting beaches.",
+"gap_after": 0.34
+},
+{
+"id": "7.06",
+"kind": "vo",
+"sec": "7",
+"take": "t33",
+"start": 516.0,
+"end": 517.89,
+"text": "Fishing crews changed their nets.",
+"gap_after": 1.58
+},
+{
+"id": "7.07",
+"kind": "vo",
+"sec": "7",
+"take": "t34",
+"start": 519.47,
+"end": 524.37,
+"text": "That quiet building takes the same thing: decisions, with dates on them.",
+"gap_after": 0.82
+},
+{
+"id": "7.08",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 525.19,
+"end": 528.38,
+"text": "Twenty twenty-seven, the next twelve months.",
+"gap_after": 0.57
+},
+{
+"id": "7.09",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 528.95,
+"end": 533.46,
+"text": "Europe starts grading data centers from A to G, like refrigerators.",
+"gap_after": 0.49
+},
+{
+"id": "7.10",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 533.95,
+"end": 539.11,
+"text": "And in the good version, the first cities write the rule: no clean power, no connection.",
+"gap_after": 0.55
+},
+{
+"id": "7.11",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 539.66,
+"end": 540.46,
+"text": "Twenty thirty.",
+"gap_after": 0.75
+},
+{
+"id": "7.12",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 541.21,
+"end": 544.26,
+"text": "Every new data center brings its own clean power.",
+"gap_after": 0.51
+},
+{
+"id": "7.13",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 544.77,
+"end": 545.82,
+"text": "Twenty thirty-five.",
+"gap_after": 0.78
+},
+{
+"id": "7.14",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 546.6,
+"end": 548.94,
+"text": "The world's emissions have nearly halved.",
+"gap_after": 0.49
+},
+{
+"id": "7.15",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 549.43,
+"end": 550.24,
+"text": "Twenty forty.",
+"gap_after": 0.75
+},
+{
+"id": "7.16",
+"kind": "vo",
+"sec": "7",
+"take": "t35",
+"start": 550.99,
+"end": 552.8,
+"text": "More than two thirds are gone.",
+"gap_after": 0.82
+},
+{
+"id": "7.17",
+"kind": "vo",
+"sec": "7",
+"take": "t36",
+"start": 553.62,
+"end": 554.72,
+"text": "We're not on track.",
+"gap_after": 0.4
+},
+{
+"id": "7.18",
+"kind": "vo",
+"sec": "7",
+"take": "t36",
+"start": 555.12,
+"end": 558.66,
+"text": "Today's policies lead toward almost three degrees of warming.",
+"gap_after": 0.48
+},
+{
+"id": "7.19",
+"kind": "vo",
+"sec": "7",
+"take": "t36",
+"start": 559.14,
+"end": 561.38,
+"text": "Getting on track asks something of you.",
+"gap_after": 0.79
+},
+{
+"id": "7.20",
+"kind": "vo",
+"sec": "7",
+"take": "t37",
+"start": 562.17,
+"end": 566.36,
+"text": "Say yes to the power line and the wind turbine you'd rather not see.",
+"gap_after": 0.52
+},
+{
+"id": "7.21",
+"kind": "vo",
+"sec": "7",
+"take": "t37",
+"start": 566.88,
+"end": 573.64,
+"text": "When a data center comes to your town, ask two questions: where does its power come from, hour by hour?",
+"gap_after": 0.39
+},
+{
+"id": "7.22",
+"kind": "vo",
+"sec": "7",
+"take": "t37",
+"start": 574.03,
+"end": 575.22,
+"text": "And how does it cool?",
+"gap_after": 0.45
+},
+{
+"id": "7.23",
+"kind": "vo",
+"sec": "7",
+"take": "t37",
+"start": 575.67,
+"end": 578.69,
+"text": "That protects your bill, your air and your river.",
+"gap_after": 0.83
+},
+{
+"id": "7.24",
+"kind": "vo",
+"sec": "7",
+"take": "t38",
+"start": 579.52,
+"end": 581.04,
+"text": "It doesn't ask for guilt.",
+"gap_after": 0.42
+},
+{
+"id": "7.25",
+"kind": "vo",
+"sec": "7",
+"take": "t38",
+"start": 581.46,
+"end": 586.52,
+"text": "Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.",
+"gap_after": 0.9
+},
+{
+"id": "C2",
+"kind": "slot",
+"slot_kind": "clip",
+"sec": "7",
+"start": 587.42,
+"end": 598.11,
+"speaker": "Hannah Ritchie",
+"text": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+"gap_after": 1.01
+},
+{
+"id": "7.26",
+"kind": "vo",
+"sec": "7",
+"take": "t39",
+"start": 599.12,
+"end": 601.44,
+"text": "Put the pressure where the permits are signed.",
+"gap_after": 1.4
+},
+{
+"id": "S.01",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 602.84,
+"end": 603.77,
+"text": "Twenty fifty.",
+"gap_after": 0.65
+},
+{
+"id": "S.02",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 604.42,
+"end": 605.64,
+"text": "You step outside again.",
+"gap_after": 0.65
+},
+{
+"id": "S.03",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 606.29,
+"end": 607.15,
+"text": "Clean air.",
+"gap_after": 0.41
+},
+{
+"id": "S.04",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 607.56,
+"end": 608.7,
+"text": "A full river.",
+"gap_after": 0.64
+},
+{
+"id": "S.05",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 609.34,
+"end": 612.34,
+"text": "In the Amazon, the old scars have turned green.",
+"gap_after": 0.58
+},
+{
+"id": "S.06",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 612.92,
+"end": 615.66,
+"text": "Under Punjab, the groundwater is coming back.",
+"gap_after": 0.5
+},
+{
+"id": "S.07",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 616.16,
+"end": 622.98,
+"text": "And the buildings that answer a whole planet's questions run on sun, on wind, on the heat of the Earth itself.",
+"gap_after": 0.77
+},
+{
+"id": "S.08",
+"kind": "vo",
+"sec": "S",
+"take": "t40",
+"start": 623.75,
+"end": 625.07,
+"text": "People want one in their town.",
+"gap_after": 0.81
+},
+{
+"id": "S.09",
+"kind": "vo",
+"sec": "S",
+"take": "t41",
+"start": 625.88,
+"end": 629.44,
+"text": "Now you know what that long, quiet building stands on.",
+"gap_after": 0.59
+},
+{
+"id": "S.10",
+"kind": "vo",
+"sec": "S",
+"take": "t41",
+"start": 630.03,
+"end": 632.38,
+"text": "A question, asked at a town meeting.",
+"gap_after": 0.55
+},
+{
+"id": "S.11",
+"kind": "vo",
+"sec": "S",
+"take": "t41",
+"start": 632.93,
+"end": 635.73,
+"text": "A rule, written before the machines arrived.",
+"gap_after": 0.47
+},
+{
+"id": "S.12",
+"kind": "vo",
+"sec": "S",
+"take": "t41",
+"start": 636.2,
+"end": 638.38,
+"text": "A power line somebody said yes to.",
+"gap_after": 0.82
+},
+{
+"id": "S.13",
+"kind": "vo",
+"sec": "S",
+"take": "t42",
+"start": 639.2,
+"end": 641.81,
+"text": "A.I. won't decide what happens to the Earth.",
+"gap_after": 0.37
+},
+{
+"id": "S.14",
+"kind": "vo",
+"sec": "S",
+"take": "t42",
+"start": 642.18,
+"end": 643.77,
+"text": "It will decide how fast.",
+"gap_after": 0.57
+},
+{
+"id": "S.15",
+"kind": "vo",
+"sec": "S",
+"take": "t42",
+"start": 644.34,
+"end": 645.79,
+"text": "The direction is ours.",
+"gap_after": 0.34
+},
+{
+"id": "S.16",
+"kind": "vo",
+"sec": "S",
+"take": "t42",
+"start": 646.13,
+"end": 647.1,
+"text": "Set it first.",
+"gap_after": 0.82
+},
+{
+"id": "S.17",
+"kind": "vo",
+"sec": "S",
+"take": "t43",
+"start": 647.92,
+"end": 653.2,
+"text": "This channel exists so that superintelligence goes well for everybody, on a living Earth.",
+"gap_after": 0.63
+},
+{
+"id": "S.18",
+"kind": "vo",
+"sec": "S",
+"take": "t43",
+"start": 653.83,
+"end": 654.49,
+"text": "Want that too?",
+"gap_after": 0.47
+},
+{
+"id": "S.19",
+"kind": "vo",
+"sec": "S",
+"take": "t43",
+"start": 654.96,
+"end": 655.76,
+"text": "Then subscribe.",
+"gap_after": 0.81
+},
+{
+"id": "S.20",
+"kind": "vo",
+"sec": "S",
+"take": "t44",
+"start": 656.57,
+"end": 658.57,
+"text": "Want to learn how films like this are made?",
+"gap_after": 0.55
+},
+{
+"id": "S.21",
+"kind": "vo",
+"sec": "S",
+"take": "t44",
+"start": 659.12,
+"end": 660.56,
+"text": "I will share my knowledge soon.",
+"gap_after": 0.4
+},
+{
+"id": "S.22",
+"kind": "vo",
+"sec": "S",
+"take": "t44",
+"start": 660.96,
+"end": 662.82,
+"text": "The waitlist is in the pinned comment.",
+"gap_after": 0.84
+},
+{
+"id": "S.23",
+"kind": "vo",
+"sec": "S",
+"take": "t45",
+"start": 663.66,
+"end": 668.49,
+"text": "And on a beach somebody guarded, a green turtle comes ashore to nest.",
+"gap_after": 1.0
+},
+{
+"id": "END",
+"kind": "end_screen",
+"sec": "S",
+"start": 669.49,
+"end": 684.49,
+"text": "",
+"gap_after": 0.0
+}
+],
+"words": [
+{
+"w": "This",
+"s": 0.73,
+"e": 0.97,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "is",
+"s": 0.97,
+"e": 1.11,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "the",
+"s": 1.11,
+"e": 1.27,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "Earth",
+"s": 1.27,
+"e": 1.62,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "in",
+"s": 1.66,
+"e": 1.8,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "twenty",
+"s": 1.8,
+"e": 2.09,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "fifty.",
+"s": 2.09,
+"e": 2.65,
+"sec": "t00",
+"line": "H.01"
+},
+{
+"w": "If",
+"s": 3.46,
+"e": 3.75,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "we",
+"s": 3.75,
+"e": 3.86,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "get",
+"s": 3.86,
+"e": 4.09,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "A.I.",
+"s": 4.13,
+"e": 4.48,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "right.",
+"s": 4.48,
+"e": 4.92,
+"sec": "t00",
+"line": "H.02"
+},
+{
+"w": "You",
+"s": 5.76,
+"e": 5.84,
+"sec": "t01",
+"line": "H.03"
+},
+{
+"w": "step",
+"s": 5.84,
+"e": 6.14,
+"sec": "t01",
+"line": "H.03"
+},
+{
+"w": "outside.",
+"s": 6.14,
+"e": 6.79,
+"sec": "t01",
+"line": "H.03"
+},
+{
+"w": "Clean",
+"s": 7.38,
+"e": 7.81,
+"sec": "t01",
+"line": "H.04"
+},
+{
+"w": "air.",
+"s": 7.81,
+"e": 8.3,
+"sec": "t01",
+"line": "H.04"
+},
+{
+"w": "A",
+"s": 8.75,
+"e": 8.795,
+"sec": "t01",
+"line": "H.05"
+},
+{
+"w": "full",
+"s": 8.8,
+"e": 9.41,
+"sec": "t01",
+"line": "H.05"
+},
+{
+"w": "river.",
+"s": 9.41,
+"e": 9.92,
+"sec": "t01",
+"line": "H.05"
+},
+{
+"w": "And",
+"s": 10.49,
+"e": 10.62,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "that",
+"s": 10.62,
+"e": 10.79,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "long,",
+"s": 10.79,
+"e": 11.43,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "quiet",
+"s": 11.43,
+"e": 11.98,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "building",
+"s": 11.98,
+"e": 12.52,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "by",
+"s": 12.52,
+"e": 12.68,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "the",
+"s": 12.68,
+"e": 12.75,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "highway",
+"s": 12.75,
+"e": 13.43,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "is",
+"s": 13.55,
+"e": 13.69,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "an",
+"s": 13.69,
+"e": 13.83,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "A.I.",
+"s": 13.92,
+"e": 14.32,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "data",
+"s": 14.32,
+"e": 14.69,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "center.",
+"s": 14.69,
+"e": 15.2,
+"sec": "t01",
+"line": "H.06"
+},
+{
+"w": "It",
+"s": 15.56,
+"e": 15.7,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "never",
+"s": 15.7,
+"e": 16.2,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "took",
+"s": 16.2,
+"e": 16.41,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "a",
+"s": 16.41,
+"e": 16.47,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "drop",
+"s": 16.47,
+"e": 16.76,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "from",
+"s": 16.83,
+"e": 17.06,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "your",
+"s": 17.06,
+"e": 17.21,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "river.",
+"s": 17.21,
+"e": 17.65,
+"sec": "t01",
+"line": "H.07"
+},
+{
+"w": "In",
+"s": 18.07,
+"e": 18.18,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "winter,",
+"s": 18.18,
+"e": 18.74,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "its",
+"s": 18.92,
+"e": 19.1,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "waste",
+"s": 19.1,
+"e": 19.53,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "heat",
+"s": 19.53,
+"e": 19.81,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "warms",
+"s": 19.81,
+"e": 20.23,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "your",
+"s": 20.23,
+"e": 20.38,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "home.",
+"s": 20.38,
+"e": 20.77,
+"sec": "t01",
+"line": "H.08"
+},
+{
+"w": "Today,",
+"s": 21.59,
+"e": 22.14,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "people",
+"s": 22.33,
+"e": 22.6,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "fight",
+"s": 22.6,
+"e": 23.08,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "to",
+"s": 23.19,
+"e": 23.26,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "keep",
+"s": 23.26,
+"e": 23.49,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "that",
+"s": 23.54,
+"e": 23.66,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "same",
+"s": 23.72,
+"e": 24.19,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "building",
+"s": 24.19,
+"e": 24.6,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "out",
+"s": 24.6,
+"e": 24.77,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "of",
+"s": 24.77,
+"e": 24.88,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "their",
+"s": 24.88,
+"e": 25.01,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "towns.",
+"s": 25.01,
+"e": 25.64,
+"sec": "t02",
+"line": "H.09"
+},
+{
+"w": "Some",
+"s": 26.12,
+"e": 26.45,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "are",
+"s": 26.45,
+"e": 26.64,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "sure",
+"s": 26.64,
+"e": 27.25,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "A.I.",
+"s": 27.31,
+"e": 27.71,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "will",
+"s": 27.71,
+"e": 27.95,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "heal",
+"s": 27.95,
+"e": 28.4,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "this",
+"s": 28.4,
+"e": 28.59,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "planet.",
+"s": 28.67,
+"e": 29.06,
+"sec": "t02",
+"line": "H.10"
+},
+{
+"w": "Others",
+"s": 29.5,
+"e": 29.97,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "are",
+"s": 29.97,
+"e": 30.09,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "just",
+"s": 30.09,
+"e": 30.54,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "as",
+"s": 30.54,
+"e": 30.62,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "sure",
+"s": 30.62,
+"e": 31.05,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "it",
+"s": 31.05,
+"e": 31.17,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "is",
+"s": 31.17,
+"e": 31.32,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "eating",
+"s": 31.46,
+"e": 31.81,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "it.",
+"s": 31.81,
+"e": 32.0,
+"sec": "t02",
+"line": "H.11"
+},
+{
+"w": "So",
+"s": 32.47,
+"e": 32.76,
+"sec": "t02",
+"line": "H.12"
+},
+{
+"w": "who",
+"s": 33.01,
+"e": 33.24,
+"sec": "t02",
+"line": "H.12"
+},
+{
+"w": "is",
+"s": 33.24,
+"e": 33.35,
+"sec": "t02",
+"line": "H.12"
+},
+{
+"w": "right?",
+"s": 33.35,
+"e": 33.72,
+"sec": "t02",
+"line": "H.12"
+},
+{
+"w": "In",
+"s": 34.58,
+"e": 34.68,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "America,",
+"s": 34.68,
+"e": 35.33,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "a",
+"s": 35.61,
+"e": 35.71,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "new",
+"s": 35.71,
+"e": 36.02,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "A.I.",
+"s": 36.06,
+"e": 36.41,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "data",
+"s": 36.41,
+"e": 36.76,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "center",
+"s": 36.76,
+"e": 37.14,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "down",
+"s": 37.14,
+"e": 37.4,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "the",
+"s": 37.4,
+"e": 37.47,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "road",
+"s": 37.47,
+"e": 37.91,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "is",
+"s": 37.91,
+"e": 38.09,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "now",
+"s": 38.09,
+"e": 38.3,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "less",
+"s": 38.3,
+"e": 38.74,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "welcome",
+"s": 38.74,
+"e": 39.28,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "than",
+"s": 39.28,
+"e": 39.47,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "a",
+"s": 39.47,
+"e": 39.495,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "nuclear",
+"s": 39.5,
+"e": 40.01,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "power",
+"s": 40.01,
+"e": 40.39,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "plant.",
+"s": 40.39,
+"e": 40.81,
+"sec": "t03",
+"line": "H.13"
+},
+{
+"w": "And",
+"s": 41.31,
+"e": 41.44,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "yet",
+"s": 41.44,
+"e": 41.65,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "each",
+"s": 41.88,
+"e": 42.16,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "camp",
+"s": 42.22,
+"e": 42.54,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "holds",
+"s": 42.54,
+"e": 42.9,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "a",
+"s": 42.9,
+"e": 42.935,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "fact",
+"s": 42.94,
+"e": 43.41,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "it",
+"s": 43.41,
+"e": 43.5,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "loves.",
+"s": 43.5,
+"e": 44.07,
+"sec": "t03",
+"line": "H.14"
+},
+{
+"w": "Both",
+"s": 44.52,
+"e": 44.78,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "come",
+"s": 44.84,
+"e": 45.03,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "from",
+"s": 45.03,
+"e": 45.23,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "the",
+"s": 45.23,
+"e": 45.29,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "same",
+"s": 45.29,
+"e": 45.62,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "year.",
+"s": 45.62,
+"e": 45.95,
+"sec": "t03",
+"line": "H.15"
+},
+{
+"w": "Renewables",
+"s": 46.48,
+"e": 47.18,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "made",
+"s": 47.18,
+"e": 47.41,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "more",
+"s": 47.41,
+"e": 47.8,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "of",
+"s": 47.8,
+"e": 47.89,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "the",
+"s": 47.92,
+"e": 47.965,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "world's",
+"s": 47.97,
+"e": 48.33,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "electricity",
+"s": 48.33,
+"e": 49.05,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "than",
+"s": 49.05,
+"e": 49.23,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "coal,",
+"s": 49.23,
+"e": 49.73,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "for",
+"s": 49.91,
+"e": 49.97,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "the",
+"s": 49.97,
+"e": 50.04,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "first",
+"s": 50.04,
+"e": 50.47,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "time",
+"s": 50.53,
+"e": 50.84,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "in",
+"s": 50.84,
+"e": 50.96,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "a",
+"s": 50.96,
+"e": 50.985,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "century.",
+"s": 50.99,
+"e": 51.7,
+"sec": "t03",
+"line": "H.16"
+},
+{
+"w": "And",
+"s": 52.06,
+"e": 52.27,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "data",
+"s": 52.31,
+"e": 52.58,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "centers",
+"s": 52.58,
+"e": 53.12,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "drew",
+"s": 53.16,
+"e": 53.39,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "more",
+"s": 53.39,
+"e": 53.72,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "power",
+"s": 53.72,
+"e": 54.11,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "than",
+"s": 54.11,
+"e": 54.32,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "ever.",
+"s": 54.4,
+"e": 54.68,
+"sec": "t03",
+"line": "H.17"
+},
+{
+"w": "Both",
+"s": 55.23,
+"e": 55.5,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "are",
+"s": 55.5,
+"e": 55.535,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "true.",
+"s": 55.54,
+"e": 55.95,
+"sec": "t03",
+"line": "H.18"
+},
+{
+"w": "So",
+"s": 56.38,
+"e": 56.72,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "something",
+"s": 56.79,
+"e": 57.21,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "else",
+"s": 57.21,
+"e": 57.43,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "decides",
+"s": 57.5,
+"e": 57.96,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "which",
+"s": 57.96,
+"e": 58.27,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "Earth",
+"s": 58.27,
+"e": 58.58,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "you",
+"s": 58.63,
+"e": 58.81,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "get.",
+"s": 58.85,
+"e": 59.12,
+"sec": "t03",
+"line": "H.19"
+},
+{
+"w": "Picture",
+"s": 59.94,
+"e": 60.37,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "an",
+"s": 60.37,
+"e": 60.51,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "old",
+"s": 60.51,
+"e": 60.92,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "balance",
+"s": 60.92,
+"e": 61.46,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "scale.",
+"s": 61.46,
+"e": 61.91,
+"sec": "t04",
+"line": "1.01"
+},
+{
+"w": "One",
+"s": 62.42,
+"e": 62.67,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "pan",
+"s": 62.67,
+"e": 63.04,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "holds",
+"s": 63.04,
+"e": 63.39,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "everything",
+"s": 63.52,
+"e": 64.09,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "A.I.",
+"s": 64.14,
+"e": 64.46,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "takes",
+"s": 64.46,
+"e": 64.87,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "from",
+"s": 64.87,
+"e": 65.06,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "the",
+"s": 65.06,
+"e": 65.21,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "Earth.",
+"s": 65.21,
+"e": 65.45,
+"sec": "t04",
+"line": "1.02"
+},
+{
+"w": "The",
+"s": 66.08,
+"e": 66.21,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "other,",
+"s": 66.21,
+"e": 66.62,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "everything",
+"s": 66.94,
+"e": 67.39,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "it",
+"s": 67.39,
+"e": 67.49,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "gives",
+"s": 67.54,
+"e": 67.73,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "back.",
+"s": 67.82,
+"e": 68.23,
+"sec": "t04",
+"line": "1.03"
+},
+{
+"w": "Start",
+"s": 69.03,
+"e": 69.47,
+"sec": "t05",
+"line": "1.04"
+},
+{
+"w": "in",
+"s": 69.52,
+"e": 69.66,
+"sec": "t05",
+"line": "1.04"
+},
+{
+"w": "Louisiana.",
+"s": 69.66,
+"e": 70.34,
+"sec": "t05",
+"line": "1.04"
+},
+{
+"w": "For",
+"s": 70.92,
+"e": 71.07,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "a",
+"s": 71.07,
+"e": 71.095,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "single",
+"s": 71.1,
+"e": 71.6,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "data",
+"s": 71.6,
+"e": 71.84,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "center",
+"s": 71.84,
+"e": 72.22,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "there,",
+"s": 72.22,
+"e": 72.6,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "Fortune",
+"s": 72.87,
+"e": 73.2,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "reports,",
+"s": 73.2,
+"e": 73.72,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "the",
+"s": 74.13,
+"e": 74.175,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "plan",
+"s": 74.18,
+"e": 74.49,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "includes",
+"s": 74.49,
+"e": 75.02,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "ten",
+"s": 75.15,
+"e": 75.4,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "new",
+"s": 75.4,
+"e": 75.77,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "gas",
+"s": 75.77,
+"e": 76.15,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "power",
+"s": 76.22,
+"e": 76.46,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "plants.",
+"s": 76.46,
+"e": 76.98,
+"sec": "t05",
+"line": "1.05"
+},
+{
+"w": "Each",
+"s": 77.46,
+"e": 77.77,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "is",
+"s": 77.77,
+"e": 77.97,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "built",
+"s": 77.97,
+"e": 78.23,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "to",
+"s": 78.32,
+"e": 78.39,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "burn",
+"s": 78.39,
+"e": 78.82,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "for",
+"s": 78.82,
+"e": 78.97,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "decades.",
+"s": 78.97,
+"e": 79.81,
+"sec": "t05",
+"line": "1.06"
+},
+{
+"w": "The",
+"s": 80.36,
+"e": 80.42,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "campaigner",
+"s": 80.42,
+"e": 81.01,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "Erin",
+"s": 81.01,
+"e": 81.45,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "Brockovich",
+"s": 81.45,
+"e": 82.12,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "hears",
+"s": 82.12,
+"e": 82.49,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "from",
+"s": 82.49,
+"e": 82.67,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "towns",
+"s": 82.67,
+"e": 83.02,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "like",
+"s": 83.02,
+"e": 83.21,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "that.",
+"s": 83.28,
+"e": 83.54,
+"sec": "t05",
+"line": "1.07"
+},
+{
+"w": "She",
+"s": 84.0,
+"e": 84.16,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "isn't",
+"s": 84.16,
+"e": 84.4,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "against",
+"s": 84.4,
+"e": 84.85,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "data",
+"s": 84.93,
+"e": 85.17,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "centers",
+"s": 85.17,
+"e": 85.62,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "as",
+"s": 85.62,
+"e": 85.7,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "such.",
+"s": 85.7,
+"e": 86.24,
+"sec": "t05",
+"line": "1.08"
+},
+{
+"w": "She's",
+"s": 86.7,
+"e": 86.88,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "against",
+"s": 86.88,
+"e": 87.3,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "secret",
+"s": 87.34,
+"e": 87.88,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "deals,",
+"s": 87.95,
+"e": 88.53,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "signed",
+"s": 88.67,
+"e": 89.08,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "before",
+"s": 89.08,
+"e": 89.49,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "the",
+"s": 89.49,
+"e": 89.57,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "neighbors",
+"s": 89.57,
+"e": 89.98,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "can",
+"s": 89.98,
+"e": 90.13,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "ask",
+"s": 90.13,
+"e": 90.37,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "a",
+"s": 90.37,
+"e": 90.415,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "question.",
+"s": 90.42,
+"e": 91.01,
+"sec": "t05",
+"line": "1.09"
+},
+{
+"w": "Now",
+"s": 106.96,
+"e": 107.22,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "multiply",
+"s": 107.22,
+"e": 107.97,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "that",
+"s": 107.97,
+"e": 108.27,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "town.",
+"s": 108.4,
+"e": 108.75,
+"sec": "t06",
+"line": "1.10"
+},
+{
+"w": "By",
+"s": 109.23,
+"e": 109.34,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "twenty",
+"s": 109.34,
+"e": 109.68,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "thirty,",
+"s": 109.68,
+"e": 110.4,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "data",
+"s": 110.4,
+"e": 110.68,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "centers",
+"s": 110.68,
+"e": 111.16,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "are",
+"s": 111.16,
+"e": 111.35,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "on",
+"s": 111.35,
+"e": 111.46,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "course",
+"s": 111.46,
+"e": 111.82,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "to",
+"s": 111.87,
+"e": 111.95,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "use",
+"s": 111.95,
+"e": 112.25,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "as",
+"s": 112.38,
+"e": 112.63,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "much",
+"s": 112.63,
+"e": 112.88,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "electricity",
+"s": 112.88,
+"e": 113.59,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "as",
+"s": 113.66,
+"e": 113.85,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "all",
+"s": 114.0,
+"e": 114.25,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "of",
+"s": 114.25,
+"e": 114.35,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "Japan",
+"s": 114.35,
+"e": 114.92,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "does",
+"s": 114.92,
+"e": 115.13,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "today.",
+"s": 115.19,
+"e": 115.54,
+"sec": "t06",
+"line": "1.11"
+},
+{
+"w": "Most",
+"s": 116.23,
+"e": 116.48,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "of",
+"s": 116.48,
+"e": 116.59,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "their",
+"s": 116.59,
+"e": 116.71,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "power",
+"s": 116.71,
+"e": 117.14,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "still",
+"s": 117.14,
+"e": 117.6,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "comes",
+"s": 117.6,
+"e": 117.9,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "from",
+"s": 117.9,
+"e": 118.07,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "coal",
+"s": 118.07,
+"e": 118.4,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "and",
+"s": 118.4,
+"e": 118.53,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "gas.",
+"s": 118.53,
+"e": 119.02,
+"sec": "t06",
+"line": "1.12"
+},
+{
+"w": "And",
+"s": 119.44,
+"e": 119.55,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "about",
+"s": 119.55,
+"e": 119.76,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "a",
+"s": 119.76,
+"e": 119.805,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "third",
+"s": 119.81,
+"e": 120.29,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "of",
+"s": 120.29,
+"e": 120.43,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "A.I.'s",
+"s": 120.43,
+"e": 120.86,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "computing",
+"s": 120.9,
+"e": 121.37,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "capacity",
+"s": 121.37,
+"e": 122.01,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "stands",
+"s": 122.01,
+"e": 122.46,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "where",
+"s": 122.46,
+"e": 122.61,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "water",
+"s": 122.61,
+"e": 123.07,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "is",
+"s": 123.07,
+"e": 123.21,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "already",
+"s": 123.35,
+"e": 123.75,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "scarce.",
+"s": 123.75,
+"e": 124.38,
+"sec": "t06",
+"line": "1.13"
+},
+{
+"w": "Put",
+"s": 124.84,
+"e": 125.01,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "that",
+"s": 125.01,
+"e": 125.33,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "on",
+"s": 125.33,
+"e": 125.46,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "the",
+"s": 125.46,
+"e": 125.54,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "scale.",
+"s": 125.54,
+"e": 125.98,
+"sec": "t06",
+"line": "1.14"
+},
+{
+"w": "It",
+"s": 126.43,
+"e": 126.52,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "drops.",
+"s": 126.62,
+"e": 127.18,
+"sec": "t06",
+"line": "1.15"
+},
+{
+"w": "The",
+"s": 127.97,
+"e": 128.13,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "industry's",
+"s": 128.13,
+"e": 128.67,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "answer",
+"s": 128.67,
+"e": 129.26,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "is",
+"s": 129.33,
+"e": 129.59,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "efficiency,",
+"s": 129.66,
+"e": 130.42,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "and",
+"s": 130.8,
+"e": 130.93,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "it's",
+"s": 130.93,
+"e": 131.09,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "real.",
+"s": 131.09,
+"e": 131.46,
+"sec": "t07",
+"line": "1.16"
+},
+{
+"w": "Google",
+"s": 132.0,
+"e": 132.29,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "says",
+"s": 132.29,
+"e": 132.67,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "a",
+"s": 132.67,
+"e": 132.73,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "question",
+"s": 132.73,
+"e": 133.25,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "to",
+"s": 133.25,
+"e": 133.41,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "its",
+"s": 133.41,
+"e": 133.56,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "A.I.",
+"s": 133.63,
+"e": 134.09,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "became",
+"s": 134.09,
+"e": 134.48,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "thirty-three",
+"s": 134.48,
+"e": 135.36,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "times",
+"s": 135.36,
+"e": 135.78,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "more",
+"s": 135.78,
+"e": 136.11,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "efficient",
+"s": 136.11,
+"e": 136.6,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "in",
+"s": 136.66,
+"e": 136.74,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "a",
+"s": 136.74,
+"e": 136.775,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "single",
+"s": 136.78,
+"e": 137.32,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "year.",
+"s": 137.32,
+"e": 137.59,
+"sec": "t07",
+"line": "1.17"
+},
+{
+"w": "Yet",
+"s": 138.23,
+"e": 138.52,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "in",
+"s": 138.63,
+"e": 138.74,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "one",
+"s": 138.74,
+"e": 139.12,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "year,",
+"s": 139.12,
+"e": 139.6,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "Google's",
+"s": 139.84,
+"e": 140.22,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "total",
+"s": 140.29,
+"e": 140.7,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "electricity",
+"s": 140.7,
+"e": 141.35,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "use",
+"s": 141.35,
+"e": 141.7,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "rose",
+"s": 141.7,
+"e": 142.05,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "by",
+"s": 142.12,
+"e": 142.22,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "more",
+"s": 142.22,
+"e": 142.57,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "than",
+"s": 142.57,
+"e": 142.72,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "a",
+"s": 142.72,
+"e": 142.755,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "third.",
+"s": 142.76,
+"e": 143.33,
+"sec": "t07",
+"line": "1.18"
+},
+{
+"w": "The",
+"s": 143.82,
+"e": 143.88,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "build-out,",
+"s": 143.88,
+"e": 144.59,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "the",
+"s": 144.73,
+"e": 144.775,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "company's",
+"s": 144.78,
+"e": 145.28,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "own",
+"s": 145.32,
+"e": 145.5,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "report",
+"s": 145.5,
+"e": 145.91,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "admits,",
+"s": 145.91,
+"e": 146.29,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "is",
+"s": 146.64,
+"e": 146.76,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "growing",
+"s": 146.76,
+"e": 147.06,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "faster",
+"s": 147.06,
+"e": 147.7,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "than",
+"s": 147.7,
+"e": 147.88,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "the",
+"s": 147.88,
+"e": 147.96,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "grid",
+"s": 147.96,
+"e": 148.3,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "gets",
+"s": 148.36,
+"e": 148.57,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "clean.",
+"s": 148.57,
+"e": 149.1,
+"sec": "t07",
+"line": "1.19"
+},
+{
+"w": "So",
+"s": 149.47,
+"e": 149.82,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "efficiency",
+"s": 149.89,
+"e": 150.52,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "alone",
+"s": 150.52,
+"e": 150.98,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "won't",
+"s": 150.98,
+"e": 151.36,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "lift",
+"s": 151.36,
+"e": 151.62,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "that",
+"s": 151.69,
+"e": 151.83,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "pan.",
+"s": 151.93,
+"e": 152.27,
+"sec": "t07",
+"line": "1.20"
+},
+{
+"w": "Is",
+"s": 152.79,
+"e": 152.9,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "that",
+"s": 152.9,
+"e": 153.06,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "the",
+"s": 153.06,
+"e": 153.14,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "verdict?",
+"s": 153.14,
+"e": 153.73,
+"sec": "t07",
+"line": "1.21"
+},
+{
+"w": "Not",
+"s": 155.1,
+"e": 155.32,
+"sec": "t08",
+"line": "2.01"
+},
+{
+"w": "yet.",
+"s": 155.32,
+"e": 155.74,
+"sec": "t08",
+"line": "2.01"
+},
+{
+"w": "All",
+"s": 156.29,
+"e": 156.46,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "of",
+"s": 156.46,
+"e": 156.56,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "Japan",
+"s": 156.56,
+"e": 157.01,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "is",
+"s": 157.01,
+"e": 157.17,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "only",
+"s": 157.24,
+"e": 157.53,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "about",
+"s": 157.53,
+"e": 157.82,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "three",
+"s": 157.89,
+"e": 158.27,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "percent",
+"s": 158.27,
+"e": 158.88,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "of",
+"s": 158.88,
+"e": 158.99,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "the",
+"s": 158.99,
+"e": 159.07,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "world's",
+"s": 159.07,
+"e": 159.45,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "electricity.",
+"s": 159.45,
+"e": 160.29,
+"sec": "t08",
+"line": "2.02"
+},
+{
+"w": "And",
+"s": 160.87,
+"e": 160.96,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "the",
+"s": 160.96,
+"e": 161.07,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "other",
+"s": 161.07,
+"e": 161.23,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "pan",
+"s": 161.23,
+"e": 161.57,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "isn't",
+"s": 161.71,
+"e": 162.02,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "empty.",
+"s": 162.02,
+"e": 162.56,
+"sec": "t08",
+"line": "2.03"
+},
+{
+"w": "In",
+"s": 163.41,
+"e": 163.53,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "India,",
+"s": 163.53,
+"e": 164.13,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "tens",
+"s": 164.33,
+"e": 164.72,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "of",
+"s": 164.72,
+"e": 164.86,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "millions",
+"s": 164.86,
+"e": 165.46,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "of",
+"s": 165.46,
+"e": 165.52,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "farmers",
+"s": 165.52,
+"e": 166.1,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "got",
+"s": 166.16,
+"e": 166.3,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "an",
+"s": 166.3,
+"e": 166.42,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "A.I.",
+"s": 166.52,
+"e": 166.85,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "monsoon",
+"s": 166.85,
+"e": 167.47,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "forecast",
+"s": 167.47,
+"e": 168.05,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "by",
+"s": 168.16,
+"e": 168.26,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "text",
+"s": 168.26,
+"e": 168.74,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "message.",
+"s": 168.74,
+"e": 169.18,
+"sec": "t09",
+"line": "2.04"
+},
+{
+"w": "For",
+"s": 169.75,
+"e": 169.94,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "a",
+"s": 169.94,
+"e": 169.965,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "farmer,",
+"s": 169.97,
+"e": 170.7,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "that",
+"s": 170.7,
+"e": 170.87,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "can",
+"s": 170.94,
+"e": 171.06,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "decide",
+"s": 171.06,
+"e": 171.55,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "the",
+"s": 171.55,
+"e": 171.65,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "year.",
+"s": 171.65,
+"e": 172.14,
+"sec": "t09",
+"line": "2.05"
+},
+{
+"w": "And",
+"s": 173.0,
+"e": 173.17,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "A.I.",
+"s": 173.27,
+"e": 173.6,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "money",
+"s": 173.6,
+"e": 173.97,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "now",
+"s": 173.97,
+"e": 174.28,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "pays",
+"s": 174.28,
+"e": 174.64,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "for",
+"s": 174.64,
+"e": 174.74,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "clean",
+"s": 174.74,
+"e": 175.21,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "power",
+"s": 175.21,
+"e": 175.6,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "around",
+"s": 175.6,
+"e": 176.16,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "the",
+"s": 176.16,
+"e": 176.22,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "clock.",
+"s": 176.22,
+"e": 176.67,
+"sec": "t10",
+"line": "2.06"
+},
+{
+"w": "A",
+"s": 177.21,
+"e": 177.28,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "new",
+"s": 177.28,
+"e": 177.51,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "geothermal",
+"s": 177.51,
+"e": 178.23,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "plant",
+"s": 178.23,
+"e": 178.63,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "has",
+"s": 178.63,
+"e": 178.78,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "begun",
+"s": 178.78,
+"e": 179.14,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "delivering,",
+"s": 179.14,
+"e": 179.92,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "its",
+"s": 179.92,
+"e": 180.06,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "builder",
+"s": 180.13,
+"e": 180.36,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "says,",
+"s": 180.36,
+"e": 180.76,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "and",
+"s": 181.17,
+"e": 181.38,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "Google",
+"s": 181.38,
+"e": 181.86,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "has",
+"s": 181.86,
+"e": 181.98,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "signed",
+"s": 181.98,
+"e": 182.34,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "up",
+"s": 182.34,
+"e": 182.46,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "to",
+"s": 182.56,
+"e": 182.63,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "buy",
+"s": 182.63,
+"e": 182.88,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "much",
+"s": 182.88,
+"e": 183.34,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "more.",
+"s": 183.34,
+"e": 183.62,
+"sec": "t10",
+"line": "2.07"
+},
+{
+"w": "The",
+"s": 184.21,
+"e": 184.31,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "energy",
+"s": 184.31,
+"e": 184.67,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "analyst",
+"s": 184.67,
+"e": 185.18,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "Michael",
+"s": 185.18,
+"e": 185.58,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "Liebreich",
+"s": 185.58,
+"e": 186.22,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "watched",
+"s": 186.29,
+"e": 186.66,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "a",
+"s": 186.66,
+"e": 186.705,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "whole",
+"s": 186.71,
+"e": 187.22,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "industry",
+"s": 187.22,
+"e": 187.82,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "wake",
+"s": 187.82,
+"e": 188.22,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "up.",
+"s": 188.22,
+"e": 188.53,
+"sec": "t10",
+"line": "2.08"
+},
+{
+"w": "\"This",
+"s": 189.5,
+"e": 189.82,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "year,\"",
+"s": 189.82,
+"e": 190.22,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "he",
+"s": 190.47,
+"e": 190.53,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "wrote,",
+"s": 190.53,
+"e": 190.88,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "\"will",
+"s": 191.24,
+"e": 191.45,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "go",
+"s": 191.45,
+"e": 191.67,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "down",
+"s": 191.67,
+"e": 191.92,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "in",
+"s": 191.92,
+"e": 192.03,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "history",
+"s": 192.03,
+"e": 192.68,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "as",
+"s": 192.76,
+"e": 192.94,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "the",
+"s": 192.94,
+"e": 193.06,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "year",
+"s": 193.06,
+"e": 193.45,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "the",
+"s": 193.45,
+"e": 193.63,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "energy",
+"s": 193.73,
+"e": 194.1,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "sector",
+"s": 194.1,
+"e": 194.61,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "woke",
+"s": 194.61,
+"e": 195.04,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "up",
+"s": 195.04,
+"e": 195.25,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "to",
+"s": 195.25,
+"e": 195.5,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "A.I.\"",
+"s": 195.5,
+"e": 195.97,
+"sec": "t11",
+"line": "2.09"
+},
+{
+"w": "But",
+"s": 196.97,
+"e": 197.16,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "awake",
+"s": 197.3,
+"e": 197.91,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "is",
+"s": 197.91,
+"e": 198.18,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "not",
+"s": 198.18,
+"e": 198.5,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "a",
+"s": 198.5,
+"e": 198.535,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "direction.",
+"s": 198.54,
+"e": 199.18,
+"sec": "t12",
+"line": "2.10"
+},
+{
+"w": "On",
+"s": 199.83,
+"e": 199.94,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "the",
+"s": 199.94,
+"e": 200.0,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "broad",
+"s": 200.0,
+"e": 200.35,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "savings",
+"s": 200.35,
+"e": 200.92,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "A.I.",
+"s": 200.92,
+"e": 201.26,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "could",
+"s": 201.26,
+"e": 201.49,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "bring,",
+"s": 201.49,
+"e": 201.92,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "the",
+"s": 202.19,
+"e": 202.32,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "International",
+"s": 202.32,
+"e": 203.04,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "Energy",
+"s": 203.04,
+"e": 203.44,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "Agency",
+"s": 203.44,
+"e": 204.02,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "finds",
+"s": 204.02,
+"e": 204.39,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "the",
+"s": 204.43,
+"e": 204.475,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "policies",
+"s": 204.48,
+"e": 205.15,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "\"still",
+"s": 205.3,
+"e": 205.74,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "lacking.\"",
+"s": 205.74,
+"e": 206.37,
+"sec": "t12",
+"line": "2.11"
+},
+{
+"w": "So",
+"s": 206.86,
+"e": 207.1,
+"sec": "t12",
+"line": "2.12"
+},
+{
+"w": "the",
+"s": 207.1,
+"e": 207.19,
+"sec": "t12",
+"line": "2.12"
+},
+{
+"w": "scale",
+"s": 207.19,
+"e": 207.74,
+"sec": "t12",
+"line": "2.12"
+},
+{
+"w": "swings",
+"s": 207.74,
+"e": 208.2,
+"sec": "t12",
+"line": "2.12"
+},
+{
+"w": "back.",
+"s": 208.2,
+"e": 208.69,
+"sec": "t12",
+"line": "2.12"
+},
+{
+"w": "But",
+"s": 209.08,
+"e": 209.21,
+"sec": "t12",
+"line": "2.13"
+},
+{
+"w": "not",
+"s": 209.21,
+"e": 209.51,
+"sec": "t12",
+"line": "2.13"
+},
+{
+"w": "level.",
+"s": 209.51,
+"e": 210.03,
+"sec": "t12",
+"line": "2.13"
+},
+{
+"w": "Today,",
+"s": 210.51,
+"e": 211.01,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "the",
+"s": 211.01,
+"e": 211.14,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "first",
+"s": 211.14,
+"e": 211.6,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "pan",
+"s": 211.66,
+"e": 211.91,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "is",
+"s": 211.91,
+"e": 211.99,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "still",
+"s": 211.99,
+"e": 212.34,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "heavier.",
+"s": 212.34,
+"e": 212.82,
+"sec": "t12",
+"line": "2.14"
+},
+{
+"w": "If",
+"s": 213.38,
+"e": 213.49,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "both",
+"s": 213.62,
+"e": 213.87,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "weights",
+"s": 213.87,
+"e": 214.21,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "are",
+"s": 214.21,
+"e": 214.27,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "real,",
+"s": 214.27,
+"e": 214.74,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "what",
+"s": 215.08,
+"e": 215.27,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "decides",
+"s": 215.34,
+"e": 215.82,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "which",
+"s": 215.82,
+"e": 216.18,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "way",
+"s": 216.18,
+"e": 216.39,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "it",
+"s": 216.39,
+"e": 216.48,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "tips",
+"s": 216.6,
+"e": 216.99,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "by",
+"s": 217.06,
+"e": 217.17,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "twenty",
+"s": 217.17,
+"e": 217.51,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "fifty?",
+"s": 217.51,
+"e": 217.98,
+"sec": "t12",
+"line": "2.15"
+},
+{
+"w": "The",
+"s": 219.74,
+"e": 219.92,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "answer",
+"s": 219.92,
+"e": 220.37,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "comes",
+"s": 220.37,
+"e": 220.73,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "from",
+"s": 220.73,
+"e": 220.93,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "a",
+"s": 220.93,
+"e": 220.965,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "rainforest.",
+"s": 220.97,
+"e": 221.88,
+"sec": "t13",
+"line": "3.01"
+},
+{
+"w": "The",
+"s": 222.38,
+"e": 222.48,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "latest",
+"s": 222.48,
+"e": 222.9,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "count",
+"s": 222.96,
+"e": 223.23,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "from",
+"s": 223.23,
+"e": 223.45,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "Brazil's",
+"s": 223.45,
+"e": 223.85,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "space",
+"s": 223.85,
+"e": 224.31,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "research",
+"s": 224.31,
+"e": 224.78,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "institute",
+"s": 224.78,
+"e": 225.42,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "shows",
+"s": 225.5,
+"e": 225.82,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "the",
+"s": 225.89,
+"e": 225.935,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "smallest",
+"s": 225.94,
+"e": 226.67,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "loss",
+"s": 226.67,
+"e": 226.95,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "of",
+"s": 226.95,
+"e": 227.12,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "Amazon",
+"s": 227.12,
+"e": 227.51,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "forest",
+"s": 227.51,
+"e": 228.04,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "ever",
+"s": 228.2,
+"e": 228.48,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "recorded.",
+"s": 228.48,
+"e": 229.09,
+"sec": "t13",
+"line": "3.02"
+},
+{
+"w": "About",
+"s": 229.63,
+"e": 229.89,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "a",
+"s": 229.89,
+"e": 229.935,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "quarter",
+"s": 229.94,
+"e": 230.53,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "of",
+"s": 230.53,
+"e": 230.73,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "what",
+"s": 230.73,
+"e": 230.84,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "it",
+"s": 230.84,
+"e": 230.9,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "was",
+"s": 230.9,
+"e": 231.25,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "five",
+"s": 231.25,
+"e": 231.62,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "years",
+"s": 231.62,
+"e": 231.82,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "before.",
+"s": 231.88,
+"e": 232.34,
+"sec": "t13",
+"line": "3.03"
+},
+{
+"w": "What",
+"s": 233.9,
+"e": 234.05,
+"sec": "t14",
+"line": "3.04"
+},
+{
+"w": "changed?",
+"s": 234.13,
+"e": 234.74,
+"sec": "t14",
+"line": "3.04"
+},
+{
+"w": "Not",
+"s": 235.16,
+"e": 235.38,
+"sec": "t14",
+"line": "3.05"
+},
+{
+"w": "the",
+"s": 235.43,
+"e": 235.49,
+"sec": "t14",
+"line": "3.05"
+},
+{
+"w": "technology.",
+"s": 235.49,
+"e": 236.24,
+"sec": "t14",
+"line": "3.05"
+},
+{
+"w": "The",
+"s": 236.65,
+"e": 236.71,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "same",
+"s": 236.71,
+"e": 237.06,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "satellites",
+"s": 237.06,
+"e": 237.71,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "had",
+"s": 237.71,
+"e": 237.86,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "watched",
+"s": 237.86,
+"e": 238.18,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "the",
+"s": 238.23,
+"e": 238.275,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "forest",
+"s": 238.28,
+"e": 238.71,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "fall",
+"s": 238.71,
+"e": 239.04,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "for",
+"s": 239.04,
+"e": 239.21,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "years.",
+"s": 239.21,
+"e": 239.84,
+"sec": "t14",
+"line": "3.06"
+},
+{
+"w": "Seeing",
+"s": 240.44,
+"e": 240.86,
+"sec": "t14",
+"line": "3.07"
+},
+{
+"w": "it",
+"s": 240.86,
+"e": 241.05,
+"sec": "t14",
+"line": "3.07"
+},
+{
+"w": "saved",
+"s": 241.05,
+"e": 241.4,
+"sec": "t14",
+"line": "3.07"
+},
+{
+"w": "nothing.",
+"s": 241.4,
+"e": 241.94,
+"sec": "t14",
+"line": "3.07"
+},
+{
+"w": "A",
+"s": 242.53,
+"e": 242.575,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "decision",
+"s": 242.58,
+"e": 243.18,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "did:",
+"s": 243.18,
+"e": 243.46,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "a",
+"s": 243.99,
+"e": 244.06,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "government",
+"s": 244.06,
+"e": 244.61,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "chose",
+"s": 244.66,
+"e": 245.0,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "to",
+"s": 245.0,
+"e": 245.1,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "act",
+"s": 245.24,
+"e": 245.6,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "on",
+"s": 245.6,
+"e": 245.7,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "what",
+"s": 245.7,
+"e": 245.89,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "the",
+"s": 245.89,
+"e": 245.97,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "satellites",
+"s": 245.97,
+"e": 246.66,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "saw.",
+"s": 246.66,
+"e": 247.0,
+"sec": "t14",
+"line": "3.08"
+},
+{
+"w": "That's",
+"s": 247.8,
+"e": 248.08,
+"sec": "t15",
+"line": "3.09"
+},
+{
+"w": "what",
+"s": 248.08,
+"e": 248.25,
+"sec": "t15",
+"line": "3.09"
+},
+{
+"w": "both",
+"s": 248.25,
+"e": 248.67,
+"sec": "t15",
+"line": "3.09"
+},
+{
+"w": "camps",
+"s": 248.67,
+"e": 249.09,
+"sec": "t15",
+"line": "3.09"
+},
+{
+"w": "miss.",
+"s": 249.09,
+"e": 249.56,
+"sec": "t15",
+"line": "3.09"
+},
+{
+"w": "They",
+"s": 249.92,
+"e": 250.09,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "argue",
+"s": 250.09,
+"e": 250.47,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "about",
+"s": 250.47,
+"e": 250.74,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "which",
+"s": 250.74,
+"e": 251.05,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "side",
+"s": 251.05,
+"e": 251.48,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "the",
+"s": 251.48,
+"e": 251.54,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "machine",
+"s": 251.54,
+"e": 252.04,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "is",
+"s": 252.04,
+"e": 252.21,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "on.",
+"s": 252.21,
+"e": 252.49,
+"sec": "t15",
+"line": "3.10"
+},
+{
+"w": "A",
+"s": 252.98,
+"e": 253.025,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "machine",
+"s": 253.03,
+"e": 253.5,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "isn't",
+"s": 253.5,
+"e": 253.89,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "on",
+"s": 253.89,
+"e": 254.1,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "a",
+"s": 254.1,
+"e": 254.135,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "side.",
+"s": 254.14,
+"e": 254.76,
+"sec": "t15",
+"line": "3.11"
+},
+{
+"w": "It",
+"s": 255.14,
+"e": 255.23,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "speeds",
+"s": 255.23,
+"e": 255.69,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "up",
+"s": 255.69,
+"e": 255.88,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "whatever",
+"s": 255.88,
+"e": 256.3,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "we",
+"s": 256.3,
+"e": 256.46,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "point",
+"s": 256.46,
+"e": 256.84,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "it",
+"s": 256.84,
+"e": 256.93,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "at.",
+"s": 256.93,
+"e": 257.09,
+"sec": "t15",
+"line": "3.12"
+},
+{
+"w": "Point",
+"s": 257.64,
+"e": 257.88,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "A.I.",
+"s": 257.96,
+"e": 258.29,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "at",
+"s": 258.29,
+"e": 258.42,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "more",
+"s": 258.42,
+"e": 258.62,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "gas,",
+"s": 258.62,
+"e": 259.2,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "and",
+"s": 259.24,
+"e": 259.49,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "we",
+"s": 259.49,
+"e": 259.61,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "get",
+"s": 259.61,
+"e": 259.78,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "there",
+"s": 259.83,
+"e": 259.96,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "sooner.",
+"s": 259.96,
+"e": 260.4,
+"sec": "t15",
+"line": "3.13"
+},
+{
+"w": "Point",
+"s": 260.88,
+"e": 261.12,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "it",
+"s": 261.12,
+"e": 261.24,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "at",
+"s": 261.24,
+"e": 261.37,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "a",
+"s": 261.37,
+"e": 261.43,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "living",
+"s": 261.43,
+"e": 261.73,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "planet,",
+"s": 261.73,
+"e": 262.36,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "and",
+"s": 262.43,
+"e": 262.7,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "we",
+"s": 262.7,
+"e": 262.81,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "get",
+"s": 262.81,
+"e": 262.98,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "there",
+"s": 263.04,
+"e": 263.17,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "sooner,",
+"s": 263.17,
+"e": 263.52,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "too.",
+"s": 263.57,
+"e": 263.87,
+"sec": "t15",
+"line": "3.14"
+},
+{
+"w": "A.I.",
+"s": 264.69,
+"e": 265.29,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "won't",
+"s": 265.29,
+"e": 265.55,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "decide",
+"s": 265.55,
+"e": 266.02,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "what",
+"s": 266.02,
+"e": 266.16,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "happens",
+"s": 266.16,
+"e": 266.59,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "to",
+"s": 266.64,
+"e": 266.74,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "the",
+"s": 266.74,
+"e": 266.93,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "Earth.",
+"s": 266.93,
+"e": 267.32,
+"sec": "t16",
+"line": "3.15"
+},
+{
+"w": "It",
+"s": 267.77,
+"e": 267.97,
+"sec": "t16",
+"line": "3.16"
+},
+{
+"w": "will",
+"s": 267.97,
+"e": 268.18,
+"sec": "t16",
+"line": "3.16"
+},
+{
+"w": "decide",
+"s": 268.18,
+"e": 268.67,
+"sec": "t16",
+"line": "3.16"
+},
+{
+"w": "how",
+"s": 268.67,
+"e": 268.97,
+"sec": "t16",
+"line": "3.16"
+},
+{
+"w": "fast.",
+"s": 268.97,
+"e": 269.53,
+"sec": "t16",
+"line": "3.16"
+},
+{
+"w": "This",
+"s": 271.09,
+"e": 271.35,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "channel",
+"s": 271.35,
+"e": 271.75,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "exists",
+"s": 271.75,
+"e": 272.21,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "for",
+"s": 272.21,
+"e": 272.36,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "one",
+"s": 272.36,
+"e": 272.79,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "reason:",
+"s": 272.79,
+"e": 273.26,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "so",
+"s": 273.7,
+"e": 273.87,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "that",
+"s": 273.87,
+"e": 274.02,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "superintelligence",
+"s": 274.02,
+"e": 275.01,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "goes",
+"s": 275.01,
+"e": 275.31,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "well",
+"s": 275.31,
+"e": 275.61,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "for",
+"s": 275.61,
+"e": 275.8,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "everybody,",
+"s": 275.8,
+"e": 276.6,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "and",
+"s": 276.93,
+"e": 277.26,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "for",
+"s": 277.26,
+"e": 277.41,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "the",
+"s": 277.41,
+"e": 277.5,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "planet",
+"s": 277.5,
+"e": 277.92,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "we",
+"s": 277.92,
+"e": 278.06,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "share.",
+"s": 278.06,
+"e": 278.41,
+"sec": "t17",
+"line": "3.17"
+},
+{
+"w": "Want",
+"s": 279.07,
+"e": 279.23,
+"sec": "t17",
+"line": "3.18"
+},
+{
+"w": "that",
+"s": 279.23,
+"e": 279.42,
+"sec": "t17",
+"line": "3.18"
+},
+{
+"w": "too?",
+"s": 279.47,
+"e": 279.74,
+"sec": "t17",
+"line": "3.18"
+},
+{
+"w": "Then",
+"s": 280.18,
+"e": 280.31,
+"sec": "t17",
+"line": "3.19"
+},
+{
+"w": "subscribe.",
+"s": 280.31,
+"e": 281.02,
+"sec": "t17",
+"line": "3.19"
+},
+{
+"w": "So",
+"s": 282.39,
+"e": 282.61,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "the",
+"s": 282.61,
+"e": 282.75,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "direction",
+"s": 282.75,
+"e": 283.39,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "has",
+"s": 283.39,
+"e": 283.65,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "to",
+"s": 283.71,
+"e": 283.755,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "be",
+"s": 283.76,
+"e": 283.87,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "set",
+"s": 283.87,
+"e": 284.17,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "first,",
+"s": 284.17,
+"e": 284.84,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "before",
+"s": 284.99,
+"e": 285.5,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "the",
+"s": 285.5,
+"e": 285.59,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "speed",
+"s": 285.59,
+"e": 285.92,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "arrives.",
+"s": 285.92,
+"e": 286.45,
+"sec": "t18",
+"line": "4.01"
+},
+{
+"w": "Not",
+"s": 286.97,
+"e": 287.16,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "with",
+"s": 287.16,
+"e": 287.32,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "a",
+"s": 287.32,
+"e": 287.365,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "blanket",
+"s": 287.37,
+"e": 287.92,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "freeze:",
+"s": 287.98,
+"e": 288.48,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "that",
+"s": 288.78,
+"e": 288.95,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "only",
+"s": 288.95,
+"e": 289.17,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "shifts",
+"s": 289.17,
+"e": 289.66,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "the",
+"s": 289.7,
+"e": 289.745,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "building",
+"s": 289.75,
+"e": 290.15,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "elsewhere,",
+"s": 290.15,
+"e": 290.75,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "the",
+"s": 291.02,
+"e": 291.12,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "energy",
+"s": 291.12,
+"e": 291.42,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "agency",
+"s": 291.42,
+"e": 291.86,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "warns.",
+"s": 291.86,
+"e": 292.38,
+"sec": "t18",
+"line": "4.02"
+},
+{
+"w": "With",
+"s": 292.92,
+"e": 293.06,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "one",
+"s": 293.06,
+"e": 293.41,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "rule",
+"s": 293.41,
+"e": 293.82,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "any",
+"s": 293.99,
+"e": 294.26,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "city,",
+"s": 294.26,
+"e": 294.8,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "state",
+"s": 294.8,
+"e": 295.33,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "or",
+"s": 295.42,
+"e": 295.61,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "country",
+"s": 295.61,
+"e": 296.13,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "can",
+"s": 296.2,
+"e": 296.34,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "write.",
+"s": 296.34,
+"e": 296.76,
+"sec": "t18",
+"line": "4.03"
+},
+{
+"w": "A",
+"s": 297.57,
+"e": 297.615,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "new",
+"s": 297.62,
+"e": 297.92,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "data",
+"s": 297.92,
+"e": 298.22,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "center",
+"s": 298.22,
+"e": 298.73,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "gets",
+"s": 298.73,
+"e": 299.04,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "its",
+"s": 299.04,
+"e": 299.21,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "grid",
+"s": 299.21,
+"e": 299.48,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "connection",
+"s": 299.54,
+"e": 300.15,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "only",
+"s": 300.33,
+"e": 300.73,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "if",
+"s": 300.73,
+"e": 300.86,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "it",
+"s": 300.86,
+"e": 301.01,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "brings",
+"s": 301.05,
+"e": 301.39,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "new",
+"s": 301.39,
+"e": 301.83,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "clean",
+"s": 301.94,
+"e": 302.31,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "power",
+"s": 302.31,
+"e": 302.77,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "of",
+"s": 302.77,
+"e": 302.92,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "its",
+"s": 302.92,
+"e": 303.1,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "own,",
+"s": 303.1,
+"e": 303.33,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "for",
+"s": 303.77,
+"e": 303.85,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "the",
+"s": 303.85,
+"e": 303.95,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "very",
+"s": 303.95,
+"e": 304.42,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "hours",
+"s": 304.42,
+"e": 304.85,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "its",
+"s": 304.85,
+"e": 305.03,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "machines",
+"s": 305.03,
+"e": 305.52,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "run.",
+"s": 305.52,
+"e": 305.89,
+"sec": "t19",
+"line": "4.04"
+},
+{
+"w": "Where",
+"s": 306.53,
+"e": 306.63,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "water",
+"s": 306.63,
+"e": 307.03,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "is",
+"s": 307.03,
+"e": 307.11,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "scarce,",
+"s": 307.11,
+"e": 307.76,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "no",
+"s": 308.03,
+"e": 308.27,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "cooling",
+"s": 308.27,
+"e": 308.71,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "by",
+"s": 308.71,
+"e": 308.9,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "evaporation.",
+"s": 308.9,
+"e": 309.62,
+"sec": "t19",
+"line": "4.05"
+},
+{
+"w": "And",
+"s": 310.05,
+"e": 310.17,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "its",
+"s": 310.17,
+"e": 310.32,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "waste",
+"s": 310.32,
+"e": 310.72,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "heat",
+"s": 310.72,
+"e": 310.98,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "warms",
+"s": 310.98,
+"e": 311.47,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "the",
+"s": 311.54,
+"e": 311.585,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "town.",
+"s": 311.59,
+"e": 312.0,
+"sec": "t19",
+"line": "4.06"
+},
+{
+"w": "That's",
+"s": 312.67,
+"e": 312.89,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "the",
+"s": 312.95,
+"e": 312.995,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "building",
+"s": 313.0,
+"e": 313.39,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "from",
+"s": 313.39,
+"e": 313.6,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "twenty",
+"s": 313.6,
+"e": 314.0,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "fifty.",
+"s": 314.0,
+"e": 314.51,
+"sec": "t19",
+"line": "4.07"
+},
+{
+"w": "In",
+"s": 315.03,
+"e": 315.16,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "return,",
+"s": 315.16,
+"e": 315.76,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "whoever",
+"s": 316.01,
+"e": 316.35,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "brings",
+"s": 316.35,
+"e": 316.76,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "clean",
+"s": 316.84,
+"e": 317.17,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "power",
+"s": 317.17,
+"e": 317.65,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "moves",
+"s": 317.73,
+"e": 318.07,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "to",
+"s": 318.07,
+"e": 318.16,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "the",
+"s": 318.16,
+"e": 318.25,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "front",
+"s": 318.25,
+"e": 318.68,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "of",
+"s": 318.68,
+"e": 318.79,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "the",
+"s": 318.79,
+"e": 318.87,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "line.",
+"s": 318.87,
+"e": 319.26,
+"sec": "t19",
+"line": "4.08"
+},
+{
+"w": "Ireland",
+"s": 320.03,
+"e": 320.5,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "already",
+"s": 320.5,
+"e": 321.04,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "requires",
+"s": 321.04,
+"e": 321.66,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "new",
+"s": 321.66,
+"e": 321.92,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "data",
+"s": 321.92,
+"e": 322.19,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "centers",
+"s": 322.19,
+"e": 322.69,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "to",
+"s": 322.75,
+"e": 322.81,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "cover",
+"s": 322.81,
+"e": 323.16,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "at",
+"s": 323.16,
+"e": 323.3,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "least",
+"s": 323.3,
+"e": 323.76,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "eighty",
+"s": 323.76,
+"e": 324.04,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "percent",
+"s": 324.04,
+"e": 324.62,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "of",
+"s": 324.62,
+"e": 324.71,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "their",
+"s": 324.71,
+"e": 324.86,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "demand",
+"s": 324.86,
+"e": 325.35,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "with",
+"s": 325.35,
+"e": 325.56,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "new",
+"s": 325.56,
+"e": 325.91,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "Irish",
+"s": 325.96,
+"e": 326.3,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "renewables.",
+"s": 326.3,
+"e": 326.99,
+"sec": "t20",
+"line": "4.09"
+},
+{
+"w": "No",
+"s": 327.54,
+"e": 327.81,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "country",
+"s": 327.81,
+"e": 328.22,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "demands",
+"s": 328.22,
+"e": 328.68,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "the",
+"s": 328.72,
+"e": 328.81,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "hourly",
+"s": 328.91,
+"e": 329.27,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "match",
+"s": 329.27,
+"e": 329.72,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "yet.",
+"s": 329.72,
+"e": 330.17,
+"sec": "t20",
+"line": "4.10"
+},
+{
+"w": "And",
+"s": 331.01,
+"e": 331.13,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "for",
+"s": 331.13,
+"e": 331.29,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "everything",
+"s": 331.37,
+"e": 331.8,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "else",
+"s": 331.8,
+"e": 332.0,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "that",
+"s": 332.05,
+"e": 332.15,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "burns,",
+"s": 332.15,
+"e": 332.78,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "the",
+"s": 332.91,
+"e": 333.0,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "same",
+"s": 333.0,
+"e": 333.39,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "idea,",
+"s": 333.39,
+"e": 333.85,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "one",
+"s": 334.13,
+"e": 334.41,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "size",
+"s": 334.41,
+"e": 334.73,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "larger:",
+"s": 334.73,
+"e": 335.2,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "a",
+"s": 335.65,
+"e": 335.685,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "cap",
+"s": 335.69,
+"e": 336.15,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "on",
+"s": 336.24,
+"e": 336.41,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "carbon.",
+"s": 336.41,
+"e": 336.99,
+"sec": "t21",
+"line": "4.11"
+},
+{
+"w": "Europe's",
+"s": 337.67,
+"e": 338.15,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "has",
+"s": 338.15,
+"e": 338.35,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "roughly",
+"s": 338.35,
+"e": 338.65,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "halved",
+"s": 338.65,
+"e": 339.27,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "the",
+"s": 339.33,
+"e": 339.42,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "emissions",
+"s": 339.42,
+"e": 339.87,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "it",
+"s": 339.87,
+"e": 339.93,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "covers.",
+"s": 340.01,
+"e": 340.4,
+"sec": "t21",
+"line": "4.12"
+},
+{
+"w": "A",
+"s": 341.26,
+"e": 341.295,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "limit",
+"s": 341.3,
+"e": 341.7,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "says",
+"s": 341.7,
+"e": 342.04,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "how",
+"s": 342.04,
+"e": 342.3,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "much,",
+"s": 342.3,
+"e": 342.93,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "not",
+"s": 343.13,
+"e": 343.31,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "how.",
+"s": 343.35,
+"e": 343.85,
+"sec": "t22",
+"line": "4.13"
+},
+{
+"w": "Here,",
+"s": 344.45,
+"e": 344.9,
+"sec": "t22",
+"line": "4.14"
+},
+{
+"w": "honest",
+"s": 345.11,
+"e": 345.37,
+"sec": "t22",
+"line": "4.14"
+},
+{
+"w": "people",
+"s": 345.49,
+"e": 345.81,
+"sec": "t22",
+"line": "4.14"
+},
+{
+"w": "disagree.",
+"s": 345.81,
+"e": 346.43,
+"sec": "t22",
+"line": "4.14"
+},
+{
+"w": "The",
+"s": 346.98,
+"e": 347.06,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "fast,",
+"s": 347.06,
+"e": 347.64,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "cheap",
+"s": 347.75,
+"e": 348.09,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "way",
+"s": 348.09,
+"e": 348.42,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "is",
+"s": 348.47,
+"e": 348.64,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "sun,",
+"s": 348.64,
+"e": 349.21,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "wind",
+"s": 349.31,
+"e": 349.7,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "and",
+"s": 349.7,
+"e": 349.9,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "batteries,",
+"s": 349.9,
+"e": 350.51,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "plus",
+"s": 350.71,
+"e": 351.08,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "data",
+"s": 351.18,
+"e": 351.42,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "centers",
+"s": 351.42,
+"e": 351.92,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "that",
+"s": 351.96,
+"e": 352.1,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "ease",
+"s": 352.16,
+"e": 352.41,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "off",
+"s": 352.41,
+"e": 352.63,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "at",
+"s": 352.63,
+"e": 352.69,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "peak",
+"s": 352.8,
+"e": 353.05,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "hours.",
+"s": 353.05,
+"e": 353.42,
+"sec": "t22",
+"line": "4.15"
+},
+{
+"w": "But",
+"s": 353.83,
+"e": 354.0,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "it",
+"s": 354.0,
+"e": 354.08,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "needs",
+"s": 354.08,
+"e": 354.32,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "power",
+"s": 354.4,
+"e": 354.72,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "lines",
+"s": 354.72,
+"e": 355.14,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "and",
+"s": 355.14,
+"e": 355.24,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "land,",
+"s": 355.24,
+"e": 355.75,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "some",
+"s": 356.03,
+"e": 356.26,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "of",
+"s": 356.26,
+"e": 356.38,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "it",
+"s": 356.38,
+"e": 356.51,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "near",
+"s": 356.51,
+"e": 356.72,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "you.",
+"s": 356.72,
+"e": 357.16,
+"sec": "t22",
+"line": "4.16"
+},
+{
+"w": "Others",
+"s": 357.97,
+"e": 358.41,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "want",
+"s": 358.41,
+"e": 358.63,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "power",
+"s": 358.71,
+"e": 359.06,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "that",
+"s": 359.06,
+"e": 359.29,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "doesn't",
+"s": 359.35,
+"e": 359.63,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "depend",
+"s": 359.63,
+"e": 360.0,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "on",
+"s": 360.0,
+"e": 360.13,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "the",
+"s": 360.13,
+"e": 360.2,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "weather:",
+"s": 360.2,
+"e": 360.54,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "nuclear",
+"s": 361.11,
+"e": 361.49,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "plants",
+"s": 361.49,
+"e": 362.0,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "and",
+"s": 362.0,
+"e": 362.27,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "geothermal",
+"s": 362.27,
+"e": 362.94,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "heat.",
+"s": 362.94,
+"e": 363.31,
+"sec": "t23",
+"line": "4.17"
+},
+{
+"w": "Steady,",
+"s": 363.89,
+"e": 364.47,
+"sec": "t23",
+"line": "4.18"
+},
+{
+"w": "but",
+"s": 364.67,
+"e": 364.76,
+"sec": "t23",
+"line": "4.18"
+},
+{
+"w": "costly",
+"s": 364.9,
+"e": 365.48,
+"sec": "t23",
+"line": "4.18"
+},
+{
+"w": "and",
+"s": 365.54,
+"e": 365.7,
+"sec": "t23",
+"line": "4.18"
+},
+{
+"w": "late.",
+"s": 365.7,
+"e": 366.18,
+"sec": "t23",
+"line": "4.18"
+},
+{
+"w": "So",
+"s": 366.75,
+"e": 367.09,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "if",
+"s": 367.28,
+"e": 367.44,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "the",
+"s": 367.49,
+"e": 367.56,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "rule",
+"s": 367.56,
+"e": 367.86,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "is",
+"s": 367.86,
+"e": 368.02,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "this",
+"s": 368.02,
+"e": 368.22,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "clear,",
+"s": 368.22,
+"e": 368.79,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "why",
+"s": 369.09,
+"e": 369.37,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "isn't",
+"s": 369.37,
+"e": 369.64,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "it",
+"s": 369.64,
+"e": 369.71,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "happening?",
+"s": 369.71,
+"e": 370.24,
+"sec": "t23",
+"line": "4.19"
+},
+{
+"w": "Because",
+"s": 372.02,
+"e": 372.32,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "right",
+"s": 372.32,
+"e": 372.57,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "now,",
+"s": 372.65,
+"e": 373.06,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "limits",
+"s": 373.11,
+"e": 373.65,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "are",
+"s": 373.71,
+"e": 373.78,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "being",
+"s": 373.78,
+"e": 374.06,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "loosened.",
+"s": 374.06,
+"e": 374.73,
+"sec": "t24",
+"line": "5.01"
+},
+{
+"w": "Even",
+"s": 375.2,
+"e": 375.42,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "the",
+"s": 375.42,
+"e": 375.53,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "European",
+"s": 375.53,
+"e": 376.01,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "Commission",
+"s": 376.01,
+"e": 376.65,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "wants",
+"s": 376.65,
+"e": 376.96,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "its",
+"s": 376.96,
+"e": 377.13,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "carbon",
+"s": 377.18,
+"e": 377.56,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "cap",
+"s": 377.56,
+"e": 377.88,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "to",
+"s": 377.92,
+"e": 378.02,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "reach",
+"s": 378.02,
+"e": 378.32,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "zero",
+"s": 378.32,
+"e": 378.9,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "later",
+"s": 378.9,
+"e": 379.47,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "than",
+"s": 379.47,
+"e": 379.67,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "planned.",
+"s": 379.67,
+"e": 380.26,
+"sec": "t24",
+"line": "5.02"
+},
+{
+"w": "Nobody",
+"s": 381.07,
+"e": 381.54,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "in",
+"s": 381.54,
+"e": 381.68,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "those",
+"s": 381.68,
+"e": 381.95,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "rooms",
+"s": 381.95,
+"e": 382.35,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "is",
+"s": 382.35,
+"e": 382.52,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "a",
+"s": 382.52,
+"e": 382.565,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "villain.",
+"s": 382.57,
+"e": 383.08,
+"sec": "t25",
+"line": "5.03"
+},
+{
+"w": "Every",
+"s": 383.68,
+"e": 384.0,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "limit",
+"s": 384.0,
+"e": 384.44,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "costs",
+"s": 384.52,
+"e": 384.97,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "speed,",
+"s": 384.97,
+"e": 385.46,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "and",
+"s": 385.79,
+"e": 385.97,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "no",
+"s": 385.97,
+"e": 386.24,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "country",
+"s": 386.24,
+"e": 386.63,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "wants",
+"s": 386.63,
+"e": 386.88,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "to",
+"s": 386.94,
+"e": 387.0,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "lose",
+"s": 387.0,
+"e": 387.25,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "the",
+"s": 387.29,
+"e": 387.335,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "race",
+"s": 387.34,
+"e": 387.63,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "with",
+"s": 387.63,
+"e": 387.8,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "China.",
+"s": 387.86,
+"e": 388.26,
+"sec": "t25",
+"line": "5.04"
+},
+{
+"w": "Alex",
+"s": 388.94,
+"e": 389.31,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "Epstein,",
+"s": 389.37,
+"e": 390.02,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "the",
+"s": 390.02,
+"e": 390.3,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "author",
+"s": 390.3,
+"e": 390.69,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "of",
+"s": 390.69,
+"e": 390.76,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "Fossil",
+"s": 390.76,
+"e": 391.21,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "Future,",
+"s": 391.21,
+"e": 391.84,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "makes",
+"s": 391.99,
+"e": 392.28,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "that",
+"s": 392.33,
+"e": 392.45,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "case.",
+"s": 392.53,
+"e": 392.9,
+"sec": "t25",
+"line": "5.05"
+},
+{
+"w": "\"Energy",
+"s": 393.91,
+"e": 394.41,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "is",
+"s": 394.41,
+"e": 394.57,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "existential",
+"s": 394.61,
+"e": 395.51,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "for",
+"s": 395.51,
+"e": 395.72,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "A.I.,\"",
+"s": 395.76,
+"e": 396.18,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "he",
+"s": 396.44,
+"e": 396.52,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "says.",
+"s": 396.52,
+"e": 396.95,
+"sec": "t26",
+"line": "5.06"
+},
+{
+"w": "The",
+"s": 397.41,
+"e": 397.5,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "right",
+"s": 397.5,
+"e": 397.75,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "policies,",
+"s": 397.83,
+"e": 398.54,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "he",
+"s": 398.6,
+"e": 398.72,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "argues,",
+"s": 398.72,
+"e": 399.22,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "can",
+"s": 399.45,
+"e": 399.62,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "let",
+"s": 399.62,
+"e": 399.8,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "data",
+"s": 399.8,
+"e": 400.15,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "centers",
+"s": 400.15,
+"e": 400.62,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "make",
+"s": 400.62,
+"e": 400.85,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "electricity",
+"s": 400.85,
+"e": 401.56,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "\"cheaper,",
+"s": 401.56,
+"e": 402.18,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "not",
+"s": 402.45,
+"e": 402.64,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "more",
+"s": 402.72,
+"e": 402.94,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "expensive.\"",
+"s": 402.94,
+"e": 403.53,
+"sec": "t26",
+"line": "5.07"
+},
+{
+"w": "Some",
+"s": 404.15,
+"e": 404.4,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "in",
+"s": 404.4,
+"e": 404.51,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "tech",
+"s": 404.51,
+"e": 404.87,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "go",
+"s": 404.95,
+"e": 405.07,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "further:",
+"s": 405.07,
+"e": 405.57,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "the",
+"s": 406.06,
+"e": 406.105,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "climate",
+"s": 406.11,
+"e": 406.52,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "goals",
+"s": 406.52,
+"e": 406.84,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "are",
+"s": 406.84,
+"e": 406.865,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "lost",
+"s": 406.87,
+"e": 407.22,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "anyway,",
+"s": 407.22,
+"e": 407.7,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "so",
+"s": 407.92,
+"e": 408.18,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "bet",
+"s": 408.18,
+"e": 408.59,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "on",
+"s": 408.59,
+"e": 408.75,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "A.I.",
+"s": 408.81,
+"e": 409.22,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "instead",
+"s": 409.22,
+"e": 409.61,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "of",
+"s": 409.61,
+"e": 409.71,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "limits.",
+"s": 409.71,
+"e": 410.32,
+"sec": "t26",
+"line": "5.08"
+},
+{
+"w": "Cheaper",
+"s": 411.3,
+"e": 411.67,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "and",
+"s": 411.67,
+"e": 411.81,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "faster",
+"s": 411.81,
+"e": 412.41,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "may",
+"s": 412.41,
+"e": 412.58,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "both",
+"s": 412.58,
+"e": 412.98,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "come",
+"s": 413.02,
+"e": 413.2,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "true.",
+"s": 413.2,
+"e": 413.54,
+"sec": "t27",
+"line": "5.09"
+},
+{
+"w": "Neither",
+"s": 414.01,
+"e": 414.32,
+"sec": "t27",
+"line": "5.10"
+},
+{
+"w": "one",
+"s": 414.32,
+"e": 414.74,
+"sec": "t27",
+"line": "5.10"
+},
+{
+"w": "is",
+"s": 414.74,
+"e": 414.88,
+"sec": "t27",
+"line": "5.10"
+},
+{
+"w": "a",
+"s": 414.88,
+"e": 414.925,
+"sec": "t27",
+"line": "5.10"
+},
+{
+"w": "direction.",
+"s": 414.93,
+"e": 415.55,
+"sec": "t27",
+"line": "5.10"
+},
+{
+"w": "And",
+"s": 416.05,
+"e": 416.18,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "a",
+"s": 416.18,
+"e": 416.225,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "limit",
+"s": 416.23,
+"e": 416.61,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "works",
+"s": 416.61,
+"e": 417.07,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "whether",
+"s": 417.07,
+"e": 417.36,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "the",
+"s": 417.36,
+"e": 417.48,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "bet",
+"s": 417.48,
+"e": 417.7,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "pays",
+"s": 417.82,
+"e": 418.09,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "off",
+"s": 418.09,
+"e": 418.37,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "or",
+"s": 418.43,
+"e": 418.59,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "not.",
+"s": 418.59,
+"e": 419.09,
+"sec": "t27",
+"line": "5.11"
+},
+{
+"w": "Take",
+"s": 419.92,
+"e": 420.14,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "an",
+"s": 420.14,
+"e": 420.22,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "economist",
+"s": 420.22,
+"e": 420.87,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "known",
+"s": 420.93,
+"e": 421.22,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "for",
+"s": 421.22,
+"e": 421.36,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "doubting",
+"s": 421.36,
+"e": 421.9,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "climate",
+"s": 421.9,
+"e": 422.38,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "alarm,",
+"s": 422.38,
+"e": 423.01,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "Richard",
+"s": 423.01,
+"e": 423.38,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "Tol.",
+"s": 423.48,
+"e": 423.89,
+"sec": "t28",
+"line": "5.12"
+},
+{
+"w": "A",
+"s": 424.39,
+"e": 424.46,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "recent",
+"s": 424.46,
+"e": 424.86,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "study",
+"s": 424.86,
+"e": 425.25,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "he",
+"s": 425.25,
+"e": 425.39,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "co-wrote,",
+"s": 425.39,
+"e": 426.18,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "not",
+"s": 426.36,
+"e": 426.54,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "yet",
+"s": 426.54,
+"e": 426.7,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "peer-reviewed,",
+"s": 426.83,
+"e": 427.55,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "finds:",
+"s": 427.72,
+"e": 428.2,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "\"A.I.",
+"s": 428.59,
+"e": 428.93,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "development",
+"s": 428.93,
+"e": 429.56,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "is",
+"s": 429.66,
+"e": 429.81,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "net",
+"s": 429.81,
+"e": 430.2,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "polluting.\"",
+"s": 430.2,
+"e": 430.88,
+"sec": "t28",
+"line": "5.13"
+},
+{
+"w": "It",
+"s": 431.41,
+"e": 431.5,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "calls",
+"s": 431.55,
+"e": 431.84,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "climate",
+"s": 431.9,
+"e": 432.28,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "policy",
+"s": 432.33,
+"e": 432.79,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "\"complementary",
+"s": 432.99,
+"e": 433.94,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "to",
+"s": 433.99,
+"e": 434.09,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "A.I.",
+"s": 434.13,
+"e": 434.45,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "development.\"",
+"s": 434.45,
+"e": 435.07,
+"sec": "t28",
+"line": "5.14"
+},
+{
+"w": "A",
+"s": 435.54,
+"e": 435.575,
+"sec": "t28",
+"line": "5.15"
+},
+{
+"w": "partner,",
+"s": 435.58,
+"e": 436.2,
+"sec": "t28",
+"line": "5.15"
+},
+{
+"w": "not",
+"s": 436.44,
+"e": 436.7,
+"sec": "t28",
+"line": "5.15"
+},
+{
+"w": "a",
+"s": 436.7,
+"e": 436.76,
+"sec": "t28",
+"line": "5.15"
+},
+{
+"w": "brake.",
+"s": 436.76,
+"e": 437.23,
+"sec": "t28",
+"line": "5.15"
+},
+{
+"w": "Yes,",
+"s": 438.03,
+"e": 438.54,
+"sec": "t29",
+"line": "5.16"
+},
+{
+"w": "the",
+"s": 438.74,
+"e": 438.88,
+"sec": "t29",
+"line": "5.16"
+},
+{
+"w": "rule",
+"s": 438.88,
+"e": 439.23,
+"sec": "t29",
+"line": "5.16"
+},
+{
+"w": "costs.",
+"s": 439.23,
+"e": 440.01,
+"sec": "t29",
+"line": "5.16"
+},
+{
+"w": "Data",
+"s": 440.46,
+"e": 440.73,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "centers",
+"s": 440.73,
+"e": 441.2,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "get",
+"s": 441.24,
+"e": 441.36,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "more",
+"s": 441.36,
+"e": 441.6,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "expensive,",
+"s": 441.6,
+"e": 442.29,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "so",
+"s": 442.51,
+"e": 442.85,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "everyone",
+"s": 442.93,
+"e": 443.41,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "who",
+"s": 443.41,
+"e": 443.54,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "uses",
+"s": 443.54,
+"e": 443.98,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "A.I.",
+"s": 443.98,
+"e": 444.49,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "pays",
+"s": 444.49,
+"e": 444.83,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "a",
+"s": 444.83,
+"e": 444.875,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "share.",
+"s": 444.88,
+"e": 445.32,
+"sec": "t29",
+"line": "5.17"
+},
+{
+"w": "But",
+"s": 445.83,
+"e": 446.07,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "we",
+"s": 446.09,
+"e": 446.2,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "already",
+"s": 446.2,
+"e": 446.49,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "pay",
+"s": 446.49,
+"e": 446.73,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "for",
+"s": 446.73,
+"e": 446.88,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "the",
+"s": 446.88,
+"e": 447.03,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "other",
+"s": 447.03,
+"e": 447.3,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "direction:",
+"s": 447.3,
+"e": 447.94,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "governments",
+"s": 448.41,
+"e": 448.96,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "spend",
+"s": 448.96,
+"e": 449.28,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "seven",
+"s": 449.28,
+"e": 449.69,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "hundred",
+"s": 449.69,
+"e": 450.05,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "twenty-five",
+"s": 450.13,
+"e": 450.84,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "billion",
+"s": 450.84,
+"e": 451.41,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "dollars",
+"s": 451.41,
+"e": 451.75,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "a",
+"s": 451.75,
+"e": 451.775,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "year",
+"s": 451.78,
+"e": 452.35,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "making",
+"s": 452.35,
+"e": 452.71,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "fossil",
+"s": 452.71,
+"e": 453.14,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "fuels",
+"s": 453.14,
+"e": 453.56,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "cheaper.",
+"s": 453.65,
+"e": 454.02,
+"sec": "t29",
+"line": "5.18"
+},
+{
+"w": "Of",
+"s": 454.64,
+"e": 454.78,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "every",
+"s": 454.78,
+"e": 455.14,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "dollar,",
+"s": 455.14,
+"e": 455.57,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "eight",
+"s": 455.79,
+"e": 455.98,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "cents",
+"s": 456.03,
+"e": 456.57,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "reach",
+"s": 456.62,
+"e": 456.9,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "the",
+"s": 456.93,
+"e": 456.975,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "poorest",
+"s": 456.98,
+"e": 457.52,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "fifth.",
+"s": 457.52,
+"e": 457.78,
+"sec": "t29",
+"line": "5.19"
+},
+{
+"w": "And",
+"s": 458.51,
+"e": 458.62,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "some",
+"s": 458.62,
+"e": 458.91,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "people",
+"s": 458.91,
+"e": 459.32,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "aren't",
+"s": 459.43,
+"e": 459.68,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "waiting",
+"s": 459.68,
+"e": 460.1,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "for",
+"s": 460.1,
+"e": 460.23,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "governments.",
+"s": 460.23,
+"e": 460.97,
+"sec": "t29",
+"line": "5.20"
+},
+{
+"w": "Punjab,",
+"s": 462.34,
+"e": 462.88,
+"sec": "t30",
+"line": "6.01"
+},
+{
+"w": "Pakistan.",
+"s": 463.19,
+"e": 463.75,
+"sec": "t30",
+"line": "6.01"
+},
+{
+"w": "Karamat",
+"s": 464.33,
+"e": 464.81,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "Ali",
+"s": 464.86,
+"e": 465.24,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "grows",
+"s": 465.24,
+"e": 465.65,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "rice",
+"s": 465.65,
+"e": 466.14,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "near",
+"s": 466.14,
+"e": 466.31,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "Muridke.",
+"s": 466.31,
+"e": 466.95,
+"sec": "t30",
+"line": "6.02"
+},
+{
+"w": "To",
+"s": 467.52,
+"e": 467.59,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "power",
+"s": 467.59,
+"e": 467.98,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "the",
+"s": 467.98,
+"e": 468.08,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "pump",
+"s": 468.08,
+"e": 468.45,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "at",
+"s": 468.45,
+"e": 468.61,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "his",
+"s": 468.61,
+"e": 468.8,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "well,",
+"s": 468.8,
+"e": 469.31,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "he",
+"s": 469.46,
+"e": 469.55,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "sold",
+"s": 469.55,
+"e": 469.91,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "a",
+"s": 469.91,
+"e": 469.955,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "dozen",
+"s": 469.96,
+"e": 470.36,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "cows",
+"s": 470.36,
+"e": 470.81,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "and",
+"s": 470.81,
+"e": 470.97,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "buffaloes,",
+"s": 470.97,
+"e": 471.65,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "and",
+"s": 471.75,
+"e": 471.88,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "bought",
+"s": 471.88,
+"e": 472.09,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "solar",
+"s": 472.14,
+"e": 472.5,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "panels.",
+"s": 472.5,
+"e": 473.01,
+"sec": "t30",
+"line": "6.03"
+},
+{
+"w": "Around",
+"s": 473.85,
+"e": 474.17,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "four",
+"s": 474.17,
+"e": 474.54,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "hundred",
+"s": 474.54,
+"e": 474.86,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "thousand",
+"s": 474.94,
+"e": 475.41,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "well",
+"s": 475.41,
+"e": 475.72,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "pumps",
+"s": 475.72,
+"e": 476.09,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "in",
+"s": 476.09,
+"e": 476.18,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "Pakistan",
+"s": 476.18,
+"e": 476.87,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "have",
+"s": 476.87,
+"e": 477.06,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "switched",
+"s": 477.06,
+"e": 477.47,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "to",
+"s": 477.55,
+"e": 477.61,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "sunlight.",
+"s": 477.61,
+"e": 478.25,
+"sec": "t31",
+"line": "6.04"
+},
+{
+"w": "That",
+"s": 478.75,
+"e": 479.16,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "is",
+"s": 479.27,
+"e": 479.41,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "abundance,",
+"s": 479.41,
+"e": 480.24,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "built",
+"s": 480.44,
+"e": 480.76,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "from",
+"s": 480.76,
+"e": 481.02,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "below.",
+"s": 481.02,
+"e": 481.47,
+"sec": "t31",
+"line": "6.05"
+},
+{
+"w": "But",
+"s": 482.02,
+"e": 482.12,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "sunlight",
+"s": 482.12,
+"e": 482.65,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "sends",
+"s": 482.69,
+"e": 483.01,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "no",
+"s": 483.01,
+"e": 483.23,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "bill,",
+"s": 483.23,
+"e": 483.64,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "so",
+"s": 483.9,
+"e": 484.22,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "farmers",
+"s": 484.22,
+"e": 484.73,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "pump",
+"s": 484.82,
+"e": 485.06,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "more",
+"s": 485.06,
+"e": 485.35,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "often.",
+"s": 485.35,
+"e": 485.7,
+"sec": "t31",
+"line": "6.06"
+},
+{
+"w": "Under",
+"s": 486.21,
+"e": 486.42,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "Punjab,",
+"s": 486.42,
+"e": 487.12,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "the",
+"s": 487.27,
+"e": 487.35,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "groundwater",
+"s": 487.35,
+"e": 488.13,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "is",
+"s": 488.13,
+"e": 488.26,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "sinking.",
+"s": 488.26,
+"e": 488.88,
+"sec": "t31",
+"line": "6.07"
+},
+{
+"w": "Researchers",
+"s": 489.41,
+"e": 489.98,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "there",
+"s": 489.98,
+"e": 490.25,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "now",
+"s": 490.25,
+"e": 490.52,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "steer",
+"s": 490.52,
+"e": 490.9,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "water",
+"s": 490.9,
+"e": 491.28,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "back",
+"s": 491.28,
+"e": 491.79,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "into",
+"s": 491.79,
+"e": 492.02,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "the",
+"s": 492.02,
+"e": 492.12,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "ground.",
+"s": 492.12,
+"e": 492.65,
+"sec": "t31",
+"line": "6.08"
+},
+{
+"w": "Abundant",
+"s": 493.52,
+"e": 494.05,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "energy",
+"s": 494.15,
+"e": 494.83,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "is",
+"s": 494.88,
+"e": 495.04,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "not",
+"s": 495.04,
+"e": 495.43,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "abundant",
+"s": 495.43,
+"e": 495.95,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "nature.",
+"s": 495.95,
+"e": 496.49,
+"sec": "t32",
+"line": "6.09"
+},
+{
+"w": "The",
+"s": 497.06,
+"e": 497.14,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "living",
+"s": 497.14,
+"e": 497.44,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "world",
+"s": 497.44,
+"e": 497.84,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "needs",
+"s": 497.84,
+"e": 498.16,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "limits",
+"s": 498.16,
+"e": 498.71,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "of",
+"s": 498.71,
+"e": 498.83,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "its",
+"s": 498.83,
+"e": 499.03,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "own.",
+"s": 499.03,
+"e": 499.33,
+"sec": "t32",
+"line": "6.10"
+},
+{
+"w": "And",
+"s": 499.94,
+"e": 500.04,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "after",
+"s": 500.04,
+"e": 500.38,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "all",
+"s": 500.38,
+"e": 500.57,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "we've",
+"s": 500.57,
+"e": 500.77,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "taken",
+"s": 500.83,
+"e": 501.2,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "from",
+"s": 501.2,
+"e": 501.47,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "it,",
+"s": 501.47,
+"e": 501.56,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "can",
+"s": 502.07,
+"e": 502.19,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "it",
+"s": 502.19,
+"e": 502.27,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "still",
+"s": 502.32,
+"e": 502.65,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "come",
+"s": 502.65,
+"e": 502.91,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "back?",
+"s": 502.91,
+"e": 503.24,
+"sec": "t32",
+"line": "6.11"
+},
+{
+"w": "Ask",
+"s": 505.02,
+"e": 505.31,
+"sec": "t33",
+"line": "7.01"
+},
+{
+"w": "the",
+"s": 505.37,
+"e": 505.415,
+"sec": "t33",
+"line": "7.01"
+},
+{
+"w": "green",
+"s": 505.42,
+"e": 505.8,
+"sec": "t33",
+"line": "7.01"
+},
+{
+"w": "sea",
+"s": 505.8,
+"e": 506.11,
+"sec": "t33",
+"line": "7.01"
+},
+{
+"w": "turtle.",
+"s": 506.11,
+"e": 506.6,
+"sec": "t33",
+"line": "7.01"
+},
+{
+"w": "It",
+"s": 506.99,
+"e": 507.09,
+"sec": "t33",
+"line": "7.02"
+},
+{
+"w": "was",
+"s": 507.09,
+"e": 507.25,
+"sec": "t33",
+"line": "7.02"
+},
+{
+"w": "listed",
+"s": 507.25,
+"e": 507.64,
+"sec": "t33",
+"line": "7.02"
+},
+{
+"w": "as",
+"s": 507.64,
+"e": 507.83,
+"sec": "t33",
+"line": "7.02"
+},
+{
+"w": "endangered.",
+"s": 507.83,
+"e": 508.59,
+"sec": "t33",
+"line": "7.02"
+},
+{
+"w": "Today",
+"s": 508.94,
+"e": 509.49,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "it's",
+"s": 509.49,
+"e": 509.7,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "listed",
+"s": 509.7,
+"e": 510.09,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "as",
+"s": 510.09,
+"e": 510.4,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "\"least",
+"s": 510.4,
+"e": 510.83,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "concern.\"",
+"s": 510.87,
+"e": 511.47,
+"sec": "t33",
+"line": "7.03"
+},
+{
+"w": "No",
+"s": 512.03,
+"e": 512.27,
+"sec": "t33",
+"line": "7.04"
+},
+{
+"w": "machine",
+"s": 512.27,
+"e": 512.76,
+"sec": "t33",
+"line": "7.04"
+},
+{
+"w": "did",
+"s": 512.76,
+"e": 512.94,
+"sec": "t33",
+"line": "7.04"
+},
+{
+"w": "that.",
+"s": 512.99,
+"e": 513.33,
+"sec": "t33",
+"line": "7.04"
+},
+{
+"w": "People",
+"s": 513.79,
+"e": 514.18,
+"sec": "t33",
+"line": "7.05"
+},
+{
+"w": "guarded",
+"s": 514.18,
+"e": 514.57,
+"sec": "t33",
+"line": "7.05"
+},
+{
+"w": "the",
+"s": 514.57,
+"e": 514.64,
+"sec": "t33",
+"line": "7.05"
+},
+{
+"w": "nesting",
+"s": 514.64,
+"e": 515.11,
+"sec": "t33",
+"line": "7.05"
+},
+{
+"w": "beaches.",
+"s": 515.11,
+"e": 515.66,
+"sec": "t33",
+"line": "7.05"
+},
+{
+"w": "Fishing",
+"s": 516.0,
+"e": 516.34,
+"sec": "t33",
+"line": "7.06"
+},
+{
+"w": "crews",
+"s": 516.34,
+"e": 516.74,
+"sec": "t33",
+"line": "7.06"
+},
+{
+"w": "changed",
+"s": 516.78,
+"e": 517.14,
+"sec": "t33",
+"line": "7.06"
+},
+{
+"w": "their",
+"s": 517.19,
+"e": 517.3,
+"sec": "t33",
+"line": "7.06"
+},
+{
+"w": "nets.",
+"s": 517.3,
+"e": 517.89,
+"sec": "t33",
+"line": "7.06"
+},
+{
+"w": "That",
+"s": 519.47,
+"e": 519.65,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "quiet",
+"s": 519.69,
+"e": 520.14,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "building",
+"s": 520.14,
+"e": 520.72,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "takes",
+"s": 520.72,
+"e": 521.02,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "the",
+"s": 521.07,
+"e": 521.115,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "same",
+"s": 521.12,
+"e": 521.54,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "thing:",
+"s": 521.54,
+"e": 521.95,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "decisions,",
+"s": 522.42,
+"e": 523.14,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "with",
+"s": 523.4,
+"e": 523.55,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "dates",
+"s": 523.71,
+"e": 524.02,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "on",
+"s": 524.02,
+"e": 524.18,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "them.",
+"s": 524.18,
+"e": 524.37,
+"sec": "t34",
+"line": "7.07"
+},
+{
+"w": "Twenty",
+"s": 525.19,
+"e": 525.58,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "twenty-seven,",
+"s": 525.58,
+"e": 526.37,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "the",
+"s": 527.09,
+"e": 527.2,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "next",
+"s": 527.2,
+"e": 527.53,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "twelve",
+"s": 527.6,
+"e": 527.9,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "months.",
+"s": 527.9,
+"e": 528.38,
+"sec": "t35",
+"line": "7.08"
+},
+{
+"w": "Europe",
+"s": 528.95,
+"e": 529.3,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "starts",
+"s": 529.3,
+"e": 529.7,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "grading",
+"s": 529.77,
+"e": 530.13,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "data",
+"s": 530.13,
+"e": 530.4,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "centers",
+"s": 530.4,
+"e": 530.92,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "from",
+"s": 530.92,
+"e": 531.17,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "A",
+"s": 531.28,
+"e": 531.57,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "to",
+"s": 531.64,
+"e": 531.72,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "G,",
+"s": 531.72,
+"e": 532.15,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "like",
+"s": 532.36,
+"e": 532.61,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "refrigerators.",
+"s": 532.61,
+"e": 533.46,
+"sec": "t35",
+"line": "7.09"
+},
+{
+"w": "And",
+"s": 533.95,
+"e": 534.04,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "in",
+"s": 534.04,
+"e": 534.13,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "the",
+"s": 534.13,
+"e": 534.23,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "good",
+"s": 534.23,
+"e": 534.45,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "version,",
+"s": 534.45,
+"e": 534.97,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "the",
+"s": 534.97,
+"e": 535.14,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "first",
+"s": 535.14,
+"e": 535.53,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "cities",
+"s": 535.53,
+"e": 535.95,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "write",
+"s": 535.95,
+"e": 536.18,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "the",
+"s": 536.24,
+"e": 536.285,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "rule:",
+"s": 536.29,
+"e": 536.62,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "no",
+"s": 537.11,
+"e": 537.33,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "clean",
+"s": 537.33,
+"e": 537.61,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "power,",
+"s": 537.61,
+"e": 538.04,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "no",
+"s": 538.3,
+"e": 538.52,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "connection.",
+"s": 538.52,
+"e": 539.11,
+"sec": "t35",
+"line": "7.10"
+},
+{
+"w": "Twenty",
+"s": 539.66,
+"e": 539.99,
+"sec": "t35",
+"line": "7.11"
+},
+{
+"w": "thirty.",
+"s": 539.99,
+"e": 540.46,
+"sec": "t35",
+"line": "7.11"
+},
+{
+"w": "Every",
+"s": 541.21,
+"e": 541.57,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "new",
+"s": 541.57,
+"e": 541.84,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "data",
+"s": 541.84,
+"e": 542.13,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "center",
+"s": 542.13,
+"e": 542.57,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "brings",
+"s": 542.57,
+"e": 542.92,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "its",
+"s": 542.92,
+"e": 543.08,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "own",
+"s": 543.21,
+"e": 543.48,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "clean",
+"s": 543.48,
+"e": 543.82,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "power.",
+"s": 543.82,
+"e": 544.26,
+"sec": "t35",
+"line": "7.12"
+},
+{
+"w": "Twenty",
+"s": 544.77,
+"e": 545.09,
+"sec": "t35",
+"line": "7.13"
+},
+{
+"w": "thirty-five.",
+"s": 545.09,
+"e": 545.82,
+"sec": "t35",
+"line": "7.13"
+},
+{
+"w": "The",
+"s": 546.6,
+"e": 546.645,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "world's",
+"s": 546.65,
+"e": 547.09,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "emissions",
+"s": 547.09,
+"e": 547.65,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "have",
+"s": 547.65,
+"e": 547.86,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "nearly",
+"s": 547.86,
+"e": 548.35,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "halved.",
+"s": 548.35,
+"e": 548.94,
+"sec": "t35",
+"line": "7.14"
+},
+{
+"w": "Twenty",
+"s": 549.43,
+"e": 549.75,
+"sec": "t35",
+"line": "7.15"
+},
+{
+"w": "forty.",
+"s": 549.75,
+"e": 550.24,
+"sec": "t35",
+"line": "7.15"
+},
+{
+"w": "More",
+"s": 550.99,
+"e": 551.17,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "than",
+"s": 551.17,
+"e": 551.36,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "two",
+"s": 551.36,
+"e": 551.68,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "thirds",
+"s": 551.68,
+"e": 552.22,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "are",
+"s": 552.28,
+"e": 552.37,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "gone.",
+"s": 552.37,
+"e": 552.8,
+"sec": "t35",
+"line": "7.16"
+},
+{
+"w": "We're",
+"s": 553.62,
+"e": 553.77,
+"sec": "t36",
+"line": "7.17"
+},
+{
+"w": "not",
+"s": 553.77,
+"e": 554.08,
+"sec": "t36",
+"line": "7.17"
+},
+{
+"w": "on",
+"s": 554.08,
+"e": 554.23,
+"sec": "t36",
+"line": "7.17"
+},
+{
+"w": "track.",
+"s": 554.23,
+"e": 554.72,
+"sec": "t36",
+"line": "7.17"
+},
+{
+"w": "Today's",
+"s": 555.12,
+"e": 555.44,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "policies",
+"s": 555.5,
+"e": 556.0,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "lead",
+"s": 556.0,
+"e": 556.22,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "toward",
+"s": 556.28,
+"e": 556.63,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "almost",
+"s": 556.63,
+"e": 557.09,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "three",
+"s": 557.26,
+"e": 557.57,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "degrees",
+"s": 557.57,
+"e": 558.06,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "of",
+"s": 558.06,
+"e": 558.19,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "warming.",
+"s": 558.19,
+"e": 558.66,
+"sec": "t36",
+"line": "7.18"
+},
+{
+"w": "Getting",
+"s": 559.14,
+"e": 559.45,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "on",
+"s": 559.45,
+"e": 559.58,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "track",
+"s": 559.58,
+"e": 560.08,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "asks",
+"s": 560.21,
+"e": 560.57,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "something",
+"s": 560.57,
+"e": 561.04,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "of",
+"s": 561.04,
+"e": 561.14,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "you.",
+"s": 561.19,
+"e": 561.38,
+"sec": "t36",
+"line": "7.19"
+},
+{
+"w": "Say",
+"s": 562.17,
+"e": 562.39,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "yes",
+"s": 562.39,
+"e": 562.86,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "to",
+"s": 562.91,
+"e": 562.99,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "the",
+"s": 562.99,
+"e": 563.08,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "power",
+"s": 563.08,
+"e": 563.49,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "line",
+"s": 563.49,
+"e": 563.85,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "and",
+"s": 563.85,
+"e": 564.02,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "the",
+"s": 564.02,
+"e": 564.08,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "wind",
+"s": 564.08,
+"e": 564.45,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "turbine",
+"s": 564.45,
+"e": 565.02,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "you'd",
+"s": 565.02,
+"e": 565.22,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "rather",
+"s": 565.22,
+"e": 565.6,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "not",
+"s": 565.6,
+"e": 565.88,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "see.",
+"s": 565.98,
+"e": 566.36,
+"sec": "t37",
+"line": "7.20"
+},
+{
+"w": "When",
+"s": 566.88,
+"e": 567.0,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "a",
+"s": 567.0,
+"e": 567.045,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "data",
+"s": 567.05,
+"e": 567.42,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "center",
+"s": 567.42,
+"e": 567.8,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "comes",
+"s": 567.8,
+"e": 568.11,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "to",
+"s": 568.11,
+"e": 568.2,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "your",
+"s": 568.2,
+"e": 568.34,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "town,",
+"s": 568.34,
+"e": 568.85,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "ask",
+"s": 569.13,
+"e": 569.46,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "two",
+"s": 569.59,
+"e": 569.83,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "questions:",
+"s": 569.83,
+"e": 570.5,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "where",
+"s": 571.0,
+"e": 571.22,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "does",
+"s": 571.22,
+"e": 571.41,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "its",
+"s": 571.41,
+"e": 571.55,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "power",
+"s": 571.64,
+"e": 571.98,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "come",
+"s": 571.98,
+"e": 572.26,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "from,",
+"s": 572.26,
+"e": 572.83,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "hour",
+"s": 572.83,
+"e": 573.06,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "by",
+"s": 573.06,
+"e": 573.33,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "hour?",
+"s": 573.33,
+"e": 573.64,
+"sec": "t37",
+"line": "7.21"
+},
+{
+"w": "And",
+"s": 574.03,
+"e": 574.1,
+"sec": "t37",
+"line": "7.22"
+},
+{
+"w": "how",
+"s": 574.1,
+"e": 574.36,
+"sec": "t37",
+"line": "7.22"
+},
+{
+"w": "does",
+"s": 574.36,
+"e": 574.53,
+"sec": "t37",
+"line": "7.22"
+},
+{
+"w": "it",
+"s": 574.53,
+"e": 574.59,
+"sec": "t37",
+"line": "7.22"
+},
+{
+"w": "cool?",
+"s": 574.73,
+"e": 575.22,
+"sec": "t37",
+"line": "7.22"
+},
+{
+"w": "That",
+"s": 575.67,
+"e": 575.81,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "protects",
+"s": 575.87,
+"e": 576.24,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "your",
+"s": 576.24,
+"e": 576.37,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "bill,",
+"s": 576.37,
+"e": 576.85,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "your",
+"s": 577.05,
+"e": 577.23,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "air",
+"s": 577.31,
+"e": 577.72,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "and",
+"s": 577.91,
+"e": 578.16,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "your",
+"s": 578.16,
+"e": 578.33,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "river.",
+"s": 578.33,
+"e": 578.69,
+"sec": "t37",
+"line": "7.23"
+},
+{
+"w": "It",
+"s": 579.52,
+"e": 579.66,
+"sec": "t38",
+"line": "7.24"
+},
+{
+"w": "doesn't",
+"s": 579.66,
+"e": 580.02,
+"sec": "t38",
+"line": "7.24"
+},
+{
+"w": "ask",
+"s": 580.02,
+"e": 580.34,
+"sec": "t38",
+"line": "7.24"
+},
+{
+"w": "for",
+"s": 580.34,
+"e": 580.47,
+"sec": "t38",
+"line": "7.24"
+},
+{
+"w": "guilt.",
+"s": 580.47,
+"e": 581.04,
+"sec": "t38",
+"line": "7.24"
+},
+{
+"w": "Your",
+"s": 581.46,
+"e": 581.64,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "own",
+"s": 581.64,
+"e": 581.9,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "chatbot",
+"s": 581.9,
+"e": 582.33,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "question",
+"s": 582.33,
+"e": 582.88,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "is",
+"s": 582.88,
+"e": 583.05,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "not",
+"s": 583.05,
+"e": 583.34,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "the",
+"s": 583.4,
+"e": 583.47,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "problem,",
+"s": 583.47,
+"e": 584.06,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "says",
+"s": 584.32,
+"e": 584.57,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "the",
+"s": 584.62,
+"e": 584.69,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "data",
+"s": 584.69,
+"e": 584.98,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "scientist",
+"s": 584.98,
+"e": 585.54,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "Hannah",
+"s": 585.58,
+"e": 585.95,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "Ritchie.",
+"s": 585.95,
+"e": 586.52,
+"sec": "t38",
+"line": "7.25"
+},
+{
+"w": "Put",
+"s": 599.12,
+"e": 599.29,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "the",
+"s": 599.33,
+"e": 599.39,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "pressure",
+"s": 599.39,
+"e": 599.96,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "where",
+"s": 599.96,
+"e": 600.17,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "the",
+"s": 600.17,
+"e": 600.28,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "permits",
+"s": 600.28,
+"e": 600.86,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "are",
+"s": 600.86,
+"e": 600.94,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "signed.",
+"s": 600.94,
+"e": 601.44,
+"sec": "t39",
+"line": "7.26"
+},
+{
+"w": "Twenty",
+"s": 602.84,
+"e": 603.2,
+"sec": "t40",
+"line": "S.01"
+},
+{
+"w": "fifty.",
+"s": 603.2,
+"e": 603.77,
+"sec": "t40",
+"line": "S.01"
+},
+{
+"w": "You",
+"s": 604.42,
+"e": 604.49,
+"sec": "t40",
+"line": "S.02"
+},
+{
+"w": "step",
+"s": 604.49,
+"e": 604.79,
+"sec": "t40",
+"line": "S.02"
+},
+{
+"w": "outside",
+"s": 604.79,
+"e": 605.27,
+"sec": "t40",
+"line": "S.02"
+},
+{
+"w": "again.",
+"s": 605.27,
+"e": 605.64,
+"sec": "t40",
+"line": "S.02"
+},
+{
+"w": "Clean",
+"s": 606.29,
+"e": 606.71,
+"sec": "t40",
+"line": "S.03"
+},
+{
+"w": "air.",
+"s": 606.75,
+"e": 607.15,
+"sec": "t40",
+"line": "S.03"
+},
+{
+"w": "A",
+"s": 607.56,
+"e": 607.605,
+"sec": "t40",
+"line": "S.04"
+},
+{
+"w": "full",
+"s": 607.61,
+"e": 608.27,
+"sec": "t40",
+"line": "S.04"
+},
+{
+"w": "river.",
+"s": 608.27,
+"e": 608.7,
+"sec": "t40",
+"line": "S.04"
+},
+{
+"w": "In",
+"s": 609.34,
+"e": 609.43,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "the",
+"s": 609.43,
+"e": 609.56,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "Amazon,",
+"s": 609.56,
+"e": 610.16,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "the",
+"s": 610.16,
+"e": 610.48,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "old",
+"s": 610.52,
+"e": 610.77,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "scars",
+"s": 610.77,
+"e": 611.34,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "have",
+"s": 611.34,
+"e": 611.48,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "turned",
+"s": 611.48,
+"e": 611.84,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "green.",
+"s": 611.91,
+"e": 612.34,
+"sec": "t40",
+"line": "S.05"
+},
+{
+"w": "Under",
+"s": 612.92,
+"e": 613.14,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "Punjab,",
+"s": 613.14,
+"e": 613.83,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "the",
+"s": 614.03,
+"e": 614.075,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "groundwater",
+"s": 614.08,
+"e": 614.81,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "is",
+"s": 614.81,
+"e": 614.92,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "coming",
+"s": 614.92,
+"e": 615.25,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "back.",
+"s": 615.25,
+"e": 615.66,
+"sec": "t40",
+"line": "S.06"
+},
+{
+"w": "And",
+"s": 616.16,
+"e": 616.26,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "the",
+"s": 616.26,
+"e": 616.33,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "buildings",
+"s": 616.33,
+"e": 616.85,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "that",
+"s": 616.9,
+"e": 617.01,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "answer",
+"s": 617.07,
+"e": 617.51,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "a",
+"s": 617.51,
+"e": 617.545,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "whole",
+"s": 617.55,
+"e": 618.01,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "planet's",
+"s": 618.07,
+"e": 618.45,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "questions",
+"s": 618.45,
+"e": 619.2,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "run",
+"s": 619.3,
+"e": 619.5,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "on",
+"s": 619.5,
+"e": 619.64,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "sun,",
+"s": 619.64,
+"e": 620.25,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "on",
+"s": 620.38,
+"e": 620.56,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "wind,",
+"s": 620.56,
+"e": 621.03,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "on",
+"s": 621.35,
+"e": 621.48,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "the",
+"s": 621.48,
+"e": 621.56,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "heat",
+"s": 621.56,
+"e": 621.94,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "of",
+"s": 621.94,
+"e": 622.05,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "the",
+"s": 622.05,
+"e": 622.17,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "Earth",
+"s": 622.23,
+"e": 622.51,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "itself.",
+"s": 622.51,
+"e": 622.98,
+"sec": "t40",
+"line": "S.07"
+},
+{
+"w": "People",
+"s": 623.75,
+"e": 624.03,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "want",
+"s": 624.03,
+"e": 624.26,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "one",
+"s": 624.26,
+"e": 624.45,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "in",
+"s": 624.45,
+"e": 624.59,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "their",
+"s": 624.59,
+"e": 624.8,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "town.",
+"s": 624.85,
+"e": 625.07,
+"sec": "t40",
+"line": "S.08"
+},
+{
+"w": "Now",
+"s": 625.88,
+"e": 626.09,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "you",
+"s": 626.09,
+"e": 626.28,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "know",
+"s": 626.28,
+"e": 626.54,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "what",
+"s": 626.54,
+"e": 626.73,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "that",
+"s": 626.73,
+"e": 626.92,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "long,",
+"s": 626.97,
+"e": 627.5,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "quiet",
+"s": 627.5,
+"e": 628.2,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "building",
+"s": 628.2,
+"e": 628.75,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "stands",
+"s": 628.75,
+"e": 629.24,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "on.",
+"s": 629.24,
+"e": 629.44,
+"sec": "t41",
+"line": "S.09"
+},
+{
+"w": "A",
+"s": 630.03,
+"e": 630.075,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "question,",
+"s": 630.08,
+"e": 630.7,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "asked",
+"s": 631.02,
+"e": 631.39,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "at",
+"s": 631.39,
+"e": 631.55,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "a",
+"s": 631.55,
+"e": 631.61,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "town",
+"s": 631.61,
+"e": 632.0,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "meeting.",
+"s": 632.0,
+"e": 632.38,
+"sec": "t41",
+"line": "S.10"
+},
+{
+"w": "A",
+"s": 632.93,
+"e": 632.975,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "rule,",
+"s": 632.98,
+"e": 633.51,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "written",
+"s": 633.85,
+"e": 634.21,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "before",
+"s": 634.21,
+"e": 634.6,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "the",
+"s": 634.6,
+"e": 634.67,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "machines",
+"s": 634.67,
+"e": 635.23,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "arrived.",
+"s": 635.23,
+"e": 635.73,
+"sec": "t41",
+"line": "S.11"
+},
+{
+"w": "A",
+"s": 636.2,
+"e": 636.235,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "power",
+"s": 636.24,
+"e": 636.64,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "line",
+"s": 636.64,
+"e": 637.0,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "somebody",
+"s": 637.0,
+"e": 637.45,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "said",
+"s": 637.45,
+"e": 637.71,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "yes",
+"s": 637.71,
+"e": 638.11,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "to.",
+"s": 638.17,
+"e": 638.38,
+"sec": "t41",
+"line": "S.12"
+},
+{
+"w": "A.I.",
+"s": 639.2,
+"e": 639.72,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "won't",
+"s": 639.72,
+"e": 640.0,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "decide",
+"s": 640.05,
+"e": 640.5,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "what",
+"s": 640.5,
+"e": 640.67,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "happens",
+"s": 640.67,
+"e": 641.07,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "to",
+"s": 641.12,
+"e": 641.22,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "the",
+"s": 641.22,
+"e": 641.39,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "Earth.",
+"s": 641.39,
+"e": 641.81,
+"sec": "t42",
+"line": "S.13"
+},
+{
+"w": "It",
+"s": 642.18,
+"e": 642.39,
+"sec": "t42",
+"line": "S.14"
+},
+{
+"w": "will",
+"s": 642.39,
+"e": 642.54,
+"sec": "t42",
+"line": "S.14"
+},
+{
+"w": "decide",
+"s": 642.54,
+"e": 642.99,
+"sec": "t42",
+"line": "S.14"
+},
+{
+"w": "how",
+"s": 642.99,
+"e": 643.23,
+"sec": "t42",
+"line": "S.14"
+},
+{
+"w": "fast.",
+"s": 643.23,
+"e": 643.77,
+"sec": "t42",
+"line": "S.14"
+},
+{
+"w": "The",
+"s": 644.34,
+"e": 644.41,
+"sec": "t42",
+"line": "S.15"
+},
+{
+"w": "direction",
+"s": 644.41,
+"e": 645.03,
+"sec": "t42",
+"line": "S.15"
+},
+{
+"w": "is",
+"s": 645.03,
+"e": 645.26,
+"sec": "t42",
+"line": "S.15"
+},
+{
+"w": "ours.",
+"s": 645.33,
+"e": 645.79,
+"sec": "t42",
+"line": "S.15"
+},
+{
+"w": "Set",
+"s": 646.13,
+"e": 646.37,
+"sec": "t42",
+"line": "S.16"
+},
+{
+"w": "it",
+"s": 646.37,
+"e": 646.47,
+"sec": "t42",
+"line": "S.16"
+},
+{
+"w": "first.",
+"s": 646.47,
+"e": 647.1,
+"sec": "t42",
+"line": "S.16"
+},
+{
+"w": "This",
+"s": 647.92,
+"e": 648.16,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "channel",
+"s": 648.16,
+"e": 648.49,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "exists",
+"s": 648.49,
+"e": 649.12,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "so",
+"s": 649.12,
+"e": 649.32,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "that",
+"s": 649.32,
+"e": 649.49,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "superintelligence",
+"s": 649.49,
+"e": 650.5,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "goes",
+"s": 650.5,
+"e": 650.79,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "well",
+"s": 650.79,
+"e": 651.03,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "for",
+"s": 651.03,
+"e": 651.24,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "everybody,",
+"s": 651.39,
+"e": 652.01,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "on",
+"s": 652.34,
+"e": 652.46,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "a",
+"s": 652.46,
+"e": 652.53,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "living",
+"s": 652.53,
+"e": 652.97,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "Earth.",
+"s": 652.97,
+"e": 653.2,
+"sec": "t43",
+"line": "S.17"
+},
+{
+"w": "Want",
+"s": 653.83,
+"e": 654.02,
+"sec": "t43",
+"line": "S.18"
+},
+{
+"w": "that",
+"s": 654.02,
+"e": 654.17,
+"sec": "t43",
+"line": "S.18"
+},
+{
+"w": "too?",
+"s": 654.24,
+"e": 654.49,
+"sec": "t43",
+"line": "S.18"
+},
+{
+"w": "Then",
+"s": 654.96,
+"e": 655.12,
+"sec": "t43",
+"line": "S.19"
+},
+{
+"w": "subscribe.",
+"s": 655.12,
+"e": 655.76,
+"sec": "t43",
+"line": "S.19"
+},
+{
+"w": "Want",
+"s": 656.57,
+"e": 656.77,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "to",
+"s": 656.77,
+"e": 656.86,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "learn",
+"s": 656.86,
+"e": 657.12,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "how",
+"s": 657.12,
+"e": 657.31,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "films",
+"s": 657.31,
+"e": 657.73,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "like",
+"s": 657.73,
+"e": 657.88,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "this",
+"s": 657.88,
+"e": 658.12,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "are",
+"s": 658.12,
+"e": 658.2,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "made?",
+"s": 658.2,
+"e": 658.57,
+"sec": "t44",
+"line": "S.20"
+},
+{
+"w": "I",
+"s": 659.12,
+"e": 659.18,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "will",
+"s": 659.18,
+"e": 659.33,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "share",
+"s": 659.33,
+"e": 659.57,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "my",
+"s": 659.57,
+"e": 659.71,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "knowledge",
+"s": 659.71,
+"e": 660.11,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "soon.",
+"s": 660.11,
+"e": 660.56,
+"sec": "t44",
+"line": "S.21"
+},
+{
+"w": "The",
+"s": 660.96,
+"e": 661.005,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "waitlist",
+"s": 661.01,
+"e": 661.54,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "is",
+"s": 661.54,
+"e": 661.71,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "in",
+"s": 661.71,
+"e": 661.79,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "the",
+"s": 661.79,
+"e": 661.86,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "pinned",
+"s": 661.86,
+"e": 662.2,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "comment.",
+"s": 662.2,
+"e": 662.82,
+"sec": "t44",
+"line": "S.22"
+},
+{
+"w": "And",
+"s": 663.66,
+"e": 663.87,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "on",
+"s": 663.91,
+"e": 664.05,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "a",
+"s": 664.05,
+"e": 664.11,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "beach",
+"s": 664.11,
+"e": 664.6,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "somebody",
+"s": 664.6,
+"e": 665.07,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "guarded,",
+"s": 665.07,
+"e": 665.64,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "a",
+"s": 665.97,
+"e": 666.015,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "green",
+"s": 666.02,
+"e": 666.42,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "turtle",
+"s": 666.42,
+"e": 666.92,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "comes",
+"s": 666.97,
+"e": 667.23,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "ashore",
+"s": 667.23,
+"e": 667.7,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "to",
+"s": 667.7,
+"e": 667.85,
+"sec": "t45",
+"line": "S.23"
+},
+{
+"w": "nest.",
+"s": 667.85,
+"e": 668.49,
+"sec": "t45",
+"line": "S.23"
+}
+]
+}

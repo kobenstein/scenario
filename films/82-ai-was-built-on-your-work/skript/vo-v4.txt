@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 Artificial intelligence was built on your work.
+=======
+A.I. was built on your work.
+>>>>>>> origin/main
 
 The answer you typed into a forum, late at night, to help a stranger. The review you wrote. The post you shared. The photo, with the caption you thought about for a minute.
 

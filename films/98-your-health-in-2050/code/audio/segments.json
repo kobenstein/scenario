@@ -1,0 +1,233 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] Your health in twenty fifty, if we get A.I. right, doesn't depend on what you can pay.\n\nYour doctor prescribes a brand-new medicine. A.I. helped design it in months, not years. You pick it up that afternoon. The pharmacist just hands it over. And no bill follows you home. Its price was settled the day it was discovered.\n\nBut if A.I. finds cures faster than ever, will they reach you, or only the people who can pay?",
+  "chars": 417
+ },
+ {
+  "id": "t01",
+  "sec": "1",
+  "text": "Today, even rich countries usually wait a few years for a vital new medicine. The poorest wait about eight. Eight years. And that gap isn't closing.\n\nThat wait isn't a law of nature. A cure is a discovery. A cure for everyone is a decision. And for the cures A.I. will help us find, that decision is still open. So we can still get it right.\n\nThe discovery part is already under way. Demis Hassabis runs a company built to design new medicines with A.I. He thinks big.",
+  "chars": 468
+ },
+ {
+  "id": "C1",
+  "sec": "1",
+  "clip": true,
+  "speaker": "Demis Hassabis",
+  "quote": "So I think eventually, these types of technologies should be able to help across almost every therapeutic area."
+ },
+ {
+  "id": "t02",
+  "sec": "1",
+  "text": "Maybe. But consider who's talking. His company has raised billions from investors. Its medicines are still on their way to the clinic.\n\nOne online tracker counts the medicines discovered by A.I. and approved anywhere. So far: zero. A decision on one candidate could come within months, for a skin disease, though not everyone agrees it counts. A treatment, not a cure.",
+  "chars": 368,
+  "pauses": [
+   "zero.|A"
+  ]
+ },
+ {
+  "id": "t03",
+  "sec": "1",
+  "text": "Predicting illness is moving fast, too. Researchers trained an A.I. on the health records of British volunteers. It estimates a person's risk for more than a thousand diseases, years ahead. For now, it's a research tool, and the rules for patients are still in their infancy.\n\nSo say the cures do come, faster than ever. What would still be slow?",
+  "chars": 346,
+  "midroll": true
+ },
+ {
+  "id": "t04",
+  "sec": "2",
+  "text": "The world has run that test before.\n\nThe test ran with HIV. An Indian drug maker offered the treatment to an aid group for less than a dollar a day. Problem solved? Years later, only one in forty people in Africa who needed it was getting it.\n\nThe World Health Organization named two main reasons: the drugs still cost too much, and there were too few trained people. Price. And people. Both still hold medicines back today.",
+  "chars": 424,
+  "pauses": [
+   "solved?|Years"
+  ]
+ },
+ {
+  "id": "t05",
+  "sec": "2",
+  "text": "Picture an arrivals board for new medicines. Next to the poorest countries, it still reads: eight years late. The goal for twenty fifty: on time. So what would it take?",
+  "chars": 168
+ },
+ {
+  "id": "t06",
+  "sec": "3",
+  "text": "First, the price. It takes one rule: set an access price at the moment of discovery.\n\nIf public money or the public's data helped find a medicine, two things are agreed before it's ever sold. What it will cost. And how soon everyone gets it.\n\nNot charity. A deal. You helped pay for the search, so you can afford what it finds.",
+  "chars": 327
+ },
+ {
+  "id": "t07",
+  "sec": "3",
+  "text": "Naive? Prices get decided all the time. Just late.\n\nAmerica's Medicare has negotiated Ozempic down to less than a third of its old list price. Same medicine. A different decision.\n\nIn India, the patent ran out. Now a month of the cheapest generic costs less than one day at the American list price.\n\nAnd it isn't only medicines. A heart bypass at Devi Shetty's hospital in Bangalore reportedly costs a small fraction of the typical American price. He wants to go further.",
+  "chars": 471
+ },
+ {
+  "id": "C2",
+  "sec": "3",
+  "clip": true,
+  "speaker": "Devi Shetty",
+  "quote": "… dissociate healthcare from wealth …"
+ },
+ {
+  "id": "t08",
+  "sec": "3",
+  "text": "A promise, not yet a fact. But each of these came late, or in one place only. The rule decides at the start.\n\nAnd A.I. models like that risk predictor learn from ordinary people's health records. Maybe yours. When the public brings the data, it has earned a say in the price.\n\nIt isn't free. The public pays up front. And the makers give up the highest price they could charge.",
+  "chars": 377
+ },
+ {
+  "id": "t09",
+  "sec": "3",
+  "text": "Drug makers object: lower prices, fewer new medicines. If nobody can earn a fortune, who takes the risk on the next cure?",
+  "chars": 121,
+  "midroll": true
+ },
+ {
+  "id": "t10",
+  "sec": "3",
+  "text": "They're half right. Hassabis himself puts it at ten years and billions of dollars for a single drug. So the reward has to stay. It can just be paid another way.\n\nEngland has already tested this with antibiotics: a fixed yearly fee. Makers are paid for having the medicine ready, not for how much they sell. So nobody profits from overuse.\n\nAnd if A.I. shrinks that decade, the case for sky-high prices shrinks with it.",
+  "chars": 418
+ },
+ {
+  "id": "t11",
+  "sec": "3",
+  "text": "That's the first step. Untested as one rule, but every part of it already exists.",
+  "chars": 81
+ },
+ {
+  "id": "t12",
+  "sec": "3",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, not only for those who can pay. Want that too? Then subscribe.",
+  "chars": 164,
+  "cta": true
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "But a fair price only gets a medicine to the shelf. A cure without people to deliver it is just a press release. So who carries it to the door?",
+  "chars": 143
+ },
+ {
+  "id": "t14",
+  "sec": "4",
+  "text": "Twenty fifty. Kisumu, Kenya. A two-year-old is burning with fever. Akinyi, the health worker for her street, kneels beside him. Her phone helps her judge how serious it is. A doctor joins by video. Akinyi explains it to his mother in Dholuo, their own language. The antibiotic costs about as much as a loaf of bread. And Akinyi is paid on time, every month.",
+  "chars": 357
+ },
+ {
+  "id": "t15",
+  "sec": "4",
+  "text": "Akinyi is fiction. Her backpack is not.\n\nKenya already has about a hundred thousand community health promoters. Each looks after a hundred households, with a scale, a thermometer and a tape that checks a child's arm for hunger. Their stipend, reportedly, doesn't always come on time. And plans to add A.I. are still mostly plans.",
+  "chars": 329
+ },
+ {
+  "id": "t16",
+  "sec": "4",
+  "text": "So the second step isn't a machine. It's people, trained, trusted and paid on time. Rwanda's former health minister, Agnes Binagwaho, wrote where progress starts.",
+  "chars": 162
+ },
+ {
+  "id": "t17",
+  "sec": "4",
+  "text": "Community engagement is the cornerstone of meaningful progress in health equity and the strengthening of health systems.",
+  "chars": 120,
+  "card": "Q1",
+  "speaker": "Agnes Binagwaho",
+  "quote": "Community engagement is the cornerstone of meaningful progress in health equity and the strengthening of health systems.",
+  "source": "quote card (written)"
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "In a single year, nearly five million children died before turning five. Most of those deaths were preventable with proven, low-cost care. Those children didn't need a discovery. They needed someone at the door.",
+  "chars": 211,
+  "pause": true
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "But even with fair prices and an Akinyi on every street, one gap stays open. It runs straight through the richest countries on Earth.\n\nIn England, a woman in the poorest neighborhoods can expect about twenty fewer years in good health than a woman in the richest. Twenty years. Same country.",
+  "chars": 291,
+  "pause": true
+ },
+ {
+  "id": "t20",
+  "sec": "4",
+  "text": "The goal for twenty fifty isn't endless life for a few. It's those twenty years, for everyone.\n\nSo the warnings A.I. learns to give can't stop at the richer end of town. And your part: an A.I. can name your risk, but it can't take the walk for you.\n\nAnd every illness prevented spares the planet too: health care causes around four to five percent of the world's greenhouse gases.\n\nSo is anyone writing fair access into a rule for the whole world?",
+  "chars": 447,
+  "midroll": true
+ },
+ {
+  "id": "t21",
+  "sec": "5",
+  "text": "For pandemics, a first rule has been agreed, in the World Health Organization's new pandemic agreement. In a pandemic emergency, drug makers who join its system would aim to offer the WHO a fifth of what they make against it. At least half of that donated, the rest sold at affordable prices, to the countries in greatest need.",
+  "chars": 327
+ },
+ {
+  "id": "t22",
+  "sec": "5",
+  "text": "The head of the World Health Organization, Tedros Adhanom Ghebreyesus, on the day it passed.",
+  "chars": 92
+ },
+ {
+  "id": "C3",
+  "sec": "5",
+  "clip": true,
+  "speaker": "Tedros Adhanom Ghebreyesus",
+  "quote": "[wording from the video, to be confirmed]"
+ },
+ {
+  "id": "t23",
+  "sec": "5",
+  "text": "The details should be settled by next May. A target, not a promise.\n\nThat's the third step: a rule for everyone, agreed before the emergency. The same deal could cover the cures A.I. finds.",
+  "chars": 189
+ },
+ {
+  "id": "t24",
+  "sec": "5",
+  "text": "One A.I. lab chief wrote that if A.I. helps rich countries and does little for poor ones, it would be a terrible moral failure. Yet he also called five to ten years after powerful A.I. a reasonable time for a good share of the health gains to reach the poorest. Roughly today's wait. If that's the good outcome, the bar is too low.",
+  "chars": 331
+ },
+ {
+  "id": "t25",
+  "sec": "5",
+  "text": "So raise it. Goals, not forecasts. By twenty thirty: an access price on every medicine found with public help, the first A.I. medicines included. By twenty thirty-five: A.I. help in every village clinic, in the local language, in trained and paid hands. By twenty forty: no one pushed into poverty by the price of a medicine. By twenty fifty: a new cure reaches Kisumu the same year as Ohio. The arrivals board reads: on time.",
+  "chars": 426
+ },
+ {
+  "id": "t26",
+  "sec": "5",
+  "text": "That's a to-do list. Three lines on it are yours, in the next twelve months. Before May, ask your representative where your country stands on that clause. A short email is enough. When someone asks for your health data, ask what the public gets back. Your data shouldn't help build a medicine you can't afford. And book the check-up you keep putting off, while any trouble is still small.",
+  "chars": 388
+ },
+ {
+  "id": "t27",
+  "sec": "6",
+  "text": "So, will the cures reach you, or only the people who can pay?\n\nThat isn't up to A.I. Science didn't set those eight years. People did.",
+  "chars": 134
+ },
+ {
+  "id": "t28",
+  "sec": "6",
+  "text": "A cure is a discovery. A cure for everyone is a decision.",
+  "chars": 57
+ },
+ {
+  "id": "t29",
+  "sec": "6",
+  "text": "This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, in your town and in Kisumu. Want that too? Then subscribe.",
+  "chars": 160,
+  "cta": true
+ },
+ {
+  "id": "t30",
+  "sec": "6",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t31",
+  "sec": "6",
+  "text": "Twenty fifty. You pick up a brand-new medicine. That same afternoon in Kisumu, Akinyi opens the same box, for a child on her street. Same medicine. Zero years apart.",
+  "chars": 165
+ }
+]

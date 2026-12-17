@@ -1,0 +1,63 @@
+{
+ "K1": {
+  "speaker": "Jan Kulveit",
+  "role": "Researcher, Charles University, Prague",
+  "date": "2025",
+  "src": "Alignment of Complex Systems · HAAISS 2025",
+  "quote": "It's not the case that the state … loves you or cares about you, but the states care about you because they need you.",
+  "cues": [
+   "It's not the case that the state",
+   "loves you or cares about you,",
+   "but states care about you",
+   "because they need you."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025"
+ },
+ "K4": {
+  "speaker": "Geoffrey Hinton",
+  "role": "Nobel laureate in physics",
+  "date": "Nov 2026",
+  "src": "Sinead Bovell · interview",
+  "quote": "It all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+  "cues": [
+   "It all depends on having workers",
+   "who work for a living",
+   "and you tax their income.",
+   "That's the core",
+   "of the taxation system.",
+   "And that's all going to",
+   "fall apart."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026"
+ },
+ "K6": {
+  "speaker": "Erik Brynjolfsson",
+  "role": "Stanford economist",
+  "date": "Nov 2026",
+  "src": "Revelio Labs · talk",
+  "quote": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+  "cues": [
+   "What we found was that",
+   "young workers had falling",
+   "employment, not so much",
+   "because they were being laid off,",
+   "but they just weren't",
+   "being hired as much."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026"
+ },
+ "K5": {
+  "speaker": "Erik Brynjolfsson",
+  "role": "Stanford economist",
+  "date": "Nov 2026",
+  "src": "Revelio Labs · talk",
+  "quote": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+  "cues": [
+   "I believe we can create a world",
+   "of widely shared prosperity,",
+   "but it's not going to happen",
+   "automatically."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026"
+ }
+}

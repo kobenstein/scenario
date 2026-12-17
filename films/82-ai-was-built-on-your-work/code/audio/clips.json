@@ -1,5 +1,6 @@
 {
  "_comment": "Film 82 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+<<<<<<< HEAD
  "clips": [
   {
    "id": "K2",
@@ -116,4 +117,7 @@
    "cue_end": 11.13
   }
  ]
+=======
+ "clips": []
+>>>>>>> origin/main
 }

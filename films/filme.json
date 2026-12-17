@@ -669,12 +669,55 @@
   "nr": 82,
   "ordner": "82-ai-was-built-on-your-work",
   "titel": "AI Was Built on Your Work",
+<<<<<<< HEAD
   "video": "WsMMqtMZo2I",
+=======
+  "video": "G_4bGyj4Ho8",
+>>>>>>> origin/main
   "veroeffentlicht": "2026-12-16",
   "skript_quellen": [
    "film-82-theft-of-labor"
   ],
   "thumbnail_quelle": "scenario/thumbnails/film-82",
   "code_herkunft": "claude/project-thread-t88dva:films/82-ai-was-built-on-your-work"
+<<<<<<< HEAD
+=======
+ },
+ {
+  "nr": 102,
+  "ordner": "102-the-earth-in-2050",
+  "titel": "The Earth in 2050 If We Get AI Right",
+  "video": "Omt-ewyS8UE",
+  "veroeffentlicht": "2026-12-19",
+  "skript_quellen": [
+   "film-102-earth-2050"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-102",
+  "code_herkunft": "claude/project-thread-9m1izj:films/102-the-earth-in-2050"
+ },
+ {
+  "nr": 98,
+  "ordner": "98-your-health-in-2050",
+  "titel": "Your Health in 2050 If We Get AI Right",
+  "video": "3zTKhi6P4lc",
+  "veroeffentlicht": "2026-12-21",
+  "skript_quellen": [
+   "film-98-health-2050"
+  ],
+  "thumbnail_quelle": "scenario/thumbnails/film-98",
+  "code_herkunft": "claude/project-thread-20vy54:films/98-your-health-in-2050"
+ },
+ {
+  "nr": 89,
+  "ordner": "89-power-in-2050",
+  "titel": "Power in 2050 If We Get AI Right",
+  "video": "9gqBPkzC5d4",
+  "veroeffentlicht": "2026-12-22",
+  "skript_quellen": [
+   "film-89-weg-zum-guten-2050"
+  ],
+  "thumbnail_quelle": "drive:#89/2 Thumbnails (V3 aiforall)",
+  "code_herkunft": "claude/project-thread-9iycrj:films/89-power-in-2050"
+>>>>>>> origin/main
  }
 ]

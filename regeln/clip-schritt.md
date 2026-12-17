@@ -17,9 +17,9 @@ Deshalb gilt eine eigene, vorsichtige Grenze mit Puffer: **Ziel ≤ 8 % der Lauf
 
 | Regel | Wert |
 |---|---|
-| Clips pro Film | 3–6 |
+| Clips pro Film | 5–10 (Filme 15–25 Min, Jakob 17.12.; vorher 3–6) |
 | Länge pro Clip | 4–15 s (Ziel 6–12 s), nie über 20 s |
-| Anteil am Film | Ziel ≤ 8 %, hart ≤ 10 % (10-Min-Film: Ziel ≤ 48 s, hart ≤ 60 s) |
+| Anteil am Film | Ziel ≤ 8 %, hart ≤ 10 % (20-Min-Film: Ziel ≤ 96 s, hart ≤ 120 s) |
 | Aus einem Quellvideo | höchstens 2 Clips und zusammen ≤ 20 s |
 | Abstand | zwischen zwei Clips mindestens 45 s eigener Film |
 | Einordnung | jeder Clip hat einen eigenen VO-Satz davor oder danach (wer, wann, warum es zählt) |
@@ -40,6 +40,7 @@ Deshalb gilt eine eigene, vorsichtige Grenze mit Puffer: **Ziel ≤ 8 % der Lauf
 - **Shotliste:** Clips als eigene Zeilen. Übergang ohne Blende: Die Animation führt in einen Rahmen oder Bildschirm hinein, in dem der Clip läuft, und danach wieder heraus.
 - **Download:** yt-dlp mit Cookies (Weg im Projektgedächtnis), genau die Zeitmarken plus 1 s Rand, Ton prüfen.
 - **Bild:** neben dem Namen Rolle + Jahr + „ORIGINAL FOOTAGE“. Eigene englische Untertitel wie beim Sprecher; vorhandene eingebrannte Untertitel im Clip vermerken (`burned: true`).
+- **Sprecher im Bild (Lehre #89 V2, 16.12.2026):** Zeigt die Quelle zu Beginn jemand anderen groß (Moderatorin, geteiltes Bild) oder fast nur eine Folie, darf diese Person nicht groß im Bild sein, während der Sprecher redet. Lösungen: In-Punkt hinter den Kamerawechsel legen (K4: nur die Totale), Ausschnitt auf die Kachel des Sprechers bis zum Quellschnitt (K5: `crop` + `crop_until`), Ausschnitt auf Redner und Folie (K1) oder J-Schnitt: Der Ton startet, das Bild davor hält, bis der Sprecher zu sehen ist (K6: `pic_in`). Ton und Bild aus derselben Schnittliste schneiden (#89: `audio/clips_cfg.json` → `tools/clipframes.py`), sonst laufen Lippen und Ton auseinander.
 - **Mix:** Musik unter dem Clip stark ducken, keine SFX über dem O-Ton.
 - **Anteil-Check vor dem Render:** `python3 tools/clip_check.py <clips.json> <timing.json>` muss grün sein.
 
@@ -47,6 +48,7 @@ Deshalb gilt eine eigene, vorsichtige Grenze mit Puffer: **Ziel ≤ 8 % der Lauf
 
 - Beschreibung: Block `ORIGINAL FOOTAGE (marked in the film, nothing in it is generated)` mit Sprecher, Quelle und Link pro Clip, vor `SOURCES`. Die YPP-Zeile lautet dann: „Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice.“
 - Nach dem privaten Upload in Studio unter **Prüfungen / Urheberrecht** nachsehen (Jakob oder per Remote Control am iMac), bevor das Video öffentlich wird. Gibt es einen Anspruch: Clip durch eine Zitatkarte ersetzen und neu hochladen.
+- **Fassung tauschen ohne Lücke (Lehre #89 V2, 16.12.2026):** Die neue Fassung (z. B. Clips statt Zitatkarten) privat mit demselben `publishAt` hochladen, solange die alte den Slot hält. Erst wenn die neue fertig verarbeitet ist: die alte ausplanen (`publishAt` weg, privat lassen, nie löschen) und in der Playlist an derselben Position tauschen (neue einfügen, dann den alten Eintrag löschen). Werkzeug: `films/89-power-in-2050/code/tools/upload89.py unschedule|swap`. Ein GET direkt nach dem Update zeigt bis ~15 s alte Werte. Mid-Rolls, Endscreen, Test & Compare und Pin gehören danach zur neuen ID (Studio).
 
 ## Quellen-Ampel
 

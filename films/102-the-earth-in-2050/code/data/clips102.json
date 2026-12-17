@@ -1,0 +1,42 @@
+{
+ "C3": {
+  "speaker": "Erin Brockovich",
+  "role": "environmental campaigner",
+  "date": "OCT 2026",
+  "src": "Offline with Jon Favreau (Crooked Media), 3.10.2026",
+  "tag": "OFFLINE WITH JON FAVREAU · CROOKED MEDIA · OCT 2026",
+  "quote": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+  "cues": [
+   "Look, I don't think this is about",
+   "trying to stop innovation.",
+   "This is about where",
+   "you're building them,",
+   "how you're building them,",
+   "what resources are going",
+   "to be taken without",
+   "any type of questions.",
+   "They don't want you",
+   "to ask questions."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+  "status": "wording checked against the original sound (Whisper, 16.12.2026); cut 0.23-14.32 s of C3.mp4 = YouTube F0rQlYyjx3o 25:44.73-25:58.82"
+ },
+ "C2": {
+  "speaker": "Hannah Ritchie",
+  "role": "data scientist, Our World in Data",
+  "date": "AUG 2026",
+  "src": "The Prof G Pod – Scott Galloway, 20.8.2026",
+  "tag": "THE PROF G POD · SCOTT GALLOWAY · AUG 2026",
+  "quote": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+  "cues": [
+   "But I think the second thing",
+   "that I think people",
+   "underappreciate is the challenge",
+   "with energy demand for AI",
+   "is really a geographical",
+   "and localized problem."
+  ],
+  "lower_third": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+  "status": "wording checked against the original sound (Whisper, 16.12.2026); cut 0.21-10.90 s of C2.mp4 = YouTube GkAtcFOudDE 03:15.24-03:25.93; burned-in logo THE PROF G POD top right"
+ }
+}

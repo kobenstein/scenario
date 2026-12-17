@@ -1,0 +1,38 @@
+{
+ "_comment": "Film 98 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter block (hook · the wait + the old test · step 1 the price · step 2 people (Kisumu) · step 3 a rule for everyone + goals · close + 15 s end screen); mystic, no drums, no uplift-pop, NO choir/voices (REGELN 14.2). Prompts describe only music and abstract images (no topic words such as health or medicine: they trip the content filter). Prompt sent = style + ' A <len> track. ' + mood. Every track goes through fal-ai/demucs (htdemucs, stems [vocals], wav); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f98/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a calm, mystical documentary: deep slow evolving drones, wide soft pads in long chords, sparse piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop, not cheesy. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "0:45",
+   "mood": "the opening: an ordinary afternoon seen as if from the future, a small paper box handed across a counter, a quiet question hanging in the air; a low drone from the first second, single clear piano notes falling into reverb, faint high glass tones; curious and open, still, steady, no build-up, ends on a held unresolved tone"
+  },
+  "M1": {
+   "chapter": "1-2",
+   "len": "2:30",
+   "mood": "waiting: long years passing, a slow clock in an empty hall, a laboratory window at night, an old story from twenty years ago told again; patient and grave, slowly turning pad chords, a gentle repeating three-note piano figure with long gaps, cool bowed glass, a quiet seriousness; even and steady for the whole length"
+  },
+  "M2": {
+   "chapter": "3",
+   "len": "2:45",
+   "mood": "a fair deal being written: careful hands at a table, numbers settling, a door opening a little wider; clear and deliberate, deep drone with open fifths, measured felt piano, warm glass shimmer, calm concentration with a thread of quiet hope; restrained, gently unresolved, even for the whole length"
+  },
+  "M3": {
+   "chapter": "4",
+   "len": "2:30",
+   "mood": "a warm evening in an East African lakeside town, a street of small houses, a woman with a backpack walking from door to door, a child resting; tender and human, warm low pads, soft felt piano with a simple kind melody that comes and goes, gentle kalimba-like glass plucks far in the background, then later a little darker and thoughtful; intimate, calm, never sentimental, never loud"
+  },
+  "M4": {
+   "chapter": "5",
+   "len": "2:20",
+   "mood": "clear cool morning light over a wide open landscape, a long road leading forward, steps taken one at a time; focused and resolute, deep drone, slow pad chords that open step by step, clear piano, bright glass harmonica; a thread of resolve that grows slightly, still calm and mysterious, never triumphant",
+   "mood_v1_declined": "a rule for the whole world: a large quiet assembly hall, a long list of goals written one by one, a departures board turning to on time; focused and resolute, deep drone, slow rising pad chords that open step by step, clear piano, bright glass harmonica; a thread of resolve that grows slightly, still calm and mysterious, never triumphant  [declined by the fal content filter (content_policy_violation)]",
+   "note": "v2 = the generated track. Only its opening words are recorded exactly; the tail of this mood is reconstructed from v1 (same instrumentation)."
+  },
+  "M5": {
+   "chapter": "6+end",
+   "len": "1:30",
+   "mood": "the close and the end screen: the same afternoon in two places at once, a small box opened in two homes far apart; calm and warm, soft pads and felt piano with a gentle open chord progression, glowing glass shimmer, only slightly warm, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}

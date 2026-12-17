@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
  "duration": 660.065,
  "end_screen": {
   "start": 645.065,
@@ -7,22 +8,42 @@
   "call": "t50",
   "call_start": 626.155,
   "call_end": 637.025,
+=======
+ "duration": 650.34,
+ "end_screen": {
+  "start": 635.34,
+  "dur": 15.0,
+  "end": 650.34,
+  "call": "t50",
+  "call_start": 616.43,
+  "call_end": 627.3,
+>>>>>>> origin/main
   "tail_after_vo": 16.0,
   "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t35": {
+<<<<<<< HEAD
    "start": 400.135,
    "end": 409.145
   },
   "t50": {
    "start": 626.155,
    "end": 637.025
+=======
+   "start": 390.41,
+   "end": 399.42
+  },
+  "t50": {
+   "start": 616.43,
+   "end": 627.3
+>>>>>>> origin/main
   }
  },
  "slots": [
   {
    "id": "K2",
+<<<<<<< HEAD
    "kind": "clip",
    "sec": "1",
    "start": 127.72,
@@ -30,10 +51,21 @@
    "dur": 10.56,
    "under": false,
    "placeholder": false,
+=======
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 126.63,
+   "end": 134.18,
+   "dur": 7.55,
+   "under": true,
+   "placeholder": true,
+   "take": "t14",
+>>>>>>> origin/main
    "speaker": "Sam Altman",
    "org": "OpenAI",
    "source": "ZEITMARKE OFFEN",
    "topic": "Fair Use / ob Urheber bezahlt werden sollen",
+<<<<<<< HEAD
    "file": "K2.mp4",
    "file_in_s": 0.0,
    "file_out_s": 10.56
@@ -47,20 +79,47 @@
    "dur": 10.965,
    "under": false,
    "placeholder": false,
+=======
+   "ersatz_text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+   "lead_take_for_clip": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
+   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K2.wav, rerun.sh puts lead take + clip here and everything after moves."
+  },
+  {
+   "id": "K1",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 187.66,
+   "end": 193.36,
+   "dur": 5.7,
+   "under": true,
+   "placeholder": true,
+   "take": "t19",
+>>>>>>> origin/main
    "speaker": "Matthew Prince",
    "org": "Cloudflare",
    "source": "ZEITMARKE OFFEN",
    "topic": "wer das Netz bezahlt / KI-Firmen sollen zahlen",
+<<<<<<< HEAD
    "file": "K1.mp4",
    "file_in_s": 0.0,
    "file_out_s": 10.965
+=======
+   "ersatz_text": "In his words: The web has never been free. Someone has always paid for it.",
+   "lead_take_for_clip": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
+   "note": "no clip yet: the narrator says the ersatz line. With <clipwav>/K1.wav, rerun.sh puts lead take + clip here and everything after moves."
+>>>>>>> origin/main
   },
   {
    "id": "K3",
    "kind": "ersatz",
    "sec": "2",
+<<<<<<< HEAD
    "start": 275.475,
    "end": 282.495,
+=======
+   "start": 265.75,
+   "end": 272.77,
+>>>>>>> origin/main
    "dur": 7.02,
    "under": true,
    "placeholder": true,
@@ -77,6 +136,7 @@
  "clips": [
   {
    "id": "K2",
+<<<<<<< HEAD
    "kind": "clip",
    "sec": "1",
    "start": 127.72,
@@ -90,14 +150,42 @@
    "start": 191.97,
    "end": 202.935,
    "under": false
+=======
+   "take": "t14",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 126.63,
+   "end": 134.18,
+   "under": true,
+   "speaker": "Sam Altman",
+   "text": "His company's case, like Microsoft's, is fair use: the result transforms the original instead of replacing it.",
+   "source": "ZEITMARKE OFFEN"
+  },
+  {
+   "id": "K1",
+   "take": "t19",
+   "kind": "ersatz",
+   "sec": "1",
+   "start": 187.66,
+   "end": 193.36,
+   "under": true,
+   "speaker": "Matthew Prince",
+   "text": "In his words: The web has never been free. Someone has always paid for it.",
+   "source": "ZEITMARKE OFFEN"
+>>>>>>> origin/main
   },
   {
    "id": "K3",
    "take": "t26",
    "kind": "ersatz",
    "sec": "2",
+<<<<<<< HEAD
    "start": 275.475,
    "end": 282.495,
+=======
+   "start": 265.75,
+   "end": 272.77,
+>>>>>>> origin/main
    "under": true,
    "speaker": "Marshall Miller",
    "text": "In the foundation's own words: these declines reflect the impact of generative AI and social media.",

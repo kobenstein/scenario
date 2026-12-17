@@ -2,10 +2,17 @@
  {
   "id": "t00",
   "sec": "H",
+<<<<<<< HEAD
   "text": "[calm, conversational] Artificial intelligence was built on your work.",
   "script": "Artificial intelligence was built on your work.",
   "chars": 70,
   "hash": "66c00d7f2e89"
+=======
+  "text": "[calm, conversational] A.I. was built on your work.",
+  "script": "A.I. was built on your work.",
+  "chars": 51,
+  "hash": "754041c33ef8"
+>>>>>>> origin/main
  },
  {
   "id": "t01",

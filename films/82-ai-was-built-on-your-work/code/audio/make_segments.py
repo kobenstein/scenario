@@ -18,7 +18,11 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'segments.json')
 VOICE = {'voice': 'akQnlreIUIoJxrTrosJj', 'stability': 0.3, 'similarity_boost': 0.75, 'seed': 4301}
 # chapters (geruest-v2 / skript-v3): H hook · 1 the builders knew + who gets paid · 2 why a check never reaches you · 3 Alaska + the share
 # · 4 the plans on the table · 5 the catch + objection · 6 what you can do + close
+<<<<<<< HEAD
 SECS = [('H', 'Artificial intelligence was built on your work.'), ('1', "Look at what's inside."), ('2', 'That company is Reddit.'), ('3', 'One place has already answered'),
+=======
+SECS = [('H', 'A.I. was built on your work.'), ('1', "Look at what's inside."), ('2', 'That company is Reddit.'), ('3', 'One place has already answered'),
+>>>>>>> origin/main
         ('4', 'It sounds like a dream.'), ('5', 'The catch is the gap'), ('6', 'So what can you do now?')]
 LEADS = {'K2': 'And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.',
          'K1': "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
