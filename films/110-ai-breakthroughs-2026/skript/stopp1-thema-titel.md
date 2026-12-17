@@ -91,3 +91,12 @@ A „2026, RANKED“ · B „IT ACTUALLY HAPPENED“ · C „HYPE vs. REAL“
 
 ## Release
 Nach Freigabe nächster freier 17:00-Slot (derzeit ab Do 24./Fr 25.12.); Jahresrückblick passt in die Weihnachtswoche. Konkurrenz ist schon draußen (SI COOKING 15.12.), also eher früher als später.
+
+## Jakob 17.12. 08:31 UTC
+Bildtext für Thumbnail A: „30 AI Breakthroughs 2026“ (Jakobs Wortlaut). Titelwahl auf der Karte noch offen; gearbeitet wird mit A.
+
+## Stopp 2: Leitgedanken (17.12.)
+1. **Vom Antworten zum Entdecken (Empfehlung).** 2026 hörte KI auf, nur Fragen zu beantworten, und begann, Dinge zu finden, die kein Mensch gefunden hatte. Kernsatz: „This was the year AI stopped talking and started discovering.“ Fremden-Test: (1) „Was hat KI dieses Jahr wirklich entdeckt?“ (2) „Ich sehe, was gerade wirklich passiert.“ (3) Staunen.
+2. **Die leisen Durchbrüche zählen mehr als die lauten.** Die lautesten Behauptungen waren die schwächsten, die leisesten haben Leben gerettet (Mammografie, Hurrikan, Augenlicht). Kernsatz: „The loudest claims of 2026 were the weakest. The quietest ones saved lives.“ Fremden-Test: (1) „Was war echt, was Hype?“ (2) „Ich falle nicht auf Hype rein.“ (3) Überraschung + Staunen.
+3. **2026 hast du nicht bemerkt, 2027 wirst du es.** Jeder Durchbruch ist schon unterwegs zu dir. Kernsatz: „You didn't notice 2026. You will notice 2027.“ Fremden-Test: (1) „Was davon landet nächstes Jahr bei mir?“ (2) „Ich bin vorbereitet.“ (3) Staunen + Vorfreude. Risiko: überschneidet sich mit #111 (2027).
+Marktcheck: Entdecken-Rahmung trägt die Ausreißer (Adem B10 1,42 Mio., Physics by Oimeow 2,6 Mio.: „AI found/proved“); Hype-vs-echt ist die Lücke gegenüber SI COOKING/Matt Madigan, deshalb als Stempel in Variante 1 eingebaut.
