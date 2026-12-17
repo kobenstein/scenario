@@ -13,7 +13,7 @@ Dieser Skill ist der Ablauf. Die Regeln selbst stehen in `/mnt/project-files/sce
 - Jeder Film mit Klickrate ≥ 6,5 % bekam 64k–443k Impressionen, jeder unter 5 % höchstens 54k.
 - Treffer: Singularity Friday 123k (8,9 %), Won't Grow Old 110k (7,7 %), Jobs in This Order 63k (6,0 %), 2037 61k (7,5 %), Capitalism 37k, Vertical 28k (7,7 %), Elon 18k (7,3 %).
 - Flops (0,8–5k, 2,9–5 %): Technik ohne Du-Bezug (Biocomputer, Physics, Science), Psyche (Feels Nothing, Dumber), Macht und Regeln (Few People Control, Rules), Wiederholung eines Themas binnen einer Woche (Share of AI, One Person, Free Time).
-- Publikum: 96 % neue Zuschauer, 91 % Startseite, Suche 1 %, Kern Männer 35–54, 45 % der Wiedergabezeit am TV. Der Titel muss also einen Fremden auf der Startseite fangen, nicht einen Fan oder einen Sucher.
+- Publikum: 96 % neue Zuschauer, 91 % Startseite, Suche 1 % (17.12.: ~3 %; trägt aber alte Filme, darum Suchbegriff im Titel, Schritt 3a), Kern Männer 35–54, 45 % der Wiedergabezeit am TV. Der Titel muss also einen Fremden auf der Startseite fangen, nicht einen Fan oder einen Sucher.
 Quellen: Doc „Kanal-Tiefenanalyse 20.11.2026“ (1PnkPtCgasV1XsfFk1W3gqdarNdFls8GaPmlLepy0Z8Y), Sheet „… – Zahlen“ (1MO-KAwHf6GQETgXJ01_ejbo4FXFhY_PFzguhenwUteA). Beim nächsten Lauf mit neuen Zahlen ergänzen, nie hochrechnen.
 
 ## Schritt 1: Kandidaten sammeln (mindestens 8 Themen)
@@ -36,7 +36,11 @@ Punkte 0–10 je Kriterium, gewichtet:
 - Haltung des Kanals (hoffnungsvoll, gut für alle, kein Lager, REGELN §1): 10 %
 Reihen bevorzugen: Fortsetzungen von Altern, Jobs, „A Day in 20XX“, Singularitäts-Zeitleiste holen neue Zuschauer zurück.
 
+## Schritt 3a: Haupt-Suchbegriff festlegen (REGELN §8.15, Jakob 17.12.)
+Pro Thema einen Suchbegriff wählen: zuerst `analyse/suche/nischen-rangliste-2026-12-17.md`, dann YouTube-Suchvorschläge (`suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=…`) und unsere eigenen Suchbegriffe (Analytics, `YT_SEARCH`). Kurz prüfen: Top-10-Treffer der Suche (Alter, Abos), stehen alte Videos noch oben, ist ein kleiner Kanal mit >100 Aufrufen/Tag dabei? Den Begriff in der Vorlage an Jakob nennen.
+
 ## Schritt 4: Titel-Werkstatt (pro Thema, das durchkommt)
+**Dreifach-Ziel:** Suchbegriff wörtlich im Titel (möglichst vorne) + Zuspitzung für den Klick + Nähe zu unseren Haltern für Vorschläge. Mindestens 4 der 12 Titel tragen den Suchbegriff wörtlich, z. B. „Life in 2050: What Changes If We Get AI Right“, „The Singularity, Explained in 20 Minutes“. Bis ~55 Zeichen erlaubt, wenn der Suchbegriff vorne steht.
 Mindestens 12 Titel in diesen Formen, dann die besten 3 auswählen:
 - **Feststellung im Jetzt:** „AI Is Taking Jobs in This Order“, „AI Progress Is Going Vertical“
 - **Datum:** „The Singularity Was Predicted for This Friday“, „Superhuman AI Is Coming Next Year“
@@ -60,7 +64,7 @@ Zu jedem Titel 1 Bildtext (2–4 Wörter, Feststellung im Jetzt, ergänzt den Ti
 ## Schritt 7: Vorlage an Jakob
 Eine Nachricht, deutsch, kurz:
 - Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“ und dem Nachweis-Link.
-- Pro Thema 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
+- Pro Thema Haupt-Suchbegriff + 3 Titel + Bildtext, Empfehlung markiert, Zeichenzahl dahinter.
 - Jakobs eigene Titelideen immer mit in die Auswahl.
 - Kein Titel geht ohne Jakobs Freigabe in Gerüst oder Thumbnails (REGELN §8.5).
 Die gewählten Titel A/B/C gehen in Test & Compare.
