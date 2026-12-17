@@ -1,0 +1,23 @@
+{
+ "_comment": "Film 98 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word or clip minus 50 ms), never over speech or the clips C1-C3. Anchors = script phrases (words of timing.json). rel = dB against the voice's speaking level; hits are peak-matched. Source: sfx-bibliothek only (no Mirelo). 'skip' cuts the silent lead-in of a library file (card tap at 0.3 s, card_ripple flaps from 0.3 s, heartbeat beat at 1.05 s). Motif: the arrivals board flaps twice (eight years late / on time).",
+ "files": {
+  "box": "sfx/card.mp3",
+  "flap": "sfx/card_ripple.mp3",
+  "heart": "sfx/heartbeat.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {"f": "box", "what": "hook: the pharmacist just hands it over (a small box set on the counter)", "word": "just hands it over", "at": "end", "dt": 0.03, "rel": -20, "d": 0.36, "fade": 0.12, "skip": 0.25},
+  {"f": "shimmer", "what": "hook question: or only the people who can pay?", "word": "only the people who can pay", "at": "end", "dt": 0.12, "rel": -23, "d": 1.2, "fade": 0.5},
+  {"f": "boom", "what": "MID-ROLL 1: what would still be slow? (1.8 s beat)", "word": "What would still be slow", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "flap", "what": "arrivals board: eight years late (departures-board flaps)", "word": "eight years late", "at": "end", "dt": 0.04, "rel": -21, "d": 0.55, "fade": 0.15, "skip": 0.25},
+  {"f": "boom", "what": "MID-ROLL 2: who takes the risk on the next cure? (1.8 s beat)", "word": "who takes the risk on the next cure", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "heart", "what": "Kisumu 2050: a two-year-old burning with fever (one low beat)", "word": "burning with fever", "at": "end", "dt": 0.04, "rel": -22, "d": 0.55, "fade": 0.2, "skip": 0.95},
+  {"f": "boom", "what": "MID-ROLL 3: fair access for the whole world? (1.8 s beat)", "word": "into a rule for the whole world", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "flap", "what": "goals: the arrivals board reads: on time", "word": "board reads: on time", "at": "end", "dt": 0.04, "rel": -21, "d": 0.7, "fade": 0.2, "skip": 0.25, "after": 500},
+  {"f": "shimmer", "what": "last line: zero years apart", "word": "Zero years apart", "at": "end", "dt": 0.25, "rel": -21, "d": 1.6, "fade": 0.7, "after": 600}
+ ],
+ "mutes": []
+}

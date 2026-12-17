@@ -1,0 +1,96 @@
+{
+ "_comment": "Film 98 clip cuts (real footage, the person speaks, not our narrator). The cuts are made outside this repo (iMac, branch f98-clips) and land as <CLIPDIR>/C1.mp4, C2.mp4, C3.mp4. in 0.0 = the delivered cut starts on the first word; out null = automatic end in clips_wav.py (last voiced 10-ms frame + 0.25 s, at most the file end); len null = the slot takes the clip's own length and every time after it moves (rerun.sh rewrites timing.json, slots.json, the mid-roll table). Placeholder lengths without a file: build_vo.py CLIP_DUR (C1 7.0 · C2 9.0 · C3 8.0 s). transcript = the speaker's exact words; cues = subtitle lines <= 34 chars; align = the same words per cue line, spelled for the forced alignment (clips_json.py), one entry per cue. PROVISIONAL: C1/C2 cues = the wording in skript/vo-v3.txt (to be confirmed on the video, faktencheck.md section 6); C3 has no wording yet (no subtitle until 'cues' is filled). The Binagwaho line is NOT a clip: quote card Q1, read by the narrator (segments.json t17).",
+ "C1": {
+  "ampel": "gelb",
+  "provisional": false,
+  "file": "C1.mp4",
+  "in": 5.2,
+  "out": null,
+  "len": 7.0,
+  "speaker": "Demis Hassabis",
+  "role": "CEO, Isomorphic Labs",
+  "year": "2026",
+  "src": "Huge Conversations with Cleo Abram · Apr 2026",
+  "transcript": "I think eventually these types of technologies should be able to help across almost every therapeutic area.",
+  "cues": [
+   "I think eventually",
+   "these types of technologies",
+   "should be able to help",
+   "across almost every",
+   "therapeutic area."
+  ],
+  "align": [
+   "i think eventually",
+   "these these types of technologies",
+   "should be able to help um",
+   "across almost every",
+   "therapeutic area"
+  ],
+  "source": "Cleo Abram, The Hardest Problem AI Ever Solved, with Google DeepMind CEO, 7 Apr 2026 (C0gErQtnNFE, 16:21-16:27)",
+  "url": "https://www.youtube.com/watch?v=C0gErQtnNFE",
+  "lower_third": "DEMIS HASSABIS · CEO, ISOMORPHIC LABS · ORIGINAL FOOTAGE",
+  "src_start": "00:16:20.3",
+  "src_end": "00:16:27.3",
+  "einordnung": "Demis Hassabis runs a company built to design new medicines with A.I. He thinks big."
+ },
+ "C2": {
+  "ampel": "gelb",
+  "provisional": false,
+  "file": "C2.mp4",
+  "in": 2.2,
+  "out": null,
+  "len": 9.0,
+  "speaker": "Devi Shetty",
+  "role": "Chairman, Narayana Health",
+  "year": "2025",
+  "src": "MyGov India · Sept 2025",
+  "transcript": "I believe that India will become the first country in the world to dissociate health care from wealth.",
+  "cues": [
+   "I believe that India",
+   "will become the first country",
+   "in the world to dissociate",
+   "health care from wealth."
+  ],
+  "align": [
+   "i believe that india",
+   "will become the first country",
+   "in the world to dissociate",
+   "health care from wealth"
+  ],
+  "source": "MyGov India, GDPpodcast with Dr. Devi Shetty, 28 Sep 2025 (Gl4ddeWNiKI, 48:13-48:22)",
+  "url": "https://www.youtube.com/watch?v=Gl4ddeWNiKI",
+  "lower_third": "DEVI SHETTY · CHAIRMAN, NARAYANA HEALTH · ORIGINAL FOOTAGE",
+  "src_start": "00:48:13.2",
+  "src_end": "00:48:22.2",
+  "einordnung": "A heart bypass at Devi Shetty's hospital in Bangalore reportedly costs a small fraction of the typical American price. He wants to go further."
+ },
+ "C3": {
+  "ampel": "gelb",
+  "provisional": false,
+  "file": "C3.mp4",
+  "in": 3.2,
+  "out": null,
+  "len": 8.0,
+  "speaker": "Tedros Adhanom Ghebreyesus",
+  "role": "Director-General, World Health Organization",
+  "year": "2025",
+  "src": "World Health Assembly · 20 May 2025",
+  "transcript": "You have made the world a safer place. I repeat, a safer place.",
+  "cues": [
+   "You have made the world",
+   "a safer place.",
+   "I repeat, a safer place."
+  ],
+  "align": [
+   "you have made the world",
+   "a safer place",
+   "i repeat a safer place"
+  ],
+  "source": "WHO, High-level segment of the 78th World Health Assembly, 20 May 2025 (0n3VWCP--Fs, 1:47:47-1:47:55)",
+  "url": "https://www.youtube.com/watch?v=0n3VWCP--Fs",
+  "lower_third": "TEDROS ADHANOM GHEBREYESUS · DIRECTOR-GENERAL, WHO · ORIGINAL FOOTAGE",
+  "src_start": "01:47:47.2",
+  "src_end": "01:47:55.2",
+  "einordnung": "The head of the World Health Organization, Tedros Adhanom Ghebreyesus, on the day it passed."
+ }
+}

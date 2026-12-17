@@ -1,0 +1,213 @@
+{
+ "_comment": "Film 89 clip metadata (clips_json.py). Empty list = ERSATZ version (silent quote cards, no clip cut yet). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "K1",
+   "kind": "clip",
+   "speaker": "Jan Kulveit",
+   "role": "researcher, Charles University, Prague",
+   "source": "ulkUIU-Dkkw 07:10-07:21",
+   "url": "https://www.youtube.com/watch?v=ulkUIU-Dkkw&t=430s",
+   "src_start": 430.68,
+   "src_end": 440.72,
+   "lower_third": "ORIGINAL FOOTAGE · JAN KULVEIT · CHARLES UNIVERSITY, PRAGUE · 2025",
+   "file": "K1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.25,
+   "slot_start": 90.43,
+   "slot_end": 99.68,
+   "sec": "1",
+   "transcript": "It's not the case that the state … loves you or cares about you, but the states care about you because they need you.",
+   "in": 90.43,
+   "out": 99.68,
+   "ampel": "gruen",
+   "einordnung": "Jan Kulveit, a researcher in Prague, puts it more bluntly. Listen to how his sentence ends.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.14,
+     "It's not the case that the state…"
+    ],
+    [
+     2.45,
+     "…loves you or cares about you,"
+    ],
+    [
+     5.27,
+     "but the states care about you"
+    ],
+    [
+     7.15,
+     "because they need you."
+    ]
+   ],
+   "cue_end": 9.21
+  },
+  {
+   "id": "K4",
+   "kind": "clip",
+   "speaker": "Geoffrey Hinton",
+   "role": "Nobel laureate in physics",
+   "source": "KPELRl6y7vY 54:44-54:51",
+   "url": "https://www.youtube.com/watch?v=KPELRl6y7vY&t=3284s",
+   "src_start": 3284.08,
+   "src_end": 3291.41,
+   "lower_third": "ORIGINAL FOOTAGE · GEOFFREY HINTON · NOBEL LAUREATE · NOV 2026",
+   "file": "K4.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.94,
+   "slot_start": 153.55,
+   "slot_end": 161.49,
+   "sec": "1",
+   "transcript": "It all depends on having workers who work for a living and you tax their income. That's the core of the taxation system. And that's all going to fall apart.",
+   "in": 153.55,
+   "out": 161.49,
+   "ampel": "gelb",
+   "einordnung": "Geoffrey Hinton, a Nobel laureate, follows that thought to its end.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "It all depends on having workers"
+    ],
+    [
+     1.67,
+     "who work for a living"
+    ],
+    [
+     2.58,
+     "and you tax their income."
+    ],
+    [
+     4.01,
+     "That's the core"
+    ],
+    [
+     4.62,
+     "of the taxation system."
+    ],
+    [
+     6.12,
+     "And that's all going to"
+    ],
+    [
+     7.21,
+     "fall apart."
+    ]
+   ],
+   "cue_end": 8.08
+  },
+  {
+   "id": "K6",
+   "kind": "clip",
+   "speaker": "Erik Brynjolfsson",
+   "role": "economist, Stanford",
+   "source": "eDctSfipdDE 23:15-23:23",
+   "url": "https://www.youtube.com/watch?v=eDctSfipdDE&t=1395s",
+   "src_start": 1395.43,
+   "src_end": 1403.43,
+   "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+   "file": "K6.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.94,
+   "slot_start": 341.23,
+   "slot_end": 349.17,
+   "sec": "4",
+   "transcript": "What we found was that young workers had falling employment, not so much because they were being laid off, but they just weren't being hired as much.",
+   "in": 341.23,
+   "out": 349.17,
+   "ampel": "gelb",
+   "einordnung": "The number everybody watches, the unemployment rate, has a blind spot. The Stanford economist Erik Brynjolfsson found it.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.08,
+     "What we found was that"
+    ],
+    [
+     2.06,
+     "young workers had falling"
+    ],
+    [
+     4.23,
+     "employment, not so much"
+    ],
+    [
+     5.25,
+     "because they were being laid off,"
+    ],
+    [
+     6.22,
+     "but they just weren't"
+    ],
+    [
+     6.73,
+     "being hired as much."
+    ]
+   ],
+   "cue_end": 8.02
+  },
+  {
+   "id": "K5",
+   "kind": "clip",
+   "speaker": "Erik Brynjolfsson",
+   "role": "economist, Stanford",
+   "source": "eDctSfipdDE 50:16-50:22",
+   "url": "https://www.youtube.com/watch?v=eDctSfipdDE&t=3016s",
+   "src_start": 3016.09,
+   "src_end": 3021.65,
+   "lower_third": "ORIGINAL FOOTAGE · ERIK BRYNJOLFSSON · STANFORD ECONOMIST · NOV 2026",
+   "file": "K5.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.88,
+   "slot_start": 512.52,
+   "slot_end": 517.4,
+   "sec": "5",
+   "transcript": "I believe we can create a world of widely shared prosperity, but it's not going to happen automatically.",
+   "in": 512.52,
+   "out": 517.4,
+   "ampel": "gelb",
+   "einordnung": "Erik Brynjolfsson again.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.03,
+     "I believe we can create a world"
+    ],
+    [
+     1.25,
+     "of widely shared prosperity,"
+    ],
+    [
+     3.28,
+     "but it's not going to happen"
+    ],
+    [
+     4.0,
+     "automatically."
+    ]
+   ],
+   "cue_end": 5.05
+  }
+ ]
+}
