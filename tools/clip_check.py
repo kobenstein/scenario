@@ -66,8 +66,8 @@ def main():
     for url, s in per_source.items():
         if count_source[url] > 2 or s > 20:
             errors.append(f"Quelle {url}: {count_source[url]} Clips, {s:.1f} s (max 2 / 20 s)")
-    if not 3 <= len(clips) <= 6:
-        warns.append(f"{len(clips)} Clips (Ziel 3–6)")
+    if not 5 <= len(clips) <= 10:
+        warns.append(f"{len(clips)} Clips (Ziel 5–10, REGELN §7)")
 
     share = clip_sum / total * 100 if total else 0
     if share > 10:

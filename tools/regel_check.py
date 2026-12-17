@@ -4,7 +4,10 @@
 Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 
 Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
-in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl.
+in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
+(15–25 Min, Jakob 17.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
+und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
+(spätestens 65 %, REGELN §3.4a).
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
 (z. B. Dialog einer Figur in einer markierten Szene ist erlaubt).
 
@@ -35,6 +38,60 @@ ZAHLWORT = (r"\b\d[\d,.]*\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|
 
 
 FENSTER = (int(WPM * 0.5), WPM)  # Wörter ≈ 0:30 bis 1:00
+WORT_MIN, WORT_MAX = 15 * WPM, 25 * WPM  # 15–25 Min (Jakob 17.12.)
+KURS = "I will share my knowledge soon."
+
+
+def midroll_soll(minuten):
+    """Anzahl [MID-ROLL]-Marken nach REGELN §3.9."""
+    if minuten < 12:
+        return 3
+    if minuten <= 17:
+        return 4
+    if minuten <= 21:
+        return 5
+    return 6
+
+
+def pruefe_marken(roh, text, n_woerter):
+    """Abo-Aufrufe, Kurs-Hinweise (Mitte + Schluss) und Mid-Roll-Marken zählen."""
+    funde = 0
+    abo = [m.start() for m in re.finditer(r"\bsubscribe", text, re.I)]
+    pin = [m.start() for m in re.finditer(r"pinned comment", text, re.I)]
+    if len(abo) != 2:
+        print(f"  ABO  {len(abo)}× „subscribe“ (Regel: 2, Mitte + Schluss, REGELN §3.8)")
+        funde += 1
+    if len(pin) != 2:
+        print(f"  KURS  {len(pin)}× „pinned comment“ (Regel: 2, je direkt nach einem Abo-Aufruf, REGELN §3.8)")
+        funde += 1
+    for i, p in enumerate(pin):
+        vorher = text[max(0, p - 160):p]
+        if KURS.lower() not in vorher.lower():
+            print(f"  KURS  Hinweis {i + 1}: „{KURS}“ fehlt direkt davor")
+            funde += 1
+        if not any(a < p and p - a < 700 for a in abo):
+            print(f"  KURS  Hinweis {i + 1} steht nicht direkt nach einem Abo-Aufruf")
+            funde += 1
+    if abo:
+        lage = len(text[:abo[0]].split()) / max(n_woerter, 1)
+        if not 0.4 <= lage <= 0.6:
+            print(f"  ABO  erster Abo-Aufruf + Kurs-Hinweis bei {lage:.0%} der Laufzeit (Regel: 40–60 %)")
+            funde += 1
+    loes = re.search(r"\[L(Ö|OE)SUNG\]", roh, re.I)
+    if not loes:
+        print("  LÖSUNG  Marke [LÖSUNG] fehlt (Lösungsteil spätestens bei 65 %, REGELN §3.4a)")
+        funde += 1
+    else:
+        lage = len(re.sub(r"\[[^\]]*\]", " ", roh[:loes.start()]).split()) / max(n_woerter, 1)
+        if lage > 0.65:
+            print(f"  LÖSUNG  Lösungsteil beginnt bei {lage:.0%} (Regel: spätestens 65 %, REGELN §3.4a)")
+            funde += 1
+    mr = len(re.findall(r"\[MID-ROLL\]", roh, re.I))
+    soll = midroll_soll(n_woerter / WPM)
+    if mr != soll:
+        print(f"  MID-ROLL  {mr} Marken (Regel bei {n_woerter / WPM:.0f} Min: {soll}, REGELN §3.9)")
+        funde += 1
+    return funde
 HART = [
     (r"\b(1[5-9]\d\d|20[01]\d|202[0-5])\b", "Jahreszahl der Vergangenheit (Rückblende)"),
     (r"\b(years|decades|centuries) ago\b|\bback in\b|\bremember when\b|\bit all (began|started)\b|"
@@ -101,11 +158,14 @@ def pruefe(pfad):
         print(f"  ICH-SATZ?  {s[:90]}")
     funde += len(ich)
     clips = re.findall(r"\[CLIP[^\]]*\]", roh, re.I)
-    if not 3 <= len(clips) <= 6:
-        print(f"  CLIPS  {len(clips)} (Regel: 3–6)")
+    if not 5 <= len(clips) <= 10:
+        print(f"  CLIPS  {len(clips)} (Regel: 5–10, REGELN §7)")
         funde += 1
-    if not 1150 <= len(woerter) <= 1650:
-        print(f"  LÄNGE  {len(woerter)} Wörter (Richtwert 1.300–1.500)")
+    if not WORT_MIN <= len(woerter) <= WORT_MAX:
+        print(f"  LÄNGE  {len(woerter)} Wörter ≈ {len(woerter)/WPM:.1f} Min "
+              f"(Regel: 15–25 Min = {WORT_MIN}–{WORT_MAX} Wörter, Ziel 2.600–3.200; REGELN §5.5)")
+        funde += 1
+    funde += pruefe_marken(roh, text, len(woerter))
     abschnitt, harte = pruefe_fenster(roh)
     for grund, wort in harte:
         print(f"  HART 0:30–1:00  {grund}: „{wort}“")
