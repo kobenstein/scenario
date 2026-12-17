@@ -183,3 +183,11 @@ Lücke: nur 4 echte Clips (C1–C4), §7 verlangt 5–10. Transkript von „Intr
 - Q-AUG 03.08.: https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/ · Q-DEC 11.12.: https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/
 - DM 15.07.: https://www.aipolicyperspectives.com/p/conjecture-machines · G-SURV 15.12.: https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/ · G-ORG: https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/
 - NASA 28.10.: https://science.nasa.gov/get-involved/citizen-science/nasa-selects-19-new-citizen-science-proposals-in-2026/ · ZOO 29.06.: https://blog.zooniverse.org/2026/06/29/one-billion-classifications/ · MPC: https://docs.minorplanetcenter.net/mpc-ops-docs/astrometry/reporting-observations/ · TFOP: https://tess.mit.edu/followup/
+
+## NACHTRAG CLIPS (17.12., Hauptsession, Transkript per vidIQ)
+Quelle: Numberphile „No More Heroes – Terence Tao Talks to Numberphile About AI“, https://www.youtube.com/watch?v=bAnwMdfcMVw (Okt. 2026; Anlass: OpenAI veröffentlichte Anfang Oktober hunderte Mathe-Beweise). Kein TV-Sender → echter Clip möglich. Max 2 Clips aus diesem Video.
+- C11 Tao, ~0:16–0:22, Stelle S2 (LG2 Ideen billig): "we are transitioning from an era of proof scarcity to proof abundance." [BESTÄTIGT Transkript] Einordnen: er spricht über Mathe-Beweise, nicht Biologie.
+- C12 Tao, ~19:10–19:22, Stelle S4 (Prüfen): "we have this pile of stuff to go through which we didn't ask for but we have it anyway and there will be some good stuff in there and some rubbish but we don't know what the percentages are yet." [BESTÄTIGT] (vorher ~17:46: "I've only looked at about 10 of the 300 odd papers … There's just so many to look at.")
+- Weitere Tao-Aussage (nur Kontext/Karte): ~14:20 "these AIs are depleting our pool of questions and not replenishing them" – Gegenposition zu „die Frage kommt von dir“.
+- Damit: POD11 C1+C2, POD17 C3+C4, Numberphile C11+C12 = 6 echte Clips, je max 2 pro Quelle; C7 entfällt.
+- Introducing-Video 1tyywaRhWck: vidIQ liefert kein Transkript (nur Musik).
