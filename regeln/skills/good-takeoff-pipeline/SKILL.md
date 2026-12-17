@@ -13,11 +13,18 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 - Titel „#NN Film: <Titel>“. Nummern fortlaufend aus `themen/nummern-liste.md`, nie neu vergeben.
 - Checkliste mit allen Schritten posten und abhaken. Pro Film eine Notiz im Projektgedächtnis (Stand, Video-ID, Termin) und eine Zeile in der Projekt-Erinnerung.
 
+## Filmlänge 15–25 Minuten (Jakob 17.12.2026, jeder Bau)
+- Jeder Film wird 15–25 Minuten lang, Ziel 18–22 (≈ 2.600–3.200 Wörter; REGELN §5.5). Vorher 8–11 Minuten.
+- Die Länge kommt nur aus Substanz: höchstens 3–4 große Stationen (REGELN §3.3e), aber 2–3 Szenen pro Station mit mehr Belegen, Beispiele, Clips (5–10) und Tiefe, nie aus Wiederholung oder Füllsätzen (REGELN §5.5a, §3.2a). Trägt ein Thema keine 15 Minuten, wird es schon bei Stopp 1 abgewandelt, nicht gestreckt (REGELN §2.5i).
+- Kurs-Hinweis zweimal: nach dem ersten Abo-Aufruf bei 40–60 % der Laufzeit und nach dem zweiten am Schluss, gleicher Wortlaut (REGELN §3.8).
+- Mid-Rolls ungefähr alle 3–4 Minuten: bis 17 min 4, 17–21 min 5, darüber 6 `[MID-ROLL]`-Stellen (REGELN §3.9), im Studio von Hand gesetzt (REGELN §12, `tools/midroll_punkte.py`).
+- `tools/regel_check.py` prüft Wortzahl, Clips, Abo-Aufrufe, Kurs-Hinweise und Mid-Roll-Marken. Im Bauplan die längere Bauzeit einplanen; der tägliche Release-Slot hat Vorrang (REGELN §15.2a).
+
 ## Ablauf (Details REGELN §2–§15)
 1. Thema + Titel mit Treffer-Tor und Marktcheck (Skill `good-takeoff-thema-titel`, REGELN §2, §8, §15 Themenfamilien) → **Stopp 1**
 2. Leitgedanke (2–3 Varianten) → **Stopp 2**
-3. Gerüst (kein Stopp) → Recherche → Faktenzettel → Texter → Hook (3 Varianten) → Kritiker → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
-4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel im Vorschau-Raum → **Stopp 3**
+3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → Faktenzettel → Texter → Hook (3 Varianten) → Kritiker → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
+4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung (15–25 Min) normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel im Vorschau-Raum → **Stopp 3**
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Vorschau-Raum → **Stopp 4**
 6. Upload + Einplanen (Skill `good-takeoff-upload`), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
 
