@@ -6,7 +6,8 @@ Aufruf: python3 tools/regel_check.py <vo.txt> [weitere vo.txt ...]
 Meldet: Bann-Liste, Fahrplan-Sätze, Jahreszahlen der Vergangenheit und Zahlen
 in Minute 1, Fragen in Minute 1, Ich-Sätze des Erzählers, Clip-Anzahl, Wortzahl
 (15–25 Min, Jakob 17.12.), Abo-Aufrufe, Kurs-Hinweise (2×, je nach einem Abo-Aufruf)
-und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9).
+und [MID-ROLL]-Marken (Anzahl nach Länge, REGELN §3.9), Lage der Marke [LÖSUNG]
+(spätestens 65 %, REGELN §3.4a).
 Treffer sind Hinweise für den Kritiker, kein automatisches Urteil
 (z. B. Dialog einer Figur in einer markierten Szene ist erlaubt).
 
@@ -75,6 +76,15 @@ def pruefe_marken(roh, text, n_woerter):
         lage = len(text[:abo[0]].split()) / max(n_woerter, 1)
         if not 0.4 <= lage <= 0.6:
             print(f"  ABO  erster Abo-Aufruf + Kurs-Hinweis bei {lage:.0%} der Laufzeit (Regel: 40–60 %)")
+            funde += 1
+    loes = re.search(r"\[L(Ö|OE)SUNG\]", roh, re.I)
+    if not loes:
+        print("  LÖSUNG  Marke [LÖSUNG] fehlt (Lösungsteil spätestens bei 65 %, REGELN §3.4a)")
+        funde += 1
+    else:
+        lage = len(re.sub(r"\[[^\]]*\]", " ", roh[:loes.start()]).split()) / max(n_woerter, 1)
+        if lage > 0.65:
+            print(f"  LÖSUNG  Lösungsteil beginnt bei {lage:.0%} (Regel: spätestens 65 %, REGELN §3.4a)")
             funde += 1
     mr = len(re.findall(r"\[MID-ROLL\]", roh, re.I))
     soll = midroll_soll(n_woerter / WPM)
