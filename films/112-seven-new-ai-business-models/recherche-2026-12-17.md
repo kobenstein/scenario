@@ -75,3 +75,25 @@ Ehrliche Rahmung: nur C1-Welle, C4-Gerichtsfreigabe, C6, C9 sind klar im Zeitfen
 - Greg Isenberg „$5T opportunity: AI Roll Ups“ ~204k (ab 28.9.): https://www.youtube.com/watch?v=ZT4mpjx0JnE
 - Greg Isenberg „The Next $100B Market: Selling to AI Agents“ ~66k (ab 8.9.): https://www.youtube.com/watch?v=MlptIfpoLlw
 - Befund: Nische meist Side-Hustle-Pakete; Doku über die wirklich neuen Modelle ist eine Lücke.
+
+## Runde 2 (17.12., Jakob will 20 zur Auswahl)
+- R1 Versicherung gegen Fehler des eigenen KI-Agenten: LAMIE × Drei „AI Shopping Protection“ (AT, ab 30.11., bis €1.000/Fall, €19 SB; Preis unklar): https://www.trendingtopics.eu/drei-lamie-ai-shopping-agent-insurance/ · https://insurewire.org/digital-insurer/view/2026-12-16/ · Cover Genius im Chat 23.11.: https://beinsure.com/news/cover-genius-launches-agentic-embedded-protection/ · Insurify Agent Gateway 28.10.: https://www.prnewswire.com/news-releases/insurify-launches-ai-agent-gateway-to-bring-consumer-choice-and-carrier-protections-to-ai-insurance-shopping-302922673.html
+- R2 Beweis „ich bin ein Mensch“ als bezahltes Tor: World-Suite 18.10. (Proof of Human, AgentKit; 18 Mio.+ Iris-Nachweise): https://world.org/blog/announcements/world-id-banking-finance-ai-safe · https://www.biometricupdate.com/202610/world-brings-biometric-proof-of-human-to-banking-and-ai-agents · https://www.semafor.com/article/10/23/2026/ai-startup-world-launches-proof-of-human-tools-aimed-at-agentic-commerce · YouTube zahlt ab 4.12. nichts für voll-KI-Musik: https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/ · Bots 57 % vs Menschen 43 % (Cloudflare): https://waxy.org/2026/06/cloudflare-ceo-says-ai-bots-now-exceed-human-traffic-on-the-web/
+- R3 Roblox: Satz tippen → Spiel → tägliche Auszahlung (Build-Ausbau 11.9., Roblox Wallet; 70.000 Spiele, 75 % nie Studio geöffnet): https://techcrunch.com/2026/09/11/roblox-is-making-it-easier-to-build-games-with-ai-and-play-them-outside-roblox/ · https://mavday.com/markets/roblox-q3-2026-ai-creators/
+- R4 Eigener KI-Verkäufer der Firma in ChatGPT (Businesses in ChatGPT 10.11., Sponsored Agents 16.9.): https://thenextweb.com/news/openai-businesses-in-chatgpt-business-agents · https://www.unite.ai/openai-tests-sponsored-agents-and-rolls-out-ai-tools-for-chatgpt-ads/
+- R5 Agenten bestellen Lieferroboter per API (Serve Robotics 11.11., ~2.000 Roboter, 20 US-Städte): https://www.unite.ai/serve-robotics-opens-delivery-fleet-to-developers-and-ai-agents/
+- R6 KI-Schiedsrichter für $2.500 (AAA ab 9.11. für alle Dokumenten-Streitfälle; Gegenzug Kalifornien SB 574): https://www.techtimes.com/articles/330371/20261110/american-arbitration-association-opens-ai-arbitrator-business-disputes-2500-per-claim.htm · https://www.lawnext.com/2026/11/aaa-expands-its-ai-arbitrator-to-handle-a-variety-of-business-to-business-disputes.html · https://www.mayerbrown.com/en/insights/publications/2026/10/california-becomes-first-us-state-to-legislate-limits-on-ai-use-by-arbitrators-and-counsel
+- R7 KI-Schule mit $600.000 Geld-zurück-Garantie (Alpha Crimson, WSJ ~25.11., Start Herbst 2027): https://www.newser.com/story/400705/pricey-high-school-promises-a-top-20-college-or-refund.html · https://www.universityherald.com/articles/80721/20261127/150000-year-high-school-offers-money-back-guarantee-top-20-college-admission.htm
+- R8 $4-Rezeptverlängerung durch KI (Utah, August AI 5.10.; erste war Doctronic Jan.): https://finance.yahoo.com/healthcare/articles/august-ai-approved-pilot-ai-160000871.html
+- R9 Google zahlt Thermostate/Heimbatterien (Voltus 1 GW, 22.10.; zu C5 zusammenlegbar): https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/virtual-power-plant-1-gigawatt/
+- R10 Unveröffentlichtes Videomaterial an KI-Labs verkaufen (Troveo, $25M+ ausgezahlt, $0,75–3/Min; Fortune 15.12.): https://fortune.com/2026/12/15/youtubers-sell-unused-footage-ai-training-troveo-side-hustle/
+- R11 Medicare zahlt Software-Analysen (~$750, ab 1.1.2027; technisch): https://insights.citeline.com/medtech-insight/policy-and-regulation/regulation/cms-revises-remote-monitoring-payments-sets-medicare-rates-for-14-software-based-diagnostic-tools-XISSZUGRQ5GVHOFNHASBYEIXDE/
+- R12 Rabatt gegen Trainingsdaten (Meta Muse Spark Contributor, Aug., vor Fenster): https://theaiinsider.tech/2026/09/04/meta-offers-steep-discounts-for-users-who-share-data-to-train-new-ai-model/
+
+## Marktcheck YouTube-API 17.12. (seit 15.8.)
+- Mark Tilbury (9,6 Mio. Abos) „I Tried The LAZIEST Way to Make Money With AI“ 11,8 Mio. (21.9.)
+- Paul J Lipsky (546k) „Starting a Solo AI Business Using The New X Subscription“ 12,6 Mio. (29.10.) – Ausreißer ~23×
+- Jordan Welch (2,0 Mio.) „6 BEST AI Businesses To Start Before 2027“ 434k (2.11.)
+- Nate Herk (1,2 Mio.) „The AI Business I'd Start in 2027 With $0“ 173k in 3 Tagen (14.12.)
+- Ritesh Verma (67k) „The NEW AI Business Model Creating Millionaires in 2026“ 28k (18.8.)
+- WARNUNG: Jonathan Montoya (98k) „7 Businesses That Didn't Exist 2 Years Ago (All Because of AI)“ nur 329 Aufrufe (6.10.); „didn't exist“-Muster sonst durchweg < 2k.
