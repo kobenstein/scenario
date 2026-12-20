@@ -361,6 +361,8 @@ Deliver the Motion DNA, motion language spec, beat sheet, transition map, onset 
 
 ### Prompting AI video tools (Runway, Kling, Veo and similar)
 
+- Model choice (Jakob, 14.12.2026): build in code by default. Only when a shot truly needs AI video, generate it with HappyWan. Where to generate (Jakob, 18.12.2026): always Magnific first (`video_generate`, slug `happy-wan`), fal (`alibaba/happy-wan/...`) only when Magnific is out of credits or cannot run the shot, never through the vidIQ tools or with vidIQ credits; if neither can run the shot, ask Jakob. Other models only on Jakob's request or if HappyWan clearly fails, and say so first.
+
 - State the camera move first, then subject motion, then pace qualifiers ("snaps in fast, then drifts slowly"), then style.
 - Name the continuity explicitly ("the sphere keeps rolling and becomes the planet").
 - Describe one continuous action per shot; plan continuity across shots (matching direction, color, and a carrier object) so clips can be cut on action.
