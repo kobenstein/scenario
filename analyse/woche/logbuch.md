@@ -61,6 +61,7 @@ Status: **offen** · **bestätigt** (→ Regel-Vorschlag an Jakob, erst nach Fre
 
 ## Prüfungen
 - 2026-11-16: H1 offen (spricht dafür), H2 offen, H3 kein Testfall, H5 offen (Abspann-Effekt nicht getrennt), H6 Trend hält. Neu: H4 (belegt), H7, H8. Bericht: 2026-11-16/bericht.md
+- 2026-12-09 (Tiefenanalyse, 48 Filme, Bericht analyse/berichte/tiefenanalyse-2026-12-09/bericht.md): H4 bestätigt (Halt 1:00 von 54 auf 64 %, Reichweite davon unberührt), H8 bestätigt (Zeitraum-Szenarien 3 von 3 über 15.000), H1 widerlegt (Abos/1k persönlich 3,6 vs 3,4), H5 eher widerlegt (Knick liegt beim Abo-Aufruf in der Mitte, nicht am Schluss), H2 zur Hälfte (≤3 Wörter gewinnt 16/20 T&C, Frage-Verbot nicht belegt), H7 erster Teil bestätigt, Du-Bezug rettet Technikthemen nicht, H3 neu gefasst (Wiederholung bremst die zweite Welle, nicht Tag 1), H6 offen. Neue Kandidaten zur Freigabe durch Jakob im Bericht.
 
 ## Bestätigt
 (noch keine)
