@@ -25,7 +25,7 @@ export default function () {
       out: PORT([1190, 250, 300, 300]) }),
     // 1.07 – 1.10 more than 126,000 stars; machines write, run, check each other; a candidate; a year of about three days
     shot({ id: '1.07', type: 'M', cam: [['1.10', ...K.CAND, 1.7, 2.4]],
-      bg: (ctx, t, s) => K.sky(ctx, t, { scan: live(t, s, '1.07', '1.09'), cand: on(t, s, '1.09') }),
+      bg: (ctx, t, s) => K.sky(ctx, t, { scan: live(t, s, '1.07', '1.09'), box: [220, 170, 1700, 320], cand: on(t, s, '1.09') }),
       els: [NM('1.07', 126000, 470, { suf: '+', size: 170, to: '1.08' }), SB('1.07', 'STARS', 540, { size: 26, col: P.cream, to: '1.08' }),
         DISC('wrote the code', 560, 640, 34, { to: '1.09' }), TX('wrote the code', 'WRITE', 720, { x: 560, size: 24, to: '1.09' }),
         DISC('ran it', 960, 640, 34, { to: '1.09' }), TX('ran it', 'RUN', 720, { x: 960, size: 24, to: '1.09' }),
@@ -80,12 +80,13 @@ export default function () {
     // 1.35 – 1.36 Rory Stolzenberg pointed a machine at it; not a mathematician, he says
     nameShot('1.35', 'Rory Stolzenberg', 'POINTED A MACHINE AT IT', { y: 600, els: [DISC('1.35', 960, 300, 70), TX('1.36', '“NOT A MATHEMATICIAN”', 760, { size: 26, col: P.cream })], out: SLIDE(-1) }),
     // 1.37 – 1.42 a proof of 116 pages; a second program checked every step: passed; his fine print: not verified; no human has checked it
-    shot({ id: '1.37', type: 'M', cam: [['1.40', 900, 420, 1.12, 2]],
-      bg: (ctx, t, s) => { K.ground(ctx, t, { glow: [800, 500, 900, .45] }); K.pages(ctx, t, { n: on(t, s, '1.37', 4), check: on(t, s, '1.39', 3), chair: on(t, s, '1.42') }); },
-      els: [TX('1.37', 'A FEW MONTHS · UNDER HIS DIRECTION', 250, { x: 1300, size: 22 }), NM('1.38', 116, 400, { x: 1300, suf: ' pages', size: 110 }),
-        K.STP('it passed', 'PASSED', 1300, 520, { size: 40 }), SB('1.39', 'A SECOND PROGRAM CHECKED EVERY STEP', 600, { x: 1300, size: 20 }),
-        IC('1.40', 'magnifier', 1000, 300, 120, { col: GOLD.core }), TX('1.41', 'HE HAS NOT VERIFIED THE MATHEMATICS', 690, { x: 1300, size: 24, col: AMBER.lit }),
-        TX('1.42', 'NO HUMAN MATHEMATICIAN HAS CHECKED IT', 760, { x: 1300, size: 24, col: AMBER.lit })],
+    // gentle push only: at 1.12 the last line sat in the subtitle band and the empty chair (right) left the frame; the chair stands left
+    shot({ id: '1.37', type: 'M', cam: [['1.40', 960, 470, 1.04, 2]],
+      bg: (ctx, t, s) => { K.ground(ctx, t, { glow: [800, 500, 900, .45] }); K.pages(ctx, t, { n: on(t, s, '1.37', 4), check: on(t, s, '1.39', 3), chair: on(t, s, '1.42'), cx: 330 }); },
+      els: [TX('1.37', 'A FEW MONTHS · UNDER HIS DIRECTION', 250, { x: 1360, size: 22 }), NM('1.38', 116, 400, { x: 1360, suf: ' pages', size: 110 }),
+        K.STP('it passed', 'PASSED', 1360, 520, { size: 40 }), SB('1.39', 'A SECOND PROGRAM CHECKED EVERY STEP', 600, { x: 1360, size: 20 }),
+        IC('1.40', 'magnifier', 1000, 300, 120, { col: GOLD.core }), TX('1.41', 'HE HAS NOT VERIFIED THE MATHEMATICS', 690, { x: 1360, size: 24, col: AMBER.lit }),
+        TX('1.42', 'NO HUMAN MATHEMATICIAN HAS CHECKED IT', 760, { x: 1360, size: 24, col: AMBER.lit })],
       out: SLIDE(-1) }),
     // 1.43 – 1.45 the new trouble: Thomas Bloom warned about long machine-written papers: no human is going to read them
     shot({ id: '1.43', type: 'M', bg: night([960, 470, 900, .42]),
@@ -106,7 +107,7 @@ export default function () {
       els: [FN('1.49', (ctx, t, u) => K.padlock(ctx, 760, 450, 200, t, { a: u, icon: 'cap' })), IC('at all', 'question', 1000, 330, 120, { bob: 1 }), IC('1.50', 'calendar', 1300, 450, 180, { col: P.cream }), TX('November', 'NOVEMBER', 620, { x: 1300, size: 30 })],
       out: SLIDE(-1) }),
     // 1.51 – 1.57 dozens of machines on NASA laser scans; a "new" Maya site: real, but not new (published the year before); "this is why peer review exists"
-    shot({ id: '1.51', type: 'M', cam: [['1.55', 1000, 470, 1.04, 2]],
+    shot({ id: '1.51', type: 'M', cam: [['1.55', 1000, 540, 1.04, 2]],   // (centre 470 put BUT NOT NEW into the subtitle band)
       bg: (ctx, t, s) => { K.ground(ctx, t, { glow: [800, 470, 900, .4] }); K.maya(ctx, t, { scan: live(t, s, '1.51', '1.53'), site: on(t, s, '1.52', 1.5), old: on(t, s, '1.55') }); },
       els: [TX('laser scans', 'NASA LASER SCANS · DOZENS OF MACHINES', 130, { size: 22 }), K.STP('1.52', 'NEW MAYA SITE?', 760, 250, { size: 34, to: '1.54' }),
         IC('1.53', 'check', 1450, 200, 70, { col: GOLD.core, to: '1.55' }), TX('1.53', 'REAL', 270, { x: 1450, size: 28, to: '1.55' }),

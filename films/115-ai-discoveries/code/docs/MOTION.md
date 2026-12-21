@@ -51,3 +51,8 @@ inside its shot with a warning (`[film] phrase not found`).
 - The lock HUD stays off over the city shots (the curve runs through the top right).
 - The figure (`you`, du/figure) ignores `o.a`: fade it through `globalAlpha` (`youA` in the kit), else it pops on and off.
 - Door close-ups: `LOCKCAM` (z ≤ 1.5) keeps all four lock labels between y ~140 and 860, clear of the HUD and the subtitle band.
+- A camera push toward a point high in the frame drops the lower lines into the subtitle band (1.37, 1.51, 2.32 were there): run
+  `tools/textcheck.mjs` over the film after any camera or layout change, it maps every text box through the camera.
+- Random positions per step: `prng(k)` with consecutive seeds gives nearly the same first value (the sky scan reticles stood still in
+  one column at the left edge). Use `hash01(n)` from the kit.
+- No year or number the VO does not say: "published the year before" stays words, not 2025.

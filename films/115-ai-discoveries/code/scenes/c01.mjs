@@ -56,7 +56,7 @@ export default function () {
       out: PORT(K.SCREEN) }),
     // H.25 – H.29 free NASA data, star by star; a single signal; a possible planet a little larger than Earth; set aside; he did not
     shot({ id: 'H.25', type: 'M', push: .03,
-      bg: (ctx, t, s) => K.sky(ctx, t, { scan: live(t, s, 'H.25', 'H.26'), cand: on(t, s, 'H.26') * (1 - on(t, s, 'H.27')) }),
+      bg: (ctx, t, s) => K.sky(ctx, t, { scan: live(t, s, 'H.25', 'H.26'), box: [220, 270, 1700, 800], cand: on(t, s, 'H.26') * (1 - on(t, s, 'H.27')) }),
       els: [TX('NASA data', 'FREE NASA DATA · STAR BY STAR', 200, { size: 28 }),
         FN('H.26', (ctx, t, u, s) => { ctx.save(); ctx.globalAlpha *= 1 - on(t, s, 'H.27', .6); K.lightCurve(ctx, t, { x: 420, y: 520, w: 1080, h: 230, u: clamp(u * 1.6), dip: on(t, s, 'stood out') }); ctx.restore(); }),
         FN('H.27', (ctx, t, u, s) => K.planets(ctx, t, u * (1 - on(t, s, 'H.30', .5)))), TX('larger than Earth', 'A LITTLE LARGER THAN EARTH', 260, { size: 26 }),

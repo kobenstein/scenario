@@ -12,6 +12,8 @@ export * from './f103_kit.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, rad, lin, prng, drift, halo, stars, T, big, caps, measure, wrap, rise, maskLine, INK, PAPER, CYAN, GOLD, AMBER, NIGHT, du, person, machine, discHead, you, ground, panel, nameC, gstamp } = B;
 // du()/figure() ignore o.a: the figure's fade goes through globalAlpha (else it pops on and off)
 const youA = (ctx, x, y, h, o = {}) => { const a = clamp(o.a ?? 1); if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; you(ctx, x, y, h, o); ctx.restore(); };
+// integer hash → 0..1 (lowbias32). prng(n) with consecutive seeds n gives nearly the same first value: positions would line up
+const hash01 = (n) => { n |= 0; n = Math.imul(n ^ (n >>> 16), 0x7feb352d); n = Math.imul(n ^ (n >>> 15), 0x846ca68b); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 
 // ======================================================================= the six models (Anthropic paper, Fig. 4g, simplified)
 export const MODELS = ['OPUS 5', 'MYTHOS 5.1', 'OPUS 5.5', 'MYTHOS 5.2', 'MODEL 4', 'MODEL 7'];
@@ -376,7 +378,11 @@ export function sky(ctx, t, o = {}) {
   const r = prng(126); ctx.fillStyle = P.cream;
   for (let i = 0; i < 900; i++) { const x = r() * 2200 - 140, y = r() * 1000 - 20, s = r(); ctx.globalAlpha = .25 + .5 * s * (.7 + .3 * Math.sin(t * (.5 + s) + i)); ctx.fillRect(x, y, s > .9 ? 3 : 2, s > .9 ? 3 : 2); }
   ctx.globalAlpha = 1;
-  const sc = clamp(o.scan ?? 0); if (sc > 0) { const rs = prng(5), k = Math.floor(t * 4); for (let j = 0; j < 4; j++) { const rr = prng(k * 4 + j), x = 200 + rr() * 1500, y = 160 + rr() * 640; ctx.save(); ctx.globalAlpha *= sc * (.4 + .6 * (j === 0)); ctx.strokeStyle = CYAN.body; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 26, y); ctx.lineTo(x - 18, y); ctx.moveTo(x + 18, y); ctx.lineTo(x + 26, y); ctx.moveTo(x, y - 26); ctx.lineTo(x, y - 18); ctx.moveTo(x, y + 18); ctx.lineTo(x, y + 26); ctx.stroke(); ctx.restore(); } }
+  // the machine checks star by star: four lock-on reticles blink from star to star inside o.box [x0, y0, x1, y1] (keep them off the type)
+  const sc = clamp(o.scan ?? 0); if (sc > 0) { const [bx0, by0, bx1, by1] = o.box || [220, 200, 1700, 800];
+    for (let j = 0; j < 4; j++) { const tt = t / .7 + j / 4, k = Math.floor(tt), ph = tt - k, n = k * 4 + j, x = lerp(bx0, bx1, hash01(n * 2)), y = lerp(by0, by1, hash01(n * 2 + 1)), rr = 16 + 12 * (1 - sineIO(clamp(ph * 3)));
+      ctx.save(); ctx.globalAlpha *= sc * .85 * Math.sin(Math.PI * ph); ctx.strokeStyle = CYAN.body; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - rr - 10, y); ctx.lineTo(x - rr - 2, y); ctx.moveTo(x + rr + 2, y); ctx.lineTo(x + rr + 10, y); ctx.moveTo(x, y - rr - 10); ctx.lineTo(x, y - rr - 2); ctx.moveTo(x, y + rr + 2); ctx.lineTo(x, y + rr + 10); ctx.stroke(); ctx.restore(); } }
   const cu = clamp(o.cand ?? 0); if (cu > 0) { const [x, y] = CAND; halo(ctx, x, y, 60, .8 * cu, GOLD.base, GOLD.core); ctx.save(); ctx.strokeStyle = rgba(GOLD.core, cu); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 30 + 10 * (1 - cu), 0, 7); ctx.stroke(); ctx.restore(); }
 }
 // a light curve: brightness over time, one dip (the transit). o { u (drawn), dip 0..1 (the dip highlighted), x, y, w, h }
@@ -440,7 +446,7 @@ export function pages(ctx, t, o = {}) {
 
 // ======================================================================= the Maya site (laser scan of the jungle)
 // maya(ctx, t, o): a contour map; o { u, scan 0..1 (agents sweep), site 0..1 (the stepped pyramid outline lights), old 0..1 (a dusty older
-//   card with the same outline: PUBLISHED 2025) }
+//   card with the same outline: PUBLISHED THE YEAR BEFORE, as the VO says it: no year on screen) }
 export function maya(ctx, t, o = {}) {
   const u = clamp(o.u ?? 1); if (u <= 0) return; const cx = 760, cy = 470;
   panel(ctx, 260, 170, 1000, 600, u, { fa: .8 });
@@ -449,7 +455,7 @@ export function maya(ctx, t, o = {}) {
   const sc = clamp(o.scan ?? 0); if (sc > 0) { const sx = lerp(262, 1258, (t * .15) % 1); ctx.fillStyle = lin(ctx, sx - 60, 0, sx + 60, 0, [[0, rgba(CYAN.body, 0)], [.5, rgba(CYAN.body, .3 * sc)], [1, rgba(CYAN.body, 0)]]); ctx.fillRect(sx - 60, 172, 120, 596); }
   const st = clamp(o.site ?? 0); if (st > 0) stepPyramid(ctx, cx, cy + 40, 1.3, rgba(GOLD.core, st), st);
   ctx.restore();
-  const od = clamp(o.old ?? 0); if (od > 0) { ctx.save(); ctx.globalAlpha *= od; ctx.translate(1450, 420); ctx.rotate(.05); ctx.fillStyle = mixHex(PAPER.body, NIGHT.d, .35); ctx.fillRect(-170, -190, 340, 380); stepPyramid(ctx, 0, 40, .6, rgba(PAPER.ink, .8), 1); T(ctx, 'PUBLISHED 2025', 0, 160, { size: 24, weight: 600, col: PAPER.ink, align: 'center', spacing: .14 }); ctx.restore(); }
+  const od = clamp(o.old ?? 0); if (od > 0) { ctx.save(); ctx.globalAlpha *= od; ctx.translate(1450, 420); ctx.rotate(.05); ctx.fillStyle = mixHex(PAPER.body, NIGHT.d, .35); ctx.fillRect(-170, -190, 340, 380); stepPyramid(ctx, 0, 40, .6, rgba(PAPER.ink, .8), 1); T(ctx, 'PUBLISHED', 0, 142, { size: 22, weight: 600, col: PAPER.ink, align: 'center', spacing: .14 }); T(ctx, 'THE YEAR BEFORE', 0, 172, { size: 22, weight: 600, col: PAPER.ink, align: 'center', spacing: .14 }); ctx.restore(); }
 }
 function stepPyramid(ctx, x, y, s, col, k) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath(); const L = [[-150, 0], [-150, -30], [-115, -30], [-115, -60], [-80, -60], [-80, -90], [-45, -90], [-45, -120], [45, -120], [45, -90], [80, -90], [80, -60], [115, -60], [115, -30], [150, -30], [150, 0]]; const n = Math.max(2, Math.floor(L.length * k)); for (let i = 0; i < n; i++) { const [px, py] = L[i]; i ? ctx.lineTo(x + px * s, y + py * s) : ctx.moveTo(x + px * s, y + py * s); } ctx.stroke(); ctx.restore(); }
 
@@ -561,13 +567,13 @@ export const CHX = (i) => CH.x0 + i * (CH.x1 - CH.x0) / 5;
 export const CHY = (v) => CH.base - v / 50 * (CH.base - CH.top);
 const chY = (x) => CHY(Math.pow(50, (x - CH.x0) / (CH.x1 - CH.x0)));
 // chart(ctx, t, o): o { axes, bars (0..6), names 0..1, curve 0..1, straight 0..1 (a straight line for comparison), x50 0..1, top 0..1,
-//   ex 0..1 ('EXPONENTIAL'), read 0..1 (a magnifier on the axis label: it counts LEADS), dim 0..1 (everything but the label dims) }
+//   ex 0..1 ('EXPONENTIAL'), read 0..1 (a magnifier on the axis label: it counts LEADS), dim 0..1 (everything but the label dims), src 0..1 (source line) }
 export function chart(ctx, t, o = {}) {
   ground(ctx, t, { glow: [1100, 430, 1100, .45], stars: 30, seed: 21 });
   const ax = clamp(o.axes ?? 1), dim = 1 - .6 * clamp(o.dim ?? 0); if (ax <= 0) return;
   ctx.save(); ctx.globalAlpha *= ax; ctx.strokeStyle = rgba(P.cream, .45 * dim); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(CH.x0 - 90, CH.top - 50); ctx.lineTo(CH.x0 - 90, CH.base); ctx.lineTo(CH.x1 + 90, CH.base); ctx.stroke();
   caps(ctx, 'TOP-RATED LEADS PER TOKEN', CH.x0 - 90, CH.top - 80, 1, { size: 21, col: P.cream, spacing: .16 });
-  caps(ctx, 'SIMPLIFIED · ANTHROPIC PAPER, FIG. 4G', CH.x1 + 90, CH.top - 80, 1, { size: 15, col: INK.faint, align: 'right', spacing: .14 }); ctx.restore();
+  caps(ctx, 'SIMPLIFIED · ANTHROPIC PAPER, FIG. 4G', CH.x1 + 90, CH.top - 80, clamp(o.src ?? 1), { size: 15, col: INK.faint, align: 'right', spacing: .14 }); ctx.restore();
   ctx.save(); ctx.globalAlpha *= dim;
   const nb = o.bars ?? 0; for (let i = 0; i < 6; i++) { const k = clamp(nb - i); if (k <= 0) continue; const hgt = (CH.base - CHY(VAL[i])) * sineIO(k), x = CHX(i); ctx.fillStyle = lin(ctx, 0, CH.base - hgt, 0, CH.base, [[0, rgba(i === 5 ? GOLD.lit : GOLD.base, i === 5 ? .85 : .55)], [1, rgba(GOLD.shade, .25)]]); ctx.fillRect(x - 34, CH.base - hgt, 68, hgt); }
   const nm = clamp(o.names ?? 0); for (let i = 0; i < 6; i++) { const k = clamp(nm * 6 - i * .8); if (k > 0) caps(ctx, MODELS[i], CHX(i), CH.base + 42, k, { size: 20, col: i === 5 ? GOLD.core : P.cream, align: 'center', spacing: .12 }); }

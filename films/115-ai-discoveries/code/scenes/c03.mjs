@@ -66,10 +66,10 @@ export default function () {
         K.STP('2.31', 'THE COMPANY’S OWN NUMBERS', 960, 360, { size: 40 }), SB('no outsider', 'NO OUTSIDER HAS REVIEWED THE SELECTION', 460, { size: 22, col: P.cream })],
       out: SLIDE(-1) }),
     // 2.32 – 2.35 why so many, why now? the agents switched to the machine you cannot use: Model 7 (this channel covered it)
-    shot({ id: '2.32', type: 'M', cam: [['2.34', 960, 470, 1.1, 2]],
+    shot({ id: '2.32', type: 'M', cam: [['2.34', 960, 540, 1.06, 2]],   // (1.1 at 470 put the plate and the line below it into the subtitle band)
       bg: (ctx, t, s) => { K.ground(ctx, t, { glow: [960, 470, 900, .4] }); K.glassCase(ctx, t, { u: on(t, s, 'switched', 1), lock: on(t, s, 'cannot use') }); },
       els: [SAY('2.32', { y: 470, size: 70, to: 'switched' }), FIG('switched', 'agent', 430, 820, 200, { dir: 1 }), FIG('switched', 'agent', 560, 840, 220, { dir: 1, d: .8 }), LN('switched', [640, 640, 760, 560], { col: CYAN.body, dash: [8, 8] }),
-        BG('2.34', 'Model 7', 160, { size: 92 }), SB('2.35', 'THIS CHANNEL HAS COVERED IT BEFORE', 860, { size: 20 })],
+        BG('2.34', 'Model 7', 175, { size: 92 }), SB('2.35', 'THIS CHANNEL HAS COVERED IT BEFORE', 848, { size: 20 })],
       out: SLIDE(-1) }),
     // 2.36 of 270 entries, ~200 came in the four weeks after the switch
     shot({ id: '2.36', type: 'E', bg: night([960, 460, 1000, .42]),
@@ -94,7 +94,8 @@ export default function () {
       out: SLIDE(1) }),
     // 2.46 – 2.48 but read the label: it counts leads, not discoveries
     shot({ id: '2.46', type: 'E', cam: [['2.46', 700, 300, 1.25, 2]],
-      bg: (ctx, t, s) => K.chart(ctx, t, { names: 1, bars: 6, curve: 1, top: 1, x50: 1, ex: 1, read: on(t, s, '2.46', 1.2), dim: on(t, s, '2.47') }),
+      // the zoom on the axis label would cut MODEL 7, ≈ 50× and the source line at the frame edge: they fade while the magnifier comes in
+      bg: (ctx, t, s) => { const r = on(t, s, '2.46', 1.2); K.chart(ctx, t, { names: 1, bars: 6, curve: 1, top: 1 - r, x50: 1 - r, src: 1 - r, ex: 1, read: r, dim: on(t, s, '2.47') }); },
       els: [TX('2.47', 'IT COUNTS LEADS', 330, { x: 760, size: 30, col: GOLD.core }), TX('2.48', 'NOT DISCOVERIES', 390, { x: 760, size: 30, col: AMBER.lit })],
       out: SLIDE(-1) }),
     // 2.49 – 2.50 an essay: conjecture machines; ideas abundant and cheap
