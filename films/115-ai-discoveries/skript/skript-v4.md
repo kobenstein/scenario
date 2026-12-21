@@ -20,6 +20,10 @@ OFFEN: Clip-Marken, Faktencheck-Liste und offene Punkte stehen im Anhang am Date
 
 In a matter of weeks, an artificial intelligence found about two hundred possible secrets of life. Hidden in DNA. Things no scientist had spotted. Its name is Model Seven. And you cannot even use it. Its maker keeps it in-house.
 
+And the number is not the scary part. The curve is. Each new model finds more than the one before. Not a little more. The line bends upward, steeper with every step. Across six models, about fifty times as many top finds. At the very top of that curve: Model Seven.
+
+[BILD: Aus dem Licht im Glasschrank steigt eine goldene Kurve, erst flach, dann steil nach oben; sechs Punkte darauf, der oberste leuchtet: „MODEL 7“. Die Figur legt den Kopf in den Nacken.]
+
 [BILD: Die Figur dreht sich um. Hinter ihr im Gang steht ein verschlossener Glasschrank, darin ein einzelnes helles Licht. Die Figur legt die Hand an das Glas, sie kommt nicht hinein. Bei „Model Seven“ leuchtet das Schild am Schrank auf: „MODEL 7“, darunter klein „internal · not released“. Kein Roboter, kein Firmenlogo: Die Maschine ist nur das Licht hinter Glas, im Mittelpunkt bleibt die Figur davor (§1.5).]
 
 Anyone can be a scientist now, and this is why. Machines like it are reading the DNA of life. Out came tens of thousands of possible discoveries. Far more than any single lab can test. So a first list went online. Open to everyone. Including you. Just bring a laptop and a question.
@@ -158,7 +162,7 @@ Why so many, and why now? Partway through the search, the company switched its a
 
 [BILD: ERKLÄRGRAFIK (dataviz-Skill, §13): die Kurve aus dem Paper, Fig. 4g, im Kanalstil nachgebaut. Zuerst ein bis zwei Sekunden die Originalabbildung im Rahmen „ORIGINAL · Anthropic paper, Fig. 4g“ als Beleg, dann baut sich dieselbe Kurve neu auf. Waagrecht „model capability“ (weaker → stronger), senkrecht „top-rated leads per billion tokens“. Sechs Punkte erscheinen nacheinander von links nach rechts, beschriftet Opus 5 · Mythos 5.1 · Opus 5.5 · Mythos 5.2 · Model 4 · Model 7. Die ersten vier liegen flach am Boden, Model 4 hebt ab, Model 7 steht ganz oben rechts in Kanalgold; die Linie biegt sich steil nach oben und endet bei Model 7. Bei „fifty times“ eine Klammer vom untersten zum obersten Punkt: „≈ 50×“. Keine Einzelwerte an den Punkten (das Paper nennt keine), Lage der Punkte nach der Originalabbildung. Die Figur steht klein am Fuß der Kurve und sieht hinauf. Quellenzeile im Bild: „Anthropic, 'Scaling agentic discovery reveals anomalous biological phenomena', 17 Dec 2026, Fig. 4g · 24-hour runs, no human input · the company's own measurement“.]
 
-The company's own chart lines up its recent models, weakest to strongest. With each stronger model, the line climbs faster. At the top: Model Seven. For the same work, it finds about fifty times as many top-rated leads as the weakest.
+Remember the curve from the start? Here it is. The company's own chart lines up its recent models, weakest to strongest. With each stronger model, the line climbs faster. Not straight. Exponential. At the top: Model Seven. For the same work, it finds about fifty times as many top-rated leads as the weakest. And a single machine working alone would need about two months to match what a hundred of them do in one day.
 
 [BILD: Die Achsenbeschriftung wird groß: „LEADS“, daneben durchgestrichen „DISCOVERIES“. Die sechs Punkte zerfallen in Kästchen mit dem Stempel „UNTESTED“ und fallen in die Schlange vor dem einen Labortisch. Kleingedrucktes unter der Achse, erst nach Faktencheck: „rated by Model 7 itself“.]
 

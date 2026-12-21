@@ -1,5 +1,7 @@
 In a matter of weeks, an artificial intelligence found about two hundred possible secrets of life. Hidden in DNA. Things no scientist had spotted. Its name is Model Seven. And you cannot even use it. Its maker keeps it in-house.
 
+And the number is not the scary part. The curve is. Each new model finds more than the one before. Not a little more. The line bends upward, steeper with every step. Across six models, about fifty times as many top finds. At the very top of that curve: Model Seven.
+
 Anyone can be a scientist now, and this is why. Machines like it are reading the DNA of life. Out came tens of thousands of possible discoveries. Far more than any single lab can test. So a first list went online. Open to everyone. Including you. Just bring a laptop and a question.
 
 So can you really make a discovery from your living room?
@@ -76,7 +78,7 @@ Hundreds. Before breakfast. And seventeen researchers to sift the best of them. 
 
 Why so many, and why now? Partway through the search, the company switched its agents to the machine you cannot use. Model Seven. This channel has covered it before. Of the two hundred and seventy entries in the catalog, about two hundred came in the four weeks after that switch.
 
-The company's own chart lines up its recent models, weakest to strongest. With each stronger model, the line climbs faster. At the top: Model Seven. For the same work, it finds about fifty times as many top-rated leads as the weakest.
+Remember the curve from the start? Here it is. The company's own chart lines up its recent models, weakest to strongest. With each stronger model, the line climbs faster. Not straight. Exponential. At the top: Model Seven. For the same work, it finds about fifty times as many top-rated leads as the weakest. And a single machine working alone would need about two months to match what a hundred of them do in one day.
 
 But read the label. It counts leads. Not discoveries.
 
