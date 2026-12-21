@@ -52,8 +52,11 @@ def textdateien(quelle):
         kandidaten = [p for p in (PF / d).iterdir() if p.is_file() and p.name.startswith(prefix)]
     elif (PF / quelle).is_file():
         kandidaten = [PF / quelle]
-    else:
+    elif (PF / quelle).is_dir():
         kandidaten = [p for p in (PF / quelle).iterdir() if p.is_file()]
+    else:                                  # Quelle liegt nur im Repo (z. B. films/115-…/skript) oder fehlt
+        print(f"  übersprungen (nicht im Projektordner): {quelle}")
+        return []
     kandidaten = [p for p in kandidaten if p.suffix.lower() in TEXT and p.stat().st_size <= MAX_TEXT
                   and "hoerfassung" not in p.name and not p.name.startswith("texter-")]
     return neueste(kandidaten)
