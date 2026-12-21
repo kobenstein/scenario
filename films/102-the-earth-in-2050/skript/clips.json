@@ -1,0 +1,88 @@
+[
+  {
+    "id": "C3",
+    "name": "Erin Brockovich",
+    "rolle": "environmental campaigner",
+    "video_id": "F0rQlYyjx3o",
+    "video": "Erin Brockovich: 4,000 People Asked Me To Investigate Data Centers. Here's What I Found. · Offline with Jon Favreau (Crooked Media) · 3.10.2026 · 1:09:29",
+    "start": "25:48",
+    "end": "26:03",
+    "dauer_s": 13.9,
+    "wortlaut": "Look, I don't think this is about trying to stop innovation. This is about where you're building them, how you're building them, what resources are going to be taken without any type of questions. They don't want you to ask questions.",
+    "status": "ungeprüft",
+    "quelle": "Wortlaut aus zwei Auto-Transkripten der Podcast-Fassung (podscripts.co mit Satzzeiten: 27:33.66–27:47.60; Audioscrape-Vorschau). YouTube-Zeit über den Kapitelanker '25:04 Erin Brockovich Part 2' = Podcast 26:49.12 (Versatz 1:45.1), Genauigkeit ±3 s. Kapitel und Metadaten: YouTube Data API, 15.12.2026. Nicht am Original abgehört.",
+    "slot": "1:33, nach „She's against secret deals, signed before the neighbors can ask a question.“",
+    "bauchbinde": "ORIGINAL FOOTAGE · ERIN BROCKOVICH · ENVIRONMENTAL CAMPAIGNER · OCT 2026",
+    "verwenden": true,
+    "hinweis": "Kürzere Fassung bis „…without any type of questions.“ (Podcast 27:33.66–27:46.28, 12.6 s, YouTube ≈ 25:48–26:01). Im Transkript heißt sie „Aaron“ (Erkennungsfehler).",
+    "alternativen": [
+      {
+        "start": "15:32",
+        "end": "15:44",
+        "dauer_s": 11.3,
+        "wortlaut": "So if you're transparent with them, they work with you. But the minute you hide from them or conceal from them or lie from them, the game changes.",
+        "status": "ungeprüft",
+        "quelle": "podscripts.co, Podcast 17:15.74–17:27.06; Versatz in Teil 1: 1:43.2 (Anker '10:04 Erin Brockovich' = Podcast 11:47.22 „Here's Aaron Brockovich.“), ±3 s"
+      }
+    ],
+    "zitatkarte_falls_nicht_verwendbar": "\"Transparency means notifying residents before decisions are made, not after.\" (Erin Brockovich, Substack, zitiert von Fortune am 1.6.2026)"
+  },
+  {
+    "id": "C1",
+    "name": "Michael Liebreich",
+    "rolle": "energy analyst, founder of BloombergNEF",
+    "video_id": "OwZ2iNh133A",
+    "video": "The Year Energy Woke Up To AI | Audioblog 14: Generative AI, The Power and the Glory · Cleaning Up Podcast · 22.1.2025 · 55:58",
+    "start": null,
+    "end": null,
+    "dauer_s": null,
+    "wortlaut": "This year will go down in history as the year the energy sector woke up to AI.",
+    "status": "ungeprüft",
+    "quelle": "Wortlaut belegt aus seinem Essay (BloombergNEF, 24.12.2024, https://about.bnef.com/blog/liebreich-generative-ai-the-power-and-the-glory/). Zeitmarke im Video nicht prüfbar. YouTube-Beschreibung (Data API, 15.12.2026): „Parts or all of this episode were made by a fake voice created using ElevenLabs AI. Can you tell which parts are Michael, and which parts are his AI counterpart, Mike Headroom?“ Darum nicht als ORIGINAL FOOTAGE verwendbar.",
+    "slot": "2:52, nach „The energy analyst Michael Liebreich watched a whole industry wake up.“",
+    "verwenden": false,
+    "ersatz": {
+      "typ": "Zitatkarte",
+      "text": "[ZITATKARTE: Michael Liebreich, BloombergNEF, 24.12.2024: \"This year will go down in history as the year the energy sector woke up to AI.\"]",
+      "karte": "MICHAEL LIEBREICH · FOUNDER, BLOOMBERGNEF · DEC 2024",
+      "status": "geprüft",
+      "quelle": "BloombergNEF-Essay „Generative AI: The Power and the Glory“, 24.12.2024 (gelesen am 12.12.2026)"
+    }
+  },
+  {
+    "id": "C2",
+    "name": "Hannah Ritchie",
+    "rolle": "data scientist, Our World in Data",
+    "video_id": "GkAtcFOudDE",
+    "video": "AI Uses Less Power Than You Think. The Real Problem Is Worse · The Prof G Pod – Scott Galloway · 20.8.2026 · 47:55",
+    "start": "03:16",
+    "end": "03:27",
+    "dauer_s": 10.4,
+    "wortlaut": "But I think the second thing that I think people underappreciate is the challenge with energy demand for AI is really a geographical and localized problem.",
+    "status": "ungeprüft",
+    "quelle": "Wortlaut aus zwei Auto-Transkripten der Podcast-Fassung (podscripts.co mit Satzzeiten: 04:57.60–05:07.98, „under appreciate“; Audioscrape-Vorschau, „wonder appreciate“). YouTube-Zeit über drei Kapitelanker (01:56 = Podcast 03:37.28, 03:56 = 05:37.60, 05:23 = 07:04.44; Versatz 1:41.5, Streuung 0,3 s), Genauigkeit ±2 s. Kapitel und Metadaten: YouTube Data API, 15.12.2026. Nicht am Original abgehört.",
+    "slot": "9:10, nach „Your own chatbot question is not the problem, says the data scientist Hannah Ritchie.“",
+    "bauchbinde": "ORIGINAL FOOTAGE · HANNAH RITCHIE · DATA SCIENTIST, OUR WORLD IN DATA · AUG 2026",
+    "verwenden": true,
+    "hinweis": "Antwort auf Galloways Frage „What's your read on the data center outrage?“. Davor: „So AI is roughly around half a percent of the world's electricity.“ Danach: „almost all of the world's demand has been served by a very few select locations.“",
+    "alternativen": [
+      {
+        "start": "03:48",
+        "end": "03:56",
+        "dauer_s": 7.5,
+        "wortlaut": "And that's a really, really key local concern and puts pressure on local grids, even if it doesn't consume a huge amount of the world's electricity.",
+        "status": "ungeprüft",
+        "quelle": "podscripts.co, Podcast 05:29.54–05:37.08, Versatz 1:41.5, ±2 s"
+      },
+      {
+        "start": "05:13",
+        "end": "05:22",
+        "dauer_s": 8.7,
+        "wortlaut": "And I think the honest answer is we don't know what that looks like at the moment, but I think there is lots of scope for AI to better optimize these systems.",
+        "status": "ungeprüft",
+        "quelle": "podscripts.co, Podcast ≈ 06:55.0–07:03.72 (Satzanfang mitten im Segment), Versatz 1:41.5, ±2 s. Nur als möglicher dritter Clip (zusammen mit C2 19,1 s, unter 20 s je Quellvideo); braucht eigenen Rahmensatz"
+      }
+    ],
+    "zitatkarte_falls_nicht_verwendbar": "\"It's just that individuals querying chatbots is a relatively small part of AI's total energy consumption.\" (Hannah Ritchie, Sustainability by Numbers, 6.5.2025)"
+  }
+]
