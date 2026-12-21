@@ -1,0 +1,205 @@
+In a matter of weeks, an artificial intelligence found about two hundred possible secrets of life. Hidden in DNA. Things no scientist had spotted. Its name is Model Seven. And you cannot even use it. Its maker keeps it in-house.
+
+Anyone can be a scientist now, and this is why. Machines like it are reading the DNA of life. Out came tens of thousands of possible discoveries. Far more than any single lab can test. So a first list went online. Open to everyone. Including you. Just bring a laptop and a question.
+
+So can you really make a discovery from your living room?
+
+A product manager in Spain has already tried. Astronomy is his hobby. With a machine's help, he searched free NASA data, star by star. A single signal stood out. A possible planet, a little larger than Earth.
+
+The professionals' software had seen it, and set it aside. He did not.
+
+Maybe the next discovery doesn't need a lab coat. Maybe it needs a question.
+
+But between a question and a discovery stands a door with four locks. A title. Time. Tools. A laboratory. Right now, all four are being picked. And the last one is the hardest.
+
+The first lock. The title.
+
+Would anyone take you seriously without a doctorate? Stay with that product manager. His name is Pavel Rabtsevich.
+
+He pointed several machines at the public archive of a NASA space telescope. More than a hundred and twenty-six thousand stars. The machines wrote the code, ran it, and checked each other's work. They came back with a candidate. A world whose year would last about three days.
+
+Then Rabtsevich did the thing that separates a scientist from a lucky guesser. He doubted his own result.
+
+He published it with a plain label: "not statistically validated and not confirmed as a planet." And he gave himself a rule. "Models agreeing with each other isn't evidence."
+
+This autumn, the telescope was scheduled to look at that star again. The answer is not in yet. But an astronomer at Yale already calls the work a great example of teamwork between human and machine.
+
+And if the planet turns out to be real, whose discovery is it?
+
+[MID-ROLL]
+
+He has a clear answer.
+
+"The research itself was mine: the question, the plan, the rules, the computing, the decisions on every candidate and what to publish."
+
+The machines did the searching. The question was his. It could have been yours.
+
+A possible planet can wait for a telescope. Mathematics is harsher. There, a claim is proven, or it is nothing. And it has a puzzle from nineteen seventy-five with a wonderful name. The sausage conjecture. It asks how to pack balls as tightly as possible. In higher dimensions, the claim goes, nothing beats a straight row. A sausage. Part of it had been proven. The rest stayed open.
+
+This year, a man named Rory Stolzenberg pointed a machine at it. He says of himself that he is not a mathematician. Over a few months, under his direction, the machine wrote a proof. A hundred and sixteen pages. Then a second program checked every logical step, and it passed.
+
+But read his own fine print. He has not verified the mathematics. And no human mathematician has checked the written argument.
+
+That is the new trouble. Thomas Bloom, who runs a website of famous open math problems, warned this summer about long machine-written papers. "But no human has read it, and no human is going to read it."
+
+And still the lock keeps giving way. Those famous problems are falling this year, and Quanta Magazine reports what surprised Bloom. Most of the new results had come from hobbyists and undergraduates, using models that anyone can use.
+
+So why keep any lock at all? Because of what happened in November. An artificial intelligence researcher set dozens of machines loose on NASA laser scans. He announced a new Maya site. The ancient site was real. It just wasn't new. It had been published the year before. The reply from the field was short.
+
+"This is why peer review exists."
+
+So is the first lock open? Yes. But look at what the careful ones have in common. A question of their own. Data that anyone can get. And a check from outside. Do those three things, and you are doing science. No title required.
+
+One lock open. But one person with one question is a trickle. What happens when thousands of machines go searching at once?
+
+[MID-ROLL]
+
+The second lock. Time.
+
+Discovery was slow. How slow? A biologist at Anthropic, the company behind Model Seven, names the old price of a single answer.
+
+[CLIP C1: Peter Yoon, biologist at Anthropic – "It could take an entire PhD. So five years or six years of time to be able to figure out just one gene."]
+
+One gene. One doctorate. That was the exchange rate.
+
+This autumn, his company set out to break that rate. It sent teams of thousands of its Claude agents into public DNA archives. An agent is a copy of the model that works on its own. Their brief: find "anything that looks novel, unusual, or unprecedented."
+
+One of their methods is called genome gazing. No specialist software. The machine reads raw DNA, long stretches at a time, and looks for patterns. The team compares it to recognizing constellations in the stars.
+
+In under three months, the machines raised more than two million leads. Tens of thousands looked strong enough to pass to a human. A first selection now stands in a public catalog. Its name is Claude Conjectures. A conjecture is a careful guess that still has to be tested.
+
+How much is that? By the company's own account, its biologists would be "lucky to come up with a handful of comparably strong ideas in a year." Now the head of that team describes his mornings.
+
+[CLIP C3: Eric Kauderer-Abrams, head of biology at Anthropic – "now we wake up every morning to a new feed with hundreds of findings."]
+
+Hundreds. Before breakfast. And seventeen researchers to sift the best of them. Those are the company's own numbers, and no outsider has reviewed the selection.
+
+Why so many, and why now? Partway through the search, the company switched its agents to the machine you cannot use. Model Seven. This channel has covered it before. Of the two hundred and seventy entries in the catalog, about two hundred came in the four weeks after that switch.
+
+The company's own chart lines up its recent models, weakest to strongest. With each stronger model, the line climbs faster. At the top: Model Seven. For the same work, it finds about fifty times as many top-rated leads as the weakest.
+
+But read the label. It counts leads. Not discoveries.
+
+An essay this summer gave such systems a name: conjecture machines. They make ideas abundant and cheap. But to knock an idea down, you still need something physical. A bench. Trained hands. In the essay's words, that part stays "costly and slow." The team's own paper says it plainly: "our experimental validation lags substantially behind."
+
+Ideas just got cheap. Checking them did not.
+
+And biology is not alone. This October, another artificial intelligence company released hundreds of machine-written proofs in mathematics. The mathematician Terence Tao was among those reading them. That same month, he named what is happening.
+
+[CLIP C11: Terence Tao, mathematician – "we are transitioning from an era of proof scarcity to proof abundance."]
+
+From scarcity to abundance. He is talking about mathematics. But it is the same shift, and it explains the company's move. It cannot test its own pile. So it put the catalog online. And it offered up to a hundred million dollars to laboratories willing to test the entries.
+
+So the second lock is open. The waiting has not vanished. It has moved, from the idea to the test.
+
+And for you, the starting line has moved. A strong lead used to be rare, even for professionals. Now two hundred and seventy of them sit in a public list.
+
+Two locks open. And some of what is in that catalog sounds impossible. So what did the machines actually find?
+
+[MID-ROLL]
+
+The third lock. The tool.
+
+Knowing where to look, and owning the instruments to look there. For most people, this lock never moved. Until now. The catalog is free to read. Beside it sits a searchable library of fifteen billion proteins. A free account is enough.
+
+So open the catalog. And as the entries go by, pick one. Because no laboratory can test them all.
+
+Start with a kitchen word. Fridge. It is the name of a new family of molecular scissors, hidden in viruses that attack bacteria. They aim a bit like CRISPR, the famous gene-editing tool. The machine predicted how they aim. The very first experiment worked. It has not been shown in human cells.
+
+Next, an enzyme from the bacterium E. coli. For more than fifty years, its real job stayed a mystery. The machine guessed: it breaks down a piece of collagen. A first lab test backs it.
+
+Corals carry DNA scissors that look borrowed from bacteria. What for is still unknown.
+
+And in animals from sea slugs to brittle stars, a protein that cuts a piece out of itself and stitches the ends back together. Never described in animals before.
+
+Those four have a first lab test behind them. And here is the twist. Three of the four came from older, weaker models. The six boldest ideas in the paper all came from Model Seven. None of them has been tested yet. The lab is falling behind the machine. And those four are the tame ones. The rest is untested. And stranger.
+
+Life reads its code in words of three letters. In some viruses, the machine suspects words of five, eight, even sixteen letters.
+
+Sharks have only a few dozen known smell genes. The machine suspects hundreds, maybe thousands more. A lab at the University of Chicago is testing that one.
+
+And one idea comes close to your own body. After a virus attack, our cells may glue broken messages back together. Even more speculatively, that might help explain why infections sometimes trigger autoimmune disease. An idea. Untested.
+
+So which one did you pick? Hold on to it. And none of this was locked away. The data was public all along.
+
+A door that opens for all of us. That is why this channel exists: so that the arrival of superintelligence goes well for everybody, not only for those who own the machines. Want that too? Then subscribe. Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Public data. So why did no human see these things first? No person could read six hundred billion letters. And there is a second, odder reason. The machines wander.
+
+One agent set out to disprove a claim about sloths. On the way, it stumbled on strange antibodies in hippos.
+
+It had happened before, on an earlier search. That detour led to the team's first find. Its head tells it like this.
+
+[CLIP C2: Eric Kauderer-Abrams, head of biology at Anthropic – "it was told to do X, and in the process of doing X, it noticed Y and decided, 'Screw it, I'm just going to go check this out because it looks interesting.'"]
+
+Call it curiosity, but carefully. The team says that first find came "in part by serendipity." Luck. When they repeated the search, older models found it maybe five percent of the time. Newer ones: ninety-five. Luck had become routine.
+
+So the third lock gives way. Public data, free tools. With one catch. In-house models like Model Seven are not on offer. Very few outside scientists have access.
+
+Three locks open. But notice where each of those four lab tests was run. Inside the company that made the claims. So can any of this be trusted?
+
+[MID-ROLL]
+
+[LÖSUNG]
+
+The fourth lock. The laboratory.
+
+This lock is different. It is the one you cannot open from your living room. It turns a guess into knowledge. And how it opens is well known. Somebody tests the guess. Somebody with nothing to gain repeats the test. And the result goes public, even when it fails. Hold the catalog against that. The head of the team is blunt about where it stands.
+
+[CLIP C4: Eric Kauderer-Abrams, head of biology at Anthropic – "they're not scientific discoveries. They're not definitively proven yet. We still need to go in the lab and evaluate these things, and they don't deserve to be called discoveries till we get there."]
+
+The honest count. Two hundred and sixty-six entries: untested. Four: backed by a first lab test, each one in the company's own lab. No independent repeat has been reported. And every author of the paper works for the company, and may hold a stake in it.
+
+The company itself says some entries "will undoubtedly prove false; others may already be known to scientists."
+
+And the lab is slow. The key experiment on those new scissors took hours. The whole test took weeks. The lab sets the pace.
+
+Then there is the question of who gains. A scientist at the Gladstone Institutes points out that every lab that tests an entry lends "implicit support for that narrative of Claude as the driver of biological discovery."
+
+That word, narrative, matters. Days before the catalog appeared, Anthropic's chief executive, Dario Amodei, went on American television with this line. "There is a flurry of things coming just from looking through the genome." His company had the biggest stock market debut in Wall Street history. Finds like these, CNN wrote in October, help tech bosses "craft a more positive narrative."
+
+So read the terms. The money goes to institutions, not to individuals. To receive it, a lab needs a paid Claude plan. The first year is free. Funded labs keep their results. But the company has already filed provisional patents on two of its own four findings. And since October, it has run drug programs of its own.
+
+So here is what the evidence says. The leads are worth testing. The proof is still missing. And the invitation is generous and good business at the same time.
+
+Which leaves the question behind the fourth lock. If checking is the new bottleneck, who gets to do the checking?
+
+[MID-ROLL]
+
+Checking is the new gold. Four entries have a first test. Tens of thousands of leads are waiting. And for now, one company draws the map and pays for the digging. That is no villain's plot. It is what happens when one firm owns both the machine and the budget. And the entry you picked? Whether it ever reaches a bench depends, for now, mostly on that one company's money. So what would it take to open the last lock for everybody? Three things.
+
+First, testing money that does not come from the company that made the claims. Public money. Foundation money. The company's own paper admits that "testing at a larger scale is needed to learn how often conjectures hold." Mathematics has the same problem. Remember the mathematician Terence Tao? Of some three hundred machine-written papers, he had looked at about ten. Here is how he describes the rest.
+
+[CLIP C12: Terence Tao, mathematician – "we have this pile of stuff to go through which we didn't ask for but we have it anyway and there will be some good stuff in there and some rubbish but we don't know what the percentages are yet."]
+
+Good work and rubbish, in unknown shares. A mathematician can at least let a computer check each step. A biologist needs a laboratory, and money. And that money has begun to move. On the very day the catalog appeared, Google's charity arm opened its own fund for lab tests. Another tech giant, yes. But a second purse. The objection is fair: the company already pays, so why not let it? Because whoever pays decides what gets tested.
+
+Second, every result in the open. Failures included. Today the company only asks its funded labs to publish what they find, including results that came to nothing. It should be a condition. The scientist who answered the Maya claim gave the reason in one line. "We need other people to tell us we're wrong." And what a machine pulls out of public data: should that become private property? That question needs a public answer before the patents pile up.
+
+Third, access without a leash. Almost half of each grant is not cash. It is a voucher, to be spent on the company's own machines. A free year and a free protein library are a good gate. But the gate belongs to one company. The scientist at the Gladstone Institutes would rather see researchers using the tool themselves than accepting a ready-made guess from the company. So the grant should not hang on a paid plan. And outside scientists should get the models the company keeps in-house.
+
+To be fair, the team's head says the credit "belongs to whoever pursues this and turns one of these into something." Hold the company to that sentence.
+
+That is the work for governments, foundations and the company itself. But what can one person with a laptop do tonight?
+
+[MID-ROLL]
+
+More than you might think. You would be joining a long line. Most of the comets we know were found by volunteers. On a single platform, called Zooniverse, more than three million people have already done science in their spare time.
+
+So, tonight, from your living room. For the first three locks, your laptop is the lab. Open the catalog. Anyone is welcome to work on any entry, with or without a grant. Search the protein library with a free account. If something catches your eye, the catalog has a feedback form. Or pick a field with public data and a place to report. The Minor Planet Center takes reports of new objects in the sky. The list of open math problems takes a proof that a program has checked. Hundreds were still open this summer.
+
+Then bring the one thing no catalog can hand you. A question of your own.
+
+And when you think you have found something, work like the product manager in Spain. Call it a candidate. Never count agreeing machines as proof. Publish it so that anyone can run it again. Then add the lesson of the Maya site. Search what is already known, and ask someone from outside. Each rule protects you from the same person. Yourself.
+
+So can anyone be a scientist now? To ask, to search, to doubt your own result: yes. Three locks are open. The fourth is half turned. A guess becomes a discovery only when someone tests it. And whoever pays for the test holds the key. For this catalog, that is still mostly one company. Whether that key gets shared is being decided now. By who else pays. And by whether the results stay public.
+
+The machines can deliver guesses by the thousand. A researcher at King's College London named what they cannot deliver. "The questions worth asking in science don't stay hidden in databases waiting to be found. They come from us, from what we care about, what worries us."
+
+And Model Seven is not the last model. Each new one has found more than the one before. The next is already coming.
+
+The next discovery won't need a lab coat. It will need a question.
+
+This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe. Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+The door has never stood this far open. It's your turn.
