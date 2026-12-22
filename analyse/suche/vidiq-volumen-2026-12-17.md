@@ -31,6 +31,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 23 | elon musk neuralink · neuralink patient · neuralink implant | 53k · 34k · 36k | 44–51 | | NEU |
 | 24 | ai alignment · intelligence explosion | 20k · 3k | 56 · 59 | | NEU |
 | 25 | ai economy · cost of ai | 174k · 118k | 60 · 54 | +42 % | Capitalism, #80 |
+| 26 | ai warning · ai researchers · ai apocalypse | 237k · 124k · 301k | 57 · 71 · 51 | +64 % / +36 % | #123 (Abfrage 22.12.) |
 
 ## Korrekturen zur geschätzten Liste
 - longevity escape velocity: nur ~4k/Monat (Schätzung zu hoch); besser „reverse aging“, „age reversal“, „healthspan“.
