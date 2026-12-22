@@ -1,7 +1,11 @@
 [
 {
 "id": "H.01",
+<<<<<<< HEAD
+"phrase": "Artificial intelligence was built on your work",
+=======
 "phrase": "A.I. was built on your work",
+>>>>>>> origin/main
 "type": "W",
 "shows": "THE LEITBILD (thumbnail A): a glowing gold globe made of tiny tiles (every tile one contribution), eaten on its right side; square crumbs stream into the round intake of a dark machine hull at the right edge; tiny on a rooftop at left: you in the yellow coat, city lights below. Frame 0: AI ATE OUR INTERNET (OUR gold), on the line: BUILT ON YOUR WORK",
 "flag": "A *"

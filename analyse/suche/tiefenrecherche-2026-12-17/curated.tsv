@@ -1,0 +1,265 @@
+ai 2027	3	Z27	Zeitplan	#111 geplant; AI Race Decided by 2027
+ai in 2027	3	Z27	Zeitplan	#111 geplant
+predictions 2027	2	Z27	Zeitplan	#111 geplant
+ai predictions 2027	3	Z27	Zeitplan	#111 geplant
+ai 2027 predictions	3	Z27	Zeitplan	#111 geplant
+ai trends 2027	2	Z27	Zeitplan	#114 geplant
+ai 2027 a realistic scenario	3	Z27	Zeitplan	#111 geplant
+ai 2028	3	Z28	Zeitplan	neu
+ai 2030	3	E	Zeitplan	neu
+life in 2030	3	E	Zeitplan	neu
+ai jobs 2030	3	E	Arbeit	neu
+world in 2050	3	E	2050	#74 / Good-2050
+life in 2050	3	E	2050	#74 / Good-2050
+living in 2050	3	E	2050	#74 / Good-2050
+2050 future world	2	E	2050	#74
+world in 2040	2	E	2050	neu
+earth 2100	2	E	2050	neu
+life in 2100	2	E	2050	neu
+ai future	3	E	Zeitplan	#95 / Life in 2050
+future of ai	3	E	Zeitplan	#95
+the future of ai	3	E	Zeitplan	#95
+future technology	2	E	Zeitplan	neu
+future world	2	E	2050	#74
+future of humanity	3	E	Zeitplan	neu
+human future	3	E	Zeitplan	neu
+ai predictions	3	E	Zeitplan	#111
+ai timeline	3	E	Zeitplan	#95
+ai scenario	3	E	Risiko	#79
+ai takeover	3	E	Risiko	neu (#79 nah)
+ai takeover scenario	3	E	Risiko	neu (#79 nah)
+ai taking over	3	E	Risiko	neu
+ai apocalypse	2	E	Risiko	#79
+ai war	2	E	Risiko	neu
+ai warfare	2	E	Risiko	neu
+ai race	3	E	Macht	#68 AI Race
+china ai race	2	N	Macht	#69 Europa
+ai control	3	E	Risiko	neu
+rogue ai	3	E	Risiko	neu
+ai safety	3	E	Risiko	#79 / #71
+ai risk	3	E	Risiko	#79
+ai risks	3	E	Risiko	#79
+ai threat	3	E	Risiko	#79
+ai extinction	3	E	Risiko	#79
+human extinction	2	E	Risiko	#79
+ai warning	3	N	Risiko	#105 Hinton
+ai whistleblower	2	N	Risiko	neu
+ai pause	3	E	Macht	#83/#90
+ai regulation	2	E	Macht	#90
+ai governance	2	E	Macht	neu
+who controls ai	3	E	Macht	Who Holds the Keys
+ai civilization	3	E	Zeitplan	neu
+superintelligence	3	E	Kern	The Arrival of Superintelligence
+super intelligence	3	E	Kern	The Arrival of Superintelligence
+ai superintelligence	3	E	Kern	The Arrival of Superintelligence
+artificial superintelligence	3	E	Kern	The Arrival of Superintelligence
+agi	3	E	Kern	#77
+what is agi	3	E	Kern	#77
+agi explained	3	E	Kern	#77
+artificial general intelligence	3	E	Kern	#77
+agi timeline	3	E	Kern	#77
+singularity	3	E	Kern	How to Survive the Singularity
+ai singularity	3	E	Kern	How to Survive the Singularity
+technological singularity	3	E	Kern	How to Survive the Singularity
+recursive self improvement	3	N	Kern	neu (#83-Linie)
+self improving ai	3	E	Kern	neu
+ai self improvement	3	E	Kern	neu
+intelligence explosion	3	E	Kern	neu
+ai alignment	3	E	Risiko	#75 teilweise
+ai consciousness	3	E	Bewusstsein	Feels Nothing
+is ai conscious	3	E	Bewusstsein	Feels Nothing
+self aware ai	3	E	Bewusstsein	Feels Nothing
+is ai self aware	3	E	Bewusstsein	Feels Nothing
+ai god	2	E	Bewusstsein	neu
+digital god	2	E	Bewusstsein	neu
+ai jobs	3	E	Arbeit	Jobs in This Order / #81
+jobs ai will replace	3	E	Arbeit	Jobs in This Order
+which jobs will ai replace	3	E	Arbeit	Jobs in This Order
+will ai replace jobs	3	E	Arbeit	Jobs in This Order
+will ai take my job	3	E	Arbeit	Jobs in This Order
+ai taking jobs	3	E	Arbeit	#81
+ai replacing jobs	3	E	Arbeit	#81
+ai and jobs	3	E	Arbeit	#81
+ai layoffs	2	N	Arbeit	#81
+ai unemployment	3	E	Arbeit	#81
+ai job loss	3	E	Arbeit	#81
+job displacement	3	E	Arbeit	#81
+jobs ai can't replace	3	E	Arbeit	neu
+ai proof jobs	3	E	Arbeit	neu
+future of jobs	3	E	Arbeit	#97 Job 2050
+future jobs	3	E	Arbeit	#97
+future of work	3	E	Arbeit	#97
+entry level jobs	2	E	Arbeit	#76 Kinder
+gen z jobs	2	E	Arbeit	#76
+white collar jobs	2	E	Arbeit	neu
+blue collar jobs	2	E	Arbeit	neu
+ai replacing humans	3	E	Arbeit	Jobs in This Order
+one person company	2	E	Arbeit	neu
+ai economy	3	E	Wirtschaft	AI Will End Capitalism
+future economy	3	E	Wirtschaft	#96 Money 2050
+future of money	3	E	Wirtschaft	#96 Money 2050
+ai bubble	2	N	Wirtschaft	The AI Bubble Could Pop
+ai inequality	3	E	Wirtschaft	#87 K-Shaped
+universal basic income	3	E	Wirtschaft	#93 geplant
+guaranteed income	3	E	Wirtschaft	#93
+post scarcity	3	E	Wirtschaft	Altman: Everything Will Get Cheap
+abundance	2	E	Wirtschaft	neu
+tech billionaires	2	E	Macht	neu
+humanoid robot	2	E	Roboter	Getting a Body
+humanoid robots	2	E	Roboter	Getting a Body
+optimus robot	2	N	Roboter	Getting a Body
+ai robots	2	E	Roboter	Getting a Body
+rise of the robots	2	E	Roboter	Getting a Body
+robots taking jobs	3	E	Arbeit	Jobs in This Order
+neuralink	2	N	Mensch	neu
+mind uploading	2	E	Mensch	neu
+digital immortality	2	E	Mensch	neu
+immortality	2	E	Mensch	Won't Grow Old / #73
+longevity	1	E	Mensch	Won't Grow Old / #73
+transhumanism	2	E	Mensch	neu
+cancer cure	2	E	Wissenschaft	AI Gave Disease a Deadline
+ai drug discovery	2	E	Wissenschaft	AI Gave Disease a Deadline
+ai discovery	2	E	Wissenschaft	#94/#115
+ai scientific discovery	2	E	Wissenschaft	#94/#115
+ai companion	2	E	Mensch	Falling for AI
+ai companions	2	E	Mensch	Falling for AI
+ai relationship	2	E	Mensch	Falling for AI
+ai companion loneliness	2	E	Mensch	Falling for AI
+ai in education	2	E	Mensch	#76
+future of education	2	E	Mensch	#76
+simulation theory	1	E	Bewusstsein	neu
+ai documentary	2	E	Format	Beschreibung
+artificial intelligence documentary	2	E	Format	Beschreibung
+ai explained	2	E	Format	neu
+how ai works	1	E	Format	neu
+geoffrey hinton	2	N	Personen	#105
+godfather of ai	2	N	Personen	#105
+roman yampolskiy	2	N	Personen	neu
+mo gawdat	2	N	Personen	neu
+ray kurzweil	2	N	Personen	neu
+kurzweil	2	N	Personen	neu
+nick bostrom	2	N	Personen	neu
+yuval noah harari	2	N	Personen	#70
+max tegmark	2	N	Personen	#71
+demis hassabis	2	N	Personen	neu
+dario amodei	2	N	Personen	#103
+ilya sutskever	2	N	Personen	#78
+yann lecun	2	N	Personen	neu
+eliezer yudkowsky	2	N	Personen	neu
+daniel kokotajlo	2	N	Personen	#111
+tristan harris	2	N	Personen	neu
+eric schmidt	2	N	Personen	neu
+peter diamandis	2	N	Personen	neu
+sam altman	2	N	Personen	diverse
+ai data centers	2	E	Energie	neu
+ai revolution	2	E	Zeitplan	neu
+ai winter	2	N	Wirtschaft	neu
+future explained	2	E	Zeitplan	neu
+will ai replace	3	E	Arbeit	Jobs in This Order
+ai replace jobs	3	E	Arbeit	Jobs in This Order
+will ai take over	3	E	Risiko	neu
+will ai kill us	3	E	Risiko	#79
+will ai replace engineers	2	E	Arbeit	neu
+will ai replace software engineers	2	E	Arbeit	neu
+will ai replace teachers	2	E	Arbeit	neu
+ai doomsday	2	E	Risiko	#79
+ai takes over	3	E	Risiko	neu
+what happens when ai takes all jobs	3	E	Arbeit	#81
+ai in 2050	3	E	2050	#74 / Good-2050
+america 2050	2	E	2050	Good-2050 neu
+japan 2050	2	E	2050	Good-2050 neu
+future 2050	2	E	2050	#74
+world 2050	2	E	2050	#74
+future cities	2	E	2050	neu
+future city	2	E	2050	neu
+future home	2	E	2050	neu
+future living	2	E	2050	neu
+world in 2030	3	E	Zeitplan	neu
+future 2030	2	E	Zeitplan	neu
+life in 2040	2	E	2050	neu
+2040	2	E	2050	neu
+ai 2040	3	E	Zeitplan	neu
+ai 2041	2	E	Zeitplan	neu
+kardashev scale	2	E	Zukunftsbilder	neu
+dystopia	2	E	Zukunftsbilder	#79
+dystopian future	2	E	Zukunftsbilder	#79
+utopia	2	E	Zukunftsbilder	Good-2050
+mars colony	1	E	Zukunftsbilder	neu
+universal high income	3	E	Wirtschaft	#93 / Share of AI
+ubi	3	E	Wirtschaft	#93
+wealth inequality	3	E	Wirtschaft	#87 K-Shaped
+middle class disappearing	3	E	Wirtschaft	#87
+techno feudalism	3	E	Wirtschaft	neu
+cost of living crisis	2	N	Wirtschaft	#80
+deflation	2	E	Wirtschaft	#80 / Altman cheap
+retire early	2	E	Wirtschaft	#99 Retirement 2050
+early retirement	2	E	Wirtschaft	#99
+four day work week	2	E	Arbeit	neu
+4 day work week	2	E	Arbeit	neu
+meaning of life	2	E	Sinn	#101 Spiritualität
+purpose of life	2	E	Sinn	#101
+how to find purpose	2	E	Sinn	#101
+man's search for meaning	1	E	Sinn	#101
+free will	1	E	Sinn	neu
+spiritual ai	2	E	Sinn	#101
+ai spirituality	2	E	Sinn	#101
+post human	2	E	Mensch	neu
+transhumanism	2	E	Mensch	neu
+reverse aging	2	E	Mensch	Won't Grow Old / #73
+anti aging	1	E	Mensch	#73
+live forever	2	E	Mensch	#73
+healthy aging	1	E	Mensch	#98 Health 2050
+longevity science	2	E	Mensch	#73
+biological age	1	E	Mensch	#73
+bryan johnson	2	N	Personen	#73
+david sinclair	2	N	Personen	#73
+ai doctor	2	E	Wissenschaft	#98 Health 2050
+drug discovery	2	E	Wissenschaft	AI Gave Disease a Deadline
+crispr	1	E	Wissenschaft	neu
+ai math	2	E	Wissenschaft	#94/#115
+ai mathematics	2	E	Wissenschaft	#94/#115
+ai physics	2	E	Wissenschaft	#94
+alphafold	2	E	Wissenschaft	neu
+protein folding	2	E	Wissenschaft	neu
+tesla optimus	2	N	Roboter	Getting a Body
+china robots	2	N	Roboter	Getting a Body
+china humanoid robot	2	N	Roboter	Getting a Body
+home robot	2	E	Roboter	Getting a Body
+figure robot	2	N	Roboter	Getting a Body
+future robots	2	E	Roboter	Getting a Body
+military robots	2	E	Roboter	neu
+robotaxi	1	N	Roboter	neu
+deepfakes	2	E	Gesellschaft	neu
+deepfake	2	E	Gesellschaft	neu
+ai surveillance	3	E	Gesellschaft	neu
+china surveillance	2	E	Gesellschaft	neu
+ai ban	3	N	Gesellschaft	#90
+ai protest	3	N	Gesellschaft	#90/#104
+data center protests	2	N	Gesellschaft	#90
+2028 election	2	Z28	Gesellschaft	neu
+birth rate	2	E	Gesellschaft	neu
+population collapse	2	E	Gesellschaft	neu
+population decline	2	E	Gesellschaft	neu
+ai and democracy	3	E	Gesellschaft	neu
+ai education	2	E	Mensch	#76
+ai in schools	2	E	Mensch	#76
+nuclear fusion	2	E	Energie	neu
+fusion energy	2	E	Energie	neu
+clean energy	1	E	Energie	neu
+ai energy	2	E	Energie	neu
+energy grid	1	E	Energie	neu
+michio kaku	2	N	Personen	neu
+brian cox	1	N	Personen	neu
+bill gates ai	2	N	Personen	#41 Gates
+mustafa suleyman	2	N	Personen	neu
+andrej karpathy	1	N	Personen	neu
+peter thiel	2	N	Personen	neu
+marc andreessen	2	N	Personen	neu
+jordan peterson ai	1	N	Personen	neu
+sam harris ai	2	N	Personen	neu
+neil degrasse tyson ai	2	N	Personen	neu
+the coming wave	2	E	Personen	neu
+what is singularity	3	E	Kern	How to Survive the Singularity
+singularity is here	3	N	Kern	How to Survive the Singularity
+superintelligence 2027	3	Z27	Kern	#111
+will ai take over the world	3	E	Risiko	neu

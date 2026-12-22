@@ -1,7 +1,11 @@
 {
  "_comment": "Film 82 clip cuts. Timestamps OPEN (vo-v4.txt: ZEITMARKE OFFEN, clips searched on the iMac). Film order: K2 Altman (sec 1) -> K1 Prince (sec 1) -> K3 Miller (sec 2). Cuts land as <CLIPDIR>/K1.mp4, K2.mp4, K3.mp4; then `bash rerun.sh CLIPDIR`. The lead take (einordnung = the script's naming sentence, lead_mode both) is spoken in BOTH versions; with a cut the clip follows it directly and the ERSATZ take drops; without a cut the voice reads the ERSATZ line (it leans on the naming sentence: 'His company's case', 'In his words', 'the foundation's'). in 0.0 = the cut starts on the first word; out null = automatic end (last voiced frame + 0.25 s); len null = the slot takes the clip's own length, everything after moves. Fill transcript/cues (<= 34 chars)/align with the speaker's EXACT words once the cut exists; empty cues = no clip subtitle. If a clip says something different from the ERSATZ topic, check that the lead still fits.",
  "K2": {
+<<<<<<< HEAD
+  "ampel": "gruen",
+=======
   "ampel": "offen",
+>>>>>>> origin/main
   "einordnung": "And one of them has a big stake in the answer: Sam Altman runs OpenAI, one of the companies being sued.",
   "lead_take": "t13",
   "ersatz_take": "t14",
@@ -11,6 +15,38 @@
   "len": null,
   "speaker": "Sam Altman",
   "role": "OpenAI · CEO",
+<<<<<<< HEAD
+  "year": "2024",
+  "src": "New York Times DealBook Summit",
+  "transcript": "If an AI reads something, a physics textbook, and learns physics, it can use that for other things like a human can. I think those parts of copyright law and fair use really need to keep applying.",
+  "cues": [
+   "If an AI reads something, a",
+   "physics textbook, and learns",
+   "physics, it can use that for other",
+   "things like a human can. I think",
+   "those parts of copyright law and",
+   "fair use really need to keep",
+   "applying."
+  ],
+  "align": [
+   "If an AI reads something, a",
+   "physics textbook, and learns",
+   "physics, it can use that for other",
+   "things like a human can. I think",
+   "those parts of copyright law and",
+   "fair use really need to keep",
+   "applying."
+  ],
+  "topic": "fair use: whether creators should be paid for training data",
+  "source": "New York Times DealBook Summit 2024",
+  "url": "https://www.youtube.com/watch?v=tn0XpTAD_8Q",
+  "lower_third": "SAM ALTMAN · OPENAI · NEW YORK TIMES DEALBOOK SUMMIT 2024",
+  "src_start": 1982.2,
+  "src_end": 1992.75
+ },
+ "K1": {
+  "ampel": "gruen",
+=======
   "year": "",
   "src": "",
   "transcript": "",
@@ -25,6 +61,7 @@
  },
  "K1": {
   "ampel": "offen",
+>>>>>>> origin/main
   "einordnung": "Cloudflare's chief, Matthew Prince, has a business interest here. But his point is hard to argue with.",
   "lead_take": "t18",
   "ersatz_take": "t19",
@@ -34,6 +71,33 @@
   "len": null,
   "speaker": "Matthew Prince",
   "role": "Cloudflare · CEO",
+<<<<<<< HEAD
+  "year": "2026",
+  "src": "TED",
+  "transcript": "If the internet is built on traffic and this new business model isn't delivering traffic, then I'm not sure how media is going to survive unless we create a new business model.",
+  "cues": [
+   "If the internet is built on",
+   "traffic and this new business",
+   "model isn't delivering traffic,",
+   "then I'm not sure how media is",
+   "going to survive unless we create",
+   "a new business model."
+  ],
+  "align": [
+   "If the internet is built on",
+   "traffic and this new business",
+   "model isn't delivering traffic,",
+   "then I'm not sure how media is",
+   "going to survive unless we create",
+   "a new business model."
+  ],
+  "topic": "who pays for the web / A.I. companies should pay for content",
+  "source": "TED 2026",
+  "url": "https://www.youtube.com/watch?v=YCldrsmxi_s",
+  "lower_third": "MATTHEW PRINCE · CLOUDFLARE · TED 2026",
+  "src_start": 303.5,
+  "src_end": 314.45
+=======
   "year": "",
   "src": "",
   "transcript": "",
@@ -45,6 +109,7 @@
   "lower_third": "MATTHEW PRINCE · CLOUDFLARE · CEO · ORIGINAL FOOTAGE",
   "src_start": null,
   "src_end": null
+>>>>>>> origin/main
  },
  "K3": {
   "ampel": "offen",

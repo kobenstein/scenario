@@ -1,0 +1,47 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "hook: Model 7 curve, 200 finds (film 95 track M0, reused)"
+ },
+ {
+  "f": "M1",
+  "from_word": "The first lock",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "first lock: the title, amateurs, MID-ROLL 2"
+ },
+ {
+  "f": "M2",
+  "from_word": "The second lock",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "second lock: time, C1 C3 C11, MID-ROLL 3"
+ },
+ {
+  "f": "M3",
+  "from_word": "The third lock",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "third lock: data and tools, C2, MID-ROLL 4"
+ },
+ {
+  "f": "M4",
+  "from_word": "The fourth lock",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "fourth lock: the lab, C4, checking is the new gold, C12, MID-ROLL 5+6"
+ },
+ {
+  "f": "M5",
+  "from_word": "More than you might think",
+  "dt": -0.6,
+  "fin": 3.0,
+  "fade_end": {
+   "start_before_end": 15.0,
+   "to_before_end": 1.0
+  },
+  "note": "tonight + close, subscribe 2, course line, end screen"
+ }
+]
