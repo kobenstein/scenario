@@ -1,0 +1,1008 @@
+{
+ "date": "2026-12-22",
+ "own": {
+  "abos": "10500",
+  "top": [
+   {
+    "id": "ALS2aYCl5uQ",
+    "title": "Your Life in 2050 If We Get AI Right",
+    "pub": "2026-11-30",
+    "days": 22.1,
+    "views": 489970,
+    "vpd": 22168,
+    "sec": 620,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "V_AtD5Z8vCc",
+    "title": "The First Generation That Won't Grow Old",
+    "pub": "2026-11-08",
+    "days": 44.1,
+    "views": 157647,
+    "vpd": 3575,
+    "sec": 632,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "05AvM4DjAlg",
+    "title": "The Singularity Was Predicted for This Friday",
+    "pub": "2026-11-10",
+    "days": 42.1,
+    "views": 126579,
+    "vpd": 3006,
+    "sec": 495,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "jkDBk8QFcyY",
+    "title": "A Day in 2037 With Superintelligence",
+    "pub": "2026-11-11",
+    "days": 41.1,
+    "views": 106222,
+    "vpd": 2584,
+    "sec": 620,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "zbcbdu2TGjo",
+    "title": "AI Is Taking Jobs in This Order",
+    "pub": "2026-11-13",
+    "days": 39.1,
+    "views": 95404,
+    "vpd": 2440,
+    "sec": 662,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "9oR0hyWowPo",
+    "title": "MIT's 12 Possible Endings for AI",
+    "pub": "2026-12-01",
+    "days": 21.1,
+    "views": 82273,
+    "vpd": 3899,
+    "sec": 707,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "HmoY_KIf9uM",
+    "title": "GPT-6.3's Crazy New Abilities",
+    "pub": "2026-12-16",
+    "days": 6.2,
+    "views": 74958,
+    "vpd": 12161,
+    "sec": 473,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "eUlKizERl6k",
+    "title": "Your Life in 2050 If We Get AI Wrong",
+    "pub": "2026-12-03",
+    "days": 19.1,
+    "views": 59860,
+    "vpd": 3134,
+    "sec": 655,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "IO6-9l56jSg",
+    "title": "Superhuman AI Is Coming Next Year",
+    "pub": "2026-11-18",
+    "days": 34.1,
+    "views": 59342,
+    "vpd": 1740,
+    "sec": 665,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "i9rTcXGJkpc",
+    "title": "AI Will End Capitalism",
+    "pub": "2026-11-06",
+    "days": 46.1,
+    "views": 56658,
+    "vpd": 1229,
+    "sec": 597,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "oQ2cZnK_H1c",
+    "title": "The First Generation That Won't Die",
+    "pub": "2026-12-05",
+    "days": 17.1,
+    "views": 50010,
+    "vpd": 2924,
+    "sec": 631,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "LE7adXfKGu4",
+    "title": "Why AI Billionaires Are Building Bunkers",
+    "pub": "2026-12-08",
+    "days": 14.1,
+    "views": 36730,
+    "vpd": 2604,
+    "sec": 602,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "W25LqiguFLI",
+    "title": "The AI Job Apocalypse Has Quietly Begun",
+    "pub": "2026-12-12",
+    "days": 10.1,
+    "views": 35405,
+    "vpd": 3511,
+    "sec": 619,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "FgI_80-ny8k",
+    "title": "Sam Altman Says Everything Will Get Cheap",
+    "pub": "2026-11-22",
+    "days": 30.1,
+    "views": 34903,
+    "vpd": 1159,
+    "sec": 624,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "KTnlD992PaA",
+    "title": "Why Elon Says Saving Money Is Pointless",
+    "pub": "2026-11-15",
+    "days": 37.1,
+    "views": 33981,
+    "vpd": 916,
+    "sec": 665,
+    "ch": "The Good Takeoff"
+   }
+  ],
+  "recent": [
+   {
+    "id": "X4yjVDYR8LU",
+    "title": "Model 7 Just Made AI Discovery Exponential",
+    "pub": "2026-12-22",
+    "days": 0.5,
+    "views": 1880,
+    "vpd": 3760,
+    "sec": 1357,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "3zTKhi6P4lc",
+    "title": "Will AI's New Cures Reach You, or Only the Rich?",
+    "pub": "2026-12-21",
+    "days": 1.1,
+    "views": 1294,
+    "vpd": 1174,
+    "sec": 672,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "-cs5W9hUSJo",
+    "title": "Hinton: AI Will Break the Banks",
+    "pub": "2026-12-20",
+    "days": 2.1,
+    "views": 3425,
+    "vpd": 1629,
+    "sec": 662,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "Omt-ewyS8UE",
+    "title": "The Earth in 2050 If We Get AI Right",
+    "pub": "2026-12-19",
+    "days": 3.1,
+    "views": 5624,
+    "vpd": 1813,
+    "sec": 685,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "N7Rk830K0Ko",
+    "title": "Spirituality in 2050 If We Get AI Right",
+    "pub": "2026-12-18",
+    "days": 4.1,
+    "views": 4624,
+    "vpd": 1127,
+    "sec": 692,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "s4WPzI1ytq0",
+    "title": "The Day Poverty Ends, If We Get AI Right",
+    "pub": "2026-12-17",
+    "days": 5.1,
+    "views": 2757,
+    "vpd": 540,
+    "sec": 657,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "WsMMqtMZo2I",
+    "title": "AI Was Built on Your Work",
+    "pub": "2026-12-16",
+    "days": 5.9,
+    "views": 3552,
+    "vpd": 603,
+    "sec": 661,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "HmoY_KIf9uM",
+    "title": "GPT-6.3's Crazy New Abilities",
+    "pub": "2026-12-16",
+    "days": 6.2,
+    "views": 74958,
+    "vpd": 12161,
+    "sec": 473,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "XF3MtVmnO0I",
+    "title": "The Road to the Good 2050, Year by Year",
+    "pub": "2026-12-15",
+    "days": 7.1,
+    "views": 9176,
+    "vpd": 1292,
+    "sec": 700,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "7a2DgAPSPnA",
+    "title": "Anthropic: Superhuman AI by 2028",
+    "pub": "2026-12-14",
+    "days": 8.1,
+    "views": 12735,
+    "vpd": 1572,
+    "sec": 658,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "_ZClCHKgW2w",
+    "title": "Your Money in 2050 If We Get AI Right",
+    "pub": "2026-12-13",
+    "days": 9.1,
+    "views": 3891,
+    "vpd": 427,
+    "sec": 658,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "W25LqiguFLI",
+    "title": "The AI Job Apocalypse Has Quietly Begun",
+    "pub": "2026-12-12",
+    "days": 10.1,
+    "views": 35405,
+    "vpd": 3511,
+    "sec": 619,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "yizBwtL5Mqc",
+    "title": "Why AI Is Creating a K-Shaped Society",
+    "pub": "2026-12-10",
+    "days": 12.1,
+    "views": 12046,
+    "vpd": 995,
+    "sec": 808,
+    "ch": "The Good Takeoff"
+   },
+   {
+    "id": "jN7tKkCQ5xQ",
+    "title": "America Is Turning Against AI",
+    "pub": "2026-12-09",
+    "days": 13.1,
+    "views": 3240,
+    "vpd": 247,
+    "sec": 684,
+    "ch": "The Good Takeoff"
+   }
+  ],
+  "all_titles": [
+   "Model 7 Just Made AI Discovery Exponential",
+   "Will AI's New Cures Reach You, or Only the Rich?",
+   "Hinton: AI Will Break the Banks",
+   "The Earth in 2050 If We Get AI Right",
+   "Spirituality in 2050 If We Get AI Right",
+   "The Day Poverty Ends, If We Get AI Right",
+   "AI Was Built on Your Work",
+   "GPT-6.3's Crazy New Abilities",
+   "The Road to the Good 2050, Year by Year",
+   "Anthropic: Superhuman AI by 2028",
+   "Your Money in 2050 If We Get AI Right",
+   "The AI Job Apocalypse Has Quietly Begun",
+   "Why AI Is Creating a K-Shaped Society",
+   "America Is Turning Against AI",
+   "Why AI Billionaires Are Building Bunkers",
+   "AGI: The Final Human Invention",
+   "Harari's Biggest Fear About AI Isn't Robots",
+   "The First Generation That Won't Die",
+   "Our Minds Aren't Ready for Superintelligence",
+   "The NSA and 8 Tech Giants Just Sounded the Alarm",
+   "Your Life in 2050 If We Get AI Wrong",
+   "What Your Kid Should Learn Instead",
+   "MIT's 12 Possible Endings for AI",
+   "Your Life in 2050 If We Get AI Right",
+   "What Did Ilya See?",
+   "The AI Race Will Be Decided by 2027",
+   "Pope Leo on AI: It Won't Save You",
+   "Bill Gates Changed His Mind About AI and Jobs",
+   "Europe Can Win the AI Race",
+   "You Have 5 Years to Get Ready for AI",
+   "Meta's AI Chief Says Superintelligence Is Arriving",
+   "Sam Altman Says Everything Will Get Cheap",
+   "AI Voice Scams: It Can Sound Just Like Your Son",
+   "De-Extinction: AI Is Bringing Back the Mammoth",
+   "The AI You're Not Allowed to Use",
+   "Superhuman AI Is Coming Next Year",
+   "A Superintelligence Lab Goes Public",
+   "AI Drug Discovery: Disease Has a 10-Year Deadline",
+   "Why Elon Says Saving Money Is Pointless",
+   "AI for Good: They're Using AI to Save the World",
+   "AI Is Taking Jobs in This Order",
+   "AI Is Learning to Talk to Animals",
+   "A Day in 2037 With Superintelligence",
+   "The Singularity Was Predicted for This Friday",
+   "Biocomputers: Computers Now Run on Human Brain Cells",
+   "The First Generation That Won't Grow Old",
+   "AI Bubble Crash: What Happens to Your Money",
+   "AI Will End Capitalism",
+   "AI Alignment Explained: The Rules for an AI's Mind",
+   "AI Discovery: Science Is Speeding Up",
+   "Future of Work: Why AI Isn't Giving Us Free Time",
+   "A Few People Control Superintelligence",
+   "The AI Bubble Explained: What Survives the Crash",
+   "Humanoid Robots: Superintelligence Is Getting a Body",
+   "AI Is Making Us Dumber. It Doesn't Have to.",
+   "One Person Company: AI Does the Work of a Whole Team",
+   "How to Survive the Singularity",
+   "AI Is About to Hit the Limits of Physics",
+   "AI Consciousness: We're Falling for AI That Feels Nothing",
+   "Universal High Income: You Won't Have to Work Anymore",
+   "1,000,000 Geniuses are joining the workforce very soon",
+   "AI Progress Is Going Vertical",
+   "Universal Basic Income From AI: The Plan to Share It",
+   "AI Superintelligence: The Arrival Has Begun"
+  ]
+ },
+ "outliers": [
+  {
+   "id": "9qU8xAE8kVA",
+   "title": "The Human Future: Ethics, Power & Control. Futurist Gerd Leonhard's Powerful Keynote MetaFuturo 2026",
+   "pub": "2026-12-05",
+   "days": 17.1,
+   "views": 234851,
+   "vpd": 13694,
+   "sec": 1493,
+   "ch": "Gerd Leonhard",
+   "x": 544.3,
+   "abos": 425000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "B-HMzJ-ixyg",
+   "title": "Why AI Will Take Down Major Banks - Geoffrey Hinton",
+   "pub": "2026-12-11",
+   "days": 11.2,
+   "views": 887088,
+   "vpd": 79030,
+   "sec": 846,
+   "ch": "Future of Life Institute",
+   "x": 68.7,
+   "abos": 116000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "F1poQIysjT0",
+   "title": "MIT Scientist Warns Anthropic Is Near Disaster",
+   "pub": "2026-12-16",
+   "days": 6.1,
+   "views": 688881,
+   "vpd": 113538,
+   "sec": 1208,
+   "ch": "Future of Life Institute",
+   "x": 53.3,
+   "abos": 116000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "RCOzNaFtbYQ",
+   "title": "Bill Gates: You Have NO Idea What's Coming In The Next 2 Years",
+   "pub": "2026-12-16",
+   "days": 6.1,
+   "views": 709212,
+   "vpd": 116815,
+   "sec": 1487,
+   "ch": "Library Of Wealth",
+   "x": 50.4,
+   "abos": 134000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "57ZQOJLQh0I",
+   "title": "AI Just Invented A New Theory Humans Missed For Centuries.",
+   "pub": "2026-12-09",
+   "days": 13.2,
+   "views": 1006327,
+   "vpd": 76078,
+   "sec": 1023,
+   "ch": "In the Loop AI",
+   "x": 18.6,
+   "abos": 91000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "xEw_kd5bHgo",
+   "title": "OpenAI’s Skydive Just Killed So Many Startups",
+   "pub": "2026-12-15",
+   "days": 7.5,
+   "views": 637389,
+   "vpd": 84765,
+   "sec": 601,
+   "ch": "BetterWay",
+   "x": 23.9,
+   "abos": 20700,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "-_3ezKQsYAc",
+   "title": "The AI Bubble Has Popped, and It's Worse Than We Thought",
+   "pub": "2026-12-01",
+   "days": 21.2,
+   "views": 964959,
+   "vpd": 45570,
+   "sec": 605,
+   "ch": "Economy Media",
+   "x": 13.3,
+   "abos": 142000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "dvdfU70Muso",
+   "title": "AI Hiring Has Completely BACKFIRED",
+   "pub": "2026-12-16",
+   "days": 6.7,
+   "views": 2193003,
+   "vpd": 328746,
+   "sec": 1426,
+   "ch": "Damon Cassidy",
+   "x": 5.4,
+   "abos": 350000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "zVdfxnSaUTE",
+   "title": "Top 5 AI Breakthroughs of December",
+   "pub": "2026-12-02",
+   "days": 19.8,
+   "views": 1349156,
+   "vpd": 68032,
+   "sec": 953,
+   "ch": "Matt Madigan",
+   "x": 6.8,
+   "abos": 35500,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "gE_7wZqgl_8",
+   "title": "\"What They're Building Isn't Just AI (It's Actually Way Worse)\" - Silicon Valley Insider WARNS",
+   "pub": "2026-12-11",
+   "days": 11.1,
+   "views": 577521,
+   "vpd": 52018,
+   "sec": 2457,
+   "ch": "Neuraline",
+   "x": 15.3,
+   "abos": 57000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "bEbrl5krtgA",
+   "title": "The Fed's About to Hand You the Opportunity of a Lifetime (How to Use It)",
+   "pub": "2026-11-26",
+   "days": 26.2,
+   "views": 795485,
+   "vpd": 30330,
+   "sec": 1376,
+   "ch": "Finance Stack",
+   "x": 11.0,
+   "abos": 23000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "h17ZjRJkO6A",
+   "title": "Ex-OpenAI Scientist WARNS: You Have NO Idea How Close We Are",
+   "pub": "2026-12-07",
+   "days": 15.1,
+   "views": 395121,
+   "vpd": 26180,
+   "sec": 1487,
+   "ch": "Neural Nutshell",
+   "x": 20.6,
+   "abos": 109000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "aRvrREUmm5g",
+   "title": "One of AI’s most careful thinkers finally sounds the alarm | Paul Christiano (The Hinton Lectures)",
+   "pub": "2026-11-24",
+   "days": 28.1,
+   "views": 365029,
+   "vpd": 13003,
+   "sec": 7038,
+   "ch": "80,000 Hours",
+   "x": 20.9,
+   "abos": 104000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "kNN7FqVsO3k",
+   "title": "OpenAI and Anthropic are done with AI",
+   "pub": "2026-11-25",
+   "days": 27.3,
+   "views": 1566288,
+   "vpd": 57350,
+   "sec": 594,
+   "ch": "Mo Bitar",
+   "x": 4.5,
+   "abos": 188000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "4hPRHFTY08I",
+   "title": "AI Is Speedrunning India's Economic Demise",
+   "pub": "2026-11-25",
+   "days": 27.2,
+   "views": 2652370,
+   "vpd": 97588,
+   "sec": 1056,
+   "ch": "Economics Explained",
+   "x": 3.5,
+   "abos": 2900000,
+   "naehe": "referenz"
+  },
+  {
+   "id": "7FRs6k7Uvbk",
+   "title": "Once you understand quantum physics, you understand reality",
+   "pub": "2026-11-29",
+   "days": 23.1,
+   "views": 1002421,
+   "vpd": 43468,
+   "sec": 1821,
+   "ch": "Aperture",
+   "x": 6.8,
+   "abos": 2730000,
+   "naehe": "referenz"
+  },
+  {
+   "id": "__wURMyTMNc",
+   "title": "Spotify Wrapped: The risk behind the hype",
+   "pub": "2026-12-13",
+   "days": 9.1,
+   "views": 174594,
+   "vpd": 19137,
+   "sec": 207,
+   "ch": "DW Shift",
+   "x": 38.7,
+   "abos": 80700,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "7pe-6q9Mv0Q",
+   "title": "Google’s New AlphaFold Breakthrough Is INSANE…",
+   "pub": "2026-12-20",
+   "days": 2.1,
+   "views": 634669,
+   "vpd": 301863,
+   "sec": 716,
+   "ch": "AI Copium",
+   "x": 9.7,
+   "abos": 41600,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "3rom7wuyuTQ",
+   "title": "GPT-6 Is Already AGI. You Have Until 2027 | The Shoggoth Built Itself | Roman Yampolskiy Interview",
+   "pub": "2026-12-03",
+   "days": 18.8,
+   "views": 313837,
+   "vpd": 16711,
+   "sec": 1879,
+   "ch": "The BlackVeil Files",
+   "x": 14.2,
+   "abos": 18300,
+   "naehe": "direkt"
+  },
+  {
+   "id": "QQ_brzQK_IM",
+   "title": "OpenAI’s GPT-Ada Shows The Next Era Of AI",
+   "pub": "2026-12-21",
+   "days": 1.1,
+   "views": 321468,
+   "vpd": 300413,
+   "sec": 540,
+   "ch": "BetterWay",
+   "x": 12.1,
+   "abos": 20700,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "IiccMHqXxVo",
+   "title": "So You Just Cut A Deep Sea Internet Cable",
+   "pub": "2026-11-30",
+   "days": 22.2,
+   "views": 3941493,
+   "vpd": 177635,
+   "sec": 977,
+   "ch": "Cleo Abram",
+   "x": 1.9,
+   "abos": 9390000,
+   "naehe": "referenz"
+  },
+  {
+   "id": "IzQ5xl1rJ0A",
+   "title": "Sam Altman Just Teased Actual GPT-7 (And It’s Not a Chatbot)",
+   "pub": "2026-12-18",
+   "days": 4.0,
+   "views": 313345,
+   "vpd": 77961,
+   "sec": 1201,
+   "ch": "Technomics",
+   "x": 11.9,
+   "abos": 28400,
+   "naehe": "direkt"
+  },
+  {
+   "id": "OuwM6jkV4Yo",
+   "title": "AI Just Exposed Science's Biggest Scandal.",
+   "pub": "2026-12-21",
+   "days": 1.3,
+   "views": 445841,
+   "vpd": 351237,
+   "sec": 724,
+   "ch": "In the Loop AI",
+   "x": 8.2,
+   "abos": 91000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "FJanLFul904",
+   "title": "Palmer Luckey’s Honest Opinion on Mark Zuckerberg | MOONSHOTS",
+   "pub": "2026-12-11",
+   "days": 10.9,
+   "views": 151849,
+   "vpd": 13885,
+   "sec": 295,
+   "ch": "Moonshots Highlights",
+   "x": 23.0,
+   "abos": 13300,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "8weAORPmEcM",
+   "title": "\"I Discovered What AI Is ACTUALLY For.. It's Not What They're Telling You\" - OpenAI Insider WARNS",
+   "pub": "2026-12-09",
+   "days": 13.1,
+   "views": 343095,
+   "vpd": 26185,
+   "sec": 2475,
+   "ch": "Neuraline",
+   "x": 9.1,
+   "abos": 57000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "5O--zMOUKx4",
+   "title": "AI Expert WARNS: AI Won't Just Replace Humans; It's Actually Much Worse",
+   "pub": "2026-12-15",
+   "days": 7.1,
+   "views": 239938,
+   "vpd": 33831,
+   "sec": 1470,
+   "ch": "Neural Nutshell",
+   "x": 12.5,
+   "abos": 109000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "cCLs99aquc0",
+   "title": "When AI Owns the Work: How will Society Adapt to Abundance? Keynote Excerpt Metafuturo 2026",
+   "pub": "2026-12-06",
+   "days": 16.1,
+   "views": 35606,
+   "vpd": 2212,
+   "sec": 236,
+   "ch": "Gerd Leonhard",
+   "x": 82.5,
+   "abos": 425000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "ND7h9vdZLuc",
+   "title": "Anthropic f***ed up.",
+   "pub": "2026-12-01",
+   "days": 21.3,
+   "views": 1009767,
+   "vpd": 47383,
+   "sec": 642,
+   "ch": "Mo Bitar",
+   "x": 2.9,
+   "abos": 188000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "u-T9f3k7xoI",
+   "title": "AI JUST broke reality...",
+   "pub": "2026-12-09",
+   "days": 13.7,
+   "views": 596397,
+   "vpd": 43494,
+   "sec": 1162,
+   "ch": "Wes Roth",
+   "x": 4.7,
+   "abos": 339000,
+   "naehe": "angrenzend"
+  },
+  {
+   "id": "mynUNfY875Y",
+   "title": "AI Bubble: ‘We have never seen something like this’ | Ed Zitron",
+   "pub": "2026-12-04",
+   "days": 18.0,
+   "views": 980262,
+   "vpd": 54496,
+   "sec": 2153,
+   "ch": "The Tech Report",
+   "x": 2.8,
+   "abos": 153000,
+   "naehe": "angrenzend"
+  }
+ ],
+ "comments": [
+  {
+   "film": "Anthropic: Superhuman AI by 2028",
+   "likes": 10,
+   "text": "may you please make one on how life will be like retirement, summer break? ppl say no meaning after job loss. but ppl always say wish they could travel and spend more time with others. Their personal life is just full time now instead of having to do a work life balance"
+  },
+  {
+   "film": "GPT-6.3's Crazy New Abilities",
+   "likes": 9,
+   "text": "can it finally find MH370?"
+  },
+  {
+   "film": "The Road to the Good 2050, Year by Year",
+   "likes": 6,
+   "text": "Have you tried running your scripts through Neon or Carbon instead of Opus or Fable?\nThe Claude 5 slop tells are all over this but it doesn't take much work to refine it. \nOr try finding maybe actually good essayists and have Fable distill it's style and structure and create a more human sounding output. \nLoving the channel btw!"
+  },
+  {
+   "film": "GPT-6.3's Crazy New Abilities",
+   "likes": 2,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "Model 7 Just Made AI Discovery Exponential",
+   "likes": 1,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "Will AI's New Cures Reach You, or Only the Rich?",
+   "likes": 1,
+   "text": "But they say in the next years until poverty will be eradicated.... So, how, in 2050, gonna have \"who can pays'\" or who cannot? If AI goes well..."
+  },
+  {
+   "film": "The Earth in 2050 If We Get AI Right",
+   "likes": 1,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "The Earth in 2050 If We Get AI Right",
+   "likes": 1,
+   "text": "And will I have the RX Mazda?"
+  },
+  {
+   "film": "Spirituality in 2050 If We Get AI Right",
+   "likes": 1,
+   "text": "Would you make a video on Ai / Super intelligent tutors ? Maybe the future of degrees, how hard it would be to obtain one, work or whatever ? 😊"
+  },
+  {
+   "film": "AI Was Built on Your Work",
+   "likes": 1,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "Will AI's New Cures Reach You, or Only the Rich?",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "Hinton: AI Will Break the Banks",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "The Earth in 2050 If We Get AI Right",
+   "likes": 0,
+   "text": "I would love an ai virus to disable nuclear weapons permanently….can’t we have a good virus"
+  },
+  {
+   "film": "Spirituality in 2050 If We Get AI Right",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "The Day Poverty Ends, If We Get AI Right",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "GPT-6.3's Crazy New Abilities",
+   "likes": 0,
+   "text": "How do you know that the model wasn't trained to recover hidden hand writing from pen movement? or something similar to that."
+  },
+  {
+   "film": "GPT-6.3's Crazy New Abilities",
+   "likes": 0,
+   "text": "Can AI find my car keys? my glasses? my grocery list"
+  },
+  {
+   "film": "GPT-6.3's Crazy New Abilities",
+   "likes": 0,
+   "text": "Can AI find my car keys? my glasses? my grocery list"
+  },
+  {
+   "film": "The Road to the Good 2050, Year by Year",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  },
+  {
+   "film": "The Road to the Good 2050, Year by Year",
+   "likes": 0,
+   "text": "What pinned comment you talking about? 11:14"
+  },
+  {
+   "film": "Anthropic: Superhuman AI by 2028",
+   "likes": 0,
+   "text": "Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course"
+  }
+ ],
+ "playlist": [],
+ "suggest": {
+  "ai jobs": [
+   "ai jobs",
+   "ai jobs for beginners",
+   "ai jobs work from home",
+   "ai jobs replace",
+   "ai jobs loss",
+   "ai jobs from home",
+   "ai jobs no experience",
+   "ai jobs 2027",
+   "ai jobs online",
+   "ai jobs remote"
+  ],
+  "ai future": [
+   "ai future",
+   "ai future predictions",
+   "ai future song",
+   "ai future city",
+   "ai futures project",
+   "ai futures trading",
+   "ai future world",
+   "ai futures trading bot",
+   "ai future jobs",
+   "ai future music"
+  ],
+  "superintelligence": [
+   "superintelligence",
+   "superintelligence ai",
+   "superintelligence survival",
+   "superintelligence trailer",
+   "super intelligence audiobook",
+   "super intelligence trump",
+   "super intelligence binaural beats",
+   "superintelligence nick bostrom",
+   "superintelligence book",
+   "superintelligence frequency"
+  ],
+  "agi": [
+   "agi",
+   "aging wheels",
+   "agirlandadoodle",
+   "agility robotics",
+   "agit kabayel",
+   "aging",
+   "agirlandagame",
+   "agim ramadani",
+   "agilite",
+   "agility guide osrs"
+  ],
+  "ai 2027": [
+   "ai 2027",
+   "ai 2027 prediction",
+   "ai 2027 report",
+   "ai 2027 paper",
+   "ai 2027 video",
+   "ai 2027 diary of a ceo",
+   "ai 2027 update",
+   "ai 2027 ai in context",
+   "ai 2027 reaction",
+   "ai 2027 bbc"
+  ],
+  "singularity": [
+   "singularity",
+   "singularity gd",
+   "singularity dbd",
+   "singularity explained",
+   "singularity v",
+   "singularity ai",
+   "singularity fnf",
+   "singularity bts",
+   "singularity dbd build",
+   "singularity game"
+  ],
+  "ai news": [
+   "ai news",
+   "ai news today",
+   "ai news latest",
+   "ai news this week",
+   "ai news channel",
+   "ai news reporter",
+   "ai news podcast",
+   "ai news and strategy daily",
+   "ai news anchor",
+   "ai news prank"
+  ],
+  "life in 2050": [
+   "life in 2050",
+   "life in 2050 comedy",
+   "life in 2050 documentary",
+   "life in 2050 predictions",
+   "life in 2050 if we get it right",
+   "life in 2050 satire",
+   "life in 2050 ai",
+   "life in 2050 animation",
+   "life in 2050 be like",
+   "life in 2050 drawing"
+  ],
+  "ai explained": [
+   "ai explained",
+   "ai explained for dummies",
+   "ai explained channel",
+   "ai explained simply",
+   "ai explained lethal company",
+   "ai explained for beginners",
+   "ai explained in spanish",
+   "ai explained podcast",
+   "ai explained for students",
+   "ai explained in 14 minutes"
+  ],
+  "ai robots": [
+   "ai robots",
+   "ai robots that look like humans",
+   "ai robots fighting",
+   "ai robots jumping into lava",
+   "ai robots in china",
+   "ai robots talking to each other",
+   "ai robots for sale",
+   "ai robots fails",
+   "ai robots running",
+   "ai robots dancing"
+  ],
+  "ai and money": [
+   "ai and money",
+   "ai and money making",
+   "ai and earn money",
+   "ai money making ideas",
+   "ai money making methods",
+   "ai money video",
+   "ai money maker",
+   "ai money lab",
+   "ai money earning app",
+   "ai money loop"
+  ],
+  "ai longevity": [
+   "ai longevity",
+   "ai and aging"
+  ],
+  "universal basic income ai": [
+   "universal basic income ai",
+   "universal basic income artificial intelligence"
+  ]
+ }
+}

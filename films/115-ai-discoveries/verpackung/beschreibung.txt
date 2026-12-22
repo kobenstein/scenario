@@ -1,0 +1,54 @@
+AI discoveries just went exponential. In a matter of weeks, Anthropic's internal Model 7 found about two hundred candidate secrets hidden in our DNA, about three quarters of everything its AI agents produced in eleven weeks. The AI scientist now finds more than the world's labs can test. What that means for science, and why anyone with a laptop and a good question can now take part.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: the four locks that kept discovery for professionals, how Model 7 and the Claude Conjectures project turned AI discovery into a flood of leads, what "discovery" means when nothing is lab-tested yet, and what one person can do tonight.
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, the company this film is about. Anthropic had no editorial input. Facts as of Dec 21, 2026.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 Model 7 made AI discovery exponential
+1:43 Lock 1: who is allowed to discover?
+5:27 Lock 2: time, a PhD for one gene
+9:44 Lock 3: data, tools and wandering AI agents
+14:00 Lock 4: the lab, what is really proven
+16:39 Checking is the new gold
+19:43 What you can discover tonight
+
+What question would you give an AI scientist? Tell us below.
+
+SOURCES
+
+Anthropic, Claude Conjectures, Dec 17, 2026
+• Announcement: https://www.anthropic.com/conjectures
+• Paper, Scaling agentic discovery: https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena
+• Catalog and grants: https://conjectures.claude.com
+• Earlier finding, Sep 23, 2026: https://www.anthropic.com/research/claude-discovers-novel-enzyme-system
+
+Coverage
+• Fortune, Dec 17, 2026: https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/
+• WIRED: https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/
+• The Next Web: https://thenextweb.com/news/anthropic-claude-conjectures-biology-100m-grants
+• CNN, Oct 8, 2026: https://www.cnn.com/2026/10/08/science/ai-biology-anthropic-dna-discovery
+• CBS 60 Minutes, Dec 13, 2026: https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/
+
+Amateurs and AI
+• Scientific American, possible hidden exoplanet: https://www.scientificamerican.com/article/amateur-astronomer-harnesses-ai-to-find-a-possible-hidden-exoplanet/
+• Scientific American, possible dwarf planet: https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/
+• Scientific American, Maya site and "vibe archaeology": https://www.scientificamerican.com/article/ancient-maya-site-uncovered-with-vibe-archaeology-ignites-firestorm-over-ai-in-science/
+• NASA citizen science 2026: https://science.nasa.gov/get-involved/citizen-science/nasa-selects-19-new-citizen-science-proposals-in-2026/
+• Zooniverse, one billion classifications: https://blog.zooniverse.org/2026/06/29/one-billion-classifications/
+
+Math
+• Quanta, Erdős problems and AI: https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/
+• Quanta, Dec 11, 2026: https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/
+• Google, AI in science, Dec 15, 2026: https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/
+
+ORIGINAL FOOTAGE
+• Peter Yoon and Eric Kauderer-Abrams, Anthropic podcast, Dec 11, 2026: https://www.youtube.com/watch?v=eog15BLdmh4
+• Eric Kauderer-Abrams, Anthropic podcast, Dec 17, 2026: https://www.youtube.com/watch?v=mY9lemOtqmU
+• Terence Tao, Numberphile: https://www.youtube.com/watch?v=bAnwMdfcMVw

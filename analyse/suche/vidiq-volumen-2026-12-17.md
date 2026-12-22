@@ -19,10 +19,12 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 11 | ai consciousness · is ai conscious | 66k · 45k | 48 · 51 | +41 % | Feels Nothing umbenennen |
 | 12 | living in 2050 · life in 2050 · world in 2050 | 44k · 30k · 26k | 54 · 33 · 39 | +35 % / +94 % | #74 + Good-2050-Reihe |
 | 13 | universal high income · universal basic income explained · ubi | 40k · 14k · 194k | 48 · 53 · 55 | +92 % (explained) | #93, Share of AI |
-| 14 | artificial general intelligence · agi timeline | 27k · 12k | 44 · 57 | | #77 |
+| 14 | artificial general intelligence · what is agi · agi explained · agi timeline | 27k · 28k · 11k · 12k | 43 · 44 · 58 · 57 | | #77, #118 (what is agi + agi explained: Abfrage 22.12.) |
+| 14b | ai business ideas · one person ai business · ai side hustle · future of work | 304k · 212k · 451k · 108k | 62 · 67 · 69 · 62 | side hustle +33 %, future of work +131 % | #119 (Abfrage 22.12.) |
 | 15 | reverse aging · age reversal · healthspan · life extension | 135k · 47k · 33k · 12k | 40–58 | +64 % / +118 % / +97 % | Won't Grow Old, #73 |
 | 16 | ai safety · ai risk · rogue ai | 146k · 113k · 122k | 61–66 | +51 % / +89 % | #79, #71 |
 | 17 | entry level jobs ai · ai proof jobs | 44k · 30k | 55 · 46 | +87 % / +132 % | #76 Kids, NEU |
+| 17b | college degree · is college worth it · college education · should i go to college | 154k · 59k · 48k · 13k | 69 · 48 · 48 · 44 | college degree −33 %, college education +130 % | #125 (Abfrage 22.12.) |
 | 18 | superintelligence · artificial superintelligence | 281k · 30k | 69 · 63 | +54 % | Arrival umbenennen |
 | 19 | ai singularity · singularity explained | 133k · 9k | 66 · 46 | +91 % | Survive the Singularity |
 | 20 | ray kurzweil · nick bostrom | 50k · 26k | 68 · 66 | +89 % / +121 % | NEU |
@@ -31,12 +33,17 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 23 | elon musk neuralink · neuralink patient · neuralink implant | 53k · 34k · 36k | 44–51 | | NEU |
 | 24 | ai alignment · intelligence explosion | 20k · 3k | 56 · 59 | | NEU |
 | 25 | ai economy · cost of ai | 174k · 118k | 60 · 54 | +42 % | Capitalism, #80 |
-| 26 | ai warning · ai researchers · ai apocalypse | 237k · 124k · 301k | 57 · 71 · 51 | +64 % / +36 % | #123 (Abfrage 22.12.) |
+| 26 | future of work · early retirement | 108k · 223k | 62 · 46 | +131 % / +50 % | #124 (Abfragen 22.12.) |
+| 27 | ai warning · ai researchers · ai apocalypse | 237k · 124k · 301k | 57 · 71 · 51 | +64 % / +36 % | #123 (Abfrage 22.12.) |
 
 ## Korrekturen zur geschätzten Liste
+- life after work ai, work optional: je unter 750/Monat (22.12.) → kein Suchbegriff.
 - longevity escape velocity: nur ~4k/Monat (Schätzung zu hoch); besser „reverse aging“, „age reversal“, „healthspan“.
 - post labor economy: unter 750/Monat → kein Suchbegriff. Ebenso what is superintelligence, ai existential risk, jobs safe from ai, brain computer interface (je <750).
 - humanoid robots, ai takeover, jobs ai will replace und ai 2030 sind größer und leichter als geschätzt.
 
 ## Riesen, nicht gewinnbar
 ai (298 Mio), claude (204 Mio), chatgpt (35 Mio), ai agents (4,9 Mio), anthropic (4,9 Mio), openai (4,1 Mio), ai documentary (3,6 Mio, Format-Begriff, nur Beschreibung), ai news (2,4 Mio), elon musk, sam altman, dario amodei.
+
+## Nachtrag 22.12.2026 (#121, 1 Abfrage, Seed „ai self improvement“, 5 Credits)
+Suchen/Monat · Konkurrenz · Trend: ai self improvement 64k · 39 · +78 % (USA nur 14 %) | self improving ai 56k · 60 (USA 33 %) | recursive self improvement 112k · 52 · −42 % | ai building ai 27k · 57 | ai safety 153k · 62 · +31 % | ai alignment 20k · 60 · −61 % | intelligence explosion 3k · 50. Diesen Seed nicht noch einmal abfragen.
