@@ -24,6 +24,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 15 | reverse aging · age reversal · healthspan · life extension | 135k · 47k · 33k · 12k | 40–58 | +64 % / +118 % / +97 % | Won't Grow Old, #73 |
 | 16 | ai safety · ai risk · rogue ai | 146k · 113k · 122k | 61–66 | +51 % / +89 % | #79, #71 |
 | 17 | entry level jobs ai · ai proof jobs | 44k · 30k | 55 · 46 | +87 % / +132 % | #76 Kids, NEU |
+| 17b | college degree · is college worth it · college education · should i go to college | 154k · 59k · 48k · 13k | 69 · 48 · 48 · 44 | college degree −33 %, college education +130 % | #125 (Abfrage 22.12.) |
 | 18 | superintelligence · artificial superintelligence | 281k · 30k | 69 · 63 | +54 % | Arrival umbenennen |
 | 19 | ai singularity · singularity explained | 133k · 9k | 66 · 46 | +91 % | Survive the Singularity |
 | 20 | ray kurzweil · nick bostrom | 50k · 26k | 68 · 66 | +89 % / +121 % | NEU |
