@@ -52,7 +52,7 @@ export function clipFull(ctx, t, Tm, id) {
     if (lu > 0) {
       ctx.fillStyle = K.lin(ctx, 0, 600, 0, 880, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .62 * lu)]]); ctx.fillRect(-W, 600, W * 3, H);
       ctx.fillStyle = K.lin(ctx, 0, 0, 0, 150, [[0, rgba('#05070f', .62 * lu)], [1, rgba('#05070f', 0)]]); ctx.fillRect(-W, -H, W * 3, H + 160);
-      const x = 130, y = 778, kk = K.rise(lu);
+      const x = (['C1', 'C2', 'C3', 'C4'].includes(id) ? 1222 : 130), y = 800, kk = K.rise(lu);   // podcast cards: the empty right panel, off the episode title
       ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 92 * kk);
       big(ctx, info.speaker, x, y, 52, lu);
       caps(ctx, info.role.toUpperCase(), x + 2, y + 44, span(lu, .2, 1), { size: 21, col: P.cream, spacing: .14 });
