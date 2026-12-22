@@ -34,6 +34,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 24 | ai alignment · intelligence explosion | 20k · 3k | 56 · 59 | | NEU |
 | 25 | ai economy · cost of ai | 174k · 118k | 60 · 54 | +42 % | Capitalism, #80 |
 | 26 | future of work · early retirement | 108k · 223k | 62 · 46 | +131 % / +50 % | #124 (Abfragen 22.12.) |
+| 27 | home robot · home robots · neo robot · household robot | 178k · 29k · 83k · 29k | 49 · 53 · 50 · 45 | +60 % / −57 % | #126 (Abfrage 22.12.) |
 
 ## Korrekturen zur geschätzten Liste
 - life after work ai, work optional: je unter 750/Monat (22.12.) → kein Suchbegriff.
