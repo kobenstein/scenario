@@ -20,6 +20,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 12 | living in 2050 · life in 2050 · world in 2050 | 44k · 30k · 26k | 54 · 33 · 39 | +35 % / +94 % | #74 + Good-2050-Reihe |
 | 13 | universal high income · universal basic income explained · ubi | 40k · 14k · 194k | 48 · 53 · 55 | +92 % (explained) | #93, Share of AI |
 | 14 | artificial general intelligence · what is agi · agi explained · agi timeline | 27k · 28k · 11k · 12k | 43 · 44 · 58 · 57 | | #77, #118 (what is agi + agi explained: Abfrage 22.12.) |
+| 14b | ai business ideas · one person ai business · ai side hustle · future of work | 304k · 212k · 451k · 108k | 62 · 67 · 69 · 62 | side hustle +33 %, future of work +131 % | #119 (Abfrage 22.12.) |
 | 15 | reverse aging · age reversal · healthspan · life extension | 135k · 47k · 33k · 12k | 40–58 | +64 % / +118 % / +97 % | Won't Grow Old, #73 |
 | 16 | ai safety · ai risk · rogue ai | 146k · 113k · 122k | 61–66 | +51 % / +89 % | #79, #71 |
 | 17 | entry level jobs ai · ai proof jobs | 44k · 30k | 55 · 46 | +87 % / +132 % | #76 Kids, NEU |
