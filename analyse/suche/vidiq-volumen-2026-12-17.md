@@ -32,8 +32,10 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 23 | elon musk neuralink · neuralink patient · neuralink implant | 53k · 34k · 36k | 44–51 | | NEU |
 | 24 | ai alignment · intelligence explosion | 20k · 3k | 56 · 59 | | NEU |
 | 25 | ai economy · cost of ai | 174k · 118k | 60 · 54 | +42 % | Capitalism, #80 |
+| 26 | future of work · early retirement | 108k · 223k | 62 · 46 | +131 % / +50 % | #124 (Abfragen 22.12.) |
 
 ## Korrekturen zur geschätzten Liste
+- life after work ai, work optional: je unter 750/Monat (22.12.) → kein Suchbegriff.
 - longevity escape velocity: nur ~4k/Monat (Schätzung zu hoch); besser „reverse aging“, „age reversal“, „healthspan“.
 - post labor economy: unter 750/Monat → kein Suchbegriff. Ebenso what is superintelligence, ai existential risk, jobs safe from ai, brain computer interface (je <750).
 - humanoid robots, ai takeover, jobs ai will replace und ai 2030 sind größer und leichter als geschätzt.
