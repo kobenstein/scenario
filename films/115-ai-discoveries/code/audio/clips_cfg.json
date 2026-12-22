@@ -27,7 +27,8 @@
   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
   "lower_third": "PETER YOON · ANTHROPIC BIOLOGIST · ORIGINAL FOOTAGE",
   "src_start": 668.6,
-  "src_end": 674.6
+  "src_end": 674.6,
+  "einordnung": "A biologist at Anthropic, the company behind Model Seven, names the old price of a single answer."
  },
  "C2": {
   "ampel": "gruen",
@@ -60,7 +61,8 @@
   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
   "src_start": 1574.46,
-  "src_end": 1582.3
+  "src_end": 1582.3,
+  "einordnung": "Its head tells it like this."
  },
  "C3": {
   "ampel": "gruen",
@@ -87,7 +89,8 @@
   "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
   "src_start": 68.52,
-  "src_end": 74.02
+  "src_end": 74.02,
+  "einordnung": "Now the head of that team describes his mornings."
  },
  "C4": {
   "ampel": "gruen",
@@ -126,7 +129,8 @@
   "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
   "src_start": 179.88,
-  "src_end": 188.34
+  "src_end": 188.34,
+  "einordnung": "The head of the team is blunt about where it stands."
  },
  "C11": {
   "ampel": "gruen",
@@ -153,7 +157,8 @@
   "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
   "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
   "src_start": 20.62,
-  "src_end": 24.04
+  "src_end": 24.04,
+  "einordnung": "That same month, he named what is happening."
  },
  "C12": {
   "ampel": "gruen",
@@ -192,6 +197,7 @@
   "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
   "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
   "src_start": 1155.56,
-  "src_end": 1166.4
+  "src_end": 1166.4,
+  "einordnung": "Here is how he describes the rest."
  }
 }
