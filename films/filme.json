@@ -716,13 +716,13 @@
  {
   "nr": 115,
   "ordner": "115-ai-discoveries",
-  "titel": "AI Discoveries: Anyone Can Be a Scientist Now",
-  "video": null,
-  "veroeffentlicht": null,
+  "titel": "Model 7 Just Made AI Discovery Exponential",
+  "video": "X4yjVDYR8LU",
+  "veroeffentlicht": "2026-12-22T16:00:00Z",
   "skript_quellen": [
    "films/115-ai-discoveries/skript"
   ],
-  "thumbnail_quelle": "drive:#115/2 Thumbnails (V1)",
-  "code_herkunft": "claude/project-thread-gduted:films/115-ai-discoveries"
+  "thumbnail_quelle": "drive:#115/2 Thumbnails (V2: a-kurve, b5-balken-beschriftet, c-helix)",
+  "code_herkunft": "films/115-ai-discoveries/code"
  }
 ]
