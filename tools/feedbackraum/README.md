@@ -38,9 +38,11 @@ Tab „Idea Dump“ im Feedbackraum (Knopf oben rechts). Alle 3 Tage legt die Ro
 
 **Verwerfen:** `status: dropped`, `reason` = Jakobs Grund. Die Routine liest alle Gründe vor jeder Runde und lernt daraus.
 
+**Herz und neu:** ♥ setzt `liked: true` + `likedAt` (Filter „♥ Gemocht“). Die Routine wertet gemochte Ideen als stärkstes Signal für Jakobs Geschmack (ähnliche Themen höher bewerten). Ideen ohne `seenAt` sind grün umrandet („neu“); die Seite setzt `seenAt`, sobald eine Karte 1,5 s sichtbar war, der Rand bleibt bis zum Verlassen des Tabs.
+
 ### Recherche-Runde (alle 3 Tage)
 1. `python3 tools/idea_dump.py [--playlist <Jakobs Inspirations-Playlist>]` → `analyse/ideen/rohdaten-DATUM.md`: eigene Treffer, letzte 14 Filme, Ausreißer der Konkurrenz (30 Tage, ≥3× Median), Zuschauer-Fragen, Playlist, Suchvorschläge. ~400 API-Einheiten, keine vidIQ-Credits.
-2. Dump lesen: `dropped`-Gründe (was Jakob nicht will), `taken` (was zieht), offene Jakob-Ideen (`src: jakob`) mit Links → diese zuerst ausarbeiten und mit Feldern anreichern.
+2. Dump lesen: `dropped`-Gründe (was Jakob nicht will), `liked` und `taken` (was ihm gefällt), offene Jakob-Ideen (`src: jakob`) mit Links → diese zuerst ausarbeiten und mit Feldern anreichern.
 3. Nachrichten und Paper der letzten 3 Tage (WebSearch, datierte Quellen), Termine der nächsten 2–4 Wochen.
 4. Projekt-Gedächtnis: Themen-Speicher, offene Stopp-1-Filme (nicht doppeln, sondern „mit #NN zusammenlegen“ vermerken), `analyse-schwache-filme`, `kommentar-tiefenanalyse`, REGELN §16.
 5. 10 Ideen nach Treffer-Tor und Bewertung aus `good-takeoff-thema-titel` (Schritt 2–3), Mischung: mind. 2 Jobs/Geld/Du-Fragen, mind. 1 Termin/News, mind. 1 Evergreen mit Suchvolumen, mind. 1 Zuschauerwunsch, keine Reihe doppelt, Format-Mix (REGELN §16.2). Keine Idee, die ein Film der letzten 3 Wochen schon hatte.
