@@ -23,6 +23,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 14b | ai business ideas · one person ai business · ai side hustle · future of work | 304k · 212k · 451k · 108k | 62 · 67 · 69 · 62 | side hustle +33 %, future of work +131 % | #119 (Abfrage 22.12.) |
 | 15 | reverse aging · age reversal · healthspan · life extension | 135k · 47k · 33k · 12k | 40–58 | +64 % / +118 % / +97 % | Won't Grow Old, #73 |
 | 16 | ai safety · ai risk · rogue ai | 146k · 113k · 122k | 61–66 | +51 % / +89 % | #79, #71 |
+| 16b | ai warning · ai researchers · ai apocalypse | 237k · 124k · 301k | 57 · 71 · 51 | +64 % / +36 % | #123 (Abfrage 22.12.; Suche von Nachrichten großer Sender besetzt) |
 | 17 | entry level jobs ai · ai proof jobs | 44k · 30k | 55 · 46 | +87 % / +132 % | #76 Kids, NEU |
 | 17b | college degree · is college worth it · college education · should i go to college | 154k · 59k · 48k · 13k | 69 · 48 · 48 · 44 | college degree −33 %, college education +130 % | #125 (Abfrage 22.12.) |
 | 18 | superintelligence · artificial superintelligence | 281k · 30k | 69 · 63 | +54 % | Arrival umbenennen |
@@ -34,7 +35,7 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 | 24 | ai alignment · intelligence explosion | 20k · 3k | 56 · 59 | | NEU |
 | 25 | ai economy · cost of ai | 174k · 118k | 60 · 54 | +42 % | Capitalism, #80 |
 | 26 | future of work · early retirement | 108k · 223k | 62 · 46 | +131 % / +50 % | #124 (Abfragen 22.12.) |
-| 27 | ai warning · ai researchers · ai apocalypse | 237k · 124k · 301k | 57 · 71 · 51 | +64 % / +36 % | #123 (Abfrage 22.12.) |
+| 27 | home robot · home robots · neo robot · household robot | 178k · 29k · 83k · 29k | 49 · 53 · 50 · 45 | +60 % / −57 % | #126 (Abfrage 22.12.) |
 
 ## Korrekturen zur geschätzten Liste
 - life after work ai, work optional: je unter 750/Monat (22.12.) → kein Suchbegriff.
