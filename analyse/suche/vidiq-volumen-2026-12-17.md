@@ -40,3 +40,6 @@ Spalten: Suchen/Monat (vidIQ-Schätzung, weltweit) · Konkurrenz 0–100 (niedri
 
 ## Riesen, nicht gewinnbar
 ai (298 Mio), claude (204 Mio), chatgpt (35 Mio), ai agents (4,9 Mio), anthropic (4,9 Mio), openai (4,1 Mio), ai documentary (3,6 Mio, Format-Begriff, nur Beschreibung), ai news (2,4 Mio), elon musk, sam altman, dario amodei.
+
+## Nachtrag 22.12.2026 (#121, 1 Abfrage, Seed „ai self improvement“, 5 Credits)
+Suchen/Monat · Konkurrenz · Trend: ai self improvement 64k · 39 · +78 % (USA nur 14 %) | self improving ai 56k · 60 (USA 33 %) | recursive self improvement 112k · 52 · −42 % | ai building ai 27k · 57 | ai safety 153k · 62 · +31 % | ai alignment 20k · 60 · −61 % | intelligence explosion 3k · 50. Diesen Seed nicht noch einmal abfragen.
