@@ -74,6 +74,9 @@ Zu jedem Titel 1 Bildtext (2–4 Wörter, Feststellung im Jetzt, ergänzt den Ti
 4. **Neben den Treffern:** Titel in eine Liste mit den 7 Treffern oben stellen. Fällt er ab, neu schreiben.
 5. **Zeichen zählen** und REGELN §8 Punkt für Punkt abhaken.
 
+## Schritt 6a: 7-Tage-Abwechslungs-Check (REGELN §16, Jakob 19.12.)
+Titel, Bildtext und Motiv neben die letzten 7 Filme legen (geplant + live). Gleiches Titelmuster, gleiche Jahreszahl, gleiche Themenfamilie oder gleiches Format wie der Film davor oder danach = umbauen oder anderen Sendeplatz. Reihen-Filme (Good 2050 u. a.) höchstens 1× pro Woche. In der Vorlage an Jakob eine Zeile: „Abwechslung: geprüft gegen …“.
+
 ## Schritt 7: Vorlage an Jakob
 Eine Nachricht, deutsch, kurz:
 - Top 3 Themen mit Punktzahl, je einem Satz „warum es dich betrifft“, dem Nachweis-Link und der Zeile „Länge: trägt ~NN Min mit 3–4 Stationen à N Szenen“ (Schritt 2a).
