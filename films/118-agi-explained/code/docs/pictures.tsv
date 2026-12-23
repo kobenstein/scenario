@@ -1,17 +1,17 @@
-H.01	W	LEITBILD (Thumbnail A): riesiges leuchtendes Blatt steht wie ein Tor in der Nacht, davor winzig du im gelben Mantel; oben auf dem Blatt ein leerer Kasten, daneben die Zeile EVERYTHING YOUR MIND CAN DO	N*
+H.01	W	LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel; Titel ab Bild 1; auf „machine“ geht dahinter die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer	N*
 H.02	E	Der leere Kasten wird zum Zifferblatt einer Stoppuhr: 5:00, der Zeiger springt an	N
 H.03	S	Küchentisch von oben bei Nacht, eine Lampe, deine Hände in Amber am Handy, eine Nachricht geht hinaus	N
-H.04	E	Eine Fremde in der Mitte (Silhouette), zwei Leitungen: links Amber (du), rechts Cyan-Scheibe; über beiden ein Fragezeichen	N
+H.04	E	Eine Fremde in der Mitte (von hinten), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe; darüber hängt das Etikett HUMAN?	N
 H.05	E	Dein Chat in drei Blasen, je auf ihr Wort: Witz, Rücken, Tippfehler „teh“ (der Tippfehler wackelt kurz)	N
-H.06	S	Dein Daumen schwebt über dem Bildschirm, das Licht des Handys ist das einzige im Raum; der Uhrzeiger läuft im Fensterglas mit	N
+H.06	S	Auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, der zum Zeiger der Stoppuhr wird	N
 H.07	E	Zifferblatt schließt sich: 0:00	B
 H.08	E	Der Finger der Fremden senkt sich auf die Cyan-Leitung, sie leuchtet voll auf	N
 H.09	E	Etikett HUMAN klebt auf der falschen Seite; dein Amber-Licht dimmt	B
 H.10	S	Weite: du allein am Tisch, die Lampe atmet	N
-H.11	E	Vier Stühle in einer Reihe, fast drei davon füllen sich mit Cyan; ALMOST 3 OF 4 PICKED THE MACHINE · Quelle der Studie klein	N
-H.12	W	Das Leitbild-Blatt aus der Nähe: Kästchen reichen bis in die Dunkelheit	N
-H.13	W	Ganz unten glimmt ein leerer Kasten	B
-H.14	S	Morgenlicht im Flur, Uhr 8:47, eine Hand greift nach etwas, das außerhalb des Bildes liegt (Schlüssel nur angeschnitten, nicht verraten)	N
+H.11	E	Vier Spielrunden als vier Stühle, die Cyan-Scheibe geht über ihnen auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026	N
+H.12	W	Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; der leere Kasten fällt der Kamera voraus ins Dunkel	N
+H.13	W	Ganz unten bleibt der leere Kasten liegen und glimmt	B
+H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47; ein gelber Ärmel kommt klein von unten links, zwei Finger heben einen Ring vom Haken (nicht verraten, was daran hängt)	N
 1.01	M	Stift setzt auf ein echtes Blatt am Küchentisch, Zeilen schreiben sich: SMALL TALK · MENTAL MATH · A NEW GAME · COMFORT A CHILD …	N
 1.02	E	Großaufnahme ein Kasten, der Haken wird in einem Zug gezogen (Tinte, Papierfaser)	N
 1.03	E	SMALL TALK bekommt den Haken, mehrere Zeilen darunter folgen versetzt	B
@@ -149,7 +149,7 @@ H.14	S	Morgenlicht im Flur, Uhr 8:47, eine Hand greift nach etwas, das außerhal
 4.09	M	Zurück zur Aufgabenliste, eine Lupe fährt die obere Hälfte ab	N
 4.10	E	Die Punkte des Diagramms aus Station 3 legen sich auf die Liste	N
 4.11	E	Mittagsuhr, alles davor ist prüfbar	N
-4.12	E	Untere Hälfte: Zeilen mit Sanduhren, eine ohne Boden: NEXT YEAR / NEVER	N
+4.12	E	Untere Hälfte: Zeilen mit offenen Uhrkreisen, einer schließt sich nie: NEXT YEAR / NEVER	N
 4.13	M	Eine erledigte Aufgabe wird vom Stapel gezogen	N
 4.14	E	Vertragsseite, Einzelheiten haken sich in schneller Folge ab	N
 4.15	E	Fünf Verträge nebeneinander, einer ohne Fehlerpunkt: 1 IN 5	N

@@ -17,20 +17,20 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| H.01 | 0:00.7 | 5.8 | W | Artificial general intelligence arrives the day a machine can do everything your mind can do. | LEITBILD (Thumbnail A): riesiges leuchtendes Blatt steht wie ein Tor in der Nacht, davor winzig du im gelben Mantel; oben auf dem Blatt ein leerer Kasten, daneben die Zeile EVERYTHING YOUR MIND CAN DO | N* |
+| H.01 | 0:00.7 | 5.8 | W | Artificial general intelligence arrives the day a machine can do everything your mind can do. | LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel; Titel ab Bild 1; auf „machine“ geht dahinter die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer | N* |
 | H.02 | 0:06.5 | 2.8 | E | You have five minutes to prove it isn't today. | Der leere Kasten wird zum Zifferblatt einer Stoppuhr: 5:00, der Zeiger springt an | N |
 | H.03 | 0:09.3 | 2.9 | S | You're at your kitchen table, texting with a stranger. | Küchentisch von oben bei Nacht, eine Lampe, deine Hände in Amber am Handy, eine Nachricht geht hinaus | N |
-| H.04 | 0:12.2 | 4.2 | E | The stranger is also texting with a machine, and has to pick the human. | Eine Fremde in der Mitte (Silhouette), zwei Leitungen: links Amber (du), rechts Cyan-Scheibe; über beiden ein Fragezeichen | N |
+| H.04 | 0:12.2 | 4.2 | E | The stranger is also texting with a machine, and has to pick the human. | Eine Fremde in der Mitte (von hinten), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe; darüber hängt das Etikett HUMAN? | N |
 | H.05 | 0:16.4 | 4.6 | E | You tell a joke, you complain about your back, you leave in a typo on purpose. | Dein Chat in drei Blasen, je auf ihr Wort: Witz, Rücken, Tippfehler „teh“ (der Tippfehler wackelt kurz) | N |
-| H.06 | 0:21.0 | 2.1 | S | What do you have that it doesn't? | Dein Daumen schwebt über dem Bildschirm, das Licht des Handys ist das einzige im Raum; der Uhrzeiger läuft im Fensterglas mit | N |
+| H.06 | 0:21.0 | 2.1 | S | What do you have that it doesn't? | Auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, der zum Zeiger der Stoppuhr wird | N |
 | H.07 | 0:23.1 | 0.9 | E | Time's up. | Zifferblatt schließt sich: 0:00 | B |
 | H.08 | 0:24.1 | 1.9 | E | The stranger picks the machine. | Der Finger der Fremden senkt sich auf die Cyan-Leitung, sie leuchtet voll auf | N |
 | H.09 | 0:26.0 | 2.2 | E | You were the human, and you lost. | Etikett HUMAN klebt auf der falschen Seite; dein Amber-Licht dimmt | B |
 | H.10 | 0:28.2 | 1.3 | S | Don't take it personally. | Weite: du allein am Tisch, die Lampe atmet | N |
-| H.11 | 0:29.5 | 5.2 | E | People have really played this game, and the best machine got picked almost three times out of four. | Vier Stühle in einer Reihe, fast drei davon füllen sich mit Cyan; ALMOST 3 OF 4 PICKED THE MACHINE · Quelle der Studie klein | N |
-| H.12 | 0:34.6 | 2.7 | W | There must be something it still can't do. | Das Leitbild-Blatt aus der Nähe: Kästchen reichen bis in die Dunkelheit | N |
-| H.13 | 0:37.3 | 0.9 | W | There is. | Ganz unten glimmt ein leerer Kasten | B |
-| H.14 | 0:38.3 | 4.7 | S | You did it this morning, before nine, without even noticing. | Morgenlicht im Flur, Uhr 8:47, eine Hand greift nach etwas, das außerhalb des Bildes liegt (Schlüssel nur angeschnitten, nicht verraten) | N |
+| H.11 | 0:29.5 | 5.2 | E | People have really played this game, and the best machine got picked almost three times out of four. | Vier Spielrunden als vier Stühle, die Cyan-Scheibe geht über ihnen auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026 | N |
+| H.12 | 0:34.6 | 2.7 | W | There must be something it still can't do. | Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; der leere Kasten fällt der Kamera voraus ins Dunkel | N |
+| H.13 | 0:37.3 | 0.9 | W | There is. | Ganz unten bleibt der leere Kasten liegen und glimmt | B |
+| H.14 | 0:38.3 | 4.7 | S | You did it this morning, before nine, without even noticing. | Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47; ein gelber Ärmel kommt klein von unten links, zwei Finger heben einen Ring vom Haken (nicht verraten, was daran hängt) | N |
 
 ## 1 · IS IT HERE YET: two founders, two lists, General = the whole page
 
@@ -188,7 +188,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 4.09 | 9:11.9 | 2.5 | M | Look at which half of your list is done, though. | Zurück zur Aufgabenliste, eine Lupe fährt die obere Hälfte ab | N |
 | 4.10 | 9:14.4 | 2.3 | E | The cheap grades went first here, too. | Die Punkte des Diagramms aus Station 3 legen sich auf die Liste | N |
 | 4.11 | 9:16.7 | 2.8 | E | It's everything somebody could check by lunch. | Mittagsuhr, alles davor ist prüfbar | N |
-| 4.12 | 9:19.5 | 5.9 | E | What's still open are the decisions where you find out next year if you were right, or never. | Untere Hälfte: Zeilen mit Sanduhren, eine ohne Boden: NEXT YEAR / NEVER | N |
+| 4.12 | 9:19.5 | 5.9 | E | What's still open are the decisions where you find out next year if you were right, or never. | Untere Hälfte: Zeilen mit offenen Uhrkreisen, einer schließt sich nie: NEXT YEAR / NEVER | N |
 | 4.13 | 9:25.4 | 3.6 | M | But take a closer look at one of those finished tasks. | Eine erledigte Aufgabe wird vom Stapel gezogen | N |
 | 4.14 | 9:29.0 | 5.6 | E | Give the best machine a lawyer's assignment, and it gets almost every detail right. | Vertragsseite, Einzelheiten haken sich in schneller Folge ab | N |
 | 4.15 | 9:34.6 | 3.4 | E | But only one in five comes back with nothing wrong. | Fünf Verträge nebeneinander, einer ohne Fehlerpunkt: 1 IN 5 | N |

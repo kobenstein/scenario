@@ -1,0 +1,66 @@
+// Film 118 "AGI, Explained in 20 Minutes" (The Good Takeoff) · one master timeline of SHOTS (scenes/s0.mjs … s6.mjs), each anchored on a row of
+// docs/shots.md (row id = one sentence or clip; start times in data/rows.json, written by tools/shots118.py from audio/timing.json).
+// Plan: docs/MOTION.md · build rules: docs/BAUBRIEF.md · kit: lib/f118_kit.mjs (drawn for this film only).
+// A scene file exports default async (T, R) => [shot, …]; a shot = { id (its first row), draw(ctx, t, s), out: carrier into the NEXT shot
+// { k: 'portal'|'pull'|'iris'|'slide'|'fn'|'cut', …, lead, dur }, pre: seconds the shot starts before its row }.
+// The carrier runs from (next.a - lead) for dur seconds; both shots are drawn live (no frozen frames, no crossfades). 'fn' = your own morph.
+// Env: ONLY=s0,s1 builds only these files (the rest shows a plain holding shot), so station agents never break each other.
+import fs from 'node:fs';
+import { Film } from './engine.mjs';
+import { timing } from './lib/timing.mjs';
+import * as K from './lib/render_tools.mjs';
+const HERE = new URL('.', import.meta.url).pathname;
+export const TIMING = process.env.TIMING || HERE + 'audio/timing.json';
+export const CHUNKS = ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 'clips118'];
+export const ROWS = JSON.parse(fs.readFileSync(HERE + 'data/rows.json', 'utf8'));
+export function rowTimes(T) { return { ...Object.fromEntries(ROWS.map((r) => [r.id, r.start])), END: T.duration - 15 }; }
+export function cameraFloat(t) {   // the camera never stops: a slow breath over the whole picture
+  const z = 1.046 + .012 * Math.sin(t * .31 + .7) + .004 * Math.sin(t * .83), w = t * .8 + .4 * Math.sin(t * .17);
+  return { z, x: 21 * Math.cos(w), y: 12 * Math.sin(w), r: .0025 * Math.sin(t * .27 + 2) };
+}
+export async function build({ timingFile = TIMING } = {}) {
+  const T = timing(timingFile), R = rowTimes(T);
+  let shots = [];
+  for (const id of CHUNKS) {
+    if (process.env.ONLY && !process.env.ONLY.split(',').includes(id)) continue;
+    const f = new URL(`./scenes/${id}.mjs`, import.meta.url);
+    if (!fs.existsSync(f)) continue;
+    const mod = await import(f.href);
+    for (const s of await mod.default(T, R)) if (s && R[s.id] != null) shots.push({ ...s, chunk: id });
+  }
+  for (const s of shots) s.a = s.id === 'H.01' ? 0 : R[s.id] - (typeof s.pre === 'function' ? s.pre(R, T) : (s.pre ?? 0));
+  if (!shots.length || process.env.ONLY) shots.push({ id: '_hold', a: -1, draw: (ctx) => { ctx.fillStyle = K.NIGHT; ctx.fillRect(-1920, -1080, 5760, 3240); } });
+  shots.sort((p, q) => p.a - q.a);
+  shots.forEach((s, i) => { s.b = shots[i + 1] ? shots[i + 1].a : T.duration; s.next = shots[i + 1] || null; s.i = i; });
+  // helpers handed to every draw: s.a / s.b shot window · s.r('H.05') row start · s.w('kitchen') start of a phrase
+  // (searched from the shot start on; nth = 1 for the second hit) · s.we(…) its end · s.T the timing object · s.R all row times
+  const warned = new Set(); const safe = (f, ph, fb) => { try { return f(); } catch { if (!warned.has(ph)) { warned.add(ph); console.warn(`[film] phrase not found: "${ph}" (fallback)`); } return fb; } };
+  const helpers = (s) => ({ a: s.a, b: s.b, has: (id) => R[id] != null, r: (id) => { if (R[id] == null) throw new Error('unknown row ' + id); return R[id]; }, w: (ph, nth = 0, fb) => safe(() => T.G(ph, nth, s.a - 1.5), ph, fb ?? s.a + .35 * (s.b - s.a)), we: (ph, nth = 0, fb) => safe(() => T.GE(ph, nth, s.a - 1.5), ph, fb ?? s.a + .6 * (s.b - s.a)), T, R });
+  // a phrase the real VO spells differently must not kill a render: warn once, fall back to a point inside the shot
+  for (const s of shots) s.h = helpers(s);
+  const draw1 = (ctx, s, t) => { ctx.save(); s.draw(ctx, t, s.h); ctx.restore(); };
+  function master(ctx, t) {
+    let i = shots.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = t < 0 ? 0 : shots.length - 1;
+    const s = shots[i], n = s.next;
+    const outOf = (A) => (typeof A.out === 'function' ? A.out(A.next) : A.out) || { k: 'cut' };
+    const tr = (A, B) => { const o = outOf(A), lead = o.lead ?? .4, dur = o.dur ?? .9, t0 = B.a - lead; return t >= t0 && t < t0 + dur && o.k !== 'cut' ? { o, u: (t - t0) / dur } : null; };
+    let X = n && tr(s, n), A = s, B = n;
+    if (!X && i > 0) { const p = shots[i - 1], Y = tr(p, s); if (Y) { X = Y; A = p; B = s; } }
+    if (!X) { draw1(ctx, s, t); return s; }
+    const dA = (c) => draw1(c, A, t), dB = (c) => draw1(c, B, t), o = X.o;
+    const val = (v) => (typeof v === 'function' ? v(t, A.h) : v);
+    if (o.k === 'portal') K.portal(ctx, X.u, val(o.win), dA, dB, o);
+    else if (o.k === 'pull') K.pull(ctx, X.u, val(o.win), dA, dB, o);
+    else if (o.k === 'iris') K.iris(ctx, X.u, val(o.c), dA, dB, o);
+    else if (o.k === 'slide') K.slide(ctx, X.u, dA, dB, o);
+    else if (o.k === 'fn') o.fn(ctx, X.u, dA, dB, t);
+    else draw1(ctx, X.u < .5 ? A : B, t);
+    return B;
+  }
+  const hud = fs.existsSync(HERE + 'scenes/hud.mjs') ? (await import('./scenes/hud.mjs')).drawHud : () => {};
+  const film = new Film([{ a: 0, b: T.duration, draw: (ctx, t) => { master(ctx, t); hud(ctx, t, T, R); }, print: K.PRINT }], { finish: (ctx, t) => K.finish(ctx, t, K.PRINT), float: cameraFloat });
+  film.T = T; film.R = R; film.list = shots;
+  const clips = fs.existsSync(HERE + 'scenes/clips118.mjs') ? await import('./scenes/clips118.mjs') : null;
+  film.prepare = async (t) => { if (clips) await clips.prepareClipFrames(T, t); };
+  return film;
+}

@@ -102,10 +102,16 @@ Fachjournal; Bloom kündigte das Löschen am selben Tag an, ein Grund „wegen�
   einzelner Beweisschritt ohne Jahreszahlen.
 - #115: goldene Kurve über der Stadt, vier Schlösser, DNA-Helix, Glasvitrine, Laptop-Zimmer.
 - #105: Banktempel mit Goldriss, Straße der drei Banken, Kassenbuch, Schutzkuppel, Kapitelkarten 1 OF 3.
-- #98: Mondkapsel, Ankunftstafel. #77: Klapptafel der Erfindungen, Ring. #113 und #123 vor Baubeginn prüfen, ihre Pläne fehlen noch.
+- #98: Mondkapsel, Ankunftstafel. #77: Klapptafel der Erfindungen, Ring. 
+- #113 (parallel im Bau): Hafen und offenes Meer mit Goldscheibe, Bootsflotte, Heft THE STORY mit Durchstreichungen, Fünfer-Balken 1 von 5, Schuhkarton,
+  goldene Dienstag-Kachel in einer Wochenleiste, Seekarte, eigene Straße mit Bäckerei, Notiz im Handy, Weltkarte aus Punkten. Darum wird 1.35 ein
+  einziger Tageslauf als Lichtband, keine Wochenkachel, und 4.32–4.38 bleibt eine Zeichnung von oben ohne Goldpfad.
+- #123 (parallel im Bau): goldene Tür mit Ringscheibe, Figur mit Karton, hängende Papierbahn mit Cyan-Handschrift, Affe an der Leine, Prüfhalle mit
+  Scheiben in Bankreihen, Planschrank, Goldkrug, Vertrag als endloser Läufer, Bremsseil, Güterzug, Sanduhr, du am Fenster mit dem Telefon. Darum in
+  4.12 keine Sanduhren (offene Uhrkreise ohne Zeiger) und in 4.14–4.16 ein einzelnes Vertragsblatt statt einer Bahn.
 
-## Bau (erst nach Freigabe)
+## Bau (freigegeben 23.12.)
 
-Hook zuerst, 5-Sekunden-Test und Motion-Kritik, dann die Stationen: Agent A Hook + 1, B 2 + 3a (bis 3.25), C 3b + 4, D 5, E 6, höchstens zwei
-gleichzeitig. Kritik je Station mindestens 8, höchstens drei Runden, stille Stellen unter 5 % und keine über 2 s. Render erst mit
+Regeln für alle Bau-Agenten: `docs/BAUBRIEF.md`. Reihenfolge: Fundament (`lib/f118_kit.mjs`) + Hook → Motion-Kritik → Station 1 + 2 → 3 + 4 → 5 + 6,
+höchstens zwei gleichzeitig. Kritik je Station mindestens 8, höchstens drei Runden, stille Stellen unter 5 % und keine über 2 s. Render erst mit
 „Motion-Kritik ✓ – frei zum Render“ in `docs/motion-kritik.md`.

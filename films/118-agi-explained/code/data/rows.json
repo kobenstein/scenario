@@ -5,7 +5,7 @@
 "dur": 5.78,
 "text": "Artificial general intelligence arrives the day a machine can do everything your mind can do.",
 "type": "W",
-"picture": "LEITBILD (Thumbnail A): riesiges leuchtendes Blatt steht wie ein Tor in der Nacht, davor winzig du im gelben Mantel; oben auf dem Blatt ein leerer Kasten, daneben die Zeile EVERYTHING YOUR MIND CAN DO",
+"picture": "LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel; Titel ab Bild 1; auf „machine“ geht dahinter die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer",
 "mark": "N*"
 },
 {
@@ -32,7 +32,7 @@
 "dur": 4.23,
 "text": "The stranger is also texting with a machine, and has to pick the human.",
 "type": "E",
-"picture": "Eine Fremde in der Mitte (Silhouette), zwei Leitungen: links Amber (du), rechts Cyan-Scheibe; über beiden ein Fragezeichen",
+"picture": "Eine Fremde in der Mitte (von hinten), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe; darüber hängt das Etikett HUMAN?",
 "mark": "N"
 },
 {
@@ -50,7 +50,7 @@
 "dur": 2.13,
 "text": "What do you have that it doesn't?",
 "type": "S",
-"picture": "Dein Daumen schwebt über dem Bildschirm, das Licht des Handys ist das einzige im Raum; der Uhrzeiger läuft im Fensterglas mit",
+"picture": "Auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, der zum Zeiger der Stoppuhr wird",
 "mark": "N"
 },
 {
@@ -95,7 +95,7 @@
 "dur": 5.17,
 "text": "People have really played this game, and the best machine got picked almost three times out of four.",
 "type": "E",
-"picture": "Vier Stühle in einer Reihe, fast drei davon füllen sich mit Cyan; ALMOST 3 OF 4 PICKED THE MACHINE · Quelle der Studie klein",
+"picture": "Vier Spielrunden als vier Stühle, die Cyan-Scheibe geht über ihnen auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026",
 "mark": "N"
 },
 {
@@ -104,7 +104,7 @@
 "dur": 2.69,
 "text": "There must be something it still can't do.",
 "type": "W",
-"picture": "Das Leitbild-Blatt aus der Nähe: Kästchen reichen bis in die Dunkelheit",
+"picture": "Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; der leere Kasten fällt der Kamera voraus ins Dunkel",
 "mark": "N"
 },
 {
@@ -113,7 +113,7 @@
 "dur": 0.92,
 "text": "There is.",
 "type": "W",
-"picture": "Ganz unten glimmt ein leerer Kasten",
+"picture": "Ganz unten bleibt der leere Kasten liegen und glimmt",
 "mark": "B"
 },
 {
@@ -122,7 +122,7 @@
 "dur": 4.67,
 "text": "You did it this morning, before nine, without even noticing.",
 "type": "S",
-"picture": "Morgenlicht im Flur, Uhr 8:47, eine Hand greift nach etwas, das außerhalb des Bildes liegt (Schlüssel nur angeschnitten, nicht verraten)",
+"picture": "Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47; ein gelber Ärmel kommt klein von unten links, zwei Finger heben einen Ring vom Haken (nicht verraten, was daran hängt)",
 "mark": "N"
 },
 {
@@ -1364,7 +1364,7 @@
 "dur": 5.87,
 "text": "What's still open are the decisions where you find out next year if you were right, or never.",
 "type": "E",
-"picture": "Untere Hälfte: Zeilen mit Sanduhren, eine ohne Boden: NEXT YEAR / NEVER",
+"picture": "Untere Hälfte: Zeilen mit offenen Uhrkreisen, einer schließt sich nie: NEXT YEAR / NEVER",
 "mark": "N"
 },
 {
