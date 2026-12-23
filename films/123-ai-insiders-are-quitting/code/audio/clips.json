@@ -1,0 +1,370 @@
+{
+ "_comment": "Film 103 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Neel Nanda",
+   "role": "Then at Google DeepMind",
+   "source": "Palisade Research · 29 Sep 2026",
+   "url": "https://www.youtube.com/watch?v=J38ot52b2-E",
+   "src_start": "00:32:10.700",
+   "src_end": "00:32:17.200",
+   "lower_third": "NEEL NANDA · THEN AT GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.02,
+   "slot_start": 349.31,
+   "slot_end": 355.33,
+   "sec": "3",
+   "transcript": "If I did not believe that my work was directly reducing these existential risks, I would quit.",
+   "in": 349.31,
+   "out": 355.33,
+   "ampel": "gruen",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.26,
+     "If I did not believe"
+    ],
+    [
+     1.5,
+     "that my work was directly reducing"
+    ],
+    [
+     3.8,
+     "these existential risks,"
+    ],
+    [
+     5.33,
+     "I would quit."
+    ]
+   ],
+   "cue_end": 6.05
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Jacob Coxon",
+   "role": "Former OpenAI and Anthropic researcher",
+   "source": "Stanford · 13 Nov 2026",
+   "url": "https://www.youtube.com/watch?v=UggJMQskOj8",
+   "src_start": "00:08:55.100",
+   "src_end": "00:09:05.500",
+   "lower_third": "JACOB COXON · FORMER ANTHROPIC RESEARCHER · ORIGINAL FOOTAGE",
+   "file": "C4.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 10.09,
+   "slot_start": 414.3,
+   "slot_end": 424.39,
+   "sec": "4",
+   "transcript": "They think, well, if there really was smoke or a fire, people would be, like, running out of the building rather than continuing to stay in what they consider to be a doomed fight.",
+   "in": 414.3,
+   "out": 424.39,
+   "ampel": "gruen",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "They think, well, if there really"
+    ],
+    [
+     1.72,
+     "was smoke or a fire,"
+    ],
+    [
+     3.57,
+     "people would be, like,"
+    ],
+    [
+     4.89,
+     "running out of the building"
+    ],
+    [
+     6.36,
+     "rather than continuing to stay in"
+    ],
+    [
+     8.09,
+     "what they consider to be"
+    ],
+    [
+     8.9,
+     "a doomed fight."
+    ]
+   ],
+   "cue_end": 10.39
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "Arvind Narayanan",
+   "role": "Professor, Princeton University",
+   "source": "Plain English with Derek Thompson · 25 Sep 2026",
+   "url": "https://www.youtube.com/watch?v=8a-08uMl5Js",
+   "src_start": "00:42:45.900",
+   "src_end": "00:42:50.500",
+   "lower_third": "ARVIND NARAYANAN · PRINCETON · ORIGINAL FOOTAGE",
+   "file": "C5.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 4.06,
+   "slot_start": 553.32,
+   "slot_end": 557.38,
+   "sec": "5",
+   "transcript": "We don't think it's an emergency, but we do think there is urgency.",
+   "in": 553.32,
+   "out": 557.38,
+   "ampel": "gelb",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.69,
+     "We don't think it's an emergency,"
+    ],
+    [
+     2.28,
+     "but we do think"
+    ],
+    [
+     2.99,
+     "there is urgency."
+    ]
+   ],
+   "cue_end": 4.25
+  },
+  {
+   "id": "C10",
+   "kind": "clip",
+   "speaker": "Daniel Kokotajlo",
+   "role": "Former OpenAI researcher",
+   "source": "US Senate hearing · 1 Oct 2026",
+   "url": "https://www.youtube.com/watch?v=kwx4Imv0dds",
+   "src_start": "01:06:46.400",
+   "src_end": "01:06:53.600",
+   "lower_third": "DANIEL KOKOTAJLO · US SENATE · ORIGINAL FOOTAGE",
+   "file": "C10.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.05,
+   "slot_start": 676.97,
+   "slot_end": 684.02,
+   "sec": "6",
+   "transcript": "We don't need to slow down everything, but in particular, we need to slow down this mad scramble towards recursively self-improving AIs.",
+   "in": 676.97,
+   "out": 684.02,
+   "ampel": "gruen",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We don't need to slow down"
+    ],
+    [
+     0.79,
+     "everything, but in particular,"
+    ],
+    [
+     2.51,
+     "we need to slow down"
+    ],
+    [
+     3.37,
+     "this mad scramble towards"
+    ],
+    [
+     5.41,
+     "recursively self-improving AIs."
+    ]
+   ],
+   "cue_end": 7.23
+  },
+  {
+   "id": "C8",
+   "kind": "clip",
+   "speaker": "Paul Christiano",
+   "role": "OpenAI Foundation board, speaking for himself",
+   "source": "Dwarkesh Patel · 16 Nov 2026",
+   "url": "https://www.youtube.com/watch?v=SyHM5hNPAEo",
+   "src_start": "00:40:51.000",
+   "src_end": "00:41:02.200",
+   "lower_third": "PAUL CHRISTIANO WITH DWARKESH PATEL · ORIGINAL FOOTAGE",
+   "file": "C8.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 9.35,
+   "slot_start": 739.3,
+   "slot_end": 748.65,
+   "sec": "7",
+   "transcript": "But you're on OpenAI's board. It's very important in this conversation that I'm not speaking as an OpenAI board member. But you are on OpenAI's board. That is a true fact about the world.",
+   "in": 739.3,
+   "out": 748.65,
+   "ampel": "gelb",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "But you're on OpenAI's board."
+    ],
+    [
+     3.47,
+     "It's very important"
+    ],
+    [
+     4.11,
+     "in this conversation that I'm not"
+    ],
+    [
+     5.29,
+     "speaking as an OpenAI"
+    ],
+    [
+     6.15,
+     "board member."
+    ],
+    [
+     6.4,
+     "But you are on OpenAI's board."
+    ],
+    [
+     7.67,
+     "That is a true fact"
+    ],
+    [
+     8.37,
+     "about the world."
+    ]
+   ],
+   "cue_end": 9.51
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "speaker": "Jacob Coxon",
+   "role": "Former OpenAI and Anthropic researcher",
+   "source": "Stanford · 13 Nov 2026",
+   "url": "https://www.youtube.com/watch?v=UggJMQskOj8",
+   "src_start": "00:16:28.900",
+   "src_end": "00:16:35.800",
+   "lower_third": "JACOB COXON · FORMER ANTHROPIC RESEARCHER · ORIGINAL FOOTAGE",
+   "file": "C6.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 7.65,
+   "slot_start": 886.68,
+   "slot_end": 894.33,
+   "sec": "8",
+   "transcript": "And even if we were to slam down the brakes, I think, like, present-day models would deliver tremendous benefits already.",
+   "in": 886.68,
+   "out": 894.33,
+   "ampel": "gruen",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "And even if we were"
+    ],
+    [
+     1.32,
+     "to slam down the brakes,"
+    ],
+    [
+     2.8,
+     "I think, like, present-day models"
+    ],
+    [
+     4.84,
+     "would deliver tremendous"
+    ],
+    [
+     6.32,
+     "benefits already."
+    ]
+   ],
+   "cue_end": 7.57
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Neel Nanda",
+   "role": "Then at Google DeepMind",
+   "source": "Palisade Research · 29 Sep 2026",
+   "url": "https://www.youtube.com/watch?v=J38ot52b2-E",
+   "src_start": "00:11:19.500",
+   "src_end": "00:11:27.600",
+   "lower_third": "NEEL NANDA · THEN AT GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.55,
+   "slot_start": 1093.63,
+   "slot_end": 1100.18,
+   "sec": "9",
+   "transcript": "But I do think that if we were able to pace things correctly, these largely seem like solvable technical problems.",
+   "in": 1093.63,
+   "out": 1100.18,
+   "ampel": "gruen",
+   "einordnung": "lead sentence in the VO before the clip",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "But I do think that"
+    ],
+    [
+     1.57,
+     "if we were able to pace"
+    ],
+    [
+     2.73,
+     "things correctly,"
+    ],
+    [
+     4.16,
+     "these largely seem like"
+    ],
+    [
+     5.09,
+     "solvable technical problems."
+    ]
+   ],
+   "cue_end": 6.55
+  }
+ ]
+}

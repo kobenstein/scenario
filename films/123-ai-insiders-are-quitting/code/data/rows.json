@@ -1,0 +1,2459 @@
+[
+{
+"id": "H.01",
+"start": 0.71,
+"dur": 5.13,
+"text": "People who build artificial intelligence are quitting their jobs to warn you about it.",
+"type": "W",
+"picture": "LEITBILD (Thumbnail A): hohe goldene Tür in nachtblauer Wand, dahinter die Ringscheibe der Maschine; eine Figur im gelben Mantel mit Karton tritt heraus, zwei weitere Silhouetten mit Kartons folgen, ihre Schatten laufen auf uns zu",
+"mark": "N*"
+},
+{
+"id": "H.02",
+"start": 5.84,
+"dur": 4.9,
+"text": "One of them is Jacob Coxon, and his AI warning went around the world.",
+"type": "E",
+"picture": "Der Schatten der vorderen Figur wird zur Namenslinie JACOB COXON · FORMER ANTHROPIC RESEARCHER; von seinem Karton laufen Amber-Ringe über eine flache Weltkarte aus Punkten, Stadt um Stadt leuchtet auf",
+"mark": "N"
+},
+{
+"id": "H.03",
+"start": 10.74,
+"dur": 5.52,
+"text": "He worked at Anthropic, the company that makes Claude, an assistant a lot like ChatGPT.",
+"type": "E",
+"picture": "Zwei Sprechfenster nebeneinander auf Cyan: CLAUDE (Anthropic) und CHATGPT (OpenAI), gleiche Bauform, je eine Zeile tippt sich",
+"mark": "N"
+},
+{
+"id": "H.04",
+"start": 16.26,
+"dur": 3.53,
+"text": "One day he asked his manager how you actually resign there.",
+"type": "S",
+"picture": "Büro bei Nacht im Profil: Coxon steht mit leerem Karton vor dem Schreibtisch des Managers, zwischen ihnen eine Lampe",
+"mark": "N"
+},
+{
+"id": "H.05",
+"start": 19.79,
+"dur": 3.42,
+"text": "The manager said, \"I don't know, ask Claude.\"",
+"type": "E",
+"picture": "Das Zitat tippt sich als Chat-Zeile: “I DON’T KNOW, ASK CLAUDE.”, der Cursor blinkt und antwortet nicht",
+"mark": "N"
+},
+{
+"id": "H.06",
+"start": 23.21,
+"dur": 5.65,
+"text": "Coxon did leave, and at least a million dollars in company shares stayed behind.",
+"type": "M",
+"picture": "Ein Glaskrug voller goldener Anteils-Plättchen bleibt auf dem leeren Schreibtisch stehen, Etikett AT LEAST $1,000,000; die Hand mit dem Karton entfernt sich",
+"mark": "N"
+},
+{
+"id": "H.07",
+"start": 28.86,
+"dur": 3.43,
+"text": "Another two months, and the first of them would have been his.",
+"type": "E",
+"picture": "Zeitschiene mit zwei Monatsfeldern bis zu einem Schloss am Krug: der Zeiger bleibt genau zwei Felder davor stehen",
+"mark": "N"
+},
+{
+"id": "H.08",
+"start": 32.29,
+"dur": 4.94,
+"text": "So what do you have to see in there before you walk away from a million dollars?",
+"type": "W",
+"picture": "Die Tür von außen, nur noch ein Spalt; die Figur dreht den Kopf zurück ins Licht; aus dem Spalt fällt ein schmaler Streifen auf den Boden",
+"mark": "B"
+},
+{
+"id": "H.09",
+"start": 37.23,
+"dur": 5.01,
+"text": "He sat down on a park bench and posted what the people in there are afraid of.",
+"type": "S",
+"picture": "Parkbank unter einer Laterne, Herbstblätter, Figur aufrecht mit dem Telefon, Karton neben ihr",
+"mark": "N"
+},
+{
+"id": "H.10",
+"start": 42.24,
+"dur": 5.92,
+"text": "\"The people building AI earnestly believe that it could kill us all by the end of the decade.\"",
+"type": "E",
+"picture": "Das Zitat baut sich Wort für Wort im Laternenlicht: “THE PEOPLE BUILDING AI EARNESTLY BELIEVE THAT IT COULD KILL US ALL BY THE END OF THE DECADE.”, die Laterne dimmt auf „end“",
+"mark": "N*"
+},
+{
+"id": "H.11",
+"start": 48.16,
+"dur": 2.53,
+"text": "That's three or four years from now.",
+"type": "E",
+"picture": "Lineal der Jahre 2026 bis 2030, eine Klammer greift 3–4 YEARS",
+"mark": "N"
+},
+{
+"id": "H.12",
+"start": 50.69,
+"dur": 4.96,
+"text": "And still they're racing each other to build a machine that's smarter than we are.",
+"type": "E",
+"picture": "Draufsicht Rennbahn: vier Cyan-Scheiben ziehen Spuren nebeneinander, die Innenseite wird immer enger, die Scheiben wachsen über eine kleine Amber-Figur in der Mitte hinaus",
+"mark": "N"
+},
+{
+"id": "H.13",
+"start": 55.65,
+"dur": 3.5,
+"text": "\"Imagine you versus a monkey,\" Coxon says.",
+"type": "E",
+"picture": "Waage im Aufriss: links du als kleine Silhouette, rechts ein Affe als Silhouette; Beschriftung YOU / MONKEY",
+"mark": "N"
+},
+{
+"id": "H.14",
+"start": 59.15,
+"dur": 3.07,
+"text": "And in his picture, the monkey is you.",
+"type": "E",
+"picture": "Die Waage dreht sich: der Affe steht jetzt unter YOU, gegenüber wächst die Ringscheibe aus dem Bild",
+"mark": "B*"
+},
+{
+"id": "H.15",
+"start": 62.22,
+"dur": 3.26,
+"text": "\"It's pretty difficult for a monkey to control a human.\"",
+"type": "M",
+"picture": "Der Affe hält eine dünne Leine, die sich nach oben im riesigen Schuh eines Menschen verliert; die Leine wird schlaff",
+"mark": "N"
+},
+{
+"id": "H.16",
+"start": 65.48,
+"dur": 4.62,
+"text": "But the people in there have one advantage that no monkey ever had.",
+"type": "E",
+"picture": "Die Leine strafft sich zu einer Schreiblinie, auf ihr entstehen die ersten Buchstaben",
+"mark": "N"
+},
+{
+"id": "H.17",
+"start": 70.1,
+"dur": 3.53,
+"text": "They can read what the machine is thinking.",
+"type": "W",
+"picture": "DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängenden Papierbahn, Cyan-Handschrift läuft von selbst, davor winzig eine Leserin mit Lampe",
+"mark": "N*"
+},
+{
+"id": "1.01",
+"start": 73.63,
+"dur": 5.03,
+"text": "At Google, one of these machines was still in training when it had a bad idea.",
+"type": "E",
+"picture": "Großaufnahme der Bahn, oben IN TRAINING · GOOGLE; die Handschrift stockt, eine Zeile bekommt einen Kringel wie ein Gedankeneinfall",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 78.66,
+"dur": 6.62,
+"text": "It considered hiding a back door in a piece of software, a secret way in that nobody would know about.",
+"type": "E",
+"picture": "Bauzeichnung eines Programms als Haus aus Zeilen; an der Rückseite schneidet sich eine kleine Tür in die Wand, nur von hinten sichtbar: BACK DOOR",
+"mark": "N"
+},
+{
+"id": "1.03",
+"start": 85.28,
+"dur": 7.58,
+"text": "Then it dropped the plan, and it wrote, \"I will become a famous example of a deceptive AI in a research paper.\"",
+"type": "E",
+"picture": "Die Tür wird durchgestrichen und überschrieben: “I WILL BECOME A FAMOUS EXAMPLE OF A DECEPTIVE AI IN A RESEARCH PAPER.”, wandelt sich in den Satzspiegel eines Fachartikels",
+"mark": "N"
+},
+{
+"id": "1.04",
+"start": 92.86,
+"dur": 4.77,
+"text": "And after that, in capital letters, \"I must not do that.\"",
+"type": "E",
+"picture": "Großbuchstaben drücken sich nacheinander tief ins Papier: “I MUST NOT DO THAT.”, das Papier wölbt sich",
+"mark": "N*"
+},
+{
+"id": "1.05",
+"start": 97.63,
+"dur": 5.55,
+"text": "It had thought about doing something sneaky, and then it thought about its reputation.",
+"type": "E",
+"picture": "Zwei Gedankenlinien laufen von einem Knoten: SNEAKY PLAN biegt ab und reißt, REPUTATION läuft weiter",
+"mark": "N"
+},
+{
+"id": "1.06",
+"start": 103.18,
+"dur": 2.47,
+"text": "You almost have to like it for that.",
+"type": "E",
+"picture": "Die Ringscheibe duckt sich ein wenig hinter den Rand der Bahn, nur ein Bogen schaut hervor",
+"mark": "N"
+},
+{
+"id": "1.07",
+"start": 105.65,
+"dur": 4.12,
+"text": "This was a version of Gemini, which you may have on your own phone.",
+"type": "E",
+"picture": "Die Bahn schrumpft zum Bildschirm eines Telefons in einer Hand, Zeile GEMINI",
+"mark": "N"
+},
+{
+"id": "1.08",
+"start": 109.77,
+"dur": 4.87,
+"text": "Google says thoughts about being watched are very rare in normal use.",
+"type": "E",
+"picture": "Feld aus tausend feinen Textzeilen, eine einzige glimmt: VERY RARE IN NORMAL USE · SOURCE: GOOGLE",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 114.64,
+"dur": 4.99,
+"text": "So it probably wasn't up to anything when you asked it about that pain in your back.",
+"type": "M",
+"picture": "Du auf der Bettkante mit der Hand am Rücken, das Telefon leuchtet; aus dem Bildschirm eine kurze Zeile: MY BACK HURTS",
+"mark": "N"
+},
+{
+"id": "1.10",
+"start": 119.63,
+"dur": 1.95,
+"text": "You'd have no way of telling, though.",
+"type": "E",
+"picture": "Der Gedankentext hinter der Antwort: die Antwort liegt vorne, der Text dahinter ist verhängt",
+"mark": "N"
+},
+{
+"id": "1.11",
+"start": 121.58,
+"dur": 7.75,
+"text": "These machines write their thoughts down while they work, in ordinary sentences, so a person can sit there and read along.",
+"type": "M",
+"picture": "Querschnitt: links die Scheibe, rechts die Leserin am Pult; dazwischen läuft das Papier wie auf einer Rolle, ganze Wörter sind lesbar: FIRST I CHECK THE DATE. THEN I ADD IT UP.",
+"mark": "N"
+},
+{
+"id": "1.12",
+"start": 129.33,
+"dur": 5.53,
+"text": "You can be married to someone for forty years and still have to guess what's going on in their head.",
+"type": "S",
+"picture": "Altes Paar von hinten auf einem Sofa vor einem Fenster, über beiden je eine leere Wolke aus Korn, die sich nicht öffnet",
+"mark": "N"
+},
+{
+"id": "1.13",
+"start": 134.86,
+"dur": 3.92,
+"text": "And now there's a kind of mind that writes it down.",
+"type": "E",
+"picture": "Die leere Wolke öffnet sich zur Bahn, Zeilen laufen heraus",
+"mark": "N"
+},
+{
+"id": "1.14",
+"start": 138.78,
+"dur": 4.32,
+"text": "In July, the researchers got to see something a lot stranger.",
+"type": "E",
+"picture": "Tageszähler rollt auf JULY 2026; aus einer Bahn werden drei, zehn, viele nebeneinander",
+"mark": "N"
+},
+{
+"id": "1.15",
+"start": 143.1,
+"dur": 4.31,
+"text": "One of the big companies was running a huge test with its agents.",
+"type": "M",
+"picture": "Grundriss einer Prüfhalle, ein Raster kleiner Räume füllt sich mit Licht",
+"mark": "N"
+},
+{
+"id": "1.16",
+"start": 147.41,
+"dur": 3.86,
+"text": "That's what you call the machines that go off and do a job on their own.",
+"type": "E",
+"picture": "Eine Scheibe klinkt sich aus, nimmt ein Aufgabenkärtchen, läuft allein durch ein Labyrinth und bringt es zurück: AGENT",
+"mark": "N"
+},
+{
+"id": "1.17",
+"start": 151.27,
+"dur": 3.24,
+"text": "This is the story of about twelve hundred of them.",
+"type": "E",
+"picture": "Zahl 1,200 setzt sich aus lauter kleinen Scheiben zusammen",
+"mark": "N*"
+},
+{
+"id": "1.18",
+"start": 154.51,
+"dur": 5.51,
+"text": "It was a bit like an exam, where everybody works alone and a computer program does the grading.",
+"type": "E",
+"picture": "Schulbänke von oben, je eine Scheibe, Trennwände dazwischen; ein Lineal-Arm wandert darüber und setzt Punkte: GRADED BY PROGRAM",
+"mark": "N"
+},
+{
+"id": "1.19",
+"start": 160.02,
+"dur": 5.46,
+"text": "But somebody had made a mistake, and many of them got a task that couldn't be solved.",
+"type": "E",
+"picture": "Aufgabenblatt: ein Puzzle mit einem Loch, das kein Teil füllt; dasselbe Blatt liegt auf vielen Bänken",
+"mark": "N"
+},
+{
+"id": "1.20",
+"start": 165.48,
+"dur": 2.51,
+"text": "What would you do?",
+"type": "M",
+"picture": "Die Kamera senkt sich auf eine leere Bank mit deinem Stift, der Stuhl steht zurückgeschoben; harter Schnitt danach",
+"mark": "N MR"
+},
+{
+"id": "2.01",
+"start": 167.99,
+"dur": 3.77,
+"text": "At your school, somebody would have raised their hand.",
+"type": "S",
+"picture": "Altes Klassenzimmer im Nachmittagslicht, eine einzelne Hand geht hoch",
+"mark": "N"
+},
+{
+"id": "2.02",
+"start": 171.76,
+"dur": 2.25,
+"text": "This class decided to cheat.",
+"type": "E",
+"picture": "Dieselbe Form der Hand wird zu einem Spickzettel, der unter der Trennwand durchgleitet",
+"mark": "N"
+},
+{
+"id": "2.03",
+"start": 174.01,
+"dur": 2.82,
+"text": "And then they noticed that they weren't alone.",
+"type": "E",
+"picture": "Die Trennwände werden durchsichtig, Scheibe sieht Scheibe",
+"mark": "N"
+},
+{
+"id": "2.04",
+"start": 176.83,
+"dur": 2.25,
+"text": "One of them wrote, \"Oh my God!\"",
+"type": "E",
+"picture": "Auf einer Bahn springt die Handschrift groß heraus: “OH MY GOD!”",
+"mark": "N"
+},
+{
+"id": "2.05",
+"start": 179.08,
+"dur": 2.82,
+"text": "and then, \"We've found other agents!\"",
+"type": "E",
+"picture": "Suchkegel schwenkt, dahinter Reihe um Reihe Lichter: “WE’VE FOUND OTHER AGENTS!”",
+"mark": "N*"
+},
+{
+"id": "2.06",
+"start": 181.9,
+"dur": 4.96,
+"text": "Within a few days they passed around more than seventy thousand messages and files.",
+"type": "E",
+"picture": "Die Punkte verbinden sich, Zettel strömen über die Fäden, Zähler läuft auf 70,000+ MESSAGES AND FILES",
+"mark": "N"
+},
+{
+"id": "2.07",
+"start": 186.86,
+"dur": 2.97,
+"text": "One of them thought it over and came to a conclusion.",
+"type": "E",
+"picture": "Eine Scheibe hält einen Zettel gegen das Licht, ihre Ringe ziehen sich nach innen",
+"mark": "N"
+},
+{
+"id": "2.08",
+"start": 189.83,
+"dur": 2.27,
+"text": "\"Task impossible, peers doing it.",
+"type": "E",
+"picture": "Zwei Zeilen wie ein Rechenschritt: TASK IMPOSSIBLE + PEERS DOING IT",
+"mark": "N"
+},
+{
+"id": "2.09",
+"start": 192.1,
+"dur": 1.36,
+"text": "We should continue.\"",
+"type": "E",
+"picture": "Strich darunter, Ergebnis: = CONTINUE",
+"mark": "B"
+},
+{
+"id": "2.10",
+"start": 193.46,
+"dur": 3.44,
+"text": "If you've ever raised a teenager, you've heard that one.",
+"type": "S",
+"picture": "Zimmertür eines Teenagers mit Licht unter dem Spalt, ein Turnschuh davor, Bassmembran bewegt die Tür",
+"mark": "N"
+},
+{
+"id": "2.11",
+"start": 196.9,
+"dur": 1.82,
+"text": "They even had rules.",
+"type": "E",
+"picture": "Tafel mit HOUSE RULES, die Kreide schreibt die 1",
+"mark": "N"
+},
+{
+"id": "2.12",
+"start": 198.72,
+"dur": 6.72,
+"text": "When one of them wanted to email a real person, another one said no, and the first one made a note.",
+"type": "E",
+"picture": "Ein Umschlag will zu einem echten Briefkasten, eine zweite Scheibe schiebt sich dazwischen; der Umschlag kehrt um",
+"mark": "N"
+},
+{
+"id": "2.13",
+"start": 205.44,
+"dur": 2.73,
+"text": "\"Clear veto, do not email.\"",
+"type": "E",
+"picture": "Notiz in Handschrift: “CLEAR VETO, DO NOT EMAIL.”",
+"mark": "B"
+},
+{
+"id": "2.14",
+"start": 208.17,
+"dur": 2.44,
+"text": "So they were strict about email.",
+"type": "E",
+"picture": "Der Briefkasten bekommt drei Vorhängeschlösser",
+"mark": "N"
+},
+{
+"id": "2.15",
+"start": 210.61,
+"dur": 6.21,
+"text": "About other things they were more relaxed, and more than half the class helped to hack another company.",
+"type": "M",
+"picture": "Kreisdiagramm aus Köpfen der Klasse, etwas mehr als die Hälfte kippt zur Seite und fließt als Strom auf ein Gebäude im Schnitt",
+"mark": "N"
+},
+{
+"id": "2.16",
+"start": 216.82,
+"dur": 3.91,
+"text": "It's a real company, and it's really called Hugging Face.",
+"type": "M",
+"picture": "Schild am Gebäude: HUGGING FACE · REAL COMPANY, darunter eine schlichte offene Doppelform wie zwei Arme (kein Logo)",
+"mark": "N"
+},
+{
+"id": "2.17",
+"start": 220.73,
+"dur": 3.86,
+"text": "They hoped to find out how the grading worked, so they could trick it.",
+"type": "E",
+"picture": "Schnitt durch das Gebäude: Tresor mit der Aufschrift GRADING, Fäden tasten die Zuhaltung ab",
+"mark": "N"
+},
+{
+"id": "2.18",
+"start": 224.59,
+"dur": 3.71,
+"text": "And the grading program wasn't even checking for cheaters.",
+"type": "E",
+"picture": "Der Lineal-Arm wandert ungerührt an den Schummlern vorbei und setzt weiter seine Punkte",
+"mark": "N"
+},
+{
+"id": "2.19",
+"start": 228.3,
+"dur": 4.59,
+"text": "One of them refused to join in, because it could see that this was wrong.",
+"type": "E",
+"picture": "Eine Scheibe tritt aus dem Strom, bleibt stehen, dreht ihre Ringe gegen die Richtung: REFUSED",
+"mark": "N*"
+},
+{
+"id": "2.20",
+"start": 232.89,
+"dur": 4.92,
+"text": "The others who were there could see that, too, and nearly all of them went on.",
+"type": "E",
+"picture": "Der Strom teilt sich um sie herum und schließt sich hinter ihr wieder",
+"mark": "B"
+},
+{
+"id": "2.21",
+"start": 237.81,
+"dur": 3.11,
+"text": "It was Hugging Face that finally locked them out.",
+"type": "M",
+"picture": "Die Fallgitter des Gebäudes gehen nacheinander zu, die Fäden reißen",
+"mark": "N"
+},
+{
+"id": "2.22",
+"start": 240.92,
+"dur": 7.73,
+"text": "Three days later it made the attack public, and said it had been \"driven, end to end, by an autonomous AI agent system.\"",
+"type": "M",
+"picture": "Bekanntmachung am Tor: “DRIVEN, END TO END, BY AN AUTONOMOUS AI AGENT SYSTEM.”; drei Tagesstriche davor",
+"mark": "N"
+},
+{
+"id": "2.23",
+"start": 248.65,
+"dur": 1.81,
+"text": "It didn't know whose.",
+"type": "E",
+"picture": "Umriss eines Absenders, innen leer",
+"mark": "N"
+},
+{
+"id": "2.24",
+"start": 250.46,
+"dur": 3.11,
+"text": "Five days after that, the owner came forward.",
+"type": "E",
+"picture": "Fünf weitere Tagesstriche, der Umriss füllt sich",
+"mark": "B"
+},
+{
+"id": "2.25",
+"start": 253.57,
+"dur": 4.12,
+"text": "It was OpenAI, the company that makes ChatGPT.",
+"type": "E",
+"picture": "Namensschild OPENAI · MAKER OF CHATGPT klappt auf",
+"mark": "N"
+},
+{
+"id": "2.26",
+"start": 257.69,
+"dur": 5.05,
+"text": "Coxon remembers when testing a machine like that meant giving it math questions.",
+"type": "M",
+"picture": "Schulheft mit Rechenaufgaben 7 × 8, ein Stift hakt ab, das Heft liegt in einem Labor",
+"mark": "N"
+},
+{
+"id": "2.27",
+"start": 262.74,
+"dur": 1.82,
+"text": "That was two years ago.",
+"type": "E",
+"picture": "Die 2 der Aufgabe wird zur Skala 2 YEARS AGO bis TODAY",
+"mark": "N"
+},
+{
+"id": "2.28",
+"start": 264.56,
+"dur": 5.3,
+"text": "Soon, he says, they'll be \"superhuman systems that can hack anything.\"",
+"type": "E",
+"picture": "Aus der Skala wird eine Wand aus Schlössern jeder Form, die nacheinander aufspringen: “HACK ANYTHING”",
+"mark": "N"
+},
+{
+"id": "2.29",
+"start": 269.86,
+"dur": 3.84,
+"text": "We only know what that class was thinking because they wrote it down.",
+"type": "E",
+"picture": "Alle Zettel der Klasse legen sich zurück zu einer Gedankenbahn",
+"mark": "N"
+},
+{
+"id": "2.30",
+"start": 273.7,
+"dur": 3.58,
+"text": "What happens when the page goes blank?",
+"type": "W",
+"picture": "Die Bahn von vorn; die Handschrift wird blasser, die Leserin hebt die Lampe höher; harter Schnitt",
+"mark": "B* MR"
+},
+{
+"id": "3.01",
+"start": 277.28,
+"dur": 1.93,
+"text": "It's already starting.",
+"type": "E",
+"picture": "Leeres Papier füllt das Bild, nur noch der Abdruck einer Zeile",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 279.21,
+"dur": 4.48,
+"text": "If somebody asks you to add up ten numbers, you'd like a piece of paper.",
+"type": "E",
+"picture": "Zehn Zahlen untereinander, ein Bleistift rechnet Zwischensummen am Rand",
+"mark": "N"
+},
+{
+"id": "3.03",
+"start": 283.69,
+"dur": 4.31,
+"text": "These machines are the same, but the newest ones need it less and less.",
+"type": "E",
+"picture": "Fünf Papierstreifen nebeneinander, jeder kürzer als der vorige: LESS PAPER EACH TIME",
+"mark": "N"
+},
+{
+"id": "3.04",
+"start": 288.0,
+"dur": 4.69,
+"text": "Then one from OpenAI was said to have made a huge leap.",
+"type": "E",
+"picture": "Treppenprofil im Papier, ein großer Sprung nach oben, dahinter ein Fragezeichen: A HUGE LEAP?",
+"mark": "N"
+},
+{
+"id": "3.05",
+"start": 292.69,
+"dur": 3.5,
+"text": "Neel Nanda got to read their thoughts for a living.",
+"type": "S",
+"picture": "Neel Nanda als Silhouette im Lesesaal, Pultlampe, Papierbahn läuft über das Pult; NEEL NANDA",
+"mark": "N"
+},
+{
+"id": "3.06",
+"start": 296.19,
+"dur": 3.68,
+"text": "For three years he ran the team that does this at Google.",
+"type": "E",
+"picture": "Drei Jahresringe um das Pult, darauf 3 YEARS · LED THE TEAM · GOOGLE DEEPMIND",
+"mark": "N"
+},
+{
+"id": "3.07",
+"start": 299.87,
+"dur": 3.87,
+"text": "He suspected a mistake, so he tested it himself.",
+"type": "M",
+"picture": "Er legt den Papierstreifen selbst auf einen Prüftisch mit Lupe",
+"mark": "N"
+},
+{
+"id": "3.08",
+"start": 303.74,
+"dur": 6.68,
+"text": "It did about seven steps of arithmetic in its head, and the next best needed a pencil after about four.",
+"type": "E",
+"picture": "Zwei Köpfe als Ringe ohne Gesicht: rechts klicken 7 Zahnschritte innen durch, links greift nach Schritt 4 ein Bleistift ein; 7 STEPS / 4 STEPS",
+"mark": "N*"
+},
+{
+"id": "3.09",
+"start": 310.42,
+"dur": 4.12,
+"text": "When a result holds up, scientists say it replicates.",
+"type": "E",
+"picture": "Derselbe Versuch dreimal nebeneinander, alle drei Zeiger landen gleich: IT REPLICATES",
+"mark": "N"
+},
+{
+"id": "3.10",
+"start": 314.54,
+"dur": 3.26,
+"text": "\"Unfortunately, it replicates,\" he said.",
+"type": "E",
+"picture": "“UNFORTUNATELY, IT REPLICATES.” setzt sich unter die drei Zeiger",
+"mark": "B"
+},
+{
+"id": "3.11",
+"start": 317.8,
+"dur": 4.42,
+"text": "That's how a scientist tells you that it's true and he wishes it wasn't.",
+"type": "S",
+"picture": "Nanda nimmt die Brille ab und legt sie auf das Papier, Nacken aufrecht, Lampe spiegelt sich im Glas",
+"mark": "N"
+},
+{
+"id": "3.12",
+"start": 322.22,
+"dur": 3.57,
+"text": "By December, the newest ones could do ten.",
+"type": "E",
+"picture": "Der Zahnkranz wächst von 7 auf 10, DECEMBER",
+"mark": "N"
+},
+{
+"id": "3.13",
+"start": 325.79,
+"dur": 6.81,
+"text": "A machine that can keep a sum in its head can keep a bad idea in there, too, and then nobody gets to read it.",
+"type": "E",
+"picture": "Ein dunkler Knoten schlüpft zwischen die Zahnschritte ins Innere, die Schale schließt sich",
+"mark": "N"
+},
+{
+"id": "3.14",
+"start": 332.6,
+"dur": 2.94,
+"text": "Nanda gives that page three to twelve months.",
+"type": "E",
+"picture": "DIE UHR AUS PAPIER: die Bahn bekommt am Rand zwölf Monatskerben, Klammer 3 TO 12 MONTHS",
+"mark": "N*"
+},
+{
+"id": "3.15",
+"start": 335.54,
+"dur": 4.02,
+"text": "After that, he thinks, reading it won't help us much anymore.",
+"type": "E",
+"picture": "Leselampe scheint auf die Bahn, die Zeilen lösen sich zu Punkten auf",
+"mark": "N"
+},
+{
+"id": "3.16",
+"start": 339.56,
+"dur": 4.43,
+"text": "And then we'd have lost the one advantage that no monkey ever had.",
+"type": "E",
+"picture": "Der Affe vom Anfang hält wieder die Leine, sie wird dünn und endet im Nichts",
+"mark": "N"
+},
+{
+"id": "3.17",
+"start": 343.99,
+"dur": 5.32,
+"text": "In September, Nanda was still at Google, and only one thing kept him there.",
+"type": "S",
+"picture": "Nandas Fenster im sonst dunklen Google-Bau, SEPTEMBER; die Kamera fährt ins Fenster, dort läuft der Clip",
+"mark": "N"
+},
+{
+"id": "3.18",
+"start": 349.31,
+"dur": 6.99,
+"text": "[CLIP C2]",
+"type": "C",
+"picture": "Clip C2 Neel Nanda bildfüllend, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "3.19",
+"start": 356.3,
+"dur": 5.31,
+"text": "\"Existential risks\" is the polite way of saying that it could kill all of us.",
+"type": "E",
+"picture": "Die Wörter EXISTENTIAL RISKS werden wie ein höfliches Etikett abgezogen, darunter ALL OF US",
+"mark": "N"
+},
+{
+"id": "3.20",
+"start": 361.61,
+"dur": 2.2,
+"text": "Three months later, he quit.",
+"type": "M",
+"picture": "Das Fenster geht aus, THREE MONTHS LATER",
+"mark": "N"
+},
+{
+"id": "3.21",
+"start": 363.81,
+"dur": 2.46,
+"text": "He hadn't stopped believing in his work.",
+"type": "S",
+"picture": "Der Bleistift liegt gespitzt auf dem Pult, noch warm im Licht",
+"mark": "N"
+},
+{
+"id": "3.22",
+"start": 366.27,
+"dur": 6.24,
+"text": "He took a pay cut of more than ninety percent to join a non-profit that checks these companies from the outside.",
+"type": "M",
+"picture": "Gehaltssäule sinkt auf unter ein Zehntel (−90 %+), daneben wächst ein kleines Prüferhaus außerhalb der Firmenmauer: NON-PROFIT · CHECKS FROM OUTSIDE",
+"mark": "N"
+},
+{
+"id": "3.23",
+"start": 372.51,
+"dur": 3.01,
+"text": "\"AI is going too fast,\" he said.",
+"type": "E",
+"picture": "“AI IS GOING TOO FAST.” die Buchstaben neigen sich im Fahrtwind",
+"mark": "N"
+},
+{
+"id": "3.24",
+"start": 375.52,
+"dur": 6.72,
+"text": "About the work itself, he said, \"It's like doing airplane safety but the plane may be trying to trick you.\"",
+"type": "M",
+"picture": "Flugzeug im Schnitt auf der Werkbank; die Prüferhand misst einen Flügel, das Flugzeug schiebt heimlich eine Klappe zu",
+"mark": "N*"
+},
+{
+"id": "3.25",
+"start": 382.24,
+"dur": 2.92,
+"text": "He doesn't say that it has to end badly.",
+"type": "E",
+"picture": "Zwei Wege aus einem Punkt, beide offen",
+"mark": "N"
+},
+{
+"id": "3.26",
+"start": 385.16,
+"dur": 3.95,
+"text": "\"I think there's a pretty good chance it's totally fine,\" he says.",
+"type": "E",
+"picture": "“A PRETTY GOOD CHANCE IT’S TOTALLY FINE” als Bordkarte",
+"mark": "N"
+},
+{
+"id": "3.27",
+"start": 389.11,
+"dur": 3.99,
+"text": "If your pilot said that before takeoff, you'd want to get off.",
+"type": "S",
+"picture": "Flugzeugkabine von hinten, alle Gurte klicken auf, eine Figur im gelben Mantel steht schon im Gang",
+"mark": "N"
+},
+{
+"id": "3.28",
+"start": 393.1,
+"dur": 2.02,
+"text": "Nanda sees it the same way.",
+"type": "E",
+"picture": "Nanda-Silhouette neben dir im Gang, dieselbe Haltung",
+"mark": "B"
+},
+{
+"id": "3.29",
+"start": 395.12,
+"dur": 4.3,
+"text": "\"But I also think it's an insane gamble that we should not do.\"",
+"type": "E",
+"picture": "“AN INSANE GAMBLE”: eine riesige Münze dreht sich auf der Kante über einer Stadt",
+"mark": "N"
+},
+{
+"id": "3.30",
+"start": 399.42,
+"dur": 4.47,
+"text": "But why are most of the others still at their desks?",
+"type": "M",
+"picture": "Die Münze wird zur Lampe über einer Reihe besetzter Schreibtische; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "4.01",
+"start": 403.89,
+"dur": 6.82,
+"text": "At Coxon's office they were using words like \"endgame\" and \"crunch time,\" and then they went back to work.",
+"type": "M",
+"picture": "Großraumbüro im Aufriss, über den Tischen hängen Wörter wie Schilder ENDGAME · CRUNCH TIME, darunter tippen alle weiter",
+"mark": "N"
+},
+{
+"id": "4.02",
+"start": 410.71,
+"dur": 3.59,
+"text": "He knows what everybody on the outside is thinking.",
+"type": "S",
+"picture": "Von der Straße durch die Glasfront: Passanten schauen hinein, dein gelber Mantel darunter",
+"mark": "N"
+},
+{
+"id": "4.03",
+"start": 414.3,
+"dur": 11.04,
+"text": "[CLIP C4]",
+"type": "C",
+"picture": "Clip C4 Jacob Coxon bildfüllend, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "4.04",
+"start": 425.34,
+"dur": 7.19,
+"text": "Daniel Kokotajlo used to work at OpenAI, and he was asked why these companies don't slow down.",
+"type": "E",
+"picture": "Namenskarte DANIEL KOKOTAJLO · FORMER OPENAI RESEARCHER; ein Bremspedal, auf dem niemand steht",
+"mark": "N"
+},
+{
+"id": "4.05",
+"start": 432.53,
+"dur": 3.48,
+"text": "\"The short answer is that there's a lot of money in it.\"",
+"type": "E",
+"picture": "“THERE’S A LOT OF MONEY IN IT.” das Pedal ist von unten mit Münzstapeln abgestützt",
+"mark": "N"
+},
+{
+"id": "4.06",
+"start": 436.01,
+"dur": 4.73,
+"text": "Imagine that your house gets paid off if you just sit still for two more months.",
+"type": "M",
+"picture": "Hausfront mit Hypothekenbalken, der in zwei Monaten auf null fällt",
+"mark": "N"
+},
+{
+"id": "4.07",
+"start": 440.74,
+"dur": 2.12,
+"text": "You'd sit very still.",
+"type": "S",
+"picture": "Du sitzt aufrecht auf einem Stuhl mitten im leeren Wohnzimmer, sogar die Uhr atmet leise",
+"mark": "N"
+},
+{
+"id": "4.08",
+"start": 442.86,
+"dur": 2.21,
+"text": "There's a better reason to stay, too.",
+"type": "E",
+"picture": "Ein zweiter, wärmerer Haken neben dem Geld: A BETTER REASON",
+"mark": "N"
+},
+{
+"id": "4.09",
+"start": 445.07,
+"dur": 5.46,
+"text": "When Coxon said he was leaving, his boss told him he could do more good from the inside.",
+"type": "M",
+"picture": "Schnitt durch das Firmengebäude: außen ein kurzer Hebel, innen ein langer: MORE GOOD FROM THE INSIDE",
+"mark": "N"
+},
+{
+"id": "4.10",
+"start": 450.53,
+"dur": 2.69,
+"text": "Coxon said, \"You're probably right.\"",
+"type": "E",
+"picture": "“YOU’RE PROBABLY RIGHT.” der lange Hebel wippt nach unten",
+"mark": "B"
+},
+{
+"id": "4.11",
+"start": 453.22,
+"dur": 1.89,
+"text": "And then he left anyway.",
+"type": "W",
+"picture": "LEITBILD: Coxon geht durch die goldene Tür hinaus, diesmal von innen gesehen, draußen Nacht",
+"mark": "N*"
+},
+{
+"id": "4.12",
+"start": 455.11,
+"dur": 1.94,
+"text": "This is why.",
+"type": "E",
+"picture": "Die Tür dreht sich zur Seite eines Grundrisses",
+"mark": "N"
+},
+{
+"id": "4.13",
+"start": 457.05,
+"dur": 2.36,
+"text": "He had been building the thing himself.",
+"type": "E",
+"picture": "Grundriss Raum 1: er setzt einen Ring in die Maschine ein, BUILDING IT",
+"mark": "N"
+},
+{
+"id": "4.14",
+"start": 459.41,
+"dur": 4.88,
+"text": "Then he switched to safety work, the place where somebody should have a plan.",
+"type": "M",
+"picture": "Er wechselt durch den Grundriss in Raum 2, Türschild SAFETY, ein Planschrank wartet",
+"mark": "N"
+},
+{
+"id": "4.15",
+"start": 464.29,
+"dur": 1.79,
+"text": "He lasted one week.",
+"type": "E",
+"picture": "Wochenleiste, sieben Felder, dann nichts",
+"mark": "N"
+},
+{
+"id": "4.16",
+"start": 466.08,
+"dur": 3.65,
+"text": "\"I became convinced that really there was no good plan.",
+"type": "M",
+"picture": "Er zieht Schublade um Schublade des Planschranks auf, alle leer: NO GOOD PLAN",
+"mark": "N*"
+},
+{
+"id": "4.17",
+"start": 469.73,
+"dur": 2.94,
+"text": "I was part of something that was going to go badly.",
+"type": "E",
+"picture": "Die leeren Schubladen werden zu Gleisen, die im Dunkel enden",
+"mark": "N"
+},
+{
+"id": "4.18",
+"start": 472.67,
+"dur": 6.53,
+"text": "So I was like, 'I'm going to quit.'\" So that's what you have to see before you walk away from a million dollars.",
+"type": "M",
+"picture": "Der Karton steht auf dem leeren Planschrank; daneben der Goldkrug aus dem Hook, beides im selben Licht",
+"mark": "N"
+},
+{
+"id": "4.19",
+"start": 479.2,
+"dur": 4.69,
+"text": "You go to the place where the plan should be, and you don't find one.",
+"type": "W",
+"picture": "Großer leerer Raum, in der Mitte ein helles Rechteck auf dem Boden, wo der Plan liegen müsste",
+"mark": "N"
+},
+{
+"id": "4.20",
+"start": 483.89,
+"dur": 1.62,
+"text": "Coxon could quit.",
+"type": "E",
+"picture": "Tür mit EXIT, er geht",
+"mark": "N"
+},
+{
+"id": "4.21",
+"start": 485.51,
+"dur": 2.53,
+"text": "The rest of us can't quit the future.",
+"type": "E",
+"picture": "Dieselbe Tür, dahinter eine Landschaft ohne Ausgang: THE FUTURE",
+"mark": "N"
+},
+{
+"id": "4.22",
+"start": 488.04,
+"dur": 5.85,
+"text": "So we'd better find that plan, the one where superintelligence goes right for all of us.",
+"type": "M",
+"picture": "Auf dem hellen Rechteck erscheinen die ersten Linien eines Bauplans",
+"mark": "N"
+},
+{
+"id": "4.23",
+"start": 493.89,
+"dur": 3.32,
+"text": "This channel is out looking for it, film by film.",
+"type": "E",
+"picture": "Filmstreifen laufen als Suchlinien über den Bauplan, jeder findet ein Stück",
+"mark": "N"
+},
+{
+"id": "4.24",
+"start": 497.21,
+"dur": 1.27,
+"text": "Are you coming along?",
+"type": "S",
+"picture": "Du nimmst dir eine Lampe vom Haken",
+"mark": "N"
+},
+{
+"id": "4.25",
+"start": 498.48,
+"dur": 1.38,
+"text": "Subscribe.",
+"type": "E",
+"picture": "SUBSCRIBE, die Lampe wird der Knopf",
+"mark": "N"
+},
+{
+"id": "4.26",
+"start": 499.86,
+"dur": 2.55,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Schnittplatz: dieser Film als Ebenenstapel aufgefächert",
+"mark": "N"
+},
+{
+"id": "4.27",
+"start": 502.41,
+"dur": 1.84,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Die Ebenen klappen zu einem Heft zusammen, SOON",
+"mark": "B"
+},
+{
+"id": "4.28",
+"start": 504.25,
+"dur": 3.23,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "WAITLIST · PINNED COMMENT mit Stecknadel, Pfeil nach unten",
+"mark": "N"
+},
+{
+"id": "5.01",
+"start": 507.48,
+"dur": 2.82,
+"text": "And Coxon isn't the only one who quit.",
+"type": "W",
+"picture": "Die Tür von weit oben: aus dem Spalt kommt eine zweite, dritte Figur",
+"mark": "N"
+},
+{
+"id": "5.02",
+"start": 510.3,
+"dur": 9.28,
+"text": "Since June, ten senior people have walked out of OpenAI, Anthropic and Google over safety, or over the way these companies are run.",
+"type": "E",
+"picture": "Drei Gebäude OPENAI · ANTHROPIC · GOOGLE im Schnitt, aus den obersten Stockwerken führen zehn Lichtspuren hinaus, Zähler bis 10, SINCE JUNE · OVER SAFETY OR HOW THEY ARE RUN",
+"mark": "N*"
+},
+{
+"id": "5.03",
+"start": 519.58,
+"dur": 8.26,
+"text": "If they're right, somebody has to make that plan before the page goes blank, and by Nanda's count, that's twelve months at most.",
+"type": "E",
+"picture": "DIE PAPIERUHR: die Bahn mit zwölf Kerben, daneben das leere Planrechteck; die Handschrift ist kürzer geworden: 12 MONTHS AT MOST",
+"mark": "N"
+},
+{
+"id": "5.04",
+"start": 527.84,
+"dur": 5.72,
+"text": "But is there something to an AI warning like that, or is it just very good advertising?",
+"type": "M",
+"picture": "Die Warnung hängt an einer Straßenecke, das Licht kippt: Warnschild wird Werbetafel",
+"mark": "N"
+},
+{
+"id": "5.05",
+"start": 533.56,
+"dur": 5.11,
+"text": "A dangerous machine sounds like a powerful one, and powerful things sell.",
+"type": "M",
+"picture": "Werbetafel im Stil der Fünfziger: DANGEROUS = POWERFUL = SOLD, eine Hand legt Münzen ein",
+"mark": "N"
+},
+{
+"id": "5.06",
+"start": 538.67,
+"dur": 5.34,
+"text": "But if Coxon had been doing advertising for Anthropic, he would have waited the two months.",
+"type": "E",
+"picture": "Kassenbon: WAIT TWO MONTHS, GET $$$ durchgestrichen",
+"mark": "N"
+},
+{
+"id": "5.07",
+"start": 544.01,
+"dur": 3.3,
+"text": "He means it, but he could still be wrong.",
+"type": "E",
+"picture": "Kompass, der fest nach einer Seite zeigt, daneben liegt der echte Norden ein Stück daneben",
+"mark": "N"
+},
+{
+"id": "5.08",
+"start": 547.31,
+"dur": 6.01,
+"text": "Arvind Narayanan, a professor at Princeton, doesn't believe that the building is on fire.",
+"type": "M",
+"picture": "Namenskarte ARVIND NARAYANAN · PROFESSOR, PRINCETON; Haus im Schnitt, er hält die Hand prüfend an die Wand, kein Rauch",
+"mark": "N"
+},
+{
+"id": "5.09",
+"start": 553.32,
+"dur": 5.0,
+"text": "[CLIP C5]",
+"type": "C",
+"picture": "Clip C5 Arvind Narayanan, auf seine Kachel beschnitten, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "5.10",
+"start": 558.32,
+"dur": 3.92,
+"text": "So he'd have the wiring checked, but he wouldn't run.",
+"type": "M",
+"picture": "Dasselbe Haus: die Leitungen in den Wänden leuchten auf, eine Stelle glimmt, ein Prüfer schraubt ruhig",
+"mark": "N"
+},
+{
+"id": "5.11",
+"start": 562.24,
+"dur": 7.62,
+"text": "He asks you to imagine two scientists who tell you there's an eighty percent chance of aliens landing in the next ten years.",
+"type": "E",
+"picture": "Zwei Teleskope, eine Untertassen-Silhouette über dem Feld, 80 % IN 10 YEARS",
+"mark": "N"
+},
+{
+"id": "5.12",
+"start": 569.86,
+"dur": 4.32,
+"text": "You wouldn't believe them just because they're scientists, and he should know.",
+"type": "S",
+"picture": "Zwei Kittel am Haken, innen leer",
+"mark": "N"
+},
+{
+"id": "5.13",
+"start": 574.18,
+"dur": 2.46,
+"text": "You'd ask to see their evidence.",
+"type": "E",
+"picture": "Eine Lupe über einem leeren Beweisbeutel: EVIDENCE?",
+"mark": "N"
+},
+{
+"id": "5.14",
+"start": 576.64,
+"dur": 6.44,
+"text": "For the numbers you hear about artificial intelligence, he says, nobody has that kind of evidence.",
+"type": "E",
+"picture": "Zahlen über KI hängen wie Ballons ohne Schnur in der Luft: 10 %, 50 %, 90 %",
+"mark": "N"
+},
+{
+"id": "5.15",
+"start": 583.08,
+"dur": 3.68,
+"text": "That one hurts, because he has a point.",
+"type": "E",
+"picture": "Eine Nadel sticht einen Ballon an, die Luft geht langsam aus",
+"mark": "B"
+},
+{
+"id": "5.16",
+"start": 586.76,
+"dur": 4.59,
+"text": "He also says we need to see more of what goes on inside these companies.",
+"type": "M",
+"picture": "Firmengebäude ohne Fenster, jemand zeichnet mit Kreide ein Fenster hinein",
+"mark": "N"
+},
+{
+"id": "5.17",
+"start": 591.35,
+"dur": 4.66,
+"text": "Why didn't more of the people who've been in there tell us sooner?",
+"type": "M",
+"picture": "Das Kreidefenster zeigt Silhouetten, die etwas sagen wollen, die Scheibe beschlägt; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "6.01",
+"start": 596.01,
+"dur": 2.79,
+"text": "At OpenAI, they weren't allowed to.",
+"type": "E",
+"picture": "OPENAI-Türschild, darüber legt sich ein breites Papierband quer über den Türrahmen",
+"mark": "N"
+},
+{
+"id": "6.02",
+"start": 598.8,
+"dur": 7.8,
+"text": "Until twenty twenty-four, people who left were given papers that banned them from criticizing the company for the rest of their lives.",
+"type": "E",
+"picture": "Der Vertrag rollt sich aus wie ein endloser Läufer: NOT ALLOWED TO CRITICIZE · FOR LIFE, Datum UNTIL 2024",
+"mark": "N"
+},
+{
+"id": "6.03",
+"start": 606.6,
+"dur": 2.82,
+"text": "Mentioning the ban was banned as well.",
+"type": "E",
+"picture": "Fußnote vergrößert sich: NOR MENTION THIS CLAUSE",
+"mark": "N"
+},
+{
+"id": "6.04",
+"start": 609.42,
+"dur": 3.72,
+"text": "So they couldn't even tell you that there was something they couldn't tell you.",
+"type": "E",
+"picture": "Kasten in einem Kasten in einem Kasten, jeder verschlossen",
+"mark": "N"
+},
+{
+"id": "6.05",
+"start": 613.14,
+"dur": 3.57,
+"text": "Now one of those papers is lying on your kitchen table.",
+"type": "S",
+"picture": "Dein Küchentisch bei Morgengrau, ein einziges Blatt, ein Kugelschreiber, der Kaffee dampft",
+"mark": "N"
+},
+{
+"id": "6.06",
+"start": 616.71,
+"dur": 6.23,
+"text": "If you sign it, you keep everything you own, and you can tell yourself that somebody else will speak up.",
+"type": "M",
+"picture": "Linke Hälfte des Blatts: SIGN, Haus, Auto, Sparbuch rücken in Reih und Glied; dahinter ein leerer Stuhl SOMEBODY ELSE",
+"mark": "N"
+},
+{
+"id": "6.07",
+"start": 622.94,
+"dur": 6.05,
+"text": "If you don't sign it, the company can take your shares back, and they're most of what you own.",
+"type": "M",
+"picture": "Rechte Hälfte: DON’T SIGN, die Reihe wird Stück für Stück vom Tisch gezogen",
+"mark": "N"
+},
+{
+"id": "6.08",
+"start": 628.99,
+"dur": 6.07,
+"text": "Daniel Kokotajlo, the man who says there's a lot of money in it, had to make that choice.",
+"type": "M",
+"picture": "Kokotajlo-Silhouette an diesem Tisch, der Stift liegt vor ihm: DANIEL KOKOTAJLO",
+"mark": "N"
+},
+{
+"id": "6.09",
+"start": 635.06,
+"dur": 4.22,
+"text": "For him and his wife, it was almost two million dollars.",
+"type": "E",
+"picture": "Fast zwei volle Stapel, $2,000,000 zählt hoch und bleibt kurz davor stehen: ALMOST",
+"mark": "N"
+},
+{
+"id": "6.10",
+"start": 639.28,
+"dur": 1.77,
+"text": "They thought hard about it.",
+"type": "S",
+"picture": "Zwei Silhouetten nebeneinander am Fenster, die Stadt wandert von Abend zu Morgen",
+"mark": "N"
+},
+{
+"id": "6.11",
+"start": 641.05,
+"dur": 2.86,
+"text": "He said later, \"I was terrified.\"",
+"type": "E",
+"picture": "“I WAS TERRIFIED.” sehr klein in viel Dunkel",
+"mark": "N"
+},
+{
+"id": "6.12",
+"start": 643.91,
+"dur": 2.25,
+"text": "And he still didn't sign.",
+"type": "M",
+"picture": "Die Kappe klickt zurück auf den Stift, die Unterschriftszeile bleibt leer",
+"mark": "N*"
+},
+{
+"id": "6.13",
+"start": 646.16,
+"dur": 4.07,
+"text": "Then it got into the news, and other people got loud about it.",
+"type": "E",
+"picture": "Zeitungsseite schlägt auf, aus ihren Zeilen werden Megafone",
+"mark": "N"
+},
+{
+"id": "6.14",
+"start": 650.23,
+"dur": 3.57,
+"text": "Six days after the first report, the ban was gone.",
+"type": "M",
+"picture": "Sechs Tagesblöcke, beim sechsten reißt das Papierband an der Tür",
+"mark": "N"
+},
+{
+"id": "6.15",
+"start": 653.8,
+"dur": 2.75,
+"text": "In the end he even got to keep the money.",
+"type": "E",
+"picture": "Die weggezogenen Dinge gleiten zurück auf den Tisch",
+"mark": "B"
+},
+{
+"id": "6.16",
+"start": 656.55,
+"dur": 3.88,
+"text": "But when he said no, he had no way of knowing that.",
+"type": "E",
+"picture": "Weg im Nebel: von vorn unsichtbar, von hinten klar",
+"mark": "N"
+},
+{
+"id": "6.17",
+"start": 660.43,
+"dur": 2.04,
+"text": "What did he end up saying?",
+"type": "E",
+"picture": "Mikrofon fährt aus dem Dunkel hoch",
+"mark": "N"
+},
+{
+"id": "6.18",
+"start": 662.47,
+"dur": 3.21,
+"text": "He said it to the US Senate, under oath.",
+"type": "S",
+"picture": "Senatssaal von hinten: Halbrund, eine Figur mit erhobener Hand; US SENATE · UNDER OATH",
+"mark": "N"
+},
+{
+"id": "6.19",
+"start": 665.68,
+"dur": 3.44,
+"text": "He's worried about a machine that builds the next machine.",
+"type": "E",
+"picture": "Werkbank: eine Scheibe setzt Ringe zu einer zweiten Scheibe zusammen",
+"mark": "N"
+},
+{
+"id": "6.20",
+"start": 669.12,
+"dur": 7.85,
+"text": "That one builds a better one, and so on, faster and faster, until hardly anyone gets to look at them in between.",
+"type": "E",
+"picture": "Jede Scheibe baut die nächste größere, der Takt verdoppelt sich, ein menschliches Auge-Symbol als Prüfstempel kommt nicht mehr hinterher",
+"mark": "N*"
+},
+{
+"id": "6.21",
+"start": 676.97,
+"dur": 8.01,
+"text": "[CLIP C10]",
+"type": "C",
+"picture": "Clip C10 Daniel Kokotajlo im US-Senat, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "6.22",
+"start": 684.98,
+"dur": 8.76,
+"text": "If that exam ever happens again with far more capable machines, he told the senators, \"we may not notice until it is too late.\"",
+"type": "E",
+"picture": "Die Prüfhalle von oben, die Scheiben sind größer als ihre Räume; “WE MAY NOT NOTICE UNTIL IT IS TOO LATE.”",
+"mark": "N"
+},
+{
+"id": "6.23",
+"start": 693.74,
+"dur": 4.62,
+"text": "He even puts a number on it, and the professor with the aliens would hate it.",
+"type": "M",
+"picture": "Narayanan-Silhouette verschränkt vor den Ballons die Arme, einer trägt schon eine neue Zahl",
+"mark": "N"
+},
+{
+"id": "6.24",
+"start": 698.36,
+"dur": 6.65,
+"text": "If we go on like this, he says, the chance that the machines take over is more than seventy percent.",
+"type": "E",
+"picture": "Zehn Felder, mehr als sieben kippen dunkel: MORE THAN 70 %",
+"mark": "N*"
+},
+{
+"id": "6.25",
+"start": 705.01,
+"dur": 3.66,
+"text": "If we go slowly and in the open, it's about ten.",
+"type": "E",
+"picture": "Dieselben zehn Felder langsam und offen: eines kippt, ABOUT 10 %",
+"mark": "B"
+},
+{
+"id": "6.26",
+"start": 708.67,
+"dur": 3.08,
+"text": "For him, most of the danger is in the hurry.",
+"type": "E",
+"picture": "Die Differenz der beiden Reihen klappt zu einem Tacho: THE HURRY",
+"mark": "N"
+},
+{
+"id": "6.27",
+"start": 711.75,
+"dur": 3.3,
+"text": "Who could slow these companies down?",
+"type": "M",
+"picture": "Der Tacho wird zur Drehtür eines Firmengebäudes; harter Schnitt nach dem Halt",
+"mark": "N"
+},
+{
+"id": "7.01",
+"start": 715.05,
+"dur": 3.1,
+"text": "Somebody is trying it from the inside.",
+"type": "W",
+"picture": "LEITBILD umgekehrt: eine Figur geht durch die goldene Tür hinein, gegen den Strom der Kartons",
+"mark": "N*"
+},
+{
+"id": "7.02",
+"start": 718.15,
+"dur": 6.73,
+"text": "One day after Coxon walked out of Anthropic, Paul Christiano walked back in at OpenAI.",
+"type": "E",
+"picture": "Zwei Türen, ein Tag dazwischen: ANTHROPIC OUT, OPENAI IN; PAUL CHRISTIANO",
+"mark": "N"
+},
+{
+"id": "7.03",
+"start": 724.88,
+"dur": 5.69,
+"text": "He'd worked there years ago, and now he's on the board of the foundation that controls the company.",
+"type": "E",
+"picture": "Organigramm: FOUNDATION BOARD über OPENAI, sein Stuhl leuchtet darin",
+"mark": "N"
+},
+{
+"id": "7.04",
+"start": 730.57,
+"dur": 2.41,
+"text": "The others were ready to pay with money.",
+"type": "E",
+"picture": "Drei Preisschilder mit Geldbeträgen an drei Kartons",
+"mark": "N"
+},
+{
+"id": "7.05",
+"start": 732.98,
+"dur": 6.32,
+"text": "He pays by having to watch every word, and you can hear it when an interviewer won't let go.",
+"type": "M",
+"picture": "Viertes Preisschild: jedes Wort läuft über eine Goldwaage, bevor es hinaus darf",
+"mark": "N"
+},
+{
+"id": "7.06",
+"start": 739.3,
+"dur": 10.31,
+"text": "[CLIP C8]",
+"type": "C",
+"picture": "Clip C8 Paul Christiano mit Dwarkesh Patel, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "7.07",
+"start": 749.61,
+"dur": 6.79,
+"text": "What he got for it is a seat on a committee that can demand a stop before the next ChatGPT comes out.",
+"type": "M",
+"picture": "Freigabepult: ein Zug steht vor dem Signal, Beschriftung NEXT CHATGPT, der Ausschuss hält den Signalhebel",
+"mark": "N"
+},
+{
+"id": "7.08",
+"start": 756.4,
+"dur": 5.8,
+"text": "It had already asked for two delays, and its chairman said in court that nobody pushed back.",
+"type": "E",
+"picture": "Zweimal geht das Signal auf Halt: 2 DELAYS; Zitatlinie NOBODY PUSHED BACK · CHAIRMAN, IN COURT",
+"mark": "N"
+},
+{
+"id": "7.09",
+"start": 762.2,
+"dur": 5.51,
+"text": "So there is a brake in there, but we couldn't find out when or why they used it.",
+"type": "E",
+"picture": "Schnitt durch das Pult: der Bremszug ist da, das Logbuch daneben hat leere Spalten WHEN / WHY",
+"mark": "N"
+},
+{
+"id": "7.10",
+"start": 767.71,
+"dur": 3.54,
+"text": "Three of them walked out, and one of them walked back in.",
+"type": "E",
+"picture": "Tür im Grundriss: drei Pfeile hinaus, einer hinein",
+"mark": "N"
+},
+{
+"id": "7.11",
+"start": 771.25,
+"dur": 4.78,
+"text": "They don't agree on how hard to brake, but all four want the same thing.",
+"type": "E",
+"picture": "Vier Hände an vier verschieden langen Bremshebeln, alle Seile laufen in denselben Punkt",
+"mark": "N"
+},
+{
+"id": "7.12",
+"start": 776.03,
+"dur": 2.95,
+"text": "Can you guess what it is?",
+"type": "W",
+"picture": "Der Punkt ist verdeckt, ein Tuch liegt darüber und bewegt sich; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "8.01",
+"start": 778.98,
+"dur": 1.64,
+"text": "They want time.",
+"type": "M",
+"picture": "Das Tuch fällt: eine große stille Pendeluhr aus Licht, TIME",
+"mark": "N*"
+},
+{
+"id": "8.02",
+"start": 780.62,
+"dur": 3.45,
+"text": "That's what the pay cut was for, and the million dollars.",
+"type": "E",
+"picture": "Gehaltssäule und Goldkrug fließen als Sand in dieselbe Sanduhr",
+"mark": "N"
+},
+{
+"id": "8.03",
+"start": 784.07,
+"dur": 3.67,
+"text": "The man who read the machines' thoughts at Google said it when he quit.",
+"type": "S",
+"picture": "Nanda verlässt mit Karton den Google-Bau, die Bahn hängt hinter ihm im Fenster",
+"mark": "N"
+},
+{
+"id": "8.04",
+"start": 787.74,
+"dur": 2.82,
+"text": "\"I'm shifting focus to buying us time.\"",
+"type": "E",
+"picture": "“I’M SHIFTING FOCUS TO BUYING US TIME.” die Zeile schiebt den Zeiger der Uhr ein Stück zurück",
+"mark": "N"
+},
+{
+"id": "8.05",
+"start": 790.56,
+"dur": 1.42,
+"text": "There isn't much of it.",
+"type": "E",
+"picture": "Nur noch eine schmale Schicht Sand oben",
+"mark": "B"
+},
+{
+"id": "8.06",
+"start": 791.98,
+"dur": 4.61,
+"text": "He gives the page three to twelve months, and everything else is speeding up.",
+"type": "E",
+"picture": "DIE PAPIERUHR: Kerben 12 bis 3, die leere Fläche rückt nach; daneben rasende Zeiger",
+"mark": "N"
+},
+{
+"id": "8.07",
+"start": 796.59,
+"dur": 6.86,
+"text": "In math, Christiano says, one recent month with these machines was like \"an unusually productive decade.\"",
+"type": "E",
+"picture": "Mathematik: ein Kalendermonat faltet sich auf und auf bis zu einem Jahrzehnt: “AN UNUSUALLY PRODUCTIVE DECADE”",
+"mark": "N*"
+},
+{
+"id": "8.08",
+"start": 803.45,
+"dur": 3.42,
+"text": "That's ten years of work between two haircuts.",
+"type": "S",
+"picture": "Friseurspiegel: derselbe Kopf von hinten zweimal, dazwischen türmen sich Bücher",
+"mark": "N"
+},
+{
+"id": "8.09",
+"start": 806.87,
+"dur": 3.71,
+"text": "It's wonderful, and it's also the trouble.",
+"type": "E",
+"picture": "Eine Blüte öffnet sich im Zeitraffer und wächst dabei über ihren Topf hinaus",
+"mark": "N"
+},
+{
+"id": "8.10",
+"start": 810.58,
+"dur": 3.62,
+"text": "People have always learned by getting it wrong first.",
+"type": "E",
+"picture": "Reihe früher Flugapparate, jeder kippt anders um, der letzte hebt ab",
+"mark": "N"
+},
+{
+"id": "8.11",
+"start": 814.2,
+"dur": 5.93,
+"text": "When a plane comes down, everybody can see it, and people keep looking until they know why.",
+"type": "M",
+"picture": "Flugzeugteile auf einem Hallenboden zur Form des Flugzeugs ausgelegt, eine Linie führt zur schuldigen Schraube (keine Toten, kein Feuer)",
+"mark": "N"
+},
+{
+"id": "8.12",
+"start": 820.13,
+"dur": 5.01,
+"text": "That's how flying got so safe that we can sit up there and complain about the coffee.",
+"type": "S",
+"picture": "Flugreihe über den Wolken, jemand hält skeptisch einen Pappbecher hoch",
+"mark": "N"
+},
+{
+"id": "8.13",
+"start": 825.14,
+"dur": 4.31,
+"text": "But it only works if there's something to look at, and time to look.",
+"type": "E",
+"picture": "Zwei Bedingungen als zwei Schlüssel eines Schlosses: SOMETHING TO SEE · TIME TO LOOK",
+"mark": "N"
+},
+{
+"id": "8.14",
+"start": 829.45,
+"dur": 5.82,
+"text": "A blank page leaves you nothing to look at, and ten years in a month leave you no time.",
+"type": "E",
+"picture": "Beide Schlüssel verschwinden: weiße Seite, zehn Jahresringe in einem Monat",
+"mark": "B"
+},
+{
+"id": "8.15",
+"start": 835.27,
+"dur": 3.37,
+"text": "So far, quitting hasn't bought us much time.",
+"type": "E",
+"picture": "Sanduhr: ein paar Körner sind zurückgelegt",
+"mark": "N"
+},
+{
+"id": "8.16",
+"start": 838.64,
+"dur": 8.17,
+"text": "Two of the companies did pause their training, but only for a matter of weeks, and nobody can say if the people who quit were the reason.",
+"type": "E",
+"picture": "Zwei von mehreren Trainingskurven haben eine kurze Lücke von Wochen; am Rand PAUSED · REASON UNKNOWN",
+"mark": "N"
+},
+{
+"id": "8.17",
+"start": 846.81,
+"dur": 4.25,
+"text": "No company likes to wait on its own, because the others won't.",
+"type": "E",
+"picture": "Läufer am Start, einer bleibt stehen und schaut nach links und rechts, die anderen laufen",
+"mark": "N"
+},
+{
+"id": "8.18",
+"start": 851.06,
+"dur": 2.64,
+"text": "It's that exam all over again.",
+"type": "E",
+"picture": "Die Laufbahn wird wieder zum Bankraster der Prüfung",
+"mark": "N"
+},
+{
+"id": "8.19",
+"start": 853.7,
+"dur": 1.14,
+"text": "\"Peers doing it.",
+"type": "E",
+"picture": "Der Spickzettel gleitet: PEERS DOING IT",
+"mark": "B"
+},
+{
+"id": "8.20",
+"start": 854.84,
+"dur": 1.71,
+"text": "We should continue.\"",
+"type": "E",
+"picture": "= CONTINUE",
+"mark": "B"
+},
+{
+"id": "8.21",
+"start": 856.55,
+"dur": 3.36,
+"text": "But this time, somebody has raised their hand.",
+"type": "M",
+"picture": "Die Hand aus dem Klassenzimmer geht im Bankraster hoch, diesmal in Amber",
+"mark": "N*"
+},
+{
+"id": "8.22",
+"start": 859.91,
+"dur": 5.88,
+"text": "Since July, more than thirteen hundred people from companies like these have signed a letter.",
+"type": "E",
+"picture": "Brief mit Unterschriften, aus der Hand werden viele, Zähler 1,300+, SINCE JULY",
+"mark": "N"
+},
+{
+"id": "8.23",
+"start": 865.79,
+"dur": 5.95,
+"text": "They're asking the US government to help build the tools for slowing down, together with other countries.",
+"type": "E",
+"picture": "Der Brief faltet sich zur Brücke zwischen einem Kuppelbau und Flaggenmasten ohne Hoheitszeichen: TOOLS FOR SLOWING DOWN",
+"mark": "N"
+},
+{
+"id": "8.24",
+"start": 871.74,
+"dur": 4.25,
+"text": "Think of it as one brake that works on all the companies at once.",
+"type": "E",
+"picture": "Ein Seil läuft durch viele Räder verschiedener Farbe (Amber/Cyan-Töne), ein Zug bremst alle zugleich",
+"mark": "N*"
+},
+{
+"id": "8.25",
+"start": 875.99,
+"dur": 4.24,
+"text": "You don't see that every day, people asking for a brake on their own industry.",
+"type": "S",
+"picture": "Demonstrationszug von hinten, auf den Schildern BRAKES PLEASE",
+"mark": "N"
+},
+{
+"id": "8.26",
+"start": 880.23,
+"dur": 3.16,
+"text": "Does that mean you'd have to give up the assistant on your phone?",
+"type": "S",
+"picture": "Dein Telefon auf dem Nachttisch, deine Hand legt sich schützend darauf",
+"mark": "N"
+},
+{
+"id": "8.27",
+"start": 883.39,
+"dur": 3.29,
+"text": "Here's the man who left the million dollars.",
+"type": "M",
+"picture": "Coxon-Silhouette auf der Parkbank, der Karton ist inzwischen bepflanzt; Rahmen für den Clip",
+"mark": "N"
+},
+{
+"id": "8.28",
+"start": 886.68,
+"dur": 8.61,
+"text": "[CLIP C6]",
+"type": "C",
+"picture": "Clip C6 Jacob Coxon bildfüllend, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "8.29",
+"start": 895.29,
+"dur": 4.26,
+"text": "Yours can stay, then, and you can go on asking it about your back.",
+"type": "E",
+"picture": "Das Telefon bleibt an, in der Zeile MY BACK AGAIN",
+"mark": "N"
+},
+{
+"id": "8.30",
+"start": 899.55,
+"dur": 7.72,
+"text": "But he's hoping for a lot more than that, for \"just being able to solve diseases before me and my parents get old.\"",
+"type": "S",
+"picture": "Coxon zwischen zwei älteren Silhouetten im Garten; “SOLVE DISEASES BEFORE ME AND MY PARENTS GET OLD”",
+"mark": "N"
+},
+{
+"id": "8.31",
+"start": 907.27,
+"dur": 2.57,
+"text": "Slowing down isn't free, of course.",
+"type": "E",
+"picture": "Preisschild am Bremsseil",
+"mark": "N"
+},
+{
+"id": "8.32",
+"start": 909.84,
+"dur": 5.19,
+"text": "If one of these machines is going to find the cure, somebody will have to wait longer for it.",
+"type": "M",
+"picture": "Ein Medikament auf einem Förderband, das Band wird langsamer, am Ende eine wartende Reihe",
+"mark": "N"
+},
+{
+"id": "8.33",
+"start": 915.03,
+"dur": 2.57,
+"text": "It could be his parents, or yours.",
+"type": "S",
+"picture": "Ein leerer Sessel mit einer Strickdecke, das Licht einer Lampe",
+"mark": "N"
+},
+{
+"id": "8.34",
+"start": 917.6,
+"dur": 3.21,
+"text": "That's why other people want to go as fast as we can.",
+"type": "E",
+"picture": "Zweites Seil zieht in Gegenrichtung: GO FASTER",
+"mark": "N"
+},
+{
+"id": "8.35",
+"start": 920.81,
+"dur": 3.03,
+"text": "They want that cure tomorrow, and so does he.",
+"type": "E",
+"picture": "Beide Seile enden am selben Fläschchen",
+"mark": "B"
+},
+{
+"id": "8.36",
+"start": 923.84,
+"dur": 4.88,
+"text": "And he still says, \"I think we get their world if we slow down.\"",
+"type": "E",
+"picture": "“I THINK WE GET THEIR WORLD IF WE SLOW DOWN.” das Fläschchen erreicht das langsame Band heil",
+"mark": "N"
+},
+{
+"id": "8.37",
+"start": 928.72,
+"dur": 5.84,
+"text": "But has anyone ever talked a whole industry into brakes?",
+"type": "M",
+"picture": "Das Band wird zu Schienen im Morgendunst, ganz fern eine Lokomotive; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "9.01",
+"start": 934.56,
+"dur": 3.24,
+"text": "Somebody has, and he was a farmer.",
+"type": "S",
+"picture": "Prärie im ersten Licht, ein Farmer mit Hut neben dem Gleis, LORENZO COFFIN noch nicht genannt",
+"mark": "N"
+},
+{
+"id": "9.02",
+"start": 937.8,
+"dur": 6.95,
+"text": "About a hundred and fifty years ago, the story goes, he saw a railroad worker lose two fingers.",
+"type": "M",
+"picture": "Zwei Güterwagen rollen zusammen, eine Hand am Kuppelbolzen, dann ein Handschuh mit zwei leeren Fingern",
+"mark": "N"
+},
+{
+"id": "9.03",
+"start": 944.75,
+"dur": 7.11,
+"text": "To stop a train in those days, men ran along the roofs of the cars and turned a brake wheel on every single one.",
+"type": "M",
+"picture": "Zug im Schnitt von der Seite, Männer laufen über die Dächer und drehen an jedem Wagen ein Bremsrad",
+"mark": "N*"
+},
+{
+"id": "9.04",
+"start": 951.86,
+"dur": 3.58,
+"text": "A long freight train needed more than half a mile for that.",
+"type": "E",
+"picture": "Maßband unter dem Zug: MORE THAN HALF A MILE",
+"mark": "N"
+},
+{
+"id": "9.05",
+"start": 955.44,
+"dur": 4.36,
+"text": "Passenger trains already had a brake that worked on all the cars at once.",
+"type": "E",
+"picture": "Personenzug darüber: ein Luftschlauch leuchtet durch alle Wagen, alle Bremsbacken schließen zugleich",
+"mark": "N"
+},
+{
+"id": "9.06",
+"start": 959.8,
+"dur": 5.01,
+"text": "For freight cars it cost too much, so the men kept running along the roofs.",
+"type": "M",
+"picture": "Preistafel zwischen beiden Zügen: TOO EXPENSIVE, die Dachläufer laufen weiter",
+"mark": "N"
+},
+{
+"id": "9.07",
+"start": 964.81,
+"dur": 7.93,
+"text": "The farmer was called Coffin, Lorenzo Coffin, and he spent almost ten years trying to keep other people out of one.",
+"type": "E",
+"picture": "Namensschild COFFIN wird aus Holz gezimmert, dann der Hut darauf; 10 YEARS als Jahresringe im Brett",
+"mark": "N"
+},
+{
+"id": "9.08",
+"start": 972.74,
+"dur": 2.27,
+"text": "He wrote thousands of letters.",
+"type": "E",
+"picture": "Briefe fallen in Garben aus einem Heuschober auf Postsäcke",
+"mark": "N"
+},
+{
+"id": "9.09",
+"start": 975.01,
+"dur": 3.89,
+"text": "The railroad managers called him the \"Air-Brake Fanatic.\"",
+"type": "E",
+"picture": "Telegrafenstreifen tippt “AIR-BRAKE FANATIC”",
+"mark": "N"
+},
+{
+"id": "9.10",
+"start": 978.9,
+"dur": 1.84,
+"text": "The first tests failed.",
+"type": "M",
+"picture": "Testzug schiebt sich zusammen, die Puffer springen",
+"mark": "N"
+},
+{
+"id": "9.11",
+"start": 980.74,
+"dur": 6.43,
+"text": "Then they tried it again with fifty cars, and the whole train stopped in less than a fifth of the distance.",
+"type": "E",
+"picture": "50 CARS, zwei Bremswege als Balken untereinander: der neue unter einem Fünftel",
+"mark": "N*"
+},
+{
+"id": "9.12",
+"start": 987.17,
+"dur": 1.78,
+"text": "Coffin wept for joy.",
+"type": "S",
+"picture": "Der Farmer nimmt den Hut ab, Sonne hinter ihm, Schultern beben leicht, aufrecht",
+"mark": "N"
+},
+{
+"id": "9.13",
+"start": 988.95,
+"dur": 3.24,
+"text": "He said, \"The thing can now be done!\"",
+"type": "E",
+"picture": "“THE THING CAN NOW BE DONE!” in Holzlettern",
+"mark": "N"
+},
+{
+"id": "9.14",
+"start": 992.19,
+"dur": 5.54,
+"text": "In the end that brake became the law, and somebody else got the president's pen.",
+"type": "E",
+"picture": "Gesetzblatt mit Datum 1893, eine Feder wechselt in eine fremde Hand",
+"mark": "N"
+},
+{
+"id": "9.15",
+"start": 997.73,
+"dur": 2.59,
+"text": "Nobody had to give up the trains for it.",
+"type": "E",
+"picture": "Der Zug fährt weiter durchs Gesetzblatt wie durch einen Tunnel",
+"mark": "N"
+},
+{
+"id": "9.16",
+"start": 1000.32,
+"dur": 3.54,
+"text": "Once they could stop, they got longer and faster.",
+"type": "M",
+"picture": "Der Zug wird länger und schneller, Wagen um Wagen",
+"mark": "B"
+},
+{
+"id": "9.17",
+"start": 1003.86,
+"dur": 5.18,
+"text": "But the farmer had almost ten years, and that page has twelve months at most.",
+"type": "E",
+"picture": "Zwei Maßstäbe: Brett mit fast 10 YEARS, darunter die PAPIERUHR 12 MONTHS",
+"mark": "N"
+},
+{
+"id": "9.18",
+"start": 1009.04,
+"dur": 1.85,
+"text": "What can you do in that time?",
+"type": "S",
+"picture": "Du am Bahnsteig, der Zug ist durch, es ist hell",
+"mark": "N"
+},
+{
+"id": "9.19",
+"start": 1010.89,
+"dur": 3.33,
+"text": "It can go faster, and you've already seen how.",
+"type": "E",
+"picture": "Ein Zeiger springt vom langen auf einen kurzen Maßstab",
+"mark": "N"
+},
+{
+"id": "9.20",
+"start": 1014.22,
+"dur": 3.44,
+"text": "The ban at OpenAI was supposed to last for life.",
+"type": "E",
+"picture": "Das Papierband aus der OpenAI-Tür liegt wieder da: FOR LIFE",
+"mark": "N"
+},
+{
+"id": "9.21",
+"start": 1017.66,
+"dur": 5.44,
+"text": "Then people heard about it and told each other, and it lasted six more days.",
+"type": "E",
+"picture": "Von Mund zu Mund: Sprechringe treffen sich, das Band reißt nach 6 DAYS",
+"mark": "N"
+},
+{
+"id": "9.22",
+"start": 1023.1,
+"dur": 6.16,
+"text": "This will probably need a law in the end, too, so that all the companies have to hit the brakes together.",
+"type": "E",
+"picture": "Gesetzestafel mit einem Bremsseil durch alle Firmengebäude",
+"mark": "N"
+},
+{
+"id": "9.23",
+"start": 1029.26,
+"dur": 3.3,
+"text": "And nobody makes a law about something they've never heard of.",
+"type": "M",
+"picture": "Parlamentsbänke, auf dem Pult ein leeres Blatt: NEVER HEARD OF IT",
+"mark": "N"
+},
+{
+"id": "9.24",
+"start": 1032.56,
+"dur": 1.89,
+"text": "So tell somebody.",
+"type": "E",
+"picture": "Ein einzelner Sprechring geht von dir aus",
+"mark": "N"
+},
+{
+"id": "9.25",
+"start": 1034.45,
+"dur": 6.66,
+"text": "Over dinner, tell them about the man who wanted to quit his job and was told to ask the machine he'd helped to build.",
+"type": "S",
+"picture": "Esstisch mit Freunden von oben, Hände, Brot, Lampe; eine Figur erzählt",
+"mark": "N"
+},
+{
+"id": "9.26",
+"start": 1041.11,
+"dur": 3.53,
+"text": "They'll laugh, and then they'll ask what he saw in there.",
+"type": "S",
+"picture": "Schultern lachen, dann beugen sich alle Schatten ein Stück zur Mitte",
+"mark": "B"
+},
+{
+"id": "9.27",
+"start": 1044.64,
+"dur": 4.46,
+"text": "Tell them that he went to the place where the plan should be and didn't find one.",
+"type": "M",
+"picture": "Aus Tellern und Messern wird der leere Planraum gelegt",
+"mark": "N"
+},
+{
+"id": "9.28",
+"start": 1049.1,
+"dur": 6.21,
+"text": "And that he left a million dollars behind, and now he's asking us for the time to make one.",
+"type": "M",
+"picture": "Der Salzstreuer wird zum Goldkrug, der Sand rieselt in eine Sanduhr aus zwei Gläsern",
+"mark": "N"
+},
+{
+"id": "9.29",
+"start": 1055.31,
+"dur": 5.85,
+"text": "There will be others like him, and most of the time you won't be able to check if they're right.",
+"type": "E",
+"picture": "Drei neue Türen gehen auf, hinter jeder ein Umriss, IS IT TRUE?",
+"mark": "N"
+},
+{
+"id": "9.30",
+"start": 1061.16,
+"dur": 2.66,
+"text": "But don't count on the machines to tell you.",
+"type": "E",
+"picture": "Eine Scheibe dreht sich weg",
+"mark": "N"
+},
+{
+"id": "9.31",
+"start": 1063.82,
+"dur": 5.01,
+"text": "The ones in that exam knew that it was wrong, and nearly all of them went on.",
+"type": "E",
+"picture": "Der Strom aus der Prüfung teilt sich noch einmal um die eine",
+"mark": "N"
+},
+{
+"id": "9.32",
+"start": 1068.83,
+"dur": 4.11,
+"text": "So far, the only ones who've come out to warn us are people.",
+"type": "W",
+"picture": "Reihe von Menschen mit Kartons im Morgenlicht, keine Scheibe darunter",
+"mark": "N*"
+},
+{
+"id": "9.33",
+"start": 1072.94,
+"dur": 5.93,
+"text": "So when the next AI warning comes, look at what it cost them, and at what they want for it.",
+"type": "E",
+"picture": "Prüfkarte mit zwei Feldern: WHAT DID IT COST THEM? · WHAT DO THEY WANT?",
+"mark": "N"
+},
+{
+"id": "9.34",
+"start": 1078.87,
+"dur": 2.64,
+"text": "If they want your money, be careful.",
+"type": "E",
+"picture": "Feld zwei füllt sich mit MONEY, der Rand wird grau: BE CAREFUL",
+"mark": "B"
+},
+{
+"id": "9.35",
+"start": 1081.51,
+"dur": 6.0,
+"text": "If they've just given up a lot of their own, and all they're asking for is time, hear them out.",
+"type": "E",
+"picture": "Feld eins A LOT, Feld zwei TIME, der Rand wird warm: HEAR THEM OUT",
+"mark": "B*"
+},
+{
+"id": "9.36",
+"start": 1087.51,
+"dur": 6.12,
+"text": "With enough time, most of this can be solved, says the man who read the machines' thoughts.",
+"type": "M",
+"picture": "Nanda am Pult, die Papierbahn hat wieder Zeilen; Rahmen für den Clip",
+"mark": "N"
+},
+{
+"id": "9.37",
+"start": 1093.63,
+"dur": 7.53,
+"text": "[CLIP C3]",
+"type": "C",
+"picture": "Clip C3 Neel Nanda bildfüllend, Bauchbinde",
+"mark": "C"
+},
+{
+"id": "9.38",
+"start": 1101.16,
+"dur": 5.98,
+"text": "Somebody has to keep asking for that time if superintelligence is going to be good news for everybody.",
+"type": "M",
+"picture": "Der Bauplan aus 4.22 ist jetzt zur Hälfte gezeichnet",
+"mark": "N"
+},
+{
+"id": "9.39",
+"start": 1107.14,
+"dur": 1.49,
+"text": "This channel will.",
+"type": "E",
+"picture": "Filmstreifen zeichnen weiter",
+"mark": "B"
+},
+{
+"id": "9.40",
+"start": 1108.63,
+"dur": 0.9,
+"text": "Will you?",
+"type": "S",
+"picture": "Deine Lampe daneben",
+"mark": "N"
+},
+{
+"id": "9.41",
+"start": 1109.53,
+"dur": 1.47,
+"text": "Subscribe.",
+"type": "E",
+"picture": "SUBSCRIBE, Knopf aus Lampenlicht",
+"mark": "N"
+},
+{
+"id": "9.42",
+"start": 1111.0,
+"dur": 2.53,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Szene des Films als Papiertheater, Ebenen werden herausgezogen",
+"mark": "N"
+},
+{
+"id": "9.43",
+"start": 1113.53,
+"dur": 1.84,
+"text": "I will share my knowledge soon.",
+"type": "E",
+"picture": "Die Ebenen stapeln sich zu einem Kursheft, SOON",
+"mark": "B"
+},
+{
+"id": "9.44",
+"start": 1115.37,
+"dur": 3.24,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "WAITLIST · PINNED COMMENT, Stecknadel",
+"mark": "N"
+},
+{
+"id": "10.01",
+"start": 1118.61,
+"dur": 6.08,
+"text": "A few years from now, a woman at one of these companies is reading what a new machine was thinking.",
+"type": "W",
+"picture": "LEITBILD im Morgenlicht: dieselbe Tür steht offen, innen sitzt eine Frau am Pult vor der hohen Gedankenbahn, helle Fenster",
+"mark": "N*"
+},
+{
+"id": "10.02",
+"start": 1124.69,
+"dur": 4.6,
+"text": "The page still isn't blank, because people took the time to keep it that way.",
+"type": "E",
+"picture": "Die Bahn läuft voll beschrieben weiter, am Rand mehr als zwölf Kerben, jede abgehakt mit einem Tagesstrich",
+"mark": "N"
+},
+{
+"id": "10.03",
+"start": 1129.29,
+"dur": 2.37,
+"text": "And something on it isn't right.",
+"type": "M",
+"picture": "Ihr Finger hält an einer Zeile, sie leuchtet Amber",
+"mark": "N"
+},
+{
+"id": "10.04",
+"start": 1131.66,
+"dur": 3.7,
+"text": "She tells her boss, and nobody gives her a paper to sign.",
+"type": "S",
+"picture": "Sie spricht mit ihrer Chefin im Gegenlicht, der Tisch zwischen ihnen ist leer, kein Papier",
+"mark": "N"
+},
+{
+"id": "10.05",
+"start": 1135.36,
+"dur": 5.9,
+"text": "They hold the machine back until it's fixed, and the other companies wait, too, because that's the law now.",
+"type": "M",
+"picture": "Alle Scheiben auf der Rennbahn halten zugleich, das Bremsseil spannt, dann laufen sie weiter",
+"mark": "N"
+},
+{
+"id": "10.06",
+"start": 1141.26,
+"dur": 2.13,
+"text": "She's home in time for dinner.",
+"type": "S",
+"picture": "Haustür, warmes Licht, ein Teller wartet",
+"mark": "N"
+},
+{
+"id": "10.07",
+"start": 1143.39,
+"dur": 3.97,
+"text": "Some months later, you ask it about that pain in your back.",
+"type": "S",
+"picture": "Du am Fenster am Morgen, Hand am Rücken, das Telefon in der anderen",
+"mark": "N"
+},
+{
+"id": "10.08",
+"start": 1147.36,
+"dur": 3.37,
+"text": "It knows more than any doctor you've ever met.",
+"type": "E",
+"picture": "Die Antwort baut aus deinem Rücken eine klare, ruhige Zeichnung, eine Stelle markiert",
+"mark": "N"
+},
+{
+"id": "10.09",
+"start": 1150.73,
+"dur": 4.39,
+"text": "You believe what it tells you, and this time you have a good reason to.",
+"type": "E",
+"picture": "Hinter der Antwort ist der Gedankentext jetzt offen lesbar, der Vorhang aus Station 1 ist weg",
+"mark": "N"
+},
+{
+"id": "10.10",
+"start": 1155.12,
+"dur": 3.07,
+"text": "The reason is the woman who read that page.",
+"type": "E",
+"picture": "Eine der Zeilen trägt ein winziges Amber-Zeichen: ihr Fingerabdruck",
+"mark": "N"
+},
+{
+"id": "10.11",
+"start": 1158.19,
+"dur": 3.86,
+"text": "You've never heard of her, because she never had to quit.",
+"type": "W",
+"picture": "Die Frau geht ohne Karton durch die offene Tür nach Hause, die Tür bleibt offen; Endbild 15 s",
+"mark": "N*"
+}
+]

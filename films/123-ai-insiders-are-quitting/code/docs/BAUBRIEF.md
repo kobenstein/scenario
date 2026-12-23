@@ -1,0 +1,30 @@
+# Film 123 · Brief für jeden Bau-Agenten
+
+**Zuerst die Skills laden** (Skill-Werkzeug, volle Texte lesen): `anthropic-skills:scenario-motion` (Kanalstil, gilt bei Widerspruch), `anthropic-skills:motion-director-gates`,
+`anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`; für Zahlen-Grafiken `dataviz`. Danach `docs/MOTION.md`, deinen Teil von `docs/shots.md`
+und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`). Statt Hyperframes/three.js bauen wir in Canvas 2D (`@napi-rs/canvas`), Stil und Regeln bleiben gleich.
+
+## Maßstab
+Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
+Ein Fremder ohne Ton muss das Standbild verstehen. Der letzte Film (#115) war „extrem schlecht“, weil generische Icons mit Beschriftung vor Nachthimmel standen.
+Verboten: Icon + Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte. Gewollt: große gestaltete Formen, echte Tiefe
+(3–6 Ebenen mit Parallaxe, Licht und Schatten), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, Nahaufnahme, Untersicht), Formen mit Material und Körnung.
+
+## Technik
+- Projekt: `/home/user/scenario/films/123-ai-insiders-are-quitting/code`. Engine `engine.mjs`, Zeitleiste `film.mjs` (Kopfkommentar lesen: Shot-Format, Träger `out: {k:'fn', …}`, Helfer `s.r/s.e/s.w/s.we`).
+  Szenen: `scenes/s<Abschnitt>.mjs` mit `export default (T, R) => [shots]`. Nur deine Szenendateien ändern. `engine.mjs`, `film.mjs`, `scenes/clips123.mjs`, `audio/`, `data/`, `docs/shots.md` nicht anfassen.
+- Gemeinsamer Bausatz: `lib/f123_kit.mjs` (entsteht mit dem Hook). Spätere Agenten dürfen ihn **ergänzen**, aber Vorhandenes nicht verändern. Neues, das nur eine Station braucht, in `lib/s<Abschnitt>_parts.mjs`.
+- Kein Code, kein Motiv und kein Bausatz aus früheren Filmen (`films/*/code/lib/f*_kit.mjs`, `scenes/`), auch nicht als Vorlage lesen.
+- Alles ist eine reine Funktion von t. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren (`*=`), nie absolut setzen (`text()` aus engine.mjs setzt absolut: im Bausatz eine eigene Textfunktion). Nichts per `if` voll einschalten: wachsen, aufbauen, aus einer Form entstehen lassen.
+- Anker sind Zeilen-ids und gesprochene Wörter, nie Sekunden. Akzente ±2 Bilder auf dem Wort. Zeilen mit Marke B sind Beats im laufenden Shot (kein neuer Shot nötig).
+- Nichts steht still: jede Fläche hat eine Nebenbewegung, die Kamera atmet (globaler Atem kommt aus film.mjs, eigene Fahrten zusätzlich). Keine Stelle > 2 s ohne sichtbare Änderung.
+- Untere 18 % (y > 885) tragen keine Schrift und nichts Wichtiges (Untertitel). Schrift am Fernseher und Handy lesbar: Zahlen und Zitate groß (≥ 64 px), Beschriftung ≥ 26 px. Zitate wortgetreu wie in shots.md, mit Namen.
+- Übergänge: Element aus Bild A verwandelt sich in eine Form von Bild B (Übergangskarte in MOTION.md, übrige Grenzen selbst entwerfen und dort eintragen), keine Blenden, harte Schnitte nur an den fünf Werbepausen.
+- Figuren: Silhouetten mit echter Haltung und Volumen, aufrecht, kein Gesicht. Kein Rot, keine Logos, keine Porträts. Genauigkeit laut MOTION.md und `/mnt/project-files/scenario/film-123-insiders/v5/docs/faktencheck.md` bzw. `v5/faktencheck.md`.
+- Leistung: 4 Kerne, Ziel < 250 ms pro Bild bei 1080p. Teure, unveränderliche Ebenen einmal auf eigene Leinwände zeichnen (Cache), Korn als gekacheltes Muster, keine Pixel-Schleifen pro Bild. Keine `filter: blur` in voller Größe.
+- Prüfen: `node render.mjs --snap 1,2.5,… --dir /tmp/f123/<name> --scale .4`, dann `python3 tools/sheet.py <dir> <out.jpg> 5` und **die Bögen selbst ansehen** (alle 0,5 s und jeden Übergang). Bewegung: kurzes Stück mit `--scale .5 --out …` rendern, `tools/calm.py`, `tools/smooth.py`. `tools/textcheck.mjs` für Schrift in der Untertitelzone.
+- Schreibe nichts ins Netz, committe nicht, ändere nichts außerhalb des Projektordners und `/tmp/f123/`. Starte selbst keine weiteren Agenten.
+
+## Ablauf
+Bauen → Bogen ansehen → die schwächsten Bilder neu komponieren → wieder ansehen. Erst abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
+Abgabe: kurze Liste der Dateien, bekannte Schwächen, Messwerte (ms/Bild, calm, smooth), Pfad der Kontaktbögen. Keine Selbstbenotung, das macht der Kritiker.
