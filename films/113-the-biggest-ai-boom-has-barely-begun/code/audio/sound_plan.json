@@ -1,0 +1,136 @@
+{
+ "_comment": "Film 113 sound plan, read by mix.py. Sparse: the voice carries the film (12 accents in 18.5 minutes, no bed). Soft boom after each of the five mid-roll questions (1.8 s beat, the hard picture and music cut, like films 102/105); one drop after 'Look at the ocean.' (open water), a coin after 'less than a dime', a shimmer after the bookkeeper's 'Right again.' (the opening appears), one clock tick after 'about eleven days', a glass hum after 'Every opening closes faster.', a dial after 'call the baker', a phone tap after the last words 'Open it.'. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms); no bed under a running sentence. Anchors = script phrases (words of timing.json), so they survive the clip insertion. rel = dB against the voice's speaking level; hits are peak-matched. Source: sfx-bibliothek/akzent only. Chosen without listening: ear check open.",
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "coin": "sfx/coin.mp3",
+  "drop": "sfx/drop.mp3",
+  "tick": "sfx/tick.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "dial": "sfx/dial.mp3",
+  "tap": "sfx/phone_tap.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "drop",
+   "what": "open water: 'Look at the ocean.' (one drop)",
+   "word": "Look at the ocean",
+   "at": "end",
+   "dt": 0.05,
+   "rel": -25,
+   "d": 0.45,
+   "fade": 0.2
+  },
+  {
+   "f": "coin",
+   "what": "'now costs less than a dime.'",
+   "word": "costs less than a dime",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -24,
+   "d": 0.5,
+   "fade": 0.25
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1 (1.46): why did a team with almost a year's head start vanish in a single day?",
+   "word": "vanish in a single day",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "shimmer",
+   "what": "the bookkeeper's Tuesday: 'Every number is right. You try a second old year. Right again.'",
+   "word": "Right again",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -26,
+   "d": 0.8,
+   "fade": 0.4
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2 (2.51): For lawyers, one like it has already come.",
+   "word": "one like it has already come",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "tick",
+   "what": "the release gap: 'Then the gap shrank to about eleven days.' (one tick)",
+   "word": "shrank to about eleven days",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -24,
+   "d": 0.6,
+   "fade": 0.2
+  },
+  {
+   "f": "glass",
+   "what": "the core of chapter 2: 'Every opening closes faster.'",
+   "word": "Every opening closes faster",
+   "at": "end",
+   "dt": 0.05,
+   "rel": -26,
+   "d": 0.45,
+   "fade": 0.25
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3 (2.109): How long do you get?",
+   "word": "How long do you get",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 4 (3.43): Why does that part hold, when so little else does?",
+   "word": "when so little else does",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 5 (S.04): What do you do with it?",
+   "word": "What do you do with it",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "dial",
+   "what": "'You pick up the phone and call the baker.'",
+   "word": "pick up the phone and call the baker",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -25,
+   "d": 0.6,
+   "fade": 0.25
+  },
+  {
+   "f": "tap",
+   "what": "the last words: 'Open it.' (the note in your phone)",
+   "word": "Or maybe it was waiting for a model that didn't exist yet. Open it",
+   "at": "end",
+   "dt": 0.12,
+   "rel": -23,
+   "d": 0.8,
+   "fade": 0.3
+  }
+ ]
+}
