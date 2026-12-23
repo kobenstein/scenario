@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { loadImage, Path2D } from '@napi-rs/canvas';
 import * as B from './base_kit.mjs';
 export * from './base_kit.mjs';
+export { Path2D };   // B2: scenes build paths through the kit (no direct canvas import)
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, rad, lin, prng, drift, halo, dust, stars, du, person, T, big, caps, capsW, measure, rise, back } = B;
 const HERE = new URL('.', import.meta.url).pathname;
 
@@ -163,7 +164,7 @@ export function crowd(ctx, t, u) {
 // One fixed room, seen from behind you: a window strip on the left (first light), the oval mirror under a small lamp (the hero light), the
 // counter with the basin, you in the yellow coat from behind (upper body), your dim reflection in the glass, three paper NOTES on the right
 // edge of the frame (top → bottom: cut, cold, case). The window is on the RIGHT: the left third (x < 760) stays a plain wall for the words.
-export const BATH = { mirror: [1180, 410, 236, 300], lamp: [1180, 62], counter: 812, you: [1070, 1190, 600], window: [1660, 130, 150, 540],
+export const BATH = { mirror: [1180, 410, 236, 300], lamp: [1180, 62], counter: 812, you: [960, 1190, 600], window: [1660, 130, 150, 540],   // B1 23.12.: you stand at the mirror's left edge, so your reflection shows in the glass
   notes: { cut: [1452, 214, .07], cold: [1494, 452, -.05], case: [1446, 690, .06] } };   // the left third stays plain wall: the text column
 // bathroom(ctx, t, o): o.dawn 0..1 the window light (and the room warms) · o.lamp 0..1 · o.you 0..1 (figure; 0 = empty room) · o.reflect 0..1 ·
 //   o.notes {cut, cold, case: {u, heal, peel, lit, label}} (see note()) · o.fog 0..1 the mirror fogs · o.write (ctx, mirrorRect) draws into
@@ -173,7 +174,11 @@ export function bathroom(ctx, t, o = {}) {
   const d = clamp(o.dawn ?? .25), lamp = o.lamp ?? 1, [mx, my, mrx, mry] = BATH.mirror, [wx, wy, ww, wh] = BATH.window;
   // wall + tiles
   ctx.fillStyle = lin(ctx, 0, 0, 0, H, [[0, mixHex(ROOM.wall, '#2a2f6e', d * .5)], [.7, mixHex(ROOM.wall2, '#3a3a78', d * .45)], [1, ROOM.wall]]); ctx.fillRect(-W, -H, W * 3, H * 3);
-  ctx.save(); ctx.globalAlpha *= .22; ctx.strokeStyle = ROOM.tile; ctx.lineWidth = 2; for (let y = 600; y < BATH.counter; y += 64) { ctx.beginPath(); ctx.moveTo(-40, y); ctx.lineTo(W + 40, y); ctx.stroke(); } for (let x = -20; x < W; x += 96) { ctx.beginPath(); ctx.moveTo(x, 600); ctx.lineTo(x, BATH.counter); ctx.stroke(); } ctx.restore();
+  // B1 23.12.: tiles from the dado down (each tile a touch lighter at its top edge), a dado rail, and the wall darkens away from the lamp
+  { const y0 = 560; ctx.fillStyle = rgba('#0a1238', .35); ctx.fillRect(-W, y0, W * 3, BATH.counter - y0);
+    const tr = prng(55); for (let y = y0; y < BATH.counter; y += 64) for (let x = -60 + ((y - y0) / 64 % 2) * 48; x < W + 60; x += 96) { const v = tr(); ctx.fillStyle = rgba(v < .5 ? '#22337a' : '#1a2a6a', .22 + .1 * v); ctx.fillRect(x + 2, y + 2, 92, 60); ctx.fillStyle = rgba('#8fa3e0', .05); ctx.fillRect(x + 2, y + 2, 92, 3); }
+    ctx.fillStyle = rgba('#05081e', .5); ctx.fillRect(-W, y0 - 10, W * 3, 10); ctx.fillStyle = rgba(AMBER.lit, .12 * lamp); ctx.fillRect(-W, y0 - 12, W * 3, 2); }
+  ctx.fillStyle = rad(ctx, BATH.lamp[0], BATH.lamp[1] + 260, 1500, [[0, rgba('#05081e', 0)], [.45, rgba('#05081e', 0)], [1, rgba('#05081e', .55)]]); ctx.fillRect(-W, -H, W * 3, H * 3);
   // the window strip: first light (dawn) falls in a slanted shaft over the wall
   ctx.fillStyle = lin(ctx, 0, wy, 0, wy + wh, [[0, mixHex('#1a2462', DAWN.mid, d)], [.75, mixHex('#22306e', DAWN.low, d)], [1, mixHex('#1a2462', DAWN.sun, d)]]); ctx.beginPath(); ctx.roundRect(wx, wy, ww, wh, 10); ctx.fill();
   ctx.strokeStyle = rgba('#0a1030', .8); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh); ctx.moveTo(wx, wy + wh * .45); ctx.lineTo(wx + ww, wy + wh * .45); ctx.stroke();
@@ -193,7 +198,9 @@ export function bathroom(ctx, t, o = {}) {
   if (o.inMirror) o.inMirror(ctx, rect);
   else {
     ctx.fillStyle = rad(ctx, mx, my - mry * .9, mry * 1.1, [[0, rgba(AMBER.lit, .22 * lamp)], [1, rgba(AMBER.base, 0)]]); ctx.fillRect(...rect);
-    const rf = o.reflect ?? 1; if (rf > 0 && (o.you ?? 1) > 0) { ctx.save(); ctx.globalAlpha *= .42 * rf * (o.you ?? 1); const [yx] = BATH.you; du(ctx, yx + 118, my + 600, 470, { view: 'front', hood: false, look: .1, light: -1, back: .2 }); ctx.restore(); }
+    // your reflection: smaller and further in than you (the mirror image stands behind the glass), lit by the lamp from above
+    const rf = o.reflect ?? 1; if (rf > 0 && (o.you ?? 1) > 0) { ctx.save(); ctx.globalAlpha *= .55 * rf * (o.you ?? 1); const [yx] = BATH.you; du(ctx, lerp(yx, mx, .62), my + 520, 400, { view: 'front', hood: false, look: .1, light: -1, back: .35, rim: AMBER.lit }); ctx.restore();
+      ctx.fillStyle = rgba(ROOM.glass, .28 * rf); ctx.fillRect(...rect); }
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, mx - mrx, my - mry, mx + mrx * .2, my + mry * .3, [[0, rgba('#cfe0ff', .10)], [.45, rgba('#cfe0ff', 0)]]); ctx.fillRect(...rect); ctx.restore();   // a glint
   }
   const fog = clamp(o.fog ?? 0);
@@ -217,7 +224,8 @@ export function bathroom(ctx, t, o = {}) {
 // note(ctx, t, kind, x, y, o): a paper note taped to the mirror frame. kind 'cut' (your hand with the cut that will not close) · 'cold'
 //   (your chest, the cold that stays) · 'case' (the suitcase that got heavy). o.u 0..1 sticks on · o.rot · o.label caps under the icon ·
 //   o.heal 0..1 the trouble goes (cut closes, breath clears, the case floats up) · o.peel 0..1 the note curls off and drops (R moment S.4x) ·
-//   o.lit 0..1 a gold glow round it (H.18 / 5.x) · o.ink 0..1 the drawing on it appears (H.05: blank notes, H.06–H.08: filled) · o.w size (176)
+//   o.lit 0..1 a gold glow round it (H.18 / 5.x) · o.ink 0..1 the drawing on it appears (H.05: blank notes, H.06–H.08: filled) · o.w size (176) ·
+//   o.draw 0..1 (B1) the drawing is DRAWN ON left → right (a wipe) instead of fading in; the label follows in the last 40 %
 export function note(ctx, t, kind, x, y, o = {}) {
   const u = clamp(o.u ?? 1), pe = clamp(o.peel ?? 0); if (u <= 0 || pe >= 1) return;
   const w = o.w ?? 176, h = w * .92, e = back(u), hl = clamp(o.heal ?? 0);
@@ -228,7 +236,7 @@ export function note(ctx, t, kind, x, y, o = {}) {
   ctx.fillStyle = lin(ctx, -w / 2, -h / 2, w / 2, h / 2, [[0, B.PAPER.lit], [.7, B.PAPER.body], [1, B.PAPER.edge]]); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 4); ctx.fill();
   if (pe > 0) { ctx.fillStyle = rgba(B.PAPER.edge, .8); ctx.beginPath(); ctx.moveTo(w / 2, h / 2 - h * .5 * pe); ctx.lineTo(w / 2 - w * .45 * pe, h / 2); ctx.lineTo(w / 2, h / 2); ctx.closePath(); ctx.fill(); }
   ctx.fillStyle = rgba('#e9e2c8', .75); ctx.save(); ctx.rotate(-.06); ctx.fillRect(-w * .2, -h / 2 - 12, w * .4, 26); ctx.restore();   // tape
-  const ink = B.PAPER.ink, s = w * .5; ctx.save(); ctx.globalAlpha *= clamp(o.ink ?? 1); ctx.translate(0, -h * .1); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = w * .03; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ink = B.PAPER.ink, s = w * .5; ctx.save(); if (o.draw != null) { ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w * sineIO(clamp(o.draw)), h); ctx.clip(); } else ctx.globalAlpha *= clamp(o.ink ?? 1); ctx.translate(0, -h * .1); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = w * .03; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (kind === 'cut') {   // an open hand; the cut across the palm shortens to nothing with heal
     handIcon(ctx, s); const L = (1 - hl) * s * .36; if (L > 1) { ctx.strokeStyle = AMBER.shade; ctx.lineWidth = w * .035; ctx.beginPath(); ctx.moveTo(-L / 2, s * .14 - L * .2); ctx.lineTo(L / 2, s * .14 + L * .2); ctx.stroke(); }
   } else if (kind === 'cold') {   // a chest outline (lungs) + breath puffs that clear with heal
@@ -238,7 +246,7 @@ export function note(ctx, t, kind, x, y, o = {}) {
     const up = hl > .5, k = up ? span(hl, .5, 1) : 1 - span(hl, 0, .5); ctx.strokeStyle = up ? GOLD.shade : rgba(ink, .8); ctx.globalAlpha *= k; ctx.beginPath(); const ax = s * .55; if (up) { ctx.moveTo(ax, s * .2); ctx.lineTo(ax, -s * .25); ctx.moveTo(ax - s * .1, -s * .13); ctx.lineTo(ax, -s * .25); ctx.lineTo(ax + s * .1, -s * .13); } else { ctx.moveTo(ax, -s * .25); ctx.lineTo(ax, s * .2); ctx.moveTo(ax - s * .1, s * .08); ctx.lineTo(ax, s * .2); ctx.lineTo(ax + s * .1, s * .08); } ctx.stroke();
   }
   ctx.restore();
-  if (o.label && (o.ink ?? 1) > 0) { ctx.globalAlpha *= clamp(o.ink ?? 1); const sz = Math.min(15, (w - 24) / Math.max(1, capsW(o.label, 15, .12)) * 15); T(ctx, o.label, 0, h * .38, { size: sz, weight: 600, col: B.PAPER.ink2, align: 'center', spacing: .12 }); }
+  if (o.label && (o.draw != null ? o.draw > .6 : (o.ink ?? 1) > 0)) { ctx.globalAlpha *= o.draw != null ? span(o.draw, .6, 1) : clamp(o.ink ?? 1); const sz = Math.min(15, (w - 24) / Math.max(1, capsW(o.label, 15, .12)) * 15); T(ctx, o.label, 0, h * .38, { size: sz, weight: 600, col: B.PAPER.ink2, align: 'center', spacing: .12 }); }
   ctx.restore();
 }
 // a plain open hand (palm), unit ≈ s, centred
@@ -443,6 +451,20 @@ export function book(ctx, t, x, y, s, o = {}) {
   ctx.save(); ctx.globalAlpha *= clamp(u * 2);
   if (lit > 0) { const sum = st.reduce((q, l) => q + l.k, 0) / n; halo(ctx, x, y - L * .55, L * 1.4, .45 * lit * sum, GOLD.base, GOLD.core); }
   // leaves, back to front from the outside in (the middle leaves in front)
+  // o.boards 0..1 (B2, optional, default off): the two hard covers lie open left and right under the leaves and the spine gets a headband,
+  //   so the fan reads as ONE bound book (MOTION.md self-critique: "leaves look like a fan / petals")
+  const bo = clamp(o.boards ?? 0);
+  if (bo > 0) for (const sd of [-1, 1]) {
+    const a = sd * 1.5 * expoOut(u), len = L * 1.06 * lerp(.6, 1, expoOut(bo)), wd = L * .2, ca = Math.cos(a), sa = Math.sin(a);
+    const q = (f, w) => [x + sa * len * f + ca * w, y - ca * len * f + sa * w];
+    const pb = new Path2D(); pb.moveTo(...q(0, -wd * .35)); pb.lineTo(...q(1, -wd * .5)); pb.lineTo(...q(1.02, wd * .5)); pb.lineTo(...q(0, wd * .35)); pb.closePath();
+    ctx.save(); ctx.globalAlpha *= bo; ctx.fillStyle = rgba('#03061a', .4); ctx.save(); ctx.translate(8, 12); ctx.fill(pb); ctx.restore();
+    ctx.fillStyle = lin(ctx, x, y, ...q(1, 0), [[0, '#121a4e'], [1, '#1f2a6e']]); ctx.fill(pb);
+    ctx.strokeStyle = rgba(GOLD.shade, .9); ctx.lineWidth = 2.5; ctx.stroke(pb);
+    ctx.strokeStyle = rgba(GOLD.lit, .35); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(...q(.12, -wd * .18)); ctx.lineTo(...q(.94, -wd * .26)); ctx.stroke();   // a tooled gold line on the cover
+    const ep = new Path2D(); ep.moveTo(...q(.02, wd * .3)); ep.lineTo(...q(.98, wd * .42)); ep.lineTo(...q(.97, wd * .2)); ep.lineTo(...q(.02, wd * .12)); ep.closePath();   // the page block's edge lying on the board
+    ctx.fillStyle = mixHex(B.PAPER.edge, '#1a2460', .35); ctx.fill(ep); ctx.restore();
+  }
   const order = [...st].sort((p, q) => Math.abs(q.a) - Math.abs(p.a));
   for (const l of order) {
     const { k, a, len } = l, wd = L * .15, ca = Math.cos(a), sa = Math.sin(a), nx = ca, ny = sa;
@@ -463,6 +485,7 @@ export function book(ctx, t, x, y, s, o = {}) {
   // clips, weights, ribbon
   for (const i of o.clips || []) { const l = st[i]; if (!l) continue; const [cx, cy] = l.tip; clip(ctx, cx, cy, L * .07, l.a, o.clipU ? o.clipU(i) : 1); }
   for (const i of o.weights || []) { const l = st[i]; if (!l) continue; const f = .62, cx = x + Math.sin(l.a) * l.len * f, cy = y - Math.cos(l.a) * l.len * f; weight(ctx, cx, cy, L * .075, l.a, o.weightU ? o.weightU(i) : 1); }
+  if (bo > 0) { ctx.save(); ctx.globalAlpha *= bo; ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.roundRect(x - L * .2, y - 9, L * .4, 5, 3); ctx.fill(); ctx.fillStyle = rgba(GOLD.core, .5); ctx.fillRect(x - L * .14, y + 4, L * .28, 2); ctx.restore(); }
   if (o.ribbon) { const at = clamp(o.ribbon.at ?? n / 2, 0, n - 1), a = lerp(-1.32, 1.32, at / (n - 1)) * expoOut(u), len = L * .95; ribbon(ctx, t, x, y, a, len, o.ribbon.slip ?? 0); }
   ctx.restore();
   return { leaf: (i) => st[i] && st[i].tip, spine: [x, y], angle: (i) => st[i] && st[i].a };
@@ -626,6 +649,60 @@ export function pageTurn(ctx, u, drawA, drawB, o = {}) {
   const fw = 120 * Math.sin(Math.PI * e); if (fw > 1) { ctx.save(); ctx.beginPath(); ctx.moveTo(x, -10); ctx.quadraticCurveTo(x - bend, H / 2, x, H + 10); ctx.lineTo(x - fw, H + 10); ctx.quadraticCurveTo(x - fw - bend * .8, H / 2, x - fw, -10); ctx.closePath(); ctx.fillStyle = lin(ctx, x - fw, 0, x, 0, [[0, B.PAPER.edge], [1, B.PAPER.lit]]); ctx.fill(); ctx.restore(); }
 }
 
+// ======================================================================= B2 additions (c07–c11; additive, nothing above changed)
+// bookCover(ctx, t, x, y, s, o): the book of your DNA CLOSED, standing upright, seen from the front (bottom centre x, y; height s). Spine
+//   on the left with gold bands, page edges on the right and top. o.u 0..1 it rises in · o.title 'YOUR DNA' (o.title2 caps line under it) ·
+//   o.open 0..1 the front cover swings open about the spine (squashes to the left, the cream first page shows) · o.lit 0..1 warm glow.
+//   Returns { x0, y0, w, h } of the cover.
+export function bookCover(ctx, t, x, y, s, o = {}) {
+  const u = clamp(o.u ?? 1); if (u <= 0) return null; const w = s * .7, h = s, e = expoOut(u), op = sineIO(clamp(o.open ?? 0)), x0 = x - w / 2, y0 = y - h;
+  ctx.save(); ctx.globalAlpha *= clamp(u * 2); ctx.translate(x, y + (1 - e) * 50); ctx.scale(lerp(.92, 1, e), lerp(.92, 1, e)); ctx.translate(-x, -y);
+  if ((o.lit ?? 0) > 0) halo(ctx, x, y - h * .5, h * .95, .45 * o.lit, GOLD.base, GOLD.core);
+  ctx.fillStyle = rgba('#03061a', .45); ctx.beginPath(); ctx.roundRect(x0 + 14, y0 + 18, w, h, 10); ctx.fill();
+  // the page block (visible right + top, and fully once the cover opens)
+  ctx.fillStyle = lin(ctx, x0, y0, x0 + w, y0 + h, [[0, B.PAPER.lit], [.7, B.PAPER.body], [1, B.PAPER.edge]]); ctx.beginPath(); ctx.roundRect(x0 + w * .06, y0 + h * .02, w * .97, h * .97, 6); ctx.fill();
+  ctx.strokeStyle = rgba(B.PAPER.ink2, .25); ctx.lineWidth = 1; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(x0 + w * 1.02 - i * 2.5, y0 + h * .05); ctx.lineTo(x0 + w * 1.02 - i * 2.5, y0 + h * .97); ctx.stroke(); }
+  if (op > 0) { ctx.save(); ctx.globalAlpha *= op; ctx.strokeStyle = rgba(B.PAPER.ink2, .28); ctx.lineWidth = 3; for (let j = 0; j < 9; j++) { const yy = y0 + h * (.2 + j * .075); ctx.beginPath(); ctx.moveTo(x0 + w * .2, yy); ctx.lineTo(x0 + w * (.55 + .3 * ((j * 5) % 3) / 3), yy); ctx.stroke(); } ctx.restore(); }
+  // the front cover, hinged at the spine (x0): its width squashes as it opens
+  const cw = w * (1 - op * .96);
+  if (cw > 1) {
+    ctx.fillStyle = lin(ctx, x0, y0, x0 + cw, y0 + h, [[0, '#1b2668'], [.6, '#141d55'], [1, mixHex('#0e1544', '#2a3680', op)]]); ctx.beginPath(); ctx.roundRect(x0, y0, cw, h, 10); ctx.fill();
+    ctx.strokeStyle = rgba(GOLD.shade, .9); ctx.lineWidth = 3; ctx.stroke();
+    const k = 1 - op; if (k > .05) { ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, cw, h); ctx.clip(); ctx.translate(x0, 0); ctx.scale(cw / w, 1); ctx.translate(-x0, 0);
+      ctx.strokeStyle = rgba(GOLD.lit, .55); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x0 + w * .16, y0 + h * .07, w * .76, h * .86, 6); ctx.stroke();
+      if (o.title) { const sz = Math.min(h * .12, w * .6 / Math.max(1, measure(o.title, 100, true)) * 100); T(ctx, o.title, x0 + w * .54, y0 + h * .44, { size: sz, serif: true, col: GOLD.lit, align: 'center' }); }
+      if (o.title2) caps(ctx, o.title2, x0 + w * .54, y0 + h * .52, 1, { size: Math.round(h * .032), col: rgba(GOLD.lit, .8), align: 'center', spacing: .24 });
+      ctx.fillStyle = rgba(GOLD.lit, .7); ctx.fillRect(x0 + w * .42, y0 + h * .6, w * .24, 2); ctx.restore(); }
+  }
+  // the spine
+  ctx.fillStyle = lin(ctx, x0 - w * .07, 0, x0 + w * .07, 0, [[0, '#0b1240'], [.5, '#232f7a'], [1, '#0f1648']]); ctx.beginPath(); ctx.roundRect(x0 - w * .06, y0 - 2, w * .12, h + 4, 8); ctx.fill();
+  ctx.fillStyle = GOLD.shade; for (const f of [.1, .14, .86, .9]) ctx.fillRect(x0 - w * .06, y0 + h * f, w * .12, 3);
+  ctx.restore();
+  return { x0, y0, w, h };
+}
+// pullRound(ctx, u, [cx, cy, r], drawA, drawB, o): the camera pulls back and A shrinks into a ROUND object of B at (cx, cy, r) (a cell
+//   becomes the moon, a reading room becomes one cell in a dish). o.from [ax, ay, ar]: the round object of A that lands exactly on B's
+//   (default: the whole frame); A outside it is trimmed away as the camera pulls. Use as out: { k: 'fn', fn: (ctx, u, dA, dB) =>
+//   K.pullRound(ctx, u, [cx, cy, r], dA, dB, { from }) }. o.ease (sineIO) · o.fadeFrom/.fadeTo when A dissolves into B's object (.55/.95)
+export function pullRound(ctx, u, [cx, cy, r], drawA, drawB, o = {}) {
+  const e = (o.ease || sineIO)(clamp(u)), [ax, ay, ar] = o.from || [W / 2, H / 2, Math.hypot(W / 2, H / 2) * 1.02];
+  const z = Math.pow(ar / r, 1 - e), px = lerp(ax, cx, e), py = lerp(ay, cy, e), kA = r * z / ar;
+  ctx.save(); ctx.transform(z, 0, 0, z, px - cx * z, py - cy * z); drawB(ctx); ctx.restore();
+  const a = 1 - smooth(span(u, o.fadeFrom ?? .55, o.fadeTo ?? .95)); if (a <= 0) return;
+  const Rbig = Math.max(Math.hypot(ax, ay), Math.hypot(W - ax, ay), Math.hypot(ax, H - ay), Math.hypot(W - ax, H - ay)) * 1.02, rc = r * z * lerp(Math.max(1, Rbig / ar), 1, smooth(span(e, 0, .45)));
+  ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.arc(px, py, rc, 0, 7); ctx.clip(); ctx.transform(kA, 0, 0, kA, px - ax * kA, py - ay * kA); drawA(ctx); ctx.restore();
+}
+// echo(ctx, t, t0, t1, line, sub, o): the SATZ-ECHO (left column x 110–760): a serif line (or [line1, line2]) rising at t0 with a gold caps
+//   line under it, gone by t1. No glow (the warm glow of maskLine was clipped into a visible box): o.warm 0..1 colours the line gold
+//   instead. o.x (110) · o.y baseline of the last serif line (470) · o.size (92) · o.capSize (26) · o.col caps colour · o.a
+export function echo(ctx, t, t0, t1, line, sub, o = {}) {
+  const u = span(t, t0 - .1, t0 + .5) * (1 - span(t, t1 - .45, t1 - .05)) * (o.a ?? 1); if (u <= 0) return 0;
+  const x = o.x ?? 110, y = o.y ?? 470, size = o.size ?? 92, lines = line ? (Array.isArray(line) ? line : [line]) : [], col = mixHex(P.cream, GOLD.lit, clamp(o.warm ?? 0));
+  lines.forEach((ln, i) => big(ctx, ln, x, y - (lines.length - 1 - i) * size * 1.02, size, span(u, i * .12, 1), { glow: false, col }));
+  if (sub) caps(ctx, sub, x + 4, y + size * .7, span(u, .3, 1), { size: o.capSize ?? 26, col: o.col || GOLD.lit, spacing: .2 });
+  return u;
+}
+
 // ======================================================================= the STORYBOARD CARD (stubs only: builders replace it)
 // card(ctx, t, s, o): what a not-yet-built shot shows, so the whole film always renders: the ground of the chapter, the row id, the
 // German picture note from docs/shots.md (o.pic) and the sentence (o.text). Never in the final film (film.mjs prints how many stub shots are left; the render gate needs 0).
@@ -640,3 +717,127 @@ export function storyCard(ctx, t, o = {}) {
 export function stubShot(id, chunk, o = {}) {
   return { id, stub: true, pre: o.pre, out: o.out || { k: 'cut' }, draw(ctx, t, s) { const r = s.row(id) || {}; storyCard(ctx, t, { id, chunk, text: r.text, pic: r.picture, dawn: o.dawn }); } };
 }
+
+// ======================================================================= B1 additions (builder B1, 23.12.): the MICRO world of the hook,
+// the "?" → flask line morph (H.18 → 1.01) and the illustrative reading of one 60-year-old (c05, c06; reusable at 5.42 with own values)
+// MICRO: the round microscope disc the bathroom mirror turns into at H.09 (screen centre + radius; the mirror oval sits almost on it)
+export const MICRO = { x: 1170, y: 450, r: 390 };
+// SKIN: a jittered hex tessellation of skin cells in local units (centre spacing 1; cell 0 in the middle, sorted outward). Shared vertices jitter
+// identically, so neighbours meet without gaps. Each cell: c centre, v six vertices, d distance from 0, ph phase, nu nucleus offset.
+export const SKIN = (() => {
+  const out = [], N = 7, S3 = Math.sqrt(3), key = (x, y) => (Math.round(x * 1000) * 73856093) ^ (Math.round(y * 1000) * 19349663);
+  const jit = (x, y) => { const r = prng((Math.abs(key(x, y)) % 2147483645) + 1); r(); return [x + (r() - .5) * .36, y + (r() - .5) * .36]; };
+  for (let q = -N; q <= N; q++) for (let r = -N; r <= N; r++) {
+    if (Math.abs(q + r) > N) continue; const cx = q + r / 2, cy = r * S3 / 2, vs = [];
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; vs.push(jit(cx + Math.cos(a) / S3, cy + Math.sin(a) / S3)); }
+    const rr = prng(Math.abs(q * 131 + r * 17) + 999); out.push({ c: [cx, cy], v: vs, d: Math.hypot(cx, cy), ph: rr() * 6.28, nu: [(rr() - .5) * .16, (rr() - .5) * .12], tone: rr(), nr: .75 + rr() * .3 });
+  }
+  return out.sort((a, b) => a.d - b.d);
+})();
+// which leaves of a cell's 7-leaf book stay lit when the cell "stopped reading most of it" (2 of 7)
+const KEEP = [0, 0, 1, 0, 0, 1, 0];
+// skinField(ctx, t, o): skin cells under the microscope (flat amber plates, a dark nucleus, a tiny book of your DNA in each nucleus).
+//   o.x, o.y screen point of the focus · o.fx, o.fy local focus point (default 0, 0) · o.s px per unit (cell spacing) · o.squash y scale (the
+//   dish seen at an angle) · o.u 0..1 the cells grow from the centre out · o.read(i) → 0..1 (1 = every page open and lit; 0 = most shut, 2 of 7
+//   still lit) · o.books 0..1 the books show · o.focus i the cell in focus, the others dim by o.dim (0..1) · o.glow 0..1 warm light from below ·
+//   o.shape(i) → {sx, sy, a} extra per-cell deformation (H.16 the cell tries other shapes). Returns { at(i) → [x, y] } screen centre of cell i.
+export function skinField(ctx, t, o = {}) {
+  const s = o.s ?? 120, sq = o.squash ?? 1, fx = o.fx ?? 0, fy = o.fy ?? 0, X0 = o.x ?? MICRO.x, Y0 = o.y ?? MICRO.y, u = o.u ?? 1;
+  const at = (i) => { const c = SKIN[i].c; return [X0 + (c[0] - fx) * s, Y0 + (c[1] - fy) * s * sq]; };
+  const bg = o.bg || '#170f34';
+  ctx.save(); ctx.fillStyle = rad(ctx, X0, Y0, Math.max(400, s * 6), [[0, mixHex(bg, AMBER.deep, .55)], [1, bg]]); ctx.fillRect(-W, -H, W * 3, H * 3);
+  const vis = []; const pad = s * 1.2;
+  SKIN.forEach((c, i) => { const [x, y] = at(i); if (x < -pad || x > W + pad || y < -pad || y > H + pad) return; const g = clamp((u * 8.5 - c.d) / 1.2); if (g > 0) vis.push([i, x, y, g]); });
+  for (const [i, x, y, g] of vis) {
+    const c = SKIN[i], br = 1 + .012 * Math.sin(t * .8 + c.ph), sh = o.shape ? o.shape(i) : null, foc = o.focus == null || o.focus === i ? 1 : 1 - (o.dim ?? 0) * .7;
+    const sc = expoOut(g) * br;
+    ctx.save(); ctx.translate(x, y); if (sh) { ctx.rotate(sh.a || 0); ctx.scale(sh.sx ?? 1, sh.sy ?? 1); } ctx.scale(sc, sc * sq); ctx.globalAlpha *= clamp(g * 2) * foc;
+    const p = new Path2D(); c.v.forEach(([vx, vy], k) => { const px = (vx - c.c[0]) * s, py = (vy - c.c[1]) * s; if (k) p.lineTo(px, py); else p.moveTo(px, py); }); p.closePath();
+    const tl = mixHex(AMBER.base, AMBER.lit, .15 + .35 * c.tone), ts = mixHex(AMBER.shade, AMBER.deep, .55 - .35 * c.tone);
+    ctx.fillStyle = lin(ctx, -s * .55, -s * .6, s * .45, s * .55, [[0, tl], [.6, mixHex(tl, ts, .6)], [1, ts]]); ctx.globalAlpha *= .92; ctx.fill(p); ctx.globalAlpha /= .92;
+    ctx.strokeStyle = bg; ctx.lineWidth = s * .07; ctx.lineJoin = 'round'; ctx.stroke(p);
+    ctx.strokeStyle = rgba(AMBER.lit, .35); ctx.lineWidth = Math.max(1, s * .012); ctx.stroke(p);
+    const [nx, ny] = [c.nu[0] * s, c.nu[1] * s];
+    const nr = c.nr; ctx.fillStyle = rad(ctx, nx - s * .04, ny - s * .05, s * .22 * nr, [[0, mixHex(AMBER.shade, '#3a1d2a', .35)], [.8, mixHex(AMBER.deep, '#2a1530', .3)], [1, mixHex(AMBER.shade, AMBER.lit, .2)]]); ctx.beginPath(); ctx.ellipse(nx, ny, s * .2 * nr, s * .16 * nr, c.ph, 0, 7); ctx.fill();
+    ctx.strokeStyle = rgba(AMBER.lit, .55); ctx.lineWidth = Math.max(1, s * .012); ctx.stroke();
+    ctx.restore();
+  }
+  // the books (upright, not squashed): drawn after all plates
+  const bk = o.books ?? 1;
+  if (bk > 0 && s > 60) for (const [i, x, y, g] of vis) {
+    const c = SKIN[i], rd = clamp(o.read ? o.read(i) : 1), foc = o.focus == null || o.focus === i ? 1 : 1 - (o.dim ?? 0) * .8;
+    const bx = x + c.nu[0] * s, by = y + c.nu[1] * s * sq, bw = s * .3 * (o.bookScale ?? 1);
+    ctx.save(); ctx.globalAlpha *= bk * clamp(g * 2 - 1) * foc;
+    nucleusBook(ctx, t, bx, by, bw, { read: rd, ...(o.bookOpt ? o.bookOpt(i) : {}) });
+    ctx.restore();
+  }
+  if ((o.glow ?? 0) > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, X0, Y0, s * 4, [[0, rgba(GOLD.lit, .35 * o.glow)], [1, rgba(GOLD.base, 0)]]); ctx.fillRect(-W, -H, W * 3, H * 3); ctx.restore(); }
+  ctx.restore();
+  return { at };
+}
+// nucleusBook(ctx, t, x, y, w, o): the book of your DNA as it lies open in a nucleus, seen from above: two pages, five lines of writing each.
+//   A line that is READ glows gold; an unread line is dark ink. o.read 0..1 (1 = all lines lit; 0 = only 2 of 10 still lit) · o.line(j) → 0..1
+//   overrides line j (0..9, left page first) · o.slip 0..1 the amber ribbon slides off its place (0 = in the gutter) · o.ribbon false
+export function nucleusBook(ctx, t, x, y, w, o = {}) {
+  const h = w * .62, rd = clamp(o.read ?? 1), KEEP10 = [0, 0, 1, 0, 0, 0, 0, 1, 0, 0];
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = rgba('#05030f', .45); ctx.beginPath(); ctx.ellipse(w * .04, h * .62, w * .55, h * .16, 0, 0, 7); ctx.fill();
+  for (const sd of [-1, 1]) {
+    const p = new Path2D(); p.moveTo(0, -h * .42); p.quadraticCurveTo(sd * w * .25, -h * .52, sd * w * .5, -h * .44); p.lineTo(sd * w * .5, h * .46); p.quadraticCurveTo(sd * w * .25, h * .38, 0, h * .5); p.closePath();
+    ctx.fillStyle = lin(ctx, 0, 0, sd * w * .5, 0, [[0, mixHex(B.PAPER.edge, '#6a5a6a', .25)], [.25, B.PAPER.body], [1, B.PAPER.lit]]); ctx.fill(p);
+    ctx.strokeStyle = rgba(GOLD.shade, .6); ctx.lineWidth = Math.max(.8, w * .012); ctx.stroke(p);
+  }
+  for (let j = 0; j < 10; j++) {
+    const sd = j < 5 ? -1 : 1, r = j % 5, k = clamp(o.line ? o.line(j) : (KEEP10[j] ? 1 : rd)), yy = -h * .26 + r * h * .15, x0 = sd * w * .08, x1 = sd * w * (r === 4 ? .3 : .43);
+    ctx.strokeStyle = mixHex('#4a4060', GOLD.base, k); ctx.lineWidth = Math.max(1, h * .055); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+    if (k > .05) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(GOLD.lit, .45 * k); ctx.lineWidth = Math.max(2, h * .12); ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); ctx.restore(); }
+  }
+  if (o.ribbon !== false) { const sl = clamp(o.slip ?? 0), rx = lerp(0, w * .3, sl); ctx.fillStyle = AMBER.base; ctx.beginPath(); ctx.moveTo(-w * .025, -h * .46); ctx.lineTo(w * .025, -h * .46); ctx.quadraticCurveTo(rx * .6 + w * .03, h * .1, rx + w * .025, h * .62); ctx.lineTo(rx, h * .56); ctx.lineTo(rx - w * .025, h * .62); ctx.quadraticCurveTo(rx * .6 - w * .03, h * .1, -w * .025, -h * .46); ctx.fill(); }
+  const lit = (o.line ? [...Array(10).keys()].reduce((q, j) => q + clamp(o.line(j)), 0) / 10 : .2 + .8 * rd);
+  if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, 0, 0, w * .9, [[0, rgba(GOLD.lit, .22 * lit)], [1, rgba(GOLD.base, 0)]]); ctx.fillRect(-w, -w, w * 2, w * 2); ctx.restore(); }
+  ctx.restore();
+}
+// microRim(ctx, x, y, rx, ry, o): the dark microscope body round a lens (an ellipse hole); o.a darkness · o.rim 0..1 the cool metal ring
+export function microRim(ctx, x, y, rx, ry, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a; const hole = new Path2D(); hole.rect(-W, -H, W * 3, H * 3); hole.ellipse(x, y, rx, ry, 0, 0, 7);
+  ctx.fillStyle = rad(ctx, x, y, Math.max(rx, ry) * 2.4, [[0, '#0c1236'], [.5, '#070b26'], [1, '#04061a']]); ctx.fill(hole, 'evenodd');
+  const rim = o.rim ?? 1; if (rim > 0) { ctx.strokeStyle = rgba('#8fa3e0', .45 * rim); ctx.lineWidth = 10; ctx.beginPath(); ctx.ellipse(x, y, rx + 6, ry + 6, 0, 0, 7); ctx.stroke(); ctx.strokeStyle = rgba(GOLD.lit, .55 * rim); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(x, y, rx + 13, ry + 13, 0, Math.PI * 1.05, Math.PI * 1.75); ctx.stroke(); }
+  ctx.restore();
+}
+// "?" → flask (H.18 → 1.01): two open polylines resampled to the same count, so one can morph into the other (morphLine).
+export function qmarkPts(x, y, s) {   // a question mark, one stroke: from the left end of the hook round over the top and down the stem (dot apart)
+  const pts = []; for (let i = 0; i <= 30; i++) { const a = lerp(Math.PI * 1.08, Math.PI * 2.42, i / 30); pts.push([x + Math.cos(a) * s * .32, y - s * .62 + Math.sin(a) * s * .3]); }
+  const e = pts[pts.length - 1]; for (let i = 1; i <= 10; i++) { const k = i / 10; pts.push([lerp(e[0], x, k), lerp(e[1], y - s * .12, k)]); }
+  pts.push([x, y + s * .06]); return pts;
+}
+export function flaskPts(x, y, s) {   // a lab flask, one stroke: top of the neck left → down → round the bulb → up the right side (neck at the "?" stem)
+  const pts = [[x - s * .09, y - s * .95], [x - s * .09, y - s * .45]];
+  for (let i = 0; i <= 34; i++) { const a = lerp(Math.PI * 1.32, Math.PI * -.32, i / 34); pts.push([x + Math.cos(a) * s * .36, y - s * .06 - Math.sin(a) * s * .36]); }
+  pts.push([x + s * .09, y - s * .45], [x + s * .09, y - s * .95]); return pts;
+}
+export function resample(pts, n = 90) { const out = []; for (let i = 0; i < n; i++) out.push(polyAt(pts, i / (n - 1))); return out; }
+export function morphLine(ctx, A, B, k, o = {}) {
+  const a = resample(A, 90), b = resample(B, 90), e = quartIO(clamp(k)); const pts = a.map((p, i) => [lerp(p[0], b[i][0], e), lerp(p[1], b[i][1], e)]);
+  ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(o.col || GOLD.lit, .22); ctx.lineWidth = (o.w ?? 10) * 3.2; polyPath(ctx, pts, o.u ?? 1); ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = o.col || GOLD.lit; ctx.lineWidth = o.w ?? 10; polyPath(ctx, pts, o.u ?? 1); ctx.stroke(); ctx.restore();
+  return pts;
+}
+// READING60: an ILLUSTRATIVE blood reading of one 60-year-old (not data): most organs near 60, the kidneys well ahead (2.19), the brain and the
+// immune system young (2.22–2.23)
+export const READING60 = [['heart', 57], ['liver', 63], ['brain', 52], ['lung', 61], ['kidney', 71], ['intestine', 59], ['pancreas', 60], ['artery', 64], ['immune', 50], ['muscle', 62], ['fat', 58]];
+// GOLDT: the gold for big serif words (GOLD.lit reads as cream at 90+ px). say(ctx, t, o): B1's variant of the SATZ-ECHO (object form) of a row, left column (x 110–760):
+//   a serif line (o.big: string, or [[text, col|null], …] for coloured words; o.big2 a second line) rising on o.a, the caps line under it
+//   (o.caps, gold) 0.2 s later, both sinking away before o.b. o.x 110 · o.y baseline (560) · o.size 92 · o.lh line height · o.capsCol · o.ca
+//   time of the caps line (default o.a + .2) · o.out false keeps it standing
+export const GOLDT = '#f2c56b';
+export function say(ctx, t, o) {
+  const a = o.a, b = o.b ?? 1e9, x = o.x ?? 110, y = o.y ?? 560, size = o.size ?? 92, lh = o.lh ?? size * 1.02, outU = o.out === false ? 1 : 1 - span(t, b - .45, b - .05);
+  const u = span(t, a - .12, a + .45) * outU; if (u <= 0) return;
+  const line = (segs, yy, uu) => { if (uu <= 0 || !segs) return; let xx = x; const arr = typeof segs === 'string' ? [[segs, null]] : segs; for (const [txt, col] of arr) { big(ctx, txt, xx, yy, size, uu, { glow: false, col: col || P.cream }); xx += measure(txt, size, true); } };
+  line(o.big, y, u); if (o.big2) line(o.big2, y + lh, span(t, (o.a2 ?? a + .15) - .12, (o.a2 ?? a + .15) + .45) * outU);
+  if (o.caps) { const ca = o.ca ?? a + .22, yc = y + (o.big2 ? lh : 0) + Math.round(size * .66); caps(ctx, o.caps, x + 4, yc, span(t, ca - .1, ca + .45) * outU, { size: o.capsSize ?? 26, col: o.capsCol || GOLD.lit, spacing: .2 }); }
+}
+// QFLASK: where the "?" over you stands at the end of the hook (H.18, wide bathroom) = where the lab flask of 1.01 stands (x, y foot, size)
+export const QFLASK = [960, 520, 150];

@@ -2,7 +2,7 @@
 
 Timing: echtes Timing /home/user/scenario/films/117-ai-will-make-your-body-age-backwards/code/audio/timing.json. Zeiten = Satzanfang; eine Zeile läuft bis zur nächsten.
 
-Film 17:29.0 (inkl. 15 s Endbild) · 280 Zeilen · 134 neue Motive · **Erklärgrafik 67.2 %** (Ziel 60–70 %) · E 551 s · M 288 s · S 73 s · W 41 s · C 80 s (7.7 % Clips)
+Film 17:24.5 (inkl. 15 s Endbild) · 280 Zeilen · 134 neue Motive · **Erklärgrafik 67.5 %** (Ziel 60–70 %) · E 551 s · M 288 s · S 73 s · W 41 s · C 76 s (7.3 % Clips)
 
 Typ: E Erklärgrafik (1) · M Grafik auf einem Szenen-Objekt (0,5) · S Szene · W Leitbild-Anker (Rückspul-Taste, Thumbnail B) · C Originalclip (je 0).
 Marke: N neues Motiv · B Beat im laufenden Motiv · A Leitbild-Anker · * Wow des Kapitels · MR letztes Bild vor der Werbepause (danach harter Schnitt mit Formreim) · R Rückspul-Geste (Bewegung läuft sichtbar rückwärts).
@@ -13,9 +13,9 @@ Chunk = Szenendatei scenes/cNN.mjs (Builder B1 c01–c06 · B2 c07–c11 · B3 c
 - 2: 1:51.4–4:30.2 · 41 Zeilen · 25 neue Motive · Erklärgrafik 74 %
 - 3: 4:30.2–8:00.0 · 55 Zeilen · 23 neue Motive · Erklärgrafik 67 %
 - 4: 8:00.0–10:13.9 · 39 Zeilen · 19 neue Motive · Erklärgrafik 76 %
-- 5: 10:13.9–13:40.8 · 52 Zeilen · 23 neue Motive · Erklärgrafik 67 %
-- 6: 13:40.8–15:23.8 · 26 Zeilen · 13 neue Motive · Erklärgrafik 74 %
-- S: 15:23.8–17:14.0 · 33 Zeilen · 11 neue Motive · Erklärgrafik 51 %
+- 5: 10:13.9–13:37.4 · 52 Zeilen · 23 neue Motive · Erklärgrafik 68 %
+- 6: 13:37.4–15:19.3 · 26 Zeilen · 13 neue Motive · Erklärgrafik 75 %
+- S: 15:19.3–17:09.5 · 33 Zeilen · 11 neue Motive · Erklärgrafik 51 %
 
 
 ## H · HOOK · the mirror at sixty, cells that remember
@@ -247,93 +247,93 @@ Chunk = Szenendatei scenes/cNN.mjs (Builder B1 c01–c06 · B2 c07–c11 · B3 c
 | 5.29 | 11:59.0 | 1.8 | E | The other half is when. | WHEN leuchtet auf | B | c13 |
 | 5.30 | 12:00.8 | 1.1 | E | Not today. | ein Kalenderblatt TODAY wird durchgestrichen: NOT TODAY | N | c13 |
 | 5.31 | 12:01.8 | 3.9 | M | Even the man whose machines designed rentosertib says so. | Namenskarte ALEX ZHAVORONKOV · HIS MACHINES DESIGNED RENTOSERTIB, Portal in den Clip | N | c13 |
-| C6 | 12:05.8 | 18.2 | C | [CLIP C6] | ORIGINALCLIP Zhavoronkov bildfüllend, Bauchbinde ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · BIOCENTURY · 18 DEC 2026; raus per Pull in die Spannweite von 5.32 |  | c13 |
-| 5.32 | 12:24.0 | 3.1 | E | Here is a realistic range, not a promise. | eine Spannweite statt eines Punkts: A REALISTIC RANGE · NOT A PROMISE | N | c14 |
-| 5.33 | 12:27.1 | 9.0 | E | If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold. | Zeitstrahl ab AGE 50: Behandlungen für einzelne Krankheiten (Auge, Lunge) bei ≈ 10 YEARS · IF THE TRIALS HOLD | B | c14 |
-| 5.34 | 12:36.1 | 4.6 | E | A reverse aging treatment you take simply because you're getting older is further out. | weiter hinten auf dem Strahl ein zweiter Bereich: REVERSE AGING FOR AGING ITSELF · FURTHER OUT | B | c14 |
-| 5.35 | 12:40.7 | 2.6 | E | Think of your late sixties or your seventies. | der Bereich LATE 60s – 70s leuchtet | B | c14 |
-| 5.36 | 12:43.3 | 2.5 | E | Software can line up better candidates. | Software stellt Kandidaten in eine Reihe | N | c14 |
-| 5.37 | 12:45.8 | 3.9 | E | It can't make a human body heal on a faster schedule. | daneben eine Heilungsbahn mit fester Geschwindigkeit, die sich nicht beschleunigen lässt: A BODY HEALS ON ITS OWN SCHEDULE | B | c14 |
-| 5.38 | 12:49.8 | 4.2 | E | Where the machines do save time is before the trials even begin. | der Abschnitt vor den Studien wird kürzer: BEFORE THE TRIALS | B | c14 |
-| 5.39 | 12:53.9 | 8.1 | E | A search that used to eat years now takes months, so more candidates reach the starting line, and fewer of them are long shots. | YEARS → MONTHS, mehr Kandidaten an der Startlinie, weniger Außenseiter | B | c14 |
-| 5.40 | 13:02.0 | 1.7 | M | The late twenty-thirties. | Stempel LATE 2030s | N | c14 |
-| 5.41 | 13:03.7 | 1.6 | S | A routine checkup. | eine Arztpraxis im Morgenlicht, Routineuntersuchung, du auf dem Stuhl | N | c14 |
-| 5.42 | 13:05.2 | 5.9 | E | Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged. | der Ausdruck mit deinem Namen: CHOLESTEROL + 11 ORGAN AGES, eine Zeile markiert | N | c14 |
-| 5.43 | 13:11.2 | 3.2 | E | Your liver reads nine years older than the rest of you. | LIVER +9 YEARS | B | c14 |
-| 5.44 | 13:14.4 | 3.7 | M | For the first time, a number like that doesn't just sit in your file. | eine Akte, die sich nicht schließt | B | c14 |
-| 5.45 | 13:18.0 | 2.1 | E | It comes with somewhere to go next. | ein Pfeil von der Zeile zu NEXT STEP | B | c14 |
-| 5.46 | 13:20.1 | 5.3 | E | Six months later, a fresh sample goes back to the same machine, and the flagged line has moved. | SIX MONTHS LATER: neue Probe in dieselbe Maschine, der markierte Marker ist zurückgerückt | B R | c14 |
-| 5.47 | 13:25.4 | 1.0 | M | No fanfare. | kein Konfetti, nur das ruhige Papier | B | c14 |
-| 5.48 | 13:26.4 | 2.4 | E | Just a reading that went the right way. | ein kleiner Haken neben der Zeile: THE RIGHT WAY | B | c14 |
-| 5.49 | 13:28.8 | 2.9 | E | The first people in that chair won't be the rich. | der Stuhl, ein Münzstapel wird durchgestrichen: NOT THE RICH | N | c14 |
-| 5.50 | 13:31.7 | 4.8 | E | They'll be the sick, because trials begin with patients who have something to lose. | Patienten-Figuren treten zuerst an: THE SICK · TRIALS BEGIN WITH PATIENTS | B | c14 |
-| 5.51 | 13:36.5 | 4.3 | E | And that whole future rests on one thing. | alles schrumpft auf einen einzigen Punkt: ONE THING (MR: der Punkt reimt auf den Messpunkt in 6.01) | N MR | c14 |
+| C6 | 12:05.8 | 14.8 | C | [CLIP C6] | ORIGINALCLIP Zhavoronkov bildfüllend, Bauchbinde ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · BIOCENTURY · 18 DEC 2026; raus per Pull in die Spannweite von 5.32 |  | c13 |
+| 5.32 | 12:20.5 | 3.1 | E | Here is a realistic range, not a promise. | eine Spannweite statt eines Punkts: A REALISTIC RANGE · NOT A PROMISE | N | c14 |
+| 5.33 | 12:23.6 | 9.0 | E | If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold. | Zeitstrahl ab AGE 50: Behandlungen für einzelne Krankheiten (Auge, Lunge) bei ≈ 10 YEARS · IF THE TRIALS HOLD | B | c14 |
+| 5.34 | 12:32.6 | 4.6 | E | A reverse aging treatment you take simply because you're getting older is further out. | weiter hinten auf dem Strahl ein zweiter Bereich: REVERSE AGING FOR AGING ITSELF · FURTHER OUT | B | c14 |
+| 5.35 | 12:37.2 | 2.6 | E | Think of your late sixties or your seventies. | der Bereich LATE 60s – 70s leuchtet | B | c14 |
+| 5.36 | 12:39.9 | 2.5 | E | Software can line up better candidates. | Software stellt Kandidaten in eine Reihe | N | c14 |
+| 5.37 | 12:42.4 | 3.9 | E | It can't make a human body heal on a faster schedule. | daneben eine Heilungsbahn mit fester Geschwindigkeit, die sich nicht beschleunigen lässt: A BODY HEALS ON ITS OWN SCHEDULE | B | c14 |
+| 5.38 | 12:46.3 | 4.2 | E | Where the machines do save time is before the trials even begin. | der Abschnitt vor den Studien wird kürzer: BEFORE THE TRIALS | B | c14 |
+| 5.39 | 12:50.5 | 8.1 | E | A search that used to eat years now takes months, so more candidates reach the starting line, and fewer of them are long shots. | YEARS → MONTHS, mehr Kandidaten an der Startlinie, weniger Außenseiter | B | c14 |
+| 5.40 | 12:58.5 | 1.7 | M | The late twenty-thirties. | Stempel LATE 2030s | N | c14 |
+| 5.41 | 13:00.2 | 1.6 | S | A routine checkup. | eine Arztpraxis im Morgenlicht, Routineuntersuchung, du auf dem Stuhl | N | c14 |
+| 5.42 | 13:01.8 | 5.9 | E | Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged. | der Ausdruck mit deinem Namen: CHOLESTEROL + 11 ORGAN AGES, eine Zeile markiert | N | c14 |
+| 5.43 | 13:07.7 | 3.2 | E | Your liver reads nine years older than the rest of you. | LIVER +9 YEARS | B | c14 |
+| 5.44 | 13:10.9 | 3.7 | M | For the first time, a number like that doesn't just sit in your file. | eine Akte, die sich nicht schließt | B | c14 |
+| 5.45 | 13:14.6 | 2.1 | E | It comes with somewhere to go next. | ein Pfeil von der Zeile zu NEXT STEP | B | c14 |
+| 5.46 | 13:16.7 | 5.3 | E | Six months later, a fresh sample goes back to the same machine, and the flagged line has moved. | SIX MONTHS LATER: neue Probe in dieselbe Maschine, der markierte Marker ist zurückgerückt | B R | c14 |
+| 5.47 | 13:21.9 | 1.0 | M | No fanfare. | kein Konfetti, nur das ruhige Papier | B | c14 |
+| 5.48 | 13:22.9 | 2.4 | E | Just a reading that went the right way. | ein kleiner Haken neben der Zeile: THE RIGHT WAY | B | c14 |
+| 5.49 | 13:25.3 | 2.9 | E | The first people in that chair won't be the rich. | der Stuhl, ein Münzstapel wird durchgestrichen: NOT THE RICH | N | c14 |
+| 5.50 | 13:28.2 | 4.8 | E | They'll be the sick, because trials begin with patients who have something to lose. | Patienten-Figuren treten zuerst an: THE SICK · TRIALS BEGIN WITH PATIENTS | B | c14 |
+| 5.51 | 13:33.0 | 4.3 | E | And that whole future rests on one thing. | alles schrumpft auf einen einzigen Punkt: ONE THING (MR: der Punkt reimt auf den Messpunkt in 6.01) | N MR | c14 |
 
 ## 6 · TRUST · the readings must be trustworthy, Kaeberlein, the spread, a clock can be fooled
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
 |---|---|---|---|---|---|---|---|
-| 6.01 | 13:40.8 | 2.4 | E | The readings have to be trustworthy. | HARTER SCHNITT (Werbepause 5): ein einzelner Messpunkt auf einem Lineal, die Nacht kehrt zurück (Kapitel-Welt S): TRUSTWORTHY? | N | c15 |
-| 6.02 | 13:43.3 | 3.6 | M | Everyone in this field wants them to be, for a simple reason. | viele kleine Figuren stehen um das Lineal und hoffen | B | c15 |
-| 6.03 | 13:46.9 | 5.1 | E | Proving that something slows aging the old way means waiting for people to grow old. | der alte Weg: ein Studien-Zeitstrahl über Jahrzehnte, Figuren werden älter: WAIT FOR PEOPLE TO GROW OLD | N | c15 |
-| 6.04 | 13:52.0 | 4.4 | E | A reading you could trust might turn twenty years of waiting into two. | ein vertrauenswürdiger Messwert staucht den Strahl: 20 YEARS → 2 (Wow S1) | B * | c15 |
-| 6.05 | 13:56.4 | 3.9 | M | That's exactly where the field's most stubborn critic comes in. | eine Figur tritt aus der Menge: THE MOST STUBBORN CRITIC | N | c15 |
-| 6.06 | 14:00.3 | 3.4 | M | Matt Kaeberlein has spent his career studying aging. | Namenskarte MATT KAEBERLEIN · AGING RESEARCHER | B | c15 |
-| 6.07 | 14:03.7 | 1.9 | E | He is not against the science. | SCIENCE ✓ | N | c15 |
-| 6.08 | 14:05.6 | 2.5 | E | He is against selling it before it works. | SELLING IT BEFORE IT WORKS ✗ | B | c15 |
-| 6.09 | 14:08.1 | 3.7 | E | And his verdict on the age tests you can order online is blunt. | Versandkits für Alterstests (Schachteln) stapeln sich: ORDER ONLINE | N | c15 |
-| 6.10 | 14:11.8 | 2.8 | E | He calls them statistically meaningless. | sein Wortlaut als Zitat: “STATISTICALLY MEANINGLESS” | B | c15 |
-| 6.11 | 14:14.6 | 1.1 | M | He didn't just say it. | die Zitatzeile bleibt, ein Stift setzt an | B | c15 |
-| 6.12 | 14:15.7 | 1.8 | M | He tested it on himself. | seine Figur mit einem Probenröhrchen | N | c15 |
-| 6.13 | 14:17.6 | 4.3 | E | On the same day, he sent his own sample to several test makers. | eine Probe teilt sich in mehrere Umschläge an mehrere Testfirmen: SAME DAY · SAME BODY | B | c15 |
-| C14 | 14:21.9 | 17.0 | C | [CLIP C14] | ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025; raus per Pull in die Einzelfigur von 6.14 |  | c15 |
-| 6.14 | 14:38.9 | 1.2 | E | One body. | eine Figur: ONE BODY | N | c15 |
-| 6.15 | 14:40.2 | 1.1 | E | One day. | ein Kalenderblatt: ONE DAY | B | c15 |
-| 6.16 | 14:41.2 | 2.7 | E | A spread of almost twenty years. | neun Messwerte fallen auf ein Lineal 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, sein Alter 53½ markiert, Klammer ≈ 20 YEARS | N * | c15 |
-| 6.17 | 14:43.9 | 7.7 | E | So if a company offers to tell you your biological age from a mail-in kit, treat the number as a rumor, not a diagnosis. | die Zahl aus dem Kit wird zur Sprechblase RUMOR, das Wort DIAGNOSIS bleibt leer | N | c15 |
-| 6.18 | 14:51.6 | 2.6 | M | His point goes deeper than sloppy kits. | die Kits rücken zur Seite: DEEPER THAN SLOPPY KITS | B | c15 |
-| 6.19 | 14:54.2 | 6.6 | E | A test like that, he says, measures something that only tracks something else that only tracks your health. | Kette TEST → tracks → SOMETHING → tracks → HEALTH, jedes Glied gestrichelt | N | c15 |
-| 6.20 | 15:00.7 | 2.4 | M | And he's right about something important. | die Kette bleibt, ein Haken an seiner Karte: HE'S RIGHT | B | c15 |
-| 6.21 | 15:03.1 | 2.1 | E | A clock can be fooled. | ein Finger schiebt den Marker eines Lineals: A CLOCK CAN BE FOOLED | N | c15 |
-| 6.22 | 15:05.1 | 5.2 | E | You could build a drug that makes the clock read younger without making a single person healthier. | eine Tablette lässt den Marker jung springen, der Körperumriss bleibt grau: NOT ONE PERSON HEALTHIER | B | c15 |
-| 6.23 | 15:10.3 | 4.7 | E | A field that chases the reading instead of the life behind it will fool itself. | eine Menge rennt dem Marker hinterher statt dem Menschen dahinter | N | c15 |
-| 6.24 | 15:15.1 | 3.1 | E | His worry isn't that reverse aging is a false dream. | FALSE DREAM wird gestrichen | N | c15 |
-| 6.25 | 15:18.2 | 5.6 | E | It's that a fake number sold today could poison trust in the real one later. | eine falsche Zahl von heute zieht einen Sprung durch das Glas der echten Zahl von morgen: POISONED TRUST | B | c15 |
+| 6.01 | 13:37.4 | 2.4 | E | The readings have to be trustworthy. | HARTER SCHNITT (Werbepause 5): ein einzelner Messpunkt auf einem Lineal, die Nacht kehrt zurück (Kapitel-Welt S): TRUSTWORTHY? | N | c15 |
+| 6.02 | 13:39.8 | 3.6 | M | Everyone in this field wants them to be, for a simple reason. | viele kleine Figuren stehen um das Lineal und hoffen | B | c15 |
+| 6.03 | 13:43.4 | 5.1 | E | Proving that something slows aging the old way means waiting for people to grow old. | der alte Weg: ein Studien-Zeitstrahl über Jahrzehnte, Figuren werden älter: WAIT FOR PEOPLE TO GROW OLD | N | c15 |
+| 6.04 | 13:48.6 | 4.4 | E | A reading you could trust might turn twenty years of waiting into two. | ein vertrauenswürdiger Messwert staucht den Strahl: 20 YEARS → 2 (Wow S1) | B * | c15 |
+| 6.05 | 13:53.0 | 3.9 | M | That's exactly where the field's most stubborn critic comes in. | eine Figur tritt aus der Menge: THE MOST STUBBORN CRITIC | N | c15 |
+| 6.06 | 13:56.9 | 3.4 | M | Matt Kaeberlein has spent his career studying aging. | Namenskarte MATT KAEBERLEIN · AGING RESEARCHER | B | c15 |
+| 6.07 | 14:00.3 | 1.9 | E | He is not against the science. | SCIENCE ✓ | N | c15 |
+| 6.08 | 14:02.1 | 2.5 | E | He is against selling it before it works. | SELLING IT BEFORE IT WORKS ✗ | B | c15 |
+| 6.09 | 14:04.6 | 3.7 | E | And his verdict on the age tests you can order online is blunt. | Versandkits für Alterstests (Schachteln) stapeln sich: ORDER ONLINE | N | c15 |
+| 6.10 | 14:08.3 | 2.8 | E | He calls them statistically meaningless. | sein Wortlaut als Zitat: “STATISTICALLY MEANINGLESS” | B | c15 |
+| 6.11 | 14:11.1 | 1.1 | M | He didn't just say it. | die Zitatzeile bleibt, ein Stift setzt an | B | c15 |
+| 6.12 | 14:12.3 | 1.8 | M | He tested it on himself. | seine Figur mit einem Probenröhrchen | N | c15 |
+| 6.13 | 14:14.1 | 4.3 | E | On the same day, he sent his own sample to several test makers. | eine Probe teilt sich in mehrere Umschläge an mehrere Testfirmen: SAME DAY · SAME BODY | B | c15 |
+| C14 | 14:18.5 | 16.0 | C | [CLIP C14] | ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025; raus per Pull in die Einzelfigur von 6.14 |  | c15 |
+| 6.14 | 14:34.5 | 1.2 | E | One body. | eine Figur: ONE BODY | N | c15 |
+| 6.15 | 14:35.7 | 1.1 | E | One day. | ein Kalenderblatt: ONE DAY | B | c15 |
+| 6.16 | 14:36.8 | 2.7 | E | A spread of almost twenty years. | neun Messwerte fallen auf ein Lineal 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, sein Alter 53½ markiert, Klammer ≈ 20 YEARS | N * | c15 |
+| 6.17 | 14:39.4 | 7.7 | E | So if a company offers to tell you your biological age from a mail-in kit, treat the number as a rumor, not a diagnosis. | die Zahl aus dem Kit wird zur Sprechblase RUMOR, das Wort DIAGNOSIS bleibt leer | N | c15 |
+| 6.18 | 14:47.1 | 2.6 | M | His point goes deeper than sloppy kits. | die Kits rücken zur Seite: DEEPER THAN SLOPPY KITS | B | c15 |
+| 6.19 | 14:49.7 | 6.6 | E | A test like that, he says, measures something that only tracks something else that only tracks your health. | Kette TEST → tracks → SOMETHING → tracks → HEALTH, jedes Glied gestrichelt | N | c15 |
+| 6.20 | 14:56.3 | 2.4 | M | And he's right about something important. | die Kette bleibt, ein Haken an seiner Karte: HE'S RIGHT | B | c15 |
+| 6.21 | 14:58.6 | 2.1 | E | A clock can be fooled. | ein Finger schiebt den Marker eines Lineals: A CLOCK CAN BE FOOLED | N | c15 |
+| 6.22 | 15:00.7 | 5.2 | E | You could build a drug that makes the clock read younger without making a single person healthier. | eine Tablette lässt den Marker jung springen, der Körperumriss bleibt grau: NOT ONE PERSON HEALTHIER | B | c15 |
+| 6.23 | 15:05.9 | 4.7 | E | A field that chases the reading instead of the life behind it will fool itself. | eine Menge rennt dem Marker hinterher statt dem Menschen dahinter | N | c15 |
+| 6.24 | 15:10.6 | 3.1 | E | His worry isn't that reverse aging is a false dream. | FALSE DREAM wird gestrichen | N | c15 |
+| 6.25 | 15:13.7 | 5.6 | E | It's that a fake number sold today could poison trust in the real one later. | eine falsche Zahl von heute zieht einen Sprung durch das Glas der echten Zahl von morgen: POISONED TRUST | B | c15 |
 
 ## S · THE CLOSE · the verdict, the compass, what is in your hands, the mirror at 60 → 30, the leitbild
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
 |---|---|---|---|---|---|---|---|
-| S.01 | 15:23.8 | 2.1 | M | So the verdict is this. | THE VERDICT | N | c15 |
-| S.02 | 15:25.9 | 4.4 | E | The skeptics are right about the clocks, and wrong about what that means. | zwei Spalten: RIGHT ABOUT THE CLOCKS ✓ · WRONG ABOUT WHAT IT MEANS ✗ | B | c15 |
-| S.03 | 15:30.2 | 2.6 | E | The clocks were never supposed to be the proof. | NOT THE PROOF | B | c15 |
-| S.04 | 15:32.9 | 3.2 | E | They're the compass that tells the machines where to search. | das Lineal schwingt zu einer Kompassnadel und zeigt den Maschinen, wo sie suchen: A COMPASS (Wow S2) | N * | c15 |
-| S.05 | 15:36.1 | 5.5 | E | The proof is a road you can see at night, a winter you get through, a suitcase you lift. | drei Bilder nebeneinander: Straße bei Nacht klar zu sehen · ein Winter · ein Koffer oben: THE PROOF | N | c15 |
-| S.06 | 15:41.6 | 4.1 | E | Every treatment should have to clear that bar, not just move a number. | eine Schwelle PROOF, ein bloßer Zahlensprung kommt nicht darüber | B | c15 |
-| S.07 | 15:45.7 | 2.5 | S | Which leaves one part already in your hands. | Morgendämmerung: du siehst auf deine Hände | N | c16 |
-| S.08 | 15:48.2 | 3.9 | M | A rewind, when it comes, will need something to work with. | die Rückspul-Taste klein neben deinen Händen: NEEDS SOMETHING TO WORK WITH | B | c16 |
-| S.09 | 15:52.0 | 3.3 | S | Lift something heavy, especially past forty. | du hebst eine schwere Kiste; Etikett PAST 40 | N | c16 |
-| S.10 | 15:55.4 | 4.6 | E | Every bit of muscle you keep is muscle no future drug has to rebuild. | zwei Balken: MUSCLE YOU KEEP = MUSCLE NO DRUG HAS TO REBUILD | N | c16 |
-| S.11 | 16:00.0 | 1.7 | M | Want a reading of your own today? | A READING OF YOUR OWN? | B | c16 |
-| S.12 | 16:01.7 | 5.6 | E | Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase. | das Versandkit wird gestrichen; es bleiben eine Blutdruckmanschette und ein Koffer mit Strecke: BLOOD PRESSURE · HOW FAR YOU CAN CARRY | N | c16 |
-| S.13 | 16:07.3 | 2.0 | M | They're crude, but they're honest. | CRUDE · HONEST | B | c16 |
-| S.14 | 16:09.4 | 8.0 | M | Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good. | Kanal-Namenskarte SIMON · LIFE UNLIMITED, zwei Spalten WORKS · ONLY SOUNDS GOOD | N | c16 |
-| S.15 | 16:17.4 | 3.2 | M | If you want to begin somewhere, begin there. | BEGIN THERE | B | c16 |
-| S.16 | 16:20.6 | 3.7 | S | Now go back to that morning at sixty, in front of the mirror. | der Badezimmerspiegel mit 60, jetzt im Morgenlicht, Stempel AGE 60 | N | c16 |
-| S.17 | 16:24.2 | 2.1 | S | You were reading a list of losses. | die drei Zettel als Liste der Verluste | B | c16 |
-| S.18 | 16:26.3 | 0.8 | S | The cut. | Zettel 1 löst sich: der Schnitt schließt sich | B R | c16 |
-| S.19 | 16:27.1 | 0.9 | S | The cold. | Zettel 2 löst sich: der Atem ist klar | B R | c16 |
-| S.20 | 16:28.0 | 1.3 | S | The suitcase. | Zettel 3 löst sich: der Koffer ist oben | B R | c16 |
-| S.21 | 16:29.3 | 2.8 | S | But the person you were at thirty never left. | der Stempel rollt rückwärts 60 → 30; im Spiegel steht dieselbe Silhouette (Wow des Schlusses) | B * R | c16 |
-| S.22 | 16:32.1 | 3.3 | E | Every page is still there, in every cell. | in jeder Zelle das Buch, jede Seite noch da | N | c16 |
-| S.23 | 16:35.4 | 4.9 | E | For all of human history, only a brand new life could open that book from the beginning. | eine neue Lebenszelle öffnet das Buch auf Seite eins: ONLY A NEW LIFE · FROM THE BEGINNING | B | c16 |
-| S.24 | 16:40.3 | 5.7 | E | Now a machine is learning where the page is, and exactly how far to turn it. | eine Cyan-Scheibe findet die Stelle des Lesebändchens und blättert genau so weit zurück | B R | c16 |
-| S.25 | 16:45.9 | 2.6 | W | Your body never forgot how to be young. | LEITBILD-Anker 3: die Rückspul-Taste, du an der Taste; Kernsatz Zeile 1 steigt: YOUR BODY NEVER FORGOT HOW TO BE YOUNG | N A | c16 |
-| S.26 | 16:48.5 | 2.0 | W | It only lost its place. | Zeile 2: IT ONLY LOST ITS PLACE | B A | c16 |
-| S.27 | 16:50.5 | 4.4 | W | And for the first time, something is learning to show it where to look. | die Platinenlinien leuchten auf, das Licht der Taste fällt auf dich: LEARNING TO SHOW IT WHERE TO LOOK | B A * | c16 |
-| S.28 | 16:54.9 | 8.8 | W | A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward. | Rückzug: entlang des Lichtteppichs erscheinen viele kleine Figuren: EVERYONE, NOT ONLY THE FIRST IN LINE | B A | c16 |
-| S.29 | 17:03.7 | 1.5 | W | Would you like to be part of that? | du drehst dich halb zu uns | B A | c16 |
-| S.30 | 17:05.2 | 1.4 | E | Subscribe. | Abo-Knopf: SUBSCRIBE | B | c16 |
-| S.31 | 17:06.7 | 2.7 | W | Want to learn how films like this are made? | der Kurs-Satz klein unten; das Leitbild atmet | B A | c16 |
-| S.32 | 17:09.4 | 1.9 | W | I will share my knowledge soon. | SOON | B A | c16 |
-| S.33 | 17:11.3 | 2.7 | W | The waitlist is in the pinned comment. | WAITLIST IN THE PINNED COMMENT; danach 15 s ruhiges Endbild (Rückspul-Taste, du, Platz für den Endscreen) | B A | c16 |
+| S.01 | 15:19.3 | 2.1 | M | So the verdict is this. | THE VERDICT | N | c15 |
+| S.02 | 15:21.4 | 4.4 | E | The skeptics are right about the clocks, and wrong about what that means. | zwei Spalten: RIGHT ABOUT THE CLOCKS ✓ · WRONG ABOUT WHAT IT MEANS ✗ | B | c15 |
+| S.03 | 15:25.8 | 2.6 | E | The clocks were never supposed to be the proof. | NOT THE PROOF | B | c15 |
+| S.04 | 15:28.4 | 3.2 | E | They're the compass that tells the machines where to search. | das Lineal schwingt zu einer Kompassnadel und zeigt den Maschinen, wo sie suchen: A COMPASS (Wow S2) | N * | c15 |
+| S.05 | 15:31.6 | 5.5 | E | The proof is a road you can see at night, a winter you get through, a suitcase you lift. | drei Bilder nebeneinander: Straße bei Nacht klar zu sehen · ein Winter · ein Koffer oben: THE PROOF | N | c15 |
+| S.06 | 15:37.1 | 4.1 | E | Every treatment should have to clear that bar, not just move a number. | eine Schwelle PROOF, ein bloßer Zahlensprung kommt nicht darüber | B | c15 |
+| S.07 | 15:41.2 | 2.5 | S | Which leaves one part already in your hands. | Morgendämmerung: du siehst auf deine Hände | N | c16 |
+| S.08 | 15:43.8 | 3.9 | M | A rewind, when it comes, will need something to work with. | die Rückspul-Taste klein neben deinen Händen: NEEDS SOMETHING TO WORK WITH | B | c16 |
+| S.09 | 15:47.6 | 3.3 | S | Lift something heavy, especially past forty. | du hebst eine schwere Kiste; Etikett PAST 40 | N | c16 |
+| S.10 | 15:50.9 | 4.6 | E | Every bit of muscle you keep is muscle no future drug has to rebuild. | zwei Balken: MUSCLE YOU KEEP = MUSCLE NO DRUG HAS TO REBUILD | N | c16 |
+| S.11 | 15:55.6 | 1.7 | M | Want a reading of your own today? | A READING OF YOUR OWN? | B | c16 |
+| S.12 | 15:57.2 | 5.6 | E | Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase. | das Versandkit wird gestrichen; es bleiben eine Blutdruckmanschette und ein Koffer mit Strecke: BLOOD PRESSURE · HOW FAR YOU CAN CARRY | N | c16 |
+| S.13 | 16:02.9 | 2.0 | M | They're crude, but they're honest. | CRUDE · HONEST | B | c16 |
+| S.14 | 16:04.9 | 8.0 | M | Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good. | Kanal-Namenskarte SIMON · LIFE UNLIMITED, zwei Spalten WORKS · ONLY SOUNDS GOOD | N | c16 |
+| S.15 | 16:12.9 | 3.2 | M | If you want to begin somewhere, begin there. | BEGIN THERE | B | c16 |
+| S.16 | 16:16.1 | 3.7 | S | Now go back to that morning at sixty, in front of the mirror. | der Badezimmerspiegel mit 60, jetzt im Morgenlicht, Stempel AGE 60 | N | c16 |
+| S.17 | 16:19.8 | 2.1 | S | You were reading a list of losses. | die drei Zettel als Liste der Verluste | B | c16 |
+| S.18 | 16:21.9 | 0.8 | S | The cut. | Zettel 1 löst sich: der Schnitt schließt sich | B R | c16 |
+| S.19 | 16:22.7 | 0.9 | S | The cold. | Zettel 2 löst sich: der Atem ist klar | B R | c16 |
+| S.20 | 16:23.6 | 1.3 | S | The suitcase. | Zettel 3 löst sich: der Koffer ist oben | B R | c16 |
+| S.21 | 16:24.9 | 2.8 | S | But the person you were at thirty never left. | der Stempel rollt rückwärts 60 → 30; im Spiegel steht dieselbe Silhouette (Wow des Schlusses) | B * R | c16 |
+| S.22 | 16:27.7 | 3.3 | E | Every page is still there, in every cell. | in jeder Zelle das Buch, jede Seite noch da | N | c16 |
+| S.23 | 16:31.0 | 4.9 | E | For all of human history, only a brand new life could open that book from the beginning. | eine neue Lebenszelle öffnet das Buch auf Seite eins: ONLY A NEW LIFE · FROM THE BEGINNING | B | c16 |
+| S.24 | 16:35.8 | 5.7 | E | Now a machine is learning where the page is, and exactly how far to turn it. | eine Cyan-Scheibe findet die Stelle des Lesebändchens und blättert genau so weit zurück | B R | c16 |
+| S.25 | 16:41.5 | 2.6 | W | Your body never forgot how to be young. | LEITBILD-Anker 3: die Rückspul-Taste, du an der Taste; Kernsatz Zeile 1 steigt: YOUR BODY NEVER FORGOT HOW TO BE YOUNG | N A | c16 |
+| S.26 | 16:44.1 | 2.0 | W | It only lost its place. | Zeile 2: IT ONLY LOST ITS PLACE | B A | c16 |
+| S.27 | 16:46.1 | 4.4 | W | And for the first time, something is learning to show it where to look. | die Platinenlinien leuchten auf, das Licht der Taste fällt auf dich: LEARNING TO SHOW IT WHERE TO LOOK | B A * | c16 |
+| S.28 | 16:50.5 | 8.8 | W | A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward. | Rückzug: entlang des Lichtteppichs erscheinen viele kleine Figuren: EVERYONE, NOT ONLY THE FIRST IN LINE | B A | c16 |
+| S.29 | 16:59.2 | 1.5 | W | Would you like to be part of that? | du drehst dich halb zu uns | B A | c16 |
+| S.30 | 17:00.8 | 1.4 | E | Subscribe. | Abo-Knopf: SUBSCRIBE | B | c16 |
+| S.31 | 17:02.2 | 2.7 | W | Want to learn how films like this are made? | der Kurs-Satz klein unten; das Leitbild atmet | B A | c16 |
+| S.32 | 17:04.9 | 1.9 | W | I will share my knowledge soon. | SOON | B A | c16 |
+| S.33 | 17:06.8 | 2.7 | W | The waitlist is in the pinned comment. | WAITLIST IN THE PINNED COMMENT; danach 15 s ruhiges Endbild (Rückspul-Taste, du, Platz für den Endscreen) | B A | c16 |
