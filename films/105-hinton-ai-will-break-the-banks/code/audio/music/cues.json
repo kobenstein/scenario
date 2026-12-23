@@ -1,0 +1,44 @@
+[
+{
+"f": "M0",
+"from": 0.0,
+"fin": 2.0,
+"note": "H hook: Hinton thinks A.I. will break the banks, Nobel, three banks, K1 in his own words, your money is a number on a bank's computer, his plan protects a saver (film 90 M0: a low drone from the first second, single cold piano notes, faint glass; stillness that is slightly wrong)"
+},
+{
+"f": "M1",
+"from_word": "That danger is no longer just theory",
+"dt": -0.6,
+"fin": 3.0,
+"note": "chapter 1 the preview: the OpenAI test arena, the agents break out and are locked out, no agent told a human, warning shot, Bank of England, a race against a clock, up to MID-ROLL 1 (film 90 M2: darker and colder, deep drone, slow bowed glass, minor piano motifs that never complete; tension that creeps but never gets loud). Hook end = cross-fade, no break (REGELN §4)"
+},
+{
+"f": "M2",
+"from_midroll": 1,
+"fin": 1.4,
+"note": "chapter 2 the clock from the MID-ROLL 1 cut: 300 days -> almost no time, the 27-year-old flaw, Ghana, Maryland, K3 Warsh, Superintelligence, up to MID-ROLL 2 (film 81 M4: focused and analytical, then darker and colder, a slow clock-like but beatless piano interval, deep drone, frosted glass)"
+},
+{
+"f": "M3",
+"from_midroll": 2,
+"fin": 1.4,
+"note": "chapter 3 plan B from the MID-ROLL 2 cut: deposit insurance, access, the lockout, a hack is not a bankruptcy, the shared supplier, K4b Bailey, subscribe 1, up to MID-ROLL 3 (film 90 M3: focused and analytical, open fifths, soft slow piano, glass harmonica; calm and steady, a thread of resolve; vocals stem -18 dB in the original, subtracted)"
+},
+{
+"f": "M4",
+"from_midroll": 3,
+"fin": 1.4,
+"note": "chapter 4 who protects the bank from the MID-ROLL 3 cut: G7 and ECB, whistleblowers, examiners inside the labs, the hotline, K2 Hinton (film 81 M5: the drone slowly opens into brighter open chords, warmer felt piano, a careful thread of hope, never triumphant)"
+},
+{
+"f": "M5",
+"from_word": "So is he right about the banks",
+"dt": -1.0,
+"fin": 3.0,
+"fade_end": {
+"start_before_end": 15.0,
+"to_before_end": 1.0
+},
+"note": "close: the verdict, what to do, the core line, subscribe 2, course line, the number with your name on it; fades out over the 15 s end screen (film 90 M4: starts cool and focused, then the pads warm into soft strings and felt piano, only slightly warm, never triumphant; vocals stem -20 dB in the original, subtracted)"
+}
+]

@@ -724,5 +724,17 @@
   ],
   "thumbnail_quelle": "drive:#115/2 Thumbnails (V2: a-kurve, b5-balken-beschriftet, c-helix)",
   "code_herkunft": "films/115-ai-discoveries/code"
+ },
+ {
+  "nr": 105,
+  "ordner": "105-hinton-ai-will-break-the-banks",
+  "titel": "Hinton: AI Will Break the Banks",
+  "video": "-cs5W9hUSJo",
+  "veroeffentlicht": "2026-12-20T16:00:00Z",
+  "skript_quellen": [
+   "films/105-hinton-ai-will-break-the-banks/skript"
+  ],
+  "thumbnail_quelle": "drive:#105/2 Thumbnails (V5: a-ai-breaks-your-bank, b-your-money-isnt-safe, c-banks-arent-safe-godfather-gross)",
+  "code_herkunft": "films/105-hinton-ai-will-break-the-banks/code"
  }
 ]
