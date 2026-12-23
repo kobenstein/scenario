@@ -32,6 +32,8 @@ import * as Z from '../lib/f113_p4.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, smooth, sineIO, quartIO, expoOut, expoIn, back, rise, prng, halo, dust, GOLD, CYAN, STEEL, AMBER, INK, PAPER, BOX, COAT, OFFICE, STREET, BAKERY, TOWN } = K;
 const { lab, word, scrim } = Z;
 const TAU = Math.PI * 2;
+// a struck label whose strike fades with the label (Z.struckLab draws the strike at full strength)
+const struckA = (ctx, s, x, y, u, us, o) => { if (u <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(u); Z.struckLab(ctx, s, x, y, u, us, o); ctx.restore(); };
 
 export default async function p4(T) {
   const r = (id) => T.row(id).start, e = (id) => T.row(id).end;
@@ -91,7 +93,7 @@ export default async function p4(T) {
   add('P4.01', '3.44', '3.45', roofA, K.out.cut(), { pre: (R) => R['3.44'] - MR4 });
   add('P4.02', '3.46', '3.46', roofA, K.out.cut());
   // the drip carries on down into the chart: pan down (the chart lies below the houses)
-  add('P4.03', '3.47', '3.47', roofA, Z.pan(0, 1080, { lead: .55, dur: 1.25 }));
+  add('P4.03', '3.47', '3.47', roofA, Z.pan(0, 1080, { lead: .45, dur: .8 }));
 
   // ================================================================ B · P4.04 PROOF COMES FAST → LATE · STILL WEAKEST HERE
   const tWork = r('3.48'), tProof = w('3.48', 'proof'), tLate = w('3.48', 'late'), tModels = w('3.48', 'models'), tStill = w('3.48', 'still'), t349 = r('3.49');
@@ -104,13 +106,13 @@ export default async function p4(T) {
     const dk = span(t, tWork - .6, tWork + .25); if (dk > 0 && dk < 1) { ctx.fillStyle = rgba(WATERC, .95); ctx.beginPath(); ctx.ellipse(DRIPX, lerp(-60, AX.y, dk * dk), 9, 14, 0, 0, TAU); ctx.fill(); }
     const sp = span(t, tWork + .2, tWork + 1.2); if (sp > 0 && sp < 1) { ctx.strokeStyle = rgba(WATERC, .8 * (1 - sp)); ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(DRIPX, AX.y, 20 + 90 * expoOut(sp), 6 + 18 * expoOut(sp), 0, 0, TAU); ctx.stroke(); }
     // the axis: PROOF FAST → PROOF LATE
-    const ax = S(t, tWork - .1, .9); K.timeBar(ctx, AX.x0, AX.x1, AX.y, ax, { lw: 4, col: '#c9d6ff' });
+    const ax = S(t, tWork - .55, .8); K.timeBar(ctx, AX.x0, AX.x1, AX.y, ax, { lw: 4, col: '#c9d6ff' });
     if (ax >= 1) { ctx.fillStyle = rgba('#c9d6ff', .8); ctx.beginPath(); ctx.moveTo(AX.x1 + 26, AX.y); ctx.lineTo(AX.x1 + 6, AX.y - 12); ctx.lineTo(AX.x1 + 6, AX.y + 12); ctx.fill(); }
     lab(ctx, 'PROOF FAST', AX.x0, AX.y + 70, S(t, tProof - .1), { col: P.cream });
     lab(ctx, 'PROOF LATE', DRIPX + 70, AX.y + 70, S(t, tLate - .1), { col: GOLD.lit, align: 'right' });
     K.tradeIcon(ctx, 'roof', DRIPX - 330, AX.y + 56, 26, rgba(GOLD.lit, S(t, tLate, .5)));
     // model strength: cyan bars sink from FAST to LATE
-    for (let i = 0; i < 7; i++) { const k = expoOut(S(t, tWork + .25 + i * .12, .7)); if (k <= 0) continue; const hh = barH(i) * k, x = barX(i), last = i === 6, fl = last ? .75 + .25 * Math.sin(t * 7) * S(t, tStill, .3) : 1;
+    for (let i = 0; i < 7; i++) { const k = expoOut(S(t, tWork - .4 + i * .09, .7)); if (k <= 0) continue; const hh = barH(i) * k, x = barX(i), last = i === 6, fl = last ? .75 + .25 * Math.sin(t * 7) * S(t, tStill, .3) : 1;
       halo(ctx, x, AX.y - hh / 2, 90, .25 * k, CYAN.deep, CYAN.body); ctx.fillStyle = K.lin(ctx, 0, AX.y - hh, 0, AX.y, [[0, rgba(CYAN.body, fl)], [1, rgba(CYAN.deep, fl)]]); ctx.beginPath(); ctx.roundRect(x - 42, AX.y - hh - 4, 84, hh, 8); ctx.fill(); }
     lab(ctx, 'WHAT MODELS DO WELL', AX.x0, 170, S(t, tModels - .1), { col: CYAN.body });
     // STILL WEAKEST HERE: a gold bracket over the last bar
@@ -166,22 +168,27 @@ export default async function p4(T) {
     ctx.restore();
     word(ctx, 'Experience', 660, 150, 104, S(t, tExp - .12, .55), { col: AMBER.lit });
     // EXPERIENCE V2 (cyan, as if it were a release) is written, then struck on "every"
-    Z.struckLab(ctx, 'EXPERIENCE V2', 660, 800, S(t, tExp2 - .2), S(t, tEvery, .5), { align: 'center', col: CYAN.body });
+    struckA(ctx, 'EXPERIENCE V2', 660, 800, S(t, tExp2 - .2), S(t, tEvery, .5), { align: 'center', col: CYAN.body });
   }
   add('P4.06', '3.50', '3.51', ringsD, K.out.slide({ lead: .3, dur: .95 }), { pre: .3 });
 
   // ================================================================ E · P4.07 THE STORY: YOUNG struck, 45 written in gold · 45 ON AVERAGE
   const tWordW = w('3.52', 'word'), tWinners = w('3.52', 'winners'), tYoung = r('3.53'), tFastest = w('3.54', 'fastest'), tForty = w('3.54', 'forty'), tAvg = w('3.54', 'average'), t355 = r('3.55');
-  const SO = { x: 680, y: 470, s: .82 };
+  const SO = { x: 680, y: 470, s: .82 }, YW = K.storyGeo(SO).word('young');
   function storyE(ctx, t) {
     K.night(ctx, t, { glow: [700, 460, 900, .4] });
-    const a = r('3.52') - .3, c = Z.path(t, [[a, { px: 960, py: 540, z: 1 }], [tYoung - .2, { px: 900, py: 560, z: 1.05 }], [tForty, { px: 940, py: 540, z: 1.02 }], [t355 + .5, { px: 960, py: 540, z: 1.04 }]]);
+    const a = r('3.52') - .3, c = Z.path(t, [[a, { px: 960, py: 540, z: 1 }], [tYoung - .25, { px: 900, py: 560, z: 1.05 }], [tYoung + .35, { px: YW[0] + YW[2] / 2, py: YW[1] - 20, z: 1.3 }], [tForty - .1, { px: YW[0] + YW[2] / 2 + 40, py: YW[1], z: 1.22 }], [tForty + .9, { px: 940, py: 540, z: 1.02 }], [t355 + .5, { px: 960, py: 540, z: 1.04 }]]);
     ctx.save(); K.applyCam(ctx, c);
     const hiY = t > tWordW - .1 && t < tForty + .2;
     const g = K.story(ctx, t, { ...SO, strike: { sf: 1, moment: 1, took: 1, young: S(t, tForty - .05, .5) }, replace: { sf: 1, moment: 1, took: 1, young: span(t, tForty + .3, tForty + 1.2) }, hi: hiY ? 'young' : null });
     // the word YOUNG pulses on "Young."
     const [yx, yy, yw] = K.storyGeo(SO).word('young'), pk = Math.sin(Math.PI * S(t, tYoung - .1, .8));
     if (pk > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, yx + yw / 2, yy - 14, yw, [[0, rgba(GOLD.lit, .35 * pk)], [1, rgba(GOLD.lit, 0)]]); ctx.fillRect(yx - yw, yy - yw, yw * 3, yw * 2); ctx.restore(); }
+    // "Young.": the word lifts out of the card (scale 1 → 1.6, gold) and sinks back before the strike on "forty"
+    const yl = sineIO(S(t, tYoung - .12, .35)) * (1 - sineIO(S(t, tForty - .45, .4)));
+    if (yl > 0) { const sz = 50 * SO.s * lerp(1, 1.6, yl); halo(ctx, yx + yw / 2, yy - 18 - 46 * yl, 120 + 60 * yl, .55 * yl, GOLD.base, GOLD.core);
+      ctx.save(); ctx.globalAlpha *= clamp(yl * 1.5); ctx.fillStyle = rgba(PAPER.lit, .92); ctx.fillRect(yx - 4, yy - 40, yw + 8, 48); ctx.restore();
+      ctx.save(); ctx.shadowColor = rgba(GOLD.core, .9 * clamp(yl * 1.5)); ctx.shadowBlur = 18 * yl; K.T(ctx, 'YOUNG', yx + yw / 2, yy - 30 * yl + 6, { size: sz, serif: true, col: rgba('#b8730a', clamp(yl * 1.5)), align: 'center' }); ctx.restore(); }
     lab(ctx, 'A WORD FOR THE WINNERS', SO.x, 150, S(t, tWordW - .1) * (1 - S(t, tFastest - .4, .4)), { align: 'center', col: P.cream });
     ctx.restore();
     // right column: FASTEST-GROWING COMPANIES · 45 · ON AVERAGE
@@ -194,18 +201,24 @@ export default async function p4(T) {
 
   // ================================================================ F · P4.08 the 45 splits into two founders AT 30 · AT 50 · 1× · ALMOST 2×
   const tFurther = w('3.55', 'further'), tThirty = w('3.56', 'thirty'), tFifty = w('3.57', 'fifty'), tAlmost = w('3.58', 'almost'), tLikely = w('3.58', 'likely'), t359 = r('3.59');
-  const FB = { l: 560, r: 1240, gy: 830 };
+  const FB = { l: 560, r: 1240, gy: 860 };
+  // camera: a push onto the founder at 30, then across to the one at 50, then back for the bars (shared with the iris carrier)
+  const camF = (t) => Z.path(t, [[r('3.55') - .2, { px: 960, py: 540, z: 1 }], [tThirty - .25, { px: 900, py: 560, z: 1.03 }], [tFifty - .3, { px: 700, py: 600, z: 1.14 }], [tAlmost - .35, { px: 1180, py: 600, z: 1.14 }], [tAlmost + .9, { px: 980, py: 530, z: 1.02 }], [t359 + .5, { px: 980, py: 520, z: 1.05 }]]);
   function foundersF(ctx, t) {
     K.night(ctx, t, { glow: [960, 520, 1000, .35] });
-    const a = r('3.55') - .2, c = Z.path(t, [[a, { px: 960, py: 540, z: 1 }], [t359 + .5, { px: 980, py: 520, z: 1.05 }]]); ctx.save(); K.applyCam(ctx, c);
+    const c = camF(t); ctx.save(); K.applyCam(ctx, c);
     K.floorPool(ctx, 960, FB.gy, 900, .8);
     const sp = sineIO(S(t, tFurther - .2, 1.0));
     // the 45 (centre) splits: it fades as two dim silhouettes slide out of it to both sides; each lights up on its age
     if (sp < 1) { ctx.save(); ctx.globalAlpha *= 1 - sp; word(ctx, '45', 960, 620, 250 * (1 - .3 * sp), 1, { col: GOLD.lit }); ctx.restore(); }
     const lit30 = S(t, tThirty - .15, .5), lit50 = S(t, tFifty - .15, .5);
     const fx0 = lerp(960, FB.l, sp), fx1 = lerp(960, FB.r, sp);
-    if (sp > 0) { K.folk(ctx, fx0, FB.gy, 330, { t, kind: 'hoodie', a: .35 + .65 * lit30, light: .4 + .6 * lit30 }); K.folk(ctx, fx1, FB.gy, 330, { t, kind: 'suit', a: .35 + .65 * lit50, light: .4 + .6 * lit50 }); }
-    word(ctx, 'at 30', FB.l, 400, 96, lit30, { col: P.cream }); word(ctx, 'at 50', FB.r, 400, 96, lit50, { col: GOLD.lit });
+    // rim light behind each founder (like the hook): the founder is a lit silhouette, not dark on dark
+    // rim light behind each founder (cool for 30, gold for 50), a floor light circle under each; figures ≥ 300 px and lit, not dark on dark
+    if (sp > 0) { halo(ctx, fx0, FB.gy - 230, 340, (.4 + .5 * lit30) * sp, '#3a4f9a', '#bcd0ff'); halo(ctx, fx1, FB.gy - 230, 340, (.4 + .6 * lit50) * sp, GOLD.shade, GOLD.lit);
+      for (const [fx, lt, col] of [[fx0, lit30, '#bcd0ff'], [fx1, lit50, GOLD.lit]]) { ctx.save(); ctx.globalAlpha *= sp * (.45 + .5 * lt); ctx.fillStyle = K.rad(ctx, fx, FB.gy, 220, [[0, rgba(col, .55)], [.6, rgba(col, .18)], [1, rgba(col, 0)]]); ctx.beginPath(); ctx.ellipse(fx, FB.gy, 220, 46, 0, 0, TAU); ctx.fill(); ctx.restore(); } }
+    if (sp > 0) { K.folk(ctx, fx0, FB.gy, 400, { t, kind: 'hoodie', a: .75 + .25 * lit30, light: 1, back: .1 - .1 * lit30, rim: '#d6e2ff' }); K.folk(ctx, fx1, FB.gy, 400, { t, kind: 'suit', a: .75 + .25 * lit50, light: 1, back: .1 - .1 * lit50, rim: GOLD.lit }); }
+    word(ctx, 'at 30', FB.l, 360, 96, lit30, { col: '#e4ecff' }); word(ctx, 'at 50', FB.r, 360, 96, lit50, { col: GOLD.lit });
     // the bars of the chance to build such a company: 1× and ALMOST 2×
     const b1 = expoOut(S(t, tAlmost - .3, .8)), b2 = expoOut(S(t, tAlmost, 1.1)), bw = 110;
     if (b1 > 0) { const hh = 190 * b1; ctx.fillStyle = K.lin(ctx, 0, FB.gy - hh, 0, FB.gy, [[0, STEEL.lit], [1, STEEL.shade]]); ctx.beginPath(); ctx.roundRect(FB.l + 160, FB.gy - hh, bw, hh, 8); ctx.fill(); }
@@ -215,7 +228,7 @@ export default async function p4(T) {
     word(ctx, '1×', p1x, p1y - 26, 80, S(t, tAlmost + .2, .5), { col: STEEL.lit }); word(ctx, 'almost 2×', p2x, p2y - 26, 80, S(t, tAlmost + .55, .5), { col: GOLD.lit });
     lab(ctx, 'CHANCE TO BUILD ONE', 960, 170, S(t, tLikely - .1), { align: 'center', col: P.cream });
   }
-  const barTop = (t) => { const c = Z.path(t, [[r('3.55') - .2, { px: 960, py: 540, z: 1 }], [t359 + .5, { px: 980, py: 520, z: 1.05 }]]), [x, y] = K.camPt(c, FB.r + 215, FB.gy - 360); return [x, y + 10, 46]; };
+  const barTop = (t) => { const c = camF(t), [x, y] = K.camPt(c, FB.r + 215, FB.gy - 360); return [x, y + 10, 46]; };
   add('P4.08', '3.55', '3.58', foundersF, K.out.iris(barTop, { lead: .3, dur: 1.1, pushA: .5 }), { pre: .2 });
 
   // ================================================================ G · P4.09 THE SLOW THINGS: a phone that is picked up · a hand on where it hurts
@@ -248,14 +261,14 @@ export default async function p4(T) {
     const a = r('3.62') - .25;
     K.phoneUI(ctx, t, { x: 1240, y: 520, h: 880, glow: .6, rot: .03 * Math.sin(t * .3), screen: 'contacts', n: 6, rings: [S(t, RINGS[0], .5), 0, S(t, RINGS[1], .5), S(t, RINGS[2], .5), 0, 0] });
     const lift = S(t, tCount - .4, .5);
-    Z.struckLab(ctx, 'START A COMPANY', 600, 380 - 60 * lift, S(t, tNeed - .25) * (1 - lift), S(t, tHave - .1, .5), { align: 'center' });
+    struckA(ctx, 'START A COMPANY', 600, 380 - 60 * lift, S(t, tNeed - .25) * (1 - lift), S(t, tHave - .1, .5), { align: 'center' });
     const n = RINGS.filter((x) => t >= x + .1).length, nu = n ? S(t, RINGS[n - 1] + .1, .35) : 0;
     if (t > tCount - .3) { ctx.save(); ctx.globalAlpha *= S(t, tCount - .3, .4); K.countLine(ctx, String(Math.max(0, n - 1)), String(n), 600, 620, 210, n ? nu : 1, { align: 'center', col: GOLD.lit }); ctx.restore(); lab(ctx, 'YOUR OWN · PICK UP', 600, 700, S(t, tCount), { align: 'center' }); }
     word(ctx, 'Who picks up?', 600, 330, 96, S(t, tWho - .1, .5), { col: GOLD.lit });
     void a;
   }
   // the grid of rows the phone folds into (P4.11): the rows' rect in screen space
-  const GRID = { x: 460, w: 1000, y0: 300, rh: 86, gap: 14, names: ['SHOEBOX', 'QUOTE', 'BILLING', 'CHECKING', 'JUDGING'] };
+  const GRID = { x: 390, w: 1000, y0: 300, rh: 86, gap: 14, names: ['SHOEBOX', 'QUOTE', 'BILLING', 'CHECKING', 'JUDGING'] };
   const rowY = (i) => GRID.y0 + i * (GRID.rh + GRID.gap);
   add('P4.10', '3.62', '3.64', phoneH, K.out.pull([GRID.x, rowY(0), GRID.w, rowY(4) + GRID.rh - rowY(0)], { lead: .4, dur: 1.15 }), { pre: .25 });
 
@@ -281,7 +294,7 @@ export default async function p4(T) {
     if (lu > 0) { const yb = ly + 34 * Math.sin(Math.PI * clamp(bite)) * 0; ctx.save(); ctx.shadowColor = rgba(CYAN.body, .9); ctx.shadowBlur = 16; ctx.strokeStyle = CYAN.core; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(GRID.x - 30, yb);
       if (bite > 0) { const bx = GRID.x + GRID.w * .36 * expoOut(bite), dy = (GRID.rh + 14) * expoOut(bite); ctx.lineTo(GRID.x - 10, yb); ctx.lineTo(GRID.x - 10, yb + dy); ctx.lineTo(bx, yb + dy); ctx.lineTo(bx, yb); }
       ctx.lineTo(lerp(GRID.x - 30, GRID.x + GRID.w + 30, sineIO(lu)), yb); ctx.stroke(); ctx.restore();
-      lab(ctx, 'THE LIMIT', GRID.x - 50, ly + 14, lu, { col: CYAN.body, align: 'right' }); }
+      lab(ctx, 'THE LIMIT', GRID.x - 18, ly + 14, lu, { col: CYAN.body, align: 'right', size: 40 }); }
     // seasons tick past on the right as the limit steps down
     [['SPRING', tMoves], ['SUMMER', tEveryS], ['AUTUMN', tSeason]].forEach(([s, ts], i) => lab(ctx, s, GRID.x + GRID.w + 40, rowY(i) + GRID.rh * .66, S(t, ts) * (1 - S(t, tOneDay - .3, .4)), { col: CYAN.body }));
     // YOUR PART: a gold bracket at rows 3–4 and you beside them
@@ -309,12 +322,13 @@ export default async function p4(T) {
     const rr = prng(33); ctx.fillStyle = '#0d1546'; for (let x = -800; x < 4800; x += 110 + rr() * 90) { const hh = 60 + rr() * 120; ctx.fillRect(x, JG - hh, 80 + rr() * 50, hh); }
     Z.ground(ctx, JG);
     // the name card (screen-left, at the start)
-    word(ctx, 'Sam Altman', 230, 330, 120, S(t, tSam - .1, .6), { align: 'left', col: P.cream });
-    lab(ctx, '20VC PODCAST · APRIL 2024', 236, 410, S(t, tSam + .3), { col: GOLD.lit });
-    lab(ctx, 'GAVE THE WARNING EARLY', 236, 480, S(t, tWarn - .1));
+    const cardOut = 1 - S(t, tOver + .3, .5);
+    word(ctx, 'Sam Altman', 230, 330, 120, S(t, tSam - .1, .6) * cardOut, { align: 'left', col: P.cream });
+    lab(ctx, '20VC PODCAST · APRIL 2024', 236, 410, S(t, tSam + .3) * cardOut, { col: GOLD.lit });
+    lab(ctx, 'GAVE THE WARNING EARLY', 236, 480, S(t, tWarn - .1) * cardOut);
     // the speaker: a suited silhouette on a small stage beside his name card (he talks: a slow cyan rhythm of rings)
-    const sa = S(t, tSam - .3, .7) * (1 - S(t, tKeeps, .6)); if (sa > 0) { ctx.save(); ctx.globalAlpha *= sa; K.floorPool(ctx, 820, JG, 260, .9); K.folk(ctx, 820, JG, 330, { t, kind: 'suit', look: .25 + .1 * Math.sin(t * 1.3) });
-      for (let i = 0; i < 3; i++) { const k = ((t * .6 + i / 3) % 1); ctx.strokeStyle = rgba(CYAN.body, .5 * (1 - k)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(860, JG - 300, 30 + 90 * k, -.6, .6); ctx.stroke(); } ctx.restore(); }
+    const sa = S(t, tSam - .3, .7) * (1 - S(t, tKeeps, .6)); if (sa > 0) { ctx.save(); ctx.globalAlpha *= sa; K.floorPool(ctx, 940, JG, 260, .9); K.folk(ctx, 940, JG, 330, { t, kind: 'suit', look: .25 + .1 * Math.sin(t * 1.3) });
+      for (let i = 0; i < 3; i++) { const k = ((t * .6 + i / 3) % 1); ctx.strokeStyle = rgba(CYAN.body, .5 * (1 - k)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(980, JG - 300, 30 + 90 * k, -.6, .6); ctx.stroke(); } ctx.restore(); }
     // it keeps coming true: more bets on the road, each flattened as the gold dot rolls over it
     const lkx = lerp(BETX, SHOP.x - 380, sineIO(span(t, tKeeps + .2, tLaunch)));
     for (let i = 0; i < 4; i++) { const bx2 = BETX + 260 + i * 150, ap = S(t, tKeeps - .6 + i * .1, .5); if (ap <= 0 || bx2 > SHOP.x - 420) continue; const fl2 = expoOut(clamp((lkx - bx2 + 20) / 50));
@@ -334,7 +348,7 @@ export default async function p4(T) {
     const sk = S(t, tTwoW - .4, .8); if (sk > 0) { ctx.save(); ctx.globalAlpha *= sk; const { x, w: sw, h: sh } = SHOP;
       ctx.fillStyle = K.lin(ctx, x - sw / 2, 0, x + sw / 2, 0, [[0, '#141c50'], [.7, '#1c2766'], [1, '#2a3a86']]); ctx.fillRect(x - sw / 2, JG - sh, sw, sh); ctx.fillStyle = rgba('#8fa2d8', .3); ctx.fillRect(x - sw / 2, JG - sh, sw, 3);
       const sg = S(t, tAnything - .15, .4), flick = sg > 0 && sg < .3 ? (Math.sin(t * 90) > 0 ? 1 : .3) : 1; if (sg > 0) halo(ctx, x, JG - sh - 50, 220, .45 * sg * flick, GOLD.base, GOLD.lit);
-      K.T(ctx, 'ANYTHING', x, JG - sh - 26, { size: 74, serif: true, col: mixHex('#2a3576', GOLD.lit, sg * flick), align: 'center' });
+      K.T(ctx, 'ANYTHING', x, JG - sh - 26, { size: 74, serif: true, col: rgba(mixHex('#2a3576', GOLD.lit, sg * flick), 1 - S(t, tLabs - .9, .4)), align: 'center' });
       const [ax, ay, aw, ah] = APPW, ak = S(t, tWritesS - .4, .5); ctx.fillStyle = mixHex('#0c1238', CYAN.deep, .8 * ak); ctx.fillRect(ax, ay, aw, ah); ctx.strokeStyle = '#0c1442'; ctx.lineWidth = 6; ctx.strokeRect(ax, ay, aw, ah);
       if (ak > 0) { halo(ctx, ax + aw / 2, ay + ah / 2, 150, .4 * ak, CYAN.deep, CYAN.body); Z.codeIcon(ctx, ax + aw / 2, ay + ah / 2, 46, CYAN.core, ak); }
       Z.shutter(ctx, ax, ay, aw, ah, S(t, tShut - .1, .9));
@@ -352,10 +366,10 @@ export default async function p4(T) {
     // screen-space type
     const st = S(t, tKeeps - .1, .6) * (1 - S(t, tTwoW + .6, .5)); word(ctx, 'It keeps coming true', 960, 170, 90, st, { col: P.cream });
     const [bx, by] = K.camPt(c, BARX, JG - 400 * bb);
-    word(ctx, '$2 million a year', bx - 40, by - 34, 76, S(t, tTwoM - .05, .5), { col: mixHex(GOLD.lit, STEEL.lit, dark) });
+    word(ctx, '$2 million a year', bx - 40, by - 34, 76, S(t, tTwoM - .05, .5) * (1 - S(t, tLabs - .9, .4)), { col: mixHex(GOLD.lit, STEEL.lit, dark) });
     const [wx, wy] = K.camPt(c, APPW[0] + APPW[2] / 2, JG + 60);
     lab(ctx, 'WRITES SOFTWARE', wx, wy, S(t, tWritesS - .1) * (1 - S(t, tShut - .2, .4)), { align: 'center', col: CYAN.body });
-    lab(ctx, 'TOOL SHUT DOWN', wx, wy, S(t, tShut + .3), { align: 'center', col: STEEL.lit });
+    lab(ctx, 'TOOL SHUT DOWN', wx, wy, S(t, tShut + .3) * (1 - S(t, tLabs - .9, .4)), { align: 'center', col: STEEL.lit });
     const [dx, dy] = K.camPt(c, APPW[0] + APPW[2] / 2, APPW[1] - 70); K.tag(ctx, 'DEC 2026', dx, dy, S(t, tDec - .1, .5) * (1 - S(t, tLabs - .6, .4)), { size: 40, col: STEEL.shade });
     const [lx, ly] = K.camPt(c, LABX[2], JG + 60); lab(ctx, 'NOW SOLD BY THE LABS', lx, ly, S(t, tSell - .1), { align: 'center', col: CYAN.body });
     lab(ctx, '2 WEEKS', ...K.camPt(c, (SHOP.x - 380 + BARX) / 2 + 120, JG + 70).slice(0, 2), S(t, tTwoW + .1) * (1 - S(t, tWritesS - .6, .4)), { align: 'center', col: GOLD.lit });
@@ -366,38 +380,47 @@ export default async function p4(T) {
 
   // ================================================================ K · P4.16 NO GROUND TO BUILD ON · HOW MUCH STAYS? HOW LONG?
   const tNext = w('3.78', 'next'), tFree = w('3.78', 'free'), tNoG = w('3.78', 'no ground'), tPromise = r('3.79'), tStays = w('3.79', 'stays'), tHowLong = w('3.79', 'how long'), t380 = r('3.80');
-  const SEA = 560;
+  const SEA = 560, WD = (c) => mixHex(c, '#040822', .45);   // the water ~30 % darker (Runde 2)
   const camK = (t) => Z.path(t, [[t378 - .5, { px: 960, py: 540, z: 1 }], [tPromise, { px: 980, py: 540, z: 1.02 }], [tPromise + 1.6, { px: 2560, py: 520, z: 1 }], [t380 + .5, { px: 2620, py: 520, z: 1.03 }]], { creep: .001 });
   function seaK(ctx, t) {
     const c = camK(t);
-    ctx.fillStyle = K.lin(ctx, 0, 0, 0, H, [[0, P.night0], [.5, '#13205e'], [1, '#0a1240']]); ctx.fillRect(0, 0, W, H);
+    // the sky: upper third darker (the next model rises out of the dark)
+    ctx.fillStyle = K.lin(ctx, 0, 0, 0, H, [[0, '#020311'], [.33, mixHex(P.night0, '#000', .2)], [.55, mixHex('#101a52', '#000', .2)], [1, '#080e33']]); ctx.fillRect(0, 0, W, H);
     ctx.save(); K.applyCam(ctx, c);
     K.stars(ctx, 61, 60, t, [-200, -60, 3600, 420], .5);
     // the next model rises on the horizon (free)
     const nk = S(t, tNext - .3, 1.0); if (nk > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-W, -H, 4 * W, SEA + H); ctx.clip(); K.disc(ctx, 1500, SEA + 40 - 120 * sineIO(nk), 70, t, { think: .5, bright: .7 }); ctx.restore(); }
-    // the sea: its level rises on "free" → "no ground"; a gold sandbar with a little house built on it goes under
-    const lvl = lerp(740, 610, sineIO(span(t, tFree - .2, tNoG + .7))), sink = sineIO(span(t, tNoG - .2, tNoG + 1.4));
-    ctx.fillStyle = K.lin(ctx, 0, SEA, 0, H, [[0, K.WATER.lit], [.4, K.WATER.base], [1, K.WATER.shade]]); ctx.fillRect(-W, SEA, 5 * W, H);
-    for (let i = 0; i < 14; i++) { const y = SEA + 20 + i * 34, x = ((i * 233 + t * 30 * (1 + i % 3)) % 3800) - 600; ctx.fillStyle = rgba(K.WATER.core, .12); ctx.fillRect(x, y, 200 + 40 * (i % 4), 2); }
-    // the sandbar (an opening of gold)
-    ctx.fillStyle = K.rad(ctx, 760, 760, 360, [[0, GOLD.lit], [.7, GOLD.base], [1, rgba(GOLD.shade, 0)]]); ctx.beginPath(); ctx.ellipse(760, 770, 340, 60, 0, Math.PI, TAU); ctx.fill();
-    Z.house(ctx, 760, 742 + 120 * sink, .55, t, { tilt: .12 * sink, light: .8 * (1 - sink), a: 1 - .5 * sink });
-    Z.codeIcon(ctx, 760 + 60, 742 + 120 * sink - 150, 16, CYAN.body, 1 - sink);
-    // the rising water over the sandbar
-    ctx.fillStyle = K.lin(ctx, 0, lvl, 0, H, [[0, rgba(K.WATER.lit, .92)], [1, rgba(K.WATER.shade, .96)]]); ctx.fillRect(-W, lvl, 5 * W, H);
-    ctx.fillStyle = rgba(CYAN.body, .5); ctx.fillRect(-W, lvl, 5 * W, 3);
-    // your weeks ahead fade into fog (to the right): HOW MUCH STAYS? HOW LONG?
+    // the sea; on "no ground" the water climbs over the sandbar and up the house walls past the windows (1.5 s), the house tilts a little
+    const lvl = lerp(800, 596, sineIO(span(t, tNoG - .7, tNoG + .8))), sink = sineIO(span(t, tNoG - .2, tNoG + 1.6));
+    ctx.fillStyle = K.lin(ctx, 0, SEA, 0, H, [[0, WD(K.WATER.lit)], [.4, WD(K.WATER.base)], [1, WD(K.WATER.shade)]]); ctx.fillRect(-W, SEA, 5 * W, H);
+    // the gold sandbar (an opening) and the house built on it (twice the size it was: ~290 px wide)
+    ctx.fillStyle = K.rad(ctx, 760, 790, 460, [[0, GOLD.lit], [.7, GOLD.base], [1, rgba(GOLD.shade, 0)]]); ctx.beginPath(); ctx.ellipse(760, 800, 460, 78, 0, Math.PI, TAU); ctx.fill();
+    Z.house(ctx, 760, 786 + 40 * sink, .8, t, { tilt: .07 * sink, light: .85 * (1 - .8 * sink), a: 1 });
+    Z.codeIcon(ctx, 760 + 90, 786 + 40 * sink - 230, 22, CYAN.body, 1 - sink);
+    // the rising water (in front of the house)
+    ctx.fillStyle = K.lin(ctx, 0, lvl, 0, H, [[0, rgba(WD(K.WATER.lit), .9)], [1, rgba(WD(K.WATER.shade), .96)]]); ctx.fillRect(-W, lvl, 5 * W, H);
+    ctx.fillStyle = rgba(CYAN.body, .55); ctx.fillRect(-W, lvl, 5 * W, 3);
+    for (let i = 0; i < 6; i++) { const x = 520 + i * 90 + 20 * Math.sin(t * 1.3 + i); ctx.fillStyle = rgba(K.WATER.core, .35); ctx.fillRect(x, lvl + 6 + 4 * Math.sin(t * 2 + i), 50, 2); }
+    // wave lines (several rows, drifting at different speeds) and a fine grain in the water so it is no flat blue plane
+    for (let i = 0; i < 22; i++) { const y = SEA + 14 + i * 24 + 3 * Math.sin(t * 1.1 + i), x = ((i * 233 + t * 30 * (1 + i % 3)) % 3800) - 600, ww = 160 + 60 * (i % 4); ctx.strokeStyle = rgba(K.WATER.core, .1 + .05 * (i % 3)); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + ww / 2, y - 6, x + ww, y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x + 1500, y + 10); ctx.quadraticCurveTo(x + 1500 + ww / 2, y + 4, x + 1500 + ww, y + 10); ctx.stroke(); }
+    { const gr = prng(83); ctx.fillStyle = rgba('#000', .16); for (let i = 0; i < 900; i++) ctx.fillRect(-600 + gr() * 4400, SEA + gr() * (H - SEA + 200), 2, 2); }
+    // a gold light path on the water from the sandbar towards the viewer
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { const y = 810 + i * 24, ww = 120 + i * 26 + 20 * Math.sin(t * 1.4 + i * 1.7), x = 760 + 8 * Math.sin(t * .9 + i); ctx.fillStyle = rgba(i % 2 ? GOLD.base : GOLD.lit, .55 * (1 - i / 13) * (1 - .5 * sink)); ctx.fillRect(x - ww / 2, y, ww, 4); } ctx.restore();
+    // 3.79: ONE week strip in front of you (days ≥ 90 px); the weeks after it dissolve one by one into the fog
     const fk = S(t, tPromise - .2, 1.2);
-    if (fk > 0) { K.you(ctx, 1960, 760, 230, { t, a: fk, look: .2 }); ctx.fillStyle = '#16205a'; ctx.fillRect(1870, 760, 190, 20);
-      [[2200, 1], [2520, .8], [2800, .64], [3040, .5], [3250, .4], [3430, .32]].forEach(([x, s], i) => { const k = S(t, tPromise + .1 + i * .15, .6); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k * (1 - .14 * i); K.weekStrip(ctx, x - 150 * s, 560 - 60 * s, 300 * s, t, { u: 1, h: 52 * s }); ctx.restore(); });
-      ctx.fillStyle = K.lin(ctx, 2300, 0, 3600, 0, [[0, rgba('#1b2766', 0)], [.6, rgba('#26337a', .7)], [1, rgba('#2c3a84', .95)]]); ctx.fillRect(2300, 260, 1500, 600); }
+    if (fk > 0) { K.you(ctx, 1980, 760, 250, { t, a: fk, look: .2 }); ctx.fillStyle = '#16205a'; ctx.fillRect(1880, 760, 200, 20);
+      ctx.save(); ctx.globalAlpha *= S(t, tPromise + .1, .6); K.weekStrip(ctx, 2200, 470, 700, t, { u: S(t, tPromise + .1, 1), h: 120 }); ctx.restore();
+      [[2960, 520, 96, tStays - .3], [3530, 420, 80, tStays + .2], [3990, 320, 64, tHowLong - .2]].forEach(([x, w2, h2, tGo], i) => {
+        const k = S(t, tPromise + .5 + i * .2, .6) * (1 - S(t, tGo, .9)); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k * (.85 - .15 * i); K.weekStrip(ctx, x, 470 + (120 - h2) / 2, w2, t, { u: 1, h: h2 }); ctx.restore(); });
+      ctx.fillStyle = K.lin(ctx, 2900, 0, 4400, 0, [[0, rgba('#1b2766', 0)], [.5, rgba('#26337a', .55)], [1, rgba('#2c3a84', .95)]]); ctx.fillRect(2900, 260, 1600, 600); }
     ctx.restore();
-    lab(ctx, 'THE NEXT MODEL · FREE', ...K.camPt(c, 1500, 330).slice(0, 2), S(t, tFree - .1) * (1 - S(t, tPromise, .4)), { align: 'center', col: CYAN.body });
-    lab(ctx, 'NO GROUND TO BUILD ON', ...K.camPt(c, 760, 300).slice(0, 2), S(t, tNoG - .1) * (1 - S(t, tPromise + .2, .4)), { align: 'center', col: P.cream });
-    word(ctx, 'How much stays?', 1180, 260, 96, S(t, tStays - .2, .5), { col: P.cream });
-    word(ctx, 'How long?', 1180, 380, 96, S(t, tHowLong - .15, .5), { col: GOLD.lit });
+    lab(ctx, 'THE NEXT MODEL · FREE', ...K.camPt(c, 1560, 250).slice(0, 2), S(t, tFree - .1) * (1 - S(t, tPromise, .4)), { align: 'center', col: CYAN.body, size: 48 });
+    lab(ctx, 'NO GROUND TO BUILD ON', ...K.camPt(c, 720, 380).slice(0, 2), S(t, tNoG - .1) * (1 - S(t, tPromise + .2, .4)), { align: 'center', col: P.cream, size: 52 });
+    word(ctx, 'How much stays?', 960, 230, 100, S(t, tStays - .2, .5), { col: P.cream });
+    word(ctx, 'How long?', 960, 350, 100, S(t, tHowLong - .15, .5), { col: GOLD.lit });
   }
-  add('P4.16', '3.78', '3.79', seaK, Z.pan(1920, 0, { lead: .55, dur: 1.3 }), { pre: .5 });
+  // the water carries on: it rises from the bottom edge and the next floor with the shoebox lies under it (box centred, no empty frame)
+  add('P4.16', '3.78', '3.79', seaK, Z.flood(H + 30, { lead: .55, dur: 1.2 }), { pre: .5 });
 
   // ================================================================ L · P4.17–P4.18 the shoebox between two hands · cling · hand it over: YOURS
   const tChoose = w('3.80', 'choose'), tHands = w('3.80', 'hands'), tMachine = w('3.80', 'machine'), tYou = r('3.81'), tElse = w('3.81', 'somebody'), tCling = r('3.82'), tEveryM = w('3.82', 'every'), tBadN = w('3.82', 'bad');
@@ -458,7 +481,10 @@ export default async function p4(T) {
     if (mo > 0) Z.binder(ctx, bx, by, .38 * back(mo) * (1 - .55 * thru), t, { a: mo * (1 - S(t, tTurn - .4, .4)) });
     if (thru > 0 && thru < 1) for (let i = 0; i < 8; i++) { const k = span(thru, i * .07, i * .07 + .5); if (k <= 0 || k >= 1) continue; const x = lerp(bx, 1150, k), y = lerp(by - 60, 735, k) - 50 * Math.sin(Math.PI * k); ctx.fillStyle = rgba(PAPER.lit, 1 - k * .5); ctx.save(); ctx.translate(x, y); ctx.rotate(k * 2); ctx.fillRect(-14, -10, 28, 20); ctx.restore(); }
     // you show her: the screen's light reaches the colleague at the next desk
-    if (turn > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= turn; ctx.fillStyle = K.lin(ctx, 1150, 0, 790, 0, [[0, rgba(CYAN.body, .35)], [1, rgba(GOLD.lit, .18)]]); ctx.beginPath(); ctx.moveTo(1150, 700); ctx.lineTo(1150, 790); ctx.lineTo(760, 900); ctx.lineTo(760, 600); ctx.closePath(); ctx.fill(); ctx.restore(); halo(ctx, 790, 700, 160, .4 * S(t, tShow - .2, .6) * turn, GOLD.base, GOLD.lit); }
+    if (turn > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha *= turn; ctx.fillStyle = K.lin(ctx, 1150, 0, 790, 0, [[0, rgba(CYAN.body, .35)], [1, rgba(GOLD.lit, .18)]]); ctx.beginPath(); ctx.moveTo(1150, 700); ctx.lineTo(1150, 790); ctx.lineTo(760, 900); ctx.lineTo(760, 600); ctx.closePath(); ctx.fill(); ctx.restore(); halo(ctx, 790, 700, 160, .4 * S(t, tShow - .2, .6) * turn, GOLD.base, GOLD.lit);
+      // the colleague at the next desk: she turns from her own screen and leans in, lit by yours (clipped at her desk top, the desk stays in front)
+      const lean = sineIO(S(t, tColl - .2, .8)); halo(ctx, 800, 640, 420, .5 * turn, CYAN.deep, CYAN.body);
+      ctx.save(); ctx.beginPath(); ctx.rect(560, 300, 500, 530); ctx.clip(); K.folk(ctx, 752 + 10 * lean, 850, 300, { t, kind: 'coat', view: 'side', dir: 1, pose: 'desk', lean: .22 * lean, look: .15, light: 1, back: 0, rim: mixHex(CYAN.lit || '#d8f7ff', GOLD.lit, .35), a: turn }); ctx.restore(); }
     // the nameplate on your desk stays blank (no title)
     const np = S(t, tTitle - .4, .5); if (np > 0) { ctx.save(); ctx.globalAlpha *= np; ctx.fillStyle = '#2a3576'; ctx.beginPath(); ctx.moveTo(1060, 832); ctx.lineTo(1200, 832); ctx.lineTo(1192, 806); ctx.lineTo(1068, 806); ctx.fill(); ctx.setLineDash([6, 6]); ctx.strokeStyle = rgba(P.cream, .5); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1090, 820); ctx.lineTo(1170, 820); ctx.stroke(); ctx.restore(); }
     ctx.restore();
@@ -584,9 +610,16 @@ export default async function p4(T) {
   add('P4.28', 'S.17', 'S.18', shopQ, K.out.portal(herPhone, { lead: .4, dur: 1.1 }), { pre: .5 });
   const tTell = w('S.19', 'tell'), tCake = w('S.19', 'cake'), tShown = w('S.20', 'shown'), tS21 = r('S.21');
   function chatQ(ctx, t) {
-    K.night(ctx, t, { glow: [1200, 520, 900, .4], col: AMBER.shade });
-    K.phoneUI(ctx, t, { x: 1200, y: 520, h: 900, glow: .6, rot: .02, screen: 'chat', send: S(t, tShown - .2, .4),
+    // her phone lies on the shop counter (top view, no hand: the 'hand with phone' framing is kept for 3.62 and S.47 only)
+    ctx.fillStyle = K.lin(ctx, 0, 0, W, H, [[0, '#2a1a10'], [.5, '#3a2414'], [1, '#1c120a']]); ctx.fillRect(0, 0, W, H);
+    { const gr = prng(57); ctx.strokeStyle = rgba('#5a3a20', .35); ctx.lineWidth = 2; for (let i = 0; i < 26; i++) { const y = 20 + i * 42 + gr() * 12, dx = 6 * Math.sin(t * .2); ctx.beginPath(); ctx.moveTo(-20 + dx, y); ctx.bezierCurveTo(500 + dx, y + 10 * gr(), 1300 + dx, y - 10 * gr(), W + 20 + dx, y + 6); ctx.stroke(); } }
+    halo(ctx, 1150 + 20 * Math.sin(t * .3), 470, 760, .5, AMBER.shade, AMBER.lit);
+    // a cake on its board, cut off at the bottom left, and a flour dusting (her counter)
+    ctx.fillStyle = rgba('#000', .3); ctx.beginPath(); ctx.ellipse(250, 1000, 250, 230, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#c9b48a'; ctx.beginPath(); ctx.arc(230, 980, 240, 0, TAU); ctx.fill(); ctx.fillStyle = '#f3e6c8'; ctx.beginPath(); ctx.arc(230, 980, 190, 0, TAU); ctx.fill(); ctx.fillStyle = '#e9b85a'; for (let i = 0; i < 10; i++) { const a2 = i / 10 * TAU + .1 * Math.sin(t * .2); ctx.beginPath(); ctx.arc(230 + 150 * Math.cos(a2), 980 + 150 * Math.sin(a2), 14, 0, TAU); ctx.fill(); }
+    ctx.save(); ctx.translate(1215, 545); ctx.rotate(.09); ctx.fillStyle = rgba('#000', .38); ctx.beginPath(); ctx.roundRect(-235, -440, 470, 900, 50); ctx.fill(); ctx.restore();
+    K.phoneUI(ctx, t, { x: 1200, y: 520, h: 900, glow: .6, rot: .09, hand: false, screen: 'chat', send: S(t, tShown - .2, .4),
       bubbles: [{ side: 'in', u: S(t, tTell - .2, .4), cake: true, chips: [['SAT 14', 1], ['NO NUTS', 1], ['$45', 1]] }, { side: 'in', u: S(t, tCake - .6, .4), cake: true, draft: S(t, tCake + .4, .5) }, { side: 'in', u: S(t, tCake + .1, .4), cake: true, draft: S(t, tCake + .7, .5) }] });
+    plate(ctx, 560, 470, 620, 190, S(t, tCake - .1)); plate(ctx, 560, 660, 760, 130, S(t, tShown - .3, .5));
     lab(ctx, 'CAKE MESSAGES', 560, 420, S(t, tCake - .1), { align: 'center', col: P.cream });
     lab(ctx, 'DRAFTS BY A MODEL', 560, 500, S(t, tCake + .5), { align: 'center', col: CYAN.body });
     word(ctx, 'Somebody showed her', 560, 680, 74, S(t, tShown - .3, .5), { col: GOLD.lit });
@@ -610,36 +643,57 @@ export default async function p4(T) {
 
   // ================================================================ S · P4.31–P4.32 PUT IT IN MONEY · the freed week, new clients · $1 | $6
   const tMoney = w('S.23', 'money'), tEach = r('S.24'), tEveryMo = w('S.24', 'every'), tYearly = w('S.24', 'yearly'), tOnce = w('S.24', 'once'), tWeekB = r('S.25'), tRoom = w('S.25', 'room'), tTurnA = w('S.25', 'turn'), tSix = w('S.26', 'six'), tS27 = r('S.27');
-  const ROWS = [['cake', 390], ['van', 520], ['tooth', 650]];
+  const ROWS = [['cake', 400], ['van', 570], ['tooth', 740]], RX0 = 330, RX1 = 1790, YCX = 1060;
+  const plate = (ctx, x, y, w2, h2, a) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = rgba('#070b26', .82); ctx.beginPath(); ctx.roundRect(x - w2 / 2, y - h2 / 2, w2, h2, h2 / 2); ctx.fill(); ctx.restore(); };
   function moneyS(ctx, t) {
     K.night(ctx, t, { glow: [960, 480, 1000, .35], stars: 30, seed: 9 });
     const a = tS23 - .5, c = Z.path(t, [[a, { px: 960, py: 540, z: 1.0 }], [tS27 + .5, { px: 960, py: 540, z: 1.05 }]]); ctx.save(); K.applyCam(ctx, c);
-    const up = sineIO(S(t, tWeekB - .2, .9)); ctx.save(); ctx.globalAlpha *= 1 - up; ctx.translate(0, -260 * up);
-    ROWS.forEach(([ic, y], i) => { const k = S(t, tS23 - .8 + i * .15, .5); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k;
-      halo(ctx, 300, y, 50, .4, AMBER.base, AMBER.core); K.tradeIcon(ctx, ic, 300, y, 30, AMBER.lit);
-      const sp = S(t, tEveryMo - .15 + i * .1, 1.0), old = 1 - S(t, tEveryMo + .1 + i * .1, .4);
-      if (old > 0) { ctx.save(); ctx.globalAlpha *= old; K.slips(ctx, 1520, y, 1, 1, { w: 110, col: STEEL.shade, text: ['YEAR'] }); ctx.restore(); }
-      K.slips(ctx, 400, y, 12, sp, { w: 86, gap: 14, col: GOLD.base, text: MON }); ctx.restore(); });
+    const up = sineIO(S(t, tWeekB - .45, .75)), ra = 1 - up; ctx.save(); ctx.globalAlpha *= ra; ctx.translate(0, -300 * up);
+    if (ra > .01) ROWS.forEach(([ic, y], i) => {
+      // the call line from the street below falls into a payment rail: a curve from under the frame to the client's badge, then the rail runs right
+      const fall = sineIO(S(t, tS23 - .7 + i * .12, .75)), rail = expoOut(S(t, tS23 - .05 + i * .12, .9)), sx = 760 + i * 230;
+      const cf = 1 - S(t, tS23 + .9 + i * .12, .7);
+      if (fall > 0 && cf > 0) { ctx.save(); ctx.globalAlpha *= cf; ctx.strokeStyle = AMBER.lit; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowColor = rgba(AMBER.base, .8 * cf * ra); ctx.shadowBlur = 12; ctx.beginPath();
+        for (let j = 0; j <= 30; j++) { const u = j / 30 * fall, q = 1 - u, x = q * q * sx + 2 * q * u * (RX0 + 40) + u * u * RX0, yy = q * q * 1160 + 2 * q * u * (y + 300) + u * u * y; j ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); }
+        ctx.stroke(); ctx.restore(); }
+      if (rail > 0) { ctx.save(); ctx.strokeStyle = AMBER.lit; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowColor = rgba(AMBER.base, .8 * ra); ctx.shadowBlur = 12; ctx.beginPath(); ctx.moveTo(RX0 + 56, y); ctx.lineTo(lerp(RX0 + 56, RX1, rail), y); ctx.stroke(); ctx.restore(); }
+      const bk = S(t, tS23 - .1 + i * .12, .5); if (bk > 0) { ctx.save(); ctx.globalAlpha *= bk; halo(ctx, RX0, y, 90, .5, AMBER.base, AMBER.core); ctx.fillStyle = '#141d52'; ctx.beginPath(); ctx.arc(RX0, y, 54 * back(bk), 0, TAU); ctx.fill(); ctx.strokeStyle = AMBER.lit; ctx.lineWidth = 4; ctx.stroke(); K.tradeIcon(ctx, ic, RX0, y, 56, AMBER.lit); ctx.restore(); }
+      // the one yearly slip sits in the middle of the rail; on "every month" it breaks into 12 monthly slips that jump left and right onto the rail
+      const yk = S(t, tS23 + .3 + i * .12, .5), sp = S(t, tEveryMo - .15 + i * .12, .35);
+      if (yk > 0 && sp < 1) { ctx.save(); ctx.globalAlpha *= yk * (1 - sp); ctx.translate(YCX, y); ctx.scale(1 + .25 * sp, 1 + .25 * sp); K.slips(ctx, -75, 0, 1, yk, { w: 150, col: STEEL.shade, text: ['YEAR'] }); ctx.restore(); }
+      for (let m = 0; m < 12; m++) { const k = S(t, tEveryMo - .05 + i * .12 + m * .04, .5); if (k <= 0) continue; const e = expoOut(k), tx = RX0 + 140 + m * (RX1 - RX0 - 200) / 11, x = lerp(YCX, tx, e), yy = y - 70 * Math.sin(Math.PI * e);
+        K.slips(ctx, x - 46, yy, 1, clamp(k * 1.6), { w: 92, col: GOLD.base, text: [MON[m]] }); }
+    });
     ctx.restore();
-    // the week the machine gave back: a gold week; the clients you turned away step into it
-    const wk = S(t, tWeekB - .1, .6) * (1 - S(t, tSix - .6, .5)); if (wk > 0) { ctx.save(); ctx.globalAlpha *= wk; K.weekStrip(ctx, 560, 300, 800, t, { u: wk, h: 130, days: [0, 1, 2, 3, 4].map((i) => ({ fill: 'gold', u: S(t, tWeekB + .1 + i * .12, .4) })) });
-      for (let i = 0; i < 4; i++) { const k = sineIO(S(t, tRoom - .2 + i * .2, 1.1)); if (k <= 0) continue; K.folk(ctx, lerp(2000, 700 + i * 170, k), 820, 230, { t, seed: i + 1, pose: k < 1 ? 'walk' : 'stand', walk: k < 1 ? t * 7 + i : undefined, dir: -1, a: smooth(span(k, 0, .2)) }); }
+    // the week the machine gave back: a wide gold week; Thursday and Friday open like doors and the clients you turned away walk in
+    const WX = 360, WW = 1200, WY = 250, WH = 150, tw = (WW - WW * .025 * 4) / 5, dx = (i) => WX + i * (tw + WW * .025) + tw / 2;
+    const wk = S(t, tWeekB - .1, .6) * (1 - S(t, tSix - .55, .5)); if (wk > 0) { ctx.save(); ctx.globalAlpha *= wk; K.floorPool(ctx, 960, 900, 900, .7);
+      const room = S(t, tRoom - .25, .7);
+      [3, 4].forEach((d) => { if (room <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, 0, WY + WH, 0, 900, [[0, rgba(GOLD.lit, .38 * room)], [1, rgba(GOLD.base, .04 * room)]]); ctx.beginPath(); ctx.moveTo(dx(d) - tw * .4, WY + WH); ctx.lineTo(dx(d) + tw * .4, WY + WH); ctx.lineTo(dx(d) + tw * .7, 900); ctx.lineTo(dx(d) - tw * .7, 900); ctx.closePath(); ctx.fill(); ctx.restore(); });
+      K.weekStrip(ctx, WX, WY, WW, t, { u: wk, h: WH, days: [0, 1, 2, 3, 4].map((i) => ({ fill: 'gold', u: S(t, tWeekB + .1 + i * .12, .4) })) });
+      // the opened days: a dark doorway with warm light inside each tile
+      [3, 4].forEach((d) => { if (room <= 0) return; const dw = tw * .36 * sineIO(room), dh = WH * .7; ctx.fillStyle = '#2a1c08'; ctx.fillRect(dx(d) - dw / 2, WY + WH - dh, dw, dh); ctx.fillStyle = rgba(GOLD.core, .9 * room); ctx.fillRect(dx(d) - dw / 2 + 4, WY + WH - dh + 4, Math.max(0, dw - 8), dh - 4); });
+      const goal = [dx(3) - 60, dx(3) + 60, dx(4) - 60, dx(4) + 60];
+      for (let i = 0; i < 4; i++) { const k = sineIO(S(t, tRoom - .35 + i * .22, 1.4)); if (k <= 0) continue; K.folk(ctx, lerp(-160 - i * 120, goal[i], k), 900, 280, { t, kind: ['coat', 'apron', 'cap', 'bag'][i], seed: i + 1, pose: k < 1 ? 'walk' : 'stand', walk: k < 1 ? t * 7 + i : undefined, dir: 1, a: smooth(span(k, 0, .15)), light: .8 }); }
       ctx.restore(); }
     // the six dollars: a small cyan $1 bar, six gold bars tower beside it
-    const sx = S(t, tSix - .4, .8); if (sx > 0) { const g = 820; ctx.fillStyle = K.lin(ctx, 0, g - 90, 0, g, [[0, CYAN.body], [1, CYAN.deep]]); ctx.globalAlpha *= 1; const k0 = expoOut(sx); ctx.beginPath(); ctx.roundRect(470, g - 90 * k0, 110, 90 * k0, 8); ctx.fill();
+    const sx = S(t, tSix - .4, .8); if (sx > 0) { const g = 820; ctx.fillStyle = K.lin(ctx, 0, g - 90, 0, g, [[0, CYAN.body], [1, CYAN.deep]]); const k0 = expoOut(sx); ctx.beginPath(); ctx.roundRect(470, g - 90 * k0, 110, 90 * k0, 8); ctx.fill();
       for (let i = 0; i < 6; i++) { const k = expoOut(S(t, tSix - .3 + i * .07, .8)); if (k <= 0) continue; const hh = 440 * k, x = 700 + i * 135; halo(ctx, x + 55, g - hh, 120, .3 * k, GOLD.base, GOLD.lit); ctx.fillStyle = K.lin(ctx, 0, g - hh, 0, g, [[0, GOLD.lit], [1, GOLD.shade]]); ctx.beginPath(); ctx.roundRect(x, g - hh, 110, hh, 8); ctx.fill(); } }
     ctx.restore();
-    word(ctx, 'Put it in money', 960, 170, 96, S(t, tMoney - .3, .5) * (1 - up), { col: P.cream });
-    lab(ctx, 'EVERY MONTH', 400, 790, S(t, tEveryMo + .1) * (1 - up), { col: GOLD.lit });
-    lab(ctx, 'WAS ONCE A YEAR', 1660, 790, S(t, tOnce - .3) * (1 - up), { align: 'right', col: STEEL.lit });
-    lab(ctx, 'THE FREE WEEK', 960, 250, S(t, tWeekB + .2) * (1 - S(t, tRoom - .5, .4)), { align: 'center', col: GOLD.lit });
-    lab(ctx, 'CLIENTS YOU TURNED AWAY', 960, 250, S(t, tTurnA - .2) * (1 - S(t, tSix - .6, .4)), { align: 'center', col: P.cream });
+    word(ctx, 'Put it in money', 960, 190, 100, S(t, tMoney - .3, .5) * (1 - up), { col: P.cream });
+    const ev = S(t, tEveryMo + .1) * (1 - up); plate(ctx, 960, 862, 560, 76, ev); lab(ctx, 'EVERY MONTH', 960, 878, ev, { align: 'center', col: GOLD.lit, size: 48 });
+    const on = S(t, tOnce - .3) * (1 - up); plate(ctx, 960, 946, 520, 64, on); struckA(ctx, 'WAS ONCE A YEAR', 960, 960, on, S(t, tOnce + .1, .5), { align: 'center', col: STEEL.lit });
+    lab(ctx, 'THE FREE WEEK', 960, 190, S(t, tWeekB + .2) * (1 - S(t, tRoom - .5, .4)), { align: 'center', col: GOLD.lit, size: 48 });
+    lab(ctx, 'CLIENTS YOU TURNED AWAY', 960, 190, S(t, tTurnA - .45) * (1 - S(t, tSix - .6, .4)), { align: 'center', col: P.cream, size: 48 });
     const [b1x, b1y] = K.camPt(c, 525, 720), [b6x, b6y] = K.camPt(c, 1080, 370);
     word(ctx, '$1', b1x, b1y, 90, S(t, tSix - .1, .5), { col: CYAN.body }); word(ctx, '$6', b6x, b6y, 150, S(t, tSix + .2, .5), { col: GOLD.lit });
     lab(ctx, 'THE SIX DOLLARS', 960, 160, S(t, tSix + .3), { align: 'center', col: GOLD.lit });
   }
   add('P4.31', 'S.23', 'S.24', moneyS, K.out.cut(), { pre: .5 });
-  const camT = (t) => Z.path(t, [[tS27 - .5, { px: TOWN.wins[TOWN.you][0], py: TOWN.wins[TOWN.you][1], z: 1.9 }], [tS27 + 1.6, { px: 960, py: 540, z: 1.0 }], [r('S.32'), { px: 960, py: 560, z: 1.05 }]], { creep: .001 });
+  const camT = (t) => Z.path(t, [[tS27 - .5, { px: TOWN.wins[TOWN.you][0], py: TOWN.wins[TOWN.you][1], z: 1.9 }], [tS27 + 1.6, { px: 960, py: 540, z: 1.0 }],
+    // S.29 "it barely matters": a push onto your window (2.5×), the client lines arrive big; S.31 pulls back so the cyan wave crosses the whole town
+    [w('S.29', 'barely') - .25, { px: 955, py: 552, z: 1.03 }], [w('S.29', 'barely') + 1.0, { px: TOWN.wins[TOWN.you][0] + 50, py: TOWN.wins[TOWN.you][1] - 120, z: 2.5 }],
+    [w('S.31', 'next') - .5, { px: TOWN.wins[TOWN.you][0] + 70, py: TOWN.wins[TOWN.you][1] - 130, z: 2.3 }], [w('S.31', 'next') + .9, { px: 930, py: 560, z: 1.3 }], [r('S.32'), { px: 940, py: 560, z: 1.36 }]], { creep: .001 });
   const youWin = (t) => { const [x, y] = TOWN.wins[TOWN.you]; return Z.rectScr(camT(t), [x - 16, y - 11, 32, 22]); };
   add('P4.32', 'S.25', 'S.26', moneyS, K.out.pull(youWin, { lead: .45, dur: 1.25 }));
 
@@ -649,27 +703,42 @@ export default async function p4(T) {
   const [YX, YY] = TOWN.wins[TOWN.you];
   const CL = TOWN.wins.map((p, i) => [i, Math.hypot(p[0] - YX, p[1] - YY)]).filter(([i, d]) => i !== TOWN.you && d > 150 && d < 620).filter((_, k) => k % 3 === 0).slice(0, 9).map(([i]) => i);
   function townT(ctx, t) {
-    const c = camT(t), wave = span(t, tNextM - .3, tNextM + 1.8), wx = lerp(-200, 2200, wave);
-    K.town(ctx, t, { cam: c, summer: S(t, tSummer - .3, 1.5), lit: (i, x, y) => {
+    const c = camT(t), wave = span(t, tNextM - .3, tNextM + 1.8), wx = lerp(-200, 2200, wave), su = S(t, tSummer - .3, 1.5), clk = S(t, tClick + .1, .25);
+    K.town(ctx, t, { cam: c, summer: su, lit: (i, x, y) => {
       if (i === TOWN.you) return ['gold', 1];
-      const d = Math.hypot(x - YX, y - YY), pg = Math.max(.5 * S(t, tSummer + d / 700, .5), S(t, tWeekly - .1 + d / 1500, .4)), cy = wave > 0 && wave < 1 ? clamp(1 - Math.abs(x - wx) / 220) : 0;
+      const d = Math.hypot(x - YX, y - YY), pg = Math.max(.5 * S(t, tSummer + d / 700, .5), .55 * S(t, tWeekly - .1 + d / 1500, .4), clk), cy = wave > 0 && wave < 1 ? clamp(1 - Math.abs(x - wx) / 220) : 0;
       if (CL.includes(i) && t > tBarely) return ['gold', .6 + .4 * S(t, tGetT + CL.indexOf(i) * .08, .4)];
       if (cy > .05) return ['cyan', cy]; return pg > 0 ? ['page', pg] : null; } });
     ctx.save(); K.applyCam(ctx, c);
+    // summer: trees (dark green crowns) in the gaps between the blocks
+    if (su > 0) for (let by = 0; by < 6; by++) for (let bx = 0; bx < 8; bx++) { const x = 130 + bx * 250 + 10 * ((bx + by) % 2), y = 100 + by * 190, k = sineIO(span(su, ((bx * 3 + by) % 7) * .06, ((bx * 3 + by) % 7) * .06 + .5)); if (k <= 0) continue;
+      ctx.fillStyle = rgba('#03140f', .4); ctx.beginPath(); ctx.ellipse(x + 6, y + 14, 30 * k, 10 * k, 0, 0, TAU); ctx.fill();
+      ctx.fillStyle = K.rad(ctx, x - 8, y - 8, 34 * k, [[0, '#3f7a4c'], [1, '#173f2e']]); ctx.beginPath(); ctx.arc(x, y, 28 * k * (1 + .03 * Math.sin(t * 1.1 + bx)), 0, TAU); ctx.arc(x + 18 * k, y + 6 * k, 18 * k, 0, TAU); ctx.fill(); }
+    // HEAD START: a gold lead bar over your window; on "gone" it shrinks down to the ground
+    const hs = S(t, tHead - .25, .5), gn = sineIO(S(t, tGone - .1, .9)), hh = 300 * expoOut(hs) * (1 - gn) + 6 * hs;
+    if (hs > 0 && t < tWeekly + .2) { ctx.save(); ctx.globalAlpha *= 1 - S(t, tWeekly - .4, .5); halo(ctx, YX, YY - 20 - hh, 90, .5, GOLD.base, GOLD.core); ctx.fillStyle = K.lin(ctx, 0, YY - 20 - hh, 0, YY - 20, [[0, GOLD.lit], [1, GOLD.shade]]); ctx.beginPath(); ctx.roundRect(YX - 20, YY - 20 - hh, 40, hh, 8); ctx.fill(); ctx.restore(); }
     CL.forEach((i, k) => { const [x, y] = TOWN.wins[i]; K.callLine(ctx, t, [YX, YY], [x, y], S(t, tBarely - .1 + k * .1, .6), { arc: 60, lw: 4 }); });
     if (wave > 0 && wave < 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, wx - 260, 0, wx + 260, 0, [[0, rgba(CYAN.body, 0)], [.5, rgba(CYAN.body, .22)], [1, rgba(CYAN.body, 0)]]); ctx.fillRect(wx - 260, -200, 520, 1500); ctx.restore(); }
-    const tu = S(t, tPiece - .1, .6); if (tu > 0) K.tueTile(ctx, YX, YY - 70, 70, tu);
+    // your window: a gold frame (≥ 60 px once pushed in) and a TUE mark from "barely" on; the TUE tile grows on "another piece"
+    const gf = S(t, tBarely - .1, .5); if (gf > 0) { ctx.save(); ctx.globalAlpha *= gf; halo(ctx, YX, YY, 70, .45, GOLD.base, GOLD.lit); ctx.strokeStyle = GOLD.lit; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(YX - 28 - 4 * (1 - gf), YY - 21 - 3 * (1 - gf), 56 + 8 * (1 - gf), 42 + 6 * (1 - gf), 6); ctx.stroke(); ctx.restore(); }
+    const tu = Math.max(S(t, tBarely + .3, .5), S(t, tPiece - .1, .6)); if (tu > 0) K.tueTile(ctx, YX, YY - 58 - 12 * S(t, tPiece - .1, .6), lerp(34, 70, S(t, tPiece - .1, .6)), tu);
     ctx.restore();
-    // type: SUMMER, HEAD START struck, ONE CLICK button, FROM YOU FIRST
-    K.tag(ctx, 'SUMMER', 960, 150, S(t, tSummer - .1, .5) * (1 - S(t, tHead - .3, .4)), { size: 40, col: '#3a5aa0' });
-    const hk = S(t, tHead - .15) * (1 - S(t, tWeekly - .4, .4)); Z.struckLab(ctx, 'HEAD START', 960, 170, hk, S(t, tGone - .1, .5), { align: 'center', col: GOLD.lit });
-    const ck = S(t, tSoft - .3, .6) * (1 - S(t, tBarely - .3, .5)); if (ck > 0) { const press = Math.sin(Math.PI * S(t, tClick + .15, .3)); ctx.save(); ctx.globalAlpha *= ck; ctx.translate(1480, 160); ctx.scale(1 - .06 * press, 1 - .06 * press);
-      halo(ctx, 0, 0, 220, .5, CYAN.deep, CYAN.body); ctx.fillStyle = K.lin(ctx, 0, -50, 0, 50, [[0, CYAN.body], [1, CYAN.deep]]); ctx.beginPath(); ctx.roundRect(-210, -50, 420, 100, 50); ctx.fill(); K.T(ctx, 'ONE CLICK', 0, 15, { size: 44, weight: 700, col: '#0a1036', align: 'center', spacing: .14 });
-      ctx.fillStyle = P.cream; ctx.beginPath(); ctx.moveTo(120, 20 - 10 * press); ctx.lineTo(120, 74 - 10 * press); ctx.lineTo(134, 62 - 10 * press); ctx.lineTo(146, 84 - 10 * press); ctx.lineTo(154, 80 - 10 * press); ctx.lineTo(142, 58 - 10 * press); ctx.lineTo(160, 56 - 10 * press); ctx.closePath(); ctx.fill(); ctx.restore(); }
-    lab(ctx, 'EVERY BOOKKEEPER · A WEEKLY PAGE', 960, 820, S(t, tWeekly - .2) * (1 - S(t, tBarely - .3, .4)), { align: 'center', col: P.cream });
+    // a warm summer sky strip along the top of the frame
+    if (su > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, 0, 0, 0, 300, [[0, rgba('#ffb35c', .34 * su)], [1, rgba('#ffb35c', 0)]]); ctx.fillRect(0, 0, W, 300); ctx.restore(); }
+    // type: SUMMER (big, warm), HEAD START → GONE, ONE CLICK (a big cream button), FROM YOU FIRST
+    const sm = S(t, tSummer - .1, .5) * (1 - S(t, tHead - .35, .35)); plate(ctx, 960, 160, 520, 130, sm); word(ctx, 'Summer', 960, 196, 100, sm, { col: AMBER.lit });
+    const hk = S(t, tHead - .15) * (1 - S(t, tWeekly - .4, .4)), gk = S(t, tGone - .05, .45); plate(ctx, 960, 158, 820, 92, hk);
+    struckA(ctx, 'HEAD START', 960 - 170 * gk, 176, hk, S(t, tGone - .1, .5), { align: 'center', col: GOLD.lit, size: 52 });
+    lab(ctx, '→ GONE', 1100, 176, hk * gk, { col: STEEL.lit, size: 52 });
+    const ck = S(t, tSoft - .3, .6) * (1 - S(t, tBarely - .3, .5)); if (ck > 0) { const press = Math.sin(Math.PI * S(t, tClick + .05, .3)), bw = 560, bh = 140; ctx.save(); ctx.globalAlpha *= ck; ctx.translate(1180, 430); ctx.scale((1 - .07 * press) * lerp(.85, 1, expoOut(ck)), (1 - .07 * press) * lerp(.85, 1, expoOut(ck)));
+      ctx.fillStyle = rgba('#070b26', .7); ctx.beginPath(); ctx.roundRect(-bw / 2 - 20, -bh / 2 - 20 + 14, bw + 40, bh + 40, 90); ctx.fill();
+      halo(ctx, 0, 0, 380, .35 + .5 * press, GOLD.base, PAPER.lit); ctx.fillStyle = K.lin(ctx, 0, -bh / 2, 0, bh / 2, [[0, '#fbf4e2'], [1, '#e6d9b8']]); ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill();
+      K.T(ctx, 'ONE CLICK', 0, 24, { size: 66, weight: 700, col: '#121a46', align: 'center', spacing: .12 });
+      ctx.fillStyle = '#121a46'; const cy0 = 46 - 14 * press; ctx.beginPath(); ctx.moveTo(190, cy0); ctx.lineTo(190, cy0 + 70); ctx.lineTo(208, cy0 + 54); ctx.lineTo(224, cy0 + 82); ctx.lineTo(236, cy0 + 76); ctx.lineTo(220, cy0 + 50); ctx.lineTo(244, cy0 + 48); ctx.closePath(); ctx.fill(); ctx.strokeStyle = P.cream; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); }
+    const ew = S(t, tWeekly - .2) * (1 - S(t, tBarely - .3, .4)); plate(ctx, 960, 925, 1100, 84, ew); lab(ctx, 'EVERY BOOKKEEPER · A WEEKLY PAGE', 960, 941, ew, { align: 'center', col: P.cream, size: 44 });
     const [ux, uy] = K.camPt(c, YX, YY);
     K.tag(ctx, 'FROM YOU FIRST', ux, uy + 80, S(t, tFirstC - .2, .5), { size: 40, col: AMBER.shade });
-    lab(ctx, 'THE NEXT MODEL', 960, 170, S(t, tNextM - .1) * (1 - S(t, tGetT, .5)), { align: 'center', col: CYAN.body });
+    lab(ctx, 'THE NEXT MODEL', 960, 170, S(t, tNextM - .1) * (1 - S(t, tGetT - .35, .35)), { align: 'center', col: CYAN.body });
     lab(ctx, 'FROM YOU, TOO', 960, 170, S(t, tGetT + .2), { align: 'center', col: AMBER.lit });
   }
   add('P4.33', 'S.27', 'S.28', townT, K.out.cut(), { pre: .45 });
@@ -707,9 +776,19 @@ export default async function p4(T) {
   // ================================================================ V · P4.37 your phone: one contact glows warm (your first call)
   const tFirstCall = w('S.35', 'first'), tS36 = r('S.36');
   function phoneV(ctx, t) {
-    K.night(ctx, t, { glow: [960, 520, 900, .4], col: AMBER.shade });
-    K.phoneUI(ctx, t, { x: 960, y: 520, h: 900, glow: .6, rot: -.02, screen: 'contacts', n: 6, glowI: 2, glowU: S(t, tFirstCall - .3, .7) });
-    lab(ctx, 'YOUR FIRST CALL', 1560, 560, S(t, tFirstCall), { align: 'center', col: AMBER.lit });
+    // seen from above: your desk (warm lamp light), the phone lies on it, no hand; one contact slides out of the list as a card, its avatar warm
+    ctx.fillStyle = K.lin(ctx, 0, 0, W, H, [[0, '#2a1c14'], [.5, '#1c1430'], [1, '#0c1030']]); ctx.fillRect(0, 0, W, H);
+    halo(ctx, 520, 300, 900, .45, AMBER.shade, AMBER.base);
+    const c = Z.path(t, [[tS35 - .3, { px: 960, py: 540, z: 1.04 }], [tS36 + .4, { px: 1000, py: 540, z: 1.1 }]]); ctx.save(); K.applyCam(ctx, c);
+    ctx.strokeStyle = rgba('#000', .18); ctx.lineWidth = 2; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.moveTo(-200, 60 + i * 80 + 10 * Math.sin(i)); ctx.bezierCurveTo(600, 40 + i * 80, 1300, 90 + i * 80, 2200, 70 + i * 80); ctx.stroke(); }
+    Z.pencil(ctx, 300, 880, 1.1); K.shoebox(ctx, 1640, 300, .55, t, { a: .9 });
+    K.phoneUI(ctx, t, { x: 760, y: 540, h: 860, glow: .5, rot: -.14, screen: 'contacts', n: 6, glowI: 2, glowU: S(t, tFirstCall - .3, .7), hand: false });
+    const ck = expoOut(S(t, tFirstCall - .1, .8)); if (ck > 0) { const x = lerp(860, 1180, ck), y = lerp(520, 470, ck); ctx.save(); ctx.globalAlpha *= clamp(ck * 2); ctx.translate(x, y); ctx.rotate(-.05 * (1 - ck));
+      ctx.fillStyle = rgba('#000', .35); ctx.beginPath(); ctx.roundRect(14, 18, 520, 220, 22); ctx.fill(); ctx.fillStyle = K.lin(ctx, 0, 0, 0, 220, [[0, '#f6ead0'], [1, '#e6d3ad']]); ctx.beginPath(); ctx.roundRect(0, 0, 520, 220, 22); ctx.fill();
+      halo(ctx, 110, 110, 130, .55, AMBER.base, AMBER.core); ctx.fillStyle = AMBER.base; ctx.beginPath(); ctx.arc(110, 110, 56, 0, TAU); ctx.fill(); ctx.fillStyle = AMBER.shade; ctx.beginPath(); ctx.arc(110, 94, 20, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(110, 142, 32, 20, 0, Math.PI, TAU); ctx.fill();
+      ctx.fillStyle = rgba('#5a3a12', .5); ctx.fillRect(200, 82, 260, 16); ctx.fillRect(200, 118, 180, 12); ctx.fillStyle = AMBER.lit; ctx.beginPath(); ctx.roundRect(200, 150, 120, 40, 20); ctx.fill(); K.T(ctx, 'CALL', 260, 178, { size: 22, weight: 700, col: '#2a1c08', align: 'center', spacing: .12 }); ctx.restore(); }
+    ctx.restore();
+    lab(ctx, 'YOUR FIRST CALL', 1440, 300, S(t, tFirstCall), { align: 'center', col: AMBER.lit, size: 48 });
   }
   add('P4.37', 'S.35', 'S.35', phoneV, K.out.slide({ lead: .3, dur: .95 }), { pre: .3 });
 
@@ -743,36 +822,51 @@ export default async function p4(T) {
   const tEnds = w('S.40', 'ends'), tOpen = w('S.40', 'open'), tOneEnd = w('S.41', 'one ending'), tSuper = w('S.41', 'superintelligence'), tGoodE = w('S.41', 'good'), tFourI = w('S.41', 'four'), tWant = r('S.42');
   const tSub = w('S.43', 'subscribe'), tLearn = w('S.44', 'learn'), tFilms = w('S.44', 'films'), tShare = w('S.45', 'share'), tSoon = w('S.45', 'soon'), tWait = w('S.46', 'waitlist'), tPinned = w('S.46', 'pinned'), tS47 = r('S.47');
   const RB = [600, 80, 640, 240];
-  const camY = (t) => Z.path(t, [[tS40 - .5, { px: 960, py: 330, z: 1.25 }], [tWant - .1, { px: 960, py: 345, z: 1.3 }], [tWant + 1.5, { px: 520, py: 628, z: 4.2 }], [tS47 + .5, { px: 520, py: 630, z: 4.3 }]], { creep: .001 });
+  const SCR = [STREET.win.bakery[0] + 48, STREET.win.bakery[1] + 85];   // the small screen in the bakery window (the course)
+  const camY = (t) => Z.path(t, [[tS40 - .5, { px: 960, py: 330, z: 1.25 }], [tWant + .1, { px: 960, py: 345, z: 1.3 }], [tWant + .75, { px: 580, py: 590, z: 1.7 }], [tWant + 1.6, { px: 520, py: 628, z: 4.2 }], [tFilms - .3, { px: 520, py: 630, z: 4.3 }],
+    [tFilms + .55, { px: SCR[0], py: SCR[1], z: 15 }], [tShare - .1, { px: SCR[0], py: SCR[1], z: 15.4 }], [tShare + .75, { px: 520, py: 630, z: 4.3 }], [tS47 + .5, { px: 522, py: 632, z: 4.35 }]], { creep: .001 });
   function barY(ctx, t) {
     const c = camY(t), wm = S(t, tGoodE - .2, 1.0);
     K.street(ctx, t, { cam: c, warm: .4 + .6 * S(t, tWant, 1.5), win: { office: { light: .9 }, bakery: { light: 1 }, pharmacy: { light: .6 }, van: { light: .5 } } });
     ctx.save(); K.applyCam(ctx, c);
-    const bu = S(t, tS40 - .4, 1.0); K.ratioBar(ctx, RB[0], RB[1], RB[2], RB[3], t, { u: bu, fill: .8, warm: wm, outline: .4 });
+    const bu = S(t, tS40 - .4, 1.0), bOut = 1 - S(t, tWant - .35, .4); if (bOut > 0) K.ratioBar(ctx, RB[0], RB[1], RB[2], RB[3], t, { u: bu, fill: .8, warm: wm, outline: .4, a: bOut });
     // its end is open: a dashed sixth place with a '?' → ONE ENDING (gold)
-    const ok = S(t, tEnds - .2, .6); if (ok > 0) { const x = RB[0] + RB[2] + 30, oe = S(t, tOneEnd - .1, .6); ctx.save(); ctx.globalAlpha *= ok; ctx.setLineDash([10, 8]); ctx.strokeStyle = mixHex(INK.sub, GOLD.lit, oe); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, RB[1], 110, RB[3], 10); ctx.stroke(); ctx.setLineDash([]);
+    const ok = S(t, tEnds - .2, .6) * bOut; if (ok > 0) { const x = RB[0] + RB[2] + 30, oe = S(t, tOneEnd - .1, .6); ctx.save(); ctx.globalAlpha *= ok; ctx.setLineDash([10, 8]); ctx.strokeStyle = mixHex(INK.sub, GOLD.lit, oe); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x, RB[1], 110, RB[3], 10); ctx.stroke(); ctx.setLineDash([]);
       if (oe > 0) { ctx.fillStyle = rgba(GOLD.lit, .3 * oe); ctx.fill(); }
       K.T(ctx, '?', x + 55, RB[1] + RB[3] * .6, { size: 90, serif: true, col: mixHex(INK.sub, GOLD.lit, oe), align: 'center' }); ctx.restore(); }
     // the bakery window becomes the channel's window: SUBSCRIBE · the course (a small screen) · WAITLIST in the pinned comment
     const [wx, wy, ww, wh] = STREET.win.bakery, ca = S(t, tWant + .6, .8);
     if (ca > 0) { ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip(); ctx.globalAlpha *= ca; ctx.fillStyle = K.lin(ctx, 0, wy, 0, wy + wh, [[0, mixHex('#2a2448', AMBER.shade, .5)], [1, mixHex('#1a1a3a', AMBER.shade, .3)]]); ctx.fillRect(wx, wy, ww, wh);
-      const sk = S(t, tSub - .25, .5); if (sk > 0) { ctx.save(); ctx.translate(wx + ww / 2, wy + 30); ctx.scale(back(sk), back(sk)); ctx.fillStyle = K.lin(ctx, 0, -18, 0, 18, [[0, GOLD.lit], [1, GOLD.base]]); ctx.beginPath(); ctx.roundRect(-70, -18, 140, 36, 18); ctx.fill(); K.T(ctx, 'SUBSCRIBE', 0, 4.5, { size: 13, weight: 700, col: '#2a1c08', align: 'center', spacing: .08 }); ctx.restore(); if (sk < 1) halo(ctx, wx + ww / 2, wy + 30, 50, .6 * (1 - sk), GOLD.base, GOLD.core); }
-      const lk = S(t, tLearn - .2, .5); if (lk > 0) { ctx.save(); ctx.globalAlpha *= lk; ctx.translate(0, (1 - lk) * 10); ctx.fillStyle = '#0c1238'; ctx.fillRect(wx + 8, wy + 60, 80, 50); ctx.fillStyle = mixHex('#0c1238', CYAN.deep, .6); ctx.fillRect(wx + 11, wy + 63, 74, 44); ctx.fillStyle = P.cream; ctx.beginPath(); ctx.moveTo(wx + 42, wy + 75); ctx.lineTo(wx + 58, wy + 85); ctx.lineTo(wx + 42, wy + 95); ctx.fill(); ctx.fillStyle = '#121a46'; ctx.fillRect(wx + 2, wy + 110, 92, 5); ctx.restore();
+      // the shop window itself: warm light, a shelf with three cakes
+      halo(ctx, wx + ww / 2, wy + wh * .7, 120, .55, AMBER.base, AMBER.core);
+      ctx.fillStyle = '#3a2814'; ctx.fillRect(wx, wy + wh - 18, ww, 18); ctx.fillStyle = rgba(AMBER.lit, .5); ctx.fillRect(wx, wy + wh - 18, ww, 1.5);
+      [[wx + 34, 1], [wx + 92, 1.15], [wx + 150, .9]].forEach(([cx, cs], j) => { const ch = 16 * cs, cw = 40 * cs, cy = wy + wh - 18; ctx.fillStyle = mixHex('#7a3b17', '#c98a4a', .5); ctx.beginPath(); ctx.roundRect(cx - cw / 2, cy - ch, cw, ch, 3); ctx.fill();
+        ctx.fillStyle = PAPER.lit; ctx.beginPath(); ctx.roundRect(cx - cw / 2 - 1, cy - ch - 4, cw + 2, 7, 3); ctx.fill(); ctx.fillStyle = '#e46a5a'; ctx.beginPath(); ctx.arc(cx + (j - 1) * 3, cy - ch - 6, 2.6, 0, TAU); ctx.fill(); });
+      // SUBSCRIBE: chalk lettering written on the glass (on "subscribe")
+      const sk = S(t, tSub - .25, .6); if (sk > 0) { ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, (ww) * sineIO(sk) + 2, wh); ctx.clip(); K.T(ctx, 'Subscribe', wx + ww / 2, wy + 40, { size: 32, serif: true, col: rgba('#fbf6ea', .95), align: 'center' });
+        ctx.strokeStyle = rgba('#fbf6ea', .8); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(wx + 40, wy + 48); ctx.quadraticCurveTo(wx + ww / 2, wy + 54, wx + ww - 40, wy + 46); ctx.stroke(); ctx.restore(); if (sk < 1) halo(ctx, wx + ww * sineIO(sk), wy + 34, 30, .6, GOLD.base, GOLD.core); }
+      const lk = S(t, tLearn - .2, .5); if (lk > 0) { ctx.save(); ctx.globalAlpha *= lk; ctx.translate(0, (1 - lk) * 10); ctx.fillStyle = '#0c1238'; ctx.fillRect(wx + 8, wy + 60, 80, 50); ctx.fillStyle = mixHex('#0c1238', CYAN.deep, .3); ctx.fillRect(wx + 11, wy + 63, 74, 44);
+        // on the screen: a running contact sheet of this film (4 × 3 frames in the film's palette, a gold frame walks across it)
+        const fr = [['#0b1238', '#ffb35c'], ['#13205e', '#8fe6ff'], ['#1c2766', '#f3efe2'], ['#24489f', '#ffb35c'], ['#0b1238', '#f2b632'], ['#2a1c08', '#ffb35c']], cur = Math.floor(t * 3) % 12;
+        for (let j = 0; j < 12; j++) { const fx = wx + 13 + (j % 4) * 18, fy = wy + 65 + Math.floor(j / 4) * 14, [b, l] = fr[(j * 5 + Math.floor(t * .5)) % 6]; ctx.fillStyle = b; ctx.fillRect(fx, fy, 16, 12); ctx.fillStyle = l; j % 3 === 0 ? ctx.fillRect(fx + 6, fy + 4, 4, 5) : (ctx.beginPath(), ctx.arc(fx + 8 + 2 * Math.sin(t + j), fy + 6, 2.4, 0, TAU), ctx.fill()); ctx.fillStyle = rgba('#000', .25); ctx.fillRect(fx, fy + 9, 16, 3);
+          if (j === cur) { ctx.strokeStyle = GOLD.lit; ctx.lineWidth = .8; ctx.strokeRect(fx - .5, fy - .5, 17, 13); } }
+        ctx.fillStyle = rgba(P.cream, .9 * (1 - S(t, tFilms - .4, .3))); ctx.beginPath(); ctx.moveTo(wx + 42, wy + 75); ctx.lineTo(wx + 58, wy + 85); ctx.lineTo(wx + 42, wy + 95); ctx.fill(); ctx.fillStyle = '#121a46'; ctx.fillRect(wx + 2, wy + 110, 92, 5); ctx.restore();
         }
       const pk = S(t, tWait - .25, .5); if (pk > 0) { ctx.save(); ctx.globalAlpha *= pk; ctx.translate(0, (1 - pk) * 10); ctx.fillStyle = PAPER.lit; ctx.save(); ctx.translate(wx + 136, wy + 92); ctx.rotate(.05); ctx.fillRect(-40, -32, 80, 64); ctx.restore(); Z.pin(ctx, wx + 140, wy + 64, .5, GOLD.base);
         K.T(ctx, 'WAITLIST', wx + 136, wy + 92, { size: 11, weight: 700, col: PAPER.ink, align: 'center', spacing: .06 }); K.T(ctx, 'PINNED', wx + 136, wy + 108, { size: 10, weight: 600, col: rgba(PAPER.ink2, S(t, tPinned - .1, .4)), align: 'center', spacing: .06 }); ctx.restore(); }
       ctx.restore(); }
     ctx.restore();
-    const sky = 1 - S(t, tWant - .2, .5);
+    const sky = 1 - S(t, tWant - .45, .35);
     lab(ctx, 'HOW IT ENDS · STILL OPEN', 960, 110, S(t, tOpen - .25) * (1 - S(t, tOneEnd - .3, .4)) * sky, { align: 'center', col: P.cream });
     lab(ctx, 'ONE ENDING', 960, 110, S(t, tOneEnd) * (1 - S(t, tGoodE - .3, .3)) * sky, { align: 'center', col: GOLD.lit });
     lab(ctx, 'SUPERINTELLIGENCE', 960, 110, 0 * tSuper, {});
+    plate(ctx, 960, 118, 820, 116, (S(t, tOpen - .25) + S(t, tGoodE - .1, .5) > 0 ? 1 : 0) * sky * S(t, tOpen - .25, .5));
     word(ctx, 'Good for everyone', 960, 140, 80, S(t, tGoodE - .1, .5) * sky, { col: GOLD.lit });
     lab(ctx, 'THE FOUR IN FIVE INCLUDED', 960, 820, S(t, tFourI - .1) * sky, { align: 'center', col: GOLD.lit });
-    word(ctx, 'The ending you want?', 960, 150, 80, S(t, tWant - .05, .5) * (1 - S(t, tSub - .4, .4)), { col: P.cream });
-    lab(ctx, 'HOW FILMS LIKE THIS ARE MADE', 960, 820, S(t, tFilms - .2) * (1 - S(t, tShare - .4, .4)), { align: 'center', col: P.cream });
-    lab(ctx, 'A COURSE · SOON', 960, 820, S(t, tShare - .1) * (1 - S(t, tWait - .4, .4)), { align: 'center', col: GOLD.lit });
-    lab(ctx, 'THE WAITLIST · PINNED COMMENT', 960, 820, S(t, tPinned - .2), { align: 'center', col: GOLD.lit });
+    const ew = S(t, tWant - .05, .5) * (1 - S(t, tSub - .4, .4)); plate(ctx, 960, 175, 900, 120, ew); word(ctx, 'The ending you want?', 960, 205, 88, ew, { col: P.cream });
+    const hf = S(t, tFilms - .2) * (1 - S(t, tShare - .4, .4)); plate(ctx, 960, 954, 1000, 80, hf); lab(ctx, 'HOW FILMS LIKE THIS ARE MADE', 960, 970, hf, { align: 'center', col: P.cream });
+    const cs = S(t, tShare - .1) * (1 - S(t, tWait - .4, .4)), wl = S(t, tPinned - .2); plate(ctx, 960, 954, 640, 80, cs); lab(ctx, 'A COURSE · SOON', 960, 970, cs, { align: 'center', col: GOLD.lit });
+    plate(ctx, 960, 954, 1000, 80, wl); lab(ctx, 'THE WAITLIST · PINNED COMMENT', 960, 970, wl, { align: 'center', col: GOLD.lit });
     void tShare;
   }
   add('P4.40', 'S.40', 'S.41', barY, K.out.cut(), { pre: .35 });
@@ -782,24 +876,37 @@ export default async function p4(T) {
   // ================================================================ Z · P4.42 THE NOTE: greys (somebody did it?) · a new model arrives · it warms · "Open it." floods the frame
   const tNote = w('S.47', 'note'), tDone = w('S.48', 'done'), tWaiting = w('S.49', 'waiting'), tModelN = w('S.49', 'model'), tExist = w('S.49', 'exist'), tOpenIt = r('S.50'), tEnd = r('END');
   const NOTES = ['GROCERIES', 'CALL MUM', 'IDEA', 'TRIP', 'GIFT FOR SAM'];
+  const floodZ = (ctx, t) => { const fl = S(t, tOpenIt + .85, .7); if (fl <= 0) return fl; const fa = clamp(fl * 4); ctx.save(); ctx.fillStyle = K.rad(ctx, 960, 480, lerp(160, 2600, quartIO(fl)), [[0, rgba('#F7EDD6', fa)], [.35, rgba('#F3E6C8', fa)], [.62, rgba('#F2CF80', fa)], [.82, rgba('#E9B85A', .85 * fa)], [1, rgba('#C98E3A', 0)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); return fl; };
   function noteZ(ctx, t) {
+    // once the flood fills the frame only the flood is drawn (the light carrier fades A out with alpha: nothing may show through)
+    if (S(t, tOpenIt + .85, .7) >= 1) { floodZ(ctx, t); return; }
     K.night(ctx, t, { glow: [960, 520, 900, .4] });
     const grey = S(t, tDone - .2, .6) * (1 - S(t, tWaiting, .8)), warm = S(t, tWaiting + .2, 1.2), op = S(t, tOpenIt - .05, .6);
     const items = NOTES.map((n) => (n === 'IDEA' ? { title: 'IDEA', lines: 2, hi: true, hiU: (S(t, tNote - .2, .5) * (1 - .8 * grey)) + .0, done: 0 } : { title: n, lines: 2 }));
     if (warm > 0) halo(ctx, 960, 400, 420, .5 * warm, GOLD.base, GOLD.lit);
-    K.phoneUI(ctx, t, { x: 960, y: 520, h: 900, glow: .5 + .4 * warm, screen: 'notes', items, scroll: lerp(.15, .05, S(t, tNote - .3, .8)), open: op });
+    const scl = lerp(.15, .05, S(t, tNote - .3, .8)), sr = K.phoneUI(ctx, t, { x: 960, y: 520, h: 900, glow: .5 + .4 * warm, screen: 'notes', items, scroll: scl, open: 0 });
+    // "Open it.": the IDEA note opens as a warm cream card out of its row (not a white screen), its lines readable as writing
+    if (op > 0 && sr) { const { x: sx, y: sy, w: sw, h: sh } = sr, k = expoOut(op), ry = sy + (110 + 2 * 120 - scl * 360) * sr.k, rh = 104 * sr.k;
+      const x0 = lerp(sx + 20, sx + 10, k), y0 = lerp(ry, sy + 40, k), w0 = lerp(sw - 40, sw - 20, k), h0 = lerp(rh, sh - 80, k);
+      ctx.save(); halo(ctx, x0 + w0 / 2, y0 + h0 / 2, w0, .45 * k, GOLD.base, GOLD.lit); ctx.fillStyle = K.lin(ctx, 0, y0, 0, y0 + h0, [[0, '#f6ead0'], [1, '#e9d6ae']]); ctx.beginPath(); ctx.roundRect(x0, y0, w0, h0, 16); ctx.fill();
+      ctx.strokeStyle = rgba(GOLD.shade, .8); ctx.lineWidth = 3; ctx.stroke();
+      K.T(ctx, 'IDEA', x0 + 28, y0 + 56, { size: 34, weight: 700, col: rgba('#5a3a12', k), spacing: .16 });
+      for (let j = 0; j < 6; j++) { const lk = span(op, .3 + j * .08, .6 + j * .08); if (lk <= 0) continue; ctx.fillStyle = rgba('#7a5a2a', .55); ctx.fillRect(x0 + 28, y0 + 100 + j * 46, (w0 - 70) * (j % 3 === 2 ? .55 : .9) * sineIO(lk), 9); }
+      ctx.restore(); }
     // a new model arrives beside it (cyan disc) on "waiting for a model that didn't exist yet"
     const nk = S(t, tModelN - .3, .7); K.disc(ctx, 1460, 330, 64, t, { arrive: nk, think: .6, bright: .6, a: 1 - S(t, tOpenIt, .4) });
     lab(ctx, 'A NEW MODEL', 1460, 480, S(t, tExist - .2) * (1 - S(t, tOpenIt - .1, .3)), { align: 'center', col: CYAN.body });
     lab(ctx, 'THE NOTE', 480, 420, S(t, tNote - .1) * (1 - S(t, tOpenIt - .1, .3)), { align: 'center', col: GOLD.lit });
     lab(ctx, 'DONE BY NOW?', 480, 500, S(t, tDone - .2) * (1 - S(t, tWaiting, .4)), { align: 'center', col: STEEL.lit });
     lab(ctx, 'WAITING FOR IT', 480, 500, S(t, tWaiting + .2) * (1 - S(t, tOpenIt - .1, .3)), { align: 'center', col: GOLD.lit });
-    word(ctx, 'Open it.', 960, 170, 110, S(t, tOpenIt - .1, .45) * (1 - S(t, tOpenIt + .8, .4)), { col: GOLD.lit });
-    // the light floods the frame from the opened note
-    const fl = S(t, tOpenIt + .2, .9); if (fl > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, 960, 480, lerp(200, 2400, expoOut(fl)), [[0, rgba(GOLD.core, .95 * fl)], [.6, rgba(GOLD.lit, .8 * fl)], [1, rgba(GOLD.base, 0)]]); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    // "Open it." beside the phone (not on the screen): big cream serif on a dark plate, on the word
+    // the light floods the frame from the opened note (warm cream → the plate's sun gold, never a grey-white wash), 0.8 s after the word
+    const fl = floodZ(ctx, t);
+    // "Open it." stays on top of the flood a little longer
+    const oi = S(t, tOpenIt - .08, .4) * (1 - S(t, tOpenIt + 1.3, .35)); if (oi > 0) { plate(ctx, 410, 640, 560, 190, oi * (1 - .6 * fl)); word(ctx, 'Open it.', 410, 682, 124, oi, { col: fl > .5 ? '#5a3a12' : P.cream }); }
   }
   const camEnd = (t) => ({ z: 1.03 - .025 * sineIO(span(t, tEnd, tEnd + 15)) + .03, fy: 600 });
-  add('P4.42', 'S.47', 'S.50', noteZ, Z.lightInto((t) => { const [x, y] = K.leitScr(camEnd(t), LE.disc[0], 590); return [x, y, 150]; }, { lead: .25, dur: 1.6 }), { pre: .3 });
+  add('P4.42', 'S.47', 'S.50', noteZ, Z.lightInto((t) => { const [x, y] = K.leitScr(camEnd(t), LE.disc[0], 590); return [x, y, 150]; }, { lead: .05, dur: 1.6 }), { pre: .3 });
 
   // ================================================================ END · P4.43 the plate, calm, your boat far out; no type (15 s)
   function endZ(ctx, t) { K.leitbild(ctx, t, { cam: camEnd(t), away: .85 + .1 * sineIO(span(t, tEnd, tEnd + 15)), glint: .7, breath: 1 }); }

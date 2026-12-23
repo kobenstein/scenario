@@ -136,8 +136,11 @@ export function labs2(ctx, t, o = {}) {
     ctx.fillStyle = rgba(CYAN.body, .18); ctx.fillRect(x + w / 2 - 4, L.gy - h, 4, h);
     if (i === o.skip) return;
     const dy = L.gy - L.hs[i] - 70, sw = (o.swaps || []).find((q) => q.i === i), su = sw ? clamp(sw.u) : -1;
-    if (su > 0 && su < 1) { const out = expoIn(span(su, 0, .5)); K.disc(ctx, x + 260 * out, dy - 40 * out, 34, t, { a: 1 - span(su, .3, .5) }); K.disc(ctx, x, dy, 40, t, { arrive: span(su, .45, 1), bright: 1, think: .8 }); }
-    else K.disc(ctx, x, dy, su >= 1 ? 40 : 34, t, { arrive: span(k, .5, 1), bright: su >= 1 ? 1 : .25, think: .2 + .2 * Math.sin(t * 1.3 + i) });
+    // a swap (R2): first the old disc sinks 120 px and goes dark, THEN a 20 % bigger, brighter one drops in from above with a light burst
+    if (su > 0 && su < 1) { const out = sineIO(span(su, 0, .45)), inn = expoOut(span(su, .5, .85)), bu = span(su, .78, 1);
+      if (out < 1) K.disc(ctx, x, dy + 120 * out, 34, t, { a: 1 - span(su, .25, .45), bright: .1 });
+      if (inn > 0) { K.disc(ctx, x, dy - 260 * (1 - inn), 41, t, { arrive: span(su, .5, .7), bright: 1, think: .8 }); if (bu > 0) { halo(ctx, x, dy, 190 * expoOut(bu), .9 * (1 - bu), CYAN.body, CYAN.core); ctx.strokeStyle = rgba(CYAN.core, .8 * (1 - bu)); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, dy, 45 + 110 * expoOut(bu), 0, TAU); ctx.stroke(); } } }
+    else K.disc(ctx, x, dy, su >= 1 ? 41 : 34, t, { arrive: span(k, .5, 1), bright: su >= 1 ? 1 : .25, think: .2 + .2 * Math.sin(t * 1.3 + i) });
   });
   ctx.restore();
 }
@@ -231,7 +234,7 @@ export function defCard(ctx, x, y, w, rows, t, o = {}) {
 }
 
 // ------------------------------------------------------------------ P2.32 the shelf of trade shoeboxes and P2.33 the aisle
-export const SHELF = { rows: [430, 760], xs: [330, 650, 970, 1290, 1610], trades: [['roof', 'cake', 'tooth', 'van', 'book'], ['book', 'tooth', 'roof', 'cake', 'van']] };
+export const SHELF = { rows: [500, 820], xs: [330, 650, 970, 1290, 1610], trades: [['roof', 'cake', 'tooth', 'van', 'book'], ['book', 'tooth', 'roof', 'cake', 'van']] };
 export function shelfBoards(ctx, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; for (const y of SHELF.rows) { ctx.fillStyle = '#1b2558'; ctx.fillRect(80, y, 1760, 18); ctx.fillStyle = rgba('#8fa2d8', .3); ctx.fillRect(80, y, 1760, 2); ctx.fillStyle = rgba('#02041a', .35); ctx.fillRect(80, y + 18, 1760, 26); }
   ctx.fillStyle = '#141d4e'; ctx.fillRect(70, 60, 22, 800); ctx.fillRect(1828, 60, 22, 800); ctx.restore(); }
 // the aisle: two shelving walls converging to (vx, vy), boxes as trapezoids, dim TUE tiles, a tiny you at the far end
@@ -263,4 +266,38 @@ export function crowd(ctx, x, y, cols, rows, t, o = {}) {
   const jn = clamp(o.join ?? 0); if (jn > 0) { const tx = x + cols * st, ty = y, k = sineIO(jn), px = lerp(tx + 220, tx, k), py = ty - Math.sin(Math.PI * k) * 40;
     halo(ctx, px, py, 40, .6, AMBER.base, AMBER.core); ctx.fillStyle = COAT; ctx.beginPath(); ctx.arc(px, py - 9, 6.5, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.roundRect(px - 8.5, py - 1, 17, 15, 6); ctx.fill(); }
   ctx.restore();
+}
+
+// ------------------------------------------------------------------ R2: the office window in winter (flakes big enough to read at phone size) and the chill (frost)
+// winSnow(ctx, t, k): snow falling in the office window (design coords of K.OFFICE.win), k 0..1
+export function winSnow(ctx, t, k) {
+  if (k <= 0) return; const [wx, wy, ww, wh] = K.OFFICE.win, r = prng(91); ctx.save(); ctx.beginPath(); ctx.rect(wx + 8, wy + 8, ww - 16, wh - 16); ctx.clip(); ctx.fillStyle = '#eef2ff';
+  for (let i = 0; i < 70; i++) { const x0 = wx + r() * ww, sp = 26 + r() * 40, ph = r() * 500, y = wy - 20 + ((ph + t * sp) % (wh + 40)), x = x0 + 14 * Math.sin(t * .8 + i), rr = 2 + r() * 3.5;
+    ctx.globalAlpha = k * (.45 + .45 * r()); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); }
+  ctx.restore();
+  // a soft drift of snow on the sill
+  ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = '#e6ecff'; ctx.beginPath(); ctx.moveTo(wx - 30, wy + wh + 8); for (let i = 0; i <= 12; i++) ctx.lineTo(wx - 30 + i * (ww + 60) / 12, wy + wh + 8 - 6 - 5 * Math.sin(i * 1.7)); ctx.lineTo(wx + ww + 30, wy + wh + 8); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+// frost(ctx, t, k): white crystal lines growing in from the window frame (the chill), k 0..1
+export function frost(ctx, t, k) {
+  if (k <= 0) return; const [wx, wy, ww, wh] = K.OFFICE.win, r = prng(97); ctx.save(); ctx.beginPath(); ctx.rect(wx + 8, wy + 8, ww - 16, wh - 16); ctx.clip();
+  ctx.fillStyle = rad(ctx, wx + ww / 2, wy + wh / 2, ww * .75, [[0, rgba('#dff6ff', 0)], [.7, rgba('#dff6ff', .1 * k)], [1, rgba('#eefaff', .35 * k)]]); ctx.fillRect(wx, wy, ww, wh);
+  ctx.strokeStyle = rgba('#f2fbff', .85); ctx.lineCap = 'round';
+  for (let i = 0; i < 26; i++) { const side = i % 4, f = r(), [x0, y0, ang] = side === 0 ? [wx + f * ww, wy + 8, Math.PI / 2] : side === 1 ? [wx + f * ww, wy + wh - 8, -Math.PI / 2] : side === 2 ? [wx + 8, wy + f * wh, 0] : [wx + ww - 8, wy + f * wh, Math.PI];
+    const L = (40 + r() * 70) * expoOut(span(k, r() * .3, .7 + r() * .3)), a = ang + (r() - .5) * .9; if (L <= 1) continue; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x0, y0); const x1 = x0 + Math.cos(a) * L, y1 = y0 + Math.sin(a) * L; ctx.lineTo(x1, y1);
+    for (const b of [.35, .6, .8]) { const bx = lerp(x0, x1, b), by = lerp(y0, y1, b), bl = L * .3 * (1 - b * .5); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a + .7) * bl, by + Math.sin(a + .7) * bl); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a - .7) * bl, by + Math.sin(a - .7) * bl); } ctx.stroke(); }
+  ctx.restore();
+}
+// three small desks (2.72 WHO SEES IT FIRST): a tiny you at each, only one laptop glows cyan. lit = index of the lit desk, a = alpha. Returns laptop centres.
+export function threeDesks(ctx, t, o = {}) {
+  const a = o.a ?? 1, xs = o.xs || [520, 960, 1400], y = o.y ?? 760, lit = o.lit ?? 2, u = clamp(o.u ?? 1), pts = []; if (a <= 0) return xs.map((x) => [x, y - 70]);
+  ctx.save(); ctx.globalAlpha *= a;
+  xs.forEach((x, i) => { const k = expoOut(span(u, i * .12, i * .12 + .6)), dy = (1 - k) * 60, gl = i === lit ? clamp(o.glow ?? 1) : 0; pts.push([x + 40, y - 76 + dy]); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(k * 2);
+    if (gl > 0) halo(ctx, x + 40, y - 80 + dy, 240, .6 * gl, CYAN.deep, CYAN.body);
+    K.you(ctx, x - 20, y + 60 + dy, 330, { t: t + i * 1.7, pose: 'desk', view: 'back', look: .1 * Math.sin(t * .5 + i) });
+    ctx.fillStyle = lin(ctx, 0, y - 20 + dy, 0, y + 120 + dy, [[0, '#26306e'], [1, '#0e1546']]); ctx.fillRect(x - 190, y - 20 + dy, 380, 200); ctx.fillStyle = rgba('#8fa2d8', .35); ctx.fillRect(x - 190, y - 20 + dy, 380, 3);
+    ctx.fillStyle = '#121a46'; ctx.beginPath(); ctx.roundRect(x + 2, y - 128 + dy, 92, 62, 6); ctx.fill(); ctx.fillStyle = mixHex('#0c1238', CYAN.body, .85 * gl); ctx.fillRect(x + 8, y - 122 + dy, 80, 50);
+    ctx.fillStyle = '#1b2456'; ctx.beginPath(); ctx.moveTo(x - 10, y - 20 + dy); ctx.lineTo(x + 106, y - 20 + dy); ctx.lineTo(x + 94, y - 64 + dy); ctx.lineTo(x + 2, y - 64 + dy); ctx.fill();
+    ctx.restore(); });
+  ctx.restore(); return pts;
 }

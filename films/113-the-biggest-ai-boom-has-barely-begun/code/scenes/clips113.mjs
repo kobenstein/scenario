@@ -61,14 +61,14 @@ function card(ctx, t, c, I, id) {
 // the lower third: gold bar, NAME · ROLE (cream), ORIGINAL FOOTAGE · SOURCE (gold caps), bottom left over a soft scrim
 function lowerThird(ctx, t, c, I) {
   const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05)); if (lu <= 0) return;
-  ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
-  const x = 140, y = 760, kk = rise(lu), tw = Math.max(capsW(I.lines[0], 34, .1), capsW(I.lines[1], 20, .16));
-  ctx.save(); ctx.translate(x + tw * .45, y + 10); ctx.scale((tw * .6 + 240) / 120, 1);
+  ctx.fillStyle = K.lin(ctx, 0, 600, 0, 960, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .65 * lu)]]); ctx.fillRect(-W, 600, W * 3, H);
+  const x = 140, y = 840, kk = rise(lu), tw = Math.max(capsW(I.lines[0], 56, .08), capsW(I.lines[1], 30, .14));   // R2: name 56 px, source 30 px (phone-readable)
+  ctx.save(); ctx.translate(x + tw * .45, y + 10); ctx.scale((tw * .6 + 240) / 120, 1.3);
   const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 120); sg.addColorStop(0, rgba('#05070f', .45 * lu)); sg.addColorStop(1, rgba('#05070f', 0));
   ctx.fillStyle = sg; ctx.fillRect(-120, -120, 240, 240); ctx.restore();
-  ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 34, 5, 84 * kk);
-  caps(ctx, I.lines[0], x, y, lu, { size: 34, col: P.cream, spacing: .1 });
-  caps(ctx, I.lines[1], x + 2, y + 42, span(lu, .25, 1), { size: 20, col: GOLD.lit, spacing: .16 });
+  ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 30, y - 54, 7, 120 * kk);
+  caps(ctx, I.lines[0], x, y, lu, { size: 56, col: P.cream, spacing: .08 });
+  caps(ctx, I.lines[1], x + 2, y + 54, span(lu, .25, 1), { size: 30, col: GOLD.lit, spacing: .14 });
 }
 export function clipFull(ctx, t, Tm, id) {
   const c = Tm.clip(id), I = info(id); if (!c) return;

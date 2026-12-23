@@ -43,7 +43,7 @@ export const lightInto = (c, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
   const e = clamp(u), [cx, cy, r0] = typeof c === 'function' ? c(t) : c;
   if (e < .08) { dA(ctx); return; }
   dB(ctx); const k = quartIO(span(e, .08, 1)), R = lerp(2300, r0, k), a = 1 - smooth(span(e, .55, 1));
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, cx, cy, R, [[0, rgba(GOLD.core, .95 * a)], [.55, rgba(GOLD.lit, .8 * a)], [1, rgba(GOLD.base, 0)]]); ctx.fillRect(-W, -H, 3 * W, 3 * H); ctx.restore();
+  ctx.save(); ctx.fillStyle = rad(ctx, cx, cy, R, [[0, rgba('#F3E6C8', a)], [.35, rgba('#F4D58E', a)], [.75, rgba('#E9B85A', .9 * a)], [1, rgba('#C98E3A', 0)]]); ctx.fillRect(-W, -H, 3 * W, 3 * H); ctx.restore();   // warm cream-gold, no additive grey-white
   ctx.save(); ctx.globalAlpha *= 1 - smooth(span(e, .08, .4)); dA(ctx); ctx.restore();
 }, { lead: .2, dur: 1.6, ...o });
 

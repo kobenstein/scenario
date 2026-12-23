@@ -32,13 +32,13 @@ export function dim(ctx, a) { if (a <= 0) return; ctx.fillStyle = rgba(P.night0,
 export function tick(ctx, x, y, s, u, col = GOLD.lit) { if (u <= 0) return; K.Q.tick(ctx, x, y, s, clamp(u)); }
 
 // ------------------------------------------------------------------ carriers built from kit pieces
-export const slit = (y, o = {}) => K.out.fn((ctx, u, dA, dB) => {
+export const slit = (y, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
   const e = quartIO(clamp(u)); dB(ctx);
   ctx.save(); ctx.translate(0, -e * (y + 60)); ctx.beginPath(); ctx.rect(-W, -H, 3 * W, y + H); ctx.clip(); dA(ctx); ctx.restore();
   ctx.save(); ctx.translate(0, e * (H - y + 60)); ctx.beginPath(); ctx.rect(-W, y, 3 * W, 2 * H); ctx.clip(); dA(ctx); ctx.restore();
   const k = Math.sin(Math.PI * clamp(u)), col = o.col || GOLD.core; ctx.save(); ctx.globalCompositeOperation = 'lighter';
   ctx.fillStyle = lin(ctx, 0, y - 30, 0, y + 30, [[0, rgba(col, 0)], [.5, rgba(col, .5 * k)], [1, rgba(col, 0)]]); ctx.fillRect(0, y - 30, W, 60); ctx.restore();
-  if (o.over) o.over(ctx, e);
+  if (o.over) o.over(ctx, e, t);
 }, { lead: .5, dur: 1.05, ...o });
 // vslit(x): the vertical line at screen x splits A like two doors (left half left, right half right); B lies behind
 export const vslit = (x, o = {}) => K.out.fn((ctx, u, dA, dB) => {
@@ -223,7 +223,10 @@ export function pier(ctx, t, o = {}) {
   ctx.fillStyle = lin(ctx, 0, hz, 0, H, [[0, mixHex(WATERc.base, AMBER.shade, .25)], [1, WATERc.deep]]); ctx.fillRect(-W, hz, 3 * W, H);
   const r = prng(17); ctx.strokeStyle = rgba(AMBER.lit, .12); ctx.lineWidth = 2; for (let i = 0; i < 40; i++) { const y = hz + 10 + r() * 400, x = r() * W + ((t * 8 + i * 30) % 60); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 30 + r() * 50, y); ctx.stroke(); }
   // the crowded harbor behind (many dark hulls, packed)
-  for (let i = 0; i < 26; i++) { const x = 60 + i * 72 + (r() - .5) * 30, y = hz + 30 + (i % 3) * 26 + r() * 10, s = .55 + (i % 3) * .12; K.hull(ctx, x + 2 * Math.sin(t * .6 + i), y + 2 * Math.sin(t * .9 + i), s, { dir: i % 2 ? 1 : -1 }); }
+  for (let i = 0; i < 26; i++) { const x = 60 + i * 72 + (r() - .5) * 30, y = hz + 30 + (i % 3) * 26 + r() * 10, s = .55 + (i % 3) * .12; if (o.crowdX != null && x > o.crowdX) continue; K.hull(ctx, x + 2 * Math.sin(t * .6 + i), y + 2 * Math.sin(t * .9 + i), s, { dir: i % 2 ? 1 : -1 }); }
+  // round 2: the open water ahead (right): dark openings nobody has written about yet, each with a faint gold rim that breathes
+  if ((o.open ?? 0) > 0) { const q = prng(23); for (let i = 0; i < 9; i++) { const x = (o.crowdX ?? 1100) + 120 + q() * 1000, y = hz + 40 + q() * 200, rr = 40 + q() * 50, k = o.open * (.6 + .4 * Math.sin(t * 1.3 + i));
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, .28); ctx.fillStyle = rgba('#050a2a', .7); ctx.beginPath(); ctx.arc(0, 0, rr, 0, TAU); ctx.fill(); ctx.strokeStyle = rgba(GOLD.lit, .55 * k); ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); } }
   // the pier: planks from the left, posts, a lamp
   ctx.fillStyle = '#0b1036'; ctx.beginPath(); ctx.moveTo(-W, 880); ctx.lineTo(1260, 880); ctx.lineTo(1300, 905); ctx.lineTo(-W, 905); ctx.closePath(); ctx.fill(); ctx.fillRect(-W, 905, 2400, 300);
   for (let x = 120; x < 1300; x += 220) ctx.fillRect(x, 905, 18, 200);
@@ -283,5 +286,189 @@ export function resultIcon(ctx, kind, x, y, s, t) {
   if (kind === 'roof') { ctx.beginPath(); ctx.moveTo(-40 * s, 8 * s); ctx.lineTo(0, -24 * s); ctx.lineTo(40 * s, 8 * s); ctx.stroke(); ctx.strokeRect(-28 * s, 8 * s, 56 * s, 22 * s); }
   else if (kind === 'book') { ctx.strokeRect(-30 * s, -24 * s, 60 * s, 50 * s); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-20 * s, (-12 + i * 12) * s); ctx.lineTo(8 * s, (-12 + i * 12) * s); ctx.stroke(); } }
   else K.tradeIcon(ctx, kind, 0, 0, s * 1.1, '#2a1c08');
+  ctx.restore();
+}
+
+// =================================================================== ROUND 2 (critique 23.12.2026): new carriers and package parts
+// flood(o): the water rises from the bottom edge over A; below its wavy surface lies B (seen from above, as through water); o.over(ctx, e, t, yWater)
+export const flood = (o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const e = quartIO(clamp(u)), y = lerp(H + 40, -60, e), wave = (x) => y + 16 * Math.sin(x * .011 + t * 3) + 9 * Math.sin(x * .027 - t * 2);
+  dA(ctx); ctx.save(); ctx.beginPath(); ctx.moveTo(-20, H + 60); for (let x = -20; x <= W + 20; x += 20) ctx.lineTo(x, wave(x)); ctx.lineTo(W + 20, H + 60); ctx.closePath(); ctx.clip();
+  ctx.translate(0, (1 - e) * 120); dB(ctx); ctx.restore();
+  ctx.save(); ctx.strokeStyle = rgba(K.WATER.core, .75 * Math.sin(Math.PI * clamp(u))); ctx.lineWidth = 4; ctx.beginPath(); for (let x = -20; x <= W + 20; x += 20) (x === -20 ? ctx.moveTo(x, wave(x)) : ctx.lineTo(x, wave(x))); ctx.stroke(); ctx.restore();
+  if (o.over) o.over(ctx, e, t, y);
+}, { lead: .5, dur: 1.2, ...o });
+// lift(o): A sinks away downward (with a slight shrink, like a page lowered), B stands behind; o.over carries an object over the seam
+export const lift = (o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const e = (o.ease || quartIO)(clamp(u)); ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H * e + 24); ctx.clip(); dB(ctx); ctx.restore();
+  ctx.save(); const s = 1 - .06 * e; ctx.translate(W / 2, H * (1 + .02) * e + H / 2); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dA(ctx); ctx.restore();
+  ctx.save(); ctx.fillStyle = lin(ctx, 0, H * e - 40, 0, H * e + 10, [[0, rgba(P.night0, 0)], [1, rgba(P.night0, .55 * Math.sin(Math.PI * clamp(u)))]]); ctx.fillRect(0, H * e - 40, W, 50); ctx.restore();
+  if (o.over) o.over(ctx, e, t);
+}, { lead: .5, dur: 1.15, ...o });
+// petals(o): snow flakes of A turn into blossom petals; B (spring) opens inside the growing petals, a drift from left to right
+export const petals = (o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  dA(ctx); const r = prng(o.seed ?? 12), n = 120, pts = [];
+  for (let i = 0; i < n; i++) { const x = r() * (W + 400) - 200, y = r() * (H + 200) - 100, d = (x + 200) / (W + 400) * .55 + r() * .15, k = sineIO(span(u, d, d + .45)); pts.push([x + 160 * k + 30 * Math.sin(t + i), y + 60 * k, k, r()]); }
+  ctx.save(); ctx.beginPath(); for (const [x, y, k] of pts) if (k > 0) { const R = 10 + 260 * k * k; ctx.moveTo(x + R, y); ctx.arc(x, y, R, 0, TAU); } ctx.clip(); dB(ctx); ctx.restore();
+  for (const [x, y, k, q] of pts) { const m = Math.sin(Math.PI * k); if (m <= .02) continue; ctx.save(); ctx.globalAlpha *= m; ctx.fillStyle = mixHex('#eef2ff', mixHex(PAPER.lit, AMBER.lit, .35), clamp(k * 1.6));
+    ctx.translate(x, y); ctx.rotate(t * 2 + q * 6); ctx.beginPath(); ctx.ellipse(0, 0, lerp(4, 11, k), lerp(4, 6, k), 0, 0, TAU); ctx.fill(); ctx.restore(); }
+}, { lead: .55, dur: 1.3, ...o });
+// splitOpen(fromPt, o): a cream line falls out of a point of A (the edge of the ? box) to the full height at x = fromPt[0]; B opens out of that
+// line, its two halves sliding apart from it (the split screen of B is born on the line)
+export const splitOpen = (fromPt, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const [x0, y0] = typeof fromPt === 'function' ? fromPt(t) : fromPt, x = o.x ?? 960, fall = expoIn(span(u, 0, .38)), open = quartIO(span(u, .32, 1));
+  dA(ctx);
+  if (open > 0) { const hw = (W / 2 + 40) * open; ctx.save(); ctx.beginPath(); ctx.rect(x - hw, -20, hw * 2, H + 40); ctx.clip(); dB(ctx); ctx.restore(); }
+  const top = lerp(y0, -20, span(u, .2, .5)), bot = lerp(y0, H + 20, fall), lx = lerp(x0, x, sineIO(span(u, 0, .4)));
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, lx - 26, 0, lx + 26, 0, [[0, rgba(GOLD.core, 0)], [.5, rgba(GOLD.core, .5 * (1 - span(u, .8, 1)))], [1, rgba(GOLD.core, 0)]]); ctx.fillRect(lx - 26, top, 52, bot - top); ctx.restore();
+  ctx.fillStyle = rgba(P.cream, .9); ctx.fillRect(lx - 2, top, 4, bot - top);
+}, { lead: .45, dur: 1.2, ...o });
+// flip(cx, o): a card at screen x cx turns about its vertical axis; on its back lies B (A narrows to the axis, B widens out of it, a darker edge)
+export const flip = (cx, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const e = quartIO(clamp(u)), ang = Math.PI * e, s = Math.cos(ang), X = typeof cx === 'function' ? cx(t) : cx, side = s >= 0;
+  dB(ctx); ctx.fillStyle = rgba(P.night0, .6 * (1 - span(e, .5, 1))); ctx.fillRect(0, 0, W, H);   // round 3: the next room is already there behind the turning card, darker
+  ctx.save(); ctx.translate(X, H / 2); ctx.scale(Math.max(.002, Math.abs(s)), 1 + .06 * Math.sin(ang)); ctx.translate(-X, -H / 2);
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); (side ? dA : dB)(ctx);
+  ctx.fillStyle = rgba(P.night0, .5 * Math.sin(ang)); ctx.fillRect(0, 0, W, H); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = Math.sin(ang), w0 = Math.abs(s) * W; ctx.fillStyle = lin(ctx, X - 30, 0, X + 30, 0, [[0, rgba(AMBER.lit, 0)], [.5, rgba(AMBER.lit, .35 * g)], [1, rgba(AMBER.lit, 0)]]); if (w0 < 120) ctx.fillRect(X - 30, 0, 60, H); ctx.restore();
+  // around the turning card the next shot is already there, darker (the room behind the card)
+}, { lead: .5, dur: 1.0, ...o });
+// riseBand(y, o): B opens in a band that grows out of a horizontal line at screen y (the long amber line), up and down; amber edges
+export const riseBand = (y, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const f0 = o.from ?? .05, Y = typeof y === 'function' ? y(t) : y, e = expoOut(span(u, f0, 1)), up = (Y + 40) * e, dn = (H - Y + 40) * quartIO(span(u, f0 + .1, 1));
+  dA(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-20, Y - up, W + 40, up + dn + 2); ctx.clip(); dB(ctx); ctx.restore();
+  const k = (1 - span(u, .75, 1)) * (e > 0 ? 1 : 0); ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const yy of [Y - up, Y + dn]) { ctx.fillStyle = lin(ctx, 0, yy - 14, 0, yy + 14, [[0, rgba(AMBER.lit, 0)], [.5, rgba(AMBER.core, .7 * k)], [1, rgba(AMBER.lit, 0)]]); ctx.fillRect(0, yy - 14, W, 28); } ctx.restore();
+  if (o.over) o.over(ctx, u, t);
+}, { lead: .5, dur: .95, ...o });
+
+// =================================================================== ROUND 3 (critique P3 – Runde 2): carriers without a rectangular panel
+const pt = (p, t) => (typeof p === 'function' ? p(t) : p);
+// drain(o): the reverse of flood: the water surface sinks from the top edge to the bottom; above it lies B, A sinks with the water
+export const drain = (o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const e = quartIO(clamp(u)), y = lerp(-60, H + 60, e), wave = (x) => y + 16 * Math.sin(x * .011 + t * 3) + 9 * Math.sin(x * .027 - t * 2);
+  dB(ctx); ctx.save(); ctx.beginPath(); ctx.moveTo(-20, H + 200); for (let x = -20; x <= W + 20; x += 20) ctx.lineTo(x, wave(x)); ctx.lineTo(W + 20, H + 200); ctx.closePath(); ctx.clip(); ctx.translate(0, e * 140); dA(ctx); ctx.restore();
+  ctx.save(); ctx.strokeStyle = rgba(K.WATER.core, .8 * Math.sin(Math.PI * clamp(u))); ctx.lineWidth = 4; ctx.beginPath(); for (let x = -20; x <= W + 20; x += 20) (x === -20 ? ctx.moveTo(x, wave(x)) : ctx.lineTo(x, wave(x))); ctx.stroke(); ctx.restore();
+  if (o.over) o.over(ctx, e, t, y);
+}, { lead: .5, dur: 1.2, ...o });
+// tiles(p, o): B flips in as a grid of tiles, in a wave outward from point p (a button lands, the interface builds itself); o.col rims
+export const tiles = (p, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const [px, py] = pt(p, t), n = o.n ?? 120, cols = Math.ceil(W / n), rows = Math.ceil(H / n), dmax = Math.hypot(Math.max(px, W - px), Math.max(py, H - py)), s0 = o.start ?? .3;
+  dA(ctx); const live = []; ctx.save(); ctx.beginPath();
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const cx = i * n + n / 2, cy = j * n + n / 2, d = s0 + Math.hypot(cx - px, cy - py) / dmax * (1 - s0 - .3), k = sineIO(span(u, d, d + .3)); if (k <= 0) continue;
+    const hw = (n / 2 + 1) * k, hh = n / 2 + 1; ctx.rect(cx - hw, cy - hh, hw * 2, hh * 2); if (k < 1) live.push([cx, cy, hw, hh, k]); }
+  ctx.clip(); dB(ctx); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 2; for (const [cx, cy, hw, hh, k] of live) { ctx.strokeStyle = rgba(o.col || CYAN.body, .55 * Math.sin(Math.PI * k)); ctx.strokeRect(cx - hw, cy - hh, hw * 2, hh * 2); } ctx.restore();
+  if (o.over) o.over(ctx, u, t);
+}, { lead: .5, dur: 1.2, ...o });
+// spread(p, o): B spreads out of point p as a bubbling blot of light (many drops that open in order of distance), o.col the light's colour
+export const spread = (p, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const [px, py] = pt(p, t), r = prng(o.seed ?? 21), N = 110, s0 = o.start ?? .35, dmax = Math.hypot(Math.max(px, W - px), Math.max(py, H - py)), drops = [[px, py, s0]];
+  for (let i = 0; i < N; i++) { const x = r() * (W + 200) - 100, y = r() * (H + 200) - 100; drops.push([x, y, s0 + Math.hypot(x - px, y - py) / dmax * (1 - s0 - .3) + r() * .05]); }
+  dA(ctx); ctx.save(); ctx.beginPath(); const rims = [];
+  drops.forEach(([x, y, d], i) => { const k = span(u, d, d + .3); if (k <= 0) return; const R = (i === 0 ? 30 + 300 * k * k : 8 + 330 * k * k); ctx.moveTo(x + R, y); ctx.arc(x, y, R, 0, TAU); if (k < 1) rims.push([x, y, R, k]); });
+  ctx.clip(); dB(ctx); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineWidth = 3; for (const [x, y, R, k] of rims) { if (k > .6) continue; ctx.strokeStyle = rgba(o.col || GOLD.lit, .3 * Math.sin(Math.PI * k / .6)); ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.stroke(); } ctx.restore();
+  if (o.over) o.over(ctx, u, t);
+}, { lead: .5, dur: 1.2, ...o });
+// beam(p, o): a beam of light falls from point p (the ? box); B lies in the cone of light, which widens until it fills the frame
+export const beam = (p, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const [px, py] = pt(p, t), fall = expoIn(span(u, 0, .3)), wide = quartIO(span(u, .22, 1)), bot = lerp(py, H + 60, fall), ay = lerp(py, -H * 1.6, quartIO(span(u, .55, 1))), hw = lerp(18, W * 1.6, wide), tx = o.toX ?? px;
+  const bx = lerp(px, tx, sineIO(span(u, .1, .6)));
+  dA(ctx); ctx.save(); ctx.beginPath(); ctx.moveTo(px - 6, ay); ctx.lineTo(px + 6, ay); ctx.lineTo(bx + hw, bot); ctx.lineTo(bx - hw, bot); ctx.closePath(); ctx.clip(); dB(ctx);
+  ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, ay, 0, bot, [[0, rgba(GOLD.core, .45 * (1 - wide))], [1, rgba(GOLD.lit, .08 * (1 - wide))]]); ctx.fillRect(-W, Math.min(ay, py) - 10, 3 * W, bot - Math.min(ay, py) + 20); ctx.restore();
+  const k = 1 - span(u, .7, 1); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(GOLD.core, .7 * k); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px, ay); ctx.lineTo(bx - hw, bot); ctx.moveTo(px, ay); ctx.lineTo(bx + hw, bot); ctx.stroke(); ctx.restore();
+}, { lead: .45, dur: 1.2, ...o });
+// shapeGrow(polyFn, anchorFn, o): B opens inside a shape of A (a flag's pennant) that grows about its anchor, while the anchor glides to the
+// matching point of B (toFn); A is pushed a little toward the anchor (a fly-through into the shape)
+export const shapeGrow = (polyFn, fromFn, toFn, o = {}) => K.out.fn((ctx, u, dA, dB, t) => {
+  const e = quartIO(clamp(u)), [ax, ay] = pt(fromFn, t), [bx, by] = pt(toFn, t), poly = polyFn(t), s = Math.exp(lerp(0, Math.log(o.smax ?? 60), e)), mx = lerp(ax, bx, sineIO(e)), my = lerp(ay, by, sineIO(e));
+  const zA = 1 + .5 * e; ctx.save(); ctx.transform(zA, 0, 0, zA, ax - ax * zA, ay - ay * zA); dA(ctx); ctx.restore();
+  const P = poly.map(([x, y]) => [mx + (x - ax) * s, my + (y - ay) * s]);
+  ctx.save(); ctx.beginPath(); P.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.clip(); const kB = lerp(1.25, 1, smooth(span(e, .2, 1))); ctx.translate(bx, by); ctx.scale(kB, kB); ctx.translate(-bx, -by); dB(ctx); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(o.col || GOLD.lit, .8 * (1 - e)); ctx.lineWidth = 4; ctx.beginPath(); P.forEach((q, i) => (i ? ctx.lineTo(...q) : ctx.moveTo(...q))); ctx.closePath(); ctx.stroke(); ctx.restore();
+  if (o.over) o.over(ctx, u, t);
+}, { lead: .5, dur: 1.2, ...o });
+
+// ------------------------------------------------------------------ the snowy town (P3.16), seen from above at an angle: rows of houses with
+// pitched roofs and snow on the ridges, two windows each; rows further back are smaller and darker (4 depth rows). SNOWTOWN.wins[i] = [x, y, house]
+export const SNOWTOWN = (() => { const houses = [], wins = [], r = prng(313);
+  const rows = [[300, .55, 14, 150], [460, .72, 11, 200], [650, .88, 9, 250], [880, 1.06, 8, 300]];   // y of the facade foot, scale, houses, spacing
+  rows.forEach(([gy, s, n, dx], ri) => { const x0 = 960 - (n - 1) * dx / 2 + (ri % 2 ? dx * .3 : 0); for (let i = 0; i < n; i++) { const x = x0 + i * dx + (r() - .5) * dx * .15, w = dx * (.72 + .14 * r()), h = 150 * s * (.8 + .4 * r());
+    const hi = houses.length; houses.push({ x, gy, w, h, s, row: ri, roof: 70 * s * (.8 + .4 * r()) }); for (let k = 0; k < 2; k++) wins.push([x + (k ? .22 : -.22) * w, gy - h * .55, hi]); } });
+  return { houses, wins, you: wins.findIndex(([x, y, hi]) => houses[hi].row === 2 && Math.abs(x - 900) < 140) }; })();
+export function snowTown(ctx, t, o = {}) {
+  const sky = o.sky ?? 1; ctx.fillStyle = lin(ctx, 0, -600, 0, 1200, [[0, '#060a26'], [.5, '#1a2560'], [1, '#2a3676']]); ctx.fillRect(-W * 2, -H * 2, W * 5, H * 5);
+  K.stars(ctx, 91, 40, t, [-400, -500, W + 800, 600], .4 * sky);
+  const { houses, wins } = SNOWTOWN, lit = o.lit || (() => null);
+  houses.forEach((hs, hi) => { const { x, gy, w, h, s, row, roof } = hs, dk = [.55, .4, .25, .1][row];
+    // ground (snow) strip behind this row
+    ctx.fillStyle = mixHex('#c9d3f0', '#1a2560', .45 + .1 * row); if (hi === houses.findIndex((q) => q.row === row)) { ctx.fillRect(-W * 2, gy - 6, W * 5, 260); }
+    ctx.fillStyle = mixHex('#26316e', '#0d1340', dk); ctx.fillRect(x - w / 2, gy - h, w, h);   // facade
+    ctx.fillStyle = mixHex('#1b2560', '#0a0f33', dk); ctx.beginPath(); ctx.moveTo(x - w / 2 - 12 * s, gy - h); ctx.lineTo(x, gy - h - roof); ctx.lineTo(x + w / 2 + 12 * s, gy - h); ctx.closePath(); ctx.fill();   // roof
+    ctx.fillStyle = mixHex('#eef2ff', '#6f7fb8', dk * .8); ctx.beginPath(); ctx.moveTo(x - w / 2 - 12 * s, gy - h); ctx.lineTo(x, gy - h - roof); ctx.lineTo(x + w / 2 + 12 * s, gy - h); ctx.lineTo(x + w / 2 + 4 * s, gy - h + 7 * s); ctx.lineTo(x, gy - h - roof + 16 * s); ctx.lineTo(x - w / 2 - 4 * s, gy - h + 7 * s); ctx.closePath(); ctx.fill();   // snow on the roof
+    ctx.fillStyle = mixHex('#eef2ff', '#6f7fb8', dk); ctx.fillRect(x - w / 2, gy - 8 * s, w, 8 * s);   // snow at the foot
+  });
+  wins.forEach(([x, y, hi], i) => { const s = houses[hi].s, ww = 34 * s, hh = 40 * s, L = lit(i, x, y); ctx.fillStyle = '#0a0f33'; ctx.fillRect(x - ww / 2 - 3, y - hh / 2 - 3, ww + 6, hh + 6);
+    if (!L) { ctx.fillStyle = rgba(AMBER.lit, .14); ctx.fillRect(x - ww / 2, y - hh / 2, ww, hh); return; }
+    const [kind, u] = L, k = clamp(u ?? 1), col = kind === 'cyan' ? CYAN.body : GOLD.lit; ctx.fillStyle = mixHex('#2a2a44', col, k); ctx.fillRect(x - ww / 2, y - hh / 2, ww, hh); if (k > 0) halo(ctx, x, y, 60 * s * (kind === 'gold' ? 1.8 : 1), .5 * k, kind === 'cyan' ? CYAN.deep : GOLD.base, col);
+    ctx.fillStyle = rgba('#0a0f33', .7); ctx.fillRect(x - 1.5 * s, y - hh / 2, 3 * s, hh); ctx.fillRect(x - ww / 2, y - 1.5 * s, ww, 3 * s); });
+}
+// two planes of snow: far flakes (small, sharp) and near flakes (big, soft), screen space
+export function snow2(ctx, t, a = 1) { if (a <= 0) return; const r = prng(78); ctx.save(); ctx.globalAlpha *= a;
+  for (let i = 0; i < 160; i++) { const near = i < 26, sp = near ? 90 + r() * 60 : 30 + r() * 40, x0 = r() * 2200 - 140, ph = r() * 1200, y = ((ph + t * sp) % 1240) - 80, x = x0 + (near ? 40 : 16) * Math.sin(t * .6 + i), R = near ? 6 + r() * 7 : 1.2 + r() * 2.2;
+    if (near) { ctx.fillStyle = rad(ctx, x, y, R * 2.2, [[0, rgba('#eef2ff', .55)], [1, rgba('#eef2ff', 0)]]); ctx.fillRect(x - R * 2.2, y - R * 2.2, R * 4.4, R * 4.4); }
+    else { ctx.fillStyle = rgba('#eef2ff', .45 + .4 * r()); ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); ctx.fill(); } }
+  ctx.restore(); }
+
+// ------------------------------------------------------------------ the $1 / $6 tower, round 2 (bigger: six blocks reach y ≈ 140 at z 1)
+export const D2 = { gy: 965, bw: 300, bh: 128, gap: 7, x1: 560, x6: 1180 };
+export const blockY2 = (i) => D2.gy - (i + 1) * D2.bh - i * D2.gap;
+// box3(ctx, x, y, w, h, d, ang, col): a block seen at an orbit angle ang (0 = front only; π/2 = its side faces you); front + side face
+export function box3(ctx, cx, y, w, h, ang, col, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; const fw = w * Math.cos(ang), sw = w * .55 * Math.sin(ang), deep = col === CYAN.body ? CYAN.deep : GOLD.shade;
+  const left = cx - (fw + sw) / 2;
+  if (sw > 1) { ctx.fillStyle = lin(ctx, left + fw, y, left + fw + sw, y + h, [[0, mixHex(deep, col, .55)], [1, mixHex(deep, '#000', .15)]]); ctx.beginPath(); ctx.roundRect(left + fw - 2, y, sw + 2, h, 6); ctx.fill(); }
+  if (fw > 1) { ctx.fillStyle = lin(ctx, left, y, left + fw, y + h, [[0, mixHex(col, '#ffffff', .15)], [.6, col], [1, mixHex(deep, col, .5)]]); ctx.beginPath(); ctx.roundRect(left, y, fw, h, 8); ctx.fill(); ctx.fillStyle = rgba('#ffffff', .25); ctx.fillRect(left + 6, y + 4, Math.max(0, fw - 12), 3); }
+  ctx.restore(); return [left, left + fw + sw];
+}
+// a cream result card (≥ 420 px wide): 'roof' = a drawn roof with rain running over it, the room under it dry; 'books' = a ledger, a tick
+export function resultCard(ctx, kind, x, y, w, h, u, t, o = {}) {
+  const k = clamp(u); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(k * 3) * (o.a ?? 1);
+  ctx.fillStyle = rgba('#03051a', .45); ctx.beginPath(); ctx.roundRect(x + 12, y + 16, w, h, 18); ctx.fill();
+  ctx.fillStyle = lin(ctx, x, y, x + w, y + h, [[0, PAPER.lit], [1, PAPER.body]]); ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.fill();
+  ctx.strokeStyle = rgba(GOLD.base, .8); ctx.lineWidth = 4; ctx.stroke();
+  const cx = x + w / 2, ink = PAPER.ink;
+  if (kind === 'roof') { const ry = y + h * .42, rw = w * .62, rh = h * .26;
+    // rain: streaks falling onto the roof and running off its edges
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.clip(); const r = prng(9); ctx.strokeStyle = rgba(STEEL.shade, .7); ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 0; i < 26; i++) { const xx = x + 20 + r() * (w - 40), sp = 420 + r() * 200, ph = r(), yy = y + ((ph * 400 + t * sp) % (h * .5)); const roofY = ry - rh * (1 - Math.abs(xx - cx) / (rw / 2)); if (Math.abs(xx - cx) < rw / 2 && yy > roofY - 4) continue; ctx.beginPath(); ctx.moveTo(xx - 4, yy - 18); ctx.lineTo(xx, yy); ctx.stroke(); }
+    // run-off drips at the eaves
+    for (const sx of [-1, 1]) { const ex = cx + sx * (rw / 2 + 8), ph = (t * 1.6 + (sx > 0 ? .5 : 0)) % 1; ctx.fillStyle = rgba(STEEL.shade, .8 * (1 - ph)); ctx.beginPath(); ctx.ellipse(ex, ry + 6 + ph * h * .4, 4, 7, 0, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.moveTo(cx - rw / 2 - 14, ry + 6); ctx.lineTo(cx, ry - rh); ctx.lineTo(cx + rw / 2 + 14, ry + 6); ctx.lineTo(cx + rw / 2 + 2, ry + 18); ctx.lineTo(cx, ry - rh + 18); ctx.lineTo(cx - rw / 2 - 2, ry + 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = mixHex(PAPER.body, AMBER.lit, .35); ctx.fillRect(cx - rw * .42, ry + 18, rw * .84, h * .36);   // the dry room under it, warm
+    ctx.fillStyle = rgba(AMBER.core, .9); ctx.fillRect(cx - rw * .12, ry + 40, rw * .24, h * .14);
+    ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.strokeRect(cx - rw * .42, ry + 18, rw * .84, h * .36);
+  } else { const lx = x + w * .14, ly = y + h * .16, lw = w * .72, lh = h * .64;
+    ctx.fillStyle = mixHex(PAPER.lit, '#ffffff', .4); ctx.fillRect(lx, ly, lw, lh); ctx.strokeStyle = rgba(ink, .8); ctx.lineWidth = 3; ctx.strokeRect(lx, ly, lw, lh); ctx.beginPath(); ctx.moveTo(lx + lw * .62, ly); ctx.lineTo(lx + lw * .62, ly + lh); ctx.stroke();
+    for (let i = 0; i < 5; i++) { const yy = ly + 22 + i * (lh - 40) / 5; ctx.fillStyle = rgba(ink, .55); ctx.fillRect(lx + 16, yy, lw * .5 * (i % 2 ? .7 : .9), 7); ctx.fillRect(lx + lw * .66, yy, lw * .26, 7); }
+    ctx.fillStyle = ink; ctx.fillRect(lx + lw * .62, ly + lh - 34, lw * .34, 4); ctx.fillRect(lx + lw * .66, ly + lh - 24, lw * .26, 9);   // the sum, double-underlined
+    if ((o.tick ?? 0) > 0) K.Q.tick(ctx, lx + lw + 10, ly + lh - 30, 70, clamp(o.tick));
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ round 4: calendar stack (3.30 "waiting for years")
+// calStack(ctx, cx, top, w, h, t, u, t0): a pad of tear-off sheets, YEARS (≥ 48 px) on the top sheet; from t0 a sheet lifts and flies off
+// every 0.6 s (the years go by). u 0..1 appear (rises 30 px, fades in).
+export function calStack(ctx, cx, top, w, h, t, u, t0) {
+  if (u <= 0) return; const k = expoOut(clamp(u)); ctx.save(); ctx.globalAlpha *= clamp(u * 2); ctx.translate(0, 30 * (1 - k));
+  const x0 = cx - w / 2, sheet = (x, y, a, txt) => { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = rgba('#03051a', .4); ctx.beginPath(); ctx.roundRect(x + 6, y + 8, w, h, 12); ctx.fill();
+    ctx.fillStyle = PAPER.lit; ctx.beginPath(); ctx.roundRect(x, y, w, h, 12); ctx.fill(); ctx.fillStyle = '#b8432c'; ctx.beginPath(); ctx.roundRect(x, y, w, 40, [12, 12, 0, 0]); ctx.fill();
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = PAPER.ink2; ctx.beginPath(); ctx.arc(x + 40 + i * (w - 80) / 3, y + 6, 6, 0, TAU); ctx.fill(); }
+    if (txt) K.T(ctx, 'YEARS', x + w / 2, y + 40 + (h - 40) / 2 + 20, { size: 54, weight: 700, col: PAPER.ink, align: 'center', spacing: .12 }); ctx.restore(); };
+  for (let i = 3; i >= 1; i--) sheet(x0 + i * 7, top + i * 7, .9, false);
+  sheet(x0, top, 1, true);
+  if (t > t0) { const ph = ((t - t0) / .6) % 1, n = Math.floor((t - t0) / .6); if (n < 6) { ctx.save(); ctx.translate(cx, top); ctx.rotate(-.6 * expoOut(ph)); ctx.translate(-cx + 60 * expoOut(ph), -top - 240 * expoOut(ph)); sheet(x0, top, 1 - span(ph, .4, 1), true); ctx.restore(); } }
   ctx.restore();
 }
