@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where will you be in 2050</title>
+<meta name="claude:search" content="A free two-minute quiz that shows how strongly AI already touches your job. You answer eight questions, pick your job from 756 occupations and get your wave, a year range, the tasks AI already does and three steps for this week. Looks like a calm editorial poster with a rising sun over a horizon. Also called an AI job exposure test or lead magnet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#0f1420);--card:light-dark(#ffffff,#18202f);--ink:light-dark(#141821,#eef1f6);--mute:light-dark(#5b6170,#a3abbb);
+--sky:light-dark(#2457d6,#2a56c8);--sun:#ff7a3d;--line:light-dark(#e2ddd2,#2a3446);--soft:light-dark(#e9eefc,#1d2940)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.draft{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+header.hero{background:linear-gradient(180deg,var(--sky),light-dark(#5a86ef,#1b3a8f));color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{font-size:17px;max-width:34em;opacity:.95}
+.hero .meta{font-size:14px;opacity:.85;margin:12px 0 28px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:200px}}
+.quiz{max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.prog{display:flex;gap:6px;margin-bottom:22px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--sky)}
+.step{display:none}.step.on{display:block}
+.q{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 18px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.opts button{font:inherit;text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover{border-color:var(--sky)}
+.opts button.sel{border-color:var(--sky);background:var(--soft);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input[type=text],input[type=email]{font:inherit;font-size:16px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.list{margin-top:8px;border:1px solid var(--line);border-radius:12px;max-height:280px;overflow:auto;display:none}
+.list.on{display:block}
+.list button{display:block;width:100%;text-align:left;font:inherit;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.list button:hover,.list button:focus-visible{background:var(--soft)}
+.picked{margin-top:12px;font-weight:600;color:var(--sky)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;background:var(--sky);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#result{display:none}
+.res-top{background:var(--ink);color:var(--bg);border-radius:18px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.res-top h2{font-size:clamp(30px,4.5vw,48px)}
+.res-top .yrs{color:var(--sun);font-weight:700;font-size:20px;margin-top:8px}
+.big{font:800 clamp(44px,7vw,76px)/1 Archivo,sans-serif;color:var(--sun);text-align:right}
+.big small{display:block;font:500 14px/1.3 Inter,sans-serif;color:var(--bg);opacity:.8;max-width:12em;margin-left:auto}
+@media(max-width:560px){.res-top{grid-template-columns:1fr}.big,.big small{text-align:left;margin-left:0}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:16px}
+.card h3{font-size:20px;margin-bottom:12px}
+.waves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.wv{border-radius:10px;padding:10px;background:var(--soft);font-size:13px;line-height:1.3}
+.wv b{display:block;font-size:15px}
+.wv.me{background:var(--sun);color:#1a0e06}
+.bar{margin:10px 0}
+.bar span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.bar div{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--sky)}
+.bar div i.o{background:var(--sun)}
+ul.t{margin:0;padding-left:18px}ul.t li{margin:6px 0}
+ol.s{margin:0;padding-left:22px}ol.s li{margin:10px 0}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.cta{background:var(--sky);color:#fff;border:0}
+.cta h3{font-size:clamp(22px,3vw,30px)}
+.cta form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+.cta .btn{background:var(--sun);color:#1a0e06}
+.cta label{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px;cursor:pointer}
+.cta input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none}
+.cta input[type=email]{background:#fff;color:#141821;border-color:#fff}
+@media(max-width:520px){.cta form{grid-template-columns:1fr}}
+.ok{display:none;margin-top:12px;background:rgba(255,255,255,.15);padding:12px 14px;border-radius:12px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:no-preference){.step.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="draft">Draft preview, not live. Email sign-up is not connected yet.</div>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Where will you be in 2050?</h1>
+      <p>Find out in 2 minutes what AI means for your job, and what to do about it this week. Based on measured data for 756 jobs, not guesses.</p>
+      <div class="meta">Free · 8 questions · no sign-up needed for your result</div>
+    </div>
+    <svg viewBox="0 0 400 220" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient></defs>
+      <circle cx="250" cy="170" r="70" fill="url(#g)"/>
+      <path d="M0 175 C80 160 140 182 210 170 S330 150 400 168 V220 H0Z" fill="#1d3f9e" opacity=".55"/>
+      <path d="M0 192 C90 180 170 200 250 188 S360 176 400 186 V220 H0Z" fill="#14306f"/>
+      <g fill="#fff"><path d="M70 120 L150 98 L102 128 Z" opacity=".95"/><path d="M102 128 L112 140 L150 98Z" opacity=".7"/></g>
+      <path d="M150 98 C190 80 230 70 290 40" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".7"/>
+      <g fill="#fff" opacity=".8"><circle cx="40" cy="40" r="2"/><circle cx="350" cy="30" r="1.6"/><circle cx="320" cy="80" r="1.4"/><circle cx="180" cy="30" r="1.4"/></g>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <section class="quiz" id="quiz">
+    <div class="card">
+      <div class="prog" id="prog"></div>
+      <div id="steps"></div>
+      <div class="nav">
+        <button class="btn ghost" id="back" type="button">Back</button>
+        <button class="btn" id="next" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="result" aria-live="polite"></section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>How this works.</b> Your wave comes from two measurements: how much of your job's tasks people already do with AI today (Anthropic Economic Index, labor market data, Dec 2026) and how much AI could do in principle (Eloundou et al., "GPTs are GPTs"). Task lists come from O*NET. Years are an estimate, not a prediction about you personally. This is general information, not financial, career or medical advice.</p>
+    <p>A project of The Good Takeoff, the YouTube channel about how we get superintelligence right.</p>
+  </div>
+</footer>
+
+<script>
+{
+const Q=[
+ {id:'job',q:'What is your job?',h:'Start typing and pick the closest match. The list uses US job titles.',type:'job'},
+ {id:'country',q:'Where do you live?',h:'We use this for retirement and support programs.',o:['United States','United Kingdom','Canada','Australia','Germany','Austria','Switzerland','Somewhere else']},
+ {id:'age',q:'How old are you?',o:['Under 35','35 to 44','45 to 54','55 to 64','65 or older']},
+ {id:'ret',q:'When do you plan to stop working?',o:['I am already retired','In less than 5 years','In 5 to 10 years','In 10 to 20 years','In more than 20 years']},
+ {id:'desk',q:'How much of your work happens at a screen?',o:['Almost all of it','About half','Very little']},
+ {id:'ai',q:'Do you use AI tools like ChatGPT or Claude?',o:['Every day','Sometimes','I tried it once or twice','Never']},
+ {id:'worry',q:'What worries you most about AI?',o:['Losing my job or income','Money and retirement','My health and getting older','My kids\u2019 future','Honestly, nothing']},
+ {id:'feel',q:'How do you feel about the next 25 years?',o:['Hopeful','Unsure','Worried']}
+];
+const WAVES={1:['Wave 1','2025\u20132028','already underway'],2:['Wave 2','2029\u20132033','next in line'],3:['Wave 3','2034\u20132040','when robots and agents mature'],4:['Wave 4','after 2040','among the last']};
+let OCC=[],st={i:0,a:{}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('prog').innerHTML=Q.map(()=>'<i></i>').join('');
+$('steps').innerHTML=Q.map((q,n)=>`<div class="step" data-n="${n}"><h2 class="q">${esc(q.q)}</h2>${q.h?`<p class="hint">${esc(q.h)}</p>`:''}`+
+ (q.type==='job'?`<input type="text" id="jobq" autocomplete="off" placeholder="e.g. accountant, nurse, truck driver" aria-label="Search your job"><div class="list" id="joblist" role="listbox"></div><div class="picked" id="picked"></div>`
+ :`<div class="opts">${q.o.map((o,k)=>`<button type="button" data-q="${q.id}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`)+'</div>').join('');
+
+function show(){
+ document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.n===st.i));
+ document.querySelectorAll('#prog i').forEach((e,n)=>e.classList.toggle('on',n<=st.i));
+ document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('sel',st.a[b.dataset.q]===+b.dataset.k));
+ const q=Q[st.i];
+ $('back').style.visibility=st.i?'visible':'hidden';
+ $('next').textContent=st.i===Q.length-1?'Show my result':'Next';
+ $('next').disabled=st.a[q.id]===undefined;
+ if(st.a.job!==undefined&&OCC.length){const o=OCC.find(r=>r[0]===st.a.job);$('picked').textContent=o?'Selected: '+o[1]:''}
+ save();
+}
+function save(){try{localStorage.setItem('gt2050',JSON.stringify(st))}catch(e){}window.claude?.hot?.snapshot?.(()=>st)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.opts button');
+ if(b){st.a[b.dataset.q]=+b.dataset.k;show();setTimeout(()=>{if(st.i<Q.length-1){st.i++;show()}},180);return}
+ const j=e.target.closest('#joblist button');
+ if(j){st.a.job=j.dataset.c;$('jobq').value=j.textContent;$('joblist').classList.remove('on');show()}
+});
+$('jobq').addEventListener('input',e=>{
+ const v=e.target.value.trim().toLowerCase(),l=$('joblist');
+ if(v.length<2||!OCC.length){l.classList.remove('on');return}
+ const ws=v.split(/\s+/);
+ const hits=OCC.filter(r=>ws.every(w=>r[1].toLowerCase().includes(w))).slice(0,30);
+ l.innerHTML=hits.length?hits.map(r=>`<button type="button" role="option" data-c="${esc(r[0])}">${esc(r[1])}</button>`).join(''):'<button type="button" disabled>No match yet. Try a broader word.</button>';
+ l.classList.add('on');
+});
+$('back').addEventListener('click',()=>{if(st.i>0){st.i--;show()}});
+$('next').addEventListener('click',()=>{if(st.i<Q.length-1){st.i++;show()}else result()});
+
+function steps(o,a){
+ const w=o[4],s=[];
+ if(a.ai>=2)s.push('Spend 20 minutes this week doing one real task from your job with ChatGPT or Claude. You can only judge AI once you have used it on your own work.');
+ else if(w<=2)s.push('Write down the three tasks in your week that AI already handles for people like you (see the list above). Try handing one of them to AI this week and keep the time you save.');
+ else s.push('Ask an AI tool to explain one part of your field you never had time to learn. Your edge is your experience: AI makes it reach further.');
+ if(w<=2)s.push('Look at the tasks that stay human in your job and do more of them: client contact, judgment calls, hands-on checks. Tell your manager you want more of that work.');
+ else s.push('Your work leans on hands, presence or trust. Keep a short list of what you do that a machine could not, and use it at your next review.');
+ if(a.worry===1||a.ret===1||a.ret===2)s.push('Write down three numbers: what you spend a month, what you have saved and what your pension pays from which age. Clarity beats worry.');
+ else if(a.worry===2)s.push('Book the check-ups you have been putting off. AI is speeding up medicine, and the people who benefit most are the ones who stay healthy until the new treatments arrive.');
+ else if(a.worry===3)s.push('Talk with your kids about one AI tool they use and one they should not trust blindly. It is the most useful career talk you can have right now.');
+ else s.push('Pick one skill you would enjoy for the next ten years and spend an hour on it this week. Learning is the safest bet in a fast-changing world.');
+ return s;
+}
+
+function result(){
+ const o=OCC.find(r=>r[0]===st.a.job);if(!o)return;
+ const a=st.a,w=WAVES[o[4]],ages=[30,40,50,60,70];
+ const retireIn=[0,3,8,15,25][a.ret],retireYear=2026+retireIn;
+ const start={1:2025,2:2029,3:2034,4:2041}[o[4]];
+ let fit;
+ if(a.ret===0)fit='You are retired, so this is about your field, your family and your savings, not your paycheck.';
+ else if(retireYear<start)fit=`You plan to stop around ${retireYear}, before your wave is expected to peak. The bigger question for you is what AI does to prices, pensions and health care.`;
+ else fit=`You plan to work until about ${retireYear}, so your wave lands inside your working life. Getting ahead of it now is the best move.`;
+ const ai=o[7].length?`<ul class="t">${o[7].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">No task-level data for this job yet.</p>';
+ const hu=o[8].length?`<ul class="t">${o[8].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p class="note">No task-level data for this job yet.</p>';
+ $('result').innerHTML=`
+ <div class="res-top">
+  <div><p style="margin:0 0 6px;opacity:.8">${esc(o[1])}</p><h2>Your job is in ${w[0]}: ${w[2]}.</h2><div class="yrs">Expected impact: ${w[1]}</div></div>
+  <div class="big">${o[5]}%<small>of 756 jobs are less exposed to AI than yours</small></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>Where you stand</h3>
+   <div class="waves">${[1,2,3,4].map(n=>`<div class="wv${n===o[4]?' me':''}"><b>${WAVES[n][0]}</b>${WAVES[n][1]}</div>`).join('')}</div>
+   <div class="bar"><span>Tasks people already do with AI today: ${o[2]}%</span><div><i class="o" style="width:${o[2]}%"></i></div></div>
+   <div class="bar"><span>Tasks AI could do in principle: ${o[3]}%</span><div><i style="width:${o[3]}%"></i></div></div>
+   ${o[6]?'<p class="note">Your job is also exposed to robots, so it moves when humanoid and warehouse robots get cheap.</p>':''}
+   <p class="note">${esc(fit)}</p>
+  </div>
+  <div class="card"><h3>Your 3 steps for this week</h3><ol class="s">${steps(o,a).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+  <div class="card"><h3>What AI already does in your job</h3>${ai}</div>
+  <div class="card"><h3>What stays human for now</h3>${hu}</div>
+ </div>
+ <div class="card cta" style="margin-top:16px">
+  <h3>Get your full 2050 report by email</h3>
+  <p style="margin:6px 0 0">Your timeline year by year, neighbouring jobs with lower risk, what it means for your retirement in ${esc(Q[1].o[a.country])}, and an update when a new AI model changes your outlook. No newsletter, no spam.</p>
+  <form id="mail"><input type="email" id="email" required placeholder="you@example.com" aria-label="Your email"><button class="btn" type="submit">Send my report</button></form>
+  <label><input type="checkbox" id="research"> Use my answers anonymously for The Good Takeoff's research on how people see the AI transition. Never sold, never linked to my email.</label>
+  <div class="ok" id="ok">Draft: this would now send a confirmation email. The form is not connected yet.</div>
+ </div>
+ <div class="nav"><button class="btn ghost" id="again" type="button">Start over</button><button class="btn ghost" id="copy" type="button">Copy my result</button></div>`;
+ $('quiz').style.display='none';$('result').style.display='block';
+ $('mail').addEventListener('submit',e=>{e.preventDefault();$('ok').style.display='block'});
+ $('again').addEventListener('click',()=>{st={i:0,a:{}};$('jobq').value='';$('result').style.display='none';$('quiz').style.display='block';show();scrollTo(0,0)});
+ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`My job (${o[1]}) is in ${w[0]}, expected ${w[1]}. More exposed to AI than ${o[5]}% of jobs. Where will you be in 2050?`);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy not allowed here'}});
+ st.done=1;save();$('result').scrollIntoView({behavior:'smooth'});
+}
+
+function boot(d){
+ if(d&&d.a)st=d;else{try{const s=JSON.parse(localStorage.getItem('gt2050'));if(s&&s.a)st=s}catch(e){}}
+ show();
+ fetch('occ.json').then(r=>r.json()).then(j=>{OCC=j;if(st.a.job){const o=OCC.find(r=>r[0]===st.a.job);if(o)$('jobq').value=o[1]}show();if(st.done)result()}).catch(()=>{$('picked').textContent='Could not load the job list.'});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
