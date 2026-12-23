@@ -25,7 +25,7 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 | Texter | Fable 5.2, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
 | Hook-Schreiber | Fable 5.2, max | Texter-Brief + fertiges Skript | wie Texter |
 | Zuschauer-Kritiker | Fable 5.2, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
-| Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py` | – |
+| Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
 
 Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
 
