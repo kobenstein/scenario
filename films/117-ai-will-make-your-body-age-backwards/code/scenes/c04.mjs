@@ -242,7 +242,7 @@ export default async function c04(Tm, R) {
   const cam3 = camKeys([[r('1.15') - .05, 1, 2900, 820, 1330, 590], [r('1.15') + .9, 1.1, dc[0], dc[1] + 80, 1220, 520], [r('1.15') + 1.6, zD, dc[0], dc[1], 1220, 500], [r('2.01') + 1, zD * 1.04, dc[0], dc[1], 1220, 500]]);
   // where the line lands on screen: x 960 (MR1 rhyme with the tube of c05)
   const mr1 = MRi('1.16');
-  const T3 = { id: '1.15', out: { k: 'cut' },
+  const T3 = { id: '1.15', out: mr1 ? { k: 'cut' } : { k: 'fn', lead: .3, dur: .7, fn: (ctx, u, dA, dB) => { dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - sineIO(u); dA(ctx); ctx.restore(); } },   // no mid-roll here: dissolve on the same line
     draw(ctx, t, s) {
       const c = cam3(t), t16 = r('1.16'), tGuess = s.w('guessed', 0, r('1.15') + 1.6), tMach = s.w('a machine looks', 0, t16 + .1), tLittle = s.w('surprisingly little', 0, t16 + 3.2);
       const tEnd = mr1 ? Tm.MR(mr1) : r('2.01'), sink = sineIO(span(t, tEnd - 1.3, tEnd - .25));
