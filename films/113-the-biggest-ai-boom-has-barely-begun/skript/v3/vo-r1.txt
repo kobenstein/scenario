@@ -1,0 +1,209 @@
+The biggest AI boom has barely begun. And you already feel late.
+
+Sunday night. Your thumb scrolls past other people's wins. Somewhere in your phone, there's a note. An idea you wrote down once, and never opened again. Surely somebody has built it by now. And a quiet voice says you missed it.
+
+Missed what, exactly?
+
+Not the start. Think of five people you will actually see tomorrow. Across the planet, about four in five people of working age still don't use AI. Chances are, most of your five haven't even started.
+
+And not a win that lasts, either. The few who did get in early keep vanishing. Bought. Shrunk. Shut down. One closed the day after a giant launched its own version.
+
+So that quiet voice is half right. You did miss something. Just not this boom. Something much smaller. And it is about to happen again.
+
+You carry a story about this boom. Nobody taught it to you. It arrived one post at a time.
+
+It goes like this. There was one moment, a couple of years ago, in San Francisco. A few young programmers were standing in the right place, and they took all of it. The end.
+
+Almost every word of that story is wrong. Even the ending.
+
+Because four in five have not started. But maybe that sounds like somewhere else. The far side of the planet. Where you live, surely, everyone is already in.
+
+So come closer. Even in the wealthy part of the world, fewer than three in ten people use it.
+
+Walk into work tomorrow and really look. The colleague who still writes every email by hand. The manager who tried a chatbot once, got a strange answer, and never went back. They are not the stragglers. They are the majority.
+
+Closer still. Your own street. The bakery. The plumber's van. The tiny accounting office above the pharmacy. Among the very smallest businesses in America, fewer than one in four use AI.
+
+Business professors have a name for a market that nobody has entered yet. They call it a blue ocean. Open water, as far as you can see, and no other boats.
+
+Your feed never shows you that water. It is made of the people who are already out there, so of course it looks crowded. You have been staring at the boats. Look at the ocean.
+
+But stay honest about an empty ocean. Sometimes water is empty for a reason. Maybe nobody is out there because there is nothing out there to find. Maybe your neighbors don't use it because they simply don't need it.
+
+So which is it? There is a way to check. Follow the price of the models themselves, the systems behind every chatbot.
+
+In a few short years, the cost of their work, word for word, has fallen by more than ninety percent. Picture any other bill in your life shrinking like that. Your rent. Your fuel. You would expect the world to spend less.
+
+It did the opposite. In a matter of months, total spending on these models doubled.
+
+Cheaper and cheaper, and people answer by paying more than ever. That only happens when they have barely found out what a thing is for. Every drop in price uncovers a use nobody had thought of.
+
+So the ocean is not empty because nobody wants to be there. It is empty because almost nobody has arrived.
+
+Add that up across the planet. Billions of people of working age, and for most of them, none of this has started. Every one of them is a first time that still has to happen.
+
+That should be the best news you hear all year. Except for the boats that sailed out first. In open water, with almost nobody around, they keep going under. Why?
+
+The reason is not in those companies. It is underneath them, in the models.
+
+There is a simple way to measure a model. Hand it a job, walk away, and see how long a job it can finish alone.
+
+Today, the best ones succeed about half the time at work that takes a trained professional a full week.
+
+And that length doubles about every three and a half months.
+
+Think how long it took you to get twice as good at your own job. Years, probably. These systems do it between one season and the next. If that pace holds, the week becomes a month, and then a year, sooner than feels possible.
+
+Now bring that into your own trade. Somewhere in it, there is a task no model can do today. Too long. Too tangled. It fails halfway, everybody knows it fails, so nobody builds on it.
+
+Then one morning a new model comes out. And it doesn't fail.
+
+Nobody tells you what just changed. But something that was impossible on Monday is possible on Tuesday. That is new water. A whole ocean that was not there last week, with nobody in it, because until now nobody could be.
+
+So the old story is wrong again. There was never one moment. There is a new one with every model.
+
+And the models come faster. Not long ago, a new top model from an American lab arrived roughly once a month. Then the gap shrank to about eleven days. Most people had not finished trying the last one.
+
+So who sees a new ocean first? Not the richest. Not the best connected. Whoever happens to be playing with the newest model that week.
+
+Sam Altman runs OpenAI, one of the labs behind these models. If the boom were over, he would know. Years in, he is still telling people to start.
+
+[CLIP C1]
+
+A new ocean every few weeks, open to anyone who is looking. That sounds almost too easy. And it is.
+
+The professors who named the blue ocean noticed something else about it. It never stays blue. Once the imitators arrive, the water fills with boats, and the open ocean is closed.
+
+That was always true. What is new is the speed.
+
+One early ocean opened when models learned to write a decent paragraph. A start-up built a writing tool on top of one, and called it Jasper. Customers came quickly. Investors called it a billion-dollar company. All of that in under two years.
+
+Then ChatGPT arrived, and anyone could simply ask the model themselves. Jasper cut its forecast sharply, and let people go.
+
+The next ocean. Models that don't just answer, but act. You hand them a whole task, and they go and do it. People call them agents. A start-up called Manus built one, and the money followed fast. About ten months in, Meta bought the whole company.
+
+The next. One developer put an agent online, free for anyone to use and to change. It was called OpenClaw, and programmers came to it in a huge crowd. About twelve weeks later, its creator had joined OpenAI.
+
+Not quite two years. Then ten months. Then twelve weeks.
+
+And when the end comes now, it can come overnight. A team launched Huxe, podcasts made by AI. Less than a year later, Spotify launched personal podcasts of its own. Huxe closed the next day. One announcement, and nearly a year of work was over.
+
+Notice what those stories don't have. A villain. Nobody cheated. And not everybody lost. One company was sold for billions. One developer joined the lab itself. An ocean closing is not the same as a boat sinking.
+
+But each time, the open water was gone. And each time, sooner.
+
+Why sooner? Two forces do that, and neither needs bad intentions. The first is everybody else. The same model that lets you build something in a month lets everyone else build it too.
+
+The second is the race between the labs. Each one has to release something better every few weeks, or fall behind. And better usually means this: the model now does, alone, what somebody built a company to do.
+
+A weakness in a model is an opening. The next model fixes the weakness. The opening goes with it.
+
+Now go back to Sunday night, and that feeling of being late. It finally makes sense.
+
+You only ever hear about an ocean once it is full. A company makes the news when the crowd has arrived, not on the quiet morning it set out. By the time the story reaches your feed, the boats are already there.
+
+So every opening you ever read about really was closed. The feeling was right. It was only pointed at the wrong thing.
+
+You never missed the boom. You missed the oceans that had already made the news.
+
+And the instinct behind that feeling is very old. For thousands of years, an opening was a place. A stretch of coast nobody fished, and the first family there kept it for generations. Come second, and you were late for life.
+
+That instinct still runs in you. But it was built for a world where the opening came once. In this one, it comes back every few weeks.
+
+Which is a relief for about one breath. Then follow it through. You find the next ocean. You build on it. And before the year is out, it is closed.
+
+No person can be fast enough for that. So if everything fast gets copied or taken over this quickly, what can you actually keep?
+
+Not size. One day in late January, a lab called Anthropic adds a set of plug-ins to one of its tools. Add-ons. Nothing more than that.
+
+In a single day, shares of Thomson Reuters, a true giant, fall by almost a fifth. Within a week, the losses have spread across the whole software industry.
+
+If a few add-ons can do that to a giant, what chance does anyone have?
+
+Look at who was growing right then. A young company called Legora works with law firms. That same spring, with the crash still fresh, it was on track for a hundred million dollars a year.
+
+Same year. Same models. Same danger. So what was different?
+
+Legora does not hand a law firm some software and wish it luck. It sends people. Its own legal engineers, placed inside the firm, working next to the lawyers.
+
+A plug-in can copy a feature overnight. It cannot copy a person the client already trusts, sitting down the hall.
+
+And that is where most of the money has always been. For every dollar companies spend on software, they spend about six on services. On people who get a job done.
+
+The tool was always the small part. The finished job was the big one. Investors now say it out loud: services are the new software.
+
+That is what anyone can take from those law firms. Don't sell the tool. The tool is exactly what the next model gives away. Sell the result, and stand behind it.
+
+Why does that hold, when so little else does? The reason sits inside the models. They are still weakest in two kinds of work. Where you only learn much later whether the answer was right. And where a result is expensive to check.
+
+A contract that fails years after it was signed. A building plan. A tax return nobody questions until the audit. In work like that, someone has to know what a good answer looks like, long before the world confirms it.
+
+That knowledge has an ordinary name. Experience. And experience is slow. Nobody can release a new version of it every few weeks.
+
+Which brings back the last piece of the old story. The idea that this boom belongs to the young, and to people who write code.
+
+Look at the fastest-growing companies of all, the very top. The average age of the people who founded them is forty-five.
+
+Take a founder at thirty. Now take one at fifty. The older one is almost twice as likely to build such a company.
+
+Not because anyone gets faster with age. Because by then, people hold the slow things. Customers who pick up when they call. A feel for where their trade really hurts. The judgment to read a confident answer and say: that is wrong.
+
+Count your own. Who picks up when you call?
+
+Speed is becoming almost free. And when speed is free, people pay for what cannot be rushed. The models took the fast part. The slow part is still yours.
+
+And yet a doubt is forming, and it is a good one. Maybe none of this is safe either. The labs take over whatever works. And the limit of what a model can do alone moves every season. What needs your judgment today may not need it in a few years.
+
+The evidence is real. A coding start-up called Anything had real money coming in within weeks of its launch. By the end of the following year, it had closed. The labs had begun to sell AI programmers of their own.
+
+And Sam Altman, the same man who tells people to start, said the other half early and plainly. Build on the hope that the models stay weak, he told founders, and his own company will wipe you out. It came true.
+
+So the doubt is right about the facts. It is wrong about the lesson.
+
+The lesson is not that nothing lasts. It is a rule. Never build what the next model will do for free. Build what gets stronger every time the model does.
+
+Ask it of anything you make. When the next model arrives, does this disappear? Or does it get better?
+
+The people closest to the models already work this way. Boris Cherny created Claude Code, a tool that writes software. He does not build it for the model he has.
+
+[CLIP C2]
+
+He builds for the one that is coming. So a new release does not erase his work. It finishes it.
+
+Twenty twenty-eight. A Tuesday evening, at your kitchen table. A new model came out this morning, and you do what you always do now. You hand it the one job from your own work that it has always failed at.
+
+This time, it doesn't fail.
+
+So for a few weeks, something is possible in your trade that almost nobody knows about. No headline. No boats. Open water.
+
+What do you do with it? You don't need investors. You don't need to be young. Nobody has to give you permission. You pick up the phone, and call the people who already trust you.
+
+By summer, that ocean is closed. Everyone offers the same thing, and the labs have built it in. And it barely matters. Your customers got it from you first. They will get the next thing from you too.
+
+That is the whole pattern, with both halves in it.
+
+The fast half is looking. Every new model, in your own hands, on a real problem, the week it comes out. Not reading about it. By the time you can read about it, it is closed. And looking is also how you notice when the limit moves, and another piece of your own work becomes the model's.
+
+The slow half is holding. The people who trust you. The trade you know from the inside. The judgment you paid for with your own mistakes. No new model washes those away. Nobody copies in a weekend what took you years to earn.
+
+Only fast, and you are the boat that arrives first and is gone by winter. Only slow, and you stand on the shore with everything you know, watching oceans open and close.
+
+Together, something changes. A new model is no longer a threat to what you built. It is the next thing you can bring to the people who count on you.
+
+Now look once more at that number. Four in five. Billions of people who have not started. Who is going to bring it to them?
+
+No lab can sit at every one of those kitchen tables. Somebody has to show each of them the way in. And people don't take it from a stranger with an app. They take it from someone they already trust. The accountant who has done their books for years. The colleague at the next desk. You.
+
+So picture where the biggest boom actually happens. Not behind you, in one city, in the hands of a few young programmers. Ahead of you. In a clinic. A workshop. A small office above a pharmacy. Wherever someone who knows the people walking in also knows the newest model.
+
+That is how a boom like this can be shared. Not handed down from a few labs. Carried in, by millions of people, one trusted conversation at a time.
+
+Go back to Sunday night, one last time. The feed. The wins. The quiet voice telling you it's over. It was never measuring the boom. It was measuring how fast an ocean closes. Which means that somewhere, right now, another one is opening.
+
+And that note in your phone. Maybe somebody did build it. Or maybe it was waiting for a model that did not exist yet.
+
+Open it.
+
+You are not late. You are standing at the beginning.
+
+Every new model opens an ocean. Every ocean closes faster.
