@@ -123,6 +123,10 @@ Zwei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich
 
 Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem Feedbackraum und (2) die größten Ausstiegsstellen aus den Bindungskurven, jeweils mit dem Satz, der dort lief. Was sich wiederholt, wird als eine Zeile in „Für den Texter“ oder in die Kritiker-Fragen übernommen (mit Datum, Änderung unten vermerkt), und eine dafür überflüssige Zeile fliegt raus. Der Abschnitt „Für den Texter“ bleibt höchstens eine Seite lang; was nicht reinpasst, verdrängt das Schwächste. Formregeln gehen nach REGELN.md, nicht hierher.
 
+## Wohin Jakobs Skript-Feedback kommt
+
+Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, REGELN §13.13, oder im Thread) trägt der Film-Thread **am selben Tag** in `regeln/feedback-log.md` ein: Datum, Film, Jakobs Wortlaut, daraus folgende Regel in einem Satz. Das Log war seit 5.11. verwaist und ist wieder die eine Sammelstelle. Gilt es eindeutig für alle künftigen Filme („ab jetzt“, „nie wieder“), kommt die Zeile sofort auch in „Für den Texter“ oder die Kritiker-Fragen. Die Lernschleife am Montag liest das Log der Woche.
+
 ## Überarbeitung nach Jakobs Feedback
 
 - „Nur minimal ändern“ heißt: nur das Benannte, Storytelling und Text sonst nicht anfassen (Jakob 3.12.).
