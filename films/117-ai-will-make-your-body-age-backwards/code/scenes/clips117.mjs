@@ -50,7 +50,7 @@ function plate(ctx, t, c, I) {
     caps(ctx, I.lower.replace(/^ORIGINAL FOOTAGE · /, 'CLIP SLOT · '), 960, yb + 58, span(nu, .25, 1), { size: 19, col: GOLD.lit, align: 'center', spacing: .14 }); }
   ctx.fillStyle = rgba(P.cream, .22); ctx.fillRect(760, 812, 400, 2); ctx.fillStyle = rgba(GOLD.lit, .55); ctx.fillRect(760, 812, 400 * clamp((t - t0) / dur), 2);
 }
-export function clipFull(ctx, t, Tm, id) {
+export function clipFull(ctx, t, Tm, id, o = {}) {   // o.scrim: strength of the dark scrim under the lower third (1; bright footage like C4's white studio needs more)
   const c = Tm.clip(id), I = info(id); if (!c) return;
   const k = frameAt(Tm, id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
   ctx.save(); ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
@@ -59,13 +59,13 @@ export function clipFull(ctx, t, Tm, id) {
   if (fr) {   // lower third of the script: ORIGINAL FOOTAGE (gold) · NAME · SOURCE · DATE (cream), bottom left above the subtitles
     const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05));
     if (lu > 0) {
-      ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
+      ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', Math.min(.92, .6 * (o.scrim ?? 1)) * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
       const x = 120, y = 772, kk = rise(lu), parts = I.lower.split(' · ').filter((q) => q.toUpperCase() !== I.speaker.toUpperCase()), head = parts.shift();   // the name stands big above: not twice
       // a soft elliptical scrim behind name + caps line, so the lower third stays legible over busy footage (busy footage)
       const tw = 10 + capsW(head, 20, .16) + capsW('· ' + parts.join(' · '), 20, .14), cx = x + tw * .4, cy = y + 10, ry = 125, rx = tw * .6 + 260;
       ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / ry, 1);
       const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
-      sg.addColorStop(0, rgba('#05070f', .42 * lu)); sg.addColorStop(.55, rgba('#05070f', .32 * lu)); sg.addColorStop(1, rgba('#05070f', 0));
+      sg.addColorStop(0, rgba('#05070f', Math.min(.9, .42 * (o.scrim ?? 1)) * lu)); sg.addColorStop(.55, rgba('#05070f', Math.min(.8, .32 * (o.scrim ?? 1)) * lu)); sg.addColorStop(1, rgba('#05070f', 0));
       ctx.fillStyle = sg; ctx.fillRect(-ry, -ry, ry * 2, ry * 2); ctx.restore();
       ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 96 * kk);
       big(ctx, I.speaker, x, y, 52, lu);
@@ -80,7 +80,7 @@ export function clipShot(Tm, R, id, nextId, o = {}) {
   const c = Tm.clip(id); if (!c) return null;
   const lead = Math.max(.3, Math.min(.8, (R[nextId] ?? c.end + .6) - c.end)), into = o.into || [720, 360, 480];
   return { id, clip: true, out: { k: 'pull', lead, dur: lead + .55, ease: sineIO, fadeFrom: .45, fadeTo: .95, radius: 12, win: [into[0], into[1], into[2], into[2] * 9 / 16] },
-    draw(ctx, t) { clipFull(ctx, t, Tm, id); } };
+    draw(ctx, t) { clipFull(ctx, t, Tm, id, o); } };
 }
 // the clip shots. Entry: the shot BEFORE the clip ends with a PORTAL into an object (name card frame, lab window, the folded promise note,
 // the envelope) – that out is set in its chunk, by its builder. Exit: the clip PULLS back into `into` = [x, y, w] (16:9) of the shot AFTER
@@ -88,8 +88,8 @@ export function clipShot(Tm, R, id, nextId, o = {}) {
 export default async function clips117(Tm, R) {
   return [
     clipShot(Tm, R, 'C7', '2.35', { into: [1060, 300, 560] }),    // B1 c06: 2.35 the photo flash card (NO NEEDLE) holds the frame
-    clipShot(Tm, R, 'C4', '3.26', { into: [700, 330, 520] }),     // B2 c08: 3.26 MICE, NOT PEOPLE: the lab window
-    clipShot(Tm, R, 'C3', '3.38', { into: [760, 300, 400] }),     // B2 c09: 3.38 the promise note folds shut: NEVER NEEDED
+    clipShot(Tm, R, 'C4', '3.26', { into: [800, 200, 500], scrim: 1.9 }),   // B2 c08 S26: 3.26 MICE, NOT PEOPLE: the lab window F1 (white studio footage: stronger scrim)
+    clipShot(Tm, R, 'C3', '3.38', { into: [1050, 330, 400] }),    // B2 c09: C3 pulls back into the opened promise note (S38 folds it shut: NEVER NEEDED); lower third bottom LEFT, the footage's Nobel logo sits bottom RIGHT
     clipShot(Tm, R, 'C6', '5.32', { into: [660, 280, 600] }),     // B3 c13: 5.32 the range: A REALISTIC RANGE
     clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400] }),    // B3 c15: 6.14 one envelope / ONE BODY
   ];
