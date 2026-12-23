@@ -1,0 +1,178 @@
+{
+ "duration": 1044.537,
+ "version": "CLIPS 2/5 (rest silent placeholders)",
+ "end_screen": {
+  "start": 1029.537,
+  "dur": 15.0,
+  "end": 1044.537,
+  "call": "t44",
+  "call_start": 1010.457,
+  "call_end": 1021.317,
+  "last_word_end": 1028.537,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t24": {
+   "start": 567.916,
+   "end": 581.046
+  },
+  "t44": {
+   "start": 1010.457,
+   "end": 1021.317
+  }
+ },
+ "slots": [
+  {
+   "id": "C7",
+   "kind": "clip",
+   "sec": "2",
+   "start": 235.59,
+   "end": 247.59,
+   "dur": 12.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Alex Zhavoronkov",
+   "role": "founder and CEO, Insilico Medicine",
+   "source": "CIcRu_wUOE0 49:38-49:50",
+   "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2978s",
+   "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 49:38–49:50, 'uh' cleaned in the wording). Check the wording on the cut, then correct transcript/cues/align here.",
+   "lead_take": "t10",
+   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
+   "wording": "So I can actually predict your age by, you know, photo better than I can predict it by just looking at you. Or I can do the same or even better on any molecular data that changes in time.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (12 s). bash rerun.sh <clips dir with C7.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "3",
+   "start": 343.01,
+   "end": 357.986,
+   "dur": 14.976,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Harvard Medical School",
+   "role": "explainer video on the Cell study (ICE mice), narrator not named on screen",
+   "source": "PYjPqq8P70s 4:06.0-4:21.0",
+   "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
+   "tc_note": "Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only).",
+   "lead_take": "t14",
+   "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
+   "wording": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
+   "file": "C4.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 14.976
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "3",
+   "start": 409.866,
+   "end": 424.866,
+   "dur": 15.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Shinya Yamanaka",
+   "role": "Nobel laureate 2012, Kyoto University",
+   "source": "wo1otwG2nu0 0:40-1:05",
+   "url": "https://www.youtube.com/watch?v=wo1otwG2nu0&t=40s",
+   "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 0:40–1:05). Check the wording on the cut, then correct transcript/cues/align here.",
+   "lead_take": "t16",
+   "lower_third": "ORIGINAL FOOTAGE · SHINYA YAMANAKA · NOBEL LAUREATE · NOBEL PRIZE, 2017",
+   "wording": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's true story.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (15 s). bash rerun.sh <clips dir with C3.mp4> puts the clip here (its own sound and length) and everything after moves."
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "sec": "5",
+   "start": 725.746,
+   "end": 739.527,
+   "dur": 13.781,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Alex Zhavoronkov",
+   "role": "founder and CEO, Insilico Medicine",
+   "source": "CIcRu_wUOE0 35:57.2-36:11.0",
+   "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2154s",
+   "tc_note": "Cut 23.12.2026 from the download (C6.webm, file 7,22–21,00 s = 13,84 s, 1080x1080 25 fps): starts on 'There' (tested with Whisper: 'There is no drug…', no 'that' before it), ends after 'trial.' in the silent pause (20,80–21,15 s) before 'So there is nothing out there…'. The second sentence (a restatement, to 24,44 s) is left out so the clip stays inside 4–15 s (clip_check green); the full cut with both sentences (17,24 s) lies next to it as clips/C6-voll.mp4. Pauses inside are digitally silent (gated source, -90 dB): no 'uh'. No other voice, no music. Together with C7 from the same video ~25,8 s: over the 20-s-per-source rule (clip-schritt.md), which clip_check does not see because the two URLs differ by &t= (open point).",
+   "lead_take": "t31",
+   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
+   "wording": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual in a proper clinical trial.",
+   "file": "C6.mp4",
+   "file_in_s": 0.0,
+   "file_out_s": 13.781
+  },
+  {
+   "id": "C14",
+   "kind": "clip",
+   "sec": "6",
+   "start": 858.447,
+   "end": 873.447,
+   "dur": 15.0,
+   "under": false,
+   "placeholder": true,
+   "speaker": "Matt Kaeberlein",
+   "role": "aging researcher, CEO of Optispan",
+   "source": "8mlRkXZFvi8 7:28-7:48",
+   "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=448s",
+   "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 7:28–7:48). He says 'eight tests' but names nine numbers: check on the cut, then correct transcript/cues/align here.",
+   "lead_take": "t37",
+   "lower_third": "ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN · MARCH 2025",
+   "wording": "At the time I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
+   "note": "no cut yet: a SILENT placeholder of the estimated length (15 s). bash rerun.sh <clips dir with C14.mp4> puts the clip here (its own sound and length) and everything after moves."
+  }
+ ],
+ "clips": [
+  {
+   "id": "C7",
+   "kind": "clip",
+   "sec": "2",
+   "start": 235.59,
+   "end": 247.59,
+   "under": false,
+   "speaker": "Alex Zhavoronkov",
+   "placeholder": true
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "3",
+   "start": 343.01,
+   "end": 357.986,
+   "under": false,
+   "speaker": "Harvard Medical School",
+   "placeholder": false
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "3",
+   "start": 409.866,
+   "end": 424.866,
+   "under": false,
+   "speaker": "Shinya Yamanaka",
+   "placeholder": true
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "sec": "5",
+   "start": 725.746,
+   "end": 739.527,
+   "under": false,
+   "speaker": "Alex Zhavoronkov",
+   "placeholder": false
+  },
+  {
+   "id": "C14",
+   "kind": "clip",
+   "sec": "6",
+   "start": 858.447,
+   "end": 873.447,
+   "under": false,
+   "speaker": "Matt Kaeberlein",
+   "placeholder": true
+  }
+ ]
+}

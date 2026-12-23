@@ -1,0 +1,316 @@
+{
+ "_comment": "Film 117 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C7",
+   "kind": "clip",
+   "speaker": "Alex Zhavoronkov",
+   "role": "founder and CEO, Insilico Medicine",
+   "source": "CIcRu_wUOE0 49:38-49:50",
+   "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2978s",
+   "src_start": 2978.0,
+   "src_end": 2990.0,
+   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
+   "file": "C7.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 12.0,
+   "slot_start": 235.59,
+   "slot_end": 247.59,
+   "sec": "2",
+   "transcript": "So I can actually predict your age by, you know, photo better than I can predict it by just looking at you. Or I can do the same or even better on any molecular data that changes in time.",
+   "in": 235.59,
+   "out": 247.59,
+   "ampel": "gelb",
+   "einordnung": "Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "So I can actually predict your age"
+    ],
+    [
+     2.34,
+     "by, you know, photo"
+    ],
+    [
+     3.57,
+     "better than I can predict it"
+    ],
+    [
+     5.37,
+     "by just looking at you."
+    ],
+    [
+     6.85,
+     "Or I can do the same"
+    ],
+    [
+     8.14,
+     "or even better"
+    ],
+    [
+     9.04,
+     "on any molecular data"
+    ],
+    [
+     10.4,
+     "that changes in time."
+    ]
+   ],
+   "cue_end": 11.95
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Harvard Medical School",
+   "role": "explainer video on the Cell study (ICE mice), narrator not named on screen",
+   "source": "PYjPqq8P70s 4:06.0-4:21.0",
+   "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
+   "src_start": 246.0,
+   "src_end": 261.0,
+   "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
+   "file": "C4.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 14.976,
+   "slot_start": 343.01,
+   "slot_end": 357.986,
+   "sec": "3",
+   "transcript": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
+   "in": 343.01,
+   "out": 357.986,
+   "ampel": "gelb",
+   "einordnung": "The Harvard lab behind that experiment explained it like this.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We used to think that aging"
+    ],
+    [
+     1.65,
+     "was like lines of a recipe"
+    ],
+    [
+     2.94,
+     "being erased."
+    ],
+    [
+     4.38,
+     "Once a mutation occurred,"
+    ],
+    [
+     6.01,
+     "the DNA code was lost forever."
+    ],
+    [
+     8.1,
+     "But now we know that cells"
+    ],
+    [
+     9.84,
+     "still have the DNA intact."
+    ],
+    [
+     11.97,
+     "We just need to teach them"
+    ],
+    [
+     13.55,
+     "how to read that code again."
+    ]
+   ],
+   "cue_end": 15.06
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Shinya Yamanaka",
+   "role": "Nobel laureate 2012, Kyoto University",
+   "source": "wo1otwG2nu0 0:40-1:05",
+   "url": "https://www.youtube.com/watch?v=wo1otwG2nu0&t=40s",
+   "src_start": 40.0,
+   "src_end": 65.0,
+   "lower_third": "ORIGINAL FOOTAGE · SHINYA YAMANAKA · NOBEL LAUREATE · NOBEL PRIZE, 2017",
+   "file": "C3.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 15.0,
+   "slot_start": 409.866,
+   "slot_end": 424.866,
+   "sec": "3",
+   "transcript": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's true story.",
+   "in": 409.866,
+   "out": 424.866,
+   "ampel": "gelb",
+   "einordnung": "The project was so risky that he made a young colleague an unusual promise.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "After 10 years,"
+    ],
+    [
+     1.64,
+     "I'm going to have a small clinic."
+    ],
+    [
+     4.92,
+     "I have a medical license"
+    ],
+    [
+     7.3,
+     "and I'm going to hire you"
+    ],
+    [
+     9.78,
+     "as a receptionist."
+    ],
+    [
+     11.57,
+     "So, don't worry."
+    ],
+    [
+     13.16,
+     "It's true story."
+    ]
+   ],
+   "cue_end": 14.95
+  },
+  {
+   "id": "C6",
+   "kind": "clip",
+   "speaker": "Alex Zhavoronkov",
+   "role": "founder and CEO, Insilico Medicine",
+   "source": "CIcRu_wUOE0 35:57.2-36:11.0",
+   "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2154s",
+   "src_start": 2157.2,
+   "src_end": 2171.0,
+   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
+   "file": "C6.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 13.781,
+   "slot_start": 725.746,
+   "slot_end": 739.527,
+   "sec": "5",
+   "transcript": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual in a proper clinical trial.",
+   "in": 725.746,
+   "out": 739.527,
+   "ampel": "gelb",
+   "einordnung": "Not today. Even the man whose machines designed rentosertib says so.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "There is no drug"
+    ],
+    [
+     1.55,
+     "that has conclusively demonstrated"
+    ],
+    [
+     4.67,
+     "the ability to give you"
+    ],
+    [
+     6.44,
+     "one year of life"
+    ],
+    [
+     8.38,
+     "if you are a healthy,"
+    ],
+    [
+     9.3,
+     "optimized individual"
+    ],
+    [
+     12.02,
+     "in a proper clinical trial."
+    ]
+   ],
+   "cue_end": 13.74
+  },
+  {
+   "id": "C14",
+   "kind": "clip",
+   "speaker": "Matt Kaeberlein",
+   "role": "aging researcher, CEO of Optispan",
+   "source": "8mlRkXZFvi8 7:28-7:48",
+   "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=448s",
+   "src_start": 448.0,
+   "src_end": 468.0,
+   "lower_third": "ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN · MARCH 2025",
+   "file": "C14.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 15.0,
+   "slot_start": 858.447,
+   "slot_end": 873.447,
+   "sec": "6",
+   "transcript": "At the time I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
+   "in": 858.447,
+   "out": 873.447,
+   "ampel": "gelb",
+   "einordnung": "He didn't just say it. He tested it on himself. On the same day, he sent his own sample to several test makers.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "At the time I was 53 years old,"
+    ],
+    [
+     3.09,
+     "53 and a half years old"
+    ],
+    [
+     5.27,
+     "chronologically,"
+    ],
+    [
+     6.79,
+     "and the results I got back were"
+    ],
+    [
+     9.73,
+     "43, 45, 48,"
+    ],
+    [
+     10.77,
+     "56, 57, 57,"
+    ],
+    [
+     11.81,
+     "60, 61, 61."
+    ],
+    [
+     12.85,
+     "So all over the map."
+    ]
+   ],
+   "cue_end": 14.95
+  }
+ ]
+}
