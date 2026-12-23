@@ -24,7 +24,7 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 | Faktenschreiber | Opus 5.6, max | Rohrecherche, Gerüst | – |
 | Texter | Fable 5.2, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
 | Hook-Schreiber | Fable 5.2, max | Texter-Brief + fertiges Skript | wie Texter |
-| Zuschauer-Kritiker | Fable 5.2, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme | REGELN.md, Gerüst, Faktenzettel |
+| Zuschauer-Kritiker | Fable 5.2, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
 | Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py` | – |
 
 Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
@@ -80,26 +80,23 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 
 **Der Hook (erste 60 Sekunden).** Die ersten Worte sagen, was der Titel verspricht. Dann eine Szene, in der du selbst steckst, mit sichtbarem Einsatz, und EINE Frage, die man nicht erraten kann. Bei 0:30–0:50 nicht erklären, einschränken, ankündigen oder zurückblicken, sondern eine harte Wendung in kurzen Schlägen oder ein überraschender Fakt, der die Frage schärfer macht. Bei 0:50–1:00 ein erster Gewinn, der die nächste Lücke öffnet. Keine Biografie, keine Firmendetails, keine poetisch-vagen Sätze, nicht mehr als eine Zahl.
 
-**So klingt es (Anfänge, die funktioniert haben):**
+**Was die stärksten Skripte des Kanals gemeinsam haben** (bewusst ohne ihre Sätze, Bilder oder Aufbau, damit nichts übernommen wird):
+- Ein einziger Gedanke und eine einzige Frage tragen den ganzen Film. Alles andere dient dieser Frage oder fliegt raus.
+- Der Einstieg ist ein überraschender, wahrer Fakt oder ein Satz über dich, nie eine These oder eine Nachricht.
+- Die Frage berührt dein eigenes Leben (deine Familie, deine Arbeit, deine Zeit), auch wenn das Thema groß ist.
+- Es gibt höchstens eine Zahl, die man fühlt, statt vieler, die man sich merken soll.
+- Es gibt eine einzige Metapher, und sie stammt aus dem Thema selbst, nicht aus früheren Filmen.
+- Die Sätze sind kurz und einfach, und der Text klingt, als würde jemand am Küchentisch erzählen.
 
-> The singularity was predicted for this Friday. November thirteenth, twenty twenty-six. Not by a prophet. By a formula, in the journal Science, in nineteen sixty. And it wasn't about machines. Not yet. It was about us. (…) So what bent the first line? Whatever it was, it can help steer the second one.
-
-> You could be part of the first generation that won't grow old. Think about your grandparents. Gray hair. Reading glasses. Stairs that take a little longer. That's the deal every human has had. (…) If this works, who gets there in time? Your grandparents? Your parents? You? Your kids? The answer isn't a birthday. It's a race.
-
-> There will be a last human job. Think of something you did at work last week. An email. A report. A translation. A machine can now do it in seconds. Every job is a row of tasks like that. And they're starting to fall, one by one. Like dominoes. So which human job falls last?
-
-Warum sie funktionieren:
-- **Singularity Friday:** ein überraschendes Datum statt einer These, ein Rätsel („what bent the line?“), das bis zum Schluss trägt, und ein Bild aus deinem eigenen Stammbaum.
-- **Won't Grow Old:** startet bei dir und deiner Familie, macht aus Statistik ein Rennen mit klarer Frage („who gets there in time?“) und einer einzigen Zahl, die man fühlt (drei Monate pro Jahr).
-- **Jobs in This Order:** eine Rangliste, die als Spannung erzählt wird (welcher fällt zuletzt?), eine einzige Metapher (Dominosteine) und ein echter Mensch mit eigenem Einsatz.
-
-Ganze Texte: `films/22-…/skript/vo-v5.txt`, `films/20-…/skript/vo-v4.txt`, `films/25-…/skript/vo-v4.txt`. Nachahmen sollst du die Einfachheit, nicht die Sätze.
+Erfinde für jeden Film eigene Einstiege, Bilder und Formen. Wenn sich ein Satz anfühlt wie „so klingt der Kanal“, ist er schon verbraucht.
 
 **Abgabe:** zuerst die zehn Sätze, dann der Sprechtext als reiner Text, ein Absatz pro Gedanke, `[CLIP Cn]` an den Clip-Stellen. Keine Überschriften, keine Regie, keine Pflichtsätze für Abo oder Kurs, keine Werbe-Marken. Das ergänzt später ein eigener Schritt.
 
 ## Zuschauer-Kritiker
 
 Du bist ein normaler Zuschauer: Mann, 50, USA, kein Techniker, hat auf den Titel geklickt und schaut auf dem Fernseher. Lies das Skript Satz für Satz, als würdest du es hören. Grundsatz: **Leichtigkeit vor Raffinesse.**
+
+**Maßstab:** die drei stärksten frühen Skripte im Repo, `films/22-the-singularity-was-predicted-for-this-friday/skript/vo-v5.txt`, `films/20-the-first-generation-that-wont-grow-old/skript/vo-v4.txt`, `films/25-ai-is-taking-jobs-in-this-order/skript/vo-v4.txt`. Sie zeigen, wie leicht, klar und fesselnd ein Skript sein muss, um eine 8,5 zu bekommen. Nur der Kritiker liest sie, der Texter nie.
 
 Markiere jede Stelle mit:
 - **(a)** nicht sofort verstanden
@@ -114,7 +111,7 @@ Dann beantworte, je in einem Satz:
 4. Nach dem Film weiß ich, dass … (mindestens vier Punkte, einer aus dem letzten Drittel). Würde jemand, der schon drei Videos zum Thema kennt, etwas Neues lernen?
 5. Welche 60 Sekunden könnte man streichen, ohne dass etwas fehlt?
 6. Kann ich den Film einem Fremden in einem Satz erzählen, sodass er wissen will, wie er ausgeht? Welches starke Gefühl bleibt?
-7. Klingt etwas wie in einem der letzten fünf Filme (Einstieg, Leitfrage, Figur, Szene, Lösung, Schlussbild)? Zeile: „Abwechslung: geprüft gegen #A–#E, gestrichen: …“
+7. Klingt etwas wie in einem der letzten fünf Filme oder wie in den drei Maßstab-Skripten (Einstieg, Satzmuster, Leitfrage, Metapher, Figur, Szene, Lösung, Schlussbild)? Jede Übernahme wird gestrichen. Zeile: „Abwechslung: geprüft gegen #A–#E und Maßstab-Skripte, gestrichen: …“
 
 Note 1–10 für „Würde ich bis zum Ende schauen?“ mit einem Satz Begründung. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
 
@@ -129,7 +126,7 @@ Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem 
 
 ## Selbstcheck vor Stopp 3
 
-- [ ] Texter bekam nur den Texter-Brief (keine REGELN.md, keine Rohrecherche, kein Vorfilm)
+- [ ] Texter bekam nur den Texter-Brief (keine REGELN.md, keine Rohrecherche, kein Vorfilm, keine Vorbild-Skripte)
 - [ ] Faktenzettel höchstens eine Seite
 - [ ] Zehn-Sätze-Geschichte steht vor dem Text
 - [ ] Hook-Varianten nur für den Haupttitel
@@ -138,4 +135,4 @@ Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem 
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
-- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread.
+- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen.
