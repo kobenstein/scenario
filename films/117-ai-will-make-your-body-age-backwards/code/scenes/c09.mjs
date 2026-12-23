@@ -166,7 +166,7 @@ export default async function c09(Tm, R) {
       note(ctx, t, nx, ny, lerp(NOTE_INTO[2], 70, Math.max(fold * .55, go)), 1 - fold, 1 - span(go, .8, 1));
       const fl = span(t, tReal + .5, tReal + 1.6); if (fl > 0) for (let i = 0; i < 4; i++) { const x = PANEL[0] + (i - 1.5) * 124; halo(ctx, x, PANEL[1] - 40, 110, .4 * Math.sin(Math.PI * clamp(fl * 1.2 - i * .1)), GOLD.base, GOLD.core); }
       K.echo(ctx, t, s.w('never needed', 0, r38 + .6) - .2, r39, 'Never needed', 'THE BACKUP JOB');
-      K.echo(ctx, t, tReal - .1, s.b + .4, 'The switches were real', 'NOBEL PRIZE 2012', { size: 84, warm: .7 });
+      K.echo(ctx, t, tReal - .1, s.b - .05, 'The switches were real', 'NOBEL PRIZE 2012', { size: 84, warm: .7 });
     } };
 
   // ================================================================ S40 TUNED BY HAND · ONE GUESS · MACHINES · PROTEIN WORDS · REDESIGN
@@ -177,13 +177,13 @@ export default async function c09(Tm, R) {
   const yearT = (y) => (y <= 2007 ? tGuess : y <= 2013 ? lerp(tYear - .1, tYear + 1.9, (y - 2008) / 5) : lerp(r44 - .1, r45 + 1.5, (y - 2014) / 11));
   const triC0 = [(LEIT.triL[0][0] + LEIT.triR[2][0]) / 2, (LEIT.triL[1][1] + LEIT.triL[2][1]) / 2];
   // the morph: the two triangles ARE windows into the leitbild; they scale up about their centre until the glass is the whole frame
-  // (the convex hull of the pair joins in from u .3 so the gap between the triangles and the screen corners fill too)
+  // (the convex hull of the pair joins in from u .55, once its edges are mostly off-screen, so the gap between the triangles and the screen corners fill too)
   const HULL = (() => { const p = new Path2D(), q = [LEIT.triL[0], LEIT.triL[1], LEIT.triR[1], LEIT.triR[2], LEIT.triL[2]]; p.moveTo(...q[0]); for (const v of q.slice(1)) p.lineTo(...v); p.closePath(); return p; })();
   const scaled = (path, f) => { const m = new Path2D(); m.addPath(path, { a: f, b: 0, c: 0, d: f, e: triC0[0] * (1 - f), f: triC0[1] * (1 - f) }); return m; };
   const S40 = { id: '3.40', pre: 0, out: { k: 'fn', lead: r47 - MORPH, dur: 1.15, fn: (ctx, u, dA, dB) => {
       dA(ctx); const e = quartIO(u), f = 1 + 11 * e * e;
       ctx.save(); const m = scaled(BUTTON.L, f); m.addPath(scaled(BUTTON.R, f)); ctx.clip(m); dB(ctx); ctx.restore();
-      const hk = span(u, .3, .8); if (hk > 0) { ctx.save(); ctx.globalAlpha *= hk; ctx.clip(scaled(HULL, f)); dB(ctx); ctx.restore(); } } },
+      const hk = span(u, .55, .85); if (hk > 0) { ctx.save(); ctx.globalAlpha *= hk; ctx.clip(scaled(HULL, f)); dB(ctx); ctx.restore(); } } },
     draw(ctx, t, s) {
       const k = quartIO(span(t, r40 - .05, r40 + 1.5)), pan = quartIO(span(t, r45 - .3, r45 + 1.6)), dx = -430 * pan;
       lab(ctx, t, { fade: k, panelK: k, on: () => 1, embryo: .9, people: 1 - k, panelA: 0 });   // room + people fade (the panel itself is drawn in the world below)
@@ -193,7 +193,7 @@ export default async function c09(Tm, R) {
       ctx.save(); const px = lerp(PANEL[0], X06, k), py = lerp(PANEL[1], 560, k), sc = lerp(1, .34, k); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]);
       ctx.fillStyle = K.lin(ctx, 0, PANEL[1] - 95, 0, PANEL[1] + 125, [[0, '#222d78'], [1, '#121a50']]); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290, PANEL[1] - 95, 580, 220, 22); ctx.fill(); ctx.strokeStyle = rgba(GOLD.shade, .7); ctx.lineWidth = 2.5; ctx.stroke();
       const tune = Math.sin(t * 7) * .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .4, 1.8);
-      K.switches(ctx, t, PANEL[0], PANEL[1], { n: 4, s: 64, gap: 124, on: (i) => (i === 1 ? .65 + tune : 1), labels: k < .5 ? FACTORS : null });
+      K.switches(ctx, t, PANEL[0], PANEL[1], { n: 4, s: 64, gap: 124, on: (i) => (i === 1 ? 1 - .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .7, 2.2) + tune : 1), labels: k < .5 ? FACTORS : null });   // starts exactly as S38 left it (all on)
       if (fly > 0) for (const i of [1, 2]) { ctx.fillStyle = '#121a50'; ctx.fillRect(PANEL[0] + (i - 1.5) * 124 - 32, PANEL[1] - 60, 64, 120); }   // their empty sockets
       ctx.restore();
       // the timeline 2006 → 2026
@@ -222,7 +222,7 @@ export default async function c09(Tm, R) {
         ctx.save(); ctx.globalAlpha *= 1 - span(q, .85, 1); K.switches(ctx, t, x, y, { n: 1, s: 30, on: () => 1 }); ctx.restore(); }
       ctx.restore();
       // … and come out as two gold triangles that grow into the triangles of the rewind button (the morph carrier)
-      const tri = span(t, tRed - .1, tRed + .6), grow = quartIO(span(t, tRed + .7, MORPH)); if (tri > 0) {
+      const tri = span(t, tTwo + 1, tTwo + 1.6), grow = quartIO(span(t, Math.min(tRed, MORPH - 1.2), MORPH)); if (tri > 0) {   // they come out of the disc as the switches arrive, then grow for ≥ 1.2 s
         const c = [lerp(D[0] + dx + 210, triC0[0], grow), lerp(D[1], triC0[1], grow)], sc = lerp(.16 * back(tri), 1, grow);
         ctx.save(); ctx.translate(c[0], c[1]); ctx.scale(sc, sc); ctx.translate(-triC0[0], -triC0[1]);
         halo(ctx, triC0[0], triC0[1], 700, .45 * (.6 + .4 * grow), GOLD.base, GOLD.core);
@@ -298,7 +298,7 @@ export default async function c09(Tm, R) {
       K.night(ctx, t, { glow: [960, 540, 950, .3 + .14 * rise], col: '#3a3f9a', stars: 22, seed: 353 });
       // the four switches: still there for 'a bolder idea', they sink and go dark on 'skipped'
       const sk = sineIO(span(t, tSkip - .1, tSkip + 1.3)), sa = (1 - sk) * span(t, s.a - .2, s.a + .6);
-      if (sa > 0) { ctx.save(); ctx.globalAlpha *= sa; K.switches(ctx, t, 1250, 470 + 90 * sk, { n: 4, s: 58, gap: 112, on: () => 1 - sk }); ctx.restore(); }
+      if (sa > 0) { ctx.save(); ctx.globalAlpha *= sa; K.switches(ctx, t, 1250, 470 - 26 * sineIO(span(t, s.a - .4, tSkip)) + 116 * sk, { n: 4, s: 58, gap: 112, on: (i) => (1 - sk) * (.85 + .15 * Math.sin(t * 2.2 - i * .8)) }); ctx.restore(); }   // they drift up a little while the line asks (never frozen)
       // the tablet rises out of the dark into a warm pool, then turns side-on and settles exactly on the frame centre
       if (rise > 0) { const tx = lerp(1250, 960, turn), ty = lerp(lerp(760, 520, rise), 540, turn), tr = lerp(120, 210, turn);
         ctx.save(); ctx.globalAlpha *= .5 * rise * (1 - turn); ctx.fillStyle = K.rad(ctx, 1250, 700, 260, [[0, rgba(GOLD.lit, .35)], [1, rgba(GOLD.base, 0)]]); ctx.beginPath(); ctx.ellipse(1250, 700, 300, 70, 0, 0, 7); ctx.fill(); ctx.restore();
