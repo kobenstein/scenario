@@ -1,8 +1,8 @@
 # Film 118 · AGI, Explained in 20 Minutes · Bewegungsplan
 
 Plan nach scenario-motion §9 und REGELN §13. Bildliste: `docs/shots.md`, erzeugt von `tools/shots118.py` aus `audio/timing.json` und
-`docs/pictures.tsv`. Erklärgrafik 67,3 %. Zeiten verschieben sich noch um Zehntel, sobald die echten Clips statt der Platzhalter liegen:
-Skript neu laufen lassen, Bilder bleiben. Engine und Render-Werkzeuge dürfen aus #115 kommen, Szenen, Motive und Kits nicht.
+`docs/pictures.tsv`. Erklärgrafik 67,3 %. Die Zeiten enthalten die echten Clips. Nach jeder Änderung
+am Ton das Skript neu laufen lassen, die Bilder bleiben. Engine und Render-Werkzeuge dürfen aus #115 kommen, Szenen, Motive und Kits nicht.
 
 ## Leitgedanke
 
@@ -78,7 +78,10 @@ endet im Morgenlicht. Kein Rot. Instrument Serif für Zahlen und Titel, Inter f�
 3. 8:43 nach 3.47: Türrahmen → Bürotür.
 4. 11:08 nach 5.01: zwei gleiche Urkunden → Namenskarte im Morgenlicht.
 5. 13:50 nach 5.46: leerer Stuhl → zehn Karten.
-Bis 17 Minuten sieht die Regel vier Pausen vor. Mit echten Clips entscheiden, ob Nr. 4 entfällt.
+Der Film bleibt knapp unter 17 Minuten, darum setzt Studio nur vier Pausen (REGELN §3.9): Nr. 4 entfällt als Werbung, der harte Schnitt bleibt.
+
+Clipbilder: Bei 1.11 wechselt das Original von der Nahaufnahme in die Totale, bei 3.10 zwischen Nah und Zweier. Logos von a16z und The Straits
+Times stehen oben rechts, die Bauchbinde kommt unten links über die Untertitelzone.
 
 ## Wiederkehrende Fäden
 

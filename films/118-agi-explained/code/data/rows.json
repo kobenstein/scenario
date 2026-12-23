@@ -218,7 +218,7 @@
 {
 "id": "1.11",
 "start": 80.99,
-"dur": 7.96,
+"dur": 7.26,
 "text": "[CLIP C7]",
 "type": "C",
 "picture": "Clip C7 bildfüllend, Bauchbinde Name und Rolle, Quelle a16z",
@@ -226,7 +226,7 @@
 },
 {
 "id": "1.12",
-"start": 88.95,
+"start": 88.25,
 "dur": 3.33,
 "text": "Nobody ever talked like that about the moon landing.",
 "type": "S",
@@ -235,7 +235,7 @@
 },
 {
 "id": "1.13",
-"start": 92.28,
+"start": 91.58,
 "dur": 5.24,
 "text": "Ask the man who helped name artificial general intelligence, and we're not there yet.",
 "type": "E",
@@ -244,7 +244,7 @@
 },
 {
 "id": "1.14",
-"start": 97.52,
+"start": 96.82,
 "dur": 3.25,
 "text": "And this is the least he'd settle for.",
 "type": "E",
@@ -253,8 +253,8 @@
 },
 {
 "id": "1.15",
-"start": 100.77,
-"dur": 7.62,
+"start": 100.07,
+"dur": 8.44,
 "text": "[CLIP C1]",
 "type": "C",
 "picture": "Clip C1 bildfüllend, Quelle The Straits Times",
@@ -262,7 +262,7 @@
 },
 {
 "id": "1.16",
-"start": 108.39,
+"start": 108.51,
 "dur": 2.43,
 "text": "So the minimum is you.",
 "type": "E",
@@ -271,7 +271,7 @@
 },
 {
 "id": "1.17",
-"start": 110.82,
+"start": 110.94,
 "dur": 1.65,
 "text": "Take it as a compliment.",
 "type": "E",
@@ -280,7 +280,7 @@
 },
 {
 "id": "1.18",
-"start": 112.47,
+"start": 112.59,
 "dur": 2.58,
 "text": "The two of them just count different lines.",
 "type": "E",
@@ -289,7 +289,7 @@
 },
 {
 "id": "1.19",
-"start": 115.05,
+"start": 115.17,
 "dur": 3.76,
 "text": "The first man's company counts the work somebody gets paid for.",
 "type": "E",
@@ -298,7 +298,7 @@
 },
 {
 "id": "1.20",
-"start": 118.81,
+"start": 118.93,
 "dur": 5.64,
 "text": "The second man wants every line a brain can manage, including everything you do for free.",
 "type": "E",
@@ -307,7 +307,7 @@
 },
 {
 "id": "1.21",
-"start": 124.45,
+"start": 124.57,
 "dur": 3.3,
 "text": "And while they argue, the checkmarks keep coming.",
 "type": "E",
@@ -316,7 +316,7 @@
 },
 {
 "id": "1.22",
-"start": 127.75,
+"start": 127.87,
 "dur": 3.16,
 "text": "You gave one away yourself, back at the kitchen table.",
 "type": "S",
@@ -325,7 +325,7 @@
 },
 {
 "id": "1.23",
-"start": 130.91,
+"start": 131.03,
 "dur": 2.66,
 "text": "The machine didn't win by being brilliant.",
 "type": "E",
@@ -334,7 +334,7 @@
 },
 {
 "id": "1.24",
-"start": 133.57,
+"start": 133.69,
 "dur": 3.7,
 "text": "It played someone young and shy who writes in slang.",
 "type": "E",
@@ -343,7 +343,7 @@
 },
 {
 "id": "1.25",
-"start": 137.27,
+"start": 137.39,
 "dur": 2.31,
 "text": "You were busy proving you were human.",
 "type": "E",
@@ -352,7 +352,7 @@
 },
 {
 "id": "1.26",
-"start": 139.58,
+"start": 139.7,
 "dur": 3.1,
 "text": "It was just awkward, and that felt more real.",
 "type": "E",
@@ -361,7 +361,7 @@
 },
 {
 "id": "1.27",
-"start": 142.68,
+"start": 142.8,
 "dur": 4.99,
 "text": "For decades, a machine passing for a person was going to be the big moment.",
 "type": "E",
@@ -370,7 +370,7 @@
 },
 {
 "id": "1.28",
-"start": 147.67,
+"start": 147.79,
 "dur": 2.43,
 "text": "When it came, no bell rang.",
 "type": "S",
@@ -379,7 +379,7 @@
 },
 {
 "id": "1.29",
-"start": 150.1,
+"start": 150.22,
 "dur": 2.07,
 "text": "You were probably at lunch.",
 "type": "S",
@@ -388,7 +388,7 @@
 },
 {
 "id": "1.30",
-"start": 152.17,
+"start": 152.29,
 "dur": 2.3,
 "text": "But that was only one line.",
 "type": "E",
@@ -397,7 +397,7 @@
 },
 {
 "id": "1.31",
-"start": 154.47,
+"start": 154.59,
 "dur": 4.5,
 "text": "What counts is the middle word of the name, the one everybody skips.",
 "type": "E",
@@ -406,7 +406,7 @@
 },
 {
 "id": "1.32",
-"start": 158.97,
+"start": 159.09,
 "dur": 1.13,
 "text": "General.",
 "type": "E",
@@ -415,7 +415,7 @@
 },
 {
 "id": "1.33",
-"start": 160.1,
+"start": 160.22,
 "dur": 2.19,
 "text": "It means the whole page.",
 "type": "E",
@@ -424,7 +424,7 @@
 },
 {
 "id": "1.34",
-"start": 162.29,
+"start": 162.41,
 "dur": 3.88,
 "text": "A pocket calculator beats everyone you know at one line.",
 "type": "E",
@@ -433,7 +433,7 @@
 },
 {
 "id": "1.35",
-"start": 166.17,
+"start": 166.29,
 "dur": 3.18,
 "text": "You do the whole page on an ordinary Tuesday.",
 "type": "E",
@@ -442,7 +442,7 @@
 },
 {
 "id": "1.36",
-"start": 169.35,
+"start": 169.47,
 "dur": 5.13,
 "text": "You calm a crying child at midnight, and at noon you catch the mistake in a bill.",
 "type": "S",
@@ -451,7 +451,7 @@
 },
 {
 "id": "1.37",
-"start": 174.48,
+"start": 174.6,
 "dur": 6.49,
 "text": "In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules.",
 "type": "S",
@@ -460,7 +460,7 @@
 },
 {
 "id": "1.38",
-"start": 180.97,
+"start": 181.09,
 "dur": 2.63,
 "text": "Nobody had to rebuild you in between.",
 "type": "E",
@@ -469,7 +469,7 @@
 },
 {
 "id": "1.39",
-"start": 183.6,
+"start": 183.72,
 "dur": 2.44,
 "text": "You've been general all your life.",
 "type": "S",
@@ -478,7 +478,7 @@
 },
 {
 "id": "1.40",
-"start": 186.04,
+"start": 186.16,
 "dur": 5.53,
 "text": "The machine learned to talk by reading more of our words than you could in a thousand lives.",
 "type": "E",
@@ -487,7 +487,7 @@
 },
 {
 "id": "1.41",
-"start": 191.57,
+"start": 191.69,
 "dur": 4.38,
 "text": "But what does it do when there's nothing to look up?",
 "type": "E",
@@ -496,7 +496,7 @@
 },
 {
 "id": "2.01",
-"start": 195.95,
+"start": 196.07,
 "dur": 2.42,
 "text": "There are games built to find that out.",
 "type": "E",
@@ -505,7 +505,7 @@
 },
 {
 "id": "2.02",
-"start": 198.37,
+"start": 198.49,
 "dur": 2.96,
 "text": "They come with no rules and no instructions.",
 "type": "E",
@@ -514,7 +514,7 @@
 },
 {
 "id": "2.03",
-"start": 201.33,
+"start": 201.45,
 "dur": 2.49,
 "text": "You press a button, and something jumps.",
 "type": "E",
@@ -523,7 +523,7 @@
 },
 {
 "id": "2.04",
-"start": 203.82,
+"start": 203.94,
 "dur": 3.81,
 "text": "You press another, and after a minute you have a hunch.",
 "type": "E",
@@ -532,7 +532,7 @@
 },
 {
 "id": "2.05",
-"start": 207.63,
+"start": 207.75,
 "dur": 4.08,
 "text": "In March, the best machine on earth was handed games like that.",
 "type": "E",
@@ -541,7 +541,7 @@
 },
 {
 "id": "2.06",
-"start": 211.71,
+"start": 211.83,
 "dur": 2.32,
 "text": "On the scoreboard, you're a hundred.",
 "type": "E",
@@ -550,7 +550,7 @@
 },
 {
 "id": "2.07",
-"start": 214.03,
+"start": 214.15,
 "dur": 1.63,
 "text": "It got half a point.",
 "type": "E",
@@ -559,7 +559,7 @@
 },
 {
 "id": "2.08",
-"start": 215.66,
+"start": 215.78,
 "dur": 2.17,
 "text": "Be honest, that felt good.",
 "type": "S",
@@ -568,7 +568,7 @@
 },
 {
 "id": "2.09",
-"start": 217.83,
+"start": 217.95,
 "dur": 5.56,
 "text": "It could repeat whatever it had read, but the line for anything new would always be ours.",
 "type": "E",
@@ -577,7 +577,7 @@
 },
 {
 "id": "2.10",
-"start": 223.39,
+"start": 223.51,
 "dur": 4.92,
 "text": "Even in October, the researcher behind those games could still say this.",
 "type": "E",
@@ -586,8 +586,8 @@
 },
 {
 "id": "2.11",
-"start": 228.31,
-"dur": 13.98,
+"start": 228.43,
+"dur": 15.06,
 "text": "[CLIP C4]",
 "type": "C",
 "picture": "Clip C4 bildfüllend, Quelle Snorkel AI",
@@ -595,7 +595,7 @@
 },
 {
 "id": "2.12",
-"start": 242.29,
+"start": 243.49,
 "dur": 1.91,
 "text": "You could sleep well on that.",
 "type": "S",
@@ -604,7 +604,7 @@
 },
 {
 "id": "2.13",
-"start": 244.2,
+"start": 245.4,
 "dur": 1.57,
 "text": "For about a month.",
 "type": "E",
@@ -613,7 +613,7 @@
 },
 {
 "id": "2.14",
-"start": 245.77,
+"start": 246.97,
 "dur": 8.56,
 "text": "In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis.",
 "type": "E",
@@ -622,7 +622,7 @@
 },
 {
 "id": "2.15",
-"start": 254.33,
+"start": 255.53,
 "dur": 5.73,
 "text": "It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine.",
 "type": "S",
@@ -631,7 +631,7 @@
 },
 {
 "id": "2.16",
-"start": 260.06,
+"start": 261.26,
 "dur": 3.71,
 "text": "The best minds in the world had been stuck on it ever since.",
 "type": "S",
@@ -640,7 +640,7 @@
 },
 {
 "id": "2.17",
-"start": 263.77,
+"start": 264.97,
 "dur": 3.0,
 "text": "Not even a million-dollar prize had helped.",
 "type": "S",
@@ -649,7 +649,7 @@
 },
 {
 "id": "2.18",
-"start": 266.77,
+"start": 267.97,
 "dur": 1.84,
 "text": "The proof wasn't on paper.",
 "type": "E",
@@ -658,7 +658,7 @@
 },
 {
 "id": "2.19",
-"start": 268.61,
+"start": 269.81,
 "dur": 3.77,
 "text": "It was seventeen million lines of computer code.",
 "type": "E",
@@ -667,7 +667,7 @@
 },
 {
 "id": "2.20",
-"start": 272.38,
+"start": 273.58,
 "dur": 5.48,
 "text": "Read one line a second, day and night, and you'd be at it for more than half a year.",
 "type": "E",
@@ -676,7 +676,7 @@
 },
 {
 "id": "2.21",
-"start": 277.86,
+"start": 279.06,
 "dur": 6.21,
 "text": "A computer can check every line, so within a day, outside experts could confirm that it's right.",
 "type": "E",
@@ -685,7 +685,7 @@
 },
 {
 "id": "2.22",
-"start": 284.07,
+"start": 285.27,
 "dur": 6.25,
 "text": "Something true had come into the world, and not one person on earth fully understood it yet.",
 "type": "W",
@@ -694,7 +694,7 @@
 },
 {
 "id": "2.23",
-"start": 290.32,
+"start": 291.52,
 "dur": 2.39,
 "text": "And those strange little games?",
 "type": "E",
@@ -703,7 +703,7 @@
 },
 {
 "id": "2.24",
-"start": 292.71,
+"start": 293.91,
 "dur": 3.8,
 "text": "By December, three machines had scored over eighty.",
 "type": "E",
@@ -712,7 +712,7 @@
 },
 {
 "id": "2.25",
-"start": 296.51,
+"start": 297.71,
 "dur": 2.84,
 "text": "Our line had held for nine months.",
 "type": "E",
@@ -721,7 +721,7 @@
 },
 {
 "id": "2.26",
-"start": 299.35,
+"start": 300.55,
 "dur": 4.64,
 "text": "The machine can charm a stranger, and now it can figure out something new.",
 "type": "E",
@@ -730,7 +730,7 @@
 },
 {
 "id": "2.27",
-"start": 303.99,
+"start": 305.19,
 "dur": 1.6,
 "text": "Where does that leave you?",
 "type": "W",
@@ -739,7 +739,7 @@
 },
 {
 "id": "2.28",
-"start": 305.59,
+"start": 306.79,
 "dur": 3.79,
 "text": "Another mathematician had to ask himself that before you did.",
 "type": "E",
@@ -748,7 +748,7 @@
 },
 {
 "id": "2.29",
-"start": 309.38,
+"start": 310.58,
 "dur": 1.67,
 "text": "He keeps a list, too.",
 "type": "E",
@@ -757,7 +757,7 @@
 },
 {
 "id": "2.30",
-"start": 311.05,
+"start": 312.25,
 "dur": 3.44,
 "text": "His is full of math questions that are still open.",
 "type": "E",
@@ -766,7 +766,7 @@
 },
 {
 "id": "2.31",
-"start": 314.49,
+"start": 315.69,
 "dur": 2.52,
 "text": "When one gets answered, it gets a mark.",
 "type": "E",
@@ -775,7 +775,7 @@
 },
 {
 "id": "2.32",
-"start": 317.01,
+"start": 318.21,
 "dur": 1.18,
 "text": "Solved.",
 "type": "E",
@@ -784,7 +784,7 @@
 },
 {
 "id": "2.33",
-"start": 318.19,
+"start": 319.39,
 "dur": 5.09,
 "text": "Between August and December, machines answered more than a third of his favorites.",
 "type": "E",
@@ -793,7 +793,7 @@
 },
 {
 "id": "2.34",
-"start": 323.28,
+"start": 324.48,
 "dur": 1.8,
 "text": "One of those was personal.",
 "type": "E",
@@ -802,7 +802,7 @@
 },
 {
 "id": "2.35",
-"start": 325.08,
+"start": 326.28,
 "dur": 2.9,
 "text": "He had helped prove the first step himself.",
 "type": "E",
@@ -811,7 +811,7 @@
 },
 {
 "id": "2.36",
-"start": 327.98,
+"start": 329.18,
 "dur": 2.82,
 "text": "Then a machine proved the whole thing.",
 "type": "E",
@@ -820,7 +820,7 @@
 },
 {
 "id": "2.37",
-"start": 330.8,
+"start": 332.0,
 "dur": 4.73,
 "text": "That same day, he announced he would take down every \"solved\" mark.",
 "type": "E",
@@ -829,7 +829,7 @@
 },
 {
 "id": "2.38",
-"start": 335.53,
+"start": 336.73,
 "dur": 4.72,
 "text": "Why would a man wipe the checkmarks off his own list?",
 "type": "E",
@@ -838,7 +838,7 @@
 },
 {
 "id": "3.01",
-"start": 340.25,
+"start": 341.45,
 "dur": 1.97,
 "text": "It looks like giving up.",
 "type": "S",
@@ -847,7 +847,7 @@
 },
 {
 "id": "3.02",
-"start": 342.22,
+"start": 343.42,
 "dur": 4.25,
 "text": "And maybe you'd give up too, if it really could do everything.",
 "type": "S",
@@ -856,7 +856,7 @@
 },
 {
 "id": "3.03",
-"start": 346.47,
+"start": 347.67,
 "dur": 4.68,
 "text": "But that wasn't his reason, and you'll want to hear it before this is over.",
 "type": "E",
@@ -865,7 +865,7 @@
 },
 {
 "id": "3.04",
-"start": 351.15,
+"start": 352.35,
 "dur": 4.63,
 "text": "First, somewhere else, another machine was losing to a towel.",
 "type": "M",
@@ -874,7 +874,7 @@
 },
 {
 "id": "3.05",
-"start": 355.78,
+"start": 356.98,
 "dur": 4.03,
 "text": "This one was a robot, let into homes it had never seen.",
 "type": "M",
@@ -883,7 +883,7 @@
 },
 {
 "id": "3.06",
-"start": 359.81,
+"start": 361.01,
 "dur": 3.46,
 "text": "Put the toys away, fold the towels, make the bed.",
 "type": "M",
@@ -892,7 +892,7 @@
 },
 {
 "id": "3.07",
-"start": 363.27,
+"start": 364.47,
 "dur": 4.7,
 "text": "By its makers' own count, something went wrong almost every other time.",
 "type": "E",
@@ -901,7 +901,7 @@
 },
 {
 "id": "3.08",
-"start": 367.97,
+"start": 369.17,
 "dur": 2.3,
 "text": "And it isn't only about towels.",
 "type": "E",
@@ -910,7 +910,7 @@
 },
 {
 "id": "3.09",
-"start": 370.27,
+"start": 371.47,
 "dur": 6.77,
 "text": "At Google, the man in charge of building the machines that talk would add one small line to your page.",
 "type": "E",
@@ -919,8 +919,8 @@
 },
 {
 "id": "3.10",
-"start": 377.04,
-"dur": 9.32,
+"start": 378.24,
+"dur": 9.97,
 "text": "[CLIP A3]",
 "type": "C",
 "picture": "Clip A3 bildfüllend, Quelle Google DeepMind",
@@ -928,7 +928,7 @@
 },
 {
 "id": "3.11",
-"start": 386.36,
+"start": 388.21,
 "dur": 4.48,
 "text": "You'd expect a mind to grow up the way yours did, easy things first.",
 "type": "E",
@@ -937,7 +937,7 @@
 },
 {
 "id": "3.12",
-"start": 390.84,
+"start": 392.69,
 "dur": 2.68,
 "text": "This one is growing up backwards.",
 "type": "E",
@@ -946,7 +946,7 @@
 },
 {
 "id": "3.13",
-"start": 393.52,
+"start": 395.37,
 "dur": 4.72,
 "text": "You've made a bed half asleep, with a phone wedged against your shoulder.",
 "type": "S",
@@ -955,7 +955,7 @@
 },
 {
 "id": "3.14",
-"start": 398.24,
+"start": 400.09,
 "dur": 4.69,
 "text": "It feels like nothing, because most of the practice was done before you were born.",
 "type": "E",
@@ -964,7 +964,7 @@
 },
 {
 "id": "3.15",
-"start": 402.93,
+"start": 404.78,
 "dur": 4.72,
 "text": "Hands have been at it for millions of years, algebra for a few thousand.",
 "type": "E",
@@ -973,7 +973,7 @@
 },
 {
 "id": "3.16",
-"start": 407.65,
+"start": 409.5,
 "dur": 3.08,
 "text": "So the things you got good grades for went first.",
 "type": "E",
@@ -982,7 +982,7 @@
 },
 {
 "id": "3.17",
-"start": 410.73,
+"start": 412.58,
 "dur": 4.17,
 "text": "The things nobody ever praised you for turned out to be the hard ones.",
 "type": "E",
@@ -991,7 +991,7 @@
 },
 {
 "id": "3.18",
-"start": 414.9,
+"start": 416.75,
 "dur": 2.37,
 "text": "But the machine has no ancestors.",
 "type": "E",
@@ -1000,7 +1000,7 @@
 },
 {
 "id": "3.19",
-"start": 417.27,
+"start": 419.12,
 "dur": 4.49,
 "text": "It has to do all the practice itself, so watch it practice.",
 "type": "E",
@@ -1009,7 +1009,7 @@
 },
 {
 "id": "3.20",
-"start": 421.76,
+"start": 423.61,
 "dur": 4.59,
 "text": "It tries a proof, and right away it finds out if the proof holds.",
 "type": "E",
@@ -1018,7 +1018,7 @@
 },
 {
 "id": "3.21",
-"start": 426.35,
+"start": 428.2,
 "dur": 4.39,
 "text": "If it doesn't, it tries again, all night, without sulking.",
 "type": "E",
@@ -1027,7 +1027,7 @@
 },
 {
 "id": "3.22",
-"start": 430.74,
+"start": 432.59,
 "dur": 4.32,
 "text": "Every try gets a grade, and the grade costs next to nothing.",
 "type": "E",
@@ -1036,7 +1036,7 @@
 },
 {
 "id": "3.23",
-"start": 435.06,
+"start": 436.91,
 "dur": 2.26,
 "text": "It can practice with towels, too.",
 "type": "M",
@@ -1045,7 +1045,7 @@
 },
 {
 "id": "3.24",
-"start": 437.32,
+"start": 439.17,
 "dur": 6.04,
 "text": "But that takes a robot, a room, and somebody to crumple the towel up again after every try.",
 "type": "M",
@@ -1054,7 +1054,7 @@
 },
 {
 "id": "3.25",
-"start": 443.36,
+"start": 445.21,
 "dur": 3.29,
 "text": "Now each grade costs more than the towel.",
 "type": "E",
@@ -1063,7 +1063,7 @@
 },
 {
 "id": "3.26",
-"start": 446.65,
+"start": 448.5,
 "dur": 5.13,
 "text": "Independent testers have found a rough pattern in how the page has filled up so far.",
 "type": "E",
@@ -1072,7 +1072,7 @@
 },
 {
 "id": "3.27",
-"start": 451.78,
+"start": 453.63,
 "dur": 2.97,
 "text": "The cheaper the grade, the sooner the checkmark.",
 "type": "E",
@@ -1081,7 +1081,7 @@
 },
 {
 "id": "3.28",
-"start": 454.75,
+"start": 456.6,
 "dur": 7.03,
 "text": "Which is how you end up with machines that can take on the Riemann hypothesis and can't always be trusted with your laundry.",
 "type": "E",
@@ -1090,7 +1090,7 @@
 },
 {
 "id": "3.29",
-"start": 461.78,
+"start": 463.63,
 "dur": 3.78,
 "text": "And for some things, there's no grade at any price.",
 "type": "E",
@@ -1099,7 +1099,7 @@
 },
 {
 "id": "3.30",
-"start": 465.56,
+"start": 467.41,
 "dur": 2.13,
 "text": "You could have used one this morning.",
 "type": "S",
@@ -1108,7 +1108,7 @@
 },
 {
 "id": "3.31",
-"start": 467.69,
+"start": 469.54,
 "dur": 1.29,
 "text": "You were late.",
 "type": "S",
@@ -1117,7 +1117,7 @@
 },
 {
 "id": "3.32",
-"start": 468.98,
+"start": 470.83,
 "dur": 4.57,
 "text": "The car keys were already in your hand when your daughter started telling you something.",
 "type": "S",
@@ -1126,7 +1126,7 @@
 },
 {
 "id": "3.33",
-"start": 473.55,
+"start": 475.4,
 "dur": 3.57,
 "text": "It was about school, and it was going to be a long one.",
 "type": "S",
@@ -1135,7 +1135,7 @@
 },
 {
 "id": "3.34",
-"start": 477.12,
+"start": 478.97,
 "dur": 1.39,
 "text": "You looked at the clock.",
 "type": "S",
@@ -1144,7 +1144,7 @@
 },
 {
 "id": "3.35",
-"start": 478.51,
+"start": 480.36,
 "dur": 1.42,
 "text": "You looked at her.",
 "type": "S",
@@ -1153,7 +1153,7 @@
 },
 {
 "id": "3.36",
-"start": 479.93,
+"start": 481.78,
 "dur": 3.07,
 "text": "Maybe you stayed, and it turned out to be nothing.",
 "type": "S",
@@ -1162,7 +1162,7 @@
 },
 {
 "id": "3.37",
-"start": 483.0,
+"start": 484.85,
 "dur": 4.41,
 "text": "Maybe you left, and it was something, and you'll never hear about it.",
 "type": "S",
@@ -1171,7 +1171,7 @@
 },
 {
 "id": "3.38",
-"start": 487.41,
+"start": 489.26,
 "dur": 5.02,
 "text": "That's the line you almost forgot to write down, and it's only three words long.",
 "type": "E",
@@ -1180,7 +1180,7 @@
 },
 {
 "id": "3.39",
-"start": 492.43,
+"start": 494.28,
 "dur": 2.18,
 "text": "Decide what matters.",
 "type": "E",
@@ -1189,7 +1189,7 @@
 },
 {
 "id": "3.40",
-"start": 494.61,
+"start": 496.46,
 "dur": 4.74,
 "text": "Tonight at dinner you'll do it again, when you say the thing or let it go.",
 "type": "S",
@@ -1198,7 +1198,7 @@
 },
 {
 "id": "3.41",
-"start": 499.35,
+"start": 501.2,
 "dur": 2.68,
 "text": "You did it when the job in the other city came up.",
 "type": "E",
@@ -1207,7 +1207,7 @@
 },
 {
 "id": "3.42",
-"start": 502.03,
+"start": 503.88,
 "dur": 3.82,
 "text": "It's one line on your page, and it's most of your life.",
 "type": "E",
@@ -1216,7 +1216,7 @@
 },
 {
 "id": "3.43",
-"start": 505.85,
+"start": 507.7,
 "dur": 3.98,
 "text": "Ask a machine about your morning, and you'll get a thoughtful answer.",
 "type": "E",
@@ -1225,7 +1225,7 @@
 },
 {
 "id": "3.44",
-"start": 509.83,
+"start": 511.68,
 "dur": 6.06,
 "text": "But it's further behind on this line, because nobody can tell it how a morning like that turned out.",
 "type": "E",
@@ -1234,7 +1234,7 @@
 },
 {
 "id": "3.45",
-"start": 515.89,
+"start": 517.74,
 "dur": 2.13,
 "text": "Nobody can tell you, either.",
 "type": "E",
@@ -1243,7 +1243,7 @@
 },
 {
 "id": "3.46",
-"start": 518.02,
+"start": 519.87,
 "dur": 3.89,
 "text": "You've never once been graded for it, and you do it every day.",
 "type": "E",
@@ -1252,7 +1252,7 @@
 },
 {
 "id": "3.47",
-"start": 521.91,
+"start": 523.76,
 "dur": 3.44,
 "text": "So why do you do it?",
 "type": "S",
@@ -1261,7 +1261,7 @@
 },
 {
 "id": "4.01",
-"start": 525.35,
+"start": 527.2,
 "dur": 2.11,
 "text": "At work, the answer is easy.",
 "type": "S",
@@ -1270,7 +1270,7 @@
 },
 {
 "id": "4.02",
-"start": 527.46,
+"start": 529.31,
 "dur": 1.23,
 "text": "They pay you.",
 "type": "S",
@@ -1279,7 +1279,7 @@
 },
 {
 "id": "4.03",
-"start": 528.69,
+"start": 530.54,
 "dur": 6.07,
 "text": "But on Monday at nine, you open your laptop, and half of today's list is already checked off.",
 "type": "M",
@@ -1288,7 +1288,7 @@
 },
 {
 "id": "4.04",
-"start": 534.76,
+"start": 536.61,
 "dur": 1.73,
 "text": "It's good work, too.",
 "type": "M",
@@ -1297,7 +1297,7 @@
 },
 {
 "id": "4.05",
-"start": 536.49,
+"start": 538.34,
 "dur": 3.54,
 "text": "You sit there with your coffee, wondering what you're for.",
 "type": "S",
@@ -1306,7 +1306,7 @@
 },
 {
 "id": "4.06",
-"start": 540.03,
+"start": 541.88,
 "dur": 5.53,
 "text": "The best machine used to match a professional on one in forty real freelance projects.",
 "type": "E",
@@ -1315,7 +1315,7 @@
 },
 {
 "id": "4.07",
-"start": 545.56,
+"start": 547.41,
 "dur": 2.25,
 "text": "Now it's just over half.",
 "type": "E",
@@ -1324,7 +1324,7 @@
 },
 {
 "id": "4.08",
-"start": 547.81,
+"start": 549.66,
 "dur": 2.25,
 "text": "That took a little more than a year.",
 "type": "E",
@@ -1333,7 +1333,7 @@
 },
 {
 "id": "4.09",
-"start": 550.06,
+"start": 551.91,
 "dur": 2.53,
 "text": "Look at which half of your list is done, though.",
 "type": "M",
@@ -1342,7 +1342,7 @@
 },
 {
 "id": "4.10",
-"start": 552.59,
+"start": 554.44,
 "dur": 2.28,
 "text": "The cheap grades went first here, too.",
 "type": "E",
@@ -1351,7 +1351,7 @@
 },
 {
 "id": "4.11",
-"start": 554.87,
+"start": 556.72,
 "dur": 2.77,
 "text": "It's everything somebody could check by lunch.",
 "type": "E",
@@ -1360,7 +1360,7 @@
 },
 {
 "id": "4.12",
-"start": 557.64,
+"start": 559.49,
 "dur": 5.87,
 "text": "What's still open are the decisions where you find out next year if you were right, or never.",
 "type": "E",
@@ -1369,7 +1369,7 @@
 },
 {
 "id": "4.13",
-"start": 563.51,
+"start": 565.36,
 "dur": 3.63,
 "text": "But take a closer look at one of those finished tasks.",
 "type": "M",
@@ -1378,7 +1378,7 @@
 },
 {
 "id": "4.14",
-"start": 567.14,
+"start": 568.99,
 "dur": 5.58,
 "text": "Give the best machine a lawyer's assignment, and it gets almost every detail right.",
 "type": "E",
@@ -1387,7 +1387,7 @@
 },
 {
 "id": "4.15",
-"start": 572.72,
+"start": 574.57,
 "dur": 3.36,
 "text": "But only one in five comes back with nothing wrong.",
 "type": "E",
@@ -1396,7 +1396,7 @@
 },
 {
 "id": "4.16",
-"start": 576.08,
+"start": 577.93,
 "dur": 3.19,
 "text": "Now you're holding a contract that's nearly perfect.",
 "type": "E",
@@ -1405,7 +1405,7 @@
 },
 {
 "id": "4.17",
-"start": 579.27,
+"start": 581.12,
 "dur": 1.17,
 "text": "Do you sign?",
 "type": "E",
@@ -1414,7 +1414,7 @@
 },
 {
 "id": "4.18",
-"start": 580.44,
+"start": 582.29,
 "dur": 3.57,
 "text": "You can't be sure, and you have to decide.",
 "type": "S",
@@ -1423,7 +1423,7 @@
 },
 {
 "id": "4.19",
-"start": 584.01,
+"start": 585.86,
 "dur": 5.27,
 "text": "You've got the car keys in your hand again, only this time you get paid for it.",
 "type": "S",
@@ -1432,7 +1432,7 @@
 },
 {
 "id": "4.20",
-"start": 589.28,
+"start": 591.13,
 "dur": 2.6,
 "text": "Here's a contract that's easier to sign.",
 "type": "E",
@@ -1441,7 +1441,7 @@
 },
 {
 "id": "4.21",
-"start": 591.88,
+"start": 593.73,
 "dur": 4.31,
 "text": "It says superintelligence has to leave everybody better off.",
 "type": "E",
@@ -1450,7 +1450,7 @@
 },
 {
 "id": "4.22",
-"start": 596.19,
+"start": 598.04,
 "dur": 2.34,
 "text": "This channel signed it on day one.",
 "type": "E",
@@ -1459,7 +1459,7 @@
 },
 {
 "id": "4.23",
-"start": 598.53,
+"start": 600.38,
 "dur": 3.11,
 "text": "Will you subscribe, and put your name next to ours?",
 "type": "E",
@@ -1468,7 +1468,7 @@
 },
 {
 "id": "4.24",
-"start": 601.64,
+"start": 603.49,
 "dur": 2.52,
 "text": "Want to learn how films like this are made?",
 "type": "M",
@@ -1477,7 +1477,7 @@
 },
 {
 "id": "4.25",
-"start": 604.16,
+"start": 606.01,
 "dur": 1.93,
 "text": "I will share my knowledge soon.",
 "type": "M",
@@ -1486,7 +1486,7 @@
 },
 {
 "id": "4.26",
-"start": 606.09,
+"start": 607.94,
 "dur": 2.64,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",
@@ -1495,7 +1495,7 @@
 },
 {
 "id": "4.27",
-"start": 608.73,
+"start": 610.58,
 "dur": 5.73,
 "text": "The trouble at the office is, one person can sign what a whole floor used to write.",
 "type": "S",
@@ -1504,7 +1504,7 @@
 },
 {
 "id": "4.28",
-"start": 614.46,
+"start": 616.31,
 "dur": 3.23,
 "text": "If you work on that floor, you've already done the math.",
 "type": "S",
@@ -1513,7 +1513,7 @@
 },
 {
 "id": "4.29",
-"start": 617.69,
+"start": 619.54,
 "dur": 3.35,
 "text": "How many people that will hit, nobody knows yet.",
 "type": "E",
@@ -1522,7 +1522,7 @@
 },
 {
 "id": "4.30",
-"start": 621.04,
+"start": 622.89,
 "dur": 4.32,
 "text": "But before anybody empties that floor, somebody had better ask.",
 "type": "S",
@@ -1531,7 +1531,7 @@
 },
 {
 "id": "4.31",
-"start": 625.36,
+"start": 627.21,
 "dur": 2.58,
 "text": "Who says the work is really done?",
 "type": "E",
@@ -1540,7 +1540,7 @@
 },
 {
 "id": "4.32",
-"start": 627.94,
+"start": 629.79,
 "dur": 5.35,
 "text": "About ten years ago, a machine learned to play a video game, a boat race.",
 "type": "E",
@@ -1549,7 +1549,7 @@
 },
 {
 "id": "4.33",
-"start": 633.29,
+"start": 635.14,
 "dur": 4.84,
 "text": "It got points for hitting targets along the course, and none for finishing.",
 "type": "E",
@@ -1558,7 +1558,7 @@
 },
 {
 "id": "4.34",
-"start": 638.13,
+"start": 639.98,
 "dur": 5.16,
 "text": "So it found a lagoon and drove in circles, picking up points forever.",
 "type": "E",
@@ -1567,7 +1567,7 @@
 },
 {
 "id": "4.35",
-"start": 643.29,
+"start": 645.14,
 "dur": 7.92,
 "text": "It caught fire, rammed the other boats, went the wrong way, and still scored about twenty percent higher than human players.",
 "type": "E",
@@ -1576,7 +1576,7 @@
 },
 {
 "id": "4.36",
-"start": 651.21,
+"start": 653.06,
 "dur": 2.44,
 "text": "On paper, it was winning.",
 "type": "E",
@@ -1585,7 +1585,7 @@
 },
 {
 "id": "4.37",
-"start": 653.65,
+"start": 655.5,
 "dur": 5.57,
 "text": "If you're going to lose sleep over these machines, don't picture one that wakes up and hates you.",
 "type": "E",
@@ -1594,7 +1594,7 @@
 },
 {
 "id": "4.38",
-"start": 659.22,
+"start": 661.07,
 "dur": 4.63,
 "text": "Picture that boat, working the night shift at your hospital.",
 "type": "W",
@@ -1603,7 +1603,7 @@
 },
 {
 "id": "5.01",
-"start": 663.85,
+"start": 665.7,
 "dur": 6.23,
 "text": "How do you tell a machine that's good from one that's only winning on paper?",
 "type": "E",
@@ -1612,7 +1612,7 @@
 },
 {
 "id": "5.02",
-"start": 670.08,
+"start": 671.93,
 "dur": 5.64,
 "text": "In Sweden, a doctor named Kristina Lång set out to answer that for breast scans.",
 "type": "S",
@@ -1621,7 +1621,7 @@
 },
 {
 "id": "5.03",
-"start": 675.72,
+"start": 677.57,
 "dur": 4.31,
 "text": "A lottery split more than a hundred thousand women into two groups.",
 "type": "E",
@@ -1630,7 +1630,7 @@
 },
 {
 "id": "5.04",
-"start": 680.03,
+"start": 681.88,
 "dur": 5.53,
 "text": "One group's scans were read with the help of artificial intelligence, the other's without.",
 "type": "E",
@@ -1639,7 +1639,7 @@
 },
 {
 "id": "5.05",
-"start": 685.56,
+"start": 687.41,
 "dur": 2.02,
 "text": "The first numbers were strong.",
 "type": "E",
@@ -1648,7 +1648,7 @@
 },
 {
 "id": "5.06",
-"start": 687.58,
+"start": 689.43,
 "dur": 5.81,
 "text": "With the machine, doctors found more cancers, and they had forty-four percent less to read.",
 "type": "E",
@@ -1657,7 +1657,7 @@
 },
 {
 "id": "5.07",
-"start": 693.39,
+"start": 695.24,
 "dur": 3.13,
 "text": "Most of us would have handed out the checkmark right there.",
 "type": "E",
@@ -1666,7 +1666,7 @@
 },
 {
 "id": "5.08",
-"start": 696.52,
+"start": 698.37,
 "dur": 3.3,
 "text": "She called those numbers \"not enough on their own.\"",
 "type": "E",
@@ -1675,7 +1675,7 @@
 },
 {
 "id": "5.09",
-"start": 699.82,
+"start": 701.67,
 "dur": 2.43,
 "text": "They couldn't answer one question.",
 "type": "E",
@@ -1684,7 +1684,7 @@
 },
 {
 "id": "5.10",
-"start": 702.25,
+"start": 704.1,
 "dur": 3.98,
 "text": "Was there a woman who'd been told she was fine, and wasn't?",
 "type": "S",
@@ -1693,7 +1693,7 @@
 },
 {
 "id": "5.11",
-"start": 706.23,
+"start": 708.08,
 "dur": 2.43,
 "text": "You only find that out by waiting.",
 "type": "S",
@@ -1702,7 +1702,7 @@
 },
 {
 "id": "5.12",
-"start": 708.66,
+"start": 710.51,
 "dur": 5.54,
 "text": "So she waited, until every one of those women had been followed for two years.",
 "type": "E",
@@ -1711,7 +1711,7 @@
 },
 {
 "id": "5.13",
-"start": 714.2,
+"start": 716.05,
 "dur": 1.97,
 "text": "Then she had her answer.",
 "type": "E",
@@ -1720,7 +1720,7 @@
 },
 {
 "id": "5.14",
-"start": 716.17,
+"start": 718.02,
 "dur": 4.89,
 "text": "The doctors with the machine hadn't missed any more cancers than the doctors without it.",
 "type": "E",
@@ -1729,7 +1729,7 @@
 },
 {
 "id": "5.15",
-"start": 721.06,
+"start": 722.91,
 "dur": 2.21,
 "text": "That's a checkmark you could show your mother.",
 "type": "S",
@@ -1738,7 +1738,7 @@
 },
 {
 "id": "5.16",
-"start": 723.27,
+"start": 725.12,
 "dur": 4.47,
 "text": "It's one kind of scan, in one country, and it took years.",
 "type": "E",
@@ -1747,7 +1747,7 @@
 },
 {
 "id": "5.17",
-"start": 727.74,
+"start": 729.59,
 "dur": 2.26,
 "text": "And if nobody goes to that trouble?",
 "type": "S",
@@ -1756,7 +1756,7 @@
 },
 {
 "id": "5.18",
-"start": 730.0,
+"start": 731.85,
 "dur": 1.72,
 "text": "You know the answer from school.",
 "type": "S",
@@ -1765,7 +1765,7 @@
 },
 {
 "id": "5.19",
-"start": 731.72,
+"start": 733.57,
 "dur": 3.11,
 "text": "When a blank gets zero points, you guess.",
 "type": "E",
@@ -1774,7 +1774,7 @@
 },
 {
 "id": "5.20",
-"start": 734.83,
+"start": 736.68,
 "dur": 4.76,
 "text": "Give a machine zero points for \"I don't know,\" and it learns to guess too.",
 "type": "E",
@@ -1783,7 +1783,7 @@
 },
 {
 "id": "5.21",
-"start": 739.59,
+"start": 741.44,
 "dur": 2.5,
 "text": "That's part of why it makes things up.",
 "type": "E",
@@ -1792,7 +1792,7 @@
 },
 {
 "id": "5.22",
-"start": 742.09,
+"start": 743.94,
 "dur": 6.61,
 "text": "Years from now, your mother's scan results are on the kitchen table, and you ask the machine about a shadow.",
 "type": "S",
@@ -1801,7 +1801,7 @@
 },
 {
 "id": "5.23",
-"start": 748.7,
+"start": 750.55,
 "dur": 5.26,
 "text": "The old ones would probably have sounded certain, with some small print at the bottom.",
 "type": "E",
@@ -1810,7 +1810,7 @@
 },
 {
 "id": "5.24",
-"start": 753.96,
+"start": 755.81,
 "dur": 4.27,
 "text": "This one says, \"Most of this is normal, and I'm sure of that.",
 "type": "E",
@@ -1819,7 +1819,7 @@
 },
 {
 "id": "5.25",
-"start": 758.23,
+"start": 760.08,
 "dur": 2.01,
 "text": "The shadow, I don't know.",
 "type": "E",
@@ -1828,7 +1828,7 @@
 },
 {
 "id": "5.26",
-"start": 760.24,
+"start": 762.09,
 "dur": 2.1,
 "text": "Ask her doctor about that one.\"",
 "type": "E",
@@ -1837,7 +1837,7 @@
 },
 {
 "id": "5.27",
-"start": 762.34,
+"start": 764.19,
 "dur": 3.9,
 "text": "It told you what it doesn't know, so you can believe the rest.",
 "type": "S",
@@ -1846,7 +1846,7 @@
 },
 {
 "id": "5.28",
-"start": 766.24,
+"start": 768.09,
 "dur": 3.74,
 "text": "Years ago, somebody gave it a point for \"I don't know.\"",
 "type": "E",
@@ -1855,7 +1855,7 @@
 },
 {
 "id": "5.29",
-"start": 769.98,
+"start": 771.83,
 "dur": 1.97,
 "text": "Who's giving out the points today?",
 "type": "E",
@@ -1864,7 +1864,7 @@
 },
 {
 "id": "5.30",
-"start": 771.95,
+"start": 773.8,
 "dur": 3.03,
 "text": "Often, it's the companies building the machines.",
 "type": "E",
@@ -1873,7 +1873,7 @@
 },
 {
 "id": "5.31",
-"start": 774.98,
+"start": 776.83,
 "dur": 6.48,
 "text": "They write the graded exercises themselves, or they buy them, sometimes for two thousand dollars apiece.",
 "type": "E",
@@ -1882,7 +1882,7 @@
 },
 {
 "id": "5.32",
-"start": 781.46,
+"start": 783.31,
 "dur": 2.53,
 "text": "You did your homework for free.",
 "type": "S",
@@ -1891,7 +1891,7 @@
 },
 {
 "id": "5.33",
-"start": 783.99,
+"start": 785.84,
 "dur": 4.45,
 "text": "They're in a race, and in a race you grade what's quick to grade.",
 "type": "E",
@@ -1900,7 +1900,7 @@
 },
 {
 "id": "5.34",
-"start": 788.44,
+"start": 790.29,
 "dur": 1.95,
 "text": "You don't wait two years.",
 "type": "E",
@@ -1909,7 +1909,7 @@
 },
 {
 "id": "5.35",
-"start": 790.39,
+"start": 792.24,
 "dur": 5.42,
 "text": "This winter, while you're at work, somebody is deciding what the machine gets points for.",
 "type": "S",
@@ -1918,7 +1918,7 @@
 },
 {
 "id": "5.36",
-"start": 795.81,
+"start": 797.66,
 "dur": 1.78,
 "text": "It doesn't have to be a lab.",
 "type": "E",
@@ -1927,7 +1927,7 @@
 },
 {
 "id": "5.37",
-"start": 797.59,
+"start": 799.44,
 "dur": 2.85,
 "text": "Nurses know what a safe night shift looks like.",
 "type": "S",
@@ -1936,7 +1936,7 @@
 },
 {
 "id": "5.38",
-"start": 800.44,
+"start": 802.29,
 "dur": 3.36,
 "text": "Teachers can tell when a child is only repeating.",
 "type": "S",
@@ -1945,7 +1945,7 @@
 },
 {
 "id": "5.39",
-"start": 803.8,
+"start": 805.65,
 "dur": 5.01,
 "text": "Once that's a test, no hospital or school has to take anybody's word for it.",
 "type": "E",
@@ -1954,7 +1954,7 @@
 },
 {
 "id": "5.40",
-"start": 808.81,
+"start": 810.66,
 "dur": 1.83,
 "text": "You don't have to, either.",
 "type": "S",
@@ -1963,7 +1963,7 @@
 },
 {
 "id": "5.41",
-"start": 810.64,
+"start": 812.49,
 "dur": 3.5,
 "text": "Back at your kitchen table, you're the one giving the test.",
 "type": "M",
@@ -1972,7 +1972,7 @@
 },
 {
 "id": "5.42",
-"start": 814.14,
+"start": 815.99,
 "dur": 4.27,
 "text": "Take ten cases you've already solved at work, and leave out the names.",
 "type": "E",
@@ -1981,7 +1981,7 @@
 },
 {
 "id": "5.43",
-"start": 818.41,
+"start": 820.26,
 "dur": 3.5,
 "text": "Give them to the machine without your answers, and compare.",
 "type": "E",
@@ -1990,7 +1990,7 @@
 },
 {
 "id": "5.44",
-"start": 821.91,
+"start": 823.76,
 "dur": 3.51,
 "text": "By bedtime, you'll know where it slips in your line of work.",
 "type": "E",
@@ -1999,7 +1999,7 @@
 },
 {
 "id": "5.45",
-"start": 825.42,
+"start": 827.27,
 "dur": 2.42,
 "text": "Not even its builders know that.",
 "type": "E",
@@ -2008,7 +2008,7 @@
 },
 {
 "id": "5.46",
-"start": 827.84,
+"start": 829.69,
 "dur": 4.5,
 "text": "But aren't you training your own replacement?",
 "type": "S",
@@ -2017,7 +2017,7 @@
 },
 {
 "id": "6.01",
-"start": 832.34,
+"start": 834.19,
 "dur": 1.95,
 "text": "Not with ten cases.",
 "type": "E",
@@ -2026,7 +2026,7 @@
 },
 {
 "id": "6.02",
-"start": 834.29,
+"start": 836.14,
 "dur": 3.37,
 "text": "You'll be wiser in the morning, and the machine won't.",
 "type": "S",
@@ -2035,7 +2035,7 @@
 },
 {
 "id": "6.03",
-"start": 837.66,
+"start": 839.51,
 "dur": 4.26,
 "text": "If your whole trade writes a test, then partly, yes.",
 "type": "E",
@@ -2044,7 +2044,7 @@
 },
 {
 "id": "6.04",
-"start": 841.92,
+"start": 843.77,
 "dur": 3.31,
 "text": "But those checkmarks are coming with you or without you.",
 "type": "E",
@@ -2053,7 +2053,7 @@
 },
 {
 "id": "6.05",
-"start": 845.23,
+"start": 847.08,
 "dur": 2.25,
 "text": "With you, it learns the night shift.",
 "type": "E",
@@ -2062,7 +2062,7 @@
 },
 {
 "id": "6.06",
-"start": 847.48,
+"start": 849.33,
 "dur": 3.11,
 "text": "Without you, it learns to drive in circles.",
 "type": "E",
@@ -2071,7 +2071,7 @@
 },
 {
 "id": "6.07",
-"start": 850.59,
+"start": 852.44,
 "dur": 2.3,
 "text": "When will the whole page be full?",
 "type": "W",
@@ -2080,7 +2080,7 @@
 },
 {
 "id": "6.08",
-"start": 852.89,
+"start": 854.74,
 "dur": 2.69,
 "text": "For some lines, there isn't even a test yet.",
 "type": "E",
@@ -2089,7 +2089,7 @@
 },
 {
 "id": "6.09",
-"start": 855.58,
+"start": 857.43,
 "dur": 5.86,
 "text": "The man who wants it to book a restaurant doubts there'll ever be one test for the whole page.",
 "type": "E",
@@ -2098,8 +2098,8 @@
 },
 {
 "id": "6.10",
-"start": 861.44,
-"dur": 4.96,
+"start": 863.29,
+"dur": 4.15,
 "text": "[CLIP C3]",
 "type": "C",
 "picture": "Clip C3 bildfüllend, Quelle Google DeepMind",
@@ -2107,7 +2107,7 @@
 },
 {
 "id": "6.11",
-"start": 866.4,
+"start": 867.44,
 "dur": 5.95,
 "text": "One of the men who started that same lab says it's probably only a few short years away.",
 "type": "E",
@@ -2116,7 +2116,7 @@
 },
 {
 "id": "6.12",
-"start": 872.35,
+"start": 873.39,
 "dur": 4.38,
 "text": "In the same essay, he admits that nobody in the world knows for sure.",
 "type": "E",
@@ -2125,7 +2125,7 @@
 },
 {
 "id": "6.13",
-"start": 876.73,
+"start": 877.77,
 "dur": 3.01,
 "text": "So anybody who gives you a date is guessing.",
 "type": "E",
@@ -2134,7 +2134,7 @@
 },
 {
 "id": "6.14",
-"start": 879.74,
+"start": 880.78,
 "dur": 4.21,
 "text": "The honest answer is \"I don't know,\" and that deserves a point.",
 "type": "E",
@@ -2143,7 +2143,7 @@
 },
 {
 "id": "6.15",
-"start": 883.95,
+"start": 884.99,
 "dur": 5.73,
 "text": "So when somebody tells you artificial general intelligence has arrived, you'll know what to ask.",
 "type": "E",
@@ -2152,7 +2152,7 @@
 },
 {
 "id": "6.16",
-"start": 889.68,
+"start": 890.72,
 "dur": 2.35,
 "text": "Which line, and who checked it?",
 "type": "E",
@@ -2161,7 +2161,7 @@
 },
 {
 "id": "6.17",
-"start": 892.03,
+"start": 893.07,
 "dur": 3.39,
 "text": "That still doesn't explain a man with an empty list.",
 "type": "E",
@@ -2170,7 +2170,7 @@
 },
 {
 "id": "6.18",
-"start": 895.42,
+"start": 896.46,
 "dur": 2.03,
 "text": "Or you, looking at the clock.",
 "type": "S",
@@ -2179,7 +2179,7 @@
 },
 {
 "id": "6.19",
-"start": 897.45,
+"start": 898.49,
 "dur": 1.66,
 "text": "We'll get to both.",
 "type": "E",
@@ -2188,7 +2188,7 @@
 },
 {
 "id": "6.20",
-"start": 899.11,
+"start": 900.15,
 "dur": 2.36,
 "text": "But a full page isn't the end of it.",
 "type": "W",
@@ -2197,7 +2197,7 @@
 },
 {
 "id": "6.21",
-"start": 901.47,
+"start": 902.51,
 "dur": 3.62,
 "text": "A machine that goes past everything on it has a name, too.",
 "type": "E",
@@ -2206,7 +2206,7 @@
 },
 {
 "id": "6.22",
-"start": 905.09,
+"start": 906.13,
 "dur": 1.84,
 "text": "Superintelligence.",
 "type": "W",
@@ -2215,7 +2215,7 @@
 },
 {
 "id": "6.23",
-"start": 906.93,
+"start": 907.97,
 "dur": 5.01,
 "text": "And the line this channel cares about most is whether it does right by everybody.",
 "type": "E",
@@ -2224,7 +2224,7 @@
 },
 {
 "id": "6.24",
-"start": 911.94,
+"start": 912.98,
 "dur": 1.48,
 "text": "Will you help us check it?",
 "type": "S",
@@ -2233,7 +2233,7 @@
 },
 {
 "id": "6.25",
-"start": 913.42,
+"start": 914.46,
 "dur": 1.15,
 "text": "Subscribe.",
 "type": "E",
@@ -2242,7 +2242,7 @@
 },
 {
 "id": "6.26",
-"start": 914.57,
+"start": 915.61,
 "dur": 2.4,
 "text": "Want to learn how films like this are made?",
 "type": "M",
@@ -2251,7 +2251,7 @@
 },
 {
 "id": "6.27",
-"start": 916.97,
+"start": 918.01,
 "dur": 1.83,
 "text": "I will share my knowledge soon.",
 "type": "M",
@@ -2260,7 +2260,7 @@
 },
 {
 "id": "6.28",
-"start": 918.8,
+"start": 919.84,
 "dur": 2.67,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",
@@ -2269,7 +2269,7 @@
 },
 {
 "id": "6.29",
-"start": 921.47,
+"start": 922.51,
 "dur": 2.76,
 "text": "And the man who wiped his own list clean?",
 "type": "E",
@@ -2278,7 +2278,7 @@
 },
 {
 "id": "6.30",
-"start": 924.23,
+"start": 925.27,
 "dur": 2.59,
 "text": "There was nothing wrong with his checkmarks.",
 "type": "E",
@@ -2287,7 +2287,7 @@
 },
 {
 "id": "6.31",
-"start": 926.82,
+"start": 927.86,
 "dur": 7.32,
 "text": "But he said they gave the wrong impression, as if a question stopped being worth anything once somebody posted a proof.",
 "type": "E",
@@ -2296,7 +2296,7 @@
 },
 {
 "id": "6.32",
-"start": 934.14,
+"start": 935.18,
 "dur": 2.86,
 "text": "He wanted people to go on wondering.",
 "type": "S",
@@ -2305,7 +2305,7 @@
 },
 {
 "id": "6.33",
-"start": 937.0,
+"start": 938.04,
 "dur": 2.12,
 "text": "Your page works the same way.",
 "type": "E",
@@ -2314,7 +2314,7 @@
 },
 {
 "id": "6.34",
-"start": 939.12,
+"start": 940.16,
 "dur": 3.78,
 "text": "It will go on filling up, one checkmark at a time.",
 "type": "E",
@@ -2323,7 +2323,7 @@
 },
 {
 "id": "6.35",
-"start": 942.9,
+"start": 943.94,
 "dur": 5.91,
 "text": "Someday there may even be one next to something you love, like singing a child to sleep.",
 "type": "S",
@@ -2332,7 +2332,7 @@
 },
 {
 "id": "6.36",
-"start": 948.81,
+"start": 949.85,
 "dur": 3.06,
 "text": "All it says is that a machine can do it too.",
 "type": "E",
@@ -2341,7 +2341,7 @@
 },
 {
 "id": "6.37",
-"start": 951.87,
+"start": 952.91,
 "dur": 2.12,
 "text": "It doesn't say you have to stop.",
 "type": "S",
@@ -2350,7 +2350,7 @@
 },
 {
 "id": "6.38",
-"start": 953.99,
+"start": 955.03,
 "dur": 2.67,
 "text": "And nobody needs a grade to start.",
 "type": "E",
@@ -2359,7 +2359,7 @@
 },
 {
 "id": "6.39",
-"start": 956.66,
+"start": 957.7,
 "dur": 6.8,
 "text": "Bernhard Riemann wrote down his famous hunch in eighteen fifty-nine, and he never found out if he was right.",
 "type": "S",
@@ -2368,7 +2368,7 @@
 },
 {
 "id": "6.40",
-"start": 963.46,
+"start": 964.5,
 "dur": 2.45,
 "text": "His grade came in November.",
 "type": "E",
@@ -2377,7 +2377,7 @@
 },
 {
 "id": "6.41",
-"start": 965.91,
+"start": 966.95,
 "dur": 3.17,
 "text": "Yours, for this morning, isn't coming at all.",
 "type": "S",
@@ -2386,7 +2386,7 @@
 },
 {
 "id": "6.42",
-"start": 969.08,
+"start": 970.12,
 "dur": 1.73,
 "text": "So why do you do it?",
 "type": "S",
@@ -2395,7 +2395,7 @@
 },
 {
 "id": "6.43",
-"start": 970.81,
+"start": 971.85,
 "dur": 2.33,
 "text": "Because you were never after a grade.",
 "type": "E",
@@ -2404,7 +2404,7 @@
 },
 {
 "id": "6.44",
-"start": 973.14,
+"start": 974.18,
 "dur": 4.65,
 "text": "The machine gets good wherever somebody hands out points, at least so far.",
 "type": "E",
@@ -2413,7 +2413,7 @@
 },
 {
 "id": "6.45",
-"start": 977.79,
+"start": 978.83,
 "dur": 4.12,
 "text": "On Monday, you'll want to get it right because somebody is counting on you.",
 "type": "S",
@@ -2422,7 +2422,7 @@
 },
 {
 "id": "6.46",
-"start": 981.91,
+"start": 982.95,
 "dur": 3.8,
 "text": "This morning, you wanted to get it right because she's your daughter.",
 "type": "S",
@@ -2431,7 +2431,7 @@
 },
 {
 "id": "6.47",
-"start": 985.71,
+"start": 986.75,
 "dur": 2.09,
 "text": "What do you have that it doesn't?",
 "type": "W",
@@ -2440,7 +2440,7 @@
 },
 {
 "id": "6.48",
-"start": 987.8,
+"start": 988.84,
 "dur": 2.88,
 "text": "You filled a whole page trying to find out.",
 "type": "W",
@@ -2449,7 +2449,7 @@
 },
 {
 "id": "6.49",
-"start": 990.68,
+"start": 991.72,
 "dur": 3.84,
 "text": "She was standing right in front of you this morning, before nine.",
 "type": "W",
@@ -2458,7 +2458,7 @@
 },
 {
 "id": "6.50",
-"start": 994.52,
+"start": 995.56,
 "dur": 4.18,
 "text": "Tomorrow the keys will be in your hand again, and she'll have another story.",
 "type": "S",
@@ -2467,7 +2467,7 @@
 },
 {
 "id": "6.51",
-"start": 998.7,
+"start": 999.74,
 "dur": 1.36,
 "text": "You'll look at the clock.",
 "type": "S",
@@ -2476,7 +2476,7 @@
 },
 {
 "id": "6.52",
-"start": 1000.06,
+"start": 1001.1,
 "dur": 1.74,
 "text": "You'll look at her.",
 "type": "S",
