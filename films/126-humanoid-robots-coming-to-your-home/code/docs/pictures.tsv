@@ -1,0 +1,338 @@
+H.01	S	Badezimmer am Morgen im Anschnitt: ein mattheller Roboter mitten in der Bewegung, der Arm bleibt abrupt stehen, ein Wassertropfen an der Bürste zittert weiter	N*
+H.02	E	Häuserzeile im Querschnitt wie ein Puppenhaus, in drei Wohnungen geht nacheinander ein putzender Umriss an die Arbeit	N
+H.03	M	Türklingel groß, ein Greiffinger drückt sie, Ring läuft als Schallwelle nach außen; Kalenderblatt SATURDAY klappt	N
+H.04	E	Dieselbe Wohnung im Schnitt, Lauf A: Socken, Kissen, Geschirr springen an ihren Platz, Beschriftung FOR A HUMAN	N
+H.05	E	Lauf B: alles rutscht zurück in Unordnung, das Bett bleibt zerwühlt, FOR A ROBOT	B
+H.06	M	Kamera gleitet durch den Schnitt: Pillendose auf der Ablage, dann am Ende des Flurs eine angelehnte Kinderzimmertür mit Lichtspalt	N
+H.07	E	Vier kleine Augen-Symbole über Bett, Pillen, Tür, Bad schließen sich nacheinander	B
+H.08	E	Der Roboter als Umriss, innen leer und dunkel; ein Klopfzeichen klingt hohl	N
+H.09	S	Zurück ins Bad: der Arm hängt in der Luft, nur Staub im Licht bewegt sich	N
+H.10	S	Deine Hand im gelben Ärmel winkt im Spiegel zurück	B
+H.11	E	Suchender Blick als Lichtkegel fährt am Roboter hinab bis zur Ferse, kein Kabel	B
+H.12	E	Körperplan des Roboters, alle Gelenke leuchten ruhig cyan: OK · OK · OK	N
+H.13	E	Im Brustkorb erlischt ein kleines bernsteinfarbenes Licht (erstes Mal, das Gesetz des Films)	N*
+H.14	E	Vom erloschenen Licht läuft ein Faden durch die Hauswand über die Stadt in ein fensterloses Zimmer: Brille und Handschuhe auf einem Tisch, Hitzeflimmern, OVERHEATED	N
+H.15	E	Zwei Menschenhände in Bernstein und zwei Roboterhände in Cyan, spiegelgleich, ein Faden dazwischen	N
+H.16	E	In der Brille spiegelt sich das zerwühlte Bett	N
+H.17	E	Die Pillendose im selben Glas	B
+H.18	E	Der Lichtspalt der Kinderzimmertür im selben Glas, länger gehalten	B
+H.19	E	Kartenausschnitt San Francisco, ein Punkt, Zettel A CUSTOMER'S REPORT mit Quelle	N
+H.20	W	Leitbild (Thumbnail A): riesiger Roboter als Lichtform vor deiner offenen Haustür, du winzig im gelben Mantel; 2027	N*
+H.21	W	Kamera fährt auf die Brust zu, dort zeichnet sich eine kleine Haustür ab, geschlossen, Licht unter dem Spalt	N*
+H.22	E	Mikrofon wird dem Roboter hingehalten, Pegellinie steht auf null und wartet	N
+H.23	C	Clip C5 bildfüllend, Bauchbinde: NEO'S REMOTE OPERATOR · with Joanna Stern · The Wall Street Journal, 2025; Untertitel	C
+1.01	E	Namensschild TURING schwebt vor dem Roboter und findet dort keinen Halt	N
+1.02	E	Das Schild wandert den Faden entlang und heftet sich an die Bernsteinfigur im Nebenraum	B
+1.03	E	Leere Sprechblase mit Fragezeichen bläst sich auf und fällt zusammen	N
+1.04	E	Wort HOME ROBOT als Schild, dahinter schiebt sich eine Spülmaschine mit Glanzstern	N
+1.05	E	Datenblatt der Maschine rollt ab: WASHES · FOLDS · SCRUBS, Haken	B
+1.06	E	Zwei Kurven eines Pulsschlags: DISHWASHER bleibt flach, CUSTOMER schlägt einmal aus	N
+1.07	S	Bad, anderer Tag, Schattenspiel an der Fliesenwand: Greifhand nähert sich dem Becken	N
+1.08	E	Uhrzeiger kriecht, Fliesenreihe wird Fliese für Fliese hell	N
+1.09	M	Bürste in Nahaufnahme schrubbt, der Kopf löst sich, fällt, dreht sich aus; Zähler 1	N
+1.10	M	Greifer steckt den Kopf zurück, etwas schief	B
+1.11	M	Schrubben, Kopf fällt erneut; Zähler 2	B
+1.12	M	Zurückstecken, gleiche Geste, kürzer	B
+1.13	M	Kopf fällt zum dritten Mal, rollt bis an den Bildrand; Zähler 3	B
+1.14	M	Greifer holt ihn vom Rand zurück und steckt ihn auf	B
+1.15	E	Zeigerinstrument ANNOYANCE, der Zeiger zuckt und bleibt unten	N
+1.16	S	Küche im Abendlicht, langsamer Wischbogen auf der Platte; in Serifenschrift “fond gratitude”, Quelle klein	N
+1.17	E	Spülmaschine, ein Herzsymbol prallt von der Tür ab	B
+1.18	E	Aus Bürste, schiefem Kopf und drei Zählstrichen formt sich eine kleine gebeugte Figur	N
+1.19	E	Im Inneren der Figur glüht Bernstein auf	B*
+1.20	E	Grundriss der Wohnung mit Fußspuren: der Roboter hat Spuren, der Mensch keine einzige	N
+1.21	E	Satz als Schriftzeile, Jahreszahlen laufen rückwärts, die Zeile zerfällt in lose Buchstaben	N
+1.22	E	Ein Bernsteinpunkt, daneben gehen weitere an	N
+1.23	E	Zwei Roboter, zwei Fäden, zwei Menschen am Pult: 2 ROBOTS · 2 PEOPLE STEERING	N
+1.24	E	Kleiner Transporter fährt ins Bild, DRIVER	N
+1.25	E	Figur an deiner Tür mit Kiste, HELPER	B
+1.26	E	Handy mit Nachrichten, tippende Hand, TEXTS	B
+1.27	E	Waschtrommel dreht sich, Socken kreisen, LAUNDRY	B
+1.28	S	Bodenhöhe: zwei Roboterfüße in Ringelsocken laufen leise über Holz	N*
+1.29	E	Wochenraster, 25 Klingeln füllen sich	N
+1.30	E	Raster zoomt hinaus auf 1.000 Felder, nur ein winziger Fleck ist gefüllt	B
+1.31	E	Wäscheleine voller Ringelsocken quer durchs Bild, sie biegt sich durch	N
+1.32	E	Tür im Schnitt, der Roboter tritt ein, allein	N
+1.33	M	Derselbe Schnitt, hinter ihm falten sich Fahrer, Helferin, Texterin, Wäscherin und zwei Steuernde wie Papierfiguren aus	B*
+1.34	S	Du im gelben Mantel vor der Reihe, die Figuren halten still	MR
+1.35	E	Zeitband läuft nach links, Robotersilhouetten verschiedener Jahrzehnte, hinter jeder ein kleiner Mensch	N
+1.36	S	Moskau 1959 als Bühnenbild: Ausstellungshalle, Scheinwerfer, Publikum von hinten	N
+1.37	M	Mechanisches Hausmädchen gleitet mit Putzscheibe durch den Lichtkreis	B
+1.38	E	Kamera dreht um den Spiegel: dahinter eine Person mit Funkpult, Wellen gehen zur Maschine	N*
+1.39	E	Stempel SECRET auf dem Spiegel, Spiegel schließt sich	B
+1.40	M	Vertrag rollt sich ab, die Zeile “A person is controlling it.” wird hell unterstrichen, Quelle klein	N
+1.41	E	Daumen: Haken bei BATHROOM, schneller Bildlauf, AGREE	N
+1.42	E	Waage der Aussage: LIE leer, sie bleibt im Lot	N
+1.43	E	Umriss eines Menschen, gefüllt nur mit Vertragstext, steht in deinem Flur	N
+1.44	E	Schlüsselbrett mit Haken, mehrere Schlüssel sind verliehen	N
+1.45	E	Schlüsselanhänger PLUMBER, Rohrzange pendelt	B
+1.46	E	Anhänger BABYSITTER, Bilderbuch	B
+1.47	E	Beide Anhänger bekommen Umriss und Namenszeile	B
+1.48	E	Dritter Anhänger trägt nur eine lange Textzeile, die aus dem Schild hinausläuft	B
+1.49	E	Vierter Anhänger ist leer und dreht sich	B
+1.50	E	Kalenderjahre blättern nach vorn: 2028 · 2029 · 2030	N
+1.51	E	Cyan steigt im Roboterkörper wie Wasser, die Bernsteinfigur nimmt ihre Jacke und geht zur Brusttür hinaus	N
+1.52	S	Wäscheroboter auf Rädern rollt ins Morgenlicht, ohne Marke	N
+1.53	M	Zwanzig Häuser, vor jedem stapelt sich ein gefaltetes Hemd	N
+1.54	E	Acht Stunden als langer cyanfarbener Balken, darin ein einziger bernsteinfarbener Strich: 1 MINUTE IN 8 HOURS · company's own count	N*
+1.55	E	Die Figur steht schon halb in der Brusttür, Hut in der Hand	B
+1.56	M	Tür geht weiter auf: dahinter Pulte in Reihen bis zum Horizont, MORE THAN 1,000 PEOPLE TEACHING	N*
+1.57	E	Reporterblock, ein Wort ist abgedeckt	N
+1.58	C	Clip C4 bildfüllend, Bauchbinde: JESSE ORRALL · Reporter · CNET, 2026; Untertitel	C
+1.59	E	Diagramm: Achse WHAT IT CAN DO nach rechts, PEOPLE NEEDED fällt als erwartete gestrichelte Linie	N
+1.60	E	Die Linie klappt um und steigt	B*
+1.61	E	Erster Punkt: Saugroboter unter dem Sofa im Schnitt, innen dunkel, 0	N
+1.62	E	Zweiter Punkt: Wäscheroboter, innen blinkt Bernstein ab und zu	B
+1.63	E	Dritter Punkt: Badroboter, innen steht Bernstein dauerhaft	B
+1.64	S	Katze schläft in der Badewanne, der Roboterarm verharrt darüber, das Ohr der Katze zuckt	N*
+1.65	E	Die drei Punkte verbinden sich, die Kurve füllt sich mit kleinen Figuren	B
+1.66	E	Schnitt durchs Diagramm: unter der Kurve öffnet sich eine zweite, tiefere Schicht	N
+1.67	M	Roboterarm faltet ein Hemd, aus seinen Gelenken fächern sich hunderte Menschenhände in derselben Geste	N*
+1.68	E	Zwei dieser Hände bleiben allein im Licht, die Linien der Handfläche sichtbar	MR
+2.01	S	Leere Wohnung in Indien, Fensterlicht wandert, kein Koffer, kein Bild	N
+2.02	M	Tapete schält sich ab, das nächste Muster rollt sich auf, dreimal im Takt	N
+2.03	M	Hände falten ein Handtuch, Spur der Bewegung bleibt als Linie; auflösen, noch einmal	N
+2.04	E	Filmstreifen aus 90 kleinen Handtüchern läuft durch, Zähler 90 A DAY	N
+2.05	E	Schultafel mit Faltlinien, davor Reihen von Greifarmen auf Stühlen	N
+2.06	M	Ein Arm lernt vor Punkten, vor Streifen, vor Blumen; die Faltlinie bleibt gleich	B
+2.07	M	Chennai: Stirnkamera-Blick auf ein Brett, Messer teilt eine Mango in saubere Scheiben, Rahmenmarken einer Aufnahme	N
+2.08	E	Fragezeichen aus Mangoschale kringelt sich	B
+2.09	E	Münzen fallen im Stundentakt: ≈ $2.50 AN HOUR, daneben ein Kopfrechenzettel	N
+2.10	C	Clip C7 bildfüllend, Bauchbinde: A WORKER WHO FILMS HER CHORES · India · AFP, 2026; Untertitel	C
+2.11	E	Handtuch-Schnittmuster dreht sich, wird jünger, wird ein kleines Kinderhandtuch	N
+2.12	E	Aufgeschlagenes Handbuch HOW TO FOLD, alle Seiten sind leer	N
+2.13	S	Kind im gelben Pullover schaut zu großen Händen auf, die am Tisch falten	N*
+2.14	S	Derselbe Tisch, dieselbe Geste, jetzt Roboterhände in deinem Bad	B
+2.15	M	Handtuch ist fertig, zwei leichte Klapse, Stoff gibt nach	N*
+2.16	E	Programmzeilen laufen durch, die Stelle PAT fehlt, Lücke leuchtet	N
+2.17	E	Weltkarte als Nachtlichter, ein Punkt pulsiert im Rhythmus der zwei Klapse	N
+2.18	S	Frau am Mangobrett von hinten, im Fenster spiegelt sich ein Roboterumriss	N
+2.19	E	Ihre Hand und die Roboterhand legen sich deckungsgleich übereinander	B*
+2.20	E	Die Deckung verrutscht um einen Finger	B
+2.21	E	Kameraauge schließt sich halb	N
+2.22	S	Streichholz vor Nachtblau, Finger setzen an	N
+2.23	E	Zwei Uhren: Hand mit Gefühl zündet sofort, betäubte Hand tastet, 4×	N*
+2.24	E	Auge-Symbol leuchtet voll	B
+2.25	E	Fingerkuppen werden grau	B
+2.26	E	Handfläche als Landkarte, tausende Punkte leuchten auf; daneben eine Roboterhand mit wenigen	N*
+2.27	E	Handumriss wird als reine Linie kopiert	N
+2.28	E	Die Kopie ist hohl, die warmen Punkte bleiben im Original zurück	B
+2.29	E	[CES] Leere Einkaufsliste 2027, Stift wartet	N
+2.30	S	[CES] Las Vegas als Lichterband in der Wüste, Messehalle	N
+2.31	M	[CES] Umriss eines Heimroboters richtet sich auf zwei Beine auf, LG als Text	N
+2.32	E	[CES] Rückblende: Räder neben Kind und Hund, Standfläche als Grafik	N
+2.33	E	[CES] Zwei leere Felder WHAT IT DOES · WHAT IT COSTS	N
+2.34	E	[CES] Beide Felder bleiben leer, Cursor blinkt	B
+2.35	M	[CES] Einladungskarte, zwei Reinigungsroboter, Taxameter UP TO $50 AN HOUR EACH	N
+2.36	M	[CES] Rennen zweier Menschen gegen zwei Roboter durch dasselbe Zimmer, gleicher Preis	N
+2.37	E	[CES] Listenzeile: Mietroboter faltet Hemd	N
+2.38	E	[CES] Listenzeile: Sauger mit Arm hebt eine Socke	B
+2.39	E	[CES] Karton $20,000 auf der Fußmatte als Umriss gestrichelt, CONFIRMED IN A HOME: NONE YET	N
+2.40	E	[CES] Lieferkarte China, Pakete auf dem Weg, SAYS ITS MAKER	N
+2.41	E	[CES] Brust bleibt cyan, niemand darin	B
+2.42	E	[CES] 13,000+ Anzahlungen als Lichtpunkte	N
+2.43	E	[CES] Aufgabenliste, jede Zeile leer	B
+2.44	S	[CES] Zwei Hände, eine cyan, eine warm	N*
+2.45	E	[CES] Titelblatt THE YEAR OF THE BUTLER, durchgestrichen	N
+2.46	E	[CES] Koffer im Flur, der wieder hinausrollt	N
+2.47	E	[CES] Taxameteruhr läuft und stoppt	B
+2.48	W	[CES] THE YEAR OF THE DOORBELL, Klingel als Lichtring	N*
+2.49	E	Reihe von Roboterumrissen, in jedem dasselbe leere Puzzlestück	N
+2.50	E	Das Stück hat die Form deines Hauses	B*
+2.51	E	Tapetenwechsel im Schnellgang, das Zimmer bleibt derselbe Kasten	N
+2.52	M	Deine Treppe knarrt, der Hund kommt um die Ecke, umgekippte Müslischale: drei Beats auf ihr Wort	N
+2.53	M	Hausgrundrisse fallen in einen Lernbehälter, ein Pegel steigt jeweils ein Stück	N
+2.54	E	Viele Türspione wenden sich deinem Haus zu	N
+2.55	E	Fenster deines Hauses bekommt ein Preisschild	N
+2.56	E	Tür im Grundriss schwingt nach innen, dann nach außen, Bogen in beide Richtungen	N*
+2.57	S	Der Roboter geht durch die offene Tür in den Morgen, hinter ihm ein Lichtstreifen auf dem Boden	MR
+3.01	E	Richtlinie als Aushang, Datum SUMMER, Satz WE DO NOT SELL YOUR DATA leuchtet, Quelle klein	N
+3.02	E	Blatt dreht sich um seine Achse, Datum LATE NOVEMBER	B*
+3.03	E	Rückseite: “may also sell or license”, Quelle klein	B
+3.04	M	Roboter trägt eine durchsichtige Tasche, darin ein Miniaturhaus	N
+3.05	E	In der Tasche: die Treppe	B
+3.06	E	Der Hund	B
+3.07	E	Die Pillendose	B
+3.08	S	Du zeigst zur Tür, er dreht um	N
+3.09	E	Bilderstreifen läuft aus der Kamera, eine Schere trennt nur das nächste Bild ab	N
+3.10	E	Handybildlauf rast zurück nach oben bis zur übersprungenen Stelle	N
+3.11	E	Lupe hält auf dem Absatz an	B
+3.12	E	Türklinke geht nach unten	N
+3.13	E	Türkette bleibt eingehängt	B
+3.14	E	Straße bei Nacht, eine Klingel leuchtet	N
+3.15	W	Alle Klingeln der Stadt leuchten in einer Welle bis zum Horizont	B*
+3.16	W	Hinter den Türen geht warmes Licht an	B
+3.17	W	Deine Tür, halb offen	N
+3.18	E	Abo-Knopf als Klingelknopf, ein Druck	B
+3.19	E	Bauplan dieses Films: Drahtgitter des Bades zerlegt sich in Ebenen	N
+3.20	E	Ebenen schließen sich	B
+3.21	E	Angepinnter Kommentar als Zettel mit Nadel	B
+3.22	S	Saugroboter gleitet unter dem Sofa hervor, dunkel und still	N
+3.23	M	Kabel vom Spielecontroller zum Sauger, er fährt eine Acht	N
+3.24	E	Vom ersten Sauger springt das Signal auf ein Netz aus rund 7.000 Punkten	N*
+3.25	E	Blick aus Bodenhöhe in fremde Wohnzimmer als Kacheln, Umrisse, Pegel für Ton	N
+3.26	E	Weltkarte, 24 Länder werden nacheinander hell	B
+3.27	E	Türschloss unversehrt	N
+3.28	E	Die Tür daneben steht einfach offen	B
+3.29	E	Tür fällt ins Schloss, dahinter im Gang weitere angelehnte Türen: HE SAID, BACK THEN	N
+3.30	E	Europakarte, Schloss rastet ein: LOCKED BY LAW	N
+3.31	E	USA-Karte als Flickenteppich, einige Staaten mit Schloss, viele ohne	B
+3.32	E	Gesetzbuch fällt vom Tisch, schwer	N*
+3.33	E	Namenskarte RODNEY BROOKS, Roboticist, co-founder of iRobot; Sauger dreht am Kartenrand	N
+3.34	E	Treppe im Schnitt, der Sauger hält an der Kante	N
+3.35	C	Clip C10 bildfüllend, Bauchbinde: RODNEY BROOKS · Roboticist · UC Berkeley, 2026; Untertitel	C
+3.36	E	Zweibeiner als Strichmodell, Schwerpunkt wandert über die Standfläche hinaus	N
+3.37	E	Namenskarte HENRY EVANS; darunter der Umriss eines Menschen im Bett	N
+3.38	E	Not-Aus als goldener Pilztaster: Radroboter steht, Standfläche bleibt breit	N
+3.39	E	Derselbe Taster: Strichmodell knickt an Knöcheln, Knien, Hüfte; “collapses on anything under it, including the patient”, Quelle klein	B*
+3.40	E	Fallschatten legt sich auf das Bett	B
+3.41	E	Zeitlinie, mehr als 20 Jahre, ein ruhiger Strich	N
+3.42	E	Schatten kommt näher, der Umriss bleibt	B
+3.43	E	Kalender 2027, Haken bei WHEELS	N
+3.44	S	Zimmer mit Radroboter am Bett, Schild ON TRIAL	N
+3.45	E	Zwei Roboterbeine werden ins Regal gestellt	N
+3.46	E	Roboter im Schnitt: Figur am Steuer leuchtet im Kopf	N
+3.47	E	In den Händen leuchten viele kleine Figuren	B
+3.48	E	Hinter den Augen eine Figur ohne Licht, nur Umriss	B
+3.49	M	Das Ganze kippt langsam auf die Kamera zu	B*
+3.50	S	Deine Haustür von innen, Kette, davor der große Schatten im Milchglas	MR
+4.01	S	Verschneite Straße in New Hampshire, ein Fenster warm	N
+4.02	E	Grundriss einer kleinen Wohnung, zwei Lebenslinien: BRENDA, BRIAN, Wege enden an Schwellen	N
+4.03	E	Wochenuhr, 112 Stunden als goldene Felder: APPROVED	N
+4.04	E	Schlafstunden bleiben dunkel, alles Wache ist gold	B
+4.05	E	Die goldenen Felder erlöschen bis auf knapp zwanzig	B*
+4.06	E	Klingel an der Tür, Staub, niemand	N
+4.07	S	Schmaler Roboter rollt durch die Wohnung, Schild ON TRIAL	N
+4.08	E	Filmklappe geht auf, Scheinwerfer sucht, findet nur eine Stange	N
+4.09	E	Umriss Kleiderständer und Umriss Roboter gleiten übereinander	B
+4.10	E	Brusttür dieses Roboters geht auf: kein Mensch, ein Zettel	N*
+4.11	M	Der Zettel fliegt an die Wand und wird zum lesbaren Tagesplan	B
+4.12	E	27 Zeilen, Haken laufen	N
+4.13	E	Zeile Medizin, Dose öffnet sich	B
+4.14	E	Zeile Mittagessen, Teller schiebt sich vor	B
+4.15	E	Zeile Waschen, Wasserhahn, Tropfen	B
+4.16	S	Badezimmerspiegel beschlägt und wird klar	N
+4.17	C	Clip C3 bildfüllend, Bauchbinde: BRIAN MARQUIS · New Hampshire · AP, 2026; Untertitel	C
+4.18	E	Im Grundriss wird die zweite Linie hell: BRENDA	B
+4.19	E	Ihre Linie läuft zum ersten Mal bis zur Haustür	B
+4.20	S	Tür auf, Rollstuhlspuren im frischen Schnee, von oben	N*
+4.21	E	Mahjongsteine klacken zu einer Mauer, vier Plätze, der vierte füllt sich	N
+4.22	S	Leerer Stuhl neben einem Bett, eine Tasse dampft, Uhr geht drei Stunden weiter	N
+4.23	E	Türbogen aus 2.56: Pfeil nach innen	N
+4.24	E	Der Bogen dreht, Pfeil nach außen, groß und gold	B*
+4.25	E	Fenster mit Körperumriss dahinter, Hand am Glas	N
+4.26	E	Höhlenwand mit Handabdrücken	N
+4.27	E	Figur und ihr Schatten, untrennbar an den Füßen	N
+4.28	E	Einladungskarten fallen ungeöffnet	N
+4.29	E	WEDDING, leerer Stuhl in der Reihe	B
+4.30	E	Bahnsteig, Rücklicht eines Zuges	N
+4.31	M	Zwei Hände an den Enden einer langen Landkarte	N
+4.32	E	Telefonkabel trägt eine Tonwelle über die Karte	B
+4.33	E	Rechteck mit Gesichtsumriss fliegt hinterher	B
+4.34	E	Die Hände liegen noch auf dem Tisch	B
+4.35	E	Fensterumriss, Vorhang fällt	N
+4.36	E	Körperlinie: über den Schultern hell, darunter ruhig dunkel; Namenskarte GEORGENA MORAN	N
+4.37	E	Karte Portland und San Francisco, zwei Punkte, 535 Meilen offen	N
+4.38	M	Die Bernsteinfigur läuft den Faden entlang und steigt durch die Brusttür in einen Roboter im Museum	N*
+4.39	S	Aquariumscheibe, blaues Licht, Taucher schwebt, davor ein Roboter	N
+4.40	M	Drei Handzeichen im Takt: Stein, Papier, Schere, Taucher gegen Greifer	B
+4.41	E	Greifer und Taucherhand im Vergleich, Punkt für den Taucher	B
+4.42	S	Taucher macht einen Überschlag, Blasen	B*
+4.43	E	Gruppenbild als Umrisse, ein Platz mit Fragezeichen	N
+4.44	E	Platz füllt sich cyan, flackert	B
+4.45	E	Punkt Portland bleibt fest	N
+4.46	E	Bernstein füllt den Platz im Gruppenbild	B*
+4.47	C	Clip C2 bildfüllend, Bauchbinde: GEORGENA MORAN · Portland, Oregon · Hello Robot, 2026; Untertitel	C
+4.48	E	Eintrittskarte, ein Tag abgerissen	N
+4.49	E	Dienstausweis Tokio, AYA KAJI · PILOT	B
+4.50	E	Weg auf einem Stadtplan endet an der eigenen Tür	N
+4.51	S	Gasse in Asakusa, Laternen, Abendlicht	N
+4.52	M	Schulter eines Gastes von hinten, darauf ein papageiengroßer heller Roboter, sein Kopf dreht sich	N*
+4.53	E	Lohn fällt als Münzen, wird zum Sumoring, zwei Umrisse prallen	N
+4.54	E	“Selfishly” in Serifenschrift, ein Augenzwinkern der Laterne	B
+4.55	E	Schlüssel dreht im Schloss einer eigenen Tür: SAYS HER COMPANY	N
+4.56	S	Der kleine Roboter still im Regal zwischen Spielzeug	MR
+4.57	S	Dunkler Raum in Tokio, zwei Augenöffnungen als Schatten	N
+4.58	E	Schnitt: Figur setzt sich ans Pult, Augen gehen an	B*
+4.59	E	Dunkle Augen, Etikett A THING	B
+4.60	E	Helle Augen, Etikett SOMEONE	B
+4.61	E	“when there's a soul in there” in Serifenschrift, Quelle klein; Licht atmet	N
+4.62	S	Das Licht wendet sich dir zu	B
+4.63	C	Clip C8 bildfüllend, Bauchbinde: CHIFUYU · Robot pilot, Tokyo · DamiLee, 2025; Untertitel	C
+4.64	E	Blickachse: Roboterauge, Faden, Zimmer, ein Mensch am Laptop	N
+4.65	S	Der Badroboter aus H.01, gleiche Haltung	N
+4.66	E	Zwei Umrisse nebeneinander, identisch	N
+4.67	E	Eine Sprechblase HELLO, nur links	B*
+4.68	E	Umriss ohne Namen, Wände ziehen sich zusammen	N
+4.69	E	Namensschild geht an, Wände weichen, Stuhl wird hingestellt	B
+4.70	E	Brusttür, das Licht darin ist vertraut warm	N
+4.71	E	Henrys Karte bekommt einen Zweig: GRANDDAUGHTER	N
+4.72	M	Bauklötze am Boden, kleine Schuhe laufen am Bett vorbei	N
+4.73	E	Ball rollt zum Bett und kommt nicht zurück	B
+4.74	E	Der Ball liegt still	B
+4.75	S	Bodenhöhe: Räder rollen ins Bild, Schuhe drehen sich um	N
+4.76	M	Schlanker Roboter mit Tablet, darauf ein gezeichneter Umriss mit Brille, kein echtes Porträt	N
+4.77	E	Der Ball rollt zurück	B*
+4.78	E	Faden vom Tablet zum Bett, Bernstein an beiden Enden	B*
+4.79	E	Wellenform einer Computerstimme	N
+4.80	E	Namenszettel STRETCH am Mast	B
+4.81	C	Clip C1 bildfüllend, Bauchbinde: HENRY EVANS · Hello Robot, 2023; Untertitel	C
+5.01	E	Bernsteinlicht allein in der Mitte	N
+5.02	E	Robotergehäuse löst sich ringsum auf	B
+5.03	E	Das Licht stand schon in allen früheren Bildern: drei kurze Rückblicke auf das Bett	N
+5.04	E	Eine Tür im Kinderbild geht auf	N
+5.05	E	Familientafel, ein Platz im Halbdunkel	N
+5.06	E	Licht hinter Milchglas	N
+5.07	E	Zwei Klopfzeichen, das Licht antwortet	B*
+5.08	S	Das zerwühlte Bett aus H.05 im Morgenlicht	N
+5.09	E	Das Augen-Symbol aus H.07 wird zur kleinen Sonne	N
+5.10	E	Cyanhand hält deine Hand, sauber gezeichnet	N
+5.11	E	Handschuh ist leer, sackt zusammen	B*
+5.12	E	Aufgabenliste des Haushalts, die unterste und größte Zeile: BEING THERE, kein Haken möglich	N
+5.13	E	Roboter als Fähre, eine Bernsteinfigur an Bord	N
+5.14	E	Klingelring wie H.03	N
+5.15	S	Fußmatte, Ringelsocken, ein Eimer	N*
+5.16	S	Du bleibst im Flur stehen, Hand noch nicht an der Klinke	B
+5.17	M	Türen aus Jahrtausenden falten sich hintereinander: Fell, Holz, Tor, Gegensprechanlage	N
+5.18	W	WHO'S THERE? in Serifenschrift auf der Tür	N*
+5.19	E	Klopfende Hand und Körper hinter der Tür als ein Umriss	N
+5.20	M	Körper bleibt auf der Matte, die Figur löst sich und steht am anderen Ende der Karte	B*
+5.21	E	Lücke zwischen den zwei Wörtern geht auf	N
+5.22	W	WHO'S IN THERE? das neue Wort fällt in die Lücke	B*
+5.23	S	Du redest mit einem Roboter auf der Türschwelle, Nachbar schaut kurz	N
+5.24	E	Kassenzettel: ONE WORD, 0.00	N
+5.25	S	Stille, Wind bewegt die Socken	N
+5.26	E	Zehn Sekunden laufen als Lichtpunkte rund um die Klingel	N
+5.27	E	Namensschild geht an der Brusttür an	B
+5.28	E	Drei Zeilen auf ihr Wort: STEERING: ME · WATCHING: NOBODY ELSE · DAMAGE: COMPANY PAYS	B
+5.29	E	Brusttür ohne Schild, deine Kette bleibt eingehängt	N*
+5.30	M	Pult ist leer, der Körper füllt sich ganz mit Cyan, größer als das Haus	N
+5.31	E	Dieselbe Frage auf derselben Tür	B
+5.32	E	Im Cyan erscheinen Hände	N
+5.33	E	Ein Schlüsselbund	B
+5.34	E	Ein Schalter KEEP · DELETE, eine Hand darauf	B
+5.35	E	Alle drei zeigen dieselbe Bernsteinfigur	B*
+5.36	E	Bauplan, Bauteil ANSWER wird eingesetzt	N
+5.37	E	Zwei Augen gehen an	B
+5.38	E	Gesetzesblatt mit Siegel, dieselbe Zeile	N
+5.39	S	Klinke, deine Hand	N
+5.40	M	Roboter vor lauter geschlossenen Türen, Preisschild fällt auf 0	N
+5.41	W	Deine Tür, groß, warm	N*
+5.42	E	Die Tür wird zum leeren Bilderrahmen	N
+5.43	E	Landkarte, Haus der Mutter weit weg, Licht im Fenster	N
+5.44	E	Telefon, Tonwelle HOW ARE YOU?	B
+5.45	S	Zwei an der Spüle, ein Tuch, ein Teller; im Roboter warmes Licht	N*
+5.46	M	Treppe, die unten endet; dann das schiefe Regal, eine Wasserwaage wird angelegt	N
+5.47	S	Krankenzimmer in der Ferne, im Vordergrund ein Kuchen mit Kerzen, jemand rollt an den Tisch	N
+5.48	E	Klingelraster aus 1.29, fast alle Felder ohne Namen	N
+5.49	E	Datenblatt aus 1.05 klappt zu	N
+5.50	W	Brusttür geht einen Spalt auf, Licht	N*
+5.51	S	Abend, Flur, Klingel, du an der Tür	N
+5.52	W	Leitbild, jetzt warm: die Brusttür ist offen, darin steht jemand mit vertrauter Haltung, dein gelber Mantel im Licht	N*
+5.53	W	Straße mit vielen Türen, ruhig	N
+5.54	W	Hinter jeder Tür Licht	B
+5.55	W	Zwei Figuren auf dem Gehweg	B
+5.56	E	Abo-Knopf als Klingelknopf	B
+5.57	E	Drahtgitter der Straße blendet auf	N
+5.58	E	Drahtgitter schließt sich	B
+5.59	E	Zettel mit Nadel; Übergang in das ruhige Endbild	B
