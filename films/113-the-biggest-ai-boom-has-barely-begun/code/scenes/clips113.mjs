@@ -7,6 +7,7 @@
 // CLIP SLOT · … in the lower third). Nothing else changes between the two.
 import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
+import { execFileSync } from 'node:child_process';
 import * as K from '../lib/f113_kit.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, big, caps, capsW, measure, wrap, rise, maskLine, GOLD, INK } = K;
 let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8')); } catch {}
@@ -15,13 +16,24 @@ const DIR = (process.env.F113CLIPS || '/tmp/claude-0/f113/clipframes/').replace(
 const nF = new Map();
 const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
-const real = (Tm, id) => { const c = Tm.clip(id); return !!c && !c.placeholder && count(id) > 0; };
+// footage = frames exist (extracted from clips/<id>.mp4 by tools/clipframes.py, or here once by ensureFrames when only the mp4 is there)
+const real = (Tm, id) => !!Tm.clip(id) && count(id) > 0;
+const CLIPDIR = new URL('../../clips/', import.meta.url).pathname;
+const tried = new Set();
+function ensureFrames(Tm, id) {   // clips/C1.mp4 present but no frames yet: extract the slot length from cfg.in at 30 fps (centre crop to 16:9)
+  if (tried.has(id) || count(id) > 0) return; tried.add(id);
+  const c = Tm.clip(id), f = CLIPDIR + ((CFG[id] || {}).file || id + '.mp4'); if (!c || !fs.existsSync(f)) return;
+  fs.mkdirSync(DIR + id, { recursive: true });
+  try { execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String((CFG[id] || {}).in || 0), '-i', f, '-an', '-vf', 'fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1', '-q:v', '3', '-frames:v', String(Math.round((c.end - c.start) * 30)), DIR + id + '/f%05d.jpg']); } catch (e) { console.warn('[clips] ffmpeg failed for ' + f); }
+  nF.delete(id);
+}
 const frameAt = (Tm, id, t, c) => { if (!real(Tm, id)) return 0; const n = count(id); return Math.max(1, Math.min(n, Math.floor((t - c.start) * 30 + 1e-6) + 1)); };
 const cache = new Map();
 export const hasFootage = (Tm, id) => real(Tm, id);
 export async function prepareClipFrames(Tm, t) {
   for (const id of CLIP_IDS) {
     const c = Tm.clip(id); if (!c || t < c.start - 1.2 || t > c.end + 1.5) continue;
+    ensureFrames(Tm, id);
     const k = frameAt(Tm, id, t, c); if (!k) continue; const f = fpath(id, k); if (cache.has(f)) continue;
     if (cache.size > 24) cache.delete(cache.keys().next().value);
     cache.set(f, await loadImage(fs.readFileSync(f)));
@@ -32,47 +44,39 @@ export function clipCover(t, Tm) {
   let k = 0; for (const id of CLIP_IDS) { const c = Tm.clip(id); if (c && real(Tm, id)) k = Math.max(k, span(t, c.start - .6, c.start - .1) * (1 - span(t, c.end + .15, c.end + .7))); }
   return k;
 }
-const info = (id) => { const c = CFG[id] || {}; return { speaker: c.speaker || id, role: c.role || '', quote: c.transcript || '', lower: c.lower_third || `ORIGINAL FOOTAGE · ${(c.speaker || id).toUpperCase()}` }; };
-// the quote plate (placeholder): the words rise one after another over the slot (all on screen 1.4 s before the end), the name card under them
-function plate(ctx, t, c, I) {
-  const t0 = c.start, t1 = c.end, dur = t1 - t0;
-  K.ground(ctx, t, { glow: [960, 450, 1100, .42], stars: 50, seed: I.speaker.length });
-  K.dust(ctx, 5, 60, 960, 450, 900, 360, t, .5);
-  const words = I.quote.split(' '), N = words.length, size = N > 34 ? 50 : N > 24 ? 56 : 62, wmax = 1500, lines = wrap(I.quote, size, wmax), lh = size * 1.24;
-  const y0 = 372 - (lines.length - 3) * lh * .5, a = t0 + .4, b = Math.max(a + .5, t1 - 1.4);
-  K.T(ctx, '“', 960 - Math.min(wmax, measure(lines[0], size, true)) / 2 - 46, y0 + 14, { size: 150, serif: true, col: GOLD.lit, a: .55 * span(t, t0 - .2, t0 + .5) });
-  let n = 0;
-  lines.forEach((ln, i) => { const lw = measure(ln, size, true); let xx = 960 - lw / 2;
-    for (const wd of ln.split(' ')) { const tw = lerp(a, b, n / Math.max(1, N - 1)), k = span(t, tw - .12, tw + .38); if (k > 0) maskLine(ctx, [[wd, 0]], xx, y0 + i * lh, size, rise(k), { glow: true }); xx += measure(wd + ' ', size, true); n++; } });
-  const yb = Math.min(700, y0 + lines.length * lh + 70), nu = span(t, t0 + .1, t0 + .9);
-  if (nu > 0) { const kk = rise(nu); ctx.fillStyle = rgba(GOLD.lit, .85 * kk); ctx.fillRect(960 - 60 * kk, yb - 44, 120 * kk, 3);
-    big(ctx, I.speaker, 960, yb + 14, 50, nu, { align: 'center' });
-    caps(ctx, I.lower.replace(/^ORIGINAL FOOTAGE · /, 'CLIP SLOT · '), 960, yb + 58, span(nu, .25, 1), { size: 19, col: GOLD.lit, align: 'center', spacing: .14 }); }
-  ctx.fillStyle = rgba(P.cream, .22); ctx.fillRect(760, 812, 400, 2); ctx.fillStyle = rgba(GOLD.lit, .55); ctx.fillRect(760, 812, 400 * clamp((t - t0) / dur), 2);
+// the lower third of the script (MOTION §15): line 1 NAME · ROLE, line 2 ORIGINAL FOOTAGE · SOURCE, DATE
+const LOWER = { C1: ['SAM ALTMAN · CEO, OPENAI', 'ORIGINAL FOOTAGE · STANFORD GSB, OCT 2026'] };
+const info = (id) => { const c = CFG[id] || {}; return { speaker: c.speaker || id, role: c.role || '', quote: c.transcript || '', lines: LOWER[id] || [(c.speaker || id).toUpperCase(), 'ORIGINAL FOOTAGE'] }; };
+// the dark placeholder card (no footage yet): a 16:9 screen in the night, the slot clock running along its bottom edge, the quote faint inside
+function card(ctx, t, c, I, id) {
+  K.night(ctx, t, { glow: [960, 420, 1000, .3], stars: 30, seed: 11 });
+  const x = 360, y = 150, w = 1200, h = 675, u = clamp((t - c.start) / (c.end - c.start));
+  ctx.fillStyle = '#04060c'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = rgba(P.cream, .14); ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = rgba(GOLD.lit, .5); ctx.fillRect(x, y + h - 3, w * u, 3);
+  caps(ctx, `CLIP SLOT ${id} · ${(c.end - c.start).toFixed(0)} S · FOOTAGE PENDING`, 960, y + 70, 1, { size: 18, col: INK.sub, align: 'center', spacing: .16 });
+  const lines = wrap(I.quote, 40, 960).slice(0, 5);
+  lines.forEach((ln, i) => big(ctx, ln, 960, y + 230 + i * 54, 40, span(t, c.start + .2 + i * .25, c.start + .9 + i * .25), { align: 'center', col: rgba(P.cream, .34) }));
+}
+// the lower third: gold bar, NAME · ROLE (cream), ORIGINAL FOOTAGE · SOURCE (gold caps), bottom left over a soft scrim
+function lowerThird(ctx, t, c, I) {
+  const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05)); if (lu <= 0) return;
+  ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
+  const x = 140, y = 760, kk = rise(lu), tw = Math.max(capsW(I.lines[0], 34, .1), capsW(I.lines[1], 20, .16));
+  ctx.save(); ctx.translate(x + tw * .45, y + 10); ctx.scale((tw * .6 + 240) / 120, 1);
+  const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, 120); sg.addColorStop(0, rgba('#05070f', .45 * lu)); sg.addColorStop(1, rgba('#05070f', 0));
+  ctx.fillStyle = sg; ctx.fillRect(-120, -120, 240, 240); ctx.restore();
+  ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 34, 5, 84 * kk);
+  caps(ctx, I.lines[0], x, y, lu, { size: 34, col: P.cream, spacing: .1 });
+  caps(ctx, I.lines[1], x + 2, y + 42, span(lu, .25, 1), { size: 20, col: GOLD.lit, spacing: .16 });
 }
 export function clipFull(ctx, t, Tm, id) {
   const c = Tm.clip(id), I = info(id); if (!c) return;
   const k = frameAt(Tm, id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
   ctx.save(); ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
   if (fr) { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
-  else plate(ctx, t, c, I);
-  if (fr) {   // lower third of the script: ORIGINAL FOOTAGE (gold) · NAME · SOURCE · DATE (cream), bottom left above the subtitles
-    const lu = span(t, c.start + .25, c.start + 1.0) * (1 - span(t, c.end - .55, c.end - .05));
-    if (lu > 0) {
-      ctx.fillStyle = K.lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .6 * lu)]]); ctx.fillRect(-W, 560, W * 3, H);
-      const x = 120, y = 772, kk = rise(lu), parts = I.lower.split(' · ').filter((q) => q.toUpperCase() !== I.speaker.toUpperCase()), head = parts.shift();   // the name stands big above: not twice
-      // a soft elliptical scrim behind name + caps line, so the lower third stays legible over busy footage (K4b: the BANK OF ENGLAND backdrop lettering)
-      const tw = 10 + capsW(head, 20, .16) + capsW('· ' + parts.join(' · '), 20, .14), cx = x + tw * .4, cy = y + 10, ry = 125, rx = tw * .6 + 260;
-      ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / ry, 1);
-      const sg = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
-      sg.addColorStop(0, rgba('#05070f', .42 * lu)); sg.addColorStop(.55, rgba('#05070f', .32 * lu)); sg.addColorStop(1, rgba('#05070f', 0));
-      ctx.fillStyle = sg; ctx.fillRect(-ry, -ry, ry * 2, ry * 2); ctx.restore();
-      ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 96 * kk);
-      big(ctx, I.speaker, x, y, 52, lu);
-      caps(ctx, head, x + 2, y + 44, span(lu, .2, 1), { size: 20, col: GOLD.lit, spacing: .16 });
-      caps(ctx, '· ' + parts.join(' · '), x + 10 + capsW(head, 20, .16), y + 44, span(lu, .3, 1), { size: 20, col: P.cream, spacing: .14 });
-    }
-  }
+  else card(ctx, t, c, I, id);
+  lowerThird(ctx, t, c, I);
   ctx.restore();
 }
 // the shot of clip id; out = PULL back into a rect of the next shot (o.into = [x, y, w], 16:9)

@@ -498,6 +498,31 @@ re-exports safe versions where a package needs them).
    boundary and `calm.py` on a 720p render of the package (cuts/min ≤ 1, no still stretch > 2 s, still frames < 5 %). Report: contact sheet,
    share of your package, the open points.
 
+## 14a · Kit frozen (23.12.2026, after the kit phase) · rules for the four builders
+
+State: `lib/f113_kit.mjs` holds every block of § 13 (A plate + skyTitle · B you/folk/handPhone · C label/tag/strike/goldWrite/countLine ·
+D THE STORY · E ratio bar · O flow · I disc/modelRow/labs · F sea chart · G street/office/bakery/openOffice · G2 town · H shoebox/ledger ·
+J week strip/TUE tile · K phoneUI · L chart set · M year line · N two speeds · carriers `out.*` · PRINT113). The API overview stands at the
+head of the file; `node tools/kitsheet113.mjs` renders every block (`/tmp/claude-0/f113/kitsheet/sheet.jpg`). The hook (P1.01–P1.07,
+H.01–H.10) is built in `scenes/p1.mjs` + `lib/f113_p1.mjs` and is the reference for timing, density and carriers.
+
+1. **Never edit `lib/f113_kit.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`.** A missing part goes into your own `lib/f113_pN.mjs`
+   (built from kit pieces). A real kit bug: report it to the lead with a snap; the lead changes the kit once for all four.
+2. One file per package: `scenes/pN.mjs` default-exports `async (T, R) => [shots]`. Shot = `{ id: first row, name: 'P2.07', last?, pre?, draw(ctx, t, s), out }`.
+   Rows nobody covers show a placeholder with the row id (`film.mjs`), so a half-built package still renders end to end.
+3. Times only from the real VO: `s.w('phrase')`, `s.we()`, `s.r(id)`, `s.e(id)`, or `T.G(phrase, nth, T.row(id).start)`; never literal seconds.
+4. Same scene across shots (as P1.02/P1.03, P1.04–P1.07): share one draw function and one camera function of t; the boundary is then an
+   invisible `out.cut()`. Every other boundary uses the § 6 carrier (`out.iris / portal / pull / fn`), never a crossfade.
+5. `ctx.globalAlpha *= a` only; nothing pops; text y ≤ 820, ≥ 1 s per 12–15 characters; no red, no logos, no faces; the yellow coat is you only.
+6. Motion floor (measured on the hook): calm scenes need a continuous camera (no zero-speed keys in a hold: `pushCam` eases to zero at each
+   key, so use one linear move per hold) plus one secondary motion (lamp sway, mist, glints). Check a 1080p render with
+   `python3 tools/calm.py part.mp4 --scale 1280:720`: still frames < 5 %, none > 2 s, cuts/min ≤ 1 (mid-rolls only).
+7. Clip slot C1 is owned by `scenes/clips113.mjs` (lower third SAM ALTMAN · CEO, OPENAI / ORIGINAL FOOTAGE · STANFORD GSB, OCT 2026; footage
+   from `films/113-…/clips/C1.mp4` when present, else a dark placeholder card). P2 ends into it, P3 starts out of it.
+8. The plate is read from `$F113_PLATE_SRC` (default `/home/user/thumbs113/plate-c-notext-2560.png`, never in the repo).
+9. Build agents run on the project model set explicitly in the agent call (REGELN §16.16: Opus 5.6) and report contact sheet, package share
+   and open points per § 14.8.
+
 ## 15 · Open items (not blocking the plan)
 
 - **Plate without type.** The thumbnail has AI BOOM: WIDE OPEN baked in; no clean original exists. Preferred: one image edit of

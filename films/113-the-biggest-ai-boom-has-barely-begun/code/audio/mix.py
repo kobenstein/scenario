@@ -125,11 +125,11 @@ def meas(f):
 # with a true peak <= -1 dBTP (loudnorm alone would give up 0.4 LU to stay under the peak). Gain refined by measuring (the limiter takes a little loudness).
 g = -14.0 - meas(pre)[0]
 for it in range(6):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'volume={g}dB,alimiter=limit=0.84:level=false:attack=2:release=60', '-ar', '48000', '-c:a', 'pcm_s24le', D + 'mix.wav'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'volume={g}dB,alimiter=limit=0.79:level=false:attack=1:release=60', '-ar', '48000', '-c:a', 'pcm_s24le', D + 'mix.wav'], check=True)
     I, TP, LRA = meas(D + 'mix.wav'); print('pass', it, 'gain', round(g, 2), 'dB ->', I, 'LUFS', TP, 'dBTP')
     if abs(I + 14.0) < 0.05 and TP <= -1.0: break
     g += (-14.0 - I)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + 'mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', D + 'mix.m4a'], check=True)   # AAC overshoots ~0.2 dB: limit at -1.5 dBFS so the m4a stays <= -1 dBTP
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + 'mix.wav', '-af', 'alimiter=limit=0.79:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', D + 'mix.m4a'], check=True)   # AAC overshoots ~0.2 dB: limit at -1.5 dBFS so the m4a stays <= -1 dBTP
 for f in ('mix.wav', 'mix.m4a'):
     m = subprocess.run(['ffmpeg', '-hide_banner', '-i', D + f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     s = m[m.rindex('Summary:'):]

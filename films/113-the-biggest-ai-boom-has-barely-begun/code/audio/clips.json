@@ -12,15 +12,15 @@
    "src_end": 1521.0,
    "lower_third": "ORIGINAL FOOTAGE · SAM ALTMAN · CEO, OPENAI · STANFORD GSB · 21 OCT 2026",
    "file": "C1.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 13.0,
+   "dur": 11.215,
    "slot_start": 481.18,
-   "slot_end": 494.18,
+   "slot_end": 492.395,
    "sec": "2",
    "transcript": "My, like, chronic disappointment in MBA students is that they always want to just, like, go do the thing that was cool, like, five years ago and not do the new thing. And I think this is a great time to go do the new thing.",
    "in": 481.18,
-   "out": 494.18,
+   "out": 492.395,
    "ampel": "gruen",
    "einordnung": "Sam Altman runs OpenAI, the company behind ChatGPT. Every beginner is one more customer for him. Years into the boom, listen to what he says about timing.",
    "burned": false,
@@ -30,43 +30,43 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.24,
      "My, like, chronic disappointment"
     ],
     [
-     2.03,
+     1.48,
      "in MBA students is"
     ],
     [
-     3.08,
+     3.21,
      "that they always want to just,"
     ],
     [
-     4.84,
+     4.2,
      "like, go do the thing"
     ],
     [
-     6.07,
+     4.93,
      "that was cool, like,"
     ],
     [
-     7.24,
+     6.76,
      "five years ago"
     ],
     [
-     8.06,
+     7.58,
      "and not do the new thing."
     ],
     [
-     9.53,
+     8.83,
      "And I think this is a great time"
     ],
     [
-     11.4,
+     10.17,
      "to go do the new thing."
     ]
    ],
-   "cue_end": 12.95
+   "cue_end": 11.37
   }
  ]
 }

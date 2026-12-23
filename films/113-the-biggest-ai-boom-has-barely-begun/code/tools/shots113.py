@@ -26,7 +26,8 @@ for f in sorted(glob.glob(CODE + '/docs/rows/p*.txt')):
 ids = [r['id'] for r in rows]; dup = {i for i in ids if ids.count(i) > 1}
 assert not dup, f'duplicate row ids: {sorted(dup)}'
 os.makedirs(CODE + '/data', exist_ok=True)
-json.dump([{'id': r['id'], 'type': r['type'], 'flag': r['flag'], 'pkg': r['pkg']} for r in rows], open(CODE + '/data/rows.json', 'w'), indent=0, ensure_ascii=False)
+import re as _re
+json.dump([{'id': r['id'], 'type': r['type'], 'flag': r['flag'], 'pkg': r['pkg'], 'shot': (_re.match(r'\[([^\]]+)\]', r['pic']) or [None, ''])[1]} for r in rows], open(CODE + '/data/rows.json', 'w'), indent=0, ensure_ascii=False)
 if not TF: sys.exit('no timing file: data/rows.json written only')
 T = json.load(open(TF)); times = {l['id']: l['start'] for l in T['lines']}
 for s in T.get('slots') or []: times.setdefault(s['id'], s['start'])

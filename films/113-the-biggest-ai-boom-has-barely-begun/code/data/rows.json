@@ -3,2118 +3,2471 @@
 "id": "H.01",
 "type": "W",
 "flag": "A",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.01"
 },
 {
 "id": "H.02",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.02"
 },
 {
 "id": "H.03",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.03"
 },
 {
 "id": "H.04",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.03"
 },
 {
 "id": "H.05",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.04"
 },
 {
 "id": "H.06",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.05"
 },
 {
 "id": "H.07",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.06"
 },
 {
 "id": "H.08",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.06"
 },
 {
 "id": "H.09",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.07"
 },
 {
 "id": "H.10",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.07"
 },
 {
 "id": "H.11",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.08"
 },
 {
 "id": "H.12",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.09"
 },
 {
 "id": "H.13",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.09"
 },
 {
 "id": "H.14",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.10"
 },
 {
 "id": "H.15",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.10"
 },
 {
 "id": "H.16",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.11"
 },
 {
 "id": "H.17",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.11"
 },
 {
 "id": "H.18",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.11"
 },
 {
 "id": "H.19",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.12"
 },
 {
 "id": "H.20",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.12"
 },
 {
 "id": "H.21",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.12"
 },
 {
 "id": "H.22",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.12"
 },
 {
 "id": "H.23",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.13"
 },
 {
 "id": "H.24",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.14"
 },
 {
 "id": "H.25",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.14"
 },
 {
 "id": "H.26",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.15"
 },
 {
 "id": "H.27",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.15"
 },
 {
 "id": "H.28",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.15"
 },
 {
 "id": "H.29",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.16"
 },
 {
 "id": "H.30",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.16"
 },
 {
 "id": "H.31",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.16"
 },
 {
 "id": "H.32",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.17"
 },
 {
 "id": "H.33",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.17"
 },
 {
 "id": "H.34",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.18"
 },
 {
 "id": "H.35",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.18"
 },
 {
 "id": "1.01",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.19"
 },
 {
 "id": "1.02",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.19"
 },
 {
 "id": "1.03",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.19"
 },
 {
 "id": "1.04",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.20"
 },
 {
 "id": "1.05",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.21"
 },
 {
 "id": "1.06",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.21"
 },
 {
 "id": "1.07",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.22"
 },
 {
 "id": "1.08",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.22"
 },
 {
 "id": "1.09",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.22"
 },
 {
 "id": "1.10",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.23"
 },
 {
 "id": "1.11",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.24"
 },
 {
 "id": "1.12",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.25"
 },
 {
 "id": "1.13",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.26"
 },
 {
 "id": "1.14",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.26"
 },
 {
 "id": "1.15",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.27"
 },
 {
 "id": "1.16",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.27"
 },
 {
 "id": "1.17",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.27"
 },
 {
 "id": "1.18",
 "type": "W",
 "flag": "A",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.28"
 },
 {
 "id": "1.19",
 "type": "W",
 "flag": "A *",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.28"
 },
 {
 "id": "1.20",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.29"
 },
 {
 "id": "1.21",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.29"
 },
 {
 "id": "1.22",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.29"
 },
 {
 "id": "1.23",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.30"
 },
 {
 "id": "1.24",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.31"
 },
 {
 "id": "1.25",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.31"
 },
 {
 "id": "1.26",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.32"
 },
 {
 "id": "1.27",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.33"
 },
 {
 "id": "1.28",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.33"
 },
 {
 "id": "1.29",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.34"
 },
 {
 "id": "1.30",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.34"
 },
 {
 "id": "1.31",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.35"
 },
 {
 "id": "1.32",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.35"
 },
 {
 "id": "1.33",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.36"
 },
 {
 "id": "1.34",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.36"
 },
 {
 "id": "1.35",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.37"
 },
 {
 "id": "1.36",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.37"
 },
 {
 "id": "1.37",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.38"
 },
 {
 "id": "1.38",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.38"
 },
 {
 "id": "1.39",
 "type": "S",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.39"
 },
 {
 "id": "1.40",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.39"
 },
 {
 "id": "1.41",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.40"
 },
 {
 "id": "1.42",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.40"
 },
 {
 "id": "1.43",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.40"
 },
 {
 "id": "1.44",
 "type": "E",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.40"
 },
 {
 "id": "1.45",
 "type": "M",
 "flag": "",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.41"
 },
 {
 "id": "1.46",
 "type": "E",
 "flag": "MR",
-"pkg": "P1"
+"pkg": "P1",
+"shot": "P1.41"
 },
 {
 "id": "2.01",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.01"
 },
 {
 "id": "2.02",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.01"
 },
 {
 "id": "2.03",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.01"
 },
 {
 "id": "2.04",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.02"
 },
 {
 "id": "2.05",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.03"
 },
 {
 "id": "2.06",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.03"
 },
 {
 "id": "2.07",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.04"
 },
 {
 "id": "2.08",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.05"
 },
 {
 "id": "2.09",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.05"
 },
 {
 "id": "2.10",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.06"
 },
 {
 "id": "2.11",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.07"
 },
 {
 "id": "2.12",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.08"
 },
 {
 "id": "2.13",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.08"
 },
 {
 "id": "2.14",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.09"
 },
 {
 "id": "2.15",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.09"
 },
 {
 "id": "2.16",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.09"
 },
 {
 "id": "2.17",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.10"
 },
 {
 "id": "2.18",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.10"
 },
 {
 "id": "2.19",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.10"
 },
 {
 "id": "2.20",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.11"
 },
 {
 "id": "2.21",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.11"
 },
 {
 "id": "2.22",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.12"
 },
 {
 "id": "2.23",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.12"
 },
 {
 "id": "2.24",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.13"
 },
 {
 "id": "2.25",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.14"
 },
 {
 "id": "2.26",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.14"
 },
 {
 "id": "2.27",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.15"
 },
 {
 "id": "2.28",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.16"
 },
 {
 "id": "2.29",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.16"
 },
 {
 "id": "2.30",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.16"
 },
 {
 "id": "2.31",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.17"
 },
 {
 "id": "2.32",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.17"
 },
 {
 "id": "2.33",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.18"
 },
 {
 "id": "2.34",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.19"
 },
 {
 "id": "2.35",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.19"
 },
 {
 "id": "2.36",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.19"
 },
 {
 "id": "2.37",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.20"
 },
 {
 "id": "2.38",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.20"
 },
 {
 "id": "2.39",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.20"
 },
 {
 "id": "2.40",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.20"
 },
 {
 "id": "2.41",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.21"
 },
 {
 "id": "2.42",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.21"
 },
 {
 "id": "2.43",
 "type": "S",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.22"
 },
 {
 "id": "2.44",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.22"
 },
 {
 "id": "2.45",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.23"
 },
 {
 "id": "2.46",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.23"
 },
 {
 "id": "2.47",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.24"
 },
 {
 "id": "2.48",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.25"
 },
 {
 "id": "2.49",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.25"
 },
 {
 "id": "2.50",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.26"
 },
 {
 "id": "2.51",
 "type": "M",
 "flag": "MR",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.26"
 },
 {
 "id": "2.52",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.27"
 },
 {
 "id": "2.53",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.27"
 },
 {
 "id": "2.54",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.28"
 },
 {
 "id": "2.55",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.28"
 },
 {
 "id": "2.56",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.28"
 },
 {
 "id": "2.57",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.28"
 },
 {
 "id": "2.58",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.29"
 },
 {
 "id": "2.59",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.30"
 },
 {
 "id": "2.60",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.30"
 },
 {
 "id": "2.61",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.31"
 },
 {
 "id": "2.62",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.31"
 },
 {
 "id": "2.63",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.31"
 },
 {
 "id": "2.64",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.32"
 },
 {
 "id": "2.65",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.32"
 },
 {
 "id": "2.66",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.32"
 },
 {
 "id": "2.67",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.32"
 },
 {
 "id": "2.68",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.33"
 },
 {
 "id": "2.69",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.34"
 },
 {
 "id": "2.70",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.34"
 },
 {
 "id": "2.71",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.34"
 },
 {
 "id": "2.72",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.35"
 },
 {
 "id": "2.73",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.35"
 },
 {
 "id": "2.74",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.36"
 },
 {
 "id": "2.75",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.36"
 },
 {
 "id": "2.76",
 "type": "M",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.36"
 },
 {
 "id": "2.77",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.37"
 },
 {
 "id": "2.78",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.37"
 },
 {
 "id": "2.79",
 "type": "E",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.37"
 },
 {
 "id": "C1",
 "type": "C",
 "flag": "",
-"pkg": "P2"
+"pkg": "P2",
+"shot": "P2.C1"
 },
 {
 "id": "2.80",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.01"
 },
 {
 "id": "2.81",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.02"
 },
 {
 "id": "2.82",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.02"
 },
 {
 "id": "2.83",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.03"
 },
 {
 "id": "2.84",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.03"
 },
 {
 "id": "2.85",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.03"
 },
 {
 "id": "2.86",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.03"
 },
 {
 "id": "2.87",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.04"
 },
 {
 "id": "2.88",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.05"
 },
 {
 "id": "2.89",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.05"
 },
 {
 "id": "2.90",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.06"
 },
 {
 "id": "2.91",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.06"
 },
 {
 "id": "2.92",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.07"
 },
 {
 "id": "2.93",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.07"
 },
 {
 "id": "2.94",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.08"
 },
 {
 "id": "2.95",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.08"
 },
 {
 "id": "2.96",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.08"
 },
 {
 "id": "2.97",
 "type": "S",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.09"
 },
 {
 "id": "2.98",
 "type": "S",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.09"
 },
 {
 "id": "2.99",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.10"
 },
 {
 "id": "2.100",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.10"
 },
 {
 "id": "2.101",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.11"
 },
 {
 "id": "2.102",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.11"
 },
 {
 "id": "2.103",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.12"
 },
 {
 "id": "2.104",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.12"
 },
 {
 "id": "2.105",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.13"
 },
 {
 "id": "2.106",
 "type": "W",
 "flag": "A",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.14"
 },
 {
 "id": "2.107",
 "type": "W",
 "flag": "A *",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.14"
 },
 {
 "id": "2.108",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.15"
 },
 {
 "id": "2.109",
 "type": "M",
 "flag": "MR",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.15"
 },
 {
 "id": "2.110",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.16"
 },
 {
 "id": "2.111",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.16"
 },
 {
 "id": "2.112",
 "type": "S",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.17"
 },
 {
 "id": "2.113",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.18"
 },
 {
 "id": "2.114",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.18"
 },
 {
 "id": "2.115",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.19"
 },
 {
 "id": "2.116",
 "type": "S",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.20"
 },
 {
 "id": "2.117",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.21"
 },
 {
 "id": "2.118",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.21"
 },
 {
 "id": "2.119",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.21"
 },
 {
 "id": "2.120",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.22"
 },
 {
 "id": "2.121",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.22"
 },
 {
 "id": "2.122",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.23"
 },
 {
 "id": "2.123",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.23"
 },
 {
 "id": "2.124",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.23"
 },
 {
 "id": "2.125",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.23"
 },
 {
 "id": "2.126",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.24"
 },
 {
 "id": "2.127",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.24"
 },
 {
 "id": "2.128",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.24"
 },
 {
 "id": "3.01",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.25"
 },
 {
 "id": "3.02",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.25"
 },
 {
 "id": "3.03",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.25"
 },
 {
 "id": "3.04",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.26"
 },
 {
 "id": "3.05",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.26"
 },
 {
 "id": "3.06",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.27"
 },
 {
 "id": "3.07",
 "type": "S",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.28"
 },
 {
 "id": "3.08",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.28"
 },
 {
 "id": "3.09",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.29"
 },
 {
 "id": "3.10",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.29"
 },
 {
 "id": "3.11",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.29"
 },
 {
 "id": "3.12",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.30"
 },
 {
 "id": "3.13",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.30"
 },
 {
 "id": "3.14",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.30"
 },
 {
 "id": "3.15",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.31"
 },
 {
 "id": "3.16",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.31"
 },
 {
 "id": "3.17",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.31"
 },
 {
 "id": "3.18",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.32"
 },
 {
 "id": "3.19",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.32"
 },
 {
 "id": "3.20",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.33"
 },
 {
 "id": "3.21",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.33"
 },
 {
 "id": "3.22",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.34"
 },
 {
 "id": "3.23",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.34"
 },
 {
 "id": "3.24",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.34"
 },
 {
 "id": "3.25",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.35"
 },
 {
 "id": "3.26",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.35"
 },
 {
 "id": "3.27",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.36"
 },
 {
 "id": "3.28",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.36"
 },
 {
 "id": "3.29",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.36"
 },
 {
 "id": "3.30",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.36"
 },
 {
 "id": "3.31",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.37"
 },
 {
 "id": "3.32",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.37"
 },
 {
 "id": "3.33",
 "type": "E",
 "flag": "*",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.37"
 },
 {
 "id": "3.34",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.38"
 },
 {
 "id": "3.35",
 "type": "E",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.38"
 },
 {
 "id": "3.36",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.39"
 },
 {
 "id": "3.37",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.39"
 },
 {
 "id": "3.38",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.39"
 },
 {
 "id": "3.39",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.39"
 },
 {
 "id": "3.40",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.40"
 },
 {
 "id": "3.41",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.41"
 },
 {
 "id": "3.42",
 "type": "M",
 "flag": "",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.41"
 },
 {
 "id": "3.43",
 "type": "M",
 "flag": "MR",
-"pkg": "P3"
+"pkg": "P3",
+"shot": "P3.42"
 },
 {
 "id": "3.44",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.01"
 },
 {
 "id": "3.45",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.01"
 },
 {
 "id": "3.46",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.02"
 },
 {
 "id": "3.47",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.03"
 },
 {
 "id": "3.48",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.04"
 },
 {
 "id": "3.49",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.05"
 },
 {
 "id": "3.50",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.06"
 },
 {
 "id": "3.51",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.06"
 },
 {
 "id": "3.52",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.07"
 },
 {
 "id": "3.53",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.07"
 },
 {
 "id": "3.54",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.07"
 },
 {
 "id": "3.55",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.08"
 },
 {
 "id": "3.56",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.08"
 },
 {
 "id": "3.57",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.08"
 },
 {
 "id": "3.58",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.08"
 },
 {
 "id": "3.59",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.09"
 },
 {
 "id": "3.60",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.09"
 },
 {
 "id": "3.61",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.09"
 },
 {
 "id": "3.62",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.10"
 },
 {
 "id": "3.63",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.10"
 },
 {
 "id": "3.64",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.10"
 },
 {
 "id": "3.65",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.11"
 },
 {
 "id": "3.66",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.11"
 },
 {
 "id": "3.67",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.11"
 },
 {
 "id": "3.68",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.12"
 },
 {
 "id": "3.69",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.12"
 },
 {
 "id": "3.70",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.12"
 },
 {
 "id": "3.71",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.13"
 },
 {
 "id": "3.72",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.13"
 },
 {
 "id": "3.73",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.14"
 },
 {
 "id": "3.74",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.14"
 },
 {
 "id": "3.75",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.14"
 },
 {
 "id": "3.76",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.15"
 },
 {
 "id": "3.77",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.15"
 },
 {
 "id": "3.78",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.16"
 },
 {
 "id": "3.79",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.16"
 },
 {
 "id": "3.80",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.17"
 },
 {
 "id": "3.81",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.17"
 },
 {
 "id": "3.82",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.18"
 },
 {
 "id": "3.83",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.18"
 },
 {
 "id": "3.84",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.19"
 },
 {
 "id": "3.85",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.19"
 },
 {
 "id": "3.86",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.19"
 },
 {
 "id": "3.87",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.20"
 },
 {
 "id": "3.88",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.20"
 },
 {
 "id": "3.89",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.21"
 },
 {
 "id": "3.90",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.22"
 },
 {
 "id": "3.91",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.22"
 },
 {
 "id": "3.92",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.22"
 },
 {
 "id": "S.01",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.23"
 },
 {
 "id": "S.02",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.23"
 },
 {
 "id": "S.03",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.23"
 },
 {
 "id": "S.04",
 "type": "S",
 "flag": "MR",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.23"
 },
 {
 "id": "S.05",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.24"
 },
 {
 "id": "S.06",
 "type": "S",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.24"
 },
 {
 "id": "S.07",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.25"
 },
 {
 "id": "S.08",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.25"
 },
 {
 "id": "S.09",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.25"
 },
 {
 "id": "S.10",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.26"
 },
 {
 "id": "S.11",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.26"
 },
 {
 "id": "S.12",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.26"
 },
 {
 "id": "S.13",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.26"
 },
 {
 "id": "S.14",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.27"
 },
 {
 "id": "S.15",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.27"
 },
 {
 "id": "S.16",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.27"
 },
 {
 "id": "S.17",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.28"
 },
 {
 "id": "S.18",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.28"
 },
 {
 "id": "S.19",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.29"
 },
 {
 "id": "S.20",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.29"
 },
 {
 "id": "S.21",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.30"
 },
 {
 "id": "S.22",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.30"
 },
 {
 "id": "S.23",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.31"
 },
 {
 "id": "S.24",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.31"
 },
 {
 "id": "S.25",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.32"
 },
 {
 "id": "S.26",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.32"
 },
 {
 "id": "S.27",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.33"
 },
 {
 "id": "S.28",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.33"
 },
 {
 "id": "S.29",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.34"
 },
 {
 "id": "S.30",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.34"
 },
 {
 "id": "S.31",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.34"
 },
 {
 "id": "S.32",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.35"
 },
 {
 "id": "S.33",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.36"
 },
 {
 "id": "S.34",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.36"
 },
 {
 "id": "S.35",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.37"
 },
 {
 "id": "S.36",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.38"
 },
 {
 "id": "S.37",
 "type": "E",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.38"
 },
 {
 "id": "S.38",
 "type": "W",
 "flag": "A",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.39"
 },
 {
 "id": "S.39",
 "type": "W",
 "flag": "A *",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.39"
 },
 {
 "id": "S.40",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.40"
 },
 {
 "id": "S.41",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.40"
 },
 {
 "id": "S.42",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.41"
 },
 {
 "id": "S.43",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.41"
 },
 {
 "id": "S.44",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.41"
 },
 {
 "id": "S.45",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.41"
 },
 {
 "id": "S.46",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.41"
 },
 {
 "id": "S.47",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.42"
 },
 {
 "id": "S.48",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.42"
 },
 {
 "id": "S.49",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.42"
 },
 {
 "id": "S.50",
 "type": "M",
 "flag": "",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.42"
 },
 {
 "id": "END",
 "type": "W",
 "flag": "A",
-"pkg": "P4"
+"pkg": "P4",
+"shot": "P4.43"
 }
 ]
