@@ -22,6 +22,7 @@ Write into PLAN.md: Motion DNA, a through-line (one object or idea that opens AN
 - Say it openly if the tool cannot reach the reference look. Do not build anyway.
 
 ## Gate 4: Carrier-driven camera
+- **The Good Takeoff / Scenario:** the carrier is a different element from the previous scene each time, never an invented object that keeps flying through the film (REGELN §13.5a, skill `scenario-motion` §5). The camera rules below still apply to that element.
 - One hero carrier (orb, line, spark) is on screen almost always.
 - Compute the camera from the carrier's path: the look target is the carrier's average position over the last ~0.2 s plus a lead in its direction of travel; the camera body is the average over the last ~0.4 s. Result: motivated pans and perspective shifts, and the camera never overtakes the carrier.
 - Transitions are carrier actions: merge, contact, flood mask from the impact point, flight into an object, cloning into many.
@@ -31,7 +32,7 @@ Write into PLAN.md: Motion DNA, a through-line (one object or idea that opens AN
 - Check the carrier's speed numerically. It must never hit zero unintentionally; arrivals glide into a breathing hold.
 
 ## Gate 6: 5-second test before the full film
-Render only the first 5 s at final quality and get approval on the look and the camera. Only then build the rest in the same system.
+Render only the first 5 s at final quality and get approval on the look and the camera (for The Good Takeoff: approval by the motion critic agent, see `scenario-motion` §9). Only then build the rest in the same system.
 
 ## Gate 7: Review frames before every render
 - Keyframes every 0.33 s plus every transition.
@@ -42,6 +43,9 @@ Render only the first 5 s at final quality and get approval on the look and the 
 - Generate the VO with word timestamps. Then time the picture events (cards, numbers, claim words) so the key word lands on the frame the visual appears (±0.1 s).
 - Retime the picture to the voice. Speed the voice up by at most ~10 %.
 - Mix: duck the SFX bed about 6 dB only while the voice is speaking. Voice about 4 dB above the bed. −16 LUFS integrated.
+
+## Gate 8b: No silent shortcuts
+If time or budget does not allow a gate, ask the owner BEFORE skipping it, naming what is dropped and what it saves. Never skip the critique round before the render without that answer.
 
 ## Gate 9: Honest self-check
 Before delivering, estimate the similarity to the reference in % and name the biggest gap. Under ~70 %: fix it or say so plainly.
