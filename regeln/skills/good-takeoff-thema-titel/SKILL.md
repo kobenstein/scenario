@@ -6,7 +6,7 @@ description: "Thema und Titel für den nächsten The-Good-Takeoff-Film finden, b
 # Thema und Titel für The Good Takeoff
 
 Der Kanal ist englisch, Jakob schreibt Deutsch: Titel englisch, alles an Jakob deutsch.
-Dieser Skill ist der Ablauf. Die Regeln selbst stehen in `/mnt/project-files/scenario/schreibraum/REGELN.md` (§2 Thema, §8 Titel, §9 Thumbnails). **Zuerst REGELN.md lesen.** Bei Widerspruch gilt: Jakobs neueste Aussage > REGELN.md > dieser Skill.
+Dieser Skill ist der Ablauf. Die Regeln selbst stehen in `regeln/REGELN.md` im Repo `kobenstein/scenario` (maßgeblich; der Spiegel im Projektordner ist veraltet) (§2 Thema, §8 Titel, §9 Thumbnails). **Zuerst REGELN.md lesen.** Bei Widerspruch gilt: Jakobs neueste Aussage > REGELN.md > dieser Skill.
 
 ## Warum dieser Schritt der wichtigste ist (echte Kanaldaten, 20.11.2026)
 - Klickrate erklärt die Reichweite: Klickrate ↔ log(Aufrufe) r = 0,78, Bindung nur 0,29.

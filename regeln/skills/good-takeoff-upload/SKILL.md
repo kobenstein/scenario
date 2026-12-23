@@ -6,7 +6,7 @@ description: "Fertigen The-Good-Takeoff-Film per YouTube-API hochladen und einpl
 # Upload und Release für The Good Takeoff
 
 Gilt für jeden Langfilm, auch Neu-Uploads. Antwort an Jakob deutsch, alles auf YouTube englisch.
-Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln: `schreibraum/REGELN.md` §12.
+Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln: `regeln/REGELN.md` §12 (Repo).
 
 ## 1. Vor dem Upload prüfen
 1. **Richtiger Kanal:** `GET https://youtube.googleapis.com/youtube/v3/channels?part=id&mine=true` muss `UCozIWUuVxpyDVkNUXaOqPFg` liefern. Sonst abbrechen und Jakob melden (11.11. lag ein Token auf dem Privatkanal).

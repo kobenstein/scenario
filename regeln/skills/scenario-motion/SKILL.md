@@ -71,7 +71,7 @@ Jeder Beat nutzt mindestens zwei der drei Kontraste, und der Wow-Moment alle dre
   2. **Atmender Halt** (minimaler Push während der Erzähler spricht),
   3. **Rückzug** zum Maßstab-Kontrast (winzige Figur, riesige Sache), meist der Wow-Moment,
   4. **Match-Cut über eine Form** (Kreis wird Kreis: Mond → Pupille → Lampe), wenn die Szene wechselt.
-- **Jeder Szenenwechsel hat ein Träger-Element**, ohne Ausnahme. Ein Element aus Szene A trägt den Blick in Szene B: eine Form wird zur nächsten (Mond → Pupille → Lampe), ein Licht wandert, eine Linie läuft weiter, die Kamera fliegt in ein Objekt und die nächste Szene liegt darin. Vor dem Bauen wird für jeden Übergang notiert: Träger, Position im Bild, Richtung. Ein harter Schnitt ist nur erlaubt, wenn ein Träger über den Schnitt hinweg reimt (gleiche Form, gleiche Position, gleiche Bewegungsrichtung).
+- **Jeder Szenenwechsel hat ein Träger-Element**, ohne Ausnahme. Ein Element aus Szene A trägt den Blick in Szene B: eine Form wird zur nächsten (Mond → Pupille → Lampe), eine Linie läuft weiter, die Kamera fliegt in ein Objekt und die nächste Szene liegt darin. Vor dem Bauen wird für jeden Übergang notiert: Träger, Position im Bild, Richtung. Ein harter Schnitt ist nur erlaubt, wenn ein Träger über den Schnitt hinweg reimt (gleiche Form, gleiche Position, gleiche Bewegungsrichtung). **Der Träger ist jedes Mal ein anderes Element aus der Szene davor, nie ein erfundenes Objekt, das immer wieder durchs Bild fliegt** (kein wandernder Lichtpunkt, Funke, Papierflieger; Jakob 2.12., REGELN §13.5a). Das gilt auch gegen Gate 4 in `motion-director-gates`.
 
 ## 6. Timing
 
@@ -110,3 +110,16 @@ Jeder Beat nutzt mindestens zwei der drei Kontraste, und der Wow-Moment alle dre
 - Eingefrorene Frames: Kamera oder Objekte im kompletten Stillstand.
 - Mehr als ein Wow-Moment pro Szene; zwei Lichthelden gleicher Stärke im selben Bild.
 - Angst-Ästhetik als Selbstzweck: Bedrohliche Bilder brauchen im selben Szenario einen sichtbaren Gegenpol (Mission: aufklären und Wege zeigen).
+
+## 9. Bau-Ablauf pro Film (Pflicht, keine stillen Ausnahmen)
+
+Lehre aus #115 (22.12., Jakob: Animation „extrem schlecht“): Ein einziger Bau-Agent hat 147 Szenen in einem Durchgang gebaut, auf der Engine und den Bausätzen früherer Filme (#10, #13, #16, #95, #103), ohne Kritikrunde und ohne Überarbeitung, weil die Credits knapp waren. Jakob wurde nicht gefragt. Das darf nicht mehr still passieren. Gilt auch im Autonom-Modus.
+
+1. **Bauplan zuerst** (`docs/MOTION.md`, `docs/shots.md`): pro Station Beat Sheet, Übergangskarte (welches Element aus A wird welche Form in B), der eine Wow-Moment, Anteil Erklärgrafik 60–70 % (REGELN §13), Abschnitt „Nicht wiederholen“ mit den Bildideen der letzten 5 Filme.
+2. **Kein Vorfilm als Vorlage.** Engine und Render-Werkzeuge dürfen übernommen werden, Szenen, Motive und Bausätze (`fNN_kit`) früherer Filme nicht. Jedes Motiv wird für diesen Film neu komponiert.
+3. **Ein Bau-Agent pro Station** (3–4 Agenten, nacheinander oder höchstens zwei parallel), Modell ausdrücklich setzen (Opus 5.6), Denkstufe max. Jeder lädt zuerst diesen Skill, `motion-director-gates`, `fluid-motion-design` und `world-class-motion-design`. Höchstens ~40 Szenen pro Agent.
+4. **5-Sekunden-Test:** der Hook (erste ~20 s) wird zuerst fertig gebaut und vom Motion-Kritiker abgenommen, bevor der Rest im gleichen System entsteht.
+5. **Motion-Kritiker pro Station** (eigener Agent, frischer Kontext, baut nicht selbst): bekommt Kontaktbogen (alle 0,5 s + jeder Übergang), Skript-Abschnitt und `motion-director-gates`. Benotet 1–10: Bild zeigt den Satz, Bewegung/Kamera, Übergänge, Abwechslung gegen frühere Filme. Nennt die 5 schwächsten Szenen; die werden neu gebaut. Schluss bei Note ≥ 8, höchstens 3 Runden. Messwerte dazu: Schnitte/min, `calm.py`, stille Stellen < 5 % und keine > 2 s.
+6. **Render-Tor:** Gerendert wird erst, wenn in `docs/motion-kritik.md` für jede Station die letzte Note ≥ 8 steht und die Zeile „Motion-Kritik ✓ – frei zum Render“. Fehlt sie, rendert niemand.
+7. **Knappe Credits oder Zeit = Jakob fragen, vorher.** Reichen Credits oder Zeit nicht für Schritt 3–5, schickt der Thread Jakob eine Entscheidungskarte: was wegfällt (z. B. „nur 1 Kritikrunde“, „Station 3 einfacher“), was es spart, Alternative „Release einen Tag später“. Ohne Jakobs Antwort wird nicht vereinfacht. Jede Abweichung steht zusätzlich in der Stopp-4-Nachricht.
+8. **Stopp-4-Nachricht** trägt die Zeile „Motion: N Bau-Agenten, Kritik-Noten S1 x / S2 y / …, Abweichungen: keine | …“.
