@@ -36,9 +36,9 @@ Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt 
 3. **Staunen-Faktenzettel (Faktenschreiber).** Höchstens eine Seite, ~600 Wörter: die 10–15 stärksten Fakten, je ein Satz, gerundet, mit Quellen-ID. Dazu 3–5 Menschen mit einem Satz zu ihrer Geschichte und die Clip-Kandidaten mit Wortlaut. Kein Fließtext, keine Hintergründe, keine Einschränkungen außer einer pro Fakt, wenn er sonst falsch wäre. Die volle Recherche bleibt beim Faktencheck.
 4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin am Küchentisch erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
-6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker 8,5 oder mehr gibt, spätestens nach 3 Runden. Liegt die letzte Note dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
-7. **Regel-Prüfer.** Lässt `tools/regel_check.py` laufen, prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“ ausgeschrieben, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
-8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Note X/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
+6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung und Neuheit je 8,5 oder mehr gibt, spätestens nach 3 Runden. Liegt eine der beiden Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
+7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“ ausgeschrieben, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
+8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Bindung X/10, Neuheit Y/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
 
 ## Texter-Brief (genau das, nicht mehr)
 
@@ -113,7 +113,7 @@ Dann beantworte, je in einem Satz:
 6. Kann ich den Film einem Fremden in einem Satz erzählen, sodass er wissen will, wie er ausgeht? Welches starke Gefühl bleibt?
 7. Klingt etwas wie in einem der letzten fünf Filme oder wie in den drei Maßstab-Skripten (Einstieg, Satzmuster, Leitfrage, Metapher, Figur, Szene, Lösung, Schlussbild)? Jede Übernahme wird gestrichen. Zeile: „Abwechslung: geprüft gegen #A–#E und Maßstab-Skripte, gestrichen: …“
 
-Note 1–10 für „Würde ich bis zum Ende schauen?“ mit einem Satz Begründung. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
+Zwei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich bis zum Ende schauen?“) und **Neuheit** („Klingt das wie ein Film, den der Kanal schon gemacht hat?“, 10 = ganz neu). Die Runden in Schritt 6 enden erst, wenn beide 8,5 erreichen. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
 
 ## Lernschleife (wöchentlich, Montag)
 
@@ -130,9 +130,9 @@ Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem 
 - [ ] Faktenzettel höchstens eine Seite
 - [ ] Zehn-Sätze-Geschichte steht vor dem Text
 - [ ] Hook-Varianten nur für den Haupttitel
-- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Note ≥ 8,5 (oder nach 3 Runden ≥ 7), Abwechslungs-Zeile
-- [ ] Regel-Prüfer: `regel_check.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
+- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Bindung und Neuheit ≥ 8,5 (oder nach 3 Runden ≥ 7), Abwechslungs-Zeile
+- [ ] Regel-Prüfer: `regel_check.py` und `ueberschneidung.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
-- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen.
+- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen; eigene Neuheits-Note und `tools/ueberschneidung.py`.
