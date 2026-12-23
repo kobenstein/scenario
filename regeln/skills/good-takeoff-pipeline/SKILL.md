@@ -47,7 +47,7 @@ Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen a
 - Lehren jedes Films sofort in REGELN.md oder den passenden Skill, mit Datum.
 
 ## Modelle
-Texter und Kritiker: Fable 5.2 (vorher kurz testen). Recherche: Opus 5.6 (claude-opus-5-6) mit maximalem Aufwand (Jakob 21.12., vorher 5.5).
+Alle Agenten laufen auf Opus 5.6 (claude-opus-5-6) mit Denkstufe max: Texter, Hook, Kritiker, Recherche, Bau (Jakob 23.12.: Fable 5.2 nirgends mehr; vorher Texter und Kritiker auf Fable 5.2). Modell im Agent-Aufruf immer ausdrücklich setzen.
 
 ## Geräte und Ablage
 - Bauen bevorzugt in der Cloud. Am iMac nur auf der externen Platte „Jakob - 6A“ (Ordner `2026_TheGoodTakeoff`), nie Desktop, Downloads oder /tmp. Vor einer „offline“-Meldung die Geräteliste prüfen.

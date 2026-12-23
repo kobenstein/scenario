@@ -22,9 +22,9 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 | Rolle | Modell | Bekommt | Bekommt nie |
 |---|---|---|---|
 | Faktenschreiber | Opus 5.6, max | Rohrecherche, Gerüst | – |
-| Texter | Fable 5.2, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
-| Hook-Schreiber | Fable 5.2, max | Texter-Brief + fertiges Skript | wie Texter |
-| Zuschauer-Kritiker | Fable 5.2, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
+| Texter | Opus 5.6, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
+| Hook-Schreiber | Opus 5.6, max | Texter-Brief + fertiges Skript | wie Texter |
+| Zuschauer-Kritiker | Opus 5.6, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
 | Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
 
 Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
@@ -145,3 +145,4 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 ## Änderungen
 - 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Abgleich mit den alten Fassungen vom 24.10. (`schreibraum/scenario-script-SKILL-v3.md`) und 28.10. (`…-neu.md`): Tiefe-Werkzeuge, Lösungen mit vier Säulen, Steelman und Verantwortung wieder aufgenommen. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen; eigene Neuheits-Note und `tools/ueberschneidung.py`.
 - 23.12.2026: Staunen als dritte Note des Zuschauer-Kritikers, Ziel 8,5 wie Bindung und Neuheit (Jakob: „ja bitte auch aufnehmen“).
+- 23.12.2026: Texter, Hook-Schreiber und Zuschauer-Kritiker laufen auf Opus 5.6 mit Denkstufe max statt Fable 5.2 (Jakob: „nicht mehr Fable 5.2 nehmen, sondern Opus 5.6, überall“; Grund: Nutzungsguthaben, Opus kostet die Hälfte).
