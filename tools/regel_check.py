@@ -171,6 +171,33 @@ def pruefe(pfad):
     if erst and not erst.group(0).lower().startswith("artificial"):
         print(f"  ERSTES AI  „{erst.group(0)}“: „artificial intelligence“ ausschreiben, nie AI/A.I. (REGELN §5.4)")
         funde += 1
+    # §5.4 (Jakob 16.12. + 23.12.): Kürzel im Sprechertext immer ausschreiben (AI, AGI, ASI)
+    gesprochen = re.sub(r"\[[^\]]*\]", " ", roh)
+    kuerzel = re.findall(r"\bA\.?G\.?I\b\.?|\bA\.?S\.?I\b\.?|\bA\.I\.|\bAI\b", gesprochen)
+    if kuerzel:
+        print(f"  KÜRZEL  {len(kuerzel)}× {sorted(set(kuerzel))}: ausschreiben (artificial intelligence, "
+              f"artificial general intelligence, artificial superintelligence; REGELN §5.4)")
+        funde += 1
+    # §5.4b (Jakob 23.12., #118 „he sells the product hast du sicher schon 20 mal gesagt“):
+    # keine Wendung ab 4 Wörtern öfter als 2× im selben Skript (Kernsatz: Hook + Ende)
+    w = re.findall(r"[a-z]+(?:'[a-z]+)?", gesprochen.lower())
+    zaehl = {}
+    for i in range(len(w) - 3):
+        k = " ".join(w[i:i + 4])
+        zaehl[k] = zaehl.get(k, 0) + 1
+    fuell = set("the a an and or but of to in on at for with is are was it that this you your we our "
+                "they he she his her be not just what if so as by from can will would do does".split())
+    oft = sorted(((n, k) for k, n in zaehl.items()
+                  if n >= 3 and sum(t not in fuell for t in k.split()) >= 2), reverse=True)
+    gezeigt = []
+    for n, k in oft:
+        drei = {" ".join(k.split()[j:j + 3]) for j in range(2)}
+        if any(d in g for _, g in gezeigt for d in drei):
+            continue
+        gezeigt.append((n, k))
+    for n, k in gezeigt[:10]:
+        print(f"  WIEDERHOLUNG  {n}× „{k} …“ (Regel: höchstens 2× pro Skript, REGELN §5.4b)")
+    funde += len(gezeigt)
     abschnitt, harte = pruefe_fenster(roh)
     for grund, wort in harte:
         print(f"  HART 0:30–1:00  {grund}: „{wort}“")
