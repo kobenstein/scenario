@@ -1,0 +1,203 @@
+{
+ "_comment": "Film 115 clip cuts from the iMac (Drive #115/3 Rohmaterial/115-clips, 22.12.). in/out = seconds in the cut file (1 s margin each side).",
+ "C1": {
+  "ampel": "gruen",
+  "file": "C1.mp4",
+  "in": 0.88,
+  "out": 7.3,
+  "len": null,
+  "speaker": "Peter Yoon",
+  "role": "Biologist, Anthropic",
+  "year": "2026",
+  "src": "Anthropic podcast · 11 Dec 2026",
+  "transcript": "It could take an entire PhD, so five years or six years of time to be able to figure out just one gene.",
+  "cues": [
+   "It could take an entire PhD,",
+   "so five years or six years of time",
+   "to be able to figure out",
+   "just one gene."
+  ],
+  "align": [
+   "it could take an entire phd",
+   "so five years or six years of time",
+   "to be able to figure out",
+   "just one gene"
+  ],
+  "source": "https://www.youtube.com/watch?v=eog15BLdmh4 668.6-674.6",
+  "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+  "lower_third": "PETER YOON · ANTHROPIC BIOLOGIST · ORIGINAL FOOTAGE",
+  "src_start": 668.6,
+  "src_end": 674.6,
+  "einordnung": "A biologist at Anthropic, the company behind Model Seven, names the old price of a single answer."
+ },
+ "C2": {
+  "ampel": "gruen",
+  "file": "C2.mp4",
+  "in": 0.88,
+  "out": 9.14,
+  "len": null,
+  "speaker": "Eric Kauderer-Abrams",
+  "role": "Head of biology, Anthropic",
+  "year": "2026",
+  "src": "Anthropic podcast · 11 Dec 2026",
+  "transcript": "It was told to do X, and in the process of doing X, it noticed Y and decided, screw it, I'm just going to go check this out because it looks interesting.",
+  "cues": [
+   "It was told to do X,",
+   "and in the process of doing X,",
+   "it noticed Y and decided,",
+   "screw it, I'm just going to go",
+   "check this out",
+   "because it looks interesting."
+  ],
+  "align": [
+   "it was told to do x",
+   "and in the process of doing x",
+   "it noticed y and decided",
+   "screw it, i'm just going to go",
+   "check this out",
+   "because it looks interesting"
+  ],
+  "source": "https://www.youtube.com/watch?v=eog15BLdmh4 1574.46-1582.3",
+  "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+  "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+  "src_start": 1574.46,
+  "src_end": 1582.3,
+  "einordnung": "Its head tells it like this."
+ },
+ "C3": {
+  "ampel": "gruen",
+  "file": "C3.mp4",
+  "in": 0.88,
+  "out": 6.8,
+  "len": null,
+  "speaker": "Eric Kauderer-Abrams",
+  "role": "Head of biology, Anthropic",
+  "year": "2026",
+  "src": "Anthropic podcast · 17 Dec 2026",
+  "transcript": "Now we wake up every morning to a new feed with hundreds of findings.",
+  "cues": [
+   "Now we wake up every morning",
+   "to a new feed",
+   "with hundreds of findings."
+  ],
+  "align": [
+   "now we wake up every morning",
+   "to a new feed",
+   "with hundreds of findings"
+  ],
+  "source": "https://www.youtube.com/watch?v=mY9lemOtqmU 68.52-74.02",
+  "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+  "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+  "src_start": 68.52,
+  "src_end": 74.02,
+  "einordnung": "Now the head of that team describes his mornings."
+ },
+ "C4": {
+  "ampel": "gruen",
+  "file": "C4.mp4",
+  "in": 0.88,
+  "out": 9.76,
+  "len": null,
+  "speaker": "Eric Kauderer-Abrams",
+  "role": "Head of biology, Anthropic",
+  "year": "2026",
+  "src": "Anthropic podcast · 17 Dec 2026",
+  "transcript": "They're not scientific discoveries. They're not definitively proved yet. We still need to go in the lab and evaluate these things, and they don't deserve to be called discoveries till we get there.",
+  "cues": [
+   "They're not",
+   "scientific discoveries.",
+   "They're not definitively",
+   "proved yet.",
+   "We still need to go in the lab",
+   "and evaluate these things,",
+   "and they don't deserve",
+   "to be called discoveries",
+   "till we get there."
+  ],
+  "align": [
+   "they're not",
+   "scientific discoveries",
+   "they're not definitively",
+   "proved yet",
+   "we still need to go in the lab",
+   "and evaluate these things",
+   "and they don't deserve",
+   "to be called discoveries",
+   "till we get there"
+  ],
+  "source": "https://www.youtube.com/watch?v=mY9lemOtqmU 179.88-188.34",
+  "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+  "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+  "src_start": 179.88,
+  "src_end": 188.34,
+  "einordnung": "The head of the team is blunt about where it stands."
+ },
+ "C11": {
+  "ampel": "gruen",
+  "file": "C11.mp4",
+  "in": 0.88,
+  "out": 4.72,
+  "len": null,
+  "speaker": "Terence Tao",
+  "role": "Mathematician",
+  "year": "2026",
+  "src": "Numberphile · Oct 2026",
+  "transcript": "We are transitioning from an era of proof scarcity to proof abundance.",
+  "cues": [
+   "We are transitioning",
+   "from an era of proof scarcity",
+   "to proof abundance."
+  ],
+  "align": [
+   "we are transitioning",
+   "from an era of proof scarcity",
+   "to proof abundance"
+  ],
+  "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw 20.62-24.04",
+  "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
+  "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
+  "src_start": 20.62,
+  "src_end": 24.04,
+  "einordnung": "That same month, he named what is happening."
+ },
+ "C12": {
+  "ampel": "gruen",
+  "file": "C12.mp4",
+  "in": 0.96,
+  "out": 12.05,
+  "len": null,
+  "speaker": "Terence Tao",
+  "role": "Mathematician",
+  "year": "2026",
+  "src": "Numberphile · Oct 2026",
+  "transcript": "We had this pile of stuff to go through, which we didn't ask for, but we have it anyway. And there will be some good stuff in there and some rubbish, but we don't know what the percentages are yet.",
+  "cues": [
+   "We had this pile of stuff",
+   "to go through,",
+   "which we didn't ask for,",
+   "but we have it anyway.",
+   "And there will be",
+   "some good stuff in there",
+   "and some rubbish,",
+   "but we don't know",
+   "what the percentages are yet."
+  ],
+  "align": [
+   "we had this pile of stuff",
+   "to go through",
+   "which we didn't ask for",
+   "but we have it anyway",
+   "and there will be",
+   "some good stuff in there",
+   "and some rubbish",
+   "but we don't know",
+   "what the percentages are yet"
+  ],
+  "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw 1155.56-1166.4",
+  "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
+  "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
+  "src_start": 1155.56,
+  "src_end": 1166.4,
+  "einordnung": "Here is how he describes the rest."
+ }
+}

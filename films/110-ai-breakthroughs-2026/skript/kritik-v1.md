@@ -340,3 +340,6 @@ Nach "… not why." ergänzen: "So can a machine find something new?" Den Satz z
 **15. Kleinteile.** Platz 13: Stempel CONFIRMED/CLAIMED, Infokarten zu #88 und #55. Monats-Satzanfänge auf die Hälfte. Zwei "Who checked it?" weniger. "the model Claude" → "Claude". [pause] nach vier bis fünf Enthüllungen. Aussprache-Liste ergänzen: OpenAI, Navier–Stokes, Herculaneum, Buzzard, Gowers, Dominica, leukaemia, Riemann, papyrologists.
 
 **Zur Entscheidung im Hauptstrang (keine Textkorrektur):** Baidu (Platz 29) in Waymo (Platz 17) aufgehen lassen und Platz 29 an einen nur behaupteten Fund geben (E6 oder E13 aus den Ersatzkandidaten). Dann fällt in den ersten zwei Minuten ein Stempel, der nicht "confirmed" heißt, und das Stempel-Spiel bekommt Spannung. Heute sind 27 von 30 Plätzen bestätigt.
+
+## Nachtrag 23.12.2026 – Abwechslungs-Check (REGELN §16)
+Abwechslung: geprüft gegen die §16-Muster der Good-2050-Filme (#74, #89, #95–#102) und die Abo-Sätze von #89, #99, #113 – gestrichen: der alte Standard-Abo-Satz („This channel exists for one reason …“), der zweimal wortgleich stand; beide Stellen neu formuliert (Mitte: „Thirty discoveries …“, Schluss: „Some of these finds may save your life …“). Kein 2050-Einstieg, keine „So who …?“-Leitfrage, kein Fonds/Norwegen/Anteil, keine Morgen-Szene. Kurs-Satz unverändert (bleibt wortgleich).

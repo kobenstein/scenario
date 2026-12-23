@@ -233,7 +233,7 @@ So the first answer: a find becomes a discovery when someone independent finds i
 
 [BILD: The half-finished constellation over the city. Channel mark. No QR code.]
 
-This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+Thirty discoveries, and every one of them still has to land in the right hands. That is what this channel is for: making sure superintelligence turns out well for all of us, not only for the labs that build it. Want to help? Subscribe.
 
 Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
 
@@ -363,7 +363,7 @@ This was the year artificial intelligence stopped talking and started discoverin
 
 The checking and the sharing are still up to people. So here is what a good next year looks like. The second reader tested in every country's screening rooms, not only in Sweden's. The strongest tools in the hands of defenders first. And every claim open to someone who can check it. Health systems and labs decide the first two. The third starts with you, and three questions.
 
-This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+Some of these finds may save your life one day. Whether they reach you is still being decided. This channel is here so that superintelligence ends well for everybody, including the person still waiting for that second reader. Are you in? Then subscribe.
 
 Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
 

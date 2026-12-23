@@ -669,7 +669,7 @@
   "nr": 82,
   "ordner": "82-ai-was-built-on-your-work",
   "titel": "AI Was Built on Your Work",
-  "video": "G_4bGyj4Ho8",
+  "video": "WsMMqtMZo2I",
   "veroeffentlicht": "2026-12-16",
   "skript_quellen": [
    "film-82-theft-of-labor"
@@ -712,5 +712,29 @@
   ],
   "thumbnail_quelle": "drive:#89/2 Thumbnails (V3 aiforall)",
   "code_herkunft": "claude/project-thread-9iycrj:films/89-power-in-2050"
+ },
+ {
+  "nr": 115,
+  "ordner": "115-ai-discoveries",
+  "titel": "Model 7 Just Made AI Discovery Exponential",
+  "video": "X4yjVDYR8LU",
+  "veroeffentlicht": "2026-12-22T16:00:00Z",
+  "skript_quellen": [
+   "films/115-ai-discoveries/skript"
+  ],
+  "thumbnail_quelle": "drive:#115/2 Thumbnails (V2: a-kurve, b5-balken-beschriftet, c-helix)",
+  "code_herkunft": "films/115-ai-discoveries/code"
+ },
+ {
+  "nr": 105,
+  "ordner": "105-hinton-ai-will-break-the-banks",
+  "titel": "Hinton: AI Will Break the Banks",
+  "video": "-cs5W9hUSJo",
+  "veroeffentlicht": "2026-12-20T16:00:00Z",
+  "skript_quellen": [
+   "films/105-hinton-ai-will-break-the-banks/skript"
+  ],
+  "thumbnail_quelle": "drive:#105/2 Thumbnails (V5: a-ai-breaks-your-bank, b-your-money-isnt-safe, c-banks-arent-safe-godfather-gross)",
+  "code_herkunft": "films/105-hinton-ai-will-break-the-banks/code"
  }
 ]

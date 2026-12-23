@@ -1,0 +1,58 @@
+# #98 Your Health in 2050 If We Get AI Right · Gerüst v1 (12.12.2026)
+
+Titel (Jakob 12.12. gewählt): „Your Health in 2050 If We Get AI Right“ (38) · Bildtext „HEALTH IN 2050“.
+Bibel: 10-pfadkarte-v2 Film 8 = C1 (Heilung, die überall ankommt) + Körper-Teil 05·P8 (gesunde Jahre für alle). Eigene Weiche: der Preis im Moment der Entdeckung.
+Nordstern: „Weniger Leid, mehr Gedeihen – für alle, die fühlen, auf einer lebendigen Erde, heute und morgen.“
+Motto: KI hilft uns, über uns hinauszuwachsen – die Arbeit bleibt unsere. Nie „die Maschine rettet uns“, nie „KI heilt alles“.
+Fakten: NUR faktenzettel.md (Ampel beachten; GELB nur mit weicher Formulierung, ROT nie).
+
+## Abgrenzung (hart)
+- #15 Jahrhundert + #54 Heilung: Lenacapavir 40 $, Amodei „50–100 years in 5–10“, Ramakrishnan, Topol, Moderna, Phase-1-Quote, Isomorphic, Hep C → höchstens 1 Satz Rückgriff, Lenacapavir gar nicht.
+- #20 Altern / #73 Won't Die: Langlebigkeit (Kurzweil, de Grey, Altos, Retro, XPRIZE, 64 % kürzer-aber-gesund, Sofosbuvir, Louisiana, Patent-Pool, Gentherapie-Preise) → nur ein Rückgriff-Satz („Wir haben dir gezeigt, wer das Altern stoppen will – hier geht es darum, wer die Jahre bekommt“).
+- Film 2037: MASAI, PRAIM, Penda, TRICORDER → nicht verwenden. REGELN §2.5c: Diagnose-Stationen sparsam; hier handelt der Film von Medizin, aber Schwerpunkt Zugang/Preis, nicht Diagnose-Wunder.
+- #74 Leben 2050: dessen Gesundheitsszene nicht wiederholen.
+- Geschwister: #99 Retirement (Pflege, Alter, Rente), #100 Armut (Weltboden 304 Mrd. $), #96 Money (Anteil/Dividende), #97 Job, #95 Weg (alle Weichen), #89 Macht → nur Rückgriff, keine Doppelung.
+
+## Fundament (REGELN §11)
+1. Fokus: Das ist eine Geschichte darüber, ob die Heilmittel, die KI finden wird, bei dir und bei allen ankommen. Spannend ist: Der Engpass ist nicht die Entdeckung – es ist der Preis, der Weg und die Menschen vor Ort. Und der Preis wird in einem einzigen Moment entschieden.
+2. Frage hinter der Frage: Werden nur Reiche länger und gesünder leben?
+3. Eine Erkenntnis: Zwischen „entdeckt“ und „bei allen“ liegt heute im Median 8 Jahre – und diese Lücke ist eine Entscheidung, keine Naturgewalt. Wer den Preis festlegt, bevor das Mittel auf den Markt kommt, kann sie schließen.
+4. Missverständnis: „KI heilt bald alle Krankheiten – dann wird alles gut.“ Gebrochen: Stand Dezember 2026 ist noch kein einziges KI-entdecktes Medikament zugelassen; und selbst wenn sie kommen, kommen sie ohne Regel so spät zu den Ärmsten wie heute.
+5. Wert: Gerechtigkeit – Gesundheit darf nicht am Kontostand hängen.
+
+**Leitgedanke / Kernsatz (Hook anklingen, Schluss zurück):** „A cure is a discovery. A cure for everyone is a decision.“
+
+## Uhr / Rätsel mit Fortschritt
+Die **Lücken-Uhr**: Eine Uhr zeigt „8 YEARS“ – die Zeit, die ein unentbehrliches Medikament heute im Median braucht, bis es die ärmsten Länder erreicht (reiche: 2,7). Jede Station dreht sie zurück (Preis → Menschen → Weltregel), Ziel 2050: 0 – ein neues Mittel kommt im selben Jahr in Kisumu an wie in Dortmund/Ohio. Große Schleife: Schaffen wir es auf null, und wer muss dafür was entscheiden?
+
+## Hook (0–60 s)
+- 0–3: Erste Worte mit Titelworten: „Your health in 2050, if we get A.I. right, …“ Bild: Thumbnail-Motiv + „HEALTH IN 2050“.
+- 3–30: Du-Szene, sichtbarer Einsatz: Du bist um die 60. Eine Nachricht kommt, bevor du dich krank fühlst: Risiko gestiegen, Termin morgen, Befund winzig, heilbar, Behandlung bezahlt. Kein Brief „in fünf Monaten“. Dann EINE Hauptfrage: Wenn KI Heilmittel schneller findet als je zuvor – bekommst du sie? Oder nur, wer zahlen kann?
+- 30–50: Wendung (EINE Zahl): Heute erreicht ein unentbehrliches Medikament die ärmsten Länder im Schnitt acht Jahre nach den reichsten. Acht Jahre. Und die Lücke hat sich seit Jahrzehnten kaum bewegt.
+- 50–60: Erster Gewinn: Diese Lücke ist kein Naturgesetz. Sie wird entschieden – meist in einem einzigen Moment, wenn ein Mittel noch neu ist. Öffnet: Wer sitzt an diesem Tisch, wenn KI Heilmittel zu Hunderten findet?
+(Keine Firmen, keine Statistik außer der einen Zahl, kein Zitat vor 0:30.)
+
+## Stationen (Fragen-Kette, but/therefore)
+1. **Was KI an deinem Körper wirklich ändert (persönlich zuerst, §3d):** Von Reparatur zu Vorbeugen. Delphi-2M schätzt das Risiko für über 1.000 Krankheiten bis zu 20 Jahre voraus (noch nicht in der Klinik). Ärzte bekommen etwas Zeit zurück (16 Min. pro Tag, „modest“) – ehrlich klein. Missverständnis brechen: Stand Dezember 2026 kein einziges KI-entdecktes Medikament zugelassen; erste Entscheidung Anfang 2027. CLIP C1 Hassabis (das große Versprechen) → sofort einordnen (§1.9a: wer, welches Interesse; 50 Mrd. Bewertung, noch kein Patient). ABER: Selbst wenn die Entdeckung schneller wird – was bleibt langsam? DESHALB → die Uhr.
+2. **Die Uhr entsteht – wie es beim letzten Wundermittel lief:** HIV: 2001 bot ein indischer Hersteller die Dreifachtherapie für 350 $ im Jahr statt ~10.400 $. Trotzdem hatten Ende 2003 nur ~100.000 von 4 Mio. Menschen in Afrika, die sie dringend brauchten, Zugang; jedes Jahr starben über 2 Mio., laut WHO vor allem mangels Zugang – wegen der Preise UND weil Gesundheitshelfer fehlten. Zwei Lehren: Preis und Menschen. Heute: 8 Jahre Median, kaum verändert. → [MID-ROLL] „Was müsste passieren, damit diese Uhr auf null steht – bevor das nächste Wundermittel kommt?“
+3. **Erste Drehung: der Preis ist eine Entscheidung (Lösung klar benennen bis ~40 %, §1.7a):**
+   - Beweis 1, reiches Land, verhandelt: Ab Januar 2027 zahlt Medicare für Ozempic 274 $ statt 959 $ Listenpreis (−71 %); das oberste US-Gericht hat die Klagen der Hersteller 2026 abgewiesen.
+   - Beweis 2, Patentende: In Indien kostet das Generikum seit März 2026 rund 14 $ im Monat; US-Listenpreis über 1.000 $. Dasselbe Wirkprinzip. (Kanada-Gebühr-Anekdote nur mit „reportedly“, optional.)
+   - Beweis 3, Billig machen als Unternehmer: Devi Shetty, Bypass ~2.000–2.700 $ in Bangalore vs. Median ~57.000 $ in den USA (Aggregator-Zahl → „around“). CLIP C2 Shetty („healthcare from wealth“), Wortlaut prüfen.
+   - Drei Bauarten, je Vor-/Nachteil: (A) Staat verhandelt/kauft Zugang statt Packungen – sofort für alle, aber nur große Käufer haben Macht; (B) Abo-Modell („pay for having, not selling“, England Antibiotika ab 2027, 100 Mio. £/Jahr) – planbar, aber teuer für Haushalte; (C) offen/Generika/Massenfertigung – riesiger Preissturz, aber erst nach Patentende oder freiwillig.
+   - DIE LÖSUNG (klar vertreten): Den Preis im Moment der Entdeckung festschreiben. Jedes Mittel, das mit öffentlichem Geld oder öffentlichen Daten gefunden wird – und KI-Forschung steht auf öffentlichen Daten –, bekommt seinen Zugangspreis, bevor es auf den Markt kommt. Gegenleistung statt Geschenk.
+   - Preis: Wer zahlt? Öffentliches Geld; Hersteller verzichten auf den höchsten Preis. Feste Gegenstimme ehrlich: „Niedrigere Preise töten Innovation“ (Pharmaverbände) – halb wahr; Antwort: Abo/Belohnung hält den Anreiz, und wenn KI das Entdecken billiger macht, schrumpft die Begründung für Höchstpreise. CLIP C4 Gegenstimme (Doudna/Skeptiker) optional.
+   - Naturzeile: Abo entkoppelt Einnahmen von verkauften Packungen → weniger Übergebrauch von Antibiotika (Mensch, Tier, Umwelt). Gesundheitssysteme verursachen 4,6 % der Treibhausgase – Vorbeugen ist auch Klimaschutz.
+   - Erster Abo-Aufruf direkt nach dieser Auflösung (mit Mission, als Frage).
+4. **Zweite Drehung: ein Heilmittel ohne Menschen ist eine Pressemitteilung (Süd-Szene, Menschen handeln selbst):** Kenia: 100.000 Community Health Promoters, Rucksack mit Waage, Thermometer, Maßband, Smartphone, je 100 Haushalte, ~39 $ im Monat, bezahlt von Staat und Counties – manchmal zu spät. Das Ministerium will KI einbauen, die Muster erkennt (angekündigt, nicht belegt). Szene 2050 (Synthese, klar als Szenario): Kisumu, Akinyi kniet neben einem fiebernden Zweijährigen; das Telefon hilft einschätzen, die Ärztin kommt per Video dazu, Akinyi erklärt auf Dholuo; Antibiotikum kostet so viel wie ein Brot; die Daten bleiben beim kenianischen Ministerium. Preis: Akinyi wird bezahlt – Kenia hat dafür umgebaut. WHO: 11 Mio. Gesundheitsfachkräfte fehlen bis 2030. Binagwaho-Zitat (Texttafel) „Community engagement is the cornerstone…“. Kinder: 4,9 Mio. unter fünf starben 2024, die meisten mit billigen, bekannten Mitteln vermeidbar. → [MID-ROLL] vor Station 5: „Doch selbst mit billiger Medizin und Helfern überall bleibt eine Lücke – und sie verläuft mitten durch reiche Länder.“
+5. **Dritte Drehung: gesunde Jahre für alle, nicht ewiges Leben für wenige (Körper kurz):** England: Frauen in den ärmsten Gegenden ~48 gesunde Lebensjahre, in den reichsten ~68½ – zwanzig gesunde Jahre im selben Land. (Chetty USA nur falls nötig, eine Zahl reicht.) Rückgriff #73 in einem Satz. Ziel: die Lücke der gesunden Jahre schließen; Vorbeugen ist billig und wirkt am meisten bei denen, die heute am wenigsten haben. Was es von dir verlangt: Vorsorge und Lebensweise nicht an die Maschine abgeben (die App sagt dir das Risiko; laufen musst du selbst).
+6. **Die Weltregel und der Weg nach vorn (12 Monate + Etappen):** Es gibt schon einen Entwurf für „Preis im Moment der Entdeckung“ auf Weltebene: Das Pandemieabkommen der WHO will, dass Hersteller 20 % ihrer laufenden Produktion an die WHO geben, mindestens die Hälfte davon gespendet; der Anhang soll im Mai 2027 beschlossen werden – schon einmal verschoben. Amodei-Texttafel „terrible moral failure“ + sein eigener Zeitrahmen 5–10 Jahre für die Ärmsten ≈ heutige 8 Jahre → „Wenn das ‚gut‘ ist, zielen wir zu niedrig.“ (Offenlegung Anthropic nur in Beschreibung.) [MID-ROLL] (Abstand prüfen; alternativ hier statt Station 4).
+   Etappen: 2030 erste KI-entdeckte Mittel zugelassen, jede öffentlich geförderte Biologie-KI mit Zugangsklausel · 2035 KI-Hilfe in jeder Erstversorgungsstelle, offline, in lokalen Sprachen, mit bezahlten Menschen · 2040 niemand gerät mehr wegen Medikamentenkosten in Armut · 2050 ein neues Mittel kommt im selben Jahr in Kisumu an wie in Ohio – die Uhr steht auf null.
+   Was es von uns verlangt (konkret, §6.5): Entscheiden, bevor die Welle kommt; öffentlich zahlen; Hersteller verzichten auf den Höchstpreis; Menschen ausbilden und bezahlen; selbst vorsorgen. In den nächsten 12 Monaten: Mai 2027 Weltgesundheitsversammlung (Regierung fragen, wo sie steht); Zugangsklausel für öffentlich geförderte Forschung einfordern; die eigene Vorsorge-Untersuchung machen.
+   Kernsatz zurück: „A cure is a discovery. A cure for everyone is a decision.“ → zweiter Abo-Aufruf mit Mission → Kurs-Satz wörtlich → Schlussbild: Uhr auf 0, Akinyi und du am selben Tag mit demselben Mittel. Teaser optional auf Geschwisterfilm (Retirement/Money).
+
+## Clip-Stellen (3–6, Sätze am Video prüfen)
+C1 Hassabis (Cleo Abram C0gErQtnNFE ~12:30 oder 60 Minutes ~11:11 „within the next decade or so“) – Versprechen, danach einordnen · C2 Shetty (MyGov Gl4ddeWNiKI 00:48:09 „healthcare without wealth“) · C3 Binagwaho (FINN -Sg2Vdmlmz8, Rechte klären; sonst Texttafel) · C4 Doudna (Bloomberg n-hWHV2ZKOA) als nüchterne Stimme, optional · C5 Gates „support, not replace“ als Texttafel (geschrieben).
+
+## Pflicht
+2× subscribe mit Mission · Kurs-Satz wörtlich („Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.“) · 3× [MID-ROLL] (erster ≥2:00, 2–4 min Abstand, letzter ≥75 s vor Abspann) · Süd-Szene mit handelnden Menschen · Naturzeile · feste Gegenstimme · Preis (wer zahlt) · Etappen 2030/35/40 · 12-Monats-Schritte · keine Ich-Sätze · Utopie gekennzeichnet („if we get A.I. right“, SCENARIO-Einblendungen) · ~1.400–1.550 Wörter · max ~1 Zahl pro Minute gesprochen und rund.
