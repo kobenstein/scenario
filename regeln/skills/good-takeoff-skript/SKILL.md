@@ -14,7 +14,7 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 ## Aufteilung mit REGELN.md
 
 - **Dieser Skill:** wie geschrieben wird (Rollen, Eingaben, Handwerk, Kritik, Ablauf). Er ersetzt REGELN §11 „Handwerk“ und den alten Skill `scenario-script`.
-- **REGELN.md:** was ein fertiges Skript formal erfüllen muss (Pflichtsätze, Marken, Länge, Bann-Liste, Clips, Abwechslung). Das prüft nur der Regel-Prüfer in Schritt 6, zusammen mit `tools/regel_check.py`.
+- **REGELN.md:** was ein fertiges Skript formal erfüllen muss (Pflichtsätze, Marken, Länge, Bann-Liste, Clips, Abwechslung). Das prüft nur der Regel-Prüfer in Schritt 7, zusammen mit `tools/regel_check.py`.
 - **Der Texter und der Zuschauer-Kritiker lesen REGELN.md nie.** Neue Story- oder Handwerks-Regeln von Jakob kommen in diesen Skill (Datum dazu), Pflicht- und Formregeln in REGELN.md. Nichts steht an beiden Stellen.
 
 ## Die Rollen
@@ -36,7 +36,7 @@ Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt 
 3. **Staunen-Faktenzettel (Faktenschreiber).** Höchstens eine Seite, ~600 Wörter: die 10–15 stärksten Fakten, je ein Satz, gerundet, mit Quellen-ID. Dazu 3–5 Menschen mit einem Satz zu ihrer Geschichte und die Clip-Kandidaten mit Wortlaut. Kein Fließtext, keine Hintergründe, keine Einschränkungen außer einer pro Fakt, wenn er sonst falsch wäre. Die volle Recherche bleibt beim Faktencheck.
 4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin am Küchentisch erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
-6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald der Schnitt der Noten 8,5 erreicht oder nach 3 Runden. Liegt er nach 3 Runden unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
+6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker 8,5 oder mehr gibt, spätestens nach 3 Runden. Liegt die letzte Note dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
 7. **Regel-Prüfer.** Lässt `tools/regel_check.py` laufen, prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“ ausgeschrieben, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
 8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Note X/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
 
@@ -133,7 +133,7 @@ Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem 
 - [ ] Faktenzettel höchstens eine Seite
 - [ ] Zehn-Sätze-Geschichte steht vor dem Text
 - [ ] Hook-Varianten nur für den Haupttitel
-- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Schnitt ≥ 8,5 (oder 3 Runden und ≥ 7), Abwechslungs-Zeile
+- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Note ≥ 8,5 (oder nach 3 Runden ≥ 7), Abwechslungs-Zeile
 - [ ] Regel-Prüfer: `regel_check.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
