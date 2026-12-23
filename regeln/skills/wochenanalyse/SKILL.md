@@ -32,11 +32,12 @@ Jakob ruft den Skill selbst auf. Keine geplante Routine. Antwort an Jakob auf De
 5. **Kurve gegen Skript:** auffällige Abfälle/Anstiege mit dem Satz abgleichen, der gerade lief (Untertitel-Pfad aus `merkmale.csv`). Besonders 0:16–0:50 prüfen.
 6. **Konkurrenz:** Filme direkter Konkurrenten mit ≥ 3× deren Normalwert in den letzten 14 Tagen (Skript-Ausgabe) kurz einordnen.
 7. **Logbuch:** jede offene Hypothese prüfen (bestätigt / widerlegt / offen, mit Zahl). Höchstens 3 neue aufnehmen, jede mit Beobachtung, Änderung, Messgröße, „Widerlegt, wenn“.
+7b. **Skript-Lernschleife** (Skill `good-takeoff-skript`, Abschnitt „Lernschleife“): Jakobs Skript-Feedback der Woche aus `regeln/feedback-log.md` und dem Feedbackraum plus die größten Ausstiegsstellen aus Schritt 5, je mit dem Satz, der lief. Was sich wiederholt, als Vorschlag für „Für den Texter“ oder die Kritiker-Fragen in den Bericht (Übernahme erst nach Jakobs Freigabe, Abschnitt bleibt ≤ 1 Seite).
 8. **Bericht** `DATUM/bericht.md` schreiben, eine Seite, drei Abschnitte wie oben.
 9. **An Jakob:** 3–5 Sätze Deutsch: wichtigster Befund, was bestätigt/widerlegt ist, die bis zu 3 Änderungen für den nächsten Batch.
 
 ## Regeln
 - Nur echte Zahlen, nie hochrechnen. Analytics hinkt ~2 Tage hinterher; die Woche endet vorgestern.
 - Die Kurve zeigt, **wo** Leute gehen, nicht **warum**. Ursache gilt erst als sicher, wenn die Änderung im nächsten Batch getestet ist.
-- Bestätigte Hypothesen werden **erst nach Jakobs Freigabe** in `schreibraum/REGELN.md` oder Skills übernommen.
+- Bestätigte Hypothesen werden **erst nach Jakobs Freigabe** in `regeln/REGELN.md` (Repo) oder Skills übernommen.
 - Nach dem Schreiben in den Projektordner ~10 s warten und neu lesen (Netz-Mount).
