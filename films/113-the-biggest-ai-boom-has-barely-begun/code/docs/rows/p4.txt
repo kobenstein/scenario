@@ -1,0 +1,102 @@
+# Film 113 · rows of package P4 (one line = one sentence). Format: id|type|picture (what the frame shows)|shows literally (the element that says what the sentence says)|flag
+# Seeded from docs/MOTION.md (shot id in brackets). Builders: refine "shows literally" per row while building; keep the ids. Types E M S W C; flags A (leitbild anchor), * (wow), MR (hard cut after this row).
+3.44|M|[P4.01] a house with a roof, the roofer silhouette on the ridge · a cyan disc writes his QUOTE (a sheet with line items)|TODO (says: Take the roofer.)|
+3.45|M|[P4.01] a house with a roof, the roofer silhouette on the ridge · a cyan disc writes his QUOTE (a sheet with line items)|TODO (says: One day, a model writes his quote.)|
+3.46|E|[P4.02] two identical houses side by side, symmetrical: DAY 1 · a good roof and a bad roof look the same|TODO (says: But on the day a roof is finished, a good one and a bad one look the s)|
+3.47|E|[P4.03] WINTER 1 · 2 · 3 tiles roll; snow and rain; in the third winter the right roof drips inside (a drop into a bucket)|TODO (says: The truth shows in the third winter.)|
+3.48|E|[P4.04] a chart: PROOF COMES FAST → LATE on the axis; the cyan bar of model strength sinks toward LATE: STILL WEAKEST HERE; HUD METR · NOV 2026|TODO (says: Work like that, where the proof comes late, is where the models are st)|
+3.49|M|[P4.05] day 1: the roofer's hand on the roof, a gold tick; rain comes much later, the roof holds|TODO (says: Somebody has to know the roof is tight long before the rain says so.)|
+3.50|E|[P4.06] EXPERIENCE as tree rings growing slowly (amber) · beside it the 11-day release ticks race; a label EXPERIENCE v2 · EVERY 11 DAYS? is struck|TODO (says: That takes experience.)|
+3.51|E|[P4.06] EXPERIENCE as tree rings growing slowly (amber) · beside it the 11-day release ticks race; a label EXPERIENCE v2 · EVERY 11 DAYS? is struck|TODO (says: And nobody can release a new version of experience every eleven days.)|
+3.52|E|[P4.07] THE STORY: the word YOUNG lights · struck (strike 4 of 5), 45 written in gold; HUD AZOULAY ET AL. · 2020|TODO (says: The story you were told had a word for the winners.)|
+3.53|E|[P4.07] THE STORY: the word YOUNG lights · struck (strike 4 of 5), 45 written in gold; HUD AZOULAY ET AL. · 2020|TODO (says: Young.)|
+3.54|E|[P4.07] THE STORY: the word YOUNG lights · struck (strike 4 of 5), 45 written in gold; HUD AZOULAY ET AL. · 2020|TODO (says: But the people behind the fastest-growing companies of all are forty-f)|
+3.55|E|[P4.08] two founder silhouettes AT 30 and AT 50 · bars of the chance to build such a company: 1× · ALMOST 2×|TODO (says: It goes further.)|
+3.56|E|[P4.08] two founder silhouettes AT 30 and AT 50 · bars of the chance to build such a company: 1× · ALMOST 2×|TODO (says: Take a founder at thirty.)|
+3.57|E|[P4.08] two founder silhouettes AT 30 and AT 50 · bars of the chance to build such a company: 1× · ALMOST 2×|TODO (says: Now take one at fifty.)|
+3.58|E|[P4.08] two founder silhouettes AT 30 and AT 50 · bars of the chance to build such a company: 1× · ALMOST 2×|TODO (says: The older one is almost twice as likely to build such a company.)|
+3.59|E|[P4.09] THE SLOW THINGS in the rings: a phone that rings and is picked up (PEOPLE WHO PICK UP) · a hand on the sore spot of a trade (WHERE IT HURTS)|TODO (says: What age gives people is the slow things.)|
+3.60|E|[P4.09] THE SLOW THINGS in the rings: a phone that rings and is picked up (PEOPLE WHO PICK UP) · a hand on the sore spot of a trade (WHERE IT HURTS)|TODO (says: People who pick up when they call.)|
+3.61|E|[P4.09] THE SLOW THINGS in the rings: a phone that rings and is picked up (PEOPLE WHO PICK UP) · a hand on the sore spot of a trade (WHERE IT HURTS)|TODO (says: A feel for where their trade really hurts.)|
+3.62|M|[P4.10] your phone: your own contacts as small silhouettes; count them: three rings get picked up (gold) · WHO PICKS UP WHEN YOU CALL?|TODO (says: You don't need to start a company to have those.)|
+3.63|M|[P4.10] your phone: your own contacts as small silhouettes; count them: three rings get picked up (gold) · WHO PICKS UP WHEN YOU CALL?|TODO (says: Count your own.)|
+3.64|M|[P4.10] your phone: your own contacts as small silhouettes; count them: three rings get picked up (gold) · WHO PICKS UP WHEN YOU CALL?|TODO (says: Who picks up when you call?)|
+3.65|E|[P4.11] THE FEAR, a straight answer: a grid of task tiles (SHOEBOX · QUOTE · BILLING · CHECKING · JUDGING); a cyan frontier line advances one row per season ·…|TODO (says: But there is a fear under all of this, and it deserves a straight answ)|
+3.66|E|[P4.11] THE FEAR, a straight answer: a grid of task tiles (SHOEBOX · QUOTE · BILLING · CHECKING · JUDGING); a cyan frontier line advances one row per season ·…|TODO (says: The limit of what a model can do moves every season.)|
+3.67|E|[P4.11] THE FEAR, a straight answer: a grid of task tiles (SHOEBOX · QUOTE · BILLING · CHECKING · JUDGING); a cyan frontier line advances one row per season ·…|TODO (says: What if one day it does your part too?)|
+3.68|E|[P4.12] CHECKING lights, JUDGING lights (your part) · "Some of it will": part of the CHECKING tile turns cyan|TODO (says: The checking.)|
+3.69|E|[P4.12] CHECKING lights, JUDGING lights (your part) · "Some of it will": part of the CHECKING tile turns cyan|TODO (says: The judging.)|
+3.70|E|[P4.12] CHECKING lights, JUDGING lights (your part) · "Some of it will": part of the CHECKING tile turns cyan|TODO (says: Some of it will.)|
+3.71|E|[P4.13] SAM ALTMAN · 20VC · APRIL 2024 (name card, no clip) · a big cyan ring rolls over a small box marked BET: MODELS STAY WEAK|TODO (says: Sam Altman, the same man who tells people to start, gave the warning e)|
+3.72|E|[P4.13] SAM ALTMAN · 20VC · APRIL 2024 (name card, no clip) · a big cyan ring rolls over a small box marked BET: MODELS STAY WEAK|TODO (says: Bet on the models staying weak, he told founders, and his own company )|
+3.73|E|[P4.14] IT KEEPS COMING TRUE: ANYTHING launches · 2 WEEKS → $2 MILLION A YEAR (a bar shoots up) · its tool: WRITES SOFTWARE (code brackets icon)|TODO (says: It keeps coming true.)|
+3.74|E|[P4.14] IT KEEPS COMING TRUE: ANYTHING launches · 2 WEEKS → $2 MILLION A YEAR (a bar shoots up) · its tool: WRITES SOFTWARE (code brackets icon)|TODO (says: Two weeks after its launch, a start-up called Anything was on track fo)|
+3.75|E|[P4.14] IT KEEPS COMING TRUE: ANYTHING launches · 2 WEEKS → $2 MILLION A YEAR (a bar shoots up) · its tool: WRITES SOFTWARE (code brackets icon)|TODO (says: It sold a tool that writes software.)|
+3.76|E|[P4.15] DEC 2026: a shutter comes down over ANYTHING (CLOSED) · the lab discs now carry the same code-brackets icon; HUD FORTUNE · 12 DEC 2026|TODO (says: In December of twenty twenty-six, it closed.)|
+3.77|E|[P4.15] DEC 2026: a shutter comes down over ANYTHING (CLOSED) · the lab discs now carry the same code-brackets icon; HUD FORTUNE · 12 DEC 2026|TODO (says: The labs now sell such tools themselves.)|
+3.78|M|[P4.16] a small house built on a gold pool of the sea chart sinks as the water rises (NO GROUND TO BUILD ON) · your week strip ahead fades into fog: HOW MUCH …|TODO (says: Whatever the next model does for free is no ground to build on.)|
+3.79|M|[P4.16] a small house built on a gold pool of the sea chart sinks as the water rises (NO GROUND TO BUILD ON) · your week strip ahead fades into fog: HOW MUCH …|TODO (says: So nobody can promise you how much of your work stays, or for how long)|
+3.80|E|[P4.17] the shoebox between two hands: yours (yellow sleeve) and a steel hand, both reaching; the cyan disc waits: YOU · OR SOMEBODY ELSE|TODO (says: What you can choose is who hands it to the machine.)|
+3.81|E|[P4.17] the shoebox between two hands: yours (yellow sleeve) and a steel hand, both reaching; the cyan disc waits: YOU · OR SOMEBODY ELSE|TODO (says: You, or somebody else.)|
+3.82|M|[P4.18] you clutch the shoebox; every arriving disc above is a steel storm cloud · then you hand it over yourself: the week strip's days turn gold with you in…|TODO (says: Cling to the shoebox, and every new model is bad news.)|
+3.83|M|[P4.18] you clutch the shoebox; every arriving disc above is a steel storm cloud · then you hand it over yourself: the week strip's days turn gold with you in…|TODO (says: Hand it over yourself, before anyone else in your trade does, and the )|
+3.84|S|[P4.19] an open-plan office of somebody else's company, rows of desks, you at one · the shoebox morphs into a thick binder: MONTHLY REPORT|TODO (says: None of this needs clients of your own.)|
+3.85|S|[P4.19] an open-plan office of somebody else's company, rows of desks, you at one · the shoebox morphs into a thick binder: MONTHLY REPORT|TODO (says: Your desk may stand in somebody else's company.)|
+3.86|M|[P4.19] an open-plan office of somebody else's company, rows of desks, you at one · the shoebox morphs into a thick binder: MONTHLY REPORT|TODO (says: Then your shoebox is the monthly report nobody wants to write.)|
+3.87|M|[P4.20] TUE lights on your monitor; the report goes through · your pencil checks every line, gold ticks|TODO (says: One Tuesday, the newest model gets through it.)|
+3.88|M|[P4.20] TUE lights on your monitor; the report goes through · your pencil checks every line, gold ticks|TODO (says: You check every line.)|
+3.89|S|[P4.21] you turn your screen to the colleague at the next desk; she leans in, its light on both of you|TODO (says: Then you turn your screen to the colleague at the next desk, and you s)|
+3.90|S|[P4.22] a month later: a short queue of silhouettes at your desk, each with a box · your nameplate stays blank (no title) · two small tags: THEY KNOW YOU · YO…|TODO (says: A month later, people stop at your desk with their own shoeboxes.)|
+3.91|M|[P4.22] a month later: a short queue of silhouettes at your desk, each with a box · your nameplate stays blank (no title) · two small tags: THEY KNOW YOU · YO…|TODO (says: Nobody gave you a title for that.)|
+3.92|M|[P4.22] a month later: a short queue of silhouettes at your desk, each with a box · your nameplate stays blank (no title) · two small tags: THEY KNOW YOU · YO…|TODO (says: They come because they know you, and because you looked first.)|
+S.01|S|[P4.23] up the stairs into the office above the pharmacy · the TUE tile gold · the screen: the shoebox GOT THROUGH · you look at the phone on the desk|TODO (says: Go back up the stairs, to the office above the pharmacy.)|
+S.02|M|[P4.23] up the stairs into the office above the pharmacy · the TUE tile gold · the screen: the shoebox GOT THROUGH · you look at the phone on the desk|TODO (says: It is that Tuesday.)|
+S.03|M|[P4.23] up the stairs into the office above the pharmacy · the TUE tile gold · the screen: the shoebox GOT THROUGH · you look at the phone on the desk|TODO (says: The new model just got through the shoebox.)|
+S.04|S|[P4.23] up the stairs into the office above the pharmacy · the TUE tile gold · the screen: the shoebox GOT THROUGH · you look at the phone on the desk|TODO (says: What do you do with it?)|MR
+S.05|S|[P4.24] your hand lifts the phone · split frame: your office window and her bakery window, joined by a warm amber line (the call)|TODO (says: The simplest thing there is.)|
+S.06|S|[P4.24] your hand lifts the phone · split frame: your office window and her bakery window, joined by a warm amber line (the call)|TODO (says: You pick up the phone and call the baker.)|
+S.07|E|[P4.25] a year strip: one dot in APRIL (HOW LAST YEAR WENT) · NO TIME FOR MORE · on "Now there is" the strip fills with 52 weekly dots|TODO (says: Until now, you told her in April how last year went.)|
+S.08|E|[P4.25] a year strip: one dot in APRIL (HOW LAST YEAR WENT) · NO TIME FOR MORE · on "Now there is" the strip fills with 52 weekly dots|TODO (says: There was never time for more.)|
+S.09|E|[P4.25] a year strip: one dot in APRIL (HOW LAST YEAR WENT) · NO TIME FOR MORE · on "Now there is" the strip fills with 52 weekly dots|TODO (says: Now there is.)|
+S.10|E|[P4.26] THE WEEKLY PAGE: a cream page builds three rows on the three words: IN $2,140 · OUT $1,380 · DUE $260|TODO (says: From now on, she gets one page a week.)|
+S.11|E|[P4.26] THE WEEKLY PAGE: a cream page builds three rows on the three words: IN $2,140 · OUT $1,380 · DUE $260|TODO (says: What came in.)|
+S.12|E|[P4.26] THE WEEKLY PAGE: a cream page builds three rows on the three words: IN $2,140 · OUT $1,380 · DUE $260|TODO (says: What went out.)|
+S.13|E|[P4.26] THE WEEKLY PAGE: a cream page builds three rows on the three words: IN $2,140 · OUT $1,380 · DUE $260|TODO (says: What is due.)|
+S.14|E|[P4.27] WILL IT BE RIGHT? · your pencil runs the page, gold ticks, a stamp CHECKED (back overshoot)|TODO (says: She asks only one thing.)|
+S.15|E|[P4.27] WILL IT BE RIGHT? · your pencil runs the page, gold ticks, a stamp CHECKED (back overshoot)|TODO (says: Will it be right?)|
+S.16|E|[P4.27] WILL IT BE RIGHT? · your pencil runs the page, gold ticks, a stamp CHECKED (back overshoot)|TODO (says: And you can say yes, because you check every page before it goes out.)|
+S.17|M|[P4.28] the page arrives on her counter; she just reads the result · the amber line from you to her runs back over the YEARS strip (trust)|TODO (says: She doesn't have to understand any of it.)|
+S.18|M|[P4.28] the page arrives on her counter; she just reads the result · the amber line from you to her runs back over the YEARS strip (trust)|TODO (says: She gets the result, from the person she has trusted with her numbers )|
+S.19|M|[P4.29] her phone: the cake threads from P1.31, now with drafts; she presses send · NOW SOMEBODY HAS SHOWN HER|TODO (says: And before you hang up, you tell her about those cake messages.)|
+S.20|M|[P4.29] her phone: the cake threads from P1.31, now with drafts; she presses send · NOW SOMEBODY HAS SHOWN HER|TODO (says: Now somebody has shown her.)|
+S.21|M|[P4.30] your street: an amber call line from your window to the plumber's van, then to every window on your list (stagger)|TODO (says: Then you call the plumber.)|
+S.22|M|[P4.30] your street: an amber call line from your window to the plumber's van, then to every window on your list (stagger)|TODO (says: Then everyone else on your list.)|
+S.23|E|[P4.31] PUT IT IN MONEY: per client, one yearly payment slip becomes 12 monthly slips along a year strip (EVERY MONTH · WAS ONCE A YEAR); no coins (#105)|TODO (says: Put that in money.)|
+S.24|E|[P4.31] PUT IT IN MONEY: per client, one yearly payment slip becomes 12 monthly slips along a year strip (EVERY MONTH · WAS ONCE A YEAR); no coins (#105)|TODO (says: Each of them pays you every month, where the yearly books paid once.)|
+S.25|E|[P4.32] your freed week strip opens room: the clients you used to turn away step in · the six gold bars return: THE SIX DOLLARS|TODO (says: The week the machine gave back makes room for clients you used to turn)|
+S.26|E|[P4.32] your freed week strip opens room: the clients you used to turn away step in · the six gold bars return: THE SIX DOLLARS|TODO (says: Those are the six dollars.)|
+S.27|M|[P4.33] summer: the town map, every office window shows a weekly page · a big ONE CLICK button (the software does it): HEAD START GONE|TODO (says: By summer, the head start is gone.)|
+S.28|M|[P4.33] summer: the town map, every office window shows a weekly page · a big ONE CLICK button (the software does it): HEAD START GONE|TODO (says: Every bookkeeper offers a weekly page, and the software does it with o)|
+S.29|M|[P4.34] it barely matters: your amber lines to your clients hold while a cyan wave passes over the town · the next TUE tile lights and travels along your line…|TODO (says: And it barely matters.)|
+S.30|M|[P4.34] it barely matters: your amber lines to your clients hold while a cyan wave passes over the town · the next TUE tile lights and travels along your line…|TODO (says: Your clients got it from you first.)|
+S.31|M|[P4.34] it barely matters: your amber lines to your clients hold while a cyan wave passes over the town · the next TUE tile lights and travels along your line…|TODO (says: When the next model takes over another piece of your week, they will g)|
+S.32|E|[P4.35] the line from P1.12 again: TODAY → A YEAR; the box now holds both: THE NEWEST MODEL + PEOPLE WHO TRUST YOU; the 1 DAY sweep passes and the box stays|TODO (says: That is what you have a year from now that can't be wiped out in a day)|
+S.33|E|[P4.36] TWO SPEEDS again: the cyan line and the amber line bend and meet in you (yellow), a bloom where they cross: BOTH SPEEDS · ONE PERSON · ACROSS A COUNTE…|TODO (says: Both speeds, in one person.)|
+S.34|E|[P4.36] TWO SPEEDS again: the cyan line and the amber line bend and meet in you (yellow), a bloom where they cross: BOTH SPEEDS · ONE PERSON · ACROSS A COUNTE…|TODO (says: Your hands on the newest model, and people who trust you, across a cou)|
+S.35|M|[P4.37] your phone: the contact list, one avatar glows warm (your first call, no name shown)|TODO (says: You probably know already who your first call would be.)|
+S.36|E|[P4.38] THE STORY: THE END. struck (strike 5 of 5); the whole card is struck now|TODO (says: And the last two words of that story?)|
+S.37|E|[P4.38] THE STORY: THE END. struck (strike 5 of 5); the whole card is struck now|TODO (says: The end.)|
+S.38|W|[P4.39] LEITBILD ANCHOR 4 = WOW OF THE CLOSE: the plate; from the boat the camera pulls back and rises, the harbor falls behind, the open sea and the disc gro…|TODO (says: With four in five people still to come, they were the most wrong of al)|A
+S.39|W|[P4.39] LEITBILD ANCHOR 4 = WOW OF THE CLOSE: the plate; from the boat the camera pulls back and rises, the harbor falls behind, the open sea and the disc gro…|TODO (says: The biggest boom is ahead of you.)|A *
+S.40|M|[P4.40] OVER YOUR STREET, the bar hangs in the sky above the roofs: the ratio bar, its end open (HOW THIS BOOM ENDS IS STILL OPEN) · all five segments light w…|TODO (says: How this boom ends is still open.)|
+S.41|M|[P4.40] OVER YOUR STREET, the bar hangs in the sky above the roofs: the ratio bar, its end open (HOW THIS BOOM ENDS IS STILL OPEN) · all five segments light w…|TODO (says: This channel works toward one ending: superintelligence that is good f)|
+S.42|M|[P4.41] ON THE BAKERY WINDOW (warmer, Lösung palette): CHANNEL CALL 2 (new wording, not the same picture as P3.23): the SUBSCRIBE card · the course line: the …|TODO (says: Is that the ending you want too?)|
+S.43|M|[P4.41] ON THE BAKERY WINDOW (warmer, Lösung palette): CHANNEL CALL 2 (new wording, not the same picture as P3.23): the SUBSCRIBE card · the course line: the …|TODO (says: Then subscribe.)|
+S.44|M|[P4.41] ON THE BAKERY WINDOW (warmer, Lösung palette): CHANNEL CALL 2 (new wording, not the same picture as P3.23): the SUBSCRIBE card · the course line: the …|TODO (says: Want to learn how films like this are made?)|
+S.45|M|[P4.41] ON THE BAKERY WINDOW (warmer, Lösung palette): CHANNEL CALL 2 (new wording, not the same picture as P3.23): the SUBSCRIBE card · the course line: the …|TODO (says: I will share my knowledge soon.)|
+S.46|M|[P4.41] ON THE BAKERY WINDOW (warmer, Lösung palette): CHANNEL CALL 2 (new wording, not the same picture as P3.23): the SUBSCRIBE card · the course line: the …|TODO (says: The waitlist is in the pinned comment.)|
+S.47|M|[P4.42] THE NOTE from P1.17 on your phone · it greys (somebody did it?) · a new cyan disc arrives beside it and the note warms to gold (waiting for a model th…|TODO (says: And that note in your phone.)|
+S.48|M|[P4.42] THE NOTE from P1.17 on your phone · it greys (somebody did it?) · a new cyan disc arrives beside it and the note warms to gold (waiting for a model th…|TODO (says: Maybe somebody has done it by now.)|
+S.49|M|[P4.42] THE NOTE from P1.17 on your phone · it greys (somebody did it?) · a new cyan disc arrives beside it and the note warms to gold (waiting for a model th…|TODO (says: Or maybe it was waiting for a model that didn't exist yet.)|
+S.50|M|[P4.42] THE NOTE from P1.17 on your phone · it greys (somebody did it?) · a new cyan disc arrives beside it and the note warms to gold (waiting for a model th…|TODO (says: Open it.)|
+END|W|[P4.43] END SCREEN 15 s: the plate, calm; the boat far out on the gold path, the harbor behind, no type, nothing in the end-screen areas|TODO (says: end screen)|A
