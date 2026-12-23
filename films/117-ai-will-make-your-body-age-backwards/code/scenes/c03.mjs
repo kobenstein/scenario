@@ -32,7 +32,8 @@ export default async function c03(Tm, R) {
   const [mx, my, mrx, mry] = BATH.mirror, zL = MICRO.r / mry;
   const RUL = [820, 790, 700];   // the age ruler under the dish: x, y, w
   // ================================================================ S3
-  const S3 = { id: 'H.12', out: { k: 'cut' },
+  // OUT: a match dissolve on the constant gold "?" (both shots draw it at QFLASK in screen space): the bathroom melts into the town, c04 bends the "?" into the lab flask
+  const S3 = { id: 'H.12', out: { k: 'fn', lead: .15, dur: 1.0, fn: (ctx, u, dA, dB) => { dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - K.sineIO(u); dA(ctx); ctx.restore(); } },
     draw(ctx, t, s) {
       const tHope = s.w('hope', 0, t12 + .7), tMid = s.w('middle-aged', 0, t13 + 1.6), tNud = s.w('nudged', 0, t13 + 2.8), tMeas = s.w('measured again', 0, t13 + 5.3);
       const tThirty = s.w('thirty', 0, t14 + .3), tSkin = s.w('still skin', 0, t15 + .5), tElse = s.w('something else', 0, t16 + 1), tRem = s.w('remembered', 0, t17 + .9);

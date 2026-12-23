@@ -703,6 +703,57 @@ export function echo(ctx, t, t0, t1, line, sub, o = {}) {
   return u;
 }
 
+// ---- the READING ROOM of chapter 3 (B2: c07, c09 3.33; free for the close S.22–S.26): one cell as a round reading room, the bound book
+// of your DNA open on a lectern. ROOM3 = the cell + book of the big shot (design space) · OPEN3 = the leaves a skin cell keeps open
+export const ROOM3 = { cx: 1230, cy: 560, r: 450, bx: 1230, by: 790, bs: 470 };
+export const OPEN3 = [1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0];
+// lectern(ctx, x, y, s, a): the stand under the book's spine (x, y = spine, s = book size)
+export function lectern(ctx, x, y, s, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.fillStyle = lin(ctx, 0, y, 0, y + s * .34, [[0, '#1d2768'], [1, '#0b1140']]);
+  ctx.beginPath(); ctx.moveTo(x - s * .3, y + 10); ctx.lineTo(x + s * .3, y + 10); ctx.lineTo(x + s * .16, y + s * .06); ctx.lineTo(x + s * .05, y + s * .06); ctx.lineTo(x + s * .07, y + s * .3); ctx.lineTo(x - s * .07, y + s * .3); ctx.lineTo(x - s * .05, y + s * .06); ctx.lineTo(x - s * .16, y + s * .06); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = rgba(GOLD.shade, .8); ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = rgba(GOLD.lit, .35); ctx.fillRect(x - s * .28, y + 10, s * .56, 2);
+  ctx.restore();
+}
+// roomCell(ctx, t, x, y, r, o): cell() + a faint ring of shelves round the inside of the membrane (o.kind, o.u, o.seed, o.glow, o.shelves)
+export function roomCell(ctx, t, x, y, r, o = {}) {
+  const u = clamp(o.u ?? 1); if (u <= 0) return;
+  cell(ctx, t, x, y, r, { kind: o.kind || 'skin', glow: o.glow ?? .8, seed: o.seed ?? 5, u });
+  const sh = (o.shelves ?? 1) * clamp(u * 1.5 - .3); if (sh <= 0) return;
+  ctx.save(); ctx.globalAlpha *= sh; const tint = o.kind === 'nerve' ? '#b9c6ff' : AMBER.lit, e = expoOut(u);
+  ctx.strokeStyle = rgba(tint, .2); ctx.lineWidth = Math.max(1, r * .012); ctx.beginPath(); ctx.arc(x, y, r * .8 * e, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, r * .7 * e, 0, 7); ctx.stroke();
+  const n = 44; ctx.strokeStyle = rgba(tint, .16); for (let i = 0; i < n; i++) { const q = i / n * Math.PI * 2 + .03; ctx.beginPath(); ctx.moveTo(x + Math.cos(q) * r * .7 * e, y + Math.sin(q) * r * .7 * e); ctx.lineTo(x + Math.cos(q) * r * .8 * e, y + Math.sin(q) * r * .8 * e); ctx.stroke(); }
+  ctx.restore();
+}
+// cellBook(ctx, t, x, y, s, o): the book open on its lectern, with boards (o as book())
+export function cellBook(ctx, t, x, y, s, o = {}) { lectern(ctx, x, y, s, o.a ?? 1); return book(ctx, t, x, y, s, { boards: 1, n: 11, ...o }); }
+// reachHand(ctx, x, y, s, ang, o): a flat amber hand + sleeve (the human hand that acts: turns a page, a switch, holds the tablet).
+//   (x, y) = the fingertip (pose 'point') or the centre of the palm (pose 'open', palm up, seen from the side); ang = the direction the
+//   arm points INTO the picture (0 = down, PI/2 = to the left, -PI/2 = to the right); s ≈ hand length. o.a · o.sleeve colour · o.pose 'point' | 'open'
+export function reachHand(ctx, x, y, s, ang, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; const skin = AMBER.shade, lit = mixHex(AMBER.shade, AMBER.lit, .45), sl = o.sleeve || '#27337e';
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = rgba('#02040f', .35); ctx.save(); ctx.translate(10, 14);
+  const body = () => { ctx.beginPath(); ctx.roundRect(-s * .32, -s * 3.2, s * .62, s * 2.35, s * .16); };
+  body(); ctx.fill(); ctx.restore();
+  ctx.fillStyle = lin(ctx, -s * .3, 0, s * .3, 0, [[0, mixHex(sl, '#000', .3)], [.5, sl], [1, mixHex(sl, '#000', .25)]]); body(); ctx.fill();
+  ctx.fillStyle = rgba(GOLD.lit, .5); ctx.fillRect(-s * .32, -s * .9, s * .62, s * .05);   // cuff
+  if ((o.pose || 'point') === 'point') {
+    ctx.fillStyle = lin(ctx, -s * .25, -s * .9, s * .25, 0, [[0, skin], [.6, lit], [1, skin]]);
+    ctx.beginPath(); ctx.roundRect(-s * .27, -s * .88, s * .5, s * .5, s * .2); ctx.fill();                 // the back of the hand
+    ctx.beginPath(); ctx.roundRect(-s * .07, -s * .52, s * .14, s * .52, s * .07); ctx.fill();               // the index finger to the tip
+    for (const [fx, fl] of [[-.2, .26], [-.12, .3], [.09, .26]]) { ctx.beginPath(); ctx.roundRect(s * fx, -s * .5, s * .12, s * fl, s * .06); ctx.fill(); }   // curled fingers
+    ctx.beginPath(); ctx.ellipse(s * .22, -s * .62, s * .07, s * .2, -.6, 0, 7); ctx.fill();                  // thumb
+  } else {   // open palm, cupped, seen edge-on (the tablet lies on it)
+    ctx.fillStyle = lin(ctx, 0, -s * .9, 0, s * .1, [[0, skin], [1, lit]]);
+    ctx.beginPath(); ctx.moveTo(-s * .3, -s * .88); ctx.quadraticCurveTo(-s * .42, -s * .2, -s * .1, s * .05); ctx.quadraticCurveTo(s * .25, s * .12, s * .52, -s * .02); ctx.quadraticCurveTo(s * .62, -s * .1, s * .5, -s * .14);
+    ctx.quadraticCurveTo(s * .2, -s * .1, s * .1, -s * .3); ctx.quadraticCurveTo(s * .3, -s * .7, s * .3, -s * .88); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
 // ======================================================================= the STORYBOARD CARD (stubs only: builders replace it)
 // card(ctx, t, s, o): what a not-yet-built shot shows, so the whole film always renders: the ground of the chapter, the row id, the
 // German picture note from docs/shots.md (o.pic) and the sentence (o.text). Never in the final film (film.mjs prints how many stub shots are left; the render gate needs 0).
@@ -813,7 +864,7 @@ export function qmarkPts(x, y, s) {   // a question mark, one stroke: from the l
 }
 export function flaskPts(x, y, s) {   // a lab flask, one stroke: top of the neck left → down → round the bulb → up the right side (neck at the "?" stem)
   const pts = [[x - s * .09, y - s * .95], [x - s * .09, y - s * .45]];
-  for (let i = 0; i <= 34; i++) { const a = lerp(Math.PI * 1.32, Math.PI * -.32, i / 34); pts.push([x + Math.cos(a) * s * .36, y - s * .06 - Math.sin(a) * s * .36]); }
+  for (let i = 0; i <= 34; i++) { const a = lerp(Math.PI * .58, Math.PI * 2.42, i / 34); pts.push([x + Math.cos(a) * s * .36, y - s * .06 - Math.sin(a) * s * .36]); }
   pts.push([x + s * .09, y - s * .45], [x + s * .09, y - s * .95]); return pts;
 }
 export function resample(pts, n = 90) { const out = []; for (let i = 0; i < n; i++) out.push(polyAt(pts, i / (n - 1))); return out; }
@@ -841,3 +892,12 @@ export function say(ctx, t, o) {
 }
 // QFLASK: where the "?" over you stands at the end of the hook (H.18, wide bathroom) = where the lab flask of 1.01 stands (x, y foot, size)
 export const QFLASK = [960, 520, 150];
+// camKeys(KEYS): a keyed 2.5D camera. KEYS = [[t, z, cx, cy, sx, sy], …]: at time t the world point (cx, cy) sits on the screen point (sx, sy)
+//   at zoom z; between keys quart in-out, the zoom interpolated in log space (big push-ins keep an even pace). withCam(ctx, c, fn) applies it;
+//   camPt(c, x, y) maps a world point to the screen.
+export function camKeys(KEYS) {
+  return (t) => { let i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++; const A = KEYS[i], Bk = KEYS[i + 1], e = (A[6] || quartIO)(span(t, A[0], Bk[0]));
+    return { z: Math.exp(lerp(Math.log(A[1]), Math.log(Bk[1]), e)), cx: lerp(A[2], Bk[2], e), cy: lerp(A[3], Bk[3], e), sx: lerp(A[4], Bk[4], e), sy: lerp(A[5], Bk[5], e) }; };
+}
+export function withCam(ctx, c, fn) { ctx.save(); ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.cx, -c.cy); fn(ctx); ctx.restore(); }
+export const camPt = (c, x, y) => [c.sx + (x - c.cx) * c.z, c.sy + (y - c.cy) * c.z];
