@@ -15,7 +15,10 @@ const DIR = (process.env.F117CLIPS || '/tmp/claude-0/f117/clipframes/').replace(
 const nF = new Map();
 const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
-const real = (Tm, id) => { const c = Tm.clip(id); return !!c && !c.placeholder && count(id) > 0; };
+// AUDIO_ONLY: slots whose source picture is only a podcast still (C7 = BioCentury title card): never shown full frame; the chunk around
+// the slot draws its own voice plate (C7: scenes/c06.mjs, shot 2.34 runs through the slot), so clips117 neither draws nor counts it
+export const AUDIO_ONLY = new Set(['C7']);
+const real = (Tm, id) => { const c = Tm.clip(id); return !AUDIO_ONLY.has(id) && !!c && !c.placeholder && count(id) > 0; };
 const frameAt = (Tm, id, t, c) => { if (!real(Tm, id)) return 0; const n = count(id); return Math.max(1, Math.min(n, Math.floor((t - c.start) * 30 + 1e-6) + 1)); };
 const cache = new Map();
 export const hasFootage = (Tm, id) => real(Tm, id);
@@ -87,7 +90,7 @@ export function clipShot(Tm, R, id, nextId, o = {}) {
 // it, which must draw a matching frame/object there at its start (the builder of that chunk sets the rect here). No dissolve, ever.
 export default async function clips117(Tm, R) {
   return [
-    clipShot(Tm, R, 'C7', '2.35', { into: [1060, 300, 560] }),    // B1 c06: 2.35 the photo flash card (NO NEEDLE) holds the frame
+    // C7: AUDIO_ONLY, drawn by c06 (voice plate inside shot 2.34, no clip shot, no cut)
     clipShot(Tm, R, 'C4', '3.26', { into: [800, 200, 500], scrim: 1.9 }),   // B2 c08 S26: 3.26 MICE, NOT PEOPLE: the lab window F1 (white studio footage: stronger scrim)
     clipShot(Tm, R, 'C3', '3.38', { into: [1050, 330, 400] }),    // B2 c09: C3 pulls back into the opened promise note (S38 folds it shut: NEVER NEEDED); lower third bottom LEFT, the footage's Nobel logo sits bottom RIGHT
     clipShot(Tm, R, 'C6', '5.32', { into: [660, 280, 600] }),     // B3 c13: 5.32 the range: A REALISTIC RANGE
