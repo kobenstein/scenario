@@ -1,6 +1,6 @@
 # REGELN für Text, Story, Hook, Titel und Thumbnail
 
-**Stand 21.12.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread und jeder Texter-, Kritiker-, Hook- und Thumbnail-Agent liest diese Datei, bevor er schreibt. Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
+**Stand 21.12.2026 (Grundfassung von Jakob freigegeben 6.11. 16:24).** Maßgeblich ist diese Datei im Repo (`regeln/REGELN.md`); `schreibraum/REGELN.md` im Projektordner ist nur ein Spiegel und wird nach jeder Änderung überschrieben. Jeder Film-Thread, jeder Thumbnail-Agent und der Regel-Prüfer lesen diese Datei. **Texter, Hook-Schreiber und Zuschauer-Kritiker lesen sie NICHT** (Jakob 23.12., Regel vom 19.10. wiederhergestellt): Wie ein Skript geschrieben wird, steht im Skill `good-takeoff-skript` (`regeln/skills/good-takeoff-skript/SKILL.md`). Sie gilt vor allen älteren Quellen (Kanal-Bibel vom 17.10., installierter Skill `scenario-script`, `scenario-script-SKILL-neu.md`/`-v3.md`, Vibe-Brief). Bei Widerspruch gilt: Jakobs neueste Aussage im Film-Thread > diese Datei > alles andere. Neue Regeln von Jakob werden HIER eingetragen (mit Datum), nicht nur in der Projekt-Erinnerung.
 
 Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/retention-hooks-2026-11-05.md`, `analysen/ausstiegsstellen-2026-10-28.md`, `analysen/nothing-burger-geniuses-2026-10-24.md`, `analysen/kanal-analyse-2026-11-02.md`, `treffer-check.md`, `clip-schritt.md`. Was sich widersprach und wie es hier aufgelöst ist: `regeln-befund-2026-11-06.md`.
 
@@ -8,7 +8,7 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 
 1. **Eine Quelle.** Regeln für Text, Story, Hook, Titel und Thumbnail stehen NUR hier. Skills, Briefs und die Projekt-Erinnerung verweisen auf diese Datei und wiederholen keine Regeln (sonst veralten sie, wie der Skill vom 20.10.).
 2. **Sofort eintragen.** Sagt Jakob in irgendeinem Thread etwas, das für künftige Filme gilt („ab jetzt“, „nie wieder“, „das ist zu …“), oder liefert eine Analyse eine neue Regel, trägt der Thread sie **im selben Zug** in den passenden Abschnitt ein, mit Datum, und vermerkt sie unten im Änderungslog. Widerspricht sie einer bestehenden Regel, wird die alte ersetzt, nicht ergänzt.
-3. **Durchsetzen, nicht nur lesen.** Jeder Texter- und Kritiker-Brief beginnt mit „Lies REGELN.md“. Vor jeder Hörfassung laufen `tools/regel_check.py` und der Kritiker mit der Regel-Checkliste (Abschnitte 1–9, je bestanden/nicht bestanden). Die Hörfassung geht an Jakob mit einer Zeile „Regel-Check: X/Y, Abweichungen: …“.
+3. **Durchsetzen, nicht nur lesen.** Skripte entstehen nach dem Skill `good-takeoff-skript`: Texter und Zuschauer-Kritiker bekommen nur dessen Brief, nie diese Datei (Jakob 23.12.). Danach prüft ein eigener Regel-Prüfer gegen diese Datei mit `tools/regel_check.py` und `tools/ueberschneidung.py` und setzt die Pflichtteile ein. Die Hörfassung geht an Jakob mit einer Zeile „Regel-Check: X/Y, Abweichungen: …“.
 4. **Wöchentliche Durchsicht** (Montag 8:58): sammelt Jakobs Feedback der Woche, trägt fehlende Regeln hier ein, löst Widersprüche auf und meldet Jakob die Änderungen.
 
 ---
@@ -162,6 +162,8 @@ Herleitung, Daten und Belege: `hook-bauplan.md`, `feedback-log.md`, `analysen/re
 
 ## 10. Ablauf eines Skripts (Stand 5.11.)
 
+**Ab 23.12. maßgeblich: Skill `good-takeoff-skript`** (Jakob: „script skill … der IMMER beachtet wird“). Er ersetzt die Texter-/Kritiker-Kette im folgenden Absatz: Der Texter sieht nur Gerüst, Vibe-Brief, eine Seite Staunen-Fakten, Titel und den Abschnitt „Für den Texter“, nicht diese Datei. Die Stopps und Freigaben unten gelten weiter.
+
 Treffer-Check → Verpackung (Titel/Thumbnail-Idee, 2–3 Leitgedanken) → Jakob wählt → Gerüst mit Fragen-Kette, Uhr/Rätsel, Clip-Stellen → Jakob gibt frei → Recherche (max) → Faktenzettel + Staunen-Fakten → **1 Texter (max)** sieht nur Gerüst, diese Datei, Faktenzettel, Staunen-Fakten, Vorbild-Ausschnitte, nie die Rohrecherche → Hook als eigener Schritt (3 Varianten) → **1 Kritiker (max)** als normaler Zuschauer (leicht zu folgen, keine Sprünge, relevant) + Payoff-Check + Bann-Liste + Prüfskript → Einarbeitung → **Kokoro-Hörfassung** an Jakob → nach Freigabe Faktencheck + Ampelseite → erst dann Stimme und Bau. Kein Ultracode-Workflow fürs Skript (Jakob 5.11. 17:43). **Modell (Jakob 16.11.): Texter und Kritiker laufen auf Fable 5.2** (höchste Stufe), Recherche auf Opus 5.6 (Jakob 21.12.: alles von Opus 5.5 auf 5.6 umgestellt).
 
 **Freigabe-Stellen (Jakob 23.11.): genau vier Stopps.** 1 Thema + Titel (mit Recherche und Marktcheck), 2 Leitgedanke (eigener Stopp), 3 Hörfassung + Thumbnails ZUSAMMEN (die drei Thumbnails A/B/C sind also schon vor der Hörfassungs-Abnahme fertig und gehen mit ihr in einer Nachricht raus), 4 Vorschau. Das Gerüst läuft ohne eigenen Stopp. Keine weiteren Feedback-Stellen einbauen.
@@ -177,7 +179,7 @@ Treffer-Check → Verpackung (Titel/Thumbnail-Idee, 2–3 Leitgedanken) → Jako
 
 ## 11. Handwerk (übernommen aus dem alten Skill `scenario-script`, 9.11.)
 
-Gilt zusätzlich zu §1–10; bei Widerspruch gelten §1–10.
+**Ab 23.12. steht das Handwerk für den Texter im Skill `good-takeoff-skript`; bei Widerspruch gilt der Skill.** Dieser Abschnitt bleibt nur als Nachschlag für den Regel-Prüfer. Gilt zusätzlich zu §1–10; bei Widerspruch gelten §1–10.
 
 **Fundament vor dem Gerüst** (in 5 Zeilen notieren): 1) Fokussatz mit „but“ („This is a story about X. What's interesting is Y.“), 2) die Frage hinter der Frage (Oberfläche verkauft den Klick, die tiefe Frage trägt den Film), 3) die EINE Erkenntnis, die der Zuschauer danach selbst erklären kann und mit der er die nächste Schlagzeile anders liest, 4) das typische Missverständnis, das ausgesprochen und gebrochen wird (verdoppelt laut Veritasium-Forschung den Lerneffekt), 5) der Wert, um den es geht (Fairness, Würde, Freiheit …).
 
@@ -291,6 +293,7 @@ Herleitung: Zuschauer-Kommentar 19.12. „your videos are getting very repetitiv
 16. **Keine Abkürzung beim Bau ohne Rückfrage (Lehre aus #115, 22.12.):** Jakob fand die Animationen in #115 „extrem einfach“. Ursache: ein einziger Bau-Agent hat 147 Szenen in einem Durchgang animiert, wegen knapper Credits ohne Kritikrunde und ohne Überarbeitung. Ab jetzt: jeder Film bekommt mindestens eine eigene Kritikrunde der Animation gegen `motion-director-gates` und §13.1b (Kontaktbogen je Abschnitt, schwächste Szenen neu), bevor gerendert wird. Muss aus Zeit- oder Credit-Gründen vereinfacht werden, fragt der Thread Jakob **vorher** (eine Zeile: was weggelassen wird, was es kostet). Bau-Agenten laufen auf dem aktuellen Projektmodell (Opus 5.6), das im Agent-Aufruf ausdrücklich gesetzt wird.
 
 ## Änderungslog
+- 23.12.2026: Skill `good-takeoff-skript` (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Kopf, §0.3, §10, §11: Texter/Kritiker lesen REGELN nicht mehr, Regel-Prüfer setzt Pflichtteile ein. Skript-Feedback wieder in `regeln/feedback-log.md`.
 - 22.12.2026: §13.13 Idea Dump im Feedbackraum (alle 3 Tage 10 Themen, Ideen von Jakob und Threads, Übernehmen → Stopp 1) (Jakob 22.12.).
 - 22.12.2026: §13.13 Feedbackraum ersetzt den Vorschau-Raum; Material und Feedback nur noch dort, Anleitung tools/feedbackraum/README.md (Jakob 22.12. per Karte).
 - 22.12.2026: §13.16 Keine Abkürzung beim Bau ohne Rückfrage, Pflicht-Kritikrunde der Animation, Bau-Agent-Modell ausdrücklich setzen (Jakob 22.12., #115 „animationen extrem einfach“).

@@ -111,3 +111,7 @@ Jakob: „irgendwie is mir das zu verkopft“, weiß nicht warum. Unsere Diagnos
 - 09:21 Jakob zu Hook v3 (García): „find das mit dem engineer nicht gut, da denkt jeder: na gut, so einen job hab ich ja nicht“. Regel: Hook-Beispiel muss den Zuschauer selbst betreffen (Identifikation), kein Extremfall. Vorschlag A „Der Test“ / B „perfekte leere Mail“.
 09:48 Jakob zu Hörfassung v3: detailreiche Alltagsabläufe („Montag“, Agent trägt Termine ein) sind fad, auch im Hook. Will es mysteriöser und das generelle Prinzip klarer: AI-native company = Company Brain + AI agents. Vorschlag: Rätsel-Hook (fast keine Mitarbeiter, vergisst nie, arbeitet nachts, bald 1 Person = Milliarde?) und dann die Firma wie ein Lebewesen zerlegen: Gedächtnis (Brain) → Hände (Agenten) → Wille (ein Mensch) → Auflösung Ein-Personen-Firma.
 - 5.11. (Film 2037): Zuhörer verliert sich bei unmarkierten Zeit-/Ortssprüngen (Szenario ↔ heute ↔ anderes Land). Regel: jeder Zeitwechsel mit hörbarer Brücke, pro Wechsel nur ein Ort, im Hook keine Sprünge.
+
+
+## Ab 2026-12-23 · wieder aktiv (Skill `good-takeoff-skript`)
+Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum · Film · Wortlaut · Regel. Die Montags-Lernschleife des Skills liest diesen Teil.

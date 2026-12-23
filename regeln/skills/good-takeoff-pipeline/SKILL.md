@@ -5,7 +5,7 @@ description: "Einstieg für jeden Film-Thread von The Good Takeoff: Ablauf vom T
 
 # Film-Pipeline The Good Takeoff
 
-Jeder Film-Thread lädt zuerst diesen Skill, dann liest er `regeln/REGELN.md` im Repo `kobenstein/scenario` (maßgeblich; den Spiegel `schreibraum/REGELN.md` im Projektordner danach überschreiben).
+Jeder Film-Thread lädt zuerst diesen Skill, dann liest er `regeln/REGELN.md` (der Film-Thread, nicht der Texter: fürs Skript gilt der Skill `good-takeoff-skript`) im Repo `kobenstein/scenario` (maßgeblich; den Spiegel `schreibraum/REGELN.md` im Projektordner danach überschreiben).
 Bei Widerspruch gilt: neueste Aussage von Jakob > REGELN.md > Skills. Neue Regeln von Jakob sofort mit Datum in REGELN.md, nicht nur ins Gedächtnis.
 Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-motion` (+ `world-class-motion-design`, `fluid-motion-design`, `motion-director-gates`), `good-takeoff-upload`, `wochenanalyse`.
 
@@ -24,7 +24,7 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 ## Ablauf (Details REGELN §2–§15)
 1. Thema + Titel mit Treffer-Tor, Marktcheck und Haupt-Suchbegriff mit Volumen (Skill `good-takeoff-thema-titel`, REGELN §2.5j, §8.15, §15 Themenfamilien) → **Stopp 1**
 2. Leitgedanke (2–3 Varianten) → **Stopp 2**
-3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → Faktenzettel → Texter (Haupt-Suchbegriff wörtlich in den ersten ~30 s + 2–3× im Film, REGELN §4) → Hook (3 Varianten) → Kritiker (mit den Sprechtexten der letzten 5 Filme, streicht Wiederholtes, REGELN §16) → `tools/regel_check.py` (0:30–1:00 hart) → REGELN §3–§6, §10
+3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → **Skript NUR nach Skill `good-takeoff-skript`** (Pflicht, auch autonom; Jakob 23.12.): Staunen-Faktenzettel ≤1 Seite → unabhängiger Texter ohne REGELN → Hook (3 Varianten, Haupttitel) → frische Zuschauer-Kritiker bis Bindung und Neuheit ≥8,5 (max. 3 Runden) → Regel-Prüfer mit `tools/regel_check.py` + `tools/ueberschneidung.py` setzt Pflichtteile ein (Suchbegriff, Abo, Kurs, Mid-Rolls, REGELN §3–§6, §16)
 4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung (15–25 Min) normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel und Hörfassung mit Skript im Feedbackraum (REGELN §13.13) → **Stopp 3**
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau (Skill `scenario-motion`, REGELN §13) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Feedbackraum → **Stopp 4**
 6. Upload + Einplanen (Skill `good-takeoff-upload`, Beschreibung/Kapitel/Tags auf den Suchbegriff, Themen-Playlist, REGELN §12), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
