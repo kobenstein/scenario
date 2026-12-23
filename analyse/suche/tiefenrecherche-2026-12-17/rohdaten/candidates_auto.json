@@ -1,0 +1,3652 @@
+[
+{
+"kw": "2027",
+"vol": 57550232,
+"comp": 66,
+"score": 100,
+"growth": 35.1,
+"markets": "IN 20%, BR 11%, US 8%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "the future",
+"vol": 5180282,
+"comp": 63,
+"score": 100,
+"growth": null,
+"markets": "US 19%, VN 9%, PK 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "ai documentary",
+"vol": 3609381,
+"comp": 66,
+"score": 98,
+"growth": null,
+"markets": "IN 26%, PK 16%, BD 13%",
+"seed": "ai documentary",
+"seedrow": true
+},
+{
+"kw": "robots",
+"vol": 3282841,
+"comp": 64,
+"score": 97,
+"growth": null,
+"markets": "US 17%, IN 9%, PK 8%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "cold war",
+"vol": 2534863,
+"comp": 71,
+"score": 96,
+"growth": null,
+"markets": "US 14%, IN 8%, PK 7%",
+"seed": "ai war",
+"seedrow": false
+},
+{
+"kw": "self improvement",
+"vol": 2351170,
+"comp": 58,
+"score": 95,
+"growth": null,
+"markets": "IN 28%, PK 13%, US 11%",
+"seed": "one person company",
+"seedrow": false
+},
+{
+"kw": "2050",
+"vol": 2320819,
+"comp": 70,
+"score": 95,
+"growth": null,
+"markets": "BR 22%, IN 16%, PK 15%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "ai 2027",
+"vol": 1977508,
+"comp": 62,
+"score": 94,
+"growth": 74.0,
+"markets": "IN 22%, US 13%, PK 12%",
+"seed": "ai 2027",
+"seedrow": true
+},
+{
+"kw": "2027 ai",
+"vol": 1977508,
+"comp": 59,
+"score": 94,
+"growth": null,
+"markets": "IN 22%, US 13%, PK 12%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "full documentary",
+"vol": 1940028,
+"comp": 71,
+"score": 94,
+"growth": null,
+"markets": "PK 16%, VN 13%, IN 13%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "ai bubble",
+"vol": 1866984,
+"comp": 67,
+"score": 94,
+"growth": -43.2,
+"markets": "IN 21%, PK 16%, US 11%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "2030",
+"vol": 1860211,
+"comp": 61,
+"score": 94,
+"growth": null,
+"markets": "VN 11%, IN 8%, US 8%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "computer science",
+"vol": 1664149,
+"comp": 58,
+"score": 93,
+"growth": null,
+"markets": "IN 38%, PK 19%, US 7%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "economics explained",
+"vol": 1601580,
+"comp": 59,
+"score": 93,
+"growth": null,
+"markets": "IN 16%, PK 10%, US 7%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "what is ai",
+"vol": 1589986,
+"comp": 56,
+"score": 93,
+"growth": null,
+"markets": "IN 26%, US 19%, PK 11%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "ai explained",
+"vol": 1557741,
+"comp": 56,
+"score": 92,
+"growth": null,
+"markets": "IN 19%, US 14%, PK 8%",
+"seed": "ai explained",
+"seedrow": true
+},
+{
+"kw": "sam altman",
+"vol": 1541044,
+"comp": 67,
+"score": 92,
+"growth": 35.5,
+"markets": "IN 21%, US 15%, PK 5%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "ai jobs",
+"vol": 1503250,
+"comp": 52,
+"score": 92,
+"growth": null,
+"markets": "IN 26%, US 14%, PK 10%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "longevity",
+"vol": 1349008,
+"comp": 70,
+"score": 92,
+"growth": null,
+"markets": "US 16%, PK 15%, IN 8%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "singularity",
+"vol": 1245488,
+"comp": 67,
+"score": 91,
+"growth": 46.5,
+"markets": "US 19%, IN 12%, AR 4%",
+"seed": "ai timeline",
+"seedrow": false
+},
+{
+"kw": "the economist",
+"vol": 1118482,
+"comp": 85,
+"score": 90,
+"growth": -55.6,
+"markets": "BR 27%, IN 6%, PK 6%",
+"seed": "ai war",
+"seedrow": false
+},
+{
+"kw": "ai future",
+"vol": 1083005,
+"comp": 52,
+"score": 90,
+"growth": null,
+"markets": "IN 22%, PK 13%, US 12%",
+"seed": "ai future",
+"seedrow": true
+},
+{
+"kw": "future ai",
+"vol": 1083005,
+"comp": 52,
+"score": 90,
+"growth": null,
+"markets": "IN 22%, PK 13%, US 12%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "educational videos",
+"vol": 1036291,
+"comp": 47,
+"score": 90,
+"growth": null,
+"markets": "IN 23%, PK 17%, US 13%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "ai control",
+"vol": 992637,
+"comp": 59,
+"score": 90,
+"growth": null,
+"markets": "IN 21%, US 13%, PK 9%",
+"seed": "ai extinction",
+"seedrow": false
+},
+{
+"kw": "agi",
+"vol": 987492,
+"comp": 59,
+"score": 89,
+"growth": null,
+"markets": "IN 19%, JP 8%, US 7%",
+"seed": "agi",
+"seedrow": true
+},
+{
+"kw": "ai robot",
+"vol": 902860,
+"comp": 61,
+"score": 89,
+"growth": null,
+"markets": "VN 14%, US 13%, PK 11%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "ai in 2027",
+"vol": 835279,
+"comp": 61,
+"score": 88,
+"growth": 106.5,
+"markets": "IN 31%, US 15%, PK 11%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "predictions 2027",
+"vol": 784663,
+"comp": 43,
+"score": 88,
+"growth": null,
+"markets": "IN 34%, US 11%, PK 11%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "humanoid robot",
+"vol": 728013,
+"comp": 47,
+"score": 88,
+"growth": null,
+"markets": "VN 15%, PK 15%, US 12%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "dario amodei",
+"vol": 718653,
+"comp": 73,
+"score": 87,
+"growth": 95.0,
+"markets": "US 17%, IN 10%, BR 5%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "2100",
+"vol": 644757,
+"comp": 58,
+"score": 87,
+"growth": null,
+"markets": "IN 15%, VN 8%, US 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "human evolution",
+"vol": 643042,
+"comp": 61,
+"score": 87,
+"growth": null,
+"markets": "PK 24%, IN 22%, VN 10%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "political science",
+"vol": 633198,
+"comp": 51,
+"score": 87,
+"growth": null,
+"markets": "IN 87%, PK 6%, BD 2%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "science facts",
+"vol": 632366,
+"comp": 51,
+"score": 87,
+"growth": null,
+"markets": "IN 26%, PK 19%, US 8%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "immortality",
+"vol": 579080,
+"comp": 56,
+"score": 86,
+"growth": null,
+"markets": "US 14%, BR 9%, IN 8%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "educational video",
+"vol": 568608,
+"comp": 51,
+"score": 86,
+"growth": null,
+"markets": "IN 32%, BD 12%, PK 11%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "science fiction",
+"vol": 561388,
+"comp": 57,
+"score": 86,
+"growth": null,
+"markets": "BD 16%, PK 14%, US 14%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "neural network",
+"vol": 558554,
+"comp": 58,
+"score": 86,
+"growth": null,
+"markets": "IN 26%, US 11%, BD 6%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "neuralink",
+"vol": 547445,
+"comp": 70,
+"score": 86,
+"growth": null,
+"markets": "US 19%, IN 17%, BR 9%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "tech future",
+"vol": 527967,
+"comp": 44,
+"score": 85,
+"growth": null,
+"markets": "VN 23%, US 16%, IN 12%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "future tech",
+"vol": 527967,
+"comp": 53,
+"score": 85,
+"growth": null,
+"markets": "VN 23%, US 16%, IN 12%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "how ai works",
+"vol": 521472,
+"comp": 55,
+"score": 85,
+"growth": null,
+"markets": "IN 20%, US 13%, PK 11%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai war",
+"vol": 504731,
+"comp": 62,
+"score": 85,
+"growth": 47.9,
+"markets": "PK 17%, IN 16%, US 9%",
+"seed": "ai war",
+"seedrow": true
+},
+{
+"kw": "workflow automation",
+"vol": 478741,
+"comp": 50,
+"score": 85,
+"growth": null,
+"markets": "IN 17%, BD 12%, US 9%",
+"seed": "one person company",
+"seedrow": false
+},
+{
+"kw": "science documentary",
+"vol": 464326,
+"comp": 56,
+"score": 85,
+"growth": null,
+"markets": "IN 16%, VN 11%, PK 10%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "future technology",
+"vol": 455493,
+"comp": 57,
+"score": 84,
+"growth": null,
+"markets": "PK 25%, US 14%, BD 8%",
+"seed": "future technology",
+"seedrow": true
+},
+{
+"kw": "technology future",
+"vol": 455493,
+"comp": 45,
+"score": 84,
+"growth": null,
+"markets": "PK 25%, US 14%, VN 8%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "future of ai",
+"vol": 455134,
+"comp": 58,
+"score": 84,
+"growth": null,
+"markets": "IN 29%, US 13%, PK 10%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "documentary for sleep",
+"vol": 448929,
+"comp": 53,
+"score": 84,
+"growth": 34.5,
+"markets": "VN 32%, BR 7%, TR 6%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "human brain",
+"vol": 431945,
+"comp": 54,
+"score": 84,
+"growth": 35.9,
+"markets": "PK 19%, IN 16%, US 8%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "ai god",
+"vol": 428929,
+"comp": 45,
+"score": 84,
+"growth": null,
+"markets": "IN 31%, US 11%, PK 6%",
+"seed": "ai god",
+"seedrow": true
+},
+{
+"kw": "job market",
+"vol": 415946,
+"comp": 55,
+"score": 84,
+"growth": null,
+"markets": "IN 28%, US 22%, GB 7%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "ai science",
+"vol": 407662,
+"comp": 57,
+"score": 84,
+"growth": null,
+"markets": "IN 37%, PK 16%, US 8%",
+"seed": "ai scientific discovery",
+"seedrow": false
+},
+{
+"kw": "ai race",
+"vol": 360865,
+"comp": 66,
+"score": 83,
+"growth": null,
+"markets": "IN 21%, US 14%, PK 13%",
+"seed": "ai race",
+"seedrow": true
+},
+{
+"kw": "dw documentary",
+"vol": 356543,
+"comp": 73,
+"score": 83,
+"growth": null,
+"markets": "IN 21%, PK 10%, VN 9%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "humanoid robots",
+"vol": 354111,
+"comp": 56,
+"score": 83,
+"growth": null,
+"markets": "PK 21%, US 13%, VN 13%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "tech explained",
+"vol": 349765,
+"comp": 37,
+"score": 83,
+"growth": null,
+"markets": "US 14%, PK 14%, IN 11%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai takeover",
+"vol": 332274,
+"comp": 55,
+"score": 82,
+"growth": null,
+"markets": "US 18%, IN 14%, PK 7%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "future world",
+"vol": 321853,
+"comp": 41,
+"score": 82,
+"growth": null,
+"markets": "VN 17%, US 15%, IN 13%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai apocalypse",
+"vol": 299800,
+"comp": 56,
+"score": 82,
+"growth": null,
+"markets": "US 25%, IN 7%, PK 6%",
+"seed": "ai warning",
+"seedrow": false
+},
+{
+"kw": "new jobs",
+"vol": 294313,
+"comp": 58,
+"score": 82,
+"growth": null,
+"markets": "PK 34%, US 22%, IN 21%",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "neural networks",
+"vol": 287250,
+"comp": 60,
+"score": 81,
+"growth": null,
+"markets": "IN 30%, US 15%, DE 5%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "superintelligence",
+"vol": 280674,
+"comp": 69,
+"score": 81,
+"growth": null,
+"markets": "US 21%, IN 17%, DE 12%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "ai companion",
+"vol": 272223,
+"comp": 56,
+"score": 81,
+"growth": null,
+"markets": "US 19%, IN 8%, PK 6%",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "optimus robot",
+"vol": 261563,
+"comp": 30,
+"score": 81,
+"growth": null,
+"markets": "VN 19%, PK 13%, US 9%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "ai robots",
+"vol": 261272,
+"comp": 61,
+"score": 81,
+"growth": null,
+"markets": "PK 17%, US 16%, IN 13%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai agents explained",
+"vol": 253539,
+"comp": 64,
+"score": 81,
+"growth": null,
+"markets": "IN 20%, US 12%, AE 9%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "science and technology",
+"vol": 251944,
+"comp": 42,
+"score": 81,
+"growth": null,
+"markets": "IN 37%, PK 12%, VN 9%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "technology explained",
+"vol": 245766,
+"comp": 55,
+"score": 80,
+"growth": null,
+"markets": "PK 18%, US 14%, IN 10%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "working class",
+"vol": 244857,
+"comp": 65,
+"score": 80,
+"growth": null,
+"markets": "IN 37%, US 13%, PK 12%",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "ai workers",
+"vol": 242699,
+"comp": 44,
+"score": 80,
+"growth": null,
+"markets": "DE 20%, IN 14%, US 7%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "what happens after death",
+"vol": 229695,
+"comp": 56,
+"score": 80,
+"growth": -38.7,
+"markets": "IN 30%, PK 17%, US 9%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "the future of ai",
+"vol": 227314,
+"comp": 57,
+"score": 80,
+"growth": null,
+"markets": "IN 21%, US 15%, BD 11%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "technology documentary",
+"vol": 220775,
+"comp": 42,
+"score": 80,
+"growth": null,
+"markets": "PK 24%, VN 12%, BD 10%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "tech documentary",
+"vol": 220578,
+"comp": 59,
+"score": 80,
+"growth": null,
+"markets": "IN 24%, VN 11%, NG 8%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "how does ai work",
+"vol": 217178,
+"comp": 49,
+"score": 80,
+"growth": 33.7,
+"markets": "US 27%, IN 21%, GB 6%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "self awareness",
+"vol": 212616,
+"comp": 60,
+"score": 80,
+"growth": 131.2,
+"markets": "US 44%, IN 11%, BD 8%",
+"seed": "self aware ai",
+"seedrow": false
+},
+{
+"kw": "future jobs",
+"vol": 211536,
+"comp": 52,
+"score": 79,
+"growth": null,
+"markets": "IN 32%, PK 9%, US 8%",
+"seed": "ai extinction",
+"seedrow": false
+},
+{
+"kw": "sam altman interview",
+"vol": 211010,
+"comp": 45,
+"score": 79,
+"growth": null,
+"markets": "US 15%, IN 14%, KR 10%",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "science education",
+"vol": 205207,
+"comp": 54,
+"score": 79,
+"growth": null,
+"markets": "IN 29%, LK 13%, NP 11%",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "ai warning",
+"vol": 203118,
+"comp": 63,
+"score": 79,
+"growth": 91.8,
+"markets": "IN 18%, US 12%, PK 9%",
+"seed": "ai warning",
+"seedrow": true
+},
+{
+"kw": "earth 2100",
+"vol": 178736,
+"comp": 44,
+"score": 78,
+"growth": 60.1,
+"markets": "VN 18%, UA 9%, UZ 7%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "ai economy",
+"vol": 173618,
+"comp": 60,
+"score": 78,
+"growth": null,
+"markets": "US 14%, PK 9%, IN 9%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "roman yampolskiy",
+"vol": 168315,
+"comp": 52,
+"score": 78,
+"growth": 119.5,
+"markets": "US 25%, GB 13%, IN 9%",
+"seed": "ai extinction",
+"seedrow": false
+},
+{
+"kw": "work life balance",
+"vol": 168139,
+"comp": 60,
+"score": 78,
+"growth": -47.2,
+"markets": "US 31%, IN 18%, BD 10%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ai governance",
+"vol": 166198,
+"comp": 46,
+"score": 78,
+"growth": null,
+"markets": "US 44%, NG 12%, BD 5%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "future explained",
+"vol": 162258,
+"comp": 41,
+"score": 78,
+"growth": 51.1,
+"markets": "US 28%, PK 16%, IN 14%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "simulation theory",
+"vol": 161540,
+"comp": 42,
+"score": 78,
+"growth": null,
+"markets": "US 16%, IN 11%, NL 7%",
+"seed": "nick bostrom",
+"seedrow": false
+},
+{
+"kw": "sam altman openai",
+"vol": 161207,
+"comp": 59,
+"score": 78,
+"growth": null,
+"markets": "IN 18%, US 13%, CA 7%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai taking over",
+"vol": 160200,
+"comp": 58,
+"score": 78,
+"growth": null,
+"markets": "US 26%, IN 14%, PK 10%",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "geoffrey hinton",
+"vol": 152811,
+"comp": 71,
+"score": 77,
+"growth": null,
+"markets": "US 17%, VN 8%, GB 8%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "ai scenario",
+"vol": 152747,
+"comp": 62,
+"score": 77,
+"growth": 32.1,
+"markets": "US 13%, BR 9%, VN 8%",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "ai discovery",
+"vol": 152708,
+"comp": 60,
+"score": 77,
+"growth": null,
+"markets": "PK 23%, IN 21%, BD 12%",
+"seed": "ai scientific discovery",
+"seedrow": false
+},
+{
+"kw": "ai 2030",
+"vol": 152306,
+"comp": 46,
+"score": 77,
+"growth": 63.5,
+"markets": "IN 16%, US 16%, DE 11%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai predictions",
+"vol": 151591,
+"comp": 60,
+"score": 77,
+"growth": null,
+"markets": "US 25%, BR 15%, IN 9%",
+"seed": "ai predictions",
+"seedrow": true
+},
+{
+"kw": "yuval harari",
+"vol": 149540,
+"comp": 56,
+"score": 77,
+"growth": null,
+"markets": "VN 19%, IN 17%, BR 8%",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "chip war",
+"vol": 148542,
+"comp": 58,
+"score": 77,
+"growth": -45.0,
+"markets": "PK 20%, IN 15%, VN 11%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai safety",
+"vol": 146262,
+"comp": 62,
+"score": 77,
+"growth": 50.7,
+"markets": "US 19%, IN 13%, BD 8%",
+"seed": "ai safety",
+"seedrow": true
+},
+{
+"kw": "ai layoffs",
+"vol": 144919,
+"comp": 50,
+"score": 77,
+"growth": null,
+"markets": "IN 31%, US 12%, GB 8%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "yuval noah harari",
+"vol": 142121,
+"comp": 76,
+"score": 77,
+"growth": null,
+"markets": "VN 20%, IN 18%, US 6%",
+"seed": "yuval noah harari",
+"seedrow": true
+},
+{
+"kw": "cancer treatment",
+"vol": 137700,
+"comp": 46,
+"score": 77,
+"growth": null,
+"markets": "IN 34%, US 22%, VN 8%",
+"seed": "ai cure cancer",
+"seedrow": false
+},
+{
+"kw": "ai civilization",
+"vol": 135901,
+"comp": 67,
+"score": 77,
+"growth": 55.8,
+"markets": "US 29%, IN 15%, TR 6%",
+"seed": "ai war",
+"seedrow": false
+},
+{
+"kw": "human civilization",
+"vol": 133108,
+"comp": 53,
+"score": 76,
+"growth": -38.8,
+"markets": "PK 21%, BD 19%, IN 15%",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "ai singularity",
+"vol": 132964,
+"comp": 66,
+"score": 76,
+"growth": 90.9,
+"markets": "US 24%, IN 11%, DE 9%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "future documentary",
+"vol": 132422,
+"comp": 37,
+"score": 76,
+"growth": null,
+"markets": "PK 21%, VN 15%, BD 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "entry level jobs",
+"vol": 127276,
+"comp": 48,
+"score": 76,
+"growth": null,
+"markets": "IN 27%, US 24%, CA 4%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "peter diamandis",
+"vol": 126858,
+"comp": 60,
+"score": 76,
+"growth": 43.7,
+"markets": "US 31%, GB 13%, KR 9%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "will ai replace jobs",
+"vol": 123004,
+"comp": 54,
+"score": 76,
+"growth": null,
+"markets": "IN 17%, US 14%, PK 10%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai taking jobs",
+"vol": 122653,
+"comp": 52,
+"score": 76,
+"growth": null,
+"markets": "US 19%, IN 19%, PK 14%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "yampolskiy",
+"vol": 122612,
+"comp": 70,
+"score": 76,
+"growth": null,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "recursive self improvement",
+"vol": 122021,
+"comp": 50,
+"score": 76,
+"growth": -64.1,
+"markets": "DE 40%, US 28%, GB 5%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "rogue ai",
+"vol": 121570,
+"comp": 66,
+"score": 76,
+"growth": 89.2,
+"markets": "US 33%, IN 19%, PK 12%",
+"seed": "rogue ai",
+"seedrow": true
+},
+{
+"kw": "super intelligence",
+"vol": 121091,
+"comp": 69,
+"score": 76,
+"growth": null,
+"markets": "US 40%, PK 8%, PT 8%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "human and ai",
+"vol": 120057,
+"comp": 50,
+"score": 76,
+"growth": null,
+"markets": "IN 26%, US 17%, PK 12%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "universal basic income",
+"vol": 114714,
+"comp": 64,
+"score": 76,
+"growth": null,
+"markets": "US 20%, CA 12%, ES 8%",
+"seed": "nick bostrom",
+"seedrow": false
+},
+{
+"kw": "future of technology",
+"vol": 114553,
+"comp": 54,
+"score": 76,
+"growth": null,
+"markets": "US 49%, GB 9%, PK 6%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai risk",
+"vol": 113267,
+"comp": 61,
+"score": 75,
+"growth": null,
+"markets": "IN 38%, PK 13%, US 13%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "geopolitics documentary",
+"vol": 111976,
+"comp": 43,
+"score": 75,
+"growth": -37.1,
+"markets": "KR 30%, PK 16%, BR 11%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai ethics",
+"vol": 111058,
+"comp": 47,
+"score": 75,
+"growth": -30.8,
+"markets": "US 69%, IN 10%, CA 5%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "demis hassabis",
+"vol": 108141,
+"comp": 89,
+"score": 75,
+"growth": null,
+"markets": "ET 15%, US 12%, TH 9%",
+"seed": "demis hassabis",
+"seedrow": true
+},
+{
+"kw": "future of jobs",
+"vol": 107938,
+"comp": 58,
+"score": 75,
+"growth": 65.7,
+"markets": "IN 29%, GB 12%, PK 9%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "future trends",
+"vol": 107895,
+"comp": 34,
+"score": 75,
+"growth": null,
+"markets": "US 47%, NG 21%, IN 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "earth future",
+"vol": 106136,
+"comp": 49,
+"score": 75,
+"growth": null,
+"markets": "US 17%, VN 11%, PK 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "future earth",
+"vol": 106136,
+"comp": 39,
+"score": 75,
+"growth": 32.6,
+"markets": "US 17%, VN 11%, BD 8%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "robot fails",
+"vol": 105266,
+"comp": 55,
+"score": 75,
+"growth": null,
+"markets": "EG 17%, US 13%, BR 7%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "kurzweil",
+"vol": 102900,
+"comp": 58,
+"score": 75,
+"growth": 132.0,
+"markets": "US 22%, BR 19%, KR 8%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "ilya sutskever",
+"vol": 101365,
+"comp": 67,
+"score": 75,
+"growth": -57.5,
+"markets": "IN 21%, FI 12%, US 9%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "world economic forum",
+"vol": 101031,
+"comp": 50,
+"score": 75,
+"growth": null,
+"markets": "US 15%, BD 15%, ID 9%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "science to fall asleep",
+"vol": 97963,
+"comp": 47,
+"score": 75,
+"growth": null,
+"markets": "none",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "future of humanity",
+"vol": 97565,
+"comp": 64,
+"score": 74,
+"growth": null,
+"markets": "IN 26%, KR 18%, KG 6%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "human future",
+"vol": 95339,
+"comp": 55,
+"score": 74,
+"growth": 78.2,
+"markets": "VN 16%, US 16%, IN 16%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "yann lecun",
+"vol": 93587,
+"comp": 57,
+"score": 74,
+"growth": 70.8,
+"markets": "FR 12%, US 12%, DO 12%",
+"seed": "yann lecun",
+"seedrow": true
+},
+{
+"kw": "dario amodei 60 minutes",
+"vol": 92143,
+"comp": 54,
+"score": 74,
+"growth": null,
+"markets": "US 38%, BR 6%, CA 6%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "elon musk god",
+"vol": 91826,
+"comp": 58,
+"score": 74,
+"growth": null,
+"markets": "KR 25%, US 25%, IN 9%",
+"seed": "ai god",
+"seedrow": false
+},
+{
+"kw": "ai replacing jobs",
+"vol": 90764,
+"comp": 52,
+"score": 74,
+"growth": 39.2,
+"markets": "US 14%, IN 10%, BD 10%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "ai threat",
+"vol": 90214,
+"comp": 56,
+"score": 74,
+"growth": null,
+"markets": "IN 32%, US 13%, IT 6%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "will ai take my job",
+"vol": 89171,
+"comp": 54,
+"score": 74,
+"growth": null,
+"markets": "DE 64%, CA 8%, US 4%",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "ai and jobs",
+"vol": 88885,
+"comp": 42,
+"score": 74,
+"growth": null,
+"markets": "IN 37%, US 13%, GB 7%",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "daniel kokotajlo",
+"vol": 87261,
+"comp": 62,
+"score": 74,
+"growth": null,
+"markets": "US 20%, VN 17%, IN 10%",
+"seed": "daniel kokotajlo",
+"seedrow": true
+},
+{
+"kw": "future of work",
+"vol": 85425,
+"comp": 62,
+"score": 74,
+"growth": 74.3,
+"markets": "US 21%, BD 14%, KR 10%",
+"seed": "future of work",
+"seedrow": true
+},
+{
+"kw": "new discoveries",
+"vol": 85128,
+"comp": 56,
+"score": 74,
+"growth": 41.4,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "ai regulation",
+"vol": 82794,
+"comp": 55,
+"score": 73,
+"growth": 93.0,
+"markets": "US 71%, PK 7%, AM 4%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "future science",
+"vol": 82555,
+"comp": 37,
+"score": 73,
+"growth": null,
+"markets": "PK 13%, IN 8%, BR 8%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "ai 2027 predictions",
+"vol": 82264,
+"comp": 43,
+"score": 73,
+"growth": null,
+"markets": "BR 24%, PK 12%, AU 8%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai predictions 2027",
+"vol": 82264,
+"comp": 51,
+"score": 73,
+"growth": null,
+"markets": "BR 24%, PK 12%, GB 8%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "abundance mindset",
+"vol": 80000,
+"comp": 48,
+"score": 73,
+"growth": null,
+"markets": "BD 16%, US 16%, PK 8%",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "data center power",
+"vol": 79825,
+"comp": 57,
+"score": 73,
+"growth": 106.6,
+"markets": "US 27%, PK 12%, KR 8%",
+"seed": "ai data centers",
+"seedrow": false
+},
+{
+"kw": "ai take jobs",
+"vol": 79763,
+"comp": 42,
+"score": 73,
+"growth": 72.4,
+"markets": "IN 31%, PK 15%, US 12%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "ai warfare",
+"vol": 79642,
+"comp": 53,
+"score": 73,
+"growth": null,
+"markets": "US 78%, IN 7%, CO 4%",
+"seed": "ai war",
+"seedrow": false
+},
+{
+"kw": "scientific discoveries",
+"vol": 77519,
+"comp": 52,
+"score": 73,
+"growth": -52.8,
+"markets": "PK 23%, BR 12%, IN 12%",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "ai at work",
+"vol": 77252,
+"comp": 54,
+"score": 73,
+"growth": null,
+"markets": "US 23%, IN 15%, GB 12%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ai timeline",
+"vol": 77227,
+"comp": 49,
+"score": 73,
+"growth": -54.3,
+"markets": "IN 36%, US 16%, PK 12%",
+"seed": "ai timeline",
+"seedrow": true
+},
+{
+"kw": "science podcast",
+"vol": 77165,
+"comp": 43,
+"score": 73,
+"growth": 61.2,
+"markets": "IN 28%, BD 12%, PK 12%",
+"seed": "nick bostrom",
+"seedrow": false
+},
+{
+"kw": "technology of the future",
+"vol": 75907,
+"comp": 37,
+"score": 73,
+"growth": -32.8,
+"markets": "US 40%, GB 12%, KZ 4%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "human extinction",
+"vol": 75086,
+"comp": 62,
+"score": 73,
+"growth": null,
+"markets": "PH 18%, KR 14%, IN 9%",
+"seed": "ai extinction",
+"seedrow": false
+},
+{
+"kw": "ai superintelligence",
+"vol": 75026,
+"comp": 60,
+"score": 73,
+"growth": 51.9,
+"markets": "US 24%, IN 12%, DE 12%",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "ai pause",
+"vol": 73954,
+"comp": 54,
+"score": 73,
+"growth": null,
+"markets": "US 32%, NG 20%, IN 12%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai jobs future",
+"vol": 71982,
+"comp": 50,
+"score": 73,
+"growth": -33.8,
+"markets": "IN 38%, US 13%, DE 8%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ai in education",
+"vol": 69189,
+"comp": 37,
+"score": 72,
+"growth": null,
+"markets": "IN 20%, PK 10%, NL 10%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai explained simply",
+"vol": 67250,
+"comp": 47,
+"score": 72,
+"growth": null,
+"markets": "US 24%, IN 14%, AU 10%",
+"seed": "artificial general intelligence",
+"seedrow": false
+},
+{
+"kw": "connor leahy",
+"vol": 67224,
+"comp": 49,
+"score": 72,
+"growth": null,
+"markets": "US 45%, BR 9%, FR 9%",
+"seed": "ai whistleblower",
+"seedrow": false
+},
+{
+"kw": "cancer cure",
+"vol": 66674,
+"comp": 60,
+"score": 72,
+"growth": 129.0,
+"markets": "PK 18%, US 18%, NG 9%",
+"seed": "ai cure cancer",
+"seedrow": false
+},
+{
+"kw": "future technologies",
+"vol": 66670,
+"comp": 52,
+"score": 72,
+"growth": 88.4,
+"markets": "PK 24%, BR 19%, US 19%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "llm explained",
+"vol": 66554,
+"comp": 57,
+"score": 72,
+"growth": -56.2,
+"markets": "IN 19%, CA 10%, LK 10%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai relationship",
+"vol": 66541,
+"comp": 53,
+"score": 72,
+"growth": null,
+"markets": "PK 14%, GB 14%, US 9%",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "ai consciousness",
+"vol": 65912,
+"comp": 48,
+"score": 72,
+"growth": null,
+"markets": "US 23%, GB 9%, AU 9%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "smart future",
+"vol": 65690,
+"comp": 28,
+"score": 72,
+"growth": -39.4,
+"markets": "IN 24%, PK 14%, VN 14%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai companion robot",
+"vol": 63897,
+"comp": 25,
+"score": 72,
+"growth": 47.0,
+"markets": "PK 14%, BD 10%, SA 10%",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "eric schmidt",
+"vol": 63757,
+"comp": 52,
+"score": 72,
+"growth": null,
+"markets": "US 37%, PK 11%, KR 11%",
+"seed": "eric schmidt",
+"seedrow": true
+},
+{
+"kw": "digital brain",
+"vol": 63345,
+"comp": 51,
+"score": 72,
+"growth": 46.0,
+"markets": "US 29%, PK 12%, IN 12%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "china ai race",
+"vol": 61754,
+"comp": 55,
+"score": 72,
+"growth": -64.5,
+"markets": "US 30%, BD 10%, PK 10%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai self improvement",
+"vol": 61421,
+"comp": 53,
+"score": 71,
+"growth": null,
+"markets": "PK 30%, GB 15%, IN 15%",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "ai extinction",
+"vol": 61060,
+"comp": 69,
+"score": 71,
+"growth": 56.8,
+"markets": "US 28%, PH 22%, VN 11%",
+"seed": "ai extinction",
+"seedrow": true
+},
+{
+"kw": "ai for humans",
+"vol": 60905,
+"comp": 46,
+"score": 71,
+"growth": null,
+"markets": "US 26%, GB 21%, IN 11%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "export controls",
+"vol": 58620,
+"comp": 39,
+"score": 71,
+"growth": -44.1,
+"markets": "US 16%, VN 16%, KR 11%",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai takeover scenario",
+"vol": 58409,
+"comp": 40,
+"score": 71,
+"growth": 113.3,
+"markets": "US 19%, BY 19%, PL 13%",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "what is ai?",
+"vol": 56452,
+"comp": 56,
+"score": 71,
+"growth": -42.0,
+"markets": "IN 56%, US 17%, PK 11%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "self aware ai",
+"vol": 55632,
+"comp": 51,
+"score": 71,
+"growth": null,
+"markets": "US 38%, DE 13%, HU 6%",
+"seed": "self aware ai",
+"seedrow": true
+},
+{
+"kw": "artificial intelligence documentary",
+"vol": 55458,
+"comp": 46,
+"score": 71,
+"growth": -60.6,
+"markets": "PK 22%, MA 22%, CA 11%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "cognitive science",
+"vol": 53879,
+"comp": 30,
+"score": 71,
+"growth": null,
+"markets": "PK 29%, US 12%, BD 12%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "ai explained for beginners",
+"vol": 53765,
+"comp": 45,
+"score": 71,
+"growth": null,
+"markets": "IN 31%, US 19%, VE 6%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai inequality",
+"vol": 53261,
+"comp": 64,
+"score": 71,
+"growth": null,
+"markets": "US 88%, TR 6%, IN 6%",
+"seed": "ai inequality",
+"seedrow": true
+},
+{
+"kw": "artificial intelligence explained",
+"vol": 53218,
+"comp": 53,
+"score": 71,
+"growth": 36.5,
+"markets": "PK 24%, BR 12%, ES 12%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai risks",
+"vol": 52368,
+"comp": 55,
+"score": 70,
+"growth": 112.1,
+"markets": "GB 13%, IN 13%, SE 13%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "machine learning explained",
+"vol": 52208,
+"comp": 54,
+"score": 70,
+"growth": 38.2,
+"markets": "US 24%, IN 12%, ID 12%",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "future inventions",
+"vol": 50995,
+"comp": 40,
+"score": 70,
+"growth": -36.6,
+"markets": "PK 31%, IN 23%, BD 15%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "self improving ai",
+"vol": 50813,
+"comp": 67,
+"score": 70,
+"growth": -33.7,
+"markets": "US 31%, GB 13%, SG 6%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ray kurzweil",
+"vol": 50259,
+"comp": 68,
+"score": 70,
+"growth": 88.8,
+"markets": "US 25%, KR 13%, BR 13%",
+"seed": "ray kurzweil",
+"seedrow": true
+},
+{
+"kw": "ai replacing humans",
+"vol": 50216,
+"comp": 53,
+"score": 70,
+"growth": 53.8,
+"markets": "IN 25%, US 25%, PK 17%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "eliezer yudkowsky",
+"vol": 50207,
+"comp": 60,
+"score": 70,
+"growth": -71.2,
+"markets": "GB 36%, PK 29%, AU 7%",
+"seed": "eliezer yudkowsky",
+"seedrow": true
+},
+{
+"kw": "tristan harris",
+"vol": 50042,
+"comp": 50,
+"score": 70,
+"growth": -50.7,
+"markets": "US 25%, IN 13%, TR 13%",
+"seed": "tristan harris",
+"seedrow": true
+},
+{
+"kw": "2028 election",
+"vol": 50007,
+"comp": 52,
+"score": 70,
+"growth": null,
+"markets": "US 56%, IN 13%, NG 6%",
+"seed": "ai 2028",
+"seedrow": false
+},
+{
+"kw": "future of money",
+"vol": 48318,
+"comp": 65,
+"score": 70,
+"growth": null,
+"markets": "IN 40%, MX 7%, PK 7%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ai unemployment",
+"vol": 47663,
+"comp": 58,
+"score": 70,
+"growth": null,
+"markets": "US 29%, CA 21%, PK 7%",
+"seed": "ai unemployment",
+"seedrow": true
+},
+{
+"kw": "future economy",
+"vol": 47610,
+"comp": 52,
+"score": 70,
+"growth": null,
+"markets": "US 23%, PK 15%, RW 8%",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "rutger bregman",
+"vol": 47555,
+"comp": 41,
+"score": 70,
+"growth": 140.2,
+"markets": "GB 42%, IN 25%, CA 8%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai job market",
+"vol": 47439,
+"comp": 54,
+"score": 70,
+"growth": 78.7,
+"markets": "IN 29%, US 14%, AR 7%",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "ai drug discovery",
+"vol": 47339,
+"comp": 55,
+"score": 70,
+"growth": 72.7,
+"markets": "IN 45%, PK 18%, JP 9%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai whistleblower",
+"vol": 47324,
+"comp": 62,
+"score": 70,
+"growth": 123.6,
+"markets": "PK 31%, US 23%, ET 8%",
+"seed": "ai whistleblower",
+"seedrow": true
+},
+{
+"kw": "blue collar jobs",
+"vol": 47205,
+"comp": 47,
+"score": 70,
+"growth": null,
+"markets": "US 60%, DE 13%, KH 7%",
+"seed": "white collar jobs ai",
+"seedrow": false
+},
+{
+"kw": "transhumanism",
+"vol": 45358,
+"comp": 48,
+"score": 70,
+"growth": null,
+"markets": "US 29%, DE 14%, NL 14%",
+"seed": "eliezer yudkowsky",
+"seedrow": false
+},
+{
+"kw": "is ai conscious",
+"vol": 44985,
+"comp": 51,
+"score": 69,
+"growth": 41.0,
+"markets": "IN 29%, ES 14%, IT 14%",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "consciousness explained",
+"vol": 44644,
+"comp": 46,
+"score": 69,
+"growth": 88.6,
+"markets": "IN 29%, VN 14%, PK 14%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "future gadgets",
+"vol": 42681,
+"comp": 38,
+"score": 69,
+"growth": -39.6,
+"markets": "IN 38%, BD 23%, US 8%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "rogue agents",
+"vol": 42364,
+"comp": 56,
+"score": 69,
+"growth": null,
+"markets": "US 33%, IN 25%, AL 8%",
+"seed": "rogue ai",
+"seedrow": false
+},
+{
+"kw": "harari ai",
+"vol": 40740,
+"comp": 58,
+"score": 69,
+"growth": null,
+"markets": "IN 36%, GB 18%, TH 9%",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "is ai self aware",
+"vol": 40663,
+"comp": 46,
+"score": 69,
+"growth": null,
+"markets": "none",
+"seed": "self aware ai",
+"seedrow": false
+},
+{
+"kw": "ai trends 2027",
+"vol": 40470,
+"comp": 48,
+"score": 69,
+"growth": null,
+"markets": "ZW 10%, LK 10%, IN 10%",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "powerful jre",
+"vol": 40323,
+"comp": 59,
+"score": 69,
+"growth": -58.1,
+"markets": "US 18%, PK 18%, IL 9%",
+"seed": "ai god",
+"seedrow": false
+},
+{
+"kw": "jack clark",
+"vol": 38591,
+"comp": 58,
+"score": 68,
+"growth": 89.6,
+"markets": "US 25%, GB 17%, ID 8%",
+"seed": "ai timeline",
+"seedrow": false
+},
+{
+"kw": "future predictions",
+"vol": 37790,
+"comp": 49,
+"score": 68,
+"growth": 113.5,
+"markets": "IN 33%, US 33%, ES 8%",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "space economy",
+"vol": 37464,
+"comp": 57,
+"score": 68,
+"growth": null,
+"markets": "IN 20%, ID 20%, PK 10%",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "ai and humanity",
+"vol": 37253,
+"comp": 57,
+"score": 68,
+"growth": 89.4,
+"markets": "IN 42%, EG 17%, ET 8%",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "what is agi",
+"vol": 36895,
+"comp": 44,
+"score": 68,
+"growth": null,
+"markets": "IN 40%, MX 10%, TR 10%",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "ai companions",
+"vol": 36281,
+"comp": 49,
+"score": 68,
+"growth": 84.7,
+"markets": "PK 27%, MX 9%, NZ 9%",
+"seed": "ai companions",
+"seedrow": true
+},
+{
+"kw": "future of humanity ai",
+"vol": 36071,
+"comp": 58,
+"score": 68,
+"growth": null,
+"markets": "IN 70%, CZ 10%, ES 10%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai 2027 prediction",
+"vol": 35753,
+"comp": 49,
+"score": 68,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai prediction 2027",
+"vol": 35753,
+"comp": 40,
+"score": 68,
+"growth": null,
+"markets": "none",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "industrial robots",
+"vol": 33689,
+"comp": 47,
+"score": 68,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "future society",
+"vol": 33487,
+"comp": 28,
+"score": 68,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "ai and robotics",
+"vol": 33179,
+"comp": 46,
+"score": 67,
+"growth": null,
+"markets": "IN 31%, PK 15%, US 15%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "guaranteed income",
+"vol": 32758,
+"comp": 39,
+"score": 67,
+"growth": 75.5,
+"markets": "none",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "ai relationships",
+"vol": 32187,
+"comp": 45,
+"score": 67,
+"growth": null,
+"markets": "none",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "godfather of ai",
+"vol": 30685,
+"comp": 69,
+"score": 67,
+"growth": null,
+"markets": "IN 20%, IT 10%, BD 10%",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "artificial superintelligence",
+"vol": 30131,
+"comp": 63,
+"score": 67,
+"growth": 54.2,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "future facts",
+"vol": 29991,
+"comp": 50,
+"score": 67,
+"growth": -60.1,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "technologies of the future",
+"vol": 29872,
+"comp": 34,
+"score": 67,
+"growth": 51.5,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "jobs ai can't replace",
+"vol": 29847,
+"comp": 54,
+"score": 67,
+"growth": null,
+"markets": "IN 45%, ID 9%, PH 9%",
+"seed": "jobs ai can't replace",
+"seedrow": true
+},
+{
+"kw": "accio work",
+"vol": 29547,
+"comp": 67,
+"score": 67,
+"growth": -33.5,
+"markets": "US 25%, BR 17%, IN 8%",
+"seed": "one person company",
+"seedrow": false
+},
+{
+"kw": "ai proof jobs",
+"vol": 29540,
+"comp": 46,
+"score": 67,
+"growth": 131.5,
+"markets": "none",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "gary marcus",
+"vol": 29345,
+"comp": 53,
+"score": 67,
+"growth": null,
+"markets": "none",
+"seed": "ai extinction",
+"seedrow": false
+},
+{
+"kw": "ai jobs 2030",
+"vol": 29008,
+"comp": 54,
+"score": 67,
+"growth": null,
+"markets": "PK 40%, PH 10%, TN 10%",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "robot technology",
+"vol": 28578,
+"comp": 49,
+"score": 67,
+"growth": 98.4,
+"markets": "none",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "the future of the world",
+"vol": 28578,
+"comp": 35,
+"score": 67,
+"growth": -75.2,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "tech billionaires",
+"vol": 28487,
+"comp": 67,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "ai whistleblower",
+"seedrow": false
+},
+{
+"kw": "future business tech",
+"vol": 28237,
+"comp": 39,
+"score": 66,
+"growth": null,
+"markets": "PK 27%, US 27%, IN 9%",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "incredible future",
+"vol": 28102,
+"comp": 30,
+"score": 66,
+"growth": 137.4,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "cities of the future",
+"vol": 27901,
+"comp": 44,
+"score": 66,
+"growth": -50.7,
+"markets": "BR 20%, US 20%, PK 10%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "ted education",
+"vol": 27398,
+"comp": 51,
+"score": 66,
+"growth": null,
+"markets": "VN 30%, US 20%, FR 10%",
+"seed": "mind uploading",
+"seedrow": false
+},
+{
+"kw": "are we living in a simulation",
+"vol": 27393,
+"comp": 64,
+"score": 66,
+"growth": 36.1,
+"markets": "none",
+"seed": "artificial general intelligence",
+"seedrow": false
+},
+{
+"kw": "simulation hypothesis",
+"vol": 27311,
+"comp": 50,
+"score": 66,
+"growth": 100.1,
+"markets": "none",
+"seed": "nick bostrom",
+"seedrow": false
+},
+{
+"kw": "robot girlfriend",
+"vol": 27165,
+"comp": 66,
+"score": 66,
+"growth": null,
+"markets": "US 45%, LA 18%, NL 9%",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "data center explained",
+"vol": 27114,
+"comp": 54,
+"score": 66,
+"growth": 91.4,
+"markets": "IN 40%, BR 20%, MA 10%",
+"seed": "ai data centers",
+"seedrow": false
+},
+{
+"kw": "gen z jobs",
+"vol": 26950,
+"comp": 54,
+"score": 66,
+"growth": 47.7,
+"markets": "none",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "future technology documentary",
+"vol": 26669,
+"comp": 44,
+"score": 66,
+"growth": -49.1,
+"markets": "PK 40%, NG 20%, PH 10%",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "rise of the robots",
+"vol": 26255,
+"comp": 59,
+"score": 66,
+"growth": -66.8,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "world in 2050",
+"vol": 26236,
+"comp": 39,
+"score": 66,
+"growth": 94.1,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "yuval noah harari ai",
+"vol": 26091,
+"comp": 78,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "will ai take jobs",
+"vol": 25764,
+"comp": 53,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "nick bostrom",
+"vol": 25751,
+"comp": 66,
+"score": 66,
+"growth": 121.0,
+"markets": "none",
+"seed": "nick bostrom",
+"seedrow": true
+},
+{
+"kw": "ai job loss",
+"vol": 25247,
+"comp": 59,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai impact on jobs",
+"vol": 25166,
+"comp": 56,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "life in 2030",
+"vol": 24958,
+"comp": 46,
+"score": 66,
+"growth": 109.8,
+"markets": "none",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "ai taking over jobs",
+"vol": 24918,
+"comp": 50,
+"score": 66,
+"growth": 56.2,
+"markets": "none",
+"seed": "robots taking jobs",
+"seedrow": false
+},
+{
+"kw": "cancer research",
+"vol": 24869,
+"comp": 47,
+"score": 66,
+"growth": null,
+"markets": "none",
+"seed": "ai cure cancer",
+"seedrow": false
+},
+{
+"kw": "how ai data centers work",
+"vol": 24651,
+"comp": 61,
+"score": 66,
+"growth": 99.5,
+"markets": "none",
+"seed": "ai data centers",
+"seedrow": false
+},
+{
+"kw": "ai future world",
+"vol": 23952,
+"comp": 43,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "demis hassabis interview",
+"vol": 23878,
+"comp": 44,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "white collar jobs",
+"vol": 23852,
+"comp": 59,
+"score": 65,
+"growth": -71.7,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "us china ai race",
+"vol": 23119,
+"comp": 54,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "future of work ai",
+"vol": 23084,
+"comp": 57,
+"score": 65,
+"growth": -72.3,
+"markets": "none",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "how large language models work",
+"vol": 22710,
+"comp": 53,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai jobs news",
+"vol": 22545,
+"comp": 50,
+"score": 65,
+"growth": -58.1,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ai replacing developers",
+"vol": 22407,
+"comp": 60,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "software engineers ai",
+"seedrow": false
+},
+{
+"kw": "science to technology",
+"vol": 22183,
+"comp": 48,
+"score": 65,
+"growth": -71.4,
+"markets": "none",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "deep learning explained",
+"vol": 21957,
+"comp": 43,
+"score": 65,
+"growth": -53.0,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "the singularity is near",
+"vol": 21742,
+"comp": 67,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "stem education",
+"vol": 21714,
+"comp": 34,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "ai forecast",
+"vol": 21711,
+"comp": 44,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai doomer",
+"vol": 21543,
+"comp": 65,
+"score": 65,
+"growth": null,
+"markets": "none",
+"seed": "ai whistleblower",
+"seedrow": false
+},
+{
+"kw": "technological singularity",
+"vol": 21524,
+"comp": 55,
+"score": 65,
+"growth": 33.3,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "who controls ai",
+"vol": 21360,
+"comp": 51,
+"score": 65,
+"growth": -52.1,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "future of artificial intelligence",
+"vol": 21312,
+"comp": 58,
+"score": 65,
+"growth": -51.4,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "future of software engineering",
+"vol": 20974,
+"comp": 58,
+"score": 65,
+"growth": 79.6,
+"markets": "none",
+"seed": "software engineers ai",
+"seedrow": false
+},
+{
+"kw": "future of education",
+"vol": 20604,
+"comp": 53,
+"score": 64,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "ai alignment",
+"vol": 20397,
+"comp": 56,
+"score": 64,
+"growth": null,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "ai data center explained",
+"vol": 19111,
+"comp": 54,
+"score": 64,
+"growth": null,
+"markets": "none",
+"seed": "ai data centers",
+"seedrow": false
+},
+{
+"kw": "neural networks explained",
+"vol": 18293,
+"comp": 46,
+"score": 64,
+"growth": -49.5,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "science simplified",
+"vol": 18118,
+"comp": 21,
+"score": 64,
+"growth": null,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "ai 2028",
+"vol": 17534,
+"comp": 51,
+"score": 63,
+"growth": null,
+"markets": "none",
+"seed": "ai 2028",
+"seedrow": true
+},
+{
+"kw": "ai companionship",
+"vol": 16554,
+"comp": 54,
+"score": 63,
+"growth": null,
+"markets": "none",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "future proof careers",
+"vol": 15989,
+"comp": 40,
+"score": 63,
+"growth": -34.5,
+"markets": "none",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "ai discoveries",
+"vol": 15586,
+"comp": 39,
+"score": 63,
+"growth": 37.9,
+"markets": "none",
+"seed": "ai scientific discovery",
+"seedrow": false
+},
+{
+"kw": "artificial super intelligence",
+"vol": 14944,
+"comp": 54,
+"score": 62,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "hard problem of consciousness",
+"vol": 14921,
+"comp": 58,
+"score": 62,
+"growth": null,
+"markets": "none",
+"seed": "ai documentary",
+"seedrow": false
+},
+{
+"kw": "skills of the future",
+"vol": 14842,
+"comp": 40,
+"score": 62,
+"growth": -33.9,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "2050 future world",
+"vol": 14775,
+"comp": 24,
+"score": 62,
+"growth": -34.3,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "genius network",
+"vol": 14444,
+"comp": 42,
+"score": 62,
+"growth": -35.6,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "digital god",
+"vol": 14265,
+"comp": 33,
+"score": 62,
+"growth": -36.9,
+"markets": "none",
+"seed": "ai god",
+"seedrow": false
+},
+{
+"kw": "agi is here",
+"vol": 14250,
+"comp": 59,
+"score": 62,
+"growth": 86.8,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "technology trends 2027",
+"vol": 13856,
+"comp": 54,
+"score": 62,
+"growth": null,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "future innovations",
+"vol": 13589,
+"comp": 30,
+"score": 62,
+"growth": null,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "future earth documentary",
+"vol": 13538,
+"comp": 39,
+"score": 62,
+"growth": -50.7,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "openai chief scientist",
+"vol": 13258,
+"comp": 82,
+"score": 62,
+"growth": null,
+"markets": "none",
+"seed": "ai warning",
+"seedrow": false
+},
+{
+"kw": "job displacement",
+"vol": 13151,
+"comp": 57,
+"score": 61,
+"growth": 103.0,
+"markets": "none",
+"seed": "ai unemployment",
+"seedrow": false
+},
+{
+"kw": "year 2100",
+"vol": 12633,
+"comp": 50,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "future of humans",
+"vol": 12564,
+"comp": 63,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "ai human evolution",
+"vol": 12299,
+"comp": 44,
+"score": 61,
+"growth": 92.2,
+"markets": "none",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "mind uploading",
+"vol": 12126,
+"comp": 55,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "mind uploading",
+"seedrow": true
+},
+{
+"kw": "agi timeline",
+"vol": 12067,
+"comp": 57,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "daniel kokotajlo ai",
+"vol": 12028,
+"comp": 76,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "technology predictions",
+"vol": 12006,
+"comp": 55,
+"score": 61,
+"growth": 102.5,
+"markets": "none",
+"seed": "ai predictions",
+"seedrow": false
+},
+{
+"kw": "daniel kokotajlo interview",
+"vol": 11869,
+"comp": 48,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "daniel kokotajlo",
+"seedrow": false
+},
+{
+"kw": "ai robot girlfriend",
+"vol": 11640,
+"comp": 62,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "future transportation",
+"vol": 11549,
+"comp": 40,
+"score": 61,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "agi explained",
+"vol": 11291,
+"comp": 38,
+"score": 60,
+"growth": null,
+"markets": "none",
+"seed": "agi",
+"seedrow": false
+},
+{
+"kw": "the real reason ai will be unstoppable in 2027",
+"vol": 9862,
+"comp": 52,
+"score": 60,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "speculative science",
+"vol": 9763,
+"comp": 27,
+"score": 60,
+"growth": null,
+"markets": "none",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "jobs ai cannot replace",
+"vol": 9679,
+"comp": 52,
+"score": 59,
+"growth": 104.9,
+"markets": "none",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "roman yampolskiy interview",
+"vol": 9663,
+"comp": 54,
+"score": 59,
+"growth": 97.7,
+"markets": "none",
+"seed": "artificial general intelligence",
+"seedrow": false
+},
+{
+"kw": "future world documentary",
+"vol": 9478,
+"comp": 45,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "world in 2040",
+"vol": 9461,
+"comp": 34,
+"score": 59,
+"growth": 100.9,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "future of work with ai",
+"vol": 9364,
+"comp": 52,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "elon musk predictions",
+"vol": 9342,
+"comp": 57,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "ray kurzweil interview",
+"vol": 9287,
+"comp": 45,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "abundant future",
+"vol": 9149,
+"comp": 44,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "future of medicine",
+"vol": 9094,
+"comp": 54,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "ai cure cancer",
+"seedrow": false
+},
+{
+"kw": "skills for the future 2030",
+"vol": 9079,
+"comp": 39,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "jobs ai won't replace",
+"vol": 9034,
+"comp": 49,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "ai 2027 a realistic scenario",
+"vol": 8971,
+"comp": 33,
+"score": 59,
+"growth": 94.9,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "pause ai development",
+"vol": 8777,
+"comp": 62,
+"score": 59,
+"growth": 100.2,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "ai companion loneliness",
+"vol": 8711,
+"comp": 41,
+"score": 59,
+"growth": null,
+"markets": "none",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "future technology 2030",
+"vol": 8576,
+"comp": 41,
+"score": 59,
+"growth": 100.0,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "life in 2100",
+"vol": 8518,
+"comp": 52,
+"score": 59,
+"growth": 95.5,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "future of healthcare",
+"vol": 7911,
+"comp": 60,
+"score": 58,
+"growth": 98.7,
+"markets": "none",
+"seed": "ai cure cancer",
+"seedrow": false
+},
+{
+"kw": "ai job replacement",
+"vol": 7880,
+"comp": 37,
+"score": 58,
+"growth": 97.7,
+"markets": "none",
+"seed": "jobs ai can't replace",
+"seedrow": false
+},
+{
+"kw": "future cities 2100",
+"vol": 7854,
+"comp": 20,
+"score": 58,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "2028 election prediction",
+"vol": 7666,
+"comp": 48,
+"score": 58,
+"growth": 86.8,
+"markets": "none",
+"seed": "ai 2028",
+"seedrow": false
+},
+{
+"kw": "tristan harris ai",
+"vol": 7246,
+"comp": 68,
+"score": 58,
+"growth": null,
+"markets": "none",
+"seed": "tristan harris",
+"seedrow": false
+},
+{
+"kw": "conor leahy",
+"vol": 7025,
+"comp": 53,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "ai safety",
+"seedrow": false
+},
+{
+"kw": "demis hassabis documentary",
+"vol": 6978,
+"comp": 55,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "sentient ai",
+"vol": 6855,
+"comp": 52,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "ai whistleblower",
+"seedrow": false
+},
+{
+"kw": "the world in 2050",
+"vol": 6748,
+"comp": 43,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "leopold aschenbrenner situational awareness",
+"vol": 6663,
+"comp": 60,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "us china tech war",
+"vol": 6376,
+"comp": 56,
+"score": 57,
+"growth": null,
+"markets": "none",
+"seed": "ai race",
+"seedrow": false
+},
+{
+"kw": "generative ai explained",
+"vol": 6339,
+"comp": 49,
+"score": 57,
+"growth": 90.3,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "yuval noah harari interview",
+"vol": 6256,
+"comp": 59,
+"score": 57,
+"growth": 88.8,
+"markets": "none",
+"seed": "yuval noah harari",
+"seedrow": false
+},
+{
+"kw": "center for humane technology",
+"vol": 4794,
+"comp": 43,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "tristan harris",
+"seedrow": false
+},
+{
+"kw": "ai in the workplace",
+"vol": 4769,
+"comp": 56,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "future of work",
+"seedrow": false
+},
+{
+"kw": "what happens after agi",
+"vol": 4763,
+"comp": 43,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "artificial general intelligence",
+"seedrow": false
+},
+{
+"kw": "what is ai technology",
+"vol": 4714,
+"comp": 39,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "demis hassabis education",
+"vol": 4600,
+"comp": 25,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "future business technology",
+"vol": 4570,
+"comp": 39,
+"score": 55,
+"growth": null,
+"markets": "none",
+"seed": "future technology",
+"seedrow": false
+},
+{
+"kw": "demis hassabis speech",
+"vol": 4444,
+"comp": 48,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "late stage capitalism",
+"vol": 4359,
+"comp": 53,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "end of capitalism",
+"seedrow": false
+},
+{
+"kw": "ai extinction risk",
+"vol": 4262,
+"comp": 58,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ai whistleblower",
+"seedrow": false
+},
+{
+"kw": "hard science fiction",
+"vol": 4252,
+"comp": 48,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "demis hassabis nobel prize",
+"vol": 4152,
+"comp": 53,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "demis hassabis",
+"seedrow": false
+},
+{
+"kw": "longevity escape velocity",
+"vol": 4123,
+"comp": 56,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "tristan harris podcast",
+"vol": 4037,
+"comp": 52,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "tristan harris",
+"seedrow": false
+},
+{
+"kw": "7 terrifying things ai will do by 2027",
+"vol": 3959,
+"comp": 46,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "agi artificial general intelligence",
+"vol": 3927,
+"comp": 38,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "artificial general intelligence",
+"seedrow": false
+},
+{
+"kw": "agi 2029",
+"vol": 3901,
+"comp": 16,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "world in 2100",
+"vol": 3870,
+"comp": 45,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": true
+},
+{
+"kw": "virtual companion",
+"vol": 3855,
+"comp": 39,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ai companions",
+"seedrow": false
+},
+{
+"kw": "the singularity is nearer",
+"vol": 3838,
+"comp": 52,
+"score": 54,
+"growth": null,
+"markets": "none",
+"seed": "ray kurzweil",
+"seedrow": false
+},
+{
+"kw": "tristan harris joe rogan",
+"vol": 3501,
+"comp": 45,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "tristan harris",
+"seedrow": false
+},
+{
+"kw": "post scarcity society",
+"vol": 3462,
+"comp": 28,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "accio work review",
+"vol": 3445,
+"comp": 54,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "one person company",
+"seedrow": false
+},
+{
+"kw": "post scarcity economics",
+"vol": 3436,
+"comp": 45,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "post scarcity",
+"seedrow": false
+},
+{
+"kw": "intelligence explosion",
+"vol": 3376,
+"comp": 59,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+},
+{
+"kw": "most powerful countries in the world",
+"vol": 3331,
+"comp": 43,
+"score": 53,
+"growth": null,
+"markets": "none",
+"seed": "world in 2100",
+"seedrow": false
+},
+{
+"kw": "how does artificial intelligence work",
+"vol": 3263,
+"comp": 44,
+"score": 52,
+"growth": null,
+"markets": "none",
+"seed": "ai explained",
+"seedrow": false
+},
+{
+"kw": "the future of ai technology",
+"vol": 3249,
+"comp": 52,
+"score": 52,
+"growth": null,
+"markets": "none",
+"seed": "ai 2027",
+"seedrow": false
+}
+]

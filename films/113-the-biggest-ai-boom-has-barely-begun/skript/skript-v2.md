@@ -80,7 +80,7 @@ Every doubling means the same thing. Something that was impossible in spring is 
 
 [BILD: Figur in gelber Jacke steht am Ende der Mole, genau dort, wo der Strahl als Nächstes hinfällt.]
 
-So who sees the new water first? Whoever is out there with the newest model in the week it lands. Listen to the man who invented Claude Code, the programming assistant from Anthropic, describing how his team plans. And remember that his employer earns money every time you upgrade.
+The new water shows itself to one kind of person first: whoever is out there with the newest model in the week it lands. Listen to the man who invented Claude Code, the programming assistant from Anthropic, describing how his team plans. And remember that his employer earns money every time you upgrade.
 
 [CLIP C2 Cherny YC – "Inside Claude Code", Y Combinator, 17.2.2026. Wortlaut to verify: "We build for the model six months from now." Einblendung: ORIGINAL FOOTAGE · Boris Cherny, Anthropic. 4–8 s, endet mit vollem Satz.]
 

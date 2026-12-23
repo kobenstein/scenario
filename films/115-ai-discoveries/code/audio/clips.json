@@ -1,0 +1,327 @@
+{
+ "_comment": "Film 103 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Peter Yoon",
+   "role": "Biologist, Anthropic",
+   "source": "https://www.youtube.com/watch?v=eog15BLdmh4 668.6-674.6",
+   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+   "src_start": 668.6,
+   "src_end": 674.6,
+   "lower_third": "PETER YOON · ANTHROPIC BIOLOGIST · ORIGINAL FOOTAGE",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 6.42,
+   "slot_start": 340.62,
+   "slot_end": 347.04,
+   "sec": "2",
+   "transcript": "It could take an entire PhD, so five years or six years of time to be able to figure out just one gene.",
+   "in": 340.62,
+   "out": 347.04,
+   "ampel": "gruen",
+   "einordnung": "A biologist at Anthropic, the company behind Model Seven, names the old price of a single answer.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.07,
+     "It could take an entire PhD,"
+    ],
+    [
+     2.36,
+     "so five years or six years of time"
+    ],
+    [
+     4.2,
+     "to be able to figure out"
+    ],
+    [
+     5.29,
+     "just one gene."
+    ]
+   ],
+   "cue_end": 6.31
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Eric Kauderer-Abrams",
+   "role": "Head of biology, Anthropic",
+   "source": "https://www.youtube.com/watch?v=eog15BLdmh4 1574.46-1582.3",
+   "url": "https://www.youtube.com/watch?v=eog15BLdmh4",
+   "src_start": 1574.46,
+   "src_end": 1582.3,
+   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+   "file": "C2.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.26,
+   "slot_start": 787.81,
+   "slot_end": 796.07,
+   "sec": "3",
+   "transcript": "It was told to do X, and in the process of doing X, it noticed Y and decided, screw it, I'm just going to go check this out because it looks interesting.",
+   "in": 787.81,
+   "out": 796.07,
+   "ampel": "gruen",
+   "einordnung": "Its head tells it like this.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.06,
+     "It was told to do X,"
+    ],
+    [
+     1.6,
+     "and in the process of doing X,"
+    ],
+    [
+     2.86,
+     "it noticed Y and decided,"
+    ],
+    [
+     5.17,
+     "screw it, I'm just going to go"
+    ],
+    [
+     6.23,
+     "check this out"
+    ],
+    [
+     6.86,
+     "because it looks interesting."
+    ]
+   ],
+   "cue_end": 8.1
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Eric Kauderer-Abrams",
+   "role": "Head of biology, Anthropic",
+   "source": "https://www.youtube.com/watch?v=mY9lemOtqmU 68.52-74.02",
+   "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+   "src_start": 68.52,
+   "src_end": 74.02,
+   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+   "file": "C3.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 5.92,
+   "slot_start": 418.09,
+   "slot_end": 424.01,
+   "sec": "2",
+   "transcript": "Now we wake up every morning to a new feed with hundreds of findings.",
+   "in": 418.09,
+   "out": 424.01,
+   "ampel": "gruen",
+   "einordnung": "Now the head of that team describes his mornings.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "Now we wake up every morning"
+    ],
+    [
+     2.14,
+     "to a new feed"
+    ],
+    [
+     3.53,
+     "with hundreds of findings."
+    ]
+   ],
+   "cue_end": 6.11
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Eric Kauderer-Abrams",
+   "role": "Head of biology, Anthropic",
+   "source": "https://www.youtube.com/watch?v=mY9lemOtqmU 179.88-188.34",
+   "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+   "src_start": 179.88,
+   "src_end": 188.34,
+   "lower_third": "ERIC KAUDERER-ABRAMS · ANTHROPIC · ORIGINAL FOOTAGE",
+   "file": "C4.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 8.88,
+   "slot_start": 869.39,
+   "slot_end": 878.27,
+   "sec": "4",
+   "transcript": "They're not scientific discoveries. They're not definitively proved yet. We still need to go in the lab and evaluate these things, and they don't deserve to be called discoveries till we get there.",
+   "in": 869.39,
+   "out": 878.27,
+   "ampel": "gruen",
+   "einordnung": "The head of the team is blunt about where it stands.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.07,
+     "They're not"
+    ],
+    [
+     0.51,
+     "scientific discoveries."
+    ],
+    [
+     1.56,
+     "They're not definitively"
+    ],
+    [
+     2.59,
+     "proved yet."
+    ],
+    [
+     3.46,
+     "We still need to go in the lab"
+    ],
+    [
+     5.02,
+     "and evaluate these things,"
+    ],
+    [
+     6.23,
+     "and they don't deserve"
+    ],
+    [
+     6.96,
+     "to be called discoveries"
+    ],
+    [
+     7.87,
+     "till we get there."
+    ]
+   ],
+   "cue_end": 8.86
+  },
+  {
+   "id": "C11",
+   "kind": "clip",
+   "speaker": "Terence Tao",
+   "role": "Mathematician",
+   "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw 20.62-24.04",
+   "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
+   "src_start": 20.62,
+   "src_end": 24.04,
+   "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
+   "file": "C11.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 3.84,
+   "slot_start": 533.16,
+   "slot_end": 537.0,
+   "sec": "2",
+   "transcript": "We are transitioning from an era of proof scarcity to proof abundance.",
+   "in": 533.16,
+   "out": 537.0,
+   "ampel": "gruen",
+   "einordnung": "That same month, he named what is happening.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We are transitioning"
+    ],
+    [
+     0.88,
+     "from an era of proof scarcity"
+    ],
+    [
+     2.64,
+     "to proof abundance."
+    ]
+   ],
+   "cue_end": 3.52
+  },
+  {
+   "id": "C12",
+   "kind": "clip",
+   "speaker": "Terence Tao",
+   "role": "Mathematician",
+   "source": "https://www.youtube.com/watch?v=bAnwMdfcMVw 1155.56-1166.4",
+   "url": "https://www.youtube.com/watch?v=bAnwMdfcMVw",
+   "src_start": 1155.56,
+   "src_end": 1166.4,
+   "lower_third": "TERENCE TAO · MATHEMATICIAN · ORIGINAL FOOTAGE",
+   "file": "C12.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.09,
+   "slot_start": 1058.12,
+   "slot_end": 1069.21,
+   "sec": "5",
+   "transcript": "We had this pile of stuff to go through, which we didn't ask for, but we have it anyway. And there will be some good stuff in there and some rubbish, but we don't know what the percentages are yet.",
+   "in": 1058.12,
+   "out": 1069.21,
+   "ampel": "gruen",
+   "einordnung": "Here is how he describes the rest.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.0,
+     "We had this pile of stuff"
+    ],
+    [
+     1.17,
+     "to go through,"
+    ],
+    [
+     2.34,
+     "which we didn't ask for,"
+    ],
+    [
+     3.26,
+     "but we have it anyway."
+    ],
+    [
+     5.5,
+     "And there will be"
+    ],
+    [
+     6.07,
+     "some good stuff in there"
+    ],
+    [
+     6.99,
+     "and some rubbish,"
+    ],
+    [
+     8.5,
+     "but we don't know"
+    ],
+    [
+     9.69,
+     "what the percentages are yet."
+    ]
+   ],
+   "cue_end": 11.32
+  }
+ ]
+}
