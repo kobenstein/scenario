@@ -1,0 +1,22 @@
+{
+ "_comment": "Film 105 sound plan, read by mix.py. Sparse: the voice carries the film (8 accents in 11 minutes, no bed). Soft boom at the three mid-roll questions (1.7 s beat, the hard picture cut, like film 102); one clock tick after 'Most of a year. Then almost nothing.' (the clock chapter); glass hum after 'Superintelligence. From the head of the Federal Reserve.'; a coin after 'no saver has lost a penny of insured money.'; a short teletype chatter after the Cuban hotline 'a direct line between them.' (the 1963 hotline was a teletype link); shimmer after the core line 'Only all of us can protect the bank.'. Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms); no bed under a running sentence. Anchors = script phrases (words of timing.json), so they survive the clip insertion. rel = dB against the voice's speaking level; hits are peak-matched; skip = seconds cut from the file start (late transient). Source: sfx-bibliothek only. Chosen without listening: ear check open.",
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "tick": "sfx/tick.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "coin": "sfx/coin.mp3",
+  "teletype": "sfx/teletype.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {"f": "boom", "what": "MID-ROLL 1: how much time does your bank get?", "word": "how much time does your bank get", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "tick", "what": "the clock: Most of a year. Then almost nothing. (one tick)", "word": "Most of a year. Then almost nothing", "at": "end", "dt": 0.08, "rel": -24, "d": 0.6, "fade": 0.2, "skip": 0.27},
+  {"f": "glass", "what": "Superintelligence. From the head of the Federal Reserve.", "word": "From the head of the Federal Reserve", "at": "end", "dt": 0.1, "rel": -25, "d": 1.3, "fade": 0.5},
+  {"f": "boom", "what": "MID-ROLL 2: three banks, does that actually work?", "word": "Does that actually work", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "coin", "what": "no saver has lost a penny of insured money", "word": "a penny of insured money", "at": "end", "dt": 0.06, "rel": -24, "d": 0.75, "fade": 0.25},
+  {"f": "boom", "what": "MID-ROLL 3: so who protects the bank?", "word": "So who protects the bank", "at": "end", "dt": 0.15, "rel": -19, "d": 1.6, "fade": 0.6},
+  {"f": "teletype", "what": "the hotline after the Cuban missile crisis: a direct line between them", "word": "a direct line between them", "at": "end", "dt": 0.05, "rel": -27, "d": 0.5, "fade": 0.2},
+  {"f": "shimmer", "what": "core line: Only all of us can protect the bank.", "word": "Only all of us can protect the bank", "at": "end", "dt": 0.08, "rel": -22, "d": 0.8, "fade": 0.3, "skip": 0.25}
+ ]
+}

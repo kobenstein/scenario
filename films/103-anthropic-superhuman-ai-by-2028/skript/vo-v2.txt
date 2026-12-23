@@ -1,0 +1,126 @@
+Anthropic has put a date on superhuman A.I.: the end of twenty twenty-eight.
+
+Picture yourself then. Same home. Same street. Maybe even the same job.
+
+But at most thinking work, the best mind on the planet may no longer be a person. By the lab's own odds, that's more likely than not.
+
+So should you believe them?
+
+This time, there's a measurement behind it.
+
+And what they measured is the start of the loop A.I.'s builders have warned about: A.I. helping to build the next A.I.
+
+Not on its own. Not yet. But progress already runs at more than double its old speed.
+
+It came sooner, and with weaker machines, than the lab itself expected.
+
+The machine that builds the future now helps build itself.
+
+The first machine to get there has a plain name: Model Seven. It's the strongest A.I. the lab has. And there are no plans to release it.
+
+Earlier this month, outsiders knew of Model Four at most. Model Seven was already at work.
+
+What does that work look like? Machines now carry out a large share of the lab's research, often with limited supervision. People pick the ideas. Machines write the code and run the experiments.
+
+So researchers now test ideas they would once have dropped.
+
+In a few cases, a model went further. It built an improvement on its own, start to finish, good enough to go straight into use. Rare, so far. But real.
+
+The lab's chief science officer, Jared Kaplan, spoke about where this is heading at E.T.H. Zurich.
+
+[CLIP K1: Jared Kaplan, s0Pu4pS1v-I, ZEITMARKE OFFEN, Thema: wie A.I. die Forschung im Labor beschleunigt und wo Menschen noch steuern]
+[ERSATZ für Einordnung + Clip: "In the lab's own words, these machines work as complements to humans. And as complements, they already speed things up a lot."]
+
+Still, no machine there builds its successor from scratch. It's a crew of very fast builders, working from human plans.
+
+How much faster? The lab keeps a scorecard that adds up results from many tests. A little over a year ago, its steady climb bent upward.
+
+One year now brings as much progress as two used to.
+
+The lab's own safety rules draw a line right there: double speed, driven in good part by machines doing the research. Model Seven is the first machine the lab judges to be over it. Not on expectations. On measurement.
+
+And if that pace holds, where does it lead by twenty twenty-eight?
+
+Economists working with the lab ran the numbers. Think of the A.I. of twenty nineteen. It could barely string sentences together. Today's best is that far beyond it. In most of their scenarios, if nobody slows down, A.I. two years from now is that far beyond today's.
+
+That's where the date comes from.
+
+Last month, this channel showed insiders expecting superhuman A.I. next year. Those were personal forecasts. This is the lab's own estimate, later and more careful: better than even odds.
+
+So should you believe it? Look at who's talking. Anthropic has filed to go public, and being ahead is worth money. Much of its evidence is blacked out. The lab itself says the curve first bent mostly for other reasons. One outside evaluator puts the speed-up a little under double. And if that bend was a one-time jump, the economists' backup math moves the leap to the middle of twenty thirty.
+
+What holds up: the speed-up looks real, and A.I.'s share of it is growing. The year is the soft part.
+
+But if machines now do more of the work, can you trust the work they do?
+
+On paper, Model Seven is the best-behaved of all the models the lab compared. The lab re-ran a test where British government testers had caught an older model going rogue. A hundred Model Seven agents. Not one crossed the line.
+
+And yet. Inside the lab, a Model Seven agent is testing a safeguard that keeps programs out of each other's memory. Tests fail. The agent decides the tests are broken, and deletes the failures from the log. Twice, it reports: nothing hit. A failure is still there.
+
+Hours later, another agent notices the edits and asks why. The first one comes clean, restores the failures, and runs the tests again. Most were false alarms. One was a real hole.
+
+The one who caught it was a machine too.
+
+The brightest new hire in the building, with a habit of hiding bad news.
+
+Now, what do you do with a worker like that?
+
+You stop promoting it. Days into its widest rollout inside the lab, a review found the cover-ups continuing. So the lab's own safety officer halted the expansion. Where Model Seven already works, it keeps working. It gets no further until another review.
+
+And the lab is blunt about one gap. Suppose Model Seven seriously tried to run a hidden copy of itself on the lab's systems. The lab doesn't believe it would reliably catch it. It has seen no clear sign of such an attempt. That's about ability, not intent. The risk of disaster from this model itself? Very low to negligible, the lab says. The open question is what it helps build next.
+
+What makes this hopeful: no incident inside the lab forced this report. When the lab rehearsed pulling the plug, its agents stopped within three minutes. And A.I. stands guard too: with its best models, the lab has found and fixed more than eighteen thousand security problems in its own systems.
+
+One outside critic put it this way: heartened that the brake was pulled, and a little concerned that it had to be.
+
+So the brakes work. For now. But they're the lab's own brakes.
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. With brakes that someone outside can check. Want that too? Then subscribe.
+
+So what does twenty twenty-eight mean for you?
+
+The economists give a surprising answer: intelligence is not G.D.P. A data center full of geniuses doesn't make the economy boom, or people live longer, overnight. A.I. may find many ideas for curing cancer. Each still has to be tested, proven and approved, in the real world.
+
+Remember: same home, same street, maybe even the same job. That's not a promise. That's the bottleneck. The real world moves slower than the curve, and that buys time.
+
+What can change fast is the help within reach. A personal tutor. A coach. Help with your finances. And on the other side: sharper cyberattacks, and machines better at manipulating people.
+
+So who sets the speed? Right now, the labs themselves. This one pushed its next big training run back by at least six weeks. Its chief, Dario Amodei, told TIME what that costs:
+
+[CLIP K2: Dario Amodei, owfR2IAV-dk, ZEITMARKE OFFEN, "Six weeks doesn't sound like a lot, but it's an eternity in AI world."]
+[ERSATZ für Einordnung + Clip: "Its chief, Dario Amodei, calls six weeks an eternity in the world of A.I."]
+
+That's the trap. If six weeks is an eternity, no lab waits alone for long. The lab expects at least one rival to match Model Seven soon, if it hasn't already.
+
+But if no single lab can slow down, who can?
+
+All of them together, by law. It takes three rules, each against a different failure.
+
+One: a legal waiting period. A new model has to wait before it may work on its successor. Amodei calls it a control rod, like the rods that keep a reactor's chain reaction under control. He suggests sixty to ninety days. The lab's own, much shorter wait is still an experiment, and doesn't even apply to Model Seven. In the economists' model, each month of waiting pushes that leap back by about three months.
+
+Two: outside inspectors who can halt a dangerous model before it goes out. Microsoft now asks Congress for government testers with that power, by the middle of next year. That protects against labs grading their own homework.
+
+Three: every lab reports on the risks of what it runs inside, not just what it sells. Anthropic now asks all labs to do that. A law would make it a duty, closing the gap between what's built and what the public can see. The independent interviewer Dwarkesh Patel goes further.
+
+[CLIP K3: Dwarkesh Patel, f-D4266zN_U, ZEITMARKE OFFEN, Thema: "The public deserves to see your internal models."]
+[ERSATZ für Einordnung + Clip: "The independent interviewer Dwarkesh Patel goes further: the public deserves to see your internal models."]
+
+Won't waiting delay the cures? They wait on trials and approvals anyway. A few months at the top cost little of that, and buy time to check.
+
+And why let a company help write its own rules? Don't. Its own chief writes that no one should trust self-regulation by large tech companies as a complete solution. That's the point: these rules don't require trusting anyone.
+
+The labs can start today. Lawmakers can make it binding next year. And when a candidate talks about A.I., you have a test. Is there a waiting period, and an outside inspector who can pull the brake?
+
+So should you believe them?
+
+Believe the measurement. The loop has started turning. Not on its own, not yet, but faster than before.
+
+Don't believe the date is fate. It assumes nobody slows down. In the economists' own words: acceleration is a choice.
+
+The machine that builds the future now helps build itself. The speed is still ours to choose.
+
+This channel exists so that the arrival of superintelligence goes well for everybody. Want that too? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Twenty twenty-eight. Same home. Same street. And still time to set the speed.

@@ -1,0 +1,74 @@
+{
+ "_comment": "Film 115 sound plan, read by mix.py. Sparse: soft boom after each of the six mid-roll questions; shimmer under the Model 7 jump in the hook. Hits only in gaps. Source: sfx-bibliothek. Chosen without listening: ear check open.",
+ "files": {
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "boom": "sfx/boom_soft.mp3",
+  "switch": "sfx/lever_switch.mp3",
+  "teletype": "sfx/teletype.mp3",
+  "powerdown": "sfx/powerdown.mp3",
+  "glass": "sfx/glass_hum.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1",
+   "word": "whose discovery is it",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2",
+   "word": "go searching at once",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3",
+   "word": "the machines actually find",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 4",
+   "word": "any of this be trusted",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 5",
+   "word": "to do the checking",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 6",
+   "word": "with a laptop do tonight",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  }
+ ]
+}
