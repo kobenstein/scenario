@@ -125,8 +125,9 @@ export default async function c06(Tm, R) {
   const Q2 = { id: '2.34', out: { k: 'cut' },
     draw(ctx, t, s) {
       const t34 = r('2.34'), t35 = r('2.35'), tName = s.w('zhavoronkov', 0, t34 + .3), tRude = s.w('rude', 0, t34 + 5.6), tNeed = s.w('needle', 0, t35 + 4.5);
-      const night = span(t, t34 - .2, t34 + 1.2);
+      const night = span(t, t34, t34 + 1.4), toQ3 = span(t, r('2.36') - .9, r('2.36') - .05);
       scene1(ctx, t, cam1(t)); ctx.fillStyle = rgba('#060a24', .93 * night); ctx.fillRect(-50, -50, W + 100, H + 100);
+      if (toQ3 > 0) { ctx.save(); ctx.globalAlpha *= toQ3; K.night(ctx, t, { glow: [960, 480, 1000, .38], stars: 40, seed: 31 }); K.dust(ctx, 31, 90, 960, 520, 820, 380, t, .7); K.ageStamp(ctx, t, 330, 600, { u: span(t, r('2.36') - .25, r('2.36') + .45), from: 60, to: 60, size: 230, align: 'center', label: 'CALENDAR' }); ctx.restore(); }   // melts into Q3's night
       const plate = span(t, C.start - .6, C.start + .2) * (1 - span(t, C.end - .1, C.end + .5));
       // his machines and the doctor's bubble (before the clip)
       const pre = span(t, t34 + .6, t34 + 1.6) * (1 - span(t, C.start - .8, C.start - .1));
@@ -158,12 +159,12 @@ export default async function c06(Tm, R) {
         ctx.restore();
       }
       // 2.35 the card: the needle struck out, the camera flash stays
-      const cu = span(t, t35 - .1, t35 + .6); if (cu > 0) { const cx = 1240, cy = 470, k = expoOut(cu);
+      const cu = span(t, t35 - .1, t35 + .6) * (1 - span(t, r('2.36') - .7, r('2.36') - .1)); if (cu > 0) { const cx = 1240, cy = 470, k = expoOut(cu);
         ctx.save(); ctx.globalAlpha *= cu; ctx.fillStyle = rgba('#03061a', .5); ctx.fillRect(cx - 300 + 14, cy - 190 + 20, 600, 380); ctx.fillStyle = '#f1e6cc'; ctx.fillRect(cx - 300, cy - 190 + (1 - k) * 30, 600, 380);
         syringe(ctx, cx - 140, cy, 150, '#5a5466'); const st = span(t, tNeed - .15, tNeed + .35); if (st > 0) { ctx.strokeStyle = GOLD.shade; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - 230, cy + 90); ctx.lineTo(cx - 230 + 180 * expoOut(st), cy + 90 - 180 * expoOut(st)); ctx.stroke(); }
         camIcon(ctx, cx + 140, cy + 10, 150, '#2a2236', span(t, tNeed + .3, tNeed + .7) * (.8 + .2 * Math.sin(t * 4)));
         caps(ctx, 'NO NEEDLE · ONE PHOTO', cx, cy + 160, span(t, tNeed + .3, tNeed + .8), { size: 20, col: '#5a4a35', align: 'center', spacing: .2 }); ctx.restore(); }
-      K.say(ctx, t, { a: s.w("if he's right", 0, t35 + .1) - .1, a2: tNeed - .2, b: r('2.36') - .05, big: 'The most revealing test', big2: [['without a ', null], ['needle', K.GOLDT]], size: 72, y: 380 });
+      K.say(ctx, t, { a: s.w("if he's right", 0, t35 + .1) - .1, a2: tNeed - .2, big: 'The most revealing test', big2: [['without a ', null], ['needle', K.GOLDT]], size: 72, y: 380, b: r('2.36') - .3 });
     } };
 
   // ================================================================ Q3 not one number · a set of readings · aging clocks · a clock can move · MR2 bar (2.36–2.40)
@@ -175,11 +176,11 @@ export default async function c06(Tm, R) {
     draw(ctx, t, s) {
       const t36 = r('2.36'), t37 = r('2.37'), t38 = r('2.38'), t39 = r('2.39'), t40 = r('2.40');
       const tOne = s.w('one number', 0, t36 + 1.2), tSet = s.w('readings', 0, t37 + .8), tCl = s.w('aging clocks', 0, t38 + 1.2), tMove = s.w('can move', 0, t39 + 3.4), tAhead = s.w('runs ahead', 0, t40 + 3);
-      K.night(ctx, t, { glow: [960, 480, 1000, .38], stars: 40, seed: 31 });
+      K.night(ctx, t, { glow: [960, 480, 1000, .38], stars: 40, seed: 31 }); K.dust(ctx, 31, 90, 960, 520, 820, 380, t, .7);
       const shat = span(t, tOne - .15, tOne + .2), fly = (i) => sineIO(span(t, tSet - .9 + i * .06, tSet + .1 + i * .06));
       const solo = sineIO(span(t, t39 - .2, t39 + 1.2)), raceU = sineIO(span(t, tAhead - 1.2, tAhead + .3)), toBar = sineIO(span(t, MRt - 1.7, MRt - .45));
       // the big 60, breaking into eleven numbers
-      if (shat < 1) K.ageStamp(ctx, t, 330, 600, { u: span(t, s.a + .05, s.a + .5) * (1 - shat), from: 60, to: 60, size: 230, align: 'center', label: 'CALENDAR' });
+      if (shat < 1) K.ageStamp(ctx, t, 330, 600, { u: span(t, r('2.36') - .25, r('2.36') + .45) * (1 - shat), from: 60, to: 60, size: 230, align: 'center', label: 'CALENDAR' });
       // eleven rulers (the readings); in 2.39 all but the kidneys fade and that one moves to the middle
       RD.forEach(([organ, v], i) => {
         const ru = span(t, tSet - .5 + i * .05, tSet + .3 + i * .05), isK = i === KI, fade = isK ? 0 : solo; if (ru <= 0 || fade >= 1) {} else {
@@ -204,8 +205,10 @@ export default async function c06(Tm, R) {
         caps(ctx, 'DATE OF BIRTH', x + 60, y + 210, 1, { size: 14, col: '#5a4a35', spacing: .2 }); K.T(ctx, '12 · 03 · 1966', x + 60, y + 258, { size: 40, serif: true, col: '#2a2236' });
         ctx.fillStyle = rgba(GOLD.base, .8); ctx.beginPath(); ctx.arc(x + 400, y + 250, 34, 0, 7); ctx.fill(); ctx.restore(); }
       // the MR2 bar: the gold trail of the racing marker becomes the bar at the centre (520 × 40), alone at the cut
-      if (toBar > 0) { const y0 = 560, x0 = 760, w0 = 960, xa = XV(71, x0, w0), xb = XV(88, x0, w0); const bx = lerp(xa, BAR[0], toBar), by = lerp(y0 - 6, BAR[1], toBar), bw = lerp(xb - xa, BAR[2], toBar), bh = lerp(12, BAR[3], toBar);
-        K.halo(ctx, bx + bw / 2, by + bh / 2, 360, .45 * toBar, GOLD.base, GOLD.core); ctx.fillStyle = K.lin(ctx, 0, by, 0, by + bh, [[0, GOLD.core], [.45, GOLD.lit], [1, GOLD.shade]]); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh / 2); ctx.fill(); }
+      if (toBar > 0) { const y0 = 560, x0 = 760, w0 = 960, xa = XV(71, x0, w0), xb = XV(88, x0, w0); const gr = 1 - .035 * (1 - span(t, MRt - .45, MRt)), bx = lerp(xa, BAR[0] + BAR[2] * (1 - gr) / 2, toBar), by = lerp(y0 - 6, BAR[1] + BAR[3] * (1 - gr) / 2, toBar), bw = lerp(xb - xa, BAR[2] * gr, toBar), bh = lerp(12, BAR[3] * gr, toBar);   // the bar still grows by a hair into the cut
+        K.halo(ctx, bx + bw / 2, by + bh / 2, 360 + 30 * Math.sin(t * 3.1), .45 * toBar * (.8 + .2 * Math.sin(t * 4.3)), GOLD.base, GOLD.core); ctx.fillStyle = K.lin(ctx, 0, by, 0, by + bh, [[0, GOLD.core], [.45, GOLD.lit], [1, GOLD.shade]]); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh / 2); ctx.fill();
+        // a slow sheen runs along the bar (it never stands still, also on the last frame before the cut)
+        const shx = bx + ((t * .55) % 1) * bw; ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh / 2); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, shx - 90, 0, shx + 90, 0, [[0, rgba(GOLD.core, 0)], [.5, rgba(GOLD.core, .45 * toBar)], [1, rgba(GOLD.core, 0)]]); ctx.fillRect(shx - 90, by, 180, bh); ctx.restore(); }
       K.say(ctx, t, { a: s.a + .2, a2: tOne - .1, b: t37 + .1, big: 'Your age', big2: [["isn't ", null], ['one number', K.GOLDT]], size: 80, y: 220 });
       K.say(ctx, t, { a: tSet - .3, b: t38 + .05, big: 'A set of readings', size: 72, y: 220 });
       K.say(ctx, t, { a: tCl - .1, b: t39 - .1, big: [['Aging ', null], ['clocks', K.GOLDT]], size: 84, y: 220 });

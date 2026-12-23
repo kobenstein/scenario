@@ -126,22 +126,11 @@ export default async function c04(Tm, R) {
   const cam1 = camKeys([[r('1.01') - 1, 1, 960, 540, 960, 540], [r('1.02') - .1, 1.04, 960, 540, 960, 540], [r('1.02') + 2.3, .9, 2200, 600, 1240, 560],
     [r('1.03') - .15, .92, 2200, 600, 1240, 560], [r('1.03') + 1.3, zW, wc[0], wc[1], 1250, 470], [r('1.06'), zW * 1.06, wc[0], wc[1], 1250, 470]]);
   const ROOMH = 1000 * YOURWIN[3] / YOURWIN[2];
-  const T1 = { id: '1.01', out: { k: 'cut' },
-    draw(ctx, t, s) {
-      const c = cam1(t), t3 = r('1.03'), t4 = r('1.04'), t5 = r('1.05');
-      const tLab = s.w('laboratory', 0, r('1.01') + 1.6), tHome = s.w('closer to home', 0, r('1.02') + 1.8), tOld = s.w('how old', 0, t4 + 4.4), tMach = s.w('a machine', 0, t4 + 2.6);
-      const tCake = s.w('birthday cake', 0, t5 + 3.2), tHon = s.w('least honest', 0, t5 + 4.8);
-      const yourLit = span(t, tHome - .3, tHome + .5);
-      town(ctx, t, c, { win: (i) => (WINS[i][5] === 'you' ? yourLit : .12 + .2 * (i % 3 === 0)), after: (cx) => {
-        // the flask in the lab window (drawn here from the morph's end, see c03)
-        { const [qx, qy, qs] = QFLASK, mk = span(t, s.a + .35, s.a + 1.5), fall = K.expoIn(span(t, s.a + 1.2, s.a + 1.75)), fill = span(t, s.a + 1.7, s.a + 2.6);
-          const cyB = qy - qs * .06;   // bulb centre
-          if (fill > 0) { cx.save(); cx.beginPath(); cx.arc(qx, cyB, qs * .34, 0, 7); cx.clip(); const lv = cyB + qs * .34 - qs * .3 * sineIO(fill); cx.fillStyle = K.lin(cx, 0, lv, 0, cyB + qs * .34, [[0, rgba(GOLD.lit, .55)], [1, rgba(GOLD.base, .35)]]); cx.beginPath(); cx.moveTo(qx - qs, lv);
-            for (let x = -qs; x <= qs; x += 8) cx.lineTo(qx + x, lv + Math.sin(x * .06 + t * 2.4) * 3); cx.lineTo(qx + qs, cyB + qs); cx.lineTo(qx - qs, cyB + qs); cx.closePath(); cx.fill(); cx.restore(); K.halo(cx, qx, cyB + qs * .2, qs * .6, .35 * fill, GOLD.base, GOLD.core); }
-          K.morphLine(cx, K.qmarkPts(qx, qy, qs), K.flaskPts(qx, qy, qs), mk, { w: 10 });
-          if (fall < 1) { const dy = lerp(qy + qs * .24, cyB + qs * .26, fall); cx.fillStyle = GOLD.lit; K.halo(cx, qx, dy, 30, .6, GOLD.base, GOLD.core); cx.beginPath(); cx.arc(qx, dy, 9, 0, 7); cx.fill(); } }
-        // inside your window
-        inWindow(cx, YOURWIN, (w) => {
+  // your room behind the window (T1 builds it, T2 keeps drawing it while the camera pulls out: no pop at the seam 1.06)
+  const GW = (fence) => (ph, nth, fb) => { try { return Tm.G(ph, nth, fence); } catch { return fb; } };
+  const w1 = GW(r('1.01') - 1.5), w2 = GW(r('1.06') - 1.5);
+  const yourRoom = (w, t) => {
+    const t3 = r('1.03'), tMach = w1('a machine', 0, r('1.04') + 2.6), tCake = w1('birthday cake', 0, r('1.05') + 3.2);
           room(w, t, ROOMH, 1);
           // the ruler: fogged and without numbers (1.03), numbers come with the scan (1.04)
           const scan = span(t, tMach + .2, tMach + 2.4), nums = span(t, tMach + 1.6, tMach + 2.6);
@@ -157,12 +146,28 @@ export default async function c04(Tm, R) {
             if (scan > 0 && scan < 1) { const yy = lerp(270, 770, sineIO(scan)); K.scanLine(w, 470, yy, 260); w.strokeStyle = rgba(CY.base, .35); w.lineWidth = 2; w.beginPath(); w.moveTo(860, 330); w.lineTo(470, yy); w.moveTo(860, 330); w.lineTo(730, yy); w.stroke(); } }
           // the cake with the number candles 6 0
           const cu = span(t, tCake - .3, tCake + .5); if (cu > 0) { w.fillStyle = '#2a1830'; w.fillRect(160, 690, 300, 20); cake(w, t, 310, 690, 210, '60', cu); }
-        });
+  };
+  const T1 = { id: '1.01', out: { k: 'cut' },
+    draw(ctx, t, s) {
+      const c = cam1(t), t3 = r('1.03'), t4 = r('1.04'), t5 = r('1.05');
+      const tLab = w1('laboratory', 0, r('1.01') + 1.6), tHome = w1('closer to home', 0, r('1.02') + 1.8), tOld = w1('how old', 0, t4 + 4.4), tMach = w1('a machine', 0, t4 + 2.6);
+      const tCake = w1('birthday cake', 0, t5 + 3.2), tHon = w1('least honest', 0, t5 + 4.8);
+      const yourLit = span(t, tHome - .3, tHome + .5);
+      town(ctx, t, c, { win: (i) => (WINS[i][5] === 'you' ? yourLit : .12 + .2 * (i % 3 === 0)), after: (cx) => {
+        // the flask in the lab window (drawn here from the morph's end, see c03)
+        { const [qx, qy, qs] = QFLASK, mk = span(t, s.a + .35, s.a + 1.5), fall = K.expoIn(span(t, s.a + 1.2, s.a + 1.75)), fill = span(t, s.a + 1.7, s.a + 2.6);
+          const cyB = qy - qs * .06;   // bulb centre
+          if (fill > 0) { cx.save(); cx.beginPath(); cx.arc(qx, cyB, qs * .34, 0, 7); cx.clip(); const lv = cyB + qs * .34 - qs * .3 * sineIO(fill); cx.fillStyle = K.lin(cx, 0, lv, 0, cyB + qs * .34, [[0, rgba(GOLD.lit, .55)], [1, rgba(GOLD.base, .35)]]); cx.beginPath(); cx.moveTo(qx - qs, lv);
+            for (let x = -qs; x <= qs; x += 8) cx.lineTo(qx + x, lv + Math.sin(x * .06 + t * 2.4) * 3); cx.lineTo(qx + qs, cyB + qs); cx.lineTo(qx - qs, cyB + qs); cx.closePath(); cx.fill(); cx.restore(); K.halo(cx, qx, cyB + qs * .2, qs * .6, .35 * fill, GOLD.base, GOLD.core); }
+          K.morphLine(cx, K.qmarkPts(qx, qy, qs), K.flaskPts(qx, qy, qs), mk, { w: 10 });
+          if (fall < 1) { const dy = lerp(qy + qs * .24, cyB + qs * .26, fall); cx.fillStyle = GOLD.lit; K.halo(cx, qx, dy, 30, .6, GOLD.base, GOLD.core); cx.beginPath(); cx.arc(qx, dy, 9, 0, 7); cx.fill(); } }
+        // inside your window
+        inWindow(cx, YOURWIN, (w) => yourRoom(w, t));
       } });
       // words, left
       K.say(ctx, t, { a: tLab - .1, b: r('1.02') + .3, big: 'A question', big2: 'for a laboratory?', size: 84, y: 300 });
       K.say(ctx, t, { a: tHome - .05, b: t3 + .1, big: 'Closer to home', size: 84, y: 300 });
-      K.say(ctx, t, { a: s.w('turn back', 0, t3 + .4), b: tMach - .1, big: "Can't rewind", caps: "WHAT YOU CAN'T READ", y: 470 });
+      K.say(ctx, t, { a: w1('turn back', 0, t3 + .4), b: tMach - .1, big: "Can't rewind", caps: "WHAT YOU CAN'T READ", y: 470 });
       K.say(ctx, t, { a: tOld - .1, b: tHon - .25, big: 'How old', big2: 'are you really?', size: 84, y: 420 });
       K.say(ctx, t, { a: tHon - .1, b: r('1.06') + .3, big: 'The least', big2: 'honest number', caps: 'ON YOUR BIRTHDAY CAKE', size: 84, y: 420, ca: tHon + .6 });
     } };
@@ -173,14 +178,15 @@ export default async function c04(Tm, R) {
   const young = (a) => a < 30, old = (a) => a > 60;
   const cam2 = camKeys([[r('1.06') - .05, zW * 1.06, wc[0], wc[1], 1250, 470], [r('1.06') + 2.2, .56, 3000, 560, 1080, 600], [r('1.10') - .1, .56, 3000, 560, 1080, 600],
     [r('1.10') + 1.8, .88, 2900, 760, 1330, 560], [r('1.13') - .1, .9, 2900, 760, 1330, 560], [r('1.13') + 1.4, .98, 2900, 820, 1330, 590], [r('1.15'), 1, 2900, 820, 1330, 590]]);
-  const T2 = { id: '1.06', out: { k: 'cut' },
-    draw(ctx, t, s) {
-      const c = cam2(t), tThou = s.w('thousand', 0, r('1.06') + 3), t7 = r('1.07'), t8 = r('1.08'), t9 = r('1.09'), t10 = r('1.10'), t11 = r('1.11'), t12 = r('1.12'), t13 = r('1.13'), t14 = r('1.14');
-      const tMeas = s.w('measured', 0, t10 + 2), tKid = s.w('kidneys', 0, t10 + 3.6), tGen = s.w('generation apart', 0, t13 + 3.4), tNob = s.w('nobody', 0, t14 + 1.4);
-      const out = span(t, t10 + .2, t10 + 1.6);   // the people step out
-      const win = (i) => { const wn = WINS[i]; const fall = span(t, tThou - .4 + (i % 17) * .05, tThou + .3 + (i % 17) * .05); let v = .1 + .75 * fall;
-        if (wn[5] === 'school') v = Math.max(v, span(t, t8 - .1 + (i % 8) * .04, t8 + .3 + (i % 8) * .04)); if (wn[5] === 'you') v = Math.max(v, .9); return v * (1 - .55 * span(t, t10, t10 + 1.5)); };
-      town(ctx, t, c, { win, sign: span(t, t7 - .1, t7 + .3) * (1 - span(t, t10, t10 + 1)) + .15, after: (w) => {
+  // T2's world layers as pure functions of t (T3 keeps drawing them while its camera leaves: no pop at the seam 1.15)
+  const tThou = w2('thousand', 0, r('1.06') + 3), t7 = r('1.07'), t8 = r('1.08'), t9 = r('1.09'), t10 = r('1.10'), t11 = r('1.11'), t12 = r('1.12'), t13 = r('1.13'), t14 = r('1.14');
+  const tMeas = w2('measured', 0, t10 + 2), tKid = w2('kidneys', 0, t10 + 3.6), tGen = w2('generation apart', 0, t13 + 3.4), tNob = w2('nobody', 0, t14 + 1.4);
+  const winT2 = (i, t) => { const wn = WINS[i]; const fall = span(t, tThou - .4 + (i % 17) * .05, tThou + .3 + (i % 17) * .05); let v = .1 + .75 * fall;
+    if (wn[5] === 'school') v = Math.max(v, span(t, t8 - .1 + (i % 8) * .04, t8 + .3 + (i % 8) * .04)); if (wn[5] === 'you') v = Math.max(v, .9); return v * (1 - .55 * span(t, t10, t10 + 1.5)); };
+  const signT2 = (t) => span(t, t7 - .1, t7 + .3) * (1 - span(t, t10, t10 + 1)) + .15;
+  const rowLayer = (w, t) => {
+    const out = span(t, t10 + .2, t10 + 1.6);   // the people step out
+
         // ~1,000 lights fall into the windows
         const pf = span(t, tThou - .6, tThou + 2.6); if (pf > 0 && pf < 1) { w.save(); w.globalCompositeOperation = 'lighter'; const rr = K.prng(9);
           for (let k = 0; k < 260; k++) { const wn = WINS[k % (WINS.length - 2)], d = rr() * .55, q = span(pf, d, d + .45); if (q <= 0 || q >= 1) continue; const x = wn[0] + wn[2] * rr(), y0 = -200 - rr() * 300, y = lerp(y0, wn[1] + wn[3] * .5, K.expoIn(q) * .3 + q * .7);
@@ -220,21 +226,25 @@ export default async function c04(Tm, R) {
             for (let k = 0; k < 70; k++) { const bx = RX0 - 400 + rr() * 2400, by = AY(95) + rr() * (RY + 200 - AY(95)), br = 40 + rr() * 110; w.fillStyle = K.rad(w, bx, by, br, [[0, rgba('#eef2ff', .14)], [1, rgba('#eef2ff', 0)]]); w.fillRect(bx - br, by - br, br * 2, br * 2); } w.restore();
             w.fillStyle = rgba('#eef2ff', .45 * (1 - fp)); w.fillRect(x1 - 2, AY(95), 4, RY + 200 - AY(95)); }
         }
-      } });
+  };
+  const T2 = { id: '1.06', out: { k: 'cut' },
+    draw(ctx, t, s) {
+      const c = cam2(t);
+      town(ctx, t, c, { win: (i) => winT2(i, t), sign: signT2(t), after: (w) => { rowLayer(w, t); inWindow(w, YOURWIN, (q) => yourRoom(q, t)); } });
       // words
       const du = span(t, r('1.06') + .4, r('1.06') + 1) * (1 - span(t, t10 - .4, t10));
       if (du > 0) { caps(ctx, 'DUNEDIN', 112, 210, du, { size: 54, col: GOLD.lit, spacing: .3 }); caps(ctx, 'NEW ZEALAND', 116, 256, span(du, .3, 1), { size: 22, col: P.cream, spacing: .3 }); }
       K.say(ctx, t, { a: tThou - .1, ca: tThou + .3, b: t7 + .05, big: '≈ 1,000 people', caps: 'FOLLOWED SINCE THE YEAR THEY WERE BORN', size: 72, y: 380 });
       K.say(ctx, t, { a: t7 + .05, b: t10 - .1, big: 'Same town.', size: 64, y: 340 });
-      K.say(ctx, t, { a: s.w('schools', 0, t8 + .2), b: t10 - .1, big: 'Same schools.', size: 64, y: 410 });
-      K.say(ctx, t, { a: s.w('songs', 0, t9 + .3), b: t10 - .1, big: 'Same songs.', size: 64, y: 480 });
-      const su = span(t, s.w('thirty-eight', 0, t10 + .2) - .1, s.w('thirty-eight', 0, t10 + .2) + .4) * (1 - span(t, r('1.15') - .5, r('1.15')));
+      K.say(ctx, t, { a: w2('schools', 0, t8 + .2), b: t10 - .1, big: 'Same schools.', size: 64, y: 410 });
+      K.say(ctx, t, { a: w2('songs', 0, t9 + .3), b: t10 - .1, big: 'Same songs.', size: 64, y: 480 });
+      const su = span(t, w2('thirty-eight', 0, t10 + .2) - .1, w2('thirty-eight', 0, t10 + .2) + .4) * (1 - span(t, r('1.15') - .5, r('1.15')));
       K.ageStamp(ctx, t, 112, 236, { u: su, from: 1, to: 38, k: span(t, t10, t10 + 1.1), size: 92 });
       if (span(t, tKid - .2, tKid + .3) > 0) { const ku = span(t, tKid - .2, tKid + .3) * (1 - span(t, t11 - .3, t11)); K.organIcon(ctx, 'kidney', 140, 330, 50, { col: CY.lit, a: ku }); toothIcon(ctx, 210, 330, 50, rgba(CY.lit, ku)); caps(ctx, 'MEASURED · KIDNEYS TO GUMS', 116, 392, ku, { size: 22, col: CY.lit, spacing: .2 }); }
-      K.say(ctx, t, { a: s.w('under thirty', 0, t11 + 1) - .1, b: t12 + .05, big: [['Under ', null], ['30', K.GOLDT]], size: 84, y: 400 });
-      K.say(ctx, t, { a: s.w('over sixty', 0, t12 + .8) - .1, b: t13 + .1, big: [['Over ', null], ['60', ASH.lit]], size: 84, y: 400 });
+      K.say(ctx, t, { a: w2('under thirty', 0, t11 + 1) - .1, b: t12 + .05, big: [['Under ', null], ['30', K.GOLDT]], size: 84, y: 400 });
+      K.say(ctx, t, { a: w2('over sixty', 0, t12 + .8) - .1, b: t13 + .1, big: [['Over ', null], ['60', ASH.lit]], size: 84, y: 400 });
       K.say(ctx, t, { a: tGen - .1, b: t14 + .1, big: 'A generation', big2: 'apart', caps: 'SAME BIRTHDAY · BODIES OF 28 AND 61', size: 84, y: 340 });
-      K.say(ctx, t, { a: tNob - .05, b: r('1.15') + .3, big: 'Nobody could', big2: 'see it', caps: 'NOT FROM THE OUTSIDE', size: 84, y: 340 });
+      K.say(ctx, t, { a: tNob - .05, b: r('1.15') - .02, big: 'Nobody could', big2: 'see it', caps: 'NOT FROM THE OUTSIDE', size: 84, y: 340 });
     } };
 
   // ================================================================ T3 the doctor's window → the machine's reading line (1.15–1.16)
@@ -248,20 +258,21 @@ export default async function c04(Tm, R) {
       const tEnd = mr1 ? Tm.MR(mr1) : r('2.01'), sink = sineIO(span(t, tEnd - 1.3, tEnd - .25));
       const morph = sineIO(span(t, tMach - .1, tMach + 1.1));
       // screen position of the disc after the morph: the line must stand at x 960
-      town(ctx, t, c, { win: (i) => (WINS[i][5] === 'doc' ? .9 : .14), after: (w) => inWindow(w, DOCWIN, (q) => {
+      const carry = 1 - span(t, r('1.15') + .1, r('1.15') + 1.1);
+      town(ctx, t, c, { win: (i) => (WINS[i][5] === 'doc' ? lerp(winT2(i, t), .9, span(t, r('1.15'), r('1.15') + .8)) : winT2(i, t)), sign: signT2(t), after: (w) => { if (carry > 0) { w.save(); w.globalAlpha *= carry; rowLayer(w, t); w.restore(); } inWindow(w, DOCWIN, (q) => {
         room(q, t, DROOMH, .55);
         q.fillStyle = '#2a1d3a'; q.fillRect(260, 520, 520, 26); q.fillRect(300, 546, 18, 190); q.fillRect(720, 546, 18, 190);   // the desk
         K.du(q, 210, 700, 420, { view: 'side', hood: false, light: 1, back: .2, rim: AMBER.lit, look: .2 });
         q.save(); q.globalAlpha *= 1 - morph; K.person(q, 820, 700, 440, { view: 'side', dir: -1, light: -1, back: .3, rim: '#cfd8ff', look: .4 }); q.restore();
         const gq = span(t, tGuess - .5, tGuess + .2) * (1 - morph); if (gq > 0) { q.save(); q.globalAlpha *= gq; K.morphLine(q, K.qmarkPts(820, 150, 120), K.qmarkPts(820, 150, 120), 0, { w: 9, col: '#cfd8ff' }); q.fillStyle = '#cfd8ff'; q.beginPath(); q.arc(820, 150 + 120 * .24, 8, 0, 7); q.fill(); q.restore(); }
-      }) });
+      }); } });
       // the machine disc + the ONE thin vertical reading line, in screen space (the line stands at x 960 for the rhyme with the tube)
       const [px, py] = camPt(c, DOCWIN[0] + 820 * DOCWIN[2] / 1000, DOCWIN[1] + 440 * DOCWIN[2] / 1000);
-      if (sink > 0) { ctx.save(); ctx.globalAlpha *= sink; K.night(ctx, t, { glow: [960, 520, 900, .25], stars: 30, seed: 22 }); ctx.restore(); }
+      if (sink > 0) { ctx.save(); ctx.globalAlpha *= sink; K.night(ctx, t, { glow: [960, 520, 900, .25], stars: 30, seed: 22 }); K.dust(ctx, 22, 90, 960, 560, 800, 340, t, .8); ctx.restore(); }   // the same drifting specks as c05 P1's first frames
       if (morph > 0) {
         const dx = lerp(px, 960, sineIO(span(t, tMach + .4, tMach + 1.4))), dy = lerp(py, 300, sineIO(span(t, tMach + .4, tMach + 1.4)));
         K.ai(ctx, dx, dy, 46 * morph, t, { a: morph * (1 - sink), think: .3 });
-        const ln = span(t, tLittle - .5, tLittle + .4); if (ln > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, 930, 0, 990, 0, [[0, rgba(CY.base, 0)], [.5, rgba(CY.base, .25)], [1, rgba(CY.base, 0)]]); ctx.fillRect(930, dy, 60, (840 - dy) * expoOut(ln)); ctx.fillStyle = CY.core; ctx.fillRect(958.5, dy, 3, (840 - dy) * expoOut(ln)); ctx.restore(); }
+        const ln = span(t, tLittle - .5, tLittle + .4); if (ln > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, 930, 0, 990, 0, [[0, rgba(CY.base, 0)], [.5, rgba(CY.base, .25)], [1, rgba(CY.base, 0)]]); ctx.fillRect(930, dy, 60, (840 - dy) * expoOut(ln)); ctx.fillStyle = CY.core; ctx.fillRect(958.5, dy, 3, (840 - dy) * expoOut(ln)); K.lineGlint(ctx, t, ln); ctx.restore(); }
       }
       K.say(ctx, t, { a: r('1.15') + .3, a2: tGuess - .1, b: t16 + .1, big: 'A doctor', big2: [['guessed', '#cfd8ff']], size: 84, y: 360 });
       K.say(ctx, t, { a: tMach, ca: tLittle, b: tEnd - .2, big: 'A machine looks', caps: 'IT NEEDS SURPRISINGLY LITTLE', size: 80, y: 420 });

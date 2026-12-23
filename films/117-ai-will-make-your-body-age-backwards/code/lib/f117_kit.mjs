@@ -901,3 +901,10 @@ export function camKeys(KEYS) {
 }
 export function withCam(ctx, c, fn) { ctx.save(); ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.cx, -c.cy); fn(ctx); ctx.restore(); }
 export const camPt = (c, x, y) => [c.sx + (x - c.cx) * c.z, c.sy + (y - c.cy) * c.z];
+// lineGlint(ctx, t, a): the reading pulse that runs down the vertical cyan line at x 960 (y 300–840) across the MR1 cut (c04 T3 → c05 P1),
+//   a pure function of t, so both sides of the cut show the same glints (nothing stands still at the seam)
+export function lineGlint(ctx, t, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 3; k++) { const y = 300 + ((t * 240 + k * 180) % 540); const g = ctx.createRadialGradient(960, y, 0, 960, y, 26); g.addColorStop(0, rgba(CY.core, .9 * a)); g.addColorStop(1, rgba(CY.base, 0)); ctx.fillStyle = g; ctx.fillRect(930, y - 26, 60, 52); }
+  ctx.restore();
+}

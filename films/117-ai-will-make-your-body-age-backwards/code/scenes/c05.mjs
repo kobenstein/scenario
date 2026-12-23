@@ -101,8 +101,9 @@ export default async function c05(Tm, R) {
             glyph(ctx, k, gx, gy, 22, 0, HAND[k], ap); K.organIcon(ctx, ['heart', 'liver', 'brain'][k], gx + 70, gy, 44, { col: P.cream, a: ap }); }
         }
       });
-      // the line of 1.16: the cut lands on it, it widens into the glass
-      if (glass < 1) { const lw = 1 - glass; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(CY.base, .25 * lw); ctx.fillRect(930, 300, 60, 540); ctx.fillStyle = rgba(CY.core, lw); ctx.fillRect(958.5, 300, 3, 540); ctx.restore(); }
+      // the line of 1.16: the cut lands on it, it widens into the glass (the same drifting specks as c04 T3's last frames)
+      K.dust(ctx, 22, 90, 960, 560, 800, 340, t, .8 * (1 - glass));
+      if (glass < 1) { const lw = 1 - glass; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(CY.base, .25 * lw); ctx.fillRect(930, 300, 60, 540); ctx.fillStyle = rgba(CY.core, lw); ctx.fillRect(958.5, 300, 3, 540); K.lineGlint(ctx, t, lw); ctx.restore(); }
       // inside the tube: the amber blood fills the frame, proteins as written strokes (screen space, sized by the zoom)
       if (inside > 0) {
         const [xl] = camPt(c, tx - TW / 2, 0), [xr] = camPt(c, tx + TW / 2, 0), [, yt] = camPt(c, 0, liqTop);
@@ -140,7 +141,8 @@ export default async function c05(Tm, R) {
       const tE = s.w('Eleven', 0, t9), rowT = [t6, t7, t8];
       const rowU = (i) => (i < 3 ? span(t, rowT[i] - .15, rowT[i] + .55) : span(t, tE + .1 + (i - 3) * .11, tE + .7 + (i - 3) * .11));
       const nShown = t < tE ? (t >= t8 ? 3 : t >= t7 ? 2 : 1) : 3 + 8 * expoOut(span(t, tE, tE + 1.4));
-      const full = 74 + 11 * PRH + 30, frac = (74 + nShown * PRH + 18) / full;
+      const full = 74 + 11 * PRH + 30, f0 = sineIO(span(t, s.a, s.a + .55)), frac = (t < t7 ? f0 : 1) * (74 + nShown * PRH + 18) / full;   // the paper starts out of the empty slot (no pop at the seam with P1)
+      const endF = 1 - span(t, s.b - .5, s.b - .05);   // the words leave before the next shot (P3 or the mid-roll)
       feed(ctx); feedRun(ctx, t, s.a - 1, tE + .8, [0, 1, 2, 3], { rate: 3 });
       slot(ctx); paper(ctx, t, READING, { frac, rowU });
       ctx.fillStyle = CY.base; ctx.fillRect(PX - 24, PY - 16, PW + 48, 2);
@@ -148,10 +150,10 @@ export default async function c05(Tm, R) {
       const nu = 1 - span(t, tE - .4, tE);
       [['Heart.', t6], ['Liver.', t7], ['Brain.', t8]].forEach(([w, a], k) => K.say(ctx, t, { a: a + .05, b: tE + .05, big: w, size: 76, y: 250 + k * 86 }));
       const cu = span(t, tE - .1, tE + .5), tOne = s.w('one sample', 0, tE + 1.4);
-      big(ctx, '11', 110, 640, 190, cu, { glow: false, col: K.GOLDT });
-      caps(ctx, 'READINGS', 120, 708, span(t, tE + .2, tE + .7), { size: 30, col: P.cream, spacing: .24 });
-      caps(ctx, '1 SAMPLE', 120, 756, span(t, tOne - .1, tOne + .4), { size: 30, col: AMBER.lit, spacing: .24 });
-      if (nu < 1 && span(t, tOne - .1, tOne + .4) > 0) { const pu = span(t, tOne - .1, tOne + .6); ctx.strokeStyle = rgba(AMBER.lit, .5 * pu); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(300, 748); ctx.quadraticCurveTo(420, 760, tx - TW / 2 - 12, 760 - 40 * pu); ctx.stroke(); }
+      big(ctx, '11', 110, 640, 190, cu * endF, { glow: false, col: K.GOLDT });
+      caps(ctx, 'READINGS', 120, 708, span(t, tE + .2, tE + .7) * endF, { size: 30, col: P.cream, spacing: .24 });
+      caps(ctx, '1 SAMPLE', 120, 756, span(t, tOne - .1, tOne + .4) * endF, { size: 30, col: AMBER.lit, spacing: .24 });
+      if (nu < 1 && span(t, tOne - .1, tOne + .4) > 0) { const pu = span(t, tOne - .1, tOne + .6) * endF; ctx.strokeStyle = rgba(AMBER.lit, .5 * pu); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(300, 748); ctx.quadraticCurveTo(420, 760, tx - TW / 2 - 12, 760 - 40 * pu); ctx.stroke(); }
     } };
 
   // ================================================================ P3 not by eye · too many proteins · not why · enough bodies · unsettling (2.10–2.14)
@@ -205,7 +207,7 @@ export default async function c05(Tm, R) {
       K.say(ctx, t, { a: s.w('too many', 0, t11 + 1.6) - .1, ca: tHair - .1, b: t12 + .1, big: 'Too many proteins', caps: 'EACH ONE SHIFTING BY A HAIR', size: 72, y: 230 });
       K.say(ctx, t, { a: s.w("doesn't need", 0, t12 + .6) - .1, a2: tWhy - .1, b: t13 - .05, big: "It doesn't need", big2: [['to know ', null], ['why', '#cfd8ff']], size: 76, y: 300 });
       K.say(ctx, t, { a: tBod - .2, ca: tYoung, b: t14 - .05, big: 'Enough bodies', caps: 'TO KNOW WHAT A YOUNGER ONE LOOKS LIKE', size: 76, y: 300 });
-      K.say(ctx, t, { a: s.w('something', 0, t14 + .9) - .1, a2: tUns - .1, b: r('2.15') + .2, big: 'Something', big2: [['unsettling', ASH.lit]], size: 84, y: 380 });
+      K.say(ctx, t, { a: (() => { try { return Tm.G('something', 0, r('2.14') - .5); } catch { return t14 + .9; } })() - .1, a2: (() => { try { return Tm.G('unsettling', 0, r('2.14') - .5); } catch { return t14 + 1.6; } })() - .1, b: r('2.15') + .4, big: 'Something', big2: [['unsettling', ASH.lit]], size: 84, y: 380 });
     } };
 
   // ================================================================ P4 one in five · feel fine · nothing hurts / shows · age 45 · a target (2.15–2.20)
@@ -226,7 +228,9 @@ export default async function c05(Tm, R) {
       const run = sineIO(span(t, tAhead - .8, tAhead + .6)), glow = span(t, t16 + .8, t16 + 1.8) * (1 - sineIO(span(t, s.w('shows', 0, t18 + .3) - .2, s.w('shows', 0, t18 + .3) + 1)));
       bench(ctx, t);
       withCam(ctx, c, () => {
-        K.tube(ctx, t, tx, ty, th, { fill: .62, glow: .8, label: 'YOU' }); feed(ctx); slot(ctx); paper(ctx, t, READING);
+        const fl2 = 1 - span(t, t15 + .2, t15 + .6);   // P3's flicker on the kidney row runs on across the seam
+        K.tube(ctx, t, tx, ty, th, { fill: .62, glow: .8, label: 'YOU' }); feed(ctx); slot(ctx); paper(ctx, t, READING, { sel: fl2 > 0 ? KID : undefined });
+        if (fl2 > 0) { const fx = VX(71), fy = ROWY(KID), f = .5 + .5 * Math.sin(t * 19) * Math.sin(t * 7.3); K.halo(ctx, fx, fy, 60, .6 * fl2 * f, ASH.base, '#ffffff'); ctx.fillStyle = rgba(ASH.lit, fl2 * f); ctx.beginPath(); ctx.arc(fx + Math.sin(t * 31) * 2 * fl2, fy, 12, 0, 7); ctx.fill(); }
         const fu = (k) => span(t, t15 + .9 + k * .12, t15 + 1.6 + k * .12);
         FIG.forEach((x, k) => { const a = fu(k), dimK = k === YOU ? 1 : 1 - .6 * span(t, t16, t16 + 1) - .4 * span(t, t19 - .4, t19 + .6);
           ctx.save(); ctx.globalAlpha *= a * dimK; const br = 1 + .012 * Math.sin(t * 1.5 + k);
@@ -250,6 +254,8 @@ export default async function c05(Tm, R) {
           const tg = span(t, tTarget - .2, tTarget + .4); if (tg > 0) { ctx.strokeStyle = rgba(GOLD.lit, tg); ctx.lineWidth = 3; for (const rr of [26, 40]) { ctx.beginPath(); ctx.arc(tgt[0], tgt[1], rr * K.back(tg), 0, 7); ctx.stroke(); } } }
       }
       K.ageStamp(ctx, t, 112, 236, { u: span(t, s.w('forty-five', 0, t19 + 1.6) - .1, s.w('forty-five', 0, t19 + 1.6) + .4) * (1 - span(t, r('2.21') - .4, r('2.21'))), from: 1, to: 45, k: span(t, s.w('forty-five', 0, t19 + 1.6) - .1, s.w('forty-five', 0, t19 + 1.6) + 1), size: 92 });
+      { const tS = (() => { try { return Tm.G('something', 0, r('2.14') - .5); } catch { return r('2.14') + .9; } })(), tU = (() => { try { return Tm.G('unsettling', 0, r('2.14') - .5); } catch { return r('2.14') + 1.6; } })();
+        K.say(ctx, t, { a: tS - .1, a2: tU - .1, b: r('2.15') + .4, big: 'Something', big2: [['unsettling', ASH.lit]], size: 84, y: 380 }); }
       K.say(ctx, t, { a: Math.max(s.w('one in five', 0, t15 + .5) - .1, t15 + 2.0), ca: tAhead - .2, b: t16 - .05, big: '≈ 1 in 5', caps: 'ONE ORGAN RACING AHEAD', size: 96, y: 330 });
       K.say(ctx, t, { a: s.w('perfectly fine', 0, t16 + 1) - .1, ca: tRace - .1, b: t17 - .05, big: 'Feel perfectly fine', caps: 'AND ONE PART OF YOU RACING', size: 72, y: 330 });
       K.say(ctx, t, { a: t17 + .05, b: t19 - .1, big: 'Nothing hurts.', size: 76, y: 330 });
