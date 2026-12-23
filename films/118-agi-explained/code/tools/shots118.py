@@ -23,7 +23,7 @@ os.makedirs(f'{R}/data', exist_ok=True); json.dump(out, open(f'{R}/data/rows.jso
 tc = lambda x: f'{int(x // 60)}:{x % 60:04.1f}'
 def per(sec): q = [o for o in out if o['id'].split('.')[0] == sec]; d = sum(o['dur'] for o in q); return f"{sec}: {len(q)} Zeilen, {sum('N' in o['mark'] for o in q)} Motive, Erklärgrafik {sum(o['dur'] * W.get(o['type'], 0) for o in q) / d * 100:.0f} %"
 L = ['# Film 118 · Shotliste (eine Zeile = ein Satz = ein Bild) · erzeugt von tools/shots118.py', '',
-     f"Timing: echte ElevenLabs-Stimme, Clips noch als stumme Platzhalter. Film {tc(t['duration'])} · {len(out)} Zeilen · {new} Motive · **Erklärgrafik {share:.1f} %** (Ziel 60–70 %) · Clips {clip:.0f} s", '',
+     f"Timing: echte ElevenLabs-Stimme, Interviewclips im Originalton. Film {tc(t['duration'])} · {len(out)} Zeilen · {new} Motive · **Erklärgrafik {share:.1f} %** (Ziel 60–70 %) · Clips {clip:.0f} s", '',
      'Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C Clip (je 0). Marke: N neues Motiv · B Beat im laufenden Motiv · * Akzent · MR letztes Bild vor der Werbepause.', '',
      *('- ' + per(s) for s in n), '']
 last = None
