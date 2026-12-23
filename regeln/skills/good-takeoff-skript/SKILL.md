@@ -68,6 +68,10 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 
 **Hoffnung mit Biss.** Keine Angst, kein Doom, kein Hype. Jede Bedrohung bekommt im selben Abschnitt eine Antwort, die wirkt. Lösungen werden klar benannt und vertreten, mit Beleg und ehrlicher Grenze. Zweifel bündeln: ein ehrlicher Moment pro Abschnitt, nicht ein „aber“ hinter jedem Satz. Danach ein klares Urteil, ohne „I“.
 
+**Tiefe statt Bericht.** Sprich das Missverständnis aus, das der Zuschauer mitbringt, und brich es. Zoom einmal weit heraus (Jahrtausende, die ganze Menschheit) und lande auf einer Folge für heute. Zeig den Mechanismus (Anreize, Wettlauf, Regeln) statt eines Bösewichts. Pflanzen und ernten: etwas aus dem Hook kehrt am Ende verwandelt zurück.
+
+**Lösungen als Geschichte.** Jede Lösung als Szene mit Menschen: was getan wird, was es nachweislich bewirkt, was andere daraus lernen können und wo es nicht reicht. Sag, wer die Macht hat zu handeln. Die stärkste Gegenposition wird so fair gezeigt, dass ihre Vertreter zustimmen würden, dann folgt das Urteil.
+
 **Eine Metapher pro Film, höchstens.** Sieben Bilder für dieselbe Idee machen den Film „verkopft“. Die Metapher muss ohne Bild verständlich sein und sachlich stimmen.
 
 **Fürs Ohr.** Ein Gedanke pro Satz, meist 5–15 Wörter, nie über 25. Rhythmus: langer Aufbau, kurzer Schlag, das stärkste Wort ans Ende. Höchstens eine Zahl pro Satz und etwa eine pro Minute, rund und so geschrieben, wie man sie spricht („about one in ten“, „twenty fifty“). Keine Klammern, kein Fachwort ohne Alltagsbild. Jede Zeile hat eine Bildidee, beschreibt aber nicht, was man ohnehin sieht.
@@ -135,4 +139,4 @@ Die Wochenanalyse holt für die Skripte der Woche (1) Jakobs Kommentare aus dem 
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
-- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen; eigene Neuheits-Note und `tools/ueberschneidung.py`.
+- 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Abgleich mit den alten Fassungen vom 24.10. (`schreibraum/scenario-script-SKILL-v3.md`) und 28.10. (`…-neu.md`): Tiefe-Werkzeuge, Lösungen mit vier Säulen, Steelman und Verantwortung wieder aufgenommen. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen; eigene Neuheits-Note und `tools/ueberschneidung.py`.
