@@ -36,7 +36,7 @@ Number thirty. The ground.
 
 Earthquakes are famous for one thing. They strike without warning.
 
-So researchers gave a machine recordings of trembling ground. They showed it no example of a warning at all.
+So researchers gave a machine records of trembling ground. They showed it no example of a warning at all.
 
 It found warning signs anyway.
 
@@ -78,7 +78,7 @@ Twenty-seven. A vaccine drawn up by a computer.
 
 Coronaviruses keep changing. A vaccine for one may miss the next.
 
-This one isn't aimed at one coronavirus. It's aimed at the whole family.
+This one isn't aimed at one coronavirus. It's aimed at the whole family behind SARS and COVID.
 
 In its first test in people, it proved safe. Whether it protects is the next question.
 
@@ -124,7 +124,7 @@ Here, a few millimeters decide everything. One wrong cut, and the patient could 
 
 While surgeons removed it, software followed those nerves on the video, frame by frame. It kept showing the surgeons where those nerves were.
 
-Its only patient so far is Rhys Hibbert. He woke up, and he could see the room clearly.
+Its first patient was Rhys Hibbert. He woke up, and he could see the room clearly.
 
 Twenty-two. Wires that waste nothing.
 
@@ -132,7 +132,7 @@ Every wire in your house loses a little power as heat. A superconductor loses no
 
 In a single day, a machine sifted through millions of crystals.
 
-Out of millions, it pointed to four new superconductors. In one day.
+Out of millions, it pointed to four new superconductors.
 
 Twenty-one. A girl who walked on her toes.
 
@@ -196,7 +196,7 @@ Tonight in Phoenix, someone will climb into a car with no driver, and let softwa
 
 No hands on the wheel. No feet on the pedals.
 
-This year, rides like that passed half a million a week. Paid rides, in ten American cities, from Phoenix to Miami.
+This year, rides like that passed nine hundred thousand a week. Paid rides, in fifteen American cities, from Phoenix to Miami.
 
 Not in a test. In ordinary traffic.
 
@@ -236,7 +236,7 @@ Nineteen times out of twenty, the tutor sent the draft without changing a word.
 
 By its maker's count, it made mistakes about as rarely as expert tutors.
 
-Did the kids learn more? On the outside exam, no more than with human tutors alone.
+Did the kids learn more? On the outside exam, no more than kids with no tutor at all.
 
 The machine doesn't teach better than a person. It writes the first draft. And a person still decides what your child reads.
 
@@ -246,7 +246,7 @@ A machine came up with a new way to build a shape found in many medicines.
 
 Snip one atom out of a molecule. Stitch two common pieces together.
 
-Robots ran the plan. Three hundred and eighty-four times in a row, it failed.
+Robots ran the plan. Three hundred and eighty-four tries. Almost every one failed.
 
 Two ingredients clashed. Neither the people nor the machine had seen it coming.
 
@@ -270,9 +270,9 @@ Before the top ten, two headlines you may have seen this year. Neither one held 
 
 "Artificial general intelligence has arrived," said the first. Its near-perfect score on a famous puzzle test came from the maker's own setup.
 
-Under the standard rules, it solved sixty-three percent of the puzzles. Fewer than two out of three. Good, but a long way from the headline.
+Under the standard rules, it scored sixty-three percent. Fewer than two out of three. Good, but a long way from the headline.
 
-"A brain chip made a blind person see," said the second. Nobody received that sight implant this year.
+"A brain chip will soon let blind people see," said the second. Nobody received that sight implant this year.
 
 Loud claims make it harder to see the real ones.
 
@@ -284,11 +284,11 @@ And one begins with that word from the clinic.
 
 Ten. Too few doctors.
 
-In Sweden, there aren't enough doctors to read every mammogram.
+In Sweden, there aren't enough doctors to read every mammogram twice.
 
 If your wife, your sister or your mother goes for one, someone has to read the picture.
 
-In Malmö, Kristina Lång leads a screening trial with one goal: get every picture read.
+In Malmö, Kristina Lång leads a screening trial that tests a way out.
 
 So a machine reads them too.
 
@@ -314,13 +314,13 @@ Physicists have equations for that force. But nobody had ever proved that those 
 
 This year, a system built by an artificial intelligence company wrote a proof that they do.
 
-Five of the world's leading physicists, led by the Nobel Prize winner David Gross, are now going through it.
+Five of the world's leading physicists, led by the Nobel Prize winner David Gross, checked it.
 
-They are independent, and they won't publish it until they believe it.
+They are independent, and in November they said it holds.
 
-So right now, a Nobel Prize winner is studying more than eleven hundred pages of physics.
+But they also said they don't fully understand it yet.
 
-A machine wrote every one.
+A machine wrote it.
 
 Eight. A coastline in storm season.
 
@@ -362,7 +362,7 @@ The cracks themselves are still secret.
 
 But nobody is waiting to find out. Changing the locks of the whole internet is a huge job.
 
-And it is starting two years earlier than planned.
+And the finish line just moved two years closer.
 
 Five. The research your doctor relies on.
 
@@ -380,13 +380,13 @@ Three journals now run it on new papers, before any expert reviews them.
 
 In the early two thousands, about one paper in a hundred carried those fingerprints.
 
-By twenty twenty-two, more than one in six.
+By twenty twenty-two, about one in six.
 
 Four. A grandmother who lost her voice.
 
-Mary, a nurse, can no longer speak.
+Mary, from Michigan, can hardly speak anymore.
 
-So far, she is the only person this brain chip has worked for.
+So far, she is the only person with this brain chip.
 
 It turns the words she wants to say into sound.
 
@@ -402,7 +402,7 @@ Three. A scroll, burned by the volcano that buried Pompeii.
 
 Almost two thousand years ago, the eruption turned it to charcoal.
 
-The last person to read it lived before the eruption.
+The last person to read it all lived before the eruption.
 
 Since then, every attempt to read it has destroyed a piece of it.
 
@@ -442,7 +442,7 @@ The proof is written as code, for a computer. Independent checkers ran it, step 
 
 One expert put it this way: "Honestly the chance that anything is fishy here is approximately zero."
 
-What's missing is the human part. Nobody has written it out yet in a form people can follow.
+What's missing is the human part. Written versions now exist, but mathematicians are still checking them.
 
 And the prize goes only to a proof that people understand. So officially, the problem is still open.
 
@@ -452,7 +452,7 @@ Number one. That word from the clinic. Normal.
 
 Pancreatic cancer is the one that is almost always found too late.
 
-Most people over forty have had a scan of their belly, for something else entirely. Maybe you have too.
+Many people over forty have had a scan of their belly, for something else entirely. Maybe you have too.
 
 Those scans are still on a server.
 
