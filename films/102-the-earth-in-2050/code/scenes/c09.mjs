@@ -18,13 +18,13 @@
 //      POWER COME FROM? the 24 hours fill · 7.22 2 HOW DOES IT COOL? · 7.23 BILL · AIR · RIVER, a gold tick on each word · 7.24 GUILT, struck
 //                                                                   carrier: PORTAL into the hall's screen →
 // S725 '7.25' your phone: one tiny question bubble beside the huge cyan disc of ALL OF A.I.: NOT THE PROBLEM · the name card HANNAH
-//      RITCHIE · DATA SCIENTIST · OUR WORLD IN DATA                  carrier: PORTAL into the name card →
-// C2   CLIP C2 Ritchie (footage full frame, or today the quote card plate)   carrier: PULL back into the hall's screen →
+//      RITCHIE · DATA SCIENTIST · OUR WORLD IN DATA                  carrier: the name card becomes the clip's FRAME (clipIn) →
+// C2   CLIP C2 Ritchie (footage in a frame, else the quote card plate)        carrier: PULL back into the hall's screen →
 // S726 '7.26' THE HALL again: the camera moves from the screen down to the council table: the audience's gold arrows press on the
 //      PERMIT, it is signed and sealed                              carrier: IRIS out of the gold seal (c10 S.01: the Earth fills it) →
 import * as K from '../lib/f102_kit.mjs';
 import * as Q from '../lib/f102_parts.mjs';
-import { clipShot, clipFull } from './clips102.mjs';
+import { clipShot, clipFull, clipIn } from './clips102.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, expoIn, back, big, caps, capsW, GOLD, CYAN, AMBER, INK, STEEL, LEAF, SEA, NIGHT, PAPER, mixHex, prng } = K;
 const { lab } = K;
 const frac = (v) => v - Math.floor(v);
@@ -423,7 +423,9 @@ export default async function c09(Tm, R) {
   const a725 = R['7.25'] - .4, tChat = at('chatbot', '7.25'), tQuest = at('question', '7.25'), tNotP = at('not the problem', '7.25'), tSays = at('says', '7.25');
   const NC = [960, 770];
   const S725 = { id: '7.25', pre: .2,
-    out: { k: 'portal', lead: .45, dur: 1.4, ease: sineIO, fadeFrom: .12, fadeTo: .5, radius: 10, win: [NC[0] - 300, NC[1] - 150, 600, 220] },
+    // the name card is the frame the clip C2 opens in (clipIn: footage) or the portal into the quote card
+    out: clipIn(Tm, 'C2', { lead: .45, dur: 1.4, radius: 10, win: [NC[0] - 300, NC[1] - 150, 600, 220],
+      plate: { k: 'portal', lead: .45, dur: 1.4, ease: sineIO, fadeFrom: .12, fadeTo: .5, radius: 10, win: [NC[0] - 300, NC[1] - 150, 600, 220] } }),
     draw(ctx, t) {
       ctx.save(); K.zoomAt(ctx, 1 + .04 * sineIO(span(t, a725, a725 + 7)), 820, 520);
       K.ground(ctx, t, { glow: [1400, 420, 900, .3], stars: 50, seed: 25 });
@@ -445,7 +447,7 @@ export default async function c09(Tm, R) {
     } };
 
   // ================================================================ C2 → back into the hall's screen
-  const C2 = clipShot(Tm, R, 'C2', '7.26', { into: [SCR169[0], SCR169[1], SCR169[2]] });
+  const C2 = clipShot(Tm, R, 'C2', '7.26', { into: [SCR169[0], SCR169[1], SCR169[2]], nextA: R['7.26'] - .4 });   // S726 starts .4 before its row
 
   // ================================================================ S726 THE PERMIT (7.26)
   const a726 = R['7.26'] - .4, tPress = at('pressure', '7.26'), tPermits = at('permits', '7.26'), tSigned = at('signed', '7.26');

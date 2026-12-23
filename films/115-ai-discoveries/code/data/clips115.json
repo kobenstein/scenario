@@ -1,0 +1,9 @@
+{
+ "_comment": "Film 115 clip slots C1 C3 C11 C2 C4 C12 (picture side). audio/clips_cfg.json (the audio agent's) wins per id when its speaker matches. quote = verified wording (faktenzettel); shown on the plate while there is no footage.",
+ "C1": { "speaker": "Peter Yoon", "role": "Biologist, Anthropic", "src": "Anthropic podcast · 11 Dec 2026", "quote": "It could take an entire PhD. So five years or six years of time to be able to figure out just one gene." },
+ "C3": { "speaker": "Eric Kauderer-Abrams", "role": "Head of biology, Anthropic", "src": "Anthropic podcast · 17 Dec 2026", "quote": "Now we wake up every morning to a new feed with hundreds of findings." },
+ "C11": { "speaker": "Terence Tao", "role": "Mathematician", "src": "Numberphile · Oct 2026", "quote": "We are transitioning from an era of proof scarcity to proof abundance." },
+ "C2": { "speaker": "Eric Kauderer-Abrams", "role": "Head of biology, Anthropic", "src": "Anthropic podcast · 11 Dec 2026", "quote": "It was told to do X, and in the process of doing X, it noticed Y and decided, 'Screw it, I'm just going to go check this out because it looks interesting.'" },
+ "C4": { "speaker": "Eric Kauderer-Abrams", "role": "Head of biology, Anthropic", "src": "Anthropic podcast · 17 Dec 2026", "quote": "They're not scientific discoveries. They're not definitively proven yet. We still need to go in the lab and evaluate these things, and they don't deserve to be called discoveries till we get there." },
+ "C12": { "speaker": "Terence Tao", "role": "Mathematician", "src": "Numberphile · Oct 2026", "quote": "We have this pile of stuff to go through which we didn't ask for but we have it anyway, and there will be some good stuff in there and some rubbish, but we don't know what the percentages are yet." }
+}

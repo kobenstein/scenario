@@ -1,0 +1,58 @@
+Your health in 2050, if we get AI right, shouldn't depend on what you can pay. AI may soon find new medicines faster than ever. But today the poorest countries wait about eight years for a vital new medicine. A cure is a discovery. A cure for everyone is a decision. Here is the rule, the people and the world deal that could bring that wait to zero by 2050.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 Your medicine in 2050
+0:54 What AI can and can't do yet
+2:04 The HIV test: price and people
+2:46 Step 1: a price set at discovery
+4:21 Who pays for the next cure?
+5:29 Step 2: Akinyi, the health worker
+7:08 Twenty healthy years
+7:46 Step 3: a rule for the whole world
+9:09 2030 to 2050: goals, not forecasts
+10:08 A cure for everyone is a decision
+
+Which step matters most to you? Tell us below.
+
+SOURCES
+
+The wait
+• Health Affairs, delays in access to new essential medicines, Oct 2024: https://doi.org/10.1377/hlthaff.2024.00089
+
+AI drugs today
+• Diseases Cured by AI tracker, checked Dec 13, 2026: https://diseasescuredbyai.com
+• Takeda, FDA accepts zasocitinib application, Sep 14, 2026: https://www.takeda.com/newsroom/newsreleases/2026/fda-priority-review-zasocitinib-psoriasis/
+• Isomorphic Labs, $5 billion Series C, Nov 17, 2026: https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round
+• CBS 60 Minutes, Demis Hassabis, Apr 20, 2025: https://www.cbsnews.com/news/google-artificial-intelligence-demis-hassabis-60-minutes/
+• Nature, Delphi-2M disease risk model, Sep 2025: https://doi.org/10.1038/s41586-025-09529-3
+
+The HIV test
+• MSF, AIDS triple therapy for less than $1 a day, Feb 7, 2001: https://www.msf.org/aids-triple-therapy-less-1-day
+• RCSI via EurekAlert, Agnes Binagwaho (quote card), Nov 3, 2025: https://www.eurekalert.org/news-releases/1104370
+• WHO Regional Committee for Africa, resolution AFR/RC54/R5, 2004: https://www.afro.who.int/sites/default/files/sessions/resolutions/AFR.RC54.R5%20Improving%20Final.pdf
+
+Prices
+• CMS, negotiated Medicare prices for 2027: https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2027.pdf
+• Business Today, generic semaglutide at Rs 1,290, Mar 20, 2026: https://www.businesstoday.in/industry/pharma/story/natco-opens-semaglutide-market-at-rs1290-sets-early-price-benchmark-521614-2026-03-20
+
+People and health gaps
+• UNICEF, 4.9 million under-five deaths in 2024, Mar 18, 2026: https://www.unicef.org/esa/press-releases/progress-reducing-child-deaths-slows-49-million-children-under-five-die-2024
+• ONS, healthy life expectancy by deprivation, Apr 15, 2026: https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthinequalities/bulletins/healthylifeexpectancybynationalareadeprivationenglandandwales/between2013to2015and2022to2024
+
+A rule for the world
+• WHO Pandemic Agreement, WHA78.1 (Article 12), May 20, 2025: https://apps.who.int/gb/ebwha/pdf_files/WHA78/A78_R1-en.pdf
+• WHO, PABS annex targeted for May 2027, Nov 13, 2026: https://www.who.int/news/item/13-11-2026-member-states-reiterate-commitment-to-finalize-pandemic-agreement-pabs-annex-by-may-2027
+• Dario Amodei, Machines of Loving Grace, Oct 2024: https://www.darioamodei.com/essay/machines-of-loving-grace
+
+ORIGINAL FOOTAGE
+• Demis Hassabis, Cleo Abram, Apr 7, 2026: https://youtu.be/C0gErQtnNFE
+• Devi Shetty, MyGov India, Sep 28, 2025: https://youtu.be/Gl4ddeWNiKI
+• Tedros Adhanom Ghebreyesus, WHO, World Health Assembly, May 20, 2025: https://youtu.be/0n3VWCP--Fs
+
+Disclosure: This film was researched and written with the help of Claude, an AI model made by Anthropic. Dario Amodei, whose essay is quoted in this film, is Anthropic's CEO. The milestones for 2030 to 2050 are goals, not forecasts.

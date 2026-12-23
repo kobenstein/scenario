@@ -7,13 +7,13 @@
 //                                                                     carrier: PULL (the diagram shrinks into one of the towns) →
 // S107 '1.07' ERIN BROCKOVICH: towns on the horizon send their lights to her name · 1.08 a data center rises: a gold tick, NOT AGAINST
 //      DATA CENTERS · 1.09 a contract drops in, its lines blacked out (secret), signed and sealed; the neighbours raise their hands too
-//      late: SIGNED BEFORE ANYONE ASKED                               carrier: PORTAL into the contract →
-// C3   the clip slot (today: the quote card plate)                    carrier: PULL into the Louisiana dot of the world map (c03, 1.10)
+//      late: SIGNED BEFORE ANYONE ASKED                               carrier: the contract becomes the clip's FRAME (clipIn) →
+// C3   the clip slot (footage in a frame, else the quote card plate)  carrier: PULL into the Louisiana dot of the world map (c03, 1.10)
 import * as K from '../lib/f102_kit.mjs';
 import * as Q from '../lib/f102_parts.mjs';
 import { TWO } from './c01.mjs';
 import { SC, PLANE, WORLD, LA, tiltFn, scaleWorld, scalePt } from './scaleworld.mjs';
-import { clipShot } from './clips102.mjs';
+import { clipShot, clipIn } from './clips102.mjs';
 const { W, H, P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, CYAN, AMBER, INK, STEEL, LEAF, ASH, PAPER } = K;
 const { lab, env, zoomAt } = K;
 
@@ -107,8 +107,10 @@ export default async function c02(Tm, R) {
   const TOWNS = [[500, 4, 1], [170, 4, 2], [1420, 4, 3], [1750, 4, 4]];   // x, houses, seed (the first one receives the Louisiana diagram)
   const HY = 806, PAP = [960, 452, 300, 390];
   const zSh = (t, s, t9) => 1 + .03 * sineIO(span(t, s.a, t9)) + .07 * sineIO(span(t, t9 - .2, s.b + .6));
-  const S107 = { id: '1.07', pre: .25, out: { k: 'portal', lead: .45, dur: 1.3, ease: sineIO, fadeFrom: .25, fadeTo: .6, radius: 6,
-    win: (t, s) => { const z = zSh(t, s, s.r('1.09')), x = 960 + (PAP[0] - 960) * z, y = 560 + (PAP[1] - 560) * z; return [x - PAP[2] / 2 * z, y - PAP[3] / 2 * z, PAP[2] * z, PAP[3] * z]; } },
+  // the signed contract on screen (the shot's zoom applied): the frame the clip C3 opens in (clipIn: footage) or the portal (quote card)
+  const win107 = (t, s) => { const z = zSh(t, s, s.r('1.09')), x = 960 + (PAP[0] - 960) * z, y = 560 + (PAP[1] - 560) * z; return [x - PAP[2] / 2 * z, y - PAP[3] / 2 * z, PAP[2] * z, PAP[3] * z]; };
+  const S107 = { id: '1.07', pre: .25, out: clipIn(Tm, 'C3', { lead: .45, dur: 1.3, radius: 6, win: win107,
+    plate: { k: 'portal', lead: .45, dur: 1.3, ease: sineIO, fadeFrom: .25, fadeTo: .6, radius: 6, win: win107 } }),
     draw(ctx, t, s) {
       const t7 = s.r('1.07'), t8 = s.r('1.08'), t9 = s.r('1.09');
       const tName = s.w('Brockovich', 0, t7 + 1.3), tTowns = s.w('towns', 0, t7 + 2.3), tDCs = s.w('data centers', 0, t8 + 1.2);

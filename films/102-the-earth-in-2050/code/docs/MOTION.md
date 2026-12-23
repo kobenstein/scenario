@@ -58,12 +58,26 @@ geothermal). Chapter card with the counting bar ●○ / ●●, each way keeps 
 
 ## Clips and quote cards
 
-`C3` Brockovich (after 1.09) and `C2` Ritchie (after 7.25) are slots of the timing file (`slots` / `clips`, id C3 / C2). Today the
-audio agent keeps them as SILENT ersatz slots of the clip length: the picture shows a final-quality **quote card plate** (name card +
-the verbatim words line by line, `scenes/clips102.mjs`). When footage frames exist in `$F102CLIPS/<id>/f#####.jpg` (or the slot kind is
-`clip` with a file), the same row shows the full-frame footage with the lower third ORIGINAL FOOTAGE · NAME · ROLE · DATE; nothing
-else changes (rows anchor on the slot, everything after moves with the timing). Z1 Liebreich (2.09) and Z2 Epstein (5.06–5.07) are
-quote cards read by the narrator (kind `card`).
+`C3` Brockovich (after 1.09) and `C2` Ritchie (after 7.25) are slots of the timing file (`slots` / `clips`, id C3 / C2), each its own
+shot anchored on the slot (`scenes/clips102.mjs`); rows after them move with the timing. Since 16.12.2026 both are REAL clips (audio
+kind `clip`, wording checked against the original sound): C3 = 14.09 s, C2 = 10.69 s. `tools/clipframes.sh` cuts the picture of the
+same in/out points as the audio (`$F102W/clipwav/<id>.json`) into `$F102CLIPS/<id>/f#####.jpg` (30 fps, 1920×1080); when the frames
+exist, the footage variant draws (REGELN clip-schritt: in and out through a FRAME, never a dissolve):
+
+- **In (shot.out of the lead-in row, `clipIn`):** 1.09 the signed contract / 7.25 the name card HANNAH RITCHIE. While the camera starts
+  to push into it, a thin cream frame line (gold glow, 7 px mat) draws itself round it (anticipation, ~0.3 s); the clip switches ON
+  inside the frame on the exact slot start (one frame, a flash of the frame and a 0.3 s bloom: a screen coming on, ≤ 3 frames accent);
+  the push carries the frame out of the picture. The footage always just covers the visible part of the frame (no zoom overshoot).
+- **On the footage:** constant soft shades top and bottom; the **lower third** on a dark panel bottom left (x 84, y 690–834, above the
+  subtitle band also under the camera float): `ORIGINAL FOOTAGE` (gold kicker) · NAME (serif 50) · ROLE · DATE (cream caps), in from
+  slot start + 0.9 s (bar → panel → lines, staggered), out 0.8 s before the slot end; the **source tag** top left in the HUD's style
+  (`OFFLINE WITH JON FAVREAU · CROOKED MEDIA · OCT 2026`, `THE PROF G POD · SCOTT GALLOWAY · AUG 2026`); the HUD hides meanwhile.
+  The burned-in PROF G POD logo (C2, top right) stays visible.
+- **Out (`clipShot`):** 0.2 s before the slot end (on the last word) the framed footage pulls back into a 16:9 rect of the next shot:
+  C3 → the Louisiana dot of the world map (1.10), C2 → the hall screen (7.26), which keeps the last frame until it dims.
+
+Without frames the same rows show the **quote card plate** (name card + the verbatim words line by line) with the original portal /
+pull carriers. Z1 Liebreich (2.09) and Z2 Epstein (5.06–5.07) are quote cards read by the narrator (kind `card`).
 
 ## Onset order (attention script, every shot)
 
@@ -83,8 +97,8 @@ The HUD source tag (top left) only where a number is shown.
 | H.18 → H.19 two Earths | pull back to the hill (the cards fly to the two Earths) |
 | H.19 → 1.01 scale | the two Earths sink into the two pans of the scale rising from the hill |
 | 1.03 → 1.04 Louisiana | portal into the TAKES pan → the US map |
-| 1.09 → C3 | portal into the signed contract → quote card plate |
-| C3 → 1.10 | pull: the plate shrinks into a map dot of Louisiana |
+| 1.09 → C3 | the signed contract becomes a FRAME, the clip switches on inside it, push through the frame (`clipIn`; plate: portal) |
+| C3 → 1.10 | pull: the framed clip shrinks into the Louisiana dot of the world map |
 | 1.13 → 1.14 | the three graphics shrink into weights and fly to the pan (pull into the scale) |
 | 1.15 → 1.16 | portal into the dust of the hit → the chip |
 | 1.19 → 1.20 | the gold piece flies back to the scale |
@@ -98,6 +112,8 @@ The HUD source tag (top left) only where a number is shown.
 | 3.19 → 4.01 | the ring of subscribe becomes the needle's ring |
 | 4.19 → 5.01 | **HARD CUT** (mid-roll 2, sheet edge → lid line) |
 | 6.11 → 7.01 | **HARD CUT** (mid-roll 3, ring → shell) |
+| 7.25 → C2 | the name card HANNAH RITCHIE becomes a FRAME, the clip switches on inside it, push through the frame (`clipIn`) |
+| C2 → 7.26 | pull: the framed clip shrinks into the hall's screen (it keeps the last frame, dims) |
 | 7.26 → S.01 | iris out of the gold seal on the signed permit: the Earth 2050 fills the seal |
 | S.01 → S.02 | iris from the dawn point on the Earth's lit limb into the valley 2050 |
 | S.04 → S.05 | portal into the gold glint on the full river → the Amazon from above (the glint runs on along its river) |
@@ -127,6 +143,9 @@ motifs. No clock face as key image, no robots, brains, matrix code, circuit boar
 
 `tools/shards.sh /tmp/claude-0/f102/f102_picture.mp4` renders the whole picture (1080p30, shards of 800 frames, `RARGS="--crf 15"`;
 `REUSE=1` keeps unchanged shards). `tools/final.sh` then builds the master (picture + `mix.m4a` copied + `subtitles.ass` burned in,
-x264 crf 18), checks three stills with speech (0:10, the middle, the last cue before the end screen: the band y > 860 must show the
-burned subtitles, `tools/subcheck.py`) and writes the HLS preview (1280 px, crf 28, maxrate 680k, AAC 64k, fmp4 parts of 7 s,
-`index.m3u8.txt`, `init.mp4`, `s000.mp4 …`, `poster.jpg`).
+x264 crf 18), checks three stills with speech (0:10, the middle, the last cue before the end screen) plus one still inside every real
+clip (its O-Ton cue, lower third fully in): the band y > 860 must show the burned subtitles (`tools/subcheck.py`). Then it writes the
+preview in the review room's format (since 16.12.2026, as film #101): ONE fragmented `film.mp4` (1280 px, crf 28, maxrate 680k,
+AAC 64k, keyframes every 6 s) + the byte-range HLS playlist `index.m3u8.txt` (`#EXT-X-MAP` / `#EXT-X-BYTERANGE` into `film.mp4`) +
+`poster.jpg`, and decodes the playlist once. Clip version 16.12.2026: `MASTER=…/f102_master_v2.mp4 PREV=…/preview_v2
+SUBDIR=…/subcheck_v2 bash tools/final.sh …/f102_picture_v2.mp4` (master 1.45 GB, preview 43.7 MB, subtitle check 5/5).

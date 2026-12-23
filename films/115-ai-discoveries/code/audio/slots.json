@@ -1,0 +1,165 @@
+{
+ "duration": 1356.42,
+ "end_screen": {
+  "start": 1341.42,
+  "dur": 15.0,
+  "end": 1356.42,
+  "call": "t63",
+  "call_start": 1321.72,
+  "call_end": 1328.96,
+  "tail_after_vo": 16.0,
+  "note": "after the last VO word: a quiet walk, then the 15 s end screen (the music fades out over it)"
+ },
+ "channel_calls": {
+  "t35": {
+   "start": 738.15,
+   "end": 748.98
+  },
+  "t63": {
+   "start": 1321.72,
+   "end": 1328.96
+  }
+ },
+ "slots": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "2",
+   "start": 340.62,
+   "end": 347.04,
+   "dur": 6.42,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Peter Yoon, biologist at Anthropic",
+   "source": "",
+   "file": "C1.mp4",
+   "file_in_s": 0.88,
+   "file_out_s": 7.3
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "2",
+   "start": 418.09,
+   "end": 424.01,
+   "dur": 5.92,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Eric Kauderer-Abrams, head of biology at Anthropic",
+   "source": "",
+   "file": "C3.mp4",
+   "file_in_s": 0.88,
+   "file_out_s": 6.8
+  },
+  {
+   "id": "C11",
+   "kind": "clip",
+   "sec": "2",
+   "start": 533.16,
+   "end": 537.0,
+   "dur": 3.84,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Terence Tao, mathematician",
+   "source": "",
+   "file": "C11.mp4",
+   "file_in_s": 0.88,
+   "file_out_s": 4.72
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 787.81,
+   "end": 796.07,
+   "dur": 8.26,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Eric Kauderer-Abrams, head of biology at Anthropic",
+   "source": "",
+   "file": "C2.mp4",
+   "file_in_s": 0.88,
+   "file_out_s": 9.14
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "4",
+   "start": 869.39,
+   "end": 878.27,
+   "dur": 8.88,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Eric Kauderer-Abrams, head of biology at Anthropic",
+   "source": "",
+   "file": "C4.mp4",
+   "file_in_s": 0.88,
+   "file_out_s": 9.76
+  },
+  {
+   "id": "C12",
+   "kind": "clip",
+   "sec": "5",
+   "start": 1058.12,
+   "end": 1069.21,
+   "dur": 11.09,
+   "under": false,
+   "placeholder": false,
+   "speaker": "Terence Tao, mathematician",
+   "source": "",
+   "file": "C12.mp4",
+   "file_in_s": 0.96,
+   "file_out_s": 12.05
+  }
+ ],
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "sec": "2",
+   "start": 340.62,
+   "end": 347.04,
+   "under": false
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "sec": "2",
+   "start": 418.09,
+   "end": 424.01,
+   "under": false
+  },
+  {
+   "id": "C11",
+   "kind": "clip",
+   "sec": "2",
+   "start": 533.16,
+   "end": 537.0,
+   "under": false
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "sec": "3",
+   "start": 787.81,
+   "end": 796.07,
+   "under": false
+  },
+  {
+   "id": "C4",
+   "kind": "clip",
+   "sec": "4",
+   "start": 869.39,
+   "end": 878.27,
+   "under": false
+  },
+  {
+   "id": "C12",
+   "kind": "clip",
+   "sec": "5",
+   "start": 1058.12,
+   "end": 1069.21,
+   "under": false
+  }
+ ]
+}

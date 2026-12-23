@@ -1,0 +1,8 @@
+[
+ {"f": "M0", "from": 0.0, "fin": 2.0, "note": "H hook: the brand-new medicine, no bill, will cures reach you"},
+ {"f": "M1", "from_word": "Today, even rich countries", "dt": -0.8, "fin": 3.0, "note": "the wait (eight years), discovery, C1 Hassabis, tracker, predicting illness, MID-ROLL 1, the HIV test, the arrivals board"},
+ {"f": "M2", "from_word": "First, the price.", "dt": -0.6, "fin": 3.0, "note": "step 1 the price: access price, Medicare, India, C2 Shetty, public data, MID-ROLL 2, antibiotics fee, subscribe 1, who carries it to the door"},
+ {"f": "M3", "from_word": "Twenty fifty. Kisumu, Kenya.", "dt": -0.8, "fin": 3.0, "note": "step 2 people: Kisumu (Akinyi), health promoters, Q1 Binagwaho, five million children, the England gap, planet, MID-ROLL 3"},
+ {"f": "M4", "from_word": "For pandemics, a first rule", "dt": -0.6, "fin": 3.0, "note": "step 3 a rule for everyone: pandemic agreement, C3 Tedros, the bar, goals 2030-2050, your to-do list"},
+ {"f": "M5", "from_word": "So, will the cures reach you", "dt": -0.8, "fin": 3.0, "fade_end": {"start_before_end": 15.0, "to_before_end": 1.0}, "note": "close: a cure is a decision, subscribe 2, course line, last scene; fades out over the 15 s end screen"}
+]
