@@ -38,7 +38,7 @@ Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fab
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
 6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit jeweils über 8 gibt, spätestens nach 5 Runden (Jakob 23.12.). Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
 7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“, „artificial general intelligence“ und „artificial superintelligence“ ausgeschrieben (nie AI, AGI, ASI), keine Wendung öfter als 2×, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
-8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Bindung X/10, Staunen Y/10, Neuheit Z/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
+8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Vorher läuft die Modell-Sperre über den Sprechtext (`tools/modell_sperre.py`, `--schritt stimme`, Befehl in REGELN §10), vor der ElevenLabs-Stimme noch einmal. Löst sie aus, stellt sich der Thread selbst um, und die genannten Rollen laufen neu. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Bindung X/10, Staunen Y/10, Neuheit Z/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
 
 ## Texter-Brief (genau das, nicht mehr)
 
@@ -142,6 +142,7 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 - [ ] Hook-Varianten nur für den Haupttitel
 - [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Bindung, Staunen und Neuheit über 8 (oder nach 5 Runden ≥ 7), Abwechslungs-Zeile
 - [ ] Regel-Prüfer: `regel_check.py` und `ueberschneidung.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
+- [ ] Modell-Sperre `--schritt stimme` meldet FREI
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
@@ -149,3 +150,4 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 - 23.12.2026: Staunen als dritte Note des Zuschauer-Kritikers, Ziel 8,5 wie Bindung und Neuheit (Jakob: „ja bitte auch aufnehmen“).
 - 23.12.2026: Texter, Hook-Schreiber und Zuschauer-Kritiker laufen auf Opus 5.6 mit Denkstufe max statt Fable 5.2 (Jakob: „nicht mehr Fable 5.2 nehmen, sondern Opus 5.6, überall“; Grund: Nutzungsguthaben, Opus kostet die Hälfte).
 - 23.12.2026: Ziel jetzt alle drei Noten über 8, höchstens 5 Runden (Jakob: „erst wenn script über 8 bewertet is in allen bereichen sonst am script iterieren max 5 durchgänge“). Neuheit straft nur echte Wiederholungen, vor allem aus den letzten 5 Filmen; was die besten Filme richtig machen, bleibt (Jakob: „nicht das er dann absichtlich alles anders macht … ein paar dinge haben sie ja richtig gemacht“). Themen dürfen sich wiederholen, solange der Zuschauer es nicht als „repetitive“ empfindet.
+- 24.12.2026: Modell-Sperre vor Hörfassung und Stimme (Jakob: „wie können wir sicher gehen das das nie wieder passiert?“).

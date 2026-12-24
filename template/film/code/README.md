@@ -1,3 +1,3 @@
 # Code
 
-Copy `engine.mjs`, `render.mjs`, `package.json`, `lib/` and `audio/` from the reference film, see `../README.md`.
+Written new for every film, on top of the shared `engine/`. Don't copy code from an older film, see `../README.md`.
