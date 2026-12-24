@@ -908,3 +908,63 @@ export function lineGlint(ctx, t, a = 1) {
   for (let k = 0; k < 3; k++) { const y = 300 + ((t * 240 + k * 180) % 540); const g = ctx.createRadialGradient(960, y, 0, 960, y, 26); g.addColorStop(0, rgba(CY.core, .9 * a)); g.addColorStop(1, rgba(CY.base, 0)); ctx.fillStyle = g; ctx.fillRect(930, y - 26, 60, 52); }
   ctx.restore();
 }
+
+// ======================================================================= B3 additions (builder B3, 24.12.; additive, nothing above changed)
+// strike(ctx, x, y, w, u, o): a hand-drawn strike line through a word (left → right with u). o.col (cream) · o.lw (5) · o.tilt (-.04)
+export function strike(ctx, x, y, w, u, o = {}) {
+  const k = sineIO(clamp(u)); if (k <= 0) return; ctx.save(); ctx.strokeStyle = o.col || P.cream; ctx.lineWidth = o.lw ?? 5; ctx.lineCap = 'round';
+  const tl = o.tilt ?? -.04; ctx.beginPath(); ctx.moveTo(x - 6, y); ctx.lineTo(x - 6 + (w + 12) * k, y + (w + 12) * k * tl); ctx.stroke(); ctx.restore();
+}
+// tick / cross: a check mark (gold) or a cross (ash, never red), drawn with u. (x, y) centre, s size
+export function tick(ctx, x, y, s, u, col = GOLD.lit) {
+  const k = clamp(u); if (k <= 0) return; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * .16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pts = [[x - s * .42, y + s * .02], [x - s * .12, y + s * .32], [x + s * .45, y - s * .36]]; polyPath(ctx, pts, expoOut(k)); ctx.stroke(); ctx.restore();
+}
+export function cross(ctx, x, y, s, u, col = ASH.lit) {
+  const k = clamp(u); if (k <= 0) return; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * .15; ctx.lineCap = 'round';
+  const a = expoOut(span(k, 0, .55)), b = expoOut(span(k, .45, 1)), r = s * .38;
+  ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x - r + 2 * r * a, y - r + 2 * r * a); if (b > 0) { ctx.moveTo(x + r, y - r); ctx.lineTo(x + r - 2 * r * b, y - r + 2 * r * b); } ctx.stroke(); ctx.restore();
+}
+// mailKit(ctx, x, y, s, o): the mail-in age test (6.09, 6.17, S.12): a small flat box with a tube window and a printed "AGE ?" label,
+//   (x, y) bottom centre, s width. o.u 0..1 drops in · o.rot · o.label ('BIO AGE TEST') · o.num a number printed on its slip (6.17: the rumor) · o.dim
+export function mailKit(ctx, x, y, s, o = {}) {
+  const u = clamp(o.u ?? 1); if (u <= 0) return; const w = s, h = s * .62, e = back(u);
+  ctx.save(); ctx.globalAlpha *= clamp(u * 3) * (1 - (o.dim ?? 0) * .6); ctx.translate(x, y - (1 - expoOut(u)) * 60); ctx.rotate(o.rot ?? 0); ctx.scale(e, e);
+  ctx.fillStyle = rgba('#03061a', .45); ctx.beginPath(); ctx.roundRect(-w / 2 + 8, -h + 10, w, h, 6); ctx.fill();
+  ctx.fillStyle = lin(ctx, -w / 2, -h, w / 2, 0, [[0, '#e9e1cc'], [1, '#bfb394']]); ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, 6); ctx.fill();
+  ctx.fillStyle = rgba('#8a7f66', .5); ctx.fillRect(-w / 2, -h * .72, w, 2);   // the lid line
+  ctx.fillStyle = rgba(CY.base, .55); ctx.beginPath(); ctx.roundRect(w * .16, -h * .6, w * .22, h * .46, 4); ctx.fill();   // the window with the swab tube
+  ctx.fillStyle = rgba('#ffffff', .6); ctx.fillRect(w * .25, -h * .56, w * .04, h * .36);
+  T(ctx, o.label ?? 'BIO AGE TEST', -w * .4, -h * .42, { size: Math.round(w * .085), weight: 700, col: '#3a3550', spacing: .1 });
+  T(ctx, 'MAIL-IN KIT', -w * .4, -h * .25, { size: Math.round(w * .06), weight: 600, col: '#6a6080', spacing: .14 });
+  if (o.num != null) T(ctx, String(o.num), -w * .4, -h * .04, { size: Math.round(w * .14), serif: true, col: '#3a3550' });
+  ctx.restore();
+}
+// calSheet(ctx, x, y, s, o): a tear-off calendar sheet (5.30 TODAY, 6.15 ONE DAY): header band + big word, (x, y) centre, s width.
+//   o.u drops in · o.word ('TODAY') · o.head ('DAY') · o.rot
+export function calSheet(ctx, x, y, s, o = {}) {
+  const u = clamp(o.u ?? 1); if (u <= 0) return; const w = s, h = s * 1.08, e = back(u);
+  ctx.save(); ctx.globalAlpha *= clamp(u * 3); ctx.translate(x, y + (1 - expoOut(u)) * 40); ctx.rotate(o.rot ?? 0); ctx.scale(e, e);
+  ctx.fillStyle = rgba('#03061a', .5); ctx.fillRect(-w / 2 + 12, -h / 2 + 16, w, h);
+  ctx.fillStyle = lin(ctx, -w / 2, -h / 2, w / 2, h / 2, [[0, B.PAPER.lit], [1, B.PAPER.body]]); ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.fillStyle = GOLD.shade; ctx.fillRect(-w / 2, -h / 2, w, h * .24);
+  ctx.fillStyle = '#05081e'; for (const dx of [-.28, .28]) { ctx.beginPath(); ctx.arc(dx * w, -h / 2 + 6, w * .035, 0, 7); ctx.fill(); }
+  T(ctx, o.head ?? 'CALENDAR', 0, -h / 2 + h * .16, { size: Math.round(w * .085), weight: 700, col: B.PAPER.lit, align: 'center', spacing: .2 });
+  const word = o.word ?? 'TODAY', sz = Math.min(w * .3, w * .8 / Math.max(1, measure(word, 100, true)) * 100);
+  T(ctx, word, 0, h * .18, { size: sz, serif: true, col: B.PAPER.ink, align: 'center' });
+  ctx.restore();
+}
+// camPath(KEYS): a keyed camera like camKeys, but each segment eases sineIO and may DIP (zooms out in the middle of a truck, an arc in
+//   depth, so a long truck along one world never reads as a flat slide). KEYS = [[t, z, cx, cy, sx, sy, dip], …]; dip (0..1) belongs to the
+//   segment that STARTS at this key (sin² profile: no kink at the keys). Use with withCam / camPt.
+export function camPath(KEYS) {
+  return (t) => { let i = 0; while (i < KEYS.length - 2 && t >= KEYS[i + 1][0]) i++; const A = KEYS[i], Bk = KEYS[i + 1], u = span(t, A[0], Bk[0]), e = sineIO(u), d = (A[6] || 0) * Math.sin(Math.PI * u) ** 2;
+    return { z: Math.exp(lerp(Math.log(A[1]), Math.log(Bk[1]), e)) * (1 - d), cx: lerp(A[2], Bk[2], e), cy: lerp(A[3], Bk[3], e), sx: lerp(A[4], Bk[4], e), sy: lerp(A[5], Bk[5], e) }; };
+}
+// snow(ctx, t, box, n, o): falling snow in a box [x, y, w, h] (seeded, a pure function of t). o.a · o.wind px/s · o.seed · o.size
+export function snow(ctx, t, [x, y, w, h], n = 120, o = {}) {
+  const r = prng(o.seed || 77), a = o.a ?? 1; if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  for (let i = 0; i < n; i++) { const x0 = r() * w, v = 30 + r() * 50, s = (o.size ?? 2.2) * (.6 + r() * .9), ph = r() * 7, yy = ((r() * h + t * v) % h), xx = ((x0 + (o.wind ?? 12) * t + 14 * Math.sin(t * .7 + ph)) % w + w) % w;
+    ctx.fillStyle = rgba('#eef2ff', .35 + .4 * r()); ctx.beginPath(); ctx.arc(x + xx, y + yy, s, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
