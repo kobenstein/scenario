@@ -1,105 +1,62 @@
-// Film 113 "The Biggest AI Boom Has Barely Begun" (The Good Takeoff) · one master timeline of SHOTS, each anchored on a ROW of docs/shots.md
-// (row id = the sentence id of the timing file: H.01 … 1.01 … 2.01 … 3.01 … S.50, the clip slot C1, END). Engine and carriers = film #105's.
-// Plan: docs/MOTION.md · rows: docs/rows/p1-p4.txt → tools/shots113.py → docs/shots.md + data/rows.json (id, type, flag, pkg, shot) · kit: lib/f113_kit.mjs.
-// Timing: $TIMING, else audio/timing.json (the real VO, 1112.16 s), else audio/timing.est.json (provisional).
-// Scene files, one per build package (all optional): scenes/p1.mjs (P1 hook + station 1) · p2.mjs · p3.mjs · p4.mjs · clips113.mjs (C1).
-// Each default-exports async (T, R) => [shots]. A shot = { id (its first row), name ('P1.07'), last (optional: its last row; default = the
-//   last row of its MOTION shot group in data/rows.json), draw(ctx, t, s), pre (s before the row), out: carrier into the NEXT shot (K.out.*) }.
-// Rows no shot covers get a calm PLACEHOLDER (shot name, row id, the sentence) so the film always runs end to end; END defaults to the plate.
+// film.mjs · film 113 "The Biggest AI Boom Has Barely Begun" · one timeline of SHOTS (scenes/*.mjs), each anchored on a sentence (row id) of docs/shots.md.
+// A shot = { id: 'H.02' (first sentence it covers), draw(ctx, t, s), pre?: seconds it starts before that sentence, out?: carrier into the NEXT shot, fast?: s => [[t0, t1], …] }.
+//   out  = { k: 'cut' } (default) or { k: 'fn', fn(ctx, u, dA, dB, t, s), lead, dur }: from (next.a - lead) for dur seconds both shots are live; u runs 0..1 linearly, dA(ctx) / dB(ctx) draw
+//          the two shots. No crossfades: the fn turns a form of A into a form of B.
+//   fast = windows with a quick camera or a quick object: there (and in every fn carrier) the final render mixes five moments of the frame, real motion blur instead of a strobe.
+// s (helpers) = { a, b: window · r(id) start of a sentence · e(id) start of the sentence after it · w(phrase, nth) start of a spoken phrase, looked up from the start of the shot · we(…) its end · T }.
+// Everything is a pure function of t. A scene file that does not load yet is skipped with a warning (several people build at once); STRICT=1 (final render) turns every warning into an error.
 import fs from 'node:fs';
-import { Film } from './engine.mjs';
-import { timing } from './lib/kit.mjs';
-import { finish as edFinish } from './lib/f10_editorial.mjs';
-import * as K from './lib/f113_kit.mjs';
-import { drawHud } from './scenes/hud.mjs';
-import { prepareClipFrames } from './scenes/clips113.mjs';
-const HERE = new URL('.', import.meta.url).pathname;
-export const TIMING = process.env.TIMING || [HERE + 'audio/timing.json', HERE + 'audio/timing.est.json'].find((f) => fs.existsSync(f));
-export const CHUNKS = ['p1', 'p2', 'p3', 'p4', 'clips113'];
-const ROWS_ALL = JSON.parse(fs.readFileSync(HERE + 'data/rows.json', 'utf8'));
-const IDX = Object.fromEntries(ROWS_ALL.map((r, i) => [r.id, i]));
-export function rowTimes(T) {   // row id → start time
-  const out = {};
-  for (const r of ROWS_ALL) {
-    const row = T.row(r.id), c = T.clip(r.id);
-    if (row) out[r.id] = row.start; else if (c) out[r.id] = c.start; else if (r.id === 'END') out[r.id] = T.duration - 15;
-    else throw new Error(`row ${r.id}: not in the timing file (re-run tools/shots113.py and check the script version)`);
+import { W, H, canvas, clamp, lin, finish } from './engine.mjs';
+import { timing } from './lib/timing.mjs';
+const HERE = new URL('.', import.meta.url).pathname, STRICT = process.env.STRICT === '1';
+export const SCENES = (process.env.SCENES || 'clip,sH,s1a,s1b,s2a,s2b,s2c,s2d,s3a,s3b,s3c,sS').split(',');
+
+// the camera never stops: a slow breath over the whole picture (after the carriers, so both shots of a carrier breathe together)
+export const breath = (t) => ({ z: 1.028 + .009 * Math.sin(t * .29 + .4) + .003 * Math.sin(t * .81 + 1), x: 11 * Math.cos(t * .41 + .5 * Math.sin(t * .15)), y: 6.5 * Math.sin(t * .35 + 1.2), r: .0017 * Math.sin(t * .25 + 1.6) });
+
+const warned = new Set();
+const warn = (m) => { if (STRICT) throw new Error(m); if (!warned.has(m)) { warned.add(m); console.warn('[film] ' + m); } };
+
+export async function build({ scenes = SCENES, missing = true } = {}) {
+  const T = timing(HERE + 'audio/timing.json'), { R, E } = T, shots = [];
+  for (const id of scenes) {
+    const f = new URL(`./scenes/${id}.mjs`, import.meta.url); if (!fs.existsSync(f)) { if (STRICT) throw new Error('scene file missing: ' + id); continue; }
+    let list = []; try { list = await (await import(f.href)).default(T, R); } catch (e) { warn(`scenes/${id}.mjs does not load: ${e.message}`); }
+    for (const s of list) { if (R[s.id] == null) { warn(`${id}: unknown row ${s.id}`); continue; } shots.push({ ...s, file: id }); }
   }
-  return out;
-}
-export function cameraFloat(t) {   // the camera never stops: a slow breath over the whole picture (scenario-motion §6)
-  const z = 1.046 + .012 * Math.sin(t * .31 + .7) + .004 * Math.sin(t * .83), w = t * .8 + .4 * Math.sin(t * .17);
-  return { z, x: 21 * Math.cos(w), y: 12 * Math.sin(w), r: .0025 * Math.sin(t * .27 + 2) };
-}
-// the last row of the MOTION shot group that starts at row id
-const groupLast = (id) => { let i = IDX[id]; const g = ROWS_ALL[i].shot; while (i + 1 < ROWS_ALL.length && ROWS_ALL[i + 1].shot === g) i++; return ROWS_ALL[i].id; };
-// a calm placeholder for rows nobody has built yet: night, a breathing ring, the shot name, the row id and its sentence (rows change inside)
-function placeholder(rows, T, R) {
-  const name = ROWS_ALL[IDX[rows[0]]].shot || rows[0];
-  return { id: rows[0], last: rows[rows.length - 1], name, chunk: 'placeholder', out: K.out.cut(),
-    draw(ctx, t) {
-      K.night(ctx, t, { glow: [960, 420, 900, .35], stars: 40, seed: IDX[rows[0]] });
-      let cur = rows[0]; for (const id of rows) if (t >= R[id] - .2) cur = id;
-      const r0 = R[cur], text = (T.row(cur) || {}).text || (cur === 'C1' ? 'clip slot C1' : cur === 'END' ? 'end screen' : '');
-      const k = (.5 + .5 * Math.sin(t * .9)); ctx.save(); ctx.globalAlpha *= .35; ctx.strokeStyle = K.rgba(K.GOLD.lit, .5 + .3 * k); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(960, 300, 70 + 6 * k, 0, 7); ctx.stroke(); ctx.restore();
-      K.label(ctx, `${name} · TO BUILD · ${ROWS_ALL[IDX[cur]].type}`, 960, 450, 1, { align: 'center', size: 22, col: K.INK.sub });
-      K.big(ctx, cur, 960, 330, 90, K.span(t, r0 - .2, r0 + .3), { align: 'center' });
-      K.wrap(text, 44, 1300).slice(0, 4).forEach((ln, i) => K.big(ctx, ln, 960, 560 + i * 56, 44, K.span(t, r0 - .1, r0 + .45), { align: 'center', col: K.rgba(K.P.cream, .8) }));
-    } };
-}
-// the end screen (15 s): the plate, calm; your boat far out on the gold path, no type, nothing in the end-screen areas
-const endShot = (R) => ({ id: 'END', name: 'P4.43', chunk: 'film', draw: (ctx, t) => K.leitbild(ctx, t, { cam: { z: 1.03 - .025 * K.sineIO(K.span(t, R.END, R.END + 15)) + .03, fy: 600 }, away: .85 + .1 * K.sineIO(K.span(t, R.END, R.END + 15)), glint: .7 }) });
-export async function build({ timingFile = TIMING } = {}) {
-  const T = timing(timingFile);
-  if (T.provisional) console.warn('[film] PROVISIONAL timing (audio/timing.est.json): picture timing is an estimate until the VO exists');
-  const R = rowTimes(T);
-  await K.loadPlate();
-  let shots = [];
-  for (const id of CHUNKS) {
-    const f = new URL(`./scenes/${id}.mjs`, import.meta.url);
-    if (!fs.existsSync(f)) continue;
-    const mod = await import(f.href);
-    for (const s of await mod.default(T, R)) if (s && R[s.id] != null) shots.push({ ...s, chunk: id });
+  shots.sort((p, q) => R[p.id] - R[q.id]);
+  // sentences nobody has drawn yet: a plain card with the number of the sentence, so previews keep their length (never in the final render)
+  if (missing) { const first = shots[0] ? R[shots[0].id] : Infinity; if (first > 1) shots.unshift({ id: 'H.01', draw: (ctx) => card(ctx, 'H.01'), todo: true }); }
+  for (const s of shots) s.a = s.id === 'H.01' ? 0 : R[s.id] - (s.pre ?? 0);
+  shots.forEach((s, i) => { s.next = shots[i + 1] || null; s.b = s.next ? s.next.a : T.duration; if (s.b <= s.a) warn(`${s.id} ends before it starts (next ${s.next?.id})`); });
+  for (const s of shots) {
+    const say = (fn, ph, nth, fb) => { try { return T[fn](ph, nth, s.a - 1.5); } catch (e) { warn(`${s.id}: ${e.message}`); return fb; } }, need = (o, id) => { if (o[id] == null) throw new Error('unknown row ' + id); return o[id]; };
+    s.h = { a: s.a, b: s.b, id: s.id, T, r: (id) => need(R, id), e: (id) => need(E, id), w: (ph, nth = 0) => say('G', ph, nth, s.a + .35 * (s.b - s.a)), we: (ph, nth = 0) => say('GE', ph, nth, s.a + .6 * (s.b - s.a)) };
+    const o = s.next && (typeof s.out === 'function' ? s.out(s.next, s.h) : s.out); if (o && o.k === 'fn') { const dur = o.dur ?? .9, t0 = s.b - (o.lead ?? .4); s.tr = { ...o, t0, t1: t0 + dur, dur }; }
+    s.fastAt = (s.fast ? s.fast(s.h) : []).filter(Boolean);
   }
-  if (!shots.some((s) => s.id === 'END')) shots.push(endShot(R));
-  // coverage: a shot covers its rows id … last (default: the end of its MOTION group); every uncovered run of rows of one group → a placeholder
-  const covered = new Set();
-  for (const s of shots) { const last = s.last || groupLast(s.id); for (let i = IDX[s.id]; i <= IDX[last]; i++) covered.add(ROWS_ALL[i].id); }
-  let run = [];
-  const flush = () => { if (run.length) shots.push(placeholder(run, T, R)); run = []; };
-  for (const r of ROWS_ALL) { if (covered.has(r.id)) { flush(); continue; } if (run.length && ROWS_ALL[IDX[run[0]]].shot !== r.shot) flush(); run.push(r.id); }
-  flush();
-  for (const s of shots) s.a = s.id === 'H.01' ? 0 : R[s.id] - (typeof s.pre === 'function' ? s.pre(R, T) : (s.pre ?? 0));
-  shots.sort((p, q) => p.a - q.a);
-  shots.forEach((s, i) => { s.b = shots[i + 1] ? shots[i + 1].a : T.duration; s.next = shots[i + 1] || null; s.i = i; });
-  // helpers handed to every draw: s.a / s.b shot window · s.r('H.05') row start · s.e('H.05') row end (last word) · s.w('phrase') start of a
-  // phrase (searched from the shot start on; nth = 1 for the second hit) · s.we(…) its end · s.T the timing object · s.R all row times
-  const warned = new Set(); const safe = (f, ph, fb) => { try { return f(); } catch { if (!warned.has(ph)) { warned.add(ph); console.warn(`[film] phrase not found: "${ph}" (fallback)`); } return fb; } };
-  const rowEnd = (id) => { const row = T.row(id); if (row) return row.end; const c = T.clip(id); if (c) return c.end; return R[id] + 2; };
-  const helpers = (s) => ({ a: s.a, b: s.b, has: (id) => R[id] != null, r: (id) => { if (R[id] == null) throw new Error('unknown row ' + id); return R[id]; }, e: rowEnd,
-    w: (ph, nth = 0, fb) => safe(() => T.G(ph, nth, s.a - 1.5), ph, fb ?? s.a + .35 * (s.b - s.a)), we: (ph, nth = 0, fb) => safe(() => T.GE(ph, nth, s.a - 1.5), ph, fb ?? s.a + .6 * (s.b - s.a)), T, R });
-  for (const s of shots) s.h = helpers(s);
-  const draw1 = (ctx, s, t) => { ctx.save(); s.draw(ctx, t, s.h); ctx.restore(); };
-  function master(ctx, t) {
-    let i = shots.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = t < 0 ? 0 : shots.length - 1;
-    const s = shots[i], n = s.next;
-    const outOf = (A) => (typeof A.out === 'function' ? A.out(A.next) : A.out) || { k: 'cut' };
-    const tr = (A, B) => { const o = outOf(A), lead = o.lead ?? .4, dur = o.dur ?? .9, t0 = B.a - lead; return t >= t0 && t < t0 + dur && o.k !== 'cut' ? { o, u: (t - t0) / dur } : null; };
-    let X = n && tr(s, n), A = s, B = n;
-    if (!X && i > 0) { const p = shots[i - 1], Y = tr(p, s); if (Y) { X = Y; A = p; B = s; } }
-    if (!X) { draw1(ctx, s, t); return s; }
-    const dA = (c) => draw1(c, A, t), dB = (c) => draw1(c, B, t), o = X.o;
-    const val = (v) => (typeof v === 'function' ? v(t, A.h) : v);
-    if (o.k === 'portal') K.portal(ctx, X.u, val(o.win), dA, dB, o);
-    else if (o.k === 'pull') K.pull(ctx, X.u, val(o.win), dA, dB, o);
-    else if (o.k === 'iris') K.iris(ctx, X.u, val(o.c), dA, dB, o);
-    else if (o.k === 'slide') K.slide(ctx, X.u, dA, dB, o);
-    else if (o.k === 'fn') o.fn(ctx, X.u, dA, dB, t);
-    else draw1(ctx, X.u < .5 ? A : B, t);
-    return B;
-  }
-  const film = new Film([{ a: 0, b: T.duration, draw: (ctx, t) => { master(ctx, t); drawHud(ctx, t, T, R); }, print: K.PRINT113 }], { finish: (ctx, t) => edFinish(ctx, t, K.PRINT113), float: cameraFloat });
-  film.T = T; film.R = R; film.list = shots;
-  film.prepare = async (t) => prepareClipFrames(T, t);
+  shots.forEach((s) => { const n = s.next; if (s.tr && n?.tr && n.tr.t0 < s.tr.t1 - 1e-6) warn(`carriers overlap: ${s.id} → ${n.id} still runs when ${n.id} → ${n.next.id} starts`); });
+
+  const draw1 = (ctx, s, t) => { ctx.save(); try { s.draw(ctx, t, s.h); } catch (e) { warn(`${s.id} (${s.file}) at ${t.toFixed(2)} s: ${e.stack.split('\n').slice(0, 2).join(' ')}`); } ctx.restore(); };
+  const live = (t) => { let i = shots.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = t < shots[0].a ? 0 : shots.length - 1; const A = [shots[i], shots[i - 1]].find((s) => s?.tr && t >= s.tr.t0 && t < s.tr.t1); return { s: shots[i], A }; };
+  const [M, mx] = canvas(), [S, sx] = canvas(), [F, fx] = canvas();                       // one moment · the mixed moments · the finished frame
+  const paint = (t) => {
+    const { s, A } = live(t); mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalAlpha = 1; mx.globalCompositeOperation = 'source-over'; mx.fillStyle = '#070a22'; mx.fillRect(0, 0, W, H); mx.save();
+    if (A) A.tr.fn(mx, clamp((t - A.tr.t0) / A.tr.dur), (c) => draw1(c, A, t), (c) => draw1(c, A.next, t), t, A.h); else draw1(mx, s, t); mx.restore();
+  };
+  const put = (ctx, im, t, a) => { const b = breath(t); ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2 + b.x, H / 2 + b.y); ctx.rotate(b.r); ctx.scale(b.z, b.z); ctx.drawImage(im, -W / 2, -H / 2); ctx.restore(); };
+  const film = {
+    T, shots, duration: T.duration, live,
+    moments: (t) => { const { s, A } = live(t); return A || s.fastAt.some(([a, b]) => t > a - 1 / 30 && t < b + 1 / 30) ? 5 : 1; },
+    prepare: async (t) => { for (const s of shots) if (s.prepare && t > s.a - 1.5 && t < s.b + 1.5) await s.prepare(t); },
+    // blur: mix several moments of the frame (shutter 0.55 of a frame) wherever something moves fast
+    frame(t, { blur = false } = {}) {
+      const n = blur ? film.moments(t) : 1; fx.setTransform(1, 0, 0, 1, 0, 0); fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
+      if (n === 1) { paint(t); put(fx, M, t, 1); }
+      else { sx.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const q = Math.max(0, t + ((i + .5) / n - .5) * .55 / 30); paint(q); put(sx, M, q, 1 / (i + 1)); } fx.drawImage(S, 0, 0); }
+      finish(fx, t, live(t).s.print || {}); return F;
+    },
+  };
   return film;
 }
+function card(ctx, id) { ctx.fillStyle = '#0e1a50'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#4f7be0'; ctx.font = '600 60px Inter'; ctx.textAlign = 'center'; ctx.fillText(`${id} · not drawn yet`, W / 2, H / 2); }

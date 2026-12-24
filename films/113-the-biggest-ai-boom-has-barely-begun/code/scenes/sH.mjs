@@ -1,0 +1,4 @@
+import { W, H, P, plate, type, memo, form, sh, orb, circlePts, personF, personS, LOOK, halo, castShadow, STRIDE, words, spoken } from '../lib/kit.mjs';
+const bg = () => memo('test', () => plate(W, H, (x, y) => y / H, [[0, P.night], [.6, P.ultra], [1, P.sky]]));
+export default (T) => [{ id: 'H.01', out: { k: 'fn', dur: .8, fn: (ctx, u, dA, dB) => { dA(ctx); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 1920 * u, 1080); ctx.clip(); dB(ctx); ctx.restore(); } }, draw: (ctx, t) => { ctx.drawImage(bg(), 0, 0); form(ctx, circlePts(1400, 500, 260), P.g2, sh(1600, 500, 1300, 640, P.g4, .8), orb(1330, 420, 160, P.g0, .7)); words(ctx, t, spoken(T, 'biggest', 'boom'), 120, 300, { size: 130 }); personF(ctx, 700, 860, 420, { look: LOOK.coat, back: true }); personS(ctx, 1000, 860, 420, { look: LOOK.indigo, ph: t }); } },
+ { id: 'H.02', draw: (ctx, t) => { ctx.drawImage(bg(), 0, 0); type(ctx, 'NEXT', 300, 500, { size: 200 }); } }];
