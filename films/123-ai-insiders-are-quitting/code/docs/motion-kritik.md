@@ -549,3 +549,220 @@ Ohne Ton verständlich bis auf 3.22 (was sinkt um 90 %?). Zitate, Namen, Monate 
 - Sprungsuche innerhalb der Szenen (Teil 2 und 3): 331 Verdachtsbilder, die 115 stärksten eingegrenzt. Auffällig ist nur der Rückstoß in 3.12. Der Rest sind Schreiben, Zähler und gewollte Akzente. Die übrigen 216 schwächeren Bilder habe ich nur in Bögen und Streifen gesehen.
 - `calm.py`: 5 „Schnitte“ (2,4 je Minute) bei 4:56.2, 5:39.93, 6:29.37, 6:29.53 und 6:35.03, keiner ist ein echter Schnitt. mafd-Median 0,79, p90 4,46, statisch 2,7 %, Luma 88.
 - Flackern: 6:28.53 bis 6:29.43 genau 3,0 Blitze je Sekunde, also an der Grenze. Nicht schneller machen.
+
+## Hook, Runde 3 (Entwurf)
+
+> Entwurf: Der Kritiker wurde am 24.12. um 11:46 Wien vor dem Abschluss gestoppt (Pause des Films). Noten und Befund standen, die Messung fehlt noch.
+
+Geprüft: 0:00 bis 1:14, Zeilen H.01 bis H.17, ohne Ton. Grundlage: `hook3.mp4`, eigene Bögen alle 0,5 s, jeder Übergang Bild für Bild als Streifen, 29 Vollbilder in 1080p, Wortzeiten aus `audio/timing.json`, dazu eine eigene Sprungsuche (siehe Messung). Codezeilen ohne Dateinamen: `scenes/sH.mjs`, Stand 04:33.
+
+### Noten
+
+| | Runde 1 | Runde 2 | Runde 3 |
+|---|---|---|---|
+| Bild zeigt den Satz | 7,5 | 8,5 | 9 |
+| Bewegung und Kamera | 6,5 | 7,5 | 8,5 |
+| Übergänge | 7,5 | 8 | 8,5 |
+| Abwechslung | 8 | 8,5 | 8,5 |
+| **Gesamt** | **7** | **7,5** | **8,5** |
+
+Die Noten standen fest, bevor ich Runde 1 und 2 gelesen habe.
+
+Sendefähig. Alle acht Muss-Punkte aus Runde 2 sind behoben, ein neuer ist nicht dazugekommen. Was zur 9 fehlt: Zwei Übergänge arbeiten noch mit Durchsichtigkeit statt mit Bewegung (H.01 → H.02, H.03 → H.04), und in H.12 steht das Rennen auf der Pointe still.
+
+### Muss-Prüfung aus Runde 2
+
+| Punkt | Stand | Was jetzt zu sehen ist |
+|---|---|---|
+| 1 · H.10 Bild zum Zitat | behoben | 0:42.2 bis 0:47.7: Stadt links und rechts des Kegels, rechts das Cyan-Haus mit Silhouetten darin. Auf „all“ gehen die Stadtfenster aus, auf „end“ die Laterne, nur das Cyan-Haus bleibt hell. Erste Zeile ganz im Kegel, JACOB COXON bei y ≈ 865 |
+| 2 · H.13 Waagschalen | behoben | Fahren 0:55.83 bis 0:56.10 versetzt aus den Naben, die linke steht vor der Landung (0:56.13) |
+| 3 · H.17 Größensprung | behoben | 1:11.07 bis 1:11.40 bleiben die drei Lesenden gleich groß |
+| 4 · H.12 Lichtsprung | behoben | 0:53.17 und 0:53.20 zeigen dieselbe Wand |
+| 5 · H.09 Telefon | behoben | 0:38.6 bis 0:41.9: heller Bildschirm mit Textzeilen zu uns, die Hand hält ihn, der Kopf dreht hin, der Ring geht auf „posted“ davon aus |
+| 6 · H.08/H.09 hinteres Bein | behoben | 0:35.2 bis 0:36.1 sind beide Hosenbeine zu sehen |
+| 7 · H.02/H.03 Name kippt | behoben | Kippt 0:10.30 bis 0:10.70 allmählich mit der Karte, der Karton hebt sich dabei |
+| 8 · H.03 zweite Karte | behoben | Kommt ab 0:14.30 sauber hinter CLAUDE hervor |
+
+Aus der Kann-Liste sind zehn von sechzehn Punkten erledigt: Klecks bei 0:20.3, Blase bei 0:23.03, RESEARCHER, Scheibe bei 0:34.93, Teilstriche in H.01, Schatten auf der 3, Scheibenrand bei 1:01.90, Leine am Stiefel, Name in H.10, Lichtkante des Tisches.
+
+### Die fünf schwächsten Stellen
+
+**1. H.12 · 0:53.9 bis 0:55.4**
+Was stört: Der Satz sagt „they’re racing each other“, aber auf „smarter than we are“ (0:53.83 bis 0:55.01) stehen die vier Scheiben fast. Rund 1,5 s lang bewegt sich nur die Figur, die sich einmal umdreht. Es ist die ruhigste Stelle des Hooks, genau auf der Pointe.
+Stattdessen: Die Scheiben weiter anschieben lassen. `big12` (Zeile 426) wächst von „smarter“ bis zum Umbau nur von 330 auf 341, besser auf 400, je Scheibe leicht versetzt. „Du“ weicht auf „than we are“ einen halben Schritt zurück.
+
+**2. H.01 → H.02 · 0:05.90 bis 0:06.07**
+Was stört: Die Tür fällt schön zu, aber die Wand mit QUITTING und YOU und die beiden Kollegen werden dabei durchsichtig, während die Karte schon durchscheint. Coxons Weg vom Lichtkeil auf die Weltkarte ist eine echte Verwandlung, die alte Welt verschwindet nur. Seit Runde 1 offen.
+Stattdessen: Die Kollegen treten 0:05.6 bis 0:05.9 nach links und rechts aus dem Lichtkeil ins Dunkel, die Wand fährt mit der steigenden Kamera oben aus dem Bild, deckend (Zeilen 52 bis 57).
+
+**3. H.03 → H.04 · 0:16.30 bis 0:16.63**
+Was stört: Das Türkis von H.03 schrumpft als Viereck ohne Rahmen hinter den Tisch und löst sich dort auf. Rund 8 Bilder lang schwebt eine Fläche im dunklen Büro, von der man nicht weiß, was sie ist. Der Rest des Übergangs ist stark: CLAUDE kippt auf die Kante und wird der Monitor, CHATGPT rollt als Rollo hoch und gibt die Stadt frei.
+Stattdessen: Die Fläche deckend lassen, bis sie die Form des Bildschirmlichts hat, dann erst übergeben. In Zeile 187 die Blende von `lin(.46, .72, u)` auf etwa `lin(.66, .78, u)` legen. So wird das Türkis sichtbar zum Licht des Monitors.
+
+**4. H.16 · 1:05.8 bis 1:09.8**
+Was stört: Über dem goldenen Pfosten hängt ein dunkler, gekörnter Klotz (x 507 bis 600, y 0 bis 348). Gemeint ist die Wand im Schnitt über dem Türblatt, zu lesen ist er als nichts. Er steht direkt neben der Stelle, an der die Leine zur Schrift wird, also mitten im Blick.
+Stattdessen: Die Wand bis zum Boden in derselben Stärke durchziehen und die Öffnung für die Leine hineinschneiden, oder den Klotz weglassen und den Pfosten bis zum oberen Bildrand führen (Zeile 546).
+
+**5. H.13 · 0:55.40 bis 0:55.83**
+Was stört: In 13 Bildern werden vier Riesenscheiben zu drei Naben, die Bahn wird Balken, die Säule wächst, die Schalen fahren aus. Die goldene Säule ist dabei 0:55.63 bis 0:55.73 halb durchsichtig.
+Stattdessen: Die Verkleinerung 4 bis 6 Bilder früher beginnen („are“ endet 0:55.01, „Imagine“ kommt erst 0:55.65), die Säule deckend von unten hochschieben (`col`, Zeile 482).
+
+### Muss
+
+Keine.
+
+### Kann
+
+- Die fünf Stellen oben, in dieser Reihenfolge: 0:53.9 bis 0:55.4, 0:05.90 bis 0:06.07, 0:16.30 bis 0:16.63, 1:05.8 bis 1:09.8, 0:55.40 bis 0:55.83.
+- 0:20.6 bis 0:23.5 · H.05: Die Schulter im Vordergrund ist braun-orange statt gelb. Orange gehört „du“, hier spricht aber der Manager zu Coxon. Ein Gelbstich im Lichtsaum reicht (`shoulderSoft`, `lib/sH_parts.mjs`, Zeile 73, `BACKLIT`).
+- 0:27.60 · H.06: Das Schloss ist ein Bild lang ein Geist, danach groß und fertig da. Sofort deckend zeichnen, die Bewegung danach stimmt.
+- 0:27.8 bis 0:30.5 · H.06/H.07: Der Karton ist am linken Bildrand dauerhaft angeschnitten. Coxon 60 bis 80 px weiter nach rechts oder ganz hinaus.
+- 1:02.20 bis 1:02.37 · H.14 → H.15: Der Umriss der Scheibe wird echt zum Schuh, die Ringe verblassen dabei nur im Leder. Sie nach innen zusammenziehen, dann ist auch das eine Verwandlung.
+
+### Bleibt so
+
+- **H.10:** Jetzt ein eigenes Bild. Die Stadt geht aus, nur das Haus der Erbauer bleibt hell.
+- **H.09:** Bank, Karton, Hinsetzen auf „down“, Telefon.
+- **H.14 und H.15:** Der Mantel fliegt und landet auf „you“ beim Affen, der Stiefel hebt ihn an. Weiter die stärkste Strecke.
+- **H.17:** Papierrolle und Rückzug, der auf „machine“ steht (1:11.18).
+- **Übergänge 7→8** (Schlüsselloch wird Türspalt), **10→11** (Laterne zieht das Zitat ein, der Kegel wird Zirkel), **11→12** (Lineal biegt sich zur Bahn, Zirkel wird „du“), **13→14**, **16→17**.
+- Mantelfarben, Schriftlage, Zitate: nichts zu ändern.
+
+### Satz für Satz
+
+| Zeile | Runde 2 | Runde 3 | Ohne Ton verständlich? |
+|---|---|---|---|
+| H.01 | 9 | 9 | ja |
+| H.02 | 8 | 8,5 | ja |
+| H.03 | 8 | 8,5 | ja, keine Sprünge mehr |
+| H.04 | 8 | 8 | ja; der Weg hinein bleibt unruhig |
+| H.05 | 8,5 | 8,5 | ja |
+| H.06 | 9 | 9 | ja |
+| H.07 | 9 | 9 | ja |
+| H.08 | 7,5 | 9 | ja, beide Beine da |
+| H.09 | 7,5 | 9 | ja, er postet |
+| H.10 | 6,5 | 8,5 | ja, die Stadt geht aus |
+| H.11 | 9 | 9 | ja |
+| H.12 | 8 | 8 | ja; auf „smarter“ steht das Rennen |
+| H.13 | 7,5 | 8,5 | ja |
+| H.14 | 9,5 | 9,5 | ja |
+| H.15 | 9,5 | 9,5 | ja |
+| H.16 | 8 | 8 | ja; Klotz am oberen Rand stört |
+| H.17 | 8,5 | 9,5 | ja |
+
+### Messung
+
+Nicht abgeschlossen.
+
+
+## Teil 1, Runde 1 (Entwurf)
+
+> Entwurf: Der Kritiker wurde am 24.12. um 11:46 Wien vor dem Abschluss gestoppt (Pause des Films). Noten und Befund standen, die Messung fehlt noch.
+
+Geprüft: 1:13.6 bis 2:46.49, Zeilen 1.01 bis 1.20, ohne Ton. Das Standbild danach zählt nicht. Grundlage: `s1.mp4`, eigene Bögen alle 0,5 s, jeder Übergang Bild für Bild als Streifen, 48 Vollbilder in 1080p, Wortzeiten aus `audio/timing.json`, dazu eine eigene Sprungsuche (siehe Messung). Codezeilen ohne Dateinamen: `scenes/s1.mjs`, Stand 07:49.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **7,5** |
+
+Noch nicht sendefähig, aber nah dran. Die Bilder tragen: Haus aus Code, Leuchttafel, das Feld, das eine Bettdecke wird, vierzig Fotos mit leerer Wolke, AGENT, der leere Platz mit YOU. 14 der 19 Übergänge sind saubere, echte Verwandlungen. Es hängt an zwei Übergängen, die in Wahrheit Blenden sind, an einer unlesbaren Quelle, an einem abgeschnittenen Wort und an zwei kleinen Rucklern. Ist die Muss-Liste erledigt, sehe ich Teil 1 bei 8,5.
+
+### Die fünf schwächsten Szenen
+
+**1. 1.10 → 1.11 Das Tuch · 2:01.43 bis 2:01.83**
+Was stört:
+- Das Tuch fliegt nach oben weg. `MOTION.md` sagt „das Tuch fällt“, und nur so stimmt die Pointe: Was verhängt war, liegt offen.
+- Im selben Moment schiebt das Telefon links hinaus, die Handschrift auf der Seite verblasst, die Wand und der Zettel 9 MAY blenden als Geister ein. Alles in 0,4 s. `calm.py` zählt die Stelle als einzigen harten Schnitt in Teil 1 (2:01.57).
+
+Stattdessen: „though“ endet 2:01.02, „These“ beginnt 2:01.58, die Lücke ist frei. Das Tuch ab 2:01.05 fallen lassen (Zeile 347: `440 + 1600 * off` zeigt nach oben, Vorzeichen drehen), es ist 2:01.40 aus dem Bild. Dann dreht sich die Seite und wird flacher und breiter, die Zeilen verschwinden an ihrer Ober- und Unterkante statt zu verblassen (Zeile 345). Die Wand steht von Anfang an deckend, aber dunkel, und 9 MAY wird sichtbar, weil die Lampe darüber angeht (Zeilen 341 und 342). Zusammen rund 0,8 s.
+
+**2. 1.02 → 1.03 Hauswand wird Journalseite · 1:26.80 bis 1:26.90**
+Was stört: In 4 Bildern wird die Ziegelwand durchsichtig, darunter steht die fertige Seite, kurz liegen Codezeilen und Spaltentext übereinander. Das ist eine Blende. Echt ist nur der zweite Strich, der sich flach legt und die Titellinie wird. `MOTION.md` verlangt „das Haus klappt zur Journalseite auf“.
+Stattdessen: Ab „plan“ (1:26.23 bis 1:26.65) klappen die Ziegelreihen von oben nach unten einzeln um, auf der Rückseite Papier mit grauen Textzeilen, je Reihe 5 Bilder, mit 1 Bild Versatz, fertig auf „wrote“ (1:26.92). Zeile 53 dreht die Reihen, die Seite in Zeile 55 kommt ohne `globalAlpha`.
+
+**3. 1.08 Die Quelle · 1:53.75 bis 1:54.45**
+Was stört: SOURCE: GOOGLE ist nur 0,7 s zu sehen, 27 px groß, violett auf violett (Kontrast rund 4:1). VERY RARE steht schon anderthalb Sekunden groß im Bild, bevor die Quelle kommt. Auf dem Telefon sieht sie niemand. `MOTION.md` verlangt sie ausdrücklich („1.08 nennt Google als Quelle“).
+Stattdessen: Zusammen mit VERY zeigen (1:52.25), 34 px, in der Farbe von IN NORMAL USE (`#cfe4ff`), stehen lassen, bis alles hinter die Kissen sinkt. Zeile 274: `b` an `w8.very` statt an `w8.use`.
+
+**4. 1.11 Mitlesen · 2:07.7 bis 2:09.1**
+Was stört: Genau auf „read along“ (2:08.16) steht links „rst i check the date“. Der Satz handelt vom Mitlesen, und das erste Wort ist abgeschnitten.
+Stattdessen: Kamera weiter zurück. Zeile 306, Endstellung `[1800, 440, .705]` auf etwa `[1757, 440, .65]`, dieselbe Stellung bei `T12` und als Anfang von `cam12` (Zeile 355). Dann sind Streifenanfang, Leserin und Stehlampe ganz im Bild. Die Punkte nach „date“ und „up“ kleben im letzten Strich und sind nicht zu erkennen: 15 bis 20 px weiter rechts (Zeile 312, `- 14`).
+
+**5. 1.14 → 1.15 „A lot stranger“ · 2:21.4 bis 2:23.6**
+Was stört:
+- „Stranger“ ist nicht zu verstehen. Die Bahnen werden dunkel, eine Leuchtlinie läuft in Schlaufen quer darüber. Das sieht gut aus, sagt einem Fremden ohne Ton aber nichts. Bis 2:22.7 passiert danach fast nichts mehr.
+- Die Bahnen drehen sich dann echt wie Lamellen auf die Kante. Gleichzeitig verblassen aber JULY 2026, die Gondel und die Schlaufen, und der Grundriss blendet ein (2:22.73 bis 2:23.13).
+- 2:23.13 bis 2:23.6 steht nur ein dunkles Gitter mit einzelnen Lichtern da, das man noch nicht als Haus erkennt.
+
+Stattdessen: Die Linie durch die Scheiben führen statt quer über das Papier (Zeile 406, `YL` auf Höhe der Scheiben). Sie beginnt bei einer, läuft von Maschine zu Maschine und zündet jede, die sie erreicht, die beiden Forscher weichen zurück. So liest man: Die hängen zusammen. Den Grundriss erst zeigen, wenn die Lamellen auf der Kante stehen (Zeile 449, `v`), Gondel nach unten ausfahren statt ausblenden, und das Kippen zum Hochhaus um 0,3 s vorziehen, damit auf „big“ (2:23.43) schon ein Gebäude dasteht.
+
+### Muss
+
+1. **2:01.43 bis 2:01.83 · 1.10 → 1.11:** Tuch fallen lassen, Wand und Zettel nicht einblenden, Dauer verdoppeln (Stelle 1). Zeilen 339 bis 351.
+2. **1:26.80 bis 1:26.90 · 1.02 → 1.03:** Vollflächenblende durch umklappende Ziegelreihen ersetzen (Stelle 2). Zeilen 34, 53, 55.
+3. **1:53.75 bis 1:54.45 · 1.08:** Quelle früher, größer, heller (Stelle 3). Zeile 274.
+4. **2:07.7 bis 2:09.1 · 1.11:** „first“ ganz ins Bild (Stelle 4). Zeilen 306, 312, 355.
+5. **2:14.57 → 2:14.60 · 1.12 → 1.13:** Die Wolke über dem Kopf wird in einem Bild gegen eine andere getauscht, die das ganze Bild füllt. Umriss, Licht und Drehung passen nicht zusammen, das ruckt genau auf dem Eintauchen. Die Wandwolke (Zeile 375) weiter wachsen lassen, bis sie deckt, und die Wolkenschichten erst dann zeigen: in Zeile 398 beginnt `a` bei `T13` und ist nach einem Bild voll, besser ab `T13 + .18`.
+6. **1:50.33 · 1.08:** Ein Bild lang steht oben rechts ein violettes Dreieck (x ≈ 1784 bis 1920, y 0 bis 178), während „Google says“ läuft. Nachgerechnet liegen die Kissen in diesem Moment hinter der Kamera, ihre Eckpunkte landen bei bis zu einer halben Million Pixeln. `pillow9` (Zeile 256, Aufruf Zeile 265) erst ab `phi > .4` zeichnen.
+
+### Kann
+
+- 1:32.67 bis 1:32.83 · 1.03 → 1.04: Das Blatt wendet in 6 Bildern, zu schnell für die Geste. „Paper“ endet 1:32.23, „And“ kommt 1:32.86. Die Wende auf 1:32.35 bis 1:32.95 strecken (Zeilen 83 und 99).
+- 1:18.43 bis 1:18.63 · 1.01 → 1.02: Die Ziegelreihen kommen halb durchsichtig über die Handschrift. Reihe für Reihe deckend einrasten lassen (Zeile 52). Davor springt der Kringel bei 1:18.10 in einem Bild von hell- auf dunkelblau.
+- 1:46.20 bis 1:46.35 · 1.06 → 1.07: Blasse Handschrift und A VERSION OF liegen 4 Bilder übereinander.
+- 1:54.9 bis 1:59.8 · 1.09: Der Jackensaum hat links und rechts eine spitze Ecke, die Bettseite daneben läuft in einen dunklen Keil aus (x ≈ 938 bis 1028, y 780 bis 1060). Saum abrunden, der Bettseite eine Fußlinie geben (Zeile 262, `side`).
+- 2:11 bis 2:14 · 1.12: Auf vier Fotos hat der Baum ein helles Dreiecksloch und einen Haken in der Krone. Drei `arc` ohne `moveTo` dazwischen (`lib/s1_parts.mjs`, Zeile 177).
+- 2:15.0 bis 2:16.6 · 1.13: Unter der Papierrolle steht der Schatten der Bahn als hartes Vieleck vor (y ≈ 566, Zeile 385). Die untere Bildhälfte ist so lange leer, die Rolle dürfte früher auf uns zukommen.
+- 2:40.4 bis 2:41.4 · 1.19: Der Daumen läuft unter dem Ärmel zur Bildkante statt aus dem Handgelenk zu kommen (`grab19`).
+- 2:41.80 bis 2:41.97 · 1.19: Beim Aufsteigen blenden die Trennwände ein, der Nachbartisch scheint 5 Bilder lang durch. Die Wände von Anfang an deckend zeichnen, die Kamera steigt dann über ihre Oberkante (Zeile 544, `tall`).
+- 2:43.2 bis 2:45.37 · 1.19 → 1.20: Von oben ist die Jacke über der Lehne eine orange Kapsel mit dunklem Keil, 2:45.27 bis 2:45.37 wechselt sie als Geist zur Vorderansicht. Ärmel seitlich hängen lassen, dann liest sie sich auch von oben (Zeile 549).
+- Abwechslung: 1.14, 1.15, 1.17, 1.18 und 1.19 zeigen in 22 s fünfmal viele gleiche kleine Dinge in Reihen, nur 1.16 bricht das. Am leichtesten zu ändern ist 1.15: früher zum Hochhaus kippen (Stelle 5) und die Fassade mit ihren Fenstern länger zeigen, dann ist es ein Gebäude und kein drittes Raster.
+- Handschrift: 1.01, 1.06, 1.07, 1.08, 1.10, 1.13 und 1.14 ziehen aus derselben Liste (`BIGLINES`, `lib/f123_kit.mjs`, Zeile 503), „try again with less“ liest man mehrfach. Für 1.13 und 1.14 eigene Zeilen.
+
+### Bleibt so
+
+- **1.02:** Haus aus Codezeilen, der Wächter mit der Laterne geht an der Tür vorbei, die Tür schließt sich auf „nobody“.
+- **1.04 → 1.05:** Der Punkt hinter THAT rollt als Maschine davon, die Schreiblinie wird das Kabel. Leuchtschrift platzt, REPUTATION geht an.
+- **1.06:** Die Scheibe versteckt sich auf „like“. Der charmanteste Moment des Teils, ganz ohne Gesicht.
+- **1.07 → 1.08 → 1.09 → 1.10:** Flug ins Glas, das Feld wird Bettdecke, VERY RARE sinkt hinter die Kissen, die Worte fliegen ins Telefon. Beste Strecke.
+- **1.12:** Vierzig Fotos gehen an, die Wolke bleibt leer.
+- **1.13 → 1.14:** Die Bahn streckt sich zum Banner, JULY steht auf dem Wort.
+- **1.15 → 1.16 → 1.17 → 1.18:** Eine Scheibe bleibt, das A hebt sie hoch, sie springt vom T in die Menge, aus den Punkten wachsen Bänke.
+- **1.20:** Oranger Mantel, leerer Stuhl, YOU-Schild. Starkes letztes Bild vor der Pause.
+
+### Satz für Satz
+
+| Zeile | Note | Ohne Ton verständlich? |
+|---|---|---|
+| 1.01 | 8,5 | ja, GOOGLE, IN TRAINING, der Kringel als Einfall |
+| 1.02 | 9 | ja, geheime Tür, der Wächter sieht sie nicht |
+| 1.03 | 8,5 | ja, Zitat im Fachartikel; Übergang hinein ist eine Blende |
+| 1.04 | 9 | ja, Großbuchstaben drücken sich ins Papier |
+| 1.05 | 9 | ja, SNEAKY PLAN platzt, REPUTATION leuchtet |
+| 1.06 | 9 | ja |
+| 1.07 | 8,5 | ja, GEMINI in deiner Hand |
+| 1.08 | 7,5 | ja, eine von tausend Zeilen; Quelle geht unter |
+| 1.09 | 8,5 | ja, Hand am Rücken, MY BACK HURTS |
+| 1.10 | 8,5 | ja, vorn die Antwort, dahinter verhängt |
+| 1.11 | 7,5 | ja; erstes Wort abgeschnitten, Übergang hinein zerfällt |
+| 1.12 | 9 | ja |
+| 1.13 | 8 | ja; anfangs viel leere Fläche |
+| 1.14 | 8 | bis „researchers“ ja, „stranger“ nicht |
+| 1.15 | 7,5 | ab 2:24.2 ja, davor nur ein Gitter |
+| 1.16 | 9 | ja, AGENT, eine läuft allein los |
+| 1.17 | 8,5 | ja, ABOUT 1,200 |
+| 1.18 | 8,5 | ja, Prüfung, GRADED BY PROGRAM |
+| 1.19 | 8,5 | ja, die Lücke, für die kein Teil passt |
+| 1.20 | 9 | ja, der Platz ist deiner |
+
+Akzente gegen `timing.json`: Die geprüften Wörter sitzen auf 2 bis 3 Bilder genau. Zitate und Beschriftungen stimmen mit `shots.md` überein. Keine Gesichtszüge, kein Rot, keine Logos, Orange nur bei „du“.
+
+### Messung
+
+Nicht abgeschlossen.
