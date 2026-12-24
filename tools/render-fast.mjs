@@ -4,11 +4,13 @@
 // It seeks the composition's GSAP root timeline frame by frame (which calls the scene's render(t)),
 // screenshots the page (WebGL + grain + DOM overlays in one image) and pipes JPEGs into ffmpeg.
 // Usage: node tools/render-fast.mjs --dir stil/tests/b3-fast --out out.mp4 [--from 0] [--to 450] [--fps 30]
+// Folders under films/ only render with proof that the code was written by the required model (tools/modell_sperre.py); smaller previews (--width below 1920, or --vorschau) stay free.
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { modellSperre } from "./modell_sperre.mjs";
 
 const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const dir = path.resolve(arg("dir", "."));
@@ -18,6 +20,7 @@ const comp = arg("comp", "main");
 const quality = Number(arg("quality", 95));
 const W = Number(arg("width", 1920)), H = Number(arg("height", 1080));
 const browserPath = arg("chrome", process.env.CHROME_PATH);
+modellSperre(path.join(dir, "index.html"), { vorschau: W < 1920 || process.argv.includes("--vorschau") });
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".wav": "audio/wav" };

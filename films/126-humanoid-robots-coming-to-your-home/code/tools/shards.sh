@@ -7,6 +7,8 @@ CODE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$1"; FROM="${2:-0}"; TO="${3:-}"
 WORK="${WORK:-/home/user/f126/bau/shards}"; SHARD=${SHARD:-450}; JOBS=${JOBS:-4}
 mkdir -p "$WORK"; cd "$CODE"
+# Full-size render: check once up front, so that the message is not buried in the shard logs. Previews (RARGS with --scale or --vorschau) stay free.
+case " ${RARGS:-} " in *" --scale "*|*" --vorschau "*) ;; *) python3 "$CODE/../../../tools/modell_sperre.py" --film "$CODE/.." --schritt render --einstieg "${FILM:-film.mjs}" ;; esac
 if [ -z "$TO" ]; then TO=$(node --input-type=module -e "const {build}=await import('./film.mjs');console.log((await build()).duration)" 2>/dev/null | tail -1); fi
 F0=$(python3 -c "print(round($FROM*30))"); F1=$(python3 -c "print(round($TO*30))")
 [ "${REUSE:-0}" = 1 ] || rm -f -- "${WORK:?}"/s*.mp4
