@@ -10,7 +10,7 @@
   "speaker": "Alex Zhavoronkov",
   "role": "founder and CEO, Insilico Medicine",
   "year": "2026",
-  "src": "The BioCentury Show, episode 127, 18.12.2026",
+  "src": "The BioCentury Show, episode 127, 18 Dec 2026",
   "transcript": "I can actually predict your age by, you know, photo better than I can predict it by just looking at you.",
   "cues": [
    "I can actually predict your age",
@@ -66,9 +66,9 @@
   "out": null,
   "len": null,
   "speaker": "Harvard Medical School",
-  "role": "explainer video on the Cell study (ICE mice), narrator not named on screen",
+  "role": "explainer video",
   "year": "2023",
-  "src": "Harvard Medical School, explainer video, 12.1.2023",
+  "src": "Harvard Medical School, 12 Jan 2023",
   "transcript": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
   "cues": [
    "We used to think that aging",
@@ -94,7 +94,7 @@
   ],
   "topic": "chapter 3: the drift runs both ways; the DNA is intact, the cell lost its place",
   "source": "PYjPqq8P70s 4:06.0-4:21.0",
-  "tc_note": "Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only). 24.12.2026: PICTURE in-point 0.40 s later (pic_in): the source cuts from the mouse B-roll to the speaker at file 0.334 s; the sound still starts on 'We used to think' (moving the sound in-point would cut 'We used'), the picture holds the first speaker frame (0.40 s) for the first 0.40 s of the slot, under the portal in, then runs in sync. Picture source for the frames: clips/C4-bild.mp4 (C4.mkv from 5.95 s, video only, frame-exact with C4.mp4, runs 1.2 s past the out-point for the pull-out).",
+  "tc_note": "Speaker not named on screen; the video explains the Cell study (ICE mice). Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only). 24.12.2026: PICTURE in-point 0.40 s later (pic_in): the source cuts from the mouse B-roll to the speaker at file 0.334 s; the sound still starts on 'We used to think' (moving the sound in-point would cut 'We used'), the picture holds the first speaker frame (0.40 s) for the first 0.40 s of the slot, under the portal in, then runs in sync. Picture source for the frames: clips/C4-bild.mp4 (C4.mkv from 5.95 s, video only, frame-exact with C4.mp4, runs 1.2 s past the out-point for the pull-out).",
   "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
   "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
   "lt_name": "HARVARD MEDICAL SCHOOL · 2023",
@@ -115,7 +115,7 @@
   "speaker": "Shinya Yamanaka",
   "role": "Nobel laureate 2012, Kyoto University",
   "year": "2017",
-  "src": "Nobel Prize channel (NobelPrizeII), 30.10.2017",
+  "src": "Nobel Prize channel, 30 Oct 2017",
   "transcript": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's a true story.",
   "cues": [
    "After 10 years,",
@@ -156,7 +156,7 @@
   "speaker": "Alex Zhavoronkov",
   "role": "founder and CEO, Insilico Medicine",
   "year": "2026",
-  "src": "The BioCentury Show, episode 127, 18.12.2026",
+  "src": "The BioCentury Show, episode 127, 18 Dec 2026",
   "transcript": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual.",
   "cues": [
    "There is no drug",
@@ -221,7 +221,7 @@
   "speaker": "Matt Kaeberlein",
   "role": "aging researcher, CEO of Optispan",
   "year": "2025",
-  "src": "Optispan channel, 11.3.2025",
+  "src": "Optispan channel, 11 Mar 2025",
   "transcript": "At the time, I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
   "cues": [
    "At the time, I was 53 years old,",
