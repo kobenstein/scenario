@@ -119,7 +119,7 @@ export function postCard(ctx, t, o) {
 export function stamp(ctx, s, x, y, u, o = {}) {
   if (u <= 0 || (o.off ?? 0) >= .98) return; const size = o.size ?? 54, col = o.col || PAPER.mark, off = clamp(o.off ?? 0), k = 1 + (1 - expoOut(clamp(u * 1.6))) * 1.4, w = capsW(s, size, .18) + size * .9;
   ctx.save(); ctx.globalAlpha *= clamp(u * 4) * (1 - off); ctx.translate(x, y + expoIn(off) * 260); ctx.rotate((o.rot ?? -.1) + off * .5); ctx.scale(k, k);
-  ctx.strokeStyle = col; ctx.lineWidth = size * .09; ctx.shadowColor = rgba(col, .6); ctx.shadowBlur = 14; ctx.beginPath(); ctx.roundRect(-w / 2, -size * .78, w, size * 1.36, size * .16); ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = col; ctx.lineWidth = size * .09; ctx.shadowColor = rgba(col, (.6) * ctx.globalAlpha); ctx.shadowBlur = 14; ctx.beginPath(); ctx.roundRect(-w / 2, -size * .78, w, size * 1.36, size * .16); ctx.stroke(); ctx.shadowBlur = 0;
   T(ctx, s, 0, size * .28, { size, weight: 600, col, align: 'center', spacing: .18 }); ctx.restore();
 }
 // nameCard(): NAME (serif) + ROLE · DATE (caps) with a gold rule on the left; u rises. For every person named in the script.
@@ -200,7 +200,7 @@ export function iris(ctx, u, [cx, cy, r0], drawA, drawB, o = {}) {
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.fillStyle = P.night0; ctx.fillRect(0, 0, W, H); inFrame(ctx, { k, e: bx - W / 2 * k, f: by - H / 2 * k }, drawB);
   if (fl) { const la = 1 - smooth(span(u, .1, .42)); if (la > .002 && r > .5) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, rgba(c0, la)); g.addColorStop(1, rgba(c1, .85 * la)); ctx.fillStyle = g; ctx.fillRect(cx - r - 2, cy - r - 2, 2 * r + 4, 2 * r + 4); } }
   ctx.restore();
-  if (o.rim !== false && e < .98 && r > .5) { ctx.save(); ctx.strokeStyle = rgba(o.rim || '#fff2c4', .9 * (1 - e)); ctx.lineWidth = 4; ctx.shadowColor = rgba('#f2b632', .9); ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }
+  if (o.rim !== false && e < .98 && r > .5) { ctx.save(); ctx.strokeStyle = rgba(o.rim || '#fff2c4', .9 * (1 - e)); ctx.lineWidth = 4; ctx.shadowColor = rgba('#f2b632', (.9) * ctx.globalAlpha); ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }
   if (fl) {   // a soft halo of the same light round the disc while it is small
     const fa = smooth(span(u, 0, .1)) * (1 - smooth(span(u, .15, .5))), rr = r * 1.4 + 80;
     if (fa > .002) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(cx, cy, r * .8, cx, cy, rr); g.addColorStop(0, rgba(c1, .5 * fa)); g.addColorStop(1, rgba(c1, 0)); ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); ctx.restore(); }

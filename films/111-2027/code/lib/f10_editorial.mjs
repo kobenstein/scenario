@@ -62,9 +62,9 @@ export function stars(ctx, seed, n, t, box = [0, 0, W, H * .7], a = 1) {
   const key = seed + ':' + n;
   if (!STARS.has(key)) { const r = prng(seed), s = []; for (let i = 0; i < n; i++) { const big = r() < .06; s.push([r(), r(), big ? 2 + r() * 1.1 : .9 + r() * .8, r() * 6.3, .4 + r() * 1.2]); } STARS.set(key, s); }
   const [x0, y0, bw, bh] = box;
-  ctx.save(); ctx.fillStyle = P.cream;
+  ctx.save(); ctx.fillStyle = P.cream; const ga = ctx.globalAlpha;   // film 111 P1 fix: multiply the inherited alpha (§13.15)
   for (const [u, v, s, ph, f] of STARS.get(key)) {
-    ctx.globalAlpha = a * (.6 + .4 * Math.sin(t * f + ph)) * (s > 1.5 ? 1 : .85);
+    ctx.globalAlpha = ga * a * (.6 + .4 * Math.sin(t * f + ph)) * (s > 1.5 ? 1 : .85);
     ctx.beginPath(); ctx.arc(x0 + u * bw, y0 + v * bh, s, 0, 6.29); ctx.fill();
   }
   ctx.restore();
@@ -88,11 +88,11 @@ export function dust(ctx, seed, n, cx, cy, rx, ry, t, a = 1, col = P.halo2, rot 
   const key = seed + ':' + n;
   if (!DUST.has(key)) { const r = prng(seed), s = []; for (let i = 0; i < n; i++) s.push([gauss(r), gauss(r), r() < .8 ? 1.4 + r() * .9 : 2.2 + r() * 1.3, r() * 6.3, .3 + r()]); DUST.set(key, s); }
   const c = Math.cos(rot), s = Math.sin(rot), m = ctx.getTransform(), zs = Math.pow(Math.hypot(m.a, m.b), .8);   // specks stay specks when the camera flies in
-  ctx.save(); ctx.fillStyle = col;
+  ctx.save(); ctx.fillStyle = col; const ga = ctx.globalAlpha;   // film 111 P1 fix: multiply the inherited alpha (§13.15)
   for (const [u, v, sz, ph, f] of DUST.get(key)) {
     const k = Math.min(1, 1.8 * Math.exp(-(u * u + v * v) / 1.7)); if (k < .03) continue;
     const du = u * rx + Math.sin(t * f * .4 + ph) * 3, dv = v * ry + Math.cos(t * f * .3 + ph) * 3 - t * f * 2 % 40 * 0;
-    ctx.globalAlpha = a * k * (.55 + .45 * Math.sin(t * f * 1.3 + ph));
+    ctx.globalAlpha = ga * a * k * (.55 + .45 * Math.sin(t * f * 1.3 + ph));
     ctx.fillRect(cx + du * c - dv * s, cy + du * s + dv * c, sz / zs, sz / zs);
   }
   ctx.restore();
@@ -556,7 +556,7 @@ export function glowText(ctx, s, x, y, o = {}) {
   const size = o.size ?? TYPE.label, font = o.serif ? `${size}px "Instrument Serif", Inter` : `${o.weight ?? 600} ${size}px Inter`;
   ctx.save(); ctx.font = font; ctx.textAlign = o.align ?? 'left'; ctx.textBaseline = o.base ?? 'alphabetic'; ctx.globalAlpha *= o.a ?? 1;   // film 16: multiplies (a caller's fade also fades its text and glow)
   if (o.spacing) ctx.letterSpacing = `${o.spacing}em`;
-  if (o.glow !== false) { ctx.shadowColor = rgba(P.halo0, .8); ctx.shadowBlur = size * .45; }
+  if (o.glow !== false) { ctx.shadowColor = rgba(P.halo0, (.8) * ctx.globalAlpha); ctx.shadowBlur = size * .45; }
   ctx.fillStyle = o.col ?? P.cream; ctx.fillText(s, x, y); ctx.shadowBlur = 0; ctx.fillText(s, x, y); ctx.restore();
 }
 

@@ -30,10 +30,10 @@ export function night(ctx, t, o = {}) {
 const FLAKES = (() => { const r = prng(1117), out = []; for (let i = 0; i < 140; i++) out.push([r(), r(), .6 + r() * 1.8, .25 + r() * .6, r() * 6.28]); return out; })();
 // slow cream snow, never stops (ambient secondary motion; subordinate: alpha <= .35)
 export function snow(ctx, t, o = {}) {
-  const a = (o.a ?? 1) * .32; if (a <= 0) return; ctx.save(); ctx.fillStyle = P.cream;
+  const a = (o.a ?? 1) * .32; if (a <= 0) return; ctx.save(); ctx.fillStyle = P.cream; const ga = ctx.globalAlpha;   // P1 fix: multiply the inherited alpha (§13.15)
   for (const [x, y, s, v, ph] of FLAKES) {
     const yy = ((y * (H + 80) + t * 26 * v) % (H + 80)) - 40, xx = ((x * W + Math.sin(t * .4 * v + ph) * 26 + t * 6) % W + W) % W;
-    ctx.globalAlpha = 1; ctx.globalAlpha *= a * (.4 + .6 * v); ctx.beginPath(); ctx.arc(xx, yy, s, 0, 7); ctx.fill();
+    ctx.globalAlpha = ga * a * (.4 + .6 * v); ctx.beginPath(); ctx.arc(xx, yy, s, 0, 7); ctx.fill();
   }
   ctx.restore();
 }
@@ -51,7 +51,7 @@ export function label(ctx, s, x, y, u, o = {}) { caps(ctx, s, x, y, u, { size: o
 // strike(): a gold line drawn through a word/area (u 0..1) — the film's "not" gesture
 export function strike(ctx, x0, y, x1, u, o = {}) {
   if (u <= 0) return; const e = expoOut(u); ctx.save(); ctx.strokeStyle = o.col ?? GOLD.mark; ctx.lineWidth = o.w ?? 5; ctx.lineCap = 'round';
-  ctx.shadowColor = rgba(GOLD.mark, .6); ctx.shadowBlur = 10; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, x1, e), y + (o.tilt ?? -6) * e); ctx.stroke(); ctx.restore();
+  ctx.shadowColor = rgba(GOLD.mark, (.6) * ctx.globalAlpha); ctx.shadowBlur = 10; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, x1, e), y + (o.tilt ?? -6) * e); ctx.stroke(); ctx.restore();
 }
 
 // ---------------------------------------------------------------- KALENDERBLATT: your paper wall calendar 2027 (anchors only)
@@ -82,6 +82,7 @@ export function pencil(ctx, x, y, w, h, u, seed = 1) {
   for (let l = 0; l < n; l++) { const k = clamp(u * n - l); if (k <= 0) break; ctx.beginPath(); const yy = y + l * h / n; for (let i = 0; i <= 40 * k; i++) { const xx = x + (i / 40) * w * (l === n - 1 ? .6 : 1); ctx.lineTo(xx, yy + Math.sin(i * 1.7 + r() * 2) * h * .06); } ctx.stroke(); }
   ctx.restore();
 }
+const FLIP_P = Math.log(Math.acos(1 / 3) / Math.PI) / Math.log(.5);   // f^P maps .5 to acos(1/3)/π, so the eased angle is π/2 at f = .5
 export function wallCalendar(ctx, x, y, t, o = {}) {
   const a = o.a ?? 1; if (a <= 0) return; const w = o.w ?? 520, h = w * 1.25, px = x - w / 2, py = y + 30, m = o.page ?? 0;
   ctx.save(); ctx.globalAlpha *= a;
@@ -95,7 +96,8 @@ export function wallCalendar(ctx, x, y, t, o = {}) {
   pageFace(ctx, px, py, w, h, Math.min(11, m + ((o.flip ?? 0) >= .5 ? 1 : 0)), t, (o.flip ?? 0) >= .5 ? { marks: o.nextMarks } : o);
   const f = o.flip ?? 0;
   if (f > 0 && f < 1) {   // the turning page: foreshortened up over the spiral (cosine), its back cream-grey
-    const k = Math.cos(Math.PI * quartIO(f)), hh = h * Math.abs(k);
+    // P3 fix: the page turns on over the top and folds away against the wall (it used to stand full height above the spiral at f → 1 and vanish in one frame)
+    const th = 1.5 * Math.PI * (1 - Math.cos(Math.PI * f ** FLIP_P)) / 2, k = Math.cos(th), hh = h * Math.abs(k);   // one smooth ease over 0 … 3π/2, edge-on (π/2) exactly at f = .5 where the face below switches
     ctx.save(); if (k > 0) { ctx.beginPath(); ctx.rect(px, py, w, hh); ctx.clip(); pageFace(ctx, px, py, w, h, m, t, o); }
     else { ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .5); ctx.fillRect(px, py - hh, w, hh); }
     ctx.restore(); ctx.fillStyle = rgba(P.night0, .25 * Math.sin(Math.PI * f)); ctx.fillRect(px, py, w, h * .2);
@@ -115,7 +117,7 @@ export function lightCalendar(ctx, x, y, t, o = {}) {
   for (let i = 5; i >= 0; i--) { const yy = y + i * 4; ctx.fillStyle = rgba(CYAN.body, .025 + .01 * (5 - i)); ctx.fillRect(x - w / 2 + i * 2, yy - h / 2, w, h); }
   ctx.strokeStyle = rgba(CYAN.core, .55 + .15 * Math.sin(t * 2.1)); ctx.lineWidth = 2; ctx.strokeRect(x - w / 2, y - h / 2, w, h);
   for (let r = 0; r < 4; r++) { ctx.fillStyle = rgba(CYAN.core, .18); ctx.fillRect(x - w * .38, y - h * .25 + r * h * .16, w * .76 * (.5 + .5 * ((r * 37 + n * 13) % 7) / 7), 3); }
-  if (u > 0) { const lift = expoOut(u); ctx.save(); ctx.translate(x, y - h / 2); ctx.transform(1, 0, -.4 * lift, 1 - lift * .9, 0, -lift * h * .25); ctx.globalAlpha *= 1 - u;
+  if (u > 0) { const lift = expoOut(u); ctx.save(); ctx.translate(x, y - h / 2); ctx.transform(1, 0, -.4 * lift, 1 - lift * .9, 0, -lift * h * .25); ctx.globalAlpha *= (1 - u) * Math.min(1, u / .12);   // P1 fix: the lifting sheet fades in over its first 12 % (was a one-frame pop)
     ctx.fillStyle = rgba(CYAN.core, .35); ctx.fillRect(-w / 2, 0, w, h); ctx.restore(); }
   ctx.restore();
   if (o.count) T(ctx, String(Math.min(o.count, n + (u > .5 ? 1 : 0))), x, y + h / 2 + 70, { size: 54, serif: true, col: CYAN.core, align: 'center', a });
@@ -136,7 +138,7 @@ export function monthStrip(ctx, t, o = {}) {
     if (k > 0) { ctx.fillStyle = rgba(GOLD.mark, .9 * k); ctx.fillRect(cx - step * .38, y + 20, step * .76, 4); }
     T(ctx, 'JFMAMJJASOND'[i], cx, y + 8, { size: 22, weight: 600, col: mixHex(INK.sub, GOLD.core, k), align: 'center' });
   }
-  if (o.circle != null && (o.circleU ?? 0) > 0) { const cx = x0 + step * (o.circle + .5), e = expoOut(o.circleU); ctx.strokeStyle = GOLD.mark; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, y, step * .5, 26, -.15, -1.6, -1.6 + 6.5 * e); ctx.stroke(); }
+  if (o.circle != null && (o.circleU ?? 0) > 0) { const cx = x0 + step * (o.circle + .5), e = expoOut(o.circleU); ctx.strokeStyle = GOLD.mark; ctx.lineWidth = 3; const sw = 6.5 * e; ctx.beginPath(); ctx.ellipse(cx, y, step * .5, 26, -.15, -1.6, -1.6 + Math.min(sw, 5.9)); if (sw > 5.9) ctx.ellipse(cx, y, step * .5, 26, -.15, 4.3, -1.6 + sw); ctx.stroke(); }   // two segments: a sweep > 2π draws nothing in @napi-rs/canvas
   ctx.restore();
 }
 
