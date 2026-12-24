@@ -74,29 +74,30 @@ export function spline(points, count = 24) {
   });
 }
 
+const BEND = 0.2; // radians between two points on the outside of a bend, at most
 /** Outline of a tapered, bent limb with round ends: arm, leg, tail, rope with a body. radii are spread evenly along the curve. */
-export function limb(points, radii, count = 18) {
-  const curve = spline(points, count);
-  const radiusAt = (i) => {
-    const position = (i / count) * (radii.length - 1);
+export function limb(points, radii, count = 56) {
+  const centres = spline(points, count).map(([x, y], i, { length }) => {
+    const position = (i / (length - 1)) * (radii.length - 1);
     const k = Math.min(radii.length - 2, Math.floor(position));
-    return mix(radii[k], radii[k + 1], s2(position - k));
-  };
-  const left = [];
-  const right = [];
-  curve.forEach(([x, y], i) => {
-    const [ax, ay] = curve[Math.max(0, i - 1)];
-    const [bx, by] = curve[Math.min(count, i + 1)];
-    const reach = radiusAt(i) / (Math.hypot(bx - ax, by - ay) || 1);
-    left.push([x - (by - ay) * reach, y + (bx - ax) * reach]);
-    right.unshift([x + (by - ay) * reach, y - (bx - ax) * reach]);
+    return { x, y, radius: mix(radii[k], radii[k + 1], s2(position - k)) };
   });
-  const cap = ([startX, startY], [x, y]) => {
-    const angle = Math.atan2(startY - y, startX - x);
-    const radius = Math.hypot(startX - x, startY - y);
-    return [1, 2, 3, 4].map((i) => [x + Math.cos(angle - (Math.PI * i) / 5) * radius, y + Math.sin(angle - (Math.PI * i) / 5) * radius]);
-  };
-  return [...left, ...cap(left[count], curve[count]), ...right, ...cap(right[count], curve[0])];
+  // Walk along the limb and back again with one hand on its edge: both ends are a turn by half a circle
+  const walk = [...centres, ...centres.slice(1, -1).reverse()];
+  const outline = walk.flatMap((centre, i) => {
+    const [before, after] = [walk.at(i - 1), walk[(i + 1) % walk.length]];
+    const direction = Math.atan2(centre.y - before.y, centre.x - before.x);
+    const change = Math.atan2(after.y - centre.y, after.x - centre.x) - direction;
+    const wrapped = Math.atan2(Math.sin(change), Math.cos(change));
+    const turn = wrapped < 0.01 - Math.PI ? wrapped + 2 * Math.PI : wrapped;
+    const parts = Math.max(1, Math.ceil(turn / BEND));
+    return Array.from({ length: parts + 1 }, (_, part) => {
+      const angle = direction + (turn * part) / parts - Math.PI / 2;
+      return [centre.x + Math.cos(angle) * centre.radius, centre.y + Math.sin(angle) * centre.radius];
+    });
+  });
+  // On the inside of a bend the edge would cross itself and leave a hole, so what lies inside the limb goes
+  return outline.filter(([px, py]) => !centres.some(({ x, y, radius }) => (px - x) ** 2 + (py - y) ** 2 < (0.99 * radius) ** 2));
 }
 
 // ── one outline into another ──
