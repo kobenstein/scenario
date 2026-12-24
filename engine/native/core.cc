@@ -13,7 +13,7 @@
 
 // ---------------------------------------------------------------------------------------------------------------- state
 struct Cam { float R[9], C[3], f, cx, cy, nearz; };                                  // rows: right, up, forward
-struct Mesh { std::vector<float> v; std::vector<uint32_t> i; };                       // v: x y z nx ny nz u v
+struct Mesh { std::vector<float> v; std::vector<uint32_t> i; float c[3], r; };           // v: x y z nx ny nz u v; bounding ball
 struct Mat {                                                                          // 64 floats, see index.mjs MAT for the order
   float dark[3], mid[3], lit[3], hot[3], emi[3], trans;                               // 0..15
   float amb0, amb1, side, key, wrap, stip, stipA, haze;                               // 16..23
@@ -21,7 +21,7 @@ struct Mat {                                                                    
   float tex, texMode, blend, alpha, pattern, pp[8], id;                               // 32..45  (tex -1 = none)
   float ptK, shade, aoY, aoK, grainS, pad[13];
 };
-struct Item { int mesh, mat, flags, layer; float M[12]; uint32_t i0, i1; };           // mesh -1 = dynamic arena range
+struct Item { int mesh, mat, flags, layer; float M[12]; uint32_t i0, i1; float wc[3], wr, dist; };           // mesh -1 = dynamic arena range
 enum { FL_SHADOW = 1, FL_MIRROR = 2, FL_MAIN = 4, FL_LINE = 8, FL_DOT = 16 };
 struct Light { float p[3], c[3], r, i; };
 struct Tex { int w, h, ch, lv; std::vector<std::vector<float>> m; std::vector<int> mw, mh; };
@@ -136,7 +136,7 @@ INL v3 shade(const Mat &m, Sf &s, vf &alpha) {
   if (m.pattern > 0) filmPattern((int)m.pattern, m, s, amb, key, emi, a);
   vf A = spray(amb, s.g1, F(m.stipA)), K = spray(key, s.g2, F(m.stip)), Hh = spray(key - 1.f, s.g1, F(m.stip * .7f));
   v3 base = mix(V3(m.dark), V3(m.mid), A); v3 c = mix(base, V3(m.lit), K); c = mix(c, V3(m.hot), Hh);
-  for (auto &L : lights) { v3 d = V3(L.p) - s.p; vf d2 = dot(d, d); vf i = L.i / (1.f + d2 * (1.f / (L.r * L.r))) * smooth(F(9.f * L.r * L.r), F(2.f * L.r * L.r), d2); vf nl = sat((dot(n, d) * rsqrt(vmax(d2, F(1e-6f))) + .25f) * .8f); vf q = i * nl * m.ptK; q = spray(sat(q), s.g2, F(m.stip * .8f)) + vmax(q - 1.f, F(0)); c = c + (V3(L.c) * (V3(m.mid) * 1.6f + V3(m.lit) * .25f + V3(.02f, .02f, .02f))) * q; }
+  for (auto &L : lights) { v3 d = V3(L.p) - s.p; vf d2 = dot(d, d); vf i = L.i / (1.f + d2 * (1.f / (L.r * L.r))) * smooth(F(9.f * L.r * L.r), F(2.f * L.r * L.r), d2); vf nl = sat((dot(n, d) * rsqrt(vmax(d2, F(1e-6f))) + .25f) * .8f); vf q = i * nl * m.ptK; q = spray(sat(q), s.g2, F(m.stip * .8f)) + vmax(q - 1.f, F(0)); c = c + (V3(L.c) * (V3(m.mid) * .9f + V3(m.lit) * .10f + V3(.09f, .09f, .09f))) * q; }
   c = c + emi;
   if (m.haze > 0) { vf hz = (1.f - vexp(-dist * E[E_HAZED])) * m.haze; c = mix(c, hazeOf(V * -1.f), sat(hz)); }
   alpha = a; return c;
@@ -176,14 +176,20 @@ static void tri(const Tgt &T, const Mat &m, const Vt *v0, const Vt *v1, const Vt
 }
 struct Cv { float c[3], n[3], p[3], u, v; };                                          // camera space, world normal and position
 INL Vt proj(const Cam &c, const Cv &q) { Vt r; float iw = 1 / q.c[2]; r.iw = iw; r.x = c.cx + c.f * q.c[0] * iw; r.y = c.cy - c.f * q.c[1] * iw; for (int k = 0; k < 3; k++) { r.a[k] = q.n[k] * iw; r.a[3 + k] = q.p[k] * iw; } r.a[6] = q.u * iw; r.a[7] = q.v * iw; return r; }
-static std::vector<Cv> cvb; static std::vector<Vt> vtb; static std::vector<uint8_t> okb;
+static void ball(const float *v, size_t n, float *c, float &r) { float lo[3] = {1e9f, 1e9f, 1e9f}, hi[3] = {-1e9f, -1e9f, -1e9f}; for (size_t k = 0; k < n; k++) for (int a = 0; a < 3; a++) { float x = v[8 * k + a]; lo[a] = std::min(lo[a], x); hi[a] = std::max(hi[a], x); } float q = 0; for (int a = 0; a < 3; a++) { c[a] = (lo[a] + hi[a]) * .5f; q += (hi[a] - lo[a]) * (hi[a] - lo[a]); } r = .5f * sqrtf(q); }
+// is the ball (centre c in world space, radius r) inside the picture of the camera?
+static bool inView(const Tgt &T, const float *c, float r, bool mirror) { const Cam &k = *T.c; float d[3] = {c[0] - k.C[0], (mirror ? -c[1] : c[1]) - k.C[1], c[2] - k.C[2]}, p[3]; for (int a = 0; a < 3; a++) p[a] = k.R[3 * a] * d[0] + k.R[3 * a + 1] * d[1] + k.R[3 * a + 2] * d[2]; if (p[2] + r < k.nearz) return false;
+  auto side = [&](float a, float b) { return (a * k.f + b * p[2]) / sqrtf(k.f * k.f + b * b) > -r; }; return side(p[0], k.cx) && side(-p[0], T.w - k.cx) && side(-p[1], k.cy) && side(p[1], T.h - k.cy); }
+static std::vector<Cv> cvb; static std::vector<Vt> vtb; static std::vector<uint8_t> okb, bkb;
 template <int MODE>
 static void drawItem(const Tgt &T, const Item &it) {
   const Mat &m = mats[it.mat]; const Cam &c = *T.c; const float *V; const uint32_t *I; size_t n, v0 = 0, v1;
   if (it.mesh >= 0) { V = meshes[it.mesh].v.data(); I = meshes[it.mesh].i.data(); n = meshes[it.mesh].i.size(); v1 = meshes[it.mesh].v.size() / 8; }
   else { V = arenaV; I = arenaI + it.i0; n = it.i1 - it.i0; v0 = ~0u; v1 = 0; for (size_t k = 0; k < n; k++) { v0 = std::min<size_t>(v0, I[k]); v1 = std::max<size_t>(v1, I[k] + 1); } }
-  if (!n) return; if (cvb.size() < v1 - v0) { cvb.resize(v1 - v0 + 1024); vtb.resize(v1 - v0 + 1024); okb.resize(v1 - v0 + 1024); }
+  if (!n) return; if (cvb.size() < v1 - v0) { cvb.resize(v1 - v0 + 1024); vtb.resize(v1 - v0 + 1024); okb.resize(v1 - v0 + 1024); bkb.resize(v1 - v0 + 1024); }
   const float *M = it.M; float my = MODE == 1 ? -1.f : 1.f;
+  if (MODE == 2) { const float *c = it.wc; float q[3] = {c[0] - SO[0], c[1] - SO[1], c[2] - SO[2]}, x = (q[0] * SU[0] + q[1] * SU[1] + q[2] * SU[2]) * SS + SHN * .5f, y = (q[0] * SV[0] + q[1] * SV[1] + q[2] * SV[2]) * SS + SHN * .5f, r = it.wr * SS; if (x < -r || y < -r || x > SHN + r || y > SHN + r) return; } else if (!inView(T, it.wc, it.wr, MODE == 1)) return;
+  const bool solid = MODE != 2 && m.twoSided < .5f && m.blend <= 0;                      // closed bodies: faces that look away are never seen
   if (MODE == 2) {
     for (size_t k = v0; k < v1; k++) { const float *q = V + 8 * k; float p[3]; for (int a = 0; a < 3; a++) p[a] = M[4 * a] * q[0] + M[4 * a + 1] * q[1] + M[4 * a + 2] * q[2] + M[4 * a + 3] - SO[a]; Vt &r = vtb[k - v0]; r.x = (p[0] * SU[0] + p[1] * SU[1] + p[2] * SU[2]) * SS + SHN * .5f; r.y = (p[0] * SV[0] + p[1] * SV[1] + p[2] * SV[2]) * SS + SHN * .5f; r.iw = p[0] * sunD[0] + p[1] * sunD[1] + p[2] * sunD[2]; }
     for (size_t k = 0; k < n; k += 3) tri<2>(T, m, &vtb[I[k] - v0], &vtb[I[k + 1] - v0], &vtb[I[k + 2] - v0], 0); return; }
@@ -191,9 +197,10 @@ static void drawItem(const Tgt &T, const Item &it) {
   for (size_t k = v0; k < v1; k++) { const float *q = V + 8 * k; Cv &r = cvb[k - v0];
     for (int a = 0; a < 3; a++) { r.p[a] = M[4 * a] * q[0] + M[4 * a + 1] * q[1] + M[4 * a + 2] * q[2] + M[4 * a + 3]; r.n[a] = M[4 * a] * q[3] + M[4 * a + 1] * q[4] + M[4 * a + 2] * q[5]; }
     float d[3] = {r.p[0] - c.C[0], my * r.p[1] - c.C[1], r.p[2] - c.C[2]}; for (int a = 0; a < 3; a++) r.c[a] = c.R[3 * a] * d[0] + c.R[3 * a + 1] * d[1] + c.R[3 * a + 2] * d[2]; r.u = q[6]; r.v = q[7];
+    if (solid) { float e[3] = {c.C[0] - r.p[0], (MODE == 1 ? -c.C[1] : c.C[1]) - r.p[1], c.C[2] - r.p[2]}; bkb[k - v0] = r.n[0] * e[0] + r.n[1] * e[1] + r.n[2] * e[2] < -.02f * (fabsf(e[0]) + fabsf(e[1]) + fabsf(e[2])); }
     bool ok = r.c[2] > c.nearz; okb[k - v0] = ok; if (ok) { vtb[k - v0] = proj(c, r); none = false; } else allok = false; }
   if (none) return; float lod = 0; if (m.tex >= 0) { const Tex &X = texs[(int)m.tex]; for (size_t k = 0; k < n; k += 3) { const Cv *a = &cvb[I[k] - v0], *b = &cvb[I[k + 1] - v0], *d = &cvb[I[k + 2] - v0]; if (!(okb[I[k] - v0] && okb[I[k + 1] - v0] && okb[I[k + 2] - v0])) continue; const Vt *p = &vtb[I[k] - v0], *q = &vtb[I[k + 1] - v0], *s = &vtb[I[k + 2] - v0]; float pa = fabsf((q->x - p->x) * (s->y - p->y) - (s->x - p->x) * (q->y - p->y)), ta = fabsf((b->u - a->u) * (d->v - a->v) - (d->u - a->u) * (b->v - a->v)) * X.w * X.h; if (pa > 1e-3f) { lod = .5f * log2f(std::max(ta / pa, 1e-6f)); break; } } lod = std::max(0.f, lod); }
-  for (size_t k = 0; k < n; k += 3) { uint32_t a = I[k] - v0, b = I[k + 1] - v0, d = I[k + 2] - v0; int ok = okb[a] + okb[b] + okb[d]; if (!ok) continue;
+  for (size_t k = 0; k < n; k += 3) { uint32_t a = I[k] - v0, b = I[k + 1] - v0, d = I[k + 2] - v0; int ok = okb[a] + okb[b] + okb[d]; if (!ok || (solid && bkb[a] && bkb[b] && bkb[d])) continue;
     if (ok == 3) { tri<MODE>(T, m, &vtb[a], &vtb[b], &vtb[d], lod); continue; }
     Cv in[3] = {cvb[a], cvb[b], cvb[d]}, out[4]; int no = 0;                              // clip against the near plane
     for (int e = 0; e < 3; e++) { const Cv &p = in[e], &q = in[(e + 1) % 3]; bool po = p.c[2] > c.nearz, qo = q.c[2] > c.nearz; if (po) out[no++] = p; if (po != qo) { float t = (c.nearz - p.c[2]) / (q.c[2] - p.c[2]); Cv r; const float *pp = (const float *)&p, *qq = (const float *)&q; float *rr = (float *)&r; for (int j = 0; j < 11; j++) rr[j] = pp[j] + (qq[j] - pp[j]) * t; r.c[2] = c.nearz * 1.0001f; out[no++] = r; } }
@@ -258,14 +265,19 @@ static void mirrorSky() {
 
 // ------------------------------------------------------------------------------------------------------------- one sample
 static std::vector<Item> items;
+static std::vector<int> order;
 static void drawAll(const Tgt &T, int layer, int mode) {
-  for (auto &it : items) { if (mode == 2) { if (it.flags & FL_SHADOW) drawItem<2>(T, it); continue; } if (mode == 1) { if (!(it.flags & FL_MIRROR)) continue; } else if (it.layer != layer || !(it.flags & FL_MAIN)) continue;
+  for (int oi : order) { const Item &it = items[oi]; if (mode == 2) { if (it.flags & FL_SHADOW) drawItem<2>(T, it); continue; } if (mode == 1) { if (!(it.flags & FL_MIRROR)) continue; } else if (it.layer != layer || !(it.flags & FL_MAIN)) continue;
     if (mats[it.mat].blend > 0 && !(it.flags & (FL_LINE | FL_DOT))) continue; if (it.flags & FL_LINE) { continue; } if (it.flags & FL_DOT) continue; if (mode == 1) drawItem<1>(T, it); else drawItem<0>(T, it); } }
 static void drawSoft(const Tgt &T, int layer, int mode) {                                // blended things, in the order of the scene, after sky and water
   for (auto &it : items) { if (mode == 1) { if (!(it.flags & FL_MIRROR)) continue; } else if (it.layer != layer || !(it.flags & FL_MAIN)) continue;
     if (it.flags & FL_LINE) drawLines(T, it); else if (it.flags & FL_DOT) drawDots(T, it); else if (mats[it.mat].blend > 0) { if (mode == 1) drawItem<1>(T, it); else drawItem<0>(T, it); } } }
 static void renderSample(int idx, int n, int nl) {
-  double t0 = now(); shJx = fmodf(idx * .754877666f, 1.f); shJy = fmodf(idx * .569840291f, 1.f);
+  double t0 = now();
+  order.resize(items.size()); for (size_t k = 0; k < items.size(); k++) { Item &it = items[k]; order[k] = (int)k; if (it.flags & (FL_LINE | FL_DOT)) { it.dist = 0; continue; } float c[3], r; if (it.mesh >= 0) { memcpy(c, meshes[it.mesh].c, 12); r = meshes[it.mesh].r; } else { uint32_t a = ~0u, b = 0; for (uint32_t q = it.i0; q < it.i1; q++) { a = std::min(a, arenaI[q]); b = std::max(b, arenaI[q] + 1); } ball(arenaV + 8 * (size_t)a, b > a ? b - a : 0, c, r); }
+    const float *M = it.M; float sc = 0; for (int a = 0; a < 3; a++) { it.wc[a] = M[4 * a] * c[0] + M[4 * a + 1] * c[1] + M[4 * a + 2] * c[2] + M[4 * a + 3]; float l = M[a] * M[a] + M[4 + a] * M[4 + a] + M[8 + a] * M[8 + a]; sc = std::max(sc, l); } it.wr = r * sqrtf(sc) * 1.01f; float d = 0; for (int a = 0; a < 3; a++) d += (it.wc[a] - cam.C[a]) * (it.wc[a] - cam.C[a]); it.dist = sqrtf(d) - it.wr; }
+  std::stable_sort(order.begin(), order.end(), [](int a, int b) { return items[a].dist < items[b].dist; });
+  shJx = fmodf(idx * .754877666f, 1.f); shJy = fmodf(idx * .569840291f, 1.f);
   bool anySh = false; for (auto &i : items) anySh |= (i.flags & FL_SHADOW) != 0; shOn = anySh && SS > 0;
   if (shOn) { for (size_t i = 0; i < (size_t)SHN * SHN; i++) shm[i] = -1e9f; Tgt T = {nullptr, nullptr, nullptr, nullptr, shm, SHN, SHN, SHN, &cam, false}; drawAll(T, 0, 2); }
   double t1 = now(); bool wat = E[E_WATER] > 0 && cam.C[1] > .02f;
@@ -294,7 +306,7 @@ static void post(const Post &P, int nl, bool yuv) {
   if (P.shafts > 0) {                                                                  // light shafts: the bright sky smeared away from the sun, broken by everything that stands in front of it
     for (int y = 0; y < SH4; y++) for (int x = 0; x < SW4; x++) { float s = 0; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) s += lay[0].m[(size_t)std::min(y * 4 + j, H - 1) * ST + std::min(x * 4 + i, W - 1)]; shR[y * SS4 + x] = s * .0625f; }
     for (int pass = 0; pass < 2; pass++) { float len = pass ? P.shaftLen / 10.f : P.shaftLen; for (int y = 0; y < SH4; y++) for (int x = 0; x < SW4; x += 16) { vf X = tof(IRAMP + x), Y = F((float)y), dx = P.shX * .25f - X, dy = P.shY * .25f - Y, s = F(0), wt = F(0); for (int k = 0; k < 10; k++) { float u = (k + (pass ? .5f : 0.f)) * .1f * len; vf w = F(1.f - .62f * u); vi ix = toi(vmin(vmax(X + dx * u, F(0)), F(SW4 - 1))), iy = toi(vmin(vmax(Y + dy * u, F(0)), F(SH4 - 1))); s += gather(shR, iy * SS4 + ix) * w; wt += w; } st(tB + (size_t)y * SS4 + x, s / wt); } memcpy(shR, tB, (size_t)SS4 * SH4 * 4); }
-    for (int y = 0; y < H; y++) { float fy = std::min(std::max(y * .25f - .375f, 0.f), SH4 - 1.01f); int iy = (int)fy; float ty = fy - iy; for (int x = 0; x < W; x += 16) { vf fx = vmin(vmax((tof(IRAMP + x)) * .25f - .375f, F(0)), F(SW4 - 1.01f)); vi ix = toi(fx); vf tx = fx - tof(ix); vi k = iy * SS4 + ix; vf a = mix(gather(shR, k), gather(shR, k + 1), tx), b = mix(gather(shR, k + SS4), gather(shR, k + SS4 + 1), tx), s = mix(a, b, F(ty)); size_t o = (size_t)y * ST + x; vf own = ld(lay[0].m + o); s = vmax(s - own * .55f, F(0)) * P.shafts; st(R + o, ld(R + o) + s * P.shCol[0]); st(G + o, ld(G + o) + s * P.shCol[1]); st(B + o, ld(B + o) + s * P.shCol[2]); } }
+    for (int y = 0; y < H; y++) { float fy = std::min(std::max(y * .25f - .375f, 0.f), SH4 - 1.01f); int iy = (int)fy; float ty = fy - iy; for (int x = 0; x < W; x += 16) { vf fx = vmin(vmax((tof(IRAMP + x)) * .25f - .375f, F(0)), F(SW4 - 1.01f)); vi ix = toi(fx); vf tx = fx - tof(ix); vi k = iy * SS4 + ix; vf a = mix(gather(shR, k), gather(shR, k + 1), tx), b = mix(gather(shR, k + SS4), gather(shR, k + SS4 + 1), tx), s = mix(a, b, F(ty)); size_t o = (size_t)y * ST + x; vf own = ld(lay[0].m + o); s = vmax(s - own * .9f, F(0)) * P.shafts; st(R + o, ld(R + o) + s * P.shCol[0]); st(G + o, ld(G + o) + s * P.shCol[1]); st(B + o, ld(B + o) + s * P.shCol[2]); } }
   }
   for (int l = 1; l < nl; l++) if (lay[l].used) { Layer &L = lay[l]; if (P.blur[l] > .3f) { float s = P.blur[l] * SC; blur3(L.r, W, H, ST, s); blur3(L.g, W, H, ST, s); blur3(L.b, W, H, ST, s); blur3(L.m, W, H, ST, s); } for (size_t i = 0; i < (size_t)ST * H; i += 16) { vf k = 1.f - ld(L.m + i); st(R + i, ld(R + i) * k + ld(L.r + i)); st(G + i, ld(G + i) * k + ld(L.g + i)); st(B + i, ld(B + i) * k + ld(L.b + i)); } L.used = false; }
   int NB = (int)bw.size(); float *src[3] = {R, G, B};
@@ -324,14 +336,15 @@ static void post(const Post &P, int nl, bool yuv) {
 static double num(napi_env env, napi_value v) { double d = 0; napi_get_value_double(env, v, &d); return d; }
 template <class T> static T *arr(napi_env env, napi_value v, size_t *len = nullptr) { void *p = nullptr; size_t n = 0, off; napi_typedarray_type ty; napi_value ab; bool is = false; napi_is_typedarray(env, v, &is); if (is) napi_get_typedarray_info(env, v, &ty, &n, &p, &ab, &off); else napi_get_buffer_info(env, v, &p, &n); if (len) *len = n; return (T *)p; }
 static napi_value jnum(napi_env env, double d) { napi_value r; napi_create_double(env, d, &r); return r; }
-static napi_value init(napi_env env, napi_callback_info info) {                         // w, h, scale
-  ARGS(3) W = (int)num(env, av[0]); H = (int)num(env, av[1]); SC = (float)num(env, av[2]); ST = (W + 31) & ~15; W2 = W / 2; H2 = H / 2; ST2 = (W2 + 31) & ~15; size_t n = (size_t)ST * (H + 2);
+static napi_value init(napi_env env, napi_callback_info info) {                         // w, h, scale. One picture size per process: a second call starts afresh
+  ARGS(3) bw.clear(); bh.clear(); bs.clear(); for (auto &b : bl) b.clear(); meshes.clear(); mats.clear(); W = (int)num(env, av[0]); H = (int)num(env, av[1]); SC = (float)num(env, av[2]); ST = (W + 31) & ~15; W2 = W / 2; H2 = H / 2; ST2 = (W2 + 31) & ~15; size_t n = (size_t)ST * (H + 2);
   cr = al(n); cg = al(n); cb = al(n); cm = al(n); zb = al(n); size_t n2 = (size_t)ST2 * (H2 + 2); mr = al(n2); mg = al(n2); mb = al(n2); mz = al(n2); for (auto &L : lay) { L.r = al(n); L.g = al(n); L.b = al(n); L.m = al(n); L.a = nullptr; L.used = false; } shm = al((size_t)SHN * SHN); tA = al(n); tB = al(n);
   g1 = al((size_t)NG * (NG + 16)); g2 = al((size_t)NG * (NG + 16)); float gs = std::max(.36f, .50f * SC); makeGrain(g1, 11, gs, gs * 7.f); makeGrain(g2, 47, gs, gs * 7.f);
   SW4 = W / 4; SH4 = H / 4; SS4 = (SW4 + 31) & ~15; shR = al((size_t)SS4 * (SH4 + 2)); int w = W, h = H; for (int l = 0; l < 7; l++) { w = (w + 1) / 2; h = (h + 1) / 2; bw.push_back(w); bh.push_back(h); bs.push_back((w + 31) & ~15); for (auto &b : bl) b.push_back(al((size_t)bs[l] * (h + 2))); }
   outRGB = (uint8_t *)al((size_t)W * H * 3 / 4 + 64); outYUV = (uint8_t *)al((size_t)W * H * 3 / 8 + 64); return nullptr; }
 static napi_value setArena(napi_env env, napi_callback_info info) { ARGS(2) arenaV = arr<float>(env, av[0]); arenaI = arr<uint32_t>(env, av[1]); return nullptr; }
-static napi_value addMesh(napi_env env, napi_callback_info info) { ARGS(3) size_t n, m; float *v = arr<float>(env, av[0], &n); uint32_t *i = arr<uint32_t>(env, av[1], &m); int id = argc > 2 ? (int)num(env, av[2]) : -1; if (id < 0) { id = (int)meshes.size(); meshes.emplace_back(); } meshes[id].v.assign(v, v + n); meshes[id].i.assign(i, i + m); return jnum(env, id); }
+static napi_value addMesh(napi_env env, napi_callback_info info) { ARGS(3) size_t n, m; float *v = arr<float>(env, av[0], &n); uint32_t *i = arr<uint32_t>(env, av[1], &m); int id = argc > 2 ? (int)num(env, av[2]) : -1; if (id < 0) { id = (int)meshes.size(); meshes.emplace_back(); } meshes[id].v.assign(v, v + n); meshes[id].i.assign(i, i + m); ball(v, n / 8, meshes[id].c, meshes[id].r); return jnum(env, id); }
+static napi_value lerpArena(napi_env env, napi_callback_info info) { ARGS(5) float *d = arr<float>(env, av[0]), *a = arr<float>(env, av[1]), *b = arr<float>(env, av[2]); size_t n = (size_t)num(env, av[3]); float u = (float)num(env, av[4]); size_t i = 0; for (; i + 16 <= n; i += 16) { vf x = ld(a + i), y = ld(b + i); st(d + i, x + (y - x) * u); } for (; i < n; i++) d[i] = a[i] + (b[i] - a[i]) * u; return nullptr; }
 static napi_value setMat(napi_env env, napi_callback_info info) { ARGS(2) int id = (int)num(env, av[0]); float *p = arr<float>(env, av[1]); if (id >= (int)mats.size()) mats.resize(id + 1); memcpy((void *)&mats[id], p, sizeof(Mat)); return nullptr; }
 static napi_value setEnv(napi_env env, napi_callback_info info) { ARGS(1) memcpy(E, arr<float>(env, av[0]), sizeof E); return nullptr; }
 static napi_value setTex(napi_env env, napi_callback_info info) {                       // id, w, h, ch (1 | 4), rgba8 premultiplied. Colour goes to linear light
@@ -350,6 +363,6 @@ static napi_value doPost(napi_env env, napi_callback_info info) {               
 static napi_value depthAt(napi_env env, napi_callback_info info) { ARGS(2) int x = (int)(num(env, av[0]) * SC), y = (int)(num(env, av[1]) * SC); if (x < 0 || y < 0 || x >= W || y >= H) return jnum(env, 0); float z = zb[(size_t)y * ST + x]; return jnum(env, z > 0 ? 1 / z : 0); }
 static napi_value times(napi_env env, napi_callback_info info) { napi_value r; napi_create_array(env, &r); for (int i = 0; i < 5; i++) { napi_set_element(env, r, i, jnum(env, tm_[i])); tm_[i] = 0; } return r; }
 static napi_value Init(napi_env env, napi_value ex) {
-  struct { const char *n; napi_callback f; } fs[] = {{"init", init}, {"arena", setArena}, {"mesh", addMesh}, {"mat", setMat}, {"env", setEnv}, {"tex", setTex}, {"render", render}, {"post", doPost}, {"depthAt", depthAt}, {"times", times}};
+  struct { const char *n; napi_callback f; } fs[] = {{"init", init}, {"arena", setArena}, {"mesh", addMesh}, {"mat", setMat}, {"env", setEnv}, {"tex", setTex}, {"render", render}, {"post", doPost}, {"depthAt", depthAt}, {"times", times}, {"lerp", lerpArena}};
   for (auto &q : fs) { napi_value v; napi_create_function(env, q.n, NAPI_AUTO_LENGTH, q.f, nullptr, &v); napi_set_named_property(env, ex, q.n, v); } return ex; }
 NAPI_MODULE(core, Init)
