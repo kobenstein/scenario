@@ -11,20 +11,22 @@
 //          doorShadow(ctx, S, r.door)      soft shadow round the chest door, right after S.render.   door.open 0 closed · ~.12 ajar · 1 open; door.k 0..1 grows it out of the shell
 //          hand(S, H, { side, curl, spread, thumbIn, skin, k }) · brush(S, H, side) · bucket(S, p, o) · worker(S, t, { x, z, yaw, tool: 'vac' | 'mop' | 'wipe', light }) = a robot at work
 // PEOPLE   person(S, m, o), you(S, m, o) (f126_door) · humanHand(S, H, o), SKIN, COAT · operatorHead(S, m, o), glove(S, H, { fill: somebody is in it }), headset(S, m, { heat }) (f126_world)
-// HOME     home(S, { parts, mess, bed, gap, child, light }), row(S, houses, o), SPOTS (f126_home) · bath(S, m, { sky, pane, foam, hole, lite, towel }) → { win, mirror } · seenRooms(S) · outlet(S, m) · wallHole(S, m, r, layers)
+// HOME     home(S, { parts, mess, bed, gap, child, light }), row(S, houses, o), SPOTS (f126_home) · bath(S, m, { sky, pane, foam: true | { g, y, v, on, run }, hole, lite, towel }) → { win, mirror } · seenRooms(S) · outlet(S, m) · wallHole(S, m, r, layers)
 //          frontDoor(S, o), doorway, frontLight, haze, cracks (f126_door) · city, opRoom (f126_world) · sfMap (f126_map)
 // LIGHT    thread(ctx, S, pts, { u0, u1, r, min, max, spark, occ }) the line between robot and human · spark(ctx, x, y, r, a) · glow(ctx, fn, { r, a }) blurred light round 2D shapes · beam, dust (air in a window's light) · gapWedge (light from a door gap)
 // BELL     doorbell(S, m, { press, glow, leaf, under, flip }) · leafTex(S, 'SATURDAY') · rings(ctx, x, y, t, [t0, …], { r0, r1, dur }) sound rings
 // TYPE     inside h.over((x) => …), so no grain falls on it. Nothing below y 885.
 //          label(x, 'SAN FRANCISCO', X, Y, { p, a, size, sub, from: [px, py] }) name on a thing, with an amber line from the thing · source(x, 'Source: …', { p, a, x, y }) small source line, default bottom left
-//          On something that moves fast: h.over(fn, { blur: true })
+//          On something that moves fast: h.over(fn, { blur: true }) · on something that drifts slowly: glideType(x, …) instead of type(x, …), it does not creep from pixel to pixel
+// CAMERA   station({ pos, look, fov }, { z, wider }) = a framing given by what it looks at on the plane z and how many metres are visible there · glide(a, b, u, rho) = the shortest way for the eye from one station to the next
+//          (out, across, in, at an even picture speed) · even(u, a, b) = easing with a plateau: soft start (share a), soft landing (share b), no peak in the middle
 // OTHER    eye(ctx, x, y, w, open) · mic(S, m) → grip frame · layer(ctx, name) / unlayer(ctx, d, a, mask) = a second picture on its own sheet, e.g. opened by a circle
 // PITFALLS a scene function runs only between a and b of its shot: a move that starts before the word needs the earlier shot to hand over (see R14, R19 in scenes/h.mjs), otherwise it pops ·
 //          after every change of a camera move recompute data/blur/SECTION.json (tools/blur.py) · grain is scaled by env.stip in S.begin (default .7)
 import { S, M, V, ik2, linc } from './solid.mjs';
 import { createCanvas } from '@napi-rs/canvas';
 import { clamp, lerp, hsh, hexA, SHELL, JOINT, VISOR, AMBER, CYAN, R3, TILE, PLASTER, FLOORT, CERAM, CUT, WOOD, METAL, DAY } from './f126_base.mjs';
-import { type } from '../engine.mjs';
+import { type, width } from '../engine.mjs';
 export * from './f126_base.mjs';
 export * from './f126_home.mjs';
 export * from './f126_world.mjs';
@@ -133,10 +135,11 @@ export function robot(S, o = {}) {
 export const DOOR = { w: .058, h: .101, y: .262, z: .160 };
 export function chestDoor(S, wst, d = {}) {
   if (d.flat) { let r; S.noShadow(() => { r = chestDoor(S, wst, { ...d, flat: false }); }); return r; }   // flat: the frame throws no shadow on the chest
-  const k = d.k ?? 1; if (k <= 0) return null; const m = wst.t(0, DOOR.y, DOOR.z), { w, h } = DOOR, z = -.010 + .018 * k, L = d.light ?? 1, tint = (c) => mixH(SHELL.col, c, clamp(k * 1.3)), fr = { col: tint('#c9d4ea'), stip: .3, glow: k < 1 }, gp = .0075 * (d.gap ?? 1) * clamp(k * 2 - 1), deep = Math.max(.018, .062 * k);   // it grows out of the shell: first the same colour, then a door
+  const k = d.k ?? 1; if (k <= 0) return null; const m = wst.t(0, DOOR.y, DOOR.z), { w, h } = DOOR, z = -.010 + .018 * k, L = d.light ?? 1, tint = (c) => mixH(SHELL.col, c, clamp(k * 1.3)), fr = { col: tint('#c9d4ea'), stip: .3, glow: k < 1 }, gp = .0118 * (d.gap ?? 1) * clamp(k * 2 - 1), deep = Math.max(.018, .062 * k);   // it grows out of the shell: first the same colour, then a door
   for (const s of [-1, 1]) S.box(m.t(s * (w + .005), .003, z), [.0065, h + .008, .007], fr); S.box(m.t(0, h + .006, z), [w + .0115, .0065, .007], fr); S.box(m.t(0, -h - .003, z + .003), [w + .013, .0042, .011], fr);
   if (gp > 0 || (d.open ?? 0) > 0) { S.noShadow(() => S.box(m.t(0, 0, -deep), [w + .02, h + .02, .002], { unlit: true, col: '#000000', emi: '#ffbe6b', emiI: 1.35 * L })); S.noShadow(() => S.box(m.t(0, -h + .0004, -deep / 2), [w, .0006, deep / 2], { unlit: true, col: '#000000', emi: '#ffc27a', emiI: 1.25 * L })); }   // lit floor behind the door: the gap glows from any camera height
-  if (d.feet) for (const x of d.feet) if (Math.abs(x) < w - .004) S.noShadow(() => S.rbox(m.t(x, -h + .012, -.020), [.0088, .012, .007], .003, { unlit: true, col: '#1a0f18' }));
+  // the feet of somebody standing behind it: [x, lift, back]; shoes seen from the front (round sole, toe cap, trouser leg), dark against the light. A lifted foot is hidden by the leaf, so a step comes down into the gap
+  if (d.feet) d.feet.forEach(([x, up, bk], i) => { if (up > .022) return; const M0 = { unlit: true, col: '#170d18' }, q = m.t(x, -h + .0010 + up, -.030 - bk).ry(i ? 13 : -13); S.noShadow(() => { S.group(.0045, () => { S.ell(q.t(0, .0016, .006), [.0142, .0022, .0205], M0); S.ell(q.t(0, .0046, .0105), [.0128, .0080, .0135], M0); S.ell(q.t(0, .0080, -.004), [.0104, .0100, .0125], M0); }); S.cap(q.p([0, .012, -.009]), q.p([0, .060, -.012]), .0092, .0106, M0); }); });
   const G = m.t(-w, 0, z - .003).ry(-(d.open ?? 0) * 100); S.box(G.t(w, gp, 0), [w - .0008, h - gp, .0034], { col: d.col || tint('#8a9ae0'), stip: .3, glow: k < 1, pat: { k: 'panel', iu: .012, iv: .012, lw: .0014, rows: 2, col: tint('#46539c'), faces: ['f'] } }); if (k > .5) S.sph(G.p([2 * w - .011, -.004, .007]), .0042 * clamp(k * 2 - 1), METAL);
   if (L > 0) S.point({ pos: m.p([0, -h - .012, .045]), col: AMBER, i: .10 * L * clamp(k * 2 - 1) * ((d.gap ?? 1) + 4 * (d.open ?? 0)), range: .5, pw: 2, size: .05, stip: .7, shadow: false }); return { m, w, h, leaf: G };
 }
@@ -153,7 +156,7 @@ export function bath(S, m, o = {}) {
   const w = R3.w / 2, h = R3.h, d = R3.d, B = (x, y, z, hx, hy, hz, mat) => S.box(m.t(x, y, z), [hx, hy, hz], mat), lite = o.lite;
   B(0, -.05, -d / 2, w, .05, d / 2, FLOORT); { const ho = o.hole, BH = (x, y, z, hx, hy, hz, mat) => S.box(m.t(x, y, z), [hx, hy, hz], mat, ho ? { hole: [ho.x - x, ho.y - y, ho.r] } : undefined); BH(0, .72, -d - .03, w, .72, .03, TILE); BH(0, 1.455, -d - .02, w, .016, .035, CERAM); BH(0, (h + 1.47) / 2, -d - .03, w, (h - 1.47) / 2, .03, PLASTER); if (ho && ho.r > .01) wallHole(S, m.t(ho.x, ho.y, -d - .0015), ho.r, WALLCUT); }
   B(-w - .03, h / 2, -d / 2, .03, h / 2, d / 2, TILE);
-  if (o.foam) S.group(.03, () => { for (let i = 0; i < 40; i++) { const u = i / 40, a = u * 9.2, q = hsh(i, 3), R = .055 + .05 * u; S.ell(m.t(-w - .004, 1.58 + .20 * Math.sin(a) * (.8 + .4 * hsh(i, 2)) + (hsh(i, 1) - .5) * .05, -1.50 - R * 1.6 * Math.cos(a) - .04), [.011 + q * .007, .024 + q * .02, .024 + q * .018], { col: '#dfe6f6', stip: .3 }); } for (let i = 0; i < 4; i++) S.cap(m.p([-w, 1.38 - i * .012, -1.60 + i * .06]), m.p([-w, 1.24 - hsh(i, 7) * .2, -1.60 + i * .06]), .010, .013, { col: '#dfe6f6', stip: .3 }); });
+  if (o.foam) foam(S, m.t(-w, 0, 0), o.foam === true ? {} : o.foam);
   if (o.ceil !== false) S.noShadow(() => B(0, h + .03, -d / 2, w, .03, d / 2, { col: '#3b4680', stip: .2 }));
   // right wall with the window (hole = four boxes)
   const wz = -.78, wy = 1.5, ww = .56, wh = .72; o.win = { c: m.p([w, wy, wz]), w: ww, h: wh };
@@ -175,6 +178,17 @@ export function bath(S, m, o = {}) {
     if (o.towel !== false) { // a towel on its rail
     S.cap(m.p([-.62, 1.22, -d + .07]), m.p([-.02, 1.22, -d + .07]), .011, .011, METAL); S.rbox(m.t(-.34, .93, -d + .075), [.19, .3, .02], .018, { col: '#8b8fd0', stip: .5, pat: { k: 'stripes', per: .3, duty: .14, ph: .2, col: '#c3cfea' } }, { disp: .006, freq: 14, seed: 2 }); } }
   return o;
+}
+// foam on the left wall, where the brush goes up and down (m = foot of the wall, x out of it). f { g: 0..1 worked up, y, v: height and speed (-1..1) of the brush, on: 0..1 it touches the wall, run: 0..1 how far it has crept and run down }
+const FOAM = { y: 1.850, z: -1.445, col: { col: '#ccd5ee', stip: .34, wrap: .18 } };
+function foam(S, m, f = {}) {
+  const g = f.g ?? 1, on = f.on ?? 0, by = f.y ?? 9, v = f.v ?? 0, run = f.run ?? 1;
+  S.group(.013, () => {
+    { const u = clamp(g * 1.15), e = u * u * (3 - 2 * u); for (const [y, z, ry, rz] of [[.112, -.004, .134, .086], [-.09, .008, .130, .078], [.0, 0, .150, .066]]) S.ell(m.t(-.004, FOAM.y + y * (.7 + .3 * e) - .008 * run, FOAM.z + z), [.009, ry * (.55 + .45 * e), rz * (.5 + .5 * e)], FOAM.col); }   // the thin wet film under the blobs: no holes
+    for (let i = 0; i < 46; i++) { const h = (c) => hsh(i, c), rim = i < 32, a = (rim ? i / 32 + .012 * h(1) : h(1)) * 2 * Math.PI, k = rim ? .86 + .30 * h(2) : .70 * Math.sqrt(h(2)), born = rim ? .55 * h(3) : .30 * h(3), u = clamp((g - born) / (1.0001 - born)), s = u * u * (3 - 2 * u); if (s <= .02) continue;
+      let y = FOAM.y + .215 * k * Math.sin(a) * (1 + .10 * Math.sin(3 * a + 1)), z = FOAM.z + (.088 + .022 * h(4)) * k * Math.cos(a); const near = on * Math.exp(-(((y - by) / .105) ** 2)); y += .030 * v * near - run * (.006 + .016 * h(5)); z += .016 * near * Math.sign(Math.cos(a)) * Math.abs(v); const r = (rim ? .021 + .022 * h(6) : .018 + .014 * h(6)) * (.55 + .45 * s), th = (.026 + .016 * h(7)) * (rim ? 1 : .80) * (1 - .55 * near); S.ell(m.t(-.003, y, z), [th * s, r * (1 + .10 * v * near), r], FOAM.col); }
+    for (const [z, y0, L, r, d] of [[-.066, -.165, .34, .0110, 0], [-.018, -.205, .50, .0125, .10], [.030, -.195, .27, .0105, .22], [.072, -.150, .42, .0095, .05]]) { const q = clamp((run - d) / (1 - d)), l = L * (.16 + .84 * q); S.cap(m.p([.001, FOAM.y + y0, FOAM.z + z]), m.p([.002, FOAM.y + y0 - l, FOAM.z + z + .004]), r * .82, r * 1.16, FOAM.col); }
+  });
 }
 let MIR; function mirrorTex() { if (MIR) return MIR; const c = createCanvas(256, 256), x = c.getContext('2d'); let g = x.createLinearGradient(0, 0, 60, 256); g.addColorStop(0, '#b9c8f2'); g.addColorStop(.5, '#7d92d2'); g.addColorStop(1, '#46599f'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(226,234,255,.32)'; x.beginPath(); x.moveTo(20, 256); x.lineTo(150, 0); x.lineTo(196, 0); x.lineTo(66, 256); x.fill(); return (MIR = c); }
 export const breath = (t, ph = 0) => { const u = .5 - .5 * Math.cos(2 * Math.PI * (.25 * t + ph)); return .8 + .2 * u * u * (3 - 2 * u); };   // the light of somebody who is there: 0.25 Hz
@@ -272,9 +286,27 @@ export function unlayer(ctx, d, a = 1, m) { // m { x, y, r, s }: only inside a c
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(d.canvas, 0, 0); ctx.restore(); }
 
 // ---------------------------------------------------------------- type: call inside h.over(). p = reveal 0..1, a = alpha
+// type that drifts slowly: drawn live, glyphs sit on whole rows and quarter columns of pixels and creep in steps. This is type() from a picture made once at double size, so it glides. Same arguments; if the size changes over time, give px (the size of the picture) once and for all.
+const PICS = new Map();
+export function glideType(ctx, str, x, y, o = {}) {
+  const size = o.size ?? 40, p = o.p ?? 1, a = o.a ?? 1; if (p <= 0 || a <= 0) return; const px = o.px ?? Math.ceil(size * 2), key = [str, px, o.font, o.w, o.track, o.col].join('|'); let P = PICS.get(key);
+  if (!P) { const w = width(ctx, str, { ...o, size: px }), c = createCanvas(Math.ceil(w + px), Math.ceil(px * 1.5)); type(c.getContext('2d'), str, px * .4, px * 1.1, { ...o, size: px, p: 1, a: 1, align: 'left' }); PICS.set(key, P = { c, w }); }
+  const k = size / px, dx = o.align === 'center' ? -P.w * k / 2 : o.align === 'right' ? -P.w * k : 0; ctx.save(); if (p < 1) { ctx.beginPath(); ctx.rect(-4000, y - size * 1.02, 9000, size * 1.32); ctx.clip(); }
+  ctx.globalAlpha *= a * Math.min(1, p * 3); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(P.c, x + dx - px * .4 * k, y + (1 - p) * size * 1.15 - px * 1.1 * k, P.c.width * k, P.c.height * k); ctx.restore();
+}
 export function label(ctx, str, x, y, o = {}) {
   const p = o.p ?? 1, a = o.a ?? 1, size = o.size ?? 66; if (p <= 0 || a <= 0) return;
   if (o.from) { const [fx, fy] = o.from, tx = x - 26, ty = y - size * .3; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = AMBER; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(lerp(fx, tx, p), lerp(fy, ty, p)); ctx.stroke(); ctx.restore(); }
   type(ctx, str, x, y, { size, w: 600, track: .09, col: o.col || '#f3efe2', align: o.align, p, a }); if (o.sub) type(ctx, o.sub, x, y + size * .72, { size: Math.max(30, size * .5), w: 500, track: .01, col: '#c9cdf0', align: o.align, p, a });
 }
 export function source(ctx, str, o = {}) { type(ctx, str, o.x ?? 96, o.y ?? 868, { size: o.size ?? 30, w: 500, track: .005, col: o.col || '#c9cdf0', align: o.align, p: o.p ?? 1, a: o.a ?? 1 }); }
+
+// ---------------------------------------------------------------- camera: stations and the way between them (van Wijk & Nuij: the picture speed stays even, so no part of a move becomes a whip)
+export const even = (u, a = .24, b = .34) => { const x = clamp(u), P = 1 / (1 - (a + b) / 2), r = (q) => q ** 3 - q ** 4 / 2; return x < a ? P * a * r(x / a) : b > 0 && x > 1 - b ? 1 - P * b * r((1 - x) / b) : P * (x - a / 2); };
+const TANW = (fov) => 2 * Math.tan(fov * Math.PI / 360) * 16 / 9;                     // visible width per metre of distance
+export function station(cam, o = {}) { const z = o.z ?? -1.2, v = V.sub(cam.look, cam.pos), k = (z - cam.pos[2]) / v[2], c = V.add(cam.pos, V.mul(v, k)), n = Math.hypot(...V.sub(cam.pos, c)); return { c, w: n * TANW(cam.fov) * (o.wider ?? 1), fov: cam.fov, d: V.mul(V.sub(cam.pos, c), 1 / n), L: Math.hypot(...v) }; }
+export const camOf = (q) => { const n = q.w / TANW(q.fov), pos = V.add(q.c, V.mul(q.d, n)); return { pos, look: V.sub(pos, V.mul(q.d, q.L ?? n + 3)), fov: q.fov }; };
+export function glide(a, b, u, rho = 1.5) {
+  const D = Math.hypot(...V.sub(b.c, a.c)), w0 = a.w, w1 = b.w, r2 = rho * rho; let w, f; if (D < 1e-4) { w = w0 * (w1 / w0) ** u; f = u; } else { const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * D * D) / (2 * w0 * r2 * D), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * D * D) / (2 * w1 * r2 * D), r0 = Math.log(-b0 + Math.sqrt(b0 * b0 + 1)), r1 = Math.log(-b1 + Math.sqrt(b1 * b1 + 1)), S0 = (r1 - r0) / rho, s = u * S0; w = w0 * Math.cosh(r0) / Math.cosh(rho * s + r0); f = w0 / r2 * (Math.cosh(r0) * Math.tanh(rho * s + r0) - Math.sinh(r0)) / D; }
+  const fov = 2 * Math.atan(Math.exp(lerp(Math.log(Math.tan(a.fov * Math.PI / 360)), Math.log(Math.tan(b.fov * Math.PI / 360)), u))) * 180 / Math.PI; return camOf({ c: V.mix(a.c, b.c, f), w, fov, d: V.norm(V.mix(a.d, b.d, u)), L: lerp(a.L, b.L, u) });
+}

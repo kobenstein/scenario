@@ -200,7 +200,7 @@
 {
 "id": "H.23",
 "start": 57.42,
-"dur": 7.51,
+"dur": 6.84,
 "text": "[CLIP C5]",
 "type": "C",
 "picture": "Clip C5 bildfüllend, Bauchbinde: NEO'S REMOTE OPERATOR · with Joanna Stern · The Wall Street Journal, 2025; Untertitel",
@@ -208,7 +208,7 @@
 },
 {
 "id": "1.01",
-"start": 64.93,
+"start": 64.26,
 "dur": 2.0,
 "text": "Turing isn't the robot.",
 "type": "E",
@@ -217,7 +217,7 @@
 },
 {
 "id": "1.02",
-"start": 66.93,
+"start": 66.26,
 "dur": 2.21,
 "text": "Turing is the person steering it.",
 "type": "E",
@@ -226,7 +226,7 @@
 },
 {
 "id": "1.03",
-"start": 69.14,
+"start": 68.47,
 "dur": 2.07,
 "text": "You'd probably never think to ask.",
 "type": "E",
@@ -235,7 +235,7 @@
 },
 {
 "id": "1.04",
-"start": 71.21,
+"start": 70.54,
 "dur": 3.34,
 "text": "You hear \"home robot,\" and you picture a better dishwasher.",
 "type": "E",
@@ -244,7 +244,7 @@
 },
 {
 "id": "1.05",
-"start": 74.55,
+"start": 73.88,
 "dur": 1.82,
 "text": "You want to know what it can do.",
 "type": "E",
@@ -253,7 +253,7 @@
 },
 {
 "id": "1.06",
-"start": 76.37,
+"start": 75.7,
 "dur": 5.62,
 "text": "But no dishwasher has ever made anyone feel what that customer in San Francisco felt.",
 "type": "E",
@@ -262,7 +262,7 @@
 },
 {
 "id": "1.07",
-"start": 81.99,
+"start": 81.32,
 "dur": 2.88,
 "text": "On a later visit, a robot is cleaning the toilet.",
 "type": "S",
@@ -271,7 +271,7 @@
 },
 {
 "id": "1.08",
-"start": 84.87,
+"start": 84.2,
 "dur": 1.27,
 "text": "It's slow work.",
 "type": "E",
@@ -280,7 +280,7 @@
 },
 {
 "id": "1.09",
-"start": 86.14,
+"start": 85.47,
 "dur": 4.92,
 "text": "The robot takes a toilet brush, starts to scrub, and the head of the brush falls off.",
 "type": "M",
@@ -289,7 +289,7 @@
 },
 {
 "id": "1.10",
-"start": 91.06,
+"start": 90.39,
 "dur": 1.74,
 "text": "The robot pokes it back on.",
 "type": "M",
@@ -298,7 +298,7 @@
 },
 {
 "id": "1.11",
-"start": 92.8,
+"start": 92.13,
 "dur": 2.83,
 "text": "It scrubs some more, and the head falls off again.",
 "type": "M",
@@ -307,7 +307,7 @@
 },
 {
 "id": "1.12",
-"start": 95.63,
+"start": 94.96,
 "dur": 1.78,
 "text": "The robot pokes it back on.",
 "type": "M",
@@ -316,7 +316,7 @@
 },
 {
 "id": "1.13",
-"start": 97.41,
+"start": 96.74,
 "dur": 1.9,
 "text": "The head falls off a third time.",
 "type": "M",
@@ -325,7 +325,7 @@
 },
 {
 "id": "1.14",
-"start": 99.31,
+"start": 98.64,
 "dur": 1.92,
 "text": "The robot pokes it back on.",
 "type": "M",
@@ -334,7 +334,7 @@
 },
 {
 "id": "1.15",
-"start": 101.23,
+"start": 100.56,
 "dur": 1.71,
 "text": "You'd expect some annoyance.",
 "type": "E",
@@ -343,7 +343,7 @@
 },
 {
 "id": "1.16",
-"start": 102.94,
+"start": 102.27,
 "dur": 5.24,
 "text": "But watching it wipe down the kitchen, what that customer felt was \"fond gratitude.\"",
 "type": "S",
@@ -352,7 +352,7 @@
 },
 {
 "id": "1.17",
-"start": 108.18,
+"start": 107.51,
 "dur": 2.25,
 "text": "Nobody feels that for a dishwasher.",
 "type": "E",
@@ -361,7 +361,7 @@
 },
 {
 "id": "1.18",
-"start": 110.43,
+"start": 109.76,
 "dur": 2.22,
 "text": "You feel it for someone who's trying.",
 "type": "E",
@@ -370,7 +370,7 @@
 },
 {
 "id": "1.19",
-"start": 112.65,
+"start": 111.98,
 "dur": 1.92,
 "text": "And somebody was.",
 "type": "E",
@@ -379,7 +379,7 @@
 },
 {
 "id": "1.20",
-"start": 114.57,
+"start": 113.9,
 "dur": 4.37,
 "text": "Somebody had scrubbed that toilet without ever setting foot in the home.",
 "type": "E",
@@ -388,7 +388,7 @@
 },
 {
 "id": "1.21",
-"start": 118.94,
+"start": 118.27,
 "dur": 3.68,
 "text": "Not long ago, that sentence would have made no sense.",
 "type": "E",
@@ -397,7 +397,7 @@
 },
 {
 "id": "1.22",
-"start": 122.62,
+"start": 121.95,
 "dur": 2.71,
 "text": "And that somebody doesn't work alone.",
 "type": "E",
@@ -406,7 +406,7 @@
 },
 {
 "id": "1.23",
-"start": 125.33,
+"start": 124.66,
 "dur": 3.9,
 "text": "When two of these robots come to clean, two people are steering.",
 "type": "E",
@@ -415,7 +415,7 @@
 },
 {
 "id": "1.24",
-"start": 129.23,
+"start": 128.56,
 "dur": 1.18,
 "text": "There's a driver.",
 "type": "E",
@@ -424,7 +424,7 @@
 },
 {
 "id": "1.25",
-"start": 130.41,
+"start": 129.74,
 "dur": 1.67,
 "text": "There's a helper at the door.",
 "type": "E",
@@ -433,7 +433,7 @@
 },
 {
 "id": "1.26",
-"start": 132.08,
+"start": 131.41,
 "dur": 1.81,
 "text": "Someone answers the texts.",
 "type": "E",
@@ -442,7 +442,7 @@
 },
 {
 "id": "1.27",
-"start": 133.89,
+"start": 133.22,
 "dur": 2.36,
 "text": "And somebody washes the socks.",
 "type": "E",
@@ -451,7 +451,7 @@
 },
 {
 "id": "1.28",
-"start": 136.25,
+"start": 135.58,
 "dur": 2.26,
 "text": "The robots wear socks.",
 "type": "S",
@@ -460,7 +460,7 @@
 },
 {
 "id": "1.29",
-"start": 138.51,
+"start": 137.84,
 "dur": 3.41,
 "text": "So far, they make about twenty-five visits a week.",
 "type": "E",
@@ -469,7 +469,7 @@
 },
 {
 "id": "1.30",
-"start": 141.92,
+"start": 141.25,
 "dur": 2.37,
 "text": "The company is aiming for a thousand.",
 "type": "E",
@@ -478,7 +478,7 @@
 },
 {
 "id": "1.31",
-"start": 144.29,
+"start": 143.62,
 "dur": 1.92,
 "text": "That's a lot of socks.",
 "type": "E",
@@ -487,7 +487,7 @@
 },
 {
 "id": "1.32",
-"start": 146.21,
+"start": 145.54,
 "dur": 2.16,
 "text": "You thought you were letting in a machine.",
 "type": "E",
@@ -496,7 +496,7 @@
 },
 {
 "id": "1.33",
-"start": 148.37,
+"start": 147.7,
 "dur": 1.5,
 "text": "It came with a crew.",
 "type": "M",
@@ -505,7 +505,7 @@
 },
 {
 "id": "1.34",
-"start": 149.87,
+"start": 149.2,
 "dur": 2.85,
 "text": "How come you didn't know?",
 "type": "S",
@@ -514,7 +514,7 @@
 },
 {
 "id": "1.35",
-"start": 152.72,
+"start": 152.05,
 "dur": 3.84,
 "text": "People have been hiding behind robots for a long time.",
 "type": "E",
@@ -523,7 +523,7 @@
 },
 {
 "id": "1.36",
-"start": 156.56,
+"start": 155.89,
 "dur": 2.43,
 "text": "Moscow, nineteen fifty-nine.",
 "type": "S",
@@ -532,7 +532,7 @@
 },
 {
 "id": "1.37",
-"start": 158.99,
+"start": 158.32,
 "dur": 3.55,
 "text": "A mechanical maid cleans the floor, all by itself.",
 "type": "M",
@@ -541,7 +541,7 @@
 },
 {
 "id": "1.38",
-"start": 162.54,
+"start": 161.87,
 "dur": 3.36,
 "text": "Behind a mirror, somebody is steering it by radio.",
 "type": "E",
@@ -550,7 +550,7 @@
 },
 {
 "id": "1.39",
-"start": 165.9,
+"start": 165.23,
 "dur": 3.1,
 "text": "Back then, the person inside was a secret.",
 "type": "E",
@@ -559,7 +559,7 @@
 },
 {
 "id": "1.40",
-"start": 169.0,
+"start": 168.33,
 "dur": 7.56,
 "text": "The humanoid robots in San Francisco come with a contract, and the contract says it straight out: \"A person is controlling it.\"",
 "type": "M",
@@ -568,7 +568,7 @@
 },
 {
 "id": "1.41",
-"start": 176.56,
+"start": 175.89,
 "dur": 3.81,
 "text": "You ticked the box for the bathroom, scrolled to the bottom, and agreed.",
 "type": "E",
@@ -577,7 +577,7 @@
 },
 {
 "id": "1.42",
-"start": 180.37,
+"start": 179.7,
 "dur": 1.97,
 "text": "So this time, nobody lied.",
 "type": "E",
@@ -586,7 +586,7 @@
 },
 {
 "id": "1.43",
-"start": 182.34,
+"start": 181.67,
 "dur": 3.03,
 "text": "You had a stranger in your home, in writing.",
 "type": "E",
@@ -595,7 +595,7 @@
 },
 {
 "id": "1.44",
-"start": 185.37,
+"start": 184.7,
 "dur": 2.12,
 "text": "You've let strangers in before, of course.",
 "type": "E",
@@ -604,7 +604,7 @@
 },
 {
 "id": "1.45",
-"start": 187.49,
+"start": 186.82,
 "dur": 0.84,
 "text": "The plumber.",
 "type": "E",
@@ -613,7 +613,7 @@
 },
 {
 "id": "1.46",
-"start": 188.33,
+"start": 187.66,
 "dur": 1.15,
 "text": "The babysitter.",
 "type": "E",
@@ -622,7 +622,7 @@
 },
 {
 "id": "1.47",
-"start": 189.48,
+"start": 188.81,
 "dur": 2.32,
 "text": "But they came with a face and a name.",
 "type": "E",
@@ -631,7 +631,7 @@
 },
 {
 "id": "1.48",
-"start": 191.8,
+"start": 191.13,
 "dur": 2.62,
 "text": "This one comes with a sentence in a contract.",
 "type": "E",
@@ -640,7 +640,7 @@
 },
 {
 "id": "1.49",
-"start": 194.42,
+"start": 193.75,
 "dur": 1.96,
 "text": "The next one may not even have that.",
 "type": "E",
@@ -649,7 +649,7 @@
 },
 {
 "id": "1.50",
-"start": 196.38,
+"start": 195.71,
 "dur": 2.01,
 "text": "But give it a few years, you think.",
 "type": "E",
@@ -658,7 +658,7 @@
 },
 {
 "id": "1.51",
-"start": 198.39,
+"start": 197.72,
 "dur": 4.2,
 "text": "Artificial intelligence gets better, and the person goes home.",
 "type": "E",
@@ -667,7 +667,7 @@
 },
 {
 "id": "1.52",
-"start": 202.59,
+"start": 201.92,
 "dur": 2.47,
 "text": "There's a robot that looks like proof.",
 "type": "S",
@@ -676,7 +676,7 @@
 },
 {
 "id": "1.53",
-"start": 205.06,
+"start": 204.39,
 "dur": 4.84,
 "text": "It rolls on wheels, and it has folded laundry in twenty family homes.",
 "type": "M",
@@ -685,7 +685,7 @@
 },
 {
 "id": "1.54",
-"start": 209.9,
+"start": 209.23,
 "dur": 6.54,
 "text": "By the company's own count, a person was in control for about one minute in every eight hours.",
 "type": "E",
@@ -694,7 +694,7 @@
 },
 {
 "id": "1.55",
-"start": 216.44,
+"start": 215.77,
 "dur": 2.92,
 "text": "So the person is practically out the door.",
 "type": "E",
@@ -703,7 +703,7 @@
 },
 {
 "id": "1.56",
-"start": 219.36,
+"start": 218.69,
 "dur": 5.49,
 "text": "But that same company says it has more than a thousand people just to teach the robot.",
 "type": "M",
@@ -712,7 +712,7 @@
 },
 {
 "id": "1.57",
-"start": 224.85,
+"start": 224.18,
 "dur": 4.15,
 "text": "A reporter who tried the cleaning robots has a word for that.",
 "type": "E",
@@ -721,8 +721,8 @@
 },
 {
 "id": "1.58",
-"start": 229.0,
-"dur": 9.02,
+"start": 228.33,
+"dur": 7.57,
 "text": "[CLIP C4]",
 "type": "C",
 "picture": "Clip C4 bildfüllend, Bauchbinde: JESSE ORRALL · Reporter · CNET, 2026; Untertitel",
@@ -730,7 +730,7 @@
 },
 {
 "id": "1.59",
-"start": 238.02,
+"start": 235.9,
 "dur": 4.67,
 "text": "You'd think the more a robot can do, the fewer people it needs.",
 "type": "E",
@@ -739,7 +739,7 @@
 },
 {
 "id": "1.60",
-"start": 242.69,
+"start": 240.57,
 "dur": 2.54,
 "text": "In your home, it's the other way around.",
 "type": "E",
@@ -748,7 +748,7 @@
 },
 {
 "id": "1.61",
-"start": 245.23,
+"start": 243.11,
 "dur": 4.62,
 "text": "The vacuum under your sofa has one small job, and there's nobody in it.",
 "type": "E",
@@ -757,7 +757,7 @@
 },
 {
 "id": "1.62",
-"start": 249.85,
+"start": 247.73,
 "dur": 4.67,
 "text": "The laundry robot has a harder one, and now and then, a person takes over.",
 "type": "E",
@@ -766,7 +766,7 @@
 },
 {
 "id": "1.63",
-"start": 254.52,
+"start": 252.4,
 "dur": 5.02,
 "text": "The one in the bathroom has to deal with whatever it finds there, and a person is steering it.",
 "type": "E",
@@ -775,7 +775,7 @@
 },
 {
 "id": "1.64",
-"start": 259.54,
+"start": 257.42,
 "dur": 5.36,
 "text": "Because sooner or later, there's a cat asleep in the bathtub, and the machine runs out of answers.",
 "type": "S",
@@ -784,7 +784,7 @@
 },
 {
 "id": "1.65",
-"start": 264.9,
+"start": 262.78,
 "dur": 2.97,
 "text": "The bigger the job, the more human it takes.",
 "type": "E",
@@ -793,7 +793,7 @@
 },
 {
 "id": "1.66",
-"start": 267.87,
+"start": 265.75,
 "dur": 1.92,
 "text": "And that's just the one who steers.",
 "type": "E",
@@ -802,7 +802,7 @@
 },
 {
 "id": "1.67",
-"start": 269.79,
+"start": 267.67,
 "dur": 4.73,
 "text": "When a robot folds a shirt on its own, it's because human hands showed it how.",
 "type": "M",
@@ -811,7 +811,7 @@
 },
 {
 "id": "1.68",
-"start": 274.52,
+"start": 272.4,
 "dur": 3.43,
 "text": "So whose hands are they?",
 "type": "E",
@@ -820,7 +820,7 @@
 },
 {
 "id": "2.01",
-"start": 277.95,
+"start": 275.83,
 "dur": 3.89,
 "text": "In India, there's an apartment where nobody lives.",
 "type": "S",
@@ -829,7 +829,7 @@
 },
 {
 "id": "2.02",
-"start": 281.84,
+"start": 279.72,
 "dur": 3.24,
 "text": "Every so often, somebody changes the wallpaper.",
 "type": "M",
@@ -838,7 +838,7 @@
 },
 {
 "id": "2.03",
-"start": 285.08,
+"start": 282.96,
 "dur": 5.13,
 "text": "A woman with an engineering degree folds a towel there, and then she folds it again.",
 "type": "M",
@@ -847,7 +847,7 @@
 },
 {
 "id": "2.04",
-"start": 290.21,
+"start": 288.09,
 "dur": 2.48,
 "text": "About ninety videos a day.",
 "type": "E",
@@ -856,7 +856,7 @@
 },
 {
 "id": "2.05",
-"start": 292.69,
+"start": 290.57,
 "dur": 2.92,
 "text": "She's a teacher, and her students are robots.",
 "type": "E",
@@ -865,7 +865,7 @@
 },
 {
 "id": "2.06",
-"start": 295.61,
+"start": 293.49,
 "dur": 4.91,
 "text": "The new wallpaper is for them, so they learn that not every home looks the same.",
 "type": "M",
@@ -874,7 +874,7 @@
 },
 {
 "id": "2.07",
-"start": 300.52,
+"start": 298.4,
 "dur": 6.79,
 "text": "Another woman, in the city of Chennai, films herself slicing mangoes, so that a robot can learn it by watching.",
 "type": "M",
@@ -883,7 +883,7 @@
 },
 {
 "id": "2.08",
-"start": 307.31,
+"start": 305.19,
 "dur": 1.96,
 "text": "Why would anybody do that?",
 "type": "E",
@@ -892,7 +892,7 @@
 },
 {
 "id": "2.09",
-"start": 309.27,
+"start": 307.15,
 "dur": 5.11,
 "text": "It pays about two and a half dollars an hour, and one of these teachers has done the math.",
 "type": "E",
@@ -901,16 +901,16 @@
 },
 {
 "id": "2.10",
-"start": 314.38,
-"dur": 10.04,
+"start": 312.26,
+"dur": 14.54,
 "text": "[CLIP C7]",
 "type": "C",
-"picture": "Clip C7 bildfüllend, Bauchbinde: A WORKER WHO FILMS HER CHORES · India · AFP, 2026; Untertitel",
+"picture": "Clip C7 bildfüllend, Bauchbinde: NAGIREDDY SRIRAMYACHANDRA · FILMS HER CHORES FOR ROBOT TRAINING, INDIA · AFP, 2026 (ihr Name steht auch im Originalbild); Untertitel",
 "mark": "C"
 },
 {
 "id": "2.11",
-"start": 324.42,
+"start": 326.8,
 "dur": 4.8,
 "text": "It sounds strange, until you remember how you learned to fold a towel.",
 "type": "E",
@@ -919,7 +919,7 @@
 },
 {
 "id": "2.12",
-"start": 329.22,
+"start": 331.6,
 "dur": 1.83,
 "text": "Nobody gave you a manual.",
 "type": "E",
@@ -928,7 +928,7 @@
 },
 {
 "id": "2.13",
-"start": 331.05,
+"start": 333.43,
 "dur": 3.39,
 "text": "You stood next to somebody, and you watched their hands.",
 "type": "S",
@@ -937,7 +937,7 @@
 },
 {
 "id": "2.14",
-"start": 334.44,
+"start": 336.82,
 "dur": 4.09,
 "text": "Not many years from now, a robot is folding a towel in your bathroom.",
 "type": "S",
@@ -946,7 +946,7 @@
 },
 {
 "id": "2.15",
-"start": 338.53,
+"start": 340.91,
 "dur": 3.14,
 "text": "When it's done, it gives the towel a little pat.",
 "type": "M",
@@ -955,7 +955,7 @@
 },
 {
 "id": "2.16",
-"start": 341.67,
+"start": 344.05,
 "dur": 2.06,
 "text": "Nobody programmed that pat.",
 "type": "E",
@@ -964,7 +964,7 @@
 },
 {
 "id": "2.17",
-"start": 343.73,
+"start": 346.11,
 "dur": 3.78,
 "text": "Somewhere in the world, somebody folds towels like that.",
 "type": "E",
@@ -973,7 +973,7 @@
 },
 {
 "id": "2.18",
-"start": 347.51,
+"start": 349.89,
 "dur": 4.01,
 "text": "The woman with the mangoes says she may get a robot herself one day.",
 "type": "S",
@@ -982,7 +982,7 @@
 },
 {
 "id": "2.19",
-"start": 351.52,
+"start": 353.9,
 "dur": 3.48,
 "text": "If all this works, she could be watching her own hands.",
 "type": "E",
@@ -991,7 +991,7 @@
 },
 {
 "id": "2.20",
-"start": 355.0,
+"start": 357.38,
 "dur": 1.57,
 "text": "If it works.",
 "type": "E",
@@ -1000,7 +1000,7 @@
 },
 {
 "id": "2.21",
-"start": 356.57,
+"start": 358.95,
 "dur": 2.17,
 "text": "Watching may not be enough.",
 "type": "E",
@@ -1009,7 +1009,7 @@
 },
 {
 "id": "2.22",
-"start": 358.74,
+"start": 361.12,
 "dur": 2.53,
 "text": "Take something as small as lighting a match.",
 "type": "S",
@@ -1018,7 +1018,7 @@
 },
 {
 "id": "2.23",
-"start": 361.27,
+"start": 363.65,
 "dur": 3.98,
 "text": "Numb somebody's fingertips, and it takes them four times as long.",
 "type": "E",
@@ -1027,7 +1027,7 @@
 },
 {
 "id": "2.24",
-"start": 365.25,
+"start": 367.63,
 "dur": 1.17,
 "text": "The eyes are fine.",
 "type": "E",
@@ -1036,7 +1036,7 @@
 },
 {
 "id": "2.25",
-"start": 366.42,
+"start": 368.8,
 "dur": 1.78,
 "text": "The touch is gone.",
 "type": "E",
@@ -1045,7 +1045,7 @@
 },
 {
 "id": "2.26",
-"start": 368.2,
+"start": 370.58,
 "dur": 5.41,
 "text": "Your hand is packed with thousands of sensors for touch, and no robot hand comes close.",
 "type": "E",
@@ -1054,7 +1054,7 @@
 },
 {
 "id": "2.27",
-"start": 373.61,
+"start": 375.99,
 "dur": 2.05,
 "text": "They can copy what your hand does.",
 "type": "E",
@@ -1063,7 +1063,7 @@
 },
 {
 "id": "2.28",
-"start": 375.66,
+"start": 378.04,
 "dur": 3.38,
 "text": "What your hand feels, no camera can film.",
 "type": "E",
@@ -1072,7 +1072,7 @@
 },
 {
 "id": "2.29",
-"start": 379.04,
+"start": 381.42,
 "dur": 3.53,
 "text": "So what can you really get in twenty twenty-seven?",
 "type": "E",
@@ -1081,7 +1081,7 @@
 },
 {
 "id": "2.30",
-"start": 382.57,
+"start": 384.95,
 "dur": 3.39,
 "text": "The robots just had their big week in Las Vegas.",
 "type": "S",
@@ -1090,7 +1090,7 @@
 },
 {
 "id": "2.31",
-"start": 385.97,
+"start": 388.35,
 "dur": 2.56,
 "text": "LG stood its home robot on two legs.",
 "type": "M",
@@ -1099,7 +1099,7 @@
 },
 {
 "id": "2.32",
-"start": 388.53,
+"start": 390.91,
 "dur": 7.34,
 "text": "Only a year ago, the company had chosen wheels, partly because wheels are safer around children and pets.",
 "type": "E",
@@ -1108,7 +1108,7 @@
 },
 {
 "id": "2.33",
-"start": 395.87,
+"start": 398.25,
 "dur": 3.33,
 "text": "What will it do for you, and what will it cost?",
 "type": "E",
@@ -1117,7 +1117,7 @@
 },
 {
 "id": "2.34",
-"start": 399.2,
+"start": 401.58,
 "dur": 1.04,
 "text": "LG didn't say.",
 "type": "E",
@@ -1126,7 +1126,7 @@
 },
 {
 "id": "2.35",
-"start": 400.24,
+"start": 402.62,
 "dur": 8.31,
 "text": "But in California, if you get an invite, you can book a pair of humanoid cleaners for up to fifty dollars an hour each.",
 "type": "M",
@@ -1135,7 +1135,7 @@
 },
 {
 "id": "2.36",
-"start": 408.55,
+"start": 410.93,
 "dur": 3.39,
 "text": "Two humans cost about the same, and work faster.",
 "type": "M",
@@ -1144,7 +1144,7 @@
 },
 {
 "id": "2.37",
-"start": 411.94,
+"start": 414.32,
 "dur": 4.29,
 "text": "You can also rent a robot there that folds shirts and towels.",
 "type": "E",
@@ -1153,7 +1153,7 @@
 },
 {
 "id": "2.38",
-"start": 416.24,
+"start": 418.62,
 "dur": 3.74,
 "text": "You can buy a vacuum with an arm that picks up socks.",
 "type": "E",
@@ -1162,7 +1162,7 @@
 },
 {
 "id": "2.39",
-"start": 419.98,
+"start": 422.36,
 "dur": 10.29,
 "text": "And there's a humanoid called Neo, for twenty thousand dollars, but as we finish this film, nobody has confirmed one arriving in a home.",
 "type": "E",
@@ -1171,7 +1171,7 @@
 },
 {
 "id": "2.40",
-"start": 430.26,
+"start": 432.64,
 "dur": 5.72,
 "text": "One humanoid made for company is already being delivered in China, says its maker.",
 "type": "E",
@@ -1180,7 +1180,7 @@
 },
 {
 "id": "2.41",
-"start": 435.99,
+"start": 438.37,
 "dur": 3.03,
 "text": "It runs on its own artificial intelligence.",
 "type": "E",
@@ -1189,7 +1189,7 @@
 },
 {
 "id": "2.42",
-"start": 439.02,
+"start": 441.4,
 "dur": 4.55,
 "text": "More than thirteen thousand people put down a refundable deposit.",
 "type": "E",
@@ -1198,7 +1198,7 @@
 },
 {
 "id": "2.43",
-"start": 443.57,
+"start": 445.95,
 "dur": 2.21,
 "text": "And it can't do a single chore.",
 "type": "E",
@@ -1207,7 +1207,7 @@
 },
 {
 "id": "2.44",
-"start": 445.78,
+"start": 448.16,
 "dur": 2.0,
 "text": "Instead, it holds your hand.",
 "type": "S",
@@ -1216,7 +1216,7 @@
 },
 {
 "id": "2.45",
-"start": 447.78,
+"start": 450.16,
 "dur": 2.62,
 "text": "So this isn't the year of the butler.",
 "type": "E",
@@ -1225,7 +1225,7 @@
 },
 {
 "id": "2.46",
-"start": 450.4,
+"start": 452.78,
 "dur": 3.45,
 "text": "A humanoid that cleans doesn't live with you yet.",
 "type": "E",
@@ -1234,7 +1234,7 @@
 },
 {
 "id": "2.47",
-"start": 453.84,
+"start": 456.22,
 "dur": 1.52,
 "text": "It comes by the hour.",
 "type": "E",
@@ -1243,7 +1243,7 @@
 },
 {
 "id": "2.48",
-"start": 455.36,
+"start": 457.74,
 "dur": 3.16,
 "text": "This is the year of the doorbell.",
 "type": "W",
@@ -1252,7 +1252,7 @@
 },
 {
 "id": "2.49",
-"start": 458.52,
+"start": 460.9,
 "dur": 3.16,
 "text": "All of these robots are missing one thing.",
 "type": "E",
@@ -1261,7 +1261,7 @@
 },
 {
 "id": "2.50",
-"start": 461.68,
+"start": 464.06,
 "dur": 1.18,
 "text": "Your home.",
 "type": "E",
@@ -1270,7 +1270,7 @@
 },
 {
 "id": "2.51",
-"start": 462.86,
+"start": 465.24,
 "dur": 4.12,
 "text": "That empty apartment in India can get new wallpaper every day.",
 "type": "E",
@@ -1279,7 +1279,7 @@
 },
 {
 "id": "2.52",
-"start": 466.98,
+"start": 469.36,
 "dur": 4.18,
 "text": "It will never have your stairs, your dog, or your Monday mornings.",
 "type": "M",
@@ -1288,7 +1288,7 @@
 },
 {
 "id": "2.53",
-"start": 471.16,
+"start": 473.54,
 "dur": 3.67,
 "text": "Every real home a robot sees could make it a little better.",
 "type": "M",
@@ -1297,7 +1297,7 @@
 },
 {
 "id": "2.54",
-"start": 474.83,
+"start": 477.21,
 "dur": 3.44,
 "text": "So most people who build one would love to see yours.",
 "type": "E",
@@ -1306,7 +1306,7 @@
 },
 {
 "id": "2.55",
-"start": 478.27,
+"start": 480.65,
 "dur": 2.31,
 "text": "That makes a look inside worth money.",
 "type": "E",
@@ -1315,7 +1315,7 @@
 },
 {
 "id": "2.56",
-"start": 480.58,
+"start": 482.96,
 "dur": 3.39,
 "text": "And it means the door you open swings both ways.",
 "type": "E",
@@ -1324,7 +1324,7 @@
 },
 {
 "id": "2.57",
-"start": 483.97,
+"start": 486.35,
 "dur": 3.37,
 "text": "What leaves with the robot?",
 "type": "S",
@@ -1333,7 +1333,7 @@
 },
 {
 "id": "3.01",
-"start": 487.34,
+"start": 489.72,
 "dur": 6.28,
 "text": "Last summer, the cleaning service in San Francisco had a policy that said it doesn't sell your data.",
 "type": "E",
@@ -1342,7 +1342,7 @@
 },
 {
 "id": "3.02",
-"start": 493.62,
+"start": 496.0,
 "dur": 2.61,
 "text": "By late November, that had turned around.",
 "type": "E",
@@ -1351,7 +1351,7 @@
 },
 {
 "id": "3.03",
-"start": 496.23,
+"start": 498.61,
 "dur": 3.92,
 "text": "Now the company \"may also sell or license\" it.",
 "type": "E",
@@ -1360,7 +1360,7 @@
 },
 {
 "id": "3.04",
-"start": 500.15,
+"start": 502.53,
 "dur": 3.83,
 "text": "The robot goes home, and a piece of your home may go with it.",
 "type": "M",
@@ -1369,7 +1369,7 @@
 },
 {
 "id": "3.05",
-"start": 503.98,
+"start": 506.36,
 "dur": 0.96,
 "text": "The stairs.",
 "type": "E",
@@ -1378,7 +1378,7 @@
 },
 {
 "id": "3.06",
-"start": 504.94,
+"start": 507.32,
 "dur": 0.91,
 "text": "The dog.",
 "type": "E",
@@ -1387,7 +1387,7 @@
 },
 {
 "id": "3.07",
-"start": 505.85,
+"start": 508.23,
 "dur": 1.68,
 "text": "The pills on the counter.",
 "type": "E",
@@ -1396,7 +1396,7 @@
 },
 {
 "id": "3.08",
-"start": 507.53,
+"start": 509.91,
 "dur": 1.8,
 "text": "You can always send it away.",
 "type": "S",
@@ -1405,7 +1405,7 @@
 },
 {
 "id": "3.09",
-"start": 509.33,
+"start": 511.71,
 "dur": 2.34,
 "text": "But that only stops the next picture.",
 "type": "E",
@@ -1414,7 +1414,7 @@
 },
 {
 "id": "3.10",
-"start": 511.67,
+"start": 514.05,
 "dur": 3.25,
 "text": "What happens to the rest is in the part you scrolled past.",
 "type": "E",
@@ -1423,7 +1423,7 @@
 },
 {
 "id": "3.11",
-"start": 514.92,
+"start": 517.3,
 "dur": 2.29,
 "text": "Next time, read that part first.",
 "type": "E",
@@ -1432,7 +1432,7 @@
 },
 {
 "id": "3.12",
-"start": 517.21,
+"start": 519.59,
 "dur": 1.62,
 "text": "Then open the door.",
 "type": "E",
@@ -1441,7 +1441,7 @@
 },
 {
 "id": "3.13",
-"start": 518.83,
+"start": 521.21,
 "dur": 1.37,
 "text": "Or don't.",
 "type": "E",
@@ -1450,7 +1450,7 @@
 },
 {
 "id": "3.14",
-"start": 520.2,
+"start": 522.58,
 "dur": 3.22,
 "text": "Humanoid robots ring one doorbell at a time.",
 "type": "E",
@@ -1459,7 +1459,7 @@
 },
 {
 "id": "3.15",
-"start": 523.42,
+"start": 525.8,
 "dur": 2.53,
 "text": "Superintelligence will ring them all.",
 "type": "W",
@@ -1468,7 +1468,7 @@
 },
 {
 "id": "3.16",
-"start": 525.95,
+"start": 528.33,
 "dur": 3.32,
 "text": "This channel wants that to be a good day behind every door.",
 "type": "W",
@@ -1477,7 +1477,7 @@
 },
 {
 "id": "3.17",
-"start": 529.27,
+"start": 531.65,
 "dur": 0.85,
 "text": "Are you in?",
 "type": "W",
@@ -1486,7 +1486,7 @@
 },
 {
 "id": "3.18",
-"start": 530.12,
+"start": 532.5,
 "dur": 1.06,
 "text": "Subscribe.",
 "type": "E",
@@ -1495,7 +1495,7 @@
 },
 {
 "id": "3.19",
-"start": 531.18,
+"start": 533.56,
 "dur": 2.19,
 "text": "Want to learn how films like this are made?",
 "type": "E",
@@ -1504,7 +1504,7 @@
 },
 {
 "id": "3.20",
-"start": 533.37,
+"start": 535.75,
 "dur": 1.69,
 "text": "I will share my knowledge soon.",
 "type": "E",
@@ -1513,7 +1513,7 @@
 },
 {
 "id": "3.21",
-"start": 535.06,
+"start": 537.44,
 "dur": 2.75,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",
@@ -1522,7 +1522,7 @@
 },
 {
 "id": "3.22",
-"start": 537.81,
+"start": 540.19,
 "dur": 3.44,
 "text": "Well, at least there's nobody in the vacuum.",
 "type": "S",
@@ -1531,7 +1531,7 @@
 },
 {
 "id": "3.23",
-"start": 541.25,
+"start": 543.63,
 "dur": 5.37,
 "text": "One man hooked his up to a PlayStation controller, because he wanted to steer it himself.",
 "type": "M",
@@ -1540,7 +1540,7 @@
 },
 {
 "id": "3.24",
-"start": 546.62,
+"start": 549.0,
 "dur": 3.83,
 "text": "And suddenly he could reach about seven thousand others.",
 "type": "E",
@@ -1549,7 +1549,7 @@
 },
 {
 "id": "3.25",
-"start": 550.45,
+"start": 552.83,
 "dur": 5.73,
 "text": "Strangers' vacuums, in strangers' homes, with the cameras and the microphones live.",
 "type": "E",
@@ -1558,7 +1558,7 @@
 },
 {
 "id": "3.26",
-"start": 556.18,
+"start": 558.56,
 "dur": 2.29,
 "text": "In twenty-four countries.",
 "type": "E",
@@ -1567,7 +1567,7 @@
 },
 {
 "id": "3.27",
-"start": 558.47,
+"start": 560.85,
 "dur": 1.4,
 "text": "He hadn't broken in.",
 "type": "E",
@@ -1576,7 +1576,7 @@
 },
 {
 "id": "3.28",
-"start": 559.87,
+"start": 562.25,
 "dur": 1.64,
 "text": "The door was just open.",
 "type": "E",
@@ -1585,7 +1585,7 @@
 },
 {
 "id": "3.29",
-"start": 561.51,
+"start": 563.89,
 "dur": 4.56,
 "text": "It's been shut since, though he said back then that others were still open.",
 "type": "E",
@@ -1594,7 +1594,7 @@
 },
 {
 "id": "3.30",
-"start": 566.07,
+"start": 568.45,
 "dur": 3.65,
 "text": "In Europe, a device like that has to be locked by law.",
 "type": "E",
@@ -1603,7 +1603,7 @@
 },
 {
 "id": "3.31",
-"start": 569.72,
+"start": 572.1,
 "dur": 2.63,
 "text": "In America, that depends on your state.",
 "type": "E",
@@ -1612,7 +1612,7 @@
 },
 {
 "id": "3.32",
-"start": 572.35,
+"start": 574.73,
 "dur": 3.3,
 "text": "But no law can do anything about gravity.",
 "type": "E",
@@ -1621,7 +1621,7 @@
 },
 {
 "id": "3.33",
-"start": 575.65,
+"start": 578.03,
 "dur": 4.04,
 "text": "If there's a robot under your sofa, you can thank Rodney Brooks.",
 "type": "E",
@@ -1630,7 +1630,7 @@
 },
 {
 "id": "3.34",
-"start": 579.69,
+"start": 582.07,
 "dur": 4.81,
 "text": "He helped give the world the Roomba, and he's sure of one thing about it.",
 "type": "E",
@@ -1639,8 +1639,8 @@
 },
 {
 "id": "3.35",
-"start": 584.5,
-"dur": 10.02,
+"start": 586.88,
+"dur": 9.32,
 "text": "[CLIP C10]",
 "type": "C",
 "picture": "Clip C10 bildfüllend, Bauchbinde: RODNEY BROOKS · Roboticist · UC Berkeley, 2026; Untertitel",
@@ -1648,7 +1648,7 @@
 },
 {
 "id": "3.36",
-"start": 594.52,
+"start": 596.2,
 "dur": 3.85,
 "text": "A robot on two legs doesn't need stairs to fall.",
 "type": "E",
@@ -1657,7 +1657,7 @@
 },
 {
 "id": "3.37",
-"start": 598.37,
+"start": 600.05,
 "dur": 2.88,
 "text": "And Henry Evans worries about who's underneath.",
 "type": "E",
@@ -1666,7 +1666,7 @@
 },
 {
 "id": "3.38",
-"start": 601.25,
+"start": 602.93,
 "dur": 3.97,
 "text": "Press the emergency stop on a robot with wheels, and it freezes.",
 "type": "E",
@@ -1675,7 +1675,7 @@
 },
 {
 "id": "3.39",
-"start": 605.22,
+"start": 606.9,
 "dur": 6.21,
 "text": "Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"",
 "type": "E",
@@ -1684,7 +1684,7 @@
 },
 {
 "id": "3.40",
-"start": 611.43,
+"start": 613.11,
 "dur": 2.02,
 "text": "Henry would be that patient.",
 "type": "E",
@@ -1693,7 +1693,7 @@
 },
 {
 "id": "3.41",
-"start": 613.45,
+"start": 615.13,
 "dur": 2.69,
 "text": "He's been paralyzed for more than twenty years.",
 "type": "E",
@@ -1702,7 +1702,7 @@
 },
 {
 "id": "3.42",
-"start": 616.14,
+"start": 617.82,
 "dur": 1.71,
 "text": "He can't step aside.",
 "type": "E",
@@ -1711,7 +1711,7 @@
 },
 {
 "id": "3.43",
-"start": 617.85,
+"start": 619.53,
 "dur": 2.25,
 "text": "For this year, at least, he's right.",
 "type": "E",
@@ -1720,7 +1720,7 @@
 },
 {
 "id": "3.44",
-"start": 620.1,
+"start": 621.78,
 "dur": 4.5,
 "text": "The robot he uses at home has wheels, and even that one is still on trial.",
 "type": "S",
@@ -1729,7 +1729,7 @@
 },
 {
 "id": "3.45",
-"start": 624.6,
+"start": 626.28,
 "dur": 1.5,
 "text": "The legs can wait.",
 "type": "E",
@@ -1738,7 +1738,7 @@
 },
 {
 "id": "3.46",
-"start": 626.1,
+"start": 627.78,
 "dur": 2.8,
 "text": "So there may be a stranger at the controls.",
 "type": "E",
@@ -1747,7 +1747,7 @@
 },
 {
 "id": "3.47",
-"start": 628.9,
+"start": 630.58,
 "dur": 1.79,
 "text": "There are strangers in the hands.",
 "type": "E",
@@ -1756,7 +1756,7 @@
 },
 {
 "id": "3.48",
-"start": 630.69,
+"start": 632.37,
 "dur": 2.68,
 "text": "On a bad day, there's one behind the eyes.",
 "type": "E",
@@ -1765,7 +1765,7 @@
 },
 {
 "id": "3.49",
-"start": 633.37,
+"start": 635.05,
 "dur": 2.79,
 "text": "And if the thing falls, it falls on you.",
 "type": "M",
@@ -1774,7 +1774,7 @@
 },
 {
 "id": "3.50",
-"start": 636.16,
+"start": 637.84,
 "dur": 3.57,
 "text": "Why on earth would you open the door?",
 "type": "S",
@@ -1783,7 +1783,7 @@
 },
 {
 "id": "4.01",
-"start": 639.73,
+"start": 641.41,
 "dur": 2.56,
 "text": "Ask Brenda Marquis, in New Hampshire.",
 "type": "S",
@@ -1792,7 +1792,7 @@
 },
 {
 "id": "4.02",
-"start": 642.29,
+"start": 643.97,
 "dur": 5.49,
 "text": "She gets around in a wheelchair, and her husband Brian lives with a brain injury and dementia.",
 "type": "E",
@@ -1801,7 +1801,7 @@
 },
 {
 "id": "4.03",
-"start": 647.78,
+"start": 649.46,
 "dur": 5.3,
 "text": "They both need care, and on paper, they get it: a hundred and twelve hours a week.",
 "type": "E",
@@ -1810,7 +1810,7 @@
 },
 {
 "id": "4.04",
-"start": 653.08,
+"start": 654.76,
 "dur": 2.4,
 "text": "That's about every waking hour there is.",
 "type": "E",
@@ -1819,7 +1819,7 @@
 },
 {
 "id": "4.05",
-"start": 655.48,
+"start": 657.16,
 "dur": 2.87,
 "text": "The two of them struggle to fill even twenty.",
 "type": "E",
@@ -1828,7 +1828,7 @@
 },
 {
 "id": "4.06",
-"start": 658.35,
+"start": 660.03,
 "dur": 2.61,
 "text": "The rest of the help never rings the bell.",
 "type": "E",
@@ -1837,7 +1837,7 @@
 },
 {
 "id": "4.07",
-"start": 660.96,
+"start": 662.64,
 "dur": 3.35,
 "text": "So now there's a robot in their apartment, on trial.",
 "type": "S",
@@ -1846,7 +1846,7 @@
 },
 {
 "id": "4.08",
-"start": 664.31,
+"start": 665.99,
 "dur": 1.7,
 "text": "You wouldn't cast it in a movie.",
 "type": "E",
@@ -1855,7 +1855,7 @@
 },
 {
 "id": "4.09",
-"start": 666.01,
+"start": 667.69,
 "dur": 1.67,
 "text": "It looks like a coat hanger.",
 "type": "E",
@@ -1864,7 +1864,7 @@
 },
 {
 "id": "4.10",
-"start": 667.68,
+"start": 669.36,
 "dur": 1.77,
 "text": "And who's behind this one?",
 "type": "E",
@@ -1873,7 +1873,7 @@
 },
 {
 "id": "4.11",
-"start": 669.45,
+"start": 671.13,
 "dur": 5.22,
 "text": "It follows a plan made for Brian, and the plan hangs on their wall, for everyone to read.",
 "type": "M",
@@ -1882,7 +1882,7 @@
 },
 {
 "id": "4.12",
-"start": 674.67,
+"start": 676.35,
 "dur": 2.46,
 "text": "The robot does twenty-seven things for him.",
 "type": "E",
@@ -1891,7 +1891,7 @@
 },
 {
 "id": "4.13",
-"start": 677.13,
+"start": 678.81,
 "dur": 1.47,
 "text": "It remembers his medicine.",
 "type": "E",
@@ -1900,7 +1900,7 @@
 },
 {
 "id": "4.14",
-"start": 678.6,
+"start": 680.28,
 "dur": 1.68,
 "text": "It nudges him to eat his lunch.",
 "type": "E",
@@ -1909,7 +1909,7 @@
 },
 {
 "id": "4.15",
-"start": 680.28,
+"start": 681.96,
 "dur": 3.12,
 "text": "And when he goes into the bathroom, it reminds him to wash.",
 "type": "E",
@@ -1918,7 +1918,7 @@
 },
 {
 "id": "4.16",
-"start": 683.4,
+"start": 685.08,
 "dur": 2.19,
 "text": "Ask him what that changed.",
 "type": "S",
@@ -1927,8 +1927,8 @@
 },
 {
 "id": "4.17",
-"start": 685.59,
-"dur": 10.03,
+"start": 687.27,
+"dur": 14.89,
 "text": "[CLIP C3]",
 "type": "C",
 "picture": "Clip C3 bildfüllend, Bauchbinde: BRIAN MARQUIS · New Hampshire · AP, 2026; Untertitel",
@@ -1936,7 +1936,7 @@
 },
 {
 "id": "4.18",
-"start": 695.62,
+"start": 702.16,
 "dur": 1.19,
 "text": "And Brenda?",
 "type": "E",
@@ -1945,7 +1945,7 @@
 },
 {
 "id": "4.19",
-"start": 696.81,
+"start": 703.35,
 "dur": 3.05,
 "text": "The best thing it does for her happens at the front door.",
 "type": "E",
@@ -1954,7 +1954,7 @@
 },
 {
 "id": "4.20",
-"start": 699.86,
+"start": 706.4,
 "dur": 1.1,
 "text": "Out she goes.",
 "type": "S",
@@ -1963,7 +1963,7 @@
 },
 {
 "id": "4.21",
-"start": 700.96,
+"start": 707.5,
 "dur": 2.74,
 "text": "There's a mahjong game she can finally get to.",
 "type": "E",
@@ -1972,7 +1972,7 @@
 },
 {
 "id": "4.22",
-"start": 703.7,
+"start": 710.24,
 "dur": 4.58,
 "text": "If you've ever cared for someone at home, you know what a few hours like that are worth.",
 "type": "S",
@@ -1981,7 +1981,7 @@
 },
 {
 "id": "4.23",
-"start": 708.28,
+"start": 714.82,
 "dur": 2.69,
 "text": "All this time, you've been watching who comes in.",
 "type": "E",
@@ -1990,7 +1990,7 @@
 },
 {
 "id": "4.24",
-"start": 710.97,
+"start": 717.51,
 "dur": 3.52,
 "text": "But a robot can also be the reason somebody gets to go out.",
 "type": "E",
@@ -1999,7 +1999,7 @@
 },
 {
 "id": "4.25",
-"start": 714.49,
+"start": 721.03,
 "dur": 2.69,
 "text": "And if it's your own body that keeps you in?",
 "type": "E",
@@ -2008,7 +2008,7 @@
 },
 {
 "id": "4.26",
-"start": 717.18,
+"start": 723.72,
 "dur": 2.36,
 "text": "There's a rule as old as humanity.",
 "type": "E",
@@ -2017,7 +2017,7 @@
 },
 {
 "id": "4.27",
-"start": 719.54,
+"start": 726.08,
 "dur": 2.82,
 "text": "To be somewhere, you have to bring your body.",
 "type": "E",
@@ -2026,7 +2026,7 @@
 },
 {
 "id": "4.28",
-"start": 722.36,
+"start": 728.9,
 "dur": 1.68,
 "text": "You've missed things because of it.",
 "type": "E",
@@ -2035,7 +2035,7 @@
 },
 {
 "id": "4.29",
-"start": 724.04,
+"start": 730.58,
 "dur": 0.92,
 "text": "A wedding.",
 "type": "E",
@@ -2044,7 +2044,7 @@
 },
 {
 "id": "4.30",
-"start": 724.96,
+"start": 731.5,
 "dur": 1.13,
 "text": "A goodbye.",
 "type": "E",
@@ -2053,7 +2053,7 @@
 },
 {
 "id": "4.31",
-"start": 726.09,
+"start": 732.63,
 "dur": 3.46,
 "text": "If you wanted to hold somebody's hand, you had to go there.",
 "type": "M",
@@ -2062,7 +2062,7 @@
 },
 {
 "id": "4.32",
-"start": 729.55,
+"start": 736.09,
 "dur": 2.59,
 "text": "Then the telephone let your voice go out alone.",
 "type": "E",
@@ -2071,7 +2071,7 @@
 },
 {
 "id": "4.33",
-"start": 732.14,
+"start": 738.68,
 "dur": 1.85,
 "text": "The screen let your face go.",
 "type": "E",
@@ -2080,7 +2080,7 @@
 },
 {
 "id": "4.34",
-"start": 733.99,
+"start": 740.53,
 "dur": 1.68,
 "text": "Your hands stayed home.",
 "type": "E",
@@ -2089,7 +2089,7 @@
 },
 {
 "id": "4.35",
-"start": 735.67,
+"start": 742.21,
 "dur": 3.12,
 "text": "And if your body couldn't leave, neither could you.",
 "type": "E",
@@ -2098,7 +2098,7 @@
 },
 {
 "id": "4.36",
-"start": 738.79,
+"start": 745.33,
 "dur": 3.98,
 "text": "Georgena Moran can't move anything below her shoulders.",
 "type": "E",
@@ -2107,7 +2107,7 @@
 },
 {
 "id": "4.37",
-"start": 742.77,
+"start": 749.31,
 "dur": 4.55,
 "text": "Her sisters are at a museum in San Francisco, and she's in Portland.",
 "type": "E",
@@ -2116,7 +2116,7 @@
 },
 {
 "id": "4.38",
-"start": 747.32,
+"start": 753.86,
 "dur": 3.58,
 "text": "But she's there too, as a robot, right beside them.",
 "type": "M",
@@ -2125,7 +2125,7 @@
 },
 {
 "id": "4.39",
-"start": 750.9,
+"start": 757.44,
 "dur": 4.51,
 "text": "Even her wife gets a turn, against a diver in the museum's aquarium.",
 "type": "S",
@@ -2134,7 +2134,7 @@
 },
 {
 "id": "4.40",
-"start": 755.41,
+"start": 761.95,
 "dur": 2.11,
 "text": "Rock, paper, scissors.",
 "type": "M",
@@ -2143,7 +2143,7 @@
 },
 {
 "id": "4.41",
-"start": 757.52,
+"start": 764.06,
 "dur": 1.38,
 "text": "The robot loses.",
 "type": "E",
@@ -2152,7 +2152,7 @@
 },
 {
 "id": "4.42",
-"start": 758.9,
+"start": 765.44,
 "dur": 2.17,
 "text": "The diver flips upside down.",
 "type": "S",
@@ -2161,7 +2161,7 @@
 },
 {
 "id": "4.43",
-"start": 761.07,
+"start": 767.61,
 "dur": 3.69,
 "text": "So who was at the museum with her sisters that day?",
 "type": "E",
@@ -2170,7 +2170,7 @@
 },
 {
 "id": "4.44",
-"start": 764.76,
+"start": 771.3,
 "dur": 1.2,
 "text": "A machine?",
 "type": "E",
@@ -2179,7 +2179,7 @@
 },
 {
 "id": "4.45",
-"start": 765.96,
+"start": 772.5,
 "dur": 2.22,
 "text": "Her body never left Portland.",
 "type": "E",
@@ -2188,7 +2188,7 @@
 },
 {
 "id": "4.46",
-"start": 768.18,
+"start": 774.72,
 "dur": 1.72,
 "text": "Georgena did.",
 "type": "E",
@@ -2197,8 +2197,8 @@
 },
 {
 "id": "4.47",
-"start": 769.9,
-"dur": 9.03,
+"start": 776.44,
+"dur": 8.98,
 "text": "[CLIP C2]",
 "type": "C",
 "picture": "Clip C2 bildfüllend, Bauchbinde: GEORGENA MORAN · Portland, Oregon · Hello Robot, 2026; Untertitel",
@@ -2206,7 +2206,7 @@
 },
 {
 "id": "4.48",
-"start": 778.93,
+"start": 785.42,
 "dur": 2.64,
 "text": "For Georgena, it was a day out.",
 "type": "E",
@@ -2215,7 +2215,7 @@
 },
 {
 "id": "4.49",
-"start": 781.57,
+"start": 788.06,
 "dur": 3.39,
 "text": "For Aya Kaji, in Tokyo, it's a job.",
 "type": "E",
@@ -2224,7 +2224,7 @@
 },
 {
 "id": "4.50",
-"start": 784.96,
+"start": 791.45,
 "dur": 3.76,
 "text": "She's thirty-nine, and she hasn't been able to walk for years.",
 "type": "E",
@@ -2233,7 +2233,7 @@
 },
 {
 "id": "4.51",
-"start": 788.72,
+"start": 795.21,
 "dur": 3.48,
 "text": "Now she takes strangers for walks through the old part of town.",
 "type": "S",
@@ -2242,7 +2242,7 @@
 },
 {
 "id": "4.52",
-"start": 792.2,
+"start": 798.69,
 "dur": 5.72,
 "text": "They carry her on one shoulder, as a robot the size of a parrot, and she shows them around from home.",
 "type": "M",
@@ -2251,7 +2251,7 @@
 },
 {
 "id": "4.53",
-"start": 797.92,
+"start": 804.41,
 "dur": 2.51,
 "text": "With the money, she goes to sumo shows.",
 "type": "E",
@@ -2260,7 +2260,7 @@
 },
 {
 "id": "4.54",
-"start": 800.43,
+"start": 806.92,
 "dur": 2.06,
 "text": "\"Selfishly,\" she says.",
 "type": "E",
@@ -2269,7 +2269,7 @@
 },
 {
 "id": "4.55",
-"start": 802.49,
+"start": 808.98,
 "dur": 3.59,
 "text": "Another pilot, says her company, has bought a home of her own.",
 "type": "E",
@@ -2278,7 +2278,7 @@
 },
 {
 "id": "4.56",
-"start": 806.08,
+"start": 812.57,
 "dur": 5.33,
 "text": "But how would you know there's a person in there, and not just a clever toy?",
 "type": "S",
@@ -2287,7 +2287,7 @@
 },
 {
 "id": "4.57",
-"start": 811.41,
+"start": 817.9,
 "dur": 3.38,
 "text": "Some robots in Tokyo answer that without a word.",
 "type": "S",
@@ -2296,7 +2296,7 @@
 },
 {
 "id": "4.58",
-"start": 814.79,
+"start": 821.28,
 "dur": 3.05,
 "text": "Their eyes light up only when somebody is inside.",
 "type": "E",
@@ -2305,7 +2305,7 @@
 },
 {
 "id": "4.59",
-"start": 817.84,
+"start": 824.33,
 "dur": 2.17,
 "text": "Dark eyes, and it's a thing.",
 "type": "E",
@@ -2314,7 +2314,7 @@
 },
 {
 "id": "4.60",
-"start": 820.01,
+"start": 826.5,
 "dur": 2.26,
 "text": "Bright eyes, and it's someone.",
 "type": "E",
@@ -2323,7 +2323,7 @@
 },
 {
 "id": "4.61",
-"start": 822.27,
+"start": 828.76,
 "dur": 4.1,
 "text": "So you can tell, the company says, \"when there's a soul in there.\"",
 "type": "E",
@@ -2332,7 +2332,7 @@
 },
 {
 "id": "4.62",
-"start": 826.37,
+"start": 832.86,
 "dur": 3.17,
 "text": "And then, that someone speaks to you.",
 "type": "S",
@@ -2341,8 +2341,8 @@
 },
 {
 "id": "4.63",
-"start": 829.54,
-"dur": 9.03,
+"start": 836.03,
+"dur": 11.01,
 "text": "[CLIP C8]",
 "type": "C",
 "picture": "Clip C8 bildfüllend, Bauchbinde: CHIFUYU · Robot pilot, Tokyo · DamiLee, 2025; Untertitel",
@@ -2350,7 +2350,7 @@
 },
 {
 "id": "4.64",
-"start": 838.57,
+"start": 847.04,
 "dur": 4.98,
 "text": "That's a stranger, somewhere else, looking at you out of a robot.",
 "type": "E",
@@ -2359,7 +2359,7 @@
 },
 {
 "id": "4.65",
-"start": 843.55,
+"start": 852.02,
 "dur": 3.66,
 "text": "It's exactly what stood in your bathroom on Saturday morning.",
 "type": "S",
@@ -2368,7 +2368,7 @@
 },
 {
 "id": "4.66",
-"start": 847.21,
+"start": 855.68,
 "dur": 2.23,
 "text": "Why does this one feel so different?",
 "type": "E",
@@ -2377,7 +2377,7 @@
 },
 {
 "id": "4.67",
-"start": 849.44,
+"start": 857.91,
 "dur": 2.36,
 "text": "Because this one said hello.",
 "type": "E",
@@ -2386,7 +2386,7 @@
 },
 {
 "id": "4.68",
-"start": 851.8,
+"start": 860.27,
 "dur": 2.53,
 "text": "A stranger in hiding is an intruder.",
 "type": "E",
@@ -2395,7 +2395,7 @@
 },
 {
 "id": "4.69",
-"start": 854.33,
+"start": 862.8,
 "dur": 2.4,
 "text": "A stranger with a name is a guest.",
 "type": "E",
@@ -2404,7 +2404,7 @@
 },
 {
 "id": "4.70",
-"start": 856.73,
+"start": 865.2,
 "dur": 3.9,
 "text": "And sometimes, the one inside isn't a stranger at all.",
 "type": "E",
@@ -2413,7 +2413,7 @@
 },
 {
 "id": "4.71",
-"start": 860.63,
+"start": 869.1,
 "dur": 4.04,
 "text": "Henry Evans, the man who can't step aside, has a granddaughter.",
 "type": "E",
@@ -2422,7 +2422,7 @@
 },
 {
 "id": "4.72",
-"start": 864.67,
+"start": 873.14,
 "dur": 2.31,
 "text": "When she was a toddler, she ignored him.",
 "type": "M",
@@ -2431,7 +2431,7 @@
 },
 {
 "id": "4.73",
-"start": 866.98,
+"start": 875.45,
 "dur": 4.31,
 "text": "He can't speak, either, and small children play with whoever plays back.",
 "type": "E",
@@ -2440,7 +2440,7 @@
 },
 {
 "id": "4.74",
-"start": 871.29,
+"start": 879.76,
 "dur": 1.57,
 "text": "Her grandfather couldn't.",
 "type": "E",
@@ -2449,7 +2449,7 @@
 },
 {
 "id": "4.75",
-"start": 872.86,
+"start": 881.33,
 "dur": 4.11,
 "text": "Then one day, a few years ago, a robot came rolling up to her.",
 "type": "S",
@@ -2458,7 +2458,7 @@
 },
 {
 "id": "4.76",
-"start": 876.97,
+"start": 885.44,
 "dur": 5.18,
 "text": "A plain thing on wheels, with a tablet, and on the tablet was a picture of her grandpa.",
 "type": "M",
@@ -2467,7 +2467,7 @@
 },
 {
 "id": "4.77",
-"start": 882.15,
+"start": 890.62,
 "dur": 1.4,
 "text": "It wanted to play.",
 "type": "E",
@@ -2476,7 +2476,7 @@
 },
 {
 "id": "4.78",
-"start": 883.55,
+"start": 892.02,
 "dur": 1.23,
 "text": "It was him.",
 "type": "E",
@@ -2485,7 +2485,7 @@
 },
 {
 "id": "4.79",
-"start": 884.78,
+"start": 893.25,
 "dur": 3.39,
 "text": "He tells the rest himself, in the voice his computer gives him.",
 "type": "E",
@@ -2494,7 +2494,7 @@
 },
 {
 "id": "4.80",
-"start": 888.17,
+"start": 896.64,
 "dur": 2.54,
 "text": "The robot is called Stretch.",
 "type": "E",
@@ -2503,8 +2503,8 @@
 },
 {
 "id": "4.81",
-"start": 890.71,
-"dur": 12.03,
+"start": 899.18,
+"dur": 10.33,
 "text": "[CLIP C1]",
 "type": "C",
 "picture": "Clip C1 bildfüllend, Bauchbinde: HENRY EVANS · Hello Robot, 2023; Untertitel",
@@ -2512,7 +2512,7 @@
 },
 {
 "id": "5.01",
-"start": 902.74,
+"start": 909.51,
 "dur": 0.88,
 "text": "Him.",
 "type": "E",
@@ -2521,7 +2521,7 @@
 },
 {
 "id": "5.02",
-"start": 903.62,
+"start": 910.39,
 "dur": 1.43,
 "text": "Not the robot.",
 "type": "E",
@@ -2530,7 +2530,7 @@
 },
 {
 "id": "5.03",
-"start": 905.05,
+"start": 911.82,
 "dur": 2.03,
 "text": "He had been there the whole time.",
 "type": "E",
@@ -2539,7 +2539,7 @@
 },
 {
 "id": "5.04",
-"start": 907.08,
+"start": 913.85,
 "dur": 2.11,
 "text": "It took a robot to let him in.",
 "type": "E",
@@ -2548,7 +2548,7 @@
 },
 {
 "id": "5.05",
-"start": 909.19,
+"start": 915.96,
 "dur": 2.46,
 "text": "Maybe there's someone like that in your family.",
 "type": "E",
@@ -2557,7 +2557,7 @@
 },
 {
 "id": "5.06",
-"start": 911.65,
+"start": 918.42,
 "dur": 2.37,
 "text": "Still there, and out of reach.",
 "type": "E",
@@ -2566,7 +2566,7 @@
 },
 {
 "id": "5.07",
-"start": 914.02,
+"start": 920.79,
 "dur": 1.56,
 "text": "Somebody's in there.",
 "type": "E",
@@ -2575,7 +2575,7 @@
 },
 {
 "id": "5.08",
-"start": 915.58,
+"start": 922.35,
 "dur": 4.19,
 "text": "On Saturday morning, that was the thought that made you wish you'd made the bed.",
 "type": "S",
@@ -2584,7 +2584,7 @@
 },
 {
 "id": "5.09",
-"start": 919.77,
+"start": 926.54,
 "dur": 3.06,
 "text": "And it turns out to be the best thing about these machines.",
 "type": "E",
@@ -2593,7 +2593,7 @@
 },
 {
 "id": "5.10",
-"start": 922.83,
+"start": 929.6,
 "dur": 2.86,
 "text": "A robot can hold your hand all by itself.",
 "type": "E",
@@ -2602,7 +2602,7 @@
 },
 {
 "id": "5.11",
-"start": 925.69,
+"start": 932.46,
 "dur": 2.48,
 "text": "But then nobody is holding your hand.",
 "type": "E",
@@ -2611,7 +2611,7 @@
 },
 {
 "id": "5.12",
-"start": 928.17,
+"start": 934.94,
 "dur": 5.4,
 "text": "There's no bigger job in a home than being there for someone, and no machine can do it for you.",
 "type": "E",
@@ -2620,7 +2620,7 @@
 },
 {
 "id": "5.13",
-"start": 933.57,
+"start": 940.34,
 "dur": 2.36,
 "text": "It can only carry the one who does.",
 "type": "E",
@@ -2629,7 +2629,7 @@
 },
 {
 "id": "5.14",
-"start": 935.93,
+"start": 942.7,
 "dur": 1.48,
 "text": "Your doorbell rings.",
 "type": "E",
@@ -2638,7 +2638,7 @@
 },
 {
 "id": "5.15",
-"start": 937.41,
+"start": 944.18,
 "dur": 3.6,
 "text": "There it is again on your mat, socks on, ready to work.",
 "type": "S",
@@ -2647,7 +2647,7 @@
 },
 {
 "id": "5.16",
-"start": 941.01,
+"start": 947.78,
 "dur": 3.05,
 "text": "But this time, you stay right where you are.",
 "type": "S",
@@ -2656,7 +2656,7 @@
 },
 {
 "id": "5.17",
-"start": 944.06,
+"start": 950.83,
 "dur": 5.32,
 "text": "For thousands of years, people have called the same two words through a closed door.",
 "type": "M",
@@ -2665,7 +2665,7 @@
 },
 {
 "id": "5.18",
-"start": 949.38,
+"start": 956.15,
 "dur": 1.11,
 "text": "Who's there?",
 "type": "W",
@@ -2674,7 +2674,7 @@
 },
 {
 "id": "5.19",
-"start": 950.49,
+"start": 957.26,
 "dur": 4.28,
 "text": "That was enough, because whoever knocked was whoever stood there.",
 "type": "E",
@@ -2683,7 +2683,7 @@
 },
 {
 "id": "5.20",
-"start": 954.77,
+"start": 961.54,
 "dur": 4.48,
 "text": "Now the body can be on your mat, and the person somewhere else entirely.",
 "type": "M",
@@ -2692,7 +2692,7 @@
 },
 {
 "id": "5.21",
-"start": 959.25,
+"start": 966.02,
 "dur": 2.03,
 "text": "So you need one more word.",
 "type": "E",
@@ -2701,7 +2701,7 @@
 },
 {
 "id": "5.22",
-"start": 961.28,
+"start": 968.05,
 "dur": 1.27,
 "text": "Who's in there?",
 "type": "W",
@@ -2710,7 +2710,7 @@
 },
 {
 "id": "5.23",
-"start": 962.55,
+"start": 969.32,
 "dur": 4.26,
 "text": "It feels a little silly, saying that to a machine on your own doorstep.",
 "type": "S",
@@ -2719,7 +2719,7 @@
 },
 {
 "id": "5.24",
-"start": 966.81,
+"start": 973.58,
 "dur": 1.59,
 "text": "That's all it costs you.",
 "type": "E",
@@ -2728,7 +2728,7 @@
 },
 {
 "id": "5.25",
-"start": 968.4,
+"start": 975.17,
 "dur": 1.78,
 "text": "And then you wait.",
 "type": "S",
@@ -2737,7 +2737,7 @@
 },
 {
 "id": "5.26",
-"start": 970.18,
+"start": 976.95,
 "dur": 2.28,
 "text": "A good answer takes ten seconds.",
 "type": "E",
@@ -2746,7 +2746,7 @@
 },
 {
 "id": "5.27",
-"start": 972.46,
+"start": 979.23,
 "dur": 1.63,
 "text": "Somebody tells you their name.",
 "type": "E",
@@ -2755,7 +2755,7 @@
 },
 {
 "id": "5.28",
-"start": 974.09,
+"start": 980.86,
 "dur": 5.17,
 "text": "They're steering, nobody else is watching, and if they break something, the company pays.",
 "type": "E",
@@ -2764,7 +2764,7 @@
 },
 {
 "id": "5.29",
-"start": 979.26,
+"start": 986.03,
 "dur": 4.73,
 "text": "But a robot that can't tell you who's inside doesn't come inside.",
 "type": "E",
@@ -2773,7 +2773,7 @@
 },
 {
 "id": "5.30",
-"start": 983.99,
+"start": 990.76,
 "dur": 7.77,
 "text": "One day, there may really be nobody at the controls, only an artificial intelligence that's smarter than anyone you know.",
 "type": "M",
@@ -2782,7 +2782,7 @@
 },
 {
 "id": "5.31",
-"start": 991.76,
+"start": 998.53,
 "dur": 1.11,
 "text": "Ask anyway.",
 "type": "E",
@@ -2791,7 +2791,7 @@
 },
 {
 "id": "5.32",
-"start": 992.87,
+"start": 999.64,
 "dur": 1.18,
 "text": "Somebody taught it.",
 "type": "E",
@@ -2800,7 +2800,7 @@
 },
 {
 "id": "5.33",
-"start": 994.05,
+"start": 1000.82,
 "dur": 1.17,
 "text": "Somebody owns it.",
 "type": "E",
@@ -2809,7 +2809,7 @@
 },
 {
 "id": "5.34",
-"start": 995.22,
+"start": 1001.99,
 "dur": 3.76,
 "text": "Somebody decides what happens to everything it sees in your home.",
 "type": "E",
@@ -2818,7 +2818,7 @@
 },
 {
 "id": "5.35",
-"start": 998.98,
+"start": 1005.75,
 "dur": 2.12,
 "text": "There is always somebody in there.",
 "type": "E",
@@ -2827,7 +2827,7 @@
 },
 {
 "id": "5.36",
-"start": 1001.1,
+"start": 1007.87,
 "dur": 2.17,
 "text": "Any company can build that answer in.",
 "type": "E",
@@ -2836,7 +2836,7 @@
 },
 {
 "id": "5.37",
-"start": 1003.27,
+"start": 1010.04,
 "dur": 2.24,
 "text": "One in Tokyo did it with a pair of eyes.",
 "type": "E",
@@ -2845,7 +2845,7 @@
 },
 {
 "id": "5.38",
-"start": 1005.51,
+"start": 1012.28,
 "dur": 2.05,
 "text": "Any government can make it the law.",
 "type": "E",
@@ -2854,7 +2854,7 @@
 },
 {
 "id": "5.39",
-"start": 1007.56,
+"start": 1014.33,
 "dur": 2.2,
 "text": "Until they do, it's up to you.",
 "type": "S",
@@ -2863,7 +2863,7 @@
 },
 {
 "id": "5.40",
-"start": 1009.76,
+"start": 1016.53,
 "dur": 3.83,
 "text": "A home robot that nobody lets into a home is worth nothing.",
 "type": "M",
@@ -2872,7 +2872,7 @@
 },
 {
 "id": "5.41",
-"start": 1013.59,
+"start": 1020.36,
 "dur": 1.39,
 "text": "And it's your door.",
 "type": "W",
@@ -2881,7 +2881,7 @@
 },
 {
 "id": "5.42",
-"start": 1014.98,
+"start": 1021.75,
 "dur": 1.99,
 "text": "So who would you open it for?",
 "type": "E",
@@ -2890,7 +2890,7 @@
 },
 {
 "id": "5.43",
-"start": 1016.97,
+"start": 1023.74,
 "dur": 3.22,
 "text": "Your mother, maybe, who lives too far away to drop by.",
 "type": "E",
@@ -2899,7 +2899,7 @@
 },
 {
 "id": "5.44",
-"start": 1020.19,
+"start": 1026.96,
 "dur": 2.11,
 "text": "On the phone, she can ask how you are.",
 "type": "E",
@@ -2908,7 +2908,7 @@
 },
 {
 "id": "5.45",
-"start": 1022.3,
+"start": 1029.07,
 "dur": 3.46,
 "text": "In there, she could stand beside you and dry the dishes.",
 "type": "S",
@@ -2917,7 +2917,7 @@
 },
 {
 "id": "5.46",
-"start": 1025.76,
+"start": 1032.53,
 "dur": 5.4,
 "text": "Your father, who can't climb your stairs anymore, and who'd have plenty to say about that shelf you put up.",
 "type": "M",
@@ -2926,7 +2926,7 @@
 },
 {
 "id": "5.47",
-"start": 1031.16,
+"start": 1037.93,
 "dur": 3.87,
 "text": "The one you love, stuck in a hospital bed on your birthday.",
 "type": "S",
@@ -2935,7 +2935,7 @@
 },
 {
 "id": "5.48",
-"start": 1035.03,
+"start": 1041.8,
 "dur": 3.51,
 "text": "This year, it'll mostly be strangers who ring.",
 "type": "E",
@@ -2944,7 +2944,7 @@
 },
 {
 "id": "5.49",
-"start": 1038.54,
+"start": 1045.31,
 "dur": 2.19,
 "text": "So don't ask what it can do.",
 "type": "E",
@@ -2953,7 +2953,7 @@
 },
 {
 "id": "5.50",
-"start": 1040.73,
+"start": 1047.5,
 "dur": 1.88,
 "text": "Ask who it lets in.",
 "type": "W",
@@ -2962,7 +2962,7 @@
 },
 {
 "id": "5.51",
-"start": 1042.61,
+"start": 1049.38,
 "dur": 4.72,
 "text": "Because one evening, that bell will ring, and you'll ask your question.",
 "type": "S",
@@ -2971,7 +2971,7 @@
 },
 {
 "id": "5.52",
-"start": 1047.33,
+"start": 1054.1,
 "dur": 4.83,
 "text": "And a voice you've known all your life will say, \"It's me.\"",
 "type": "W",
@@ -2980,7 +2980,7 @@
 },
 {
 "id": "5.53",
-"start": 1052.16,
+"start": 1058.93,
 "dur": 2.22,
 "text": "This channel has a question, too.",
 "type": "W",
@@ -2989,7 +2989,7 @@
 },
 {
 "id": "5.54",
-"start": 1054.38,
+"start": 1061.15,
 "dur": 3.62,
 "text": "How does superintelligence turn out well for everybody?",
 "type": "W",
@@ -2998,7 +2998,7 @@
 },
 {
 "id": "5.55",
-"start": 1058.0,
+"start": 1064.77,
 "dur": 1.55,
 "text": "Shall we find out together?",
 "type": "W",
@@ -3007,7 +3007,7 @@
 },
 {
 "id": "5.56",
-"start": 1059.55,
+"start": 1066.32,
 "dur": 1.35,
 "text": "Subscribe.",
 "type": "E",
@@ -3016,7 +3016,7 @@
 },
 {
 "id": "5.57",
-"start": 1060.9,
+"start": 1067.67,
 "dur": 2.27,
 "text": "Want to learn how films like this are made?",
 "type": "E",
@@ -3025,7 +3025,7 @@
 },
 {
 "id": "5.58",
-"start": 1063.17,
+"start": 1069.94,
 "dur": 1.71,
 "text": "I will share my knowledge soon.",
 "type": "E",
@@ -3034,7 +3034,7 @@
 },
 {
 "id": "5.59",
-"start": 1064.88,
+"start": 1071.65,
 "dur": 2.83,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",

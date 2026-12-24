@@ -6,7 +6,7 @@ import json, os
 A = os.path.dirname(os.path.abspath(__file__)); SRC = json.load(open(f'{A}/takes_raw.json'))
 FIRST = {'t00': 'H', 't02': '1', 't07': '2', 't10': '3', 't14': '4', 't20': '5'}   # first take of each section
 WHO = {'C5': ('Neo\'s remote operator, with Joanna Stern', 'The Wall Street Journal, Oct 2025'), 'C4': ('Jesse Orrall, reporter', 'CNET, Dec 2026'),
-       'C7': ('A worker who films household chores, India', 'AFP, Jun 2026'), 'C10': ('Rodney Brooks, roboticist, co-founder of iRobot', 'UC Berkeley, 2026'),
+       'C7': ('Nagireddy Sriramyachandra, films her chores for robot training', 'AFP, Jun 2026'), 'C10': ('Rodney Brooks, roboticist, co-founder of iRobot', 'UC Berkeley, 2026'),
        'C3': ('Brian Marquis', 'AP, Jun 2026'), 'C2': ('Georgena Moran', 'Hello Robot, May 2026'), 'C8': ('Chifuyu, robot pilot', 'DamiLee, Jan 2025'), 'C1': ('Henry Evans', 'Hello Robot, Nov 2023')}
 out, sec = [], 'H'
 for s in SRC:

@@ -104,7 +104,7 @@ export function hall(S, m, o = {}) {
 }
 // ---------- the house
 export function frame(S, o = {}) { // cut walls, slabs, roof, ground
-  const T = R3.wall, X0 = COLX[0] - W2, X1 = COLX[2] + W2, B = (x0, x1, y0, y1, z0, z1, mat) => S.box(M.at((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), [(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2], mat), cut = CUT, top = RH + .24;
+  const T = R3.wall, X0 = COLX[0] - W2, X1 = COLX[2] + W2, F = .006 /* the cut stands 6 mm proud of the rooms: same plane = flicker */, B = (x0, x1, y0, y1, z0, z1, mat) => S.box(M.at((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1 + F) / 2), [(x1 - x0) / 2, (y1 - y0) / 2, (z1 + F - z0) / 2], mat), cut = CUT, top = RH + .24;
   B(X0 - .24, X0 - .04, LOW - .22, top, -3.3, 0, cut); if (!o.openRight) B(X1 + .12, X1 + .28, LOW - .22, top, -3.3, 0, cut); for (const x of [COLX[0] + W2 + T / 2, COLX[1] + W2 + T / 2]) B(x - T / 2 + .04, x + T / 2 - .04, LOW - .2, top, -3.3, 0, cut); B(X0 - .24, X1 + .28, -.2, -.06, -3.3, 0, cut); B(X0 - .24, X1 + .28, RH + .05, top, -3.3, 0, cut); B(X0 - .24, X1 + .28, LOW - .3, LOW - .06, -3.3, 0, cut);
 }
 export const roomLamp = (S, x, y, i, o = {}) => { if (i > 0) S.point({ pos: [x + (o.dx ?? .2), y + 2.15, o.z ?? -1.1], col: o.col || '#ffe4ba', i: 2.3 * i, range: 4.8, pw: 2.4, stip: .24, shadow: !!o.shadow, size: .16, zone: [[x - W2 - .06, y - .1, o.z0 ?? -3.4], [x + W2 + .1, y + RH + .1, .6]] }); };
@@ -122,7 +122,7 @@ export function home(S, o = {}) {
 export const PITCH = 4.72, ATTIC = RH + .24 + .86; // centre height of the round attic window
 export function row(S, houses, o = {}) { const amb = o.dim ?? 1;
   for (const H of houses) { const m = M.at(H.x, H.y ?? 0, 0), B = (x, y, z, hx, hy, hz, mat, q = m) => S.box(q.t(x, y, z), [hx, hy, hz], mat), t = .13, wx = W2 + .05 + t, top = RH + .24;
-    for (const s of [-1, 1]) B(s * (wx - .01), (LOW - .3 + top) / 2, -1.66, t, (top - LOW + .3) / 2, 1.66, CUT); B(0, -.13, -1.66, wx, .07, 1.66, CUT); B(0, RH + .145, -1.66, wx, .095, 1.66, CUT); B(0, LOW - .18, -1.66, wx + .1, .12, 1.66, CUT);
+    for (const s of [-1, 1]) B(s * (wx - .01), (LOW - .3 + top) / 2, -1.657, t, (top - LOW + .3) / 2, 1.663, CUT); B(0, -.13, -1.657, wx, .07, 1.663, CUT); B(0, RH + .145, -1.657, wx, .095, 1.663, CUT); B(0, LOW - .18, -1.657, wx + .1, .12, 1.663, CUT);
     // gable: back wall = a square on its corner, two roof slabs, a round window
     const a = wx * Math.SQRT1_2, g = m.t(0, top, 0); S.noShadow(() => S.box(g.t(0, 0, -3.36).rz(45), [a, a, .03], { col: '#5d69a8', stip: .3 })); const L = wx * Math.SQRT2 + .34; for (const s of [-1, 1]) { const q = g.t(s * (wx / 2 + .02), wx / 2 + .06, -1.6).rz(-s * 45); S.box(q, [L / 2, .085, 1.78], { col: '#1a2358', stip: .3, rim: '#8fa4f0', rimI: .25 }); }
     const w = g.t(0, ATTIC - top, -3.29); S.cyl(w.rx(90), .43, .03, CERAM, .01); S.cyl(w.t(0, 0, .02).rx(90), .37, .02, { unlit: true, col: '#000000', emi: '#fff0d2', emiI: .16 + .95 * (H.attic ?? 0) }, .004); if ((H.attic ?? 0) > .02) { S.point({ pos: g.p([0, ATTIC - top, -2.6]), col: '#ffeccb', i: .7 * H.attic * (H.halo ?? 1), range: 3, size: .3, shadow: false, zone: [[H.x - 2.2, top + (H.y ?? 0), -3.4], [H.x + 2.2, top + 3 + (H.y ?? 0), .2]] }); }
