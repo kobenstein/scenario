@@ -170,32 +170,35 @@ const atUnitOne = (draw) => withUnit(1 / pxPerUnit, draw);
 
 // ── shading steps: give them to form(), which clips them to the shape ──
 const RAMP_LENGTHS = [48, 96, 192, 384, 768, 1400];
-/** One colour, dense at the left edge, breaking up into stipple towards the right */
-const ramp = (colour, length, hardness) => sprite(`ramp ${colour} ${length} ${hardness}`, () => paintAlpha(length, length < 200 ? 512 : 1024, colour, (x, y) => {
-  const rest = 1 - x / (length - 1);
-  const density = rest ** 1.25 * 1.12 - 0.06;
-  return clamp(0.5 + (density - read(stipple, x + length * 3, y)) * hardness) * clamp(rest * 6);
-}));
+const [, brush] = canvas(1, 1);
+/** One colour, dense at the left edge, breaking up into stipple towards the right. A pattern that repeats downwards without a seam. */
+const ramp = (colour, length, hardness) => sprite(`ramp ${colour} ${length} ${hardness}`, () => {
+  const picture = paintAlpha(length, SIDE, colour, (x, y) => {
+    const rest = 1 - x / (length - 1);
+    const density = rest ** 1.25 * 1.12 - 0.06;
+    return clamp(0.5 + (density - read(stipple, x + length * 3, y)) * hardness) * clamp(rest * 6);
+  });
+  return { width: length, height: SIDE, pattern: brush.createPattern(picture, 'repeat-y') };
+});
 
-/**
- * Straight shading: full colour at (x0, y0) and everything behind it, gone in grain at (x1, y1). For lit edges and for the shadow side.
- * Reaches 2048 screen px to both sides of the start point: for very long shapes, start near the visible middle.
- */
+const REACH = 8000; // screen px to both sides and backwards, enough for any close-up
+/** Straight shading: full colour at (x0, y0) and everything behind it, gone in grain at (x1, y1). For lit edges and for the shadow side. */
 export const sh = (x0, y0, x1, y1, colour, alpha = 1, hardness = 2.2) => (ctx) => {
   if (alpha <= 0) return;
   const px = pxPerUnit;
   const length = Math.hypot(x1 - x0, y1 - y0) || 1;
-  const picture = ramp(colour, RAMP_LENGTHS.find((candidate) => candidate >= length * px * 0.8) || 1400, hardness);
-  const band = picture.height / px;
-  const behind = 2600 / px;
+  const { width, pattern } = ramp(colour, RAMP_LENGTHS.find((candidate) => candidate >= length * px * 0.8) || 1400, hardness);
+  const overlap = 0.6 * alpha ** 3; // solid and stippled part meet in one line: a gap would show through, and where both cover it a half clear colour gets darker
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.translate(x0, y0);
   ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+  ctx.scale(1 / px, 1 / px);
   ctx.fillStyle = colour;
-  ctx.fillRect(-behind, -behind, behind + 0.6 / px, 2 * behind);
-  const bands = 2048 / picture.height;
-  for (let i = -bands; i < bands; i++) ctx.drawImage(picture, 0, i * band, length, band + 0.5 / px);
+  ctx.fillRect(-REACH, -REACH, REACH + overlap, 2 * REACH);
+  ctx.scale((length * px) / width, 1);
+  ctx.fillStyle = pattern;
+  ctx.fillRect(0, -REACH, width, 2 * REACH);
   ctx.restore();
 };
 

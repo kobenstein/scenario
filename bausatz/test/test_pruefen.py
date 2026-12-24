@@ -1,4 +1,5 @@
 """python3 -m unittest discover -s bausatz/test"""
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -63,6 +64,13 @@ class Flashes(unittest.TestCase):
         for i in range(0, 120, 6):
             film[i:i + 3, 5:8, 5:8] = 250
         self.assertEqual(pruefen.find_flashes(fields(film), 30, 0), [])
+
+
+class Video(unittest.TestCase):
+    def test_a_missing_video_is_named(self):
+        run = subprocess.run([sys.executable, pruefen.__file__, 'fehlt.mp4'], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertEqual(run.stderr.strip(), 'fehlt.mp4: No such file or directory')
 
 
 if __name__ == '__main__':

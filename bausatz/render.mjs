@@ -12,6 +12,7 @@ import { once } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { modellSperre } from '../tools/modell_sperre.mjs';
@@ -41,6 +42,9 @@ const preview = options.vorschau || Boolean(options.snap) || scale < 1;
 const source = path.resolve(options.film);
 modellSperre(source, { vorschau: preview });
 
+const FAULTY = 3; // exit code: the pictures are there, but the film has problems
+const SEE_ABOVE = 'There are problems in the film, see above.';
+
 const { build } = await import(pathToFileURL(source).href);
 const film = await build();
 if (!preview && film.problems.size) stop('The film is not complete, so there is no final render.');
@@ -59,14 +63,15 @@ async function pictureAt(t) {
   return scaledPicture;
 }
 
+let faulty = false;
 if (options.snap) await stills();
-else if (Number(options.jobs) > 1) await videoInParts(Number(options.jobs));
+else if (Number(options.jobs) > 1) faulty = await videoInParts(Number(options.jobs));
 else await video();
-if (film.problems.size) stop(`${film.problems.size} problem(s) in the film, see above.`);
+if (faulty || film.problems.size) stop(SEE_ABOVE);
 
 function stop(message) {
   console.error(message);
-  process.exit(3);
+  process.exit(FAULTY);
 }
 
 async function stills() {
@@ -128,7 +133,7 @@ async function video() {
   console.log(`${options.out}: ${end - first} pictures in ${Math.round((Date.now() - started) / 1000)} s`);
 }
 
-/** The film in parts of at most half a minute, `jobs` of them at the same time. Short parts also keep the memory small. */
+/** The film in parts of at most half a minute, `jobs` of them at the same time. Short parts also keep the memory small. Returns whether a part reported problems. */
 async function videoInParts(jobs) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'bausatz-'));
   const length = Math.min(30 * fps, Math.ceil((end - first) / jobs));
@@ -136,8 +141,19 @@ async function videoInParts(jobs) {
     file: path.join(folder, `${String(i).padStart(4, '0')}.mp4`), from: first + i * length, to: Math.min(end, first + (i + 1) * length),
   }));
   const waiting = [...parts];
+  let faulty = false;
+  const said = new Set([SEE_ABOVE, ...[...film.problems].map((problem) => `[film] ${problem}`)]); // every part reports the same problems, we want to read them once
   const run = (command, given) => new Promise((done, failed) => {
-    spawn(command, given, { stdio: ['ignore', 'ignore', 'inherit'] }).on('error', failed).on('close', (code) => (code === 0 ? done() : failed(new Error(`${path.basename(command)} stopped with code ${code}`))));
+    const child = spawn(command, given, { stdio: ['ignore', 'ignore', 'pipe'] });
+    createInterface({ input: child.stderr }).on('line', (line) => {
+      if (!said.has(line)) console.error(line);
+      said.add(line);
+    });
+    child.on('error', failed).on('close', (code) => {
+      if (code === FAULTY) faulty = true;
+      else if (code !== 0) return failed(new Error(`${path.basename(command)} stopped with code ${code}`));
+      return done();
+    });
   });
   const worker = async () => {
     for (let part = waiting.shift(); part; part = waiting.shift()) {
@@ -154,4 +170,5 @@ async function videoInParts(jobs) {
   await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', path.resolve(options.out)]);
   fs.rmSync(folder, { recursive: true });
   console.log(`${options.out}: ${end - first} pictures`);
+  return faulty;
 }
