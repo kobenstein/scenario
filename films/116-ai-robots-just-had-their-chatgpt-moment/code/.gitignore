@@ -1,0 +1,8 @@
+node_modules/
+*.mp4
+*.jpg
+*.png
+*.wav
+*.m4a
+snaps/
+*.mp3
