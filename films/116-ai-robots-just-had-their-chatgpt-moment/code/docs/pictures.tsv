@@ -1,0 +1,290 @@
+# idx	id	type	set	picture (zeigt woertlich) -- one row per VO sentence (timing.json order). type: E explainer graphic (1) · M mix (0.5) · S scene (0) · W scenario world (0) · C clip/quote card (0)
+0	H.01	S	KITCHEN	LEITBILD (thumbnail A): tall cream robot with apron panel and one round cyan eye-light stirs a pan at the stove, steam rises; tiny you in the yellow raincoat in the kitchen doorway looks up; warm pendant lamp = the one hero light
+1	H.02	S	KITCHEN	camera glides along the counter at night: window with moon, the robot's three-finger hand comes to rest on the counter edge
+2	H.03	S	DRAWER	close: the gripper takes the handle of the drawer that always sticks: jam, yank, the drawer jolts open, pans inside, one pan lifted onto the flame (through-line opens)
+3	H.04	E	PLAN	top view of the kitchen as a plan: every cupboard shows its contents as cyan outlines (pans, cups, spices); the robot's path runs straight to each, no search
+4	H.05	E	EVENINGS	a week of evenings as seven lamp pools along the worktop line; chores (dish stack, laundry basket, vacuum) sit in each pool; the robot lifts them out, the pools glow warm again
+5	H.06	M	STILTS	pull back: the little kitchen stands on a stack of your work (hard hat, coffee cup, wrench); a robot gripper pulls at the stack, the kitchen wobbles
+6	H.07	M	TRIO	three workplace panels slide in: construction site (girder, hard hat), coffee counter (espresso machine), auto shop (car on a lift); a robot outline steps into each
+7	H.08	M	HANDS	your two amber hands and a robot gripper face each other and close the gap, finger by finger; the gap line becomes the ground of the next picture
+8	H.09	E	FACADE	an apartment block at night as a graph: windows stay dark (nothing, nothing), then a wave lights every window (everywhere); a cream curve traces the count along the base
+9	H.10	M	COFFEE	2007: one coffee cup on a stranger's counter under a spotlight, year 2007 in serif; insert STEVE WOZNIAK · APPLE CO-FOUNDER · 2007
+10	H.11	E	COFFEE	top-view plan of an unfamiliar house: a dashed route runs from the entrance through rooms to the kitchen and ends at the cup
+11	H.12	C	COFFEE	quote card: NEVER. stamped big; small: "we never will see a robot that makes a cup of coffee, never." STEVE WOZNIAK · 2007
+12	H.13	S	KITCHEN2	a stranger's kitchen (cooler light, other layout): the robot is rolled in; a recipe card slides across the counter to it
+13	H.14	M	KITCHEN2	odd ingredients drop onto the counter (tomato, leek, egg, jar, chili); each gets a small cyan scan ring; recipe lines link them
+14	H.15	M	RIG	beside that kitchen: the empty leader-arm rig, chair empty, its cable lying slack on the floor
+15	H.16	E	TAKE	one unbroken timeline bar runs under the kitchen picture, timecode counting on, no cut marks; a camera on a tripod in the corner
+16	H.17	S	KITCHEN2	the robot sets a plate on the table, steam rises (lead for C1)
+17	C1	C	CLIP	C1 slot: Physical Intelligence pi1 film, original footage (until the clip exists: quote card with the narrator's quote)
+18	H.19	M	COFFEE	back to the 2007 cup (insert); the camera pushes into the cup, its rim becomes the robot's round eye
+19	H.20	E	WATCH	the robot eye on the left; dotted sight lines to three human silhouettes making coffee (grind, pour, stir); each motion leaves a small cyan trace
+20	H.21	E	WATCH	the sight lines fall apart, the traces scatter before they reach the eye
+21	H.22	E	WATCH	a human hand demonstrates pouring; cyan dots copy the path into the robot arm, which repeats it
+22	H.23	E	BODYMIND	two plinths labelled BODY and MIND; an arrow flips which one carries the weight
+23	H.24	E	BODYMIND	the robot body alone: lifts a heavy crate, steps, balances; a cream outline pulses on it
+24	H.25	E	BODYMIND	the cyan disc (the mind) above the hands; thin cyan lines run from the disc to every finger
+25	H.26	E	BODYMIND	the room around it rearranges (cupboards slide to new places); the disc flickers, the lines go slack, the hand stops mid-grab
+26	H.27	E	TWODISCS	left: a laptop whose disc lights up, year 2022
+27	H.28	E	TWODISCS	right: a robot whose disc lights up now, year 2026
+28	H.29	E	AXIS	the counter edge becomes a time axis: an empty light strip under the worktop, linear seconds with adaptive ticks (10 SEC, 1 MIN, ...; labels keep their size at any zoom)
+29	H.30	E	AXIS	you set a toolbox on the axis at an unknown point; a dashed marker waits there
+30	1.01	M	PI1	inside the robot's chest a cyan disc lights with the name pi1 (serif); label PHYSICAL INTELLIGENCE
+31	1.02	E	RIG	a person moves a small replica arm, the big arm mirrors it folding a towel; under the worktop the light strip starts to run (the clock)
+32	1.03	E	RIG	the person steps away, the rig stands empty; the arm goes on alone; the strip restarts in cyan
+33	1.04	E	TRAYS	chores laid out as trays sorted by length (cup, towel, sandwich, dishes, laundry), each with a half-way line; short ones fill past half, long ones fall short; a bracket marks the longest that passes
+34	1.05	E	AXIS	linear axis (viewport 0-60 s): the strip lights to 8 s, label 2025 · ≈ 8 SEC; insert PHYSICAL INTELLIGENCE · π1 BLOG "PHYSICAL TASK HORIZON" · 2026
+35	1.06	E	AXIS	the strip lights on to 40 s, label APR 2026 · ≈ 40 SEC
+36	1.07	E	AXIS	the strip races on to almost 7 min, the camera pulls back to keep up; label π1 · DEC 2026 · ≈ 7 MIN (wow S1)
+37	1.08	E	AXIS	the 8-second piece enlarges: exactly one gripper motion (pick up a cup) fits in it
+38	1.09	E	AXIS	the 7-minute piece as a chain of small beads, each a step (open, grab, rinse, stack, wipe ...), lighting one after another
+39	1.10	E	AXIS	the 40-s bar copies itself end to end under the 7-min bar, ten times: ×10
+40	1.11	E	AXIS	a month ruler APR ... DEC slides under the span: 8 MONTHS
+41	1.12	E	AXIS	a dashed "expected" line and the steeper real line through the three points; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE; PROFESSOR, UC BERKELEY · 2026
+42	1.13	S	KITCHEN2	in the stranger's kitchen the robot unpacks a grocery bag onto shelves and folds a shirt into a drawer
+43	1.14	M	PRACTICE	a bare practice room: ghost copies of the robot repeat the same chores; label PRACTICE
+44	1.15	M	PRACTICE	the practice room slides left, the stranger's house plan right; between them a gap; no trace in the house
+45	1.16	S	KITCHEN2	an orange slips from the gripper and rolls along the counter
+46	1.17	E	AXIS	the 7-min piece alone on the long axis to 1 HOUR: small
+47	1.18	E	AXIS	a dishwasher stands at the axis, its cycle bar runs far past 7 min
+48	1.19	E	AXIS	a second worktop (a desk) slides in above, dim: one marker CHATGPT · 2022 at 36 s; the pi1 point lies far right of it (teaser of the hero chart)
+49	1.20	M	DRAWER	the sticking drawer's handle in front; the gripper reaches, the handle recedes down a corridor of years 1970 · 1990 · 2010; HARD CUT at mid-roll 1
+50	2.01	M	BODY	you, large, walk with a paper bag; faint amber reflex lines glow inside the raincoat silhouette
+51	2.02	M	BODY	on tiptoe at a high shelf: a centre-of-mass dot swings over the foot on a balance arc
+52	2.03	M	BODY	an amber hand closes on a wet glass, droplets; small grip arrows adjust
+53	2.04	M	BODY	the bag corner stretches, stress lines; the other hand slides under it just in time
+54	2.05	M	BODY	a toddler in a tiny yellow coat stacks blocks, the tower falls; ghost copies of the tries pile up behind
+55	2.06	E	BODY	high chair: the spoon flies on a dotted arc; every throw leaves its arc, together a small data plot
+56	2.07	S	BODY	the same high chair, empty; the robot beside it, far too big
+57	2.08	E	LIBRARY	two discs: the chatbot disc above a tower of pages, the robot disc above bare floor
+58	2.09	M	LIBRARY	the camera flies along endless shelves of pages to the vanishing point; the chatbot disc glows at the end
+59	2.10	E	LIBRARY	three kinds of page fly into the shelves: article columns, a forum thread with indents, a recipe card
+60	2.11	E	LIBRARY	you sit reading; a ribbon of years unrolls from you to the horizon: ≈ 100,000 YEARS; insert KEN GOLDBERG · ROBOTICIST, UC BERKELEY · 2025
+61	2.12	E	LIBRARY	on the same ribbon, a short end piece with a tiny field: FARMING · 11,700 YEARS
+62	2.13	E	LIBRARY	turn around: the same shelves, empty, dust in the light: label MOVEMENT
+63	2.14	M	LIBRARY	in one empty shelf slot an amber hand turns a sock inside out (a looping motion trace, nothing written)
+64	2.15	M	LIBRARY	next slot: a hand squeezes a ripe tomato, squeeze arcs, the tomato gives a little
+65	2.16	M	LIBRARY	next slot: a glass slides off the edge, the hand catches it fast, motion trail
+66	2.17	M	LIBRARY	a torch beam sweeps the empty movement shelves; insert DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · 2026 (lead for C3)
+67	C3	C	CLIP	C3 slot: Deepak Pathak, original footage (until then: quote card)
+68	C3	C	CLIP	(C3 continued)
+69	2.19	M	NOTE	a blank notebook page, a pen hovers and lifts again; the page stays empty
+70	2.20	M	NOTE	a human silhouette with glowing amber threads in hands and arms (the movement is stored there)
+71	2.21	S	KITCHEN2	the robot in a new kitchen, every cupboard dark and unknown, it hesitates; a second and a third kitchen slide past, same lost stance
+72	3.01	M	FACTORY	a factory hall at night, year marks 1980 · 2000 · 2020 slide along the wall
+73	3.02	M	FACTORY	the arm repeats one arc, ghost copies stack
+74	3.03	M	FACTORY	the arm welds the same spot on the same car, sparks; sun and moon cycle in the high windows; a day count ticks
+75	3.04	E	FACTORY	the car slides one hand-width (an amber hand measures the gap); the arm welds thin air, sparks hang in the void
+76	3.05	M	STAGE	a video player frame with a play bar floats in the dark hall
+77	3.06	M	STAGE	in the player: humanoids dance, one does a backflip arc, one carries a tray of drinks
+78	3.07	M	STAGE	the player frame tilts; a seam shows at its edge
+79	3.08	M	STAGE	a cable slips out from behind the frame
+80	3.09	M	STAGE	a party stage under string lights: humanoid silhouettes pour drinks for guest silhouettes; insert TESLA "WE, ROBOT" EVENT · OCT 2024
+81	3.10	E	STAGE	the camera tracks behind the stage wall (cutaway): operators with replica arms; a line runs from each operator to a robot; insert ROBOTS STEERED REMOTELY
+82	3.11	E	STAGE	the cutaway settles into a diagram: stage | wall | backstage
+83	3.12	E	STAGE	the robot body on stage glows cream: label BODY
+84	3.13	E	STAGE	the cyan disc rises from the operator's head, a cyan line to the robot: label MIND · BORROWED
+85	3.14	E	BROOKS	a long workbench of a robot builder's career: generic robots (an arm, a six-legged walker, a round floor cleaner, a cart) light up one after another; insert RODNEY BROOKS · CO-FOUNDER, iROBOT; CO-FOUNDER & CTO, ROBUST.AI · 2026
+86	3.15	E	BROOKS	the round floor cleaner rolls; then a wheeled cart robot beside a human outline (looks nothing like a person)
+87	3.16	M	BROOKS	a living room with a home robot; through the window a far booth with an operator; a thin cyan line from booth to robot (lead for C13)
+88	C13	C	CLIP	C13 slot: Rodney Brooks, original footage (until then: quote card)
+89	C13	C	CLIP	(C13 continued)
+90	3.18	M	BROOKS	Brooks' bench robots in warm light (he likes robots)
+91	3.19	E	BROOKS	timeline end 2036 →: an amber hand threads a needle, a gripper fumbles; skill bars; insert RODNEY BROOKS · PREDICTIONS SCORECARD · 2026
+92	3.20	S	TOY	the party humanoid shrinks into a wind-up toy on a shelf, spinning
+93	3.21	S	HANDS	your amber hands with a wrench, calm warm light
+94	3.22	M	BMW	a time card is punched IN
+95	3.23	E	BMW	an assembly line; humanoids at a station; shift bars fill a six-month strip: 6 MONTHS · 10-H SHIFTS; insert FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025
+96	3.24	E	BMW	parts flow into a bin, a counter: 90,000+ PARTS
+97	3.25	M	BMW	the party string lights drop out of the frame
+98	3.26	M	BMW	the guest silhouettes fade out
+99	3.27	M	BMW	the humanoid sets a part, the line moves on
+100	3.28	S	BMW	wide: the line under one hero lamp, robots working steadily; you small at the edge watching
+101	3.29	E	BMW	identical day frames stack like cards, each the same picture (same part, same spot)
+102	3.30	E	EXAMPLES	a crumpled odd box arrives; the robot stops; example ghosts stream into its disc
+103	3.31	E	EXAMPLES	kitchen plans flip past the disc, a dozen; then a new plan turns warm and known
+104	3.32	E	FACADE	the window-facade graph returns; a cyan dot with a question mark on the curve
+105	3.33	E	FACADE	the dot sits on the flat part
+106	3.34	E	FACADE	the dot slides toward the knee
+107	3.35	M	FACADE	two weights hang from the dot: an evening window (couch lamp) and a toolbox; HARD CUT at mid-roll 2
+108	4.01	E	CLUES	two cream cards slide onto a dark table: 1 and 2
+109	4.02	E	CLUES	card 1 flips into a factory exit where humanoids step out
+110	4.03	E	SHIP	humanoids step off the line one by one, a 10-min interval marker between them, the sky cycles day and night: ≈ 1 EVERY 10 MIN; insert IDC (VIA ROBOTICS & AUTOMATION NEWS) · HUMANOID SHIPMENTS JAN–JUN 2026
+111	4.04	E	SHIP	two rows: H1 2025 sparse, H1 2026 dense: > 5×
+112	4.05	E	LOOP	rows of bodies with dark, empty discs above them
+113	4.06	E	LOOP	robots out in a home, a warehouse, a street send small cyan dots up
+114	4.07	E	LOOP	the dots flow into one disc, it grows brighter (upper half of the loop)
+115	4.08	E	LOOP	the disc sends out new robots; the loop closes into a turning ring of arrows
+116	4.09	E	ONEBRAIN	one disc above; lines to an arm, a humanoid, a wheeled base, a two-arm rig; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026
+117	4.10	E	ONEBRAIN	one body learns (amber spark); the spark goes up to the disc and down into all bodies
+118	4.11	E	ONEBRAIN	a second disc with its own bodies: ANY ROBOT · ANY TASK · ONE BRAIN; insert DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · 2026
+119	4.12	E	ONEBRAIN	two loops; one turns faster and pulls ahead
+120	4.13	E	ONEBRAIN	more loops start turning at once
+121	4.14	E	CLOCKS	card 2 flips: the desk worktop with its own light strip
+122	4.15	E	CLOCKS	a person at the desk does a computer task, the strip runs; then the chatbot disc does it alone; insert METR · TIME HORIZONS · 2025
+123	4.16	E	CLOCKS	HERO: the kitchen worktop slides up under the desk, both on one linear seconds axis (semantic zoom)
+124	4.17	E	CLOCKS	desk strip to 36 s: CHATGPT LAUNCH · 30 NOV 2022 · ≈ 36 SEC
+125	4.18	E	CLOCKS	counter strip to 40 s right below it: APR 2026 · ≈ 40 SEC
+126	4.19	E	CLOCKS	the counter strip runs on to 7 min: π1 · DEC 2026 · ≈ 7 MIN
+127	4.20	E	CLOCKS	code brackets on the desk, laundry on the counter, a dashed divider: DIFFERENT TESTS
+128	4.21	E	CLOCKS	a vertical cream line through 36/40 s: THE DAY CHATGPT ARRIVED (wow S3)
+129	4.22	E	CLOCKS	the pi1 point far right glows; a bracket from 40 s: ≈ 10×
+130	4.23	S	RING	pull back: the worktop line becomes a horizon, a huge cyan ring rises over it (superintelligence)
+131	4.24	S	RING	along the horizon many pairs of amber hands rise
+132	4.25	S	RING	you in front, looking up at the ring
+133	4.26	S	RING	you lift a hand, the ring brightens
+134	4.27	S	DESK	a drawing desk with sketches of this film's robot and worktop
+135	4.28	S	DESK	the sketched arm moves on the paper
+136	4.29	S	DESK	a paper note is pinned to the board
+137	5.01	S	CHAT	you at a kitchen table at night, laptop glow on the hood
+138	5.02	S	CHAT	your shoulders bounce, the glow flickers warm
+139	5.03	S	CHAT	you lean back, the light cools
+140	5.04	M	CHAT	on the screen: text lines; one line grows a crooked squiggle
+141	5.05	M	CHAT	a long line ties itself into a knot
+142	5.06	M	CHAT	beside the laptop an old beige computer with one blinking cursor dims away while the laptop answers in flowing lines
+143	5.07	E	FACADE	the facade graph: windows light up one after another
+144	5.08	E	FACADE	the windows show envelopes
+145	5.09	E	FACADE	the windows show bracket lines (code)
+146	5.10	E	FACADE	the windows show open notebooks
+147	5.11	E	FACADE	one window grows: a toy box turns into a desk where people work beside a glowing disc
+148	5.12	S	KITCHEN	LEITBILD anchor 2: the robot at the stove, the laptop glow on the table beside it
+149	5.13	E	FACADE	facade graph with a lab building, its flat part ends at a marker
+150	5.14	E	FACADE	the curve line bends down into the counter edge
+151	5.15	M	SLIP	a sentence line with one crooked word, harmless
+152	5.16	S	SLIP	a plate slips from the gripper, falls, shatters
+153	5.17	E	GAP	the curve on the left, your home (warm window) on the right, a gap with three blank stones; HARD CUT at mid-roll 3
+154	6.01	E	HYPE	a decade line; three spotlight beams switch on over robot silhouettes and die again; insert RODNEY BROOKS · CO-FOUNDER, iROBOT; CO-FOUNDER & CTO, ROBUST.AI · 2026
+155	6.02	E	CASE	the three stones turn into cards RELIABILITY · SPEED · WEIGHT; the first lights
+156	6.03	E	CASE	a video frame: one successful cup stack: 1×
+157	6.04	M	CASE	the same robot at home: days and nights cycle, a child and a dog run around its feet
+158	6.05	E	CASE	a reliability bar; the pi1 marker short of EVERY DAY
+159	6.06	E	CASE	a row of test cups; many tip over
+160	6.07	E	CASE	two level lines on a wall: YOU and, higher, MACHINE
+161	6.08	S	TOAST	the toaster pops burnt toast; you shrug
+162	6.09	S	TOAST	the robot's toast is burnt; the robot slides back into its shipping box
+163	6.10	E	CASE	card SPEED lights
+164	6.11	M	SOCK	a two-finger gripper with wrist cameras turns a sock inside out; insert BENJIE HOLSON · CREATOR OF THE "HUMANOID OLYMPICS", GENERAL ROBOTS · 2026
+165	6.12	M	SOCK	the sock flips through, done
+166	6.13	E	SOCK	two time bars: you (amber, short) and the robot (cyan range 4× to 10×)
+167	6.14	M	SOCK	a demo stage, a small burst of light
+168	6.15	S	SOCK	Monday morning: you wait in your coat at the door frame, the robot still on the first sock, sunrise
+169	6.16	E	CASE	card WEIGHT lights
+170	6.17	M	CASE	a robot silhouette tips over in a slow arc; a weight arrow
+171	6.18	E	CASE	top view: the robot inside a 3 m circle: 3 M · ≈ 10 FT; insert RODNEY BROOKS · ESSAY "WHY TODAY'S HUMANOIDS WON'T LEARN DEXTERITY" · 2025
+172	6.19	E	CASE	the circle over a small apartment plan covers nearly all of it; you squeezed into a corner
+173	6.20	E	CASE	the three cards stand up together
+174	6.21	M	SHOP	a shop shelf with a boxed robot and a question mark
+175	6.22	M	SHOP	a research bench, a robot arm under a lamp; insert CAROLINA PARADA · VP & HEAD OF ROBOTICS, GOOGLE DEEPMIND · 2026 (lead for C5)
+176	C5	C	CLIP	C5 slot: Carolina Parada, original footage (until then: quote card)
+177	C5	C	CLIP	(C5 continued)
+178	6.24	M	SHOP	the meal plate from the hook under a lab lamp: label TEST
+179	6.25	E	HARD	task cards by difficulty: same-spot factory, warehouse, cooking at home every night (tallest)
+180	6.26	E	HARD	the cooking card waits at the far end of the time axis
+181	6.27	S	COUCH	you on the couch, a lamp; the kitchen behind you without a robot
+182	6.28	E	BET	the 2036 marker; Brooks' side lights
+183	6.29	E	BET	two arrows on one time line, one early, one late, both pointing the same way
+184	6.30	E	BET	the word NEVER from the Wozniak card cracks and breaks
+185	7.01	E	TRUST	split: on the time axis the skeptics' marker far out (2036+): TIMING
+186	7.02	E	TRUST	the curve's arrow points up: DIRECTION
+187	7.03	E	TRIO	the three workplace panels from the hook return as three cards
+188	7.04	E	SPARKS	a workday strip; surprises pop as amber sparks
+189	7.05	E	SPARKS	the robot's light strip on the counter; the sparks sit along it
+190	7.06	E	SPARKS	a longer strip holds more sparks
+191	7.07	E	SPARKS	the cyan fill jumps forward and covers more sparks
+192	7.08	M	TRIO	coffee counter: a customer silhouette, the cup swaps mid-pour, a spark
+193	7.09	M	TRIO	construction: the plan line and the real wall do not match, a spark at the mismatch
+194	7.10	M	TRIO	auto shop: a car at highway speed, a rattle wave at the wheel, a spark
+195	7.11	M	TRIO	the shop window sun arcs across, a mechanic under the car, a time strip grows
+196	7.12	E	WEEK	your last week as a long worktop ribbon in seven parts
+197	7.13	E	WEEK	the week before slides under it; matching stretches glow cyan
+198	7.14	E	WEEK	amber sparks pop: a drip (leak), a stuck gear (jam), a crack, an odd shape; HARD CUT at mid-roll 4
+199	8.01	E	COOKS	two identical silhouettes in cook jackets, two columns
+200	8.02	E	COOKS	left: the same burger flip loops; its spark strip stays empty
+201	8.03	E	COOKS	right: ever-changing market crates and dishes; many sparks
+202	8.04	M	COOKS	the BMW line from before returns, small
+203	8.05	E	COOKS	the same loop with shift counts stacking
+204	8.06	E	COOKS	the left cook's grill is taken over by a robot arm
+205	8.07	M	COOKS	heat waves and a heavy box: the work is hard
+206	8.08	E	COOKS	its spark strip is empty
+207	8.09	E	ORDER	a column of jobs ranked by pay flips upside down
+208	8.10	E	ORDER	two cards: high pay + flat strip goes first; low pay + sparks stays
+209	8.11	M	ORDER	an operator at a machine loop meets a robot; a cleaner moves through a row of rooms in cutaway, every room different
+210	8.12	S	TRADE	a toolbox handed from an adult silhouette to a young one
+211	8.13	S	TRADE	your amber hands on the toolbox handle
+212	8.14	S	TRADE	a parent at a kitchen table
+213	8.15	S	TRADE	a teacher at a workshop bench
+214	8.16	S	TRADE	you say it to a smaller figure
+215	8.17	M	TRADE	the advice as a beam holding the workshop roof
+216	8.18	M	TRADE	the glow around the hands fades
+217	8.19	E	WEDGE	the robot disc with a missing wedge: SOFTWARE
+218	8.20	E	WEDGE	the wedge slides in step by step
+219	8.21	E	WEDGE	the toolbox handed down in 8.12 opens; a new top tray slides in: a small replica arm (to show the machine) beside the old tools
+220	8.22	E	WEEK	your work ribbon; you walk toward the end dense with sparks
+221	8.23	E	WEEK	the cyan fill eats the calm stretches first; the spark zone shrinks last
+222	8.24	M	WEEK	a jammed robot; you arrive and show the move; ghost dots copy into the robot
+223	8.25	M	TRIO	auto shop: a robot rotates the tires; a person listens under the car for the rattle
+224	8.26	E	CURVE	year marks blur on the axis
+225	8.27	M	CURVE	the facade graph, the flat part; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026 (lead for C8)
+226	8.29	E	CURVE	the flat stretch runs on into the dark; you walk along it relaxed; just ahead, half hidden, the knee of the curve (the trap)
+227	8.30	M	CURVE	three panels: a dropped box, a deadline marker sliding right, a robot toppling on stage
+228	8.31	E	CURVE	the flat line stays flat
+229	8.32	S	CURVE	you turn away
+230	8.33	E	CURVE	the line kinks upward and becomes the warehouse roofline
+231	9.01	W	NIGHT	SCENARIO · 2030s insert; a warehouse at night, its lights low
+232	9.02	W	NIGHT	inside: aisles in dim cyan light
+233	9.03	W	NIGHT	robots move along the aisles, picking and packing
+234	9.04	W	NIGHT	a ghost of a person hauling boxes fades
+235	9.05	W	NIGHT	a ghost shoulder motion loop fades
+236	9.06	W	NIGHT	a woman at a console in a glass booth
+237	9.07	W	NIGHT	a ghost of her in the aisle
+238	9.08	W	NIGHT	flashback: the first robot rolls in; she holds a training tablet
+239	9.09	M	NIGHT	her screen shows the floor plan with amber sparks
+240	9.10	W	NIGHT	a man at a bench fixes a jammed gripper
+241	9.11	W	NIGHT	a ghost forklift behind him
+242	9.12	W	NIGHT	2:00: a torn box; a robot halts; a spark
+243	9.13	W	NIGHT	she moves a small replica arm; the robot mirrors it, once
+244	9.14	E	NIGHT	pull back: a row of warehouses along a highway at dawn; a cyan pulse runs from roof to roof (wow S4)
+245	9.15	W	NIGHT	a paper memo drifts away
+246	9.16	W	NIGHT	an empty training room
+247	9.17	E	NIGHT	all roofs pulse at once
+248	9.18	E	NIGHT	one disc above all roofs
+249	9.19	W	NIGHT	inside: only the two of them in the huge hall
+250	9.20	W	NIGHT	pull back: the warehouse shrinks to a lit pane in the dark
+251	9.21	S	NIGHT	you on a hill looking at the horizon; HARD CUT at mid-roll 5
+252	10.01	M	WATCH1	you on the couch; the light strip runs along the wall shelf
+253	10.02	M	WATCH1	a dancing robot video and a launch stage slide away
+254	10.03	M	WATCH1	the stage curtain swings: operators behind it
+255	10.04	E	WATCH1	the counter axis with the strip at ≈ 7 MIN and a new-house plan icon
+256	10.05	M	WATCH1	a stack of reports slides off the couch table
+257	10.06	S	WATCH1	you on the couch, a robot video on the TV
+258	10.07	E	CHECKS	the TV frame enlarges; three check slots appear
+259	10.08	E	CHECKS	check 1: one continuous timeline bar
+260	10.09	E	CHECKS	check 2: an unfamiliar floor plan
+261	10.10	E	CHECKS	check 3: the empty replica-arm rig
+262	10.11	E	CHECKS	the light strip starts to run
+263	10.12	E	MEASURE	the strip at minutes: MINUTES
+264	10.13	E	MEASURE	the strip reaches HOURS; a bracket: one whole shift
+265	10.14	E	MEASURE	your toolbox marker on the axis
+266	10.15	M	MEASURE	a tangled cable in your amber hands
+267	10.16	E	MEASURE	a span from a spark (that's odd) to a calm dot (fixed)
+268	10.17	E	MEASURE	a short span: the sun at noon
+269	10.18	E	MEASURE	a long span across a whole week
+270	10.19	E	MEASURE	the robot strip reaches your span
+271	10.20	E	MEASURE	long spans far out, the strip far behind
+272	10.21	M	MEASURE	you see the strip move; newspaper pages lag behind
+273	10.22	S	KITCHEN	LEITBILD anchor 3: a robot makes a cup of coffee in a stranger's kitchen, steam
+274	10.23	M	KITCHEN	cups repeat day after day in a row
+275	10.24	M	KITCHEN	a human hand demonstrates, the robot copies (watching is how it learned)
+276	10.25	E	KITCHEN	the stamp NEVER. breaks
+277	10.26	S	DRAWER	through-line close: your own kitchen at night; your amber hand on the sticking drawer's handle
+278	10.27	S	DRAWER	the little lift (slow, close)
+279	10.28	S	DRAWER	the extra tug: the drawer runs open
+280	10.29	S	DRAWER	your hand in warm light; the gripper waits in the shadow behind
+281	10.30	M	DRAWER	the cyan disc glows above the kitchen
+282	10.31	S	DRAWER	the gripper reaches toward the handle, mirroring your hand
+283	10.32	S	CLOSE	pull back: your kitchen window among a city of kitchen windows; the worktop light as the horizon
+284	10.33	S	CLOSE	the windows glow on
+285	10.34	S	CLOSE	you look up
+286	10.35	S	CLOSE	a drawing desk: the sketch of the robot's hand
+287	10.36	S	CLOSE	the sketch moves
+288	10.37	S	CLOSE	the note pinned

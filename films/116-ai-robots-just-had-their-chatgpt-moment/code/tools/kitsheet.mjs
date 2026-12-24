@@ -1,0 +1,31 @@
+// kit review sheet: node tools/kitsheet.mjs OUT.jpg
+import fs from 'node:fs';
+import { canvas, C, W, H, text } from '../engine.mjs';
+import * as K from '../lib/kit.mjs';
+import { finish } from '../lib/render_tools.mjs';
+const [c, ctx] = canvas();
+K.wall(ctx, { floor: 900 });
+K.lamp(ctx, 420, 300, 1, 1.2, { poolY: 640 });
+K.counter(ctx, 120, 900, 640, { floor: 900 });
+K.stove(ctx, 640, 640, 1);
+const r = K.robot(ctx, 420, 900, .9, { face: 1, near: [1.2, .5, .1], far: [.6, .9, 0], grip: .2, head: .1 });
+K.pan(ctx, r.hand.x + 60, r.hand.y + 20, .9, { food: 1, t: 1 });
+K.steam(ctx, 660, 600, 2, 1);
+K.robot(ctx, 1000, 900, .5, { face: -1, sil: true, near: [.4, .3, 0], legs: [.3, .2, -.3, .4] });
+K.you(ctx, 1150, 900, 1.2, { pose: 'look' });
+K.you(ctx, 1240, 900, 1.2, { pose: 'walk', ph: 1.2, face: -1 });
+K.you(ctx, 1330, 900, 1.2, { pose: 'shrug' });
+K.you(ctx, 1420, 900, 1.2, { pose: 'back' });
+K.person(ctx, 1520, 900, 1, { pose: 'work' });
+K.person(ctx, 1620, 900, 1, { pose: 'walk', ph: 2, hat: 'chef' });
+K.disc(ctx, 1780, 200, 60, { on: 1, label: 'π1' });
+K.disc(ctx, 1600, 200, 50, { on: .5, wedge: [-.5, .5], wedgeIn: .4 });
+const hb = K.drawer(ctx, 1150, 300, 300, 120, .2, 1, { handle: false });
+K.handGrip(ctx, hb.x, hb.y, .75, { curl: 1, barW: hb.w });
+K.gripperGrip(ctx, 1650, 520, .5, { close: .8, barW: 200 });
+let x = 120; for (const k of ['tomato', 'orange', 'egg', 'jar', 'chili', 'towel', 'basket', 'dishes', 'hardhat', 'togo', 'toolbox', 'laptop', 'sock', 'glass', 'bag', 'box', 'toaster', 'burger', 'crate', 'envelope', 'notebook']) { K.icon[k](ctx, x, 1040, .6); x += 82; }
+K.icon.car(ctx, 1500, 860, .6); K.icon.couch(ctx, 1750, 860, .5); K.icon.dog(ctx, 1000, 1040, .7, 1);
+K.cup(ctx, 900, 620, .8, { steamT: 1 });
+K.insert(ctx, 2, 0, 9, 'STEVE WOZNIAK · APPLE CO-FOUNDER · 2007');
+finish(ctx, 1, { grain: 12, floor: 3, vig: .5 });
+fs.writeFileSync(process.argv[2] || '/tmp/f116v/kitsheet.jpg', await c.encode('jpeg', 85));

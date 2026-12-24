@@ -1,0 +1,2011 @@
+[
+{
+"id": "H.01",
+"type": "S",
+"set": "KITCHEN",
+"anchor": "Artificial intelligence robots just had",
+"picture": "LEITBILD (thumbnail A): tall cream robot with apron panel and one round cyan eye-light stirs a pan at the stove, steam rises; tiny you in the yellow raincoat in the kitchen doorway looks up; warm pendant lamp = the one hero light"
+},
+{
+"id": "H.02",
+"type": "S",
+"set": "KITCHEN",
+"anchor": "Picture a robot at your",
+"picture": "camera glides along the counter at night: window with moon, the robot's three-finger hand comes to rest on the counter edge"
+},
+{
+"id": "H.03",
+"type": "S",
+"set": "DRAWER",
+"anchor": "It yanks open the drawer",
+"picture": "close: the gripper takes the handle of the drawer that always sticks: jam, yank, the drawer jolts open, pans inside, one pan lifted onto the flame (through-line opens)"
+},
+{
+"id": "H.04",
+"type": "E",
+"set": "PLAN",
+"anchor": "It never has to ask",
+"picture": "top view of the kitchen as a plan: every cupboard shows its contents as cyan outlines (pans, cups, spices); the robot's path runs straight to each, no search"
+},
+{
+"id": "H.05",
+"type": "E",
+"set": "EVENINGS",
+"anchor": "It could give you back",
+"picture": "a week of evenings as seven lamp pools along the worktop line; chores (dish stack, laundry basket, vacuum) sit in each pool; the robot lifts them out, the pools glow warm again"
+},
+{
+"id": "H.06",
+"type": "M",
+"set": "STILTS",
+"anchor": "Or it could take the",
+"picture": "pull back: the little kitchen stands on a stack of your work (hard hat, coffee cup, wrench); a robot gripper pulls at the stack, the kitchen wobbles"
+},
+{
+"id": "H.07",
+"type": "M",
+"set": "TRIO",
+"anchor": "On a construction site, behind",
+"picture": "three workplace panels slide in: construction site (girder, hard hat), coffee counter (espresso machine), auto shop (car on a lift); a robot outline steps into each"
+},
+{
+"id": "H.08",
+"type": "M",
+"set": "HANDS",
+"anchor": "When a machine can do",
+"picture": "your two amber hands and a robot gripper face each other and close the gap, finger by finger; the gap line becomes the ground of the next picture"
+},
+{
+"id": "H.09",
+"type": "E",
+"set": "FACADE",
+"anchor": "Nothing, nothing, and then it's",
+"picture": "an apartment block at night as a graph: windows stay dark (nothing, nothing), then a wave lights every window (everywhere); a cream curve traces the count along the base"
+},
+{
+"id": "H.10",
+"type": "M",
+"set": "COFFEE",
+"anchor": "Apple co-founder Steve Wozniak was",
+"picture": "2007: one coffee cup on a stranger's counter under a spotlight, year 2007 in serif; insert STEVE WOZNIAK · APPLE CO-FOUNDER · 2007"
+},
+{
+"id": "H.11",
+"type": "E",
+"set": "COFFEE",
+"anchor": "No robot would walk into",
+"picture": "top-view plan of an unfamiliar house: a dashed route runs from the entrance through rooms to the kitchen and ends at the cup"
+},
+{
+"id": "H.12",
+"type": "C",
+"set": "COFFEE",
+"anchor": "Never.",
+"picture": "quote card: NEVER. stamped big; small: \"we never will see a robot that makes a cup of coffee, never.\" STEVE WOZNIAK · 2007"
+},
+{
+"id": "H.13",
+"type": "S",
+"set": "KITCHEN2",
+"anchor": "A robot was just brought",
+"picture": "a stranger's kitchen (cooler light, other layout): the robot is rolled in; a recipe card slides across the counter to it"
+},
+{
+"id": "H.14",
+"type": "M",
+"set": "KITCHEN2",
+"anchor": "It had never cooked that",
+"picture": "odd ingredients drop onto the counter (tomato, leek, egg, jar, chili); each gets a small cyan scan ring; recipe lines link them"
+},
+{
+"id": "H.15",
+"type": "M",
+"set": "RIG",
+"anchor": "Nobody steered it.",
+"picture": "beside that kitchen: the empty leader-arm rig, chair empty, its cable lying slack on the floor"
+},
+{
+"id": "H.16",
+"type": "E",
+"set": "TAKE",
+"anchor": "The camera never cut away.",
+"picture": "one unbroken timeline bar runs under the kitchen picture, timecode counting on, no cut marks; a camera on a tripod in the corner"
+},
+{
+"id": "H.17",
+"type": "S",
+"set": "KITCHEN2",
+"anchor": "It made the meal.",
+"picture": "the robot sets a plate on the table, steam rises (lead for C1)"
+},
+{
+"id": "C1",
+"type": "C",
+"set": "CLIP",
+"clip": "C1",
+"picture": "C1 slot: Physical Intelligence pi1 film, original footage (until the clip exists: quote card with the narrator's quote)"
+},
+{
+"id": "H.19",
+"type": "M",
+"set": "COFFEE",
+"anchor": "And listen to why Wozniak",
+"picture": "back to the 2007 cup (insert); the camera pushes into the cup, its rim becomes the robot's round eye"
+},
+{
+"id": "H.20",
+"type": "E",
+"set": "WATCH",
+"anchor": "To manage it, he said,",
+"picture": "the robot eye on the left; dotted sight lines to three human silhouettes making coffee (grind, pour, stir); each motion leaves a small cyan trace"
+},
+{
+"id": "H.21",
+"type": "E",
+"set": "WATCH",
+"anchor": "And no machine, he figured,",
+"picture": "the sight lines fall apart, the traces scatter before they reach the eye"
+},
+{
+"id": "H.22",
+"type": "E",
+"set": "WATCH",
+"anchor": "Watching people is roughly how",
+"picture": "a human hand demonstrates pouring; cyan dots copy the path into the robot arm, which repeats it"
+},
+{
+"id": "H.23",
+"type": "E",
+"set": "BODYMIND",
+"anchor": "That points to something most",
+"picture": "two plinths labelled BODY and MIND; an arrow flips which one carries the weight"
+},
+{
+"id": "H.24",
+"type": "E",
+"set": "BODYMIND",
+"anchor": "The body was never the",
+"picture": "the robot body alone: lifts a heavy crate, steps, balances; a cream outline pulses on it"
+},
+{
+"id": "H.25",
+"type": "E",
+"set": "BODYMIND",
+"anchor": "The mind that runs the",
+"picture": "the cyan disc (the mind) above the hands; thin cyan lines run from the disc to every finger"
+},
+{
+"id": "H.26",
+"type": "E",
+"set": "BODYMIND",
+"anchor": "And that mind failed the",
+"picture": "the room around it rearranges (cupboards slide to new places); the disc flickers, the lines go slack, the hand stops mid-grab"
+},
+{
+"id": "H.27",
+"type": "E",
+"set": "TWODISCS",
+"anchor": "The chatbots got their mind",
+"picture": "left: a laptop whose disc lights up, year 2022"
+},
+{
+"id": "H.28",
+"type": "E",
+"set": "TWODISCS",
+"anchor": "Robots are getting theirs right",
+"picture": "right: a robot whose disc lights up now, year 2026"
+},
+{
+"id": "H.29",
+"type": "E",
+"set": "AXIS",
+"anchor": "And one number shows how",
+"picture": "the counter edge becomes a time axis: an empty light strip under the worktop, linear seconds with adaptive ticks (10 SEC, 1 MIN, ...; labels keep their size at any zoom)"
+},
+{
+"id": "H.30",
+"type": "E",
+"set": "AXIS",
+"anchor": "It's worth knowing, because one",
+"picture": "you set a toolbox on the axis at an unknown point; a dashed marker waits there"
+},
+{
+"id": "1.01",
+"type": "M",
+"set": "PI1",
+"anchor": "The robot in that kitchen",
+"picture": "inside the robot's chest a cyan disc lights with the name pi1 (serif); label PHYSICAL INTELLIGENCE"
+},
+{
+"id": "1.02",
+"type": "E",
+"set": "RIG",
+"anchor": "A person steers the robot",
+"picture": "a person moves a small replica arm, the big arm mirrors it folding a towel; under the worktop the light strip starts to run (the clock)"
+},
+{
+"id": "1.03",
+"type": "E",
+"set": "RIG",
+"anchor": "Then the robot tries the",
+"picture": "the person steps away, the rig stands empty; the arm goes on alone; the strip restarts in cyan"
+},
+{
+"id": "1.04",
+"type": "E",
+"set": "TRAYS",
+"anchor": "Its number is the longest",
+"picture": "chores laid out as trays sorted by length (cup, towel, sandwich, dishes, laundry), each with a half-way line; short ones fill past half, long ones fall short; a bracket marks the longest that passes"
+},
+{
+"id": "1.05",
+"type": "E",
+"set": "AXIS",
+"anchor": "In twenty twenty-five, the company's",
+"picture": "linear axis (viewport 0-60 s): the strip lights to 8 s, label 2025 · ≈ 8 SEC; insert PHYSICAL INTELLIGENCE · π1 BLOG \"PHYSICAL TASK HORIZON\" · 2026"
+},
+{
+"id": "1.06",
+"type": "E",
+"set": "AXIS",
+"anchor": "This past April, about forty.",
+"picture": "the strip lights on to 40 s, label APR 2026 · ≈ 40 SEC"
+},
+{
+"id": "1.07",
+"type": "E",
+"set": "AXIS",
+"anchor": "Pi one: nearly seven minutes.",
+"picture": "the strip races on to almost 7 min, the camera pulls back to keep up; label π1 · DEC 2026 · ≈ 7 MIN (wow S1)"
+},
+{
+"id": "1.08",
+"type": "E",
+"set": "AXIS",
+"anchor": "Eight seconds is a single",
+"picture": "the 8-second piece enlarges: exactly one gripper motion (pick up a cup) fits in it"
+},
+{
+"id": "1.09",
+"type": "E",
+"set": "AXIS",
+"anchor": "Seven minutes is a whole",
+"picture": "the 7-minute piece as a chain of small beads, each a step (open, grab, rinse, stack, wipe ...), lighting one after another"
+},
+{
+"id": "1.10",
+"type": "E",
+"set": "AXIS",
+"anchor": "From forty seconds to seven",
+"picture": "the 40-s bar copies itself end to end under the 7-min bar, ten times: ×10"
+},
+{
+"id": "1.11",
+"type": "E",
+"set": "AXIS",
+"anchor": "In just eight months.",
+"picture": "a month ruler APR ... DEC slides under the span: 8 MONTHS"
+},
+{
+"id": "1.12",
+"type": "E",
+"set": "AXIS",
+"anchor": "Sergey Levine, a Berkeley professor",
+"picture": "a dashed \"expected\" line and the steeper real line through the three points; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE; PROFESSOR, UC BERKELEY · 2026"
+},
+{
+"id": "1.13",
+"type": "S",
+"set": "KITCHEN2",
+"anchor": "In that stranger's house, pi",
+"picture": "in the stranger's kitchen the robot unpacks a grocery bag onto shelves and folds a shirt into a drawer"
+},
+{
+"id": "1.14",
+"type": "M",
+"set": "PRACTICE",
+"anchor": "To be fair, it got",
+"picture": "a bare practice room: ghost copies of the robot repeat the same chores; label PRACTICE"
+},
+{
+"id": "1.15",
+"type": "M",
+"set": "PRACTICE",
+"anchor": "Never in that house, though.",
+"picture": "the practice room slides left, the stranger's house plan right; between them a gap; no trace in the house"
+},
+{
+"id": "1.16",
+"type": "S",
+"set": "KITCHEN2",
+"anchor": "And it doesn't get it",
+"picture": "an orange slips from the gripper and rolls along the counter"
+},
+{
+"id": "1.17",
+"type": "E",
+"set": "AXIS",
+"anchor": "Seven minutes may still sound",
+"picture": "the 7-min piece alone on the long axis to 1 HOUR: small"
+},
+{
+"id": "1.18",
+"type": "E",
+"set": "AXIS",
+"anchor": "Your dishwasher runs longer than",
+"picture": "a dishwasher stands at the axis, its cycle bar runs far past 7 min"
+},
+{
+"id": "1.19",
+"type": "E",
+"set": "AXIS",
+"anchor": "But set it beside one",
+"picture": "a second worktop (a desk) slides in above, dim: one marker CHATGPT · 2022 at 36 s; the pi1 point lies far right of it (teaser of the hero chart)"
+},
+{
+"id": "1.20",
+"type": "M",
+"set": "DRAWER",
+"anchor": "So if robot brains can",
+"picture": "the sticking drawer's handle in front; the gripper reaches, the handle recedes down a corridor of years 1970 · 1990 · 2010; HARD CUT at mid-roll 1"
+},
+{
+"id": "2.01",
+"type": "M",
+"set": "BODY",
+"anchor": "Think about what your body",
+"picture": "you, large, walk with a paper bag; faint amber reflex lines glow inside the raincoat silhouette"
+},
+{
+"id": "2.02",
+"type": "M",
+"set": "BODY",
+"anchor": "Keeping your balance.",
+"picture": "on tiptoe at a high shelf: a centre-of-mass dot swings over the foot on a balance arc"
+},
+{
+"id": "2.03",
+"type": "M",
+"set": "BODY",
+"anchor": "Gripping a wet glass.",
+"picture": "an amber hand closes on a wet glass, droplets; small grip arrows adjust"
+},
+{
+"id": "2.04",
+"type": "M",
+"set": "BODY",
+"anchor": "Noticing that a paper bag",
+"picture": "the bag corner stretches, stress lines; the other hand slides under it just in time"
+},
+{
+"id": "2.05",
+"type": "M",
+"set": "BODY",
+"anchor": "You learned all of that",
+"picture": "a toddler in a tiny yellow coat stacks blocks, the tower falls; ghost copies of the tries pile up behind"
+},
+{
+"id": "2.06",
+"type": "E",
+"set": "BODY",
+"anchor": "Every spoon you threw from",
+"picture": "high chair: the spoon flies on a dotted arc; every throw leaves its arc, together a small data plot"
+},
+{
+"id": "2.07",
+"type": "S",
+"set": "BODY",
+"anchor": "Machines never had a toddler",
+"picture": "the same high chair, empty; the robot beside it, far too big"
+},
+{
+"id": "2.08",
+"type": "E",
+"set": "LIBRARY",
+"anchor": "And unlike the chatbots, they",
+"picture": "two discs: the chatbot disc above a tower of pages, the robot disc above bare floor"
+},
+{
+"id": "2.09",
+"type": "M",
+"set": "LIBRARY",
+"anchor": "The chatbots learned from a",
+"picture": "the camera flies along endless shelves of pages to the vanishing point; the chatbot disc glows at the end"
+},
+{
+"id": "2.10",
+"type": "E",
+"set": "LIBRARY",
+"anchor": "Every article, every forum post,",
+"picture": "three kinds of page fly into the shelves: article columns, a forum thread with indents, a recipe card"
+},
+{
+"id": "2.11",
+"type": "E",
+"set": "LIBRARY",
+"anchor": "If you sat down to",
+"picture": "you sit reading; a ribbon of years unrolls from you to the horizon: ≈ 100,000 YEARS; insert KEN GOLDBERG · ROBOTICIST, UC BERKELEY · 2025"
+},
+{
+"id": "2.12",
+"type": "E",
+"set": "LIBRARY",
+"anchor": "That's longer than there have",
+"picture": "on the same ribbon, a short end piece with a tiny field: FARMING · 11,700 YEARS"
+},
+{
+"id": "2.13",
+"type": "E",
+"set": "LIBRARY",
+"anchor": "Now go looking for the",
+"picture": "turn around: the same shelves, empty, dust in the light: label MOVEMENT"
+},
+{
+"id": "2.14",
+"type": "M",
+"set": "LIBRARY",
+"anchor": "How a hand turns a",
+"picture": "in one empty shelf slot an amber hand turns a sock inside out (a looping motion trace, nothing written)"
+},
+{
+"id": "2.15",
+"type": "M",
+"set": "LIBRARY",
+"anchor": "How hard you can squeeze",
+"picture": "next slot: a hand squeezes a ripe tomato, squeeze arcs, the tomato gives a little"
+},
+{
+"id": "2.16",
+"type": "M",
+"set": "LIBRARY",
+"anchor": "How you catch a glass",
+"picture": "next slot: a glass slides off the edge, the hand catches it fast, motion trail"
+},
+{
+"id": "2.17",
+"type": "M",
+"set": "LIBRARY",
+"anchor": "Ask Deepak Pathak, who runs",
+"picture": "a torch beam sweeps the empty movement shelves; insert DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · 2026 (lead for C3)"
+},
+{
+"id": "C3",
+"type": "C",
+"set": "CLIP",
+"clip": "C3",
+"picture": "C3 slot: Deepak Pathak, original footage (until then: quote card)"
+},
+{
+"id": "2.19",
+"type": "M",
+"set": "NOTE",
+"anchor": "Nobody ever wrote any of",
+"picture": "a blank notebook page, a pen hovers and lifts again; the page stays empty"
+},
+{
+"id": "2.20",
+"type": "M",
+"set": "NOTE",
+"anchor": "It lived only inside human",
+"picture": "a human silhouette with glowing amber threads in hands and arms (the movement is stored there)"
+},
+{
+"id": "2.21",
+"type": "S",
+"set": "KITCHEN2",
+"anchor": "For a robot, that meant",
+"picture": "the robot in a new kitchen, every cupboard dark and unknown, it hesitates; a second and a third kitchen slide past, same lost stance"
+},
+{
+"id": "3.01",
+"type": "M",
+"set": "FACTORY",
+"anchor": "For decades, then, robots did",
+"picture": "a factory hall at night, year marks 1980 · 2000 · 2020 slide along the wall"
+},
+{
+"id": "3.02",
+"type": "M",
+"set": "FACTORY",
+"anchor": "They repeated.",
+"picture": "the arm repeats one arc, ghost copies stack"
+},
+{
+"id": "3.03",
+"type": "M",
+"set": "FACTORY",
+"anchor": "A factory arm welds the",
+"picture": "the arm welds the same spot on the same car, sparks; sun and moon cycle in the high windows; a day count ticks"
+},
+{
+"id": "3.04",
+"type": "E",
+"set": "FACTORY",
+"anchor": "Move the car a hand's",
+"picture": "the car slides one hand-width (an amber hand measures the gap); the arm welds thin air, sparks hang in the void"
+},
+{
+"id": "3.05",
+"type": "M",
+"set": "STAGE",
+"anchor": "And yet you've seen the",
+"picture": "a video player frame with a play bar floats in the dark hall"
+},
+{
+"id": "3.06",
+"type": "M",
+"set": "STAGE",
+"anchor": "Humanoids dancing, doing backflips, serving",
+"picture": "in the player: humanoids dance, one does a backflip arc, one carries a tray of drinks"
+},
+{
+"id": "3.07",
+"type": "M",
+"set": "STAGE",
+"anchor": "You may have suspected a",
+"picture": "the player frame tilts; a seam shows at its edge"
+},
+{
+"id": "3.08",
+"type": "M",
+"set": "STAGE",
+"anchor": "Often, you'd be right.",
+"picture": "a cable slips out from behind the frame"
+},
+{
+"id": "3.09",
+"type": "M",
+"set": "STAGE",
+"anchor": "Two years ago, at a",
+"picture": "a party stage under string lights: humanoid silhouettes pour drinks for guest silhouettes; insert TESLA \"WE, ROBOT\" EVENT · OCT 2024"
+},
+{
+"id": "3.10",
+"type": "E",
+"set": "STAGE",
+"anchor": "People behind the scenes were",
+"picture": "the camera tracks behind the stage wall (cutaway): operators with replica arms; a line runs from each operator to a robot; insert ROBOTS STEERED REMOTELY"
+},
+{
+"id": "3.11",
+"type": "E",
+"set": "STAGE",
+"anchor": "But look at what that",
+"picture": "the cutaway settles into a diagram: stage | wall | backstage"
+},
+{
+"id": "3.12",
+"type": "E",
+"set": "STAGE",
+"anchor": "With a person at the",
+"picture": "the robot body on stage glows cream: label BODY"
+},
+{
+"id": "3.13",
+"type": "E",
+"set": "STAGE",
+"anchor": "Only the mind was borrowed.",
+"picture": "the cyan disc rises from the operator's head, a cyan line to the robot: label MIND · BORROWED"
+},
+{
+"id": "3.14",
+"type": "E",
+"set": "BROOKS",
+"anchor": "Rodney Brooks has spent a",
+"picture": "a long workbench of a robot builder's career: generic robots (an arm, a six-legged walker, a round floor cleaner, a cart) light up one after another; insert RODNEY BROOKS · CO-FOUNDER, iROBOT; CO-FOUNDER & CTO, ROBUST.AI · 2026"
+},
+{
+"id": "3.15",
+"type": "E",
+"set": "BROOKS",
+"anchor": "He co-founded the company behind",
+"picture": "the round floor cleaner rolls; then a wheeled cart robot beside a human outline (looks nothing like a person)"
+},
+{
+"id": "3.16",
+"type": "M",
+"set": "BROOKS",
+"anchor": "He says that kind of",
+"picture": "a living room with a home robot; through the window a far booth with an operator; a thin cyan line from booth to robot (lead for C13)"
+},
+{
+"id": "C13",
+"type": "C",
+"set": "CLIP",
+"clip": "C13",
+"picture": "C13 slot: Rodney Brooks, original footage (until then: quote card)"
+},
+{
+"id": "3.18",
+"type": "M",
+"set": "BROOKS",
+"anchor": "Brooks calls himself completely positive",
+"picture": "Brooks' bench robots in warm light (he likes robots)"
+},
+{
+"id": "3.19",
+"type": "E",
+"set": "BROOKS",
+"anchor": "Yet he has bet that",
+"picture": "timeline end 2036 →: an amber hand threads a needle, a gripper fumbles; skill bars; insert RODNEY BROOKS · PREDICTIONS SCORECARD · 2026"
+},
+{
+"id": "3.20",
+"type": "S",
+"set": "TOY",
+"anchor": "It's easy to conclude that",
+"picture": "the party humanoid shrinks into a wind-up toy on a shelf, spinning"
+},
+{
+"id": "3.21",
+"type": "S",
+"set": "HANDS",
+"anchor": "And that if you earn",
+"picture": "your amber hands with a wrench, calm warm light"
+},
+{
+"id": "3.22",
+"type": "M",
+"set": "BMW",
+"anchor": "Except humanoids have already clocked",
+"picture": "a time card is punched IN"
+},
+{
+"id": "3.23",
+"type": "E",
+"set": "BMW",
+"anchor": "At BMW's car plant in",
+"picture": "an assembly line; humanoids at a station; shift bars fill a six-month strip: 6 MONTHS · 10-H SHIFTS; insert FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025"
+},
+{
+"id": "3.24",
+"type": "E",
+"set": "BMW",
+"anchor": "Their maker says they handled",
+"picture": "parts flow into a bin, a counter: 90,000+ PARTS"
+},
+{
+"id": "3.25",
+"type": "M",
+"set": "BMW",
+"anchor": "No party.",
+"picture": "the party string lights drop out of the frame"
+},
+{
+"id": "3.26",
+"type": "M",
+"set": "BMW",
+"anchor": "No audience.",
+"picture": "the guest silhouettes fade out"
+},
+{
+"id": "3.27",
+"type": "M",
+"set": "BMW",
+"anchor": "Just the job.",
+"picture": "the humanoid sets a part, the line moves on"
+},
+{
+"id": "3.28",
+"type": "S",
+"set": "BMW",
+"anchor": "Yes, robots can work now.",
+"picture": "wide: the line under one hero lamp, robots working steadily; you small at the edge watching"
+},
+{
+"id": "3.29",
+"type": "E",
+"set": "BMW",
+"anchor": "But so far, only where",
+"picture": "identical day frames stack like cards, each the same picture (same part, same spot)"
+},
+{
+"id": "3.30",
+"type": "E",
+"set": "EXAMPLES",
+"anchor": "For anything new, a robot",
+"picture": "a crumpled odd box arrives; the robot stops; example ghosts stream into its disc"
+},
+{
+"id": "3.31",
+"type": "E",
+"set": "EXAMPLES",
+"anchor": "Show a robot enough kitchens,",
+"picture": "kitchen plans flip past the disc, a dozen; then a new plan turns warm and known"
+},
+{
+"id": "3.32",
+"type": "E",
+"set": "FACADE",
+"anchor": "So where are artificial intelligence",
+"picture": "the window-facade graph returns; a cyan dot with a question mark on the curve"
+},
+{
+"id": "3.33",
+"type": "E",
+"set": "FACADE",
+"anchor": "Still at nothing, nothing?",
+"picture": "the dot sits on the flat part"
+},
+{
+"id": "3.34",
+"type": "E",
+"set": "FACADE",
+"anchor": "Or closer to everywhere than",
+"picture": "the dot slides toward the knee"
+},
+{
+"id": "3.35",
+"type": "M",
+"set": "FACADE",
+"anchor": "Your evenings and your paycheck",
+"picture": "two weights hang from the dot: an evening window (couch lamp) and a toolbox; HARD CUT at mid-roll 2"
+},
+{
+"id": "4.01",
+"type": "E",
+"set": "CLUES",
+"anchor": "Two clues say it's closer.",
+"picture": "two cream cards slide onto a dark table: 1 and 2"
+},
+{
+"id": "4.02",
+"type": "E",
+"set": "CLUES",
+"anchor": "The first is in the",
+"picture": "card 1 flips into a factory exit where humanoids step out"
+},
+{
+"id": "4.03",
+"type": "E",
+"set": "SHIP",
+"anchor": "Between January and June, they",
+"picture": "humanoids step off the line one by one, a 10-min interval marker between them, the sky cycles day and night: ≈ 1 EVERY 10 MIN; insert IDC (VIA ROBOTICS & AUTOMATION NEWS) · HUMANOID SHIPMENTS JAN–JUN 2026"
+},
+{
+"id": "4.04",
+"type": "E",
+"set": "SHIP",
+"anchor": "That's more than five times",
+"picture": "two rows: H1 2025 sparse, H1 2026 dense: > 5×"
+},
+{
+"id": "4.05",
+"type": "E",
+"set": "LOOP",
+"anchor": "Why build so many bodies",
+"picture": "rows of bodies with dark, empty discs above them"
+},
+{
+"id": "4.06",
+"type": "E",
+"set": "LOOP",
+"anchor": "Because every robot out in",
+"picture": "robots out in a home, a warehouse, a street send small cyan dots up"
+},
+{
+"id": "4.07",
+"type": "E",
+"set": "LOOP",
+"anchor": "More robots make a better",
+"picture": "the dots flow into one disc, it grows brighter (upper half of the loop)"
+},
+{
+"id": "4.08",
+"type": "E",
+"set": "LOOP",
+"anchor": "A better brain sells more",
+"picture": "the disc sends out new robots; the loop closes into a turning ring of arrows"
+},
+{
+"id": "4.09",
+"type": "E",
+"set": "ONEBRAIN",
+"anchor": "Sergey Levine wants one brain",
+"picture": "one disc above; lines to an arm, a humanoid, a wheeled base, a two-arm rig; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026"
+},
+{
+"id": "4.10",
+"type": "E",
+"set": "ONEBRAIN",
+"anchor": "Then what one robot learns,",
+"picture": "one body learns (amber spark); the spark goes up to the disc and down into all bodies"
+},
+{
+"id": "4.11",
+"type": "E",
+"set": "ONEBRAIN",
+"anchor": "Deepak Pathak is chasing the",
+"picture": "a second disc with its own bodies: ANY ROBOT · ANY TASK · ONE BRAIN; insert DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · 2026"
+},
+{
+"id": "4.12",
+"type": "E",
+"set": "ONEBRAIN",
+"anchor": "Whoever gets that loop turning",
+"picture": "two loops; one turns faster and pulls ahead"
+},
+{
+"id": "4.13",
+"type": "E",
+"set": "ONEBRAIN",
+"anchor": "So nobody can afford to",
+"picture": "more loops start turning at once"
+},
+{
+"id": "4.14",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "Then there's the second clue,",
+"picture": "card 2 flips: the desk worktop with its own light strip"
+},
+{
+"id": "4.15",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "Researchers time chatbots in a",
+"picture": "a person at the desk does a computer task, the strip runs; then the chatbot disc does it alone; insert METR · TIME HORIZONS · 2025"
+},
+{
+"id": "4.16",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "Put the robot numbers next",
+"picture": "HERO: the kitchen worktop slides up under the desk, both on one linear seconds axis (semantic zoom)"
+},
+{
+"id": "4.17",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "When ChatGPT launched, the model",
+"picture": "desk strip to 36 s: CHATGPT LAUNCH · 30 NOV 2022 · ≈ 36 SEC"
+},
+{
+"id": "4.18",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "April's robot brain: about forty.",
+"picture": "counter strip to 40 s right below it: APR 2026 · ≈ 40 SEC"
+},
+{
+"id": "4.19",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "Pi one: nearly seven minutes.",
+"picture": "the counter strip runs on to 7 min: π1 · DEC 2026 · ≈ 7 MIN"
+},
+{
+"id": "4.20",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "Code and laundry are different",
+"picture": "code brackets on the desk, laundry on the counter, a dashed divider: DIFFERENT TESTS"
+},
+{
+"id": "4.21",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "But on that clock, robot",
+"picture": "a vertical cream line through 36/40 s: THE DAY CHATGPT ARRIVED (wow S3)"
+},
+{
+"id": "4.22",
+"type": "E",
+"set": "CLOCKS",
+"anchor": "And pi one is already",
+"picture": "the pi1 point far right glows; a bracket from 40 s: ≈ 10×"
+},
+{
+"id": "4.23",
+"type": "S",
+"set": "RING",
+"anchor": "Artificial intelligence robots are one",
+"picture": "pull back: the worktop line becomes a horizon, a huge cyan ring rises over it (superintelligence)"
+},
+{
+"id": "4.24",
+"type": "S",
+"set": "RING",
+"anchor": "This channel is here to",
+"picture": "along the horizon many pairs of amber hands rise"
+},
+{
+"id": "4.25",
+"type": "S",
+"set": "RING",
+"anchor": "Does that matter to you,",
+"picture": "you in front, looking up at the ring"
+},
+{
+"id": "4.26",
+"type": "S",
+"set": "RING",
+"anchor": "Then subscribe.",
+"picture": "you lift a hand, the ring brightens"
+},
+{
+"id": "4.27",
+"type": "S",
+"set": "DESK",
+"anchor": "Want to learn how films",
+"picture": "a drawing desk with sketches of this film's robot and worktop"
+},
+{
+"id": "4.28",
+"type": "S",
+"set": "DESK",
+"anchor": "I will share my knowledge",
+"picture": "the sketched arm moves on the paper"
+},
+{
+"id": "4.29",
+"type": "S",
+"set": "DESK",
+"anchor": "The waitlist is in the",
+"picture": "a paper note is pinned to the board"
+},
+{
+"id": "5.01",
+"type": "S",
+"set": "CHAT",
+"anchor": "You probably remember your first",
+"picture": "you at a kitchen table at night, laptop glow on the hood"
+},
+{
+"id": "5.02",
+"type": "S",
+"set": "CHAT",
+"anchor": "Maybe you laughed.",
+"picture": "your shoulders bounce, the glow flickers warm"
+},
+{
+"id": "5.03",
+"type": "S",
+"set": "CHAT",
+"anchor": "Maybe you felt a little",
+"picture": "you lean back, the light cools"
+},
+{
+"id": "5.04",
+"type": "M",
+"set": "CHAT",
+"anchor": "It made things up.",
+"picture": "on the screen: text lines; one line grows a crooked squiggle"
+},
+{
+"id": "5.05",
+"type": "M",
+"set": "CHAT",
+"anchor": "It lost the thread in",
+"picture": "a long line ties itself into a knot"
+},
+{
+"id": "5.06",
+"type": "M",
+"set": "CHAT",
+"anchor": "And it still changed what",
+"picture": "beside the laptop an old beige computer with one blinking cursor dims away while the laptop answers in flowing lines"
+},
+{
+"id": "5.07",
+"type": "E",
+"set": "FACADE",
+"anchor": "You know what came next.",
+"picture": "the facade graph: windows light up one after another"
+},
+{
+"id": "5.08",
+"type": "E",
+"set": "FACADE",
+"anchor": "Drafting emails.",
+"picture": "the windows show envelopes"
+},
+{
+"id": "5.09",
+"type": "E",
+"set": "FACADE",
+"anchor": "Writing code.",
+"picture": "the windows show bracket lines (code)"
+},
+{
+"id": "5.10",
+"type": "E",
+"set": "FACADE",
+"anchor": "Helping with homework.",
+"picture": "the windows show open notebooks"
+},
+{
+"id": "5.11",
+"type": "E",
+"set": "FACADE",
+"anchor": "A toy you tested with",
+"picture": "one window grows: a toy box turns into a desk where people work beside a glowing disc"
+},
+{
+"id": "5.12",
+"type": "S",
+"set": "KITCHEN",
+"anchor": "The robot in that kitchen",
+"picture": "LEITBILD anchor 2: the robot at the stove, the laptop glow on the table beside it"
+},
+{
+"id": "5.13",
+"type": "E",
+"set": "FACADE",
+"anchor": "In the labs, at least,",
+"picture": "facade graph with a lab building, its flat part ends at a marker"
+},
+{
+"id": "5.14",
+"type": "E",
+"set": "FACADE",
+"anchor": "But a curve is not",
+"picture": "the curve line bends down into the counter edge"
+},
+{
+"id": "5.15",
+"type": "M",
+"set": "SLIP",
+"anchor": "When a chatbot slips, you",
+"picture": "a sentence line with one crooked word, harmless"
+},
+{
+"id": "5.16",
+"type": "S",
+"set": "SLIP",
+"anchor": "When a robot slips, your",
+"picture": "a plate slips from the gripper, falls, shatters"
+},
+{
+"id": "5.17",
+"type": "E",
+"set": "GAP",
+"anchor": "So what still stands between",
+"picture": "the curve on the left, your home (warm window) on the right, a gap with three blank stones; HARD CUT at mid-roll 3"
+},
+{
+"id": "6.01",
+"type": "E",
+"set": "HYPE",
+"anchor": "Brooks, the man with the",
+"picture": "a decade line; three spotlight beams switch on over robot silhouettes and die again; insert RODNEY BROOKS · CO-FOUNDER, iROBOT; CO-FOUNDER & CTO, ROBUST.AI · 2026"
+},
+{
+"id": "6.02",
+"type": "E",
+"set": "CASE",
+"anchor": "The skeptics' case starts with",
+"picture": "the three stones turn into cards RELIABILITY · SPEED · WEIGHT; the first lights"
+},
+{
+"id": "6.03",
+"type": "E",
+"set": "CASE",
+"anchor": "A robot in a video",
+"picture": "a video frame: one successful cup stack: 1×"
+},
+{
+"id": "6.04",
+"type": "M",
+"set": "CASE",
+"anchor": "A robot you buy has",
+"picture": "the same robot at home: days and nights cycle, a child and a dog run around its feet"
+},
+{
+"id": "6.05",
+"type": "E",
+"set": "CASE",
+"anchor": "Pi one isn't there yet.",
+"picture": "a reliability bar; the pi1 marker short of EVERY DAY"
+},
+{
+"id": "6.06",
+"type": "E",
+"set": "CASE",
+"anchor": "Even its makers say it",
+"picture": "a row of test cups; many tip over"
+},
+{
+"id": "6.07",
+"type": "E",
+"set": "CASE",
+"anchor": "And the bar is higher",
+"picture": "two level lines on a wall: YOU and, higher, MACHINE"
+},
+{
+"id": "6.08",
+"type": "S",
+"set": "TOAST",
+"anchor": "When you burn the toast,",
+"picture": "the toaster pops burnt toast; you shrug"
+},
+{
+"id": "6.09",
+"type": "S",
+"set": "TOAST",
+"anchor": "When a robot does, you",
+"picture": "the robot's toast is burnt; the robot slides back into its shipping box"
+},
+{
+"id": "6.10",
+"type": "E",
+"set": "CASE",
+"anchor": "Then there's speed.",
+"picture": "card SPEED lights"
+},
+{
+"id": "6.11",
+"type": "M",
+"set": "SOCK",
+"anchor": "On a set of tests",
+"picture": "a two-finger gripper with wrist cameras turns a sock inside out; insert BENJIE HOLSON · CREATOR OF THE \"HUMANOID OLYMPICS\", GENERAL ROBOTS · 2026"
+},
+{
+"id": "6.12",
+"type": "M",
+"set": "SOCK",
+"anchor": "Remarkable.",
+"picture": "the sock flips through, done"
+},
+{
+"id": "6.13",
+"type": "E",
+"set": "SOCK",
+"anchor": "And four to ten times",
+"picture": "two time bars: you (amber, short) and the robot (cyan range 4× to 10×)"
+},
+{
+"id": "6.14",
+"type": "M",
+"set": "SOCK",
+"anchor": "Fine for a demo.",
+"picture": "a demo stage, a small burst of light"
+},
+{
+"id": "6.15",
+"type": "S",
+"set": "SOCK",
+"anchor": "Painful on a Monday morning.",
+"picture": "Monday morning: you wait in your coat at the door frame, the robot still on the first sock, sunrise"
+},
+{
+"id": "6.16",
+"type": "E",
+"set": "CASE",
+"anchor": "And there's weight.",
+"picture": "card WEIGHT lights"
+},
+{
+"id": "6.17",
+"type": "M",
+"set": "CASE",
+"anchor": "A full-size walking robot is",
+"picture": "a robot silhouette tips over in a slow arc; a weight arrow"
+},
+{
+"id": "6.18",
+"type": "E",
+"set": "CASE",
+"anchor": "Brooks's own rule: never stand",
+"picture": "top view: the robot inside a 3 m circle: 3 M · ≈ 10 FT; insert RODNEY BROOKS · ESSAY \"WHY TODAY'S HUMANOIDS WON'T LEARN DEXTERITY\" · 2025"
+},
+{
+"id": "6.19",
+"type": "E",
+"set": "CASE",
+"anchor": "That's hard to do in",
+"picture": "the circle over a small apartment plan covers nearly all of it; you squeezed into a corner"
+},
+{
+"id": "6.20",
+"type": "E",
+"set": "CASE",
+"anchor": "That case deserves respect, and",
+"picture": "the three cards stand up together"
+},
+{
+"id": "6.21",
+"type": "M",
+"set": "SHOP",
+"anchor": "Is a robot helper for",
+"picture": "a shop shelf with a boxed robot and a question mark"
+},
+{
+"id": "6.22",
+"type": "M",
+"set": "SHOP",
+"anchor": "Carolina Parada leads robotics at",
+"picture": "a research bench, a robot arm under a lamp; insert CAROLINA PARADA · VP & HEAD OF ROBOTICS, GOOGLE DEEPMIND · 2026 (lead for C5)"
+},
+{
+"id": "C5",
+"type": "C",
+"set": "CLIP",
+"clip": "C5",
+"picture": "C5 slot: Carolina Parada, original footage (until then: quote card)"
+},
+{
+"id": "6.24",
+"type": "M",
+"set": "SHOP",
+"anchor": "So that meal in a",
+"picture": "the meal plate from the hook under a lab lamp: label TEST"
+},
+{
+"id": "6.25",
+"type": "E",
+"set": "HARD",
+"anchor": "A robot that cooks in",
+"picture": "task cards by difficulty: same-spot factory, warehouse, cooking at home every night (tallest)"
+},
+{
+"id": "6.26",
+"type": "E",
+"set": "HARD",
+"anchor": "It will likely be one",
+"picture": "the cooking card waits at the far end of the time axis"
+},
+{
+"id": "6.27",
+"type": "S",
+"set": "COUCH",
+"anchor": "Those evenings back will have",
+"picture": "you on the couch, a lamp; the kitchen behind you without a robot"
+},
+{
+"id": "6.28",
+"type": "E",
+"set": "BET",
+"anchor": "On the date, Brooks may",
+"picture": "the 2036 marker; Brooks' side lights"
+},
+{
+"id": "6.29",
+"type": "E",
+"set": "BET",
+"anchor": "But notice what the disagreement",
+"picture": "two arrows on one time line, one early, one late, both pointing the same way"
+},
+{
+"id": "6.30",
+"type": "E",
+"set": "BET",
+"anchor": "Even the sharpest skeptic isn't",
+"picture": "the word NEVER from the Wozniak card cracks and breaks"
+},
+{
+"id": "7.01",
+"type": "E",
+"set": "TRUST",
+"anchor": "Trust the skeptics on the",
+"picture": "split: on the time axis the skeptics' marker far out (2036+): TIMING"
+},
+{
+"id": "7.02",
+"type": "E",
+"set": "TRUST",
+"anchor": "Trust the curve on the",
+"picture": "the curve's arrow points up: DIRECTION"
+},
+{
+"id": "7.03",
+"type": "E",
+"set": "TRIO",
+"anchor": "So which jobs go first?",
+"picture": "the three workplace panels from the hook return as three cards"
+},
+{
+"id": "7.04",
+"type": "E",
+"set": "SPARKS",
+"anchor": "The test is simple: how",
+"picture": "a workday strip; surprises pop as amber sparks"
+},
+{
+"id": "7.05",
+"type": "E",
+"set": "SPARKS",
+"anchor": "That's what the robot's number",
+"picture": "the robot's light strip on the counter; the sparks sit along it"
+},
+{
+"id": "7.06",
+"type": "E",
+"set": "SPARKS",
+"anchor": "A longer chore holds more",
+"picture": "a longer strip holds more sparks"
+},
+{
+"id": "7.07",
+"type": "E",
+"set": "SPARKS",
+"anchor": "So every jump means a",
+"picture": "the cyan fill jumps forward and covers more sparks"
+},
+{
+"id": "7.08",
+"type": "M",
+"set": "TRIO",
+"anchor": "Behind a coffee counter, the",
+"picture": "coffee counter: a customer silhouette, the cup swaps mid-pour, a spark"
+},
+{
+"id": "7.09",
+"type": "M",
+"set": "TRIO",
+"anchor": "On a construction site, it's",
+"picture": "construction: the plan line and the real wall do not match, a spark at the mismatch"
+},
+{
+"id": "7.10",
+"type": "M",
+"set": "TRIO",
+"anchor": "In an auto shop, it's",
+"picture": "auto shop: a car at highway speed, a rattle wave at the wheel, a spark"
+},
+{
+"id": "7.11",
+"type": "M",
+"set": "TRIO",
+"anchor": "Finding it can take a",
+"picture": "the shop window sun arcs across, a mechanic under the car, a time strip grows"
+},
+{
+"id": "7.12",
+"type": "E",
+"set": "WEEK",
+"anchor": "Take your own last week.",
+"picture": "your last week as a long worktop ribbon in seven parts"
+},
+{
+"id": "7.13",
+"type": "E",
+"set": "WEEK",
+"anchor": "How much of it went",
+"picture": "the week before slides under it; matching stretches glow cyan"
+},
+{
+"id": "7.14",
+"type": "E",
+"set": "WEEK",
+"anchor": "How often did something leak,",
+"picture": "amber sparks pop: a drip (leak), a stuck gear (jam), a crack, an odd shape; HARD CUT at mid-roll 4"
+},
+{
+"id": "8.01",
+"type": "E",
+"set": "COOKS",
+"anchor": "Two people with the same",
+"picture": "two identical silhouettes in cook jackets, two columns"
+},
+{
+"id": "8.02",
+"type": "E",
+"set": "COOKS",
+"anchor": "One cook flips the same",
+"picture": "left: the same burger flip loops; its spark strip stays empty"
+},
+{
+"id": "8.03",
+"type": "E",
+"set": "COOKS",
+"anchor": "Another cooks whatever the market",
+"picture": "right: ever-changing market crates and dishes; many sparks"
+},
+{
+"id": "8.04",
+"type": "M",
+"set": "COOKS",
+"anchor": "Remember the humanoids at BMW?",
+"picture": "the BMW line from before returns, small"
+},
+{
+"id": "8.05",
+"type": "E",
+"set": "COOKS",
+"anchor": "Same parts, same spot, shift",
+"picture": "the same loop with shift counts stacking"
+},
+{
+"id": "8.06",
+"type": "E",
+"set": "COOKS",
+"anchor": "That's the kind of job",
+"picture": "the left cook's grill is taken over by a robot arm"
+},
+{
+"id": "8.07",
+"type": "M",
+"set": "COOKS",
+"anchor": "Not because the work is",
+"picture": "heat waves and a heavy box: the work is hard"
+},
+{
+"id": "8.08",
+"type": "E",
+"set": "COOKS",
+"anchor": "Because it hardly ever surprises.",
+"picture": "its spark strip is empty"
+},
+{
+"id": "8.09",
+"type": "E",
+"set": "ORDER",
+"anchor": "And that turns the usual",
+"picture": "a column of jobs ranked by pay flips upside down"
+},
+{
+"id": "8.10",
+"type": "E",
+"set": "ORDER",
+"anchor": "A job that pays well",
+"picture": "two cards: high pay + flat strip goes first; low pay + sparks stays"
+},
+{
+"id": "8.11",
+"type": "M",
+"set": "ORDER",
+"anchor": "The operator running the same",
+"picture": "an operator at a machine loop meets a robot; a cleaner moves through a row of rooms in cutaway, every room different"
+},
+{
+"id": "8.12",
+"type": "S",
+"set": "TRADE",
+"anchor": "Learn a trade, they said.",
+"picture": "a toolbox handed from an adult silhouette to a young one"
+},
+{
+"id": "8.13",
+"type": "S",
+"set": "TRADE",
+"anchor": "A robot will never do",
+"picture": "your amber hands on the toolbox handle"
+},
+{
+"id": "8.14",
+"type": "S",
+"set": "TRADE",
+"anchor": "Parents said it.",
+"picture": "a parent at a kitchen table"
+},
+{
+"id": "8.15",
+"type": "S",
+"set": "TRADE",
+"anchor": "Teachers said it.",
+"picture": "a teacher at a workshop bench"
+},
+{
+"id": "8.16",
+"type": "S",
+"set": "TRADE",
+"anchor": "Maybe you did, too.",
+"picture": "you say it to a smaller figure"
+},
+{
+"id": "8.17",
+"type": "M",
+"set": "TRADE",
+"anchor": "For a long time, the",
+"picture": "the advice as a beam holding the workshop roof"
+},
+{
+"id": "8.18",
+"type": "M",
+"set": "TRADE",
+"anchor": "Not because hands are magic.",
+"picture": "the glow around the hands fades"
+},
+{
+"id": "8.19",
+"type": "E",
+"set": "WEDGE",
+"anchor": "Their protection was always a",
+"picture": "the robot disc with a missing wedge: SOFTWARE"
+},
+{
+"id": "8.20",
+"type": "E",
+"set": "WEDGE",
+"anchor": "And software improves.",
+"picture": "the wedge slides in step by step"
+},
+{
+"id": "8.21",
+"type": "E",
+"set": "WEDGE",
+"anchor": "The advice just needs a",
+"picture": "the toolbox handed down in 8.12 opens; a new top tray slides in: a small replica arm (to show the machine) beside the old tools"
+},
+{
+"id": "8.22",
+"type": "E",
+"set": "WEEK",
+"anchor": "Move toward the messiest part",
+"picture": "your work ribbon; you walk toward the end dense with sparks"
+},
+{
+"id": "8.23",
+"type": "E",
+"set": "WEEK",
+"anchor": "That part will shrink too,",
+"picture": "the cyan fill eats the calm stretches first; the spark zone shrinks last"
+},
+{
+"id": "8.24",
+"type": "M",
+"set": "WEEK",
+"anchor": "Be the one who gets",
+"picture": "a jammed robot; you arrive and show the move; ghost dots copy into the robot"
+},
+{
+"id": "8.25",
+"type": "M",
+"set": "TRIO",
+"anchor": "At the auto shop, that's",
+"picture": "auto shop: a robot rotates the tires; a person listens under the car for the rattle"
+},
+{
+"id": "8.26",
+"type": "E",
+"set": "CURVE",
+"anchor": "As for when, nobody honest",
+"picture": "year marks blur on the axis"
+},
+{
+"id": "8.27",
+"type": "M",
+"set": "CURVE",
+"anchor": "But Sergey Levine, whose team",
+"picture": "the facade graph, the flat part; insert SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026 (lead for C8)"
+},
+{
+"id": "C8",
+"type": "C",
+"set": "CLIP",
+"clip": "C8",
+"picture": "C8 slot: original footage (real clip), full frame, lower third above y 850"
+},
+{
+"id": "8.29",
+"type": "E",
+"set": "CURVE",
+"anchor": "That slow start hides a",
+"picture": "the flat stretch runs on into the dark; you walk along it relaxed; just ahead, half hidden, the knee of the curve (the trap)"
+},
+{
+"id": "8.30",
+"type": "M",
+"set": "CURVE",
+"anchor": "There will be clumsy clips,",
+"picture": "three panels: a dropped box, a deadline marker sliding right, a robot toppling on stage"
+},
+{
+"id": "8.31",
+"type": "E",
+"set": "CURVE",
+"anchor": "It will all look like",
+"picture": "the flat line stays flat"
+},
+{
+"id": "8.32",
+"type": "S",
+"set": "CURVE",
+"anchor": "It's really just the stretch",
+"picture": "you turn away"
+},
+{
+"id": "8.33",
+"type": "E",
+"set": "CURVE",
+"anchor": "And when it does take",
+"picture": "the line kinks upward and becomes the warehouse roofline"
+},
+{
+"id": "9.01",
+"type": "W",
+"set": "NIGHT",
+"anchor": "Some night in the twenty-thirties.",
+"picture": "SCENARIO · 2030s insert; a warehouse at night, its lights low"
+},
+{
+"id": "9.02",
+"type": "W",
+"set": "NIGHT",
+"anchor": "A warehouse runs with its",
+"picture": "inside: aisles in dim cyan light"
+},
+{
+"id": "9.03",
+"type": "W",
+"set": "NIGHT",
+"anchor": "Robots move along the aisles,",
+"picture": "robots move along the aisles, picking and packing"
+},
+{
+"id": "9.04",
+"type": "W",
+"set": "NIGHT",
+"anchor": "Nobody hauls heavy boxes until",
+"picture": "a ghost of a person hauling boxes fades"
+},
+{
+"id": "9.05",
+"type": "W",
+"set": "NIGHT",
+"anchor": "Nobody repeats one motion until",
+"picture": "a ghost shoulder motion loop fades"
+},
+{
+"id": "9.06",
+"type": "W",
+"set": "NIGHT",
+"anchor": "One woman watches the floor",
+"picture": "a woman at a console in a glass booth"
+},
+{
+"id": "9.07",
+"type": "W",
+"set": "NIGHT",
+"anchor": "She used to work these",
+"picture": "a ghost of her in the aisle"
+},
+{
+"id": "9.08",
+"type": "W",
+"set": "NIGHT",
+"anchor": "When the first robot rolled",
+"picture": "flashback: the first robot rolls in; she holds a training tablet"
+},
+{
+"id": "9.09",
+"type": "M",
+"set": "NIGHT",
+"anchor": "Now her whole job is",
+"picture": "her screen shows the floor plan with amber sparks"
+},
+{
+"id": "9.10",
+"type": "W",
+"set": "NIGHT",
+"anchor": "A man nearby fixes a",
+"picture": "a man at a bench fixes a jammed gripper"
+},
+{
+"id": "9.11",
+"type": "W",
+"set": "NIGHT",
+"anchor": "He used to drive a",
+"picture": "a ghost forklift behind him"
+},
+{
+"id": "9.12",
+"type": "W",
+"set": "NIGHT",
+"anchor": "Around two in the morning,",
+"picture": "2:00: a torn box; a robot halts; a spark"
+},
+{
+"id": "9.13",
+"type": "W",
+"set": "NIGHT",
+"anchor": "She takes over from her",
+"picture": "she moves a small replica arm; the robot mirrors it, once"
+},
+{
+"id": "9.14",
+"type": "E",
+"set": "NIGHT",
+"anchor": "By morning, every robot running",
+"picture": "pull back: a row of warehouses along a highway at dawn; a cyan pulse runs from roof to roof (wow S4)"
+},
+{
+"id": "9.15",
+"type": "W",
+"set": "NIGHT",
+"anchor": "No memo.",
+"picture": "a paper memo drifts away"
+},
+{
+"id": "9.16",
+"type": "W",
+"set": "NIGHT",
+"anchor": "No retraining.",
+"picture": "an empty training room"
+},
+{
+"id": "9.17",
+"type": "E",
+"set": "NIGHT",
+"anchor": "One correction, everywhere, overnight.",
+"picture": "all roofs pulse at once"
+},
+{
+"id": "9.18",
+"type": "E",
+"set": "NIGHT",
+"anchor": "That's what one shared brain",
+"picture": "one disc above all roofs"
+},
+{
+"id": "9.19",
+"type": "W",
+"set": "NIGHT",
+"anchor": "It's also why the night",
+"picture": "inside: only the two of them in the huge hall"
+},
+{
+"id": "9.20",
+"type": "W",
+"set": "NIGHT",
+"anchor": "That night is still years",
+"picture": "pull back: the warehouse shrinks to a lit pane in the dark"
+},
+{
+"id": "9.21",
+"type": "S",
+"set": "NIGHT",
+"anchor": "So will you see it",
+"picture": "you on a hill looking at the horizon; HARD CUT at mid-roll 5"
+},
+{
+"id": "10.01",
+"type": "M",
+"set": "WATCH1",
+"anchor": "You will, if you watch",
+"picture": "you on the couch; the light strip runs along the wall shelf"
+},
+{
+"id": "10.02",
+"type": "M",
+"set": "WATCH1",
+"anchor": "Skip the dancing and the",
+"picture": "a dancing robot video and a launch stage slide away"
+},
+{
+"id": "10.03",
+"type": "M",
+"set": "WATCH1",
+"anchor": "Those can be staged.",
+"picture": "the stage curtain swings: operators behind it"
+},
+{
+"id": "10.04",
+"type": "E",
+"set": "WATCH1",
+"anchor": "Watch one number instead: the",
+"picture": "the counter axis with the strip at ≈ 7 MIN and a new-house plan icon"
+},
+{
+"id": "10.05",
+"type": "M",
+"set": "WATCH1",
+"anchor": "You don't need research reports",
+"picture": "a stack of reports slides off the couch table"
+},
+{
+"id": "10.06",
+"type": "S",
+"set": "WATCH1",
+"anchor": "You can follow it from",
+"picture": "you on the couch, a robot video on the TV"
+},
+{
+"id": "10.07",
+"type": "E",
+"set": "CHECKS",
+"anchor": "When the next robot video",
+"picture": "the TV frame enlarges; three check slots appear"
+},
+{
+"id": "10.08",
+"type": "E",
+"set": "CHECKS",
+"anchor": "Is it one take?",
+"picture": "check 1: one continuous timeline bar"
+},
+{
+"id": "10.09",
+"type": "E",
+"set": "CHECKS",
+"anchor": "Is the place new to",
+"picture": "check 2: an unfamiliar floor plan"
+},
+{
+"id": "10.10",
+"type": "E",
+"set": "CHECKS",
+"anchor": "Is anyone steering?",
+"picture": "check 3: the empty replica-arm rig"
+},
+{
+"id": "10.11",
+"type": "E",
+"set": "CHECKS",
+"anchor": "If it passes, see how",
+"picture": "the light strip starts to run"
+},
+{
+"id": "10.12",
+"type": "E",
+"set": "MEASURE",
+"anchor": "Today, the answer is minutes,",
+"picture": "the strip at minutes: MINUTES"
+},
+{
+"id": "10.13",
+"type": "E",
+"set": "MEASURE",
+"anchor": "The day it's hours, robots",
+"picture": "the strip reaches HOURS; a bracket: one whole shift"
+},
+{
+"id": "10.14",
+"type": "E",
+"set": "MEASURE",
+"anchor": "Now measure your own job",
+"picture": "your toolbox marker on the axis"
+},
+{
+"id": "10.15",
+"type": "M",
+"set": "MEASURE",
+"anchor": "Think of the messiest problem",
+"picture": "a tangled cable in your amber hands"
+},
+{
+"id": "10.16",
+"type": "E",
+"set": "MEASURE",
+"anchor": "How long did it take,",
+"picture": "a span from a spark (that's odd) to a calm dot (fixed)"
+},
+{
+"id": "10.17",
+"type": "E",
+"set": "MEASURE",
+"anchor": "Maybe it was a quick",
+"picture": "a short span: the sun at noon"
+},
+{
+"id": "10.18",
+"type": "E",
+"set": "MEASURE",
+"anchor": "Maybe it ate your whole",
+"picture": "a long span across a whole week"
+},
+{
+"id": "10.19",
+"type": "E",
+"set": "MEASURE",
+"anchor": "When a robot can go",
+"picture": "the robot strip reaches your span"
+},
+{
+"id": "10.20",
+"type": "E",
+"set": "MEASURE",
+"anchor": "The longer those problems run,",
+"picture": "long spans far out, the strip far behind"
+},
+{
+"id": "10.21",
+"type": "M",
+"set": "MEASURE",
+"anchor": "You'll know before the headlines",
+"picture": "you see the strip move; newspaper pages lag behind"
+},
+{
+"id": "10.22",
+"type": "S",
+"set": "KITCHEN",
+"anchor": "Some year, a robot will",
+"picture": "LEITBILD anchor 3: a robot makes a cup of coffee in a stranger's kitchen, steam"
+},
+{
+"id": "10.23",
+"type": "M",
+"set": "KITCHEN",
+"anchor": "On its own, every single",
+"picture": "cups repeat day after day in a row"
+},
+{
+"id": "10.24",
+"type": "M",
+"set": "KITCHEN",
+"anchor": "Wozniak was right about how.",
+"picture": "a human hand demonstrates, the robot copies (watching is how it learned)"
+},
+{
+"id": "10.25",
+"type": "E",
+"set": "KITCHEN",
+"anchor": "He was wrong about never.",
+"picture": "the stamp NEVER. breaks"
+},
+{
+"id": "10.26",
+"type": "S",
+"set": "DRAWER",
+"anchor": "So tonight, when you yank",
+"picture": "through-line close: your own kitchen at night; your amber hand on the sticking drawer's handle"
+},
+{
+"id": "10.27",
+"type": "S",
+"set": "DRAWER",
+"anchor": "The little lift.",
+"picture": "the little lift (slow, close)"
+},
+{
+"id": "10.28",
+"type": "S",
+"set": "DRAWER",
+"anchor": "The extra tug.",
+"picture": "the extra tug: the drawer runs open"
+},
+{
+"id": "10.29",
+"type": "S",
+"set": "DRAWER",
+"anchor": "That trick is still yours",
+"picture": "your hand in warm light; the gripper waits in the shadow behind"
+},
+{
+"id": "10.30",
+"type": "M",
+"set": "DRAWER",
+"anchor": "The mind arrived first.",
+"picture": "the cyan disc glows above the kitchen"
+},
+{
+"id": "10.31",
+"type": "S",
+"set": "DRAWER",
+"anchor": "The hands are next.",
+"picture": "the gripper reaches toward the handle, mirroring your hand"
+},
+{
+"id": "10.32",
+"type": "S",
+"set": "CLOSE",
+"anchor": "This channel will keep watching",
+"picture": "pull back: your kitchen window among a city of kitchen windows; the worktop light as the horizon"
+},
+{
+"id": "10.33",
+"type": "S",
+"set": "CLOSE",
+"anchor": "Will you watch with us?",
+"picture": "the windows glow on"
+},
+{
+"id": "10.34",
+"type": "S",
+"set": "CLOSE",
+"anchor": "Subscribe.",
+"picture": "you look up"
+},
+{
+"id": "10.35",
+"type": "S",
+"set": "CLOSE",
+"anchor": "Want to learn how films",
+"picture": "a drawing desk: the sketch of the robot's hand"
+},
+{
+"id": "10.36",
+"type": "S",
+"set": "CLOSE",
+"anchor": "I will share my knowledge",
+"picture": "the sketch moves"
+},
+{
+"id": "10.37",
+"type": "S",
+"set": "CLOSE",
+"anchor": "The waitlist is in the",
+"picture": "the note pinned"
+}
+]
