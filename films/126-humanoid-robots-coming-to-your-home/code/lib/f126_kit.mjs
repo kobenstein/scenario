@@ -9,7 +9,7 @@
 //            → { J (joints), chestM, headM, handR, handL, chest (world point of the light), door }.   BOT = proportions, DOOR = place of the chest door
 //          breath(t)                       the light of somebody who is there, 0.25 Hz
 //          doorShadow(ctx, S, r.door)      soft shadow round the chest door, right after S.render.   door.open 0 closed · ~.12 ajar · 1 open; door.k 0..1 grows it out of the shell
-//          hand(S, H, { side, curl, spread, thumbIn, skin, k }) · brush(S, H, side) · bucket(S, p, o) · worker(S, t, { x, z, yaw, tool: 'vac' | 'mop' | 'wipe', light }) = a robot at work
+//          hand(S, H, { side, curl, spread, thumbIn, skin, k, blend: how far finger joints melt into each other }) · brush(S, H, side) · shortBrush(S, g, k) · bucket(S, p, o) · worker(S, t, { x, z, yaw, tool: 'vac' | 'mop' | 'wipe', light }) = a robot at work
 // PEOPLE   person(S, m, o), you(S, m, o) (f126_door) · humanHand(S, H, o), SKIN, COAT · operatorHead(S, m, o), glove(S, H, { fill: somebody is in it }), headset(S, m, { heat }) (f126_world)
 // HOME     home(S, { parts, mess, bed, gap, child, light }), row(S, houses, o), SPOTS (f126_home) · bath(S, m, { sky, pane, foam: true | { g, y, v, on, run }, hole, lite, towel }) → { win, mirror } · seenRooms(S) · outlet(S, m) · wallHole(S, m, r, layers)
 //          frontDoor(S, o), doorway, frontLight, haze, cracks (f126_door) · city, opRoom (f126_world) · sfMap (f126_map)
@@ -47,6 +47,8 @@ export function hand(S, h, o = {}) {
   const cu = Array.isArray(o.curl) ? o.curl : [o.curl ?? .2, o.curl ?? .2, o.curl ?? .2, o.curl ?? .2, o.curl ?? .2]; const P = (m, x, y, z) => m.p([x * sd * k, y * k, z * k]);
   const finger = (root, lens, r, angs, fan) => { // angs: bend at each joint (degrees), returns points
     let m = root.rz(fan * sd); const pts = [m.o]; for (let i = 0; i < 3; i++) { m = m.rx(angs[i]); m = m.t(0, lens[i] * k, 0); pts.push(m.o); } return { pts, m }; };
+  // even: a stretched finger as one smooth tube instead of three capsules (their soft union swells at every joint and looks like a string of beads)
+  const tube = (pts, r) => { const a = pts[0], d = V.sub(pts[3], a), L = V.len(d), m = M.along(a, d, h.z), off = (s) => { const q = Math.min(2.999, s * 3), i = q | 0, p = V.sub(V.mix(pts[i], pts[i + 1], q - i), a); return [V.dot(p, m.x), V.dot(p, m.z)]; }; S.loft(m.t(0, -.012 * k, 0), { L: L + r[4] + .012 * k, r: r.map((v, i) => [v, v, ...off(i / 4)]), round: r[4] * .98 }, shell); };
   const build = () => {
     if (rob) {
       S.group(0, () => { S.rbox(h.t(0, .048 * k, 0), [.041 * k, .043 * k, .0135 * k], .012 * k, shell); });
@@ -60,12 +62,12 @@ export function hand(S, h, o = {}) {
     else FING.forEach((f, i) => {
       const c = cu[i + 1], fan = f.a + (i - 1.35) * 9 * sp, root = h.t(f.x * sd * k, f.y * k, 0), { pts, m } = finger(root, f.l, f.r, [c * 82 + 3, c * 95 + 5, c * 62 + 4], fan); tips.push(pts[3]);
       if (rob) { for (let j = 0; j < 3; j++) { const a = V.mix(pts[j], pts[j + 1], .16), b = V.mix(pts[j], pts[j + 1], j === 2 ? .92 : .84); S.cap(a, b, f.r * 1.12 * k, f.r * (j === 2 ? .92 : 1.06) * k, shell); S.sph(pts[j], f.r * .98 * k, joint); } }
-      else { S.cap(pts[0], pts[1], f.r * 1.12 * k, f.r * k, shell); S.cap(pts[1], pts[2], f.r * k, f.r * .93 * k, shell); S.cap(pts[2], pts[3], f.r * .93 * k, f.r * .78 * k, shell); }
+      else if (o.even) tube(pts, [f.r * 1.10 * k, f.r * 1.0 * k, f.r * .97 * k, f.r * .90 * k, f.r * .78 * k]); else { S.cap(pts[0], pts[1], f.r * 1.12 * k, f.r * k, shell); S.cap(pts[1], pts[2], f.r * k, f.r * .93 * k, shell); S.cap(pts[2], pts[3], f.r * .93 * k, f.r * .78 * k, shell); }
     });
     { const c = cu[0], root = h.t(.031 * sd * k, .024 * k, .004 * k).rz(-(46 - 18 * c + 8 * sp - (o.thumbIn ?? 0)) * sd).ry((40 + 30 * c) * sd); let { pts } = finger(root, [.043, .034, .027], .0115, [8 + 10 * c, 6 + 42 * c, 6 + 48 * c], 0);
       const w = clamp((c - .5) / .28), W = w * w * (3 - 2 * w); if (W > 0) { const F = [[.030, .022, .006], [.045, .052, .032], [.036, .076, .058], [.012, .084, .068]].map((q) => P(h, ...q)); pts = pts.map((p, i) => V.mix(p, F[i], W)); } tips.unshift(pts[3]);
       if (rob) for (let j = 0; j < 3; j++) { S.cap(V.mix(pts[j], pts[j + 1], .14), V.mix(pts[j], pts[j + 1], j === 2 ? .94 : .86), .0128 * k, (j === 2 ? .0105 : .0118) * k, shell); S.sph(pts[j], .011 * k, joint); }
-      else { S.cap(pts[0], pts[1], .0155 * k, .0118 * k, shell); S.cap(pts[1], pts[2], .0118 * k, .0108 * k, shell); S.cap(pts[2], pts[3], .0108 * k, .0088 * k, shell); } }
+      else if (o.even) tube(pts, [.0155 * k, .0130 * k, .0116 * k, .0108 * k, .0090 * k]); else { S.cap(pts[0], pts[1], .0155 * k, .0118 * k, shell); S.cap(pts[1], pts[2], .0118 * k, .0108 * k, shell); S.cap(pts[2], pts[3], .0108 * k, .0088 * k, shell); } }
   };
   if (rob) build(); else S.group((o.blend ?? .011) * k, build);
   return { tips, palm: h.p([0, .055 * k, .014 * k]) };
@@ -196,6 +198,8 @@ export const breath = (t, ph = 0) => { const u = .5 - .5 * Math.cos(2 * Math.PI 
 export function brush(S, H, side = 1) {
   const g = H.t(0, .082, .036), d = side, W = { col: '#5568b8', stip: .4 }, hd = g.t(d * .335, 0, 0); S.cap(g.p([d * -.10, 0, 0]), g.p([d * .10, 0, 0]), .0165, .0145, W); S.cap(g.p([d * .1, 0, 0]), g.p([d * .27, 0, 0]), .0145, .0135, W);
   S.rbox(hd.t(0, -.004, 0), [.085, .02, .036], .018, W); S.rbox(hd.t(0, .037, 0), [.074, .026, .03], .006, { col: '#e8edf8', stip: .3, pat: { k: 'stripes', per: .0125, duty: .4, axis: 'x', col: '#a9b6df' } }); return { drip: hd.p([d * -.07, .062, .02]), c: hd.p([0, .03, 0]) }; }
+// the same brush, short and seen from its broad side: handle along x of the frame g (= middle of the fist), head towards -x, bristles towards +y. k = scale, th = thickness of the handle
+export function shortBrush(S, g, k = 1, th = 1) { const W = { col: '#5568b8', stip: .4 }, at = (x) => g.p([x * k, 0, 0]), hd = g.t(-.131 * k, 0, 0); S.cap(at(-.085), at(.080), .0150 * k * th, .0165 * k * th, W); S.rbox(hd, [.043 * k, .014 * k, .024 * k], .010 * k, W); S.rbox(hd.t(0, .026 * k, 0), [.0375 * k, .018 * k, .020 * k], .004 * k, { col: '#e8edf8', stip: .3, pat: { k: 'stripes', per: .0095 * k, duty: .4, axis: 'x', col: '#a9b6df' } }); }
 // bucket hanging from a fist at p (world), swing = degrees fore-aft / sideways
 export function bucket(S, p, o = {}) { const g = M.at(...p).ry(o.yaw ?? 0).rx(o.sx ?? 0).rz(o.sz ?? 0), col = o.col || '#6674c0', L = .27, y = -.235 - L; S.arc(g.t(0, -.15, 0), .142, .0055, 92, METAL); S.cyl(g.t(0, 0, 0).rz(90), .013, .045, { col: '#8fa3d8', stip: .3 }, .006);
   S.group(0, () => { S.loft(g.t(0, y + .08, 0), { L, r: [[.108, .108], [.118, .118], [.13, .13], [.144, .144]], round: .01 }, { col, stip: .4, wrap: .2 }); S.sub(() => S.cyl(g.t(0, y + .08 + L, 0), .131, .035, { col: '#26316f' }, .004)); }); S.torus(g.t(0, y + .08 + L, 0), .1435, .008, CERAM);
@@ -269,7 +273,7 @@ export function spark(ctx, x, y, r, a = 1, col = AMBER) { if (a <= 0 || r <= 0) 
 // ---------------------------------------------------------------- human skin, your yellow sleeve, a wall socket
 export const SKIN = { col: '#c08d78', stip: .35, wrap: .3, rim: '#ffb98a', rimI: .28 }, COAT = { col: '#f2b632', stip: .4, wrap: .25 };
 // a human hand with its sleeve. H = wrist frame as in hand(); len = sleeve length towards the elbow; dir = world direction of the forearm (default straight behind the hand)
-export function humanHand(S, H, o = {}) { const k = o.k ?? 1, r = hand(S, H, { side: o.side ?? 1, curl: o.curl ?? .1, spread: o.spread ?? .4, skin: o.skin || SKIN, k }); const w0 = H.p([0, -.035 * k, 0]), d = o.dir || V.mul(H.y, -1), m = M.along(w0, d, H.z), c = o.sleeve || COAT, L = (o.len ?? .3) * k; if (o.sleeve !== null) { S.loft(m, { L, r: [[.040 * k, .034 * k], [.049 * k, .042 * k], [.056 * k, .050 * k], [.062 * k, .057 * k], [.068 * k, .064 * k]], round: .008 * k, folds: { a: .05, ph: 1.3, y0: .02 * k, y1: L } }, c, {}); S.loft(m.t(0, -.020 * k, 0), { L: .040 * k, r: [[.043 * k, .037 * k], [.045 * k, .039 * k]], round: .008 * k }, c); } return r; }
+export function humanHand(S, H, o = {}) { const k = o.k ?? 1, r = hand(S, H, { side: o.side ?? 1, curl: o.curl ?? .1, spread: o.spread ?? .4, skin: o.skin || SKIN, blend: o.blend, even: o.even, k }); const w0 = H.p([0, -.035 * k, 0]), d = o.dir || V.mul(H.y, -1), m = M.along(w0, d, H.z), c = o.sleeve || COAT, L = (o.len ?? .3) * k; if (o.sleeve !== null) { S.loft(m, { L, r: [[.040 * k, .034 * k], [.049 * k, .042 * k], [.056 * k, .050 * k], [.062 * k, .057 * k], [.068 * k, .064 * k]], round: .008 * k, folds: { a: .05, ph: 1.3, y0: .02 * k, y1: L } }, c, {}); S.loft(m.t(0, -.020 * k, 0), { L: .040 * k, r: [[.043 * k, .037 * k], [.045 * k, .039 * k]], round: .008 * k }, c); } return r; }
 export function outlet(S, m, k = 1) { const P = { col: '#cdd7ee', stip: .25 }, D = { col: '#141b46', stip: 0, amb: .7 }; S.rbox(m.t(0, 0, .003 * k), [.037 * k, .060 * k, .004 * k], .0035 * k, P); for (const s of [-1, 1]) { const q = m.t(0, s * .0215 * k, .007 * k); S.rbox(q, [.0175 * k, .0148 * k, .0022 * k], .002 * k, { col: '#dfe6f6', stip: .2 }); for (const e of [-1, 1]) S.box(q.t(e * .0068 * k, .0032 * k, .0019 * k), [.0014 * k, .0046 * k, .0008 * k], D); S.cyl(q.t(0, -.0078 * k, .0019 * k).rx(90), .0028 * k, .0008 * k, D, .0004); } S.cyl(m.t(0, 0, .0072 * k).rx(90), .0022 * k, .0008 * k, METAL, .0004); }
 
 // ---------------------------------------------------------------- a wall opens round the thread: the cut layers of a real wall. m = hole centre on the back of the visible front face, z towards the viewer

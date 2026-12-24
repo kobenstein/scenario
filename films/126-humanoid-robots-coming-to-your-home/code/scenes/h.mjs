@@ -7,7 +7,7 @@ import { hands, glass } from './h3.mjs';
 import { report } from './h4.mjs';
 import { door } from './h5.mjs';
 
-const BATH = M.at(0, 0, 0);
+const BATH = M.at(0, 0, 0), OUTLET = [-.565, .22, -3.2];                // the empty outlet on the back wall, behind the heel of the robot
 // ---- the robot at the wall: everything that repeats between H.01 and H.13 lives here
 export const FREEZE = 3.66, STROKE = .13, HZ = 1.55;                // the arm stops dead on "froze" (3.64). Until then long strokes on the wall
 const LIFT = FREEZE - .34, PH = (t) => (Math.min(t, FREEZE) - LIFT) * 2 * Math.PI * HZ - Math.PI / 2, WAVE = (p) => Math.sin(p + .22 * Math.cos(p));   // LIFT: the last upstroke leaves the wall
@@ -61,7 +61,7 @@ export function camA(t) {
   return { pos, look: V.add(pos, V.mul(d, L)), fov, shift: [lerp(A0.shift[0], A1.shift[0], n), lerp(A0.shift[1] + 16 * u, A1.shift[1], n)], o };
 }
 // the thesis as type in the dark upper half of the room: a point in space carries it, so push and pull-back move it like a thing that hangs there. Line 3 lands with the arm and stops as dead as the arm
-const TX = { x: 806, y: 142, z: 3.7, size: 130, pitch: 106, L: ['A ROBOT IN', 'YOUR BATHROOM', 'IT JUST FROZE'] }; let TP;
+const TX = { x: 806, y: 130, z: 3.7, size: 122, pitch: 107, L: ['A ROBOT IN', 'YOUR BATHROOM', 'IT JUST FROZE'] }; let TP;
 function thesis(c, t, cam) {
   if (t > OUT[0] + .62) return; if (!TP) { S.begin(camA(0), {}); const q = S.cam, d = TX.z; TP = { p: V.add(q.pos, V.mul(V.add(q.F, V.add(V.mul(q.R, (TX.x - 960 - q.sx) / q.f), V.mul(q.U, -(TX.y - 540 - q.sy) / q.f))), d)), k: q.f / d }; }
   S.begin(cam, {}); const q = S.project(TP.p); if (!q) return; const k = q[2] / TP.k; c.save(); c.translate(q[0], q[1]); c.scale(k, k);
@@ -82,7 +82,7 @@ function takeA(T) {
     if (out > 0) sky(ctx, t, { ...DAWN, dy: 60 * (1 - out) });
     S.begin(cam, { t, ambTop: '#4c5a9e', ambBot: '#1c2354', ambI: lerp(.95, .66, out) * (1 - .50 * dk), aoR: .4 });
     const day = lerp(1, .75, out), FM = foamAt(t); let b, r;
-    const bathM = (S, m) => { b = K.bath(S, m, { sky: lerp(.70, .30, out), pane: .034, foam: FM }); K.outlet(S, m.t(-.40, .40, -3.2), 1.9); r = bathRobot(t, { light: faint(t) * lerp(1, 1.45, out), spill: .55 / lerp(1, 1.45, out), pose: { lightR: lerp(1, 1.45, out) } }); if (t < FREEZE + .9) flecks(t); };
+    const bathM = (S, m) => { b = K.bath(S, m, { sky: lerp(.70, .30, out), pane: .034, foam: FM }); K.outlet(S, m.t(...OUTLET), 1.9); r = bathRobot(t, { light: faint(t) * lerp(1, 1.45, out), spill: .55 / lerp(1, 1.45, out), pose: { lightR: lerp(1, 1.45, out) } }); if (t < FREEZE + .9) flecks(t); };
     if (out <= 0) bathM(S, BATH); else {
       const on = (t0) => (t < t0 ? 0 : clamp(1 - .8 * Math.exp(-(((t - t0 - .11) / .035) ** 2))) * seg(t, t0, t0 + .09, E.lin)), L1 = on(W1.rob - .03), L2 = on(W1.sta - .03), L3 = on(W1.cln - .03);
       const hs = [{ x: -X2, y: .12, lowL: L2, low: (S, m) => { K.living(S, m, { mess: () => 0 }); K.worker(S, t, { x: m.o[0] + .15, y: m.o[1], z: -.95, yaw: 62, tool: 'vac', light: L2 * K.breath(t, .4) }); }, up: (S, m) => K.bedroom(S, m, { mess: () => 0, bed: 0, win: .1, lamp: 0 }) },
@@ -115,9 +115,9 @@ function bell(T) {
   };
 }
 // ---- H.04–H.07: one glide through your home in section. Everything hops into place for a human, slides back for a robot.
-export const HOME = { wide: { pos: [-3.86, -.02, 15.5], look: [-3.86, -.06, 0], fov: 28.5 }, bed: { pos: [-7.40, 1.34, 3.35], look: [-7.62, .74, -1.6], fov: 32 }, pills: { pos: [-3.80, -1.50, .02], look: [-3.50, -1.765, -1.05], fov: 30 }, hall: { pos: [-4.17, 1.36, 4.6], look: [-3.80, 1.02, -7.9], fov: 16.6 } };
+export const HOME = { wide: { pos: [-3.86, -.02, 15.5], look: [-3.86, -.06, 0], fov: 28.5 }, up: { pos: [-6.27, 2.00, 9.62], look: [-6.27, 1.15, 0], fov: 28.5 }, bed: { pos: [-7.40, 1.34, 3.35], look: [-7.62, .74, -1.6], fov: 32 }, pills: { pos: [-3.80, -1.50, .02], look: [-3.50, -1.765, -1.05], fov: 30 }, hall: { pos: [-4.17, 1.36, 4.6], look: [-3.80, 1.02, -7.9], fov: 16.6 } };
 const camMix = (a, b, u) => ({ pos: v3(a.pos, b.pos, u), look: v3(a.look, b.look, u), fov: lerp(a.fov, b.fov, u) });
-const ORDER = [.86, .80, .90, .34, .37, .40, .43, .30, .46, .26, .62, .54, .70, .58, .66, .74, .02, .10, .16, .06];   // how far each thing is from the front door
+const ORDER = [.86, .80, .90, .34, .37, .40, .43, .30, .46, .26, .62, .54, .70, .58, .66, .74, .02, .10, .16, .06, .72, .64, .94, 1.0, .82, .40, .47, .54];   // how far each thing is from the front door; 20 and up: the big ones upstairs (basket, laundry, two cushions, tray, boots, school bag)
 const FORSIGN = { x: -9.62, y: 2.80 };
 function sign(ctx, S, t, t0, tf, a = 1) { // letters standing on the roof: FOR A HUMAN -> FOR A ROBOT
   const q = S.project([FORSIGN.x, FORSIGN.y, 0]); if (!q || a <= 0) return; const size = .60 * q[2], tr = .10, o = { size, w: 600, track: 0, col: C.cream, align: 'center' }; let x = q[0]; ctx.save(); ctx.beginPath(); ctx.rect(-500, q[1] - size * .86, 4000, size * .88); ctx.clip();
@@ -126,20 +126,21 @@ function sign(ctx, S, t, t0, tf, a = 1) { // letters standing on the roof: FOR A
 }
 function tour(T) {
   const w = (r, x, k) => T.w(r, x, k), hum = w('H.04', 'human'), tid = w('H.04', 'tidied'), rob = w('H.05', 'robot'), mk = w('H.05', 'make'), bd = w('H.05', 'bed'), pil = w('H.06', 'pills'), dau = w('H.06', 'daughter'), hal = w('H.06', 'hall'), s7 = T.row('H.07').s, see = w('H.07', 'see'), any = w('H.07', 'any'), it = w('H.07', 'it'), e7 = T.row('H.08').s, W8 = w('H.08', 'machine'), cam0z = (t) => 15.3 - .25 * (t - 20);
-  const eyes = [{ p: 'door', t: 20.47 }, { p: 'bed', t: 20.69 }, { p: 'pills', t: 20.91 }, { p: 'bath', t: 21.13 }], MOVE = [[14.93, 15.62], [15.62, 17.0], [17.32, 18.78], [19.02, 20.12]];   // all four are open from 20.14 to 20.42, then one after the other closes
+  const eyes = [{ p: 'door', t: 20.47 }, { p: 'bed', t: 20.69 }, { p: 'pills', t: 20.91 }, { p: 'bath', t: 21.13 }], MOVE = [[11.50, 12.98], [14.70, 15.43], [15.79, 17.08], [17.32, 18.78], [19.02, 20.12]];   // all four are open from 20.14 to 20.42, then one after the other closes
   return (ctx, t, h) => {
-    // camera: four stations; the way between them is measured on the picture, so it never whips
-    const w2 = 15.3 - .25 * (t - 20), A = K.station({ ...HOME.wide, pos: [HOME.wide.pos[0], HOME.wide.pos[1], HOME.wide.pos[2] * lerp(1, .955, clamp((t - 11) / 3.6))] }), B = K.station(HOME.bed, { wider: 1.5 }), P = K.station(HOME.pills, { wider: lerp(1.52, 1.40, clamp((t - 16.4) / 1.6)) }), H = K.station(HOME.hall, { wider: lerp(1.0, .95, clamp((t - 18.2) / 1.4)) }), A2 = K.station({ ...HOME.wide, pos: [HOME.wide.pos[0], HOME.wide.pos[1], w2] });
-    const go = (a, b) => K.even((t - a) / (b - a), .2, .32); let cam = t < MOVE[0][1] ? K.glide(A, B, go(...MOVE[0]), 1.6) : t < MOVE[1][1] ? K.glide(B, P, go(...MOVE[1]), 1.8) : t < MOVE[2][1] ? K.glide(P, H, go(...MOVE[2]), 1.8) : K.glide(H, A2, go(...MOVE[3]), 1.5);
+    // camera: five stations; the way between them is measured on the picture, so it never whips. While things hop into place it comes closer, so that the comparison is made of big things
+    const w2 = 15.3 - .25 * (t - 20), A = K.station(HOME.wide), U = K.station(HOME.up, { z: 0, wider: lerp(1, .955, clamp((t - 12.4) / 2.6)) }), B = K.station(HOME.bed, { wider: lerp(1.16, 1.12, clamp((t - 15.0) / 1.0)) }), P = K.station(HOME.pills, { wider: lerp(1.52, 1.40, clamp((t - 16.4) / 1.6)) }), H = K.station(HOME.hall, { wider: lerp(1.0, .95, clamp((t - 18.2) / 1.4)) }), A2 = K.station({ ...HOME.wide, pos: [HOME.wide.pos[0], HOME.wide.pos[1], w2] });
+    const go = (a, b, i = .2, o = .32) => K.even((t - a) / (b - a), i, o); let cam = t < MOVE[0][1] ? K.glide(A, U, go(...MOVE[0], .30, .46), 1.4) : t < MOVE[1][1] ? K.glide(U, B, go(...MOVE[1], .15, .66), 1.5) : t < MOVE[2][1] ? K.glide(B, P, go(...MOVE[2], .16, .27), 1.75) : t < MOVE[3][1] ? K.glide(P, H, go(...MOVE[3]), 1.8) : K.glide(H, A2, go(...MOVE[4]), 1.5);
     const into = seg(t, it - .02, W8 + .04, E.io3); if (into > 0) { const c = C08(t); cam = { pos: v3(cam.pos, c.pos, into), look: v3(cam.look, c.look, into), fov: lerp(cam.fov, c.fov, into) }; cam.pos[2] = -1.5 + zx(cam0z(t) + 1.5, c.pos[2] + 1.5, into); }
     cam.pos = [cam.pos[0] + drift(t, .006 + .002 * Math.abs(cam.pos[2])), cam.pos[1] + drift(t, .005 + .0018 * Math.abs(cam.pos[2]), 2), cam.pos[2]];
     // what lies about
-    const mess = (i) => { const d = ORDER[i], a = seg(t, hum + .12 + d * .98, hum + .54 + d * .98, E.io2), b = seg(t, rob + .05 + d * .62, rob + .50 + d * .62, E.io2); return clamp(1 - a + b); }, bedU = 1 - seg(t, tid + .02, tid + .46, E.io2) + seg(t, mk - .02, bd + .22, E.out3);
+    // for a human it hops away one after the other, the last cushion lands on "tidied"; for a robot everything drops at once, together with the word on the roof (thrown: even in time, so it falls like a thing with weight)
+    const T1 = (i) => hum + .06 + ORDER[i] * .74, T2 = (i) => rob - .10 + .16 * K.hsh(i, 3), D2 = .30, mess = (i) => clamp(1 - seg(t, T1(i), T1(i) + .42, E.io2) + clamp((t - T2(i)) / D2)), jolt = (i) => [T1(i) + .40, T2(i) + D2].reduce((a, t0, k) => (t > t0 ? a + (k ? 1 : .5) * Math.exp(-(t - t0) * 9) * Math.cos((t - t0) * 21) * clamp((t - t0) / .03) : a), 0) * .30, bedU = 1 - seg(t, hum + .62, hum + 1.06, E.io2) + seg(t, mk - .02, bd + .22, E.out3);
     const inHall = seg(t, w('H.06', 'and') + .15, w('H.06', 'asleep'), E.io2) * (1 - seg(t, 19.2, 19.8, E.io2)), off = {}; for (const e of eyes) off[e.p] = seg(t, e.t + .10, e.t + .42, E.io2); const night = seg(t, s7 - .3, s7 + .25, E.io2) * .35;
     const warm = seg(t, hum - .22, hum + .40, E.io2) * (1 - seg(t, 13.76, 14.24, E.io2)), shut = (off.door + off.bed + off.pills + off.bath) / 4;   // morning sun while it is about a human; cool light for the robot
     const sk = (cold, sun) => mixHex(mixHex(cold, sun, warm), '#0d1546', .72 * shut); sky(ctx, t, { stars: 0, top: sk('#2b3d86', '#37407f'), mid: sk('#5871b8', '#7f78b4'), low: sk('#b4c5ea', '#eab9ab'), hz: .86 }); S.begin(cam, { t, ambTop: '#4c5a9e', ambBot: '#1c2354', ambI: .62 * (1 - .45 * inHall) * (1 - night) * (1 - .55 * off.bath), aoR: .4 }); const parts = K.seenRooms(S), base = (1 - .25 * night) * (1 - .45 * warm);
     const gap = .5, child = lerp(1, 1.0, 0) * (1 - off.door), L = { bed: base * (1 - .96 * off.bed), hall: lerp(1, .22, inHall) * base * (1 - .97 * off.door), bath: base * (1 - .97 * off.bath), living: base * (1 - .97 * off.pills), kitchen: base * (1 - .97 * off.pills), entry: base * (1 - .97 * off.bath) };
-    K.home(S, { mess, bed: bedU, gap, child, light: L, parts, bathO: { lite: false } }); S.dir({ dir: v3([-.42, .5, .76], [-.34, .27, .90], warm), col: mixHex('#ffe9c8', '#ffbe78', warm), i: lerp(.42, 1.9, warm) * (1 - inHall) * (1 - night * 1.2) * (1 - off.bath) * (1 - .6 * off.pills), size: .04, stip: .6 }); S.render(ctx);
+    K.home(S, { mess, jolt, bed: bedU, gap, child, light: L, parts, bathO: { lite: false } }); S.dir({ dir: v3([-.42, .5, .76], [-.34, .27, .90], warm), col: mixHex('#ffe9c8', '#ffbe78', warm), i: lerp(.42, 1.9, warm) * (1 - inHall) * (1 - night * 1.2) * (1 - off.bath) * (1 - .6 * off.pills), size: .04, stip: .6 }); S.render(ctx);
     const hm = M.at(K.COLX[1], 0, 0); if (parts.includes('hall')) K.gapWedge(ctx, S, hm, -K.HALLD + .02, .20, .40, .85 * clamp((1.5 - Math.abs(cam.pos[0] - K.COLX[1])) / .5) * clamp((cam.pos[1] - .25) / .5 + clamp(cam.pos[2] - 6)) * child * (.93 + .07 * K.breath(t)), { len: 3.4, spread: .34 });
     if (t < 16.2) h.over((c) => { S.begin(cam, { t }); sign(c, S, t, hum - .20, 13.76, 1); });
     if (t > 19.3) eyesOver(ctx, t, S, eyes, hm, into);
@@ -161,6 +162,6 @@ function bellHome(T, A, B, H4) { const t1 = T.row('H.04').s; return (ctx, t, h) 
   const u = E.io3(clamp((t - t1 + .50) / .86)), R = 1950 * u; if (u <= 0) return B(ctx, t, h); if (u >= 1) return H4(ctx, t, h);
   B(ctx, t, h); const c = S.project([0, 0, .016]), x = c[0], y = c[1]; ctx.save(); ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.clip(); H4(ctx, t, h); ctx.restore(); ctx.save(); ctx.strokeStyle = '#ffedc8'; ctx.lineWidth = 26 - 12 * u; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.stroke(); ctx.globalAlpha = .22; ctx.lineWidth *= 3.2; ctx.stroke(); ctx.restore(); }; }
 export default (T) => {
-  const A = takeA(T), B = bell(T), H4 = tour(T), BH = bellHome(T, A, B, H4), KIT = { bathRobot, bathLight, sky, AIR, H4, HOME, LOWSUN, faint, DAWN }, TB = takeB(T, KIT), HD = hands(T, KIT), GL = glass(T, KIT, HD), RP = report(T, KIT, GL), DR = door(T, KIT, RP), R14 = (c, t, h) => (t < GL.T0 ? TB : GL)(c, t, h), R19 = (c, t, h) => (t < RP.tPre ? RP.pre : t < DR.t0 ? RP.draw : DR.from)(c, t, h), r = (id) => T.row(id), sh = (id, next, draw, out) => ({ id, a: id === 'H.01' ? 0 : r(id).s, b: r(next).s, draw, out: out || { k: 'fn', lead: .4, dur: .7 } });
+  const A = takeA(T), B = bell(T), H4 = tour(T), BH = bellHome(T, A, B, H4), KIT = { OUTLET, bathRobot, bathLight, sky, AIR, H4, HOME, LOWSUN, faint, DAWN }, TB = takeB(T, KIT), HD = hands(T, KIT), GL = glass(T, KIT, HD), RP = report(T, KIT, GL), DR = door(T, KIT, RP), R14 = (c, t, h) => (t < GL.T0 ? TB : GL)(c, t, h), R19 = (c, t, h) => (t < RP.tPre ? RP.pre : t < DR.t0 ? RP.draw : DR.from)(c, t, h), r = (id) => T.row(id), sh = (id, next, draw, out) => ({ id, a: id === 'H.01' ? 0 : r(id).s, b: r(next).s, draw, out: out || { k: 'fn', lead: .4, dur: .7 } });
   return [sh('H.01', 'H.02', A, { k: 'fn', lead: .6, dur: 1.4 }), sh('H.02', 'H.03', BH), sh('H.03', 'H.04', BH), sh('H.04', 'H.05', BH), sh('H.05', 'H.06', H4), sh('H.06', 'H.07', H4), sh('H.07', 'H.08', H4), sh('H.08', 'H.09', TB), sh('H.09', 'H.10', TB), sh('H.10', 'H.11', TB), sh('H.11', 'H.12', TB), sh('H.12', 'H.13', TB), sh('H.13', 'H.14', TB), sh('H.14', 'H.15', R14), sh('H.15', 'H.16', GL), sh('H.16', 'H.17', GL), sh('H.17', 'H.18', GL), sh('H.18', 'H.19', RP.pre), sh('H.19', 'H.20', R19), sh('H.20', 'H.21', DR.draw), sh('H.21', 'H.22', DR.draw), sh('H.22', 'H.23', DR.draw)];
 };

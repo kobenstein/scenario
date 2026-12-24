@@ -10,9 +10,11 @@ import { clamp, lerp, hsh, AMBER, METAL } from './f126_base.mjs';
 import { hand, wallHole } from './f126_kit.mjs';
 
 export const BLOCK = { x: 0, y: 14, z: -72, w: 33, h: 25, d: 30 };
-export const CONCRETE = { col: '#6d7ab4', stip: .4, rim: '#5b74d8', rimI: .1, pat: { k: 'tiles', su: 4.7, sv: 3.0, g: .07, tone: .16, col: '#27316a' } };
-export function city(S, o = {}) { // o.hole: { r } opens the front wall of the block round (0, BLOCK.y). Nothing else changes, so it may open far away; draw the room afterwards, clipped to the hole
-  const B = (x, y, z, hx, hy, hz, m, q) => S.box(M.at(x, y, z), [hx, hy, hz], m, q), lit = o.lit ?? .5, fac = ['#40509c', '#38468f', '#4a59a6', '#323f86'], ho = o.hole && o.hole.r > 0 ? o.hole : null;
+export const CONCRETE = { col: '#6d7ab4', stip: .4, rim: '#5b74d8', rimI: .1, pat: { k: 'tiles', su: 4.7, sv: 2.7, ou: -.8, g: .07, tone: .16, col: '#27316a' } };
+// two slabs of the front wall meet at x = .8 (one row of tiles, as high as the room behind it: from its floor to its ceiling). They can move back and slide apart
+export const SLAB = { x: .8, w: 4.7, y0: 12.5, y1: 15.2 };
+export function city(S, o = {}) { // o.hole: { a, b, k } the two slabs of the front wall (SLAB) have slid apart, the gap goes from x = a to x = b; k 0 … 1: how far they have moved back first. Nothing else changes, so it may open far away; draw the room afterwards, clipped to the gap
+  const B = (x, y, z, hx, hy, hz, m, q) => S.box(M.at(x, y, z), [hx, hy, hz], m, q), lit = o.lit ?? .5, fac = ['#40509c', '#38468f', '#4a59a6', '#323f86'], ho = o.hole || null;
   B(0, -1, -260, 600, 1, 420, { col: '#131b4c', stip: .2 });
   const P = 27; for (let r = 0; r < 15; r++) for (let c = -9; c <= 9; c++) {
     const i = r * 40 + c + 20, z = -34 - r * P - (hsh(i, 1) - .5) * 5, x = c * P + (r % 2 ? 6 : -4) + (hsh(i, 2) - .5) * 5, near = clamp((-z - 30) / 170), hw = 7.5 + hsh(i, 3) * 3.6, hd = 7.5 + hsh(i, 4) * 3.6; if (Math.abs(x - BLOCK.x) < BLOCK.w / 2 + hw + 9 && z < BLOCK.z + 34 && z > BLOCK.z - BLOCK.d - 24) continue;
@@ -24,8 +26,12 @@ export function city(S, o = {}) { // o.hole: { r } opens the front wall of the b
     B(x, h / 2, z, hw, h / 2, hd, { col: f, stip: .25, rim: '#5b74d8', rimI: .12, pat: { k: 'windows', su: 2.1, sv: 2.6, wu: .36, wv: .44, lit: .42, seed: i, e: 1.2, col: '#f7dfb2', faces: ['f', 'l', 'r'] } }); S.box(M.at(x, h, z).rz(45), [hw * L, hw * L, hd - .02], { col: f, stip: .25 });
     for (const q of [-1, 1]) S.box(M.at(x + q * (hw + e) / 2, h + (hw - e) / 2 + .14, z).rz(-q * 45), [(hw + e) * L, .13, hd + .45], { col: '#2b377c', stip: .35, rim: '#8fa4f0', rimI: .25 }); if (hsh(i, 7) > .4) B(x + hw * .45, h + hw * .8, z - hd * .3, .42, .9, .42, { col: '#2b377c', stip: .3 }); }
   if (o.block !== null) { const { x, y, z, w, h, d } = BLOCK;
-    if (!ho) B(x, h / 2, z - d / 2, w / 2, h / 2, d / 2, CONCRETE); else { B(x, h / 2, z - .10, w / 2, h / 2, .10, CONCRETE, { hole: [0, y - h / 2, ho.r] }); for (const s of [-1, 1]) B(x + s * (w / 2 - .5), h / 2, z - .2 - (d - .2) / 2, .5, h / 2, (d - .2) / 2, CONCRETE); B(x, h - .2, z - .2 - (d - .2) / 2, w / 2, .2, (d - .2) / 2, CONCRETE); B(x, h / 2, z - 3, w / 2 - 1, h / 2 - .4, .1, { col: '#0a0f33', stip: 0 });
-      const c = { col: '#8d99bd', stip: .5 }; wallHole(S, M.at(x, y, z - .2), ho.r, [{ d: .34, k: .97, mat: c }, { d: .10, k: 1.02, mat: { col: '#5a6799', stip: .5 } }, { d: .34, k: .94, mat: c }], { k: 2.4 }); }
+    if (!ho) B(x, h / 2, z - d / 2, w / 2, h / 2, d / 2, CONCRETE); else {
+      const { x: sx, w: sw, y0, y1 } = SLAB, L = sx - sw, R = sx + sw, ym = (y0 + y1) / 2, hy = (y1 - y0) / 2, W = (cx, cy, cz, hx, ky, ux = cx) => B(cx, cy, cz, hx, ky, .10, { ...CONCRETE, pat: { ...CONCRETE.pat, ou: CONCRETE.pat.ou + ux, ov: cy - h / 2 } });
+      W((L - w / 2) / 2, h / 2, z - .10, (L + w / 2) / 2, h / 2); W((R + w / 2) / 2, h / 2, z - .10, (w / 2 - R) / 2, h / 2); W(sx, y0 / 2, z - .10, sw, y0 / 2); W(sx, (y1 + h) / 2, z - .10, sw, (h - y1) / 2);        // the wall round the opening
+      const zs = z - .10 - .23 * ho.k; W(ho.a - sw / 2, ym, zs, sw / 2, hy, sx - sw / 2); W(ho.b + sw / 2, ym, zs, sw / 2, hy, sx + sw / 2);                                                                      // the slabs carry their own piece of the pattern along
+      for (const s of [-1, 1]) B(x + s * (w / 2 - .5), h / 2, z - .2 - (d - .2) / 2, .5, h / 2, (d - .2) / 2, CONCRETE); B(x, h - .2, z - .2 - (d - .2) / 2, w / 2, .2, (d - .2) / 2, CONCRETE); B(x, h / 2, z - 3, w / 2 - 1, h / 2 - .4, .1, { col: '#0a0f33', stip: 0 });
+      const c = { col: '#8d99bd', stip: .5 }; B(sx, y0 - .10, z - .55, sw, .10, .55, c); B(sx, y1 + .10, z - .55, sw, .10, .55, c); }                                                                                   // sill and lintel, as deep as the wall
     B(x, h + .6, z - d / 2, w / 2 + .8, .6, d / 2 + .8, { col: '#46548f', stip: .3, rim: '#9fb2f5', rimI: .3 }); for (const s of [-1, 1]) B(x + s * w * .26, h + 3, z - 12, w * .10, 2.0, 4, { col: '#38457f', stip: .3 }); }
 }
 // ---------- headset and gloves
