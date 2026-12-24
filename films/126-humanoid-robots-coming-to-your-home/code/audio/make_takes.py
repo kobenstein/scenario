@@ -2,8 +2,11 @@
 """Film 126 · skript/vo-vN.txt -> takes_raw.json: voice takes, clip slots and mid-roll marks in script order.
 A take is a run of paragraphs of at most MAXC characters; it never crosses a clip, a mid-roll or the edge of the CES block, so the CES passage
 (takes c00, c01, ...) can be replaced in January without touching any other take. Direction tags sit in TAGS (first words of a paragraph -> tag).
-usage: make_takes.py <vo.txt> <out.json>"""
-import json, re, sys
+usage: make_takes.py <vo.txt> <out.json>    (no takes without proof that the text was written by the required model, see tools/modell_sperre.py)"""
+import json, re, subprocess, sys
+from pathlib import Path
+HERE = Path(__file__).resolve()
+if subprocess.run([sys.executable, HERE.parents[4] / 'tools/modell_sperre.py', '--film', HERE.parents[2], '--schritt', 'stimme', '--text', Path(sys.argv[1]).resolve()]).returncode: sys.exit(2)
 MAXC = 850
 TAGS = {"There's a robot standing": 'calm, conversational', 'So when a robot comes': 'thoughtful', "Turing isn't the robot": 'calm, conversational', 'The robots wear socks': 'wry', 'People have been hiding': 'curious',
         'So the person is practically': 'wry', "You'd think the more": 'thoughtful', 'In India': 'curious', 'It sounds strange': 'thoughtful', 'All of these robots': 'thoughtful', 'Last summer, the cleaning': 'calm, conversational',
