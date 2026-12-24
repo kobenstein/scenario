@@ -1,0 +1,200 @@
+[
+ {
+  "id": "C1",
+  "person": "Shinya Yamanaka",
+  "video_id": "JgHwxKCkxJ8",
+  "url": "https://www.youtube.com/watch?v=JgHwxKCkxJ8&t=1460s",
+  "start": "24:20",
+  "end": "24:41",
+  "wortlaut": "So, we are doing our best to expand our health span. I'm not sure about life, lifespan itself. If it's healthy, if we can live to 100 to 120, that would be great.",
+  "kontext": "Museum of Science 'The Big Question', 31.10.2024. Antwort auf: kann Ihre Entdeckung die Lebensspanne verlaengern? Gut fuer Healthspan-Fokus (Abgrenzung zu #73). Danach: 'But I cannot imagine to live like, up to 200.'",
+  "geprueft": true
+ },
+ {
+  "id": "C2",
+  "person": "Shinya Yamanaka",
+  "video_id": "JgHwxKCkxJ8",
+  "url": "https://www.youtube.com/watch?v=JgHwxKCkxJ8&t=500s",
+  "start": "8:20",
+  "end": "8:45",
+  "wortlaut": "It looks like we succeeded in making ES-like cells from mouse skin cells. And I saw on the microscope the cells look like ES cells. But I thought, [Kazu] Takahashi, don't be excited. 99.9% this must be something - mistake.",
+  "kontext": "Museum of Science, 31.10.2024. Moment der Entdeckung 2006. Auto-Transkript schreibt 'Chizu' statt 'Kazu' (Kazutoshi Takahashi) - Namen beim Anhoeren pruefen.",
+  "geprueft": true
+ },
+ {
+  "id": "C3",
+  "person": "Shinya Yamanaka",
+  "video_id": "wo1otwG2nu0",
+  "url": "https://www.youtube.com/watch?v=wo1otwG2nu0&t=40s",
+  "start": "0:40",
+  "end": "1:05",
+  "wortlaut": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's true story.",
+  "kontext": "Nobel Prize (NobelPrizeII), 30.10.2017, 1:18 min. Yamanaka beruhigt Takahashi vor dem riskanten iPS-Projekt. Menschlicher Moment, Station 2.",
+  "geprueft": true
+ },
+ {
+  "id": "C4",
+  "person": "Erzaehler (vermutlich David Sinclair, spricht von 'my colleagues and I')",
+  "video_id": "PYjPqq8P70s",
+  "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=243s",
+  "start": "4:03",
+  "end": "4:21",
+  "wortlaut": "We used to think that aging was like parts of a recipe being erased - once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact, we just need to teach them how to read that code again.",
+  "kontext": "Harvard Medical School, 12.1.2023, Erklaervideo zur Cell-Studie (ICE-Maeuse). Passt exakt zum Kernsatz. Sprecher-Identitaet beim Anhoeren bestaetigen; Sinclair-Kontroverse beachten.",
+  "geprueft": true
+ },
+ {
+  "id": "C5",
+  "person": "Erzaehler (vermutlich David Sinclair)",
+  "video_id": "PYjPqq8P70s",
+  "url": "https://www.youtube.com/watch?v=PYjPqq8P70s&t=30s",
+  "start": "0:30",
+  "end": "0:47",
+  "wortlaut": "Here we have two mice from the same litter - essentially twins. We checked, so we know that they have the same DNA sequence. The only difference between the two is that, for the older-looking one, the break and repair process was accelerated.",
+  "kontext": "Harvard Medical School, 12.1.2023. Bild der zwei Wurfgeschwister (eine sieht alt aus) - Station 1 'Rauschen statt Rost'.",
+  "geprueft": true
+ },
+ {
+  "id": "C6",
+  "person": "Alex Zhavoronkov (Insilico)",
+  "video_id": "CIcRu_wUOE0",
+  "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2154s",
+  "start": "35:54",
+  "end": "36:13",
+  "wortlaut": "there is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy optimized individual in a proper clinical trial. So there is nothing out there that is conclusively proven to work.",
+  "kontext": "BioCentury Show Ep. 127, 18.12.2026. Wortlaut von Fuellwoertern ('uh') bereinigt. Ehrlichkeits-Moment des KI-Drug-Chefs; Station 3/4.",
+  "geprueft": true
+ },
+ {
+  "id": "C7",
+  "person": "Alex Zhavoronkov (Insilico)",
+  "video_id": "CIcRu_wUOE0",
+  "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2978s",
+  "start": "49:38",
+  "end": "49:50",
+  "wortlaut": "So I can actually predict your age by you know photo better than I can predict it by just looking at you. Or I can do the same or even better on any molecular data that changes in time.",
+  "kontext": "BioCentury, 18.12.2026. KI liest das echte Alter - Station 1. 'Uh' bereinigt.",
+  "geprueft": true
+ },
+ {
+  "id": "C8",
+  "person": "Interviewerin BioCentury (Executive Editor; Name im Auto-Transkript 'Selena Cotch', vermutlich Selina Koch - pruefen)",
+  "video_id": "CIcRu_wUOE0",
+  "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2705s",
+  "start": "45:05",
+  "end": "45:25",
+  "wortlaut": "They don't really track with each other necessarily. And if some one says, 'Oh, we reverse aging three years.' Does it really mean three years or are they just sort of directionally interesting?",
+  "kontext": "BioCentury, 18.12.2026. Skeptische Frage direkt an Zhavoronkov nach den Rentosertib-Uhren - fuer Station 4 Gegenposition. Name vor Einblendung pruefen.",
+  "geprueft": true
+ },
+ {
+  "id": "C9",
+  "person": "Joe Betts-LaCroix (Retro Biosciences)",
+  "video_id": "GdkemrHdPxg",
+  "url": "https://www.youtube.com/watch?v=GdkemrHdPxg&t=2127s",
+  "start": "35:27",
+  "end": "35:50",
+  "wortlaut": "if you reprogram a cell completely, it seems to be wound back to age zero. So, if you get two 30-year-old people together and they put two 30-year-old cells together and make a baby, the baby comes out zero age.",
+  "kontext": "Nucleate Podcast, veroeffentlicht 6.10.2026 (aufgenommen offenbar 2025: 'we're just not very smart in 2025'). Hook/Station 1-2: Natur setzt die Uhr auf null.",
+  "geprueft": true
+ },
+ {
+  "id": "C10",
+  "person": "Joe Betts-LaCroix (Retro Biosciences)",
+  "video_id": "GdkemrHdPxg",
+  "url": "https://www.youtube.com/watch?v=GdkemrHdPxg&t=2998s",
+  "start": "49:58",
+  "end": "50:15",
+  "wortlaut": "mostly we don't have things that work that well, but a huge amount of hope and plenty of willingness on the part of a lot of vendors to sell into that hope.",
+  "kontext": "Nucleate, 6.10.2026. Ueberraschend selbstkritisch zur Longevity-Branche; danach Sport-Empfehlung (50:15-50:40: 'If we could bottle up exercise, I'm sure everyone would take it.'). Station 4.",
+  "geprueft": true
+ },
+ {
+  "id": "C11",
+  "person": "Michael Ringel (COO Life Biosciences)",
+  "video_id": "KYyrCQoiSJ0",
+  "url": "https://www.youtube.com/watch?v=KYyrCQoiSJ0&t=248s",
+  "start": "4:08",
+  "end": "4:24",
+  "wortlaut": "babies are born young, right? But every baby is just an old egg cell and an old sperm put together, two old things.",
+  "kontext": "Vortrag MIO2026, Upload 21.11.2026 durch Drittkanal 'ALLOUTCOACH TIM' - Rechte/Originalquelle klaeren. Hook-tauglich.",
+  "geprueft": true
+ },
+ {
+  "id": "C12",
+  "person": "Michael Ringel (COO Life Biosciences)",
+  "video_id": "KYyrCQoiSJ0",
+  "url": "https://www.youtube.com/watch?v=KYyrCQoiSJ0&t=740s",
+  "start": "12:20",
+  "end": "12:45",
+  "wortlaut": "So we we did report data from the first 56 days of dosing, which is the period where these first three participants were taking oral doxycycline to turn on the OSK. The results were it's well tolerated through all all 56 days in all three participants.",
+  "kontext": "Gleicher Vortrag. ER-100 Zwischendaten in Firmenworten; Station 2.3. Firmensicht, keine Kontrollgruppe.",
+  "geprueft": true
+ },
+ {
+  "id": "C13",
+  "person": "Matt Kaeberlein (Optispan, Skeptiker)",
+  "video_id": "8mlRkXZFvi8",
+  "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=26s",
+  "start": "0:26",
+  "end": "0:36",
+  "wortlaut": "direct to consumer biological age tests don't work, they are statistically meaningless",
+  "kontext": "Optispan, 11.3.2025. Staerkste Gegenposition, zielt auf Verbraucher-Uhren-Tests. Kaeberlein hat offenen Konflikt mit Sinclair.",
+  "geprueft": true
+ },
+ {
+  "id": "C14",
+  "person": "Matt Kaeberlein (Optispan, Skeptiker)",
+  "video_id": "8mlRkXZFvi8",
+  "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=448s",
+  "start": "7:28",
+  "end": "7:48",
+  "wortlaut": "at the time I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43 45 48 56 57 57 60 61 61 so all over the map",
+  "kontext": "Optispan, 11.3.2025. Selbstversuch, gleiche Probe, gleicher Tag. Er sagt 'eight tests', nennt aber neun Zahlen - so lassen oder schneiden.",
+  "geprueft": true
+ },
+ {
+  "id": "C15",
+  "person": "Matt Kaeberlein (Optispan, Skeptiker)",
+  "video_id": "8mlRkXZFvi8",
+  "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=368s",
+  "start": "6:08",
+  "end": "6:18",
+  "wortlaut": "these things are really a correlation to a correlation to the thing we're really interested in, which is health or mortality",
+  "kontext": "Optispan, 11.3.2025. Kernargument Uhren != Gesundheit, Station 4.",
+  "geprueft": true
+ },
+ {
+  "id": "C16",
+  "person": "Alex Zhavoronkov (Insilico)",
+  "video_id": "oQt8Cc2SXbg",
+  "url": "https://www.youtube.com/watch?v=oQt8Cc2SXbg",
+  "start": "",
+  "end": "",
+  "wortlaut": "Wortlaut ungeprueft",
+  "kontext": "ARDD 2026 Vortrag (Insilico-Kanal, 9.10.2026, 28:41) - vermutlich Rentosertib-Uhren-Daten; Transkript nicht gelesen.",
+  "geprueft": false
+ },
+ {
+  "id": "C17",
+  "person": "Joe Betts-LaCroix (Retro Biosciences)",
+  "video_id": "xvdub-fU_X0",
+  "url": "https://www.youtube.com/watch?v=xvdub-fU_X0",
+  "start": "",
+  "end": "",
+  "wortlaut": "Wortlaut ungeprueft",
+  "kontext": "ARDD 2026 'AI for rejuvenation & replacement therapies' (ARDD-Kanal, 26.10.2026, 31:06) - moeglicherweise GPT-4b-micro-Folgedaten; Transkript nicht gelesen.",
+  "geprueft": false
+ },
+ {
+  "id": "C18",
+  "person": "Insilico Medicine",
+  "video_id": "RiycRU2AtGU",
+  "url": "https://www.youtube.com/watch?v=RiycRU2AtGU",
+  "start": "",
+  "end": "",
+  "wortlaut": "Wortlaut ungeprueft",
+  "kontext": "'A Rentosertib Documentary' (Insilico, 10.9.2026, 9:33) - Firmen-Doku, evtl. B-Roll/Zitate; Transkript nicht gelesen.",
+  "geprueft": false
+ }
+]

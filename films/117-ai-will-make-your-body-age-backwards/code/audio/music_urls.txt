@@ -1,0 +1,8 @@
+M0 https://v3b.fal.media/files/b/0ab6864f/wHtO8QJaBRvfKqi2kIlVT_output.mp3 https://v3b.fal.media/files/b/0ab6865c/DWBAW8vPUp5Ip1Sb-TMly_vocals.wav
+M1 https://v3b.fal.media/files/b/0ab68651/kuB8n7YixxRSFRwLvUZQU_output.mp3 https://v3b.fal.media/files/b/0ab6865b/eDgCojYL-G5JB17O4MMUI_vocals.wav
+M2 https://v3b.fal.media/files/b/0ab68653/Z24flHfxkWhGBpNusb9En_output.mp3 https://v3b.fal.media/files/b/0ab6865c/LqwxIcFUW3sLwxWOZraJY_vocals.wav
+M3 https://v3b.fal.media/files/b/0ab68650/zr_3vmf4w2CA_lIJSkUQf_output.mp3 https://v3b.fal.media/files/b/0ab6865a/rPZI10jGCYLNjxMVxvEZl_vocals.wav
+M4 https://v3b.fal.media/files/b/0ab68658/Jksu3fVaAp-Q97uLI8sk5_output.mp3 https://v3b.fal.media/files/b/0ab6865f/yrURniRCK5R2UPx4JJT-y_vocals.wav
+M5 https://v3b.fal.media/files/b/0ab59b0e/nPMkNkQjJq9UKdjmZADNR_output.mp3 https://v3b.fal.media/files/b/0ab59b1d/7FLZJxsQ0T48d9ZwhF4nM_vocals.wav
+M6 https://v3b.fal.media/files/b/0ab59b0e/kXVddRQWodOAJQukkG32N_output.mp3 https://v3b.fal.media/files/b/0ab59b1e/EDHL0O8sf_H_dTAgY2kip_vocals.wav
+M7 https://v3b.fal.media/files/b/0ab4fa33/_6GpgeWmgKWor_XnOyYc8_output.mp3 https://v3b.fal.media/files/b/0ab4fa3d/jobyVI6aIluF1c7qht2Zl_vocals.wav

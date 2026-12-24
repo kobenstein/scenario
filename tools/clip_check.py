@@ -5,8 +5,30 @@ Aufruf: python3 tools/clip_check.py <clips.json> <timing.json | Laufzeit in s>
 Exit 1, wenn eine harte Grenze verletzt ist.
 """
 import json
+import re
 import sys
 from collections import defaultdict
+from urllib.parse import parse_qs, urlparse
+
+
+def source_key(c):
+    """one key per source video: the YouTube video ID (watch?v=, youtu.be/, /shorts/, /embed/), so two clips of the
+    same video count as ONE source even when their URLs differ by &t= / ?si= (film 117: C7 + C6). Other URLs without
+    query and fragment."""
+    url = str(c.get("url") or "")
+    u = urlparse(url)
+    host = (u.netloc or "").lower()
+    if "youtube" in host or "youtu.be" in host:
+        v = parse_qs(u.query).get("v")
+        if v:
+            return "youtube:" + v[0]
+        m = re.search(r"(?:youtu\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})", url)
+        if m:
+            return "youtube:" + m.group(1)
+    if url:
+        return f"{host}{u.path}".rstrip("/") or url
+    m = re.match(r"\s*([A-Za-z0-9_-]{11})\b", str(c.get("source") or ""))   # "CIcRu_wUOE0 35:57-36:11"
+    return "youtube:" + m.group(1) if m else "?"
 
 
 def secs(t):
@@ -51,8 +73,8 @@ def main():
     for c in clips:
         d = secs(c["out"]) - secs(c["in"])
         clip_sum += d
-        per_source[c.get("url", "?")] += d
-        count_source[c.get("url", "?")] += 1
+        per_source[source_key(c)] += d
+        count_source[source_key(c)] += 1
         if d > 20:
             errors.append(f"{c['id']}: {d:.1f} s > 20 s")
         elif d > 15 or d < 4:
@@ -63,9 +85,17 @@ def main():
             errors.append(f"{c['id']}: kein Einordnungssatz")
         if not c.get("transcript"):
             errors.append(f"{c['id']}: kein Transkript")
-    for url, s in per_source.items():
-        if count_source[url] > 2 or s > 20:
-            errors.append(f"Quelle {url}: {count_source[url]} Clips, {s:.1f} s (max 2 / 20 s)")
+    for src, s in per_source.items():
+        if count_source[src] > 2 or s > 20:
+            errors.append(f"Quelle {src}: {count_source[src]} Clips, {s:.1f} s (max 2 / 20 s)")
+        elif count_source[src] > 1:
+            print(f"Quelle {src}: {count_source[src]} Clips, {s:.1f} s (max 2 / 20 s)")
+    # at least 45 s of own film between two clips: only where the clips carry their FILM times (slot_start / slot_end, written by the
+    # clips_json.py of films 105 / 117); in/out of the clip-schritt.md format are source timecodes and say nothing about the film
+    timed = sorted((secs(c["slot_start"]), secs(c["slot_end"]), c["id"]) for c in clips if c.get("slot_start") is not None and c.get("slot_end") is not None)
+    for (a0, a1, ida), (b0, b1, idb) in zip(timed, timed[1:]):
+        if b0 - a1 < 45:
+            errors.append(f"{ida} → {idb}: nur {b0 - a1:.1f} s eigener Film dazwischen (min 45 s)")
     if not 5 <= len(clips) <= 10:
         warns.append(f"{len(clips)} Clips (Ziel 5–10, REGELN §7)")
 
@@ -76,6 +106,9 @@ def main():
         warns.append(f"Anteil {share:.1f} % über Ziel 8 %")
 
     print(f"{len(clips)} Clips, {clip_sum:.1f} s von {total:.0f} s = {share:.1f} %")
+    for c in clips:
+        d = secs(c["out"]) - secs(c["in"])
+        print(f"  {c['id']:4} {d:5.2f} s  {d / total * 100:4.2f} %  {source_key(c)}")
     for w in warns:
         print("GELB", w)
     for e in errors:
