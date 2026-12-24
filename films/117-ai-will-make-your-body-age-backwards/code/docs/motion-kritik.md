@@ -36,6 +36,36 @@ Still open (not motion code): the real C3 cut (29.1 s instead of the 16 s placeh
 c09 and c06 must be looked at again once C3/C7 are in.
 
 
+## B3 · c12–c16 (5.01–S.33 + end screen, C6 + C14) · 24.12.2026
+
+**This is a self-critique, not an independent one.** B3 had no sub-agent tool either, so no Opus critic was available. B3 graded its own work strictly against REGELN §9 / §13, MOTION.md (anchor S.25–S.33 + 15-s end screen) and the motion-director-gates. An independent critic (≥ 8/10, max. 3 rounds) is still needed before the render.
+
+Checks run:
+- Stills per chunk: /tmp/claude-0/f117/b3/c12…c16c. Key-frame sheet: /mnt/project-files/scenario/film-117-aging/bild/b3-kontakt.jpg.
+- `tools/seam.mjs` on all 24 seams of c12–c16 (incl. MR4 612.41, MR5 815.89, C6 edges 725.7 / 739.5, C14 in/out 858.4 / 873.7). Found and fixed:
+  - 687.3 winter → muscle portal: the stripes popped → portal 1.6 s. POP flags remain from the fine stripe texture; it reads as one move.
+  - 709.3 fog sweep: a white band crossed in 0.3 s (L 67 → 97 → 53) → sineIO over 1.7 s, band 820 px at half the opacity. No flags now.
+  - 715.4 WHICH | WHEN started static → the camera drifts back 1.17 → 1 and the stars and dust stay on.
+  - 739.5 C6 end: the flat voice line held still → one gold glint runs along it, gone before the match cut at 740.54.
+  - 858.4 envelope → C14: the cream envelope flooded the frame (L 39 → 117 → 26) → night veil over A during the dive. Only FAST is left.
+  - 919.3 verdict opened on an empty night → the divider drops in at once and two dashed rings wait for ✓ / ✗.
+  - 1001.5 book → leitbild pull: L 55 → 200 in 0.3 s → veil that lifts with the pull, target r 80, 1.9 s. No flags now.
+- Flags left on purpose:
+  - The mid-roll cuts: POP at 612.41 and 815.89, with a short hold before and after MR5.
+  - FROZEN on slow drifts in low-contrast frames (716.3, 740.0–740.5, 920.1–920.5). A direct render diff shows the frames move (Δ 3.2 over 0.6 s). The tool reads them as frozen between grain refreshes.
+  - FAST on the carriers themselves (627, 668, 683, 702, 858, 874).
+- `smooth.py` / `calm.py` were not run: there is no video render of 612–1044 s yet.
+
+| Chunk | Self-score | Strong | Weakest / still open |
+|---|---|---|---|
+| c12 5.01–5.20 | 8 | MR4 rhyme: the mirror oval (1180/410, 236/300) becomes the body map, scan line. The queue eye → skin dish → jar NOT VANITY → hand cut DAY, healing → bike kid. Thymus. Nine scans, wow. Winter, portal into the arm. | 5.05 has many small beats in a row (5 objects in 25 s). The scan cards of 5.15 are small at 1080p. |
+| c13 5.21–5.31 + C6 | 7.5 | Muscle world circle → log zoom out into the plane aisle, you lift the case (5.23 R lens ‹‹ REBUILDS). The fogged mirror writes the list. Stairs AGE 70 with the ghost LOOKED AFTER. **C6 audio only**: own voice plate, words at pace (no drug / one year of life in gold), lower third ALEX ZHAVORONKOV · INSILICO MEDICINE · ORIGINAL AUDIO · BIOCENTURY 2026, no video, no cut at the clip edges. | The muscle zoom-out is a fast texture move (seam POP). F (5.24) and H (5.28 WHICH \| WHEN) are sparse. The C6 cues are hard-coded seconds into the clip and must be measured again on the final cut. |
+| c14 5.32–5.51 | 7.5 | Match cut on the voice line → age axis, REALISTIC RANGE vs. REVERSE AGING (dashed, FURTHER OUT). Pipeline tilt YEARS → MONTHS, door LATE 2030s, portal into the door window. Checkup printout, the liver 71 → 65 slides back (‹‹), NOT THE RICH, THE SICK. Everything shrinks to one point for MR5. | The axis frame is small and sparse for its 20 s. The office has a large empty wall. The 5.41–5.51 beats come fast. |
+| c15 6.01–S.06 + C14 | 7.5 | MR5 point → ruler TRUSTWORTHY?, study 20 YEARS → 2 (wow), Kaeberlein steps out (name card AGING RESEARCHER · OPTISPAN). Five envelopes, same day, same body → portal into C14 (real footage, pull out, lower third ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025). Nine readings 18 YEARS · ALMOST TWENTY. The glass cracks, POISONED TRUST. Verdict ✓ / ✗, ruler → compass needle, three proof cards, the PROOF bar. | Several frames are small or sparse, and the proof cards are small. The 6.16 tags are crowded. The crack carrier shows the glass twice for a moment. C14 is a placeholder plate until clipframes exist (24.0 s real cut vs. 15 s slot). |
+| c16 S.07–S.33 + END | 8 | Iris out of the PROOF light into the morning: your two hands with a small rewind button, the box PAST 40, two equal bars, an empty card "?" fills with plain numbers → portal into Simon's page (the c08 rhyme). Name card Simon / LIFE UNLIMITED in 40 px caps + YOUTUBE CHANNEL. WORKS ✓ / ONLY SOUNDS GOOD ✗, BEGIN THERE ring, page turn. Bathroom at dawn, AGE 60, the list of losses struck as the three notes peel (R), **wow S.21**: AGE rolls 60 → 30, the reflection straightens and warms, a gold ring runs out. Portal into the glass → the reading room: the leaves close, a new-life cell, open from page one, the cyan disc turns the ribbon back. Veiled pull into the hand on the button. Leitbild with the Kernsatz in the left sky ("place." in gold), people come into the light (EVERYONE), SUBSCRIBE, course line small. **End screen 1029.5–1044.5**: no text, the left sky (x 110–860, y 180–760) empty for the 2 elements; only the plate's breath, stars and people. | M1 is mostly sky with smallish objects (cuff, suitcase). The portal card → page does not land exactly on the page (the page sits to the right inside the window). The reflection in the mirror reads mostly as light, the figure is small. S.29 "you turn half towards us" is impossible with the painted plate (figure from behind): needs a plate variant. |
+
+Motion-Kritik ✓ (B3 self-critique, provisional) for c12, c13, c14, c15, c16. **Not yet "free to render"**: the independent critic is missing, and so are the real C14 cut (24.0 s, later rows shift), the C14 clip frames (tools/clipframes.py) and smooth/calm on a video render.
+
 ## B2 · c07–c11 (3.01–4.39) · 23./24.12.2026
 
 **This is a self-critique, not an independent one.** The B2 container has no sub-agent tool, and `claude -p --model opus` fails with "Claude Code isn't signed in". So no Opus critic was available. B2 critiqued itself against REGELN §9 / §13 and the motion-director-gates. An independent Opus critic (≥ 8/10, max. 3 rounds) is still needed before the render.
