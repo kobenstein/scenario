@@ -500,7 +500,7 @@
 "dur": 2.42,
 "text": "There are games built to find that out.",
 "type": "E",
-"picture": "Ein leeres Spielfeld aus Kacheln, ohne Titel, ohne Text (eigenes Motiv, kein Nachbau der ARC-Spiele)",
+"picture": "Die leere Doppelseite kippt zu Kacheln, Klötze steigen heraus und bauen ein Spiel",
 "mark": "N"
 },
 {
@@ -509,7 +509,7 @@
 "dur": 2.96,
 "text": "They come with no rules and no instructions.",
 "type": "E",
-"picture": "Eine Anleitung faltet sich auf: weiß",
+"picture": "Drehtafel im Spiel, du daneben: RULES, darunter nichts; sie dreht sich: INSTRUCTIONS, auch nichts",
 "mark": "N"
 },
 {
@@ -518,7 +518,7 @@
 "dur": 2.49,
 "text": "You press a button, and something jumps.",
 "type": "E",
-"picture": "Ein Finger drückt eine Taste, eine Form springt",
+"picture": "Du drückst einen Knopf, Licht läuft durch die Fugen, drüben springt ein Klotz",
 "mark": "N"
 },
 {
@@ -527,7 +527,7 @@
 "dur": 3.81,
 "text": "You press another, and after a minute you have a hunch.",
 "type": "E",
-"picture": "Zweite Taste, die Formen verhalten sich, eine gestrichelte Vermutung zeichnet sich ein",
+"picture": "Zweiter Knopf, der Klotz hüpft; eine gepunktete Bahn zum gestrichelten Platz ist die Vermutung",
 "mark": "B"
 },
 {
@@ -536,7 +536,7 @@
 "dur": 4.08,
 "text": "In March, the best machine on earth was handed games like that.",
 "type": "E",
-"picture": "MARCH 2026: die Cyan-Scheibe sitzt vor demselben Spielfeld, drückt alles gleichzeitig",
+"picture": "MARCH 2026: Das Spiel ist ein Modell auf dem Tisch, ein Forscher schiebt es der Cyan-Scheibe hin",
 "mark": "N"
 },
 {
@@ -545,7 +545,7 @@
 "dur": 2.32,
 "text": "On the scoreboard, you're a hundred.",
 "type": "E",
-"picture": "Anzeigetafel: YOU 100",
+"picture": "Anzeigetafel bei Nacht: YOU, hundert Lampen gehen an, 100",
 "mark": "N"
 },
 {
@@ -554,7 +554,7 @@
 "dur": 1.63,
 "text": "It got half a point.",
 "type": "E",
-"picture": "Darunter BEST MACHINE: ein halber Punkt, wörtlich ein halbierter Kreis",
+"picture": "BEST MACHINE: 0.5, wörtlich eine einzige halbe Lampe",
 "mark": "B"
 },
 {
@@ -563,7 +563,7 @@
 "dur": 2.17,
 "text": "Be honest, that felt good.",
 "type": "S",
-"picture": "Du lehnst dich im Stuhl zurück, Hände hinter dem Kopf, warmes Licht",
+"picture": "Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf",
 "mark": "N"
 },
 {
@@ -572,7 +572,7 @@
 "dur": 5.56,
 "text": "It could repeat whatever it had read, but the line for anything new would always be ours.",
 "type": "E",
-"picture": "Ein Stempel druckt immer dasselbe Muster, die Zeile SOMETHING NEW bleibt mit OURS markiert",
+"picture": "Strand: Die Scheibe druckt Reihe um Reihe dieselben Zeichen in den Sand, du ziehst mit dem Stock die Grenze: OURS",
 "mark": "N"
 },
 {
@@ -581,7 +581,7 @@
 "dur": 4.92,
 "text": "Even in October, the researcher behind those games could still say this.",
 "type": "E",
-"picture": "Namenskarte FRANÇOIS CHOLLET · CREATOR OF THE ARC-AGI GAMES · OCTOBER 2026",
+"picture": "OCTOBER 2026: Die Linie läuft durch die Hauswand ins Zimmer des Forschers und wird das Netz der Interviewwand, er hebt eine Spielfigur",
 "mark": "N"
 },
 {
@@ -599,7 +599,7 @@
 "dur": 1.91,
 "text": "You could sleep well on that.",
 "type": "S",
-"picture": "Dunkles Schlafzimmer, eine ruhige Decke hebt und senkt sich",
+"picture": "Das Netz fällt von der Wand und ist die Decke über dir: du schläfst",
 "mark": "N"
 },
 {
@@ -608,7 +608,7 @@
 "dur": 1.57,
 "text": "For about a month.",
 "type": "E",
-"picture": "Am Fenster ziehen dreißig Mondphasen vorbei",
+"picture": "Im Fenster läuft der Mond durch einen Monat",
 "mark": "B"
 },
 {
@@ -617,7 +617,7 @@
 "dur": 8.56,
 "text": "In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis.",
 "type": "E",
-"picture": "NOVEMBER 2026: zwei Lichter, Amber und Cyan, treffen auf eine senkrechte Linie; THE RIEMANN HYPOTHESIS; LEVENT ALPÖGE + CLAUDE",
+"picture": "NOVEMBER 2026: Aus der Sichel wird ein Fragezeichen; Levent Alpöge und Claude biegen es zur Linie mit den Nullstellen: THE RIEMANN HYPOTHESIS",
 "mark": "N*"
 },
 {
@@ -626,7 +626,7 @@
 "dur": 5.73,
 "text": "It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine.",
 "type": "S",
-"picture": "1859: eine Feder schreibt; Primzahlen fallen wie Sterne in eine unregelmäßige Reihe",
+"picture": "1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann nimmt die Feder bei Kerzenlicht",
 "mark": "N"
 },
 {
@@ -635,7 +635,7 @@
 "dur": 3.71,
 "text": "The best minds in the world had been stuck on it ever since.",
 "type": "S",
-"picture": "Hinter der Feder reihen sich Schreibtische bis zum Horizont, jede Lampe geht aus",
+"picture": "Gelehrte hängen mit Laternen an der gestrichelten Linie und rutschen ab",
 "mark": "N"
 },
 {
@@ -644,7 +644,7 @@
 "dur": 3.0,
 "text": "Not even a million-dollar prize had helped.",
 "type": "S",
-"picture": "Ein Scheck über $1,000,000 vergilbt an der Wand",
+"picture": "An ihrem Ende hängt der CLAY PRIZE, $1,000,000; die letzte Kletterin reicht hinauf und rutscht ab",
 "mark": "N"
 },
 {
@@ -653,7 +653,7 @@
 "dur": 1.84,
 "text": "The proof wasn't on paper.",
 "type": "E",
-"picture": "Ein leeres Blatt Papier wird weggezogen",
+"picture": "Der Scheck dreht sich an der Schnur: leere Rückseite, Codezeilen aus Licht leuchten auf und scheinen hindurch, das Papier fällt",
 "mark": "N"
 },
 {
@@ -662,7 +662,7 @@
 "dur": 3.77,
 "text": "It was seventeen million lines of computer code.",
 "type": "E",
-"picture": "Dahinter fällt ein Lichtvorhang aus Codezeilen: 17,000,000 LINES",
+"picture": "Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig mit Laterne davor",
 "mark": "N"
 },
 {
@@ -671,7 +671,7 @@
 "dur": 5.48,
 "text": "Read one line a second, day and night, and you'd be at it for more than half a year.",
 "type": "E",
-"picture": "Lesezeiger, eine Zeile pro Sekunde; der Kalender dahinter blättert mehr als sechs Monate",
+"picture": "Du liest eine Zeile pro Sekunde, ein Rad aus Tag und Nacht geht auf wie die Sonne, sein Kranz füllt sich: HALF A YEAR",
 "mark": "N"
 },
 {
@@ -680,7 +680,7 @@
 "dur": 6.21,
 "text": "A computer can check every line, so within a day, outside experts could confirm that it's right.",
 "type": "E",
-"picture": "Ein Prüfstrahl läuft in einem Zug durch den Vorhang, unten: CHECKED · WITHIN A DAY",
+"picture": "Zeilen schießen durch den Cyan-Ring und kommen mit Haken heraus: WITHIN A DAY; drei Fachleute mit Laternen bestätigen",
 "mark": "N"
 },
 {
@@ -689,7 +689,7 @@
 "dur": 6.25,
 "text": "Something true had come into the world, and not one person on earth fully understood it yet.",
 "type": "W",
-"picture": "WOW Station 2: ein neuer Stern geht über einer schlafenden Stadt auf, alle Fenster dunkel, du winzig auf dem Dach",
+"picture": "WOW Station 2: Der Punkt zündet als neuer Stern über der dunklen Stadt, du auf dem Dach; Rückfahrt bis zur Erdkrümmung",
 "mark": "N*"
 },
 {
@@ -698,7 +698,7 @@
 "dur": 2.39,
 "text": "And those strange little games?",
 "type": "E",
-"picture": "Das Kachelspiel taucht wieder auf, jetzt bewegt sich eine Form zielsicher",
+"picture": "Die Kuppel ist der Knopf im Spiel; ein Cyan-Ring drückt ihn, der Klotz läuft zielsicher in seinen Platz",
 "mark": "N"
 },
 {
@@ -707,7 +707,7 @@
 "dur": 3.8,
 "text": "By December, three machines had scored over eighty.",
 "type": "E",
-"picture": "DECEMBER: drei Balken steigen über die 80er-Linie",
+"picture": "DECEMBER 2026: Drei Türme wachsen über die Linie bei 80, auf jedem eine Scheibe",
 "mark": "N"
 },
 {
@@ -716,7 +716,7 @@
 "dur": 2.84,
 "text": "Our line had held for nine months.",
 "type": "E",
-"picture": "Kreidelinie OURS, neun Monatsstriche, dann wischt eine Welle sie weg",
+"picture": "Sie ist die Linie im Sand, die Welle hält davor; zehn Marken MARCH bis DECEMBER, dann nimmt eine große Welle Linie und OURS mit",
 "mark": "N"
 },
 {
@@ -725,7 +725,7 @@
 "dur": 4.64,
 "text": "The machine can charm a stranger, and now it can figure out something new.",
 "type": "E",
-"picture": "Auf dem Blatt zwei Haken nebeneinander: SMALL TALK · SOMETHING NEW",
+"picture": "Darunter liegt deine Liste: SMALL TALK leuchtet auf, die Spielfigur hüpft in den Kasten A NEW GAME, Haken",
 "mark": "N"
 },
 {
@@ -734,7 +734,7 @@
 "dur": 1.6,
 "text": "Where does that leave you?",
 "type": "W",
-"picture": "Du vor dem Leitbild-Blatt, dein Schatten wird länger",
+"picture": "Leitbild: du vor dem Blatt, dein Schatten wird länger",
 "mark": "N"
 },
 {
@@ -743,7 +743,7 @@
 "dur": 3.79,
 "text": "Another mathematician had to ask himself that before you did.",
 "type": "E",
-"picture": "Namenskarte THOMAS BLOOM · KEEPS A LIST OF OPEN MATH QUESTIONS",
+"picture": "Auf der Rückseite steht schon ein anderer: Thomas Bloom, Namenskarte",
 "mark": "N"
 },
 {
@@ -752,7 +752,7 @@
 "dur": 1.67,
 "text": "He keeps a list, too.",
 "type": "E",
-"picture": "Eine andere Liste rollt aus, handschriftlich, voller Fragezeichen",
+"picture": "Seine Seite ist eine Schiefertafel, groß wie ein Haus, mit Leiter",
 "mark": "N"
 },
 {
@@ -761,7 +761,7 @@
 "dur": 3.44,
 "text": "His is full of math questions that are still open.",
 "type": "E",
-"picture": "Die Fragezeichen leuchten einzeln wie Fenster",
+"picture": "Jede Zeile endet in einem Fragezeichen, sie leuchten der Reihe nach auf",
 "mark": "B"
 },
 {
@@ -770,7 +770,7 @@
 "dur": 2.52,
 "text": "When one gets answered, it gets a mark.",
 "type": "E",
-"picture": "Ein Fragezeichen kippt und bekommt einen Stempel",
+"picture": "Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken",
 "mark": "N"
 },
 {
@@ -779,7 +779,7 @@
 "dur": 1.18,
 "text": "Solved.",
 "type": "E",
-"picture": "SOLVED (Stempelabdruck groß)",
+"picture": "SOLVED in Kreide, bildfüllend",
 "mark": "B"
 },
 {
@@ -788,7 +788,7 @@
 "dur": 5.09,
 "text": "Between August and December, machines answered more than a third of his favorites.",
 "type": "E",
-"picture": "AUG → DEC: mehr als ein Drittel der Lieblingsfragen wird gestempelt, versetzt",
+"picture": "AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED",
 "mark": "N"
 },
 {
@@ -797,7 +797,7 @@
 "dur": 1.8,
 "text": "One of those was personal.",
 "type": "E",
-"picture": "Eine Frage liegt für sich unter einer Leselampe",
+"picture": "Eine einzige Frage bleibt amber, er zeigt auf sie",
 "mark": "N"
 },
 {
@@ -806,7 +806,7 @@
 "dur": 2.9,
 "text": "He had helped prove the first step himself.",
 "type": "E",
-"picture": "Treppe mit einer Stufe in Amber: THE FIRST STEP",
+"picture": "Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an",
 "mark": "N"
 },
 {
@@ -815,7 +815,7 @@
 "dur": 2.82,
 "text": "Then a machine proved the whole thing.",
 "type": "E",
-"picture": "Der Rest der Treppe baut sich in Cyan bis oben",
+"picture": "Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen",
 "mark": "B"
 },
 {
@@ -824,7 +824,7 @@
 "dur": 4.73,
 "text": "That same day, he announced he would take down every \"solved\" mark.",
 "type": "E",
-"picture": "Eine Hand mit Radierer: SOLVED verschwindet, Zeile für Zeile, Krümel fallen",
+"picture": "OCTOBER 6, 2026: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg",
 "mark": "N*"
 },
 {
@@ -833,7 +833,7 @@
 "dur": 4.72,
 "text": "Why would a man wipe the checkmarks off his own list?",
 "type": "E",
-"picture": "Die gereinigte Liste, ein letzter Radierkrümel rollt (letztes Bild vor Mid-Roll 2)",
+"picture": "Die Tafel hat nur noch Fragen, er steht davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2)",
 "mark": "N MR"
 },
 {

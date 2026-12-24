@@ -214,3 +214,240 @@ Mittel 7,9. Die Obergrenze greift nicht: Keine Einzelnote liegt unter 7, und kei
 Der Titel ab Bild 1, die Scheibe hinter dem Blatt mit dem Lichtstreifen über den Haken, der leere Kasten als Stoppuhr, der Sturz zurück ins eigene Handy, die drei
 Blasen, die Kopien auf „it“, das Cursor-Feld, das zur Uhr wird, der Ring, der sich in zwei Kandidaten teilt, der zögernde Finger, HUMAN auf der falschen Seite, die
 Lehnen, die zu Kästchen werden, „There is.“, der Arm mit dem nachwippenden Haken, der 13-Minuten-Keil und der Weg vom Lichtfleck zum Blatt.
+
+## Hook · Runde 3 · Note 8,2
+
+**Bestanden.** Eine vierte Runde ist nicht nötig. Vor dem Rendern müssen aber drei kleine Fehler weg (siehe „Muss weg“). Danach reicht ein Vergleich der Standbilder bei
+29,0, 34,3 und 43,1.
+
+Geprüft: H.01 bis H.14 und die Übergabe an 1.01 (0:00 bis 0:43,4) in `/tmp/f118/s0/hook.mp4`, Stand 24.12., 02:48. Die Vorschau entspricht dem heutigen `scenes/s0.mjs`.
+`hook.mp4` endet noch auf dem Platzhalter für 1.01. Die Übergabe habe ich deshalb zusätzlich im ganzen Film mit dem echten `scenes/s1.mjs` (Stand 03:36) gerendert.
+Zeiten in Sekunden ab Filmanfang, Maße im Bild 1920 × 1080. Belege: `/tmp/f118/kritik-r3/` (große Standbilder in `big/`, Bildfolgen und Ausschnitte in `strips/`,
+Handybreite in `phone/`, Untertitel-Probe in `subs/`, echte Übergabe in `hand1/`).
+
+### Pflichtfehler aus Runde 2
+
+| Fehler | Stand | Befund |
+|---|---|---|
+| H.03, H.05 Handballen läuft neben dem Ärmel weiter | weg | Die Hand verschwindet sauber im Bündchen, der Schatten liegt weich über der ganzen Breite. |
+| H.11 Zahl steht nur 0,4 s | weg | Sie steht von 34,0 bis 35,15 vollständig da, rund 1,1 s. Dann deckt die gelbe Seite sie von unten zu. |
+| H.06 Kopien ohne Halt | weg | Alle drei liegen auf „it“ (22,0) genau auf deinen Blasen und bleiben bis 22,67. Das sind rund 0,67 s, nur der Cursor blinkt. |
+| H.10 Streifen im Lampenkegel | weg | Auch in voller Auflösung und mit angehobenem Kontrast ist kein regelmäßiges Muster mehr zu sehen. |
+
+Auch die Kleinigkeiten sind erledigt: Die Scheibe steigt hinter der Bodenkante auf, der Ring ragt nicht mehr angeschnitten ins Bild und liegt auf den Fingerkuppen, der Strich
+neben dem Cursor ist fort. Die Liste läuft mit höchstens 24 statt 30 px je Bild und beschleunigt und bremst weich.
+
+**Neu kaputt** sind zwei Dinge: die Übergabe an das echte 1.01 und der neue leere Stuhl in H.10. Beide stehen unter „Muss weg“. Sonst habe ich in allen 1302 Bildern keinen
+ungewollten Sprung und kein einzelnes Blitzbild gefunden.
+
+### 5-Sekunden-Test am Handy (390 px): bestanden
+
+Der ganze Titel ist ab dem ersten Bild lesbar und steht bis 3,2. Auf „machine“ geht hinter dem Blatt die Scheibe auf, ihr Lichtstreifen färbt drei Haken und hält vor dem
+leeren Kasten. EVERYTHING kommt bei 4,7, YOUR MIND CAN DO bei 5,4, beides steht bis 6,75. Ohne Ton ist klar: Eine Maschine hakt alles ab, ein Kasten ist noch offen.
+Der Untertitel läuft jetzt knapp unter deinen Füßen statt über Beine und Mantel. Schwach bleibt nur, dass sich in den ersten 3,3 s fast nichts bewegt.
+
+### Noten
+
+| Kriterium | Note | Grund |
+|---|---|---|
+| 1 Bild zeigt den Satz | 9,0 | Jeder der Sätze hat ein eigenes, wörtliches Bild auf seinem Wort, vom weggewischten „the“ bis zu HUMAN auf der falschen Seite. Nur „arrives“ zeigt nichts. |
+| 2 Bewegung und Kamera | 8,0 | Finger, Blasen, Etikett und Hand haben Gewicht, und die Pointen halten jetzt. Aber 0 bis 3,3 ist fast ein Standbild, und die vier Spieler rühren sich außer beim Wählen kaum. |
+| 3 Übergänge | 8,5 | Jeder Wechsel trägt ein Element sichtbar weiter, auch H.10 nach H.11 mit der Blase. Abzug für den Streifen bei 1.01 und den schlammigen Wechsel bei 22,8. |
+| 4 Abwechslung | 8,0 | Plakat, Draufsicht, Nahaufnahme, Raum, Liste und Morgenflur wechseln gut. Der Tisch von oben kommt aber dreimal und die Cyan-Scheibe viermal. |
+| 5 Handwerk und Lesbarkeit | 7,5 | Schrift, Licht, Material und Hände sitzen. Aber alle fünf Sitzenden haben keine Beine, und der leere Stuhl ist ein Drahtgestell. |
+
+Mittel 8,2. Die Obergrenze greift nicht: Keine Einzelnote liegt unter 7, und kein Bild behauptet etwas Falsches.
+
+### Muss weg
+
+1. **Übergabe H.14 nach 1.01, 42,75 bis 43,3 (nur im ganzen Film zu sehen, nicht in `hook.mp4`)**
+   Oben am Blatt klebt ein halb durchsichtiger brauner Streifen von rund 20 px. Das Blatt in 1.01 sitzt 21 px tiefer, als der Hook es übergibt. Ursache: `cam1` in
+   `scenes/s1.mjs`, Zeile 62, beginnt bei `[960, 520, 1]`. Damit landet die Blattmitte auf y 540 statt auf 520, wie es vereinbart ist.
+   Lösung: `[960, 540, 1]`. In einer Wegwerf-Kopie unter /tmp geprüft: Der Streifen ist weg (`strips/hand101_fix.jpg`, oben vorher, unten nachher). Den Rest von 1.01 habe
+   ich damit nicht geprüft.
+2. **H.10, 28,4 bis 29,9: Du hast keine Beine**
+   Der Mantel endet an der Sitzfläche (y 748). Darunter stehen nur zwei Stuhlbeine, obwohl Tischbeine und Boden voll zu sehen sind. Es ist die einzige Einstellung auf
+   Augenhöhe mit dir, hell beleuchtet und ruhig.
+   Lösung: In `sitFig` (`scenes/s0.mjs`, Zeile 272) zwei blaue Hosenbeine mit dunklen Schuhen wie in H.01, etwa bei x 905 und 985, von der Sitzfläche bis y 905, gezeichnet
+   vor `chairV`. Die vier Spieler in H.11 kommen aus derselben Funktion. Dort fehlen die Beine auch, also gleich mitnehmen.
+3. **H.10, der leere Stuhl rechts ist falsch gezeichnet**
+   Der rechte hintere Pfosten springt bei (1555, 676) um 5 px zur Seite, daneben steht ein loser Strichrest. Außerdem haben die Flächen fast die Farbe der Wand. Man sieht nur
+   helle Kanten, also ein Drahtgestell.
+   Lösung: In `chair34` (Zeile 292) den Pfosten in einem Stück von der Sitzfläche bis zur Oberkante zeichnen und die Flächen deutlich heller als die Wand füllen.
+
+### Die fünf schwächsten Bilder
+
+1. **H.10 (28,4 bis 29,9) „Don't take it personally.“** Siehe „Muss weg“ 2 und 3. Kopf, Haare, Kapuze und das Zusammensinken auf „personally“ sind dagegen gut.
+2. **H.01 (0 bis 3,3) „Artificial general intelligence arrives …“**
+   Stört: In den wichtigsten drei Sekunden leuchten nur drei Wörter auf, dazu 2 % Kamerafahrt. Auf „arrives“ kommt nichts an.
+   Gegenidee: Auf „arrives“ (2,53) wächst hinter der rechten Blattkante schon ein Cyan-Schein, dein Schatten wandert mit, und du hebst den Kopf. Die Scheibe selbst
+   kommt weiter auf „machine“ (3,45). Bild 1 bleibt, wie es ist.
+3. **H.11 (29,9 bis 34,9) „… picked almost three times out of four“**
+   Stört: Keine Beine (siehe oben). Außer beim Wählen schwanken die Körper nur um 3 px, von 30,6 bis 31,3 sitzen vier dunkle Rücken fast still.
+   Gegenidee: Wenn das eigene Handy angeht, richtet sich jeder kurz auf (10 bis 15 px), der Zopf schwingt nach, der Lockenkopf nimmt die Hand vom Kopf.
+4. **H.12 (35,2 bis 36,6) „There must be something it still can't do.“**
+   Stört: Der weiße Untertitel steht auf hellem Gelb, und Balken und Kästchen laufen durch ihn hindurch. Der leere Kasten, um den es geht, ragt bei 35,2 bis 35,6 von oben hinein.
+   Danach wird die Seite über Graubraun dunkel.
+   Gegenidee: Das Dunkel kommt schon ab 35,2 von unten, unter y 860 ist die Seite dann dunkelviolett. So hat der Untertitel Ruhe, und der Fall ist vorbereitet.
+   Zeilenabstand 225 statt 243, dann liegt der leere Kasten bei y 790 statt 870. Über Orange statt über Grau ins Dunkel gehen.
+5. **H.14 (39,0 bis 42,5) „… before nine, without even noticing“**
+   Stört: Der Lichtstrahl endet mitten im Lichtfleck. Seine Unter- und seine rechte Kante laufen als sichtbare Stufen durch die Scheiben (bei 41,7 etwa y 756 bis 798 und x 1412).
+   Der Ring hängt bei 40,65 bis 40,8 ganz frei und leer da, in 3.32 sind es Autoschlüssel.
+   Gegenidee: Die Ecken des Strahls auf die Ecken des Lichtflecks legen (`PQ`). Die Hand 4 Bilder früher, damit sie die untere Ringhälfte schon verdeckt, wenn der Ring ins Bild kommt.
+
+### Wäre schöner
+
+- Die Gegenideen zu H.01, H.11 (Haltung), H.12 und H.14 aus der Liste oben. Am meisten bringt H.01, weil dort die meisten Zuschauer abspringen.
+- H.06 nach H.07, 22,73 bis 22,93: Das Handy wird über Graugrün dunkel, und „0:01“ läuft über „knock knock“. Blasen zwei Bilder früher ausblenden, über warmes Dunkelbraun gehen.
+- H.12, 36,40 bis 36,55: Der Rand des leeren Kastens ist beim Umfärben kurz grau. Direkt von Dunkelblau nach Amber wechseln.
+- H.08: Die Knöchel sind helle, wie aufgesprühte Flecken. Weichere Kanten oder weglassen.
+- H.03, 9,4 bis 10,4: Von oben ist unter dir kein Stuhl zu sehen.
+- H.01: Einzelne Staubpunkte liegen auf den dunklen Balken und wirken wie Löcher. Ein paar Sterne stehen zwischen den Titelbuchstaben. Beides sieht man nur am Monitor.
+
+### Messwerte
+
+- `calm.py`: 0 Schnitte, 0,2 % stille Stellen (Grenze 5 %), längste 0,03 s (Grenze 2 s). **Erfüllt.** Ohne Korn gemessen steht das Bild ebenfalls nie ganz.
+  Das Werkzeug meldet noch CHECK, weil der Median (1,34) über dem ruhigen Vergleichskanal (0,43) liegt. Der Brief setzt dafür keine Grenze.
+- `smooth.py`: 1302 Bilder, mittlerer Bildunterschied 3,70 (Runde 2: 3,84), Spitze 22,7 bei 16,10 (23,3 bei 34,73). 93 Meldungen wie in Runde 2, alle in gewollten Fahrten,
+  vor allem 15,93 bis 16,60 (Sturz ins Handy) und 34,93 bis 36,37 (Seite und Liste).
+- `textcheck.mjs`: keine Meldung, auch nicht im Abstand von 0,2 s.
+- Übergabe: Blatt-Oberkante bei 43,35 im Hook allein y 92, im ganzen Film y 114.
+
+### Behalten
+
+Das Blatt mit dem leeren Kasten, der zur Stoppuhr wird. Der Sturz ins Handy, die Blasen, die ihr Wort spielen, die Kopien auf „it“, das Eingabefeld, das zur Uhr wird. Der zögernde
+Finger, HUMAN auf der falschen Seite, dein Licht, das auf „lost“ ausgeht. Die Blase, die vier Handys einschaltet, die vier verschiedenen Haltungen, die Lehnen, die zu Kästchen
+werden, „There is.“, der 13-Minuten-Keil und der Lichtfleck, der zum Blatt wird.
+
+## Station 1 · Runde 1 · Note 7,1
+
+Geprüft: 1.01 bis 1.41 (0:42,9 bis 3:14,6) in `/tmp/f118/s1/s1.mp4`, Stand 24.12. Die ganze Strecke alle 0,5 s, jeder Übergang als Bildfolge, die auffälligen Bild
+für Bild, dazu rund 130 große Standbilder aus dem aktuellen Code. Alle Zeiten in Sekunden ab Filmanfang, Maße im Bild 1920 × 1080.
+Die Clips C7 (80,99 bis 87,29) und C1 (100,07 bis 107,59) sind nicht benotet. Der Weg hinein und heraus ist in beiden Fällen sauber.
+Belege: `/tmp/f118/kritik-s1-r1/` (Bögen in `sheets/`, Standbilder in `big/`). Hinweis: Der Kontaktbogen läuft alle 0,5 s, nicht alle 0,75 s.
+Nötig ist mindestens 8, also eine zweite Runde.
+
+### Noten
+
+| Kriterium | Note | Grund |
+|---|---|---|
+| 1 Bild zeigt den Satz | 7,5 | Die meisten Bilder treffen ihr Wort genau (Maßband, Waage, Glocke als Haube), aber der Haken, das wichtigste Zeichen des Films, stimmt in 1.21, 1.33 und 1.35 nicht. |
+| 2 Bewegung und Kamera | 7,5 | Waage, Münzen und Kamerafahrten haben Gewicht, dafür schreibt sich in 1.01 die Schrift ohne Stift, und in 1.31 fliegen die Leute ohne Absprung. |
+| 3 Übergänge | 6,5 | Blatt wird Landschaft und Glocke wird Haube sind Spitze, aber zwei Übergänge sind Überblendungen mit Doppelbild, und zwei zeigen offene Kanten. |
+| 4 Abwechslung | 7,5 | Viele neue Bilder und kein Treffer auf der Sperrliste, doch die Liste trägt zehn Einstellungen, und achtmal geht jemand von links nach rechts (1.10, 1.13, 1.16, 1.31, 1.34, 1.35, 1.38, 1.39). |
+| 5 Handwerk und Lesbarkeit | 6,5 | Licht, Korn und Figuren sind stark, aber die Hand verdeckt Kernwörter, ein Ärmel endet in der Luft, und Handschrift steht im Untertitelband. |
+
+Mittel 7,1. Die Obergrenze 7,9 gilt zusätzlich, weil Übergänge und Handwerk unter 7 liegen.
+
+### Antworten auf die vier Prüffragen
+
+- **Zeigt jedes Bild wörtlich seinen Satz?** Fast alle. Nicht: 1.03 (Wort verdeckt), 1.16 (du steckst gebückt unter der Latte), 1.21, 1.33 und 1.35 (siehe unten).
+- **Verdeckt die Hand die Schrift?** Ja, zweimal an der falschen Stelle: 1.02/1.03 (49,8 bis 53,2) und 1.36 (173,0 bis 174,2).
+- **Stehen Zahlen und Kernwörter 1 s vollständig?** Zwei Fehler: SMALL TALK ist auf „Small talk gets one“ nicht zu lesen und erst ab 53,3 frei, Kringel und 20 stehen nur
+  0,1 s frei. Knapp: EVERYTHING A BRAIN DOES 1,0 s und GENERAL groß 1,0 s. In Ordnung: WE'RE HERE 1,2 · 1969 1,4 · NOT YET 1,25 · YOU 2,2 · THE BIG MOMENT 1,9 · TUESDAY 1,3.
+- **Behauptet ein Bild etwas ohne Beleg?** Keine falsche Tatsache gefunden. 20 JULY 1969 stimmt, fehlt aber in `quellen-v3.md`, bitte nachtragen.
+  Der leere Kasten bei FOLD A TOWEL ist vertretbar (Q39), nur nie als „kein Roboter kann das“ betexten.
+
+### Die fünf schwächsten Bilder
+
+1. **1.02/1.03 (49,8 bis 53,2) „… it gets a checkmark. Small talk gets one“**
+   Stört: Die Hand liegt auf dem Wort, um das es geht. Das Cyan-Leuchten auf MENTAL MATH (die Maschine kann es) läuft hinter der Hand, man sieht nur „ME“. Auf
+   „Small talk gets one“ (51,45 bis 52,6) liest man von SMALL TALK nur „SM“, frei ist es erst ab 53,3. Die Hand füllt rund ein Drittel des Bildes. Auch bei 58,8 bis 59,4
+   deckt sie PLAN A TRIP und FOLD A TOWEL zu.
+   Gegenidee: Der Arm kommt von unten, der Handballen bleibt unter der Zeile, im Makro ist die Hand etwa halb so groß. Sie zieht nur den ersten Haken (MENTAL MATH, 50,4 bis
+   50,8) und ist bis 51,3 nach unten hinaus. Den Haken bei SMALL TALK setzt auf „gets“ (52,17) die Cyan-Linie, die danach sowieso die Liste hinunterläuft. Dann steht SMALL TALK
+   vom Wort an frei, und der Haken gehört sichtbar der Maschine. Code: `hand1()` ab Zeile 98.
+2. **1.21/1.22 (124,5 bis 128,0) „… the checkmarks keep coming“**
+   Stört: FIND A WAY und die Zeilen darum sind seit 1.08 golden abgehakt, bei 95,9 noch gut zu sehen. Bei 125,4 sind dieselben Zeilen leer und werden noch einmal
+   abgehakt. So kommt nichts Neues dazu, der Film nimmt Haken zurück. Bei 127,5 sind auch MENTAL MATH und TRANSLATE leer, bei 127,8 auf dem Tisch wieder abgehakt.
+   Gegenidee: Alles, was golden ist, bleibt golden. Die neuen Haken laufen hinter dem Rücken der beiden weiter, auf den leeren, namenlosen Strichen hinter dem Kamm
+   (Nachbarspalten), Kamera so hoch wie bei 95,9. Die beiden streiten und merken es nicht. Dann fährt die Kamera über die goldenen Zeilen zurück bis zur allerersten, SMALL TALK, und
+   dort landet in der Rückblende 1.22 deine Chatblase. Reihenfolge der Zeilen wie auf dem Blatt in 1.01. Wer das „jeder näher“ aus dem Drehbuch behalten will, stellt die beiden auf den
+   nächsten Kamm: goldene Zeilen hinten, noch nie gezeigte leere vorn.
+   Code: Zeile 371 (`bef` lässt nur die Zeilen −1 und 0 abgehakt) widerspricht 1.08 und 1.13 (dort sind alle bis 0 abgehakt).
+3. **1.33 (160,9 bis 162,3) „It means the whole page.“**
+   Stört: Die neunte Zeile heißt hier TELL A JOKE. In 1.04 ist genau diese Zeile nur ein abgebrochener Tintenstrich, und 3.38/3.39 löst sie als DECIDE WHAT MATTERS auf.
+   Das ist die Pointe des Films, und dieses Bild macht sie kaputt. Dazu sind alle neun Kästen leer, obwohl fünf seit 1.03 einen Haken haben.
+   Gegenidee: Es klappt dein Blatt aus 1.04 auf: Haken bei SMALL TALK, MENTAL MATH, TRANSLATE, WRITE A LETTER und PLAN A TRIP, die leeren Kästen glimmen, unten
+   der abgebrochene Strich. Dann zeigt „the whole page“ auch die Lücke, auf die der Film hinausläuft. Code: `ROW33`, Zeile 573; Strich aus `squig`, Zeile 97.
+4. **1.36 (173,0 bis 174,3) „… you catch the mistake in a bill“**
+   Stört: Die Rechnung ist nur 0,7 s frei, dann liegt die Hand davor. Kringel und 20 sind zusammen nur 3 bis 4 Bilder lang frei (174,21 bis 174,30). Danach wird der
+   Kringel schon zum Spielkarton. Niemand kann den Fehler nachrechnen, obwohl das der Witz des Bildes ist.
+   Gegenidee: Kringel weiter auf „mistake“ (173,08), aber in 0,3 s. Die 20 steht bis 173,6, die Hand bleibt unter der Zeile und ist bis 173,8 weg. Der Träger startet erst
+   um 174,8, der Karton öffnet sich ja erst auf „opens“ (175,85). Dann stehen Summe, Kringel und 20 rund 1 s frei.
+   Code: `noon36` ab Zeile 654, Träger Zeile 794.
+5. **1.35 (166,4 bis 169,4) „You do the whole page on an ordinary Tuesday.“**
+   Stört: Der Haken heißt seit 1.02 „die Maschine kann es auch“. Hier steht derselbe Haken für das, was du erledigst, direkt nach dem Haken des Taschenrechners. Bei Nacht sind
+   erst fünf von zehn Tafeln erledigt, der Satz sagt aber „the whole page“. Dein Kopf steckt im S von TUESDAY.
+   Gegenidee: Die Kästen füllen sich mit warmem Licht, ohne Haken. So steht es auch im Drehbuch („ein Kasten nach dem anderen geht an“). Nur sechs Tafeln, enger gesetzt
+   (Abstand 230 statt 262), die letzte geht vor dem Türpfosten an, danach ist der Weg leer. TUESDAY rund 40 px höher. Code: `shot135` ab Zeile 616.
+
+### Muss weg
+
+Die fünf Bilder oben zählen mit. Dazu kommen:
+
+1. **1.07→1.08 (68,20 bis 68,67), Doppelbild direkt nach dem Titel.** Die neue Liste liegt 6 Bilder lang halb durchsichtig grau über dem goldenen Blatt, dann klebt sie als
+   gekipptes Brett mit dunkelblauem Rand darüber, Titel und alte Blattkante bleiben stehen. Besser: Das goldene Blatt richtet sich selbst auf und wächst, die Kopfzeile fährt
+   oben hinaus, das Gold steigt schon darin, das Maßband kommt danach. Zeile 777.
+2. **1.20→1.21 (124,30 bis 124,57), Überblendung.** Zwei Listen und zwei Fahnenpaare liegen übereinander. Besser: Die Seite kippt an der goldenen Leiste weg wie bei 1.09→1.10.
+   `ruleToRidge`, Zeile 357.
+3. **1.24→1.25 (137,50 bis 137,73), Kulisse endet im Bild.** 8 Bilder lang steht rechts eine nackte dunkle Fläche (Kante wandert von x 1776 bis 1388). `wall23` (Zeile 427) reicht
+   nur bis 2160, der Baubrief verlangt −1920 bis 3840.
+4. **1.24 (135,16 auf 135,20), Blase springt.** Sie wechselt in einem Bild von hinter dem Sockel davor. Erst ganz herausrutschen lassen, dann die Ebene wechseln.
+   `front`, Zeile 442.
+5. **1.29 (150,43 bis 150,73), Ärmel endet in der Luft.** 10 Bilder lang hört der gelbe Ärmel kurz vor dem Bildrand auf (x etwa 1745 bis 1885). `sleeveLen`, Zeile 527, verlängern.
+6. **1.26→1.27 (143,30 bis 143,40), schwarzer Spalt** zwischen Bühnenkante und Boden, 4 Bilder. `floor27`, Zeile 495.
+7. **1.20 (122,7 bis 124,4), Liste im Untertitelband.** MISS SOMEONE, STAY AWAKE und BE SILLY liegen unter den Untertiteln, die Schrift ist an der Untergrenze (Versalhöhe 21 bis
+   22 px), HOPE, HUM, IMAGINE und HELP OUT sind nie ganz im Bild. Besser: Kamera enger, Liste zweispaltig, alles über y 860. Handschrift im Band haben auch
+   1.01 bis 1.03 (47,6 bis 54,3), 1.08 bis 1.10 (68,7 bis 75,3), 1.21 (WRITE A LETTER bei 126,3) und 1.22 (bis 129,6).
+8. **1.16 (108,0 bis 109,9) „So the minimum is you.“** Das Schild THE LEAST verdeckt dich rund 1 s, und du gehst und stehst gebückt mit Knick in den Knien unter der Latte.
+   Der Satz sagt das Gegenteil: Die Latte ist genau deine Höhe. Dazu REGELN §13, Punkt 14: Figuren aufrecht. Besser: Du gehst aufrecht, die Latte liegt auf dem Scheitel, das Schild
+   hängt an der anderen Seite. In 1.17 hebst du das Kinn oder gehst auf die Zehenspitzen, und die Latte geht mit. `posture` und `shot116`, Zeile 314.
+
+### Wäre schöner
+
+**Übergänge**
+- 1.01→1.05 (60,07 bis 60,37) und 1.13→1.14 (96,68 bis 97,08): Ein blaues Rechteck-Fenster schneidet Figur, Buchstaben und Fahne. Besser zieht der Fahnenmast als Wischkante durch.
+  TODAY springt bei 59,70 in einem Bild ins Kästchen.
+- 1.12→1.13 (91,4 bis 92,1): Die Jalousie zerschneidet 1969 und die Figur.
+- 1.17→1.18 (112,60 bis 112,70): Blitz von Dunkelblau auf Creme in etwa 4 Bildern, danach 0,8 s fast leere Seite.
+- 1.29→1.30 (152,07 bis 152,33): Kästen und Zeilen ragen über den Blattrand, der Strich springt in einem Bild von Blau auf Gold.
+- 1.34→1.35 (166,27 bis 166,57): Der Himmel wechselt weich, der Boden mit harter senkrechter Kante, du erscheinst halb durchsichtig (166,43).
+- 1.26→1.27: Nach dem Umschlag der Waage bleiben nur 0,3 s Ruhe, bevor der Vorhang kommt. Das ist eines der stärksten Bilder, der Vorhang darf etwas später starten.
+
+**Bewegung**
+- 1.01 (46,5 bis 47,9): Zeilen 3 bis 8 schreiben sich ohne Stift, die Kästen 1 und 2 erscheinen vor dem Stift (44,9 und 45,8).
+- 1.30 (152,9 bis 154,8): Die drei Sprünge stehen so im Drehbuch, mit den zwei Übergängen davor und danach wird es in 2,7 s aber gehetzt. Besser alle drei zu einem Zug
+  verbinden. Die goldene Zeile sollte ihren Haken tragen, jetzt ist ihr Kasten leer.
+- 1.31: Die Leute springen in Gehpose. Absprung (Knie), Streckung und Landung ergänzen, sonst schweben sie.
+- 1.12 (87,3 bis 88,4): Der Stiefel hat ein dunkles Loch ohne Bein und hebt allein ab. Bein und Schatten ergänzen.
+- 1.37 (175,9 bis 176,2): „somebody opens“ zeigt nur violette Fingerspitzen am Rand, der Deckel fliegt fast allein hoch.
+- 1.27: MOMENT leuchtet 0,4 s nach dem Wort.
+
+**Figuren und Einzelheiten**
+- 1.36, Mitternacht: Das Kind schaut weg, sein Haar verschmilzt mit deinem. Wenn es ruhig wird, ändert sich nur der Schall. Kopf auf deine Schulter legen lassen.
+- 1.37 (178,8 bis 181): Deine Hand hat keinen gelben Ärmel, du bist nicht zu erkennen.
+- 1.10: Die Namenskarte verdeckt seine Beine (76,2 bis 77,0), die Blase die Fahnenstange (77,8 bis 78,9).
+- 1.22: Die Handy-App ist dunkelblau, im Hook war sie cremefarben.
+- 1.24: AI PLAYING A PERSONA steht bei y 852 bis 878, etwas höher setzen.
+- 1.32: Der Strahlenkranz um GENERAL ist etwas Klischee.
+- Untertitel stehen 33 % der Zeit auf hellem Papier. Blattunterkante höher setzen oder unten abdunkeln.
+
+### Messwerte
+
+| Werkzeug | Ergebnis |
+|---|---|
+| `calm.py`, ohne die Clips | 0,29 % still, längste Stelle 0,07 s. Vorgabe (unter 5 %, keine über 2 s) erfüllt. |
+| `smooth.py` | 4590 Bilder, mittlerer Bildunterschied 5,45 (Hook Runde 2: 3,84). 528 Meldungen außerhalb der Clips, fast alle in Kamerafahrten und Übergängen. Im Messwert fällt als echter Einzelbild-Sprung nur 135,20 (Blase) auf, zwei kleine (59,70 und in 1.29→1.30) sieht man nur am Bild. Unruhigste Zeilen: 1.40, 1.06, 1.30. |
+| `textcheck.mjs` | Keine BAND-Meldung, EDGE nur bei Kamerafahrten. Achtung: Handschrift sieht das Werkzeug nicht. Selbst gemessen steht sie bei 47,6–54,3 · 68,7–75,3 · 122,1–124,4 · 127,7–129,6 tiefer als y 885. |
+
+### Behalten
+
+Maßband mit zwei Händen (1.09) und das Blatt, das zur Landschaft kippt (1.09→1.10) · A, G, I klappen aus dem Papier (1.13) · Münzen in den Kästen (1.19) · Pokal, Licht aus auf
+„brilliant“ (1.23) · Waage (1.25/1.26) · Menschenschatten der Scheibe (1.27) · Glocke wird Haube (1.28→1.29) · alle springen über GENERAL (1.31, die Idee) · Kringel wird Spielzeichen
+(1.36→1.37) · vier Lebensalter in Gelb (1.39) · Bücherwand (1.40) · die Linie sucht auf der leeren Seite (1.41).
+
+### Reihenfolge für Runde 2
+
+Zuerst die kleinen Eingriffe mit großer Wirkung: Zeile 371 (Haken bleiben), Zeile 573 (neunte Zeile), Zeiten in `noon36`, Kästen in `shot135`, Kulisse, Ärmel, Blase und Spalt. Dann die Hand in 1.02/1.03
+und die beiden Überblendungen (1.07→1.08, 1.20→1.21). Zuletzt die Haltung in 1.16 und die Liste in 1.20. Wenn diese Punkte weg sind, ist eine 8 erreichbar.

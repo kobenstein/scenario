@@ -49,3 +49,14 @@ Stücke teilen. Interviewclips (`scenes/clips118.mjs`) sind fertig, du baust nur
 Alle Zeilen gebaut, jede Zeile als Still angesehen (Anfang, Mitte, Ende), jeder Übergang als Bogen angesehen, `smooth.py` ohne POP außer an harten Schnitten,
 `textcheck` sauber. Danach die fünf schwächsten Bilder selbst benennen und neu bauen, erst dann melden. Rückmeldung unter 300 Wörtern: was steht, was
 schwach ist, Messwerte, Render-Zeit pro Frame.
+
+## Roter Faden der Bilder (aus der Kritik an Hook und Station 1)
+
+- **Der Haken heißt immer: „Die Maschine kann es auch.“** Nie für etwas, das du gerade tust. Eine Zeile, die einmal abgehakt ist, bleibt abgehakt.
+- **Die neunte Zeile** auf deinem Blatt bricht in 1.04 ab („ich habe fast vergessen …“). Erst 3.38/3.39 löst sie als DECIDE WHAT MATTERS auf. Bis dahin
+  steht dort nur ein Tintenstrich, nie ein anderer Text. Zeilen 1 bis 8: SMALL TALK, MENTAL MATH, TRANSLATE, A NEW GAME, WRITE A LETTER,
+  COMFORT A CHILD, PLAN A TRIP, FOLD A TOWEL.
+- **Untertitelband y > 860:** `textcheck.mjs` sieht Handschrift (`hw`) nicht. Handschrift, Figuren und Hände dort selbst prüfen. Jakobs Untertitel liegen
+  zweizeilig darüber.
+- Keine Überblendung mit Doppelbild zwischen zwei Szenen, keine Kulisse, die mitten im Bild endet, kein Ärmel, der in der Luft aufhört.
+- Übergabe zwischen Dateien immer mit beiden Dateien prüfen (`ONLY=s1,s2`), nicht nur gegen den Platzhalter.

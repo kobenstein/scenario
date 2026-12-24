@@ -82,44 +82,44 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 2.01 | 3:16.1 | 2.4 | E | There are games built to find that out. | Ein leeres Spielfeld aus Kacheln, ohne Titel, ohne Text (eigenes Motiv, kein Nachbau der ARC-Spiele) | N |
-| 2.02 | 3:18.5 | 3.0 | E | They come with no rules and no instructions. | Eine Anleitung faltet sich auf: weiß | N |
-| 2.03 | 3:21.4 | 2.5 | E | You press a button, and something jumps. | Ein Finger drückt eine Taste, eine Form springt | N |
-| 2.04 | 3:23.9 | 3.8 | E | You press another, and after a minute you have a hunch. | Zweite Taste, die Formen verhalten sich, eine gestrichelte Vermutung zeichnet sich ein | B |
-| 2.05 | 3:27.8 | 4.1 | E | In March, the best machine on earth was handed games like that. | MARCH 2026: die Cyan-Scheibe sitzt vor demselben Spielfeld, drückt alles gleichzeitig | N |
-| 2.06 | 3:31.8 | 2.3 | E | On the scoreboard, you're a hundred. | Anzeigetafel: YOU 100 | N |
-| 2.07 | 3:34.2 | 1.6 | E | It got half a point. | Darunter BEST MACHINE: ein halber Punkt, wörtlich ein halbierter Kreis | B |
-| 2.08 | 3:35.8 | 2.2 | S | Be honest, that felt good. | Du lehnst dich im Stuhl zurück, Hände hinter dem Kopf, warmes Licht | N |
-| 2.09 | 3:37.9 | 5.6 | E | It could repeat whatever it had read, but the line for anything new would always be ours. | Ein Stempel druckt immer dasselbe Muster, die Zeile SOMETHING NEW bleibt mit OURS markiert | N |
-| 2.10 | 3:43.5 | 4.9 | E | Even in October, the researcher behind those games could still say this. | Namenskarte FRANÇOIS CHOLLET · CREATOR OF THE ARC-AGI GAMES · OCTOBER 2026 | N |
+| 2.01 | 3:16.1 | 2.4 | E | There are games built to find that out. | Die leere Doppelseite kippt zu Kacheln, Klötze steigen heraus und bauen ein Spiel | N |
+| 2.02 | 3:18.5 | 3.0 | E | They come with no rules and no instructions. | Drehtafel im Spiel, du daneben: RULES, darunter nichts; sie dreht sich: INSTRUCTIONS, auch nichts | N |
+| 2.03 | 3:21.4 | 2.5 | E | You press a button, and something jumps. | Du drückst einen Knopf, Licht läuft durch die Fugen, drüben springt ein Klotz | N |
+| 2.04 | 3:23.9 | 3.8 | E | You press another, and after a minute you have a hunch. | Zweiter Knopf, der Klotz hüpft; eine gepunktete Bahn zum gestrichelten Platz ist die Vermutung | B |
+| 2.05 | 3:27.8 | 4.1 | E | In March, the best machine on earth was handed games like that. | MARCH 2026: Das Spiel ist ein Modell auf dem Tisch, ein Forscher schiebt es der Cyan-Scheibe hin | N |
+| 2.06 | 3:31.8 | 2.3 | E | On the scoreboard, you're a hundred. | Anzeigetafel bei Nacht: YOU, hundert Lampen gehen an, 100 | N |
+| 2.07 | 3:34.2 | 1.6 | E | It got half a point. | BEST MACHINE: 0.5, wörtlich eine einzige halbe Lampe | B |
+| 2.08 | 3:35.8 | 2.2 | S | Be honest, that felt good. | Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf | N |
+| 2.09 | 3:37.9 | 5.6 | E | It could repeat whatever it had read, but the line for anything new would always be ours. | Strand: Die Scheibe druckt Reihe um Reihe dieselben Zeichen in den Sand, du ziehst mit dem Stock die Grenze: OURS | N |
+| 2.10 | 3:43.5 | 4.9 | E | Even in October, the researcher behind those games could still say this. | OCTOBER 2026: Die Linie läuft durch die Hauswand ins Zimmer des Forschers und wird das Netz der Interviewwand, er hebt eine Spielfigur | N |
 | 2.11 | 3:48.4 | 15.1 | C | [CLIP C4] | Clip C4 bildfüllend, Quelle Snorkel AI | C |
-| 2.12 | 4:03.5 | 1.9 | S | You could sleep well on that. | Dunkles Schlafzimmer, eine ruhige Decke hebt und senkt sich | N |
-| 2.13 | 4:05.4 | 1.6 | E | For about a month. | Am Fenster ziehen dreißig Mondphasen vorbei | B |
-| 2.14 | 4:07.0 | 8.6 | E | In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis. | NOVEMBER 2026: zwei Lichter, Amber und Cyan, treffen auf eine senkrechte Linie; THE RIEMANN HYPOTHESIS; LEVENT ALPÖGE + CLAUDE | N* |
-| 2.15 | 4:15.5 | 5.7 | S | It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine. | 1859: eine Feder schreibt; Primzahlen fallen wie Sterne in eine unregelmäßige Reihe | N |
-| 2.16 | 4:21.3 | 3.7 | S | The best minds in the world had been stuck on it ever since. | Hinter der Feder reihen sich Schreibtische bis zum Horizont, jede Lampe geht aus | N |
-| 2.17 | 4:25.0 | 3.0 | S | Not even a million-dollar prize had helped. | Ein Scheck über $1,000,000 vergilbt an der Wand | N |
-| 2.18 | 4:28.0 | 1.8 | E | The proof wasn't on paper. | Ein leeres Blatt Papier wird weggezogen | N |
-| 2.19 | 4:29.8 | 3.8 | E | It was seventeen million lines of computer code. | Dahinter fällt ein Lichtvorhang aus Codezeilen: 17,000,000 LINES | N |
-| 2.20 | 4:33.6 | 5.5 | E | Read one line a second, day and night, and you'd be at it for more than half a year. | Lesezeiger, eine Zeile pro Sekunde; der Kalender dahinter blättert mehr als sechs Monate | N |
-| 2.21 | 4:39.1 | 6.2 | E | A computer can check every line, so within a day, outside experts could confirm that it's right. | Ein Prüfstrahl läuft in einem Zug durch den Vorhang, unten: CHECKED · WITHIN A DAY | N |
-| 2.22 | 4:45.3 | 6.2 | W | Something true had come into the world, and not one person on earth fully understood it yet. | WOW Station 2: ein neuer Stern geht über einer schlafenden Stadt auf, alle Fenster dunkel, du winzig auf dem Dach | N* |
-| 2.23 | 4:51.5 | 2.4 | E | And those strange little games? | Das Kachelspiel taucht wieder auf, jetzt bewegt sich eine Form zielsicher | N |
-| 2.24 | 4:53.9 | 3.8 | E | By December, three machines had scored over eighty. | DECEMBER: drei Balken steigen über die 80er-Linie | N |
-| 2.25 | 4:57.7 | 2.8 | E | Our line had held for nine months. | Kreidelinie OURS, neun Monatsstriche, dann wischt eine Welle sie weg | N |
-| 2.26 | 5:00.6 | 4.6 | E | The machine can charm a stranger, and now it can figure out something new. | Auf dem Blatt zwei Haken nebeneinander: SMALL TALK · SOMETHING NEW | N |
-| 2.27 | 5:05.2 | 1.6 | W | Where does that leave you? | Du vor dem Leitbild-Blatt, dein Schatten wird länger | N |
-| 2.28 | 5:06.8 | 3.8 | E | Another mathematician had to ask himself that before you did. | Namenskarte THOMAS BLOOM · KEEPS A LIST OF OPEN MATH QUESTIONS | N |
-| 2.29 | 5:10.6 | 1.7 | E | He keeps a list, too. | Eine andere Liste rollt aus, handschriftlich, voller Fragezeichen | N |
-| 2.30 | 5:12.2 | 3.4 | E | His is full of math questions that are still open. | Die Fragezeichen leuchten einzeln wie Fenster | B |
-| 2.31 | 5:15.7 | 2.5 | E | When one gets answered, it gets a mark. | Ein Fragezeichen kippt und bekommt einen Stempel | N |
-| 2.32 | 5:18.2 | 1.2 | E | Solved. | SOLVED (Stempelabdruck groß) | B |
-| 2.33 | 5:19.4 | 5.1 | E | Between August and December, machines answered more than a third of his favorites. | AUG → DEC: mehr als ein Drittel der Lieblingsfragen wird gestempelt, versetzt | N |
-| 2.34 | 5:24.5 | 1.8 | E | One of those was personal. | Eine Frage liegt für sich unter einer Leselampe | N |
-| 2.35 | 5:26.3 | 2.9 | E | He had helped prove the first step himself. | Treppe mit einer Stufe in Amber: THE FIRST STEP | N |
-| 2.36 | 5:29.2 | 2.8 | E | Then a machine proved the whole thing. | Der Rest der Treppe baut sich in Cyan bis oben | B |
-| 2.37 | 5:32.0 | 4.7 | E | That same day, he announced he would take down every "solved" mark. | Eine Hand mit Radierer: SOLVED verschwindet, Zeile für Zeile, Krümel fallen | N* |
-| 2.38 | 5:36.7 | 4.7 | E | Why would a man wipe the checkmarks off his own list? | Die gereinigte Liste, ein letzter Radierkrümel rollt (letztes Bild vor Mid-Roll 2) | N MR |
+| 2.12 | 4:03.5 | 1.9 | S | You could sleep well on that. | Das Netz fällt von der Wand und ist die Decke über dir: du schläfst | N |
+| 2.13 | 4:05.4 | 1.6 | E | For about a month. | Im Fenster läuft der Mond durch einen Monat | B |
+| 2.14 | 4:07.0 | 8.6 | E | In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis. | NOVEMBER 2026: Aus der Sichel wird ein Fragezeichen; Levent Alpöge und Claude biegen es zur Linie mit den Nullstellen: THE RIEMANN HYPOTHESIS | N* |
+| 2.15 | 4:15.5 | 5.7 | S | It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine. | 1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann nimmt die Feder bei Kerzenlicht | N |
+| 2.16 | 4:21.3 | 3.7 | S | The best minds in the world had been stuck on it ever since. | Gelehrte hängen mit Laternen an der gestrichelten Linie und rutschen ab | N |
+| 2.17 | 4:25.0 | 3.0 | S | Not even a million-dollar prize had helped. | An ihrem Ende hängt der CLAY PRIZE, $1,000,000; die letzte Kletterin reicht hinauf und rutscht ab | N |
+| 2.18 | 4:28.0 | 1.8 | E | The proof wasn't on paper. | Der Scheck dreht sich an der Schnur: leere Rückseite, Codezeilen aus Licht leuchten auf und scheinen hindurch, das Papier fällt | N |
+| 2.19 | 4:29.8 | 3.8 | E | It was seventeen million lines of computer code. | Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig mit Laterne davor | N |
+| 2.20 | 4:33.6 | 5.5 | E | Read one line a second, day and night, and you'd be at it for more than half a year. | Du liest eine Zeile pro Sekunde, ein Rad aus Tag und Nacht geht auf wie die Sonne, sein Kranz füllt sich: HALF A YEAR | N |
+| 2.21 | 4:39.1 | 6.2 | E | A computer can check every line, so within a day, outside experts could confirm that it's right. | Zeilen schießen durch den Cyan-Ring und kommen mit Haken heraus: WITHIN A DAY; drei Fachleute mit Laternen bestätigen | N |
+| 2.22 | 4:45.3 | 6.2 | W | Something true had come into the world, and not one person on earth fully understood it yet. | WOW Station 2: Der Punkt zündet als neuer Stern über der dunklen Stadt, du auf dem Dach; Rückfahrt bis zur Erdkrümmung | N* |
+| 2.23 | 4:51.5 | 2.4 | E | And those strange little games? | Die Kuppel ist der Knopf im Spiel; ein Cyan-Ring drückt ihn, der Klotz läuft zielsicher in seinen Platz | N |
+| 2.24 | 4:53.9 | 3.8 | E | By December, three machines had scored over eighty. | DECEMBER 2026: Drei Türme wachsen über die Linie bei 80, auf jedem eine Scheibe | N |
+| 2.25 | 4:57.7 | 2.8 | E | Our line had held for nine months. | Sie ist die Linie im Sand, die Welle hält davor; zehn Marken MARCH bis DECEMBER, dann nimmt eine große Welle Linie und OURS mit | N |
+| 2.26 | 5:00.6 | 4.6 | E | The machine can charm a stranger, and now it can figure out something new. | Darunter liegt deine Liste: SMALL TALK leuchtet auf, die Spielfigur hüpft in den Kasten A NEW GAME, Haken | N |
+| 2.27 | 5:05.2 | 1.6 | W | Where does that leave you? | Leitbild: du vor dem Blatt, dein Schatten wird länger | N |
+| 2.28 | 5:06.8 | 3.8 | E | Another mathematician had to ask himself that before you did. | Auf der Rückseite steht schon ein anderer: Thomas Bloom, Namenskarte | N |
+| 2.29 | 5:10.6 | 1.7 | E | He keeps a list, too. | Seine Seite ist eine Schiefertafel, groß wie ein Haus, mit Leiter | N |
+| 2.30 | 5:12.2 | 3.4 | E | His is full of math questions that are still open. | Jede Zeile endet in einem Fragezeichen, sie leuchten der Reihe nach auf | B |
+| 2.31 | 5:15.7 | 2.5 | E | When one gets answered, it gets a mark. | Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken | N |
+| 2.32 | 5:18.2 | 1.2 | E | Solved. | SOLVED in Kreide, bildfüllend | B |
+| 2.33 | 5:19.4 | 5.1 | E | Between August and December, machines answered more than a third of his favorites. | AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED | N |
+| 2.34 | 5:24.5 | 1.8 | E | One of those was personal. | Eine einzige Frage bleibt amber, er zeigt auf sie | N |
+| 2.35 | 5:26.3 | 2.9 | E | He had helped prove the first step himself. | Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an | N |
+| 2.36 | 5:29.2 | 2.8 | E | Then a machine proved the whole thing. | Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen | B |
+| 2.37 | 5:32.0 | 4.7 | E | That same day, he announced he would take down every "solved" mark. | OCTOBER 6, 2026: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg | N* |
+| 2.38 | 5:36.7 | 4.7 | E | Why would a man wipe the checkmarks off his own list? | Die Tafel hat nur noch Fragen, er steht davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2) | N MR |
 
 ## 3 · BACKWARDS: towel robot, cheap grades, decide what matters
 

@@ -53,44 +53,44 @@ H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf 
 1.39	S	Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb	N
 1.40	E	Bücherwand ohne Ende, eine Cyan-Linie liest Reihe um Reihe; du unten mit einem Buch	N
 1.41	E	Das letzte Buch geht auf: leere Doppelseite, die Linie sucht und findet nichts (letztes Bild vor Mid-Roll 1)	N MR
-2.01	E	Ein leeres Spielfeld aus Kacheln, ohne Titel, ohne Text (eigenes Motiv, kein Nachbau der ARC-Spiele)	N
-2.02	E	Eine Anleitung faltet sich auf: weiß	N
-2.03	E	Ein Finger drückt eine Taste, eine Form springt	N
-2.04	E	Zweite Taste, die Formen verhalten sich, eine gestrichelte Vermutung zeichnet sich ein	B
-2.05	E	MARCH 2026: die Cyan-Scheibe sitzt vor demselben Spielfeld, drückt alles gleichzeitig	N
-2.06	E	Anzeigetafel: YOU 100	N
-2.07	E	Darunter BEST MACHINE: ein halber Punkt, wörtlich ein halbierter Kreis	B
-2.08	S	Du lehnst dich im Stuhl zurück, Hände hinter dem Kopf, warmes Licht	N
-2.09	E	Ein Stempel druckt immer dasselbe Muster, die Zeile SOMETHING NEW bleibt mit OURS markiert	N
-2.10	E	Namenskarte FRANÇOIS CHOLLET · CREATOR OF THE ARC-AGI GAMES · OCTOBER 2026	N
+2.01	E	Die leere Doppelseite kippt zu Kacheln, Klötze steigen heraus und bauen ein Spiel	N
+2.02	E	Drehtafel im Spiel, du daneben: RULES, darunter nichts; sie dreht sich: INSTRUCTIONS, auch nichts	N
+2.03	E	Du drückst einen Knopf, Licht läuft durch die Fugen, drüben springt ein Klotz	N
+2.04	E	Zweiter Knopf, der Klotz hüpft; eine gepunktete Bahn zum gestrichelten Platz ist die Vermutung	B
+2.05	E	MARCH 2026: Das Spiel ist ein Modell auf dem Tisch, ein Forscher schiebt es der Cyan-Scheibe hin	N
+2.06	E	Anzeigetafel bei Nacht: YOU, hundert Lampen gehen an, 100	N
+2.07	E	BEST MACHINE: 0.5, wörtlich eine einzige halbe Lampe	B
+2.08	S	Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf	N
+2.09	E	Strand: Die Scheibe druckt Reihe um Reihe dieselben Zeichen in den Sand, du ziehst mit dem Stock die Grenze: OURS	N
+2.10	E	OCTOBER 2026: Die Linie läuft durch die Hauswand ins Zimmer des Forschers und wird das Netz der Interviewwand, er hebt eine Spielfigur	N
 2.11	C	Clip C4 bildfüllend, Quelle Snorkel AI	C
-2.12	S	Dunkles Schlafzimmer, eine ruhige Decke hebt und senkt sich	N
-2.13	E	Am Fenster ziehen dreißig Mondphasen vorbei	B
-2.14	E	NOVEMBER 2026: zwei Lichter, Amber und Cyan, treffen auf eine senkrechte Linie; THE RIEMANN HYPOTHESIS; LEVENT ALPÖGE + CLAUDE	N*
-2.15	S	1859: eine Feder schreibt; Primzahlen fallen wie Sterne in eine unregelmäßige Reihe	N
-2.16	S	Hinter der Feder reihen sich Schreibtische bis zum Horizont, jede Lampe geht aus	N
-2.17	S	Ein Scheck über $1,000,000 vergilbt an der Wand	N
-2.18	E	Ein leeres Blatt Papier wird weggezogen	N
-2.19	E	Dahinter fällt ein Lichtvorhang aus Codezeilen: 17,000,000 LINES	N
-2.20	E	Lesezeiger, eine Zeile pro Sekunde; der Kalender dahinter blättert mehr als sechs Monate	N
-2.21	E	Ein Prüfstrahl läuft in einem Zug durch den Vorhang, unten: CHECKED · WITHIN A DAY	N
-2.22	W	WOW Station 2: ein neuer Stern geht über einer schlafenden Stadt auf, alle Fenster dunkel, du winzig auf dem Dach	N*
-2.23	E	Das Kachelspiel taucht wieder auf, jetzt bewegt sich eine Form zielsicher	N
-2.24	E	DECEMBER: drei Balken steigen über die 80er-Linie	N
-2.25	E	Kreidelinie OURS, neun Monatsstriche, dann wischt eine Welle sie weg	N
-2.26	E	Auf dem Blatt zwei Haken nebeneinander: SMALL TALK · SOMETHING NEW	N
-2.27	W	Du vor dem Leitbild-Blatt, dein Schatten wird länger	N
-2.28	E	Namenskarte THOMAS BLOOM · KEEPS A LIST OF OPEN MATH QUESTIONS	N
-2.29	E	Eine andere Liste rollt aus, handschriftlich, voller Fragezeichen	N
-2.30	E	Die Fragezeichen leuchten einzeln wie Fenster	B
-2.31	E	Ein Fragezeichen kippt und bekommt einen Stempel	N
-2.32	E	SOLVED (Stempelabdruck groß)	B
-2.33	E	AUG → DEC: mehr als ein Drittel der Lieblingsfragen wird gestempelt, versetzt	N
-2.34	E	Eine Frage liegt für sich unter einer Leselampe	N
-2.35	E	Treppe mit einer Stufe in Amber: THE FIRST STEP	N
-2.36	E	Der Rest der Treppe baut sich in Cyan bis oben	B
-2.37	E	Eine Hand mit Radierer: SOLVED verschwindet, Zeile für Zeile, Krümel fallen	N*
-2.38	E	Die gereinigte Liste, ein letzter Radierkrümel rollt (letztes Bild vor Mid-Roll 2)	N MR
+2.12	S	Das Netz fällt von der Wand und ist die Decke über dir: du schläfst	N
+2.13	E	Im Fenster läuft der Mond durch einen Monat	B
+2.14	E	NOVEMBER 2026: Aus der Sichel wird ein Fragezeichen; Levent Alpöge und Claude biegen es zur Linie mit den Nullstellen: THE RIEMANN HYPOTHESIS	N*
+2.15	S	1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann nimmt die Feder bei Kerzenlicht	N
+2.16	S	Gelehrte hängen mit Laternen an der gestrichelten Linie und rutschen ab	N
+2.17	S	An ihrem Ende hängt der CLAY PRIZE, $1,000,000; die letzte Kletterin reicht hinauf und rutscht ab	N
+2.18	E	Der Scheck dreht sich an der Schnur: leere Rückseite, Codezeilen aus Licht leuchten auf und scheinen hindurch, das Papier fällt	N
+2.19	E	Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig mit Laterne davor	N
+2.20	E	Du liest eine Zeile pro Sekunde, ein Rad aus Tag und Nacht geht auf wie die Sonne, sein Kranz füllt sich: HALF A YEAR	N
+2.21	E	Zeilen schießen durch den Cyan-Ring und kommen mit Haken heraus: WITHIN A DAY; drei Fachleute mit Laternen bestätigen	N
+2.22	W	WOW Station 2: Der Punkt zündet als neuer Stern über der dunklen Stadt, du auf dem Dach; Rückfahrt bis zur Erdkrümmung	N*
+2.23	E	Die Kuppel ist der Knopf im Spiel; ein Cyan-Ring drückt ihn, der Klotz läuft zielsicher in seinen Platz	N
+2.24	E	DECEMBER 2026: Drei Türme wachsen über die Linie bei 80, auf jedem eine Scheibe	N
+2.25	E	Sie ist die Linie im Sand, die Welle hält davor; zehn Marken MARCH bis DECEMBER, dann nimmt eine große Welle Linie und OURS mit	N
+2.26	E	Darunter liegt deine Liste: SMALL TALK leuchtet auf, die Spielfigur hüpft in den Kasten A NEW GAME, Haken	N
+2.27	W	Leitbild: du vor dem Blatt, dein Schatten wird länger	N
+2.28	E	Auf der Rückseite steht schon ein anderer: Thomas Bloom, Namenskarte	N
+2.29	E	Seine Seite ist eine Schiefertafel, groß wie ein Haus, mit Leiter	N
+2.30	E	Jede Zeile endet in einem Fragezeichen, sie leuchten der Reihe nach auf	B
+2.31	E	Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken	N
+2.32	E	SOLVED in Kreide, bildfüllend	B
+2.33	E	AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED	N
+2.34	E	Eine einzige Frage bleibt amber, er zeigt auf sie	N
+2.35	E	Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an	N
+2.36	E	Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen	B
+2.37	E	OCTOBER 6, 2026: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg	N*
+2.38	E	Die Tafel hat nur noch Fragen, er steht davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2)	N MR
 3.01	S	Ein leerer Schreibtisch, die Lampe wird ausgeknipst	N
 3.02	S	Du legst den Stift weg, er rollt	N
 3.03	E	Ein verschlossener Umschlag mit der Aufschrift HIS REASON, er bleibt am Bildrand liegen	N
