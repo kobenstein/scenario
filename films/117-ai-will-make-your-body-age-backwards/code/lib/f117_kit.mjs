@@ -619,12 +619,12 @@ export function thymus(ctx, t, x, y, s, fill = 1) {
 
 // ======================================================================= SUITCASE · AGE TAGS OVER PEOPLE
 // suitcase(ctx, x, y, s, o): a small suitcase (x centre, y centre). o.col outline only (flat icon, in notes) or filled indigo with a gold
-//   handle · o.lift 0..1 it rises (arms up) · o.flat icon style
+//   handle · o.lift 0..1 it rises (arms up) · o.flat icon style · o.fill [lit, shade] body colours of the filled case (B3)
 export function suitcase(ctx, x, y, s, o = {}) {
   ctx.save(); ctx.translate(x, y - (o.lift ?? 0) * s * .6); ctx.globalAlpha *= o.a ?? 1;
   const w = s, h = s * .7;
   if (o.flat) { ctx.strokeStyle = o.col || P.cream; ctx.lineWidth = s * .07; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, s * .08); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-w * .16, -h / 2 - s * .16, w * .32, s * .18, s * .05); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-w * .22, -h / 2); ctx.lineTo(-w * .22, h / 2); ctx.moveTo(w * .22, -h / 2); ctx.lineTo(w * .22, h / 2); ctx.stroke(); }
-  else { ctx.fillStyle = lin(ctx, -w / 2, -h / 2, w / 2, h / 2, [[0, '#33409a'], [1, '#141c52']]); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, s * .08); ctx.fill(); ctx.strokeStyle = rgba('#8fa3e0', .5); ctx.lineWidth = 2; ctx.stroke();
+  else { const fc = o.fill || ['#33409a', '#141c52']; ctx.fillStyle = lin(ctx, -w / 2, -h / 2, w / 2, h / 2, [[0, fc[0]], [1, fc[1]]]); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, s * .08); ctx.fill(); ctx.strokeStyle = rgba('#8fa3e0', .5); ctx.lineWidth = 2; ctx.stroke();
     ctx.strokeStyle = GOLD.shade; ctx.lineWidth = s * .05; ctx.beginPath(); ctx.roundRect(-w * .16, -h / 2 - s * .16, w * .32, s * .18, s * .05); ctx.stroke(); ctx.fillStyle = rgba('#05081e', .4); ctx.fillRect(-w * .25, -h / 2, s * .05, h); ctx.fillRect(w * .2, -h / 2, s * .05, h); }
   ctx.restore();
 }

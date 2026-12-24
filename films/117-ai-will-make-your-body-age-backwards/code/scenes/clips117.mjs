@@ -15,9 +15,10 @@ const DIR = (process.env.F117CLIPS || '/tmp/claude-0/f117/clipframes/').replace(
 const nF = new Map();
 const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(DIR + id).filter((f) => /^f\d{5}\.jpg$/.test(f)).length; } catch {} nF.set(id, n); } return nF.get(id); };
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
-// AUDIO_ONLY: slots whose source picture is only a podcast still (C7 = BioCentury title card): never shown full frame; the chunk around
-// the slot draws its own voice plate (C7: scenes/c06.mjs, shot 2.34 runs through the slot), so clips117 neither draws nor counts it
-export const AUDIO_ONLY = new Set(['C7']);
+// AUDIO_ONLY: slots whose source picture is only a podcast still (C7, C6 = BioCentury title card): never shown full frame; the chunk around
+// the slot draws its own voice plate (C7: scenes/c06.mjs, shot 2.34 runs through the slot · C6: scenes/c13.mjs, shot 5.28 runs through the
+// slot), so clips117 neither draws nor counts it
+export const AUDIO_ONLY = new Set(['C7', 'C6']);
 const real = (Tm, id) => { const c = Tm.clip(id); return !AUDIO_ONLY.has(id) && !!c && !c.placeholder && count(id) > 0; };
 const frameAt = (Tm, id, t, c) => { if (!real(Tm, id)) return 0; const n = count(id); return Math.max(1, Math.min(n, Math.floor((t - c.start) * 30 + 1e-6) + 1)); };
 const cache = new Map();
@@ -93,7 +94,7 @@ export default async function clips117(Tm, R) {
     // C7: AUDIO_ONLY, drawn by c06 (voice plate inside shot 2.34, no clip shot, no cut)
     clipShot(Tm, R, 'C4', '3.26', { into: [800, 200, 500], scrim: 1.9 }),   // B2 c08 S26: 3.26 MICE, NOT PEOPLE: the lab window F1 (white studio footage: stronger scrim)
     clipShot(Tm, R, 'C3', '3.38', { into: [1050, 330, 400] }),    // B2 c09: C3 pulls back into the opened promise note (S38 folds it shut: NEVER NEEDED); lower third bottom LEFT, the footage's Nobel logo sits bottom RIGHT
-    clipShot(Tm, R, 'C6', '5.32', { into: [660, 280, 600] }),     // B3 c13: 5.32 the range: A REALISTIC RANGE
+    // C6: AUDIO_ONLY, drawn by c13 (voice plate inside shot 5.28; its voice line flattens into the time axis of 5.32, c14: a matched cut)
     clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400] }),    // B3 c15: 6.14 one envelope / ONE BODY
   ];
 }
