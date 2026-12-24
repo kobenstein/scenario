@@ -244,7 +244,7 @@ export default () => {
     },
     fast: (s) => [[s.r('H.21') - .15, s.w('clue') + .02], [s.r('H.22') - .2, s.r('H.22') + .5]],
     // the clue is a ruler: it shoots in across the water, somebody of twenty stands on it, behind it is morning
-    out: { k: 'fn', lead: .64, dur: .86, fn: (ctx, u, dA, dB, t, s) => { if (u >= 1) return dB(ctx); const n = { ...s, w: (p) => s.T.G(p, 1, s.b - 1), b: s.r('H.24') }; S.rulerIn(ctx, t, u, dA, (c) => ages23(c, t, n, 1), (c) => ages23(c, t, n, 2)); } },
+    out: { k: 'fn', lead: .64, dur: .86, fn: (ctx, u, dA, dB, t, s) => { if (u >= 1) return dB(ctx); const n = { ...s, w: (p) => s.T.G(p, 0, s.b - 1), b: s.r('H.24') }; S.rulerIn(ctx, t, u, dA, (c) => ages23(c, t, n, 1), (c) => ages23(c, t, n, 2)); } },
   });
 
   // the card of H.24: it turns on "opposite" and makes room for the crown on "told"
@@ -302,18 +302,20 @@ export default () => {
 
   // H.28 · "The end.", the book slams shut
   const OPEN = Math.PI * .99, slamDust = (ctx, t, s) => { const hit = s.w('end') + .72, [x, y, w, h] = S.CARD; S.dust(ctx, x, y, w - 60, h - 60, lin(hit, hit + .8, t), { n: 26, r: 118, spread: 170 }); };
+  // the table jumps under the slam and comes a little closer (k)
+  const jolt = (ctx, t, s, k) => { const d = t - s.w('end') - .72, j = d < 0 ? 0 : 5 * Math.exp(-7 * d); ctx.translate(960 + j * Math.sin(t * 83), 540 + j * Math.sin(t * 67)); ctx.scale(k, k); ctx.translate(-960, -540); };
   add('H.28', {
-    draw(ctx, t, s) { const hit = s.w('end') + .72, phi = OPEN * (1 - lin(hit - .66, hit, t) ** 1.4), k = 1 + .012 * lin(s.a + .26, hit, t), j = 5 * Math.exp(-7 * Math.max(0, t - hit)) * (t >= hit); ctx.save(); ctx.translate(960 + j * Math.sin(t * 83), 540 + j * Math.sin(t * 67)); ctx.scale(k, k); ctx.translate(-960, -540); S.table(ctx); if (t < hit) { S.lastPage(ctx, S.CARD[0], S.CARD[1]); S.swingCover(ctx, phi); } else S.face(ctx, 1); ctx.restore(); slamDust(ctx, t, s); },
+    draw(ctx, t, s) { const hit = s.w('end') + .72, phi = OPEN * (1 - lin(hit - .66, hit, t) ** 1.4); ctx.save(); jolt(ctx, t, s, 1 + .012 * lin(s.a + .26, hit, t)); S.table(ctx); if (t < hit) { S.lastPage(ctx, S.CARD[0], S.CARD[1]); S.swingCover(ctx, phi); } else S.face(ctx, 1); ctx.restore(); slamDust(ctx, t, s); },
     fast: (s) => [[s.w('end') + .3, s.w('end') + .8]],
     // the closed book turns its spine to us and lands on your back
-    out: { k: 'fn', lead: .28, dur: .82, fn: (ctx, u, dA, dB, t, s) => { const [bx, by, bk2, br] = S.loadAt(X29, walk29(t, s.r('H.29'))), e = soft(u), k = mix(1, bk2, e), x = mix(960, bx, e), y = mix(S.CARD[1], by, e) - 60 * Math.sin(Math.PI * u), v = s2(lin(.12, .62, u)), R = br * s2(lin(.3, 1, u)); if (u < .55) { S.table(ctx); ctx.save(); ctx.globalAlpha *= s2(u / .5); dB(ctx); ctx.restore(); } else dB(ctx); ctx.save(); ctx.translate(x, y); ctx.rotate(R); ctx.translate(-x, -y); const fh = S.CARD[3] * k * Math.cos(v * Math.PI / 2), sp = 300 * k * Math.sin(v * Math.PI / 2); if (fh > 2) { ctx.save(); ctx.translate(x, y - sp / 2); ctx.scale(1, Math.max(.004, Math.cos(v * Math.PI / 2))); S.face(ctx, 1, { s: k, x: 0, y: 0 }); ctx.restore(); } if (sp > 2) S.slab(ctx, x, y + fh / 2, k, 0, sp / 300 / k); ctx.restore(); slamDust(ctx, t, s); } },
+    out: { k: 'fn', lead: .28, dur: .82, fn: (ctx, u, dA, dB, t, s) => { const [bx, by, bk2, br] = S.loadAt(X29, walk29(t, s.r('H.29'))), q = u / .85, e = soft(Math.min(1, q)), k = mix(1, bk2, e), x = mix(960, bx, e), y = mix(S.CARD[1], by, e) - 60 * Math.sin(Math.PI * Math.min(1, q)), v = s2(lin(.12, .62, u)), R = br * s2(lin(.3, .85, u)); if (u < .55) { ctx.save(); jolt(ctx, t, s, 1.012); S.table(ctx); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u / .5); dB(ctx); ctx.restore(); } else dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.86, 1, u)); if (u < .55) jolt(ctx, t, s, mix(1.012, 1, s2(u / .5))); ctx.translate(x, y); ctx.rotate(R); ctx.translate(-x, -y); const fh = S.CARD[3] * k * Math.cos(v * Math.PI / 2), sp = 300 * k * Math.sin(v * Math.PI / 2); if (fh > 2) { ctx.save(); ctx.translate(x, y - sp / 2); ctx.scale(1, Math.max(.004, Math.cos(v * Math.PI / 2))); S.face(ctx, 1, { s: k, x: 0, y: 0 }); ctx.restore(); } if (sp > 2) S.slab(ctx, x, y + fh / 2, k, 0, sp / 300 / k); ctx.restore(); slamDust(ctx, t, s); } },
   });
 
   // H.29 · the closed story on your back, uphill · H.30 · it slides off and crashes across the path like a barrier
   const walk29 = (t, a) => { const v = (t - a) * .92; return v + .045 * Math.sin(4 * Math.PI * v); }, X29 = 930, along = (a, b, e) => a.map((v, i) => mix(v, b[i], e)), LIES = [960, 798, .98, .022], OFF = .24, ring2 = (d) => (d > 0 ? 1.6 * (1 - Math.exp(-14 * d)) * Math.exp(-2.6 * d) + .5 * (1 - Math.exp(-4 * d)) : 0);
   add('H.29', {
-    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + .54 || t > off, load: s2(lin(s.a + .22, s.a + .54, t)) * (1 - s2(lin(off, off + .28, t))) }); },
-    out: { k: 'fn', lead: OFF, dur: OFF + .64, fn: (ctx, u, dA, dB, t, s) => { const from = S.loadAt(X29, walk29(s.b - OFF, s.a)), near = [900, 560, 3.3, -.16], M = .52; u < M ? dA(ctx) : dB(ctx); S.slab(ctx, ...(u < M ? along(from, near, c3i(u / M)) : along(near, LIES, s2((u - M) / (1 - M)) ** 1.4))); fade(ctx, 1 - s2(u / .14), (c) => S.carrying(c, t, X29, walk29(t, s.a), { slip: s2(lin(s.b - OFF, s.b - OFF + .3, t)), bare: 1, cast: 0 })); } },
+    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + .418 || t > off, load: s2(lin(s.a + .22, s.a + .54, t)) * (1 - s2(lin(off, off + .28, t))) }); },
+    out: { k: 'fn', lead: OFF, dur: OFF + .64, fn: (ctx, u, dA, dB, t, s) => { const from = S.loadAt(X29, walk29(s.b - OFF, s.a)), near = [950, 543, 4.05, -.06], M = .50; u < M ? dA(ctx) : dB(ctx); S.slab(ctx, ...(u < M ? along(from, near, s2(u / M)) : along(near, LIES, ((u - M) / (1 - M)) ** 1.7))); fade(ctx, 1 - s2(u / .14), (c) => S.carrying(c, t, X29, walk29(t, s.a), { slip: s2(lin(s.b - OFF, s.b - OFF + .3, t)), bare: 1, cast: 0 })); } },
   });
 
   // evening falls on the path (u 0 … 1): the sun shrinks to the spark of an idea, the closed story becomes the desk you sit down at
@@ -333,7 +335,7 @@ export default () => {
   add('H.31', {
     draw(ctx, t, s) {
       const a = s.a + .33, able = s.w('able'), feed = FED(s), g = s2(lin(a, a + .45, t)), up = at(t, able - .1, .5, s2) * (1 - s2(lin(s.b - .5, s.b - .1, t))), cam = cam31(t, s), away = lin(s.b - .55, s.b, t), draw = glide(t, [[s.w('thought') - .04, .0003], [s.w('something'), .30], [s.w('work'), .66], [s.w('machine') + .03, 1]]);
-      S.deskRoom(ctx, t, { cam, glow: (.2 + .8 * draw) * (1 - away), cut: 1.3 * lin(feed, s.b - 1.2, t) * (s.b - 1.2 - feed) / .15, dim: .34 * (1 - s2(draw * 1.6)) + .5 * s2(lin(s.b - .55, s.b + .35, t)),
+      S.deskRoom(ctx, t, { cam, glow: (.2 + .8 * draw) * (1 - away), cut: 14 * lin(feed, s.b - 1.2, t), dim: .34 * (1 - s2(draw * 1.6)) + .5 * s2(lin(s.b - .55, s.b + .35, t)),
         you: (c) => fade(c, lin(a - .14, a - .09, t), (k) => S.doer(k, ...S.SEAT, { sit: 1, nod: -.7 * g + .9 * s2(away), lean: .5 * up, to: [[mix(mix(516, 640, g), 742, up), mix(mix(864, 796, g), 640, up)], [mix(538, 690, g), mix(864, 800, g)]], t, l: .3, r: 1 })) });
       layer(ctx, cam, 1, (c) => { if (away <= 0) S.notes(c, t, [...S.PHONE_AT, .92], { sq: .05, typed: 0, glow: 0 }); S.sorter(c, ...S.M31, { run: turned(t, s), full: (k) => lin(feed + .78 + .1 * k, s.b - .45 + .1 * k, t), fall: lin(s.b - .5, s.b - .05, t), line: { draw, flow: away, from: S.FROM_HEAD, to: S.TO_PHONE, tip: 1 - .5 * lin(feed, feed + .4, t) } }); S.feeding(c, t, feed, s.b - 1.2); });
     },
