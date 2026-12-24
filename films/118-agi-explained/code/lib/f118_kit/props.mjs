@@ -1,9 +1,21 @@
 // f118 kit · things: paper, ink, box, THE CHECKMARK, chat bubble, tag, stamp, stopwatch, wall clock, phone, pen, key, mug, name card
-import { P, W, H, clamp, prng, rgba, lerp, seg, E, go, spring, shake, sway, breath, flick, polar, mixc, grad, gradR, pat, patBand, LV, poly, blob, circ, ell, rrect, join, xf, curve, form, fill, clipTo, solid, crescent, speck, speckR, wire, line, glow, halo, plate, type, textW, rise, source } from './core.mjs';
+import { P, W, H, clamp, prng, rgba, lerp, seg, E, go, spring, shake, sway, breath, flick, polar, mixc, grad, gradR, grainIn, pat, LV, poly, blob, circ, ell, rrect, join, xf, curve, form, fill, clipTo, solid, crescent, speck, speckR, wire, line, glow, halo, plate, type, textW, rise, source } from './core.mjs';
 import { canvas } from '../../../../../bausatz/base.mjs';
 
 // ---------- shadow a flat thing throws: soft, stippled, warm on wood, blue at night ----------
-export function drop(ctx, shape, dx, dy, col = '#05071d', a = .5, n = 5) { const g0 = ctx.globalAlpha; ctx.save(); ctx.fillStyle = col; for (let i = n; i >= 1; i--) { const k = i / n; ctx.beginPath(); shape(ctx, dx * k, dy * k); ctx.globalAlpha = g0 * a * .24; ctx.fill(); } ctx.globalAlpha = g0 * a; for (let i = 1; i <= n; i++) { ctx.beginPath(); shape(ctx, dx * i / n, dy * i / n); shape(ctx, dx * (i - 1) / n, dy * (i - 1) / n); ctx.fillStyle = patBand(col, i, n, .75, .5); ctx.fill('evenodd'); } ctx.restore(); }
+export function drop(ctx, shape, dx, dy, col = '#05071d', a = .5, n = 6) {
+  ctx.save();
+  const alpha = ctx.globalAlpha;
+  const depth = (step) => a * (1 - (0.45 * step) / n); // how dark it is after `step` of n shifted copies
+  for (let step = n; step >= 0; step--) { // from its far end to the thing itself: every copy is denser and lies on the ones before
+    ctx.beginPath();
+    shape(ctx, (dx * step) / n, (dy * step) / n);
+    ctx.globalAlpha = alpha * (step === n ? depth(n) : 1 - (1 - depth(step)) / (1 - depth(step + 1)));
+    ctx.fillStyle = step ? grainIn(ctx, col, (1 - (step - 0.3) / n) ** 0.8 * LV) : col;
+    ctx.fill();
+  }
+  ctx.restore();
+}
 
 // ---------- paper ----------
 let FIB = null;

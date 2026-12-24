@@ -1,5 +1,5 @@
 // f118 kit · hands from close by: real forms with palm, fingers, thumb, nails, creases and a sleeve. Every pose has joints, so fingers can move.
-import { unloop, patBand, plate, P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
+import { unloop, pat, LV, plate, P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
 
 export const SKIN = {
   you: { fill: '#e7a25a', lit: '#ffdfae', shade: '#a75a30', dark: '#6a3324', line: '#8a4628', nail: '#f8cf98', nailLit: '#fff0cf', rim: '#fff1c4' },
@@ -46,7 +46,7 @@ export function sleeve(ctx, x, y, a, w0, w1, len, o = {}) {
   const lo = [], up = []; for (let i = 1; i <= 6; i++) { const u = i / 6, b = Math.sin(i * 2.3 + (o.p ?? 0)) * w0 * .05; lo.push([len * u, W(u) + b + sw, i === 6 ? 0 : 1]); up.unshift([len * u, -W(u) + Math.sin(i * 1.9 + 1 + (o.p ?? 0)) * w0 * .05 + sw, i === 6 ? 0 : 1]); }
   const c = curve(M([...q, ...lo, ...up].map((p) => [p[0], p[1]])).map((p, i) => { const s = [...q, ...lo, ...up][i]; return [p[0], p[1], s[2], s[3]]; }), .9, 8), S = (p) => M(p);
   // shadow of the cuff on the hand (o.on): soft, stippled, one pass per band (many weak layers on top of each other would leave coloured steps)
-  if (o.on) clipTo(ctx, o.on, () => { const sh = poly(c), n = 9, ux = -Math.cos(a) * w0 * .44, uy = -Math.sin(a) * w0 * .44, g0 = ctx.globalAlpha, dk = o.onCol || SKIN.you.dark; for (let i = 1; i <= n; i++) { const p = i > 1 ? (i - 1) / n : -.25, k = 1 - (i - .5) / n; ctx.beginPath(); sh(ctx, ux * i / n, uy * i / n); sh(ctx, ux * p, uy * p); ctx.globalAlpha = g0 * .46 * k ** 1.3; ctx.fillStyle = dk; ctx.fill('evenodd'); ctx.globalAlpha = g0 * .7; ctx.fillStyle = patBand(dk, i, n, .55, .3); ctx.fill('evenodd'); } });
+  if (o.on) clipTo(ctx, o.on, () => { const sh = poly(c), n = 9, ux = -Math.cos(a) * w0 * .44, uy = -Math.sin(a) * w0 * .44, g0 = ctx.globalAlpha, dk = o.onCol || SKIN.you.dark; for (let i = 1; i <= n; i++) { const p = i > 1 ? (i - 1) / n : -.25, k = 1 - (i - .5) / n; ctx.beginPath(); sh(ctx, ux * i / n, uy * i / n); sh(ctx, ux * p, uy * p); ctx.globalAlpha = g0 * .46 * k ** 1.3; ctx.fillStyle = dk; ctx.fill('evenodd'); ctx.globalAlpha = g0 * .7; ctx.fillStyle = pat(dk, k * .6 * LV); ctx.fill('evenodd'); } });
   if (o.only === 'cast') return null;
   return form(ctx, c, { fill: m.fill, light: L, lit: m.lit, litW: w0 * .55, litA: .85, shade: m.shade, shadeW: w0 * .85, line: m.line, lineW: Math.max(1.5, w0 * .035), lineA: .7, rim: o.rim === null ? null : o.rim || m.rim, rimW: Math.max(1.4, w0 * .035), rimA: o.rimA ?? .8, inside: () => {
     // folds: soft valleys that start at one side and die out in the cloth

@@ -2,7 +2,7 @@
 // Every cell is a working example: copy the call. (0, 0) = top left of the cell, 480 × 380; full-frame places are scaled down (their grain gets finer than in the film).
 import fs from 'node:fs';
 import path from 'node:path';
-import { createCanvas } from '@napi-rs/canvas';
+import { createCanvas } from '../../../../bausatz/base.mjs';
 import * as K from '../lib/f118_kit.mjs';
 const { P, E } = K, out = process.argv[2] || '/tmp/f118/kitsheet.jpg', T = +(process.argv[3] ?? 2.4), only = process.argv[4], CW = 480, CH = 380, LH = 34, COLS = 8;
 const full = (fn) => (c) => { c.save(); c.translate(-98, 0); c.scale(.352, .352); fn(c); c.restore(); };   // a 1920 × 1080 picture in a cell
