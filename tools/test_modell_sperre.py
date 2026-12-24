@@ -133,6 +133,14 @@ class Sperre(unittest.TestCase):
         git('init', '-q'); git('add', 'films'); git('commit', '-qm', 'Film\n\nClaude-Session: https://claude.ai/code/session_ANDERE'); meldung = self.lauf('--anfang', endet=2, sagt='session_ANDERE: code/scenes/a.mjs')
         self.assertNotIn('Neu schreiben (', meldung); self.assertFalse((self.film / 'modell-nachweis.json').exists())
 
+    def test_gemeinsamer_bausatz_hat_einen_nachweis_fuer_alle_filme(self):
+        self.datei('../../bausatz/index.mjs', "export * from './figur.mjs';\n"); self.datei('../../bausatz/figur.mjs', code(5, 'figur')); self.datei('code/scenes/a.mjs', code(1))
+        self.datei('code/film.mjs', "import { figur } from '../../../bausatz/index.mjs';\nexport const build = () => import('./scenes/a.mjs');\n"); bausatz = ('--film', 'bausatz', '--einstieg', 'index.mjs', '--anfang')
+        self.p.agent('Szene bauen', code(1), effort=STUFE); film_thread = self.p; self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs')
+        self.p = Protokoll(); self.p.misst(STUFE); self.p.agent('Bausatz schreiben', code(5, 'figur'), effort=STUFE); self.lauf(*bausatz, sagt='FREI: 2 Datei(en)')
+        self.p = film_thread; self.lauf('--anfang', sagt='FREI: 4 Datei(en)')
+        self.datei('../../bausatz/figur.mjs', code(5, 'figur') + code(6, 'hand')); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs (50%)')
+
     def test_ohne_sitzung_und_ohne_nachweis(self): self.datei('code/scenes/a.mjs', code(1)); self.lauf(sitzung=None, endet=3, sagt='keine Claude-Sitzung')
 
     def test_modellwechsel_nur_in_einer_datei(self):
