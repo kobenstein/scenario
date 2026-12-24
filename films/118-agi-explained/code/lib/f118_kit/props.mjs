@@ -72,14 +72,16 @@ export function bubble(ctx, x, y, w, h, o = {}) {
 }
 export function dots(ctx, x, y, r, t, col = P.cream, a = 1) { for (let i = 0; i < 3; i++) { const k = Math.max(0, Math.sin(t * 5.2 - i * .8)); ctx.save(); ctx.globalAlpha *= a * (.45 + .55 * k); fill(ctx, circ(x + (i - 1) * r * 3, y - k * r * 1.1, r), col); ctx.restore(); } }
 
-// ---------- paper tag on a string: (x, y) = the hole, hangs down and swings. o: { a (angle), s, col, string: [x, y] anchor, back } ----------
+// ---------- paper tag on a string: (x, y) = the hole, hangs down and swings. o: { a (angle), s, col, string: [x, y] anchor }
+// flat: the same tag lying on something or held by a finger: (x, y) = its middle, the cut string curls from the hole (loose: 0…1 how far it has settled); side: hole on the left ----------
 export function tag(ctx, x, y, label, o = {}) {
   const s = o.s ?? 1, sz = 54 * s, w = textW(label, { size: sz, font: 'sans', weight: 700, track: .06 }) + 92 * s, h = 104 * s, a = o.a ?? 0; if (o.string) { const [ax, ay] = o.string; line(ctx, [[ax, ay], [x, y]], o.cord || '#cdb58a', 3.4 * s, { a: .95 }); line(ctx, [[ax, ay], [x, y]], '#fff4d2', 1.1 * s, { a: .5 }); }
   ctx.save(); ctx.translate(x, y); ctx.rotate(a); if (o.flat) ctx.translate(-w / 2, -h / 2); else ctx.translate(o.side ? -34 * s : -w / 2, o.side ? -h / 2 : -20 * s);
-  const c = 26 * s, sh = o.flat ? rrect(0, 0, w, h, 12 * s) : o.side ? poly([[c, 0], [w, 0], [w, h], [c, h], [0, h - c], [0, c]]) : poly([[c, 0], [w - c, 0], [w, c], [w, h], [0, h], [0, c]]); if (o.shadow !== false) drop(ctx, sh, 5 * s, 9 * s, o.shadow || '#04061a', .5, 4);
+  const c = 26 * s, sh = o.side ? poly([[c, 0], [w, 0], [w, h], [c, h], [0, h - c], [0, c]]) : poly([[c, 0], [w - c, 0], [w, c], [w, h], [0, h], [0, c]]); if (o.shadow !== false) drop(ctx, sh, 5 * s, 9 * s, o.shadow || '#04061a', .5, 4);
   const cl = o.col || ['#fffbe2', '#f7e8bd', '#d3b57c']; solid(ctx, sh, { fill: cl[1], light: [-.5, -.8], lit: cl[0], litW: 26 * s, shade: cl[2], shadeW: 34 * s, inside: () => fill(ctx, sh, fibre()) });
-  if (!o.flat) { const hx = o.side ? 34 * s : w / 2, hy = o.side ? h / 2 : 20 * s; fill(ctx, circ(hx, hy, 10 * s), '#b98a4a'); fill(ctx, circ(hx, hy, 6 * s), o.hole || '#0b1036'); }
-  type(ctx, label, (o.side ? w / 2 + 14 * s : w / 2), h * (o.flat || o.side ? .5 : .6) + sz * .36, { size: sz, font: 'sans', weight: 700, col: o.ink || P.ink, align: 'center', track: .06 }); ctx.restore(); return { w, h };
+  const hx = o.side ? 34 * s : w / 2, hy = o.side ? h / 2 : 20 * s; fill(ctx, circ(hx, hy, 10 * s), '#b98a4a'); fill(ctx, circ(hx, hy, 6 * s), o.hole || '#0b1036');
+  if (o.flat && o.loose !== false) { const u = o.loose ?? 1, pt = [], dr = 1 - u; for (let i = 0; i <= 16; i++) { const v = i / 16; pt.push([hx + (6 + 62 * v + 10 * Math.sin(v * 5.2)) * s * (1 - .35 * dr), hy - (Math.sin(v * 3.3) * 40 + 30 * dr * v) * s - 2 * s]); } line(ctx, pt.map((p) => [p[0] + 3 * s, p[1] + 5 * s]), o.shadow || '#04061a', 3.6 * s, { a: .35 }); line(ctx, pt, o.cord || '#cdb58a', 3.6 * s, { a: .98 }); line(ctx, pt, '#fff4d2', 1.2 * s, { a: .5 }); }
+  type(ctx, label, (o.side ? w / 2 + 14 * s : w / 2), h * (o.side ? .5 : .6) + sz * .36, { size: sz, font: 'sans', weight: 700, col: o.ink || P.ink, align: 'center', track: .06 }); ctx.restore(); return { w, h };
 }
 
 // ---------- stamp: tool seen from the side, foot at (x, y); u 0…1: comes down, presses (.4 – .55), lifts; or o.lift 0…1 = height by hand (in a fist: hand 'grip', item: (c, k) => stamp(c, ...k.P(0, 172), 1.1 * k.s, 0, { lift: 0 })). stampMark: what it leaves ----------

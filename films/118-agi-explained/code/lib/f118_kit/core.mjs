@@ -9,7 +9,7 @@ export const P = {
   core: '#fefde2', core1: '#fef4bf', gold: '#fbdc7c', gold1: '#f5bf52', gold2: '#e39a35', umber: '#9e6a34', umber1: '#5d3a2a', umber2: '#33223a',
   halo: '#ead295', halo1: '#dec688', shadow: '#9e7d54', shadow1: '#a28f7b',
   coat: '#f2b632', coatLit: '#ffd766', coatDim: '#c9812a', coatDark: '#8c5224',
-  skin: '#e9a559', skinLit: '#ffd9a0', skinDim: '#b86a35', skinDark: '#6e3a28',
+  skin: '#e7a25a', skinLit: '#ffdfae', skinDim: '#a75a30', skinDark: '#6a3324',   // the same as SKIN.you in hands.mjs: "you" have one skin
   cream: '#fefcde', paper: '#fbf0cf', paper1: '#eddcae', paper2: '#cdb487', ink: '#141a45', ink1: '#1f2a63',
   cyan: '#8fe6ff', cyanW: '#d8f7ff', cyanM: '#3db4dc', cyanD: '#0a6f8c', cyanN: '#0b3357', mute: '#a49fc4', dusk: '#3b2f6e',
 };
@@ -101,12 +101,14 @@ export function spine(J, R, n = 9, k = 1) {
       const e = u * u * (3 - 2 * u); S.push([h(p0[0], p1[0], p2[0], p3[0]), h(p0[1], p1[1], p2[1], p3[1]), R[i] + (R[i + 1] - R[i]) * e]); } }
   return S;
 }
+// cuts loops out of an offset line: where it crosses itself the part in between goes, the crossing becomes the corner (the crease of a bent thumb)
+export const unloop = (A) => { for (let i = 0; i < A.length - 3; i++) for (let j = A.length - 2; j > i + 1; j--) { const a = A[i], b = A[i + 1], c = A[j], d = A[j + 1], x1 = b[0] - a[0], y1 = b[1] - a[1], x2 = d[0] - c[0], y2 = d[1] - c[1], q = x1 * y2 - y1 * x2; if (Math.abs(q) < 1e-9) continue; const u = ((c[0] - a[0]) * y2 - (c[1] - a[1]) * x2) / q, v = ((c[0] - a[0]) * y1 - (c[1] - a[1]) * x1) / q; if (u >= 0 && u <= 1 && v >= 0 && v <= 1) { A.splice(i + 1, j - i, [a[0] + x1 * u, a[1] + y1 * u, a.length > 2 ? lerp(a[2], b[2], u) : undefined]); break; } } return A; };
 // limb: a tapered, bent, solid form (finger, arm, leg, sleeve) around a joint chain. capA / capB: 1 = round end, 0 = flat cut, .5 = flatter
 export function limb(J, R, { n = 9, k = 1, capA = 1, capB = 1 } = {}) {
   const S = spine(J, R, n, k), L = [], Q = [], m = S.length, nrm = (i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(m - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; };
   S.forEach((p, i) => { const [nx, ny] = nrm(i); L.push([p[0] + nx * p[2], p[1] + ny * p[2]]); Q.push([p[0] - nx * p[2], p[1] - ny * p[2]]); });
   const cap = (i, dir, sq) => { const [nx, ny] = nrm(i), p = S[i], o = [], K = 7; for (let j = 1; j < K; j++) { const a = Math.PI * j / K, c = Math.cos(a), s = Math.sin(a) * sq; o.push([p[0] + (nx * c * dir + ny * s * dir) * p[2], p[1] + (ny * c * dir - nx * s * dir) * p[2]]); } return o; };
-  const pts = [...L, ...cap(m - 1, 1, capB), ...Q.reverse(), ...cap(0, -1, capA)]; const f = poly(pts); f.spine = S; return f;
+  unloop(L); unloop(Q); const pts = [...L, ...cap(m - 1, 1, capB), ...Q.reverse(), ...cap(0, -1, capA)]; const f = poly(pts); f.spine = S; return f;
 }
 export const xf = (pts, { x = 0, y = 0, s = 1, r = 0, flip = 1 } = {}) => { const c = Math.cos(r), n = Math.sin(r); return pts.map(([a, b, k]) => { a *= s * flip; b *= s; return k ? [x + a * c - b * n, y + a * n + b * c, k] : [x + a * c - b * n, y + a * n + b * c]; }); };
 

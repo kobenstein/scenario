@@ -1,33 +1,37 @@
 // f118 kit · hands from close by: real forms with palm, fingers, thumb, nails, creases and a sleeve. Every pose has joints, so fingers can move.
-import { P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
+import { unloop, plate, P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
 
 export const SKIN = {
   you: { fill: '#e7a25a', lit: '#ffdfae', shade: '#a75a30', dark: '#6a3324', line: '#8a4628', nail: '#f8cf98', nailLit: '#fff0cf', rim: '#fff1c4' },
   night: { fill: '#34448c', lit: '#7f98e4', shade: '#141c52', dark: '#0a0f34', line: '#10174a', nail: '#5468b8', nailLit: '#9fb4f2', rim: '#b9ccff' },
   dusk: { fill: '#7a6690', lit: '#c3aed0', shade: '#3a2c5c', dark: '#221a40', line: '#2e2350', nail: '#a593b8', nailLit: '#e0d2e6', rim: '#ffe3b0' },
 };
-// skin in the dark: only the edge that sees the light is warm (phone at night)
-SKIN.low = { fill: '#8c5034', lit: '#f3b56c', shade: '#3a2034', dark: '#1d1230', line: '#3f2230', nail: '#b8744a', nailLit: '#ffd89a', rim: '#ffe6ac' };
+// night, dusk = other people, never you.
+// RULE: "you" have ONE skin in the whole film: SKIN.you. In the dark only the shadow changes (wider, blue): SKIN.low has the same fill, light and nails. How dark it is comes from the light
+// round it: dusk(ctx, x, y, …) in world.mjs multiplies everything outside the lit circle with blue, so what lies in the light keeps its colour. Never another skin colour for "you".
+SKIN.low = { ...SKIN.you, shade: '#54406f', dark: '#2a2458', line: '#6a4058', rim: '#fff3cf' };
+const SKINS = new Map([[0, SKIN.you], [6, SKIN.low]]);
+export const skinIn = (dark) => { const k = Math.round(clamp(dark) * 6); let m = SKINS.get(k); if (!m) { m = Object.fromEntries(Object.keys(SKIN.you).map((q) => [q, mixc(SKIN.you[q], SKIN.low[q], k / 6)])); SKINS.set(k, m); } return m; };   // your skin while the light goes down: 0 lamp on … 1 dark; same colour, bluer shadow
 export const SLEEVE = {
   coat: { fill: '#f1ab2c', lit: '#ffd566', shade: '#a9651f', dark: '#76401f', line: '#8f531c', rim: '#fff0b8' },
   night: { fill: '#1c2862', lit: '#4460b4', shade: '#0a0f34', dark: '#070a28', line: '#0a1038', rim: '#8fa9ee' },
   scrubs: { fill: '#2f5c8f', lit: '#7db2dd', shade: '#153054', dark: '#0e2040', line: '#15305a', rim: '#bfe0fa' },
-  low: { fill: '#a8691f', lit: '#ffc752', shade: '#4a2a2a', dark: '#2a1a30', line: '#5a3322', rim: '#ffe9ac' },
+  low: { fill: '#ffb71f', lit: '#ffe27a', shade: '#7a4a58', dark: '#3a2850', line: '#8a5236', rim: '#fff4c4' },   // the same coat by the light of a screen: blue shadow, a little more colour, because dusk() takes some
   white: { fill: '#c3cce6', lit: '#f4f6ff', shade: '#6c7ab0', dark: '#46538a', line: '#5a689e', rim: '#ffffff' },
 };
 const nrm = (S) => S.map((p, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; });
 // one finger or thumb around its joints J with radii R; it grows out of the palm without an outline at its base.
 // o: { m, light, from, to (share of the length where the modelling fades in), nail: null | { turn −1…1, len }, crease: [joint index, …], cast: shape the finger throws its shadow on, castD, k, rim, w }
 export function digit(ctx, J, R, o = {}) {
-  const m = o.m || SKIN.you, S = spine(J, R, 9, o.k ?? .9), N = nrm(S), n = S.length, L = o.light || [-.5, -.85], from = o.from ?? .04, to = o.to ?? .42, wt = (i) => { if (o.full) return 1; const u = clamp((i / (n - 1) - from) / (to - from)); return u * u * (3 - 2 * u); }, r1 = S[n - 1][2], A = [], B = [];
+  const m = o.m || SKIN.you, NB = R[0] > 60 ? 16 : 9, S = spine(J, R, NB, o.k ?? .9), N = nrm(S), n = S.length, L = o.light || [-.5, -.85], from = o.from ?? .04, to = o.to ?? .42, wt = (i) => { if (o.full) return 1; const u = clamp((i / (n - 1) - from) / (to - from)); return u * u * (3 - 2 * u); }, r1 = S[n - 1][2], A = [], B = [];
   S.forEach((p, i) => { A.push([p[0] + N[i][0] * p[2], p[1] + N[i][1] * p[2], wt(i)]); B.push([p[0] - N[i][0] * p[2], p[1] - N[i][1] * p[2], wt(i)]); });
-  const e = S[n - 1], ne = N[n - 1], cap = [], K = 11, sq = o.tip ?? 1.06; for (let j = 1; j < K; j++) { const a = Math.PI * j / K, c = Math.cos(a), s = Math.sin(a) * sq; cap.push([e[0] + (ne[0] * c + ne[1] * s) * r1, e[1] + (ne[1] * c - ne[0] * s) * r1, 1]); }
+  const e = S[n - 1], ne = N[n - 1], cap = [], K = Math.max(11, Math.min(40, Math.round(r1 * .8))), sq = o.tip ?? 1.06; for (let j = 1; j < K; j++) { const a = Math.PI * j / K, c = Math.cos(a), s = Math.sin(a) * sq; cap.push([e[0] + (ne[0] * c + ne[1] * s) * r1, e[1] + (ne[1] * c - ne[0] * s) * r1, 1]); }
   const b0 = S[0], nb = N[0], base = [], bq = o.full ? 1 : .55; for (let j = 1; j < 8; j++) { const a = Math.PI * j / 8, c = Math.cos(a), s = Math.sin(a) * bq; base.push([b0[0] - (nb[0] * c + nb[1] * s) * b0[2], b0[1] - (nb[1] * c - nb[0] * s) * b0[2], wt(0)]); }
-  const pts = [...A, ...cap, ...B.reverse(), ...base];
+  unloop(A); unloop(B); const pts = [...A, ...cap, ...B.reverse(), ...base];
   if (o.cast) { const d = o.castD ?? r1 * .5, [dx, dy] = lightDir(L, e[0], e[1]), cs = poly(pts.filter((p) => p[2] > .55)); clipTo(ctx, o.cast, () => { for (const q of [1.3, .9, .5]) { ctx.save(); ctx.globalAlpha *= .2; fill(ctx, (c) => cs(c, -dx * d * q, -dy * d * q), m.dark); ctx.restore(); } }); }
   let fl = m.fill; if (o.melt) { const q = S[Math.round((n - 1) * (o.melt === true ? to * .85 : o.melt))]; fl = grad(ctx, b0[0], b0[1], q[0], q[1], [0, rgba(m.fill, 0)], [.35, rgba(m.fill, 0)], [1, rgba(m.fill, 1)]); }   // melt: the base dissolves into the palm below
   const sh = form(ctx, pts, { fill: fl, light: L, lit: m.lit, litW: r1 * (o.litW ?? .95), litA: o.litA ?? .85, shade: m.shade, shadeW: r1 * (o.shadeW ?? 1.25), shadeA: o.shadeA ?? .95, line: m.line, lineW: Math.max(1.4, r1 * .11), lineA: .75, rim: o.rim === null ? null : o.rim || m.rim, rimW: Math.max(1.2, r1 * .13), rimA: o.rimA ?? .85, inside: () => {
-    for (const c of o.crease || []) { const i = Math.min(n - 2, Math.round(c * 9)), p = S[i], q = N[i], tx = q[1], ty = -q[0]; for (const [d, w, a] of [[-.16, .62, .5], [.14, .5, .34]]) { const pt = []; for (let j = -4; j <= 4; j++) { const v = j / 4; pt.push([p[0] + q[0] * v * w * p[2] + tx * (d + .14 * v * v) * p[2], p[1] + q[1] * v * w * p[2] + ty * (d + .14 * v * v) * p[2]]); } line(ctx, pt, m.line, Math.max(1, p[2] * .075), { a: a * (o.creaseA ?? 1) }); } }
+    for (const c of o.crease || []) { const i = Math.min(n - 2, Math.round(c * NB)), p = S[i], q = N[i], tx = q[1], ty = -q[0]; for (const [d, w, a] of [[-.16, .62, .5], [.14, .5, .34]]) { const pt = []; for (let j = -4; j <= 4; j++) { const v = j / 4; pt.push([p[0] + q[0] * v * w * p[2] + tx * (d + .14 * v * v) * p[2], p[1] + q[1] * v * w * p[2] + ty * (d + .14 * v * v) * p[2]]); } line(ctx, pt, m.line, Math.max(1, p[2] * .075), { a: a * (o.creaseA ?? 1) }); } }
     if (o.nail) { const tn = o.nail.turn ?? 0, ln = (o.nail.len ?? 1.5) * r1, fx = ne[1], fy = -ne[0], ox = e[0] + ne[0] * tn * r1 * .52, oy = e[1] + ne[1] * tn * r1 * .52, hw = r1 * .66 * (1 - Math.abs(tn) * .42), P2 = (a, b) => [ox + fx * a + ne[0] * b, oy + fy * a + ne[1] * b], f1 = r1 * (o.nail.over ?? .78), nl = blob([P2(f1, 0), P2(f1 * .8, hw * .72), P2(f1 * .2, hw), P2(f1 - ln * .72, hw * .9), P2(f1 - ln, hw * .34), P2(f1 - ln, -hw * .34), P2(f1 - ln * .72, -hw * .9), P2(f1 * .2, -hw), P2(f1 * .8, -hw * .72)], .95);
       wire(ctx, nl, m.line, Math.max(1, r1 * .1), .45); solid(ctx, nl, { fill: m.nail, light: L, lit: m.nailLit, litW: hw * .9, litA: .9, shade: mixc(m.fill, m.shade, .35), shadeW: hw * .7, shadeA: .7 }); }
     if (o.inside) o.inside(ctx, S, N); } });
@@ -41,7 +45,7 @@ export function sleeve(ctx, x, y, a, w0, w1, len, o = {}) {
   for (let j = -4; j <= 4; j++) { const v = j / 4; q.push([-bow * w0 * (1 - v * v), v * w0, 1, Math.abs(j) === 4 ? 1 : 0]); }
   const lo = [], up = []; for (let i = 1; i <= 6; i++) { const u = i / 6, b = Math.sin(i * 2.3 + (o.p ?? 0)) * w0 * .05; lo.push([len * u, W(u) + b + sw, i === 6 ? 0 : 1]); up.unshift([len * u, -W(u) + Math.sin(i * 1.9 + 1 + (o.p ?? 0)) * w0 * .05 + sw, i === 6 ? 0 : 1]); }
   const c = curve(M([...q, ...lo, ...up].map((p) => [p[0], p[1]])).map((p, i) => { const s = [...q, ...lo, ...up][i]; return [p[0], p[1], s[2], s[3]]; }), .9, 8), S = (p) => M(p);
-  if (o.on) clipTo(ctx, o.on, () => { for (const d of [.34, .22, .11]) { ctx.save(); ctx.globalAlpha *= .22; fill(ctx, (g) => poly(c)(g, -Math.cos(a) * w0 * d, -Math.sin(a) * w0 * d), o.onCol || SKIN.you.dark); ctx.restore(); } });
+  if (o.on) clipTo(ctx, o.on, () => { for (const d of [.34, .22, .11]) { ctx.save(); ctx.globalAlpha *= .22; fill(ctx, (g) => poly(c)(g, -Math.cos(a) * w0 * d, -Math.sin(a) * w0 * d), o.onCol || SKIN.you.dark); ctx.restore(); } }); if (o.only === 'cast') return null;
   return form(ctx, c, { fill: m.fill, light: L, lit: m.lit, litW: w0 * .55, litA: .85, shade: m.shade, shadeW: w0 * .85, line: m.line, lineW: Math.max(1.5, w0 * .035), lineA: .7, rim: o.rim === null ? null : o.rim || m.rim, rimW: Math.max(1.4, w0 * .035), rimA: o.rimA ?? .8, inside: () => {
     // folds: soft valleys that start at one side and die out in the cloth
     for (const [u0, v0, u1, v1, wd] of [[.2, .98, .36, .05, .5], [.34, -1, .56, .1, .55], [.56, 1, .76, -.05, .6], [.78, -1, .95, .15, .5]]) { const up1 = [], dn = [], p0 = [len * u0, v0 * W(u0)], p1 = [len * u1, v1 * W(u1)], md = [len * lerp(u0, u1, .3), lerp(v0, v1, .65) * W(u0)]; for (let i = 0; i <= 12; i++) { const u = i / 12, A = (1 - u) ** 2, B = 2 * u * (1 - u), C = u * u, px = A * p0[0] + B * md[0] + C * p1[0], py = A * p0[1] + B * md[1] + C * p1[1], w = wd * w0 * .5 * Math.sin(Math.PI * Math.min(1, .16 + u * .84)) ** .8; up1.push([px, py]); dn.unshift([px + w, py + w * .16 * -Math.sign(v0)]); }
@@ -64,13 +68,14 @@ export function hand(ctx, pose, x, y, s, t = 0, o = {}) {
 }
 const flexThumb = (base, mcp, l1, l2, tip, bend) => { const r = ik(mcp[0], mcp[1], tip[0], tip[1], l1, l2, bend); return [base, mcp, r.j, r.e]; };
 const POSE = {
-  // thumb in front, fingers behind the thing. tip: where the thumb pad lands (local), press 0…1. layer 1 = only what lies behind the thing, 2 = only what lies in front
+  // thumb in front, fingers behind the thing. tip: where the thumb pad lands (local), press 0…1. layer 1 = only what lies behind the thing, 2 = only what lies in front, 3 = only the sleeve, 4 = thumb without the sleeve
   type(ctx, { K, D, Q, Z, o, s, item }) {
     const tip = o.tip || [34, 58], pr = o.press ?? 0, mv = [clamp((tip[0] - 34) / 80, -1, 1) * 9, clamp((tip[1] - 58) / 90, -1, 1) * 12], ly = o.layer ?? 0;
-    if (ly !== 2) Q([[20, 40, 0], [70, 0, .3], [100, -2, 1], [122, 20, 1], [137, 64, 1], [150, 120, 1], [164, 176, 1], [182, 236, .5], [164, 300, 0], [92, 290, .3], [58, 214, .4], [30, 150, 0]], { inside: () => { line(ctx, curveOpen(K.M([[92, 14], [112, 48], [124, 100]])), K.m.line, 2.2 * s, { a: .5 }); } });
+    if (ly < 2) Q([[20, 40, 0], [70, 0, .3], [100, -2, 1], [122, 20, 1], [137, 64, 1], [150, 120, 1], [164, 176, 1], [182, 236, .5], [164, 300, 0], [92, 290, .3], [58, 214, .4], [30, 150, 0]], { inside: () => { line(ctx, curveOpen(K.M([[92, 14], [112, 48], [124, 100]])), K.m.line, 2.2 * s, { a: .5 }); } });
     if (item) item(); if (ly === 1) return K;
+    const cf = o.cuff ?? 0, Zz = (q) => Z(lerp(160, 137, cf), lerp(268, 200, cf), lerp(1.14, 1.1, cf), lerp(54, 57, cf), 88, q); if (ly === 3) { Zz({}); return K; }
     const J = flexThumb([136, 236], [116 + mv[0], 142 + mv[1]], 72, 55, [tip[0], tip[1] + pr * 2], 1), th = D(J, [38, 28, 21, 15.6 + pr * .8], { nail: { turn: .12 }, crease: [2], from: .1, to: .5, melt: .36, cast: o.on, castD: (12 - pr * 7) * s });
-    Z(160, 268, 1.14, 54, 84, { on: th }); return { ...K, thumb: K.P(J[3][0], J[3][1]) };
+    Zz(ly === 4 ? { on: th, only: 'cast' } : { on: th }); return { ...K, thumb: K.P(J[3][0], J[3][1]) };
   },
   hold(ctx, { K, D, Q, Z, o, s, t, item }) {
     const tip = o.tip || [26, 6], pr = o.press ?? 0, gr = o.gripT ?? 0, ly = o.layer ?? 0;
@@ -99,12 +104,12 @@ const POSE = {
     const ix = D([[150, 178], [92 + k * .3, 106 + k * .2], [48 + k * .4, 56], [9, 10]], [25, 20.5, 17, 13 + pr * .7], { nail: { turn: .08, len: 1.55 }, crease: [1, 2], from: .12, to: .4, melt: .26, cast: mi, castD: 6 * s });
     Z(280, 346, 1.02, 62, 92, { on: pa }); return K;
   },
-  // back of the hand, fingers up. spread −.5…1.5, curl 0…1, palmUp: true shows the inside
+  // back of the hand, fingers up. spread −.5…1.5, curl 0…1 or curls: [forefinger, middle, ring, little] (two fingers through a ring), palmUp: true shows the inside
   open(ctx, { K, D, Q, Z, o, s, t, item }) {
     const sp = o.spread ?? .5, cu = o.curl ?? 0, up = o.palmUp, F = [[-45, -2, 106, 14.4, -.17], [-15, -13, 120, 15.2, -.05], [16, -9, 111, 14.6, .07], [45, 8, 86, 12.6, .2]], idle = (i) => sway(t, i * 1.3 + 2, .8) * .02;
     if (item && o.under) item();
     const th = () => { const a = -.72 - sp * .42 + (o.thumbIn ?? 0) * .6 + idle(5); const b = [-22, 118], m1 = [-66 - sp * 6, 72], j = [m1[0] + 46 * Math.sin(a), m1[1] - 46 * Math.cos(a)], e = [j[0] + 38 * Math.sin(a + .34), j[1] - 38 * Math.cos(a + .34)]; return D([b, m1, j, e], [30, 23, 18.6, 14], { nail: up ? null : { turn: -.3 }, crease: [2], from: .12, to: .45 }); };
-    th(); const fs = F.map(([fx, fy, ln, rr, a0], i) => { const a = a0 * (.6 + sp * 1.15) + idle(i), c = 1 - cu * .5, l1 = ln * .44 * c, l2 = ln * .32 * Math.max(.05, 1 - cu * 1.06), l3 = ln * .24 * Math.max(.05, 1 - cu * 1.2), ad = a * (1 - cu * .3), p0 = [fx * .84, fy + 34], p1 = [fx, fy], p2 = [fx + l1 * Math.sin(a), fy - l1 * Math.cos(a)], p3 = [p2[0] + l2 * Math.sin(ad), p2[1] - l2 * Math.cos(ad)], p4 = [p3[0] + l3 * Math.sin(ad), p3[1] - l3 * Math.cos(ad)]; const tl = l2 + l3, q = E.sio(seg(cu, .5, .74)), h = clamp(cu / .5), J = cu < .5 ? [p0, p1, p2, p3, p4] : tl > rr * .7 ? [p0, p1, p2, [p2[0] + tl * Math.sin(ad), p2[1] - tl * Math.cos(ad)]] : [p0, p1, [p2[0] + tl * Math.sin(ad), p2[1] - tl * Math.cos(ad)]], r2 = lerp(1.11, 1.18, q), re = lerp(.95, 1.18, q), RR = (J.length === 5 ? [1.1, 1.2, 1.11, lerp(.98, 1.03, h), lerp(.82, .95, h)] : J.length === 4 ? [1.1, lerp(1.2, 1.24, q), r2, re] : [1.12, 1.24, 1.18]).map((k) => k * rr), nl = 1.45 * (1 - cu / .46); return () => D(J, RR, { nail: up || nl < .14 ? null : { turn: a0 * .8, len: nl }, crease: up ? [1, 2, 3] : cu > .5 ? [] : [2, 3], creaseA: up ? 1 : 1 - h, from: lerp(.22, .3, q), to: lerp(.46, .62, q) }); }); fs[3](); fs[0](); fs[2](); fs[1]();
+    th(); const fs = F.map(([fx, fy, ln, rr, a0], i) => { const cu = o.curls?.[i] ?? o.curl ?? 0, a = a0 * (.6 + sp * 1.15) + idle(i), c = 1 - cu * .5, l1 = ln * .44 * c, l2 = ln * .32 * Math.max(.05, 1 - cu * 1.06), l3 = ln * .24 * Math.max(.05, 1 - cu * 1.2), ad = a * (1 - cu * .3), p0 = [fx * .84, fy + 34], p1 = [fx, fy], p2 = [fx + l1 * Math.sin(a), fy - l1 * Math.cos(a)], p3 = [p2[0] + l2 * Math.sin(ad), p2[1] - l2 * Math.cos(ad)], p4 = [p3[0] + l3 * Math.sin(ad), p3[1] - l3 * Math.cos(ad)]; const tl = l2 + l3, q = E.sio(seg(cu, .5, .74)), h = clamp(cu / .5), J = cu < .5 ? [p0, p1, p2, p3, p4] : tl > rr * .7 ? [p0, p1, p2, [p2[0] + tl * Math.sin(ad), p2[1] - tl * Math.cos(ad)]] : [p0, p1, [p2[0] + tl * Math.sin(ad), p2[1] - tl * Math.cos(ad)]], r2 = lerp(1.11, 1.18, q), re = lerp(.95, 1.18, q), RR = (J.length === 5 ? [1.1, 1.2, 1.11, lerp(.98, 1.03, h), lerp(.82, .95, h)] : J.length === 4 ? [1.1, lerp(1.2, 1.24, q), r2, re] : [1.12, 1.24, 1.18]).map((k) => k * rr), nl = 1.45 * (1 - cu / .46); return () => D(J, RR, { nail: up || nl < .14 ? null : { turn: a0 * .8, len: nl }, crease: up ? [1, 2, 3] : cu > .5 ? [] : [2, 3], creaseA: up ? 1 : 1 - h, from: lerp(.22, .3, q), to: lerp(.46, .62, q) }); }); fs[3](); fs[0](); fs[2](); fs[1]();
     const pa = Q([[-62, 10, .5], [-46, -14, 0], [-14, -26, 0], [18, -22, 0], [50, -4, 0], [66, 18, .7], [66, 70, 1], [54, 122, 1], [46, 176, .3], [-34, 176, .3], [-46, 126, 1], [-64, 90, .3], [-70, 48, .5]], { inside: () => { if (up) { for (const g of [[[-60, 34], [-10, 44], [40, 26]], [[-62, 40], [-24, 70], [-18, 130]], [[-44, 62], [6, 66], [54, 40]]]) line(ctx, curveOpen(K.M(g)), K.m.line, 2.6 * s, { a: .5 }); const p = K.P(-34, 92); speckR(ctx, p[0], p[1], 0, 40 * s, K.m.lit, .4); } else { for (const [a, b, c] of [[[-44, 14], [-28, 70], [-14, 130]], [[-15, 4], [-8, 66], [0, 128]], [[17, 8], [14, 68], [10, 128]], [[46, 22], [34, 74], [20, 128]]]) tendon(ctx, curveOpen(K.M([a, b, c])), K.m.shade, 7 * s, .18); for (const [a, b] of F) { const p = K.P(a, b + 9); speckR(ctx, p[0], p[1], 0, 16 * s, K.m.lit, .28, { soft: .3, grain: .7 }); } } } });
     if (item && !o.under) item(); Z(6, 158, Math.PI / 2 + (o.wrist ?? 0), 52, 78, { on: pa }); return K;
   },
@@ -117,8 +122,19 @@ const POSE = {
 };
 const tendon = (ctx, p, col, w, a) => { const n = p.length; for (let i = 0; i < n - 1; i += 2) line(ctx, p.slice(i, Math.min(n, i + 3)), col, w * (1 - i / n * .5), { a: a * Math.sin(Math.PI * (i + 1) / n), cap: 'butt' }); };
 export const curveOpen = (p, n = 9) => { const q = [p[0], ...p, p[p.length - 1]], o = []; for (let i = 1; i < q.length - 2; i++) for (let j = 0; j < n; j++) { const u = j / n, h = (k) => .5 * (2 * q[i][k] + (q[i + 1][k] - q[i - 1][k]) * u + (2 * q[i - 1][k] - 5 * q[i][k] + 4 * q[i + 1][k] - q[i + 2][k]) * u * u + (3 * q[i][k] - q[i - 1][k] - 3 * q[i + 1][k] + q[i + 2][k]) * u * u * u); o.push([h(0), h(1)]); } o.push([p[p.length - 1][0], p[p.length - 1][1]]); return o; };
+// what does not move of a hand (palm, sleeve) as a plate: painted once at hand scale S, drawn at scale hs. Saves about 70 ms per picture when the hands are large
+const IDS = new WeakMap(), idOf = (m) => { if (!m) return 0; let i = IDS.get(m); if (!i) IDS.set(m, i = ++idOf.n); return i; }; idOf.n = 0;
+function stillPart(ctx, part, x, y, hs, S, f, q, L, m) {
+  const bm = 720 / S, [a0, b0, a1, b1] = part === 'palm' ? [4, -20, 202, Math.min(318, bm)] : [40, 130, 137 + Math.max(0, bm - 200) * .51 + 140, bm]; if (b1 <= b0) return; const ox = f > 0 ? -a0 * S : a1 * S, oy = -b0 * S, u = hs / S;
+  const c = plate(['hand', part, f, S.toFixed(3), idOf(m), idOf(q.sl), q.cuff ?? 0, q.sleeveLen ?? 0, q.rimA ?? 1, L.map((v) => (typeof v === 'number' ? Math.round(v * 20) / 20 : v)).join(',')].join('|'), (a1 - a0) * S, (b1 - b0) * S, (g) => { g.translate(ox, oy); hand(g, 'type', 0, 0, S, 0, { ...q, on: undefined, tip: undefined, m, light: L, flip: f, layer: part === 'palm' ? 1 : 3 }); });
+  ctx.save(); ctx.translate(x, y); ctx.scale(u, u); ctx.drawImage(c, -ox, -oy); ctx.restore();
+}
 // both hands on one thing (phone, sheet): hands behind, thing, thumbs in front. o: { tipL, tipR, pressL, pressR (local units of the right hand; tipL mirrored), item, m, sl, light }
-export function hands2(ctx, x, y, s, t = 0, o = {}) {
-  const q = { m: o.m, sl: o.sl, light: o.light, r: o.r, rimA: o.rimA, sleeveLen: o.sleeveLen, on: o.on }, R = { ...q, tip: o.tipR, press: o.pressR }, G = { ...q, flip: -1, tip: o.tipL, press: o.pressL };
-  hand(ctx, 'type', x, y, s, t, { ...G, layer: 1 }); hand(ctx, 'type', x, y, s, t, { ...R, layer: 1 }); const K = { P: (a, b) => xf([[a, b]], { x, y, s, r: o.r ?? 0 })[0], x, y, s, r: o.r ?? 0, t, light: o.light }; if (o.item) o.item(ctx, K); const l = hand(ctx, 'type', x, y, s, t, { ...G, layer: 2 }), r = hand(ctx, 'type', x, y, s, t, { ...R, layer: 2 }); return { ...K, thumbL: l.thumb, thumbR: r.thumb };
+//   still: S0 + states: [{ light, m }, { light, m }] + mix 0…1: palms and sleeves come from plates painted at scale S0 in two lights (a point light is given relative to the thing, in pixels at S0) and mixed; use it for long close views
+export function hands2(ctx, x, y, s, t = 0, o = {}) {   // o.ratio: size of the hands relative to the thing (1; .88 for a close view), o.hy: hands higher or lower (units), o.cuff 0…1: sleeves pulled up over the heel of the hand. Tips stay in the units of the thing
+  const k = o.ratio ?? 1, hs = s * k, dx = 75 * s * (1 - k), dy = (o.hy ?? 0) * s, tp = (p) => p && [(p[0] * s - dx) / hs, (p[1] * s - dy) / hs], q = { m: o.m, sl: o.sl, light: o.light, r: o.r, rimA: o.rimA, sleeveLen: o.sleeveLen, on: o.on, cuff: o.cuff }, R = { ...q, tip: tp(o.tipR), press: o.pressR }, G = { ...q, flip: -1, tip: tp(o.tipL), press: o.pressL };
+  const S0 = o.still, ST = S0 && !o.r && o.states ? o.states : null, both = (part) => { for (const f of [-1, 1]) ST.forEach((c, i) => { const a = i ? clamp(o.mix ?? 0) : 1; if (a <= .004 || (i === 0 && ST[1] && (o.mix ?? 0) >= .996)) return; const L = c.light[2] === 'p' ? [c.light[0] - f * 75 * S0 * (1 - k), c.light[1] - (o.hy ?? 0) * S0, 'p'] : c.light; ctx.save(); ctx.globalAlpha *= a; stillPart(ctx, part, x + f * dx, y + dy + (part === 'palm' ? 0 : .8 * sway(t, f + 2)), hs, S0 * k, f, c.sl ? { ...q, sl: c.sl } : q, L, c.m || SKIN.you); ctx.restore(); }); };
+  if (ST) both('palm'); else { hand(ctx, 'type', x - dx, y + dy, hs, t, { ...G, layer: 1 }); hand(ctx, 'type', x + dx, y + dy, hs, t, { ...R, layer: 1 }); }
+  const K = { P: (a, b) => xf([[a, b]], { x, y, s, r: o.r ?? 0 })[0], x, y, s, r: o.r ?? 0, t, light: o.light }; if (o.item) o.item(ctx, K);
+  const l = hand(ctx, 'type', x - dx, y + dy, hs, t, { ...G, layer: ST ? 4 : 2 }), r = hand(ctx, 'type', x + dx, y + dy, hs, t, { ...R, layer: ST ? 4 : 2 }); if (ST) both('sleeve'); return { ...K, thumbL: l.thumb, thumbR: r.thumb };
 }
