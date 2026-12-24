@@ -1,10 +1,2409 @@
-// Film 118 · station 2 · own drawings (only for scenes/s2.mjs). Everything is a pure function of t, drawn with Canvas 2D over the kit of the film.
+// Film 118 · station 2 · own drawings (only for scenes/s2.mjs). Everything is a pure function of t, drawn with Canvas 2D over the shared kit and the kit of the film.
 // Cameras are MAPPINGS (C.p), never ctx.scale, so grain and lines stay sharp from close by.
-import { freeze } from '../../../../bausatz/light.mjs';
+import { canvas, freeze, H, memo, rgb, W } from '../../../../bausatz/index.mjs';
 import * as K from './f118_kit.mjs';
-import { bent } from './f118_s1.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, flick, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, solid, form, curve, curveOpen, limb, xf, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, plate, pat, ik, drop } = K;
+export const TAU = Math.PI * 2, RAD = Math.PI / 180;
 
+// =====================================================================================================================
+// SPACE AND LIGHT: a camera, floors under a lamp that moves, long shadows
+// =====================================================================================================================
+/**
+ * A camera that looks at the point (x, y, z) from D away, phi° above the horizontal, yaw° round it. X right, Y up, Z away from us; F = focal length in px.
+ * p(X, Y, Z) → [screen x, screen y, px per unit, distance] · face(corners in space) → outline on the screen, cut off cleanly in front of the lens ·
+ * sees(point, normal) = that side is turned to us · at = where the camera stands
+ */
+export function eye({ x = 0, y = 0, z = 0, D, phi = 0, yaw = 0, F = 1500, cx = 960, cy = 540, near }) {
+  const [s, c, sw, cw] = [Math.sin(phi * RAD), Math.cos(phi * RAD), Math.sin(yaw * RAD), Math.cos(yaw * RAD)];
+  const closest = near ?? D * 0.03;
+  const seen = (X, Y, Z) => {
+    const [dx, dy, dz] = [X - x, Y - y, Z - z];
+    const along = dx * sw + dz * cw;
+    return [dx * cw - dz * sw, dy * c + along * s, D + along * c - dy * s];
+  };
+  const onto = ([right, up, away]) => {
+    const k = F / Math.max(closest, away);
+    return [cx + right * k, cy - up * k, k, away];
+  };
+  const at = [x - D * c * sw, y + D * s, z - D * c * cw];
+  return {
+    q: { x, y, z, D, phi, yaw, F, cx, cy }, s, c, sw, cw, at, closest,
+    p: (X, Y, Z) => onto(seen(X, Y, Z)),
+    sees: (point, normal) => normal[0] * (at[0] - point[0]) + normal[1] * (at[1] - point[1]) + normal[2] * (at[2] - point[2]) > 0,
+    face(corners) {
+      const points = corners.map((corner) => seen(...corner));
+      const kept = [];
+      points.forEach((one, i) => {
+        const next = points[(i + 1) % points.length];
+        if (one[2] >= closest) kept.push(one);
+        if ((one[2] >= closest) !== (next[2] >= closest)) {
+          const u = (closest - one[2]) / (next[2] - one[2]);
+          kept.push(one.map((value, axis) => lerp(value, next[axis], u)));
+        }
+      });
+      return kept.map(onto);
+    },
+  };
+}
+/** Between two cameras. Distances run in octaves, so a long way does not rush at its end */
+export function eyeMix(a, b, u) {
+  const usual = { x: 0, y: 0, z: 0, phi: 0, yaw: 0, F: 1500, cx: 960, cy: 540 };
+  const mixed = { D: Math.exp(lerp(Math.log(a.D), Math.log(b.D), u)) };
+  for (const key of Object.keys(usual)) mixed[key] = lerp(a[key] ?? usual[key], b[key] ?? usual[key], u);
+  return mixed;
+}
+/** One camera way without a stop: moves = [[start, duration, camera, ease = soft], …]. A move that starts before the last one has ended takes over in full flight */
+export const eyeWay = (t, first, moves) => moves.reduce((now, [t0, d, to, ease = E.sio]) => (t > t0 ? eyeMix(now, to, ease(seg(t, t0, t0 + d))) : now), first);
+
+// ---------- a plane under lamps that move. It is painted anew for every picture, in dots of 2 × 2 px like the grain of the kit ----------
+const DOT = 2;
+const [DW, DH] = [W / DOT, H / DOT];
+/** One canvas per layer: a picture is drawn later than it is ordered, so a canvas must not be painted twice for one frame */
+const DOTS = [0, 1, 2].map(() => {
+  const [picture, own] = canvas(DW, DH);
+  const image = own.createImageData(DW, DH);
+  return { picture, own, image, dots: new Uint32Array(image.data.buffer) };
+});
+const DOTNOISE = (() => {
+  const random = prng(5113);
+  return Float32Array.from({ length: 512 * 512 }, () => clamp((random() + random() - 1) * 0.95 + 0.5) - 0.5);
+})();
+const TONES = 1024;
+/** Colours from stops [[brightness 0…1, '#hex', alpha = 1], …] as a table of packed pixels */
+const tones = (stops) => memo(`s2 tones ${JSON.stringify(stops)}`, () => Uint32Array.from({ length: TONES }, (_, i) => {
+  const v = i / (TONES - 1);
+  let k = 1;
+  while (k < stops.length - 1 && v > stops[k][0]) k++;
+  const [[v0, from, a0 = 1], [v1, to, a1 = 1]] = [stops[k - 1], stops[k]];
+  const u = clamp((v - v0) / (v1 - v0 || 1));
+  const [one, two] = [from, to].map((hex) => parseInt(hex.slice(1), 16));
+  const channel = (shift) => Math.round(lerp((one >> shift) & 255, (two >> shift) & 255, u));
+  return ((Math.round(lerp(a0, a1, u) * 255) << 24) | (channel(0) << 16) | (channel(8) << 8) | channel(16)) >>> 0;
+}));
+/** How bright it is at the distance r from a lamp, r in reaches: 1 below the lamp, .37 at one reach */
+const FALL = Float32Array.from({ length: 1025 }, (_, i) => Math.exp(-((i / 256) ** 1.45)));
+
+/**
+ * Light on the plane Y = y of the camera C. lamps = [{ at: [x, y, z], reach, power = 1, wall = false }, …] (wall: the whole plane z shines), stops as in the plate of the shared kit, with alpha.
+ * grain 0…1 how far the tones break up into dots · all = brightness everywhere · clip = shape on the screen · layer 0…2: every floor of one picture needs its own
+ */
+export function litFloor(ctx, C, lamps, stops, { y = 0, grain = 0.3, all = 0, clip = null, a = 1, layer = 0 } = {}) {
+  if (a <= 0) return;
+  const table = tones(stops);
+  const { picture, own, image, dots } = DOTS[layer];
+  const { q, s, c, sw, cw } = C;
+  const drop = y - q.y;
+  const m0 = q.D - drop * s;
+  dots.fill(0);
+  const on = lamps.filter(({ power = 1 }) => power > 0.004);
+  for (let row = 0; row < DH; row++) {
+    const m = (q.cy - (row + 0.5) * DOT) / q.F;
+    const bottom = s - m * c;
+    if (Math.abs(bottom) < 1e-6) continue;
+    const along = (m * m0 - drop * c) / bottom;
+    const away = m0 + along * c;
+    if (away <= C.closest) continue;
+    const step = (DOT / q.F) * away;
+    const right = ((0.5 * DOT - q.cx) / q.F) * away;
+    let X = q.x + right * cw + along * sw;
+    let Z = q.z - right * sw + along * cw;
+    const [stepX, stepZ] = [step * cw, -step * sw];
+    const noiseRow = (row & 511) * 512;
+    const start = row * DW;
+    for (let column = 0; column < DW; column++) {
+      let v = all;
+      for (let i = 0; i < on.length; i++) {
+        const lamp = on[i];
+        const [lx, , lz] = lamp.at;
+        const far = lamp.wall ? Math.abs(Z - lz) / lamp.reach : Math.sqrt((X - lx) * (X - lx) + (Z - lz) * (Z - lz)) / lamp.reach;
+        if (far < 4) v += (lamp.power ?? 1) * FALL[(far * 256) | 0];
+      }
+      if (v > 0.002) {
+        const rough = v < 1 ? 5 * v * (1 - v) + 0.1 : 0.1;
+        v += DOTNOISE[noiseRow + (column & 511)] * grain * (rough > 1 ? 1 : rough);
+        dots[start + column] = table[v <= 0 ? 0 : v >= 1 ? TONES - 1 : (v * (TONES - 1)) | 0];
+      }
+      X += stepX;
+      Z += stepZ;
+    }
+  }
+  own.putImageData(image, 0, 0);
+  ctx.save();
+  if (clip) {
+    ctx.beginPath();
+    clip(ctx);
+    ctx.clip();
+  }
+  ctx.globalAlpha *= a;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(picture, 0, 0, W, H);
+  ctx.restore();
+}
+
+// ---------- bodies under these lamps ----------
+/** How much of a lamp arrives at the point (x, y, z) of a surface that faces (nx, ny, nz): 0 … about 1 */
+export function arrives({ at, reach, power = 1 }, x, y, z, nx, ny, nz) {
+  const [dx, dy, dz] = [at[0] - x, at[1] - y, at[2] - z];
+  const far = Math.hypot(dx, dy, dz) || 1e-6;
+  const faces = (nx * dx + ny * dy + nz * dz) / far;
+  return faces <= 0 ? 0 : power * Math.min(1, 0.25 + faces) * FALL[Math.min(1024, (far / (reach * 1.25)) * 256) | 0];
+}
+/** What things are made of in the dark */
+export const STUFF = { blue: '#141f5e', deep: '#0e1748', lilac: '#27206a', pale: '#1d2a6e', wood: '#1c1436' };
+/** What a lamp makes of them: half lit, in weak light, in full light */
+export const LAMPCOL = {
+  warm: ['#8c5a78', '#d98d58', '#ffe9b4'], cyan: ['#2583ae', '#3fb6da', '#dcf8ff'], star: ['#6d80cf', '#a9b8f2', '#fffbf0'], moon: ['#6679c4', '#97abea', '#eef2ff'],
+};
+/** Light round a source, cheap even when it is large. K.glow is for small ones */
+export function shine(ctx, x, y, r, col, a = 1, { core = 0, flat = 1 } = {}) {
+  if (a <= 0 || r <= 1) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha *= Math.min(1, a);
+  ctx.translate(x, y);
+  ctx.scale(1, flat);
+  ctx.fillStyle = gradR(ctx, 0, 0, r, [core, rgba(col, 1)], [core + (1 - core) * 0.18, rgba(col, 0.62)], [core + (1 - core) * 0.42, rgba(col, 0.25)], [core + (1 - core) * 0.7, rgba(col, 0.07)], [1, rgba(col, 0)]);
+  ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  ctx.restore();
+}
+/**
+ * A picture in narrow strips, every strip with its own place: sheets in space, signs that turn, cloth. way(v) → { a, b } = both ends of the cut at v 0…1;
+ * vertical: the strips stand upright, a = upper end. shade(v) < 0 darker, > 0 lighter
+ */
+export function bent(ctx, picture, way, n = 20, { vertical = false, shade = null, dark = '#0b0f33', light = '#fffbe6' } = {}) {
+  const [w, h] = [picture.width, picture.height];
+  const long = vertical ? w : h;
+  let now = way(0);
+  for (let i = 0; i < n; i++) {
+    const next = way((i + 1) / n);
+    const size = long / n;
+    const [one, two] = vertical ? [next.a, now.b] : [now.b, next.a];
+    ctx.save();
+    if (vertical) ctx.transform((one[0] - now.a[0]) / size, (one[1] - now.a[1]) / size, (two[0] - now.a[0]) / h, (two[1] - now.a[1]) / h, now.a[0], now.a[1]);
+    else ctx.transform((one[0] - now.a[0]) / w, (one[1] - now.a[1]) / w, (two[0] - now.a[0]) / size, (two[1] - now.a[1]) / size, now.a[0], now.a[1]);
+    const over = i < n - 1 ? 0.7 / Math.max(0.2, Math.hypot(next.a[0] - now.a[0], next.a[1] - now.a[1]) / size) : 0;
+    const from = i * size;
+    const part = Math.min(size + over, long - from);
+    if (vertical) ctx.drawImage(picture, from, 0, part, h, 0, 0, part, h);
+    else ctx.drawImage(picture, 0, from, w, part, 0, 0, w, part);
+    const s = shade ? shade((i + 0.5) / n) : 0;
+    if (s) {
+      ctx.globalAlpha *= Math.min(0.95, Math.abs(s));
+      ctx.fillStyle = s < 0 ? dark : light;
+      if (vertical) ctx.fillRect(0, 0, size, h);
+      else ctx.fillRect(0, 0, w, size);
+    }
+    ctx.restore();
+    now = next;
+  }
+}
+/** A round patch of grain, dense in the middle, painted once per colour: light on walls, dust round a source. Sharp enough for r from 200 to 1600 px */
+export function dust(ctx, x, y, r, col, a = 1, { flat = 1, op = 'source-over' } = {}) {
+  if (a <= 0) return;
+  const picture = memo(`s2 dust ${col}`, () => {
+    const [pic, own] = canvas(1400, 1400);
+    speckR(own, 700, 700, 40, 690, col, 1, { soft: 0.42, grain: 0.62, top: 0.9 });
+    return freeze(pic);
+  });
+  ctx.save();
+  ctx.globalAlpha *= Math.min(1, a);
+  ctx.globalCompositeOperation = op;
+  ctx.drawImage(picture, x - r, y - r * flat, 2 * r, 2 * r * flat);
+  ctx.restore();
+}
+/** A word on any flat thing in space. at(x, y) → place on the screen; (x, y) = left end of the base line, size and track in the units of the thing */
+export function wordOn(ctx, at, text, x, y, size, o = {}) {
+  const PX = 100;
+  const long = (textW(text, { size: PX, ...o, col: undefined }) * size) / PX;
+  const x0 = o.align === 'center' ? x - long / 2 : o.align === 'right' ? x - long : x;
+  const [a, b, up] = [at(x0, y), at(x0 + long, y), at(x0 + long / 2, y + size)];
+  const foot = at(x0 + long / 2, y);
+  const [across, high] = [(long * PX) / size, PX];
+  ctx.save();
+  ctx.transform((b[0] - a[0]) / across, (b[1] - a[1]) / across, (foot[0] - up[0]) / high, (foot[1] - up[1]) / high, a[0], a[1]);
+  type(ctx, text, 0, 0, { ...o, size: PX, align: 'left' });
+  ctx.restore();
+  return long;
+}
+const OUTSIDE = 40;
+/** One flat side in the light of all lamps: night colour, then grain from the brightest corner towards the darkest one */
+export function litSide(ctx, C, corners, normal, lamps, stuff, { ambient = 0, a = 1 } = {}) {
+  const outline = C.face(corners);
+  if (outline.length < 3) return null;
+  const [xs, ys] = [outline.map((p) => p[0]), outline.map((p) => p[1])];
+  const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  if (right < -OUTSIDE || left > W + OUTSIDE || bottom < -OUTSIDE || top > H + OUTSIDE) return null;
+  const shape = poly(outline);
+  const dark = STUFF[stuff] ?? stuff;
+  const parts = lamps.map((lamp) => {
+    const light = corners.map((p) => arrives(lamp, ...p, ...normal));
+    return { lamp, light, most: Math.max(...light), least: Math.min(...light), middle: light.reduce((one, two) => one + two, 0) / light.length };
+  });
+  const middle = clamp(parts.reduce((sum, part) => sum + part.middle, ambient));
+  const main = parts.reduce((one, two) => (two.middle > one.middle ? two : one), parts[0]);
+  const [half] = LAMPCOL[main?.lamp.col ?? 'warm'];
+  fill(ctx, shape, mixc(dark, half, Math.min(0.8, middle * 1.7)));
+  if (Math.max(right - left, bottom - top) > 6) {
+    for (const { lamp, light, most, least } of parts) {
+      if (most < 0.035) continue;
+      const [, weak, full] = LAMPCOL[lamp.col ?? 'warm'];
+      const bright = C.p(...corners[light.indexOf(most)]);
+      const dim = C.p(...corners[light.indexOf(least)]);
+      const reach = Math.min(3.2, most / Math.max(0.02, most - least));
+      clipTo(ctx, shape, () => speck(ctx, bright[0], bright[1], bright[0] + (dim[0] - bright[0]) * reach, bright[1] + (dim[1] - bright[1]) * reach, mixc(weak, full, clamp(most * 1.5 - 0.35)), a * Math.min(1, most * 1.7)));
+    }
+  }
+  return { outline, light: middle, parts };
+}
+/** A block from (x0, y0, z0) to (x1, y1, z1) with the sides that are turned to us. Returns the front side on the screen */
+export function litBox(ctx, C, [x0, x1, y0, y1, z0, z1], lamps, stuff, o = {}) {
+  const sides = [
+    [[[x0, y0, z1], [x0, y0, z0], [x0, y1, z0], [x0, y1, z1]], [-1, 0, 0]],
+    [[[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], [1, 0, 0]],
+    [[[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [0, 0, -1]],
+    [[[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0]],
+    [[[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0]],
+  ];
+  for (const [corners, normal] of sides) {
+    if (!C.sees(corners[0], normal)) continue;
+    const side = litSide(ctx, C, corners, normal, lamps, stuff, o);
+    if (!side) continue;
+    // the edge towards us catches a thin line of light
+    if (normal[1] === 1 || normal[2] === -1) {
+      const edge = [C.p(x0, y1, z0), C.p(x1, y1, z0)];
+      const k = edge[0][2];
+      if (k > 14 && edge[0][3] > C.closest && edge[1][3] > C.closest) line(ctx, edge, side.light > 0.1 ? '#ffeec4' : '#6f86d6', Math.max(0.8, 0.014 * k), { a: 0.25 + 0.6 * Math.min(1, side.light * 1.4), cap: 'butt' });
+    }
+  }
+}
+/** The shadow that a block throws on the floor at height y, away from the lamp: outline on the screen. A lamp lower than the block throws it to the horizon */
+export function boxShade(C, [x0, x1, , y1, z0, z1], { at: [lx, ly, lz] }, y = 0, grow = 0) {
+  const base = [[x0 - grow, z0 - grow], [x1 + grow, z0 - grow], [x1 + grow, z1 + grow], [x0 - grow, z1 + grow]];
+  const far = base.map(([x, z]) => {
+    const [dx, dz] = [x - lx, z - lz];
+    const stretch = ly > y1 + 0.02 ? Math.min(60, (y1 - y) / (ly - y1)) : 60;
+    return [x + dx * stretch, z + dz * stretch];
+  });
+  return C.face(hull([...base, ...far]).map(([x, z]) => [x, y, z]));
+}
+
+// ---------- the machine, large ----------
+const DISC = 480;
+const discBody = (on) => memo(`s2 disc ${on}`, () => {
+  const [pic, own] = canvas(2 * DISC + 8, 2 * DISC + 8);
+  const middle = DISC + 4;
+  clipTo(own, circ(middle, middle, DISC + 1), () => K.machine(own, middle, middle, DISC, 0, { on, phase: 0.15, glowA: 0 }));
+  return freeze(pic);
+});
+const discDust = () => memo('s2 disc dust', () => {
+  const size = Math.round(DISC * 1.9);
+  const [pic, own] = canvas(2 * size, 2 * size);
+  own.beginPath();
+  own.arc(size, size, DISC * 1.8, 0, TAU);
+  own.arc(size, size, DISC, 0, TAU, true);
+  own.clip();
+  speckR(own, size, size, DISC, DISC * 1.78, '#4cc3ea', 1, { soft: 0, grain: 0.9, top: 0.5 });
+  return freeze(pic);
+});
+/** The machine at any size, in the look of K.machine: its body is painted once, only the rings move. on = lit, think 0…1 = the rings run inwards, burst 0…1 */
+export function bigMachine(ctx, x, y, r, t, { on = 1, think = 0.3, shines = 1, burst = 0, a = 1 } = {}) {
+  if (a <= 0 || x + r * 3 < 0 || x - r * 3 > W) return;
+  const R = r * (1 + 0.012 * Math.sin(t * 1.9));
+  ctx.save();
+  ctx.globalAlpha *= a;
+  shine(ctx, x, y, R * 2.9, '#1b86b4', (0.25 + 0.55 * on) * shines, { core: 0.25 });
+  const dust = DISC * 1.9 * (R / DISC);
+  ctx.save();
+  ctx.globalAlpha *= 0.12 + 0.3 * on;
+  ctx.drawImage(discDust(), x - dust, y - dust, 2 * dust, 2 * dust);
+  ctx.restore();
+  const phase = t * 0.55;
+  for (let i = 0; i < 3; i++) {
+    const u = (phase + i / 3) % 1;
+    const far = lerp(R * (1.2 + i * 0.2), lerp(R * 1.78, R, E.sio(u)), think);
+    wire(ctx, circ(x, y, far), P.cyan, Math.max(1.4, R * lerp(0.012, 0.022, think)), lerp(0.4 - i * 0.1, Math.sin(Math.PI * u) * 0.9, think) * (0.35 + 0.65 * on));
+  }
+  if (burst > 0 && burst < 1) for (let i = 0; i < 3; i++) {
+    const u = clamp(burst * 1.35 - i * 0.12);
+    if (u > 0 && u < 1) wire(ctx, circ(x, y, R * (1 + E.outC(u) * (0.55 + i * 0.2))), P.cyanW, R * 0.05 * (1 - u), 1 - u);
+  }
+  const box = (DISC + 4) * (R / DISC);
+  if (on < 0.98) ctx.drawImage(discBody(0), x - box, y - box, 2 * box, 2 * box);
+  if (on > 0.02) {
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, on);
+    ctx.drawImage(discBody(1), x - box, y - box, 2 * box, 2 * box);
+    ctx.restore();
+  }
+  for (let i = 0; i < 3; i++) {
+    const u = (phase + i / 3) % 1;
+    wire(ctx, circ(x, y, R * (1 - E.sio(u) * 0.94)), '#ffffff', Math.max(1.2, R * 0.016), 0.5 * Math.sin(Math.PI * u) * think);
+  }
+  ctx.restore();
+}
+
+// =====================================================================================================================
+// THE GAME (2.01 – 2.05, 2.23, 2.24): a field of twenty by ten pale tiles. One block glows, and it is the only lamp there is.
+// World in tiles: x −10 … 10, z −5 … 5, the blocks of the lane lie at z −3 … −2
+// =====================================================================================================================
+export const GAME = { x: 10, z: 5, lane: -2.5 };
+/** [column, row, height, stuff, order of rising] */
+export const FIELDSTONES = [
+  ...[2.2, 1.2, 3.4, 1.8, 2.6, 4.4, 1.6, 3, 2.2, 1.4, 3.6, 2, 2.8, 1.2, 4.8, 2.4, 3.2, 1.6, 2.6, 3.8].map((h, i) => [i - 10, 4, h, ['deep', 'blue', 'blue', 'lilac', 'deep'][i % 5], 4 + ((i * 7) % 5)]),
+  [-10, 3, 1, 'blue', 4], [-8, 3, 1.6, 'lilac', 3], [-6, 3, 0.8, 'deep', 3], [-5, 3, 1.4, 'blue', 2], [-3, 3, 0.6, 'lilac', 2], [-1, 3, 1, 'blue', 1], [1, 3, 0.7, 'deep', 2], [2, 3, 1.6, 'blue', 3], [4, 3, 1, 'lilac', 3], [6, 3, 2.2, 'deep', 4], [7, 3, 1.2, 'blue', 4], [9, 3, 2, 'deep', 5],
+  [-9, 2, 0.6, 'blue', 3], [3, 2, 0.6, 'deep', 2], [5, 2, 1.2, 'blue', 3], [8, 2, 1.4, 'lilac', 4],
+  [-10, 0, 2.8, 'deep', 5], [-10, -2, 1.2, 'blue', 4], [-9, -4, 2.3, 'blue', 5], [-7, -5, 0.9, 'lilac', 4],
+  [2, -3, 0.8, 'blue', 1], [3, -3, 0.8, 'deep', 2], [4, -3, 1.6, 'blue', 2], [5, -3, 1.6, 'lilac', 3], [6, -3, 2.4, 'blue', 4], [8, -4, 1.3, 'deep', 4], [9, 0, 1.5, 'blue', 5],
+];
+const NIGHTFLOOR = '#101a50';
+/** What the warm light makes of the pale tiles: from dusk violet over amber to cream */
+export const WARMFLOOR = [[0, '#2a2358', 0], [0.12, '#3a2a5c', 0.55], [0.34, '#8a5650', 0.96], [0.58, '#dda257', 1], [0.8, '#f9d98f', 1], [1, '#fff8dc', 1]];
+export const COOLFLOOR = [[0, '#12306c', 0], [0.12, '#14407c', 0.55], [0.4, '#1f86ac', 0.96], [0.7, '#7fd9f2', 1], [1, '#eafcff', 1]];
+const MOONFLOOR = [[0, '#8f9ed6', 1], [0.5, '#c3cdf0', 1], [1, '#eef1fb', 1]];
+
+/** The joints between the tiles as thin wedges, so that they keep their perspective. grown(kind, n) 0…1 how far a joint has run */
+export function joints(ctx, C, { x0 = -GAME.x, x1 = GAME.x, z0 = -GAME.z, z1 = GAME.z, w = 0.016, col = '#0a1038', a = 0.6, grown = null, clip = null } = {}) {
+  ctx.save();
+  if (clip) {
+    ctx.beginPath();
+    clip(ctx);
+    ctx.clip();
+  }
+  ctx.globalAlpha *= a;
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  const strip = (a0, b0, a1, b1) => {
+    const outline = C.face([[a0, 0, b0], [a1, 0, b0], [a1, 0, b1], [a0, 0, b1]]);
+    if (outline.length > 2) poly(outline)(ctx);
+  };
+  for (let x = Math.ceil(x0); x <= x1; x++) {
+    const u = grown ? grown('x', x) : 1;
+    if (u > 0) strip(x - w, lerp(z1, z0, u), x + w, z1);
+  }
+  for (let z = Math.ceil(z0); z <= z1; z++) {
+    const u = grown ? grown('z', z) : 1;
+    if (u > 0) strip(lerp(0, x0, u), z - w, lerp(0, x1, u), z + w);
+  }
+  ctx.fill();
+  ctx.restore();
+}
+/** The glowing block itself: cream with an amber heart, and light round it. (x, y, z) = middle of its foot, tip = how far it leans in the air */
+export function glowBlock(ctx, C, { x, y, z, size = 0.74, tip = 0, on = 1, turn = 0, grow = 1 }) {
+  const w = size / 2;
+  const at = (a, b, c) => {
+    const [ca, sa] = [Math.cos(tip), Math.sin(tip)];
+    const [ct, st] = [Math.cos(turn), Math.sin(turn)];
+    const [px, py] = [a * ca + (b - w) * sa, (b - w) * ca - a * sa + w];
+    return [x + px * ct - c * st, y + py, z + px * st + c * ct];
+  };
+  const corner = (a, b, c) => at(a * w, b * size * grow, c * w);
+  const middle = C.p(x, y + w, z);
+  const k = middle[2] * size;
+  if (on > 0) {
+    shine(ctx, middle[0], middle[1], k * 4.6, '#f0a23c', 0.55 * on);
+    shine(ctx, middle[0], middle[1], k * 1.7, '#ffe2a0', 0.7 * on);
+  }
+  const sides = [
+    [[[-1, 0, 1], [-1, 0, -1], [-1, 1, -1], [-1, 1, 1]], ['#c99a5e', '#fbe6b4']], [[[1, 0, -1], [1, 0, 1], [1, 1, 1], [1, 1, -1]], ['#c99a5e', '#fbe6b4']],
+    [[[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], ['#a97a4a', '#e8c98e']], [[[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], ['#eeddb0', '#fffef4']], [[[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]], ['#e6d3a2', '#fff9e2']],
+  ];
+  for (const [corners, [off, lit]] of sides) {
+    const p = corners.map((c) => C.p(...corner(...c)));
+    let turned = 0;
+    p.forEach((one, i) => {
+      const next = p[(i + 1) % 4];
+      turned += one[0] * next[1] - next[0] * one[1];
+    });
+    if (turned >= 0) continue; // the corners run the other way round: we look at the back of this side
+    fill(ctx, poly(p), mixc(off, lit, on));
+  }
+  const front = [[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]].map((c) => C.p(...corner(...c)));
+  const heart = [(front[0][0] + front[2][0]) / 2, (front[0][1] + front[2][1]) / 2];
+  const r = k * 0.23;
+  if (r > 2 && grow > 0.8) {
+    solid(ctx, circ(heart[0], heart[1], r), { fill: mixc('#b9762f', '#f6a92f', on), light: [-0.6, -0.8], lit: '#fff0b4', litW: r * 0.8, shade: '#b5651f', shadeW: r * 0.7 });
+    line(ctx, [front[3], front[2]], '#fffef4', Math.max(1, k * 0.03), { a: 0.9 });
+  }
+}
+
+/** The stones on their way to the slot: 0.8 – 0.8 – 1.6 – 1.6 – 2.4, the slot is the sixth place */
+export const SLOT = { x: 6.5, y: 2.4 };
+
+/**
+ * The field in the light of its one block, painted from the back to the front.
+ * o: { lamp, cube: { x, y, z, tip, on, grow }, up: (stone) → 0…1 how far it has risen, moon 0…1 white light everywhere, grown (joints), board 0…1 = only the 20 × 10 tiles, lying on something,
+ *   things: [{ z, draw(), shade: [x0, x1, y0, y1, z0, z1] }], onFloor: () => drawn on the tiles, over the shadows, cold: lamp in cyan }
+ */
+export function playField(ctx, C, { lamp, cube = null, up = () => 1, moon = 0, grown = null, board = 0, things = [], onFloor = null, cold = null, wide = 14 }) {
+  const lamps = cold ? [lamp, cold] : [lamp];
+  const tiles = C.face([[-GAME.x, 0, -GAME.z], [GAME.x, 0, -GAME.z], [GAME.x, 0, GAME.z], [-GAME.x, 0, GAME.z]]);
+  const all = C.face([[-90, 0, -60], [90, 0, -60], [90, 0, 120], [-90, 0, 120]]);
+  const night = (outline, a) => {
+    ctx.save();
+    ctx.globalAlpha *= a;
+    fill(ctx, poly(outline), grad(ctx, 0, Math.min(...outline.map((p) => p[1])), 0, 1080, '#16246a', [0.35, NIGHTFLOOR], [1, '#0a1240']));
+    ctx.restore();
+  };
+  // while the camera leaves, the endless floor goes out and only the board stays
+  const model = board > 0.5;
+  const ground = poly(model ? tiles : all);
+  if (board < 1) night(all, 1 - board);
+  if (board > 0) night(tiles, 1);
+  if (moon > 0) litFloor(ctx, C, [{ at: [C.at[0], 0, C.at[2] + 9], reach: 16, power: 0.55 }], MOONFLOOR, { all: 0.36, grain: 0.34, a: moon, layer: 1, clip: ground });
+  if (cold) litFloor(ctx, C, [cold], COOLFLOOR, { grain: 0.42, layer: 2, clip: poly(tiles) });
+  litFloor(ctx, C, [lamp], WARMFLOOR, { grain: 0.42, clip: ground });
+  joints(ctx, C, { x0: model ? -GAME.x : -wide, x1: model ? GAME.x : wide, z0: model ? -GAME.z : Math.floor(C.at[2]), z1: model ? GAME.z : 34, grown, clip: ground, col: mixc('#0a1038', '#6f80c4', moon), a: 0.62 });
+
+  const bodies = [];
+  for (const stone of FIELDSTONES) {
+    const u = up(stone);
+    if (u <= 0.01) continue;
+    const [column, row, height, stuff] = stone;
+    bodies.push({ z: row, x: column + 0.5, shade: [column, column + 1, 0, height * u, row, row + 1], draw: () => litBox(ctx, C, [column + 0.02, column + 0.98, 0, height * u, row + 0.02, row + 0.98], lamps, stuff, { ambient: moon * 0.5 }) });
+  }
+  for (const thing of things) bodies.push({ x: -99, ...thing });
+
+  // all shadows as one shape, otherwise they would add up where they cross
+  ctx.save();
+  ctx.beginPath();
+  ground(ctx);
+  ctx.clip();
+  const main = cold && cold.power > 0.4 ? cold : lamp;
+  ctx.beginPath();
+  for (const { shade } of bodies) {
+    if (!shade) continue;
+    const outline = boxShade(C, shade, main);
+    if (outline.length > 2) poly(outline)(ctx);
+  }
+  ctx.fillStyle = mixc('#0b1242', '#8898d8', moon);
+  ctx.globalAlpha *= 0.9 * Math.min(1, main.power * 1.6 + moon);
+  ctx.fill('nonzero');
+  ctx.restore();
+  onFloor?.();
+
+  if (cube && (cube.grow ?? 1) > 0.02) bodies.push({ z: cube.z - 0.45, x: Math.abs(C.sw) > 0.3 ? cube.x : -99, top: true, draw: () => glowBlock(ctx, C, cube) });
+  // looking along the rows: from far to near. Seen from the side, the depth counts along the line of sight
+  const deep = (body) => (body.x === -99 ? 0 : body.x) * C.sw + (body.z + 0.5) * C.cw;
+  // seen from above, what lies on the stones comes last
+  const above = C.q.phi > 40 ? bodies.filter((body) => body.top) : [];
+  for (const body of above) bodies.splice(bodies.indexOf(body), 1);
+  bodies.sort(Math.abs(C.sw) > 0.3 ? (one, two) => deep(two) - deep(one) : (one, two) => two.z - one.z || Math.abs(two.x - C.at[0]) - Math.abs(one.x - C.at[0])).concat(above).forEach((body) => body.draw());
+}
+/** The large round button of 2.23, a lamp itself: (x, z) = its middle on the tiles, r = radius of the lid, down 0…1 = pressed, hot 0…1 = it flares up */
+export function lampButton(ctx, C, { x, z, h = 0.34, r = 0.62, down = 0, hot = 0 }) {
+  const lamp = { at: [x, h + 1.1, z], reach: 1.6, power: 1.2, col: 'warm' };
+  const w = r * 1.42;
+  litBox(ctx, C, [x - w, x + w, 0, h, z - w, z + w], [lamp], 'wood', { ambient: 0.1 });
+  const ring = (y, radius) => Array.from({ length: 56 }, (_, i) => C.p(x + Math.cos((i / 56) * TAU) * radius, y, z + Math.sin((i / 56) * TAU) * radius));
+  const top = h + lerp(0.3, 0.05, down);
+  fill(ctx, poly(ring(h + 0.01, r * 1.18)), '#2a1430');
+  wire(ctx, poly(ring(h + 0.012, r * 1.18)), '#ffce7a', Math.max(1, 0.03 * C.p(x, h, z)[2]), 0.8);
+  fill(ctx, poly(hull([...ring(h, r), ...ring(top, r)].map(([a, b]) => [a, b]))), '#e2932f');
+  fill(ctx, poly(ring(top, r)), mixc('#fff3c8', '#fffef6', hot));
+  wire(ctx, poly(ring(top, r * 0.82)), '#ffd98a', Math.max(1, 0.022 * C.p(x, top, z)[2]), 0.7 * (1 - hot));
+  const [a, b, k] = C.p(x, top, z);
+  return { at: [a, b], r: r * k, top };
+}
+/** A tower of game blocks that comes out of the floor: the joints ride up with it. [x, z] = middle, w = width, high = how far it stands out, block = height of one block */
+export function blockTower(ctx, C, { x, z, w, high, block, stuff = 'blue' }, lamps, o = {}) {
+  if (high <= 0.02) return;
+  const [x0, x1, z0, z1] = [x - w / 2, x + w / 2, z - w / 2, z + w / 2];
+  litBox(ctx, C, [x0, x1, 0, high, z0, z1], lamps, stuff, { ambient: 0.1, ...o });
+  const k = C.p(x, high / 2, z)[2];
+  for (let y = high - block; y > 0; y -= block) {
+    for (const [one, two, normal] of [[[x0, y, z0], [x1, y, z0], [0, 0, -1]], [[x0, y, z1], [x0, y, z0], [-1, 0, 0]], [[x1, y, z0], [x1, y, z1], [1, 0, 0]]]) {
+      if (!C.sees(one, normal)) continue;
+      const ends = C.face([one, two, two]);
+      if (ends.length < 2) continue;
+      line(ctx, [ends[0], ends[1]], '#050a2c', Math.max(1.4, 0.055 * block * k), { cap: 'butt' });
+      const light = C.face([[one[0], y - 0.05 * block, one[2]], [two[0], y - 0.05 * block, two[2]], [two[0], y - 0.05 * block, two[2]]]);
+      if (light.length >= 2) line(ctx, [light[0], light[1]], '#8fb4f2', Math.max(0.8, 0.02 * block * k), { a: 0.55, cap: 'butt' });
+    }
+  }
+}
+
+/** A round button on a short column. down 0…1 = pressed */
+export function pressButton(ctx, C, { x, z, h = 0.62, r = 0.2, down = 0, col = 'gold' }, lamps, glowing = 0) {
+  litBox(ctx, C, [x - 0.27, x + 0.27, 0, h, z - 0.27, z + 0.27], lamps, 'pale');
+  const ring = (y, radius) => Array.from({ length: 28 }, (_, i) => C.p(x + Math.cos((i / 28) * TAU) * radius, y, z + Math.sin((i / 28) * TAU) * radius));
+  const top = h + lerp(0.15, 0.04, down);
+  const light = Math.min(1, lamps.reduce((sum, lamp) => sum + arrives(lamp, x, top, z, 0, 0.6, -0.8), 0.25));
+  const [dark, side, lit] = col === 'gold' ? ['#5c3a1e', '#c07f2c', '#ffd46a'] : ['#51548e', '#b5a5b4', '#fff3cf'];
+  fill(ctx, poly(ring(h + 0.01, r * 1.25)), '#0a1038');
+  fill(ctx, poly(hull([...ring(h, r), ...ring(top, r)].map(([a, b]) => [a, b]))), mixc(dark, side, light));
+  const lid = poly(ring(top, r));
+  fill(ctx, lid, mixc(side, lit, Math.max(light, glowing)));
+  const [a, b, k] = C.p(x, top, z);
+  if (glowing > 0) shine(ctx, a, b, k * 0.9, '#ffc65a', 0.8 * glowing);
+}
+
+/** A board on a post that turns round the post. words = [front, back]; turn 0 = the front looks at us */
+export function turnBoard(ctx, C, { x, z, y, w, h, turn, words }, lamp) {
+  const [cs, sn] = [Math.cos(turn), Math.sin(turn)];
+  const thick = 0.07;
+  const at = (u, v, side) => [x + cs * u * (w / 2) + sn * thick * side, y + v * (h / 2), z + sn * u * (w / 2) - cs * thick * side];
+  litBox(ctx, C, [x - 0.07, x + 0.07, 0, y - h / 2 + 0.05, z - 0.07, z + 0.07], [lamp], 'wood');
+  const front = C.sees(at(0, 0, 1), [sn, 0, -cs]) ? 1 : -1;
+  const normal = [sn * front, 0, -cs * front];
+  const left = front; // seen from behind, left and right are the other way round
+  // the narrow side of the board
+  for (const u of [-1, 1]) {
+    if (C.sees(at(u, 0, 0), [cs * u, 0, sn * u])) fill(ctx, poly(C.face([at(u, 1, 1), at(u, 1, -1), at(u, -1, -1), at(u, -1, 1)])), '#6b4a3a');
+  }
+  const name = words[front > 0 ? 0 : 1];
+  const picture = memo(`2.02 board ${name}`, () => {
+    const [pic, own] = canvas(1200, Math.round((1200 * h) / w));
+    const tall = pic.height;
+    own.fillStyle = grad(own, 0, 0, 1200, tall, '#fff6d8', [0.6, '#f3e2b4'], [1, '#dcc08a']);
+    own.fillRect(0, 0, 1200, tall);
+    own.strokeStyle = '#b98f52';
+    own.lineWidth = 26;
+    own.strokeRect(13, 13, 1174, tall - 26);
+    const size = name.length > 8 ? 188 : 330;
+    type(own, name, 600, size === 188 ? 262 : 322, { size, col: '#10153f', align: 'center' });
+    own.fillStyle = '#10153f';
+    own.fillRect(90, 372, 1020, 10);
+    for (const [px, py] of [[120, 452], [1080, 452], [120, tall - 90], [1080, tall - 90]]) {
+      fill(own, circ(px + 6, py + 9, 17), rgba('#7a5a3a', 0.45));
+      solid(own, circ(px, py, 17), { fill: '#e39a35', light: [-0.6, -0.8], lit: '#fff0b8', litW: 13 });
+    }
+    return freeze(pic);
+  });
+  bent(ctx, picture, (v) => {
+    const u = (v * 2 - 1) * left;
+    return { a: C.p(...at(u, 1, front)), b: C.p(...at(u, -1, front)) };
+  }, 28, { vertical: true });
+  // the lamp: what it does not reach sinks into the blue of the night
+  const corners = [at(-1, 1, front), at(1, 1, front), at(1, -1, front), at(-1, -1, front)];
+  const face = poly(C.face(corners));
+  const light = corners.map((p) => Math.min(1, arrives(lamp, ...p, ...normal) * 1.9));
+  const [most, least] = [Math.max(...light), Math.min(...light)];
+  const [bright, dim] = [C.p(...corners[light.indexOf(most)]), C.p(...corners[light.indexOf(least)])];
+  clipTo(ctx, face, () => {
+    fill(ctx, face, rgba('#1a1c58', 0.9 * (1 - most)));
+    speck(ctx, dim[0], dim[1], lerp(dim[0], bright[0], 0.95), lerp(dim[1], bright[1], 0.95), '#2a2562', clamp(0.75 * (most - least) + 0.15), { soft: 0.3, grain: 0.6 });
+  });
+}
+
+// =====================================================================================================================
+// THE ARENA (2.06 – 2.09, 2.25), in metres: a board as big as a house at z = 0, a stand on the right with its rows running away from us.
+// The stand can go flat: then its rows are garden beds
+// =====================================================================================================================
+export const ARENA = { ground: -13, stand: 13, tread: 0.92, riser: 0.44, rows: 13 };
+/** What a warm lamp makes of a dark surface, v 0…1: blue, dusk violet, amber, cream */
+export const warmTone = (v, dark = '#141f5e') => {
+  const stops = [[0, dark], [0.16, '#4a3568'], [0.4, '#a86d58'], [0.68, '#e9b266'], [1, '#fff0c4']];
+  let k = 1;
+  while (k < stops.length - 1 && v > stops[k][0]) k++;
+  const [[v0, a], [v1, b]] = [stops[k - 1], stops[k]];
+  return mixc(a, b, Math.round(clamp((v - v0) / (v1 - v0)) * 24) / 24);
+};
+
+const rowAtX = (i) => ARENA.stand + i * ARENA.tread;
+/** Height of the floor of row i. flat 0…1 = the steps go down to one level */
+export const rowFloor = (i, flat = 0) => ARENA.ground + Math.max(0, i) * ARENA.riser * (1 - flat);
+const BED = { at: 0.4, high: 0.2 };
+export const ridgeTop = (i) => [rowAtX(i) + BED.at, ARENA.ground + BED.high];
+
+/** The ground in front of the board, in its light */
+export function arenaGround(ctx, C, lamps, { col = ['#101a52', '#0a1140'], a = 1 } = {}) {
+  const far = C.face([[-90, ARENA.ground, -60], [90, ARENA.ground, -60], [90, ARENA.ground, 120], [-90, ARENA.ground, 120]]);
+  if (far.length < 3) return;
+  fill(ctx, poly(far), grad(ctx, 0, Math.min(...far.map((p) => p[1])), 0, H, col[0], col[1]));
+  litFloor(ctx, C, lamps, WARMFLOOR, { y: ARENA.ground, grain: 0.42, a });
+}
+
+/** What the cyan lamp makes of earth, v 0…1 */
+export const coldTone = (v, dark = '#101a52') => {
+  const stops = [[0, dark], [0.2, '#15407c'], [0.5, '#2389ae'], [0.8, '#7fd8f0'], [1, '#e2faff']];
+  let k = 1;
+  while (k < stops.length - 1 && v > stops[k][0]) k++;
+  const [[v0, a], [v1, b]] = [stops[k - 1], stops[k]];
+  return mixc(a, b, Math.round(clamp((v - v0) / (v1 - v0)) * 24) / 24);
+};
+
+/**
+ * The stand on the right (side 1) or left (−1): steps and empty seats, painted from the outside towards the eye.
+ * flat 0…1 the steps sink to one level · ridge 0…1 every row rises to the ridge of a garden bed · seats 0…1 how far they stand up · lamp = the board, or cold: the machine
+ * z0, z1 = from where to where the rows run · first = number of the first row (negative ones lie on the ground in front of the stand) · between(i) → drawn right after row i
+ */
+export function sideStand(ctx, C, lamp, { side = 1, flat = 0, ridge = 0, seats = 1, z0 = -24, z1 = 12, first = 0, rows = ARENA.rows, between = null, dark = '#121b56', cold = 0 } = {}) {
+  // looking along the rows, they end at the eye; looking across them, nothing is cut off
+  const near = C.cw > 0.75 ? Math.max(z0, C.at[2] + 0.25) : z0;
+  const eyeRow = clamp((side * C.at[0] - ARENA.stand) / ARENA.tread, first - 1, rows);
+  const order = Array.from({ length: rows - first }, (_, n) => first + n).sort((a, b) => Math.abs(b + 0.5 - eyeRow) - Math.abs(a + 0.5 - eyeRow));
+  const tone = (v) => (cold > 0 ? mixc(warmTone(v, dark), coldTone(v, dark), cold) : warmTone(v, dark));
+  const light = (x, y, z, nx, ny) => Math.min(1, arrives(lamp, x * side, y, z, nx * side, ny, 0) * 1.5);
+  // one long strip that runs into the depth: [x, y] left edge, [x, y] right edge of its cross-section
+  const strip = (one, two) => {
+    const [wx, wy] = [two[0] - one[0], two[1] - one[1]];
+    const long = Math.hypot(wx, wy);
+    if (long < 0.01) return;
+    const [nx, ny] = [-wy / long, wx / long];
+    const corners = [[one[0] * side, one[1], near], [one[0] * side, one[1], z1], [two[0] * side, two[1], z1], [two[0] * side, two[1], near]];
+    if (!C.sees(corners[0], [nx * side, ny, 0])) return;
+    const outline = C.face(corners);
+    if (outline.length < 3) return;
+    const shape = poly(outline);
+    const [x, y] = [(one[0] + two[0]) / 2, (one[1] + two[1]) / 2];
+    const [v0, v1] = [light(x, y, near + 1.5, nx, ny), light(x, y, Math.max(near + 1.6, lamp.at[2]), nx, ny)];
+    fill(ctx, shape, tone(v0));
+    const [from, to] = [C.p(x * side, y, Math.min(z1, Math.max(near + 2, lamp.at[2]))), C.p(x * side, y, near + 1)];
+    if (v1 > 0.04 && Math.hypot(from[0] - to[0], from[1] - to[1]) > 8) clipTo(ctx, shape, () => speck(ctx, from[0], from[1], to[0], to[1], tone(Math.min(1, v1 * 1.12)), 0.95, { soft: 0.25, grain: 0.6 }));
+  };
+  for (const i of order) {
+    const [x0, x1] = [rowAtX(i), rowAtX(i + 1)];
+    const [y, below] = [rowFloor(i, flat), rowFloor(i - 1, flat)];
+    const top = [x0 + BED.at * ridge, y + BED.high * ridge];
+    strip([x0, i > first ? below : y], top);
+    strip(top, [x1, y]);
+    if (seats > 0.02 && i >= 0) seatRow(ctx, C, i, { side, y, near, z1, up: seats, light, tone });
+    between?.(i);
+  }
+}
+const SEAT = { pitch: 0.58, wide: 0.5, from: 0.4, to: 0.93 };
+/** One row of folded seats from far to near: the lit front where we look at it, the dark back with a thin bright edge where we look from behind */
+function seatRow(ctx, C, i, { side, y, near, z1, up, light, tone }) {
+  const x = rowAtX(i) + 0.5;
+  const front = side * C.at[0] < x;
+  const [low, high] = [y + SEAT.from * up, y + SEAT.to * up];
+  const first = Math.ceil(near / SEAT.pitch);
+  for (let n = Math.floor(z1 / SEAT.pitch); n >= first; n--) {
+    const [za, zb] = [n * SEAT.pitch, n * SEAT.pitch + SEAT.wide];
+    const [p] = [C.p(x * side, high, za)];
+    if (p[0] < -300 || p[0] > W + 300 || p[3] < C.closest) continue;
+    const v = light(x, high, za, -0.96, 0.28);
+    const lean = 0.1;
+    const back = C.face([[x * side, low, za], [x * side, low, zb], [(x + lean) * side, high, zb], [(x + lean) * side, high, za]]);
+    if (back.length < 3) continue;
+    const k = p[2];
+    // the narrow side towards us
+    const edge = C.face([[x * side, low, za], [(x + 0.07) * side, low, za], [(x + lean + 0.07) * side, high, za], [(x + lean) * side, high, za]]);
+    if (front) {
+      fill(ctx, poly(back), tone(v * 1.05));
+      if (k > 70) {
+        const pan = C.face([[(x - 0.07) * side, low - 0.02, za + 0.04], [(x - 0.07) * side, low - 0.02, zb - 0.04], [(x - 0.03) * side, high - 0.12, zb - 0.04], [(x - 0.03) * side, high - 0.12, za + 0.04]]);
+        fill(ctx, poly(pan), tone(v * 0.8));
+      }
+      fill(ctx, poly(edge), tone(v * 0.3));
+    } else {
+      fill(ctx, poly(back), mixc('#0c1448', '#241f5c', v));
+      fill(ctx, poly(edge), tone(v * 0.45));
+    }
+    if (k > 26) line(ctx, [C.p((x + lean) * side, high, za), C.p((x + lean) * side, high, zb)], tone(Math.min(1, v * 1.5 + 0.12)), Math.max(1, 0.035 * k), { a: 0.95 });
+  }
+}
+
+// ---------- the garden (2.09, 2.25): beds, flowers from the printer, a fence of golden wire, one plant that nobody has ever seen ----------
+/** The same flower again and again, painted once in three sizes. Its foot is the middle of the lower edge */
+const flowerPicture = (wanted) => {
+  const px = wanted > 260 ? 420 : wanted > 110 ? 200 : 84;
+  return memo(`2.09 flower ${px}`, () => {
+    const [pic, own] = canvas(px, px);
+    own.scale(px / 420, px / 420);
+    limbLine(own, [[210, 416], [206, 330], [212, 240], [210, 150]], 13, '#1f7f9c');
+    for (const [side, y] of [[-1, 330], [1, 290]]) {
+      const leaf = blob([[210, y], [210 + side * 46, y - 40], [210 + side * 104, y - 52], [210 + side * 70, y - 4]]);
+      solid(own, leaf, { fill: '#1d6f92', light: [-0.8, -0.5], lit: '#7fdcf4', litW: 26, shade: '#0d3a63', shadeW: 24 });
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * TAU - Math.PI / 2;
+      const petal = blob(xf([[14, 0], [52, -27], [92, -20], [104, 0], [92, 20], [52, 27]], { x: 210, y: 128, r: a, s: 1 }));
+      solid(own, petal, { fill: '#8fdcf0', light: [-0.8, -0.5], lit: '#f2fdff', litW: 30, shade: '#2a86ae', shadeW: 24 });
+    }
+    solid(own, circ(210, 128, 27), { fill: '#0f4a74', light: [-0.8, -0.5], lit: '#58c3e4', litW: 16, shade: '#07264a', shadeW: 14 });
+    return freeze(pic);
+  });
+};
+const limbLine = (ctx, points, w, col) => line(ctx, curveOpen(points, 8), col, w);
+/** grown(i, n) 0…1.1 = how far the flower in bed i, place n has come out. Beds first…last, one place every 0.9 m */
+export function flowers(ctx, C, first, last, grown, { z0 = -22, z1 = 14, tall = 0.95 } = {}) {
+  const near = C.cw > 0.75 ? Math.max(z0, C.at[2] + 0.7) : z0;
+  for (let n = Math.floor(z1 / 0.9); n >= near / 0.9; n--) for (let i = first; i <= last; i++) {
+    const u = grown(i, n);
+    if (u <= 0.02) continue;
+    const [x, y] = ridgeTop(i);
+    const [a, b, k] = C.p(x, y, n * 0.9);
+    const high = tall * k * u;
+    if (high < 3 || a < -high || a > W + high || b - high > H) continue;
+    ctx.drawImage(flowerPicture(high), a - high / 2, b - high * 0.99, high, high);
+  }
+}
+
+/** Rows of the golden wire: as many as the net on the wall of 2.10 has, because one becomes the other */
+export const WIRE = { rows: 11, high: 1.5, foot: 0.08, seen: 1.84 };   // seen = how far away the eye is when the fence turns into the net
+/** Golden wire between posts along the line x, from z0 (near) to z1. net 0…1 how far it is unrolled from the far end · sag 0…1 it still hangs loose at the near end */
+export function wireFence(ctx, C, { x, y = ARENA.ground, z0, z1, net = 1, tone = '#f0b445', sag = 0, w = 0.0085, fall = 0, a = 1 }) {
+  const step = WIRE.high / WIRE.rows;
+  const from = lerp(z1, z0, net);
+  // fall = how far it has gone over, 0 upright … 90 flat on our side
+  const [lies, stands] = [Math.sin((fall * Math.PI) / 180), Math.cos((fall * Math.PI) / 180)];
+  const at = (z, v) => {
+    const up = WIRE.foot + WIRE.high * v * (1 - sag * 0.45 * Math.exp(-Math.abs(z - z0) * 1.1));
+    const wave = fall > 1 ? 0.05 * Math.sin(z * 5.1 + v * 7) * lies : 0;
+    return C.p(x + up * lies, y + 0.02 + up * stands + wave, z);
+  };
+  // depth of a place on the fence, so that nothing behind the lens is drawn
+  const ahead = (z) => C.p(x, y + 0.8, z)[3];
+  let cut = from;
+  while (cut < z1 && ahead(cut) < C.closest + 0.12) cut += 0.05;
+  if (cut >= z1) return;
+  const strokes = new Map();
+  const add = (p, q, k) => {
+    if (Math.max(p[0], q[0]) < -20 || Math.min(p[0], q[0]) > W + 20) return;
+    const width = Math.max(0.6, Math.round(w * k * 2) / 2);
+    if (!strokes.has(width)) strokes.set(width, []);
+    strokes.get(width).push(p, q);
+  };
+  const stops = [];
+  for (let z = cut; z < z1; z += Math.max(step, ahead(z) * 0.07)) stops.push(z);
+  stops.push(z1);
+  for (let i = 0; i <= WIRE.rows; i++) for (let n = 1; n < stops.length; n++) {
+    const [p, q] = [at(stops[n - 1], i / WIRE.rows), at(stops[n], i / WIRE.rows)];
+    add(p, q, Math.min(p[2], q[2]));
+  }
+  // far away the upright wires stand too close to count: there only every second, fourth … one is drawn
+  for (let n = Math.ceil(cut / step); n * step <= z1; n++) {
+    const k = C.p(x, y, n * step)[2];
+    const every = k > 90 ? 1 : k > 45 ? 2 : k > 22 ? 4 : 8;
+    if (n % every) continue;
+    const parts = sag > 0.02 || fall > 1 ? 6 : 1;
+    const line_ = Array.from({ length: parts + 1 }, (_, i) => at(n * step, i / parts));
+    for (let i = 1; i < line_.length; i++) add(line_[i - 1], line_[i], k);
+  }
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.lineCap = 'round';
+  for (const [width, ends] of strokes) {
+    ctx.beginPath();
+    for (let i = 0; i < ends.length; i += 2) {
+      ctx.moveTo(ends[i][0], ends[i][1]);
+      ctx.lineTo(ends[i + 1][0], ends[i + 1][1]);
+    }
+    ctx.strokeStyle = tone;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/** One post, wood in the light from the left. lift = how far it is still above its place */
+export function post(ctx, C, { x, z, y = ARENA.ground, high = 1.75, lift = 0, lit = 1, col = ['#5a3a34', '#ffd98e', '#2a1c40'] }) {
+  const [foot, head] = [C.p(x, y + lift, z), C.p(x, y + lift + high, z)];
+  const k = foot[2];
+  if (foot[3] <= C.closest || foot[0] < -200 || foot[0] > W + 200) return null;
+  const w = 0.06 * k;
+  const shape = rrect(head[0] - w, head[1], 2 * w, foot[1] - head[1], w * 0.5);
+  solid(ctx, shape, { fill: col[0], light: [-1, -0.2], lit: col[1], litW: w * 1.4 * lit, shade: col[2], shadeW: w * 1.2 });
+  return { foot, head, k };
+}
+/** What the plant is made of: in your light and in the light of the machine */
+const PLANT = {
+  amber: { leaf: '#d68f3a', lit: '#fff0b8', shade: '#6a2f50', stem: '#a9643a', tooth: '#f0b84e', outer: '#e2902a', outerLit: '#ffe39a', outerShade: '#8f4a33', inner: '#ffd36a', innerLit: '#fffbe2', innerShade: '#d9822a', glow: '#ffb347', earth: '#6a3c44', earthLit: '#f3b774', cast: '#7a3f4e' },
+  cyan: { leaf: '#1f86a8', lit: '#cdf7ff', shade: '#102a66', stem: '#1b6f96', tooth: '#7fdcf2', outer: '#2fa3c8', outerLit: '#d9f9ff', outerShade: '#123f7c', inner: '#aeeeff', innerLit: '#ffffff', innerShade: '#3aa7cf', glow: '#4fd2f5', earth: '#123a72', earthLit: '#8fe0f4', cast: '#070b30' },
+};
+/**
+ * The plant that nobody has ever seen: a crooked stem on a mound of earth, three leaves that do not belong together (a fan, a comb, a snail), and a blossom of two squares with a lamp in it.
+ * h = its height in px, u 0…1 how far it has grown, heart 0…1: the lamp is still in the blossom
+ */
+export function strangePlant(ctx, x, y, h, t, { u = 1, on = 1, dir = 1, tone = 'amber', heart = 1 } = {}) {
+  if (u <= 0.02) return null;
+  const m = PLANT[tone];
+  const k = (h / 100) * u;
+  const sways = 1.2 * sway(t, 7, 0.7);
+  const P2 = (points) => points.map(([a, b]) => [x + dir * (a + sways * (Math.max(0, b) / 100) ** 2) * k, y - b * k]);
+  const stem = P2([[0, -1], [5, 13], [-4, 29], [4, 46], [11, 58], [4, 70], [-3, 80]]);
+  const [bx, by] = stem[6];
+  if (on > 0) shine(ctx, bx, by, 70 * k, m.glow, 0.75 * on);
+  const light = [bx, by, 'p'];
+  // where it stands: a mound of earth in the light of the blossom, and its shadow
+  const mound = blob([[x - 15 * k, y + 3 * k], [x - 8 * k, y - 3.4 * k], [x + 1 * k, y - 5.4 * k], [x + 9 * k, y - 3 * k], [x + 16 * k, y + 3 * k], [x, y + 5.6 * k]]);
+  fill(ctx, ell(x + 3 * k * dir, y + 4.4 * k, 25 * k, 4.6 * k), rgba(m.cast, 0.62));
+  solid(ctx, mound, { fill: m.earth, light: [0, -1], lit: m.earthLit, litW: 5 * k, shade: '#0d1246', shadeW: 5 * k });
+  const BODY = { fill: m.leaf, lit: m.lit, shade: m.shade, light };
+  // the snail winds off behind the stem
+  const snail = [];
+  for (let i = 0; i <= 44; i++) {
+    const a = (i / 44) * 2.3 * TAU;
+    const r = 12.5 * (1 - i / 50);
+    snail.push([-19 - r * Math.cos(a), 63 + r * Math.sin(a)]);
+  }
+  const roll = curveOpen(P2([[3, 66], [-2, 71], ...snail.slice(6)]), 2);
+  line(ctx, roll, m.shade, 5.2 * k);
+  line(ctx, roll, m.leaf, 3.8 * k);
+  line(ctx, roll.map(([a, b]) => [a + 0.7 * k * dir, b - 0.7 * k]), m.lit, 1.2 * k, { a: 0.85 });
+  // the comb
+  const back = curveOpen(P2([[4, 44], [19, 38], [35, 41], [50, 52]]), 10);
+  for (let i = 1; i < 8; i++) {
+    const p = back[Math.min(back.length - 1, Math.round((i / 7.4) * (back.length - 1)))];
+    const long = (19 - i * 1.7) * k;
+    line(ctx, [p, [p[0] + dir * 2.2 * k, p[1] + long]], m.shade, 4 * k);
+    line(ctx, [p, [p[0] + dir * 2.2 * k, p[1] + long]], m.tooth, 2.7 * k);
+  }
+  line(ctx, back, m.shade, 5.4 * k);
+  line(ctx, back, m.leaf, 4 * k);
+  line(ctx, back.map(([a, b]) => [a, b - 1 * k]), m.lit, 1.3 * k, { a: 0.85 });
+  solid(ctx, limb(stem, [4.6, 4.1, 3.7, 3.3, 3, 2.7, 2.4].map((v) => v * k), { capB: 0.5 }), { ...BODY, fill: m.stem, litW: 4 * k, shadeW: 3.4 * k });
+  // the fan, with its ribs
+  const fan = P2([[-3, 27], [-22, 18], [-46, 24], [-60, 40], [-53, 47], [-50, 41], [-42, 55], [-37, 47], [-28, 61], [-25, 50], [-13, 60], [-12, 45]]);
+  solid(ctx, blob(fan, 0.45), { ...BODY, litW: 7 * k, shadeW: 9 * k });
+  for (const [a, b] of [[-50, 36], [-40, 46], [-27, 52], [-16, 50]]) line(ctx, P2([[-4, 28], [a * 0.55, 28 + (b - 28) * 0.6], [a, b]]), m.shade, 1.1 * k, { a: 0.6 });
+  // the blossom: two squares turned against each other round the glowing heart
+  const square = (r, turn) => poly([0, 1, 2, 3].map((i) => [bx + r * k * Math.cos(turn + (i * Math.PI) / 2), by + r * k * Math.sin(turn + (i * Math.PI) / 2)]));
+  const spin = 0.12 * sway(t, 3, 0.6);
+  solid(ctx, square(21, 0.15 + spin), { fill: m.outer, light, lit: m.outerLit, litW: 9 * k, shade: m.outerShade, shadeW: 6 * k });
+  solid(ctx, square(16.5, 0.92 - spin), { fill: m.inner, light, lit: m.innerLit, litW: 8 * k, shade: m.innerShade, shadeW: 5 * k });
+  fill(ctx, circ(bx, by, 6.6 * k), mixc(m.shade, '#fffdf0', heart));
+  return { blossom: [bx, by], k };
+}
+
+/** A sign with the name of a month on a post of the fence: it hangs to the left of its post and looks at us. lit 0…1 */
+export function monthSign(ctx, C, { x, z, y = ARENA.ground, w = 0.86, h = 0.3, high = 1.66, name, lit = 0, swing = 0 }) {
+  const at = (u, v) => C.p(x + 0.05 - w * (1 - u), y + high - h * (1 - v) + swing * (1 - u) * 0.3, z - 0.07);
+  const corners = [at(0, 1), at(1, 1), at(1, 0), at(0, 0)];
+  if (corners.some((p) => p[3] <= C.closest)) return;
+  const k = corners[0][2];
+  const board = poly(corners);
+  if (lit > 0) shine(ctx, (corners[0][0] + corners[1][0]) / 2, (corners[0][1] + corners[2][1]) / 2, 0.75 * k, '#ffc04e', 0.55 * lit, { flat: 0.6 });
+  solid(ctx, board, { fill: mixc('#b9823f', '#f6d58a', lit), light: [0.7, -0.6], lit: mixc('#f3cf8a', '#fffbe6', lit), litW: 0.2 * k, shade: mixc('#5c3244', '#c98a42', lit), shadeW: 0.14 * k });
+  wire(ctx, board, '#fff0c4', Math.max(0.8, 0.008 * k), 0.4 + 0.5 * lit);
+  if (k > 34) wordOn(ctx, (a, b) => at(a / w, b / h), name, w / 2, 0.075, 0.205, { col: '#141845', align: 'center' });
+}
+
+const BULB = 64;
+/** One light bulb, painted once in three sizes: 'off', 'gold' or 'half' (the left half glows cyan) */
+const bulbPicture = (kind, wanted) => {
+  const px = wanted > 210 ? 320 : wanted > 110 ? 180 : 100;
+  return memo(`2.06 bulb ${kind} ${px}`, () => {
+    const size = BULB * 5;
+    const [pic, own] = canvas(px, px);
+    own.scale(px / size, px / size);
+    const m = size / 2;
+    const glass = circ(m, m, BULB * 0.78);
+    if (kind === 'gold') {
+      speckR(own, m, m, BULB * 0.7, BULB * 2.4, '#f0a23c', 0.85, { soft: 0.35, grain: 0.6, top: 0.8 });
+      fill(own, circ(m, m, BULB * 1.05), rgba('#ffd06a', 0.5));
+      solid(own, glass, { fill: '#ffe9a8', light: [-0.4, -0.8], lit: '#fffef4', litW: BULB * 0.9, shade: '#f3a93a', shadeW: BULB * 0.5 });
+      fill(own, circ(m - BULB * 0.1, m - BULB * 0.12, BULB * 0.38), '#fffef6');
+      return freeze(pic);
+    }
+    fill(own, circ(m, m, BULB * 0.92), '#070b2c');
+    solid(own, glass, { fill: '#1c2a6e', light: [-0.5, -0.8], lit: '#5f78cc', litW: BULB * 0.3, shade: '#0c1240', shadeW: BULB * 0.7 });
+    fill(own, ell(m - BULB * 0.28, m - BULB * 0.34, BULB * 0.15, BULB * 0.1), rgba('#9fb4f2', 0.6));
+    if (kind === 'half') {
+      own.save();
+      own.beginPath();
+      own.rect(0, 0, m, size);
+      own.clip();
+      speckR(own, m, m, BULB * 0.7, BULB * 2.3, '#2fa8d8', 0.9, { soft: 0.35, grain: 0.6, top: 0.8 });
+      solid(own, glass, { fill: '#b8f0ff', light: [-0.4, -0.8], lit: '#ffffff', litW: BULB, shade: '#49c0e8', shadeW: BULB * 0.4 });
+      own.restore();
+      line(own, [[m, m - BULB * 0.78], [m, m + BULB * 0.78]], '#e6fbff', 5);
+    }
+    return freeze(pic);
+  });
+};
+/** The open sockets of twenty by ten bulbs. at(x, y) → place on the screen of a point of the field; open 0…1 = how far the round holes have opened in the square tiles */
+export function sockets(ctx, at, open, lamps = null) {
+  if (open <= 0) return;
+  for (let column = -10; column < 10; column++) for (let row = -5; row < 5; row++) {
+    const u = clamp(open * 1.8 - 0.8 * (Math.hypot(column + 0.5, (row + 0.5) * 1.6) / 13));
+    if (u <= 0) continue;
+    const [x, y, k] = at(column + 0.5, row + 0.5);
+    if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
+    const r = 0.42 * k * E.back(u);
+    const box = (BULB * 2.5 * r) / (BULB * 0.92);
+    const kind = lamps?.(column, row) ?? ['off', 0];
+    if (kind[1] < 0.99 || kind[0] === 'half') ctx.drawImage(bulbPicture('off', 2 * box), x - box, y - box, 2 * box, 2 * box);
+    if (kind[1] > 0.01) {
+      const big = box * (1 + 0.25 * Math.max(0, kind[1] - 1));
+      ctx.save();
+      ctx.globalAlpha *= Math.min(1, kind[1]);
+      ctx.drawImage(bulbPicture(kind[0], 2 * box), x - big, y - big, 2 * big, 2 * big);
+      ctx.restore();
+    }
+  }
+}
+
+/**
+ * The scoreboard, its face in the plane z = 0. field = colour of the panels, build 0…1 = frame, head and legs grow round the field,
+ * hundred, half 0…1 = how far the two results are lit · on(column, row) → [kind, 0…1]
+ */
+export function bulbBoard(ctx, C, { build = 1, open = 1, on = null, hundred = 0, half = 0, spill = 0 } = {}) {
+  const b = E.sio(build);
+  const at = (x, y) => C.p(x, y, 0);
+  if (b > 0) {
+    const foot = lerp(-5, ARENA.ground, b);
+    for (const x of [-7.4, 7.4]) {
+      for (const [x0, x1] of [[-0.75, -0.45], [0.45, 0.75]]) fill(ctx, poly(C.face([[x + x0, -5, 0.2], [x + x1, -5, 0.2], [x + x1, foot, 0.2], [x + x0, foot, 0.2]])), mixc('#141d58', '#8a6a5e', spill * 0.6));
+      for (let y = ARENA.ground; y < -5; y += 1.6) {
+        if (y < foot) continue;
+        const [p, q] = [C.p(x - 0.6, y, 0.2), C.p(x + 0.6, y + 1.6, 0.2)];
+        line(ctx, [p, q], mixc('#1d2a70', '#a37e62', spill * 0.6), 0.13 * p[2]);
+      }
+    }
+    const outer = C.face([[-10 - 1.1 * b, 5 + 4.1 * b, 0], [10 + 1.1 * b, 5 + 4.1 * b, 0], [10 + 1.1 * b, -5 - 1.1 * b, 0], [-10 - 1.1 * b, -5 - 1.1 * b, 0]]);
+    const shape = poly(outer);
+    fill(ctx, shape, '#0c1448');
+    clipTo(ctx, shape, () => {
+      const [x, y, k] = at(-5, 1);
+      dust(ctx, x, y, 14 * k, '#8a5a5c', 0.8 * spill);
+    });
+    wire(ctx, shape, mixc('#3a50a8', '#d9a566', spill * 0.7), Math.max(2, 0.16 * at(0, 0)[2]), b);
+  }
+  const face = poly(C.face([[-10, 5, 0], [10, 5, 0], [10, -5, 0], [-10, -5, 0]]));
+  fill(ctx, face, NIGHTFLOOR);
+  if (spill > 0) clipTo(ctx, face, () => {
+    const [x, y, k] = at(-5, 0);
+    dust(ctx, x, y, 12 * k, '#a06a56', spill);
+  });
+  for (let n = -10; n <= 10; n++) line(ctx, [at(n, -5), at(n, 5)], '#0a1038', (n === 0 ? lerp(0.032, 0.34, b) : 0.032) * at(n, 0)[2], { a: 0.62, cap: 'butt' });
+  for (let n = -5; n <= 5; n++) line(ctx, [at(-10, n), at(10, n)], '#0a1038', 0.032 * at(0, n)[2], { a: 0.62, cap: 'butt' });
+  sockets(ctx, at, open, on);
+  if (b > 0.3) {
+    ctx.save();
+    ctx.globalAlpha *= seg(b, 0.3, 0.8);
+    const [dark, cream] = ['#2c3c86', '#f3e4b8'];
+    wordOn(ctx, at, 'YOU', -10.2, 6.05, 2.3, { col: cream });
+    wordOn(ctx, at, 'BEST MACHINE', 0.5, 6.1, 1.18, { col: '#cfeefa' });
+    wordOn(ctx, at, '100', -0.5, 5.95, 2.9, { col: mixc(dark, '#ffd35e', clamp(hundred)), align: 'right' });
+    wordOn(ctx, at, '0.5', 10.4, 5.95, 2.9, { col: mixc(dark, '#a8efff', clamp(half)), align: 'right' });
+    if (hundred > 0) {
+      const [x, y, k] = at(-2.6, 7);
+      shine(ctx, x, y, 5 * k, '#f0a23c', 0.35 * hundred);
+    }
+    ctx.restore();
+  }
+}
+
+// =====================================================================================================================
+// THE STRING (2.14, 2.22 and the stations 3 and 6): the zeros as beads on one straight line that leads to a star
+// =====================================================================================================================
+/** Heights of the first zeros of the zeta function. They are the places of the beads, so the rhythm on the string is the real one */
+export const RIEMANN_ZEROS = [14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77, 52.97, 56.45, 59.35, 60.83, 65.11, 67.08, 69.55, 72.07, 75.7, 77.14, 79.34, 82.91, 84.74, 87.43, 88.81, 92.49, 94.65, 95.87, 98.83, 101.32, 103.73, 105.45, 107.17, 111.03, 111.87, 114.32, 116.23, 118.79, 121.37, 122.95];
+/**
+ * A place on the string. S = { from: [x, y], to: [x, y] = the star, size = radius of a bead at `from` in px, depth = after how much height it is only half as large }
+ * height = height of a zero (14.13 lies at `from`, smaller values lie nearer to the lens) → [x, y, scale 1…0]
+ */
+export function onRiemannString(S, height) {
+  const way = (height - RIEMANN_ZEROS[0]) / (S.depth ?? 26);
+  const v = way / (1 + way);
+  return [lerp(S.from[0], S.to[0], v), lerp(S.from[1], S.to[1], v), 1 - v];
+}
+const beadPicture = (lit) => memo(`2.14 bead ${lit}`, () => {
+  const [pic, own] = canvas(360, 360);
+  if (lit) {
+    own.fillStyle = gradR(own, 180, 180, 176, [0, rgba('#ffe9b0', 0.9)], [0.3, rgba('#ffc45c', 0.55)], [0.62, rgba('#f09a38', 0.16)], [1, rgba('#f09a38', 0)]);
+    own.fillRect(0, 0, 360, 360);
+    solid(own, circ(180, 180, 60), { fill: '#ffe2a0', light: [-0.6, -0.8], lit: '#fffef4', litW: 46, shade: '#ee9f3a', shadeW: 34 });
+    fill(own, circ(180, 180, 19), '#c9722a');
+  } else {
+    solid(own, circ(180, 180, 60), { fill: '#24398c', light: [-0.6, -0.8], lit: '#9db8ff', litW: 40, shade: '#0d1748', shadeW: 44 });
+    wire(own, circ(180, 180, 59), '#7f9bef', 3, 0.8);
+    fill(own, circ(180, 180, 19), '#0c1546');
+    fill(own, ell(160, 152, 13, 8), '#dfe8ff');
+  }
+  return freeze(pic);
+});
+/** One bead, r = its radius. lit 0…1 from dark glass to light */
+export function riemannBead(ctx, x, y, r, lit = 1) {
+  if (r < 0.4) return;
+  const box = (180 / 60) * r;
+  if (lit < 1) ctx.drawImage(beadPicture(0), x - box, y - box, 2 * box, 2 * box);
+  if (lit > 0) {
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, lit);
+    ctx.drawImage(beadPicture(1), x - box, y - box, 2 * box, 2 * box);
+    ctx.restore();
+  }
+}
+/**
+ * The string of beads up to the star. S as in onRiemannString.
+ * drawn 0…1 = how far it already hangs down from the star · lit(i) → 0…1 for bead i · glow 0…1 = light in the string itself, up to the height `upTo` ·
+ * tail = how far it goes on below the first bead (in heights) · skip(i) = this bead is not on the string yet
+ */
+export function riemannString(ctx, S, t, { drawn = 1, lit = () => 1, glow: g = 1, upTo = 1e9, tail = 0, beads = RIEMANN_ZEROS.length, skip = () => false, width = 0.16 } = {}) {
+  if (drawn <= 0) return;
+  const [nx, ny] = (([dx, dy]) => [-dy / Math.hypot(dx, dy), dx / Math.hypot(dx, dy)])([S.to[0] - S.from[0], S.to[1] - S.from[1]]);
+  const low = onRiemannString(S, RIEMANN_ZEROS[0] - tail);
+  const near = [lerp(S.to[0], low[0], drawn), lerp(S.to[1], low[1], drawn), low[2] * drawn];
+  const w = S.size * width;
+  // a long wedge: thick at the lens, nothing at the star
+  const wedge = (a, b, wide) => poly([[a[0] + nx * a[2] * wide, a[1] + ny * a[2] * wide], [b[0] + nx * b[2] * wide, b[1] + ny * b[2] * wide], [b[0] - nx * b[2] * wide, b[1] - ny * b[2] * wide], [a[0] - nx * a[2] * wide, a[1] - ny * a[2] * wide]]);
+  const star = [S.to[0], S.to[1], 0.02];
+  fill(ctx, wedge(near, star, w), mixc('#7f97e6', '#ffd98a', clamp(g * (upTo > 1e8 ? 1 : 0))));
+  if (g > 0 && upTo > RIEMANN_ZEROS[0] - tail) {
+    const head = upTo > 1e8 ? star : onRiemannString(S, upTo);
+    ctx.save();
+    ctx.globalAlpha *= g;
+    for (const [wide, a] of [[9, 0.05], [6, 0.08], [3.6, 0.13], [2.1, 0.2]]) fill(ctx, wedge(near, head, w * wide), rgba('#ffa83a', a));
+    fill(ctx, wedge(near, head, w * 1.25), '#ffe3a2');
+    fill(ctx, wedge(near, head, w * 0.55), '#fffbe8');
+    // light that keeps running up the string
+    for (let n = 0; n < 3; n++) {
+      const u = (t * 0.55 + n / 3) % 1;
+      const [x, y, k] = onRiemannString(S, RIEMANN_ZEROS[0] - tail * 0.5 + (u / (1.02 - u)) * 30);
+      if (upTo > 1e8) fill(ctx, circ(x, y, Math.max(1, w * 2.1 * k)), rgba('#fffdf0', 0.9 * Math.sin(Math.PI * u)));
+    }
+    ctx.restore();
+  }
+  for (let i = beads - 1; i >= 0; i--) {
+    if (skip(i)) continue;
+    const [x, y, k] = onRiemannString(S, RIEMANN_ZEROS[i]);
+    const there = drawn >= 1 ? 1 : clamp((drawn - (1 - k / low[2])) * 8);
+    if (there > 0) riemannBead(ctx, x, y, S.size * k * there * (1 + 0.04 * lit(i) * sway(t, i * 1.3, 1.7)), lit(i));
+  }
+}
+/**
+ * The Riemann star at the end of the string: a small body with four long and four short rays. r = its radius,
+ * on 0…1 = lit, flare 0…1 = the moment it lights up (rays shoot out, a ring runs away). The light it throws belongs to the scene
+ */
+export function riemannStar(ctx, x, y, r, t, { on = 1, flare = 0, a = 1 } = {}) {
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  const big = 1 + 1.5 * flare;
+  shine(ctx, x, y, r * 34 * big, '#5f7fe6', 0.55 * on);
+  shine(ctx, x, y, r * 15 * big, '#ffc865', 0.85 * on);
+  shine(ctx, x, y, r * 6 * big, '#fff3cc', 0.6 + 0.4 * on, { core: 0.1 });
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  const turn = 0.05 * sway(t, 2, 0.6);
+  for (let i = 0; i < 8; i++) {
+    const g = (i * Math.PI) / 4 + turn;
+    const long = r * (i % 2 ? 6 : i % 4 ? 13 : 17) * (0.25 + 0.75 * on) * big * (1 + 0.07 * sway(t, i * 2, 3));
+    const wide = r * (i % 2 ? 0.26 : 0.42);
+    const [c, s] = [Math.cos(g), Math.sin(g)];
+    fill(ctx, poly([[x + c * long, y + s * long], [x - s * wide, y + c * wide], [x + s * wide, y - c * wide]]), gradR(ctx, x, y, long, [0, rgba('#fff8e0', 0.95)], [0.4, rgba('#ffe9b4', 0.5)], [1, rgba('#ffd98a', 0)]));
+  }
+  ctx.restore();
+  if (flare > 0 && flare < 1) wire(ctx, circ(x, y, r * (4 + 30 * E.outC(1 - flare))), '#fff3cc', r * 0.7 * flare, 0.8 * flare);
+  fill(ctx, circ(x, y, r * (0.8 + 0.2 * on)), '#fffef6');
+  ctx.restore();
+}
+
+// =====================================================================================================================
+// THE TOWER OF BOOKS (2.15 – 2.18): a round library in metres. The candle of 1859 burns on its ground, the dashed line goes up through it
+// =====================================================================================================================
+export const TOWER = { r: 5, inner: 4.3, floor: 3, rows: 6, row: 0.42, parts: 48 };
+/** The dashed line leaves the desk here and goes straight up */
+export const ROPE = { x: 0.247, z: 0.309, desk: 0.75 };
+const BOOKS = ['#1b2460', '#251f5e', '#172b68', '#2d2158', '#1e3474'];
+const bookTones = BOOKS.map((base) => {
+  const stops = [[0, base], [0.13, '#41306c'], [0.34, '#8d5460'], [0.62, '#d5954f'], [0.85, '#f6c878'], [1, '#ffeebf']];
+  return Array.from({ length: 33 }, (_, n) => {
+    const v = n / 32;
+    let k = 1;
+    while (k < stops.length - 1 && v > stops[k][0]) k++;
+    return mixc(stops[k - 1][1], stops[k][1], clamp((v - stops[k - 1][0]) / (stops[k][0] - stops[k - 1][0])));
+  });
+});
+const towerTone = (v, base = 0) => bookTones[base][Math.round(clamp(v) * 32)];
+const RING = Array.from({ length: TOWER.parts + 1 }, (_, i) => [Math.sin((i / TOWER.parts) * TAU), Math.cos((i / TOWER.parts) * TAU)]);
+/** Outlines of the same colour are collected and painted in one go */
+function pile() {
+  const heap = new Map();
+  return {
+    add(col, points) {
+      if (points.length < 3) return;
+      if (!heap.has(col)) heap.set(col, []);
+      heap.get(col).push(points);
+    },
+    paint(ctx) {
+      for (const [col, all] of heap) {
+        ctx.beginPath();
+        for (const points of all) poly(points)(ctx);
+        ctx.fillStyle = col;
+        ctx.fill();
+      }
+      heap.clear();
+    },
+  };
+}
+/**
+ * Shelves, galleries and ground of the tower, from far to near. light(y) → 0…1 = how much of the candle arrives at the wall at this height ·
+ * under(y) = the same for everything that looks down · floors = from which to which floor there are shelves
+ */
+export function tower(ctx, C, { light, under = light, floors = [0, 10], ground = 1 } = {}) {
+  const heap = pile();
+  const eyeY = C.at[1];
+  const inside = (points) => points.some((p) => p[0] > -30 && p[0] < W + 30) && points.some((p) => p[1] > -30 && p[1] < H + 30);
+  const quad = (a, b, c, d) => {
+    const points = [C.p(...a), C.p(...b), C.p(...c), C.p(...d)];
+    if (points.every((p) => p[3] > C.closest)) return points;
+    return points.some((p) => p[3] > C.closest) ? C.face([a, b, c, d]) : [];
+  };
+  const wallPart = (floor) => {
+    const base = floor * TOWER.floor;
+    for (let j = 0; j < TOWER.parts; j++) {
+      const [[s0, c0], [s1, c1]] = [RING[j], RING[j + 1]];
+      const whole = quad([s0 * TOWER.r, base, c0 * TOWER.r], [s1 * TOWER.r, base, c1 * TOWER.r], [s1 * TOWER.r, base + TOWER.floor, c1 * TOWER.r], [s0 * TOWER.r, base + TOWER.floor, c0 * TOWER.r]);
+      if (whole.length < 3 || !inside(whole)) continue;
+      heap.add(towerTone(light(base + 1.5) * 0.3, 0), whole);
+      const wide = Math.hypot(whole[0][0] - whole[1][0], whole[0][1] - whole[1][1]);
+      const many = wide > 52 ? 8 : wide > 20 ? 3 : 1;
+      for (let row = 0; row < TOWER.rows; row++) {
+        const y0 = base + 0.2 + row * TOWER.row;
+        const v = light(y0 + 0.2);
+        for (let n = 0; n < many; n++) {
+          const [k1, k2] = [h2(j * 8 + n, floor * 7 + row, 5), h2(j * 8 + n, floor * 7 + row, 6)];
+          if (many === 8 && k2 > 0.93) continue;
+          const [u0, u1] = [(n + 0.04) / many, (n + 0.96) / many];
+          const at = (u, y) => [lerp(s0, s1, u) * TOWER.r, y, lerp(c0, c1, u) * TOWER.r];
+          const high = TOWER.row * (0.68 + 0.2 * k1);
+          const points = quad(at(u0, y0), at(u1, y0), at(u1, y0 + high), at(u0, y0 + high));
+          if (points.length < 3) continue;
+          heap.add(towerTone(v * (0.62 + 0.55 * k2), Math.floor(k1 * 4.99)), points);
+        }
+      }
+    }
+    heap.paint(ctx);
+  };
+  const gallery = (floor) => {
+    const y = floor * TOWER.floor;
+    const [low, high] = [y - 0.16, y + 0.04];
+    const below = eyeY > high;
+    const [sheet, edge] = [[], []];
+    for (let j = 0; j < TOWER.parts; j++) {
+      const [[s0, c0], [s1, c1]] = [RING[j], RING[j + 1]];
+      const level = below ? high : low;
+      if (eyeY > high || eyeY < low) sheet.push(quad([s0 * TOWER.inner, level, c0 * TOWER.inner], [s1 * TOWER.inner, level, c1 * TOWER.inner], [s1 * TOWER.r, level, c1 * TOWER.r], [s0 * TOWER.r, level, c0 * TOWER.r]));
+      edge.push(quad([s0 * TOWER.inner, low, c0 * TOWER.inner], [s1 * TOWER.inner, low, c1 * TOWER.inner], [s1 * TOWER.inner, high, c1 * TOWER.inner], [s0 * TOWER.inner, high, c0 * TOWER.inner]));
+    }
+    const seen = (all) => all.filter((points) => points.length > 2 && inside(points));
+    for (const points of seen(sheet)) heap.add(below ? towerTone(light(y) * 0.12, 1) : towerTone(under(y) * 0.95, 1), points);
+    heap.paint(ctx);
+    for (const points of seen(edge)) heap.add(towerTone(under(y) * 1.25 + 0.03, 1), points);
+    heap.paint(ctx);
+    // the rail: a thin ring and its bars
+    const rail = [];
+    const bars = [];
+    for (let j = 0; j < TOWER.parts; j++) {
+      const [[s0, c0], [s1, c1]] = [RING[j], RING[j + 1]];
+      const [a, b, foot] = [C.p(s0 * TOWER.inner, y + 0.9, c0 * TOWER.inner), C.p(s1 * TOWER.inner, y + 0.9, c1 * TOWER.inner), C.p(s0 * TOWER.inner, high, c0 * TOWER.inner)];
+      if (a[3] < C.closest * 2 || b[3] < C.closest * 2 || foot[3] < C.closest * 2 || !inside([a, b, foot])) continue;
+      rail.push([a, b]);
+      if (a[2] > 30) bars.push([a, foot]);
+    }
+    const k = rail.length ? rail.reduce((sum, [a]) => sum + a[2], 0) / rail.length : 0;
+    for (const [list, thick] of [[bars, 0.018], [rail, 0.05]]) {
+      if (!list.length) continue;
+      ctx.beginPath();
+      for (const [a, b] of list) {
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+      }
+      ctx.strokeStyle = towerTone(under(y) * 0.9 + 0.05, 1);
+      ctx.lineWidth = Math.max(0.8, thick * k);
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+  };
+  if (ground > 0 && eyeY > 0) {
+    const points = C.face(RING.slice(0, -1).map(([s, c]) => [s * TOWER.r, 0, c * TOWER.r]));
+    if (points.length > 2) fill(ctx, poly(points), towerTone(light(0) * 0.22, 3));
+  }
+  const own = Math.floor(eyeY / TOWER.floor);
+  for (let floor = floors[0]; floor < Math.min(own, floors[1]); floor++) {
+    if (floor > 0) gallery(floor);
+    wallPart(floor);
+  }
+  if (own > 0 && own <= floors[1]) gallery(own);
+  for (let floor = floors[1] - 1; floor > own; floor--) {
+    wallPart(floor);
+    gallery(floor);
+  }
+  if (own >= floors[0] && own < floors[1]) wallPart(own);
+}
+/** The dashed line in space, from height y0 to y1. It is a line of light: amber, brighter near the lens */
+export function dashedRope(ctx, C, y0, y1, { a = 1 } = {}) {
+  const [dash, gap] = [0.3, 0.17];
+  const near = [];
+  const from = Math.floor(y0 / (dash + gap)) * (dash + gap);
+  for (let y = from; y < y1; y += dash + gap) {
+    const ends = [[Math.max(y0, y), 1], [Math.min(y1, y + dash), 1]].map(([v]) => C.p(ROPE.x, v, ROPE.z));
+    if (Math.min(y1, y + dash) <= Math.max(y0, y) || ends.some((p) => p[3] < C.closest * 2)) continue;
+    const [p, q] = ends;
+    if (Math.max(p[0], q[0]) < -200 || Math.min(p[0], q[0]) > W + 200 || Math.max(p[1], q[1]) < -200 || Math.min(p[1], q[1]) > H + 200) continue;
+    near.push([p, q]);
+  }
+  const strip = (p, q, r) => {
+    const long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    const [nx, ny] = [-(q[1] - p[1]) / long, (q[0] - p[0]) / long];
+    const [a1, b1] = [Math.max(0.7, r * p[2]), Math.max(0.7, r * q[2])];
+    return [[p[0] + nx * a1, p[1] + ny * a1], [q[0] + nx * b1, q[1] + ny * b1], [q[0] - nx * b1, q[1] - ny * b1], [p[0] - nx * a1, p[1] - ny * a1]];
+  };
+  ctx.save();
+  ctx.globalAlpha *= a;
+  for (const [r, col] of [[0.075, rgba('#ff9a2e', 0.14)], [0.045, rgba('#ffab3e', 0.24)], [0.021, '#ffcf7c'], [0.01, '#fff4d2']]) {
+    ctx.beginPath();
+    for (const [p, q] of near) poly(strip(p, q, r))(ctx);
+    ctx.fillStyle = col;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** Clothes and hair of the people on the line */
+export const CLIMBERS = {
+  steel: { fill: '#2f4a94', lit: '#ffbe78', shade: '#121b52' }, mauve: { fill: '#6a4a8e', lit: '#ffc890', shade: '#2a1c50' }, sand: { fill: '#8d6a56', lit: '#ffdc9c', shade: '#3a2648' },
+  wine: { fill: '#7a3c5e', lit: '#ffb87e', shade: '#2f1640' }, moss: { fill: '#3d6a72', lit: '#ffd592', shade: '#16304c' },
+};
+const TROUSERS = { fill: '#1f2558', lit: '#d08e62', shade: '#0b0f34' };
+const SHOE = { fill: '#2b1f3e', lit: '#f0a566', shade: '#0d0a22' };
+const CLIMBSKIN = { fill: '#a9705c', lit: '#ffd9a4', shade: '#4e2f4a' };
+const CLIMBHAIR = { fill: '#1c1636', lit: '#d18a58', shade: '#070618' };
+/**
+ * Somebody who hangs on the dashed line, built of round limbs in space, so he can be seen from above, from the side and from below.
+ * y = height of the hips, turn = on which side of the line (radians), pull 0…1 = the upper hand reaches for more, slip 0…1 = legs swing loose, from = place of the light on the screen
+ */
+export function climber3(ctx, C, { y, turn = 0, pull = 0, slip = 0, sway: s = 0, coat = 'steel', hair = 'short', from = [960, 1400] }) {
+  const [ct, st] = [Math.cos(turn), Math.sin(turn)];
+  const P3 = (out, side, up) => C.p(ROPE.x + out * ct - side * st, y + up, ROPE.z + out * st + side * ct);
+  const J = {
+    handA: P3(0.02, 0.03, 0.86 + 0.24 * pull), handB: P3(0.03, -0.03, 0.72 - 0.05 * pull),
+    elbowA: P3(0.27 - 0.1 * pull, 0.28 - 0.08 * pull, 0.62 + 0.18 * pull), elbowB: P3(0.3, -0.3, 0.46),
+    armA: P3(0.27, 0.2, 0.47), armB: P3(0.27, -0.2, 0.45), neck: P3(0.24, 0, 0.55),
+    hipA: P3(0.27 + 0.05 * slip, 0.1, 0), hipB: P3(0.27 + 0.05 * slip, -0.1, 0),
+    kneeA: P3(0.2 + 0.24 * slip, 0.2 + 0.05 * s, -0.32 - 0.1 * slip), kneeB: P3(0.17 + 0.3 * slip, -0.2 + 0.08 * s, -0.26 - 0.16 * slip),
+    footA: P3(0.03 + 0.34 * slip, 0.06 + 0.12 * s, -0.68 - 0.14 * slip), footB: P3(0.03 + 0.42 * slip, -0.06 + 0.16 * s, -0.6 - 0.2 * slip),
+    skull: P3(0.2, 0, 0.72), hairs: P3(0.245, 0, 0.752), knot: P3(0.36, 0, 0.79),
+  };
+  const all = Object.values(J);
+  if (all.some((p) => p[3] < C.closest * 1.6)) return;
+  if (all.every((p) => p[0] < -60) || all.every((p) => p[0] > W + 60) || all.every((p) => p[1] < -60) || all.every((p) => p[1] > H + 60)) return;
+  const k = J.neck[2];
+  const m = CLIMBERS[coat];
+  const parts = [];
+  const add = (joints, radii, stuff, edge = 0.03) => parts.push({ away: joints.reduce((sum, p) => sum + p[3], 0) / joints.length, draw: () => {
+    const shape = joints.length > 1 ? limb(joints.map((p) => [p[0], p[1]]), joints.map((p, i) => radii[i] * p[2]), { capA: 1, capB: 1 }) : circ(joints[0][0], joints[0][1], radii[0] * joints[0][2]);
+    if (k < 40) fill(ctx, shape, mixc(stuff.fill, stuff.lit, 0.25));
+    else solid(ctx, shape, { fill: stuff.fill, light: [from[0], from[1], 'p'], lit: stuff.lit, litW: edge * 2.6 * k, shade: stuff.shade, shadeW: edge * 2.2 * k, rim: '#ffd694', rimW: Math.max(1, 0.008 * k), rimA: 0.9 });
+  } });
+  add([J.footA], [0.062], SHOE);
+  add([J.footB], [0.062], SHOE);
+  add([J.kneeA, J.footA], [0.062, 0.045], TROUSERS);
+  add([J.kneeB, J.footB], [0.062, 0.045], TROUSERS);
+  add([J.hipA, J.kneeA], [0.092, 0.066], TROUSERS);
+  add([J.hipB, J.kneeB], [0.092, 0.066], TROUSERS);
+  // the trunk: a sheet between shoulders and hips, round at its corners
+  parts.push({ away: (J.neck[3] + J.hipA[3]) / 2, draw: () => {
+    const around = [[J.armA, 0.075], [J.armB, 0.075], [J.hipA, 0.1], [J.hipB, 0.1], [J.neck, 0.08]].flatMap(([p, r]) => circlePoints(p[0], p[1], r * p[2], 14));
+    const shape = poly(hull(around));
+    if (k < 40) fill(ctx, shape, mixc(m.fill, m.lit, 0.2));
+    else solid(ctx, shape, { fill: m.fill, light: [from[0], from[1], 'p'], lit: m.lit, litW: 0.12 * k, shade: m.shade, shadeW: 0.16 * k, rim: '#ffd694', rimW: Math.max(1, 0.008 * k), rimA: 0.9 });
+  } });
+  add([J.armA, J.elbowA, J.handA], [0.066, 0.055, 0.042], m);
+  add([J.armB, J.elbowB, J.handB], [0.066, 0.055, 0.042], m);
+  add([J.handA], [0.052], CLIMBSKIN, 0.02);
+  add([J.handB], [0.052], CLIMBSKIN, 0.02);
+  add([J.skull], [0.105], CLIMBSKIN);
+  add([J.hairs], [0.122], CLIMBHAIR);
+  if (hair === 'bun') add([J.knot], [0.06], CLIMBHAIR);
+  parts.sort((one, two) => two.away - one.away).forEach((part) => part.draw());
+}
+const circlePoints = (x, y, r, n) => Array.from({ length: n }, (_, i) => [x + r * Math.cos((i / n) * TAU), y + r * Math.sin((i / n) * TAU)]);
+
+// ---------- the prize at the end of the line: a sheet of paper as wide as a man is tall ----------
+export const PRIZE = { w: 1.9, h: 0.86, y: 24, px: 1000 };
+const prizePicture = (back) => memo(`2.17 prize ${back}`, () => {
+  const [w, h] = [PRIZE.w * PRIZE.px, PRIZE.h * PRIZE.px];
+  const [pic, own] = canvas(w, h);
+  own.fillStyle = grad(own, 0, 0, w, h, '#f7ebc8', [0.6, '#efdcae'], [1, '#e2c68d']);
+  own.fillRect(0, 0, w, h);
+  K.fibreFill(own, rrect(0, 0, w, h), 0.8);
+  if (!back) {
+    wire(own, rrect(44, 44, w - 88, h - 88, 14), '#a7743a', 9, 0.9);
+    wire(own, rrect(66, 66, w - 132, h - 132, 9), '#a7743a', 3.5, 0.75);
+    type(own, 'CLAY PRIZE', 140, 226, { size: 118, font: 'sans', weight: 600, track: 0.12, col: '#6b4326' });
+    type(own, '$1,000,000', w / 2, 640, { size: 420, col: '#4a2c1c', align: 'center' });
+  }
+  return freeze(pic);
+});
+/**
+ * The sheet in space. turn 0…1 = half a turn on its thread, the back is empty · light(v) = brightness from the lower edge (0) to the upper one (1) · lean = tilt in its own plane ·
+ * over(ctx, at) paints on it, at(u, v) = place on the sheet, u and v 0…1 from the upper left corner
+ */
+export function prizeSheet(ctx, C, { x = ROPE.x, y = PRIZE.y, z = ROPE.z, turn = 0, lean = 0, thread = 0.52, shade = null, over = null, lit = 0 }) {
+  const angle = Math.PI * turn;
+  const [ca, sa] = [Math.cos(angle), Math.sin(angle)];
+  const back = ca < 0;
+  const [cl, sl] = [Math.cos(lean), Math.sin(lean)];
+  const nail = [x, y + PRIZE.h / 2 + thread, z];
+  const put = (a, b) => {
+    // hanging from the nail: first lean in the plane, then turn round the thread
+    const [px, py] = [a * cl - (b - PRIZE.h / 2 - thread) * -sl, a * -sl + (b - PRIZE.h / 2 - thread) * cl];
+    return C.p(nail[0] + px * ca, nail[1] + py, nail[2] - px * sa);
+  };
+  const at = (u, v) => put((back ? -1 : 1) * (u - 0.5) * PRIZE.w, (0.5 - v) * PRIZE.h);
+  const outline = [at(0, 0), at(1, 0), at(1, 1), at(0, 1)];
+  const k = outline[0][2];
+  const top = C.p(...nail);
+  for (const side of [-0.32, 0.32]) line(ctx, [top, put(side * PRIZE.w, PRIZE.h / 2)], '#d9a45c', Math.max(1.5, 0.006 * k));
+  solid(ctx, circ(top[0], top[1], 0.018 * k), { fill: '#ffce78', lit: '#fff6d8', litW: 0.012 * k, light: [-0.5, -0.8] });
+  const shape = poly(outline);
+  drop(ctx, shape, 0.02 * k, 0.035 * k, '#050820', 0.5);
+  const flatOn = Math.abs(ca);
+  fill(ctx, shape, flatOn > 0.03 ? '#ead5a4' : '#b99a66');
+  clipTo(ctx, shape, () => {
+    if (flatOn > 0.999) bent(ctx, prizePicture(back), (v) => ({ a: at(0, v), b: at(1, v) }), 60);
+    else if (flatOn > 0.03) bent(ctx, prizePicture(back), (u) => ({ a: at(u, 0), b: at(u, 1) }), 120, { vertical: true });
+    if (flatOn < 0.98) {
+      ctx.save();
+      ctx.globalAlpha *= 0.5 * (1 - flatOn);
+      ctx.fillStyle = '#5a3f4e';
+      ctx.fillRect(-200, -200, W + 400, H + 400);
+      ctx.restore();
+    }
+    shade?.(at, k);
+    over?.(at, k);
+  });
+  wire(ctx, shape, '#fffbe6', Math.max(1.2, 0.003 * k), 0.7);
+  return { at, outline, k, back, nail: top };
+}
+
+// =====================================================================================================================
+// THE WALL OF LINES IN SPACE (2.19 – 2.21): the same wall as codeWall, but one can walk along it. It stands in the plane z = 0, the ground is y = 0
+// =====================================================================================================================
+/** unit = parts of codeWall in one metre, foot = where the ground lies in them, middle = what stands at x = 0. You are 1.75 m tall in both */
+export const LINES = { unit: 958.5, foot: 295 / 0.062, middle: 900, column: 2000 / 958.5, row: 100 / 958.5, top: 30 };
+const LINETONES = [['#d3f6ff', '#fff6cf'], ['#6fd2f5', '#ffcf6e'], ['#3f9fd8', '#e8a03c']];
+/** What stands in the wall at the place (x, y): column and row */
+export const placeInWall = (x, y) => ({ c: Math.floor((x * LINES.unit + LINES.middle) / 2000), i: Math.floor((LINES.foot - y * LINES.unit) / 100) });
+/** The words of one line as outlines in space, moved up by lift and towards us by out */
+export const wordsAt = (C, c, i, { lift = 0, out = 0, thick = 1 } = {}) => (LINE(c, i) ?? []).map(([x, long]) => {
+  const X = (v) => (c * 2000 + v - LINES.middle) / LINES.unit;
+  const middle = (LINES.foot - i * 100 - 50) / LINES.unit + lift;
+  const half = (17 / LINES.unit) * thick;
+  return [C.p(X(x), middle - half, -out), C.p(X(x + long), middle - half, -out), C.p(X(x + long), middle + half, -out), C.p(X(x), middle + half, -out)];
+});
+/** gold(x) 0…1 = how far the lines at this place are checked · room(x, y) 0…1 = how far they step back for type · skip(c, i) · a = strength */
+export function linesInSpace(ctx, C, { gold = () => 0, room = null, a = 1, from = -40, to = 260, skip = null, high = LINES.top } = {}) {
+  if (a <= 0) return;
+  const heap = new Map();
+  const { unit, foot, middle } = LINES;
+  const [c0, c1] = [Math.floor((from * unit + middle) / 2000), Math.ceil((to * unit + middle) / 2000)];
+  for (let c = c0; c <= c1; c++) {
+    const X = (x) => (c * 2000 + x - middle) / unit;
+    const level = Math.min(high, Math.max(0, C.at[1]));
+    const ends = [C.p(X(0), level, 0), C.p(X(2000), level, 0)];
+    if (ends[0][3] < C.closest && ends[1][3] < C.closest) continue;
+    if (ends[0][3] > C.closest && ends[1][3] > C.closest && Math.abs(C.q.phi) < 30 && (ends.every((p) => p[0] < -260) || ends.every((p) => p[0] > W + 260))) continue;
+    const pitch = Math.max(ends[0][3] > C.closest ? ends[0][2] : 0, ends[1][3] > C.closest ? ends[1][2] : 0) * LINES.row;
+    const every = pitch > 3 ? 1 : pitch > 1.5 ? 2 : pitch > 0.75 ? 4 : pitch > 0.36 ? 8 : 16;
+    const g = Math.round(clamp(gold(X(900))) * 8);
+    const lowest = Math.floor(foot / 100) - 1;
+    for (let i = lowest - (lowest % every); (foot - i * 100) / unit < high; i -= every) {
+      const y1 = (foot - i * 100 - 33) / unit;
+      const y0 = y1 - (34 * every ** 0.86) / unit;
+      const [low, far] = [C.p(X(0), y0, 0), C.p(X(2000), y0, 0)];
+      if (low[3] > C.closest && far[3] > C.closest && ((low[1] < -20 && far[1] < -20) || (low[1] > H + 20 && far[1] > H + 20))) continue;
+      if (skip?.(c, i)) continue;
+      const words = LINE(c, i);
+      if (!words) continue;
+      for (const [x, long, k] of words) {
+        const step = room ? Math.round(clamp(room(X(x + long / 2), y0)) * 4) : 0;
+        if (step >= 4) continue;
+        const p = [C.p(X(x), y0, 0), C.p(X(x + long), y0, 0), C.p(X(x + long), y1, 0), C.p(X(x), y1, 0)];
+        if (p.some((one) => one[3] < C.closest) || Math.max(p[0][0], p[1][0]) < -30 || Math.min(p[0][0], p[1][0]) > W + 30) continue;
+        const key = (((k < 0.3 ? 0 : k < 0.72 ? 1 : 2) * 16 + g) * 8) + step;
+        if (!heap.has(key)) heap.set(key, []);
+        heap.get(key).push(p);
+      }
+    }
+  }
+  ctx.save();
+  const strength = ctx.globalAlpha * a;
+  for (const [key, all] of heap) {
+    const [kind, g, step] = [key >> 7, ((key >> 3) & 15) / 8, (key & 7) / 4];
+    ctx.globalAlpha = strength * [0.95, 0.85, 0.72][kind] * (1 - step);
+    ctx.fillStyle = mixc(LINETONES[kind][0], LINETONES[kind][1], g);
+    ctx.beginPath();
+    for (const p of all) bar(ctx, p);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+/** A word of light: a bar with round ends if it is large enough, p = lower left, lower right, upper right, upper left */
+export function bar(ctx, p) {
+  const [r0, r1] = [(p[0][1] - p[3][1]) / 2, (p[1][1] - p[2][1]) / 2];
+  if (Math.max(r0, r1) < 2.2) {
+    ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < 4; i++) ctx.lineTo(p[i][0], p[i][1]);
+    ctx.closePath();
+    return;
+  }
+  const [m0, m1] = [(p[0][1] + p[3][1]) / 2, (p[1][1] + p[2][1]) / 2];
+  const side = p[1][0] > p[0][0] ? 1 : -1;
+  const thin = Math.min(1, Math.abs(p[1][0] - p[0][0]) / (r0 + r1 + 0.01));   // seen from the side the round ends are flat
+  ctx.moveTo(p[0][0] + side * r0 * thin, p[0][1]);
+  ctx.lineTo(p[1][0] - side * r1 * thin, p[1][1]);
+  ctx.quadraticCurveTo(p[1][0], p[1][1], p[1][0], m1);
+  ctx.quadraticCurveTo(p[1][0], p[2][1], p[1][0] - side * r1 * thin, p[2][1]);
+  ctx.lineTo(p[3][0] + side * r0 * thin, p[3][1]);
+  ctx.quadraticCurveTo(p[0][0], p[3][1], p[0][0], m0);
+  ctx.quadraticCurveTo(p[0][0], p[0][1], p[0][0] + side * r0 * thin, p[0][1]);
+  ctx.closePath();
+}
+
+/**
+ * Day and night on the ground: bright and dark bands across the way along the wall. at = dawn of day 0, day / night = their length in metres,
+ * shown(n) 0…1 = how far day n has rolled out from the foot of the wall, wide = how far the bands reach
+ */
+export function dayBands(ctx, C, { at = 0, day = 1, night = 1, first = -8, last = 260, shown = () => 1, nights = shown, wide = 60, haze = '#6a4c86', a = 1 } = {}) {
+  if (a <= 0) return;
+  const step = day + night;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  const near = [];
+  const band = (x0, x1, u) => C.face([[x0, 0, 0], [x1, 0, 0], [x1, 0, -wide * u], [x0, 0, -wide * u]]);
+  const tall = (points) => Math.max(...points.map((p) => p[1])) - Math.min(...points.map((p) => p[1]));
+  for (let n = last; n >= first; n--) {
+    const [u, v] = [shown(n), nights(n)];
+    if (u <= 0 && v <= 0) continue;
+    const x = at + n * step;
+    const both = band(x, x + step, Math.max(u, v));
+    if (both.length < 3 || both.every((p) => p[1] > H + 10) || both.every((p) => p[0] < -10) || both.every((p) => p[0] > W + 10)) continue;
+    const far = Math.max(0.1, C.p(x, 0, -2)[3]);
+    const air = seg(far, 24, 190);
+    const [gold, blue] = [mixc('#f4b64c', haze, air * 0.85), mixc('#1a2878', haze, air * 0.7)];
+    const size = tall(both);
+    if (size < 1.6) {
+      fill(ctx, poly(both), mixc(gold, blue, 0.45));
+      continue;
+    }
+    const dark = v > 0 && night > 0.05 ? band(x + day - 0.01, x + step, v) : [];
+    if (dark.length > 2) fill(ctx, poly(dark), blue);
+    const sunny = band(x, x + day, u);
+    if (u > 0 && sunny.length > 2) {
+      fill(ctx, poly(sunny), gold);
+      if (far < 26) near.push(sunny);
+    }
+  }
+  if (near.length) {
+    ctx.save();
+    ctx.beginPath();
+    for (const points of near) poly(points)(ctx);
+    ctx.clip();
+    // the day is brightest at the foot of the wall and gets warmer away from it
+    const [one, two] = [C.p(C.at[0] + 9, 0, -0.5), C.p(C.at[0] + 9, 0, -16)];
+    const [p, q] = C.at[1] > 0 && one[3] > C.closest && two[3] > C.closest ? [one, two] : [[960, 560], [960, 1080]];
+    speck(ctx, p[0], p[1], q[0], q[1], '#fff3c8', 0.95, { soft: 0.3, grain: 0.65 });
+    speck(ctx, q[0] + (q[0] - p[0]) * 0.3, q[1] + (q[1] - p[1]) * 0.3, p[0], p[1], '#c8743c', 0.5, { soft: 0.2, grain: 0.7 });
+    ctx.restore();
+  }
+  ctx.restore();
+}
+/** Sun and crescent lie as inlays in the bands, stars beside the crescent: which is day and which is night */
+export function bandSigns(ctx, C, { at = 0, day = 1, night = 1, first = 0, last = 14, z = -2.6, r = 0.42, shown = () => 1, nights = shown } = {}) {
+  const arc = (x, radius, from, to, n = 24) => Array.from({ length: n + 1 }, (_, i) => {
+    const g = lerp(from, to, i / n);
+    return [x + radius * Math.cos(g), 0, z + radius * Math.sin(g)];
+  });
+  for (let n = last; n >= first; n--) {
+    const x = at + n * (day + night);
+    const k = C.p(x, 0, z)[2];
+    if (k < 9) continue;
+    const sun = shown(n) > 0.9 ? C.face(arc(x + day / 2, r, 0, TAU)) : [];
+    if (sun.length > 2) {
+      fill(ctx, poly(sun), '#fffbe2');
+      if (k > 40) for (let i = 0; i < 12; i++) {
+        const g = (i / 12) * TAU;
+        const [a, b] = [1.28, 1.62].map((m) => C.p(x + day / 2 + r * m * Math.cos(g), 0, z + r * m * Math.sin(g)));
+        if (a[3] > C.closest && b[3] > C.closest) line(ctx, [a, b], '#fffbe2', Math.max(1, r * 0.1 * k * 0.6), { a: 0.9 });
+      }
+    }
+    if (nights(n) < 0.9 || night < 2 * r) continue;
+    const middle = x + day + night / 2;
+    const crescent = C.face([...arc(middle, r, Math.PI * 0.35, Math.PI * 1.65), ...arc(middle + r * 0.42, r * 0.8, Math.PI * 1.6, Math.PI * 0.4)]);
+    if (crescent.length > 2) fill(ctx, poly(crescent), '#dfe7ff');
+  }
+}
+/** The light that the days throw up on the foot of the wall: soft and round close by, plain further away */
+export function dayOnWall(ctx, C, { at = 0, day = 1, night = 1, first = -4, last = 40, shown = () => 1, high = 4, a = 1 } = {}) {
+  const wall = C.face([[C.at[0] - 60, 0, 0], [C.at[0] + 900, 0, 0], [C.at[0] + 900, LINES.top, 0], [C.at[0] - 60, LINES.top, 0]]);
+  if (wall.length < 3) return;
+  clipTo(ctx, poly(wall), () => {
+    for (let n = last; n >= first; n--) {
+      const u = shown(n) * a;
+      if (u <= 0) continue;
+      const x = at + (n + 0) * (day + night) + day / 2;
+      const [low, side, up] = [C.p(x, 0, 0), C.p(x + 0.5, 0, 0), C.p(x, 1, 0)];
+      if (low[3] < C.closest * 2 || low[1] - up[1] < 4 || low[0] < -1400 || low[0] > W + 1400) continue;
+      ctx.save();
+      ctx.transform((side[0] - low[0]) * day * 1.5, (side[1] - low[1]) * day * 1.5, (up[0] - low[0]) * high, (up[1] - low[1]) * high, low[0], low[1]);
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = gradR(ctx, 0, 0, 1, [0, rgba('#ffb24a', 0.85 * u)], [0.3, rgba('#f08a3a', 0.5 * u)], [0.62, rgba('#a8408a', 0.24 * u)], [1, rgba('#5a2a9a', 0)]);
+      ctx.fillRect(-1, 0, 2, 1);
+      ctx.restore();
+    }
+  });
+}
+
+// =====================================================================================================================
+// THE SLEEPING TOWN (2.22): in metres, the square lies in front of it, its streets all run towards the place of the new star. x is counted from the middle of the square
+// =====================================================================================================================
+/** front = where the first row stands · star = place the streets run to · ridge = the roof you stand on */
+export const TOWN = { front: 92, star: [-52, 700], you: { x: 17.5, high: 17.4 } };
+const LANES = [-50, -4.2, 33.5, 72];                            // streets through the first row, by their middle
+const laneAt = (lane, z) => lane + ((TOWN.star[0] - lane) * (z - TOWN.front)) / (TOWN.star[1] - TOWN.front);
+const TOWNROWS = (() => {
+  const r = prng(2222);
+  const rows = [];
+  for (let n = 0; n < 13; n++) {
+    const z = TOWN.front + n * 17 + (n > 5 ? (n - 5) * 9 : 0);
+    const half = 0.98 * z + 14;
+    const lanes = LANES.map((lane) => laneAt(lane, z));
+    const houses = [];
+    const edges = [-half - 20, ...lanes, half + 20];
+    for (let e = 0; e < edges.length - 1; e++) {
+      const wide = n === 0 ? 3.4 : 2.6;
+      let x = edges[e] + (e ? wide : 0);
+      const end = edges[e + 1] - (e < edges.length - 2 ? wide : 0);
+      while (end - x > 6) {
+        let w = 9.4 + 4.6 * r();
+        if (end - x - w < 8) w = end - x > 17 ? (end - x) / 2 : end - x;
+        const kind = r() < 0.62 ? 'gable' : r() < 0.55 ? 'eaves' : 'steps';
+        houses.push({ x0: x, x1: x + w - 0.25, z: z + 1.4 * r(), d: 11 + 2 * r(), wall: 8.4 + 4.2 * r(), roof: kind === 'eaves' ? 5.4 + 1.6 * r() : 5.6 + 2.8 * r(), kind, cols: w > 12 ? 4 : 3, floors: 2 + (r() > 0.45 ? 1 : 0), chimney: [0.2 + 0.6 * r(), 1.8 + 1.3 * r()], tone: r(), row: n });
+        x += w;
+      }
+    }
+    rows.push(houses);
+  }
+  // the houses beside the street in the middle of the picture are chosen, not thrown
+  const first = rows[0].filter((h) => h.x1 < -1 || h.x0 > 30.5);
+  first.push(
+    { x0: -0.8, x1: 10.2, z: 92, d: 12, wall: 11.2, roof: 8.2, kind: 'gable', cols: 3, floors: 3, chimney: [0.74, 2.6], tone: 0.3, row: 0 },
+    { x0: 10.4, x1: 30.1, z: 92.4, d: 13, wall: 10.2, roof: 7.2, kind: 'eaves', cols: 6, floors: 2, chimney: [0.83, 2.9], tone: 0.6, row: 0, dormers: 3 },
+  );
+  rows[0] = first.sort((a, b) => a.x0 - b.x0);
+  rows[1].push({ x0: -31, x1: -22.6, z: 107, d: 8.4, wall: 27, roof: 20, kind: 'tower', cols: 1, floors: 3, tone: 0.2, row: 1 });
+  return rows;
+})();
+/** The outline of a house in space: front and back */
+const houseBody = (h) => {
+  const { x0, x1, z, d, wall, roof, kind } = h;
+  const top = wall + roof;
+  const middle = (x0 + x1) / 2;
+  if (kind === 'eaves') return [[x0, 0, z], [x1, 0, z], [x1, wall, z], [x0, wall, z], [x0, top, z + d / 2], [x1, top, z + d / 2], [x0, wall, z + d], [x1, wall, z + d], [x0, 0, z + d], [x1, 0, z + d]];
+  if (kind === 'tower') return [[x0, 0, z], [x1, 0, z], [x1, wall, z], [x0, wall, z], [middle, top, z + d / 2], [x0, wall, z + d], [x1, wall, z + d], [x0, 0, z + d], [x1, 0, z + d]];
+  return [[x0, 0, z], [x1, 0, z], [x1, wall, z], [x0, wall, z], [middle, top, z], [middle, top, z + d], [x0, wall, z + d], [x1, wall, z + d], [x0, 0, z + d], [x1, 0, z + d]];
+};
+/** Where the shadow of a point falls on the ground when the light stands at S */
+const shadeOf = ([x, y, z], [sx, sy, sz]) => {
+  const stretch = y <= 0 ? 0 : sy > y + 0.3 ? Math.min(40, y / (sy - y)) : 40;
+  return [x + (x - sx) * stretch, 0, z + (z - sz) * stretch];
+};
+const boxPoints = (x0, x1, y0, y1, z0, z1) => [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+const chimneyOf = (h) => {
+  if (!h.chimney) return null;
+  const [u, high] = h.chimney;
+  const x = lerp(h.x0, h.x1, u);
+  const ridge = h.kind === 'eaves' ? h.wall + h.roof : h.wall + h.roof * (1 - Math.abs(2 * u - 1));
+  const z = h.kind === 'eaves' ? h.z + h.d / 2 : h.z + 3.4;
+  return [x - 0.65, x + 0.65, ridge - 1.4, ridge + high, z - 0.5, z + 0.5];
+};
+/** Long shadows of the first rows on the square, as one shape. S = place of the light */
+export function townShadows(ctx, C, S, col, a = 1, { you = 1 } = {}) {
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.beginPath();
+  const cast = (points) => {
+    const ground = hull(points.map((p) => shadeOf(p, S)).map(([x, , z]) => [x, z])).map(([x, z]) => [x, 0, z]);
+    const shape = C.face(ground);
+    if (shape.length < 3) return;
+    shape.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+    ctx.closePath();
+  };
+  for (const h of TOWNROWS[0]) {
+    cast(houseBody(h));
+    const c = chimneyOf(h);
+    if (c) cast(boxPoints(...c));
+  }
+  for (const h of TOWNROWS[1]) if (h.kind === 'tower') cast(houseBody(h));
+  if (you > 0) {
+    const { x, high } = TOWN.you;
+    const z = TOWN.front + 6.9;
+    const flat = (points) => cast(points.map(([u, v]) => [x + u * you, high + v * you, z]));
+    flat([[-0.62, 0], [0.62, 0], [0.4, 1.45], [-0.4, 1.45]]);
+    flat(Array.from({ length: 12 }, (_, i) => [0.27 * Math.cos((i / 12) * TAU), 1.72 + 0.31 * Math.sin((i / 12) * TAU)]));
+  }
+  ctx.fillStyle = col;
+  ctx.fill('nonzero');
+  ctx.restore();
+}
+const roofTone = (v) => (v < 0.35 ? mixc('#241f62', '#8a4f86', v / 0.35) : v < 0.68 ? mixc('#8a4f86', '#eea766', (v - 0.35) / 0.33) : mixc('#eea766', '#fff1cd', (v - 0.68) / 0.32));
+/**
+ * The town. S = place of the star, on(row) 0…1 = how much of its light a row has, bounce 0…1 = light that comes back from the square.
+ * No window ever lights up. between(row) draws after that row
+ */
+export function town(ctx, C, S, { on = () => 1, bounce = 1, between = null } = {}) {
+  for (let n = TOWNROWS.length - 1; n >= 0; n--) {
+    const light = on(n);
+    const air = seg(n, 1, 12) ** 0.8;
+    for (const h of TOWNROWS[n]) house(ctx, C, h, S, light, air, bounce * light * (n === 0 ? 1 : 0.35));
+    between?.(n);
+  }
+}
+function house(ctx, C, h, S, light, air, bounce) {
+  const { x0, x1, z, d, wall, roof, kind, tone } = h;
+  const top = wall + roof;
+  const middle = (x0 + x1) / 2;
+  const base = C.p(middle, 0, z);
+  if (base[3] < C.closest * 2) return;
+  const k = base[2];
+  const [left, right] = [C.p(x0, wall, z)[0], C.p(x1, wall, z)[0]];
+  if (right < -60 || left > W + 60) return;
+  const haze = mixc('#1a2166', '#9a6a94', light);
+  const tint = (col) => mixc(col, haze, air * (0.35 + 0.4 * light));
+  const front = tint(mixc(mixc('#0e1444', '#141a52', tone), mixc('#23246a', '#2b2468', tone), light));
+  const lit = (nx, ny, nz) => {
+    const [dx, dy, dz] = [S[0] - middle, S[1] * 1.4 + 60 - top, S[2] - z];
+    const far = Math.hypot(dx, dy, dz);
+    return clamp((nx * dx * 1.9 + ny * dy + nz * dz * 0.35) / far) * light;
+  };
+  const face = (points, col) => {
+    const shape = C.face(points);
+    if (shape.length < 3) return null;
+    fill(ctx, poly(shape), col);
+    return shape;
+  };
+  const edge = (a, b, w, col, strength = 1) => {
+    const [p, q] = [C.p(...a), C.p(...b)];
+    if (p[3] < C.closest || q[3] < C.closest) return;
+    line(ctx, [p, q], col, Math.max(0.7, w * p[2]), { a: strength, cap: 'butt' });
+  };
+  const rimCol = tint('#fff3cf');
+  const camX = C.at[0];
+  const sideTone = tint(mixc(mixc('#0c1140', '#10164a', tone), '#1d1c5c', light));
+  const lean = Math.hypot(roof, (x1 - x0) / 2);
+  const box = chimneyOf(h);
+  const chimney = () => {
+    if (!box || k < 2.2) return;
+    const [a0, a1, b0, b1, c0, c1] = box;
+    face([[a0, b1, c0], [a1, b1, c0], [a1, b1, c1], [a0, b1, c1]], roofTone(0.9 * light));
+    if (camX < a0) face([[a0, b0, c0], [a0, b1, c0], [a0, b1, c1], [a0, b0, c1]], roofTone(0.4 * light * (S[0] < a0 ? 1.6 : 0.6)));
+    if (camX > a1) face([[a1, b0, c0], [a1, b1, c0], [a1, b1, c1], [a1, b0, c1]], roofTone(0.4 * light * (S[0] > a1 ? 1.6 : 0.6)));
+    face([[a0, b0, c0], [a1, b0, c0], [a1, b1, c0], [a0, b1, c0]], front);
+    if (light > 0.05) edge([a0, b1, c0], [a1, b1, c0], 0.12, rimCol, light);
+  };
+  if (kind === 'eaves') {
+    if (camX < x0) face([[x0, 0, z], [x0, wall, z], [x0, top, z + d / 2], [x0, wall, z + d], [x0, 0, z + d]], sideTone);
+    if (camX > x1) face([[x1, 0, z], [x1, wall, z], [x1, top, z + d / 2], [x1, wall, z + d], [x1, 0, z + d]], sideTone);
+    chimney();
+    const slope = face([[x0 - 0.3, wall - 0.3, z - 0.5], [x1 + 0.3, wall - 0.3, z - 0.5], [x1 + 0.1, top, z + d / 2], [x0 - 0.1, top, z + d / 2]], tint(mixc('#151b58', '#3a2d78', light)));
+    if (slope && k > 9) tiles(ctx, C, h, light, slope);
+    if (light > 0.05) {
+      edge([x0 - 0.1, top, z + d / 2], [x1 + 0.1, top, z + d / 2], 0.26, rimCol, light);
+      const [p, q] = [C.p(middle, top, z + d / 2), C.p(middle, wall, z)];
+      if (slope && k > 5) clipTo(ctx, poly(slope), () => speck(ctx, p[0], p[1], p[0] + (q[0] - p[0]) * 0.55, p[1] + (q[1] - p[1]) * 0.55, tint('#e9a070'), 0.75 * light));
+    }
+  } else if (kind === 'tower') {
+    if (camX < x0) face([[x0, 0, z], [x0, wall, z], [x0, wall, z + d], [x0, 0, z + d]], sideTone);
+    if (camX > x1) face([[x1, 0, z], [x1, wall, z], [x1, wall, z + d], [x1, 0, z + d]], sideTone);
+    const tip = [middle, top, z + d / 2];
+    if (camX < x0 + 1) face([[x0 - 0.5, wall, z - 0.5], tip, [x0 - 0.5, wall, z + d + 0.5]], roofTone(lit(-0.8, 0.4, 0.2)));
+    if (camX > x1 - 1) face([[x1 + 0.5, wall, z - 0.5], tip, [x1 + 0.5, wall, z + d + 0.5]], roofTone(lit(0.8, 0.4, 0.2)));
+    face([[x0 - 0.5, wall, z - 0.5], [x1 + 0.5, wall, z - 0.5], tip], tint(mixc('#12184e', '#2c2670', light)));
+    if (light > 0.05) {
+      edge([x0 - 0.5, wall, z - 0.5], tip, 0.2, rimCol, light * 0.8);
+      edge([x1 + 0.5, wall, z - 0.5], tip, 0.3, rimCol, light);
+      const p = C.p(...tip);
+      const u = p[2];
+      line(ctx, [[p[0], p[1]], [p[0], p[1] - 3.2 * u]], rimCol, Math.max(1, 0.14 * u), { a: 0.4 + 0.6 * light });
+      fill(ctx, circ(p[0], p[1] - 0.7 * u, Math.max(1.2, 0.42 * u)), rimCol);
+      fill(ctx, poly([[p[0] - 1.3 * u, p[1] - 2.9 * u], [p[0] - 0.7 * u, p[1] - 2.5 * u], [p[0] + 0.9 * u, p[1] - 2.6 * u], [p[0] + 1.6 * u, p[1] - 2.1 * u], [p[0] + 0.9 * u, p[1] - 1.8 * u], [p[0] - 0.7 * u, p[1] - 1.9 * u], [p[0] - 1.3 * u, p[1] - 1.5 * u]]), rimCol);
+    }
+  } else {
+    if (camX < x0) face([[x0, 0, z], [x0, wall, z], [x0, wall, z + d], [x0, 0, z + d]], sideTone);
+    if (camX > x1) face([[x1, 0, z], [x1, wall, z], [x1, wall, z + d], [x1, 0, z + d]], sideTone);
+    const [nx, ny] = [roof / lean, (x1 - x0) / 2 / lean];
+    const [one, two] = [lit(-nx, ny, 0), lit(nx, ny, 0)];
+    face([[x0 - 0.4, wall - 0.4, z - 0.4], [middle, top, z - 0.4], [middle, top, z + d], [x0 - 0.4, wall - 0.4, z + d]], tint(roofTone(0.12 * light + one * 1.35)));
+    face([[x1 + 0.4, wall - 0.4, z - 0.4], [middle, top, z - 0.4], [middle, top, z + d], [x1 + 0.4, wall - 0.4, z + d]], tint(roofTone(0.12 * light + two * 1.35)));
+    chimney();
+  }
+  // the front looks at us: it lies in the shadow, only the bright square shines up on it
+  let shape;
+  if (kind === 'eaves' || kind === 'tower') shape = [[x0, 0, z], [x1, 0, z], [x1, wall, z], [x0, wall, z]];
+  else if (kind === 'steps') {
+    const n = 4;
+    const up = Array.from({ length: n }, (_, i) => {
+      const [u, y] = [((i + 1) / n) * ((x1 - x0) / 2 - 0.7), wall + ((i + 1) / n) * (roof + 0.7)];
+      return [[x1 - ((i) / n) * ((x1 - x0) / 2 - 0.7), y, z], [x1 - u, y, z]];
+    }).flat();
+    shape = [[x0, 0, z], [x1, 0, z], ...up, ...up.map(([x, y, zz]) => [x0 + x1 - x, y, zz]).reverse()];
+  } else shape = [[x0, 0, z], [x1, 0, z], [x1, wall, z], [middle, top, z], [x0, wall, z]];
+  const screen = C.face(shape);
+  if (screen.length < 3) return;
+  const [low, high] = [C.p(middle, 0, z)[1], C.p(middle, top, z)[1]];
+  fill(ctx, poly(screen), bounce > 0.03 ? grad(ctx, 0, low, 0, high, mixc(front, '#a8606e', 0.62 * bounce), [0.4, mixc(front, '#5a3c7c', 0.5 * bounce)], [1, front]) : front);
+  if (light > 0.05 && kind !== 'eaves' && kind !== 'tower') {
+    // the edge of the roof is a line of light
+    const outline = kind === 'steps' ? shape.slice(2, -0 || undefined).map((p) => C.p(...p)) : [[x1 + 0.4, wall - 0.4, z - 0.4], [middle, top, z - 0.4], [x0 - 0.4, wall - 0.4, z - 0.4]].map((p) => C.p(...p));
+    line(ctx, outline, rimCol, Math.max(0.8, 0.24 * k), { a: light, cap: 'butt' });
+  }
+  if (k > 3.4 && h.row < 5) windows(ctx, C, h, front, light, bounce);
+}
+/** Rows of tiles on the roof that faces us */
+function tiles(ctx, C, h, light, slope) {
+  const { x0, x1, z, d, wall, roof, dormers } = h;
+  const at = (x, v) => C.p(x, lerp(wall - 0.3, wall + roof, v), lerp(z - 0.5, z + d / 2, v));
+  clipTo(ctx, poly(slope), () => {
+    for (let i = 1; i < 11; i++) line(ctx, [at(x0 - 0.4, i / 11), at(x1 + 0.4, i / 11)], mixc('#1c2266', '#5a4390', light), Math.max(0.7, 0.05 * at(x0, 0)[2]), { a: 0.55 });
+  });
+  for (let i = 0; i < (dormers ?? 0); i++) {
+    const x = lerp(x0, x1, (i + 0.5) / dormers);
+    const y = wall + roof * 0.22;
+    const zz = z + 0.9;
+    const p = (dx, dy) => C.p(x + dx, y + dy, zz);
+    fill(ctx, poly([p(-1.25, 0), p(1.25, 0), p(1.25, 1.5), p(0, 2.7), p(-1.25, 1.5)]), mixc('#141a56', '#2a2468', light));
+    line(ctx, [p(1.45, 1.35), p(0, 2.75), p(-1.45, 1.35)], mixc('#2a3280', '#ffe2ae', light), Math.max(1, 0.17 * p(0, 0)[2]), { a: 0.35 + 0.65 * light, cap: 'butt' });
+    pane(ctx, [p(-0.62, 0.25), p(0.62, 0.25), p(0.62, 1.45), p(-0.62, 1.45)], light);
+  }
+}
+/** A window behind which everybody sleeps: dark glass, a pale frame, a cross */
+function pane(ctx, q, light, bounce = 0) {
+  fill(ctx, poly(q), mixc('#070b30', '#0b0d38', light));
+  const wide = Math.abs(q[1][0] - q[0][0]);
+  if (wide < 5) return;
+  const w = Math.max(0.8, wide * 0.09);
+  const col = mixc('#2b3580', '#8d6fa6', light);
+  line(ctx, q, col, w, { close: true, a: 0.9 });
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  if (wide > 9) {
+    line(ctx, [m(q[0], q[1]), m(q[3], q[2])], col, w * 0.7, { a: 0.9 });
+    const u = 0.58;
+    line(ctx, [[lerp(q[0][0], q[3][0], u), lerp(q[0][1], q[3][1], u)], [lerp(q[1][0], q[2][0], u), lerp(q[1][1], q[2][1], u)]], col, w * 0.7, { a: 0.9 });
+  }
+  if (wide > 14) line(ctx, [[q[0][0] - w * 1.6, q[0][1] + w], [q[1][0] + w * 1.6, q[1][1] + w]], mixc(col, '#ffc890', 0.5 * bounce), w * 1.7, { cap: 'butt' });
+}
+function windows(ctx, C, h, front, light, bounce) {
+  const { x0, x1, z, wall, roof, kind, cols, floors } = h;
+  const wide = x1 - x0;
+  const win = kind === 'tower' ? [1.5, 3.4] : [1.3, 1.9];
+  const put = (x, y) => {
+    const q = [C.p(x - win[0] / 2, y, z), C.p(x + win[0] / 2, y, z), C.p(x + win[0] / 2, y + win[1], z), C.p(x - win[0] / 2, y + win[1], z)];
+    if (q.some((p) => p[3] < C.closest)) return;
+    pane(ctx, q, light, bounce);
+  };
+  const step = kind === 'tower' ? 8 : (wall - 2.2) / floors;
+  for (let f = 0; f < floors; f++) for (let c = 0; c < cols; c++) {
+    if (kind !== 'tower' && f === 0 && c === Math.floor(cols / 2)) {
+      const x = x0 + (wide * (c + 0.5)) / cols;
+      const q = [C.p(x - 0.85, 0, z), C.p(x + 0.85, 0, z), C.p(x + 0.85, 2.7, z), C.p(x - 0.85, 2.7, z)];
+      if (!q.some((p) => p[3] < C.closest)) fill(ctx, poly(q), mixc('#080c34', '#160f3c', light));
+      continue;
+    }
+    put(x0 + (wide * (c + 0.5)) / cols, (kind === 'tower' ? 3 : 1.35) + f * step);
+  }
+  if (kind === 'gable' || kind === 'steps') put((x0 + x1) / 2, wall + roof * 0.16);
+}
+
+// =====================================================================================================================
+// YOUR HANDWRITING: the same capitals of single strokes as on your paper in stations 1 and 3 (unit = cap height, y down, base line y = 1)
+// =====================================================================================================================
+const straight = (...p) => ({ p });
+const round = (...p) => ({ p, c: 1 });
+const HAND = {
+  A: [0.66, straight([0.02, 1.01], [0.34, -0.02], [0.65, 1.02]), straight([0.14, 0.67], [0.55, 0.63])], B: [0.58, straight([0.08, 0], [0.06, 1]), round([0.05, 0.03], [0.36, 0.02], [0.5, 0.2], [0.38, 0.42], [0.08, 0.47]), round([0.08, 0.47], [0.42, 0.5], [0.57, 0.73], [0.42, 0.97], [0.04, 1])],
+  C: [0.62, round([0.6, 0.17], [0.42, 0.01], [0.16, 0.1], [0.03, 0.48], [0.14, 0.87], [0.4, 1.01], [0.62, 0.86])], D: [0.64, straight([0.08, 0], [0.07, 1]), round([0.03, 0.03], [0.38, 0.05], [0.62, 0.3], [0.6, 0.68], [0.36, 0.95], [0.04, 1])],
+  E: [0.52, straight([0.06, 0], [0.05, 1]), straight([0.05, 0.02], [0.5, -0.01]), straight([0.06, 0.48], [0.42, 0.46]), straight([0.04, 1], [0.53, 0.98])], F: [0.5, straight([0.07, 0], [0.05, 1.03]), straight([0.05, 0.02], [0.5, -0.01]), straight([0.06, 0.49], [0.4, 0.47])],
+  G: [0.68, round([0.62, 0.18], [0.44, 0.01], [0.16, 0.1], [0.03, 0.48], [0.14, 0.88], [0.42, 1.01], [0.63, 0.85], [0.64, 0.58]), straight([0.38, 0.57], [0.69, 0.56])], H: [0.62, straight([0.07, 0], [0.05, 1.02]), straight([0.56, -0.02], [0.55, 1]), straight([0.06, 0.5], [0.56, 0.47])],
+  I: [0.18, straight([0.1, 0], [0.08, 1])], K: [0.58, straight([0.07, 0], [0.05, 1.02]), straight([0.54, 0], [0.07, 0.55]), straight([0.2, 0.44], [0.58, 1.02])], L: [0.48, straight([0.07, 0], [0.05, 0.99], [0.48, 0.97])],
+  M: [0.8, straight([0.03, 1.02], [0.12, 0], [0.4, 0.72], [0.68, -0.01], [0.77, 1.01])], N: [0.64, straight([0.05, 1.02], [0.07, 0], [0.56, 1], [0.58, -0.02])], O: [0.68, round([0.34, 0], [0.08, 0.2], [0.04, 0.6], [0.2, 0.96], [0.46, 0.96], [0.65, 0.6], [0.58, 0.18], [0.3, 0.01])],
+  P: [0.54, straight([0.07, 0], [0.05, 1.03]), round([0.05, 0.03], [0.37, 0.02], [0.53, 0.2], [0.42, 0.46], [0.07, 0.54])], R: [0.58, straight([0.07, 0], [0.05, 1.02]), round([0.05, 0.03], [0.36, 0.02], [0.52, 0.19], [0.4, 0.44], [0.07, 0.51]), straight([0.26, 0.5], [0.58, 1.02])],
+  S: [0.52, round([0.49, 0.14], [0.34, 0], [0.12, 0.08], [0.07, 0.28], [0.28, 0.47], [0.47, 0.66], [0.44, 0.9], [0.22, 1.02], [0.01, 0.88])], T: [0.58, straight([0, 0.02], [0.58, -0.01]), straight([0.3, 0.01], [0.28, 1.02])], U: [0.62, round([0.06, -0.01], [0.05, 0.6], [0.16, 0.95], [0.42, 0.97], [0.56, 0.62], [0.57, -0.02])],
+  W: [0.86, straight([0, 0], [0.2, 1], [0.43, 0.28], [0.64, 1], [0.86, -0.02])], Y: [0.58, straight([0, 0], [0.29, 0.5]), straight([0.58, -0.02], [0.24, 1.03])],
+};
+const written = (text) => memo(`s2 hand ${text}`, () => {
+  const random = prng(text.length * 131 + text.charCodeAt(0) * 7 + 5);
+  const strokes = [];
+  let x = 0;
+  for (const letter of text) {
+    if (letter === ' ') {
+      x += 0.5;
+      continue;
+    }
+    const [wide, ...parts] = HAND[letter];
+    const [lifts, k, leans] = [(random() - 0.5) * 0.07, 1 + (random() - 0.5) * 0.07, (random() - 0.5) * 0.05];
+    for (const { p, c } of parts) {
+      const points = p.map(([a, b]) => {
+        const [px, py] = [a * k, (b - 1) * k];
+        return [x + px - py * 0.09 - py * leans + (random() - 0.5) * 0.018, 1 + py + px * leans + lifts + (random() - 0.5) * 0.018];
+      });
+      strokes.push(c ? curveOpen(points, 6) : points);
+    }
+    x += wide * k + 0.19;
+  }
+  return { strokes, wide: x - 0.19 };
+});
+export const handWide = (text, cap) => written(text).wide * cap;
+/** (x, y) = left end of the base line, cap = height of the capitals. Works on any flat thing: at(x, y) → place on the screen */
+export function handOn(ctx, at, text, x, y, cap, { col = P.ink, w = 0.115, k = 1, a = 1 } = {}) {
+  ctx.save();
+  ctx.globalAlpha *= a;
+  ctx.strokeStyle = col;
+  ctx.lineWidth = Math.max(0.8, w * cap * k);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (const stroke of written(text).strokes) stroke.forEach(([px, py], i) => {
+    const p = at(x + px * cap, y + (py - 1) * cap);
+    if (i) ctx.lineTo(p[0], p[1]);
+    else ctx.moveTo(p[0], p[1]);
+  });
+  ctx.stroke();
+  ctx.restore();
+}
+
+// =====================================================================================================================
+// ONE SHEET WITH TWO SIDES (2.26 – 2.38). One unit = one pixel of the key picture. The sheet stands in the plane z = 0, X = px − 955, Y = 918 − py.
+// z < 0 is your side: the golden page with your list. z > 0 is his: a slate as high as a house
+// =====================================================================================================================
+export const LIST9 = ['SMALL TALK', 'MENTAL MATH', 'TRANSLATE', 'A NEW GAME', 'WRITE A LETTER', 'COMFORT A CHILD', 'PLAN A TRIP', 'FOLD A TOWEL', ''];
+const HAD9 = [0, 1, 2, 4, 6];
+/** Row i of your list on the page of the key picture, in its pixels: y = middle line, box = side of the box, bx = its middle, x = where the words begin, cap */
+export const row9 = (i) => {
+  const y = 345 + 51.5 * i + 0.61 * i * i;
+  const box = 39 + i;
+  const left = K.LB.edge.l(y) + 32;
+  return { y, box, bx: left + box / 2, x: left + box + 20, cap: 27 + 0.75 * i };
+};
+const CHECK9 = [[-0.36, 0.04], [-0.12, 0.31], [0.46, -0.44]];
+/** A check in ink on any flat thing: a stroke that starts thin, turns heavy and runs out. u 0…1 written so far */
+export function checkOn(ctx, at, x, y, size, u, { col = P.ink, lit = null, w = 0.15, glow: g = 0, glowCol = '#4fd2f5', k = 1 } = {}) {
+  if (u <= 0) return;
+  const long = [0, 0.36, 1.31];
+  const reach = clamp(u) * long[2];
+  const spine = [];
+  for (let i = 0; i <= 24; i++) {
+    const v = (i / 24) * reach;
+    const [n, f] = v < long[1] ? [0, v / long[1]] : [1, (v - long[1]) / (long[2] - long[1])];
+    spine.push([lerp(CHECK9[n][0], CHECK9[n + 1][0], f), lerp(CHECK9[n][1], CHECK9[n + 1][1], f), w * (v < long[1] ? lerp(0.45, 1, f) : lerp(1, 0.4, f))]);
+  }
+  const side = (way) => spine.map(([a, b, r], i) => {
+    const [p, q] = [spine[Math.max(0, i - 1)], spine[Math.min(24, i + 1)]];
+    const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    return at(x + (a - ((q[1] - p[1]) / d) * r * 0.5 * way) * size, y + (b + ((q[0] - p[0]) / d) * r * 0.5 * way) * size);
+  });
+  const outline = [...side(1), ...side(-1).reverse()].map((p) => [p[0], p[1]]);
+  if (g > 0) {
+    const m = at(x, y);
+    shine(ctx, m[0], m[1], 1.9 * size * k, glowCol, 0.9 * g);
+    line(ctx, spine.map(([a, b]) => at(x + a * size, y + b * size)), glowCol, 0.3 * size * k, { a: 0.5 * g });
+  }
+  fill(ctx, poly(outline), col);
+  if (lit) line(ctx, side(1).map((p) => [p[0], p[1]]), lit, Math.max(1, 0.03 * size * k), { a: 0.9 });
+}
+/** Your nine rows on the page. at(px, py) → place on the screen, k = px per unit there. on: { 3: { u, … } } = more checks, u 0…1 written so far · a(i) = how strong row i is */
+export function rows9(ctx, at, k = 1, { on = {}, a = null } = {}) {
+  const wobble = prng(77);
+  LIST9.forEach((words, i) => {
+    const { y, box, bx, x, cap } = row9(i);
+    const r = box / 2;
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([p, q]) => [bx + p * r + (wobble() - 0.5) * 2.2, y + q * r + (wobble() - 0.5) * 2.2]);
+    const here = at(bx, y);
+    if (here[3] !== undefined && here[3] < 4) return;
+    if (here[1] > H + 90 || here[1] < -90) return;
+    const near = here[2] ?? k;
+    ctx.save();
+    if (a) ctx.globalAlpha *= a(i);
+    line(ctx, corners.map(([p, q]) => at(p, q)), P.ink, Math.max(1.2, 0.088 * box * near), { close: true });
+    if (words) handOn(ctx, at, words, x, y + cap / 2, cap, { k: near });
+    if (HAD9.includes(i)) checkOn(ctx, at, bx, y, box, 1, { k: near });
+    if (on[i]) checkOn(ctx, at, bx, y, box, on[i].u, { k: near, ...on[i] });
+    ctx.restore();
+  });
+  // the ninth row breaks off before it is a word
+  const { y, x, cap } = row9(8);
+  const torn = curveOpen([[0, 0.1], [0.08, -0.55], [0.15, 0.45], [0.24, -0.35], [0.31, 0.4], [0.42, -0.18], [0.5, 0.3], [0.62, 0.02], [0.74, 0.2], [1, 0.12]].map(([p, q]) => at(x + p * 78, y + q * 0.46 * cap)), 5);
+  const near = at(x, y)[2] ?? k;
+  if (torn.every((p) => p[1] < H + 60)) torn.forEach((p, i) => {
+    if (!i) return;
+    const v = i / (torn.length - 1);
+    line(ctx, [torn[i - 1], p], P.ink, 0.12 * cap * near * (v < 0.55 ? 1 : lerp(1, 0.12, (v - 0.55) / 0.45)));
+  });
+}
+export const SHEET = { page: [[-239, 626], [183, 626], [255, 552], [320, 0], [-322, 0]], px: 4, x: 612, y: 284, w: 684, h: 640 };
+/** The golden paper alone, cut out. The ink is drawn live, so it stays sharp in every view */
+export const sheetPicture = () => memo('2.26 sheet', () => {
+  const { x, y, w, h, px } = SHEET;
+  const [pic, own] = canvas(w * px, h * px);
+  own.save();
+  own.scale(px, px);
+  own.translate(-x, -y);
+  own.beginPath();
+  poly(K.LB.page)(own);
+  own.clip();
+  K.leitbild(own, 0, { du: false, dust: 0, starA: 0, ink: 0 });
+  own.restore();
+  // the paper of the kit is painted for the whole picture; from close by it needs its own fibres
+  own.translate(-x * px, -y * px);
+  clipTo(own, poly(K.LB.page.map(([a, b]) => [a * px, b * px])), () => {
+    speck(own, 0, 918 * px, 0, 690 * px, '#ee9f42', 0.4, { soft: 0.2, grain: 0.8 });
+    speck(own, 0, 292 * px, 0, 560 * px, '#fff8dc', 0.55, { soft: 0.3, grain: 0.7 });
+    own.globalAlpha *= 0.2;
+    own.fillStyle = pat('#d99a4a', 3);
+    own.fillRect(x * px, y * px, w * px, h * px);
+  });
+  return freeze(pic);
+});
+export const GOLDCHECK = { col: '#e08a1e', lit: '#ffd98a', dark: '#8a4a14', w: 0.2 };
+const EAR = [[183, 626], [255, 552], [180, 549]];
+/** The page in space with your list on it. on = more checks (rows9), dim 0…1 = its light goes, ink(ctx, at) = more on the paper */
+export function sheetInSpace(ctx, C, { on = {}, dim = 0, rows = true, ink = null } = {}) {
+  if (!C.sees([0, 300, 0], [0, 0, -1])) return;
+  const { page, x, y, w, h } = SHEET;
+  const outline = C.face(page.map(([a, b]) => [a, b, 0]));
+  if (outline.length < 3) return;
+  const at = (px, py) => C.p(px - 955, 918 - py, 0);
+  const goesRound = Math.abs(C.sw) > 0.06;
+  clipTo(ctx, poly(outline), () => {
+    fill(ctx, poly(outline), '#fbe3a0');
+    if (goesRound) bent(ctx, sheetPicture(), (v) => ({ a: at(x + w * v, y), b: at(x + w * v, y + h) }), 120, { vertical: true });
+    else bent(ctx, sheetPicture(), (v) => ({ a: at(x, y + h * v), b: at(x + w, y + h * v) }), Math.abs(C.q.phi) > 2 ? 110 : 2);
+    if (rows > 0) {
+      ctx.save();
+      ctx.globalAlpha *= Number(rows);
+      rows9(ctx, at, 1, { on });
+      ctx.restore();
+    }
+    if (ink) ink(ctx, at);
+    // the corner that is folded over
+    const ear = C.face(EAR.map(([a, b]) => [a, b, 0]));
+    if (ear.length > 2) {
+      const [a, b] = [ear[0], ear[2]];
+      fill(ctx, poly([ear[0], ear[1], [ear[2][0] - 0.3 * (ear[1][0] - ear[0][0]), ear[2][1] + 0.12 * (ear[1][1] - ear[0][1])]]), rgba('#8a4a24', 0.3));
+      fill(ctx, poly(ear), grad(ctx, a[0], a[1], ear[1][0], ear[1][1], '#fff3c0', [1, '#e6a648']));
+      line(ctx, [a, b, ear[1]], '#c98a3e', Math.max(1, 1.1 * a[2]), { a: 0.7 });
+    }
+    if (dim > 0) {
+      ctx.globalAlpha *= dim;
+      ctx.fillStyle = '#5a2f4a';
+      ctx.fillRect(-10, -10, W + 20, H + 20);
+    }
+  });
+  // its edges catch the light
+  const edge = (from, to, lit, wide) => {
+    const [a, b] = [C.p(...from), C.p(...to)];
+    if (a[3] > C.closest && b[3] > C.closest) line(ctx, [a, b], lit, Math.max(1.4, wide * Math.min(a[2], b[2])), { a: 0.95 });
+  };
+  edge([-239, 626, 0], [183, 626, 0], '#fffbe6', 2.4);
+  edge([-322, 0, 0], [-239, 626, 0], '#fff3c4', 1.8);
+  edge([255, 552, 0], [320, 0, 0], '#ffe09a', 1.8);
+}
+/** What the page throws on the ground before it: a wide pool of gold and rays that run out over the floor. strong 0…1 */
+export function goldFloor(ctx, C, { strong = 1, layer = 0, clip = null, t = 0 } = {}) {
+  const lamps = [-300, -170, -50, 70, 190, 310].map((x) => ({ at: [x, 0, -14], reach: 215, power: 0.3 * strong }));
+  litFloor(ctx, C, [...lamps, { at: [0, 0, -40], reach: 620, power: 0.26 * strong }], GOLDTONES, { grain: 0.3, layer, clip });
+  ctx.save();
+  if (clip) {
+    ctx.beginPath();
+    clip(ctx);
+    ctx.clip();
+  }
+  ctx.globalCompositeOperation = 'screen';
+  for (const [i, [a, b]] of [[-0.98, -0.86], [-0.74, -0.55], [-0.42, -0.31], [-0.13, 0.02], [0.18, 0.27], [0.4, 0.62], [0.76, 0.84], [0.93, 1.1]].entries()) {
+    const long = 900 + 260 * Math.sin(i * 2.1);
+    const ray = C.face([[a * 320, 0, -2], [b * 320, 0, -2], [b * 320 + b * long * 0.62, 0, -long], [a * 320 + a * long * 0.62, 0, -long]]);
+    if (ray.length < 3) continue;
+    const [from, to] = [C.p((a + b) * 160, 0, -2), C.p((a + b) * 160 * (1 + long * 0.0019), 0, -long * 0.8)];
+    if (from[3] <= C.closest) continue;
+    fill(ctx, poly(ray), grad(ctx, from[0], from[1], to[3] > C.closest ? to[0] : from[0], to[3] > C.closest ? to[1] : from[1] + 900, rgba('#e8a04a', (0.3 + 0.05 * Math.sin(t * 1.3 + i)) * strong), [0.4, rgba('#b8604a', 0.16 * strong)], [1, rgba('#7a3f58', 0)]));
+  }
+  ctx.restore();
+}
+const GOLDTONES = [[0, '#0b1040'], [0.1, '#17184f'], [0.24, '#4a3064'], [0.42, '#a45a4c'], [0.62, '#e59a48'], [0.82, '#f8cd78'], [1, '#fff0c0']];
+/** You, seen from above or from anywhere: a yellow coat round a cone, a hood, two boots. (x, z) = between the boots, h = height. For small figures only */
+export function youFrom(ctx, C, { x, z, h = 146, light = [0.1, -1], shadow = 0.5 }) {
+  const ring = (y, r, n = 18) => Array.from({ length: n }, (_, i) => C.p(x + r * h * Math.cos((i / n) * TAU), y * h, z + r * h * 0.72 * Math.sin((i / n) * TAU)));
+  const ball = (y, r) => {
+    const p = C.p(x, y * h, z);
+    return circlePoints(p[0], p[1], r * h * p[2], 18);
+  };
+  const m = { fill: '#e8a52a' };
+  const k = C.p(x, 0.5 * h, z)[2] * h;
+  const lit = { light, lit: '#ffe58c', litW: 0.09 * k, shade: '#9a4f2c', shadeW: 0.13 * k, rim: '#fffbe0', rimW: Math.max(1, 0.014 * k) };
+  // the page is behind you, so your shadow comes towards us
+  if (shadow > 0) {
+    const long = shadow * h;
+    const cast = C.face([[x - 0.06 * h, 0, z + 2], [x + 0.06 * h, 0, z + 2], [x + 0.17 * h, 0, z - 0.3 * long], [x + 0.15 * h, 0, z - 0.72 * long], [x + 0.08 * h, 0, z - 0.78 * long], [x + 0.08 * h, 0, z - long], [x - 0.08 * h, 0, z - long], [x - 0.08 * h, 0, z - 0.78 * long], [x - 0.15 * h, 0, z - 0.72 * long], [x - 0.17 * h, 0, z - 0.3 * long]]);
+    if (cast.length > 2) fill(ctx, poly(cast), rgba('#2a1c4a', 0.72));
+  }
+  for (const side of [-1, 1]) {
+    const [foot, knee] = [C.p(x + side * 0.055 * h, 0.03 * h, z), C.p(x + side * 0.06 * h, 0.36 * h, z)];
+    line(ctx, [foot, knee], '#1c2766', 0.075 * k);
+    fill(ctx, circ(foot[0], foot[1], 0.046 * k), '#0d1238');
+  }
+  const [shoulders, hem] = [ring(0.8, 0.115), ring(0.3, 0.17)];
+  solid(ctx, poly(hull([...shoulders, ...hem].map((p) => [p[0], p[1]]))), { fill: m.fill, ...lit });
+  solid(ctx, poly(hull([...ball(0.84, 0.085), ...ball(0.94, 0.066)])), { fill: m.fill, ...lit });
+}
+
+// ---------- his side: a slate as high as a house, 68 questions in four columns. u = to the right on the slate (−X), v = height ----------
+export const SLATE = { w: 348, top: 646, bot: 14, face: 8, rows: 17, n: 68, pitch: 35, v0: 609, wide: 165, u0: -334, cap: 12, box: 14.5, asks: 67, ticks: 89, word: 101 };
+/** Where question i stands: c = column, r = row from above, u = its left end, v = its middle line. From u on: a sketch (58 wide), its question mark, a box, room for the word SOLVED */
+export const fieldAt = (i) => {
+  const [c, r] = [Math.floor(i / SLATE.rows), i % SLATE.rows];
+  return { c, r, u: SLATE.u0 + c * SLATE.wide, v: SLATE.v0 - r * SLATE.pitch };
+};
+export const EXAMPLE = 30;                                     // the one that gets its mark in 2.31, within reach of his hand
+export const HISOWN = 48;                                      // the one that was personal
+/** The 25 that machines answered between August and December, from the foot of the slate upwards */
+export const ANSWERED = (() => {
+  const random = prng(2531);
+  const picked = [EXAMPLE, HISOWN];
+  for (let turn = 0; picked.length < 25 && turn < 9000; turn++) {
+    const i = (turn % 4) * SLATE.rows + Math.floor(random() * SLATE.rows);
+    const crowded = picked.some((j) => Math.floor(j / SLATE.rows) === Math.floor(i / SLATE.rows) && Math.abs(j - i) === 1);
+    if (!picked.includes(i) && Math.abs(i - HISOWN) > 1 && Math.abs(i - EXAMPLE) > 1 && (!crowded || random() < 0.1)) picked.push(i);
+  }
+  const height = (i) => i % SLATE.rows + 1.6 * ((i * 0.618) % 1);
+  return [EXAMPLE, ...picked.filter((i) => i !== EXAMPLE).sort((one, two) => height(two) - height(one))];
+})();
+/** Old traces of the sponge, fixed to the slate: one tile of 512 × 512 */
+const TRACES = (() => {
+  const random = prng(811);
+  const strokes = Array.from({ length: 26 }, () => ({ x: random() * 512, y: random() * 512, dx: Math.cos(random() * 0.7 - 0.2), dy: Math.sin(random() * 0.9 - 0.45), w: 26 + 60 * random(), l: 90 + 190 * random(), a: (random() - 0.42) * 0.17 }));
+  const tile = new Float32Array(512 * 512);
+  for (const s of strokes) for (let y = 0; y < 512; y += 1) for (let x = 0; x < 512; x += 1) {
+    const dx = ((x - s.x + 768) % 512) - 256;
+    const dy = ((y - s.y + 768) % 512) - 256;
+    const [far, across] = [Math.abs(dx * s.dx + dy * s.dy) / s.l, Math.abs(dy * s.dx - dx * s.dy) / s.w];
+    if (far < 1 && across < 1) tile[y * 512 + x] += s.a * (1 - far ** 4) * (1 - across ** 3);
+  }
+  return tile;
+})();
+export const SLATETONES = [[0, '#0a1530'], [0.1, '#0e2238'], [0.28, '#17403f'], [0.52, '#2b6350'], [0.76, '#5f8656'], [1, '#b9ae68']];
+export const COLDSLATE = [[0, '#0a1530'], [0.1, '#0d2440'], [0.3, '#145066'], [0.55, '#1f8bab'], [0.8, '#74d3ec'], [1, '#e2fbff']];
+/** Light on the upright plane z = depth: the slate. Same dots as litFloor. lamps: at, reach, power */
+export function litWall(ctx, C, depth, lamps, stops, { grain = 0.3, all = 0, clip = null, a = 1, layer = 0, traces = 1 } = {}) {
+  if (a <= 0) return;
+  const table = tones(stops);
+  const { picture, own, image, dots } = DOTS[layer];
+  const { q, s, c, sw, cw, at } = C;
+  dots.fill(0);
+  const on = lamps.filter(({ power = 1 }) => power > 0.004);
+  const deep = depth - at[2];
+  const stepX = DOT / q.F;
+  for (let row = 0; row < DH; row++) {
+    const up = (q.cy - (row + 0.5) * DOT) / q.F;
+    const noiseRow = (row & 511) * 512;
+    const start = row * DW;
+    const [bx, by, bz] = [sw * c + up * sw * s, -s + up * c, cw * c + up * cw * s];
+    for (let column = 0; column < DW; column++) {
+      const right = ((column + 0.5) * DOT - q.cx) * (stepX / DOT);
+      const dz = bz - right * sw;
+      const far = deep / dz;
+      if (!(far > C.closest)) continue;
+      const X = at[0] + far * (bx + right * cw);
+      const Y = at[1] + far * by;
+      if (Y < -4 || Y > 700 || X < -420 || X > 420) continue;
+      let v = all;
+      for (let i = 0; i < on.length; i++) {
+        const lamp = on[i];
+        const [lx, ly, lz] = lamp.at;
+        const r = Math.sqrt((X - lx) * (X - lx) + (Y - ly) * (Y - ly) + (lz - depth) * (lz - depth) * 0.3) / lamp.reach;
+        if (r < 4) v += (lamp.power ?? 1) * FALL[(r * 256) | 0];
+      }
+      v *= 1 + traces * 2.2 * TRACES[((((Y * 0.8) | 0) + 1024) & 511) * 512 + ((((X * 0.8) | 0) + 1024) & 511)];
+      const rough = v < 1 ? 5 * v * (1 - v) + 0.1 : 0.1;
+      v += DOTNOISE[noiseRow + (column & 511)] * grain * (rough > 1 ? 1 : rough);
+      dots[start + column] = table[v <= 0 ? 0 : v >= 1 ? TONES - 1 : (v * (TONES - 1)) | 0];
+    }
+  }
+  own.putImageData(image, 0, 0);
+  ctx.save();
+  if (clip) {
+    ctx.beginPath();
+    clip(ctx);
+    ctx.clip();
+  }
+  ctx.globalAlpha *= a;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(picture, 0, 0, W, H);
+  ctx.restore();
+}
+const FRAMEW = 10;
+/** The slate and its wooden frame in the light of the lamps. cold 0…1: the light is that of the machine */
+export function slateWall(ctx, C, lamps, { stops = SLATETONES, layer = 1, all = 0.02, over = null } = {}) {
+  const { w, top, bot, face: z } = SLATE;
+  if (!C.sees([0, 300, z], [0, 0, 1])) return;
+  const outline = C.face([[-w, top, z], [w, top, z], [w, bot, z], [-w, bot, z]]);
+  if (outline.length > 2) litWall(ctx, C, z, lamps, stops, { layer, all, clip: poly(outline) });
+  if (over) over();
+  const rail = (x0, x1, y0, y1) => {
+    const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [x, y, z + 5]);
+    const shape = C.face(corners);
+    if (shape.length < 3) return;
+    const long = x1 - x0 > y1 - y0;
+    // the light runs along the wood, so it is painted in pieces
+    const n = 9;
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [i / n, (i + 1) / n + 0.004];
+      const part = C.face((long ? [[lerp(x0, x1, a), y0], [lerp(x0, x1, b), y0], [lerp(x0, x1, b), y1], [lerp(x0, x1, a), y1]] : [[x0, lerp(y0, y1, a)], [x1, lerp(y0, y1, a)], [x1, lerp(y0, y1, b)], [x0, lerp(y0, y1, b)]]).map(([x, y]) => [x, y, z + 5]));
+      if (part.length < 3) continue;
+      const [mx, my] = long ? [lerp(x0, x1, (a + b) / 2), y0] : [x0, lerp(y0, y1, (a + b) / 2)];
+      const light = clamp(lamps.reduce((sum, lamp) => sum + arrives(lamp, mx, my, z, 0, 0, 1) * 1.15, 0.05));
+      const cold = lamps.length && lamps.reduce((one, two) => (arrives(two, mx, my, z, 0, 0, 1) > arrives(one, mx, my, z, 0, 0, 1) ? two : one)).col === 'cyan';
+      fill(ctx, poly(part), mixc('#2a1b3c', cold ? '#7fc4d8' : '#dd9a58', light));
+    }
+    const lip = long ? [C.p(x0, y1, z + 5), C.p(x1, y1, z + 5)] : [C.p(x0, y0, z + 5), C.p(x0, y1, z + 5)];
+    if (lip[0][3] > C.closest && lip[1][3] > C.closest) line(ctx, lip, '#ffd9a0', Math.max(1, 0.9 * Math.min(lip[0][2], lip[1][2])), { a: 0.45 });
+  };
+  rail(-w - FRAMEW, w + FRAMEW, top, top + FRAMEW);
+  rail(-w - FRAMEW, w + FRAMEW, bot - FRAMEW, bot);
+  rail(-w - FRAMEW, -w, bot - FRAMEW, top + FRAMEW);
+  rail(w, w + FRAMEW, bot - FRAMEW, top + FRAMEW);
+}
+/**
+ * What is written on the slate. Every value is a function of the number of the question:
+ * ask 0…1 = its question mark glows amber · mark 0…1 = check and SOLVED written so far · cold 0…1 = the light of the machine lies on it · show 0…1 = how strong it stands there
+ */
+export function chalkFields(ctx, C, t, { ask = () => 0, mark = () => 0, cold = () => 0, show = () => 1, wiped = () => 0, tone = null, only = null, glows = 1 } = {}) {
+  const z = SLATE.face;
+  const strokes = new Map();
+  const add = (col, a, width, lines) => {
+    if (a < 0.02) return;
+    const w = Math.max(0.8, width < 5 ? Math.round(width * 2) / 2 : Math.round(width));
+    const key = `${col}|${a.toFixed(1)}|${w}`;
+    if (!strokes.has(key)) strokes.set(key, { col, a, w, lines: [] });
+    strokes.get(key).lines.push(...lines);
+  };
+  const late = [];
+  for (let i = 0; i < SLATE.n; i++) {
+    if (only && !only.includes(i)) continue;
+    const { u, v } = fieldAt(i);
+    const at = (x, y) => C.p(-(u + x), v + y, z);
+    const [one, two] = [at(-4, 0), at(150, 0)];
+    if (one[3] < C.closest * 1.2 && two[3] < C.closest * 1.2) continue;
+    const near = at(clamp(-u - (C.at[0] ?? 0), 0, 130), 0);
+    if (Math.max(one[0], two[0]) < -60 || Math.min(one[0], two[0]) > W + 60 || Math.min(one[1], two[1]) - 22 * near[2] > H + 20 || Math.max(one[1], two[1]) + 22 * near[2] < -20) continue;
+    const far = (points) => points.every((p) => p[3] > C.closest);
+    const kAt = (x) => at(x, 0)[2];
+    const [warm, chill, there] = [ask(i), cold(i), show(i)];
+    if (there <= 0.01) continue;
+    const base = tone?.(i) ?? mixc('#cfdccb', '#dff8ff', chill);
+    const k = kAt(29);
+    if (k < 0.3) continue;
+    const thick = 1.15 * k * (1 + 0.3 * chill);
+    const sketch = SKETCH[i];
+    add(base, there * 0.82, thick, sketch.L.map((lines) => lines.map(([x, y]) => at(x, y))).filter(far));
+    if (k > 0.9 && sketch.D.length) add(base, there * 0.82, thick * 2.9, sketch.D.map((lines) => lines.map(([x, y]) => at(x, y))).filter(far));
+    // the box
+    const B = SLATE.box / 2;
+    const box = [[-B, B * 0.96], [B * 1.02, B], [B * 0.97, -B], [-B * 1.03, -B * 0.98], [-B, B * 0.96]].map(([x, y]) => at(SLATE.ticks + x, y));
+    if (far(box)) add(base, there * 0.84, 1.15 * kAt(SLATE.ticks), [box]);
+    // the question mark
+    const ka = kAt(SLATE.asks);
+    const cap = SLATE.cap * (1.2 + 0.16 * warm);
+    const sign = QMARK.map((lines) => lines.map(([x, y]) => at(SLATE.asks + x * cap, (0.5 - y) * cap)));
+    if (sign.every(far)) {
+      const middle = at(SLATE.asks + 3.6, 0);
+      if (warm > 0.02 && glows) shine(ctx, middle[0], middle[1], 34 * ka * (0.6 + 0.4 * warm), '#ff9f35', 0.75 * warm);
+      const colour = tone?.(i) ?? (warm > 0 ? mixc('#f3f7e6', '#ffd98a', warm) : mixc('#f3f7e6', '#ffffff', chill));
+      if (warm > 0.02) late.push(() => chalk(ctx, sign, 1.15 * ka * (1.35 + 0.55 * warm), mixc('#ffd27a', '#fff3cc', warm), 1));
+      else add(colour, there, 1.15 * ka * 1.35, sign);
+    }
+    // check and word
+    const m = mark(i);
+    if (m > 0 && wiped(i) < 1) {
+      const [tick, word] = [seg(m, 0, 0.4), seg(m, 0.36, 1)];
+      const kw = kAt(SLATE.word + 20);
+      const col = mixc('#a9d6d8', '#d2f8ff', chill);
+      const fade = there * (1 - wiped(i));
+      add(col, fade, 1.75 * kAt(SLATE.ticks), partList([TICK.map(([x, y]) => at(SLATE.ticks + x * SLATE.box * 1.15, -y * SLATE.box * 1.15))], tick).filter(far));
+      add(col, fade, 1.5 * kw, partList(SOLVEDW.S.map((lines) => lines.map(([x, y]) => at(SLATE.word + x * SLATE.cap, (0.5 - y) * SLATE.cap))), word).filter(far));
+    }
+  }
+  for (const { col, a, w, lines } of strokes.values()) chalk(ctx, lines, w, col, a);
+  late.forEach((draw) => draw());
+}
+/** The machine has rubbed over a question with the flat side of a blue piece of chalk: ragged ends, the grain of the slate shows through. Four pictures, painted once */
+const rubbed = (n) => memo(`2.33 rub ${n}`, () => {
+  const [w, h] = [420, 84];
+  const [pic, own] = canvas(w, h);
+  const image = own.createImageData(w, h);
+  const r = prng(233 + n);
+  const passes = Array.from({ length: 4 }, (_, i) => ({ y: 13 + i * 19 + 4 * (r() - 0.5), from: 4 + 26 * r(), to: w - 4 - 30 * r(), half: 11 + 3 * r(), press: 0.62 + 0.38 * r(), lean: 5 * (r() - 0.5) }));
+  const colours = ['#1c86b0', '#2ea9d2', '#7fdcf4'].map(rgb);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let on = 0;
+      for (const pass of passes) {
+        const off = Math.abs(y - pass.y - (pass.lean * x) / w - 1.6 * Math.sin(x / 31 + pass.y)) / pass.half;
+        const ends = Math.min(1, Math.max(0, (x - pass.from) / 16), Math.max(0, (pass.to - x) / 16));
+        on = Math.max(on, pass.press * Math.min(1, Math.max(0, (1 - off) * 3)) * ends);
+      }
+      if (on <= 0) continue;
+      const [dice, tone] = [r(), r()];
+      if (dice > 0.16 + 0.8 * on) continue;
+      const c = colours[tone < 0.4 * on ? (tone < 0.13 * on ? 2 : 1) : 0];
+      const at = (y * w + x) * 4;
+      image.data[at] = c[0];
+      image.data[at + 1] = c[1];
+      image.data[at + 2] = c[2];
+      image.data[at + 3] = Math.min(255, 235 * on + 20);
+    }
+  }
+  own.putImageData(image, 0, 0);
+  return freeze(pic);
+});
+/** Light of the machine that lies on a question once it is answered: a cool patch behind the chalk */
+export function coldPatches(ctx, C, cold) {
+  for (let i = 0; i < SLATE.n; i++) {
+    const on = cold(i);
+    if (on <= 0.01) continue;
+    const { u, v } = fieldAt(i);
+    const at = (x, y) => C.p(-(u + x), v + y, SLATE.face);
+    const [x0, x1, high] = [-9, 154, 14.5];
+    const m = at(72, 0);
+    if (at(x0, 0)[3] < C.closest * 1.3 || at(x1, 0)[3] < C.closest * 1.3) continue;
+    if (Math.max(at(x0, 0)[0], at(x1, 0)[0]) < -60 || Math.min(at(x0, 0)[0], at(x1, 0)[0]) > W + 60 || m[1] < -120 || m[1] > H + 120) continue;
+    shine(ctx, m[0], m[1], 120 * m[2], '#2fb6e4', 0.42 * on, { flat: 0.5 });
+    ctx.save();
+    ctx.globalAlpha *= 0.9 * on;
+    bent(ctx, rubbed(i % 4), (f) => { const x = lerp(x0, x1, f); return { a: at(x, high), b: at(x, -high) }; }, 5, { vertical: true });
+    ctx.restore();
+  }
+}
+const speckIn = (ctx, shape, points, col, a) => clipTo(ctx, shape, () => speck(ctx, points[0][0], points[0][1], points[2][0], points[2][1], col, a));
+/** Chalk dust that breaks off a stroke and falls. from = [[time, x, y], …] on the screen, k = px per unit of the writing */
+export function fallingDust(ctx, t, from, k, { n = 10, col = '#e6fbff', a = 0.9, long = 1.5 } = {}) {
+  const levels = Array.from({ length: 5 }, () => []);
+  from.forEach(([t0, x, y], j) => {
+    if (t < t0 || t > t0 + long + 0.2) return;
+    const r = prng(77 + j * 13);
+    for (let i = 0; i < n; i++) {
+      const [born, speed, side, drift, size] = [t0 + 0.16 * r(), r(), r() - 0.5, r() - 0.5, r()];
+      const age = t - born;
+      if (age <= 0 || age > long) continue;
+      const strength = a * Math.min(1, age * 14) * (1 - age / long) ** 1.1 * (0.45 + 0.55 * size);
+      const fall = (1.4 * age + 5.2 * age * age) * (0.35 + 0.65 * speed);
+      levels[Math.min(4, Math.floor(strength * 5))].push([x + k * (1.5 * side + 1.1 * drift * Math.sqrt(age)), y + k * fall, k * (0.045 + 0.085 * size * size)]);
+    }
+  });
+  levels.forEach((dots, i) => {
+    if (!dots.length) return;
+    ctx.beginPath();
+    for (const [x, y, size] of dots) { ctx.moveTo(x + size, y); ctx.arc(x, y, size, 0, TAU); }
+    ctx.fillStyle = rgba(col, (i + 0.6) / 5);
+    ctx.fill();
+  });
+}
+// ---------- the table with the blue lamp: the only light on his side ----------
+export const DESK = { u0: 46, u1: 192, high: 57, z0: 34, z1: 84, lamp: 174 };
+export const LAMPAT = [-(DESK.lamp - 18), DESK.high + 40, 58];
+/** His lamp as a light for floors and walls. on 0…1 */
+export const lampLight = (on = 1, reach = 250) => ({ at: LAMPAT, reach, power: 1.15 * on, col: 'warm' });
+export function deskOf(ctx, C, t, { on = 1, wide = 1 } = {}) {
+  const { u0, u1, high, z0, z1 } = DESK;
+  const lamp = { at: [LAMPAT[0], high + 46, LAMPAT[2]], reach: 95, power: 1.1 * on, col: 'warm' };
+  for (const [x, z] of [[-u1 + 6, z0 + 3], [-u0 - 12, z0 + 3], [-u1 + 6, z1 - 9], [-u0 - 12, z1 - 9]].sort((one, two) => (C.sw < 0 ? one[0] - two[0] : two[0] - one[0]) || one[1] - two[1])) litBox(ctx, C, [x, x + 6, 0, high - 9, z, z + 6], [{ ...lamp, at: [LAMPAT[0], 20, 140], power: 0.35 * on }], 'wood', { ambient: 0.05 });
+  litBox(ctx, C, [-u1 + 4, -u0 - 4, high - 12, high - 5, z0 + 3, z1 - 3], [{ ...lamp, at: [LAMPAT[0], high - 10, 170], power: 0.6 * on }], 'wood', { ambient: 0.08 });
+  litBox(ctx, C, [-u1, -u0, high - 5, high, z0, z1], [{ ...lamp, power: 0.35 * on }, { ...lamp, at: [LAMPAT[0], high - 2, 170], power: 0.7 * on }], '#3a2236', { ambient: 0.04 + 0.08 * on });
+  // the wood of the top is orange in the light of the lamp and brightest right under it
+  if (C.at[1] > high + 1 && on > 0.02) {
+    const top = C.face([[-u1, high, z0], [-u0, high, z0], [-u0, high, z1], [-u1, high, z1]]);
+    const m = C.p(LAMPAT[0] + 4, high, LAMPAT[2]);
+    if (top.length > 2) clipTo(ctx, poly(top), () => { fill(ctx, poly(top), rgba('#c8793f', 0.5 * Math.min(1, on))); shine(ctx, m[0], m[1], 88 * m[2], '#ffc470', 0.95 * Math.min(1, on), { flat: 0.55 }); });
+  }
+  const [x, y, k, far] = C.p(-DESK.lamp, high, LAMPAT[2]);
+  if (far > C.closest) deskLamp(ctx, x, y, 0.385 * k * wide, on);
+}
+/** The blue lamp of station 3's morning: (x, y) = its foot, its shade hangs to the left. s = 1 → 134 px high */
+export function deskLamp(ctx, x, y, s, on) {
+  const joints = [[0, -6], [16, -62], [-30, -112]].map(([a, b]) => [x + a * s, y + b * s]);
+  const head = [x - 44 * s, y - 104 * s];
+  const brass = { fill: '#c08a4e', light: [-0.7, -0.6], lit: '#fff0c4', litW: 5 * s, shade: '#5d3634', shadeW: 6 * s };
+  if (on > 0.01) {
+    const cone = poly([[head[0] - 32 * s, head[1] + 14 * s], [head[0] + 20 * s, head[1] + 24 * s], [x + 46 * s, y], [x - 214 * s, y]]);
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha *= 0.62 * on;
+    fill(ctx, cone, grad(ctx, 0, head[1], 0, y, '#ffcf70', '#a8641f'));
+    ctx.restore();
+    shine(ctx, head[0] - 8 * s, head[1] + 20 * s, 300 * s, '#ffab3a', 0.85 * on);
+    shine(ctx, head[0] - 8 * s, head[1] + 20 * s, 90 * s, '#fff0c0', 0.9 * on);
+  }
+  line(ctx, joints, '#4f3038', 7.5 * s);
+  line(ctx, joints, '#d9a262', 4.4 * s);
+  solid(ctx, ell(x, y - 3 * s, 30 * s, 7 * s), brass);
+  solid(ctx, circ(joints[1][0], joints[1][1], 6 * s), brass);
+  line(ctx, [[head[0] - 6 * s, head[1] + 14 * s], [x - 52 * s, y - 58 * s]], '#f6d79a', 1.8 * s);
+  fill(ctx, circ(x - 52 * s, y - 58 * s, 3.4 * s), '#fff0c4');
+  if (on > 0.01) fill(ctx, ell(head[0] - 7 * s, head[1] + 17 * s, 23 * s, 10 * s, 0.2), mixc('#7a5340', '#fffdf0', on));
+  const shade = blob(xf([[-34, 14, 1], [-26, -8], [-8, -22], [10, -22], [26, -6], [32, 14, 1], [0, 19]], { x: head[0] - 4 * s, y: head[1], s, r: 0.2 }), 0.9);
+  solid(ctx, shade, { fill: '#3f56b4', light: [-0.7, -0.7], lit: '#a9baf4', litW: 9 * s, shade: '#1f2968', shadeW: 13 * s, rim: '#ffe9bd', rimW: 1.6 * s });
+}
+/** Boards on the floor of his side, in the light of the lamps. from = the edge of the sheet */
+export const PLANKS = [[0, '#0c0f38'], [0.12, '#1d1848'], [0.28, '#4b2d58'], [0.48, '#94584f'], [0.68, '#d9954f'], [0.86, '#f7cd7c'], [1, '#fff0c0']];
+export function planksOf(ctx, C, lamps, { layer = 2, from = SLATE.face, stops = PLANKS } = {}) {
+  const area = C.face([[-2600, 0, from], [2600, 0, from], [2600, 0, 3000], [-2600, 0, 3000]]);
+  if (area.length < 3) return;
+  litFloor(ctx, C, lamps, stops, { grain: 0.3, layer, clip: poly(area), all: 0.02 });
+  clipTo(ctx, poly(area), () => {
+    for (let i = -30; i <= 30; i++) {
+      const x = i * 44 + 9;
+      const board = C.face([[x, 0, from], [x, 0, from + 1], [x, 0, 1500], [x + 0.01, 0, 1500]]);
+      if (board.length < 3) continue;
+      const [a, b] = [board[0], board[board.length - 2]];
+      line(ctx, [a, b], '#070a28', Math.max(1, Math.min(3.4, 1.1 * a[2])), { a: 0.6 });
+    }
+    for (let i = 0; i < 46; i++) {
+      const [x, z] = [(((i * 7) % 60) - 30) * 44 + 9, from + 40 + ((i * 271) % 900)];
+      const joint = C.face([[x, 0, z], [x + 44, 0, z], [x + 44, 0, z + 0.5], [x, 0, z + 0.5]]);
+      if (joint.length > 2) line(ctx, [joint[0], joint[1]], '#070a28', Math.max(1, Math.min(3, joint[0][2])), { a: 0.5 });
+    }
+  });
+}
+/** A long flat shadow of somebody who stands at (x, z), thrown by the lamp at (lx, lz): it widens and runs out of the picture. long in units */
+export function castOf(ctx, C, x, z, h, [lx, , lz], long, { col = '#080b2c', a = 0.8, head = false } = {}) {
+  const far = Math.hypot(x - lx, z - lz) || 1;
+  const [dx, dz] = [(x - lx) / far, (z - lz) / far];
+  const wide = (d) => 0.085 * h * (1 + d / (far * 1.2));
+  const at = (d, side) => [x + dx * d - dz * side, 0.2, z + dz * d + dx * side];
+  const ends = head ? [[0.72, 1.12], [0.78, 0.55], [0.82, 0.5], [0.86, 0.72], [0.95, 0.66], [1, 0.3]] : [[1, 1]];
+  const one = [[0, 0.6], [0.12, 0.9], [0.3, 1.1], ...ends].map(([v, w]) => at(v * long, wide(v * long) * w));
+  const two = [[0, 0.6], [0.12, 0.9], [0.3, 1.1], ...ends].map(([v, w]) => at(v * long, -wide(v * long) * w));
+  const shape = C.face([...one, ...two.reverse()]);
+  if (shape.length > 2) fill(ctx, poly(shape), rgba(col, a));
+}
+
+// ---------- the ladder that leans on the right end of the slate ----------
+export const LADDER = { u: 334, w: 20, top: 640, foot: 74, head: 14, steps: 25 };
+/** A place on the ladder: side −1 … 1, v = height. Towards us the foot, against the frame the head */
+export const onLadderAt = (C, side, v, out = 0) => C.p(-(LADDER.u + side * LADDER.w * lerp(1.12, 0.92, v / LADDER.top)), v, lerp(LADDER.foot, LADDER.head, v / LADDER.top) + out);
+export function leaningLadder(ctx, C, lamps = [], { cold = 0, from = 0 } = {}) {
+  const lit = (v) => clamp(lamps.reduce((sum, lamp) => sum + arrives(lamp, -LADDER.u, v, 50, 0.3, 0, 1), 0.1));
+  const [a, b] = [onLadderAt(C, 0, 0), onLadderAt(C, 0, LADDER.top)];
+  if (a[3] < C.closest && b[3] < C.closest) return;
+  const pole = (side) => {
+    for (let i = 0; i < 12; i++) {
+      const [v0, v1] = [(i / 12) * LADDER.top, ((i + 1.03) / 12) * LADDER.top];
+      const [p, q] = [onLadderAt(C, side, v0), onLadderAt(C, side, v1)];
+      if (p[3] < C.closest || q[3] < C.closest) continue;
+      const k = (p[2] + q[2]) / 2;
+      line(ctx, [p, q], mixc('#2a1a38', '#b9753f', lit(v0)), 4.2 * k, { cap: 'butt' });
+      line(ctx, [[p[0] - 1.1 * k, p[1]], [q[0] - 1.1 * k, q[1]]], mixc('#4a3a6a', '#ffdca0', lit(v0)), 1.1 * k, { a: 0.8, cap: 'butt' });
+    }
+  };
+  for (let i = 1; i < LADDER.steps; i++) {
+    const v = (i * LADDER.top) / LADDER.steps;
+    if (v < from) continue;
+    const [p, q] = [onLadderAt(C, -1, v), onLadderAt(C, 1, v)];
+    if (p[3] < C.closest || q[3] < C.closest || p[1] < -40 || p[1] > H + 40) continue;
+    const k = (p[2] + q[2]) / 2;
+    const col = cold > 0 && i > 1 ? '#7fe0f7' : '#e0a868';
+    line(ctx, [p, q], mixc('#23163a', cold > 0 && i > 1 ? '#2c86a6' : '#96603a', Math.max(lit(v), cold)), 3.1 * k, { cap: 'butt' });
+    line(ctx, [[p[0], p[1] - 0.8 * k], [q[0], q[1] - 0.8 * k]], col, 1.1 * k, { a: 0.25 + 0.7 * Math.max(lit(v), cold), cap: 'butt' });
+  }
+  pole(-1);
+  pole(1);
+}
+
+// ================================================= OLD PARTS (to be thinned out) =================================================
 // a table of chance: rn(i) 0…1, always the same
 const RND = (() => { const r = prng(9907); return Array.from({ length: 1009 }, () => r()); })(), rn = (i) => RND[((i % 1009) + 1009) % 1009];
 
@@ -13,7 +2412,6 @@ export const cam = ([cx, cy, z = 1]) => ({ z, cx, cy, p: (x, y) => [(x - cx) * z
 export const camPath = (t, first, moves) => { let c = first; for (const [t0, d, to, e] of moves) { if (t <= t0) break; c = K.camMix(c, to, (e || E.sio)(seg(t, t0, t0 + d))); } return c; };
 // numbers or points along moves: [[t0, dur, target, ease?], …]
 export const along = (t, first, moves) => { let c = first; for (const [t0, d, to, e] of moves) { if (t <= t0) break; const u = (e || E.sio)(seg(t, t0, t0 + d)); c = Array.isArray(c) ? c.map((v, i) => lerp(v, to[i] ?? v, u)) : lerp(c, to, u); } return c; };
-export const TAU = Math.PI * 2, RAD = Math.PI / 180;
 
 // ---------- orbit camera in space: X right, Y up, Z away from us. q = { x, y, z (point we look at), D (distance), phi (90 = from straight above, 0 = level), yaw, F, cx, cy } ----------
 export function cam3(q) {
@@ -512,6 +2910,7 @@ export const TWEED = { fill: '#6b5058', lit: '#cf9f80', shade: '#34264a', dark: 
 // two lighter outfits: people at night have to stand out from the blue behind them
 const LEGS = { fill: '#262d62', lit: '#4c5fa8', shade: '#0e133c', dark: '#0a0e2e' };
 K.WEAR.steel = { m: { fill: '#5b74b8', lit: '#b7cbf5', shade: '#26356f', dark: '#1a2554', seam: '#22306a' }, hem: 41, leg: LEGS };
+K.WEAR.steelLong = { ...K.WEAR.steel, hem: 25 };
 K.WEAR.mauve = { m: { fill: '#7d639c', lit: '#d0b2dc', shade: '#3a2c60', dark: '#281f4a', seam: '#352857' }, hem: 21, leg: LEGS };
 K.WEAR.sand = { m: { fill: '#8a7280', lit: '#e2bd9c', shade: '#443352', dark: '#2e2440', seam: '#3b2c48' }, hem: 30, leg: LEGS };
 K.WEAR.tweed = { m: TWEED, hem: 41, leg: { fill: '#262d62', lit: '#4c5fa8', shade: '#0e133c', dark: '#0a0e2e' } };

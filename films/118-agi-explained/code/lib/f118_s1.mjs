@@ -194,3 +194,55 @@ export function through(ctx, u, QA, QB, dA, dB, outline, o = {}) {
   const [o0, o1] = o.open || [.2, .85], g = Math.exp(Math.log(o.max ?? 14) * E.in(seg(u, o0, o1)) * .55 + Math.log(o.max ?? 14) * .45 * seg(u, o0, o1));
   K.match(ctx, u, QA, QB, dA, (c) => { c.save(); if (u < o1) { c.beginPath(); outline(g)(c); c.clip(); } dB(c); c.restore(); if (u < o1 && o.edge) wire(c, outline(g), o.edge, 3, .8); }, { clip: false, ease: o.ease || E.ioC, open: [2, 3], fade: o.fade ?? .16 });
 }
+
+// =====================================================================================================================
+// A SHEET IN SPACE. eye(q) turns a point of the sheet into a point of the picture; everything written on it goes through that map, so ink, boxes and checks lie flat on hills, in the depth, at every angle.
+//   q = { x, y: the point of the sheet we look at, z: its height, D: distance, phi: 90 = from straight above … 10 = nearly flat, yaw: degrees, cx, cy: where that point stands in the picture, F: lens }
+//   sheet coordinates: x to the right, y down the page (towards us), z up. p(x, y, z) → [screen x, screen y, pixels per unit]
+// =====================================================================================================================
+const RAD = Math.PI / 180, EY = { z: 0, yaw: 0, cx: 960, cy: 540, F: 1100, roll: 0 };
+export function eye(o) {
+  const q = { ...EY, ...o }, s = Math.sin(q.phi * RAD), c = Math.cos(q.phi * RAD), cw = Math.cos(q.yaw * RAD), sw = Math.sin(q.yaw * RAD), cr = Math.cos(q.roll * RAD), sr = Math.sin(q.roll * RAD);
+  return { q, s, c, k: q.F / q.D, p: (x, y, z = 0) => { const dx = x - q.x, dy = q.y - y, X = dx * cw - dy * sw, Y = dx * sw + dy * cw, h = z - q.z, d = Math.max(24, q.D + Y * c - h * s), k = q.F / d, a = X * k, b = -(Y * s + h * c) * k; return [q.cx + a * cr - b * sr, q.cy + a * sr + b * cr, k]; } };
+}
+export const eyeMix = (a, b, u) => { const A = { ...EY, ...a }, B = { ...EY, ...b }, o = {}; for (const k of ['x', 'y', 'z', 'phi', 'yaw', 'cx', 'cy', 'roll']) o[k] = lerp(A[k], B[k], u); o.D = Math.exp(lerp(Math.log(A.D), Math.log(B.D), u)); o.F = Math.exp(lerp(Math.log(A.F), Math.log(B.F), u)); return o; };
+export const eyePath = (t, first, moves) => { let c = first; for (const [t0, d, to, e] of moves) { if (t <= t0) break; c = eyeMix(c, { ...c, ...to }, (e || E.sio)(seg(t, t0, t0 + d))); } return c; };
+
+// strokes on the sheet. M(x, y) → screen point. Adds the stroke to the current path: quads with round joints, all turned the same way, so nothing is cut out where they cross
+const RING8 = Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)]);
+export function inkPath(ctx, M, pts, w, u = 1, press) {
+  const n = pts.length; if (n < 2 || u <= 0) return pts[0]; let L = 0; const l = [0]; for (let i = 1; i < n; i++) { L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); l.push(L); }
+  const end = L * clamp(u), W = (d) => w / 2 * (press ? press(d / (L || 1)) : 1), dot = (p, r) => { RING8.forEach(([a, b], i) => { const q = M(p[0] + a * r, p[1] + b * r); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }; let tip = pts[0]; dot(pts[0], W(0));
+  for (let i = 1; i < n; i++) { const a = pts[i - 1]; let b = pts[i], e = l[i]; const len = l[i] - l[i - 1]; if (len < 1e-6) continue; if (e > end) { const k = (end - l[i - 1]) / len; if (k <= 0) break; b = [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; e = end; }
+    const nx = -(b[1] - a[1]) / Math.hypot(b[0] - a[0], b[1] - a[1]), ny = (b[0] - a[0]) / Math.hypot(b[0] - a[0], b[1] - a[1]), r0 = W(l[i - 1]), r1 = W(e), q = [[a[0] - nx * r0, a[1] - ny * r0], [b[0] - nx * r1, b[1] - ny * r1], [b[0] + nx * r1, b[1] + ny * r1], [a[0] + nx * r0, a[1] + ny * r0]].map((v) => M(v[0], v[1])); ctx.moveTo(q[0][0], q[0][1]); for (let j = 1; j < 4; j++) ctx.lineTo(q[j][0], q[j][1]); ctx.closePath(); dot(b, r1); tip = b; if (e >= end) break; }
+  return tip;
+}
+export function ink(ctx, M, pts, col, w, u = 1, o = {}) { if (u <= 0) return null; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = col; ctx.beginPath(); const tip = inkPath(ctx, M, pts, w, u, o.press); ctx.fill(); ctx.restore(); return tip; }
+/** your capitals on the sheet, (x, y) = left end of the base line, cap = height, u = written so far. Returns the tip of the pen in sheet coordinates */
+export function hwOn(ctx, M, str, x, y, cap, u = 1, o = {}) {
+  const q = hwLayout(str), at = clamp(u) * q.tot, w = (o.w ?? .125) * cap; let tip = [x, y]; if (u <= 0) return tip; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || P.ink; ctx.beginPath();
+  for (const s of q.S) { if (at <= s.c0) break; tip = inkPath(ctx, M, s.d.map((p) => [x + p[0] * cap, y + (p[1] - 1) * cap]), w, (at - s.c0) / s.l); }
+  ctx.fill(); ctx.restore(); return tip;
+}
+const jog = (i, s) => Math.sin(i * 12.9898 + s * 78.233) * 43758.5453 % 1;
+export const boxPts = (x, y, size, seed = 1) => { const s = size / 2, j = (i) => jog(i, seed) * size * .02, c = [[-s + j(1), -s + j(2)], [s + j(3), -s + j(4)], [s + j(5), s + j(6)], [-s + j(7), s + j(8)]].map((p) => [x + p[0], y + p[1]]); return [...c, c[0]]; };
+export function boxOn(ctx, M, x, y, size, u = 1, o = {}) { if (u <= 0) return null; const p = boxPts(x, y, size, o.seed); if (o.fill) fill(ctx, poly(p.slice(0, 4).map((v) => M(v[0], v[1]))), o.fill); return ink(ctx, M, p, o.col || P.ink, o.w ?? size * .1, u, { a: o.a }); }
+/** THE CHECK, flat on the sheet: the same stroke as K.check (down, press, out), u linear in ≈ .45 s. Returns the tip in sheet coordinates */
+export function checkOn(ctx, M, x, y, size, u = 1, o = {}) {
+  if (u <= 0) return null; const d = K.CHECK, k = o.k ?? 1, S = (p) => [x + p[0] * size * k, y + p[1] * size * k], q1 = E.sio(clamp(u / .34)), q2 = E.outC(clamp((u - .42) / .58)), w = d.w * size * k * (o.w ?? 1), arc = (a, b, v, h) => [lerp(a[0], b[0], v) + Math.sin(Math.PI * v) * h, lerp(a[1], b[1], v) + Math.sin(Math.PI * v) * h];
+  const A = [], n = 10; for (let i = 0; i <= n; i++) A.push(S(arc(d.a, d.k, i / n * q1, -.012))); const B = []; if (q2 > 0) for (let i = 0; i <= 14; i++) B.push(S(arc(d.k, d.e, i / 14 * q2, .02)));
+  const paint = (g, col, a) => { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); inkPath(ctx, M, A, w * g, 1, (v) => lerp(.72, 1.1, v)); if (B.length) inkPath(ctx, M, B, w * g, 1, (v) => lerp(1.1, .56, v ** .9)); ctx.fill(); ctx.restore(); };
+  if (o.glow) { for (const [g, a] of [[4.2, .1], [2.9, .16], [1.9, .26]]) paint(g, o.glow, a * (o.glowA ?? 1)); } paint(1, o.col || P.ink, o.a ?? 1); return B.length ? B[B.length - 1] : A[A.length - 1];
+}
+/** a small stable number between 0 and 1 for thing i */
+export const rnd = (i, s = 1) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+// ---------- clothes of the people of station 1 in low, warm light (keys start with a1). Nobody but you wears yellow ----------
+const legs1 = (fill, lit, shade) => ({ fill, lit, shade, dark: shade });
+Object.assign(K.WEAR, {
+  a1ind: { m: { fill: '#2b3578', lit: '#e9b67c', shade: '#0e1442', dark: '#0a0f34', seam: '#121a50' }, hem: 41, leg: legs1('#1b2560', '#b98a6c', '#090e30') },
+  a1plum: { m: { fill: '#543a7c', lit: '#f0b98e', shade: '#221544', dark: '#1a1036', seam: '#2c1c52' }, hem: 41, leg: legs1('#241d56', '#a97f74', '#0f0c30') },
+  a1slate: { m: { fill: '#5468a0', lit: '#f6d7a4', shade: '#1f2a5c', dark: '#172048', seam: '#28346a' }, hem: 30, leg: legs1('#1c2558', '#a98d78', '#0a0f32') },
+  a1rose: { m: { fill: '#8a5a86', lit: '#ffcfa6', shade: '#3a2350', dark: '#2a183e', seam: '#46295a' }, hem: 21, leg: legs1('#241d56', '#a97f74', '#0f0c30') },
+});
+export const DUSKY = { fill: '#6d4b72', lit: '#f7bd8c', shade: '#2c1c4c' };   // skin of the others in low sun
