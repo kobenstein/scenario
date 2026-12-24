@@ -25,10 +25,10 @@ def text(handschrift):
 
 class Protokoll:
     """Baut Ereignisse so auf, wie list_events sie liefert, und legt sie als überlappende Seiten ab."""
-    def __init__(self): self.zeit, self.liste = datetime.now(timezone.utc) - timedelta(minutes=5), []
+    def __init__(self): self.zeit, self.liste, self.allein, self.seite = datetime.now(timezone.utc) - timedelta(minutes=5), [], False, 10
 
     def plus(self, art, teil=None, **inhalt):
-        if art != 'system' and len(self.liste) % 5 == 0: self.plus('system', subtype='status')      # echte Seiten enthalten immer auch Systemereignisse
+        if art != 'system' and len(self.liste) % 5 == 0 and not self.allein: self.plus('system', subtype='status')      # arbeitet ein Agent lange allein, gibt es keine Systemereignisse
         self.zeit += timedelta(seconds=1)
         self.liste.append({'created_at': self.zeit.strftime('%Y-%m-%dT%H:%M:%S.%fZ'), art: {'uuid': f'e{len(self.liste)}', 'session_id': 'S', 'parent_tool_use_id': teil, **inhalt}})
 
@@ -53,10 +53,13 @@ class Protokoll:
         if liest: self.ergebnis(self.ruft('Read', {'file_path': 'alt'}, modell, id), liest, id)
         self.schreibt(schreibt, modell, id); self.ergebnis(id, 'fertig', lief=modell)
 
+    def holt(self, nr, **eingabe):
+        self.ergebnis(self.ruft('mcp__claude-code-remote__list_events', {'session_id': 'S', 'limit': 100, **eingabe}), f'Error: result exceeds maximum allowed tokens. Output has been saved to /tmp/x/{nr:03d}-list_events.txt.')
+
     def seiten(self, ordner, fehlt=()):
         shutil.rmtree(ordner, ignore_errors=True); ordner.mkdir()
-        for nr, a in enumerate(range(0, len(self.liste), 7)):
-            daten = self.liste[a:a + 10]; erste, letzte = (next(v['uuid'] for k, v in e.items() if k != 'created_at') for e in (daten[0], daten[-1]))
+        for nr, a in enumerate(range(0, len(self.liste), self.seite * 7 // 10)):
+            daten = self.liste[a:a + self.seite]; erste, letzte = (next(v['uuid'] for k, v in e.items() if k != 'created_at') for e in (daten[0], daten[-1]))
             if nr not in fehlt: (ordner / f'{nr:03d}-list_events.txt').write_text('saved to\n' + json.dumps({'ccr': {'data': daten, 'first_id': erste, 'last_id': letzte}}), encoding='utf-8')
 
 
@@ -114,6 +117,19 @@ class Sperre(unittest.TestCase):
     def test_luecke_im_protokoll(self):
         for i in range(12): self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE)
         self.datei('code/scenes/a.mjs', code(11)); self.lauf('--anfang', fehlt=(3,), endet=3, sagt='Lücke'); self.lauf('--anfang', sagt='FREI')
+
+    def test_langer_agent_ohne_systemereignisse(self):
+        self.p.allein = True; [self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE) for i in range(12)]; self.p.allein = False; self.p.agent('Szene 12 bauen', code(12), effort=STUFE)
+        self.datei('code/scenes/a.mjs', code(11)); self.lauf('--anfang', endet=3, sagt='Lücke'); [self.p.holt(nr) for nr in range(len(self.p.liste) // 7)]; self.lauf('--anfang', sagt='FREI')
+
+    def test_volle_seite_zaehlt_auch_ohne_aufruf(self):
+        self.p.seite = 100; self.p.allein = True; self.p.agent('Szene bauen', code(1), effort=STUFE); [self.p.schreibt('kurz') for _ in range(250)]; self.p.allein = False; [self.p.schreibt('kurz') for _ in range(9)]
+        self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI')
+
+    def test_mit_kinds_geholte_seite_hat_loecher(self):
+        for i in range(12): self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE)
+        self.datei('code/scenes/a.mjs', code(11)); self.p.holt(3); self.lauf('--anfang', sagt='FREI'); (self.film / 'modell-nachweis.json').unlink()
+        self.p.liste = [e for e in self.p.liste if '003-list_events' not in json.dumps(e)]; self.p.holt(3, kinds=['assistant', 'system']); self.lauf('--anfang', endet=3, sagt='Lücke')
 
     def test_falsche_kritik_muss_neu_laufen(self):
         self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Motion-Kritik P1', 'Note 8', effort='medium'); self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', endet=2, sagt='Agent „Motion-Kritik P1“')
