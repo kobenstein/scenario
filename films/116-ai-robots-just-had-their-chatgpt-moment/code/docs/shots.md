@@ -183,7 +183,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 5.01 | 8:40.8 | 3.9 | S | You probably remember your first chat with ChatGPT. | Nacht in deiner Küche: dir gegenüber sitzt eine leuchtende Cyan-Sprechblase auf dem Stuhl wie ein Gast | N |
 | 5.02 | 8:44.7 | 1.4 | S | Maybe you laughed. | Du wirfst den Kopf zurück und lachst, der Stuhl kippelt | B |
 | 5.03 | 8:46.1 | 2.4 | S | Maybe you felt a little uneasy. | Die Blase beugt sich über den Tisch zu dir, ihr Licht steigt an dir hoch, du lehnst dich weg | B |
-| 5.04 | 8:48.5 | 1.2 | E | It made things up. | In der Blase schwimmt ein Fisch mit Beinen, stolz beschriftet: FACT | N |
+| 5.04 | 8:48.5 | 1.2 | E | It made things up. | In der Blase spaziert ein Fisch auf zwei Beinen über ein kleines Museumspodest, stolz, mit Schildchen: FACT | N |
 | 5.05 | 8:49.7 | 2.2 | M | It lost the thread in long answers. | Sie strickt einen Schal aus Textzeilen, das Wollknäuel rollt vom Tisch davon, der Schal verliert seine Maschen | B |
 | 5.06 | 8:52.0 | 3.6 | M | And it still changed what you expected from a computer. | Du schiebst den alten grauen Rechner zur Seite und stellst der Blase eine Tasse hin | N |
 | 5.07 | 8:55.6 | 1.4 | E | You know what came next. | Auf dem Herd hinter euch fängt der Glasdeckel an zu klappern | B |
