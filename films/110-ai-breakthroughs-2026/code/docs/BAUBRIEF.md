@@ -70,15 +70,37 @@ Der Hook-Agent baut sie zuerst, weil der Hook sie fast alle braucht. Jede Datei 
 | `lib/path.mjs` | die dreißig Steinplatten, vorn 30, hinten 1 | Hook, 4b |
 | `lib/coal.mjs` | `lump(ctx, x, y, w, …)`: der verkohlte Klumpen, matt, bröselig, mit einem Stück Rolle am Rand. `open` legt den Blick auf die Windungen frei | Hook, 2c, 3, 4a, 5 |
 
-**Hände ganz nah** kommen nur aus `lib/hands.mjs`. Stehen die Hände von #126 im Bausatz, reicht die Datei sie weiter. Sonst baut sie ein eigener Agent, gleichzeitig mit dem Hook: ein Gerüst aus Handteller, vier Fingern mit drei Gliedern und Daumen, im Raum gedacht und flach gezeichnet, mit Ärmel. `hand(ctx, x, y, size, { pose, side, yaw, pitch, roll, look, sleeve, holds, l, r, shade, t })`, `POSE` als Sammlung, `mixPose` dazwischen, `handAt` liefert Fingerspitzen, Handteller und Handgelenk. Das Gehaltene liegt **zwischen** Daumen und Fingern. Dazu `sheets/hands.mjs` und `docs/hands.jpg`.
-Gebraucht in 1.19, 1.26, 1.42, 1.45, 1.50, 1.51, 1.53, 1.62 · 2.04, 2.06, 2.10, 2.11, 2.14, 2.15, 2.22, 2.23, 2.29 · 2.46, 2.49, 2.56 · 2.59, 2.60, 2.62, 2.74, A.03, A.04, A.08 · 3.09, 3.18, 3.29, 3.44, 3.45 · 4.07, 4.15 · 4.40, 4.50, 4.55 · S.13, E.05.
+**Hände ganz nah** kommen fertig aus dem Bausatz, niemand zeichnet eigene:
+`import { hand, POSE, mixPose, handAt, aim, makeThing } from '../../../../bausatz/hands.mjs'` (steht absichtlich nicht in `index.mjs`). Zuerst `bausatz/beispiel/haende.jpg` ansehen, dort stehen alle 33 Haltungen mit ihren Angaben, dann den Abschnitt „Hände“ im README.
+- Der `look` ist derselbe wie bei der Figur aus `lib/look.mjs`, sonst passen Haut und Ärmel nicht zusammen.
+- Was eine Hand hält, baut ihr mit `makeThing`. Es liegt dann von selbst zwischen Daumen und Fingern und bekommt dasselbe Licht. Nichts frei über die Finger malen.
+- Handschuh (1.19, 2.23): `plain: true, sleeve: false, girth: 1.05` und eine eigene Farbe in `look.skin`.
+- Die durchscheinende Hand (3.09): `handPath` als Ausschnitt, die goldenen Bänder laufen mit `handAt` an den Fingern entlang.
+- Nicht langsam vorbeidrehen bei `yaw` 71 (Griff), 230 und 249 (Faust, zeigende Hand), dort springt sie leicht. `handInHand` ist nur in der Ansicht vom Bogen geprüft.
+- Eine Kinderhand gibt es nicht. 1.50 (Fäustling) und 4.07 (Kind klein, genau von oben) kommen ohne aus.
+- Bisher hat kein Kritiker diese Hände in einer Szene gesehen. Sieht eine falsch aus, ändert ihr Haltung oder Blickwinkel, **nie** die Dateien `hands*.mjs`: Danach wäre der Modell-Nachweis für alle Filme ungültig. Eigene Haltungen stehen in euren Dateien.
+- Das Telefon baut Teil 3 in `lib/phone.mjs` (3.29), 2c nimmt es für 2.74, A.03 und A.04.
+
+Vorschläge für die Haltung, 37 Bilder:
+
+| Teil | Bild und Haltung |
+|---|---|
+| 1a | 1.19 Kapsel `fine` · 1.26 Eisennagel `knife` |
+| 1b | 1.42, 1.45 Glas `mug` · 1.51 Linse `pinch3` · 1.53 ihre Hand auf seiner `rest` und `pat` · 1.62 Mobile `pinch`, dann `letGo` |
+| 2a | 2.04 außen am Glas `flat` · 2.06 offene Hand `bowl` · 2.10 beide Hände `open`, rechts und `side: 'left'` · 2.11 Pillen auf `bowl` · 2.14 Tablette `fine`, darin klein `thumb` in einer Farbe · 2.15 tastet mit `hover`, dann `bottle` · 2.22 Schieber `pinch` · 2.23 `rest` · 2.29 Maßband `pinch` |
+| 2b | 2.46 tippt ans Glas `press` mit `aim` · 2.49 am Blechrand `hook` · 2.56 am Türgriff `grip` |
+| 2c | 2.59 am Bettgitter `grip` · 2.60 Fingerkuppe `point` mit `aim` · 2.62 `rest` · 2.74 `reach`, dann `phone` · A.03, A.04 `phoneUp`, der Daumen drückt · A.08 Mappe `pinch` |
+| 3 | 3.09 Zahnbürste `grip`, dann `open` · 3.18 ziehen am Knoten `pinch`, vier verschiedene Ärmel · 3.29 `phone` · 3.44 das Blatt landet auf `bowl` · 3.45 `rest` und `pat` |
+| 4a | 4.15 Klavier `hover` und `press` |
+| 4b | 4.40 Papierkugel `mug` · 4.50 Stift `knife` · 4.55 Würfel `pinch3` |
+| 5 | S.13 auf dem Papier `spread`, dann `rest` · E.05 Pinsel `reach`, dann `knife` |
 
 **Vereinbart ist außerdem:**
 - Jeder Teil exportiert seine Platzzahlen in ihrem Stoff als `numbers = { 29: (ctx, x, y, h) => … }`. In S.02 stehen alle dreißig zusammen, darum lesbar von 60 bis 700 px Höhe. Die 30 gehört dem Hook.
 - Drei Teile exportieren kleine Andenken als `keepsakes = { stone: (ctx, x, y, h) => … }`: 1a Schallplatte, Papagei, Stein · 1b Dia · 2a Würfel, Flasche, Pflaster. Sie stehen in 2.45 auf dem Fensterbrett, die aus 1a hängen schon in 1.62 als Papier am Mobile.
 
 ## Reihenfolge
-Hook allein (gleichzeitig höchstens der Hände-Agent), Kritik, frei. Dann höchstens zwei Teile gleichzeitig aus dieser Liste, immer der nächste, der kein Nachbar des laufenden ist:
+Hook allein, Kritik, frei. Dann höchstens zwei Teile gleichzeitig aus dieser Liste, immer der nächste, der kein Nachbar des laufenden ist:
 **1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5.** 1b braucht die Andenken aus 1a, 2b die aus 1a, 1b und 2a, 5 braucht alles.
 
 ---
@@ -86,7 +108,7 @@ Hook allein (gleichzeitig höchstens der Hände-Agent), Kritik, frei. Dann höch
 ## Die Teile
 
 ### Hook · H.01 bis H.13 · 0:00 bis 1:06 · `scenes/hook.mjs`
-Er wird zuerst gebaut und setzt den Maßstab für alle anderen. Dazu gehören alle gemeinsamen Dinge oben außer den Händen.
+Er wird zuerst gebaut und setzt den Maßstab für alle anderen. Dazu gehören alle gemeinsamen Dinge aus der Tabelle oben.
 - **Das allererste Bild (t = 0) ist fertig komponiert und fehlerfrei.** Es löst Thumbnail A ein, wirklich ansehen: `/mnt/project-files/scenario/thumbnails/uebersicht-2026-12-24/2 30 Breakthroughs.jpg`, oberstes Bild. Du von hinten auf einem flachen Dach, kleine Nachtstadt, ein Streifen Wasser, darüber der Stern. Die Schrift steht schon da: 30 AI BREAKTHROUGHS, die 30 in Gold. Nach fünf Sekunden ohne Ton muss jeder sagen können: Dreißig Dinge, und in der Mitte fehlt eins.
 - YOU CAN'T SEE THIS ONE YET kommt erst auf „can't see it“.
 - H.01 steht als eigene Funktion `roof(ctx, t, { gold })` in `lib/hook_parts.mjs`: 4b zeichnet in 4.30 genau dasselbe Bild noch einmal, nur mit der goldenen Linie.

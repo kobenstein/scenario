@@ -257,7 +257,7 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 1.46 | 1.47 | der Wasserstrahl wird die nasse Farbbahn hinter der Rolle |
 | 1.47 | 1.48 | durch das Fenster des halb gestrichenen Zimmers hinaus |
 | 1.48 | 1.49 | die Kamera sinkt am Haus hinunter bis auf die Stufe |
-| 1.49 | 1.50 | die Blütenblätter auf der Stufe werden das weiße Laken unter der Hand |
+| 1.49 | 1.50 | die Blütenblätter auf der Stufe werden das weiße Laken |
 | 1.50 | 1.51 | das weiße Band wird das Glasplättchen, auf dem wir liegen |
 | 1.52 | 1.53 | der glimmende Rand der Linse wird das verschwommene Ampellicht in der nassen Scheibe |
 | 1.53 | 1.54 | die Regentropfen auf der Scheibe laufen in die Kanäle |

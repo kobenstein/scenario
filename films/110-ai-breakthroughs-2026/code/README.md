@@ -15,7 +15,7 @@ Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) un
 
 ## So geht es weiter
 1. Während der Hook gebaut wird, schreibt die Hauptsitzung `film.mjs`, holt die Clip-Bilder (30 fps, 1920×1080, `CLIP_FRAMES/<id>/f%05d.jpg`, erstes Bild = Beginn des Clips) und schreibt `audio/clip_stage.mjs`: Es setzt die Clips C1, C5 und C8 in die Bühne, die ihr Teil als `stageC1` und so weiter liefert.
-2. Hook zuerst, gleichzeitig höchstens die Hände (falls sie nicht aus dem Bausatz kommen). Dann 1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5, höchstens zwei zugleich, nie zwei Nachbarn. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
+2. Hook zuerst und allein (die Hände kommen fertig aus dem Bausatz, PR #161). Dann 1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5, höchstens zwei zugleich, nie zwei Nachbarn. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
 3. Nach jedem Teil: `pruefen.mjs`, `pruefen.py`, `python3 tools/modell_sperre.py --film films/110-ai-breakthroughs-2026 --schritt render --einstieg code/film.mjs`, Motion-Kritik mit frischem Kontext (frei ab 8 ohne offenes Muss, höchstens drei Runden).
 4. Geräusche aus Code nach den Listen der Bau-Agenten, Ton neu mischen auf −14 LUFS.
 5. Modell-Sperre, Render, Untertitel einbrennen, Endkontrolle, Upload, nächster freier Termin um 17:00, Film in den Feedbackraum. Master nach 6A und über das MacBook nach Drive (Jakob 24.12.: „ja sicher“).
