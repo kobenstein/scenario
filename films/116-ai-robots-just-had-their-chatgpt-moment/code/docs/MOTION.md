@@ -45,24 +45,26 @@ Ein gedeckter Tisch ist die Zeit, die ein Roboter allein durchhält. **Ein Telle
 | 10.32 bis Endbild | der Tisch steht im Morgenlicht quer durch die Straße, alle setzen sich |
 
 ## Feste Zeichen
-Gezeichnet in `lib/signs.mjs`, alle Zustände auf dem Musterblatt `docs/signs.jpg`.
+Gezeichnet in `lib/`, Einstieg `lib/signs.mjs`, alle Zustände mit ihrem Aufruf auf dem Musterblatt [`signs.jpg`](signs.jpg) (`node lib/sheet.mjs` schreibt es neu). Vier Zeichen zeichnet die Station, die sie zuerst braucht, und legt sie so ab, dass die spätere sie benutzen kann.
 
-| Zeichen | bedeutet | so sieht es aus |
-|---|---|---|
-| **Popcorn-Pfanne** | nichts, nichts, dann überall | schwarze Pfanne im Schnitt, Glasdeckel mit Knauf, goldene Maiskörner, Ölperlen, Popcorn als cremeweiße Wolken mit goldenem Kern |
-| **Brotdose** | deine Arbeit | gelb, zwei Schnallen, Griff. Ab 7.04 springt beim Öffnen eine goldene Feder heraus |
-| **goldene Feder** | die Überraschung | dicke Spiralfeder, schwingt zweimal nach |
-| **Schublade, die klemmt** | alles Ungewohnte | von vorn, von oben und im Schnitt. Hat links am Griff eine Macke |
-| **“Never.” und die Tasse** | Wozniaks Wette | Serifenwort auf der Tischplatte, dicke cremefarbene Tasse |
-| **Tagesteller mit EVENING** | deine Abende | runder Teller mit 24 Strichen, ein goldenes Tortenstück |
-| **Fernbedienung, Batterien** | jemand steuert | schmal, dunkel, zwei Hebel, offenes Fach. Batterien drin = ferngesteuert |
-| **Apfelschale in einem Band** | ohne Schnitt gefilmt | goldene Schale, Zeitcode darauf |
-| **goldene Bewegungsspur** | was nur Körper wissen | weicher Lichtbogen, der als Schleife stehen bleibt. Immer Gold, nur bei Menschen |
-| **Cyan-Scheibe** | der gemeinsame Kopf | die Ohrscheibe allein, ein Ring um eine dunkle Mitte |
-| **Tomatenuhr** | gemessene Zeit | goldgelbe Tomate mit Strichen, dreht sich ruckend |
-| **alter Fernseher** | Lernen durch Zusehen | dicker Kasten, gewölbter Schirm, zwei Knöpfe |
-| **Walze der Spieluhr** | Wiederholung | dunkle Messingwalze, helle Stifte |
-| **Pfeffermühle** | so entstehen diese Filme | mahlt feines Korn auf eine flache Form, das Korn macht Licht und Schatten |
+| Zeichen | bedeutet | so sieht es aus | Aufruf |
+|---|---|---|---|
+| **Popcorn-Pfanne** | nichts, nichts, dann überall | schwarze Pfanne im Schnitt, Glasdeckel mit Knauf, goldene Maiskörner, Popcorn als cremeweiße Wolken mit goldener Schale | `skillet` `panCut` `popped` `popStorm` |
+| **Brotdose** | deine Arbeit | gelb, zwei Schnallen, Griff. Ab 7.04 springt beim Öffnen eine goldene Feder heraus | `lunchbox` `lunchboxTop` |
+| **goldene Feder** | die Überraschung | dicke Spiralfeder, schwingt zweimal nach | `coil` `coilOut` |
+| **Schublade, die klemmt** | alles Ungewohnte | hat links am Griff eine Macke. Von vorn fertig, von oben zeichnet sie der Hook, im Schnitt Station 10 | `drawer`, `lib/hook.mjs`, `lib/s10.mjs` |
+| **“Never.” und die Tasse** | Wozniaks Wette | Serifenwort auf der Tischplatte, dicke cremefarbene Tasse | `cup` `cupTop`, Wort und Platte in `lib/hook.mjs` |
+| **Tagesteller mit EVENING** | deine Abende | runder Teller mit 24 Strichen, ein goldenes Tortenstück | `dayPlate` `eveningSlice` |
+| **Fernbedienung, Batterien** | jemand steuert | schmal, dunkel, zwei Hebel, offenes Fach. Batterien drin = ferngesteuert | `remote` `battery` |
+| **Apfelschale in einem Band** | ohne Schnitt gefilmt | goldene Schale, Zeitcode darauf | zeichnet der Hook in `lib/hook.mjs` |
+| **goldene Bewegungsspur** | was nur Körper wissen | weicher Lichtbogen, der als Schleife stehen bleibt. Immer Gold, nur bei Menschen | `trail` |
+| **Cyan-Scheibe** | der gemeinsame Kopf | die Ohrscheibe allein, ein Ring um eine dunkle Mitte | `mindDisc` |
+| **Tomatenuhr** | gemessene Zeit | goldgelbe Tomate mit Strichen, dreht sich ruckend | `tomato` |
+| **alter Fernseher** | Lernen durch Zusehen | dicker Kasten, gewölbter Schirm, zwei Knöpfe | `tv` |
+| **Walze der Spieluhr** | Wiederholung | dunkle Messingwalze, helle Stifte | zeichnet Station 3 in `lib/s3.mjs`, 8.05 braucht sie wieder |
+| **Pfeffermühle** | so entstehen diese Filme | mahlt feines Korn auf eine flache Form, das Korn macht Licht und Schatten | zeichnet Station 4 in `lib/s4.mjs`, 10.35 und 10.36 brauchen sie wieder |
+
+Dazu Roboter (`giant` `openHand` `head` `robotS` `robotF` `robotT`), Hände (`handS` `handT`), der Tisch (`tableOn` `cloth` `places` `place` `cardAt` `page`), die Schrift mit ≈ und π (`label`) und die Stoffe (`matter` `part`), aus denen alles gebaut ist. Neue Dinge entstehen aus denselben Stoffen, dann passen sie dazu.
 
 ## Personen
 Jede Person behält Mantel, Haut und Haare im ganzen Film. Fest in `lib/signs.mjs` als `CAST`.
@@ -118,7 +120,7 @@ Nachbarn werden nie gleichzeitig gebaut, damit die Übergabe schon steht. Höchs
 
 | Reihe | Station | Zeilen | Zeit | Dateien | Wow-Momente |
 |---|---|---|---|---|---|
-| 0 | Zeichen | alle | | `lib/signs.mjs`, `docs/signs.jpg` | |
+| 0 | Zeichen und echte Clips | alle | | `lib/signs.mjs`, `docs/signs.jpg`, `lib/footage.mjs` | |
 | 1 | Hook | H.01 bis H.30 | 0:00 bis 1:47 | `scenes/hook.mjs` | H.01, H.08, H.09, H.28 |
 | 2 | Die Zahl und die Bibliothek | 1.01 bis 2.21 | 1:47 bis 4:32 | `scenes/s1.mjs`, `scenes/s2.mjs` | 1.07, 1.19, 2.09, 2.11, 2.20 |
 | 2 | Zwei Spuren und der erste Chat | 4.01 bis 5.17 | 6:44 bis 9:28 | `scenes/s4.mjs`, `scenes/s5.mjs` | 4.03, 4.11, 4.21, 4.23, 5.12, 5.16 |

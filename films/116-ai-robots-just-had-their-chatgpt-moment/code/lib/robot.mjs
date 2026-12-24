@@ -108,7 +108,7 @@ export const UPPER_ARM = 178;
 export const FOREARM = 176;
 const [THIGH, SHIN] = [214, 200];
 /** A shell between two joints, cut straight at both ends: from share a to share b of the way */
-export function plate(from, to, a, b, ra, rb) {
+export function casing(from, to, a, b, ra, rb) {
   const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const [start, end] = [a * length, b * length];
   const middle = mix(start, end, 0.42);
@@ -137,7 +137,7 @@ export function arm(ctx, from, target, spec, { who, lamp, light, glow = 0, flow 
   const shine = { edge: 0.1, wrap: 0.38, ...light };
   const [shoulderLit, elbowLit, wristLit, handLit] = [0.16, 0.38, 0.58, 0.74].map((at) => lit(who, flow, at));
   part(ctx, capsule(from, bow, 34 * thick, 26 * thick), elbowLit.joint, lamp);
-  part(ctx, plate(from, bow, 0.16, 0.86, 41 * thick, 33 * thick), who.shell, lamp, shine);
+  part(ctx, casing(from, bow, 0.16, 0.86, 41 * thick, 33 * thick), who.shell, lamp, shine);
   spark(ctx, from, 52 * thick, flow, 0.16);
   part(ctx, oval(from, 52 * thick), shoulderLit.joint, lamp, { edge: 0.08 });
   part(ctx, oval(from, 39 * thick), who.shell, lamp, shine);
@@ -145,7 +145,7 @@ export function arm(ctx, from, target, spec, { who, lamp, light, glow = 0, flow 
   handS(ctx, ...wrist, palm, { who: handLit, pose: spec?.pose ?? 'rest', angle: mirror ? direction - Math.PI : direction, flip: mirror, lamp, arm: 0, glow, inside: spec?.inside, light });
   spark(ctx, wrist, 34 * thick, flow, 0.58);
   part(ctx, capsule(bow, wrist, 24 * thick, 17 * thick), wristLit.joint, lamp);
-  part(ctx, plate(bow, wrist, 0.1, 0.9, 35 * thick, 23 * thick), who.shell, lamp, shine);
+  part(ctx, casing(bow, wrist, 0.1, 0.9, 35 * thick, 23 * thick), who.shell, lamp, shine);
   spark(ctx, bow, 40 * thick, flow, 0.38);
   part(ctx, oval(bow, 33 * thick), elbowLit.joint, lamp, { edge: 0.12 });
   spec?.front?.(ctx, wrist, direction);
@@ -165,8 +165,8 @@ function leg(ctx, hip, ankle, foot, bend, { who, lamp, light }) {
   const knee = elbow(hip, ankle, THIGH, SHIN, bend);
   const lit = { edge: 0.08, wrap: 0.36, ...light };
   part(ctx, capsule(along(hip, knee, 0.06), knee, 40, 30), who.joint, lamp);
-  part(ctx, plate(hip, knee, 0.2, 0.84, 50, 38), who.shell, lamp, lit);
-  part(ctx, plate(knee, ankle, 0.14, 0.92, 38, 27), who.shell, lamp, lit);
+  part(ctx, casing(hip, knee, 0.2, 0.84, 50, 38), who.shell, lamp, lit);
+  part(ctx, casing(knee, ankle, 0.14, 0.92, 38, 27), who.shell, lamp, lit);
   joint(ctx, knee, 36, who, lamp, light, 0.67);
   part(ctx, oval(ankle, 22), who.joint, lamp);
   part(ctx, foot, who.shell, lamp, lit);
@@ -331,8 +331,8 @@ export function robotT(ctx, x, y, h, { who = SHELL.day, lamp = [960, -600], angl
       const wrist = along(bow, end, 0.92);
       handT(c, ...wrist, 0.58, { who, pose: spec?.pose ?? 'rest', angle: direction, mirror: side < 0, lamp: near, arm: 0, glow, light });
       part(c, capsule(from, bow, 36, 28), who.joint, near);
-      part(c, plate(from, bow, 0.1, 0.84, 42, 34), who.shell, near, lit);
-      part(c, plate(bow, wrist, 0.1, 0.92, 36, 24), who.shell, near, lit);
+      part(c, casing(from, bow, 0.1, 0.84, 42, 34), who.shell, near, lit);
+      part(c, casing(bow, wrist, 0.1, 0.92, 36, 24), who.shell, near, lit);
       part(c, oval(bow, 32), who.joint, near, { edge: 0.12 });
       spots[name] = towards(wrist, direction, 58);
     });
