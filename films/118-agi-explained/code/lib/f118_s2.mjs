@@ -1,6 +1,6 @@
 // Film 118 · station 2 · own drawings (only for scenes/s2.mjs). Everything is a pure function of t, drawn with Canvas 2D over the kit of the film.
 // Cameras are MAPPINGS (C.p), never ctx.scale, so grain and lines stay sharp from close by.
-import { Image } from '@napi-rs/canvas';
+import { freeze } from '../../../../bausatz/light.mjs';
 import * as K from './f118_kit.mjs';
 import { bent } from './f118_s1.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, flick, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, solid, form, curve, curveOpen, limb, xf, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, plate, pat, ik, drop } = K;
@@ -429,10 +429,7 @@ export const lbClean = (ctx, dx = 0, dy = 0) => { const top = dy - 140; if (top 
   for (let y = y0; y < y1; y++) { const a = av(L0 - 90, L0, y), b = av(R0, R0 + 90, y), tv = E.sio(seg(y, y0, y0 + 90)); for (let i = L0 - 60; i < R0 + 60; i++) { const u = clamp((i - L0) / (R0 - L0)), e = Math.min(1, seg(i, L0 - 60, L0), 1 - seg(i, R0, R0 + 60)) * tv, p = (y * w + i) * 4, n = (K.noiseAt(i * .9, y * .9) - .5) * 9; for (let c = 0; c < 3; c++) d[p + c] = lerp(src[p + c], lerp(a[c], b[c], E.sio(u)) + n, e); } }
   x.putImageData(im, 0, 0); }), -240 + dx, top); if (top > 0) { ctx.fillStyle = grad(ctx, 0, top, 0, top + 240, '#070a26', [.3, rgba('#070a26', .72)], [1, rgba('#070a26', 0)]); ctx.fillRect(-1920, top, 5760, 240); } };
 // the page alone with heading and rows, cut out; o.blank: without ink
-// a plate that is drawn in many strips per frame: a canvas as source is copied for every strip (5 ms each), a decoded image is not.
-// The same pixels either way: until the image is decoded, the canvas itself is drawn.
-const IMGS = new Map();
-export function asImage(cv) { let e = IMGS.get(cv); if (!e) { const im = new Image(); e = { im, ok: false }; IMGS.set(cv, e); im.src = cv.toBuffer('image/png'); im.decode().then(() => { e.ok = true; }, () => {}); } return e.ok ? e.im : cv; }
+const asImage = freeze;
 export const lbPage = (blank = false) => asImage(plate('s2lbpage' + (blank ? 'b' : ''), 2040, 1968, (x) => { x.scale(3, 3); x.translate(-LBP.x, -LBP.y); x.beginPath(); poly(K.LB.page)(x); x.clip(); K.leitbild(x, 0, { du: false, dust: 0, starA: 0, ink: blank ? 0 : 1 }); }));
 
 // a foam edge across the whole picture (screen space): y = height of the edge, k = size; returns the edge

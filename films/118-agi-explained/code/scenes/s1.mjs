@@ -41,6 +41,7 @@
 // 1.41 Es kommt aus dem Regal und klappt auf: leere Seiten, die Linie sucht und findet nichts · harter Schnitt an MR 1 (leere Doppelseite → leeres Spielfeld) · NOTHING
 import * as K from '../lib/f118_kit.mjs';
 import * as S from '../lib/f118_s1.mjs';
+import { R, timed } from '../lib/f118_rows.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, spring, shake, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, solid, form, curve, curveOpen, limb, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, rise, drop, tickbox, check, inkBar } = K;
 const { cam, camPath, path, hw, hwW, hwTip, sheet, wood, penHand, bent, LEAF } = S;
 
@@ -1031,9 +1032,9 @@ function spread41(ctx, t) {
 }
 
 // =====================================================================================================================
-export default async function (T, R) {
+export default (T) => {
   LOOK = looker(T, R);
-  return [
+  return timed(T, [
     { id: '1.01', draw: shot101, out: { k: 'fn', lead: .36, dur: DUR5, fn: pageToWall } },
     { id: '1.05', draw: shot105, out: { k: 'fn', lead: .44, dur: 1.05, fn: wallToPage } },
     { id: '1.07', draw: shot107, out: { k: 'fn', ...TR8, fn: pageGrows } },
@@ -1057,5 +1058,5 @@ export default async function (T, R) {
     { id: '1.37', pre: -.46, draw: shot137, out: { k: 'fn', lead: .34, dur: .8, fn: (ctx, u, dA, dB, t) => { const a = pawnQ(t), b = duQ38(t); S.through(ctx, u, a, b, dA, dB, (g) => { const k = E.outC(seg(u, 0, .15)); return ell(b.x, b.y, b.w * .62 * g * k, b.h * .56 * g * k); }, { open: [.1, .85], fade: .004 }); } } },
     { id: '1.38', draw: shot138, out: { k: 'fn', lead: .42, dur: .9, fn: booksRise } },
     { id: '1.40', draw: shot140, out: { k: 'cut' } },
-  ];
-}
+  ]);
+};

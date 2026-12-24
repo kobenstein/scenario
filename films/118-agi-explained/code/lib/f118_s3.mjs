@@ -2,7 +2,7 @@
 // Cameras are MAPPINGS (C.p), never ctx.scale, so grain and ink stay sharp from close by.
 import * as K from './f118_kit.mjs';
 import { hw, hwW, hwTip, sheet, penHand, bent, bentMesh, wood } from './f118_s1.mjs';
-import { canvas } from '../engine.mjs';
+import { canvas } from '../../../../bausatz/base.mjs';
 export { hw, hwW, hwTip, sheet, penHand, bent, bentMesh, wood };
 const { P, E, seg, go, lerp, clamp, sway, breath, flick, spring, shake, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, join, solid, form, curve, curveOpen, limb, xf, ik, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, pat, drop, tickbox, check, crescent } = K;
 // A canvas that was only painted is copied in full (8 bytes … 15 MB) by every single drawImage: slow, and the memory is only given back by the garbage collector.

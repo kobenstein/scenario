@@ -48,6 +48,7 @@
 // 3.47 Du von hinten auf der Schwelle, draußen Morgenlicht, dein langer Schatten kommt auf uns zu · Werbepause, harter Schnitt · WHY
 import * as K from '../lib/f118_kit.mjs';
 import * as L from '../lib/f118_s3.mjs';
+import { R, timed } from '../lib/f118_rows.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, spring, shake, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, join, solid, form, curve, curveOpen, limb, xf, ik, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, pat, drop, tickbox, check, persp } = K;
 const { rn, TAU, RAD, cam, camPath, along, eye, eyeMix, eyePath, flatOn, ALL, shadeLow: foot3, SKIND, SLEEVED, hw, hwW, hwTip, sheet, penHand, bent, bentMesh, myPage, PG, RY, BX, TX, CAP, BS , plate } = L;
 
@@ -685,9 +686,9 @@ const last47 = (ctx, t) => { const Q = T43(); L.thresh47(ctx, C47(t), t, { dark:
 // into this morning's door: the other days step back into the wall, the room stands round it
 const over4647 = { k: 'fn', lead: .42, dur: 1.02, fn: (ctx, u, dA, dB, t) => { const CA = C46(t), CB = C47(t), a = CA.p(L.DAYS.x, L.DAYS.y), b = CB.p(960, L.THR.floor - 275 * L.THR.s), A = { x: a[0], y: a[1], w: 306 * L.DAYS.s * CA.z }, B = { x: b[0], y: b[1], w: 306 * L.THR.s * CB.z }, [x, y, k] = mix45(u, A, B), s1 = E.sio(seg(u, .2, .62)), s2 = E.sio(seg(u, .4, .86)); if (s2 < 1) { tf(ctx, x, y, k, A, dA); L.layer(ctx, (c) => tf(c, x, y, k, A, (q) => days46(q, t, { only: (i, j) => !i && !j })), s1); } L.layer(ctx, (c) => tf(c, x, y, k, B, dB), s2); } };
 
-export default async function station3(T, R) {
+export default (T) => {
   LOOK = looker(T, R);
-  return [
+  return timed(T, [
     { id: '3.01', pre: (R, T) => R['3.01'] - T.MR(2), draw: draw301, out: over34 },
     { id: '3.04', draw: draw304, out: over45 },
     { id: '3.05', draw: draw305, out: over67 },
@@ -713,5 +714,5 @@ export default async function station3(T, R) {
     { id: '3.45', pre: (R) => R['3.45'] - T43().nob, draw: (ctx, t) => wall45(ctx, t), out: over4546 },
     { id: '3.46', draw: (ctx, t) => days46(ctx, t), out: over4647 },
     { id: '3.47', draw: (ctx, t) => last47(ctx, t), out: { k: 'cut' } },
-  ];
-}
+  ]);
+};

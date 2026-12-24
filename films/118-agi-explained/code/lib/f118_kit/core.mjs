@@ -1,5 +1,6 @@
 // f118 kit · core: palette, eases, stipple grain, shapes, volume, light, type. Read ../f118_kit.mjs for the overview of all exports.
-import { W, H, rgba, clamp, prng, canvas } from '../../engine.mjs';
+import { W, H, rgba, clamp, prng, canvas } from '../../../../../bausatz/base.mjs';
+import { freeze } from '../../../../../bausatz/light.mjs';
 export { W, H, rgba, clamp, prng };
 
 // ---------- palette (stil/STIL-editorial-nacht.md, measured on the key picture) ----------
@@ -184,7 +185,7 @@ export function halo(ctx, shape, col, w, a = 1, { n = 8, soft = .5, top = .5 } =
 }
 // plates: paint something rich ONCE on its own canvas and reuse it: plate('key', w, h, (ctx, w, h) => {…}) → canvas for ctx.drawImage
 const PLATES = new Map();
-export function plate(key, w, h, paint) { let c = PLATES.get(key); if (!c) { const [cv, x] = canvas(Math.ceil(w), Math.ceil(h)); paint(x, w, h); c = cv; PLATES.set(key, c); } return c; }
+export function plate(key, w, h, paint) { let c = PLATES.get(key); if (!c) { const [cv, x] = canvas(Math.ceil(w), Math.ceil(h)); paint(x, w, h); c = freeze(cv); PLATES.set(key, c); } return c; }
 
 // soft disc of grain without any rings (big glows). Cached as one plate per colour and size: keep R constant, move only x, y, a. o: { pow (falloff), top (density in the middle), hole 0…1, sy, base (plate radius, when R moves) }
 export function stipple(ctx, x, y, R, col, a = 1, { pow = 1.6, top = .6, hole = 0, sy = 1, base } = {}) {

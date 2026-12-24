@@ -8,6 +8,7 @@
 //   Nothing may lie on the sheet yet; the pen comes with "pen". A faint cross fold at 42 % / 50 % catches the shadow of the window bars. Until scenes/s1.mjs exists, a stand-in at the end of this file plays that part.
 import fs from 'node:fs';
 import * as K from '../lib/f118_kit.mjs';
+import { R, timed } from '../lib/f118_rows.mjs';
 const { P, E, W, H, lerp, seg, go, clamp, rgba, sway, breath, flick, spring, shake, mixc } = K;
 const HERE = new URL('.', import.meta.url).pathname;
 // word times: looked up once by phrase, searched from the start of a row on. T1 … T7 = the anchors of one shot
@@ -473,7 +474,7 @@ const open71 = (ctx, u, dA, dB, t) => {   // the patch of light is the sheet: it
     if (light > 0) { x.save(); x.globalAlpha *= light; K.fill(x, pg, K.grad(x, x0, 0, x0 + q.w, 0, '#fff5d0', [.55, '#fef6d0'], [.78, '#ffecca'], [1, '#f0dfc2'])); K.fill(x, pg, K.grad(x, 0, y0, 0, y0 + q.h, rgba('#f2d6ac', 0), [.8, rgba('#f2d6ac', 0)], [1, rgba('#f2d6ac', .6)])); x.restore(); } }, { open: [.97, 1], clip: false, ease: E.io, fade: .14 }); };
 
 // ====================================================================== list of shots
-export default async function (T, R) {
+export default (T) => {
   LOOK = looker(T, R);
   const L = [
     { id: 'H.01', draw: shot1, out: { k: 'fn', lead: .5, dur: .95, fn: tilt12 } },
@@ -485,5 +486,5 @@ export default async function (T, R) {
     { id: 'H.14', draw: shot7, out: { k: 'fn', lead: .45, dur: 1.0, fn: open71 } },
   ];
   if (!fs.existsSync(HERE + 's1.mjs') || process.env.ONLY === 's0') L.push({ id: '1.01', draw: stand101 });
-  return L;
-}
+  return timed(T, L);
+};

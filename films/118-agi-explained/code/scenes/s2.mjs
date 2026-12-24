@@ -40,6 +40,7 @@
 import * as K from '../lib/f118_kit.mjs';
 import * as Z from '../lib/f118_s2.mjs';
 import { hw, hwW, sheet, bent } from '../lib/f118_s1.mjs';
+import { R, timed } from '../lib/f118_rows.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, flick, spring, shake, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, solid, form, curve, curveOpen, limb, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, rise, drop, tickbox, check, inkBar } = K;
 const { cam, camPath, along, cam3, mix3, path3, S, TAU } = Z;
 
@@ -761,9 +762,9 @@ function shot235(ctx, t) {
   if (t > q.proved - .3 && t < q.he7 + 1.1) { const out = q.he7 + .42; rise(ctx, t, [['OCTOBER', q.proved - .08], ['6,', q.proved + .06]], 130, 214, { size: 84, out }); rise(ctx, t, [['2026', q.proved + .2, P.gold]], 130, 306, { size: 84, out: out + .06 }); const u = E.ioC(seg(t, q.that + .02, q.day + .1)), v = E.in(seg(t, out, out + .24)); if (u > 0 && v < 1) line(ctx, [[lerp(134, 134 + textW('2026', { size: 84 }), v), 332], [134 + textW('2026', { size: 84 }) * u, 332]], P.gold, 5); }
 }
 
-export default async function (T, R) {
+export default (T) => {
   LOOK = looker(T, R);
-  return [
+  return timed(T, [
     { id: '2.01', pre: (R, T) => R['2.01'] - T.MR(1), draw: shot201, out: { k: 'fn', lead: .46, dur: 1.2, fn: tiltUp } },
     { id: '2.06', draw: shot206, out: { k: 'fn', lead: .6, dur: 1.2, fn: lampTo9 } },
     { id: '2.09', draw: shot209, out: { k: 'fn', lead: .2, dur: 1.05, fn: panOn } },
@@ -778,5 +779,5 @@ export default async function (T, R) {
     { id: '2.26', draw: (ctx, t) => shot226(ctx, t), out: { k: 'cut' } },
     { id: '2.30', pre: (R) => R['2.30'] - T26().on2 - .02, draw: (ctx, t) => shot230(ctx, t), out: { k: 'cut' } },
     { id: '2.35', pre: (R) => R['2.35'] - in35(), draw: (ctx, t) => shot235(ctx, t), out: { k: 'cut' } },
-  ];
-}
+  ]);
+};

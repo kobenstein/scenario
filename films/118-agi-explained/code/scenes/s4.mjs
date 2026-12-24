@@ -1,6 +1,7 @@
 import * as K from '../lib/f118_kit.mjs';
 import * as L from '../lib/f118_s3.mjs';
 import * as S4 from '../lib/f118_s4.mjs';
+import { R, timed } from '../lib/f118_rows.mjs';
 const { P, E, seg, go, lerp, clamp, sway, breath, spring, shake, prng, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, join, solid, form, curve, curveOpen, limb, xf, ik, speck, speckR, glow, halo, grad, gradR, rgba, mixc, type, textW, pat, drop, tickbox, check, persp, rise, source } = K;
 const { rn, TAU, RAD, cam, camPath, along, eye, eyeMix, eyePath, flatOn, ALL, SKIND, SK4, SLEEVED, hw, hwW, hwTip, sheet, penHand, bent, plate } = L;
 const { SG, DAY } = S4;
@@ -108,13 +109,13 @@ function draw412(ctx, t) {
 }
 const over1112 = { k: 'fn', lead: .3, dur: 1.05, fn: (ctx, u, dA, dB, t) => { const CA = C9(t), CB = C12(t), a = CA.p(S4.SH.bx, S4.SH.row(4)), b = CB.p(S4.MB.a[0], S4.MB.a[1]); K.match(ctx, u, { x: a[0], y: a[1], w: 40 * CA.z, h: 40 * CA.z }, { x: b[0], y: b[1], w: S4.MB.w * .92 * CB.z, h: S4.MB.w * .92 * CB.z }, dA, asOne(u, .2, dB), { open: [.36, .98], ease: E.ioC }); } };
 
-export default async (T, R) => {
+export default (T) => {
   LOOK = looker(T, R);
-  return [
+  return timed(T, [
     { id: '4.01', pre: (R0, T0) => R0['4.01'] - T0.MR(3), draw: draw401, out: over0203 },
     { id: '4.03', draw: draw403, out: over0405 },
     { id: '4.05', draw: draw405, out: over0809 },
     { id: '4.09', draw: draw409, out: over1112 },
     { id: '4.12', pre: -.7, draw: draw412, out: { k: 'cut' } },
-  ];
+  ]);
 };

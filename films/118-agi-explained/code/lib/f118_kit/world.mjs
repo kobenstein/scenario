@@ -1,10 +1,9 @@
 // f118 kit · places and light: key picture, night, disc of light, lamp and cone, table (from above, from the side), chair, window, door, hallway, THE MACHINE
 import fs from 'node:fs';
-import { loadImage } from '@napi-rs/canvas';
 import { P, W, H, clamp, prng, rgba, lerp, seg, E, go, sway, breath, flick, polar, mixc, grad, gradR, pat, LV, poly, blob, circ, ell, rrect, join, xf, curve, form, fill, clipTo, solid, crescent, speck, speckR, wire, line, glow, halo, plate, type, textW, rise, stipple, persp, noiseAt } from './core.mjs';
 import { drop, tickbox, check, inkBar, fibreFill } from './props.mjs';
 import { standBack } from './people.mjs';
-import { canvas } from '../../engine.mjs';
+import { canvas, loadImage } from '../../../../../bausatz/base.mjs';
 const A = new URL('../../assets/', import.meta.url).pathname;
 
 // ---------- camera: everything inside fn is drawn around (cx, cy) with zoom z (and turn r). at = where that point sits in the frame ----------
