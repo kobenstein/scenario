@@ -1,0 +1,74 @@
+{
+ "_comment": "Film 110 Lyria 3.5 prompts (google/lyria-3.5 via fal), NEW set (the film-95 set M0-M5 has been reused in 7 films incl. #115 right before this one, REGELN 16). One track per chapter (REGELN Ton: 'ein Track pro Kapitel'); Lyria 3.5 stops at ~3:00, so the three 4.5-5-minute stations get a second part with the same instruments (M1b from 'Twenty-five', M2b from 'Fifteen', M4b from 'Six', M5b from 'Number one') instead of an audible loop: hook · places 30-21 · places 20-11 · subscribe 1 + the two false headlines · places 10-4 · places 3-1 · close + 15 s end screen. Mystical, no drums, not uplifting, NO choir/voices (REGELN 13.14). Prompt sent = style + ' A <len> track. ' + sections (if any) + mood. Every track goes through fal-ai/demucs (htdemucs, stems [vocals], wav); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/f110/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a calm, wonder-filled documentary countdown of thirty discoveries made with machines in one year (earthquake sensors, whale songs, proteins, a hurricane, a scroll from Pompeii, prime numbers, a scan that said normal). Mystical and warm: deep slow evolving drones, soft analog synth pads in long chords, sparse felt piano with long decay, celesta and glass bell tones, bowed glass and soft string harmonics, a slow gentle harp or celesta arpeggio that gives quiet forward motion. Patient, curious, luminous, a little mysterious. No drums, no percussion, no beat, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:15",
+   "sections": "",
+   "mood": "the hook: thirty discoveries in one year, the last one an old scan that said normal and hid a cancer; a low drone from the very first second, a slow celesta arpeggio entering after a few seconds, single clear piano notes, faint glass shimmer; curious and open with a hint of tension underneath, steady, no build-up, ends on a held tone"
+  },
+  "M1": {
+   "chapter": "1",
+   "len": "5:15",
+   "sections": "[0:00-1:30] drone and pads alone, a few piano notes. [1:30-3:00] a soft harp arpeggio joins in long phrases with gaps. [3:00-4:30] the same with glass bells, a little brighter. [4:30-5:15] back to drone and pads, held. ",
+   "mood": "places thirty to twenty-one: the ground warning before earthquakes, vowels in the songs of sperm whales, a robot chemistry lab, a vaccine drawn up by a computer, a protein that eats plastic, a lung drug, a girl whose illness finally has a name; a sense of discovery and quiet momentum; deep drone with open fifths, slowly turning pad chords, piano motifs; even and steady for the whole length, gentle variation, no climax"
+  },
+  "M2": {
+   "chapter": "2",
+   "len": "5:15",
+   "sections": "[0:00-1:30] low drone, cool bowed glass. [1:30-3:00] a measured piano figure and a slow synth arpeggio blurred by reverb. [3:00-4:30] distant celesta joins, the same calm pace. [4:30-5:15] drone and glass, held. ",
+   "mood": "places twenty to eleven: looking inside a machine's thoughts, a virus on our side, a robot on two legs, a car with nobody up front, germs that resist antibiotics, a child's math tutor, the math of flowing water; cooler and more technical than before, clear and deliberate, a low cello-like drone; focused and curious, steady, no climax"
+  },
+  "M3": {
+   "chapter": "A+Z",
+   "len": "1:30",
+   "sections": "",
+   "mood": "a pause between chapters: a short call to join the channel, then two loud headlines from this year that did not hold up; sober, skeptical and a little suspended: sparse low drone, a few hesitant piano notes, faint slightly dissonant glass tones, long rests between phrases; ends on an open, questioning held tone"
+  },
+  "M4": {
+   "chapter": "3",
+   "len": "4:45",
+   "sections": "[0:00-1:30] warm pads and tender felt piano fragments. [1:30-3:00] soft string harmonics and glass tones join. [3:00-4:00] a gentle slow harp arpeggio, the same calm level. [4:00-4:45] warm pads, held. ",
+   "mood": "the top ten begins: too few doctors to read every mammogram, the force inside every atom, an extra day of warning before a hurricane, a proof checked by a computer, the padlock of the internet, fake research, a grandmother who hears her own voice again; warmer and more human, hopeful but restrained, intimate, never sentimental, steady, no climax"
+  },
+  "M5": {
+   "chapter": "4",
+   "len": "3:30",
+   "sections": "[0:00-1:15] very deep drone, slow wide chords, rare low piano notes. [1:15-2:30] bowed glass and a distant glass harmonica. [2:30-3:30] the same, darker and quieter, held. ",
+   "mood": "the top three: a scroll burned by the volcano of Pompeii read without opening it, the most famous unsolved problem in mathematics, cancer found in old scans that had been called normal; ancient wonder and gravity, a sense of awe and of something hidden in the dark; slow, grave, luminous, no climax"
+  },
+  "M6": {
+   "chapter": "E",
+   "len": "1:45",
+   "sections": "",
+   "mood": "the close: if normal can be wrong, what else did we miss; the year machines stopped talking and started discovering; next time the word you hear will be early; quiet resolve and a soft opening of light: warm drone, slow rising pad chords, a simple piano motif repeated gently, glass shimmer; calm and hopeful but not triumphant, steady, ends with a long held chord that slowly fades"
+  },
+  "M1b": {
+   "chapter": "1 (part 2, from 'Twenty-five')",
+   "len": "2:50",
+   "sections": "",
+   "mood": "Second part of the same piece as the track before, the same instruments and the same calm pace: deep drone, slowly turning pad chords, a soft harp arpeggio in long phrases with gaps, glass bells, sparse felt piano motifs; curious and steady, quiet forward motion, no climax, ends quietly on a held tone like an unanswered question.",
+   "note": "v1 (with the chapter's topics in words) was declined by Lyria's content checker (content_policy_violation, no output, no charge); v2 describes the music only"
+  },
+  "M2b": {
+   "chapter": "2 (part 2, from 'Fifteen')",
+   "len": "2:55",
+   "sections": "",
+   "mood": "second part of the same piece as the track before (places twenty to eleven), the same instruments and the same calm pace: places fifteen to eleven: a giant model anyone can download, germs that shrug off our antibiotics, a child's math tutor, a recipe that kept failing, the math of flowing water; cool and clear, low cello-like drone, bowed glass, a measured piano figure, a slow synth arpeggio blurred by reverb, distant celesta; focused and curious, steady, no climax, ends on a held tone"
+  },
+  "M4b": {
+   "chapter": "3 (part 2, from 'Six')",
+   "len": "2:00",
+   "sections": "",
+   "mood": "second part of the same piece as the track before (the top ten begins), the same warm instruments and calm pace: places six to four: the padlock of the internet, fake research hidden in cancer studies, a grandmother who lost her voice and calls her grandchildren in her own voice again; warm pads, tender felt piano, soft string harmonics, glass tones; the warmest and most tender part, hopeful but restrained, never sentimental, ends softly on a held chord"
+  },
+  "M5b": {
+   "chapter": "4 (part 2, from 'Number one')",
+   "len": "1:40",
+   "sections": "",
+   "mood": "Second part of the same piece as the track before, the same instruments and the same slow pace: very deep drone, slow wide chords, rare low felt piano notes, bowed glass and a distant glass harmonica; grave, luminous and still, a sense of something long hidden quietly coming to light; no climax, no build-up, ends on a long held low tone.",
+   "note": "added after the clip test: with the C7 and C8 clips the top three run ~3:52 and M5 (179 s) would have to loop inside place 1; from 'Number one' M5b takes over (music-only wording, like M1b v2)"
+  }
+ }
+}

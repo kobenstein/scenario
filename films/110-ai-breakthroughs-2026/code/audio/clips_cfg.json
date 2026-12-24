@@ -1,0 +1,38 @@
+{
+ "_comment": "Film 110 clip config (template film 115). One entry per clip id. Script clips (vo-v3.txt [CLIP Cx]) have a lead-in take + ersatz take; extra clips from clips.json (written by the clip agent) need 'anchor' (the script sentence after which the clip plays) or a clips.json 'slot' like \"nach Satz '...'\". in/out = seconds in the cut file <CLIPDIR>/<file> (null = automatic: first voiced frame - 0.15 s .. last voiced + 0.25 s), len null = slot takes the clip's own length. cues = subtitle lines <= 34 chars (null = made from 'transcript'), align = the same lines spelled for pocketsphinx. ersatz_quote = how the narrator reads the quote while there is no clip file (AI spoken as 'artificial intelligence', REGELN 5.4); the quote card shows 'transcript'.",
+ "C3": {
+  "ampel": "gelb",
+  "file": "C3.mp4",
+  "in": null,
+  "out": null,
+  "len": null,
+  "speaker": "Jessie Gommers",
+  "role": "Co-author of the MASAI study, Radboud University Medical Center",
+  "year": "2026",
+  "src": "AP Archive · 9 Feb 2026",
+  "transcript": "The breast radiologist was still the one who made the final recall decision. So at this point, AI is not taking over.",
+  "transcript_status": "YouTube captions (clips.json, clip agent) = the ersatz quote; the AP shotlist writes 'radiologists': check by ear when the clip is cut, then set cues_locked",
+  "ersatz_quote": "The breast radiologist was still the one who made the final recall decision. So at this point, artificial intelligence is not taking over.",
+  "cues": [
+   "The breast radiologist was still",
+   "the one who made",
+   "the final recall decision.",
+   "So at this point,",
+   "AI is not taking over."
+  ],
+  "align": [
+   "the breast radiologist was still",
+   "the one who made",
+   "the final recall decision",
+   "so at this point",
+   "a i is not taking over"
+  ],
+  "source": "https://www.youtube.com/watch?v=ll4f8f4T1gw",
+  "url": "https://www.youtube.com/watch?v=ll4f8f4T1gw",
+  "lower_third": "JESSIE GOMMERS · MASAI TRIAL · ORIGINAL FOOTAGE",
+  "src_start": null,
+  "src_end": null,
+  "einordnung": "One of the researchers on the trial explains who still makes the call.",
+  "anchor": "One of the researchers on the trial explains who still makes the call."
+ }
+}

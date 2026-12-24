@@ -1,0 +1,4 @@
+{
+ "_comment": "Film 110 clip subtitle cues (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, line <= 34 chars]. Only kind clip slots; ERSATZ slots are narrator VO.",
+ "clips": []
+}

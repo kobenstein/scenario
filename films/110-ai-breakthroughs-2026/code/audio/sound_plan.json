@@ -1,0 +1,23 @@
+{
+ "_comment": "Film 110 sound plan, read by mix.py. Sparse, only in gaps between sentences (mix.py caps each hit at the next word): a glass shimmer after each of the six mid-roll questions (film 115 had soft booms; the shimmer matches this film's glass/celesta music), and four accents on story beats (the hurricane that did not exist yet, the scroll checked line by line, 'Normal.' stamped into the file, 'It'll be early.'). Source: /mnt/project-files/scenario/sfx-bibliothek. Chosen without listening: ear check open.",
+ "files": {
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "gust": "sfx/gust.mp3",
+  "pages": "sfx/pages.mp3",
+  "stamp": "sfx/stamp.mp3",
+  "bloom": "sfx/bloom.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {"f": "shimmer", "what": "MID-ROLL 1", "word": "you threw away this morning", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "MID-ROLL 2", "word": "still sitting in a file", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "MID-ROLL 3", "word": "a machine writing to your child", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "MID-ROLL 4", "word": "begins with that word from the clinic", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "MID-ROLL 5", "word": "next to a web address", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "shimmer", "what": "MID-ROLL 6", "word": "a man and a machine really crack it", "at": "end", "dt": 0.15, "rel": -21, "d": 1.6, "fade": 0.6},
+  {"f": "gust", "what": "place 8: the hurricane that did not exist yet", "word": "a hurricane that didn't exist yet", "at": "end", "dt": 0.1, "rel": -22, "d": 1.0, "fade": 0.5},
+  {"f": "pages", "what": "place 3: scholars checked every line", "word": "scholars checked every line", "at": "end", "dt": 0.08, "rel": -23, "d": 0.8, "fade": 0.4},
+  {"f": "stamp", "what": "place 1: 'Normal.' into the file", "word": "were fine. Normal.", "at": "end", "dt": 0.05, "rel": -22, "d": 0.6, "fade": 0.25},
+  {"f": "bloom", "what": "close: 'It'll be early.'", "word": "It'll be early", "at": "end", "dt": 0.15, "rel": -22, "d": 1.3, "fade": 0.6}
+ ]
+}
