@@ -18,8 +18,28 @@ Checks: `tools/textcheck.mjs` (type in the subtitle band or cut by the frame edg
 `tools/smooth.py`, `tools/seam.mjs`, `tools/balance_check.mjs`. Renders never go into the repo (work folder /tmp/f110/pic/).
 
 Picture only: no subtitles burned in (the final mux does that), the bottom 18 % (y > 880) carries no type.
-Interview clips: when a slot in the timing turns `kind: "clip"`, its frames go to `$F110CLIPS/<id>/f00001.jpg …` (default
-`/tmp/f110/pic/clipframes/<id>/`, 30 fps, 1920×1080); `scenes/clips110.mjs` shows them full frame, everything after the slot moves with the timing.
+Interview clips (v4: all 8 in): `bash audio/make_clipdir.sh` (the 8 checked clips from the private list in the project folder + C6.mov) → `bash audio/rerun.sh /tmp/f110/v4/clipsrc`
+(sound, timing) → `python3 -I tools/clipframes.py /tmp/f110/v4/clipsrc` → `python3 tools/shots110.py`. clipframes.py writes `$F110CLIPS/<id>/f00001.jpg …`
+(default `/tmp/f110/pic/clipframes/<id>/`, 30 fps) from the same trim as the clip's sound (timing.json slots `file_in_s`/`file_out_s`): frame i shows
+the source frame on screen at `in + (i + .5)/30` s, so the lips stay in sync whatever the source frame rate. Per clip (audio/clips_cfg.json):
+`crop` = the speaker's tile of a call, scaled to full frame (C1, C2) · `card` = a portrait podcast tile, drawn by `scenes/clips110.mjs` as a framed
+card on the night ground right of centre (C5, C8) · `picture: "audio"` = no frames, a quote card with the speaker's original sound, the tag
+ORIGINAL AUDIO and the clip's waveform `wave.json` (C7: Bridson is never on screen in the source) · nothing = the whole frame (C3, C4, C6).
+Over the footage: tag ORIGINAL FOOTAGE · SOURCE (top left, on a soft dark pill), lower third NAME · ROLE. Every clip opens out of a 16:9 window
+of its lead-in shot (eC1 … eC8, `toClip` in the scenes; eC8 added in p01.mjs) and pulls back into the next shot.
+
+## Status 2026-12-24, 10:46 UTC: paused, the picture will be rebuilt
+
+- Done and kept: script (`skript/skript-v3.md`), voice, music, the 8 interview clips, timing, mix and subtitles (v4, 23:13.9, `audio/README.md`),
+  the render / shard / mux tools.
+- To be rebuilt from scratch: everything that draws. That is `engine.mjs` (sky, fog, glow, grain, figures, transitions; it comes from films 02,
+  03 and 05), all of `lib/` (base_kit, kit, f10_editorial, f13_kit, f16_kit, f95_kit, f103_kit, f110_kit), all files in `scenes/`, and the camera
+  float and carriers in `film.mjs`. The channel now requires animation code written with Opus 5.6 at effort max; the kits come from earlier films
+  and the logs do not show that model for this film's code. Do not carry any of it over; `docs/MOTION.md` and `docs/shots.md` are a record only.
+- May stay (no influence on the picture): the row and anchor logic (`rowTimes`, `tools/shots110.py`), `render.mjs`, `tools/shards.sh`, the checks.
+- The picture render of v4 (this code, with the clips) was stopped at 24 of 35 shards. There is no v4 master. The only finished master is the one
+  below: v3, 21:19, without clips, in the old picture. Nothing is uploaded to YouTube.
+- Start again only when the coordinator reopens the film; the new pipeline is tested on #113 first.
 
 ## Final master (Motion Director, 2026-12-24)
 

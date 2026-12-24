@@ -1,51 +1,51 @@
 {
- "_comment": "Film 110 clip slots C1-C8 (picture side, generated from audio/clips.json of the clip agent). audio/clips_cfg.json (the audio agent) wins per id when its speaker matches. quote = verified wording, shown on the plate while there is no footage.",
+ "_comment": "Film 110 clip slots C1-C8 (picture side). audio/clips_cfg.json wins per id when its speaker matches (role, src, transcript as quote, crop/card/picture). Kept in step with it on 24.12.2026 (v4, clips checked by ear). quote = verified wording as heard, shown on the quote card.",
  "C1": {
   "speaker": "Gašper Beguš",
-  "role": "LINGUIST, UC BERKELEY",
-  "src": "American Cetacean Society San Francisco Bay Chapter · 2026-10-03",
-  "quote": "And what we found is that actually, that these clicks are not clicks."
+  "role": "Linguist, UC Berkeley · Project CETI",
+  "src": "American Cetacean Society · Sep 2026",
+  "quote": "And what we found is actually that these clicks are not clicks."
  },
  "C2": {
   "speaker": "Catherine Brownstein",
-  "role": "BOSTON CHILDREN'S HOSPITAL",
-  "src": "OpenAI · 2026-08-04",
-  "quote": "When we had given it, um, uh, 20 solved cases and it got 19 correct, but when we looked at the one it hadn't gotten correct, we were wrong."
+  "role": "Geneticist, Boston Children's Hospital",
+  "src": "OpenAI Forum · Aug 2026",
+  "quote": "When we had given it 20 solved cases and it got 19 correct, but when we looked at the one that hadn't gotten correct, we were wrong."
  },
  "C3": {
   "speaker": "Jessie Gommers",
-  "role": "MASAI TRIAL",
-  "src": "AP Archive · 2026-02-09",
+  "role": "MASAI trial co-author, Radboud UMC",
+  "src": "AP · Jan 2026",
   "quote": "The breast radiologist was still the one who made the final recall decision. So at this point, AI is not taking over."
  },
  "C4": {
   "speaker": "Tekedra Mawakana",
-  "role": "CO-CEO, WAYMO",
-  "src": "Stanford Graduate School of Business · 2026-06-05",
-  "quote": "The question in the back of my mind always was, what would it take for people to trust technology, given that every person I'd ever met would say to me, \"My cell phone constantly drops. How is this going to work?\""
+  "role": "Co-CEO, Waymo",
+  "src": "Stanford GSB · 2026",
+  "quote": "The question in the back of my mind always was, what would it take for people to trust technology, given that every person I'd ever met would say to me, \"My cell phone constantly drops. How is this gonna work?\""
  },
  "C5": {
   "speaker": "Kevin Buzzard",
-  "role": "IMPERIAL COLLEGE LONDON",
-  "src": "aboutlogic · 2026-12-02",
+  "role": "Imperial College London",
+  "src": "aboutlogic podcast · Dec 2026",
   "quote": "I was, I was over the moon because it saved me a job, right? It was great."
  },
  "C6": {
   "speaker": "Mary",
-  "role": "FIRST PARADROMICS PARTICIPANT",
-  "src": "Paradromics · 2026-09-14",
-  "quote": "I love the change of seasons in Michigan and my favorite one is the fall."
+  "role": "First Paradromics participant",
+  "src": "Paradromics · Sep 2026",
+  "quote": "I love the change of seasons in Michigan, and my favorite one is the fall."
  },
  "C7": {
   "speaker": "Martin Bridson",
-  "role": "CLAY MATHEMATICS INSTITUTE",
-  "src": "Numberphile · 2026-11-30",
-  "quote": "We have a Lean verification that says the, the Riemann hypothesis is, is solved, is true, but we don't have a human understanding of, of why that is yet."
+  "role": "President, Clay Mathematics Institute",
+  "src": "Numberphile · Nov 2026",
+  "quote": "We have a Lean verification that says the Riemann hypothesis is solved, is true, but we don't have a human understanding of why that is yet."
  },
  "C8": {
   "speaker": "Ajit Goenka",
-  "role": "RADIOLOGIST, MAYO CLINIC",
-  "src": "Plain English with Derek Thompson · 2026-05-05",
-  "quote": "So, that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so, this is what we're trying to do, is that we are trying to amplify that whisper."
+  "role": "Radiologist, Mayo Clinic",
+  "src": "Plain English podcast · May 2026",
+  "quote": "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper."
  }
 }

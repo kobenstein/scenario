@@ -1763,13 +1763,6 @@
   "place": 10
  },
  {
-  "id": "C3e",
-  "sec": "3",
-  "phrase": "\"The breast radiologist was still the",
-  "flag": "opt",
-  "text": "\"The breast radiologist was still the one who made the final recall decision. So at this point, artificial intelligence is not taking over.\""
- },
- {
   "id": "C3",
   "sec": "3",
   "phrase": "",

@@ -1,10 +1,10 @@
-// Film 110 · PLACE 1 (19:12–20:08) · builder C. One shot per new image (id = its first row).
+// Film 110 · PLACE 1 (19:12–20:08) · builder C. One shot per new image (id = its first row). + eC8 when the Goenka clip slot is on.
 // Carriers: (02.20) iris at the top tip → the clinic lamp (01.01, lamp at screen 960/402) · portal into the light box (the scan world:
 // your silhouette) · lineOpen on the timeline → the row of people with scan cards · portal into your card → the server · pull back out of
 // one drawer → the wall of scans (NORMAL rains) · the ring sweeps the fan of old files · portal into the gold point's scan · lineOpen →
 // the street of four · the time line → seasons, you walking under NORMAL (→ close.mjs S.01 continues the same street, same camera).
 import * as K from '../lib/f110_kit.mjs';
-import { PN, lineOpen } from './common.mjs';
+import { PN, lineOpen, toClip } from './common.mjs';
 import { amberP, dawnWash, nightC, disc, gpath, checkG } from './p08_05.mjs';
 const { W, H, P, GOLD, AMBER, CYAN, NIGHT, clamp, lerp, span, sineIO, quartIO, expoOut, on, live, at, shot, FN, caps, big, T, rgba, mixHex, lin, rad, halo,
   drift, prng, hash01, personA, youA, ground, lamp, lightBox, scanSlice, stampWord, folder, scanRing, gownSit, monthTicks, placeNum, PULL, PORT, IRIS, CUT } = K;
@@ -30,6 +30,18 @@ export function clinic(ctx, t, o = {}) {
   if ((o.doc ?? 0) > 0) { const k = clamp(o.raise ?? 0), hands = personA(ctx, 640, 800, 330, { pose: 'stand', dir: -1, long: true, look: .05 + .1 * k, light: -1, back: .3, a: o.doc, armR: [lerp(.25, 2.2, k), lerp(.15, 2.55, k)] });
     if (hands && k > .05) { const [hx, hy] = hands.R; ctx.save(); ctx.globalAlpha *= o.doc * clamp(k * 3); ctx.fillStyle = P.cream; ctx.beginPath(); ctx.roundRect(hx - 15, hy - 30, 30, 16, 3); ctx.fill(); ctx.fillStyle = '#8e7a5a'; ctx.fillRect(hx - 4, hy - 46, 8, 18); ctx.restore(); } }
 }
+// 01.13 / eC8: one NORMAL scan, large, the tiny gold point (find 0..1); faint dots around it close into a gold ring (g 0..1); dk(i) = dot i 0..1
+const G13 = [960 + .22 * 300 * .88, 520 + .05 * 300 * .66], CAM13 = [G13[0], G13[1], 1.7];
+function goldScan(ctx, t, find, g, dk) {
+  card(ctx, 960, 520, 600, t, { stamp: 1, find });
+  const [fx, fy] = G13;
+  for (let i = 0; i < 16; i++) { const q = i / 16 * 6.283, rr = 120 + 40 * hash01(i), k = dk(i), px = fx + Math.cos(q) * lerp(rr, 90, g), py = fy + Math.sin(q) * lerp(rr, 90, g);
+    ctx.fillStyle = rgba(g > .5 ? GOLD.lit : '#dfe6ff', .5 * k + .4 * g); ctx.beginPath(); ctx.arc(px, py, 3 + 2 * g, 0, 7); ctx.fill(); }
+  if (g > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(GOLD.lit, .85 * g); ctx.lineWidth = 3; ctx.shadowColor = rgba(GOLD.base, .9); ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(fx, fy, 90, -Math.PI / 2, -Math.PI / 2 + 6.283 * sineIO(g)); ctx.stroke(); ctx.restore(); halo(ctx, fx, fy, 260, .25 * g, GOLD.base, GOLD.core); }
+}
+// a 16:9 window that rises for a clip (the eCx lead-ins, as in p04_02.mjs)
+function clipWin(ctx, x, y, w, u) { if (u <= 0) return; const k = quartIO(clamp(u)), h = w * 9 / 16; ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = rgba('#05070f', .9); ctx.beginPath(); ctx.roundRect(x, y + h * (1 - k) / 2, w, h * k, 10); ctx.fill(); ctx.strokeStyle = rgba(P.cream, .8); ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); }
 // a scan card (a CT slice on a pale frame), optional NORMAL stamp
 export function card(ctx, x, y, w, t, o = {}) {
   const a = clamp(o.a ?? 1); if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(o.rot ?? 0);
@@ -156,16 +168,14 @@ export default function (Tm, R) {
       }, { d: .01 })],
       out: PORT([960 - 2 * 58 - 60, 560 - 60, 120, 120], { lead: .45, dur: 1.05 }) }),
     // 01.13 one NORMAL scan, large: a tiny gold point, already there; faint dots around it connect into a gold ring (the wow of place 1)
-    shot({ id: '01.13', type: 'E', push: .02, c0: [960, 540, 1], cam: [[['already there', -.7], 960 + .22 * 300 * .88, 520 + .05 * 300 * .66, 1.7, 1.8]], bg: nightC([960, 520, 1000, .3], { dawn: DAWN, stars: 20 }),
-      els: [FN(['01.13', -1.6], (ctx, t, u, s) => {
-        card(ctx, 960, 520, 600, t, { stamp: 1, find: on(t, s, ['already there', -.2], 1.2) });
-        const fx = 960 + .22 * 300 * .88, fy = 520 + .05 * 300 * .66, g = on(t, s, ['in the file', -.1], 1.4);
-        for (let i = 0; i < 16; i++) { const q = i / 16 * 6.283, rr = 120 + 40 * hash01(i), k = on(t, s, ['01.13', .6 + i * .12], .6), px = fx + Math.cos(q) * lerp(rr, 90, g), py = fy + Math.sin(q) * lerp(rr, 90, g);
-          ctx.fillStyle = rgba(g > .5 ? GOLD.lit : '#dfe6ff', .5 * k + .4 * g); ctx.beginPath(); ctx.arc(px, py, 3 + 2 * g, 0, 7); ctx.fill(); }
-        if (g > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(GOLD.lit, .85 * g); ctx.lineWidth = 3; ctx.shadowColor = rgba(GOLD.base, .9); ctx.shadowBlur = 16;
-          ctx.beginPath(); ctx.arc(fx, fy, 90, -Math.PI / 2, -Math.PI / 2 + 6.283 * sineIO(g)); ctx.stroke(); ctx.restore(); halo(ctx, fx, fy, 260, .25 * g, GOLD.base, GOLD.core); }
-      }, { d: .01 })],
-      out: lineOpen(780, { lead: .4, dur: 1.0 }) }),
+    shot({ id: '01.13', type: 'E', push: .02, c0: [960, 540, 1], cam: [[['already there', -.7], ...CAM13, 1.8]], bg: nightC([960, 520, 1000, .3], { dawn: DAWN, stars: 20 }),
+      els: [FN(['01.13', -1.6], (ctx, t, u, s) => goldScan(ctx, t, on(t, s, ['already there', -.2], 1.2), on(t, s, ['in the file', -.1], 1.4), (i) => on(t, s, ['01.13', .6 + i * .12], .6)), { d: .01 })],
+      out: (next) => (next && next.id === 'eC8' ? CUT : lineOpen(780, { lead: .4, dur: 1.0 })) }),
+    // eC8 (only with the Goenka clip): the same scan, the camera pulls back off the gold ring, a 16:9 window rises beside it, the clip opens from it
+    shot({ id: 'eC8', type: 'M', push: 0, c0: R && R.eC8 != null ? [CAM13[0], CAM13[1], CAM13[2] * (1 + .02 * sineIO(span(R.eC8, R['01.13'] - .5, R.eC8 + .5)))] : CAM13, cam: [[['eC8', .1], 1180, 540, 1.0, 2.4]], bg: nightC([960, 520, 1000, .3], { dawn: DAWN, stars: 20 }),
+      els: [FN(['eC8', -1.6], (ctx, t) => goldScan(ctx, t, 1, 1, () => 1), { d: .01 })],
+      fg: (ctx, t, s) => clipWin(ctx, 1060, 300, 700, on(t, s, ['eC8', 1.7], 1.0)),
+      out: toClip([1060, 300, 700]) }),
     // 01.14 four people on the street; three get a gold ring ("three of every four"), 3 / 4
     shot({ id: '01.14', type: 'M', push: .03, c0: [960, 600, 1.25], bg: (ctx, t) => street1(ctx, t, {}),
       els: [FN(['01.14', -1.6], (ctx, t, u, s) => {

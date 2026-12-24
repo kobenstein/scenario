@@ -35,6 +35,8 @@ rows, place, k, sec_k, in_close = [], None, 0, {}, False
 i = 0
 while i < len(S):
     s = S[i]
+    if str(s['take']).startswith('eC'):          # a voiced einordnung take (clip variant): its sentences belong to the row eC<n> inserted
+        i += 1; continue                          # below (film.mjs finds its time by phrase), never to the place numbering (ids stay stable)
     q = next((q for q in quotes if q['quote_start'] - .05 <= s['s'] < q['end']), None)
     if q:                                       # the narrator reads an interview quote (ERSATZ): ONE row, the quote card
         group = [x for x in S if q['quote_start'] - .05 <= x['s'] < q['end']]

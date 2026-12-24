@@ -2,9 +2,13 @@
 // clips C1 Beguš (29) · C2 Brownstein (21) · C4 Mawakana (16) · C5 Buzzard (7) · C6 Mary (4) · C7 Bridson (2) · C8 Goenka (1), which exist only with a clip file. Each clip is its own full-frame SHOT with the clip's row id ('C1' …), anchored on the clip slot of
 // audio/timing.json (kind 'clip', T.clip(id)). While the audio agent uses the ERSATZ take (the narrator reads the quote), there is no clip
 // slot: the row C3e exists and its shot is a quote card (quoteShot in scenes/common.mjs); the extra clips then have no rows at all.
-// Picture: the clip frames FULL FRAME from $F110CLIPS/<id>/f00001.jpg … (30 fps, 1920×1080; default /tmp/f110/pic/clipframes/).
-// While they are missing: a QUOTE CARD plate (night ground, the verified quote or the speaker and source, progress line) so the timing and
-// the overlays can be checked. Over the footage: tag ORIGINAL FOOTAGE · SOURCE top left, lower third NAME · ROLE (everything at y < 850).
+// Picture: the clip frames from $F110CLIPS/<id>/f00001.jpg … (30 fps; default /tmp/f110/pic/clipframes/; tools/clipframes.py writes them
+// from the same trim as the clip's sound): FULL FRAME (1920×1080: the whole source frame or a crop on the speaker's tile), or, when
+// clips_cfg has `card` (a portrait tile of a podcast call, 900 px high), that tile as a framed CARD on the night ground, right of centre.
+// clips_cfg picture 'audio' (C7: the speaker is never on screen in the source) = no frames: a QUOTE CARD with the speaker's original sound,
+// tag ORIGINAL AUDIO · SOURCE and the clip's waveform ($F110CLIPS/<id>/wave.json) filling as he speaks.
+// While frames are missing for a picture clip: the quote card plate (night ground, the verified quote, progress line).
+// Over the footage: tag ORIGINAL FOOTAGE · SOURCE top left, lower third NAME · ROLE (everything at y < 850).
 import fs from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
 import * as K from '../lib/f110_kit.mjs';
@@ -20,6 +24,17 @@ const count = (id) => { if (!nF.has(id)) { let n = 0; try { n = fs.readdirSync(D
 const fpath = (id, k) => `${DIR}${id}/f${String(k).padStart(5, '0')}.jpg`;
 const frameAt = (id, t, c) => { const n = count(id); return n ? Math.max(1, Math.min(n, Math.floor((t - c.start) * 30 + 1e-6) + 1)) : 0; };
 const cache = new Map();
+const waves = new Map();
+const waveOf = (id) => { if (!waves.has(id)) { let w = null; try { w = JSON.parse(fs.readFileSync(DIR + id + '/wave.json', 'utf8')); } catch {} waves.set(id, w); } return waves.get(id); };
+// the tag top left: gold bar, LABEL (gold) · SOURCE (cream)
+function tag(ctx, label, src, u) {
+  if (u <= 0) return;
+  const tw = capsW(label, 19, .16) + 6 + capsW(`· ${src.toUpperCase()}`, 19, .16);   // a soft dark pill under the tag: it reads on a bright wall too
+  ctx.save(); ctx.globalAlpha *= u * .55; ctx.fillStyle = '#05070f'; ctx.beginPath(); ctx.roundRect(70, 46, tw + 50, 40, 8); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= u; ctx.fillStyle = GOLD.lit; ctx.fillRect(84, 56, 5, 20); ctx.restore();
+  caps(ctx, label, 102, 74, u, { size: 19, col: GOLD.lit, spacing: .16 });
+  caps(ctx, `· ${src.toUpperCase()}`, 102 + capsW(label, 19, .16) + 6, 74, u, { size: 19, col: P.cream, spacing: .16 });
+}
 export const hasFootage = (id) => count(id) > 0;
 export async function prepareClipFrames(Tm, t) {
   for (const id of CLIP_IDS) {
@@ -38,7 +53,32 @@ export function clipFull(ctx, t, Tm, id) {
   const k = frameAt(id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
   ctx.save();
   ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
-  if (fr) { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
+  if (fr && info.card) {   // a portrait tile of a call: framed card on the night ground, right of centre (the lower third sits left of it)
+    K.ground(ctx, t, { glow: [1210, 500, 950, .5], stars: 40 });
+    const ch = 900, cw = fr.width / fr.height * ch, cx = 1210 - cw / 2, cy = 92;
+    ctx.save(); ctx.shadowColor = 'rgba(2,4,12,.6)'; ctx.shadowBlur = 46; ctx.shadowOffsetY = 12; ctx.fillStyle = '#05070f';
+    ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 16); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 16); ctx.clip(); ctx.drawImage(fr, cx, cy, cw, ch); ctx.restore();
+    ctx.save(); ctx.strokeStyle = rgba(P.cream, .38); ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 16); ctx.stroke(); ctx.restore();
+  }
+  else if (fr) { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
+  else if (info.picture === 'audio') {   // the speaker is never on screen in the source: quote card + his original sound
+    K.ground(ctx, t, { glow: [960, 430, 1000, .45], stars: 30 });
+    const u = span(t, c.start - .3, c.start + .6), p = clamp((t - c.start) / (c.end - c.start));
+    K.qcard(ctx, t, { x: 960, y: 300, w: 1260, u, quote: info.quote, name: info.speaker.toUpperCase(), src: info.role.toUpperCase(), size: 60 });
+    const wv = waveOf(id), env = wv && wv.env, N = env ? env.length : 0, x0 = 600, x1 = 1320, yc = 790, wu = span(t, c.start - .1, c.start + .7);
+    if (N && wu > 0) {
+      const pitch = (x1 - x0) / N, bw = Math.max(2, pitch * .5);
+      ctx.save(); ctx.globalAlpha *= wu;
+      for (let i = 0; i < N; i++) {
+        const on = (i + .5) / N <= p, hh = 4 + 64 * env[i] * (on ? 1 : .8);
+        ctx.fillStyle = on ? rgba(GOLD.lit, .95) : rgba(P.cream, .22);
+        ctx.beginPath(); ctx.roundRect(x0 + i * pitch + (pitch - bw) / 2, yc - hh / 2, bw, hh, bw / 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    tag(ctx, 'ORIGINAL AUDIO', info.src, span(t, c.start + .1, c.start + .8) * (1 - span(t, c.end - .4, c.end + .1)));
+  }
   else {   // no footage: the clip slot shows a quote card (verified wording) or the speaker plate
     K.ground(ctx, t, { glow: [960, 470, 1000, .45], stars: 30 });
     const u = span(t, c.start - .3, c.start + .6);
@@ -56,10 +96,7 @@ export function clipFull(ctx, t, Tm, id) {
       ctx.fillStyle = rgba(GOLD.lit, kk); ctx.fillRect(x - 26, y - 46, 5, 92 * kk);
       big(ctx, info.speaker, x, y, 52, lu);
       caps(ctx, info.role.toUpperCase(), x + 2, y + 44, span(lu, .2, 1), { size: 21, col: P.cream, spacing: .14 });
-      const tg = span(lu, .3, 1);
-      ctx.save(); ctx.globalAlpha *= tg; ctx.fillStyle = GOLD.lit; ctx.fillRect(84, 56, 5, 20); ctx.restore();
-      caps(ctx, 'ORIGINAL FOOTAGE', 102, 74, tg, { size: 19, col: GOLD.lit, spacing: .16 });
-      caps(ctx, `· ${info.src.toUpperCase()}`, 102 + capsW('ORIGINAL FOOTAGE', 19, .16) + 6, 74, tg, { size: 19, col: P.cream, spacing: .16 });
+      tag(ctx, 'ORIGINAL FOOTAGE', info.src, span(lu, .3, 1));
     }
   }
   ctx.restore();
