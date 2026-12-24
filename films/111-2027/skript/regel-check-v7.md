@@ -1,5 +1,7 @@
 # Regel-Prüfung #111 „AI Insiders: 2027 Will Feel Like 10 Years“
 
+> **Nachtrag 24.12., gültiger Text:** `vo-v7.txt` hat jetzt 2.733 Wörter und fünf `[MID-ROLL]`, jede hinter einer offenen Frage. `regel_check.py`: 0 HART, 4 Hinweise (Titeljahr und Titelzahlen in Minute 1, zweimal der Kurs-Satz). `ueberschneidung.py`: höchstens 0,1 %. Punkt 2 und 4 unten sind damit erledigt: Die Clips C7 und C8 sind zusammen unter 18 s.
+
 Skill `good-takeoff-skript`, Schritt 7 · 24.12.2026 · geprüft `skript-v7-entwurf.md` (2.535 Wörter), geschrieben `vo-v7.txt` (2.658 Wörter, rund 19:13 mit Clips)
 
 **Ergebnis:** kein HART in beiden Werkzeugen. Vier Regeln sind bewusst nicht erfüllt, sie stehen gleich hier. Außer drei Sätzen und den Pflichtteilen ist jedes Wort gleich geblieben (per Skript Absatz für Absatz abgeglichen).
