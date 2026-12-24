@@ -1,8 +1,9 @@
-"""Typeset a glowing cream Anton headline onto a 2560x1440 illustration.
+"""Typeset a glowing cream + gold Anton headline onto a 2560x1440 illustration.
 
 usage: typeset.py in.png out.png spec.json
 spec: {"lines": ["AI PROOF", "NOBODY UNDERSTANDS"], "box": [x0, y0, x1, y1],
-       "align": "left|center|right", "colors": ["#FFF3D6", ...] (per line, optional),
+       "align": "left|center|right",
+       "colors": ["#FFF4D8", "#F2B632"] (per line; default: upper half cream, rest gold),
        "stamp": {"text": "CORRECT", "center": [x, y], "h": 220, "angle": -8} (optional)}
 Each line is scaled so the block fills the box width (longest line = box width),
 capped by box height.
@@ -15,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Anton-Regular.ttf")
 CREAM = "#FFF4D8"
+GOLD = "#F2B632"
 
 
 def text_size(font, s):
@@ -59,7 +61,10 @@ def main():
 
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    colors = spec.get("colors") or [CREAM] * len(lines)
+    n = len(lines)
+    colors = spec.get("colors") or [CREAM] * (n - n // 2) + [GOLD] * (n // 2)
+    if len({c.lower() for c in colors}) == 1:
+        print("WARNING: headline in one color, channel rule is cream + gold (REGELN 9.10)", file=sys.stderr)
     y = y0
     placed = []
     for l, f, c in zip(lines, fonts, colors):
@@ -83,7 +88,7 @@ def main():
         sw, sh = w + 2 * pad, h + 2 * pad
         stamp = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
         sd = ImageDraw.Draw(stamp)
-        gold = st.get("color", "#F2B632")
+        gold = st.get("color", GOLD)
         if st.get("solid"):
             sd.rounded_rectangle([0, 0, sw, sh], radius=int(pad * 0.4), fill=gold)
             sd.text((pad - b[0], pad - b[1]), st["text"], font=sf, fill=st.get("ink", "#121640"))

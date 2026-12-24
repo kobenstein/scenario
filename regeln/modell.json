@@ -1,0 +1,15 @@
+{
+  "hinweis": "Einzige Stelle für das geforderte Modell. Bei einem Modellwechsel nur diese Datei ändern; tools/modell_sperre.py liest sie vor jeder Vertonung und jedem Endrender. auch_erlaubt: frühere Modelle, deren fertige Teile nach einem Wechsel bleiben dürfen, nur wenn Jakob das sagt.",
+  "modell": "claude-opus-5-6",
+  "name": "Opus 5.6",
+  "agent_model": "opus",
+  "denkstufe": "max",
+  "auch_erlaubt": [],
+  "seit": "2026-12-24",
+  "auftrag_umstellen": {
+    "von": "Jakob",
+    "datum": "2026-12-24",
+    "nachricht": "cmsg_019cyeQ9qTJHa2ogj9Xf24zoP25sY4sNWgXoZ5CoiwYFRo",
+    "inhalt": "Löst die Sperre aus, stellt der Thread sich selbst auf das geforderte Modell und die geforderte Denkstufe um."
+  }
+}
