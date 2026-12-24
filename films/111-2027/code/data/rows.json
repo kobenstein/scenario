@@ -1,0 +1,2218 @@
+[
+{
+"id": "H.01",
+"type": "S",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Snowy night, a row of roofs in cross-section; your window warm: you (small, yellow raincoat) beside a paper wall calendar 2027; behind the roofs a cyan disc with ten thin rings hangs low and pulses (thumbnail motif). On \"sleep\" your lamp dims to a sleepy glow, the disc stays awake"
+},
+{
+"id": "H.02",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The disc's glow frames a small man's silhouette (no face) and a name card JACK CLARK · CO-FOUNDER, ANTHROPIC; three small company blocks underneath, the middle one lit: ONE OF THE COMPANIES BUILDING A.I."
+},
+{
+"id": "H.03",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "A rounded screen frame (no logo) slides out of the card: NEWS · CLARK small on screen; a second panel unfolds beside it, three short lines write: AND THEN HE EXPLAINED"
+},
+{
+"id": "H.04",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Year roll (channel stamp): 2026 rolls to 2027 in big Instrument Serif; behind the 7 ten thin cyan year sheets fan out: FEELS LIKE 10 × THIS YEAR"
+},
+{
+"id": "H.05",
+"type": "E",
+"flag": "*",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "WOW: the ten sheets (tiny caps 2027 … 2036) slam together into ONE pad labelled 2027, squash on impact, gold flash: TEN YEARS · ONE YEAR"
+},
+{
+"id": "H.06",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The pad stretches into a timeline with a small gold star at each end: CHRISTMAS 2026 -> CHRISTMAS 2027, the pad sits between them"
+},
+{
+"id": "H.07",
+"type": "S",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "ANCHOR: your paper wall calendar 2027 on a nail by the window (warm lamp, spiral, cream pages), you small beside it; the pages riffle once: every page blank"
+},
+{
+"id": "H.08",
+"type": "M",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Close on the January page: in the empty day grid a pencil drawing appears: a desk with a laptop; label YOUR JOB"
+},
+{
+"id": "H.09",
+"type": "M",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The desk drawing redraws itself into a paycheck card on the same page: YOUR PAYCHECK"
+},
+{
+"id": "H.10",
+"type": "M",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The paycheck redraws into a round table seen from above, four plates and hands (no faces), lamp light on the page: THE PEOPLE AROUND YOUR KITCHEN TABLE"
+},
+{
+"id": "H.11",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Your window from outside at night: on the horizon the disc with its ten light pages (10 YEARS OF PROGRESS); a cyan stream runs from them toward your window and thins to a trickle; a pencil \"?\" on the glass: HOW MUCH REACHES YOU?"
+},
+{
+"id": "H.12",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The thin stream curls up and inflates into a speech bubble with EXAGGERATION? in serif italic"
+},
+{
+"id": "H.13",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "THE BET: two plain silhouettes (indigo, no faces) at the two ends of a long table, a banknote stack between them; a paper tag swings down: NEW YEAR'S EVE 2027 · MIDNIGHT"
+},
+{
+"id": "H.14",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "From the tag's string a wire with ten unlit bulbs unrolls across the top (the list); the first paper tag turns: a gold laurel wreath (never a medal), WORK WORTHY OF A NOBEL PRIZE"
+},
+{
+"id": "H.15",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Left man: a cyan arrow rises to the Nobel bulb: WILL MAKE IT"
+},
+{
+"id": "H.16",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Right man: a blue-grey arrow, bent down and crossed: WON'T"
+},
+{
+"id": "H.17",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Under each man a gold stake bar: the WILL side grows ten times taller than the WON'T side: RISKING 10 × AS MUCH"
+},
+{
+"id": "H.18",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Clark's silhouette from H.02 slides back in; beside him a soft cloud (A FEELING) sharpens into a ruled list"
+},
+{
+"id": "H.19",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The list lines get gold month tags: APRIL · NOVEMBER: HE NAMES THE MONTHS"
+},
+{
+"id": "H.20",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "SOMEDAY in faded serif, struck by a gold line"
+},
+{
+"id": "H.21",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "APRIL slams in big (Instrument Serif), the struck word is knocked out of frame"
+},
+{
+"id": "H.22",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "Under APRIL three small figures and the cyan disc walk into a circle; a spark lights in the middle: A TEAM OF PEOPLE + A MACHINE -> A DISCOVERY"
+},
+{
+"id": "C4",
+"type": "C",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "ORIGINAL AUDIO CARD Jack Clark (the source is a lecture with a slide only, so a designed card, not the slide): night card, a live cyan waveform on the clip's word times, the quote line by line as spoken; lower third ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026"
+},
+{
+"id": "H.23",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "A generic chat bubble with a sparkle, struck: NOT A SMARTER CHATBOT"
+},
+{
+"id": "H.24",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The bubble's outline splits into two gold laurel branches that close into a wreath: A DISCOVERY · THE KIND THAT WINS A NOBEL PRIZE"
+},
+{
+"id": "H.25",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "The wreath drops onto one small page labelled 2027; the hook's pieces (ten pages, the bet, APRIL) fly onto the same page and crowd it: ALL OF THAT · IN ONE YEAR?"
+},
+{
+"id": "H.26",
+"type": "S",
+"flag": "A",
+"pkg": 1,
+"file": "p1_hook",
+"shows": "ANCHOR: your wall calendar again, January still blank, a pencil \"?\" on it: NOT ON YOUR CALENDAR"
+},
+{
+"id": "1.01",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "A long row of pages (one per year) receding into the dark, every page the same width; caps FOR THOUSANDS OF YEARS · 1 YEAR = 1 YEAR"
+},
+{
+"id": "1.02",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "Two silhouettes in front of the row, a farmer (hoe) and a king (crown, no face), turn their pages in sync: SAME SPEED"
+},
+{
+"id": "1.03",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "You (yellow raincoat) at the end of the row, turning your page at the same speed; tiny year labels 1990 … 2026 run under the row: EVERY YEAR OF YOUR LIFE"
+},
+{
+"id": "1.04",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "The cyan disc rises at the far end; its page does not turn with the rest, it flickers: THE MACHINES DON'T"
+},
+{
+"id": "1.05",
+"type": "M",
+"flag": "A",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "TURN ANCHOR: above the disc the machines' calendar builds up, a pad of thin cyan light sheets: A CALENDAR OF THEIR OWN"
+},
+{
+"id": "1.06",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "PROGRAMMING CONTEST: five puzzle cards deal out; a bar of 90 day ticks draws under them: PEOPLE · 3 MONTHS"
+},
+{
+"id": "1.07",
+"type": "S",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "A desk at night: lamp, a coffee cup whose steam dies, crumpled paper, a person (indigo) working; in the window the moon arcs over again and again"
+},
+{
+"id": "1.08",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "Back on the bar: under the 90 day ticks a cyan sliver of two days: MACHINES · SAME PUZZLES · ONE WEEKEND"
+},
+{
+"id": "1.09",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "An old scoreboard of ruled name lines; a cyan line slides in among them: THE OLD SCOREBOARDS"
+},
+{
+"id": "1.10",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "Every scoreboard line stands up as a tiny figure: a row of 100 people, a small gold season bar above each: 100 PEOPLE · A SEASON EACH"
+},
+{
+"id": "1.11",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "A cyan marker slides along the row and stops past figure 97; 97 dim behind it, 3 ahead; counter 97"
+},
+{
+"id": "1.12",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "The two-day sliver and the 90-day bar trade places, the sliver on top: A WEEKEND BEAT A SEASON (glass hum)"
+},
+{
+"id": "1.13",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "HOUR TILES: one cream tile = 1 HOUR OF A PERSON'S WORK; the disc carries a small stack alone; axis BIGGEST JOB A MACHINE FINISHES ALONE"
+},
+{
+"id": "1.14",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "Each year the stack grows ten times: the camera pulls back, last year's stack becomes one tile of the new one: × 10 EVERY YEAR"
+},
+{
+"id": "1.15",
+"type": "E",
+"flag": "A *",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "TURN ANCHOR · WOW: two calendars side by side: the cyan light pad flips 10 pages (counter 1 … 10) in the time your paper calendar turns 1: THEIR CALENDAR 10 · YOURS 1"
+},
+{
+"id": "1.16",
+"type": "M",
+"flag": "MR",
+"pkg": 1,
+"file": "p1_k1",
+"shows": "Your next page curls up and shows its empty face, a pencil \"?\" on it: WHAT IS WRITTEN ON NEXT YEAR?"
+},
+{
+"id": "2.01",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A dark storm cloud over a tiny town dissolves under a gold line: NOT WHAT MOST PEOPLE FEAR"
+},
+{
+"id": "2.02",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The month strip draws at the top: 2027 · J F M A M J J A S O N D; a paper page flips forward under it (pages sound): ONE PAGE AT A TIME"
+},
+{
+"id": "2.03",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "M lights gold on the strip; MARCH rises in serif"
+},
+{
+"id": "2.04",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A capsule (cream and gold halves) drops onto a plate; FDA DECISION · NEW PSORIASIS PILL; a small skin patch icon: THE SKIN DISEASE"
+},
+{
+"id": "2.05",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The capsule opens into its molecule, balls and sticks drawn by cyan lines from the disc: DESIGNED WITH COMPUTERS"
+},
+{
+"id": "2.06",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The molecule closes back into the pill; a rival pill slides in opposite, two bars underneath: NEW vs RIVAL · HEAD TO HEAD"
+},
+{
+"id": "2.07",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The NEW bar overtakes; a gold tick: IT WON"
+},
+{
+"id": "2.08",
+"type": "S",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A summer street under a high sun; one person (indigo, not yellow) in long sleeves among people in t-shirts"
+},
+{
+"id": "2.09",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Close on the long sleeve; a headline card NEW PILL APPROVED drifts past and fades: NOT A HEADLINE"
+},
+{
+"id": "2.10",
+"type": "S",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The sleeve slides up to a short sleeve; the person lifts the head to the sun"
+},
+{
+"id": "2.11",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Strip: A lights; the laurel wreath rolls like a ring onto the APRIL tab: CLARK'S DISCOVERY · IF HE'S RIGHT"
+},
+{
+"id": "2.12",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The wreath rolls off the strip to the right, past DEC: THE PRIZE · LATER"
+},
+{
+"id": "2.13",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Strip: J lights; a day box 28 pops out; a vaccine vial rises: JUNE 28 · FDA · SKIN-CANCER VACCINE"
+},
+{
+"id": "2.14",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "One patient silhouette; a small tumour sample (a cluster of shapes); its pattern flows into the vial: FOR THAT PATIENT ALONE"
+},
+{
+"id": "2.15",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The vial clones into a row of six, each with a different pattern: NO TWO THE SAME"
+},
+{
+"id": "2.16",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Risk bars (cancer back or death): WITHOUT 100 -> WITH THE VACCINE 60, a gold −40 %: ABOUT 40 % LESS LIKELY"
+},
+{
+"id": "2.17",
+"type": "S",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A waiting room: a row of chairs, one person sitting, a door with a strip of light, a number display above it (no clock)"
+},
+{
+"id": "2.18",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A tumour pattern; the disc scans it and rings five targets in gold: A.I. PICKS THE TARGETS · SAYS ITS MAKER"
+},
+{
+"id": "2.19",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Jared Kaplan's silhouette (no face) under a lab lamp, name card JARED KAPLAN · CO-FOUNDER, ANTHROPIC; ten discovery cards for 2027 deal out around him (leaf, cell, crystal, star, wave …)"
+},
+{
+"id": "2.20",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Nine of the ten cards get a cyan corner mark; counter 9 / 10: ALMOST ALL"
+},
+{
+"id": "2.21",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "All ten cards slide into one stack on a tab 2027: IN A SINGLE YEAR"
+},
+{
+"id": "2.22",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A news strip SCIENTISTS FIND … scrolls; between its words a small cyan disc glyph lights: LISTEN FOR THE MACHINE"
+},
+{
+"id": "2.23",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The strip opens into its photo: two small people at a lab bench beside the disc: STILL PEOPLE IN IT"
+},
+{
+"id": "2.24",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Hour tiles again: a stack with a dashed top: HOW BIG A JOB · ALONE · BY SUMMER?"
+},
+{
+"id": "2.25",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Strip: J (July) lights"
+},
+{
+"id": "2.26",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The stack grows on along the tenfold pace to ≈ 5 WEEKS OF A PERSON'S WORK (200 tiles)"
+},
+{
+"id": "2.27",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The 5-week stack turns into a dashed outline: NOBODY HAS PROMISED THIS"
+},
+{
+"id": "2.28",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A dashed pace line runs from the measured years up to the July stack: WHERE THE PACE LEADS"
+},
+{
+"id": "2.29",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "An office at night, windows lit late, two people at a desk; a project folder with its own name tag: PROJECT · 5 WEEKS · LATE NIGHTS"
+},
+{
+"id": "2.30",
+"type": "M",
+"flag": "*",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "WOW: the whole night office shrinks onto ONE cyan light page labelled JULY in the machines' calendar: ONE PAGE IN JULY"
+},
+{
+"id": "2.31",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Strip: a gold pencil circle around JUL: THE PAGE TO CIRCLE"
+},
+{
+"id": "2.32",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The strip cursor runs on to N: CLARK'S LIST -> NOVEMBER"
+},
+{
+"id": "2.33",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "A cutaway office building, empty, a cyan glow inside: A NEW KIND OF COMPANY"
+},
+{
+"id": "C5",
+"type": "C",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "ORIGINAL AUDIO CARD Jack Clark II (same design as C4, second quote); lower third ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026"
+},
+{
+"id": "2.34",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Cutaway: customers (small figures) walk in, a REVENUE line rises, the payroll list stays empty: NOBODY ON THE PAYROLL"
+},
+{
+"id": "2.35",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Inside only the disc; lines run from it to many small shapes outside (shops, homes, a truck): DOING BUSINESS WITH THE WORLD"
+},
+{
+"id": "2.36",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Three small cards pop from the disc: EMAIL ✓ REPLIED · DEAL ✓ CLOSED · BILL ✓ PAID"
+},
+{
+"id": "2.37",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "Your table on a December evening: a gift parcel; a thank-you note unfolds, typed by a blinking cyan cursor: THANK YOU! · NO ONE THERE"
+},
+{
+"id": "2.38",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "An org chart of small figures in boxes: EVERY COMPANY · NEEDED PEOPLE"
+},
+{
+"id": "2.39",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The chart's figures dim one by one, the disc sits in the top box: UNSETTLING · IF YOU WORK FOR ONE"
+},
+{
+"id": "2.40",
+"type": "M",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "You (yellow raincoat) at a small shop front of your own, the disc beside you as your staff: IF YOU WANTED TO START ONE"
+},
+{
+"id": "2.41",
+"type": "E",
+"flag": "",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The bulb wire and the two stakes again, the tag NEW YEAR'S EVE 2027: ONE OF THEM WILL HAVE LOST"
+},
+{
+"id": "2.42",
+"type": "M",
+"flag": "MR",
+"pkg": 1,
+"file": "p1_k2",
+"shows": "The two silhouettes left and right, a gold \"?\" between them: WHICH ONE · RIGHT NOW?"
+},
+{
+"id": "3.01",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The forecast cards of chapter 2 lie in a row: MAR · APR · JUN 28 · JUL · NOV: WEIGH THE PAGES"
+},
+{
+"id": "3.02",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The cards get thickness: some solid paper, some thin: SOME FIRMER THAN OTHERS"
+},
+{
+"id": "3.03",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "MAR and JUN 28 get a pin: DATE SET"
+},
+{
+"id": "3.04",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "JUL turns into a dashed outline: ONLY WHERE THE PACE LEADS"
+},
+{
+"id": "3.05",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "APR and NOV get a cyan tag: THE BUILDERS' OWN FORECAST"
+},
+{
+"id": "3.06",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Those two cards glow warm: HOPEFUL"
+},
+{
+"id": "3.07",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A sixth card slides in, dark, no glow: YOUR PAGE"
+},
+{
+"id": "3.08",
+"type": "S",
+"flag": "CUT",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Night: you on the edge of a bed in the dark, phone in hand, its glow on the raincoat"
+},
+{
+"id": "3.09",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The phone's glow writes your math in the air as spoken: MACHINE CAN DO MY JOB -> END OF NEXT YEAR -> I LOSE IT · SAME YEAR"
+},
+{
+"id": "3.10",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The chain's arrows glow: LOGICAL"
+},
+{
+"id": "3.11",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A forecast line slides under the chain; the SAME YEAR link cracks: THE FORECASTS SAY OTHERWISE"
+},
+{
+"id": "3.12",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A small row of forecast bars; the tallest lights: EVEN THE BOLDEST"
+},
+{
+"id": "3.13",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Name card DANIEL KOKOTAJLO · AI FUTURES PROJECT"
+},
+{
+"id": "3.14",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Probability bar 0-100 %, the fill stops just past 50 %: A.I. RESEARCH · FULLY BY MACHINES · 2027 · SLIGHTLY MORE LIKELY THAN NOT"
+},
+{
+"id": "3.15",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The disc draws a second disc out of lines: MACHINES BUILD THE MACHINES"
+},
+{
+"id": "3.16",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The light pad above them flips by itself, faster and faster: THE CALENDAR TURNS ITS OWN PAGES"
+},
+{
+"id": "3.17",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Back to your phone at night, the chain hanging in the air: ASK HIM"
+},
+{
+"id": "3.18",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Two cards and two slots 1ST · 2ND: WHICH COMES FIRST?"
+},
+{
+"id": "3.19",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Card A: SMARTER MACHINES (the disc above small figures) · card B: JOBS LOST (an empty desk)"
+},
+{
+"id": "C2",
+"type": "C",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "ORIGINAL FOOTAGE Daniel Kokotajlo full frame (video; quote plate while no cut exists); lower third ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026"
+},
+{
+"id": "3.20",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Card SMARTER MACHINES drops into slot 1ST: FIRST · SMARTER THAN US"
+},
+{
+"id": "3.21",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Card JOBS LOST drops into slot 2ND: ONLY THEN · JOBS"
+},
+{
+"id": "3.22",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The reverse order as a ghost, struck: NOT THE OTHER WAY AROUND"
+},
+{
+"id": "3.23",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A tag YOUR JOB · SAFE? hangs from slot 2"
+},
+{
+"id": "3.24",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "FOREVER struck: NOT FOREVER"
+},
+{
+"id": "3.25",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A row of pages on his fast timeline: A.I. RESEARCH turns first … YOUR JOB much further back: NOT THE FIRST PAGE TO TURN"
+},
+{
+"id": "3.26",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A human hand on the light pad slows its flipping; the flip counter drops: PEOPLE COULD SLOW IT DOWN"
+},
+{
+"id": "3.27",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Quote card WE HAVE A SHOT. · DANIEL KOKOTAJLO"
+},
+{
+"id": "3.28",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The channel's gold ring rises: SUPERINTELLIGENCE · GOOD NEWS FOR EVERYONE"
+},
+{
+"id": "3.29",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "The ring pulses: WILL YOU TAKE IT WITH US?"
+},
+{
+"id": "3.30",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A SUBSCRIBE button under the ring: click -> SUBSCRIBED"
+},
+{
+"id": "3.31",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "Three small frames slide out of the button: a calendar page as sketch -> flat -> finished grain: HOW FILMS LIKE THIS ARE MADE"
+},
+{
+"id": "3.32",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A SOON tag on the last frame"
+},
+{
+"id": "3.33",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3",
+"shows": "A comment card slides under the frames, a pin drops on it: WAITLIST · PINNED COMMENT"
+},
+{
+"id": "3.34",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Your phone chain from 3.09 again; a gold coin stack slides under it: THE MONEY SEEMS TO BACK IT"
+},
+{
+"id": "3.35",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The coin stack shoots up into a huge gold bar, counter rolls to ≈ $2 TRILLION INTO A.I. · 2027; source GOLDMAN SACHS"
+},
+{
+"id": "3.36",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The bar stands heavy; a small feather HUNCH drifts down, struck: NOT A HUNCH"
+},
+{
+"id": "3.37",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Beside the giant bar a tiny bar: EFFECT ON JOBS · 2027"
+},
+{
+"id": "3.38",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Bars for 2028 and 2029 grow taller: THE BIGGER CHANGES · THE TWO YEARS AFTER"
+},
+{
+"id": "3.39",
+"type": "S",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Next December's holiday party: the same silhouettes around the same long table under warm lamps, nearly every seat the same, one new guest: NEARLY THE SAME GUEST LIST"
+},
+{
+"id": "3.40",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The giant money bar and the tiny jobs bar side by side, a \"?\" between: BOTH TRUE?"
+},
+{
+"id": "3.41",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "CAN in huge Instrument Serif between quote marks: ONE SMALL WORD"
+},
+{
+"id": "3.42",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Ten output tiles under CAN flip: five gold ticks, five blue-grey crosses: ≈ 50 % · RIGHT ABOUT HALF THE TIME"
+},
+{
+"id": "3.43",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The 50 % glows cyan: ASTONISHING · FOR A MACHINE"
+},
+{
+"id": "3.44",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A label FINISHED WORK over the tiles, struck"
+},
+{
+"id": "3.45",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A stack of paychecks fans out, every second one with a scrambled amount: RIGHT HALF THE TIME?"
+},
+{
+"id": "3.46",
+"type": "S",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A meeting room, people seated, the big screen lights cyan: THE DEMO"
+},
+{
+"id": "3.47",
+"type": "S",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The room's small sound marks fade out: silence; the screen brighter"
+},
+{
+"id": "3.48",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "One figure stands; a bubble: WHEN IT'S WRONG · WHO GETS THE BLAME?"
+},
+{
+"id": "3.49",
+"type": "S",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Small speech marks rise from every seat: THE ROOM GOT LOUD"
+},
+{
+"id": "3.50",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The meeting room shrinks into one window of a big dark office block seen from the front (elevation, many dark windows): WHAT COMPANIES DO"
+},
+{
+"id": "3.51",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "At the far end of one floor a small window lights: PILOT · A FEW PEOPLE · CHECKED TWICE (double ticks)"
+},
+{
+"id": "3.52",
+"type": "E",
+"flag": "*",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "WOW: the ten cyan light pages pile up on that small window's ledge outside, stacked like snow, waiting: WHERE A DECADE GOES TO WAIT"
+},
+{
+"id": "3.53",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A wait bar runs from the ledge, its end open and dashed: HOW LONG? NO ONE CAN SAY"
+},
+{
+"id": "3.54",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A marker on the bar: 2 YEARS?"
+},
+{
+"id": "3.55",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "The marker slides back: 1?"
+},
+{
+"id": "3.56",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "A sheet from the machine slides out with one wrong cell; a human hand catches it: SOMEONE CATCHES THE ERRORS"
+},
+{
+"id": "3.57",
+"type": "M",
+"flag": "MR",
+"pkg": 2,
+"file": "p2_k3b",
+"shows": "Inside the small pilot room: the chair, empty, a \"?\": WHO WILL THAT BE?"
+},
+{
+"id": "4.01",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "You (yellow raincoat) sit down in that chair; the room warms: MAKE SURE IT'S YOU"
+},
+{
+"id": "4.02",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The office block from the front: your small figure walks along the floor into the lit pilot window: GET INTO THE PILOT"
+},
+{
+"id": "4.03",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A RESULT report at the end of a long dashed waiting line, struck: DON'T WAIT FOR IT"
+},
+{
+"id": "4.04",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "At the pilot room's door you raise a hand: ASK TO BE IN IT"
+},
+{
+"id": "4.05",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Another office block, every window dark, no lit pilot window: NO PILOT?"
+},
+{
+"id": "4.06",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Your own desk lights, a small cyan disc on it: RUN YOUR OWN"
+},
+{
+"id": "4.07",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "You slide a thick real work folder to the disc; a toy block is pushed aside, struck; the disc hands back a sheet: A REAL PIECE OF YOUR JOB · CHECK WHAT COMES BACK"
+},
+{
+"id": "4.08",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The returned sheet: gold highlights (SHINES) and one hollow, wobbling line (BLUFFS)"
+},
+{
+"id": "4.09",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The month strip returns, N lights: YOUR PAGE · NEXT NOVEMBER"
+},
+{
+"id": "4.10",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Your office block from the front: a long dark floor, a small room at its far end lights; behind it, office blocks with no people glow cyan: THE ROOM AT THE END OF THE HALL"
+},
+{
+"id": "4.11",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Inside: three people, one screen; a job card WEEKS OF WORK"
+},
+{
+"id": "4.12",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Two bars: WEEKS (long) vs 2 DAYS (short cyan): BACK IN TWO DAYS"
+},
+{
+"id": "4.13",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "On the room's screen the returned report: most sections get gold ticks: MOSTLY GOOD"
+},
+{
+"id": "4.14",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "On the screen one section sparkles: STARTLING"
+},
+{
+"id": "4.15",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A line of customers over four years dips every spring, the dips ring gold: CUSTOMERS WHO LEAVE EVERY SPRING · AND WHY"
+},
+{
+"id": "4.16",
+"type": "M",
+"flag": "*",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "WOW: the screen fans out ten cyan pages, the three people small in front: TEN YEARS · ON ONE SCREEN"
+},
+{
+"id": "4.17",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The others reach for a SEND arrow"
+},
+{
+"id": "4.18",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "CAN = ≈ 50 % (small, from 3.42): YOU REMEMBER"
+},
+{
+"id": "4.19",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "On the screen table rows scroll under your finger; one number deep in the middle gets a gold ring: LOOKS FINE · ISN'T"
+},
+{
+"id": "4.20",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The number on the screen rolls to the right value: 1 MINUTE"
+},
+{
+"id": "4.21",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A ghost path: the report flies to a customer silhouette who finds the error, then rewinds: A CUSTOMER WOULD HAVE FOUND IT"
+},
+{
+"id": "4.22",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The night city in cross-section: small windows in many buildings light gold, one checker in each: NOT THE ONLY ONE CHECKING"
+},
+{
+"id": "4.23",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A law document with a round seal: EU A.I. ACT · CHECKING BECOMES THE LAW IN EUROPE"
+},
+{
+"id": "4.24",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Strip: D lights; 2 DEC"
+},
+{
+"id": "4.25",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Three cards JOB APPLICATION · LOAN · EXAM, a disc sorting each, a small person watching over each: A PERSON WATCHING"
+},
+{
+"id": "4.26",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "An arrow from the left edge into the Europe frame: AMERICAN COMPANIES INCLUDED (no flags)"
+},
+{
+"id": "4.27",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The disc sorts cards into two piles: THE MACHINE STILL SORTS"
+},
+{
+"id": "4.28",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A hand stops one card in mid air: A PERSON CAN STEP IN"
+},
+{
+"id": "4.29",
+"type": "S",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Three small people stand under three cards that hang turning slowly in the dark, their faces hidden: the decisions they wait on"
+},
+{
+"id": "4.30",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The first card turns its face: a work badge: A JOB"
+},
+{
+"id": "4.31",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The second card turns: a house: A HOME"
+},
+{
+"id": "4.32",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The third card turns: a school building: A PLACE AT A SCHOOL"
+},
+{
+"id": "4.33",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Clark's silhouette and name card from H.02, the tag SLEEP: THE MAN WHO TOLD YOU TO SLEEP"
+},
+{
+"id": "4.34",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Clark's hand builds the disc; a human hand rests on its rim: BUILDS THE MACHINES · WANTS PEOPLE IN CONTROL"
+},
+{
+"id": "4.35",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A silhouette at a lectern in a dark lecture hall (no face), name card GARY MARCUS · PROFESSOR EMERITUS, NYU · THE LOUDEST SKEPTIC"
+},
+{
+"id": "4.36",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A medicine bottle under a round inspection seal; the cyan disc slides under the same seal: A WATCHDOG FOR A.I. · LIKE FOR MEDICINES"
+},
+{
+"id": "4.37",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The bulb wire, Marcus at the WON'T end: THE MAN BETTING AGAINST"
+},
+{
+"id": "4.38",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Two name pins on a long timeline: CLARK's pin at 2027, MARCUS's pin far to the right beyond the strip: DISAGREE ABOUT THE SPEED"
+},
+{
+"id": "4.39",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Both pins drop a line to one small person standing under the timeline: AGREE · PEOPLE IN CHARGE"
+},
+{
+"id": "4.40",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A report sheet with an empty signature line: WHAT CHECKING MEANS"
+},
+{
+"id": "4.41",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Your hand signs under the result in gold ink: PEOPLE · SIGNING THEIR NAME"
+},
+{
+"id": "4.42",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The disc carries the 5-week stack of hour tiles (from 2.26): CAN CARRY 5 WEEKS OF WORK"
+},
+{
+"id": "4.43",
+"type": "E",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "A weight BLAME drops, falls through the disc and lands on the signature line: CAN'T CARRY THE BLAME"
+},
+{
+"id": "4.44",
+"type": "M",
+"flag": "",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "Behind the signed report the light pad keeps flipping: DOESN'T STOP FOR SIGNATURES"
+},
+{
+"id": "4.45",
+"type": "M",
+"flag": "MR",
+"pkg": 2,
+"file": "p2_k4",
+"shows": "The pad's next sheet faces us, a pen hovering over it: WHAT DOES THE MOST PATIENT SKEPTIC WRITE?"
+},
+{
+"id": "5.01",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Marcus's name card slides away, struck: NOT MARCUS"
+},
+{
+"id": "5.02",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Name card EGE ERDIL · RESEARCHER, GOOGLE DEEPMIND · A QUIETER ONE"
+},
+{
+"id": "5.03",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Timeline 2027 -> 2040, a marker at 2040: ALL OUR WORK · ONLY AROUND 2040"
+},
+{
+"id": "5.04",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Your age line under it: you (yellow raincoat) at 50 TODAY -> RETIREMENT around 2043; 2040 lands before it"
+},
+{
+"id": "5.05",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A row of forecaster markers along the line, Erdil's at the far, slow end: THE CAUTIOUS ONE"
+},
+{
+"id": "5.06",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The line zooms back to the end of 2027: END OF NEXT YEAR"
+},
+{
+"id": "5.07",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A game screen frame with an unknown city map; the disc's explorer line enters it: ANY NEW VIDEO GAME · ALL THE WAY THROUGH"
+},
+{
+"id": "5.08",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Text on the map's city (no logo): EVEN GTA VI"
+},
+{
+"id": "C1",
+"type": "C",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "ORIGINAL FOOTAGE Ege Erdil full frame (video with Dwarkesh's question); lower third ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)"
+},
+{
+"id": "5.09",
+"type": "S",
+"flag": "CUT",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Christmas morning: a living room, a tree with warm lights, wrapped boxes"
+},
+{
+"id": "5.10",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A kid (small, indigo, no face) tears the wrapping off a game box"
+},
+{
+"id": "5.11",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The kid with a controller, small \"?\" marks: AN HOUR OF FUMBLING"
+},
+{
+"id": "5.12",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The TV glow: the map makes sense, the window outside turns from day to dark: THE EVENING DISAPPEARS"
+},
+{
+"id": "5.13",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The TV map becomes the game map, the cyan explorer line on it: A WORLD IT HAS NEVER SEEN"
+},
+{
+"id": "5.14",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Pins pop on the map: TRAFFIC · SHOPS · STRANGERS · A STORY"
+},
+{
+"id": "5.15",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The line learns the streets, rule glyphs light, it reaches the end: a gold ring: FINISHES"
+},
+{
+"id": "5.16",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A manual booklet closes, struck: NO MANUAL"
+},
+{
+"id": "5.17",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The game map morphs into a map of your world: home, office: YOUR WORLD, TOO"
+},
+{
+"id": "5.18",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A tax form with many fields; cyan fills them: THE TAX FORM YOU DREAD"
+},
+{
+"id": "5.19",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "On an office monitor a clunky software window with many tiny buttons; the disc clicks through it: THE SOFTWARE YOUR OFFICE AVOIDS"
+},
+{
+"id": "5.20",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "You lean back in your chair, the form done, a gold tick: TO LOOK FORWARD TO"
+},
+{
+"id": "5.21",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A card 10 YEARS IN 1 · CLARK"
+},
+{
+"id": "5.22",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "The card's 1 YEAR halves: 10 YEARS IN 6 MONTHS?"
+},
+{
+"id": "C3",
+"type": "C",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "ORIGINAL FOOTAGE Ege Erdil full frame (video); lower third ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026"
+},
+{
+"id": "5.23",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A probability bar 0-100 % with a band at 10-20 %: NOT A YES"
+},
+{
+"id": "5.24",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "RULE OUT struck: WON'T RULE IT OUT"
+},
+{
+"id": "5.25",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Marcus's name card returns: GARY MARCUS WILL"
+},
+{
+"id": "5.26",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A bold caps block VERDICT lands under his name: BLUNT"
+},
+{
+"id": "5.27",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "Quote card WE WILL NOT GET AGI IN 2027 · GARY MARCUS"
+},
+{
+"id": "5.28",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5",
+"shows": "A row of human skill icons across the board; the disc's light covers only some: NOT WHAT WE CAN · ACROSS THE BOARD"
+},
+{
+"id": "5.29",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The bet table from H.13; the other side gets a name card MILES BRUNDAGE · POLICY RESEARCHER · FORMERLY OPENAI"
+},
+{
+"id": "5.30",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Brundage's arrow rises to the bulb wire: BET THEY GET THERE · BY THE DEADLINE"
+},
+{
+"id": "5.31",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The bulb wire, all ten tags visible: TEN TASKS"
+},
+{
+"id": "5.32",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulb 1's tag: a controller: A NEW VIDEO GAME · WITHIN HOURS"
+},
+{
+"id": "5.33",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulb 1 flickers cyan, a small ERDIL tag clips on: HIS PREDICTION FITS"
+},
+{
+"id": "5.34",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Counter 1 OF 10 under the cautious one's tag"
+},
+{
+"id": "5.35",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The camera trucks to the far end: three bigger bulbs: THREE OF THE HARDEST"
+},
+{
+"id": "5.36",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulb 8's tag: the laurel wreath: THE NOBEL"
+},
+{
+"id": "5.37",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulbs 9 and 10, tags turned away: THE OTHER TWO?"
+},
+{
+"id": "5.38",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulb 9's tag: a folded newspaper: PULITZER"
+},
+{
+"id": "5.39",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Bulb 10's tag: a film reel: OSCAR"
+},
+{
+"id": "5.40",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "You reading in a pool of lamp light, the book's pages glow: THE LAST BOOK"
+},
+{
+"id": "5.41",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A cinema screen, rows of silhouettes in its light: THE LAST FILM"
+},
+{
+"id": "5.42",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A gold bar line at the height of the book and the screen: THAT'S THE BAR"
+},
+{
+"id": "5.43",
+"type": "E",
+"flag": "*",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "WOW: the bulbs light one by one, eight cyan, counter 8 / 10 · BY NEW YEAR'S EVE"
+},
+{
+"id": "5.44",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Two bulbs stay dark: MISS ONLY TWO"
+},
+{
+"id": "5.45",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The three hardest pulse: AT LEAST ONE OF THESE"
+},
+{
+"id": "5.46",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The stakes: MARCUS · $2,000 TO CHARITY · IF THEY MAKE IT"
+},
+{
+"id": "5.47",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "BRUNDAGE · $20,000 · IF THEY FALL SHORT, ten times taller"
+},
+{
+"id": "5.48",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The $20,000 bar beside the three hardest bulbs: STILL BET THAT MUCH"
+},
+{
+"id": "5.49",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Marcus's card centred, two equal frames: A FAIR HEARING"
+},
+{
+"id": "5.50",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A stack of faded cards, each reads \"NEXT YEAR\", falling like old leaves: HEARD BEFORE"
+},
+{
+"id": "5.51",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "PUNCH LINE ANCHOR: your wall calendar 2027, the pages riffle: all still blank: NOT ONE PAGE HAS COME TRUE YET"
+},
+{
+"id": "5.52",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A coin flips and lands; the Pulitzer bulb stays dark: NO PULITZER ON A COIN TOSS"
+},
+{
+"id": "5.53",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A forecast card with no date floats, untouchable: WITHOUT A DATE · CAN'T LOSE"
+},
+{
+"id": "5.54",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A pin 31 DEC 2027 stabs into the card: THIS ONE CAN"
+},
+{
+"id": "5.55",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "Eight bulbs light; the light pad flips its ten pages: NO SALES PITCH"
+},
+{
+"id": "5.56",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The bulbs stay dark; the pad's flipping slows: SLOWER THAN ITS BUILDERS SAY"
+},
+{
+"id": "5.57",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "PUNCH LINE ANCHOR: your calendar flips to its last page, DECEMBER: YOUR FINAL GUESS"
+},
+{
+"id": "5.58",
+"type": "M",
+"flag": "A",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "A pencil writes your guess on the last page (pencil sound): two boxes 8+ and FEWER, one gets your mark"
+},
+{
+"id": "5.59",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The bulb wire alone: ONLY SCORES THE MACHINES"
+},
+{
+"id": "5.60",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_k5b",
+"shows": "The kitchen table from H.10, now real: hands, plates, the lamp above: YOUR KITCHEN TABLE"
+},
+{
+"id": "S.01",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Callback H.11: your window at night, the disc with its ten light pages on the horizon, the cyan stream flowing toward you: HOW MUCH REACHES YOU?"
+},
+{
+"id": "S.02",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Your paycheck card, a thin cyan sliver on it: VERY LITTLE"
+},
+{
+"id": "S.03",
+"type": "E",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "NOT YET (small caps under the sliver)"
+},
+{
+"id": "S.04",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "You reach into the stream and take pages as far as you reach; a gold fill rises: WHAT YOU KNOW · AS MUCH AS YOU CHOOSE"
+},
+{
+"id": "S.05",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The checking room from 4.10: you at the screen, ten pages up close: YOU SEE THEM UP CLOSE"
+},
+{
+"id": "S.06",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Outside the room: a crowd of small silhouettes in front of a news ticker, waiting"
+},
+{
+"id": "S.07",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_s",
+"shows": "CLOSING ANCHOR: the light pad turns ten pages: THE MACHINES · 10 YEARS"
+},
+{
+"id": "S.08",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Your paper calendar beside it turns one page: THE WORLD · 1"
+},
+{
+"id": "S.09",
+"type": "S",
+"flag": "A *",
+"pkg": 3,
+"file": "p3_s",
+"shows": "WOW: the gap between the 10-page stack and the 1-page stack fills with gold, you step into it: YOUR HEAD START"
+},
+{
+"id": "S.10",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The night of H.01: your window, snow, the lamp"
+},
+{
+"id": "S.11",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "A sign shape WARNING hangs in the dark sky"
+},
+{
+"id": "S.12",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The sign turns slowly to its warm side"
+},
+{
+"id": "S.13",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The cyan disc on the horizon, its pages flicking, awake"
+},
+{
+"id": "S.14",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The cyan pages flow toward your window through three gates: PILOT · REGULATOR · MEETING; each gate slows them"
+},
+{
+"id": "S.15",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The MEETING gate glows gold: BE GRATEFUL FOR THOSE MEETINGS"
+},
+{
+"id": "S.16",
+"type": "S",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Your window's lamp goes out calmly: THE REASON YOU CAN SLEEP"
+},
+{
+"id": "S.17",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "A meeting table with one empty chair, a gold tag YOU on it: SAVING YOU A SEAT"
+},
+{
+"id": "S.18",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "New Year's Eve 2027: a room full of silhouettes at a big window, the bulb wire above, numbers count 10 -> 2 in serif: THE BET RUNS OUT"
+},
+{
+"id": "S.19",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_s",
+"shows": "At \"one\" the 1 turns into your calendar 2027, every page written: YOUR ONE YEAR"
+},
+{
+"id": "S.20",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Both calendars side by side, the channel's gold ring between them: KEEPS AN EYE ON BOTH CALENDARS"
+},
+{
+"id": "S.21",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The ring pulses: WILL YOU WATCH THEM WITH US?"
+},
+{
+"id": "S.22",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "SUBSCRIBE click -> SUBSCRIBED"
+},
+{
+"id": "S.23",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "Three small frames: a calendar page as sketch -> flat -> finished: HOW FILMS LIKE THIS ARE MADE"
+},
+{
+"id": "S.24",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "A SOON tag on the last frame"
+},
+{
+"id": "S.25",
+"type": "M",
+"flag": "",
+"pkg": 3,
+"file": "p3_s",
+"shows": "The comment card with the pin: WAITLIST · PINNED COMMENT"
+},
+{
+"id": "END",
+"type": "S",
+"flag": "A",
+"pkg": 3,
+"file": "p3_s",
+"shows": "END PICTURE 15 s: your window at the first light of 1 January (warm dawn), the 2027 calendar on the wall with its last page written, snow, the cyan disc small and calm far away; left and right thirds free for the end screen cards; no text"
+}
+]

@@ -1,0 +1,14 @@
+{
+  "name": "111-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Film 111 'AI Insiders: 2027 Will Feel Like 10 Years' (The Good Takeoff) - picture from code (Canvas 2D, @napi-rs/canvas)",
+  "type": "module",
+  "scripts": {
+    "snap": "node render.mjs --snap 1,40,150,400,700,960 --dir /tmp/claude-0/f111/snaps --scale .5",
+    "kit": "node tools/kitsheet.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
