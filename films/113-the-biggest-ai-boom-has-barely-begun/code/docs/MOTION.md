@@ -23,7 +23,7 @@ Gestrichen wird: 1.11 „in San Francisco“ · 2.70 „one moment“ · 3.35 �
 **Hafen = Leitbild, nur fünfmal:** H.01 · 1.14 bis 1.19 (offenes Meer) · 2.120 · S.39 bis S.42 und Endbild. Sonst nirgends Hafen, Boot oder Meer, außer die Zeile sagt es.
 
 ## Menschen (Silhouetten mit Haltung und Volumen, kein Gesicht; Aussehen in `lib/props.mjs`, `WHO`)
-**Du** = gelbe Regenjacke, dunkle Haare, immer und nur du (auch drinnen, auch als Buchhalterin oder Buchhalter). Niemand sonst trägt Gelb. Die fünf Bekannten: Bäckerin (cremefarbene Schürze, petrol Hemd, Dutt), Installateur (blaue Latzhose, Kappe), Großmutter (fliederfarbene Strickjacke, weißer Dutt), Dachdecker (orangebraune Latzhose, Mütze), Studentin (petrol Hoodie, Kopfhörer).
+**Du** = gelbe Regenjacke, dunkle Haare, immer und nur du (auch drinnen, auch als Buchhalterin oder Buchhalter). Niemand sonst trägt Gelb. Die fünf Bekannten: Bäckerin (cremefarbene Schürze, petrol Kittel, Dutt), Installateur (blaue Latzhose, cremefarbenes Hemd, Kappe), Großmutter (fliederfarbener Mantel, weißer Dutt), Dachdecker (orangebraune Latzhose, moosgrünes Hemd, blaue Mütze), Studentin (grüner Hoodie, cremefarbene Kopfhörer).
 Die jungen Programmierer: violette Kapuzenpullis. Fremde: Indigo, Schiefer, Pflaume. „You“ im Text heißt: du bist im Bild. Pronomen für dich im Code und in Notizen: neutral.
 
 ## Farben und Licht (pro Bild genau EINE Lichtquelle, Schatten sind Korn)

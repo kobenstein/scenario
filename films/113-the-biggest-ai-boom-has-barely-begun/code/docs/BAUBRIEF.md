@@ -1,7 +1,7 @@
 # Film 113 · Brief für jeden Bau-Agenten
 
 **Zuerst Skills laden** (Skill-Werkzeug, volle Texte lesen): `anthropic-skills:scenario-motion` (Kanalstil; §9.2 „alte Engine übernehmen“ gilt hier nicht), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`.
-**Dann lesen:** `docs/MOTION.md` ganz, deinen Teil von `docs/shots.md` (eine Zeile = ein Satz = ein Bild), `lib/kit.mjs` (Kopf und alle Signaturen), `lib/props.mjs`, den Kopf von `film.mjs` und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`).
+**Dann lesen:** `docs/MOTION.md` ganz, deinen Teil von `docs/shots.md` (eine Zeile = ein Satz = ein Bild), `lib/kit.mjs` (Kopf und alle Signaturen), `lib/props.mjs` (die gemeinsamen Dinge, Bilder davon in `/tmp/claude-0/b/props/`), den Kopf von `film.mjs` und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`).
 **Dann ansehen, das ist der Maßstab:** Film 123, von Jakob am 24.12. zum besten Stil erklärt: Bögen `/tmp/claude-0/s/a1.jpg` bis `a4.jpg`, große Bilder `/tmp/claude-0/s/big/`, Bewegung `/tmp/claude-0/s/f123.mp4` (Ausschnitte mit ffmpeg als Bildstreifen holen). Wie solche Szenen gebaut sind: `/tmp/claude-0/k/films/123-ai-insiders-are-quitting/code/scenes/sH.mjs` (nur Machart lernen, keine Motive übernehmen).
 
 ## Maßstab
@@ -23,16 +23,18 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 ## Technik
 - Canvas 2D mit `@napi-rs/canvas`. Alles ist eine reine Funktion von t, kein `Math.random`, kein `Date`. `globalAlpha` nur multiplizieren. Nichts per `if` voll einschalten: wachsen, bauen, aus einer Form entstehen lassen.
 - Teure feste Flächen einmal malen (`plate`, `art`, `soft`, `pixels` in `memo`), Ziel unter 250 ms pro Bild in 1080p, auch in Übergängen.
-- Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut (Tabelle unten), importierst du aus dessen Teilelager. Fehlt noch etwas, bau zuerst deine übrigen Bilder.
+- Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut, importierst du aus dessen Teilelager (Tabelle unten).
 - Der Code wird eingecheckt: lesbar, knapp, englische Kommentare, kein toter Code. Für dich baut niemand nach.
+- Stein, Lichtspalt, Schuhschachtel, Kalenderblatt, Wochenbrot, Backblech, Uhr, Märchenseite, Handy, große Hände und die festen Menschen kommen immer aus `lib/props.mjs`, nie selbst gezeichnet. Fehlt dort eine Haltung oder ein Parameter, bau eine Ergänzung in deinem Teilelager und nenne sie in der Abgabe.
 - Kein Code, kein Bausatz und kein Motiv aus anderen Filmen (`films/*`), kein `git`, keine Uploads, keine weiteren Agenten, keine Änderung außerhalb von `code/` und `/tmp/claude-0/`.
 - Der Rechner hat 4 Kerne für alle: Bögen klein halten (`--w 480`, höchstens 40 Bilder je Aufruf), höchstens zwei Prozesse gleichzeitig, keine ganzen Filme rendern.
 
-| Ort | gebaut in | benutzt von |
+**Geteilte Orte.** Wer einen Ort besitzt, baut ihn ZUERST fertig und legt ihn mit diesem Namen in sein Teilelager, Kopfkommentar mit Parametern dazu. Wer ihn nur benutzt, baut inzwischen seine übrigen Bilder und schaut dann nach. Fremde Teilelager nie ändern.
+| Datei | Funktionen | benutzt von |
 |---|---|---|
-| Hafen, Ruderboot, Welle, Sandtürme, Planet | `lib/sH_parts.mjs` | s1, s2c, sS |
-| Straße (Bäckerei, Lieferwagen, Apotheke mit Büro darüber), Bäckerei innen mit Theke und Stuhl, Torte aus Sprechblasen | `lib/s1_parts.mjs` | s2a, s2c, s3a, sS |
-| Büro über der Apotheke, Rechnungsbuch, Hängebrücke | `lib/s2a_parts.mjs` | s2c, s3a, s3b, sS |
+| `lib/sH_parts.mjs` | `harbour(ctx, t, { sun, day, cam, boat })` ganzes Hafenbild, `sun` 0 bis 1 = wie weit die Sonne aufgegangen ist, `day` 0 Nacht bis 1 goldener Morgen · `rowboat(ctx, x, y, s, { t, row, view })` du im Boot · `planet(ctx, x, y, r, { t, light })` `light` .2 = nur das eine Fünftel, 1 = ganz hell · `beach(ctx, t, { towers: (i) => 0…1, wave, wash })` die zwölf Sandtürme und die cyan Welle · `note(ctx, x, y, w, { age, gold })` die Notiz „IDEA: …“ | s1, s2c, sS |
+| `lib/s1_parts.mjs` | `street(ctx, t, { cam, mood, lit })` deine Straße: Bäckerei, Gasse mit Lieferwagen, Apotheke mit Büro im ersten Stock, Baum, Laterne. `mood` 'evening', 'night', 'rain', 'winter', 'dawn', 'day' · `bakery(ctx, t, { mood, cam })` innen mit Theke und dem einen Stuhl · `chair(ctx, x, y, s)` · `bubbleCake(ctx, x, y, s, { grow, flags, lit })` Torte aus Sprechblasen | s2a, s2c, s3a, s3b, sS |
+| `lib/s2a_parts.mjs` | `office(ctx, t, { mood, cam, lamp })` das kleine Büro über der Apotheke · `ledger(ctx, x, y, w, { ticks, tint })` Rechnungsbuch · `ropeBridge(ctx, t, { planks: (i) => 0…1, cam })` | s2c, s3a, s3b, sS |
 
 ## Prüfen (Pflicht, in dieser Reihenfolge)
 1. `node render.mjs --sheet /tmp/claude-0/b/<name>/a.jpg --from 1.01 --to 1.09 --every .5` und **den Bogen selbst ansehen**, dazu jeden Übergang alle 0,1 s (`--at`). Einzelne Bilder groß: `--snap 1.04+1.2 --out /tmp/claude-0/b/<name>`.
