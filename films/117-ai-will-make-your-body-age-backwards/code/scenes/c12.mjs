@@ -88,7 +88,7 @@ function bikeKid(ctx, t, x, y, s, k, a) {
 
 export default async function c12(Tm, R) {
   const r = (id) => R[id];
-  const G = (ph, after, fb) => { try { return Tm.G(ph, 0, after); } catch { return fb; } };
+  const G = (ph, after, fb) => { try { const v = Tm.G(ph, 0, after); if (v - after < 9) return v; } catch {} if (process.env.GDBG) console.error('G miss', ph, after, fb); return fb; };   // a phrase found far after its row = a miss: use the fallback
   const MR4 = Tm.MR(4);
 
   // ================================================================ A · THE MAP (5.01–5.04)

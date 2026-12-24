@@ -1,79 +1,289 @@
-// Film 117 · c15 · Builder B3 · CH 6 TRUST + CLOSE start: Kaeberlein, the nine readings 43…61 → C14, rumor, a clock can be fooled; S.01–S.06 the verdict, the ruler becomes a compass (wow S.04)
-// rows 6.01–S.06 · 32 rows · ~13:40.8–15:45.7 (times of audio/timing.json 23.12., placeholder clips C7 C3 C14 still estimated: anchor on row ids / s.w(phrase) only)
-// STATUS: STUB – every row shows a storyboard card (K.stubShot). Replace with real shots (docs/MOTION.md, docs/shots.md); keep this header
-// up to date (shots, carriers, wow). Load the four motion skills first (README).
-// IN : MR5 hard cut (reading point on the point of 5.51)
-// OUT: C14 portal in (6.13 an envelope), back into 6.14 (ONE BODY); continuous into c16 (S.07 dawn: your hands)
-// Rows (id · type · mark · what the picture shows, from docs/shots.md):
-//   6.01  E N      The readings have to be trustworthy.
-//         > HARTER SCHNITT (Werbepause 5): ein einzelner Messpunkt auf einem Lineal, die Nacht kehrt zurück (Kapitel-Welt S): TRUSTWORTHY?
-//   6.02  M B      Everyone in this field wants them to be, for a simple reason.
-//         > viele kleine Figuren stehen um das Lineal und hoffen
-//   6.03  E N      Proving that something slows aging the old way means waiting for people to grow old.
-//         > der alte Weg: ein Studien-Zeitstrahl über Jahrzehnte, Figuren werden älter: WAIT FOR PEOPLE TO GROW OLD
-//   6.04  E B *    A reading you could trust might turn twenty years of waiting into two.
-//         > ein vertrauenswürdiger Messwert staucht den Strahl: 20 YEARS → 2 (Wow S1)
-//   6.05  M N      That's exactly where the field's most stubborn critic comes in.
-//         > eine Figur tritt aus der Menge: THE MOST STUBBORN CRITIC
-//   6.06  M B      Matt Kaeberlein has spent his career studying aging.
-//         > Namenskarte MATT KAEBERLEIN · AGING RESEARCHER
-//   6.07  E N      He is not against the science.
-//         > SCIENCE ✓
-//   6.08  E B      He is against selling it before it works.
-//         > SELLING IT BEFORE IT WORKS ✗
-//   6.09  E N      And his verdict on the age tests you can order online is blunt.
-//         > Versandkits für Alterstests (Schachteln) stapeln sich: ORDER ONLINE
-//   6.10  E B      He calls them statistically meaningless.
-//         > sein Wortlaut als Zitat: “STATISTICALLY MEANINGLESS”
-//   6.11  M B      He didn't just say it.
-//         > die Zitatzeile bleibt, ein Stift setzt an
-//   6.12  M N      He tested it on himself.
-//         > seine Figur mit einem Probenröhrchen
-//   6.13  E B      On the same day, he sent his own sample to several test makers.
-//         > eine Probe teilt sich in mehrere Umschläge an mehrere Testfirmen: SAME DAY · SAME BODY
-//   C14   C -      [CLIP C14]
-//         > ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025; raus per Pull in die Einzelfigur von 6.14
-//   6.14  E N      One body.
-//         > eine Figur: ONE BODY
-//   6.15  E B      One day.
-//         > ein Kalenderblatt: ONE DAY
-//   6.16  E N *    A spread of almost twenty years.
-//         > neun Messwerte fallen auf ein Lineal 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, sein Alter 53½ markiert, Klammer ≈ 20 YEARS
-//   6.17  E N      So if a company offers to tell you your biological age from a mail-in kit, treat the numbe
-//         > die Zahl aus dem Kit wird zur Sprechblase RUMOR, das Wort DIAGNOSIS bleibt leer
-//   6.18  M B      His point goes deeper than sloppy kits.
-//         > die Kits rücken zur Seite: DEEPER THAN SLOPPY KITS
-//   6.19  E N      A test like that, he says, measures something that only tracks something else that only tr
-//         > Kette TEST → tracks → SOMETHING → tracks → HEALTH, jedes Glied gestrichelt
-//   6.20  M B      And he's right about something important.
-//         > die Kette bleibt, ein Haken an seiner Karte: HE'S RIGHT
-//   6.21  E N      A clock can be fooled.
-//         > ein Finger schiebt den Marker eines Lineals: A CLOCK CAN BE FOOLED
-//   6.22  E B      You could build a drug that makes the clock read younger without making a single person he
-//         > eine Tablette lässt den Marker jung springen, der Körperumriss bleibt grau: NOT ONE PERSON HEALTHIER
-//   6.23  E N      A field that chases the reading instead of the life behind it will fool itself.
-//         > eine Menge rennt dem Marker hinterher statt dem Menschen dahinter
-//   6.24  E N      His worry isn't that reverse aging is a false dream.
-//         > FALSE DREAM wird gestrichen
-//   6.25  E B      It's that a fake number sold today could poison trust in the real one later.
-//         > eine falsche Zahl von heute zieht einen Sprung durch das Glas der echten Zahl von morgen: POISONED TRUST
-//   S.01  M N      So the verdict is this.
-//         > THE VERDICT
-//   S.02  E B      The skeptics are right about the clocks, and wrong about what that means.
-//         > zwei Spalten: RIGHT ABOUT THE CLOCKS ✓ · WRONG ABOUT WHAT IT MEANS ✗
-//   S.03  E B      The clocks were never supposed to be the proof.
-//         > NOT THE PROOF
-//   S.04  E N *    They're the compass that tells the machines where to search.
-//         > das Lineal schwingt zu einer Kompassnadel und zeigt den Maschinen, wo sie suchen: A COMPASS (Wow S2)
-//   S.05  E N      The proof is a road you can see at night, a winter you get through, a suitcase you lift.
-//         > drei Bilder nebeneinander: Straße bei Nacht klar zu sehen · ein Winter · ein Koffer oben: THE PROOF
-//   S.06  E B      Every treatment should have to clear that bar, not just move a number.
-//         > eine Schwelle PROOF, ein bloßer Zahlensprung kommt nicht darüber
+// Film 117 · c15 · Builder B3 · CH 6 · the night returns: trust, Kaeberlein, nine readings of one body, a clock can be fooled · the verdict S.01–S.06
+// rows 6.01–S.06 + C14 · ~13:37.4–15:41.2 (anchor on row ids / Tm.G(phrase) / the C14 slot only: the real C14 cut is 24.0 s, everything after it moves)
+// Shots (4) + the clip C14 (clips117, real footage: portal in, pull out, no dissolve):
+//   K1 (6.01–6.13) MR5 HARD CUT onto the one point of 5.51: it is a reading point, a ruler grows out of it and glides to the right:
+//      TRUSTWORTHY? 6.02 small figures gather under the ruler and look up (hoping). 6.03 the old way: a study bar of 20 YEARS, five people on
+//      it grow old (AGE tags roll 50 → 70): WAIT FOR PEOPLE TO GROW OLD. 6.04 WOW S1: a trusted reading drops onto the bar and it folds
+//      like an accordion 20 YEARS → 2, the people stay young. 6.05 one figure steps out of the crowd (THE MOST STUBBORN CRITIC), the camera
+//      pushes to him; 6.06 MATT KAEBERLEIN · AGING RESEARCHER; 6.07 SCIENCE ✓ · 6.08 SELLING IT BEFORE IT WORKS ✗ (ash); 6.09 mail-in kits
+//      drop into a pile: ORDER ONLINE; 6.10 his word as a quote STATISTICALLY MEANINGLESS; 6.11 a pen underlines it; 6.12 he holds up a tube;
+//      6.13 the sample splits into five envelopes to five test makers: SAME DAY · SAME BODY → PORTAL into the window of envelope 3 → C14 …
+//   C14 (clips117) Kaeberlein full frame, lower third ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025 → PULL back
+//      into the window of ONE envelope [760, 260, 400 × 225] …
+//   K2 (6.14–6.19) … the envelope, one figure in its window: ONE BODY; 6.15 a calendar sheet ONE DAY; 6.16 WOW S1b: nine readings fall out of
+//      the envelope onto a ruler 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, his age 53½ in cyan, a bracket ≈ 20 YEARS. 6.17 the kit's number
+//      becomes a speech bubble RUMOR, a DIAGNOSIS box stays empty; 6.18 the kits slide aside: DEEPER THAN SLOPPY KITS; 6.19 a dashed chain
+//      TEST → SOMETHING → HEALTH, "tracks" on each link → IRIS out of the HEALTH node …
+//   K3 (6.20–6.25) … his card with a tick: HE'S RIGHT; 6.21 a hand pushes the marker of a ruler: A CLOCK CAN BE FOOLED; 6.22 a tablet makes the
+//      marker jump young while the body outline beside it stays grey: NOT ONE PERSON HEALTHIER; 6.23 a crowd runs after the marker, away from
+//      the person; 6.24 FALSE DREAM struck; 6.25 a fake number of today hits the glass over tomorrow's real one, a crack runs: POISONED TRUST
+//      → the crack opens (fn carrier: the glass falls away in two halves) …
+//   K4 (S.01–S.06) … THE VERDICT; S.02 two columns RIGHT ABOUT THE CLOCKS ✓ · WRONG ABOUT WHAT IT MEANS ✗; S.03 the ruler: NOT THE PROOF;
+//      S.04 WOW S2: the ruler swings round and becomes a compass needle that points to the machines: A COMPASS; S.05 three proof pictures:
+//      a road at night, a winter, a suitcase up: THE PROOF; S.06 a gold bar PROOF: a number jump bounces under it, a treatment must clear it
+//      → IRIS out of the bar's light into the dawn of c16.
+// IN : MR5 hard cut at T.MR(5) on (960, 540)   OUT: iris (flare) out of the PROOF bar's light into c16 S.07
+// Wows: 6.04 (20 YEARS → 2), 6.16 (nine readings, one body), S.04 (the compass). R: none in this chunk.
 import * as K from '../lib/f117_kit.mjs';
+const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, back, caps, GOLD, AMBER, CY, ASH, DAWN, prng, halo, withCam, camPt, GOLDT } = K;
 
-const ROWS = ["6.01", "6.02", "6.03", "6.04", "6.05", "6.06", "6.07", "6.08", "6.09", "6.10", "6.11", "6.12", "6.13", "C14", "6.14", "6.15", "6.16", "6.17", "6.18", "6.19", "6.20", "6.21", "6.22", "6.23", "6.24", "6.25", "S.01", "S.02", "S.03", "S.04", "S.05", "S.06"];
+const NINE = [43, 45, 48, 56, 57, 57, 60, 61, 61];
+// an envelope (front, flap lines, a window): (x, y) top-left, w; o.u drops in · o.win 0..1 light in the window · returns the window rect
+function envelope(ctx, x, y, w, o = {}) {
+  const u = clamp(o.u ?? 1), h = w * .62, win = [x + w * .14, y + h * .3, w * .72, w * .72 * 9 / 16 * .74];
+  if (u <= 0) return win; ctx.save(); ctx.globalAlpha *= clamp(u * 2); ctx.translate(0, (1 - expoOut(u)) * 40);
+  ctx.fillStyle = rgba('#03061a', .45); ctx.fillRect(x + 10, y + 14, w, h);
+  ctx.fillStyle = K.lin(ctx, x, y, x + w, y + h, [[0, '#efe6d2'], [1, '#cdbf9e']]); ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = rgba('#8a7a5a', .55); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w / 2, y + h * .42); ctx.lineTo(x + w, y); ctx.stroke();
+  ctx.fillStyle = mixHex('#2a2f72', DAWN.low, clamp(o.win ?? 0) * .5); ctx.fillRect(...win); ctx.strokeStyle = rgba('#8a7a5a', .7); ctx.strokeRect(...win);
+  if (o.label) caps(ctx, o.label, x + w / 2, y + h - 12, 1, { size: Math.round(w * .07), col: '#5a4a35', align: 'center', spacing: .16 });
+  ctx.restore(); return win;
+}
+// a ruler (min..max) with an optional marker, drawn simply (the film's ruler look): returns X(v)
+function rule(ctx, x, y, w, o = {}) {
+  const min = o.min ?? 20, max = o.max ?? 90, X = (v) => x + (v - min) / (max - min) * w, u = clamp(o.u ?? 1); if (u <= 0) return X;
+  ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = rgba('#8fa3e0', .35); ctx.beginPath(); ctx.roundRect(x, y - 3, w * expoOut(u), 6, 3); ctx.fill();
+  for (let v = min; v <= max; v += 10) { const xx = X(v); if (xx > x + w * expoOut(u)) break; ctx.fillStyle = rgba(P.cream, .45); ctx.fillRect(xx - 1, y - 12, 2, 24); if (o.nums !== false) caps(ctx, String(v), xx, y + 40, .7, { size: 16, col: '#c4cff6', align: 'center', spacing: .1 }); }
+  ctx.restore(); return X;
+}
+const dot = (ctx, x, y, r, col, a = 1) => { if (a <= 0) return; ctx.fillStyle = rgba(col, a); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
+
 export default async function c15(Tm, R) {
-  // 6.01: the mid-roll hard cut lands on the studio time: pre = R[id] − T.MR(5)
-  const MRS = { '2.01': 1, '3.01': 2, '4.01': 3, '5.01': 4, '6.01': 5 };
-  return ROWS.map((id) => K.stubShot(id, 'c15', { dawn: 0, pre: MRS[id] ? (R2, T) => R2[id] - T.MR(MRS[id]) : 0 }));
+  const r = (id) => R[id];
+  const G = (ph, after, fb) => { try { const v = Tm.G(ph, 0, after); if (v - after < 9) return v; } catch {} if (process.env.GDBG) console.error('G miss', ph, after, fb); return fb; };   // a phrase found far after its row = a miss: use the fallback
+  const MR5 = Tm.MR(5), CL = Tm.clip('C14') || { start: r('6.13') + 4.3, end: r('6.13') + 19.3 };
+
+  // ================================================================ K1 · TRUST · THE OLD WAY · THE CRITIC · THE ENVELOPES (6.01–6.13)
+  const t02 = r('6.02'), t03 = r('6.03'), t04 = r('6.04'), t05 = r('6.05'), t06 = r('6.06'), t07 = r('6.07'), t08 = r('6.08'), t09 = r('6.09'), t10 = r('6.10'), t11 = r('6.11'), t12 = r('6.12'), t13 = r('6.13');
+  const tTrust = G('trustworthy', r('6.01'), r('6.01') + 1.2), tField = G('everyone', t02, t02), tOld = G('old way', t03, t03 + 1.9), tGrow = G('grow old', t03, t03 + 3.9);
+  const tTwenty = G('twenty years', t04, t04 + 1.7), tTwo = G('into two', t04, t04 + 3.1), tCritic = G('stubborn critic', t05, t05 + 1.7), tName = G('kaeberlein', t06, t06 + .2);
+  const tSci = G('science', t07, t07 + .8), tSell = G('selling', t08, t08 + .6), tOnline = G('order online', t09, t09 + 1.8), tStat = G('statistically', t10, t10 + .7);
+  const tSay = G('say it', t11, t11 + .5), tTube = G('tested it', t12, t12 + .1), tSame = G('same day', t13, t13 + .2), tSent = G('sent', t13, t13 + 1), tMakers = G('test makers', t13, t13 + 2.6);
+  const RX = (t) => 560 + 300 * sineIO(span(t, MR5 + .1, MR5 + 1.4)), RY = 540, RV = 48;   // the ruler's left end (so that 48 sits on the 5.51 point at first)
+  const CRIT = [1330, 830, 230];   // the critic in the crowd (feet x, y, h)
+  const crowdP = (() => { const rr = prng(601), out = []; for (let i = 0; i < 15; i++) { const x = 860 + i * 66 + rr() * 20, row = i % 2; out.push([x, 830 + row * 26, 150 + rr() * 30 + row * 8, rr()]); } return out; })();
+  const camK1 = (t) => { const k = sineIO(span(t, tCritic - .4, tName + .2)); return { z: lerp(1, 1.35, k), cx: lerp(960, CRIT[0] + 60, k), cy: lerp(540, 600, k), sx: lerp(960, 1280, k), sy: 540 }; };
+  const ENV = [0, 1, 2, 3, 4].map((i) => [880 + i * 190, 300 + (i % 2) * 70, 170]);   // the five envelopes (screen, after the camera push: drawn in screen space)
+  const envWin = () => { const [x, y, w] = ENV[2], h = w * .62; return [x + w * .14, y + h * .3, w * .72, w * .72 * 9 / 16 * .74]; };
+  const K1 = { id: '6.01', pre: (R2, T) => R2['6.01'] - T.MR(5),
+    out: { k: 'portal', lead: .55, dur: 1.25, ease: sineIO, fadeTo: .3, radius: 6, win: () => envWin() },
+    draw(ctx, t, s) {
+      const c = camK1(t), rx = RX(t), old = span(t, tOld - .6, tOld + .2) * (1 - span(t, tCritic - .6, tCritic)), fold = back(span(t, tTwenty - .1, tTwo + .2)), crowdA = span(t, tField - .6, tField + 1) * (1 - span(t, tTube - .8, tTube));
+      K.night(ctx, t, { dawn: .15, glow: [1200, 520, 1000, .32], stars: 70, seed: 601 });
+      withCam(ctx, c, () => {
+        // the ruler with one reading point (it was the point of 5.51)
+        const ru = 1 - span(t, tOld - .8, tOld) * .75 - span(t, tCritic - .6, tCritic) * .25;
+        const X = rule(ctx, rx, RY, 1000, { u: span(t, MR5, MR5 + 1.1), a: ru });
+        halo(ctx, X(RV), RY, 110, .5 * ru, GOLD.base, GOLD.core); dot(ctx, X(RV), RY, 13 * (1 + .06 * Math.sin(t * 3)), GOLD.lit, Math.max(ru, 1 - span(t, MR5, MR5 + .6)));
+        caps(ctx, 'TRUSTWORTHY?', X(RV), RY - 54, span(t, tTrust - .2, tTrust + .3) * ru, { size: 24, col: GOLD.lit, align: 'center', spacing: .22 });
+        // 6.02 the crowd gathers under it, looking up; the critic is one of them
+        crowdP.forEach(([x, y, h, d], i) => { const k = span(crowdA, d * .5, d * .5 + .5); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= k * (1 - old); K.person(ctx, x + (1 - expoOut(k)) * 30, y, h, { view: 'back', look: .9, light: -1, back: .4, rim: '#a9b8f0' }); ctx.restore(); });
+        // 6.03 the old way: a study bar of 20 years, five people grow old on it · 6.04 WOW: it folds to 2 years
+        if (old > 0) { ctx.save(); ctx.globalAlpha *= old; const bx = 840, by = 640, bw = lerp(800, 80, fold);
+          ctx.fillStyle = rgba('#5a64b0', .55); ctx.beginPath(); ctx.roundRect(bx, by - 14, bw, 28, 14); ctx.fill();
+          for (let y = 0; y <= 20; y += 2) { const xx = bx + y / 20 * bw; ctx.fillStyle = rgba(P.cream, .5); ctx.fillRect(xx - 1, by - 22, 2, 44); }
+          const yr = Math.round(lerp(20, 2, clamp(fold))); caps(ctx, yr + ' YEARS', bx + bw + 24, by + 8, 1, { size: 24, col: fold > .5 ? GOLD.lit : P.cream, spacing: .2 });
+          caps(ctx, 'STUDY', bx, by - 40, 1, { size: 16, col: '#c4cff6', spacing: .22 });
+          const grow = sineIO(span(t, tOld, tGrow + .4)) * (1 - fold);
+          for (let i = 0; i < 5; i++) { const px = bx + 60 + i * 175, age = Math.round(lerp(50, 70, grow) + 2 * fold);   // the people stay where they are: only the bar folds, their ages come back
+            K.person(ctx, px, by + 190, 150, { view: 'side', dir: 1, light: -1, back: .4, rim: fold > .5 ? GOLD.lit : DAWN.sun, lean: .18 * grow });
+            K.ageTag(ctx, px, by + 2 - 60, age, { u: span(t, tOld + i * .1, tOld + .4 + i * .1), size: 22, old: grow > .5 && fold < .5 }); }
+          // the trusted reading drops onto the bar
+          const dr = span(t, tTwenty - .7, tTwenty - .1); if (dr > 0 && fold < 1) dot(ctx, bx + bw / 2, lerp(RY, by, sineIO(dr)), 12, GOLD.lit, 1);
+          if (fold > 0) halo(ctx, bx + bw / 2, by, 220, .6 * Math.sin(Math.PI * clamp(fold)), GOLD.base, GOLD.core);
+          caps(ctx, 'WAIT FOR PEOPLE TO GROW OLD', bx, by + 260, span(t, tGrow - .3, tGrow + .3) * (1 - span(t, tTwenty - .2, tTwenty + .2)), { size: 18, col: ASH.lit, spacing: .2 });
+          ctx.restore(); }
+        // 6.05 the critic steps out of the crowd (forward and lit)
+        const cs = span(t, tCritic - .5, tCritic + .6); if (cs > 0 || crowdA > 0) { const k = sineIO(cs), cx = CRIT[0] + 40 * k, cy = CRIT[1] + 50 * k;
+          ctx.save(); ctx.globalAlpha *= Math.max(cs, crowdA * (1 - old)); halo(ctx, cx, cy - 120, 240, .55 * k, ASH.base, '#ffffff');
+          K.person(ctx, cx, cy, CRIT[2] * lerp(.75, 1, k), { view: k > .4 ? 'side' : 'back', dir: -1, light: 1, back: .3, rim: '#eef2ff', look: .1, armR: t > tTube - .3 ? [lerp(.2, 2.3, span(t, tTube - .3, tTube + .4)), 2.6] : undefined }); ctx.restore();
+          if (t > tTube - .3) { const k2 = span(t, tTube - .3, tTube + .4) * (1 - span(t, tSent - .2, tSent + .3)); K.tube(ctx, t, cx - 70, cy - CRIT[2] * 1.12, 70, { u: k2, glow: .6 }); } }
+      });
+      // screen-space layer after the push: SCIENCE ✓ · SELLING ✗ · kits · quote · envelopes
+      const lx = 960;
+      const sc = span(t, tSci - .2, tSci + .3) * (1 - span(t, tOnline - .6, tOnline - .1)); if (sc > 0) { K.tick(ctx, lx + 20, 300, 44, sc); caps(ctx, 'THE SCIENCE', lx + 70, 312, sc, { size: 26, col: GOLD.lit, spacing: .2 });
+        const se = span(t, tSell - .2, tSell + .3); K.cross(ctx, lx + 20, 380, 44, se); caps(ctx, 'SELLING IT BEFORE IT WORKS', lx + 70, 392, se, { size: 26, col: ASH.lit, spacing: .2 }); }
+      const ko = span(t, tOnline - 1, tOnline + .6) * (1 - span(t, tSent - .5, tSent)); if (ko > 0) { ctx.save(); ctx.globalAlpha *= ko;
+        [[980, 470, -.08], [1150, 455, .05], [1060, 400, .1], [1240, 410, -.04], [1120, 350, .02]].forEach(([x, y, rot], i) => K.mailKit(ctx, x, y, 180, { u: span(t, tOnline - 1 + i * .15, tOnline - .4 + i * .15), rot, num: [38, 61, 47, 52, 44][i] }));
+        caps(ctx, 'ORDER ONLINE', 1110, 520, span(t, tOnline, tOnline + .4), { size: 22, col: GOLD.lit, align: 'center', spacing: .22 }); ctx.restore(); }
+      // 6.13 the sample splits into five envelopes to five test makers
+      const ev = span(t, tSent - .4, tMakers + .3); if (ev > 0) { ENV.forEach(([x, y, w], i) => { const k = span(t, tSent - .4 + i * .18, tSent + .3 + i * .18), [tx, ty] = [1290, 380];
+          if (k <= 0) return; const e = expoOut(k); ctx.save(); ctx.translate(lerp(tx - x - w / 2, 0, e), lerp(ty - y, 0, e)); envelope(ctx, x, y, w, { u: k, label: 'TEST MAKER ' + 'ABCDE'[i], win: i === 2 ? span(t, s.b - 1, s.b) : 0 }); ctx.restore();
+          if (k > .2 && k < 1) dot(ctx, lerp(tx, x + w / 2, e), lerp(ty, y + 40, e), 7, AMBER.lit, 1 - e); });
+        caps(ctx, 'SAME DAY · SAME BODY', 1260, 560, span(t, tMakers - .4, tMakers + .2), { size: 24, col: GOLD.lit, align: 'center', spacing: .22 }); }
+      K.say(ctx, t, { a: tTrust - .7, b: t02 + .05, big: 'The readings', big2: [['must be ', null], ['trustworthy', GOLDT]], size: 80, y: 300 });
+      K.say(ctx, t, { a: tField - .2, b: t03 + .05, big: 'Everyone', big2: 'wants them to be', size: 80, y: 300 });
+      K.say(ctx, t, { a: tOld - .4, ca: tGrow - .2, b: t04 + .05, big: 'The old way', caps: 'WAIT FOR PEOPLE TO GROW OLD', size: 84, y: 300 });
+      K.say(ctx, t, { a: tTwenty - .5, a2: tTwo - .2, b: t05 + .05, big: '20 years', big2: [['into ', null], ['two', GOLDT]], caps: 'IF A READING CAN BE TRUSTED', size: 88, y: 300 });
+      K.say(ctx, t, { a: tCritic - .5, b: tName - .4, big: 'The most', big2: 'stubborn critic', size: 80, y: 300 });
+      const nu = span(t, tName - .3, tName + .5) * (1 - span(t, tOnline - .6, tOnline)); if (nu > 0) K.nameCard(ctx, 'Matt Kaeberlein', 'AGING RESEARCHER · OPTISPAN', 120, 340, nu, { size: 72 });
+      K.say(ctx, t, { a: tStat - .3, b: t12 + .1, big: [['“Statistically', GOLDT]], big2: [['meaningless”', GOLDT]], caps: 'MATT KAEBERLEIN ON MAIL-IN AGE TESTS', size: 80, y: 300 });
+      const pen = span(t, tSay - .4, tSay + .6) * (1 - span(t, t12 + .1, t12 + .5)); if (pen > 0) { ctx.fillStyle = rgba(GOLD.lit, .9 * pen); ctx.fillRect(112, 410, 560 * sineIO(span(t, tSay - .4, tSay + .6)), 4); K.reachHand(ctx, 112 + 560 * sineIO(span(t, tSay - .4, tSay + .6)), 404, 110, -.6, { a: pen, pose: 'point' }); }
+      K.say(ctx, t, { a: tTube - .3, ca: tSame, b: s.b + .3, big: 'He tested it', big2: [['on ', null], ['himself', GOLDT]], caps: 'SAME DAY · SEVERAL TEST MAKERS', size: 80, y: 300 });
+    } };
+
+  // ================================================================ K2 · ONE BODY · NINE READINGS · RUMOR · THE CHAIN (6.14–6.19)
+  const t14 = r('6.14'), t15 = r('6.15'), t16 = r('6.16'), t17 = r('6.17'), t18 = r('6.18'), t19 = r('6.19'), t20 = r('6.20');
+  const tBody = G('one body', t14, t14 + .1), tDay = G('one day', t15, t15 + .1), tSpread = G('spread', t16, t16 + .1), tAlmost = G('almost twenty', t16, t16 + .6);
+  const tKit = G('mail-in kit', t17, t17 + 3.3), tRumor = G('rumor', t17, t17 + 5.3), tDiag = G('diagnosis', t17, t17 + 6.3), tDeep = G('deeper', t18, t18 + .8);
+  const tMeas = G('measures something', t19, t19 + 1.6), tTr1 = G('only tracks', t19, t19 + 2.6), tElse = G('something else', t19, t19 + 3.3), tTr2 = G('only tracks your', t19, t19 + 4.8), tHealth = G('health', t19, t19 + 5.3);
+  const EW = [760, 260, 400, 225];   // the window of the envelope C14 pulls back into
+  const ER = { x: EW[0] - 400 * .14 / .72, w: 400 / .72 }; ER.y = EW[1] - ER.w * .62 * .3;   // the envelope round that window
+  const RU = { x: 860, y: 760, w: 900, min: 30, max: 80 }, XR = (v) => RU.x + (v - RU.min) / (RU.max - RU.min) * RU.w;
+  const CH = [[920, 'TEST'], [1310, 'SOMETHING'], [1700, 'HEALTH']], CHY = 470;
+  const K2 = { id: '6.14', pre: 0,
+    out: { k: 'iris', lead: .35, dur: 1.25, pushA: .5, flare: [CY.lit, CY.base], c: () => [CH[2][0], CHY, 58] },
+    draw(ctx, t, s) {
+      const ea = 1 - span(t, tSpread + 1.2, tSpread + 2.2) * .0, nine = span(t, tSpread - .6, tAlmost + .6), off = sineIO(span(t, tDeep - .4, tDeep + .6));
+      K.night(ctx, t, { dawn: .15, glow: [1260, 480, 1000, .3], stars: 70, seed: 614 });
+      // the envelope with one figure in its window (C14 pulled back into it), it rises as the readings fall
+      const er = sineIO(span(t, tSpread - .6, tSpread + .6)), dy = -150 * er, es = lerp(1, .7, er);
+      ctx.save(); ctx.globalAlpha *= 1 - .6 * off - .4 * span(t, tMeas - .8, tMeas); ctx.translate(EW[0] + EW[2] / 2, EW[1] + EW[3] / 2 + dy); ctx.scale(es, es); ctx.translate(-(EW[0] + EW[2] / 2), -(EW[1] + EW[3] / 2));
+      envelope(ctx, ER.x, ER.y, ER.w, { u: 1, win: .6, label: 'TEST MAKER C' });
+      ctx.save(); ctx.beginPath(); ctx.rect(...EW); ctx.clip(); K.night(ctx, t, { dawn: .2, glow: [EW[0] + 200, EW[1] + 120, 260, .4], stars: 0, seed: 615 });
+      K.person(ctx, EW[0] + 200, EW[1] + 236, 230, { view: 'side', dir: -1, light: 1, back: .3, rim: '#eef2ff' }); ctx.restore();
+      ctx.restore();
+      caps(ctx, 'ONE BODY', EW[0] + EW[2] / 2, EW[1] - 70 + dy * .5, span(t, tBody - .2, tBody + .3) * (1 - er), { size: 26, col: GOLD.lit, align: 'center', spacing: .24 });
+      const cu = span(t, tDay - .4, tDay + .1) * (1 - span(t, tSpread + 1, tSpread + 1.6)); if (cu > 0) K.calSheet(ctx, 1430, 380, 170, { u: cu, word: 'ONE DAY', head: 'SAME', rot: .05 });
+      // 6.16 WOW: nine readings fall onto the ruler · his age 53½ in cyan · the bracket ≈ 20 YEARS
+      if (nine > 0) { ctx.save(); ctx.globalAlpha *= 1 - .75 * off;
+        rule(ctx, RU.x, RU.y, RU.w, { min: RU.min, max: RU.max, u: span(t, tSpread - .6, tSpread) });
+        const ra = span(t, tSpread - .3, tSpread + .2); if (ra > 0) { ctx.fillStyle = rgba(CY.lit, .9 * ra); ctx.fillRect(XR(53.5) - 2, RU.y - 90, 4, 120); caps(ctx, 'HIS AGE 53½', XR(53.5), RU.y - 104, ra, { size: 18, col: CY.lit, align: 'center', spacing: .18 }); }
+        NINE.forEach((v, i) => { const k = span(t, tSpread - .2 + i * .17, tSpread + .35 + i * .17); if (k <= 0) return; const e = quartIO(k), x = lerp(EW[0] + EW[2] / 2, XR(v), e), y = lerp(EW[1] + 100 + dy, RU.y - (i % 3) * 0, e) - Math.sin(Math.PI * e) * 120;
+          dot(ctx, x, y, 11, v < 53.5 ? GOLD.lit : ASH.lit, 1); if (k > .9) K.ageTag(ctx, x, RU.y - 26 - [0, 1, 2, 0, 1, 2, 0, 1, 2][i] * 0 - (NINE.slice(0, i).filter((q) => q === v).length) * 40, v, { u: span(k, .9, 1), size: 20, old: v > 53.5 }); });
+        const bk = span(t, tAlmost - .2, tAlmost + .5); if (bk > 0) { const x0 = XR(43), x1 = lerp(XR(43), XR(61), expoOut(bk)), yb = RU.y + 76; ctx.strokeStyle = GOLD.lit; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, yb - 14); ctx.lineTo(x0, yb); ctx.lineTo(x1, yb); ctx.lineTo(x1, yb - 14); ctx.stroke();
+          caps(ctx, '18 YEARS · ALMOST TWENTY', (XR(43) + XR(61)) / 2, yb + 38, span(bk, .5, 1), { size: 22, col: GOLD.lit, align: 'center', spacing: .2 }); }
+        ctx.restore(); }
+      // 6.17 the kit's number becomes a speech bubble RUMOR; a DIAGNOSIS box stays empty · 6.18 the kits slide aside
+      const kk = span(t, tKit - .6, tKit) * (1 - off); if (kk > 0) { const kx = 1500 + 300 * off, ky = 330;
+        K.mailKit(ctx, kx, ky + 120, 200, { u: kk, rot: -.04, num: 38 });
+        const rb = span(t, tRumor - .3, tRumor + .3); if (rb > 0) { ctx.save(); ctx.globalAlpha *= rb; ctx.fillStyle = rgba('#e6ecff', .92); ctx.beginPath(); ctx.ellipse(kx - 10, ky - 70, 110 * back(rb), 50 * back(rb), 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(kx - 30, ky - 26); ctx.lineTo(kx - 10, ky + 6); ctx.lineTo(kx + 10, ky - 26); ctx.fill();
+          caps(ctx, 'RUMOR', kx - 10, ky - 62, 1, { size: 24, col: '#2a3474', align: 'center', spacing: .24 }); ctx.restore(); }
+        const dg = span(t, tDiag - .3, tDiag + .3); if (dg > 0) { ctx.save(); ctx.globalAlpha *= dg; ctx.setLineDash([8, 8]); ctx.strokeStyle = rgba(P.cream, .6); ctx.lineWidth = 2; ctx.strokeRect(kx - 130, ky + 160, 260, 70); ctx.restore(); caps(ctx, 'DIAGNOSIS', kx, ky + 150, dg, { size: 16, col: '#c4cff6', align: 'center', spacing: .24 }); } }
+      caps(ctx, 'DEEPER THAN SLOPPY KITS', 1310, 660, off * (1 - span(t, tMeas - .3, tMeas + .2)), { size: 22, col: GOLD.lit, align: 'center', spacing: .22 });
+      // 6.19 the chain: TEST → tracks → SOMETHING → tracks → HEALTH (every link dashed)
+      const cu2 = span(t, tMeas - .6, tMeas + .2); if (cu2 > 0) { CH.forEach(([x, lab], i) => { const k = span(t, [tMeas - .5, tElse - .4, tHealth - .4][i], [tMeas, tElse, tHealth][i] + .1); if (k <= 0) return;
+          ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = rgba('#0a0f34', .7); ctx.beginPath(); ctx.arc(x, CHY, 58, 0, 7); ctx.fill(); ctx.strokeStyle = i === 2 ? CY.lit : rgba(P.cream, .7); ctx.lineWidth = 3; ctx.stroke();
+          caps(ctx, lab, x, CHY + 100, 1, { size: 20, col: i === 2 ? CY.lit : P.cream, align: 'center', spacing: .2 }); ctx.restore();
+          if (i < 2) { const lk = span(t, [tTr1, tTr2][i] - .3, [tTr1, tTr2][i] + .4); if (lk > 0) { ctx.save(); ctx.setLineDash([10, 9]); ctx.strokeStyle = rgba(GOLD.lit, .85); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 64, CHY); ctx.lineTo(x + 64 + (CH[i + 1][0] - x - 128) * expoOut(lk), CHY); ctx.stroke(); ctx.restore();
+            caps(ctx, 'TRACKS', (x + CH[i + 1][0]) / 2, CHY - 22, lk, { size: 16, col: GOLD.lit, align: 'center', spacing: .22 }); } } });
+        K.organIcon(ctx, 'heart', CH[2][0], CHY, 56, { a: span(t, tHealth - .2, tHealth + .3), col: CY.lit }); }
+      K.say(ctx, t, { a: tBody - .2, b: t15 + .05, big: [['One ', null], ['body', GOLDT]], size: 92, y: 300 });
+      K.say(ctx, t, { a: tDay - .2, b: tSpread - .1, big: [['One ', null], ['day', GOLDT]], size: 92, y: 300 });
+      K.say(ctx, t, { a: tSpread - .1, b: t17 + .05, big: 'A spread of', big2: [['almost ', null], ['20 years', GOLDT]], size: 84, y: 300 });
+      K.say(ctx, t, { a: tKit - .5, ca: tDiag, b: t18 + .05, big: [['A ', null], ['rumor', GOLDT]], caps: 'NOT A DIAGNOSIS', size: 92, y: 300 });
+      K.say(ctx, t, { a: tDeep - .3, b: t19 + .3, big: 'Deeper than', big2: 'sloppy kits', size: 80, y: 300 });
+      K.say(ctx, t, { a: tMeas - .2, ca: tTr2, b: s.b + .3, big: 'Something', big2: [['that only ', null], ['tracks', GOLDT]], caps: 'SOMETHING THAT TRACKS YOUR HEALTH', size: 76, y: 300 });
+    } };
+
+  // ================================================================ K3 · HE'S RIGHT · A CLOCK CAN BE FOOLED · POISONED TRUST (6.20–6.25)
+  const t21 = r('6.21'), t22 = r('6.22'), t23 = r('6.23'), t24 = r('6.24'), t25 = r('6.25'), tS1 = r('S.01');
+  const tRight = G("he's right", t20, t20 + .1), tFool = G('fooled', t21, t21 + 1.1), tDrug = G('drug', t22, t22 + .5), tYoung = G('read younger', t22, t22 + 1.8), tHealth2 = G('healthier', t22, t22 + 4);
+  const tChase = G('chases', t23, t23 + .5), tLife = G('life behind', t23, t23 + 2), tDream = G('false dream', t24, t24 + 1.8), tFake = G('fake number', t24 + 2, t25 + .3), tPois = G('poison', t25, t25 + 2.1), tReal = G('real one', t25, t25 + 3.1);
+  const R3 = { x: 860, y: 640, w: 900 }, X3 = (v) => R3.x + (v - 20) / 70 * R3.w, BODY3 = [1640, 800, 290];
+  const mk3 = (t) => { const push = sineIO(span(t, tFool - .7, tFool + .3)) * 6, jump = back(span(t, tYoung - .3, tYoung + .4)) * 22; return 61 - push - jump - 8 * sineIO(span(t, tChase, tLife + 1)); };
+  const crackFn = (ctx, u, dA, dB) => {   // the cracked glass falls away in two halves (along the crack) and the verdict lies behind it
+    const e = quartIO(clamp(u)); dB(ctx);
+    for (const sd of [-1, 1]) { ctx.save(); ctx.beginPath(); if (sd < 0) { ctx.moveTo(0, 0); ctx.lineTo(1300, 0); ctx.lineTo(1180, 540); ctx.lineTo(1260, 1080); ctx.lineTo(0, 1080); } else { ctx.moveTo(1300, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(1260, 1080); ctx.lineTo(1180, 540); } ctx.closePath(); ctx.clip();
+      ctx.translate(sd * 900 * e, 260 * e * e); ctx.translate(960, 540); ctx.rotate(sd * .12 * e); ctx.translate(-960, -540); ctx.globalAlpha *= 1 - span(e, .6, 1); dA(ctx); ctx.restore(); }
+  };
+  const K3 = { id: '6.20', pre: 0,
+    out: { k: 'fn', lead: .35, dur: 1.2, fn: crackFn },
+    draw(ctx, t, s) {
+      K.night(ctx, t, { dawn: .12, glow: [1260, 520, 1000, .3], stars: 70, seed: 620 });
+      const main = 1 - span(t, tDream - .6, tDream - .1);
+      // his card with a tick: HE'S RIGHT (top right)
+      const ca = span(t, s.a - .1, s.a + .5) * (1 - span(t, t21 + .3, t21 + .9)); if (ca > 0) { K.nameCard(ctx, 'Matt Kaeberlein', 'AGING RESEARCHER · OPTISPAN', 1060, 360, ca, { size: 64 }); K.tick(ctx, 1640, 340, 60, span(t, tRight - .1, tRight + .4) * ca); caps(ctx, "HE'S RIGHT", 1640, 420, span(t, tRight + .1, tRight + .5) * ca, { size: 22, col: GOLD.lit, align: 'center', spacing: .22 }); }
+      if (main > 0) { ctx.save(); ctx.globalAlpha *= main;
+        const ru = span(t, t21 - .5, t21 + .2);
+        if (ru > 0) { ctx.save(); ctx.globalAlpha *= ru; rule(ctx, R3.x, R3.y, R3.w, { min: 20, max: 90 }); const v = mk3(t), x = X3(v);
+          dot(ctx, x, R3.y, 14, v < 50 ? GOLD.lit : ASH.lit, 1); caps(ctx, 'READING ' + Math.round(v), x, R3.y - 34, 1, { size: 18, col: P.cream, align: 'center', spacing: .16 });
+          // 6.21 a hand pushes the marker
+          const hp = span(t, tFool - 1, tFool - .6) * (1 - span(t, t22 - .3, t22)); if (hp > 0) K.reachHand(ctx, x + 18, R3.y - 4, 140, -Math.PI / 2, { a: hp, pose: 'point' });
+          caps(ctx, 'A CLOCK CAN BE FOOLED', X3(55), R3.y + 90, span(t, tFool - .2, tFool + .3) * (1 - span(t, t22 - .2, t22 + .2)), { size: 22, col: GOLD.lit, align: 'center', spacing: .22 });
+          // 6.22 a tablet makes it jump young; the body beside it stays grey
+          const tb = span(t, tDrug - .4, tYoung - .2); if (tb > 0 && tb < 1) K.tablet(ctx, t, lerp(1700, x, sineIO(tb)), lerp(420, R3.y, sineIO(tb)), 26, { u: clamp(tb * 3) });
+          const bo = span(t, tDrug - .2, tDrug + .5) * (1 - span(t, t24 - .4, t24)); if (bo > 0) { ctx.save(); ctx.globalAlpha *= bo; K.bodyMap(ctx, t, BODY3[0], BODY3[1] - 0, BODY3[2], { u: 1, col: rgba(ASH.lit, .7), fill: '#3a3c58' }); ctx.restore();
+            caps(ctx, 'NOT ONE PERSON HEALTHIER', BODY3[0], BODY3[1] - BODY3[2] * 1.05, span(t, tHealth2 - .3, tHealth2 + .3) * (1 - span(t, tChase, tChase + .4)), { size: 18, col: ASH.lit, align: 'center', spacing: .2 }); }
+          // 6.23 a crowd runs after the marker, away from the person
+          const cr = span(t, tChase - .5, tChase + .2); if (cr > 0) for (let i = 0; i < 7; i++) { const k = span(t, tChase - .3 + i * .08, tLife + 1.2 + i * .08), px = lerp(1500 - i * 30, x + 60 + i * 52, sineIO(k));
+            K.person(ctx, px, R3.y + 170, 150, { view: 'side', dir: -1, walk: k < 1 ? px / 22 : undefined, light: 1, back: .4, rim: '#a9b8f0', lean: .1 }); }
+          ctx.restore(); }
+        ctx.restore(); }
+      // 6.24 FALSE DREAM struck · 6.25 a fake number hits the glass over tomorrow's real one: a crack, POISONED TRUST
+      const fd = span(t, tDream - .4, tDream + .1) * (1 - span(t, tFake - .5, tFake)); if (fd > 0) { K.big(ctx, 'FALSE DREAM', 1310, 560, 110, fd, { align: 'center', glow: false, col: P.cream }); K.strike(ctx, 990, 530, 640, span(t, tDream + .1, tDream + .5) * fd, { col: GOLD.lit, lw: 9, tilt: -.03 }); }
+      const gl = span(t, tFake - .6, tFake); if (gl > 0) { ctx.save(); ctx.globalAlpha *= gl;
+        ctx.fillStyle = rgba('#a9c2ff', .1); ctx.fillRect(980, 220, 640, 480); ctx.strokeStyle = rgba('#cfe0ff', .5); ctx.lineWidth = 3; ctx.strokeRect(980, 220, 640, 480);
+        caps(ctx, 'TOMORROW', 1300, 290, 1, { size: 18, col: '#c4cff6', align: 'center', spacing: .24 }); K.big(ctx, 'the real number', 1300, 470, 64, 1, { align: 'center', glow: false, col: GOLDT });
+        const hit = span(t, tPois - .4, tPois), [fx, fy] = [lerp(560, 1200, quartIO(hit)), lerp(760, 540, quartIO(hit))];
+        if (hit < 1) { K.big(ctx, '29', fx, fy, 90, 1, { align: 'center', glow: false, col: ASH.lit }); caps(ctx, 'TODAY · SOLD', fx, fy + 40, 1, { size: 16, col: ASH.lit, align: 'center', spacing: .2 }); }
+        const ck = span(t, tPois, tPois + .7); if (ck > 0) { ctx.strokeStyle = rgba('#eef2ff', .9); ctx.lineWidth = 3; const pts = [[1200, 540], [1280, 380], [1300, 220]], pts2 = [[1200, 540], [1180, 640], [1260, 700]], br = [[1200, 540], [1050, 500], [980, 520]];
+          for (const ln of [pts, pts2, br]) { ctx.beginPath(); ctx.moveTo(...ln[0]); const n = ck * (ln.length - 1); for (let i = 1; i < ln.length; i++) { const f = clamp(n - (i - 1)); if (f <= 0) break; ctx.lineTo(lerp(ln[i - 1][0], ln[i][0], f), lerp(ln[i - 1][1], ln[i][1], f)); } ctx.stroke(); } }
+        caps(ctx, 'POISONED TRUST', 1300, 760, span(t, tReal - .3, tReal + .3), { size: 24, col: GOLD.lit, align: 'center', spacing: .24 });
+        ctx.restore(); }
+      K.say(ctx, t, { a: tRight - .3, b: t21 + .05, big: "He's right", big2: 'about something', size: 84, y: 300 });
+      K.say(ctx, t, { a: tFool - .8, b: t22 + .05, big: 'A clock', big2: [['can be ', null], ['fooled', GOLDT]], size: 84, y: 300 });
+      K.say(ctx, t, { a: tDrug - .3, ca: tHealth2, b: t23 + .05, big: 'Younger reading', caps: 'NOT ONE PERSON HEALTHIER', size: 76, y: 300 });
+      K.say(ctx, t, { a: tChase - .3, ca: tLife, b: t24 + .05, big: 'Chasing', big2: [['the ', null], ['reading', GOLDT]], caps: 'INSTEAD OF THE LIFE BEHIND IT', size: 80, y: 300 });
+      K.say(ctx, t, { a: tDream - .3, b: t25 + .05, big: 'Not a', big2: 'false dream', size: 84, y: 300 });
+      K.say(ctx, t, { a: tFake - .3, ca: tPois, b: s.b + .2, big: 'A fake number', big2: [['today', GOLDT]], caps: 'COULD POISON TRUST IN THE REAL ONE', size: 80, y: 300 });
+    } };
+
+  // ================================================================ K4 · THE VERDICT · THE COMPASS · THE PROOF (S.01–S.06)
+  const tS2 = r('S.02'), tS3 = r('S.03'), tS4 = r('S.04'), tS5 = r('S.05'), tS6 = r('S.06'), tS7 = r('S.07');
+  const tVerd = G('verdict', tS1, tS1 + .6), tRightC = G('right about the clocks', tS2, tS2 + .6), tWrong = G('wrong about', tS2, tS2 + 2.5), tNever = G('never supposed', tS3, tS3 + .6), tProof = G('the proof', tS3, tS3 + 1.5);
+  const tComp = G('compass', tS4, tS4 + .2), tSearch = G('where to search', tS4, tS4 + 1.8), tRoad = G('road', tS5, tS5 + .8), tWint = G('winter', tS5, tS5 + 2.5), tCase = G('suitcase', tS5, tS5 + 3.9);
+  const tBar = G('clear that bar', tS6, tS6 + 1.2), tMove = G('move a number', tS6, tS6 + 2.8);
+  const CMP = [1300, 520], BAR = { x: 980, y: 430, w: 700 };
+  const K4 = { id: 'S.01', pre: 0,
+    out: { k: 'iris', lead: .4, dur: 1.4, pushA: .4, flare: [DAWN.sun, GOLD.base], c: () => [BAR.x + BAR.w + 30, BAR.y, 40] },
+    draw(ctx, t, s) {
+      K.night(ctx, t, { dawn: lerp(.12, .45, span(t, tS5, tS7)), glow: [1300, 520, 1000, .32], stars: 60, seed: 701 });
+      // S.02 two columns
+      const cols = span(t, tRightC - .3, tRightC + .3) * (1 - span(t, tNever - .5, tNever)); if (cols > 0) { ctx.save(); ctx.globalAlpha *= cols;
+        ctx.fillStyle = rgba(P.cream, .3); ctx.fillRect(1300, 250, 3, 420);
+        K.tick(ctx, 1100, 320, 70, span(t, tRightC, tRightC + .4)); caps(ctx, 'RIGHT ABOUT', 1100, 430, 1, { size: 24, col: GOLD.lit, align: 'center', spacing: .2 }); caps(ctx, 'THE CLOCKS', 1100, 466, 1, { size: 24, col: GOLD.lit, align: 'center', spacing: .2 });
+        const wk = span(t, tWrong - .2, tWrong + .4); K.cross(ctx, 1510, 320, 70, wk); caps(ctx, 'WRONG ABOUT', 1510, 430, wk, { size: 24, col: ASH.lit, align: 'center', spacing: .2 }); caps(ctx, 'WHAT IT MEANS', 1510, 466, wk, { size: 24, col: ASH.lit, align: 'center', spacing: .2 });
+        ctx.restore(); }
+      // S.03 the ruler: NOT THE PROOF · S.04 WOW: it swings round and becomes a compass needle pointing to the machines
+      const ra = span(t, tNever - .5, tNever + .1) * (1 - span(t, tRoad - .6, tRoad - .1)); if (ra > 0) { ctx.save(); ctx.globalAlpha *= ra;
+        const sw = back(span(t, tComp - .5, tComp + .6)), ring = expoOut(span(t, tComp - .2, tComp + .6)), aim = -2.45 + .05 * Math.sin(t * 2.2) * ring, ang = lerp(0, aim, sw), len = lerp(900, 520, sw);
+        if (ring > 0) { ctx.strokeStyle = rgba(GOLD.lit, .6 * ring); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(CMP[0], CMP[1], 300 * ring, 0, 7); ctx.stroke(); for (let i = 0; i < 16; i++) { const q = i / 16 * Math.PI * 2; ctx.fillStyle = rgba(P.cream, .5 * ring); ctx.fillRect(CMP[0] + Math.cos(q) * 284 - 2, CMP[1] + Math.sin(q) * 284 - 2, 4, 4); } }
+        ctx.save(); ctx.translate(CMP[0], CMP[1]); ctx.rotate(ang);
+        // the ruler body → the needle (tapers with sw)
+        ctx.fillStyle = mixHex('#8fa3e0', GOLD.lit, sw); ctx.beginPath(); ctx.moveTo(-len / 2, -4 + (1 - sw) * 0); ctx.lineTo(len / 2, -4 * (1 - sw)); ctx.lineTo(len / 2 + 30 * sw, 0); ctx.lineTo(len / 2, 4 * (1 - sw) + 0); ctx.lineTo(-len / 2, 4); ctx.lineTo(-len / 2 - 0, 0); ctx.closePath(); ctx.fill();
+        if (sw > .02) { ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.moveTo(len / 2 + 40, 0); ctx.lineTo(0, -20 * sw); ctx.lineTo(-len / 2, 0); ctx.lineTo(0, 20 * sw); ctx.closePath(); ctx.fill(); }
+        for (let v = 0; v <= 7; v++) { const xx = -len / 2 + v / 7 * len; ctx.fillStyle = rgba(P.cream, .5 * (1 - sw)); ctx.fillRect(xx - 1, -12, 2, 24); }
+        ctx.restore(); dot(ctx, CMP[0], CMP[1], 12, GOLD.core, 1);
+        K.stamp(ctx, 'NOT THE PROOF', CMP[0], CMP[1] + 110, span(t, tProof - .2, tProof + .3) * (1 - span(t, tComp - .6, tComp - .2)), { size: 30, rot: -.05, col: GOLD.lit });
+        // the machines where it points (upper left of the ring)
+        const ma = span(t, tSearch - .7, tSearch); if (ma > 0) [[CMP[0] + Math.cos(aim) * 420, CMP[1] + Math.sin(aim) * 420, 54], [CMP[0] + Math.cos(aim + .3) * 440, CMP[1] + Math.sin(aim + .3) * 440, 38]].forEach(([x, y, rr], k) => K.ai(ctx, x, y, rr, t + k, { a: ma, think: .5 }));
+        caps(ctx, 'A COMPASS', CMP[0], CMP[1] + 360, span(t, tComp, tComp + .5), { size: 26, col: GOLD.lit, align: 'center', spacing: .24 });
+        ctx.restore(); }
+      // S.05 three proof pictures
+      const pa = span(t, tRoad - .6, tRoad) * (1 - span(t, tBar - .9, tBar - .3)); if (pa > 0) { ctx.save(); ctx.globalAlpha *= pa;
+        const cards = [[860, tRoad, 'A ROAD AT NIGHT'], [1180, tWint, 'A WINTER'], [1500, tCase, 'A SUITCASE, UP']];
+        cards.forEach(([x, tw, lab], i) => { const k = span(t, tw - .4, tw + .2); if (k <= 0) return; const y = 300 + (1 - expoOut(k)) * 40, w = 280, h = 200;
+          ctx.save(); ctx.globalAlpha *= clamp(k * 2); ctx.fillStyle = rgba('#03061a', .5); ctx.fillRect(x + 10, y + 12, w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+          if (i === 0) { ctx.fillStyle = '#0c1036'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#1d2260'; ctx.beginPath(); ctx.moveTo(x + w * .44, y + h * .45); ctx.lineTo(x + w * .56, y + h * .45); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill(); ctx.fillStyle = rgba(GOLD.lit, .8); for (let d = 0; d < 5; d++) { const f = (d + (t * .8) % 1) / 5; ctx.fillRect(x + w / 2 - 2 - f * 6, y + h * .45 + f * f * h * .55, 4 + f * 10, 3 + f * 8); } halo(ctx, x + w / 2, y + h * .45, 60, .5, AMBER.base, AMBER.core); }
+          else if (i === 1) { ctx.fillStyle = '#1d2260'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#cfd6f2'; ctx.fillRect(x, y + h * .72, w, h * .28); ctx.fillStyle = '#25296c'; ctx.fillRect(x + w * .3, y + h * .3, w * .4, h * .42); ctx.fillStyle = AMBER.lit; ctx.fillRect(x + w * .44, y + h * .48, w * .12, h * .24); K.snow(ctx, t, [x, y, w, h], 30, { seed: 77 }); }
+          else { ctx.fillStyle = '#262b70'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#30357a'; ctx.fillRect(x, y + h * .12, w, h * .34); ctx.fillStyle = '#0d113e'; ctx.fillRect(x + w * .3, y + h * .16, w * .4, h * .3); K.suitcase(ctx, x + w / 2, y + h * .33, 70, { fill: ['#e2cfa6', '#9a7f58'] }); K.du(ctx, x + w * .5, y + h * 1.05, 120, { view: 'side', dir: 1, hood: false, armR: [2.7, 3.0], armL: [2.6, 2.95], light: 1, back: .5 }); }
+          ctx.restore(); ctx.strokeStyle = rgba(GOLD.lit, .7); ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h); caps(ctx, lab, x + w / 2, y + h + 36, 1, { size: 18, col: GOLD.lit, align: 'center', spacing: .2 }); ctx.restore(); });
+        caps(ctx, 'THE PROOF', 1320, 650, span(t, tCase, tCase + .4), { size: 28, col: GOLD.lit, align: 'center', spacing: .26 });
+        ctx.restore(); }
+      // S.06 the bar PROOF: a number jump bounces under it
+      const ba = span(t, tBar - .7, tBar - .1); if (ba > 0) { const bw = BAR.w * expoOut(ba);
+        halo(ctx, BAR.x + bw, BAR.y, 200, .5 * ba, GOLD.base, GOLD.core); ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.roundRect(BAR.x, BAR.y - 7, bw, 14, 7); ctx.fill();
+        caps(ctx, 'PROOF', BAR.x, BAR.y - 30, ba, { size: 24, col: GOLD.lit, spacing: .26 }); caps(ctx, 'LIVES THAT GO BETTER', BAR.x + BAR.w, BAR.y - 30, span(ba, .5, 1), { size: 16, col: '#c4cff6', align: 'right', spacing: .22 });
+        const nj = span(t, tMove - .9, tMove + .8); if (nj > 0) { const hop = Math.abs(Math.sin(nj * Math.PI * 2)) * (1 - nj * .4), x = 1240 + nj * 120, y = 760 - hop * 260;
+          K.big(ctx, '-10', x, Math.max(y, BAR.y + 70), 60, 1, { align: 'center', glow: false, col: ASH.lit }); caps(ctx, 'JUST A NUMBER', x, 820, span(nj, .1, .4), { size: 16, col: ASH.lit, align: 'center', spacing: .2 }); } }
+      K.say(ctx, t, { a: tVerd - .5, b: tS2 + .05, big: [['The ', null], ['verdict', GOLDT]], size: 96, y: 330 });
+      K.say(ctx, t, { a: tRightC - .3, ca: tWrong, b: tS3 + .05, big: 'The skeptics', caps: 'RIGHT ABOUT THE CLOCKS · WRONG ABOUT WHAT IT MEANS', capsSize: 20, size: 84, y: 300 });
+      K.say(ctx, t, { a: tNever - .3, b: tS4 + .05, big: 'Never', big2: [['the ', null], ['proof', GOLDT]], size: 88, y: 300 });
+      K.say(ctx, t, { a: tComp - .4, ca: tSearch, b: tS5 + .05, big: [['A ', null], ['compass', GOLDT]], caps: 'IT TELLS THE MACHINES WHERE TO SEARCH', size: 92, y: 300 });
+      K.say(ctx, t, { a: tRoad - .4, b: tS6 + .05, big: 'The proof', big2: [['is a ', null], ['life', GOLDT]], size: 84, y: 300 });
+      K.say(ctx, t, { a: tBar - .6, ca: tMove, b: s.b + .3, big: 'Clear that bar', caps: 'NOT JUST MOVE A NUMBER', size: 80, y: 300 });
+    } };
+
+  return [K1, K2, K3, K4];
 }

@@ -46,7 +46,7 @@ function eyeIcon(ctx, x, y, s, a, col) { if (a <= 0) return; ctx.save(); ctx.glo
 
 export default async function c13(Tm, R) {
   const r = (id) => R[id];
-  const G = (ph, after, fb) => { try { return Tm.G(ph, 0, after); } catch { return fb; } };
+  const G = (ph, after, fb) => { try { const v = Tm.G(ph, 0, after); if (v - after < 9) return v; } catch {} if (process.env.GDBG) console.error('G miss', ph, after, fb); return fb; };   // a phrase found far after its row = a miss: use the fallback
 
   // ================================================================ E · MUSCLE · THE SUITCASE (5.21–5.23)
   const t21 = r('5.21'), t22 = r('5.22'), t23 = r('5.23'), t24 = r('5.24');

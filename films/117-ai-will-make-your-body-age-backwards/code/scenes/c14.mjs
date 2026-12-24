@@ -31,7 +31,7 @@ function token(ctx, x, y, s, o = {}) {
 
 export default async function c14(Tm, R) {
   const r = (id) => R[id];
-  const G = (ph, after, fb) => { try { return Tm.G(ph, 0, after); } catch { return fb; } };
+  const G = (ph, after, fb) => { try { const v = Tm.G(ph, 0, after); if (v - after < 9) return v; } catch {} if (process.env.GDBG) console.error('G miss', ph, after, fb); return fb; };   // a phrase found far after its row = a miss: use the fallback
   const MR5 = Tm.MR(5);
 
   // ================================================================ I · THE RANGE · THE PIPELINE (5.32–5.40)

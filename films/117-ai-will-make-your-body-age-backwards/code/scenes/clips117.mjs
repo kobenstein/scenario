@@ -55,7 +55,7 @@ function plate(ctx, t, c, I) {
   ctx.fillStyle = rgba(P.cream, .22); ctx.fillRect(760, 812, 400, 2); ctx.fillStyle = rgba(GOLD.lit, .55); ctx.fillRect(760, 812, 400 * clamp((t - t0) / dur), 2);
 }
 export function clipFull(ctx, t, Tm, id, o = {}) {   // o.scrim: strength of the dark scrim under the lower third (1; bright footage like C4's white studio needs more)
-  const c = Tm.clip(id), I = info(id); if (!c) return;
+  const c = Tm.clip(id), I = { ...info(id), ...(o.lower ? { lower: o.lower } : {}) }; if (!c) return;   // o.lower: the builder's checked lower third (overrides clips_cfg)
   const k = frameAt(Tm, id, t, c), fr = k ? cache.get(fpath(id, k)) : null;
   ctx.save(); ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
   if (fr) { const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s); }
@@ -95,6 +95,6 @@ export default async function clips117(Tm, R) {
     clipShot(Tm, R, 'C4', '3.26', { into: [800, 200, 500], scrim: 1.9 }),   // B2 c08 S26: 3.26 MICE, NOT PEOPLE: the lab window F1 (white studio footage: stronger scrim)
     clipShot(Tm, R, 'C3', '3.38', { into: [1050, 330, 400] }),    // B2 c09: C3 pulls back into the opened promise note (S38 folds it shut: NEVER NEEDED); lower third bottom LEFT, the footage's Nobel logo sits bottom RIGHT
     // C6: AUDIO_ONLY, drawn by c13 (voice plate inside shot 5.28; its voice line flattens into the time axis of 5.32, c14: a matched cut)
-    clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400] }),    // B3 c15: 6.14 one envelope / ONE BODY
+    clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400], lower: 'ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025' }),   // B3 c15: pulls back into the window of ONE envelope (6.14 ONE BODY); role/source/date checked in skript/clips-kandidaten.json (Optispan channel, 11.3.2025)
   ];
 }
