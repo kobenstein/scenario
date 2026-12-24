@@ -40,3 +40,10 @@ Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, die Hauptsitzung ste
 | Überarbeitung v9 | Texter #110 V9 (Kritik einarbeiten) | claude-opus-5-6 | max | 298.506 |
 | Kritik Runde 2 | Zuschauer-Kritiker #110 V9 Runde 2 | claude-opus-5-6 | max | 207.427 |
 | Überarbeitung v10 | Texter #110 V10 (Kritik 3 einarbeiten) | claude-opus-5-6 | max | 381.609 |
+| Kritik Runde 3 (v10a, alle Noten über 8) | Zuschauer-Kritiker #110 V10 Runde 3 | claude-opus-5-6 | max | 227.706 |
+| Faktencheck v10a | Faktencheck #110 V10 | claude-opus-5-6 | max | 297.235 |
+| Letzter Schliff v11 | Texter #110 V11 (letzter Schliff) | claude-opus-5-6 | max | 324.882 |
+| Pflichtteile und Regel-Check | Regel-Prüfer #110 V4 | claude-opus-5-6 | max | 156.309 |
+| Protokollseiten für die Modell-Sperre | Protokollseiten für Modell-Sperre #110 | claude-opus-5-6 | max | 158.691 |
+
+**Modell-Sperre, Schritt Stimme: FREI am 24.12., 16:09 UTC** (`modell-nachweis.json`).
