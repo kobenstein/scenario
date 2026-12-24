@@ -94,17 +94,17 @@
  {
   "id": "c00",
   "sec": "2",
-  "text": "So what can you really get in twenty twenty-seven?\n\nThe robots just had their big week in Las Vegas. LG stood its home robot on two legs. Only a year ago, the company had chosen wheels, partly because wheels are safer around children and pets. What will it do for you, and what will it cost? LG didn't say.\n\nBut in California, if you get an invite, you can book a pair of humanoid cleaners for up to fifty dollars an hour each. Two humans cost about the same, and work faster. You can also rent a robot there that folds shirts and towels. You can buy a vacuum with an arm that picks up socks. And there's a humanoid called Neo, for twenty thousand dollars, but as we finish this film, nobody has confirmed one arriving in a home.",
-  "script": "So what can you really get in twenty twenty-seven?\n\nThe robots just had their big week in Las Vegas. LG stood its home robot on two legs. Only a year ago, the company had chosen wheels, partly because wheels are safer around children and pets. What will it do for you, and what will it cost? LG didn't say.\n\nBut in California, if you get an invite, you can book a pair of humanoid cleaners for up to fifty dollars an hour each. Two humans cost about the same, and work faster. You can also rent a robot there that folds shirts and towels. You can buy a vacuum with an arm that picks up socks. And there's a humanoid called Neo, for twenty thousand dollars, but as we finish this film, nobody has confirmed one arriving in a home.",
-  "chars": 729,
+  "text": "[calm, conversational] Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\n[wry] A butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. The year before, its home robot still had wheels. Safer around children and pets, LG said. It announced the legs without saying when, how much, or what for.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. By invitation only, two humanoids will come and do the bathroom, for up to fifty dollars an hour each. People included. Two people without robots cost about the same, and they're faster.\n\nFor twenty thousand dollars, a humanoid called Neo is supposed to come in one piece. But as we finish this film, nobody has confirmed one arriving in a home.",
+  "script": "Fair enough, you think. As long as it does the bathroom. So what do you really get in twenty twenty-seven?\n\nA butler. In parts. Some assembly required.\n\nLG has the legs, and picked Las Vegas to show them off. The year before, its home robot still had wheels. Safer around children and pets, LG said. It announced the legs without saying when, how much, or what for.\n\nThe arm is for sale. It's attached to a vacuum, and it picks up socks.\n\nCalifornia has the cleaning. By invitation only, two humanoids will come and do the bathroom, for up to fifty dollars an hour each. People included. Two people without robots cost about the same, and they're faster.\n\nFor twenty thousand dollars, a humanoid called Neo is supposed to come in one piece. But as we finish this film, nobody has confirmed one arriving in a home.",
+  "chars": 842,
   "ces": true
  },
  {
   "id": "c01",
   "sec": "2",
-  "text": "One humanoid made for company is already being delivered in China, says its maker. It runs on its own artificial intelligence. More than thirteen thousand people put down a refundable deposit. And it can't do a single chore. Instead, it holds your hand.\n\nSo this isn't the year of the butler. A humanoid that cleans doesn't live with you yet. It comes by the hour. This is the year of the doorbell.",
-  "script": "One humanoid made for company is already being delivered in China, says its maker. It runs on its own artificial intelligence. More than thirteen thousand people put down a refundable deposit. And it can't do a single chore. Instead, it holds your hand.\n\nSo this isn't the year of the butler. A humanoid that cleans doesn't live with you yet. It comes by the hour. This is the year of the doorbell.",
-  "chars": 398,
+  "text": "And China has the hand. It belongs to a humanoid made to keep you company. The maker says this one is already being delivered, and runs on its own artificial intelligence. People not included. But more than thirteen thousand people have put down a refundable deposit, for a hand that can't do a single chore. It holds yours.\n\n[calm, conversational] So twenty twenty-seven isn't the year of the butler. It's the year of the doorbell. And you'll have to answer it yourself.",
+  "script": "And China has the hand. It belongs to a humanoid made to keep you company. The maker says this one is already being delivered, and runs on its own artificial intelligence. People not included. But more than thirteen thousand people have put down a refundable deposit, for a hand that can't do a single chore. It holds yours.\n\nSo twenty twenty-seven isn't the year of the butler. It's the year of the doorbell. And you'll have to answer it yourself.",
+  "chars": 471,
   "ces": true
  },
  {
@@ -150,9 +150,9 @@
  {
   "id": "t13",
   "sec": "3",
-  "text": "[thoughtful] A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nFor this year, at least, he's right. The robot he uses at home has wheels, and even that one is still on trial. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
-  "script": "A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nFor this year, at least, he's right. The robot he uses at home has wheels, and even that one is still on trial. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
-  "chars": 707,
+  "text": "[thoughtful] A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nFor now, at least, he's right. The robot he uses at home has wheels, and even that one is still on trial. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
+  "script": "A robot on two legs doesn't need stairs to fall. And Henry Evans worries about who's underneath. Press the emergency stop on a robot with wheels, and it freezes. Press it on one that walks, he says, and it \"collapses on anything under it, including the patient.\"\n\nHenry would be that patient. He's been paralyzed for more than twenty years. He can't step aside.\n\nFor now, at least, he's right. The robot he uses at home has wheels, and even that one is still on trial. The legs can wait.\n\nSo there may be a stranger at the controls. There are strangers in the hands. On a bad day, there's one behind the eyes. And if the thing falls, it falls on you. Why on earth would you open the door?",
+  "chars": 701,
   "midroll": true
  },
  {
@@ -258,9 +258,9 @@
  {
   "id": "t23",
   "sec": "5",
-  "text": "This year, it'll mostly be strangers who ring. So don't ask what it can do. Ask who it lets in.\n\nBecause one evening, that bell will ring, and you'll ask your question. And a voice you've known all your life will say, \"It's me.\"",
-  "script": "This year, it'll mostly be strangers who ring. So don't ask what it can do. Ask who it lets in.\n\nBecause one evening, that bell will ring, and you'll ask your question. And a voice you've known all your life will say, \"It's me.\"",
-  "chars": 228,
+  "text": "At first, it'll mostly be strangers who ring. So don't ask what it can do. Ask who it lets in.\n\nBecause one evening, that bell will ring, and you'll ask your question. And a voice you've known all your life will say, \"It's me.\"",
+  "script": "At first, it'll mostly be strangers who ring. So don't ask what it can do. Ask who it lets in.\n\nBecause one evening, that bell will ring, and you'll ask your question. And a voice you've known all your life will say, \"It's me.\"",
+  "chars": 227,
   "pause": true
  },
  {
