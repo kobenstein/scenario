@@ -61,10 +61,10 @@ const STARS = new Map();
 export function stars(ctx, seed, n, t, box = [0, 0, W, H * .7], a = 1) {
   const key = seed + ':' + n;
   if (!STARS.has(key)) { const r = prng(seed), s = []; for (let i = 0; i < n; i++) { const big = r() < .06; s.push([r(), r(), big ? 2 + r() * 1.1 : .9 + r() * .8, r() * 6.3, .4 + r() * 1.2]); } STARS.set(key, s); }
-  const [x0, y0, bw, bh] = box;
+  const [x0, y0, bw, bh] = box, ga0 = ctx.globalAlpha;
   ctx.save(); ctx.fillStyle = P.cream;
   for (const [u, v, s, ph, f] of STARS.get(key)) {
-    ctx.globalAlpha = a * (.6 + .4 * Math.sin(t * f + ph)) * (s > 1.5 ? 1 : .85);
+    ctx.globalAlpha = ga0 * a * (.6 + .4 * Math.sin(t * f + ph)) * (s > 1.5 ? 1 : .85);
     ctx.beginPath(); ctx.arc(x0 + u * bw, y0 + v * bh, s, 0, 6.29); ctx.fill();
   }
   ctx.restore();
@@ -80,7 +80,7 @@ export function halo(ctx, x, y, r, a = 1, col = P.halo0, core = P.core0) {
 }
 // blurred copy of a shape, added (glow that follows the silhouette of the light form)
 export function glowFill(ctx, path, blur, a, col = P.halo0) {
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = `blur(${blur}px)`; ctx.globalAlpha = clamp(a); ctx.fillStyle = col; ctx.fill(path); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = `blur(${blur}px)`; ctx.globalAlpha *= clamp(a); ctx.fillStyle = col; ctx.fill(path); ctx.restore();
 }
 // stipple dust: seeded gaussian specks around a light form (the "gold dust" of the thumbnails)
 const DUST = new Map();
@@ -88,11 +88,11 @@ export function dust(ctx, seed, n, cx, cy, rx, ry, t, a = 1, col = P.halo2, rot 
   const key = seed + ':' + n;
   if (!DUST.has(key)) { const r = prng(seed), s = []; for (let i = 0; i < n; i++) s.push([gauss(r), gauss(r), r() < .8 ? 1.4 + r() * .9 : 2.2 + r() * 1.3, r() * 6.3, .3 + r()]); DUST.set(key, s); }
   const c = Math.cos(rot), s = Math.sin(rot), m = ctx.getTransform(), zs = Math.pow(Math.hypot(m.a, m.b), .8);   // specks stay specks when the camera flies in
-  ctx.save(); ctx.fillStyle = col;
+  const ga0 = ctx.globalAlpha; ctx.save(); ctx.fillStyle = col;
   for (const [u, v, sz, ph, f] of DUST.get(key)) {
     const k = Math.min(1, 1.8 * Math.exp(-(u * u + v * v) / 1.7)); if (k < .03) continue;
     const du = u * rx + Math.sin(t * f * .4 + ph) * 3, dv = v * ry + Math.cos(t * f * .3 + ph) * 3 - t * f * 2 % 40 * 0;
-    ctx.globalAlpha = a * k * (.55 + .45 * Math.sin(t * f * 1.3 + ph));
+    ctx.globalAlpha = ga0 * a * k * (.55 + .45 * Math.sin(t * f * 1.3 + ph));
     ctx.fillRect(cx + du * c - dv * s, cy + du * s + dv * c, sz / zs, sz / zs);
   }
   ctx.restore();
@@ -166,14 +166,14 @@ export function lightHand(ctx, m, t, o = {}) {
   glowFill(ctx, path, L * 1.5, .55 * a, P.blue0);     // wide saturated blue
   glowFill(ctx, path, L * .55, .95 * a, P.blue0);     // the light lifts the night to blue
   glowFill(ctx, path, L * .09, .6 * a, P.halo0);      // narrow warm rim
-  ctx.save(); ctx.globalAlpha = a; ctx.filter = `blur(${L * .012}px)`;
+  const ga0 = ctx.globalAlpha; ctx.save(); ctx.globalAlpha = ga0 * a; ctx.filter = `blur(${L * .012}px)`;
   ctx.fillStyle = rad(ctx, cx, cy, L * 3.1, [[0, P.core0], [.1, P.core0], [.22, P.core1], [.4, P.halo0], [.62, rgba(P.halo0, .9)], [.82, rgba(P.halo1, .45)], [1, rgba(P.blue0, 0)]]);
   ctx.fill(path); ctx.restore();
   // volume: a soft darker gold just inside the edge, and the back of the hand a touch warmer on the far side
-  ctx.save(); ctx.clip(path); ctx.globalAlpha = .5 * a; ctx.filter = `blur(${L * .05}px)`;
+  ctx.save(); ctx.clip(path); ctx.globalAlpha = ga0 * .5 * a; ctx.filter = `blur(${L * .05}px)`;
   ctx.strokeStyle = rgba(P.shade0, .55); ctx.lineWidth = L * .1; ctx.stroke(path); ctx.filter = 'none';
   const [sx, sy] = applyM(m, .5, .6), [ex, ey] = applyM(m, .6, -.3);
-  ctx.globalAlpha = .3 * a; ctx.fillStyle = lin(ctx, sx, sy, ex, ey, [[0, rgba(P.shade0, .9)], [.7, rgba(P.halo1, 0)]]); ctx.fill(path); ctx.restore();
+  ctx.globalAlpha = ga0 * .3 * a; ctx.fillStyle = lin(ctx, sx, sy, ex, ey, [[0, rgba(P.shade0, .9)], [.7, rgba(P.halo1, 0)]]); ctx.fill(path); ctx.restore();
   dust(ctx, 41, o.dust ?? 9000, cx, cy, L * 1.2, L * .85, t, a, P.halo0, Math.atan2(m.b, m.a));
 }
 
@@ -187,14 +187,14 @@ function warmHand(ctx, path, m, t, o, cx, cy, L) {
   glowFill(ctx, path, L * 1.3, .22 * a * lum, P.blue0);         // the light lifts the night round it to blue (as in the Film-11 thumbnail)
   glowFill(ctx, path, L * .7, .3 * a * lum, P.halo1);           // wide warm halo
   glowFill(ctx, path, L * .18, .42 * a * lum, gold);            // close gold bloom: the edge glows instead of ending
-  ctx.save(); ctx.globalAlpha = a; ctx.filter = `blur(${L * .022}px)`;
+  const ga0 = ctx.globalAlpha; ctx.save(); ctx.globalAlpha = ga0 * a; ctx.filter = `blur(${L * .022}px)`;
   ctx.fillStyle = rad(ctx, cx, cy, L * 2.6, [[0, k(mixHex(P.core1, gold, .45))], [.18, k(gold)], [.48, k(mixHex(gold, P.halo1, .5))], [.78, k(mixHex(P.halo1, P.shade0, .5))], [1, k(P.shade0)]]);
   ctx.fill(path); ctx.restore();
   // volume: gold shadow just inside the edge and on the far side of the back of the hand
-  ctx.save(); ctx.clip(path); ctx.globalAlpha = .5 * a; ctx.filter = `blur(${L * .05}px)`;
+  ctx.save(); ctx.clip(path); ctx.globalAlpha = ga0 * .5 * a; ctx.filter = `blur(${L * .05}px)`;
   ctx.strokeStyle = rgba(k(P.shade0), .6); ctx.lineWidth = L * .1; ctx.stroke(path); ctx.filter = 'none';
   const [sx, sy] = applyM(m, .5, .6), [ex, ey] = applyM(m, .6, -.3);
-  ctx.globalAlpha = .3 * a; ctx.fillStyle = lin(ctx, sx, sy, ex, ey, [[0, rgba(k(P.shade0), .9)], [.7, rgba(P.halo1, 0)]]); ctx.fill(path); ctx.restore();
+  ctx.globalAlpha = ga0 * .3 * a; ctx.fillStyle = lin(ctx, sx, sy, ex, ey, [[0, rgba(k(P.shade0), .9)], [.7, rgba(P.halo1, 0)]]); ctx.fill(path); ctx.restore();
   dust(ctx, 41, o.dust ?? 9000, cx, cy, L * 1.2, L * .85, t, a * (.4 + .6 * lum), P.halo0, Math.atan2(m.b, m.a));
 }
 
@@ -218,7 +218,7 @@ export function trail(ctx, pts, u = 1, o = {}) {
   const a = o.a ?? 1;
   const passes = [[5, .22, P.halo1, 'lighter'], [2.4, .75, P.halo1, 'source-over'], [1, 1, P.core1, 'source-over']];
   for (const [k, al, col, op] of passes) {
-    ctx.save(); ctx.globalCompositeOperation = op; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = al * a;
+    ctx.save(); ctx.globalCompositeOperation = op; ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha *= al * a;
     if (k > 3) ctx.filter = `blur(${(o.w || 3) * 2}px)`;
     for (let i = 1; i < pts.length; i++) {
       if (len[i - 1] >= stop) break;
@@ -391,7 +391,7 @@ function robotPath(o) {
 }
 export function robot(ctx, x, y, h, o = {}) {
   const dir = o.dir ?? 1, L = (o.light ?? 1) * dir, { p, J, seams } = robotPath(o), rim = o.rim || P.blue0, body = o.body || P.ind0;
-  ctx.save(); ctx.translate(x, y); ctx.scale(h * dir, h); ctx.globalAlpha = o.alpha ?? 1;
+  ctx.save(); ctx.translate(x, y); ctx.scale(h * dir, h); ctx.globalAlpha *= o.alpha ?? 1;   // multiply: an outer fade must reach it (REGELN 13.15)
   ctx.fillStyle = rgba(P.night0, .6); ctx.beginPath(); ctx.ellipse(-L * .2, 0, .32, .02, 0, 0, 6.29); ctx.fill();
   ctx.fillStyle = lin(ctx, 0, -1, 0, 0, [[0, mixHex(body, rim, .12)], [.5, body], [1, mixHex(body, P.night0, .3)]]); ctx.fill(p);
   const sh = new Path2D(); sh.addPath(p, { a: 1, b: 0, c: 0, d: 1, e: -L * .011, f: .007 });
@@ -499,7 +499,7 @@ export function lightForm(ctx, kind, x, y, w, h, t, o = {}) {
   glowFill(ctx, path, R * 1.4, .5 * a, P.blue0);      // wide saturated blue
   glowFill(ctx, path, R * .5, .95 * a, P.blue0);
   glowFill(ctx, path, R * .09, .6 * a, P.halo0);
-  ctx.save(); ctx.globalAlpha = a;
+  ctx.save(); ctx.globalAlpha *= a;
   ctx.fillStyle = rad(ctx, cx, kind === 'disc' || kind === 'ring' ? cy : y + h * .62, R * (kind === 'disc' || kind === 'ring' ? 1 : 1.25),
     [[0, P.core0], [.14, P.core0], [.3, P.core1], [.55, P.halo0], [.84, P.halo0], [1, P.halo1]]);
   if (kind === 'ring') { ctx.lineWidth = R * .12; ctx.strokeStyle = ctx.fillStyle; ctx.stroke(path); } else ctx.fill(path);
@@ -573,12 +573,12 @@ export function lightShape(ctx, path, t, o = {}) {
   const [x0, y0, x1, y1] = path.getBounds(), w = x1 - x0, h = y1 - y0, R = Math.max(w, h, 8), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, g = o.glow ?? 1;
   glowFill(ctx, path, R * .45 * g, .8 * a, P.blue0);
   glowFill(ctx, path, R * .07 * g + 2, (.25 + .4 * lit) * a, lit > .5 ? P.halo0 : P.blue2);
-  ctx.save(); ctx.globalAlpha = a;
+  const ga0 = ctx.globalAlpha; ctx.save(); ctx.globalAlpha = ga0 * a;
   const warm = [[0, P.core0], [.18, P.core1], [.45, P.halo0], [.85, P.halo1], [1, mixHex(P.halo1, P.shade0, .45)]];
   const cool = [[0, P.cream], [.3, COOL], [1, mixHex(P.blue2, P.blue0, .4)]];
   ctx.fillStyle = rad(ctx, cx + (o.cx ?? 0) * w, cy + (o.cy ?? -.15) * h, R * .75, lit > .5 ? warm : cool); ctx.fill(path);
-  if (lit > .02 && lit < .98) { ctx.globalAlpha = a * (lit > .5 ? 1 - lit : lit); ctx.fillStyle = rad(ctx, cx, cy, R * .75, lit > .5 ? cool : warm); ctx.fill(path); }
-  ctx.globalAlpha = a; ctx.clip(path); ctx.filter = `blur(${R * .04 + 1}px)`; ctx.strokeStyle = rgba(lit > .5 ? P.shade0 : P.ind0, .45); ctx.lineWidth = R * .06 + 2; ctx.stroke(path);
+  if (lit > .02 && lit < .98) { ctx.globalAlpha = ga0 * a * (lit > .5 ? 1 - lit : lit); ctx.fillStyle = rad(ctx, cx, cy, R * .75, lit > .5 ? cool : warm); ctx.fill(path); }
+  ctx.globalAlpha = ga0 * a; ctx.clip(path); ctx.filter = `blur(${R * .04 + 1}px)`; ctx.strokeStyle = rgba(lit > .5 ? P.shade0 : P.ind0, .45); ctx.lineWidth = R * .06 + 2; ctx.stroke(path);
   ctx.restore();
   if ((o.dust ?? 1) && lit > .3) dust(ctx, o.seed ?? 5, o.dust > 1 ? o.dust : Math.min(2500, Math.round(R * 6)), cx, cy, w * .55 + 6, h * .55 + 6, t, .8 * a * lit, P.halo0);
 }
@@ -688,9 +688,9 @@ export function section(ctx, t, o) {
 }
 // ---------- map of light: dots warm when lit, joined by a trail. o { pts [[x,y,lit]], route [[x,y]], u, size, w } ----------
 export function lightMap(ctx, t, o) {
-  const s = o.size ?? 2.2;
-  for (const [x, y, l] of o.pts) { if (l > .5) halo(ctx, x, y, s * 10, .4 * l, P.halo1, P.halo0); ctx.fillStyle = l > .5 ? P.core1 : COOL; ctx.globalAlpha = l > .5 ? 1 : .7; ctx.fillRect(x - s / 2, y - s / 2, s, s); }
-  ctx.globalAlpha = 1;
+  const s = o.size ?? 2.2, ga0 = ctx.globalAlpha;
+  for (const [x, y, l] of o.pts) { if (l > .5) halo(ctx, x, y, s * 10, .4 * l, P.halo1, P.halo0); ctx.fillStyle = l > .5 ? P.core1 : COOL; ctx.globalAlpha = ga0 * (l > .5 ? 1 : .7); ctx.fillRect(x - s / 2, y - s / 2, s, s); }
+  ctx.globalAlpha = ga0;
   if (o.route) return trail(ctx, catmull(o.route.map((p) => [p[0], p[1], o.w ?? 3]), 10), o.u ?? 1, { w: o.w ?? 3 });
   return null;
 }

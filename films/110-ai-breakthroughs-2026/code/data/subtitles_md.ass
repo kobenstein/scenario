@@ -1,0 +1,759 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 384
+PlayResY: 288
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter,19,&H00E2EFF3,&H00E2EFF3,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,1.4,0,2,20,20,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.70,0:00:01.73,Sub,,0,0,0,,{\fad(120,160)}The 30 biggest
+Dialogue: 0,0:00:01.77,0:00:02.94,Sub,,0,0,0,,{\fad(120,160)}breakthroughs of artificial
+Dialogue: 0,0:00:02.98,0:00:04.18,Sub,,0,0,0,,{\fad(120,160)}intelligence this year
+Dialogue: 0,0:00:04.22,0:00:05.77,Sub,,0,0,0,,{\fad(120,160)}start with one word.
+Dialogue: 0,0:00:06.18,0:00:07.30,Sub,,0,0,0,,{\fad(120,160)}You're in a clinic,
+Dialogue: 0,0:00:07.34,0:00:08.75,Sub,,0,0,0,,{\fad(120,160)}still in the paper gown.
+Dialogue: 0,0:00:09.01,0:00:10.27,Sub,,0,0,0,,{\fad(120,160)}The doctor studies a picture
+Dialogue: 0,0:00:10.31,0:00:11.83,Sub,,0,0,0,,{\fad(120,160)}of the inside of your body.
+Dialogue: 0,0:00:12.13,0:00:13.06,Sub,,0,0,0,,{\fad(120,160)}Then comes the word
+Dialogue: 0,0:00:13.10,0:00:14.25,Sub,,0,0,0,,{\fad(120,160)}you were hoping for.
+Dialogue: 0,0:00:14.65,0:00:15.65,Sub,,0,0,0,,{\fad(120,160)}Normal.
+Dialogue: 0,0:00:15.71,0:00:17.52,Sub,,0,0,0,,{\fad(120,160)}It's the best word in medicine.
+Dialogue: 0,0:00:17.83,0:00:19.47,Sub,,0,0,0,,{\fad(120,160)}The picture goes into a file.
+Dialogue: 0,0:00:19.57,0:00:20.59,Sub,,0,0,0,,{\fad(120,160)}You get dressed.
+Dialogue: 0,0:00:20.63,0:00:21.64,Sub,,0,0,0,,{\fad(120,160)}You drive home.
+Dialogue: 0,0:00:21.76,0:00:23.08,Sub,,0,0,0,,{\fad(120,160)}You stop thinking about it.
+Dialogue: 0,0:00:23.57,0:00:24.99,Sub,,0,0,0,,{\fad(120,160)}This year, a machine went
+Dialogue: 0,0:00:25.03,0:00:26.50,Sub,,0,0,0,,{\fad(120,160)}back through files like that.
+Dialogue: 0,0:00:26.68,0:00:27.63,Sub,,0,0,0,,{\fad(120,160)}In pictures doctors
+Dialogue: 0,0:00:27.67,0:00:28.92,Sub,,0,0,0,,{\fad(120,160)}had called normal,
+Dialogue: 0,0:00:28.96,0:00:30.17,Sub,,0,0,0,,{\fad(120,160)}it found cancer.
+Dialogue: 0,0:00:30.30,0:00:31.50,Sub,,0,0,0,,{\fad(120,160)}Many months early.
+Dialogue: 0,0:00:32.10,0:00:33.16,Sub,,0,0,0,,{\fad(120,160)}Which leaves a question
+Dialogue: 0,0:00:33.20,0:00:34.48,Sub,,0,0,0,,{\fad(120,160)}you can't shake.
+Dialogue: 0,0:00:34.75,0:00:36.43,Sub,,0,0,0,,{\fad(120,160)}If normal can be wrong,
+Dialogue: 0,0:00:36.54,0:00:37.89,Sub,,0,0,0,,{\fad(120,160)}what else did we miss?
+Dialogue: 0,0:00:38.18,0:00:39.82,Sub,,0,0,0,,{\fad(120,160)}A lot, it turns out.
+Dialogue: 0,0:00:40.08,0:00:42.43,Sub,,0,0,0,,{\fad(120,160)}A scroll, burned by the volcano
+Dialogue: 0,0:00:42.47,0:00:43.94,Sub,,0,0,0,,{\fad(120,160)}that buried Pompeii.
+Dialogue: 0,0:00:44.19,0:00:45.98,Sub,,0,0,0,,{\fad(120,160)}Too fragile to unroll.
+Dialogue: 0,0:00:46.22,0:00:47.51,Sub,,0,0,0,,{\fad(120,160)}This year, people read
+Dialogue: 0,0:00:47.55,0:00:49.15,Sub,,0,0,0,,{\fad(120,160)}words from inside it.
+Dialogue: 0,0:00:49.38,0:00:51.00,Sub,,0,0,0,,{\fad(120,160)}The most famous unsolved
+Dialogue: 0,0:00:51.04,0:00:52.66,Sub,,0,0,0,,{\fad(120,160)}problem in mathematics.
+Dialogue: 0,0:00:52.86,0:00:54.91,Sub,,0,0,0,,{\fad(120,160)}This year, a man and a machine
+Dialogue: 0,0:00:54.95,0:00:56.16,Sub,,0,0,0,,{\fad(120,160)}may have cracked it.
+Dialogue: 0,0:00:56.44,0:00:58.62,Sub,,0,0,0,,{\fad(120,160)}Those are three of the 30.
+Dialogue: 0,0:00:58.79,0:00:59.70,Sub,,0,0,0,,{\fad(120,160)}And the first one
+Dialogue: 0,0:00:59.74,0:01:01.31,Sub,,0,0,0,,{\fad(120,160)}is right under your feet.
+Dialogue: 0,0:01:02.42,0:01:03.55,Sub,,0,0,0,,{\fad(120,160)}Number 30.
+Dialogue: 0,0:01:03.76,0:01:04.76,Sub,,0,0,0,,{\fad(120,160)}The ground.
+Dialogue: 0,0:01:05.37,0:01:06.60,Sub,,0,0,0,,{\fad(120,160)}Earthquakes are famous
+Dialogue: 0,0:01:06.64,0:01:07.76,Sub,,0,0,0,,{\fad(120,160)}for one thing.
+Dialogue: 0,0:01:07.99,0:01:09.88,Sub,,0,0,0,,{\fad(120,160)}They strike without warning.
+Dialogue: 0,0:01:10.26,0:01:12.17,Sub,,0,0,0,,{\fad(120,160)}So researchers gave a machine
+Dialogue: 0,0:01:12.21,0:01:14.21,Sub,,0,0,0,,{\fad(120,160)}records of trembling ground.
+Dialogue: 0,0:01:14.58,0:01:15.94,Sub,,0,0,0,,{\fad(120,160)}They showed it no example
+Dialogue: 0,0:01:15.98,0:01:17.16,Sub,,0,0,0,,{\fad(120,160)}of a warning at all.
+Dialogue: 0,0:01:17.56,0:01:19.64,Sub,,0,0,0,,{\fad(120,160)}It found warning signs anyway.
+Dialogue: 0,0:01:20.06,0:01:21.97,Sub,,0,0,0,,{\fad(120,160)}Nobody told it what to look for.
+Dialogue: 0,0:01:22.31,0:01:24.08,Sub,,0,0,0,,{\fad(120,160)}That's what makes it a discovery.
+Dialogue: 0,0:01:24.66,0:01:26.36,Sub,,0,0,0,,{\fad(120,160)}It looked back at five big
+Dialogue: 0,0:01:26.40,0:01:28.31,Sub,,0,0,0,,{\fad(120,160)}quakes that had already struck.
+Dialogue: 0,0:01:28.66,0:01:29.65,Sub,,0,0,0,,{\fad(120,160)}Before three of them,
+Dialogue: 0,0:01:29.69,0:01:31.06,Sub,,0,0,0,,{\fad(120,160)}the signs were there.
+Dialogue: 0,0:01:31.31,0:01:32.45,Sub,,0,0,0,,{\fad(120,160)}Weeks ahead.
+Dialogue: 0,0:01:32.97,0:01:35.02,Sub,,0,0,0,,{\fad(120,160)}"Without warning," we always said.
+Dialogue: 0,0:01:35.28,0:01:37.39,Sub,,0,0,0,,{\fad(120,160)}The ground had been warning us.
+Dialogue: 0,0:01:38.20,0:01:39.23,Sub,,0,0,0,,{\fad(120,160)}29.
+Dialogue: 0,0:01:39.72,0:01:41.09,Sub,,0,0,0,,{\fad(120,160)}The deep ocean.
+Dialogue: 0,0:01:41.67,0:01:43.43,Sub,,0,0,0,,{\fad(120,160)}Sperm whales talk to each other
+Dialogue: 0,0:01:43.47,0:01:45.57,Sub,,0,0,0,,{\fad(120,160)}in short bursts of clicks.
+Dialogue: 0,0:01:45.83,0:01:46.82,Sub,,0,0,0,,{\fad(120,160)}To us, it always
+Dialogue: 0,0:01:46.86,0:01:48.34,Sub,,0,0,0,,{\fad(120,160)}sounded like clicking.
+Dialogue: 0,0:01:48.53,0:01:49.53,Sub,,0,0,0,,{\fad(120,160)}Nothing more.
+Dialogue: 0,0:01:49.77,0:01:50.92,Sub,,0,0,0,,{\fad(120,160)}An algorithm listened
+Dialogue: 0,0:01:50.96,0:01:52.97,Sub,,0,0,0,,{\fad(120,160)}to 1,000 of those bursts.
+Dialogue: 0,0:01:53.20,0:01:53.80,Sub,,0,0,0,,{\fad(120,160)}What the whales are
+Dialogue: 0,0:01:53.84,0:01:55.76,Sub,,0,0,0,,{\fad(120,160)}saying is still a mystery,
+Dialogue: 0,0:01:55.88,0:01:57.79,Sub,,0,0,0,,{\fad(120,160)}to us and to the machine.
+Dialogue: 0,0:01:58.08,0:01:59.08,Sub,,0,0,0,,{\fad(120,160)}But it heard something
+Dialogue: 0,0:01:59.12,0:02:01.10,Sub,,0,0,0,,{\fad(120,160)}no human ear had caught.
+Dialogue: 0,0:02:01.53,0:02:03.04,Sub,,0,0,0,,{\fad(120,160)}Every human language builds
+Dialogue: 0,0:02:03.08,0:02:03.83,Sub,,0,0,0,,{\fad(120,160)}its words out
+Dialogue: 0,0:02:03.87,0:02:05.75,Sub,,0,0,0,,{\fad(120,160)}of a few small sounds.
+Dialogue: 0,0:02:05.92,0:02:06.92,Sub,,0,0,0,,{\fad(120,160)}Vowels.
+Dialogue: 0,0:02:07.02,0:02:09.18,Sub,,0,0,0,,{\fad(120,160)}Sperm whales have vowels.
+Dialogue: 0,0:02:10.00,0:02:11.00,Sub,,0,0,0,,{\fad(120,160)}28.
+Dialogue: 0,0:02:11.51,0:02:12.50,Sub,,0,0,0,,{\fad(120,160)}A chemistry lab
+Dialogue: 0,0:02:12.54,0:02:14.19,Sub,,0,0,0,,{\fad(120,160)}with no chemists in it.
+Dialogue: 0,0:02:14.82,0:02:15.69,Sub,,0,0,0,,{\fad(120,160)}For a month,
+Dialogue: 0,0:02:15.73,0:02:17.70,Sub,,0,0,0,,{\fad(120,160)}a robot chemist worked alone.
+Dialogue: 0,0:02:17.94,0:02:19.92,Sub,,0,0,0,,{\fad(120,160)}Nobody stood over its shoulder.
+Dialogue: 0,0:02:20.21,0:02:21.53,Sub,,0,0,0,,{\fad(120,160)}It decided for itself
+Dialogue: 0,0:02:21.57,0:02:22.83,Sub,,0,0,0,,{\fad(120,160)}what to try next.
+Dialogue: 0,0:02:23.16,0:02:24.00,Sub,,0,0,0,,{\fad(120,160)}By the end,
+Dialogue: 0,0:02:24.04,0:02:25.51,Sub,,0,0,0,,{\fad(120,160)}it had found four chemical
+Dialogue: 0,0:02:25.55,0:02:26.73,Sub,,0,0,0,,{\fad(120,160)}reactions that no
+Dialogue: 0,0:02:26.77,0:02:28.20,Sub,,0,0,0,,{\fad(120,160)}textbook contained.
+Dialogue: 0,0:02:28.50,0:02:29.12,Sub,,0,0,0,,{\fad(120,160)}It didn't learn
+Dialogue: 0,0:02:29.16,0:02:30.31,Sub,,0,0,0,,{\fad(120,160)}them from the books.
+Dialogue: 0,0:02:30.50,0:02:31.37,Sub,,0,0,0,,{\fad(120,160)}The books will have
+Dialogue: 0,0:02:31.41,0:02:32.93,Sub,,0,0,0,,{\fad(120,160)}to learn them from it.
+Dialogue: 0,0:02:33.75,0:02:34.79,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}27.
+Dialogue: 0,0:02:35.39,0:02:37.87,Sub,,0,0,0,,{\fad(120,160)}A vaccine drawn up by a computer.
+Dialogue: 0,0:02:38.40,0:02:40.65,Sub,,0,0,0,,{\fad(120,160)}Coronaviruses keep changing.
+Dialogue: 0,0:02:40.83,0:02:42.01,Sub,,0,0,0,,{\fad(120,160)}A vaccine for one
+Dialogue: 0,0:02:42.05,0:02:43.39,Sub,,0,0,0,,{\fad(120,160)}may miss the next.
+Dialogue: 0,0:02:43.71,0:02:44.86,Sub,,0,0,0,,{\fad(120,160)}This one isn't aimed
+Dialogue: 0,0:02:44.90,0:02:46.54,Sub,,0,0,0,,{\fad(120,160)}at one coronavirus.
+Dialogue: 0,0:02:46.58,0:02:47.69,Sub,,0,0,0,,{\fad(120,160)}It's aimed at the whole
+Dialogue: 0,0:02:47.73,0:02:50.11,Sub,,0,0,0,,{\fad(120,160)}family behind SARS and COVID.
+Dialogue: 0,0:02:50.36,0:02:52.07,Sub,,0,0,0,,{\fad(120,160)}In its first test in people,
+Dialogue: 0,0:02:52.11,0:02:53.25,Sub,,0,0,0,,{\fad(120,160)}it proved safe.
+Dialogue: 0,0:02:53.48,0:02:54.53,Sub,,0,0,0,,{\fad(120,160)}Whether it protects
+Dialogue: 0,0:02:54.57,0:02:55.95,Sub,,0,0,0,,{\fad(120,160)}is the next question.
+Dialogue: 0,0:02:56.18,0:02:57.07,Sub,,0,0,0,,{\fad(120,160)}If it does,
+Dialogue: 0,0:02:57.11,0:02:58.86,Sub,,0,0,0,,{\fad(120,160)}the next coronavirus may meet
+Dialogue: 0,0:02:58.90,0:03:00.19,Sub,,0,0,0,,{\fad(120,160)}a vaccine that was ready
+Dialogue: 0,0:03:00.23,0:03:01.70,Sub,,0,0,0,,{\fad(120,160)}before it arrived.
+Dialogue: 0,0:03:02.56,0:03:03.67,Sub,,0,0,0,,{\fad(120,160)}26.
+Dialogue: 0,0:03:04.10,0:03:05.24,Sub,,0,0,0,,{\fad(120,160)}The plastic bottle you
+Dialogue: 0,0:03:05.28,0:03:06.78,Sub,,0,0,0,,{\fad(120,160)}threw away this morning.
+Dialogue: 0,0:03:08.32,0:03:10.22,Sub,,0,0,0,,{\fad(120,160)}Proteins are the tiny workers
+Dialogue: 0,0:03:10.26,0:03:12.17,Sub,,0,0,0,,{\fad(120,160)}inside every living thing.
+Dialogue: 0,0:03:12.43,0:03:14.28,Sub,,0,0,0,,{\fad(120,160)}They digest, they build,
+Dialogue: 0,0:03:14.32,0:03:15.72,Sub,,0,0,0,,{\fad(120,160)}they break things down.
+Dialogue: 0,0:03:16.01,0:03:16.92,Sub,,0,0,0,,{\fad(120,160)}A machine designed
+Dialogue: 0,0:03:16.96,0:03:18.88,Sub,,0,0,0,,{\fad(120,160)}600 tiny proteins
+Dialogue: 0,0:03:18.92,0:03:21.03,Sub,,0,0,0,,{\fad(120,160)}meant to eat that kind of plastic.
+Dialogue: 0,0:03:21.24,0:03:23.63,Sub,,0,0,0,,{\fad(120,160)}Two out of every three worked.
+Dialogue: 0,0:03:23.89,0:03:25.21,Sub,,0,0,0,,{\fad(120,160)}One day, that bottle
+Dialogue: 0,0:03:25.25,0:03:25.90,Sub,,0,0,0,,{\fad(120,160)}could be eaten
+Dialogue: 0,0:03:25.94,0:03:27.54,Sub,,0,0,0,,{\fad(120,160)}by a protein no living
+Dialogue: 0,0:03:27.58,0:03:29.03,Sub,,0,0,0,,{\fad(120,160)}thing ever made.
+Dialogue: 0,0:03:29.85,0:03:30.85,Sub,,0,0,0,,{\fad(120,160)}25.
+Dialogue: 0,0:03:31.28,0:03:32.48,Sub,,0,0,0,,{\fad(120,160)}Lungs that slowly
+Dialogue: 0,0:03:32.52,0:03:34.10,Sub,,0,0,0,,{\fad(120,160)}scar and stiffen.
+Dialogue: 0,0:03:34.55,0:03:36.67,Sub,,0,0,0,,{\fad(120,160)}Every breath gets a little harder.
+Dialogue: 0,0:03:37.02,0:03:38.18,Sub,,0,0,0,,{\fad(120,160)}Software found a weak
+Dialogue: 0,0:03:38.22,0:03:39.98,Sub,,0,0,0,,{\fad(120,160)}spot a drug can aim at.
+Dialogue: 0,0:03:40.19,0:03:41.47,Sub,,0,0,0,,{\fad(120,160)}Nobody had ever linked
+Dialogue: 0,0:03:41.51,0:03:42.78,Sub,,0,0,0,,{\fad(120,160)}it to this disease.
+Dialogue: 0,0:03:42.96,0:03:44.02,Sub,,0,0,0,,{\fad(120,160)}The drug built to hit
+Dialogue: 0,0:03:44.06,0:03:46.40,Sub,,0,0,0,,{\fad(120,160)}it is now in its final trials.
+Dialogue: 0,0:03:46.58,0:03:48.01,Sub,,0,0,0,,{\fad(120,160)}That's the last step before
+Dialogue: 0,0:03:48.05,0:03:49.78,Sub,,0,0,0,,{\fad(120,160)}a drug can reach patients.
+Dialogue: 0,0:03:49.87,0:03:51.90,Sub,,0,0,0,,{\fad(120,160)}Usually, a person has the hunch
+Dialogue: 0,0:03:51.94,0:03:53.72,Sub,,0,0,0,,{\fad(120,160)}and a computer helps test it.
+Dialogue: 0,0:03:53.93,0:03:55.06,Sub,,0,0,0,,{\fad(120,160)}This time, the hunch
+Dialogue: 0,0:03:55.10,0:03:56.42,Sub,,0,0,0,,{\fad(120,160)}came from the computer.
+Dialogue: 0,0:03:57.23,0:03:58.25,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}24.
+Dialogue: 0,0:03:58.71,0:04:00.31,Sub,,0,0,0,,{\fad(120,160)}The price of a thought.
+Dialogue: 0,0:04:01.02,0:04:02.16,Sub,,0,0,0,,{\fad(120,160)}Early last year,
+Dialogue: 0,0:04:02.20,0:04:03.85,Sub,,0,0,0,,{\fad(120,160)}getting a machine to answer one
+Dialogue: 0,0:04:03.89,0:04:05.77,Sub,,0,0,0,,{\fad(120,160)}PhD-level science question
+Dialogue: 0,0:04:05.81,0:04:07.65,Sub,,0,0,0,,{\fad(120,160)}cost about 30 cents.
+Dialogue: 0,0:04:08.02,0:04:09.18,Sub,,0,0,0,,{\fad(120,160)}This year, a model
+Dialogue: 0,0:04:09.22,0:04:10.16,Sub,,0,0,0,,{\fad(120,160)}matched that answer
+Dialogue: 0,0:04:10.20,0:04:12.41,Sub,,0,0,0,,{\fad(120,160)}for a tiny fraction of a cent.
+Dialogue: 0,0:04:12.96,0:04:13.94,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Picture a new car
+Dialogue: 0,0:04:13.98,0:04:16.11,Sub,,0,0,0,,{\fad(120,160)}with a $50,000 sticker.
+Dialogue: 0,0:04:16.42,0:04:19.74,Sub,,0,0,0,,{\fad(120,160)}Now picture the same car for $69.
+Dialogue: 0,0:04:20.04,0:04:21.90,Sub,,0,0,0,,{\fad(120,160)}That's how far the price fell.
+Dialogue: 0,0:04:22.22,0:04:22.69,Sub,,0,0,0,,{\fad(120,160)}And that's why
+Dialogue: 0,0:04:22.73,0:04:24.55,Sub,,0,0,0,,{\fad(120,160)}serious artificial intelligence
+Dialogue: 0,0:04:24.59,0:04:26.17,Sub,,0,0,0,,{\fad(120,160)}keeps turning up free,
+Dialogue: 0,0:04:26.27,0:04:28.32,Sub,,0,0,0,,{\fad(120,160)}inside apps you already have.
+Dialogue: 0,0:04:29.14,0:04:30.19,Sub,,0,0,0,,{\fad(120,160)}23.
+Dialogue: 0,0:04:30.80,0:04:32.25,Sub,,0,0,0,,{\fad(120,160)}An operating room.
+Dialogue: 0,0:04:32.91,0:04:33.95,Sub,,0,0,0,,{\fad(120,160)}A tumor the size
+Dialogue: 0,0:04:33.99,0:04:35.46,Sub,,0,0,0,,{\fad(120,160)}of a pea sits right
+Dialogue: 0,0:04:35.50,0:04:36.43,Sub,,0,0,0,,{\fad(120,160)}against the nerves
+Dialogue: 0,0:04:36.47,0:04:37.65,Sub,,0,0,0,,{\fad(120,160)}that carry sight.
+Dialogue: 0,0:04:38.09,0:04:38.99,Sub,,0,0,0,,{\fad(120,160)}Here, a few
+Dialogue: 0,0:04:39.03,0:04:41.05,Sub,,0,0,0,,{\fad(120,160)}millimeters decide everything.
+Dialogue: 0,0:04:41.45,0:04:42.50,Sub,,0,0,0,,{\fad(120,160)}One wrong cut,
+Dialogue: 0,0:04:42.54,0:04:44.36,Sub,,0,0,0,,{\fad(120,160)}and the patient could go blind.
+Dialogue: 0,0:04:44.78,0:04:45.95,Sub,,0,0,0,,{\fad(120,160)}While surgeons removed
+Dialogue: 0,0:04:45.99,0:04:47.45,Sub,,0,0,0,,{\fad(120,160)}it, software followed
+Dialogue: 0,0:04:47.49,0:04:48.94,Sub,,0,0,0,,{\fad(120,160)}those nerves on the video,
+Dialogue: 0,0:04:48.98,0:04:50.31,Sub,,0,0,0,,{\fad(120,160)}frame by frame.
+Dialogue: 0,0:04:50.59,0:04:51.95,Sub,,0,0,0,,{\fad(120,160)}It kept showing the surgeons
+Dialogue: 0,0:04:51.99,0:04:53.51,Sub,,0,0,0,,{\fad(120,160)}where those nerves were.
+Dialogue: 0,0:04:53.95,0:04:54.91,Sub,,0,0,0,,{\fad(120,160)}Its first patient
+Dialogue: 0,0:04:54.95,0:04:56.08,Sub,,0,0,0,,{\fad(120,160)}was Rhys Hibbert.
+Dialogue: 0,0:04:56.40,0:04:57.24,Sub,,0,0,0,,{\fad(120,160)}He woke up,
+Dialogue: 0,0:04:57.28,0:04:59.28,Sub,,0,0,0,,{\fad(120,160)}and he could see the room clearly.
+Dialogue: 0,0:05:00.10,0:05:01.10,Sub,,0,0,0,,{\fad(120,160)}22.
+Dialogue: 0,0:05:01.45,0:05:03.49,Sub,,0,0,0,,{\fad(120,160)}Wires that waste nothing.
+Dialogue: 0,0:05:03.95,0:05:05.35,Sub,,0,0,0,,{\fad(120,160)}Every wire in your house
+Dialogue: 0,0:05:05.39,0:05:07.49,Sub,,0,0,0,,{\fad(120,160)}loses a little power as heat.
+Dialogue: 0,0:05:07.83,0:05:09.87,Sub,,0,0,0,,{\fad(120,160)}A superconductor loses none.
+Dialogue: 0,0:05:10.20,0:05:11.62,Sub,,0,0,0,,{\fad(120,160)}The catch: it only
+Dialogue: 0,0:05:11.66,0:05:13.35,Sub,,0,0,0,,{\fad(120,160)}works in deep cold.
+Dialogue: 0,0:05:13.72,0:05:15.79,Sub,,0,0,0,,{\fad(120,160)}In a single day, a machine sifted
+Dialogue: 0,0:05:15.83,0:05:17.73,Sub,,0,0,0,,{\fad(120,160)}through millions of crystals.
+Dialogue: 0,0:05:18.04,0:05:19.07,Sub,,0,0,0,,{\fad(120,160)}Out of millions,
+Dialogue: 0,0:05:19.11,0:05:19.71,Sub,,0,0,0,,{\fad(120,160)}it pointed to
+Dialogue: 0,0:05:19.75,0:05:22.00,Sub,,0,0,0,,{\fad(120,160)}four new superconductors.
+Dialogue: 0,0:05:22.82,0:05:23.82,Sub,,0,0,0,,{\fad(120,160)}21.
+Dialogue: 0,0:05:24.12,0:05:26.36,Sub,,0,0,0,,{\fad(120,160)}A girl who walked on her toes.
+Dialogue: 0,0:05:26.80,0:05:27.78,Sub,,0,0,0,,{\fad(120,160)}As a child,
+Dialogue: 0,0:05:27.82,0:05:29.08,Sub,,0,0,0,,{\fad(120,160)}Kyra Benton started
+Dialogue: 0,0:05:29.12,0:05:30.71,Sub,,0,0,0,,{\fad(120,160)}walking on her toes.
+Dialogue: 0,0:05:30.95,0:05:31.96,Sub,,0,0,0,,{\fad(120,160)}By her teens,
+Dialogue: 0,0:05:32.00,0:05:33.46,Sub,,0,0,0,,{\fad(120,160)}she needed a wheelchair.
+Dialogue: 0,0:05:33.75,0:05:35.47,Sub,,0,0,0,,{\fad(120,160)}Nobody could tell her why.
+Dialogue: 0,0:05:35.90,0:05:37.00,Sub,,0,0,0,,{\fad(120,160)}Imagine hearing that
+Dialogue: 0,0:05:37.04,0:05:38.18,Sub,,0,0,0,,{\fad(120,160)}as a teenager.
+Dialogue: 0,0:05:38.63,0:05:40.21,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Then a machine re-read
+Dialogue: 0,0:05:40.25,0:05:41.33,Sub,,0,0,0,,{\fad(120,160)}hundreds of medical
+Dialogue: 0,0:05:41.37,0:05:43.98,Sub,,0,0,0,,{\fad(120,160)}cases that no one had ever solved.
+Dialogue: 0,0:05:44.25,0:05:45.57,Sub,,0,0,0,,{\fad(120,160)}In 18 of them,
+Dialogue: 0,0:05:45.61,0:05:46.43,Sub,,0,0,0,,{\fad(120,160)}it found an answer
+Dialogue: 0,0:05:46.47,0:05:48.03,Sub,,0,0,0,,{\fad(120,160)}that doctors confirmed.
+Dialogue: 0,0:05:48.31,0:05:49.74,Sub,,0,0,0,,{\fad(120,160)}Kyra's was one.
+Dialogue: 0,0:05:50.18,0:05:51.99,Sub,,0,0,0,,{\fad(120,160)}Just before she turned 28,
+Dialogue: 0,0:05:52.03,0:05:53.32,Sub,,0,0,0,,{\fad(120,160)}she learned the reason.
+Dialogue: 0,0:05:53.58,0:05:55.95,Sub,,0,0,0,,{\fad(120,160)}One typo, in one gene.
+Dialogue: 0,0:05:56.31,0:05:57.48,Sub,,0,0,0,,{\fad(120,160)}For most of her life,
+Dialogue: 0,0:05:57.52,0:05:59.32,Sub,,0,0,0,,{\fad(120,160)}her illness had no name.
+Dialogue: 0,0:05:59.58,0:06:00.86,Sub,,0,0,0,,{\fad(120,160)}Now it does.
+Dialogue: 0,0:06:01.48,0:06:03.22,Sub,,0,0,0,,{\fad(120,160)}How many answers like hers
+Dialogue: 0,0:06:03.26,0:06:05.20,Sub,,0,0,0,,{\fad(120,160)}are still sitting in a file?
+Dialogue: 0,0:06:06.74,0:06:07.74,Sub,,0,0,0,,{\fad(120,160)}20.
+Dialogue: 0,0:06:08.05,0:06:09.69,Sub,,0,0,0,,{\fad(120,160)}Inside the machine itself.
+Dialogue: 0,0:06:10.24,0:06:11.46,Sub,,0,0,0,,{\fad(120,160)}For years, even
+Dialogue: 0,0:06:11.50,0:06:12.60,Sub,,0,0,0,,{\fad(120,160)}the people who build these
+Dialogue: 0,0:06:12.64,0:06:13.80,Sub,,0,0,0,,{\fad(120,160)}systems couldn't say
+Dialogue: 0,0:06:13.84,0:06:15.17,Sub,,0,0,0,,{\fad(120,160)}what happens in there.
+Dialogue: 0,0:06:15.58,0:06:16.50,Sub,,0,0,0,,{\fad(120,160)}Now they can point
+Dialogue: 0,0:06:16.54,0:06:18.56,Sub,,0,0,0,,{\fad(120,160)}to a single idea inside one,
+Dialogue: 0,0:06:18.60,0:06:20.20,Sub,,0,0,0,,{\fad(120,160)}like the Golden Gate Bridge.
+Dialogue: 0,0:06:20.53,0:06:22.25,Sub,,0,0,0,,{\fad(120,160)}Turn that one idea up,
+Dialogue: 0,0:06:22.29,0:06:22.79,Sub,,0,0,0,,{\fad(120,160)}and the machine
+Dialogue: 0,0:06:22.83,0:06:23.96,Sub,,0,0,0,,{\fad(120,160)}won't stop talking
+Dialogue: 0,0:06:24.00,0:06:25.06,Sub,,0,0,0,,{\fad(120,160)}about the bridge.
+Dialogue: 0,0:06:25.41,0:06:26.28,Sub,,0,0,0,,{\fad(120,160)}If machines are going
+Dialogue: 0,0:06:26.32,0:06:27.84,Sub,,0,0,0,,{\fad(120,160)}to find things for us,
+Dialogue: 0,0:06:27.88,0:06:28.76,Sub,,0,0,0,,{\fad(120,160)}it helps to see
+Dialogue: 0,0:06:28.80,0:06:30.05,Sub,,0,0,0,,{\fad(120,160)}what they're thinking.
+Dialogue: 0,0:06:30.86,0:06:31.86,Sub,,0,0,0,,{\fad(120,160)}19.
+Dialogue: 0,0:06:31.95,0:06:33.86,Sub,,0,0,0,,{\fad(120,160)}A virus on our side.
+Dialogue: 0,0:06:34.31,0:06:36.24,Sub,,0,0,0,,{\fad(120,160)}A machine wrote a virus.
+Dialogue: 0,0:06:36.36,0:06:38.00,Sub,,0,0,0,,{\fad(120,160)}Not one that harms people.
+Dialogue: 0,0:06:38.15,0:06:38.89,Sub,,0,0,0,,{\fad(120,160)}A virus that
+Dialogue: 0,0:06:38.93,0:06:40.61,Sub,,0,0,0,,{\fad(120,160)}only attacks bacteria,
+Dialogue: 0,0:06:40.76,0:06:42.07,Sub,,0,0,0,,{\fad(120,160)}the kind of help we may need
+Dialogue: 0,0:06:42.11,0:06:44.09,Sub,,0,0,0,,{\fad(120,160)}when antibiotics stop working.
+Dialogue: 0,0:06:44.45,0:06:45.06,Sub,,0,0,0,,{\fad(120,160)}It wrote out
+Dialogue: 0,0:06:45.10,0:06:47.04,Sub,,0,0,0,,{\fad(120,160)}the entire genetic code.
+Dialogue: 0,0:06:47.20,0:06:49.21,Sub,,0,0,0,,{\fad(120,160)}16 of its designs worked.
+Dialogue: 0,0:06:49.43,0:06:51.05,Sub,,0,0,0,,{\fad(120,160)}They even killed bacteria that had
+Dialogue: 0,0:06:51.09,0:06:53.13,Sub,,0,0,0,,{\fad(120,160)}fought off the natural virus.
+Dialogue: 0,0:06:53.30,0:06:54.98,Sub,,0,0,0,,{\fad(120,160)}Nature never made them.
+Dialogue: 0,0:06:55.14,0:06:56.28,Sub,,0,0,0,,{\fad(120,160)}A machine did.
+Dialogue: 0,0:06:57.12,0:06:58.12,Sub,,0,0,0,,{\fad(120,160)}18.
+Dialogue: 0,0:06:58.20,0:07:00.19,Sub,,0,0,0,,{\fad(120,160)}A robot on two legs.
+Dialogue: 0,0:07:00.89,0:07:02.36,Sub,,0,0,0,,{\fad(120,160)}For years, a robot
+Dialogue: 0,0:07:02.40,0:07:03.43,Sub,,0,0,0,,{\fad(120,160)}that walks like you
+Dialogue: 0,0:07:03.47,0:07:04.31,Sub,,0,0,0,,{\fad(120,160)}was something you
+Dialogue: 0,0:07:04.35,0:07:05.92,Sub,,0,0,0,,{\fad(120,160)}only saw in a video.
+Dialogue: 0,0:07:06.23,0:07:08.17,Sub,,0,0,0,,{\fad(120,160)}Last year, one Chinese company
+Dialogue: 0,0:07:08.21,0:07:10.93,Sub,,0,0,0,,{\fad(120,160)}shipped more than 5,500 of them.
+Dialogue: 0,0:07:11.13,0:07:13.41,Sub,,0,0,0,,{\fad(120,160)}Real sales, not a demo reel.
+Dialogue: 0,0:07:13.89,0:07:14.71,Sub,,0,0,0,,{\fad(120,160)}Picture them walking
+Dialogue: 0,0:07:14.75,0:07:15.77,Sub,,0,0,0,,{\fad(120,160)}out of the factory,
+Dialogue: 0,0:07:15.81,0:07:17.24,Sub,,0,0,0,,{\fad(120,160)}one after another.
+Dialogue: 0,0:07:17.74,0:07:19.19,Sub,,0,0,0,,{\fad(120,160)}This summer, that company
+Dialogue: 0,0:07:19.23,0:07:20.45,Sub,,0,0,0,,{\fad(120,160)}became the first maker
+Dialogue: 0,0:07:20.49,0:07:22.03,Sub,,0,0,0,,{\fad(120,160)}of humanoid robots to go
+Dialogue: 0,0:07:22.07,0:07:23.92,Sub,,0,0,0,,{\fad(120,160)}public in mainland China.
+Dialogue: 0,0:07:24.31,0:07:25.10,Sub,,0,0,0,,{\fad(120,160)}The walking robot
+Dialogue: 0,0:07:25.14,0:07:26.49,Sub,,0,0,0,,{\fad(120,160)}has left the video.
+Dialogue: 0,0:07:26.62,0:07:28.57,Sub,,0,0,0,,{\fad(120,160)}Now it has a price tag.
+Dialogue: 0,0:07:29.37,0:07:30.41,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}17.
+Dialogue: 0,0:07:30.67,0:07:32.75,Sub,,0,0,0,,{\fad(120,160)}A puzzle for pencil and paper.
+Dialogue: 0,0:07:33.20,0:07:34.56,Sub,,0,0,0,,{\fad(120,160)}Scatter some dots.
+Dialogue: 0,0:07:34.78,0:07:36.12,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}How many pairs can you get
+Dialogue: 0,0:07:36.16,0:07:38.27,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}exactly one inch apart?
+Dialogue: 0,0:07:38.70,0:07:39.96,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}For 80 years,
+Dialogue: 0,0:07:40.00,0:07:41.55,Sub,,0,0,0,,{\fad(120,160)}experts thought a neat,
+Dialogue: 0,0:07:41.59,0:07:43.10,Sub,,0,0,0,,{\fad(120,160)}tidy grid was the best
+Dialogue: 0,0:07:43.14,0:07:44.14,Sub,,0,0,0,,{\fad(120,160)}you could do.
+Dialogue: 0,0:07:44.38,0:07:45.23,Sub,,0,0,0,,{\fad(120,160)}Then a machine
+Dialogue: 0,0:07:45.27,0:07:46.74,Sub,,0,0,0,,{\fad(120,160)}found messier patterns,
+Dialogue: 0,0:07:46.78,0:07:47.78,Sub,,0,0,0,,{\fad(120,160)}and they beat it.
+Dialogue: 0,0:07:48.18,0:07:49.72,Sub,,0,0,0,,{\fad(120,160)}How many of our other tidy
+Dialogue: 0,0:07:49.76,0:07:51.98,Sub,,0,0,0,,{\fad(120,160)}answers are only tidy?
+Dialogue: 0,0:07:52.82,0:07:53.82,Sub,,0,0,0,,{\fad(120,160)}16.
+Dialogue: 0,0:07:53.99,0:07:56.11,Sub,,0,0,0,,{\fad(120,160)}A car with nobody up front.
+Dialogue: 0,0:07:56.75,0:07:58.59,Sub,,0,0,0,,{\fad(120,160)}Tonight in Phoenix, someone will
+Dialogue: 0,0:07:58.63,0:08:00.99,Sub,,0,0,0,,{\fad(120,160)}climb into a car with no driver,
+Dialogue: 0,0:08:01.03,0:08:02.22,Sub,,0,0,0,,{\fad(120,160)}and let software watch
+Dialogue: 0,0:08:02.26,0:08:03.26,Sub,,0,0,0,,{\fad(120,160)}the street for them.
+Dialogue: 0,0:08:03.59,0:08:04.98,Sub,,0,0,0,,{\fad(120,160)}No hands on the wheel.
+Dialogue: 0,0:08:05.09,0:08:06.60,Sub,,0,0,0,,{\fad(120,160)}No feet on the pedals.
+Dialogue: 0,0:08:07.06,0:08:08.35,Sub,,0,0,0,,{\fad(120,160)}This year, rides like
+Dialogue: 0,0:08:08.39,0:08:11.19,Sub,,0,0,0,,{\fad(120,160)}that passed 900,000 a week.
+Dialogue: 0,0:08:11.48,0:08:14.20,Sub,,0,0,0,,{\fad(120,160)}Paid rides, in 15 American cities,
+Dialogue: 0,0:08:14.24,0:08:15.87,Sub,,0,0,0,,{\fad(120,160)}from Phoenix to Miami.
+Dialogue: 0,0:08:16.24,0:08:17.35,Sub,,0,0,0,,{\fad(120,160)}Not in a test.
+Dialogue: 0,0:08:17.52,0:08:19.12,Sub,,0,0,0,,{\fad(120,160)}In ordinary traffic.
+Dialogue: 0,0:08:19.69,0:08:20.44,Sub,,0,0,0,,{\fad(120,160)}Every one of those
+Dialogue: 0,0:08:20.48,0:08:21.59,Sub,,0,0,0,,{\fad(120,160)}rides is a person
+Dialogue: 0,0:08:21.63,0:08:23.83,Sub,,0,0,0,,{\fad(120,160)}handing their life to a machine.
+Dialogue: 0,0:08:24.15,0:08:26.23,Sub,,0,0,0,,{\fad(120,160)}And getting out at the other end.
+Dialogue: 0,0:08:27.08,0:08:28.08,Sub,,0,0,0,,{\fad(120,160)}15.
+Dialogue: 0,0:08:28.14,0:08:29.99,Sub,,0,0,0,,{\fad(120,160)}A giant you can download.
+Dialogue: 0,0:08:30.44,0:08:32.23,Sub,,0,0,0,,{\fad(120,160)}This year, a lab in China
+Dialogue: 0,0:08:32.27,0:08:34.08,Sub,,0,0,0,,{\fad(120,160)}released a huge artificial
+Dialogue: 0,0:08:34.12,0:08:35.50,Sub,,0,0,0,,{\fad(120,160)}intelligence model that
+Dialogue: 0,0:08:35.54,0:08:37.01,Sub,,0,0,0,,{\fad(120,160)}anyone can download.
+Dialogue: 0,0:08:37.31,0:08:38.66,Sub,,0,0,0,,{\fad(120,160)}The rules for using it fit
+Dialogue: 0,0:08:38.70,0:08:40.72,Sub,,0,0,0,,{\fad(120,160)}in three short paragraphs.
+Dialogue: 0,0:08:40.83,0:08:42.11,Sub,,0,0,0,,{\fad(120,160)}The same rules people use
+Dialogue: 0,0:08:42.15,0:08:43.90,Sub,,0,0,0,,{\fad(120,160)}for weekend hobby projects.
+Dialogue: 0,0:08:44.11,0:08:45.30,Sub,,0,0,0,,{\fad(120,160)}A US government test
+Dialogue: 0,0:08:45.34,0:08:46.48,Sub,,0,0,0,,{\fad(120,160)}center put it about
+Dialogue: 0,0:08:46.52,0:08:47.51,Sub,,0,0,0,,{\fad(120,160)}eight months behind
+Dialogue: 0,0:08:47.55,0:08:49.35,Sub,,0,0,0,,{\fad(120,160)}the best American models.
+Dialogue: 0,0:08:49.51,0:08:51.15,Sub,,0,0,0,,{\fad(120,160)}Near the top, and a hospital
+Dialogue: 0,0:08:51.19,0:08:53.32,Sub,,0,0,0,,{\fad(120,160)}can run it on its own computers.
+Dialogue: 0,0:08:53.53,0:08:54.93,Sub,,0,0,0,,{\fad(120,160)}Your medical records never
+Dialogue: 0,0:08:54.97,0:08:56.32,Sub,,0,0,0,,{\fad(120,160)}have to leave the building.
+Dialogue: 0,0:08:57.18,0:08:58.18,Sub,,0,0,0,,{\fad(120,160)}14.
+Dialogue: 0,0:08:58.25,0:08:59.27,Sub,,0,0,0,,{\fad(120,160)}Germs that shrug
+Dialogue: 0,0:08:59.31,0:09:01.00,Sub,,0,0,0,,{\fad(120,160)}off our antibiotics.
+Dialogue: 0,0:09:01.45,0:09:02.42,Sub,,0,0,0,,{\fad(120,160)}A machine searched
+Dialogue: 0,0:09:02.46,0:09:04.06,Sub,,0,0,0,,{\fad(120,160)}through 46 billion
+Dialogue: 0,0:09:04.10,0:09:05.90,Sub,,0,0,0,,{\fad(120,160)}molecules that could exist.
+Dialogue: 0,0:09:06.20,0:09:07.31,Sub,,0,0,0,,{\fad(120,160)}Most of them have never
+Dialogue: 0,0:09:07.35,0:09:08.78,Sub,,0,0,0,,{\fad(120,160)}been made by anyone.
+Dialogue: 0,0:09:09.05,0:09:10.35,Sub,,0,0,0,,{\fad(120,160)}It picked out one.
+Dialogue: 0,0:09:10.70,0:09:12.51,Sub,,0,0,0,,{\fad(120,160)}In mice with infected wounds,
+Dialogue: 0,0:09:12.55,0:09:14.08,Sub,,0,0,0,,{\fad(120,160)}that one molecule left
+Dialogue: 0,0:09:14.12,0:09:16.44,Sub,,0,0,0,,{\fad(120,160)}100 times fewer germs.
+Dialogue: 0,0:09:17.32,0:09:18.32,Sub,,0,0,0,,{\fad(120,160)}13.
+Dialogue: 0,0:09:18.44,0:09:20.00,Sub,,0,0,0,,{\fad(120,160)}Your kid's math tutor.
+Dialogue: 0,0:09:20.45,0:09:21.48,Sub,,0,0,0,,{\fad(120,160)}Would you want a machine
+Dialogue: 0,0:09:21.52,0:09:22.94,Sub,,0,0,0,,{\fad(120,160)}writing to your child?
+Dialogue: 0,0:09:24.48,0:09:25.29,Sub,,0,0,0,,{\fad(120,160)}Picture a kid
+Dialogue: 0,0:09:25.33,0:09:26.78,Sub,,0,0,0,,{\fad(120,160)}in a British classroom,
+Dialogue: 0,0:09:26.82,0:09:28.44,Sub,,0,0,0,,{\fad(120,160)}stuck on a math problem.
+Dialogue: 0,0:09:28.77,0:09:30.81,Sub,,0,0,0,,{\fad(120,160)}A message from the tutor pops up.
+Dialogue: 0,0:09:31.27,0:09:33.33,Sub,,0,0,0,,{\fad(120,160)}The tutor is a real person.
+Dialogue: 0,0:09:33.63,0:09:34.44,Sub,,0,0,0,,{\fad(120,160)}But the words were
+Dialogue: 0,0:09:34.48,0:09:36.13,Sub,,0,0,0,,{\fad(120,160)}drafted by a machine.
+Dialogue: 0,0:09:36.57,0:09:38.82,Sub,,0,0,0,,{\fad(120,160)}In 10 ordinary public schools,
+Dialogue: 0,0:09:38.86,0:09:39.82,Sub,,0,0,0,,{\fad(120,160)}that happened almost
+Dialogue: 0,0:09:39.86,0:09:41.82,Sub,,0,0,0,,{\fad(120,160)}100,000 times.
+Dialogue: 0,0:09:42.06,0:09:44.78,Sub,,0,0,0,,{\fad(120,160)}19 times out of 20, the tutor sent
+Dialogue: 0,0:09:44.82,0:09:46.98,Sub,,0,0,0,,{\fad(120,160)}the draft without changing a word.
+Dialogue: 0,0:09:47.31,0:09:48.57,Sub,,0,0,0,,{\fad(120,160)}By its maker's count,
+Dialogue: 0,0:09:48.61,0:09:49.86,Sub,,0,0,0,,{\fad(120,160)}it made mistakes about
+Dialogue: 0,0:09:49.90,0:09:52.01,Sub,,0,0,0,,{\fad(120,160)}as rarely as expert tutors.
+Dialogue: 0,0:09:52.42,0:09:53.79,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Did the kids learn more?
+Dialogue: 0,0:09:54.12,0:09:55.41,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}On the outside exam,
+Dialogue: 0,0:09:55.45,0:09:56.35,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}no more than kids
+Dialogue: 0,0:09:56.39,0:09:57.89,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}with no tutor at all.
+Dialogue: 0,0:09:58.47,0:09:59.83,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}The machine doesn't teach
+Dialogue: 0,0:09:59.87,0:10:01.12,Sub,,0,0,0,,{\fad(120,160)}better than a person.
+Dialogue: 0,0:10:01.33,0:10:03.00,Sub,,0,0,0,,{\fad(120,160)}It writes the first draft.
+Dialogue: 0,0:10:03.16,0:10:04.88,Sub,,0,0,0,,{\fad(120,160)}And a person still decides
+Dialogue: 0,0:10:04.92,0:10:06.36,Sub,,0,0,0,,{\fad(120,160)}what your child reads.
+Dialogue: 0,0:10:07.18,0:10:08.13,Sub,,0,0,0,,{\fad(120,160)}12.
+Dialogue: 0,0:10:08.17,0:10:10.26,Sub,,0,0,0,,{\fad(120,160)}A recipe that kept failing.
+Dialogue: 0,0:10:10.73,0:10:12.47,Sub,,0,0,0,,{\fad(120,160)}A machine came up with a new way
+Dialogue: 0,0:10:12.51,0:10:13.70,Sub,,0,0,0,,{\fad(120,160)}to build a shape found
+Dialogue: 0,0:10:13.74,0:10:15.14,Sub,,0,0,0,,{\fad(120,160)}in many medicines.
+Dialogue: 0,0:10:15.32,0:10:17.84,Sub,,0,0,0,,{\fad(120,160)}Snip one atom out of a molecule.
+Dialogue: 0,0:10:18.00,0:10:20.44,Sub,,0,0,0,,{\fad(120,160)}Stitch two common pieces together.
+Dialogue: 0,0:10:20.66,0:10:22.33,Sub,,0,0,0,,{\fad(120,160)}Robots ran the plan.
+Dialogue: 0,0:10:22.54,0:10:24.98,Sub,,0,0,0,,{\fad(120,160)}384 tries.
+Dialogue: 0,0:10:25.02,0:10:26.82,Sub,,0,0,0,,{\fad(120,160)}Almost every one failed.
+Dialogue: 0,0:10:27.03,0:10:28.84,Sub,,0,0,0,,{\fad(120,160)}Two ingredients clashed.
+Dialogue: 0,0:10:29.02,0:10:30.32,Sub,,0,0,0,,{\fad(120,160)}Neither the people nor
+Dialogue: 0,0:10:30.36,0:10:32.18,Sub,,0,0,0,,{\fad(120,160)}the machine had seen it coming.
+Dialogue: 0,0:10:32.33,0:10:34.23,Sub,,0,0,0,,{\fad(120,160)}A month later, the team says,
+Dialogue: 0,0:10:34.38,0:10:36.42,Sub,,0,0,0,,{\fad(120,160)}it worked six times out of seven.
+Dialogue: 0,0:10:37.24,0:10:38.18,Sub,,0,0,0,,{\fad(120,160)}11.
+Dialogue: 0,0:10:38.22,0:10:40.21,Sub,,0,0,0,,{\fad(120,160)}The math of flowing water.
+Dialogue: 0,0:10:40.66,0:10:41.78,Sub,,0,0,0,,{\fad(120,160)}The same equations
+Dialogue: 0,0:10:41.82,0:10:42.95,Sub,,0,0,0,,{\fad(120,160)}describe everything
+Dialogue: 0,0:10:42.99,0:10:43.80,Sub,,0,0,0,,{\fad(120,160)}from the tap in your
+Dialogue: 0,0:10:43.84,0:10:45.80,Sub,,0,0,0,,{\fad(120,160)}kitchen to an ocean wave.
+Dialogue: 0,0:10:46.14,0:10:46.97,Sub,,0,0,0,,{\fad(120,160)}Picture a tiny
+Dialogue: 0,0:10:47.01,0:10:48.61,Sub,,0,0,0,,{\fad(120,160)}whirlpool in that water,
+Dialogue: 0,0:10:48.65,0:10:50.71,Sub,,0,0,0,,{\fad(120,160)}spinning faster and faster,
+Dialogue: 0,0:10:50.81,0:10:51.83,Sub,,0,0,0,,{\fad(120,160)}until the math says
+Dialogue: 0,0:10:51.87,0:10:53.84,Sub,,0,0,0,,{\fad(120,160)}it spins infinitely fast.
+Dialogue: 0,0:10:54.06,0:10:55.88,Sub,,0,0,0,,{\fad(120,160)}Real water can't do that.
+Dialogue: 0,0:10:56.03,0:10:57.83,Sub,,0,0,0,,{\fad(120,160)}If the equations say it can,
+Dialogue: 0,0:10:57.87,0:10:58.87,Sub,,0,0,0,,{\fad(120,160)}they have broken.
+Dialogue: 0,0:10:59.05,0:11:00.25,Sub,,0,0,0,,{\fad(120,160)}Nobody knew if that
+Dialogue: 0,0:11:00.29,0:11:01.52,Sub,,0,0,0,,{\fad(120,160)}could ever happen.
+Dialogue: 0,0:11:01.72,0:11:04.03,Sub,,0,0,0,,{\fad(120,160)}This year, 10,000 programs
+Dialogue: 0,0:11:04.07,0:11:05.59,Sub,,0,0,0,,{\fad(120,160)}went after it at once.
+Dialogue: 0,0:11:05.76,0:11:06.83,Sub,,0,0,0,,{\fad(120,160)}In four days,
+Dialogue: 0,0:11:06.87,0:11:08.56,Sub,,0,0,0,,{\fad(120,160)}they found how it breaks.
+Dialogue: 0,0:11:09.67,0:11:11.71,Sub,,0,0,0,,{\fad(120,160)}20 down, 10 to go.
+Dialogue: 0,0:11:11.98,0:11:13.10,Sub,,0,0,0,,{\fad(120,160)}Each of these breakthroughs
+Dialogue: 0,0:11:13.14,0:11:14.74,Sub,,0,0,0,,{\fad(120,160)}could help every family,
+Dialogue: 0,0:11:14.78,0:11:16.63,Sub,,0,0,0,,{\fad(120,160)}or just a handful of people.
+Dialogue: 0,0:11:16.97,0:11:17.91,Sub,,0,0,0,,{\fad(120,160)}This channel is here
+Dialogue: 0,0:11:17.95,0:11:19.31,Sub,,0,0,0,,{\fad(120,160)}so that superintelligence
+Dialogue: 0,0:11:19.35,0:11:21.40,Sub,,0,0,0,,{\fad(120,160)}ends up being good for everyone.
+Dialogue: 0,0:11:21.73,0:11:22.73,Sub,,0,0,0,,{\fad(120,160)}Are you with us?
+Dialogue: 0,0:11:22.85,0:11:23.91,Sub,,0,0,0,,{\fad(120,160)}Then subscribe.
+Dialogue: 0,0:11:24.47,0:11:25.59,Sub,,0,0,0,,{\fad(120,160)}Want to learn how films
+Dialogue: 0,0:11:25.63,0:11:26.72,Sub,,0,0,0,,{\fad(120,160)}like this are made?
+Dialogue: 0,0:11:27.17,0:11:28.86,Sub,,0,0,0,,{\fad(120,160)}I will share my knowledge soon.
+Dialogue: 0,0:11:29.30,0:11:30.10,Sub,,0,0,0,,{\fad(120,160)}The waitlist is in
+Dialogue: 0,0:11:30.14,0:11:31.44,Sub,,0,0,0,,{\fad(120,160)}the pinned comment.
+Dialogue: 0,0:11:32.56,0:11:33.97,Sub,,0,0,0,,{\fad(120,160)}Before the top 10,
+Dialogue: 0,0:11:34.01,0:11:35.03,Sub,,0,0,0,,{\fad(120,160)}two headlines you may
+Dialogue: 0,0:11:35.07,0:11:36.32,Sub,,0,0,0,,{\fad(120,160)}have seen this year.
+Dialogue: 0,0:11:36.57,0:11:38.17,Sub,,0,0,0,,{\fad(120,160)}Neither one held up.
+Dialogue: 0,0:11:38.65,0:11:40.44,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}"Artificial general intelligence
+Dialogue: 0,0:11:40.48,0:11:42.63,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}has arrived," said the first.
+Dialogue: 0,0:11:42.97,0:11:44.50,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Its near-perfect score
+Dialogue: 0,0:11:44.54,0:11:45.51,Sub,,0,0,0,,{\fad(120,160)}on a famous puzzle
+Dialogue: 0,0:11:45.55,0:11:46.49,Sub,,0,0,0,,{\fad(120,160)}test came from the
+Dialogue: 0,0:11:46.53,0:11:48.17,Sub,,0,0,0,,{\fad(120,160)}maker's own setup.
+Dialogue: 0,0:11:48.54,0:11:49.79,Sub,,0,0,0,,{\fad(120,160)}Under the standard rules,
+Dialogue: 0,0:11:49.83,0:11:51.96,Sub,,0,0,0,,{\fad(120,160)}it scored 63%.
+Dialogue: 0,0:11:52.12,0:11:53.86,Sub,,0,0,0,,{\fad(120,160)}Fewer than two out of three.
+Dialogue: 0,0:11:54.25,0:11:55.61,Sub,,0,0,0,,{\fad(120,160)}Good, but a long way
+Dialogue: 0,0:11:55.65,0:11:56.69,Sub,,0,0,0,,{\fad(120,160)}from the headline.
+Dialogue: 0,0:11:57.13,0:11:59.13,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}"A brain chip will soon let blind
+Dialogue: 0,0:11:59.17,0:12:01.25,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}people see," said the second.
+Dialogue: 0,0:12:01.59,0:12:03.06,Sub,,0,0,0,,{\fad(120,160)}Nobody received that sight
+Dialogue: 0,0:12:03.10,0:12:04.28,Sub,,0,0,0,,{\fad(120,160)}implant this year.
+Dialogue: 0,0:12:04.49,0:12:06.08,Sub,,0,0,0,,{\fad(120,160)}Loud claims make it harder
+Dialogue: 0,0:12:06.12,0:12:07.50,Sub,,0,0,0,,{\fad(120,160)}to see the real ones.
+Dialogue: 0,0:12:08.09,0:12:09.14,Sub,,0,0,0,,{\fad(120,160)}And the real list
+Dialogue: 0,0:12:09.18,0:12:10.84,Sub,,0,0,0,,{\fad(120,160)}doesn't need any of that.
+Dialogue: 0,0:12:10.95,0:12:12.69,Sub,,0,0,0,,{\fad(120,160)}It's strange enough as it is.
+Dialogue: 0,0:12:12.93,0:12:15.28,Sub,,0,0,0,,{\fad(120,160)}The top three are stranger still.
+Dialogue: 0,0:12:15.60,0:12:17.82,Sub,,0,0,0,,{\fad(120,160)}One was buried by a volcano.
+Dialogue: 0,0:12:18.08,0:12:21.08,Sub,,0,0,0,,{\fad(120,160)}One is 167 years old.
+Dialogue: 0,0:12:21.36,0:12:22.96,Sub,,0,0,0,,{\fad(120,160)}And one begins with that word
+Dialogue: 0,0:12:23.00,0:12:24.16,Sub,,0,0,0,,{\fad(120,160)}from the clinic.
+Dialogue: 0,0:12:25.68,0:12:26.58,Sub,,0,0,0,,{\fad(120,160)}10.
+Dialogue: 0,0:12:26.62,0:12:28.10,Sub,,0,0,0,,{\fad(120,160)}Too few doctors.
+Dialogue: 0,0:12:28.55,0:12:30.19,Sub,,0,0,0,,{\fad(120,160)}In Sweden, there aren't enough
+Dialogue: 0,0:12:30.23,0:12:31.30,Sub,,0,0,0,,{\fad(120,160)}doctors to read
+Dialogue: 0,0:12:31.34,0:12:33.13,Sub,,0,0,0,,{\fad(120,160)}every mammogram twice.
+Dialogue: 0,0:12:33.46,0:12:34.34,Sub,,0,0,0,,{\fad(120,160)}If your wife,
+Dialogue: 0,0:12:34.38,0:12:35.46,Sub,,0,0,0,,{\fad(120,160)}your sister or your
+Dialogue: 0,0:12:35.50,0:12:36.86,Sub,,0,0,0,,{\fad(120,160)}mother goes for one,
+Dialogue: 0,0:12:36.95,0:12:38.85,Sub,,0,0,0,,{\fad(120,160)}someone has to read the picture.
+Dialogue: 0,0:12:39.20,0:12:41.36,Sub,,0,0,0,,{\fad(120,160)}In Malmö, Kristina Lång leads
+Dialogue: 0,0:12:41.40,0:12:42.48,Sub,,0,0,0,,{\fad(120,160)}a screening trial
+Dialogue: 0,0:12:42.52,0:12:44.09,Sub,,0,0,0,,{\fad(120,160)}that tests a way out.
+Dialogue: 0,0:12:44.21,0:12:46.43,Sub,,0,0,0,,{\fad(120,160)}So a machine reads them too.
+Dialogue: 0,0:12:47.04,0:12:48.08,Sub,,0,0,0,,{\fad(120,160)}One of the researchers
+Dialogue: 0,0:12:48.12,0:12:48.82,Sub,,0,0,0,,{\fad(120,160)}on the trial
+Dialogue: 0,0:12:48.86,0:12:51.09,Sub,,0,0,0,,{\fad(120,160)}explains who still makes the call.
+Dialogue: 0,0:12:51.51,0:12:52.69,Sub,,0,0,0,,{\fad(120,160)}"The breast radiologist
+Dialogue: 0,0:12:52.73,0:12:53.58,Sub,,0,0,0,,{\fad(120,160)}was still the one
+Dialogue: 0,0:12:53.62,0:12:54.06,Sub,,0,0,0,,{\fad(120,160)}who made the
+Dialogue: 0,0:12:54.10,0:12:55.83,Sub,,0,0,0,,{\fad(120,160)}final recall decision.
+Dialogue: 0,0:12:56.00,0:12:57.23,Sub,,0,0,0,,{\fad(120,160)}So at this point,
+Dialogue: 0,0:12:57.27,0:12:58.63,Sub,,0,0,0,,{\fad(120,160)}artificial intelligence is
+Dialogue: 0,0:12:58.67,0:13:00.10,Sub,,0,0,0,,{\fad(120,160)}not taking over."
+Dialogue: 0,0:13:00.65,0:13:01.94,Sub,,0,0,0,,{\fad(120,160)}This year, the trial
+Dialogue: 0,0:13:01.98,0:13:03.56,Sub,,0,0,0,,{\fad(120,160)}reported its answer.
+Dialogue: 0,0:13:03.86,0:13:05.01,Sub,,0,0,0,,{\fad(120,160)}Without the machine,
+Dialogue: 0,0:13:05.05,0:13:06.18,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}screening caught about
+Dialogue: 0,0:13:06.22,0:13:09.20,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}74 of every 100 cancers.
+Dialogue: 0,0:13:09.40,0:13:11.98,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}With it, about 80, without calling
+Dialogue: 0,0:13:12.02,0:13:12.83,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}more healthy women
+Dialogue: 0,0:13:12.87,0:13:14.15,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}back by mistake.
+Dialogue: 0,0:13:14.49,0:13:16.05,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}That's six more women,
+Dialogue: 0,0:13:16.09,0:13:18.21,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}out of every 100 with cancer.
+Dialogue: 0,0:13:18.52,0:13:19.52,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Found.
+Dialogue: 0,0:13:20.05,0:13:20.95,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}9.
+Dialogue: 0,0:13:20.99,0:13:22.64,Sub,,0,0,0,,{\fad(120,160)}The force inside every
+Dialogue: 0,0:13:22.68,0:13:24.01,Sub,,0,0,0,,{\fad(120,160)}atom of your body.
+Dialogue: 0,0:13:24.69,0:13:26.00,Sub,,0,0,0,,{\fad(120,160)}At the center of every
+Dialogue: 0,0:13:26.04,0:13:28.22,Sub,,0,0,0,,{\fad(120,160)}atom sits a tiny core.
+Dialogue: 0,0:13:28.49,0:13:30.17,Sub,,0,0,0,,{\fad(120,160)}Something holds it together.
+Dialogue: 0,0:13:30.48,0:13:31.66,Sub,,0,0,0,,{\fad(120,160)}Without that grip,
+Dialogue: 0,0:13:31.70,0:13:32.87,Sub,,0,0,0,,{\fad(120,160)}the center of every
+Dialogue: 0,0:13:32.91,0:13:35.23,Sub,,0,0,0,,{\fad(120,160)}atom in your body would fly apart.
+Dialogue: 0,0:13:35.58,0:13:37.08,Sub,,0,0,0,,{\fad(120,160)}Physicists have equations
+Dialogue: 0,0:13:37.12,0:13:38.14,Sub,,0,0,0,,{\fad(120,160)}for that force.
+Dialogue: 0,0:13:38.36,0:13:40.14,Sub,,0,0,0,,{\fad(120,160)}But nobody had ever proved
+Dialogue: 0,0:13:40.18,0:13:42.36,Sub,,0,0,0,,{\fad(120,160)}that those equations truly add up.
+Dialogue: 0,0:13:42.59,0:13:43.93,Sub,,0,0,0,,{\fad(120,160)}This year, a system
+Dialogue: 0,0:13:43.97,0:13:45.07,Sub,,0,0,0,,{\fad(120,160)}built by an artificial
+Dialogue: 0,0:13:45.11,0:13:46.58,Sub,,0,0,0,,{\fad(120,160)}intelligence company wrote
+Dialogue: 0,0:13:46.62,0:13:48.10,Sub,,0,0,0,,{\fad(120,160)}a proof that they do.
+Dialogue: 0,0:13:48.39,0:13:49.30,Sub,,0,0,0,,{\fad(120,160)}Five of the world's
+Dialogue: 0,0:13:49.34,0:13:50.67,Sub,,0,0,0,,{\fad(120,160)}leading physicists,
+Dialogue: 0,0:13:50.71,0:13:52.18,Sub,,0,0,0,,{\fad(120,160)}led by the Nobel Prize winner
+Dialogue: 0,0:13:52.22,0:13:54.17,Sub,,0,0,0,,{\fad(120,160)}David Gross, checked it.
+Dialogue: 0,0:13:54.72,0:13:56.05,Sub,,0,0,0,,{\fad(120,160)}They are independent,
+Dialogue: 0,0:13:56.09,0:13:57.25,Sub,,0,0,0,,{\fad(120,160)}and in November
+Dialogue: 0,0:13:57.29,0:13:58.68,Sub,,0,0,0,,{\fad(120,160)}they said it holds.
+Dialogue: 0,0:13:58.99,0:14:00.74,Sub,,0,0,0,,{\fad(120,160)}But they also said they don't
+Dialogue: 0,0:14:00.78,0:14:02.56,Sub,,0,0,0,,{\fad(120,160)}fully understand it yet.
+Dialogue: 0,0:14:02.67,0:14:04.05,Sub,,0,0,0,,{\fad(120,160)}A machine wrote it.
+Dialogue: 0,0:14:04.88,0:14:05.71,Sub,,0,0,0,,{\fad(120,160)}8.
+Dialogue: 0,0:14:05.75,0:14:07.99,Sub,,0,0,0,,{\fad(120,160)}A coastline in storm season.
+Dialogue: 0,0:14:08.49,0:14:10.00,Sub,,0,0,0,,{\fad(120,160)}If you live near the water,
+Dialogue: 0,0:14:10.04,0:14:12.04,Sub,,0,0,0,,{\fad(120,160)}you know what one day is worth.
+Dialogue: 0,0:14:12.40,0:14:14.24,Sub,,0,0,0,,{\fad(120,160)}A weather model now gives an extra
+Dialogue: 0,0:14:14.28,0:14:16.29,Sub,,0,0,0,,{\fad(120,160)}day of warning before a hurricane.
+Dialogue: 0,0:14:16.61,0:14:17.61,Sub,,0,0,0,,{\fad(120,160)}A day is enough
+Dialogue: 0,0:14:17.65,0:14:19.00,Sub,,0,0,0,,{\fad(120,160)}to board up the windows,
+Dialogue: 0,0:14:19.04,0:14:19.85,Sub,,0,0,0,,{\fad(120,160)}fill the car,
+Dialogue: 0,0:14:19.89,0:14:21.39,Sub,,0,0,0,,{\fad(120,160)}and get your family out.
+Dialogue: 0,0:14:21.74,0:14:22.97,Sub,,0,0,0,,{\fad(120,160)}And once, it flagged
+Dialogue: 0,0:14:23.01,0:14:24.08,Sub,,0,0,0,,{\fad(120,160)}a storm a full
+Dialogue: 0,0:14:24.12,0:14:25.34,Sub,,0,0,0,,{\fad(120,160)}week before that storm
+Dialogue: 0,0:14:25.38,0:14:26.59,Sub,,0,0,0,,{\fad(120,160)}had even formed.
+Dialogue: 0,0:14:26.78,0:14:28.00,Sub,,0,0,0,,{\fad(120,160)}It saw a hurricane
+Dialogue: 0,0:14:28.04,0:14:29.67,Sub,,0,0,0,,{\fad(120,160)}that didn't exist yet.
+Dialogue: 0,0:14:30.47,0:14:31.34,Sub,,0,0,0,,{\fad(120,160)}7.
+Dialogue: 0,0:14:31.38,0:14:32.61,Sub,,0,0,0,,{\fad(120,160)}A plan that was supposed
+Dialogue: 0,0:14:32.65,0:14:34.31,Sub,,0,0,0,,{\fad(120,160)}to take five years.
+Dialogue: 0,0:14:34.76,0:14:35.60,Sub,,0,0,0,,{\fad(120,160)}Fermat's Last
+Dialogue: 0,0:14:35.64,0:14:36.90,Sub,,0,0,0,,{\fad(120,160)}Theorem took humanity
+Dialogue: 0,0:14:36.94,0:14:37.77,Sub,,0,0,0,,{\fad(120,160)}three and a half
+Dialogue: 0,0:14:37.81,0:14:39.36,Sub,,0,0,0,,{\fad(120,160)}centuries to prove.
+Dialogue: 0,0:14:39.80,0:14:41.59,Sub,,0,0,0,,{\fad(120,160)}Most proofs are trusted because
+Dialogue: 0,0:14:41.63,0:14:43.36,Sub,,0,0,0,,{\fad(120,160)}experts say they're right.
+Dialogue: 0,0:14:43.57,0:14:44.89,Sub,,0,0,0,,{\fad(120,160)}A computer-checked proof
+Dialogue: 0,0:14:44.93,0:14:46.49,Sub,,0,0,0,,{\fad(120,160)}needs nobody's word.
+Dialogue: 0,0:14:46.74,0:14:48.01,Sub,,0,0,0,,{\fad(120,160)}But for a computer,
+Dialogue: 0,0:14:48.05,0:14:50.29,Sub,,0,0,0,,{\fad(120,160)}every step has to be spelled out.
+Dialogue: 0,0:14:50.33,0:14:51.93,Sub,,0,0,0,,{\fad(120,160)}Nothing can be skipped.
+Dialogue: 0,0:14:52.26,0:14:54.00,Sub,,0,0,0,,{\fad(120,160)}Kevin Buzzard leads the project
+Dialogue: 0,0:14:54.04,0:14:55.91,Sub,,0,0,0,,{\fad(120,160)}to rebuild Fermat's proof,
+Dialogue: 0,0:14:55.95,0:14:57.07,Sub,,0,0,0,,{\fad(120,160)}so that a computer can
+Dialogue: 0,0:14:57.11,0:14:59.07,Sub,,0,0,0,,{\fad(120,160)}check every single step.
+Dialogue: 0,0:14:59.33,0:15:00.24,Sub,,0,0,0,,{\fad(120,160)}His team planned
+Dialogue: 0,0:15:00.28,0:15:01.90,Sub,,0,0,0,,{\fad(120,160)}five years for it.
+Dialogue: 0,0:15:02.45,0:15:04.69,Sub,,0,0,0,,{\fad(120,160)}Then a machine took a run at it.
+Dialogue: 0,0:15:04.86,0:15:05.60,Sub,,0,0,0,,{\fad(120,160)}Buzzard went through
+Dialogue: 0,0:15:05.64,0:15:06.89,Sub,,0,0,0,,{\fad(120,160)}its version himself.
+Dialogue: 0,0:15:07.27,0:15:08.17,Sub,,0,0,0,,{\fad(120,160)}It holds.
+Dialogue: 0,0:15:08.21,0:15:10.65,Sub,,0,0,0,,{\fad(120,160)}The machine had needed 11 days.
+Dialogue: 0,0:15:11.44,0:15:12.29,Sub,,0,0,0,,{\fad(120,160)}6.
+Dialogue: 0,0:15:12.33,0:15:13.41,Sub,,0,0,0,,{\fad(120,160)}The little padlock
+Dialogue: 0,0:15:13.45,0:15:15.01,Sub,,0,0,0,,{\fad(120,160)}next to a web address.
+Dialogue: 0,0:15:16.55,0:15:17.31,Sub,,0,0,0,,{\fad(120,160)}It's what keeps your
+Dialogue: 0,0:15:17.35,0:15:18.97,Sub,,0,0,0,,{\fad(120,160)}bank login private.
+Dialogue: 0,0:15:19.06,0:15:20.36,Sub,,0,0,0,,{\fad(120,160)}Your messages, too.
+Dialogue: 0,0:15:20.74,0:15:22.10,Sub,,0,0,0,,{\fad(120,160)}This year, two labs
+Dialogue: 0,0:15:22.14,0:15:23.22,Sub,,0,0,0,,{\fad(120,160)}said their artificial
+Dialogue: 0,0:15:23.26,0:15:24.52,Sub,,0,0,0,,{\fad(120,160)}intelligence had spotted
+Dialogue: 0,0:15:24.56,0:15:26.44,Sub,,0,0,0,,{\fad(120,160)}hidden cracks behind it.
+Dialogue: 0,0:15:26.71,0:15:27.90,Sub,,0,0,0,,{\fad(120,160)}The cracks themselves
+Dialogue: 0,0:15:27.94,0:15:29.23,Sub,,0,0,0,,{\fad(120,160)}are still secret.
+Dialogue: 0,0:15:29.45,0:15:31.66,Sub,,0,0,0,,{\fad(120,160)}But nobody is waiting to find out.
+Dialogue: 0,0:15:31.82,0:15:33.29,Sub,,0,0,0,,{\fad(120,160)}Changing the locks of the whole
+Dialogue: 0,0:15:33.33,0:15:35.40,Sub,,0,0,0,,{\fad(120,160)}internet is a huge job.
+Dialogue: 0,0:15:35.63,0:15:36.91,Sub,,0,0,0,,{\fad(120,160)}And the finish line just
+Dialogue: 0,0:15:36.95,0:15:38.63,Sub,,0,0,0,,{\fad(120,160)}moved two years closer.
+Dialogue: 0,0:15:39.47,0:15:40.30,Sub,,0,0,0,,{\fad(120,160)}5.
+Dialogue: 0,0:15:40.34,0:15:41.17,Sub,,0,0,0,,{\fad(120,160)}The research your
+Dialogue: 0,0:15:41.21,0:15:42.70,Sub,,0,0,0,,{\fad(120,160)}doctor relies on.
+Dialogue: 0,0:15:43.30,0:15:44.21,Sub,,0,0,0,,{\fad(120,160)}Every new cancer
+Dialogue: 0,0:15:44.25,0:15:45.23,Sub,,0,0,0,,{\fad(120,160)}treatment is built
+Dialogue: 0,0:15:45.27,0:15:47.39,Sub,,0,0,0,,{\fad(120,160)}on studies that came before it.
+Dialogue: 0,0:15:47.60,0:15:48.93,Sub,,0,0,0,,{\fad(120,160)}Your doctor can't read
+Dialogue: 0,0:15:48.97,0:15:50.04,Sub,,0,0,0,,{\fad(120,160)}every one of them.
+Dialogue: 0,0:15:50.18,0:15:51.18,Sub,,0,0,0,,{\fad(120,160)}Nobody can.
+Dialogue: 0,0:15:51.59,0:15:53.15,Sub,,0,0,0,,{\fad(120,160)}This year, a machine read
+Dialogue: 0,0:15:53.19,0:15:55.31,Sub,,0,0,0,,{\fad(120,160)}millions of those cancer studies.
+Dialogue: 0,0:15:55.58,0:15:56.72,Sub,,0,0,0,,{\fad(120,160)}It looked for the writing
+Dialogue: 0,0:15:56.76,0:15:58.61,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}fingerprints of paper mills.
+Dialogue: 0,0:15:58.87,0:15:59.75,Sub,,0,0,0,,{\fad(120,160)}Those are businesses
+Dialogue: 0,0:15:59.79,0:16:01.57,Sub,,0,0,0,,{\fad(120,160)}that sell fake research.
+Dialogue: 0,0:16:01.90,0:16:02.74,Sub,,0,0,0,,{\fad(120,160)}It can't prove
+Dialogue: 0,0:16:02.78,0:16:04.08,Sub,,0,0,0,,{\fad(120,160)}that a paper is fake.
+Dialogue: 0,0:16:04.18,0:16:06.31,Sub,,0,0,0,,{\fad(120,160)}It only says how likely that is.
+Dialogue: 0,0:16:06.72,0:16:07.80,Sub,,0,0,0,,{\fad(120,160)}Three journals now
+Dialogue: 0,0:16:07.84,0:16:09.32,Sub,,0,0,0,,{\fad(120,160)}run it on new papers,
+Dialogue: 0,0:16:09.36,0:16:11.48,Sub,,0,0,0,,{\fad(120,160)}before any expert reviews them.
+Dialogue: 0,0:16:12.07,0:16:13.67,Sub,,0,0,0,,{\fad(120,160)}In the early 2000s,
+Dialogue: 0,0:16:13.71,0:16:14.72,Sub,,0,0,0,,{\fad(120,160)}about one paper
+Dialogue: 0,0:16:14.76,0:16:17.15,Sub,,0,0,0,,{\fad(120,160)}in 100 carried those fingerprints.
+Dialogue: 0,0:16:17.39,0:16:20.42,Sub,,0,0,0,,{\fad(120,160)}By 2022, about one in six.
+Dialogue: 0,0:16:21.28,0:16:22.10,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}4.
+Dialogue: 0,0:16:22.14,0:16:24.43,Sub,,0,0,0,,{\fad(120,160)}A grandmother who lost her voice.
+Dialogue: 0,0:16:25.00,0:16:26.32,Sub,,0,0,0,,{\fad(120,160)}Mary, from Michigan,
+Dialogue: 0,0:16:26.36,0:16:28.28,Sub,,0,0,0,,{\fad(120,160)}can hardly speak anymore.
+Dialogue: 0,0:16:28.51,0:16:30.13,Sub,,0,0,0,,{\fad(120,160)}So far, she is the only
+Dialogue: 0,0:16:30.17,0:16:31.88,Sub,,0,0,0,,{\fad(120,160)}person with this brain chip.
+Dialogue: 0,0:16:32.06,0:16:33.05,Sub,,0,0,0,,{\fad(120,160)}It turns the words she
+Dialogue: 0,0:16:33.09,0:16:35.12,Sub,,0,0,0,,{\fad(120,160)}wants to say into sound.
+Dialogue: 0,0:16:35.35,0:16:37.35,Sub,,0,0,0,,{\fad(120,160)}And the voice isn't a robot's.
+Dialogue: 0,0:16:37.40,0:16:38.40,Sub,,0,0,0,,{\fad(120,160)}It's her own,
+Dialogue: 0,0:16:38.45,0:16:40.21,Sub,,0,0,0,,{\fad(120,160)}rebuilt from a home video.
+Dialogue: 0,0:16:40.46,0:16:42.47,Sub,,0,0,0,,{\fad(120,160)}The first sentence she chose was:
+Dialogue: 0,0:16:42.67,0:16:44.92,Sub,,0,0,0,,{\fad(120,160)}"Okay, I have a lot to say."
+Dialogue: 0,0:16:45.26,0:16:47.30,Sub,,0,0,0,,{\fad(120,160)}Then she called her grandchildren.
+Dialogue: 0,0:16:47.58,0:16:48.77,Sub,,0,0,0,,{\fad(120,160)}On the other end of the line,
+Dialogue: 0,0:16:48.81,0:16:50.54,Sub,,0,0,0,,{\fad(120,160)}they didn't hear a machine.
+Dialogue: 0,0:16:50.71,0:16:52.24,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}They heard their grandmother.
+Dialogue: 0,0:16:52.45,0:16:53.94,Sub,,0,0,0,,{\fad(120,160)}In her own voice.
+Dialogue: 0,0:16:55.09,0:16:55.89,Sub,,0,0,0,,{\fad(120,160)}3.
+Dialogue: 0,0:16:55.93,0:16:58.24,Sub,,0,0,0,,{\fad(120,160)}A scroll, burned by the volcano
+Dialogue: 0,0:16:58.28,0:16:59.72,Sub,,0,0,0,,{\fad(120,160)}that buried Pompeii.
+Dialogue: 0,0:17:00.39,0:17:02.13,Sub,,0,0,0,,{\fad(120,160)}Almost 2,000 years ago,
+Dialogue: 0,0:17:02.17,0:17:03.41,Sub,,0,0,0,,{\fad(120,160)}the eruption turned
+Dialogue: 0,0:17:03.45,0:17:04.63,Sub,,0,0,0,,{\fad(120,160)}it to charcoal.
+Dialogue: 0,0:17:05.05,0:17:06.69,Sub,,0,0,0,,{\fad(120,160)}The last person to read it all
+Dialogue: 0,0:17:06.73,0:17:08.69,Sub,,0,0,0,,{\fad(120,160)}lived before the eruption.
+Dialogue: 0,0:17:08.98,0:17:10.93,Sub,,0,0,0,,{\fad(120,160)}Since then, every attempt to read
+Dialogue: 0,0:17:10.97,0:17:12.97,Sub,,0,0,0,,{\fad(120,160)}it has destroyed a piece of it.
+Dialogue: 0,0:17:13.34,0:17:14.48,Sub,,0,0,0,,{\fad(120,160)}So how do you read
+Dialogue: 0,0:17:14.52,0:17:16.09,Sub,,0,0,0,,{\fad(120,160)}a book you can't open?
+Dialogue: 0,0:17:16.39,0:17:18.58,Sub,,0,0,0,,{\fad(120,160)}You scan it, still rolled up.
+Dialogue: 0,0:17:18.92,0:17:20.84,Sub,,0,0,0,,{\fad(120,160)}Inside, the ink is almost
+Dialogue: 0,0:17:20.88,0:17:22.77,Sub,,0,0,0,,{\fad(120,160)}invisible against the charcoal.
+Dialogue: 0,0:17:22.96,0:17:24.21,Sub,,0,0,0,,{\fad(120,160)}Black on black.
+Dialogue: 0,0:17:24.48,0:17:25.57,Sub,,0,0,0,,{\fad(120,160)}But a machine learned
+Dialogue: 0,0:17:25.61,0:17:27.25,Sub,,0,0,0,,{\fad(120,160)}to spot the ink anyway.
+Dialogue: 0,0:17:27.53,0:17:29.99,Sub,,0,0,0,,{\fad(120,160)}Then scholars checked every line.
+Dialogue: 0,0:17:30.54,0:17:32.32,Sub,,0,0,0,,{\fad(120,160)}This year, the scroll was read
+Dialogue: 0,0:17:32.36,0:17:33.98,Sub,,0,0,0,,{\fad(120,160)}from beginning to end.
+Dialogue: 0,0:17:34.21,0:17:36.47,Sub,,0,0,0,,{\fad(120,160)}And this time, nobody touched it.
+Dialogue: 0,0:17:36.94,0:17:37.86,Sub,,0,0,0,,{\fad(120,160)}It's a book about how
+Dialogue: 0,0:17:37.90,0:17:39.13,Sub,,0,0,0,,{\fad(120,160)}to live a good life.
+Dialogue: 0,0:17:39.49,0:17:41.22,Sub,,0,0,0,,{\fad(120,160)}And more than 600 scrolls
+Dialogue: 0,0:17:41.26,0:17:43.11,Sub,,0,0,0,,{\fad(120,160)}like it are still sealed.
+Dialogue: 0,0:17:43.95,0:17:44.67,Sub,,0,0,0,,{\fad(120,160)}2.
+Dialogue: 0,0:17:44.71,0:17:46.55,Sub,,0,0,0,,{\fad(120,160)}The most famous unsolved
+Dialogue: 0,0:17:46.59,0:17:48.17,Sub,,0,0,0,,{\fad(120,160)}problem in mathematics.
+Dialogue: 0,0:17:48.62,0:17:50.27,Sub,,0,0,0,,{\fad(120,160)}It's about prime numbers,
+Dialogue: 0,0:17:50.42,0:17:50.99,Sub,,0,0,0,,{\fad(120,160)}the numbers you
+Dialogue: 0,0:17:51.03,0:17:52.82,Sub,,0,0,0,,{\fad(120,160)}can only divide by one
+Dialogue: 0,0:17:52.86,0:17:54.07,Sub,,0,0,0,,{\fad(120,160)}and by themselves.
+Dialogue: 0,0:17:54.50,0:17:55.72,Sub,,0,0,0,,{\fad(120,160)}They are the building blocks
+Dialogue: 0,0:17:55.76,0:17:57.33,Sub,,0,0,0,,{\fad(120,160)}of every whole number.
+Dialogue: 0,0:17:57.67,0:17:59.02,Sub,,0,0,0,,{\fad(120,160)}They even help guard that little
+Dialogue: 0,0:17:59.06,0:18:00.10,Sub,,0,0,0,,{\fad(120,160)}padlock next to your
+Dialogue: 0,0:18:00.14,0:18:01.45,Sub,,0,0,0,,{\fad(120,160)}bank's web address.
+Dialogue: 0,0:18:01.80,0:18:03.69,Sub,,0,0,0,,{\fad(120,160)}They seem to turn up at random.
+Dialogue: 0,0:18:04.08,0:18:05.13,Sub,,0,0,0,,{\fad(120,160)}A mathematician named
+Dialogue: 0,0:18:05.17,0:18:06.70,Sub,,0,0,0,,{\fad(120,160)}Riemann guessed that,
+Dialogue: 0,0:18:06.74,0:18:08.17,Sub,,0,0,0,,{\fad(120,160)}underneath, they follow
+Dialogue: 0,0:18:08.21,0:18:09.34,Sub,,0,0,0,,{\fad(120,160)}a hidden order.
+Dialogue: 0,0:18:09.83,0:18:11.90,Sub,,0,0,0,,{\fad(120,160)}For 167 years,
+Dialogue: 0,0:18:11.94,0:18:13.82,Sub,,0,0,0,,{\fad(120,160)}nobody could prove him right.
+Dialogue: 0,0:18:14.04,0:18:15.03,Sub,,0,0,0,,{\fad(120,160)}Generations of the
+Dialogue: 0,0:18:15.07,0:18:17.03,Sub,,0,0,0,,{\fad(120,160)}best mathematicians tried.
+Dialogue: 0,0:18:17.60,0:18:19.28,Sub,,0,0,0,,{\fad(120,160)}There is a million-dollar prize
+Dialogue: 0,0:18:19.32,0:18:20.35,Sub,,0,0,0,,{\fad(120,160)}for the first person
+Dialogue: 0,0:18:20.39,0:18:21.46,Sub,,0,0,0,,{\fad(120,160)}who proves it.
+Dialogue: 0,0:18:21.78,0:18:23.20,Sub,,0,0,0,,{\fad(120,160)}A lot of mathematics simply
+Dialogue: 0,0:18:23.24,0:18:24.75,Sub,,0,0,0,,{\fad(120,160)}assumes he was right.
+Dialogue: 0,0:18:25.03,0:18:25.56,Sub,,0,0,0,,{\fad(120,160)}This year,
+Dialogue: 0,0:18:25.60,0:18:27.76,Sub,,0,0,0,,{\fad(120,160)}the mathematician Levent Alpöge
+Dialogue: 0,0:18:27.80,0:18:29.03,Sub,,0,0,0,,{\fad(120,160)}built a proof,
+Dialogue: 0,0:18:29.07,0:18:30.50,Sub,,0,0,0,,{\fad(120,160)}working with a machine.
+Dialogue: 0,0:18:30.79,0:18:32.45,Sub,,0,0,0,,{\fad(120,160)}So did a man and a machine
+Dialogue: 0,0:18:32.49,0:18:33.88,Sub,,0,0,0,,{\fad(120,160)}really crack it?
+Dialogue: 0,0:18:35.41,0:18:37.40,Sub,,0,0,0,,{\fad(120,160)}The proof is written as code,
+Dialogue: 0,0:18:37.44,0:18:38.44,Sub,,0,0,0,,{\fad(120,160)}for a computer.
+Dialogue: 0,0:18:38.75,0:18:40.39,Sub,,0,0,0,,{\fad(120,160)}Independent checkers ran it,
+Dialogue: 0,0:18:40.43,0:18:41.51,Sub,,0,0,0,,{\fad(120,160)}step by step,
+Dialogue: 0,0:18:41.55,0:18:43.55,Sub,,0,0,0,,{\fad(120,160)}and every step holds.
+Dialogue: 0,0:18:43.86,0:18:45.47,Sub,,0,0,0,,{\fad(120,160)}One expert put it this way:
+Dialogue: 0,0:18:45.72,0:18:46.90,Sub,,0,0,0,,{\fad(120,160)}"Honestly the chance
+Dialogue: 0,0:18:46.94,0:18:48.34,Sub,,0,0,0,,{\fad(120,160)}that anything is fishy here
+Dialogue: 0,0:18:48.38,0:18:50.32,Sub,,0,0,0,,{\fad(120,160)}is approximately zero."
+Dialogue: 0,0:18:50.73,0:18:52.94,Sub,,0,0,0,,{\fad(120,160)}What's missing is the human part.
+Dialogue: 0,0:18:53.29,0:18:54.96,Sub,,0,0,0,,{\fad(120,160)}Written versions now exist,
+Dialogue: 0,0:18:55.00,0:18:56.09,Sub,,0,0,0,,{\fad(120,160)}but mathematicians are
+Dialogue: 0,0:18:56.13,0:18:57.41,Sub,,0,0,0,,{\fad(120,160)}still checking them.
+Dialogue: 0,0:18:57.53,0:18:58.71,Sub,,0,0,0,,{\fad(120,160)}And the prize goes only
+Dialogue: 0,0:18:58.75,0:19:01.04,Sub,,0,0,0,,{\fad(120,160)}to a proof that people understand.
+Dialogue: 0,0:19:01.11,0:19:02.73,Sub,,0,0,0,,{\fad(120,160)}So officially, the problem
+Dialogue: 0,0:19:02.77,0:19:03.98,Sub,,0,0,0,,{\fad(120,160)}is still open.
+Dialogue: 0,0:19:04.56,0:19:05.85,Sub,,0,0,0,,{\fad(120,160)}After more than a century
+Dialogue: 0,0:19:05.89,0:19:06.74,Sub,,0,0,0,,{\fad(120,160)}and a half,
+Dialogue: 0,0:19:06.78,0:19:08.67,Sub,,0,0,0,,{\fad(120,160)}a machine has checked the proof.
+Dialogue: 0,0:19:08.98,0:19:09.98,Sub,,0,0,0,,{\fad(120,160)}Now it's waiting
+Dialogue: 0,0:19:10.02,0:19:11.40,Sub,,0,0,0,,{\fad(120,160)}for us to catch up.
+Dialogue: 0,0:19:12.22,0:19:13.22,Sub,,0,0,0,,{\fad(120,160)}Number 1.
+Dialogue: 0,0:19:13.38,0:19:15.07,Sub,,0,0,0,,{\fad(120,160)}That word from the clinic.
+Dialogue: 0,0:19:15.33,0:19:16.33,Sub,,0,0,0,,{\fad(120,160)}Normal.
+Dialogue: 0,0:19:16.55,0:19:18.24,Sub,,0,0,0,,{\fad(120,160)}Pancreatic cancer is the one
+Dialogue: 0,0:19:18.28,0:19:19.64,Sub,,0,0,0,,{\fad(120,160)}that is almost always
+Dialogue: 0,0:19:19.68,0:19:20.97,Sub,,0,0,0,,{\fad(120,160)}found too late.
+Dialogue: 0,0:19:21.30,0:19:22.88,Sub,,0,0,0,,{\fad(120,160)}Many people over 40 have
+Dialogue: 0,0:19:22.92,0:19:24.37,Sub,,0,0,0,,{\fad(120,160)}had a scan of their belly,
+Dialogue: 0,0:19:24.41,0:19:26.01,Sub,,0,0,0,,{\fad(120,160)}for something else entirely.
+Dialogue: 0,0:19:26.35,0:19:27.62,Sub,,0,0,0,,{\fad(120,160)}Maybe you have too.
+Dialogue: 0,0:19:28.03,0:19:30.22,Sub,,0,0,0,,{\fad(120,160)}Those scans are still on a server.
+Dialogue: 0,0:19:30.68,0:19:32.12,Sub,,0,0,0,,{\fad(120,160)}Doctors had looked at scans like
+Dialogue: 0,0:19:32.16,0:19:34.04,Sub,,0,0,0,,{\fad(120,160)}these and seen nothing wrong.
+Dialogue: 0,0:19:34.38,0:19:35.23,Sub,,0,0,0,,{\fad(120,160)}Somewhere in those
+Dialogue: 0,0:19:35.27,0:19:36.36,Sub,,0,0,0,,{\fad(120,160)}files were people
+Dialogue: 0,0:19:36.40,0:19:38.31,Sub,,0,0,0,,{\fad(120,160)}who had been told they were fine.
+Dialogue: 0,0:19:38.56,0:19:39.52,Sub,,0,0,0,,{\fad(120,160)}Normal.
+Dialogue: 0,0:19:39.56,0:19:40.68,Sub,,0,0,0,,{\fad(120,160)}Into the file.
+Dialogue: 0,0:19:40.97,0:19:42.33,Sub,,0,0,0,,{\fad(120,160)}Then a machine went
+Dialogue: 0,0:19:42.37,0:19:43.36,Sub,,0,0,0,,{\fad(120,160)}back through them.
+Dialogue: 0,0:19:43.40,0:19:45.25,Sub,,0,0,0,,{\fad(120,160)}Scan after scan.
+Dialogue: 0,0:19:45.85,0:19:46.80,Sub,,0,0,0,,{\fad(120,160)}The cancer that is
+Dialogue: 0,0:19:46.84,0:19:48.17,Sub,,0,0,0,,{\fad(120,160)}almost always found
+Dialogue: 0,0:19:48.21,0:19:50.32,Sub,,0,0,0,,{\fad(120,160)}too late was already there,
+Dialogue: 0,0:19:50.43,0:19:51.43,Sub,,0,0,0,,{\fad(120,160)}in the file.
+Dialogue: 0,0:19:51.78,0:19:52.49,Sub,,0,0,0,,{\fad(120,160)}Of the people who
+Dialogue: 0,0:19:52.53,0:19:53.95,Sub,,0,0,0,,{\fad(120,160)}were later diagnosed,
+Dialogue: 0,0:19:53.99,0:19:55.43,Sub,,0,0,0,,{\fad(120,160)}it saw the cancer in nearly
+Dialogue: 0,0:19:55.47,0:19:57.20,Sub,,0,0,0,,{\fad(120,160)}three of every four.
+Dialogue: 0,0:19:57.52,0:19:59.31,Sub,,0,0,0,,{\fad(120,160)}About 16 months before
+Dialogue: 0,0:19:59.35,0:20:00.55,Sub,,0,0,0,,{\fad(120,160)}anyone found it.
+Dialogue: 0,0:20:00.78,0:20:02.56,Sub,,0,0,0,,{\fad(120,160)}A summer, a winter,
+Dialogue: 0,0:20:02.60,0:20:03.72,Sub,,0,0,0,,{\fad(120,160)}and another summer.
+Dialogue: 0,0:20:03.95,0:20:06.09,Sub,,0,0,0,,{\fad(120,160)}16 months of walking around
+Dialogue: 0,0:20:06.13,0:20:07.88,Sub,,0,0,0,,{\fad(120,160)}with the word normal.
+Dialogue: 0,0:20:08.51,0:20:10.41,Sub,,0,0,0,,{\fad(120,160)}If normal can be wrong,
+Dialogue: 0,0:20:10.72,0:20:12.15,Sub,,0,0,0,,{\fad(120,160)}what else did we miss?
+Dialogue: 0,0:20:12.58,0:20:14.16,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}More than we ever knew.
+Dialogue: 0,0:20:14.61,0:20:15.82,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}And for the first time,
+Dialogue: 0,0:20:15.86,0:20:17.68,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}something went looking for it.
+Dialogue: 0,0:20:18.09,0:20:18.59,Sub,,0,0,0,,{\fad(120,160)}This was the
+Dialogue: 0,0:20:18.63,0:20:20.22,Sub,,0,0,0,,{\fad(120,160)}year artificial intelligence
+Dialogue: 0,0:20:20.26,0:20:21.27,Sub,,0,0,0,,{\fad(120,160)}stopped talking
+Dialogue: 0,0:20:21.31,0:20:22.78,Sub,,0,0,0,,{\fad(120,160)}and started discovering.
+Dialogue: 0,0:20:23.16,0:20:25.28,Sub,,0,0,0,,{\fad(120,160)}This machine has only looked back,
+Dialogue: 0,0:20:25.32,0:20:26.55,Sub,,0,0,0,,{\fad(120,160)}at old scans.
+Dialogue: 0,0:20:26.82,0:20:28.80,Sub,,0,0,0,,{\fad(120,160)}Next, it has to look ahead.
+Dialogue: 0,0:20:29.08,0:20:30.82,Sub,,0,0,0,,{\fad(120,160)}Not instead of your doctor.
+Dialogue: 0,0:20:30.90,0:20:31.92,Sub,,0,0,0,,{\fad(120,160)}Alongside.
+Dialogue: 0,0:20:32.24,0:20:33.22,Sub,,0,0,0,,{\fad(120,160)}The next time a doctor
+Dialogue: 0,0:20:33.26,0:20:34.85,Sub,,0,0,0,,{\fad(120,160)}reads a scan like yours,
+Dialogue: 0,0:20:34.89,0:20:36.54,Sub,,0,0,0,,{\fad(120,160)}a machine may read it too.
+Dialogue: 0,0:20:36.83,0:20:38.22,Sub,,0,0,0,,{\fad(120,160)}And if something is there,
+Dialogue: 0,0:20:38.29,0:20:40.49,Sub,,0,0,0,,{\fad(120,160)}the word you hear won't be normal.
+Dialogue: 0,0:20:40.74,0:20:41.82,Sub,,0,0,0,,{\fad(120,160)}It'll be early.
+Dialogue: 0,0:20:42.93,0:20:43.99,Sub,,0,0,0,,{\fad(120,160)\3a&H00&\bord2.3}Breakthroughs like that
+Dialogue: 0,0:20:44.03,0:20:45.45,Sub,,0,0,0,,{\fad(120,160)}should reach everyone,
+Dialogue: 0,0:20:45.58,0:20:46.32,Sub,,0,0,0,,{\fad(120,160)}not just those who
+Dialogue: 0,0:20:46.36,0:20:47.64,Sub,,0,0,0,,{\fad(120,160)}can pay the most.
+Dialogue: 0,0:20:47.96,0:20:48.97,Sub,,0,0,0,,{\fad(120,160)}That's the future this
+Dialogue: 0,0:20:49.01,0:20:50.30,Sub,,0,0,0,,{\fad(120,160)}channel stands for:
+Dialogue: 0,0:20:50.46,0:20:52.10,Sub,,0,0,0,,{\fad(120,160)}a superintelligence that works
+Dialogue: 0,0:20:52.14,0:20:53.32,Sub,,0,0,0,,{\fad(120,160)}for all of us.
+Dialogue: 0,0:20:53.65,0:20:55.02,Sub,,0,0,0,,{\fad(120,160)}Will you help make it happen?
+Dialogue: 0,0:20:55.29,0:20:56.29,Sub,,0,0,0,,{\fad(120,160)}Subscribe.
+Dialogue: 0,0:20:56.76,0:20:57.88,Sub,,0,0,0,,{\fad(120,160)}Want to learn how films
+Dialogue: 0,0:20:57.92,0:20:59.01,Sub,,0,0,0,,{\fad(120,160)}like this are made?
+Dialogue: 0,0:20:59.46,0:21:01.15,Sub,,0,0,0,,{\fad(120,160)}I will share my knowledge soon.
+Dialogue: 0,0:21:01.59,0:21:02.39,Sub,,0,0,0,,{\fad(120,160)}The waitlist is in
+Dialogue: 0,0:21:02.43,0:21:03.73,Sub,,0,0,0,,{\fad(120,160)}the pinned comment.

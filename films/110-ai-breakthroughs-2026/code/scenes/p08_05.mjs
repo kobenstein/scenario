@@ -692,7 +692,7 @@ export default function (Tm, R) {
       out: CUT }),
     // 06.02 (on the cut, the same bar) the bank login: two fields, the password dots, the lock beside them · 06.03 the form slides away,
     // chat bubbles rise under the same lock ("messages")
-    shot({ id: '06.02', type: 'M', pre: mrPre('06.02', 5), push: 0, c0: [LOCK[0] + 60, LOCK[1] + 6, 2.3], cam: [[['06.02', .25], 960, 420, 1.3, 1.5]],
+    shot({ id: '06.02', type: 'M', pre: mrPre('06.02', 5), push: .015, c0: [LOCK[0] + 60, LOCK[1] + 6, 2.3], cam: [[['06.02', -.25], 960, 420, 1.3, 1.75]],
       bg: street,
       els: [FN(['06.02', -1.6], (ctx, t, u, s) => phone(ctx, t, { ...PH, rot: 0, glow: .8 }, (c, w, h, tt) => phoneUI(c, w, h, tt, { lock: 1, url: 1, form: on(t, s, ['06.02', .3], .7), dots: span(t, at(s, 'bank login') - .2, at(s, 'bank login') + 1.4), chat: on(t, s, ['messages', -.25], .9) })) || handRim(ctx, t), { d: .01 })],
       out: PORT([LOCK[0] - 16, LOCK[1] - 20, 32, 40], { lead: .55, dur: 1.15 }) }),

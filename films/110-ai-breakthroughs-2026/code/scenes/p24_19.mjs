@@ -138,9 +138,14 @@ function povRoom(ctx, t, sharp, gold) {
   ctx.fillStyle = lin(ctx, 0, 180, 0, 700, [[0, '#1f2f78'], [1, '#2b3c88']]); ctx.fillRect(960, 180, 720, 520);   // the night sky in the window
   const blurRect = (x, y, w, h, col, a) => { for (let k = 0; k < 6; k++) { const d = bl * (k - 2.5) * 9; ctx.fillStyle = rgba(col, a / (1 + bl * 4)); ctx.fillRect(x + d, y + d * .6, w, h); } };
   CITYW.bl.forEach(([bx, by, bw, bh]) => blurRect(bx, by, bw, 700 - by, '#121a4a', .9));
-  CITYW.w.forEach(([wx, wy], i) => { const col = mixHex('#cfd8f6', GOLD.lit, clamp(gold * 1.4 - H01(i) * .4)), rr = lerp(46 + 18 * H01(i * 3), 5, sh);
-    if (bl > .02) { halo(ctx, wx, wy, rr * 1.4, (.22 + .1 * H01(i)) * bl, col, col); ctx.strokeStyle = rgba(col, .18 * bl); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(wx, wy, rr, 0, 7); ctx.stroke(); }
-    if (sh > 0) { ctx.fillStyle = rgba(col, sh); ctx.fillRect(wx - 6, wy - 8, 12, 15); if (gold > 0) halo(ctx, wx, wy, 22, .35 * gold * sh, GOLD.base, GOLD.core); } });
+  // the wow: every blurred point of light is a lens disc (soft fill, brighter rim) a little off its place; as his eyes focus each disc
+  // contracts and slides home into ITS window (from the middle of the window outward), lands with a small flash, then the windows warm to gold
+  CITYW.w.forEach(([wx, wy], i) => { const h = H01(i), hero = h < .36, d = Math.hypot(wx - 1330, wy - 450) / 430, k = sineIO(clamp(sh * 1.6 - d * .6));
+    const col = mixHex(h < .18 ? '#ffe2b0' : '#d6e0ff', GOLD.lit, clamp(gold * 1.4 - h * .4)), rr = (hero ? 34 + 30 * H01(i * 3) : 16 + 12 * H01(i * 3)) * (1 - k);
+    const bx = wx + (1 - k) * (H01(i * 7) - .5) * 46, by = wy + (1 - k) * (H01(i * 11) - .5) * 34 + Math.sin(t * .7 + i) * 2 * (1 - k);
+    if (k < .985 && rr > .5) { const ba = (hero ? .5 : .22) * (1 - k * .6); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = rad(ctx, bx, by, rr + 1.5, [[0, rgba(col, ba * .5)], [.78, rgba(col, ba * .62)], [.94, rgba(col, ba * .85)], [1, rgba(col, 0)]]); ctx.beginPath(); ctx.arc(bx, by, rr + 1.5, 0, 7); ctx.fill(); ctx.restore(); }
+    if (k > 0) { ctx.fillStyle = rgba(col, k); ctx.fillRect(wx - 6, wy - 8, 12, 15); const fl = Math.sin(Math.PI * clamp((k - .7) / .3)); if (fl > 0) halo(ctx, wx, wy, 30, .5 * fl, col, '#ffffff'); if (gold > 0) halo(ctx, wx, wy, 22, .35 * gold * k, GOLD.base, GOLD.core); } });
   blurRect(940, 160, 760, 22, '#2a3672', 1); blurRect(940, 700, 760, 26, '#2a3672', 1); blurRect(940, 160, 22, 566, '#2a3672', 1); blurRect(1680, 160, 22, 566, '#2a3672', 1); blurRect(1310, 160, 14, 566, '#2a3672', 1);   // the window frame
   blurRect(500, 240, 10, 640, '#3a4a8c', .9); blurRect(470, 250, 70, 50, '#8fa3d6', .5);   // the IV stand and its bag
   ctx.fillStyle = lin(ctx, 0, 820, 0, H, [[0, '#26326e'], [1, '#141c50']]); ctx.fillRect(-W, 860, 3 * W, 600);   // the blanket over his feet
@@ -222,8 +227,11 @@ const latAtoms = (ctx, x, y, e, r) => { const h = e / 2, dx = e * .36, dy = -e *
 const LG = 52, LE = 19;   // the field: grid spacing (world), lattice edge
 const FLD = { yh: 232, yb: 1260, dz: .17, nr: 42 };   // the field in perspective: horizon y, base y (depth 1), depth per row, rows
 const fZ = (r) => 1 + r * FLD.dz;
-const latP = (c, r) => { const z = fZ(r); return [960 + (c * LG + (r % 2) * LG / 2) / z, FLD.yh + (FLD.yb - FLD.yh) / z, LE * 2.1 / z]; };   // → [x, y, edge]
-const latCols = (r) => { const z = fZ(r), o = (r % 2) * LG / 2; return [Math.ceil(((-300 - 960) * z - o) / LG), Math.floor(((2220 - 960) * z - o) / LG)]; };
+// each crystal sits a little off the grid (seeded: x, depth, size), small against the spacing: a field of separate crystals, not a woven
+// band (the regular weave shimmered as moiré while the camera pulled back, MD fix)
+const latJ = (c, r) => { const n = c * 7919 + r * 104729; return [(K.hash01(n) - .5) * LG * .3, (K.hash01(n * 31 + 7) - .5) * .42, .8 + .3 * K.hash01(n * 17 + 3)]; };
+const latP = (c, r) => { const [jx, jr, js] = latJ(c, r), z = fZ(r + jr); return [960 + (c * LG + (r % 2) * LG / 2 + jx) / z, FLD.yh + (FLD.yb - FLD.yh) / z, LE * 1.3 * js / z]; };   // → [x, y, edge]
+const latCols = (r) => { const z = fZ(r), o = (r % 2) * LG / 2; return [Math.ceil(((-300 - 960) * z - o) / LG) - 1, Math.floor(((2220 - 960) * z - o) / LG) + 1]; };
 const FOUR = [[-19, 7], [19, 9], [-17, 20], [56, 26]];   // the four that work (col, row): screen ≈ (520, 700), (1360, 640), (760, 470), (1500, 420)
 
 // ======================================================================= PLACE 21 · a girl who walked on her toes (21.01–21.13)
@@ -523,9 +531,17 @@ export default function (Tm, R) {
     els: [PNc('23.01', 23, 420, 330, {}), FN('23.01', (ctx, t, u, s) => {
       [[760, 470, 900, 470], [760, 650, 900, 640], [1190, 520, 1040, 520], [1170, 380, 1040, 360]].forEach(([x, y, tx, ty], i) => surgeonTop(ctx, x, y, 1.15, tx, ty, t + i));
       const lk = on(t, s, ['operating', -.3], .8);   // the round lamps on their arms, seen from above (dark housings, lit rims)
-      ctx.strokeStyle = '#1c2766'; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(620, 160); ctx.lineTo(860, 420); ctx.moveTo(620, 160); ctx.lineTo(1080, 600); ctx.stroke();
-      [[860, 420, 118], [1080, 600, 92]].forEach(([x, y, r]) => { ctx.fillStyle = rgba('#000', .3); ctx.beginPath(); ctx.arc(x + 14, y + 18, r, 0, 7); ctx.fill(); ctx.fillStyle = lin(ctx, x - r, y - r, x + r, y + r, [[0, '#2c3a7c'], [1, '#141c50']]); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-        ctx.strokeStyle = rgba('#eef4ff', .35 + .5 * lk); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, y, r - 3, 0, 7); ctx.stroke(); ctx.fillStyle = '#26326e'; ctx.beginPath(); ctx.arc(x, y, r * .2, 0, 7); ctx.fill(); });
+      // ONE round lamp on its arm (MD: two overlapping discs read as two objects and hid the surgeons): beside the head end, the face lit
+      const [lx, ly, lr] = [668, 318, 112], sw = .02 * Math.sin(t * .5);
+      ctx.save(); ctx.translate(lx, ly); ctx.rotate(sw); ctx.translate(-lx, -ly);
+      ctx.strokeStyle = '#1c2766'; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(300, -60); ctx.quadraticCurveTo(470, 140, lx - 40, ly - 50); ctx.stroke();
+      ctx.fillStyle = rgba('#000', .32); ctx.beginPath(); ctx.arc(lx + 16, ly + 22, lr, 0, 7); ctx.fill();
+      ctx.fillStyle = lin(ctx, lx - lr, ly - lr, lx + lr, ly + lr, [[0, '#2c3a7c'], [1, '#141c50']]); ctx.beginPath(); ctx.arc(lx, ly, lr, 0, 7); ctx.fill();
+      halo(ctx, lx, ly, lr * 1.35, .28 + .4 * lk, '#cfdcff', '#ffffff');
+      ctx.fillStyle = rad(ctx, lx - lr * .2, ly - lr * .2, lr * .9, [[0, mixHex('#3a4a8c', '#ffffff', .35 + .6 * lk)], [.6, mixHex('#2c3a7c', '#dfe8ff', .25 + .55 * lk)], [1, mixHex('#26326e', '#9fb2e8', .2 + .4 * lk)]]); ctx.beginPath(); ctx.arc(lx, ly, lr * .8, 0, 7); ctx.fill();
+      for (let i = 0; i < 7; i++) { const q = i / 7 * Math.PI * 2 + .3, cx2 = lx + Math.cos(q) * lr * .5, cy2 = ly + Math.sin(q) * lr * .5; ctx.fillStyle = rgba('#ffffff', .25 + .6 * lk); ctx.beginPath(); ctx.arc(cx2, cy2, lr * .13, 0, 7); ctx.fill(); }
+      ctx.fillStyle = rgba('#ffffff', .3 + .65 * lk); ctx.beginPath(); ctx.arc(lx, ly, lr * .16, 0, 7); ctx.fill();
+      ctx.strokeStyle = rgba('#eef4ff', .35 + .5 * lk); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(lx, ly, lr - 3, 0, 7); ctx.stroke(); ctx.restore();
     }, { d: .01 })],
     out: IRIS(960, 300, 40, { lead: .45, dur: 1.1 }) }));
   // ---- 23.02–23.04: the optic chiasm as cream lines (an X), a pea-sized tumour against it, a pea for comparison · a millimetre ruler zooms
@@ -578,7 +594,7 @@ export default function (Tm, R) {
         CITYW.w.forEach(([wx, wy], i) => { ctx.fillStyle = rgba('#cfd8f6', .8); ctx.fillRect(wx * .72 + 452, wy * .72 + 168, 7, 9); });
         ctx.strokeStyle = '#2a3672'; ctx.lineWidth = 16; ctx.strokeRect(1180, 200, 520, 440); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(1440, 200); ctx.lineTo(1440, 640); ctx.stroke();
         ctx.fillStyle = lin(ctx, 0, 840, 0, 1200, [[0, '#0f1748'], [1, '#080c2c']]); ctx.fillRect(-W, 840, 3 * W, 800); }
-      else povRoom(ctx, t, on(t, s, ['see', -.1], 1.0), on(t, s, ['clearly', -.1], .8)); },
+      else povRoom(ctx, t, on(t, s, ['see', -.15], 1.5), on(t, s, ['clearly', -.05], .8)); },
     els: [FN('23.07', (ctx, t, u, s) => {
       const pv = at(s, 'woke') + .05; if (t >= pv) return;
       // the bed (side view), Rhys asleep under the blanket, the drip, the sign above the bed
@@ -617,15 +633,16 @@ export default function (Tm, R) {
   // ---- 22.05–22.06: a huge field of tiny crystal lattices; the machine's cyan scan runs across it while a clock turns once · four lattices
   // light up gold and get connected, "4" (wow)
   const FP = FOUR.map(([c, r]) => latP(c, r)), DISC22 = [300, 120], C0 = latP(0, 4);
-  P22.push(shot({ id: '22.05', type: 'E', push: .02, c0: [C0[0], C0[1], 3.0], cam: [['22.05', 960, 540, 1.0, 2.4], ['crystals', 960, 560, .86, 2.2], ['pointed', 1010, 540, 1.0, 1.5]],
+  P22.push(shot({ id: '22.05', type: 'E', push: .02, c0: [C0[0], C0[1], 3.0], cam: [['22.05', 960, 540, 1.0, 3.0], ['crystals', 960, 560, .86, 2.2], ['pointed', 1010, 540, 1.0, 1.5]],
     bg: (ctx, t) => { K.ground(ctx, t, { glow: [960, 300, 1200, .3], stars: 30 }); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lin(ctx, 0, FLD.yh - 40, 0, FLD.yh + 120, [[0, rgba('#9db8ff', 0)], [.35, rgba('#9db8ff', .12)], [1, rgba('#9db8ff', 0)]]); ctx.fillRect(-W, FLD.yh - 40, 4 * W, 160); ctx.restore(); },
     els: [FN('22.05', (ctx, t, u, s) => {
-      const t0 = at(s, 'sifted') - .5, t1 = at(s, 'crystals') + .9, rs = lerp(-2, FLD.nr + 3, sineIO(span(t, t0, t1))), dim = 1 - .62 * on(t, s, ['pointed', -.2], .8);
+      const t0 = at(s, 'sifted') - .5, t1 = at(s, 'crystals') + .9, rs = lerp(-2, FLD.nr + 3, sineIO(span(t, t0, t1))), dim = (1 - .62 * on(t, s, ['pointed', -.2], .8)) * (1 - .42 * Math.sin(Math.PI * span(t, s.a + .15, s.a + 3.0)));   // the fast pull-back: the fine field softens while it rushes past (no shimmer)
       // the field, far rows first: full lattices near, dots far; the scan band moves from near to far (unread → cyan → read)
-      for (let r = FLD.nr - 1; r >= 0; r--) { const [c0, c1] = latCols(r), depth = 1 - r / FLD.nr * .55, st = r < rs - 1.8 ? 0 : r < rs ? 1 : 2, k = st === 1 ? 1 - (rs - r) / 1.8 : 0;
-        const col = st === 0 ? '#5d6ba6' : st === 1 ? mixHex('#b9c6ee', CYAN.body, k) : '#b9c6ee', a = (st === 0 ? .42 : st === 1 ? .55 + .4 * k : .5) * dim * depth, [, , e] = latP(0, r);
-        ctx.beginPath(); if (e > 7) { for (let c = c0; c <= c1; c++) { const [x, y] = latP(c, r); latEdges(ctx, x, y, e); } ctx.strokeStyle = rgba(col, a); ctx.lineWidth = Math.max(1, 1.7 * e / 19); ctx.stroke(); ctx.beginPath(); for (let c = c0; c <= c1; c++) { const [x, y] = latP(c, r); latAtoms(ctx, x, y, e, Math.max(1, 2.3 * e / 19)); } }
-        else for (let c = c0; c <= c1; c++) { const [x, y] = latP(c, r); ctx.rect(x - e * .4, y - e * .4, e * .8, e * .8); }
+      // far rows sink into the haze (contrast falls with depth: no fine high-contrast pattern at the horizon); near: lattices, far: dots
+      for (let r = FLD.nr - 1; r >= 0; r--) { const [c0, c1] = latCols(r), depth = .1 + .9 * (1 - r / FLD.nr) ** 1.7, st = r < rs - 1.8 ? 0 : r < rs ? 1 : 2, k = st === 1 ? 1 - (rs - r) / 1.8 : 0;
+        const col = st === 0 ? '#5d6ba6' : st === 1 ? mixHex('#b9c6ee', CYAN.body, k) : '#b9c6ee', a = (st === 0 ? .5 : st === 1 ? .6 + .4 * k : .58) * dim * depth, eR = LE * 1.3 / fZ(r);
+        ctx.beginPath(); if (eR > 5.5) { for (let c = c0; c <= c1; c++) { const [x, y, e] = latP(c, r); latEdges(ctx, x, y, e); } ctx.strokeStyle = rgba(col, a); ctx.lineWidth = Math.max(1, 2.2 * eR / 19); ctx.stroke(); ctx.beginPath(); for (let c = c0; c <= c1; c++) { const [x, y, e] = latP(c, r); latAtoms(ctx, x, y, e, Math.max(1, 3.4 * e / 19)); } }
+        else for (let c = c0; c <= c1; c++) { const [x, y, e] = latP(c, r), d = Math.max(1.2, e * .62); ctx.rect(x - d / 2, y - d / 2, d, d); }
         ctx.fillStyle = rgba(col, Math.min(1, a * 1.4)); ctx.fill(); }
       const sk = span(t, t0 - .2, t0 + .3) * (1 - span(t, t1 - .4, t1)); if (sk > 0 && rs > 0) { const yb = FLD.yh + (FLD.yb - FLD.yh) / fZ(rs), th = 60 / fZ(rs); ctx.save(); ctx.globalCompositeOperation = 'lighter';
         ctx.fillStyle = lin(ctx, 0, yb - th, 0, yb + th * 2, [[0, rgba(CYAN.body, 0)], [.3, rgba(CYAN.body, .3 * sk)], [1, rgba(CYAN.body, 0)]]); ctx.fillRect(-W, yb - th, 4 * W, th * 3); ctx.fillStyle = rgba(CYAN.core, .7 * sk); ctx.fillRect(-W, yb - 1, 4 * W, 2.5); ctx.restore(); }
@@ -748,13 +765,15 @@ export default function (Tm, R) {
       if (up > 0) { const S = bridge20(ctx, 1120, 560, 560, 0, 0); S.forEach(([bx, by], i) => { const an = H01(i * 23 + 4) * 6.28, rr = Math.sqrt(H01(i * 9 + 1)) * SPH.r * .9, sx = SPH.x + Math.cos(an) * rr, sy = SPH.y + Math.sin(an) * rr, k = sineIO(span(big, i / S.length * .35, .35 + i / S.length * .35));
           const x = lerp(sx, bx, k), y = lerp(sy, by, k); halo(ctx, x, y, 22, .6 * up, GOLD.base, GOLD.core); ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.arc(x, y, 5 * up, 0, 7); ctx.fill(); });
         bridge20(ctx, 1120, 560, 560, span(big, .55, 1), 1, { bold: 1.3 }); }
-      fader20(ctx, 180, 520, 600, .1 + .85 * up, on(t, s, ['Turn', -.5], .6) * (1 - on(t, s, ['If machines', -.3], .6)));
-      // the figures: the middle one points at the cluster, later walks up to the sphere and looks in
-      const walk = on(t, s, ['see', -.8], 1.8), pt = on(t, s, ['point', -.3], .6) * (1 - walk);
-      personW(ctx, 380, 880, 230, { long: true, dir: 1, glow: .6 });
-      personW(ctx, lerp(500, 760, walk), 880, 236, { long: true, dir: 1, pose: pt > .5 ? 'point' : undefined, glow: .8 });
-      personW(ctx, 620, 880, 222, { long: true, dir: 1, glow: .6 });
-      if (pt > 0) { ctx.save(); ctx.globalAlpha *= pt; ctx.setLineDash([8, 10]); ctx.strokeStyle = rgba(AMBER.lit, .6); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(560, 700); ctx.lineTo(CL20[0] - 80, CL20[1] + 30); ctx.stroke(); ctx.restore(); }
+      fader20(ctx, 170, 560, 470, .1 + .85 * up, on(t, s, ['Turn', -.5], .6) * (1 - on(t, s, ['If machines', -.3], .6)));
+      // the figures (MD: larger and lit; they were small dark shapes): the sphere's light falls on them, a warm pool at their feet; the middle
+      // one points at the cluster, later walks up to the sphere and looks in
+      const walk = on(t, s, ['see', -.8], 1.8), pt = on(t, s, ['point', -.3], .6) * (1 - walk), wx = lerp(468, 880, walk);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rad(ctx, 520, 905, 420, [[0, rgba('#6f8fe0', .16)], [1, rgba('#6f8fe0', 0)]]); ctx.fillRect(80, 760, 900, 300); ctx.restore();
+      personW(ctx, 250, 905, 318, { long: true, dir: 1, glow: 1.1, back: .12, look: .35 });
+      const hd = personW(ctx, wx, 905, 334, { long: true, dir: 1, pose: pt > .5 ? 'point' : undefined, glow: 1.3, back: .08, look: .4, walk: walk > 0 && walk < 1 ? walk * 9 : undefined });
+      personW(ctx, 690, 905, 306, { long: true, dir: 1, glow: 1.1, back: .12, look: .3 });
+      if (pt > 0) { const [hx, hy] = (hd && hd.R) || [wx + 70, 700]; ctx.save(); ctx.globalAlpha *= pt; ctx.setLineDash([8, 10]); ctx.strokeStyle = rgba(AMBER.lit, .6); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(hx + 10, hy - 4); ctx.lineTo(CL20[0] - 80, CL20[1] + 30); ctx.stroke(); ctx.restore(); }
       // speech bubbles from the machine, each with a bridge
       [[1500, 200, 'talking'], [1620, 380, ['talking', .45]], [1470, 760, 'about the bridge']].forEach(([bx, by, ph], i) => bubble20(ctx, bx, by, 190 - i * 14, back(on(t, s, ph, .5)) * (1 - on(t, s, ['If machines', -.2 + i * .1], .5)), SPH.x + 200, SPH.y));
     }, { d: .01 })],
@@ -811,7 +830,7 @@ export default function (Tm, R) {
     out: CUT }));
   // ---- 19.08–19.09: a sage leaf with an empty dashed phage slot · the disc beside the gold phage · it gets dark, only the legs stay
   // (the legs become the robot's legs in 18.01)
-  P19.push(shot({ id: '19.08', type: 'E', push: 0, c0: [960, 540, 1.04], cam: [['Nature', 960, 540, 1.0, 1.6], ['machine did', 960, 560, 1.0, 1.2]],
+  P19.push(shot({ id: '19.08', type: 'E', push: .015, c0: [960, 540, 1.04], cam: [['Nature', 960, 540, 1.0, 1.6], ['machine did', 960, 560, 1.0, 1.2]],
     bg: (ctx, t) => nightInk(ctx),
     els: [FN('19.08', (ctx, t, u, s) => {
       const md = on(t, s, ['machine did', -.25], .7), dark = on(t, s, ['machine did', .55], .6);

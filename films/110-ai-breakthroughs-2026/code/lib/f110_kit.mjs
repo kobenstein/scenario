@@ -9,8 +9,22 @@
 // long cross glints, you on a flat roof seen from behind. Every place lights its star (30 first … 1 last, the top tip closes the figure).
 // The shots are written in a small timeline language (shot() + elements, see EL): every element appears on a ROW id or a spoken PHRASE
 // of the VO (never on seconds), so a later timing (a real interview clip instead of the ERSATZ quote, an extra clip) moves everything.
-import { Path2D } from '@napi-rs/canvas';
+import { Path2D, createCanvas } from '@napi-rs/canvas';
 import * as B from './f103_kit.mjs';
+// napi-canvas (skia) bug: arc()/ellipse() with a clockwise sweep ≥ 2π and a start angle ≠ 0 often draws NOTHING (a ring that closes
+// with -π/2 + 2π·u vanishes at u = 1; fill(…, a0, a0 + 7) drops out for many a0). Fix once for every caller (scenes, kits, Path2D): a full
+// clockwise sweep from a start ≠ 0 is drawn as two half sweeps (same start point, same direction, same end point as the spec).
+{
+  const TAU = Math.PI * 2;
+  const fixArc = (proto) => { const arc0 = proto.arc; if (!arc0 || arc0.__f110) return;
+    proto.arc = function (x, y, r, a0, a1, ccw) { if (!ccw && a0 !== 0 && a1 - a0 >= TAU - 1e-9) { arc0.call(this, x, y, r, a0, a0 + Math.PI, false); return arc0.call(this, x, y, r, a0 + Math.PI, a0 + TAU, false); } return arc0.call(this, x, y, r, a0, a1, ccw); };
+    proto.arc.__f110 = true; };
+  const fixEll = (proto) => { const e0 = proto.ellipse; if (!e0 || e0.__f110) return;
+    proto.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { if (!ccw && a0 !== 0 && a1 - a0 >= TAU - 1e-9) { e0.call(this, x, y, rx, ry, rot, a0, a0 + Math.PI, false); return e0.call(this, x, y, rx, ry, rot, a0 + Math.PI, a0 + TAU, false); } return e0.call(this, x, y, rx, ry, rot, a0, a1, ccw); };
+    proto.ellipse.__f110 = true; };
+  const cp = Object.getPrototypeOf(createCanvas(2, 2).getContext('2d'));
+  fixArc(cp); fixEll(cp); fixArc(Path2D.prototype); fixEll(Path2D.prototype);
+}
 export * from './f103_kit.mjs';
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, rad, lin, prng, drift, halo, stars, T, big, caps, measure, wrap, rise, maskLine, INK, PAPER, CYAN, GOLD, AMBER, NIGHT, du, person, machine, discHead, you, ground, panel, nameC, gstamp, back } = B;
 // du()/figure() ignore o.a: the figure's fade goes through globalAlpha (else it pops on and off)
@@ -284,11 +298,12 @@ export function sky(ctx, t, o = {}) {
   const dawn = clamp(o.dawn ?? 0);
   ctx.fillStyle = lin(ctx, 0, -400, 0, 900, [[0, mixHex('#020310', '#1b2f6e', dawn * .6)], [.45, mixHex('#050925', '#3a5aa8', dawn * .7)], [.7, mixHex('#0a1238', '#9a8fb0', dawn * .9)], [.85, mixHex('#112060', '#e8b46a', dawn)], [1, mixHex('#19317c', '#ffd890', dawn)]]);
   ctx.fillRect(-W, -H * 2, W * 3, H * 4);
+  const ga0 = ctx.globalAlpha;   // inherited fade (a sky inside a fading layer must fade with it)
   ctx.save(); ctx.globalCompositeOperation = 'lighter';   // the Milky Way: a wide soft band + stipple along an arc over the star
   ctx.globalAlpha *= (o.milky ?? 1) * (1 - .7 * dawn);
   for (let k = 0; k < 3; k++) { const u0 = k / 3, u1 = (k + 1) / 3; const xa = lerp(-120, 2040, (u0 + u1) / 2), ya = 760 - Math.sin((u0 + u1) / 2 * Math.PI) * 610; ctx.fillStyle = rad(ctx, xa, ya, 520, [[0, rgba('#5a78d0', .2)], [1, rgba('#5a78d0', 0)]]); ctx.fillRect(xa - 520, ya - 520, 1040, 1040); }
   ctx.fillStyle = '#c9d6ff';
-  for (const [x, y, s, ph, f] of MILKY) { ctx.globalAlpha = (o.milky ?? 1) * (1 - .7 * dawn) * (.24 + .34 * f) * (.75 + .25 * Math.sin(t * .9 + ph)); ctx.fillRect(x + drift(t, 3, ph), y, s, s); }
+  for (const [x, y, s, ph, f] of MILKY) { ctx.globalAlpha = ga0 * (o.milky ?? 1) * (1 - .7 * dawn) * (.24 + .34 * f) * (.75 + .25 * Math.sin(t * .9 + ph)); ctx.fillRect(x + drift(t, 3, ph), y, s, s); }
   ctx.restore();
   ctx.save(); ctx.fillStyle = P.cream;
   for (const [x, y, s, ph, f] of SKYSTARS) { ctx.save(); ctx.globalAlpha *= (1 - .85 * dawn) * (.55 + .45 * Math.sin(t * f + ph)); ctx.beginPath(); ctx.arc(x + drift(t, 2, ph), y, s, 0, 7); ctx.fill(); ctx.restore(); }

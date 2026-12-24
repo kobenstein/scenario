@@ -193,7 +193,11 @@ export function pull(ctx, u, win, drawA, drawB, o = {}) {
 export function iris(ctx, u, [cx, cy, r0], drawA, drawB, o = {}) {
   const e = quartIO(clamp(u)), R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.02, r = Math.exp(lerp(Math.log(Math.max(4, r0)), Math.log(R), e));
   const zA = 1 + e * (o.pushA ?? .6); ctx.save(); ctx.transform(zA, 0, 0, zA, cx - cx * zA, cy - cy * zA); drawA(ctx); ctx.restore();
-  const k = Math.exp(lerp(Math.log(clamp(r0 * 2.2 / H, .05, 1)), 0, e)), bx = lerp(cx, W / 2, e), by = lerp(cy, H / 2, e);
+  // B's frame always covers the visible part of the circle (circle ∩ screen): no night0 band round a small B (film 110, 10.11 → 09.01);
+  // where the old scale/centre already cover it nothing changes; at e = 1 the box is the screen, so B lands at k = 1, centred
+  const nx0 = Math.max(0, cx - r), nx1 = Math.min(W, cx + r), ny0 = Math.max(0, cy - r), ny1 = Math.min(H, cy + r);
+  const k = Math.min(1, Math.max(Math.exp(lerp(Math.log(clamp(r0 * 2.2 / H, .05, 1)), 0, e)), (nx1 - nx0) / W, (ny1 - ny0) / H));
+  const bx = clamp(lerp(cx, W / 2, e), nx1 - W / 2 * k, nx0 + W / 2 * k), by = clamp(lerp(cy, H / 2, e), ny1 - H / 2 * k, ny0 + H / 2 * k);
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip(); ctx.fillStyle = P.night0; ctx.fillRect(0, 0, W, H); inFrame(ctx, { k, e: bx - W / 2 * k, f: by - H / 2 * k }, drawB); ctx.restore();
   if (o.rim !== false && e < .98) { ctx.save(); ctx.strokeStyle = rgba(o.rim || '#fff2c4', .9 * (1 - e)); ctx.lineWidth = 4; ctx.shadowColor = rgba('#f2b632', .9); ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); ctx.restore(); }
 }

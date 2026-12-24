@@ -39,7 +39,10 @@ function card(ctx, x, y, w, t, o = {}) {
   ctx.fillStyle = rgba('#000', .35); ctx.fillRect(-w / 2 + 10, -w / 2 + 14, w, w);
   ctx.fillStyle = '#c8d3ee'; ctx.fillRect(-w / 2 - 8, -w / 2 - 8, w + 16, w + 16);
   scanSlice(ctx, -w / 2, -w / 2, w, w, t, { find: o.find, fx: .22, fy: .05 });
-  if ((o.stamp ?? 1) > 0) stampWord(ctx, 'NORMAL', w * .2, w * .34, o.stamp ?? 1, { size: w * .085, crack: o.crack, rot: -.09 });
+  // the stamp is type: on a card the camera has pushed half out of the frame it fades before the frame edge would cut it (no pop: smooth in x)
+  let edge = 1; { const m = ctx.getTransform(), lx = w * .2, ly = w * .34, dx = m.a * lx + m.c * ly + m.e, sc = Math.hypot(m.a, m.b), hw = w * .085 * 2.1 * sc, Wd = ctx.canvas ? ctx.canvas.width : W * sc;
+    edge = clamp((Math.min(dx - hw, Wd - dx - hw) - 6 * sc) / (50 * sc)); }
+  if ((o.stamp ?? 1) > 0 && edge > 0) { ctx.save(); ctx.globalAlpha *= edge; stampWord(ctx, 'NORMAL', w * .2, w * .34, o.stamp ?? 1, { size: w * .085, crack: o.crack, rot: -.09 }); ctx.restore(); }
   ctx.restore();
 }
 function desk(ctx, t) {
