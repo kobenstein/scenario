@@ -49,16 +49,23 @@ Add a skill to Claude as a custom skill in your Claude settings, or place its fo
 
 ## Film code (`films/NN-*/code/`)
 
+Every film is drawn with the shared kit in [`bausatz/`](../bausatz/README.md): the style of film #123, flat editorial shapes with one light and grain for shadows.
+
 | Part | What it does |
 |---|---|
-| `engine.mjs` | Shot timeline, carriers between shots (portal, iris, sweep), camera drift |
-| `render.mjs` | Renders frames from Canvas straight into ffmpeg; `--snap` writes stills for review |
-| `docs/shots.md` | The shot list: one row per sentence, the picture it gets, the explainer share |
+| [`bausatz/index.mjs`](../bausatz/index.mjs) | Light, shapes, camera, type on the voice, people, shadows, timeline. One import for a whole film |
+| [`bausatz/shotliste.py`](../bausatz/shotliste.py) | Voice-over → shot list: one row per sentence, the picture it gets, the explainer share |
+| [`bausatz/render.mjs`](../bausatz/render.mjs) | Renders on several cores straight into ffmpeg; `--snap` and `--sheet` for stills |
+| [`bausatz/pruefen.mjs`](../bausatz/pruefen.mjs), [`pruefen.py`](../bausatz/pruefen.py) | Find transitions that jump, empty pictures, hidden type, flashes |
+| [`bausatz/PRUEFPUNKTE.md`](../bausatz/PRUEFPUNKTE.md), [`referenz/`](../bausatz/referenz/) | What the motion critic checks, and the pictures every film is held against |
+| [`bausatz/beispiel/`](../bausatz/beispiel/) | A film of twelve seconds that shows how it all fits together |
+| [`films/MOTIVE.md`](../films/MOTIVE.md) | Which picture belongs to which film, so that films share a style and never a motif |
+| `film.mjs`, `scenes/` | The film itself, written new every time |
+| `docs/shots.md` | The shot list |
 | `audio/build_vo.py`, `align_ps.py` | Lays voice takes and clip slots on one timeline, word timing by forced alignment |
 | `audio/mix.py`, `subs.py` | Music, SFX and ducking mix; subtitles from the word timing |
 
-Reference film with the cleanest structure: [`films/74-your-life-in-2050/code`](../films/74-your-life-in-2050/code). Use it to see how the parts fit
-together, not as a template: scenes and motifs are written new for every film, on the shared `engine/` that arrives with film #113.
+Films before December 2026 carry their own `engine.mjs` and kits. They stay as they are and are not a template: scenes and motifs are drawn new for every film.
 
 ## Analyses (`kanalanalyse/`)
 
