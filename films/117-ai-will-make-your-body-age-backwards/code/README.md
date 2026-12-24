@@ -6,7 +6,8 @@
 >
 > - **Neu zu schreiben** (alle Bau- und Kritik-Agenten liefen auf Stufe high, nicht max): `scenes/c01…c16`, `scenes/hud.mjs`,
 >   `scenes/clips117.mjs`, `film.mjs`, `lib/f117_kit.mjs` und die unverändert übernommenen `lib/f10_editorial.mjs` (Film 10),
->   `lib/base_kit.mjs` (Film 88), `lib/kit.mjs`, `lib/type.mjs` (Filme 13/16) sowie die Zeichenfunktionen in `engine.mjs` (#105).
+>   `lib/base_kit.mjs` (Film 88), `lib/kit.mjs`, `lib/type.mjs` (Filme 13/16) und `engine.mjs` (aus Film 5,
+>   unverändert über #105). Die neue gemeinsame Engine entsteht im Test an #113.
 > - **Bleibt:** Skript (`../skript/vo-v6.txt`), Stimme, Musik, Mix und Untertitel (`audio/`), die fünf Interview-Clips, `render.mjs`.
 > - Stand der alten Fassung: alle 16 Chunks gebaut, unabhängige Motion-Kritik je ≥ 8, Bild in 1080p komplett gerendert (17:17).
 >   Der Master mit Ton und Untertiteln wurde beim Stopp abgebrochen und ist nicht verwendbar.
