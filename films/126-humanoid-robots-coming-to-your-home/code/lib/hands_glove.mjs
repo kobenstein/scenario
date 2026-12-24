@@ -1,10 +1,10 @@
 // The glove of the pilot: thin cyan light in the shape of a hand. It lies over a hand or stands there empty, and it can go limp like cloth.
 import { form, mix, P } from '../../../../bausatz/index.mjs';
-import { add, FINGERS } from './hands_bones.mjs';
-import { barLight, layersOf, paintTip } from './hands_human.mjs';
-import { fall } from './hands_light.mjs';
-import { armRing, girthOf, palmBars } from './hands_parts.mjs';
-import { along, bar, hull, melt } from './hands_shape.mjs';
+import { add, FINGERS } from '../../../../bausatz/hands-bones.mjs';
+import { barLight, layersOf, paintTip } from '../../../../bausatz/hands-human.mjs';
+import { fall } from '../../../../bausatz/hands-light.mjs';
+import { armRing, girthOf, palmBars } from '../../../../bausatz/hands-parts.mjs';
+import { along, bar, hull, melt } from '../../../../bausatz/hands-shape.mjs';
 
 /** colours = [glass, rim, shadow], limp 0..1 = how much of the hand has gone out of it, glass 0..1 = how dense it is */
 export function glove(c, seen, { light, shade, limp = 0, glass = 1, colours = [P.c2, P.c1, P.c4], things = [], only = null, tips = null, flatColour = null }) {

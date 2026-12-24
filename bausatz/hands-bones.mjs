@@ -1,8 +1,8 @@
-// The skeleton under every hand of the film. All four skins (human, robot, glove, soft) hang on these bones, so they cover each other in the same pose.
+// The skeleton under every hand. Whatever is drawn over it, skin, glove or a film's own machine, hangs on these bones, so in the same pose they cover each other.
 //
 // Hand space, a RIGHT hand with its palm to us and its fingers up: x to the thumb, y down to the wrist, z out of the palm. 1000 units = wrist to tip of the middle finger,
 // origin in the middle of the palm. A left hand is the mirror image.
-import { clamp, mix } from '../../../../bausatz/index.mjs';
+import { clamp, mix } from './base.mjs';
 
 const DEGREE = Math.PI / 180;
 
@@ -14,11 +14,6 @@ export const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * 
 export const long = (a) => Math.hypot(...a);
 export const unitOf = (a) => add([0, 0, 0], a, 1 / (long(a) || 1));
 export const between = (a, b, u) => a.map((value, i) => mix(value, b[i], u));
-/** v turned about a unit axis */
-export function turned(v, axis, angle) {
-  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-  return add(add(add([0, 0, 0], v, cos), cross(axis, v), sin), axis, dot(axis, v) * (1 - cos));
-}
 
 // ── measures ──
 export const FINGERS = ['index', 'middle', 'ring', 'little'];

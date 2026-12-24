@@ -1,7 +1,7 @@
 // Towels under giant hands: a folded one that gives way when a hand pats it, and one that is just being folded over.
 import { clamp, form, mix, orb } from '../../../../bausatz/index.mjs';
-import { fall, lampsFrom } from './hands_light.mjs';
-import { plateLight } from './hands_solid.mjs';
+import { fall, lampsFrom } from '../../../../bausatz/hands-light.mjs';
+import { plateLight } from '../../../../bausatz/hands-solid.mjs';
 import { SOCK } from './look.mjs';
 
 const TERRY = ['#efe5d0', '#fffdf0', '#8f7fb2'];
@@ -9,7 +9,7 @@ const BAND = [SOCK.blue, '#8fb0ff', '#1d2f7c'];
 
 /**
  * A folded towel, its layers to us, seen a little from above. x, y = middle of its upper front edge, w = width in px · layers = folds on top of each other · rise = how much of its upper side we see
- * dent = { at: −1..1 along the front, deep 0..1, wide }: a hand presses there. The cloth gives way and all layers below a little less: pat() in hands_moves.mjs has the timing
+ * dent = { at: −1..1 along the front, deep 0..1, wide }: a hand presses there. The cloth gives way and all layers below a little less: pat() in the hands has the timing
  * colours, band = [base, lit, shadow] of the cloth and of its woven stripes
  */
 export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, dent = null, l = 0.2, r = 1, top = 0, under = 0, shade = 0.75, colours = TERRY, band = BAND, flat = null } = {}) {

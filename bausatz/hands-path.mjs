@@ -1,5 +1,6 @@
 // Collects the outline of a drawing instead of painting it: hand() draws into a recorder, and all it fills becomes one path.
-import { mix, trace } from '../../../../bausatz/index.mjs';
+import { mix } from './base.mjs';
+import { trace } from './shapes.mjs';
 
 /** The few methods of a canvas that a flat drawing uses. loops = everything it filled, in the space outside */
 function recorder() {

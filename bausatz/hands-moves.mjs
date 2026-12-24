@@ -1,6 +1,7 @@
-// The movements of the hands that come back, as pure functions of time. All pats in the film (2.15, 2.16, 2.17, 5.45) share one beat: pat().
-import { bk, clamp, lin, mix, s2, xo } from '../../../../bausatz/index.mjs';
-import { mixPose, POSE } from './hands_poses.mjs';
+// Movements that hands make again and again, as pure functions of time.
+import { clamp, lin, mix } from './base.mjs';
+import { mixPose, POSE } from './hands-poses.mjs';
+import { bk, s2, xo } from './time.mjs';
 
 /** Two light pats. t = seconds since the hand starts to fall, first touch at 0.22 s, second at 0.80 s. high 0..1 = how far the hand is up, dent 0..1 = how deep the cloth gives, touch = [0.22, 0.80] */
 export function pat(t) {

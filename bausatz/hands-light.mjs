@@ -1,6 +1,8 @@
 // Light on hands. Same grain as sh() of the kit, drawn from ready pictures instead of a pattern: a third of the time, and a hand has sixty of these edges.
-import { canvas, freeze, lin, s2, sh, unit, withUnit } from '../../../../bausatz/index.mjs';
-import { add, unitOf } from './hands_bones.mjs';
+import { canvas, lin } from './base.mjs';
+import { add, unitOf } from './hands-bones.mjs';
+import { freeze, sh, unit, withUnit } from './light.mjs';
+import { s2 } from './time.mjs';
 
 /** The direction of (x, y) in the picture, length 1, or [0, 0] for something that points straight at us */
 export const flat = ([x, y]) => {

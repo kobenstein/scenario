@@ -1,11 +1,11 @@
 // The hand of the giant on the same bones as the human one: matte padded shells, dark rubber where he bends, no claws.
 import { blob, form, mix, mixHex } from '../../../../bausatz/index.mjs';
-import { add, between, cross, dot, FINGERS, unitOf } from './hands_bones.mjs';
-import { fall, flat, rise } from './hands_light.mjs';
-import { barLight, drawThing, layersOf, paintTip, shadowOnto, tipLight } from './hands_human.mjs';
-import { armRing, girthOf } from './hands_parts.mjs';
-import { hull, meeting, wrap } from './hands_shape.mjs';
-import { plateLight } from './hands_solid.mjs';
+import { add, between, cross, dot, FINGERS, unitOf } from '../../../../bausatz/hands-bones.mjs';
+import { fall, flat, rise } from '../../../../bausatz/hands-light.mjs';
+import { barLight, drawThing, layersOf, paintTip, shadowOnto, tipLight } from '../../../../bausatz/hands-human.mjs';
+import { armRing, girthOf } from '../../../../bausatz/hands-parts.mjs';
+import { hull, meeting, wrap } from '../../../../bausatz/hands-shape.mjs';
+import { plateLight } from '../../../../bausatz/hands-solid.mjs';
 import { SHELL } from './look.mjs';
 
 /** How much thicker than skin a shell is */

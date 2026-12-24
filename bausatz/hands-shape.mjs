@@ -1,6 +1,7 @@
 // Outlines for the hands: what a few balls in space look like in the picture, melted into one soft shape, and what lies in front of what.
 // A ball is [x, y, z, radius] as eye().ball returns it: x, y in the picture, z towards us.
-import { clamp, unit } from '../../../../bausatz/index.mjs';
+import { clamp } from './base.mjs';
+import { unit } from './light.mjs';
 
 const rings = new Map();
 /** Points on a circle, just as many as its size on the screen needs */
