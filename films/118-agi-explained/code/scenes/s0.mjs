@@ -485,6 +485,6 @@ export default (T) => {
     { id: 'H.12', draw: shot6, out: { k: 'fn', lead: .3, dur: .9, fn: box67 } },
     { id: 'H.14', draw: shot7, out: { k: 'fn', lead: .45, dur: 1.0, fn: open71 } },
   ];
-  if (!fs.existsSync(HERE + 's1.mjs') || process.env.ONLY === 's0') L.push({ id: '1.01', draw: stand101 });
+  if (!fs.existsSync(HERE + 's1.mjs') || process.env.CHUNKS === 's0') L.push({ id: '1.01', draw: stand101 });
   return timed(T, L);
 };

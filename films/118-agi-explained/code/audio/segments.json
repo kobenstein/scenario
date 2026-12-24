@@ -95,7 +95,7 @@
   "id": "A3",
   "sec": "3",
   "slot": true,
-  "speaker": "Koray Kavukcuoglu, chief AI architect, Google",
+  "speaker": "Koray Kavukcuoglu, senior vice president, Google DeepMind",
   "source": "Google DeepMind podcast",
   "topic": "",
   "transcript": "if we are talking about a general intelligence like if I can solve all these like hard problems I got to be able to book a restaurant."
@@ -221,7 +221,7 @@
   "id": "C3",
   "sec": "6",
   "slot": true,
-  "speaker": "Koray Kavukcuoglu, chief AI architect, Google",
+  "speaker": "Koray Kavukcuoglu, senior vice president, Google DeepMind",
   "source": "Google DeepMind podcast",
   "topic": "",
   "transcript": "we don't have a test for AGI. We'll never have a test for AGI."

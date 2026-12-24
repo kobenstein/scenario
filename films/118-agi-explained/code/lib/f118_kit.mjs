@@ -3,8 +3,9 @@
 //   import * as K from '../lib/f118_kit.mjs';        look at everything:  node tools/kitsheet.mjs  →  /tmp/f118/kitsheet.jpg
 //
 // HOW TO WORK WITH IT
-// · Grain follows the canvas transform. For camera moves use a MAPPING, not ctx.scale:  const Q = (x, y) => [(x - cx) * z + 960, (y - cy) * z + 540];  pass sizes × z.
-//   K.cam() (a real transform) only for quiet pushes up to about z 1.2, or for backgrounds.
+// · THE SHARED KIT (bausatz/index.mjs) COMES FIRST for surfaces and light: plate, form + sh / orb, halo, castShadow, stage, layer, soft, words + spoken, morph.
+//   This kit has what only this film has: you and the others, hands, the sheet and its check, the machine, the hallway, the key picture.
+// · The grain stays 1:1 on the screen, whatever a scene scales or turns. K.cam(), layer and a uniform ctx.scale may zoom freely. Never scale people in one direction only.
 // · light = [dx, dy] points TOWARDS the light, or a lamp at a place: [x, y, 'p']. Every person, hand and thing takes it. One light hero per picture.
 // · Yellow coat = du() / duTop() / sitBack({ who: 'you' }) / hands with SKIN.you + SLEEVE.coat, nobody else. Amber = person, number, check. Cyan = the machine: disc, ring, line.
 // · RULE, ONE SKIN: "you" have the same skin in the whole film, SKIN.you (= P.skin, the hands of H.03), in every pose and size. In the dark there is only shadow and blue on it, never another skin colour:
@@ -25,7 +26,7 @@
 // PAINT     fill(ctx,shape,style) · clipTo(ctx,shape,fn) · line(ctx,pts,col,w,{a,cap,close,dash}) · wire(ctx,shape,col,w,a)
 //           solid(ctx,shape,{fill,light,lit,litW,litA,shade,shadeW,shadeA,rim,rimW,inside}) flat shape with stippled light and shade · form(ctx,contour,{…same, line, lineW}) modelled along its own outline
 //           crescent(ctx,shape,vx,vy,w,col,a) grain along one inner edge (inside clipTo) · speck(ctx,x0,y0,x1,y1,col,a) linear grain fade · speckR(ctx,x,y,r0,r1,col,a,{sy}) radial · pat(col,0…LV) grain pattern
-//           stipple(ctx,x,y,R,col,a,{pow,top,hole,sy}) big soft grain disc (keep R constant) · patBand, noiseAt (low level)
+//           stipple(ctx,x,y,R,col,a,{pow,top,hole,sy}) big soft grain disc (keep R constant) · grainIn(ctx,col,level) the same grain as a fill or stroke style · noiseAt (low level)
 // LIGHT     glow(ctx,x,y,r,col,a,{hard,sy,dust}) additive · halo(ctx,shape,col,w,a) round an outline · lightDisc(ctx,x,y,r,t,{col,halo,out,a}) source with halo
 //           cone(ctx,x,y,w0,w1,h,a,{col,dx}) · shaft(ctx,A,B,t,a,{n}) window quad → patch quad with dust · patch(ctx,[TL,TR,BR,BL],a,{col,cross,op,gap}) window light on a wall
 // TYPE      type(ctx,s,x,y,{size,font:'serif'|'sans',weight,col,align,a,track}) → width · textW(s,o)

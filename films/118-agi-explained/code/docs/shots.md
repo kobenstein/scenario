@@ -1,13 +1,13 @@
 # Film 118 · Shotliste (eine Zeile = ein Satz = ein Bild) · erzeugt von tools/shots118.py
 
-Timing: echte ElevenLabs-Stimme, Interviewclips im Originalton. Film 16:57.8 · 276 Zeilen · 227 Motive · **Erklärgrafik 67.2 %** (Ziel 60–70 %) · Clips 45 s
+Timing: echte ElevenLabs-Stimme, Interviewclips im Originalton. Film 16:57.8 · 276 Zeilen · 230 Motive · **Erklärgrafik 67.6 %** (Ziel 60–70 %) · Clips 45 s
 
 Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C Clip (je 0). Marke: N neues Motiv · B Beat im laufenden Motiv · * Akzent · MR letztes Bild vor der Werbepause.
 
 - H: 14 Zeilen, 11 Motive, Erklärgrafik 52 %
-- 1: 41 Zeilen, 35 Motive, Erklärgrafik 69 %
+- 1: 41 Zeilen, 36 Motive, Erklärgrafik 69 %
 - 2: 38 Zeilen, 31 Motive, Erklärgrafik 73 %
-- 3: 47 Zeilen, 38 Motive, Erklärgrafik 67 %
+- 3: 47 Zeilen, 40 Motive, Erklärgrafik 69 %
 - 4: 38 Zeilen, 31 Motive, Erklärgrafik 69 %
 - 5: 46 Zeilen, 40 Motive, Erklärgrafik 70 %
 - 6: 52 Zeilen, 36 Motive, Erklärgrafik 61 %
@@ -36,142 +36,142 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 1.01 | 0:42.9 | 5.3 | M | To find it, you grab a pen and fill a page with everything your mind can do. | Deine Hand nimmt den Stift und schreibt am Küchentisch das Blatt voll, Zeile für Zeile: SMALL TALK · MENTAL MATH · A NEW GAME · COMFORT A CHILD … | N |
-| 1.02 | 0:48.3 | 3.2 | E | If the machine can do it too, it gets a checkmark. | Großaufnahme MENTAL MATH: eine Cyan-Linie fährt deine Schrift nach, dann zieht deine Hand von unten den ersten Haken in einem Zug (Tinte, Papierfaser) | N |
-| 1.03 | 0:51.5 | 4.0 | E | Small talk gets one, like so many lines lately. | Ohne Hand: die Cyan-Linie setzt den Haken bei SMALL TALK, läuft die Liste hinab und lässt drei weitere zurück | B |
-| 1.04 | 0:55.4 | 4.6 | E | But a few are still empty, and one of those you almost forgot to write down. | Kamera gleitet zu den leeren Kästen; ein hastiger neunter Kasten, die Tinte bricht ab | N |
-| 1.05 | 1:00.0 | 2.4 | E | So today isn't the day. | Abreißkalender TODAY an der Wand: das Blatt reißt und fällt, darunter TOMORROW | N |
-| 1.06 | 1:02.4 | 1.8 | E | And don't wait for a big one. | Eine Wand aus lauter gleich großen Tagen, keiner größer; ein Luftzug geht durch, vier Tage werden die Kästen des Blatts | N |
-| 1.07 | 1:04.2 | 4.3 | W | Artificial general intelligence arrives one checkmark at a time. | Titelmoment: AGI, EXPLAINED · die Kästchen ordnen sich zum Leitbild-Blatt, ein Haken fällt | N* |
-| 1.08 | 1:08.6 | 1.8 | E | When will the page be full? | Das Blatt wächst über das Bild hinaus und füllt sich golden, das Maßband FULL rückt immer weiter hinauf | N |
-| 1.09 | 1:10.4 | 4.2 | E | The people building the machine can't even agree on whether it already is. | Zwei fremde Hände ziehen am Maßband FULL, links herunter, rechts hinauf | N |
-| 1.10 | 1:14.6 | 6.4 | E | Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there. | Das Blatt wird Landschaft: ein Mann kommt mit der Fahne auf der Schulter auf den Kamm und pflanzt WE'RE HERE; Namenskarte GREG BROCKMAN | N |
+| 1.01 | 0:42.9 | 5.3 | M | To find it, you grab a pen and fill a page with everything your mind can do. | Flacher Blick über den nächtlichen Küchentisch: Das leere Blatt aus dem Flur kippt nach hinten und liegt vor uns, groß und nah. Ein riesiger Stift in deiner Hand schreibt es voll, Zeile für Zeile bis in die Tiefe: SMALL TALK · MENTAL MATH · TRANSLATE … | N |
+| 1.02 | 0:48.3 | 3.2 | E | If the machine can do it too, it gets a checkmark. | Dasselbe Blatt, noch tiefer gesehen: Es wölbt sich wie ein Hügel, hinter seiner fernen Kante geht die Cyan-Scheibe auf wie ein Mond. Ihr Licht fließt die Zeilen herunter, bei MENTAL MATH fällt der erste Haken in einem Zug | N |
+| 1.03 | 0:51.5 | 4.0 | E | Small talk gets one, like so many lines lately. | Das Licht fließt weiter: SMALL TALK bekommt seinen Haken, dann fallen TRANSLATE, WRITE A LETTER und PLAN A TRIP hintereinander wie Schritte, die näher kommen | B |
+| 1.04 | 0:55.4 | 4.6 | E | But a few are still empty, and one of those you almost forgot to write down. | Drei Kästen bleiben im Schatten: A NEW GAME, COMFORT A CHILD, FOLD A TOWEL. Ganz vorn, riesig vor der Linse, zieht deine Hand hastig noch einen neunten; mitten in der Zeile reißt die Tinte ab und steht als dicker Tropfen auf dem Papier | N |
+| 1.05 | 1:00.0 | 2.4 | E | So today isn't the day. | Der Tropfen schwillt an und ist eine gewaltige tintenblaue Gewitterwolke. Darunter winzig du im Regenmantel, die Hand nach oben offen: Kein einziger Tropfen fällt hinein | N |
+| 1.06 | 1:02.4 | 1.8 | E | And don't wait for a big one. | Blick von der Seite: Die Wolke, groß wie ein Gebirge, zieht über dich und das weite Land hinweg, ohne sich zu entladen | N |
+| 1.07 | 1:04.2 | 4.3 | W | Artificial general intelligence arrives one checkmark at a time. | LEITBILD, Titelmoment AGI, EXPLAINED: Vom letzten Rand der Wolke löst sich ein einziger Tintentropfen und fällt in den ersten Kasten des riesigen goldenen Blatts; sein Spritzer ist der Haken. Ein zweiter Tropfen, ein zweiter Haken | N* |
+| 1.08 | 1:08.6 | 1.8 | E | When will the page be full? | Das Blatt ist ein Regenmesser, höher als das Bild: Das Gold darin steigt Zeile um Zeile, die Marke FULL rückt jedes Mal weiter hinauf | N |
+| 1.09 | 1:10.4 | 4.2 | E | The people building the machine can't even agree on whether it already is. | Ganz nah an der Marke FULL: Zwei fremde Hände, eine zieht sie herunter bis auf das Gold, die andere stemmt sie wieder hoch | N |
+| 1.10 | 1:14.6 | 6.4 | E | Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there. | Das Blatt ist weites Land aus Papierzeilen im Streiflicht: Auf dem vordersten Kamm pflanzt ein Mann die Fahne WE'RE HERE, hinter ihm laufen die Zeilen bis zum Horizont. Namenskarte GREG BROCKMAN | N |
 | 1.11 | 1:21.0 | 7.3 | C | [CLIP C7] | Clip C7 bildfüllend, Bauchbinde Name und Rolle, Quelle a16z | C |
-| 1.12 | 1:28.2 | 3.3 | S | Nobody ever talked like that about the moon landing. | Ein Stiefel hebt ab, ein einziger scharfer Abdruck im Mondstaub: 20 JULY 1969; die Kamera sinkt in den Abdruck, eine Rippe der Sohle ist der nächste Kamm | N |
-| 1.13 | 1:31.6 | 5.2 | E | Ask the man who helped name artificial general intelligence, and we're not there yet. | A, G, I klappen aus dem Papier auf; dahinter gehen die leeren Zeilen weiter, Fahne NOT YET; Namenskarte SHANE LEGG | N |
-| 1.14 | 1:36.8 | 3.2 | E | And this is the least he'd settle for. | Er lässt die Hochsprunglatte Kerbe um Kerbe herunter: THE LEAST | N |
+| 1.12 | 1:28.2 | 3.3 | S | Nobody ever talked like that about the moon landing. | Mond, Streiflicht von der Seite: Ein Stiefel, riesig und angeschnitten, hebt ab und geht aus dem Bild; zurück bleibt ein einziger scharfer Abdruck, 20 JULY 1969. Die Kamera sinkt in seine Rippen | N |
+| 1.13 | 1:31.6 | 5.2 | E | Ask the man who helped name artificial general intelligence, and we're not there yet. | Drei Buchstaben, höher als das Bild: A und G stehen schon, ein winziger Mann richtet am Seil das I auf. Weit hinten, wo die leeren Zeilen enden, steckt die Fahne NOT YET. Namenskarte SHANE LEGG | N |
+| 1.14 | 1:36.8 | 3.2 | E | And this is the least he'd settle for. | Das I ist der Pfosten einer Hochsprunganlage, von ganz unten gesehen: Er lässt die Latte Kerbe um Kerbe auf die unterste, THE LEAST; vorn dunkel die Hinterköpfe des Publikums | N |
 | 1.15 | 1:40.1 | 8.4 | C | [CLIP C1] | Clip C1 bildfüllend, Quelle The Straits Times | C |
-| 1.16 | 1:48.5 | 2.4 | E | So the minimum is you. | Du gehst aufrecht unter die Latte, sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU | N |
-| 1.17 | 1:50.9 | 1.6 | E | Take it as a compliment. | Du gehst auf die Zehenspitzen, die Latte hebt sich mit | B |
-| 1.18 | 1:52.6 | 2.6 | E | The two of them just count different lines. | Die Latte wird die Kopfleiste des Blatts, zwei Fahnen, zwei Spalten mit verschieden vielen Zeilen: PAID WORK / EVERYTHING A BRAIN DOES | N |
-| 1.19 | 1:55.2 | 3.8 | E | The first man's company counts the work somebody gets paid for. | FIX A LEAK, SEND A BILL, WRITE A CONTRACT: in jeden Kasten fällt eine Münze | B |
-| 1.20 | 1:58.9 | 5.6 | E | The second man wants every line a brain can manage, including everything you do for free. | Rechte Spalte schreibt sich weiter und weiter: COMFORT, DREAM, REMEMBER, SING; Kästen ohne Münze glimmen | N |
-| 1.21 | 2:04.6 | 3.3 | E | And while they argue, the checkmarks keep coming. | Beide Männer streiten auf dem Kamm, hinter ihrem Rücken laufen auf namenlosen Zeilen die Haken weiter, jeder näher; die Kamera fährt über die goldenen Zeilen zurück zur ersten | N |
-| 1.22 | 2:07.9 | 3.2 | S | You gave one away yourself, back at the kitchen table. | Rückblende: deine Chatblase hüpft vom Handy ins Kästchen SMALL TALK und wird der Haken; die Kamera zieht zurück: du am Küchentisch bei Nacht | N |
-| 1.23 | 2:11.0 | 2.7 | E | The machine didn't win by being brilliant. | Pokal im Scheinwerfer funkelt, das Licht geht aus | N |
-| 1.24 | 2:13.7 | 3.7 | E | It played someone young and shy who writes in slang. | Kleine schüchterne Blase hinter dem Sockel tippt „idk“, löscht, „idk lol“ (AI PLAYING A PERSONA) | N |
-| 1.25 | 2:17.4 | 2.3 | E | You were busy proving you were human. | Auf eine Waage fallen deine Beweise: Ausweis, Fingerabdruck, Zeugnis, Papiere, Etikett HUMAN | N |
-| 1.26 | 2:19.7 | 3.1 | E | It was just awkward, and that felt more real. | Die kleine Blase wiegt schwerer als alle Beweise | N |
-| 1.27 | 2:22.8 | 5.0 | E | For decades, a machine passing for a person was going to be the big moment. | Bühne mit verstaubter Glocke, die Scheibe wirft einen Menschenschatten auf den Vorhang, Lichter THE BIG MOMENT | N |
-| 1.28 | 2:27.8 | 2.4 | S | When it came, no bell rang. | Die Scheibe rollt vorbei, die Glocke hängt still, nur die Spinne schaukelt | N |
-| 1.29 | 2:30.2 | 2.1 | S | You were probably at lunch. | Die Glocke ist nur die Haube über deinem Sandwich, daneben summt das Handy mit dem Bildschirm nach unten | N |
-| 1.30 | 2:32.3 | 2.3 | E | But that was only one line. | Der Blick zieht in einem Zug zurück: eine goldene Zeile, zehn, Hunderte | N |
-| 1.31 | 2:34.6 | 4.5 | E | What counts is the middle word of the name, the one everybody skips. | Drei Wörter als Trittsteine, alle springen über das blasse GENERAL | N |
-| 1.32 | 2:39.1 | 1.1 | E | General. | GENERAL füllt sich mit Gold und wird riesig | B* |
-| 1.33 | 2:40.2 | 2.2 | E | It means the whole page. | Unter dem Wort GENERAL klappt Falz um Falz dein ganzes Blatt auf: fünf Haken, drei leere Kästen, unten der abgebrochene Strich | N |
-| 1.34 | 2:42.4 | 3.9 | E | A pocket calculator beats everyone you know at one line. | MENTAL MATH als Rennbahn: der Taschenrechner fährt ins Kästchen, alle anderen laufen weit hinterher | N |
-| 1.35 | 2:46.3 | 3.2 | E | You do the whole page on an ordinary Tuesday. | Du gehst eine Straße entlang, der Himmel läuft von Morgen bis Nacht, in einem Kasten nach dem anderen geht das Licht an (kein Haken): TUESDAY | N |
-| 1.36 | 2:49.5 | 5.1 | S | You calm a crying child at midnight, and at noon you catch the mistake in a bill. | Mitternacht: du wiegst ein Kind, bis es ruhig auf deiner Schulter liegt / Mittag: 8 + 9 + 3 sind nicht 30, du kringelst es ein und schreibst 20 | N |
-| 1.37 | 2:54.6 | 6.5 | S | In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules. | Hände heben den Deckel eines Spielkartons mit fremdem Zeichen, seltsame Figuren, zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft, eine im gelben Ärmel | N |
-| 1.38 | 3:01.1 | 2.6 | E | Nobody had to rebuild you in between. | Die Scheibe bekommt auf der Werkbank für jede Aufgabe einen anderen Kragen, du gehst einfach vorbei | N |
-| 1.39 | 3:03.7 | 2.4 | S | You've been general all your life. | Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb | N |
-| 1.40 | 3:06.2 | 5.5 | E | The machine learned to talk by reading more of our words than you could in a thousand lives. | Bücherwand ohne Ende, eine Cyan-Linie liest Reihe um Reihe; du unten mit einem Buch | N |
-| 1.41 | 3:11.7 | 4.4 | E | But what does it do when there's nothing to look up? | Das letzte Buch geht auf: leere Doppelseite, die Linie sucht und findet nichts (letztes Bild vor Mid-Roll 1) | N MR |
+| 1.16 | 1:48.5 | 2.4 | E | So the minimum is you. | Du gehst aus dem Dunkel ins Licht und unter die Latte: Sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU | N |
+| 1.17 | 1:50.9 | 1.6 | E | Take it as a compliment. | Du stellst dich auf die Zehenspitzen, die Latte hebt sich mit | B |
+| 1.18 | 1:52.6 | 2.6 | E | The two of them just count different lines. | Die Latte wird zum Horizont, und der Horizont ist ein Kopf, groß wie ein Berg: deiner, die gelbe Kapuze von hinten. Zwei winzige Männer mit ihren Fahnen darauf; beim linken leuchten nur drei Zeilen des Kopfes, beim rechten alle: PAID WORK / EVERYTHING A BRAIN DOES | N |
+| 1.19 | 1:55.2 | 3.8 | E | The first man's company counts the work somebody gets paid for. | Links, ganz nah: In den drei Zeilen arbeiten winzige Leute, FIX A LEAK, SEND A BILL, WRITE A CONTRACT; in jede Zeile fällt eine Münze | N |
+| 1.20 | 1:58.9 | 5.6 | E | The second man wants every line a brain can manage, including everything you do for free. | Die Kamera steigt, der ganze Kopf leuchtet auf: COMFORT, DREAM, REMEMBER, SING, TELL A JOKE, in jeder Zeile eine kleine Szene, immer mehr bis über den Bildrand, und nirgends eine Münze | N |
+| 1.21 | 2:04.6 | 3.3 | E | And while they argue, the checkmarks keep coming. | Oben auf dem Scheitel streiten die beiden, wir sehen sie von hinten; hinter ihrem Rücken laufen die Haken weiter, Zeile um Zeile über den ganzen Kopf auf uns zu | N |
+| 1.22 | 2:07.9 | 3.2 | S | You gave one away yourself, back at the kitchen table. | Der Riese richtet sich auf und bist du, nachts am Küchentisch. Über deine Schulter: Deine Chatblase hüpft aus dem Telefon auf das Blatt vor dir und wird der Haken bei SMALL TALK | N |
+| 1.23 | 2:11.0 | 2.7 | E | The machine didn't win by being brilliant. | Ein Pokal, so groß, dass nur sein Fuß ins Bild passt, gleißt im Scheinwerfer; auf „brilliant“ schwenkt das Licht weg und lässt ihn im Dunkeln stehen | N |
+| 1.24 | 2:13.7 | 3.7 | E | It played someone young and shy who writes in slang. | Hinter dem Sockel glimmt die Scheibe und wirft einen Schatten an die Wand: ein schüchterner Teenager, krummer Rücken, Telefon. Er tippt „idk“, löscht, tippt „idk lol“. Kleines Schild AI PLAYING A PERSONA | N |
+| 1.25 | 2:17.4 | 2.3 | E | You were busy proving you were human. | Daneben du auf einer Leiter vor einem schwankenden Turm aus Beweisen: Ausweis, Fingerabdruck, Zeugnis, Babyfoto, das Röntgenbild deines Rückens, „teh“. Du schiebst noch einen obendrauf | N |
+| 1.26 | 2:19.7 | 3.1 | E | It was just awkward, and that felt more real. | Dem Schatten rutscht das Telefon weg, er fängt es ungeschickt auf. Die Hand der Fremden hängt das Schild HUMAN an ihn, nicht an deinen Turm | N |
+| 1.27 | 2:22.8 | 5.0 | E | For decades, a machine passing for a person was going to be the big moment. | Derselbe Trick auf der großen Bühne: Die Scheibe, klein im Rampenlicht, wirft einen riesigen Menschenschatten auf den Vorhang. Darüber hängt die verstaubte Glocke in Spinnweben, Lichterkette THE BIG MOMENT | N |
+| 1.28 | 2:27.8 | 2.4 | S | When it came, no bell rang. | Die Scheibe rollt einfach vorbei und von der Bühne; die Glocke hängt still, nur die Spinne schaukelt | N |
+| 1.29 | 2:30.2 | 2.1 | S | You were probably at lunch. | Mittag, die Farben werden hell: Die Glocke ist nur die Haube über deinem Sandwich; daneben summt das Telefon, Bildschirm nach unten | N |
+| 1.30 | 2:32.3 | 2.3 | E | But that was only one line. | Die Kamera steigt von der gestreiften Tischdecke auf: Die Streifen sind Zeilen, erst zehn, dann Hunderte bis zum Horizont. Eine einzige ist golden | N |
+| 1.31 | 2:34.6 | 4.5 | E | What counts is the middle word of the name, the one everybody skips. | ARTIFICIAL, GENERAL, INTELLIGENCE liegen als Trittsteine in der goldenen Zeile: Alle laufen darüber und springen über das blasse mittlere Wort | N |
+| 1.32 | 2:39.1 | 1.1 | E | General. | GENERAL füllt sich mit Gold und wird riesig, der nasse Boden spiegelt es | B* |
+| 1.33 | 2:40.2 | 2.2 | E | It means the whole page. | Unter dem Wort klappt dein ganzes Blatt auf uns zu auf, Falz um Falz: fünf Haken, drei leere Kästen, unten der abgebrochene Strich; winzige Leute sehen daran hinauf | N |
+| 1.34 | 2:42.4 | 3.9 | E | A pocket calculator beats everyone you know at one line. | Aus der Zeile MENTAL MATH wächst ein nadeldünner Turm, von seinem Fuß aus gesehen: Alle, die du kennst, stehen winzig darunter und legen den Kopf in den Nacken. Die Kamera schießt an ihm hoch, ganz oben sitzt der Taschenrechner | N |
+| 1.35 | 2:46.3 | 3.2 | E | You do the whole page on an ordinary Tuesday. | Blick von der Turmspitze senkrecht hinunter: Unten liegt das ganze Blatt als weites Land, der dünne Turmschatten wandert wie bei einer Sonnenuhr von Morgen bis Abend darüber. Du, ein gelber Punkt mit langem Schatten, gehst in dieser Zeit durch alle Zeilen, in jeder geht ein Kasten warm an (kein Haken): TUESDAY | N |
+| 1.36 | 2:49.5 | 5.1 | S | You calm a crying child at midnight, and at noon you catch the mistake in a bill. | Mitternacht im Kinderzimmer: Du wiegst ein Kind am Fenster, bis es ruhig auf deiner Schulter liegt. Der Mond im Fenster wird der Teller auf einem Cafétisch am Mittag: 8 + 9 + 3 sind nicht 30, dein Stift kringelt es ein und schreibt 20 | N |
+| 1.37 | 2:54.6 | 6.5 | S | In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules. | Der Kringel ist eine Lampe, genau von oben gesehen: Darunter ein Tisch voller Leute, Hände heben den Deckel eines Spiels mit fremdem Zeichen, seltsame Figuren stehen auf. Zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft, eine im gelben Ärmel | N |
+| 1.38 | 3:01.1 | 2.6 | E | Nobody had to rebuild you in between. | Von der Seite: Kinderzimmer, Café und Spieltisch sind Kulissen auf Rollen und werden hinter dir weggeschoben. Du gehst einfach weiter, unverändert | N |
+| 1.39 | 3:03.7 | 2.4 | S | You've been general all your life. | Tiefe Sonne: Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb; ihre langen Schatten laufen zu einem zusammen | N |
+| 1.40 | 3:06.2 | 5.5 | E | The machine learned to talk by reading more of our words than you could in a thousand lives. | Eine Schlucht aus Büchern, die Wände höher als das Bild: Eine Cyan-Linie rast Reihe um Reihe daran hinunter; ganz unten sitzt du mit einem einzigen Buch im Licht | N |
+| 1.41 | 3:11.7 | 4.4 | E | But what does it do when there's nothing to look up? | Dein Buch geht auf und ist eine schneeweiße, leere Landschaft, ganz flach gesehen. Die Scheibe zieht darüber wie eine Suchlampe und findet nichts (letztes Bild vor Mid-Roll 1) | N MR |
 
 ## 2 · THE LINE THAT WAS OURS: games without rules, Riemann, the wiped list
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 2.01 | 3:16.1 | 2.4 | E | There are games built to find that out. | Die leere Doppelseite kippt zu Kacheln, Klötze steigen heraus und bauen ein Spiel | N |
+| 2.01 | 3:16.1 | 2.4 | E | There are games built to find that out. | Dieselbe weiße Leere wie vor der Pause, jetzt nachts: Sie bekommt Fugen und ist ein Feld aus Kacheln. Ein Klotz glüht auf und ist das einzige Licht, andere steigen heraus und bauen ein Spiel | N |
 | 2.02 | 3:18.5 | 3.0 | E | They come with no rules and no instructions. | Drehtafel im Spiel, du daneben: RULES, darunter nichts; sie dreht sich: INSTRUCTIONS, auch nichts | N |
 | 2.03 | 3:21.4 | 2.5 | E | You press a button, and something jumps. | Du drückst einen Knopf, Licht läuft durch die Fugen, drüben springt ein Klotz | N |
 | 2.04 | 3:23.9 | 3.8 | E | You press another, and after a minute you have a hunch. | Zweiter Knopf, der Klotz hüpft; eine gepunktete Bahn zum gestrichelten Platz ist die Vermutung | B |
-| 2.05 | 3:27.8 | 4.1 | E | In March, the best machine on earth was handed games like that. | MARCH 2026: Das Spiel ist ein Modell auf dem Tisch, ein Forscher schiebt es der Cyan-Scheibe hin | N |
-| 2.06 | 3:31.8 | 2.3 | E | On the scoreboard, you're a hundred. | Anzeigetafel bei Nacht: YOU, hundert Lampen gehen an, 100 | N |
-| 2.07 | 3:34.2 | 1.6 | E | It got half a point. | BEST MACHINE: 0.5, wörtlich eine einzige halbe Lampe | B |
-| 2.08 | 3:35.8 | 2.2 | S | Be honest, that felt good. | Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf | N |
-| 2.09 | 3:37.9 | 5.6 | E | It could repeat whatever it had read, but the line for anything new would always be ours. | Strand: Die Scheibe druckt Reihe um Reihe dieselben Zeichen in den Sand, du ziehst mit dem Stock die Grenze: OURS | N |
-| 2.10 | 3:43.5 | 4.9 | E | Even in October, the researcher behind those games could still say this. | OCTOBER 2026: Die Linie läuft durch die Hauswand ins Zimmer des Forschers und wird das Netz der Interviewwand, er hebt eine Spielfigur | N |
+| 2.05 | 3:27.8 | 4.1 | E | In March, the best machine on earth was handed games like that. | MARCH 2026: Das Spiel ist ein Modell auf einem Tisch im Dunkeln. Die Hand eines Forschers schiebt es der riesigen Cyan-Scheibe hin, in ihrem Licht werfen die Klötze lange Schatten | N |
+| 2.06 | 3:31.8 | 2.3 | E | On the scoreboard, you're a hundred. | Stadion bei Nacht, von tief unten zwischen den Sitzen gesehen: Eine Anzeigetafel aus Glühbirnen, groß wie ein Haus. Unter YOU gehen hundert Birnen an, 100, und tauchen die Ränge in Gold | N |
+| 2.07 | 3:34.2 | 1.6 | E | It got half a point. | Daneben BEST MACHINE: Eine einzige Birne glimmt, und nur zur Hälfte. 0.5 | B |
+| 2.08 | 3:35.8 | 2.2 | S | Be honest, that felt good. | Umgedreht, die Tafel im Rücken der Kamera: Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf, das Goldlicht auf dem Mantel | N |
+| 2.09 | 3:37.9 | 5.6 | E | It could repeat whatever it had read, but the line for anything new would always be ours. | Die Sitzreihen sind Beete: Links druckt die Scheibe Reihe um Reihe dieselbe Blume in die Erde, rechts in deinem Garten steht eine Pflanze, die niemand je gesehen hat. Dazwischen setzt du den letzten Pfosten eines goldenen Drahtzauns, Schild OURS | N |
+| 2.10 | 3:43.5 | 4.9 | E | Even in October, the researcher behind those games could still say this. | OCTOBER 2026: Das Drahtgeflecht läuft weiter und ist das Netz an der Wand hinter einem Forscher; er hebt eine kleine Spielfigur ins Licht | N |
 | 2.11 | 3:48.4 | 15.1 | C | [CLIP C4] | Clip C4 bildfüllend, Quelle Snorkel AI | C |
 | 2.12 | 4:03.5 | 1.9 | S | You could sleep well on that. | Das Netz fällt von der Wand und ist die Decke über dir: du schläfst | N |
 | 2.13 | 4:05.4 | 1.6 | E | For about a month. | Im Fenster läuft der Mond durch einen Monat | B |
-| 2.14 | 4:07.0 | 8.6 | E | In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis. | NOVEMBER 2026: Aus der Sichel wird ein Fragezeichen; Levent Alpöge und Claude biegen es zur Linie mit den Nullstellen: THE RIEMANN HYPOTHESIS | N* |
-| 2.15 | 4:15.5 | 5.7 | S | It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine. | 1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann nimmt die Feder bei Kerzenlicht | N |
-| 2.16 | 4:21.3 | 3.7 | S | The best minds in the world had been stuck on it ever since. | Gelehrte hängen mit Laternen an der gestrichelten Linie und rutschen ab | N |
-| 2.17 | 4:25.0 | 3.0 | S | Not even a million-dollar prize had helped. | An ihrem Ende hängt der CLAY PRIZE, $1,000,000; die letzte Kletterin reicht hinauf und rutscht ab | N |
-| 2.18 | 4:28.0 | 1.8 | E | The proof wasn't on paper. | Der Scheck dreht sich an der Schnur: leere Rückseite, Codezeilen aus Licht leuchten auf und scheinen hindurch, das Papier fällt | N |
-| 2.19 | 4:29.8 | 3.8 | E | It was seventeen million lines of computer code. | Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig mit Laterne davor | N |
-| 2.20 | 4:33.6 | 5.5 | E | Read one line a second, day and night, and you'd be at it for more than half a year. | Du liest eine Zeile pro Sekunde, ein Rad aus Tag und Nacht geht auf wie die Sonne, sein Kranz füllt sich: HALF A YEAR | N |
-| 2.21 | 4:39.1 | 6.2 | E | A computer can check every line, so within a day, outside experts could confirm that it's right. | Zeilen schießen durch den Cyan-Ring und kommen mit Haken heraus: WITHIN A DAY; drei Fachleute mit Laternen bestätigen | N |
-| 2.22 | 4:45.3 | 6.2 | W | Something true had come into the world, and not one person on earth fully understood it yet. | WOW Station 2: Der Punkt zündet als neuer Stern über der dunklen Stadt, du auf dem Dach; Rückfahrt bis zur Erdkrümmung | N* |
-| 2.23 | 4:51.5 | 2.4 | E | And those strange little games? | Die Kuppel ist der Knopf im Spiel; ein Cyan-Ring drückt ihn, der Klotz läuft zielsicher in seinen Platz | N |
-| 2.24 | 4:53.9 | 3.8 | E | By December, three machines had scored over eighty. | DECEMBER 2026: Drei Türme wachsen über die Linie bei 80, auf jedem eine Scheibe | N |
-| 2.25 | 4:57.7 | 2.8 | E | Our line had held for nine months. | Sie ist die Linie im Sand, die Welle hält davor; zehn Marken MARCH bis DECEMBER, dann nimmt eine große Welle Linie und OURS mit | N |
-| 2.26 | 5:00.6 | 4.6 | E | The machine can charm a stranger, and now it can figure out something new. | Darunter liegt deine Liste: SMALL TALK leuchtet auf, die Spielfigur hüpft in den Kasten A NEW GAME, Haken | N |
+| 2.14 | 4:07.0 | 8.6 | E | In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis. | NOVEMBER 2026, Blick steil nach oben: eine leuchtende Schnur, darauf die Nullstellen wie Perlen, bis zu einem winzigen Stern. Unten hält Levent Alpöge die Schnur, daneben riesig die Scheibe von Claude; gemeinsam fädeln sie die nächste Perle auf: THE RIEMANN HYPOTHESIS | N* |
+| 2.15 | 4:15.5 | 5.7 | S | It began as a hunch about prime numbers that one man wrote down in eighteen fifty-nine. | 1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann sitzt bei Kerzenlicht | N |
+| 2.16 | 4:21.3 | 3.7 | S | The best minds in the world had been stuck on it ever since. | Blick von hoch oben hinunter: Tief unten, winzig, die Kerze von 1859. An der gestrichelten Linie hängen in jeder Höhe Kletterer fest, einer rutscht ein Stück ab | N |
+| 2.17 | 4:25.0 | 3.0 | S | Not even a million-dollar prize had helped. | Von unten: Am Ende der Linie hängt riesig das Schild CLAY PRIZE · $1,000,000. Die oberste Hand streckt sich, die Fingerspitzen verfehlen es um Haaresbreite | N |
+| 2.18 | 4:28.0 | 1.8 | E | The proof wasn't on paper. | Das Schild dreht sich an der Schnur, die Rückseite ist leeres Papier. Zeilen aus Licht scheinen hindurch, das Papier fällt | N |
+| 2.19 | 4:29.8 | 3.8 | E | It was seventeen million lines of computer code. | Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig davor | N |
+| 2.20 | 4:33.6 | 5.5 | E | Read one line a second, day and night, and you'd be at it for more than half a year. | Du gehst lesend an der Wand entlang, ein Schritt je Zeile. Unter deinen Füßen wechseln Tag und Nacht als helle und dunkle Streifen; die Kamera steigt, die Streifen laufen bis zum Horizont: MORE THAN HALF A YEAR | N |
+| 2.21 | 4:39.1 | 6.2 | E | A computer can check every line, so within a day, outside experts could confirm that it's right. | Cyan-Licht läuft über die ganze Wand, solange unten ein einziger Streifen dauert: WITHIN A DAY. Zeile um Zeile wird golden, drei Fachleute gehen mit und nicken einander zu | N |
+| 2.22 | 4:45.3 | 6.2 | W | Something true had come into the world, and not one person on earth fully understood it yet. | WOW Station 2: Die letzte geprüfte Zeile steigt auf und zündet als neuer Stern, so hell, dass die Dächer der schlafenden Stadt lange Schatten werfen. Winzig du auf einem Dach, in keinem einzigen Fenster geht Licht an | N* |
+| 2.23 | 4:51.5 | 2.4 | E | And those strange little games? | Genau von oben: wieder das Kachelfeld, der Lichtkreis des Sterns ist ein Knopf. Ein Cyan-Ring drückt ihn, der Klotz läuft ohne Zögern auf seinen Platz | N |
+| 2.24 | 4:53.9 | 3.8 | E | By December, three machines had scored over eighty. | DECEMBER 2026, von ganz unten: Drei Türme aus Spielklötzen wachsen über die Linie bei 80, auf jedem eine Scheibe | N |
+| 2.25 | 4:57.7 | 2.8 | E | Our line had held for nine months. | Die Türme sind Pfosten deines Zauns, zehn Stück mit den Monaten MARCH bis DECEMBER. Am letzten liegt der Draht flach, und deine nie gesehene Pflanze wächst jetzt auch drüben im Beet der Maschine | N |
+| 2.26 | 5:00.6 | 4.6 | E | The machine can charm a stranger, and now it can figure out something new. | Blick über die Oberkante des riesigen Blatts hinunter auf dich, winzig: Der Haken bei SMALL TALK glüht auf, dann hüpft die Spielfigur in den Kasten A NEW GAME und wird der nächste Haken | N |
 | 2.27 | 5:05.2 | 1.6 | W | Where does that leave you? | Leitbild: du vor dem Blatt, dein Schatten wird länger | N |
-| 2.28 | 5:06.8 | 3.8 | E | Another mathematician had to ask himself that before you did. | Auf der Rückseite steht schon ein anderer: Thomas Bloom, Namenskarte | N |
-| 2.29 | 5:10.6 | 1.7 | E | He keeps a list, too. | Seine Seite ist eine Schiefertafel, groß wie ein Haus, mit Leiter | N |
-| 2.30 | 5:12.2 | 3.4 | E | His is full of math questions that are still open. | Jede Zeile endet in einem Fragezeichen, sie leuchten der Reihe nach auf | B |
+| 2.28 | 5:06.8 | 3.8 | E | Another mathematician had to ask himself that before you did. | Die Kamera geht um das Blatt herum. Von der Kante gesehen steht es da wie eine einzelne aufgestellte Seite: vorn golden mit dir, hinten grün wie eine Tafel, dort steht schon ein anderer. Namenskarte THOMAS BLOOM | N |
+| 2.29 | 5:10.6 | 1.7 | E | He keeps a list, too. | Seine Seite ist eine Schiefertafel, hoch wie ein Haus, mit Leiter | N |
+| 2.30 | 5:12.2 | 3.4 | E | His is full of math questions that are still open. | Schräg an der Tafel entlang: Jede Zeile ist eine kleine Figur aus Punkten und Linien und endet in einem Fragezeichen; eins nach dem anderen glüht auf | B |
 | 2.31 | 5:15.7 | 2.5 | E | When one gets answered, it gets a mark. | Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken | N |
-| 2.32 | 5:18.2 | 1.2 | E | Solved. | SOLVED in Kreide, bildfüllend | B |
-| 2.33 | 5:19.4 | 5.1 | E | Between August and December, machines answered more than a third of his favorites. | AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED | N |
+| 2.32 | 5:18.2 | 1.2 | E | Solved. | SOLVED in Kreide, bildfüllend, der Staub rieselt | B |
+| 2.33 | 5:19.4 | 5.1 | E | Between August and December, machines answered more than a third of his favorites. | AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED, die Kamera fährt dabei die Tafel hinauf | N |
 | 2.34 | 5:24.5 | 1.8 | E | One of those was personal. | Eine einzige Frage bleibt amber, er zeigt auf sie | N |
 | 2.35 | 5:26.3 | 2.9 | E | He had helped prove the first step himself. | Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an | N |
 | 2.36 | 5:29.2 | 2.8 | E | Then a machine proved the whole thing. | Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen | B |
-| 2.37 | 5:32.0 | 4.7 | E | That same day, he announced he would take down every "solved" mark. | OCTOBER 6, 2026: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg | N* |
-| 2.38 | 5:36.7 | 4.7 | E | Why would a man wipe the checkmarks off his own list? | Die Tafel hat nur noch Fragen, er steht davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2) | N MR |
+| 2.37 | 5:32.0 | 4.7 | E | That same day, he announced he would take down every "solved" mark. | OCTOBER 6, 2026, das Datum rollt sichtbar zurück: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg | N* |
+| 2.38 | 5:36.7 | 4.7 | E | Why would a man wipe the checkmarks off his own list? | Die Tafel hat nur noch Fragen, er steht klein davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2) | N MR |
 
 ## 3 · BACKWARDS: towel robot, cheap grades, decide what matters
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 3.01 | 5:41.4 | 2.0 | S | It looks like giving up. | Wo nachts die Schiefertafel stand, ist Morgen: Bloom knipst die Lampe auf dem leeren Tisch aus, seine Schultern sinken | N |
-| 3.02 | 5:43.4 | 4.2 | S | And maybe you'd give up too, if it really could do everything. | Dein Blatt: deine Hand legt den Stift hin, Cyan-Licht läuft über die leeren Kästen, für einen Augenblick wären alle voll; der Stift rollt weg | N |
+| 3.01 | 5:41.4 | 2.0 | S | It looks like giving up. | Wo nachts die Tafel stand, ist Morgen: Bloom knipst die Lampe auf dem leeren Tisch aus, die Schultern sinken; durchs Fenster fällt das erste flache Licht der Station | N |
+| 3.02 | 5:43.4 | 4.2 | E | And maybe you'd give up too, if it really could do everything. | Flacher Blick über dein Blatt: Deine Hand legt den Stift hin, Cyan-Licht läuft über die leeren Kästen, für einen Augenblick wären alle voll. Der Stift rollt über den Tisch auf uns zu | N |
 | 3.03 | 5:47.7 | 4.7 | E | But that wasn't his reason, and you'll want to hear it before this is over. | Versiegelter Umschlag HIS REASON, dein Finger hält vor dem Siegel inne | N |
-| 3.04 | 5:52.4 | 4.6 | M | First, somewhere else, another machine was losing to a towel. | Ein Handtuch liegt da wie ein Gebirge im Sonnenaufgang (Siegel wird Sonne), eine Greifhand packt den Gipfel, er rutscht ihr weg | N |
-| 3.05 | 5:57.0 | 4.0 | M | This one was a robot, let into homes it had never seen. | Straße am Morgen: die Greifhand klingelt, die Hausfront klappt weg, ihr Licht findet Zimmer, die sie nicht kennt | N |
-| 3.06 | 6:01.0 | 3.5 | M | Put the toys away, fold the towels, make the bed. | Drei Zimmer im Aufriss, je auf ihr Wort: Spielzeug in den Korb, Handtuch auf den Stapel, Laken übers Bett | N |
-| 3.07 | 6:04.5 | 4.7 | E | By its makers' own count, something went wrong almost every other time. | Versuchsreihe als Wäscheleine: fast jede zweite Klammer hält nichts; ALMOST EVERY OTHER TIME · BY THE MAKERS' OWN COUNT | N |
-| 3.08 | 6:09.2 | 2.3 | E | And it isn't only about towels. | Das letzte Handtuch entfaltet sich zu deinem Blatt auf dem Küchentisch, FOLD A TOWEL ist nur eine Zeile von vielen | N |
-| 3.09 | 6:11.5 | 6.8 | E | At Google, the man in charge of building the machines that talk would add one small line to your page. | Namenskarte KORAY KAVUKCUOGLU · CHIEF AI ARCHITECT, GOOGLE; seine Hand zwängt eine kleine Zeile dazwischen: BOOK A RESTAURANT | N |
+| 3.04 | 5:52.4 | 4.6 | M | First, somewhere else, another machine was losing to a towel. | Ein Handtuch liegt da wie ein Gebirge im Sonnenaufgang (das Siegel wird die Sonne), eine Greifhand packt den Gipfel, er rutscht ihr weg | N |
+| 3.05 | 5:57.0 | 4.0 | M | This one was a robot, let into homes it had never seen. | Fahrt dicht über dem Boden durch drei fremde Wohnzimmer hintereinander: Dunkle Wandkanten ziehen vor der Linse vorbei, das kleine Cyan-Licht der Greifhand tastet über lauter Dinge, die sie nicht kennt | N |
+| 3.06 | 6:01.0 | 3.5 | M | Put the toys away, fold the towels, make the bed. | Drei Blickwinkel, je auf ihr Wort: aus dem Spielzeugkorb nach oben, während Klötze auf uns fallen; ganz nah am Handtuch, das zur Hälfte klappt; unter dem Laken, das sich über uns bläht | N |
+| 3.07 | 6:04.5 | 4.7 | E | By its makers' own count, something went wrong almost every other time. | Ein langer Dielenboden, genau von oben: Versuch neben Versuch liegen Handtücher in der Reihe, die Greifhand legt eins nach dem anderen. Elf von fünfundzwanzig sind ein Knäuel. BY THE MAKERS' OWN COUNT | N |
+| 3.08 | 6:09.2 | 2.3 | E | And it isn't only about towels. | Das letzte Knäuel entfaltet sich und ist dein Blatt, das über die Tischkante hängt: FOLD A TOWEL ist nur eine Zeile von vielen | N |
+| 3.09 | 6:11.5 | 6.8 | E | At Google, the man in charge of building the machines that talk would add one small line to your page. | Ganz nah: Eine riesige Stiftspitze zwängt zwischen zwei Zeilen eine winzige dritte, BOOK A RESTAURANT. Namenskarte KORAY KAVUKCUOGLU | N |
 | 3.10 | 6:18.2 | 10.0 | C | [CLIP A3] | Clip A3 bildfüllend, Quelle Google DeepMind | C |
-| 3.11 | 6:28.2 | 4.5 | E | You'd expect a mind to grow up the way yours did, easy things first. | Wachstumsstriche am Türrahmen von unten nach oben: HOLD A SPOON, GET DRESSED, COUNT, READ, ALGEBRA; du wächst daran hoch | N |
-| 3.12 | 6:32.7 | 2.7 | E | This one is growing up backwards. | Derselbe Türrahmen: der Cyan-Ring kommt von oben, hakt ALGEBRA, READ, COUNT ab und bleibt über GET DRESSED stecken | N |
-| 3.13 | 6:35.4 | 4.7 | S | You've made a bed half asleep, with a phone wedged against your shoulder. | Halb wach am Bett: Telefon zwischen Kopf und Schulter, beide Hände ziehen das Laken glatt | N |
-| 3.14 | 6:40.1 | 4.7 | E | It feels like nothing, because most of the practice was done before you were born. | Von oben: hinter deinen Händen andere Hände, Generation um Generation an derselben langen Stoffbahn, jede in ihrem Muster | N |
-| 3.15 | 6:44.8 | 4.7 | E | Hands have been at it for millions of years, algebra for a few thousand. | Die ganze Stoffbahn quer durchs Bild: HANDS · MILLIONS OF YEARS, am Ende ein letzter Stich mit dem Schild ALGEBRA · A FEW THOUSAND | N |
-| 3.16 | 6:49.5 | 3.1 | E | So the things you got good grades for went first. | Zeugnis am Kühlschrank (ALGEBRA, SPELLING, CHESS): jedes A bekommt seinen Haken, der Magnet ist die Scheibe | N |
-| 3.17 | 6:52.6 | 4.2 | E | The things nobody ever praised you for turned out to be the hard ones. | Rückseite des Zeugnisses: MAKE A BED, TIE A SHOE, FOLD A TOWEL, leere Kreise, die Cyan-Haken rutschen ab | B |
-| 3.18 | 6:56.8 | 2.4 | E | But the machine has no ancestors. | Wiese am Morgen, zwei Wege aus der Sonne: hinter dir alle deine Vorfahren, hinter der Scheibe niemand | N |
-| 3.19 | 6:59.1 | 4.5 | E | It has to do all the practice itself, so watch it practice. | Werkbank: die Scheibe stellt sich Stein um Stein ihren eigenen Beweis auf | N |
-| 3.20 | 7:03.6 | 4.6 | E | It tries a proof, and right away it finds out if the proof holds. | Die Reihe läuft und bricht ab, der Kasten am Schild bleibt sofort leer; die Scheibe hüpft über die gefallenen Steine zur Lücke, ihr Licht zeichnet den Stein, der fehlt | N |
-| 3.21 | 7:08.2 | 4.4 | E | If it doesn't, it tries again, all night, without sulking. | Dieselbe Reihe wieder und wieder, im Fenster Abend, Nacht und Morgen, an der Wand ein Kasten je Versuch; im siebten der Haken | B |
-| 3.22 | 7:12.6 | 4.3 | E | Every try gets a grade, and the grade costs next to nothing. | Vom Schild mit dem Haken klappt ein Preisschild herunter: NEXT TO NOTHING | N |
-| 3.23 | 7:16.9 | 2.3 | M | It can practice with towels, too. | Ein Stockwerk tiefer ein nackter Tisch: die Scheibe rollt an und schubst das Handtuch, es gibt nach wie ein Kissen und bleibt ein Haufen | N |
-| 3.24 | 7:19.2 | 6.0 | M | But that takes a robot, a room, and somebody to crumple the towel up again after every try. | Drei Zutaten auf ihr Wort: Greifhand, ein Zimmer, dessen Wände wie Läden aufgehen, jemand, der das gefaltete Tuch jedes Mal wieder zerknüllt | N |
-| 3.25 | 7:25.2 | 3.3 | E | Now each grade costs more than the towel. | Am Handtuch ein kleines Preisschild mit zwei Münzen, am leeren Notenkasten ein großes mit fünfzehn | B |
-| 3.26 | 7:28.5 | 5.1 | E | Independent testers have found a rough pattern in how the page has filled up so far. | Fremde Hände legen Marken mit Haken auf Millimeterpapier: PRICE OF THE GRADE nach rechts, TIME TO THE CHECKMARK nach oben; ROUGH PATTERN · METR, NOVEMBER 2026, keine Zahlen | N |
-| 3.27 | 7:33.6 | 3.0 | E | The cheaper the grade, the sooner the checkmark. | Kamera sinkt auf die Tischebene: die Marken werden Säulen im Morgenlicht, die Scheibe hüpft von billig und früh nach teuer und spät | B* |
-| 3.28 | 7:36.6 | 7.0 | E | Which is how you end up with machines that can take on the Riemann hypothesis and can't always be trusted with your laundry. | Eine Scheibe auf der Kante zweier Bilder: links Nacht, ein Mann fädelt Perlen auf, sie gibt das Licht dazu (RIEMANN HYPOTHESIS); rechts Waschtag, ihre Hand hängt deinen Mantel auf, geschrumpft auf Puppengröße (YOUR LAUNDRY) | N |
-| 3.29 | 7:43.6 | 3.8 | E | And for some things, there's no grade at any price. | Hinter dem Rand des Papiers, auf blankem Holz, eine Marke ohne Haken; daneben wachsen Münztürme, auf ihr erscheint nichts | N |
-| 3.30 | 7:47.4 | 2.1 | S | You could have used one this morning. | Die leere Marke wird die Uhr im Flur aus dem Hook, bei Tag und noch ohne Zeiger | N |
+| 3.11 | 6:28.2 | 4.5 | E | You'd expect a mind to grow up the way yours did, easy things first. | Neben dir als Kind wächst ein Baum aus der Erde, von unten nach oben, jeder Ast ein Schild: HOLD A SPOON, GET DRESSED, COUNT, READ, ganz oben ALGEBRA | N |
+| 3.12 | 6:32.7 | 2.7 | E | This one is growing up backwards. | Daneben wächst ein zweiter Baum in Cyan kopfüber aus dem Himmel herunter: ALGEBRA, READ, COUNT. Dann hört er auf und hängt in der Luft, der Boden bleibt leer | N |
+| 3.13 | 6:35.4 | 4.7 | S | You've made a bed half asleep, with a phone wedged against your shoulder. | Vom Fußende deines Betts: Vorn bäumt sich das Laken wie eine Welle, dahinter du, halb wach, das Telefon zwischen Ohr und Schulter, beide Hände ziehen den Stoff glatt | N |
+| 3.14 | 6:40.1 | 4.7 | E | It feels like nothing, because most of the practice was done before you were born. | Dein Bett steht auf einem Turm aus Decken: Die Kamera sinkt an ihm hinunter, vorbei an Steppdecken, Wolldecken, gewebten Matten, Fellen, immer älter | N |
+| 3.15 | 6:44.8 | 4.7 | E | Hands have been at it for millions of years, algebra for a few thousand. | Der ganze Turm im Morgenlicht, sein Fuß im Nebel: HANDS · MILLIONS OF YEARS. Ganz oben liegt ein einziges dünnes Tuch: ALGEBRA · A FEW THOUSAND | N |
+| 3.16 | 6:49.5 | 3.1 | E | So the things you got good grades for went first. | Dein Kinderzimmer: An der Wand hängen gerahmte Urkunden, ALGEBRA, SPELLING, CHESS. Cyan-Licht hebt eine nach der anderen ab, an der Tapete bleiben helle Flecken | N |
+| 3.17 | 6:52.6 | 4.2 | E | The things nobody ever praised you for turned out to be the hard ones. | Dasselbe Zimmer, Kamera am Boden: Vorn riesig ein offener Schuh, ein zerknülltes Handtuch, dahinter das ungemachte Bett. Das Cyan-Licht will sie heben und rutscht ab, nichts bewegt sich | N |
+| 3.18 | 6:56.8 | 2.4 | E | But the machine has no ancestors. | Wiese im Gegenlicht: Hinter dir, riesig und angeschnitten im Vordergrund, stehen alle deine Vorfahren bis zur Sonne. Hinter der Scheibe ist der Weg leer | N |
+| 3.19 | 6:59.1 | 4.5 | E | It has to do all the practice itself, so watch it practice. | Eine Allee aus Dominosteinen auf Tischhöhe, die Steine groß wie Türme: Die Scheibe stellt sich Stein um Stein ihren eigenen Beweis auf | N |
+| 3.20 | 7:03.6 | 4.6 | E | It tries a proof, and right away it finds out if the proof holds. | Die Reihe läuft auf uns zu und bricht an einer Lücke ab; sofort bleibt der Kasten am Ende leer | N |
+| 3.21 | 7:08.2 | 4.4 | E | If it doesn't, it tries again, all night, without sulking. | Dieselbe Allee wieder und wieder, das Licht wandert dabei ruhig von Abend über Nacht zu Morgen; beim letzten Mal fällt der letzte Stein, Haken | B |
+| 3.22 | 7:12.6 | 4.3 | E | Every try gets a grade, and the grade costs next to nothing. | Aus dem Haken klimpert eine einzige winzige Münze auf den Tisch, so leicht, dass ein Hauch sie wegbläst: NEXT TO NOTHING | N |
+| 3.23 | 7:16.9 | 2.3 | M | It can practice with towels, too. | Die Münze rollt an ein Handtuch, das groß wie ein Hügel auf einem runden Tisch liegt; die Scheibe schubst es an, es gibt nach und bleibt ein Haufen | N |
+| 3.24 | 7:19.2 | 6.0 | M | But that takes a robot, a room, and somebody to crumple the towel up again after every try. | Der runde Tisch genau von oben, das Zimmer darum: Auf ihr Wort kommen der Arm, die vier Wände und ein Mensch dazu. Der Arm faltet, der Tisch dreht sich eine halbe Runde, der Mensch zerknüllt das Tuch wieder, und von vorn | N |
+| 3.25 | 7:25.2 | 3.3 | E | Now each grade costs more than the towel. | Jede Runde lässt eine Münze auf dem Tisch liegen, bis das Handtuch darunter verschwindet | B |
+| 3.26 | 7:28.5 | 5.1 | E | Independent testers have found a rough pattern in how the page has filled up so far. | Ein Hang aus breiten Feldern kurz vor Sonnenaufgang: oben die billigen Noten, ganz unten im Tal die teuren, PRICE OF THE GRADE. Winzige Prüfer gehen darüber und stecken Marken in den Boden, unregelmäßig, mit Lücken. ROUGH PATTERN · METR, NOVEMBER 2026 | N |
+| 3.27 | 7:33.6 | 3.0 | E | The cheaper the grade, the sooner the checkmark. | WOW Station 3: Die Sonne geht auf, und die Lichtkante wandert den Hang hinunter, zuerst oben über die billigen Felder. Haken um Haken leuchtet auf, das Tal bleibt noch lange im Schatten | N* |
+| 3.28 | 7:36.6 | 7.0 | E | Which is how you end up with machines that can take on the Riemann hypothesis and can't always be trusted with your laundry. | Eine einzige senkrechte Fahrt: Oben im Licht reicht die Scheibe dem Stern die letzte Perle (RIEMANN HYPOTHESIS); tief unten im Schatten hält die Greifhand deinen Mantel hoch, eingelaufen auf Puppengröße (YOUR LAUNDRY) | N |
+| 3.29 | 7:43.6 | 3.8 | E | And for some things, there's no grade at any price. | Hinter dem Hang, wo die Sonne nie hinkommt, steht eine leere Marke im Boden. Jemand legt Münze um Münze daneben, auf ihr erscheint nichts | N |
+| 3.30 | 7:47.4 | 2.1 | S | You could have used one this morning. | Die leere Marke ist das Zifferblatt der Uhr im Flur aus dem Hook, heute Morgen, noch ohne Zeiger; das flache Fensterlicht liegt schräg auf der Wand | N |
 | 3.31 | 7:49.5 | 1.3 | S | You were late. | Die Zeiger springen an: 8:47 | N |
-| 3.32 | 7:50.8 | 4.6 | S | The car keys were already in your hand when your daughter started telling you something. | Autoschlüssel scharf in deiner Hand, dahinter unscharf ein Kind mit Schulrucksack; die Schärfe wandert zu ihr | N* |
-| 3.33 | 7:55.4 | 3.6 | S | It was about school, and it was going to be a long one. | Sie erzählt mit beiden Armen, ihre Sprechblase füllt sich Bild um Bild und wächst aus dem Rahmen | N |
-| 3.34 | 7:59.0 | 1.4 | S | You looked at the clock. | Blick Uhr | B |
-| 3.35 | 8:00.4 | 1.4 | S | You looked at her. | Blick sie (vor dem Fensterlicht, kein Gesicht) | B |
-| 3.36 | 8:01.8 | 3.1 | S | Maybe you stayed, and it turned out to be nothing. | Puppenhaus, Zimmer eins: Tür offen, Schlüssel auf der Kommode, ihr beide auf der Treppe; ihre Geschichte ist eine Seifenblase, die auf „nothing“ platzt | N |
-| 3.37 | 8:04.9 | 4.4 | S | Maybe you left, and it was something, and you'll never hear about it. | Ein Zimmer weiter derselbe Morgen: du gehst, die Haustür fällt zu, sie hält ein Blatt mit goldenem Siegel hoch und lässt es sinken | N |
-| 3.38 | 8:09.3 | 5.0 | E | That's the line you almost forgot to write down, and it's only three words long. | Der Lichtspalt unter der Tür wird die neunte Zeile: der Stift zieht den abgebrochenen Strich glatt, er teilt sich in drei | N |
-| 3.39 | 8:14.3 | 2.2 | E | Decide what matters. | DECIDE WHAT MATTERS, Wort für Wort; der Kasten davor bleibt leer und leuchtet warm | B* |
+| 3.32 | 7:50.8 | 4.6 | S | The car keys were already in your hand when your daughter started telling you something. | Autoschlüssel riesig und scharf in deiner Hand, du dunkel und angeschnitten im Vordergrund; dahinter unscharf ein Kind mit Schulrucksack im Fensterlicht. Die Schärfe wandert zu ihr | N* |
+| 3.33 | 7:55.4 | 3.6 | S | It was about school, and it was going to be a long one. | Ihr Schatten auf der hellen Wand wird riesig und erzählt mit: Schulhaus, ein Hund, eine Freundin, Regen, eins wird aus dem anderen, immer weiter über den Bildrand hinaus | N |
+| 3.34 | 7:59.0 | 1.4 | S | You looked at the clock. | Blick Uhr, von schräg unten | B |
+| 3.35 | 8:00.4 | 1.4 | S | You looked at her. | Blick sie, vor dem Fensterlicht (kein Gesicht) | B |
+| 3.36 | 8:01.8 | 3.1 | S | Maybe you stayed, and it turned out to be nothing. | Derselbe Flur, dieselbe Kamera: Du bist geblieben, ihr sitzt nebeneinander auf der Treppe im Licht. Ihre Geschichte ist eine Seifenblase, die auf „nothing“ platzt | N |
+| 3.37 | 8:04.9 | 4.4 | S | Maybe you left, and it was something, and you'll never hear about it. | Noch einmal derselbe Flur: Du bist gegangen, die Haustür fällt zu, der Lichtstreifen wird schmal über ihr und dem Blatt in ihrer Hand, auf dem etwas Goldenes klebt. Sie lässt es sinken | N |
+| 3.38 | 8:09.3 | 5.0 | E | That's the line you almost forgot to write down, and it's only three words long. | Der letzte Lichtstrich auf dem Boden ist die abgebrochene neunte Zeile auf deinem Blatt: Dein Stift zieht sie zu Ende, sie teilt sich in drei | N |
+| 3.39 | 8:14.3 | 2.2 | E | Decide what matters. | DECIDE WHAT MATTERS, groß, Wort für Wort; der Kasten davor bleibt leer und leuchtet warm | B* |
 | 3.40 | 8:16.5 | 4.7 | S | Tonight at dinner you'll do it again, when you say the thing or let it go. | Der leere Kasten geht als Fenster auf: Abendessen, eine leere Sprechblase beugt sich über den Tisch und schwebt davon wie ein Ballon | N |
-| 3.41 | 8:21.2 | 2.7 | E | You did it when the job in the other city came up. | Aufstellbuch: aus deinem Blatt klappen der Schreibtisch mit leerem Stuhl und die andere Stadt hoch | N |
-| 3.42 | 8:23.9 | 3.8 | E | It's one line on your page, and it's most of your life. | Von oben ist es nur der Strich unter der Zeile, von der Seite steht darauf fast dein ganzes Leben: Stadt, Esstisch, Fahrrad, Tür, Koffer, Wiege, Baum mit Schaukel, Boot | N |
-| 3.43 | 8:27.7 | 4.0 | E | Ask a machine about your morning, and you'll get a thoughtful answer. | Sonnige Küche: deine Frage (Uhr, Tür, Schlüssel) fliegt ins Telefon, zurück kommt eine lange, ordentliche Antwort in fünf Zeilen | N |
-| 3.44 | 8:31.7 | 6.1 | E | But it's further behind on this line, because nobody can tell it how a morning like that turned out. | Cyan-Licht unterstreicht deine Zeilen, auf der neunten fällt es zurück; dann steht die Scheibe vor einer geschlossenen Tür, und das Licht darunter geht aus | N |
-| 3.45 | 8:37.7 | 2.1 | E | Nobody can tell you, either. | Die Kamera wird weiter: vor derselben Tür stehst du | B |
-| 3.46 | 8:39.9 | 3.9 | E | You've never once been graded for it, and you do it every day. | Aus der einen Tür wird eine Wand voller Türen, jede mit leerem Notenkreis; auf „every day“ gehen alle auf, lauter verschiedene Morgen, in jedem du | N |
-| 3.47 | 8:43.8 | 3.4 | S | So why do you do it? | Hinein in die Tür von heute: du von hinten auf der Schwelle, Morgenlicht draußen, dein Schatten fällt lang auf uns zu (letztes Bild vor Mid-Roll 3) | N MR |
+| 3.41 | 8:21.2 | 2.7 | E | You did it when the job in the other city came up. | Du hältst den Brief mit dem Jobangebot gegen das Morgenfenster: Durch das Papier scheint die Skyline der anderen Stadt, daneben liegt draußen deine Straße | N |
+| 3.42 | 8:23.9 | 3.8 | E | It's one line on your page, and it's most of your life. | Ganz flach am Papier: Die Tintenlinie der neunten Zeile ist der Horizont, und auf ihr steht fast dein ganzes Leben, Haus, Tisch, Fahrrad, Koffer, Wiege, Baum mit Schaukel, Boot. Du gehst daran entlang | N |
+| 3.43 | 8:27.7 | 4.0 | E | Ask a machine about your morning, and you'll get a thoughtful answer. | Küche, über deine Schulter: Du fragst dein Telefon, die Antwort liegt als fünf ordentliche Zeilen aus Licht an der ganzen Wand | N |
+| 3.44 | 8:31.7 | 6.1 | E | But it's further behind on this line, because nobody can tell it how a morning like that turned out. | Der Flur, Stunden später, leer: Das Cyan-Licht tastet die Stelle ab, an der sie gestanden hat, den Boden, die Haken, die Tür, und findet nichts | N |
+| 3.45 | 8:37.7 | 2.1 | E | Nobody can tell you, either. | Abend, dieselbe Stelle, dieselbe Kamera: Jetzt stehst du davor | B |
+| 3.46 | 8:39.9 | 3.9 | E | You've never once been graded for it, and you do it every day. | Die Wand im Flur wird endlos: ein Fleck Fensterlicht neben dem anderen, jeder ein Morgen, in jedem zwei andere Schatten von dir und ihr; unter jedem ein leerer Notenkreis | N |
+| 3.47 | 8:43.8 | 3.4 | S | So why do you do it? | Morgen, du von hinten im Auto vor deinem Haus, der Schlüssel in der Hand, der Motor aus. Im hellen Fenster steht ihr Schatten (letztes Bild vor Mid-Roll 3) | N MR |
 
 ## 4 · YOUR JOB: half the list, the almost perfect contract, subscribe 1 + course, the boat
 

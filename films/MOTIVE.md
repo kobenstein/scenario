@@ -18,19 +18,19 @@ oder ein Cyan-Ring für die Maschine, Gold für Menschen und Licht, der Zettel m
 |---|---|---|---|
 | **#113** Blue Ocean, Ziel 25.12. | Hafen bei Nacht, du im Ruderboot | Cyan-Edelstein als Modell, mandelförmiger Lichtspalt in dunklem Papier, Schuhschachtel mit zwölf Fächern, Abreißkalender MONDAY/TUESDAY, Wochenbrot, Backblech, Märchenseite mit Goldstrichen, Uhr mit zwei Tempi, Cyan-Welle über Sandtürmen | Planet als Eisberg, Mikrofon als Rakete, Pop-up-Buch, Briefmarkenbogen aus Läden, Torte aus Sprechblasen, Riese aus Gesetzbüchern, Türrahmen mit Wachstumsstrichen, Schneespur von oben, Tropfsteinhöhle, Wasser unter den Dielen |
 | **#123** Insider, Ziel 26.12. | hohe goldene Tür in blauer Wand, eine Figur geht mit Karton | Maschine mit Ringen, hängende Papierbahn mit Cyan-Handschrift, Krug voll Gold, Planschrank, Bremsseil, Sanduhr | Waage mit Affe, Leine und Riesenschuh, Rennbahn von oben, Parkbank mit Laterne, Punkte-Weltkarte, Klassenzimmer und Prüfungsbänke, Zettel an Leinen über den Dächern, Schlosswand, Flugzeug auf der Werkbank, Riesenmünze, abgerollter Vertrag, Güterzug in der Prärie |
-| **#118** AGI, Ziel 28.12. | riesiges goldenes Blatt mit Kästchen, du davor | Haken in einem Zug, der leere letzte Kasten, Umschlag HIS REASON, Autoschlüssel mit Uhr 8:47, Riemann-Stern | Küchentisch bei Nacht, Stoppuhr und zwei Leitungen, Hochsprunglatte, Kachelspiel, Schiefertafel mit Leiter, Handtuch als Gebirge, Dominos, Bootsrennen von oben, Lichtring im Krankenhausflur, Himmel aus Fragezeichen, Tochter hinter dem Blatt |
+| **#118** AGI, nächster freier Termin | riesiges goldenes Blatt mit Kästchen, du davor | Haken in einem Zug, die abgerissene neunte Zeile und ihr leerer Kasten, Umschlag HIS REASON, Autoschlüssel mit Uhr 8:47 im Flur, Riemann-Stern mit Perlenschnur | Küchentisch bei Nacht, Stoppuhr und zwei Leitungen, Tintenwolke über dir im Regenmantel, Blatt als Regenmesser, Hochsprunglatte, dein Kopf als Berg, Schatten eines schüchternen Teenagers, Turm aus Beweisen, Nadelturm mit Taschenrechner als Sonnenuhr, Bücherschlucht, Kachelspiel, Stadion mit Glühbirnentafel, Gartenzaun OURS mit Monatspfosten, Tag-Nacht-Streifen vor der Codewand, Schiefertafel mit Leiter, Handtuch als Gebirge, Baum kopfüber aus dem Himmel, Turm aus Decken aller Zeiten, helle Flecken abgehängter Urkunden, Domino-Allee, runder Tisch als Schleife, Hang mit wandernder Lichtkante, Schattenspiel der Tochter, Wand aus Fensterlicht, Auto vor dem Haus, Bootsrennen von oben, Lichtring im Krankenhausflur, Himmel aus Fragezeichen, Tochter hinter dem Blatt |
 | **#126** Heimroboter, Ziel 29.12. | riesiger Roboter als Lichtform vor deiner Haustür | Bernsteinlicht im Brustkorb, Faden zum Menschen, Brusttür, Klingelring, Ringelsocken | Bad mit Bürste, Moskau 1959 mit Spiegel, alle Klingeln der Stadt, Tapetenwechsel, Hände fächern sich aus dem Roboterarm, Handfläche als Landkarte, Netz aus Saugern, Aquarium mit Taucher, Gasse in Asakusa, Ball am Bett |
 
 ## Doppelt geplant, bitte neu zeichnen (Stand 24.12., 15:45, aus den vier Bildlisten)
 
 | Bild | bleibt bei | neu bei |
 |---|---|---|
-| Strand mit der Welle, die erst steht und dann alles wegnimmt | #113 H.20 bis H.22, S.32 | **#118** 2.09, 2.10, 2.25 |
-| Wachstumsstriche am Türrahmen | #113 2.32, 2.36 | **#118** 3.11, 3.12 |
-| Abreißkalender, unter dem ersten Blatt liegt das nächste | #113 2.42, 2.52, 2.58, S.02 | **#118** 1.05 · **#126** H.03 (nur das Kalenderblatt) |
-| Waage (auch #102, erschienen am 19.12.) | #123 H.13, H.14, 7.05 | **#118** 1.25, 1.26 · **#126** 1.42 |
-| Lauf- oder Rennbahn von oben | #123 H.12, 8.17, 8.18, 10.05 | **#113** 2.95 · **#118** 1.34, 5.33 |
-| Leine mit aufgehängten Dingen | #123 2.06 | **#118** 3.07 · **#126** 1.31 (Ringelsocken ja, Leine nein) |
+| Strand mit der Welle, die erst steht und dann alles wegnimmt | #113 H.20 bis H.22, S.32 | #118 2.09, 2.10, 2.25 ✓ neu geplant: Garten mit Drahtzaun |
+| Wachstumsstriche am Türrahmen | #113 2.32, 2.36 | #118 3.11, 3.12 ✓ neu geplant: zwei Bäume, einer kopfüber |
+| Abreißkalender, unter dem ersten Blatt liegt das nächste | #113 2.42, 2.52, 2.58, S.02 | #118 1.05 ✓ neu geplant: Tintenwolke · **#126** H.03 (nur das Kalenderblatt) |
+| Waage (auch #102, erschienen am 19.12.) | #123 H.13, H.14, 7.05 | #118 1.25, 1.26 ✓ neu geplant: Turm aus Beweisen · **#126** 1.42 |
+| Lauf- oder Rennbahn von oben | #123 H.12, 8.17, 8.18, 10.05 | **#113** 2.95 · #118 1.34 ✓ neu geplant: Nadelturm · **#118** 5.33 |
+| Leine mit aufgehängten Dingen | #123 2.06 | #118 3.07 ✓ neu geplant: Reihe auf Dielen von oben · **#126** 1.31 (Ringelsocken ja, Leine nein) |
 | Weltkarte, auf der Orte nacheinander aufleuchten | #123 H.02 | **#126** 2.17, 3.26 |
 | Vertrag, der sich als Bahn abrollt | #123 6.02 | **#126** 1.40 |
 | Lampe, die zum SUBSCRIBE-Knopf wird | #123 4.24, 4.25, 9.40, 9.41 | **#113** 2.124, 2.125 |
@@ -39,8 +39,8 @@ oder ein Cyan-Ring für die Maschine, Gold für Menschen und Licht, der Zettel m
 | Ankunftstafel mit Klappbuchstaben | #98, erschienen am 21.12. | **#113** 1.38 bis 1.40 |
 | Gesetzbuch, das schwer herunterfällt | #113 2.53, 3.15 | **#126** 3.32 |
 | Spuren im frischen Schnee, genau von oben | #113 1.44, 1.46 | **#126** 4.20 (der Moment bleibt, andere Sicht) |
-| Viele Hände in derselben Geste | #126 1.67, 2.13 | **#118** 3.14 |
-| Wand oder Straße aus lauter Türen | #126 3.15, 3.16, 5.17, 5.40, 5.53 | **#118** 3.46 |
+| Viele Hände in derselben Geste | #126 1.67, 2.13 | #118 3.14 ✓ neu geplant: Turm aus Decken |
+| Wand oder Straße aus lauter Türen | #126 3.15, 3.16, 5.17, 5.40, 5.53 | #118 3.46 ✓ neu geplant: Wand aus Fensterlicht |
 
 **Dasselbe Ding, vom Text verlangt. Beide behalten es, aber deutlich verschieden:**
 - Küchentisch mit einem Blatt: #118 bei Nacht, Lampe von oben, Kästchen. #123 (6.05 bis 6.15) im Morgengrau von der Seite, Stift mit Kappe.
