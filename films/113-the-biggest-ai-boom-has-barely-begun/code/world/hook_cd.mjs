@@ -13,25 +13,26 @@ const nearest = (px, py) => { let b = 0, m = 1e9; for (let k = 0; k < K.COUNT; k
 const P0 = nearest(.10, -.22), first = [K.X[P0] + .17, K.Y[P0] + .30];                      // the light that the sinking app turns into
 const edge = (() => { let m = -9; for (let k = 0; k < K.COUNT; k++) if (K.FOUR.of[k] === 2 && Math.abs(K.PY[k] + .10) < .012) m = Math.max(m, K.X[k]); return [m - 1.35, K.rise(-.10)]; })();     // right edge of the N in "4 IN 5": lit people left, dark people right
 // ---------- the camera: always level, it only travels. dist: metres in front of the stand (as powers), the rest follows ----------
-const lg = Math.log, dist = curve([[12.3, lg(2.5)], [12.80, lg(2.9)], [13.35, lg(14)], [13.85, lg(120)], [14.25, lg(232)], [15.2, lg(243)], [17.9, lg(250)], [19.30, lg(243)], [19.72, lg(110)], [20.12, lg(17)], [20.52, lg(8.4)], [21.12, lg(7.7)], [21.52, lg(22)], [21.98, lg(98)], [22.5, lg(134)], [25.35, lg(146)], [25.90, lg(222)], [26.4, lg(247)], [27.35, lg(252)]]);
+const lg = Math.log, dist = curve([[12.3, lg(2.5)], [12.80, lg(2.9)], [13.35, lg(14)], [13.85, lg(120)], [14.25, lg(232)], [15.2, lg(243)], [17.9, lg(250)], [19.30, lg(243)], [19.72, lg(110)], [20.12, lg(17)], [20.52, lg(8.4)], [21.12, lg(7.7)], [21.52, lg(22)], [21.98, lg(98)], [22.5, lg(134)], [25.35, lg(146)], [25.90, lg(222)], [26.4, lg(247)], [27.2, lg(262)], [27.9, lg(265)]]);
 const far1 = lg(236), seg = (t, a, b) => clamp((Math.exp(dist(t)) - a) / (b - a));
 const up = curve([[20.9, 0], [22.6, 1], [25.3, 1], [26.25, 0]]);
+export const lineAt = (t) => { const E = eye(t), y = K.rise(level(t)); return E.cy - F0 * (y - E.pos[1]) / (y * K.SLOPE - E.pos[2]); };                         // where the surface lies in the picture (px)
 export function eye(t) {
   const d = Math.exp(dist(t)); let x, y;
   if (t < 16) { const u = seg(t, 2.5, 232); x = lerp(first[0], 0, u); y = lerp(first[1], 0, u); }
   else if (t < 21.12) { const u = seg(t, 7.7, 243); x = lerp(edge[0], 0, u); y = lerp(edge[1], 0, u); }
-  else { const u = seg(t, 7.7, 134), a = up(t); x = lerp(edge[0], 0, u); y = lerp(edge[1], 0, u); y = lerp(y, 45.5, a * u) + .22 * R * ease.inOut((t - 26.42) / .85); }
-  return { pos: [x + .003 * d * wander(t * .5, 2), y + .002 * d * wander(t * .6, 4), y * K.SLOPE - d], cy: lerp(478, 548, a01(up(t))), d };
+  else { const u = seg(t, 7.7, 134), a = up(t); x = lerp(edge[0], 0, u); y = lerp(edge[1], 0, u); y = lerp(y, 45.5, a * u); }
+  return { pos: [x + .003 * d * wander(t * .5, 2), y + .002 * d * wander(t * .6, 4), y * K.SLOPE - d], cy: lerp(478, 548, a01(up(t))) - 43 * ease.inOut((t - 26.40) / 1.05), d };
 }
 const a01 = (x) => clamp(x);
 // ---------- what the slices do ----------
-const lift = (t) => .345 * R * ease.inOut((t - 26.42) / .78);                                // "still to come": the whole disc rises
+const FALL = 26.36, LOW = -1.03, fall = (t) => ease.inOut((t - FALL) / 1.22);                 // "still to come": the water runs off until the whole disc stands free
 const open = (t, b) => { const q = ease.back((t - (15.02 + .13 * (4 - b))) / .55, 1.3) * (1 - ease.inOut((t - 17.62) / .42)); return -2.7 * b * q; };
-const level = (t) => lerp(1.62, LINE, ease.inOut((t - 14.02) / .95)) + .010 * Math.sin((t - 14.9) * 9) * Math.exp(-Math.max(0, t - 14.9) * 3.2) * smooth(14.6, 14.95, t);
+const level = (t) => lerp(1.62, LINE, ease.inOut((t - 14.02) / .95)) + .010 * Math.sin((t - 14.9) * 9) * Math.exp(-Math.max(0, t - 14.9) * 3.2) * smooth(14.6, 14.95, t) - (LINE - LOW) * fall(t);
 const OFF = [0, 16.84, 17.02, 17.20, 17.38], ON2 = [0, 25.78, 25.92, 26.06, 26.20];
 const GO = [0, 17.98, 18.27, 18.46], GO1 = [0, 24.26, 24.52, 24.66];
 function state(t) {
-  const lv = level(t), li = lift(t), sh = [0, 1, 2, 3, 4].map((b) => open(t, b) + li), born = smooth(12.62, 13.25, t), out = smooth(21.42, 22.12, t), back = t > 25.2, sink = smooth(25.4, 25.7, t);
+  const lv = level(t), sh = [0, 1, 2, 3, 4].map((b) => open(t, b)), born = smooth(12.62, 13.25, t), out = smooth(21.42, 22.12, t), back = t > 25.2, sink = smooth(25.4, 25.7, t);
   const puls = back ? Math.exp(-(((t - 26.96) / .22) ** 2)) * .35 : 0;
   return { shift: (b) => sh[b], light(k) {
     const b = K.BAND[k], h = K.H1[k], py = K.PY[k] + sh[b] / R, above = clamp((py - lv) * 60 + .5);
@@ -58,12 +59,14 @@ function backdrop(g, t, cy, line, glow) {
 const slice = (g, b) => g.mesh(`cd.slice${b}`, (G) => { const a = b ? CUTS[b - 1] : .999, z = b < 4 ? CUTS[b] : -.999, n = 26, rows = []; for (let i = 0; i <= n; i++) { const py = lerp(a, z, i / n), y = K.rise(py), h = Math.sqrt(Math.max(1e-6, 1 - py * py)), r = []; for (let j = 0; j <= 48; j++) { const e = Math.sin((j / 48 - .5) * Math.PI); r.push([K.across(h * e, y), y, y * K.SLOPE + .75]); } rows.push(r); } G.grid(rows, { uv: (r, k) => [k / 48, r / n] }); });
 const BLUE = [['#17307f', '#142c78'], ['#142c78', '#102364'], ['#102364', '#0c1a4e'], ['#0c1a4e', '#080f36']];
 function disc(g, t, st, lv) {
-  const s = st.shift; for (let b = 1; b < 5; b++) { if (b === 1 && t > 26.3) { strips(g, t, st, lv); continue; } const m = M.at(0, s(b), s(b) * K.SLOPE), w = t > 25.6 ? Math.round(10 * clamp((t - ON2[b]) / .35)) / 10 : 0, k = Math.round(10 * smooth(12.9, 14.0, t)) / 10; g.draw(slice(g, b), m, { unlit: 1, emi: mixc(mixc('#0a1440', BLUE[b - 1][0], k), '#5a4a5e', .55 * w), hot: mixc(mixc('#0a1440', BLUE[b - 1][1], k), '#4a3a56', .5 * w), stip: .8, haze: 0, twoSided: 2 }, MAIN); }
-  const q = Math.round(20 * clamp((1.15 - lv) / .60)) / 20; g.draw(slice(g, 0), M.at(0, s(0), s(0) * K.SLOPE), { unlit: 1, emi: mixc('#17307f', '#ffd964', q), hot: mixc('#142c78', '#f09a1e', q), stip: .7, haze: 0, twoSided: 2 }, MAIN);
+  const s = st.shift; for (let b = 1; b < 5; b++) { if (t > 26.3) { strips(g, b, st, lv); continue; } const m = M.at(0, s(b), s(b) * K.SLOPE), w = t > 25.6 ? Math.round(10 * clamp((t - ON2[b]) / .35)) / 10 : 0, k = Math.round(10 * smooth(12.9, 14.0, t)) / 10; g.draw(slice(g, b), m, { unlit: 1, emi: mixc(mixc('#0a1440', BLUE[b - 1][0], k), '#5a4a5e', .55 * w), hot: mixc(mixc('#0a1440', BLUE[b - 1][1], k), '#4a3a56', .5 * w), stip: .8, haze: 0, twoSided: 2 }, MAIN); }
+  const q = Math.round(20 * clamp((1.15 - lv) / .60)) / 20; g.draw(slice(g, 0), M.at(0, s(0), s(0) * K.SLOPE), { unlit: 1, emi: mixc('#17307f', '#ffd964', q), hot: mixc('#142c78', mixc('#f09a1e', sunAt(LINE), Math.round(20 * fall(t)) / 20), q), stip: .7, haze: 0, twoSided: 2 }, MAIN);
 }
-// the second fifth in thin strips while it comes out of the water
-const NS = 22, strip = (g, i) => g.mesh(`cd.strip${i}`, (G) => { const rows = []; for (let q = 0; q <= 2; q++) { const py = lerp(CUTS[0], CUTS[1], (i + q / 2) / NS), y = K.rise(py), h = Math.sqrt(1 - py * py), r = []; for (let j = 0; j <= 40; j++) r.push([K.across(h * Math.sin((j / 40 - .5) * Math.PI), y), y, y * K.SLOPE + .75]); rows.push(r); } G.grid(rows, { uv: (r, k) => [k / 40, r / 2] }); });
-function strips(g, t, st, lv) { const s = st.shift(1); for (let i = 0; i < NS; i++) { const u = (i + .5) / NS, py = lerp(CUTS[0], CUTS[1], u) + s / R, q = Math.round(12 * clamp((py - lv) * 40 + .5)) / 12, w = mixc(mixc(BLUE[0][0], '#5a4a5e', .55), mixc(BLUE[0][1], '#4a3a56', .5), u), au = mixc('#f6a92c', '#f09a1e', u); g.draw(strip(g, i), M.at(0, s, s * K.SLOPE), { unlit: 1, emi: mixc(w, au, q), hot: mixc(w, au, q), stip: 0, haze: 0, twoSided: 2 }, MAIN); } }
+// the colour of the whole sun, from its upper to its lower edge
+export const sunAt = (py) => mixc('#ffd964', '#ee951f', (1 - py) / 2);
+// the other four in thin strips while the water runs off them
+const NS = 22, strip = (g, b, i) => g.mesh(`cd.strip${b}.${i}`, (G) => { const rows = [], z = b < 4 ? CUTS[b] : -.9995; for (let q = 0; q <= 2; q++) { const py = lerp(CUTS[b - 1], z, (i + q / 2) / NS), y = K.rise(py), h = Math.sqrt(Math.max(0, 1 - py * py)), r = []; for (let j = 0; j <= 40; j++) r.push([K.across(h * Math.sin((j / 40 - .5) * Math.PI), y), y, y * K.SLOPE + .75]); rows.push(r); } G.grid(rows, { uv: (r, k) => [k / 40, r / 2] }); });
+function strips(g, b, st, lv) { const s = st.shift(b), z = b < 4 ? CUTS[b] : -.9995; for (let i = 0; i < NS; i++) { const u = (i + .5) / NS, py = lerp(CUTS[b - 1], z, u), q = Math.round(12 * clamp((py + s / R - lv) * 40 + .5)) / 12, w = mixc(mixc(BLUE[b - 1][0], '#5a4a5e', .55), mixc(BLUE[b - 1][1], '#4a3a56', .5), u), c = mixc(w, sunAt(py), q); g.draw(strip(g, b, i), M.at(0, s, s * K.SLOPE), { unlit: 1, emi: c, hot: c, stip: 0, haze: 0, twoSided: 2 }, MAIN); } }
 // the surface: where the fifth ends. A bright line across the whole picture, a little alive
 const mist = (g) => g.tex('cd.mist', () => { const c = createCanvas(8, 128), x = c.getContext('2d'), d = x.createImageData(8, 128); for (let j = 0; j < 128; j++) { const u = (j + .5) / 64 - 1, v = Math.exp(-u * u * 7) - Math.exp(-7); for (let i = 0; i < 8; i++) d.data.set([255, 255, 255, 255 * Math.max(0, v)], 4 * (j * 8 + i)); } x.putImageData(d, 0, 0); return c; });
 function surface(g, t, cy, line, a) { if (line < -60 || a <= 0) return; const n = 120, L = [], hi = [], lo = [], d = 60; let p = null; for (let i = 0; i <= n; i++) { const x = -1100 + 4120 * i / n, y = line + 2.2 * Math.sin(x * .011 + t * 2.1) + 1.4 * Math.sin(x * .023 - t * 2.9), q = at(g, cy, x, y, d); hi.push(at(g, cy, x, y - 46, d)); lo.push(at(g, cy, x, y + 46, d)); if (p) L.push([...p, ...q, 3.4 / 1700 * d, .92, .97, .86, a, 1.2]); p = q; }
@@ -107,7 +110,7 @@ export function scene(t, g) {
   const st = state(t), sq = state(tq), lv = level(t), yl = K.rise(lv), zl = yl * K.SLOPE, line = E.cy - F0 * (yl - E.pos[1]) / (zl - E.pos[2]);
   g.env({ sun: [0, .72, .62], sunCol: '#ffe9a8', water: 0, hazeD: lerp(.13, .0001, ease.out((t - 12.75) / .70)), hazeCool: '#10298a', hazeWarm: '#10298a', stars: 0, zen: '#050820', mid: '#050820', hor: '#050820', disc: [0, -1, 0], discR: .001, glow1: [0, 0, 0, 1], glow2: [0, 0, 0, 1], glow3: [0, 0, 0, 1] });
   const glow = clamp((1.2 - lv) / .7) * smooth(13.9, 14.6, t); backdrop(g, t, E.cy, line, glow);
-  if (glow > 0) { const c = [0, .30 * R, 60], k = glow * (1 + .10 * Math.exp(-(((t - 14.99) / .16) ** 2))); g.dots([[...c, R * 2.1, .42 * k, .20 * k, .04 * k, 1, 1, 0, 0]], { add: true, flags: MAIN }); }
+  if (glow > 0) { const fr = fall(t), c = [0, .30 * R * (1 - fr), 60], k = glow * (1 + .25 * fr + .10 * Math.exp(-(((t - 14.99) / .16) ** 2))); g.dots([[...c, R * 2.1, .42 * k, .20 * k, .04 * k, 1, 1, 0, 0]], { add: true, flags: MAIN }); }
   rays(g, t); disc(g, t, st, lv);
   const e2 = eye(t + .5 / 300); K.lights(g, t, { ...st, streak: V.sub(e2.pos, E.pos) }); K.bodies(g, t, { pos: Eq.pos, f: F0, cy: Eq.cy }, { ...st, light: sq.light });
   surface(g, t, E.cy, line, smooth(1.35, 1.1, lv)); front(g, t, E.cy);
