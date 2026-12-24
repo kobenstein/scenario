@@ -11,16 +11,19 @@ Deine Küche und ein gedeckter Tisch. Alltagsdinge sind riesig, du bist klein. A
 ## Leitbild: der riesige Roboter an deinem Herd
 Thumbnail A. Im Profil, Blick nach rechts zum Herd, schwerer creme-goldener Körper, dunkle Gelenke, dunkle Schürze, runde Ohrscheibe, goldenes Auge, Pfanne. Das Licht kommt nur von der Flamme. Du winzig in Gelb links zu seinen Füßen. **Die Ohrscheibe ist sein Kopf (the mind): Sie leuchtet Cyan, sobald er denkt. Die Hände bleiben dunkel bis fast zum Schluss.**
 
-| Zeile | Zustand |
-|---|---|
-| H.01, H.02 | erstes Bild: Flamme springt an, das Auge geht auf. Ohrscheibe und Hände dunkel |
-| H.25 | nur Kopf und Arm: ein schwaches Cyan läuft von der Scheibe bis in die Finger |
-| H.28 | sein Kopf ganz nah (Thumbnail C), die Ohrscheibe zündet, der Blick fällt als Strahl auf dich |
-| 1.01 | wir fahren durch die Ohrscheibe in seinen Kopf |
-| 3.28 | dieselbe Haltung in der Fabrik: Blech statt Pfanne, Schweißfunken statt Flamme |
-| 5.12 | er dreht den Kopf zu deinem Tisch, der Umriss der Sprechblase liegt um ihn |
-| 10.22 | er geht durch die fremde Wohnung und gießt den Kaffee ein |
-| 10.30, 10.31 | Auge und Scheibe strahlen, dann läuft das Cyan die Arme hinunter, beide Hände werden hell und öffnen sich |
+Er kommt an vier Stellen vor, jedes Mal weiter erzählt:
+
+| Stelle | Zeile | Zustand |
+|---|---|---|
+| Hook | H.01, H.02 | erstes Bild: Flamme springt an, das Auge geht auf. Ohrscheibe und Hände dunkel |
+| | H.25 | nur Kopf und Arm: ein schwaches Cyan läuft von der Scheibe bis in die Finger |
+| | H.28 | sein Kopf ganz nah (Thumbnail C), die Ohrscheibe zündet, der Blick fällt als Strahl auf dich |
+| Der Trick | 3.28 | dieselbe Haltung in der Fabrik: Blech statt Pfanne, Schweißfunken statt Flamme |
+| Das erste Gespräch | 5.12 | er dreht den Kopf zu deinem Tisch, der Umriss der Sprechblase liegt um ihn |
+| Schluss | 10.22 | er geht durch die fremde Wohnung und gießt den Kaffee ein |
+| | 10.30, 10.31 | Auge und Scheibe strahlen, dann läuft das Cyan die Arme hinunter, beide Hände werden hell und öffnen sich |
+
+In 1.01 fahren wir nur durch die Ohrscheibe, der Roboter selbst ist dort nicht zu sehen.
 
 Abstand zum Riesenroboter aus #126: Dort ist er eine Lichtform draußen vor der Haustür mit Bernstein im Brustkorb. Hier ist er ein schwerer Körper, immer in der Küche oder bei der Arbeit, ohne Licht in der Brust, und seine Hände fächern sich nie auf.
 
