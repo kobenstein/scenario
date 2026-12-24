@@ -22,12 +22,12 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 | Rolle | Modell | Bekommt | Bekommt nie |
 |---|---|---|---|
 | Faktenschreiber | Opus 5.6, max | Rohrecherche, Gerüst | – |
-| Texter | Fable 5.2, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
-| Hook-Schreiber | Fable 5.2, max | Texter-Brief + fertiges Skript | wie Texter |
-| Zuschauer-Kritiker | Fable 5.2, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
+| Texter | Opus 5.6, max | den Texter-Brief unten | REGELN.md, Rohrecherche, Skript oder Code des Vorfilms, Marktcheck, Analysen |
+| Hook-Schreiber | Opus 5.6, max | Texter-Brief + fertiges Skript | wie Texter |
+| Zuschauer-Kritiker | Opus 5.6, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
 | Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
 
-Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
+Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fable 5.2 (Jakob 23.12.); im Agent-Aufruf immer die Parameter `model: "opus"` und `effort: "max"` setzen, Text im Brief zählt nicht (Jakob 24.12.). Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
 
 ## Ablauf
 
@@ -36,8 +36,8 @@ Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt 
 3. **Staunen-Faktenzettel (Faktenschreiber).** Höchstens eine Seite, ~600 Wörter: die 10–15 stärksten Fakten, je ein Satz, gerundet, mit Quellen-ID. Dazu 3–5 Menschen mit einem Satz zu ihrer Geschichte und die Clip-Kandidaten mit Wortlaut. Kein Fließtext, keine Hintergründe, keine Einschränkungen außer einer pro Fakt, wenn er sonst falsch wäre. Die volle Recherche bleibt beim Faktencheck.
 4. **Texter.** Schreibt zuerst die Geschichte in zehn Sätzen (so, wie man sie einer Freundin am Küchentisch erzählt). Erst wenn diese zehn Sätze ohne Zahlen fesseln, schreibt er den ganzen Sprechtext in einem Zug. Markiert nur `[CLIP Cn]`, keine anderen Marken.
 5. **Hook (eigener Agent).** Drei Varianten mit verschiedenen Einstiegen für den **Haupttitel**, Favorit markiert. Die beiden anderen Test-&-Compare-Titel müssen nur zum Film passen, sie kommen nicht in den Hook.
-6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit je 8,5 oder mehr gibt, spätestens nach 3 Runden. Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
-7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“ ausgeschrieben, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
+6. **Kritik-Runden.** Jede Runde ein frischer Zuschauer-Kritiker (neuer Agent, kennt frühere Kritiken nicht), dann arbeitet der Texter die Kritik ein. Schluss, sobald ein Kritiker bei Bindung, Staunen und Neuheit jeweils über 8 gibt, spätestens nach 5 Runden (Jakob 23.12.). Liegt eine der drei Noten dann unter 7, geht das Skript nicht an Jakob, sondern zurück ans Gerüst; das wird auch unter Zeitdruck nicht übergangen.
+7. **Regel-Prüfer.** Lässt `tools/regel_check.py` und `tools/ueberschneidung.py` laufen (gemeinsame 5-Wort-Folgen und gleiche Satzanfänge mit den drei Maßstab-Skripten und den letzten 5 Filmen; HART ab 1 % oder bei gleichem Satzanfang → zurück an den Texter), prüft gegen REGELN.md und setzt die Pflichtteile ein (Abo-Aufrufe mit Mission, Kurs-Sätze, `[MID-ROLL]`, `[LÖSUNG]`, „artificial intelligence“, „artificial general intelligence“ und „artificial superintelligence“ ausgeschrieben (nie AI, AGI, ASI), keine Wendung öfter als 2×, Suchbegriff, Bann-Liste, Abwechslung §16). Er ändert so wenig wie möglich: Ein Pflichtsatz wird an eine natürliche Stelle gesetzt, kein Absatz wird dafür umgeschrieben. Würde eine Regel die Geschichte verbiegen (z. B. der Suchbegriff passt in den ersten 30 Sekunden nicht natürlich), schreibt er eine Notiz an den Texter statt selbst umzubauen. „Bindung geht vor“ (REGELN §4) entscheidet.
 8. **Hörfassung** (Kokoro, normal und 1,5-fach) mit Thumbnails an Jakob, Stopp 3. Die Nachricht trägt die Zeilen „Zuschauer-Kritik: Bindung X/10, Staunen Y/10, Neuheit Z/10“, „Regel-Check: X/Y“ und „Skill-Check: X von Y erfüllt, offen: …“.
 
 ## Texter-Brief (genau das, nicht mehr)
@@ -76,6 +76,8 @@ Du schreibst den englischen Sprechtext für einen animierten Dokumentarfilm übe
 
 **Fürs Ohr.** Ein Gedanke pro Satz, meist 5–15 Wörter, nie über 25. Rhythmus: langer Aufbau, kurzer Schlag, das stärkste Wort ans Ende. Höchstens eine Zahl pro Satz und etwa eine pro Minute, rund und so geschrieben, wie man sie spricht („about one in ten“, „twenty fifty“). Keine Klammern, kein Fachwort ohne Alltagsbild. Jede Zeile hat eine Bildidee, beschreibt aber nicht, was man ohnehin sieht.
 
+**Nichts zweimal sagen.** Jeder Gedanke, jede Pointe, jede Formel kommt einmal. Nur der Kernsatz darf im Hook anklingen und am Ende zurückkehren. Willst du etwas ein zweites Mal sagen, sag es neu oder lass es weg (Jakob 23.12.: „die zuschauer wollen nicht das immer dasselbe gesagt wird“).
+
 **Szenen und Zeitsprünge.** Szenarien ohne Ansage betreten („Twenty forty. A nurse in Lagos …“), nie „Let's imagine. Just a scenario.“ Jeder Zeit- oder Ortswechsel bekommt eine hörbare Brücke, pro Wechsel nur ein Ort.
 
 **Keine Wegweiser, kein angekündigtes Ende.** Nie „In this video“, „Part two“, „Now let's look at“, „Here's where it gets interesting“, „to wrap up“. Der letzte Satz ist der Kernsatz oder ein Bild, das nachwirkt.
@@ -100,7 +102,7 @@ Erfinde für jeden Film eigene Einstiege, Bilder und Formen. Wenn sich ein Satz 
 
 Du bist ein normaler Zuschauer: Mann, 50, USA, kein Techniker, hat auf den Titel geklickt und schaut auf dem Fernseher. Lies das Skript Satz für Satz, als würdest du es hören. Grundsatz: **Leichtigkeit vor Raffinesse.**
 
-**Maßstab:** die drei stärksten frühen Skripte im Repo, `films/22-the-singularity-was-predicted-for-this-friday/skript/vo-v5.txt`, `films/20-the-first-generation-that-wont-grow-old/skript/vo-v4.txt`, `films/25-ai-is-taking-jobs-in-this-order/skript/vo-v4.txt`. Sie zeigen, wie leicht, klar und fesselnd ein Skript sein muss, um eine 8,5 zu bekommen. Nur der Kritiker liest sie, der Texter nie.
+**Maßstab:** die drei stärksten frühen Skripte im Repo, `films/22-the-singularity-was-predicted-for-this-friday/skript/vo-v5.txt`, `films/20-the-first-generation-that-wont-grow-old/skript/vo-v4.txt`, `films/25-ai-is-taking-jobs-in-this-order/skript/vo-v4.txt`. Sie zeigen, wie leicht, klar und fesselnd ein Skript sein muss, um über 8 zu kommen. Sie sind ein Vorbild für die Wirkung, kein Abstand, den man halten muss. Was sie stark macht, soll auch das neue Skript haben. Nur der Kritiker liest sie, der Texter nie.
 
 Markiere jede Stelle mit:
 - **(a)** nicht sofort verstanden
@@ -115,9 +117,9 @@ Dann beantworte, je in einem Satz:
 4. Nach dem Film weiß ich, dass … (mindestens vier Punkte, einer aus dem letzten Drittel). Würde jemand, der schon drei Videos zum Thema kennt, etwas Neues lernen?
 5. Welche 60 Sekunden könnte man streichen, ohne dass etwas fehlt?
 6. Kann ich den Film einem Fremden in einem Satz erzählen, sodass er wissen will, wie er ausgeht? Welches starke Gefühl bleibt?
-7. Klingt etwas wie in einem der letzten fünf Filme oder wie in den drei Maßstab-Skripten (Einstieg, Satzmuster, Leitfrage, Metapher, Figur, Szene, Lösung, Schlussbild)? Jede Übernahme wird gestrichen. Zeile: „Abwechslung: geprüft gegen #A–#E und Maßstab-Skripte, gestrichen: …“
+7. Wiederholt das Skript etwas Bestimmtes aus den letzten fünf Filmen oder den drei Maßstab-Skripten: dieselbe Geschichte, dasselbe Beispiel, denselben Satz, denselben Einstieg, dieselbe Figur, Metapher oder Szene, dasselbe Schlussbild, oder läuft es in derselben Reihenfolge ab? Nur solche Wiederholungen werden gestrichen; ein Thema darf wiederkommen, wenn es sich für den Zuschauer nicht wiederholt anfühlt. Was die besten Filme richtig machen, wird nie gestrichen und kostet keine Punkte: eine Grundfrage, die lange trägt, Leichtigkeit, Staunen, Menschen statt Zahlen, Folgen für dich, die große Antwort erst am Ende. Absichtlich anders zu schreiben als die besten Filme ist ein Fehler (Jakob 23.12.). Zeile: „Abwechslung: geprüft gegen #A–#E und Maßstab-Skripte, gestrichen: …“
 
-Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich bis zum Ende schauen?“), **Staunen** („Wie oft habe ich gedacht: Wow, das wusste ich nicht, das passiert wirklich? Gibt es das in der ersten Minute und in jedem Abschnitt?“, Jakob 23.12.) und **Neuheit** („Klingt das wie ein Film, den der Kanal schon gemacht hat?“, 10 = ganz neu). Die Runden in Schritt 6 enden erst, wenn alle drei 8,5 erreichen. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
+Drei Noten von 1–10, je mit einem Satz Begründung: **Bindung** („Würde ich bis zum Ende schauen?“), **Staunen** („Wie oft habe ich gedacht: Wow, das wusste ich nicht, das passiert wirklich? Gibt es das in der ersten Minute und in jedem Abschnitt?“, Jakob 23.12.) und **Neuheit** („Erzählt mir das etwas, das ich auf diesem Kanal noch nicht gehört habe, oder wiederholt es Geschichten, Beispiele, Sätze, Einstiege oder den Ablauf der letzten fünf Filme?“, 10 = nichts davon wiederholt). Abzug gibt es nur für solche Wiederholungen, vor allem aus den letzten fünf Filmen. Ein Thema darf wiederkommen: Ein bekanntes Thema allein kostet keine Punkte, solange ein Zuschauer, der die letzten fünf Filme gesehen hat, nicht denkt „das kenne ich schon“ (Jakob 23.12.). Dass das Skript gute Mittel der besten Filme nutzt (Grundfrage, Leichtigkeit, Staunen, Menschen, Folgen für dich), kostet nie Punkte. Die Runden in Schritt 6 enden erst, wenn alle drei über 8 liegen. Danach die fünf wichtigsten Änderungen, jede mit Zeitstelle. Keine Regelprüfung, keine Formalien.
 
 ## Lernschleife (wöchentlich, Montag)
 
@@ -138,10 +140,12 @@ Jede Aussage von Jakob zu einem Skript oder einer Hörfassung (im Feedbackraum, 
 - [ ] Faktenzettel höchstens eine Seite
 - [ ] Zehn-Sätze-Geschichte steht vor dem Text
 - [ ] Hook-Varianten nur für den Haupttitel
-- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Bindung, Staunen und Neuheit ≥ 8,5 (oder nach 3 Runden ≥ 7), Abwechslungs-Zeile
+- [ ] Kritik-Runden mit frischem Kritiker, Legende a–d, Bindung, Staunen und Neuheit über 8 (oder nach 5 Runden ≥ 7), Abwechslungs-Zeile
 - [ ] Regel-Prüfer: `regel_check.py` und `ueberschneidung.py` ohne HART, Pflichtteile drin, Geschichte nicht umgebaut
 - [ ] Hörfassung normal und 1,5-fach, Nachricht mit Kritik-Note, Regel-Check und Skill-Check
 
 ## Änderungen
 - 23.12.2026: Skill neu (Jakob: „wir müssen unbedingt einen script skill machen der IMMER beachtet wird“). Stellt die Texter-Regel vom 19.10. wieder her, übernimmt Handwerk aus REGELN §11, Kritiker-Legende aus #22 (5.11.), Hook-Lehren aus `hook-bauplan.md`. Kritik-Runden bis 8,5 und Lernschleife aus dem Vorschlag im Feedbackraum-Thread. Abgleich mit den alten Fassungen vom 24.10. (`schreibraum/scenario-script-SKILL-v3.md`) und 28.10. (`…-neu.md`): Tiefe-Werkzeuge, Lösungen mit vier Säulen, Steelman und Verantwortung wieder aufgenommen. Gleich danach (Jakob: Gefahr, dass er zu viel übernimmt): Texter bekommt keine Vorbild-Sätze mehr, nur abstrakte Merkmale; die vollen Vorbilder sieht nur der Kritiker als Maßstab und prüft auf Übernahmen; eigene Neuheits-Note und `tools/ueberschneidung.py`.
 - 23.12.2026: Staunen als dritte Note des Zuschauer-Kritikers, Ziel 8,5 wie Bindung und Neuheit (Jakob: „ja bitte auch aufnehmen“).
+- 23.12.2026: Texter, Hook-Schreiber und Zuschauer-Kritiker laufen auf Opus 5.6 mit Denkstufe max statt Fable 5.2 (Jakob: „nicht mehr Fable 5.2 nehmen, sondern Opus 5.6, überall“; Grund: Nutzungsguthaben, Opus kostet die Hälfte).
+- 23.12.2026: Ziel jetzt alle drei Noten über 8, höchstens 5 Runden (Jakob: „erst wenn script über 8 bewertet is in allen bereichen sonst am script iterieren max 5 durchgänge“). Neuheit straft nur echte Wiederholungen, vor allem aus den letzten 5 Filmen; was die besten Filme richtig machen, bleibt (Jakob: „nicht das er dann absichtlich alles anders macht … ein paar dinge haben sie ja richtig gemacht“). Themen dürfen sich wiederholen, solange der Zuschauer es nicht als „repetitive“ empfindet.

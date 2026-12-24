@@ -24,7 +24,7 @@ Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-thumbnails`, `scenario-mo
 ## Ablauf (Details REGELN §2–§15)
 1. Thema + Titel mit Treffer-Tor, Marktcheck und Haupt-Suchbegriff mit Volumen (Skill `good-takeoff-thema-titel`, REGELN §2.5j, §8.15, §15 Themenfamilien) → **Stopp 1**
 2. Leitgedanke (2–3 Varianten) → **Stopp 2**
-3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → **Skript NUR nach Skill `good-takeoff-skript`** (Pflicht, auch autonom; Jakob 23.12.): Staunen-Faktenzettel ≤1 Seite → unabhängiger Texter ohne REGELN → Hook (3 Varianten, Haupttitel) → frische Zuschauer-Kritiker bis Bindung, Staunen und Neuheit ≥8,5 (max. 3 Runden) → Regel-Prüfer mit `tools/regel_check.py` + `tools/ueberschneidung.py` setzt Pflichtteile ein (Suchbegriff, Abo, Kurs, Mid-Rolls, REGELN §3–§6, §16)
+3. Gerüst für 15–25 Min, 3–4 Stationen à 2–3 Szenen (kein Stopp) → Recherche → **Skript NUR nach Skill `good-takeoff-skript`** (Pflicht, auch autonom; Jakob 23.12.): Staunen-Faktenzettel ≤1 Seite → unabhängiger Texter ohne REGELN → Hook (3 Varianten, Haupttitel) → frische Zuschauer-Kritiker bis Bindung, Staunen und Neuheit über 8 (max. 5 Runden) → Regel-Prüfer mit `tools/regel_check.py` + `tools/ueberschneidung.py` setzt Pflichtteile ein (Suchbegriff, Abo, Kurs, Mid-Rolls, REGELN §3–§6, §16)
 4. Thumbnails A/B/C (Skill `good-takeoff-thumbnails`, sofort nach Drive „#NN Titel/2 Thumbnails“) + Kokoro-Hörfassung (15–25 Min) normal und 1,5-fach in EINER Nachricht, Thumbnails mit Paartitel und Hörfassung mit Skript im Feedbackraum (REGELN §13.13) → **Stopp 3**
 5. Faktencheck → ElevenLabs-Stimme, Musik, SFX → Interview-Clips (`tools/clip_check.py`) → Shotliste + Bau nach Skill `scenario-motion` §9 (ein Bau-Agent pro Station, Motion-Kritiker pro Station bis Note ≥ 8, Render erst mit „Motion-Kritik ✓“, bei knappen Credits Jakob vorher fragen; REGELN §13.16) → Render, Mix, eingebrannte Untertitel (harter Check REGELN §14.4) → Sicherung aus der Originaldatei → Vorschau im Feedbackraum → **Stopp 4**
 6. Upload + Einplanen (Skill `good-takeoff-upload`, Beschreibung/Kapitel/Tags auf den Suchbegriff, Themen-Playlist, REGELN §12), Studio-Schritte, angepinnter Kanal-Kommentar, 24-h-Wecker (Klickrate unter 6 % → Thumbnail tauschen), Messpunkte 48 h / Tag 7 / 14 / 21 (REGELN §15), Archiv mit fünf Haken.
@@ -47,7 +47,9 @@ Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen a
 - Lehren jedes Films sofort in REGELN.md oder den passenden Skill, mit Datum.
 
 ## Modelle
-Texter und Kritiker: Fable 5.2 (vorher kurz testen). Recherche: Opus 5.6 (claude-opus-5-6) mit maximalem Aufwand (Jakob 21.12., vorher 5.5).
+Alle Agenten laufen auf Opus 5.6 (claude-opus-5-6) mit Denkstufe max: Texter, Hook, Kritiker, Recherche, Bau (Jakob 23.12.: Fable 5.2 nirgends mehr; vorher Texter und Kritiker auf Fable 5.2). Modell im Agent-Aufruf immer ausdrücklich setzen.
+
+**Pflicht bei jedem Agenten-Aufruf (Jakob 24.12.): die Parameter `model: "opus"` und `effort: "max"` setzen.** Steht „max“ nur im Brief-Text, läuft der Agent auf der Standard-Denkstufe; das zählt nicht (so passiert bei #113-Animation). Gilt für jeden Agenten: Recherche, Texter, Hook, Kritiker, Bau, Motion-Kritik, Animationscode. Zu Beginn prüft jeder Film-Thread, dass seine eigene Hauptsitzung auf Opus 5.6 läuft (sonst umstellen), und trägt in `films/<Nr>-…/verbrauch.md` je Schritt eine Zeile ein: Schritt, Agent, Modell, Denkstufe, Tokens.
 
 ## Geräte und Ablage
 - Bauen bevorzugt in der Cloud. Am iMac nur auf der externen Platte „Jakob - 6A“ (Ordner `2026_TheGoodTakeoff`), nie Desktop, Downloads oder /tmp. Vor einer „offline“-Meldung die Geräteliste prüfen.

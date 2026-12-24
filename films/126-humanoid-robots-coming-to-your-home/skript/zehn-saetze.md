@@ -1,0 +1,10 @@
+1. So your doorbell rings, there's a robot built like a person on your mat, it looks at you, and in some room you'll never see, somebody is looking at you too.
+2. A woman in San Francisco let one in, the toilet brush kept falling apart, the robot kept poking it back together, and what she felt was gratitude, which is an odd thing to feel for a machine.
+3. Only it wasn't just a machine, because somewhere else a person was steering it, and with that person came a driver, a helper at the door and somebody who washes the robot's socks.
+4. You'd say that's a trick and the person will be gone in a few years, but the more you ask of a robot in your home, the more human it takes, and the ones who don't steer are in its hands.
+5. Because those hands learned from somebody: there's a woman in India who folds the same towel all day in an apartment where nobody lives, so that one day a machine can fold yours, maybe with somebody's own little pat at the end.
+6. But the door swings both ways, so what the robot sees at your place can leave with it, and one man who only wanted to steer his own vacuum with a game controller could suddenly reach into the homes of more strangers than he could ever count.
+7. So why on earth would anyone let one in, you ask, and then you meet a woman whose husband needs far more help than they can find, and the best thing their robot does is that she gets to walk out the door and play mahjong.
+8. And you meet people whose bodies won't take them anywhere, who go to a museum or to work as a robot, and suddenly the stranger in the machine isn't creepy anymore, because this one says hello.
+9. And then there's a grandfather who can't move or speak, whose little granddaughter took no notice of him until he came rolling up as a robot and played with her, and now she hugs him goodbye, him, not the robot.
+10. So when one of them rings at your door, don't ask what it can do, ask who's in there, because one evening it could be somebody you've been missing, and the voice will say, "It's me."
