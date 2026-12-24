@@ -1,0 +1,107 @@
+{
+ "_comment": "Film 116 sound plan (mix.py, template film 123). Music: Lyria 3.5 tracks M0-M4 (music/cues.json, prompts in music/prompts.json; vocals stem removed with fal-ai/demucs, strip_vocals.py), ducked -7 dB under the voice and a further -8 dB under real clips (C8). SFX from sfx-bibliothek/akzent, only in gaps (mix.py caps every hit at the next spoken word or clip), never over O-Ton. boom_soft after each of the five [MID-ROLL] questions (REGELN mid-roll studio points).",
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "lever": "sfx/lever_switch.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1 (t08)",
+   "word": "out of reach for decades",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2 (t20)",
+   "word": "hang on the answer",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3 (t28)",
+   "word": "between that curve and your home",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 4 (t36)",
+   "word": "simply turn out different",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 5 (t45)",
+   "word": "will you see it coming",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6,
+   "after": 900
+  },
+  {
+   "f": "shimmer",
+   "what": "hook ends, chapter 1 starts",
+   "word": "your own job against it",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -21,
+   "d": 1.2,
+   "fade": 0.25
+  },
+  {
+   "f": "glass",
+   "what": "every new kitchen was a first day",
+   "word": "a first day on the job",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 1.3,
+   "fade": 0.25
+  },
+  {
+   "f": "lever",
+   "what": "one shared brain: one correction, everywhere",
+   "word": "One correction, everywhere, overnight",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.8,
+   "fade": 0.2
+  }
+ ],
+ "music": {
+  "engine": "google/lyria-3.5 via fal + fal-ai/demucs vocals strip",
+  "tracks": {
+   "M0": "hook + (stand-in) close/end screen",
+   "M1": "sections 1-3",
+   "M2": "sections 4-5",
+   "M3": "section 6 skeptics (darker)",
+   "M4": "sections 7-9 Loesung, jobs, night shift"
+  },
+  "cues": "music/cues.json",
+  "ducking": "-7 dB under voice, extra -8 dB under clips",
+  "end": "music fades out over the 15 s end screen (14 s -> 1 s before the end)",
+  "loudness": "-14 LUFS integrated, true peak <= -1 dBTP"
+ }
+}

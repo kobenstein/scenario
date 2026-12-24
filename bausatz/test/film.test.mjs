@@ -77,6 +77,17 @@ test('a phrase that nobody says is reported, and there is no final render', asyn
   assert.match(run.stderr, /scenes\/fehlt\.mjs is missing/);
 });
 
+test('a preview in parts is finished although a scene file is missing, and says so once', () => {
+  const given = filmFolder('teile', `export default () => [{ id: 'A.1', draw(c) { wall(c, P.navy); } }, { id: 'A.2', draw(c) { wall(c, P.ink); } }];`);
+  fs.writeFileSync(new URL(given.dir), `import { createFilm } from ${JSON.stringify(pathToFileURL(path.join(kit, 'index.mjs')).href)};\nexport const build = () => createFilm({ dir: import.meta.url, chunks: ['teil', 'spaeter'] });`);
+  const video = path.join(folder, 'teile.mp4');
+  const run = spawnSync(process.execPath, [path.join(kit, 'render.mjs'), '--film', fileURLToPath(given.dir), '--out', video, '--to', '1', '--scale', '.1', '--jobs', '2'], { encoding: 'utf8' });
+  assert.equal(run.status, 3, run.stderr);
+  assert.equal(run.stderr.match(/scenes\/spaeter\.mjs is missing/g).length, 1);
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', video], { encoding: 'utf8' });
+  assert.equal(Number(probe.stdout), 30);
+});
+
 test('phrases: case and punctuation do not matter, nth and after choose, ad breaks have a time', () => {
   const file = path.join(folder, 'timing.json');
   const words = ['He', 'said:', '“One', 'light.”', 'One', 'lighter', 'day'].map((w, i) => ({ w, s: i, e: i + 0.5 }));

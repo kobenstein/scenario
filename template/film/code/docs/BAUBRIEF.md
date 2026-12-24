@@ -3,7 +3,7 @@
 <!-- Vorlage nach dem Brief von Film #123. {…} ausfüllen, der Rest gilt für jeden Film. Aufruf jedes Agenten mit den Parametern model "opus" und effort "max". -->
 
 ## Zuerst laden und lesen
-1. Skills, volle Texte: `anthropic-skills:scenario-motion` (Kanalstil, gilt bei Widerspruch), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`, für Zahlen-Grafiken `dataviz`.
+1. Skills, volle Texte aus dem Repo (`regeln/skills/<Name>/SKILL.md`, die installierte Kopie kann älter sein): `scenario-motion` (Kanalstil, gilt bei Widerspruch), `motion-director-gates`, `fluid-motion-design`, `world-class-motion-design`. Für Zahlen-Grafiken dazu der Skill `dataviz`.
 2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht, Schatten, Formen, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
 3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
 4. `docs/MOTION.md`, dein Teil von `docs/shots.md`, REGELN §13.
