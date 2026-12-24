@@ -39,29 +39,42 @@ export default () => {
     } },
   });
 
+  const LIFT = .48;             // so long before "Now count the whole world" the lit tile leaps out of its row
   // H.03 + H.04 · five hands, five phones, the same tile, counted 1 to 5 · then into the fifth phone: the app is still wrapped and sealed, four of five go out
   const row = (i) => [150 + 118 * i, 806];
   add('H.03', {
     draw(ctx, t, s) {
-      const a4 = s.r('H.04'), H4 = hands(s, t), e = soft(lin(a4 - .42, a4 + .62, t)), z = Math.exp(Math.log(3.3) * e) * (1 + .03 * s2(lin(a4, s.b, t))), dn = s.w("doesn't"), off = (i) => (i ? at(t, dn + .13 * (4 - i), .2, s2) : 0), cx = mix(1725, 1300, e), cy = mix(649, 452, e), film = s2(lin(a4 - .1, a4 + .4, t)), left = 1536 - 1700 * s2(lin(a4 - .1, a4 + .45, t));
+      const a4 = s.r('H.04'), H4 = hands(s, t), e = soft(lin(a4 - .42, a4 + .62, t)), z = Math.exp(Math.log(3.3) * e) * (1 + .03 * s2(lin(a4, s.b, t))), dn = s.w("doesn't"), off = (i) => (i ? at(t, dn - .10 + .09 * (4 - i), .16, s2) : 0), cx = mix(1725, 1300, e), cy = mix(649, 452, e), film = s2(lin(a4 - .1, a4 + .4, t)), left = 1536 - 1700 * s2(lin(a4 - .1, a4 + .45, t));
       scaled(ctx, cx - 1725 * z, cy - 649 * z, z, (c) => { S.panels(c, t, { ...H4, num: (i) => (i < 4 ? H4.num(i) : e > 0 ? 0 : H4.num(4)), on: (i) => H4.on(i) * (i < 4 ? 1 : 1 - .85 * off(4)), box: (i) => (i < 4 ? [i * 384, 0, Math.min(i * 384 + 384, left), H] : [left, 0, 2520, H]), mid: (i) => i * 384 + 192, view: [1725 - (cx + 40) / z, 1725 + (W + 40 - cx) / z] }); });
       if (film > 0) S.wrapped(ctx, cx, cy, 72.6 * z, { t, film, seal: bk(lin(s.w('unopened') - .14, s.w('unopened') + .16, t), 1.2), dust: film, glint: lin(a4 - .1, a4 + 1.2, t) });
-      if (e > 0) { const f = q4(lin(a4 - .36, a4 + .5, t)), v = 5 - 4 * s2(lin(dn, dn + .58, t)), k = mix(400, 640, f), look = (d) => S.word(String(d), 640, '#ffd04e', {}, sh(0, 30, 0, -360, '#e2902f', .85), sh(0, -470, 0, -270, '#fff3bf', .8)); scaled(ctx, mix(1728 - look(5).w * 400 / 1280, 196, f), mix(372, 690, f), k / 640, (c) => S.roller(c, 0, 0, 640, v, look));
-        for (let i = 0; i < 5; i++) { const g = q4(lin(a4 - .30 + .03 * i, a4 + .48 + .03 * i, t)), [x, y] = row(i), q = off(i); S.tile(ctx, mix(cx + (384 * i - 1536) * z, x, g), mix(cy + [4, 22, -6, 18, 0][i] * z, y, g) - 60 * Math.sin(Math.PI * g), mix(72.6 * z, 46, g) * (1 - .16 * q) * (i ? 1 : 1 + .16 * at(t, dn + .5, .4, s2)), { on: 1 - q, a: clamp(g * 60) }); } }
+      // the big number turns over once, like a sign, when the fourth tile is out: 5 → 1
+      if (e > 0) { const f = q4(lin(a4 - .36, a4 + .5, t)), v = s2(lin(dn + .30, dn + .56, t)), k = mix(400, 640, f), look = (d) => S.word(String(d), 640, '#ffd04e', {}, sh(0, 30, 0, -360, '#e2902f', .85), sh(0, -470, 0, -270, '#fff3bf', .8)), w5 = look(5).w, w1 = look(1).w; scaled(ctx, mix(1728, 196 + w5 / 2, f) - .5 * (w5 - w1) * f * v, mix(372, 690, f), k / 640, (c) => { c.scale(Math.max(.02, Math.abs(Math.cos(Math.PI * v))), 1); S.put(c, look(v < .5 ? 5 : 1), 0, 0); });
+        for (let i = t < s.b - LIFT ? 0 : 1; i < 5; i++) { const g = q4(lin(a4 - .30 + .03 * i, a4 + .48 + .03 * i, t)), [x, y] = row(i), q = off(i); S.tile(ctx, mix(cx + (384 * i - 1536) * z, x, g), mix(cy + [4, 22, -6, 18, 0][i] * z, y, g) - 60 * Math.sin(Math.PI * g), mix(72.6 * z, 46, g) * (1 - .16 * q) * (i ? 1 : 1 + .16 * at(t, dn + .3, .3, s2)), { on: 1 - q, a: clamp(g * 60) }); } }
     },
     fast: (s) => [[s.r('H.04') - .25, s.r('H.04') + .4]],
-    out: { k: 'fn', lead: .40, dur: .55, fn: (ctx, u, dA, dB) => {      // the one lit tile grows into the ball
-      const [x, y] = row(0), e = q4(.5 * u + .5 * u * u), r = 53.4 * Math.exp(Math.log(33) * e), X = mix(x, 960, e * e), Y = mix(y, 760, e * e); dA(ctx); ctx.save(); ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.clip(); dB(ctx); if (u < .7) { ctx.fillStyle = rgba('#24a3cb', 1 - s2(lin(.25, .7, u))); ctx.fillRect(X - r, Y - r, 2 * r, 2 * r); S.tile(ctx, X, Y, r, { a: 1 - s2(u / .4) }); } ctx.restore();
+    // the one lit tile is a ball: it leaps out of the row, we look up after it, the green wall sinks away like a hill and up in the sky the ball grows into the whole world
+    out: { k: 'fn', lead: LIFT, dur: 1.32, fn: (ctx, u, dA, dB, t, s) => {
+      const e = .35 * s2(u) + .65 * q4(u), D = 1580 * e, top = -430 + D, xc = 1240, R = 2700; sky05(ctx, t, s, -330 * (1 - e));
+      ctx.save(); ctx.beginPath(); ctx.arc(xc, top + R, R, 0, 7); ctx.clip(); ctx.save(); ctx.translate(0, D); dA(ctx); ctx.restore(); form(ctx, [[-20, top - 10], [W + 20, top - 10], [W + 20, top + 520], [-20, top + 520]], null, sh(0, top - 10, 0, top + 460, '#cfe07a', .75)); ctx.restore();
+      globe05(ctx, t, s);
     } },
   });
 
   // H.05 – H.07 · the ball is a planet full of people · water rises until only one fifth is left in the light · "4 IN 5" stands in the water
   const YL = 366;
+  // where the ball is: tile in the row → world in the sky (on "world") → up out of the sea, to the left of the words
+  const ball05 = (t, s) => { const a = s.r('H.05'), w = s.T.G('world', 0, a), six = s.r('H.06'), f5 = s.T.G('five', 0, six), sev = s.r('H.07'), eight = s.r('H.08'), go = a - LIFT, [x0, y0] = row(0);
+    const r = Math.exp(glide(t, [[go, Math.log(53.4)], [go + .10, Math.log(52)], [w - .30, Math.log(340)], [w + .1, Math.log(350)], [six + .1, Math.log(356)], [f5 + .35, Math.log(462)], [eight + .5, Math.log(476)]]));
+    const cx = glide(t, [[go, x0], [go + .10, x0 - 5], [w - .36, 960], [six, 960], [f5 + .5, 610], [sev - .5, 596], [sev + .3, 424], [eight + .5, 410]]), cy = glide(t, [[go, y0], [go + .10, y0 + 7], [go + .52, 452], [w - .22, 552], [w + .1, 546], [six + .1, 546], [f5 + .35, 594], [eight + .5, 602]]);
+    return { a, w, six, f5, go, r, cx, cy, spin: .05 * (t - a) + .10 * Math.sin(t * .2) - 2.6 * (1 - c3o(lin(go + .08, w + .15, t))), face: 1 - s2(lin(go + .22, go + .74, t)) }; };
+  const level05 = (t, s) => { const six = s.r('H.06'); return mix(1240, YL, s2(lin(six - .1, s.T.G('five', 0, six) + .25, t))) + 4 * Math.sin(t * .9); };
+  const sky05 = (ctx, t, s, dy = 0) => { const { cx } = ball05(t, s), lv = level05(t, s), hz = Math.min(lv, 1080), low = lin(1080, YL, lv), X = t < s.r('H.06') ? 960 : cx; S.day(ctx, t, { x: (X - 960) * .6, hz: hz + dy, tall: mix(1080, 640, low), sun: [X, hz + 20 + dy, 620 + 120 * low], n: 4 }); };
+  const globe05 = (ctx, t, s) => { const { a, w, f5, r, cx, cy, spin, face } = ball05(t, s), lv = level05(t, s); S.planet(ctx, cx, cy, r, { t, line: lv < H ? lv : cy + r + 20, spin, people: lin(a + .16, w + .28, t), known: lin(a - .06, a + .5, t), phones: at(t, f5, .8, s2) });
+    if (face > 0) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(spin + .05 * LIFT - .10 * Math.sin((a - LIFT) * .2) + 2.6); S.tile(ctx, 0, 0, r, { a: face }); ctx.restore(); } };
   add('H.05', {
     draw(ctx, t, s) {
-      const a = s.a, w = s.w('world'), six = s.r('H.06'), f5 = s.w('five', 0), sev = s.r('H.07'), r = Math.exp(glide(t, [[a - .1, Math.log(2700)], [a + .1, Math.log(2560)], [w + .2, Math.log(350)], [six + .1, Math.log(356)], [f5 + .35, Math.log(462)], [s.b + .5, Math.log(476)]])), top = glide(t, [[a - .1, -420], [a + .1, -360], [w + .2, 196], [six + .1, 190], [f5 + .35, 132], [s.b + .5, 126]]), cx = glide(t, [[six, 960], [f5 + .5, 610], [sev - .5, 596], [sev + .3, 424], [s.b + .5, 410]]);
-      const lv = mix(1240, YL, s2(lin(six - .1, f5 + .25, t))) + 4 * Math.sin(t * .9), spin = .05 * (t - a) + .10 * Math.sin(t * .2);
-      const hz = Math.min(lv, 1080), low = lin(1080, YL, lv); S.day(ctx, t, { x: (cx - 960) * .6, hz, tall: mix(1080, 640, low), sun: [cx, hz + 20, 620 + 120 * low], n: 4 }); S.water(ctx, t, lv, 0); S.planet(ctx, cx, top + r, r, { t, line: lv < H ? lv : top + 2 * r + 20, spin, people: lin(a + .35, w + .5, t), phones: at(t, f5, .8, s2) }); S.water(ctx, t, lv, 1, { a: .22 }); if (lv < 900) S.bubbles(ctx, t, 34, lv + 10, { a: .7 * lin(900, 600, lv) });
+      const f5 = s.w('five', 0), sev = s.r('H.07'), lv = level05(t, s);
+      sky05(ctx, t, s); S.water(ctx, t, lv, 0); globe05(ctx, t, s); S.water(ctx, t, lv, 1, { a: .22 }); if (lv < 900) S.bubbles(ctx, t, 34, lv + 10, { a: .7 * lin(900, 600, lv) });
       // the words: above the water golden, below it blue and shifted, as water shows things
       // "4 IN 5" drops into the sea, dives and settles so that only its top looks out
       const still = s.w('still'), big = s.w('four', 1), dt = t - big, u = lin(big - .24, big, t), dive = dt < 0 ? -760 * (1 - u * u) : 104 * Math.sin(dt * 7.6) * Math.exp(-3.6 * dt), tilt = dt < 0 ? -.03 : -.03 * Math.cos(dt * 5) * Math.exp(-3 * dt), num = (col, k, ...st) => S.word('4 IN 5', 440, col, { key: k }, ...st), X = 1404;
@@ -157,13 +170,20 @@ export default () => {
   // H.15 – H.18 · one golden track: exhaust of the microphone rocket, sign over the sleeping town, timeline of twelve months, flat line
   const night2 = (key, size, col = P.cream) => S.word(key, size, col, {}, sh(size * 4, 0, size * 1.6, 0, '#ffcf6a', .9), sh(0, 20, 0, -size * .6, '#8f7fd8', .55));
   const MON = ['JUNE 2025', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC', 'JAN', 'FEB', 'MAR', 'APR', 'MAY 2026'];
+  // the camera leaves "+1 DAY" along the water (H.18 → H.19); out there you row to the left and tow the question: (x, y) = your boat, the word stands in the water behind it
+  const pan19 = (t, s) => { const a = s.r('H.19'); return glide(t, [[a - .52, 0], [a + 1.0, 1900]]); };
+  const tow19 = (ctx, t, s, lift = 0) => { const a = s.r('H.19'), dx = pan19(t, s); if (dx <= 0) return; const st = t * .62, x = 2190 - dx - 34 * (t - a - 1), Y = 752 + lift, k = 1.02, q = S.word('LATE?', 500, '#ffe7b8', { key: 'tow' }, sh(0, 40, 0, -205, '#e8865c', .95), sh(0, -360, 0, -180, '#fffaf0', .8)), x0 = x + 398, pull = .5 + .5 * Math.cos(st * 2 * Math.PI), bob = 5 * Math.sin(t * 1.9), X = x0 + q.w / 2;
+    if (x0 < W + 60) { ctx.save(); ctx.beginPath(); ctx.rect(-60, -400, W + 120, Y + 400); ctx.clip(); S.put(ctx, q, X, Y + 8 + bob, { rot: .007 * Math.sin(t * 1.4) }); ctx.restore(); S.mirrored(ctx, t, q, X, Y + 8 + bob, Y, { h: 300, a: .55 });
+      for (let i = 0; i < 22; i++) { const v = (i + .5) / 22, w = 30 + 46 * S.rnd(i + 3), X1 = x0 + v * q.w + 14 * Math.sin(t * 1.3 + i * 2); ctx.fillStyle = rgba(i % 3 ? '#fff1cf' : '#d9b6e8', .5 + .3 * Math.sin(t * 3 + i * 1.7)); ctx.beginPath(); S.lens(ctx, X1, Y + 3 + 9 * S.rnd(i + 40), w, 3); ctx.fill(); } }
+    S.rowboat(ctx, x, Y, k, { t, row: st, view: 'side', light: .9 });
+    const A = [x + 206 * k, Y - 82 * k], B = [x0 + 46, Y - 128 + bob], sag = 16 + 46 * (1 - pull); ctx.save(); ctx.lineCap = 'round'; for (const [w, col, d] of [[13, '#4a2a3c', 2], [8, '#f0c886', 0]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(A[0], A[1] + d); ctx.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 2 * sag + d, B[0], B[1] + d); ctx.stroke(); for (const j of [-13, 0, 13]) { ctx.beginPath(); ctx.moveTo(B[0] - 6, B[1] + j + d); ctx.lineTo(B[0] + 66, B[1] + j - 7 + d); ctx.stroke(); } } ctx.restore(); };
   add('H.15', {
     draw(ctx, t, s) {
-      const go = GO(s), pod = s.w('podcasts'), ai = s.w('artificial'), h16 = s.r('H.16'), early = s.w('early'), h17 = s.r('H.17'), year = s.w('year'), later = s.w('later'), spot = s.w('Spotify'), own = s.w('own'), h18 = s.r('H.18'), shut = s.w('shut'), next = s.w('next'), LINE = S.HZ - 40;
+      const go = GO(s), pod = s.w('podcasts'), ai = s.w('artificial'), h16 = s.r('H.16'), early = s.w('early'), h17 = s.r('H.17'), year = s.w('year'), later = s.w('later'), spot = s.w('Spotify'), own = s.w('own'), h18 = s.r('H.18'), shut = s.w('shut'), next = s.w('next'), LINE = S.HZ - 40, pan = pan19(t, s);
       const D = glide(t, [[go - .05, 0], [go + .3, 400], [pod + .1, 1290], [pod + 1, 1400], [h16, 1540], [early, 1600]]), [px, py, ps] = padAt(t, s), pull = q4(lin(h16 - .45, early + .02, t)), hard = Math.sin(Math.PI * lin(spot, own + .7, t));
-      const [nx, ny] = glide(t, [[go - .05, [px, py]], [pod + .1, [1330, 500]], [h16 - .45, [1322, 476]], [early + .05, [1236, 300]], [h17, [1236, 292]], [year + .2, [1530, 330]], [own + .3, [1550, 318]], [h18 - .05, [1330, LINE]], [h18 + 1, [1290, LINE]]]), size = glide(t, [[go - .05, ps], [pod + .1, .62], [h16 - .45, .64], [early + .05, .13], [h17, .135], [later, .40], [own + .3, .40], [h18 - .05, .44], [h18 + 1, .44]]);
-      const gap = glide(t, [[h16 - .45, 20], [early + .05, 7], [h17, 7], [later, 17], [own + .3, 17], [h18 - .05, 22]]), amp0 = glide(t, [[h16 - .45, 165], [early + .05, 26], [h17, 26], [later, 84], [own + .3, 84], [h18 - .05, 128]]), turn = q4(lin(h17 - .12, year + .3, t)), th = Math.PI / 2 * (1 + turn), bow = glide(t, [[h17, 0], [year + .3, 300], [own + .3, 300], [h18 - .05, 0]]), dawn2 = lin(h17 - .08, later + .02, t);
-      const path = (d) => [nx + d * Math.cos(th), ny + d * Math.sin(th) + bow * (d / 1500) ** 2], f = size / .64, dusk = s2(lin(own + .35, h18 - .05, t)), dead = (d) => 1 - s2(lin(shut - .1 + .62 * (1 - d / 1350), shut + .12 + .62 * (1 - d / 1350), t)), off = lin(shut + .5, shut + .62, t), sink = lin(next + .02, next + 1.2, t) ** 2;
+      const [nx, ny] = glide(t, [[go - .05, [px, py]], [pod + .1, [1330, 500]], [h16 - .45, [1322, 476]], [early + .05, [1236, 300]], [h17, [1236, 292]], [year + .2, [1530, 322]], [own + .3, [1550, 300]], [h18 + .48, [1330, LINE]], [h18 + 1.5, [1290, LINE]]]), size = glide(t, [[go - .05, ps], [pod + .1, .62], [h16 - .45, .64], [early + .05, .13], [h17, .135], [later, .40], [own + .3, .40], [h18 + .48, .44], [h18 + 1.5, .44]]);
+      const gap = glide(t, [[h16 - .45, 20], [early + .05, 7], [h17, 7], [later, 17], [own + .3, 17], [h18 + .45, 22]]), amp0 = glide(t, [[h16 - .45, 165], [early + .05, 26], [h17, 26], [later, 84], [own + .3, 84], [h18 + .45, 128]]), turn = q4(lin(h17 - .12, year + .3, t)), th = Math.PI / 2 * (1 + turn), bow = glide(t, [[h17, 0], [year + .3, 250], [own + .3, 250], [h18 + .48, 0]]), dawn2 = lin(h17 - .08, later + .02, t);
+      const path = (d) => [nx + d * Math.cos(th), ny + d * Math.sin(th) + bow * (d / 1500) ** 2], f = size / .64, dusk = s2(lin(own + .30, h18 + .42, t)), dead = (d) => 1 - s2(lin(shut - .1 + .62 * (1 - d / 1350), shut + .12 + .62 * (1 - d / 1350), t)), off = lin(shut + .5, shut + .62, t), sink = lin(next + .02, next + 1.2, t) ** 2;
       S.climb(ctx, mix(glide(t, [[go, 0], [pod + .1, 640], [h16 - .45, 720], [early + .05, -290], [h17, -300], [year + .3, 80]]), 330, dusk));
       // the sky we climb into: type hangs in the air between the clouds, we rise up to it; when the camera pulls back all of it shrinks away around the microphone
       if (D > 0 && pull < .97) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.55, .97, pull)); ctx.translate(nx, ny); ctx.scale(f, f); ctx.translate(-1322, -476); const y = (Y, d) => Y + (D - 1400) * d, a = 1 - lin(.35, .8, pull), sky2 = D + glide(t, [[pod - .2, 0], [pod + .5, 330], [h16 - .8, 330 + 620 * (h16 - pod - 1.3)], [h16 + .2, 470 + 620 * (h16 - pod - 1.3)]]), stream = (L) => { for (const [k, x, y0, d, z, q] of L) S.cloud(ctx, k, x, ((y0 + sky2 * d) % 1900 + 1900) % 1900 - 360, z, q); };
@@ -174,30 +194,29 @@ export default () => {
       const rise = at(t, early - .3, .5, c3o); if (pull > 0 && dawn2 < 1) { halo(ctx, 1236, 470, 620, P.g2, .5 * pull, { flat: 1.2 }); S.put(ctx, night2('EARLY', 480), 640, 580 + 880 * (1 - rise)); S.sleeping(ctx, pull); }
       if (dawn2 > 0 && dusk < 1) { ctx.save(); ctx.globalAlpha *= 1 - dusk; S.daybreak(ctx, dawn2, (c) => S.day(c, t, { x: 60 * (h17 - t), noon: 1 })); ctx.restore(); }
       // the timeline: one tick for every month the microphone has flown
-      const m = 11 * c3o(lin(year - .3, later + .3, t)), tick = (i, a, big) => { const q = big ? 1 : 1 - lin(spot + .05, spot + .3, t), d = 60 + (m - i) * 124; if (m < i - .4 || a <= 0) return; const [x, y] = path(d), v = clamp((m - i + .4) * 3) * a; ctx.save(); ctx.globalAlpha *= v; ctx.fillStyle = P.cream; ctx.fillRect(x - 3, y - (big ? 104 : 92), 6, big ? 208 : 184); type(ctx, MON[i], big ? x - 24 : x, y + (big ? 164 : 134), { size: big ? 54 : 34, font: 'inter', weight: 600, color: P.cream, align: big ? 'left' : 'center', a: q, sp: 1 }); ctx.restore(); };
-      const gy = glide(t, [[spot - .14, 1160], [spot + .5, -800], [own + .1, -920], [h18 + .12, -3560]]), near = lin(h17 + .25, h17 + .42, t) * (1 - lin(own + .3, h18 - .1, t)); S.giant(ctx, 1040, gy, t);
+      // when the big rocket passes, its slipstream knocks the months over like the slats of a fence, JUNE first; only the last one stays
+      const m = 11 * c3o(lin(year - .3, later + .3, t)), tick = (i, a) => { const big = i === 0 || i === 11, q = i < 11 ? lin(spot + .06 + .026 * i, spot + .50 + .026 * i, t) : 0, d = 60 + (m - i) * 124; if (m < i - .4 || a <= 0 || q >= 1) return; const [x, y] = path(d), v = clamp((m - i + .4) * 3) * a * (1 - lin(.75, 1, q)), side = x < 1000 ? -1 : 1, foot = big ? 104 : 92;
+        ctx.save(); ctx.globalAlpha *= v; ctx.translate(x + side * 150 * q * q, y + foot + 760 * q ** 2.4 - 60 * Math.sin(Math.PI * clamp(q * 2)) * (q < .5 ? 1 : 0)); ctx.rotate(side * 1.9 * q ** 1.6); ctx.fillStyle = P.cream; ctx.fillRect(-3, -2 * foot, 6, 2 * foot); const a2 = i < 11 ? 1 : 1 - lin(spot + .1, spot + .3, t); type(ctx, MON[i], big ? -24 : 0, big ? 60 : 42, { size: big ? 54 : 34, font: 'inter', weight: 600, color: P.cream, align: big ? 'left' : 'center', a: a2, sp: 1 }); ctx.restore(); };
+      const gy = glide(t, [[spot - .14, 1160], [spot + .46, -860], [own + .22, -912], [h18 + .16, -3560]]), near = lin(h17 + .25, h17 + .42, t), last = s2(lin(h18 - .1, h18 + .15, t)); S.giant(ctx, 1060, gy, t); S.exhaust(ctx, t, lin(own + .34, h18 + 1.0, t), dusk);
       const len = mix(1300, 1700, turn); if (t > go) { const out = c3o(lin(go, go + .24, t)); halo(ctx, ...path(130), 420 * f, P.g2, .75 * (1 - off) * out, { grain: .25 }); S.sound(ctx, t, path, { len: len * out, gap, w: mix(5, 10, lin(7, 20, gap)), shift: 460 * f * (t - go), amp: (d) => amp0 * clamp(d / (60 * f + 1)) * clamp((len * out - d) / 90) * dead(d) * (1 - .4 * hard * Math.abs(Math.sin(t * 23 + d))), line: mix(2, 7, s2(lin(own + .5, shut + .4, t))) }); }
-      for (let i = 0; i < 12; i++) tick(i, near, i === 0 || i === 11);
+      for (let i = 0; i < 12; i++) tick(i, i < 11 ? near : near * (last < 1 ? 1 : 0));
       if (dusk > 0) {
-        const u = at(t, next - .04, .34, (x) => bk(x, 1.2)), x0 = nx - 46, w = s2(lin(shut + .3, next + .5, t)), away = s2(lin(s.b - .46, s.b - .03, t)); S.still(ctx, t, LINE, { a: w }); if (w > 0) { ctx.fillStyle = rgba('#ffd978', w); ctx.fillRect(nx, LINE - 3, (W - nx + 40) * w, 7); }
-        if (u > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, W + 120, LINE + 57); ctx.clip(); S.put(ctx, S.word('+1 DAY', 430, '#ffcf48', {}, sh(0, 30, 0, -260, '#fff0ae', .7)), x0 - 22, LINE - 14 + 380 * (1 - u) + 420 * away, { align: 'right' }); ctx.restore(); }
-        S.mic(ctx, nx + 40 * sink, ny + 540 * sink, size, { rot: (90 + 78 * s2(lin(next, next + .9, t))) * Math.PI / 180, on: 1 - off, t }); S.still(ctx, t, LINE, { part: 1, a: w });
-        ctx.save(); ctx.globalAlpha *= s2(lin(h18 - .1, h18 + .15, t)) * (1 - away); ctx.fillStyle = P.cream; ctx.fillRect(x0 - 4, LINE - 100, 8, 200); type(ctx, 'MAY 2026', x0 + 4, LINE + 164, { size: 58, font: 'inter', weight: 600, color: P.cream, align: 'right', sp: 1 }); if (u > 0) { ctx.fillStyle = '#ffcf48'; ctx.fillRect(x0 - 4 + 42 * u, LINE - 100 * u, 8, 200 * u); } ctx.restore();
+        const u = at(t, next - .04, .34, (x) => bk(x, 1.2)), x0 = nx - 60 - pan, w = s2(lin(shut + .3, next + .5, t)); S.still(ctx, t, LINE, { a: w, dx: pan }); if (w > 0) { ctx.fillStyle = rgba('#ffd978', w); ctx.fillRect(nx, LINE - 3, (W - nx + 40) * w, 7); }
+        if (u > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, W + 120, LINE + 57); ctx.clip(); S.put(ctx, S.word('+1 DAY', 430, '#ffcf48', {}, sh(0, 30, 0, -260, '#fff0ae', .7)), x0 - 22, LINE - 14 + 380 * (1 - u), { align: 'right' }); ctx.restore(); }
+        S.mic(ctx, nx + 40 * sink - pan, ny + 540 * sink, size, { rot: (90 + 78 * s2(lin(next, next + .9, t))) * Math.PI / 180, on: 1 - off, t }); S.still(ctx, t, LINE, { part: 1, a: w, dx: pan });
+        ctx.save(); ctx.globalAlpha *= last; ctx.fillStyle = P.cream; ctx.fillRect(x0 - 4, LINE - 100, 8, 200); type(ctx, 'MAY 2026', x0 + 4, LINE + 164, { size: 58, font: 'inter', weight: 600, color: P.cream, align: 'right', sp: 1 }); if (u > 0) { ctx.fillStyle = '#ffcf48'; ctx.fillRect(x0 - 4 + 42 * u, LINE - 100 * u, 8, 200 * u); } ctx.restore(); tow19(ctx, t, s);
       } else if (t >= go - .05) S.mic(ctx, nx + 3.3 * lin(go + .12, go - .05, t) * Math.sin(t * 61), ny + 1.6 * lin(go + .12, go - .05, t) * Math.sin(t * 47), size, { rot: turn * Math.PI / 2 + .05 * hard * Math.sin(t * 27), t });
-      S.smoke(ctx, t, lin(own + .2, own + .74, t), lin(own + .76, h18 + .54, t));
     },
     fast: (s) => [[GO(s) - .05, s.w('podcasts') + .3], [s.r('H.16') - .3, s.w('early')], [s.r('H.17') - .1, s.w('later')], [s.w('Spotify') - .2, s.w('Spotify') + .55], [s.w('own') + .2, s.r('H.18') + .3]],
   });
 
-  // H.19 · the flat line is the waterline: you, small, in a rowing boat, and the question stands on the water
-  const boat19 = (ctx, t, s, dy = 0) => S.rowboat(ctx, glide(t, [[s.a - .6, 2280], [s.a + .5, 1800], [s.b + .6, 1690]]), S.HZ + 92 + dy, .62, { t, row: t * .8, view: 'side', light: .8 });
+  // H.19 · along the waterline: you row, and behind you on a rope you tow the question
   add('H.19', {
     draw(ctx, t, s) {
-      const y = S.HZ - 40, late = s.r('H.19') + 1.1, u = glide(t, [[s.a, 0], [s.a + .5, .4], [late - .2, .62], [late + .05, 1], [s.b + 1, 1.02]]), q = S.word('LATE?', 690, '#ffe7b8', {}, sh(0, 60, 0, -260, '#e8865c', .95), sh(0, -480, 0, -240, '#fffaf0', .8)), base = y + 3 + 500 * (1 - u), X = 838;
-      S.climb(ctx, 330 + 14 * (t - s.a)); halo(ctx, 900, y, 1000, '#ff9e6a', .55 * u, { flat: .42, grain: .3 }); ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, W + 120, y + 60); ctx.clip(); S.put(ctx, q, X, base); ctx.restore(); S.still(ctx, t, y); S.mirrored(ctx, t, q, X, base, y, { h: 400 }); ctx.fillStyle = '#ffd978'; ctx.fillRect(-20, y - 3, W + 40, 5);
-      if (t < s.b - .42) boat19(ctx, t, s);
+      const y = S.HZ - 40, dx = pan19(t, s); S.climb(ctx, 330 + 14 * (t - s.a)); halo(ctx, 960, y, 1050, '#ff9e6a', .5 * s2(lin(s.a - .1, s.a + 1.1, t)), { flat: .42, grain: .3 }); S.still(ctx, t, y, { dx }); ctx.fillStyle = '#ffd978'; ctx.fillRect(-20, y - 3, W + 40, 5);
+      if (t < s.b - 2 / 30) tow19(ctx, t, s);
     },
-    out: { k: 'fn', lead: .42, dur: .84, fn: (ctx, u, dA, dB, t, s) => S.overLens(ctx, t, u, S.HZ - 40, dA, dB, (L) => boat19(ctx, t, s, L - S.HZ + 40)) },
+    out: { k: 'fn', lead: .46, dur: 1.05, fn: (ctx, u, dA, dB, t, s) => S.overLens(ctx, t, u, S.HZ - 40, dA, dB, null) },
   });
 
   // H.20 – H.22 · a year of sand towers, the wave of one day stands over them · down into the sand: a clue · the rocket has been washed up, its glass goes out
@@ -323,14 +342,14 @@ export default () => {
     // the window blazes up, its light becomes the sheet of the old story
     out: { k: 'fn', lead: .38, dur: .7, fn: (ctx, u, dA, dB, t, s) => {
       const e = q4(u), cam = cam33(t, s), [x0, y0, x1, y1] = S.SHOW, A = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [(x - W / 2 - cam.x) * cam.z + W / 2, (y - H / 2 - cam.y) * cam.z + H / 2]), Q = S.SHEET34.map((q, i) => along(A[i], S.leanAt(look34(t, { ...s, a: s.b }), q), e)), f = s2(u < .42 ? u / .4 : lin(.97, .5, u)), X = (Q[0][0] + Q[1][0]) / 2, Y = Math.min(640, (Q[0][1] + Q[2][1]) / 2); if (u > .98) return dB(ctx);
-      const shape = () => { Q.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); }, inside = (u < .42) === (u < .7);         // inside = the shape shows the same picture as its surroundings
+      const shape = () => { Q.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); }, turn = u < .7 ? s2(lin(.20, .56, u)) : 1, [im, b] = nextPage(); if (u < .7 && turn > 0) { b.reset(); dB(b); }         // turn: inside the shape the window becomes the printed page, never a blank sheet
       (u < .7 ? dA : dB)(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H + 40); shape(); ctx.clip('evenodd'); ctx.fillStyle = rgba('#100e33', u < .7 ? s2(u * 1.5) : lin(.95, .7, u)); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, X, Y, 1200, P.g1, .55 * Math.sin(Math.PI * u), { grain: .3 }); ctx.restore();
-      ctx.save(); ctx.beginPath(); shape(); ctx.clip(); if (!inside) dB(ctx); ctx.fillStyle = rgba('#ffdc92', f); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, X, Y, 1000, '#fffdf0', f, { op: 'source-over', grain: .3 }); ctx.restore();
+      ctx.save(); ctx.beginPath(); shape(); ctx.clip(); if (u < .7 && turn > 0) { ctx.globalAlpha *= turn; ctx.drawImage(im, 0, 0); ctx.globalAlpha /= turn; } ctx.fillStyle = rgba('#ffdc92', .62 * f); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, X, Y, 1000, '#fffdf0', .5 * f, { op: 'source-over', grain: .3 }); ctx.restore();
     } },
   });
 
   // H.34 + H.35 · the old story from a low angle: gold strokes run through it word by word and towards us · it stands up, at "The end." the paper tears, behind it lies the harbour in the light
-  const look34 = (t, s) => { const wrong = s.w('wrong'), end = s.w('ending'); return [...glide(t, [[s.a - .4, [1.70, 318]], [s.w('every'), [1.74, 344]], [wrong + .1, [1.84, 575]], [end - .12, [1.25, 713]], [end + 1, [1.27, 700]]]), .84 * (1 - q4(lin(wrong + .16, end - .12, t)))]; };
+  const look34 = (t, s) => { const wrong = s.w('wrong'), end = s.w('ending'); return [...glide(t, [[s.a - .4, [1.87, 517]], [wrong + .1, [1.93, 522]], [end - .12, [1.25, 713]], [end + 1, [1.27, 700]]]), .82 * (1 - q4(lin(wrong + .16, end - .12, t)))]; };      // "The end." stays below the picture until the sheet stands up
   const lean34 = (t, s) => .005 * Math.sin((t - s.w('ending') + .12) * 1.1), dawn = (c, t) => { c.save(); c.translate(-92, 0); S.harbour(c, t, { sun: .36, glow: 1, boats: 0, ringA: 0, boat: { x: 960, y: 806, s: .42 } }); c.restore(); };
   add('H.34', {
     draw(ctx, t, s) {
