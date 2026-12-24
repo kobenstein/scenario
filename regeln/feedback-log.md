@@ -117,3 +117,4 @@ Jakob: „irgendwie is mir das zu verkopft“, weiß nicht warum. Unsere Diagnos
 Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum · Film · Wortlaut · Regel. Die Montags-Lernschleife des Skills liest diesen Teil.
 - 23.12. · #118 AGI Explained · „AGI immer ausschreiben! Damit es im Voiceover gut klingt“ · Regel: AGI/ASI im Sprechertext ausschreiben (REGELN §5.4).
 - 23.12. · #118 AGI Explained · „he sells the product hast du sicher schon 20 mal gesagt das nervt – die zuschauer wollen nicht das immer dasselbe gesagt wird“ · Regel: keine Wendung öfter als 2× pro Skript (REGELN §5.4b, Skill „Nichts zweimal sagen“).
+- 23.12. · #111 2027 · „ok bin bei 111 ausgestiegen … werden dort auch durchbrüche vorhergesagt die 2027 kommen“ → „na mach es so mal“ (mehr konkrete Durchbrüche, Büro-Teil kürzer) · Regel: Ein Ausblick-Film lebt von konkreten, datierten Durchbrüchen mit Staunen; Alltags-/Büro-Folgen höchstens eine Station.
