@@ -30,6 +30,10 @@ Denkstufe „max“ heißt: als Parameter `effort: "max"` im Agenten-Aufruf gese
 | Station 3 Runde 1 | Opus 5.6 | max (Parameter) | 7,7 |
 | Kritik Station 1, 2, 3 (Runde 1) | Opus 5.6 | max (Parameter) | siehe `code/docs/motion-kritik.md` |
 | Station 2 Runde 2, Station 4, Kritik Station 1 Runde 2 | Opus 5.6 | max (Parameter) | am 24.12. um 11:45 angehalten |
+| Umstieg auf den Bausatz, Hook im neuen Stil, Baupläne | Opus 5.6, Hauptsitzung | max (geprüft 24.12. 15:52 Wien) | Vorschau im Feedbackraum |
+| Station 1 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 319.021 Tokens, 2:11 h, vom Wochenlimit abgebrochen |
+| Station 2 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 283.882 Tokens, 2:08 h, vom Wochenlimit abgebrochen |
+| Station 3 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 382.292 Tokens, 2:09 h, vom Wochenlimit abgebrochen |
 | Gerüst, Bauchbinden, Shotliste, Briefe | Opus 5.6, Hauptsitzung | unter max bis 24.12. 11:45, seitdem max | `film.mjs` und `clips118.mjs` werden neu geschrieben |
 
 Übernommener Code aus früheren Filmen: siehe `code/docs/STAND.md`.
