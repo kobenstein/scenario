@@ -1,4 +1,4 @@
-Who holds power in the world in 2050 if we get AI right: everyone, or just the people who own the machines? The people in power never shared because they were kind. They shared because they needed our work, our taxes and our votes. Now machines are learning to do the work.
+Picture the world in 2050: AI works for everyone, because the powerful shared it. Why would they ever do that? The people in power never shared because they were kind. They shared because they needed our work, our taxes and our votes. Now machines are learning to do the work.
 
 ✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
 
@@ -11,7 +11,7 @@ Disclosure: this film was made with the help of Claude, an A.I. model made by An
 Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
 
 CHAPTERS
-0:00 Power in 2050, if we get AI right
+0:00 AI in 2050: why would the powerful share?
 1:01 Work, taxes, votes: why they need you
 3:13 Two gifts that were never given
 3:58 AI regulation: the leverage, tested
