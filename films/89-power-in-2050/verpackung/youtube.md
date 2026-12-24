@@ -5,7 +5,7 @@
 ## V2 (aktiv, 16.12.2026): echte Interview-Clips statt Zitatkarten
 - Video: 9gqBPkzC5d4 (hochgeladen 16.12.2026 20:50Z per API, Bytes gleich: 1.330.529.922, Verarbeitung fertig: PT11M17S, 1920×1080, 30 fps)
 - Freigabe Jakob 16.12. 19:22 UTC („Clips einbauen, neu hochladen“); Plan ohne Lücke: V2 übernimmt den Slot, den V1 als Platzhalter hielt
-- Termin: Do 2026-12-24 17:00 Wien (publishAt 2026-12-24T16:00:00Z, gesetzt 24.12. 13:24). Jakob 24.12.: „ja passt dann machma power heute“. Vorher 22.12., dann 24.12.; in der Nacht auf 24.12. hielt #113 den Platz.
+- **Online seit Do 2026-12-24 17:00:02 Wien** (publishedAt 2026-12-24T16:00:02Z; eingeplant 24.12. 13:24). Jakob 24.12.: „ja passt dann machma power heute“. Vorher 22.12., dann 24.12.; in der Nacht auf 24.12. hielt #113 den Platz.
 - Titel: „2050: Why the Powerful Finally Shared AI“ seit 24.12. 13:46 Wien, per API, vor dem Release. Jakob wählte ihn aus zwei Vorschlägen („den letzten vorschlag von dir nejmen wir“); Grund: „Power“ ist abstrakt und kann auch Strom heißen, die Folgefilme der Reihe bekamen zuletzt wenig Reichweite.
 - Nachgezogen 24.12. vor dem Release (REGELN §12, Regel vom 17.12.): Beschreibung mit Suchbegriff „world in 2050“ im ersten Satz, passend zum neuen Titel, Absatz „In this film“, drei Kapitelnamen; 11 Tags: world in 2050, AI in 2050, power in 2050, the good 2050, future of AI, AI future, AI regulation, AI inequality, AI and jobs, AI for all, the good takeoff
 - Playlist: „The Good 2050: If We Get AI Right“ (PLS4hCFUKC7Sw), Position 8 (gleiche Stelle wie V1, per `tools/upload89.py swap`)
@@ -54,3 +54,10 @@
 - Endscreen 11:02:00 bis 11:16:28: links „Your Life in 2050 If We Get AI Right“ (ALS2aYCl5uQ), rechts Playlist „The Good 2050: If We Get AI Right“, Abo-Element (bis 24.12. links #96, rechts „Zuletzt hochgeladen“)
 - Untertitel Englisch veröffentlicht, keine Urheberrechtsansprüche, „Veränderte oder synthetische Inhalte“: Ja
 - Test & Compare nur Thumbnail: A Hände, B Tor, C Turm; startet erst, wenn das Video öffentlich ist. Je Video läuft nur ein Test, und wer Titel oder Thumbnail währenddessen ändert, beendet ihn (YouTube-Hilfe 13861714). Alter gegen neuen Titel deshalb erst danach.
+
+## Release-Kontrolle 24.12.2026, 17:10 bis 17:20 Wien
+- Öffentlich (API und Studio), Titel, Beschreibung, 11 Tags und englische Untertitel richtig, Thumbnail A Hände V3, Playlist Position 8
+- **Thumbnail-Test A/B/C läuft** („Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 7.1.2027). Bis dahin Titel und Thumbnail nicht von Hand oder per API ändern, sonst endet er
+- Werbung „Aktiviert“, drei Mid-Rolls ohne Warnung, automatische Platzierung aus, keine Urheberrechtsansprüche
+- Kurs-Kommentar angepinnt (`tools/check_pins.py`: 65 von 65), `tools/check_descriptions.py`: OK
+- Offen: Klickrate nach 24 Stunden (25.12.), danach Titel-Test alt gegen neu nach Testende; voller Master auf Drive „1 Film“ und „Jakob - 6A“
