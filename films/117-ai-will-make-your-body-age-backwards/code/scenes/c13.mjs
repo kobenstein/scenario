@@ -64,7 +64,8 @@ export default async function c13(Tm, R) {
   };
   const armAt = (k) => (k < .35 ? [lerp(ARM0[0], 1.05, k / .35), lerp(ARM0[1], 2.0, k / .35)] : [lerp(1.05, 2.72, (k - .35) / .65), lerp(2.0, 3.02, (k - .35) / .65)]);
   const lidK = (t) => 1 - sineIO(span(t, tLift + 1.0, tLift + 1.6));   // 1 open · 0 closed
-  const camE = camPath([[t21 - 1.2, 13, UA[0], UA[1], 960, 540, 0], [tMus + .25, 11.5, UA[0], UA[1], 960, 540, 0], [t22 + 1.6, 1.0, 1240, 560, 1180, 540, 0],
+  // critic c12–c16: the muscle zoom-out starts earlier and lasts ~3.4 s instead of 2.6 s (it read as a jump)
+  const camE = camPath([[t21 - 1.2, 13, UA[0], UA[1], 960, 540, 0], [tMus + .25, 9, UA[0], UA[1], 960, 540, 0], [Math.min(t22 + 2.4, tRem - 1.2), 1.0, 1240, 560, 1180, 540, 0],
     [tRem - .3, 1.0, 1240, 560, 1180, 540, 0], [tRem + .6, 1.12, 1180, 520, 1180, 540, 0], [tLift - .2, 1.12, 1180, 520, 1180, 540, 0], [tWait - .1, 1.02, 1300, 560, 1180, 540, 0], [t24 + 1, 1.04, 1330, 560, 1180, 540, 0]]);
   const winRect = (c) => { const [x0, y0] = camPt(c, WX - 55, WIN[1] - 75), [x1, y1] = camPt(c, WX + 55, WIN[1] + 75); return [x0, y0, x1 - x0, y1 - y0]; };
   const E = { id: '5.21', pre: 0,
@@ -118,10 +119,12 @@ export default async function c13(Tm, R) {
         ctx.restore(); }
       // a soft scrim under the words while the bundles fill the frame
       if (fib > .3) { ctx.fillStyle = K.lin(ctx, 0, 0, 900, 0, [[0, rgba('#120818', .55 * fib)], [1, rgba('#120818', 0)]]); ctx.fillRect(0, 0, 900, H); }
-      K.say(ctx, t, { a: t21 - .1, b: tLoss - .15, big: [['And then ', null], ['muscle', GOLDT]], size: 92, y: 450 });
-      K.say(ctx, t, { a: tLoss - .2, ca: tCase, b: t23 - .05, big: 'The quiet loss', caps: "UNTIL THE SUITCASE WON'T GO UP", size: 80, y: 300 });
-      K.say(ctx, t, { a: tRem - .3, a2: tReb - .2, b: tLift + .1, big: 'Muscle that', big2: [['remembers', GOLDT]], caps: 'HOW TO REBUILD', size: 80, y: 300 });
-      K.say(ctx, t, { a: tLift + .2, ca: tWait, b: s.b + .25, big: 'Without', big2: 'thinking', caps: 'NOBODY BEHIND YOU KNOWS', size: 84, y: 300 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: t21 - .1, b: tLoss - .15, big: [['And then ', null], ['muscle', GOLDT]], size: 92, y: 450 },
+        { a: tLoss - .2, ca: tCase, b: t23 - .05, big: 'The quiet loss', caps: "UNTIL THE SUITCASE WON'T GO UP", size: 80, y: 300 },
+        { a: tRem - .3, a2: tReb - .2, b: tLift + .1, big: 'Muscle that', big2: [['remembers', GOLDT]], caps: 'HOW TO REBUILD', size: 80, y: 300 },
+        { a: tLift + .2, ca: tWait, b: s.b + .25, big: 'Without', big2: 'thinking', caps: 'NOBODY BEHIND YOU KNOWS', size: 84, y: 300 },
+      ]);
     } };
 
   // ================================================================ F · THE LIST ON THE FOGGED MIRROR (5.24–5.26)
@@ -129,7 +132,8 @@ export default async function c13(Tm, R) {
   const tList = G('list', t24, t24 + .7), tLook = G('looking thirty', t25, t25 + .9), tAns = G('answers', t26, t26 + 1.1), tAsk = G('ask something', t26, t26 + 1.8);
   const LINES = [['EYES', 'eye'], ['SKIN', 'skin'], ['THYMUS', 'thymus'], ['MUSCLE', 'muscle']], LX = MX - 150, LY0 = MY - 175, LDY = 74;
   const lineT = (i) => tList - .9 + i * .42;
-  const camF = (t) => { const k = sineIO(span(t, t24 - .4, t24 + 1.1)); return { z: lerp(1.62, 1.0, k), cx: lerp(MX, 960, k), cy: lerp(MY, 540, k), sx: 960, sy: 540 }; };
+  // critic: the camera stays close on the mirror while the list is written (z 1.28, not 1.0): the finger-writing reads on a TV
+  const camF = (t) => { const k = sineIO(span(t, t24 - .4, t24 + 1.4)); return { z: lerp(1.62, 1.28, k), cx: lerp(MX, MX - 40, k), cy: lerp(MY, MY + 60, k), sx: lerp(960, 1180, k), sy: lerp(540, 480, k) }; };
   const ICX = MX + 160, icY = (i) => LY0 + i * LDY - 14;
   // the finger writes: a line of caps revealed left → right
   const fingerLine = (ctx, txt, x, y, u, size, col) => { if (u <= 0) return; const w = K.capsW ? K.capsW(txt, size, .12) : txt.length * size * .8; ctx.save(); ctx.beginPath(); ctx.rect(x - 10, y - size * 1.2, (w + 30) * sineIO(u), size * 1.6); ctx.clip(); caps(ctx, txt, x, y, 1, { size, col, spacing: .12 }); ctx.restore(); };
@@ -157,9 +161,11 @@ export default async function c13(Tm, R) {
       ctx.save(); ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.cx, -c.cy);
       K.bathroom(ctx, t, { dawn: .92, lamp: .85, you: 1, reflect: .6 * (1 - fog), fog, write: fogWrite(t), notes: { cut: { u: 1, heal: 1, lit: .4 }, cold: { u: 1, heal: 1, lit: .4 }, case: { u: 1, heal: 1, lit: .4 } } });
       ctx.restore();
-      K.say(ctx, t, { a: tList - .4, b: t25 + .05, big: 'What the list', big2: 'leaves out', size: 84, y: 330 });
-      K.say(ctx, t, { a: tLook - .5, b: t26 + .05, big: [['Not ', null], ['looking 30', GOLDT]], size: 84, y: 360 });
-      K.say(ctx, t, { a: tAns - .5, ca: tAsk, b: s.b + .3, big: 'A body', big2: [['that ', null], ['answers', GOLDT]], caps: 'WHEN YOU ASK SOMETHING OF IT', size: 84, y: 330 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tList - .4, b: t25 + .05, big: 'What the list', big2: 'leaves out', size: 84, y: 330 },
+        { a: tLook - .5, b: t26 + .05, big: [['Not ', null], ['looking 30', GOLDT]], size: 84, y: 360 },
+        { a: tAns - .5, ca: tAsk, b: s.b + .3, big: 'A body', big2: [['that ', null], ['answers', GOLDT]], caps: 'WHEN YOU ASK SOMETHING OF IT', size: 84, y: 330 },
+      ]);
     } };
 
   // ================================================================ G · SEVENTY, ON THE STAIRS (5.27)
@@ -196,8 +202,10 @@ export default async function c13(Tm, R) {
       });
       K.ageStamp(ctx, t, 130, 760, { u: span(t, tSev - .3, tSev + .3), from: 70, to: 70, size: 150, label: 'AGE' });
       caps(ctx, 'STILL LOOKING AFTER SOMEONE', 134, 820, span(t, tStill, tStill + .5) * (1 - span(t, s.b - .4, s.b)), { size: 22, col: GOLD.lit, spacing: .2 });
-      K.say(ctx, t, { a: tSev - .2, ca: tAfter, b: tStill - .1, big: 'At seventy', caps: 'LOOKED AFTER …', size: 88, y: 330 });
-      K.say(ctx, t, { a: tStill - .1, b: s.b + .2, big: 'Or still', big2: [['looking after', GOLDT]], caps: 'SOMEONE YOU LOVE', size: 84, y: 330 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tSev - .2, ca: tAfter, b: tStill - .1, big: 'At seventy', caps: 'LOOKED AFTER …', size: 88, y: 330 },
+        { a: tStill - .1, b: s.b + .2, big: 'Or still', big2: [['looking after', GOLDT]], caps: 'SOMEONE YOU LOVE', size: 84, y: 330 },
+      ]);
     } };
 
   // ================================================================ H · WHICH | WHEN · NOT TODAY · ZHAVORONKOV → C6 voice plate (5.28–5.31 + C6)
@@ -216,23 +224,28 @@ export default async function c13(Tm, R) {
     draw(ctx, t, s) {
       const plate = span(t, C.start - .6, C.start + .2), endK = span(t, C.end - .15, C.end + .6);
       K.night(ctx, t, { dawn: lerp(.9, .55, sineIO(span(t, t31, C.start))), glow: [960, lerp(470, VL.y, plate), 1000, .32], stars: Math.round(18 + 12 * plate), seed: 531 });
-      K.dust(ctx, 531, 90, 960, 520, 900, 380, t, .7 * (1 - endK));
+      K.dust(ctx, 531, 90, 960, 520, 900, 380, t, .7 * (1 - .55 * endK));   // critic: a little dust stays alive on the flat line (no frozen frames before the cut)
       // the camera drifts slowly back from the iris until the voice plate opens (1.05 → 1: no frozen frames on the quiet question)
       const zH = 1 + .14 * (1 - sineIO(span(t, s.a - .3, s.a + 3.6))) + .03 * (1 - span(t, s.a, C.start - .6)); ctx.save(); K.zoomAt(ctx, zH, 1340, 430); ctx.translate(0, 10 * Math.sin(t * .9));
       // WHICH | WHEN: the question in two halves
       const qa = span(t, tWhich - .4, tWhich + .2) * (1 - span(t, tMan - .4, tMan + .3)), split = sineIO(span(t, tMan - .4, tMan + .5));
       if (qa > 0) { ctx.save(); ctx.globalAlpha *= qa;
-        const lx = 1120 - 260 * split, rx = 1560 + 260 * split, wl = span(t, tWhen - .3, tWhen + .3);
-        ctx.fillStyle = rgba(P.cream, .35); ctx.fillRect(1338, 250 + (1 - expoOut(span(t, tHalf - .3, tHalf + .4))) * 180, 3, 400 * expoOut(span(t, tHalf - .3, tHalf + .4)));
-        K.big(ctx, 'WHICH', lx, 390, 110, span(t, tWhich - .3, tWhich + .3), { align: 'center', glow: false, col: mixHex(P.cream, '#9aa3cf', wl * .6) });
-        K.big(ctx, 'WHEN', rx, 390, 110, span(t, tHalf - .1, tHalf + .4), { align: 'center', glow: false, col: wl > .02 ? GOLDT : P.cream });
-        if (wl > 0) halo(ctx, rx, 350, 260, .35 * wl, GOLD.base, GOLD.core);
-        // the four icons under WHICH (the list of the mirror)
-        ['eye', 'skin', 'thymus', 'muscle'].forEach((ic, i) => K.organIcon(ctx, ic, lx - 195 + i * 130, 505, 70, { a: span(t, tWhich + i * .12, tWhich + .4 + i * .12) * (1 - wl * .45), col: P.cream }));
+        const lx = 1080 - 260 * split, rx = 1600 + 260 * split, wl = span(t, tWhen - .3, tWhen + .3);
+        ctx.fillStyle = rgba(P.cream, .35); ctx.fillRect(1338, 220 + (1 - expoOut(span(t, tHalf - .3, tHalf + .4))) * 220, 4, 500 * expoOut(span(t, tHalf - .3, tHalf + .4)));
+        K.big(ctx, 'WHICH', lx, 380, 132, span(t, tWhich - .3, tWhich + .3), { align: 'center', glow: false, col: mixHex(P.cream, '#9aa3cf', wl * .6) });
+        K.big(ctx, 'WHEN', rx, 380, 132, span(t, tHalf - .1, tHalf + .4), { align: 'center', glow: false, col: wl > .02 ? GOLDT : P.cream });
+        if (wl > 0) halo(ctx, rx, 340, 300, .35 * wl, GOLD.base, GOLD.core);
+        // the four icons under WHICH (the list of the mirror), large, two by two; each with its word
+        ['eye', 'skin', 'thymus', 'muscle'].forEach((ic, i) => { const ia = span(t, tWhich + i * .12, tWhich + .4 + i * .12) * (1 - wl * .45), ix = lx - 95 + (i % 2) * 190, iy = 500 + Math.floor(i / 2) * 150;
+          K.organIcon(ctx, ic, ix, iy, 92, { a: ia, col: P.cream }); caps(ctx, ['EYES', 'SKIN', 'THYMUS', 'MUSCLE'][i], ix, iy + 70, ia * .8, { size: 20, col: '#c4cff6', align: 'center', spacing: .2 }); });
+        // under WHEN (5.29): a dashed time line runs out to a gold "?" (the half nobody has answered yet)
+        const wt = span(t, tWhen - .2, tWhen + .8); if (wt > 0) { ctx.save(); ctx.globalAlpha *= wt; ctx.setLineDash([14, 12]); ctx.lineDashOffset = -t * 20; ctx.strokeStyle = rgba(GOLD.lit, .8); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(rx - 200, 560); ctx.lineTo(rx - 200 + 380 * expoOut(wt), 560); ctx.stroke(); ctx.restore();
+          for (let k = 0; k < 5; k++) { const kk = span(wt, k * .15, k * .15 + .3); ctx.fillStyle = rgba(P.cream, .7 * kk); ctx.fillRect(rx - 200 + k * 80 - 2, 546, 4, 28); }
+          K.T(ctx, '?', rx + 222, 590, { size: 110, serif: true, col: GOLDT, a: span(wt, .6, 1) * (1 - span(t, tToday - .6, tToday - .1)), align: 'center' }); }
         // 5.30 the sheet TODAY falls in under WHEN and is struck: NOT TODAY
-        const cu = span(t, tToday - .55, tToday - .05); if (cu > 0) { K.calSheet(ctx, rx, 560, 190, { u: cu, word: 'TODAY', head: 'DATE', rot: -.04 });
-          K.strike(ctx, rx - 80, 590, 160, span(t, tToday + .05, tToday + .4), { col: GOLD.shade, lw: 8, tilt: -.1 });
-          caps(ctx, 'NOT TODAY', rx, 710, span(t, tToday + .2, tToday + .6), { size: 24, col: GOLD.lit, align: 'center', spacing: .24 }); }
+        const cu = span(t, tToday - .55, tToday - .05); if (cu > 0) { K.calSheet(ctx, rx, 580, 230, { u: cu, word: 'TODAY', head: 'DATE', rot: -.04 });
+          K.strike(ctx, rx - 96, 616, 192, span(t, tToday + .05, tToday + .4), { col: GOLD.shade, lw: 10, tilt: -.1 });
+          caps(ctx, 'NOT TODAY', rx, 760, span(t, tToday + .2, tToday + .6), { size: 34, col: GOLD.lit, align: 'center', spacing: .24 }); }
         ctx.restore(); }
       // 5.31 his machines: three cyan discs (they designed rentosertib), gone as the plate opens
       const dm = span(t, tMach - .3, tMach + .5) * (1 - span(t, C.start - .9, C.start - .1));
@@ -241,7 +254,7 @@ export default async function c13(Tm, R) {
       if (mol > 0) { ctx.save(); ctx.globalAlpha *= mol; ctx.strokeStyle = CY.lit; ctx.lineWidth = 4; const hx = 1480, hy = 520, R0 = 46; ctx.beginPath(); for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI * 2 + Math.PI / 6; ctx.lineTo(hx + Math.cos(a) * R0, hy + Math.sin(a) * R0); } ctx.stroke();
         ctx.beginPath(); ctx.moveTo(hx + R0 * .87, hy - R0 * .5); ctx.lineTo(hx + R0 * 1.9, hy - R0); ctx.lineTo(hx + R0 * 2.8, hy - R0 * .5); ctx.moveTo(hx - R0 * .87, hy + R0 * .5); ctx.lineTo(hx - R0 * 1.8, hy + R0); ctx.stroke();
         for (const [dx, dy] of [[1.9, -1], [2.8, -.5], [-1.8, 1]]) { ctx.fillStyle = CY.base; ctx.beginPath(); ctx.arc(hx + dx * R0, hy + dy * R0, 9, 0, 7); ctx.fill(); }
-        caps(ctx, 'RENTOSERTIB · DESIGNED BY AI', hx, hy + 110, 1, { size: 18, col: CY.lit, align: 'center', spacing: .2 }); ctx.restore();
+        caps(ctx, 'RENTOSERTIB · DESIGNED BY AI', hx, hy + 112, 1, { size: 26, col: CY.lit, align: 'center', spacing: .2 }); ctx.restore();
         [[1240, 330], [1480, 280], [1700, 350]].forEach(([x, y]) => { ctx.save(); ctx.globalAlpha *= mol * .5; ctx.setLineDash([5, 7]); ctx.strokeStyle = CY.lit; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 60); ctx.lineTo(1480, 470); ctx.stroke(); ctx.restore(); }); }
       ctx.restore();
       // the name card: big on 5.31, slides into the lower third of the voice plate, gone before the line flattens
@@ -265,9 +278,11 @@ export default async function c13(Tm, R) {
         caps(ctx, 'ORIGINAL AUDIO', VL.x1, VL.y + 50, 1 - endK, { size: 16, col: rgba(AMBER.lit, .8), align: 'right', spacing: .24 });
         ctx.restore();
       }
-      K.say(ctx, t, { a: tHalf - .5, b: t29 + .05, big: 'Only half', big2: 'of the question', size: 80, y: 300, x: 110 });
-      K.say(ctx, t, { a: tWhen - .3, b: t30 + .1, big: [['The other half: ', null]], big2: [['when', GOLDT]], size: 76, y: 300 });
-      K.say(ctx, t, { a: tToday - .3, b: tMan - .3, big: [['Not ', null], ['today', GOLDT]], size: 92, y: 330 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tHalf - .5, b: t29 + .05, big: 'Only half', big2: 'of the question', size: 80, y: 300, x: 110 },
+        { a: tWhen - .3, b: t30 + .1, big: [['The other half: ', null]], big2: [['when', GOLDT]], size: 76, y: 300 },
+        { a: tToday - .3, b: tMan - .3, big: [['Not ', null], ['today', GOLDT]], size: 92, y: 330 },
+      ]);
     } };
 
   return [E, F, G_, H_];

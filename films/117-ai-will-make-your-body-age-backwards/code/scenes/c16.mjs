@@ -18,7 +18,8 @@
 //      S.27 the traces pulse into the button, the light falls on you; S.28 pull back, people walk into the light: EVERYONE, NOT ONLY THE
 //      FIRST IN LINE; S.30 SUBSCRIBE; S.31–S.33 the course line small at the bottom: SOON · WAITLIST IN THE PINNED COMMENT; END: 15 s calm
 //      (the button breathes, slow dust) with the LEFT SKY EMPTY for the two end-screen elements (x 110–860, y 180–760).
-//      S.29 "you turn half towards us": the plate's figure is painted from behind and cannot turn – open point (a plate variant is needed).
+//      S.29 "you turn half towards us": the plate's figure is painted from behind and cannot turn. Solved without a new plate (critic
+//      c12–c16): the camera eases in on you and the button's light turns towards us – a warm spill runs from your hand down to the viewer.
 // IN : iris (flare) out of the PROOF bar of c15 S.06   OUT: film end
 // Wow: S.21 (AGE 60 → 30 in the mirror). Leitbild anchor S.25–S.27. R: S.18–S.20 (the notes peel), S.21, S.24 (the ribbon turns back).
 import * as K from '../lib/f117_kit.mjs';
@@ -50,9 +51,11 @@ function mirrorYou(ctx, rect, ak, t) {
   const [x, y, w, h] = rect, lamp = .7;
   ctx.fillStyle = K.rad(ctx, MX, MY - MRY * .9, MRY * 1.1, [[0, rgba(AMBER.lit, .22 * lamp)], [1, rgba(AMBER.base, 0)]]); ctx.fillRect(x, y, w, h);
   if (ak > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, MX - 10, MY - 30, MRY * 1.1, [[0, rgba(GOLD.core, .5 * ak)], [.45, rgba(GOLD.lit, .22 * ak)], [1, rgba(GOLD.base, 0)]]); ctx.fillRect(x, y, w, h); ctx.restore(); }
-  ctx.save(); ctx.globalAlpha *= .6 + .35 * ak; const [yx] = BATH.you, s = lerp(.96, 1.06, ak);
-  K.du(ctx, lerp(yx, MX, .62), MY + 520 - 20 * ak, 400 * s, { view: 'front', hood: false, look: .1, light: -1, back: .35, lean: .09 * (1 - ak), rim: mixHex(ASH.lit, GOLD.lit, ak) }); ctx.restore();
-  ctx.fillStyle = rgba(BATH.glass ?? '#0d1846', .22 * (1 - ak)); ctx.fillRect(x, y, w, h);
+  // critic c12–c16: a soft cool backlight in the glass so the reflection reads as a person (head and shoulders), not only as light
+  const rx0 = lerp(BATH.you[0], MX, .62); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.rad(ctx, rx0, MY - 40, MRY * .95, [[0, rgba('#9fb2ee', .22 * (1 - ak))], [1, rgba('#9fb2ee', 0)]]); ctx.fillRect(x, y, w, h); ctx.restore();
+  ctx.fillStyle = rgba(BATH.glass ?? '#0d1846', .18 * (1 - ak)); ctx.fillRect(x, y, w, h);
+  ctx.save(); ctx.globalAlpha *= .88 + .12 * ak; const s = lerp(.98, 1.06, ak);
+  K.du(ctx, rx0, MY + 560 - 20 * ak, 500 * s, { view: 'front', hood: false, look: .1, light: -1, back: lerp(.3, .12, ak), lean: .09 * (1 - ak), rim: mixHex('#cdd7ff', GOLD.lit, ak) }); ctx.restore();
   // the moment it lands: one soft gold ring runs out from the glass centre
   const ring = span(ak, .55, 1); if (ring > 0 && ring < 1) { ctx.strokeStyle = rgba(GOLD.lit, .6 * (1 - ring)); ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(MX, MY, MRX * ring * 1.1, MRY * ring * 1.1, 0, 0, 7); ctx.stroke(); }
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = K.lin(ctx, MX - MRX, MY - MRY, MX + MRX * .2, MY + MRY * .3, [[0, rgba('#cfe0ff', .10)], [.45, rgba('#cfe0ff', 0)]]); ctx.fillRect(x, y, w, h); ctx.restore();
@@ -73,37 +76,44 @@ export default async function c16(Tm, R) {
     out: { k: 'portal', lead: .5, dur: 1.25, ease: sineIO, fadeTo: .3, radius: 6, win: CARD },
     draw(ctx, t, s) {
       K.night(ctx, t, { dawn: .95, glow: [1500, 760, 1200, .5], col: DAWN.low, stars: 0, horizon: 820, seed: 707 });
-      halo(ctx, 1600, 820, 420, .5, DAWN.low, DAWN.sun);
+      // critic c12–c16: one continuous camera instead of two dissolves. S.07–S.08 it looks up (your hands against the sky); for S.09 it
+      //   TILTS DOWN (the hands rise out of frame, the town and the ground rise in); for S.11 it PANS right (you leave left, the card comes in)
+      const tilt = sineIO(span(t, tLift - .9, tLift + .1)), pan = sineIO(span(t, tOwn - .8, tOwn + .15)), gy = 760 * (1 - tilt);
+      halo(ctx, 1600, 820 + gy, 420, .5, DAWN.low, DAWN.sun);
+      if (gy < H) { ctx.save(); ctx.translate(0, gy); const rr = prng(708), ox = -900 * pan;
+        for (let i = 0; i < 26; i++) { const x = -300 + i * 150 + rr() * 40 + ox, w = 156 + rr() * 70,   /* no gaps: the sun must not shine through as stripes */ h = 70 + rr() * 130; if (x > W + 50 || x + w < -50) { rr(); rr(); continue; }
+          ctx.fillStyle = mixHex('#2a2f78', '#353a86', rr()); ctx.fillRect(x, 900 - h, w, h); ctx.fillStyle = rgba(DAWN.sun, .2); ctx.fillRect(x, 900 - h, w, 2);
+          for (let k = 0; k < 3; k++) if (rr() < .45) { ctx.fillStyle = rgba(AMBER.lit, .5); ctx.fillRect(x + 16 + k * 32, 900 - h + 22, 14, 18); } }
+        ctx.fillStyle = K.lin(ctx, 0, 900, 0, 1080, [[0, '#2f3478'], [1, '#1c205e']]); ctx.fillRect(-100, 900, W + 200, 400); ctx.fillStyle = rgba(DAWN.sun, .3); ctx.fillRect(-100, 900, W + 200, 2); ctx.restore(); }
       // your hands (the hand of the cut, healed: now both), they lower as the box comes
-      const ha = span(t, t07 - .2, t07 + .6) * (1 - span(t, tLift - .6, tLift)); if (ha > 0) { ctx.save(); ctx.globalAlpha *= ha;
+      const ha = span(t, t07 - .2, t07 + .6); if (ha > 0 && tilt < 1) { ctx.save(); ctx.globalAlpha *= ha; ctx.translate(0, -1250 * tilt);
         [[1150, -.12], [1450, .12]].forEach(([x, rot], i) => { const y = 600 + 8 * Math.sin(t * .9 + i) + (1 - expoOut(ha)) * 80; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(i ? -1 : 1, 1);
           ctx.fillStyle = K.lin(ctx, 0, 180, 0, 520, [[0, K.COAT ? K.COAT.base : '#e8b23a'], [1, '#b07a18']]); ctx.beginPath(); ctx.roundRect(-110, 160, 220, 420, 40); ctx.fill();
           ctx.fillStyle = K.lin(ctx, -150, -200, 150, 200, [[0, AMBER.lit], [1, AMBER.shade]]); ctx.strokeStyle = AMBER.lit; ctx.lineWidth = 6; K.handIcon(ctx, 400); ctx.fill(); ctx.stroke(); ctx.restore(); });
         miniButton(ctx, t, 1300, 400, .16 * expoOut(span(t, tRew - .3, tRew + .5)), span(t, tRew - .3, tRew + .3));
         ctx.restore(); }
       // S.09 you lift a heavy box: PAST 40 · S.10 the two bars
-      const bx = span(t, tLift - .6, tLift) * (1 - span(t, tOwn - .6, tOwn - .1)); if (bx > 0) { ctx.save(); ctx.globalAlpha *= bx;
-        const lk = sineIO(span(t, tLift, tLift + 1.6)), arm = [lerp(.35, 1.05, lk), lerp(.25, 1.9, lk)], X = 1180, Y = 900, Hh = 440;
+      if (tilt > 0 && pan < 1) { ctx.save(); ctx.translate(-1500 * pan, gy);
+        const lk = sineIO(span(t, tLift, tLift + 1.6)), arm = [lerp(.35, 1.05, lk), lerp(.25, 1.9, lk)], X = 1120, Y = 900, Hh = 580;
         const hands = (() => { ctx.save(); ctx.globalAlpha *= 0; const h = K.du(ctx, X, Y, Hh, { view: 'side', dir: 1, hood: false, armR: arm, armL: [arm[0] - .06, arm[1] - .04], lean: .25 * (1 - lk) }); ctx.restore(); return h; })();
         const hx = (hands.R[0] + hands.L[0]) / 2 + 40, hy = (hands.R[1] + hands.L[1]) / 2 + 40;
-        ctx.fillStyle = K.lin(ctx, hx - 90, hy - 70, hx + 90, hy + 70, [[0, '#c9a26a'], [1, '#8f6c3e']]); ctx.fillRect(hx - 90, hy - 50, 180, 130); ctx.fillStyle = rgba('#5a4428', .5); ctx.fillRect(hx - 90, hy - 50, 180, 8);
-        caps(ctx, 'PAST 40', hx, hy + 30, span(t, tForty - .2, tForty + .3), { size: 26, col: '#3a2a16', align: 'center', spacing: .2 });
+        ctx.fillStyle = K.lin(ctx, hx - 115, hy - 80, hx + 115, hy + 90, [[0, '#c9a26a'], [1, '#8f6c3e']]); ctx.fillRect(hx - 115, hy - 60, 230, 165); ctx.fillStyle = rgba('#5a4428', .5); ctx.fillRect(hx - 115, hy - 60, 230, 10);
+        caps(ctx, 'PAST 40', hx, hy + 40, span(t, tForty - .2, tForty + .3), { size: 34, col: '#3a2a16', align: 'center', spacing: .2 });
         K.du(ctx, X, Y, Hh, { view: 'side', dir: 1, hood: false, armR: arm, armL: [arm[0] - .06, arm[1] - .04], lean: .25 * (1 - lk), light: 1, back: .5, rim: mixHex(GOLD.lit, DAWN.sun, .5) });
-        ctx.fillStyle = rgba('#2b2f6e', .9); ctx.fillRect(-100, Y, W + 200, 300);
-        const br = span(t, tKeep - .4, tKeep + .2); if (br > 0) { const x0 = 1420, y0 = 330, w = 360 * expoOut(br);
-          ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.roundRect(x0, y0, w, 30, 6); ctx.fill(); caps(ctx, 'MUSCLE YOU KEEP', x0, y0 - 16, br, { size: 18, col: GOLD.lit, spacing: .2 });
-          const b2 = span(t, tNoDrug - .4, tNoDrug + .2); caps(ctx, '=', x0 + 180, y0 + 82, b2, { size: 34, col: P.cream, align: 'center' });
-          ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = rgba(CY.lit, b2); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x0, y0 + 110, 360 * expoOut(b2), 30, 6); ctx.stroke(); ctx.restore();
-          caps(ctx, 'MUSCLE NO DRUG HAS TO REBUILD', x0, y0 + 176, b2, { size: 18, col: CY.lit, spacing: .2 }); }
+        const br = span(t, tKeep - .4, tKeep + .2); if (br > 0) { const x0 = 1420, y0 = 250, w = 440 * expoOut(br);
+          ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.roundRect(x0, y0, w, 42, 8); ctx.fill(); caps(ctx, 'MUSCLE YOU KEEP', x0, y0 - 20, br, { size: 28, col: GOLD.lit, spacing: .18 });
+          const b2 = span(t, tNoDrug - .4, tNoDrug + .2); caps(ctx, '=', x0 + 220, y0 + 104, b2, { size: 48, col: P.cream, align: 'center' });
+          ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = rgba(CY.lit, b2); ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x0, y0 + 140, 440 * expoOut(b2), 42, 8); ctx.stroke(); ctx.restore();
+          caps(ctx, 'NO DRUG HAS TO REBUILD', x0, y0 + 230, b2, { size: 28, col: CY.lit, spacing: .18 }); }
         ctx.restore(); }
       // S.11 A READING OF YOUR OWN? · S.12 the kit struck, the cuff and the suitcase stay, their numbers on a card · S.13 CRUDE · HONEST
-      const rd = span(t, tOwn - .5, tOwn + .1); if (rd > 0) { ctx.save(); ctx.globalAlpha *= rd;
+      if (pan > 0) { ctx.save(); ctx.translate(1500 * (1 - pan), 0);
         const kit = span(t, tSkip - .9, tSkip - .3) * (1 - span(t, tBP - .2, tBP + .3)); if (kit > 0) { K.mailKit(ctx, 1000, 560, 320, { u: kit, rot: -.05, num: 41 }); K.strike(ctx, 820, 430, 360, span(t, tSkip, tSkip + .4), { col: GOLD.lit, lw: 7, tilt: -.25 }); }
         cuff(ctx, 960, 400, 300, span(t, tBP - .4, tBP + .2));
         const su = span(t, tCarry - .5, tCarry + .1); if (su > 0) { K.suitcase(ctx, 1680, 400, 190, { a: su, fill: ['#e2cfa6', '#9a7f58'] }); ctx.save(); ctx.globalAlpha *= su; ctx.setLineDash([8, 8]); ctx.strokeStyle = rgba(GOLD.lit, .8); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(1180, 480); ctx.lineTo(1180 + 380 * expoOut(su), 480); ctx.stroke(); ctx.restore(); caps(ctx, 'HOW FAR YOU CAN CARRY IT', 1370, 515, su, { size: 16, col: GOLD.lit, align: 'center', spacing: .2 }); }
         // the card with the plain numbers (the portal leads into it)
         // the card: it comes EMPTY with the question (S.11) and fills with the plain numbers as they are named (S.12)
-        const cu = span(t, tOwn - .3, tOwn + .5); if (cu > 0) { const [x, y, w, h] = CARD; ctx.save(); ctx.globalAlpha *= clamp(cu * 2); ctx.translate(0, (1 - expoOut(cu)) * 30);
+        const cu = span(t, tOwn - .9, tOwn - .3); if (cu > 0) { const [x, y, w, h] = CARD; ctx.save(); ctx.globalAlpha *= clamp(cu * 2); ctx.translate(0, (1 - expoOut(cu)) * 30);
           ctx.fillStyle = rgba('#03061a', .5); ctx.fillRect(x + 10, y + 14, w, h); ctx.fillStyle = K.lin(ctx, x, y, x + w, y + h, [[0, K.PAPER.lit], [1, K.PAPER.body]]); ctx.fillRect(x, y, w, h);
           ctx.fillStyle = rgba(K.PAPER.ink2, .25); for (let yy = y + 90; yy < y + h - 20; yy += 60) ctx.fillRect(x + 28, yy, w - 56, 2);
           const q = 1 - span(t, tBP - .3, tBP + .1); if (q > 0) K.T(ctx, '?', x + w / 2, y + h / 2 + 34, { size: 110, serif: true, col: rgba(GOLD.shade, .9 * q), align: 'center' });
@@ -111,13 +121,15 @@ export default async function c16(Tm, R) {
           wr('Blood pressure  128 / 82', y + 80, tBP + .1); wr('Suitcase  carried 400 m', y + 140, tCarry + .5);
           caps(ctx, 'CRUDE', x + 30, y + 200, span(t, tCrude - .1, tCrude + .3), { size: 20, col: K.PAPER.ink2, spacing: .24 }); caps(ctx, '· HONEST', x + 130, y + 200, span(t, tHon - .1, tHon + .3), { size: 20, col: GOLD.shade, spacing: .24 }); ctx.restore(); }
         ctx.restore(); }
-      K.say(ctx, t, { a: tHands - .9, b: t08 + .05, big: 'Already', big2: [['in your ', null], ['hands', GOLDT]], size: 84, y: 300 });
-      K.say(ctx, t, { a: tRew - .2, ca: tWork, b: t09 + .05, big: 'A rewind', caps: 'NEEDS SOMETHING TO WORK WITH', size: 84, y: 300 });
-      K.say(ctx, t, { a: tLift - .3, ca: tForty, b: t10 + .05, big: [['Lift something ', null]], big2: [['heavy', GOLDT]], caps: 'ESPECIALLY PAST 40', size: 80, y: 300 });
-      K.say(ctx, t, { a: tKeep - .3, b: t11 + .05, big: 'Muscle you keep', big2: [['no drug ', null], ['rebuilds', GOLDT]], size: 76, y: 300 });
-      K.say(ctx, t, { a: tOwn - .3, b: t12 + .05, big: 'A reading', big2: [['of your ', null], ['own', GOLDT]], size: 84, y: 300 });
-      K.say(ctx, t, { a: tSkip - .2, ca: tBP, b: t13 + .05, big: 'Skip the kit', caps: 'KEEP THE PLAIN ONES', size: 84, y: 300 });
-      K.say(ctx, t, { a: tCrude - .2, a2: tHon - .2, b: s.b + .3, big: 'Crude', big2: [['but ', null], ['honest', GOLDT]], size: 88, y: 300 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tHands - .9, b: t08 + .05, big: 'Already', big2: [['in your ', null], ['hands', GOLDT]], size: 84, y: 300 },
+        { a: tRew - .2, ca: tWork, b: t09 + .05, big: 'A rewind', caps: 'NEEDS SOMETHING TO WORK WITH', size: 84, y: 300 },
+        { a: tLift - .3, ca: tForty, b: t10 + .05, big: [['Lift something ', null]], big2: [['heavy', GOLDT]], caps: 'ESPECIALLY PAST 40', size: 80, y: 300 },
+        { a: tKeep - .3, b: t11 + .05, big: 'Muscle you keep', big2: [['no drug ', null], ['rebuilds', GOLDT]], size: 76, y: 300 },
+        { a: tOwn - .3, b: t12 + .05, big: 'A reading', big2: [['of your ', null], ['own', GOLDT]], size: 84, y: 300 },
+        { a: tSkip - .2, ca: tBP, b: t13 + .05, big: 'Skip the kit', caps: 'KEEP THE PLAIN ONES', size: 84, y: 300 },
+        { a: tCrude - .2, a2: tHon - .2, b: s.b + .3, big: 'Crude', big2: [['but ', null], ['honest', GOLDT]], size: 88, y: 300 },
+      ]);
     } };
 
   // ================================================================ M2 · SIMON'S PAGE (S.14–S.15)
@@ -126,8 +138,9 @@ export default async function c16(Tm, R) {
   const M2 = { id: 'S.14', pre: 0, out: { k: 'fn', lead: .45, dur: 1.25, fn: (ctx, u, dA, dB) => K.pageTurn(ctx, u, dA, dB) },
     draw(ctx, t, s) {
       K.night(ctx, t, { dawn: .7, glow: [1300, 480, 950, .34], col: '#2f3f96', stars: 10, seed: 714 });
-      const [x, y, w, h] = PG, tilt = -.012 + .004 * Math.sin(t * .3);
-      ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(tilt); ctx.translate(-x - w / 2, -y - h / 2);
+      const [x, y, w, h] = PG, tilt = -.012 + .004 * Math.sin(t * .3), land = sineIO(span(t, s.a + .7, s.a + 2.2)), zl = lerp(Math.max(W / w, H / h) * 1.04, 1, land);
+      // critic c12–c16: the portal comes out of the paper card – the camera starts INSIDE the page (paper fills the frame) and eases back to it
+      ctx.save(); ctx.translate(lerp(W / 2, x + w / 2, land), lerp(H / 2, y + h / 2, land)); ctx.scale(zl, zl); ctx.rotate(tilt); ctx.translate(-x - w / 2, -y - h / 2);
       ctx.fillStyle = rgba('#03061a', .5); ctx.fillRect(x + 14, y + 20, w, h);
       ctx.fillStyle = K.lin(ctx, x, y, x + w, y + h, [[0, K.PAPER.lit], [.7, K.PAPER.body], [1, K.PAPER.edge]]); ctx.fillRect(x, y, w, h);
       ctx.fillStyle = rgba(K.PAPER.ink2, .18); for (let yy = y + 120; yy < y + h - 30; yy += 46) ctx.fillRect(x + 70, yy, w - 110, 2);
@@ -136,19 +149,22 @@ export default async function c16(Tm, R) {
       const ink = (txt, xx, yy, size, u, col = K.PAPER.ink, serif = true) => { if (u <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(xx - 10, yy - size, ((serif ? K.measure(txt, size, true) : K.capsW(txt, size, .18)) + 20) * clamp(u), size * 1.4); ctx.clip(); if (serif) K.T(ctx, txt, xx, yy, { size, serif: true, col }); else caps(ctx, txt, xx, yy, 1, { size, col, spacing: .18 }); ctx.restore(); };
       // the plain numbers of M1 are still on the page (the portal came through them), then his heading writes
       ink('Plain, honest numbers', x + 96, y + 100, 56, span(t, s.a - .3, s.a + 1.1));
-      ink('WORKS', x + 110, y + 220, 24, span(t, tWorks - .6, tWorks + .2), K.PAPER.ink, false); ink('ONLY SOUNDS GOOD', x + 420, y + 220, 24, span(t, tSounds - .7, tSounds + .1), K.PAPER.ink2, false);
+      ink('WORKS', x + 110, y + 220, 28, span(t, tWorks - .6, tWorks + .2), K.PAPER.ink, false); ink('ONLY SOUNDS GOOD', x + 410, y + 220, 26, span(t, tSounds - .7, tSounds + .1), K.PAPER.ink2, false);
       ctx.fillStyle = rgba(K.PAPER.ink, .5 * span(t, tSort - .3, tSort + .3)); ctx.fillRect(x + 380, y + 180, 2, 360);
       [['Lifting', tWorks - .1], ['Blood pressure', tWorks + .2], ['Carrying', tWorks + .5]].forEach(([tx, tw], i) => { ink(tx, x + 150, y + 300 + i * 80, 32, span(t, tw, tw + .7)); K.tick(ctx, x + 116, y + 288 + i * 80, 30, span(t, tw + .2, tw + .5), GOLD.shade); });
       [['Mail-in age kits', tSounds + .1], ['Miracle promises', tSounds + .4]].forEach(([tx, tw], i) => { ink(tx, x + 460, y + 300 + i * 80, 32, span(t, tw, tw + .7), K.PAPER.ink2); K.cross(ctx, x + 428, y + 288 + i * 80, 30, span(t, tw + .2, tw + .5), '#8a7f70'); });
       // S.15 BEGIN THERE: a gold ring round the heading
       const bg = span(t, tBegin - .5, tBegin + .5); if (bg > 0) { ctx.strokeStyle = rgba(GOLD.shade, .9); ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x + 340, y + 84, 290, 52, -.02, -1.6, -1.6 + Math.PI * 2 * sineIO(bg)); ctx.stroke(); }
       ctx.restore();
-      const nc = span(t, tSimon - .2, tSimon + .6) * (1 - span(t, t15 - .3, t15 + .2));
-      K.nameCard(ctx, 'Simon', 'LIFE UNLIMITED', 140, 470, nc, { size: 88, sub: 40 });
-      caps(ctx, 'YOUTUBE CHANNEL', 142, 580, span(t, tSimon + .2, tSimon + .8) * nc, { size: 22, col: P.cream, spacing: .24 });
-      caps(ctx, 'SORTS WHAT WORKS FROM WHAT ONLY SOUNDS GOOD', 142, 630, span(t, tSort - .2, tSort + .4) * nc, { size: 18, col: '#a9b2d8', spacing: .22 });
-      K.say(ctx, t, { a: s.a - .1, b: tSimon - .3, big: 'Plain, honest', big2: 'numbers', size: 80, y: 300 });
-      K.say(ctx, t, { a: tBegin - .4, b: s.b + .3, big: 'Begin', big2: [['there', GOLDT]], size: 92, y: 400 });
+      // Simon (S.14): large and held still until BEGIN THERE takes over (critic: the channel name must read calmly on a TV)
+      const nc = span(t, tSimon - .2, tSimon + .6) * (1 - span(t, tBegin - .75, tBegin - .4));
+      K.nameCard(ctx, 'Simon', 'LIFE UNLIMITED', 140, 450, nc, { size: 100, sub: 50 });
+      caps(ctx, 'YOUTUBE CHANNEL', 142, 574, span(t, tSimon + .2, tSimon + .8) * nc, { size: 28, col: P.cream, spacing: .22 });
+      caps(ctx, 'SORTS WHAT WORKS', 142, 628, span(t, tSort - .2, tSort + .4) * nc, { size: 24, col: '#c4cff6', spacing: .2 }); caps(ctx, 'FROM WHAT ONLY SOUNDS GOOD', 142, 664, span(t, tSort, tSort + .6) * nc, { size: 24, col: '#c4cff6', spacing: .2 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: s.a + 1.8, b: tSimon - .3, big: 'Plain, honest', big2: 'numbers', size: 80, y: 300 },   // after the page has landed (cream on paper otherwise)
+        { a: tBegin - .4, b: s.b + .3, big: 'Begin', big2: [['there', GOLDT]], size: 92, y: 400 },
+      ]);
     } };
 
   // ================================================================ M3 · THE MIRROR AT 60 → 30 (S.16–S.21)
@@ -169,9 +185,11 @@ export default async function c16(Tm, R) {
       const la = span(t, tList - .3, tList + .3) * (1 - span(t, tThirty - .6, tThirty - .1)); if (la > 0) [['THE CUT', tCut], ['THE COLD', tCold], ['THE SUITCASE', tCase]].forEach(([w, tw], i) => {
         const y = 470 + i * 50; caps(ctx, w, 130, y, la * span(t, tList - .2 + i * .15, tList + .3 + i * .15), { size: 26, col: P.cream, spacing: .2 }); if (t > tw) { ctx.save(); ctx.globalAlpha *= la; K.strike(ctx, 124, y - 10, K.capsW(w, 26, .2) + 10, span(t, tw, tw + .35), { col: GOLD.lit, lw: 5 }); ctx.restore(); caps(ctx, '‹‹', 130 + K.capsW(w, 26, .2) + 30, y, la * (1 - span(t, tw + 1, tw + 1.5)), { size: 24, col: GOLD.lit }); } });
       K.ageStamp(ctx, t, 130, 850 - 30, { u: span(t, tSixty - .3, tSixty + .3), from: 60, to: 30, k: span(t, tThirty - .4, tLeft + .5), size: 150, label: 'AGE', col: ak > .5 ? GOLD.lit : P.cream });
-      K.say(ctx, t, { a: tSixty - .6, b: t17 + .05, big: 'That morning', big2: [['at ', null], ['sixty', GOLDT]], size: 84, y: 300 });
-      K.say(ctx, t, { a: tList - .3, b: t18 + .05, big: 'A list', big2: 'of losses', size: 84, y: 300 });
-      K.say(ctx, t, { a: tThirty - .5, a2: tLeft - .2, b: s.b + .3, big: 'The person at 30', big2: [['never ', null], ['left', GOLDT]], size: 80, y: 300 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tSixty - .6, b: t17 + .05, big: 'That morning', big2: [['at ', null], ['sixty', GOLDT]], size: 84, y: 300 },
+        { a: tList - .3, b: t18 + .05, big: 'A list', big2: 'of losses', size: 84, y: 300 },
+        { a: tThirty - .5, a2: tLeft - .2, b: s.b + .3, big: 'The person at 30', big2: [['never ', null], ['left', GOLDT]], size: 80, y: 300 },
+      ]);
     } };
 
   // ================================================================ M4 · THE BOOK IN EVERY CELL (S.22–S.24)
@@ -195,34 +213,44 @@ export default async function c16(Tm, R) {
         K.ai(ctx, x, y, 44, t, { a: ma, think: .6 }); if (rb > 0 && rb < 1) caps(ctx, '‹‹', x - 90, y + 8, 1, { size: 30, col: CY.lit }); }
       caps(ctx, 'EVERY PAGE · STILL THERE', RM.bx, RM.by + 200, span(t, tPage - .2, tPage + .4) * (1 - span(t, tNew - 1, tNew - .5)), { size: 20, col: GOLD.lit, align: 'center', spacing: .22 });
       caps(ctx, 'WHERE THE PAGE IS · HOW FAR TO TURN', RM.bx, RM.by + 200, span(t, tTurn - .3, tTurn + .3), { size: 20, col: CY.lit, align: 'center', spacing: .22 });
-      K.say(ctx, t, { a: tPage - .3, b: t23 + .05, big: 'Every page', big2: [['still ', null], ['there', GOLDT]], size: 84, y: 300 });
-      K.say(ctx, t, { a: tNew - .5, b: t24 + .05, big: 'Only a new life', big2: [['from page ', null], ['one', GOLDT]], size: 76, y: 300 });
-      K.say(ctx, t, { a: tMach - .3, ca: tTurn, b: s.b + .3, big: 'A machine', big2: [['finds the ', null], ['page', GOLDT]], caps: 'AND HOW FAR TO TURN IT', size: 80, y: 300 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tPage - .3, b: t23 + .05, big: 'Every page', big2: [['still ', null], ['there', GOLDT]], size: 84, y: 300 },
+        { a: tNew - .5, b: t24 + .05, big: 'Only a new life', big2: [['from page ', null], ['one', GOLDT]], size: 76, y: 300 },
+        { a: tMach - .3, ca: tTurn, b: s.b + .3, big: 'A machine', big2: [['finds the ', null], ['page', GOLDT]], caps: 'AND HOW FAR TO TURN IT', size: 80, y: 300 },
+      ]);
     } };
 
   // ================================================================ M5 · THE LEITBILD · KERNSATZ · CALL · END SCREEN (S.25–END)
   const t26 = r('S.26'), t27 = r('S.27'), t28 = r('S.28'), t29 = r('S.29'), t30 = r('S.30'), t31 = r('S.31'), t32 = r('S.32'), t33 = r('S.33');
   const tNever = G('never forgot', t25, t25 + .5), tYoung = G('be young', t25, t25 + 1.4), tPlace = G('lost its place', t26, t26 + .3), tShow = G('show it', t27, t27 + 2.3), tEvery = G('everyone', t28, t28 + 1.7), tFirst = G('first in line', t28, t28 + 3), tSuper = G('superintelligence', t28, t28 + 4.5), tChan = G('this channel', t28, t28 + 7);
   const tPart = G('part of that', t29, t29 + .5), tSub = G('subscribe', t30, t30), tMade = G('films like this', t31, t31 + .7), tSoon = G('soon', t32, t32 + 1), tPin = G('pinned comment', t33, t33 + 1);
-  const camM5 = (t) => ({ z: 1.12 - .12 * sineIO(span(t, tEvery - .8, tFirst + 1.2)) + .006 * Math.sin(t * .2), fx: 1400, fy: 520 });
+  const turn = (t) => sineIO(span(t, tPart - 1.1, tPart + .7)) * (1 - sineIO(span(t, t31 + .2, t31 + 2.4)));   // S.29: towards us (camera in, light turns), relaxed before the course line
+  const camM5 = (t) => ({ z: 1.12 - .12 * sineIO(span(t, tEvery - .8, tFirst + 1.2)) + .07 * turn(t) + .006 * Math.sin(t * .2), fx: LEIT.you[0] + 45, fy: 640 });
   const M5 = { id: 'S.25', pre: 0, out: { k: 'cut' },
     draw(ctx, t, s) {
       const kern = 1 - span(t, tEvery - .9, tEvery - .3), endK = span(t, END - .6, END + 1.2);
       K.leitbild(ctx, t, { cam: camM5(t), pulses: .25 + .75 * span(t, tShow - .8, tShow + .6) * (1 - .5 * endK), pulseDir: 1, touch: .45 + .4 * span(t, tShow - .4, tShow + .6) * (1 - .4 * endK), breath: 1,
-        people: span(t, tEvery - .6, tFirst + 1.6), flood: .12 * span(t, tShow, tShow + 1) * (1 - endK) });
+        people: span(t, tEvery - .6, tFirst + 1.6), flood: .12 * span(t, tShow, tShow + 1) * (1 - endK),
+        // S.29: the light of the button turns towards us – a warm spill runs from your hand down over the ground to the viewer, your near side lit
+        after: (c) => { const k = turn(t); if (k <= 0) return; const [hx, hy] = LEIT.hand, [yx, yy, yh] = LEIT.you; c.save(); c.globalCompositeOperation = 'lighter';
+          c.fillStyle = K.lin(c, 0, hy, 0, 1180, [[0, rgba(GOLD.lit, .2 * k)], [1, rgba(GOLD.base, 0)]]); c.beginPath(); c.moveTo(hx - 30, hy); c.lineTo(hx + 30, hy); c.lineTo(yx + 520, 1180); c.lineTo(yx - 520, 1180); c.closePath(); c.fill();
+          c.fillStyle = K.rad(c, yx - 18, yy - yh * .55, yh * .7, [[0, rgba(GOLD.core, .3 * k)], [1, rgba(GOLD.base, 0)]]); c.fillRect(yx - yh, yy - yh * 1.3, yh * 2, yh * 1.5);
+          c.fillStyle = K.rad(c, yx, yy + 20, 420, [[0, rgba(GOLD.lit, .22 * k)], [1, rgba(GOLD.base, 0)]]); c.fillRect(yx - 440, yy - 200, 880, 420); c.restore(); } });
       // the Kernsatz in the left sky (LEIT.sky), word by word, gold only by colour
       const line = (segs, y, t0, size) => { let x = 112; const ws = []; segs.forEach(([txt, col]) => txt.split(' ').filter(Boolean).forEach((w) => ws.push([w, col]))); ws.forEach(([w, col], i) => { const k = span(t, t0 + i * .16 - .1, t0 + i * .16 + .4) * kern; if (k > 0) K.maskLine(ctx, [[w, 0]], x, y, size, K.rise(k), { glow: false, col: col || P.cream }); x += K.measure(w + ' ', size, true); }); };
       line([['Your body never forgot', null]], 330, t25 - .1, 76); line([['how to be young.', null]], 416, tNever + .35, 76);
       line([['It only lost its ', null], ['place.', GOLDT]], 560, t26 - .05, 76);
       caps(ctx, 'SOMETHING IS LEARNING TO SHOW IT WHERE TO LOOK', 116, 650, span(t, tShow - .3, tShow + .4) * kern, { size: 20, col: GOLD.lit, spacing: .2 });
       // S.28 everyone · S.29 the question · S.30 SUBSCRIBE · S.31–S.33 the course line, small, at the bottom
-      K.say(ctx, t, { a: tEvery - .3, ca: tFirst, b: tChan + 1.2, big: [['Everyone', GOLDT]], caps: 'NOT ONLY THE FIRST IN LINE', size: 88, y: 380 });
-      K.say(ctx, t, { a: tPart - .4, b: t31 - .2, big: 'Would you like', big2: [['to be part of ', null], ['that', GOLDT]], size: 76, y: 380 });
-      const sb = span(t, tSub - .3, tSub + .2) * (1 - span(t, t31 + .4, t31 + 1)); if (sb > 0) { const x = 112, y = 540, w = 330, h = 74, e = back(sb); ctx.save(); ctx.globalAlpha *= sb; ctx.translate(x, y); ctx.scale(e, e);
-        ctx.fillStyle = rgba('#070b2a', .7); ctx.beginPath(); ctx.roundRect(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = GOLD.lit; ctx.lineWidth = 3; ctx.stroke(); caps(ctx, 'SUBSCRIBE', w / 2, h / 2 + 9, 1, { size: 26, col: GOLD.lit, align: 'center', spacing: .26 }); ctx.restore(); }
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tEvery - .3, ca: tFirst, b: tChan + 1.2, big: [['Everyone', GOLDT]], caps: 'NOT ONLY THE FIRST IN LINE', size: 88, y: 380 },
+        { a: tPart - .4, b: t31 - .2, big: 'Would you like', big2: [['to be part of ', null], ['that', GOLDT]], size: 76, y: 380 },
+      ]);
+      const sb = span(t, tSub - .3, tSub + .2) * (1 - span(t, t31 + .4, t31 + 1)); if (sb > 0) { const x = 112, y = 530, w = 400, h = 90, e = back(sb); ctx.save(); ctx.globalAlpha *= sb; ctx.translate(x, y); ctx.scale(e, e);
+        ctx.fillStyle = rgba('#070b2a', .7); ctx.beginPath(); ctx.roundRect(0, 0, w, h, 12); ctx.fill(); ctx.strokeStyle = GOLD.lit; ctx.lineWidth = 3; ctx.stroke(); caps(ctx, 'SUBSCRIBE', w / 2, h / 2 + 12, 1, { size: 32, col: GOLD.lit, align: 'center', spacing: .26 }); ctx.restore(); }
       const cl = span(t, tMade - .3, tMade + .3) * (1 - span(t, END - .8, END - .2));
-      if (cl > 0) { caps(ctx, 'HOW FILMS LIKE THIS ARE MADE', 116, 760, cl, { size: 20, col: P.cream, spacing: .2 }); caps(ctx, '· SOON', 116 + K.capsW('HOW FILMS LIKE THIS ARE MADE', 20, .2) + 12, 760, span(t, tSoon - .3, tSoon + .2) * cl, { size: 20, col: GOLD.lit, spacing: .2 });
-        caps(ctx, 'WAITLIST IN THE PINNED COMMENT', 116, 800, span(t, tPin - .4, tPin + .2) * cl, { size: 20, col: GOLD.lit, spacing: .2 }); }
+      if (cl > 0) { caps(ctx, 'HOW FILMS LIKE THIS ARE MADE', 116, 752, cl, { size: 26, col: P.cream, spacing: .18 }); caps(ctx, '· SOON', 116 + K.capsW('HOW FILMS LIKE THIS ARE MADE', 26, .18) + 14, 752, span(t, tSoon - .3, tSoon + .2) * cl, { size: 26, col: GOLD.lit, spacing: .18 });
+        caps(ctx, 'WAITLIST IN THE PINNED COMMENT', 116, 800, span(t, tPin - .4, tPin + .2) * cl, { size: 26, col: GOLD.lit, spacing: .2 }); }
     } };
 
   return [M1, M2, M3, M4, M5];

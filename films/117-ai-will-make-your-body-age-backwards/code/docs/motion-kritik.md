@@ -1,3 +1,42 @@
+## Independent motion critic (Opus) · c12–c16 · 24.12.2026
+
+Own dense contact sheets (0.5 s step over 612–1044.5 s, plus dense sheets of every weak spot and of all 24 seams, 30 fps), probe frames of
+the carriers, `tools/seam.mjs` on every seam of c12–c16, `smooth.py` / `calm.py` on a 960×540 preview of 612–1044.5 s (4 parts).
+B3's self-critique grades were not taken over. Revised spots: `/mnt/project-files/scenario/film-117-aging/bild/kritik-c12-c16.jpg`.
+Kit change (additive): `K.sayAll(ctx, t, list, gap)` sorts a shot's echoes by `a` and clamps each `b` to the next `a − gap`; all
+consecutive `K.say` runs in c12–c16 now use it, so two echoes never stand on top of each other.
+
+| chunk | before | after | what was wrong → what changed |
+|---|---|---|---|
+| c12 | 7 | 8 | 5.05 many small beats: printout rows 42 px / labels 17 → bigger, stop labels 28, 2026 stamp 54, people 236, EARLY READINGS ruler 400 px with captions, jar 200, bike kid 330. The truck to the tall body showed an empty frame → the body arrives earlier and the child stays over the truck; the hand slid under "Then something" → it leaves before that echo. Nine scans: cards 260×146 (were tiny), camera to z 2.5, labels 15–26, 1-YEAR strip; the scene caption NO COMPARISON GROUP sat on the strip and doubled the echo → removed. The first winter echo peeked past the pull lens → rises once the window is open. |
+| c13 | 7 | 8 | muscle zoom too fast → camE keys slower (tMus+.25 · max(t22+2.4, tRem−1.2)); 5.24 mirror list small → camF z 1.28, the list stays large; WHICH \| WHEN empty → words 132 px, 2×2 icons (eyes/skin/thymus/muscle) under WHICH, a dashed time line with ticks and a gold "?" under WHEN, calendar sheet NOT TODAY 34, RENTOSERTIB 26; dust stays alive to the end. Rest: the winter → muscle portal is a fine-stripe texture (smooth LURCH 687.5–688.7), one move. |
+| c14 | 6.5 | 8 | age axis 20 s too empty → ticks 30/labels 26, you at AGE 50 · TODAY, future-you at the band of 60 (gold rim) and of 73, bands 48 px, texts under the axis (A REALISTIC RANGE / NOT A PROMISE · ≈ 10 YEARS · IF THE TRIALS HOLD, FURTHER OUT / LATE 60s – 70s 30–34), eye/lung icons 80, REVERSE AGING 34; pipeline lane 84, bars 60, labels 26–28, walker 150; office: big empty wall → framed body chart, certificate, plant; printout rows 44, LIVER +9 YEARS 36. MR5 → c15 popped (Δ 6.6) → background, point and halo matched, echo leaves before the cut (re-check max Δ 2.93, no POP). |
+| c15 | 6 | 8 | empty frames / small proof cards → K1 crowd 196–238, critic 262 with a camera push (z 1.6) and crowd dimming, THE SCIENCE ✓ / SELLING IT BEFORE IT WORKS ✗ at 38 px with icons 64 (now gone before the kits fly in – they overlapped), kits 236, ORDER ONLINE 34; K2 ruler 1000 px, dots 16, 6.16 tags stacked (46 px steps, no crowding), envelope chain nodes 78 px; K3 crack: each half now clips only its own part (the glass showed twice), runners, FALSE DREAM leaves before the glass rises; K4 verdict rings 96, compass 266, proof cards 310×430, BAR 22 px, −10 at 90 px. |
+| c16 | 7.5 | 8.5 | morning shot almost only sky → one continuous camera (tilt up from the hands, then pan to the reading) over a skyline (26 buildings, no gaps), tilt/pan carriers instead of dissolves; PAST 40 box and bars bigger. Portal card → Simon's page did not land → the window grows to full frame, then the page eases exactly onto its rest place (land from s.a+.7), first echo s.a+1.8. Simon (S.14): name 100 px, LIFE UNLIMITED 50, YOUTUBE CHANNEL 28, the line "sorts what works from what only sounds good", held calm until "begin there" (S.15). Reflection read as light only → a cool backlit glass, the figure drawn in the glass (du, alpha .88, rim → gold). **S.29 "you turn half towards us"** vs. the back-figure plate: solved without a new plate – camera eases in (+0.07 z) toward you and a warm light cone falls from the hand down toward the viewer, a glow on the figure and a pool on the ground; nobody turns. SUBSCRIBE 400×90 / 32 px, course lines 26 px. End frame 15 s, left sky empty for the 2 end-screen elements. |
+
+Seams (all 24 of c12–c16, `tools/seam.mjs --half .6`): no BLACK. POP at 815.90 (MR5) fixed (now max Δ 2.93). FAST only on the carriers
+themselves (627.1, 667.6, 683.37, 687.0, 701.4, 858.2, 873.9, 964.9, 987.57 – each one move; 683.37 re-checked after the echo change).
+FROZEN only in holds between grain refreshes (740.37–740.53, 815.4–815.97; same precedent as c01–c11). 919.30 crack checked by eye: no double glass.
+MR4 612.41 and the C6 edges 725.75 / 739.53 have no flags.
+
+smooth.py on the 960×540 preview (612–721 / 721–830 / 830–938 / 938–1044.5): no frozen runs; one POP 888.5 (Δ 2.4, small); LURCH only on
+carriers: 627.3, 667.7–668.0, 683.4–683.8 (pull), 687.5–688.7 (portal into the muscle stripes), 858.2–858.8 / 873.9–874.5 (C14 in/out),
+965.2 (card → page), 976.2–976.4, 987.8–988.3. The three last fixes (650 hand/child, 680–684 caption/echo, 845 panel/kits) came after the
+preview: re-rendered 645–656 / 678–687 / 842–850 → 0 flags / LURCH only on the 683.4 pull / 0 flags.
+calm (`--scale 1280:720`): 612–721 s 0 cuts, mafd median **0.56** (p90 2.35) · 721–830 s 0 cuts, 0.29 · 830–938 s 0 cuts, 0.25 · 938–1044.5 s
+0 cuts, 0.34. Hard cuts 0/min. The first part is above Grow Forever (0.43): hot spots are the 5.05 camera truck + rise (642–652, 0.93–1.0),
+the push into the nine scans and the pull into winter (677–687, 1.25–1.37) and the muscle portal's stripe texture (687–692, 2.97) – all
+single camera moves on carriers, no extra elements. Compare again on the 720p/1080p render.
+
+Motion-Kritik ✓ (unabhängig, Note 8) c12 · Motion-Kritik ✓ (unabhängig, Note 8) c13 · Motion-Kritik ✓ (unabhängig, Note 8) c14 ·
+Motion-Kritik ✓ (unabhängig, Note 8) c15 · Motion-Kritik ✓ (unabhängig, Note 8.5) c16.
+C14 source label unified: lower third (`scenes/clips117.mjs`) and HUD tag both say MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025
+(= clips-kandidaten.json "Optispan, 11.3.2025"); docs/pictures.tsv and docs/shots.md follow.
+Still open (not motion code): the real C14 cut is 24.0 s, the timing still has the 15–16 s placeholder (rows after 6.06 shift, c15 must be
+looked at again then); `audio/clips_cfg.json` still says lower_third "OPTISPAN · MARCH 2025" (sound agent's file; overridden by `o.lower`, but it
+should match); C6 (audio-only) timing.
+
+
 ## Independent motion critic (Opus) · c01–c11 · 24.12.2026
 
 Own contact sheets (0.5 s step over 0–612 s, plus dense sheets of every weak spot and of all 42 seams, 30 fps), probe clips of the carriers,
@@ -54,7 +93,7 @@ Checks run:
   - The mid-roll cuts: POP at 612.41 and 815.89, with a short hold before and after MR5.
   - FROZEN on slow drifts in low-contrast frames (716.3, 740.0–740.5, 920.1–920.5). A direct render diff shows the frames move (Δ 3.2 over 0.6 s). The tool reads them as frozen between grain refreshes.
   - FAST on the carriers themselves (627, 668, 683, 702, 858, 874).
-- `smooth.py` / `calm.py` were not run: there is no video render of 612–1044 s yet.
+- `smooth.py` / `calm.py` were not run: there is no video render of 612–1044 s yet (run later by the independent critic, see the top section).
 
 | Chunk | Self-score | Strong | Weakest / still open |
 |---|---|---|---|
@@ -64,7 +103,7 @@ Checks run:
 | c15 6.01–S.06 + C14 | 7.5 | MR5 point → ruler TRUSTWORTHY?, study 20 YEARS → 2 (wow), Kaeberlein steps out (name card AGING RESEARCHER · OPTISPAN). Five envelopes, same day, same body → portal into C14 (real footage, pull out, lower third ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025). Nine readings 18 YEARS · ALMOST TWENTY. The glass cracks, POISONED TRUST. Verdict ✓ / ✗, ruler → compass needle, three proof cards, the PROOF bar. | Several frames are small or sparse, and the proof cards are small. The 6.16 tags are crowded. The crack carrier shows the glass twice for a moment. C14 is a placeholder plate until clipframes exist (24.0 s real cut vs. 15 s slot). |
 | c16 S.07–S.33 + END | 8 | Iris out of the PROOF light into the morning: your two hands with a small rewind button, the box PAST 40, two equal bars, an empty card "?" fills with plain numbers → portal into Simon's page (the c08 rhyme). Name card Simon / LIFE UNLIMITED in 40 px caps + YOUTUBE CHANNEL. WORKS ✓ / ONLY SOUNDS GOOD ✗, BEGIN THERE ring, page turn. Bathroom at dawn, AGE 60, the list of losses struck as the three notes peel (R), **wow S.21**: AGE rolls 60 → 30, the reflection straightens and warms, a gold ring runs out. Portal into the glass → the reading room: the leaves close, a new-life cell, open from page one, the cyan disc turns the ribbon back. Veiled pull into the hand on the button. Leitbild with the Kernsatz in the left sky ("place." in gold), people come into the light (EVERYONE), SUBSCRIBE, course line small. **End screen 1029.5–1044.5**: no text, the left sky (x 110–860, y 180–760) empty for the 2 elements; only the plate's breath, stars and people. | M1 is mostly sky with smallish objects (cuff, suitcase). The portal card → page does not land exactly on the page (the page sits to the right inside the window). The reflection in the mirror reads mostly as light, the figure is small. S.29 "you turn half towards us" is impossible with the painted plate (figure from behind): needs a plate variant. |
 
-Motion-Kritik ✓ (B3 self-critique, provisional) for c12, c13, c14, c15, c16. **Not yet "free to render"**: the independent critic is missing, and so are the real C14 cut (24.0 s, later rows shift), the C14 clip frames (tools/clipframes.py) and smooth/calm on a video render.
+Motion-Kritik ✓ (B3 self-critique, provisional) for c12, c13, c14, c15, c16 – the independent critic is now done (see the top section). Still missing: the real C14 cut (24.0 s, later rows shift), the C14 clip frames (tools/clipframes.py) (smooth/calm: done by the critic on the preview).
 
 ## B2 · c07–c11 (3.01–4.39) · 23./24.12.2026
 

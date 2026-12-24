@@ -29,7 +29,7 @@ const [MX, MY, MRX, MRY] = BATH.mirror;
 const BODY = [1180, 710, 600];
 const RD = K.READING60.map(([organ, v]) => ({ organ, v }));   // the illustrative reading of one 60-year-old (ch. 2)
 const KI = RD.findIndex((r) => r.organ === 'kidney');          // the row furthest ahead (71)
-const PR = { x: 1436, y: 150, w: 400 };
+const PR = { x: 1440, y: 130, w: 450 };   // critic c12–c16: larger printout (TV legibility)
 
 // the mirror oval without the room (the rhyme of MR4): gold frame + dark glass
 function oval(ctx, a = 1, glass = 1) {
@@ -129,8 +129,8 @@ export default async function c12(Tm, R) {
         ctx.save(); ctx.globalAlpha *= 1 - span(fold, .6, 1); const fx = lerp(PR.x + PR.w / 2, MX, fold), fy = lerp(PR.y + 260, MY, fold), fz = lerp(1, .12, fold);
         ctx.translate(fx, fy); ctx.scale(fz, fz); ctx.translate(-(PR.x + PR.w / 2), -(PR.y + 260));
         const pu = span(t, tBlood - 1.2, tBlood + .3), sel = t > tFur - .2 ? KI : null;
-        const out = K.printout(ctx, t, { x: PR.x, y: PR.y, w: PR.w, u: pu, rows: rowsAt(t), ref: 60, rowH: 36, labelW: 196, labelSize: 13, head: 'BLOOD TEST · 11 ORGANS', sel, refLabel: false });
-        const st = span(t, tLater - .1, tLater + .4); if (st > 0) K.stamp(ctx, 'MONTHS LATER', PR.x + PR.w / 2, PR.y + out.h + 46, st, { size: 22, rot: -.05, col: GOLD.lit });
+        const out = K.printout(ctx, t, { x: PR.x, y: PR.y, w: PR.w, u: pu, rows: rowsAt(t), ref: 60, rowH: 42, labelW: 214, labelSize: 17, head: 'BLOOD TEST · 11 ORGANS', sel, refLabel: false });
+        const st = span(t, tLater - .1, tLater + .4); if (st > 0) K.stamp(ctx, 'MONTHS LATER', PR.x + PR.w / 2, PR.y + out.h + 56, st, { size: 30, rot: -.05, col: GOLD.lit });
         ctx.restore();
         // the points in flight (row marker → organ), each with a short gold trail
         const bm = { at: (nm) => { const p = K.BODY_PT[nm]; return [BODY[0] + p[0] * BODY[2], BODY[1] + p[1] * BODY[2]]; } };
@@ -141,12 +141,14 @@ export default async function c12(Tm, R) {
       // the reticle on the kidneys (5.02), it stays through 5.03 and folds away with the printout
       const [kx, ky] = [BODY[0] + K.BODY_PT.kidney[0] * BODY[2], BODY[1] + K.BODY_PT.kidney[1] * BODY[2]], ru = expoOut(span(t, tTreat - .35, tTreat + .6));
       reticle(ctx, kx, ky, lerp(240, 38, ru), span(t, tTreat - .35, tTreat) * (1 - fold), t);
-      if (t > tLater + .5) { const a = span(t, tLater + .5, tLater + 1) * (1 - fold); caps(ctx, '‹‹', kx + 52, ky + 8, a, { size: 26, col: GOLD.lit }); }
+      if (t > tLater + .5) { const a = span(t, tLater + .5, tLater + 1) * (1 - fold); caps(ctx, '‹‹', kx + 56, ky + 10, a, { size: 34, col: GOLD.lit }); }
       ctx.restore();
-      K.say(ctx, t, { a: tBlood - .5, b: r('5.02') + .05, big: [['The ', null], ['map', GOLDT]], caps: 'FROM ONE BLOOD SAMPLE', size: 92, y: 450 });
-      K.say(ctx, t, { a: tTreat - .2, ca: tFur, b: r('5.03') + .05, big: 'A treatment', big2: [['aims ', null], ['here', GOLDT]], caps: 'WHERE AN ORGAN RUNS FURTHEST AHEAD', size: 84, y: 400 });
-      K.say(ctx, t, { a: tWorked - .55, ca: tLater + .1, b: r('5.04') + .05, big: [['Did it ', null], ['work', GOLDT], ['?', null]], caps: 'THE SAME TEST · MONTHS LATER', size: 84, y: 450 });
-      K.say(ctx, t, { a: tTarget - .1, a2: tBath - .2, b: s.b - .2, big: 'Every target', big2: 'ends at the mirror', size: 80, y: 400 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tBlood - .5, b: r('5.02') + .05, big: [['The ', null], ['map', GOLDT]], caps: 'FROM ONE BLOOD SAMPLE', size: 92, y: 450 },
+        { a: tTreat - .2, ca: tFur, b: r('5.03') + .05, big: 'A treatment', big2: [['aims ', null], ['here', GOLDT]], caps: 'WHERE AN ORGAN RUNS FURTHEST AHEAD', size: 84, y: 400 },
+        { a: tWorked - .55, ca: tLater + .1, b: r('5.04') + .05, big: [['Did it ', null], ['work', GOLDT], ['?', null]], caps: 'THE SAME TEST · MONTHS LATER', size: 84, y: 450 },
+        { a: tTarget - .1, a2: tBath - .2, b: s.b - .2, big: 'Every target', big2: 'ends at the mirror', size: 80, y: 400 },
+      ]);
     } };
 
   // ================================================================ B · IN LINE: eye · skin · the cut · up to the chest (5.05–5.09)
@@ -171,26 +173,27 @@ export default async function c12(Tm, R) {
         ctx.fillStyle = rgba(DAWN.sun, .18); ctx.fillRect(-1000, LY, 8000, 2);
         const lu = span(t, s.a, s.a + 1.2); ctx.fillStyle = rgba(GOLD.lit, .55); ctx.fillRect(700, LY + 40, 4900 * expoOut(lu), 3);
         [[EYE[0], '1', 'EYES', tEyes], [DISH[0], '2', 'SKIN', tSkin], [HAND[0], '3', 'HEALING', tCut], [TB[0], '4', 'THYMUS', t10]].forEach(([x, n, lab, tw]) => { const k = span(t, tw - .5, tw + .1);
-          ctx.fillStyle = mixHex('#3a4290', GOLD.lit, k); ctx.beginPath(); ctx.arc(x, LY + 41, 9 + 4 * k, 0, 7); ctx.fill(); caps(ctx, n + ' · ' + lab, x, LY + 92, .4 + .6 * k, { size: 20, col: k > .5 ? GOLD.lit : '#a9b2d8', align: 'center', spacing: .22 }); });
+          ctx.fillStyle = mixHex('#3a4290', GOLD.lit, k); ctx.beginPath(); ctx.arc(x, LY + 41, 11 + 5 * k, 0, 7); ctx.fill(); caps(ctx, n + ' · ' + lab, x, LY + 96, .4 + .6 * k, { size: 28, col: k > .5 ? GOLD.lit : '#a9b2d8', align: 'center', spacing: .22 }); });
         // 1 the eye, the first people, the early readings
         eye(ctx, t, EYE[0], EYE[1], 230, { u: span(t, tEyes - .6, tEyes + .5), lit: span(t, tTher, tTher + 1.6) });
-        K.stamp(ctx, '2026', EYE[0] + 230, EYE[1] - 170, span(t, t26 - .1, t26 + .5), { size: 40, rot: .08 });
-        for (let i = 0; i < 3; i++) { const k = span(t, tFirst - .3 + i * .18, tFirst + .5 + i * .18); if (k <= 0) continue; ctx.save(); ctx.globalAlpha *= clamp(k * 2); K.person(ctx, EYE[0] - 140 + i * 90 + (1 - expoOut(k)) * 60, LY + 2, 150, { view: 'side', dir: -1, light: -1, back: .4, rim: i === 0 ? GOLD.lit : DAWN.sun }); ctx.restore(); }
+        K.stamp(ctx, '2026', EYE[0] + 250, EYE[1] - 180, span(t, t26 - .1, t26 + .5), { size: 54, rot: .08 });
+        for (let i = 0; i < 3; i++) { const k = span(t, tFirst - .3 + i * .18, tFirst + .5 + i * .18); if (k <= 0) continue; ctx.save(); ctx.globalAlpha *= clamp(k * 2); K.person(ctx, EYE[0] - 230 + i * 118 + (1 - expoOut(k)) * 60, LY + 2, 236, { view: 'side', dir: -1, light: -1, back: .4, rim: i === 0 ? GOLD.lit : DAWN.sun }); ctx.restore(); }
         const er = span(t, tEarly - .4, tEarly + .3) * (1 - span(t, t06 - .6, t06 - .1)); if (er > 0) { const v = lerp(62, 57, quartIO(span(t, tEarly + .3, tEarly + 1.6)));
-          K.ageRuler(ctx, t, EYE[0] + 90, 640, 300, { u: er, min: 40, max: 80, v, ghost: t > tEarly + .35 ? 62 : undefined, label: '', nums: false, h: 4, r: 9, col: GOLD.lit });
-          caps(ctx, 'EARLY READINGS · THE RIGHT WAY', EYE[0] + 240, 694, span(er, .4, 1), { size: 16, col: GOLD.lit, align: 'center', spacing: .2 }); }
+          K.ageRuler(ctx, t, EYE[0] + 140, 640, 400, { u: er, min: 40, max: 80, v, ghost: t > tEarly + .35 ? 62 : undefined, label: '', nums: false, h: 8, r: 15, col: GOLD.lit });
+          caps(ctx, 'EARLY READINGS', EYE[0] + 340, 704, span(er, .4, 1), { size: 28, col: GOLD.lit, align: 'center', spacing: .2 }); caps(ctx, 'THE RIGHT WAY ‹‹', EYE[0] + 340, 742, span(er, .6, 1), { size: 24, col: GOLD.lit, align: 'center', spacing: .2 }); }
         // 2 skin: the dish of the hook, skin cells in it
         const du = span(t, tSkin - 1.2, tSkin + .2); if (du > 0) {
           K.dish(ctx, t, DISH[0], DISH[1], 230, { u: du, tilt: .42 });
           ctx.save(); ctx.beginPath(); ctx.ellipse(DISH[0], DISH[1], 222, 222 * .42, 0, 0, 7); ctx.clip(); ctx.globalAlpha *= clamp(du * 2);
           ctx.translate(DISH[0] - 960, DISH[1] - 540);   // skinField culls in screen space: draw it round the frame centre
           K.skinField(ctx, t, { x: 960, y: 540, s: 58, squash: .42, u: span(t, tSkin - .8, tSkin + 1.2), books: 0, bg: '#3a2a4a', glow: .4 * span(t, tRew, tRew + .8) }); ctx.restore();
-          const rw = span(t, tRew - .1, tRew + .5); if (rw > 0) { caps(ctx, '‹‹ 30 YEARS', DISH[0], DISH[1] - 150, rw * (1 - span(t, t07 - .4, t07 + .1)), { size: 28, col: GOLD.lit, align: 'center', spacing: .2 }); }
+          const rw = span(t, tRew - .1, tRew + .5); if (rw > 0) { caps(ctx, '‹‹ 30 YEARS', DISH[0], DISH[1] - 160, rw * (1 - span(t, t07 - .4, t07 + .1)), { size: 40, col: GOLD.lit, align: 'center', spacing: .2 }); }
         }
-        jar(ctx, JAR[0], JAR[1], 150, span(t, t07 - .5, t07 + .2));
-        if (t > tIsnt - .2) { ctx.save(); K.strike(ctx, JAR[0] - 110, JAR[1] - 80, 220, span(t, tIsnt - .1, tIsnt + .35), { col: P.cream, lw: 7, tilt: -.45 }); ctx.restore(); caps(ctx, 'NOT VANITY', JAR[0], JAR[1] + 50, span(t, tVan - .1, tVan + .4), { size: 20, col: GOLD.lit, align: 'center', spacing: .22 }); }
+        jar(ctx, JAR[0], JAR[1], 200, span(t, t07 - .5, t07 + .2));
+        if (t > tIsnt - .2) { ctx.save(); K.strike(ctx, JAR[0] - 140, JAR[1] - 100, 280, span(t, tIsnt - .1, tIsnt + .35), { col: P.cream, lw: 9, tilt: -.45 }); ctx.restore(); caps(ctx, 'NOT VANITY', JAR[0], JAR[1] + 62, span(t, tVan - .1, tVan + .4), { size: 32, col: GOLD.lit, align: 'center', spacing: .22 }); }
         // 3 the cut on your hand closes in days (R) · the child on the bike
-        const hu = span(t, tCut - 1, tCut + .1) * (1 - span(t, t09 + .2, t09 + 1.1)); if (hu > 0) {
+        const hu0 = span(t, tCut - 1, tCut + .1), hu = hu0 * (1 - span(t, t09 - .35, t09 + .2)), bk = hu0 * (1 - span(t, t09 + .6, t09 + 1.3));   // critic: the hand leaves before the next echo (it slid under the text); the child stays over the truck until the tall body is in frame
+        if (hu > 0) {
           const heal = quartIO(span(t, tClose, tClose + 1.7)), [hx, hy] = HAND, sz = 380;
           ctx.save(); ctx.globalAlpha *= clamp(hu * 2); halo(ctx, hx, hy, 360, .3, AMBER.base, AMBER.core);
           ctx.save(); ctx.translate(hx, hy); ctx.fillStyle = K.lin(ctx, -sz * .4, -sz * .5, sz * .4, sz * .5, [[0, AMBER.lit], [1, AMBER.shade]]); ctx.strokeStyle = AMBER.lit; ctx.lineWidth = 6; K.handIcon(ctx, sz); ctx.fill(); ctx.stroke();
@@ -198,19 +201,20 @@ export default async function c12(Tm, R) {
           if (heal > .02 && heal < .98) caps(ctx, '‹‹', sz * .26, sz * .1, 1, { size: 30, col: GOLD.core });
           ctx.restore();
           K.ageStamp(ctx, t, hx + 250, hy + 190, { u: span(t, tClose - .2, tClose + .3), from: 1, to: 4, k: span(t, tClose, tClose + 1.7), size: 76, label: 'DAY', col: P.cream });
-          K.note(ctx, t, 'cut', hx + 270, hy - 230, { u: span(t, tCut - .2, tCut + .3), rot: .07, w: 130, heal });
-          ctx.restore();
-          bikeKid(ctx, t, BIKE[0], BIKE[1], 230, span(t, tFell - .1, tFell + 1.6), span(t, tFell - .6, tFell - .1));
-        }
+          K.note(ctx, t, 'cut', hx + 290, hy - 240, { u: span(t, tCut - .2, tCut + .3), rot: .07, w: 170, heal });
+          ctx.restore(); }
+        if (bk > 0) { ctx.save(); ctx.globalAlpha *= clamp(bk * 2); bikeKid(ctx, t, BIKE[0], BIKE[1], 330, span(t, tFell - .1, tFell + 1.6), span(t, tFell - .6, tFell - .1)); ctx.restore(); }
         // 4 the tall body at the end of the line (the camera glides up to its chest on 5.09)
-        const bu = span(t, t09 - .6, t09 + .6); if (bu > 0) K.bodyMap(ctx, t, ...TB, { u: bu, thymus: lerp(.35, .55, span(t, t09 + 1, t10)), col: rgba('#c4cff6', .75), fill: '#2d3d92' });
+        const bu = span(t, t09 - 1.4, t09 - .1); if (bu > 0) K.bodyMap(ctx, t, ...TB, { u: bu, thymus: lerp(.35, .55, span(t, t09 + 1, t10)), col: rgba('#c4cff6', .75), fill: '#2d3d92' });
       });
-      K.say(ctx, t, { a: tEyes - .3, b: t26 - .1, big: 'Your eyes', big2: [['are already ', null], ['in line', GOLDT]], size: 80, y: 380 });
-      K.say(ctx, t, { a: tFirst - .2, ca: tTher - .1, b: t06 - .2, big: 'The first people', caps: 'REJUVENATION THERAPY · IN THE EYE', size: 76, y: 380 });
-      K.say(ctx, t, { a: tSkin - .2, ca: tRew, b: t07 - .1, big: 'Then your skin', caps: 'WHERE THE 30-YEAR REWIND BEGAN', size: 80, y: 380 });
-      K.say(ctx, t, { a: tIsnt - .3, b: t08 - .1, big: [['Not ', null], ['vanity', GOLDT]], size: 88, y: 380 });
-      K.say(ctx, t, { a: tCut - .1, ca: tFell, b: t09 - .1, big: 'The cut closes', big2: [['in ', null], ['days', GOLDT]], caps: 'LIKE WHEN YOU FELL OFF YOUR BIKE', size: 80, y: 340 });
-      K.say(ctx, t, { a: t09 + .1, b: t10 + .3, big: 'Then something', caps: "YOU'VE NEVER THOUGHT ABOUT", size: 80, y: 380 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tEyes - .3, b: t26 - .1, big: 'Your eyes', big2: [['are already ', null], ['in line', GOLDT]], size: 80, y: 380 },
+        { a: tFirst - .2, ca: tTher - .1, b: t06 - .2, big: 'The first people', caps: 'REJUVENATION THERAPY · IN THE EYE', size: 76, y: 380 },
+        { a: tSkin - .2, ca: tRew, b: t07 - .1, big: 'Then your skin', caps: 'WHERE THE 30-YEAR REWIND BEGAN', size: 80, y: 380 },
+        { a: tIsnt - .3, b: t08 - .1, big: [['Not ', null], ['vanity', GOLDT]], size: 88, y: 380 },
+        { a: tCut - .1, ca: tFell, b: t09 - .1, big: 'The cut closes', big2: [['in ', null], ['days', GOLDT]], caps: 'LIKE WHEN YOU FELL OFF YOUR BIKE', size: 80, y: 340 },
+        { a: t09 + .1, b: t10 + .3, big: 'Then something', caps: "YOU'VE NEVER THOUGHT ABOUT", size: 80, y: 380 },
+      ]);
     } };
 
   // ================================================================ C1 · THE THYMUS, CLOSE (5.10–5.14)
@@ -228,7 +232,7 @@ export default async function c12(Tm, R) {
   }
   const fatC = (t) => sineIO(span(t, tSixty + .2, tFat + .5));
   const C1 = { id: '5.10', pre: 0,
-    out: { k: 'pull', lead: .35, dur: 1.2, ease: sineIO, fadeFrom: .5, fadeTo: .92, radius: 10, win: [1250, 286, 200, 112] },
+    out: { k: 'pull', lead: .35, dur: 1.2, ease: sineIO, fadeFrom: .5, fadeTo: .92, radius: 10, win: [1250, 276, 260, 146] },   // = cardXY(4) of C2 at camera rest
     draw(ctx, t, s) {
       const z = 1 + .06 * sineIO(span(t, s.a, t12)) - .04 * sineIO(span(t, t12, s.b));
       K.night(ctx, t, { dawn: .62, glow: [TH[0], TH[1], 900, .4], stars: 0, seed: 510 });
@@ -257,20 +261,22 @@ export default async function c12(Tm, R) {
         K.note(ctx, t, 'cold', nx, ny, { u: nu, rot: -.06, w: 170, label: 'A COLD FOR WEEKS' }); }
       // a gold question mark tips over (5.14)
       const qu = span(t, tPerm - .45, tPerm); if (qu > 0) { ctx.save(); ctx.translate(TH[0] - 330, TH[1] + 40); ctx.rotate(-.55 * back(span(t, tPerm, tPerm + .7))); K.T(ctx, '?', 0, 0, { size: 230, serif: true, col: GOLDT, a: qu, align: 'center' }); ctx.restore(); }
-      K.say(ctx, t, { a: tThy - 1.4, ca: tThy, b: t11 + .1, big: 'Behind your', big2: 'breastbone', caps: 'A SMALL ORGAN · THE THYMUS', size: 80, y: 330 });
-      K.say(ctx, t, { a: tTrain - .1, ca: tShr, b: t12 + .05, big: 'It trains your', big2: [['immune ', null], ['cells', GOLDT]], caps: 'AND SHRINKS WHILE YOU ARE YOUNG', size: 76, y: 330 });
-      K.say(ctx, t, { a: tSixty - .2, ca: tFat, b: t13 + .05, big: 'By 60', caps: 'MUCH OF IT · FAT', size: 96, y: 400 });
-      K.say(ctx, t, { a: tCold - .3, b: t14 + .05, big: 'Why a cold sits', big2: 'in your chest', size: 76, y: 330 });
-      K.say(ctx, t, { a: tPerm - .5, b: s.b + .2, big: 'May not be', big2: [['permanent', GOLDT]], size: 84, y: 230 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tThy - 1.4, ca: tThy, b: t11 + .1, big: 'Behind your', big2: 'breastbone', caps: 'A SMALL ORGAN · THE THYMUS', size: 80, y: 330 },
+        { a: tTrain - .1, ca: tShr, b: t12 + .05, big: 'It trains your', big2: [['immune ', null], ['cells', GOLDT]], caps: 'AND SHRINKS WHILE YOU ARE YOUNG', size: 76, y: 330 },
+        { a: tSixty - .2, ca: tFat, b: t13 + .05, big: 'By 60', caps: 'MUCH OF IT · FAT', size: 96, y: 400 },
+        { a: tCold - .3, b: t14 + .05, big: 'Why a cold sits', big2: 'in your chest', size: 76, y: 330 },
+        { a: tPerm - .5, b: s.b + .2, big: 'May not be', big2: [['permanent', GOLDT]], size: 84, y: 230 },
+      ]);
     } };
 
   // ================================================================ C2 · NINE MEN, NINE SCANS (5.15–5.18) · WOW 5a
   const t16 = r('5.16'), t17 = r('5.17'), t18 = r('5.18'), t19 = r('5.19');
   const tNine = G('nine men', t15, t15 + 1.2), tMix = G('mix of drugs', t15, t15 + 3.4), tYear = G('year', t15 + 3, t15 + 4.4), tGive = G('giving way', t16, t16 + 2.6), tNoC = G('no comparison', t17, t17 + 1.1), tFill = G('filling back', t18, t18 + 1.6);
-  const CW = 200, CH = 112, GX = 1010, GY = 150, cardXY = (i) => [GX + (i % 3) * (CW + 40), GY + Math.floor(i / 3) * (CH + 24)];
+  const CW = 260, CH = 146, GX = 960, GY = 110, cardXY = (i) => [GX + (i % 3) * (CW + 30), GY + Math.floor(i / 3) * (CH + 20)];   // critic: scans 30 % larger
   const NOFILL = new Set([2, 6]);
   const fillCard = (i, t) => { if (NOFILL.has(i)) return .1 + .05 * span(t, tGive, tGive + 2); const ord = [4, 0, 7, 3, 8, 1, 5].indexOf(i); return .12 + .73 * sineIO(span(t, tGive - .7 + ord * .2, tGive + .5 + ord * .2)) + (i === 4 ? .15 * span(t, tFill - .5, tFill + 1.2) : 0); };
-  const camC2 = (t) => { const k = sineIO(span(t, t18 - .2, t19 + .3)), [x, y] = cardXY(4); return { z: lerp(1, 3.2, k), cx: lerp(960, x + CW / 2, k), cy: lerp(540, y + CH / 2, k), sx: lerp(960, 1250, k), sy: lerp(540, 470, k) }; };
+  const camC2 = (t) => { const k = sineIO(span(t, t18 - .2, t19 + .3)), [x, y] = cardXY(4); return { z: lerp(1, 2.5, k), cx: lerp(960, x + CW / 2, k), cy: lerp(540, y + CH / 2, k), sx: lerp(960, 1250, k), sy: lerp(540, 470, k) }; };
   const MEN = [...Array(9).keys()].map((i) => [900 + i * 112, 838, 168 + (i % 3) * 6]);
   const C2 = { id: '5.15', pre: 0,
     out: (n) => ({ k: 'iris', lead: .2, dur: 1.2, pushA: .5, c: (t) => { const c = camC2(t), [x, y] = cardXY(4); const p = camPt(c, x + CW / 2, y + CH / 2 + 4); return [p[0], p[1], 70]; } }),
@@ -284,23 +290,25 @@ export default async function c12(Tm, R) {
           ctx.fillStyle = K.lin(ctx, x, y, x, y + CH, [[0, '#141c4e'], [1, '#0a0f34']]); ctx.beginPath(); ctx.roundRect(x, y, CW, CH, 10); ctx.fill();
           ctx.strokeStyle = rgba(mixHex('#6a78b8', GOLD.lit, lit), .7); ctx.lineWidth = 2; ctx.stroke();
           ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, CW, CH, 10); ctx.clip(); ctx.strokeStyle = rgba('#8fa3e0', .1); ctx.lineWidth = 1; for (let yy = y + 8; yy < y + CH; yy += 8) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + CW, yy); ctx.stroke(); }
-          gland(ctx, t, x + CW / 2, y + CH / 2 + 4, i === 4 ? 32 : 30, f, clamp(1 - (f - .12) / .6)); ctx.restore();
-          caps(ctx, 'SCAN ' + (i + 1), x + 10, y + 20, .6, { size: 11, col: '#a9b2d8', spacing: .2 });
-          if (!NOFILL.has(i) && f > .3) caps(ctx, '‹‹', x + CW - 34, y + 22, clamp((f - .3) * 3), { size: 16, col: GOLD.lit }); }
+          gland(ctx, t, x + CW / 2, y + CH / 2 + 6, i === 4 ? 42 : 39, f, clamp(1 - (f - .12) / .6)); ctx.restore();
+          caps(ctx, 'SCAN ' + (i + 1), x + 12, y + 24, .7, { size: 15, col: '#a9b2d8', spacing: .2 });
+          if (!NOFILL.has(i) && f > .3) caps(ctx, '‹‹', x + CW - 44, y + 30, clamp((f - .3) * 3), { size: 24, col: GOLD.lit }); }
         // the nine men step in, a gold 1-YEAR strip, three tablets
         MEN.forEach(([x, y, h], i) => { const k = span(t, tNine - .4 + i * .07, tNine + .4 + i * .07); if (k <= 0) return; ctx.save(); ctx.globalAlpha *= clamp(k * 2); K.person(ctx, x + (1 - expoOut(k)) * 40, y, h, { view: 'back', light: -1, back: .35, rim: !NOFILL.has(i) && fillCard(i, t) > .4 ? GOLD.lit : DAWN.sun, look: .4 }); ctx.restore(); });
-        caps(ctx, '9 MEN · AGED 51–65', 900, 612, span(t, tNine, tNine + .5), { size: 18, col: '#c4cff6', spacing: .22 });
-        const yu = span(t, tYear - .9, tYear + .4); if (yu > 0) { ctx.fillStyle = rgba(GOLD.base, .25); ctx.fillRect(1240, 604, 560, 10); ctx.fillStyle = GOLD.lit; ctx.fillRect(1240, 604, 560 * sineIO(yu), 10); caps(ctx, '1 YEAR', 1800, 594, yu, { size: 18, col: GOLD.lit, align: 'right', spacing: .22 }); }
-        for (let i = 0; i < 3; i++) K.tablet(ctx, t, 1270 + i * 46, 572, 15, { u: span(t, tMix - .2 + i * .1, tMix + .3 + i * .1) });
+        caps(ctx, '9 MEN · AGED 51–65', 900, 642, span(t, tNine, tNine + .5), { size: 24, col: '#c4cff6', spacing: .22 });
+        const yu = span(t, tYear - .9, tYear + .4); if (yu > 0) { ctx.fillStyle = rgba(GOLD.base, .25); ctx.fillRect(1270, 630, 530, 12); ctx.fillStyle = GOLD.lit; ctx.fillRect(1270, 630, 530 * sineIO(yu), 12); caps(ctx, '1 YEAR', 1800, 618, yu, { size: 26, col: GOLD.lit, align: 'right', spacing: .22 }); }
+        for (let i = 0; i < 3; i++) K.tablet(ctx, t, 1300 + i * 56, 610, 20, { u: span(t, tMix - .2 + i * .1, tMix + .3 + i * .1) });
         // 5.17 the comparison group is not there: a row of empty dashed outlines
         const nc = span(t, tNoC - .3, tNoC + .3) * (1 - span(t, t18 + .2, t18 + .8)); if (nc > 0) { ctx.save(); ctx.globalAlpha *= nc; ctx.setLineDash([7, 7]); ctx.strokeStyle = rgba(ASH.lit, .6); ctx.lineWidth = 2;
           for (let i = 0; i < 9; i++) { const x = 956 + i * 112, y = 790; ctx.beginPath(); ctx.arc(x, y - 112, 13, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.roundRect(x - 22, y - 94, 44, 90, 14); ctx.stroke(); }
-          ctx.restore(); caps(ctx, 'NO COMPARISON GROUP', 1400, 650, nc, { size: 18, col: ASH.lit, align: 'center', spacing: .24 }); }
+          ctx.restore(); }   // critic: the scene caption NO COMPARISON GROUP sat on the 1-YEAR strip and doubled the echo: the echo carries it
       });
-      K.say(ctx, t, { a: tNine - .6, ca: tMix, b: t16 + .05, big: 'One small study', caps: 'NINE MEN · A MIX OF DRUGS · A YEAR', size: 80, y: 400 });
-      K.say(ctx, t, { a: tGive - .9, b: t17 + .05, big: 'The fat', big2: [['gives way', GOLDT]], caps: 'ON MOST OF THEIR SCANS', size: 88, y: 380 });
-      K.say(ctx, t, { a: tNoC - .4, b: t18 + .05, big: 'Nine men', caps: 'NO COMPARISON GROUP', size: 88, y: 400 });
-      K.say(ctx, t, { a: tFill - .6, b: s.b - .1, big: 'A shrunken organ', big2: [['filling back in', GOLDT]], size: 76, y: 380 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: tNine - .6, ca: tMix, b: t16 + .05, big: 'One small study', caps: 'NINE MEN · A MIX OF DRUGS · A YEAR', size: 80, y: 400 },
+        { a: tGive - .9, b: t17 + .05, big: 'The fat', big2: [['gives way', GOLDT]], caps: 'ON MOST OF THEIR SCANS', size: 88, y: 380 },
+        { a: tNoC - .4, b: t18 + .05, big: 'Nine men', caps: 'NO COMPARISON GROUP', size: 88, y: 400 },
+        { a: tFill - .6, b: s.b - .1, big: 'A shrunken organ', big2: [['filling back in', GOLDT]], size: 76, y: 380 },
+      ]);
     } };
 
   // ================================================================ D · WINTER (5.19–5.20)
@@ -333,8 +341,10 @@ export default async function c12(Tm, R) {
         for (let i = 0; i < 3; i++) { const ph = ((t * .6 + i / 3) % 1), k = span(t, tWin, tWin + .4) * Math.sin(Math.PI * ph); if (k <= 0) continue; ctx.fillStyle = rgba('#f4f6ff', .35 * k); ctx.beginPath(); ctx.arc(x + YH * .12 + ph * 50, GR - YH * .88 - ph * 26, 6 + ph * 14, 0, 7); ctx.fill(); }
       });
       K.snow(ctx, t, [0, 0, W, 860], 110, { a: .3 + .6 * span(t, tWin - .6, tWin + .4), seed: 520 });
-      K.say(ctx, t, { a: tFeel - .2, b: t20 + .05, big: 'The feeling', big2: 'would be simple', size: 80, y: 330 });
-      K.say(ctx, t, { a: tWin - .1, a2: tWell - .2, b: s.b + .3, big: 'Winter comes', big2: [['you stay ', null], ['well', GOLDT]], size: 84, y: 330 });
+      K.sayAll(ctx, t, [   // echoes in order: each leaves before the next rises (no two lines on top of each other)
+        { a: Math.max(tFeel - .2, s.a + .5), b: t20 + .05, big: 'The feeling', big2: 'would be simple', size: 80, y: 330 },   // critic: rises once the pull window is open (it peeked past the lens edge)
+        { a: tWin - .1, a2: tWell - .2, b: s.b + .3, big: 'Winter comes', big2: [['you stay ', null], ['well', GOLDT]], size: 84, y: 330 },
+      ]);
     } };
 
   return [A, B, C1, C2, D];

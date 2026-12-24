@@ -890,6 +890,12 @@ export function say(ctx, t, o) {
   line(o.big, y, u); if (o.big2) line(o.big2, y + lh, span(t, (o.a2 ?? a + .15) - .12, (o.a2 ?? a + .15) + .45) * outU);
   if (o.caps) { const ca = o.ca ?? a + .22, yc = y + (o.big2 ? lh : 0) + Math.round(size * .66); caps(ctx, o.caps, x + 4, yc, span(t, ca - .1, ca + .45) * outU, { size: o.capsSize ?? 26, col: o.capsCol || GOLD.lit, spacing: .2 }); }
 }
+// sayAll(ctx, t, list): several say() echoes of one shot in order (critic c12–c16, 24.12.; additive). Each echo's end b is clamped so it has
+//   faded out (b − .05) before the next one starts to rise (a − .12): two echo lines never stand on top of each other.
+export function sayAll(ctx, t, list, gap = .08) {
+  const L = list.filter(Boolean).slice().sort((p, q) => p.a - q.a);
+  L.forEach((o, i) => { const n = L[i + 1]; say(ctx, t, n ? { ...o, b: Math.min(o.b ?? 1e9, n.a - gap) } : o); });
+}
 // QFLASK: where the "?" over you stands at the end of the hook (H.18, wide bathroom) = where the lab flask of 1.01 stands (x, y foot, size)
 export const QFLASK = [960, 520, 150];
 // camKeys(KEYS): a keyed 2.5D camera. KEYS = [[t, z, cx, cy, sx, sy], …]: at time t the world point (cx, cy) sits on the screen point (sx, sy)

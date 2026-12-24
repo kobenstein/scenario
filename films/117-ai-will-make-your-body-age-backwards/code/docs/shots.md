@@ -286,7 +286,7 @@ Chunk = Szenendatei scenes/cNN.mjs (Builder B1 c01–c06 · B2 c07–c11 · B3 c
 | 6.11 | 14:11.1 | 1.1 | M | He didn't just say it. | die Zitatzeile bleibt, ein Stift setzt an | B | c15 |
 | 6.12 | 14:12.3 | 1.8 | M | He tested it on himself. | seine Figur mit einem Probenröhrchen | N | c15 |
 | 6.13 | 14:14.1 | 4.3 | E | On the same day, he sent his own sample to several test makers. | eine Probe teilt sich in mehrere Umschläge an mehrere Testfirmen: SAME DAY · SAME BODY | B | c15 |
-| C14 | 14:18.5 | 16.0 | C | [CLIP C14] | ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025; raus per Pull in die Einzelfigur von 6.14 |  | c15 |
+| C14 | 14:18.5 | 16.0 | C | [CLIP C14] | ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025; raus per Pull in die Einzelfigur von 6.14 |  | c15 |
 | 6.14 | 14:34.5 | 1.2 | E | One body. | eine Figur: ONE BODY | N | c15 |
 | 6.15 | 14:35.7 | 1.1 | E | One day. | ein Kalenderblatt: ONE DAY | B | c15 |
 | 6.16 | 14:36.8 | 2.7 | E | A spread of almost twenty years. | neun Messwerte fallen auf ein Lineal 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, sein Alter 53½ markiert, Klammer ≈ 20 YEARS | N * | c15 |

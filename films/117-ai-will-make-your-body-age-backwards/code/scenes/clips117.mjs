@@ -95,6 +95,6 @@ export default async function clips117(Tm, R) {
     clipShot(Tm, R, 'C4', '3.26', { into: [800, 200, 500], scrim: 1.9 }),   // B2 c08 S26: 3.26 MICE, NOT PEOPLE: the lab window F1 (white studio footage: stronger scrim)
     clipShot(Tm, R, 'C3', '3.38', { into: [1050, 330, 400] }),    // B2 c09: C3 pulls back into the opened promise note (S38 folds it shut: NEVER NEEDED); lower third bottom LEFT, the footage's Nobel logo sits bottom RIGHT
     // C6: AUDIO_ONLY, drawn by c13 (voice plate inside shot 5.28; its voice line flattens into the time axis of 5.32, c14: a matched cut)
-    clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400], lower: 'ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025' }),   // B3 c15: pulls back into the window of ONE envelope (6.14 ONE BODY); role/source/date checked in skript/clips-kandidaten.json (Optispan channel, 11.3.2025)
+    clipShot(Tm, R, 'C14', '6.14', { into: [760, 260, 400], lower: 'ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025' }),   // critic c12–c16: same wording as the HUD tag 6.06 and clips-kandidaten (Optispan, 11.3.2025)   // B3 c15: pulls back into the window of ONE envelope (6.14 ONE BODY); role/source/date checked in skript/clips-kandidaten.json (Optispan channel, 11.3.2025)
   ];
 }
