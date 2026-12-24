@@ -36,6 +36,7 @@ const NOTE_INTO = [1050, 330, 400];
 const KZ = 1.22, KF = [1240, 600], kz = (x, y) => [KF[0] + (x - KF[0]) * KZ, KF[1] + (y - KF[1]) * KZ];
 const MOON_S = [...kz(MOON[0], MOON[1]), MOON[2] * KZ];
 const LABW_S = (() => { const c = kz(LABW[0] + LABW[2] / 2, LABW[1] + LABW[3] / 2), k = KZ * 1.12; return [c[0] - LABW[2] * k / 2, c[1] - LABW[3] * k / 2, LABW[2] * k, LABW[3] * k]; })();   // C3 pulls back into this rect (scenes/clips117.mjs)
+const PKS = .5;   // the panel's scale at the 2006 end of the timeline (S40)
 const PANEL = [1250, 610], FACTORS = ['OCT4', 'SOX2', 'KLF4', 'MYC'];
 const TY = 660, X06 = 420, X26 = 1700, YX = (y) => X06 + (y - 2006) / 20 * (X26 - X06);
 
@@ -67,7 +68,7 @@ function lab(ctx, t, o = {}) {
     K.cell(ctx, t, 1250, 300, 210, { kind: 'embryo', u: o.embryoU ?? 1, glow: .4 + eg, seed: 6, book: { s: 120, lit: .5 + .5 * eg } });
     ctx.restore(); }
   // the panel with the four switches (it shrinks to the timeline in S40)
-  const pk = o.panelK ?? 0, px = lerp(PANEL[0], X06, pk), py = lerp(PANEL[1], 560, pk), sc = lerp(1, .34, pk);
+  const pk = o.panelK ?? 0, px = lerp(PANEL[0], X06, pk), py = lerp(PANEL[1], 560, pk), sc = lerp(1, PKS, pk);
   ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]); ctx.globalAlpha *= o.panelA ?? 1;
   ctx.fillStyle = rgba('#03061a', .45); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290 + 10, PANEL[1] - 95 + 14, 580, 220, 22); ctx.fill();
   ctx.fillStyle = K.lin(ctx, 0, PANEL[1] - 95, 0, PANEL[1] + 125, [[0, '#222d78'], [1, '#121a50']]); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290, PANEL[1] - 95, 580, 220, 22); ctx.fill();
@@ -190,7 +191,7 @@ export default async function c09(Tm, R) {
       ctx.save(); ctx.translate(dx, 0);
       // the panel at the 2006 end (two switches leave it at 3.46)
       const fly = sineIO(span(t, tTwo - .2, tTwo + 1.3));
-      ctx.save(); const px = lerp(PANEL[0], X06, k), py = lerp(PANEL[1], 560, k), sc = lerp(1, .34, k); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]);
+      ctx.save(); const px = lerp(PANEL[0], X06, k), py = lerp(PANEL[1], 560, k), sc = lerp(1, PKS, k); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]);
       ctx.fillStyle = K.lin(ctx, 0, PANEL[1] - 95, 0, PANEL[1] + 125, [[0, '#222d78'], [1, '#121a50']]); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290, PANEL[1] - 95, 580, 220, 22); ctx.fill(); ctx.strokeStyle = rgba(GOLD.shade, .7); ctx.lineWidth = 2.5; ctx.stroke();
       const tune = Math.sin(t * 7) * .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .4, 1.8);
       K.switches(ctx, t, PANEL[0], PANEL[1], { n: 4, s: 64, gap: 124, on: (i) => (i === 1 ? 1 - .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .7, 2.2) + tune : 1), labels: k < .5 ? FACTORS : null });   // starts exactly as S38 left it (all on)
@@ -208,7 +209,7 @@ export default async function c09(Tm, R) {
       }
       // the hand that tunes one switch (3.40)
       const th = s.w('by hand', 0, r40 + 3.4), hk = sineIO(span(t, th - 1.1, th - .2)) * (1 - expoIn(span(t, r41 - .3, r41 + .4)));
-      if (hk > 0) K.reachHand(ctx, X06 + (1 - 1.5) * 124 * .34 + 4, 560 - 110 * .34 * .6 - 600 * (1 - hk), 95, -.18, { a: clamp(hk * 3) });
+      if (hk > 0) K.reachHand(ctx, X06 + (1 - 1.5) * 124 * PKS + 4, 560 - 110 * PKS * .6 - 600 * (1 - hk), 95, -.18, { a: clamp(hk * 3) });
       // the machine at 2026 (3.44) · protein shapes stream in like words (3.45) · OPENAI redesigns two switches (3.46)
       const mu = span(t, tMach - .2, tMach + .6), D = [X26, 470];
       if (mu > 0) { K.ai(ctx, D[0], D[1], 52 * expoOut(mu), t, { a: clamp(mu * 2), think: span(t, r45, r45 + 1) + bump(t, tRed - .4, 1.4) }); ctx.strokeStyle = rgba(CY.base, .5 * mu); ctx.lineWidth = 2; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(D[0], D[1] + 60); ctx.lineTo(D[0], TY - 8); ctx.stroke(); ctx.setLineDash([]); }
@@ -218,7 +219,7 @@ export default async function c09(Tm, R) {
           ctx.beginPath(); ctx.moveTo(34, -8); ctx.lineTo(44, 0); ctx.lineTo(34, 8); ctx.stroke(); ctx.restore(); r(); } }
       caps(ctx, 'OPENAI', D[0], D[1] + 128, span(t, tOpen - .1, tOpen + .4) * (1 - span(t, MORPH - .6, MORPH)), { size: 24, col: CY.lit, align: 'center', spacing: .3 });
       // two switches fly from the panel into the disc …
-      if (fly > 0 && fly < 1) for (const i of [1, 2]) { const sx = lerp(PANEL[0], X06, k) + (i - 1.5) * 124 * .34, q = clamp(fly * 1.1 - (i - 1) * .1), x = lerp(sx, D[0], sineIO(q)), y = lerp(560, D[1], sineIO(q)) - Math.sin(Math.PI * q) * 180;
+      if (fly > 0 && fly < 1) for (const i of [1, 2]) { const sx = lerp(PANEL[0], X06, k) + (i - 1.5) * 124 * PKS, q = clamp(fly * 1.1 - (i - 1) * .1), x = lerp(sx, D[0], sineIO(q)), y = lerp(560, D[1], sineIO(q)) - Math.sin(Math.PI * q) * 180;
         ctx.save(); ctx.globalAlpha *= 1 - span(q, .85, 1); K.switches(ctx, t, x, y, { n: 1, s: 30, on: () => 1 }); ctx.restore(); }
       ctx.restore();
       // … and come out as two gold triangles that grow into the triangles of the rewind button (the morph carrier)

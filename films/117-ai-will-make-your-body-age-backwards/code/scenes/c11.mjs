@@ -118,7 +118,7 @@ export default async function c11(Tm, R) {
   const S31 = { id: '4.31', pre: 0, out: { k: 'fn', lead: .55, dur: 1.2, fn: (ctx, u, dA, dB) => { const e = quartIO(u), x = W * (1 - e); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip(); ctx.translate(-W * e, 0); dA(ctx); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(x, 0, W - x, H); ctx.clip(); ctx.translate(x, 0); dB(ctx); ctx.restore(); } },
     draw(ctx, t, s) {
       K.night(ctx, t, { dawn: .3, glow: [1330, 420, 950, .34], col: '#2e3d96', stars: 14, seed: 431 });
-      const cu = span(t, s.a - .4, s.a + .3), g = span(t, r32 - .2, r32 + .8), bl = span(t, r33 - .2, r33 + .6), q = span(t, r34 - .2, r34 + .6), dimCard = 1 - .8 * q;
+      const cu = span(t, s.a - .4, s.a + .3), g = span(t, r32 - .2, r32 + .8), bl = span(t, r33 - .2, r33 + .6), q = span(t, r34 - .2, r34 + .6), dimCard = 1 - .93 * q;
       // the card: rentosertib's result in small (two markers, the gap), the header
       if (cu > 0) { const [x, y, w, h] = RC; ctx.save(); ctx.globalAlpha *= clamp(cu * 2) * dimCard; ctx.fillStyle = rgba('#03061a', .45); ctx.fillRect(x + 10, y + 14, w, h); ctx.fillStyle = K.lin(ctx, 0, y, 0, y + h, [[0, '#222c74'], [1, '#161d58']]); ctx.beginPath(); ctx.roundRect(x, y, w, h, 16); ctx.fill(); ctx.strokeStyle = rgba('#8fa3e0', .45); ctx.lineWidth = 2; ctx.stroke();
         K.tablet(ctx, t, x + 60, y + 58, 22, {}); caps(ctx, 'RENTOSERTIB · RESULT', x + 100, y + 66, 1, { size: 20, col: GOLD.lit, spacing: .24 });
