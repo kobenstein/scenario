@@ -14,13 +14,15 @@
 //   H  (5.28–5.31 + C6, runs THROUGH the clip slot: C6 is AUDIO ONLY, the source picture is a podcast title card, never shown) the question
 //      in two halves WHICH | WHEN (the four icons under WHICH), 5.29 WHEN lights, 5.30 a calendar sheet TODAY falls in and is struck: NOT
 //      TODAY. 5.31 the halves part, ALEX ZHAVORONKOV rises as a name card (HIS MACHINES DESIGNED RENTOSERTIB, three cyan discs) → C6: our
-//      own voice plate (as B1 did for C7): his words rise at speaking pace (cue times measured on C6.mp4), "no drug" and "one year of life"
+//      own voice plate (as B1 did for C7): his words rise on their spoken times (clips_cfg word_t), "no drug" and "one year of life"
 //      in gold, an amber voice line follows his voice, the name card slides into the lower third ALEX ZHAVORONKOV · INSILICO MEDICINE ·
 //      ORIGINAL AUDIO · BIOCENTURY 2026. At the end of the clip the words go and the voice line FLATTENS to a straight line (y 650,
 //      x 160–1760) = the time axis 5.32 starts on (c14): a matched cut at the clip edge (clips117: C6 is AUDIO_ONLY, no clip shot).
 // IN : portal out of your coat sleeve (c12 D, armRect)   OUT: cut at the end of C6 onto the same flat line (c14 5.32)
 // Wow: 5.23 the suitcase glides up (chapter 5b). R gestures: 5.23 (the bundles refill, ‹‹).
 import * as K from '../lib/f117_kit.mjs';
+import fs from 'node:fs';
+let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8')); } catch {}
 const { W, H, P, rgba, mixHex, clamp, lerp, span, sineIO, quartIO, expoOut, back, caps, GOLD, AMBER, CY, ASH, DAWN, BATH, prng, halo, withCam, camPt, camPath, GOLDT } = K;
 
 const [MX, MY, MRX, MRY] = BATH.mirror;
@@ -213,11 +215,14 @@ export default async function c13(Tm, R) {
   const t29 = r('5.29'), t30 = r('5.30'), t31 = r('5.31');
   const tWhich = G('which part', t28, t28 + .1), tHalf = G('only half', t28, t28 + 1.7), tWhen = G('when', t29, t29 + .8), tToday = G('today', t30, t30 + .2);
   const tMan = G('man whose', t31, t31 + .3), tMach = G('machines', t31, t31 + .7), tRento = G('rentosertib', t31, t31 + 1.7);
-  // C6: his words, cue times measured on C6.mp4 (seconds into the clip; the gated source is silent between phrases). If the cut changes,
-  // re-measure (ffmpeg silencedetect) and update here; the words of each cue spread over its span by letters.
-  const CUES = [[.04, .96, 'There is no drug'], [1.62, 4.0, 'that has conclusively demonstrated'], [4.0, 5.7, 'the ability to give you'], [6.17, 7.49, 'one year of life'],
-    [8.13, 10.12, 'if you are a healthy,'], [10.25, 11.4, 'optimized individual'], [11.84, 13.54, 'in a proper clinical trial.']];
-  const PW = []; CUES.forEach(([a, b, txt], ci) => { const ws = txt.split(' '), L = ws.map((w) => w.length + 1), tot = L.reduce((p, q) => p + q, 0); let acc = 0; ws.forEach((w, k) => { PW.push({ w, t: C.start + lerp(a, b, acc / tot), gold: ci === 0 && k >= 2 || ci === 3 }); acc += L[k]; }); });
+  // C6: his words on their spoken times: clips_cfg 'word_t' (start of every word in s from the first sample of the cut, pocketsphinx forced
+  // alignment on the real C6 cut, 24.12.: 'There is no drug … optimized individual.', 11.44 s). Gold: "no drug" and "one year of life".
+  // Fallback (no word_t / placeholder): the words spread over the slot by letters.
+  const C6W = (CFG.C6 && CFG.C6.transcript || 'There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual.').split(' ').filter(Boolean);
+  const C6T = CFG.C6 && Array.isArray(CFG.C6.word_t) && CFG.C6.word_t.length === C6W.length && !C.placeholder ? CFG.C6.word_t : null;
+  const PW = (() => { const L = C6W.map((w) => w.length + 1), tot = L.reduce((p, q) => p + q, 0); let acc = 0; const a = .05, b = Math.max(a + 1, C.end - C.start - .6);
+    return C6W.map((w, k) => { const v = C6T ? C6T[k] : lerp(a, b, acc / tot); acc += L[k]; const lw = w.toLowerCase().replace(/[^a-z]/g, '');
+      return { w, t: C.start + v, gold: (k === 2 || k === 3) && /^(no|drug)$/.test(lw) || /^(one|year|of|life)$/.test(lw) && k > 10 && k < 17 }; }); })();
   const LOWER = 'INSILICO MEDICINE · ORIGINAL AUDIO · BIOCENTURY 2026';
   const VL = { y: 650, x0: 160, x1: 1760 };   // the voice line = the time axis of 5.32 (c14 starts on it)
   const H_ = { id: '5.28', pre: 0, out: { k: 'cut' },   // the clip edge: c14 5.32 starts on the same flat line
@@ -266,7 +271,8 @@ export default async function c13(Tm, R) {
       // the voice plate (C6): his words rise at speaking pace; the voice line follows him and flattens at the end
       if (plate > 0) {
         ctx.save(); ctx.globalAlpha *= plate;
-        const size = 62, x0 = 160, wmax = 1560, txt = PW.map((p) => p.w).join(' '), lines = K.wrap(txt, size, wmax), lh = size * 1.26, y0 = 250, wa = 1 - span(t, C.end - .05, C.end + .45); let n = 0;
+        const size = PW.length <= 26 ? 74 : 62, x0 = 160, wmax = 1560, txt = PW.map((p) => p.w).join(' '), lines = K.wrap(txt, size, wmax), lh = size * 1.26, y0 = PW.length <= 26 ? 280 : 250,   // 24.12.: real C6 cut 24 words: bigger type
+        wa = 1 - span(t, C.end - .05, C.end + .45); let n = 0;
         K.T(ctx, '“', x0 - 64, y0 + 20, { size: 150, serif: true, col: GOLD.lit, a: .55 * wa });
         if (wa > 0) lines.forEach((ln, i) => { let xx = x0; for (const wd of ln.split(' ')) { const p = PW[n] || { t: C.end, gold: false }, k = span(t, p.t - .1, p.t + .35) * wa; if (k > 0) K.maskLine(ctx, [[wd, 0]], xx, y0 + i * lh, size, K.rise(k), { glow: false, col: p.gold ? GOLDT : P.cream }); xx += K.measure(wd + ' ', size, true); n++; } });
         let act = 0; for (const p of PW) act += Math.exp(-((t - p.t - .12) ** 2) / .03); act = Math.min(1.2, act) * (1 - endK);

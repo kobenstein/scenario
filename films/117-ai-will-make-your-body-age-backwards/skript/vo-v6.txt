@@ -18,11 +18,11 @@ In a small city in New Zealand, researchers have followed about a thousand peopl
 
 At thirty-eight, nearly every one of them was measured, from their kidneys to their gums. Some of those bodies read under thirty. Some read over sixty. People who could have shared a birthday party, living a generation apart.
 
-For most of history, nobody could see that gap from the outside. A doctor looked at you and guessed. Now a machine looks, and it needs surprisingly little. [MID-ROLL]
+For most of history, nobody could see that gap from the outside. A doctor looked at you and guessed. Now a machine looks, and it needs surprisingly little.
 
 Take a single tube of your blood. Floating in it are thousands of proteins, tiny messages your organs release as they work. Each organ leaves its own handwriting. A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart. Then it judges how old each one looks.
 
-Your heart. Your liver. Your brain. Eleven separate readings from one sample.
+Your heart. Your liver. Your brain. Eleven separate readings from one sample. [MID-ROLL]
 
 No doctor could do that by eye. The pattern is spread across too many proteins, each one shifting by a hair. A machine doesn't need to understand why they shift. It only needs to have seen enough bodies to know what a younger one looks like.
 

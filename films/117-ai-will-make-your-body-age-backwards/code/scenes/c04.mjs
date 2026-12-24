@@ -258,11 +258,13 @@ export default async function c04(Tm, R) {
   const T3 = { id: '1.15', out: mr1 ? { k: 'cut' } : { k: 'fn', lead: .3, dur: .7, fn: (ctx, u, dA, dB) => { dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - sineIO(u); dA(ctx); ctx.restore(); } },   // no mid-roll here: dissolve on the same line
     draw(ctx, t, s) {
       const c = cam3(t), t16 = r('1.16'), tGuess = s.w('guessed', 0, r('1.15') + 1.6), tMach = s.w('a machine looks', 0, t16 + .1), tLittle = s.w('surprisingly little', 0, t16 + 3.2);
-      const tEnd = mr1 ? Tm.MR(mr1) : r('2.01'), sink = sineIO(span(t, tEnd - 1.3, tEnd - .25));
+      // 24.12.: mid-roll 1 moved behind 2.09 (first mid-roll >= 2:00) -> no MR here: the room has sunk and the echo has left before the 0.7-s dissolve onto the same line (seam 111.1: the room no longer ghosts back in); once
+      // sunk, the town is not drawn at all (under the dissolve's alpha the room leaked through the night overlay: room·a·(1−a))
+      const tEnd = mr1 ? Tm.MR(mr1) : r('2.01') - .75, sink = sineIO(span(t, tEnd - 1.3, tEnd - .25));
       const morph = sineIO(span(t, tMach - .1, tMach + 1.1));
       // screen position of the disc after the morph: the line must stand at x 960
       const carry = 1 - span(t, r('1.15') + .1, r('1.15') + 1.1);
-      town(ctx, t, c, { win: (i) => (WINS[i][5] === 'doc' ? lerp(winT2(i, t), .9, span(t, r('1.15'), r('1.15') + .8)) : winT2(i, t)), sign: signT2(t), after: (w) => { if (carry > 0) { w.save(); w.globalAlpha *= carry; rowLayer(w, t); w.restore(); } inWindow(w, DOCWIN, (q) => {
+      if (sink < .999) town(ctx, t, c, { win: (i) => (WINS[i][5] === 'doc' ? lerp(winT2(i, t), .9, span(t, r('1.15'), r('1.15') + .8)) : winT2(i, t)), sign: signT2(t), after: (w) => { if (carry > 0) { w.save(); w.globalAlpha *= carry; rowLayer(w, t); w.restore(); } inWindow(w, DOCWIN, (q) => {
         room(q, t, DROOMH, .55);
         q.fillStyle = '#2a1d3a'; q.fillRect(260, 520, 520, 26); q.fillRect(300, 546, 18, 190); q.fillRect(720, 546, 18, 190);   // the desk
         K.du(q, 210, 700, 420, { view: 'side', hood: false, light: 1, back: .2, rim: AMBER.lit, look: .2 });

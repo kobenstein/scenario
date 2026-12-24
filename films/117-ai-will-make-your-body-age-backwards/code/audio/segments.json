@@ -42,7 +42,6 @@
   "script": "For most of history, nobody could see that gap from the outside. A doctor looked at you and guessed. Now a machine looks, and it needs surprisingly little.",
   "chars": 155,
   "tag": "calm, conversational",
-  "midroll": true,
   "seed": 4301
  },
  {
@@ -52,6 +51,7 @@
   "script": "Take a single tube of your blood. Floating in it are thousands of proteins, tiny messages your organs release as they work. Each organ leaves its own handwriting. A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart. Then it judges how old each one looks.\n\nYour heart. Your liver. Your brain. Eleven separate readings from one sample.",
   "chars": 395,
   "tag": "calm, conversational",
+  "midroll": true,
   "seed": 4301
  },
  {
@@ -106,14 +106,14 @@
   "slot": true,
   "speaker": "Alex Zhavoronkov",
   "role": "founder and CEO, Insilico Medicine",
-  "source": "CIcRu_wUOE0 49:38-49:50",
-  "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 49:38–49:50, 'uh' cleaned in the wording). Check the wording on the cut, then correct transcript/cues/align here.",
-  "wording": "So I can actually predict your age by, you know, photo better than I can predict it by just looking at you. Or I can do the same or even better on any molecular data that changes in time.",
+  "source": "CIcRu_wUOE0 49:37.7-49:46.3",
+  "tc_note": "Cut 24.12.2026 from C7.mp4 (Jakob's MacBook download from 49:36, AV1/Opus -> H.264/AAC, 16.0 s; podcast title card, AUDIO ONLY): file 1.70-10.255 s = 8.56 s, the first sentence without its leading 'So' (cut at the end of the 'o' glide, file 1.69-1.70 s: centroid minimum, Whisper hears 'I can actually…'; starts on 'I', ends after 'looking at you.' in the pause before 'Or I can do the same...'). Whisper (faster-whisper medium.en word level + fal-ai/wizper). Shortened so C7 + C6 (same video CIcRu_wUOE0) stay <= 20 s (clip-schritt.md); the second sentence ('Or I can do the same or even better on any molecular data that changes in time') is cut off by the download at 'data' and was dropped. The source sound is ~6-8 dB quieter than the other clips: build_vo.py brings every clip to the voice's speech level.",
+  "wording": "I can actually predict your age by, you know, photo better than I can predict it by just looking at you.",
   "est_dur": 12.0,
   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "lt_name": "ALEX ZHAVORONKOV",
   "lt_sub": "ORIGINAL FOOTAGE · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
-  "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2978s"
+  "url": "https://www.youtube.com/watch?v=CIcRu_wUOE0&t=2977s"
  },
  {
   "id": "t11",
@@ -160,7 +160,7 @@
   "speaker": "Harvard Medical School",
   "role": "explainer video on the Cell study (ICE mice), narrator not named on screen",
   "source": "PYjPqq8P70s 4:06.0-4:21.0",
-  "tc_note": "Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only).",
+  "tc_note": "Cut 23.12.2026 from the download (C4.mkv, file 5,95–20,92 s = 14,98 s, 1080p29,97): starts on 'We used to think', ends after 'again.' before 'And if we can do that'. Whisper (wizper + whisper word level) hears 'lines of a recipe', NOT 'parts' (clips-kandidaten.json): wording follows the audio. The source has a MUSIC BED (about -29 dB under the speech, -20 LU): the clip sound in C4.mp4 is the Demucs vocals stem (htdemucs_ft, 4 shifts), music down to about -44 dB; C4-originalton.mp4 keeps the original mix (local only). 24.12.2026: PICTURE in-point 0.40 s later (pic_in): the source cuts from the mouse B-roll to the speaker at file 0.334 s; the sound still starts on 'We used to think' (moving the sound in-point would cut 'We used'), the picture holds the first speaker frame (0.40 s) for the first 0.40 s of the slot, under the portal in, then runs in sync.",
   "wording": "We used to think that aging was like lines of a recipe being erased. Once a mutation occurred, the DNA code was lost forever. But now we know that cells still have the DNA intact. We just need to teach them how to read that code again.",
   "est_dur": 15.0,
   "lower_third": "ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 2023",
@@ -194,14 +194,14 @@
   "slot": true,
   "speaker": "Shinya Yamanaka",
   "role": "Nobel laureate 2012, Kyoto University",
-  "source": "wo1otwG2nu0 0:40-1:05",
-  "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 0:40–1:05). Check the wording on the cut, then correct transcript/cues/align here.",
-  "wording": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's true story.",
+  "source": "wo1otwG2nu0 0:53.1-1:06.3",
+  "tc_note": "Cut 24.12.2026 from C3.mp4 (Jakob's MacBook download from 0:38, 29.1 s, H.264 25 fps; audio Opus -> AAC, video copied): file 15.05-28.31 s = 13.26 s, starts on 'After 10 years' (the pause after '...but it's OK.'), ends after 'true story.' before the room laughs. Inside the cut the source itself cuts to the listening students (file 22.4-26.7 s: two audience shots), Yamanaka before and after. Nobel Prize Inspiration Initiative logo bottom right (lower third bottom left). Wording checked on the cut: faster-whisper medium.en and fal-ai/wizper both hear 'It's a true story.' (clips-kandidaten.json wrote 'It's true story'); the 'a' is short (~40 ms).",
+  "wording": "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's a true story.",
   "est_dur": 15.0,
   "lower_third": "ORIGINAL FOOTAGE · SHINYA YAMANAKA · NOBEL LAUREATE · NOBEL PRIZE, 2017",
   "lt_name": "SHINYA YAMANAKA",
   "lt_sub": "ORIGINAL FOOTAGE · NOBEL LAUREATE · NOBEL PRIZE, 2017",
-  "url": "https://www.youtube.com/watch?v=wo1otwG2nu0&t=40s"
+  "url": "https://www.youtube.com/watch?v=wo1otwG2nu0&t=53s"
  },
  {
   "id": "t17",
@@ -350,9 +350,9 @@
   "slot": true,
   "speaker": "Alex Zhavoronkov",
   "role": "founder and CEO, Insilico Medicine",
-  "source": "CIcRu_wUOE0 35:57.2-36:11.0",
-  "tc_note": "Cut 23.12.2026 from the download (C6.webm, file 7,22–21,00 s = 13,84 s, 1080x1080 25 fps): starts on 'There' (tested with Whisper: 'There is no drug…', no 'that' before it), ends after 'trial.' in the silent pause (20,80–21,15 s) before 'So there is nothing out there…'. The second sentence (a restatement, to 24,44 s) is left out so the clip stays inside 4–15 s (clip_check green); the full cut with both sentences (17,24 s) lies next to it as clips/C6-voll.mp4. Pauses inside are digitally silent (gated source, -90 dB): no 'uh'. No other voice, no music. Together with C7 from the same video ~25,8 s: over the 20-s-per-source rule (clip-schritt.md), which clip_check does not see because the two URLs differ by &t= (open point).",
-  "wording": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual in a proper clinical trial.",
+  "source": "CIcRu_wUOE0 35:57.2-36:08.6",
+  "tc_note": "Cut 23.12.2026 from the download (C6.webm, file 7,22-21,00 s -> C6.mp4 1080x1080 25 fps, starts on 'There'); 24.12.2026 shortened to C6.mp4 0-11.44 s (the final l of individual has decayed to -61 dB): ends after 'optimized individual.' in the gated silence (11.42-11.84 s) before 'in a proper clinical trial.', so C7 + C6 from the same video CIcRu_wUOE0 stay <= 20 s (clip-schritt.md; clip_check.py now counts one source per YouTube ID). The core statement stays whole: no drug has conclusively shown one more year of life for a healthy person. Pauses digitally silent (-90 dB), no other voice, no music. AUDIO ONLY (podcast title card). Full cut with both sentences: clips/C6-voll.mp4.",
+  "wording": "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual.",
   "est_dur": 13.8,
   "lower_third": "ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · THE BIOCENTURY SHOW, DEC 2026",
   "lt_name": "ALEX ZHAVORONKOV",
@@ -421,14 +421,14 @@
   "slot": true,
   "speaker": "Matt Kaeberlein",
   "role": "aging researcher, CEO of Optispan",
-  "source": "8mlRkXZFvi8 7:28-7:48",
-  "tc_note": "PLACEHOLDER: cut comes from Jakob's machine (clips-kandidaten.json 7:28–7:48). He says 'eight tests' but names nine numbers: check on the cut, then correct transcript/cues/align here.",
-  "wording": "At the time I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
+  "source": "8mlRkXZFvi8 7:30.4-7:44.6",
+  "tc_note": "Cut 24.12.2026 from C14.mp4 (Jakob's MacBook download from 7:26, 24.0 s, AV1/Opus -> H.264/AAC 29.97 fps): file 4.38-18.60 s = 14.22 s, in-point after the source's camera cut at 4.30 s (side angle -> front), starts on 'At the time', ends after 'so all over the map' in the breath before 'completely useless for anything other than entertainment purposes, and I have to say...' (that sentence runs on, so it is left out to end on a whole thought inside 15 s). He says 'I did eight tests' just before the cut (file 0-4.1 s, not in the clip) and names nine numbers: the VO and the picture keep the nine values.",
+  "wording": "At the time, I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map.",
   "est_dur": 15.0,
-  "lower_third": "ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN · MARCH 2025",
+  "lower_third": "ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025",
   "lt_name": "MATT KAEBERLEIN",
-  "lt_sub": "ORIGINAL FOOTAGE · OPTISPAN · MARCH 2025",
-  "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=448s"
+  "lt_sub": "ORIGINAL FOOTAGE · OPTISPAN PODCAST · 11 MARCH 2025",
+  "url": "https://www.youtube.com/watch?v=8mlRkXZFvi8&t=450s"
  },
  {
   "id": "t38",

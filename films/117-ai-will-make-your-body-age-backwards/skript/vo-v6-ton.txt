@@ -18,11 +18,11 @@ In a small city in New Zealand, researchers have followed about a thousand peopl
 
 At thirty-eight, nearly every one of them was measured, from their kidneys to their gums. Some of those bodies read under thirty. Some read over sixty. People who could have shared a birthday party, living a generation apart.
 
-For most of history, nobody could see that gap from the outside. A doctor looked at you and guessed. Now a machine looks, and it needs surprisingly little. [MID-ROLL]
+For most of history, nobody could see that gap from the outside. A doctor looked at you and guessed. Now a machine looks, and it needs surprisingly little.
 
 Take a single tube of your blood. Floating in it are thousands of proteins, tiny messages your organs release as they work. Each organ leaves its own handwriting. A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart. Then it judges how old each one looks.
 
-Your heart. Your liver. Your brain. Eleven separate readings from one sample.
+Your heart. Your liver. Your brain. Eleven separate readings from one sample. [MID-ROLL]
 
 No doctor could do that by eye. The pattern is spread across too many proteins, each one shifting by a hair. A machine doesn't need to understand why they shift. It only needs to have seen enough bodies to know what a younger one looks like.
 
@@ -40,7 +40,7 @@ Imagine that at the optician one day. A flash of light, a few seconds of waiting
 
 Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age.
 
-[CLIP C7: Alex Zhavoronkov, CIcRu_wUOE0 49:38-49:50, "So I can actually predict your age by, you know, photo better than I can predict it by just looking at you. Or I can do the same or even better on any molecular data that changes in time."]
+[CLIP C7: Alex Zhavoronkov, CIcRu_wUOE0 49:37.7-49:46.3, "I can actually predict your age by, you know, photo better than I can predict it by just looking at you."]
 
 If he's right, the most revealing medical test of your life might not need a needle at all.
 
@@ -70,7 +70,7 @@ But habits can only nudge. To truly rewind, someone has to reach inside the cell
 
 The way in was found twenty years ago, in Kyoto. Shinya Yamanaka had become a doctor at his father's urging, then left the clinic because he felt powerless there. He went looking for the switches that keep an embryo young. The project was so risky that he made a young colleague an unusual promise.
 
-[CLIP C3: Shinya Yamanaka, wo1otwG2nu0 0:40-1:05, "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's true story."]
+[CLIP C3: Shinya Yamanaka, wo1otwG2nu0 0:53.1-1:06.3, "After 10 years, I'm going to have a small clinic. I have a medical license and I'm going to hire you as a receptionist. So, don't worry. It's a true story."]
 
 The colleague never needed that job. The switches were real. And for almost two decades after that, every new version of them was tuned by hand. One careful guess. One experiment. Often one year at a time.
 
@@ -118,7 +118,7 @@ Which part comes back first is only half of that question. The other half is whe
 
 Not today. Even the man whose machines designed rentosertib says so.
 
-[CLIP C6: Alex Zhavoronkov, CIcRu_wUOE0 35:57.2-36:11.0, "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual in a proper clinical trial."]
+[CLIP C6: Alex Zhavoronkov, CIcRu_wUOE0 35:57.2-36:08.6, "There is no drug that has conclusively demonstrated the ability to give you one year of life if you are a healthy, optimized individual."]
 
 Here is a realistic range, not a promise. If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold. A reverse aging treatment you take simply because you're getting older is further out. Think of your late sixties or your seventies. Software can line up better candidates. It can't make a human body heal on a faster schedule.
 
@@ -138,7 +138,7 @@ Matt Kaeberlein has spent his career studying aging. He is not against the scien
 
 He didn't just say it. He tested it on himself. On the same day, he sent his own sample to several test makers.
 
-[CLIP C14: Matt Kaeberlein, 8mlRkXZFvi8 7:28-7:48, "At the time I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map."]
+[CLIP C14: Matt Kaeberlein, 8mlRkXZFvi8 7:30.4-7:44.6, "At the time, I was 53 years old, 53 and a half years old chronologically, and the results I got back were 43, 45, 48, 56, 57, 57, 60, 61, 61. So all over the map."]
 
 One body. One day. A spread of almost twenty years.
 

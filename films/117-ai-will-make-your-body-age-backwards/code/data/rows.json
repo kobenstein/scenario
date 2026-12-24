@@ -365,7 +365,7 @@
 {
 "id": "1.16",
 "start": 106.2,
-"dur": 5.2,
+"dur": 4.8,
 "sec": "1",
 "text": "Now a machine looks, and it needs surprisingly little.",
 "type": "E",
@@ -375,7 +375,7 @@
 },
 {
 "id": "2.01",
-"start": 111.4,
+"start": 111.0,
 "dur": 2.34,
 "sec": "2",
 "text": "Take a single tube of your blood.",
@@ -386,7 +386,7 @@
 },
 {
 "id": "2.02",
-"start": 113.74,
+"start": 113.34,
 "dur": 5.8,
 "sec": "2",
 "text": "Floating in it are thousands of proteins, tiny messages your organs release as they work.",
@@ -397,7 +397,7 @@
 },
 {
 "id": "2.03",
-"start": 119.54,
+"start": 119.14,
 "dur": 2.49,
 "sec": "2",
 "text": "Each organ leaves its own handwriting.",
@@ -408,7 +408,7 @@
 },
 {
 "id": "2.04",
-"start": 122.03,
+"start": 121.63,
 "dur": 6.47,
 "sec": "2",
 "text": "A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart.",
@@ -419,7 +419,7 @@
 },
 {
 "id": "2.05",
-"start": 128.5,
+"start": 128.1,
 "dur": 2.74,
 "sec": "2",
 "text": "Then it judges how old each one looks.",
@@ -430,7 +430,7 @@
 },
 {
 "id": "2.06",
-"start": 131.24,
+"start": 130.84,
 "dur": 1.03,
 "sec": "2",
 "text": "Your heart.",
@@ -441,7 +441,7 @@
 },
 {
 "id": "2.07",
-"start": 132.27,
+"start": 131.87,
 "dur": 0.93,
 "sec": "2",
 "text": "Your liver.",
@@ -452,7 +452,7 @@
 },
 {
 "id": "2.08",
-"start": 133.2,
+"start": 132.8,
 "dur": 1.04,
 "sec": "2",
 "text": "Your brain.",
@@ -463,8 +463,8 @@
 },
 {
 "id": "2.09",
-"start": 134.24,
-"dur": 3.45,
+"start": 133.84,
+"dur": 4.4,
 "sec": "2",
 "text": "Eleven separate readings from one sample.",
 "type": "E",
@@ -474,7 +474,7 @@
 },
 {
 "id": "2.10",
-"start": 137.69,
+"start": 138.24,
 "dur": 2.14,
 "sec": "2",
 "text": "No doctor could do that by eye.",
@@ -485,7 +485,7 @@
 },
 {
 "id": "2.11",
-"start": 139.83,
+"start": 140.38,
 "dur": 4.8,
 "sec": "2",
 "text": "The pattern is spread across too many proteins, each one shifting by a hair.",
@@ -496,7 +496,7 @@
 },
 {
 "id": "2.12",
-"start": 144.63,
+"start": 145.18,
 "dur": 2.81,
 "sec": "2",
 "text": "A machine doesn't need to understand why they shift.",
@@ -507,7 +507,7 @@
 },
 {
 "id": "2.13",
-"start": 147.44,
+"start": 147.99,
 "dur": 4.0,
 "sec": "2",
 "text": "It only needs to have seen enough bodies to know what a younger one looks like.",
@@ -518,7 +518,7 @@
 },
 {
 "id": "2.14",
-"start": 151.44,
+"start": 151.99,
 "dur": 2.66,
 "sec": "2",
 "text": "And it keeps turning up something unsettling.",
@@ -529,7 +529,7 @@
 },
 {
 "id": "2.15",
-"start": 154.1,
+"start": 154.65,
 "dur": 5.47,
 "sec": "2",
 "text": "Nearly one in five people carries one organ that has quietly run far ahead of the rest.",
@@ -540,7 +540,7 @@
 },
 {
 "id": "2.16",
-"start": 159.57,
+"start": 160.12,
 "dur": 4.04,
 "sec": "2",
 "text": "You can feel perfectly fine and still have one part of you racing.",
@@ -551,7 +551,7 @@
 },
 {
 "id": "2.17",
-"start": 163.61,
+"start": 164.16,
 "dur": 1.01,
 "sec": "2",
 "text": "Nothing hurts.",
@@ -562,7 +562,7 @@
 },
 {
 "id": "2.18",
-"start": 164.62,
+"start": 165.17,
 "dur": 1.65,
 "sec": "2",
 "text": "Nothing shows.",
@@ -573,7 +573,7 @@
 },
 {
 "id": "2.19",
-"start": 166.27,
+"start": 166.82,
 "dur": 4.81,
 "sec": "2",
 "text": "Imagine learning at forty-five that the problem is your kidneys, not your heart.",
@@ -584,7 +584,7 @@
 },
 {
 "id": "2.20",
-"start": 171.08,
+"start": 171.63,
 "dur": 4.48,
 "sec": "2",
 "text": "Every choice about food, sleep and checkups suddenly has a target.",
@@ -595,7 +595,7 @@
 },
 {
 "id": "2.21",
-"start": 175.56,
+"start": 176.11,
 "dur": 1.06,
 "sec": "2",
 "text": "Now flip it.",
@@ -606,7 +606,7 @@
 },
 {
 "id": "2.22",
-"start": 176.62,
+"start": 177.17,
 "dur": 2.87,
 "sec": "2",
 "text": "Some people carry organs that read young.",
@@ -617,7 +617,7 @@
 },
 {
 "id": "2.23",
-"start": 179.49,
+"start": 180.04,
 "dur": 6.88,
 "sec": "2",
 "text": "When the brain and the immune system both came out young, the risk of dying during the study was less than half as high.",
@@ -628,7 +628,7 @@
 },
 {
 "id": "2.24",
-"start": 186.37,
+"start": 186.92,
 "dur": 3.07,
 "sec": "2",
 "text": "So a racing organ isn't a sentence.",
@@ -639,7 +639,7 @@
 },
 {
 "id": "2.25",
-"start": 189.44,
+"start": 189.99,
 "dur": 1.18,
 "sec": "2",
 "text": "It's an address.",
@@ -650,7 +650,7 @@
 },
 {
 "id": "2.26",
-"start": 190.62,
+"start": 191.17,
 "dur": 2.01,
 "sec": "2",
 "text": "It tells you where to look first.",
@@ -661,7 +661,7 @@
 },
 {
 "id": "2.27",
-"start": 192.63,
+"start": 193.18,
 "dur": 5.66,
 "sec": "2",
 "text": "For now, these blood readings live mostly in research labs, not in your doctor's office.",
@@ -672,7 +672,7 @@
 },
 {
 "id": "2.28",
-"start": 198.29,
+"start": 198.84,
 "dur": 2.26,
 "sec": "2",
 "text": "And blood isn't the only window.",
@@ -683,7 +683,7 @@
 },
 {
 "id": "2.29",
-"start": 200.55,
+"start": 201.1,
 "dur": 6.54,
 "sec": "2",
 "text": "The back of your eye is the one place a doctor can see your blood vessels and nerves directly, without cutting anything.",
@@ -694,7 +694,7 @@
 },
 {
 "id": "2.30",
-"start": 207.09,
+"start": 207.64,
 "dur": 4.55,
 "sec": "2",
 "text": "Show artificial intelligence a single photo of it, and it will estimate your age.",
@@ -705,7 +705,7 @@
 },
 {
 "id": "2.31",
-"start": 211.64,
+"start": 212.19,
 "dur": 5.08,
 "sec": "2",
 "text": "When its guess runs well ahead of the calendar, that gap tends to follow your health.",
@@ -716,7 +716,7 @@
 },
 {
 "id": "2.32",
-"start": 216.72,
+"start": 217.27,
 "dur": 2.35,
 "sec": "2",
 "text": "Imagine that at the optician one day.",
@@ -727,7 +727,7 @@
 },
 {
 "id": "2.33",
-"start": 219.07,
+"start": 219.62,
 "dur": 8.03,
 "sec": "2",
 "text": "A flash of light, a few seconds of waiting, and next to your new prescription, a second number nobody has ever shown you before.",
@@ -738,7 +738,7 @@
 },
 {
 "id": "2.34",
-"start": 227.1,
+"start": 227.65,
 "dur": 8.49,
 "sec": "2",
 "text": "Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age.",
@@ -749,8 +749,8 @@
 },
 {
 "id": "C7",
-"start": 235.59,
-"dur": 12.96,
+"start": 236.14,
+"dur": 9.52,
 "sec": "2",
 "text": "[CLIP C7]",
 "type": "C",
@@ -760,7 +760,7 @@
 },
 {
 "id": "2.35",
-"start": 248.55,
+"start": 245.66,
 "dur": 5.8,
 "sec": "2",
 "text": "If he's right, the most revealing medical test of your life might not need a needle at all.",
@@ -771,7 +771,7 @@
 },
 {
 "id": "2.36",
-"start": 254.35,
+"start": 251.46,
 "dur": 2.39,
 "sec": "2",
 "text": "So your age isn't one number.",
@@ -782,7 +782,7 @@
 },
 {
 "id": "2.37",
-"start": 256.74,
+"start": 253.84,
 "dur": 1.5,
 "sec": "2",
 "text": "It's a set of readings.",
@@ -793,7 +793,7 @@
 },
 {
 "id": "2.38",
-"start": 258.24,
+"start": 255.34,
 "dur": 2.39,
 "sec": "2",
 "text": "Scientists call them aging clocks.",
@@ -804,7 +804,7 @@
 },
 {
 "id": "2.39",
-"start": 260.63,
+"start": 257.74,
 "dur": 4.23,
 "sec": "2",
 "text": "And unlike the date on your birth certificate, a clock can move.",
@@ -815,7 +815,7 @@
 },
 {
 "id": "2.40",
-"start": 264.86,
+"start": 261.96,
 "dur": 5.34,
 "sec": "2",
 "text": "But what is actually moving, while one of those clocks runs ahead?",
@@ -826,7 +826,7 @@
 },
 {
 "id": "3.01",
-"start": 270.2,
+"start": 267.31,
 "dur": 2.73,
 "sec": "3",
 "text": "We tend to picture aging as rust.",
@@ -837,7 +837,7 @@
 },
 {
 "id": "3.02",
-"start": 272.93,
+"start": 270.04,
 "dur": 4.62,
 "sec": "3",
 "text": "What's worn out stays worn out, and the best you can do is slow it down.",
@@ -848,7 +848,7 @@
 },
 {
 "id": "3.03",
-"start": 277.55,
+"start": 274.65,
 "dur": 3.53,
 "sec": "3",
 "text": "For a large part of aging, that picture may be wrong.",
@@ -859,7 +859,7 @@
 },
 {
 "id": "3.04",
-"start": 281.08,
+"start": 278.19,
 "dur": 3.01,
 "sec": "3",
 "text": "Every cell in your body carries the same book.",
@@ -870,7 +870,7 @@
 },
 {
 "id": "3.05",
-"start": 284.09,
+"start": 281.19,
 "dur": 1.8,
 "sec": "3",
 "text": "The book is your DNA.",
@@ -881,7 +881,7 @@
 },
 {
 "id": "3.06",
-"start": 285.89,
+"start": 283.0,
 "dur": 3.56,
 "sec": "3",
 "text": "A nerve cell and a skin cell hold identical copies.",
@@ -892,7 +892,7 @@
 },
 {
 "id": "3.07",
-"start": 289.45,
+"start": 286.56,
 "dur": 3.65,
 "sec": "3",
 "text": "What makes them different is which pages they keep open.",
@@ -903,7 +903,7 @@
 },
 {
 "id": "3.08",
-"start": 293.1,
+"start": 290.2,
 "dur": 4.75,
 "sec": "3",
 "text": "Tiny chemical marks hold some pages open and press others shut.",
@@ -914,7 +914,7 @@
 },
 {
 "id": "3.09",
-"start": 297.85,
+"start": 294.95,
 "dur": 2.54,
 "sec": "3",
 "text": "Over the years, those marks drift.",
@@ -925,7 +925,7 @@
 },
 {
 "id": "3.10",
-"start": 300.39,
+"start": 297.5,
 "dur": 2.7,
 "sec": "3",
 "text": "A page that should stay closed falls open.",
@@ -936,7 +936,7 @@
 },
 {
 "id": "3.11",
-"start": 303.09,
+"start": 300.19,
 "dur": 3.52,
 "sec": "3",
 "text": "A page the cell badly needs gets pressed shut.",
@@ -947,7 +947,7 @@
 },
 {
 "id": "3.12",
-"start": 306.61,
+"start": 303.71,
 "dur": 2.06,
 "sec": "3",
 "text": "The book itself is mostly fine.",
@@ -958,7 +958,7 @@
 },
 {
 "id": "3.13",
-"start": 308.67,
+"start": 305.77,
 "dur": 2.34,
 "sec": "3",
 "text": "The cell has just lost its place.",
@@ -969,7 +969,7 @@
 },
 {
 "id": "3.14",
-"start": 311.01,
+"start": 308.12,
 "dur": 2.47,
 "sec": "3",
 "text": "That's why those skin cells could remember.",
@@ -980,7 +980,7 @@
 },
 {
 "id": "3.15",
-"start": 313.48,
+"start": 310.58,
 "dur": 2.13,
 "sec": "3",
 "text": "Nothing in their book had been torn out.",
@@ -991,7 +991,7 @@
 },
 {
 "id": "3.16",
-"start": 315.61,
+"start": 312.71,
 "dur": 2.36,
 "sec": "3",
 "text": "It had only been misfiled.",
@@ -1002,7 +1002,7 @@
 },
 {
 "id": "3.17",
-"start": 317.97,
+"start": 315.07,
 "dur": 3.65,
 "sec": "3",
 "text": "In mice, scientists tested that idea head on.",
@@ -1013,7 +1013,7 @@
 },
 {
 "id": "3.18",
-"start": 321.62,
+"start": 318.73,
 "dur": 4.65,
 "sec": "3",
 "text": "They scrambled the marks on purpose, without changing the DNA code itself.",
@@ -1024,7 +1024,7 @@
 },
 {
 "id": "3.19",
-"start": 326.27,
+"start": 323.38,
 "dur": 1.93,
 "sec": "3",
 "text": "The mice aged faster.",
@@ -1035,7 +1035,7 @@
 },
 {
 "id": "3.20",
-"start": 328.2,
+"start": 325.31,
 "dur": 1.37,
 "sec": "3",
 "text": "Their fur greyed.",
@@ -1046,7 +1046,7 @@
 },
 {
 "id": "3.21",
-"start": 329.57,
+"start": 326.68,
 "dur": 1.77,
 "sec": "3",
 "text": "Their bodies weakened.",
@@ -1057,7 +1057,7 @@
 },
 {
 "id": "3.22",
-"start": 331.34,
+"start": 328.44,
 "dur": 4.35,
 "sec": "3",
 "text": "Then the team set the marks back, and the same mice grew younger again.",
@@ -1068,7 +1068,7 @@
 },
 {
 "id": "3.23",
-"start": 335.69,
+"start": 332.8,
 "dur": 1.8,
 "sec": "3",
 "text": "Their clocks didn't just stop.",
@@ -1079,7 +1079,7 @@
 },
 {
 "id": "3.24",
-"start": 337.49,
+"start": 334.6,
 "dur": 1.61,
 "sec": "3",
 "text": "They ran backwards.",
@@ -1090,7 +1090,7 @@
 },
 {
 "id": "3.25",
-"start": 339.1,
+"start": 336.2,
 "dur": 3.91,
 "sec": "3",
 "text": "The Harvard lab behind that experiment explained it like this.",
@@ -1101,7 +1101,7 @@
 },
 {
 "id": "C4",
-"start": 343.01,
+"start": 340.12,
 "dur": 16.0,
 "sec": "3",
 "text": "[CLIP C4]",
@@ -1112,7 +1112,7 @@
 },
 {
 "id": "3.26",
-"start": 359.01,
+"start": 356.11,
 "dur": 2.04,
 "sec": "3",
 "text": "Mice, not people.",
@@ -1123,7 +1123,7 @@
 },
 {
 "id": "3.27",
-"start": 361.05,
+"start": 358.15,
 "dur": 2.83,
 "sec": "3",
 "text": "But it means the drift runs in both directions.",
@@ -1134,7 +1134,7 @@
 },
 {
 "id": "3.28",
-"start": 363.88,
+"start": 360.98,
 "dur": 7.97,
 "sec": "3",
 "text": "Plenty of people are already trying to push their own drift backwards, with sleep, training and food, and a reading before and after.",
@@ -1145,7 +1145,7 @@
 },
 {
 "id": "3.29",
-"start": 371.85,
+"start": 368.95,
 "dur": 4.63,
 "sec": "3",
 "text": "Simon follows exactly that kind of self-testing on his channel, Life Unlimited.",
@@ -1156,7 +1156,7 @@
 },
 {
 "id": "3.30",
-"start": 376.48,
+"start": 373.58,
 "dur": 2.47,
 "sec": "3",
 "text": "His question is the unglamorous one.",
@@ -1167,7 +1167,7 @@
 },
 {
 "id": "3.31",
-"start": 378.95,
+"start": 376.05,
 "dur": 4.58,
 "sec": "3",
 "text": "Did the number move, and did the person actually feel any different?",
@@ -1178,7 +1178,7 @@
 },
 {
 "id": "3.32",
-"start": 383.53,
+"start": 380.63,
 "dur": 2.33,
 "sec": "3",
 "text": "But habits can only nudge.",
@@ -1189,7 +1189,7 @@
 },
 {
 "id": "3.33",
-"start": 385.86,
+"start": 382.96,
 "dur": 5.76,
 "sec": "3",
 "text": "To truly rewind, someone has to reach inside the cell and change which pages are open.",
@@ -1200,7 +1200,7 @@
 },
 {
 "id": "3.34",
-"start": 391.62,
+"start": 388.72,
 "dur": 3.39,
 "sec": "3",
 "text": "The way in was found twenty years ago, in Kyoto.",
@@ -1211,7 +1211,7 @@
 },
 {
 "id": "3.35",
-"start": 395.01,
+"start": 392.11,
 "dur": 6.46,
 "sec": "3",
 "text": "Shinya Yamanaka had become a doctor at his father's urging, then left the clinic because he felt powerless there.",
@@ -1222,7 +1222,7 @@
 },
 {
 "id": "3.36",
-"start": 401.47,
+"start": 398.57,
 "dur": 3.32,
 "sec": "3",
 "text": "He went looking for the switches that keep an embryo young.",
@@ -1233,7 +1233,7 @@
 },
 {
 "id": "3.37",
-"start": 404.79,
+"start": 401.89,
 "dur": 5.08,
 "sec": "3",
 "text": "The project was so risky that he made a young colleague an unusual promise.",
@@ -1244,8 +1244,8 @@
 },
 {
 "id": "C3",
-"start": 409.87,
-"dur": 16.02,
+"start": 406.97,
+"dur": 14.28,
 "sec": "3",
 "text": "[CLIP C3]",
 "type": "C",
@@ -1255,7 +1255,7 @@
 },
 {
 "id": "3.38",
-"start": 425.89,
+"start": 421.25,
 "dur": 2.43,
 "sec": "3",
 "text": "The colleague never needed that job.",
@@ -1266,7 +1266,7 @@
 },
 {
 "id": "3.39",
-"start": 428.32,
+"start": 423.68,
 "dur": 1.61,
 "sec": "3",
 "text": "The switches were real.",
@@ -1277,7 +1277,7 @@
 },
 {
 "id": "3.40",
-"start": 429.93,
+"start": 425.29,
 "dur": 5.02,
 "sec": "3",
 "text": "And for almost two decades after that, every new version of them was tuned by hand.",
@@ -1288,7 +1288,7 @@
 },
 {
 "id": "3.41",
-"start": 434.95,
+"start": 430.31,
 "dur": 1.5,
 "sec": "3",
 "text": "One careful guess.",
@@ -1299,7 +1299,7 @@
 },
 {
 "id": "3.42",
-"start": 436.45,
+"start": 431.81,
 "dur": 1.28,
 "sec": "3",
 "text": "One experiment.",
@@ -1310,7 +1310,7 @@
 },
 {
 "id": "3.43",
-"start": 437.73,
+"start": 433.09,
 "dur": 2.52,
 "sec": "3",
 "text": "Often one year at a time.",
@@ -1321,7 +1321,7 @@
 },
 {
 "id": "3.44",
-"start": 440.25,
+"start": 435.61,
 "dur": 2.24,
 "sec": "3",
 "text": "Machines don't search like that.",
@@ -1332,7 +1332,7 @@
 },
 {
 "id": "3.45",
-"start": 442.49,
+"start": 437.85,
 "dur": 5.62,
 "sec": "3",
 "text": "Some artificial intelligence models have learned the shapes of proteins the way a chatbot learns words.",
@@ -1343,7 +1343,7 @@
 },
 {
 "id": "3.46",
-"start": 448.11,
+"start": 443.47,
 "dur": 5.53,
 "sec": "3",
 "text": "One of them, built at OpenAI, was handed two of those switches and asked to redesign them.",
@@ -1354,7 +1354,7 @@
 },
 {
 "id": "3.47",
-"start": 453.64,
+"start": 449.0,
 "dur": 5.01,
 "sec": "3",
 "text": "Its versions sent a reprogramming signal more than fifty times stronger than the originals.",
@@ -1365,7 +1365,7 @@
 },
 {
 "id": "3.48",
-"start": 458.65,
+"start": 454.01,
 "dur": 2.04,
 "sec": "3",
 "text": "Only in cells in a lab so far.",
@@ -1376,7 +1376,7 @@
 },
 {
 "id": "3.49",
-"start": 460.69,
+"start": 456.05,
 "dur": 3.7,
 "sec": "3",
 "text": "But a twenty-year habit of guessing had just been beaten.",
@@ -1387,7 +1387,7 @@
 },
 {
 "id": "3.50",
-"start": 464.39,
+"start": 459.75,
 "dur": 3.15,
 "sec": "3",
 "text": "Still, a cell in a lab isn't a body.",
@@ -1398,7 +1398,7 @@
 },
 {
 "id": "3.51",
-"start": 467.54,
+"start": 462.9,
 "dur": 3.87,
 "sec": "3",
 "text": "Even a perfect switch would have to reach every organ you own.",
@@ -1409,7 +1409,7 @@
 },
 {
 "id": "3.52",
-"start": 471.41,
+"start": 466.77,
 "dur": 2.03,
 "sec": "3",
 "text": "Which raises a bolder idea.",
@@ -1420,7 +1420,7 @@
 },
 {
 "id": "3.53",
-"start": 473.44,
+"start": 468.8,
 "dur": 6.55,
 "sec": "3",
 "text": "What if a machine skipped the switches altogether, and went straight for something you could swallow?",
@@ -1431,7 +1431,7 @@
 },
 {
 "id": "4.01",
-"start": 479.99,
+"start": 475.35,
 "dur": 5.54,
 "sec": "4",
 "text": "That idea has already been tried, at Zhavoronkov's own company, Insilico Medicine.",
@@ -1442,7 +1442,7 @@
 },
 {
 "id": "4.02",
-"start": 485.53,
+"start": 480.89,
 "dur": 3.36,
 "sec": "4",
 "text": "There, the software does something stranger than reading.",
@@ -1453,7 +1453,7 @@
 },
 {
 "id": "4.03",
-"start": 488.89,
+"start": 484.25,
 "dur": 1.26,
 "sec": "4",
 "text": "It invents.",
@@ -1464,7 +1464,7 @@
 },
 {
 "id": "4.04",
-"start": 490.15,
+"start": 485.51,
 "dur": 8.56,
 "sec": "4",
 "text": "One artificial intelligence system combed through mountains of biological data, looking for a single protein that drives scarring and is linked to aging.",
@@ -1475,7 +1475,7 @@
 },
 {
 "id": "4.05",
-"start": 498.71,
+"start": 494.07,
 "dur": 8.7,
 "sec": "4",
 "text": "A second system then drew molecules that might block it, candidate after candidate, designs no chemist had sketched, and kept the most promising.",
@@ -1486,7 +1486,7 @@
 },
 {
 "id": "4.06",
-"start": 507.41,
+"start": 502.77,
 "dur": 4.22,
 "sec": "4",
 "text": "From a blank page to a finished molecule took about a year and a half.",
@@ -1497,7 +1497,7 @@
 },
 {
 "id": "4.07",
-"start": 511.63,
+"start": 506.99,
 "dur": 3.55,
 "sec": "4",
 "text": "That step usually swallows two and a half to four years.",
@@ -1508,7 +1508,7 @@
 },
 {
 "id": "4.08",
-"start": 515.18,
+"start": 510.54,
 "dur": 2.46,
 "sec": "4",
 "text": "The drug is called rentosertib.",
@@ -1519,7 +1519,7 @@
 },
 {
 "id": "4.09",
-"start": 517.64,
+"start": 513.0,
 "dur": 4.52,
 "sec": "4",
 "text": "It was built for a lung disease in which tissue stiffens like an old scar.",
@@ -1530,7 +1530,7 @@
 },
 {
 "id": "4.10",
-"start": 522.16,
+"start": 517.52,
 "dur": 3.26,
 "sec": "4",
 "text": "Nobody designed it as a reverse aging drug.",
@@ -1541,7 +1541,7 @@
 },
 {
 "id": "4.11",
-"start": 525.42,
+"start": 520.78,
 "dur": 6.73,
 "sec": "4",
 "text": "But when researchers ran the patients' blood through four different aging clocks, all four had moved the same way.",
@@ -1552,7 +1552,7 @@
 },
 {
 "id": "4.12",
-"start": 532.15,
+"start": 527.51,
 "dur": 6.78,
 "sec": "4",
 "text": "After just four weeks, the people on the highest dose read around three years younger than the people on a dummy pill.",
@@ -1563,7 +1563,7 @@
 },
 {
 "id": "4.13",
-"start": 538.93,
+"start": 534.29,
 "dur": 1.77,
 "sec": "4",
 "text": "Stay with that for a moment.",
@@ -1574,7 +1574,7 @@
 },
 {
 "id": "4.14",
-"start": 540.7,
+"start": 536.06,
 "dur": 0.97,
 "sec": "4",
 "text": "A pill.",
@@ -1585,7 +1585,7 @@
 },
 {
 "id": "4.15",
-"start": 541.67,
+"start": 537.03,
 "dur": 1.02,
 "sec": "4",
 "text": "Swallowed.",
@@ -1596,7 +1596,7 @@
 },
 {
 "id": "4.16",
-"start": 542.69,
+"start": 538.05,
 "dur": 2.08,
 "sec": "4",
 "text": "Shaped largely by software.",
@@ -1607,7 +1607,7 @@
 },
 {
 "id": "4.17",
-"start": 544.77,
+"start": 540.13,
 "dur": 4.32,
 "sec": "4",
 "text": "Not aimed at one organ, but carried by the blood to everything.",
@@ -1618,7 +1618,7 @@
 },
 {
 "id": "4.18",
-"start": 549.09,
+"start": 544.45,
 "dur": 1.97,
 "sec": "4",
 "text": "And look at how it was found.",
@@ -1629,7 +1629,7 @@
 },
 {
 "id": "4.19",
-"start": 551.06,
+"start": 546.42,
 "dur": 2.81,
 "sec": "4",
 "text": "One machine reads how old your organs are.",
@@ -1640,7 +1640,7 @@
 },
 {
 "id": "4.20",
-"start": 553.87,
+"start": 549.23,
 "dur": 1.97,
 "sec": "4",
 "text": "Another designs a molecule.",
@@ -1651,7 +1651,7 @@
 },
 {
 "id": "4.21",
-"start": 555.84,
+"start": 551.2,
 "dur": 3.05,
 "sec": "4",
 "text": "Then the first reads again, to see what moved.",
@@ -1662,7 +1662,7 @@
 },
 {
 "id": "4.22",
-"start": 558.89,
+"start": 554.25,
 "dur": 2.87,
 "sec": "4",
 "text": "A human team can test a few ideas a year.",
@@ -1673,7 +1673,7 @@
 },
 {
 "id": "4.23",
-"start": 561.76,
+"start": 557.12,
 "dur": 6.16,
 "sec": "4",
 "text": "Software can rank thousands before lunch, and it never falls in love with its own first guess.",
@@ -1684,7 +1684,7 @@
 },
 {
 "id": "4.24",
-"start": 567.92,
+"start": 563.28,
 "dur": 7.08,
 "sec": "4",
 "text": "If software like this ends up working for every patient, not just a lucky few, superintelligence will have gone right.",
@@ -1695,7 +1695,7 @@
 },
 {
 "id": "4.25",
-"start": 575.0,
+"start": 570.36,
 "dur": 3.2,
 "sec": "4",
 "text": "Making sure it does is the whole point of this channel.",
@@ -1706,7 +1706,7 @@
 },
 {
 "id": "4.26",
-"start": 578.2,
+"start": 573.56,
 "dur": 2.3,
 "sec": "4",
 "text": "Is that a future you want to help push for?",
@@ -1717,7 +1717,7 @@
 },
 {
 "id": "4.27",
-"start": 580.5,
+"start": 575.86,
 "dur": 1.43,
 "sec": "4",
 "text": "Subscribe.",
@@ -1728,7 +1728,7 @@
 },
 {
 "id": "4.28",
-"start": 581.93,
+"start": 577.29,
 "dur": 2.72,
 "sec": "4",
 "text": "Want to learn how films like this are made?",
@@ -1739,7 +1739,7 @@
 },
 {
 "id": "4.29",
-"start": 584.65,
+"start": 580.01,
 "dur": 2.02,
 "sec": "4",
 "text": "I will share my knowledge soon.",
@@ -1750,7 +1750,7 @@
 },
 {
 "id": "4.30",
-"start": 586.67,
+"start": 582.03,
 "dur": 2.64,
 "sec": "4",
 "text": "The waitlist is in the pinned comment.",
@@ -1761,7 +1761,7 @@
 },
 {
 "id": "4.31",
-"start": 589.31,
+"start": 584.67,
 "dur": 2.54,
 "sec": "4",
 "text": "The honest limit is right there in the numbers.",
@@ -1772,7 +1772,7 @@
 },
 {
 "id": "4.32",
-"start": 591.85,
+"start": 587.21,
 "dur": 1.87,
 "sec": "4",
 "text": "About ten people in each group.",
@@ -1783,7 +1783,7 @@
 },
 {
 "id": "4.33",
-"start": 593.72,
+"start": 589.08,
 "dur": 1.68,
 "sec": "4",
 "text": "Four weeks is a blink.",
@@ -1794,7 +1794,7 @@
 },
 {
 "id": "4.34",
-"start": 595.4,
+"start": 590.76,
 "dur": 4.55,
 "sec": "4",
 "text": "And whether a younger clock means a younger body still needs a real answer.",
@@ -1805,7 +1805,7 @@
 },
 {
 "id": "4.35",
-"start": 599.95,
+"start": 595.31,
 "dur": 2.68,
 "sec": "4",
 "text": "Nothing like this is waiting at a pharmacy yet.",
@@ -1816,7 +1816,7 @@
 },
 {
 "id": "4.36",
-"start": 602.63,
+"start": 597.99,
 "dur": 2.51,
 "sec": "4",
 "text": "So suppose that loop keeps speeding up.",
@@ -1827,7 +1827,7 @@
 },
 {
 "id": "4.37",
-"start": 605.14,
+"start": 600.5,
 "dur": 3.15,
 "sec": "4",
 "text": "Not as a miracle, but one system at a time.",
@@ -1838,7 +1838,7 @@
 },
 {
 "id": "4.38",
-"start": 608.29,
+"start": 603.65,
 "dur": 1.85,
 "sec": "4",
 "text": "Back to the question from the mirror.",
@@ -1849,7 +1849,7 @@
 },
 {
 "id": "4.39",
-"start": 610.14,
+"start": 605.5,
 "dur": 3.78,
 "sec": "4",
 "text": "Which part of you would feel it first?",
@@ -1860,7 +1860,7 @@
 },
 {
 "id": "5.01",
-"start": 613.92,
+"start": 609.28,
 "dur": 2.15,
 "sec": "5",
 "text": "The map would come from your blood.",
@@ -1871,7 +1871,7 @@
 },
 {
 "id": "5.02",
-"start": 616.07,
+"start": 611.43,
 "dur": 4.04,
 "sec": "5",
 "text": "Wherever your organs run furthest ahead is where a treatment would aim.",
@@ -1882,7 +1882,7 @@
 },
 {
 "id": "5.03",
-"start": 620.11,
+"start": 615.47,
 "dur": 3.52,
 "sec": "5",
 "text": "The same test, months later, would show whether it worked.",
@@ -1893,7 +1893,7 @@
 },
 {
 "id": "5.04",
-"start": 623.63,
+"start": 618.99,
 "dur": 3.58,
 "sec": "5",
 "text": "And every likely target ends at that bathroom mirror.",
@@ -1904,7 +1904,7 @@
 },
 {
 "id": "5.05",
-"start": 627.21,
+"start": 622.57,
 "dur": 9.55,
 "sec": "5",
 "text": "Your eyes are already in line: in twenty twenty-six, the first people received a rejuvenation therapy in the eye, and the early readings point the right way.",
@@ -1915,7 +1915,7 @@
 },
 {
 "id": "5.06",
-"start": 636.76,
+"start": 632.12,
 "dur": 4.97,
 "sec": "5",
 "text": "Then your skin, because skin is where the thirty-year rewind began.",
@@ -1926,7 +1926,7 @@
 },
 {
 "id": "5.07",
-"start": 641.73,
+"start": 637.09,
 "dur": 2.33,
 "sec": "5",
 "text": "The change that matters isn't vanity.",
@@ -1937,7 +1937,7 @@
 },
 {
 "id": "5.08",
-"start": 644.06,
+"start": 639.42,
 "dur": 5.24,
 "sec": "5",
 "text": "It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid.",
@@ -1948,7 +1948,7 @@
 },
 {
 "id": "5.09",
-"start": 649.3,
+"start": 644.66,
 "dur": 2.95,
 "sec": "5",
 "text": "Then something you've probably never thought about.",
@@ -1959,7 +1959,7 @@
 },
 {
 "id": "5.10",
-"start": 652.25,
+"start": 647.61,
 "dur": 3.48,
 "sec": "5",
 "text": "Behind your breastbone sits a small organ called the thymus.",
@@ -1970,7 +1970,7 @@
 },
 {
 "id": "5.11",
-"start": 655.73,
+"start": 651.09,
 "dur": 3.75,
 "sec": "5",
 "text": "It trains your immune cells, and it starts shrinking while you're still young.",
@@ -1981,7 +1981,7 @@
 },
 {
 "id": "5.12",
-"start": 659.48,
+"start": 654.84,
 "dur": 3.09,
 "sec": "5",
 "text": "By sixty, much of it has turned to fat.",
@@ -1992,7 +1992,7 @@
 },
 {
 "id": "5.13",
-"start": 662.57,
+"start": 657.93,
 "dur": 3.48,
 "sec": "5",
 "text": "That's part of why a cold can sit in your chest for weeks.",
@@ -2003,7 +2003,7 @@
 },
 {
 "id": "5.14",
-"start": 666.05,
+"start": 661.41,
 "dur": 1.62,
 "sec": "5",
 "text": "And it may not be permanent.",
@@ -2014,7 +2014,7 @@
 },
 {
 "id": "5.15",
-"start": 667.67,
+"start": 663.03,
 "dur": 5.28,
 "sec": "5",
 "text": "In one small study, nine men in their fifties and sixties took a mix of drugs for a year.",
@@ -2025,7 +2025,7 @@
 },
 {
 "id": "5.16",
-"start": 672.95,
+"start": 668.31,
 "dur": 4.78,
 "sec": "5",
 "text": "On most of their scans, the fat in the thymus began giving way to working tissue again.",
@@ -2036,7 +2036,7 @@
 },
 {
 "id": "5.17",
-"start": 677.73,
+"start": 673.09,
 "dur": 2.53,
 "sec": "5",
 "text": "Nine men, no comparison group.",
@@ -2047,7 +2047,7 @@
 },
 {
 "id": "5.18",
-"start": 680.26,
+"start": 675.62,
 "dur": 2.89,
 "sec": "5",
 "text": "But a shrunken organ, filling back in.",
@@ -2058,7 +2058,7 @@
 },
 {
 "id": "5.19",
-"start": 683.15,
+"start": 678.51,
 "dur": 1.46,
 "sec": "5",
 "text": "The feeling would be simple.",
@@ -2069,7 +2069,7 @@
 },
 {
 "id": "5.20",
-"start": 684.61,
+"start": 679.97,
 "dur": 2.7,
 "sec": "5",
 "text": "Winter comes, and you stay well.",
@@ -2080,7 +2080,7 @@
 },
 {
 "id": "5.21",
-"start": 687.31,
+"start": 682.67,
 "dur": 1.94,
 "sec": "5",
 "text": "And then muscle.",
@@ -2091,7 +2091,7 @@
 },
 {
 "id": "5.22",
-"start": 689.25,
+"start": 684.61,
 "dur": 4.59,
 "sec": "5",
 "text": "The quiet loss nobody notices until the day the suitcase won't go up.",
@@ -2102,7 +2102,7 @@
 },
 {
 "id": "5.23",
-"start": 693.84,
+"start": 689.2,
 "dur": 7.95,
 "sec": "5",
 "text": "Muscle that remembers how to rebuild means you lift it without thinking, and the person waiting behind you never knows there was ever a question.",
@@ -2113,7 +2113,7 @@
 },
 {
 "id": "5.24",
-"start": 701.79,
+"start": 697.15,
 "dur": 2.13,
 "sec": "5",
 "text": "Notice what that list leaves out.",
@@ -2124,7 +2124,7 @@
 },
 {
 "id": "5.25",
-"start": 703.92,
+"start": 699.28,
 "dur": 2.1,
 "sec": "5",
 "text": "None of it is about looking thirty.",
@@ -2135,7 +2135,7 @@
 },
 {
 "id": "5.26",
-"start": 706.02,
+"start": 701.38,
 "dur": 3.29,
 "sec": "5",
 "text": "It's about a body that answers when you ask something of it.",
@@ -2146,7 +2146,7 @@
 },
 {
 "id": "5.27",
-"start": 709.31,
+"start": 704.67,
 "dur": 6.08,
 "sec": "5",
 "text": "At seventy, that can be the difference between being looked after and still looking after someone you love.",
@@ -2157,7 +2157,7 @@
 },
 {
 "id": "5.28",
-"start": 715.39,
+"start": 710.75,
 "dur": 3.59,
 "sec": "5",
 "text": "Which part comes back first is only half of that question.",
@@ -2168,7 +2168,7 @@
 },
 {
 "id": "5.29",
-"start": 718.98,
+"start": 714.34,
 "dur": 1.78,
 "sec": "5",
 "text": "The other half is when.",
@@ -2179,7 +2179,7 @@
 },
 {
 "id": "5.30",
-"start": 720.76,
+"start": 716.12,
 "dur": 1.05,
 "sec": "5",
 "text": "Not today.",
@@ -2190,7 +2190,7 @@
 },
 {
 "id": "5.31",
-"start": 721.81,
+"start": 717.17,
 "dur": 3.94,
 "sec": "5",
 "text": "Even the man whose machines designed rentosertib says so.",
@@ -2201,8 +2201,8 @@
 },
 {
 "id": "C6",
-"start": 725.75,
-"dur": 14.79,
+"start": 721.11,
+"dur": 12.45,
 "sec": "5",
 "text": "[CLIP C6]",
 "type": "C",
@@ -2212,7 +2212,7 @@
 },
 {
 "id": "5.32",
-"start": 740.54,
+"start": 733.56,
 "dur": 3.08,
 "sec": "5",
 "text": "Here is a realistic range, not a promise.",
@@ -2223,7 +2223,7 @@
 },
 {
 "id": "5.33",
-"start": 743.62,
+"start": 736.64,
 "dur": 9.02,
 "sec": "5",
 "text": "If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold.",
@@ -2234,7 +2234,7 @@
 },
 {
 "id": "5.34",
-"start": 752.64,
+"start": 745.66,
 "dur": 4.6,
 "sec": "5",
 "text": "A reverse aging treatment you take simply because you're getting older is further out.",
@@ -2245,7 +2245,7 @@
 },
 {
 "id": "5.35",
-"start": 757.24,
+"start": 750.26,
 "dur": 2.65,
 "sec": "5",
 "text": "Think of your late sixties or your seventies.",
@@ -2256,7 +2256,7 @@
 },
 {
 "id": "5.36",
-"start": 759.89,
+"start": 752.91,
 "dur": 2.47,
 "sec": "5",
 "text": "Software can line up better candidates.",
@@ -2267,7 +2267,7 @@
 },
 {
 "id": "5.37",
-"start": 762.36,
+"start": 755.38,
 "dur": 3.94,
 "sec": "5",
 "text": "It can't make a human body heal on a faster schedule.",
@@ -2278,7 +2278,7 @@
 },
 {
 "id": "5.38",
-"start": 766.3,
+"start": 759.32,
 "dur": 4.16,
 "sec": "5",
 "text": "Where the machines do save time is before the trials even begin.",
@@ -2289,7 +2289,7 @@
 },
 {
 "id": "5.39",
-"start": 770.46,
+"start": 763.48,
 "dur": 8.05,
 "sec": "5",
 "text": "A search that used to eat years now takes months, so more candidates reach the starting line, and fewer of them are long shots.",
@@ -2300,7 +2300,7 @@
 },
 {
 "id": "5.40",
-"start": 778.51,
+"start": 771.53,
 "dur": 1.71,
 "sec": "5",
 "text": "The late twenty-thirties.",
@@ -2311,7 +2311,7 @@
 },
 {
 "id": "5.41",
-"start": 780.22,
+"start": 773.24,
 "dur": 1.56,
 "sec": "5",
 "text": "A routine checkup.",
@@ -2322,7 +2322,7 @@
 },
 {
 "id": "5.42",
-"start": 781.78,
+"start": 774.8,
 "dur": 5.94,
 "sec": "5",
 "text": "Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged.",
@@ -2333,7 +2333,7 @@
 },
 {
 "id": "5.43",
-"start": 787.72,
+"start": 780.74,
 "dur": 3.19,
 "sec": "5",
 "text": "Your liver reads nine years older than the rest of you.",
@@ -2344,7 +2344,7 @@
 },
 {
 "id": "5.44",
-"start": 790.91,
+"start": 783.93,
 "dur": 3.69,
 "sec": "5",
 "text": "For the first time, a number like that doesn't just sit in your file.",
@@ -2355,7 +2355,7 @@
 },
 {
 "id": "5.45",
-"start": 794.6,
+"start": 787.62,
 "dur": 2.06,
 "sec": "5",
 "text": "It comes with somewhere to go next.",
@@ -2366,7 +2366,7 @@
 },
 {
 "id": "5.46",
-"start": 796.66,
+"start": 789.68,
 "dur": 5.26,
 "sec": "5",
 "text": "Six months later, a fresh sample goes back to the same machine, and the flagged line has moved.",
@@ -2377,7 +2377,7 @@
 },
 {
 "id": "5.47",
-"start": 801.92,
+"start": 794.94,
 "dur": 0.98,
 "sec": "5",
 "text": "No fanfare.",
@@ -2388,7 +2388,7 @@
 },
 {
 "id": "5.48",
-"start": 802.9,
+"start": 795.92,
 "dur": 2.43,
 "sec": "5",
 "text": "Just a reading that went the right way.",
@@ -2399,7 +2399,7 @@
 },
 {
 "id": "5.49",
-"start": 805.33,
+"start": 798.35,
 "dur": 2.88,
 "sec": "5",
 "text": "The first people in that chair won't be the rich.",
@@ -2410,7 +2410,7 @@
 },
 {
 "id": "5.50",
-"start": 808.21,
+"start": 801.23,
 "dur": 4.84,
 "sec": "5",
 "text": "They'll be the sick, because trials begin with patients who have something to lose.",
@@ -2421,7 +2421,7 @@
 },
 {
 "id": "5.51",
-"start": 813.05,
+"start": 806.07,
 "dur": 4.33,
 "sec": "5",
 "text": "And that whole future rests on one thing.",
@@ -2432,7 +2432,7 @@
 },
 {
 "id": "6.01",
-"start": 817.38,
+"start": 810.4,
 "dur": 2.43,
 "sec": "6",
 "text": "The readings have to be trustworthy.",
@@ -2443,7 +2443,7 @@
 },
 {
 "id": "6.02",
-"start": 819.81,
+"start": 812.83,
 "dur": 3.63,
 "sec": "6",
 "text": "Everyone in this field wants them to be, for a simple reason.",
@@ -2454,7 +2454,7 @@
 },
 {
 "id": "6.03",
-"start": 823.44,
+"start": 816.46,
 "dur": 5.13,
 "sec": "6",
 "text": "Proving that something slows aging the old way means waiting for people to grow old.",
@@ -2465,7 +2465,7 @@
 },
 {
 "id": "6.04",
-"start": 828.57,
+"start": 821.59,
 "dur": 4.4,
 "sec": "6",
 "text": "A reading you could trust might turn twenty years of waiting into two.",
@@ -2476,7 +2476,7 @@
 },
 {
 "id": "6.05",
-"start": 832.97,
+"start": 825.99,
 "dur": 3.92,
 "sec": "6",
 "text": "That's exactly where the field's most stubborn critic comes in.",
@@ -2487,7 +2487,7 @@
 },
 {
 "id": "6.06",
-"start": 836.89,
+"start": 829.91,
 "dur": 3.37,
 "sec": "6",
 "text": "Matt Kaeberlein has spent his career studying aging.",
@@ -2498,7 +2498,7 @@
 },
 {
 "id": "6.07",
-"start": 840.26,
+"start": 833.28,
 "dur": 1.87,
 "sec": "6",
 "text": "He is not against the science.",
@@ -2509,7 +2509,7 @@
 },
 {
 "id": "6.08",
-"start": 842.13,
+"start": 835.15,
 "dur": 2.51,
 "sec": "6",
 "text": "He is against selling it before it works.",
@@ -2520,7 +2520,7 @@
 },
 {
 "id": "6.09",
-"start": 844.64,
+"start": 837.66,
 "dur": 3.67,
 "sec": "6",
 "text": "And his verdict on the age tests you can order online is blunt.",
@@ -2531,7 +2531,7 @@
 },
 {
 "id": "6.10",
-"start": 848.31,
+"start": 841.33,
 "dur": 2.81,
 "sec": "6",
 "text": "He calls them statistically meaningless.",
@@ -2542,7 +2542,7 @@
 },
 {
 "id": "6.11",
-"start": 851.12,
+"start": 844.14,
 "dur": 1.15,
 "sec": "6",
 "text": "He didn't just say it.",
@@ -2553,7 +2553,7 @@
 },
 {
 "id": "6.12",
-"start": 852.27,
+"start": 845.29,
 "dur": 1.84,
 "sec": "6",
 "text": "He tested it on himself.",
@@ -2564,7 +2564,7 @@
 },
 {
 "id": "6.13",
-"start": 854.11,
+"start": 847.13,
 "dur": 4.34,
 "sec": "6",
 "text": "On the same day, he sent his own sample to several test makers.",
@@ -2575,18 +2575,18 @@
 },
 {
 "id": "C14",
-"start": 858.45,
-"dur": 16.03,
+"start": 851.47,
+"dur": 15.25,
 "sec": "6",
 "text": "[CLIP C14]",
 "type": "C",
-"picture": "ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · CEO, OPTISPAN · OPTISPAN · 11 MAR 2025; raus per Pull in die Einzelfigur von 6.14",
+"picture": "ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025; raus per Pull in die Einzelfigur von 6.14",
 "mark": "",
 "chunk": "c15"
 },
 {
 "id": "6.14",
-"start": 874.48,
+"start": 866.72,
 "dur": 1.23,
 "sec": "6",
 "text": "One body.",
@@ -2597,7 +2597,7 @@
 },
 {
 "id": "6.15",
-"start": 875.71,
+"start": 867.95,
 "dur": 1.07,
 "sec": "6",
 "text": "One day.",
@@ -2608,7 +2608,7 @@
 },
 {
 "id": "6.16",
-"start": 876.78,
+"start": 869.02,
 "dur": 2.66,
 "sec": "6",
 "text": "A spread of almost twenty years.",
@@ -2619,7 +2619,7 @@
 },
 {
 "id": "6.17",
-"start": 879.44,
+"start": 871.68,
 "dur": 7.7,
 "sec": "6",
 "text": "So if a company offers to tell you your biological age from a mail-in kit, treat the number as a rumor, not a diagnosis.",
@@ -2630,7 +2630,7 @@
 },
 {
 "id": "6.18",
-"start": 887.14,
+"start": 879.38,
 "dur": 2.57,
 "sec": "6",
 "text": "His point goes deeper than sloppy kits.",
@@ -2641,7 +2641,7 @@
 },
 {
 "id": "6.19",
-"start": 889.71,
+"start": 881.95,
 "dur": 6.56,
 "sec": "6",
 "text": "A test like that, he says, measures something that only tracks something else that only tracks your health.",
@@ -2652,7 +2652,7 @@
 },
 {
 "id": "6.20",
-"start": 896.27,
+"start": 888.51,
 "dur": 2.37,
 "sec": "6",
 "text": "And he's right about something important.",
@@ -2663,7 +2663,7 @@
 },
 {
 "id": "6.21",
-"start": 898.64,
+"start": 890.88,
 "dur": 2.06,
 "sec": "6",
 "text": "A clock can be fooled.",
@@ -2674,7 +2674,7 @@
 },
 {
 "id": "6.22",
-"start": 900.7,
+"start": 892.94,
 "dur": 5.17,
 "sec": "6",
 "text": "You could build a drug that makes the clock read younger without making a single person healthier.",
@@ -2685,7 +2685,7 @@
 },
 {
 "id": "6.23",
-"start": 905.87,
+"start": 898.11,
 "dur": 4.74,
 "sec": "6",
 "text": "A field that chases the reading instead of the life behind it will fool itself.",
@@ -2696,7 +2696,7 @@
 },
 {
 "id": "6.24",
-"start": 910.61,
+"start": 902.85,
 "dur": 3.11,
 "sec": "6",
 "text": "His worry isn't that reverse aging is a false dream.",
@@ -2707,7 +2707,7 @@
 },
 {
 "id": "6.25",
-"start": 913.72,
+"start": 905.96,
 "dur": 5.58,
 "sec": "6",
 "text": "It's that a fake number sold today could poison trust in the real one later.",
@@ -2718,7 +2718,7 @@
 },
 {
 "id": "S.01",
-"start": 919.3,
+"start": 911.54,
 "dur": 2.12,
 "sec": "S",
 "text": "So the verdict is this.",
@@ -2729,7 +2729,7 @@
 },
 {
 "id": "S.02",
-"start": 921.42,
+"start": 913.66,
 "dur": 4.38,
 "sec": "S",
 "text": "The skeptics are right about the clocks, and wrong about what that means.",
@@ -2740,7 +2740,7 @@
 },
 {
 "id": "S.03",
-"start": 925.8,
+"start": 918.04,
 "dur": 2.62,
 "sec": "S",
 "text": "The clocks were never supposed to be the proof.",
@@ -2751,7 +2751,7 @@
 },
 {
 "id": "S.04",
-"start": 928.42,
+"start": 920.66,
 "dur": 3.2,
 "sec": "S",
 "text": "They're the compass that tells the machines where to search.",
@@ -2762,7 +2762,7 @@
 },
 {
 "id": "S.05",
-"start": 931.62,
+"start": 923.86,
 "dur": 5.51,
 "sec": "S",
 "text": "The proof is a road you can see at night, a winter you get through, a suitcase you lift.",
@@ -2773,7 +2773,7 @@
 },
 {
 "id": "S.06",
-"start": 937.13,
+"start": 929.37,
 "dur": 4.11,
 "sec": "S",
 "text": "Every treatment should have to clear that bar, not just move a number.",
@@ -2784,7 +2784,7 @@
 },
 {
 "id": "S.07",
-"start": 941.24,
+"start": 933.48,
 "dur": 2.51,
 "sec": "S",
 "text": "Which leaves one part already in your hands.",
@@ -2795,7 +2795,7 @@
 },
 {
 "id": "S.08",
-"start": 943.75,
+"start": 935.99,
 "dur": 3.85,
 "sec": "S",
 "text": "A rewind, when it comes, will need something to work with.",
@@ -2806,7 +2806,7 @@
 },
 {
 "id": "S.09",
-"start": 947.6,
+"start": 939.84,
 "dur": 3.34,
 "sec": "S",
 "text": "Lift something heavy, especially past forty.",
@@ -2817,7 +2817,7 @@
 },
 {
 "id": "S.10",
-"start": 950.94,
+"start": 943.18,
 "dur": 4.63,
 "sec": "S",
 "text": "Every bit of muscle you keep is muscle no future drug has to rebuild.",
@@ -2828,7 +2828,7 @@
 },
 {
 "id": "S.11",
-"start": 955.57,
+"start": 947.81,
 "dur": 1.68,
 "sec": "S",
 "text": "Want a reading of your own today?",
@@ -2839,7 +2839,7 @@
 },
 {
 "id": "S.12",
-"start": 957.25,
+"start": 949.49,
 "dur": 5.64,
 "sec": "S",
 "text": "Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase.",
@@ -2850,7 +2850,7 @@
 },
 {
 "id": "S.13",
-"start": 962.89,
+"start": 955.13,
 "dur": 2.05,
 "sec": "S",
 "text": "They're crude, but they're honest.",
@@ -2861,7 +2861,7 @@
 },
 {
 "id": "S.14",
-"start": 964.94,
+"start": 957.18,
 "dur": 7.98,
 "sec": "S",
 "text": "Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good.",
@@ -2872,7 +2872,7 @@
 },
 {
 "id": "S.15",
-"start": 972.92,
+"start": 965.16,
 "dur": 3.19,
 "sec": "S",
 "text": "If you want to begin somewhere, begin there.",
@@ -2883,7 +2883,7 @@
 },
 {
 "id": "S.16",
-"start": 976.11,
+"start": 968.35,
 "dur": 3.66,
 "sec": "S",
 "text": "Now go back to that morning at sixty, in front of the mirror.",
@@ -2894,7 +2894,7 @@
 },
 {
 "id": "S.17",
-"start": 979.77,
+"start": 972.01,
 "dur": 2.09,
 "sec": "S",
 "text": "You were reading a list of losses.",
@@ -2905,7 +2905,7 @@
 },
 {
 "id": "S.18",
-"start": 981.86,
+"start": 974.1,
 "dur": 0.83,
 "sec": "S",
 "text": "The cut.",
@@ -2916,7 +2916,7 @@
 },
 {
 "id": "S.19",
-"start": 982.69,
+"start": 974.93,
 "dur": 0.88,
 "sec": "S",
 "text": "The cold.",
@@ -2927,7 +2927,7 @@
 },
 {
 "id": "S.20",
-"start": 983.57,
+"start": 975.81,
 "dur": 1.3,
 "sec": "S",
 "text": "The suitcase.",
@@ -2938,7 +2938,7 @@
 },
 {
 "id": "S.21",
-"start": 984.87,
+"start": 977.11,
 "dur": 2.81,
 "sec": "S",
 "text": "But the person you were at thirty never left.",
@@ -2949,7 +2949,7 @@
 },
 {
 "id": "S.22",
-"start": 987.68,
+"start": 979.92,
 "dur": 3.27,
 "sec": "S",
 "text": "Every page is still there, in every cell.",
@@ -2960,7 +2960,7 @@
 },
 {
 "id": "S.23",
-"start": 990.95,
+"start": 983.19,
 "dur": 4.88,
 "sec": "S",
 "text": "For all of human history, only a brand new life could open that book from the beginning.",
@@ -2971,7 +2971,7 @@
 },
 {
 "id": "S.24",
-"start": 995.83,
+"start": 988.07,
 "dur": 5.65,
 "sec": "S",
 "text": "Now a machine is learning where the page is, and exactly how far to turn it.",
@@ -2982,7 +2982,7 @@
 },
 {
 "id": "S.25",
-"start": 1001.48,
+"start": 993.72,
 "dur": 2.61,
 "sec": "S",
 "text": "Your body never forgot how to be young.",
@@ -2993,7 +2993,7 @@
 },
 {
 "id": "S.26",
-"start": 1004.09,
+"start": 996.33,
 "dur": 1.97,
 "sec": "S",
 "text": "It only lost its place.",
@@ -3004,7 +3004,7 @@
 },
 {
 "id": "S.27",
-"start": 1006.06,
+"start": 998.3,
 "dur": 4.4,
 "sec": "S",
 "text": "And for the first time, something is learning to show it where to look.",
@@ -3015,7 +3015,7 @@
 },
 {
 "id": "S.28",
-"start": 1010.46,
+"start": 1002.7,
 "dur": 8.77,
 "sec": "S",
 "text": "A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward.",
@@ -3026,7 +3026,7 @@
 },
 {
 "id": "S.29",
-"start": 1019.23,
+"start": 1011.47,
 "dur": 1.52,
 "sec": "S",
 "text": "Would you like to be part of that?",
@@ -3037,7 +3037,7 @@
 },
 {
 "id": "S.30",
-"start": 1020.75,
+"start": 1012.99,
 "dur": 1.45,
 "sec": "S",
 "text": "Subscribe.",
@@ -3048,7 +3048,7 @@
 },
 {
 "id": "S.31",
-"start": 1022.2,
+"start": 1014.44,
 "dur": 2.72,
 "sec": "S",
 "text": "Want to learn how films like this are made?",
@@ -3059,7 +3059,7 @@
 },
 {
 "id": "S.32",
-"start": 1024.92,
+"start": 1017.16,
 "dur": 1.92,
 "sec": "S",
 "text": "I will share my knowledge soon.",
@@ -3070,7 +3070,7 @@
 },
 {
 "id": "S.33",
-"start": 1026.84,
+"start": 1019.08,
 "dur": 2.7,
 "sec": "S",
 "text": "The waitlist is in the pinned comment.",

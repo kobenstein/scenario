@@ -120,8 +120,10 @@ export default async function c06(Tm, R) {
   const C = Tm.clip('C7') || { start: r('2.34') + 8.5, end: r('2.34') + 20.5 }, cfg = CFG.C7 || {};
   const quote = cfg.transcript || '', words = quote.split(' ').filter(Boolean), YEAR = cfg.year || '2026';
   const LOWER = `INSILICO MEDICINE · ORIGINAL AUDIO · BIOCENTURY ${YEAR}`;
-  // word times: from the cut's cues if they carry times ([[sec, text]]), otherwise spread over the slot by letters (speaking pace)
+  // word times: clips_cfg 'word_t' (start of every word in s from the first sample of the cut, forced alignment on the real C7 cut, 24.12.),
+  // else the cut's cues if they carry times ([[sec, text]]), otherwise spread over the slot by letters (speaking pace)
   const wordT = (() => { const a = C.start + .35, b = Math.max(a + 1, C.end - .9), L = words.map((w) => w.length + 2), tot = L.reduce((p, q) => p + q, 0); let acc = 0;
+    if (!C.placeholder && Array.isArray(cfg.word_t) && cfg.word_t.length === words.length) return cfg.word_t.map((v) => C.start + v);
     const cues = Array.isArray(cfg.cues) && Array.isArray(cfg.cues[0]) ? cfg.cues : null;
     if (cues) { const out = []; cues.forEach(([sec, txt], i) => { const n = txt.split(' ').filter(Boolean).length, s0 = C.start + sec, s1 = cues[i + 1] ? C.start + cues[i + 1][0] : b; for (let k = 0; k < n; k++) out.push(lerp(s0, s1, k / n)); }); return out; }
     return words.map((w, i) => { const v = lerp(a, b, acc / tot); acc += L[i]; return v; }); })();
@@ -153,7 +155,7 @@ export default async function c06(Tm, R) {
       // the voice plate (C7): his words rise at speaking pace over an amber voice line
       if (plate > 0) {
         ctx.save(); ctx.globalAlpha *= plate;
-        const size = 58, x0 = 160, wmax = 1560, lines = K.wrap(quote, size, wmax), lh = size * 1.26, y0 = 250; let n = 0;
+        const size = words.length <= 26 ? 74 : 58, x0 = 160, wmax = 1560, lines = K.wrap(quote, size, wmax), lh = size * 1.26, y0 = words.length <= 26 ? 290 : 250; let n = 0;   // 24.12.: the real C7 cut is one sentence (21 words, 2 lines): bigger type, the plate stays full
         K.T(ctx, '“', x0 - 64, y0 + 20, { size: 150, serif: true, col: GOLD.lit, a: .55 });
         lines.forEach((ln, i) => { let xx = x0; for (const wd of ln.split(' ')) { const tw = wordT[n] ?? C.end, k = span(t, tw - .1, tw + .35); if (k > 0) K.maskLine(ctx, [[wd, 0]], xx, y0 + i * lh, size, K.rise(k), { glow: false, col: /photo|looking/.test(wd) ? K.GOLDT : P.cream }); xx += K.measure(wd + ' ', size, true); n++; } });
         // the voice line: amplitude follows the words being spoken

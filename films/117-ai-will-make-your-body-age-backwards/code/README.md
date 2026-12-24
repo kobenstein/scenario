@@ -32,10 +32,10 @@ node render.mjs --out /tmp/claude-0/f117/c07.mp4 --from 270 --to 320 --scale .5 
 bash tools/shards.sh /tmp/claude-0/f117/picture.mp4 && bash tools/final.sh /tmp/claude-0/f117/picture.mp4   # erst nach dem Render-Gate
 ```
 
-Timing-Stand: `audio/timing.json` vom 23.12. (Film **17:29** inkl. 15 s Endbild). Zeilen-IDs = die Satz-IDs des Ton-Agenten
-(H, 1–6, S). C4 und C6 sind echte Schnitte, **C7, C3, C14 noch stille Platzhalter** geschätzter Länge: kommt der Schnitt, rechnet der
-Ton-Agent `audio/rerun.sh`, danach `python3 tools/shots117.py` – alle Shots danach wandern mit, weil jeder Anker eine Zeilen-ID oder ein
-Wort (`s.w('phrase')`) ist, nie eine Sekunde.
+Timing-Stand: `audio/timing.json` vom 24.12. (Master: Film **17:16,8** inkl. 15 s Endbild ab 1021,78 s), alle fünf Clips echt (C7 8,56 s ·
+C4 14,98 · C3 13,26 · C6 11,44 · C14 14,22), Mid-Roll 1 hinter 2.09. Zeilen-IDs = die Satz-IDs des Ton-Agenten (H, 1–6, S). Jeder Anker ist eine
+Zeilen-ID oder ein Wort (`s.w('phrase')`), nie eine Sekunde: nach einem neuen Schnitt `audio/rerun.sh ../../clips`, dann `python3 tools/shots117.py`
+und `python3 -I tools/clipframes.py` (Frames inkl. 1,2 s Nachlauf, C4 mit `pic_in`/`pic_file` aus clips_cfg.json).
 
 ## Aufteilung der Builder
 
@@ -70,7 +70,17 @@ maximales Denken, höchstens ~40 Shots je Builder (ein Shot trägt meist 2–4 Z
    Eintrag in `docs/motion-kritik.md`. Gesamtrender erst, wenn alle 16 Chunks „Motion-Kritik ✓ – frei zum Render“ haben und `film.mjs`
    **0 storyboard stub shots** meldet.
 
-## Was die Builder noch brauchen
+## Stand Master (24.12.2026)
+
+- Echte Clips C7, C3, C14 eingesetzt (Wortlaut aus dem Ton, `audio/README.md`), C6 auf „…optimized individual.“ gekürzt (C7 + C6 aus
+  derselben Quelle = 20,0 s), C4 Bild-In 0,4 s später (Fremdschnitt Maus → Sprecher). Stimm-Platten C7 (c06) / C6 (c13) zeigen jedes Wort
+  auf seiner gesprochenen Zeit (`clips_cfg.json` `word_t`), größere Schrift (74 px) für die kürzeren Zitate.
+- Mid-Roll 1 hinter 2.09: c05 P3 startet auf dem MR-Schnitt (Ausdruck an derselben Stelle), c04 → c05 läuft als 0,7-s-Überblendung auf
+  derselben Cyan-Linie; die Stadt wird nach dem Absinken nicht mehr gezeichnet (sonst schien der Raum durch die Überblendung).
+- Clip-Enden: `tools/clipframes.py` zieht 1,2 s Bild über den Out-Punkt, damit das Material beim Pull weiterläuft statt 0,3 s zu stehen.
+- Master, Prüfungen und Zeiten: `/mnt/project-files/scenario/film-117-aging/final/` (zeiten.md), Render siehe `tools/shards.sh` + `tools/final.sh`.
+
+## Was die Builder noch brauchten (Stand 23.12., erledigt 24.12.: siehe „Stand Master“)
 
 - **Echte Clip-Schnitte C7, C3, C14** (Jakobs Rechner; heute stille Platzhalter): danach Ton-Agent `audio/rerun.sh`, Bild
   `python3 tools/shots117.py` und `python3 tools/clipframes.py` (Frames nach `/tmp/claude-0/f117/clipframes/<id>/`). C4 und C6 sind
