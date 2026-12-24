@@ -3,7 +3,8 @@
 ## V2 (aktiv, 16.12.2026): echte Interview-Clips statt Zitatkarten
 - Video: 9gqBPkzC5d4 (hochgeladen 16.12.2026 20:50Z per API, Bytes gleich: 1.330.529.922, Verarbeitung fertig: PT11M17S, 1920×1080, 30 fps)
 - Freigabe Jakob 16.12. 19:22 UTC („Clips einbauen, neu hochladen“); Plan ohne Lücke: V2 übernimmt den Slot, den V1 als Platzhalter hielt
-- Geplant: Di 2026-12-22 17:00 Wien (publishAt 2026-12-22T16:00:00Z), privat bis dahin
+- Termin: Do 2026-12-24 17:00 Wien (publishAt 2026-12-24T16:00:00Z, gesetzt 24.12. 13:24). Jakob 24.12.: „ja passt dann machma power heute“. Vorher 22.12., dann 24.12.; in der Nacht auf 24.12. hielt #113 den Platz.
+- Nachgezogen 24.12. vor dem Release (REGELN §12, Regel vom 17.12.): Beschreibung mit Suchbegriff „world in 2050“ im ersten Satz, Absatz „In this film“, zwei Kapitelnamen; 11 Tags: world in 2050, AI in 2050, power in 2050, the good 2050, future of AI, AI future, AI regulation, AI inequality, AI and jobs, AI for all, the good takeoff
 - Playlist: „The Good 2050: If We Get AI Right“ (PLS4hCFUKC7Sw), Position 8 (gleiche Stelle wie V1, per `tools/upload89.py swap`)
 - Thumbnail Upload: A f89-a-haende-aiforall-v3 (1280 px, wie V1) · T&C: A / B / C wie V1 (Drive „#89 …/2 Thumbnails“)
 - Kategorie 27 (Education) · Sprache en · Synthetische Inhalte: ja · nicht für Kinder · kein Sponsor
@@ -24,7 +25,7 @@
 - Ton −14,0 LUFS, True Peak −1,2 dBFS, LRA 3,7 · Pop-Check (§13.15) ohne offene Funde · `calm.py` OK
 - Master sha256 b4820b8816e8815eb2e24bcb23c600691fa0638f8e3c19bbef64bb9d9bd64f33 (1.330.529.922 B, 1080p30)
 - Sicherung: fal, 15 Teile (je 32 Byte ftyp-Kopf + Stück des Masters, alle per Download und sha256 geprüft, zusammengesetzt = Master-sha256); Teile-Liste im Vorschau-Raum unter films/89/v2/master-parts.json; in Drive „#89 …/1 Film“ ein Platzhalter mit Wiederherstellungsbefehlen und sha256. Voller Master auf Drive und „Jakob - 6A“: offen (Drive-Connector nimmt nur ~7,5 MB)
-- Beschreibung: beschreibung.txt (V2: ORIGINAL FOOTAGE-Block vor SOURCES, YPP-Zeile mit Clip-Hinweis; 4.837 Zeichen; `tools/check_descriptions.py`: OK)
+- Beschreibung: beschreibung.txt (Stand 24.12.: ORIGINAL FOOTAGE-Block vor SOURCES, YPP-Zeile mit Clip-Hinweis; 4.854 Zeichen; `tools/check_descriptions.py`: OK)
 - Vorschau-Raum: films.json #89 Fassung V2 (films/89/v2/), V1-Dateien entfernt
 
 ## V1 (ersetzt durch V2): Zitatkarten statt Interview-Clips
