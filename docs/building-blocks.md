@@ -59,6 +59,7 @@ Every film is drawn with the shared kit in [`bausatz/`](../bausatz/README.md): t
 | [`bausatz/pruefen.mjs`](../bausatz/pruefen.mjs), [`pruefen.py`](../bausatz/pruefen.py) | Find transitions that jump, empty pictures, hidden type, flashes |
 | [`bausatz/PRUEFPUNKTE.md`](../bausatz/PRUEFPUNKTE.md), [`referenz/`](../bausatz/referenz/) | What the motion critic checks, and the pictures every film is held against |
 | [`bausatz/beispiel/`](../bausatz/beispiel/) | A film of twelve seconds that shows how it all fits together |
+| [`films/MOTIVE.md`](../films/MOTIVE.md) | Which picture belongs to which film, so that films share a style and never a motif |
 | `film.mjs`, `scenes/` | The film itself, written new every time |
 | `docs/shots.md` | The shot list |
 | `audio/build_vo.py`, `align_ps.py` | Lays voice takes and clip slots on one timeline, word timing by forced alignment |

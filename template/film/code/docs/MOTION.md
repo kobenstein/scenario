@@ -6,7 +6,7 @@
 *{Der eine Satz, den der Zuschauer behält.}*
 
 ## Leitbild
-{Das Bild vom Thumbnail, in einem Satz: riesige Form, Licht, winzige Figur.} Kommt an höchstens 3 bis 5 Stellen vor, jedes Mal weiter erzählt: {Zeile → Zustand}, …
+{Das Bild vom Thumbnail, in einem Satz: riesige Form, Licht, winzige Figur.} Kommt an 3 bis 4 Stellen vor, jedes Mal weiter erzählt: {Zeile → Zustand}, …
 
 ## Zweites Hauptbild
 {Ein Ding, das im Lauf des Films seinen Zustand ändert und so die Geschichte mitzählt. In #123: eine Papierbahn, auf der die Maschine ihre Gedanken schreibt, bis sie leer ist.}
