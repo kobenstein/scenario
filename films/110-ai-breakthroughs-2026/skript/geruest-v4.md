@@ -2,7 +2,7 @@
 
 **Titel:** The 30 Biggest AI Breakthroughs of 2026 · **Bildtext Thumbnail A:** 30 AI BREAKTHROUGHS / 2026
 **Leitgedanke (Jakob, Stopp 2):** Vom Antworten zum Entdecken. **Kernsatz (wörtlich, einmal, kurz vor Schluss):** "This was the year artificial intelligence stopped talking and started discovering."
-**Ziel:** 2.700–2.900 Wörter, 4 Stationen, Countdown 30 → 1.
+**Ziel:** höchstens 3.250 Wörter (Runde 3), 4 Stationen, Countdown 30 → 1.
 
 **Warum V4:** V3 entstand auf Opus 5.5. Der Kritiker auf 5.6 gab Bindung 7,5: Zwischen Platz 18 und den Top Ten verschwindet die Grundfrage, dort stehen Firmennachrichten, ein Tutor ohne Wirkung und zwei Schlagzeilen, die nicht stimmten. V4 ordnet die Plätze nach einer Frage pro Station.
 
@@ -26,8 +26,8 @@ Dreißig Durchbrüche im ersten Satz. Du sitzt in der Klinik, der Arzt sagt das 
 | 4 | 3–1 | Rolle, Riemann, der Scan aus der Klinik. Große Antwort: Es lag in der Akte | Schluss: Kernsatz, dann der Blick nach vorn |
 
 ## Plätze und Länge (S ≈ 40, M ≈ 70, L ≈ 120, XL ≈ 220 Wörter)
-**Station 1:** 30 Erdbeben (M) · 29 Pottwale (L, Clip Beguš) · 28 vernarbte Lungen, die Schwachstelle, die niemand kannte (M) · 27 der Preis eines Gedankens, das Auto für 69 Dollar (M) · 26 Supraleiter (S) · 25 die Punkte auf Papier, achtzig Jahre sicher (M) · 24 eine Nacht Schlaf, frühe Zeichen von 130 Krankheiten (M) · 23 das Riesenmodell zum Herunterladen, die Akte bleibt im Krankenhaus (S) · 22 Wasser, der Wirbel, an dem die Gleichungen brechen (S) · 21 der Blick in die Maschine selbst, die Brücke (M): der einzige Ort, den wir gebaut und nie gesehen haben
-**Station 2:** 20 ein Virus auf unserer Seite (M) · 19 Eiweiße, die Plastik fressen (S) · 18 das Labor ohne Chemiker (S) · 17 Impfstoff gegen eine ganze Virenfamilie (S) · 16 aus 46 Milliarden Molekülen eines (M) · 15 Roboter auf zwei Beinen (M) · 14 Auto ohne Fahrer (M) · 13 das Rezept, das scheiterte (S) · 12 Operationssaal, Rhys Hibbert sieht das Zimmer (L) · 11 Kyra (L, Clip Brownstein)
+**Station 1:** 30 Erdbeben (M) · 29 Pottwale (L, Clip Beguš) · 28 vernarbte Lungen, die Schwachstelle, die niemand kannte (M) · 27 der Preis eines Gedankens, das Auto für 69 Dollar (M) · 26 der Spielstein im Museum (M) · 25 die Punkte auf Papier, achtzig Jahre sicher (M) · 24 eine Nacht Schlaf, frühe Zeichen von 130 Krankheiten (M) · 23 hundert Millionen Hubble-Bilder (M) · 22 Wasser, der Wirbel, an dem die Gleichungen brechen (S) · 21 das Paar aus New Jersey (L), Höhepunkt der Station
+**Station 2:** 20 ein Virus auf unserer Seite (M) · 19 das Labor ohne Chemiker (S) · 18 Eiweiße, die Plastik fressen (S) · 17 aus 46 Milliarden Molekülen eines (S) · 16 Impfstoff gegen eine ganze Virenfamilie (S) · 15 Roboter auf zwei Beinen (M) · 14 Auto ohne Fahrer (M, Clip Mawakana, gekürzt) · 13 das Rezept, das scheiterte (S), danach zwei Schlagzeilen, die nicht stimmten · 12 Operationssaal, Rhys Hibbert sieht das Zimmer (L) · 11 Kyra (L, Clip Brownstein)
 **Station 3:** 10 zu wenige Ärzte, Kristina Lång (L) · 9 die Kraft im Atomkern (M) · 8 Küste in der Sturmzeit (M) · 7 der Fünfjahresplan, Kevin Buzzard (L, Clip) · 6 das kleine Schloss (M) · 5 die Studien, auf die dein Arzt baut (M) · 4 Mary (L, Clip)
 **Station 4:** 3 die Schriftrolle (L) · 2 Riemann, Levent Alpöge (XL, Clip Bridson) · 1 das Wort aus der Klinik (XL, Clip Goenka)
 
@@ -36,6 +36,18 @@ Dreißig Durchbrüche im ersten Satz. Du sitzt in der Klinik, der Arzt sagt das 
 
 ## Platz 1, was er einlösen muss (nach Kritik 2)
 Der Film beginnt mit dem Scan, auf dem du nichts siehst. Platz 1 bringt dich zu genau diesem Bild zurück, und jetzt siehst du die Stelle. Dann begreifst du, was früh bei diesem Krebs heißt.
+
+## Station 1 nach Kritik 3
+Drei Plätze sind neu besetzt: 26 der Spielstein, 23 Hubble, 21 das Paar. 27 endet auf „a second look at almost everything“, und genau das bekommt danach der Stein im Museum. 24 (Schlaf) führt zu 23: Während du schläfst, fotografiert über deinem Dach jemand den Himmel. 21 ist der Höhepunkt der Station: Jemand hatte nachgesehen und nichts gefunden, und zum ersten Mal ist das Übersehene eine gute Nachricht. Hier bange ich um zwei Menschen. Von dort geht es zur Brücke, denn ein Kind ist etwas, das die Welt noch nie hatte.
+
+## Der Scan bleibt im Kopf
+Am Anfang erfährst du, dass du am Ende noch einmal auf diesen Scan schaust und die Stelle dann siehst. An der Brücke nach Platz 21 und in der Mitte (nach Kyra) taucht er kurz wieder auf.
+
+## Zwischen 13 und 12
+Zwei Schlagzeilen, die nicht stimmten. Wer so ehrlich ist, dem glaubst du den Rest. Danach die Frage nach dem Operationssaal, jetzt mit mehr Gewicht.
+
+## Platz 2, der Moment
+Zuerst steht der Mund offen: Nach 167 Jahren gibt es einen Beweis, und den entscheidenden Schritt fand eine Maschine. Erst danach der Mann, den sie überholt hat. Dann das Seltsame: Keiner kann ihn erklären.
 
 ## Gegen die Gleichförmigkeit (beide Kritiker)
 - Dreißig Nummern, aber nicht dreißigmal dieselbe Form. Kurze und lange wechseln, manche beginnen mit dir, manche mit einem Menschen, manche mit der Tatsache.
@@ -50,4 +62,4 @@ Der Film beginnt mit dem Scan, auf dem du nichts siehst. Platz 1 bringt dich zu 
 - #113: freie Modelle liegen dort „vier Monate“ zurück. Hier keine Monatszahl, nur der Nutzen (Akte bleibt im Haus).
 - #118 (kommt bald) erzählt Riemann mit den Bildern „hunch“ und „grade“: beide Wörter hier meiden.
 - #105: keine 27 Jahre alte Sicherheitslücke. #103: kein „KI beschleunigt KI“. #98: keine Medikamentenpreise.
-- Raus gegenüber V3: die zwei falschen Schlagzeilen, der Mathe-Tutor, die Clips Mawakana und Gommers.
+- Raus gegenüber V3: der Mathe-Tutor und der Clip Gommers. Die zwei falschen Schlagzeilen und Mawakana sind seit Runde 3 wieder drin, neu geschrieben.

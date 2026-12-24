@@ -24,4 +24,19 @@ Summe der ganzen Sitzung vom 17.12. bis 24.12. 09:25 UTC (Ausgabe-Tokens):
 | Hauptsitzung umgestellt (24.12., 10:46) | – | claude-opus-5-6 (Sitzungsdaten) | max | – |
 | Modell-Test nach der Umstellung | ein Agent, `model: "opus"`, `effort: "max"` | claude-opus-5-6 | max | 86.694 |
 
-**Folge:** Das Bild wird komplett neu gebaut (code/README.md, „Status“). Skript und Kritik erfüllen die Modell-Regel ebenfalls nicht; ob das Skript vor dem Neubau noch einen Durchgang bekommt, ist vor dem Neustart zu klären, weil Stimme und Timing daran hängen.
+**Folge:** Das Bild wird komplett neu gebaut (code/README.md, „Status“). Skript und Kritik der Fassung V3 erfüllen die Modell-Regel ebenfalls nicht. Seit 24.12., 12:09 UTC wird der Sprechtext deshalb komplett neu geschrieben (V4), die Stimme danach neu aufgenommen.
+
+## Neues Skript V4 (ab 24.12., 12:13 UTC)
+
+Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, die Hauptsitzung steht auf claude-opus-5-6 mit max. Jeder Agent hat seine Modell-ID selbst genannt; den maschinellen Nachweis liefert `modell-nachweis.json` (Modell-Sperre).
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Kritik an V3 | Zuschauer-Kritiker #110 (Opus 5.6 max) | claude-opus-5-6 | max | 221.570 |
+| Faktenzettel und Belege V4 | Faktenschreiber #110 V4 | claude-opus-5-6 | max | 208.880 |
+| Sprechtext neu (v8) | Texter #110 V4 (frischer Text) | claude-opus-5-6 | max | 312.235 |
+| Hook-Varianten | Hook-Schreiber #110 V4 | claude-opus-5-6 | max | 202.353 |
+| Kritik Runde 1 | Zuschauer-Kritiker #110 V8 Runde 1 | claude-opus-5-6 | max | 233.654 |
+| Überarbeitung v9 | Texter #110 V9 (Kritik einarbeiten) | claude-opus-5-6 | max | 298.506 |
+| Kritik Runde 2 | Zuschauer-Kritiker #110 V9 Runde 2 | claude-opus-5-6 | max | 207.427 |
+| Überarbeitung v10 | Texter #110 V10 (Kritik 3 einarbeiten) | claude-opus-5-6 | max | 381.609 |
