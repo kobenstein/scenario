@@ -4,8 +4,9 @@
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte: `anthropic-skills:scenario-motion` (Kanalstil, gilt bei Widerspruch), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`, für Zahlen-Grafiken `dataviz`.
-2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil aussehen, mit anderen Motiven.
-3. `docs/MOTION.md`, dein Teil von `docs/shots.md`, REGELN §13.
+2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht, Schatten, Formen, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
+3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
+4. `docs/MOTION.md`, dein Teil von `docs/shots.md`, REGELN §13.
 
 ## Dein Teil
 - Station {Name}, Zeilen {S.01} bis {S.30}, {0:00} bis {0:00}. Datei: `scenes/{s1}.mjs`, eigene Bauteile in `lib/{s1}_teile.mjs`.
@@ -32,8 +33,8 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 ## Ablauf
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
 2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap S.01,S.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 12.0,12.1,12.2,…`.
-3. **Neben die Referenzbilder legen.** Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
+3. **Neben die Referenzbilder legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
 4. `CHUNKS={s1} node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
-**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in den Bausatz gehört. Keine Selbstbenotung, das macht der Kritiker.
+**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
