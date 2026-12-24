@@ -451,3 +451,186 @@ Maßband mit zwei Händen (1.09) und das Blatt, das zur Landschaft kippt (1.09�
 
 Zuerst die kleinen Eingriffe mit großer Wirkung: Zeile 371 (Haken bleiben), Zeile 573 (neunte Zeile), Zeiten in `noon36`, Kästen in `shot135`, Kulisse, Ärmel, Blase und Spalt. Dann die Hand in 1.02/1.03
 und die beiden Überblendungen (1.07→1.08, 1.20→1.21). Zuletzt die Haltung in 1.16 und die Liste in 1.20. Wenn diese Punkte weg sind, ist eine 8 erreichbar.
+
+## Station 2 · Runde 1 · Note 7,3
+
+Geprüft: 2.01 bis 2.38 in `/tmp/f118/s2/s2.mp4`. Die Vorschau beginnt bei 194,60, endet bei 339,97 und passt zum aktuellen Code (`s2.mjs` 06:07, `f118_s2.mjs` 06:09,
+Vorschau 06:19). Die ganze Strecke alle 0,2 s, die Übergänge als Bildfolge, die auffälligen Bild für Bild, dazu 138 große Standbilder. Alle Zeiten in Sekunden ab
+Filmanfang, Maße im Bild 1920 × 1080. Code-Zeilen ohne Zusatz stehen in `scenes/s2.mjs`, mit „lib“ in `lib/f118_s2.mjs`.
+Der Clip C4 (228,43 bis 242,51) ist nicht benotet. Der Weg hinein und heraus ist sehr gut: Das Netz in seinem Zimmer wird das Netz der Interviewwand und danach deine Decke.
+Belege: `/tmp/f118/kritik-s2-r1/` (Bögen in `sheets/`, Standbilder in `big/`, Bildfolgen und Handy-Ansicht in `frames/`).
+Nötig ist mindestens 8, also eine zweite Runde.
+
+### Noten
+
+| Kriterium | Note | Grund |
+|---|---|---|
+| 1 Bild zeigt den Satz | 7,5 | Die meisten Bilder treffen Satz und Wort genau (halbe Lampe, leere Rückseite, Leiter), aber bei Bloom stimmen Reihenfolge und Formeln nicht, und der Wow-Moment zeigt „not one person“ nicht. |
+| 2 Bewegung und Kamera | 7,5 | Die Kamera hat Gewicht und wechselt das Tempo, doch 2.14 und 2.15 halten Posen, Feder und OURS schreiben sich allein, und der Wow-Moment steht ab 289,2 fast still. |
+| 3 Übergänge | 8 | Die beste Kette des Films bisher (Linie im Sand, Netz, Clip, Decke, Mond, Fragezeichen, Linie, Feder), nur 207,60 und 211,5 bis 212,4 fallen heraus. |
+| 4 Abwechslung | 7 | Fast jede Zeile hat eine eigene Idee, nichts steht auf der Sperrliste, aber drei Viertel der Zeit sind fast nur Nachtblau, und achtmal steht jemand von hinten vor etwas Großem (2.08, 2.10, 2.15, 2.22, 2.27, 2.29 bis 2.33, 2.37, 2.38). |
+| 5 Handwerk und Lesbarkeit | 6,5 | Licht, Korn und Stoffe sind stark, aber dir fehlen in 2.08 die Beine, ein Arm hat keine Hand, eine Kugel schwebt, und Namenskarte, OURS und die erste Sprosse liegen unter den Untertiteln. |
+
+Mittel 7,3. Die Obergrenze 7,9 gilt zusätzlich, weil Handwerk unter 7 liegt und die Tafel von Bloom etwas Falsches behauptet.
+
+### Antworten auf die Prüffragen
+
+- **Zeigt jedes Bild wörtlich seinen Satz?** Fast alle, viele auf das Wort genau. Nicht: 2.15 (auf „wrote down“, 258,54, greift die Hand erst nach der Feder), 2.22 („not one
+  person“ ist nicht zu sehen), 2.30 und 2.34 (erfundene Formeln), 2.33 bis 2.37 (falsche Reihenfolge).
+- **ARC: richtig.** 100 gegen 0.5 im März, drei Türme über 80 im Dezember, Quelle steht im Bild (Q5, Q6). Nur die Höhen von Turm 2 und 3 stimmen nicht: gezeichnet sind 83,8 und 82,
+  gemessen wurden 82,96 und 81,17. `TW` auf .30 und .12 setzen (474).
+- **Riemann: richtig.** Mensch und Maschine biegen dieselbe Linie, beide mit Namen, NOVEMBER 2026, 17,000,000 LINES OF COMPUTER CODE, WITHIN A DAY, LEAN FRO · MATHLIB INITIATIVE
+  (Q9). Auch 1859, die Primzahlen, das halbe Jahr (17 Millionen Sekunden sind 197 Tage) und der Preis ohne Gewinner (Q36) stimmen.
+- **Bloom: teils falsch.** Richtig sind 25 OF HIS 68 FAVORITES mit Epoch als Quelle, der erste Schritt zu zweit, OCTOBER 6, 2026, und dass Haken und Kästen verschwinden, die Fragen
+  aber bleiben (Q7, Q32). Falsch: Er wischt im Oktober Haken aus dem Dezember weg (Bild 1), und die Fragen auf der Tafel sind erfunden, eine ist längst bewiesen (Bild 2).
+- **Farblich zu eintönig?** Ja. 75 % der Zeit sind mindestens 85 % der Fläche Nachtblau (Hook 28 %, Station 1 25 %). Drei Strecken am Stück: 195,6 bis 217,6 (22 s), 269,6 bis 297,6
+  (28 s), 310,6 bis 333,1 (22,5 s). Hell sind nur 2.09, 2.15, 2.18, 2.25 und 2.26. Wo Licht hilft, steht in der ersten Tabelle unten.
+- **Schrift zu klein fürs Handy?** Die Titel nicht, die kleinen Beschriftungen ja, siehe zweite Tabelle. Unter der Regel liegen SINCE 2000 und die Bauchbinde der Clips.
+- **Handschrift im Untertitelband?** Ja: OURS, dein Blatt und die Tafel. Dazu liegen Blooms Namenskarte und die erste Sprosse im Band („Muss weg“ 2 bis 5).
+  Zweizeilige Untertitel beginnen bei rund y 866. Ich habe sie zur Probe über die Bilder gelegt (`frames/subs4.jpg`, klein wie am Handy `frames/phone.png`).
+
+| Wo Licht oder Tag hilft | Welches Licht | Warum es zum Satz gehört |
+|---|---|---|
+| 2.22 ab „true“ (285,66) | Sternlicht, kühles Weiß mit warmem Rand, das hellste Bild der Station | Der Wow-Moment ist jetzt die dunkelste Zeile (Helligkeit 33 von 255) |
+| 2.20 „day and night“ (275,1 bis 278,4) | Der ganze Hintergrund kippt mit dem Rad zwischen hellem Tag und Nacht, nicht nur die Scheibe | Die einzige Stelle, die wörtlich nach Tag ruft. Teilt die 28 Sekunden |
+| 2.35 (326,9 bis 329,7) | Spätes, warmes Sonnenlicht, kippt auf „machine“ (329,68) ins Kühle | Es ist eine Erinnerung an 2020. Teilt die 22,5 Sekunden |
+| 2.06 bis 2.08 (213,1 bis 217,9) | Die hundert Lampen beleuchten die Ränge, auf „good“ (217,05) liegt ihr Licht auf deinem Mantel | Hundert Lampen, die nichts beleuchten, wirken aufgemalt |
+| 2.25 (298,0 bis 300,2) | Vom hellen Märzabend zur Dezembernacht, während die zehn Marken laufen | „nine months“ |
+
+Nur kurze Akzente, kein Morgen, der gehört Station 5. Ziel für Runde 2: höchstens die halbe Zeit fast nur Blau, keine Strecke über 12 s.
+
+| Schrift | Größe jetzt | am Handy (390 px breit) | Vorschlag |
+|---|---|---|---|
+| LEVENT ALPÖGE, CLAUDE (2.14, Zeile 283) | 30 | 6 | 44 bis 48. Die zwei Namen sind die Aussage „Mensch und Maschine zusammen“ |
+| 1 LINE A SECOND, HALF A YEAR (2.20, 422 und 417) | 30 und 32 | 6 | ab 40, HALF A YEAR länger als 1 s stehen lassen |
+| SINCE 2000 (2.17, 364) | 24 | 5 | 30, liegt unter der Regel |
+| Quellen (2.21, 2.24, 2.33) | 22 bis 24 | 4,5 bis 5 | 26 |
+| SOLVED in 2.33, Zeilen in 2.38 | Höhe 13 und 20 | 3 und 4 | nicht vergrößern, sondern Skizzen statt Text (Bild 2) |
+| Bauchbinde aller fünf Clips (`scenes/clips118.mjs`, 33 und 34) | Rolle 20, Quelle 16 | 4 und 3 | 30 und 22 |
+
+### Die fünf schwächsten Bilder
+
+1. **2.33 bis 2.37 (319,4 bis 336,7) „Between August and December, machines answered …“ und „That same day, he announced …“** (muss weg)
+   Stört: Auf seiner Tafel erscheinen 25 SOLVED aus Kreide, AUGUST bis DECEMBER. Dann steht OCTOBER 6, 2026 da, und er wischt sie weg. Das Bild behauptet also, er lösche im Oktober
+   Haken aus dem Dezember. Seit dem 6. Oktober zeigt seine Seite aber keine Haken mehr (Q32), und die 25 sind Epochs Zählung, nicht seine (Q7). Dazu hat 2.36 kein Datum,
+   „That same day“ zeigt ins Leere.
+   Gegenidee: In 2.33 antwortet die Maschine, nicht seine Kreide. Der Cyan-Ring aus 2.31 springt von Frage zu Frage, 25 von 68 leuchten cyan und bleiben an. So sieht man den Anteil
+   auch am Handy. Zahl, Zeitraum und Quelle bleiben. In 2.34 gehen die Lichter aus, nur seine Frage bleibt. OCTOBER 6, 2026 erscheint schon auf „proved“ (330,21), links oben ist
+   Platz, und bleibt durch den Leiter-Übergang bis 333,4 stehen. In 2.37 ist es dann Oktober: keine Cyan-Lichter, nur Kreide. Er wischt das SOLVED aus 2.32 und eine Spalte alter
+   Haken neben der Leiter weg, die schon in 2.30 dort steht. Haken gab es auf seiner Seite ja schon vorher.
+   Code: `markAt` und `mark30` (615, 616), Datum (715).
+2. **2.30 und 2.34 (311,9 bis 326,1) „His is full of math questions …“ und „One of those was personal.“** (muss weg)
+   Stört: Die Formeln sind erfunden und stehen groß im Bild. „n < p < 2n ?“ ist keine offene Frage: Dass zwischen n und 2n immer eine Primzahl liegt, ist seit 1852 bewiesen, und
+   Erdős wurde mit einem eigenen Beweis dafür bekannt (allgemeines Wissen, steht nicht in `quellen-v3.md`). Auf einer Tafel mit Erdős-Fragen kommentiert das jeder Mathe-Fan.
+   „a + 2k + 3x“ ist keine Aussage, bei „x2 + a = p“ und „n = a2 + 3k“ fehlt das Hochzeichen. Es sind nur 24 Formeln für 68 Zeilen, seine persönliche Frage „n(n + 3) = kp“ ist
+   ebenfalls erfunden und steht dreimal auf der Tafel. Die echte steht in Q8.
+   Gegenidee: Kreideskizzen statt Formeln, jede mit „?“ und Kasten: Punkte in gleichem Abstand, ein Punktnetz mit Linien, ein Dreieck, sich schneidende Kreise. Nah vier bis sechs
+   große Zeilen, von weitem 68 kleine Felder. Das behauptet nichts Falsches und bleibt am Handy lesbar. Seine Frage ist eine Reihe gleich weit entfernter Kreidestriche (Q8: „Zahlen
+   in gleichen Abständen, so lang man will“). Beim Eintauchen werden genau diese Striche die Sprossen der Leiter in 2.35. So erklärt das Bild nebenbei, was „the first step“ und
+   „the whole thing“ heißt.
+   Code: `LINES` (lib 452), `PERSONAL` (lib 455), `questions` (lib 469), `DIVE` (652).
+3. **2.22 (285,3 bis 291,3) „Something true had come into the world …“, der Wow-Moment** (Einblenden muss weg, der Rest bringt am meisten Note)
+   Stört: Die dunkelste Zeile der Station, 99 % blau. Der Stern zeichnet nur dünne Dachkanten, am Handy bleiben ein Punkt und ein schwarzer Streifen. „not one person“ sieht man
+   nicht: Die Fenster sind dunkel, aber es war nie eins an, und niemand ist da. Die Kontinente sind Flecken, ab 289,2 passiert 2 s fast nichts. Und: 285,07 bis 285,67 ist das Bild
+   fast leer, dann blenden Stadt und du halb durchsichtig ein (285,73 bis 285,87).
+   Gegenidee: Während der Boden von 2.21 wegsinkt, schieben sich Dächer und du als schwarze Umrisse von unten ins Bild, ohne Einblenden. Auf „true“ (285,66) zündet der Stern: Licht
+   läuft breit über Dächer und Wände auf uns zu, lange Schatten fallen nach vorn, du bist dunkel mit hellem Rand. Das Licht trägt das Zeilenmuster aus 2.19 mit sich. Auf „not one
+   person“ (287,61) gehen ein Dutzend Fenster an, in jedem steht ein kleiner Umriss und schaut hinauf. Das Muster läuft über Wände, Gesichter und deinen Mantel, und niemand kann es
+   lesen. Erst auf „fully“ (289,17) die Rückfahrt: Die Lichtkante läuft über echte Küsten mit Wolken und bereitet den goldenen Knopf von 2.23 vor. Nicht verwenden: Fenster als
+   Kästchen (gehört 6.23), Leute auf einer Wiese (gehört 6.32). Die Sternform bleibt, sie kommt in 3.28 und 6.40 wieder.
+   Code: `shot222` (453), `LANDS` und `earthCity` (lib 402, 404).
+4. **2.05→2.06 (207,5 bis 212,4) „… the best machine on earth was handed games like that.“** (muss weg)
+   Stört: Bei 207,60 steht die Forscherin in einem Bild in voller Größe da, bei 207,57 fehlt sie noch. Ihr Unterarm ist ein glattes Rohr ohne Hand, das Brett gleitet allein, „handed“
+   sieht man also nicht. Das untere Viertel ist leerer dunkler Tisch. Von 211,5 bis 212,4 liegen Tisch und Anzeigetafel mit harter Kante übereinander, die Pfosten stehen auf der
+   Kante, und das Kabel, das die Kamera führen soll, reißt dort ab.
+   Gegenidee: Sie ist von Anfang an da: Ab 206,5 wächst ihr weicher Schatten am Himmel hinter der kleinen Stadt, die Rückfahrt zeigt, zu wem er gehört. Zwei Hände mit Fingern am
+   Brett, anlehnen, Ruck, schieben, loslassen auf „handed“ (210,10). Dann ein einziges hohes Bild am Kabel entlang: Tischkante, Wand, Mauerkrone, Nachthimmel, Pfosten, Tafel. Ein
+   Lichtpuls läuft im Kabel mit hinauf und weckt auf „scoreboard“ (212,01) die Tafel. Dazu dieselbe Figur wie in 2.10 nehmen: Hier schiebt eine Frau, dort ist „the researcher
+   behind those games“ ein Mann, im Clip dann Chollet.
+   Code: Zeile 124 (`H < 2600`), `tiltUp` (162).
+5. **2.38 (336,7 bis 340,0) „Why would a man wipe the checkmarks off his own list?“** (kein Fehler, aber das letzte Bild vor der Werbung)
+   Stört: Alles blau, rund 60 unlesbare Zeilen, er klein rechts unten, ein einziger Tropfen bewegt sich. Das Auge findet nichts, woran es hängen bleibt.
+   Gegenidee: Der Tropfen führt. Das Kreidewasser der gelöschten Haken läuft cyan die Tafel hinab und sammelt sich als Pfütze an seinen Schuhen. Die Kamera fällt mit dem letzten Tropfen,
+   er trifft auf „list“ (339,19) auf, Ringe laufen hinaus, in der Pfütze stehen er und die Fragezeichen auf dem Kopf. Cyan-Wasser gegen warme Laterne ist eine einfache Form und am
+   Handy lesbar, und die Frage nach dem Warum bleibt offen. Pfütze über y 840 halten. Als Formreim liegt in 3.01 der Lichtkreis der Schreibtischlampe an derselben Stelle.
+   Nicht die Fragezeichen leuchten lassen: Das ist die Auflösung in 6.31 und 6.32, und der Umschlag HIS REASON bleibt bis 6.29 zu.
+   Code: `list37` (697), Tropfen und Wischspur ebenda.
+
+### Muss weg
+
+Die Bilder 1, 2 und 4 oben zählen mit, dazu das Einblenden in Bild 3. Außerdem:
+
+1. **2.08 (216,2 bis 217,9), dir fehlen Beine und Schuhe.** Der Mantel endet flach über der Sitzfläche, darunter stehen nur Stuhlbeine. Derselbe Fehler wie in H.10. `loungeBack`, lib 105.
+2. **2.28 (307,3 bis 310,3), Namenskarte unter den Untertiteln.** Sie liegt bei y 761 bis 909, die zweite Zeile wird halb verdeckt. Rund 100 px höher. Zeile 595, `nameCard` nimmt x und
+   y als letzte Werte.
+3. **2.09 und 2.25, OURS unter den Untertiteln** (222,0 bis 223,6 und 297,8 bis 300,2, Unterkante y 893). Ein Fünftel kleiner oder 50 px höher. `ourCap` und `ourZ`, lib 194.
+4. **2.35 (326,9 bis 329,2), die erste Sprosse unter den Untertiteln.** Genau von ihr redet der Satz. Sprosse y 838, Füße y 890, Leiterbeine bis y 925. Hochschieben geht
+   nicht, das Fragezeichen hat oben nur 75 px Luft. Bild 8 % kleiner und oben verankert, dann liegen sie bei 771, 819 und 851. Kamera `GA`, Zeile 654.
+5. **Handschrift im Untertitelband:** Blatt 300,8 bis 304,8, Tafel 312,2 bis 318,2, 319,4 bis 320,0 und 333,8 bis 338,0. Blatt und Tafel laufen unten sowieso weiter, also reicht ein
+   weicher dunkler Verlauf ab y 840.
+6. **2.26→2.27 (304,80 bis 305,05), auf deinem Blatt fehlt die neunte Zeile.** Man sieht das ganze Blatt mit acht Zeilen. Der Rote Faden verlangt den neunten Kasten mit dem
+   abgebrochenen Tintenstrich aus 1.04. `ROWS` und `listPlate` (540 bis 544), Strich aus `squig` in `scenes/s1.mjs`.
+7. **2.03 und 2.04 (201,5 bis 204,1), die Kugel am Schild löst sich vom Pfosten** und schwebt bis zu 55 px daneben, sobald die Kamera schräg schaut. `turnSign`, lib 80.
+8. **2.12 (243,80 bis 244,07), dein Arm und die Lakenkante blenden halb durchsichtig ein** (8 Bilder). Sie sollen von Anfang an unter dem fallenden Netz liegen. Zeile 248.
+9. **2.13→2.14 (247,40), die Helligkeit springt in einem Bild.** Das Bild wird rund 6 % dunkler, die Sichel wechselt von Weiß auf Creme. `shot212` (232) und `shot214` (266) an der
+   Übergabe gleich einstellen.
+10. **1.41→2.01 (194,60 auf 194,64), dieselbe Seite springt** von hellem Creme mit Cyan-Linie auf dunkleres Beige ohne Linie. Mit Werbung dazwischen egal, ohne Werbung flackert es.
+    Gleicher Papierton, und die Cyan-Linie wird die erste Fuge der Kacheln. Station 1 wird gerade umgebaut, danach mit beiden Dateien neu prüfen.
+11. **Schrift unter der Regel:** SINCE 2000 (24 statt 30) und die Bauchbinde der fünf Clips (20 und 16 statt 30 und 22), siehe Tabelle.
+
+### Wäre schöner
+
+**Licht und Schrift:** die übrigen Zeilen der zwei Tabellen oben, zuerst 2.20, dann 2.35.
+
+**Satz und Bild**
+- 2.15 (255,6 bis 261,2): Die Feder zeichnet allein, danach passiert 2 s fast nichts. Der Mann sollte sie schon halten, wenn die Kamera auf „one man“ (257,93) zurückfährt, und auf
+  „wrote down“ die letzten Striche ziehen. `quillHand`, Zeile 330.
+- 2.16 (261,3 bis 264,9): Dünne Kette in der Mitte, rund 90 % leeres Blau, das Abrutschen sieht man am Handy kaum. Linie schräg durchs Bild, Figuren größer, einer rutscht auf „stuck“
+  (262,93) weit ab, und die Linie schwingt nach. `CL`, Zeile 303.
+- 2.21: Die vielen kleinen Häkchen geben dem Haken eine zweite Bedeutung. Die Zeilen könnten im Ring nur weiß werden und einrasten, der große Haken auf „right“ (284,23) reicht. Zeile 437.
+- 2.09: Die gedruckten Zeichen lesen sich als Muster. Mit Wortabständen und einer Zeile, die sich sichtbar wiederholt, wird „repeat whatever it had read“ deutlicher.
+
+**Bewegung**
+- 2.14 (249,8 bis 252,4): Er hält 2,6 s die leeren Arme hoch. Nach „answered“ loslassen, einen Schritt zurück, Kopf in den Nacken. Zeile 271.
+- 2.09 (221,9 bis 222,6): OURS schreibt sich ohne deinen Stock. Wenigstens das S sollte er ziehen.
+- 2.10 (226,6 bis 228,4): Er hebt den Stein, senkt ihn und hält ihn dann in der Luft. Auf „say this“ (226,87) wirklich ins Feld setzen, das führt mit einer Geste in den Clip.
+- 2.37 (332,0 bis 333,2): Eine Sekunde lang nur Leiter und Datum, dann steigt sein Kopf unter dem Untertitel herauf. Besser steht er schon auf der Leiter, und die Kamera fährt an
+  ihr entlang zu ihm.
+
+**Übergänge**
+- 2.22→2.23 (291,34 bis 291,57): Das goldene Licht auf der Erdkugel wird zur Sichel, die Unterkante wölbt sich falsch herum. Vorzeichen von `bow` drehen, Zeile 510.
+- 2.24→2.25 (297,57 bis 297,87): Der Strand schneidet die Türme als harter Streifen durch, du stehst 4 Bilder ohne Kopf da. `lineFalls`, Zeile 529.
+- 2.26→2.27 (304,77 bis 304,90): Die rechte Blattkante ist gezackt.
+
+**Figuren**
+- 2.35: Beide Männer hocken als Ei ohne Knie, mit Fäustlingen statt Händen an der Leiter und Schuhen als Klötzen. Knie nach vorn, der Mantel fällt dazwischen, Finger um den Holm.
+- 2.10: Bis 226,4 ist der Kopf oben abgeschnitten, der Zeigefinger ist dünn wie ein Ring.
+- 2.31 und 2.37: Die violetten Hände wirken wie Gummihandschuhe, etwas wärmer färben. `HIM`, Zeile 580.
+- 2.32 (318,6 bis 319,2): Der Kasten ist am linken Rand halb abgeschnitten.
+
+### Messwerte
+
+| Werkzeug | Ergebnis |
+|---|---|
+| `calm.py` | 0,6 % still, längste Stelle 0,07 s. Vorgabe (unter 5 %, keine über 2 s) erfüllt. |
+| `smooth.py` | 4361 Bilder, mittlerer Bildunterschied 4,31 (Hook Runde 2: 3,84, Station 1: 5,45). 382 Meldungen, fast alle in Kamerafahrten und Übergängen. Ein echter Sprung: 247,40. Die zweite Sprungmeldung (321,00) ist nur der Zähler von 9 auf 10. Den Sprung bei 207,60 meldet das Werkzeug nicht als solchen, man sieht ihn am Bild. Unruhigste Stellen: 217,6 bis 218,4 · 304,5 bis 305,0 · 269,5 bis 271,0. |
+| `textcheck.mjs`, alle 0,4 s | Kein echter Verstoß. Meldungen nur, während Schrift mit der Kamera hinausfährt (202,3 bis 207,5 · 214,4 bis 216,0 · 261,4 bis 262,0 · 305,2). Handschrift, Figuren und Namenskarte im Band sieht es nicht. |
+| Farbe, eigene Messung ohne Clip | Helligkeit im Mittel 60 von 255, 85 % der Fläche Nachtblau, 11 % warm. Dunkelste Zeilen: 2.22 (33), 2.29 (35), 2.06 (37). Hellste: 2.26 (159), 2.15 (127). |
+| Nähte | 1.41→2.01 geprüft (`ONLY=s1,s2`). 2.38→3.01 noch offen, `s3.mjs` ist im Bau. |
+
+### Behalten
+
+Seite wird Kacheln (2.01) · RULES und INSTRUCTIONS mit nichts darunter (2.02) · halbe Lampe (2.07) · Linie im Sand (2.09) · Netz, Clip, Decke (2.10 bis 2.12) · Mond wird Fragezeichen, Mensch
+und Maschine ziehen es zur Linie (2.14) · Kerze und Schreibtisch 1859 (2.15) · Scheck mit leerer Rückseite (2.18) · Codewand mit dir winzig davor (2.19) · Rad wird Prüfring (2.20, 2.21) ·
+zehn Marken und die Welle, die dein Blatt freilegt (2.25, 2.26) · andere Seite des Blatts (2.28) · SOLVED in Kreide (2.31, 2.32) · Leiter wird Leiter, dann der Schwamm (2.36, 2.37).
+Bloom und Alpöge bleiben allgemeine Figuren ohne Porträt, das ist richtig so.
+
+### Reihenfolge für Runde 2
+
+1. Kleine Eingriffe: „Muss weg“ 2 bis 9 und 11, dazu Zeile 124, `bow` und `TW`.
+2. Bloom: Cyan-Lichter statt Haken, Datum auf „proved“, Skizzen statt Formeln, Striche werden Sprossen.
+3. Wow-Moment 2.22 und Schlussbild 2.38.
+4. 2.05→2.06 als ein hohes Bild, Beine in 2.08.
+5. Lichtakzente 2.20, 2.35, 2.06 bis 2.08, 2.25.
+
+Mit 1 bis 4 ist eine 8 erreichbar, 5 hebt vor allem die Abwechslung.
