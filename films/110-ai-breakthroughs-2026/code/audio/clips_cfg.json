@@ -1,283 +1,44 @@
 {
- "_comment": "Film 110 clip config (template film 115). One entry per clip id. Script clips (vo-v3.txt [CLIP Cx]) have a lead-in take + ersatz take; extra clips from clips.json need 'anchor' (the script sentence after which the clip plays) or a clips.json 'slot' like \"nach Satz '...'\". in/out = seconds in the cut file <CLIPDIR>/<file> (CLIPDIR: bash make_clipdir.sh; null = automatic), set by ear/Whisper check 24.12.2026 (v4): the cuts sit on sentence ends. len null = slot takes the clip's own length. cues = subtitle lines <= 34 chars as heard (fal-ai/wizper + pocketsphinx forced alignment, stutters and fillers dropped), align = the same lines spelled for pocketsphinx WITH the spoken fillers/repeats, cues_locked = checked against the cut. speaker/role/src = what the picture shows (scenes/clips110.mjs merges these over data/clips110.json when the speaker matches): lower third NAME + ROLE, tag 'ORIGINAL FOOTAGE · SRC'. Picture of the clip (tools/clipframes.py): crop [x, y, w, h] = the part of the source frame shown full frame (16:9); card [x, y, w, h] = the speaker's tile as a framed card on the night ground (podcast tiles that are portrait); picture 'audio' = no frames, the slot shows a quote card with the speaker's original sound (C7: Bridson is never on screen in the source). ersatz_quote = how the narrator reads the quote while there is no clip file (AI spoken as 'artificial intelligence', REGELN 5.4); the quote card shows 'transcript'.",
  "C1": {
-  "ampel": "gelb",
-  "file": "C1.mp4",
-  "in": 3.66,
-  "out": 7.9,
-  "len": null,
   "speaker": "Gašper Beguš",
   "role": "Linguist, UC Berkeley · Project CETI",
   "year": "2026",
-  "src": "American Cetacean Society · Sep 2026",
-  "transcript": "And what we found is actually that these clicks are not clicks.",
-  "transcript_status": "heard 24.12.2026: 'Um, and what we found is actually that these clicks are not clicks.' (fal-ai/wizper; the YouTube captions write 'is that actually that'; the cues follow Whisper). The clip keeps the 'Um' at the start (3.81 s): without it the cut is 3.6 s, under the 4 s minimum. 'clicks' ends at 7.61 s, the next words ('that they're actually much more similar to human ...') follow after a 0.5 s pause.",
-  "cues": [
-   "And what we found",
-   "is actually that these clicks",
-   "are not clicks."
-  ],
-  "align": [
-   "um and what we found",
-   "is actually that these clicks",
-   "are not clicks"
-  ],
-  "cues_locked": true,
-  "crop": [
-   1579,
-   1,
-   305,
-   172
-  ],
-  "pic_note": "Zoom webinar: the slide fills the frame, Beguš is a 309x174 tile top right. Crop on his tile (K5, clip-schritt.md), 6.3x upscale: soft webcam picture, whale poster behind him. The slide (it already says human vowels) is left out.",
-  "url": "https://www.youtube.com/watch?v=IvLRdEbecqs",
-  "lower_third": "GAŠPER BEGUŠ · LINGUIST, UC BERKELEY · ORIGINAL FOOTAGE"
- },
- "C2": {
-  "ampel": "gruen",
-  "file": "C2.mp4",
-  "in": 3.765,
-  "out": 11.925,
-  "len": null,
-  "speaker": "Catherine Brownstein",
-  "role": "Geneticist, Boston Children's Hospital",
-  "year": "2026",
-  "src": "OpenAI Forum · Aug 2026",
-  "transcript": "When we had given it 20 solved cases and it got 19 correct, but when we looked at the one that hadn't gotten correct, we were wrong.",
-  "transcript_status": "heard 24.12.2026: '... was ready to go when we had given it, um, uh, 20 solved cases and it got 19 correct. But when we looked at the one that hadn't gotten correct, we were wrong, and that there were two things going on ...' (wizper: 'the one that hadn't', captions: 'the one it hadn't'; the cues follow Whisper). No pause before 'When' (3.77 s, cut in the dip after 'go') nor after 'wrong' (11.91 s, cut in the dip before 'and').",
-  "cues": [
-   "When we had given it",
-   "20 solved cases",
-   "and it got 19 correct,",
-   "but when we looked at the one",
-   "that hadn't gotten correct,",
-   "we were wrong."
-  ],
-  "align": [
-   "when we had given it um uh",
-   "twenty solved cases",
-   "and it got nineteen correct",
-   "but when we looked at the one",
-   "that hadn't gotten correct",
-   "we were wrong"
-  ],
-  "cues_locked": true,
-  "crop": [
-   1030,
-   556,
-   718,
-   404
-  ],
-  "pic_note": "OpenAI Forum, four video tiles: crop on her tile (bottom right), above the tile's own name label (K5); 2.7x upscale.",
-  "url": "https://www.youtube.com/watch?v=SJJBPwlPpww",
-  "lower_third": "CATHERINE BROWNSTEIN · BOSTON CHILDREN'S HOSPITAL · ORIGINAL FOOTAGE"
- },
- "C3": {
-  "ampel": "gelb",
-  "file": "C3.mp4",
-  "in": 6.37,
-  "out": 13.1,
-  "len": null,
-  "speaker": "Jessie Gommers",
-  "role": "MASAI trial co-author, Radboud UMC",
-  "year": "2026",
-  "src": "AP · Jan 2026",
-  "transcript": "The breast radiologist was still the one who made the final recall decision. So at this point, AI is not taking over.",
-  "transcript_status": "checked 24.12.2026 (fal-ai/wizper + forced alignment on the clip file): 'radiologist' (singular, twice: '...a substitute of the breast radiologist. The breast radiologist was still the one'), as in the YouTube captions; the AP shotlist's 'radiologists' is not what she says. She says 'the one, and who made' (a filler 'and', dropped in the cues). Speech 6.41-13.06 s in the file; the source cuts to b-roll at 13.12 s, the clip ends before it.",
-  "ersatz_quote": "The breast radiologist was still the one who made the final recall decision. So at this point, artificial intelligence is not taking over.",
-  "cues": [
-   "The breast radiologist was still",
-   "the one who made",
-   "the final recall decision.",
-   "So at this point,",
-   "AI is not taking over."
-  ],
-  "align": [
-   "the breast radiologist was still",
-   "the one and who made",
-   "the final recall decision",
-   "so at this point",
-   "a i is not taking over"
-  ],
-  "source": "https://www.youtube.com/watch?v=ll4f8f4T1gw",
-  "url": "https://www.youtube.com/watch?v=ll4f8f4T1gw",
-  "lower_third": "JESSIE GOMMERS · MASAI TRIAL · ORIGINAL FOOTAGE",
-  "src_start": null,
-  "src_end": null,
-  "einordnung": "One of the researchers on the trial explains who still makes the call.",
-  "anchor": "One of the researchers on the trial explains who still makes the call.",
-  "cues_locked": true,
-  "pic_note": "AP report, single camera on her: full frame (source is 360p, upscaled at download; AP logo top right kept as the source mark)"
+  "src": "American Cetacean Society · Sep 2026"
  },
  "C4": {
-  "ampel": "gruen",
-  "file": "C4.mp4",
-  "in": 3.97,
-  "out": 18.86,
-  "len": null,
   "speaker": "Tekedra Mawakana",
   "role": "Co-CEO, Waymo",
   "year": "2026",
-  "src": "Stanford GSB · 2026",
-  "transcript": "The question in the back of my mind always was, what would it take for people to trust technology, given that every person I'd ever met would say to me, \"My cell phone constantly drops. How is this gonna work?\"",
-  "transcript_status": "heard 24.12.2026: as in the captions, except 'gonna' (wizper 'gonna'; pocketsphinx aligns 'gonna' and finds no path for 'going to'). Speech 4.04-18.72 s, 14.89 s with the air (under the 15 s limit).",
-  "cues": [
-   "The question in the back",
-   "of my mind always was,",
-   "what would it take for people",
-   "to trust technology,",
-   "given that every person",
-   "I'd ever met would say to me,",
-   "\"My cell phone constantly drops.",
-   "How is this gonna work?\""
-  ],
-  "align": [
-   "the question in the back",
-   "of my mind always was",
-   "what would it take for people",
-   "to trust technology",
-   "given that every person",
-   "i'd ever met would say to me",
-   "my cell phone constantly drops",
-   "how is this gonna work"
-  ],
-  "cues_locked": true,
-  "pic_note": "Stanford stage, single camera on her the whole time: full frame.",
-  "url": "https://www.youtube.com/watch?v=j_7X7WZcCx8",
-  "lower_third": "TEKEDRA MAWAKANA · CO-CEO, WAYMO · ORIGINAL FOOTAGE"
+  "src": "Stanford GSB · 2026"
+ },
+ "C2": {
+  "speaker": "Catherine Brownstein",
+  "role": "Geneticist, Boston Children's Hospital",
+  "year": "2026",
+  "src": "OpenAI Forum · Aug 2026"
  },
  "C5": {
-  "ampel": "gelb",
-  "file": "C5.mp4",
-  "in": 3.05,
-  "out": 8.6,
-  "len": null,
   "speaker": "Kevin Buzzard",
   "role": "Imperial College London",
   "year": "2026",
-  "src": "aboutlogic podcast · Dec 2026",
-  "transcript": "I was, I was over the moon because it saved me a job, right? It was great.",
-  "transcript_status": "heard 24.12.2026: 'I was, I was over the moon because it saved me a job, right? It was great.' ('It was great', not the cold open's 'It's great'; wizper agrees). Before it: the host's question and Buzzard's 'Uh' (1.71-2.44 s); after it a 1 s pause, then someone says 'Yeah' (10.2 s).",
-  "cues": [
-   "I was, I was over the moon",
-   "because it saved me a job, right?",
-   "It was great."
-  ],
-  "align": [
-   "i was i was over the moon",
-   "because it saved me a job right",
-   "it was great"
-  ],
-  "cues_locked": true,
-  "card": [
-   656,
-   53,
-   608,
-   817
-  ],
-  "pic_note": "aboutlogic, three portrait tiles (host, Buzzard, co-host): his tile alone as a framed card on the night ground, cut above the show's own name label (which appears 3-7.5 s).",
-  "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
-  "lower_third": "KEVIN BUZZARD · IMPERIAL COLLEGE LONDON · ORIGINAL FOOTAGE"
+  "src": "aboutlogic podcast · Dec 2026"
  },
  "C6": {
-  "ampel": "gruen",
-  "file": "C6.mov",
-  "in": 0.0,
-  "out": 4.9635,
-  "len": null,
   "speaker": "Mary",
   "role": "First Paradromics participant",
   "year": "2026",
-  "src": "Paradromics · Sep 2026",
-  "transcript": "I love the change of seasons in Michigan, and my favorite one is the fall.",
-  "transcript_status": "heard 24.12.2026: as in the captions (wizper). It is the synthetic voice from the chip; the laptop shows the decoded sentence (burned in). NOT checked by ear: whether this September voice is already the one rebuilt from the home video.",
-  "cues": [
-   "I love the change of seasons",
-   "in Michigan, and my favorite one",
-   "is the fall."
-  ],
-  "align": [
-   "i love the change of seasons",
-   "in michigan and my favorite one",
-   "is the fall"
-  ],
-  "cues_locked": true,
-  "edit": "C6.mov = two parts of the download (C6.mp4, 23.976 fps), cut on frames, picture and sound together: 1.006-1.882 s (Mary, up to the source's own cut to the laptop) + 3.884-7.971 s (the laptop with her decoded sentence; the chip voice 4.07-7.72 s). Left out: 2.0 s of the silent laptop shot. Mary is on screen only 0-1.88 s of the window; from 10.64 s a researcher is on screen.",
-  "pic_note": "full frame",
-  "url": "https://www.youtube.com/watch?v=BOYepHpDAns",
-  "lower_third": "MARY · FIRST PARADROMICS PARTICIPANT · ORIGINAL FOOTAGE"
+  "src": "Paradromics · Sep 2026"
  },
  "C7": {
-  "ampel": "gelb",
-  "file": "C7.mp4",
-  "in": 2.88,
-  "out": 12.25,
-  "len": null,
   "speaker": "Martin Bridson",
   "role": "President, Clay Mathematics Institute",
   "year": "2026",
-  "src": "Numberphile · Nov 2026",
-  "transcript": "We have a Lean verification that says the Riemann hypothesis is solved, is true, but we don't have a human understanding of why that is yet.",
-  "transcript_status": "heard 24.12.2026: 'We have a Lean verification that says the, the Riemann hypothesis is, is solved, is true, but we don't have a human understanding of, of why that is yet.' (wizper drops the repeats). Clear sentence end after 'yet' (12.04 s, then 0.6 s pause and a cut in the source's sound before 'And particularly this week').",
-  "cues": [
-   "We have a Lean verification",
-   "that says the Riemann hypothesis",
-   "is solved, is true,",
-   "but we don't have a human",
-   "understanding of why that is yet."
-  ],
-  "align": [
-   "we have a lean verification",
-   "that says the the riemann hypothesis",
-   "is is solved is true",
-   "but we don't have a human",
-   "understanding of of why that is yet"
-  ],
-  "cues_locked": true,
-  "picture": "audio",
-  "pic_note": "Bridson is never on screen in the download window (Numberphile shows newspaper headlines the whole time): quote card with his original sound (ORIGINAL AUDIO), no third-party headlines in our picture.",
-  "url": "https://www.youtube.com/watch?v=pPIfPh8VCcI",
-  "lower_third": "MARTIN BRIDSON · CLAY MATHEMATICS INSTITUTE · ORIGINAL AUDIO"
+  "src": "Numberphile · Nov 2026"
  },
  "C8": {
-  "ampel": "gelb",
-  "file": "C8.mp4",
-  "in": 3.25,
-  "out": 13.75,
-  "len": null,
   "speaker": "Ajit Goenka",
   "role": "Radiologist, Mayo Clinic",
   "year": "2026",
-  "src": "Plain English podcast · May 2026",
-  "transcript": "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper.",
-  "transcript_status": "heard 24.12.2026: wizper 'this is what we are trying to do' (captions: 'we're'), the cues follow Whisper; the last word is 'whisper' (wizper misheard 'misper'). Sentence end after 'whisper' (13.54 s, 0.5 s pause, then 'And so therefore').",
-  "cues": [
-   "So that is the challenge",
-   "with pancreas cancer,",
-   "is that it does not scream.",
-   "It whispers.",
-   "And so this is what we are trying",
-   "to do, is that we are trying",
-   "to amplify that whisper."
-  ],
-  "align": [
-   "so that is the challenge",
-   "with pancreas cancer",
-   "is that it does not scream",
-   "it whispers",
-   "and so this is what we are trying",
-   "to do is that we are trying",
-   "to amplify that whisper"
-  ],
-  "cues_locked": true,
-  "card": [
-   1100,
-   15,
-   800,
-   965
-  ],
-  "pic_note": "Plain English, two tiles (host left, Goenka right): his tile as a framed card on the night ground (a 16:9 crop of the tile would cut his chin).",
-  "url": "https://www.youtube.com/watch?v=fjCf1dYe8NY",
-  "lower_third": "AJIT GOENKA · RADIOLOGIST, MAYO CLINIC · ORIGINAL FOOTAGE"
+  "src": "Plain English podcast · May 2026"
  }
 }

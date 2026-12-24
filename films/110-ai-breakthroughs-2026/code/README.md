@@ -1,93 +1,55 @@
-# Film 110 · "The 30 Biggest AI Breakthroughs of 2026" · picture code
+# Film 110 · Code
 
-Engine of film #115 (← #103 ← #95), plan in docs/MOTION.md, one row per sentence in docs/shots.md. Timing: `audio/timing.json` (real VO,
-owned by the audio agent; read only), or `$TIMING`. `code/audio/` belongs to the audio agent: never write there.
+**Stand 24.12.2026: angehalten.** Jakob nimmt zuerst #113 und #123 ab, die ersten beiden Filme der neuen Pipeline. Danach geht es hier mit dem Bild weiter, auf Zeichen des Koordinators.
 
-    npm install
-    python3 tools/shots110.py      # data/rows.json + docs/shots.md from audio/timing.json + docs/pictures.tsv (after any timing or picture change)
-    node render.mjs --snap 0.3,15,35,57.6 --dir /tmp/f110/pic/snap --scale .5
-    python3 tools/sheet.py /tmp/f110/pic/snap /tmp/f110/pic/sheet.jpg 6
-    WORK=/tmp/f110/pic/full SHARD=1200 JOBS=4 tools/shards.sh /tmp/f110/pic/f110_picture.mp4     # whole film
+| Teil | Stand |
+|---|---|
+| Text V4 (`../skript/skript-v4.md`) | fertig, Zuschauer-Kritik 8,3 / 8,8 / 9, Regel-Check 58 von 62, Faktencheck eingearbeitet |
+| Ton (`audio/`, eigene README) | fertig, 21:15,8 |
+| Bildliste (`docs/pictures.tsv`) | angelegt: 287 Zeilen, nur die Clip-Zeilen sind ausgefüllt |
+| MOTION.md, BAUBRIEF.md, Szenen | noch nicht begonnen |
 
-Files: `lib/f110_kit.mjs` (shot DSL, carriers, the leitbild: `sternbild`, `constellation`, `sky`, `city`, `roof`; hook motifs) ·
-`scenes/<chunk>.mjs` (one file per chunk, list in `film.mjs` CHUNKS; built so far: `h.mjs`, the hook) · `scenes/common.mjs` (PN, quoteShot,
-questionShot, nameShot, toClip, lineOpen, skyBg) · `scenes/hud.mjs` (the star chart top right that counts the places) ·
-`scenes/clips110.mjs` + `data/clips110.json` (interview slots C1–C8) · `docs/pictures.tsv` (what every row shows, type, marks).
+Die Noten gelten für die Fassung v10a. Den letzten Schliff danach (v11a) und die Abo-Blöcke hat kein Kritiker mehr gelesen.
 
-Checks: `tools/textcheck.mjs` (type in the subtitle band or cut by the frame edge; header has the call for the whole film), `tools/calm.py`,
-`tools/smooth.py`, `tools/seam.mjs`, `tools/balance_check.mjs`. Renders never go into the repo (work folder /tmp/f110/pic/).
+## So geht es weiter
+1. `docs/pictures.tsv` ausfüllen (Typ, Bild, Marke), Erklär-Anteil 60–70 %, mit `python3 ../../../bausatz/shotliste.py` prüfen. Vorbild: `films/126-humanoid-robots-coming-to-your-home/code/docs/`.
+2. `docs/MOTION.md` und `docs/BAUBRIEF.md` nach `template/film/code/docs/`. Alle Motive gegen `films/MOTIVE.md` prüfen, die eigenen dort eintragen.
+3. Clip-Bilder: 30 fps, 1920×1080, nach `CLIP_FRAMES/<id>/f%05d.jpg`. Das Skript dafür fehlt noch.
+4. Hook zuerst, dann die Stationen, höchstens zwei Bau-Agenten zugleich, nie zwei Nachbarn. Nach jeder Station: Prüfskripte, Modell-Sperre, Motion-Kritik (frei ab 8 ohne offenes Muss).
+5. `tools/modell_sperre.py --schritt render`, Render, Untertitel einbrennen, Endkontrolle, Master nach Drive und 6A.
 
-Picture only: no subtitles burned in (the final mux does that), the bottom 18 % (y > 880) carries no type.
-Interview clips (v4: all 8 in): `bash audio/make_clipdir.sh` (the 8 checked clips from the private list in the project folder + C6.mov) → `bash audio/rerun.sh /tmp/f110/v4/clipsrc`
-(sound, timing) → `python3 -I tools/clipframes.py /tmp/f110/v4/clipsrc` → `python3 tools/shots110.py`. clipframes.py writes `$F110CLIPS/<id>/f00001.jpg …`
-(default `/tmp/f110/pic/clipframes/<id>/`, 30 fps) from the same trim as the clip's sound (timing.json slots `file_in_s`/`file_out_s`): frame i shows
-the source frame on screen at `in + (i + .5)/30` s, so the lips stay in sync whatever the source frame rate. Per clip (audio/clips_cfg.json):
-`crop` = the speaker's tile of a call, scaled to full frame (C1, C2) · `card` = a portrait podcast tile, drawn by `scenes/clips110.mjs` as a framed
-card on the night ground right of centre (C5, C8) · `picture: "audio"` = no frames, a quote card with the speaker's original sound, the tag
-ORIGINAL AUDIO and the clip's waveform `wave.json` (C7: Bridson is never on screen in the source) · nothing = the whole frame (C3, C4, C6).
-Over the footage: tag ORIGINAL FOOTAGE · SOURCE (top left, on a soft dark pill), lower third NAME · ROLE. Every clip opens out of a 16:9 window
-of its lead-in shot (eC1 … eC8, `toClip` in the scenes; eC8 added in p01.mjs) and pulls back into the next shot.
+**Stationen (Entwurf):** Hook H.01–H.13 (13 Zeilen) · 1.01–1.34 (34) · 1.35–2.30 (59, eventuell teilen) · 2.31–2.79 (49) · A.01–3.34 (44) · 3.35–4.24 (36) · 4.25–E.06 (52)
 
-## Status 2026-12-24, 10:46 UTC: paused, the picture will be rebuilt
+## Was wann kommt
 
-- Done and kept: script (`skript/skript-v3.md`), voice, music, the 8 interview clips, timing, mix and subtitles (v4, 23:13.9, `audio/README.md`),
-  the render / shard / mux tools.
-- To be rebuilt from scratch: everything that draws. That is `engine.mjs` (sky, fog, glow, grain, figures, transitions; it comes from films 02,
-  03 and 05), all of `lib/` (base_kit, kit, f10_editorial, f13_kit, f16_kit, f95_kit, f103_kit, f110_kit), all files in `scenes/`, and the camera
-  float and carriers in `film.mjs`. The channel requires animation code written with Opus 5.6 at effort max; this film's code was written with
-  Opus 5.5 (`../verbrauch.md`) on top of kits from earlier films. Do not carry any of it over; `docs/MOTION.md` and `docs/shots.md` are a record only.
-- May stay (no influence on the picture): the row and anchor logic (`rowTimes`, `tools/shots110.py`), `render.mjs`, `tools/shards.sh`, the checks.
-- The picture render of v4 (this code, with the clips) was stopped at 24 of 35 shards. There is no v4 master. The only finished master is the one
-  below: v3, 21:19, without clips, in the old picture. Nothing is uploaded to YouTube.
-- Start again only when the coordinator reopens the film; the new pipeline is tested on #113 first.
+**Plätze, Zeile und Zeit:** 30 1.01 1:06 · 29 1.06 1:28 · 28 1.15 2:05 · 27 1.20 2:29 · 26 1.25 2:47 · 25 1.29 3:10 · 24 1.35 3:31 · 23 1.39 3:52 · 22 1.42 4:12 · 21 1.47 4:32 · 20 2.01 5:38 · 19 2.08 6:10 · 18 2.15 6:42 · 17 2.21 7:06 · 16 2.31 7:46 · 15 2.35 8:02 · 14 2.39 8:17 · 13 2.45 8:47 · 12 2.57 9:45 · 11 2.63 10:10 · 10 3.01 11:58 · 9 3.06 12:20 · 8 3.13 12:56 · 7 3.17 13:15 · 6 3.26 13:50 · 5 3.30 14:12 · 4 3.35 14:36 · 3 4.01 15:26 · 2 4.07 15:56 · 1 4.25 17:25
 
-## Final master (Motion Director, 2026-12-24)
+**Werbepausen (harter Schnitt) nach:** 1.26 · 1.63 · 2.30 · 2.56 · A.10 · 3.46
 
-`/tmp/f110/out/f110_final.mp4`: 2,699,270,911 bytes, H.264 1920×1080 30 fps (38,384 frames, crf 18, preset medium) + AAC 320k 48 kHz,
-21:19.48 (video 1279.467 s, audio 1279.48 s = `audio/out/mix.wav`), −14.1 LUFS integrated, −1.3 dBTP, LRA 3.6.
-sha256 `0da769b164eae2646beca6e2c72519372259ab2429fcfccd55010a7e84f36042`.
-Picture: `tools/shards.sh` (SHARD=1200, JOBS=4, about 59 min) → `/tmp/f110/f110_picture.mp4`. Mux (about 35 min):
-`ffmpeg -i f110_picture.mp4 -i audio/out/mix.wav -map 0:v -map 1:a -vf subtitles=data/subtitles_md.ass -r 30 -c:v libx264 -crf 18
--preset medium -pix_fmt yuv420p -c:a aac -b:a 320k -ar 48000 -movflags +faststart f110_final.mp4` (REGELN §14.4).
-`data/subtitles_md.ass` = `audio/out/subtitles.ass` unchanged, except that the 34 cues over bright pictures (cream pages, sky) get
-`{\fad(120,160)\3a&H00&\bord2.3}` (opaque, slightly thicker outline) so they read on cream. Text and timing are the audio agent's.
+**Geräusche, die ein Bild treffen muss:** Stempel 30,2 s (H.05) · Spielstein 184,2 s (1.27) · acht Zellen 309,2 s (1.55) · Sturm 781,2 s (3.13) · Schriftrolle 944,1 s (4.04) · Beweis 989,8 s (4.13) · dünne Linie um die Stelle 1052,1 s (4.27) · „It's early“ 1242,3 s (S.15)
 
-fal CDN (a single PUT is capped at 90 MiB): 30 parts of 90,000,000 bytes (`split -b 90000000 -d -a 2`). The CDN refused six raw parts
-as "Unsupported file format" (it sniffs the first bytes), so 22, 24, 26, 27, 28 and 29 are stored zips (`zip -0`) holding the raw part.
-Reassembly checked end to end (download → unzip → cat → sha256 identical):
+**Clips:**
+| Clip | Zeile | Zeit | Bild |
+|---|---|---|---|
+| C1 Beguš | 1.10 | 1:46 | Kachel nur 305×172 px: nicht aufziehen, als kleine gerahmte Karte auf gezeichnetem Grund |
+| C4 Mawakana | 2.42 | 8:30 | ganzes Bild |
+| C2 Brownstein | 2.70 | 10:41 | Ausschnitt [1030, 556, 718, 404] |
+| C5 Buzzard | 3.23 | 13:36 | hochkante Kachel als Karte |
+| C6 Mary | 3.42 | 15:05 | ganzes Bild, Datum 14.9.2026 zeigen |
+| C7 Bridson | 4.21 | 17:00 | nur Ton: Zitatkarte „ORIGINAL AUDIO · NUMBERPHILE · NOV 2026“, er ist nie im Bild. Nicht in `clips` von film.mjs eintragen |
+| C8 Goenka | 4.44 | 18:42 | hochkante Kachel als Karte |
 
-    mkdir f110 && cd f110 && curl -sS -O <each URL below>
-    for z in *.zip; do unzip -q "$z" && rm "$z"; done
-    for f in ./*part*; do b=$(basename -- "$f"); mv -- "$f" "p${b##*part}"; done
-    cat $(ls p* | sort) > f110_final.mp4 && sha256sum f110_final.mp4   # 0da769b1…f36042
+**Hinweise zum Bild**
+- Der Scan trägt die Marke „illustration“. Die Stelle ist ab H.01 schon im Scan, die dünne Linie erscheint erst bei „Do you see the spot inside the thin line?“ (4.27).
+- Jede Platz-Zahl steht am Anfang ihres Platzes im Bild, auch wo der Text sie später nennt (12 und 11).
+- Pausen mit Absicht: 2,4 s nach „inside the thin line?“, 2,4 s Stille nach „stop talking for a moment.“ (S.08), 1,5 s nach „very quiet.“ (S.13).
 
-    https://v3b.fal.media/files/b/0ab7aca2/EL9FQGTtWp-6fszSckP4S_f110_final.mp4.part00
-    https://v3b.fal.media/files/b/0ab7aca4/g8ILHAWbkXoS6KUnZncAU_f110_final.mp4.part01
-    https://v3b.fal.media/files/b/0ab7aca4/kx5OtFXDucqrgulN4nbBY_f110_final.mp4.part02
-    https://v3b.fal.media/files/b/0ab7aca5/qI_sgPVVAiJ7uaqxe1PTd_f110_final.mp4.part03
-    https://v3b.fal.media/files/b/0ab7aca5/mynS5vs493J5eP7Lq9t2u_f110_final.mp4.part04
-    https://v3b.fal.media/files/b/0ab7aca5/2tMaZbasZisp7B-qIMrJT_f110_final.mp4.part05
-    https://v3b.fal.media/files/b/0ab7aca5/cpJz2SjEYy5O-vwef3ZmB_f110_final.mp4.part06
-    https://v3b.fal.media/files/b/0ab7aca5/fYG0WAh-E6pC90YAfhpXN_f110_final.mp4.part07
-    https://v3b.fal.media/files/b/0ab7aca5/jx-HRBwV3VdiJCKe8O-hg_f110_final.mp4.part08
-    https://v3b.fal.media/files/b/0ab7aca5/RHE12m4csyn-IFIh4tGp5_f110_final.mp4.part09
-    https://v3b.fal.media/files/b/0ab7aca5/edyrTvtYWA_7cM4CJdZ-d_f110_final.mp4.part10
-    https://v3b.fal.media/files/b/0ab7aca9/8rUE-jn7BfHcZ4zi94jGO_f110_final.mp4.part11
-    https://v3b.fal.media/files/b/0ab7aca9/8gakdNQM6FRIue2mnfQ4r_f110_final.mp4.part12
-    https://v3b.fal.media/files/b/0ab7aca9/-BBoFSpguQWSmWN2AGNK5_f110_final.mp4.part13
-    https://v3b.fal.media/files/b/0ab7aca9/e_J24y6dbNvbURr_7NYYV_f110_final.mp4.part14
-    https://v3b.fal.media/files/b/0ab7aca9/466C7Eu5WkuDI8lrXf8pi_f110_final.mp4.part15
-    https://v3b.fal.media/files/b/0ab7acaa/eJOdmVPDvXYtws2ECP4bF_f110_final.mp4.part16
-    https://v3b.fal.media/files/b/0ab7acaa/jXxzGxMlEm3VOP6sqVskv_f110_final.mp4.part17
-    https://v3b.fal.media/files/b/0ab7acaa/jIKzrRBKfb4V8_k-c4cpW_f110_final.mp4.part18
-    https://v3b.fal.media/files/b/0ab7acaa/N5NQ3vEEyAVBVZqCpFszQ_f110_final.mp4.part19
-    https://v3b.fal.media/files/b/0ab7acaa/ppQ-XHO05JszrF7DYg9XE_f110_final.mp4.part20
-    https://v3b.fal.media/files/b/0ab7acb2/10F80-DqtK2BcJtOpOHh2_f110_final.mp4.part21
-    https://v3b.fal.media/files/b/0ab7acb7/tLba7Pt_aWcG1sR7aj0s3_f110_final.mp4.part22.zip
-    https://v3b.fal.media/files/b/0ab7acad/VpuNiQ-UNRs_WdnoUJTO7_f110_final.mp4.part23
-    https://v3b.fal.media/files/b/0ab7acba/eZK2fqfXXk2R4nD1THZuo_f110_final.mp4.part24.zip
-    https://v3b.fal.media/files/b/0ab7acad/rCku6sJaOfQEYD81LEi6-_f110_final.mp4.part25
-    https://v3b.fal.media/files/b/0ab7acba/Z3VMP6tPCadRsyRdzDtPW_f110_final.mp4.part26.zip
-    https://v3b.fal.media/files/b/0ab7acba/XOBfyEs4F7UsDlhiX0QsY_f110_final.mp4.part27.zip
-    https://v3b.fal.media/files/b/0ab7acba/DnBv-wGW5CbPwgQhso6dr_f110_final.mp4.part28.zip
-    https://v3b.fal.media/files/b/0ab7acba/FQyZ8lYX_hnYq_J_nTAqI_f110_final.mp4.part29.zip
+## Vor dem Upload neu prüfen
+- Platz 13/12: „So far, nobody has that chip.“ (Zulassung in den USA stand am 22.12. noch aus)
+- Platz 2: Preis noch nicht ausgezahlt, Stand der Erklärungen und des zweiten Beweises
+- Platz 1: Studie NCT07324096, noch ohne Ergebnisse · Platz 21: Geburt des Kindes unbestätigt · Platz 14: Fahrtenzahl · Platz 6: Fristen der Web-Zertifikate
+- `regeln/sponsoren-aktiv.md`
+- Termin: nächster freier Platz um 17:00, nicht neben #118 und nicht direkt nach #115, vorher mit dem Koordinator abstimmen
+
+## Alte Fassung V3
+Der frühere Code (Opus 5.5) wird nicht weiterverwendet. Er liegt im Commit `c254ed857d0804d327b394dcbf4a41680251005d` und als `alt-v3/code-v3-alt.tar.gz` im Projektordner des Films.

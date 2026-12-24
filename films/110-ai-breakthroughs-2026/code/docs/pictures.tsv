@@ -1,375 +1,287 @@
-# Film 110 · ein Bild pro Satz (REGELN 13). Spalten: id | Typ (E M S W C) | zeigt wörtlich | Marke (N neu · B baut weiter · * Wow · MR · L Leitbild · O nur Clip-Variante)
-# Farbcode: GOLD = Fund/Entdeckung/Sternbild · AMBER = Menschen und ihre Entscheidungen · CYAN = Maschine (Scheibe, Ringe, Scan-Strahl; nie Gesicht/Roboterkopf/Gehirn) · Creme = Schrift · Indigo-Nacht = Grund. Kein Rot.
-H.01	W	Thumbnail A lebt: Sternbild aus 30 Goldpunkten (Fünfzackstern-Umriss) über der Nachtstadt, Fluss mit Lichtern, Du im gelben Regenmantel von hinten auf dem Flachdach; „30“ und „2026“ steigen auf „thirty“ / „this year“; auf „one word“ verlöschen alle Sterne bis auf die obere Spitze (Platz 1)	L N
-H.02	M	Push in die obere Spitze: der Stern wird zur runden Untersuchungslampe; Klinikraum, Du im blassen Papierhemd auf der Liege, der gelbe Mantel hängt am Haken	N
-H.03	M	Ärztin (Indigo) am Leuchtkasten, darauf ein Querschnitt des Körpers (Ellipse, Organformen in Blaugrau)	B
-H.04	M	Halbnah auf den Leuchtkasten, die Ärztin hebt den Stempel (Erwartung)	B
-H.05	E	Stempel „NORMAL“ (Creme) schlägt auf das Bild, kurzer Ruck	*
-H.06	E	Das Wort NORMAL allein, warm, groß, atmet	B
-H.07	M	Das Bild gleitet in eine Akte (Mappe mit Reiter), die Mappe schließt sich	N
-H.08	S	Du nimmst den gelben Mantel vom Haken und ziehst ihn an	B
-H.09	S	Kleines Auto mit Scheinwerfern auf der Nachtstraße, die Klinik bleibt mit einem hellen Fenster zurück	N
-H.10	S	Die Rücklichter verschwinden in der Stadt, das Klinikfenster erlischt	B
-H.11	M	Dunkler Tisch: die Akte von vorhin unter vielen; ein Cyan-Ring (Maschine) gleitet heran, die Mappe öffnet sich, die Bilder fächern als durchscheinender Stapel	N
-H.12	E	Der Ring stoppt auf dem Bild mit NORMAL-Stempel: ein winziger Goldpunkt glimmt, ein dünner Goldkreis zieht sich darum	*
-H.13	E	Monatsleiste: vom Goldpunkt (Scan) bis zur späteren Diagnose leuchten Monats-Ticks rückwärts auf, keine Zahl	N
-H.14	E	Der Stempel NORMAL: ein Haarriss läuft durch das Wort	B
-H.15	W	Rückzug durch das Klinikfenster in den Nachthimmel: 30 schwache Punkte, das Sternbild nur als Geist; Du auf dem Dach blickt hoch	L
-H.16	W	Erste Punkte glimmen auf, verstreut, noch ohne Linien	B
-H.17	E	Ein Stern (Platz 3) wächst heran und wird zur Spirale: die eingerollte Schriftrolle von der Stirnseite, verkohlt	N
-H.18	E	Die Rolle dreht sich minimal, Kohleflocken brechen vom Rand	B
-H.19	E	Durchleuchtung: in den Spiralschichten glimmen goldene Buchstaben	B
-H.20	E	Die Spirale wickelt sich zu einer Zahlengeraden ab; unregelmäßige Punkte (Primzahlen), darunter eine feine senkrechte Linie	N
-H.21	E	Amber-Figur links, Cyan-Scheibe rechts an der Linie; eine Goldspur zieht zögernd durch die Punkte	B
-H.22	W	Zurück am Himmel: drei Sterne an der oberen Spitze leuchten, die anderen 27 schwach; „30“ klein	L
-H.23	W	Kamera neigt sich vom Himmel aufs Dach, die Dachkante wird zur Bodenlinie: unter deinen Füßen	B
-30.01	M	Boden im Querschnitt (Gesteinsschichten Indigo bis Blau, goldene Oberflächenlinie, Stadt darauf); „30“ steigt aus der Bodenlinie, Stern 30 zündet oben rechts	N
-30.02	M	(Schichten und Stadt bleiben sichtbar) Seismogramm entlang der Oberfläche, flach	B
-30.03	M	(Stadt darüber) Ein einzelner Ausschlag, die Schichten rucken an einer Verwerfung, Stadtlichter flackern	*
-30.04	M	(Messstation) Viele Seismogramm-Streifen fließen in eine Cyan-Scheibe	N
-30.05	E	Neben der Scheibe ein leerer gestrichelter Rahmen: kein Beispiel	B
-30.06	E	In den Streifen glimmen kleine Gold-Flimmer vor dem großen Ausschlag, Punkte verbinden sich	B
-30.07	M	Die Scheibe denkt (Ringe nach innen), eine Forscherin (Amber) steht mit leeren Händen daneben	B
-30.08	E	Das gefundene Muster löst sich aus dem Rauschen und leuchtet als eigene Ebene	B
-30.09	E	Zeitachse mit fünf großen Beben-Markern, „5“	N
-30.10	E	Vor drei von ihnen glimmen die Gold-Flimmer, „3 / 5“	B
-30.11	E	Klammer vom Flimmer zum Beben: Wochen-Ticks	B
-30.12	M	(Zeitungsfetzen im Wind) Alte Schlagzeile „WITHOUT WARNING“ auf Papierfetzen, Amber-Strich darüber	N
-30.13	M	Querschnitt unter der Stadt: die Verwerfung pulsiert golden, Du auf der Straße blickt nach unten	B
-29.01	M	Tiefsee in Blau, ein Pottwal (riesige flache Silhouette) gleitet, Lichtschächte von oben; „29“	N
-29.02	M	(im Ozean) Aus dem Walkopf laufen Klick-Salven als Reihen kurzer Striche in Ringen	B
-29.03	E	Ein Ohr (Amber-Linie) empfängt die Striche: alle gleich	N
-29.04	E	Die Striche werden zur flachen Metronomlinie	B
-eC1	M	Wal und Ohr; Bildfenster für den Clip öffnet sich	O
-C1	C	Clip Gašper Beguš (Vollbild) oder Zitatkarte	O
-29.05	M	(Hydrofon-Kette im Ozean, Scheibe über Wasser) 1000 Salven als Raster kleiner Strichreihen, Cyan-Scheibe darüber, „1,000“	N
-29.06	M	Wal im Dunkeln, Klickringe verlieren sich in der Tiefe, Scheibe und Ohr klein am Rand	B
-29.07	E	In jedem Strich entfaltet sich eine verborgene Form: goldene Formant-Bänder	*
-29.08	E	Eine Amber-Stimmwelle zerfällt in wenige kleine Blöcke	N
-29.09	E	Die Vokale a e i o u als Serifen-Glyphen	B
-29.10	M	(der Wal zieht durchs Bild) Wal-Bänder und Menschen-Vokale nebeneinander: sie decken sich	B
-28.01	M	Dunkles Labor: Regale mit Fläschchen, ein Greifarm mit Cyan-Rand, leerer Hocker, Kittel am Haken; „28“	N
-28.02	M	Durchs Laborfenster ziehen Tag und Nacht, der Arm arbeitet weiter, Monatsleiste mit 30 Tagen füllt sich	B
-28.03	S	Leerer Hocker, der Arm allein, die Tür mit dunklem Fenster	B
-28.04	E	Verzweigungsbaum der Versuche, der Arm wählt den nächsten Knoten (Cyan-Pfad)	N
-28.05	M	(auf der Laborbank) Vier Knoten leuchten golden; ein geschlossenes Lehrbuch daneben blättert, keine Seite hat sie; „4“	*
-28.06	E	Pfeil vom Buch zum Arm, durchgestrichen	B
-28.07	M	(auf der Laborbank) Die vier Goldreaktionen fliegen als neue Seiten ins offene Buch	B
-27.01	E	Bauplan-Raster: Cyan-Plotterlinien zeichnen ein Impfstoff-Teilchen (Kugel mit Zacken); „27“	N
-27.02	E	Ein Coronavirus (Linienzeichnung) verändert ständig seine Zacken	N
-27.03	E	Ein Netz passt auf eine Virusform, die nächste schlüpft hindurch	B
-27.04	E	Das Teilchen trägt viele verschiedene Zackenspitzen (Mosaik)	B
-27.05	E	Stammbaum der Virusfamilie, Namen „SARS“ und „COVID“, das Netz umfasst den ganzen Baum	B
-27.06	M	(Wartezimmer einer Studienklinik) Reihe kleiner Amber-Menschen, Gold-Haken: sicher	N
-27.07	E	Schild-Umriss gestrichelt, noch leer	B
-27.08	E	Zeitleiste: das Netz wartet schon, ein neues Virus kommt von rechts und trifft darauf	*
-26.01	M	Zerknüllte Plastikflasche im Küchenmülleimer im Morgenlicht des Fensters; „26“	N MR
-26.02	E	(auf dem Schnitt, gleiche Flasche, gleiche Stelle) Zoom in eine Zelle: Proteine als gefaltete Bänder bei der Arbeit	N
-26.03	E	Drei Mini-Handlungen: ein Band verdaut, baut, zerlegt eine Kette	B
-26.04	E	Cyan-Scheibe druckt 600 kleine Protein-Bänder in ein Raster, „600“	B
-26.05	E	Je drei Zellen: zwei leuchten golden, „2 / 3“	B
-26.06	M	(im Küchenmülleimer) Die Flasche löst sich von unten auf: Bänder mit Cyan-Rand zerknabbern die Kette in Perlen	*
-25.01	M	Lungen-Umriss (zwei Flügel, Bronchien in Cremelinien), graue Narbenflecken breiten sich aus; „25“	N
-25.02	M	Die Lunge atmet, jeder Atemzug kleiner; daneben Du auf einer Treppe, langsamer	B
-25.03	E	In einer Narbenzelle findet der Cyan-Ring eine Tasche (Zielstelle), Fadenkreuz-Kreis	N
-25.04	E	Netz aus Verbindungen: Krankheit und Zielstelle, die Linie dazwischen war nie gezogen und wird jetzt golden	B
-25.05	E	Drei Studienphasen als Kästen, die Pille rückt in den letzten	N
-25.06	M	(Apothekentheke) Hinter dem letzten Kasten: Amber-Menschen, die warten	B
-25.07	M	(Forscherin am Schreibtisch) Amber-Figur mit Gedankenlicht, Pfeil zur Cyan-Scheibe, die testet	N
-25.08	M	(derselbe Schreibtisch) Umgekehrt: das Gedankenlicht kommt aus der Scheibe, Pfeil zur Figur	*
-24.01	E	Ein kleines Gedankenlicht hängt an einem Preisschild; „24“	N
-24.02	M	(Studentin nachts am Laptop) Frage-Karte, Preisschild „30¢“	B
-24.03	E	Das Schild schrumpft zum winzigen Splitter einer Münze	B
-24.04	M	Neues Auto von der Seite, Aufkleber „$50,000“	N
-24.05	M	Der Aufkleber kippt um: „$69“	*
-24.06	E	Fallende Säule von 50,000 auf 69	B
-24.07	M	Handy mit App-Kacheln, in vertrauten Apps taucht die Cyan-Scheibe auf	N
-23.01	M	OP-Saal von oben: runde OP-Leuchte, Tisch, kleine Chirurgen in Indigo, ein Monitor; „23“	N
-23.02	E	Sehnervenkreuzung als Cremelinien (X), daneben eine erbsengroße Kugel, Erbse zum Vergleich	N
-23.03	E	Lineal in Millimetern zoomt in den winzigen Spalt zwischen Kugel und Nerv	B
-23.04	E	Ein Skalpell-Strich nähert sich, zwei kleine Augenlichter werden dunkel	B
-23.05	M	(Monitor im OP) Monitor: Filmstreifen, in jedem Bild ist der Nerv cyan nachgezeichnet	N
-23.06	M	Das Instrument bewegt sich, die Cyan-Linie bleibt auf den Nerven	B
-23.07	M	(über dem Aufwachraum) Namensschild „RHYS HIBBERT“	N
-23.08	S	Aus seiner Sicht: der verschwommene Raum wird scharf, Lichtpunkte werden Fensterlichter	*
-22.01	E	Ein Draht, Goldpunkte fließen als Strom; „22“	N
-22.02	M	(Haus im Anschnitt) Haus-Umriss mit Drähten in den Wänden, Amber-Wärmeschlieren entweichen	B
-22.03	E	Supraleiter: die Punkte fließen ohne Schlieren	B
-22.04	E	Thermometer sinkt ins Tiefblau, Eiskristalle um den Draht	B
-22.05	E	Cyan-Scan über ein riesiges Feld winziger Kristallgitter, eine Uhr dreht eine Runde	N
-22.06	E	Vier Kristalle leuchten golden im Feld, „4“	*
-21.01	M	Mädchen-Silhouette (Amber) geht auf Zehenspitzen, Fußspuren nur als Zehenabdrücke; „21“	N
-21.02	M	Name „KYRA BENTON“, Kind auf Zehenspitzen durch einen Flur	B
-21.03	S	Ältere Silhouette im Rollstuhl am Fenster	B
-21.04	M	(Klinikflur) Reihe von Ärzten (Indigo) mit leeren Karten	N
-21.05	S	Die Rollstuhl-Figur allein im Fensterlicht, langsamer Push	B
-21.06	M	(Tisch unter einer Lampe) Stapel ungelöster Fallakten (grau), der Cyan-Ring fährt hindurch	N
-21.07	E	18 Akten leuchten golden, „18“	B
-21.08	E	Eine Akte gleitet heraus: „KYRA“	B
-21.09	E	Lebenslinie 0 bis 28: Zehen (Kind), Rollstuhl (Teenager), Grund mit 28	N
-21.10	E	Genetische Buchstabenreihe (A C G T) läuft durch, ein Buchstabe kippt und bekommt einen Goldkreis	*
-21.11	E	Leeres Namensschild an der Akte	B
-eC2	M	Akte mit Schild, Bildfenster für den Clip	O
-C2	C	Clip Catherine Brownstein (Vollbild) oder Zitatkarte	O
-21.12	E	Das Schild füllt sich mit einer goldenen Schriftlinie (ohne lesbaren Namen)	B
-21.13	M	(dunkler Raum) Turm aus ungelösten Akten im Dunkeln, ein Goldschimmer darin	MR
-20.01	M	(auf dem Schnitt, Aktenturm wird Schichtstapel) Flug in die Cyan-Scheibe: Ringe werden Schichten aus Punkten; „20“	N
-20.02	M	Amber-Figuren vor einer dunklen Kugel aus verknäulten Cyan-Linien	B
-20.03	E	Im Knäuel leuchtet ein Cluster golden, darin eine kleine Golden-Gate-Brücke, eine Figur zeigt darauf	B
-20.04	E	Ein Regler wird aufgedreht: der Brücken-Cluster wächst, Sprechblasen füllen sich mit Brücken	*
-20.05	M	Die Scheibe wird durchscheinend, innen leuchten Lichter, die Figur schaut hinein	B
-19.01	E	Phage als Goldzeichnung (Ikosaeder-Kopf, Schwanz, Beine); „19“	N
-19.02	E	Die Cyan-Scheibe schreibt eine Buchstabenkette, die sich in den Phagenkopf rollt	B
-19.03	M	(Straße) Amber-Menschen bleiben unberührt, der Phage zieht vorbei	B
-19.04	E	Der Phage landet auf einem Bakterium (Stäbchen); daneben eine matte Antibiotika-Pille	B
-19.05	E	Lange Genomleiste rollt sich aus	B
-19.06	E	Raster von Entwürfen, 16 leuchten golden, „16“	B
-19.07	E	Bakterium mit Schild wehrt den grauen Natur-Phagen ab, der goldene kommt durch	*
-19.08	E	Blatt-Symbol (Natur) mit leerem Platz	N
-19.09	E	Die Scheibe neben dem goldenen Phagen	B
-18.01	M	Zweibeiner mit Scheiben-Kopf und Cyan-Rand geht; „18“	N
-18.02	M	Der Roboter in einem Videoplayer-Rahmen, Du schaust zu	B
-18.03	M	(Lagerhalle) Kisten stapeln sich, „5,500+“	N
-18.04	M	(Lagerhalle) Filmrolle zur Seite, eine Rechnung kommt	B
-18.05	M	Fabriktor: eine endlose Reihe Scheiben-Kopf-Roboter geht hinaus	*
-18.06	M	(Börsensaal) Börsen-Glocke läutet, Kurstafel	N
-18.07	M	Der Roboter steigt aus dem Videorahmen auf die Straße	B
-18.08	M	(Straße) Ein Preisschild hängt am Handgelenk	B
-17.01	M	(Schreibtisch unter der Lampe) Papierbogen mit Bleistift (Amber); „17“	N
-17.02	E	Punkte fallen aufs Papier	B
-17.03	E	Zwei Punkte, verbunden durch eine 1-Zoll-Linie, „1 INCH“	B
-17.04	E	Die Punkte ordnen sich zum ordentlichen Gitter mit Linien, „80 YEARS“	B
-17.05	E	Das Gitter bricht in ein unordentliches Muster mit mehr Goldlinien; Zähler steigt	*
-17.06	M	Draufsicht auf das ordentliche Straßengitter einer Nachtstadt	N
-16.01	M	Auto bei Nacht von der Seite, leere Vordersitze im Armaturenlicht, Cyan-Sensorring dreht auf dem Dach; „16“	N
-16.02	M	Ein Fahrgast (Amber) steigt hinten ein, der Sensor tastet die Straße mit Cyan-Punkten ab	B
-16.03	M	(im Auto) Lenkrad dreht sich allein (nah)	B
-16.04	M	(im Auto) Pedale bewegen sich allein	B
-eC4	M	Lenkrad, Bildfenster für den Clip	O
-C4	C	Clip Tekedra Mawakana (Vollbild) oder Zitatkarte	O
-16.05	M	(Nachtstraße voller Robotaxi-Lichter) Zähler „900,000 / WEEK“, Fahrten als Punkte	N
-16.06	E	US-Karte, 15 Stadtpunkte leuchten von „PHOENIX“ bis „MIAMI“	B
-16.07	E	Geschlossene Teststrecke (Oval), durchgestrichen	N
-16.08	M	Gewöhnliche Straße mit anderen Autos (Amber-Scheinwerfer), das Robotaxi dazwischen	B
-16.09	M	Das Amber-Licht des Fahrgasts im Auto, umschlossen vom Cyan-Sensorring	*
-16.10	S	Der Fahrgast steigt zu Hause aus, Türlicht, das Auto fährt davon	B
-15.01	M	Eine riesige Cyan-Scheibe schrumpft zu einem Download-Pfeil in einen kleinen Laptop; „15“	N
-15.02	M	(Nachtstadt: Fenster für Fenster leuchtet ein Bildschirm auf) Fortschrittsbalken füllt sich, viele kleine Bildschirme weltweit empfangen	B
-15.03	M	(Hobby-Werkbank mit Laptop) Lizenzseite mit drei kurzen Absätzen (Linien), „3“	N
-15.04	M	(Hobby-Werkbank) Dieselbe Seite neben Hobby-Symbolen (Fahrrad, Werkzeug)	B
-15.05	E	Rennbahn: das offene Modell acht Monate hinter dem Führenden, „8 MONTHS“	N
-15.06	M	Krankenhaus, im eigenen Serverraum sitzt die Scheibe	N
-15.07	M	(das Krankenhaus) Akten bleiben in den Mauern, Pfeile nach außen prallen zurück	*
-14.01	M	(Laborbank) Petrischale mit Stäbchen-Bakterien, eine Pille prallt ab; „14“	N
-14.02	E	Riesiges Feld von Molekül-Ringen zoomt endlos heraus, „46 BILLION“	B
-14.03	E	Das Feld ist gestrichelt: nie gebaut	B
-14.04	E	Ein Molekül leuchtet golden und kommt nach vorn	B
-14.05	E	Zwei Schalen: viele Keime gegen hundertmal weniger, „100× FEWER“	*
-13.01	M	Kind (kleine Figur) am Tisch mit Tablet; „13“	N
-13.02	E	Chat-Blase mit Tipp-Punkten und Cyan-Cursor	MR
-13.03	M	(auf dem Schnitt, gleiche Blase, gleiche Stelle) nah: Hände des Kindes, Tablet mit Bruch-Aufgabe, Kopf gesenkt	N
-13.04	M	(das Tablet in den Händen des Kindes) Die Nachricht ploppt nicht, sie wächst als Blase auf	B
-13.05	M	Geteiltes Bild: links das Kind, rechts die Tutorin (Amber) am Laptop	B
-13.06	M	(Schreibtisch der Tutorin) Hinter dem Bildschirm der Tutorin entwirft die Cyan-Scheibe den Text	B
-13.07	M	(zehn Schulhäuser an einer Straße in der Dämmerung) Zehn Schul-Symbole, Zähler „~100,000“	N
-13.08	E	20 Blasen: 19 gehen unverändert durch (Cyan), eine mit Amber-Stift, „19 / 20“	B
-13.09	E	Zwei fast gleiche Balken: Maschine und Fach-Tutor, Quelle „BY ITS MAKER'S COUNT“	N
-13.10	M	(Kind am Tisch) Prüfungsbogen	N
-13.11	E	Zwei gleiche Balken: mit Tutor, ohne Tutor	B
-13.12	M	Scheibe und Tutorin gleich groß nebeneinander	B
-13.13	M	(Schreibtisch der Tutorin) Entwurfsseite mit Cyan-Zeilen	B
-13.14	M	Die Amber-Hand der Tutorin drückt Senden, die Nachricht erreicht das Kind	*
-12.01	M	(Laborbank) Rezeptkarte mit Schritten, ein Kolben; „12“	N
-12.02	M	(Apothekenregal) Ein Ring-Molekül leuchtet in mehreren Pillen-Symbolen auf	B
-12.03	E	Schere schneidet ein Atom aus dem Ring, der Ring zieht sich zusammen	B
-12.04	E	Zwei Bruchstücke, mit Goldstich verbunden	B
-12.05	M	Roboter-Pipetten über einer Lochplatte	N
-12.06	E	Lochplatte mit 384 Näpfen (16 × 24), „384“	B
-12.07	E	Fast alle Näpfe werden grau	B
-12.08	M	(Laborbank) Zwei Zutatenflaschen stoßen zusammen, Amber-Funke	B
-12.09	M	Amber-Figur und Cyan-Scheibe drehen sich zum Zusammenstoß	B
-12.10	E	Sieben Kolben, sechs leuchten golden, „6 / 7“	*
-11.01	E	Strömungslinien in Creme, Formelzeichen; „11“	N
-11.02	M	Ein tropfender Wasserhahn, die Linien weiten sich zur Ozeanwelle	B
-11.03	E	Ein kleiner Wirbel dreht schneller und enger, „∞“	*
-11.04	M	(Küchenspüle) Ein echter Tropfen spritzt ruhig auf	B
-11.05	E	Die Formel-Zeile bekommt einen Riss	B
-11.06	E	Fragezeichen über dem Wirbel	B
-11.07	E	10,000 kleine Cyan-Punkte strömen auf den Wirbel zu, „10,000“	N
-11.08	E	Tageszähler 1 bis 4, der Bruchpunkt bekommt einen Goldkreis	B
-A.01	W	Rückzug vom Bruchpunkt: er ist Stern 11; Sternbild über der Stadt, 20 Sterne golden, 10 schwach, Du auf dem Dach	L
-A.02	M	Stadtfenster unter dem Sternbild: Licht in vielen Fenstern gegen nur in wenigen	B
-A.03	W	Alle Fenster warm, Du auf dem Dach	B
-A.04	W	Du hebt den Kopf zum Sternbild	B
-A.05	M	Dezenter Abo-Hinweis: eine kleine Glocke glimmt am Dachrand, kein QR	B
-A.06	M	Die Linien des Sternbilds werden zu Konstruktionslinien (Zirkel, Raster)	N
-A.07	M	Das Raster zeichnet sich weiter	B
-A.08	M	Eine Stecknadel heftet eine kleine Kommentarkarte an	B
-Z.01	M	(Zeitungsständer am Kiosk) Zwei Schlagzeilen-Karten (graublaues Papier) gleiten herein	N
-Z.02	M	(Kiosk) Beide Karten sacken ab	B
-Z.03	M	(Titelseite im Kiosk) Karte 1 groß: „AGI HAS ARRIVED“	B
-Z.04	E	Balken fast 100 %, kleines Etikett „MAKER'S OWN SETUP“	N
-Z.05	E	Der Balken fällt auf „63%“	B
-Z.06	E	Drei Blöcke, weniger als zwei gefüllt	B
-Z.07	E	Der 63-%-Balken, die Schlagzeile schwebt weit darüber	B
-Z.08	M	(Titelseite im Kiosk) Karte 2 groß: „BRAIN CHIP WILL LET BLIND PEOPLE SEE“	B
-Z.09	M	(Klinikregal) Leere Implantat-Schachtel, Kalender 2026 ohne Eintrag	N
-Z.10	M	(Nachthimmel über dem Kiosk) Die lauten Karten gleißen weiß und verdecken die schwachen Goldsterne dahinter	*
-Z.11	W	Die Karten fallen weg, die Sternkarte (20 golden) ist wieder da	L
-Z.12	W	Die Sternkarte dreht sich langsam	B
-Z.13	E	Die drei dunklen Sterne der oberen Spitze pulsieren	B
-Z.14	E	Stern 3 bekommt einen kleinen Vulkan	B
-Z.15	E	Stern 2 bekommt „167“	B
-Z.16	E	Stern 1 bekommt den Stempel „NORMAL“	MR
-10.01	M	(auf dem Schnitt, Stempelform wird Leuchtkasten) Befundraum: lange Reihe von Leuchtkästen mit Mammografien, nur eine Ärztin; „10“; ab hier wird die Palette wärmer (Lösungsteil)	N
-10.02	E	Umriss Schweden; jede Aufnahme braucht zwei Leser, der zweite Platz bleibt leer	N
-10.03	M	Drei Amber-Frauen nebeneinander, über jeder eine Bildkarte	N
-10.04	M	(Kristina Lång im Befundraum) Namensschild „KRISTINA LÅNG · MALMÖ“	B
-10.05	M	(Befundraum) Die Cyan-Scheibe setzt sich als zweiter Leser neben die Ärztin	B
-10.06	M	Amber-Hand der Radiologin auf dem Befund; Bildfenster öffnet sich (Clip) oder gleitet zur Zitatkarte	B
-C3e	C	Zitatkarte JESSIE GOMMERS · MASAI TRIAL, Zitat Wort für Wort („… AI is not taking over.“), Quelle AP ARCHIVE · 9 FEB 2026	N
-C3	C	Clip Jessie Gommers (Vollbild), Bauchbinde JESSIE GOMMERS · MASAI TRIAL · ORIGINAL FOOTAGE	O
-10.07	M	(Befundraum) Ein Bericht schlägt auf, die Ergebnis-Seite	N
-10.08	E	Raster aus 100 Punkten, 74 leuchten Amber, „74 / 100“	B
-10.09	E	Das Raster steigt auf 80, der Zähler für falsche Rückrufe bleibt gleich	B
-10.10	E	Die 6 zusätzlichen Punkte werden zu 6 kleinen Frauen in Gold	*
-10.11	M	(Befundraum, warmes Licht) Jede der sechs bekommt einen Goldkreis	B
-09.01	M	Du als Silhouette, Zoom in einen Punkt des Körpers bis zum Atom; „9“	N
-09.02	E	Atom: Kern aus Goldkugeln, blasse Schalen	B
-09.03	E	Leuchtende Bänder halten die Kugeln im Kern zusammen	B
-09.04	E	Die Bänder erlöschen, die Kugeln driften auseinander und schnappen zurück	*
-09.05	M	(Physikerin an der Tafel) Formelzeichen wie Kreide auf dunkler Tafel	N
-09.06	E	Ein Gleichheitszeichen mit Lücke, der Platz für den Beweis leer	B
-09.07	M	(dunkles Institut) Die Cyan-Scheibe schreibt lange Beweisseiten	B
-09.08	M	(Tisch im Institut) Fünf Amber-Figuren um den Beweis, Name „DAVID GROSS · NOBEL PRIZE“	N
-09.09	M	(Tisch im Institut, Novemberlicht) „NOVEMBER“, Gold-Haken	B
-09.10	M	Die Figuren schauen auf den Beweis, Teile bleiben dunkel	B
-09.11	E	Die Scheibe neben dem leuchtenden Beweis	B
-08.01	M	Küste von oben (Kartenstil) bei Nacht, Ortslichter, draußen ein Wolkenwirbel; „8“	N
-08.02	M	Haus am Ufer, Du auf der Veranda blickt in den Himmel	B
-08.03	E	Vorhersage-Leiste: die Warnmarke rückt einen Tag früher, „+1 DAY“	N
-08.04	M	Drei schnelle Takte: Bretter vors Fenster, Auto tanken, Familie (Amber) fährt los; 24-h-Ring	B
-08.05	E	Kalenderwoche: an Tag 1 eine Cyan-Fahne auf leerem Meer, an Tag 7 entsteht dort der Sturm	N
-08.06	E	Leeres Meer mit gestrichelter Spirale (künftiger Sturm), die sich füllt	*
-07.01	E	Planungstafel mit fünf Jahresblöcken; „7“	N
-07.02	E	Die Gleichung aⁿ + bⁿ = cⁿ, Zeitbalken „3½ CENTURIES“	B
-07.03	M	(Seminarraum) Beweisseite, Reihe von Amber-Experten nickt (Haken von Menschen)	N
-07.04	E	Die Seite läuft durch ein Cyan-Prüftor, Haken von der Maschine, die Figuren verblassen	B
-07.05	E	Der Beweis entfaltet sich zur Treppe aus winzigen Stufen	B
-07.06	E	Eine Stufe fehlt, die Treppe kommt nicht weiter, die Lücke füllt sich	B
-07.07	M	(Buzzard am Schreibtisch, Bildschirm) Namensschild „KEVIN BUZZARD · IMPERIAL COLLEGE LONDON“	N
-07.08	M	(Team an der Planungstafel) Die fünf Jahresblöcke mit Team-Figuren, „5 YEARS“	B
-07.09	E	Die Cyan-Scheibe läuft schnell die Treppe entlang	B
-07.10	M	Amber-Figur liest die lange Treppe ab	B
-07.11	E	Die Treppe leuchtet von oben bis unten golden, Haken	B
-07.12	E	Die fünf Jahresblöcke schrumpfen zu elf winzigen Tageszellen, „11 DAYS“	*
-eC5	M	Elf Tageszellen, Bildfenster für den Clip	O
-C5	C	Clip Kevin Buzzard (Vollbild) oder Zitatkarte	O
-06.01	M	(Handy in der Hand, nachts auf der Straße; kein Laptop-Zimmer wie #115) Browser-Adresszeile groß, das kleine Schloss-Symbol links (nur als UI-Symbol, nie als Vorhängeschloss), Zoom hinein; „6“	N MR
-06.02	M	(Hand mit Handy) (auf dem Schnitt, gleiche Adresszeile) Login-Formular mit Passwort-Punkten, das Schloss daneben	B
-06.03	M	(Hand mit Handy) Chat-Blasen ziehen unter demselben Schloss	B
-06.04	E	Hinter der Oberfläche: Zahlengitter, zwei Cyan-Scheiben, feine Amber-Risse	N
-06.05	E	Die Risse verschwinden unter einem dunklen Schwärzungsbalken	B
-06.06	M	Amber-Figuren (Technikerinnen) arbeiten schon	B
-06.07	M	(Erde bei Nacht von oben) Weltnetz aus Knoten, Knoten für Knoten wird von Stahl zu Gold umgestellt	N
-06.08	E	Zeitleiste, die Zielflagge rückt zwei Jahre näher, „2 YEARS“	*
-05.01	M	Ärztin mit einem hohen Papierstapel dahinter; „5“	N
-05.02	M	(Sprechzimmer) Turm aus Papierblöcken, die neue Behandlung oben, Studien darunter	B
-05.03	M	(Sprechzimmer) Der Turm wächst in den Himmel, die Ärztin winzig	B
-05.04	E	Der Turm verschwindet in Wolken	B
-05.05	M	(Sprechzimmer) Der Cyan-Ring fährt durch den Turm, Seiten blättern	B
-05.06	E	Auf manchen Seiten erscheint ein Fingerabdruck	N
-05.07	M	(Fabrikhalle) Eine Fabrik stanzt identische Papierbögen	N
-05.08	E	Ein Papier mit Fingerabdruck, kein Urteilsstempel	B
-05.09	E	Wahrscheinlichkeits-Balken neben dem Papier	B
-05.10	M	(Redaktion) Drei Zeitschriften; neue Papiere laufen durch das Prüftor, bevor sie die Gutachterin (Amber) erreichen	N
-05.11	E	Raster aus 100 Papieren, eines markiert, „1 IN 100“	N
-05.12	E	Das Raster: eines von sechs markiert, „1 IN 6 · 2022“	*
-04.01	M	Ältere Frau (Amber) im Sessel am Fenster; „4“	N
-04.02	M	(Mary im Sessel) Name „MARY · MICHIGAN“, ihre Stimmwelle flach	B
-04.03	M	(Mary im Sessel) Kopf-Umriss mit kleinem Chip (kein Gehirn), „1“	N
-04.04	M	(Mary im Sessel) Gedanken-Punkte → Chip → Amber-Schallwelle	B
-04.05	E	Eine zackige Roboterwelle, durchgestrichen	B
-04.06	M	Altes Heimvideo-Bild mit ihrer jüngeren Silhouette, die Welle hebt sich heraus	N
-04.07	M	(Mary im Sessel) Der Satz „Okay, I have a lot to say.“ steigt Wort für Wort	B
-eC6	M	Heimvideo-Rahmen, Bildfenster für den Clip	O
-C6	C	Clip Mary (Vollbild) oder Zitatkarte	O
-04.08	M	Ein Telefon, eine Schalllinie wandert los	N
-04.09	M	Zwei kleine Enkel (Amber) mit dem Telefon, nichts Cyan	B
-04.10	M	Die Amber-Welle erreicht sie, warmes Licht	*
-04.11	S	Die Großmutter am Fenster, aufrecht, Lampe warm	B
-03.01	M	Vesuv-Silhouette mit schwachem Glühen, die verkohlte Rolle davor; „3“	N
-03.02	M	Asche fällt, die Rolle schwärzt sich	B
-03.03	S	Römische Leserin in einer Villa, Öllampe, offene Rolle	N
-03.04	M	(Restauratorenwerkstatt) Hände versuchen aufzurollen, Flocken brechen ab	B
-03.05	M	(Museumstisch) Die geschlossene Rolle, ein Fragering darum	B
-03.06	M	(Scanner-Halle) Cyan-Scanstrahl schneidet durch die gerollte Rolle, die Spirale im Querschnitt erscheint	N
-03.07	E	Die Spiralschichten dunkel, die Tinte unsichtbar	B
-03.08	E	Zwei schwarze Felder, kaum verschieden	B
-03.09	E	Cyan-Scheibe; auf dem virtuell abgerollten Blatt erscheinen Goldbuchstaben	B
-03.10	M	Amber-Gelehrte prüfen Zeile für Zeile	B
-03.11	E	Das Blatt rollt ganz aus: Spalten goldener Buchstaben von Anfang bis Ende	*
-03.12	M	(auf einem Kissen) Die Rolle liegt unberührt	B
-03.13	M	Der Text leuchtet, eine kleine Figur in warmem Licht unter einem Baum	N
-03.14	E	Feld aus über 600 dunklen Spiralen (Stirnseiten) im Raster, „600+“	B
-02.01	E	Dunkles Zahlenfeld 1 bis 100; „2“	N
-02.02	E	Die Primzahlen leuchten golden	B
-02.03	E	Eine Zahl (60) setzt sich aus Primzahl-Blöcken zusammen	B
-02.04	M	(Hand mit Bank-App) Die Adresszeile mit dem Schloss von Platz 6, dahinter Primzahl-Blöcke	B
-02.05	E	Zahlengerade, Primzahlen als unregelmäßige Punkte	B
-02.06	M	(Riemann als Figur am Schreibtisch, Kerzenlicht) Name „RIEMANN“; unter den Punkten zeichnet sich eine feine Welle ab (verborgene Ordnung)	N
-02.07	E	Zeitleiste 1859 → 2026, „167 YEARS“	B
-02.08	M	Reihen von Amber-Figuren an Tafeln, Generation nach Generation	N
-02.09	E	Preis-Medaille „$1,000,000“	N
-02.10	E	Turm aus Sätzen auf einem gestrichelten Grundstein	B
-02.11	M	(Schreibtisch) Name „LEVENT ALPÖGE“, Amber-Figur und Cyan-Scheibe setzen Blöcke zusammen	B
-02.12	M	(Schreibtisch) Frage: Figur und Scheibe vor dem Turm, Fragering	MR
-02.13	E	(auf dem Schnitt, gleiche Stelle) Codezeilen in Cyan bilden den Beweisblock	N
-02.14	E	Prüftor: die Schritte leuchten einer nach dem anderen golden, die Welle unter den Punkten wird sichtbar	*
-02.15	C	Zitat Wort für Wort („Honestly the chance … approximately zero.“), „≈ 0“	N
-02.16	M	Die Seite der Amber-Figur ist leer	B
-02.17	M	(Mathematikerinnen am Tisch) Papierfassungen, Amber-Figuren lesen, Fortschritt halb	B
-02.18	M	(Hörsaal) Die Medaille neben einem Tor aus menschlichem Verstehen (Amber)	B
-02.19	E	Ein offener, nicht geschlossener Ring	B
-eC7	M	Offener Ring, Bildfenster für den Clip	O
-C7	C	Clip Martin Bridson (Vollbild) oder Zitatkarte	O
-02.20	E	Zeitleiste 1859 → 2026, am Ende der Prüfhaken der Maschine	B
-02.21	M	Die Scheibe vorne auf dem Weg, die Amber-Figuren gehen hinterher; Blick hoch: Stern 2 golden	B
-01.01	M	Push in die obere Spitze wie im Hook: der Stern wird wieder zur Untersuchungslampe; „1“	L
-01.02	E	Der Stempel NORMAL schlägt wieder auf	B
-01.03	M	(Du als Silhouette) Körper-Umriss, Bauchspeicheldrüse (Blattform) in Amber, Diagnose-Punkt am Ende einer Zeitleiste	N
-01.04	M	Reihe von Amber-Menschen, jeder mit einer Scan-Karte, „40+“	N
-01.05	M	Du im gelben Mantel in der Reihe	B
-01.06	M	(Serverraum) Server-Schrank, Fächer voller Scan-Schichten	N
-01.07	M	(Ärztin am Bildschirm) Ein Scan mit dem Haken der Ärztin (Amber)	B
-01.08	E	In den Serverfächern sitzen kleine Amber-Menschen	B
-01.09	E	NORMAL-Stempel prasseln auf viele Scans	B
-01.10	M	(Serverraum) Die Scans gleiten in den Server	B
-01.11	M	(Serverraum) Der Cyan-Ring fährt in den Server	B
-01.12	E	Scans blättern schnell am Ring vorbei	B
-01.13	E	In einem NORMAL-Scan ein winziger Goldpunkt, Goldkreis darum	*
-eC8	M	Scan mit Goldkreis, Bildfenster für den Clip	O
-C8	C	Clip Ajit Goenka (Vollbild) oder Zitatkarte	O
-01.14	M	(Straße) Vier Menschen, drei bekommen Goldkreise, „3 / 4“	B
-01.15	E	Zeitleiste Scan → Diagnose, „16 MONTHS“	B
-01.16	M	(Straße im Wechsel der Jahreszeiten) Der Balken zeigt Sommer, Winter, Sommer (Sonne, Flocke, Sonne)	B
-01.17	M	Du gehst durch die Jahreszeiten, über dir schwebt das Wort NORMAL	B
-S.01	M	Du bleibst stehen, das Wort NORMAL reißt; die Kamera neigt sich zum Himmel	L
-S.02	W	Das ganze Sternbild über der Stadt, Du auf dem Dach; die letzte Linie schließt sich an der oberen Spitze	B
-S.03	W	Ein schwacher Cyan-Ring zieht über den Himmel und streift jeden Stern	B
-S.04	W	WOW: der Mittelstern flammt mit langen Kreuzstrahlen auf, alle 30 Sterne brennen golden, „2026“ in Gold	*
-S.05	M	Der Cyan-Ring wendet sich zurück zu einem Stapel alter Scans	N
-S.06	M	Der Ring dreht nach vorn zum Horizont, dort beginnt der Morgen	B
-S.07	M	Ärztin (Indigo) und Scheibe nebeneinander, die Scheibe ersetzt sie nicht	N
-S.08	M	Beide stehen nebeneinander am Leuchtkasten	B
-S.09	M	Leuchtkasten: Ärztin und Cyan-Ring lesen denselben Scan	B
-S.10	E	Der Stempel NORMAL hebt sich vom Bild ab	B
-S.11	E	An seiner Stelle formt sich EARLY in Gold, Morgenlicht flutet vom Horizont	*
-E.01	W	Morgendämmerung über der Stadt: das Licht erreicht alle Fenster, nicht nur die Türme	L
-E.02	W	Das Sternbild verblasst ins Morgenblau, Du auf dem Dach	B
-E.03	W	Du drehst dich leicht zum Licht	B
-E.04	M	Dezenter Abo-Hinweis (Glocke am Dachrand)	B
-E.05	M	Konstruktionslinien zeichnen das Sternbild nach	B
-E.06	M	Das Raster wird fertig	B
-E.07	M	Stecknadel und Kommentarkarte	B
-END	W	Endkarte 15 s: Sternbild im ersten Licht über der Stadt, Du auf dem Dach, keine Schrift; Endscreen-Flächen links und rechts frei	L
+H.01				You're looking at one of the year's thirty biggest breakthroughs in artificial intelligence, and you can't see it yet.
+H.02				It's somewhere in this scan of a belly, and yours would look just the same.
+H.03				You're sitting on that crinkly paper in the clinic, trying to read the doctor's face, until she says that it looks normal.
+H.04				There's no better word in medicine, so you call home from the parking lot with the good news.
+H.05				But the scan on your screen was called normal, too, and put away in a file.
+H.06				Then a machine went back through old files like this one, and it saw what you still can't see.
+H.07				A good doctor had looked straight at it, just like you.
+H.08				So what else have we all looked at and missed?
+H.09				A whole book, for one.
+H.10				A volcano had burned it black, with the words still inside.
+H.11				The answer to the most famous riddle in mathematics was hiding in numbers you've counted past all your life.
+H.12				At the end you'll look at this scan again, and then you'll see it.
+H.13				But it all starts right under your feet, with number thirty.
+1.01				We grew up believing that an earthquake comes without a word.
+1.02				Then a computer was given the old records of five big quakes.
+1.03				Weeks before three of them, the rock had quietly begun to behave strangely.
+1.04				So some earthquakes do announce themselves.
+1.05				Nobody can warn California yet, but now there's something to listen for.
+1.06				Number twenty-nine lives in the deep ocean, and we did listen to it.
+1.07				Sperm whales make a clicking sound, and clicking is all we ever heard.
+1.08				Then Gašper Beguš, a linguist at Berkeley, let his software listen.
+1.09				It took away the one thing everyone was sure about.
+1.10	C			[CLIP C1]
+1.11				There are vowels in there.
+1.12				Your family and theirs split ninety million years ago.
+1.13				Still, they shape their voices a little the way you do when you say good morning.
+1.14				What they're saying, we don't know yet.
+1.15				You may have heard that these programs only repeat what's on the internet.
+1.16				Those vowels weren't.
+1.17				And number twenty-eight was news even to lung doctors.
+1.18				One deadly disease slowly turns the lungs to scars, until a flight of stairs is too much.
+1.19				Software found a weak spot in it, and a drug aimed at that spot is now in its final trials.
+1.20				Think of the fifty-thousand-dollar car in your neighbor's driveway.
+1.21				Now picture it for sixty-nine dollars.
+1.22				That's number twenty-seven.
+1.23				A good answer from a computer has become that much cheaper, in less than a year and a half.
+1.24				So somebody can finally afford a second look at almost everything.
+1.25				Number twenty-six is an old, flat stone in a Dutch museum.
+1.26				Somebody scratched lines into it in Roman times, and no one knew why.
+1.27				So two programs played each other on it, changing the rules until their moves fit the worn spots.
+1.28				It's most likely a board game, and tonight you can lose at it online.
+1.29				Grab a pencil for number twenty-five.
+1.30				Put some dots on a sheet of paper, with as many pairs as possible exactly one inch apart.
+1.31				You'll end up with a neat grid.
+1.32				So did the best mathematicians, for eighty years.
+1.33				Then a computer came back with something that looks like spilled pepper.
+1.34				The pepper wins.
+1.35				Twenty-four is something you'll do tonight, with your eyes closed.
+1.36				One night in a sleep lab can show early signs of a hundred and thirty diseases.
+1.37				Some show up years ahead, like Parkinson's, heart attacks or prostate cancer.
+1.38				One bad sign is a sleeping brain with a heart that's still wide awake.
+1.39				For number twenty-three, software looked through what the Hubble telescope has photographed above your roof while you were asleep.
+1.40				At one picture a second, that would take you over three years.
+1.41				The software found more than eight hundred things no one had ever described, and a few dozen fit nothing we have a name for.
+1.42				Fill a glass at the kitchen tap, and you're holding number twenty-two.
+1.43				Water follows equations, but can they break?
+1.44				Ten thousand programs went looking, and within days they found the spot, a whirl that spins infinitely fast.
+1.45				Your water is fine.
+1.46				It's our description that has a hole.
+1.47				You probably know a couple who used to talk about having children, until one day they stopped.
+1.48				Number twenty-one is about two people in New Jersey.
+1.49				We'll call them Samuel and Penelope, and they had been trying for two and a half years.
+1.50				Samuel was born with a condition that left him without sperm.
+1.51				After an operation, specialists searched his sample under a microscope, hoping for even a single cell.
+1.52				They found nothing.
+1.53				There isn't much two people can say to each other on a day like that.
+1.54				Then a machine in New York went through the same sample.
+1.55				There were eight.
+1.56				It only takes one.
+1.57				Penelope was driving home from work when the doctor called.
+1.58				A boy was on the way.
+1.59				By spring, the machine had found something for about one man in four.
+1.60				Maybe that couple you know can talk about it again.
+1.61				Those eight cells had been there the whole time, just like the thing you missed on that scan.
+1.62				But a child is something the world has never had.
+1.63				Could a machine make something new, too?
+2.01				Number twenty is a virus on our side.
+2.02				A program wrote whole viruses from scratch, and sixteen of them worked.
+2.03				That should make you sit up, so here's the rest.
+2.04				They've never left the lab, and all they attack is bacteria.
+2.05				Even where bacteria had learned to fight off the natural virus, the written ones got through.
+2.06				On the day an antibiotic stops working for you, you'd probably say yes to one of them.
+2.07				But today, while you feel fine, how close would you let a machine get?
+2.08				Number nineteen starts in your mouth.
+2.09				Chew some spearmint gum, then bite into rye bread with caraway seeds.
+2.10				You've just tasted the same molecule twice, only mirrored, like your left hand and your right.
+2.11				In a medicine, one can heal you and the other can hurt you.
+2.12				A robot in a Polish lab decided thousands of times on its own what to mix next.
+2.13				It found four ways to make just one of the two, and no textbook had them.
+2.14				That's worth a lot when you're the one who swallows the pill.
+2.15				There's probably a plastic bottle within your reach.
+2.16				Number eighteen could take it apart, down to its building blocks.
+2.17				It's a protein no living thing has ever made.
+2.18				A computer drew it, and it works more than thirty times better than one from nature.
+2.19				So far, that's only in the lab.
+2.20				But one day your bottle could become a new one, again and again.
+2.21				For number seventeen, picture a hospital bed with somebody you love in it.
+2.22				It was only a new knee, but the wound won't close.
+2.23				You've held that hand a thousand times, and now you have to pull on gloves first.
+2.24				The germ is MRSA, and most of the usual medicines don't work on it.
+2.25				Out of forty-six billion possible molecules, a program picked one.
+2.26				In mice with infected wounds, it left a hundred times fewer germs.
+2.27				No person has had it yet.
+2.28				But standing there in your gloves, you wouldn't ask how close it may come.
+2.29				You'd ask how soon.
+2.30				Would you hold out your arm for number sixteen?
+2.31				SARS and COVID came from the same family, and that family has more children.
+2.32				So a computer drew one shot against all of them.
+2.33				The first people who got it were fine.
+2.34				Whether it also protects you is the next test.
+2.35				Number fifteen would even move in with you.
+2.36				It's a small robot shaped like a person, and it dances.
+2.37				You'd love it, until you met it in the dark on your way to the bathroom.
+2.38				It went on sale in China for under fifteen hundred dollars.
+2.39				In Phoenix, you can get into number fourteen tonight.
+2.40				The car comes to your door, and there's no one in the driver's seat.
+2.41				Tekedra Mawakana helps run the company behind it, so she knows what you're about to say.
+2.42	C			[CLIP C4]
+2.43				One week in December, it worked for ninety rides a minute.
+2.44				You'd probably stare at the steering wheel for a while, and then out of the window.
+2.45				Until now, the machine always saw what we had missed.
+2.46				With number thirteen, it was the other way around.
+2.47				A program wrote a recipe for a shape that many medicines share, maybe even one of yours.
+2.48				A robot tried it almost four hundred times, and nearly always failed.
+2.49				It could have ended in the trash, but human chemists noticed that two ingredients couldn't stand each other.
+2.50				Weeks later, it worked in six cases out of seven.
+2.51				The two loudest headlines of the year are missing from this list on purpose.
+2.52				One said human-level artificial intelligence had arrived.
+2.53				Its nearly perfect test score came with its maker's own setup, and under the standard rules it was sixty-three percent.
+2.54				The other said one company's brain chip will let blind people see.
+2.55				So far, nobody has that chip.
+2.56				Would you still let a machine into an operating room?
+2.57				For number twelve, Rhys Hibbert did.
+2.58				When he woke up, he could see "everything in the room clearly".
+2.59				You only say a thing like that if you've been afraid of the opposite.
+2.60				A tumor the size of a pea had been pressing against the nerves he sees with.
+2.61				While the surgeon worked, software tracked those nerves live.
+2.62				There were human hands in there, with a second pair of eyes that never had to blink.
+2.63				Rhys at least knew what was wrong with him.
+2.64				Number eleven is about Kyra Benton, who was in a wheelchair by the time she was thirteen, and no doctor could tell her why.
+2.65				Her file ended with the word unknown, like hundreds of others.
+2.66				She had stopped expecting an answer.
+2.67				Then a team in Boston had a program read those files again.
+2.68				First, a geneticist named Catherine Brownstein tested it on cases where she already had the answers.
+2.69				One of them didn't match.
+2.70	C			[CLIP C2]
+2.71				So they gave it the cases that had beaten everyone.
+2.72				Eighteen of them got an answer.
+2.73				For Kyra, it had been fifteen years.
+2.74				Then her phone rang, and a voice said, "We have some news for you."
+2.75				It was one typo in one gene.
+2.76				It had been sitting in her file.
+2.77				That's not a cure.
+2.78				But when no one can tell you why, you start to wonder what you did wrong.
+2.79				She hadn't done anything wrong.
+A.01				A lot of people never get that call.
+A.02				They're the reason this channel follows breakthroughs in artificial intelligence, and the reason superintelligence has to work out for everybody.
+A.03				Should we tell you when the next call comes?
+A.04				Subscribe, and we will.
+A.05				Want to learn how films like this are made?
+A.06				I will share my knowledge soon.
+A.07				The waitlist is in the pinned comment.
+A.08				Your doctor has a file on you, too.
+A.09				How many answers are lying in files like that, under a word like unknown, or normal?
+A.10				This list ends with a book no one could open, a riddle no one could solve, and a scan that a doctor had already checked.
+3.01				Number ten comes from Sweden, where two doctors are supposed to read every mammogram.
+3.02				There are too few, so one of them, Kristina Lång, let software read along.
+3.03				With it, they found eighty out of every hundred cancers.
+3.04				Without it, seventy-four.
+3.05				Six more may not sound like much, until you know one of them.
+3.06				No scan will ever show you number nine, but your bathroom scale does.
+3.07				About ninety-nine percent of what you weigh isn't stuff at all.
+3.08				It's pure energy, from the force that keeps the core of every atom together.
+3.09				When you lift your hand, that's nearly all you're lifting.
+3.10				For about seventy years, physicists have been building their house on the equations of that force, without knowing whether the foundation holds.
+3.11				Now a machine has delivered the proof that it does, and five leading physicists agree.
+3.12				That's a relief, since all of us live upstairs.
+3.13				Number eight is a weather program that saw a hurricane coming a whole week before it existed.
+3.14				Then the storm formed and hit Florida.
+3.15				Usually you only gain one extra day.
+3.16				But one day means you pack the car in daylight, while the road is still empty and the kids still think it's a trip.
+3.17				Nobody was in a hurry with number seven.
+3.18				It took over three hundred and fifty years to prove Fermat's Last Theorem.
+3.19				Kevin Buzzard, a mathematician in London, was rewriting that proof so a computer could check it.
+3.20				He had planned five years for that.
+3.21				A machine did it in eleven days.
+3.22				You might expect him to be a little heartbroken.
+3.23	C			[CLIP C5]
+3.24				Then he ran the check himself, which you should do with everything a machine hands you.
+3.25				It holds.
+3.26				You check something almost every day, the little padlock next to your bank's address.
+3.27				For number six, machines found cracks in the math behind it.
+3.28				At risk is a kind of ID card that proves the page you're on really is your bank.
+3.29				Those cards are now being swapped all over the web, so when your phone asks to install an update, let it.
+3.30				Number five is about fake studies, and your doctor may have read one.
+3.31				Whole factories turn out invented research, and software looked for their marks in millions of cancer papers.
+3.32				In the early two-thousands, about one in a hundred had them.
+3.33				By twenty twenty-two, it was one in six.
+3.34				That isn't proof, but it tells your doctor where to be careful.
+3.35				So there are piles of pages out there, full of words that no one ever meant.
+3.36				And in Michigan there was a grandmother who meant every word and could hardly get one out.
+3.37				Her name is Mary, and she's number four.
+3.38				A chip in her brain now speaks for her, in her own old voice, rebuilt from a home video.
+3.39				The first thing she said was, "Okay, I have a lot to say."
+3.40				Then she called her grandchildren.
+3.41				This is Mary, speaking through the chip.
+3.42	C			[CLIP C6]
+3.43				She could have said anything.
+3.44				She told us that she likes the fall.
+3.45				A sentence like that had been inside her the whole time, while the people who love her were sitting right next to it.
+3.46				The last three were just as close.
+4.01				Number three looks like a lump of coal.
+4.02				It used to be a scroll, until the volcano that buried Pompeii burned it black.
+4.03				Three times people tried to open it, and each time they destroyed a part.
+4.04				This time it stayed closed, and software read what was left from end to end.
+4.05				It's over two thousand years old, and it's about how to become a better person.
+4.06				You can search for something, it says, and still not understand it, if you forget who you are.
+4.07				Number two is the most famous riddle in mathematics, and it's about prime numbers, the ones you can't divide, like seven or eleven.
+4.08				They seem scattered at random, but in eighteen fifty-nine a man named Riemann guessed there's a hidden order in them.
+4.09				He couldn't prove it.
+4.10				Neither could anyone after him, not even for a million dollars.
+4.11				Then, on a Friday in November, there was a proof.
+4.12				For a hundred and sixty-seven years, the best minds we had were missing the decisive step.
+4.13				A machine found it.
+4.14				Levent Alpöge had been preparing for this riddle since he was a student.
+4.15				He worked on it side by side with the machine his own employer had built.
+4.16				Near the finish, he says, the machine outpaced him.
+4.17				Think of something you've wanted for that long, and then picture someone else getting there first.
+4.18				A program called Lean has checked every step.
+4.19				The prize hasn't been paid.
+4.20				Martin Bridson runs the institute that would pay it, so he's the one to ask where that leaves us.
+4.21	C			[CLIP C7]
+4.22				The first mathematicians are writing down what they understand, and it's slow work.
+4.23				We've always lived with questions that have no answer.
+4.24				This time, the answer was there before anyone could explain it.
+4.25				Number one is the scan from the very beginning.
+4.26				Look at it once more.
+4.27				Do you see the spot inside the thin line?
+4.28				Even now, it looks almost like everything around it, and that's the trouble.
+4.29				This is cancer of the pancreas.
+4.30				It was there the first time you looked.
+4.31				Somebody was told that it looks normal, and called home with the good news.
+4.32				You may have a scan like this in your own file, taken for something else entirely.
+4.33				Americans get about thirty million a year.
+4.34				The machine was given old ones, from people who later turned out to have this cancer.
+4.35				In nearly three out of four, it saw the signs, about sixteen months before anyone else did.
+4.36				That can be two whole summers of believing the word normal.
+4.37				Take a hundred people whose cancer has already spread when it's found.
+4.38				Five years later, about three of them are still alive.
+4.39				Catch it early, while it's still in one place, and it's about forty-four.
+4.40				It would be easy to be angry at the doctor now.
+4.41				But specialists looked at the same scans, and they found it in fewer than two out of five.
+4.42				So this wasn't carelessness.
+4.43				Ajit Goenka, a radiologist at the Mayo Clinic, has a way of describing this cancer that stays with you.
+4.44	C			[CLIP C8]
+4.45				The machine had heard that whisper.
+4.46				But it was only listening to the past.
+4.47				And in one out of five healthy people, it heard a whisper that wasn't there.
+4.48				If you say that's far too many people lying awake for nothing, you're right.
+4.49				That's why it should only raise its hand, and a doctor who knows you should decide what it means.
+4.50				Since last spring, a study has been working toward that.
+4.51				It's signing up a hundred people over fifty who have just learned they have diabetes, and this time the machine reads fresh scans.
+4.52				There are no results yet.
+4.53				New diabetes can be the first thing that gives this cancer away.
+4.54				About ninety-nine times out of a hundred, it's only diabetes.
+4.55				Still, it's a fair question for your doctor.
+S.01				So what else did we miss?
+S.02				Once you've heard about the whisper, you find it all over this list.
+S.03				The ground whispered before it shook.
+S.04				The whales had vowels, and we heard clicking.
+S.05				Kyra's answer was one typo in her own file.
+S.06				The world was never hiding any of it from us.
+S.07				It was quiet, and we were listening for whatever screams.
+S.08				To hear something that quiet, you have to stop talking for a moment.
+S.09				This was the year artificial intelligence stopped talking and started discovering.
+S.10				As for your own old scan, there's most likely nothing in it.
+S.11				But one day you may be sitting on that crinkly paper again when the doctor turns the screen toward you.
+S.12				This time she won't say normal.
+S.13				She'll say that they found something, and the room will get very quiet.
+S.14				Then she'll say the one thing that's better than normal, because it's true, and because there's still time.
+S.15				She'll say it's early.
+E.01				With superintelligence, it's still early, too.
+E.02				There's time to get it right for everybody.
+E.03				Would you subscribe, and stay with us until we do?
+E.04				Want to learn how films like this are made?
+E.05				I will share my knowledge soon.
+E.06				The waitlist is in the pinned comment.

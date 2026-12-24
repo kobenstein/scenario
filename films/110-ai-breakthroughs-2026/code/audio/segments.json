@@ -2,494 +2,534 @@
  {
   "id": "t00",
   "sec": "H",
-  "text": "[calm, conversational] The thirty biggest breakthroughs of artificial intelligence this year start with one word.\n\nYou're in a clinic, still in the paper gown.\n\nThe doctor studies a picture of the inside of your body.\n\nThen comes the word you were hoping for. Normal.\n\nIt's the best word in medicine.\n\nThe picture goes into a file.\n\nYou get dressed. You drive home. You stop thinking about it.\n\nThis year, a machine went back through files like that.\n\nIn pictures doctors had called normal, it found cancer. Many months early.",
-  "script": "The thirty biggest breakthroughs of artificial intelligence this year start with one word.\n\nYou're in a clinic, still in the paper gown.\n\nThe doctor studies a picture of the inside of your body.\n\nThen comes the word you were hoping for. Normal.\n\nIt's the best word in medicine.\n\nThe picture goes into a file.\n\nYou get dressed. You drive home. You stop thinking about it.\n\nThis year, a machine went back through files like that.\n\nIn pictures doctors had called normal, it found cancer. Many months early.",
-  "chars": 503
+  "script": "You're looking at one of the year's thirty biggest breakthroughs in artificial intelligence, and you can't see it yet. It's somewhere in this scan of a belly, and yours would look just the same.",
+  "text": "[calm, conversational] You're looking at one of the year's thirty biggest breakthroughs in artificial intelligence, and you can't see it yet. It's somewhere in this scan of a belly, and yours would look just the same.",
+  "places": []
  },
  {
   "id": "t01",
   "sec": "H",
-  "text": "Which leaves a question you can't shake. If normal can be wrong, what else did we miss?\n\nA lot, it turns out.\n\nA scroll, burned by the volcano that buried Pompeii. Too fragile to unroll.\n\nThis year, people read words from inside it.\n\nThe most famous unsolved problem in mathematics.\n\nThis year, a man and a machine may have cracked it.\n\nThose are three of the thirty.\n\nAnd the first one is right under your feet.",
-  "script": "Which leaves a question you can't shake. If normal can be wrong, what else did we miss?\n\nA lot, it turns out.\n\nA scroll, burned by the volcano that buried Pompeii. Too fragile to unroll.\n\nThis year, people read words from inside it.\n\nThe most famous unsolved problem in mathematics.\n\nThis year, a man and a machine may have cracked it.\n\nThose are three of the thirty.\n\nAnd the first one is right under your feet.",
-  "chars": 412
+  "script": "You're sitting on that crinkly paper in the clinic, trying to read the doctor's face, until she says that it looks normal. There's no better word in medicine, so you call home from the parking lot with the good news.",
+  "text": "You're sitting on that crinkly paper in the clinic, trying to read the doctor's face, until she says that it looks normal. There's no better word in medicine, so you call home from the parking lot with the good news.",
+  "places": []
  },
  {
   "id": "t02",
-  "sec": "1",
-  "text": "Number thirty. The ground.\n\nEarthquakes are famous for one thing. They strike without warning.\n\nSo researchers gave a machine records of trembling ground. They showed it no example of a warning at all.\n\nIt found warning signs anyway.\n\nNobody told it what to look for. That's what makes it a discovery.\n\nIt looked back at five big quakes that had already struck.\n\nBefore three of them, the signs were there. Weeks ahead.\n\n\"Without warning,\" we always said. The ground had been warning us.",
-  "script": "Number thirty. The ground.\n\nEarthquakes are famous for one thing. They strike without warning.\n\nSo researchers gave a machine records of trembling ground. They showed it no example of a warning at all.\n\nIt found warning signs anyway.\n\nNobody told it what to look for. That's what makes it a discovery.\n\nIt looked back at five big quakes that had already struck.\n\nBefore three of them, the signs were there. Weeks ahead.\n\n\"Without warning,\" we always said. The ground had been warning us.",
-  "chars": 487,
-  "entry": true
+  "sec": "H",
+  "script": "But the scan on your screen was called normal, too, and put away in a file. Then a machine went back through old files like this one, and it saw what you still can't see. A good doctor had looked straight at it, just like you.",
+  "text": "But the scan on your screen was called normal, too, and put away in a file. Then a machine went back through old files like this one, and it saw what you still can't see. A good doctor had looked straight at it, just like you.",
+  "places": []
  },
  {
   "id": "t03",
-  "sec": "1",
-  "text": "Twenty-nine. The deep ocean.\n\nSperm whales talk to each other in short bursts of clicks.\n\nTo us, it always sounded like clicking. Nothing more.\n\nAn algorithm listened to a thousand of those bursts.\n\nWhat the whales are saying is still a mystery, to us and to the machine.\n\nBut it heard something no human ear had caught.\n\nEvery human language builds its words out of a few small sounds.\n\nVowels.\n\nSperm whales have vowels.",
-  "script": "Twenty-nine. The deep ocean.\n\nSperm whales talk to each other in short bursts of clicks.\n\nTo us, it always sounded like clicking. Nothing more.\n\nAn algorithm listened to a thousand of those bursts.\n\nWhat the whales are saying is still a mystery, to us and to the machine.\n\nBut it heard something no human ear had caught.\n\nEvery human language builds its words out of a few small sounds.\n\nVowels.\n\nSperm whales have vowels.",
-  "chars": 422,
-  "entry": true
+  "sec": "H",
+  "script": "So what else have we all looked at and missed?\n\nA whole book, for one. A volcano had burned it black, with the words still inside. The answer to the most famous riddle in mathematics was hiding in numbers you've counted past all your life. At the end you'll look at this scan again, and then you'll see it. But it all starts right under your feet, with number thirty.",
+  "text": "So what else have we all looked at and missed?\n\nA whole book, for one. A volcano had burned it black, with the words still inside. The answer to the most famous riddle in mathematics was hiding in numbers you've counted past all your life. At the end you'll look at this scan again, and then you'll see it. But it all starts right under your feet, with number thirty.",
+  "places": []
  },
  {
   "id": "t04",
   "sec": "1",
-  "text": "Twenty-eight. A chemistry lab with no chemists in it.\n\nFor a month, a robot chemist worked alone. Nobody stood over its shoulder. It decided for itself what to try next.\n\nBy the end, it had found four chemical reactions that no textbook contained.\n\nIt didn't learn them from the books. The books will have to learn them from it.",
-  "script": "Twenty-eight. A chemistry lab with no chemists in it.\n\nFor a month, a robot chemist worked alone. Nobody stood over its shoulder. It decided for itself what to try next.\n\nBy the end, it had found four chemical reactions that no textbook contained.\n\nIt didn't learn them from the books. The books will have to learn them from it.",
-  "chars": 328,
-  "entry": true
+  "script": "We grew up believing that an earthquake comes without a word. Then a computer was given the old records of five big quakes. Weeks before three of them, the rock had quietly begun to behave strangely. So some earthquakes do announce themselves. Nobody can warn California yet, but now there's something to listen for.",
+  "text": "We grew up believing that an earthquake comes without a word. Then a computer was given the old records of five big quakes. Weeks before three of them, the rock had quietly begun to behave strangely. So some earthquakes do announce themselves. Nobody can warn California yet, but now there's something to listen for.",
+  "places": [
+   30
+  ]
  },
  {
   "id": "t05",
   "sec": "1",
-  "text": "Twenty-seven. A vaccine drawn up by a computer.\n\nCoronaviruses keep changing. A vaccine for one may miss the next.\n\nThis one isn't aimed at one coronavirus. It's aimed at the whole family behind SARS and COVID.\n\nIn its first test in people, it proved safe. Whether it protects is the next question.\n\nIf it does, the next coronavirus may meet a vaccine that was ready before it arrived.",
-  "script": "Twenty-seven. A vaccine drawn up by a computer.\n\nCoronaviruses keep changing. A vaccine for one may miss the next.\n\nThis one isn't aimed at one coronavirus. It's aimed at the whole family behind SARS and COVID.\n\nIn its first test in people, it proved safe. Whether it protects is the next question.\n\nIf it does, the next coronavirus may meet a vaccine that was ready before it arrived.",
-  "chars": 385,
-  "entry": true
+  "script": "Number twenty-nine lives in the deep ocean, and we did listen to it. Sperm whales make a clicking sound, and clicking is all we ever heard. Then Gašper Beguš, a linguist at Berkeley, let his software listen. It took away the one thing everyone was sure about.",
+  "text": "Number twenty-nine lives in the deep ocean, and we did listen to it. Sperm whales make a clicking sound, and clicking is all we ever heard. Then Gašper Beguš, a linguist at Berkeley, let his software listen. It took away the one thing everyone was sure about.",
+  "places": [
+   29
+  ]
+ },
+ {
+  "id": "C1",
+  "sec": "1",
+  "clip": true
  },
  {
   "id": "t06",
   "sec": "1",
-  "text": "Twenty-six. The plastic bottle you threw away this morning.",
-  "script": "Twenty-six. The plastic bottle you threw away this morning.",
-  "chars": 59,
-  "entry": true,
-  "midroll": true
+  "script": "There are vowels in there. Your family and theirs split ninety million years ago. Still, they shape their voices a little the way you do when you say good morning. What they're saying, we don't know yet.",
+  "text": "There are vowels in there. Your family and theirs split ninety million years ago. Still, they shape their voices a little the way you do when you say good morning. What they're saying, we don't know yet.",
+  "places": []
  },
  {
   "id": "t07",
   "sec": "1",
-  "text": "Proteins are the tiny workers inside every living thing. They digest, they build, they break things down.\n\nA machine designed six hundred tiny proteins meant to eat that kind of plastic.\n\nTwo out of every three worked.\n\nOne day, that bottle could be eaten by a protein no living thing ever made.",
-  "script": "Proteins are the tiny workers inside every living thing. They digest, they build, they break things down.\n\nA machine designed six hundred tiny proteins meant to eat that kind of plastic.\n\nTwo out of every three worked.\n\nOne day, that bottle could be eaten by a protein no living thing ever made.",
-  "chars": 295
+  "script": "You may have heard that these programs only repeat what's on the internet. Those vowels weren't. And number twenty-eight was news even to lung doctors. One deadly disease slowly turns the lungs to scars, until a flight of stairs is too much. Software found a weak spot in it, and a drug aimed at that spot is now in its final trials.",
+  "text": "You may have heard that these programs only repeat what's on the internet. Those vowels weren't. And number twenty-eight was news even to lung doctors. One deadly disease slowly turns the lungs to scars, until a flight of stairs is too much. Software found a weak spot in it, and a drug aimed at that spot is now in its final trials.",
+  "places": [
+   28
+  ]
  },
  {
   "id": "t08",
   "sec": "1",
-  "text": "Twenty-five. Lungs that slowly scar and stiffen.\n\nEvery breath gets a little harder.\n\nSoftware found a weak spot a drug can aim at. Nobody had ever linked it to this disease.\n\nThe drug built to hit it is now in its final trials. That's the last step before a drug can reach patients.\n\nUsually, a person has the hunch and a computer helps test it. This time, the hunch came from the computer.",
-  "script": "Twenty-five. Lungs that slowly scar and stiffen.\n\nEvery breath gets a little harder.\n\nSoftware found a weak spot a drug can aim at. Nobody had ever linked it to this disease.\n\nThe drug built to hit it is now in its final trials. That's the last step before a drug can reach patients.\n\nUsually, a person has the hunch and a computer helps test it. This time, the hunch came from the computer.",
-  "chars": 391,
-  "entry": true
+  "script": "Think of the fifty-thousand-dollar car in your neighbor's driveway. Now picture it for sixty-nine dollars. That's number twenty-seven. A good answer from a computer has become that much cheaper, in less than a year and a half. So somebody can finally afford a second look at almost everything.",
+  "text": "Think of the fifty-thousand-dollar car in your neighbor's driveway. Now picture it for sixty-nine dollars. That's number twenty-seven. A good answer from a computer has become that much cheaper, in less than a year and a half. So somebody can finally afford a second look at almost everything.",
+  "places": [
+   27
+  ]
  },
  {
   "id": "t09",
   "sec": "1",
-  "text": "Twenty-four. The price of a thought.\n\nEarly last year, getting a machine to answer one PhD-level science question cost about thirty cents.\n\nThis year, a model matched that answer for a tiny fraction of a cent.\n\nPicture a new car with a fifty-thousand-dollar sticker.\n\nNow picture the same car for sixty-nine dollars. That's how far the price fell.\n\nAnd that's why serious artificial intelligence keeps turning up free, inside apps you already have.",
-  "script": "Twenty-four. The price of a thought.\n\nEarly last year, getting a machine to answer one PhD-level science question cost about thirty cents.\n\nThis year, a model matched that answer for a tiny fraction of a cent.\n\nPicture a new car with a fifty-thousand-dollar sticker.\n\nNow picture the same car for sixty-nine dollars. That's how far the price fell.\n\nAnd that's why serious artificial intelligence keeps turning up free, inside apps you already have.",
-  "chars": 448,
-  "entry": true
+  "script": "Number twenty-six is an old, flat stone in a Dutch museum. Somebody scratched lines into it in Roman times, and no one knew why.",
+  "text": "Number twenty-six is an old, flat stone in a Dutch museum. Somebody scratched lines into it in Roman times, and no one knew why.",
+  "places": [
+   26
+  ],
+  "midroll": true
  },
  {
   "id": "t10",
   "sec": "1",
-  "text": "Twenty-three. An operating room.\n\nA tumor the size of a pea sits right against the nerves that carry sight.\n\nHere, a few millimeters decide everything. One wrong cut, and the patient could go blind.\n\nWhile surgeons removed it, software followed those nerves on the video, frame by frame. It kept showing the surgeons where those nerves were.\n\nIts first patient was Rhys Hibbert. He woke up, and he could see the room clearly.",
-  "script": "Twenty-three. An operating room.\n\nA tumor the size of a pea sits right against the nerves that carry sight.\n\nHere, a few millimeters decide everything. One wrong cut, and the patient could go blind.\n\nWhile surgeons removed it, software followed those nerves on the video, frame by frame. It kept showing the surgeons where those nerves were.\n\nIts first patient was Rhys Hibbert. He woke up, and he could see the room clearly.",
-  "chars": 425,
-  "entry": true
+  "script": "So two programs played each other on it, changing the rules until their moves fit the worn spots. It's most likely a board game, and tonight you can lose at it online.",
+  "text": "So two programs played each other on it, changing the rules until their moves fit the worn spots. It's most likely a board game, and tonight you can lose at it online.",
+  "places": []
  },
  {
   "id": "t11",
   "sec": "1",
-  "text": "Twenty-two. Wires that waste nothing.\n\nEvery wire in your house loses a little power as heat. A superconductor loses none. The catch: it only works in deep cold.\n\nIn a single day, a machine sifted through millions of crystals.\n\nOut of millions, it pointed to four new superconductors.",
-  "script": "Twenty-two. Wires that waste nothing.\n\nEvery wire in your house loses a little power as heat. A superconductor loses none. The catch: it only works in deep cold.\n\nIn a single day, a machine sifted through millions of crystals.\n\nOut of millions, it pointed to four new superconductors.",
-  "chars": 284,
-  "entry": true
+  "script": "Grab a pencil for number twenty-five. Put some dots on a sheet of paper, with as many pairs as possible exactly one inch apart. You'll end up with a neat grid. So did the best mathematicians, for eighty years. Then a computer came back with something that looks like spilled pepper. The pepper wins.",
+  "text": "Grab a pencil for number twenty-five. Put some dots on a sheet of paper, with as many pairs as possible exactly one inch apart. You'll end up with a neat grid. So did the best mathematicians, for eighty years. Then a computer came back with something that looks like spilled pepper. The pepper wins.",
+  "places": [
+   25
+  ]
  },
  {
   "id": "t12",
   "sec": "1",
-  "text": "Twenty-one. A girl who walked on her toes.\n\nAs a child, Kyra Benton started walking on her toes. By her teens, she needed a wheelchair.\n\nNobody could tell her why. Imagine hearing that as a teenager.\n\nThen a machine re-read hundreds of medical cases that no one had ever solved.\n\nIn eighteen of them, it found an answer that doctors confirmed.\n\nKyra's was one. Just before she turned twenty-eight, she learned the reason. One typo, in one gene.\n\nFor most of her life, her illness had no name. Now it does.",
-  "script": "Twenty-one. A girl who walked on her toes.\n\nAs a child, Kyra Benton started walking on her toes. By her teens, she needed a wheelchair.\n\nNobody could tell her why. Imagine hearing that as a teenager.\n\nThen a machine re-read hundreds of medical cases that no one had ever solved.\n\nIn eighteen of them, it found an answer that doctors confirmed.\n\nKyra's was one. Just before she turned twenty-eight, she learned the reason. One typo, in one gene.\n\nFor most of her life, her illness had no name. Now it does.",
-  "chars": 505,
-  "entry": true
+  "script": "Twenty-four is something you'll do tonight, with your eyes closed. One night in a sleep lab can show early signs of a hundred and thirty diseases. Some show up years ahead, like Parkinson's, heart attacks or prostate cancer. One bad sign is a sleeping brain with a heart that's still wide awake.",
+  "text": "Twenty-four is something you'll do tonight, with your eyes closed. One night in a sleep lab can show early signs of a hundred and thirty diseases. Some show up years ahead, like Parkinson's, heart attacks or prostate cancer. One bad sign is a sleeping brain with a heart that's still wide awake.",
+  "places": [
+   24
+  ]
  },
  {
   "id": "t13",
   "sec": "1",
-  "text": "How many answers like hers are still sitting in a file?",
-  "script": "How many answers like hers are still sitting in a file?",
-  "chars": 55,
-  "midroll": true
+  "script": "For number twenty-three, software looked through what the Hubble telescope has photographed above your roof while you were asleep. At one picture a second, that would take you over three years. The software found more than eight hundred things no one had ever described, and a few dozen fit nothing we have a name for.",
+  "text": "For number twenty-three, software looked through what the Hubble telescope has photographed above your roof while you were asleep. At one picture a second, that would take you over three years. The software found more than eight hundred things no one had ever described, and a few dozen fit nothing we have a name for.",
+  "places": [
+   23
+  ]
  },
  {
   "id": "t14",
-  "sec": "2",
-  "text": "Twenty. Inside the machine itself.\n\nFor years, even the people who build these systems couldn't say what happens in there. Now they can point to a single idea inside one, like the Golden Gate Bridge.\n\nTurn that one idea up, and the machine won't stop talking about the bridge.\n\nIf machines are going to find things for us, it helps to see what they're thinking.",
-  "script": "Twenty. Inside the machine itself.\n\nFor years, even the people who build these systems couldn't say what happens in there. Now they can point to a single idea inside one, like the Golden Gate Bridge.\n\nTurn that one idea up, and the machine won't stop talking about the bridge.\n\nIf machines are going to find things for us, it helps to see what they're thinking.",
-  "chars": 361,
-  "entry": true
+  "sec": "1",
+  "script": "Fill a glass at the kitchen tap, and you're holding number twenty-two. Water follows equations, but can they break? Ten thousand programs went looking, and within days they found the spot, a whirl that spins infinitely fast. Your water is fine. It's our description that has a hole.",
+  "text": "Fill a glass at the kitchen tap, and you're holding number twenty-two. Water follows equations, but can they break? Ten thousand programs went looking, and within days they found the spot, a whirl that spins infinitely fast. Your water is fine. It's our description that has a hole.",
+  "places": [
+   22
+  ]
  },
  {
   "id": "t15",
-  "sec": "2",
-  "text": "Nineteen. A virus on our side.\n\nA machine wrote a virus. Not one that harms people. A virus that only attacks bacteria, the kind of help we may need when antibiotics stop working.\n\nIt wrote out the entire genetic code. Sixteen of its designs worked.\n\nThey even killed bacteria that had fought off the natural virus.\n\nNature never made them. A machine did.",
-  "script": "Nineteen. A virus on our side.\n\nA machine wrote a virus. Not one that harms people. A virus that only attacks bacteria, the kind of help we may need when antibiotics stop working.\n\nIt wrote out the entire genetic code. Sixteen of its designs worked.\n\nThey even killed bacteria that had fought off the natural virus.\n\nNature never made them. A machine did.",
-  "chars": 355,
-  "entry": true
+  "sec": "1",
+  "script": "You probably know a couple who used to talk about having children, until one day they stopped. Number twenty-one is about two people in New Jersey. We'll call them Samuel and Penelope, and they had been trying for two and a half years. Samuel was born with a condition that left him without sperm. After an operation, specialists searched his sample under a microscope, hoping for even a single cell. They found nothing. There isn't much two people can say to each other on a day like that.",
+  "text": "[thoughtful] You probably know a couple who used to talk about having children, until one day they stopped. Number twenty-one is about two people in New Jersey. We'll call them Samuel and Penelope, and they had been trying for two and a half years. Samuel was born with a condition that left him without sperm. After an operation, specialists searched his sample under a microscope, hoping for even a single cell. They found nothing. There isn't much two people can say to each other on a day like that.",
+  "places": [
+   21
+  ]
  },
  {
   "id": "t16",
-  "sec": "2",
-  "text": "Eighteen. A robot on two legs.\n\nFor years, a robot that walks like you was something you only saw in a video.\n\nLast year, one Chinese company shipped more than fifty-five hundred of them.\n\nReal sales, not a demo reel.\n\nPicture them walking out of the factory, one after another.\n\nThis summer, that company became the first maker of humanoid robots to go public in mainland China.\n\nThe walking robot has left the video. Now it has a price tag.",
-  "script": "Eighteen. A robot on two legs.\n\nFor years, a robot that walks like you was something you only saw in a video.\n\nLast year, one Chinese company shipped more than fifty-five hundred of them.\n\nReal sales, not a demo reel.\n\nPicture them walking out of the factory, one after another.\n\nThis summer, that company became the first maker of humanoid robots to go public in mainland China.\n\nThe walking robot has left the video. Now it has a price tag.",
-  "chars": 442,
-  "entry": true
+  "sec": "1",
+  "script": "Then a machine in New York went through the same sample. There were eight.\n\nIt only takes one. Penelope was driving home from work when the doctor called. A boy was on the way. By spring, the machine had found something for about one man in four. Maybe that couple you know can talk about it again.",
+  "text": "Then a machine in New York went through the same sample. There were eight.\n\nIt only takes one. Penelope was driving home from work when the doctor called. A boy was on the way. By spring, the machine had found something for about one man in four. Maybe that couple you know can talk about it again.",
+  "places": []
  },
  {
   "id": "t17",
-  "sec": "2",
-  "text": "Seventeen. A puzzle for pencil and paper.\n\nScatter some dots. How many pairs can you get exactly one inch apart?\n\nFor eighty years, experts thought a neat, tidy grid was the best you could do. Then a machine found messier patterns, and they beat it.\n\nHow many of our other tidy answers are only tidy?",
-  "script": "Seventeen. A puzzle for pencil and paper.\n\nScatter some dots. How many pairs can you get exactly one inch apart?\n\nFor eighty years, experts thought a neat, tidy grid was the best you could do. Then a machine found messier patterns, and they beat it.\n\nHow many of our other tidy answers are only tidy?",
-  "chars": 300,
-  "entry": true
+  "sec": "1",
+  "script": "Those eight cells had been there the whole time, just like the thing you missed on that scan. But a child is something the world has never had. Could a machine make something new, too?",
+  "text": "Those eight cells had been there the whole time, just like the thing you missed on that scan. But a child is something the world has never had. Could a machine make something new, too?",
+  "places": [],
+  "midroll": true,
+  "seed": 4302
  },
  {
   "id": "t18",
   "sec": "2",
-  "text": "Sixteen. A car with nobody up front.\n\nTonight in Phoenix, someone will climb into a car with no driver, and let software watch the street for them.\n\nNo hands on the wheel. No feet on the pedals.\n\nThis year, rides like that passed nine hundred thousand a week. Paid rides, in fifteen American cities, from Phoenix to Miami.\n\nNot in a test. In ordinary traffic.\n\nEvery one of those rides is a person handing their life to a machine. And getting out at the other end.",
-  "script": "Sixteen. A car with nobody up front.\n\nTonight in Phoenix, someone will climb into a car with no driver, and let software watch the street for them.\n\nNo hands on the wheel. No feet on the pedals.\n\nThis year, rides like that passed nine hundred thousand a week. Paid rides, in fifteen American cities, from Phoenix to Miami.\n\nNot in a test. In ordinary traffic.\n\nEvery one of those rides is a person handing their life to a machine. And getting out at the other end.",
-  "chars": 464,
-  "entry": true
+  "script": "Number twenty is a virus on our side. A program wrote whole viruses from scratch, and sixteen of them worked. That should make you sit up, so here's the rest. They've never left the lab, and all they attack is bacteria. Even where bacteria had learned to fight off the natural virus, the written ones got through.",
+  "text": "Number twenty is a virus on our side. A program wrote whole viruses from scratch, and sixteen of them worked. That should make you sit up, so here's the rest. They've never left the lab, and all they attack is bacteria. Even where bacteria had learned to fight off the natural virus, the written ones got through.",
+  "places": [
+   20
+  ]
  },
  {
   "id": "t19",
   "sec": "2",
-  "text": "Fifteen. A giant you can download.\n\nThis year, a lab in China released a huge artificial intelligence model that anyone can download.\n\nThe rules for using it fit in three short paragraphs. The same rules people use for weekend hobby projects.\n\nA US government test center put it about eight months behind the best American models.\n\nNear the top, and a hospital can run it on its own computers.\n\nYour medical records never have to leave the building.",
-  "script": "Fifteen. A giant you can download.\n\nThis year, a lab in China released a huge artificial intelligence model that anyone can download.\n\nThe rules for using it fit in three short paragraphs. The same rules people use for weekend hobby projects.\n\nA US government test center put it about eight months behind the best American models.\n\nNear the top, and a hospital can run it on its own computers.\n\nYour medical records never have to leave the building.",
-  "chars": 449,
-  "entry": true
+  "script": "On the day an antibiotic stops working for you, you'd probably say yes to one of them. But today, while you feel fine, how close would you let a machine get?",
+  "text": "On the day an antibiotic stops working for you, you'd probably say yes to one of them. But today, while you feel fine, how close would you let a machine get?",
+  "places": []
  },
  {
   "id": "t20",
   "sec": "2",
-  "text": "Fourteen. Germs that shrug off our antibiotics.\n\nA machine searched through forty-six billion molecules that could exist. Most of them have never been made by anyone.\n\nIt picked out one.\n\nIn mice with infected wounds, that one molecule left a hundred times fewer germs.",
-  "script": "Fourteen. Germs that shrug off our antibiotics.\n\nA machine searched through forty-six billion molecules that could exist. Most of them have never been made by anyone.\n\nIt picked out one.\n\nIn mice with infected wounds, that one molecule left a hundred times fewer germs.",
-  "chars": 269,
-  "entry": true
+  "script": "Number nineteen starts in your mouth. Chew some spearmint gum, then bite into rye bread with caraway seeds. You've just tasted the same molecule twice, only mirrored, like your left hand and your right. In a medicine, one can heal you and the other can hurt you. A robot in a Polish lab decided thousands of times on its own what to mix next. It found four ways to make just one of the two, and no textbook had them. That's worth a lot when you're the one who swallows the pill.",
+  "text": "Number nineteen starts in your mouth. Chew some spearmint gum, then bite into rye bread with caraway seeds. You've just tasted the same molecule twice, only mirrored, like your left hand and your right. In a medicine, one can heal you and the other can hurt you. A robot in a Polish lab decided thousands of times on its own what to mix next. It found four ways to make just one of the two, and no textbook had them. That's worth a lot when you're the one who swallows the pill.",
+  "places": [
+   19
+  ]
  },
  {
   "id": "t21",
   "sec": "2",
-  "text": "Thirteen. Your kid's math tutor.\n\nWould you want a machine writing to your child?",
-  "script": "Thirteen. Your kid's math tutor.\n\nWould you want a machine writing to your child?",
-  "chars": 81,
-  "entry": true,
-  "midroll": true
+  "script": "There's probably a plastic bottle within your reach. Number eighteen could take it apart, down to its building blocks. It's a protein no living thing has ever made. A computer drew it, and it works more than thirty times better than one from nature. So far, that's only in the lab. But one day your bottle could become a new one, again and again.",
+  "text": "There's probably a plastic bottle within your reach. Number eighteen could take it apart, down to its building blocks. It's a protein no living thing has ever made. A computer drew it, and it works more than thirty times better than one from nature. So far, that's only in the lab. But one day your bottle could become a new one, again and again.",
+  "places": [
+   18
+  ]
  },
  {
   "id": "t22",
   "sec": "2",
-  "text": "Picture a kid in a British classroom, stuck on a math problem. A message from the tutor pops up.\n\nThe tutor is a real person. But the words were drafted by a machine.\n\nIn ten ordinary public schools, that happened almost a hundred thousand times.\n\nNineteen times out of twenty, the tutor sent the draft without changing a word.\n\nBy its maker's count, it made mistakes about as rarely as expert tutors.\n\nDid the kids learn more? On the outside exam, no more than kids with no tutor at all.",
-  "script": "Picture a kid in a British classroom, stuck on a math problem. A message from the tutor pops up.\n\nThe tutor is a real person. But the words were drafted by a machine.\n\nIn ten ordinary public schools, that happened almost a hundred thousand times.\n\nNineteen times out of twenty, the tutor sent the draft without changing a word.\n\nBy its maker's count, it made mistakes about as rarely as expert tutors.\n\nDid the kids learn more? On the outside exam, no more than kids with no tutor at all.",
-  "chars": 488
+  "script": "For number seventeen, picture a hospital bed with somebody you love in it. It was only a new knee, but the wound won't close. You've held that hand a thousand times, and now you have to pull on gloves first. The germ is MRSA, and most of the usual medicines don't work on it. Out of forty-six billion possible molecules, a program picked one. In mice with infected wounds, it left a hundred times fewer germs. No person has had it yet. But standing there in your gloves, you wouldn't ask how close it may come. You'd ask how soon.\n\nWould you hold out your arm for number sixteen?",
+  "text": "For number seventeen, picture a hospital bed with somebody you love in it. It was only a new knee, but the wound won't close. You've held that hand a thousand times, and now you have to pull on gloves first. The germ is MRSA, and most of the usual medicines don't work on it. Out of forty-six billion possible molecules, a program picked one. In mice with infected wounds, it left a hundred times fewer germs. No person has had it yet. But standing there in your gloves, you wouldn't ask how close it may come. You'd ask how soon.\n\nWould you hold out your arm for number sixteen?",
+  "places": [
+   17
+  ],
+  "midroll": true
  },
  {
   "id": "t23",
   "sec": "2",
-  "text": "The machine doesn't teach better than a person. It writes the first draft. And a person still decides what your child reads.",
-  "script": "The machine doesn't teach better than a person. It writes the first draft. And a person still decides what your child reads.",
-  "chars": 124
+  "script": "SARS and COVID came from the same family, and that family has more children. So a computer drew one shot against all of them. The first people who got it were fine. Whether it also protects you is the next test.",
+  "text": "SARS and COVID came from the same family, and that family has more children. So a computer drew one shot against all of them. The first people who got it were fine. Whether it also protects you is the next test.",
+  "places": [
+   16
+  ]
  },
  {
   "id": "t24",
   "sec": "2",
-  "text": "Twelve. A recipe that kept failing.\n\nA machine came up with a new way to build a shape found in many medicines.\n\nSnip one atom out of a molecule. Stitch two common pieces together.\n\nRobots ran the plan. Three hundred and eighty-four tries. Almost every one failed.\n\nTwo ingredients clashed. Neither the people nor the machine had seen it coming.\n\nA month later, the team says, it worked six times out of seven.",
-  "script": "Twelve. A recipe that kept failing.\n\nA machine came up with a new way to build a shape found in many medicines.\n\nSnip one atom out of a molecule. Stitch two common pieces together.\n\nRobots ran the plan. Three hundred and eighty-four tries. Almost every one failed.\n\nTwo ingredients clashed. Neither the people nor the machine had seen it coming.\n\nA month later, the team says, it worked six times out of seven.",
-  "chars": 410,
-  "entry": true
+  "script": "Number fifteen would even move in with you. It's a small robot shaped like a person, and it dances. You'd love it, until you met it in the dark on your way to the bathroom. It went on sale in China for under fifteen hundred dollars.",
+  "text": "Number fifteen would even move in with you. It's a small robot shaped like a person, and it dances. You'd love it, until you met it in the dark on your way to the bathroom. It went on sale in China for under fifteen hundred dollars.",
+  "places": [
+   15
+  ]
  },
  {
   "id": "t25",
   "sec": "2",
-  "text": "Eleven. The math of flowing water.\n\nThe same equations describe everything from the tap in your kitchen to an ocean wave.\n\nPicture a tiny whirlpool in that water, spinning faster and faster, until the math says it spins infinitely fast.\n\nReal water can't do that. If the equations say it can, they have broken.\n\nNobody knew if that could ever happen. This year, ten thousand programs went after it at once.\n\nIn four days, they found how it breaks.",
-  "script": "Eleven. The math of flowing water.\n\nThe same equations describe everything from the tap in your kitchen to an ocean wave.\n\nPicture a tiny whirlpool in that water, spinning faster and faster, until the math says it spins infinitely fast.\n\nReal water can't do that. If the equations say it can, they have broken.\n\nNobody knew if that could ever happen. This year, ten thousand programs went after it at once.\n\nIn four days, they found how it breaks.",
-  "chars": 447,
-  "entry": true
+  "script": "In Phoenix, you can get into number fourteen tonight. The car comes to your door, and there's no one in the driver's seat. Tekedra Mawakana helps run the company behind it, so she knows what you're about to say.",
+  "text": "In Phoenix, you can get into number fourteen tonight. The car comes to your door, and there's no one in the driver's seat. Tekedra Mawakana helps run the company behind it, so she knows what you're about to say.",
+  "places": [
+   14
+  ]
+ },
+ {
+  "id": "C4",
+  "sec": "2",
+  "clip": true
  },
  {
   "id": "t26",
-  "sec": "A",
-  "text": "Twenty down, ten to go. Each of these breakthroughs could help every family, or just a handful of people. This channel is here so that superintelligence ends up being good for everyone. Are you with us? Then subscribe.",
-  "script": "Twenty down, ten to go. Each of these breakthroughs could help every family, or just a handful of people. This channel is here so that superintelligence ends up being good for everyone. Are you with us? Then subscribe.",
-  "chars": 218,
-  "cta": true,
-  "cta_from": "This channel is here"
+  "sec": "2",
+  "script": "One week in December, it worked for ninety rides a minute. You'd probably stare at the steering wheel for a while, and then out of the window.",
+  "text": "One week in December, it worked for ninety rides a minute. You'd probably stare at the steering wheel for a while, and then out of the window.",
+  "places": []
  },
  {
   "id": "t27",
-  "sec": "A",
-  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "chars": 114,
-  "course": true
+  "sec": "2",
+  "script": "Until now, the machine always saw what we had missed. With number thirteen, it was the other way around. A program wrote a recipe for a shape that many medicines share, maybe even one of yours. A robot tried it almost four hundred times, and nearly always failed. It could have ended in the trash, but human chemists noticed that two ingredients couldn't stand each other. Weeks later, it worked in six cases out of seven.",
+  "text": "Until now, the machine always saw what we had missed. With number thirteen, it was the other way around. A program wrote a recipe for a shape that many medicines share, maybe even one of yours. A robot tried it almost four hundred times, and nearly always failed. It could have ended in the trash, but human chemists noticed that two ingredients couldn't stand each other. Weeks later, it worked in six cases out of seven.",
+  "places": [
+   13
+  ]
  },
  {
   "id": "t28",
-  "sec": "Z",
-  "text": "Before the top ten, two headlines you may have seen this year. Neither one held up.\n\n\"Artificial general intelligence has arrived,\" said the first. Its near-perfect score on a famous puzzle test came from the maker's own setup.\n\nUnder the standard rules, it scored sixty-three percent. Fewer than two out of three. Good, but a long way from the headline.\n\n\"A brain chip will soon let blind people see,\" said the second. Nobody received that sight implant this year.\n\nLoud claims make it harder to see the real ones.",
-  "script": "Before the top ten, two headlines you may have seen this year. Neither one held up.\n\n\"Artificial general intelligence has arrived,\" said the first. Its near-perfect score on a famous puzzle test came from the maker's own setup.\n\nUnder the standard rules, it scored sixty-three percent. Fewer than two out of three. Good, but a long way from the headline.\n\n\"A brain chip will soon let blind people see,\" said the second. Nobody received that sight implant this year.\n\nLoud claims make it harder to see the real ones.",
-  "chars": 515
- },
- {
-  "id": "t29",
-  "sec": "Z",
-  "text": "And the real list doesn't need any of that. It's strange enough as it is.\n\nThe top three are stranger still. One was buried by a volcano. One is a hundred and sixty-seven years old.\n\nAnd one begins with that word from the clinic.",
-  "script": "And the real list doesn't need any of that. It's strange enough as it is.\n\nThe top three are stranger still. One was buried by a volcano. One is a hundred and sixty-seven years old.\n\nAnd one begins with that word from the clinic.",
-  "chars": 229,
+  "sec": "2",
+  "script": "The two loudest headlines of the year are missing from this list on purpose. One said human-level artificial intelligence had arrived. Its nearly perfect test score came with its maker's own setup, and under the standard rules it was sixty-three percent. The other said one company's brain chip will let blind people see. So far, nobody has that chip.\n\nWould you still let a machine into an operating room?",
+  "text": "The two loudest headlines of the year are missing from this list on purpose. One said human-level artificial intelligence had arrived. Its nearly perfect test score came with its maker's own setup, and under the standard rules it was sixty-three percent. The other said one company's brain chip will let blind people see. So far, nobody has that chip.\n\nWould you still let a machine into an operating room?",
+  "places": [],
   "midroll": true
  },
  {
+  "id": "t29",
+  "sec": "2",
+  "script": "For number twelve, Rhys Hibbert did. When he woke up, he could see \"everything in the room clearly\". You only say a thing like that if you've been afraid of the opposite. A tumor the size of a pea had been pressing against the nerves he sees with. While the surgeon worked, software tracked those nerves live. There were human hands in there, with a second pair of eyes that never had to blink.",
+  "text": "For number twelve, Rhys Hibbert did. When he woke up, he could see \"everything in the room clearly\". You only say a thing like that if you've been afraid of the opposite. A tumor the size of a pea had been pressing against the nerves he sees with. While the surgeon worked, software tracked those nerves live. There were human hands in there, with a second pair of eyes that never had to blink.",
+  "places": [
+   12
+  ]
+ },
+ {
   "id": "t30",
-  "sec": "3",
-  "text": "Ten. Too few doctors.\n\nIn Sweden, there aren't enough doctors to read every mammogram twice.\n\nIf your wife, your sister or your mother goes for one, someone has to read the picture.\n\nIn Malmö, Kristina Lång leads a screening trial that tests a way out.\n\nSo a machine reads them too.",
-  "script": "Ten. Too few doctors.\n\nIn Sweden, there aren't enough doctors to read every mammogram twice.\n\nIf your wife, your sister or your mother goes for one, someone has to read the picture.\n\nIn Malmö, Kristina Lång leads a screening trial that tests a way out.\n\nSo a machine reads them too.",
-  "chars": 282,
-  "entry": true,
-  "loesung": true
+  "sec": "2",
+  "script": "Rhys at least knew what was wrong with him. Number eleven is about Kyra Benton, who was in a wheelchair by the time she was thirteen, and no doctor could tell her why. Her file ended with the word unknown, like hundreds of others. She had stopped expecting an answer. Then a team in Boston had a program read those files again. First, a geneticist named Catherine Brownstein tested it on cases where she already had the answers. One of them didn't match.",
+  "text": "Rhys at least knew what was wrong with him. Number eleven is about Kyra Benton, who was in a wheelchair by the time she was thirteen, and no doctor could tell her why. Her file ended with the word unknown, like hundreds of others. She had stopped expecting an answer. Then a team in Boston had a program read those files again. First, a geneticist named Catherine Brownstein tested it on cases where she already had the answers. One of them didn't match.",
+  "places": [
+   11
+  ]
+ },
+ {
+  "id": "C2",
+  "sec": "2",
+  "clip": true
  },
  {
   "id": "t31",
-  "sec": "3",
-  "text": "One of the researchers on the trial explains who still makes the call.",
-  "script": "One of the researchers on the trial explains who still makes the call.",
-  "chars": 70,
-  "lead": "C3"
- },
- {
-  "id": "C3",
-  "sec": "3",
-  "slot": true,
-  "speaker": "Jessie Gommers, co-author of the MASAI study, Radboud University Medical Center",
-  "quote": "The breast radiologists was still the one who made the final recall decision so at this point, AI is not taking over."
+  "sec": "2",
+  "script": "So they gave it the cases that had beaten everyone. Eighteen of them got an answer. For Kyra, it had been fifteen years. Then her phone rang, and a voice said, \"We have some news for you.\" It was one typo in one gene. It had been sitting in her file. That's not a cure. But when no one can tell you why, you start to wonder what you did wrong. She hadn't done anything wrong.",
+  "text": "So they gave it the cases that had beaten everyone. Eighteen of them got an answer. For Kyra, it had been fifteen years. Then her phone rang, and a voice said, \"We have some news for you.\" It was one typo in one gene. It had been sitting in her file. That's not a cure. But when no one can tell you why, you start to wonder what you did wrong. She hadn't done anything wrong.",
+  "places": []
  },
  {
   "id": "t32",
-  "sec": "3",
-  "text": "One of the researchers on the trial explains who still makes the call. \"The breast radiologist was still the one who made the final recall decision. So at this point, artificial intelligence is not taking over.\"",
-  "script": "One of the researchers on the trial explains who still makes the call. \"The breast radiologist was still the one who made the final recall decision. So at this point, artificial intelligence is not taking over.\"",
-  "chars": 211,
-  "ersatz": "C3"
+  "sec": "A",
+  "script": "A lot of people never get that call. They're the reason this channel follows breakthroughs in artificial intelligence, and the reason superintelligence has to work out for everybody. Should we tell you when the next call comes? Subscribe, and we will.",
+  "text": "A lot of people never get that call. They're the reason this channel follows breakthroughs in artificial intelligence, and the reason superintelligence has to work out for everybody. Should we tell you when the next call comes? Subscribe, and we will.",
+  "places": [],
+  "subscribe": [
+   "Should we tell you",
+   "Subscribe, and we will."
+  ]
  },
  {
   "id": "t33",
-  "sec": "3",
-  "text": "This year, the trial reported its answer.\n\nWithout the machine, screening caught about seventy-four of every hundred cancers.\n\nWith it, about eighty, without calling more healthy women back by mistake.\n\nThat's six more women, out of every hundred with cancer. Found.",
-  "script": "This year, the trial reported its answer.\n\nWithout the machine, screening caught about seventy-four of every hundred cancers.\n\nWith it, about eighty, without calling more healthy women back by mistake.\n\nThat's six more women, out of every hundred with cancer. Found.",
-  "chars": 266
+  "sec": "A",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "places": [],
+  "course": true
  },
  {
   "id": "t34",
-  "sec": "3",
-  "text": "Nine. The force inside every atom of your body.\n\nAt the center of every atom sits a tiny core. Something holds it together.\n\nWithout that grip, the center of every atom in your body would fly apart.\n\nPhysicists have equations for that force. But nobody had ever proved that those equations truly add up.\n\nThis year, a system built by an artificial intelligence company wrote a proof that they do.\n\nFive of the world's leading physicists, led by the Nobel Prize winner David Gross, checked it.",
-  "script": "Nine. The force inside every atom of your body.\n\nAt the center of every atom sits a tiny core. Something holds it together.\n\nWithout that grip, the center of every atom in your body would fly apart.\n\nPhysicists have equations for that force. But nobody had ever proved that those equations truly add up.\n\nThis year, a system built by an artificial intelligence company wrote a proof that they do.\n\nFive of the world's leading physicists, led by the Nobel Prize winner David Gross, checked it.",
-  "chars": 492,
-  "entry": true
+  "sec": "A",
+  "script": "Your doctor has a file on you, too. How many answers are lying in files like that, under a word like unknown, or normal? This list ends with a book no one could open, a riddle no one could solve, and a scan that a doctor had already checked.",
+  "text": "Your doctor has a file on you, too. How many answers are lying in files like that, under a word like unknown, or normal? This list ends with a book no one could open, a riddle no one could solve, and a scan that a doctor had already checked.",
+  "places": [],
+  "midroll": true
  },
  {
   "id": "t35",
   "sec": "3",
-  "text": "They are independent, and in November they said it holds.\n\nBut they also said they don't fully understand it yet.\n\nA machine wrote it.",
-  "script": "They are independent, and in November they said it holds.\n\nBut they also said they don't fully understand it yet.\n\nA machine wrote it.",
-  "chars": 134
+  "script": "Number ten comes from Sweden, where two doctors are supposed to read every mammogram. There are too few, so one of them, Kristina Lång, let software read along. With it, they found eighty out of every hundred cancers. Without it, seventy-four. Six more may not sound like much, until you know one of them.",
+  "text": "Number ten comes from Sweden, where two doctors are supposed to read every mammogram. There are too few, so one of them, Kristina Lång, let software read along. With it, they found eighty out of every hundred cancers. Without it, seventy-four. Six more may not sound like much, until you know one of them.",
+  "solution": true,
+  "places": [
+   10
+  ]
  },
  {
   "id": "t36",
   "sec": "3",
-  "text": "Eight. A coastline in storm season.\n\nIf you live near the water, you know what one day is worth.\n\nA weather model now gives an extra day of warning before a hurricane.\n\nA day is enough to board up the windows, fill the car, and get your family out.\n\nAnd once, it flagged a storm a full week before that storm had even formed.\n\nIt saw a hurricane that didn't exist yet.",
-  "script": "Eight. A coastline in storm season.\n\nIf you live near the water, you know what one day is worth.\n\nA weather model now gives an extra day of warning before a hurricane.\n\nA day is enough to board up the windows, fill the car, and get your family out.\n\nAnd once, it flagged a storm a full week before that storm had even formed.\n\nIt saw a hurricane that didn't exist yet.",
-  "chars": 368,
-  "entry": true
+  "script": "No scan will ever show you number nine, but your bathroom scale does. About ninety-nine percent of what you weigh isn't stuff at all. It's pure energy, from the force that keeps the core of every atom together. When you lift your hand, that's nearly all you're lifting. For about seventy years, physicists have been building their house on the equations of that force, without knowing whether the foundation holds. Now a machine has delivered the proof that it does, and five leading physicists agree. That's a relief, since all of us live upstairs.",
+  "text": "No scan will ever show you number nine, but your bathroom scale does. About ninety-nine percent of what you weigh isn't stuff at all. It's pure energy, from the force that keeps the core of every atom together. When you lift your hand, that's nearly all you're lifting. For about seventy years, physicists have been building their house on the equations of that force, without knowing whether the foundation holds. Now a machine has delivered the proof that it does, and five leading physicists agree. That's a relief, since all of us live upstairs.",
+  "places": [
+   9
+  ]
  },
  {
   "id": "t37",
   "sec": "3",
-  "text": "Seven. A plan that was supposed to take five years.\n\nFermat's Last Theorem took humanity three and a half centuries to prove.\n\nMost proofs are trusted because experts say they're right. A computer-checked proof needs nobody's word.\n\nBut for a computer, every step has to be spelled out. Nothing can be skipped.\n\nKevin Buzzard leads the project to rebuild Fermat's proof, so that a computer can check every single step.\n\nHis team planned five years for it.",
-  "script": "Seven. A plan that was supposed to take five years.\n\nFermat's Last Theorem took humanity three and a half centuries to prove.\n\nMost proofs are trusted because experts say they're right. A computer-checked proof needs nobody's word.\n\nBut for a computer, every step has to be spelled out. Nothing can be skipped.\n\nKevin Buzzard leads the project to rebuild Fermat's proof, so that a computer can check every single step.\n\nHis team planned five years for it.",
-  "chars": 455,
-  "entry": true
+  "script": "Number eight is a weather program that saw a hurricane coming a whole week before it existed. Then the storm formed and hit Florida. Usually you only gain one extra day. But one day means you pack the car in daylight, while the road is still empty and the kids still think it's a trip.",
+  "text": "Number eight is a weather program that saw a hurricane coming a whole week before it existed. Then the storm formed and hit Florida. Usually you only gain one extra day. But one day means you pack the car in daylight, while the road is still empty and the kids still think it's a trip.",
+  "places": [
+   8
+  ]
  },
  {
   "id": "t38",
   "sec": "3",
-  "text": "Then a machine took a run at it. Buzzard went through its version himself.\n\nIt holds.\n\nThe machine had needed eleven days.",
-  "script": "Then a machine took a run at it. Buzzard went through its version himself.\n\nIt holds.\n\nThe machine had needed eleven days.",
-  "chars": 122
+  "script": "Nobody was in a hurry with number seven. It took over three hundred and fifty years to prove Fermat's Last Theorem. Kevin Buzzard, a mathematician in London, was rewriting that proof so a computer could check it. He had planned five years for that. A machine did it in eleven days. You might expect him to be a little heartbroken.",
+  "text": "Nobody was in a hurry with number seven. It took over three hundred and fifty years to prove Fermat's Last Theorem. Kevin Buzzard, a mathematician in London, was rewriting that proof so a computer could check it. He had planned five years for that. A machine did it in eleven days. You might expect him to be a little heartbroken.",
+  "places": [
+   7
+  ]
+ },
+ {
+  "id": "C5",
+  "sec": "3",
+  "clip": true
  },
  {
   "id": "t39",
   "sec": "3",
-  "text": "Six. The little padlock next to a web address.",
-  "script": "Six. The little padlock next to a web address.",
-  "chars": 46,
-  "entry": true,
-  "midroll": true
+  "script": "Then he ran the check himself, which you should do with everything a machine hands you. It holds.\n\nYou check something almost every day, the little padlock next to your bank's address. For number six, machines found cracks in the math behind it. At risk is a kind of ID card that proves the page you're on really is your bank. Those cards are now being swapped all over the web, so when your phone asks to install an update, let it.",
+  "text": "Then he ran the check himself, which you should do with everything a machine hands you. It holds.\n\nYou check something almost every day, the little padlock next to your bank's address. For number six, machines found cracks in the math behind it. At risk is a kind of ID card that proves the page you're on really is your bank. Those cards are now being swapped all over the web, so when your phone asks to install an update, let it.",
+  "places": [
+   6
+  ]
  },
  {
   "id": "t40",
   "sec": "3",
-  "text": "It's what keeps your bank login private. Your messages, too.\n\nThis year, two labs said their artificial intelligence had spotted hidden cracks behind it.\n\nThe cracks themselves are still secret.\n\nBut nobody is waiting to find out. Changing the locks of the whole internet is a huge job.\n\nAnd the finish line just moved two years closer.",
-  "script": "It's what keeps your bank login private. Your messages, too.\n\nThis year, two labs said their artificial intelligence had spotted hidden cracks behind it.\n\nThe cracks themselves are still secret.\n\nBut nobody is waiting to find out. Changing the locks of the whole internet is a huge job.\n\nAnd the finish line just moved two years closer.",
-  "chars": 336
+  "script": "Number five is about fake studies, and your doctor may have read one. Whole factories turn out invented research, and software looked for their marks in millions of cancer papers. In the early two-thousands, about one in a hundred had them. By twenty twenty-two, it was one in six. That isn't proof, but it tells your doctor where to be careful.",
+  "text": "Number five is about fake studies, and your doctor may have read one. Whole factories turn out invented research, and software looked for their marks in millions of cancer papers. In the early two-thousands, about one in a hundred had them. By twenty twenty-two, it was one in six. That isn't proof, but it tells your doctor where to be careful.",
+  "places": [
+   5
+  ]
  },
  {
   "id": "t41",
   "sec": "3",
-  "text": "Five. The research your doctor relies on.\n\nEvery new cancer treatment is built on studies that came before it.\n\nYour doctor can't read every one of them. Nobody can.\n\nThis year, a machine read millions of those cancer studies.\n\nIt looked for the writing fingerprints of paper mills. Those are businesses that sell fake research.\n\nIt can't prove that a paper is fake. It only says how likely that is.\n\nThree journals now run it on new papers, before any expert reviews them.",
-  "script": "Five. The research your doctor relies on.\n\nEvery new cancer treatment is built on studies that came before it.\n\nYour doctor can't read every one of them. Nobody can.\n\nThis year, a machine read millions of those cancer studies.\n\nIt looked for the writing fingerprints of paper mills. Those are businesses that sell fake research.\n\nIt can't prove that a paper is fake. It only says how likely that is.\n\nThree journals now run it on new papers, before any expert reviews them.",
-  "chars": 473,
-  "entry": true
+  "script": "So there are piles of pages out there, full of words that no one ever meant. And in Michigan there was a grandmother who meant every word and could hardly get one out. Her name is Mary, and she's number four. A chip in her brain now speaks for her, in her own old voice, rebuilt from a home video. The first thing she said was, \"Okay, I have a lot to say.\" Then she called her grandchildren. This is Mary, speaking through the chip.",
+  "text": "So there are piles of pages out there, full of words that no one ever meant. And in Michigan there was a grandmother who meant every word and could hardly get one out. Her name is Mary, and she's number four. A chip in her brain now speaks for her, in her own old voice, rebuilt from a home video. The first thing she said was, \"Okay, I have a lot to say.\" Then she called her grandchildren. This is Mary, speaking through the chip.",
+  "places": [
+   4
+  ]
+ },
+ {
+  "id": "C6",
+  "sec": "3",
+  "clip": true
  },
  {
   "id": "t42",
   "sec": "3",
-  "text": "In the early two thousands, about one paper in a hundred carried those fingerprints.\n\nBy twenty twenty-two, about one in six.",
-  "script": "In the early two thousands, about one paper in a hundred carried those fingerprints.\n\nBy twenty twenty-two, about one in six.",
-  "chars": 125
+  "script": "She could have said anything. She told us that she likes the fall. A sentence like that had been inside her the whole time, while the people who love her were sitting right next to it.\n\nThe last three were just as close.",
+  "text": "She could have said anything. She told us that she likes the fall. A sentence like that had been inside her the whole time, while the people who love her were sitting right next to it.\n\nThe last three were just as close.",
+  "places": [],
+  "midroll": true
  },
  {
   "id": "t43",
-  "sec": "3",
-  "text": "Four. A grandmother who lost her voice.\n\nMary, from Michigan, can hardly speak anymore.\n\nSo far, she is the only person with this brain chip.\n\nIt turns the words she wants to say into sound.\n\nAnd the voice isn't a robot's. It's her own, rebuilt from a home video.\n\nThe first sentence she chose was: \"Okay, I have a lot to say.\"\n\nThen she called her grandchildren.\n\nOn the other end of the line, they didn't hear a machine. They heard their grandmother. In her own voice.",
-  "script": "Four. A grandmother who lost her voice.\n\nMary, from Michigan, can hardly speak anymore.\n\nSo far, she is the only person with this brain chip.\n\nIt turns the words she wants to say into sound.\n\nAnd the voice isn't a robot's. It's her own, rebuilt from a home video.\n\nThe first sentence she chose was: \"Okay, I have a lot to say.\"\n\nThen she called her grandchildren.\n\nOn the other end of the line, they didn't hear a machine. They heard their grandmother. In her own voice.",
-  "chars": 470,
-  "entry": true
+  "sec": "4",
+  "script": "Number three looks like a lump of coal. It used to be a scroll, until the volcano that buried Pompeii burned it black. Three times people tried to open it, and each time they destroyed a part. This time it stayed closed, and software read what was left from end to end. It's over two thousand years old, and it's about how to become a better person. You can search for something, it says, and still not understand it, if you forget who you are.",
+  "text": "Number three looks like a lump of coal. It used to be a scroll, until the volcano that buried Pompeii burned it black. Three times people tried to open it, and each time they destroyed a part. This time it stayed closed, and software read what was left from end to end. It's over two thousand years old, and it's about how to become a better person. You can search for something, it says, and still not understand it, if you forget who you are.",
+  "places": [
+   3
+  ]
  },
  {
   "id": "t44",
   "sec": "4",
-  "text": "Three. A scroll, burned by the volcano that buried Pompeii.\n\nAlmost two thousand years ago, the eruption turned it to charcoal.\n\nThe last person to read it all lived before the eruption.\n\nSince then, every attempt to read it has destroyed a piece of it.\n\nSo how do you read a book you can't open?\n\nYou scan it, still rolled up.\n\nInside, the ink is almost invisible against the charcoal. Black on black.\n\nBut a machine learned to spot the ink anyway. Then scholars checked every line.",
-  "script": "Three. A scroll, burned by the volcano that buried Pompeii.\n\nAlmost two thousand years ago, the eruption turned it to charcoal.\n\nThe last person to read it all lived before the eruption.\n\nSince then, every attempt to read it has destroyed a piece of it.\n\nSo how do you read a book you can't open?\n\nYou scan it, still rolled up.\n\nInside, the ink is almost invisible against the charcoal. Black on black.\n\nBut a machine learned to spot the ink anyway. Then scholars checked every line.",
-  "chars": 483,
-  "entry": true
+  "script": "Number two is the most famous riddle in mathematics, and it's about prime numbers, the ones you can't divide, like seven or eleven. They seem scattered at random, but in eighteen fifty-nine a man named Riemann guessed there's a hidden order in them. He couldn't prove it. Neither could anyone after him, not even for a million dollars.",
+  "text": "Number two is the most famous riddle in mathematics, and it's about prime numbers, the ones you can't divide, like seven or eleven. They seem scattered at random, but in eighteen fifty-nine a man named Riemann guessed there's a hidden order in them. He couldn't prove it. Neither could anyone after him, not even for a million dollars.",
+  "places": [
+   2
+  ]
  },
  {
   "id": "t45",
   "sec": "4",
-  "text": "This year, the scroll was read from beginning to end. And this time, nobody touched it.\n\nIt's a book about how to live a good life.\n\nAnd more than six hundred scrolls like it are still sealed.",
-  "script": "This year, the scroll was read from beginning to end. And this time, nobody touched it.\n\nIt's a book about how to live a good life.\n\nAnd more than six hundred scrolls like it are still sealed.",
-  "chars": 192
+  "script": "Then, on a Friday in November, there was a proof. For a hundred and sixty-seven years, the best minds we had were missing the decisive step. A machine found it.",
+  "text": "Then, on a Friday in November, there was a proof. For a hundred and sixty-seven years, the best minds we had were missing the decisive step. A machine found it.",
+  "places": []
  },
  {
   "id": "t46",
   "sec": "4",
-  "text": "Two. The most famous unsolved problem in mathematics.\n\nIt's about prime numbers, the numbers you can only divide by one and by themselves.\n\nThey are the building blocks of every whole number. They even help guard that little padlock next to your bank's web address.\n\nThey seem to turn up at random. A mathematician named Riemann guessed that, underneath, they follow a hidden order.\n\nFor a hundred and sixty-seven years, nobody could prove him right. Generations of the best mathematicians tried.",
-  "script": "Two. The most famous unsolved problem in mathematics.\n\nIt's about prime numbers, the numbers you can only divide by one and by themselves.\n\nThey are the building blocks of every whole number. They even help guard that little padlock next to your bank's web address.\n\nThey seem to turn up at random. A mathematician named Riemann guessed that, underneath, they follow a hidden order.\n\nFor a hundred and sixty-seven years, nobody could prove him right. Generations of the best mathematicians tried.",
-  "chars": 496,
-  "entry": true
+  "script": "Levent Alpöge had been preparing for this riddle since he was a student. He worked on it side by side with the machine his own employer had built. Near the finish, he says, the machine outpaced him. Think of something you've wanted for that long, and then picture someone else getting there first.",
+  "text": "Levent Alpöge had been preparing for this riddle since he was a student. He worked on it side by side with the machine his own employer had built. Near the finish, he says, the machine outpaced him. Think of something you've wanted for that long, and then picture someone else getting there first.",
+  "places": []
  },
  {
   "id": "t47",
   "sec": "4",
-  "text": "There is a million-dollar prize for the first person who proves it.\n\nA lot of mathematics simply assumes he was right.\n\nThis year, the mathematician Levent Alpöge built a proof, working with a machine.\n\nSo did a man and a machine really crack it?",
-  "script": "There is a million-dollar prize for the first person who proves it.\n\nA lot of mathematics simply assumes he was right.\n\nThis year, the mathematician Levent Alpöge built a proof, working with a machine.\n\nSo did a man and a machine really crack it?",
-  "chars": 246,
-  "midroll": true
+  "script": "A program called Lean has checked every step. The prize hasn't been paid. Martin Bridson runs the institute that would pay it, so he's the one to ask where that leaves us.",
+  "text": "A program called Lean has checked every step. The prize hasn't been paid. Martin Bridson runs the institute that would pay it, so he's the one to ask where that leaves us.",
+  "places": []
+ },
+ {
+  "id": "C7",
+  "sec": "4",
+  "clip": true
  },
  {
   "id": "t48",
   "sec": "4",
-  "text": "The proof is written as code, for a computer. Independent checkers ran it, step by step, and every step holds.\n\nOne expert put it this way: \"Honestly the chance that anything is fishy here is approximately zero.\"\n\nWhat's missing is the human part. Written versions now exist, but mathematicians are still checking them.\n\nAnd the prize goes only to a proof that people understand. So officially, the problem is still open.",
-  "script": "The proof is written as code, for a computer. Independent checkers ran it, step by step, and every step holds.\n\nOne expert put it this way: \"Honestly the chance that anything is fishy here is approximately zero.\"\n\nWhat's missing is the human part. Written versions now exist, but mathematicians are still checking them.\n\nAnd the prize goes only to a proof that people understand. So officially, the problem is still open.",
-  "chars": 421
+  "script": "The first mathematicians are writing down what they understand, and it's slow work. We've always lived with questions that have no answer. This time, the answer was there before anyone could explain it.",
+  "text": "The first mathematicians are writing down what they understand, and it's slow work. We've always lived with questions that have no answer. This time, the answer was there before anyone could explain it.",
+  "places": []
  },
  {
   "id": "t49",
   "sec": "4",
-  "text": "After more than a century and a half, a machine has checked the proof. Now it's waiting for us to catch up.",
-  "script": "After more than a century and a half, a machine has checked the proof. Now it's waiting for us to catch up.",
-  "chars": 107
+  "script": "Number one is the scan from the very beginning. Look at it once more. Do you see the spot inside the thin line? Even now, it looks almost like everything around it, and that's the trouble. This is cancer of the pancreas. It was there the first time you looked. Somebody was told that it looks normal, and called home with the good news.",
+  "text": "[thoughtful] Number one is the scan from the very beginning. Look at it once more. Do you see the spot inside the thin line? Even now, it looks almost like everything around it, and that's the trouble. This is cancer of the pancreas. It was there the first time you looked. Somebody was told that it looks normal, and called home with the good news.",
+  "places": [
+   1
+  ]
  },
  {
   "id": "t50",
   "sec": "4",
-  "text": "Number one. That word from the clinic. Normal.\n\nPancreatic cancer is the one that is almost always found too late.\n\nMany people over forty have had a scan of their belly, for something else entirely. Maybe you have too.\n\nThose scans are still on a server.\n\nDoctors had looked at scans like these and seen nothing wrong.\n\nSomewhere in those files were people who had been told they were fine.\n\nNormal. Into the file.\n\nThen a machine went back through them. Scan after scan.",
-  "script": "Number one. That word from the clinic. Normal.\n\nPancreatic cancer is the one that is almost always found too late.\n\nMany people over forty have had a scan of their belly, for something else entirely. Maybe you have too.\n\nThose scans are still on a server.\n\nDoctors had looked at scans like these and seen nothing wrong.\n\nSomewhere in those files were people who had been told they were fine.\n\nNormal. Into the file.\n\nThen a machine went back through them. Scan after scan.",
-  "chars": 472,
-  "entry": true
+  "script": "You may have a scan like this in your own file, taken for something else entirely. Americans get about thirty million a year. The machine was given old ones, from people who later turned out to have this cancer. In nearly three out of four, it saw the signs, about sixteen months before anyone else did. That can be two whole summers of believing the word normal.",
+  "text": "You may have a scan like this in your own file, taken for something else entirely. Americans get about thirty million a year. The machine was given old ones, from people who later turned out to have this cancer. In nearly three out of four, it saw the signs, about sixteen months before anyone else did. That can be two whole summers of believing the word normal.",
+  "places": []
  },
  {
   "id": "t51",
   "sec": "4",
-  "text": "The cancer that is almost always found too late was already there, in the file.\n\nOf the people who were later diagnosed, it saw the cancer in nearly three of every four.\n\nAbout sixteen months before anyone found it.\n\nA summer, a winter, and another summer.\n\nSixteen months of walking around with the word normal.",
-  "script": "The cancer that is almost always found too late was already there, in the file.\n\nOf the people who were later diagnosed, it saw the cancer in nearly three of every four.\n\nAbout sixteen months before anyone found it.\n\nA summer, a winter, and another summer.\n\nSixteen months of walking around with the word normal.",
-  "chars": 312
+  "script": "Take a hundred people whose cancer has already spread when it's found. Five years later, about three of them are still alive. Catch it early, while it's still in one place, and it's about forty-four.",
+  "text": "Take a hundred people whose cancer has already spread when it's found. Five years later, about three of them are still alive. Catch it early, while it's still in one place, and it's about forty-four.",
+  "places": []
  },
  {
   "id": "t52",
   "sec": "4",
-  "text": "[thoughtful] If normal can be wrong, what else did we miss?\n\nMore than we ever knew. And for the first time, something went looking for it.\n\nThis was the year artificial intelligence stopped talking and started discovering.\n\nThis machine has only looked back, at old scans. Next, it has to look ahead.\n\nNot instead of your doctor. Alongside.\n\nThe next time a doctor reads a scan like yours, a machine may read it too.\n\nAnd if something is there, the word you hear won't be normal.\n\nIt'll be early.",
-  "script": "If normal can be wrong, what else did we miss?\n\nMore than we ever knew. And for the first time, something went looking for it.\n\nThis was the year artificial intelligence stopped talking and started discovering.\n\nThis machine has only looked back, at old scans. Next, it has to look ahead.\n\nNot instead of your doctor. Alongside.\n\nThe next time a doctor reads a scan like yours, a machine may read it too.\n\nAnd if something is there, the word you hear won't be normal.\n\nIt'll be early.",
-  "chars": 484
+  "script": "It would be easy to be angry at the doctor now. But specialists looked at the same scans, and they found it in fewer than two out of five. So this wasn't carelessness. Ajit Goenka, a radiologist at the Mayo Clinic, has a way of describing this cancer that stays with you.",
+  "text": "It would be easy to be angry at the doctor now. But specialists looked at the same scans, and they found it in fewer than two out of five. So this wasn't carelessness. Ajit Goenka, a radiologist at the Mayo Clinic, has a way of describing this cancer that stays with you.",
+  "places": []
+ },
+ {
+  "id": "C8",
+  "sec": "4",
+  "clip": true
  },
  {
   "id": "t53",
-  "sec": "E",
-  "text": "Breakthroughs like that should reach everyone, not just those who can pay the most. That's the future this channel stands for: a superintelligence that works for all of us. Will you help make it happen? Subscribe.",
-  "script": "Breakthroughs like that should reach everyone, not just those who can pay the most. That's the future this channel stands for: a superintelligence that works for all of us. Will you help make it happen? Subscribe.",
-  "chars": 213,
-  "cta": true,
-  "cta_from": "Breakthroughs like that"
+  "sec": "4",
+  "script": "The machine had heard that whisper. But it was only listening to the past. And in one out of five healthy people, it heard a whisper that wasn't there. If you say that's far too many people lying awake for nothing, you're right. That's why it should only raise its hand, and a doctor who knows you should decide what it means.",
+  "text": "The machine had heard that whisper. But it was only listening to the past. And in one out of five healthy people, it heard a whisper that wasn't there. If you say that's far too many people lying awake for nothing, you're right. That's why it should only raise its hand, and a doctor who knows you should decide what it means.",
+  "places": []
  },
  {
   "id": "t54",
+  "sec": "4",
+  "script": "Since last spring, a study has been working toward that. It's signing up a hundred people over fifty who have just learned they have diabetes, and this time the machine reads fresh scans. There are no results yet. New diabetes can be the first thing that gives this cancer away. About ninety-nine times out of a hundred, it's only diabetes. Still, it's a fair question for your doctor.",
+  "text": "Since last spring, a study has been working toward that. It's signing up a hundred people over fifty who have just learned they have diabetes, and this time the machine reads fresh scans. There are no results yet. New diabetes can be the first thing that gives this cancer away. About ninety-nine times out of a hundred, it's only diabetes. Still, it's a fair question for your doctor.",
+  "places": []
+ },
+ {
+  "id": "t55",
+  "sec": "S",
+  "script": "So what else did we miss? Once you've heard about the whisper, you find it all over this list. The ground whispered before it shook. The whales had vowels, and we heard clicking. Kyra's answer was one typo in her own file. The world was never hiding any of it from us. It was quiet, and we were listening for whatever screams.",
+  "text": "[thoughtful] So what else did we miss? Once you've heard about the whisper, you find it all over this list. The ground whispered before it shook. The whales had vowels, and we heard clicking. Kyra's answer was one typo in her own file. The world was never hiding any of it from us. It was quiet, and we were listening for whatever screams.",
+  "places": []
+ },
+ {
+  "id": "t56",
+  "sec": "S",
+  "script": "To hear something that quiet, you have to stop talking for a moment. This was the year artificial intelligence stopped talking and started discovering.",
+  "text": "To hear something that quiet, you have to stop talking for a moment. This was the year artificial intelligence stopped talking and started discovering.",
+  "places": []
+ },
+ {
+  "id": "t57",
+  "sec": "S",
+  "script": "As for your own old scan, there's most likely nothing in it. But one day you may be sitting on that crinkly paper again when the doctor turns the screen toward you. This time she won't say normal. She'll say that they found something, and the room will get very quiet. Then she'll say the one thing that's better than normal, because it's true, and because there's still time. She'll say it's early.",
+  "text": "As for your own old scan, there's most likely nothing in it. But one day you may be sitting on that crinkly paper again when the doctor turns the screen toward you. This time she won't say normal. She'll say that they found something, and the room will get very quiet. Then she'll say the one thing that's better than normal, because it's true, and because there's still time. She'll say it's early.",
+  "places": []
+ },
+ {
+  "id": "t58",
   "sec": "E",
-  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "With superintelligence, it's still early, too. There's time to get it right for everybody. Would you subscribe, and stay with us until we do?",
+  "text": "With superintelligence, it's still early, too. There's time to get it right for everybody. Would you subscribe, and stay with us until we do?",
+  "places": [],
+  "subscribe": [
+   "Would you subscribe",
+   "until we do?"
+  ]
+ },
+ {
+  "id": "t59",
+  "sec": "E",
   "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
-  "chars": 114,
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "places": [],
   "course": true
- },
- {
-  "id": "eC1",
-  "sec": null,
-  "text": "In September, Gašper Beguš, a Berkeley linguist who studies these whales, disagreed.",
-  "script": "In September, Gašper Beguš, a Berkeley linguist who studies these whales, disagreed.",
-  "chars": 84,
-  "einordnung": "C1"
- },
- {
-  "id": "eC2",
-  "sec": null,
-  "text": "Catherine Brownstein, a geneticist at Boston Children's Hospital, remembers how her team knew the machine was ready.",
-  "script": "Catherine Brownstein, a geneticist at Boston Children's Hospital, remembers how her team knew the machine was ready.",
-  "chars": 116,
-  "einordnung": "C2"
- },
- {
-  "id": "eC4",
-  "sec": null,
-  "text": "In a talk at Stanford, Waymo's co-chief executive, Tekedra Mawakana, named the question she always asked herself.",
-  "script": "In a talk at Stanford, Waymo's co-chief executive, Tekedra Mawakana, named the question she always asked herself.",
-  "chars": 113,
-  "einordnung": "C4"
- },
- {
-  "id": "eC5",
-  "sec": null,
-  "text": "On a podcast released in December, Buzzard was asked how he took the news.",
-  "script": "On a podcast released in December, Buzzard was asked how he took the news.",
-  "chars": 74,
-  "einordnung": "C5"
- },
- {
-  "id": "eC6",
-  "sec": null,
-  "text": "And she does. Here she is in a recording the chip's maker released in September.",
-  "script": "And she does. Here she is in a recording the chip's maker released in September.",
-  "chars": 80,
-  "einordnung": "C6"
- },
- {
-  "id": "eC7",
-  "sec": null,
-  "text": "Martin Bridson heads the institute that awards that prize. In November, he described where things stand.",
-  "script": "Martin Bridson heads the institute that awards that prize. In November, he described where things stand.",
-  "chars": 104,
-  "einordnung": "C7"
- },
- {
-  "id": "eC8",
-  "sec": null,
-  "text": "On a podcast in May, Ajit Goenka, the Mayo Clinic radiologist who led that work, explained why doctors miss it.",
-  "script": "On a podcast in May, Ajit Goenka, the Mayo Clinic radiologist who led that work, explained why doctors miss it.",
-  "chars": 111,
-  "einordnung": "C8"
  }
 ]

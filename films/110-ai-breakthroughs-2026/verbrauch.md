@@ -47,3 +47,15 @@ Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, die Hauptsitzung ste
 | Protokollseiten für die Modell-Sperre | Protokollseiten für Modell-Sperre #110 | claude-opus-5-6 | max | 158.691 |
 
 **Modell-Sperre, Schritt Stimme: FREI am 24.12., 16:09 UTC** (`modell-nachweis.json`).
+
+## Stimme, Ton und Untertitel V4 (24.12., 16:09–16:50 UTC)
+
+Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6, max), ohne weitere Agenten.
+
+| Posten | Menge |
+|---|---|
+| ElevenLabs v4 über fal | 60 Aufnahmen, 17.774 Zeichen, dazu 2 Wiederholungen einer Aufnahme mit je 184 Zeichen (eine davon im Film) |
+| Whisper und Scribe über fal | alle Aufnahmen einmal, die abweichende Stelle zusätzlich |
+| Musik | keine neue: die elf Tracks der Fassung V3 |
+
+**24.12., 16:40 UTC: angehalten**, bis Jakob #113 und #123 abgenommen hat. Für das Bild ist noch kein Agent gelaufen.

@@ -1,341 +1,168 @@
 {
- "_comment": "Film 110 clip subtitle cues (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent. cues = [seconds from the slot start, line <= 34 chars]. Only kind clip slots; ERSATZ slots are narrator VO.",
- "clips": [
-  {
-   "id": "C1",
-   "kind": "clip",
-   "speaker": "Gašper Beguš",
-   "role": "Linguist, UC Berkeley · Project CETI",
-   "source": "American Cetacean Society · Sep 2026",
-   "url": "https://www.youtube.com/watch?v=IvLRdEbecqs",
-   "lower_third": "GAŠPER BEGUŠ · LINGUIST, UC BERKELEY · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 4.24,
-   "slot_start": 116.28,
-   "slot_end": 120.52,
-   "sec": "1",
-   "transcript": "And what we found is actually that these clicks are not clicks.",
-   "ampel": "gelb",
-   "einordnung": "In September, Gašper Beguš, a Berkeley linguist who studies these whales, disagreed.",
-   "offset": 0,
-   "cues": [
-    [
-     0.1,
-     "And what we found"
-    ],
-    [
-     1.58,
-     "is actually that these clicks"
-    ],
-    [
-     3.19,
-     "are not clicks."
-    ]
+ "C1": {
+  "length": 4.24,
+  "cues": [
+   [
+    0.15,
+    "And what we found"
    ],
-   "cue_end": 4.29,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C2",
-   "kind": "clip",
-   "speaker": "Catherine Brownstein",
-   "role": "Geneticist, Boston Children's Hospital",
-   "source": "OpenAI Forum · Aug 2026",
-   "url": "https://www.youtube.com/watch?v=SJJBPwlPpww",
-   "lower_third": "CATHERINE BROWNSTEIN · BOSTON CHILDREN'S HOSPITAL · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 8.16,
-   "slot_start": 381.085,
-   "slot_end": 389.245,
-   "sec": "1",
-   "transcript": "When we had given it 20 solved cases and it got 19 correct, but when we looked at the one that hadn't gotten correct, we were wrong.",
-   "ampel": "gruen",
-   "einordnung": "Catherine Brownstein, a geneticist at Boston Children's Hospital, remembers how her team knew the machine was ready.",
-   "offset": 0,
-   "cues": [
-    [
-     0.0,
-     "When we had given it"
-    ],
-    [
-     2.18,
-     "20 solved cases"
-    ],
-    [
-     3.38,
-     "and it got 19 correct,"
-    ],
-    [
-     4.98,
-     "but when we looked at the one"
-    ],
-    [
-     6.01,
-     "that hadn't gotten correct,"
-    ],
-    [
-     7.2,
-     "we were wrong."
-    ]
+   [
+    1.63,
+    "is actually that these clicks"
    ],
-   "cue_end": 8.35,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C4",
-   "kind": "clip",
-   "speaker": "Tekedra Mawakana",
-   "role": "Co-CEO, Waymo",
-   "source": "Stanford GSB · 2026",
-   "url": "https://www.youtube.com/watch?v=j_7X7WZcCx8",
-   "lower_third": "TEKEDRA MAWAKANA · CO-CEO, WAYMO · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 14.89,
-   "slot_start": 524.425,
-   "slot_end": 539.315,
-   "sec": "2",
-   "transcript": "The question in the back of my mind always was, what would it take for people to trust technology, given that every person I'd ever met would say to me, \"My cell phone constantly drops. How is this gonna work?\"",
-   "ampel": "gruen",
-   "einordnung": "In a talk at Stanford, Waymo's co-chief executive, Tekedra Mawakana, named the question she always asked herself.",
-   "offset": 0,
-   "cues": [
-    [
-     0.0,
-     "The question in the back"
-    ],
-    [
-     1.3,
-     "of my mind always was,"
-    ],
-    [
-     3.7,
-     "what would it take for people"
-    ],
-    [
-     5.2,
-     "to trust technology,"
-    ],
-    [
-     7.82,
-     "given that every person"
-    ],
-    [
-     9.42,
-     "I'd ever met would say to me,"
-    ],
-    [
-     11.32,
-     "\"My cell phone constantly drops."
-    ],
-    [
-     13.59,
-     "How is this gonna work?\""
-    ]
+   [
+    3.24,
+    "are not clicks."
+   ]
+  ],
+  "spoken_until": 4.21
+ },
+ "C4": {
+  "length": 6.36,
+  "cues": [
+   [
+    0.0,
+    "Every person I'd ever met"
    ],
-   "cue_end": 15.08,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C3",
-   "kind": "clip",
-   "speaker": "Jessie Gommers",
-   "role": "MASAI trial co-author, Radboud UMC",
-   "source": "AP · Jan 2026",
-   "url": "https://www.youtube.com/watch?v=ll4f8f4T1gw",
-   "lower_third": "JESSIE GOMMERS · MASAI TRIAL · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 6.73,
-   "slot_start": 825.595,
-   "slot_end": 832.325,
-   "sec": "3",
-   "transcript": "The breast radiologist was still the one who made the final recall decision. So at this point, AI is not taking over.",
-   "ampel": "gelb",
-   "einordnung": "One of the researchers on the trial explains who still makes the call.",
-   "offset": 0,
-   "cues": [
-    [
-     0.0,
-     "The breast radiologist was still"
-    ],
-    [
-     1.31,
-     "the one who made"
-    ],
-    [
-     2.71,
-     "the final recall decision."
-    ],
-    [
-     4.28,
-     "So at this point,"
-    ],
-    [
-     5.21,
-     "AI is not taking over."
-    ]
+   [
+    1.62,
+    "would say to me,"
    ],
-   "cue_end": 6.88,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C5",
-   "kind": "clip",
-   "speaker": "Kevin Buzzard",
-   "role": "Imperial College London",
-   "source": "aboutlogic podcast · Dec 2026",
-   "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
-   "lower_third": "KEVIN BUZZARD · IMPERIAL COLLEGE LONDON · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 5.55,
-   "slot_start": 969.365,
-   "slot_end": 974.915,
-   "sec": "3",
-   "transcript": "I was, I was over the moon because it saved me a job, right? It was great.",
-   "ampel": "gelb",
-   "einordnung": "On a podcast released in December, Buzzard was asked how he took the news.",
-   "offset": 0,
-   "cues": [
-    [
-     0.09,
-     "I was, I was over the moon"
-    ],
-    [
-     2.25,
-     "because it saved me a job, right?"
-    ],
-    [
-     4.09,
-     "It was great."
-    ]
+   [
+    2.84,
+    "\"My cell phone constantly drops."
    ],
-   "cue_end": 5.53,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C6",
-   "kind": "clip",
-   "speaker": "Mary",
-   "role": "First Paradromics participant",
-   "source": "Paradromics · Sep 2026",
-   "url": "https://www.youtube.com/watch?v=BOYepHpDAns",
-   "lower_third": "MARY · FIRST PARADROMICS PARTICIPANT · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 4.963,
-   "slot_start": 1075.465,
-   "slot_end": 1080.428,
-   "sec": "3",
-   "transcript": "I love the change of seasons in Michigan, and my favorite one is the fall.",
-   "ampel": "gruen",
-   "einordnung": "And she does. Here she is in a recording the chip's maker released in September.",
-   "offset": 0,
-   "cues": [
-    [
-     1.02,
-     "I love the change of seasons"
-    ],
-    [
-     2.47,
-     "in Michigan, and my favorite one"
-    ],
-    [
-     4.0,
-     "is the fall."
-    ]
+   [
+    5.11,
+    "How is this gonna work?\""
+   ]
+  ],
+  "spoken_until": 6.21
+ },
+ "C2": {
+  "length": 8.16,
+  "cues": [
+   [
+    0.0,
+    "When we had given it"
    ],
-   "cue_end": 4.9,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C7",
-   "kind": "clip",
-   "speaker": "Martin Bridson",
-   "role": "President, Clay Mathematics Institute",
-   "source": "Numberphile · Nov 2026",
-   "url": "https://www.youtube.com/watch?v=pPIfPh8VCcI",
-   "lower_third": "MARTIN BRIDSON · CLAY MATHEMATICS INSTITUTE · ORIGINAL AUDIO",
-   "placeholder": false,
-   "dur": 9.37,
-   "slot_start": 1228.593,
-   "slot_end": 1237.963,
-   "sec": "4",
-   "transcript": "We have a Lean verification that says the Riemann hypothesis is solved, is true, but we don't have a human understanding of why that is yet.",
-   "ampel": "gelb",
-   "einordnung": "Martin Bridson heads the institute that awards that prize. In November, he described where things stand.",
-   "offset": 0,
-   "cues": [
-    [
-     0.0,
-     "We have a Lean verification"
-    ],
-    [
-     1.6,
-     "that says the Riemann hypothesis"
-    ],
-    [
-     4.22,
-     "is solved, is true,"
-    ],
-    [
-     6.39,
-     "but we don't have a human"
-    ],
-    [
-     7.26,
-     "understanding of why that is yet."
-    ]
+   [
+    2.23,
+    "20 solved cases"
    ],
-   "cue_end": 9.46,
-   "cue_timing": "forced alignment of the cut"
-  },
-  {
-   "id": "C8",
-   "kind": "clip",
-   "speaker": "Ajit Goenka",
-   "role": "Radiologist, Mayo Clinic",
-   "source": "Plain English podcast · May 2026",
-   "url": "https://www.youtube.com/watch?v=fjCf1dYe8NY",
-   "lower_third": "AJIT GOENKA · RADIOLOGIST, MAYO CLINIC · ORIGINAL FOOTAGE",
-   "placeholder": false,
-   "dur": 10.5,
-   "slot_start": 1294.733,
-   "slot_end": 1305.233,
-   "sec": "4",
-   "transcript": "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper.",
-   "ampel": "gelb",
-   "einordnung": "On a podcast in May, Ajit Goenka, the Mayo Clinic radiologist who led that work, explained why doctors miss it.",
-   "offset": 0,
-   "cues": [
-    [
-     0.07,
-     "So that is the challenge"
-    ],
-    [
-     1.46,
-     "with pancreas cancer,"
-    ],
-    [
-     2.46,
-     "is that it does not scream."
-    ],
-    [
-     5.06,
-     "It whispers."
-    ],
-    [
-     6.45,
-     "And so this is what we are trying"
-    ],
-    [
-     7.6,
-     "to do, is that we are trying"
-    ],
-    [
-     8.68,
-     "to amplify that whisper."
-    ]
+   [
+    3.43,
+    "and it got 19 correct,"
    ],
-   "cue_end": 10.43,
-   "cue_timing": "forced alignment of the cut"
-  }
- ]
+   [
+    5.03,
+    "but when we looked at the one"
+   ],
+   [
+    6.06,
+    "that hadn't gotten correct,"
+   ],
+   [
+    7.25,
+    "we were wrong."
+   ]
+  ],
+  "spoken_until": 8.11
+ },
+ "C5": {
+  "length": 5.55,
+  "cues": [
+   [
+    0.14,
+    "I was, I was over the moon"
+   ],
+   [
+    2.3,
+    "because it saved me a job, right?"
+   ],
+   [
+    3.99,
+    "It was great."
+   ]
+  ],
+  "spoken_until": 5.36
+ },
+ "C6": {
+  "length": 4.963,
+  "cues": [
+   [
+    1.07,
+    "I love the change of seasons"
+   ],
+   [
+    2.52,
+    "in Michigan, and my favorite one"
+   ],
+   [
+    4.05,
+    "is the fall."
+   ]
+  ],
+  "spoken_until": 4.71
+ },
+ "C7": {
+  "length": 9.37,
+  "cues": [
+   [
+    0.0,
+    "We have a Lean verification"
+   ],
+   [
+    1.65,
+    "that says the Riemann hypothesis"
+   ],
+   [
+    4.27,
+    "is solved, is true,"
+   ],
+   [
+    6.44,
+    "but we don't have a human"
+   ],
+   [
+    7.31,
+    "understanding of why that is yet."
+   ]
+  ],
+  "spoken_until": 9.16
+ },
+ "C8": {
+  "length": 10.5,
+  "cues": [
+   [
+    0.11,
+    "So that is the challenge"
+   ],
+   [
+    1.51,
+    "with pancreas cancer,"
+   ],
+   [
+    2.51,
+    "is that it does not scream."
+   ],
+   [
+    5.11,
+    "It whispers."
+   ],
+   [
+    6.52,
+    "And so this is what we are trying"
+   ],
+   [
+    7.65,
+    "to do, is that we are trying"
+   ],
+   [
+    8.73,
+    "to amplify that whisper."
+   ]
+  ],
+  "spoken_until": 10.23
+ }
 }

@@ -1,136 +1,162 @@
 #!/usr/bin/env python3
-"""Film 110 (template: film 115 / 103 / 95 subs.py) · timing.json -> subtitles.srt + subtitles.ass (one line, bottom, phrase by phrase).
-usage: subs.py <audio_dir> <out_dir>
-Channel burn-in standard (REGELN 14.4: ASS FontSize 19 on 384x288, Outline 1.4, MarginV 20), every cue ONE line of <= 34 characters (longer sentences are split
-into consecutive cues), so never more than 2 lines on screen. Plain Inter, cream (#F3EFE2).
-Film 110: figures as digits — the countdown titles ('Number thirty.' -> 'Number 30.', 'Twenty-nine.' -> '29.', 'Six.' -> '6.') and every spoken number from ten up
-('three hundred and eighty-four tries' -> '384 tries', 'nine hundred thousand' -> '900,000', 'forty-six billion' -> '46 billion'); smaller numbers stay words.
-'artificial intelligence' stays spelled out, as spoken (REGELN 5.4 would allow 'AI' in subtitles; kept as in film 115).
-Clip slots (kind 'clip') get the speaker's words from clip_cues.json (clips_json.py; NOT clips.json, which belongs to the clip agent); an ERSATZ slot is narrator VO
-and is subtitled from its words like any take."""
-import json, re, sys
-A, OUT = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/'
-W = json.load(open(A + 'timing.json'))['words']; sys.setrecursionlimit(5000)
-# spoken numbers -> digits (longest patterns first: merge() takes the first pattern that matches at a word)
-NUM = [('fifty-thousand-dollar', '$50,000'), ('sixty-nine dollars', '$69'), ('sixty-three percent', '63%'), ('two thousands', '2000s'), ('of every hundred', 'of every 100'), ('twenty twenty-one', '2021'), ('twenty twenty-two', '2022'), ('twenty twenty-three', '2023'), ('twenty twenty-four', '2024'), ('twenty twenty-five', '2025'), ('twenty twenty-six', '2026'), ('twenty twenty-seven', '2027'), ('twenty twenty-eight', '2028'), ('twenty twenty-nine', '2029'), ('twenty thirty-one', '2031'), ('twenty thirty-two', '2032'), ('twenty thirty-three', '2033'), ('twenty thirty-four', '2034'), ('twenty thirty-five', '2035'), ('twenty thirty-six', '2036'), ('twenty thirty-seven', '2037'), ('twenty thirty-eight', '2038'), ('twenty thirty-nine', '2039'), ('twenty forty-one', '2041'), ('twenty forty-two', '2042'), ('twenty forty-three', '2043'), ('twenty forty-four', '2044'), ('twenty forty-five', '2045'), ('twenty forty-six', '2046'), ('twenty forty-seven', '2047'), ('twenty forty-eight', '2048'), ('twenty forty-nine', '2049'), ('twenty fifty-one', '2051'), ('twenty fifty-two', '2052'), ('twenty fifty-three', '2053'), ('twenty fifty-four', '2054'), ('twenty fifty-five', '2055'), ('twenty fifty-six', '2056'), ('twenty fifty-seven', '2057'), ('twenty fifty-eight', '2058'), ('twenty fifty-nine', '2059'), ('twenty twenty', '2020'), ('twenty thirty', '2030'), ('twenty forty', '2040'), ('twenty fifty', '2050'), ('twenty sixties', '2060s'), ('nineteen ninety', '1990'), ('a hundred thousand', '100,000'), ('twenty nineteen', '2019'), ('eighteen thousand', '18,000'), ('sixty to ninety', '60 to 90'), ('G\\.D\\.P\\.', 'GDP'), ('E\\.T\\.H\\.', 'ETH'), ("A\\.I\\.'s", "AI's"), ('A\\.I\\.', 'AI')]   # film 103: + 2019, 18,000, 60 to 90, GDP, ETH, AI's   # film 95: years spoken as words for the voice -> digits (2027, 2050, the 2060s, 1990), 100,000 riders, 'A.I.' -> 'AI'
-def fix(s):
-    for a, b in NUM: s = re.sub(r'\b' + a + r'\b', b, s, flags=re.I)
-    return s
-MAX = 34   # one line at the large size (~72 px on 1080p), Jakob 2026-10-21
-FN = set('a an the to of and or that in on for was is it its by with as at from than but if we our'.split())
-def length(ws): return len(fix(' '.join(x['w'] for x in ws)))
-def split(ws):
-    if length(ws) <= MAX or len(ws) < 2: return [ws]
-    best, bi = 1e9, 1
-    for k in range(1, len(ws)):
-        L, R = ws[:k], ws[k:]
-        c = abs(length(L) - length(R)) + (0 if not ws[k - 1]['w'].endswith((',', ';', ':')) else -25)
-        c += 30 if ws[k - 1]['w'].lower() in FN else 0
-        c += 40 if len(R) < 3 or len(L) < 3 else 0
-        if c < best: best, bi = c, k
-    return split(ws[:bi]) + split(ws[bi:])
-# hand-made breaks where the balanced split would cut a phrase: sentence text -> cue texts, same words in order
-BREAKS = {}   # Film 54: none, the balanced split is used (add 'sentence': ['piece', ...] where it cuts a phrase badly)
-def pieces(snt):
-    k = ' '.join(x['w'] for x in snt)
-    if k not in BREAKS: return split(snt)
+"""Film 110, voice V4 · timing.json + clip_cues.json → subtitles.srt and subtitles.ass, burned in at the end (REGELN 14.4: FontSize 19, Outline 1.4, MarginV 20).
+
+One line of at most 34 characters at a time. Numbers become figures: every place of the countdown, every number from ten up, years and prices. The breaks fall where the
+sentence breathes: after a comma, before a connecting word, never inside a name or behind an article.
+
+usage: subs.py        writes next to this file"""
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WIDEST = 34
+HOLD, SHORTEST, APART = 0.25, 0.9, 0.04
+
+# spoken → written, before the general rule. The longest have to come first
+FIXED = [
+    ('fifty-thousand-dollar', '$50,000'), ('sixty-nine dollars', '$69'), ('fifteen hundred dollars', '$1,500'), ('eighteen fifty-nine', '1859'), ('twenty twenty-two', '2022'),
+    ('early two-thousands', 'early 2000s'), ('seven or eleven', '7 or 11'), ('every hundred', 'every 100'), ('ninety-nine percent', '99%'), ('sixty-three percent', '63%'),
+    ('a thousand times', 'a thousand times'), ('a million dollars', 'a million dollars'),
+]
+ONES = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+TENS = {w: 10 * i for i, w in enumerate('- - twenty thirty forty fifty sixty seventy eighty ninety'.split()) if w != '-'}
+SCALES = {'hundred': 100, 'thousand': 1000, 'million': 10 ** 6, 'billion': 10 ** 9}
+LOOSE = set('a an the to of and or that in on for was is are it its by with as at from than but if we our you your my his her their they he she no not this be had has have were one'.split())
+TOGETHER = {('artificial', 'intelligence'), ('first', 'time'), ("you're", 'on'), ("there's", 'no'), ("you'd", 'probably'), ('side', 'by'), ('five', 'years'), ('heal', 'you'), ('protects', 'you'),
+            ('love', 'her'), ('most', 'every'), ('out', 'of'), ('80', 'out'), ('there', 'was'), ('ask', 'how'), ('would', 'you'), ('standard', 'rules'), ('fair', 'question'), ('company\'s', 'brain')}
+LINKS = set('and but or so that which who whose when until because while before after if in on of for from with without to into by at as than like where between behind only'.split())
+
+
+def core(word):
+    return re.sub(r'^[^\w$]+|[^\w%]+$', '', word).lower()
+
+
+def edges(word):
+    return re.match(r'^[^\w$]*', word).group(0), re.search(r'[^\w%]*$', word).group(0)
+
+
+def value(word):
+    if word in ONES or word in TENS:
+        return ONES.get(word, TENS.get(word))
+    tens, _, ones = word.partition('-')
+    return TENS[tens] + ONES[ones] if tens in TENS and 0 < ONES.get(ones, 0) < 10 else None
+
+
+def join(words, text):
+    """several spoken words → one written token with the punctuation around them"""
+    return {**words[0], 'w': edges(words[0]['w'])[0] + text + edges(words[-1]['w'])[1], 'e': words[-1]['e']}
+
+
+def figures(words):
     out, i = [], 0
-    for p in BREAKS[k]:   # consume merged words until they spell the piece (a merged number like "$96 billion" is one word with a space)
-        j = i + 1
-        while j < len(snt) and ' '.join(x['w'] for x in snt[i:j]) != p: j += 1
-        out.append(snt[i:j]); i = j
-    assert i == len(snt) and [' '.join(x['w'] for x in c) for c in out] == BREAKS[k], k
+    while i < len(words):
+        fixed = next(((len(spoken.split()), written) for spoken, written in FIXED if [core(w['w']) for w in words[i:i + len(spoken.split())]] == spoken.split()), None)
+        if fixed:
+            out.append(join(words[i:i + fixed[0]], fixed[1]))
+            i += fixed[0]
+            continue
+        run = []  # the longest number that starts here: 'a hundred and sixty-seven'
+        for word in words[i:]:
+            text = core(word['w'])
+            following = core(words[i + len(run) + 1]['w']) if i + len(run) + 1 < len(words) else ''
+            fits = value(text) is not None or (text in SCALES and run) or (text == 'a' and not run and following in SCALES) or (text == 'and' and run and run[-1] in SCALES and value(following) is not None)
+            if not fits:
+                break
+            run.append(text)
+            if edges(word['w'])[1]:
+                break
+        if not run:
+            out.append(words[i])
+            i += 1
+            continue
+        total = part = 0
+        for text in run:
+            if text == 'a':
+                part = 1
+            elif text == 'hundred':
+                part = (part or 1) * 100
+            elif text in SCALES:
+                total, part = total + (part or 1) * SCALES[text], 0
+            elif text != 'and':
+                part += value(text)
+        total += part
+        place = i > 0 and core(words[i - 1]['w']) == 'number'
+        if total < 10 and not place:
+            out.append(words[i])
+            i += 1
+            continue
+        big = run[-1] if run[-1] in ('million', 'billion') else None
+        out.append(join(words[i:i + len(run)], f'{total // SCALES[big]} {big}' if big else f'{total:,}'))
+        i += len(run)
     return out
-# Film 8: merge spoken numbers into one token before splitting, so "five hundred and sixty thousand" becomes "560,000" even across cue breaks
-def merge(W):
-    out, i = [], 0
-    while i < len(W):
-        for a, b in NUM:
-            k = len(a.replace('\\', '').split())
-            seg = W[i:i + k]
-            m = re.fullmatch('(' + a + r')([.,?!:;]?["”]?)', ' '.join(x['w'] for x in seg), flags=re.I) if len(seg) == k else None
-            if m:   # Film 16: only punctuation after the pattern is kept (so "A.I." does not leave a stray dot)
-                p = m.group(2); nx = W[i + k]['w'] if i + k < len(W) else ''
-                if a.endswith('\\.') and not p and (not nx or (nx[0].isupper() and W[i + k]['sec'] == seg[-1]['sec'])) and nx not in ('I', 'Claude', 'Right.'): p = '.'   # Film 59: 'A.I. You' ends a sentence
-                out.append({**seg[0], 'w': b + p, 'e': seg[-1]['e']}); i += k; break
-        else: out.append(W[i]); i += 1
-    return out
-W = merge(W)
-# Film 110: number words -> digits (countdown titles always, everything else from ten up)
-UNITS = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
-TENS = {w: 10 * i for i, w in enumerate('_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split()) if w != '_'}
-SCALE = {'hundred': 100, 'thousand': 1000, 'million': 10 ** 6, 'billion': 10 ** 9}
-ENTRY = set()
-try: ENTRY = {s_['id'] for s_ in json.load(open(A + 'segments.json')) if s_.get('entry')}
-except FileNotFoundError: pass
-def core(w): return re.sub(r'^["“(]+|[.,?!:;"”)]+$', '', w).lower()
-def numval(c):
-    if c in UNITS: return UNITS[c]
-    if c in TENS: return TENS[c]
-    m = re.fullmatch(r'([a-z]+)-([a-z]+)', c)
-    if m and m.group(1) in TENS and m.group(2) in UNITS and 0 < UNITS[m.group(2)] < 10: return TENS[m.group(1)] + UNITS[m.group(2)]
-    return None
-def numerize(W):
-    out, i = [], 0
-    while i < len(W):
-        j, toks = i, []
-        while j < len(W):   # the longest run of number words (with 'a' in front of a scale and 'and' after one), stopping after a word with punctuation
-            c = core(W[j]['w']); nxt = core(W[j + 1]['w']) if j + 1 < len(W) else ''
-            ok = numval(c) is not None or c in SCALE or (c == 'a' and not toks and nxt in SCALE) or (c == 'and' and toks and toks[-1] in SCALE and numval(nxt) is not None)
-            if not ok or (toks and W[j]['sec'] != W[j - 1]['sec']): break
-            toks.append(c); j += 1
-            if re.search(r'[.,?!:;"”]$', W[j - 1]['w']): break
-        while toks and toks[-1] in ('a', 'and'): toks.pop(); j -= 1
-        if not toks or all(t in ('a', 'and') for t in toks): out.append(W[i]); i += 1; continue
-        total = cur = 0
-        for t in toks:
-            if t in ('a',): cur = 1
-            elif t == 'and': pass
-            elif t == 'hundred': cur = (cur or 1) * 100
-            elif t in SCALE: total += (cur or 1) * SCALE[t]; cur = 0
-            else: cur += numval(t)
-        v = total + cur
-        first = i == 0 or W[i - 1]['sec'] != W[i]['sec']
-        title = W[i]['sec'] in ENTRY and (first or (i > 0 and core(W[i - 1]['w']) == 'number' and (i < 2 or W[i - 2]['sec'] != W[i]['sec'])))
-        if v >= 10 or title:
-            last = W[j - 1]['w']; m = re.search(r'[.,?!:;"”]+$', last); p = m.group(0) if m else ''
-            if toks[-1] in ('million', 'billion') and v % SCALE[toks[-1]] == 0: d = f"{v // SCALE[toks[-1]]:,} {toks[-1]}"
-            else: d = f"{v:,}" if v >= 10000 or (v >= 1000 and 'thousand' in toks) or (v >= 1000 and toks[-1] == 'hundred') else str(v)
-            lead = re.match(r'^["“(]+', W[i]['w']); d = (lead.group(0) if lead else '') + d
-            if d[:1].isdigit() and W[i]['w'][:1].isupper() and False: pass
-            out.append({**W[i], 'w': d + p, 'e': W[j - 1]['e']}); i = j
-        else: out.append(W[i]); i += 1
-    return out
-W = numerize(W)
-sents, cur = [], []
-for i, w in enumerate(W):
-    cur.append(w); nxt = W[i + 1] if i + 1 < len(W) else None
-    if not nxt or re.search(r'[.?!]["”]?$', w['w']) or nxt['s'] - w['e'] > .6 or nxt['sec'] != w['sec']: sents.append(cur); cur = []
-cues = [[c[0]['s'], c[-1]['e'], fix(' '.join(x['w'] for x in c))] for snt in sents for c in pieces(snt)]
-# clip slots: real wording (clips_cfg.json cues or the clips.json transcript) with phrase times (clip_cues.json "cues", seconds from the slot start).
-import os
-CL = json.load(open(A + 'clip_cues.json')) if os.path.exists(A + 'clip_cues.json') else {}   # film 110: clips_json.py output (clips.json is the clip agent's file)
-if isinstance(CL.get('clips'), list): CL = {c['id']: c for c in CL['clips']}   # clip-schritt.md list form
-for c in json.load(open(A + 'timing.json')).get('clips', []):
-    cl = CL.get(c['id'], {})   # Film 25: K3 has no 'cues' yet -> no subtitle
-    if not cl.get('cues'): continue   # (a quote card with a narrator take has cues; a silent one has none)
-    q, base = cl['cues'], c['start'] + cl.get('offset', 0)   # cue times count from the first footage frame (slot start + offset)
-    for k, (t0, line) in enumerate(q):
-        t1 = q[k + 1][0] if k + 1 < len(q) else min(cl.get('cue_end') or cl.get('dur') or (c['end'] - base), c['end'] - base)
-        ws = line.split(); n = len(ws); a0, a1 = base + t0, base + t1 - .05   # words spread evenly over the cue, then split to <= MAX characters per line
-        pw = [{'w': w, 's': a0 + (a1 - a0) * k / n, 'e': a0 + (a1 - a0) * (k + 1) / n} for k, w in enumerate(ws)]
-        for piece in split(pw): cues.append([piece[0]['s'], piece[-1]['e'], fix(' '.join(x['w'] for x in piece))])
-cues.sort(key=lambda c: c[0])
-for i, c in enumerate(cues):  # hold each cue a little, never overlapping the next
-    nx = cues[i + 1][0] if i + 1 < len(cues) else c[1] + 2
-    c[1] = min(max(c[1] + .25, c[0] + 1.0), nx - .04)
-def ts(t, sep):
-    """srt: hh:mm:ss,mmm · ass: h:mm:ss.cc; round on the whole value first (never ',1000')"""
-    u = 1000 if sep == ',' else 100; n = int(round(t * u)); f, s = n % u, n // u
-    return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}{sep}{f:0{3 if sep == ',' else 2}d}"
-with open(OUT + 'subtitles.srt', 'w') as f:
-    for i, (a, b, s) in enumerate(cues, 1): f.write(f"{i}\n{ts(a, ',')} --> {ts(b, ',')}\n{s}\n\n")
-ass = """[Script Info]
+
+
+def lines(words):
+    """a sentence → the cheapest way to cut it into lines"""
+    text = [w['w'] for w in words]
+    best = [(0.0, 0)] + [(float('inf'), 0)] * len(words)
+    for end in range(1, len(words) + 1):
+        for start in range(end - 1, -1, -1):
+            length = len(' '.join(text[start:end]))
+            if length > WIDEST:
+                break
+            cost = best[start][0] + 1.2 + ((WIDEST - length) / WIDEST) ** 2 * 1.5
+            cost += max(0, 0.8 - (words[end - 1]['e'] - words[start]['s'])) * 12
+            if end < len(words):
+                last, following = text[end - 1], text[end]
+                if edges(last)[1]:
+                    cost -= 0.6
+                elif core(last) in LOOSE:
+                    cost += 4
+                elif core(last) in LINKS:
+                    cost += 2.5
+                elif core(following) in LINKS:
+                    cost += 0.1
+                elif following[0].isupper() and last[0].isupper():
+                    cost += 3
+                else:
+                    cost += 0.8
+                if core(last) == 'number' or (core(last), core(following)) in TOGETHER:
+                    cost += 5
+                elif last[0].isdigit() and not edges(last)[1]:
+                    cost += 1.5
+            if cost < best[end][0]:
+                best[end] = (cost, start)
+    cuts, end = [], len(words)
+    while end:
+        cuts.append(words[best[end][1]:end])
+        end = best[end][1]
+    return cuts[::-1]
+
+
+def main():
+    timing = json.loads((HERE / 'timing.json').read_text(encoding='utf-8'))
+    clip_cues = json.loads((HERE / 'clip_cues.json').read_text(encoding='utf-8'))
+    cues, sentence = [], []
+    words = figures(timing['words'])
+    for i, word in enumerate(words):
+        sentence.append(word)
+        following = words[i + 1] if i + 1 < len(words) else None
+        if not following or re.search(r'[.?!]["”]?$', word['w']) or following['sec'] != word['sec']:
+            cues += [[line[0]['s'], line[-1]['e'], ' '.join(w['w'] for w in line)] for line in lines(sentence)]
+            sentence = []
+    for clip in timing['clips']:
+        spoken = clip_cues[clip['id']]
+        starts = [at for at, _ in spoken['cues']] + [spoken['spoken_until']]
+        cues += [[clip['start'] + at, clip['start'] + starts[i + 1], text] for i, (at, text) in enumerate(spoken['cues'])]
+    cues.sort()
+    for cue, following in zip(cues, cues[1:] + [[timing['duration'], 0, '']]):
+        cue[1] = min(max(cue[1] + HOLD, cue[0] + SHORTEST), following[0] - APART)
+
+    def stamp(t, digits, comma):
+        whole = round(t * 10 ** digits)
+        seconds, rest = divmod(whole, 10 ** digits)
+        hours = f'{seconds // 3600:02d}' if digits == 3 else str(seconds // 3600)
+        return f'{hours}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}{comma}{rest:0{digits}d}'
+
+    (HERE / 'subtitles.srt').write_text(''.join(f"{n}\n{stamp(a, 3, ',')} --> {stamp(b, 3, ',')}\n{text}\n\n" for n, (a, b, text) in enumerate(cues, 1)), encoding='utf-8')
+    head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 384
 PlayResY: 288
@@ -144,7 +170,10 @@ Style: Sub,Inter,19,&H00E2EFF3,&H00E2EFF3,&H80000000,&H00000000,0,0,0,0,100,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-with open(OUT + 'subtitles.ass', 'w') as f:
-    f.write(ass)
-    for a, b, s in cues: f.write(f"Dialogue: 0,{ts(a, '.')[1:]},{ts(b, '.')[1:]},Sub,,0,0,0,,{{\\fad(120,160)}}{s}\n")
-print(len(cues), 'cues; longest', max(len(c[2]) for c in cues))
+    (HERE / 'subtitles.ass').write_text(head + ''.join(f"Dialogue: 0,{stamp(a, 2, '.')},{stamp(b, 2, '.')},Sub,,0,0,0,,{{\\fad(100,120)}}{text}\n" for a, b, text in cues), encoding='utf-8')
+    fast = sorted(((len(text) / (b - a), text) for a, b, text in cues), reverse=True)
+    print(len(cues), 'lines, longest', max(len(text) for _, _, text in cues), '· shortest on screen', round(min(b - a for a, b, _ in cues), 2), 's · most characters a second', [(round(v), text) for v, text in fast[:4]])
+
+
+if __name__ == '__main__':
+    main()
