@@ -1,0 +1,168 @@
+{
+ "C1": {
+  "length": 4.24,
+  "cues": [
+   [
+    0.15,
+    "And what we found"
+   ],
+   [
+    1.63,
+    "is actually that these clicks"
+   ],
+   [
+    3.24,
+    "are not clicks."
+   ]
+  ],
+  "spoken_until": 4.21
+ },
+ "C4": {
+  "length": 6.36,
+  "cues": [
+   [
+    0.0,
+    "Every person I'd ever met"
+   ],
+   [
+    1.62,
+    "would say to me,"
+   ],
+   [
+    2.84,
+    "\"My cell phone constantly drops."
+   ],
+   [
+    5.11,
+    "How is this gonna work?\""
+   ]
+  ],
+  "spoken_until": 6.21
+ },
+ "C2": {
+  "length": 8.16,
+  "cues": [
+   [
+    0.0,
+    "When we had given it"
+   ],
+   [
+    2.23,
+    "20 solved cases"
+   ],
+   [
+    3.43,
+    "and it got 19 correct,"
+   ],
+   [
+    5.03,
+    "but when we looked at the one"
+   ],
+   [
+    6.06,
+    "that hadn't gotten correct,"
+   ],
+   [
+    7.25,
+    "we were wrong."
+   ]
+  ],
+  "spoken_until": 8.11
+ },
+ "C5": {
+  "length": 5.55,
+  "cues": [
+   [
+    0.14,
+    "I was, I was over the moon"
+   ],
+   [
+    2.3,
+    "because it saved me a job, right?"
+   ],
+   [
+    3.99,
+    "It was great."
+   ]
+  ],
+  "spoken_until": 5.36
+ },
+ "C6": {
+  "length": 4.963,
+  "cues": [
+   [
+    1.07,
+    "I love the change of seasons"
+   ],
+   [
+    2.52,
+    "in Michigan, and my favorite one"
+   ],
+   [
+    4.05,
+    "is the fall."
+   ]
+  ],
+  "spoken_until": 4.71
+ },
+ "C7": {
+  "length": 9.37,
+  "cues": [
+   [
+    0.0,
+    "We have a Lean verification"
+   ],
+   [
+    1.65,
+    "that says the Riemann hypothesis"
+   ],
+   [
+    4.27,
+    "is solved, is true,"
+   ],
+   [
+    6.44,
+    "but we don't have a human"
+   ],
+   [
+    7.31,
+    "understanding of why that is yet."
+   ]
+  ],
+  "spoken_until": 9.16
+ },
+ "C8": {
+  "length": 10.5,
+  "cues": [
+   [
+    0.11,
+    "So that is the challenge"
+   ],
+   [
+    1.51,
+    "with pancreas cancer,"
+   ],
+   [
+    2.51,
+    "is that it does not scream."
+   ],
+   [
+    5.11,
+    "It whispers."
+   ],
+   [
+    6.52,
+    "And so this is what we are trying"
+   ],
+   [
+    7.65,
+    "to do, is that we are trying"
+   ],
+   [
+    8.73,
+    "to amplify that whisper."
+   ]
+  ],
+  "spoken_until": 10.23
+ }
+}
