@@ -19,6 +19,13 @@ Ein echter Motion-Design-Film in flacher Editorial-Illustration, keine Diashow u
 - Übergänge: eine Form aus Bild A wird zu einer Form in Bild B (`out: { k: 'fn', fn, lead, dur }`), Träger kommt aus der Szene. Harte Schnitte nur an den Werbepausen (MR). Zeilen mit Marke B sind Beats im laufenden Shot, dafür kein neuer Shot.
 - Schnelle Stellen als `fast: (s) => [[t0, t1]]` melden, dann rendert der Endrender echte Bewegungsunschärfe (Übergänge haben sie immer).
 
+## Tempo (Jakob am 24.12. zum Hook: „vl is sie minimal zu schnell“, dann „sonst war animation top also auch nicht zu viel verändern“)
+Der Hook ist das Maß, um eine Spur ruhiger: im Mittel 4,7 s je Bild, davon 3,4 s frei, also ohne laufenden Übergang (Film 123: 4,0 und 3,2 s). Station 1 war in der ersten Fassung mit 3,4 und 2,5 s zu hastig. `node tools/check.mjs tempo VON BIS` misst es und nennt zu kurze Bilder.
+- **Im Mittel 4 bis 4,7 s je Bild, jedes Bild steht mindestens 1,5 s frei.** Kurze Sätze (unter 2 s) bekommen in der Regel kein neues Bild, sie sind ein Beat im laufenden: Das Ding im Bild tut auf dem Wort, was der Satz sagt. Aus einer Marke N in `shots.md` darf dafür ein B werden; nimm die Bildidee als Verwandlung mit oder lass sie weg. Lieber 30 starke Bilder als 40 hastige.
+- **Übergänge 0,9 bis 1,2 s,** große Fahrten bis 1,5 s. Sie beginnen in der Sprechpause davor und landen auf dem Wort, nicht dahinter.
+- **Nach der Landung kommt das Auge an:** etwa 0,5 s ohne neue Hauptbewegung, nur Licht, Stoff, Dampf, Papier. Danach die Handlung des Bildes. Nach einem Schlag (Buch fällt zu, Stempel) bleibt das Ergebnis einen Moment liegen, bevor es weitergeht.
+- Ruhiger heißt nicht stiller und nicht langsamer erzählt: Es bleibt immer etwas in Bewegung (höchstens 2 s ohne sichtbare Änderung), nur nicht alles auf einmal.
+
 ## Schrift
 Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Zahlen und Kernwörter mindestens 90 px, gern 200 bis 500, Beschriftung mindestens 26 px, 54 px Abstand zum Rand. **Unter y 885 keine Schrift und nichts Wichtiges** (Untertitel). Schrift ist Teil des Bildes (steht im Raum, wird beschienen, geschnitten, verdeckt), kommt Wort für Wort auf der Stimme. Kein Wort doppelt, das der Untertitel ohnehin zeigt, außer es ist der Kern.
 
@@ -46,7 +53,7 @@ Kleinere Helfer, die es schon gibt (Kopfkommentar lesen, bevor du etwas Ähnlich
 ## Prüfen (Pflicht, in dieser Reihenfolge)
 1. `node render.mjs --sheet /tmp/claude-0/b/<name>/a.jpg --from 1.01 --to 1.09 --every .5` und **den Bogen selbst ansehen**, dazu jeden Übergang alle 0,1 s (`--at`). Einzelne Bilder groß: `--snap 1.04+1.2 --out /tmp/claude-0/b/<name>`.
 2. Nach dem ersten Durchgang die zehn schwächsten Bilder ehrlich benennen und neu komponieren, dann die nächsten fünf.
-3. `node tools/check.mjs jumps VON BIS` (Dinge, die in einem einzigen Bild da, weg oder größer sind, der häufigste Fehler), `type` (Schrift im Untertitelband oder am Rand), `speed`.
+3. `/tmp/claude-0/par.sh jumps VON BIS 4 /tmp/claude-0/b/<name>/jumps.log` (`tools/check.mjs jumps` in vier Teilen nebeneinander, rund 3 s je Filmsekunde: Dinge, die in einem einzigen Bild da, weg oder größer sind, der häufigste Fehler), `node tools/check.mjs type VON BIS` (Schrift im Untertitelband oder am Rand), `speed`.
 4. `node --expose-gc tools/check.mjs memory VON BIS` darf nichts melden (Bilder, die allein mehr als 0,5 GB brauchen).
 5. Ein Stück als Video in halber Größe (`--scale .5 --vorschau`), `python3 tools/smooth.py`, `python3 tools/calm.py`.
 6. Die Prüfer des Kritikers selbst laufen lassen, jeder echte Fund ist später ein Muss-Punkt: `node --expose-gc ../../../bausatz/pruefen.mjs --film film.mjs --from VON --to BIS` (`KANTE`: der Übergang trifft bei u = 0 oder u = 1 nicht genau das alte oder neue Bild; `LEER`: ein fast einfarbiges Bild; in Stücken von höchstens 40 s, sonst reicht der Speicher nicht) und `python3 ../../../bausatz/pruefen.py <video>` (`SPRUNG`, `BLITZ`). `SCHRIFT` von dort gilt für uns nicht, dafür ist `check.mjs type` da.

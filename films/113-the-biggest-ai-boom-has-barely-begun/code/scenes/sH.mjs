@@ -34,7 +34,7 @@ export default () => {
   const count = (s) => ['count', 'ones', 'really', 'use', 'artificial'].map((w) => s.w(w)), hands = (s, t) => { const n = count(s), a = s.r('H.03'); return { rise: (i) => xo(lin(a - .02 + .05 * i, a + .62 + .05 * i, t)), num: (i) => bk(lin(n[i] - .16, n[i] + .16, t), 1.1), on: (i) => at(t, n[i] - .02, .28, s2), look: (i) => .8 * Math.sin(Math.PI * lin(n[i] - .22, n[i] + .2, t)) }; };
   add('H.02', {
     draw(ctx, t, s) { const five = s.w('five'); S.mole(ctx, t, moleCam(s, t), { up: glide(t, [[s.a - .4, 56], [s.b, 236]]), ph: t * .78, tint: (i) => at(t, five - .12 + i * .27, .5, s2), name: (i) => lin(five + .05 + i * .27, five + .45 + i * .27, t) }); },
-    out: { k: 'fn', lead: .34, dur: .62, fn: (ctx, u, dA, dB, t, s) => {         // every figure widens into a stripe of its own colour
+    out: { k: 'fn', lead: .38, dur: .74, fn: (ctx, u, dA, dB, t, s) => {         // every figure widens into a stripe of its own colour
       dA(ctx); const G = moleCam(s, t), box = (i) => { const e = q4(clamp(u * 1.35 - .07 * Math.abs(i - 2))), x = S.knownAt(G, i)[0], v = c3o(clamp(e * 1.5)); return [mix(x - 40, i * 384, e), mix(640, 0, v), mix(x + 40, i * 384 + 384, e), mix(640, H, v)]; }; S.panels(ctx, t, { box, ...hands(s, t) });
     } },
   });
@@ -85,18 +85,18 @@ export default () => {
       const so = at(t, still, .5); if (so > 0) type(ctx, 'Microsoft · June 2026 · generative AI, ages 15–64', 1064, 846 + 10 * (1 - so), { size: 27, font: 'inter', weight: 500, color: '#a9c2f4', a: so });
     },
     fast: (s) => [[s.a, s.w('world') + .1]],
-    out: { k: 'fn', lead: .30, dur: .75, fn: (ctx, u, dA, dB, t) => { const e = q4(u), y = -H * e; ctx.save(); ctx.translate(0, y); dA(ctx); ctx.restore(); ctx.save(); ctx.translate(0, y + H); ctx.beginPath(); ctx.rect(0, 0, W, H + 4); ctx.clip(); dB(ctx); ctx.restore(); S.murk(ctx, y + H, s2(u * 5) * (1 - s2(lin(.55, 1, u)))); S.bubbles(ctx, t * 3, 40, -40, { a: .8 * Math.sin(Math.PI * u), seed: 9 }); } },
+    out: { k: 'fn', lead: .40, dur: .86, fn: (ctx, u, dA, dB, t) => { const e = q4(u), y = -H * e; ctx.save(); ctx.translate(0, y); dA(ctx); ctx.restore(); ctx.save(); ctx.translate(0, y + H); ctx.beginPath(); ctx.rect(0, 0, W, H + 4); ctx.clip(); dB(ctx); ctx.restore(); S.murk(ctx, y + H, s2(u * 5) * (1 - s2(lin(.55, 1, u)))); S.bubbles(ctx, t * 3, 40, -40, { a: .8 * Math.sin(Math.PI * u), seed: 9 }); } },
   });
 
   // H.08 · we dive along the dark flank: billions, row under row
   const LET = [...'BILLIONS'];
   add('H.08', {
     draw(ctx, t, s) {
-      const b = s.w('billions'); S.flank(ctx, t, 40 + 190 * (t - s.a) + 60 * s2(lin(s.b - .6, s.b, t)), (c) => {
-        let x = 300; LET.forEach((l, i) => { const q = S.word(l, 400, '#e6eeff', { key: 'deep' }, sh(0, 20, 0, -230, '#6f96e8', .85)), u = Math.min(1, xo(lin(b - .18 + .035 * i, b + .5 + .035 * i, t)) / .999); S.put(c, q, x + (1 - u) * 1500 - 46 * (t - b), 600 - 74 * (t - b) + 16 * Math.sin(t * 1.5 - i * .55), { align: 'left', rot: .035 * Math.sin(t * 1.3 - i * .6) }); x += q.w + 8; });
+      const b = s.w('billions'); S.flank(ctx, t, 40 + 160 * (t - s.a) + 40 * s2(lin(s.b - .6, s.b, t)), (c) => {
+        let x = 300; LET.forEach((l, i) => { const q = S.word(l, 400, '#e6eeff', { key: 'deep' }, sh(0, 20, 0, -230, '#6f96e8', .85)), u = Math.min(1, xo(lin(b - .18 + .035 * i, b + .5 + .035 * i, t)) / .999); S.put(c, q, x + (1 - u) * 1500 - 38 * (t - b), 596 - 60 * (t - b) + 16 * Math.sin(t * 1.5 - i * .55), { align: 'left', rot: .035 * Math.sin(t * 1.3 - i * .6) }); x += q.w + 8; });
       }); S.bubbles(ctx, t, 26, -40, { a: .55, seed: 5 });
     },
-    out: { k: 'fn', lead: .44, dur: .95, fn: (ctx, u, dA, dB) => { const y = H * soft(u); ctx.save(); ctx.translate(0, y); dA(ctx); ctx.restore(); ctx.save(); ctx.translate(0, y - H); ctx.beginPath(); ctx.rect(0, -4, W, H + 5); ctx.clip(); dB(ctx); ctx.restore(); S.murk(ctx, y, s2(u * 3) * (1 - s2(lin(.62, .95, u)))); } },
+    out: { k: 'fn', lead: .44, dur: 1.08, fn: (ctx, u, dA, dB) => { const y = H * soft(u); ctx.save(); ctx.translate(0, y); dA(ctx); ctx.restore(); ctx.save(); ctx.translate(0, y - H); ctx.beginPath(); ctx.rect(0, -4, W, H + 5); ctx.clip(); dB(ctx); ctx.restore(); S.murk(ctx, y, s2(u * 3) * (1 - s2(lin(.62, .95, u)))); } },
   });
 
   // H.09 · up again, out of the water: the lit tip is a printing press, every front page says AI
@@ -130,7 +130,7 @@ export default () => {
       if (e > 0) { ctx.save(); ctx.globalAlpha *= s2(e * 1.5); ctx.fillStyle = '#070d33'; ctx.fillRect(-20, -20, W + 40, H + 40); ctx.restore(); ball(ctx); } fade(ctx, s2(lin(turn(s) - .5, turn(s) - .4, t)), (c) => youTurns(c, t, s));
     },
     fast: (s) => [[s.r('H.11') - .1, s.w('you') + .5]],
-    out: { k: 'fn', lead: .46, dur: .72, fn: (ctx, u, dA, dB, t, s) => {
+    out: { k: 'fn', lead: .50, dur: .86, fn: (ctx, u, dA, dB, t, s) => {
       const e = q4(u), arc = (x) => 3842 - Math.sqrt(9e6 - (x - 1190) ** 2), edge = (x) => mix(arc(x), 838, s2(u * 1.6)), row = (f) => Array.from({ length: 25 }, (_, i) => { const x = -40 + 2000 * i / 24; return [x, f(x)]; }), draw = (L) => { ctx.beginPath(); L.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p))); };
       dA(ctx); ctx.save(); draw([...row((x) => edge(x) - 960 * e), ...row((x) => Math.max(edge(x) + 420 * e, arc(x) + 260 * u)).reverse()]); ctx.closePath(); ctx.clip(); dB(ctx); ctx.restore();
       ctx.save(); ctx.globalAlpha *= lin(0, .1, u) * (1 - s2(lin(.7, 1, u))); ctx.strokeStyle = '#ffe39c'; ctx.lineWidth = 9 - 3 * e; draw(row(edge)); ctx.stroke(); ctx.restore(); youTurns(ctx, t, s);
@@ -142,7 +142,7 @@ export default () => {
   add('H.12', {
     draw(ctx, t, s) { const late = s.w('late'), alone = t < s.b - .44; S.quayside(ctx, t, { gone: lin(s.a - .5, s.b + 1.4, t), ramp: bk(lin(s.a + .1, late, t), .6) }); S.drop(ctx, 1190, 850, 546, shadow('#16265e', { t }), { len: .30, dx: -.3, a: .34 * (1 - lin(s.b - .6, s.b - .4, t)) }); if (alone) youTurns(ctx, t, s); },
     // the harbour was a painted backdrop: it is pulled up, behind it stands the podium; you stay where you are
-    out: { k: 'fn', lead: .44, dur: 1.02, fn: (ctx, u, dA, dB, t) => { const y = -(H + 90) * soft(u); dB(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, W + 120, H + 60 + y + 40); ctx.clip(); ctx.translate(0, y); dA(ctx); ctx.restore(); form(ctx, [[-60, H + y + 40], [W + 60, H + y + 40], [W + 60, H + y + 130], [-60, H + y + 130]], null, sh(0, H + y + 40, 0, H + y + 130, '#0c0828', .8)); form(ctx, [[-60, H + y + 10], [W + 60, H + y + 10], [W + 60, H + y + 46], [-60, H + y + 46]], '#8a5a34', sh(0, H + y + 8, 0, H + y + 40, '#ffd9a2', .9)); youBack(ctx, t, s2(u * 1.1)); } },
+    out: { k: 'fn', lead: .44, dur: 1.16, fn: (ctx, u, dA, dB, t) => { const y = -(H + 90) * soft(u); dB(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-60, -60, W + 120, H + 60 + y + 40); ctx.clip(); ctx.translate(0, y); dA(ctx); ctx.restore(); form(ctx, [[-60, H + y + 40], [W + 60, H + y + 40], [W + 60, H + y + 130], [-60, H + y + 130]], null, sh(0, H + y + 40, 0, H + y + 130, '#0c0828', .8)); form(ctx, [[-60, H + y + 10], [W + 60, H + y + 10], [W + 60, H + y + 46], [-60, H + y + 46]], '#8a5a34', sh(0, H + y + 8, 0, H + y + 40, '#ffd9a2', .9)); youBack(ctx, t, s2(u * 1.1)); } },
   });
 
   // H.13 + H.14 · the winners are already picked, the confetti is being swept up · they were cardboard: block 1 opens, a microphone stands ready to launch
@@ -297,32 +297,32 @@ export default () => {
     },
     fast: (s) => [[s.w('young') - .1, s.w('young') + .75]],
     // the town folds flat, the page comes up to us
-    out: { k: 'fn', lead: .34, dur: .6, fn: (ctx, u, dA, dB) => { const e = q4(u), [x, y, w] = S.CARD; if (u >= 1) return dB(ctx); dA(ctx); ctx.save(); ctx.globalAlpha *= s2(lin(.5, .95, u)); S.table(ctx); S.swingCover(ctx, OPEN); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u * 6); S.lastPage(ctx, x, mix(880, y, e), mix(1300 / w, 1, e), mix(.004, 1, e)); ctx.restore(); } },
+    out: { k: 'fn', lead: .52, dur: .8, fn: (ctx, u, dA, dB) => { const e = q4(u), [x, y, w] = S.CARD; if (u >= 1) return dB(ctx); dA(ctx); ctx.save(); ctx.globalAlpha *= s2(lin(.5, .95, u)); S.table(ctx); S.swingCover(ctx, OPEN); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u * 6); S.lastPage(ctx, x, mix(880, y, e), mix(1300 / w, 1, e), mix(.004, 1, e)); ctx.restore(); } },
   });
 
   // H.28 · "The end.", the book slams shut
-  const OPEN = Math.PI * .99, slamDust = (ctx, t, s) => { const hit = s.w('end') + .72, [x, y, w, h] = S.CARD; S.dust(ctx, x, y, w - 60, h - 60, lin(hit, hit + .8, t), { n: 26, r: 118, spread: 170 }); };
+  const SHUT = .12, ON_BACK = .85 * .95 - SHUT, OPEN = Math.PI * .99, slamDust = (ctx, t, s) => { const hit = s.w('end') + .72, [x, y, w, h] = S.CARD; S.dust(ctx, x, y, w - 60, h - 60, lin(hit, hit + .8, t), { n: 26, r: 118, spread: 170 }); };
   // the table jumps under the slam and comes a little closer (k)
   const jolt = (ctx, t, s, k) => { const d = t - s.w('end') - .72, j = d < 0 ? 0 : 5 * Math.exp(-7 * d); ctx.translate(960 + j * Math.sin(t * 83), 540 + j * Math.sin(t * 67)); ctx.scale(k, k); ctx.translate(-960, -540); };
   add('H.28', {
     draw(ctx, t, s) { const hit = s.w('end') + .72, phi = OPEN * (1 - lin(hit - .66, hit, t) ** 1.4); ctx.save(); jolt(ctx, t, s, 1 + .012 * lin(s.a + .26, hit, t)); S.table(ctx); if (t < hit) { S.lastPage(ctx, S.CARD[0], S.CARD[1]); S.swingCover(ctx, phi); } else S.face(ctx, 1); ctx.restore(); slamDust(ctx, t, s); },
     fast: (s) => [[s.w('end') + .3, s.w('end') + .8]],
     // the closed book turns its spine to us and lands on your back
-    out: { k: 'fn', lead: .28, dur: .82, fn: (ctx, u, dA, dB, t, s) => { const [bx, by, bk2, br] = S.loadAt(X29, walk29(t, s.r('H.29'))), q = u / .85, e = soft(Math.min(1, q)), k = mix(1, bk2, e), x = mix(960, bx, e), y = mix(S.CARD[1], by, e) - 60 * Math.sin(Math.PI * Math.min(1, q)), v = s2(lin(.12, .62, u)), R = br * s2(lin(.3, .85, u)); if (u < .55) { ctx.save(); jolt(ctx, t, s, 1.012); S.table(ctx); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u / .5); dB(ctx); ctx.restore(); } else dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.86, 1, u)); if (u < .55) jolt(ctx, t, s, mix(1.012, 1, s2(u / .5))); ctx.translate(x, y); ctx.rotate(R); ctx.translate(-x, -y); const fh = S.CARD[3] * k * Math.cos(v * Math.PI / 2), sp = 300 * k * Math.sin(v * Math.PI / 2); if (fh > 2) { ctx.save(); ctx.translate(x, y - sp / 2); ctx.scale(1, Math.max(.004, Math.cos(v * Math.PI / 2))); S.face(ctx, 1, { s: k, x: 0, y: 0 }); ctx.restore(); } if (sp > 2) S.slab(ctx, x, y + fh / 2, k, 0, sp / 300 / k); ctx.restore(); slamDust(ctx, t, s); } },
+    out: { k: 'fn', lead: SHUT, dur: .95, fn: (ctx, u, dA, dB, t, s) => { const [bx, by, bk2, br] = S.loadAt(X29, walk29(t, s.r('H.29'))), q = u / .85, e = soft(Math.min(1, q)), k = mix(1, bk2, e), x = mix(960, bx, e), y = mix(S.CARD[1], by, e) - 60 * Math.sin(Math.PI * Math.min(1, q)), v = s2(lin(.12, .62, u)), R = br * s2(lin(.3, .85, u)); if (u < .55) { ctx.save(); jolt(ctx, t, s, 1.012); S.table(ctx); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u / .5); dB(ctx); ctx.restore(); } else dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.86, 1, u)); if (u < .55) jolt(ctx, t, s, mix(1.012, 1, s2(u / .5))); ctx.translate(x, y); ctx.rotate(R); ctx.translate(-x, -y); const fh = S.CARD[3] * k * Math.cos(v * Math.PI / 2), sp = 300 * k * Math.sin(v * Math.PI / 2); if (fh > 2) { ctx.save(); ctx.translate(x, y - sp / 2); ctx.scale(1, Math.max(.004, Math.cos(v * Math.PI / 2))); S.face(ctx, 1, { s: k, x: 0, y: 0 }); ctx.restore(); } if (sp > 2) S.slab(ctx, x, y + fh / 2, k, 0, sp / 300 / k); ctx.restore(); slamDust(ctx, t, s); } },
   });
 
   // H.29 · the closed story on your back, uphill · H.30 · it slides off and crashes across the path like a barrier
   const walk29 = (t, a) => { const v = (t - a) * .92; return v + .045 * Math.sin(4 * Math.PI * v); }, X29 = 930, along = (a, b, e) => a.map((v, i) => mix(v, b[i], e)), LIES = [960, 798, .98, .022], OFF = .24, ring2 = (d) => (d > 0 ? 1.6 * (1 - Math.exp(-14 * d)) * Math.exp(-2.6 * d) + .5 * (1 - Math.exp(-4 * d)) : 0);
   add('H.29', {
-    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + .418 || t > off, load: s2(lin(s.a + .22, s.a + .54, t)) * (1 - s2(lin(off, off + .28, t))) }); },
+    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + ON_BACK || t > off, load: s2(lin(s.a + ON_BACK - .2, s.a + ON_BACK + .12, t)) * (1 - s2(lin(off, off + .28, t))) }); },
     out: { k: 'fn', lead: OFF, dur: OFF + .64, fn: (ctx, u, dA, dB, t, s) => { const from = S.loadAt(X29, walk29(s.b - OFF, s.a)), near = [950, 543, 4.05, -.06], M = .50; u < M ? dA(ctx) : dB(ctx); S.slab(ctx, ...(u < M ? along(from, near, s2(u / M)) : along(near, LIES, ((u - M) / (1 - M)) ** 1.7))); fade(ctx, 1 - s2(u / .14), (c) => S.carrying(c, t, X29, walk29(t, s.a), { slip: s2(lin(s.b - OFF, s.b - OFF + .3, t)), bare: 1, cast: 0 })); } },
   });
 
   // evening falls on the path (u 0 … 1): the sun shrinks to the spark of an idea, the closed story becomes the desk you sit down at
-  const evening = (t, s) => lin(s.b - .42, s.b + .33, t), sunset = (u) => { const e = q4(u); return [mix(960, S.IDEA_AT[0], e), mix(392, S.IDEA_AT[1], e) - 120 * Math.sin(Math.PI * e), 300 * Math.exp(-3.6 * s2(u * 1.1))]; }, lies = (u) => along(LIES, [960, S.DESK + 183, 1.22, 0], q4(u));
+  const DUSK = .42, NIGHT = .53, evening = (t, s) => lin(s.b - DUSK, s.b + NIGHT, t), sunset = (u) => { const e = q4(u); return [mix(960, S.IDEA_AT[0], e), mix(392, S.IDEA_AT[1], e) - 120 * Math.sin(Math.PI * e), 300 * Math.exp(-3.6 * s2(u * 1.1))]; }, lies = (u) => along(LIES, [960, S.DESK + 183, 1.22, 0], q4(u));
   add('H.30', {
     draw(ctx, t, s) { const hit = s.a + .64, on = t >= hit, dt = Math.max(0, t - hit), hop = 26 * Math.abs(Math.sin(dt * 13)) * Math.exp(-7 * dt), u = evening(t, s), [x, y, k, rot] = lies(u); S.barrier(ctx, t, { sun: sunset(u), you: u < .14, shadow: 1 - s2(u * 4), book: on ? [x, y - hop, k, rot + .02 * Math.sin(dt * 13) * Math.exp(-6 * dt)] : null, crash: lin(hit, hit + 1.15, t), shake: on ? 12 * Math.exp(-6 * dt) : 0, ph: on ? .25 : .25 - (hit - t) * .9, step: on ? (1.7 + .05 * Math.sin(t * 9)) * (1 - s2(lin(s.b - .7, s.b - .42, t))) : mix(1, 1.7, s2(lin(hit - .4, hit, t))), back: ring2(dt) * (1 - s2(lin(s.b - .75, s.b - .42, t))) }); },
-    out: { k: 'fn', lead: .42, dur: .75, fn: (ctx, u, dA, dB, t) => {
+    out: { k: 'fn', lead: DUSK, dur: DUSK + NIGHT, fn: (ctx, u, dA, dB, t) => {
       const e = q4(u), v = s2(u * 1.1), [x, y, r] = sunset(u), book = lies(u), f = along([960, 634, 486], S.SEAT, e); (u < .5 ? dA : dB)(ctx); ctx.fillStyle = rgba('#060a26', s2(1 - Math.abs(2 * u - 1))); ctx.fillRect(-20, -20, W + 40, H + 40);
       ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, y + r > 588 ? 608 : H + 40); ctx.clip(); ctx.save(); ctx.globalAlpha *= s2(u * 2.5) * (1 - v); S.sunDisc(ctx, x, y, r); ctx.restore(); const spark = v * (1 - s2(lin(.78, .92, u))); halo(ctx, x, y, 74, P.g1, .95 * spark, { grain: 0 }); form(ctx, circlePts(x, y, r), rgba('#fffbe6', spark)); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, book[1] - 140 * book[2] + mix(20, -12, s2(lin(.7, .85, u)))); ctx.clip(); fade(ctx, s2(u / .14) * (1 - s2(lin(.88, 1, u))), (c) => (u < .56 ? personT(c, ...f, { ...WHO.you, t, u: 1 - s2(u / .56), side: 1, sit: s2(lin(.28, .84, u)), l: mix(1, .3, v), r: 1 }) : S.doer(c, ...f, { sit: s2(lin(.28, .84, u)), t, l: .3, r: 1 }))); ctx.restore();
@@ -331,10 +331,10 @@ export default () => {
   });
 
   // H.31 · your desk between the piles: one line of light runs out of your head and draws a machine. It starts up, eats the pile and hands it back sorted
-  const cam31 = (t, s) => { const [z, x, y] = glide(t, [[s.a + .33, [1, 0, 0]], [s.b + .35, [1.07, 46, -10]]]); return { z, x, y }; }, FED = (s) => s.w('machine') + .1, turned = (t, s) => { const d = Math.max(0, t - s.w('machine')); return 2.6 * (d - .3 * (1 - Math.exp(-d / .3))); };
+  const cam31 = (t, s) => { const [z, x, y] = glide(t, [[s.a + NIGHT, [1, 0, 0]], [s.b + .35, [1.07, 46, -10]]]); return { z, x, y }; }, FED = (s) => s.w('machine') + .1, turned = (t, s) => { const d = Math.max(0, t - s.w('machine')); return 2.6 * (d - .3 * (1 - Math.exp(-d / .3))); };
   add('H.31', {
     draw(ctx, t, s) {
-      const a = s.a + .33, able = s.w('able'), feed = FED(s), g = s2(lin(a, a + .45, t)), up = at(t, able - .1, .5, s2) * (1 - s2(lin(s.b - .5, s.b - .1, t))), cam = cam31(t, s), away = lin(s.b - .55, s.b, t), draw = glide(t, [[s.w('thought') - .04, .0003], [s.w('something'), .30], [s.w('work'), .66], [s.w('machine') + .03, 1]]);
+      const a = s.a + NIGHT, able = s.w('able'), feed = FED(s), g = s2(lin(a, a + .45, t)), up = at(t, able - .1, .5, s2) * (1 - s2(lin(s.b - .5, s.b - .1, t))), cam = cam31(t, s), away = lin(s.b - .55, s.b, t), draw = glide(t, [[s.w('thought') - .04, .0003], [s.w('something'), .30], [s.w('work'), .66], [s.w('machine') + .03, 1]]);
       S.deskRoom(ctx, t, { cam, glow: (.2 + .8 * draw) * (1 - away), cut: 14 * lin(feed, s.b - 1.2, t), dim: .34 * (1 - s2(draw * 1.6)) + .5 * s2(lin(s.b - .55, s.b + .35, t)),
         you: (c) => fade(c, lin(a - .14, a - .09, t), (k) => S.doer(k, ...S.SEAT, { sit: 1, nod: -.7 * g + .9 * s2(away), lean: .5 * up, to: [[mix(mix(516, 640, g), 742, up), mix(mix(864, 796, g), 640, up)], [mix(538, 690, g), mix(864, 800, g)]], t, l: .3, r: 1 })) });
       layer(ctx, cam, 1, (c) => { if (away <= 0) S.notes(c, t, [...S.PHONE_AT, .92], { sq: .05, typed: 0, glow: 0 }); S.sorter(c, ...S.M31, { run: turned(t, s), full: (k) => lin(feed + .78 + .1 * k, s.b - .45 + .1 * k, t), fall: lin(s.b - .5, s.b - .05, t), line: { draw, flow: away, from: S.FROM_HEAD, to: S.TO_PHONE, tip: 1 - .5 * lin(feed, feed + .4, t) } }); S.feeding(c, t, feed, s.b - 1.2); });
@@ -354,12 +354,15 @@ export default () => {
   const cam33 = (t, s) => { const [z, x, y] = glide(t, [[s.a - .1, [1.12, 40, 30]], [s.b + .3, [1, 0, 0]]]); return { z, x, y }; };
   add('H.33', {
     draw(ctx, t, s) { const sure = s.w('surely'), done = s.w('done'), x = mix(760, 176, lin(s.a - .1, s.b + .3, t)); S.shopNight(ctx, t, { cam: cam33(t, s), you: [x, (1400 - x) / (STRIDE * 548)], cue: 62 * s2(lin(sure - .1, sure + .5, t)), stamp: bk(lin(done - .14, done + .14, t), 1.6) }); },
-    // the window blazes up, its light becomes the sheet of the old story
-    out: { k: 'fn', lead: .38, dur: .7, fn: (ctx, u, dA, dB, t, s) => {
-      const e = q4(u), cam = cam33(t, s), [x0, y0, x1, y1] = S.SHOW, A = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [(x - W / 2 - cam.x) * cam.z + W / 2, (y - H / 2 - cam.y) * cam.z + H / 2]), Q = S.SHEET34.map((q, i) => along(A[i], S.leanAt(look34(t, { ...s, a: s.b }), q), e)), f = s2(u < .42 ? u / .4 : lin(.97, .5, u)), X = (Q[0][0] + Q[1][0]) / 2, Y = Math.min(640, (Q[0][1] + Q[2][1]) / 2); if (u > .98) return dB(ctx);
-      const shape = () => { Q.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); }, turn = u < .7 ? s2(lin(.20, .56, u)) : 1, [im, b] = nextPage(); if (u < .7 && turn > 0) { b.reset(); dB(b); }         // turn: inside the shape the window becomes the printed page, never a blank sheet
-      (u < .7 ? dA : dB)(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H + 40); shape(); ctx.clip('evenodd'); ctx.fillStyle = rgba('#100e33', u < .7 ? s2(u * 1.5) : lin(.95, .7, u)); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, X, Y, 1200, P.g1, .55 * Math.sin(Math.PI * u), { grain: .3 }); ctx.restore();
-      ctx.save(); ctx.beginPath(); shape(); ctx.clip(); if (u < .7 && turn > 0) { ctx.globalAlpha *= turn; ctx.drawImage(im, 0, 0); ctx.globalAlpha /= turn; } ctx.fillStyle = rgba('#ffdc92', .62 * f); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, X, Y, 1000, '#fffdf0', .5 * f, { op: 'source-over', grain: .3 }); ctx.restore();
+    // the old story comes down over the window like a printed paper blind, lit from behind; the sheet leans towards us and is the page of H.34. The words stand still from the first moment
+    out: { k: 'fn', lead: .50, dur: .96, fn: (ctx, u, dA, dB, t, s) => {
+      if (u > .98) return dB(ctx);
+      const e = q4(lin(.22, 1, u)), cam = cam33(t, s), [x0, y0, x1, y1] = S.SHOW, A = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [(x - W / 2 - cam.x) * cam.z + W / 2, (y - H / 2 - cam.y) * cam.z + H / 2]), Q = S.SHEET34.map((q, i) => along(A[i], S.leanAt(look34(t, { ...s, a: s.b }), q), e));
+      const down = q4(lin(-.04, .56, u)), L = along(Q[0], Q[3], down), R = along(Q[1], Q[2], down), r = 24 * s2(lin(0, .16, u)) * (1 - s2(lin(.5, .64, u))), lit = s2(lin(1, .55, u)), poly = (c, pts) => { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.closePath(); }, [im, b] = nextPage(); b.reset(); dB(b);
+      (u < .7 ? dA : dB)(ctx); ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H + 40); Q.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.clip('evenodd'); ctx.fillStyle = rgba('#100e33', u < .7 ? s2(u * 1.5) : lin(.95, .7, u)); ctx.fillRect(-20, -20, W + 40, H + 40); halo(ctx, W / 2, 560, 1200, P.g1, .45 * Math.sin(Math.PI * u), { grain: .3 }); ctx.restore();
+      if (r > 0) { ctx.save(); poly(ctx, Q); ctx.clip(); form(ctx, [L, R, [R[0], R[1] + 90], [L[0], L[1] + 90]], null, sh(0, L[1], 0, L[1] + 90, '#4a2433', .55 * s2(lin(0, .16, u)), 1.3)); ctx.restore(); }          // the shadow the blind throws on what is still visible
+      ctx.save(); poly(ctx, [Q[0], Q[1], R, L]); ctx.clip(); ctx.fillStyle = '#e6d9bd'; ctx.fillRect(-20, -20, W + 40, H + 40); ctx.save(); poly(ctx, S.SHEET34.map((q) => S.leanAt(look34(t, { ...s, a: s.b }), q))); ctx.clip(); ctx.drawImage(im, 0, 0); ctx.restore(); halo(ctx, W / 2, 470, 900, '#ffe2a0', .5 * lit, { op: 'multiply', grain: .3 }); ctx.restore();
+      if (r > .5) form(ctx, [[L[0] - 10, L[1] - r], [R[0] + 10, R[1] - r], [R[0] + 10, R[1] + r], [L[0] - 10, L[1] + r]], '#e9cf9a', sh(0, L[1] - r, 0, L[1] + r, '#7a4a3c', .85, .9), sh(0, L[1] - r * .1, 0, L[1] - r, '#fff6dc', .9, .8));          // the roll it comes from
     } },
   });
 
