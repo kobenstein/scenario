@@ -36,7 +36,7 @@ and [`films/filme.json`](films/filme.json).
 | 1 | **Topic + title** | Checks demand (≥100k views for the niche in ~30 days), writes title options with reasoning | skill [`good-takeoff-thema-titel`](regeln/skills/good-takeoff-thema-titel/SKILL.md), [`regeln/treffer-check.md`](regeln/treffer-check.md) |
 | 2 | **Outline** | A chain of questions with a hook in the first 60 seconds and a payoff at the end | [`regeln/hook-bauplan.md`](regeln/hook-bauplan.md), [`regeln/REGELN.md`](regeln/REGELN.md) §3–4 |
 | 3 | **Research** | Fact sheet with primary sources, 3–6 real interview clips (≤10 % of runtime) | [`regeln/clip-schritt.md`](regeln/clip-schritt.md) |
-| 4 | **Script** | Writer and critic in separate passes, banned-phrase list, payoff check, listening version | skill [`scenario-script`](regeln/skills/scenario-script/SKILL.md), [`tools/regel_check.py`](tools/regel_check.py) |
+| 4 | **Script** | Writer and critic in separate passes, banned-phrase list, payoff check, listening version | skill [`good-takeoff-skript`](regeln/skills/good-takeoff-skript/SKILL.md), [`tools/regel_check.py`](tools/regel_check.py), [`tools/ueberschneidung.py`](tools/ueberschneidung.py) |
 | 5 | **Fact-check** | Every claim gets a traffic light (green/yellow/red) with a second, independent checker | `films/NN-*/skript/faktencheck*.md`, `ampelseite.md` |
 | 6 | **Animation** | Every scene is code (Canvas 2D, rendered frame by frame to ffmpeg). One picture per sentence, 60–70 % explainer graphics | skills [`scenario-motion`](regeln/skills/scenario-motion/SKILL.md), [`world-class-motion-design`](regeln/skills/world-class-motion-design/SKILL.md), [`motion-director-gates`](regeln/skills/motion-director-gates/SKILL.md), [`fluid-motion-design`](regeln/skills/fluid-motion-design/SKILL.md), [`stil/`](stil/) |
 | 7 | **Voice + sound** | ElevenLabs voice via fal, forced alignment for word timing, music and SFX cues, subtitles | `films/NN-*/code/audio/` (`build_vo.py`, `align_ps.py`, `mix.py`, `subs.py`) |
@@ -47,6 +47,9 @@ and [`films/filme.json`](films/filme.json).
 The four human stops: (1) topic and title, with research and a market check, (2) the core idea of the film,
 (3) a listening version of the script together with the three thumbnails, (4) the preview of the finished film.
 Between the stops Claude works on its own; after stop 3 it builds the whole film in one go.
+
+One gate is code, not a promise: [`tools/modell_sperre.py`](tools/modell_sperre.py) runs before every voice-over and every final render. It reads the real session log
+and stops the step unless script and animation code were written with the model and effort named in [`regeln/modell.json`](regeln/modell.json).
 
 The rules file [`regeln/REGELN.md`](regeln/REGELN.md) is the heart of the system. Every lesson from a published film
 (retention dips, click rates, feedback) is written into it with a date, so the next film starts smarter.
