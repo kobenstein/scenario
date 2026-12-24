@@ -36,49 +36,49 @@ H.35	E	Bei „The end.“ reißt das Papier von selbst auf, hinter dem Riss steh
 1.01	E	Dieselbe Märchenseite, Lampenlicht wandert auf die Worte „in San Francisco“, alles andere fällt ins Dunkel	B
 1.02	E	Die Buchstaben SAN FRANCISCO stehen als Häuser auf einem steilen Hügel, Fenster in den Buchstaben, eine Kabelbahn fährt über die Schräge	N*
 1.03	E	Schneekugel auf dunklem Tisch: innen die eine helle Stadt, draußen im Dunkel die Umrisse vieler anderer Städte. Hand schüttelt, Goldflitter bleibt innen	N
-1.04	M	Taghelles Sonnendeck eines Schiffs genau von oben: zehn Liegestühle in einer Reihe, Leute mit Büchern, Sonnenhüten, Zeitungen. Bei dreien leuchtet ein cyan Schirm, über die anderen sieben rollt sich ein goldenes Handtuch auf. „7 IN 10“, Quelle „Global North · Microsoft · June 2026“	N*
+1.04	M	Taghelles Sonnendeck genau von oben: die Kamera gleitet zuerst nah an den Liegen entlang (Bücher, Sonnenhüte, Zeitungen), steigt dann, bis alle zehn in einer Reihe stehen. Drei Schirme leuchten cyan, über die anderen sieben rollt sich ein goldenes Handtuch auf, das vorher zusammengerollt am Fußende lag. „7 IN 10“, Quelle „Global North · Microsoft · June 2026“	N*
 1.05	E	„Closer.“: drei ineinander liegende Papierausschnitte (Küste, Stadt, Straße), wir fallen durch die Löcher	N
 1.06	S	Deine Straße im Abendlicht, frontal wie eine Papierkulisse: Bäckerei, Gasse mit Lieferwagen, Apotheke mit Büro im ersten Stock, Baum, Laterne. Kamera gleitet daran entlang, Vordergrund (Fahrrad, Laternenpfahl) schiebt sich vorbei	N*
 1.07	S	Die Schaufenster der Bäckerei gehen warm an, Brote im Fenster	B
 1.08	S	Scheinwerfer des Installateur-Wagens gehen an, Lichtkegel fegt übers Pflaster, Rohre auf dem Dach	B
 1.09	S	Kamera am grünen Apothekenkreuz hinauf zum kleinen Bürofenster im ersten Stock, Schreibtischlampe, Aktenordner	B
-1.10	E	Das Fenster ist eine Briefmarke: ein ganzer Bogen gezahnter Marken, jede ein winziger Laden (Friseur, Imbiss, Werkstatt, Blumen). In jeder Vierergruppe bleibt eine hell, drei werden dunkel. „3 IN 4 DON'T“, Quelle „US Census Bureau · firms with 1–4 people · Oct 2026“	N*
+1.10	E	Das Bürofenster ist eine Briefmarke: ein Bogen aus 32 gezahnten Marken auf einem Schreibtisch, jede ein winziger Laden. In jeder Vierergruppe bleibt eine hell, drei werden dunkel (8 hell, 24 dunkel). „3 IN 4 DON’T“, Quelle „US Census Bureau · firms with 1–4 people · Oct 2026“	N*
 1.11	E	Märchenseite: Goldstrich durch „in San Francisco“, das Papier reißt an der Stelle ein	*
-1.12	E	Schnitt durch die Erde: unter deiner Straße liegt ein riesiger goldener Grundwassersee, Häuser oben klein, Wurzeln, Rohre, ein Eimer hängt noch trocken über dem Brunnen	N*
-1.13	E	Der See wird Seekarte auf Papier: Tiefenlinien, Kompassgitter, weiße Fläche mit der Aufschrift „UNSERVED“, eine Hand legt den Zirkel an und findet keinen Hafen	N
-1.14	S	Aus der Karte wird Wasser: weites offenes Meer bis zum Horizont, nur drei winzige Bootslichter, tiefer Horizont, sehr ruhig	N
-1.15	M	Teleobjektiv: Rahmen springt auf die drei Boote, zusammengedrängt wirken Masten, Segel und Lichter wie ein überfüllter Hafen	N
-1.16	M	Der enge Ausschnitt ist nur dein Handyschirm: Kamera zurück, du hältst das kleine Handy vor ein riesiges leeres Meer	N*
+1.12	E	Schnitt durch die Erde: unter deiner Straße liegt ein riesiger goldener Grundwassersee, Häuser oben klein, Wurzeln, Rohre. Die Kamera sinkt bis zum Eimer, der noch trocken über dem Wasser hängt	N*
+1.13	E	Der See wird Seekarte auf Papier und faltet sich Bahn für Bahn auf: Tiefenlinien, Kompassgitter, am Rand ein paar Häfen, quer über die leere Fläche „UNSERVED“. Am Ende beginnt das Papier zu wogen	N
+1.14	S	Aus der Karte wird Wasser: der Blick wandert den leeren Horizont entlang, lange nichts, bis drei winzige Boote ins Bild kommen und ihre Lichter angehen	N
+1.15	M	Teleobjektiv: Sucherrahmen mit Verschluss springt auf die drei Boote, zusammengedrängt wirken Masten, Segel und Lichter wie ein überfüllter Hafen	N
+1.16	M	Der enge Ausschnitt ist nur dein Handyschirm, in zwei Stufen: auf „phone“ werden Rand und Hand sichtbar, auf „water“ rückt das Handy klein zur Seite und die drei Boote liegen winzig auf einem riesigen Meer	N*
 1.17	E	Von den drei Booten schießen Signalflaggen herüber und werden zu Beiträgen, der Feed im Handy füllt sich rasend, jeder Beitrag zeigt dasselbe Boot	N
 1.18	M	Blick durchs Fernglas: zwei runde Ausschnitte, darin nur ein Boot, zitternd, der Rest des Bildes schwarz	N
 1.19	S	Fernglas herunter: das ganze Meer, bildfüllend, Licht bis zum Horizont, keine Schrift, du klein am Ufer	B*
-1.20	E	Unter dem Meer: eine Lotleine sinkt an Tiefenmarken vorbei und findet keinen Grund, oben klein der Bootsrumpf	N
-1.21	M	Eine alte Boje schaukelt mit dem Schild „NO NEED?“, Glocke schlägt	B
-1.22	S	Backtisch genau von oben: Mehl, Teig, Nudelholz, Hände der Bäckerin. Ein cyan leuchtendes Gerät liegt im Mehl, sie schiebt es mit dem Unterarm beiseite und zieht eine Spur	N
+1.20	E	Unter dem Meer: eine Lotleine sinkt an Tiefenmarken vorbei, die mit der Tiefe kleiner werden, und findet keinen Grund, oben klein der Bootsrumpf	N
+1.21	M	Der Bootsrumpf wird zur alten Boje, sie schaukelt mit dem Schild „NO NEED?“, die Glocke schlägt	B
+1.22	S	Backtisch genau von oben: Hände der Bäckerin auf dem Teig, daneben liegt etwas Flaches, ganz mit Mehl bedeckt. Auf „artificial“ wacht es auf, ein cyan Ring schüttelt das Mehl ab, die Hände halten inne. Auf „bakery“ rollt sie weiter, der Teig wird zum langen Strang, und auf „need“ schiebt sein Ende das Gerät einfach vom Mehl	N
 1.23	S	Nacht vor der Glastür: Schild dreht sich von OPEN auf CLOSED, Kamera geht durch das Glas in den dunklen Laden, hinten eine Lampe	N
 1.24	E	Aus ihrem Handy quellen Sprechblasen und stapeln sich zu einer dreistöckigen Geburtstagstorte aus Nachrichten, obenauf eine Kerze	N*
 1.25	E	Drei Fähnchen stecken sich auf ihre Worte in die Torte: „DATE?“ „NUTS?“ „PRICE?“	B
-1.26	S	Sie sitzt allein auf dem Mehlsack im Lampenlicht, Handy in der Hand, tippt, reibt sich den Nacken, die Uhr hinter ihr geht auf Mitternacht	N
-1.27	E	Ihre handgeschriebene Preisliste läuft durch eine cyan Teigwalze, hinten kommen fertige Antwortkarten heraus, eine nach der anderen, ordentlich gefächert	N*
-1.28	M	Extrem nah: ein mehliger Finger schwebt über SEND, darüber die fertige Antwort „YES, WITHOUT NUTS. SATURDAY 10 AM.“, der Knopf gibt nach	N
+1.26	S	Sie sitzt allein auf dem Mehlsack im Lampenlicht, Handy in der Hand, tippt Antwort um Antwort, legt die Hand über die Augen, die Uhr hinter ihr geht auf Mitternacht, draußen erlischt Fenster um Fenster	N
+1.27	E	Die Kamera geht zu ihrer Preistafel an der Wand: sie läuft durch eine cyan Teigwalze, dahinter fächern sich fertige Antworten wie Klingen auf, zuletzt die große	N*
+1.28	M	Ihr Handy liegt im Mehl, wir hängen dicht über dem Glas: ein bernsteinfarbener Marker liest „YES, WITHOUT NUTS. SATURDAY 10 AM.“ mit, SEND steht als echte Taste aus dem Glas, ein mehliger Finger drückt sie ein	N
 1.29	S	Kamera zurück: die Karte leuchtet hinter ihrem Rücken, sie knetet weiter und sieht sie nicht	B
 1.30	S	Der leere Stuhl auf der anderen Seite der Theke, Licht fällt darauf, niemand sitzt da	B
-1.31	E	Zurück zum Briefmarkenbogen, Kamera fliegt in eine der wenigen hellen Marken hinein	N
-1.32	E	Eine Kerze brennt herunter wie ein Balken: neben ihr die Preisskala, „$1 · 2023“ oben, „under 10¢ · 2026“ unten, Wachs läuft, die Flamme bleibt gleich hell	N*
-1.33	E	Gestrichelte Linie „EXPECTED“ sinkt schlaff nach unten wie ein durchhängendes Seil	N
-1.34	E	Teig in der Schüssel geht auf und hebt das Tuch, wächst auf doppelte Höhe über die gestrichelte Linie hinaus. „SPENDING ×2“, klein „late 2025 to June 2026“	N*
-1.35	E	Taschenmesser klappt Werkzeug um Werkzeug auf, jedes für eine andere Arbeit (Brief, Rechnung, Kalender, Karte, Liste), es wird ein Fächer	N
-1.36	E	Fünf Brote im Regal, nur eines ist beleuchtet	B
-1.37	E	Seekarte wieder: alle möglichen Gründe stehen als Bojen darauf (NO NEED, TOO EXPENSIVE, TOO HARD) und gehen eine nach der anderen unter, eine bleibt	N
-1.38	E	Ankunftstafel mit Klappbuchstaben: fünf Zeilen mit fünf kleinen Figuren, überall klappt „NOT YET ARRIVED“ hoch	N*
-1.39	M	Vor der Tafel stehen die fünf mit Koffern, von hinten, die Bäckerin schaut sich zu uns um	B
+1.31	E	Der Briefmarkenbogen liegt nachts in Perspektive da, ihre Marke ist dunkel, wenige leuchten. Kamera fliegt flach darüber und in das helle Fenster einer Nachbarin hinein	N
+1.32	E	Eine Kerze brennt herunter wie ein Balken, zehn Dimes daneben sind die Skala: „$1 · 2023“ oben, „under 10¢ · 2026“ unten. Die Seite THE JOB bleibt dieselbe, Münze um Münze rollt weg, die Flamme bleibt gleich hell	N*
+1.33	E	Morgenküche: am Teigglas sitzt ein Gummiband, daran ein Seil, das mit dem Schild „EXPECTED“ schlaff nach unten durchhängt, während der Teig daneben steigt	N
+1.34	E	Der Teig im geraden Glas steigt und hebt das Tuch, zwei gleich hohe Klammern messen nach, genau das Doppelte. Klebeband „LATE 2025“ unten, „by June 2026“ oben, vor dem Fenster wechseln die Jahreszeiten. „SPENDING ×2“	N*
+1.35	E	Auf demselben Tuch: ein Taschenmesser klappt Werkzeug um Werkzeug auf, jedes schiebt die anderen weiter, jedes für eine andere Arbeit, daran ein Preisschild, das kleiner wird. Es wird ein Fächer	N
+1.36	E	Fünf Brote im Regal, das Licht wandert und bleibt auf einem: „1 IN 5“	B
+1.37	E	Seekarte wieder: alle möglichen Gründe stehen als Bojen darauf (NO NEED, TOO EXPENSIVE, TOO HARD) und gehen eine nach der anderen unter, eine bleibt und trägt eine leere Ankunftstafel	N
+1.38	E	Ankunftstafel mit Klappbuchstaben: fünf Zeilen mit fünf kleinen Bildern, überall klappt „NOT YET ARRIVED“ hoch, auf „yet“ wird YET golden. Dann weitet sich das Bild: die Tafel hängt in einer Hafenhalle aus Glas vor dem leeren Abendmeer	N*
+1.39	M	In der Halle stehen die fünf mit Koffern von hinten vor der Tafel, lange Schatten; auf „the ones who haven’t“ schaut sich einer nach dem anderen zu uns um	B
 1.40	E	Die Klappen rattern um: „BOARDING“ auf vier von fünf Zeilen	*
-1.41	M	Zwei Schalterfenster nebeneinander, SHOW THEM und DO IT FOR THEM, über beide Theken gleitet eine goldene Münze	N
-1.42	M	Eine Mauer aus Papier mit einem ausgeschnittenen Umriss einer Person, dahinter Licht. Du trittst davor, dein Schatten passt genau hinein	N*
-1.43	M	Ein Experte steht auf einem absurd hohen Rednerpult und redet nach oben, du gehst unten einfach hindurch	N
-1.44	M	Schneefeld genau von oben: deine Fußspur, dahinter die Spur einer zweiten Person, genau einen Schritt Abstand	N*
-1.45	S	Offene Gangway am ruhigen Morgenwasser, kein Gedränge, die Kordel hängt lose, Sonne steigt	N
-1.46	M	Dieselbe Schneespur weiter, jeder Schritt trägt einen Monat (JUN bis MAY), dann hört sie mitten im weißen Feld auf. Leere, Wind verweht den letzten Abdruck	N*MR
+1.41	M	Zwei Schalterfenster nebeneinander, SHOW THEM und DO IT FOR THEM. Eine goldene Münze rollt über die Theke, vor ihr geht Rollladen um Rollladen auf, der Installateur schaut ihr nach. Im zweiten Fenster steht nur ein ausgeschnittener Mensch aus Licht	N
+1.42	M	Eine Wand aus gefaltetem Papier mit drei Ausschnitten, dahinter Licht: Marktstand OPEN, jemand mit Kisten, eine stehende Person. Du trittst davor, dein Schatten passt genau hinein	N*
+1.43	M	Der Fuß eines absurd hohen Rednerpults steht mitten in der Papierwand, oben redet ein Experte in die Wolken, du gehst unten einfach hindurch	N
+1.44	M	Schneefeld genau von oben: du und dahinter eine zweite Person als kleine Mäntel mit langen Figurenschatten, zwei Spuren, dazwischen eine Klammer „1 STEP“	N*
+1.45	S	Offene Gangway am ruhigen Morgenwasser, kein Gedränge: die Kordel löst sich, Lampe um Lampe führt hinein, die Tür geht auf, die Sonne steigt	N
+1.46	M	Drei Spuren nebeneinander im Schnee, jeder Schritt trägt einen Monat (JUN bis MAY). Auf „single day“ zieht ein ganzer Tag darüber, Wind verweht alle Abdrücke, leeres Feld in der Dämmerung	N*MR
 2.01	E	Schleifbank im Dunkeln: eine Reihe geschliffener cyan Steine, jeder größer und mit mehr Facetten als der vorige, der nächste fällt schwer in seine Fassung und wirft Licht durchs Bild	N*
 2.02	E	Kolben von der Seite: der neue Stein drückt einen Stempel hoch, eine kleine Figur darauf steigt weit über die anderen	N
 2.03	E	Der nächste Stempel schießt daneben hoch und zieht vorbei, die erste Figur ist plötzlich die unterste	B
