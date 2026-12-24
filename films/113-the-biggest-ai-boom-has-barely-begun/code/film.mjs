@@ -39,9 +39,10 @@ export async function build({ scenes = SCENES, missing = true } = {}) {
 
   const draw1 = (ctx, s, t) => { ctx.save(); try { s.draw(ctx, t, s.h); } catch (e) { warn(`${s.id} (${s.file}) at ${t.toFixed(2)} s: ${e.stack.split('\n').slice(0, 2).join(' ')}`); } ctx.restore(); };
   const live = (t) => { let i = shots.findIndex((s) => t >= s.a && t < s.b); if (i < 0) i = t < shots[0].a ? 0 : shots.length - 1; const A = [shots[i], shots[i - 1]].find((s) => s?.tr && t >= s.tr.t0 && t < s.tr.t1); return { s: shots[i], A }; };
-  const [M, mx] = canvas(), [S, sx] = canvas(), [F, fx] = canvas();                       // one moment · the mixed moments · the finished frame
+  // one moment · the mixed moments · the finished frame. reset() before every use: a canvas that is only painted over keeps a copy of every picture ever read from it (8 MB per frame)
+  const [M, mx] = canvas(), [S, sx] = canvas(), [F, fx] = canvas();
   const paint = (t) => {
-    const { s, A } = live(t); mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalAlpha = 1; mx.globalCompositeOperation = 'source-over'; mx.fillStyle = '#070a22'; mx.fillRect(0, 0, W, H); mx.save();
+    const { s, A } = live(t); mx.reset(); mx.fillStyle = '#070a22'; mx.fillRect(0, 0, W, H); mx.save();
     if (A) A.tr.fn(mx, clamp((t - A.tr.t0) / A.tr.dur), (c) => draw1(c, A, t), (c) => draw1(c, A.next, t), t, A.h); else draw1(mx, s, t); mx.restore();
   };
   const put = (ctx, im, t, a) => { const b = breath(t); ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2 + b.x, H / 2 + b.y); ctx.rotate(b.r); ctx.scale(b.z, b.z); ctx.drawImage(im, -W / 2, -H / 2); ctx.restore(); };
@@ -51,9 +52,9 @@ export async function build({ scenes = SCENES, missing = true } = {}) {
     prepare: async (t) => { for (const s of shots) if (s.prepare && t > s.a - 1.5 && t < s.b + 1.5) await s.prepare(t); },
     // blur: mix several moments of the frame (shutter 0.55 of a frame) wherever something moves fast
     frame(t, { blur = false } = {}) {
-      const n = blur ? film.moments(t) : 1; fx.setTransform(1, 0, 0, 1, 0, 0); fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over';
+      const n = blur ? film.moments(t) : 1; fx.reset();
       if (n === 1) { paint(t); put(fx, M, t, 1); }
-      else { sx.globalCompositeOperation = 'source-over'; for (let i = 0; i < n; i++) { const q = Math.max(0, t + ((i + .5) / n - .5) * .55 / 30); paint(q); put(sx, M, q, 1 / (i + 1)); } fx.drawImage(S, 0, 0); }
+      else { sx.reset(); for (let i = 0; i < n; i++) { const q = Math.max(0, t + ((i + .5) / n - .5) * .55 / 30); paint(q); put(sx, M, q, 1 / (i + 1)); } fx.drawImage(S, 0, 0); }
       finish(fx, t, live(t).s.print || {}); return F;
     },
   };

@@ -43,9 +43,9 @@ if (has('snap')) {
 async function part(out, f0, f1) {
   const w = Math.round(W * scale / 2) * 2, h = Math.round(H * scale / 2) * 2, [c, x] = canvas(w, h);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${w}x${h}`, '-r', `${FPS}`, '-i', '-', '-c:v', 'libx264', '-preset', scale < 1 ? 'veryfast' : 'medium', '-crf', scale < 1 ? '23' : '15', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', out], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const done = new Promise((r, j) => ff.on('close', (code) => (code ? j(new Error('ffmpeg ' + code)) : r()))), t0 = Date.now(); x.imageSmoothingQuality = 'high';
+  const done = new Promise((r, j) => ff.on('close', (code) => (code ? j(new Error('ffmpeg ' + code)) : r()))), t0 = Date.now();
   for (let f = f0; f < f1; f++) {
-    x.drawImage(await still(f / FPS), 0, 0, w, h); const px = Buffer.from(x.getImageData(0, 0, w, h).data.buffer);
+    const im = await still(f / FPS); x.reset(); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, h); const px = Buffer.from(x.getImageData(0, 0, w, h).data.buffer);
     if (!ff.stdin.write(px)) await new Promise((r) => ff.stdin.once('drain', r));
     if (f % 20 === 0) gc();
     if ((f - f0) % 150 === 149) console.log(`${path.basename(out)} ${f - f0 + 1}/${f1 - f0} · ${((Date.now() - t0) / (f - f0 + 1)).toFixed(0)} ms per frame`);

@@ -13,6 +13,7 @@ Machart: Film 123 („Insider“), Jakobs bester Stil (24.12.2026). Motive: alle
 | eine Arbeitswoche | **Wochenbrot** (`loaf`) | Brot aus fünf Scheiben MON bis FRI |
 | Geld für Software und Dienste | **Backblech** (`rolls`) | ein Brötchen links, sechs rechts |
 | die falsche Geschichte | **Märchenseite** (`storyPage`) | Buchseite mit dem Satz unten, Wörter werden golden durchgestrichen |
+| der Vorsprung | **Eis am Stiel** (`lolly`) | „HEAD START“, warmes Eis am Holzstiel, schmilzt: 2.119 von Hand zu Hand, 3.29 groß in der Sonne, S.27 nur noch Stiel und Pfütze |
 | zwei Tempi | **Uhr** (`twoClock`) | ein rasender cyan Zeiger, ein kaum bewegter bernsteinfarbener |
 | vier von fünf | **Planet als Eisberg** | ein Fünftel hell über Wasser, vier Fünftel dunkel darunter |
 | was an einem Tag weg ist | **cyan Welle** | steigt hoch, hält, bricht erst in S.32 |
@@ -24,7 +25,7 @@ Gestrichen wird: 1.11 „in San Francisco“ · 2.70 „one moment“ · 3.35 �
 
 ## Menschen (Silhouetten mit Haltung und Volumen, kein Gesicht; Aussehen in `lib/props.mjs`, `WHO`)
 **Du** = gelbe Regenjacke, dunkle Haare, immer und nur du (auch drinnen, auch als Buchhalterin oder Buchhalter). Niemand sonst trägt Gelb. Die fünf Bekannten: Bäckerin (cremefarbene Schürze, petrol Kittel, Dutt), Installateur (blaue Latzhose, cremefarbenes Hemd, Kappe), Großmutter (fliederfarbener Mantel, weißer Dutt), Dachdecker (orangebraune Latzhose, moosgrünes Hemd, blaue Mütze), Studentin (grüner Hoodie, cremefarbene Kopfhörer).
-Die jungen Programmierer: violette Kapuzenpullis. Fremde: Indigo, Schiefer, Pflaume. „You“ im Text heißt: du bist im Bild. Pronomen für dich im Code und in Notizen: neutral.
+Die jungen Programmierer und die Leute aus den Labs: violette Kapuzenpullis. Fremde: Indigo, Schiefer, Pflaume. „You“ im Text heißt: du bist im Bild. Pronomen für dich im Code und in Notizen: neutral.
 
 ## Farben und Licht (pro Bild genau EINE Lichtquelle, Schatten sind Korn)
 Cyan gehört nur der Maschine. Gold und Bernstein: Menschen, Wärme, Geld, Gelegenheit. Creme: Papier, Schrift. Kein Rot, keine Logos, keine Porträts.
@@ -49,11 +50,13 @@ Der Film darf hell sein: mindestens jedes vierte Bild spielt am Tag oder auf hel
 | 2.128 → 3.01 | Reißnagel im Kommentarzettel | Fahnenstange FIRST in der Sandbank | der Nagel wird zur Fahnenstange (Mitte x 960, Fuß y 700) |
 | 3.43 → 3.44 | ein Pfeiler steht noch | Dachdecker auf dem First | harter Schnitt (Werbepause) |
 | 3.92 → S.01 | warme Linien laufen auf dich zu, Hand in Hand | Fassade der Apotheke in der Dämmerung | die Linien werden Efeuranken an der Fassade |
-| S.04 → S.05 | vier goldene Stühle um den Tisch | Tischtelefon | harter Schnitt (Werbepause), gehört ganz zu sS |
+| S.04 → S.05 | vier goldene Kalenderblätter wie Karten auf dem Tisch, von oben | Tischtelefon | harter Schnitt (Werbepause), gehört ganz zu sS |
 Harte Schnitte gibt es nur an den fünf Werbepausen. Alle anderen Übergänge sind gestaltete Verwandlungen.
 
-## Schon in Film 123 benutzt, hier verboten
-Goldene Tür, Ringscheibe, Punkte-Weltkarte, isometrisches Haus, zwei Sprechfenster, Krug mit Schloss, Parkbank mit Laterne und Zitat, Zirkel auf Lineal, Rennbahn mit Scheiben, Waage mit Affe, Schuh mit Leine, Handschrift-Papierbahn, Hintertür-Bauplan, geprägte Buchstaben, Neongasse, Bettkante, Vorhang-Handy, Sofapaar, Datumsbanner, 3D-Wort AGENT, Prüfungssaal, Wäscheleine, KEEP-OUT-Tür, Briefkastenstraße, Klassentorte, Tresorrad, Gittertor, Pinnwand, Skyline mit Lücke, Sonnenuhr-Zebrastreifen, Mathearbeit, Schlosswand, Lupe, Zeiger mit „=“, Brille auf Test, Münzwand, Zug, Hangar, Bordkarte, Kabine, Schreibtische von oben.
+## Eigene Motive
+Maßgeblich ist `/home/user/scenario/films/MOTIVE.md`: Was dort bei einem anderen Film steht, ist vergeben. Der Bildplan ist am 24.12. komplett dagegen geprüft. Wer ein Bild ändert, prüft es selbst dagegen.
+**Aus Film 123, hier verboten:** Goldene Tür, Ringscheibe, Punkte-Weltkarte, isometrisches Haus, zwei Sprechfenster, Krug mit Schloss, Parkbank mit Laterne und Zitat, Zirkel auf Lineal, Rennbahn mit Scheiben, Waage mit Affe, Riesenschuh mit Leine, Handschrift-Papierbahn, Hintertür-Bauplan, geprägte Buchstaben, Neongasse, Bettkante, Vorhang-Handy, Sofapaar, Datumsbanner, 3D-Wort AGENT, Prüfungssaal, Wäscheleine, KEEP-OUT-Tür, Briefkastenstraße, Klassentorte, Tresorrad, Gittertor, Pinnwand, Skyline mit Lücke, Sonnenuhr-Zebrastreifen, Mathearbeit, Schlosswand, Lupe, Zeiger mit „=“, Brille auf Test, Münzwand, Zug, Hangar, Bordkarte, Kabine, Schreibtische von oben, Sanduhr, Planschrank, Laterne als SUBSCRIBE-Knopf, Bild in Papierebenen.
+**Abgenutzt, höchstens einmal im Film und nur, wenn der Satz es nennt.** Vergeben sind: der eine leere Stuhl (1.30, besetzt in S.20), die eine Nachtstadt mit Fenstern (2.47), das eine Haus im Schnitt (2.04). Kein weiterer leerer Stuhl, keine Lupe, kein Preisschild, kein Schlüssel, keine Laterne in der Hand, kein Stempel, keine Sanduhr, kein Münzstapel, kein weiteres Haus im Schnitt. Kalenderblatt und Uhr nur in der Form aus dem Lexikon.
 
 ## Genauigkeit
 Bilder behaupten nie mehr als der Text und `../skript/faktencheck.md`. Quellen stehen klein im Bild, wo die Shotliste sie nennt (Inter 500, 26 bis 28 px, y über 885). Der Name der Podcast-Firma (Huxe) erscheint nirgends. Firmennamen nur als Schrift, keine Logos. Zukunftsszenen (2.33 bis 2.50, 2.110 bis 2.115, S.02 bis S.34) tragen einmal klein „SCENARIO“ an ihrem Anfang.

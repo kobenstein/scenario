@@ -6,6 +6,7 @@
 //   leaf(ctx, x, y, w, { day, next, tear, t })                  tear-off calendar. day falls off with tear 0…1 and shows next
 //   loaf(ctx, x, y, w, { slices: (i) => ({ dx, dy, rot, tint, a }), t })   the working week, MON to FRI. origin = middle of the bottom edge
 //   rolls(ctx, x, y, w, { pop: (i) => 0…1, t })                 one roll for software (i 0), six for services (i 1–6), on a tray seen from above; rollAt(i, …) = where each one lies, roll() = a single one
+//   lolly(ctx, x, y, h, { melt: 0 whole … 1 bare stick, marks: ['JAN', …] on the stick, drops, floor, side, rot, t })      the head start: an ice lolly in the sun. origin = lower end of the stick · puddle(ctx, x, y, w, { flat, dry, t })
 //   twoClock(ctx, x, y, r, { fast, slow })                      one clock, two speeds (angles in turns)
 //   storyPage(ctx, x, y, w, { struck: ['in San Francisco'] or { phrase: 0…1 } }) · storyBox(ctx, x, y, w, phrase) → boxes · strike(ctx, boxes, u)      the wrong story, always the same wording and layout
 //   spot(ctx, x, y, r, { a, flat })                             everything falls into the dark except one pool of lamp light
@@ -139,6 +140,29 @@ export const rollAt = (i, x, y, w) => (i === 0 ? [x - w * .33, y] : [x + w * (-.
 export function rolls(ctx, x, y, w, { pop = () => 1, t = 0 } = {}) {
   const h = w * .52; scaled(ctx, x, y, 1, (c) => { form(c, (k) => k.roundRect(-w / 2 + 14, -h / 2 + 20, w, h, w * .04), '#080a20'); form(c, (k) => k.roundRect(-w / 2, -h / 2, w, h, w * .04), '#39406e', sh(-w / 2, -h / 2, w * .1, h * .2, '#9aa6dc', .8)); form(c, (k) => k.roundRect(-w / 2 + w * .022, -h / 2 + w * .022, w * .956, h - w * .044, w * .028), '#1d2350', sh(-w / 2, -h / 2, w * .1, h * .3, '#0c1034', .9), sh(w / 2, h / 2, w * .05, -h * .1, '#4a5494', .7)); });
   for (let i = 0; i < 7; i++) { const u = clamp(pop(i)); if (u <= 0) continue; const [X, Y] = rollAt(i, x, y, w); roll(ctx, X, Y, w * .068 * (1 + .5 * (1 - u)), { a: Math.min(1, u * 3), seed: i }); }
+}
+
+// ═════ LOLLY = the head start ═════
+// 1000 units tall when whole. The ice goes from the top down, so the stick (and the marks on it, top first) comes free; the words shrink with the ice.
+const ICE = ['#f3a23c', '#ffeaa6', '#b0501a'], WOOD = ['#dcb478', '#fff0c8', '#8f6038'];
+export function lolly(ctx, x, y, h, { melt = 0, t = 0, rot = 0, marks = [], drops = 1, floor = .5, side = 1 } = {}) {
+  const m = clamp(melt), left = 1 - s2(lin(.88, 1, m)), top = mix(-1000, -372, m), low = -330, w = mix(232, 96, m ** 1.5) * left, tall = low - top, wob = (i, k) => k * Math.sin(i * 2.4 + 1.3 * m * 6 + .5 * t);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); scaled(ctx, 0, 0, h / 1000, (c) => {
+    form(c, (k) => k.roundRect(-58, -884, 116, 884, 56), WOOD[0], sh(-70 * side, 0, 20 * side, 0, WOOD[2], .85), sh(66 * side, 0, 6 * side, 0, WOOD[1], .85), melt > 0 && sh(0, top - 30, 0, top + 200, '#c06a2a', .7));
+    marks.forEach((q, i) => type(c, q, 0, -790 + i * 112, { size: 42, font: 'inter', weight: 600, color: '#4a2a18', align: 'center' }));
+    if (left <= .02) return; const drip = [-.66, -.2, .3, .74].map((q, i) => [q * w, low + (26 + 58 * Math.min(1, .25 + m * 2) * (.5 + .5 * Math.sin(t * (.9 + .13 * i) + i * 2))) * left]);
+    if (drops) drip.forEach(([X, Y], i) => { const T = 1.25 + .22 * i, v = ((t + i * .41) % T) - .25, Z = Y + 1500 * v * v; if (v > 0 && Z < floor * 1000) form(c, (k) => blob(k, [[X, Z - 24], [X + 13, Z + 4], [X, Z + 17], [X - 13, Z + 4]]), ICE[0], orb(X + 4 * side, Z, 12, ICE[1], .9)); });
+    const body = (k) => blob(k, [[-w, low - .24 * tall], [-w + wob(1, 12 * m), low - .62 * tall], [-w * mix(.86, .7, m), top + .1 * tall], [-w * .4, top + wob(2, 14 * m)], [w * .1, top + .02 * tall + wob(3, 18 * m)], [w * .6, top + .03 * tall + wob(4, 14 * m)], [w * mix(.95, .8, m), top + .16 * tall], [w + wob(5, 12 * m), low - .56 * tall], [w, low - .2 * tall], [w * .93, low - 8],
+      ...[...drip].reverse().flatMap(([X, Y]) => [[X + 24 * left, low - 2], [X, Y], [X - 24 * left, low - 2]]), [-w * .95, low - 10]]);
+    form(c, body, ICE[0], sh(-w * 1.1 * side, 0, w * .2 * side, 0, ICE[2], .95), sh(0, low + 90, 0, low - .4 * tall, ICE[2], .6), orb(w * .45 * side, top + .3 * tall, w * 1.15, ICE[1], .9), sh(w * 1.08 * side, 0, w * .62 * side, 0, '#fffbe0', .8));
+    c.save(); c.beginPath(); body(c); c.clip(); for (const g of [-.36, .36]) form(c, (k) => k.roundRect(g * w - .055 * w, top + .13 * tall, .11 * w, tall * .8, .05 * w), '#d07a26', sh(g * w + .06 * w * side, 0, g * w - .06 * w * side, 0, ICE[1], .8));
+    c.translate(0, low); c.scale(w / 232, tall / 670); for (const [q, Y] of [['HEAD', -366], ['START', -236]]) { type(c, q, 2, Y + 4, { size: 122, font: 'inter', weight: 600, color: '#ffe7a4', align: 'center', sp: -1 }); type(c, q, 0, Y, { size: 122, font: 'inter', weight: 600, color: '#6e2c10', align: 'center', sp: -1 }); } c.restore();
+  }); ctx.restore();
+}
+// the melted ice: a flat amber pool seen from the side of the ground; dry 0…1 shrinks it
+export function puddle(ctx, x, y, w, { flat = .26, dry = 0, t = 0, sky = '#fff3c8' } = {}) {
+  const k = 1 - .82 * clamp(dry); if (k <= .02 || w <= 0) return; const r = [.98, 1, .93, .99, 1.05, .95, .9, 1.01, 1.04, .97, 1.03, .92, 1.06, 1, .92, 1.01];
+  scaled(ctx, x, y, w / 1000, (c) => { const pool = (q) => (p) => blob(p, r.map((v, i) => { const a = i / 8 * Math.PI, R = 500 * k * q * (v + .012 * Math.sin(t * 1.4 + i)); return [R * Math.cos(a), R * flat * Math.sin(a)]; })); form(c, pool(1.02), '#7a3412'); c.translate(0, -6); form(c, pool(1), ICE[0], sh(0, 500 * flat * k, 0, -120 * k, ICE[2], .9), sh(-500 * k, 0, 100, 0, ICE[2], .5), orb(120 * k, -60 * flat, 360 * k, sky, .95)); });
 }
 
 // ═════ CLOCK = two speeds ═════

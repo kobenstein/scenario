@@ -9,7 +9,18 @@ export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const lin = (a, b, v) => (a === b ? (v >= b ? 1 : 0) : clamp((v - a) / (b - a)));          // 0..1 between two times or values
 export const mix = (a, b, u) => a + (b - a) * u;
 export const rgba = (hex, a = 1) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
-export const canvas = (w = W, h = H) => { const c = createCanvas(Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); return [c, c.getContext('2d')]; };
+// A canvas that is painted again for every frame keeps a copy of each picture ever read from it (8 MB for a full frame) until reset().
+// So clearRect over the whole canvas resets it and puts the drawing state back; the number of open save()s stays the same.
+const STATE = ['globalAlpha', 'globalCompositeOperation', 'filter', 'fillStyle', 'strokeStyle', 'lineWidth', 'lineCap', 'lineJoin', 'imageSmoothingEnabled', 'imageSmoothingQuality'];
+export const canvas = (w = W, h = H) => {
+  const c = createCanvas(Math.max(1, Math.round(w)), Math.max(1, Math.round(h))), x = c.getContext('2d'), save = x.save.bind(x), restore = x.restore.bind(x), clear = x.clearRect.bind(x); let open = 0;
+  x.save = () => { open++; save(); }; x.restore = () => { if (open) open--; restore(); };
+  x.clearRect = (a, b, p, q) => {
+    const m = x.getTransform(); if (m.b || m.c || m.a * a + m.e > 0 || m.d * b + m.f > 0 || m.a * (a + p) + m.e < c.width || m.d * (b + q) + m.f < c.height) return clear(a, b, p, q);
+    const was = STATE.map((k) => x[k]); x.reset(); for (let i = 0; i < open; i++) save(); STATE.forEach((k, i) => { x[k] = was[i]; }); x.setTransform(m);
+  };
+  return [c, x];
+};
 export const prng = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
 
 // ---------- fonts ----------

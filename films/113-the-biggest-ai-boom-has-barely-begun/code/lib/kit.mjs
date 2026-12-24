@@ -227,7 +227,12 @@ function headF(ctx, look, hair, turn, nod, { l, r, hood = 0, back = 0 }) {
 }
 // ── shared parts ──
 const legShape = (c, look, pts, rad, { l, r, dk = [0, -330, 0, -170] }) => { const o = limb(pts, rad), f = look.flat, x = pts[2][0]; form(c, o, look.legs[0], !f && l && sh(x - 48, 0, x - 26, 0, look.legs[1], l * .7), !f && r && sh(x + 48, 0, x + 26, 0, look.legs[1], r * .7), !f && sh(...dk, look.legs[2], .9)); };
-const handShape = (c, look, X, Y, a = 0, s = 1, k = 1) => { c.save(); c.translate(X, Y); c.rotate(a); c.scale(k, k); form(c, (q) => blob(q, [[-20, -13], [6, -20], [24, -8], [22, 12], [2, 19], [-20, 12]]), look.skin[0], !look.flat && sh(-20 * s, 0, 20 * s, 0, look.skin[1], .8), !look.flat && sh(0, 20, 0, -14, look.skin[2], .5)); c.restore(); };
+// a small loose fist, +x = where the arm points. The thumb lies on the inner side of a hanging hand and on top of a hand that reaches out
+const handShape = (c, look, X, Y, a = 0, s = 1, k = 1) => {
+  const K = look.skin, f = look.flat, v = clamp(s * Math.abs(Math.sin(a)) - 1.7 * Math.cos(a), -1, 1); c.save(); c.translate(X, Y); c.rotate(a); c.scale(k, k);
+  form(c, (q) => blob(q, [[-21, -14], [0, -20], [20, -17], [29, -6], [27, 8], [16, 18], [-4, 20], [-21, 13]]), K[0], !f && sh(-20 * s, 0, 20 * s, 0, K[1], .7), !f && sh(30, 0, 8, 0, K[2], .55), !f && sh(0, -22 * v, 0, 10 * v, K[2], .35));
+  form(c, (q) => blob(q, [[-14, 6 * v], [-4, 19 * v], [11, 24 * v], [19, 19 * v], [14, 10 * v], [2, 5 * v]]), K[0], !f && sh(0, 26 * v, 0, 8 * v, K[1], .8), !f && sh(20, 0, 4, 0, K[2], .3)); c.restore();
+};
 // hand lantern (amber): the light a person carries. origin = handle
 export function lantern(ctx, x, y, s, t, { glow = 1 } = {}) { scaled(ctx, x, y, s, (c) => { c.strokeStyle = '#2a1c18'; c.lineWidth = 7; c.beginPath(); c.arc(0, 26, 24, Math.PI, 0); c.stroke(); if (glow) halo(c, 0, 74, 420 * glow, P.amber, .75 + .05 * Math.sin(t * 5.1) + .04 * Math.sin(t * 8.3)); form(c, (q) => q.roundRect(-30, 30, 60, 84, 10), P.g1, sh(0, 120, 0, 40, P.amber, .8)); form(c, (q) => { q.roundRect(-36, 20, 72, 14, 4); q.roundRect(-38, 110, 76, 16, 4); q.rect(-32, 30, 6, 84); q.rect(26, 30, 6, 84); }, '#2a1c18'); halo(c, 0, 74, 60, P.g0, .9, { grain: 0 }); }); }
 // personF: seen from the front (walks towards us, stands, sits) or from behind (back: 1). ph = walk cycle (1 = two steps), amp = how much of the walk (0 stands), sit 0..1,

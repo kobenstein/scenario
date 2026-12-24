@@ -1,8 +1,10 @@
 # Film 113 · Brief für jeden Bau-Agenten
 
-**Zuerst Skills laden** (Skill-Werkzeug, volle Texte lesen): `anthropic-skills:scenario-motion` (Kanalstil; §9.2 „alte Engine übernehmen“ gilt hier nicht), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`.
+**Zuerst lesen (volle Texte):** `/home/user/scenario/regeln/skills/scenario-motion/SKILL.md` (Kanalstil), `/home/user/scenario/regeln/skills/motion-director-gates/SKILL.md`, dazu mit dem Skill-Werkzeug `anthropic-skills:fluid-motion-design` und `anthropic-skills:world-class-motion-design`. Die installierte Fassung von scenario-motion ist veraltet, es gilt die im Repo.
+**Danach wirst du benotet:** `/home/user/scenario/bausatz/PRUEFPUNKTE.md`. Ein unabhängiger Kritiker gibt zuerst eine Note für eigene Motive (gegen `/home/user/scenario/films/MOTIVE.md`), dann eine für den Stil. Gesamt ist nie höher als eine der beiden, frei ist ein Abschnitt ab 8.
 **Dann lesen:** `docs/MOTION.md` ganz, deinen Teil von `docs/shots.md` (eine Zeile = ein Satz = ein Bild), `lib/kit.mjs` (Kopf und alle Signaturen), `lib/props.mjs` (die gemeinsamen Dinge, Bilder davon in `/tmp/claude-0/b/props/`), den Kopf von `film.mjs` und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`).
-**Dann ansehen, das ist der Maßstab:** Film 123, von Jakob am 24.12. zum besten Stil erklärt: Bögen `/tmp/claude-0/s/a1.jpg` bis `a4.jpg`, große Bilder `/tmp/claude-0/s/big/`, Bewegung `/tmp/claude-0/s/f123.mp4` (Ausschnitte mit ffmpeg als Bildstreifen holen). Wie solche Szenen gebaut sind: `/tmp/claude-0/k/films/123-ai-insiders-are-quitting/code/scenes/sH.mjs` (nur Machart lernen, keine Motive übernehmen).
+**Dann ansehen, das ist der Maßstab:** Film 123, von Jakob am 24.12. zum besten Stil erklärt: Bögen `/tmp/claude-0/s/a1.jpg` bis `a4.jpg`, große Bilder `/tmp/claude-0/s/big/`, Bewegung `/tmp/claude-0/s/f123.mp4` (Ausschnitte mit ffmpeg als Bildstreifen holen).
+**Und das ist unser eigener Film bisher (0:00 bis 6:30),** dein Abschnitt muss daneben bestehen und dazu passen: Bögen `/tmp/claude-0/r/h1.jpg`, `h2.jpg`, `s1a.jpg`, `s1b.jpg`, `s2aa.jpg`, `s2ab.jpg`. Wie solche Szenen gebaut sind: `scenes/s1.mjs` und `scenes/s2a.mjs` mit ihren Teilelagern (Machart lernen, Bilder nicht wiederholen).
 
 ## Maßstab
 Ein echter Motion-Design-Film in flacher Editorial-Illustration, keine Diashow und keine bewegte Illustration. Jeder Satz hat ein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**. Ein Fremder ohne Ton versteht das Standbild. Jedes Standbild könnte als Plakat hängen.
@@ -22,14 +24,15 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 
 ## Technik
 - Canvas 2D mit `@napi-rs/canvas`. Alles ist eine reine Funktion von t, kein `Math.random`, kein `Date`. `globalAlpha` nur multiplizieren. Nichts per `if` voll einschalten: wachsen, bauen, aus einer Form entstehen lassen.
+- Hilfsflächen, die jedes Bild neu bemalt werden, mit `canvas()` anlegen (in `memo`) und vor jedem Gebrauch ganz mit `clearRect` leeren, sonst wächst der Speicher.
 - Teure feste Flächen einmal malen (`plate`, `art`, `soft`, `pixels` in `memo`), Ziel unter 250 ms pro Bild in 1080p, auch in Übergängen.
 - Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut, importierst du aus dessen Teilelager (Tabelle unten).
 - Der Code wird eingecheckt: lesbar, knapp, englische Kommentare, kein toter Code. Für dich baut niemand nach.
-- Stein, Lichtspalt, Schuhschachtel, Kalenderblatt, Wochenbrot, Backblech, Uhr, Märchenseite, Handy, große Hände und die festen Menschen kommen immer aus `lib/props.mjs`, nie selbst gezeichnet. Fehlt dort eine Haltung oder ein Parameter, bau eine Ergänzung in deinem Teilelager und nenne sie in der Abgabe.
+- Stein, Lichtspalt, Schuhschachtel, Kalenderblatt, Wochenbrot, Backblech, Eis am Stiel, Uhr, Märchenseite, Handy, große Hände und die festen Menschen kommen immer aus `lib/props.mjs`, nie selbst gezeichnet. Fehlt dort eine Haltung oder ein Parameter, bau eine Ergänzung in deinem Teilelager und nenne sie in der Abgabe.
 - Kein Code, kein Bausatz und kein Motiv aus anderen Filmen (`films/*`), kein `git`, keine Uploads, keine weiteren Agenten, keine Änderung außerhalb von `code/` und `/tmp/claude-0/`.
 - Der Rechner hat 4 Kerne für alle: Bögen klein halten (`--w 480`, höchstens 40 Bilder je Aufruf), höchstens zwei Prozesse gleichzeitig, keine ganzen Filme rendern.
 
-**Geteilte Orte.** Wer einen Ort besitzt, baut ihn ZUERST fertig und legt ihn mit diesem Namen in sein Teilelager, Kopfkommentar mit Parametern dazu. Wer ihn nur benutzt, baut inzwischen seine übrigen Bilder und schaut dann nach. Fremde Teilelager nie ändern.
+**Geteilte Orte.** Sie sind fertig, importiere sie aus dem Teilelager (genaue Parameter im Kopfkommentar der Funktion). Fremde Teilelager nie ändern, eine fehlende Variante baust du in deinem eigenen.
 | Datei | Funktionen | benutzt von |
 |---|---|---|
 | `lib/sH_parts.mjs` | `harbour(ctx, t, { sun, day, cam, boat })` ganzes Hafenbild, `sun` 0 bis 1 = wie weit die Sonne aufgegangen ist, `day` 0 Nacht bis 1 goldener Morgen · `rowboat(ctx, x, y, s, { t, row, view })` du im Boot · `planet(ctx, x, y, r, { t, light })` `light` .2 = nur das eine Fünftel, 1 = ganz hell · `beach(ctx, t, { towers: (i) => 0…1, wave, wash })` die zwölf Sandtürme und die cyan Welle · `note(ctx, x, y, w, { age, gold })` die Notiz „IDEA: …“ | s1, s2c, sS |
