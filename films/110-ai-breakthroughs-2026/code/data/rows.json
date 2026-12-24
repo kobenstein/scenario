@@ -77,8 +77,8 @@
 "dur": 1.8,
 "text": "A whole book, for one.",
 "type": "M",
-"picture": "Die vorderste leuchtende Mappe gibt frei, was in ihr steckt: ein verkohlter Klumpen, schwarz und krumm wie ein Holzscheit aus dem Kamin, bildbreit im Streiflicht. Am Faden hängt ein Zettel: A BOOK. ⇐ die Mappe kippt zur Kamera auf, der Klumpen rollt heraus",
-"mark": "N"
+"picture": "Ohne Schnitt weiter: Die Kamera ist über euren Köpfen bei der vordersten leuchtenden Mappe angekommen. Sie kippt auf, und heraus rollt ein verkohlter Klumpen, schwarz und krumm wie ein Holzscheit aus dem Kamin, bildbreit im Streiflicht. Am Faden hängt ein Zettel: A BOOK.",
+"mark": "B"
 },
 {
 "id": "H.10",
@@ -257,7 +257,7 @@
 "dur": 1.82,
 "text": "Those vowels weren't.",
 "type": "S",
-"picture": "Hinter den Papageien taucht lautlos ein Pottwal auf, groß wie der halbe Himmel, und sagt: a. Neun Schnäbel klappen zu.",
+"picture": "Hinter den Papageien steht längst ein Pottwal im Himmel, groß wie die halbe Welt. Er ist während der letzten drei Sprechblasen lautlos aufgetaucht. Jetzt sagt er: a. Neun Schnäbel klappen zu.",
 "mark": "B*"
 },
 {
@@ -383,7 +383,7 @@
 "dur": 6.14,
 "text": "Put some dots on a sheet of paper, with as many pairs as possible exactly one inch apart.",
 "type": "E",
-"picture": "Das Blatt von oben: Punkt um Punkt fällt darauf. Ein Maßstab springt von Paar zu Paar, EXACTLY ONE INCH, und wo es stimmt, spannt sich ein goldener Strich. Du rennst mit dem Riesenstift dazwischen herum und schiebst Punkte zurecht. Ein Zähler läuft mit: PAIRS.",
+"picture": "Das Blatt von oben: Punkt um Punkt fällt darauf. Ein Maßstab springt von Paar zu Paar, EXACTLY ONE INCH, und wo es stimmt, spannt sich ein goldener Strich. Du rennst mit dem Riesenstift dazwischen herum und schiebst Punkte zurecht. Ein Zähler läuft mit: PAIRS. ⇐ ohne Schnitt: Die Kamera steigt, bis das Blatt flach unter uns liegt",
 "mark": "N"
 },
 {
@@ -518,7 +518,7 @@
 "dur": 1.38,
 "text": "Your water is fine.",
 "type": "S",
-"picture": "Du trinkst das Glas in einem Zug aus und zuckst mit den Schultern. ⇐ das Becken zieht sich wieder zum Glas zusammen",
+"picture": "Dein gelber Ärmel taucht ein Glas mitten in den Strudel und hebt es zu uns hoch. Darin steht das Wasser ganz still.",
 "mark": "B"
 },
 {
@@ -527,7 +527,7 @@
 "dur": 2.77,
 "text": "It's our description that has a hole.",
 "type": "E",
-"picture": "Am Kühlschrank hängt das Blatt mit der Formel, groß wie die Tür. Mitten darin fehlt ein Stück, die Ränder sind ausgefranst, und aus dem Loch läuft ein dünner Strahl Wasser auf die Küchenfliesen. ⇐ der runde Boden des Glases wird das Loch im Blatt",
+"picture": "Am Kühlschrank hängt das Blatt mit der Formel, groß wie die Tür. Mitten darin fehlt ein Stück, die Ränder sind ausgefranst, und aus dem Loch läuft ein dünner Strahl Wasser auf die Küchenfliesen. ⇐ der runde Rand des Glases wird das Loch im Blatt",
 "mark": "N*"
 },
 {
@@ -536,7 +536,7 @@
 "dur": 6.73,
 "text": "You probably know a couple who used to talk about having children, until one day they stopped.",
 "type": "S",
-"picture": "Ein leeres Zimmer in der Abendsonne. Zwei Menschen von hinten streichen eine Wand apricotfarben, Bahn neben Bahn, sie stupsen sich mit den Ellbogen an, an der Decke ist schon ein Haken eingedreht. Auf „one day“ bleibt die Rolle mitten in der Bahn stehen. Sie legen sie in die Wanne und gehen. Die halbe Wand trocknet im letzten Licht. ⇐ der Wasserstrahl wird die nasse Farbbahn hinter der Rolle",
+"picture": "Ein leeres Zimmer in der Abendsonne. Zwei Menschen in grauen Malerhemden, von hinten, streichen eine Wand apricotfarben, Bahn neben Bahn, sie stupsen sich mit den Ellbogen an, an der Decke ist schon ein Haken eingedreht. Auf „one day“ bleibt die Rolle mitten in der Bahn stehen. Sie legen sie in die Wanne und gehen. Die halbe Wand trocknet im letzten Licht. ⇐ der Wasserstrahl wird die nasse Farbbahn hinter der Rolle",
 "mark": "N*"
 },
 {
@@ -626,7 +626,7 @@
 "dur": 3.44,
 "text": "Penelope was driving home from work when the doctor called.",
 "type": "S",
-"picture": "Derselbe Blick von der Rückbank, jetzt Abendsonne und trockene Scheibe. Penelope fährt allein, das Telefon am Armaturenbrett leuchtet auf: DOCTOR. ⇐ der goldene Punkt wird die tiefe Sonne über der Straße",
+"picture": "Derselbe Blick von der Rückbank, jetzt Abendsonne und trockene Scheibe. Penelope fährt allein, das Telefon am Armaturenbrett leuchtet auf: DOCTOR. Sie lenkt an den Rand und hält. ⇐ der goldene Punkt wird die tiefe Sonne über der Straße",
 "mark": "N"
 },
 {
@@ -635,7 +635,7 @@
 "dur": 1.67,
 "text": "A boy was on the way.",
 "type": "S",
-"picture": "Von außen: Das Auto steht schief am Straßenrand, die Blinker gehen. Penelope hat die Stirn aufs Lenkrad gelegt, die Hupe tönt über das Feld, und am Rain stellen sich fünf Hasen auf die Hinterbeine und schauen.",
+"picture": "Das Auto steht schief am Feldrand, die Blinker gehen. Penelope hat die Stirn aufs Lenkrad gelegt, die Hupe tönt über das Feld, und am Rain stellen sich fünf Hasen auf die Hinterbeine und schauen. ⇐ ohne Schnitt: Die Kamera gleitet rückwärts durch die Heckscheibe hinaus",
 "mark": "B*"
 },
 {
@@ -671,7 +671,7 @@
 "dur": 3.47,
 "text": "But a child is something the world has never had.",
 "type": "S",
-"picture": "Am Haken im fertigen Zimmer dreht sich ein Mobile über einem Kinderbett, von unten gesehen: ein Wal, ein Stein, ein Auto, ein Stern, eine Lunge, aus Papier geschnitten, alles, was der Film bis hierher gefunden hat. Eine winzige Hand greift hinauf. ⇐ das Oval wird der Ring, an dem das Mobile hängt",
+"picture": "Das fertige Zimmer, gesehen von da, wo ein Kind liegen wird: Rechts und links ragen die Stäbe des Bettchens auf, darüber die apricotfarbene Decke im Morgenlicht. Eine Hand hängt ein Mobile an den Haken und lässt los, es beginnt sich zu drehen: ein Wal, ein Stein, ein Auto, ein Stern, eine Lunge, aus Papier geschnitten, alles, was der Film bis hierher gefunden hat. Nur der Faden in der Mitte ist noch leer. ⇐ das Oval wird der Ring, an dem das Mobile hängt",
 "mark": "N*"
 },
 {
@@ -680,7 +680,7 @@
 "dur": 3.89,
 "text": "Could a machine make something new, too?",
 "type": "M",
-"picture": "Ein Faden am Mobile ist noch leer. Die Cyan-Zeile legt sich darunter, biegt sich zu einer Form, verwirft sie, biegt die nächste. Das Mobile hält an, als würde es warten.",
+"picture": "Die Cyan-Zeile legt sich unter den leeren Faden, biegt sich zu einer Form, verwirft sie, biegt die nächste. Das Mobile hält an, als würde es warten.",
 "mark": "B MR"
 },
 {
@@ -707,7 +707,7 @@
 "dur": 3.04,
 "text": "That should make you sit up, so here's the rest.",
 "type": "S",
-"picture": "Du sitzt senkrecht auf dem Stuhl, beide Hände an der Kante, die Füße hochgezogen. Sechzehn Stachelwürfel haben sich im Halbkreis um dich gesetzt und warten.",
+"picture": "Die Kamera hebt sich vom Filz: Du sitzt senkrecht auf dem Stuhl, beide Hände an der Kante, die Füße hochgezogen. Sechzehn Stachelwürfel haben sich im Halbkreis um dich gesetzt und warten.",
 "mark": "B"
 },
 {
@@ -1364,7 +1364,7 @@
 "dur": 2.04,
 "text": "It had been sitting in her file.",
 "type": "E",
-"picture": "Die Kamera fährt zurück: Die Zeile mit dem Fehler steht in Kyras Mappe, mitten im Feld. Der Reiter klappt um, aus UNKNOWN wird HSPB8, der Name des Gens.",
+"picture": "Die Kamera fährt zurück: Die Zeile mit dem Fehler steht in Kyras Mappe. Der Reiter klappt um, aus UNKNOWN wird HSPB8, der Name des Gens.",
 "mark": "B"
 },
 {
@@ -1373,7 +1373,7 @@
 "dur": 1.55,
 "text": "That's not a cure.",
 "type": "S",
-"picture": "Kyra am Fenster, die Mappe auf den Knien. Der Rollstuhl ist noch da. Sie liest.",
+"picture": "Und weiter zurück: Die Mappe liegt auf Kyras Knien. Sie sitzt am Fenster und liest. Der Rollstuhl ist noch da.",
 "mark": "B"
 },
 {
@@ -1481,7 +1481,7 @@
 "dur": 9.47,
 "text": "This list ends with a book no one could open, a riddle no one could solve, and a scan that a doctor had already checked.",
 "type": "M",
-"picture": "Wir steigen auf: Zwanzig Lichter im Feld brennen schon, zehn Plätze sind dunkel. Ganz hinten am Horizont stehen die letzten drei Mappen, hoch wie Häuser, und eine nach der anderen geht einen Spalt auf: der verkohlte Klumpen, die goldenen Zahlen 2, 3, 5, 7, 11, das fahle Oval. Dann schließen sie sich wieder. ⇐ ohne Schnitt: Die Kamera hebt vom Boden ab",
+"picture": "Wir steigen auf: Zwanzig Lichter im Feld brennen schon, zehn Plätze sind dunkel. Ganz hinten am Horizont stehen die letzten drei Mappen, hoch wie Häuser, und eine nach der anderen geht einen Spalt auf: der verkohlte Klumpen, die goldenen Zahlen 2, 3, 5, 7, 11, das fahle Oval. Die ersten beiden schließen sich wieder, das Oval bleibt im Spalt stehen. ⇐ ohne Schnitt: Die Kamera hebt vom Boden ab",
 "mark": "N* MR"
 },
 {
@@ -1490,7 +1490,7 @@
 "dur": 5.87,
 "text": "Number ten comes from Sweden, where two doctors are supposed to read every mammogram.",
 "type": "M",
-"picture": "Verschneites Schweden genau von oben: eine schnurgerade Skispur und daneben ein runder zugefrorener Weiher, zusammen eine 10. An der Spitze der Spur gleiten zwei Ärztinnen hintereinander auf einem einzigen Paar überlanger Ski. Zwischen ihnen hängt ein helles Röntgenbild, beide lesen darin, links, rechts, im Gleichschritt: SWEDEN. ⇐ harter Schnitt nach der Werbepause, das fahle Oval und der Weiher stehen an derselben Stelle",
+"picture": "Ein verschneiter Hang in Schweden, von gegenüber gesehen, tiefe Wintersonne, blaue Schatten: Um eine einzelne Tanne liegt schon eine ovale Loipe, die 0. Zwei Ärztinnen fahren hintereinander auf einem einzigen Paar überlanger Ski schnurgerade den Hang herunter und ziehen daneben die 1. Zwischen ihnen hängt ein helles Röntgenbild, beide lesen darin und gehen im selben Takt in die Knie: SWEDEN. ⇐ harter Schnitt nach der Werbepause, das fahle Oval und die Loipe stehen an derselben Stelle",
 "mark": "N*"
 },
 {
@@ -1499,7 +1499,7 @@
 "dur": 5.59,
 "text": "There are too few, so one of them, Kristina Lång, let software read along.",
 "type": "E",
-"picture": "Auf Augenhöhe, tiefe Wintersonne: Die hintere Ärztin wird weggewinkt, schnallt ab und stapft davon, denn drüben fährt schon das nächste Paar Ski mit leerer Bindung. Kristina Lång im stahlblauen Mantel steht allein vorn. Da rastet hinter ihr die Cyan-Zeile in die leere Bindung ein, klack, schaut ihr über die Schulter, und die Ski laufen weiter im Gleichschritt: KRISTINA LÅNG · RADIOLOGIST, MALMÖ. ⇐ die Kamera kippt von ganz oben hinunter neben die Spur",
+"picture": "Unten im Flachen, auf Augenhöhe: Die hintere Ärztin wird weggewinkt, schnallt ab und stapft davon, denn drüben fährt schon das nächste Paar Ski mit leerer Bindung. Kristina Lång im stahlblauen Mantel steht allein vorn. Da rastet hinter ihr die Cyan-Zeile in die leere Bindung ein, klack, schaut ihr über die Schulter, und die Ski laufen weiter im Gleichschritt: KRISTINA LÅNG · RADIOLOGIST, MALMÖ. ⇐ die Ski laufen aus, bis sie direkt vor der Kamera stehen",
 "mark": "N"
 },
 {
@@ -1508,7 +1508,7 @@
 "dur": 3.79,
 "text": "With it, they found eighty out of every hundred cancers.",
 "type": "E",
-"picture": "Hundert Frauen in dunklen Wintermänteln auf einem verschneiten Platz, von schräg oben. Ein Streifen Licht wandert über sie und bleibt so liegen, dass achtzig im Hellen stehen: WITH SOFTWARE, 80 OF 100. ⇐ die Kamera steigt wieder, der Weiher wird der verschneite Platz",
+"picture": "Hundert Frauen in dunklen Wintermänteln auf einem verschneiten Platz, von schräg oben. Ein Streifen Licht wandert über sie und bleibt so liegen, dass achtzig im Hellen stehen: WITH SOFTWARE, 80 OF 100. ⇐ die Kamera steigt, die ovale Loipe wird der verschneite Platz",
 "mark": "N*"
 },
 {
@@ -1544,7 +1544,7 @@
 "dur": 4.01,
 "text": "About ninety-nine percent of what you weigh isn't stuff at all.",
 "type": "E",
-"picture": "Auf der Waage steht nur noch dein gelber Regenmantel, zugeknöpft, und niemand steckt darin. Aus Kapuze und Ärmeln strahlt goldenes Licht. Die Nadel hat sich nicht bewegt. Unten zwischen den Stiefeln liegt ein Fingerhut voll grauem Staub: STUFF 1 %, darüber ENERGY 99 %.",
+"picture": "Auf der Waage steht nur noch dein gelber Regenmantel, zugeknöpft, und niemand steckt darin. Aus Kapuze und Ärmeln strahlt goldenes Licht. Die Nadel hat sich nicht bewegt. Unten zwischen den Stiefeln liegt ein Fingerhut voll grauem Staub: STUFF 1 %, darüber ENERGY 99 %. ⇐ ohne Schnitt: Die Kamera weicht zurück, bis die ganze Waage im Bild steht",
 "mark": "N*"
 },
 {
@@ -1877,8 +1877,8 @@
 "dur": 2.2,
 "text": "She told us that she likes the fall.",
 "type": "S",
-"picture": "Das Fenster geht auf, und der Herbst kommt herein, goldene Blätter wirbeln durch das Zimmer. Eins landet auf ihrer Hand, und sie schaut es an. ⇐ die schwebenden Wörter werden Blätter",
-"mark": "N*"
+"picture": "Das Fenster geht auf, und der Herbst kommt herein: Die schwebenden Wörter werden goldene Blätter und wirbeln durch das Zimmer. Eins landet auf ihrer Hand, und sie schaut es an.",
+"mark": "B*"
 },
 {
 "id": "3.45",
@@ -2003,7 +2003,7 @@
 "dur": 6.55,
 "text": "For a hundred and sixty-seven years, the best minds we had were missing the decisive step.",
 "type": "E",
-"picture": "Die Kamera fährt die Treppe hinunter, in jede Stufenkante ist ein Jahr gehauen: 1859, 1900, 1950, 2000, 2025. Auf der letzten stehen sie dicht gedrängt, und der Vorderste streckt ein Bein ins Schwarze. Sein Schuh sucht nach einer Stufe: 167 YEARS.",
+"picture": "Die Kamera fährt die Treppe hinunter. Auf jeder Stufe steht noch, woraus sie dort getrunken haben: Porzellankanne, Blechkanne, Thermoskanne, Pappbecher. Auf der letzten stehen sie dicht gedrängt, und der Vorderste streckt ein Bein ins Schwarze. Sein Schuh sucht nach einer Stufe: 167 YEARS.",
 "mark": "B"
 },
 {
@@ -2066,7 +2066,7 @@
 "dur": 2.03,
 "text": "The prize hasn't been paid.",
 "type": "M",
-"picture": "Oben in der Mittagssonne steht das Sparschwein, noch immer ganz, nicht einmal ein Sprung. Eine Taube landet darauf, dreht sich zweimal um sich selbst und macht es sich bequem.",
+"picture": "Die Kamera steigt durch das helle Rechteck hinaus in die Mittagssonne. Da steht das Sparschwein, noch immer ganz, nicht einmal ein Sprung. Eine Taube landet darauf.",
 "mark": "B"
 },
 {
@@ -2075,7 +2075,7 @@
 "dur": 5.93,
 "text": "Martin Bridson runs the institute that would pay it, so he's the one to ask where that leaves us.",
 "type": "M",
-"picture": "Neben dem Sparschwein steht Martin Bridson im dunkelblauen Mantel, eine Hand auf seinem Rücken: MARTIN BRIDSON · RUNS THE PRIZE INSTITUTE. Quer über den ganzen Schulhof schiebt sich ein Mikrofon heran, an einer so langen Stange, dass sie sich durchbiegt. Er beugt sich vor. ⇐ die Kamera fährt von der Taube über den runden Rücken zu seiner Hand",
+"picture": "Neben dem Sparschwein steht Martin Bridson im dunkelblauen Mantel, eine Hand auf seinem Rücken: MARTIN BRIDSON · RUNS THE PRIZE INSTITUTE. Die Taube dreht sich zweimal um sich selbst und macht es sich bequem. Quer über den ganzen Schulhof schiebt sich ein Mikrofon heran, an einer so langen Stange, dass sie sich durchbiegt. Er beugt sich vor. ⇐ die Kamera fährt von der Taube über den runden Rücken zu seiner Hand",
 "mark": "N"
 },
 {
@@ -2264,7 +2264,7 @@
 "dur": 5.76,
 "text": "But specialists looked at the same scans, and they found it in fewer than two out of five.",
 "type": "E",
-"picture": "Neben ihm gehen vier weitere Leuchtkästen an, vor jedem ein Facharzt, so nah, dass sein Atem das Glas beschlägt. Sie suchen lange. Beim ersten wird eine Stelle golden, beim zweiten flackert sie nur und geht wieder aus. Drei bleiben grau: SPECIALISTS: FEWER THAN 2 OF 5.",
+"picture": "Neben ihm gehen vier weitere Leuchtkästen an, vor jedem ein Facharzt, so nah, dass sein Atem das Glas beschlägt. Sie suchen lange. Beim ersten wird eine Stelle golden, beim zweiten flackert sie nur und geht wieder aus. Drei bleiben grau: SPECIALISTS: FEWER THAN 2 OF 5. ⇐ ohne Schnitt: Die Kamera fährt am Rücken des Arztes vorbei nach rechts",
 "mark": "N"
 },
 {
@@ -2273,7 +2273,7 @@
 "dur": 2.45,
 "text": "So this wasn't carelessness.",
 "type": "S",
-"picture": "Dein Arm sinkt. Du streichst das Blatt auf dem Knie wieder glatt.",
+"picture": "Die Kamera schwenkt zu dir zurück. Dein Arm sinkt, und du streichst das Blatt auf dem Knie wieder glatt.",
 "mark": "B"
 },
 {
@@ -2363,7 +2363,7 @@
 "dur": 1.62,
 "text": "There are no results yet.",
 "type": "E",
-"picture": "Am Klemmbrett ist eine Spalte leer: RESULTS. Der Bleistift baumelt an seiner Schnur.",
+"picture": "Die Kamera rückt an das Klemmbrett heran. Eine Spalte ist leer: RESULTS. Der Bleistift baumelt an seiner Schnur.",
 "mark": "B"
 },
 {

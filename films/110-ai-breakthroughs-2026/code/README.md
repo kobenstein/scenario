@@ -1,24 +1,24 @@
 # Film 110 · Code
 
-**Stand 24.12.2026: angehalten.** Jakob nimmt zuerst #113 und #123 ab, die ersten beiden Filme der neuen Pipeline. Danach geht es hier mit dem Bild weiter, auf Zeichen des Koordinators.
+**Stand 24.12.2026: geplant, noch keine Szene gebaut.** Jakob hat den Film freigegeben („für die brauchst meine freigabe nicht also bau sie durch“, „top quality“). Der Bau beginnt auf Zeichen des Koordinators, sobald #113 gerendert ist, damit das Wochenlimit reicht.
 
 | Teil | Stand |
 |---|---|
 | Text V4 (`../skript/skript-v4.md`) | fertig, Zuschauer-Kritik 8,3 / 8,8 / 9, Regel-Check 58 von 62, Faktencheck eingearbeitet |
-| Ton (`audio/`, eigene README) | fertig, 21:15,8 |
-| Bildliste (`docs/pictures.tsv`) | angelegt: 287 Zeilen, nur die Clip-Zeilen sind ausgefüllt |
-| MOTION.md, BAUBRIEF.md, Szenen | noch nicht begonnen |
+| Ton (`audio/`, eigene README) | Stimme, Clips, Musik und Untertitel fertig, 21:15,8. Sechs Geräusche stammen noch aus der Bibliothek und werden durch Geräusche aus Code ersetzt |
+| Bildliste (`docs/pictures.tsv`, daraus `docs/shots.md` und `data/rows.json`) | fertig: 287 Zeilen, 69 % erklären etwas, gegen `films/MOTIVE.md` geprüft und dort eingetragen |
+| `docs/MOTION.md` | fertig: Leitbild, Zeichen, Personen, Farben, Werbepausen, Genauigkeit, Übergangskarte |
+| `docs/BAUBRIEF.md` | fertig: Auftrag für den Hook und neun Teile, gemeinsame Dinge, Tempo |
+| Szenen | noch nicht begonnen |
 
-Die Noten gelten für die Fassung v10a. Den letzten Schliff danach (v11a) und die Abo-Blöcke hat kein Kritiker mehr gelesen.
+Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) und die Abo-Blöcke hat kein Kritiker mehr gelesen.
 
 ## So geht es weiter
-1. `docs/pictures.tsv` ausfüllen (Typ, Bild, Marke), Erklär-Anteil 60–70 %, mit `python3 ../../../bausatz/shotliste.py` prüfen. Vorbild: `films/126-humanoid-robots-coming-to-your-home/code/docs/`.
-2. `docs/MOTION.md` und `docs/BAUBRIEF.md` nach `template/film/code/docs/`. Alle Motive gegen `films/MOTIVE.md` prüfen, die eigenen dort eintragen.
-3. Clip-Bilder: 30 fps, 1920×1080, nach `CLIP_FRAMES/<id>/f%05d.jpg`. Das Skript dafür fehlt noch.
-4. Hook zuerst, dann die Stationen, höchstens zwei Bau-Agenten zugleich, nie zwei Nachbarn. Nach jeder Station: Prüfskripte, Modell-Sperre, Motion-Kritik (frei ab 8 ohne offenes Muss).
-5. `tools/modell_sperre.py --schritt render`, Render, Untertitel einbrennen, Endkontrolle, Master nach Drive und 6A.
-
-**Stationen (Entwurf):** Hook H.01–H.13 (13 Zeilen) · 1.01–1.34 (34) · 1.35–2.30 (59, eventuell teilen) · 2.31–2.79 (49) · A.01–3.34 (44) · 3.35–4.24 (36) · 4.25–E.06 (52)
+1. Während der Hook gebaut wird, schreibt die Hauptsitzung `film.mjs`, holt die Clip-Bilder (30 fps, 1920×1080, `CLIP_FRAMES/<id>/f%05d.jpg`, erstes Bild = Beginn des Clips) und schreibt `audio/clip_stage.mjs`: Es setzt die Clips C1, C5 und C8 in die Bühne, die ihr Teil als `stageC1` und so weiter liefert.
+2. Hook zuerst, gleichzeitig höchstens die Hände (falls sie nicht aus dem Bausatz kommen). Dann 1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5, höchstens zwei zugleich, nie zwei Nachbarn. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
+3. Nach jedem Teil: `pruefen.mjs`, `pruefen.py`, `python3 tools/modell_sperre.py --film films/110-ai-breakthroughs-2026 --schritt render --einstieg code/film.mjs`, Motion-Kritik mit frischem Kontext (frei ab 8 ohne offenes Muss, höchstens drei Runden).
+4. Geräusche aus Code nach den Listen der Bau-Agenten, Ton neu mischen auf −14 LUFS.
+5. Modell-Sperre, Render, Untertitel einbrennen, Endkontrolle, Upload, nächster freier Termin um 17:00, Film in den Feedbackraum. Master nach 6A und über das MacBook nach Drive (Jakob 24.12.: „ja sicher“).
 
 ## Was wann kommt
 
@@ -26,7 +26,7 @@ Die Noten gelten für die Fassung v10a. Den letzten Schliff danach (v11a) und di
 
 **Werbepausen (harter Schnitt) nach:** 1.26 · 1.63 · 2.30 · 2.56 · A.10 · 3.46
 
-**Geräusche, die ein Bild treffen muss:** Stempel 30,2 s (H.05) · Spielstein 184,2 s (1.27) · acht Zellen 309,2 s (1.55) · Sturm 781,2 s (3.13) · Schriftrolle 944,1 s (4.04) · Beweis 989,8 s (4.13) · dünne Linie um die Stelle 1052,1 s (4.27) · „It's early“ 1242,3 s (S.15)
+**Geräusche, die ein Bild treffen muss:** Mappe fällt zu 30,2 s (H.05) · Spielstein 184,2 s (1.27) · acht Zellen 309,2 s (1.55) · Sturm 781,2 s (3.13) · Schriftrolle 944,1 s (4.04) · Beweis 989,8 s (4.13) · dünne Linie um die Stelle 1052,1 s (4.27) · „It's early“ 1242,3 s (S.15)
 
 **Clips:**
 | Clip | Zeile | Zeit | Bild |
@@ -35,7 +35,7 @@ Die Noten gelten für die Fassung v10a. Den letzten Schliff danach (v11a) und di
 | C4 Mawakana | 2.42 | 8:30 | ganzes Bild |
 | C2 Brownstein | 2.70 | 10:41 | Ausschnitt [1030, 556, 718, 404] |
 | C5 Buzzard | 3.23 | 13:36 | hochkante Kachel als Karte |
-| C6 Mary | 3.42 | 15:05 | ganzes Bild, Datum 14.9.2026 zeigen |
+| C6 Mary | 3.42 | 15:05 | ganzes Bild, das Datum steht im Quellenkasten (`audio/clips_cfg.json`) |
 | C7 Bridson | 4.21 | 17:00 | nur Ton: Zitatkarte „ORIGINAL AUDIO · NUMBERPHILE · NOV 2026“, er ist nie im Bild. Nicht in `clips` von film.mjs eintragen |
 | C8 Goenka | 4.44 | 18:42 | hochkante Kachel als Karte |
 
