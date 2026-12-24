@@ -634,3 +634,169 @@ Bloom und Alpöge bleiben allgemeine Figuren ohne Porträt, das ist richtig so.
 5. Lichtakzente 2.20, 2.35, 2.06 bis 2.08, 2.25.
 
 Mit 1 bis 4 ist eine 8 erreichbar, 5 hebt vor allem die Abwechslung.
+
+## Station 3 · Runde 1 · Note 7,7
+
+Geprüft: 3.01 bis 3.47 in `/tmp/f118/s3/s3.mp4`. Die Vorschau beginnt bei 340,00, endet bei 525,73 und passt zum aktuellen Code (`s3.mjs` 09:46, `f118_s3.mjs` 09:32,
+Vorschau 10:03). Die ganze Strecke als Bogen, alle Übergänge Bild für Bild, dazu rund 200 große Standbilder. Alle Zeiten in Sekunden ab Filmanfang, Maße im Bild 1920 × 1080.
+Code-Zeilen ohne Zusatz stehen in `scenes/s3.mjs`, mit „lib“ in `lib/f118_s3.mjs`.
+Der Clip A3 (378,24 bis 387,19) ist nicht benotet. Der Weg hinein ist gut: BOOK A RESTAURANT steht fertig da, dann der harte Schnitt. Auch der Weg heraus trägt: harter Schnitt
+auf den Türrahmen, 1,1 s später der erste Strich.
+Belege: `/tmp/f118/kritik-s3-r1/` (Bögen in `sheets/`, Standbilder in `big/`, Handy-Ansicht mit Untertiteln in `sheets/phone1.jpg`).
+Es ist die bisher stärkste Station, und die Fehler sind eng begrenzt. Nötig ist mindestens 8, also eine zweite Runde.
+
+### Noten
+
+| Kriterium | Note | Grund |
+|---|---|---|
+| 1 Bild zeigt den Satz | 7,5 | Die meisten Bilder sind wörtlich, eigen und auf dem Wort, aber das METR-Diagramm behauptet etwas Falsches, und in 3.13, 3.17, 3.22 und 3.44 geht das Kernwort verloren. |
+| 2 Bewegung und Kamera | 8 | Tuch, Dominosteine und Kamera haben Gewicht, und nichts steht still. Schwach: das Tuch in 3.24 faltet sich ohne die Greifhand, und in 3.39 fährt die Kamera zurück statt hinein. |
+| 3 Übergänge | 8,5 | Die beste Kette des Films: Siegel wird Sonne, Handtuch wird Blatt, Magnet geht durch vier Szenen, Lichtspalt wird die neunte Zeile. Nur 3.07→3.08 und 3.13→3.14 haben kurze Fehler. |
+| 4 Abwechslung | 8 | Fast jede Zeile hat einen neuen Ort, nichts steht auf der Sperrliste. Nur am Ende kommen blaue Tür und du von hinten 19 s lang in sechs Zeilen (3.42 bis 3.47). |
+| 5 Handwerk und Lesbarkeit | 6,5 | Licht, Korn und Stoffe sind stark, aber Bloom hat nur einen Arm, das Tuch in 3.24 wirkt wie Glas, du stehst in 3.13 mit Buckel am Bett, und HIS REASON hat gezackte Buchstaben. |
+
+Mittel 7,7. Die Obergrenze 7,9 gilt zusätzlich, weil Handwerk unter 7 liegt und das Diagramm in 3.26 etwas Falsches behauptet.
+
+### Antworten auf die Prüffragen
+
+- **Zeigt jedes Bild wörtlich seinen Satz?** Fast alle, viele auf das Wort genau. Nicht: 3.13 (nichts ist eingeklemmt), 3.17 (das Abrutschen sieht man nicht), 3.22 („Every try gets a
+  grade“ ist oben abgeschnitten), 3.24 (Falten und Zerknüllen), 3.26 und 3.27 (Bild 1), 3.44 (das Zurückfallen liegt unter dem Untertitel).
+- **METR-Diagramm: falsch** (Q16), siehe Bild 1.
+- **Wäscheleine 3.07: Zahl richtig, Bild ungenau.** 4 von 9 Klammern sind leer, das sind 44 % (Q13). Diese Quote gilt aber für Spielzeug, Handtücher und Bett zusammen. Für
+  Handtücher allein waren es 53 von 140, also 38 %. Siehe „Wäre schöner“.
+- **Übrige Zahlen: richtig.** A FEW THOUSAND (Q42), zwei gegen fünfzehn Münzen ohne Zahl (Q43), Mensch und Maschine gemeinsam bei Riemann (Q9), Uhr 8:47. Erfunden, aber harmlos,
+  sind die Balkenlängen in 3.44.
+- **Titel von Kavukcuoglu: nicht belegt** („Muss weg“ 6).
+- **Sitzt DECIDE WHAT MATTERS?** Im Kern ja. Der Lichtspalt wird die Zeile, der Stift zieht den Strich glatt, auf „three words“ teilt er sich in drei, und jedes Wort steht auf
+  seinem Wort. Danach verliert der Moment Kraft: Kamera zurück, Kasten gelb ausgemalt, nur 0,85 s frei. Siehe Bild 4.
+- **Der rote Faden hält.** Die Haken auf dem Blatt stimmen überall, die neunte Zeile bleibt bis 3.38 ein abgebrochener Strich, der Umschlag bleibt zu.
+- **Untertitelband (y > 860), selbst gemessen:** Verstöße in 3.13 (deine Hände, y 870 bis 947) und 3.44 (der Lichtpunkt, y 868 bis 880). Knapp: der neunte Kasten in 3.08 (y 832 bis
+  908). Harmlos: Füße in 3.40, Hände in 3.14, die nur vorbeiziehen.
+
+| Schrift | Größe im Bild | am Handy (390 px breit) | Vorschlag |
+|---|---|---|---|
+| METR, NOVEMBER 2026 (3.26, Zeile 442) | 21 bis 22, schräg | 4,5 | 30, gerade. Liegt unter der Regel für Quellen |
+| TIME TO THE CHECKMARK (3.26, 441) | 25 bis 26, schräg | 5 | entfällt, siehe Bild 1. Liegt unter 30 |
+| Bauchbinde im Clip (`scenes/clips118.mjs`) | Rolle 28, Quelle 22 | 5,5 und 4,5 | Rolle 30 |
+| CHIEF AI ARCHITECT, GOOGLE (3.09, 220) | 31 | 6,5 | 36 |
+| RIEMANN HYPOTHESIS, YOUR LAUNDRY (3.28) | 33 | 6,5 | 40 |
+
+Alles andere liegt bei 35 und mehr und ist gut lesbar.
+
+### Die fünf schwächsten Bilder
+
+1. **3.26 und 3.27 (449,0 bis 456,2) „Independent testers have found a rough pattern …“, der Wow-Moment** (muss weg)
+   Stört: Das Bild schreibt METR etwas zu, das METR nicht gemessen hat. Gemessen wurde, wie gut Modelle Aufgaben lösen, je nachdem wie teuer die Note ist. Eine Achse TIME TO THE
+   CHECKMARK gibt es dort nicht. METR sagt sogar, dass die Modelle bei billigen und teuren Aufgaben ähnlich schnell besser werden. Dazu ist das Muster viel zu ordentlich: Die 24
+   gezeichneten Marken ergeben R² 0,63, METR meldet 0,14. Das gelbe Band ist schon bei 450,7 bis oben rechts gemalt, die Marken dort landen erst ab 451,2. Und in 3.27 tragen alle
+   Säulen von Anfang an ihren Haken, „the sooner“ sieht man also nicht. Die Randfarben laufen von Grün über Rosérot nach Lila, das ist weder Palette noch „kein Rot“.
+   Gegenidee: Die Zeit ist keine Achse, sondern der Ablauf. Nur PRICE OF THE GRADE mit den Münzen bleibt. Die fremden Hände legen 35 bis 40 leere Marken locker übers Papier. Dann
+   kommen die Haken nacheinander: links die meisten, einzelne teure auch früh, ein paar billige gar nicht. ROUGH PATTERN und SKETCH AFTER METR, NOVEMBER 2026 stehen gerade am
+   Rand. In 3.27 kippt die Kamera wie jetzt, und die Scheibe setzt beim Hüpfen die Haken: links Schlag auf Schlag, rechts immer seltener, ganz rechts bleiben Marken leer. Auf
+   „checkmark“ (455,42) landet der letzte. So zeigt das Bild den Satz wörtlich, und die leere Marke in 3.29 ist vorbereitet.
+   Code: `CHART` und `DOTS` (lib 535 bis 540), Farben `TOKM` (lib 541), Band (438), Achsen und Schrift (441, 442). `token3` (lib 544) kann Haken schon einzeln zeichnen (`check`).
+   Kleinste Lösung: Marken so streuen, dass R² bei etwa 0,15 liegt, Zeitachse weg, Band erst nach den Marken.
+2. **3.23 bis 3.25 (437,8 bis 445,6) „… somebody to crumple the towel up again after every try.“** (muss weg)
+   Stört: Das Handtuch ist hier kein Stoff. Der Haufen sieht aus wie ein halb durchsichtiger Kristall, von der Kante gesehen ist es ein gebogener Stab. Die Greifhand hält es nicht: Bei
+   440,9, 441,1, 443,1 und 443,3 sind bis zu 70 px Luft dazwischen, das Tuch faltet sich allein. Bei 442,4 bis 442,9, 443,8 und 444,6 liegen gefaltetes Tuch und Haufen durchsichtig
+   übereinander, zwei Streifenmuster gleichzeitig.
+   Gegenidee: Das gute Tuch aus 3.04 und 3.07 nehmen. Leicht von oben zeigen, dann sieht man eine Fläche, die sich faltet. Das Tuchende hängt fest an der Fingerspitze der
+   Greifhand, beide laufen denselben Bogen. Beim Zerknüllen schieben ihre Hände den Stoff wirklich zusammen: eine Form, deren Punkte wandern, kein Überblenden.
+   Code: `tow23` (377), `grip23` (381), `towel3` (lib 493). Vorlagen: `heap7` (204) und `cloth4` (lib 298).
+3. **3.13 (394,7 bis 399,9) „You've made a bed half asleep, with a phone wedged against your shoulder.“** (muss weg)
+   Stört: Du stehst mit starkem Buckel und vorgestrecktem Hals da. Das Telefon ist ein dunkelblauer Balken ohne Bildschirm vor dunkelblauem Haar. Es klebt von Anfang an am Ohr, die
+   Schulter hebt sich nicht, der Kopf neigt sich nicht. „Wedged“ und „half asleep“ sieht man nicht. Die Hände sind Stummel ohne Finger und liegen unter dem Untertitel.
+   Gegenidee: Näher heran, schräg von der Bettseite. Vorher ein langsames Gähnen, das Licht ist noch halb. Auf „phone“ (397,60) leuchtet der Bildschirm und rutscht, auf „wedged“ (398,07)
+   schnappt die Schulter hoch und der Kopf kippt darauf. Zwei Hände wie in 3.14 ziehen über y 800 das Laken glatt, der Rücken bleibt gerade, du beugst dich aus der Hüfte.
+   Code: Kamera `C13` (253), `st13` (255), Telefon `slab` (268).
+4. **3.39 (494,3 bis 496,95) „Decide what matters.“, der wichtigste Moment** (Kasten und Kamera müssen weg, der Rest ist stark)
+   Stört: Genau auf „matters“ fährt die Kamera zurück (Zoom 3,0 auf 2,74). FOLD A TOWEL, BOOK A RESTAURANT und ein halbes PLAN A TRIP kommen wieder herein, unten steht leerer Tisch.
+   Der Kasten soll leer bleiben und warm leuchten. Er ist aber flach zitronengelb ausgemalt, sieht erledigt aus und springt bei 496,95 auf Bernstein um. Die fertige Zeile ist nur von
+   496,1 bis 496,95 ohne Hand zu sehen, darunter bleiben drei graue Striche liegen.
+   Gegenidee: Ab „what“ (495,01) ganz langsam hinein, von 3,0 auf 3,2. Die Zeilen darüber gehen vollständig ins Dunkel, am Ende stehen nur Kasten und Zeile im Licht. Innen bleibt der
+   Kasten papierfarben, das Licht kommt von den Kanten und fällt aufs Papier. Die Striche verschwinden unter ihrem Wort. Der Übergang startet rund 0,4 s später.
+   Code: `C38` (571), Abendlicht `dk` (584), Füllung (587), Striche (591), `over3940`.
+5. **3.17 (412,6 bis 416,4) „The things nobody ever praised you for turned out to be the hard ones.“** (muss weg)
+   Stört: Was abrutscht, sind drei Krümel von rund 19 × 13 px, am Handy 4 px. Alles andere steht fast, es ist die zweitruhigste Stelle der Station (414,2 bis 416,2). „Turned out to be the
+   hard ones“ kommt nicht an.
+   Gegenidee: Dieselben großen Cyan-Haken wie in 3.16, in voller Kastengröße. Sie setzen auf, halten einen Moment, rutschen dann quer übers Blatt und fallen über die Unterkante. Je
+   Zeile einer, auf „turned“, „out“ und „hard“, jeder schwerer als der vorige, das Blatt wackelt am Magneten. Auf „hard“ (415,40) versucht die Scheibe es ein zweites Mal und
+   schafft es wieder nicht. Kamera ein Drittel näher.
+   Code: 307, Kamera `C16` (298).
+
+### Muss weg
+
+Die fünf Bilder oben zählen mit. Außerdem, fast alles kleine Eingriffe:
+
+1. **3.44 (512,0 bis 512,9), das Licht der neunten Zeile liegt unter dem Untertitel.** Genau dieses Zurückfallen ist der Satz („further behind on this line“). Der Punkt liegt bei y 868 bis
+   880, die Kamera fährt erst danach los. `C44` (647): Startwert 640 auf rund 692, dann liegt er bei etwa y 800.
+2. **3.22 (433,5 bis 437,2), der Streifen mit den sieben Versuchen ist oben abgeschnitten.** Er ist das einzige Bild für „Every try gets a grade“. Letzter Kamerawert in `C19` (337): 566 auf
+   rund 520, unten ist nur Schublade.
+3. **3.01 (340,0 bis 343,0), Bloom hat nur einen Arm.** Rechts endet die Jacke ohne Ärmel, und das ist das erste Bild nach der Werbung. `himStand` (82) kann den rechten Arm zeichnen, wenn
+   man `grip` übergibt. Dazu greift die linke Hand 15 bis 20 px neben die Schnur, die Lampe geht wie von selbst aus.
+4. **3.03 (348 bis 352) und 3.41 (501,5 bis 503,6), gezackte Buchstaben.** HIS REASON hat Sägekanten, auf dem Blatt in 3.41 zerfallen die Wörter. Ursache: `strips` (lib 114) zeichnet in Stufen von
+   6 px. In einer Wegwerfkopie mit 1,5 px getestet: Kanten glatt, Renderzeit gleich (`sheets/strips.jpg`). Der Umschlag kommt in 6.17, 6.19 und 6.29 wieder.
+5. **Zeitachse und Quelle in 3.26 unter der Mindestgröße,** siehe Tabelle. Erledigt sich mit Bild 1.
+6. **3.09 und Clip, Titel CHIEF AI ARCHITECT, GOOGLE.** Er steht in keiner Quelle. Q44 sagt: leitet Google DeepMind seit August 2026 als Senior Vice President. Entweder belegen und in
+   `quellen-v3.md` nachtragen oder ändern, zum Beispiel HEAD OF GOOGLE DEEPMIND. Zeile 220 und `scenes/clips118.mjs` 11 und 12 (Station 6 hat denselben Titel).
+7. **3.10, Bauchbinde auf der falschen Person** (nicht benotet, aber ein echter Fehler). In beiden Totalen (378,24 bis 379,53 und 382,87 bis 387,19) steht „Koray Kavukcuoglu“ auf der
+   Interviewerin links, er sitzt rechts. Nach rechts setzen oder nur in der Nahaufnahme zeigen (379,6 bis 382,8). Der Quelle fehlt das Datum, die anderen Clips haben eins.
+
+### Wäre schöner
+
+**Satz und Bild**
+- 3.07 (364,5 bis 369,2): Neben den Handtüchern auch einen Teddy und ein Laken aufhängen. Dann stehen die 44 % für alle drei Aufgaben, und das Bild ist lustiger.
+- 3.02 (346,5 bis 347,4): Alle neun Kästen sind nur 0,3 s voll, winzig, während die Kamera schon geht. Der Moment braucht 0,6 s und mehr Nähe.
+- 3.06: Nur der Ball kommt in den Korb, Klötze und Auto bleiben liegen. „Put the toys away“ wäre mit zwei bis drei Teilen klarer.
+- 3.15 (408,3 bis 409,7): Man liest A FEW THOUSAND ALGEBRA. Schild zuerst, Zahl dahinter oder darunter, wie bei HANDS links. Die unteren 40 % sind leer.
+- 3.16: CHESS ist kein Schulfach. SCIENCE oder SPANISH passt zu „good grades“.
+- 3.20: Nichts sagt „proof“. Die Kreidezeichen aus Station 2 auf den Steinen würden reichen.
+- 3.29 (464,4 bis 466,6): Die leere Marke wirkt wie ein Teller. Zwei Marken mit Haken und in gleicher Größe daneben machen klar, was fehlt.
+- 3.44: Die Balken unter COMFORT A CHILD und FOLD A TOWEL sehen nach Messwerten aus (42 und 55 %). Ohne graue Spur, nur ein wandernder Punkt je Zeile, wirkt es nicht wie eine Statistik.
+- 3.46: Der leere Notenkreis ist jetzt ein weißer Teller mit blauem Rand. Der gestrichelte Kreis aus 3.17 wäre sofort dasselbe Zeichen.
+
+**Bewegung und Rhythmus**
+- 3.46 (520,6 bis 522,4): Fast 2 s lang läuft nur ein Lichtband über die Türen. Einzelne Türen könnten schon klopfen oder einen Spalt aufgehen.
+- 3.27 (455,4 bis 456,4): Die Scheibe schwebt 1 s über den Säulen. Mit Bild 1 erledigt.
+- 3.42 bis 3.47: Zweimal ein anderer Blick auf die Tür (von draußen, von oben, nur Klinke und Hand) bricht die Wiederholung.
+- 3.40 und 3.41 (501,2 bis 503,6): Die Sprechblase ohne Zipfel hängt als zweite Sonne am Himmel. Zipfel behalten oder früher hinausschweben lassen.
+
+**Übergänge**
+- 3.07→3.08 (369,43 bis 369,97): Die Liste liegt kurz halb durchsichtig auf dem Tuch, danach schaut die Tuchkante unter dem Papier hervor.
+- 3.07 (365,10 bis 365,17): Eine Wäscheklammer springt ins Bild.
+- 3.13→3.14 (399,73 bis 399,90): Das Laken ist ein weißes Brett mit harter Kante, es schneidet deinen Mantel ab.
+- 2.38→3.01, mit dem Stand von `s2.mjs` von 10:41 geprüft: Sein Spiegelbild in der Pfütze wird der Mann im Morgenlicht, an derselben Stelle. Sehr gut. Nur seine Hose wechselt von
+  Lavendel auf Kobaltblau.
+
+**Farbe**
+- Das grüne Zimmer in 3.24 und die satten Wiesen in 3.18 und 3.28 fallen aus der Palette. Etwas wärmer und grauer.
+- 3.21 (430,8): In der Nacht leuchtet der Fensterrahmen weiter hell.
+
+### Messwerte
+
+| Werkzeug | Ergebnis |
+|---|---|
+| `calm.py` | 0,1 % still. Vorgabe (unter 5 %, keine über 2 s) erfüllt. 4 harte Schnitte, alle am Clip (378,27 · 379,53 · 382,87 · 387,20). Bewegung im Mittel 1,17, Spitzen 4,26, Helligkeit 148 von 255. |
+| Eigene Messung, 2-Sekunden-Fenster ohne Korn | Keine Stelle steht. Am ruhigsten: 451,5 bis 453,5 (3.26, nur 18 % der Fläche ändern sich), 414,2 bis 416,2 (3.17, 31 %), 388,0 bis 390,0 (3.11, 24 %). |
+| `smooth.py` | 5572 Bilder, mittlerer Bildunterschied 3,77 (Hook 3,84, Station 1 5,45, Station 2 4,31). Kein Sprung gemeldet. 509 Meldungen über der Schwelle, sie liegen in Kamerafahrten und Übergängen, die größten vier sind die Clipschnitte. |
+| `textcheck.mjs`, alle 0,5 s | Eine Meldung: HIS REASON bei 344,0 (y 939), während die Kamera vorbeifährt. Harmlos. |
+| Nähte | 2.38→3.01 geprüft. 3.47→4.01 offen, `s4.mjs` ist im Bau. |
+
+### Behalten
+
+Lampe aus auf „up“ und der Schwenk zu deinem Tisch · Siegel wird Sonne, Handtuch als Gebirge (3.04) · Hausfronten klappen auf, die Lichtlinie findet die Zimmer (3.05, 3.06) · Wäscheleine
+(3.07) · Wachstumsstriche und der Ring, der von oben kommt und stecken bleibt (3.11, 3.12) · Generationen von Händen an einer Stoffbahn (3.14, 3.15) · Wiese mit deinen Vorfahren
+und niemand hinter der Scheibe (3.18) · Dominosteine durch die Nacht (3.19 bis 3.21) · NEXT TO NOTHING, dann zwei gegen fünfzehn Münzen (3.22, 3.25) · Riemann links, Puppenmantel
+rechts (3.28) · leere Marke wird Uhr ohne Zeiger (3.30) · Schärfe wandert zur Tochter, ihre Blase wächst aus dem Bild (3.32, 3.33) · zwei Puppenhauszimmer (3.36, 3.37) · Lichtspalt
+wird die neunte Zeile, der Strich teilt sich in drei (3.38) · Kasten wird Abendessen (3.40) · von oben ein Strich, von der Seite ein Leben (3.42) · Licht unter der Tür geht aus
+(3.44) · Türen gehen auf „every day“ auf (3.46) · dein langer Schatten (3.47).
+
+### Reihenfolge für Runde 2
+
+1. Kleine Eingriffe: „Muss weg“ 1 bis 4, 6 und 7, dazu Kamera, Kasten und Licht in 3.39 (Bild 4).
+2. Diagramm und Wow-Moment 3.26 und 3.27 (Bild 1).
+3. Handtuch in 3.23 bis 3.25 (Bild 2) und du am Bett in 3.13 (Bild 3).
+4. Haken in 3.17 (Bild 5).
+5. Aus „Wäre schöner“ zuerst 3.07, 3.02, 3.44 und 3.46.
+
+Mit 1 bis 4 ist eine 8,2 bis 8,5 erreichbar.
