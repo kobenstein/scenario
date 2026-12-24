@@ -1,0 +1,118 @@
+{
+ "C5": {
+  "file": "C5.mp4",
+  "in": 0,
+  "out": 5.83,
+  "raw": "C5.mp4",
+  "seg": [
+   [
+    9.62,
+    15.45
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C4": {
+  "file": "C4.mp4",
+  "in": 0,
+  "out": 6.55,
+  "raw": "C4.mp4",
+  "seg": [
+   [
+    22.5,
+    29.05
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C7": {
+  "file": "C7.mp4",
+  "in": 0,
+  "out": 13.5,
+  "raw": "C7.mp4",
+  "seg": [
+   [
+    5.85,
+    19.35
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C10": {
+  "file": "C10.mp4",
+  "in": 0,
+  "out": 8.3,
+  "raw": "C10.mp4",
+  "seg": [
+   [
+    5.95,
+    14.25
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C3": {
+  "file": "C3.mp4",
+  "in": 0,
+  "out": 13.86,
+  "raw": "C3.mp4",
+  "seg": [
+   [
+    8.75,
+    14.55
+   ],
+   [
+    15.32,
+    21.4
+   ],
+   [
+    22.72,
+    24.7
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C2": {
+  "file": "C2.mp4",
+  "in": 0,
+  "out": 7.95,
+  "raw": "C2.mp4",
+  "seg": [
+   [
+    15.55,
+    23.5
+   ]
+  ],
+  "voice_isolated": true
+ },
+ "C8": {
+  "file": "C8.mp4",
+  "in": 0,
+  "out": 9.98,
+  "raw": "C8b.mp4",
+  "seg": [
+   [
+    3.98,
+    9.86
+   ],
+   [
+    11.3,
+    15.4
+   ]
+  ],
+  "voice_isolated": false
+ },
+ "C1": {
+  "file": "C1.mp4",
+  "in": 0,
+  "out": 9.3,
+  "raw": "C1.mp4",
+  "seg": [
+   [
+    12.9,
+    22.2
+   ]
+  ],
+  "voice_isolated": true
+ }
+}
