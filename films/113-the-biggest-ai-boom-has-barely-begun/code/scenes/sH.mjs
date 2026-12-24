@@ -1,5 +1,5 @@
 // scenes/sH.mjs · film 113 · the hook, H.01 to H.35 (0:00 to 1:42). Places and things: lib/sH_parts.mjs; here only what happens when.
-import { W, H, P, q4, s2, xo, c3o, c3i, bk, at, osc, glide, lin, mix, clamp, rgba, form, sh, halo, blob, circlePts, limb, stage, layer, type, scaled, personF, personS, personT, STRIDE, memo, canvas } from '../lib/kit.mjs';
+import { W, H, P, q4, s2, xo, c3o, c3i, bk, at, osc, glide, lin, mix, clamp, rgba, form, sh, halo, blob, circlePts, limb, stage, layer, type, scaled, personF, personS, personT, STRIDE, memo, canvas, freeze } from '../lib/kit.mjs';
 import { WHO } from '../lib/props.mjs';
 import * as S from '../lib/sH_parts.mjs';
 
@@ -220,16 +220,16 @@ export default () => {
   });
 
   // H.20 – H.22 · a year of sand towers, the wave of one day stands over them · down into the sand: a clue · the rocket has been washed up, its glass goes out
-  const planted = (t, s) => { const year = s.w('a year') + .1, f = lin(year, year + .55, t), go = q4(lin(year - .55, year, t)), [x, y] = S.towerTop(11), a = f > 0 ? .5 * (1 - xo(f)) : mix(.12, .5, go), foot = [mix(1664, x, go), mix(700, y + 26, go) - 90 * Math.sin(Math.PI * go)], on = (k) => [foot[0] + Math.sin(a) * k + 5, foot[1] - Math.cos(a) * k]; return { f, a, foot, hands: [on(38), on(66)] }; };
+  const planted = (t, s) => { const year = s.w('a year') + .1, f = lin(year, year + .55, t), go = q4(lin(year - .55, year, t)), [x, y] = S.towerTop(11), a = f > 0 ? .34 * (1 - xo(f)) : mix(.12, .34, go), foot = [mix(1664, x, go), mix(700, y - 10, go) - 90 * Math.sin(Math.PI * go) + 42 * xo(f * 1.6)], on = (k) => [foot[0] + Math.sin(a) * k + 5, foot[1] - Math.cos(a) * k]; return { f, a, foot, hands: [on(mix(38, 62, xo(f))), on(mix(66, 90, xo(f)))] }; };
   add('H.20', {
     draw(ctx, t, s) {
       const start = s.w('start'), can = s.w('can’t'), day = s.w('a day'), h21 = s.r('H.21'), clue = s.w('clue'), h22 = s.r('H.22'), save = s.w('save'), team = s.w('team'), F = planted(t, s), f = F.f, can2 = c3i(lin(can + .3, day - .05, t)), scare = s2(lin(can + .2, day, t));
       const [z, x, y] = glide(t, [[s.a - .4, [1.05, 0, 14]], [s.a + 1.2, [1, 0, 0]], [h21 - .22, [1.03, 0, 0]], [clue + .02, [1.12, 20, 590]], [h22 - .24, [1.13, 30, 604]], [h22 + .5, [1.62, 260, 60]], [s.b + .5, [1.66, 276, 56]]]);
-      S.beach(ctx, t, { cam: { z, x, y }, towers: (i) => at(t, start - .12 + .158 * i, .5), flag: f, wave: glide(t, [[can - .28, 0], [can + .5, .5], [day + .04, 1], [s.b + 1, 1.03]]), day1: lin(day - .12, day + .5, t),
+      S.beach(ctx, t, { cam: { z, x, y }, towers: (i) => at(t, start - .12 + .158 * i, .5), flag: f ? [...F.foot, F.a] : null, wave: glide(t, [[can - .28, 0], [can + .5, .5], [day + .04, 1], [s.b + 1, 1.03]]), day1: lin(day - .12, day + .5, t),
         sky: (c) => { const u = at(t, s.w('a year') + .02, .5); S.put(c, S.word('1 YEAR', 520, '#ffe9c0', {}, sh(0, 40, 0, -300, '#f08a5c', .85)), 830, 560 + 700 * Math.max(1 - u, can2)); },
         front: (c) => {
-          if (!f) S.pennant(c, t, ...F.foot, F.a); const h = F.hands.map((p, i) => [mix(p[0], 1698 - 8 * i, scare), mix(p[1], 640 - 40 * i, scare)]);
-          S.doer(c, 1724 + 24 * scare, S.groundY(1724), 300, { flip: true, to: h, lean: (f ? .5 : .2) * (1 - scare) - .75 * scare, nod: -.5 * scare, t, l: .4, r: 1 });
+          if (!f) S.pennant(c, t, ...F.foot, F.a);
+          S.doer(c, 1724 + 8 * scare, S.groundY(1724), 300, { flip: true, to: F.hands, lean: (f ? .5 : .2) * (1 - scare) - .8 * scare, nod: -.5 * scare, t, l: .4, r: 1 });
           if (y > 0) { const u = at(t, clue - .1, .5, (v) => bk(v, 1.1)), g = lin(clue, clue + .55, t); halo(c, 1300, 1030, 560, P.g1, .5 * u, { grain: .3 }); S.ruleEnd(c, 1400 - 30 * u, 1420 + 210 * (1 - u), -.62 + .30 * u, 560, g < 1 ? g : -1); S.put(c, S.word('ONE CLUE', 262, '#ffe3a0', {}, sh(900, 0, 300, 0, '#fffaf0', .7)), 222, 1225, { align: 'left', a: lin(clue - .06, clue + .06, t) }); }
         } });
       // close to the sand: the rocket has been washed ashore; the thin water of the wave runs over it and the glass goes dark
@@ -238,20 +238,21 @@ export default () => {
         S.gauge(ctx, 1330, 560, 1, { rot: .16, v, on: 1 - wet(1330) }); S.mic(ctx, 250, 792, 1.02, { rot: 1.16, on: 1 - wet(760), t }); S.heap(ctx, 1370, 850, 400, 74); S.heap(ctx, 330, 858, 300, 96); S.heap(ctx, 760, 850, 210, 40); S.film(ctx, t, x1, 812); ctx.restore(); }
     },
     fast: (s) => [[s.r('H.21') - .15, s.w('clue') + .02], [s.r('H.22') - .2, s.r('H.22') + .5]],
-    // the clue is a ruler: it falls through the picture like a barrier, behind it is morning
-    out: { k: 'fn', lead: .56, dur: .84, fn: (ctx, u, dA, dB) => S.rulerFalls(ctx, u < .78 ? c3i(u / .78) : 1 - .012 * Math.sin(Math.PI * lin(.78, 1, u)), dA, dB) },
+    // the clue is a ruler: it shoots in across the water, somebody of twenty stands on it, behind it is morning
+    out: { k: 'fn', lead: .64, dur: .86, fn: (ctx, u, dA, dB, t, s) => { if (u >= 1) return dB(ctx); const n = { ...s, w: (p) => s.T.G(p, 1, s.b - 1), b: s.r('H.24') }; S.rulerIn(ctx, t, u, dA, (c) => ages23(c, t, n, 1), (c) => ages23(c, t, n, 2)); } },
   });
 
   // the card of H.24: it turns on "opposite" and makes room for the crown on "told"
   const pose24 = (t, s) => { const op = s.w('opposite'), told = s.w('told'), h25 = s.r('H.25'), room = q4(lin(told - .62, told + .1, t)) * (1 - s2(lin(h25 - .18, h25 + .3, t))); return { rot: Math.PI * soft(lin(op - .34, op + .42, t)) + .008 * Math.sin(t * .9), s: (1 - .20 * Math.sin(Math.PI * lin(op - .34, op + .42, t))) * (1 - .115 * room) * (1 + .012 * lin(s.r('H.24'), s.r('H.26'), t)), y: S.CARD[1] + 46 * room }; };
   // H.23 · the ruler of ages: one person walks from 20 to 45, a tower for every year; on "forty-five" the tower of 45 shoots up under the feet
+  const ages23 = (ctx, t, s, part = 0) => {
+    const go = s.r('H.23') - .1, land = s.w('forty-five'), stop = land - .12, age = 20.6 + 24.4 * lin(go, stop, t) ** 1.02, k = q4(lin(land - .78, land + .34, t)), top = t < land - .04 ? 0 : t < land + .5 ? bk(lin(land - .04, land + .5, t), 1.1) : 1, z = mix(1.22, .56, k) * (1 + .012 * lin(land, s.b, t));
+    const mid = mix(age - 160 / S.YEAR / 1.22, 45 - 110 / S.YEAR / .56, k), avg = s.w('average');
+    S.ages(ctx, t, { mid, z, age, part, walk: clamp((stop - t) * 7), top, num: k, nx: mix(120, 236, k), tag: lin(avg - .06, avg + .4, t), src: s2(lin(land + .5, land + .9, t)), on: lin(land + .2, land + 1, t), curve: s2(lin(land + .5, land + 1.25, t)),
+      grown: (a) => { const dt = (stop - go) / 24.4, pass = go + (a - 20.6) * dt; return a <= 45 ? at(t, pass + .05, .5) : at(t, land - .1 + .028 * (a - 45), .5); } });
+  };
   add('H.23', {
-    draw(ctx, t, s) {
-      const go = s.r('H.23') - .1, land = s.w('forty-five'), stop = land - .12, age = 20.6 + 24.4 * lin(go, stop, t) ** 1.02, k = q4(lin(land - .78, land + .34, t)), top = t < land - .04 ? 0 : t < land + .5 ? bk(lin(land - .04, land + .5, t), 1.1) : 1, z = mix(1.22, .56, k) * (1 + .012 * lin(land, s.b, t));
-      const mid = mix(age - 160 / S.YEAR / 1.22, 45 - 110 / S.YEAR / .56, k);
-      S.ages(ctx, t, { mid, z, age, walk: clamp((stop - t) * 7), top, num: k, nx: mix(120, 236, k), src: s2(lin(land + .5, land + .9, t)), on: lin(land + .2, land + 1, t), curve: s2(lin(land + .5, land + 1.25, t)),
-        grown: (a) => { const dt = (stop - go) / 24.4, pass = go + (a - 20.6) * dt; return a <= 45 ? at(t, pass + .05, .5) : at(t, land - .1 + .028 * (a - 45), .5); } });
-    },
+    draw: (ctx, t, s) => ages23(ctx, t, s),
     fast: (s) => [[s.w('forty-five') - .5, s.w('forty-five') + .4]],
     // the golden tower was the edge of a card: it turns to face us
     out: { k: 'fn', lead: .5, dur: .78, fn: (ctx, u, dA, dB, t, s) => { const e = soft(u), q = pose24(t, s), w = mix(78, S.CARD[2] * q.s, c3i(clamp(u * 1.12)) * .5 + .5 * e), h = mix(426, S.CARD[3] * q.s, s2(u * 1.3)), x = mix(1070, S.CARD[0], e), y = mix(513, q.y, s2(u * 1.3)); if (u > .98) return dB(ctx); dA(ctx); ctx.save(); ctx.globalAlpha *= s2(lin(.5, .86, u)); S.table(ctx); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(u * 6); ctx.translate(x, y); ctx.rotate(q.rot * e); ctx.scale(w / S.CARD[2], h / S.CARD[3]); ctx.translate(-S.CARD[0], -S.CARD[1]); S.face(ctx, 0); ctx.fillStyle = rgba('#eba52e', 1 - s2(lin(.12, .8, u))); ctx.fillRect(S.CARD[0] - S.CARD[2] / 2 - 2, S.CARD[1] - S.CARD[3] / 2 - 2, S.CARD[2] + 4, S.CARD[3] + 4); ctx.restore(); } },
@@ -276,10 +277,17 @@ export default () => {
   add('H.26', {
     draw(ctx, t, s) {
       const ago = s.w('ago'), sf = s.w('San Francisco'), one = s.w('one moment'), h27 = s.r('H.27'), few = s.w('young'), right = s.w('right'), U = (t0, d = .55) => bk(lin(t0, t0 + d, t), 1.2);
-      const [z, x, y] = glide(t, [[s.a - .4, [1.06, 0, 0]], [one, [1, 0, 0]], [h27 + .1, [1.04, 6, 8]], [few + .75, [1.44, 50, 122]], [s.b + .5, [1.52, 50, 118]]]), dim = s2(lin(one - .3, one + .25, t)), pop = bk(lin(few - .1, few + .35, t), 1.2), f = bk(lin(right - .06, right + .22, t), 1.4), they = s.w('they'), full = lin(right + .1, they + .1, t), rain = (v) => lin(right - .55, right - .25, v) * (1 - lin(they - .55, they - .25, v)), heavy = lin(right, right + .3, t) * (1 - lin(they - .1, they + .25, t)), go = Math.max(0, t - they), dx = 235 * (go - .3 * (1 - Math.exp(-go / .3))), amp = 1 - Math.exp(-go / .2), step = (h) => dx / (STRIDE * h);
+      const [z, x, y] = glide(t, [[s.a - .4, [1.06, 0, 0]], [one, [1, 0, 0]], [h27 + .1, [1.04, 6, 8]], [few + .75, [1.70, 50, 190]], [s.b + .5, [1.80, 58, 192]]]), dim = s2(lin(one - .3, one + .25, t)), pop = bk(lin(few - .1, few + .35, t), 1.2), f = bk(lin(right - .06, right + .22, t), 1.4), they = s.w('they'), full = lin(right + .1, they + .1, t), rain = (v) => lin(right - .55, right - .25, v) * (1 - lin(they - .55, they - .25, v)), heavy = lin(right, right + .3, t) * (1 - lin(they - .1, they + .25, t)), go = Math.max(0, t - they), dx = 235 * (go - .3 * (1 - Math.exp(-go / .3))), amp = 1 - Math.exp(-go / .2), step = (h) => dx / (STRIDE * h);
       S.popup(ctx, t, { cam: { z, x, y }, dim, up: (n) => ({ hill: U(s.a - .2), slope: U(s.w('couple') - .04), row: U(s.w('years') - .06), tree: U(ago - .06), bridge: U(sf - .1, .65) })[n],
-        on: (c) => { if (pop <= 0) return; const [X, Y] = S.SPOT, top = Y - 214 - 232 * .8; S.goldRain(c, t, X, 150, -420, top + 20, rain); c.save(); c.translate(X + dx, Y); c.scale(1, pop); c.rotate(.022 * amp * Math.sin(4 * Math.PI * step(204))); c.translate(-X, -Y); halo(c, X, Y - 330, 330, P.g1, .55 * amp, { grain: .3 }); S.brolly(c, X + 4, Y - 92, .56, { f, full: full * f }); const jolt = 3 * heavy * Math.sin(t * 33) + 4 * amp * Math.sin(4 * Math.PI * step(204));
-          S.doer(c, X - 92, Y + 6, 204, { who: WHO.coderHood, to: [[X - 6, Y - 170 + jolt], [X - 4, Y - 196 + jolt]], lean: .3 + .5 * amp, ph: step(204), amp, t, l: .4, r: 1 }); S.doer(c, X + 96, Y + 4, 208, { who: WHO.coder, flip: true, to: [[X + 12, Y - 160 + jolt], [X + 10, Y - 186 + jolt]], lean: .3 - .5 * amp, ph: -step(208), amp, t: t + 1, l: 1, r: .4 }); fade(c, lin(.34, .26, go), (k) => personT(k, X + 2, Y + 14, 200, { ...WHO.coder, t, u: 1 - s2(go / .22), side: 1, l: .8, r: .8 })); fade(c, s2(lin(.16, .26, go)), (k) => personS(k, X + 2, Y + 14, 200, { ...WHO.coder, arms: 'down', ph: step(200), amp: amp * s2(lin(.2, .5, go)), t, l: .8, r: .8 })); c.restore(); } });
+        on: (c) => {
+          // the umbrella over three heads is turned over the moment it rains gold: all three hold its rim like a jumping sheet, then they carry the full bowl away
+          if (pop <= 0) return; const [X, Y] = S.SPOT, turn = Math.min(1.04, bk(lin(right - .14, right + .20, t), 1.3)), v = clamp(turn), grab = s2(lin(right - .04, right + .20, t)), wide = s2(lin(right - .20, right + .16, t)), greed = s2(lin(right + .5, they, t)), load = full * v, k = .5, R = 290 * k, jolt = 2.4 * heavy * Math.sin(t * 33) + 3.5 * amp * Math.sin(4 * Math.PI * step(204)), mid = mix(Y - 212, Y - 170, turn) - 30 * Math.sin(Math.PI * v) + 9 * load + jolt * v, rim = mid + 75 * k;
+          S.goldRain(c, t, X, 122, -420, mix(Y - 318, rim + 4, v), rain); c.save(); c.translate(X + dx, Y); c.scale(1, pop); c.rotate(.018 * amp * Math.sin(4 * Math.PI * step(204))); c.translate(-X, -Y); form(c, (q) => q.ellipse(X, Y + 12, mix(120, R + 74, wide), 24, 0, 0, 7), rgba('#3a2a5c', .34));
+          const xl = X - mix(82, R + 38, wide) + 12 * greed, xr = X + mix(86, R + 42, wide) - 12 * greed, on = (q, far) => [X + q * R * (far ? .95 : .90), rim + (far ? -5 : 9)], hang = (x) => [x, Y - 88], hands = (x, q) => [along(hang(x + 5 * q), on(-q, 0), grab), along(hang(x + 9 * q), on(-q, 1), grab)], walk = { amp: Math.max(amp, .8 * Math.sin(Math.PI * wide)), t };
+          S.doer(c, xl, Y + 4, 204, { who: WHO.coderHood, to: hands(xl, 1), lean: .2 + .5 * greed + .4 * amp, nod: .5 * greed, ph: step(204) - (X - xl) / (STRIDE * 204), ...walk, l: .4, r: 1 }); S.doer(c, xr, Y + 3, 208, { who: WHO.coder, flip: true, to: hands(xr, -1), lean: .2 + .5 * greed - .3 * amp, nod: .5 * greed, ph: -step(208) - (xr - X) / (STRIDE * 208), ...walk, t: t + 1, l: 1, r: .4 });
+          halo(c, X, rim - 30, 260, P.g1, .55 * load, { grain: .3 }); const [K0, K1, K2] = WHO.coder.look.coat, x0 = X + 2, y0 = Y + 20, arms = () => { for (const q of [-1, 1]) { const E = [mix(x0 + q * 29, X + q * 52, grab), mix(y0 - 124, y0 - 116, grab)], h = along([x0 + q * 10, y0 - 130], [X + q * 62, rim + 18], grab); form(c, limb([[x0 + q * 19, y0 - 154], E, h], [9.4, 8.8, 6.4], 10), K0, sh(E[0] - q * 4, E[1] + 14, E[0], E[1] - 14, K2, .7), sh(E[0] + q * 12, 0, E[0] - q * 4, 0, K1, .8)); form(c, circlePts(...h, 7, 14), WHO.coder.look.skin[0], sh(h[0], h[1] - 8, h[0], h[1] + 4, WHO.coder.look.skin[1], .8)); } };
+          if (grab < .3) arms(); S.brolly(c, X + 2, mid, k, { turn, full: load }); personF(c, x0, y0, 202, { ...WHO.coder, back: 1, arms: 'none', ph: step(202), amp: .8 * amp, lean: 14 * amp, t, l: .8, r: .8 }); if (grab >= .3) arms(); c.restore();
+        } });
       const u = at(t, one - .06, .5), gone = c3i(lin(few - .12, few + .3, t)); if (u > 0 && gone < 1) layer(ctx, { z, x, y }, .3, (c) => { c.beginPath(); c.rect(-200, -400, 2400, 696); c.clip(); S.put(c, S.word('ONE MOMENT', 232, '#ffe3a0', {}, sh(0, 20, 0, -140, '#fffaf0', .7)), 120, 262 + 260 * (1 - u) - 420 * gone, { align: 'left' }); });
     },
     fast: (s) => [[s.w('young') - .1, s.w('young') + .75]],
@@ -299,8 +307,8 @@ export default () => {
   // H.29 · the closed story on your back, uphill · H.30 · it slides off and crashes across the path like a barrier
   const walk29 = (t, a) => { const v = (t - a) * .92; return v + .045 * Math.sin(4 * Math.PI * v); }, X29 = 930, along = (a, b, e) => a.map((v, i) => mix(v, b[i], e)), LIES = [960, 798, .98, .022], OFF = .24, ring2 = (d) => (d > 0 ? 1.6 * (1 - Math.exp(-14 * d)) * Math.exp(-2.6 * d) + .5 * (1 - Math.exp(-4 * d)) : 0);
   add('H.29', {
-    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + .54 || t > off }); },
-    out: { k: 'fn', lead: OFF, dur: OFF + .64, fn: (ctx, u, dA, dB, t, s) => { const from = S.loadAt(X29, walk29(s.b - OFF, s.a)), near = [900, 560, 3.3, -.16], M = .52; u < M ? dA(ctx) : dB(ctx); S.slab(ctx, ...(u < M ? along(from, near, c3i(u / M)) : along(near, LIES, s2((u - M) / (1 - M)) ** 1.4))); fade(ctx, 1 - s2(u / .14), (c) => S.carrying(c, t, X29, walk29(t, s.a), { slip: s2(lin(s.b - OFF, s.b - OFF + .3, t)), bare: 1 })); } },
+    draw(ctx, t, s) { const ph = walk29(t, s.a), off = s.b - OFF; S.uphill(ctx, t, ph * STRIDE * 440, s2(lin(s.w('why'), s.w('late') + .5, t))); S.carrying(ctx, t, X29, ph, { slip: s2(lin(off, off + .3, t)), bare: t < s.a + .54 || t > off, load: s2(lin(s.a + .22, s.a + .54, t)) * (1 - s2(lin(off, off + .28, t))) }); },
+    out: { k: 'fn', lead: OFF, dur: OFF + .64, fn: (ctx, u, dA, dB, t, s) => { const from = S.loadAt(X29, walk29(s.b - OFF, s.a)), near = [900, 560, 3.3, -.16], M = .52; u < M ? dA(ctx) : dB(ctx); S.slab(ctx, ...(u < M ? along(from, near, c3i(u / M)) : along(near, LIES, s2((u - M) / (1 - M)) ** 1.4))); fade(ctx, 1 - s2(u / .14), (c) => S.carrying(c, t, X29, walk29(t, s.a), { slip: s2(lin(s.b - OFF, s.b - OFF + .3, t)), bare: 1, cast: 0 })); } },
   });
 
   // evening falls on the path (u 0 … 1): the sun shrinks to the spark of an idea, the closed story becomes the desk you sit down at
@@ -331,8 +339,8 @@ export default () => {
   // H.32 · the thought becomes a note. Three newer ones push it down and it goes grey
   add('H.32', {
     draw(ctx, t, s) { const ty = s.w('typed'), n = [s.w('note'), s.w('never'), s.w('again')]; S.nightDesk(ctx, 1 + .012 * lin(s.a + .35, s.b, t)); S.notes(ctx, t, S.FULL, { typed: lin(ty, n[0] - .3, t), push: n.map((w) => c3o(lin(w - .12, w + .3, t))), age: s2(lin(n[0], n[2] + .3, t)), glow: 0 }); },
-    // the cards widen into the slats of a shutter; it rolls up in front of a lit window
-    out: { k: 'fn', lead: .42, dur: 1.12, fn: (ctx, u, dA, dB) => { if (u < .34) { dA(ctx); return S.slats(ctx, S.noteTops([1, 1, 1]), u / .34); } dB(ctx); S.shutter(ctx, 1330 * s2(lin(.33, 1, u))); } },
+    // the notes are the front of a shutter: slat by slat they tip away from the top down, warm light comes through, and it runs up in front of a lit window
+    out: { k: 'fn', lead: .46, dur: 1.02, fn: (ctx, u, dA, dB, t, s) => { const d = t - s.b + .46, v = lin(.27, 1.0, d), [im, b] = nextPage(); if (d < .5) { b.reset(); dA(b); freeze(im); } dB(ctx); S.shutter(ctx, im, (i) => s2((d - .013 * i) / .17), 1190 * (.45 * v + .55 * s2(v))); } },
   });
 
   // H.33 · exactly your machine stands finished in a lit window, a ribbon on it, people queue; you walk past with your head down
