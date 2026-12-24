@@ -52,4 +52,5 @@ Harter Schnitt genau an der Marke, mit Formreim: {1. 2:46 nach 1.20: zurückgesc
 {Was das Bild nicht behaupten darf, je Zeile. Quelle: Faktencheck.} Firmennamen nur als Text, keine Logos, keine Porträts.
 
 ## Nicht wiederholen
-{Motive der letzten fünf Filme und der Referenzbilder in bausatz/referenz/.}
+{Vor dem Bau die ganze Bildliste gegen `films/MOTIVE.md` prüfen und jedes vergebene Bild neu planen. Dann Leitbild, feste Zeichen und die stärksten Einzelbilder dieses Films dort eintragen.
+Hier steht nur, was knapp daneben liegt: welches Ding auch ein anderer Film hat und worin es sich hier unterscheidet.}

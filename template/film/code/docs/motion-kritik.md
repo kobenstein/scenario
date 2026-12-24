@@ -10,17 +10,25 @@ Werkzeuge: `pruefen.mjs` {Funde} · `pruefen.py` {Sprünge, Blitze, harte Schnit
 | | Note |
 |---|---|
 | Bild zeigt den Satz | |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe (neben den Referenzbildern, ohne Blick auf das Motiv) | |
+| Eigene Motive (gegen `films/MOTIVE.md`, vor den Referenzbildern benotet) | |
 | Bewegung und Kamera | |
 | Übergänge | |
 | Abwechslung | |
 | **Gesamt** | |
 
-{Zwei Sätze: Was trägt, was hält die Station von der 8 ab, welches Bild fiele neben den Referenzbildern ab?}
+{Zwei Sätze: Was trägt, was hält die Station von der 8 ab, welches Bild ist schwächer gezeichnet als die Referenz?}
+
+### Motiv-Abgleich
+{Nur die Treffer. Kein Treffer: „Alle Bilder eigen“.}
+
+| Zeile | Bild | steht schon bei | Muss: neu als |
+|---|---|---|---|
 
 ### Die fünf schwächsten Szenen
 **1. {Zeile} {Name} · {Zeit}**
 Was stört: {mit Zeit}
-Stattdessen: {anderes Bild}
+Stattdessen: {anderes Bild aus der Welt dieses Films}
 Code: {Datei:Zeile}
 
 ### Muss
