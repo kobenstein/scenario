@@ -70,7 +70,7 @@ M0 Hook 0,00 (#98 M0) · M1 Kapitel 1 ab „That sounds like a question for a la
 - **Retakes (v1 -> gewählt), 15 Varianten erzeugt, 5 übernommen:** t14 sagte „lad“ statt „lab“ (wizper und Whisper) -> seed 4302 (alle drei seeds sagen „lab“) · t17 „The switches were real.“ hauchig (+6,9) -> seed 4303 (+5,4) · t42 „The cut.“ hauchig (+5,6) -> seed 4303 (unmarkiert) · t25/t45 Kurs-Satz v1 224 wpm und zweimal derselbe Take -> t25 seed 4302 (215 wpm), t45 seed 4304 (224 wpm), plus Atem (oben). Probiert und v1 behalten: t18 „Machines don't search like that.“ und t28 „By sixty, much of it has turned to fat.“ (+6,6…+7,2 auf allen drei seeds: Zischlaute, kein Hauch).
 - Hauch (`check_takes.py`): übrig t18 +6,6 und t28 +6,3 (s. o.), t17 +5,4.
 - Sprechtempo Median 182 wpm (Wörter pro Take-Dauer).
-- Mix −14,0 LUFS, True Peak −1,4 dBTP (m4a −1,2); Untertitel 672 Cues ≤ 34 Zeichen; clip_check GRÜN.
+- Mix −14,0 LUFS, True Peak −1,4 dBTP (m4a −1,2); Untertitel 667 Cues ≤ 34 Zeichen; clip_check GRÜN.
 
 ## Ohr-Abnahme offen
 t14 (seed 4302, „lab“), t17/t42 (Retakes), t18/t28 (Zischlaute oder Hauch?), t25/t45 (Kurs-Satz mit Atem), Aussprache Zhavoronkov / rentosertib / Kaeberlein / Insilico, C4 (Vocals-Stem: Artefakte?), Musik M5/M6 (Vocals-Reste nach dem Abzug), Schleifen in M2/M3/M5, Musikwechsel an den Mid-Roll-Schnitten (1,4 s Überblendung), SFX-Auswahl (tick, pages).

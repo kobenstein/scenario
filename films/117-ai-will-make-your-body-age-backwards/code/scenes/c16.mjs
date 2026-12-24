@@ -100,11 +100,11 @@ export default async function c16(Tm, R) {
         ctx.fillStyle = K.lin(ctx, hx - 115, hy - 80, hx + 115, hy + 90, [[0, '#c9a26a'], [1, '#8f6c3e']]); ctx.fillRect(hx - 115, hy - 60, 230, 165); ctx.fillStyle = rgba('#5a4428', .5); ctx.fillRect(hx - 115, hy - 60, 230, 10);
         caps(ctx, 'PAST 40', hx, hy + 40, span(t, tForty - .2, tForty + .3), { size: 34, col: '#3a2a16', align: 'center', spacing: .2 });
         K.du(ctx, X, Y, Hh, { view: 'side', dir: 1, hood: false, armR: arm, armL: [arm[0] - .06, arm[1] - .04], lean: .25 * (1 - lk), light: 1, back: .5, rim: mixHex(GOLD.lit, DAWN.sun, .5) });
-        const br = span(t, tKeep - .4, tKeep + .2); if (br > 0) { const x0 = 1420, y0 = 250, w = 440 * expoOut(br);
+        const br = span(t, tKeep - .4, tKeep + .2), bOut = 1 - span(t, tOwn - .85, tOwn - .4);   /* master check: the bars fade before the pan carries them under the next echo */ if (br > 0 && bOut > 0) { ctx.save(); ctx.globalAlpha *= bOut; const x0 = 1420, y0 = 250, w = 440 * expoOut(br);
           ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.roundRect(x0, y0, w, 42, 8); ctx.fill(); caps(ctx, 'MUSCLE YOU KEEP', x0, y0 - 20, br, { size: 28, col: GOLD.lit, spacing: .18 });
           const b2 = span(t, tNoDrug - .4, tNoDrug + .2); caps(ctx, '=', x0 + 220, y0 + 104, b2, { size: 48, col: P.cream, align: 'center' });
           ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = rgba(CY.lit, b2); ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(x0, y0 + 140, 440 * expoOut(b2), 42, 8); ctx.stroke(); ctx.restore();
-          caps(ctx, 'NO DRUG HAS TO REBUILD', x0, y0 + 230, b2, { size: 28, col: CY.lit, spacing: .18 }); }
+          caps(ctx, 'NO DRUG HAS TO REBUILD', x0, y0 + 230, b2, { size: 28, col: CY.lit, spacing: .18 }); ctx.restore(); }
         ctx.restore(); }
       // S.11 A READING OF YOUR OWN? · S.12 the kit struck, the cuff and the suitcase stay, their numbers on a card · S.13 CRUDE · HONEST
       if (pan > 0) { ctx.save(); ctx.translate(1500 * (1 - pan), 0);
@@ -125,8 +125,8 @@ export default async function c16(Tm, R) {
         { a: tHands - .9, b: t08 + .05, big: 'Already', big2: [['in your ', null], ['hands', GOLDT]], size: 84, y: 300 },
         { a: tRew - .2, ca: tWork, b: t09 + .05, big: 'A rewind', caps: 'NEEDS SOMETHING TO WORK WITH', size: 84, y: 300 },
         { a: tLift - .3, ca: tForty, b: t10 + .05, big: [['Lift something ', null]], big2: [['heavy', GOLDT]], caps: 'ESPECIALLY PAST 40', size: 80, y: 300 },
-        { a: tKeep - .3, b: t11 + .05, big: 'Muscle you keep', big2: [['no drug ', null], ['rebuilds', GOLDT]], size: 76, y: 300 },
-        { a: tOwn - .3, b: t12 + .05, big: 'A reading', big2: [['of your ', null], ['own', GOLDT]], size: 84, y: 300 },
+        { a: tKeep - .3, b: Math.min(t11 + .05, tOwn - .5), big: 'Muscle you keep',   /* gone before the pan carries you under it */ big2: [['no drug ', null], ['rebuilds', GOLDT]], size: 76, y: 300 },
+        { a: tOwn + .05, b: t12 + .05, big: 'A reading',   /* master check: rises once the pan has carried you and the box past it (was tOwn - .3) */ big2: [['of your ', null], ['own', GOLDT]], size: 84, y: 300 },
         { a: tSkip - .2, ca: tBP, b: t13 + .05, big: 'Skip the kit', caps: 'KEEP THE PLAIN ONES', size: 84, y: 300 },
         { a: tCrude - .2, a2: tHon - .2, b: s.b + .3, big: 'Crude', big2: [['but ', null], ['honest', GOLDT]], size: 88, y: 300 },
       ]);

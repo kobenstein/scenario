@@ -1,5 +1,16 @@
 # Film 117 · AI Will Make Your Body Age Backwards · Bild (Code-Animation)
 
+> **Pausiert seit 24.12.2026, 11:46 Wien (Jakob). Diese Bild-Fassung ist die ALTE Fassung und wird nicht veröffentlicht.**
+> Jakob will den ganzen Animationscode mit Opus 5.6 auf Denkstufe max, auch den aus älteren Filmen übernommenen. Die Pipeline dafür
+> wird zuerst an #113 getestet, danach wird #117 neu gebaut. Bis dahin hier nichts weiterbauen und nichts rendern.
+>
+> - **Neu zu schreiben** (alle Bau- und Kritik-Agenten liefen auf Stufe high, nicht max): `scenes/c01…c16`, `scenes/hud.mjs`,
+>   `scenes/clips117.mjs`, `film.mjs`, `lib/f117_kit.mjs` und die unverändert übernommenen `lib/f10_editorial.mjs` (Film 10),
+>   `lib/base_kit.mjs` (Film 88), `lib/kit.mjs`, `lib/type.mjs` (Filme 13/16) sowie die Zeichenfunktionen in `engine.mjs` (#105).
+> - **Bleibt:** Skript (`../skript/vo-v6.txt`), Stimme, Musik, Mix und Untertitel (`audio/`), die fünf Interview-Clips, `render.mjs`.
+> - Stand der alten Fassung: alle 16 Chunks gebaut, unabhängige Motion-Kritik je ≥ 8, Bild in 1080p komplett gerendert (17:17).
+>   Der Master mit Ton und Untertiteln wurde beim Stopp abgebrochen und ist nicht verwendbar.
+
 Gerüst vom Bild-Lead (23.12.2026). Plan: **`docs/MOTION.md`** (Leitbild + Anker, Durchgangslinien, Bewegungs-DNA, Kapitel-Welten,
 Übergänge, Clip-Rahmen, Pflicht-Kritik). Shotliste: **`docs/shots.md`** (ein Satz = ein Bild, mit Typ, Marke, Chunk). Ton: `audio/`
 (gehört dem Ton-Agenten, nicht anfassen). Vorlage für Engine, Kit-Aufbau und Tools: Film #105.
