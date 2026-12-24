@@ -1,5 +1,5 @@
 // f118 kit · hands from close by: real forms with palm, fingers, thumb, nails, creases and a sleeve. Every pose has joints, so fingers can move.
-import { unloop, plate, P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
+import { unloop, patBand, plate, P, clamp, lerp, seg, E, sway, breath, ik, mixc, rgba, grad, poly, blob, circ, ell, rrect, join, spine, xf, solid, fill, clipTo, crescent, speck, speckR, wire, line, form, curve, lightDir } from './core.mjs';
 
 export const SKIN = {
   you: { fill: '#e7a25a', lit: '#ffdfae', shade: '#a75a30', dark: '#6a3324', line: '#8a4628', nail: '#f8cf98', nailLit: '#fff0cf', rim: '#fff1c4' },
@@ -29,7 +29,7 @@ export function digit(ctx, J, R, o = {}) {
   const b0 = S[0], nb = N[0], base = [], bq = o.full ? 1 : .55; for (let j = 1; j < 8; j++) { const a = Math.PI * j / 8, c = Math.cos(a), s = Math.sin(a) * bq; base.push([b0[0] - (nb[0] * c + nb[1] * s) * b0[2], b0[1] - (nb[1] * c - nb[0] * s) * b0[2], wt(0)]); }
   unloop(A); unloop(B); const pts = [...A, ...cap, ...B.reverse(), ...base];
   if (o.cast) { const d = o.castD ?? r1 * .5, [dx, dy] = lightDir(L, e[0], e[1]), cs = poly(pts.filter((p) => p[2] > .55)); clipTo(ctx, o.cast, () => { for (const q of [1.3, .9, .5]) { ctx.save(); ctx.globalAlpha *= .2; fill(ctx, (c) => cs(c, -dx * d * q, -dy * d * q), m.dark); ctx.restore(); } }); }
-  let fl = m.fill; if (o.melt) { const q = S[Math.round((n - 1) * (o.melt === true ? to * .85 : o.melt))]; fl = grad(ctx, b0[0], b0[1], q[0], q[1], [0, rgba(m.fill, 0)], [.35, rgba(m.fill, 0)], [1, rgba(m.fill, 1)]); }   // melt: the base dissolves into the palm below
+  let fl = m.fill; if (o.melt) { const q = S[Math.round((n - 1) * (o.melt === true ? to * .85 : o.melt))]; fl = grad(ctx, b0[0], b0[1], q[0], q[1], [0, rgba(m.fill, 0)], [o.melt0 ?? .35, rgba(m.fill, 0)], [1, rgba(m.fill, 1)]); }   // melt: the base dissolves into the palm below
   const sh = form(ctx, pts, { fill: fl, light: L, lit: m.lit, litW: r1 * (o.litW ?? .95), litA: o.litA ?? .85, shade: m.shade, shadeW: r1 * (o.shadeW ?? 1.25), shadeA: o.shadeA ?? .95, line: m.line, lineW: Math.max(1.4, r1 * .11), lineA: .75, rim: o.rim === null ? null : o.rim || m.rim, rimW: Math.max(1.2, r1 * .13), rimA: o.rimA ?? .85, inside: () => {
     for (const c of o.crease || []) { const i = Math.min(n - 2, Math.round(c * NB)), p = S[i], q = N[i], tx = q[1], ty = -q[0]; for (const [d, w, a] of [[-.16, .62, .5], [.14, .5, .34]]) { const pt = []; for (let j = -4; j <= 4; j++) { const v = j / 4; pt.push([p[0] + q[0] * v * w * p[2] + tx * (d + .14 * v * v) * p[2], p[1] + q[1] * v * w * p[2] + ty * (d + .14 * v * v) * p[2]]); } line(ctx, pt, m.line, Math.max(1, p[2] * .075), { a: a * (o.creaseA ?? 1) }); } }
     if (o.nail) { const tn = o.nail.turn ?? 0, ln = (o.nail.len ?? 1.5) * r1, fx = ne[1], fy = -ne[0], ox = e[0] + ne[0] * tn * r1 * .52, oy = e[1] + ne[1] * tn * r1 * .52, hw = r1 * .66 * (1 - Math.abs(tn) * .42), P2 = (a, b) => [ox + fx * a + ne[0] * b, oy + fy * a + ne[1] * b], f1 = r1 * (o.nail.over ?? .78), nl = blob([P2(f1, 0), P2(f1 * .8, hw * .72), P2(f1 * .2, hw), P2(f1 - ln * .72, hw * .9), P2(f1 - ln, hw * .34), P2(f1 - ln, -hw * .34), P2(f1 - ln * .72, -hw * .9), P2(f1 * .2, -hw), P2(f1 * .8, -hw * .72)], .95);
@@ -45,7 +45,9 @@ export function sleeve(ctx, x, y, a, w0, w1, len, o = {}) {
   for (let j = -4; j <= 4; j++) { const v = j / 4; q.push([-bow * w0 * (1 - v * v), v * w0, 1, Math.abs(j) === 4 ? 1 : 0]); }
   const lo = [], up = []; for (let i = 1; i <= 6; i++) { const u = i / 6, b = Math.sin(i * 2.3 + (o.p ?? 0)) * w0 * .05; lo.push([len * u, W(u) + b + sw, i === 6 ? 0 : 1]); up.unshift([len * u, -W(u) + Math.sin(i * 1.9 + 1 + (o.p ?? 0)) * w0 * .05 + sw, i === 6 ? 0 : 1]); }
   const c = curve(M([...q, ...lo, ...up].map((p) => [p[0], p[1]])).map((p, i) => { const s = [...q, ...lo, ...up][i]; return [p[0], p[1], s[2], s[3]]; }), .9, 8), S = (p) => M(p);
-  if (o.on) clipTo(ctx, o.on, () => { for (const d of [.34, .22, .11]) { ctx.save(); ctx.globalAlpha *= .22; fill(ctx, (g) => poly(c)(g, -Math.cos(a) * w0 * d, -Math.sin(a) * w0 * d), o.onCol || SKIN.you.dark); ctx.restore(); } }); if (o.only === 'cast') return null;
+  // shadow of the cuff on the hand (o.on): soft, stippled, one pass per band (many weak layers on top of each other would leave coloured steps)
+  if (o.on) clipTo(ctx, o.on, () => { const sh = poly(c), n = 9, ux = -Math.cos(a) * w0 * .44, uy = -Math.sin(a) * w0 * .44, g0 = ctx.globalAlpha, dk = o.onCol || SKIN.you.dark; for (let i = 1; i <= n; i++) { const p = i > 1 ? (i - 1) / n : -.25, k = 1 - (i - .5) / n; ctx.beginPath(); sh(ctx, ux * i / n, uy * i / n); sh(ctx, ux * p, uy * p); ctx.globalAlpha = g0 * .46 * k ** 1.3; ctx.fillStyle = dk; ctx.fill('evenodd'); ctx.globalAlpha = g0 * .7; ctx.fillStyle = patBand(dk, i, n, .55, .3); ctx.fill('evenodd'); } });
+  if (o.only === 'cast') return null;
   return form(ctx, c, { fill: m.fill, light: L, lit: m.lit, litW: w0 * .55, litA: .85, shade: m.shade, shadeW: w0 * .85, line: m.line, lineW: Math.max(1.5, w0 * .035), lineA: .7, rim: o.rim === null ? null : o.rim || m.rim, rimW: Math.max(1.4, w0 * .035), rimA: o.rimA ?? .8, inside: () => {
     // folds: soft valleys that start at one side and die out in the cloth
     for (const [u0, v0, u1, v1, wd] of [[.2, .98, .36, .05, .5], [.34, -1, .56, .1, .55], [.56, 1, .76, -.05, .6], [.78, -1, .95, .15, .5]]) { const up1 = [], dn = [], p0 = [len * u0, v0 * W(u0)], p1 = [len * u1, v1 * W(u1)], md = [len * lerp(u0, u1, .3), lerp(v0, v1, .65) * W(u0)]; for (let i = 0; i <= 12; i++) { const u = i / 12, A = (1 - u) ** 2, B = 2 * u * (1 - u), C = u * u, px = A * p0[0] + B * md[0] + C * p1[0], py = A * p0[1] + B * md[1] + C * p1[1], w = wd * w0 * .5 * Math.sin(Math.PI * Math.min(1, .16 + u * .84)) ** .8; up1.push([px, py]); dn.unshift([px + w, py + w * .16 * -Math.sign(v0)]); }
@@ -67,15 +69,17 @@ export function hand(ctx, pose, x, y, s, t = 0, o = {}) {
   ctx.save(); ctx.globalAlpha *= o.a ?? 1; const res = POSE[pose](ctx, { K, D, Q, Z, t, o, m, L, s, item: () => o.item && o.item(ctx, K) }); ctx.restore(); return res || K;
 }
 const flexThumb = (base, mcp, l1, l2, tip, bend) => { const r = ik(mcp[0], mcp[1], tip[0], tip[1], l1, l2, bend); return [base, mcp, r.j, r.e]; };
+const TYPE_PALM = [[20, 40, 0], [70, 0, .3], [100, -2, 1], [122, 20, 1], [137, 64, 1], [150, 120, 1], [164, 176, 1], [182, 236, .5], [164, 300, 0], [92, 290, .3], [58, 214, .4], [30, 150, 0]];
 const POSE = {
   // thumb in front, fingers behind the thing. tip: where the thumb pad lands (local), press 0…1. layer 1 = only what lies behind the thing, 2 = only what lies in front, 3 = only the sleeve, 4 = thumb without the sleeve
   type(ctx, { K, D, Q, Z, o, s, item }) {
     const tip = o.tip || [34, 58], pr = o.press ?? 0, mv = [clamp((tip[0] - 34) / 80, -1, 1) * 9, clamp((tip[1] - 58) / 90, -1, 1) * 12], ly = o.layer ?? 0;
-    if (ly < 2) Q([[20, 40, 0], [70, 0, .3], [100, -2, 1], [122, 20, 1], [137, 64, 1], [150, 120, 1], [164, 176, 1], [182, 236, .5], [164, 300, 0], [92, 290, .3], [58, 214, .4], [30, 150, 0]], { inside: () => { line(ctx, curveOpen(K.M([[92, 14], [112, 48], [124, 100]])), K.m.line, 2.2 * s, { a: .5 }); } });
+    const cf = o.cuff ?? 0, Zz = (q) => Z(lerp(160, 118, cf), lerp(268, 210, cf), lerp(1.14, 1.1, cf), lerp(54, 66, cf), 88, q);
+    if (ly < 2) { Q(TYPE_PALM, { inside: () => { line(ctx, curveOpen(K.M([[92, 14], [112, 48], [124, 100]])), K.m.line, 2.2 * s, { a: .5 }); } }); Zz({ on: poly(curve(K.M(TYPE_PALM), 1, 9)), only: 'cast' }); }   // the cuff throws its shadow on the whole width of the hand, not only on the thumb
     if (item) item(); if (ly === 1) return K;
-    const cf = o.cuff ?? 0, Zz = (q) => Z(lerp(160, 137, cf), lerp(268, 200, cf), lerp(1.14, 1.1, cf), lerp(54, 57, cf), 88, q); if (ly === 3) { Zz({}); return K; }
-    const J = flexThumb([136, 236], [116 + mv[0], 142 + mv[1]], 72, 55, [tip[0], tip[1] + pr * 2], 1), th = D(J, [38, 28, 21, 15.6 + pr * .8], { nail: { turn: .12 }, crease: [2], from: .1, to: .5, melt: .36, cast: o.on, castD: (12 - pr * 7) * s });
-    Zz(ly === 4 ? { on: th, only: 'cast' } : { on: th }); return { ...K, thumb: K.P(J[3][0], J[3][1]) };
+    if (ly === 3) { Zz({}); return K; }
+    const J = flexThumb([136, 236], [116 + mv[0], 142 + mv[1]], 72, 55, [tip[0], tip[1] + pr * 2], 1), th = D(J, [38, 28, 21, 15.6 + pr * .8], { nail: { turn: .12 }, crease: [2], from: .1, to: .5, melt: lerp(.36, .46, cf), melt0: lerp(.35, .62, cf), cast: o.on, castD: (12 - pr * 7) * s });
+    if (ly !== 4) Zz({}); return { ...K, thumb: K.P(J[3][0], J[3][1]) };
   },
   hold(ctx, { K, D, Q, Z, o, s, t, item }) {
     const tip = o.tip || [26, 6], pr = o.press ?? 0, gr = o.gripT ?? 0, ly = o.layer ?? 0;

@@ -1,11 +1,11 @@
 # Film 118 · Shotliste (eine Zeile = ein Satz = ein Bild) · erzeugt von tools/shots118.py
 
-Timing: echte ElevenLabs-Stimme, Interviewclips im Originalton. Film 16:57.8 · 276 Zeilen · 226 Motive · **Erklärgrafik 67.2 %** (Ziel 60–70 %) · Clips 45 s
+Timing: echte ElevenLabs-Stimme, Interviewclips im Originalton. Film 16:57.8 · 276 Zeilen · 227 Motive · **Erklärgrafik 67.2 %** (Ziel 60–70 %) · Clips 45 s
 
 Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C Clip (je 0). Marke: N neues Motiv · B Beat im laufenden Motiv · * Akzent · MR letztes Bild vor der Werbepause.
 
 - H: 14 Zeilen, 11 Motive, Erklärgrafik 52 %
-- 1: 41 Zeilen, 34 Motive, Erklärgrafik 69 %
+- 1: 41 Zeilen, 35 Motive, Erklärgrafik 69 %
 - 2: 38 Zeilen, 31 Motive, Erklärgrafik 73 %
 - 3: 47 Zeilen, 38 Motive, Erklärgrafik 67 %
 - 4: 38 Zeilen, 31 Motive, Erklärgrafik 69 %
@@ -40,43 +40,43 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 1.02 | 0:48.3 | 3.2 | E | If the machine can do it too, it gets a checkmark. | Großaufnahme ein Kasten, der Haken wird in einem Zug gezogen (Tinte, Papierfaser) | N |
 | 1.03 | 0:51.5 | 4.0 | E | Small talk gets one, like so many lines lately. | SMALL TALK bekommt den Haken, mehrere Zeilen darunter folgen versetzt | B |
 | 1.04 | 0:55.4 | 4.6 | E | But a few are still empty, and one of those you almost forgot to write down. | Kamera gleitet zu den leeren Kästen; die letzte Zeile ist nur angefangen, die Tinte bricht ab | N |
-| 1.05 | 1:00.0 | 2.4 | E | So today isn't the day. | Kalenderblatt TODAY fällt, kein Kreis darum | N |
-| 1.06 | 1:02.4 | 1.8 | E | And don't wait for a big one. | Der ganze Kalender: kein Tag ist rot, alle Felder werden zu kleinen Kästchen | N |
+| 1.05 | 1:00.0 | 2.4 | E | So today isn't the day. | Abreißkalender TODAY an der Wand: das Blatt reißt und fällt, darunter TOMORROW | N |
+| 1.06 | 1:02.4 | 1.8 | E | And don't wait for a big one. | Eine Wand aus lauter gleich großen Tagen, keiner größer; ein Luftzug geht durch, vier Tage werden die Kästen des Blatts | N |
 | 1.07 | 1:04.2 | 4.3 | W | Artificial general intelligence arrives one checkmark at a time. | Titelmoment: AGI, EXPLAINED · die Kästchen ordnen sich zum Leitbild-Blatt, ein Haken fällt | N* |
-| 1.08 | 1:08.6 | 1.8 | E | When will the page be full? | Füllstand am Blattrand als Linie, das obere Ende offen | N |
-| 1.09 | 1:10.4 | 4.2 | E | The people building the machine can't even agree on whether it already is. | Zwei Hände halten dasselbe Blatt an zwei Enden, eine zeigt auf den oberen, eine auf den unteren Rand | N |
-| 1.10 | 1:14.6 | 6.4 | E | Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there. | Namenskarte GREG BROCKMAN · CO-FOUNDER, OPENAI; ein kleines Fähnchen WE'RE HERE steckt am Blatt | N |
+| 1.08 | 1:08.6 | 1.8 | E | When will the page be full? | Das Blatt von oben füllt sich golden, das Maßband FULL rückt immer weiter hinauf | N |
+| 1.09 | 1:10.4 | 4.2 | E | The people building the machine can't even agree on whether it already is. | Zwei fremde Hände ziehen am Maßband FULL, links herunter, rechts hinauf | N |
+| 1.10 | 1:14.6 | 6.4 | E | Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there. | Das Blatt wird Landschaft: auf dem Kamm pflanzt ein Mann die Fahne WE'RE HERE; Namenskarte GREG BROCKMAN | N |
 | 1.11 | 1:21.0 | 7.3 | C | [CLIP C7] | Clip C7 bildfüllend, Bauchbinde Name und Rolle, Quelle a16z | C |
-| 1.12 | 1:28.2 | 3.3 | S | Nobody ever talked like that about the moon landing. | Mondoberfläche mit einem einzigen klaren Fußabdruck: 20 JULY 1969, ein Tag, ein Punkt | N |
-| 1.13 | 1:31.6 | 5.2 | E | Ask the man who helped name artificial general intelligence, and we're not there yet. | Namenskarte SHANE LEGG · CHIEF AGI SCIENTIST, GOOGLE DEEPMIND; ein zweites Fähnchen NOT YET | N |
-| 1.14 | 1:36.8 | 3.2 | E | And this is the least he'd settle for. | Eine Hochsprunglatte auf der niedrigsten Kerbe: THE LEAST | N |
+| 1.12 | 1:28.2 | 3.3 | S | Nobody ever talked like that about the moon landing. | Ein Stiefel hebt ab, ein einziger scharfer Abdruck im Mondstaub: 20 JULY 1969 | N |
+| 1.13 | 1:31.6 | 5.2 | E | Ask the man who helped name artificial general intelligence, and we're not there yet. | A, G, I klappen aus dem Papier auf; dahinter gehen die leeren Zeilen weiter, Fahne NOT YET; Namenskarte SHANE LEGG | N |
+| 1.14 | 1:36.8 | 3.2 | E | And this is the least he'd settle for. | Er lässt die Hochsprunglatte Kerbe um Kerbe herunter: THE LEAST | N |
 | 1.15 | 1:40.1 | 8.4 | C | [CLIP C1] | Clip C1 bildfüllend, Quelle The Straits Times | C |
-| 1.16 | 1:48.5 | 2.4 | E | So the minimum is you. | Die Latte liegt genau auf der Scheitelhöhe deiner Silhouette | N |
+| 1.16 | 1:48.5 | 2.4 | E | So the minimum is you. | Du trittst unter die Latte, sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU | N |
 | 1.17 | 1:50.9 | 1.6 | E | Take it as a compliment. | Du richtest dich ein wenig auf, die Latte hebt sich mit | B |
-| 1.18 | 1:52.6 | 2.6 | E | The two of them just count different lines. | Das Blatt teilt sich in zwei Spalten: PAID WORK / EVERYTHING A BRAIN DOES | N |
-| 1.19 | 1:55.2 | 3.8 | E | The first man's company counts the work somebody gets paid for. | Linke Spalte: Werkzeuge, Rechnung, Vertrag, jede Zeile mit einer Münze | B |
-| 1.20 | 1:58.9 | 5.6 | E | The second man wants every line a brain can manage, including everything you do for free. | Rechte Spalte wird länger und länger: trösten, träumen, sich erinnern, ein Lied | N |
-| 1.21 | 2:04.6 | 3.3 | E | And while they argue, the checkmarks keep coming. | Während beide Fähnchen flattern, setzen sich darunter leise Haken | N |
-| 1.22 | 2:07.9 | 3.2 | S | You gave one away yourself, back at the kitchen table. | Zurück am Küchentisch: der Haken bei SMALL TALK trägt deine Tinte | N |
-| 1.23 | 2:11.0 | 2.7 | E | The machine didn't win by being brilliant. | Pokal auf einem Sockel, das Licht geht aus | N |
-| 1.24 | 2:13.7 | 3.7 | E | It played someone young and shy who writes in slang. | Chatblase in Kleinbuchstaben tippt zögernd: „idk lol“, löscht, tippt neu (AI PLAYING A PERSONA) | N |
-| 1.25 | 2:17.4 | 2.3 | E | You were busy proving you were human. | Deine Blase wird immer länger und förmlicher, Beweise stapeln sich | N |
-| 1.26 | 2:19.7 | 3.1 | E | It was just awkward, and that felt more real. | Die kurze Blase wiegt auf einer Waage schwerer als dein Stapel | N |
-| 1.27 | 2:22.8 | 5.0 | E | For decades, a machine passing for a person was going to be the big moment. | Alte Filmbühne: ein Vorhang, eine große Glocke, Jahreszahlen rollen vorbei | N |
-| 1.28 | 2:27.8 | 2.4 | S | When it came, no bell rang. | Die Glocke hängt still, nur ihr Schatten schwingt | B |
-| 1.29 | 2:30.2 | 2.1 | S | You were probably at lunch. | Mittagstisch, Sandwich, das Handy liegt mit dem Bildschirm nach unten | N |
-| 1.30 | 2:32.3 | 2.3 | E | But that was only one line. | Von sehr nah an einer Zeile springt der Blick ein Stück zurück: es sind viele | N |
-| 1.31 | 2:34.6 | 4.5 | E | What counts is the middle word of the name, the one everybody skips. | Drei Wörter ARTIFICIAL GENERAL INTELLIGENCE, das mittlere ist blass | N |
+| 1.18 | 1:52.6 | 2.6 | E | The two of them just count different lines. | Die Latte wird die Kopfleiste des Blatts, zwei Fahnen, zwei Spalten mit verschieden vielen Zeilen: PAID WORK / EVERYTHING A BRAIN DOES | N |
+| 1.19 | 1:55.2 | 3.8 | E | The first man's company counts the work somebody gets paid for. | FIX A LEAK, SEND A BILL, WRITE A CONTRACT: in jeden Kasten fällt eine Münze | B |
+| 1.20 | 1:58.9 | 5.6 | E | The second man wants every line a brain can manage, including everything you do for free. | Rechte Spalte schreibt sich weiter und weiter: COMFORT, DREAM, REMEMBER, SING; Kästen ohne Münze glimmen | N |
+| 1.21 | 2:04.6 | 3.3 | E | And while they argue, the checkmarks keep coming. | Beide Männer streiten auf dem Kamm, vor ihnen setzen sich Haken, jeder näher | N |
+| 1.22 | 2:07.9 | 3.2 | S | You gave one away yourself, back at the kitchen table. | Deine Chatblase hüpft vom Handy ins Kästchen SMALL TALK und wird der Haken; dann du am Küchentisch bei Nacht | N |
+| 1.23 | 2:11.0 | 2.7 | E | The machine didn't win by being brilliant. | Pokal im Scheinwerfer funkelt, das Licht geht aus | N |
+| 1.24 | 2:13.7 | 3.7 | E | It played someone young and shy who writes in slang. | Kleine schüchterne Blase hinter dem Sockel tippt „idk“, löscht, „idk lol“ (AI PLAYING A PERSONA) | N |
+| 1.25 | 2:17.4 | 2.3 | E | You were busy proving you were human. | Auf eine Waage fallen deine Beweise: Ausweis, Fingerabdruck, Zeugnis, Papiere, Etikett HUMAN | N |
+| 1.26 | 2:19.7 | 3.1 | E | It was just awkward, and that felt more real. | Die kleine Blase wiegt schwerer als alle Beweise | N |
+| 1.27 | 2:22.8 | 5.0 | E | For decades, a machine passing for a person was going to be the big moment. | Bühne mit verstaubter Glocke, die Scheibe wirft einen Menschenschatten auf den Vorhang, Lichter THE BIG MOMENT | N |
+| 1.28 | 2:27.8 | 2.4 | S | When it came, no bell rang. | Die Scheibe rollt vorbei, die Glocke hängt still, nur die Spinne schaukelt | N |
+| 1.29 | 2:30.2 | 2.1 | S | You were probably at lunch. | Die Glocke ist nur die Haube über deinem Sandwich, daneben summt das Handy mit dem Bildschirm nach unten | N |
+| 1.30 | 2:32.3 | 2.3 | E | But that was only one line. | Der Blick springt dreimal zurück: eine goldene Zeile, zehn, Hunderte | N |
+| 1.31 | 2:34.6 | 4.5 | E | What counts is the middle word of the name, the one everybody skips. | Drei Wörter als Trittsteine, alle springen über das blasse GENERAL | N |
 | 1.32 | 2:39.1 | 1.1 | E | General. | GENERAL füllt sich mit Gold und wird riesig | B* |
-| 1.33 | 2:40.2 | 2.2 | E | It means the whole page. | Aus dem Wort GENERAL klappt das ganze Blatt auf | N |
-| 1.34 | 2:42.4 | 3.9 | E | A pocket calculator beats everyone you know at one line. | Taschenrechner im Scheinwerfer, eine Zeile leuchtet, alle anderen bleiben dunkel | N |
-| 1.35 | 2:46.3 | 3.2 | E | You do the whole page on an ordinary Tuesday. | TUESDAY: ein Tagesband, auf dem alle Zeilen nacheinander aufleuchten | N |
-| 1.36 | 2:49.5 | 5.1 | S | You calm a crying child at midnight, and at noon you catch the mistake in a bill. | Zwei Fenster: Mitternacht mit Kind auf dem Arm / Mittag mit Rechnung, ein Betrag wird umkreist | N |
-| 1.37 | 2:54.6 | 6.5 | S | In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules. | Abend: ein Brettspiel mit fremden Figuren, vier Schatten beugen sich darüber, zwei Hände streiten | N |
-| 1.38 | 3:01.1 | 2.6 | E | Nobody had to rebuild you in between. | Eine Maschine auf der Werkbank wird für jede Aufgabe umgebaut, daneben gehst du einfach weiter | N |
-| 1.39 | 3:03.7 | 2.4 | S | You've been general all your life. | Dieselbe Silhouette als Kind, Jugendliche, Erwachsene auf einer Linie, immer in Gelb | N |
-| 1.40 | 3:06.2 | 5.5 | E | The machine learned to talk by reading more of our words than you could in a thousand lives. | Bücherwand als Gebirge, eine Cyan-Scheibe liest eine Reihe nach der anderen; du unten mit einem Buch | N |
-| 1.41 | 3:11.7 | 4.4 | E | But what does it do when there's nothing to look up? | Letztes Buch aufgeschlagen: leere Seiten (letztes Bild vor Mid-Roll 1) | N MR |
+| 1.33 | 2:40.2 | 2.2 | E | It means the whole page. | Unter dem Wort GENERAL klappt Falz um Falz das ganze Blatt auf | N |
+| 1.34 | 2:42.4 | 3.9 | E | A pocket calculator beats everyone you know at one line. | MENTAL MATH als Rennbahn: der Taschenrechner fährt ins Kästchen, alle anderen laufen weit hinterher | N |
+| 1.35 | 2:46.3 | 3.2 | E | You do the whole page on an ordinary Tuesday. | Du gehst eine Straße entlang, der Himmel läuft von Morgen bis Nacht, ein Kasten nach dem anderen geht an: TUESDAY | N |
+| 1.36 | 2:49.5 | 5.1 | S | You calm a crying child at midnight, and at noon you catch the mistake in a bill. | Mitternacht: du wiegst ein Kind, bis es ruhig ist / Mittag: 8 + 9 + 3 sind nicht 30, du kringelst es ein und schreibst 20 | N |
+| 1.37 | 2:54.6 | 6.5 | S | In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules. | Ein Spielkarton mit fremdem Zeichen geht auf, seltsame Figuren, zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft | N |
+| 1.38 | 3:01.1 | 2.6 | E | Nobody had to rebuild you in between. | Die Scheibe bekommt auf der Werkbank für jede Aufgabe einen anderen Kragen, du gehst einfach vorbei | N |
+| 1.39 | 3:03.7 | 2.4 | S | You've been general all your life. | Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb | N |
+| 1.40 | 3:06.2 | 5.5 | E | The machine learned to talk by reading more of our words than you could in a thousand lives. | Bücherwand ohne Ende, eine Cyan-Linie liest Reihe um Reihe; du unten mit einem Buch | N |
+| 1.41 | 3:11.7 | 4.4 | E | But what does it do when there's nothing to look up? | Das letzte Buch geht auf: leere Doppelseite, die Linie sucht und findet nichts (letztes Bild vor Mid-Roll 1) | N MR |
 
 ## 2 · THE LINE THAT WAS OURS: games without rules, Riemann, the wiped list
 

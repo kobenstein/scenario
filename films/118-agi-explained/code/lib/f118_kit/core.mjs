@@ -159,7 +159,7 @@ export function speck(ctx, x0, y0, x1, y1, col, a = 1, { top = .8, wide = 3000, 
   if (a <= 0) return; const L = Math.hypot(x1 - x0, y1 - y0) || 1, ux = (x1 - x0) / L, uy = (y1 - y0) / L, n = L < 70 ? 6 : L < 170 ? 9 : LV - 1, g0 = ctx.globalAlpha, ax = Math.abs(uy) < 1e-4 ? 1 : Math.abs(ux) < 1e-4 ? 2 : 0; ctx.save();
   const strip = (p, q) => { if (ax === 1) ctx.fillRect(Math.min(x0 + ux * p, x0 + ux * q), y0 - wide, q - p, 2 * wide); else if (ax === 2) ctx.fillRect(x0 - wide, Math.min(y0 + uy * p, y0 + uy * q), 2 * wide, q - p); else { const a0 = x0 + ux * p, b0 = y0 + uy * p, a1 = x0 + ux * q, b1 = y0 + uy * q, w = uy * wide, h = ux * wide; ctx.beginPath(); ctx.moveTo(a0 - w, b0 + h); ctx.lineTo(a1 - w, b1 + h); ctx.lineTo(a1 + w, b1 - h); ctx.lineTo(a0 + w, b0 - h); ctx.closePath(); ctx.fill(); } };
   if (soft > 0) { ctx.globalAlpha = g0 * a * soft; ctx.fillStyle = grad(ctx, x0, y0, x1, y1, rgba(col, 1), [.5, rgba(col, .42)], [1, rgba(col, 0)]); strip(-wide, L); }
-  if (grain > 0) { ctx.globalAlpha = g0 * a * grain; for (let i = 0; i < n; i++) { ctx.fillStyle = pat(col, Math.round((1 - (i + .5) / n) * top * LV)); strip(i ? L * i / n : -wide, L * (i + 1) / n + (i < n - 1 ? .6 : 0)); } }
+  if (grain > 0) { ctx.globalAlpha = g0 * a * grain; for (let i = 0; i < n; i++) { ctx.fillStyle = pat(col, Math.round((1 - (i + .5) / n) * top * LV)); strip(i ? L * i / n : -wide, L * (i + 1) / n); } }   // edge to edge: an overlap adds up to a stripe per band in additive light (lamp cone)
   ctx.restore();
 }
 // stippled radial fade: dense at r0, gone at r1 (r0 > r1 = dense outside). sy squashes it to an ellipse

@@ -16,43 +16,43 @@ H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf 
 1.02	E	Großaufnahme ein Kasten, der Haken wird in einem Zug gezogen (Tinte, Papierfaser)	N
 1.03	E	SMALL TALK bekommt den Haken, mehrere Zeilen darunter folgen versetzt	B
 1.04	E	Kamera gleitet zu den leeren Kästen; die letzte Zeile ist nur angefangen, die Tinte bricht ab	N
-1.05	E	Kalenderblatt TODAY fällt, kein Kreis darum	N
-1.06	E	Der ganze Kalender: kein Tag ist rot, alle Felder werden zu kleinen Kästchen	N
+1.05	E	Abreißkalender TODAY an der Wand: das Blatt reißt und fällt, darunter TOMORROW	N
+1.06	E	Eine Wand aus lauter gleich großen Tagen, keiner größer; ein Luftzug geht durch, vier Tage werden die Kästen des Blatts	N
 1.07	W	Titelmoment: AGI, EXPLAINED · die Kästchen ordnen sich zum Leitbild-Blatt, ein Haken fällt	N*
-1.08	E	Füllstand am Blattrand als Linie, das obere Ende offen	N
-1.09	E	Zwei Hände halten dasselbe Blatt an zwei Enden, eine zeigt auf den oberen, eine auf den unteren Rand	N
-1.10	E	Namenskarte GREG BROCKMAN · CO-FOUNDER, OPENAI; ein kleines Fähnchen WE'RE HERE steckt am Blatt	N
+1.08	E	Das Blatt von oben füllt sich golden, das Maßband FULL rückt immer weiter hinauf	N
+1.09	E	Zwei fremde Hände ziehen am Maßband FULL, links herunter, rechts hinauf	N
+1.10	E	Das Blatt wird Landschaft: auf dem Kamm pflanzt ein Mann die Fahne WE'RE HERE; Namenskarte GREG BROCKMAN	N
 1.11	C	Clip C7 bildfüllend, Bauchbinde Name und Rolle, Quelle a16z	C
-1.12	S	Mondoberfläche mit einem einzigen klaren Fußabdruck: 20 JULY 1969, ein Tag, ein Punkt	N
-1.13	E	Namenskarte SHANE LEGG · CHIEF AGI SCIENTIST, GOOGLE DEEPMIND; ein zweites Fähnchen NOT YET	N
-1.14	E	Eine Hochsprunglatte auf der niedrigsten Kerbe: THE LEAST	N
+1.12	S	Ein Stiefel hebt ab, ein einziger scharfer Abdruck im Mondstaub: 20 JULY 1969	N
+1.13	E	A, G, I klappen aus dem Papier auf; dahinter gehen die leeren Zeilen weiter, Fahne NOT YET; Namenskarte SHANE LEGG	N
+1.14	E	Er lässt die Hochsprunglatte Kerbe um Kerbe herunter: THE LEAST	N
 1.15	C	Clip C1 bildfüllend, Quelle The Straits Times	C
-1.16	E	Die Latte liegt genau auf der Scheitelhöhe deiner Silhouette	N
+1.16	E	Du trittst unter die Latte, sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU	N
 1.17	E	Du richtest dich ein wenig auf, die Latte hebt sich mit	B
-1.18	E	Das Blatt teilt sich in zwei Spalten: PAID WORK / EVERYTHING A BRAIN DOES	N
-1.19	E	Linke Spalte: Werkzeuge, Rechnung, Vertrag, jede Zeile mit einer Münze	B
-1.20	E	Rechte Spalte wird länger und länger: trösten, träumen, sich erinnern, ein Lied	N
-1.21	E	Während beide Fähnchen flattern, setzen sich darunter leise Haken	N
-1.22	S	Zurück am Küchentisch: der Haken bei SMALL TALK trägt deine Tinte	N
-1.23	E	Pokal auf einem Sockel, das Licht geht aus	N
-1.24	E	Chatblase in Kleinbuchstaben tippt zögernd: „idk lol“, löscht, tippt neu (AI PLAYING A PERSONA)	N
-1.25	E	Deine Blase wird immer länger und förmlicher, Beweise stapeln sich	N
-1.26	E	Die kurze Blase wiegt auf einer Waage schwerer als dein Stapel	N
-1.27	E	Alte Filmbühne: ein Vorhang, eine große Glocke, Jahreszahlen rollen vorbei	N
-1.28	S	Die Glocke hängt still, nur ihr Schatten schwingt	B
-1.29	S	Mittagstisch, Sandwich, das Handy liegt mit dem Bildschirm nach unten	N
-1.30	E	Von sehr nah an einer Zeile springt der Blick ein Stück zurück: es sind viele	N
-1.31	E	Drei Wörter ARTIFICIAL GENERAL INTELLIGENCE, das mittlere ist blass	N
+1.18	E	Die Latte wird die Kopfleiste des Blatts, zwei Fahnen, zwei Spalten mit verschieden vielen Zeilen: PAID WORK / EVERYTHING A BRAIN DOES	N
+1.19	E	FIX A LEAK, SEND A BILL, WRITE A CONTRACT: in jeden Kasten fällt eine Münze	B
+1.20	E	Rechte Spalte schreibt sich weiter und weiter: COMFORT, DREAM, REMEMBER, SING; Kästen ohne Münze glimmen	N
+1.21	E	Beide Männer streiten auf dem Kamm, vor ihnen setzen sich Haken, jeder näher	N
+1.22	S	Deine Chatblase hüpft vom Handy ins Kästchen SMALL TALK und wird der Haken; dann du am Küchentisch bei Nacht	N
+1.23	E	Pokal im Scheinwerfer funkelt, das Licht geht aus	N
+1.24	E	Kleine schüchterne Blase hinter dem Sockel tippt „idk“, löscht, „idk lol“ (AI PLAYING A PERSONA)	N
+1.25	E	Auf eine Waage fallen deine Beweise: Ausweis, Fingerabdruck, Zeugnis, Papiere, Etikett HUMAN	N
+1.26	E	Die kleine Blase wiegt schwerer als alle Beweise	N
+1.27	E	Bühne mit verstaubter Glocke, die Scheibe wirft einen Menschenschatten auf den Vorhang, Lichter THE BIG MOMENT	N
+1.28	S	Die Scheibe rollt vorbei, die Glocke hängt still, nur die Spinne schaukelt	N
+1.29	S	Die Glocke ist nur die Haube über deinem Sandwich, daneben summt das Handy mit dem Bildschirm nach unten	N
+1.30	E	Der Blick springt dreimal zurück: eine goldene Zeile, zehn, Hunderte	N
+1.31	E	Drei Wörter als Trittsteine, alle springen über das blasse GENERAL	N
 1.32	E	GENERAL füllt sich mit Gold und wird riesig	B*
-1.33	E	Aus dem Wort GENERAL klappt das ganze Blatt auf	N
-1.34	E	Taschenrechner im Scheinwerfer, eine Zeile leuchtet, alle anderen bleiben dunkel	N
-1.35	E	TUESDAY: ein Tagesband, auf dem alle Zeilen nacheinander aufleuchten	N
-1.36	S	Zwei Fenster: Mitternacht mit Kind auf dem Arm / Mittag mit Rechnung, ein Betrag wird umkreist	N
-1.37	S	Abend: ein Brettspiel mit fremden Figuren, vier Schatten beugen sich darüber, zwei Hände streiten	N
-1.38	E	Eine Maschine auf der Werkbank wird für jede Aufgabe umgebaut, daneben gehst du einfach weiter	N
-1.39	S	Dieselbe Silhouette als Kind, Jugendliche, Erwachsene auf einer Linie, immer in Gelb	N
-1.40	E	Bücherwand als Gebirge, eine Cyan-Scheibe liest eine Reihe nach der anderen; du unten mit einem Buch	N
-1.41	E	Letztes Buch aufgeschlagen: leere Seiten (letztes Bild vor Mid-Roll 1)	N MR
+1.33	E	Unter dem Wort GENERAL klappt Falz um Falz das ganze Blatt auf	N
+1.34	E	MENTAL MATH als Rennbahn: der Taschenrechner fährt ins Kästchen, alle anderen laufen weit hinterher	N
+1.35	E	Du gehst eine Straße entlang, der Himmel läuft von Morgen bis Nacht, ein Kasten nach dem anderen geht an: TUESDAY	N
+1.36	S	Mitternacht: du wiegst ein Kind, bis es ruhig ist / Mittag: 8 + 9 + 3 sind nicht 30, du kringelst es ein und schreibst 20	N
+1.37	S	Ein Spielkarton mit fremdem Zeichen geht auf, seltsame Figuren, zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft	N
+1.38	E	Die Scheibe bekommt auf der Werkbank für jede Aufgabe einen anderen Kragen, du gehst einfach vorbei	N
+1.39	S	Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb	N
+1.40	E	Bücherwand ohne Ende, eine Cyan-Linie liest Reihe um Reihe; du unten mit einem Buch	N
+1.41	E	Das letzte Buch geht auf: leere Doppelseite, die Linie sucht und findet nichts (letztes Bild vor Mid-Roll 1)	N MR
 2.01	E	Ein leeres Spielfeld aus Kacheln, ohne Titel, ohne Text (eigenes Motiv, kein Nachbau der ARC-Spiele)	N
 2.02	E	Eine Anleitung faltet sich auf: weiß	N
 2.03	E	Ein Finger drückt eine Taste, eine Form springt	N

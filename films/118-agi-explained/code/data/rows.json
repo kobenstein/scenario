@@ -167,7 +167,7 @@
 "dur": 2.39,
 "text": "So today isn't the day.",
 "type": "E",
-"picture": "Kalenderblatt TODAY fällt, kein Kreis darum",
+"picture": "Abreißkalender TODAY an der Wand: das Blatt reißt und fällt, darunter TOMORROW",
 "mark": "N"
 },
 {
@@ -176,7 +176,7 @@
 "dur": 1.82,
 "text": "And don't wait for a big one.",
 "type": "E",
-"picture": "Der ganze Kalender: kein Tag ist rot, alle Felder werden zu kleinen Kästchen",
+"picture": "Eine Wand aus lauter gleich großen Tagen, keiner größer; ein Luftzug geht durch, vier Tage werden die Kästen des Blatts",
 "mark": "N"
 },
 {
@@ -194,7 +194,7 @@
 "dur": 1.83,
 "text": "When will the page be full?",
 "type": "E",
-"picture": "Füllstand am Blattrand als Linie, das obere Ende offen",
+"picture": "Das Blatt von oben füllt sich golden, das Maßband FULL rückt immer weiter hinauf",
 "mark": "N"
 },
 {
@@ -203,7 +203,7 @@
 "dur": 4.21,
 "text": "The people building the machine can't even agree on whether it already is.",
 "type": "E",
-"picture": "Zwei Hände halten dasselbe Blatt an zwei Enden, eine zeigt auf den oberen, eine auf den unteren Rand",
+"picture": "Zwei fremde Hände ziehen am Maßband FULL, links herunter, rechts hinauf",
 "mark": "N"
 },
 {
@@ -212,7 +212,7 @@
 "dur": 6.38,
 "text": "Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there.",
 "type": "E",
-"picture": "Namenskarte GREG BROCKMAN · CO-FOUNDER, OPENAI; ein kleines Fähnchen WE'RE HERE steckt am Blatt",
+"picture": "Das Blatt wird Landschaft: auf dem Kamm pflanzt ein Mann die Fahne WE'RE HERE; Namenskarte GREG BROCKMAN",
 "mark": "N"
 },
 {
@@ -230,7 +230,7 @@
 "dur": 3.33,
 "text": "Nobody ever talked like that about the moon landing.",
 "type": "S",
-"picture": "Mondoberfläche mit einem einzigen klaren Fußabdruck: 20 JULY 1969, ein Tag, ein Punkt",
+"picture": "Ein Stiefel hebt ab, ein einziger scharfer Abdruck im Mondstaub: 20 JULY 1969",
 "mark": "N"
 },
 {
@@ -239,7 +239,7 @@
 "dur": 5.24,
 "text": "Ask the man who helped name artificial general intelligence, and we're not there yet.",
 "type": "E",
-"picture": "Namenskarte SHANE LEGG · CHIEF AGI SCIENTIST, GOOGLE DEEPMIND; ein zweites Fähnchen NOT YET",
+"picture": "A, G, I klappen aus dem Papier auf; dahinter gehen die leeren Zeilen weiter, Fahne NOT YET; Namenskarte SHANE LEGG",
 "mark": "N"
 },
 {
@@ -248,7 +248,7 @@
 "dur": 3.25,
 "text": "And this is the least he'd settle for.",
 "type": "E",
-"picture": "Eine Hochsprunglatte auf der niedrigsten Kerbe: THE LEAST",
+"picture": "Er lässt die Hochsprunglatte Kerbe um Kerbe herunter: THE LEAST",
 "mark": "N"
 },
 {
@@ -266,7 +266,7 @@
 "dur": 2.43,
 "text": "So the minimum is you.",
 "type": "E",
-"picture": "Die Latte liegt genau auf der Scheitelhöhe deiner Silhouette",
+"picture": "Du trittst unter die Latte, sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU",
 "mark": "N"
 },
 {
@@ -284,7 +284,7 @@
 "dur": 2.58,
 "text": "The two of them just count different lines.",
 "type": "E",
-"picture": "Das Blatt teilt sich in zwei Spalten: PAID WORK / EVERYTHING A BRAIN DOES",
+"picture": "Die Latte wird die Kopfleiste des Blatts, zwei Fahnen, zwei Spalten mit verschieden vielen Zeilen: PAID WORK / EVERYTHING A BRAIN DOES",
 "mark": "N"
 },
 {
@@ -293,7 +293,7 @@
 "dur": 3.76,
 "text": "The first man's company counts the work somebody gets paid for.",
 "type": "E",
-"picture": "Linke Spalte: Werkzeuge, Rechnung, Vertrag, jede Zeile mit einer Münze",
+"picture": "FIX A LEAK, SEND A BILL, WRITE A CONTRACT: in jeden Kasten fällt eine Münze",
 "mark": "B"
 },
 {
@@ -302,7 +302,7 @@
 "dur": 5.64,
 "text": "The second man wants every line a brain can manage, including everything you do for free.",
 "type": "E",
-"picture": "Rechte Spalte wird länger und länger: trösten, träumen, sich erinnern, ein Lied",
+"picture": "Rechte Spalte schreibt sich weiter und weiter: COMFORT, DREAM, REMEMBER, SING; Kästen ohne Münze glimmen",
 "mark": "N"
 },
 {
@@ -311,7 +311,7 @@
 "dur": 3.3,
 "text": "And while they argue, the checkmarks keep coming.",
 "type": "E",
-"picture": "Während beide Fähnchen flattern, setzen sich darunter leise Haken",
+"picture": "Beide Männer streiten auf dem Kamm, vor ihnen setzen sich Haken, jeder näher",
 "mark": "N"
 },
 {
@@ -320,7 +320,7 @@
 "dur": 3.16,
 "text": "You gave one away yourself, back at the kitchen table.",
 "type": "S",
-"picture": "Zurück am Küchentisch: der Haken bei SMALL TALK trägt deine Tinte",
+"picture": "Deine Chatblase hüpft vom Handy ins Kästchen SMALL TALK und wird der Haken; dann du am Küchentisch bei Nacht",
 "mark": "N"
 },
 {
@@ -329,7 +329,7 @@
 "dur": 2.66,
 "text": "The machine didn't win by being brilliant.",
 "type": "E",
-"picture": "Pokal auf einem Sockel, das Licht geht aus",
+"picture": "Pokal im Scheinwerfer funkelt, das Licht geht aus",
 "mark": "N"
 },
 {
@@ -338,7 +338,7 @@
 "dur": 3.7,
 "text": "It played someone young and shy who writes in slang.",
 "type": "E",
-"picture": "Chatblase in Kleinbuchstaben tippt zögernd: „idk lol“, löscht, tippt neu (AI PLAYING A PERSONA)",
+"picture": "Kleine schüchterne Blase hinter dem Sockel tippt „idk“, löscht, „idk lol“ (AI PLAYING A PERSONA)",
 "mark": "N"
 },
 {
@@ -347,7 +347,7 @@
 "dur": 2.31,
 "text": "You were busy proving you were human.",
 "type": "E",
-"picture": "Deine Blase wird immer länger und förmlicher, Beweise stapeln sich",
+"picture": "Auf eine Waage fallen deine Beweise: Ausweis, Fingerabdruck, Zeugnis, Papiere, Etikett HUMAN",
 "mark": "N"
 },
 {
@@ -356,7 +356,7 @@
 "dur": 3.1,
 "text": "It was just awkward, and that felt more real.",
 "type": "E",
-"picture": "Die kurze Blase wiegt auf einer Waage schwerer als dein Stapel",
+"picture": "Die kleine Blase wiegt schwerer als alle Beweise",
 "mark": "N"
 },
 {
@@ -365,7 +365,7 @@
 "dur": 4.99,
 "text": "For decades, a machine passing for a person was going to be the big moment.",
 "type": "E",
-"picture": "Alte Filmbühne: ein Vorhang, eine große Glocke, Jahreszahlen rollen vorbei",
+"picture": "Bühne mit verstaubter Glocke, die Scheibe wirft einen Menschenschatten auf den Vorhang, Lichter THE BIG MOMENT",
 "mark": "N"
 },
 {
@@ -374,8 +374,8 @@
 "dur": 2.43,
 "text": "When it came, no bell rang.",
 "type": "S",
-"picture": "Die Glocke hängt still, nur ihr Schatten schwingt",
-"mark": "B"
+"picture": "Die Scheibe rollt vorbei, die Glocke hängt still, nur die Spinne schaukelt",
+"mark": "N"
 },
 {
 "id": "1.29",
@@ -383,7 +383,7 @@
 "dur": 2.07,
 "text": "You were probably at lunch.",
 "type": "S",
-"picture": "Mittagstisch, Sandwich, das Handy liegt mit dem Bildschirm nach unten",
+"picture": "Die Glocke ist nur die Haube über deinem Sandwich, daneben summt das Handy mit dem Bildschirm nach unten",
 "mark": "N"
 },
 {
@@ -392,7 +392,7 @@
 "dur": 2.3,
 "text": "But that was only one line.",
 "type": "E",
-"picture": "Von sehr nah an einer Zeile springt der Blick ein Stück zurück: es sind viele",
+"picture": "Der Blick springt dreimal zurück: eine goldene Zeile, zehn, Hunderte",
 "mark": "N"
 },
 {
@@ -401,7 +401,7 @@
 "dur": 4.5,
 "text": "What counts is the middle word of the name, the one everybody skips.",
 "type": "E",
-"picture": "Drei Wörter ARTIFICIAL GENERAL INTELLIGENCE, das mittlere ist blass",
+"picture": "Drei Wörter als Trittsteine, alle springen über das blasse GENERAL",
 "mark": "N"
 },
 {
@@ -419,7 +419,7 @@
 "dur": 2.19,
 "text": "It means the whole page.",
 "type": "E",
-"picture": "Aus dem Wort GENERAL klappt das ganze Blatt auf",
+"picture": "Unter dem Wort GENERAL klappt Falz um Falz das ganze Blatt auf",
 "mark": "N"
 },
 {
@@ -428,7 +428,7 @@
 "dur": 3.88,
 "text": "A pocket calculator beats everyone you know at one line.",
 "type": "E",
-"picture": "Taschenrechner im Scheinwerfer, eine Zeile leuchtet, alle anderen bleiben dunkel",
+"picture": "MENTAL MATH als Rennbahn: der Taschenrechner fährt ins Kästchen, alle anderen laufen weit hinterher",
 "mark": "N"
 },
 {
@@ -437,7 +437,7 @@
 "dur": 3.18,
 "text": "You do the whole page on an ordinary Tuesday.",
 "type": "E",
-"picture": "TUESDAY: ein Tagesband, auf dem alle Zeilen nacheinander aufleuchten",
+"picture": "Du gehst eine Straße entlang, der Himmel läuft von Morgen bis Nacht, ein Kasten nach dem anderen geht an: TUESDAY",
 "mark": "N"
 },
 {
@@ -446,7 +446,7 @@
 "dur": 5.13,
 "text": "You calm a crying child at midnight, and at noon you catch the mistake in a bill.",
 "type": "S",
-"picture": "Zwei Fenster: Mitternacht mit Kind auf dem Arm / Mittag mit Rechnung, ein Betrag wird umkreist",
+"picture": "Mitternacht: du wiegst ein Kind, bis es ruhig ist / Mittag: 8 + 9 + 3 sind nicht 30, du kringelst es ein und schreibst 20",
 "mark": "N"
 },
 {
@@ -455,7 +455,7 @@
 "dur": 6.49,
 "text": "In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules.",
 "type": "S",
-"picture": "Abend: ein Brettspiel mit fremden Figuren, vier Schatten beugen sich darüber, zwei Hände streiten",
+"picture": "Ein Spielkarton mit fremdem Zeichen geht auf, seltsame Figuren, zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft",
 "mark": "N"
 },
 {
@@ -464,7 +464,7 @@
 "dur": 2.63,
 "text": "Nobody had to rebuild you in between.",
 "type": "E",
-"picture": "Eine Maschine auf der Werkbank wird für jede Aufgabe umgebaut, daneben gehst du einfach weiter",
+"picture": "Die Scheibe bekommt auf der Werkbank für jede Aufgabe einen anderen Kragen, du gehst einfach vorbei",
 "mark": "N"
 },
 {
@@ -473,7 +473,7 @@
 "dur": 2.44,
 "text": "You've been general all your life.",
 "type": "S",
-"picture": "Dieselbe Silhouette als Kind, Jugendliche, Erwachsene auf einer Linie, immer in Gelb",
+"picture": "Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb",
 "mark": "N"
 },
 {
@@ -482,7 +482,7 @@
 "dur": 5.53,
 "text": "The machine learned to talk by reading more of our words than you could in a thousand lives.",
 "type": "E",
-"picture": "Bücherwand als Gebirge, eine Cyan-Scheibe liest eine Reihe nach der anderen; du unten mit einem Buch",
+"picture": "Bücherwand ohne Ende, eine Cyan-Linie liest Reihe um Reihe; du unten mit einem Buch",
 "mark": "N"
 },
 {
@@ -491,7 +491,7 @@
 "dur": 4.38,
 "text": "But what does it do when there's nothing to look up?",
 "type": "E",
-"picture": "Letztes Buch aufgeschlagen: leere Seiten (letztes Bild vor Mid-Roll 1)",
+"picture": "Das letzte Buch geht auf: leere Doppelseite, die Linie sucht und findet nichts (letztes Bild vor Mid-Roll 1)",
 "mark": "N MR"
 },
 {
