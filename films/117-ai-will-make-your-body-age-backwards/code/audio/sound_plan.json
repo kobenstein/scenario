@@ -1,0 +1,94 @@
+{
+ "_comment": "Film 117 accents (sfx-bibliothek/akzent only). Every hit sits in a sentence pause: mix.py cuts it 50 ms before the next spoken word or clip. rel = dB against the voice's level (peak-matched x3). The five mid-roll cuts get boom_soft (as in film 105); three theme accents (tick, pages, shimmer; the glass after \"lost its place\" was dropped: only 0.4 s of air there).",
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "tick": "sfx/tick.mp3",
+  "pages": "sfx/pages.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1: eleven separate readings from one sample (moved 24.12.2026 from 'it needs surprisingly little': first mid-roll >= 2:00)",
+   "word": "eleven separate readings from one sample",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "tick",
+   "what": "a clock can move (one tick, before the mid-roll question)",
+   "word": "a clock can move",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -24,
+   "d": 0.6,
+   "fade": 0.2,
+   "skip": 0.27
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2: what is actually moving?",
+   "word": "while one of those clocks runs ahead",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "pages",
+   "what": "It had only been misfiled. (a page turns)",
+   "word": "It had only been misfiled",
+   "at": "end",
+   "dt": 0.06,
+   "rel": -26,
+   "d": 0.8,
+   "fade": 0.3
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3: straight for something you could swallow?",
+   "word": "something you could swallow",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 4: which part of you would feel it first?",
+   "word": "Which part of you would feel it first",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 5: that whole future rests on one thing",
+   "word": "And that whole future rests on one thing",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "shimmer",
+   "what": "core line: something is learning to show it where to look",
+   "word": "show it where to look",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.8,
+   "fade": 0.3,
+   "skip": 0.25
+  }
+ ]
+}
