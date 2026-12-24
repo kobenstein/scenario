@@ -1,0 +1,13 @@
+{
+  "name": "bausatz",
+  "private": true,
+  "type": "module",
+  "description": "Shared drawing kit of The Good Takeoff: flat editorial shapes, stippled grain shadows, one light per picture",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node --expose-gc --test && python3 -m unittest discover -s test"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
