@@ -6,7 +6,7 @@
 //   form(ctx, path, '#1b2560', sh(x0, 0, x0 + 90, 0, '#ffd97e', .9), orb(cx, cy, 300, '#0c1238', .6));   // = flat colour + stippled light from the left + stippled shade
 // §1  P colours (night/indigo = world, g*/amber = people and money, c* = the machine, cream/paper = type)
 // §2  q4 camera · xo landing · xi exit · s2 soft · bk/spring/ring overshoot, knock · at/kf keyframes · glide = one camera path through all keys · osc = life in a hold
-// §3  sh / orb / orbIn = shading steps for form() · halo = light · plate = big graded picture (once, in memo) · scaled = draw a thing at any size
+// §3  sh / orb / orbIn = shading steps for form() · halo = light · aura = grain that follows an outline · plate = big graded picture (once, in memo) · scaled = draw a thing at any size
 // §4  form, blob, spline, limb · resample + morph (outline A → B, both outlines in the same turning direction) · soft = blurred layer · art = frozen sprite
 // §5  stage / orbitStage = metre world with floor · layer(ctx, cam, depth, fn) = parallax layers
 // §6  type · spoken + words = a line built word by word on the voice · typed = key by key · pixels = art painted pixel by pixel
@@ -15,7 +15,6 @@
 // RULES
 //   · A cached canvas is painted once, then freeze()d and never touched again (plate/soft/art/pixels do that). Otherwise memory grows until the render dies.
 //   · Scale things with scaled(), layer() or S.on(), not with bare ctx.scale: only then the grain stays 1:1. (A bare ctx.scale for a squeeze of a few frames is fine.)
-//   · sh() reaches ±2048 px sideways from its start point: for very long shapes start it near the visible middle.
 //   · Do not fade a drawing made of several parts with globalAlpha (its inside shows through). Let it grow, or lay darkness over it; flatLook(colour) gives a one-colour silhouette.
 //   · film.mjs calls draw(ctx, t, s): wrap functions that have an optional third parameter: draw: (ctx, t) => fn(ctx, t).
 //   · personS walks without sliding when ph = distance / (STRIDE * height). Seats: y of the seat = feet − .265 × height.
@@ -83,10 +82,13 @@ const ramp = (col, len, hard) => memo(`ramp${col}|${len}|${hard}`, () => { const
   x.putImageData(im, 0, 0); return freeze(c); });
 // sh(x0, y0, x1, y1, colour, a): a shading step for form(): full colour at (x0, y0), gone in grain at (x1, y1); covers the whole clip on the dense side
 export const sh = (x0, y0, x1, y1, col, a = 1, hard = 2.2) => (ctx) => {
-  if (a <= 0) return; const L = Math.hypot(x1 - x0, y1 - y0) || 1, len = LENS.find((l) => l >= L * U * .8) || 1400, r = ramp(col, len, hard), th = r.height / U, m = 2600 / U;
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0)); ctx.fillStyle = col; ctx.fillRect(-m, -m, m + .6 / U, 2 * m);
-  const n = 2048 / r.height; for (let i = -n; i < n; i++) ctx.drawImage(r, 0, i * th, L, th + .5 / U); ctx.restore();
+  if (a <= 0) return; const L = Math.hypot(x1 - x0, y1 - y0) || 1, len = LENS.find((l) => l >= L * U * .8) || 1400, r = ramp(col, len, hard), th = r.height / U;
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0)); const [ax, ay, bx, by] = seen(ctx);
+  if (ax < .6 / U) { ctx.fillStyle = col; ctx.fillRect(ax, ay, .6 / U - ax, by - ay); }
+  if (bx > 0 && ax < L) for (let i = Math.floor(ay / th), e = Math.ceil(by / th); i < e; i++) ctx.drawImage(r, 0, i * th, L, th + .5 / U); ctx.restore();
 };
+// seen(ctx): the part of the current user space that is on the canvas, [x0, y0, x1, y1]
+export const seen = (ctx) => { const m = ctx.getTransform(), D = m.a * m.d - m.b * m.c || 1e-9, { width: w, height: h } = ctx.canvas, X = [], Y = []; for (const [p, q] of [[-2, -2], [w + 2, -2], [-2, h + 2], [w + 2, h + 2]]) { X.push((m.d * (p - m.e) - m.c * (q - m.f)) / D); Y.push((m.a * (q - m.f) - m.b * (p - m.e)) / D); } return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; };
 // orb(x, y, r, colour, a): radial shading step for form(): full colour in the middle, gone in grain at r. orbIn(…): the other way round (dark rim)
 const radial = (col, S, inv, pow) => memo(`rad${col}|${S}|${inv}|${pow}`, () => { const [c, x] = canvas(S, S), im = x.createImageData(S, S), d = im.data, C = hex(col), R = S / 2;
   for (let y = 0; y < S; y++) for (let X = 0; X < S; X++) { const q = Math.hypot(X + .5 - R, y + .5 - R) / R, u = inv ? clamp(1 - q) : q, p = clamp(1 - u) ** pow * 1.1 - .05, n = NC[((y + 77) & 1023) * NS + ((X + S) & 1023)] / 255, o = (y * S + X) * 4; d[o] = C[0]; d[o + 1] = C[1]; d[o + 2] = C[2]; d[o + 3] = 255 * clamp(.5 + (p - n) * 2) * (inv ? 1 : clamp((1 - q) * 8)) * clamp(p * 5); }
@@ -94,6 +96,13 @@ const radial = (col, S, inv, pow) => memo(`rad${col}|${S}|${inv}|${pow}`, () => 
 const SZ = [128, 256, 512, 1024]; const pick = (r) => SZ.find((s) => s >= r * U * 1.5) || 1024;
 export const orb = (x, y, r, col, a = 1, pow = 1.6) => (ctx) => { if (a <= 0 || r <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(radial(col, pick(r), 0, pow), x - r, y - r, 2 * r, 2 * r); ctx.restore(); };
 export const orbIn = (x, y, r, col, a = 1, pow = 1.6) => (ctx) => { if (a <= 0 || r <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(radial(col, pick(r), 1, pow), x - r, y - r, 2 * r, 2 * r); ctx.restore(); };
+// aura(ctx, pts, reach, colour, a): grain that follows a convex outline (clockwise points) outwards: full at the edge, gone at `reach`. Draw it before the shape itself
+export function aura(ctx, pts, reach, col, a = 1) {
+  if (a <= 0 || reach <= .5) return; const n = pts.length, len = LENS.find((l) => l >= reach * U * .8) || 1400, r = ramp(col, len, 2.2), disc = radial(col, pick(reach), 0, 1.25), N = pts.map((p, i) => { const q = pts[(i + 1) % n]; return Math.atan2(-(q[0] - p[0]), q[1] - p[1]); }); ctx.save(); ctx.globalAlpha *= a;
+  for (let i = 0; i < n; i++) { const [x, y] = pts[i], [X, Y] = pts[(i + 1) % n], L = Math.hypot(X - x, Y - y); if (L < .01) continue; const h = Math.min(r.height, L * U), o = (i * 197) % Math.max(1, r.height - h); ctx.save(); ctx.translate(x, y); ctx.rotate(N[i]); ctx.drawImage(r, 0, o, len, h, 0, -.3 / U, reach, L + .6 / U); ctx.restore();
+    let d = N[(i + 1) % n] - N[i]; d -= 2 * Math.PI * Math.round(d / (2 * Math.PI)); if (d < .02) continue; ctx.save(); ctx.beginPath(); ctx.moveTo(X, Y); ctx.arc(X, Y, reach, N[i], N[i] + d); ctx.closePath(); ctx.clip(); ctx.drawImage(disc, X - reach, Y - reach, 2 * reach, 2 * reach); ctx.restore(); }
+  ctx.restore();
+}
 // halo: light on everything behind it (screen). Smooth core + grain edge. flat = squash in y (light on a floor)
 const smooth = (col) => memo('smooth' + col, () => { const S = 256, [c, x] = canvas(S, S), im = x.createImageData(S, S), d = im.data, C = hex(col); for (let y = 0; y < S; y++) for (let X = 0; X < S; X++) { const q = Math.hypot(X + .5 - S / 2, y + .5 - S / 2) / (S / 2), o = (y * S + X) * 4, p = clamp(1 - q); d[o] = C[0]; d[o + 1] = C[1]; d[o + 2] = C[2]; d[o + 3] = 255 * p * p * (3 - 2 * p) * (.35 + .65 * p) + (NZ[(y * 7 + X * 3) & 1048575] / 255 - .5) * 2 * (p > 0 ? 1 : 0); } x.putImageData(im, 0, 0); return freeze(c); });
 export function halo(ctx, x, y, r, col = P.g2, a = 1, { flat = 1, grain = .35, op = 'screen', rot = 0 } = {}) {
@@ -120,7 +129,7 @@ export function spline(pts, n = 24) { const out = [], m = pts.length - 1; for (l
 export function limb(pts, radii, n = 18) {
   const s = spline(pts, n), L = [], R = [], rad = (i) => { const u = i / n * (radii.length - 1), k = Math.min(radii.length - 2, u | 0); return mix(radii[k], radii[k + 1], s2(u - k)); };
   for (let i = 0; i <= n; i++) { const a = s[Math.max(0, i - 1)], b = s[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, r = rad(i); L.push([s[i][0] + nx * r, s[i][1] + ny * r]); R.unshift([s[i][0] - nx * r, s[i][1] - ny * r]); }
-  const cap = (p, q, c) => { const a0 = Math.atan2(p[1] - c[1], p[0] - c[0]), r = Math.hypot(p[0] - c[0], p[1] - c[1]), o = []; for (let i = 1; i < 5; i++) { const a = a0 - Math.PI * i / 5; o.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); } return o; };
+  const cap = (p, q, c) => { const a0 = Math.atan2(p[1] - c[1], p[0] - c[0]), r = Math.hypot(p[0] - c[0], p[1] - c[1]), o = []; for (let i = 1; i < 17; i++) { const a = a0 - Math.PI * i / 17; o.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); } return o; };
   return [...L, ...cap(L[n], R[0], s[n]), ...R, ...cap(R[n], L[0], s[0])];
 }
 // resample(pts, n) + morph(A, B, u): turns one closed outline into another (transitions). Both get the same number of points, start = the topmost-left point
@@ -236,7 +245,7 @@ const handShape = (c, look, X, Y, a = 0, s = 1, k = 1) => {
 // hand lantern (amber): the light a person carries. origin = handle
 export function lantern(ctx, x, y, s, t, { glow = 1 } = {}) { scaled(ctx, x, y, s, (c) => { c.strokeStyle = '#2a1c18'; c.lineWidth = 7; c.beginPath(); c.arc(0, 26, 24, Math.PI, 0); c.stroke(); if (glow) halo(c, 0, 74, 420 * glow, P.amber, .75 + .05 * Math.sin(t * 5.1) + .04 * Math.sin(t * 8.3)); form(c, (q) => q.roundRect(-30, 30, 60, 84, 10), P.g1, sh(0, 120, 0, 40, P.amber, .8)); form(c, (q) => { q.roundRect(-36, 20, 72, 14, 4); q.roundRect(-38, 110, 76, 16, 4); q.rect(-32, 30, 6, 84); q.rect(26, 30, 6, 84); }, '#2a1c18'); halo(c, 0, 74, 60, P.g0, .9, { grain: 0 }); }); }
 // personF: seen from the front (walks towards us, stands, sits) or from behind (back: 1). ph = walk cycle (1 = two steps), amp = how much of the walk (0 stands), sit 0..1,
-// arms: 'box' | 'phone' | 'down' | 'pocket' | 'lamp' (right hand holds a lantern out) | 'reach' (right arm up), turn/nod = head, wind = flare of the coat, l/r = rim light on the
+// arms: 'box' | 'phone' | 'down' | 'pocket' | 'lamp' (right hand holds a lantern out) | 'reach' (right arm up) | 'up' (both arms, raise 0 hanging … 1 over the head, [left, right] of the screen) | 'none' (the scene draws them), turn/nod = head, wind = flare of the coat, l/r = rim light on the
 // left/right edge 0..1, shade = depth of the front shadow, hood 0|1, items = things in the box, raise 0..1 = how high lamp / reach go
 export function personF(ctx, x, y, h, { t = 0, ph = 0, amp = 0, sit = 0, arms = 'box', turn = 0, nod = 0, wind = 0, look = LOOK.coat, hair = 'short', l = 1, r = 1, shade = .55, hood = 0, back = 0, items = 1, boxW = 262, lean = 0, raise = .6, hold = 1, noBox = 0, away = 1, short = look.short ?? 0 } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
@@ -266,6 +275,8 @@ export function personF(ctx, x, y, h, { t = 0, ph = 0, amp = 0, sit = 0, arms = 
     else if (arms === 'pocket') { for (const s of [-1, 1]) arm(s, [s * 158, -606], [s * 108, -478], 36); hd(); }
     else if (arms === 'lamp') { down(-1); const el = mix(-600, -742, raise), hx = mix(196, 236, raise), hy2 = mix(-560, -880, raise); hd(); arm(1, [184, el], [hx, hy2], 30); hand(hx + 4, hy2 - 22, -Math.PI / 2, 1); lantern(c, hx + 6, hy2 - 26, .95, t); }
     else if (arms === 'reach') { down(-1); const el = [mix(170, 158, raise), mix(-640, -900, raise)], ha = [mix(210, 176, raise), mix(-560, -1060, raise)]; hd(); arm(1, el, ha, 28); hand(ha[0] + 2, ha[1] - 26, -Math.PI / 2, 1); }
+    else if (arms === 'none') hd();
+    else if (arms === 'up') { const hi = Array.isArray(raise) ? raise : [raise, raise]; hd(); [-1, 1].forEach((s, i) => { const q = clamp(hi[i]); if (q <= 0) { down(s); return; } const a = mix(.24, 2.62, q), b = mix(-.03, 3.24, q) + .25 * Math.sin(Math.PI * q), el = [s * (98 + 167 * Math.sin(a)), -768 + 167 * Math.cos(a)], ha = [el[0] + s * 140 * Math.sin(b), el[1] + 140 * Math.cos(b)]; const c0 = [(s * 98 + ha[0]) / 2, (-768 + ha[1]) / 2], g = Math.atan2(ha[1] + 768, ha[0] - s * 98) - s * Math.PI / 2, nx = Math.cos(g), ny = Math.sin(g), v = s2(q * 3); form(c, limb([[s * 98, -768], el, ha], [47, 45, 30]), A[0], !f && sh(c0[0] - nx * 62, c0[1] - ny * 62, c0[0] + nx * 10, c0[1] + ny * 10, A[2], shade * 1.1), !f && rim(s) && sh(c0[0] + nx * 58, c0[1] + ny * 58, c0[0] - nx * 4, c0[1] - ny * 4, A[1], rim(s) * v), !f && v < 1 && rim(s) && sh(s * 206, el[1], s * 140, el[1] + 10, A[1], rim(s) * (1 - v))); hand(ha[0] + s * 26 * Math.sin(b), ha[1] + 26 * Math.cos(b), Math.atan2(Math.cos(b), s * Math.sin(b)), s); }); }
     else { down(-1); down(1); hd(); }
     c.restore();
   });

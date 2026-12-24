@@ -1,7 +1,7 @@
 // lib/props.mjs · film 113 · the shared things of this film: they look the same in every station (meaning of each: docs/MOTION.md, lexicon).
 //   WHO.you / baker / plumber / grandma / roofer / student / coder / coderHood = looks for personF / personS / personT:  personF(ctx, x, y, h, { ...WHO.baker, arms: 'down', t })
 //   stone(ctx, x, y, r, { gen: 1…8, t, lit, socket })          the model: a cut cyan stone, more facets with every generation
-//   slit(ctx, x, y, w, h, { open: 0 … 1, t, rot })              the opening: an almond of golden light in dark paper (for an upright one: rot). slitPts() = its outline for clips and morphs
+//   slit(ctx, x, y, w, h, { open: 0 … 1, t, rot, view })        the opening: a tear in dark paper, its two sheets go apart, light from below behind them. slitPts() = its outline for clips and morphs, view(c) = a place behind it. Never an almond: that reads as an eye
 //   shoebox(ctx, x, y, w, { lid: 0 closed … 1 off, deep: 1 = from above, all months readable, glow, neat, paper, t })    your work: twelve months of receipts. origin = middle of the bottom edge
 //   leaf(ctx, x, y, w, { day, next, tear, t })                  tear-off calendar. day falls off with tear 0…1 and shows next
 //   loaf(ctx, x, y, w, { slices: (i) => ({ dx, dy, rot, tint, a }), t })   the working week, MON to FRI. origin = middle of the bottom edge
@@ -11,7 +11,7 @@
 //   storyPage(ctx, x, y, w, { struck: ['in San Francisco'] or { phrase: 0…1 } }) · storyBox(ctx, x, y, w, phrase) → boxes · strike(ctx, boxes, u)      the wrong story, always the same wording and layout
 //   spot(ctx, x, y, r, { a, flat })                             everything falls into the dark except one pool of lamp light
 //   phone(ctx, x, y, s, { screen, rot }) · palm / grip / pinch   big hands in one drawing style
-import { P, LOOK, form, sh, orb, orbIn, halo, blob, limb, mix, lin, clamp, xo, s2, c3o, osc, memo, art, plate, scaled, type, widthOf, mixHex, rgba, trace, circlePts, prng, unit, pixels, W, H } from './kit.mjs';
+import { P, LOOK, form, sh, orb, orbIn, halo, aura, blob, limb, mix, lin, clamp, xo, s2, c3o, osc, memo, art, plate, scaled, type, widthOf, mixHex, rgba, trace, circlePts, prng, unit, pixels, W, H } from './kit.mjs';
 
 // ═════ PEOPLE ═════
 const cap = (col, lit, dark) => (c, { turn, q, sg, back, l, r, flat }) => {
@@ -84,16 +84,26 @@ export function socket(ctx, x, y, r, part = 1, { lit = 1 } = {}) {
     form(c, (k) => { k.moveTo(-122, 0); k.ellipse(0, 0, 122, 62, 0, Math.PI, 0, true); k.lineTo(122, 30); k.ellipse(0, 30, 122, 62, 0, 0, Math.PI); k.closePath(); }, '#1d2456', sh(-126, 0, -20, 0, '#6f8fd8', .8 * lit), sh(0, 100, 0, 30, '#0a0e30', .9)); claw(-86, 30, -1); claw(0, 58, 1); claw(86, 30, 1); });
 }
 
-// ═════ SLIT = the opening ═════
-export const slitPts = (x, y, w, h, n = 160) => Array.from({ length: n }, (_, i) => { const u = i / n, top = u < .5, v = top ? u * 2 : 2 - u * 2; return [x - w / 2 + w * v, y + (top ? -1 : 1) * h / 2 * Math.sin(Math.PI * v) ** .82]; });
-export function slit(ctx, x, y, w, h, { open = 1, t = 0, glow = 1, paper = '#121a46', rot = 0 } = {}) {
-  if (w < 2) return; const u0 = clamp(open), hh = Math.max(h * u0, 1.2), O = slitPts(0, 0, w, hh), lid = Math.min(w * .05, h * .24) * (.3 + .7 * u0), L = slitPts(0, 0, w + lid * 3.4, hh + lid * 2.2), k = clamp(hh / w * 1.25, .03, 1.2), oval = (f) => (c) => { c.save(); c.scale(1, k); f(c); c.restore(); };
+// ═════ SLIT = the opening: dark paper, torn along a line, and its two sheets go apart ═════
+// Both edges have the same run, so closed they fit together again and leave only a seam. The length of the tear = how long the opening lasts
+const torn = (seed, a, b, c, d) => { const r = prng(seed), N = 72, Q = Array.from({ length: N + 1 }, (_, i) => a * Math.sin(i / N * b + seed) + c * Math.sin(i / N * b * 2.9 + seed * 1.7) + d * (r() * 2 - 1)); return (v) => { const u = clamp(v) * N, i = Math.min(N - 1, u | 0); return mix(Q[i], Q[i + 1], u - i); }; };
+const RUN = torn(3, .62, 5.2, .30, .24), FIBRE = torn(8, .14, 31, .10, .42), BEHIND = [torn(5, .5, 4.1, .4, .20), torn(12, .5, 6.3, .35, .22), torn(21, .5, 3.4, .4, .18)], EDGE = Array.from({ length: 73 }, (_, i) => i / 72);
+const gape = (v, up) => Math.min(1, clamp(v / (up ? .15 : .29)) ** .80, clamp((1 - v) / (up ? .33 : .17)) ** .80) * mix(up ? 1.04 : .94, up ? .94 : 1.05, v);
+const tearY = (v, w, h, side) => w * .010 * RUN(v) * Math.min(1, v * 9, (1 - v) * 9) + side * h / 2 * gape(v, side < 0);
+export const slitPts = (x, y, w, h, n = 160) => Array.from({ length: n }, (_, i) => { const u = i / n, up = u < .5, v = up ? u * 2 : 2 - u * 2; return [x - w / 2 + w * v, y + tearY(v, w, h, up ? -1 : 1)]; });
+// open 0 (a seam) … 1. Behind the tear hang three more sheets, each one lower and warmer; the light comes from below. view(c) draws the place behind the tear instead of the light, clipped
+const SHEETS = [['#2c2560', .15], ['#5c3064', .31], ['#a9543f', .46]];
+export function slit(ctx, x, y, w, h, { open = 1, t = 0, glow = 1, paper = '#121a46', rot = 0, view = null } = {}) {
+  if (w < 2) return; const o = clamp(open), hh = Math.max(h * Math.max(open, 0), 1.4), X = (v) => (v - .5) * w, top = (v) => tearY(v, w, hh, -1), bot = (v) => tearY(v, w, hh, 1), band = (f, g) => [...EDGE.map((v) => [X(v), f(v)]), ...EDGE.map((v) => [X(1 - v), g(1 - v)])], lit = clamp(o * 3), fib = (v, k) => Math.min(w * .012, 1.2 + h * .05) * (.35 + .65 * lit) * k * Math.min(1, v * 7, (1 - v) * 7) * (.62 + .9 * Math.abs(FIBRE(k > .9 ? v : 1 - v))), core = mixHex(mixHex(paper, '#aab6e6', .55), '#ffe9bd', .9 * lit * Math.min(1, glow * 2));
   scaled(ctx, x, y, 1, (c) => {
-    if (glow) halo(c, 0, 0, w * .78, P.g3, .55 * glow * Math.min(1, u0 + .12), { flat: clamp(.34 + hh / w, 0, 1) });
-    form(c, L, paper, oval(orb(0, 0, w * .66, P.g3, .95 * Math.min(1, u0 * 3 + .15), 1.1)), sh(0, -hh / 2 - lid * 1.2, 0, -hh / 2 + lid * .3, mixHex(paper, '#04050f', .6), .9), sh(0, hh / 2 + lid * 1.2, 0, hh / 2 - lid * .1, mixHex(paper, '#04050f', .2), .5));   // lids: paper, lit from inside, the upper one in its own shade
-    if (u0 <= .004) return;
-    form(c, O, P.g3, sh(-w / 2, 0, -w * .16, 0, P.g4, .75), sh(w / 2, 0, w * .16, 0, P.g4, .75), oval(orb(osc(t, w * .01), 0, w * .47, P.g2, .95)), oval(orb(osc(t, w * .014, 2), 0, w * (.3 + .012 * Math.sin(t * 1.3)), P.g0, .95)), sh(0, -hh / 2 - lid * .5, 0, -hh / 2 + lid * 1.1, P.g4, .7));
-    if (glow) halo(c, 0, 0, w * .42, P.g1, .42 * u0 * glow, { flat: clamp(.3 + hh / w, 0, 1), grain: .5 });
+    if (glow) halo(c, 0, hh * .2, w * .74, P.g3, .55 * glow * Math.min(1, o + .12), { flat: clamp(.30 + hh / w, 0, 1) });
+    if (o <= .004) { form(c, band((v) => top(v) - 1, (v) => bot(v) + 1), mixHex(paper, '#03040e', .7)); form(c, band((v) => bot(v) + .6, (v) => bot(v) + 1.2 + fib(v, .8)), rgba(core, .55)); return; }
+    const reach = Math.min(hh * .62, w * .075) * lit * Math.min(1, glow * 1.6), hull = [0, .05, .15, .67, .84].map((v) => [X(v), -hh / 2 * gape(v, 1)]).concat([1, .95, .83, .29, .13].map((v) => [X(v), hh / 2 * gape(v, 0)])); aura(c, hull, reach, '#d08a45', .62);      // the paper near the tear takes the light
+    c.save(); c.beginPath(); trace(c, slitPts(0, 0, w, hh, 288)); c.clip();
+    if (view) view(c); else { c.fillStyle = P.g2; c.fillRect(-w / 2 - 2, -hh, w + 4, 2 * hh); const q = (c) => { sh(0, hh * .5, 0, -hh * .06, P.g0, 1)(c); sh(-w / 2, 0, -w * .16, 0, P.g3, .8)(c); sh(w / 2, 0, w * .20, 0, P.g3, .8)(c); }; q(c); form(c, band((v) => bot(v) - hh * .085 * gape(v, 0) + w * .004 * BEHIND[1](v), (v) => bot(v) + 2), '#efae55', sh(0, hh * .36, 0, hh * .5, P.g0, .8)); }
+    for (let i = 2; i >= 0; i--) { const [col, a] = SHEETS[i], f = (v) => top(v) + hh * a * gape(v, 1) + w * .008 * BEHIND[i](v) * Math.min(1, hh / w * 6), y0 = -hh * .5 + hh * a, lip = Math.max(1, hh * .012); form(c, band((v) => top(v) - 4, (v) => f(v) + hh * .11), null, sh(0, y0 - hh * .02, 0, y0 + hh * .13, mixHex(col, '#12082a', .5), .75)); form(c, band((v) => top(v) - 4, (v) => f(v) + lip * (1.2 + FIBRE(v))), mixHex(col, '#ffdf9e', .72)); form(c, band((v) => top(v) - 4, f), col, sh(0, y0 + hh * .01, 0, y0 - hh * .13, mixHex(col, '#ffb765', .5), .6), sh(0, y0 - hh * .19, 0, y0 - hh * .02, mixHex(col, '#0b0624', .6), .7)); }
+    c.restore(); if (glow && !view) halo(c, w * (.03 + .01 * Math.sin(t * 1.1)), hh * .30, w * .40, P.g1, .42 * o * glow, { flat: clamp(.16 + .8 * hh / w, 0, 1), grain: .5 });
+    form(c, band((v) => top(v) - fib(v, 1), (v) => top(v) + .6), core, sh(0, -hh * .5 - h * .07, 0, -hh * .5, mixHex(paper, '#7f8fd6', .5), .5)); form(c, band((v) => bot(v) - .6, (v) => bot(v) + fib(v, .85)), mixHex(core, '#ffffff', .25 * lit));      // the torn edges: the pale inside of the paper
   }, rot);
 }
 
@@ -105,7 +115,7 @@ export function shoebox(ctx, x, y, w, { lid = 1, glow = 0, t = 0, paper = 1, nea
     form(c, [[-hw, -h], [hw, -h], [bk, -h - d], [-bk, -h - d]], '#38231c', sh(0, -h - d, 0, -h, '#6e4a33', .9), glow && orb(0, -h - 40, 560, P.g1, .95 * glow)); if (glow) halo(c, 0, -h - 120, 700, P.g2, .7 * glow, { flat: .8 });
     for (let i = 11; i >= 0; i--) { const u = i / 11, W2 = mix(hw - 22, bk - 14, u), Y = -h - d * u + 26, tab = (j) => { const w2 = mix(hw - 22, bk - 14, j / 11); return mix(-w2 + 118, w2 - 118, ((11 - j) % 4) / 3); }, X = tab(i), free = (q0, q1) => { for (let j = i + 1; j < Math.min(12, i + 1 + Math.ceil(70 / (d / 11))); j++) if (q1 > tab(j) - 70 && q0 < tab(j) + 70) return false; return true; };
       if (paper && up) for (let k = 0; k < 7; k++) { const q = r(), v = r(), px = mix(-W2 + 40, W2 - 90, (k + .15 + .7 * q) / 7), ph2 = (84 + 70 * v) * mix(1, .8, u) * paper * up * (1 - .45 * neat) * mix(1, .62, deep), tl = (q - .5) * .22 * (1 - neat) + .012 * Math.sin(t * 1.1 + i + k * 2.1), pw = mix(66, 84, v); if (!free(px, px + pw)) continue; c.save(); c.translate(px + pw / 2, Y); c.rotate(tl); form(c, [[-pw / 2, 30], [-pw / 2, -ph2], [pw / 2 - 6, -ph2 - 7 * (1 - neat)], [pw / 2, 30]], v > .75 ? '#e2d6bd' : '#f4eee0', sh(pw / 2, 0, -pw * .2, 0, '#a99b93', .55), glow && sh(0, 20, 0, -ph2, P.g1, .8 * glow)); if (big) { c.fillStyle = rgba('#5a5a7a', .55); for (let z = 0; z < 4; z++) c.fillRect(-pw / 2 + 9, -ph2 + 18 + z * 14, (pw - 22) * (.5 + .5 * ((z * 7 + k) % 3) / 2), 3.4); } c.restore(); }
-      if (up) form(c, (k) => { k.moveTo(-W2, Y + 40); k.lineTo(-W2, Y - 34 * up); k.lineTo(X - 74, Y - 34 * up); k.quadraticCurveTo(X - 66, Y - 84 * up, X - 46, Y - 84 * up); k.lineTo(X + 46, Y - 84 * up); k.quadraticCurveTo(X + 66, Y - 84 * up, X + 74, Y - 34 * up); k.lineTo(W2, Y - 34); k.lineTo(W2, Y + 40); }, i % 2 ? '#d6b98c' : '#e3c99c', sh(0, Y + 40, 0, Y - 60, '#8a6444', .8), glow && sh(0, Y - 88, 0, Y - 20, P.g0, .6 * glow)); if (big && up > .9) type(c, MONTHS[11 - i], X, Y - 45, { size: 32, font: 'inter', weight: 600, color: '#3a2520', align: 'center', sp: 1 }); }
+      if (up) form(c, (k) => { k.moveTo(-W2, Y + 40); k.lineTo(-W2, Y - 34 * up); k.lineTo(X - 74, Y - 34 * up); k.quadraticCurveTo(X - 66, Y - 84 * up, X - 46, Y - 84 * up); k.lineTo(X + 46, Y - 84 * up); k.quadraticCurveTo(X + 66, Y - 84 * up, X + 74, Y - 34 * up); k.lineTo(W2, Y - 34); k.lineTo(W2, Y + 40); }, i % 2 ? '#d6b98c' : '#e3c99c', sh(0, Y + 40, 0, Y - 60, '#8a6444', .8), glow && sh(0, Y - 88, 0, Y - 20, P.g0, .6 * glow)); if (big && up > .55) type(c, MONTHS[11 - i], X, Y - 45, { size: 32, font: 'inter', weight: 600, color: '#3a2520', align: 'center', sp: 1, a: lin(.55, 1, up) }); }
     form(c, [[-hw, -h], [hw, -h], [hw * .985, 0], [-hw * .985, 0]], card, sh(0, 20, 0, -h, '#5d3a28', .75), l && sh(-hw, 0, -hw + 330, 0, P.cardLit, .9 * l), sh(hw, 0, hw - 130, 0, '#6e4630', .7)); c.fillStyle = rgba('#fff0c8', .6); c.fillRect(-hw, -h, 2 * hw, 5);
     if (big && label) { form(c, (k) => k.roundRect(-190, -232, 380, 126, 8), P.cream, sh(200, 0, -60, 0, '#c9bba4', .7)); type(c, label, 0, -152, { size: 58, font: 'inter', weight: 600, color: '#2a2340', align: 'center', sp: 4 }); }
     if (lid < 1) { const u = lid, Y = mix(-h - 6, -h - d - 520, xo(u)), k = 1 + .02 * (1 - u); c.save(); c.translate(mix(0, 120, s2(u)), Y); c.rotate(mix(0, .32, s2(u))); form(c, [[-hw * k - 14, 0], [hw * k + 14, 0], [bk + 10, -d], [-bk - 10, -d]], '#c59463', sh(-hw, 0, hw * .5, 0, P.cardLit, .8)); form(c, [[-hw * k - 14, 0], [hw * k + 14, 0], [hw * k + 10, 92], [-hw * k - 10, 92]], '#9a6b45', sh(0, 96, 0, 0, '#5d3a28', .8), sh(-hw, 0, -hw + 300, 0, P.cardLit, .8)); c.restore(); }
@@ -209,33 +219,34 @@ export function phone(ctx, x, y, s, { screen = null, rot = 0, glow = .6, light =
   scaled(ctx, x, y, s, (c) => { if (glow) halo(c, 0, 0, 190, light, .45 * glow); form(c, (k) => k.roundRect(-46, -100, 100, 208, 15), '#05071c'); form(c, (k) => k.roundRect(-50, -104, 100, 208, 15), '#20285c', sh(-52, 0, -36, 0, '#9fb2f2', .9), sh(52, 60, 30, 40, '#0a0e2e', .8)); c.save(); c.beginPath(); c.roundRect(-46, -99, 92, 198, 11); c.clip(); c.fillStyle = '#0b1036'; c.fillRect(-50, -104, 100, 208); if (screen) screen(c); c.restore(); if (!flip) form(c, (k) => k.roundRect(-13, -95, 26, 6, 3), '#05071c'); }, rot);
 }
 const SKIN = LOOK.coat.skin, CUFF = LOOK.coat.coat, seg = (c, pts, rad, K, l, dk = 1) => { const o = limb(pts, rad, 16), x0 = Math.min(...o.map((p) => p[0])), x1 = Math.max(...o.map((p) => p[0])); form(c, o, K[0], dk && sh(x1 + 4, 0, mix(x1, x0, .55), 0, K[2], .8 * dk), l && sh(x0 - 3, 0, mix(x0, x1, .42), 0, K[1], .9 * l)); };
-const sleeve = (c, x0, y0, x1, y1, w0, w1, K, l) => { const a = Math.atan2(y1 - y0, x1 - x0), n = [-Math.sin(a), Math.cos(a)]; form(c, [[x0 + n[0] * w0, y0 + n[1] * w0], [x0 - n[0] * w0, y0 - n[1] * w0], [x1 - n[0] * w1, y1 - n[1] * w1], [x1 + n[0] * w1, y1 + n[1] * w1]], K[0], sh(x0 + n[0] * w0, y0 + n[1] * w0, x0 - n[0] * w0 * .2, y0 - n[1] * w0 * .2, l > 0 ? K[1] : K[2], .85), sh(x0 - n[0] * w0, y0 - n[1] * w0, x0 + n[0] * w0 * .1, y0 + n[1] * w0 * .1, K[2], .8)); };
+// the sleeve goes on for `long` behind (x0, y0): a forearm leaves the picture, it never ends inside it
+const sleeve = (c, x0, y0, x1, y1, w0, w1, K, l, long = 0) => { const a = Math.atan2(y1 - y0, x1 - x0), n = [-Math.sin(a), Math.cos(a)], X = x0 - long * Math.cos(a), Y = y0 - long * Math.sin(a), w = w0 + (w0 - w1) * Math.min(3, long / Math.hypot(x1 - x0, y1 - y0)); form(c, [[X + n[0] * w, Y + n[1] * w], [X - n[0] * w, Y - n[1] * w], [x0 - n[0] * w0, y0 - n[1] * w0], [x1 - n[0] * w1, y1 - n[1] * w1], [x1 + n[0] * w1, y1 + n[1] * w1], [x0 + n[0] * w0, y0 + n[1] * w0]], K[0], sh(x0 + n[0] * w0, y0 + n[1] * w0, x0 - n[0] * w0 * .2, y0 - n[1] * w0 * .2, l > 0 ? K[1] : K[2], .85), sh(x0 - n[0] * w0, y0 - n[1] * w0, x0 + n[0] * w0 * .1, y0 + n[1] * w0 * .1, K[2], .8)); };
 // palm: an open hand, palm to us, fingers up. origin = middle of the palm, about 500 high at s = 1. curl 0…1 per finger [thumb, index, middle, ring, little] bends them in; tips(i) = where a finger ends
 const FIN = [[-92, 30, -1.02, 158, 36], [-66, -92, -.19, 196, 31], [-20, -108, -.045, 222, 32], [28, -100, .10, 204, 30], [70, -76, .27, 158, 26]];
 const finger = (i, curl, spread) => { const [bx, by, a0, L, r] = FIN[i], a = a0 * spread, k = curl, A = [bx, by], p = (q, d) => [q[0] + Math.sin(a) * d, q[1] - Math.cos(a) * d], B = p(A, L * .46 * (1 - .25 * k)), C = p(B, L * .30 * Math.max(.12, 1 - 1.1 * k)), D = p(C, L * .24 * Math.max(.14, 1 - 1.4 * k)); return { pts: [A, B, C, D], r }; };
 export const tips = (i, { curl = [0, 0, 0, 0, 0], spread = 1 } = {}) => finger(i, curl[i], spread).pts[3];
-export function palm(ctx, x, y, s, { curl = [0, 0, 0, 0, 0], spread = 1, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1 } = {}) {
+export function palm(ctx, x, y, s, { curl = [0, 0, 0, 0, 0], spread = 1, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1, long = 1500 } = {}) {
   scaled(ctx, x, y, s, (c) => {
-    if (arm) sleeve(c, 0, 420, 0, 190, 118, 104, cuff, l); seg(c, [[0, 250], [0, 170], [0, 60]], [70, 66, 78], skin, l * .6);
+    seg(c, [[0, 270], [0, 170], [0, 60]], [70, 66, 78], skin, l * .6); if (arm) sleeve(c, 0, 420, 0, 200, 118, 104, cuff, l, long);
     for (const i of [4, 3, 2, 1]) { const f = finger(i, curl[i], spread); seg(c, f.pts, [f.r + 3, f.r + 1, f.r - 2, f.r - 6], skin, l * .8); }
     form(c, (k) => blob(k, [[-96, -70], [-40, -118], [30, -116], [92, -78], [100, 10], [78, 116], [30, 160], [-40, 158], [-88, 100], [-108, 10]]), skin[0], orb(6, 20, 110, skin[2], .55), sh(108, 0, 30, 0, skin[2], .6), l && sh(-112, 0, -50, 0, skin[1], .9 * l), sh(0, -124, 0, -70, skin[1], .35));
     const f = finger(0, curl[0], spread); seg(c, [[-34, 74], ...f.pts], [40, 44, f.r + 2, f.r - 2, f.r - 8], skin, l, .45); c.save(); c.strokeStyle = rgba(skin[2], .75); c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(-62, -54); c.quadraticCurveTo(-34, 8, -56, 84); c.moveTo(-58, -34); c.quadraticCurveTo(10, -14, 82, -52); c.moveTo(-50, -8); c.quadraticCurveTo(16, 24, 74, 40); c.stroke(); c.restore();
   }, rot, flip);
 }
 // grip: a hand holding something flat (phone, page, box edge) from below right: hold(c) draws the thing between the thumb (in front) and the fingers (behind), origin = where the thumb rests
-export function grip(ctx, x, y, s, { hold = null, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1, thumb = 0 } = {}) {
+export function grip(ctx, x, y, s, { hold = null, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1, long = 1500, thumb = 0 } = {}) {
   scaled(ctx, x, y, s, (c) => {
-    if (arm) sleeve(c, 250, 470, 122, 262, 112, 92, cuff, l); seg(c, [[170, 330], [118, 240], [70, 150]], [68, 64, 74], skin, 0);
+    seg(c, [[186, 360], [118, 240], [70, 150]], [68, 64, 74], skin, 0, .7); if (arm) sleeve(c, 250, 470, 128, 272, 112, 92, cuff, l, long);
     for (const [i, yy] of [[3, 96], [2, 34], [1, -30], [0, -92]]) seg(c, [[96, yy + 30], [30, yy + 4], [-92 + i * 7, yy - 6], [-128 + i * 10, yy - 4]], [32, 32, 29, 25], skin, l);
-    form(c, (k) => blob(k, [[60, -120], [116, -70], [140, 30], [136, 150], [84, 216], [30, 190], [10, 90], [26, -50]]), skin[0], sh(150, 0, 60, 0, skin[2], .8)); if (hold) hold(c);
-    seg(c, [[96, 176], [72, 92], [36 - 6 * thumb, 20 - 22 * thumb], [6 - 10 * thumb, -32 - 30 * thumb]], [58, 46, 35, 27], skin, l); form(c, (k) => k.ellipse(6 - 10 * thumb, -36 - 30 * thumb, 13, 18, -.5, 0, 7), mixHex(skin[1], '#ffffff', .25), sh(14, -20, -4, -44, skin[0], .6));
+    form(c, (k) => blob(k, [[60, -120], [116, -70], [138, 20], [142, 116], [166, 194], [112, 232], [54, 250], [14, 176], [6, 80], [26, -50]]), skin[0], sh(178, 60, 66, 100, skin[2], .75)); if (hold) hold(c);
+    seg(c, [[92, 168], [70, 92], [36 - 6 * thumb, 20 - 22 * thumb], [6 - 10 * thumb, -32 - 30 * thumb]], [48, 45, 35, 27], skin, l, .32); form(c, (k) => k.ellipse(6 - 10 * thumb, -36 - 30 * thumb, 13, 18, -.5, 0, 7), mixHex(skin[1], '#ffffff', .25), sh(14, -20, -4, -44, skin[0], .6));
   }, rot, flip);
 }
 // pinch: thumb and index finger hold a small thing by its edge, the hand comes from the right. hold(c) = the thing, origin = the pinched spot
-export function pinch(ctx, x, y, s, { hold = null, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1, open = 0 } = {}) {
+export function pinch(ctx, x, y, s, { hold = null, rot = 0, flip = false, skin = SKIN, cuff = CUFF, l = 1, arm = 1, long = 1500, open = 0 } = {}) {
   scaled(ctx, x, y, s, (c) => {
-    if (arm) sleeve(c, 470, 110, 300, 50, 104, 86, cuff, l); for (const [i, dy] of [[2, 86], [1, 58], [0, 28]]) seg(c, [[210, 10 + dy * .7], [120, 26 + dy], [70 + i * 16, 62 + dy], [104 + i * 14, 88 + dy]], [32, 30, 27, 23], skin, l * .5);
+    for (const [i, dy] of [[2, 86], [1, 58], [0, 28]]) seg(c, [[210, 10 + dy * .7], [120, 26 + dy], [70 + i * 16, 62 + dy], [104 + i * 14, 88 + dy]], [32, 30, 27, 23], skin, l * .5);
     seg(c, [[232, 60], [150, 78], [66, 52 + 26 * open], [4, 14 + 26 * open]], [48, 40, 31, 23], skin, 0); if (hold) hold(c);
-    form(c, (k) => blob(k, [[150, -62], [236, -74], [310, -40], [326, 40], [290, 108], [210, 112], [150, 60]]), skin[0], sh(0, 120, 0, 10, skin[2], .8), l && sh(0, -80, 0, -30, skin[1], .9 * l)); seg(c, [[214, -26], [120, -76], [42, -46 - 20 * open], [0, -14 - 26 * open]], [44, 35, 29, 22], skin, l);
+    form(c, (k) => blob(k, [[150, -62], [236, -74], [310, -40], [326, 40], [290, 108], [210, 112], [150, 60]]), skin[0], sh(0, 120, 0, 10, skin[2], .8), l && sh(0, -80, 0, -30, skin[1], .9 * l)); if (arm) sleeve(c, 470, 110, 300, 50, 104, 86, cuff, l, long); seg(c, [[206, -28], [120, -76], [42, -46 - 20 * open], [0, -14 - 26 * open]], [38, 35, 29, 22], skin, l, .32);
   }, rot, flip);
 }
