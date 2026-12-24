@@ -1,0 +1,422 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] Artificial intelligence robots just had their ChatGPT moment. Picture a robot at your kitchen counter tonight.\n\nIt yanks open the drawer that always sticks, finds the pans, and cooks your dinner. It never has to ask where anything is.\n\nIt could give you back every evening you lose to chores. Or it could take the work that pays for that kitchen. On a construction site, behind a coffee counter, in an auto shop.",
+  "script": "Artificial intelligence robots just had their ChatGPT moment. Picture a robot at your kitchen counter tonight.\n\nIt yanks open the drawer that always sticks, finds the pans, and cooks your dinner. It never has to ask where anything is.\n\nIt could give you back every evening you lose to chores. Or it could take the work that pays for that kitchen. On a construction site, behind a coffee counter, in an auto shop.",
+  "chars": 412
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "When a machine can do what your hands do, will you see it coming, or will it go the way ChatGPT did? Nothing, nothing, and then it's everywhere.\n\nApple co-founder Steve Wozniak was sure that day would never come. No robot would walk into a stranger's house and make a cup of coffee. \"Never.\"\n\nA robot was just brought into a stranger's home and given a recipe. It had never cooked that mix of ingredients. Nobody steered it. The camera never cut away.",
+  "script": "When a machine can do what your hands do, will you see it coming, or will it go the way ChatGPT did? Nothing, nothing, and then it's everywhere.\n\nApple co-founder Steve Wozniak was sure that day would never come. No robot would walk into a stranger's house and make a cup of coffee. \"Never.\"\n\nA robot was just brought into a stranger's home and given a recipe. It had never cooked that mix of ingredients. Nobody steered it. The camera never cut away.",
+  "chars": 451
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "It made the meal.",
+  "script": "It made the meal.",
+  "chars": 17,
+  "lead": "C1"
+ },
+ {
+  "id": "C1",
+  "sec": "H",
+  "slot": true,
+  "speaker": "Physical Intelligence (narrator of the pi one film)",
+  "quote": "The robot wasn't explicitly trained for this prompt, and it has never seen this kitchen or these specific items before."
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "It made the meal. \"The robot wasn't explicitly trained for this prompt, and it has never seen this kitchen or these specific items before.\"",
+  "script": "It made the meal. \"The robot wasn't explicitly trained for this prompt, and it has never seen this kitchen or these specific items before.\"",
+  "chars": 139,
+  "ersatz": "C1"
+ },
+ {
+  "id": "t04",
+  "sec": "H",
+  "text": "And listen to why Wozniak was so sure. To manage it, he said, a machine would have to watch how other people make coffee. And no machine, he figured, could ever learn like that.\n\nWatching people is roughly how robots learn today.\n\nThat points to something most people get backwards. The body was never the main problem. The mind that runs the hands was. And that mind failed the moment a room was unfamiliar.",
+  "script": "And listen to why Wozniak was so sure. To manage it, he said, a machine would have to watch how other people make coffee. And no machine, he figured, could ever learn like that.\n\nWatching people is roughly how robots learn today.\n\nThat points to something most people get backwards. The body was never the main problem. The mind that runs the hands was. And that mind failed the moment a room was unfamiliar.",
+  "chars": 408
+ },
+ {
+  "id": "t05",
+  "sec": "H",
+  "text": "The chatbots got their mind a few years ago. Robots are getting theirs right now. And one number shows how fast. It's worth knowing, because one day you'll measure your own job against it.",
+  "script": "The chatbots got their mind a few years ago. Robots are getting theirs right now. And one number shows how fast. It's worth knowing, because one day you'll measure your own job against it.",
+  "chars": 188
+ },
+ {
+  "id": "t06",
+  "sec": "1",
+  "text": "The robot in that kitchen runs on a brain called pi one, from a company called Physical Intelligence.\n\nA person steers the robot through a chore by remote control, and a clock runs. Then the robot tries the same chore with nobody at the controls. Its number is the longest chore where it gets at least half the job done by itself.\n\nIn twenty twenty-five, the company's brain managed about eight seconds. This past April, about forty. Pi one: nearly seven minutes.",
+  "script": "The robot in that kitchen runs on a brain called pi one, from a company called Physical Intelligence.\n\nA person steers the robot through a chore by remote control, and a clock runs. Then the robot tries the same chore with nobody at the controls. Its number is the longest chore where it gets at least half the job done by itself.\n\nIn twenty twenty-five, the company's brain managed about eight seconds. This past April, about forty. Pi one: nearly seven minutes.",
+  "chars": 463
+ },
+ {
+  "id": "t07",
+  "sec": "1",
+  "text": "Eight seconds is a single motion. Seven minutes is a whole chore, one small decision after another.\n\nFrom forty seconds to seven minutes: ten times longer. In just eight months. Sergey Levine, a Berkeley professor who co-founded the company, says robots are progressing faster than he would have thought.",
+  "script": "Eight seconds is a single motion. Seven minutes is a whole chore, one small decision after another.\n\nFrom forty seconds to seven minutes: ten times longer. In just eight months. Sergey Levine, a Berkeley professor who co-founded the company, says robots are progressing faster than he would have thought.",
+  "chars": 304
+ },
+ {
+  "id": "t08",
+  "sec": "1",
+  "text": "In that stranger's house, pi one also unpacked the groceries and put away the laundry. To be fair, it got extra practice in chores like these beforehand. Never in that house, though. And it doesn't get it right every time.\n\nSeven minutes may still sound modest. Your dishwasher runs longer than that. But set it beside one other clock, and seven minutes is already past the moment ChatGPT was born.\n\nSo if robot brains can move this fast now, why did something this ordinary stay out of reach for decades?",
+  "script": "In that stranger's house, pi one also unpacked the groceries and put away the laundry. To be fair, it got extra practice in chores like these beforehand. Never in that house, though. And it doesn't get it right every time.\n\nSeven minutes may still sound modest. Your dishwasher runs longer than that. But set it beside one other clock, and seven minutes is already past the moment ChatGPT was born.\n\nSo if robot brains can move this fast now, why did something this ordinary stay out of reach for decades?",
+  "chars": 505,
+  "midroll": true
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "[curious] Think about what your body does without asking you. Keeping your balance. Gripping a wet glass. Noticing that a paper bag is about to tear. You learned all of that as a toddler, through endless clumsy tries, long before you had words for it. Every spoon you threw from a high chair was an experiment.\n\nMachines never had a toddler phase. And unlike the chatbots, they had nothing to read.",
+  "script": "Think about what your body does without asking you. Keeping your balance. Gripping a wet glass. Noticing that a paper bag is about to tear. You learned all of that as a toddler, through endless clumsy tries, long before you had words for it. Every spoon you threw from a high chair was an experiment.\n\nMachines never had a toddler phase. And unlike the chatbots, they had nothing to read.",
+  "chars": 388
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "The chatbots learned from a library almost too big to imagine. Every article, every forum post, every recipe anyone ever typed. If you sat down to read the text they learned from, it would take you about a hundred thousand years. That's longer than there have been farms.\n\nNow go looking for the library of movement. How a hand turns a sock inside out. How hard you can squeeze a ripe tomato. How you catch a glass that has started to slide.",
+  "script": "The chatbots learned from a library almost too big to imagine. Every article, every forum post, every recipe anyone ever typed. If you sat down to read the text they learned from, it would take you about a hundred thousand years. That's longer than there have been farms.\n\nNow go looking for the library of movement. How a hand turns a sock inside out. How hard you can squeeze a ripe tomato. How you catch a glass that has started to slide.",
+  "chars": 441
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "Ask Deepak Pathak, who runs a company that builds robot brains, where to find it.",
+  "script": "Ask Deepak Pathak, who runs a company that builds robot brains, where to find it.",
+  "chars": 81,
+  "lead": "C3"
+ },
+ {
+  "id": "C3",
+  "sec": "2",
+  "slot": true,
+  "speaker": "Deepak Pathak",
+  "quote": "we have no data. There is no internet of robotics data"
+ },
+ {
+  "id": "t12",
+  "sec": "2",
+  "text": "Ask Deepak Pathak, who runs a company that builds robot brains, where to find it. \"We have no data. There is no internet of robotics data.\"",
+  "script": "Ask Deepak Pathak, who runs a company that builds robot brains, where to find it. \"We have no data. There is no internet of robotics data.\"",
+  "chars": 139,
+  "ersatz": "C3"
+ },
+ {
+  "id": "t13",
+  "sec": "2",
+  "text": "Nobody ever wrote any of it down. It lived only inside human bodies. For a robot, that meant every new kitchen was a first day on the job.",
+  "script": "Nobody ever wrote any of it down. It lived only inside human bodies. For a robot, that meant every new kitchen was a first day on the job.",
+  "chars": 138
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "For decades, then, robots did the one thing they could. They repeated. A factory arm welds the same spot on the same car, all day, every day. Move the car a hand's width, and it welds thin air.\n\n[wry] And yet you've seen the videos. Humanoids dancing, doing backflips, serving drinks at parties. You may have suspected a trick.\n\nOften, you'd be right. Two years ago, at a big Tesla event, Optimus robots poured drinks and chatted with guests. People behind the scenes were steering them.",
+  "script": "For decades, then, robots did the one thing they could. They repeated. A factory arm welds the same spot on the same car, all day, every day. Move the car a hand's width, and it welds thin air.\n\nAnd yet you've seen the videos. Humanoids dancing, doing backflips, serving drinks at parties. You may have suspected a trick.\n\nOften, you'd be right. Two years ago, at a big Tesla event, Optimus robots poured drinks and chatted with guests. People behind the scenes were steering them.",
+  "chars": 481
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "But look at what that trick gives away. With a person at the controls, the body could do the job. Only the mind was borrowed.\n\nRodney Brooks has spent a career building robots. He co-founded the company behind the Roomba and, much later, one whose robots look nothing like people.",
+  "script": "But look at what that trick gives away. With a person at the controls, the body could do the job. Only the mind was borrowed.\n\nRodney Brooks has spent a career building robots. He co-founded the company behind the Roomba and, much later, one whose robots look nothing like people.",
+  "chars": 280
+ },
+ {
+  "id": "t16",
+  "sec": "3",
+  "text": "He says that kind of remote control hasn't gone away.",
+  "script": "He says that kind of remote control hasn't gone away.",
+  "chars": 53,
+  "lead": "C13"
+ },
+ {
+  "id": "C13",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Rodney Brooks",
+  "quote": "some of the companies are saying we're doing deployments in the home. Oh, and by the way, they're being tele-opted remotely."
+ },
+ {
+  "id": "t17",
+  "sec": "3",
+  "text": "He says that kind of remote control hasn't gone away. \"Some of the companies are saying we're doing deployments in the home. Oh, and by the way, they're being tele-opted remotely.\"",
+  "script": "He says that kind of remote control hasn't gone away. \"Some of the companies are saying we're doing deployments in the home. Oh, and by the way, they're being tele-opted remotely.\"",
+  "chars": 180,
+  "ersatz": "C13"
+ },
+ {
+  "id": "t18",
+  "sec": "3",
+  "text": "Brooks calls himself completely positive about robots. Yet he has bet that even after twenty thirty-six, the skill of robot hands on the job will still be pathetic compared to yours.\n\nIt's easy to conclude that robots are flashy toys, decades away from real work. And that if you earn your living with your hands, you're safe.",
+  "script": "Brooks calls himself completely positive about robots. Yet he has bet that even after twenty thirty-six, the skill of robot hands on the job will still be pathetic compared to yours.\n\nIt's easy to conclude that robots are flashy toys, decades away from real work. And that if you earn your living with your hands, you're safe.",
+  "chars": 326
+ },
+ {
+  "id": "t19",
+  "sec": "3",
+  "text": "Except humanoids have already clocked in. At BMW's car plant in South Carolina, they worked real shifts for half a year. Their maker says they handled more than ninety thousand parts. No party. No audience. Just the job.\n\nYes, robots can work now. But so far, only where every day looks like the last. For anything new, a robot needs examples. Show a robot enough kitchens, and the next one stops being a stranger.",
+  "script": "Except humanoids have already clocked in. At BMW's car plant in South Carolina, they worked real shifts for half a year. Their maker says they handled more than ninety thousand parts. No party. No audience. Just the job.\n\nYes, robots can work now. But so far, only where every day looks like the last. For anything new, a robot needs examples. Show a robot enough kitchens, and the next one stops being a stranger.",
+  "chars": 414
+ },
+ {
+  "id": "t20",
+  "sec": "3",
+  "text": "So where are artificial intelligence robots on that ChatGPT path? Still at nothing, nothing? Or closer to everywhere than it looks? Your evenings and your paycheck both hang on the answer.",
+  "script": "So where are artificial intelligence robots on that ChatGPT path? Still at nothing, nothing? Or closer to everywhere than it looks? Your evenings and your paycheck both hang on the answer.",
+  "chars": 188,
+  "midroll": true
+ },
+ {
+  "id": "t21",
+  "sec": "4",
+  "text": "Two clues say it's closer. The first is in the factories. Between January and June, they shipped a new humanoid robot roughly every ten minutes, day and night. That's more than five times the pace of a year earlier.\n\nWhy build so many bodies before the minds are ready? Because every robot out in the world collects experience. More robots make a better brain. A better brain sells more robots.",
+  "script": "Two clues say it's closer. The first is in the factories. Between January and June, they shipped a new humanoid robot roughly every ten minutes, day and night. That's more than five times the pace of a year earlier.\n\nWhy build so many bodies before the minds are ready? Because every robot out in the world collects experience. More robots make a better brain. A better brain sells more robots.",
+  "chars": 394
+ },
+ {
+  "id": "t22",
+  "sec": "4",
+  "text": "Sergey Levine wants one brain for many bodies. Then what one robot learns, every robot running that brain can use. Deepak Pathak is chasing the same prize: any robot, any task, one brain. Whoever gets that loop turning first may be very hard to catch. So nobody can afford to wait.",
+  "script": "Sergey Levine wants one brain for many bodies. Then what one robot learns, every robot running that brain can use. Deepak Pathak is chasing the same prize: any robot, any task, one brain. Whoever gets that loop turning first may be very hard to catch. So nobody can afford to wait.",
+  "chars": 281
+ },
+ {
+  "id": "t23",
+  "sec": "4",
+  "text": "Then there's the second clue, that other clock. Researchers time chatbots in a similar way: how long a computer task takes a person, and whether the chatbot can do it alone. Put the robot numbers next to theirs, and something uncanny appears.\n\nWhen ChatGPT launched, the model behind it could manage tasks that take a person about thirty-six seconds. April's robot brain: about forty. Pi one: nearly seven minutes.",
+  "script": "Then there's the second clue, that other clock. Researchers time chatbots in a similar way: how long a computer task takes a person, and whether the chatbot can do it alone. Put the robot numbers next to theirs, and something uncanny appears.\n\nWhen ChatGPT launched, the model behind it could manage tasks that take a person about thirty-six seconds. April's robot brain: about forty. Pi one: nearly seven minutes.",
+  "chars": 414
+ },
+ {
+  "id": "t24",
+  "sec": "4",
+  "text": "Code and laundry are different kinds of work, on different tests. But on that clock, robot brains now stand where chatbots stood the day ChatGPT arrived. And pi one is already well past it.",
+  "script": "Code and laundry are different kinds of work, on different tests. But on that clock, robot brains now stand where chatbots stood the day ChatGPT arrived. And pi one is already well past it.",
+  "chars": 189
+ },
+ {
+  "id": "t25",
+  "sec": "4",
+  "text": "Artificial intelligence robots are one step toward something much bigger: superintelligence. This channel is here to help it end well for everybody, every pair of working hands included. Does that matter to you, too? Then subscribe.",
+  "script": "Artificial intelligence robots are one step toward something much bigger: superintelligence. This channel is here to help it end well for everybody, every pair of working hands included. Does that matter to you, too? Then subscribe.",
+  "chars": 232,
+  "cta": true
+ },
+ {
+  "id": "t26",
+  "sec": "4",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t27",
+  "sec": "5",
+  "text": "[thoughtful] You probably remember your first chat with ChatGPT. Maybe you laughed. Maybe you felt a little uneasy. It made things up. It lost the thread in long answers. And it still changed what you expected from a computer.\n\nYou know what came next. Drafting emails. Writing code. Helping with homework. A toy you tested with silly questions became something people work beside every day. The robot in that kitchen may be that first chat, for bodies. In the labs, at least, the nothing, nothing part is over.",
+  "script": "You probably remember your first chat with ChatGPT. Maybe you laughed. Maybe you felt a little uneasy. It made things up. It lost the thread in long answers. And it still changed what you expected from a computer.\n\nYou know what came next. Drafting emails. Writing code. Helping with homework. A toy you tested with silly questions became something people work beside every day. The robot in that kitchen may be that first chat, for bodies. In the labs, at least, the nothing, nothing part is over.",
+  "chars": 498
+ },
+ {
+  "id": "t28",
+  "sec": "5",
+  "text": "But a curve is not a kitchen. When a chatbot slips, you get a bad sentence. When a robot slips, your plate hits the floor, or worse. So what still stands between that curve and your home?",
+  "script": "But a curve is not a kitchen. When a chatbot slips, you get a bad sentence. When a robot slips, your plate hits the floor, or worse. So what still stands between that curve and your home?",
+  "chars": 187,
+  "midroll": true
+ },
+ {
+  "id": "t29",
+  "sec": "6",
+  "text": "Brooks, the man with the bet, has seen robot hype rise and crash more than once. The skeptics' case starts with reliability.\n\nA robot in a video only has to get it right once. A robot you buy has to get it right every day, with children and pets underfoot. Pi one isn't there yet. Even its makers say it still fails a large fraction of its test tasks. And the bar is higher for a machine. When you burn the toast, you shrug. When a robot does, you want your money back.",
+  "script": "Brooks, the man with the bet, has seen robot hype rise and crash more than once. The skeptics' case starts with reliability.\n\nA robot in a video only has to get it right once. A robot you buy has to get it right every day, with children and pets underfoot. Pi one isn't there yet. Even its makers say it still fails a large fraction of its test tasks. And the bar is higher for a machine. When you burn the toast, you shrug. When a robot does, you want your money back.",
+  "chars": 469
+ },
+ {
+  "id": "t30",
+  "sec": "6",
+  "text": "Then there's speed. On a set of tests nicknamed the Humanoid Olympics, a robot with just cameras and two-finger grippers turned a sock inside out. Remarkable. And four to ten times slower than you. Fine for a demo. Painful on a Monday morning.\n\nAnd there's weight. A full-size walking robot is heavy, and it can fall. Brooks's own rule: never stand closer to one than three meters, about ten feet. That's hard to do in a small apartment.",
+  "script": "Then there's speed. On a set of tests nicknamed the Humanoid Olympics, a robot with just cameras and two-finger grippers turned a sock inside out. Remarkable. And four to ten times slower than you. Fine for a demo. Painful on a Monday morning.\n\nAnd there's weight. A full-size walking robot is heavy, and it can fall. Brooks's own rule: never stand closer to one than three meters, about ten feet. That's hard to do in a small apartment.",
+  "chars": 437
+ },
+ {
+  "id": "t31",
+  "sec": "6",
+  "text": "That case deserves respect, and the builders don't pretend otherwise. Is a robot helper for your home almost ready to buy?",
+  "script": "That case deserves respect, and the builders don't pretend otherwise. Is a robot helper for your home almost ready to buy?",
+  "chars": 122
+ },
+ {
+  "id": "t32",
+  "sec": "6",
+  "text": "Carolina Parada leads robotics at Google DeepMind, and her answer is blunt.",
+  "script": "Carolina Parada leads robotics at Google DeepMind, and her answer is blunt.",
+  "chars": 75,
+  "lead": "C5"
+ },
+ {
+  "id": "C5",
+  "sec": "6",
+  "slot": true,
+  "speaker": "Carolina Parada",
+  "quote": "that's not the case today. Today we're very much in research land."
+ },
+ {
+  "id": "t33",
+  "sec": "6",
+  "text": "Carolina Parada leads robotics at Google DeepMind, and her answer is blunt. \"That's not the case today. Today we're very much in research land.\"",
+  "script": "Carolina Parada leads robotics at Google DeepMind, and her answer is blunt. \"That's not the case today. Today we're very much in research land.\"",
+  "chars": 144,
+  "ersatz": "C5"
+ },
+ {
+  "id": "t34",
+  "sec": "6",
+  "text": "So that meal in a stranger's kitchen was a test, not a product. A robot that cooks in your kitchen every night, without fail, is the hardest case of all. It will likely be one of the last to arrive. Those evenings back will have to wait a while.\n\nOn the date, Brooks may well win his bet. But notice what the disagreement is about. Even the sharpest skeptic isn't saying never.",
+  "script": "So that meal in a stranger's kitchen was a test, not a product. A robot that cooks in your kitchen every night, without fail, is the hardest case of all. It will likely be one of the last to arrive. Those evenings back will have to wait a while.\n\nOn the date, Brooks may well win his bet. But notice what the disagreement is about. Even the sharpest skeptic isn't saying never.",
+  "chars": 377
+ },
+ {
+  "id": "t35",
+  "sec": "7",
+  "text": "[thoughtful] Trust the skeptics on the timing. Trust the curve on the direction.\n\nSo which jobs go first? The test is simple: how often does the work surprise you?\n\nThat's what the robot's number really tracks. A longer chore holds more surprises. So every jump means a robot can handle a longer stretch of the unexpected on its own.",
+  "script": "Trust the skeptics on the timing. Trust the curve on the direction.\n\nSo which jobs go first? The test is simple: how often does the work surprise you?\n\nThat's what the robot's number really tracks. A longer chore holds more surprises. So every jump means a robot can handle a longer stretch of the unexpected on its own.",
+  "chars": 320,
+  "loesung": true
+ },
+ {
+  "id": "t36",
+  "sec": "7",
+  "text": "Behind a coffee counter, the surprise is the customer who changes their mind mid-order. On a construction site, it's the wall that isn't where the plans say. In an auto shop, it's the rattle that only shows up at highway speed. Finding it can take a whole afternoon.\n\nTake your own last week. How much of it went exactly like the week before? How often did something leak, jam, crack, or simply turn out different?",
+  "script": "Behind a coffee counter, the surprise is the customer who changes their mind mid-order. On a construction site, it's the wall that isn't where the plans say. In an auto shop, it's the rattle that only shows up at highway speed. Finding it can take a whole afternoon.\n\nTake your own last week. How much of it went exactly like the week before? How often did something leak, jam, crack, or simply turn out different?",
+  "chars": 414,
+  "midroll": true
+ },
+ {
+  "id": "t37",
+  "sec": "8",
+  "text": "Two people with the same job title can get very different answers. One cook flips the same burger all night. Another cooks whatever the market had that morning.\n\nRemember the humanoids at BMW? Same parts, same spot, shift after shift. That's the kind of job a robot takes first. Not because the work is easy. Because it hardly ever surprises.",
+  "script": "Two people with the same job title can get very different answers. One cook flips the same burger all night. Another cooks whatever the market had that morning.\n\nRemember the humanoids at BMW? Same parts, same spot, shift after shift. That's the kind of job a robot takes first. Not because the work is easy. Because it hardly ever surprises.",
+  "chars": 342
+ },
+ {
+  "id": "t38",
+  "sec": "8",
+  "text": "And that turns the usual pecking order upside down. A job that pays well but repeats itself may go before one that pays little but is different every day. The operator running the same machine all day may meet a robot before the cleaner who never knows what the next room holds.\n\n[wry] Learn a trade, they said. A robot will never do what your hands do. Parents said it. Teachers said it. Maybe you did, too.",
+  "script": "And that turns the usual pecking order upside down. A job that pays well but repeats itself may go before one that pays little but is different every day. The operator running the same machine all day may meet a robot before the cleaner who never knows what the next room holds.\n\nLearn a trade, they said. A robot will never do what your hands do. Parents said it. Teachers said it. Maybe you did, too.",
+  "chars": 402
+ },
+ {
+  "id": "t39",
+  "sec": "8",
+  "text": "For a long time, the advice held. Not because hands are magic. Their protection was always a missing piece of software. And software improves.\n\nThe advice just needs a new ending. Move toward the messiest part of your work. That part will shrink too, but it shrinks last. Be the one who gets called when the plan falls apart, and the one who can show the machine what to do next time. At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires.",
+  "script": "For a long time, the advice held. Not because hands are magic. Their protection was always a missing piece of software. And software improves.\n\nThe advice just needs a new ending. Move toward the messiest part of your work. That part will shrink too, but it shrinks last. Be the one who gets called when the plan falls apart, and the one who can show the machine what to do next time. At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires.",
+  "chars": 472
+ },
+ {
+  "id": "t40",
+  "sec": "8",
+  "text": "As for when, nobody honest can give you a year.",
+  "script": "As for when, nobody honest can give you a year.",
+  "chars": 47
+ },
+ {
+  "id": "t41",
+  "sec": "8",
+  "text": "But Sergey Levine, whose team built pi one, has a sense of how it will feel.",
+  "script": "But Sergey Levine, whose team built pi one, has a sense of how it will feel.",
+  "chars": 76,
+  "lead": "C8"
+ },
+ {
+  "id": "C8",
+  "sec": "8",
+  "slot": true,
+  "speaker": "Sergey Levine",
+  "quote": "right now we're going to see seemingly slower progress in terms of robots being around us until there's enough of them, and then it takes off."
+ },
+ {
+  "id": "t42",
+  "sec": "8",
+  "text": "But Sergey Levine, whose team built pi one, has a sense of how it will feel. \"Right now we're going to see seemingly slower progress in terms of robots being around us until there's enough of them, and then it takes off.\"",
+  "script": "But Sergey Levine, whose team built pi one, has a sense of how it will feel. \"Right now we're going to see seemingly slower progress in terms of robots being around us until there's enough of them, and then it takes off.\"",
+  "chars": 221,
+  "ersatz": "C8"
+ },
+ {
+  "id": "t43",
+  "sec": "8",
+  "text": "That slow start hides a trap. There will be clumsy clips, missed deadlines, robots tipping over in front of crowds. It will all look like proof that nothing is happening. It's really just the stretch where it's easiest to look away.\n\nAnd when it does take off, it may look like this.",
+  "script": "That slow start hides a trap. There will be clumsy clips, missed deadlines, robots tipping over in front of crowds. It will all look like proof that nothing is happening. It's really just the stretch where it's easiest to look away.\n\nAnd when it does take off, it may look like this.",
+  "chars": 283
+ },
+ {
+  "id": "t44",
+  "sec": "9",
+  "text": "[calm, conversational] Some night in the twenty-thirties. A warehouse runs with its lights turned low. Robots move along the aisles, picking and packing. Nobody hauls heavy boxes until dawn anymore. Nobody repeats one motion until a shoulder gives out.\n\nOne woman watches the floor on a screen. She used to work these aisles herself. When the first robot rolled in, her employer paid her to learn to run it. Now her whole job is the surprises. A man nearby fixes a gripper that jammed. He used to drive a forklift.",
+  "script": "Some night in the twenty-thirties. A warehouse runs with its lights turned low. Robots move along the aisles, picking and packing. Nobody hauls heavy boxes until dawn anymore. Nobody repeats one motion until a shoulder gives out.\n\nOne woman watches the floor on a screen. She used to work these aisles herself. When the first robot rolled in, her employer paid her to learn to run it. Now her whole job is the surprises. A man nearby fixes a gripper that jammed. He used to drive a forklift.",
+  "chars": 491
+ },
+ {
+  "id": "t45",
+  "sec": "9",
+  "text": "Around two in the morning, a robot meets a torn box it can't figure out. She takes over from her chair and guides it through, once. By morning, every robot running that brain, in every warehouse that uses it, knows the move. No memo. No retraining. One correction, everywhere, overnight.\n\nThat's what one shared brain makes possible. It's also why the night shift is down to two people.\n\nThat night is still years away. So will you see it coming?",
+  "script": "Around two in the morning, a robot meets a torn box it can't figure out. She takes over from her chair and guides it through, once. By morning, every robot running that brain, in every warehouse that uses it, knows the move. No memo. No retraining. One correction, everywhere, overnight.\n\nThat's what one shared brain makes possible. It's also why the night shift is down to two people.\n\nThat night is still years away. So will you see it coming?",
+  "chars": 446,
+  "midroll": true
+ },
+ {
+  "id": "t46",
+  "sec": "10",
+  "text": "You will, if you watch the right thing.\n\nSkip the dancing and the launch events. Those can be staged. Watch one number instead: the longest chore a robot can tackle by itself, somewhere new.\n\nYou don't need research reports for that. You can follow it from your couch. When the next robot video goes around, look closer. Is it one take? Is the place new to the robot? Is anyone steering? If it passes, see how long it keeps going.",
+  "script": "You will, if you watch the right thing.\n\nSkip the dancing and the launch events. Those can be staged. Watch one number instead: the longest chore a robot can tackle by itself, somewhere new.\n\nYou don't need research reports for that. You can follow it from your couch. When the next robot video goes around, look closer. Is it one take? Is the place new to the robot? Is anyone steering? If it passes, see how long it keeps going.",
+  "chars": 430
+ },
+ {
+  "id": "t47",
+  "sec": "10",
+  "text": "Today, the answer is minutes, about one chore's worth. The day it's hours, robots can start taking on whole shifts of work that never goes the same way twice.",
+  "script": "Today, the answer is minutes, about one chore's worth. The day it's hours, robots can start taking on whole shifts of work that never goes the same way twice.",
+  "chars": 158
+ },
+ {
+  "id": "t48",
+  "sec": "10",
+  "text": "Now measure your own job against that number. Think of the messiest problem you sorted out last week. How long did it take, from \"that's odd\" to \"fixed\"? Maybe it was a quick fix before lunch. Maybe it ate your whole week. When a robot can go that long on its own, somewhere new, work like yours is within its reach. The longer those problems run, the later a robot gets there. You'll know before the headlines do.",
+  "script": "Now measure your own job against that number. Think of the messiest problem you sorted out last week. How long did it take, from \"that's odd\" to \"fixed\"? Maybe it was a quick fix before lunch. Maybe it ate your whole week. When a robot can go that long on its own, somewhere new, work like yours is within its reach. The longer those problems run, the later a robot gets there. You'll know before the headlines do.",
+  "chars": 414
+ },
+ {
+  "id": "t49",
+  "sec": "10",
+  "text": "Some year, a robot will walk into a stranger's home and make that cup of coffee. On its own, every single time.\n\nWozniak was right about how. He was wrong about never.\n\nSo tonight, when you yank open that sticking drawer, watch your hand for a second. The little lift. The extra tug. That trick is still yours alone.\n\n[thoughtful] The mind arrived first. The hands are next.",
+  "script": "Some year, a robot will walk into a stranger's home and make that cup of coffee. On its own, every single time.\n\nWozniak was right about how. He was wrong about never.\n\nSo tonight, when you yank open that sticking drawer, watch your hand for a second. The little lift. The extra tug. That trick is still yours alone.\n\nThe mind arrived first. The hands are next.",
+  "chars": 361,
+  "pause": true
+ },
+ {
+  "id": "t50",
+  "sec": "10",
+  "text": "This channel will keep watching that number with you, for one simple goal: a superintelligence that turns out well for everybody, at every kitchen counter and on every job. Will you watch with us? Subscribe.",
+  "script": "This channel will keep watching that number with you, for one simple goal: a superintelligence that turns out well for everybody, at every kitchen counter and on every job. Will you watch with us? Subscribe.",
+  "chars": 207,
+  "cta": true
+ },
+ {
+  "id": "t51",
+  "sec": "10",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ }
+]

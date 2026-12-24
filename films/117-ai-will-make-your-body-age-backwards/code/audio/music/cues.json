@@ -1,0 +1,18 @@
+[
+{"f": "M0", "from": 0.0, "fin": 2.0,
+ "note": "H hook: reverse aging, the morning you turn sixty, the cells still remember, what would come back first? (film 98 M0, 0:45: an ordinary afternoon seen as if from the future; low drone, sparse piano, faint glass; loops once with a 3-s cross-fade)"},
+{"f": "M1", "from_word": "That sounds like a question for a laboratory", "dt": -0.6, "fin": 3.0,
+ "note": "chapter 1 reading the clock: Dunedin, bodies under 30 / over 60, a machine looks, up to MID-ROLL 1 (film 98 M1 'the wait'). Hook end = cross-fade, no break (REGELN §4)"},
+{"f": "M2", "from_midroll": 1, "fin": 1.4,
+ "note": "chapter 2 the blood map from the MID-ROLL 1 cut: one tube, 11 organ ages, the racing organ, the eye photo, C7 Zhavoronkov, aging clocks, up to MID-ROLL 2 (film 98 M2 'fair deal, quiet hope')"},
+{"f": "M3", "from_midroll": 2, "fin": 1.4,
+ "note": "chapter 3 the book and the switches from the MID-ROLL 2 cut: DNA as a book, the Harvard mice, C4, Simon, C3 Yamanaka, the OpenAI redesign, up to MID-ROLL 3 (film 98 M3 'tender, human')"},
+{"f": "M4", "from_midroll": 3, "fin": 1.4,
+ "note": "chapter 4 the invented molecule from the MID-ROLL 3 cut: Insilico, rentosertib, the clocks turned back, the loop, subscribe 1, course, the honest limit, up to MID-ROLL 4 (film 98 M4 'resolve')"},
+{"f": "M5", "from_midroll": 4, "fin": 1.4,
+ "note": "chapter 5 [LÖSUNG] what comes back first from the MID-ROLL 4 cut: the map, eye, skin, thymus, muscle, C6 Zhavoronkov, the realistic range, the late-2030s checkup, up to MID-ROLL 5 (film 87 M2 'the turn, a hint of hope'; its vocals stem -17.5 dB, subtracted)"},
+{"f": "M6", "from_midroll": 5, "fin": 1.4,
+ "note": "chapter 6 the critic from the MID-ROLL 5 cut: trustworthy readings, Kaeberlein, C14 the same-day test, a clock can be fooled (film 87 M5, sober and steady; vocals stem -23 dB, subtracted)"},
+{"f": "M7", "from_word": "So the verdict is this", "dt": -1.0, "fin": 3.0, "fade_end": {"start_before_end": 15.0, "to_before_end": 1.0},
+ "note": "close: the verdict, lift something heavy, Simon, back to the mirror, the core line, subscribe 2, course line; fades out over the 15 s end screen (film 88 M6, warms slightly)"}
+]

@@ -1,8 +1,11 @@
 // A person seen from the front or from behind: standing, walking towards us or away, sitting.
 import { mix, P } from './base.mjs';
-import { halo, orb, orbIn, scaled, sh } from './light.mjs';
-import { handShape, headF, legShape, LOOK, shading, shoeFront } from './person-parts.mjs';
+import { coatBody, coatCut, collar, hoodBehind, neckline } from './coat.mjs';
+import { halo, scaled, sh } from './light.mjs';
+import { between } from './person-arms.mjs';
+import { breath, handShape, headF, legShape, LOOK, shading, shoeFront } from './person-parts.mjs';
 import { blob, form, limb } from './shapes.mjs';
+import { seenFrom } from './slices.mjs';
 
 const QUARTER = Math.PI / 2;
 
@@ -29,8 +32,7 @@ export function personF(ctx, x, y, h, {
     const rim = (side) => (side < 0 ? l : r);
     const cycle = 2 * Math.PI * ph;
     const swing = amp * Math.sin(cycle);
-    const breath = 3 * Math.sin(t * 1.9);
-    const drop = amp * (7 - 15 * Math.abs(Math.sin(cycle))) + sit * 214 - breath * 0.6;
+    const drop = amp * (7 - 15 * Math.abs(Math.sin(cycle))) + sit * 214 - breath(t);
     const sway = lean - 11 * swing;
     const roll = 0.012 * swing;
 
@@ -55,148 +57,90 @@ export function personF(ctx, x, y, h, {
     c.translate(sway, drop);
     c.rotate(roll);
 
-    // ── coat. Seated it spreads over the thighs. ──
-    const late = 13 * amp * Math.sin(cycle - 0.7); // the hem follows the hips
-    const hemL = late - 46 * wind + 2.5 * Math.sin(t * 1.3);
-    const hemR = late - 20 * wind + 2.5 * Math.sin(t * 1.3 + 1);
-    const hop = 8 * amp * Math.cos(2 * cycle - 0.6);
-    const hemY = mix(mix(-292, -452, sit), -446, short);
-    const hemX = mix(mix(172, 196, sit), 116, short);
-    const waistX = mix(mix(140, 152, sit), 114, short);
-    const waistY = mix(mix(-420, -510, sit), -520, short);
-    if (hood < 1 && !back) {
-      form(c, (q) => blob(q, [[-94, -792], [-86, -846], [-40, -872], [40, -872], [86, -846], [94, -792], [0, -760]]), coatDark,
-        ...lit(sh(-96, -840, -50, -820, coatLit, l * 0.9), sh(96, -840, 50, -820, coatLit, r * 0.9)));
-    }
-    form(c, (q) => blob(q, [
-      [-44, -842], [-108, -806], [-124, -716], [-118, -572 + sit * 20], [-waistX + hemL * 0.4, waistY], [-hemX + hemL, hemY - hop, 1],
-      [-90 + hemL, hemY + 14 + sit * 20 - hop * 0.4], [hemL * 0.5, hemY + 6 - sit * 16], [90 + hemR, hemY + 14 + sit * 20 + hop * 0.4],
-      [hemX + hemR, hemY + hop, 1], [waistX + hemR * 0.4, waistY], [118, -572 + sit * 20], [124, -716], [108, -806], [44, -842],
-    ]), coat, ...lit(
-      orb(0, -560, 330, coatDark, shade),
-      sh(0, hemY + 20, 0, hemY - 190, coatDark, shade * 0.75),
-      sh(-hemX + hemL - 4, -560, -hemX + 62 + hemL * 0.5, -560, coatLit, l),
-      sh(hemX + hemR + 4, -560, hemX - 62 + hemR * 0.5, -560, coatLit, r)));
-    if (!look.flat) {
-      if (sit > 0) { // foreshortened thighs, knees under the coat
-        for (const side of [-1, 1]) {
-          form(c, (q) => q.ellipse(side * 86, -446, 66 * sit, 46 * sit, side * 0.12, 0, 7), coat,
-            sh(0, -394, 0, -452, coatDark, shade), sh(0, -496, 0, -462, coatLit, 0.75), orbIn(side * 86, -446, 70, coatDark, 0.5));
-        }
-      }
-      c.save(); // seams
-      c.globalAlpha *= 0.8;
-      c.strokeStyle = coatDark;
-      c.lineWidth = 5;
-      c.lineCap = 'round';
-      c.beginPath();
-      c.moveTo(4, back ? -640 : -800);
-      c.quadraticCurveTo(10, -560, 6 + hemL * 0.3, hemY + 4 - sit * 40);
-      c.stroke();
-      if (!back && short < 0.5) {
-        for (const side of [-1, 1]) {
-          c.beginPath();
-          c.moveTo(side * 42, hemY - 132 + sit * 40);
-          c.lineTo(side * 98 + hemL * 0.2, hemY - 122 + sit * 40);
-          c.stroke();
-        }
-      }
+    // ── arms: the pose of the right one, the left one is its mirror image ──
+    const nearer = 15 * amp * Math.cos(cycle - 0.3) * (back ? -1 : 1); // an arm that swings towards us hangs lower. It goes against the legs
+    const tread = -9 * amp * Math.abs(Math.sin(cycle - 0.35)); // what he carries follows his steps a little late
+    const half = loadW / 2;
+    const thumb = back ? 0 : 1;
+    const atSide = (side) => ({ elbow: [138, -606], wrist: [134, -466 + nearer * side], cuff: 31, palm: [134, -440 + nearer * side, QUARTER], thumb });
+    const lifted = (side, low, high) => (side < 0 ? atSide(side) : { ...between(low, high, raise), thumb: -1 });
+    const poses = {
+      none: () => null,
+      down: atSide,
+      pocket: () => ({ elbow: [158, -606], wrist: [108, -478], cuff: 36 }),
+      carry: (side) => between(atSide(side), { elbow: [half + 30, -622 + tread / 2], wrist: [half - 6, -546 + tread], cuff: 33, palm: [half - 18, -534 + tread, -0.35], thumb }, hold),
+      phone: () => ({ elbow: [146, -604], wrist: [58, -650], cuff: 30, palm: [40, -652, -1.15], thumb: -1 }),
+      hold: (side) => lifted(side, { elbow: [184, -600], wrist: [196, -560], cuff: 30, palm: [200, -582, -QUARTER] }, { elbow: [184, -742], wrist: [236, -880], cuff: 30, palm: [240, -902, -QUARTER] }),
+      reach: (side) => lifted(side, { elbow: [170, -640], wrist: [210, -560], cuff: 28, palm: [212, -586, -QUARTER] }, { elbow: [158, -900], wrist: [176, -1060], cuff: 28, palm: [178, -1086, -QUARTER] }),
+    };
+    if (!poses[arms]) throw new Error(`personF: there are no arms '${arms}', only ${Object.keys(poses).join(', ')}`);
+    const both = [-1, 1].map((side) => ({ side, ...poses[arms](side) })).filter((arm) => arm.elbow);
+    const mirror = (side, points) => points.map(([px, py]) => [side * px, py]);
+    const drawSleeve = ({ side, elbow, wrist, cuff }, whole = true) => {
+      const outline = limb(mirror(side, [[98, -768], elbow, ...(whole ? [wrist] : [])]), whole ? [47, 45, cuff] : [47, 45]);
+      const outer = Math.max(...outline.map(([px]) => side * px));
+      form(c, outline, coat, ...lit(
+        sh(side * 40, -640, side * 160, -640, coatDark, shade * 0.9), // next to the body
+        sh(side * (outer + 22), elbow[1], side * (outer - 44), elbow[1] + 10, coatLit, rim(side))));
+    };
+    const drawHand = ({ side, palm, thumb: pointing }) => {
+      if (palm) handShape(c, look, side * palm[0], palm[1], side < 0 ? Math.PI - palm[2] : palm[2], side, 1, side * pointing);
+    };
+    const drawGlow = () => { // the screen lights face and chest
+      c.save();
+      c.globalAlpha *= 0.9;
+      for (const [py, radius, strength] of [[-850, 190, 0.5], [-720, 210, 0.55]]) halo(c, 0, py, radius, P.c1, strength, { grain: 0.15 });
       c.restore();
+    };
+    const drawPhone = () => {
+      form(c, (q) => q.roundRect(-38, -758, 76, 138, 13), look.flat ? coat : '#dfe6f2', ...lit(sh(0, -600, 0, -740, '#7f8fc0', 0.85), sh(44, 0, 20, 0, '#ffe3a6', 0.6 * r)));
+      if (!look.flat) form(c, (q) => q.arc(-20, -738, 8, 0, 7), '#1a2358');
+    };
+    const drawLoad = () => load?.(c, 0, -694 + tread, loadW, loadW * 0.66, { look: look.flat ? look : null, l: l * 0.7, r: r * 0.7, t, shade: shade + 0.1 });
+    const drawThing = { phone: drawPhone, carry: drawLoad }[arms]; // what both arms hold in front of the body
+    const glows = arms === 'phone' && !look.flat;
+    const raised = drawThing ? both : both.filter((arm) => arm.side > 0 && ['hold', 'reach'].includes(arms)); // these pass in front of head and collar
+
+    // ── body: from behind it hides what is in front of him, only the upper arms stay in sight ──
+    const seen = seenFrom(back ? Math.PI : 0);
+    const light = { l, r };
+    const late = 13 * amp * Math.sin(cycle - 0.7); // the hem follows the hips
+    const hidden = back && drawThing;
+    if (hidden) {
+      if (glows) drawGlow();
+      drawThing();
+      both.forEach(drawHand);
+      both.forEach((arm) => drawSleeve(arm));
+    }
+    if (hood < 1 && !back) hoodBehind(c, look, seen, light);
+    coatBody(c, look, seen, coatCut(sit, short), { t, sit, l, r, shade, pull: [late - 46 * wind, late - 20 * wind], hop: 8 * amp * Math.cos(2 * cycle - 0.6) });
+    for (const arm of both) {
+      if (raised.includes(arm)) continue;
+      drawSleeve(arm);
+      drawHand(arm);
     }
 
     // ── neck, head, collar ──
-    const drawHead = () => {
-      form(c, [[-21, -880], [21, -880], [30, -826], [-30, -826]], look.skin[2]);
-      if (!look.flat && hood < 1 && !back) form(c, (q) => blob(q, [[-34, -846, 1], [0, -800], [34, -846, 1], [22, -836], [0, -822], [-22, -836]]), look.legs[0]);
-      c.save();
-      c.translate(turn * 6, -922 + 3 * amp * Math.sin(2 * cycle - 0.5));
-      c.rotate(-1.4 * roll + 0.012 * Math.sin(t * 0.8));
-      headF(c, look, hair, turn, nod, { l, r, hood, back: back ? away : 0 });
-      c.restore();
-      if (hood >= 1) return;
-      if (back) { // the hood hangs down the back
-        form(c, (q) => blob(q, [[-92, -830], [0, -850], [92, -830], [84, -756], [36, -690], [0, -672], [-36, -690], [-84, -756]]), coat,
-          ...lit(sh(0, -676, 0, -800, coatDark, 0.8), sh(-94, 0, -50, 0, coatLit, l), sh(94, 0, 50, 0, coatLit, r)));
-      } else {
-        for (const side of [-1, 1]) {
-          form(c, (q) => blob(q, [[side * 30, -850], [side * 74, -838], [side * 88, -796], [side * 60, -762], [side * 14, -756], [side * 34, -800]]), coat,
-            ...lit(sh(0, -760, 0, -850, coatDark, 0.6), sh(side * 92, -810, side * 50, -806, coatLit, rim(side))));
-        }
-      }
-    };
+    if (hood < 1) neckline(c, look, seen);
+    c.save();
+    c.translate(turn * 6, -922 + 3 * amp * Math.sin(2 * cycle - 0.5));
+    c.rotate(-1.4 * roll + 0.012 * Math.sin(t * 0.8));
+    headF(c, look, hair, turn, nod, { l, r, hood, back: back ? away : 0 });
+    c.restore();
+    if (hood < 1) collar(c, look, seen, light);
 
-    // ── arms ──
-    const drawArm = (side, elbow, wrist, cuff = 33) => form(c, limb([[side * 98, -768], elbow, wrist], [47, 45, cuff]), coat,
-      ...lit(sh(side * 40, -640, side * 160, -640, coatDark, shade * 0.9), sh(side * 206, elbow[1], side * 140, elbow[1] + 10, coatLit, rim(side))));
-    const hang = (side) => {
-      const lowered = -466 + 15 * swing * side;
-      drawArm(side, [side * 138, -606], [side * 134, lowered], 31);
-      handShape(c, look, side * 134, lowered + 26, QUARTER, side);
-    };
-    const poses = {
-      down() {
-        hang(-1);
-        hang(1);
-        drawHead();
-      },
-      none: drawHead,
-      pocket() {
-        for (const side of [-1, 1]) drawArm(side, [side * 158, -606], [side * 108, -478], 36);
-        drawHead();
-      },
-      carry() {
-        const bounce = -9 * amp * Math.abs(Math.sin(cycle - 0.35));
-        const half = loadW / 2;
-        const inFront = () => {
-          if (load) load(c, 0, -694 + bounce, loadW, loadW * 0.66, { look: look.flat ? look : null, l: l * 0.7, r: r * 0.7, t, shade: shade + 0.1 });
-          for (const side of [-1, 1]) handShape(c, look, side * mix(134, half - 18, hold), mix(-440, -534 + bounce, hold), side * mix(QUARTER, -0.35, hold), side);
-        };
-        if (back) inFront();
-        drawHead();
-        for (const side of [-1, 1]) {
-          drawArm(side, [side * mix(138, half + 30, hold), mix(-606, -622 + bounce * 0.4, hold)], [side * mix(134, half - 6, hold), mix(-466, -546 + bounce, hold)], mix(31, 33, hold));
-        }
-        if (!back) inFront();
-      },
-      phone() {
-        drawHead();
-        if (!look.flat) { // the screen lights face and chest
-          c.save();
-          c.globalAlpha *= 0.9;
-          halo(c, 0, -850, 190, P.c1, 0.5, { grain: 0.15 });
-          halo(c, 0, -720, 210, P.c1, 0.55, { grain: 0.15 });
-          c.restore();
-        }
-        for (const side of [-1, 1]) drawArm(side, [side * 146, -604], [side * 58, -650], 30);
-        form(c, (q) => q.roundRect(-38, -758, 76, 138, 13), look.flat ? coat : '#dfe6f2', ...lit(sh(0, -600, 0, -740, '#7f8fc0', 0.85), sh(44, 0, 20, 0, '#ffe3a6', 0.6 * r)));
-        if (!look.flat) {
-          c.fillStyle = '#1a2358';
-          c.beginPath();
-          c.arc(-20, -738, 8, 0, 7);
-          c.fill();
-        }
-        for (const side of [-1, 1]) handShape(c, look, side * 40, -652, side * -1.15, side, 0.92);
-      },
-      hold() {
-        hang(-1);
-        const wrist = [mix(196, 236, raise), mix(-560, -880, raise)];
-        drawHead();
-        drawArm(1, [184, mix(-600, -742, raise)], wrist, 30);
-        handShape(c, look, wrist[0] + 4, wrist[1] - 22, -QUARTER, 1);
-        if (!thing) return;
-        c.translate(wrist[0] + 6, wrist[1] - 26);
-        thing(c, t);
-      },
-      reach() {
-        hang(-1);
-        const wrist = [mix(210, 176, raise), mix(-560, -1060, raise)];
-        drawHead();
-        drawArm(1, [mix(170, 158, raise), mix(-640, -900, raise)], wrist, 28);
-        handShape(c, look, wrist[0] + 2, wrist[1] - 26, -QUARTER, 1);
-      },
-    };
-    if (!poses[arms]) throw new Error(`personF: unknown arms '${arms}', there are ${Object.keys(poses).join(', ')}`);
-    poses[arms]();
+    // ── arms in front of the body ──
+    if (glows && !hidden) drawGlow();
+    for (const arm of raised) drawSleeve(arm, !hidden);
+    if (!hidden) {
+      drawThing?.();
+      raised.forEach(drawHand);
+    }
+    if (arms === 'hold' && thing) {
+      const [px, py] = both.at(-1).palm;
+      c.translate(px + 2, py - 4);
+      thing(c, t);
+    }
     c.restore();
   });
 }

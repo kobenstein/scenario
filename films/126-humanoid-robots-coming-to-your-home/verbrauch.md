@@ -1,0 +1,23 @@
+# Film 126 · Verbrauch je Schritt
+
+Pflicht seit 24.12.2026 (REGELN, PR #145). Modell und Denkstufe stehen im Sitzungsprotokoll (Parameter des Agenten-Aufrufs und Modell der Antworten).
+Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten fünf Zeilen gehören zur verworfenen 3D-Fassung des Hooks.
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Hook, Fassung 1, mit Filmkit | Bau-Agent | Opus 5.6 | max | nicht erfasst |
+| Hook, Kritik Runde 1 | Kritiker | Opus 5.6 | nicht nachgesehen | nicht erfasst |
+| Hook, Fassung 2 | Bau-Agent | Opus 5.6 | max | 246.965 |
+| Hook, Kritik Runde 2 | Kritiker | Opus 5.6 | max | 299.009 |
+| Hook, Fassung 3 | Bau-Agent | Opus 5.6 | max | nicht erfasst (kurz vor dem Schlussbericht gestoppt, Film gerendert) |
+| Bewegungsplan, Bildliste, Clip-Schnitt | Hauptsitzung | Opus 5.6 | medium | nicht erfasst |
+| CES-Passage neu, Skript v6 | Texter | Opus 5.6 | max | 243.941 |
+| Protokollseiten für die Modell-Sperre holen | Helfer | Opus 5.6 | max | 252.388 |
+| Bildliste, Bewegungsplan, Baubrief im Stil von #123 | Hauptsitzung | Opus 5.6 | max | nicht erfasst |
+
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max.
+
+## Übernommener Code
+
+Kein Bild, keine Figur und keine Szene stammt aus einem früheren Film. Gezeichnet wird mit dem gemeinsamen Bausatz `bausatz/`, dessen eigener Nachweis in `bausatz/modell-nachweis.json` liegt.
+Die 3D-Fassung des Hooks ist verworfen und gelöscht. Übernommen sind nur die Ton-Skripte in `code/audio/`, sie zeichnen kein Bild.

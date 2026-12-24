@@ -118,8 +118,10 @@ def main():
     parser.add_argument('--start', type=float, default=0)
     options = parser.parse_args()
 
-    rate = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', options.video], capture_output=True, text=True).stdout
-    top, bottom = rate.strip().split('/')
+    probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', options.video], capture_output=True, text=True)
+    if not probe.stdout.strip():
+        sys.exit(probe.stderr.strip() or f'{options.video} has no picture.')
+    top, bottom = probe.stdout.strip().split('/')
     fps = int(top) / int(bottom)
     fields = read_fields(options.video)
     if len(fields) < 6:

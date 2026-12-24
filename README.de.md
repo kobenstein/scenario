@@ -11,6 +11,7 @@ Dieses Repo ist das ganze System an einem Ort: **jeder Film**, **die Regeln**, *
 ```
 films/      ein Ordner pro Film:  NN-titel/  skript/ · code/ · verpackung/
 regeln/     wie ein Film geschrieben wird (REGELN.md zuerst) + alle Claude-Skills
+bausatz/    gemeinsamer Zeichen-Bausatz für alle Filme (Stil von Film #123), mit Beispiel, Prüfpunkten und Referenzbildern
 stil/       Bildstil „Editorial-Nacht“ + die Stil-Tests, aus denen er entstanden ist
 tools/      Prüf-, Render-, Upload- und Analyse-Werkzeuge
 ```
@@ -23,9 +24,9 @@ tools/      Prüf-, Render-, Upload- und Analyse-Werkzeuge
 | 2 | Verpackung zuerst | Titel, Thumbnail-Idee, 2–3 Leitgedanken → **Jakob wählt** | `regeln/REGELN.md` §2, §9 |
 | 3 | Gerüst | Fragen-Kette mit Hook und Auflösung → **Jakob gibt frei** | `regeln/hook-bauplan.md` |
 | 4 | Recherche | Faktenzettel + 3–6 Interview-Clips (`clips.json`) | `regeln/clip-schritt.md` |
-| 5 | Skript | Off-Text `vo-vN.txt`, Kritik, Hörfassung → **Jakob gibt frei** | Skill `scenario-script`, `tools/regel_check.py` |
+| 5 | Skript | Off-Text `vo-vN.txt`, Kritik, Hörfassung → **Jakob gibt frei** | Skill `good-takeoff-skript`, `tools/regel_check.py` |
 | 6 | Faktencheck | Ampelseite mit Zweitprüfer | `skript/faktencheck*.md` |
-| 7 | Animation | Szenen in Code (Hyperframes + three.js), ein Bild pro Satz, 60–70 % Erklärgrafik, Ton, Untertitel | `regeln/REGELN.md` §13, Skill `scenario-motion`, `stil/`, `tools/clip_check.py` |
+| 7 | Animation | Szenen in Code (Canvas 2D mit dem gemeinsamen Bausatz), ein Bild pro Satz, 60–70 % Erklärgrafik, Ton, Untertitel | `bausatz/`, `regeln/REGELN.md` §13, Skill `scenario-motion`, `tools/clip_check.py` |
 | 8 | Thumbnails | drei Varianten A/B/C für Test & Compare | Skill `good-takeoff-thumbnails` |
 | 9 | Upload | geplant 17:00 Wien, Beschreibung mit Kaffee-, Kurs- und Sponsor-Zeile (Passionfroot), Endcards | `tools/check_descriptions.py` |
 
