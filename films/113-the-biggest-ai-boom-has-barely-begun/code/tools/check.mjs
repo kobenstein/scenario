@@ -3,6 +3,7 @@
 //   node tools/check.mjs jumps FROM TO [STEP=1]   something is there, gone or bigger in ONE frame: halves every frame interval until it is 0.1 ms short; what still differs then is a jump
 //   node tools/check.mjs type  FROM TO [STEP=.4]  type in the subtitle band (below y 885) or cut by the edge of the picture, outside the carriers
 //   node tools/check.mjs speed FROM TO [STEP=1]   ms per 1080p frame, the ten slowest moments (aim < 250)
+//   node tools/check.mjs memory FROM TO [STEP=.2]  frames that need more than half a gigabyte for themselves. Cause so far: a scratch canvas drawn in strips without freeze(), every strip copies all its pixels
 // FROM/TO: seconds or a sentence id (H.05). Wanted cuts ({k: 'cut'}) are skipped by jumps.
 import { W, H } from '../engine.mjs';
 import { build } from '../film.mjs';
@@ -30,6 +31,13 @@ if (mode === 'jumps') {
   for (let t = A; t < B; t += +(step || .4)) { if (carrier(t)) continue; rec = []; await film.prepare(t); film.frame(t); if (++n % 10 === 0) gc();
     for (const q of rec) { if (q.a < .25 || q.y0 > H || q.x0 > W || q.x1 < 0 || q.y1 < 0) continue; const why = q.y1 > 885 && q.y0 < 1000 ? 'BAND' : q.x0 < 0 || q.x1 > W || q.y0 < 0 ? 'EDGE' : q.px < 22 ? 'TINY' : null; if (!why) continue; const k = why + q.s, h = hits.get(k) || { why, ...q, t0: t, n: 0, row: name(t) }; h.t1 = t; h.n++; hits.set(k, h); } }
   for (const h of hits.values()) console.log(`${h.why} ${h.row} ${h.t0.toFixed(1)}–${h.t1.toFixed(1)} s  x ${h.x0.toFixed(0)}…${h.x1.toFixed(0)}  bottom ${h.y1.toFixed(0)}  ${h.px.toFixed(0)} px  "${h.s.slice(0, 50)}"`); console.log(`${hits.size} findings (type on props that is meant to be cut is fine: look at the frame)`);
+} else if (mode === 'memory') {
+  const { default: fs } = await import('node:fs'), rss = () => process.memoryUsage.rss() / 1e9, top = () => +/VmHWM:\s+(\d+)/.exec(fs.readFileSync('/proc/self/status', 'utf8'))[1] / 1e6; let hits = 0;
+  for (let t = A; t < B; t += +(step || .2)) {
+    await film.prepare(t); gc(); await new Promise(setImmediate); fs.writeFileSync('/proc/self/clear_refs', '5'); const before = rss(); film.frame(t).getContext('2d').getImageData(0, 0, 1, 1); const need = top() - before;      // clear_refs 5 = start a new high-water mark
+    if (need > .5) { hits++; console.log(`MEMORY ${t.toFixed(2)} s  ${name(t)}  ${need.toFixed(1)} GB for one frame`); }
+  }
+  console.log(`${hits} hungry frames in ${A.toFixed(1)}–${B.toFixed(1)} s`);
 } else {
   const L = []; for (let t = A; t < B; t += +(step || 1)) { await film.prepare(t); const t0 = performance.now(); film.frame(t); L.push([performance.now() - t0, t, name(t)]); if (L.length % 10 === 0) gc(); }
   L.sort((p, q) => q[0] - p[0]); console.log(`median ${L[L.length >> 1][0].toFixed(0)} ms · ` + L.slice(0, 10).map((l) => `${l[0].toFixed(0)} ms ${l[2]} ${l[1].toFixed(1)}`).join(' · '));

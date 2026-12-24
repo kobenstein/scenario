@@ -25,6 +25,7 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 ## Technik
 - Canvas 2D mit `@napi-rs/canvas`. Alles ist eine reine Funktion von t, kein `Math.random`, kein `Date`. `globalAlpha` nur multiplizieren. Nichts per `if` voll einschalten: wachsen, bauen, aus einer Form entstehen lassen.
 - Hilfsflächen, die jedes Bild neu bemalt werden, mit `canvas()` anlegen (in `memo`) und vor jedem Gebrauch ganz mit `clearRect` leeren, sonst wächst der Speicher.
+- Eine neu bemalte Hilfsfläche, die danach **mehrmals** gezeichnet wird (in Streifen verzerrt, gekachelt, mit Schatten und noch einmal), nach dem Malen mit `freeze(c)` einfrieren. Sonst kopiert jedes `drawImage` die ganze Fläche: 270 Streifen haben im Hook 7,5 GB für ein einziges Bild gebraucht und den Render still abgeschossen. Einmal pro Bild zeichnen geht ohne.
 - Teure feste Flächen einmal malen (`plate`, `art`, `soft`, `pixels` in `memo`), Ziel unter 250 ms pro Bild in 1080p, auch in Übergängen.
 - Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut, importierst du aus dessen Teilelager (Tabelle unten).
 - Der Code wird eingecheckt: lesbar, knapp, englische Kommentare, kein toter Code. Für dich baut niemand nach.
@@ -43,7 +44,9 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 1. `node render.mjs --sheet /tmp/claude-0/b/<name>/a.jpg --from 1.01 --to 1.09 --every .5` und **den Bogen selbst ansehen**, dazu jeden Übergang alle 0,1 s (`--at`). Einzelne Bilder groß: `--snap 1.04+1.2 --out /tmp/claude-0/b/<name>`.
 2. Nach dem ersten Durchgang die zehn schwächsten Bilder ehrlich benennen und neu komponieren, dann die nächsten fünf.
 3. `node tools/check.mjs jumps VON BIS` (Dinge, die in einem einzigen Bild da, weg oder größer sind, der häufigste Fehler), `type` (Schrift im Untertitelband oder am Rand), `speed`.
-4. Ein Stück als Video in halber Größe (`--scale .5`), `python3 tools/smooth.py`, `python3 tools/calm.py`.
+4. `node --expose-gc tools/check.mjs memory VON BIS` darf nichts melden (Bilder, die allein mehr als 0,5 GB brauchen).
+5. Ein Stück als Video in halber Größe (`--scale .5 --vorschau`), `python3 tools/smooth.py`, `python3 tools/calm.py`.
+6. Die Prüfer des Kritikers selbst laufen lassen, jeder echte Fund ist später ein Muss-Punkt: `node --expose-gc ../../../bausatz/pruefen.mjs --film film.mjs --from VON --to BIS` (`KANTE`: der Übergang trifft bei u = 0 oder u = 1 nicht genau das alte oder neue Bild; `LEER`: ein fast einfarbiges Bild; in Stücken von höchstens 40 s, sonst reicht der Speicher nicht) und `python3 ../../../bausatz/pruefen.py <video>` (`SPRUNG`, `BLITZ`). `SCHRIFT` von dort gilt für uns nicht, dafür ist `check.mjs type` da.
 
 ## Lehren aus der Kritik an Film 123 (gleich richtig machen)
 - Keine Doppelbilder, wenn eine Fläche über Dinge ausblendet. Kein Licht durch Wände im ersten Bild. Schatten müssen als Schatten lesbar sein.

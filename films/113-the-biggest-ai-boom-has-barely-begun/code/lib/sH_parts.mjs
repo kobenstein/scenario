@@ -15,7 +15,7 @@
 //       sky(c) in front of the sky, behind the wave · behind(c) between wave and towers · front(c) on the sand.   groundY(x) = the surface · towerTop(i) = [x, y] of a finished tower
 //   note(ctx, x, y, w, { age, gold, typed, t, a })     the note "IDEA: Something that sorts all this for me". (x, y) = middle, height NOTE_H * w. age 0 fresh … 1 old and grey, gold 0 … 1 = light turns the
 //                                                    writing to gold from left to right, typed 0 … 1 = it types itself
-import { W, H, P, rgba, clamp, lin, mix, q4, s2, xo, bk, c3o, c3i, osc, glide, sh, orb, orbIn, halo, form, blob, limb, spline, circlePts, memo, plate, art as frozen, unit, layer, scaled, type, widthOf, mixHex, flatLook, personF, personS, STRIDE, castShadow, canvas, trace } from './kit.mjs';
+import { W, H, P, rgba, clamp, lin, mix, q4, s2, xo, bk, c3o, c3i, osc, glide, sh, orb, orbIn, halo, form, blob, limb, spline, circlePts, memo, plate, art as frozen, unit, layer, scaled, type, widthOf, mixHex, flatLook, personF, personS, STRIDE, castShadow, canvas, freeze, trace } from './kit.mjs';
 import { WHO, MONTHS, phone, grip, storyPage, storyWords, strike } from './props.mjs';
 
 // Frozen drawings must not depend on the zoom of the frame that happens to need them first (the film is rendered in several pieces): their grain is always cut for u px per unit
@@ -774,7 +774,7 @@ const printed = (done) => art('printed' + done, 2 * CUT34[2], 2 * CUT34[3], (c) 
 export const leanAt = ([z, v, th], [x, y]) => { const q = z * AWAY / (AWAY - (y - v) * Math.sin(th)); return [W / 2 + (x - W / 2) * q, H / 2 + (y - v) * Math.cos(th) * q, q]; };          // a point of the flat drawing on the screen, and its size there
 export function leaning(ctx, look, ink) {
   const [z, v, th] = look, cs = Math.cos(th), sn = Math.sin(th), row = (Y) => { const q = (Y - H / 2) / z; return q * AWAY / (AWAY * cs + q * sn); }, size = (u) => z * AWAY / (AWAY - u * sn), L = WORDS34(ctx);
-  const [im, c] = memo('leaning', () => canvas(2 * CUT34[2], 2 * CUT34[3])); c.drawImage(printed(0), 0, 0); L.forEach((b, i) => { const u = ink(i); if (u <= 0) return; const r = [b.x - b.size * .14 - CUT34[0], b.y - b.size * .95 - CUT34[1], (b.wd + b.size * .28) * u, b.size * 1.3].map((q) => 2 * q); c.drawImage(printed(1), ...r, ...r); });
+  const [im, c] = memo('leaning', () => canvas(2 * CUT34[2], 2 * CUT34[3])); c.drawImage(printed(0), 0, 0); L.forEach((b, i) => { const u = ink(i); if (u <= 0) return; const r = [b.x - b.size * .14 - CUT34[0], b.y - b.size * .95 - CUT34[1], (b.wd + b.size * .28) * u, b.size * 1.3].map((q) => 2 * q); c.drawImage(printed(1), ...r, ...r); }); freeze(im);
   const strip = (img, [x0, y0, w, h], k, d) => { for (let Y = -24; Y < H + 24; Y += d) { const a = row(Y), b = row(Y + d), q = size((a + b) / 2), sy = v + a - y0; if (sy >= 0 && v + b - y0 <= h) ctx.drawImage(img, 0, sy * k, w * k, (b - a) * k, 960 + (x0 - 960) * q, Y, w * q, d); } };
   strip(dusk34(), DESK34, .5, 4); strip(im, CUT34, 2, 2); if (sn > 0) form(ctx, [[-30, -30], [W + 30, -30], [W + 30, H + 30], [-30, H + 30]], null, sh(960, -80, 960, 520, '#1a1244', .62 * sn, 1.4));
   L.forEach((b, i) => { const u = ink(i); if (u <= 0 || u >= 1) return; const [x, y, q] = leanAt(look, [b.x + b.wd * u, b.y - b.size * .24]); halo(ctx, x, y, 130 * q, P.g1, .8 * Math.sin(Math.PI * u) ** .5); });

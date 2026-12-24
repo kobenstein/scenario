@@ -48,6 +48,7 @@ export async function build({ scenes = SCENES, missing = true } = {}) {
   const put = (ctx, im, t, a) => { const b = breath(t); ctx.save(); ctx.globalAlpha = a; ctx.translate(W / 2 + b.x, H / 2 + b.y); ctx.rotate(b.r); ctx.scale(b.z, b.z); ctx.drawImage(im, -W / 2, -H / 2); ctx.restore(); };
   const film = {
     T, shots, duration: T.duration, live,
+    transition: (s) => (s.tr ? { to: s.next, start: s.tr.t0, dur: s.tr.dur } : null), problems: warned,      // what bausatz/pruefen.mjs asks for
     moments: (t) => { const { s, A } = live(t); return A || s.fastAt.some(([a, b]) => t > a - 1 / 30 && t < b + 1 / 30) ? 5 : 1; },
     prepare: async (t) => { for (const s of shots) if (s.prepare && t > s.a - 1.5 && t < s.b + 1.5) await s.prepare(t); },
     // blur: mix several moments of the frame (shutter 0.55 of a frame) wherever something moves fast
