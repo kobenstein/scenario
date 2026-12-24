@@ -22,9 +22,17 @@ Verboten: Icon + Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche
 - Übergänge: Element aus Bild A verwandelt sich in eine Form von Bild B (Übergangskarte in MOTION.md, übrige Grenzen selbst entwerfen und dort eintragen), keine Blenden, harte Schnitte nur an den fünf Werbepausen.
 - Figuren: Silhouetten mit echter Haltung und Volumen, aufrecht, kein Gesicht. Kein Rot, keine Logos, keine Porträts. Genauigkeit laut MOTION.md und `/mnt/project-files/scenario/film-123-insiders/v5/docs/faktencheck.md` bzw. `v5/faktencheck.md`.
 - Leistung: 4 Kerne, Ziel < 250 ms pro Bild bei 1080p. Teure, unveränderliche Ebenen einmal auf eigene Leinwände zeichnen (Cache), Korn als gekacheltes Muster, keine Pixel-Schleifen pro Bild. Keine `filter: blur` in voller Größe.
-- Prüfen: `node render.mjs --snap 1,2.5,… --dir /tmp/f123/<name> --scale .4`, dann `python3 tools/sheet.py <dir> <out.jpg> 5` und **die Bögen selbst ansehen** (alle 0,5 s und jeden Übergang). Bewegung: kurzes Stück mit `--scale .5 --out …` rendern, `tools/calm.py`, `tools/smooth.py`. `tools/textcheck.mjs` für Schrift in der Untertitelzone.
+- Prüfen: `node render.mjs --snap 1,2.5,… --dir /tmp/f123/<name> --scale .4`, dann `python3 tools/sheet.py <dir> <out.jpg> 5` und **die Bögen selbst ansehen** (alle 0,5 s und jeden Übergang). Bewegung: kurzes Stück mit `--scale .5 --out …` rendern, `tools/calm.py`, `tools/smooth.py`, dazu `node tools/disc.mjs` (findet Dinge, die in EINEM Bild auftauchen, verschwinden oder springen; smooth.py übersieht sie). `tools/textcheck.mjs` für Schrift in der Untertitelzone.
 - Schreibe nichts ins Netz, committe nicht, ändere nichts außerhalb des Projektordners und `/tmp/f123/`. Starte selbst keine weiteren Agenten.
 
 ## Ablauf
 Bauen → Bogen ansehen → die schwächsten Bilder neu komponieren → wieder ansehen. Erst abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 Abgabe: kurze Liste der Dateien, bekannte Schwächen, Messwerte (ms/Bild, calm, smooth), Pfad der Kontaktbögen. Keine Selbstbenotung, das macht der Kritiker.
+
+## Lehren aus der Hook-Kritik (gelten für jede Station)
+- Häufigster Fehler: Etwas ist in einem einzelnen Bild da, weg oder um ein paar Prozent größer (Schatten, Seile, Etiketten, zweite Karten, Lichtflecken, Größenteiler beim Kamerawechsel). Jede Grenze und jedes neue Ding mit `tools/disc.mjs` und als Streifen prüfen.
+- Zitate nie nur als Schrift auf leerer Fläche: Die Szene um die Schrift herum reagiert auf die Wörter.
+- Mäntel: Gelb nur Coxon, Orange nur „du“ (MOTION.md gilt vor shots.md). Fremde Figuren in Blau, Violett, Creme.
+- Figuren gehen auf sichtbarem Boden, Beine bleiben vor dunklem Grund lesbar, nichts klappt um, nichts schwebt in die Hand.
+- Keine Kreisblenden als Standardlösung. Rückzüge und Fahrten 1,2 bis 1,5 s mit Landung auf dem Wort.
+- Schrift mindestens 54 px vom Bildrand.

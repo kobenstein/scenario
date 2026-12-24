@@ -17,8 +17,11 @@ Hohe goldene Tür in nachtblauer Wand, dahinter die Ringscheibe der Maschine, Fi
 
 ## Zweites Hauptbild: die Gedankenseite (Papieruhr)
 
-Eine hohe, hängende, unregelmäßige Papierbahn mit laufender Cyan-Handschrift, seitlich beleuchtet, davor eine Leserin mit Lampe. Sie ist
-**kein** goldenes Kästchen-Blatt (#118) und kein Monolith: schmal, weich fallend, leicht gebogen, ohne Kästchen, mit fließender Schrift.
+Eine hohe, hängende, unregelmäßige Papierbahn mit laufender Cyan-Handschrift. Sie hängt aus einem Schlitz unter dem Auge der Maschine und rollt sich
+bis auf den Boden ab; Cyan-Licht von oben, warmes Lampenlicht von unten. In H.17 stehen drei Lesende von hinten davor, die mittlere hält die Lampe.
+Sie ist **kein** goldenes Kästchen-Blatt (#118) und kein Monolith: schmal, weich fallend, leicht gebogen, ohne Kästchen, mit fließender Schrift.
+Lesbar ist die Großfassung `BIG` (x-Höhe 34, Zeilenabstand 100, 26 Zeilen ohne Wiederholung, eigene Zeilen höchstens 26 x-Höhen breit); in der Totale
+sind das etwa 20 px x-Höhe, in der Nahsicht 60 px.
 Zustände: voll (H.17) → stockt (1.01) → blasser (2.30) → zwölf Kerben am Rand (3.14) → kürzer (5.03) → fast leer (8.06) → 12 gegen 10 Jahre (9.17)
 → Zeilen kehren zurück (9.36) → voll, mehr als zwölf Kerben (10.02). Zwischen diesen Stellen kommt sie nicht vor.
 
@@ -37,7 +40,13 @@ Zustände: voll (H.17) → stockt (1.01) → blasser (2.30) → zwölf Kerben am
 ## Farben
 
 Nachtblau und Indigo (Welt) · Amber und Gold (Mensch, Geld, Preis der Warnung) · Cyan (Maschine: Scheibe, Ringe, Handschrift; nie Gesicht, Gehirn,
-Roboterkopf) · Creme (Papier, Schrift) · gelber Mantel für „du“ und für die Figur des Leitbilds. Station 9 Prärie-Dämmerung, Station 10 Morgen. Kein Rot.
+Roboterkopf) · Creme (Papier, Schrift). Station 9 Prärie-Dämmerung, Station 10 Morgen. Kein Rot.
+**Mäntel (eine Farbe = eine Person):**
+- **Gelb** (`LOOK.coat`, `#eba524`): nur Jacob Coxon, auch als Figur des Leitbilds (H.01–H.10, 4.x, an allen Stellen, an denen er gemeint ist).
+- **Orange** (`LOOK.you`, `#e4702f`): nur „du“, die Zuschauerin, der Zuschauer (H.11 letztes Bild, H.12–H.16, 3.16, 3.27, 4.02 und jede weitere Zeile mit „you“).
+  Der Affe übernimmt in H.14 genau diesen Mantel (`monkey(…, { coat: 1, wear: LOOK.you })`, das ist die Voreinstellung) und trägt ihn in H.15, H.16 und 3.16.
+  Wo `docs/shots.md` bei „du“ noch „gelber Mantel“ sagt (3.27, 4.02), gilt Orange.
+- Alle anderen (Kollegen, Lesende, Kokotajlo, Chefin, Passanten) tragen Blau, Violett oder Petrol (`LOOK.indigo`, `plum`, `slate` und eigene), nie Gelb oder Orange.
 Instrument Serif für Zahlen, Zitate, Titel, Inter für Beschriftung. Untere 18 % bleiben für Untertitel frei.
 
 ## Bau-Stationen (vier Agenten)
@@ -55,12 +64,23 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 
 | von | nach | was sich verwandelt |
 |---|---|---|
-| H.01 | H.02 | Schatten der Figur → Namenslinie |
-| H.05 | H.06 | Chat-Cursor → Kante des Glaskrugs |
-| H.07 | H.08 | Schlossriegel → Türspalt |
-| H.09 | H.10 | Laternenkegel → Lichtfläche des Zitats |
-| H.11 | H.12 | Linealstriche → Rennbahnlinien |
-| H.15 | H.16 | Leine → Schreiblinie → Gedankenseite |
+| H.01 | H.02 | Schatten der Figur und Lichtkeil → Namenslinie (Kamera geht hoch und herum) |
+| H.02 | H.03 | ein Sturzflug ohne Schnitt: sein Karton auf der Karte wächst zum Haus ANTHROPIC, der Schlitz des Kartons wird der Eingang; die Warnwelle legt den Boden des nächsten Bildes frei |
+| H.03 | H.04 | die zwei gleichen Fenster drehen sich auseinander: CLAUDE auf die Kante → Bildschirm der Chefin, CHATGPT → Bürofenster zur Stadt |
+| H.04 | H.05 | Schreibtischlicht → Sprechblase, Bildschirm schwenkt zu uns |
+| H.05 | H.06 | Chat-Cursor → Kante des Glaskrugs, Antwort zerfällt in Goldplatten |
+| H.06 | H.07 | aus dem Fuß des Krugs läuft eine Goldlinie über den Tisch → Zeitschiene, zwei leere Monatsrahmen klappen aus ihr hoch, am Ende steht das Schloss |
+| H.07 | H.08 | Schlüsselloch → Türspalt |
+| H.08 | H.09 | eine Welt: der Weg läuft vom Spalt weiter in den Park, das Haus schrumpft in die Skyline (sein Spalt leuchtet weiter), Laterne und Bank kommen ihm entgegen |
+| H.09 | H.10 | derselbe Laternenkegel wird breiter und fest → Lichtfläche des Zitats, er bleibt unten auf der Bank sitzen |
+| H.10 | H.11 | Laterne zieht die Wörter ein → Scharnier des Zirkels, Kegelkanten → Schenkel; der Kegel öffnet sich wie ein Fächer → Zeichenbrett |
+| H.11 | H.12 | Lineal biegt sich zur Rennbahn, Zirkel faltet sich zu „du“ im orangen Mantel, die Kamera kommt auf Augenhöhe herunter |
+| H.12 | H.13 | Bahn kippt auf die Kante → Waagbalken, vier Scheiben → Naben |
+| H.13 | H.14 | Waage dreht sich, die Namen bleiben stehen; die Waage bremst, dein Mantel behält den Schwung und landet auf dem Affen |
+| H.14 | H.15 | Fensterlicht an der Wand öffnet sich → Abendhimmel; Ringscheibe → Riesenschuh (Umriss `SHOE_OUT`), Schnur der Schale → Leine |
+| H.15 | H.16 | zweites Bein geht vorbei, Leine strafft sich → Schreiblinie |
+| H.16 | H.17 | geschriebene Lichtzeile → erste Tintenzeile: eine Papierrolle läuft aus der Maschine herunter über sie hinweg, dahinter steht dieselbe Zeile auf Papier |
+| H.17 | 1.01 | Kamera fährt über die Köpfe der Lesenden in die Bahn, bis sie das Bild füllt (siehe unten) |
 | 1.02 | 1.03 | Hintertür → Durchstreichung |
 | 1.06 | 1.07 | Papierbahn → Telefonbildschirm |
 | 1.12 | 1.13 | Gedankenwolke → Papierbahn |
@@ -102,6 +122,22 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 9.35 | 9.36 | warmer Kartenrand → Pultlampe |
 | 10.08 | 10.09 | Zeichnung → offener Gedankentext |
 | 10.10 | 10.11 | Fingerabdruck-Licht → Licht in der offenen Tür |
+
+### Übergabe H.17 → 1.01
+
+Die Kamera ist beim Zeilenbeginn 1.01 (73,63 s) noch in Bewegung und kommt 0,5 s danach an. 1.01 zeichnet dieselbe Szene weiter, ohne Schnitt; geprüft:
+`pg.draw(ctx, t)` ist ab 73,63 s Bildpunkt für Bildpunkt das Bild von H.17.
+
+    import { page17, LEN17 } from '../lib/sH_parts.mjs';   // const pg = page17(T, R);   (nur T und R; der dritte Parameter gehört H.17)
+    import { BIG, bigText, thoughtPage } from '../lib/f123_kit.mjs';
+    pg.draw(ctx, t);                                       // Halle + Auge + Bahn, wie H.17 sie verlässt
+    pg.hall(ctx, t); pg.eyeDraw(ctx, t);                   // oder in Ebenen …
+    pg.page(ctx, t, { lines: (i) => …, bright: (i) => …, loop: { i: 8, u } })   // … mit jeder Option von thoughtPage: stockende Schrift über lines(i) 0..1, Leuchten über bright(i), Kringel hinter Zeile i über loop
+    const Z = pg.cam(t);                                   // {s, x, y}: px je Einheit, Bildpunkt der oberen Mitte der Bahn; für eigene Kamerafahrten hier ansetzen
+
+Endlage: s = 1,76, x = 960, Zeile 7 („no, that is not right yet“) steht fertig geschrieben auf Bildhöhe y ≈ 560, darunter ist die Bahn leer: Zeile 8 gehört 1.01
+(y ≈ 735, Zeilenabstand 176 px). Danach steigt die Kamera 26 px in 3 s; braucht 1.01 mehr Zeilen, muss sie schneller steigen (y > 885 bleibt frei).
+Schrift der Bahn: `BIG` (`xh` 34, `pitch` 100, `left` −436, Text über `bigText(i)`); eigene Zeilen über `text: (i) => …`.
 
 ## Werbepausen (harter Schnitt genau an der Marke, mit Formreim)
 
