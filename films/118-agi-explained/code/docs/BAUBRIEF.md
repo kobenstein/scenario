@@ -4,7 +4,7 @@ Dein Auftrag (Station, Zeilen, Dateien, Übergaben) steht im Aufruf. Hier steht,
 
 ## Zuerst laden und lesen
 1. Skills, volle Texte: `regeln/skills/scenario-motion/SKILL.md` (Kanalstil, gilt bei Widerspruch), `regeln/skills/motion-director-gates/SKILL.md`, `regeln/skills/fluid-motion-design/SKILL.md`,
-   `regeln/skills/world-class-motion-design/SKILL.md`. Wo sie three.js, Hyperframes oder Fable nennen, sind sie überholt: Gebaut wird in Canvas 2D mit dem Bausatz.
+   `regeln/skills/world-class-motion-design/SKILL.md`. Gebaut wird immer in Canvas 2D mit dem Bausatz.
 2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md`, `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht,
    Schatten, Form, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
 3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
@@ -74,7 +74,8 @@ python3 ../../../bausatz/pruefen.py /tmp/f118/s1/v.mp4 --start 43               
 ```
 
 Eine Zeile in `--snap` zeigt die Mitte des Satzes. Für Anfang und Ende Sekunden angeben. Übergänge zur Nachbarstation mit beiden Dateien prüfen (`CHUNKS=s1,s2`).
-**Es laufen drei Agenten auf vier Kernen:** immer nur ein Prozess gleichzeitig, `--jobs 1`, Befehle über 100 s in Stücke teilen. Bögen ansehen statt Einzelbilder, bei Zweifel ein großes Einzelbild.
+**Es laufen zwei Agenten auf vier Kernen:** höchstens zwei Prozesse gleichzeitig, `--jobs 1`, Befehle über 100 s in Stücke teilen. Bögen ansehen statt Einzelbilder, bei Zweifel ein großes Einzelbild.
+`pruefen.mjs` immer in Stücken von höchstens 20 s Film laufen lassen (`node --max-old-space-size=3000 --expose-gc …`), sonst geht der Speicher aus (Abbruch mit 137).
 Eigene Prüfbilder nur unter `/tmp/f118/sN/`. Prozesse anderer nicht beenden.
 
 ## Ablauf
@@ -88,6 +89,12 @@ Eigene Prüfbilder nur unter `/tmp/f118/sN/`. Prozesse anderer nicht beenden.
 
 **Abgabe, unter 350 Wörtern:** was steht, Pfad von Bogen und Vorschau, Messwerte, ms je Bild, bekannte Schwächen, geänderte Zeilen der Bildliste, neue starke Bilder für die Motivliste, was in den
 Bausatz gehört. Keine Selbstbenotung, das macht der Kritiker.
+
+## Tempo (Jakob, 24.12.2026: „vielleicht minimal zu schnell“, „sonst war die Animation top, also auch nicht zu viel verändern“)
+- Sätze unter etwa 2,3 s (Marke B in der Bildliste) sind ein Beat im laufenden Bild, kein neuer Ort und keine neue Kamera.
+- Fahrten und Übergänge dauern 1,2 bis 1,5 s und landen weich. Nach der Landung mindestens 0,8 s, in denen man das Bild lesen kann.
+- Pro Moment bewegt sich eine Sache deutlich, der Rest nur leise. Zwei große Bewegungen gleichzeitig sind fast immer eine zu viel.
+- Was schon ruhig ist, bleibt, wie es ist. Beruhigt wird nur, was beim Ansehen in echter Geschwindigkeit hektisch wirkt.
 
 ## Lehren aus den ersten Runden dieses Films
 - Der Haken heißt „Die Maschine kann es auch“. Für das, was **du** tust, geht im Kasten warmes Licht an, ohne Haken.

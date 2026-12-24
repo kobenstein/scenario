@@ -1,8 +1,10 @@
-# #118 · Stand (24.12.2026, 19:00 Wien)
+# #118 · Stand (24.12.2026, 23:05 Wien)
 
-**Pause.** Jakob am 24.12. um 17:40 Wien: zuerst werden nur zwei Filme mit der neuen Pipeline fertig (#113 und #123), die nimmt Jakob ab, „dann gehts weiter“. Weiterbauen erst, wenn der Koordinator
-das Startzeichen gibt. Davor am selben Tag: „mach einfach alles“, der fertige Film kommt in den nächsten freien 17:00-Termin (frisch per API prüfen, nicht vor dem 28.12.). Hook im neuen Stil:
-„cool, auch cool wenn du noch verfeinerst“.
+**Es wird gebaut.** Jakob am 24.12. um 22:26 Wien: „ok passt kannst so weitermachen und die ersten 5 filme komplett machen wenn das script überall top is“, um 22:27: „für die brauchst meine freigabe
+nicht also bau sie durch“ und „top quality“. Also: durchbauen bis zum eingeplanten Upload, ohne Abnahme, nächster freier 17:00-Termin (frisch per API prüfen, nicht vor dem 28.12., nicht direkt neben #110).
+Der fertige Film kommt trotzdem in den Feedbackraum, der Termin wird gemeldet. Lieber einen Tag später als schwächer.
+Tempo (22:27 und 22:29): „vielleicht minimal zu schnell“, „sonst war die Animation top, also auch nicht zu viel verändern“. Nur wirklich hektische Stellen beruhigen.
+Höchstens zwei Agenten gleichzeitig (Wochenlimit bis 30.12.). Geräusche per Code, kein Mirelo. Master-Sicherung über das MacBook nach Drive ist erlaubt (22:30).
 
 | Teil | Zeit im Film | Stand |
 |---|---|---|
@@ -13,25 +15,22 @@ das Startzeichen gibt. Davor am selben Tag: „mach einfach alles“, der fertig
 | Station 1 | 0:42,9 bis 3:14,2 | **erste neue Fassung, alle 41 Zeilen laufen.** 10 Funde offen, keine Kritik |
 | Station 2 | 3:14,2 bis 5:39,3 | **erste neue Fassung, alle 38 Zeilen laufen.** `pruefen.mjs` ohne Fund, keine Kritik |
 | Station 3 | 5:39,3 bis 8:45,2 | **erste neue Fassung, 43 von 47 Zeilen neu.** 3.01 bis 3.04 noch alt, 18 Funde offen, keine Kritik |
-| Station 4, 5, 6 | 8:45,2 bis 16:57,8 | Bildliste noch nach altem Plan, `s4.mjs` ist nur ein Anfang (4.01, 4.03, 4.05, 4.09, 4.12) |
+| Station 4, 5, 6 | 8:45,2 bis 16:57,8 | **neue Bildliste steht** (24.12., 23 Uhr, 136 Zeilen, gegen die Listen von #110, #111, #113, #116, #117, #123, #126 geprüft). `s4.mjs` ist noch der alte Anfang und wird ersetzt |
 | Musik, Geräusche, Mischung, Untertitel, Render, Upload | | offen |
 
-Die drei Bau-Agenten wurden um 18:03 Wien vom Wochenlimit abgebrochen, mitten in der Verbesserung. Ihre Abgabe fehlt, darum gibt es keine Selbstauskunft über Schwächen. Das Limit ist inzwischen
-zurückgesetzt. Der Endrender in 1080p ist seit PR 153 frei.
+Die ersten drei Bau-Agenten wurden am 24.12. um 18:03 Wien vom Wochenlimit abgebrochen, mitten in der Verbesserung. `origin/main` ist seit 22:35 Wien im Branch (neue Schrift, neues Korn), alle Bögen von
+Hook und Station 1 bis 3 laufen damit ohne Fehler.
 
 Alle Pläne: `MOTION.md` (Bilder, Licht, Übergänge, Fakten), `BAUBRIEF.md`, `KRITIKBRIEF.md`, `pictures.tsv` → `shots.md`. Kritiken: `motion-kritik.md`. Verbrauch: `../verbrauch.md`.
 Bögen aller Zeilen, die Pläne der Agenten und ihre Teil-Dateien: `/mnt/project-files/scenario/film-118-agi-explained/stand-2026-12-24/`.
 
 ## So geht es weiter
-1. Sitzung prüfen (`get_session`: Opus 5.6, max). `origin/main` in den Branch holen: neue Schrift, neues Korn (rund 10 % mehr Rechenzeit), neue Skills. Danach alle Bögen einmal ansehen.
-   In `BAUBRIEF.md` kann der Satz weg, dass three.js, Hyperframes und Fable überholt sind. Ein Agent bekommt höchstens 55 Zeilen (REGELN §14.7), das passt für jede Station.
-2. Station 1 bis 3 fertig bauen, je ein Agent, `model: "opus"`, `effort: "max"`:
-   - Station 3: 3.01 bis 3.04 im neuen Licht bauen, dann den Block `OLD` in `scenes/s3.mjs` (ab „the first version“) und die alten Funktionen am Anfang von `lib/f118_s3.mjs` löschen.
-   - Station 2: den Abschnitt „OLD PARTS“ in `lib/f118_s2.mjs` löschen, soweit nichts mehr davon gebraucht wird.
-   - Funde unten beheben, Vorschau rendern, `pruefen.py`, die fünf schwächsten Bilder neu bauen.
-   - `pictures.tsv` mit dem abgleichen, was wirklich gebaut ist (weicht mindestens bei 1.05, 1.18 bis 1.21, 1.38 und 1.39 ab), dann `python3 tools/shots118.py .`
-3. Je Station ein Kritiker mit frischem Kopf (`KRITIKBRIEF.md`), frei ab Note 8 in „Eigene Motive“ und „Stil“, höchstens drei Runden. Danach `tools/modell_sperre.py`.
-4. Bildliste für Station 4 bis 6 neu planen (unten), dann bauen. Hook verfeinern. Ton, Render, Upload.
+Immer zwei Agenten nebeneinander, nie an Nachbarstationen, `model: "opus"`, `effort: "max"`:
+1. **Runde A:** Station 1 fertig (10 Funde, Bildliste 1.05, 1.18 bis 1.21, 1.38, 1.39 abgleichen, Vorschau, `pruefen.py`, fünf schwächste Bilder neu) + Station 4 bauen.
+2. **Runde B:** Station 3 fertig (3.01 bis 3.04 im neuen Licht, dann den Block `OLD` in `scenes/s3.mjs` und die alten Funktionen am Anfang von `lib/f118_s3.mjs` löschen, 18 Funde) + Station 5 bauen.
+3. **Runde C:** Station 2 fertig (Abschnitt „OLD PARTS“ in `lib/f118_s2.mjs` löschen) + Station 6 bauen.
+4. Je Station ein Kritiker mit frischem Kopf (`KRITIKBRIEF.md`), frei ab Note 8 in „Eigene Motive“ und „Stil“, höchstens drei Runden. Nach jeder Station `tools/modell_sperre.py`.
+5. Hook verfeinern (mehr Bewegung, etwas heller). Musik, Geräusche per Code, Mischung, Render in 1080p, Untertitel, Endprüfung, Feedbackraum, Upload, Master-Sicherung.
 
 ## Offene Funde aus `pruefen.mjs`, 24.12., 18:50 Wien
 KANTE heißt: Beim Anfang oder Ende eines Übergangs springt das Bild. Die Zahl nennt die betroffenen Felder.
@@ -46,14 +45,6 @@ KANTE heißt: Beim Anfang oder Ende eines Übergangs springt das Bild. Die Zahl 
 | 3 | KANTE 3.43 → 3.44 Anfang (217) und Ende (34) · 3.44 → 3.46 Ende (108) · 3.46 → 3.47 Anfang (203) |
 
 Hook, gemessen am 24.12.: Bewegung im Mittel 0,69 (Ziel 0,8 bis 1,8), obere zehn Prozent 3,61 (Ziel 4 bis 8), Stillstand 7,4 % (Ziel unter 2,7 %), Helligkeit 73,8 (Ziel 79 bis 90).
-
-## Stationen 4 bis 6: was in der Bildliste neu gedacht werden muss
-- **Fäden, die bleiben:** 4.10 = die Lichtkante vom Hang aus 3.27 liegt über deiner Aufgabenliste · Umschlag HIS REASON (6.17, 6.19, 6.29) · Schlüssel und 8:47 · Riemann-Stern (6.39, 6.40) ·
-  Kreis des Boots (4.34, 4.38, 5.37, 6.06) · der Flur (6.18, 6.41, 6.46, 6.50 bis 6.52) · 6.50 = ihr Schatten wie in 3.33.
-- **Abgenutzt, ersetzen:** Lupe 4.09, 4.31 · Mittagsuhr und Uhrkreise 4.11, 4.12 · Fenster in der Stadt 4.21, 5.35, 6.23 · Haus im Schnitt 4.27 · Stempel 5.07, 6.30 · leere Stühle 5.11, 5.17, 5.34, 5.46,
-  6.40 (leerer Stuhl nur im Hook) · Preisschild 5.31, 5.32 · Kalender 6.13, 6.43.
-- **Doppelt mit anderen Filmen:** 5.33 (Rennstrecke, #113) und alles, was in `films/MOTIVE.md` unter „Doppelt geplant“ bei #118 noch offen steht.
-- 6.43: die leeren Notenkreise unter den Lichtflecken aus 3.46 lösen sich auf.
 
 ## Herkunft des Codes
 Alles unter `scenes/` und `lib/` stammt von Opus 5.6 mit Denkstufe max. Eine Ausnahme ist nicht belegt: 26 Zeilen Nachkorrektur in `s0.mjs` (Commit `5c40f6a`), sie werden beim Verfeinern des Hooks

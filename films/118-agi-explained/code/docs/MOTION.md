@@ -29,7 +29,7 @@ deines Lebens) → 6.47 bis 6.49 (der letzte leere Kasten, dahinter deine Tochte
 
 | | |
 |---|---|
-| Tempo | ruhig, von der Stimme geführt; ein Bild pro Satz, in Sätzen über 5 s zwei bis drei Beats auf ihr Wort |
+| Tempo | ruhig, von der Stimme geführt; ein Bild pro Satz, in Sätzen über 5 s zwei bis drei Beats auf ihr Wort. Sätze unter etwa 2,3 s sind ein Beat im laufenden Bild (Marke B), kein neuer Ort. Nach jeder Landung mindestens 0,8 s, in denen man das Bild lesen kann (Jakob, 24.12.: „vielleicht minimal zu schnell, sonst top“) |
 | Kurven | Kamera `q4`, Landungen `xo`, Überschwingen nur bei Dingen, die einrasten (Haken, Latte, Klotz, Schild) |
 | Physik | Papier ist leicht und fällt in Bögen, Tinte ist zäh und zieht nach, Stoff hat Gewicht und Falten, Münzen klimpern, das Cyan-Licht ist masselos und ohne Verzögerung |
 | Haken | immer dieselbe Geste: ein Zug in etwa 0,45 s, kurzer Druck am Knick, schneller Auslauf (`K.check`). Er ist der Taktgeber des Films |
@@ -46,12 +46,14 @@ Nachtblau und Indigo = Welt · Amber und Gold = Mensch, Zahl, Haken · Cyan = Ma
 | 1 Was ist AGI? 0:43 bis 3:16 | Papier, das leuchtet, dann Mittag (1.29), dann tiefe Sonne (1.35, 1.39) | Dämmerblau und Papiergold | **1.32:** GENERAL füllt sich und wird riesig |
 | 2 Etwas Neues 3:16 bis 5:41 | Klotz, Anzeigetafel, Kerze, Stern: immer nur eine Quelle in tiefer Nacht | tiefe Nacht, Cyan, Bernstein | **2.22:** ein neuer Stern über der schlafenden Stadt |
 | 3 Was leicht zu prüfen ist 5:41 bis 8:47 | **eine tiefe Morgensonne von links**, lange Schatten nach rechts, vorn dunkle angeschnittene Dinge | Lavendel, Pfirsich, Gold; abends (3.40, 3.45) Kerzenwarm | **3.27:** die Lichtkante wandert den Hang hinunter |
-| 4 Arbeit 8:47 bis 11:06 | Glasfront am Montagmorgen, am Ende das Nachtlicht im Krankenhaus | kühles Blau mit warmen Kanten, dann Nacht | **4.34 bis 4.38:** Bootsspur wird Lichtring im Flur |
-| 5 Wer prüft? 11:06 bis 13:54 | Morgendämmerung durch hohe Klinikfenster, Leuchtkasten | Rosé, Flieder, helles Papier | **5.24, 5.25:** der Scan wird hell, nur ein Ring bleibt |
-| 6 Was bleibt 13:54 bis 16:41 | Sterne, Nachtlicht, am Ende Morgensonne durchs Papier | Nacht, dann der wärmste Morgen des Films | **6.49:** hinter dem Blatt steht deine Tochter |
+| 4 Arbeit 8:47 bis 11:06 | **die Sonne hinter Glas** (Fassade 4.01, beschlagene Scheiben 4.05 bis 4.08, Fensterkante auf dem Tisch 4.09 bis 4.12, geschliffenes Glas 4.13 bis 4.18), flaches Streiflicht im Beton (4.20 bis 4.23), ab 4.32 nur noch Feuer, Lampe und Lichtring | kühles Blau mit goldenen Kanten, dann tiefe Nacht | **4.34 bis 4.38:** Bootsspur wird Lichtring im Flur |
+| 5 Wer prüft? 11:06 bis 13:54 | Morgendämmerung durch das hohe Fenster der Treppenhalle (5.02 bis 5.15), ein einziger Leuchtkasten (5.16, 5.17), Nachmittag in der Schule, Morgensonne hinter der Aufnahme (5.22 bis 5.27), Winterabend mit goldenen Punkten (5.35, 5.36), Küchenlampe bei Nacht (5.40 bis 5.46) | Rosé, Flieder, helles Papier; am Ende Küchennacht | **5.24, 5.25:** Licht läuft durch die ganze Aufnahme, dann steht die Sonne genau hinter dem Schatten, ein ruhiger Ring |
+| 6 Was bleibt 13:54 bis 16:41 | See aus Cyan-Licht, Blatt als Monolith, die aufgehende Scheibe dahinter (6.20 bis 6.25), Kerze, Himmel aus Fragezeichen, Nachtlicht im Kinderzimmer, am Ende Morgensonne durchs Papier | Nacht, dann der wärmste Morgen des Films | **6.49:** hinter dem Blatt steht deine Tochter |
 
 **Mäntel, eine Farbe je Person für den ganzen Film:** du gelb (`K.du`, `SKIN.you`) · deine Tochter korallenfarbene Jacke, lila Schulranzen, Pferdeschwanz (`kid3` in `lib/f118_s3.mjs`) ·
-die Fremde aus dem Hook nachtblau mit Pferdeschwanz · Thomas Bloom brauner Tweed · Kristina Lång weißer Kittel, dunkle Haare · alle anderen Indigo, Pflaume, Schiefer.
+die Fremde aus dem Hook nachtblau mit Pferdeschwanz · Thomas Bloom brauner Tweed · Kristina Lång weißer Kittel, dunkle Haare zum Knoten · Koray Kavukcuoglu wie in 3.09 (`lib/f118_s3.mjs`) ·
+deine Mutter fliederfarbener Mantel, kurzes silbernes Haar · die Pflegerin salbeigrüner Kasack, kurzes dunkles Haar · die Lehrerin pflaumenfarbene Strickjacke, Dutt · die Hausärztin (5.26) weißer Kittel, helles Haar ·
+Demis Hassabis (6.11) dunkelblauer Pullover · der Verkäufer (5.39) Schiefer mit Aktentasche · alle anderen Indigo, Pflaume, Schiefer. Niemand sonst trägt Gelb.
 
 ## Bau-Stationen
 
@@ -61,9 +63,9 @@ die Fremde aus dem Hook nachtblau mit Pferdeschwanz · Thomas Bloom brauner Twee
 | `s1.mjs` | 1.01 bis 1.41 | 0:42,9 bis 3:14,6 | Umbau nach neuer Bildliste |
 | `s2.mjs` | 2.01 bis 2.38 | 3:14,6 bis 5:40,0 | Umbau nach neuer Bildliste |
 | `s3.mjs` | 3.01 bis 3.47 | 5:40,0 bis 8:45,7 | Umbau nach neuer Bildliste |
-| `s4.mjs` | 4.01 bis 4.38 | 8:45,7 bis 11:05,7 | offen |
-| `s5.mjs` | 5.01 bis 5.46 | 11:05,7 bis 13:52,7 | offen |
-| `s6.mjs` | 6.01 bis 6.52 | 13:52,7 bis 16:57,8 | offen |
+| `s4.mjs` | 4.01 bis 4.38 | 8:45,7 bis 11:05,7 | wird nach neuer Bildliste (24.12., abends) gebaut |
+| `s5.mjs` | 5.01 bis 5.46 | 11:05,7 bis 13:52,7 | neue Bildliste steht, noch nicht gebaut |
+| `s6.mjs` | 6.01 bis 6.52 | 13:52,7 bis 16:57,8 | neue Bildliste steht, noch nicht gebaut |
 
 ### Was bei Station 1 bis 3 bleibt und was neu wird
 
@@ -144,21 +146,65 @@ Dasselbe Ding trägt nie zweimal. Fehlende Grenzen entwirft der Bau-Agent und tr
 | 3.44 | 3.45 | derselbe Ort, Morgen → Abend |
 | 3.45 | 3.46 | der eine Fleck Fensterlicht → eine endlose Reihe |
 | 3.46 | 3.47 | ein Fleck Fensterlicht → das Fenster deines Hauses, vom Auto aus |
-| 4.09 | 4.10 | die Lichtkante vom Hang aus 3.27 → liegt über deiner Aufgabenliste |
+| 3.47 | 4.01 | Werbepause 3, Autofenster → Glas des Büroturms |
+| 4.02 | 4.03 | die Hand schließt sich um die Münze → dieselbe Hand am Rand des Laptops |
+| 4.04 | 4.05 | Licht des Bildschirms → Fensterrahmen, die Kamera fährt durch die Scheibe hinaus |
+| 4.05 | 4.08 | eine einzige Fahrt rückwärts und wieder heran, immer dieselbe Glasfront |
+| 4.08 | 4.09 | die gezeichnete Sonne → echtes Sonnenlicht, der Fensterrahmen wirft seine Kante auf die Liste |
+| 4.10 | 4.12 | derselbe Tisch; die Lichtkante vom Hang (3.27) liegt über der Liste, dann laufen die Linien hinaus bis zum Horizont |
+| 4.12 | 4.13 | keine Bewegung, nur Schärfe: Horizont → Glas direkt vor uns |
+| 4.14 | 4.15 | Sprung im Glas → Sprung im Schatten auf dem Boden |
 | 4.18 | 4.19 | Stift → Autoschlüssel, gleiche Handhaltung |
-| 4.34 | 4.38 | Kreis der Bootsspur → Lichtring am Boden |
-| 5.25 | 5.26 | Ring auf dem Scan → Weg zur Tür der Ärztin |
+| 4.19 | 4.20 | Spitze des Schlüssels → Stock im nassen Beton |
+| 4.23 | 4.24 | glattes Feld → eingeritzte Strichfigur steht auf |
+| 4.26 | 4.27 | Zettel mit Nadel → erstes Blatt des Papierstroms |
+| 4.29 | 4.30 | Lichtkante auf dem Boden → Kante des Tabletts |
+| 4.31 | 4.32 | dein hochgereckter Arm → Joystick |
+| 4.33 | 4.36 | eine Kamera: hinein ins Spiel, hinunter ans Wasser, wieder hinauf |
+| 4.36 | 4.37 | Glut im Papier → runder Lichtfleck an der Schlafzimmerwand |
+| 4.37 | 4.38 | Lichtkreis der Nachttischlampe → Lichtring auf dem Flurboden, darin dreht das Boot aus 4.34 |
+| 4.38 | 5.01 | derselbe Flur, der Blick hebt sich |
+| 5.02 | 5.03 | zwei Halbmonde aus Licht → die zwei Läufe der Treppe |
+| 5.03 | 5.08 | eine Halle, eine Kamera: hinauf zu den zwei Räumen, hinunter zur Tür |
+| 5.15 | 5.16 | rückwärts, die Halle wird ein Leuchtkasten unter vielen |
+| 5.17 | 5.18 | erloschener Leuchtkasten → leeres Blatt auf der Schulbank |
+| 5.22 | 5.23 | Küchenfenster → steinerner Bogen, gleiche Öffnung |
+| 5.23 | 5.24 | Öffnung des Bogens → Aufnahme am Fenster |
+| 5.25 | 5.26 | Ring der Finsternis → Bruststück eines Stethoskops |
+| 5.27 | 5.28 | der eine dunkle Fleck auf dem Tisch → die 0 auf dem Testbogen |
+| 5.28 | 5.29 | goldener Punkt → Kugel im Automaten |
+| 5.31 | 5.32 | Blatt auf der Staffelei → Blatt am Kühlschrank |
+| 5.32 | 5.33 | runder Magnet → Radnabe |
+| 5.34 | 5.35 | das liegen gebliebene Blatt → verschneites Feld |
+| 5.36 | 5.39 | goldener Punkt im Schnee → Punkt auf dem Flurboden → Punkt in der Hand der Lehrerin → Spur auf dem Pflaster |
+| 5.39 | 5.40 | goldener Punkt → deine Küchenlampe |
+| 5.44 | 5.45 | dieselbe Küche, der Blick geht zum Fenster |
+| 5.46 | 6.01 | Werbepause 5, Scheibe in der Kapuze → See aus Cyan-Licht |
+| 6.03 | 6.04 | goldene Nadeln → Haken als Zugvögel |
+| 6.06 | 6.07 | Lichtkreis am Boden → Lichtfleck um dich vor dem Blatt |
+| 6.12 | 6.13 | nasser Boden mit dem gespiegelten Satz → helle Wand |
+| 6.14 | 6.15 | goldener Punkt → Konfetti |
+| 6.16 | 6.17 | die zwei Zettel → der Umschlag auf der Kreideleiste |
+| 6.17 | 6.19 | eine Fahrt an einem einzigen Bord entlang |
+| 6.19 | 6.20 | Umschlag → dein Blatt |
+| 6.25 | 6.26 | heller Fleck → Schlitz der Wundertrommel |
+| 6.28 | 6.29 | Zettel → Umschlag |
 | 6.31 | 6.33 | leuchtende Fragezeichen → Himmel → Blatt |
-| 6.40 | 6.41 | Stern → Licht in der offenen Haustür |
+| 6.34 | 6.35 | Spur der Sternschnuppe → erste Notenlinie |
+| 6.38 | 6.39 | leuchtende Fußspuren → Punkte auf Riemanns Linie |
+| 6.40 | 6.41 | Stern → derselbe Himmel wird hell, der Stern löst sich auf |
+| 6.42 | 6.43 | Glanz auf dem Schlüssel → Fleck Fensterlicht |
+| 6.45 | 6.46 | gleiche Aufteilung im Bild, Büro → Flur |
 | 6.48 | 6.49 | durchscheinendes Blatt → Tochter im Gegenlicht |
+| 6.49 | 6.50 | Tochter hinter dem Blatt → Tochter im Flur, gleiche Stelle im Bild |
 
 ## Werbepausen (harter Schnitt genau an der Marke, mit Formreim)
 
 1. 3:14,2 nach 1.41: weiße Leere der Buchseite → weiße Leere, die Fugen bekommt.
 2. 5:39,5 nach 2.38: Bloom vor der Tafel bei Nacht → derselbe Platz am Morgen.
 3. 8:45,4 nach 3.47: Autofenster mit deinem Haus → Glasfront des Büros.
-4. etwa 11:10 nach 5.01: zwei gleiche Urkunden → Namenskarte im Morgenlicht (nur harter Schnitt, keine Werbung).
-5. 13:52,4 nach 5.46 → 6.01.
+4. etwa 11:12 nach 5.01: Nachtflur mit zwei Scheiben → Klinik im Morgenlicht (nur harter Schnitt, keine Werbung).
+5. 13:52,4 nach 5.46: leuchtende Scheibe in der Kapuze → See aus Licht (6.01).
 
 Clipbilder: Bei 1.11 wechselt das Original von der Nahaufnahme in die Totale, bei 3.10 zwischen Nah und Zweier. Logos der Quelle stehen oben rechts, die Bauchbinde kommt unten links.
 
@@ -173,7 +219,11 @@ Clipbilder: Bei 1.11 wechselt das Original von der Nahaufnahme in die Totale, be
   Fensterlicht auf der Wand, rechts die Hakenleiste, Lavendel-Wände.
 - **Ihr Schatten erzählt** (3.33, 3.46, 6.50).
 - **Lichtkante** vom Hang (3.27) über der Aufgabenliste (4.10).
-- **Riemann-Stern** (2.14, 2.22, 3.28, 6.39, 6.40). **Kreis des Boots** (4.34, 4.38, 5.37, 6.06).
+- **Riemann-Stern** (2.14, 2.22, 3.28, 6.39, 6.40; in 6.41 geht für dich keiner auf). **Kreis des Boots** (4.34, 4.38, 5.01, dann löst ihn 5.37 zum geraden Weg, 6.05 und 6.06).
+- **Goldmünze:** kommt in 4.02 aus dem Spiegelbild der Sonne und hängt in 4.19 am Schlüsselring. Sonst in Station 4 bis 6 keine Münze.
+- **Goldener Punkt = eine Note:** 5.28 (auf dem Testbogen), 5.29 und 5.30 (Automat), 5.35 bis 5.39 (gesät, gelegt, zurückgehalten, als Spur), 6.14, 6.44. Immer derselbe flache, runde, goldene Aufkleber, kein Lichtball.
+- **Der goldene Haken in der Klinik:** 5.07 wird hereingetragen, 5.08 bleibt stehen, 5.11 lehnt an der Wand, 5.15 steht.
+- **Dein Regenmantel am Haken:** 4.37 (der Schatten war nur er), 5.46 (in der Kapuze die Scheibe).
 - **Schatten, den die Scheibe wirft:** der Teenager in 1.24, 1.26 und 1.27. Sonst nirgends.
 
 ## Genauigkeit
@@ -195,7 +245,20 @@ Quelle für alles: `/home/user/f118/v3/quellen-v3.md` (Nummern Q…). Im Bild st
 | 3.09 | Koray Kavukcuoglu ist Senior Vice President von Google DeepMind (leitet es seit August 2026) und Chief AI Architect von Google. Namenskarte: SENIOR VICE PRESIDENT, GOOGLE DEEPMIND |
 | 3.25 | eine Zahl für den Preis eines Roboterversuchs |
 | 3.26, 3.27 | eine genaue Kurve oder eine Zeitachse. METR misst: Aufgaben mit teurer Note gelingen Maschinen etwas schlechter, mit breiter Streuung |
-| 4.32 bis 4.35 | mehr als ein Versuch von 2016 |
+| 4.06, 4.07 | „die Hälfte aller Arbeit“. Es sind echte Aufträge von Freiberuflern: 2,5 % im Oktober 2025 = 1 von 40, 52,9 % im Dezember 2026 = 21 von 40, je das beste einzelne Modell |
+| 4.08 | ein genaues Datum. Es waren knapp 14 Monate |
+| 4.14, 4.15 | „schlechter als ein Anwalt“. Aufgaben im Stil einer Kanzlei, bewertet von KI-Modellen, ohne Vergleich mit Menschen: 20,8 % ganz ohne Fehler, einzelne Punkte 94,4 % |
+| 4.21 | ein Zitat. Das ist die Haltung des Kanals |
+| 4.28, 4.29 | eine Zahl für verlorene Stellen |
+| 4.32 bis 4.35 | mehr als ein Versuch von OpenAI aus dem Jahr 2016. Punkte im Schnitt etwa 20 % über Menschen |
+| 5.02 bis 5.15 | „weniger übersehen“, „rettet Leben“, „12 % weniger“. 105.934 Frauen, ausgelost, vier Orte in Schweden: mehr Krebs gefunden (338 zu 262), 44 % weniger zu lesen, und **nicht mehr** übersehen (82 zu 93, Unterschied nicht gesichert). Mit Maschine liest ein Arzt plus KI, ohne lesen zwei. Zwei Jahre Warten waren so geplant. Echtes Zitat von Kristina Lång: “not enough on their own” |
+| 5.19 bis 5.21 | dass Raten der einzige Grund ist. „part of why“ |
+| 5.22 bis 5.27 | dass es das schon gibt. „Years from now“, eine Szene in der Zukunft |
+| 5.31 | mehr als „sometimes two thousand“ je Übungsaufgabe (meist 200 bis 2.000 Dollar) |
+| 6.09, 6.10 | mehr, als Koray Kavukcuoglu sagt: Er bezweifelt, dass es je einen einzigen Test gibt |
+| 6.11, 6.12 | Demis Hassabis ist Co-Founder und Chair von Google DeepMind, nicht CEO. Zitate vom 14.7.2026: “probably only a few short years away” und “Nobody in the world knows for sure”. Keine Jahreszahl an die Kästchen |
+| 6.29 bis 6.32 | ein „deshalb“. Er löschte am selben Tag; sein Satz: Der Beweis gebe den falschen Eindruck, der Wert der Frage ende damit |
+| 6.39, 6.40 | wie 2.14: Mensch und Maschine gemeinsam, computergeprüft, noch nicht in einem Fachjournal |
 
 ## Nicht wiederholen
 
@@ -221,8 +284,26 @@ Vergeben ist alles in `films/MOTIVE.md`. Unsere neuen Bilder liegen an manchen S
 | 3.37, 3.38 | #123 Türspalt mit Licht als großes Bild | ein Strich Licht auf dem Boden, nur Detail |
 | 3.46 | #126 Wand voller Türen, #123 Fensterblock | Fensterlicht auf einer Innenwand, darin Schatten |
 | 3.47 | #110 16.x fahrendes Auto bei Nacht, #113 S.07 Rückspiegel | stehendes Auto am Morgen, kein Spiegel |
+| 4.05 bis 4.08 | #126 Wand aus vierzig Waschtrommeln, #123 4.02 Glasfront mit Passanten, #117 1.14 beschlagenes Glas | vierzig beschlagene Scheiben mit Fingerzeichnungen, von außen, Morgensonne |
+| 4.16 | #113 S.16, Blatt für Blatt gegen das Fenster gehalten | geschliffenes Glas in deinen Händen, der Sprung blitzt nur beim Kippen |
+| 4.17 bis 4.19 | #123 6.12, Stift mit Kappe über der Linie | der Stift wird zum Autoschlüssel |
+| 4.24, 4.25 | #113 Daumenkino und Leuchttisch, #123 Ebenen, #126 Umbaupause | die Figur geht zu Fuß durch alle Stufen, vom Strich bis zum Korn |
+| 4.30 | #126 kippender Berggrat | Büroetage als Tablett in einer Hand |
+| 4.37, 5.46 | #116 zwei Mäntel an hundert Haken, #113 Theatergarderobe | ein einziger Mantel, erst Monster, dann mit der Scheibe in der Kapuze |
+| 5.07 bis 5.15 | #117 Kronleuchter, der sich in den Saal senkt | der Haken wird getragen und lehnt zwei Jahre an der Wand |
+| 5.18 bis 5.21, 5.38 | #123 2.01, 8.21 Klassenzimmer mit gehobener Hand | Blatt von oben mit kreisendem Stift; Kind mit Papageienschatten |
+| 5.23 | #113 1.01, 1.02 aufgestellte Buchstaben San Francisco | tief eingemeißelte Schrift in einem Torbogen |
+| 5.24, 5.25 | #117 2.29 goldener Baum im Auge, #110 Leitbild Scan mit einer Stelle | ringförmige Finsternis hinter der Aufnahme am Küchenfenster |
+| 5.29 | #113 2.101 Greifautomat | Kaugummiautomat als Turm |
+| 5.33, 5.34 | #123 Rennbahn von oben | Boxenstopp vom Boden aus, keine Bahn im Bild |
+| 5.35 | #113 3.55 Kürbisfeld | Sämann im Schnee, er sät Noten |
+| 6.01, 6.02 | #113 Hafen bei Nacht, zugefrorener See | leerer See aus Cyan-Licht, dein Bett am Ufer |
+| 6.09 | #116 gedeckter Tisch | ein einziger winziger Tisch am Fuß des Blatts |
+| 6.15 | #123 5.14 Ballons mit Zahlen | ein Umzugsballon, groß wie ein Haus |
+| 6.26 | #116 Spieluhr-Walze | Wundertrommel mit Papierstreifen |
+| 6.35, 6.50 | #123 9.25 Schattentheater im Garten | nur ihr Schatten im Flur, wie seit 3.33 |
 
 Von uns selbst schon gezeigt und erschienen: #77 Klapptafel der Erfindungen und Ring, #95 bis #102 Leben im Jahr 2050, #103, #105, #115 siehe Motivliste.
 
-**Abgenutzte Dinge:** leerer Stuhl nur im Hook · Uhr nur im Flur · Münzen nur in 1.19 und 3.22 bis 3.29 · Lupe, Preisschild, Laterne, Kalenderblatt, Sanduhr, Haus im Schnitt nirgends ·
+**Abgenutzte Dinge:** leerer Stuhl nur im Hook · Uhr nur im Flur · Münzen nur in 1.19, 3.22 bis 3.29, 4.02 und 4.19 · Lupe, Preisschild, Laterne, Kalenderblatt, Sanduhr, Haus im Schnitt nirgends ·
 Fenster einer Stadt nur in 2.22, und dort gehen sie gerade **nicht** an.
