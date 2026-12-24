@@ -305,3 +305,247 @@ Akzente gegen `timing.json`: alle geprüften Wörter auf 2 bis 3 Bilder genau, a
 - `calm.py`: 0 harte Schnitte, mafd-Median 0,97 (halbe Größe) und 0,92 (auf 720p skaliert), p90 4,1, statisch 0,4 %, Luma 79. Runde 1: 0,83 und 0,77. Im Bild wirkt es nicht hektischer.
 - Stillstand: keine zwei gleichen Folgebilder.
 - `textcheck.mjs`: Einziger echter Treffer ist JACOB COXON in H.10. Nachgemessen endet die Schrift bei y 883, also 2 px über der Grenze.
+
+## Teil 2, Runde 1
+
+Geprüft: 2:46 bis 4:37, Zeilen 2.01 bis 2.30, ohne Ton. Grundlage: `s23.mp4`, eigene Bögen alle 0,5 s, jeder Übergang Bild für Bild als Streifen, gut 100 Standbilder in 1080p (Teil 2 und 3 zusammen), Wortzeiten aus `audio/timing.json`, Zitate, Namen, Monate und Zahlen gegen `docs/shots.md` und `v5/faktencheck.md`. Dazu eine Kantenprüfung: Das Bild wird 0,5 ms vor und nach Anfang und Ende jedes Übergangs gerendert. Was dann noch abweicht, springt in einem einzigen Bild.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 7,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+Festgelegt, bevor ich die Hook-Runden gelesen habe.
+
+Noch nicht sendefähig, aber nah dran. Die Bildideen sind stark und alle ohne Ton zu verstehen: Klassenzimmer, Wäscheleinen, Briefkasten, die Scheibe, die sich gegen den Strom stellt. Was fehlt, ist Handwerk: ein Flackern über dem Grenzwert, ein leeres Bild genau auf einem Wort, drei Übergänge, die eher Blenden als Verwandlungen sind, und ein erfundener Satz direkt über einem belegten Zitat. Ist die Muss-Liste erledigt, sehe ich Teil 2 bei etwa 8,5.
+
+### Die fünf schwächsten Szenen
+
+**1. 2.24 Fünf Tage · 4:10.43 bis 4:11.80**
+Was stört:
+- Der Himmel wird in 1,4 s fünfmal hell und wieder ganz dunkel. Das ganze Bild pendelt in relativer Leuchtdichte zwischen 0,06 und 0,19, auf 33 % der Fläche sind es mehr als 3 Blitze je Sekunde. Für lichtempfindliche Menschen sind höchstens 3 erlaubt (WCAG 2.3.1, gezählt ab einem Hub von 0,10).
+- Vier der acht „Schnitte“, die `calm.py` in Teil 2 meldet, kommen allein von hier.
+
+Stattdessen: Zwischen den Tagen hell bleiben, nur Sonne und Schatten wandern, Nacht erst nach Tag 5 (4:11.85, kurz vor „the owner“). In `dayAt` (`s2.mjs:536`): `L = Math.max(Math.sin(Math.PI * u) ** .7, (u < .5 ? i > 0 : i < 4) ? .75 : 0)`. An einer Kopie außerhalb des Projekts gemessen: Das Bild bleibt zwischen 0,14 und 0,19, die Fläche über 3 Blitzen je Sekunde fällt von 33 auf 5 % (Rest: Sonne und wandernde Schatten). Die fünf Tage bleiben zählbar, denn Striche, Turm in Fünfteln und 5 DAYS erzählen den Satz schon.
+
+**2. 2.10 → 2.11 Tür wird Tafel · 3:16.48 bis 3:17.32**
+Was stört:
+- Bei 3:16.90, genau auf „They“, ist ein Bild komplett leer (nur Dunkelblau, auch im 1080p-Render). `s2.mjs:258–262`: Das Türblatt steht bei u = .5 auf der Kante (Breite 0), der Schleier deckt voll, die Tafel startet erst bei null.
+- Tür und Tafel stehen an verschiedenen Stellen. Man sieht zwei Bilder, keine Drehung.
+
+Stattdessen: Schleier höchstens .5, Rahmen und Flur bis e ≈ .6 stehen lassen, dem Blatt eine sichtbare Kante geben, die Tafel an derselben Stelle beginnen lassen. 1,2 s.
+
+**3. 2.18 → 2.19 Klasse wird Strom · 3:47.97 bis 3:48.57**
+Was stört:
+- Bei 3:47.97 ist links unten in einem Bild ein blaues Band mit harter Kante da, drei Bilder später steht das halbe Bild voller Scheiben (`s2.mjs:456`, `if (u > .2)`).
+- 3:48.10 bis 3:48.57 schwebt eine Reihe Scheiben ohne Boden über dem Horizont.
+- Die alte Klasse verblasst nur. MOTION.md will: Die Klasse läuft in den Strom.
+
+Stattdessen: Den Strom ab u = 0 von ganz außerhalb hereinrollen (`back0` etwa −60), den Boden mit derselben Kamera zeichnen statt über Deckkraft einblenden, die großen Scheiben selbst in den Strom rollen lassen. 1,2 bis 1,3 s, Landung vor „refused“ (3:48.89).
+
+**4. 2.11 → 2.12 Tafel wird Straße · 3:18.32 bis 3:19.12**
+Was stört:
+- 3:18.32: Unten rechts springt ein lila Dach in einem Bild vor die Maschine (`s2.mjs:318–322`).
+- 3:18.63 bis 3:18.70: Tafel und Straße werden in zwei Bildern überblendet. Dass die Kreide-Eins zum Pfosten wird, merkt niemand.
+
+Stattdessen: Das Dach erst bei `rise > 0` von unter der Bildkante kommen lassen. Die 1 groß in die Bildmitte holen, deutlich zum Pfosten strecken, danach erst die Welt dahinter wechseln. 1,2 s.
+
+**5. 2.04 und 2.05 Der Zettel · 2:57.3 bis 2:59.5**
+Was stört:
+- Unter ONE OF THE AGENTS steht direkt über “OH MY GOD!”, in derselben Tinte und gut lesbar, „no, wait / who is that“ (`s2.mjs:83`). Das steht weder in shots.md noch im Faktencheck. Ein erfundener Satz neben einem belegten Zitat entwertet das Zitat.
+- 2:59.13 bis 2:59.45: Das Ausrufezeichen wird zum Scheinwerferkegel. Die Idee ist gut, aber rundherum geht das Bild fast ganz auf Schwarz (`s2.mjs:91`, Schleier bis 1), so liest es sich als Abblende. Dieselbe Lösung kommt 14 s später noch einmal (2.09 → 2.10, 3:13.27 bis 3:13.70).
+
+Stattdessen: unlesbare Wellenlinien statt der Wörter. Schleier höchstens .6, und die neue Szene erscheint zuerst im Kegel, dann rundherum. Bei 2.09 → 2.10 eine andere Lösung.
+
+### Muss
+
+1. **4:10.43 bis 4:11.80 · 2.24:** Flackern, siehe Szene 1 (`s2.mjs:536`).
+2. **3:16.90 · 2.10 → 2.11:** leeres Bild, siehe Szene 2 (`s2.mjs:258–262`).
+3. **3:47.97 bis 3:48.57 · 2.18 → 2.19:** Band und Scheiben aus dem Nichts, siehe Szene 3 (`s2.mjs:456`).
+4. **3:18.32 und 3:18.63 · 2.11 → 2.12:** Dach springt, Blende statt Verwandlung, siehe Szene 4 (`s2.mjs:318–322`).
+5. **ab 2:57.3 · 2.04:** erfundenen Satz „no, wait / who is that“ entfernen (`s2.mjs:83`).
+6. **3:13.12 · 2.09 → 2.10:** Der Rechenstrich wird in einem Bild gerade und läuft plötzlich bis zum Bildrand (`s2.mjs:232–234`).
+7. **4:08.31 · 2.22 → 2.23:** OWNER ist in einem Bild weg, der Strichelrahmen springt von dunkel auf hell (`s2.mjs:581`, `:514`).
+8. **4:24.38 · 2.27 → 2.28:** Die Scheibe hüpft rund 20 px nach rechts. `eye228` (`s2.mjs:643`) startet bei x 1520, der Ball in `pic227` steht woanders (`:661`).
+9. **4:18.15 · 2.25 → 2.26:** Die Scheibe wird in einem Bild 6 bis 12 px größer (`s2.mjs:632`).
+10. **3:15.5 bis 3:16.9 · 2.10:** KEEP OUT! stößt an die obere Bildkante und wird angeschnitten. Tiefer hängen oder weniger heranfahren, 54 px Rand (`s2_parts.mjs:167`, `cam210` in `s2.mjs:206`).
+11. **Tempo:** 2.10 → 2.11, 2.11 → 2.12, 2.18 → 2.19 und 2.25 → 2.26 (4:17.57, das schnellste Bild beider Teile) auf 1,2 bis 1,3 s.
+
+Grundregel zu 3, 4 und 6 bis 9: Bei u = 0 muss der Übergang dasselbe zeichnen wie die alte Szene, bei u = 1 dasselbe wie die neue. Prüfen lässt sich das in etwa einer Minute, aus dem Ordner `code`: `node --expose-gc /tmp/f123/kritik-23/tools/kanten.mjs AUSGABE.txt`.
+
+### Kann
+
+- 3:07 bis 3:09.8 · 2.07: Auf dem Zettel steht eine freie Umschreibung in Agenten-Handschrift („the task has a hole in it / nobody can solve it / the others do it anyway“, `s2.mjs:171`). Sinngemäß richtig, aber nicht belegt. Gleich mit auf Wellenlinien umstellen.
+- 2.04 und 2.05: In shots.md stehen beide Zitate in Anführungszeichen, im Bild fehlen sie.
+- 2:58.4 bis 2:59.4 · 2.04: Der Strich des Ausrufezeichens hat oben und unten eine Kerbe. Er trägt den Übergang, also runde Enden zeichnen (`s2.mjs:88`).
+- 3:06.80 bis 3:06.93 (2.06 → 2.07) und 3:44.43 bis 3:44.60 (2.17 → 2.18): kurze Doppelbelichtung.
+- 3:34.7 bis 3:35.4 · 2.15: OF THE CLASS rutscht beim Kippen unter y 885 (`s2.mjs:345`).
+- 4:28.0 bis 4:29.2 · 2.28: Fallende Schlösser verdecken THAT und ANYTHING, das ganze Zitat steht nur rund 0,4 s frei. Schlösser seitlich fallen lassen.
+- 4:36.0 bis 4:37.2 · 2.30: Das Papierkorn wird grob mitvergrößert (Regel: höchstens 2 px).
+- 4:10.4 bis 4:11.8 · 2.24: Die Sonne läuft von rechts nach links. Andersherum liest es sich als Zeit, die vergeht.
+- ab 4:11 · 2.24: Bei 5 DAYS auf dem Boden berührt die 5 fast das D, der Wortabstand fehlt. DAYS etwas nach rechts (`s2.mjs:548`).
+- 4:00.72 bis 4:01.24 · 2.21 → 2.22: nur 0,52 s, da ist Luft.
+- Kaum sichtbare Kanten: 2:52.01, 2:59.02, 3:16.48, 3:57.26, 4:01.24, 4:17.23.
+
+### Bleibt so
+
+- **2.01 bis 2.03:** warmes Klassenzimmer, der Spickzettel, die Trennwände werden Glas.
+- **2.06:** Wäscheleinen über den Dächern, 70,000+ MESSAGES AND FILES.
+- **2.08 und 2.09:** die Rechnung im Gegenlicht. **2.10:** Zimmertür mit EVERYONE ELSE IS DOING IT!
+- **2.12 und 2.13:** Briefkasten, die Kamera folgt dem Zettel. **2.14 → 2.15 → 2.16 → 2.17:** Zifferblatt wird Klasse, Kippfahrt, die Fassade öffnet sich.
+- **2.19 und 2.20:** REFUSED, der Strom teilt sich. Der Wow-Moment sitzt.
+- **2.22 → 2.23:** Das leere Absenderfeld hüpft über die Türme. **2.25 bis 2.28** als Kette, nur ohne die zwei Sprünge. **2.29 → 2.30** mit der Laterne.
+
+### Satz für Satz
+
+Alle 30 Zeilen sind ohne Ton zu verstehen.
+
+| Note | Zeilen |
+|---|---|
+| 9 | 2.01, 2.03, 2.06, 2.08, 2.09, 2.13, 2.20, 2.26, 2.29, 2.30 |
+| 8,5 | 2.02, 2.10, 2.12, 2.14, 2.15, 2.16, 2.17, 2.18, 2.19, 2.21, 2.22, 2.23, 2.25, 2.27, 2.28 |
+| 8 | 2.04, 2.05, 2.07 |
+| 7 | 2.11 |
+| 5,5 | 2.24 |
+
+Zitate, Namen und Zahlen: wortgleich zu shots.md und Faktencheck, bis auf die Punkte zu 2.04, 2.05 und 2.07. Kein Rot, keine Logos, keine Gesichtszüge, keine toten Stellen über 2 s.
+
+### Messung
+
+- Kantenprüfung: 19 Übergänge, 38 Kanten, 11 völlig sauber. Sechs deutliche Einzelbild-Sprünge: 3:13.12, 3:18.32, 3:47.97, 4:08.31, 4:18.15, 4:24.38. Dazu das Leerbild 3:16.90.
+- `calm.py`: 8 „Schnitte“ (4,3 je Minute, Ziel höchstens 0,9) bei 3:16.93, 3:30.7, 4:08.33, 4:10.37, 4:10.6, 4:10.67, 4:10.9 und 4:17.57. Ohne Flackern und Leerbild wären es 3 (1,6 je Minute). mafd-Median 1,76, p90 8,06, statisch 0,3 %, Luma 90.
+- `smooth.py`: Höchstwert beider Teile 67 bei 4:17.57 (Sturz durchs Schaufenster).
+- Flackern in 2.24: gemessen in 1080p, 30 Bilder je Sekunde, Kacheln von 24 px, vorher und nachher mit demselben Maß (`/tmp/f123/kritik-23/tools/lumkachel.mjs`). 4:32.63 mit 2,5 Blitzen je Sekunde ist in Ordnung.
+- Übergangsdauern 0,52 bis 1,05 s, nur 2.27 → 2.28 (1,28 s) und 2.28 → 2.29 (1,24 s) erreichen die verlangten 1,2 bis 1,5 s.
+
+## Teil 3, Runde 1
+
+Geprüft: 4:37 bis 6:44, Zeilen 3.01 bis 3.30, ohne Ton, gleiche Grundlage wie bei Teil 2. Der Clip 3.18 ist Originalmaterial und nur im Hinein und Hinaus bewertet.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **7,5** |
+
+Festgelegt, bevor ich die Hook-Runden gelesen habe.
+
+Noch nicht sendefähig, aber nah dran. Der Teil hat das stärkste Bild beider Teile (der Affe mit der gerissenen Leine, 3.16) und das schönste Ende (Lampenraster, 3.30). Dagegen stehen eine Rechnung, die nicht aufgeht, ausgerechnet im Satz über den vermuteten Fehler, ein Zahlen-Etikett, das das Gegenteil sagt, zwei Fehler an Nandas Körper und zwölf Einzelbild-Sprünge. Ist die Muss-Liste erledigt, sehe ich Teil 3 bei etwa 8,5.
+
+### Die fünf schwächsten Szenen
+
+**1. 3.07 und 3.13 Die Rechnung · 4:59.9 bis 5:03.9, dazu 3.08 und etwa 5:26 bis 5:31**
+Was stört:
+- „6 × 3 + 7 × 2 − 8 ÷ 6 + 5 × 4 = 48“ stimmt nur, wenn man stur von links nach rechts rechnet. Nach Punkt vor Strich kommt 50,67 heraus. Das steht groß im Bild, während der Sprecher sagt “He suspected a mistake”, mit Kreis und Fragezeichen. Das rechnen Zuschauer nach.
+
+Stattdessen eine Kette mit ebenfalls sieben Schritten, die in beiden Lesarten 48 ergibt. Sie ist nachgerechnet, hat gleich viele Zeichen und passt in 3.07, 3.08 und 3.13 ohne weitere Änderung ins Bild (an einer Kopie gerendert). Die Rechnung steht nicht in shots.md, darf also wechseln:
+- `s3.mjs:186` SUM7: `6 × 3 × 2 ÷ 4 × 5 + 7 − 8 + 4 = 48`
+- `s3.mjs:206` OPS: `×3 ×2 ÷4 ×5 +7 −8 +4`, SUM8: `6 18 36 9 45 52 44 48`
+- `s3.mjs:223` SUMS8: `45 + 7 = 52`, `52 − 8 = 44`, `44 + 4 = 48`. Passt zu 3.08: Die linke Maschine steht nach vier Schritten bei 45, drei folgen auf dem Papier.
+- `s3.mjs:339` CH13: `6×3×2÷4×5+7−8+4=48`
+
+**2. 3.10 → 3.11 und 3.11 Die Brille · 5:17.93 bis 5:21.9**
+Was stört:
+- 5:17.93 bis 5:18.03: Der rechte Arm liegt vom Körper getrennt vor dem Tisch. `s3.mjs:308` schiebt ihn ab u > .44 einzeln herein.
+- 5:17.97 bis 5:18.03: Im Gesicht stehen drei schwarze Punkte, sie lesen sich wie Augen. Es sind die drei untersten Locken aus dem Profil, die beim Drehen nur schrumpfen (`nandaT`, `s3_parts.mjs:17`, `km` geht als Größe in `curlsS`).
+- Danach wächst die Faust seitlich aus dem Ärmel, der Ärmel läuft unter der Hand weiter wie ein Stumpf.
+- Auf dem Tisch ist die Brille gegen seine Hand drei- bis viermal zu groß (`LIE`, `s3.mjs:282`: Maßstab 7,9, im Gesicht 1,25).
+
+Stattdessen: Den Arm von Anfang an mit dem Körper führen, Unterarm sichtbar auf dem Tisch, die Hand hält beim Ablegen den Bügel. Die drei Locken ausblenden, bevor das Gesicht zu sehen ist (etwa w .60 bis .72). Brille rund halb so groß.
+
+**3. 3.22 Das Gehalt · 6:07.3 bis 6:08.9**
+Was stört:
+- „MORE THAN −90%“ sagt mathematisch das Gegenteil (mehr als −90 wäre zum Beispiel −50), und ohne Ton fehlt, was da sinkt.
+
+Stattdessen: PAY CUT auf „pay“ (6:06.59), darunter MORE THAN 90% auf „more than ninety“ (6:07.26 bis 6:07.72), `s3.mjs:550`. Der Münzstapel stimmt: Übrig bleiben 8,3 %.
+
+**4. 3.23 Das Zitat · 6:12.5 bis 6:15.0**
+Was stört:
+- NEEL NANDA ist erst ab 6:14.70 lesbar und bei 6:15.00 in einem Bild weg, also 0,3 s. Der Name steht bei y 881 bis 906 (Grenze 885) und beginnt bei x 52 (`s3.mjs:585`, `:621`).
+- Das Schlusszeichen steht weit abgesetzt: „FAST.   ”“.
+
+Stattdessen: den Namen klein über das Zitat wie in 3.29, vom ersten Wort an, bis das Hallentor ihn verdeckt. Schlusszeichen direkt an den Punkt.
+
+**5. 3.14 Die Schere · 5:32.7 bis 5:35.5**
+Was stört:
+- Er hält die Schere am Gelenk, die Griffe laufen durch seinen Körper. Die gelben Ringe schauen wie ein Halsreif oben und unter dem Mantel heraus (`s3_parts.mjs:79`, `s3.mjs:386`).
+
+Stattdessen: Drehpunkt eine Armlänge vor ihm, in jeder Hand ein Ring, die Klingen zeigen zur Papierbahn.
+
+### Muss
+
+1. **4:59.9 bis 5:03.9, 5:26 bis 5:31 · 3.07, 3.08, 3.13:** Rechnung ersetzen, siehe Szene 1 (`s3.mjs:186`, `:206`, `:223`, `:339`).
+2. **5:17.93 bis 5:21.9 · 3.10 → 3.11, 3.11:** Arm, Punkte im Gesicht, Brillengröße, siehe Szene 2 (`s3.mjs:282`, `:300`, `:308`, `s3_parts.mjs:17`).
+3. **6:07.3 · 3.22:** „MORE THAN −90%“ ersetzen, siehe Szene 3 (`s3.mjs:550`).
+4. **6:14.70 bis 6:15.00 · 3.23:** Name früher, höher und länger, Schlusszeichen heran, siehe Szene 4 (`s3.mjs:585`, `:621`).
+5. **5:32.7 bis 5:35.5 · 3.14:** Schere in die Hände, siehe Szene 5.
+6. **5:45.4 bis 5:46.3 · 3.17:** Das Schild GOOGLE erscheint 0,5 s vor dem Wort (5:45.90) und fährt genau auf dem Wort oben angeschnitten aus dem Bild. Schild auf 5:45.90, Fahrt erst ab „and only“ (5:46.63), mindestens 1,2 s (`s3.mjs:427`, `:441`).
+7. **4:43.45 und 4:43.80 bis 4:43.97 · 3.02 → 3.03:** Die Bleistiftspitze springt in einem Bild hinter das Blatt, der Blattschatten ist weg. Danach liegen 5 bis 6 Bilder lang Zahlen, Handschrift, Schiene und Boden übereinander, lose Ziffern hängen unter den Streifen. Figur mit Stift nach den Streifen zeichnen, erst die Zahlen ausblenden, dann die Handschrift zeigen (`s3.mjs:82–83`).
+8. **Einzelbild-Sprünge** an den Kanten der Übergänge, Regel wie in Teil 2:
+   - 4:52.27 · 3.04 → 3.05: Wolken und das Leuchten um den Punkt sind weg (`s3.mjs:136`).
+   - 4:55.77 · 3.05 → 3.06: Lampenfuß weg, die Papierbahn wird nach der Lampe gezeichnet (`s3.mjs:169`).
+   - 4:59.47 · 3.06 → 3.07: heller, dicker Ring aus dem Nichts, deckt 3 YEARS an. Er muss bei u = 0 auf dem Papierring liegen (`s3.mjs:212`).
+   - 5:00.39 und 5:03.40 · 3.07: Lupenschatten springt an und wieder aus (`s3.mjs:212`, `:244`).
+   - 5:18.36 · 3.10 → 3.11: Brillengläser von blau auf grau, Kragen ändert sich (`s3.mjs:308`).
+   - 5:22.78 · 3.11 → 3.12: Das ganze Rad ist in einem Bild 2,5 % größer. `pic312` rechnet mit z = 1,03, der Übergang ohne (`s3.mjs:321`, `:331`).
+   - 6:05.81 · 3.21 → 3.22: Ärmel und Faust ändern die Breite (`s3.mjs:563`).
+   - 6:12.81 · 3.22 → 3.23: Der halbe Schein der Scheibe ist weg (`s3.mjs:588`).
+   - 6:34.60 · 3.28 → 3.29: Das linke Kabinenfenster springt vor zwei Köpfe (`s3.mjs:741–743`).
+
+### Kann
+
+- 5:23.33, 5:23.91, 5:24.45 · 3.12: Der Rückstoß dreht das ganze Rad in einem Bild um 3°. 2 bis 3 Bilder Anlauf geben (`s3.mjs:317`, `:219`).
+- **Aufteilung „Titel links oben, Held rechts“** in 3.04, 3.05, 3.10, 3.12, 3.14, 3.17, 3.19 (zweimal), 3.20, 3.23 und 3.29. In 3.17 bis 3.20 viermal hintereinander, nur der Clip liegt dazwischen. Bei zwei davon die Schrift nach rechts, nach unten oder ins Motiv setzen. Das ist der Hauptgrund für 7,5 bei Abwechslung.
+- 4:56.10 bis 4:56.17 · 3.05 → 3.06: Geisterarme und ein Regalraum mit harter Waagrechten (`s3.mjs:177`).
+- 5:09.0 · 3.08: Der Bleistift der linken Maschine liegt am rechten Rad unter 7 STEPS. Das vertauscht die Aussage kurz.
+- 5:38.9 · 3.15: grobes Korn links am Papier.
+- 6:02.63 · 3.20: ein Bild lang ein kleiner dunkler Punkt auf seiner Wange, gleiche Ursache wie bei 5:18.0.
+- 6:12.07 bis 6:12.27 · 3.22 → 3.23: zweite Scheibe im Suchkreis.
+- 6:19.5 · 3.24: THE taucht hinter dem Namen auf (`s3.mjs:618`).
+- 6:22.40 bis 6:22.57 · 3.24 → 3.25: zwei Flugzeugansichten übereinander.
+- 3.25: GOOD END stößt links an den Schildrand (`s3.mjs:647`, `s3_parts.mjs:136`).
+- 6:39.0 bis 6:39.8 · 3.29 → 3.30: Die Münze trägt noch GOOD END, bei 6:39.23 bis 6:39.33 steht eine harte Bodenkante.
+- Schrift unter 26 px: PASSENGER 24 (`s3_parts.mjs:151`), am Clip Rolle 25, ORIGINAL FOOTAGE 22, Quelle 21 (`clips123.mjs:39–41`).
+- Fahrten von 0,7 bis 1,05 s dort, wo Luft ist, auf 1,2 s.
+- Kleine Kanten: 4:47.60, 4:56.77, 5:04.26, 5:10.06, 5:17.44, 5:21.84, 5:25.45 (alles außer dem Rad hüpft um 1 %, `s3.mjs:357`), 5:43.47 (Dunst vor den Stiefeln weg, `s3.mjs:452`), 6:04.29, 6:16.02, 6:28.75, 6:39.02, 6:40.00.
+
+### Bleibt so
+
+- **3.16:** der Affe mit der gerissenen Leine, das stärkste Bild beider Teile. **3.16 → 3.17:** Beine werden Türme, die Fenster gehen aus bis auf seins.
+- **3.01 → 3.02** Rückzug, **3.03 → 3.04** Streifen werden Treppe, **3.04 → 3.05** Fragezeichen wird Leselampe, **3.06** die Jahresringe.
+- **3.08 → 3.09** ins helle Labor. **3.10 → 3.11:** die Idee, dass zwei Anzeigen zu seinen Brillengläsern werden. **3.12** Winterbild. **3.13:** Das Knäuel schlüpft hinein, der Saal ist leer.
+- **Clip 3.18:** hinein (5:49.0 bis 5:49.4) und hinaus (5:56.33 bis 5:56.87) sauber, die Bauchbinde stimmt.
+- **3.19 → 3.20 → 3.21 → 3.22:** drei Monate als Lichtbänder, der Lichtkeil, der Bleistift wird Münzsäule.
+- **3.24:** Das Flugzeug schummelt, der Wow-Moment sitzt. **3.25 → 3.26 → 3.27 → 3.28:** Bordkarte bis Pilotenhand, dann die Kabine. **3.28 → 3.29** durchs Fenster zur Münze.
+- **3.30:** Lampenraster mit „du“ am leeren Platz.
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 3.16 |
+| 9 | 3.02, 3.03, 3.05, 3.06, 3.09, 3.19, 3.24, 3.26, 3.27, 3.28, 3.30 |
+| 8,5 | 3.01, 3.04, 3.10, 3.12, 3.15, 3.20, 3.21, 3.25, 3.29 |
+| 8 | 3.08, 3.13, 3.17 |
+| 7,5 | 3.22, 3.23 |
+| 7 | 3.11, 3.14 |
+| 6,5 | 3.07 |
+| ohne | 3.18 (Originalmaterial) |
+
+Ohne Ton verständlich bis auf 3.22 (was sinkt um 90 %?). Zitate, Namen, Monate und Zahlen: wortgleich zu shots.md und Faktencheck (3 YEARS, 7 und 4 STEPS, DECEMBER und 10, 3 TO 12 MONTHS, SEPTEMBER, THREE MONTHS LATER), bis auf die Rechnung und „MORE THAN −90%“. Kein Rot, keine Logos, keine toten Stellen über 2 s.
+
+### Messung
+
+- Kantenprüfung: 25 Übergänge, 50 Kanten, 11 völlig sauber. Zwölf deutliche Einzelbild-Sprünge: 4:43.45, 4:52.27, 4:55.77, 4:59.47, 5:00.39, 5:03.40, 5:18.36, 5:22.78, 6:05.81, 6:12.81, 6:15.00, 6:34.60.
+- Sprungsuche innerhalb der Szenen (Teil 2 und 3): 331 Verdachtsbilder, die 115 stärksten eingegrenzt. Auffällig ist nur der Rückstoß in 3.12. Der Rest sind Schreiben, Zähler und gewollte Akzente. Die übrigen 216 schwächeren Bilder habe ich nur in Bögen und Streifen gesehen.
+- `calm.py`: 5 „Schnitte“ (2,4 je Minute) bei 4:56.2, 5:39.93, 6:29.37, 6:29.53 und 6:35.03, keiner ist ein echter Schnitt. mafd-Median 0,79, p90 4,46, statisch 2,7 %, Luma 88.
+- Flackern: 6:28.53 bis 6:29.43 genau 3,0 Blitze je Sekunde, also an der Grenze. Nicht schneller machen.

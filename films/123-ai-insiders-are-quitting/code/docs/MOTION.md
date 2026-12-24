@@ -168,11 +168,40 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 5.14 | 5.15 | Zahl → Ballon |
 | 6.01 | 6.02 | Papierband → endloser Vertrag |
 | 6.02 | 6.03 | Vertragszeile → Fußnote |
+| 6.03 | 6.04 | zwei Schwärzungsbalken → Deckelhälften des schwarzen Kastens |
+| 6.04 | 6.05 | letzte Kastenwände fallen nach außen, das Blatt schlägt auf, Kamera kippt auf Sitzhöhe |
+| 6.05 | 6.06 | das Blatt stellt sich als Papierbühne auf |
+| 6.06 | 6.07 | Schwenk zur rechten Blatthälfte, das Licht wird kalt |
+| 6.07 | 6.08 | Blatt fällt flach, Kamera um den Tisch, Abend |
+| 6.08 | 6.09 | Lampenkegel → goldener Nachmittag, die Geldtürme bleiben stehen |
+| 6.09 | 6.10 | Geldtürme → Hochhäuser, ein Fensterrahmen schließt sich davor |
+| 6.10 | 6.11 | Rückzug durchs Fenster in die dunkle Fassade |
+| 6.11 | 6.12 | dunkle Fassade → Lack des Füllers, das erleuchtete Fenster bleibt als Lichtreflex |
 | 6.12 | 6.13 | leere Unterschriftszeile → Zeitungszeilen |
+| 6.13 | 6.14 | Zeitungsspalten → Papier-Megafone |
+| 6.14 | 6.15 | abgerissenes Band fällt auf uns zu und liegt dann auf dem Küchentisch |
+| 6.15 | 6.16 | Tassendampf → Nebel |
+| 6.16 | 6.17 | Brückenlinie → Schwanenhals des Mikrofons |
 | 6.17 | 6.18 | Mikrofon → Senatspult |
+| 6.18 | 6.19 | Senatswand fliegt als Kulisse hoch, Bankbogen → Ring der ersten Maschine |
+| 6.20 | 6.21 | Bildschirm der Prüferin öffnet sich zum Clip C10 |
+| 6.21 | 6.22 | Clip schrumpft zu einem Prüfraum, von oben gesehen |
+| 6.22 | 6.23 | Riesenscheibe hebt ab → Ballon mit zehn Streifen |
+| 6.23 | 6.24 | zehn Ballonbahnen → zehn Felder |
 | 6.24 | 6.26 | Felder → Tacho |
 | 6.26 | 6.27 | Tacho → Drehtür |
+| 6.27 | 7.01 | Türflügel wischt vorbei, dahinter die goldene Tür |
+| 7.01 | 7.02 | goldene Tür schrumpft in die Tür des linken Hauses |
+| 7.02 | 7.03 | durch die rechte Tür in den Hausschnitt |
+| 7.03 | 7.04 | Firmenblock zerfällt in drei Kartons |
 | 7.04 | 7.05 | Preisschild → Goldwaage |
+| 7.05 | 7.06 | Studiomonitor öffnet sich zum Clip C8 |
+| 7.06 | 7.07 | Clip schrumpft in den Monitor des Stellwerks |
+| 7.07 | 7.08 | selbe Szene: das Pult sinkt weg, ein zweites Signal steigt auf; danach waagerechter Signalarm → Wandlinie des Gerichtssaals |
+| 7.08 | 7.09 | Gerichtszeichnung → Seite des Bremsbuchs |
+| 7.09 | 7.10 | leere Buchseite → Schnee vor der Tür |
+| 7.10 | 7.11 | vier Fußspuren → vier Bremsseile |
+| 7.11 | 7.12 | ein Tuch fällt über den Punkt. Endlage für 8.01: Tuch flieder #c9b8d8, Mitte x 960, Oberkante y ≈ 125, Saum y ≈ 915, Breite oben ≈ 450, unten ≈ 550, Lichtellipse darunter; Pendel schwingt mit 1,0 s Periode, Ausschlag 88 px bei y ≈ 645; Grund dunkles Petrol |
 | 7.11 | 8.01 | Punkt unter dem Tuch → Uhr aus Licht |
 | 8.02 | 8.05 | Goldkrug → Sand der Sanduhr |
 | 8.11 | 8.12 | ausgelegtes Flugzeug → Kabinenfenster |
