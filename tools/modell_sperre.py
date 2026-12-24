@@ -14,7 +14,8 @@ sagt, welche Seiten noch fehlen. Geprüft wird:
   3. Jede Kritik und jede Prüfung im Zeitraum lief sauber. Sonst muss derselbe Auftrag (gleiche description) sauber neu laufen.
   4. Das Protokoll ist lückenlos: von jetzt zurück bis zum letzten Nachweis, beim ersten Mal bis zur Umstellung auf das geforderte Modell oder bis zum Anfang der Sitzung.
 Ende: 0 = frei · 2 = gesperrt, falsche Teile gefunden · 3 = gesperrt, Protokollseiten fehlen noch. Bestandenes steht in films/NN-titel/modell-nachweis.json. Mit dieser
-Datei gilt unveränderter Code sofort als frei, auch auf GitHub-Rechnern und für andere Filme, die die gemeinsame engine/ benutzen. Sie gehört mit ins Repo.
+Datei gilt unveränderter Code sofort als frei, auch auf GitHub-Rechnern. Sie gehört mit ins Repo. Der gemeinsame Zeichen-Bausatz hat seinen eigenen Nachweis in
+bausatz/modell-nachweis.json, der für alle Filme gilt. Nach Änderungen am Bausatz: --film bausatz --schritt render --einstieg index.mjs
 
 Was das Protokoll nicht von selbst hergibt: Die Denkstufe eines Agenten steht nur als Parameter im Aufruf. Fehlt er, erbt der Agent die Stufe der Hauptsitzung (gemessen
 am 24.12.2026), dann zählt deren Nachweis. Bei der Hauptsitzung stehen nur Änderungen im Protokoll. Den Startwert belegt ein Aufruf von get_session, darum gehört er an den
@@ -35,6 +36,8 @@ NACHWEIS = 'modell-nachweis.json'
 CODE = {'.mjs', '.js', '.cjs', '.ts', '.jsx', '.tsx', '.html', '.css', '.glsl', '.frag', '.vert', '.wgsl', '.cc', '.cpp', '.c', '.h', '.hpp', '.rs', '.py'}
 NICHT_BILD = {'node_modules', 'vendor', '.git', 'audio', 'tools', 'data', 'docs', 'test', 'tests'}      # fremde Bibliotheken, Ton, Messwerkzeuge, reine Daten
 SEITEN = '/tmp/claude-tool-results/*/*list_events*.txt'                                                   # hier legt das System große Werkzeug-Ergebnisse ab
+GEMEINSAM = ('bausatz', 'engine')                                                                         # Code, den mehrere Filme laden (engine/ nur noch bei #113)
+VOLLE_SEITE = 100                                                                                         # mehr Ereignisse gibt list_events nicht her
 LAENGE = 32                                                                                               # Zeichen je Spur, kürzere kommen zufällig doppelt vor
 OHNE_NACHWEIS, ALTER_BAUSATZ, MAX_ALTER = .15, .30, 15 * 60                                               # gemessen an #113: sauberer Code höchstens 9 % und 13 %
 PRUEFER = {'render': r'krit|critic|critiq|prüf|pruef|check|review|abnahme|\bqa\b'}
@@ -106,25 +109,32 @@ def zeichenketten(x):
 
 
 def lade_seiten(muster):
-    """Alle geholten Protokollseiten als Listen von Ereignissen. Kleine Seiten legt das System nicht ab, sie stehen dann als Ergebnis in einer späteren Seite."""
-    offen = [(None, p.read_text(encoding='utf-8', errors='replace')) for m in muster for p in sorted(Path('/').glob(str(Path(m).resolve()).lstrip('/')))]
-    seiten, rufe = [], {}
-    while offen:
-        ruf, text = offen.pop(0); i = text.find('{"ccr"')
-        if i < 0: continue
+    """Alle lückenlosen Protokollseiten als Listen von Ereignissen. Kleine Seiten legt das System nicht ab, sie stehen dann als Ergebnis in einer späteren Seite.
+    Mit kinds geholte Seiten haben Löcher und zählen nicht, außer sie sind voll, denn dann wurde nichts gefiltert. Ob kinds gesetzt war, steht im Aufruf, und dessen Ergebnis nennt
+    die abgelegte Datei. Fehlt der Aufruf noch, wie bei der neuesten Seite, zählt sie auch mit Systemereignissen. Arbeitet ein Agent lange allein, gibt es davon keine."""
+    offen = [(p.name, p.read_text(encoding='utf-8', errors='replace')) for m in muster for p in sorted(Path('/').glob(str(Path(m).resolve()).lstrip('/')))]
+    dateien, geholt, rufe, klein = {name: {name} for name, _ in offen}, {}, {}, {}      # dateien: Name -> Werkzeug-Ergebnisse, die ihn nennen
+    while offen := offen or [(id, klein.pop(id)) for id in rufe.keys() & klein.keys()]:
+        quelle, text = offen.pop(0); i = text.find('{"ccr"')
+        if i < 0 or quelle in geholt: continue
         try: d = json.JSONDecoder().raw_decode(text[i:])[0]['ccr']
         except (ValueError, KeyError): continue
         roh = d.get('data') or []
         if not roh: continue
         namen = [str(c['session_id']) for e in roh for k in e if k != 'created_at' for c in [e[k].get('internal_anthropic_catchall', e[k])] if c.get('session_id')]
         namen = [n for n in namen if not n.startswith('cse_')]; ev = [Ereignis(e, max(set(namen), key=namen.count) if namen else None) for e in roh]
-        ganz = not rufe[ruf].get('kinds') if ruf in rufe else any(e.art == 'system' for e in ev)
-        if not ganz or ev[0].id != d.get('first_id') or ev[-1].id != d.get('last_id'): continue      # mit kinds geholt, hat Löcher
-        seiten.append(ev)
+        geholt[quelle] = ev, ev[0].id == d.get('first_id') and ev[-1].id == d.get('last_id')
         for e in ev:
             rufe.update({id: ein for id, name, ein in e.rufe if name.endswith('__list_events')})
-            offen += [(id, t) for id, _, t in e.ergebnisse if id in rufe and '{"ccr"' in t[:4000]]
-    return seiten
+            for id, _, t in e.ergebnisse:
+                if '{"ccr"' in t[:4000]: klein[id] = t
+                for name in dateien.keys() & re.findall(r'[\w.-]+\.txt', t[:1000]): dateien[name].add(id)
+
+    def ganz(quelle, ev, rand):
+        ruf = next((rufe[id] for id in dateien.get(quelle, {quelle}) if id in rufe), None)
+        if ruf is None: return quelle in dateien and rand and (len(ev) == VOLLE_SEITE or any(e.art == 'system' for e in ev))
+        return not ruf.get('kinds') or len(ev) == ruf.get('limit', 20)
+    return [ev for quelle, (ev, rand) in geholt.items() if ganz(quelle, ev, rand)]
 
 
 def ketten_aus(seiten):
@@ -294,8 +304,8 @@ def main():
         schreibe_nachweis(film, nw, a.nur_lesen); print(f'AUSNAHME auf Jakobs Nachricht {a.ausnahme}: Dieser Stand ist ohne Modell-Nachweis frei, nur für diesen Film. Alles Neue braucht wieder einen Nachweis.'); return 0
     if stand.items() <= nw.get('dateien', {}).items() and not nw.get('offen'):
         print(f'FREI: {len(stand)} Datei(en) unverändert seit dem Nachweis' + (f' vom {wien(nw["zeit"])}.' if nw.get('zeit') else f' (Ausnahme {nw["ausnahmen"][-1]["nachricht"]}).')); return 0
-    andere = [n for p in (ROOT / 'films').glob('*/' + NACHWEIS) if p.parent != film for n in [lade_nachweis(p.parent)] if n]
-    frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_engine = set().union(*(entpacke(n.get('spuren')) for n in andere))
+    andere = [n for p in [ROOT / 'bausatz' / NACHWEIS, *(ROOT / 'films').glob('*/' + NACHWEIS)] if p.exists() and p.parent != film for n in [lade_nachweis(p.parent)] if n]
+    frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_gemeinsam = set().union(*(entpacke(n.get('spuren')) for n in andere))
     teile = {p: list(dict.fromkeys(spuren(t, art))) for p, t in texte.items() if frei.get(rel(p)) != stand[rel(p)]}
     if not any(texte.values()): sys.exit('Nichts zu prüfen gefunden: ' + ', '.join(stand))
     if not a.sitzung: print('\nGESPERRT: Hier läuft keine Claude-Sitzung, also gibt es kein Protokoll. Die Sperre zuerst im Film-Thread laufen lassen und modell-nachweis.json einchecken:\n  ' + befehl); return 3
@@ -313,7 +323,7 @@ def main():
         urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10)
         for n in liste:
             schrieb, las = belege.get(n, (None, None)); grund = ''
-            if kurz(n) in ok or (ROOT / 'engine') in p.parents and kurz(n) in frei_engine: urteil = 'ok'
+            if kurz(n) in ok or kurz(n) in frei_gemeinsam and any(ROOT / g in p.parents for g in GEMEINSAM): urteil = 'ok'
             elif schrieb and not (las and las.zeit < schrieb.zeit):
                 urteil, grund = ich.urteil(schrieb); grund = grund and f'{ich.wer(schrieb)} ({grund})'; beitrag.add(schrieb.teil)
                 if urteil == 'ok': ok.add(kurz(n))

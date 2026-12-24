@@ -1,0 +1,629 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 384
+PlayResY: 288
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter,19,&H00E2EFF3,&H00E2EFF3,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,1.4,0,2,20,20,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.72,0:00:02.62,Sub,,0,0,0,,{\fad(120,160)}Artificial intelligence robots
+Dialogue: 0,0:00:02.66,0:00:05.08,Sub,,0,0,0,,{\fad(120,160)}just had their ChatGPT moment.
+Dialogue: 0,0:00:05.40,0:00:06.47,Sub,,0,0,0,,{\fad(120,160)}Picture a robot at your
+Dialogue: 0,0:00:06.51,0:00:07.91,Sub,,0,0,0,,{\fad(120,160)}kitchen counter tonight.
+Dialogue: 0,0:00:08.02,0:00:09.12,Sub,,0,0,0,,{\fad(120,160)}It yanks open the drawer
+Dialogue: 0,0:00:09.16,0:00:10.46,Sub,,0,0,0,,{\fad(120,160)}that always sticks,
+Dialogue: 0,0:00:10.50,0:00:11.42,Sub,,0,0,0,,{\fad(120,160)}finds the pans,
+Dialogue: 0,0:00:11.46,0:00:12.61,Sub,,0,0,0,,{\fad(120,160)}and cooks your dinner.
+Dialogue: 0,0:00:12.73,0:00:13.83,Sub,,0,0,0,,{\fad(120,160)}It never has to ask
+Dialogue: 0,0:00:13.87,0:00:14.96,Sub,,0,0,0,,{\fad(120,160)}where anything is.
+Dialogue: 0,0:00:15.06,0:00:16.34,Sub,,0,0,0,,{\fad(120,160)}It could give you back every
+Dialogue: 0,0:00:16.38,0:00:18.04,Sub,,0,0,0,,{\fad(120,160)}evening you lose to chores.
+Dialogue: 0,0:00:18.14,0:00:19.40,Sub,,0,0,0,,{\fad(120,160)}Or it could take the work
+Dialogue: 0,0:00:19.44,0:00:20.86,Sub,,0,0,0,,{\fad(120,160)}that pays for that kitchen.
+Dialogue: 0,0:00:21.04,0:00:22.29,Sub,,0,0,0,,{\fad(120,160)}On a construction site,
+Dialogue: 0,0:00:22.33,0:00:23.62,Sub,,0,0,0,,{\fad(120,160)}behind a coffee counter,
+Dialogue: 0,0:00:23.66,0:00:24.75,Sub,,0,0,0,,{\fad(120,160)}in an auto shop.
+Dialogue: 0,0:00:25.35,0:00:26.39,Sub,,0,0,0,,{\fad(120,160)}When a machine can do
+Dialogue: 0,0:00:26.43,0:00:27.79,Sub,,0,0,0,,{\fad(120,160)}what your hands do,
+Dialogue: 0,0:00:28.03,0:00:29.39,Sub,,0,0,0,,{\fad(120,160)}will you see it coming,
+Dialogue: 0,0:00:29.48,0:00:32.16,Sub,,0,0,0,,{\fad(120,160)}or will it go the way ChatGPT did?
+Dialogue: 0,0:00:32.48,0:00:34.00,Sub,,0,0,0,,{\fad(120,160)}Nothing, nothing,
+Dialogue: 0,0:00:34.04,0:00:35.40,Sub,,0,0,0,,{\fad(120,160)}and then it's everywhere.
+Dialogue: 0,0:00:35.88,0:00:37.75,Sub,,0,0,0,,{\fad(120,160)}Apple co-founder Steve Wozniak
+Dialogue: 0,0:00:37.79,0:00:38.86,Sub,,0,0,0,,{\fad(120,160)}was sure that day
+Dialogue: 0,0:00:38.90,0:00:40.12,Sub,,0,0,0,,{\fad(120,160)}would never come.
+Dialogue: 0,0:00:40.33,0:00:41.50,Sub,,0,0,0,,{\fad(120,160)}No robot would walk
+Dialogue: 0,0:00:41.54,0:00:42.34,Sub,,0,0,0,,{\fad(120,160)}into a stranger's
+Dialogue: 0,0:00:42.38,0:00:44.14,Sub,,0,0,0,,{\fad(120,160)}house and make a cup of coffee.
+Dialogue: 0,0:00:44.36,0:00:45.36,Sub,,0,0,0,,{\fad(120,160)}"Never."
+Dialogue: 0,0:00:45.66,0:00:47.29,Sub,,0,0,0,,{\fad(120,160)}A robot was just brought into
+Dialogue: 0,0:00:47.33,0:00:48.30,Sub,,0,0,0,,{\fad(120,160)}a stranger's home
+Dialogue: 0,0:00:48.34,0:00:49.58,Sub,,0,0,0,,{\fad(120,160)}and given a recipe.
+Dialogue: 0,0:00:49.86,0:00:50.82,Sub,,0,0,0,,{\fad(120,160)}It had never cooked
+Dialogue: 0,0:00:50.86,0:00:52.24,Sub,,0,0,0,,{\fad(120,160)}that mix of ingredients.
+Dialogue: 0,0:00:52.33,0:00:53.59,Sub,,0,0,0,,{\fad(120,160)}Nobody steered it.
+Dialogue: 0,0:00:53.63,0:00:55.35,Sub,,0,0,0,,{\fad(120,160)}The camera never cut away.
+Dialogue: 0,0:00:55.95,0:00:57.61,Sub,,0,0,0,,{\fad(120,160)}It made the meal.
+Dialogue: 0,0:00:58.26,0:00:59.70,Sub,,0,0,0,,{\fad(120,160)}The robot wasn't explicitly
+Dialogue: 0,0:00:59.74,0:01:01.01,Sub,,0,0,0,,{\fad(120,160)}trained for this prompt,
+Dialogue: 0,0:01:01.05,0:01:02.62,Sub,,0,0,0,,{\fad(120,160)}and it has never seen this kitchen
+Dialogue: 0,0:01:02.66,0:01:04.85,Sub,,0,0,0,,{\fad(120,160)}or these specific items before.
+Dialogue: 0,0:01:05.65,0:01:06.69,Sub,,0,0,0,,{\fad(120,160)}And listen to why
+Dialogue: 0,0:01:06.73,0:01:08.54,Sub,,0,0,0,,{\fad(120,160)}Wozniak was so sure.
+Dialogue: 0,0:01:08.87,0:01:10.33,Sub,,0,0,0,,{\fad(120,160)}To manage it, he said,
+Dialogue: 0,0:01:10.46,0:01:11.11,Sub,,0,0,0,,{\fad(120,160)}a machine would
+Dialogue: 0,0:01:11.15,0:01:12.51,Sub,,0,0,0,,{\fad(120,160)}have to watch how other
+Dialogue: 0,0:01:12.55,0:01:13.97,Sub,,0,0,0,,{\fad(120,160)}people make coffee.
+Dialogue: 0,0:01:14.13,0:01:15.80,Sub,,0,0,0,,{\fad(120,160)}And no machine, he figured,
+Dialogue: 0,0:01:15.84,0:01:17.52,Sub,,0,0,0,,{\fad(120,160)}could ever learn like that.
+Dialogue: 0,0:01:17.93,0:01:19.42,Sub,,0,0,0,,{\fad(120,160)}Watching people is roughly
+Dialogue: 0,0:01:19.46,0:01:21.25,Sub,,0,0,0,,{\fad(120,160)}how robots learn today.
+Dialogue: 0,0:01:21.59,0:01:22.65,Sub,,0,0,0,,{\fad(120,160)}That points to something
+Dialogue: 0,0:01:22.69,0:01:24.45,Sub,,0,0,0,,{\fad(120,160)}most people get backwards.
+Dialogue: 0,0:01:24.69,0:01:25.84,Sub,,0,0,0,,{\fad(120,160)}The body was never
+Dialogue: 0,0:01:25.88,0:01:26.95,Sub,,0,0,0,,{\fad(120,160)}the main problem.
+Dialogue: 0,0:01:27.23,0:01:29.67,Sub,,0,0,0,,{\fad(120,160)}The mind that runs the hands was.
+Dialogue: 0,0:01:30.03,0:01:31.88,Sub,,0,0,0,,{\fad(120,160)}And that mind failed the moment
+Dialogue: 0,0:01:31.92,0:01:33.41,Sub,,0,0,0,,{\fad(120,160)}a room was unfamiliar.
+Dialogue: 0,0:01:34.01,0:01:35.01,Sub,,0,0,0,,{\fad(120,160)}The chatbots got their
+Dialogue: 0,0:01:35.05,0:01:36.69,Sub,,0,0,0,,{\fad(120,160)}mind a few years ago.
+Dialogue: 0,0:01:36.95,0:01:37.99,Sub,,0,0,0,,{\fad(120,160)}Robots are getting
+Dialogue: 0,0:01:38.03,0:01:39.42,Sub,,0,0,0,,{\fad(120,160)}theirs right now.
+Dialogue: 0,0:01:39.71,0:01:41.93,Sub,,0,0,0,,{\fad(120,160)}And one number shows how fast.
+Dialogue: 0,0:01:42.18,0:01:43.06,Sub,,0,0,0,,{\fad(120,160)}It's worth knowing,
+Dialogue: 0,0:01:43.10,0:01:44.09,Sub,,0,0,0,,{\fad(120,160)}because one day
+Dialogue: 0,0:01:44.13,0:01:44.87,Sub,,0,0,0,,{\fad(120,160)}you'll measure your
+Dialogue: 0,0:01:44.91,0:01:46.45,Sub,,0,0,0,,{\fad(120,160)}own job against it.
+Dialogue: 0,0:01:47.58,0:01:48.99,Sub,,0,0,0,,{\fad(120,160)}The robot in that kitchen
+Dialogue: 0,0:01:49.03,0:01:51.39,Sub,,0,0,0,,{\fad(120,160)}runs on a brain called π1,
+Dialogue: 0,0:01:51.43,0:01:52.09,Sub,,0,0,0,,{\fad(120,160)}from a company
+Dialogue: 0,0:01:52.13,0:01:54.15,Sub,,0,0,0,,{\fad(120,160)}called Physical Intelligence.
+Dialogue: 0,0:01:54.42,0:01:55.45,Sub,,0,0,0,,{\fad(120,160)}A person steers
+Dialogue: 0,0:01:55.49,0:01:56.75,Sub,,0,0,0,,{\fad(120,160)}the robot through a chore
+Dialogue: 0,0:01:56.79,0:01:58.15,Sub,,0,0,0,,{\fad(120,160)}by remote control,
+Dialogue: 0,0:01:58.20,0:01:59.59,Sub,,0,0,0,,{\fad(120,160)}and a clock runs.
+Dialogue: 0,0:01:59.85,0:02:01.62,Sub,,0,0,0,,{\fad(120,160)}Then the robot tries the same
+Dialogue: 0,0:02:01.66,0:02:03.86,Sub,,0,0,0,,{\fad(120,160)}chore with nobody at the controls.
+Dialogue: 0,0:02:04.09,0:02:04.95,Sub,,0,0,0,,{\fad(120,160)}Its number is the
+Dialogue: 0,0:02:04.99,0:02:06.21,Sub,,0,0,0,,{\fad(120,160)}longest chore where
+Dialogue: 0,0:02:06.25,0:02:07.41,Sub,,0,0,0,,{\fad(120,160)}it gets at least half
+Dialogue: 0,0:02:07.45,0:02:09.01,Sub,,0,0,0,,{\fad(120,160)}the job done by itself.
+Dialogue: 0,0:02:09.39,0:02:11.68,Sub,,0,0,0,,{\fad(120,160)}In 2025, the company's brain
+Dialogue: 0,0:02:11.72,0:02:13.60,Sub,,0,0,0,,{\fad(120,160)}managed about eight seconds.
+Dialogue: 0,0:02:13.80,0:02:16.11,Sub,,0,0,0,,{\fad(120,160)}This past April, about forty.
+Dialogue: 0,0:02:16.43,0:02:19.08,Sub,,0,0,0,,{\fad(120,160)}π1: nearly seven minutes.
+Dialogue: 0,0:02:19.67,0:02:22.00,Sub,,0,0,0,,{\fad(120,160)}Eight seconds is a single motion.
+Dialogue: 0,0:02:22.25,0:02:24.50,Sub,,0,0,0,,{\fad(120,160)}Seven minutes is a whole chore,
+Dialogue: 0,0:02:24.58,0:02:26.72,Sub,,0,0,0,,{\fad(120,160)}one small decision after another.
+Dialogue: 0,0:02:27.16,0:02:28.25,Sub,,0,0,0,,{\fad(120,160)}From forty seconds
+Dialogue: 0,0:02:28.29,0:02:29.51,Sub,,0,0,0,,{\fad(120,160)}to seven minutes:
+Dialogue: 0,0:02:29.69,0:02:31.16,Sub,,0,0,0,,{\fad(120,160)}ten times longer.
+Dialogue: 0,0:02:31.32,0:02:32.99,Sub,,0,0,0,,{\fad(120,160)}In just eight months.
+Dialogue: 0,0:02:33.28,0:02:34.36,Sub,,0,0,0,,{\fad(120,160)}Sergey Levine,
+Dialogue: 0,0:02:34.40,0:02:35.39,Sub,,0,0,0,,{\fad(120,160)}a Berkeley professor
+Dialogue: 0,0:02:35.43,0:02:37.03,Sub,,0,0,0,,{\fad(120,160)}who co-founded the company,
+Dialogue: 0,0:02:37.17,0:02:38.63,Sub,,0,0,0,,{\fad(120,160)}says robots are progressing
+Dialogue: 0,0:02:38.67,0:02:40.57,Sub,,0,0,0,,{\fad(120,160)}faster than he would have thought.
+Dialogue: 0,0:02:41.15,0:02:42.92,Sub,,0,0,0,,{\fad(120,160)}In that stranger's house,
+Dialogue: 0,0:02:43.04,0:02:44.38,Sub,,0,0,0,,{\fad(120,160)}π1 also unpacked
+Dialogue: 0,0:02:44.42,0:02:45.51,Sub,,0,0,0,,{\fad(120,160)}the groceries and put
+Dialogue: 0,0:02:45.55,0:02:46.58,Sub,,0,0,0,,{\fad(120,160)}away the laundry.
+Dialogue: 0,0:02:46.91,0:02:49.09,Sub,,0,0,0,,{\fad(120,160)}To be fair, it got extra practice
+Dialogue: 0,0:02:49.13,0:02:51.05,Sub,,0,0,0,,{\fad(120,160)}in chores like these beforehand.
+Dialogue: 0,0:02:51.21,0:02:52.80,Sub,,0,0,0,,{\fad(120,160)}Never in that house, though.
+Dialogue: 0,0:02:52.95,0:02:53.81,Sub,,0,0,0,,{\fad(120,160)}And it doesn't get
+Dialogue: 0,0:02:53.85,0:02:55.27,Sub,,0,0,0,,{\fad(120,160)}it right every time.
+Dialogue: 0,0:02:55.56,0:02:56.45,Sub,,0,0,0,,{\fad(120,160)}Seven minutes may
+Dialogue: 0,0:02:56.49,0:02:58.09,Sub,,0,0,0,,{\fad(120,160)}still sound modest.
+Dialogue: 0,0:02:58.13,0:02:59.17,Sub,,0,0,0,,{\fad(120,160)}Your dishwasher runs
+Dialogue: 0,0:02:59.21,0:03:00.28,Sub,,0,0,0,,{\fad(120,160)}longer than that.
+Dialogue: 0,0:03:00.50,0:03:02.44,Sub,,0,0,0,,{\fad(120,160)}But set it beside one other clock,
+Dialogue: 0,0:03:02.48,0:03:03.92,Sub,,0,0,0,,{\fad(120,160)}and seven minutes is already
+Dialogue: 0,0:03:03.96,0:03:06.43,Sub,,0,0,0,,{\fad(120,160)}past the moment ChatGPT was born.
+Dialogue: 0,0:03:06.69,0:03:08.03,Sub,,0,0,0,,{\fad(120,160)}So if robot brains can
+Dialogue: 0,0:03:08.07,0:03:09.67,Sub,,0,0,0,,{\fad(120,160)}move this fast now,
+Dialogue: 0,0:03:09.80,0:03:11.46,Sub,,0,0,0,,{\fad(120,160)}why did something this ordinary
+Dialogue: 0,0:03:11.50,0:03:13.40,Sub,,0,0,0,,{\fad(120,160)}stay out of reach for decades?
+Dialogue: 0,0:03:15.05,0:03:16.32,Sub,,0,0,0,,{\fad(120,160)}Think about what your body
+Dialogue: 0,0:03:16.36,0:03:17.96,Sub,,0,0,0,,{\fad(120,160)}does without asking you.
+Dialogue: 0,0:03:18.40,0:03:19.74,Sub,,0,0,0,,{\fad(120,160)}Keeping your balance.
+Dialogue: 0,0:03:19.88,0:03:21.51,Sub,,0,0,0,,{\fad(120,160)}Gripping a wet glass.
+Dialogue: 0,0:03:21.61,0:03:22.68,Sub,,0,0,0,,{\fad(120,160)}Noticing that a paper
+Dialogue: 0,0:03:22.72,0:03:24.24,Sub,,0,0,0,,{\fad(120,160)}bag is about to tear.
+Dialogue: 0,0:03:24.42,0:03:25.14,Sub,,0,0,0,,{\fad(120,160)}You learned all
+Dialogue: 0,0:03:25.18,0:03:26.48,Sub,,0,0,0,,{\fad(120,160)}of that as a toddler,
+Dialogue: 0,0:03:26.52,0:03:28.65,Sub,,0,0,0,,{\fad(120,160)}through endless clumsy tries,
+Dialogue: 0,0:03:28.69,0:03:30.59,Sub,,0,0,0,,{\fad(120,160)}long before you had words for it.
+Dialogue: 0,0:03:30.81,0:03:32.48,Sub,,0,0,0,,{\fad(120,160)}Every spoon you threw from a high
+Dialogue: 0,0:03:32.52,0:03:34.07,Sub,,0,0,0,,{\fad(120,160)}chair was an experiment.
+Dialogue: 0,0:03:34.33,0:03:35.58,Sub,,0,0,0,,{\fad(120,160)}Machines never had
+Dialogue: 0,0:03:35.62,0:03:36.89,Sub,,0,0,0,,{\fad(120,160)}a toddler phase.
+Dialogue: 0,0:03:36.96,0:03:38.54,Sub,,0,0,0,,{\fad(120,160)}And unlike the chatbots,
+Dialogue: 0,0:03:38.58,0:03:40.09,Sub,,0,0,0,,{\fad(120,160)}they had nothing to read.
+Dialogue: 0,0:03:40.69,0:03:41.63,Sub,,0,0,0,,{\fad(120,160)}The chatbots learned
+Dialogue: 0,0:03:41.67,0:03:42.60,Sub,,0,0,0,,{\fad(120,160)}from a library
+Dialogue: 0,0:03:42.64,0:03:44.89,Sub,,0,0,0,,{\fad(120,160)}almost too big to imagine.
+Dialogue: 0,0:03:45.17,0:03:47.89,Sub,,0,0,0,,{\fad(120,160)}Every article, every forum post,
+Dialogue: 0,0:03:47.93,0:03:50.69,Sub,,0,0,0,,{\fad(120,160)}every recipe anyone ever typed.
+Dialogue: 0,0:03:51.02,0:03:52.15,Sub,,0,0,0,,{\fad(120,160)}If you sat down to read
+Dialogue: 0,0:03:52.19,0:03:53.68,Sub,,0,0,0,,{\fad(120,160)}the text they learned from,
+Dialogue: 0,0:03:53.72,0:03:54.27,Sub,,0,0,0,,{\fad(120,160)}it would take you
+Dialogue: 0,0:03:54.31,0:03:56.55,Sub,,0,0,0,,{\fad(120,160)}about 100,000 years.
+Dialogue: 0,0:03:56.88,0:03:57.85,Sub,,0,0,0,,{\fad(120,160)}That's longer than there
+Dialogue: 0,0:03:57.89,0:03:59.09,Sub,,0,0,0,,{\fad(120,160)}have been farms.
+Dialogue: 0,0:03:59.53,0:04:00.23,Sub,,0,0,0,,{\fad(120,160)}Now go looking
+Dialogue: 0,0:04:00.27,0:04:01.99,Sub,,0,0,0,,{\fad(120,160)}for the library of movement.
+Dialogue: 0,0:04:02.27,0:04:03.27,Sub,,0,0,0,,{\fad(120,160)}How a hand turns
+Dialogue: 0,0:04:03.31,0:04:04.74,Sub,,0,0,0,,{\fad(120,160)}a sock inside out.
+Dialogue: 0,0:04:05.00,0:04:05.91,Sub,,0,0,0,,{\fad(120,160)}How hard you can
+Dialogue: 0,0:04:05.95,0:04:07.73,Sub,,0,0,0,,{\fad(120,160)}squeeze a ripe tomato.
+Dialogue: 0,0:04:08.05,0:04:09.22,Sub,,0,0,0,,{\fad(120,160)}How you catch a glass
+Dialogue: 0,0:04:09.26,0:04:10.86,Sub,,0,0,0,,{\fad(120,160)}that has started to slide.
+Dialogue: 0,0:04:11.44,0:04:12.89,Sub,,0,0,0,,{\fad(120,160)}Ask Deepak Pathak,
+Dialogue: 0,0:04:12.93,0:04:13.88,Sub,,0,0,0,,{\fad(120,160)}who runs a company
+Dialogue: 0,0:04:13.92,0:04:15.51,Sub,,0,0,0,,{\fad(120,160)}that builds robot brains,
+Dialogue: 0,0:04:15.55,0:04:16.87,Sub,,0,0,0,,{\fad(120,160)}where to find it.
+Dialogue: 0,0:04:17.61,0:04:18.43,Sub,,0,0,0,,{\fad(120,160)}We have no data.
+Dialogue: 0,0:04:18.47,0:04:19.47,Sub,,0,0,0,,{\fad(120,160)}There is no internet
+Dialogue: 0,0:04:19.51,0:04:20.74,Sub,,0,0,0,,{\fad(120,160)}of robotics data.
+Dialogue: 0,0:04:21.59,0:04:23.97,Sub,,0,0,0,,{\fad(120,160)}Nobody ever wrote any of it down.
+Dialogue: 0,0:04:24.26,0:04:26.77,Sub,,0,0,0,,{\fad(120,160)}It lived only inside human bodies.
+Dialogue: 0,0:04:27.09,0:04:29.31,Sub,,0,0,0,,{\fad(120,160)}For a robot, that meant every new
+Dialogue: 0,0:04:29.35,0:04:30.61,Sub,,0,0,0,,{\fad(120,160)}kitchen was a first
+Dialogue: 0,0:04:30.65,0:04:31.79,Sub,,0,0,0,,{\fad(120,160)}day on the job.
+Dialogue: 0,0:04:32.93,0:04:34.25,Sub,,0,0,0,,{\fad(120,160)}For decades, then,
+Dialogue: 0,0:04:34.29,0:04:35.46,Sub,,0,0,0,,{\fad(120,160)}robots did the one
+Dialogue: 0,0:04:35.50,0:04:36.56,Sub,,0,0,0,,{\fad(120,160)}thing they could.
+Dialogue: 0,0:04:36.81,0:04:37.93,Sub,,0,0,0,,{\fad(120,160)}They repeated.
+Dialogue: 0,0:04:38.25,0:04:40.56,Sub,,0,0,0,,{\fad(120,160)}A factory arm welds the same spot
+Dialogue: 0,0:04:40.60,0:04:41.90,Sub,,0,0,0,,{\fad(120,160)}on the same car,
+Dialogue: 0,0:04:41.95,0:04:43.71,Sub,,0,0,0,,{\fad(120,160)}all day, every day.
+Dialogue: 0,0:04:44.02,0:04:45.57,Sub,,0,0,0,,{\fad(120,160)}Move the car a hand's width,
+Dialogue: 0,0:04:45.61,0:04:46.97,Sub,,0,0,0,,{\fad(120,160)}and it welds thin air.
+Dialogue: 0,0:04:47.21,0:04:49.20,Sub,,0,0,0,,{\fad(120,160)}And yet you've seen the videos.
+Dialogue: 0,0:04:49.36,0:04:50.79,Sub,,0,0,0,,{\fad(120,160)}Humanoids dancing,
+Dialogue: 0,0:04:50.83,0:04:52.12,Sub,,0,0,0,,{\fad(120,160)}doing backflips,
+Dialogue: 0,0:04:52.16,0:04:53.91,Sub,,0,0,0,,{\fad(120,160)}serving drinks at parties.
+Dialogue: 0,0:04:54.41,0:04:56.35,Sub,,0,0,0,,{\fad(120,160)}You may have suspected a trick.
+Dialogue: 0,0:04:56.63,0:04:58.22,Sub,,0,0,0,,{\fad(120,160)}Often, you'd be right.
+Dialogue: 0,0:04:58.52,0:04:59.42,Sub,,0,0,0,,{\fad(120,160)}Two years ago,
+Dialogue: 0,0:04:59.46,0:05:01.01,Sub,,0,0,0,,{\fad(120,160)}at a big Tesla event,
+Dialogue: 0,0:05:01.05,0:05:02.84,Sub,,0,0,0,,{\fad(120,160)}Optimus robots poured drinks
+Dialogue: 0,0:05:02.88,0:05:04.35,Sub,,0,0,0,,{\fad(120,160)}and chatted with guests.
+Dialogue: 0,0:05:04.66,0:05:05.86,Sub,,0,0,0,,{\fad(120,160)}People behind the scenes
+Dialogue: 0,0:05:05.90,0:05:06.96,Sub,,0,0,0,,{\fad(120,160)}were steering them.
+Dialogue: 0,0:05:07.54,0:05:08.29,Sub,,0,0,0,,{\fad(120,160)}But look at what
+Dialogue: 0,0:05:08.33,0:05:09.88,Sub,,0,0,0,,{\fad(120,160)}that trick gives away.
+Dialogue: 0,0:05:10.18,0:05:11.99,Sub,,0,0,0,,{\fad(120,160)}With a person at the controls,
+Dialogue: 0,0:05:12.03,0:05:13.60,Sub,,0,0,0,,{\fad(120,160)}the body could do the job.
+Dialogue: 0,0:05:13.83,0:05:15.61,Sub,,0,0,0,,{\fad(120,160)}Only the mind was borrowed.
+Dialogue: 0,0:05:15.99,0:05:17.18,Sub,,0,0,0,,{\fad(120,160)}Rodney Brooks has spent
+Dialogue: 0,0:05:17.22,0:05:19.13,Sub,,0,0,0,,{\fad(120,160)}a career building robots.
+Dialogue: 0,0:05:19.37,0:05:20.64,Sub,,0,0,0,,{\fad(120,160)}He co-founded the company
+Dialogue: 0,0:05:20.68,0:05:22.31,Sub,,0,0,0,,{\fad(120,160)}behind the Roomba and,
+Dialogue: 0,0:05:22.35,0:05:24.26,Sub,,0,0,0,,{\fad(120,160)}much later, one whose robots
+Dialogue: 0,0:05:24.30,0:05:25.98,Sub,,0,0,0,,{\fad(120,160)}look nothing like people.
+Dialogue: 0,0:05:26.59,0:05:28.00,Sub,,0,0,0,,{\fad(120,160)}He says that kind of remote
+Dialogue: 0,0:05:28.04,0:05:30.01,Sub,,0,0,0,,{\fad(120,160)}control hasn't gone away.
+Dialogue: 0,0:05:30.66,0:05:31.81,Sub,,0,0,0,,{\fad(120,160)}Some of the companies are saying
+Dialogue: 0,0:05:31.85,0:05:32.85,Sub,,0,0,0,,{\fad(120,160)}we're doing deployments
+Dialogue: 0,0:05:32.89,0:05:33.97,Sub,,0,0,0,,{\fad(120,160)}in the home.
+Dialogue: 0,0:05:34.01,0:05:35.36,Sub,,0,0,0,,{\fad(120,160)}Oh, and by the way,
+Dialogue: 0,0:05:35.40,0:05:37.16,Sub,,0,0,0,,{\fad(120,160)}they're being teleoped remotely.
+Dialogue: 0,0:05:37.91,0:05:39.83,Sub,,0,0,0,,{\fad(120,160)}Brooks calls himself completely
+Dialogue: 0,0:05:39.87,0:05:41.72,Sub,,0,0,0,,{\fad(120,160)}positive about robots.
+Dialogue: 0,0:05:41.85,0:05:42.83,Sub,,0,0,0,,{\fad(120,160)}Yet he has bet
+Dialogue: 0,0:05:42.87,0:05:44.96,Sub,,0,0,0,,{\fad(120,160)}that even after 2036,
+Dialogue: 0,0:05:45.00,0:05:46.16,Sub,,0,0,0,,{\fad(120,160)}the skill of robot
+Dialogue: 0,0:05:46.20,0:05:47.72,Sub,,0,0,0,,{\fad(120,160)}hands on the job will still
+Dialogue: 0,0:05:47.76,0:05:49.99,Sub,,0,0,0,,{\fad(120,160)}be pathetic compared to yours.
+Dialogue: 0,0:05:50.48,0:05:51.54,Sub,,0,0,0,,{\fad(120,160)}It's easy to conclude
+Dialogue: 0,0:05:51.58,0:05:53.73,Sub,,0,0,0,,{\fad(120,160)}that robots are flashy toys,
+Dialogue: 0,0:05:53.77,0:05:55.76,Sub,,0,0,0,,{\fad(120,160)}decades away from real work.
+Dialogue: 0,0:05:56.01,0:05:57.18,Sub,,0,0,0,,{\fad(120,160)}And that if you earn your living
+Dialogue: 0,0:05:57.22,0:05:59.37,Sub,,0,0,0,,{\fad(120,160)}with your hands, you're safe.
+Dialogue: 0,0:05:59.96,0:06:01.33,Sub,,0,0,0,,{\fad(120,160)}Except humanoids have
+Dialogue: 0,0:06:01.37,0:06:02.74,Sub,,0,0,0,,{\fad(120,160)}already clocked in.
+Dialogue: 0,0:06:02.93,0:06:04.49,Sub,,0,0,0,,{\fad(120,160)}At BMW's car plant
+Dialogue: 0,0:06:04.53,0:06:05.76,Sub,,0,0,0,,{\fad(120,160)}in South Carolina,
+Dialogue: 0,0:06:05.80,0:06:06.61,Sub,,0,0,0,,{\fad(120,160)}they worked real
+Dialogue: 0,0:06:06.65,0:06:08.36,Sub,,0,0,0,,{\fad(120,160)}shifts for half a year.
+Dialogue: 0,0:06:08.67,0:06:09.95,Sub,,0,0,0,,{\fad(120,160)}Their maker says they handled
+Dialogue: 0,0:06:09.99,0:06:12.32,Sub,,0,0,0,,{\fad(120,160)}more than 90,000 parts.
+Dialogue: 0,0:06:12.55,0:06:13.49,Sub,,0,0,0,,{\fad(120,160)}No party.
+Dialogue: 0,0:06:13.53,0:06:14.65,Sub,,0,0,0,,{\fad(120,160)}No audience.
+Dialogue: 0,0:06:14.69,0:06:15.70,Sub,,0,0,0,,{\fad(120,160)}Just the job.
+Dialogue: 0,0:06:15.96,0:06:17.74,Sub,,0,0,0,,{\fad(120,160)}Yes, robots can work now.
+Dialogue: 0,0:06:17.78,0:06:19.94,Sub,,0,0,0,,{\fad(120,160)}But so far, only where every
+Dialogue: 0,0:06:19.98,0:06:21.57,Sub,,0,0,0,,{\fad(120,160)}day looks like the last.
+Dialogue: 0,0:06:21.81,0:06:22.92,Sub,,0,0,0,,{\fad(120,160)}For anything new,
+Dialogue: 0,0:06:22.96,0:06:24.73,Sub,,0,0,0,,{\fad(120,160)}a robot needs examples.
+Dialogue: 0,0:06:24.91,0:06:26.66,Sub,,0,0,0,,{\fad(120,160)}Show a robot enough kitchens,
+Dialogue: 0,0:06:26.70,0:06:27.92,Sub,,0,0,0,,{\fad(120,160)}and the next one stops
+Dialogue: 0,0:06:27.96,0:06:28.97,Sub,,0,0,0,,{\fad(120,160)}being a stranger.
+Dialogue: 0,0:06:29.53,0:06:30.57,Sub,,0,0,0,,{\fad(120,160)}So where are
+Dialogue: 0,0:06:30.61,0:06:31.80,Sub,,0,0,0,,{\fad(120,160)}artificial intelligence
+Dialogue: 0,0:06:31.84,0:06:34.18,Sub,,0,0,0,,{\fad(120,160)}robots on that ChatGPT path?
+Dialogue: 0,0:06:34.60,0:06:36.30,Sub,,0,0,0,,{\fad(120,160)}Still at nothing, nothing?
+Dialogue: 0,0:06:36.36,0:06:37.88,Sub,,0,0,0,,{\fad(120,160)}Or closer to everywhere
+Dialogue: 0,0:06:37.92,0:06:38.92,Sub,,0,0,0,,{\fad(120,160)}than it looks?
+Dialogue: 0,0:06:39.16,0:06:40.85,Sub,,0,0,0,,{\fad(120,160)}Your evenings and your paycheck
+Dialogue: 0,0:06:40.89,0:06:42.62,Sub,,0,0,0,,{\fad(120,160)}both hang on the answer.
+Dialogue: 0,0:06:44.17,0:06:46.08,Sub,,0,0,0,,{\fad(120,160)}Two clues say it's closer.
+Dialogue: 0,0:06:46.25,0:06:48.16,Sub,,0,0,0,,{\fad(120,160)}The first is in the factories.
+Dialogue: 0,0:06:48.36,0:06:50.16,Sub,,0,0,0,,{\fad(120,160)}Between January and June,
+Dialogue: 0,0:06:50.20,0:06:51.62,Sub,,0,0,0,,{\fad(120,160)}they shipped a new humanoid
+Dialogue: 0,0:06:51.66,0:06:53.97,Sub,,0,0,0,,{\fad(120,160)}robot roughly every ten minutes,
+Dialogue: 0,0:06:54.01,0:06:55.32,Sub,,0,0,0,,{\fad(120,160)}day and night.
+Dialogue: 0,0:06:55.56,0:06:57.07,Sub,,0,0,0,,{\fad(120,160)}That's more than five times
+Dialogue: 0,0:06:57.11,0:06:58.67,Sub,,0,0,0,,{\fad(120,160)}the pace of a year earlier.
+Dialogue: 0,0:06:58.93,0:07:00.51,Sub,,0,0,0,,{\fad(120,160)}Why build so many bodies
+Dialogue: 0,0:07:00.55,0:07:02.01,Sub,,0,0,0,,{\fad(120,160)}before the minds are ready?
+Dialogue: 0,0:07:02.33,0:07:03.68,Sub,,0,0,0,,{\fad(120,160)}Because every robot out
+Dialogue: 0,0:07:03.72,0:07:05.90,Sub,,0,0,0,,{\fad(120,160)}in the world collects experience.
+Dialogue: 0,0:07:06.03,0:07:08.28,Sub,,0,0,0,,{\fad(120,160)}More robots make a better brain.
+Dialogue: 0,0:07:08.45,0:07:10.85,Sub,,0,0,0,,{\fad(120,160)}A better brain sells more robots.
+Dialogue: 0,0:07:11.42,0:07:13.18,Sub,,0,0,0,,{\fad(120,160)}Sergey Levine wants one
+Dialogue: 0,0:07:13.22,0:07:15.02,Sub,,0,0,0,,{\fad(120,160)}brain for many bodies.
+Dialogue: 0,0:07:15.25,0:07:17.20,Sub,,0,0,0,,{\fad(120,160)}Then what one robot learns,
+Dialogue: 0,0:07:17.24,0:07:18.32,Sub,,0,0,0,,{\fad(120,160)}every robot running
+Dialogue: 0,0:07:18.36,0:07:19.80,Sub,,0,0,0,,{\fad(120,160)}that brain can use.
+Dialogue: 0,0:07:20.02,0:07:21.63,Sub,,0,0,0,,{\fad(120,160)}Deepak Pathak is chasing
+Dialogue: 0,0:07:21.67,0:07:23.03,Sub,,0,0,0,,{\fad(120,160)}the same prize:
+Dialogue: 0,0:07:23.30,0:07:26.32,Sub,,0,0,0,,{\fad(120,160)}any robot, any task, one brain.
+Dialogue: 0,0:07:26.59,0:07:27.99,Sub,,0,0,0,,{\fad(120,160)}Whoever gets that loop turning
+Dialogue: 0,0:07:28.03,0:07:30.60,Sub,,0,0,0,,{\fad(120,160)}first may be very hard to catch.
+Dialogue: 0,0:07:30.71,0:07:32.85,Sub,,0,0,0,,{\fad(120,160)}So nobody can afford to wait.
+Dialogue: 0,0:07:33.37,0:07:35.16,Sub,,0,0,0,,{\fad(120,160)}Then there's the second clue,
+Dialogue: 0,0:07:35.31,0:07:36.81,Sub,,0,0,0,,{\fad(120,160)}that other clock.
+Dialogue: 0,0:07:37.10,0:07:38.64,Sub,,0,0,0,,{\fad(120,160)}Researchers time chatbots
+Dialogue: 0,0:07:38.68,0:07:39.93,Sub,,0,0,0,,{\fad(120,160)}in a similar way:
+Dialogue: 0,0:07:40.19,0:07:41.15,Sub,,0,0,0,,{\fad(120,160)}how long a computer
+Dialogue: 0,0:07:41.19,0:07:42.73,Sub,,0,0,0,,{\fad(120,160)}task takes a person,
+Dialogue: 0,0:07:42.77,0:07:44.01,Sub,,0,0,0,,{\fad(120,160)}and whether the chatbot
+Dialogue: 0,0:07:44.05,0:07:45.13,Sub,,0,0,0,,{\fad(120,160)}can do it alone.
+Dialogue: 0,0:07:45.39,0:07:46.38,Sub,,0,0,0,,{\fad(120,160)}Put the robot numbers
+Dialogue: 0,0:07:46.42,0:07:47.45,Sub,,0,0,0,,{\fad(120,160)}next to theirs,
+Dialogue: 0,0:07:47.49,0:07:49.88,Sub,,0,0,0,,{\fad(120,160)}and something uncanny appears.
+Dialogue: 0,0:07:50.09,0:07:51.71,Sub,,0,0,0,,{\fad(120,160)}When ChatGPT launched,
+Dialogue: 0,0:07:51.75,0:07:53.35,Sub,,0,0,0,,{\fad(120,160)}the model behind it could manage
+Dialogue: 0,0:07:53.39,0:07:54.75,Sub,,0,0,0,,{\fad(120,160)}tasks that take a person
+Dialogue: 0,0:07:54.79,0:07:56.68,Sub,,0,0,0,,{\fad(120,160)}about thirty-six seconds.
+Dialogue: 0,0:07:56.91,0:07:59.52,Sub,,0,0,0,,{\fad(120,160)}April's robot brain: about forty.
+Dialogue: 0,0:07:59.71,0:08:02.40,Sub,,0,0,0,,{\fad(120,160)}π1: nearly seven minutes.
+Dialogue: 0,0:08:02.96,0:08:04.31,Sub,,0,0,0,,{\fad(120,160)}Code and laundry are
+Dialogue: 0,0:08:04.35,0:08:05.98,Sub,,0,0,0,,{\fad(120,160)}different kinds of work,
+Dialogue: 0,0:08:06.02,0:08:07.33,Sub,,0,0,0,,{\fad(120,160)}on different tests.
+Dialogue: 0,0:08:07.67,0:08:08.83,Sub,,0,0,0,,{\fad(120,160)}But on that clock,
+Dialogue: 0,0:08:08.87,0:08:10.43,Sub,,0,0,0,,{\fad(120,160)}robot brains now stand
+Dialogue: 0,0:08:10.47,0:08:11.69,Sub,,0,0,0,,{\fad(120,160)}where chatbots stood
+Dialogue: 0,0:08:11.73,0:08:13.78,Sub,,0,0,0,,{\fad(120,160)}the day ChatGPT arrived.
+Dialogue: 0,0:08:14.07,0:08:17.15,Sub,,0,0,0,,{\fad(120,160)}And π1 is already well past it.
+Dialogue: 0,0:08:17.76,0:08:19.53,Sub,,0,0,0,,{\fad(120,160)}Artificial intelligence robots
+Dialogue: 0,0:08:19.57,0:08:20.43,Sub,,0,0,0,,{\fad(120,160)}are one step
+Dialogue: 0,0:08:20.47,0:08:22.31,Sub,,0,0,0,,{\fad(120,160)}toward something much bigger:
+Dialogue: 0,0:08:22.46,0:08:23.99,Sub,,0,0,0,,{\fad(120,160)}superintelligence.
+Dialogue: 0,0:08:24.18,0:08:25.46,Sub,,0,0,0,,{\fad(120,160)}This channel is here to help
+Dialogue: 0,0:08:25.50,0:08:27.28,Sub,,0,0,0,,{\fad(120,160)}it end well for everybody,
+Dialogue: 0,0:08:27.42,0:08:28.06,Sub,,0,0,0,,{\fad(120,160)}every pair of
+Dialogue: 0,0:08:28.10,0:08:29.51,Sub,,0,0,0,,{\fad(120,160)}working hands included.
+Dialogue: 0,0:08:29.77,0:08:31.29,Sub,,0,0,0,,{\fad(120,160)}Does that matter to you, too?
+Dialogue: 0,0:08:31.52,0:08:32.59,Sub,,0,0,0,,{\fad(120,160)}Then subscribe.
+Dialogue: 0,0:08:33.15,0:08:34.27,Sub,,0,0,0,,{\fad(120,160)}Want to learn how films
+Dialogue: 0,0:08:34.31,0:08:35.40,Sub,,0,0,0,,{\fad(120,160)}like this are made?
+Dialogue: 0,0:08:35.70,0:08:37.38,Sub,,0,0,0,,{\fad(120,160)}I will share my knowledge soon.
+Dialogue: 0,0:08:37.53,0:08:38.33,Sub,,0,0,0,,{\fad(120,160)}The waitlist is in
+Dialogue: 0,0:08:38.37,0:08:39.65,Sub,,0,0,0,,{\fad(120,160)}the pinned comment.
+Dialogue: 0,0:08:40.80,0:08:42.12,Sub,,0,0,0,,{\fad(120,160)}You probably remember your
+Dialogue: 0,0:08:42.16,0:08:44.47,Sub,,0,0,0,,{\fad(120,160)}first chat with ChatGPT.
+Dialogue: 0,0:08:44.71,0:08:45.90,Sub,,0,0,0,,{\fad(120,160)}Maybe you laughed.
+Dialogue: 0,0:08:46.09,0:08:48.20,Sub,,0,0,0,,{\fad(120,160)}Maybe you felt a little uneasy.
+Dialogue: 0,0:08:48.49,0:08:49.67,Sub,,0,0,0,,{\fad(120,160)}It made things up.
+Dialogue: 0,0:08:49.73,0:08:50.65,Sub,,0,0,0,,{\fad(120,160)}It lost the thread
+Dialogue: 0,0:08:50.69,0:08:51.87,Sub,,0,0,0,,{\fad(120,160)}in long answers.
+Dialogue: 0,0:08:51.97,0:08:53.33,Sub,,0,0,0,,{\fad(120,160)}And it still changed what
+Dialogue: 0,0:08:53.37,0:08:55.11,Sub,,0,0,0,,{\fad(120,160)}you expected from a computer.
+Dialogue: 0,0:08:55.58,0:08:56.93,Sub,,0,0,0,,{\fad(120,160)}You know what came next.
+Dialogue: 0,0:08:57.02,0:08:58.12,Sub,,0,0,0,,{\fad(120,160)}Drafting emails.
+Dialogue: 0,0:08:58.16,0:08:58.95,Sub,,0,0,0,,{\fad(120,160)}Writing code.
+Dialogue: 0,0:08:58.99,0:09:00.43,Sub,,0,0,0,,{\fad(120,160)}Helping with homework.
+Dialogue: 0,0:09:00.74,0:09:01.71,Sub,,0,0,0,,{\fad(120,160)}A toy you tested
+Dialogue: 0,0:09:01.75,0:09:03.21,Sub,,0,0,0,,{\fad(120,160)}with silly questions became
+Dialogue: 0,0:09:03.25,0:09:04.27,Sub,,0,0,0,,{\fad(120,160)}something people work
+Dialogue: 0,0:09:04.31,0:09:05.65,Sub,,0,0,0,,{\fad(120,160)}beside every day.
+Dialogue: 0,0:09:06.05,0:09:07.54,Sub,,0,0,0,,{\fad(120,160)}The robot in that kitchen may
+Dialogue: 0,0:09:07.58,0:09:10.03,Sub,,0,0,0,,{\fad(120,160)}be that first chat, for bodies.
+Dialogue: 0,0:09:10.35,0:09:11.74,Sub,,0,0,0,,{\fad(120,160)}In the labs, at least,
+Dialogue: 0,0:09:11.78,0:09:14.10,Sub,,0,0,0,,{\fad(120,160)}the nothing, nothing part is over.
+Dialogue: 0,0:09:14.65,0:09:16.84,Sub,,0,0,0,,{\fad(120,160)}But a curve is not a kitchen.
+Dialogue: 0,0:09:17.11,0:09:18.61,Sub,,0,0,0,,{\fad(120,160)}When a chatbot slips,
+Dialogue: 0,0:09:18.65,0:09:20.29,Sub,,0,0,0,,{\fad(120,160)}you get a bad sentence.
+Dialogue: 0,0:09:20.47,0:09:21.81,Sub,,0,0,0,,{\fad(120,160)}When a robot slips,
+Dialogue: 0,0:09:21.85,0:09:22.60,Sub,,0,0,0,,{\fad(120,160)}your plate hits
+Dialogue: 0,0:09:22.64,0:09:24.39,Sub,,0,0,0,,{\fad(120,160)}the floor, or worse.
+Dialogue: 0,0:09:24.75,0:09:26.54,Sub,,0,0,0,,{\fad(120,160)}So what still stands between
+Dialogue: 0,0:09:26.58,0:09:28.36,Sub,,0,0,0,,{\fad(120,160)}that curve and your home?
+Dialogue: 0,0:09:29.86,0:09:31.90,Sub,,0,0,0,,{\fad(120,160)}Brooks, the man with the bet,
+Dialogue: 0,0:09:31.94,0:09:33.71,Sub,,0,0,0,,{\fad(120,160)}has seen robot hype rise
+Dialogue: 0,0:09:33.75,0:09:35.66,Sub,,0,0,0,,{\fad(120,160)}and crash more than once.
+Dialogue: 0,0:09:36.01,0:09:36.94,Sub,,0,0,0,,{\fad(120,160)}The skeptics' case
+Dialogue: 0,0:09:36.98,0:09:38.69,Sub,,0,0,0,,{\fad(120,160)}starts with reliability.
+Dialogue: 0,0:09:39.06,0:09:40.59,Sub,,0,0,0,,{\fad(120,160)}A robot in a video only
+Dialogue: 0,0:09:40.63,0:09:42.40,Sub,,0,0,0,,{\fad(120,160)}has to get it right once.
+Dialogue: 0,0:09:42.68,0:09:43.98,Sub,,0,0,0,,{\fad(120,160)}A robot you buy has
+Dialogue: 0,0:09:44.02,0:09:45.77,Sub,,0,0,0,,{\fad(120,160)}to get it right every day,
+Dialogue: 0,0:09:45.82,0:09:47.83,Sub,,0,0,0,,{\fad(120,160)}with children and pets underfoot.
+Dialogue: 0,0:09:48.26,0:09:50.06,Sub,,0,0,0,,{\fad(120,160)}π1 isn't there yet.
+Dialogue: 0,0:09:50.21,0:09:52.20,Sub,,0,0,0,,{\fad(120,160)}Even its makers say it still fails
+Dialogue: 0,0:09:52.24,0:09:53.10,Sub,,0,0,0,,{\fad(120,160)}a large fraction
+Dialogue: 0,0:09:53.14,0:09:54.40,Sub,,0,0,0,,{\fad(120,160)}of its test tasks.
+Dialogue: 0,0:09:54.85,0:09:55.78,Sub,,0,0,0,,{\fad(120,160)}And the bar is higher
+Dialogue: 0,0:09:55.82,0:09:56.83,Sub,,0,0,0,,{\fad(120,160)}for a machine.
+Dialogue: 0,0:09:57.10,0:09:57.52,Sub,,0,0,0,,{\fad(120,160)}When you burn
+Dialogue: 0,0:09:57.56,0:09:59.18,Sub,,0,0,0,,{\fad(120,160)}the toast, you shrug.
+Dialogue: 0,0:09:59.49,0:10:00.75,Sub,,0,0,0,,{\fad(120,160)}When a robot does,
+Dialogue: 0,0:10:00.82,0:10:02.26,Sub,,0,0,0,,{\fad(120,160)}you want your money back.
+Dialogue: 0,0:10:02.80,0:10:04.36,Sub,,0,0,0,,{\fad(120,160)}Then there's speed.
+Dialogue: 0,0:10:04.67,0:10:06.16,Sub,,0,0,0,,{\fad(120,160)}On a set of tests nicknamed
+Dialogue: 0,0:10:06.20,0:10:07.88,Sub,,0,0,0,,{\fad(120,160)}the Humanoid Olympics,
+Dialogue: 0,0:10:07.96,0:10:09.03,Sub,,0,0,0,,{\fad(120,160)}a robot with just
+Dialogue: 0,0:10:09.07,0:10:10.37,Sub,,0,0,0,,{\fad(120,160)}cameras and two-finger
+Dialogue: 0,0:10:10.41,0:10:13.21,Sub,,0,0,0,,{\fad(120,160)}grippers turned a sock inside out.
+Dialogue: 0,0:10:13.42,0:10:14.44,Sub,,0,0,0,,{\fad(120,160)}Remarkable.
+Dialogue: 0,0:10:14.65,0:10:16.08,Sub,,0,0,0,,{\fad(120,160)}And four to ten times
+Dialogue: 0,0:10:16.12,0:10:17.29,Sub,,0,0,0,,{\fad(120,160)}slower than you.
+Dialogue: 0,0:10:17.52,0:10:18.85,Sub,,0,0,0,,{\fad(120,160)}Fine for a demo.
+Dialogue: 0,0:10:18.93,0:10:20.62,Sub,,0,0,0,,{\fad(120,160)}Painful on a Monday morning.
+Dialogue: 0,0:10:21.08,0:10:22.22,Sub,,0,0,0,,{\fad(120,160)}And there's weight.
+Dialogue: 0,0:10:22.46,0:10:23.61,Sub,,0,0,0,,{\fad(120,160)}A full-size walking
+Dialogue: 0,0:10:23.65,0:10:25.00,Sub,,0,0,0,,{\fad(120,160)}robot is heavy,
+Dialogue: 0,0:10:25.04,0:10:26.48,Sub,,0,0,0,,{\fad(120,160)}and it can fall.
+Dialogue: 0,0:10:26.87,0:10:28.11,Sub,,0,0,0,,{\fad(120,160)}Brooks's own rule:
+Dialogue: 0,0:10:28.19,0:10:29.15,Sub,,0,0,0,,{\fad(120,160)}never stand closer
+Dialogue: 0,0:10:29.19,0:10:31.01,Sub,,0,0,0,,{\fad(120,160)}to one than three meters,
+Dialogue: 0,0:10:31.05,0:10:32.17,Sub,,0,0,0,,{\fad(120,160)}about ten feet.
+Dialogue: 0,0:10:32.45,0:10:33.18,Sub,,0,0,0,,{\fad(120,160)}That's hard to do
+Dialogue: 0,0:10:33.22,0:10:34.47,Sub,,0,0,0,,{\fad(120,160)}in a small apartment.
+Dialogue: 0,0:10:35.02,0:10:36.98,Sub,,0,0,0,,{\fad(120,160)}That case deserves respect,
+Dialogue: 0,0:10:37.02,0:10:37.84,Sub,,0,0,0,,{\fad(120,160)}and the builders
+Dialogue: 0,0:10:37.88,0:10:39.27,Sub,,0,0,0,,{\fad(120,160)}don't pretend otherwise.
+Dialogue: 0,0:10:39.57,0:10:40.78,Sub,,0,0,0,,{\fad(120,160)}Is a robot helper for your
+Dialogue: 0,0:10:40.82,0:10:42.80,Sub,,0,0,0,,{\fad(120,160)}home almost ready to buy?
+Dialogue: 0,0:10:43.41,0:10:44.80,Sub,,0,0,0,,{\fad(120,160)}Carolina Parada leads
+Dialogue: 0,0:10:44.84,0:10:47.00,Sub,,0,0,0,,{\fad(120,160)}robotics at Google DeepMind,
+Dialogue: 0,0:10:47.04,0:10:49.01,Sub,,0,0,0,,{\fad(120,160)}and her answer is blunt.
+Dialogue: 0,0:10:49.66,0:10:50.96,Sub,,0,0,0,,{\fad(120,160)}And that's not the case today.
+Dialogue: 0,0:10:51.00,0:10:52.07,Sub,,0,0,0,,{\fad(120,160)}Today we're very much
+Dialogue: 0,0:10:52.11,0:10:53.32,Sub,,0,0,0,,{\fad(120,160)}in research land.
+Dialogue: 0,0:10:54.09,0:10:55.79,Sub,,0,0,0,,{\fad(120,160)}So that meal in a stranger's
+Dialogue: 0,0:10:55.83,0:10:58.49,Sub,,0,0,0,,{\fad(120,160)}kitchen was a test, not a product.
+Dialogue: 0,0:10:58.75,0:10:59.97,Sub,,0,0,0,,{\fad(120,160)}A robot that cooks in your
+Dialogue: 0,0:11:00.01,0:11:01.46,Sub,,0,0,0,,{\fad(120,160)}kitchen every night,
+Dialogue: 0,0:11:01.50,0:11:03.36,Sub,,0,0,0,,{\fad(120,160)}without fail, is the hardest
+Dialogue: 0,0:11:03.40,0:11:04.40,Sub,,0,0,0,,{\fad(120,160)}case of all.
+Dialogue: 0,0:11:04.51,0:11:05.58,Sub,,0,0,0,,{\fad(120,160)}It will likely be one
+Dialogue: 0,0:11:05.62,0:11:07.22,Sub,,0,0,0,,{\fad(120,160)}of the last to arrive.
+Dialogue: 0,0:11:07.41,0:11:08.77,Sub,,0,0,0,,{\fad(120,160)}Those evenings back will
+Dialogue: 0,0:11:08.81,0:11:10.07,Sub,,0,0,0,,{\fad(120,160)}have to wait a while.
+Dialogue: 0,0:11:10.28,0:11:11.14,Sub,,0,0,0,,{\fad(120,160)}On the date,
+Dialogue: 0,0:11:11.18,0:11:13.16,Sub,,0,0,0,,{\fad(120,160)}Brooks may well win his bet.
+Dialogue: 0,0:11:13.42,0:11:14.08,Sub,,0,0,0,,{\fad(120,160)}But notice what
+Dialogue: 0,0:11:14.12,0:11:15.68,Sub,,0,0,0,,{\fad(120,160)}the disagreement is about.
+Dialogue: 0,0:11:15.87,0:11:17.55,Sub,,0,0,0,,{\fad(120,160)}Even the sharpest skeptic
+Dialogue: 0,0:11:17.59,0:11:19.06,Sub,,0,0,0,,{\fad(120,160)}isn't saying never.
+Dialogue: 0,0:11:20.26,0:11:22.49,Sub,,0,0,0,,{\fad(120,160)}Trust the skeptics on the timing.
+Dialogue: 0,0:11:22.79,0:11:24.76,Sub,,0,0,0,,{\fad(120,160)}Trust the curve on the direction.
+Dialogue: 0,0:11:25.33,0:11:27.34,Sub,,0,0,0,,{\fad(120,160)}So which jobs go first?
+Dialogue: 0,0:11:27.50,0:11:28.65,Sub,,0,0,0,,{\fad(120,160)}The test is simple:
+Dialogue: 0,0:11:28.77,0:11:29.57,Sub,,0,0,0,,{\fad(120,160)}how often does
+Dialogue: 0,0:11:29.61,0:11:30.94,Sub,,0,0,0,,{\fad(120,160)}the work surprise you?
+Dialogue: 0,0:11:31.13,0:11:32.13,Sub,,0,0,0,,{\fad(120,160)}That's what the robot's
+Dialogue: 0,0:11:32.17,0:11:33.58,Sub,,0,0,0,,{\fad(120,160)}number really tracks.
+Dialogue: 0,0:11:33.67,0:11:34.42,Sub,,0,0,0,,{\fad(120,160)}A longer chore
+Dialogue: 0,0:11:34.46,0:11:36.12,Sub,,0,0,0,,{\fad(120,160)}holds more surprises.
+Dialogue: 0,0:11:36.20,0:11:37.45,Sub,,0,0,0,,{\fad(120,160)}So every jump means
+Dialogue: 0,0:11:37.49,0:11:38.52,Sub,,0,0,0,,{\fad(120,160)}a robot can handle
+Dialogue: 0,0:11:38.56,0:11:39.40,Sub,,0,0,0,,{\fad(120,160)}a longer stretch
+Dialogue: 0,0:11:39.44,0:11:41.29,Sub,,0,0,0,,{\fad(120,160)}of the unexpected on its own.
+Dialogue: 0,0:11:41.91,0:11:42.67,Sub,,0,0,0,,{\fad(120,160)}Behind a coffee
+Dialogue: 0,0:11:42.71,0:11:44.05,Sub,,0,0,0,,{\fad(120,160)}counter, the surprise
+Dialogue: 0,0:11:44.09,0:11:45.60,Sub,,0,0,0,,{\fad(120,160)}is the customer who changes
+Dialogue: 0,0:11:45.64,0:11:47.01,Sub,,0,0,0,,{\fad(120,160)}their mind mid-order.
+Dialogue: 0,0:11:47.44,0:11:48.79,Sub,,0,0,0,,{\fad(120,160)}On a construction site,
+Dialogue: 0,0:11:48.83,0:11:50.27,Sub,,0,0,0,,{\fad(120,160)}it's the wall that isn't
+Dialogue: 0,0:11:50.31,0:11:51.71,Sub,,0,0,0,,{\fad(120,160)}where the plans say.
+Dialogue: 0,0:11:51.92,0:11:53.87,Sub,,0,0,0,,{\fad(120,160)}In an auto shop, it's the rattle
+Dialogue: 0,0:11:53.91,0:11:54.95,Sub,,0,0,0,,{\fad(120,160)}that only shows up
+Dialogue: 0,0:11:54.99,0:11:56.24,Sub,,0,0,0,,{\fad(120,160)}at highway speed.
+Dialogue: 0,0:11:56.45,0:11:57.32,Sub,,0,0,0,,{\fad(120,160)}Finding it can take
+Dialogue: 0,0:11:57.36,0:11:58.60,Sub,,0,0,0,,{\fad(120,160)}a whole afternoon.
+Dialogue: 0,0:11:58.93,0:12:00.39,Sub,,0,0,0,,{\fad(120,160)}Take your own last week.
+Dialogue: 0,0:12:00.55,0:12:02.25,Sub,,0,0,0,,{\fad(120,160)}How much of it went exactly
+Dialogue: 0,0:12:02.29,0:12:03.56,Sub,,0,0,0,,{\fad(120,160)}like the week before?
+Dialogue: 0,0:12:03.94,0:12:06.24,Sub,,0,0,0,,{\fad(120,160)}How often did something leak, jam,
+Dialogue: 0,0:12:06.28,0:12:07.69,Sub,,0,0,0,,{\fad(120,160)}crack, or simply
+Dialogue: 0,0:12:07.73,0:12:09.04,Sub,,0,0,0,,{\fad(120,160)}turn out different?
+Dialogue: 0,0:12:10.56,0:12:12.43,Sub,,0,0,0,,{\fad(120,160)}Two people with the same job title
+Dialogue: 0,0:12:12.47,0:12:14.48,Sub,,0,0,0,,{\fad(120,160)}can get very different answers.
+Dialogue: 0,0:12:14.71,0:12:16.12,Sub,,0,0,0,,{\fad(120,160)}One cook flips the same
+Dialogue: 0,0:12:16.16,0:12:17.58,Sub,,0,0,0,,{\fad(120,160)}burger all night.
+Dialogue: 0,0:12:17.74,0:12:18.82,Sub,,0,0,0,,{\fad(120,160)}Another cooks whatever
+Dialogue: 0,0:12:18.86,0:12:20.36,Sub,,0,0,0,,{\fad(120,160)}the market had that morning.
+Dialogue: 0,0:12:20.68,0:12:23.04,Sub,,0,0,0,,{\fad(120,160)}Remember the humanoids at BMW?
+Dialogue: 0,0:12:23.27,0:12:25.13,Sub,,0,0,0,,{\fad(120,160)}Same parts, same spot,
+Dialogue: 0,0:12:25.17,0:12:26.72,Sub,,0,0,0,,{\fad(120,160)}shift after shift.
+Dialogue: 0,0:12:27.01,0:12:27.97,Sub,,0,0,0,,{\fad(120,160)}That's the kind of job
+Dialogue: 0,0:12:28.01,0:12:29.66,Sub,,0,0,0,,{\fad(120,160)}a robot takes first.
+Dialogue: 0,0:12:29.82,0:12:31.43,Sub,,0,0,0,,{\fad(120,160)}Not because the work is easy.
+Dialogue: 0,0:12:31.58,0:12:33.84,Sub,,0,0,0,,{\fad(120,160)}Because it hardly ever surprises.
+Dialogue: 0,0:12:34.40,0:12:35.73,Sub,,0,0,0,,{\fad(120,160)}And that turns the usual
+Dialogue: 0,0:12:35.77,0:12:37.74,Sub,,0,0,0,,{\fad(120,160)}pecking order upside down.
+Dialogue: 0,0:12:37.98,0:12:39.25,Sub,,0,0,0,,{\fad(120,160)}A job that pays well
+Dialogue: 0,0:12:39.29,0:12:41.59,Sub,,0,0,0,,{\fad(120,160)}but repeats itself may go before
+Dialogue: 0,0:12:41.63,0:12:42.77,Sub,,0,0,0,,{\fad(120,160)}one that pays little
+Dialogue: 0,0:12:42.81,0:12:44.52,Sub,,0,0,0,,{\fad(120,160)}but is different every day.
+Dialogue: 0,0:12:44.87,0:12:46.16,Sub,,0,0,0,,{\fad(120,160)}The operator running the same
+Dialogue: 0,0:12:46.20,0:12:48.62,Sub,,0,0,0,,{\fad(120,160)}machine all day may meet a robot
+Dialogue: 0,0:12:48.66,0:12:50.09,Sub,,0,0,0,,{\fad(120,160)}before the cleaner who never
+Dialogue: 0,0:12:50.13,0:12:52.15,Sub,,0,0,0,,{\fad(120,160)}knows what the next room holds.
+Dialogue: 0,0:12:52.72,0:12:54.77,Sub,,0,0,0,,{\fad(120,160)}Learn a trade, they said.
+Dialogue: 0,0:12:54.86,0:12:56.14,Sub,,0,0,0,,{\fad(120,160)}A robot will never do
+Dialogue: 0,0:12:56.18,0:12:57.52,Sub,,0,0,0,,{\fad(120,160)}what your hands do.
+Dialogue: 0,0:12:57.85,0:12:59.00,Sub,,0,0,0,,{\fad(120,160)}Parents said it.
+Dialogue: 0,0:12:59.04,0:13:00.16,Sub,,0,0,0,,{\fad(120,160)}Teachers said it.
+Dialogue: 0,0:13:00.39,0:13:01.75,Sub,,0,0,0,,{\fad(120,160)}Maybe you did, too.
+Dialogue: 0,0:13:02.36,0:13:04.79,Sub,,0,0,0,,{\fad(120,160)}For a long time, the advice held.
+Dialogue: 0,0:13:05.12,0:13:06.95,Sub,,0,0,0,,{\fad(120,160)}Not because hands are magic.
+Dialogue: 0,0:13:07.26,0:13:08.71,Sub,,0,0,0,,{\fad(120,160)}Their protection was always
+Dialogue: 0,0:13:08.75,0:13:10.49,Sub,,0,0,0,,{\fad(120,160)}a missing piece of software.
+Dialogue: 0,0:13:10.83,0:13:12.56,Sub,,0,0,0,,{\fad(120,160)}And software improves.
+Dialogue: 0,0:13:12.88,0:13:13.71,Sub,,0,0,0,,{\fad(120,160)}The advice just
+Dialogue: 0,0:13:13.75,0:13:14.98,Sub,,0,0,0,,{\fad(120,160)}needs a new ending.
+Dialogue: 0,0:13:15.74,0:13:17.19,Sub,,0,0,0,,{\fad(120,160)}Move toward the messiest
+Dialogue: 0,0:13:17.23,0:13:18.40,Sub,,0,0,0,,{\fad(120,160)}part of your work.
+Dialogue: 0,0:13:18.64,0:13:20.24,Sub,,0,0,0,,{\fad(120,160)}That part will shrink too,
+Dialogue: 0,0:13:20.46,0:13:21.78,Sub,,0,0,0,,{\fad(120,160)}but it shrinks last.
+Dialogue: 0,0:13:22.14,0:13:23.54,Sub,,0,0,0,,{\fad(120,160)}Be the one who gets called
+Dialogue: 0,0:13:23.58,0:13:25.28,Sub,,0,0,0,,{\fad(120,160)}when the plan falls apart,
+Dialogue: 0,0:13:25.42,0:13:26.42,Sub,,0,0,0,,{\fad(120,160)}and the one who can show
+Dialogue: 0,0:13:26.46,0:13:28.48,Sub,,0,0,0,,{\fad(120,160)}the machine what to do next time.
+Dialogue: 0,0:13:28.87,0:13:30.01,Sub,,0,0,0,,{\fad(120,160)}At the auto shop,
+Dialogue: 0,0:13:30.05,0:13:31.13,Sub,,0,0,0,,{\fad(120,160)}that's whoever chases
+Dialogue: 0,0:13:31.17,0:13:32.21,Sub,,0,0,0,,{\fad(120,160)}down the rattle,
+Dialogue: 0,0:13:32.31,0:13:34.43,Sub,,0,0,0,,{\fad(120,160)}not whoever rotates the tires.
+Dialogue: 0,0:13:35.04,0:13:36.20,Sub,,0,0,0,,{\fad(120,160)}As for when,
+Dialogue: 0,0:13:36.30,0:13:38.63,Sub,,0,0,0,,{\fad(120,160)}nobody honest can give you a year.
+Dialogue: 0,0:13:39.18,0:13:40.52,Sub,,0,0,0,,{\fad(120,160)}But Sergey Levine,
+Dialogue: 0,0:13:40.56,0:13:42.43,Sub,,0,0,0,,{\fad(120,160)}whose team built π1,
+Dialogue: 0,0:13:42.56,0:13:44.50,Sub,,0,0,0,,{\fad(120,160)}has a sense of how it will feel.
+Dialogue: 0,0:13:45.15,0:13:46.61,Sub,,0,0,0,,{\fad(120,160)}Right now we're going to see
+Dialogue: 0,0:13:46.65,0:13:49.31,Sub,,0,0,0,,{\fad(120,160)}seemingly slower progress
+Dialogue: 0,0:13:49.35,0:13:50.85,Sub,,0,0,0,,{\fad(120,160)}in terms of robots being around us
+Dialogue: 0,0:13:50.89,0:13:52.25,Sub,,0,0,0,,{\fad(120,160)}until there's enough of them,
+Dialogue: 0,0:13:52.29,0:13:53.29,Sub,,0,0,0,,{\fad(120,160)}and then it takes off.
+Dialogue: 0,0:13:54.06,0:13:56.48,Sub,,0,0,0,,{\fad(120,160)}That slow start hides a trap.
+Dialogue: 0,0:13:56.72,0:13:57.57,Sub,,0,0,0,,{\fad(120,160)}There will be clumsy
+Dialogue: 0,0:13:57.61,0:13:59.69,Sub,,0,0,0,,{\fad(120,160)}clips, missed deadlines,
+Dialogue: 0,0:13:59.73,0:14:00.81,Sub,,0,0,0,,{\fad(120,160)}robots tipping over
+Dialogue: 0,0:14:00.85,0:14:02.13,Sub,,0,0,0,,{\fad(120,160)}in front of crowds.
+Dialogue: 0,0:14:02.45,0:14:04.00,Sub,,0,0,0,,{\fad(120,160)}It will all look like proof
+Dialogue: 0,0:14:04.04,0:14:05.52,Sub,,0,0,0,,{\fad(120,160)}that nothing is happening.
+Dialogue: 0,0:14:05.91,0:14:07.23,Sub,,0,0,0,,{\fad(120,160)}It's really just the stretch
+Dialogue: 0,0:14:07.27,0:14:09.16,Sub,,0,0,0,,{\fad(120,160)}where it's easiest to look away.
+Dialogue: 0,0:14:09.60,0:14:11.10,Sub,,0,0,0,,{\fad(120,160)}And when it does take off,
+Dialogue: 0,0:14:11.21,0:14:12.55,Sub,,0,0,0,,{\fad(120,160)}it may look like this.
+Dialogue: 0,0:14:13.71,0:14:15.75,Sub,,0,0,0,,{\fad(120,160)}Some night in the 2030s.
+Dialogue: 0,0:14:16.14,0:14:17.15,Sub,,0,0,0,,{\fad(120,160)}A warehouse runs
+Dialogue: 0,0:14:17.19,0:14:18.82,Sub,,0,0,0,,{\fad(120,160)}with its lights turned low.
+Dialogue: 0,0:14:19.03,0:14:20.81,Sub,,0,0,0,,{\fad(120,160)}Robots move along the aisles,
+Dialogue: 0,0:14:20.85,0:14:22.08,Sub,,0,0,0,,{\fad(120,160)}picking and packing.
+Dialogue: 0,0:14:22.30,0:14:23.62,Sub,,0,0,0,,{\fad(120,160)}Nobody hauls heavy boxes
+Dialogue: 0,0:14:23.66,0:14:25.01,Sub,,0,0,0,,{\fad(120,160)}until dawn anymore.
+Dialogue: 0,0:14:25.16,0:14:26.81,Sub,,0,0,0,,{\fad(120,160)}Nobody repeats one motion
+Dialogue: 0,0:14:26.85,0:14:28.46,Sub,,0,0,0,,{\fad(120,160)}until a shoulder gives out.
+Dialogue: 0,0:14:28.73,0:14:29.64,Sub,,0,0,0,,{\fad(120,160)}One woman watches
+Dialogue: 0,0:14:29.68,0:14:31.08,Sub,,0,0,0,,{\fad(120,160)}the floor on a screen.
+Dialogue: 0,0:14:31.31,0:14:31.99,Sub,,0,0,0,,{\fad(120,160)}She used to work
+Dialogue: 0,0:14:32.03,0:14:33.23,Sub,,0,0,0,,{\fad(120,160)}these aisles herself.
+Dialogue: 0,0:14:33.53,0:14:35.14,Sub,,0,0,0,,{\fad(120,160)}When the first robot rolled in,
+Dialogue: 0,0:14:35.18,0:14:36.29,Sub,,0,0,0,,{\fad(120,160)}her employer paid her
+Dialogue: 0,0:14:36.33,0:14:37.45,Sub,,0,0,0,,{\fad(120,160)}to learn to run it.
+Dialogue: 0,0:14:37.58,0:14:38.89,Sub,,0,0,0,,{\fad(120,160)}Now her whole job
+Dialogue: 0,0:14:38.93,0:14:40.11,Sub,,0,0,0,,{\fad(120,160)}is the surprises.
+Dialogue: 0,0:14:40.41,0:14:41.64,Sub,,0,0,0,,{\fad(120,160)}A man nearby fixes
+Dialogue: 0,0:14:41.68,0:14:43.08,Sub,,0,0,0,,{\fad(120,160)}a gripper that jammed.
+Dialogue: 0,0:14:43.28,0:14:44.85,Sub,,0,0,0,,{\fad(120,160)}He used to drive a forklift.
+Dialogue: 0,0:14:45.44,0:14:46.95,Sub,,0,0,0,,{\fad(120,160)}Around two in the morning,
+Dialogue: 0,0:14:46.99,0:14:48.25,Sub,,0,0,0,,{\fad(120,160)}a robot meets a torn
+Dialogue: 0,0:14:48.29,0:14:49.89,Sub,,0,0,0,,{\fad(120,160)}box it can't figure out.
+Dialogue: 0,0:14:50.21,0:14:51.73,Sub,,0,0,0,,{\fad(120,160)}She takes over from her chair
+Dialogue: 0,0:14:51.77,0:14:53.93,Sub,,0,0,0,,{\fad(120,160)}and guides it through, once.
+Dialogue: 0,0:14:54.39,0:14:56.00,Sub,,0,0,0,,{\fad(120,160)}By morning, every robot
+Dialogue: 0,0:14:56.04,0:14:57.12,Sub,,0,0,0,,{\fad(120,160)}running that brain,
+Dialogue: 0,0:14:57.16,0:14:59.11,Sub,,0,0,0,,{\fad(120,160)}in every warehouse that uses it,
+Dialogue: 0,0:14:59.15,0:15:00.15,Sub,,0,0,0,,{\fad(120,160)}knows the move.
+Dialogue: 0,0:15:00.42,0:15:01.28,Sub,,0,0,0,,{\fad(120,160)}No memo.
+Dialogue: 0,0:15:01.32,0:15:02.41,Sub,,0,0,0,,{\fad(120,160)}No retraining.
+Dialogue: 0,0:15:02.63,0:15:03.74,Sub,,0,0,0,,{\fad(120,160)}One correction,
+Dialogue: 0,0:15:03.78,0:15:05.49,Sub,,0,0,0,,{\fad(120,160)}everywhere, overnight.
+Dialogue: 0,0:15:05.87,0:15:06.95,Sub,,0,0,0,,{\fad(120,160)}That's what one shared
+Dialogue: 0,0:15:06.99,0:15:08.41,Sub,,0,0,0,,{\fad(120,160)}brain makes possible.
+Dialogue: 0,0:15:08.77,0:15:09.69,Sub,,0,0,0,,{\fad(120,160)}It's also why the night
+Dialogue: 0,0:15:09.73,0:15:11.42,Sub,,0,0,0,,{\fad(120,160)}shift is down to two people.
+Dialogue: 0,0:15:11.90,0:15:14.06,Sub,,0,0,0,,{\fad(120,160)}That night is still years away.
+Dialogue: 0,0:15:14.35,0:15:16.20,Sub,,0,0,0,,{\fad(120,160)}So will you see it coming?
+Dialogue: 0,0:15:17.75,0:15:18.97,Sub,,0,0,0,,{\fad(120,160)}You will, if you
+Dialogue: 0,0:15:19.01,0:15:20.24,Sub,,0,0,0,,{\fad(120,160)}watch the right thing.
+Dialogue: 0,0:15:20.36,0:15:21.34,Sub,,0,0,0,,{\fad(120,160)}Skip the dancing
+Dialogue: 0,0:15:21.38,0:15:22.66,Sub,,0,0,0,,{\fad(120,160)}and the launch events.
+Dialogue: 0,0:15:22.70,0:15:24.07,Sub,,0,0,0,,{\fad(120,160)}Those can be staged.
+Dialogue: 0,0:15:24.32,0:15:25.97,Sub,,0,0,0,,{\fad(120,160)}Watch one number instead:
+Dialogue: 0,0:15:26.18,0:15:27.26,Sub,,0,0,0,,{\fad(120,160)}the longest chore
+Dialogue: 0,0:15:27.30,0:15:28.30,Sub,,0,0,0,,{\fad(120,160)}a robot can tackle
+Dialogue: 0,0:15:28.34,0:15:30.35,Sub,,0,0,0,,{\fad(120,160)}by itself, somewhere new.
+Dialogue: 0,0:15:30.60,0:15:31.53,Sub,,0,0,0,,{\fad(120,160)}You don't need research
+Dialogue: 0,0:15:31.57,0:15:32.52,Sub,,0,0,0,,{\fad(120,160)}reports for that.
+Dialogue: 0,0:15:32.56,0:15:34.25,Sub,,0,0,0,,{\fad(120,160)}You can follow it from your couch.
+Dialogue: 0,0:15:34.48,0:15:35.69,Sub,,0,0,0,,{\fad(120,160)}When the next robot video
+Dialogue: 0,0:15:35.73,0:15:37.68,Sub,,0,0,0,,{\fad(120,160)}goes around, look closer.
+Dialogue: 0,0:15:37.92,0:15:38.99,Sub,,0,0,0,,{\fad(120,160)}Is it one take?
+Dialogue: 0,0:15:39.19,0:15:40.95,Sub,,0,0,0,,{\fad(120,160)}Is the place new to the robot?
+Dialogue: 0,0:15:41.10,0:15:42.40,Sub,,0,0,0,,{\fad(120,160)}Is anyone steering?
+Dialogue: 0,0:15:42.64,0:15:43.67,Sub,,0,0,0,,{\fad(120,160)}If it passes,
+Dialogue: 0,0:15:43.71,0:15:45.52,Sub,,0,0,0,,{\fad(120,160)}see how long it keeps going.
+Dialogue: 0,0:15:46.08,0:15:48.67,Sub,,0,0,0,,{\fad(120,160)}Today, the answer is minutes,
+Dialogue: 0,0:15:48.75,0:15:50.27,Sub,,0,0,0,,{\fad(120,160)}about one chore's worth.
+Dialogue: 0,0:15:50.77,0:15:52.07,Sub,,0,0,0,,{\fad(120,160)}The day it's hours,
+Dialogue: 0,0:15:52.11,0:15:53.92,Sub,,0,0,0,,{\fad(120,160)}robots can start taking on whole
+Dialogue: 0,0:15:53.96,0:15:55.64,Sub,,0,0,0,,{\fad(120,160)}shifts of work that never
+Dialogue: 0,0:15:55.68,0:15:57.25,Sub,,0,0,0,,{\fad(120,160)}goes the same way twice.
+Dialogue: 0,0:15:57.81,0:15:58.99,Sub,,0,0,0,,{\fad(120,160)}Now measure your own
+Dialogue: 0,0:15:59.03,0:16:00.50,Sub,,0,0,0,,{\fad(120,160)}job against that number.
+Dialogue: 0,0:16:00.83,0:16:02.39,Sub,,0,0,0,,{\fad(120,160)}Think of the messiest problem
+Dialogue: 0,0:16:02.43,0:16:03.94,Sub,,0,0,0,,{\fad(120,160)}you sorted out last week.
+Dialogue: 0,0:16:04.21,0:16:05.20,Sub,,0,0,0,,{\fad(120,160)}How long did it take,
+Dialogue: 0,0:16:05.24,0:16:08.27,Sub,,0,0,0,,{\fad(120,160)}from "that's odd" to "fixed"?
+Dialogue: 0,0:16:08.69,0:16:09.51,Sub,,0,0,0,,{\fad(120,160)}Maybe it was a quick
+Dialogue: 0,0:16:09.55,0:16:10.87,Sub,,0,0,0,,{\fad(120,160)}fix before lunch.
+Dialogue: 0,0:16:11.07,0:16:12.93,Sub,,0,0,0,,{\fad(120,160)}Maybe it ate your whole week.
+Dialogue: 0,0:16:13.34,0:16:14.37,Sub,,0,0,0,,{\fad(120,160)}When a robot can go
+Dialogue: 0,0:16:14.41,0:16:15.75,Sub,,0,0,0,,{\fad(120,160)}that long on its own,
+Dialogue: 0,0:16:15.79,0:16:17.54,Sub,,0,0,0,,{\fad(120,160)}somewhere new, work like
+Dialogue: 0,0:16:17.58,0:16:19.37,Sub,,0,0,0,,{\fad(120,160)}yours is within its reach.
+Dialogue: 0,0:16:19.63,0:16:21.45,Sub,,0,0,0,,{\fad(120,160)}The longer those problems run,
+Dialogue: 0,0:16:21.49,0:16:23.36,Sub,,0,0,0,,{\fad(120,160)}the later a robot gets there.
+Dialogue: 0,0:16:23.59,0:16:24.37,Sub,,0,0,0,,{\fad(120,160)}You'll know before
+Dialogue: 0,0:16:24.41,0:16:25.54,Sub,,0,0,0,,{\fad(120,160)}the headlines do.
+Dialogue: 0,0:16:26.13,0:16:28.34,Sub,,0,0,0,,{\fad(120,160)}Some year, a robot will walk into
+Dialogue: 0,0:16:28.38,0:16:29.91,Sub,,0,0,0,,{\fad(120,160)}a stranger's home and make
+Dialogue: 0,0:16:29.95,0:16:31.22,Sub,,0,0,0,,{\fad(120,160)}that cup of coffee.
+Dialogue: 0,0:16:31.53,0:16:34.12,Sub,,0,0,0,,{\fad(120,160)}On its own, every single time.
+Dialogue: 0,0:16:34.48,0:16:36.42,Sub,,0,0,0,,{\fad(120,160)}Wozniak was right about how.
+Dialogue: 0,0:16:36.68,0:16:38.48,Sub,,0,0,0,,{\fad(120,160)}He was wrong about never.
+Dialogue: 0,0:16:38.89,0:16:40.48,Sub,,0,0,0,,{\fad(120,160)}So tonight, when you yank
+Dialogue: 0,0:16:40.52,0:16:42.21,Sub,,0,0,0,,{\fad(120,160)}open that sticking drawer,
+Dialogue: 0,0:16:42.36,0:16:43.99,Sub,,0,0,0,,{\fad(120,160)}watch your hand for a second.
+Dialogue: 0,0:16:44.22,0:16:45.26,Sub,,0,0,0,,{\fad(120,160)}The little lift.
+Dialogue: 0,0:16:45.32,0:16:46.48,Sub,,0,0,0,,{\fad(120,160)}The extra tug.
+Dialogue: 0,0:16:46.94,0:16:49.04,Sub,,0,0,0,,{\fad(120,160)}That trick is still yours alone.
+Dialogue: 0,0:16:49.49,0:16:51.27,Sub,,0,0,0,,{\fad(120,160)}The mind arrived first.
+Dialogue: 0,0:16:51.49,0:16:53.29,Sub,,0,0,0,,{\fad(120,160)}The hands are next.
+Dialogue: 0,0:16:54.29,0:16:55.50,Sub,,0,0,0,,{\fad(120,160)}This channel will keep
+Dialogue: 0,0:16:55.54,0:16:57.12,Sub,,0,0,0,,{\fad(120,160)}watching that number with you,
+Dialogue: 0,0:16:57.21,0:16:58.88,Sub,,0,0,0,,{\fad(120,160)}for one simple goal:
+Dialogue: 0,0:16:59.08,0:17:00.82,Sub,,0,0,0,,{\fad(120,160)}a superintelligence that turns
+Dialogue: 0,0:17:00.86,0:17:02.43,Sub,,0,0,0,,{\fad(120,160)}out well for everybody,
+Dialogue: 0,0:17:02.56,0:17:03.85,Sub,,0,0,0,,{\fad(120,160)}at every kitchen counter
+Dialogue: 0,0:17:03.89,0:17:05.35,Sub,,0,0,0,,{\fad(120,160)}and on every job.
+Dialogue: 0,0:17:05.56,0:17:06.69,Sub,,0,0,0,,{\fad(120,160)}Will you watch with us?
+Dialogue: 0,0:17:06.87,0:17:07.87,Sub,,0,0,0,,{\fad(120,160)}Subscribe.
+Dialogue: 0,0:17:08.30,0:17:09.43,Sub,,0,0,0,,{\fad(120,160)}Want to learn how films
+Dialogue: 0,0:17:09.47,0:17:10.55,Sub,,0,0,0,,{\fad(120,160)}like this are made?
+Dialogue: 0,0:17:10.84,0:17:12.53,Sub,,0,0,0,,{\fad(120,160)}I will share my knowledge soon.
+Dialogue: 0,0:17:12.69,0:17:13.48,Sub,,0,0,0,,{\fad(120,160)}The waitlist is in
+Dialogue: 0,0:17:13.52,0:17:14.81,Sub,,0,0,0,,{\fad(120,160)}the pinned comment.

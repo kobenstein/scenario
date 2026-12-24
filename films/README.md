@@ -6,7 +6,7 @@ Ein Ordner pro Film, Name `NN-titel` (NN = feste Filmnummer, Titel wie auf YouTu
 NN-titel/
   README.md       Link, Datum, Herkunft, was nicht im Repo liegt
   skript/         Off-Text (vo-vN.txt), Text, Gerüst, Faktenzettel, Faktencheck, clips.json (je neueste Fassung)
-  code/           Animations-Code: film.mjs, engine.mjs, scenes/, lib/, audio/*.json (Timing), render.mjs
+  code/           Animations-Code: film.mjs, scenes/, lib/, docs/ (Bewegungsplan, Shotliste, Kritik), audio/*.json (Timing); gezeichnet mit bausatz/, bis #123 mit eigener engine.mjs
   verpackung/     youtube.md (Titel, Beschreibung, Tags), Thumbnail-Varianten A/B/C, Notizen
 ```
 

@@ -1,0 +1,2464 @@
+1
+00:00:00,720 --> 00:00:02,620
+Artificial intelligence robots
+
+2
+00:00:02,660 --> 00:00:05,080
+just had their ChatGPT moment.
+
+3
+00:00:05,400 --> 00:00:06,470
+Picture a robot at your
+
+4
+00:00:06,510 --> 00:00:07,910
+kitchen counter tonight.
+
+5
+00:00:08,020 --> 00:00:09,120
+It yanks open the drawer
+
+6
+00:00:09,160 --> 00:00:10,460
+that always sticks,
+
+7
+00:00:10,500 --> 00:00:11,420
+finds the pans,
+
+8
+00:00:11,460 --> 00:00:12,610
+and cooks your dinner.
+
+9
+00:00:12,730 --> 00:00:13,830
+It never has to ask
+
+10
+00:00:13,870 --> 00:00:14,960
+where anything is.
+
+11
+00:00:15,060 --> 00:00:16,340
+It could give you back every
+
+12
+00:00:16,380 --> 00:00:18,040
+evening you lose to chores.
+
+13
+00:00:18,140 --> 00:00:19,400
+Or it could take the work
+
+14
+00:00:19,440 --> 00:00:20,860
+that pays for that kitchen.
+
+15
+00:00:21,040 --> 00:00:22,290
+On a construction site,
+
+16
+00:00:22,330 --> 00:00:23,620
+behind a coffee counter,
+
+17
+00:00:23,660 --> 00:00:24,750
+in an auto shop.
+
+18
+00:00:25,350 --> 00:00:26,390
+When a machine can do
+
+19
+00:00:26,430 --> 00:00:27,790
+what your hands do,
+
+20
+00:00:28,030 --> 00:00:29,390
+will you see it coming,
+
+21
+00:00:29,480 --> 00:00:32,160
+or will it go the way ChatGPT did?
+
+22
+00:00:32,480 --> 00:00:34,000
+Nothing, nothing,
+
+23
+00:00:34,040 --> 00:00:35,400
+and then it's everywhere.
+
+24
+00:00:35,880 --> 00:00:37,750
+Apple co-founder Steve Wozniak
+
+25
+00:00:37,790 --> 00:00:38,860
+was sure that day
+
+26
+00:00:38,900 --> 00:00:40,120
+would never come.
+
+27
+00:00:40,330 --> 00:00:41,500
+No robot would walk
+
+28
+00:00:41,540 --> 00:00:42,340
+into a stranger's
+
+29
+00:00:42,380 --> 00:00:44,140
+house and make a cup of coffee.
+
+30
+00:00:44,360 --> 00:00:45,360
+"Never."
+
+31
+00:00:45,660 --> 00:00:47,290
+A robot was just brought into
+
+32
+00:00:47,330 --> 00:00:48,300
+a stranger's home
+
+33
+00:00:48,340 --> 00:00:49,580
+and given a recipe.
+
+34
+00:00:49,860 --> 00:00:50,820
+It had never cooked
+
+35
+00:00:50,860 --> 00:00:52,240
+that mix of ingredients.
+
+36
+00:00:52,330 --> 00:00:53,590
+Nobody steered it.
+
+37
+00:00:53,630 --> 00:00:55,350
+The camera never cut away.
+
+38
+00:00:55,950 --> 00:00:57,610
+It made the meal.
+
+39
+00:00:58,260 --> 00:00:59,700
+The robot wasn't explicitly
+
+40
+00:00:59,740 --> 00:01:01,010
+trained for this prompt,
+
+41
+00:01:01,050 --> 00:01:02,620
+and it has never seen this kitchen
+
+42
+00:01:02,660 --> 00:01:04,850
+or these specific items before.
+
+43
+00:01:05,650 --> 00:01:06,690
+And listen to why
+
+44
+00:01:06,730 --> 00:01:08,540
+Wozniak was so sure.
+
+45
+00:01:08,870 --> 00:01:10,330
+To manage it, he said,
+
+46
+00:01:10,460 --> 00:01:11,110
+a machine would
+
+47
+00:01:11,150 --> 00:01:12,510
+have to watch how other
+
+48
+00:01:12,550 --> 00:01:13,970
+people make coffee.
+
+49
+00:01:14,130 --> 00:01:15,800
+And no machine, he figured,
+
+50
+00:01:15,840 --> 00:01:17,520
+could ever learn like that.
+
+51
+00:01:17,930 --> 00:01:19,420
+Watching people is roughly
+
+52
+00:01:19,460 --> 00:01:21,250
+how robots learn today.
+
+53
+00:01:21,590 --> 00:01:22,650
+That points to something
+
+54
+00:01:22,690 --> 00:01:24,450
+most people get backwards.
+
+55
+00:01:24,690 --> 00:01:25,840
+The body was never
+
+56
+00:01:25,880 --> 00:01:26,950
+the main problem.
+
+57
+00:01:27,230 --> 00:01:29,670
+The mind that runs the hands was.
+
+58
+00:01:30,030 --> 00:01:31,880
+And that mind failed the moment
+
+59
+00:01:31,920 --> 00:01:33,410
+a room was unfamiliar.
+
+60
+00:01:34,010 --> 00:01:35,010
+The chatbots got their
+
+61
+00:01:35,050 --> 00:01:36,690
+mind a few years ago.
+
+62
+00:01:36,950 --> 00:01:37,990
+Robots are getting
+
+63
+00:01:38,030 --> 00:01:39,420
+theirs right now.
+
+64
+00:01:39,710 --> 00:01:41,930
+And one number shows how fast.
+
+65
+00:01:42,180 --> 00:01:43,060
+It's worth knowing,
+
+66
+00:01:43,100 --> 00:01:44,090
+because one day
+
+67
+00:01:44,130 --> 00:01:44,870
+you'll measure your
+
+68
+00:01:44,910 --> 00:01:46,450
+own job against it.
+
+69
+00:01:47,580 --> 00:01:48,990
+The robot in that kitchen
+
+70
+00:01:49,030 --> 00:01:51,390
+runs on a brain called π1,
+
+71
+00:01:51,430 --> 00:01:52,090
+from a company
+
+72
+00:01:52,130 --> 00:01:54,150
+called Physical Intelligence.
+
+73
+00:01:54,420 --> 00:01:55,450
+A person steers
+
+74
+00:01:55,490 --> 00:01:56,750
+the robot through a chore
+
+75
+00:01:56,790 --> 00:01:58,150
+by remote control,
+
+76
+00:01:58,200 --> 00:01:59,590
+and a clock runs.
+
+77
+00:01:59,850 --> 00:02:01,620
+Then the robot tries the same
+
+78
+00:02:01,660 --> 00:02:03,860
+chore with nobody at the controls.
+
+79
+00:02:04,090 --> 00:02:04,950
+Its number is the
+
+80
+00:02:04,990 --> 00:02:06,210
+longest chore where
+
+81
+00:02:06,250 --> 00:02:07,410
+it gets at least half
+
+82
+00:02:07,450 --> 00:02:09,010
+the job done by itself.
+
+83
+00:02:09,390 --> 00:02:11,680
+In 2025, the company's brain
+
+84
+00:02:11,720 --> 00:02:13,600
+managed about eight seconds.
+
+85
+00:02:13,800 --> 00:02:16,110
+This past April, about forty.
+
+86
+00:02:16,430 --> 00:02:19,080
+π1: nearly seven minutes.
+
+87
+00:02:19,670 --> 00:02:22,000
+Eight seconds is a single motion.
+
+88
+00:02:22,250 --> 00:02:24,500
+Seven minutes is a whole chore,
+
+89
+00:02:24,580 --> 00:02:26,720
+one small decision after another.
+
+90
+00:02:27,160 --> 00:02:28,250
+From forty seconds
+
+91
+00:02:28,290 --> 00:02:29,510
+to seven minutes:
+
+92
+00:02:29,690 --> 00:02:31,160
+ten times longer.
+
+93
+00:02:31,320 --> 00:02:32,990
+In just eight months.
+
+94
+00:02:33,280 --> 00:02:34,360
+Sergey Levine,
+
+95
+00:02:34,400 --> 00:02:35,390
+a Berkeley professor
+
+96
+00:02:35,430 --> 00:02:37,030
+who co-founded the company,
+
+97
+00:02:37,170 --> 00:02:38,630
+says robots are progressing
+
+98
+00:02:38,670 --> 00:02:40,570
+faster than he would have thought.
+
+99
+00:02:41,150 --> 00:02:42,920
+In that stranger's house,
+
+100
+00:02:43,040 --> 00:02:44,380
+π1 also unpacked
+
+101
+00:02:44,420 --> 00:02:45,510
+the groceries and put
+
+102
+00:02:45,550 --> 00:02:46,580
+away the laundry.
+
+103
+00:02:46,910 --> 00:02:49,090
+To be fair, it got extra practice
+
+104
+00:02:49,130 --> 00:02:51,050
+in chores like these beforehand.
+
+105
+00:02:51,210 --> 00:02:52,800
+Never in that house, though.
+
+106
+00:02:52,950 --> 00:02:53,810
+And it doesn't get
+
+107
+00:02:53,850 --> 00:02:55,270
+it right every time.
+
+108
+00:02:55,560 --> 00:02:56,450
+Seven minutes may
+
+109
+00:02:56,490 --> 00:02:58,090
+still sound modest.
+
+110
+00:02:58,130 --> 00:02:59,170
+Your dishwasher runs
+
+111
+00:02:59,210 --> 00:03:00,280
+longer than that.
+
+112
+00:03:00,500 --> 00:03:02,440
+But set it beside one other clock,
+
+113
+00:03:02,480 --> 00:03:03,920
+and seven minutes is already
+
+114
+00:03:03,960 --> 00:03:06,430
+past the moment ChatGPT was born.
+
+115
+00:03:06,690 --> 00:03:08,030
+So if robot brains can
+
+116
+00:03:08,070 --> 00:03:09,670
+move this fast now,
+
+117
+00:03:09,800 --> 00:03:11,460
+why did something this ordinary
+
+118
+00:03:11,500 --> 00:03:13,400
+stay out of reach for decades?
+
+119
+00:03:15,050 --> 00:03:16,320
+Think about what your body
+
+120
+00:03:16,360 --> 00:03:17,960
+does without asking you.
+
+121
+00:03:18,400 --> 00:03:19,740
+Keeping your balance.
+
+122
+00:03:19,880 --> 00:03:21,510
+Gripping a wet glass.
+
+123
+00:03:21,610 --> 00:03:22,680
+Noticing that a paper
+
+124
+00:03:22,720 --> 00:03:24,240
+bag is about to tear.
+
+125
+00:03:24,420 --> 00:03:25,140
+You learned all
+
+126
+00:03:25,180 --> 00:03:26,480
+of that as a toddler,
+
+127
+00:03:26,520 --> 00:03:28,650
+through endless clumsy tries,
+
+128
+00:03:28,690 --> 00:03:30,590
+long before you had words for it.
+
+129
+00:03:30,810 --> 00:03:32,480
+Every spoon you threw from a high
+
+130
+00:03:32,520 --> 00:03:34,070
+chair was an experiment.
+
+131
+00:03:34,330 --> 00:03:35,580
+Machines never had
+
+132
+00:03:35,620 --> 00:03:36,890
+a toddler phase.
+
+133
+00:03:36,960 --> 00:03:38,540
+And unlike the chatbots,
+
+134
+00:03:38,580 --> 00:03:40,090
+they had nothing to read.
+
+135
+00:03:40,690 --> 00:03:41,630
+The chatbots learned
+
+136
+00:03:41,670 --> 00:03:42,600
+from a library
+
+137
+00:03:42,640 --> 00:03:44,890
+almost too big to imagine.
+
+138
+00:03:45,170 --> 00:03:47,890
+Every article, every forum post,
+
+139
+00:03:47,930 --> 00:03:50,690
+every recipe anyone ever typed.
+
+140
+00:03:51,020 --> 00:03:52,150
+If you sat down to read
+
+141
+00:03:52,190 --> 00:03:53,680
+the text they learned from,
+
+142
+00:03:53,720 --> 00:03:54,270
+it would take you
+
+143
+00:03:54,310 --> 00:03:56,550
+about 100,000 years.
+
+144
+00:03:56,880 --> 00:03:57,850
+That's longer than there
+
+145
+00:03:57,890 --> 00:03:59,090
+have been farms.
+
+146
+00:03:59,530 --> 00:04:00,230
+Now go looking
+
+147
+00:04:00,270 --> 00:04:01,990
+for the library of movement.
+
+148
+00:04:02,270 --> 00:04:03,270
+How a hand turns
+
+149
+00:04:03,310 --> 00:04:04,740
+a sock inside out.
+
+150
+00:04:05,000 --> 00:04:05,910
+How hard you can
+
+151
+00:04:05,950 --> 00:04:07,730
+squeeze a ripe tomato.
+
+152
+00:04:08,050 --> 00:04:09,220
+How you catch a glass
+
+153
+00:04:09,260 --> 00:04:10,860
+that has started to slide.
+
+154
+00:04:11,440 --> 00:04:12,890
+Ask Deepak Pathak,
+
+155
+00:04:12,930 --> 00:04:13,880
+who runs a company
+
+156
+00:04:13,920 --> 00:04:15,510
+that builds robot brains,
+
+157
+00:04:15,550 --> 00:04:16,870
+where to find it.
+
+158
+00:04:17,610 --> 00:04:18,430
+We have no data.
+
+159
+00:04:18,470 --> 00:04:19,470
+There is no internet
+
+160
+00:04:19,510 --> 00:04:20,740
+of robotics data.
+
+161
+00:04:21,590 --> 00:04:23,970
+Nobody ever wrote any of it down.
+
+162
+00:04:24,260 --> 00:04:26,770
+It lived only inside human bodies.
+
+163
+00:04:27,090 --> 00:04:29,310
+For a robot, that meant every new
+
+164
+00:04:29,350 --> 00:04:30,610
+kitchen was a first
+
+165
+00:04:30,650 --> 00:04:31,790
+day on the job.
+
+166
+00:04:32,930 --> 00:04:34,250
+For decades, then,
+
+167
+00:04:34,290 --> 00:04:35,460
+robots did the one
+
+168
+00:04:35,500 --> 00:04:36,560
+thing they could.
+
+169
+00:04:36,810 --> 00:04:37,930
+They repeated.
+
+170
+00:04:38,250 --> 00:04:40,560
+A factory arm welds the same spot
+
+171
+00:04:40,600 --> 00:04:41,900
+on the same car,
+
+172
+00:04:41,950 --> 00:04:43,710
+all day, every day.
+
+173
+00:04:44,020 --> 00:04:45,570
+Move the car a hand's width,
+
+174
+00:04:45,610 --> 00:04:46,970
+and it welds thin air.
+
+175
+00:04:47,210 --> 00:04:49,200
+And yet you've seen the videos.
+
+176
+00:04:49,360 --> 00:04:50,790
+Humanoids dancing,
+
+177
+00:04:50,830 --> 00:04:52,120
+doing backflips,
+
+178
+00:04:52,160 --> 00:04:53,910
+serving drinks at parties.
+
+179
+00:04:54,410 --> 00:04:56,350
+You may have suspected a trick.
+
+180
+00:04:56,630 --> 00:04:58,220
+Often, you'd be right.
+
+181
+00:04:58,520 --> 00:04:59,420
+Two years ago,
+
+182
+00:04:59,460 --> 00:05:01,010
+at a big Tesla event,
+
+183
+00:05:01,050 --> 00:05:02,840
+Optimus robots poured drinks
+
+184
+00:05:02,880 --> 00:05:04,350
+and chatted with guests.
+
+185
+00:05:04,660 --> 00:05:05,860
+People behind the scenes
+
+186
+00:05:05,900 --> 00:05:06,960
+were steering them.
+
+187
+00:05:07,540 --> 00:05:08,290
+But look at what
+
+188
+00:05:08,330 --> 00:05:09,880
+that trick gives away.
+
+189
+00:05:10,180 --> 00:05:11,990
+With a person at the controls,
+
+190
+00:05:12,030 --> 00:05:13,600
+the body could do the job.
+
+191
+00:05:13,830 --> 00:05:15,610
+Only the mind was borrowed.
+
+192
+00:05:15,990 --> 00:05:17,180
+Rodney Brooks has spent
+
+193
+00:05:17,220 --> 00:05:19,130
+a career building robots.
+
+194
+00:05:19,370 --> 00:05:20,640
+He co-founded the company
+
+195
+00:05:20,680 --> 00:05:22,310
+behind the Roomba and,
+
+196
+00:05:22,350 --> 00:05:24,260
+much later, one whose robots
+
+197
+00:05:24,300 --> 00:05:25,980
+look nothing like people.
+
+198
+00:05:26,590 --> 00:05:28,000
+He says that kind of remote
+
+199
+00:05:28,040 --> 00:05:30,010
+control hasn't gone away.
+
+200
+00:05:30,660 --> 00:05:31,810
+Some of the companies are saying
+
+201
+00:05:31,850 --> 00:05:32,850
+we're doing deployments
+
+202
+00:05:32,890 --> 00:05:33,970
+in the home.
+
+203
+00:05:34,010 --> 00:05:35,360
+Oh, and by the way,
+
+204
+00:05:35,400 --> 00:05:37,160
+they're being teleoped remotely.
+
+205
+00:05:37,910 --> 00:05:39,830
+Brooks calls himself completely
+
+206
+00:05:39,870 --> 00:05:41,720
+positive about robots.
+
+207
+00:05:41,850 --> 00:05:42,830
+Yet he has bet
+
+208
+00:05:42,870 --> 00:05:44,960
+that even after 2036,
+
+209
+00:05:45,000 --> 00:05:46,160
+the skill of robot
+
+210
+00:05:46,200 --> 00:05:47,720
+hands on the job will still
+
+211
+00:05:47,760 --> 00:05:49,990
+be pathetic compared to yours.
+
+212
+00:05:50,480 --> 00:05:51,540
+It's easy to conclude
+
+213
+00:05:51,580 --> 00:05:53,730
+that robots are flashy toys,
+
+214
+00:05:53,770 --> 00:05:55,760
+decades away from real work.
+
+215
+00:05:56,010 --> 00:05:57,180
+And that if you earn your living
+
+216
+00:05:57,220 --> 00:05:59,370
+with your hands, you're safe.
+
+217
+00:05:59,960 --> 00:06:01,330
+Except humanoids have
+
+218
+00:06:01,370 --> 00:06:02,740
+already clocked in.
+
+219
+00:06:02,930 --> 00:06:04,490
+At BMW's car plant
+
+220
+00:06:04,530 --> 00:06:05,760
+in South Carolina,
+
+221
+00:06:05,800 --> 00:06:06,610
+they worked real
+
+222
+00:06:06,650 --> 00:06:08,360
+shifts for half a year.
+
+223
+00:06:08,670 --> 00:06:09,950
+Their maker says they handled
+
+224
+00:06:09,990 --> 00:06:12,320
+more than 90,000 parts.
+
+225
+00:06:12,550 --> 00:06:13,490
+No party.
+
+226
+00:06:13,530 --> 00:06:14,650
+No audience.
+
+227
+00:06:14,690 --> 00:06:15,700
+Just the job.
+
+228
+00:06:15,960 --> 00:06:17,740
+Yes, robots can work now.
+
+229
+00:06:17,780 --> 00:06:19,940
+But so far, only where every
+
+230
+00:06:19,980 --> 00:06:21,570
+day looks like the last.
+
+231
+00:06:21,810 --> 00:06:22,920
+For anything new,
+
+232
+00:06:22,960 --> 00:06:24,730
+a robot needs examples.
+
+233
+00:06:24,910 --> 00:06:26,660
+Show a robot enough kitchens,
+
+234
+00:06:26,700 --> 00:06:27,920
+and the next one stops
+
+235
+00:06:27,960 --> 00:06:28,970
+being a stranger.
+
+236
+00:06:29,530 --> 00:06:30,570
+So where are
+
+237
+00:06:30,610 --> 00:06:31,800
+artificial intelligence
+
+238
+00:06:31,840 --> 00:06:34,180
+robots on that ChatGPT path?
+
+239
+00:06:34,600 --> 00:06:36,300
+Still at nothing, nothing?
+
+240
+00:06:36,360 --> 00:06:37,880
+Or closer to everywhere
+
+241
+00:06:37,920 --> 00:06:38,920
+than it looks?
+
+242
+00:06:39,160 --> 00:06:40,850
+Your evenings and your paycheck
+
+243
+00:06:40,890 --> 00:06:42,620
+both hang on the answer.
+
+244
+00:06:44,170 --> 00:06:46,080
+Two clues say it's closer.
+
+245
+00:06:46,250 --> 00:06:48,160
+The first is in the factories.
+
+246
+00:06:48,360 --> 00:06:50,160
+Between January and June,
+
+247
+00:06:50,200 --> 00:06:51,620
+they shipped a new humanoid
+
+248
+00:06:51,660 --> 00:06:53,970
+robot roughly every ten minutes,
+
+249
+00:06:54,010 --> 00:06:55,320
+day and night.
+
+250
+00:06:55,560 --> 00:06:57,070
+That's more than five times
+
+251
+00:06:57,110 --> 00:06:58,670
+the pace of a year earlier.
+
+252
+00:06:58,930 --> 00:07:00,510
+Why build so many bodies
+
+253
+00:07:00,550 --> 00:07:02,010
+before the minds are ready?
+
+254
+00:07:02,330 --> 00:07:03,680
+Because every robot out
+
+255
+00:07:03,720 --> 00:07:05,900
+in the world collects experience.
+
+256
+00:07:06,030 --> 00:07:08,280
+More robots make a better brain.
+
+257
+00:07:08,450 --> 00:07:10,850
+A better brain sells more robots.
+
+258
+00:07:11,420 --> 00:07:13,180
+Sergey Levine wants one
+
+259
+00:07:13,220 --> 00:07:15,020
+brain for many bodies.
+
+260
+00:07:15,250 --> 00:07:17,200
+Then what one robot learns,
+
+261
+00:07:17,240 --> 00:07:18,320
+every robot running
+
+262
+00:07:18,360 --> 00:07:19,800
+that brain can use.
+
+263
+00:07:20,020 --> 00:07:21,630
+Deepak Pathak is chasing
+
+264
+00:07:21,670 --> 00:07:23,030
+the same prize:
+
+265
+00:07:23,300 --> 00:07:26,320
+any robot, any task, one brain.
+
+266
+00:07:26,590 --> 00:07:27,990
+Whoever gets that loop turning
+
+267
+00:07:28,030 --> 00:07:30,600
+first may be very hard to catch.
+
+268
+00:07:30,710 --> 00:07:32,850
+So nobody can afford to wait.
+
+269
+00:07:33,370 --> 00:07:35,160
+Then there's the second clue,
+
+270
+00:07:35,310 --> 00:07:36,810
+that other clock.
+
+271
+00:07:37,100 --> 00:07:38,640
+Researchers time chatbots
+
+272
+00:07:38,680 --> 00:07:39,930
+in a similar way:
+
+273
+00:07:40,190 --> 00:07:41,150
+how long a computer
+
+274
+00:07:41,190 --> 00:07:42,730
+task takes a person,
+
+275
+00:07:42,770 --> 00:07:44,010
+and whether the chatbot
+
+276
+00:07:44,050 --> 00:07:45,130
+can do it alone.
+
+277
+00:07:45,390 --> 00:07:46,380
+Put the robot numbers
+
+278
+00:07:46,420 --> 00:07:47,450
+next to theirs,
+
+279
+00:07:47,490 --> 00:07:49,880
+and something uncanny appears.
+
+280
+00:07:50,090 --> 00:07:51,710
+When ChatGPT launched,
+
+281
+00:07:51,750 --> 00:07:53,350
+the model behind it could manage
+
+282
+00:07:53,390 --> 00:07:54,750
+tasks that take a person
+
+283
+00:07:54,790 --> 00:07:56,680
+about thirty-six seconds.
+
+284
+00:07:56,910 --> 00:07:59,520
+April's robot brain: about forty.
+
+285
+00:07:59,710 --> 00:08:02,400
+π1: nearly seven minutes.
+
+286
+00:08:02,960 --> 00:08:04,310
+Code and laundry are
+
+287
+00:08:04,350 --> 00:08:05,980
+different kinds of work,
+
+288
+00:08:06,020 --> 00:08:07,330
+on different tests.
+
+289
+00:08:07,670 --> 00:08:08,830
+But on that clock,
+
+290
+00:08:08,870 --> 00:08:10,430
+robot brains now stand
+
+291
+00:08:10,470 --> 00:08:11,690
+where chatbots stood
+
+292
+00:08:11,730 --> 00:08:13,780
+the day ChatGPT arrived.
+
+293
+00:08:14,070 --> 00:08:17,150
+And π1 is already well past it.
+
+294
+00:08:17,760 --> 00:08:19,530
+Artificial intelligence robots
+
+295
+00:08:19,570 --> 00:08:20,430
+are one step
+
+296
+00:08:20,470 --> 00:08:22,310
+toward something much bigger:
+
+297
+00:08:22,460 --> 00:08:23,990
+superintelligence.
+
+298
+00:08:24,180 --> 00:08:25,460
+This channel is here to help
+
+299
+00:08:25,500 --> 00:08:27,280
+it end well for everybody,
+
+300
+00:08:27,420 --> 00:08:28,060
+every pair of
+
+301
+00:08:28,100 --> 00:08:29,510
+working hands included.
+
+302
+00:08:29,770 --> 00:08:31,290
+Does that matter to you, too?
+
+303
+00:08:31,520 --> 00:08:32,590
+Then subscribe.
+
+304
+00:08:33,150 --> 00:08:34,270
+Want to learn how films
+
+305
+00:08:34,310 --> 00:08:35,400
+like this are made?
+
+306
+00:08:35,700 --> 00:08:37,380
+I will share my knowledge soon.
+
+307
+00:08:37,530 --> 00:08:38,330
+The waitlist is in
+
+308
+00:08:38,370 --> 00:08:39,650
+the pinned comment.
+
+309
+00:08:40,800 --> 00:08:42,120
+You probably remember your
+
+310
+00:08:42,160 --> 00:08:44,470
+first chat with ChatGPT.
+
+311
+00:08:44,710 --> 00:08:45,900
+Maybe you laughed.
+
+312
+00:08:46,090 --> 00:08:48,200
+Maybe you felt a little uneasy.
+
+313
+00:08:48,490 --> 00:08:49,670
+It made things up.
+
+314
+00:08:49,730 --> 00:08:50,650
+It lost the thread
+
+315
+00:08:50,690 --> 00:08:51,870
+in long answers.
+
+316
+00:08:51,970 --> 00:08:53,330
+And it still changed what
+
+317
+00:08:53,370 --> 00:08:55,110
+you expected from a computer.
+
+318
+00:08:55,580 --> 00:08:56,930
+You know what came next.
+
+319
+00:08:57,020 --> 00:08:58,120
+Drafting emails.
+
+320
+00:08:58,160 --> 00:08:58,950
+Writing code.
+
+321
+00:08:58,990 --> 00:09:00,430
+Helping with homework.
+
+322
+00:09:00,740 --> 00:09:01,710
+A toy you tested
+
+323
+00:09:01,750 --> 00:09:03,210
+with silly questions became
+
+324
+00:09:03,250 --> 00:09:04,270
+something people work
+
+325
+00:09:04,310 --> 00:09:05,650
+beside every day.
+
+326
+00:09:06,050 --> 00:09:07,540
+The robot in that kitchen may
+
+327
+00:09:07,580 --> 00:09:10,030
+be that first chat, for bodies.
+
+328
+00:09:10,350 --> 00:09:11,740
+In the labs, at least,
+
+329
+00:09:11,780 --> 00:09:14,100
+the nothing, nothing part is over.
+
+330
+00:09:14,650 --> 00:09:16,840
+But a curve is not a kitchen.
+
+331
+00:09:17,110 --> 00:09:18,610
+When a chatbot slips,
+
+332
+00:09:18,650 --> 00:09:20,290
+you get a bad sentence.
+
+333
+00:09:20,470 --> 00:09:21,810
+When a robot slips,
+
+334
+00:09:21,850 --> 00:09:22,600
+your plate hits
+
+335
+00:09:22,640 --> 00:09:24,390
+the floor, or worse.
+
+336
+00:09:24,750 --> 00:09:26,540
+So what still stands between
+
+337
+00:09:26,580 --> 00:09:28,360
+that curve and your home?
+
+338
+00:09:29,860 --> 00:09:31,900
+Brooks, the man with the bet,
+
+339
+00:09:31,940 --> 00:09:33,710
+has seen robot hype rise
+
+340
+00:09:33,750 --> 00:09:35,660
+and crash more than once.
+
+341
+00:09:36,010 --> 00:09:36,940
+The skeptics' case
+
+342
+00:09:36,980 --> 00:09:38,690
+starts with reliability.
+
+343
+00:09:39,060 --> 00:09:40,590
+A robot in a video only
+
+344
+00:09:40,630 --> 00:09:42,400
+has to get it right once.
+
+345
+00:09:42,680 --> 00:09:43,980
+A robot you buy has
+
+346
+00:09:44,020 --> 00:09:45,770
+to get it right every day,
+
+347
+00:09:45,820 --> 00:09:47,830
+with children and pets underfoot.
+
+348
+00:09:48,260 --> 00:09:50,060
+π1 isn't there yet.
+
+349
+00:09:50,210 --> 00:09:52,200
+Even its makers say it still fails
+
+350
+00:09:52,240 --> 00:09:53,100
+a large fraction
+
+351
+00:09:53,140 --> 00:09:54,400
+of its test tasks.
+
+352
+00:09:54,850 --> 00:09:55,780
+And the bar is higher
+
+353
+00:09:55,820 --> 00:09:56,830
+for a machine.
+
+354
+00:09:57,100 --> 00:09:57,520
+When you burn
+
+355
+00:09:57,560 --> 00:09:59,180
+the toast, you shrug.
+
+356
+00:09:59,490 --> 00:10:00,750
+When a robot does,
+
+357
+00:10:00,820 --> 00:10:02,260
+you want your money back.
+
+358
+00:10:02,800 --> 00:10:04,360
+Then there's speed.
+
+359
+00:10:04,670 --> 00:10:06,160
+On a set of tests nicknamed
+
+360
+00:10:06,200 --> 00:10:07,880
+the Humanoid Olympics,
+
+361
+00:10:07,960 --> 00:10:09,030
+a robot with just
+
+362
+00:10:09,070 --> 00:10:10,370
+cameras and two-finger
+
+363
+00:10:10,410 --> 00:10:13,210
+grippers turned a sock inside out.
+
+364
+00:10:13,420 --> 00:10:14,440
+Remarkable.
+
+365
+00:10:14,650 --> 00:10:16,080
+And four to ten times
+
+366
+00:10:16,120 --> 00:10:17,290
+slower than you.
+
+367
+00:10:17,520 --> 00:10:18,850
+Fine for a demo.
+
+368
+00:10:18,930 --> 00:10:20,620
+Painful on a Monday morning.
+
+369
+00:10:21,080 --> 00:10:22,220
+And there's weight.
+
+370
+00:10:22,460 --> 00:10:23,610
+A full-size walking
+
+371
+00:10:23,650 --> 00:10:25,000
+robot is heavy,
+
+372
+00:10:25,040 --> 00:10:26,480
+and it can fall.
+
+373
+00:10:26,870 --> 00:10:28,110
+Brooks's own rule:
+
+374
+00:10:28,190 --> 00:10:29,150
+never stand closer
+
+375
+00:10:29,190 --> 00:10:31,010
+to one than three meters,
+
+376
+00:10:31,050 --> 00:10:32,170
+about ten feet.
+
+377
+00:10:32,450 --> 00:10:33,180
+That's hard to do
+
+378
+00:10:33,220 --> 00:10:34,470
+in a small apartment.
+
+379
+00:10:35,020 --> 00:10:36,980
+That case deserves respect,
+
+380
+00:10:37,020 --> 00:10:37,840
+and the builders
+
+381
+00:10:37,880 --> 00:10:39,270
+don't pretend otherwise.
+
+382
+00:10:39,570 --> 00:10:40,780
+Is a robot helper for your
+
+383
+00:10:40,820 --> 00:10:42,800
+home almost ready to buy?
+
+384
+00:10:43,410 --> 00:10:44,800
+Carolina Parada leads
+
+385
+00:10:44,840 --> 00:10:47,000
+robotics at Google DeepMind,
+
+386
+00:10:47,040 --> 00:10:49,010
+and her answer is blunt.
+
+387
+00:10:49,660 --> 00:10:50,960
+And that's not the case today.
+
+388
+00:10:51,000 --> 00:10:52,070
+Today we're very much
+
+389
+00:10:52,110 --> 00:10:53,320
+in research land.
+
+390
+00:10:54,090 --> 00:10:55,790
+So that meal in a stranger's
+
+391
+00:10:55,830 --> 00:10:58,490
+kitchen was a test, not a product.
+
+392
+00:10:58,750 --> 00:10:59,970
+A robot that cooks in your
+
+393
+00:11:00,010 --> 00:11:01,460
+kitchen every night,
+
+394
+00:11:01,500 --> 00:11:03,360
+without fail, is the hardest
+
+395
+00:11:03,400 --> 00:11:04,400
+case of all.
+
+396
+00:11:04,510 --> 00:11:05,580
+It will likely be one
+
+397
+00:11:05,620 --> 00:11:07,220
+of the last to arrive.
+
+398
+00:11:07,410 --> 00:11:08,770
+Those evenings back will
+
+399
+00:11:08,810 --> 00:11:10,070
+have to wait a while.
+
+400
+00:11:10,280 --> 00:11:11,140
+On the date,
+
+401
+00:11:11,180 --> 00:11:13,160
+Brooks may well win his bet.
+
+402
+00:11:13,420 --> 00:11:14,080
+But notice what
+
+403
+00:11:14,120 --> 00:11:15,680
+the disagreement is about.
+
+404
+00:11:15,870 --> 00:11:17,550
+Even the sharpest skeptic
+
+405
+00:11:17,590 --> 00:11:19,060
+isn't saying never.
+
+406
+00:11:20,260 --> 00:11:22,490
+Trust the skeptics on the timing.
+
+407
+00:11:22,790 --> 00:11:24,760
+Trust the curve on the direction.
+
+408
+00:11:25,330 --> 00:11:27,340
+So which jobs go first?
+
+409
+00:11:27,500 --> 00:11:28,650
+The test is simple:
+
+410
+00:11:28,770 --> 00:11:29,570
+how often does
+
+411
+00:11:29,610 --> 00:11:30,940
+the work surprise you?
+
+412
+00:11:31,130 --> 00:11:32,130
+That's what the robot's
+
+413
+00:11:32,170 --> 00:11:33,580
+number really tracks.
+
+414
+00:11:33,670 --> 00:11:34,420
+A longer chore
+
+415
+00:11:34,460 --> 00:11:36,120
+holds more surprises.
+
+416
+00:11:36,200 --> 00:11:37,450
+So every jump means
+
+417
+00:11:37,490 --> 00:11:38,520
+a robot can handle
+
+418
+00:11:38,560 --> 00:11:39,400
+a longer stretch
+
+419
+00:11:39,440 --> 00:11:41,290
+of the unexpected on its own.
+
+420
+00:11:41,910 --> 00:11:42,670
+Behind a coffee
+
+421
+00:11:42,710 --> 00:11:44,050
+counter, the surprise
+
+422
+00:11:44,090 --> 00:11:45,600
+is the customer who changes
+
+423
+00:11:45,640 --> 00:11:47,010
+their mind mid-order.
+
+424
+00:11:47,440 --> 00:11:48,790
+On a construction site,
+
+425
+00:11:48,830 --> 00:11:50,270
+it's the wall that isn't
+
+426
+00:11:50,310 --> 00:11:51,710
+where the plans say.
+
+427
+00:11:51,920 --> 00:11:53,870
+In an auto shop, it's the rattle
+
+428
+00:11:53,910 --> 00:11:54,950
+that only shows up
+
+429
+00:11:54,990 --> 00:11:56,240
+at highway speed.
+
+430
+00:11:56,450 --> 00:11:57,320
+Finding it can take
+
+431
+00:11:57,360 --> 00:11:58,600
+a whole afternoon.
+
+432
+00:11:58,930 --> 00:12:00,390
+Take your own last week.
+
+433
+00:12:00,550 --> 00:12:02,250
+How much of it went exactly
+
+434
+00:12:02,290 --> 00:12:03,560
+like the week before?
+
+435
+00:12:03,940 --> 00:12:06,240
+How often did something leak, jam,
+
+436
+00:12:06,280 --> 00:12:07,690
+crack, or simply
+
+437
+00:12:07,730 --> 00:12:09,040
+turn out different?
+
+438
+00:12:10,560 --> 00:12:12,430
+Two people with the same job title
+
+439
+00:12:12,470 --> 00:12:14,480
+can get very different answers.
+
+440
+00:12:14,710 --> 00:12:16,120
+One cook flips the same
+
+441
+00:12:16,160 --> 00:12:17,580
+burger all night.
+
+442
+00:12:17,740 --> 00:12:18,820
+Another cooks whatever
+
+443
+00:12:18,860 --> 00:12:20,360
+the market had that morning.
+
+444
+00:12:20,680 --> 00:12:23,040
+Remember the humanoids at BMW?
+
+445
+00:12:23,270 --> 00:12:25,130
+Same parts, same spot,
+
+446
+00:12:25,170 --> 00:12:26,720
+shift after shift.
+
+447
+00:12:27,010 --> 00:12:27,970
+That's the kind of job
+
+448
+00:12:28,010 --> 00:12:29,660
+a robot takes first.
+
+449
+00:12:29,820 --> 00:12:31,430
+Not because the work is easy.
+
+450
+00:12:31,580 --> 00:12:33,840
+Because it hardly ever surprises.
+
+451
+00:12:34,400 --> 00:12:35,730
+And that turns the usual
+
+452
+00:12:35,770 --> 00:12:37,740
+pecking order upside down.
+
+453
+00:12:37,980 --> 00:12:39,250
+A job that pays well
+
+454
+00:12:39,290 --> 00:12:41,590
+but repeats itself may go before
+
+455
+00:12:41,630 --> 00:12:42,770
+one that pays little
+
+456
+00:12:42,810 --> 00:12:44,520
+but is different every day.
+
+457
+00:12:44,870 --> 00:12:46,160
+The operator running the same
+
+458
+00:12:46,200 --> 00:12:48,620
+machine all day may meet a robot
+
+459
+00:12:48,660 --> 00:12:50,090
+before the cleaner who never
+
+460
+00:12:50,130 --> 00:12:52,150
+knows what the next room holds.
+
+461
+00:12:52,720 --> 00:12:54,770
+Learn a trade, they said.
+
+462
+00:12:54,860 --> 00:12:56,140
+A robot will never do
+
+463
+00:12:56,180 --> 00:12:57,520
+what your hands do.
+
+464
+00:12:57,850 --> 00:12:59,000
+Parents said it.
+
+465
+00:12:59,040 --> 00:13:00,160
+Teachers said it.
+
+466
+00:13:00,390 --> 00:13:01,750
+Maybe you did, too.
+
+467
+00:13:02,360 --> 00:13:04,790
+For a long time, the advice held.
+
+468
+00:13:05,120 --> 00:13:06,950
+Not because hands are magic.
+
+469
+00:13:07,260 --> 00:13:08,710
+Their protection was always
+
+470
+00:13:08,750 --> 00:13:10,490
+a missing piece of software.
+
+471
+00:13:10,830 --> 00:13:12,560
+And software improves.
+
+472
+00:13:12,880 --> 00:13:13,710
+The advice just
+
+473
+00:13:13,750 --> 00:13:14,980
+needs a new ending.
+
+474
+00:13:15,740 --> 00:13:17,190
+Move toward the messiest
+
+475
+00:13:17,230 --> 00:13:18,400
+part of your work.
+
+476
+00:13:18,640 --> 00:13:20,240
+That part will shrink too,
+
+477
+00:13:20,460 --> 00:13:21,780
+but it shrinks last.
+
+478
+00:13:22,140 --> 00:13:23,540
+Be the one who gets called
+
+479
+00:13:23,580 --> 00:13:25,280
+when the plan falls apart,
+
+480
+00:13:25,420 --> 00:13:26,420
+and the one who can show
+
+481
+00:13:26,460 --> 00:13:28,480
+the machine what to do next time.
+
+482
+00:13:28,870 --> 00:13:30,010
+At the auto shop,
+
+483
+00:13:30,050 --> 00:13:31,130
+that's whoever chases
+
+484
+00:13:31,170 --> 00:13:32,210
+down the rattle,
+
+485
+00:13:32,310 --> 00:13:34,430
+not whoever rotates the tires.
+
+486
+00:13:35,040 --> 00:13:36,200
+As for when,
+
+487
+00:13:36,300 --> 00:13:38,630
+nobody honest can give you a year.
+
+488
+00:13:39,180 --> 00:13:40,520
+But Sergey Levine,
+
+489
+00:13:40,560 --> 00:13:42,430
+whose team built π1,
+
+490
+00:13:42,560 --> 00:13:44,500
+has a sense of how it will feel.
+
+491
+00:13:45,150 --> 00:13:46,610
+Right now we're going to see
+
+492
+00:13:46,650 --> 00:13:49,310
+seemingly slower progress
+
+493
+00:13:49,350 --> 00:13:50,850
+in terms of robots being around us
+
+494
+00:13:50,890 --> 00:13:52,250
+until there's enough of them,
+
+495
+00:13:52,290 --> 00:13:53,290
+and then it takes off.
+
+496
+00:13:54,060 --> 00:13:56,480
+That slow start hides a trap.
+
+497
+00:13:56,720 --> 00:13:57,570
+There will be clumsy
+
+498
+00:13:57,610 --> 00:13:59,690
+clips, missed deadlines,
+
+499
+00:13:59,730 --> 00:14:00,810
+robots tipping over
+
+500
+00:14:00,850 --> 00:14:02,130
+in front of crowds.
+
+501
+00:14:02,450 --> 00:14:04,000
+It will all look like proof
+
+502
+00:14:04,040 --> 00:14:05,520
+that nothing is happening.
+
+503
+00:14:05,910 --> 00:14:07,230
+It's really just the stretch
+
+504
+00:14:07,270 --> 00:14:09,160
+where it's easiest to look away.
+
+505
+00:14:09,600 --> 00:14:11,100
+And when it does take off,
+
+506
+00:14:11,210 --> 00:14:12,550
+it may look like this.
+
+507
+00:14:13,710 --> 00:14:15,750
+Some night in the 2030s.
+
+508
+00:14:16,140 --> 00:14:17,150
+A warehouse runs
+
+509
+00:14:17,190 --> 00:14:18,820
+with its lights turned low.
+
+510
+00:14:19,030 --> 00:14:20,810
+Robots move along the aisles,
+
+511
+00:14:20,850 --> 00:14:22,080
+picking and packing.
+
+512
+00:14:22,300 --> 00:14:23,620
+Nobody hauls heavy boxes
+
+513
+00:14:23,660 --> 00:14:25,010
+until dawn anymore.
+
+514
+00:14:25,160 --> 00:14:26,810
+Nobody repeats one motion
+
+515
+00:14:26,850 --> 00:14:28,460
+until a shoulder gives out.
+
+516
+00:14:28,730 --> 00:14:29,640
+One woman watches
+
+517
+00:14:29,680 --> 00:14:31,080
+the floor on a screen.
+
+518
+00:14:31,310 --> 00:14:31,990
+She used to work
+
+519
+00:14:32,030 --> 00:14:33,230
+these aisles herself.
+
+520
+00:14:33,530 --> 00:14:35,140
+When the first robot rolled in,
+
+521
+00:14:35,180 --> 00:14:36,290
+her employer paid her
+
+522
+00:14:36,330 --> 00:14:37,450
+to learn to run it.
+
+523
+00:14:37,580 --> 00:14:38,890
+Now her whole job
+
+524
+00:14:38,930 --> 00:14:40,110
+is the surprises.
+
+525
+00:14:40,410 --> 00:14:41,640
+A man nearby fixes
+
+526
+00:14:41,680 --> 00:14:43,080
+a gripper that jammed.
+
+527
+00:14:43,280 --> 00:14:44,850
+He used to drive a forklift.
+
+528
+00:14:45,440 --> 00:14:46,950
+Around two in the morning,
+
+529
+00:14:46,990 --> 00:14:48,250
+a robot meets a torn
+
+530
+00:14:48,290 --> 00:14:49,890
+box it can't figure out.
+
+531
+00:14:50,210 --> 00:14:51,730
+She takes over from her chair
+
+532
+00:14:51,770 --> 00:14:53,930
+and guides it through, once.
+
+533
+00:14:54,390 --> 00:14:56,000
+By morning, every robot
+
+534
+00:14:56,040 --> 00:14:57,120
+running that brain,
+
+535
+00:14:57,160 --> 00:14:59,110
+in every warehouse that uses it,
+
+536
+00:14:59,150 --> 00:15:00,150
+knows the move.
+
+537
+00:15:00,420 --> 00:15:01,280
+No memo.
+
+538
+00:15:01,320 --> 00:15:02,410
+No retraining.
+
+539
+00:15:02,630 --> 00:15:03,740
+One correction,
+
+540
+00:15:03,780 --> 00:15:05,490
+everywhere, overnight.
+
+541
+00:15:05,870 --> 00:15:06,950
+That's what one shared
+
+542
+00:15:06,990 --> 00:15:08,410
+brain makes possible.
+
+543
+00:15:08,770 --> 00:15:09,690
+It's also why the night
+
+544
+00:15:09,730 --> 00:15:11,420
+shift is down to two people.
+
+545
+00:15:11,900 --> 00:15:14,060
+That night is still years away.
+
+546
+00:15:14,350 --> 00:15:16,200
+So will you see it coming?
+
+547
+00:15:17,750 --> 00:15:18,970
+You will, if you
+
+548
+00:15:19,010 --> 00:15:20,240
+watch the right thing.
+
+549
+00:15:20,360 --> 00:15:21,340
+Skip the dancing
+
+550
+00:15:21,380 --> 00:15:22,660
+and the launch events.
+
+551
+00:15:22,700 --> 00:15:24,070
+Those can be staged.
+
+552
+00:15:24,320 --> 00:15:25,970
+Watch one number instead:
+
+553
+00:15:26,180 --> 00:15:27,260
+the longest chore
+
+554
+00:15:27,300 --> 00:15:28,300
+a robot can tackle
+
+555
+00:15:28,340 --> 00:15:30,350
+by itself, somewhere new.
+
+556
+00:15:30,600 --> 00:15:31,530
+You don't need research
+
+557
+00:15:31,570 --> 00:15:32,520
+reports for that.
+
+558
+00:15:32,560 --> 00:15:34,250
+You can follow it from your couch.
+
+559
+00:15:34,480 --> 00:15:35,690
+When the next robot video
+
+560
+00:15:35,730 --> 00:15:37,680
+goes around, look closer.
+
+561
+00:15:37,920 --> 00:15:38,990
+Is it one take?
+
+562
+00:15:39,190 --> 00:15:40,950
+Is the place new to the robot?
+
+563
+00:15:41,100 --> 00:15:42,400
+Is anyone steering?
+
+564
+00:15:42,640 --> 00:15:43,670
+If it passes,
+
+565
+00:15:43,710 --> 00:15:45,520
+see how long it keeps going.
+
+566
+00:15:46,080 --> 00:15:48,670
+Today, the answer is minutes,
+
+567
+00:15:48,750 --> 00:15:50,270
+about one chore's worth.
+
+568
+00:15:50,770 --> 00:15:52,070
+The day it's hours,
+
+569
+00:15:52,110 --> 00:15:53,920
+robots can start taking on whole
+
+570
+00:15:53,960 --> 00:15:55,640
+shifts of work that never
+
+571
+00:15:55,680 --> 00:15:57,250
+goes the same way twice.
+
+572
+00:15:57,810 --> 00:15:58,990
+Now measure your own
+
+573
+00:15:59,030 --> 00:16:00,500
+job against that number.
+
+574
+00:16:00,830 --> 00:16:02,390
+Think of the messiest problem
+
+575
+00:16:02,430 --> 00:16:03,940
+you sorted out last week.
+
+576
+00:16:04,210 --> 00:16:05,200
+How long did it take,
+
+577
+00:16:05,240 --> 00:16:08,270
+from "that's odd" to "fixed"?
+
+578
+00:16:08,690 --> 00:16:09,510
+Maybe it was a quick
+
+579
+00:16:09,550 --> 00:16:10,870
+fix before lunch.
+
+580
+00:16:11,070 --> 00:16:12,930
+Maybe it ate your whole week.
+
+581
+00:16:13,340 --> 00:16:14,370
+When a robot can go
+
+582
+00:16:14,410 --> 00:16:15,750
+that long on its own,
+
+583
+00:16:15,790 --> 00:16:17,540
+somewhere new, work like
+
+584
+00:16:17,580 --> 00:16:19,370
+yours is within its reach.
+
+585
+00:16:19,630 --> 00:16:21,450
+The longer those problems run,
+
+586
+00:16:21,490 --> 00:16:23,360
+the later a robot gets there.
+
+587
+00:16:23,590 --> 00:16:24,370
+You'll know before
+
+588
+00:16:24,410 --> 00:16:25,540
+the headlines do.
+
+589
+00:16:26,130 --> 00:16:28,340
+Some year, a robot will walk into
+
+590
+00:16:28,380 --> 00:16:29,910
+a stranger's home and make
+
+591
+00:16:29,950 --> 00:16:31,220
+that cup of coffee.
+
+592
+00:16:31,530 --> 00:16:34,120
+On its own, every single time.
+
+593
+00:16:34,480 --> 00:16:36,420
+Wozniak was right about how.
+
+594
+00:16:36,680 --> 00:16:38,480
+He was wrong about never.
+
+595
+00:16:38,890 --> 00:16:40,480
+So tonight, when you yank
+
+596
+00:16:40,520 --> 00:16:42,210
+open that sticking drawer,
+
+597
+00:16:42,360 --> 00:16:43,990
+watch your hand for a second.
+
+598
+00:16:44,220 --> 00:16:45,260
+The little lift.
+
+599
+00:16:45,320 --> 00:16:46,480
+The extra tug.
+
+600
+00:16:46,940 --> 00:16:49,040
+That trick is still yours alone.
+
+601
+00:16:49,490 --> 00:16:51,270
+The mind arrived first.
+
+602
+00:16:51,490 --> 00:16:53,290
+The hands are next.
+
+603
+00:16:54,290 --> 00:16:55,500
+This channel will keep
+
+604
+00:16:55,540 --> 00:16:57,120
+watching that number with you,
+
+605
+00:16:57,210 --> 00:16:58,880
+for one simple goal:
+
+606
+00:16:59,080 --> 00:17:00,820
+a superintelligence that turns
+
+607
+00:17:00,860 --> 00:17:02,430
+out well for everybody,
+
+608
+00:17:02,560 --> 00:17:03,850
+at every kitchen counter
+
+609
+00:17:03,890 --> 00:17:05,350
+and on every job.
+
+610
+00:17:05,560 --> 00:17:06,690
+Will you watch with us?
+
+611
+00:17:06,870 --> 00:17:07,870
+Subscribe.
+
+612
+00:17:08,300 --> 00:17:09,430
+Want to learn how films
+
+613
+00:17:09,470 --> 00:17:10,550
+like this are made?
+
+614
+00:17:10,840 --> 00:17:12,530
+I will share my knowledge soon.
+
+615
+00:17:12,690 --> 00:17:13,480
+The waitlist is in
+
+616
+00:17:13,520 --> 00:17:14,810
+the pinned comment.
+

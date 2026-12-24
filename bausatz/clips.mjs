@@ -1,0 +1,118 @@
+// Real interview clips: full picture, original sound, name of the speaker and source. The only pictures of a film that are not drawn.
+//
+// Their frames never go into the repository. Cut them once to numbered JPEGs, 1920 × 1080, 30 per second, first frame = first frame of the slot in the timing file:
+//   ffmpeg -ss IN -to OUT -i C2.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 <frames>/C2/f%05d.jpg
+import fs from 'node:fs';
+import path from 'node:path';
+import { clamp, H, lin, loadImage, mix, P, rgba, W } from './base.mjs';
+import { q4, xo } from './time.mjs';
+import { type, widthOf } from './type.mjs';
+
+const RATE = 30;
+const KEEP = 12; // decoded frames
+const NEAR = 1.5; // seconds before and after the clip in which a transition may still show it
+
+/**
+ * The shots for all clips of a film, and prepare(t) that loads the frames around t.
+ * slots = { C2: { row: '3.18', crop: [x, y, w, h], first: 1 } }. row = row of the shot list, crop = cut out of the source (to lose a burnt-in label), first = first frame that may be seen
+ * about = { C2: { speaker, role, year, src } } from audio/clips_cfg.json, folder = where the frames are
+ */
+export function interviewClips({ T, slots, about, folder }) {
+  const loaded = new Map();
+  const counted = new Map();
+  const count = (id) => {
+    if (!counted.has(id)) {
+      const place = path.join(folder, id);
+      counted.set(id, fs.existsSync(place) ? fs.readdirSync(place).filter((name) => /^f\d+\.jpg$/.test(name)).length : 0);
+    }
+    return counted.get(id);
+  };
+  const frameAt = (id, t) => {
+    const number = clamp(Math.floor((t - T.clip(id).start) * RATE + 1e-6) + 1, slots[id].first ?? 1, count(id));
+    return path.join(folder, id, `f${String(number).padStart(5, '0')}.jpg`);
+  };
+
+  async function prepare(t) {
+    for (const id of Object.keys(slots)) {
+      const { start, end } = T.clip(id);
+      if (!count(id) || t < start - NEAR || t > end + NEAR) continue;
+      const file = frameAt(id, t);
+      if (loaded.has(file)) continue;
+      if (loaded.size >= KEEP) loaded.delete(loaded.keys().next().value);
+      loaded.set(file, await loadImage(fs.readFileSync(file)));
+    }
+  }
+
+  const shots = Object.entries(slots).map(([id, { row, crop = [0, 0, W, H] }]) => ({
+    id: row,
+    clip: id,
+    out: closeInto,
+    draw(ctx, t) {
+      const picture = count(id) ? loaded.get(frameAt(id, t)) : null;
+      ctx.fillStyle = P.ink;
+      ctx.fillRect(-W, -H, 3 * W, 3 * H);
+      if (picture) ctx.drawImage(picture, ...crop, 0, 0, W, H);
+      else type(ctx, `${id} · ${about[id].speaker} (frames missing)`, W / 2, H / 2, { size: 60, align: 'center' });
+      caption(ctx, about[id], xo(lin(T.clip(id).start + 0.2, T.clip(id).start + 0.9, t)));
+    },
+  }));
+  return { shots, prepare, missing: Object.keys(slots).filter((id) => !count(id)) };
+}
+
+/** Name, role and year at the bottom left, source at the top left. All of it stays above the subtitles (y 885). */
+function caption(ctx, { speaker, role, year, src }, shown) {
+  const dark = (x, y, width, height) => {
+    ctx.fillStyle = rgba(P.ink, 0.72 * shown);
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, 8);
+    ctx.fill();
+  };
+  const name = { size: 58 };
+  const label = { size: 27, font: 'sans', weight: 500 };
+  const tag = { size: 26, font: 'sans', weight: 600, sp: 3 };
+  const line = `${role}, ${year}`;
+  dark(84, 706, Math.max(widthOf(ctx, speaker, name), widthOf(ctx, line, label)) + 92, 142);
+  ctx.fillStyle = rgba(P.amber, shown);
+  ctx.fillRect(102, 725, 5, 104 * shown);
+  type(ctx, speaker, 130, 773 + (1 - shown) * 14, { ...name, a: shown });
+  type(ctx, line, 130, 820, { ...label, a: shown });
+  dark(80, 54, Math.max(widthOf(ctx, 'ORIGINAL FOOTAGE', tag), widthOf(ctx, src, label)) + 44, 98);
+  type(ctx, 'ORIGINAL FOOTAGE', 102, 94, { ...tag, color: P.amber, a: shown });
+  type(ctx, src, 102, 134, { ...label, a: shown });
+}
+
+/** The full picture `share` of the way into a 16:9 rectangle [x, y, width] */
+function framed(ctx, [x, y, width], share, alpha, draw) {
+  const size = mix(1, width / W, share);
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.beginPath();
+  ctx.roundRect(x * share, y * share, W * size, H * size, 12 * share);
+  ctx.clip();
+  ctx.translate(x * share, y * share);
+  ctx.scale(size, size);
+  draw(ctx);
+  ctx.restore();
+}
+
+/** Way into a clip: a 16:9 screen, window or frame [x, y, width] in the shot before it opens to the full picture. Use as `out` of that shot. */
+export const openInto = (rect) => ({
+  k: 'fn',
+  lead: 0.45,
+  dur: 0.75,
+  fn(ctx, u, before, clip) {
+    before(ctx);
+    framed(ctx, rect, 1 - q4(u), clamp(u * 6), clip);
+  },
+});
+
+/** Way out of a clip: the picture closes into the 16:9 rectangle that the next shot names as `screen: [x, y, width]` */
+export const closeInto = (next) => ({
+  k: 'fn',
+  lead: 0.12,
+  dur: 0.7,
+  fn(ctx, u, clip, after) {
+    after(ctx);
+    framed(ctx, next.screen ?? [640, 300, 640], q4(u), 1 - lin(0.7, 1, u), clip);
+  },
+});

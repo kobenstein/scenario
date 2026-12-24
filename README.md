@@ -38,7 +38,7 @@ and [`films/filme.json`](films/filme.json).
 | 3 | **Research** | Fact sheet with primary sources, 3–6 real interview clips (≤10 % of runtime) | [`regeln/clip-schritt.md`](regeln/clip-schritt.md) |
 | 4 | **Script** | Writer and critic in separate passes, banned-phrase list, payoff check, listening version | skill [`good-takeoff-skript`](regeln/skills/good-takeoff-skript/SKILL.md), [`tools/regel_check.py`](tools/regel_check.py), [`tools/ueberschneidung.py`](tools/ueberschneidung.py) |
 | 5 | **Fact-check** | Every claim gets a traffic light (green/yellow/red) with a second, independent checker | `films/NN-*/skript/faktencheck*.md`, `ampelseite.md` |
-| 6 | **Animation** | Every scene is code (Canvas 2D, rendered frame by frame to ffmpeg). One picture per sentence, 60–70 % explainer graphics | skills [`scenario-motion`](regeln/skills/scenario-motion/SKILL.md), [`world-class-motion-design`](regeln/skills/world-class-motion-design/SKILL.md), [`motion-director-gates`](regeln/skills/motion-director-gates/SKILL.md), [`fluid-motion-design`](regeln/skills/fluid-motion-design/SKILL.md), [`stil/`](stil/) |
+| 6 | **Animation** | Every scene is code (Canvas 2D, rendered frame by frame to ffmpeg). One picture per sentence, 60–70 % explainer graphics. All films share one drawing kit | [`bausatz/`](bausatz/README.md), skills [`scenario-motion`](regeln/skills/scenario-motion/SKILL.md), [`world-class-motion-design`](regeln/skills/world-class-motion-design/SKILL.md), [`motion-director-gates`](regeln/skills/motion-director-gates/SKILL.md), [`fluid-motion-design`](regeln/skills/fluid-motion-design/SKILL.md), [`stil/`](stil/) |
 | 7 | **Voice + sound** | ElevenLabs voice via fal, forced alignment for word timing, music and SFX cues, subtitles | `films/NN-*/code/audio/` (`build_vo.py`, `align_ps.py`, `mix.py`, `subs.py`) |
 | 8 | **Thumbnails** | Three variants A/B/C in one illustration style, checked at phone size | skill [`good-takeoff-thumbnails`](regeln/skills/good-takeoff-thumbnails/SKILL.md), [`tools/thumbnails/`](tools/thumbnails/) |
 | 9 | **Upload** | YouTube Data API upload, scheduled 17:00 Vienna, description check, Test & Compare for titles and thumbnails | skill [`good-takeoff-upload`](regeln/skills/good-takeoff-upload/SKILL.md), [`tools/check_descriptions.py`](tools/check_descriptions.py) |
@@ -75,13 +75,13 @@ npm install
 python3 -m pip install numpy
 ```
 
-Check that the reference film renders on your machine (no keys needed, it uses provisional timing):
+Check that the drawing kit renders on your machine (no keys needed, the example lasts twelve seconds):
 
 ```bash
-cd films/74-your-life-in-2050/code
-npm install
-node render.mjs --snap 5,60 --dir snaps --scale 0.5    # writes two stills
-node render.mjs --out preview.mp4 --from 0 --to 20 --scale 0.5
+npm ci --prefix bausatz
+cd bausatz/beispiel
+node --expose-gc ../render.mjs --snap 2,6,10 --dir snaps --scale 0.5    # writes three stills
+node --expose-gc ../render.mjs --out preview.mp4 --scale 0.5
 ```
 
 ### Make your first film
@@ -92,8 +92,8 @@ node render.mjs --out preview.mp4 --from 0 --to 20 --scale 0.5
 2. **Copy the template.** `cp -r template/film films/01-your-title` and follow [`template/film/README.md`](template/film/README.md).
 3. **Ask Claude for stop 1.** For example: *"Use the thema-titel skill and give me three topics with titles for the first film."*
 4. **Go through the stops.** Outline, research, script, listening version, thumbnails. Approve each one.
-5. **Build.** Start from the code of the reference film [`films/74-your-life-in-2050/code`](films/74-your-life-in-2050/code)
-   and replace the scenes. Render, check the contact sheet, mix, render the master.
+5. **Build.** Draw new scenes with the shared kit [`bausatz/`](bausatz/README.md): one light, flat shapes, grain for the shadows. Hold them against
+   [`bausatz/referenz/`](bausatz/referenz/), let a second agent judge them by [`bausatz/PRUEFPUNKTE.md`](bausatz/PRUEFPUNKTE.md), then mix and render the master.
 6. **Upload.** Use the upload skill or [`tools/`](tools/) with your OAuth client. Schedule it, then set up Test & Compare in YouTube Studio.
 
 Most of the working notes, rules and skills are written in German, because the channel was run in German and published in English.

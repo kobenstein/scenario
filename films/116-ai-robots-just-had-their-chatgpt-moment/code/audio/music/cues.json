@@ -1,0 +1,42 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0
+ },
+ {
+  "f": "M1",
+  "from_word": "The robot in that kitchen runs",
+  "dt": -0.8,
+  "fin": 3.0
+ },
+ {
+  "f": "M2",
+  "from_word": "Two clues say it's closer",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M3",
+  "from_word": "Brooks, the man with the bet",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M4",
+  "from_word": "Trust the skeptics on the timing",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M0",
+  "from_word": "You will, if you watch the right thing",
+  "dt": -0.8,
+  "fin": 3.0,
+  "note": "stand-in for M5 (Lyria declined the M5 prompt, content_policy); hook track returns for the close",
+  "fade_end": {
+   "start_before_end": 14.0,
+   "to_before_end": 1.0
+  }
+ }
+]
