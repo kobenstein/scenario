@@ -52,10 +52,10 @@ export function desk(ctx, x0, x1, y, foot, { lamp = null, warm = 1, d = 30 } = {
   form(ctx, [[x0 + 34, y - d], [x1 - 26, y - d], [x1, y], [x0, y]], '#2a2350', lamp && orb(lamp, y - d * .5, 560, '#f0a955', .95 * warm, 1.1), lamp && orb(lamp + 20, y - d * .5, 260, '#ffe6ac', warm, 1.2));
   form(ctx, (c) => c.rect(x0, y, x1 - x0, 24), '#151538', lamp && orb(lamp, y + 6, 520, '#b06d38', .9 * warm, 1.1));
 }
-// monitor seen edge-on with the glow it throws to the right
+// monitor seen edge-on with the glow it throws to the right (the glow can be there before the body: a = body only)
 export function monitorSide(ctx, x, y, h, t, { a = 1, glow = 1 } = {}) {
-  ctx.save(); ctx.globalAlpha *= a; if (glow > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; form(ctx, [[x + 14, y - h + 8], [x + 330, y - h - 120], [x + 330, y + 70], [x + 14, y - 14]], null, sh(x, y - h / 2, x + 320, y - h / 2, '#2aa6c8', .5 * glow * (1 + .06 * Math.sin(t * 2.3)))); ctx.restore(); halo(ctx, x + 20, y - h / 2, h * .9, P.c2, .42 * glow); }
-  form(ctx, (c) => { c.roundRect(x - 40, y + 34, 118, 12, 5); c.rect(x - 12, y - h * .45, 12, h * .45 + 40); }, '#0c0f30'); form(ctx, (c) => c.roundRect(x - 13, y - h, 27, h, 6), '#141844', sh(x + 16, 0, x - 2, 0, '#8fe6ff', .95), sh(x - 14, 0, x - 2, 0, '#c98a4e', .5)); ctx.restore();
+  if (glow > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; form(ctx, [[x + 14, y - h + 8], [x + 330, y - h - 120], [x + 330, y + 70], [x + 14, y - 14]], null, sh(x, y - h / 2, x + 320, y - h / 2, '#2aa6c8', .5 * glow * (1 + .06 * Math.sin(t * 2.3)))); ctx.restore(); halo(ctx, x + 20, y - h / 2, h * .9, P.c2, .42 * glow); }
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; form(ctx, (c) => { c.roundRect(x - 40, y + 34, 118, 12, 5); c.rect(x - 12, y - h * .45, 12, h * .45 + 40); }, '#0c0f30'); form(ctx, (c) => c.roundRect(x - 13, y - h, 27, h, 6), '#141844', sh(x + 16, 0, x - 2, 0, '#8fe6ff', .95), sh(x - 14, 0, x - 2, 0, '#c98a4e', .5)); ctx.restore();
 }
 // office chair, side view, faces left; origin = under the seat on the floor
 export function chair(ctx, x, y, s, { rim = 1 } = {}) { scaled(ctx, x, y, s, (c) => {
@@ -67,10 +67,10 @@ export const plantSoft = () => soft('H04plant', 900, 1200, (c) => { const lf = (
 export const BOSS = { coat: ['#40306f', '#86dcf2', '#1a1340'], legs: ['#141b48', '#7fd6ee', '#0a0e2c'], shoe: '#080b22', hair: '#0f1236', skin: ['#7d5548', '#9fd3e2', '#3a2836'] };
 // ── H.05: the screen from the front. local px = frame px; the plate is a little larger than the frame ──
 export const screenArt = () => memo('H05screen', () => plate(2200, 1280, (x, y) => { const q = Math.hypot((x - 1330) / 1250, (y - 560) / 900); return clamp(.95 - q * .78 + .04 * Math.sin(x * .004 + 2)); }, [[0, '#04172a'], [.3, '#063650'], [.6, '#0b5d7c'], [.85, '#1486a6'], [1, '#2aa4c2']], { grain: .2 }));
-export const BACKLIT = { coat: ['#5c3614', '#a5ecff', '#170f30'], legs: ['#0d1236', '#8fe6ff', '#070a22'], shoe: '#070a22', hair: '#0a0f30', skin: ['#5a3b38', '#c2f4ff', '#1d1430'] };
+export const BACKLIT = { coat: ['#a6760f', '#fff0a8', '#43291c'], legs: ['#0d1236', '#8fe6ff', '#070a22'], shoe: '#070a22', hair: '#0a0f30', skin: ['#5a3b38', '#c2f4ff', '#1d1430'] };
 
 // Coxon from behind, big and out of focus (one frozen sprite, 900 × 1100; head at 430, 330)
-export const shoulderSoft = () => soft('H05cox', 1000, 1100, (c) => { personF(c, 430, 2330, 2140, { t: 0, back: 1, look: BACKLIT, arms: 'pocket', shade: .95, l: 0, r: 1 }); form(c, (q) => blob(q, [[430, 128], [492, 140], [538, 182], [556, 250], [548, 326], [520, 392], [430, 420], [340, 392], [312, 326], [304, 250], [322, 182], [368, 140]]), '#0a0f30', sh(566, 250, 512, 268, '#6fb4cf', .95), sh(430, 116, 430, 168, '#2c4a78', .5)); }, 9, 2);
+export const shoulderSoft = () => soft('H05cox', 1000, 1100, (c) => { personF(c, 430, 2330, 2140, { t: 0, back: 1, look: BACKLIT, arms: 'pocket', shade: .95, l: 0, r: 1 }); form(c, (q) => blob(q, [[434, 96], [498, 112], [542, 158], [560, 226], [556, 300], [534, 364], [494, 408], [430, 424], [364, 408], [326, 364], [304, 300], [300, 226], [318, 158], [366, 112]]), '#0a0f30', sh(570, 236, 508, 262, '#7fc4dc', .95), sh(452, 84, 440, 150, '#31538a', .6)); }, 9, 2);
 
 // ───────────────────────── H.06 / H.07 · his empty desk, the jug stays ─────────────────────────
 // the room behind the desk, out of focus: 2800 × 1000 px = 14 × 5 units

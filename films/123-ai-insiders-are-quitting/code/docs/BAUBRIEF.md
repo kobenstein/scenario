@@ -5,6 +5,10 @@
 und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`). Statt Hyperframes/three.js bauen wir in Canvas 2D (`@napi-rs/canvas`), Stil und Regeln bleiben gleich.
 
 ## Maßstab
+**Jakob, 24.12.2026, über die Rohfassung 0:00–6:42: „f123 strich ist der beste stil“, der Rest wird „in dem stil“ fertig gebaut.** Dieser Look ist damit fest. Vor der ersten Zeile Code
+`/tmp/f123/ref/bogen-referenz.jpg` ansehen (Bilder einzeln in voller Größe: `/tmp/f123/ref/alt/`, falls weg: `node render.mjs --snap …`). Jedes neue Bild muss dazwischen hängen können, ohne aufzufallen: gleiche Farben,
+gleiches Korn, gleiches Licht, gleiche Figuren, gleiche Schriften, gleicher Reichtum. Am Look wird nichts „verbessert“, nur an Ideen, Komposition, Bewegung und Sauberkeit.
+
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
 Ein Fremder ohne Ton muss das Standbild verstehen. Der letzte Film (#115) war „extrem schlecht“, weil generische Icons mit Beschriftung vor Nachthimmel standen.
 Verboten: Icon + Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte. Gewollt: große gestaltete Formen, echte Tiefe
@@ -14,6 +18,8 @@ Verboten: Icon + Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche
 - Projekt: `/home/user/scenario/films/123-ai-insiders-are-quitting/code`. Engine `engine.mjs`, Zeitleiste `film.mjs` (Kopfkommentar lesen: Shot-Format, Träger `out: {k:'fn', …}`, Helfer `s.r/s.e/s.w/s.we`).
   Szenen: `scenes/s<Abschnitt>.mjs` mit `export default (T, R) => [shots]`. Nur deine Szenendateien ändern. `engine.mjs`, `film.mjs`, `scenes/clips123.mjs`, `audio/`, `data/`, `docs/shots.md` nicht anfassen.
 - Gemeinsamer Bausatz: `lib/f123_kit.mjs` (entsteht mit dem Hook). Spätere Agenten dürfen ihn **ergänzen**, aber Vorhandenes nicht verändern. Neues, das nur eine Station braucht, in `lib/s<Abschnitt>_parts.mjs`.
+- Aus `engine.mjs` nur diese Namen importieren: `W, H, C, canvas, rgba, clamp, lin, mix, eio, eout, prng` (das Grundgerüst wird gerade neu geschrieben und bietet genau das). Alles andere kommt aus `lib/f123_kit.mjs` oder wird neu geschrieben.
+- Die Modell-Sperre (`tools/modell_sperre.py` im Repo) vergleicht jedes Stück Code mit dem Sitzungsprotokoll. Code, den du nur gelesen und abgeschrieben hast, fällt auf. Alles wird selbst geschrieben.
 - Kein Code, kein Motiv und kein Bausatz aus früheren Filmen (`films/*/code/lib/f*_kit.mjs`, `scenes/`), auch nicht als Vorlage lesen.
 - Alles ist eine reine Funktion von t. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren (`*=`), nie absolut setzen (`text()` aus engine.mjs setzt absolut: im Bausatz eine eigene Textfunktion). Nichts per `if` voll einschalten: wachsen, aufbauen, aus einer Form entstehen lassen.
 - Anker sind Zeilen-ids und gesprochene Wörter, nie Sekunden. Akzente ±2 Bilder auf dem Wort. Zeilen mit Marke B sind Beats im laufenden Shot (kein neuer Shot nötig).
