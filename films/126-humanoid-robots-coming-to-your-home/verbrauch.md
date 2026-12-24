@@ -12,7 +12,7 @@ Pflicht seit 24.12.2026 (REGELN, PR #145). Modell und Denkstufe der drei Bau-Dur
 | Hook, Fassung 3 | Bau-Agent | Opus 5.6 | max | nicht erfasst (kurz vor dem Schlussbericht gestoppt, Film gerendert) |
 | Bewegungsplan, Bildliste, Clip-Schnitt | Hauptsitzung | Opus 5.6 | medium | nicht erfasst |
 
-Hauptsitzung seit 24.12., 11:50 Wien auf Denkstufe max.
+Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max.
 
 ## Übernommener Code
 
