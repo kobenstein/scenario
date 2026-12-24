@@ -117,3 +117,5 @@ Jakob: „irgendwie is mir das zu verkopft“, weiß nicht warum. Unsere Diagnos
 Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum · Film · Wortlaut · Regel. Die Montags-Lernschleife des Skills liest diesen Teil.
 - 23.12. · #118 AGI Explained · „AGI immer ausschreiben! Damit es im Voiceover gut klingt“ · Regel: AGI/ASI im Sprechertext ausschreiben (REGELN §5.4).
 - 23.12. · #118 AGI Explained · „he sells the product hast du sicher schon 20 mal gesagt das nervt – die zuschauer wollen nicht das immer dasselbe gesagt wird“ · Regel: keine Wendung öfter als 2× pro Skript (REGELN §5.4b, Skill „Nichts zweimal sagen“).
+- 23.12. · #118 AGI Explained · als KI-Klang markiert: „No manual, no hint at the goal.“ · „Seven lines in: three checkmarks, three halves, one blank.“ · „Soon.“ „Not yet.“ „Already here.“ · Regel: keine Stakkato-Ketten, kein aufgezählter Listenstand.
+- 23.12. · #118 AGI Explained · zum Clip von Paul Christiano: „wiederholt sich da nich mit anderen filmen?“ · Regel: Clips vor dem Einbau gegen die letzten Filme prüfen (Clip gestrichen).
