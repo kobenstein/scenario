@@ -68,7 +68,7 @@ export default async function c13(Tm, R) {
     [tRem - .3, 1.0, 1240, 560, 1180, 540, 0], [tRem + .6, 1.12, 1180, 520, 1180, 540, 0], [tLift - .2, 1.12, 1180, 520, 1180, 540, 0], [tWait - .1, 1.02, 1300, 560, 1180, 540, 0], [t24 + 1, 1.04, 1330, 560, 1180, 540, 0]]);
   const winRect = (c) => { const [x0, y0] = camPt(c, WX - 55, WIN[1] - 75), [x1, y1] = camPt(c, WX + 55, WIN[1] + 75); return [x0, y0, x1 - x0, y1 - y0]; };
   const E = { id: '5.21', pre: 0,
-    out: { k: 'portal', lead: .55, dur: 1.2, ease: sineIO, fadeTo: .3, radius: 60, win: (t) => winRect(camE(t)) },
+    out: { k: 'portal', lead: .65, dur: 1.5, ease: sineIO, fadeTo: .3, radius: 60, win: (t) => winRect(camE(t)) },
     draw(ctx, t, s) {
       const c = camE(t), lk = liftK(t), arm = armAt(lk), lid = lidK(t), fib = span(c.z, 3.4, 6);
       K.night(ctx, t, { dawn: .9, glow: [1300, 500, 1100, .4], stars: 0, seed: 521 });
@@ -146,11 +146,11 @@ export default async function c13(Tm, R) {
     if (iu(3) > 0) K.suitcase(ctx, ICX, icY(3), 52, { flat: true, col, a: iu(3) });
   };
   const F = { id: '5.24', pre: 0,
-    out: { k: 'fn', lead: .5, dur: 1.2, fn: (ctx, u, dA, dB) => {   // a sweep of fog crosses the frame left → right and wipes the stairs in behind it
-      const e = quartIO(clamp(u)), x = lerp(-420, W + 420, e);
+    out: { k: 'fn', lead: .7, dur: 1.7, fn: (ctx, u, dA, dB) => {   // a sweep of fog crosses the frame left → right and wipes the stairs in behind it
+      const e = sineIO(clamp(u)), x = lerp(-300, W + 700, e);
       dA(ctx); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Math.max(0, x - 120), H); ctx.clip(); dB(ctx); ctx.restore();
-      ctx.save(); const g = K.lin(ctx, x - 380, 0, x + 120, 0, [[0, rgba('#dfe6fb', 0)], [.55, rgba('#dfe6fb', .78)], [.85, rgba('#eef2ff', .9)], [1, rgba('#eef2ff', 0)]]); ctx.fillStyle = g; ctx.fillRect(x - 380, 0, 500, H);
-      for (let i = 0; i < 26; i++) { const r = prng(i + 300), yy = r() * H, xx = x - 340 + r() * 380; ctx.fillStyle = rgba('#ffffff', .14 + .14 * r()); ctx.beginPath(); ctx.ellipse(xx, yy, 40 + r() * 80, 10 + r() * 14, 0, 0, 7); ctx.fill(); }
+      ctx.save(); const g = K.lin(ctx, x - 700, 0, x + 120, 0, [[0, rgba('#c9d3ee', 0)], [.55, rgba('#c9d3ee', .42)], [.85, rgba('#dfe6fb', .5)], [1, rgba('#dfe6fb', 0)]]); ctx.fillStyle = g; ctx.fillRect(x - 700, 0, 820, H);
+      for (let i = 0; i < 26; i++) { const r = prng(i + 300), yy = r() * H, xx = x - 340 + r() * 380; ctx.fillStyle = rgba('#ffffff', .08 + .08 * r()); ctx.beginPath(); ctx.ellipse(xx, yy, 40 + r() * 80, 10 + r() * 14, 0, 0, 7); ctx.fill(); }
       ctx.restore(); } },
     draw(ctx, t, s) {
       const c = camF(t), fog = sineIO(span(t, t24 - .6, t24 + .5));
@@ -215,8 +215,10 @@ export default async function c13(Tm, R) {
   const H_ = { id: '5.28', pre: 0, out: { k: 'cut' },   // the clip edge: c14 5.32 starts on the same flat line
     draw(ctx, t, s) {
       const plate = span(t, C.start - .6, C.start + .2), endK = span(t, C.end - .15, C.end + .6);
-      K.night(ctx, t, { dawn: lerp(.9, .55, sineIO(span(t, t31, C.start))), glow: [960, lerp(470, VL.y, plate), 1000, .32], stars: Math.round(30 * plate), seed: 531 });
-      K.dust(ctx, 531, 60, 960, 520, 900, 380, t, .45 * (1 - endK));
+      K.night(ctx, t, { dawn: lerp(.9, .55, sineIO(span(t, t31, C.start))), glow: [960, lerp(470, VL.y, plate), 1000, .32], stars: Math.round(18 + 12 * plate), seed: 531 });
+      K.dust(ctx, 531, 90, 960, 520, 900, 380, t, .7 * (1 - endK));
+      // the camera drifts slowly back from the iris until the voice plate opens (1.05 → 1: no frozen frames on the quiet question)
+      const zH = 1 + .14 * (1 - sineIO(span(t, s.a - .3, s.a + 3.6))) + .03 * (1 - span(t, s.a, C.start - .6)); ctx.save(); K.zoomAt(ctx, zH, 1340, 430); ctx.translate(0, 10 * Math.sin(t * .9));
       // WHICH | WHEN: the question in two halves
       const qa = span(t, tWhich - .4, tWhich + .2) * (1 - span(t, tMan - .4, tMan + .3)), split = sineIO(span(t, tMan - .4, tMan + .5));
       if (qa > 0) { ctx.save(); ctx.globalAlpha *= qa;
@@ -241,6 +243,7 @@ export default async function c13(Tm, R) {
         for (const [dx, dy] of [[1.9, -1], [2.8, -.5], [-1.8, 1]]) { ctx.fillStyle = CY.base; ctx.beginPath(); ctx.arc(hx + dx * R0, hy + dy * R0, 9, 0, 7); ctx.fill(); }
         caps(ctx, 'RENTOSERTIB · DESIGNED BY AI', hx, hy + 110, 1, { size: 18, col: CY.lit, align: 'center', spacing: .2 }); ctx.restore();
         [[1240, 330], [1480, 280], [1700, 350]].forEach(([x, y]) => { ctx.save(); ctx.globalAlpha *= mol * .5; ctx.setLineDash([5, 7]); ctx.strokeStyle = CY.lit; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 60); ctx.lineTo(1480, 470); ctx.stroke(); ctx.restore(); }); }
+      ctx.restore();
       // the name card: big on 5.31, slides into the lower third of the voice plate, gone before the line flattens
       const nu = span(t, tMan - .2, tMan + .5) * (1 - span(t, C.end - .1, C.end + .4)), slide = sineIO(span(t, C.start - .6, C.start + .4));
       if (nu > 0) { const x = 112, y = lerp(560, 772, slide), size = lerp(76, 52, slide);
@@ -257,6 +260,8 @@ export default async function c13(Tm, R) {
         ctx.strokeStyle = rgba(AMBER.lit, .8); ctx.lineWidth = 3; ctx.beginPath();
         for (let x = VL.x0; x <= VL.x1; x += 6) { const env = Math.sin(Math.PI * (x - VL.x0) / (VL.x1 - VL.x0)), y = VL.y + env * (act * 34 * Math.sin(x * .045 + t * 13) * Math.sin(x * .011 - t * 3) + 2 * (1 - endK) * Math.sin(x * .02 + t)); x === VL.x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
         halo(ctx, 960, VL.y, 500, (.12 + .12 * act) * (1 - .6 * endK), AMBER.base, AMBER.core);
+        // after the last word: one soft glint runs along the flat line (the voice becomes the time axis of 5.32), gone before the match cut
+        { const gu = span(t, C.end + .15, s.b - .05); if (gu > 0 && gu < 1) { const gx = lerp(VL.x0, VL.x1, sineIO(gu)), ga = Math.sin(Math.PI * gu); halo(ctx, gx, VL.y, 90, .55 * ga, GOLD.lit, GOLD.core); ctx.fillStyle = rgba(GOLD.core, .9 * ga); ctx.beginPath(); ctx.arc(gx, VL.y, 5, 0, 7); ctx.fill(); } }
         caps(ctx, 'ORIGINAL AUDIO', VL.x1, VL.y + 50, 1 - endK, { size: 16, col: rgba(AMBER.lit, .8), align: 'right', spacing: .24 });
         ctx.restore();
       }

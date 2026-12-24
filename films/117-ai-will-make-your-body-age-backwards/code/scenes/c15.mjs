@@ -66,7 +66,8 @@ export default async function c15(Tm, R) {
   const ENV = [0, 1, 2, 3, 4].map((i) => [880 + i * 190, 300 + (i % 2) * 70, 170]);   // the five envelopes (screen, after the camera push: drawn in screen space)
   const envWin = () => { const [x, y, w] = ENV[2], h = w * .62; return [x + w * .14, y + h * .3, w * .72, w * .72 * 9 / 16 * .74]; };
   const K1 = { id: '6.01', pre: (R2, T) => R2['6.01'] - T.MR(5),
-    out: { k: 'portal', lead: .55, dur: 1.25, ease: sineIO, fadeTo: .3, radius: 6, win: () => envWin() },
+    // the cream envelope would flood the frame as the camera dives through its window: a night veil settles over A as it grows (no luminance spike)
+    out: { k: 'fn', lead: .6, dur: 1.4, fn: (ctx, u, dA, dB) => K.portal(ctx, u, envWin(), (c) => { dA(c); const v = .7 * sineIO(span(u, .15, .75)); if (v > 0) { c.fillStyle = rgba('#060a24', v); c.fillRect(-W, -H, W * 3, H * 3); } }, dB, { ease: sineIO, fadeTo: .3, radius: 6 }) },
     draw(ctx, t, s) {
       const c = camK1(t), rx = RX(t), old = span(t, tOld - .6, tOld + .2) * (1 - span(t, tCritic - .6, tCritic)), fold = back(span(t, tTwenty - .1, tTwo + .2)), crowdA = span(t, tField - .6, tField + 1) * (1 - span(t, tTube - .8, tTube));
       K.night(ctx, t, { dawn: .15, glow: [1200, 520, 1000, .32], stars: 70, seed: 601 });
@@ -240,8 +241,13 @@ export default async function c15(Tm, R) {
     draw(ctx, t, s) {
       K.night(ctx, t, { dawn: lerp(.12, .45, span(t, tS5, tS7)), glow: [1300, 520, 1000, .32], stars: 60, seed: 701 });
       // S.02 two columns
+      // S.01 the verdict: the divider drops in at once and two empty rings wait (dashed, turning slowly) for the tick and the cross
+      const dv = span(t, s.a + .05, s.a + 1.1) * (1 - span(t, tNever - .5, tNever)); if (dv > 0) { const g = expoOut(dv); ctx.save(); ctx.globalAlpha *= clamp(dv * 2);
+        ctx.fillStyle = rgba(P.cream, .3); ctx.fillRect(1300, 250, 3, 420 * g);
+        const er = 1 - span(t, tRightC - .2, tRightC + .4); ctx.setLineDash([8, 10]); ctx.lineDashOffset = -t * 14; ctx.lineWidth = 3;
+        [[1100, er], [1510, 1 - span(t, tWrong - .2, tWrong + .4)]].forEach(([x, k]) => { if (k <= 0) return; ctx.strokeStyle = rgba('#a9b2d8', .55 * k * g); ctx.beginPath(); ctx.arc(x, 320, 62 * g, 0, 7); ctx.stroke(); });
+        ctx.restore(); }
       const cols = span(t, tRightC - .3, tRightC + .3) * (1 - span(t, tNever - .5, tNever)); if (cols > 0) { ctx.save(); ctx.globalAlpha *= cols;
-        ctx.fillStyle = rgba(P.cream, .3); ctx.fillRect(1300, 250, 3, 420);
         K.tick(ctx, 1100, 320, 70, span(t, tRightC, tRightC + .4)); caps(ctx, 'RIGHT ABOUT', 1100, 430, 1, { size: 24, col: GOLD.lit, align: 'center', spacing: .2 }); caps(ctx, 'THE CLOCKS', 1100, 466, 1, { size: 24, col: GOLD.lit, align: 'center', spacing: .2 });
         const wk = span(t, tWrong - .2, tWrong + .4); K.cross(ctx, 1510, 320, 70, wk); caps(ctx, 'WRONG ABOUT', 1510, 430, wk, { size: 24, col: ASH.lit, align: 'center', spacing: .2 }); caps(ctx, 'WHAT IT MEANS', 1510, 466, wk, { size: 24, col: ASH.lit, align: 'center', spacing: .2 });
         ctx.restore(); }

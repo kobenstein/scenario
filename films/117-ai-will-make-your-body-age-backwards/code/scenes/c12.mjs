@@ -310,7 +310,7 @@ export default async function c12(Tm, R) {
   const camD = (t) => ({ z: 1.04 + .05 * sineIO(span(t, t19 - .5, t21)), cx: lerp(1240, youX(t) + 40, .5), cy: 560, sx: 1200, sy: 540 });
   const armRect = (t) => { const c = camD(t), x = youX(t), [px, py] = camPt(c, x + 6, GR - .66 * YH); const w = 120 * c.z; return [px - w, py - w * 9 / 32, w * 2, w * 9 / 16]; };
   const D = { id: '5.19', pre: 0,
-    out: { k: 'portal', lead: .45, dur: 1.15, ease: sineIO, fadeTo: .3, radius: 30, win: (t) => armRect(t) },
+    out: { k: 'portal', lead: .6, dur: 1.6, ease: sineIO, fadeTo: .3, radius: 30, win: (t) => armRect(t) },
     draw(ctx, t, s) {
       const c = camD(t), open = sineIO(span(t, tFeel - .6, tFeel + .5));
       K.night(ctx, t, { dawn: .85, glow: [1500, 700, 1200, .45], col: DAWN.low, stars: 0, horizon: 700 });
