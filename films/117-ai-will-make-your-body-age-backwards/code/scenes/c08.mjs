@@ -82,7 +82,7 @@ export default async function c08(Tm, R) {
       caps(ctx, 'MARKS SCRAMBLED', MB[0], 818, ru * span(t, tScr - .2, tScr + .4), { size: 17, col: GOLD.lit, align: 'center', spacing: .24 });
       if (rb.rev > 0) { const xm = MB[0] - 200 + rb.v / 100 * 400; K.T(ctx, '◀◀', xm, 756, { size: 22, col: GOLD.lit, align: 'center', a: span(rb.rev, 0, .3) * (1 - span(t, s.b - .3, s.b)) }); }
       // the words
-      K.echo(ctx, t, r17 + .2, r18, 'In mice', 'TWO MICE · ONE LITTER');
+      K.echo(ctx, t, r17 + .2, Math.min(r18, tScr - .25), 'In mice', 'TWO MICE · ONE LITTER');
       K.echo(ctx, t, tScr - .1, r19, 'Marks scrambled', 'THE DNA CODE UNCHANGED');
       K.echo(ctx, t, s.w('faster', 0, r19 + .8) - .2, r20, 'Aged faster', '');
       K.echo(ctx, t, tGrey - .1, r21, 'Fur greyed', '');
@@ -147,7 +147,7 @@ export default async function c08(Tm, R) {
           K.T(ctx, lb, x + CARD[2] / 2, y + 30, { size: 16, weight: 600, col: K.PAPER.ink2, align: 'center', spacing: .2 }); K.paperRuler(ctx, x + 18, y + 76, CARD[2] - 36, { min: 20, max: 90, v: vv, u: 1 }); ctx.restore(); });
       }
       K.echo(ctx, t, r26 + .1, r27, 'Mice, not people', '');
-      K.echo(ctx, t, tBoth - .3, r28, 'Both directions', 'THE DRIFT RUNS BACK TOO', { warm: .6 });
+      K.echo(ctx, t, tBoth - .3, Math.min(r28, s.w('plenty', 0, r28 + .3) - .25), 'Both directions', 'THE DRIFT RUNS BACK TOO', { warm: .6 });
       K.echo(ctx, t, s.w('plenty', 0, r28 + .3) - .1, s.b + .3, ['People push', 'their own drift'], 'SLEEP · TRAINING · FOOD', { size: 80 });
     } };
 
@@ -165,6 +165,8 @@ export default async function c08(Tm, R) {
       ctx.fillStyle = rgba(AMBER.shade, .35); ctx.fillRect(x + 60, y, 2, h);
       for (let yy = y + 40; yy < y + h; yy += 60) { ctx.fillStyle = '#0c1240'; ctx.beginPath(); ctx.arc(x + 28, yy, 9, 0, 7); ctx.fill(); }
       const ink = (txt, xx, yy, size, u, col = K.PAPER.ink) => { if (u <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(xx - 10, yy - size, (K.measure(txt, size, true) + 20) * clamp(u), size * 1.4); ctx.clip(); K.T(ctx, txt, xx, yy, { size, serif: true, col }); ctx.restore(); };   // written left to right
+      // motion critic 24.12.: the page stood empty ~5 s under Simon's name card; his log heading writes itself while he is introduced
+      { const ts = s.w('simon', 0, R['3.29'] + .2); ink('Self-test log · week 1', x + 96, y + 618, 38, span(t, ts + .3, ts + 1.6), K.PAPER.ink2); }
       ink('The unglamorous question', x + 90, y + 100, 60, span(t, r30 + .2, r30 + 1.4));
       const q1 = s.w('number move', 0, r31 + .6), q2 = s.w('feel', 0, r31 + 2.6);
       [[q1, 'Did the number move?', 260], [q2, 'Did they feel any different?', 370]].forEach(([tw, txt, dy]) => { const u = span(t, tw - .5, tw + .9); if (u <= 0) return;
@@ -177,7 +179,7 @@ export default async function c08(Tm, R) {
         ctx.fillStyle = GOLD.shade; ctx.beginPath(); ctx.arc(rx + 330 - 8 * sineIO(span(t, r32 + .3, r32 + 1.2)), ry, 9, 0, 7); ctx.fill(); ctx.restore();
       }
       ctx.restore();
-      const nc = span(t, s.w('simon', 0, R['3.29'] + .2) - .1, s.w('simon', 0, R['3.29'] + .2) + .6) * (1 - span(t, r30 + 1.2, r30 + 1.7));
+      const nc = span(t, s.w('simon', 0, R['3.29'] + .2) - .1, s.w('simon', 0, R['3.29'] + .2) + .6) * (1 - span(t, r30 + .85, r30 + 1.3));
       K.nameCard(ctx, 'Simon', 'LIFE UNLIMITED · YOUTUBE CHANNEL', 140, 470, nc, { size: 78 });
       caps(ctx, 'SELF-TESTING, MEASURED', 142, 560, span(nc, .5, 1) * .8, { size: 18, col: '#a9b2d8', spacing: .24 });
       K.echo(ctx, t, r30 + 1.5, r32, ['Did it move?', 'Did it feel?'], 'THE UNGLAMOROUS QUESTION', { size: 80 });

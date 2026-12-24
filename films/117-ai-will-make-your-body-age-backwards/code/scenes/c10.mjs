@@ -242,7 +242,9 @@ export default async function c10(Tm, R) {
   // carrier into c11 (4.24): the camera TILTS DOWN out of the hall; the loop's trace runs on down to the patients (same x as disc B)
   const S18 = { id: '4.18', pre: 0, out: { k: 'fn', lead: .5, dur: 1.2, fn: (ctx, u, dA, dB) => { const e = quartIO(u), y = H * (1 - e); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, y); ctx.clip(); ctx.translate(0, -H * e); dA(ctx); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, H - y); ctx.clip(); ctx.translate(0, y); dB(ctx); ctx.restore(); } },
     draw(ctx, t, s) {
-      const dim = span(t, r22 - .3, r22 + .6) * .6;
+      // motion critic 24.12.: at 4.23 five groups competed (printout, two machines, molecule, year bar, column); the reading/designing
+      // machinery steps further back when THOUSANDS arrives, so the frame is the year bar vs. the column
+      const dim = span(t, r22 - .3, r22 + .6) * .6 + span(t, tThou - .6, tThou + .4) * .7;
       hall(ctx, t, { dim: 0 });
       discs(ctx, t, { aThink: bump(t, r19, 2.4) + bump(t, tAgain - .2, 2), bThink: bump(t, r20 - .2, 2.2), bLabel: span(t, r20, r20 + .5) > 0 ? 'DESIGNS' : '', a: 1 - dim * .5, b: 1 - dim * .5 });
       // 4.19 A reads the printout (eleven lines); 4.21 one marker slides left
@@ -259,7 +261,7 @@ export default async function c10(Tm, R) {
       const dn = span(t, s.b - 1.6, s.b - .4); if (dn > 0) K.pcbTrace(ctx, [[DB[0], 600], [DB[0], H + 40]], dn, t, { col: GOLD.lit, w: 3, nodes: false });
       // 4.22 a year bar in front: three dots (a human team, a few ideas a year)
       const yu = span(t, r22 - .1, r22 + .7); if (yu > 0) { const y0 = 830, x0 = 1200, w = 600; ctx.save(); ctx.globalAlpha *= yu; ctx.fillStyle = rgba(P.cream, .35); ctx.fillRect(x0, y0 - 2, w * expoOut(yu), 4); ctx.restore();
-        caps(ctx, 'ONE YEAR', x0, y0 + 32, yu, { size: 15, col: '#a9b2d8', spacing: .22 });
+        caps(ctx, 'ONE YEAR', x0, y0 + 36, yu, { size: 20, col: '#a9b2d8', spacing: .22 });
         [.22, .55, .83].forEach((f, i) => { const du = span(t, r22 + .4 + i * .3, r22 + .8 + i * .3); if (du > 0) { ctx.fillStyle = AMBER.lit; ctx.beginPath(); ctx.arc(x0 + w * f, y0, 9 * back(du), 0, 7); ctx.fill(); } }); }
       // 4.23 the column of thousands beside B sorts itself; the first guess (ringed) slides to the bottom
       const cu = span(t, tThou - .6, tThou + .2); if (cu > 0) { const cx = 1770, y0 = 130, n = 160, rr = prng(423), sort = quartIO(span(t, tThou + .3, tThou + 2.2)), slide = quartIO(span(t, tGuess - .4, tGuess + .8));
@@ -268,8 +270,8 @@ export default async function c10(Tm, R) {
           ctx.fillStyle = rgba(col, cu * (.45 + .55 * v)); ctx.fillRect(cx - 40 + (i % 3) * 3, y, 60 + v * 30, 2.2); }
         // the first guess: index 0, ringed; its rank is near the bottom after the sort
         const pos0 = lerp(0, rank[0], sort), gy = y0 + lerp(pos0, n + 6, slide * 0) * 3.4; ctx.strokeStyle = rgba(AMBER.lit, cu); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx + 5, gy + 1, 66, 9, 0, 0, 7); ctx.stroke();
-        caps(ctx, 'THOUSANDS', cx + 5, 100, cu, { size: 16, col: CY.lit, align: 'center', spacing: .24 });
-        caps(ctx, 'FIRST GUESS', cx - 80, gy + 6, span(t, tGuess - .2, tGuess + .4), { size: 14, col: AMBER.lit, align: 'right', spacing: .2 }); }
+        caps(ctx, 'THOUSANDS', cx + 5, 98, cu, { size: 22, col: CY.lit, align: 'center', spacing: .24 });
+        caps(ctx, 'FIRST GUESS', cx - 80, gy + 7, span(t, tGuess - .2, tGuess + .4), { size: 20, col: AMBER.lit, align: 'right', spacing: .2 }); }
       K.echo(ctx, t, r18 + .1, r19 + .05, 'How it was found', '', { y: 330 });
       K.echo(ctx, t, r19 + .15, r20 + .05, 'One machine reads', 'HOW OLD YOUR ORGANS ARE', { y: 330 });
       K.echo(ctx, t, r20 + .15, r21 + .05, 'Another designs', 'A MOLECULE', { y: 330 });

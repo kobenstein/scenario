@@ -26,6 +26,8 @@
 import * as K from '../lib/f117_kit.mjs';
 const { P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, AMBER, CY, ASH, BATH, MICRO, QFLASK } = K;
 const LENS_S = 230;   // = c02's LENS_S (the state at the cut)
+// QF: the "?" over you at H.18 = the lab flask of c04 1.01 (screen = world at the cut, cam z 1): left of the mirror frame, bigger than K.QFLASK
+export const QF = [870, 528, 182];
 
 export default async function c03(Tm, R) {
   const t12 = R['H.12'], t13 = R['H.13'], t14 = R['H.14'], t15 = R['H.15'], t16 = R['H.16'], t17 = R['H.17'], t18 = R['H.18'], tEnd = R['1.01'];
@@ -33,7 +35,15 @@ export default async function c03(Tm, R) {
   const RUL = [820, 790, 700];   // the age ruler under the dish: x, y, w
   // ================================================================ S3
   // OUT: a match dissolve on the constant gold "?" (both shots draw it at QFLASK in screen space): the bathroom melts into the town, c04 bends the "?" into the lab flask
-  const S3 = { id: 'H.12', out: { k: 'fn', lead: .15, dur: 1.0, fn: (ctx, u, dA, dB) => { dB(ctx); ctx.save(); ctx.globalAlpha *= 1 - K.sineIO(u); dA(ctx); ctx.restore(); } },
+  // Motion critic 24.12.: the cross-dissolve was a Blende. Now the "?" OPENS the town: B grows in a circle round the "?" (which both shots
+  // draw at the same screen point, QF), A pushes gently into the "?" while it goes. The "?" is bigger (QF, was K.QFLASK 150) and stands left
+  // of the mirror frame over the dark wall instead of straddling the gold frame.
+  const S3 = { id: 'H.12', out: { k: 'fn', lead: .3, dur: 1.25, fn: (ctx, u, dA, dB) => {
+    const e = quartIO(u), [qx, qy, qs] = QF, cx = qx, cy = qy - qs * .36, zA = 1 + .22 * e;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(zA, zA); ctx.translate(-cx, -cy); dA(ctx); ctx.restore();
+    const Rr = Math.hypot(Math.max(cx, K.W - cx), Math.max(cy, K.H - cy)) * 1.02, rr = Math.exp(lerp(Math.log(qs * .72), Math.log(Rr), e));
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.clip(); dB(ctx); ctx.restore();
+    if (e < .97) { ctx.save(); ctx.strokeStyle = rgba(GOLD.lit, .7 * (1 - e)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke(); ctx.restore(); } } },
     draw(ctx, t, s) {
       const tHope = s.w('hope', 0, t12 + .7), tMid = s.w('middle-aged', 0, t13 + 1.6), tNud = s.w('nudged', 0, t13 + 2.8), tMeas = s.w('measured again', 0, t13 + 5.3);
       const tThirty = s.w('thirty', 0, t14 + .3), tSkin = s.w('still skin', 0, t15 + .5), tElse = s.w('something else', 0, t16 + 1), tRem = s.w('remembered', 0, t17 + .9);
@@ -108,7 +118,7 @@ export default async function c03(Tm, R) {
       }
       // ---- H.18: the "?" drawn over you (it becomes the lab flask in c04)
       const qu = span(t, tCome - .1, tCome + .9);
-      if (qu > 0) { const [qx, qy, qs] = QFLASK; K.morphLine(ctx, K.qmarkPts(qx, qy, qs), K.qmarkPts(qx, qy, qs), 0, { u: qu, w: 10 }); if (qu > .95) { ctx.fillStyle = GOLD.lit; K.halo(ctx, qx, qy + qs * .24, 30, .6, GOLD.base, GOLD.core); ctx.beginPath(); ctx.arc(qx, qy + qs * .24, 9 * K.back(span(qu, .95, 1) * 20 > 1 ? 1 : span(t, tCome + .8, tCome + 1.1)), 0, 7); ctx.fill(); } }
+      if (qu > 0) { const [qx, qy, qs] = QF; K.morphLine(ctx, K.qmarkPts(qx, qy, qs), K.qmarkPts(qx, qy, qs), 0, { u: qu, w: 10 }); if (qu > .95) { ctx.fillStyle = GOLD.lit; K.halo(ctx, qx, qy + qs * .24, 30, .6, GOLD.base, GOLD.core); ctx.beginPath(); ctx.arc(qx, qy + qs * .24, 9 * K.back(span(qu, .95, 1) * 20 > 1 ? 1 : span(t, tCome + .8, tCome + 1.1)), 0, 7); ctx.fill(); } }
     } };
   return [S3];
 }

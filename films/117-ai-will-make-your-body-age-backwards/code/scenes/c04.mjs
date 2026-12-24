@@ -46,12 +46,13 @@
 //   1.16  E N MR   Now a machine looks, and it needs surprisingly little.
 //         > die Ärztin wird zur Cyan-Maschinenscheibe, die nur eine schmale senkrechte Leselinie aussendet: NEEDS SURPRISINGLY LITTLE (MR: die senkrechte Linie reimt auf das Röhrchen in 2.01)
 import * as K from '../lib/f117_kit.mjs';
+import { QF } from './c03.mjs';   // the "?" of H.18 = the flask (motion critic 24.12.: bigger, left of the mirror frame)
 const { P, W, H, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, AMBER, CY, ASH, QFLASK, camKeys, withCam, camPt } = K;
 const GY = 820;   // the one ground of the town
 // the street (world x): [x, w, h, kind]; windows are a grid; kinds: lab · house · you · radio · school · doc
 const STREET = [[700, 520, 470, 'lab'], [1330, 250, 300, 'house'], [1640, 240, 350, 'house'], [2050, 300, 330, 'you'], [2440, 230, 290, 'house'], [2720, 260, 310, 'radio'],
   [3050, 600, 260, 'school'], [3900, 250, 320, 'house'], [4200, 380, 360, 'doc'], [4650, 260, 300, 'house'], [4980, 230, 280, 'house'], [5280, 260, 330, 'house'], [-60, 300, 300, 'house'], [330, 260, 340, 'house']];
-const LABWIN = [830, 360, 260, 230], YOURWIN = [2160, 560, 120, 100], DOCWIN = [4300, 560, 160, 120], SIGN = [3760, GY];
+const LABWIN = [758, 352, 236, 250], YOURWIN = [2160, 560, 120, 100], DOCWIN = [4300, 560, 160, 120], SIGN = [3760, GY];
 // all windows of the street (for the 1,000 lights): [x, y, w, h, building index]
 const WINS = []; STREET.forEach(([x, w, h, kind], bi) => { if (kind === 'lab' || kind === 'you' || kind === 'doc') return; const cols = kind === 'school' ? 8 : 2, rows = kind === 'school' ? 2 : 2;
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const ww = kind === 'school' ? 44 : 50, gx = (w - cols * ww) / (cols + 1); WINS.push([x + gx + c * (ww + gx), GY - h + 60 + r * (kind === 'school' ? 96 : 110), ww, kind === 'school' ? 58 : 66, bi, kind]); } });
@@ -155,7 +156,7 @@ export default async function c04(Tm, R) {
       const yourLit = span(t, tHome - .3, tHome + .5);
       town(ctx, t, c, { win: (i) => (WINS[i][5] === 'you' ? yourLit : .12 + .2 * (i % 3 === 0)), after: (cx) => {
         // the flask in the lab window (drawn here from the morph's end, see c03)
-        { const [qx, qy, qs] = QFLASK, mk = span(t, s.a + .35, s.a + 1.5), fall = K.expoIn(span(t, s.a + 1.2, s.a + 1.75)), fill = span(t, s.a + 1.7, s.a + 2.6);
+        { const [qx, qy, qs] = QF, mk = span(t, s.a + .35, s.a + 1.5), fall = K.expoIn(span(t, s.a + 1.2, s.a + 1.75)), fill = span(t, s.a + 1.7, s.a + 2.6);
           const cyB = qy - qs * .06;   // bulb centre
           if (fill > 0) { cx.save(); cx.beginPath(); cx.arc(qx, cyB, qs * .34, 0, 7); cx.clip(); const lv = cyB + qs * .34 - qs * .3 * sineIO(fill); cx.fillStyle = K.lin(cx, 0, lv, 0, cyB + qs * .34, [[0, rgba(GOLD.lit, .55)], [1, rgba(GOLD.base, .35)]]); cx.beginPath(); cx.moveTo(qx - qs, lv);
             for (let x = -qs; x <= qs; x += 8) cx.lineTo(qx + x, lv + Math.sin(x * .06 + t * 2.4) * 3); cx.lineTo(qx + qs, cyB + qs); cx.lineTo(qx - qs, cyB + qs); cx.closePath(); cx.fill(); cx.restore(); K.halo(cx, qx, cyB + qs * .2, qs * .6, .35 * fill, GOLD.base, GOLD.core); }
@@ -221,10 +222,12 @@ export default async function c04(Tm, R) {
           // the cake 38 between the two (1.13)
           if (front > 0) cake(w, t, 2900, RY + 40, 150, '38', span(front, .3, 1));
           // the fogged pane (1.14)
-          const fp = sineIO(span(t, tNob - .3, tNob + 1)); if (fp > 0) { const x1 = lerp(RX0 - 400, ROWX(17) + 220, fp); w.save(); w.beginPath(); w.rect(RX0 - 400, AY(95), x1 - (RX0 - 400), RY + 200 - AY(95)); w.clip();
-            w.fillStyle = K.lin(w, 0, AY(95), 0, RY + 200, [[0, rgba('#aab6e0', .30)], [1, rgba('#c9d3ee', .42)]]); w.fillRect(RX0 - 400, AY(95), 3000, 1200); const rr = K.prng(77);
-            for (let k = 0; k < 70; k++) { const bx = RX0 - 400 + rr() * 2400, by = AY(95) + rr() * (RY + 200 - AY(95)), br = 40 + rr() * 110; w.fillStyle = K.rad(w, bx, by, br, [[0, rgba('#eef2ff', .14)], [1, rgba('#eef2ff', 0)]]); w.fillRect(bx - br, by - br, br * 2, br * 2); } w.restore();
-            w.fillStyle = rgba('#eef2ff', .45 * (1 - fp)); w.fillRect(x1 - 2, AY(95), 4, RY + 200 - AY(95)); }
+          // motion critic 24.12.: no hard-edged sliding rectangle any more: the fog blooms as soft breath-clouds that roll in from the left,
+          // each cloud fading in as the front passes it (organic edges, nothing slides as a slab)
+          const fp = sineIO(span(t, tNob - .3, tNob + 1.2)); if (fp > 0) { const x1 = lerp(RX0 - 700, ROWX(17) + 600, fp), y0 = AY(95), y1 = RY + 200, rr = K.prng(77);
+            for (let k = 0; k < 150; k++) { const big = k < 34, bx = RX0 - 400 + rr() * 2500, by = y0 + (big ? .25 + .5 * rr() : rr()) * (y1 - y0), br = big ? 230 + rr() * 170 : 50 + rr() * 120;
+              const f = K.smooth(clamp((x1 - bx) / 380)); if (f <= 0) continue; const dx = Math.sin(t * .35 + k) * 14;
+              w.fillStyle = K.rad(w, bx + dx, by, br, [[0, rgba(big ? '#c9d3ee' : '#eef2ff', (big ? .2 : .15) * f)], [1, rgba('#eef2ff', 0)]]); w.fillRect(bx + dx - br, by - br, br * 2, br * 2); } }
         }
   };
   const T2 = { id: '1.06', out: { k: 'cut' },

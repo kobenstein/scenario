@@ -36,9 +36,9 @@ const NOTE_INTO = [1050, 330, 400];
 const KZ = 1.22, KF = [1240, 600], kz = (x, y) => [KF[0] + (x - KF[0]) * KZ, KF[1] + (y - KF[1]) * KZ];
 const MOON_S = [...kz(MOON[0], MOON[1]), MOON[2] * KZ];
 const LABW_S = (() => { const c = kz(LABW[0] + LABW[2] / 2, LABW[1] + LABW[3] / 2), k = KZ * 1.12; return [c[0] - LABW[2] * k / 2, c[1] - LABW[3] * k / 2, LABW[2] * k, LABW[3] * k]; })();   // C3 pulls back into this rect (scenes/clips117.mjs)
-const PKS = .5;   // the panel's scale at the 2006 end of the timeline (S40)
+const PKS = .7, PY = 500;   // the panel's scale and height at the 2006 end of the timeline (S40; motion critic 24.12.: .5/560 → .7/500, it read too small on TV)
 const PANEL = [1250, 610], FACTORS = ['OCT4', 'SOX2', 'KLF4', 'MYC'];
-const TY = 660, X06 = 420, X26 = 1700, YX = (y) => X06 + (y - 2006) / 20 * (X26 - X06);
+const TY = 700, X06 = 880, X26 = 1720, YX = (y) => X06 + (y - 2006) / 20 * (X26 - X06);
 
 function flask(ctx, x, y, s, col, a = 1) {
   if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, s * .08); ctx.lineJoin = 'round';
@@ -68,7 +68,7 @@ function lab(ctx, t, o = {}) {
     K.cell(ctx, t, 1250, 300, 210, { kind: 'embryo', u: o.embryoU ?? 1, glow: .4 + eg, seed: 6, book: { s: 120, lit: .5 + .5 * eg } });
     ctx.restore(); }
   // the panel with the four switches (it shrinks to the timeline in S40)
-  const pk = o.panelK ?? 0, px = lerp(PANEL[0], X06, pk), py = lerp(PANEL[1], 560, pk), sc = lerp(1, PKS, pk);
+  const pk = o.panelK ?? 0, px = lerp(PANEL[0], X06, pk), py = lerp(PANEL[1], PY, pk), sc = lerp(1, PKS, pk);
   ctx.save(); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]); ctx.globalAlpha *= o.panelA ?? 1;
   ctx.fillStyle = rgba('#03061a', .45); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290 + 10, PANEL[1] - 95 + 14, 580, 220, 22); ctx.fill();
   ctx.fillStyle = K.lin(ctx, 0, PANEL[1] - 95, 0, PANEL[1] + 125, [[0, '#222d78'], [1, '#121a50']]); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290, PANEL[1] - 95, 580, 220, 22); ctx.fill();
@@ -104,13 +104,13 @@ export default async function c09(Tm, R) {
   // ================================================================ S34 KYOTO 2006 · SHINYA YAMANAKA LEFT THE CLINIC
   const r35 = R['3.35'], r36 = R['3.36'];
   const kyoto = (ctx, t) => {
-    K.night(ctx, t, { glow: [MOON[0], MOON[1] + 80, 900, .32], col: '#2c3a8e', stars: 80, seed: 334 });
+    K.night(ctx, t, { glow: [MOON[0], MOON[1] + 80, 1100, .46], col: '#33439a', stars: 80, seed: 334 });   // motion critic 24.12.: a little more moonlight (Kyoto read too dark)
     halo(ctx, MOON[0], MOON[1], MOON[2] * 2.6, .4, AMBER.base, AMBER.lit);
     ctx.fillStyle = K.rad(ctx, MOON[0] - 20, MOON[1] - 24, MOON[2] * 1.1, [[0, '#fff3dc'], [.7, AMBER.lit], [1, rgba(AMBER.lit, .8)]]); ctx.beginPath(); ctx.arc(MOON[0], MOON[1], MOON[2], 0, 7); ctx.fill();
     ctx.strokeStyle = rgba(AMBER.core, .5); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(MOON[0], MOON[1], MOON[2] * .8, 0, 7); ctx.stroke();
     // far hills, the pagoda, near hills (one ground: the street)
     const hill = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-W, H); for (const [x, y] of pts) ctx.lineTo(x, y); ctx.lineTo(W * 2, H); ctx.closePath(); ctx.fill(); };
-    hill([[-200, 620], [300, 560], [700, 600], [1100, 540], [1500, 590], [1900, 530], [2300, 600]], '#111a54');
+    hill([[-200, 620], [300, 560], [700, 600], [1100, 540], [1500, 590], [1900, 530], [2300, 600]], '#16205e');
     const pg = [1110, 548]; ctx.fillStyle = '#0b1242'; for (let i = 0; i < 5; i++) { const y = pg[1] - i * 30, w = 92 - i * 12; ctx.beginPath(); ctx.moveTo(pg[0] - w / 2 - 10, y); ctx.lineTo(pg[0] + w / 2 + 10, y); ctx.lineTo(pg[0] + w / 2 - 12, y - 12); ctx.lineTo(pg[0] - w / 2 + 12, y - 12); ctx.closePath(); ctx.fill(); ctx.fillRect(pg[0] - w / 2 + 16, y - 30, w - 32, 18); }
     ctx.fillRect(pg[0] - 2, pg[1] - 190, 4, 44);
     hill([[-200, 690], [400, 660], [900, 700], [1300, 670], [2300, 700]], '#0c1346');
@@ -119,20 +119,20 @@ export default async function c09(Tm, R) {
     // the clinic (left) and the lab (right)
     ctx.fillStyle = '#121b56'; ctx.fillRect(840, 600, 250, 160); ctx.beginPath(); ctx.moveTo(820, 604); ctx.lineTo(965, 548); ctx.lineTo(1110, 604); ctx.closePath(); ctx.fill();
     ctx.fillStyle = K.lin(ctx, 0, 680, 0, 760, [[0, AMBER.lit], [1, AMBER.base]]); ctx.fillRect(940, 680, 52, 80); halo(ctx, 966, 730, 120, .4, AMBER.base, AMBER.lit);
-    caps(ctx, 'CLINIC', 966, 660, 1, { size: 15, col: rgba(AMBER.lit, .8), align: 'center', spacing: .3 });
+    caps(ctx, 'CLINIC', 966, 660, 1, { size: 20, col: rgba(AMBER.lit, .8), align: 'center', spacing: .3 });
     ctx.fillStyle = '#131c58'; ctx.fillRect(1480, 450, 380, 310); ctx.fillStyle = '#0c1240'; ctx.fillRect(1470, 440, 400, 14);
     for (const [x, y] of [[1500, 480], [1780, 480], [1500, 680], [1780, 680]]) { ctx.fillStyle = '#0a1040'; ctx.fillRect(x, y, 56, 40); }
     ctx.fillStyle = K.lin(ctx, 0, LABW[1], 0, LABW[1] + LABW[3], [[0, '#4a3a5a'], [1, '#2a2650']]); ctx.fillRect(...LABW); halo(ctx, LABW[0] + 100, LABW[1] + 56, 200, .3, AMBER.base, AMBER.lit);
     ctx.save(); ctx.beginPath(); ctx.rect(...LABW); ctx.clip(); K.cell(ctx, t, LABW[0] + 100, LABW[1] + 40, 46, { kind: 'embryo', glow: .6, seed: 6 }); ctx.restore();
     ctx.strokeStyle = '#070b28'; ctx.lineWidth = 6; ctx.strokeRect(...LABW);
-    caps(ctx, 'LAB', LABW[0] + 100, LABW[1] - 22, 1, { size: 15, col: rgba(AMBER.lit, .7), align: 'center', spacing: .3 });
+    caps(ctx, 'LAB', LABW[0] + 100, LABW[1] - 22, 1, { size: 20, col: rgba(AMBER.lit, .7), align: 'center', spacing: .3 });
   };
   const S34 = { id: '3.34', pre: 0, out: { k: 'portal', lead: .55, dur: 1.25, ease: sineIO, fadeFrom: .1, fadeTo: .55, win: LABW_S },
     draw(ctx, t, s) {
       const tLeft = s.w('left the clinic', 0, r35 + 3.5), push = sineIO(span(t, r35 + 1, s.b - .6));
       ctx.save(); K.zoomAt(ctx, KZ, KF[0], KF[1]); K.zoomAt(ctx, 1 + .12 * push, LABW[0] + LABW[2] / 2, LABW[1] + LABW[3] / 2); kyoto(ctx, t);
       // the doctor walks out of the lit clinic door towards the lab
-      const wk = span(t, tLeft - .2, tLeft + 3.2); if (wk > 0) { const x = lerp(966, 1390, sineIO(wk)); K.person(ctx, x, 760, 128, { walk: wk < 1 ? t * 6 : undefined, pose: wk < 1 ? 'walk' : 'stand', dir: 1, light: -1, back: .7, long: true, rim: AMBER.lit, view: wk < 1 ? 'side' : 'back' }); }
+      const wk = span(t, tLeft - .2, tLeft + 3.2); if (wk > 0) { const x = lerp(966, 1390, sineIO(wk)); ctx.save(); ctx.globalAlpha *= clamp(wk * 6); K.person(ctx, x, 760, 172, { walk: wk < 1 ? t * 6 : undefined, pose: wk < 1 ? 'walk' : 'stand', dir: 1, light: -1, back: .7, long: true, rim: AMBER.lit, view: wk < 1 ? 'side' : 'back' }); ctx.restore(); }
       ctx.restore();
       // the stamp: KYOTO 2026 → 2006, then it shrinks up-left for the name card
       const su = span(t, r34 - .1, r34 + .4), up = sineIO(span(t, r35 - .3, r35 + .6));
@@ -191,7 +191,7 @@ export default async function c09(Tm, R) {
       ctx.save(); ctx.translate(dx, 0);
       // the panel at the 2006 end (two switches leave it at 3.46)
       const fly = sineIO(span(t, tTwo - .2, tTwo + 1.3));
-      ctx.save(); const px = lerp(PANEL[0], X06, k), py = lerp(PANEL[1], 560, k), sc = lerp(1, PKS, k); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]);
+      ctx.save(); const px = lerp(PANEL[0], X06, k), py = lerp(PANEL[1], PY, k), sc = lerp(1, PKS, k); ctx.translate(px, py); ctx.scale(sc, sc); ctx.translate(-PANEL[0], -PANEL[1]);
       ctx.fillStyle = K.lin(ctx, 0, PANEL[1] - 95, 0, PANEL[1] + 125, [[0, '#222d78'], [1, '#121a50']]); ctx.beginPath(); ctx.roundRect(PANEL[0] - 290, PANEL[1] - 95, 580, 220, 22); ctx.fill(); ctx.strokeStyle = rgba(GOLD.shade, .7); ctx.lineWidth = 2.5; ctx.stroke();
       const tune = Math.sin(t * 7) * .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .4, 1.8);
       K.switches(ctx, t, PANEL[0], PANEL[1], { n: 4, s: 64, gap: 124, on: (i) => (i === 1 ? 1 - .35 * bump(t, s.w('by hand', 0, r40 + 3.4) - .7, 2.2) + tune : 1), labels: k < .5 ? FACTORS : null });   // starts exactly as S38 left it (all on)
@@ -200,16 +200,16 @@ export default async function c09(Tm, R) {
       // the timeline 2006 → 2026
       const lu = span(t, r40 + .3, r40 + 1.6); if (lu > 0) {
         ctx.fillStyle = rgba('#8fa3e0', .35); ctx.fillRect(X06, TY - 2, (X26 - X06) * expoOut(lu), 4);
-        for (let y = 2006; y <= 2026; y++) { const x = YX(y), mj = y === 2006 || y === 2026 || y % 5 === 0; if (x > X06 + (X26 - X06) * expoOut(lu) + 1) break; ctx.fillStyle = rgba('#8fa3e0', mj ? .6 : .3); ctx.fillRect(x - 1, TY + 6, 2, mj ? 16 : 9); if (mj) K.T(ctx, String(y), x, TY + 48, { size: 18, weight: 600, col: rgba('#a9b2d8', .8), align: 'center' }); }
+        for (let y = 2006; y <= 2026; y++) { const x = YX(y), mj = y === 2006 || y === 2026 || (y % 5 === 0 && y !== 2025); if (x > X06 + (X26 - X06) * expoOut(lu) + 1) break; ctx.fillStyle = rgba('#8fa3e0', mj ? .6 : .3); ctx.fillRect(x - 1, TY + 6, 2, mj ? 16 : 9); if (mj) K.T(ctx, String(y), x, TY + 52, { size: 24, weight: 600, col: rgba('#a9b2d8', .8), align: 'center' }); }
         // one guess, one experiment, one year at a time (a dot and a small flask per year, by hand)
         for (let y = 2007; y <= 2025; y++) { const ty = yearT(y), du = span(t, ty - .1, ty + .25); if (du <= 0) continue; const x = YX(y);
-          ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.arc(x, TY, 7 * back(du), 0, 7); ctx.fill();
-          const fu = y === 2007 ? span(t, tExp - .15, tExp + .3) : du; flask(ctx, x, TY - 46, y === 2007 ? 40 : 26, P.cream, fu * (y === 2007 ? 1 : .7));
-          if (y === 2007) caps(ctx, '?', x, TY - 92, du * (1 - span(t, tExp - .2, tExp)), { size: 26, col: GOLD.lit, align: 'center' }); }
+          ctx.fillStyle = GOLD.lit; ctx.beginPath(); ctx.arc(x, TY, 9 * back(du), 0, 7); ctx.fill();
+          const fu = y === 2007 ? span(t, tExp - .15, tExp + .3) : du; flask(ctx, x, TY - 58, y === 2007 ? 54 : 34, P.cream, fu * (y === 2007 ? 1 : .75));
+          if (y === 2007) caps(ctx, '?', x, TY - 104, du * (1 - span(t, tExp - .2, tExp)), { size: 40, col: GOLD.lit, align: 'center' }); }
       }
       // the hand that tunes one switch (3.40)
-      const th = s.w('by hand', 0, r40 + 3.4), hk = sineIO(span(t, th - 1.1, th - .2)) * (1 - expoIn(span(t, r41 - .3, r41 + .4)));
-      if (hk > 0) K.reachHand(ctx, X06 + (1 - 1.5) * 124 * PKS + 4, 560 - 110 * PKS * .6 - 600 * (1 - hk), 95, -.18, { a: clamp(hk * 3) });
+      const th = s.w('by hand', 0, r40 + 3.4), hk = sineIO(span(t, th - 1.1, th - .2)) * (1 - expoIn(span(t, r41 - .9, r41 - .15)));
+      if (hk > 0) K.reachHand(ctx, X06 + (1 - 1.5) * 124 * PKS + 4, PY - 110 * PKS * .6 - 600 * (1 - hk), 95, -.18, { a: clamp(hk * 3) });
       // the machine at 2026 (3.44) · protein shapes stream in like words (3.45) · OPENAI redesigns two switches (3.46)
       const mu = span(t, tMach - .2, tMach + .6), D = [X26, 470];
       if (mu > 0) { K.ai(ctx, D[0], D[1], 52 * expoOut(mu), t, { a: clamp(mu * 2), think: span(t, r45, r45 + 1) + bump(t, tRed - .4, 1.4) }); ctx.strokeStyle = rgba(CY.base, .5 * mu); ctx.lineWidth = 2; ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(D[0], D[1] + 60); ctx.lineTo(D[0], TY - 8); ctx.stroke(); ctx.setLineDash([]); }
@@ -219,8 +219,8 @@ export default async function c09(Tm, R) {
           ctx.beginPath(); ctx.moveTo(34, -8); ctx.lineTo(44, 0); ctx.lineTo(34, 8); ctx.stroke(); ctx.restore(); r(); } }
       caps(ctx, 'OPENAI', D[0], D[1] + 128, span(t, tOpen - .1, tOpen + .4) * (1 - span(t, MORPH - .6, MORPH)), { size: 24, col: CY.lit, align: 'center', spacing: .3 });
       // two switches fly from the panel into the disc …
-      if (fly > 0 && fly < 1) for (const i of [1, 2]) { const sx = lerp(PANEL[0], X06, k) + (i - 1.5) * 124 * PKS, q = clamp(fly * 1.1 - (i - 1) * .1), x = lerp(sx, D[0], sineIO(q)), y = lerp(560, D[1], sineIO(q)) - Math.sin(Math.PI * q) * 180;
-        ctx.save(); ctx.globalAlpha *= 1 - span(q, .85, 1); K.switches(ctx, t, x, y, { n: 1, s: 30, on: () => 1 }); ctx.restore(); }
+      if (fly > 0 && fly < 1) for (const i of [1, 2]) { const sx = lerp(PANEL[0], X06, k) + (i - 1.5) * 124 * PKS, q = clamp(fly * 1.1 - (i - 1) * .1), x = lerp(sx, D[0], sineIO(q)), y = lerp(PY, D[1], sineIO(q)) - Math.sin(Math.PI * q) * 180;
+        ctx.save(); ctx.globalAlpha *= 1 - span(q, .85, 1); K.switches(ctx, t, x, y, { n: 1, s: 40, on: () => 1 }); ctx.restore(); }
       ctx.restore();
       // … and come out as two gold triangles that grow into the triangles of the rewind button (the morph carrier)
       const tri = span(t, tTwo + 1, tTwo + 1.6), grow = quartIO(span(t, Math.min(tRed, MORPH - 1.2), MORPH)); if (tri > 0) {   // they come out of the disc as the switches arrive, then grow for ≥ 1.2 s
@@ -229,7 +229,7 @@ export default async function c09(Tm, R) {
         halo(ctx, triC0[0], triC0[1], 700, .45 * (.6 + .4 * grow), GOLD.base, GOLD.core);
         for (const p of [BUTTON.L, BUTTON.R]) { ctx.fillStyle = K.lin(ctx, 1100, 200, 1740, 820, [[0, GOLD.core], [1, GOLD.lit]]); ctx.fill(p); }
         ctx.restore(); caps(ctx, 'REDESIGNED', D[0] + dx + 210, D[1] + 120, tri * (1 - grow), { size: 20, col: GOLD.lit, align: 'center', spacing: .3 }); }
-      K.echo(ctx, t, s.w('by hand', 0, r40 + 3.4) - .3, r41, 'Tuned by hand', 'FOR ALMOST TWO DECADES', { y: 300 });
+      K.echo(ctx, t, Math.min(s.w('by hand', 0, r40 + 3.4) - .3, r40 + 1.1), r41, 'Tuned by hand', 'FOR ALMOST TWO DECADES', { y: 300 });
       K.echo(ctx, t, tGuess - .1, r42, 'One careful guess', '', { y: 300 });
       K.echo(ctx, t, tExp - .1, r43, 'One experiment', '', { y: 300 });
       K.echo(ctx, t, tYear - .1, r44, 'One year at a time', '', { y: 300 });

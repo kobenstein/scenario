@@ -140,7 +140,7 @@ export default async function c05(Tm, R) {
       K.tube(ctx, t, tx, ty, th, { fill: .62, glow: .8, label: 'YOU' });
       const tE = s.w('Eleven', 0, t9), rowT = [t6, t7, t8];
       const rowU = (i) => (i < 3 ? span(t, rowT[i] - .15, rowT[i] + .55) : span(t, tE + .1 + (i - 3) * .11, tE + .7 + (i - 3) * .11));
-      const nShown = t < tE ? (t >= t8 ? 3 : t >= t7 ? 2 : 1) : 3 + 8 * expoOut(span(t, tE, tE + 1.4));
+      const nShown = t < tE ? 1 + sineIO(span(t, t7 - .3, t7 + .2)) + sineIO(span(t, t8 - .3, t8 + .2)) : 3 + 8 * expoOut(span(t, tE, tE + 1.4));   // motion critic 24.12.: the paper fed one row in ONE frame (pop at 132.3 / 133.2); now it slides out
       const full = 74 + 11 * PRH + 30, f0 = sineIO(span(t, s.a, s.a + .55)), frac = (t < t7 ? f0 : 1) * (74 + nShown * PRH + 18) / full;   // the paper starts out of the empty slot (no pop at the seam with P1)
       const endF = 1 - span(t, s.b - .5, s.b - .05);   // the words leave before the next shot (P3 or the mid-roll)
       feed(ctx); feedRun(ctx, t, s.a - 1, tE + .8, [0, 1, 2, 3], { rate: 3 });
@@ -269,21 +269,21 @@ export default async function c05(Tm, R) {
   const tFlip0 = Tm.G ? (() => { try { return Tm.G('flip', 0, R['2.21'] - 1.5); } catch { return R['2.21'] + .5; } })() : R['2.21'] + .5;
   const youC = camKeys([[R['2.21'] - .2, 1.2, 3350, 640, 1640, 600], [tFlip0 + .4, 1.2, 3350, 640, 1640, 600], [tFlip0 + 1.7, 1, 960, 540, 960, 540], [R['2.27'] + 9, 1, 960, 540, 960, 540]]);
   const flipDraw = (ctx, cx, f, front, back) => { const k = Math.cos(Math.PI * clamp(f)); ctx.save(); ctx.translate(cx, 0); ctx.scale(Math.max(.002, Math.abs(k)), 1); ctx.translate(-cx, 0); (k >= 0 ? front : back)(); ctx.restore(); };
-  const P5 = { id: '2.21', out: { k: 'iris', lead: .2, dur: 1.1, c: [800, 440, 46], pushA: .4, flare: [AMBER.core, CY.base] },
+  const P5 = { id: '2.21', out: { k: 'iris', lead: .2, dur: 1.1, c: [722, 450, 50], pushA: .4, flare: [AMBER.core, CY.base] },
     draw(ctx, t, s) {
       const t21 = r('2.21'), t22 = r('2.22'), t23 = r('2.23'), t24 = r('2.24'), t25 = r('2.25'), t26 = r('2.26'), t27 = r('2.27');
       const tFlip = s.w('flip', 0, t21 + .5), tYoung = s.w('read young', 0, t22 + 1.6), tHalf = s.w('less than half', 0, t23 + 5), tSent = s.w('sentence', 0, t24 + 2), tAddr = s.w('address', 0, t25 + .6), tLook = s.w('where to look', 0, t26 + .8), tLabs = s.w('research labs', 0, t27 + 2.6), tDoc = s.w("doctor's office", 0, t27 + 4.4);
       const f1 = sineIO(span(t, tFlip - .25, tFlip + .65)), grow = sineIO(span(t, tFlip + .5, tFlip + 1.6)), f2 = sineIO(span(t, t24 - .1, t24 + .8));
-      const zo = sineIO(span(t, tLabs - .8, tLabs + 1.4)), WIN = [940, 300, 600, 338], zs = lerp(1, WIN[2] / W, zo), zx = lerp(0, WIN[0], zo), zy = lerp(0, WIN[1], zo);
+      const zo = sineIO(span(t, tLabs - .8, tLabs + 1.4)), WIN = [830, 248, 740, 416], zs = lerp(1, WIN[2] / W, zo), zx = lerp(0, WIN[0], zo), zy = lerp(0, WIN[1], zo);
       // the facade of 2.27 (drawn under the shrinking bench)
       if (zo > 0) { K.night(ctx, t, { glow: [960, 380, 1100, .3], stars: 70, seed: 41 }); ctx.save(); ctx.globalAlpha *= clamp(zo * 1.5);
         ctx.fillStyle = K.lin(ctx, 0, 200, 0, 900, [[0, '#1a2566'], [1, '#111a4e']]); ctx.fillRect(650, 210, 940, 640); ctx.fillStyle = '#0e1544'; ctx.fillRect(640, 196, 960, 18);
         ctx.fillStyle = K.lin(ctx, 0, 300, 0, 900, [[0, '#18225e'], [1, '#101848']]); ctx.fillRect(1630, 330, 240, 520); ctx.fillStyle = '#0e1544'; ctx.fillRect(1620, 316, 260, 16);
         ctx.fillStyle = '#0a1035'; ctx.fillRect(1680, 430, 140, 130); ctx.strokeStyle = '#1e2a70'; ctx.lineWidth = 6; ctx.strokeRect(1680, 430, 140, 130);
-        caps(ctx, 'RESEARCH LAB', 1120, 690, span(t, tLabs, tLabs + .5), { size: 22, col: CY.lit, align: 'center', spacing: .24 });
-        caps(ctx, "YOUR DOCTOR", 1750, 600, span(t, tDoc - .2, tDoc + .4), { size: 18, col: ASH.lit, align: 'center', spacing: .2 });
-        ctx.fillStyle = '#0a1035'; ctx.beginPath(); ctx.arc(800, 440, 46, 0, 7); ctx.fill(); ctx.strokeStyle = '#1e2a70'; ctx.stroke();
-        const pl = span(t, s.b - 1.4, s.b - .3); if (pl > 0) { K.halo(ctx, 800, 440, 90, .7 * pl, AMBER.base, AMBER.core); ctx.fillStyle = rgba(AMBER.lit, .8 * pl); ctx.beginPath(); ctx.arc(800, 440, 44, 0, 7); ctx.fill(); }
+        caps(ctx, 'RESEARCH LAB', 1200, 712, span(t, tLabs, tLabs + .5), { size: 26, col: CY.lit, align: 'center', spacing: .24 });
+        caps(ctx, "YOUR DOCTOR", 1750, 600, span(t, tDoc - .2, tDoc + .4), { size: 22, col: ASH.lit, align: 'center', spacing: .2 });
+        ctx.fillStyle = '#0a1035'; ctx.beginPath(); ctx.arc(722, 450, 50, 0, 7); ctx.fill(); ctx.strokeStyle = '#1e2a70'; ctx.stroke();
+        const pl = span(t, s.b - 1.4, s.b - .3); if (pl > 0) { K.halo(ctx, 722, 450, 96, .7 * pl, AMBER.base, AMBER.core); ctx.fillStyle = rgba(AMBER.lit, .8 * pl); ctx.beginPath(); ctx.arc(722, 450, 48, 0, 7); ctx.fill(); }
         ctx.restore(); }
       ctx.save(); if (zo > 0) { ctx.beginPath(); ctx.rect(zx, zy, W * zs, H * zs); ctx.clip(); ctx.translate(zx, zy); ctx.scale(zs, zs); }
       bench(ctx, t);
@@ -328,8 +328,8 @@ export default async function c05(Tm, R) {
         caps(ctx, 'OTHERS', 180, 832, 1, { size: 16, col: ASH.lit, align: 'center', spacing: .16 }); caps(ctx, 'YOUNG BRAIN + IMMUNE', 360, 832, b2, { size: 16, col: GOLD.lit, align: 'center', spacing: .12 }); ctx.restore(); }
       ctx.restore();
       // words (screen space, after the zoom-out they stay left over the night)
-      K.say(ctx, t, { a: tFlip - .3, b: t22 + .1, big: 'Now flip it.', size: 84, y: 400 });
-      K.say(ctx, t, { a: s.w('some people', 0, t22 + .1) - .1, a2: tYoung - .1, b: t23 + .3, big: 'Organs', big2: [['that read ', null], ['young', K.GOLDT]], size: 84, y: 360 });
+      K.say(ctx, t, { a: tFlip - .3, b: Math.min(t22 + .1, s.w('some people', 0, t22 + .1) - .25), big: 'Now flip it.', size: 84, y: 400 });
+      K.say(ctx, t, { a: s.w('some people', 0, t22 + .1) - .1, a2: tYoung - .1, b: Math.min(t23 + .3, s.w('brain', 0, t23 + 1) - .25), big: 'Organs', big2: [['that read ', null], ['young', K.GOLDT]], size: 84, y: 360 });
       K.say(ctx, t, { a: s.w('brain', 0, t23 + 1) - .1, ca: tHalf - .2, b: t24 - .1, big: [['Less than ', null], ['half', K.GOLDT]], caps: 'RISK OF DYING DURING THE STUDY', size: 80, y: 300 });
       K.say(ctx, t, { a: s.w('racing organ', 0, t24 + .4) - .1, a2: tSent - .2, b: tAddr - .2, big: 'A racing organ', big2: [["isn't a ", null], ['sentence', ASH.lit]], size: 76, y: 300 });
       K.say(ctx, t, { a: tAddr - .1, b: t26 + .1, big: [["It's an ", null], ['address', K.GOLDT]], size: 84, y: 330 });

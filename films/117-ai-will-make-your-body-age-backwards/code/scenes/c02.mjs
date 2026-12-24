@@ -30,6 +30,25 @@ const { P, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, big, caps, GOLD, A
 
 // the lens state shared with c03 at the boundary H.12: field scale + all books dim
 export const LENS_S = 230;
+// Motion critic 24.12. (independent round): the glass was an empty dark oval in the middle of the frame for the whole note push (H.05–H.09).
+// Now the mirror holds a room: the lamp pool, a slanted shaft of first light, and YOUR reflection (front, faceless) big enough that head and
+// shoulders sit in the glass at every note position of the camera. It fades with rf (the dive at H.09), as the kit's reflection did.
+function mirrorIn(g, t, [x, y, w, h], rf) {
+  const [mx, my, mrx, mry] = BATH.mirror, [yx] = BATH.you;
+  g.fillStyle = K.lin(g, 0, y, 0, y + h, [[0, '#26306e'], [.55, '#1a2360'], [1, '#0e1546']]); g.fillRect(x, y, w, h);
+  g.fillStyle = K.rad(g, mx, my - mry * .95, mry * 1.15, [[0, rgba(AMBER.lit, .3)], [.5, rgba(AMBER.base, .1)], [1, rgba(AMBER.base, 0)]]); g.fillRect(x, y, w, h);
+  // first light from the window behind you, reflected as a soft slanted shaft (moves a touch with the dawn)
+  g.save(); g.globalCompositeOperation = 'lighter'; const sx = mx + 60 + 14 * Math.sin(t * .21);
+  g.fillStyle = K.lin(g, sx - 140, 0, sx + 140, 0, [[0, rgba(K.DAWN.sun, 0)], [.5, rgba(K.DAWN.sun, .09)], [1, rgba(K.DAWN.sun, 0)]]);
+  g.beginPath(); g.moveTo(sx - 40, y); g.lineTo(sx + 120, y); g.lineTo(sx - 60, y + h); g.lineTo(sx - 260, y + h); g.closePath(); g.fill(); g.restore();
+  if (rf > 0) {   // you, seen from the front in the glass: head and shoulders in the middle of the oval, lit from the lamp above
+    g.save(); g.globalAlpha *= .7 * rf; K.du(g, lerp(yx, mx, .55), my + 610, 640, { view: 'front', hood: false, look: .08 + .03 * Math.sin(t * .4), light: -1, back: .3, rim: AMBER.lit }); g.restore();
+    g.fillStyle = rgba(K.ROOM.glass, .24 * rf); g.fillRect(x, y, w, h);
+  }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  g.fillStyle = K.lin(g, mx - mrx, my - mry, mx + mrx * .2, my + mry * .3, [[0, rgba('#cfe0ff', .12)], [.45, rgba('#cfe0ff', 0)]]); g.fillRect(x, y, w, h);
+  g.restore();
+}
 export default async function c02(Tm, R) {
   const t4 = R['H.04'], t5 = R['H.05'], t6 = R['H.06'], t7 = R['H.07'], t8 = R['H.08'], t9 = R['H.09'], t10 = R['H.10'], t11 = R['H.11'], t12 = R['H.12'];
   const N = BATH.notes, [mx, my, mrx, mry] = BATH.mirror, zL = MICRO.r / mry;
@@ -53,7 +72,8 @@ export default async function c02(Tm, R) {
         read: (i) => 1 - span(t, tStop - .15 + K.SKIN[i].d * .09, tStop + .55 + K.SKIN[i].d * .09), books: span(t, t10 - .1, t10 + .9) });
       if (m < 1) {
         ctx.save(); ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.cx, -c.cy);
-        K.bathroom(ctx, t, { dawn: .18 + .25 * span(t, t4 - .5, t8 + 3), lamp: 1, reflect: 1 - span(t, t9, t9 + .9), notes: {
+        const rf = 1 - span(t, t9, t9 + .9);
+        K.bathroom(ctx, t, { dawn: .18 + .25 * span(t, t4 - .5, t8 + 3), lamp: 1, reflect: rf, inMirror: (g, rect) => mirrorIn(g, t, rect, rf), notes: {
           cut: { u: stick(0), draw: span(t, t6 + .15, t6 + 1.3), label: 'WEEKS OLD', lit: .5 * K.bump(t, t6 + .9, 1.6) },
           cold: { u: stick(1), draw: span(t, t7 + .05, t7 + 1.1), label: 'SINCE DEC', lit: .5 * K.bump(t, t7 + .8, 1.6) },
           case: { u: stick(2), draw: span(t, t8 + .05, t8 + 1.1), label: 'TOO HEAVY', lit: .5 * K.bump(t, t8 + .8, 1.6) } } });
@@ -72,7 +92,7 @@ export default async function c02(Tm, R) {
       K.say(ctx, t, { a: t6 + .9, b: t7 + .1, big: 'A cut', caps: 'WEEKS OLD · STILL OPEN' });
       K.say(ctx, t, { a: t7 + .7, b: t8 + .1, big: 'A cold', caps: 'SINCE DECEMBER · STILL THERE' });
       K.say(ctx, t, { a: t8 + .7, b: t9 + .35, big: 'A suitcase', caps: "YOU COULDN'T LIFT IT" });
-      K.say(ctx, t, { a: s.w("mirror doesn't", 0, t9 + .8) + .1, b: t10 + .2, big: 'What the mirror', big2: "doesn't show", size: 80, y: 500 });
+      K.say(ctx, t, { a: s.w("mirror doesn't", 0, t9 + .8) + .1, big: 'What the mirror', big2: "doesn't show", size: 80, y: 500, b: Math.min(t10 + .2, s.w('Everything', 0, t10) - .1) });
       K.say(ctx, t, { a: s.w('Everything', 0, t10) + .05, a2: tW - .05, ca: tW + .25, b: t11 + .1, big: 'Everything they knew,', big2: [['still ', null], ['written', K.GOLDT]], caps: 'INSIDE EVERY CELL', size: 72, y: 470 });
       K.say(ctx, t, { a: tStop, b: t12 + .25, big: 'Stopped reading', caps: 'MOST OF IT', y: 520 });
     } };

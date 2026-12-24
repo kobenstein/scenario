@@ -1,3 +1,40 @@
+## Independent motion critic (Opus) · c01–c11 · 24.12.2026
+
+Own contact sheets (0.5 s step over 0–612 s, plus dense sheets of every weak spot and of all 42 seams, 30 fps), probe clips of the carriers,
+a text-overlap scan (bounding boxes of every echo per frame: CROP off-frame, OVER two texts on top of each other) and `tools/seam.mjs` on
+every seam of c01–c11. Self-critique grades were not taken over. Revised spots: `/mnt/project-files/scenario/film-117-aging/bild/kritik-c01-c11.jpg`.
+
+| chunk | before | after | what was wrong → what changed |
+|---|---|---|---|
+| c01 | 8.5 | 8.5 | strong (frame 0 = plate, the press, the iris). The iris at 8.4–8.65 is fast but reads as one move (seam FAST, no jump). Unchanged. |
+| c02 | 7.5 | 8.5 | mirror glass empty during the note push → `mirrorIn()`: glass, lamp pool, dawn shaft, her reflection (fades at t9). Echo overlap 27.2 s ("What the mirror" over "Everything they knew") → b clamped. |
+| c03 | 7.5 | 8.5 | "?" small and astride the gold frame → QF [870, 528, 182]; crossfade into c04 (a Blende!) → fn carrier: push into the "?" and a growing circle opens c04. |
+| c04 | 7.5 | 8 | fog pane was a hard sliding slab → 150 soft clouds fill behind a moving front; LABWIN fitted. Rest: top of the street frames still a little empty. |
+| c05 | 7 | 8 | echo overlaps 176.5 / 179.5 ("Now flip it" / "Organs" / "Less than half") → clamped; lab window of 2.21 small → WIN [830, 248, 740, 416], round window/iris carrier to (722, 450, 50). Rest: 2.19–2.20 still fairly full. |
+| c06 | 7 | 8 | the iris from c05 opened onto a near-black frame (199.0) → the window's amber light carries in as a warm disc + fundus that hands over to the real fundus; echo overlap 200.5 → clamped; optician ghost at 7 % under the C7 plate → night overlay; GAP ruler: 6-year gap was 55 px → ruler 40–80, numbers 28, GAP + 6 at 32. |
+| c07 | 7.5 | 8 | "Worn out / stays worn out" slid off the left edge in the camera truck (x0 ≈ −59) → drawn in screen space; S14 zoom: neighbouring rooms' bright fans crowded the text → vignette around the central room, text side darker. Rest: 3.08 holds one fan for 18 s (alive, but long). |
+| c08 | 7 | 8 | echo overlaps 321.5 ("In mice"/"Marks scrambled"), 363.8 ("Both directions"/"their own drift"), 378 (Simon card/"Did it feel?") → clamped / card leaves earlier; notebook empty ~5 s → "Self-test log · week 1" writes itself while Simon is introduced. Rest: S26 bottom row (icons + BEFORE/AFTER) small; C4 has an internal cut 0.33 s after the portal (343.37, mice B-roll → Sinclair; seam POP Δ116) – fix in the clip in-point, not in code. |
+| c09 | 7 | 8 | Kyoto dark, figure small, figure popped in → more moonlight, figure 172 (fades in), CLINIC/LAB 20; S40 (23 s) small and empty, the tuning hand ran through "Tuned by hand" → panel .7 at y 500, timeline 2006 at x 880 (right of the text column; the hand now stays out of the text), dots/flasks/years larger, 2025 label dropped (collided with 2026), first echo earlier (2 s empty start). C3 still the 16 s placeholder. |
+| c10 | 7.5 | 8 | S18 at 4.23: five groups at once → printout, machines and molecule step back to ~35 % when THOUSANDS arrives; THOUSANDS / FIRST GUESS / ONE YEAR 20–22 px. |
+| c11 | 7.5 | 8 | CTA beat "Subscribe" is 0.55 s of voice (1.4 s echo) → the pressed SUBSCRIBED button stays small above the sketchbook through 4.28–4.29 (CTA reads ~6 s). Rest: pinned-comment line 26 px. |
+
+Seams (all 42 of c01–c11, `tools/seam.mjs --half .6`): no BLACK. Flags left on purpose: 268.70 (2.36 → 3.01, MR2 match cut bar → bolt, after a 0.6 s hold),
+478.50 (3.53 → 4.01, MR3 match), 343.37 (inside the C4 footage, see c08). FROZEN pairs of 2 frames at 109.7 / 254.9 / 471.9 are hold ends, not freezes.
+
+smooth.py / calm.py on a 960×540 preview of 0–612.4 s (4 parts, rendered before the last c05 fix): no frozen runs; POPs only at 268.7 and 478.5
+(the MR2/MR3 match cuts, on purpose), 364.3 / 453.2 / 109.9 (Δ 3.6–4.3, small) and 132.3 / 133.2 – the printout fed one row in one frame, **fixed**
+(rows now slide out; seam re-check max Δ 3.3). LURCH runs sit on the carriers (portals, page turns, 8.5 iris) and in the C4 footage (343.37, Δ 114).
+calm (`--scale 1280:720`): 0–153 s 0 cuts, mafd median 0.50 · 153–306 s 1 cut (0.39/min), 0.48 · 306–459 s 1 cut, 0.36 · 459–612 s 0 cuts, 0.43.
+Cuts far below Grow Forever (0.9/min); mafd median of the first two parts a little above 0.43 (a 540p preview upscaled – compare again on the
+720p/1080p render).
+
+Motion-Kritik ✓ (unabhängig, Note 8.5) c01 · Motion-Kritik ✓ (unabhängig, Note 8.5) c02 · Motion-Kritik ✓ (unabhängig, Note 8.5) c03 ·
+Motion-Kritik ✓ (unabhängig, Note 8) c04 · Motion-Kritik ✓ (unabhängig, Note 8) c05 · Motion-Kritik ✓ (unabhängig, Note 8) c06 ·
+Motion-Kritik ✓ (unabhängig, Note 8) c07 · Motion-Kritik ✓ (unabhängig, Note 8) c08 · Motion-Kritik ✓ (unabhängig, Note 8) c09 ·
+Motion-Kritik ✓ (unabhängig, Note 8) c10 · Motion-Kritik ✓ (unabhängig, Note 8) c11.
+Still open (not motion code): the real C3 cut (29.1 s instead of the 16 s placeholder) and the real C7 timing; C4 in-point (internal cut at 343.37).
+c09 and c06 must be looked at again once C3/C7 are in.
+
 
 ## B2 · c07–c11 (3.01–4.39) · 23./24.12.2026
 

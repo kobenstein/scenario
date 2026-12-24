@@ -81,7 +81,8 @@ export default async function c11(Tm, R) {
       K.night(ctx, t, { dawn: .35, glow: [1300, 520, 950, .4], col: '#3b3f86', stars: 16, seed: 427 });
       // the button: rises, a fingertip presses it (it sinks, flashes, says SUBSCRIBED), then it moves up and small for the sketchbook
       const bu = span(t, s.a - .3, s.a + .3), press = bump(t, tSub + .05, .45), done = span(t, tSub + .25, tSub + .4), away = sineIO(span(t, r28 - .5, r28 + .3));
-      if (bu > 0 && away < 1) { const [bx, by, bw, bh] = BTN, k = 1 - press * .05; ctx.save(); ctx.globalAlpha *= bu * (1 - away); ctx.translate(bx + bw / 2, by + bh / 2 - 260 * away); ctx.scale(k * (1 - .5 * away), k * (1 - .5 * away));
+      // motion critic 24.12.: the pressed button stays (small, up) through 4.28–4.29, so the CTA reads longer than its 1.4 s beat
+      if (bu > 0) { const [bx, by, bw, bh] = BTN, k = 1 - press * .05; ctx.save(); ctx.globalAlpha *= bu * (1 - .3 * away) * (1 - span(t, r30 - .3, r30 + .3)); ctx.translate(bx + bw / 2, by + bh / 2 - 260 * away); ctx.scale(k * (1 - .5 * away), k * (1 - .5 * away));
         halo(ctx, 0, 0, 420, .4 + .5 * bump(t, tSub + .2, .9), GOLD.base, GOLD.core);
         ctx.fillStyle = rgba('#03061a', .45); ctx.beginPath(); ctx.roundRect(-bw / 2 + 8, -bh / 2 + 14, bw, bh, bh / 2); ctx.fill();
         ctx.fillStyle = K.lin(ctx, 0, -bh / 2, 0, bh / 2, [[0, mixHex(GOLD.core, '#c9b48a', done * .5)], [1, mixHex(GOLD.lit, '#8a7a5c', done * .5)]]); ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, bh / 2); ctx.fill();

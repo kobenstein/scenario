@@ -104,8 +104,9 @@ export default async function c07(Tm, R) {
         ctx.restore();
       }
       K.echo(ctx, t, r1 + .15, r2, 'Aging as rust', 'WHAT WE TEND TO PICTURE', { y: 330 });
-      K.echo(ctx, t, r2 + .1, r3 + .1, ['Worn out', 'stays worn out'], 'AT BEST: SLOW IT DOWN', { y: 380, size: 84 });
       ctx.restore(); ctx.restore();
+      // motion critic 24.12.: drawn in screen space; inside the camera truck it slid off the left edge (x0 ≈ -59)
+      K.echo(ctx, t, r2 + .1, r3 + .1, ['Worn out', 'stays worn out'], 'AT BEST: SLOW IT DOWN', { y: 380, size: 84 });
       // 3.03 outside the print: MAY BE WRONG
       K.echo(ctx, t, r3 + .3, s.b + .6, 'May be wrong', 'FOR A LARGE PART OF AGING', { y: 330, x: 240 });
     } };
@@ -225,7 +226,10 @@ export default async function c07(Tm, R) {
         } else K.miniBook(ctx, t, bx, by, bs * .8, { open: (j) => [1, 0, 1, 1, 0, 1, 0][j], lit: .4 + .6 * rem, text: 0 });
       });
       ctx.restore(); ctx.restore();
-      ctx.fillStyle = K.lin(ctx, 0, 0, 980, 0, [[0, rgba(K.NIGHT.top, .7 * c.k)], [1, rgba(K.NIGHT.top, 0)]]); ctx.fillRect(-W, -H, W + 980, H * 3);
+      // motion critic 24.12.: zoomed in, the neighbouring rooms' bright fans crowded the frame around the one book that matters;
+      // they sink into the night (a soft vignette around the central room) and the text side darkens a little more
+      if (c.k > 0) { const [ex, ey, er] = endCell; ctx.fillStyle = K.rad(ctx, ex, ey, er * 1.75, [[0, rgba(K.NIGHT.top, 0)], [.6, rgba(K.NIGHT.top, 0)], [1, rgba(K.NIGHT.top, .72 * c.k)]]); ctx.fillRect(-W, -H, W * 3, H * 3); }
+      ctx.fillStyle = K.lin(ctx, 0, 0, 980, 0, [[0, rgba(K.NIGHT.top, .82 * c.k)], [1, rgba(K.NIGHT.top, 0)]]); ctx.fillRect(-W, -H, W + 980, H * 3);
       K.echo(ctx, t, tRem - .3, t15, 'They could remember', 'THE SKIN CELLS FROM THE DISH');
       K.echo(ctx, t, s.w('torn out', 0, t15 + 1) - .2, t16, 'Nothing torn out', 'EVERY PAGE STILL THERE');
       K.echo(ctx, t, s.w('misfiled', 0, t16 + 1.2) - .1, s.b + .5, 'Only misfiled', 'BACK IN PLACE', { warm: .85 });

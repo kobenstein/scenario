@@ -14,7 +14,7 @@
 //   Q3 (2.36–2.40) a big 60 breaks into eleven small numbers → they fly onto eleven rulers (A SET OF READINGS) → AGING CLOCKS over them →
 //      a birth certificate with a fixed date beside ONE ruler whose marker slides both ways (A CLOCK CAN MOVE) → the marker races ahead,
 //      its gold trail becomes THE MR2 BAR: 520 × 40 centred on (960, 540), alone in the night at the cut (form rhyme: B2's rusted bolt, 3.01).
-// IN : iris from c05's round lab window (800, 440)  ·  OUT: MR2 HARD CUT at T.MR(2) on the gold bar
+// IN : iris from c05's round lab window (722, 450; motion critic 24.12., was 800, 440)  ·  OUT: MR2 HARD CUT at T.MR(2) on the gold bar
 import * as K from '../lib/f117_kit.mjs';
 const { P, W, H, rgba, clamp, lerp, span, sineIO, quartIO, expoOut, rise, big, caps, GOLD, AMBER, CY, ASH, DAWN, camKeys, withCam, camPt } = K;
 import fs from 'node:fs';
@@ -55,16 +55,19 @@ function eyeScreen(ctx, t, s, T0) {   // the monitor content in its own 1920 × 
   if (photo > 0) { ctx.save(); ctx.translate(FX, FY); ctx.rotate(-.03 * photo); ctx.fillStyle = rgba('#03061a', .5 * photo); ctx.fillRect(-FR - 40 + 14, -FR - 40 + 20, FR * 2 + 80, FR * 2 + 120); ctx.fillStyle = rgba('#efe6d0', photo); ctx.fillRect(-FR - 40, -FR - 40, FR * 2 + 80, FR * 2 + 120);
     caps(ctx, 'RETINA · RIGHT EYE', -FR - 10, FR + 62, photo, { size: 22, col: '#5a4a35', spacing: .18 }); ctx.restore(); }
   ctx.save(); if (photo > 0) { ctx.translate(FX, FY); ctx.rotate(-.03 * photo); ctx.translate(-FX, -FY); }
-  ctx.save(); ctx.globalAlpha *= .28; K.fundus(ctx, t, FX, FY, FR, { u: du }); ctx.restore();
+  // motion critic 24.12.: the iris out of c05's lit round window landed on an almost black frame. The window's amber light now carries in:
+  // a warm round glow stands where the eye will be and dims as the fundus appears
+  const pre = 1 - span(t, tWin + .1, tWin + 1.4); if (pre > 0) { K.halo(ctx, FX, FY, FR * 1.25, .5 * pre, AMBER.base, AMBER.core); ctx.fillStyle = K.rad(ctx, FX, FY, FR, [[0, rgba(AMBER.lit, .55 * pre)], [.7, rgba(AMBER.shade, .35 * pre)], [1, rgba(AMBER.deep, 0)]]); ctx.beginPath(); ctx.arc(FX, FY, FR, 0, 7); ctx.fill(); }
+  ctx.save(); ctx.globalAlpha *= .28 + .3 * pre; K.fundus(ctx, t, FX, FY, FR, { u: Math.max(du, .35 * pre) }); ctx.restore();
   const grow = sineIO(span(t, tBack - .2, tDir + .6)), od = [FX + FR * .32, FY - FR * .05];
   if (grow > 0) { ctx.save(); ctx.beginPath(); ctx.arc(od[0], od[1], 20 + grow * FR * 1.5, 0, 7); ctx.clip(); K.fundus(ctx, t, FX, FY, FR, { u: 1, read: span(t, tEst - .6, tEst + .8), scan: span(t, tPhoto + .5, tPhoto + 2.2) > 0 && span(t, tPhoto + .5, tPhoto + 2.2) < 1 ? span(t, tPhoto + .5, tPhoto + 2.2) : -1 }); ctx.restore(); }
   ctx.restore();
   const au = span(t, tPhoto + .2, tPhoto + .8); if (au > 0) K.ai(ctx, 820, 200, 54, t, { a: au, think: span(t, tPhoto + .5, tEst + .5) * (1 - span(t, tEst + .5, tEst + 1)) });
   // the readout: EYE AGE rolls to 66, then the ruler with the calendar line and the gap
   const eu = span(t, tEst - .3, tEst + .3); if (eu > 0) K.ageStamp(ctx, t, 120, 500, { u: eu, from: 20, to: 66, k: span(t, tEst - .2, tEst + 1.4), size: 150, label: 'ESTIMATED AGE · EYE', col: '#f3ead6' });
-  const gu = span(t, tGap - .4, tGap + .6); if (gu > 0) { const out = K.ageRuler(ctx, t, 120, 700, 640, { u: gu, ref: 60, v: 66, ghost: 60, label: 'EYE 66', col: ASH.lit, nums: true, numSize: 24, labSize: 30, h: 8, r: 14 });
-    caps(ctx, 'CALENDAR 60', out.X(60), 770, span(gu, .4, 1), { size: 22, col: CY.lit, align: 'center', spacing: .16 });
-    const bu = span(t, tCal - .2, tCal + .5); if (bu > 0) { const x0 = out.X(60), x1 = out.X(66), yb = 620; ctx.strokeStyle = rgba(GOLD.lit, bu); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, yb + 16); ctx.lineTo(x0, yb); ctx.lineTo(x0 + (x1 - x0) * expoOut(bu), yb); if (bu > .9) ctx.lineTo(x1, yb + 16); ctx.stroke(); caps(ctx, 'GAP + 6', (x0 + x1) / 2, yb - 18, bu, { size: 24, col: GOLD.lit, align: 'center', spacing: .2 }); } }
+  const gu = span(t, tGap - .4, tGap + .6); if (gu > 0) { const out = K.ageRuler(ctx, t, 120, 700, 640, { u: gu, min: 40, max: 80, ref: 60, v: 66, ghost: 60, label: 'EYE 66', col: ASH.lit, nums: true, numSize: 28, labSize: 34, h: 9, r: 15 });   // motion critic 24.12.: 40–80 (was 20–90) so the 6-year gap is ~100 px, not 55
+    caps(ctx, 'CALENDAR 60', out.X(60), 776, span(gu, .4, 1), { size: 26, col: CY.lit, align: 'center', spacing: .16 });
+    const bu = span(t, tCal - .2, tCal + .5); if (bu > 0) { const x0 = out.X(60), x1 = out.X(66), yb = 620; ctx.strokeStyle = rgba(GOLD.lit, bu); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, yb + 16); ctx.lineTo(x0, yb); ctx.lineTo(x0 + (x1 - x0) * expoOut(bu), yb); if (bu > .9) ctx.lineTo(x1, yb + 16); ctx.stroke(); caps(ctx, 'GAP + 6', (x0 + x1) / 2, yb - 18, bu, { size: 32, col: GOLD.lit, align: 'center', spacing: .2 }); } }
 }
 // slip (prescription + the second number), x centre-left, rises from the printer
 function slip(ctx, t, u, tNum) {
@@ -105,7 +108,7 @@ export default async function c06(Tm, R) {
   const Q1 = { id: '2.28', out: { k: 'cut' },
     draw(ctx, t, s) {
       const c = cam1(t); scene1(ctx, t, c);
-      K.say(ctx, t, { a: T0.tWin - .2, b: r('2.29') + .1, big: 'Another window', size: 84, y: 300 });
+      K.say(ctx, t, { a: T0.tWin - .2, b: Math.min(r('2.29') + .1, T0.tBack - .25), big: 'Another window', size: 84, y: 300 });
       K.say(ctx, t, { a: T0.tBack - .1, ca: s.w('without cutting', 0, r('2.29') + 5.4), b: r('2.30') - .05, big: 'The back of your eye', caps: 'BLOOD VESSELS + NERVES · NO CUTTING', size: 76, y: 200 });
       K.say(ctx, t, { a: T0.tPhoto - .1, b: r('2.31') - .05, big: 'One photo', size: 80, y: 200 });
       K.say(ctx, t, { a: T0.tCal - .2, ca: s.w('your health', 0, r('2.31') + 4.2), b: t32 - .1, big: 'The gap', caps: 'TENDS TO FOLLOW YOUR HEALTH', size: 80, y: 200 });
@@ -127,6 +130,9 @@ export default async function c06(Tm, R) {
       const t34 = r('2.34'), t35 = r('2.35'), tName = s.w('zhavoronkov', 0, t34 + .3), tRude = s.w('rude', 0, t34 + 5.6), tNeed = s.w('needle', 0, t35 + 4.5);
       const night = span(t, t34, t34 + 1.4), toQ3 = span(t, r('2.36') - .9, r('2.36') - .05);
       scene1(ctx, t, cam1(t)); ctx.fillStyle = rgba('#060a24', .93 * night); ctx.fillRect(-50, -50, W + 100, H + 100);
+      // motion critic 24.12.: the optician stayed as a 7 % ghost under the whole voice plate (a double image for ~20 s): under the plate the
+      // ground is the clean night of the film, the shop is gone
+      const gone = span(t, C.start - 1.2, C.start - .2); if (gone > 0) { ctx.save(); ctx.globalAlpha *= gone; K.night(ctx, t, { glow: [960, 600, 1000, .3], stars: 40, seed: 31 }); ctx.restore(); }
       if (toQ3 > 0) { ctx.save(); ctx.globalAlpha *= toQ3; K.night(ctx, t, { glow: [960, 480, 1000, .38], stars: 40, seed: 31 }); K.dust(ctx, 31, 90, 960, 520, 820, 380, t, .7); K.ageStamp(ctx, t, 330, 600, { u: span(t, r('2.36') - .25, r('2.36') + .45), from: 60, to: 60, size: 230, align: 'center', label: 'CALENDAR' }); ctx.restore(); }   // melts into Q3's night
       const plate = span(t, C.start - .6, C.start + .2) * (1 - span(t, C.end - .1, C.end + .5));
       // his machines and the doctor's bubble (before the clip)
