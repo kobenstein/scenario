@@ -10,6 +10,7 @@ if subprocess.run([sys.executable, HERE.parents[4] / 'tools/modell_sperre.py', '
 MAXC = 850
 TAGS = {"There's a robot standing": 'calm, conversational', 'So when a robot comes': 'thoughtful', "Turing isn't the robot": 'calm, conversational', 'The robots wear socks': 'wry', 'People have been hiding': 'curious',
         'So the person is practically': 'wry', "You'd think the more": 'thoughtful', 'In India': 'curious', 'It sounds strange': 'thoughtful', 'All of these robots': 'thoughtful', 'Last summer, the cleaning': 'calm, conversational',
+        'Fair enough, you think': 'calm, conversational', 'A butler. In parts': 'wry', 'So twenty twenty-seven isn': 'calm, conversational',
         'Humanoid robots ring': 'calm, conversational', 'Well, at least': 'wry', "A robot on two legs doesn't": 'thoughtful', 'Ask Brenda Marquis': 'calm, conversational', 'And Brenda?': 'calm, conversational',
         "There's a rule as old": 'thoughtful', 'For Georgena, it was': 'calm, conversational', 'Some robots in Tokyo': 'curious', "That's a stranger": 'thoughtful', 'Henry Evans, the man': 'calm, conversational',
         'Him. Not the robot': 'thoughtful', 'Your doorbell rings': 'calm, conversational', 'One day, there may': 'thoughtful', 'So who would you open': 'calm, conversational', 'This channel has a question': 'calm, conversational'}
