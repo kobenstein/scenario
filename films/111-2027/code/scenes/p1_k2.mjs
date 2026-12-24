@@ -271,11 +271,11 @@ export default async function p1_k2(Tm, R) {
       capsWords(ctx, t, [['NOT', tNot, 1], ['WHAT MOST PEOPLE', tWhat], ['FEAR', tFear]], 960, 392, 30, { out: span(t, t2 - .75, t2 - .45) });
       // ---- 2.02–2.03 the strip draws along the rule; a calendar page drops from it and flips forward (JAN → FEB → MAR)
       const rev = span(t, t2 - .2, t2 + .55), stripA = (up > 0 ? 1 : 0) * span(t, t2 - .2, t2 + .1);
-      const f1 = span(t, t2 + .55, t2 + 1.2), f2 = span(t, tPage + .02, tPage + .7), drop = expoOut(span(t, t2 + .05, t2 + .65)) * (1 - quartIO(span(t, t4 - .45, t4 + .15)));
+      const f1 = span(t, t2 + .55, t2 + 1.2), f2 = span(t, tPage + .02, tPage + .7), drop = sineIO(span(t, t2 - .05, t2 + .7)) * (1 - quartIO(span(t, t4 - .45, t4 + .15)));
       const mGlow = bell(t, t3 - .2, t3 + 1.2), active = f1 + f2;
       strip(ctx, t, { active: f1 + f2 > 0 ? active : null, reveal: rev, a: stripA * (1 - .35 * span(t, t4 + .5, t4 + 1.2)), glow: mGlow });
       if (drop > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 112, W, 480 * drop); ctx.clip(); ctx.translate(0, -30 * (1 - drop));
-        K.wallCalendar(ctx, 960, 116, t, { w: 330, page: f1 < 1 ? 0 : 1, flip: f1 < 1 ? f1 : f2, lamp: .35 }); ctx.restore(); }
+        K.wallCalendar(ctx, 960, 116, t, { w: 330, page: f1 < 1 ? 0 : 1, flip: f1 < 1 ? f1 : f2, under: 'next', lamp: .35 }); /* under: the page beneath is already the next one (smooth.py 24.12.) */ ctx.restore(); }
       capsWords(ctx, t, [['ONE PAGE', tOne], ['AT A TIME', tPage + .3]], 960, 650, 26, { out: span(t, t3 - .6, t3 - .3) });
       const mu = span(t, t3 - .08, t3 + .4) * (1 - span(t, t4 - .5, t4 - .1));
       if (mu > 0) Q.italic(ctx, 'March', 960, 800, 150, mu, { col: P.cream, glow: GOLD.mark, a: 1 });

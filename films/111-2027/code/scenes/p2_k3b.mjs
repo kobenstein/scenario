@@ -25,17 +25,17 @@ const words = (L) => L.filter(Boolean);
 const BL = 700, MX = 760, MW = 108, MH = 1150, JX = [1000, 1100, 1200], JH = [14, 120, 250], QX = 885, QQ = 440, CB = 480, TY = 578;
 export const LIST = { x: 1050, y: 470, w: 340, h: 230 };
 let A6 = null;
-const an6 = (s) => A6 || (A6 = (() => { const R = s.R, g = (ph, from = 438) => G(s, ph, from); return {
+const an6 = (s) => A6 || (A6 = (() => { const R = s.R, g = (ph, from = s.R['3.33'] + (1.08)) => G(s, ph, from); return {
   t34: R['3.34'], money: g('money seems'), seems: g('seems to'), to: g('to back'), back: g('back your'), your: g('your late'), math: g('math'),
   t35: R['3.35'], goldman: g('goldman'), biggest: g('biggest banks'), wall: g('wall street'), expects: g('expects nearly'), nearly: g('nearly two'), dollars: g('dollars'),
-  into: g('into artificial'), art: g('artificial'), y27: g('twenty', 450), t36: R['3.36'], isnt: g('isnt spent'), a: g('a hunch'), hunch: g('hunch'),
+  into: g('into artificial'), art: g('artificial'), y27: g('twenty', R['3.35'] + 7.55), t36: R['3.36'], isnt: g('isnt spent'), a: g('a hunch'), hunch: g('hunch'),
   t37: R['3.37'], small: g('small effect'), effect: g('effect on'), jobs: g('jobs that'), year: g('that year'), t38: R['3.38'], the38: g('the bigger'), bigger: g('bigger'),
   changes: g('changes'), the2: g('the two years'), two: g('two years'), years: g('years after'), after: g('after'),
-  t40: R['3.40'], both: g('both'), true: g('true'), t41: R['3.41'], one: g('one small'), smallw: g('small word'), word: g('word'), can: g('can', 471),
-  t42: R['3.42'], testers: g('testers'), can2: g('can', 473.6), right: g('right about'), about: g('about half'), half: g('half the', 476.9), thetime: g('the time', 477.4), time: g('time', 477.5),
-  t43: R['3.43'], for: g('for a machine'), am: g('a machine', 478.6), machine: g('machine', 478.7), astonishing: g('astonishing'),
-  t44: R['3.44'], finished: g('finished'), work: g('work', 482.3), t45: R['3.45'], hand: g('hand out'), paychecks: g('paychecks'), right2: g('right half', 485),
-  half2: g('half', 485.3), the3: g('the time', 485.8), time2: g('time', 485.9), t46: R['3.46'],
+  t40: R['3.40'], both: g('both'), true: g('true'), t41: R['3.41'], one: g('one small'), smallw: g('small word'), word: g('word'), can: g('can', R['3.41'] + 2.53),
+  t42: R['3.42'], testers: g('testers'), can2: g('can', R['3.42'] + 1.0), right: g('right about'), about: g('about half'), half: g('half the', R['3.42'] + 4.3), thetime: g('the time', R['3.42'] + 4.8), time: g('time', R['3.42'] + 4.9),
+  t43: R['3.43'], for: g('for a machine'), am: g('a machine', R['3.43'] + 0.08), machine: g('machine', R['3.43'] + 0.18), astonishing: g('astonishing'),
+  t44: R['3.44'], finished: g('finished'), work: g('work', R['3.44'] + 0.92), t45: R['3.45'], hand: g('hand out'), paychecks: g('paychecks'), right2: g('right half', R['3.45'] + 1.53),
+  half2: g('half', R['3.45'] + 1.83), the3: g('the time', R['3.45'] + 2.33), time2: g('time', R['3.45'] + 2.43), t46: R['3.46'],
 }; })());
 const CCAM = (t, A) => camKeys(t, [
   [A.t34 - .5, ...CAM_310], [A.t34 + .1, ...CAM_310], [A.t34 + 2.3, 960, 540, 1.12], [A.goldman + .3, 945, 548, 1.1], [A.expects, 940, 535, 1.08], [A.dollars + .5, 930, 170, .6],
@@ -250,11 +250,11 @@ const blkWin = (r, c) => { const top = BLK.h * .06, gf = BLK.h * .1, fh = (BLK.h
 const MEET = [3, 2], PILOT = [4, 8];
 const S10_WIN = { meet: (() => { const [x, y, w, h] = blkWin(...MEET); const ww = w * .9; return [x + (w - ww) / 2, y + (h - ww * 9 / 16) / 2, ww]; })() };
 let A10 = null;
-const an10 = (s) => A10 || (A10 = (() => { const g = (ph, from = 500) => G(s, ph, from), R = s.R; return { t50: R['3.50'], what: g('what companies'), companies: g('companies do'),
+const an10 = (s) => A10 || (A10 = (() => { const g = (ph, from = s.R['3.49'] + (1.4)) => G(s, ph, from), R = s.R; return { t50: R['3.50'], what: g('what companies'), companies: g('companies do'),
   t51: R['3.51'], pilot: g('pilot'), small: g('small trial'), few: g('few people'), checks: g('checks everything'), twice: g('twice'),
-  t52: R['3.52'], pilot2: g('pilot is'), decade: g('decade'), goes: g('goes to'), wait: g('wait', 511.5), e52: s.e('3.52'),
-  t53: R['3.53'], noone: g('no one'), say: g('say how'), how: g('how long'), long: g('long that'), lasts: g('lasts'), t54: R['3.54'], two: g('two years'), years: g('years', 515.8),
-  t55: R['3.55'], one: g('one', 516.7), e55: s.e('3.55'), t56: R['3.56'] }; })());
+  t52: R['3.52'], pilot2: g('pilot is'), decade: g('decade'), goes: g('goes to'), wait: g('wait', R['3.52'] + 1.94), e52: s.e('3.52'),
+  t53: R['3.53'], noone: g('no one'), say: g('say how'), how: g('how long'), long: g('long that'), lasts: g('lasts'), t54: R['3.54'], two: g('two years'), years: g('years', R['3.54'] + 0.33),
+  t55: R['3.55'], one: g('one', R['3.55'] + 0.06), e55: s.e('3.55'), t56: R['3.56'] }; })());
 const S10CAM = (t, A) => { const [mx, my, mw] = S10_WIN.meet, [px, py, pw, ph] = blkWin(...PILOT), mcx = mx + mw / 2, mcy = my + mw * 9 / 32;
   return camKeys(t, [[A.t50 - 1, mcx, mcy, 3.6], [A.t50 - .2, mcx, mcy, 3.3], [A.t50 + 2.2, 860, 540, .98], [A.t51 - .1, 880, 545, 1.0], [A.pilot + 1.0, px + 40, py + 10, 1.5],
     [A.t52 + .1, px + 30, py + 20, 1.55], [A.wait + .3, px + pw + 30, py + ph - 10, 2.6], [A.t53 + .1, px + pw + 40, py + ph - 8, 2.5], [A.t53 + 1.6, px + 260, py + ph + 20, 1.55],

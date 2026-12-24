@@ -2,7 +2,7 @@
 # Film 111 · ONE command to rebuild the audio (template: film 113 / 105 rerun.sh).
 #   bash rerun.sh            PLACEHOLDER mode (today): no clips -> SILENT clip slots of the estimated length (C4 10.5 s, C5 6.5 s, C2 5 s, C1 8 s, C3 10 s), the lead
 #                            takes run, the clip subtitles are spread over the slots, the music ducks there as under a clip.
-#   bash rerun.sh CLIPDIR    CLIPDIR holds the cut clips from branch f111-clips: K1-K5 (K1=C4, K2=C5, K3=C2, K4=C1, K5=C3, clips_cfg.json 'alias'; also C4.mp4 … or
+#   bash rerun.sh CLIPDIR    CLIPDIR holds the cut clips: K1-K5 from the Mac (K1=C1, K2=C2, K3=C3, K4=C4, K5=C5, clips_cfg.json 'alias'; also C4.mp4 … or
 #                            <id>*/<alias>* .mp4/.mov/.m4a/.wav): each clip plays in its slot with its own sound (brought to the voice's speech level) and its own length,
 #                            the music 8 dB lower than under the narrator; everything after moves (mid-rolls, subscribe calls, course lines, end screen, lines).
 #                            Clip subtitles = the exact wording of clips_cfg.json 'cues' (correct transcript/cues/align there to what is said in the cut), aligned on the cut.

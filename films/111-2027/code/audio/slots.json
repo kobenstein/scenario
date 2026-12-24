@@ -1,25 +1,25 @@
 {
- "duration": 972.98,
- "version": "CLIP PLACEHOLDER (silent clip slots of the estimated length)",
+ "duration": 971.72,
+ "version": "CLIPS",
  "end_screen": {
-  "start": 957.98,
+  "start": 956.72,
   "dur": 15.0,
-  "end": 972.98,
+  "end": 971.72,
   "call": "t36",
-  "call_start": 941.74,
-  "call_end": 950.03,
-  "last_word_end": 956.98,
+  "call_start": 940.48,
+  "call_end": 948.77,
+  "last_word_end": 955.72,
   "tail_after_vo": 16.0,
   "note": "after the last VO word: ~1 s, then the 15 s end screen (the music fades out over it)"
  },
  "channel_calls": {
   "t16": {
-   "start": 402.34,
-   "end": 431.73
+   "start": 399.73,
+   "end": 429.12
   },
   "t36": {
-   "start": 941.74,
-   "end": 950.03
+   "start": 940.48,
+   "end": 948.77
   }
  },
  "slots": [
@@ -28,10 +28,10 @@
    "kind": "clip",
    "sec": "H",
    "start": 70.01,
-   "end": 80.51,
-   "dur": 10.5,
+   "end": 78.24,
+   "dur": 8.23,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Jack Clark",
    "role": "co-founder, Anthropic",
    "source": "8zIcP5WlShw ca. 34:48.5-34:59",
@@ -40,17 +40,19 @@
    "lead_take": "t02",
    "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
    "wording": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
-   "note": "no cut yet: a SILENT placeholder of the estimated length (10.5 s). bash rerun.sh <clips dir with C4.mp4> puts the clip here (its own sound and length) and everything after moves."
+   "file": "C4.mp4",
+   "file_in_s": 7.85,
+   "file_out_s": 16.08
   },
   {
    "id": "C5",
    "kind": "clip",
    "sec": "2",
-   "start": 288.85,
-   "end": 295.35,
-   "dur": 6.5,
+   "start": 286.58,
+   "end": 293.45,
+   "dur": 6.87,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Jack Clark",
    "role": "co-founder, Anthropic",
    "source": "8zIcP5WlShw ca. 35:15.5-35:22",
@@ -59,17 +61,19 @@
    "lead_take": "t11",
    "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
    "wording": "Later next year, I think we'll see autonomous companies come into existence which generate tens of millions of dollars in revenue",
-   "note": "no cut yet: a SILENT placeholder of the estimated length (6.5 s). bash rerun.sh <clips dir with C5.mp4> puts the clip here (its own sound and length) and everything after moves."
+   "file": "C5.mp4",
+   "file_in_s": 6.75,
+   "file_out_s": 13.62
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 396.35,
-   "end": 401.35,
-   "dur": 5.0,
+   "start": 394.45,
+   "end": 398.74,
+   "dur": 4.29,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Daniel Kokotajlo",
    "role": "AI Futures Project",
    "source": "69lmLakvDdE ca. 1:44:25-1:44:30",
@@ -78,17 +82,19 @@
    "lead_take": "t15",
    "lower_third": "ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026",
    "wording": "The thing is that the people will lose their jobs after the superintelligence, not before.",
-   "note": "no cut yet: a SILENT placeholder of the estimated length (5 s). bash rerun.sh <clips dir with C2.mp4> puts the clip here (its own sound and length) and everything after moves."
+   "file": "C2.mp4",
+   "file_in_s": 7.41,
+   "file_out_s": 11.7
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "5",
-   "start": 696.19,
-   "end": 704.19,
-   "dur": 8.0,
+   "start": 693.58,
+   "end": 701.33,
+   "dur": 7.75,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Ege Erdil",
    "role": "researcher, Google DeepMind",
    "source": "TbKkN1cesTo ca. 1:13:06-1:13:14",
@@ -97,17 +103,19 @@
    "lead_take": "t26",
    "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)",
    "wording": "Not a game they were trained to play, but an arbitrary game. – Even GTA VI or something? – End of 2027, probably yes.",
-   "note": "no cut yet: a SILENT placeholder of the estimated length (8 s). bash rerun.sh <clips dir with C1.mp4> puts the clip here (its own sound and length) and everything after moves."
+   "file": "C1.mp4",
+   "file_in_s": 6.55,
+   "file_out_s": 14.3
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "5",
-   "start": 751.8,
-   "end": 761.8,
-   "dur": 10.0,
+   "start": 748.94,
+   "end": 760.54,
+   "dur": 11.6,
    "under": false,
-   "placeholder": true,
+   "placeholder": false,
    "speaker": "Ege Erdil",
    "role": "researcher, Google DeepMind",
    "source": "TbKkN1cesTo ca. 1:23-1:33",
@@ -116,7 +124,9 @@
    "lead_take": "t28",
    "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026",
    "wording": "I think the evidence we have is not sufficient to give high credence to that. Maybe that's 10-20% likely to happen over the next three years.",
-   "note": "no cut yet: a SILENT placeholder of the estimated length (10 s). bash rerun.sh <clips dir with C3.mp4> puts the clip here (its own sound and length) and everything after moves."
+   "file": "C3.mp4",
+   "file_in_s": 4.55,
+   "file_out_s": 16.15
   }
  ],
  "clips": [
@@ -125,50 +135,50 @@
    "kind": "clip",
    "sec": "H",
    "start": 70.01,
-   "end": 80.51,
+   "end": 78.24,
    "under": false,
    "speaker": "Jack Clark",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "id": "C5",
    "kind": "clip",
    "sec": "2",
-   "start": 288.85,
-   "end": 295.35,
+   "start": 286.58,
+   "end": 293.45,
    "under": false,
    "speaker": "Jack Clark",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "id": "C2",
    "kind": "clip",
    "sec": "3",
-   "start": 396.35,
-   "end": 401.35,
+   "start": 394.45,
+   "end": 398.74,
    "under": false,
    "speaker": "Daniel Kokotajlo",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "id": "C1",
    "kind": "clip",
    "sec": "5",
-   "start": 696.19,
-   "end": 704.19,
+   "start": 693.58,
+   "end": 701.33,
    "under": false,
    "speaker": "Ege Erdil",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "id": "C3",
    "kind": "clip",
    "sec": "5",
-   "start": 751.8,
-   "end": 761.8,
+   "start": 748.94,
+   "end": 760.54,
    "under": false,
    "speaker": "Ege Erdil",
-   "placeholder": true
+   "placeholder": false
   }
  ]
 }

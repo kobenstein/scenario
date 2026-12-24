@@ -209,7 +209,7 @@ export default async function p3_s(Tm, R) {
         if (t >= rE - 1.25) {   // ---------- END: the card's sheet becomes the calendar's last page, the camera pulls back into the room at dawn
           const c = camEnd(t), pr = scrRect(c, pageE), mk = quartIO(span(t, rE - 1.2, rE - .3)); Q.grd(ctx, t);
           // the dark room comes up around the page (dark on dark); the page itself stays out until the sheet has landed on it
-          ctx.save(); ctx.globalAlpha *= span(t, rE - 1.15, rE - .35);
+          ctx.save(); ctx.globalAlpha *= sineIO(span(t, rE - 1.15, rE - .35));   // eased start (smooth.py 24.12.: the linear ramp flagged a POP)
           if (mk < 1) { ctx.beginPath(); ctx.rect(-60, -60, W + 120, H + 120); ctx.rect(pr[0] + 3, pr[1] + 3, pr[2] - 6, pr[3] - 6); ctx.clip('evenodd'); }
           Q.withCam(ctx, c, () => Q.endRoom(ctx, t, { dawn: span(t, rE, rE + 12) })); ctx.restore();
           // the plain sheet reshapes from the card to the page (its content shrinks away first), then gives way to the written page
@@ -248,7 +248,7 @@ export default async function p3_s(Tm, R) {
           const calOn = span(t, tOne + .8, tOne + 1.0), sl = quartIO(span(t, r20 - .3, r20 + .7));
           if (calOn > 0) { const f = 11 * sineIO(span(t, tOne + .95, tYear + .1)), m = Math.min(11, Math.floor(f)), fl = m >= 11 ? 0 : f - m, cw = lerp(CAL0.w, CAL1.w, sl);
             const ca = calOn * (1 - .6 * span(t, tSub - .3, tSub + .2)) * (1 - span(t, r23 - .3, r23 + .3));
-            if (ca > 0) K.wallCalendar(ctx, lerp(CAL0.x, CAL1.x, sl), lerp(CAL0.y, CAL1.y, sl), t, { w: cw, page: m, flip: fl, marks: Q.MK(m), nextMarks: Q.MK(m + 1), lamp: .7, a: ca }); }
+            if (ca > 0) K.wallCalendar(ctx, lerp(CAL0.x, CAL1.x, sl), lerp(CAL0.y, CAL1.y, sl), t, { w: cw, page: m, flip: fl, marks: Q.MK(m), nextMarks: Q.MK(m + 1), under: 'next', fold: false, lamp: .7, a: ca }   /* smooth.py 24.12.: the page beneath was switched at f = .5 (POP each riffle page) */); }
           // the machines' light pad slides in from the left (S.20)
           const pa = (1 - .6 * span(t, tSub - .3, tSub + .2)) * (1 - span(t, r23 - .3, r23 + .3));
           if (sl > 0 && pa > 0) K.lightCalendar(ctx, lerp(PADX0, PADX1, sl), PADY, t, { w: 250, flips: Math.max(0, t - r20) * 2.2, a: pa * clamp(sl * 2) });

@@ -93,13 +93,14 @@ export function wallCalendar(ctx, x, y, t, o = {}) {
   for (let i = 3; i >= 1; i--) { ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .3 + i * .1); ctx.fillRect(px + i * 2, py + h - 2 + i * 2, w - i * 2, 3); }   // page stack
   const rif = o.riffle ?? 0, sway = Math.sin(t * .9) * .004 + Math.sin(rif * Math.PI * 6) * .03 * Math.sin(Math.PI * rif);
   ctx.save(); ctx.translate(x, py); ctx.rotate(sway); ctx.translate(-x, -py);
-  pageFace(ctx, px, py, w, h, Math.min(11, m + ((o.flip ?? 0) >= .5 ? 1 : 0)), t, (o.flip ?? 0) >= .5 ? { marks: o.nextMarks } : o);
+  const nx = o.under === 'next' ? (o.flip ?? 0) > 0 : (o.flip ?? 0) >= .5;   // under: 'next' = the page beneath the turning one is already the next page (no switch at f = .5; riffles, smooth.py 24.12.)
+  pageFace(ctx, px, py, w, h, Math.min(11, m + (nx ? 1 : 0)), t, nx ? { marks: o.nextMarks } : o);
   const f = o.flip ?? 0;
   if (f > 0 && f < 1) {   // the turning page: foreshortened up over the spiral (cosine), its back cream-grey
     // P3 fix: the page turns on over the top and folds away against the wall (it used to stand full height above the spiral at f → 1 and vanish in one frame)
     const th = 1.5 * Math.PI * (1 - Math.cos(Math.PI * f ** FLIP_P)) / 2, k = Math.cos(th), hh = h * Math.abs(k);   // one smooth ease over 0 … 3π/2, edge-on (π/2) exactly at f = .5 where the face below switches
     ctx.save(); if (k > 0) { ctx.beginPath(); ctx.rect(px, py, w, hh); ctx.clip(); pageFace(ctx, px, py, w, h, m, t, o); }
-    else { ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .5); ctx.fillRect(px, py - hh, w, hh); }
+    else if (o.fold !== false) { ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .5); ctx.fillRect(px, py - hh, w, hh); }   // fold: false (riffles): no fold-over above the spiral (it strobed at ~9 pages/s)
     ctx.restore(); ctx.fillStyle = rgba(P.night0, .25 * Math.sin(Math.PI * f)); ctx.fillRect(px, py, w, h * .2);
   }
   ctx.restore();
@@ -186,7 +187,7 @@ export function hourTiles(ctx, x, base, o = {}) {
 
 // ---------------------------------------------------------------- BAUCHBINDE: ORIGINAL FOOTAGE · NAME · SOURCE · DATE (bottom left, y 772)
 export function lowerThird(ctx, t, t0, t1, name, line, o = {}) {
-  const lu = span(t, t0 + .25, t0 + 1) * (1 - span(t, t1 - .55, t1 - .05)); if (lu <= 0) return;
+  const lu = o.quick ? span(t, t0 + .08, t0 + .5) * (1 - span(t, t1 - .32, t1 - .02)) : span(t, t0 + .25, t0 + 1) * (1 - span(t, t1 - .55, t1 - .05)); if (lu <= 0) return;   // quick: one window per camera shot
   const x = o.x ?? 120, y = o.y ?? 772, k = rise(lu);
   ctx.save(); ctx.fillStyle = lin(ctx, 0, 560, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .55 * lu)]]); ctx.fillRect(0, 560, W, 300);
   ctx.fillStyle = rgba(GOLD.lit, k); ctx.fillRect(x - 26, y - 46, 5, 96 * k);
@@ -201,10 +202,23 @@ export function lowerThird(ctx, t, t0, t1, name, line, o = {}) {
 // A designed card, never the lecture slide: night card, a cyan waveform driven by the slot's word times (louder while a word is spoken),
 // the quote rising word by word as spoken (centre), and the lower third. words = [[word, start, end]] (clip timing) or spread evenly.
 let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(new URL('../audio/clips_cfg.json', import.meta.url), 'utf8')); } catch {}
-export const clipInfo = (id) => { const c = CFG[id] || {}; return { speaker: c.speaker || id, quote: c.transcript || '', lt_name: c.lt_name || (c.speaker || id).toUpperCase(), lt_line: c.lt_line || 'ORIGINAL FOOTAGE', cues: c.cues || [] }; };
+let CJ = {}; try { for (const c of JSON.parse(fs.readFileSync(new URL('../audio/clips.json', import.meta.url), 'utf8')).clips || []) CJ[c.id] = c; } catch {}
+// cueAt = measured line starts (s from the slot start, pocketsphinx alignment on the real cut, audio/clips.json; null while a placeholder) · cueEnd = end of speech
+// lt = lower-third windows [[from, to|null, name, line]] in s from the slot start (clips_cfg.json lt_windows: one per camera shot, e.g. C1 Erdil / Dwarkesh / Erdil)
+export const clipInfo = (id) => { const c = CFG[id] || {}, j = CJ[id] || {}, real = j.cues && !j.placeholder;
+  return { speaker: c.speaker || id, quote: c.transcript || '', lt_name: c.lt_name || (c.speaker || id).toUpperCase(), lt_line: c.lt_line || 'ORIGINAL FOOTAGE', cues: c.cues || [],
+    cueAt: real && j.cues.length === (c.cues || []).length ? j.cues.map((q) => q[0]) : null, cueEnd: real ? j.cue_end : null, lt: c.lt_windows || null }; };
+// the lower third(s) of a clip slot: one window per camera shot when clips_cfg has lt_windows, else one over the whole slot
+export function clipLowerThirds(ctx, t, c, I) {
+  if (!I.lt) { lowerThird(ctx, t, c.start, c.end, I.lt_name, I.lt_line); return; }
+  for (const [a, b, name, line] of I.lt) lowerThird(ctx, t, c.start + a, b == null ? c.end : c.start + b, name, line, { quick: true });
+}
 function spreadWords(q, t0, t1) { const ws = q.split(' '), d = (t1 - t0 - 1.2) / ws.length; return ws.map((w, i) => [w, t0 + .4 + i * d, t0 + .4 + (i + .8) * d]); }
+// words with times from the measured cue starts: each cue's words spread over its window (cue start .. next cue start / end of speech)
+export function cueWindows(I, t0) { const st = I.cueAt, e = I.cueEnd ?? st[st.length - 1] + 1.5; return st.map((a, i) => [t0 + a, t0 + Math.max(a + .3, (i + 1 < st.length ? st[i + 1] : e) - .15)]); }
+function cueWords(I, t0) { const out = []; cueWindows(I, t0).forEach(([a, b], i) => { const ws = I.cues[i].split(' '); ws.forEach((w, k) => out.push([w, a + (b - a) * k / ws.length, a + (b - a) * (k + .8) / ws.length])); }); return out; }
 export function audioCard(ctx, t, c, I, o = {}) {
-  const t0 = c.start, t1 = c.end, words = o.words || spreadWords(I.quote, t0, t1);
+  const t0 = c.start, t1 = c.end, words = o.words || (I.cueAt ? cueWords(I, t0) : spreadWords(I.quote, t0, t1));
   night(ctx, t, { glow: [960, 420, 1000, .4], snow: .4, stars: 40, seed: 5 });
   const speaking = words.reduce((m, [, a, b]) => Math.max(m, span(t, a - .05, a + .08) * (1 - span(t, b, b + .15))), 0);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(CYAN.body, .8); ctx.lineWidth = 3; ctx.beginPath();
@@ -235,7 +249,7 @@ export function clipFull(ctx, t, Tm, id) {
   ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
   if (!fr) { audioCard(ctx, t, c, I); return; }
   const s = Math.max(W / fr.width, H / fr.height); ctx.drawImage(fr, W / 2 - fr.width * s / 2, H / 2 - fr.height * s / 2, fr.width * s, fr.height * s);
-  lowerThird(ctx, t, c.start, c.end, I.lt_name, I.lt_line);
+  clipLowerThirds(ctx, t, c, I);
 }
 // the clip shot; o.out = carrier into the next shot (default: pull back into o.into = [x, y, w] 16:9 of the next shot)
 export function clipShot(Tm, R, id, nextId, o = {}) {

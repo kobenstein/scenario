@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Film 111 · ONE command after the real clips are on the branch (films/111-2027/clips/ or Drive: C1.mp4 · C2.mp4 · C3.mp4 (video)
-# + C4/C5 (Clark, audio only); NAME THEM BY SLOT ID: the Mac's K1-K5 numbering differs from audio/clips_cfg.json 'alias', docs/MOTION.md §11):
+# + C4/C5 (Clark, audio only); or the Mac's K1-K5 = C1-C5, same number, audio/clips_cfg.json 'alias'; built 24.12. from /tmp/claude-0/f111/clips):
 #   bash films/111-2027/code/tools/rebuild.sh [CLIPS_DIR]
 # 1 sound: audio/rerun.sh with the clips (each clip plays in its slot with its own length; every row after it moves; new timing.json,
 #   mix.m4a, subtitles.ass in /tmp/claude-0/f111/audio/out) · 2 shot list + rows (tools/shots111.py, new times and share) · 3 clip frames

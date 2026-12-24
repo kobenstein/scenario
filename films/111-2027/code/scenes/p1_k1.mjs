@@ -29,7 +29,8 @@ function yearPage(ctx, g, fog, o = {}) {
   ctx.fillStyle = rgba('#03050f', .35 * (1 - fog)); ctx.fillRect(x - w / 2 + w * .04, y - h / 2 + h * .05, w, h);
   ctx.fillStyle = mixHex(mixHex(PAPER.lit, PAPER.body, .4), '#1a2552', fog); ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, Math.max(1, w * .02)); ctx.fill();
   if (w > 18) { ctx.fillStyle = rgba(PAPER.ink2, .35 * (1 - fog)); for (let k = 0; k < 4; k++) ctx.fillRect(x - w * .32, y - h * .18 + k * h * .14, w * (k % 2 ? .4 : .64), Math.max(1, h * .012)); }
-  if (o.flip > 0 && o.flip < 1) { const k = Math.cos(Math.PI * quartIO(o.flip)); ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .5 + .3 * (1 - Math.abs(k))); ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w * Math.abs(k), h, 2); ctx.fill(); }
+  if (o.flip > 0 && o.flip < 1) { const k = Math.cos(Math.PI * quartIO(o.flip)); ctx.save(); ctx.globalAlpha *= Math.sin(Math.PI * o.flip) ** .5;   // fades in/out at both ends (no pop of the full-width overlay, smooth.py 24.12.)
+    ctx.fillStyle = mixHex(PAPER.body, PAPER.edge, .5 + .3 * (1 - Math.abs(k))); ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w * Math.abs(k), h, 2); ctx.fill(); ctx.restore(); }
 }
 // a held page (farmer / king / you): a cream sheet in front of the figure that turns (scaleX by cos) on u
 function heldPage(ctx, x, y, w, h, u, t) {

@@ -6,21 +6,21 @@
    "kind": "clip",
    "speaker": "Jack Clark",
    "role": "co-founder, Anthropic",
-   "source": "8zIcP5WlShw ca. 34:48.5-34:59",
+   "source": "8zIcP5WlShw 34:49.85-34:58.08",
    "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2088s",
-   "src_start": 2088.5,
-   "src_end": 2099.0,
+   "src_start": 2089.85,
+   "src_end": 2098.08,
    "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
    "file": "C4.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 10.5,
+   "dur": 8.23,
    "slot_start": 70.01,
-   "slot_end": 80.51,
+   "slot_end": 78.24,
    "sec": "H",
    "transcript": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
    "in": 70.01,
-   "out": 80.51,
+   "out": 78.24,
    "ampel": "gruen",
    "einordnung": "Clark doesn't stop at a feeling, either. He even names the months. Not someday. April. That's when he expects a team of people and a machine to make a discovery.",
    "burned": false,
@@ -30,52 +30,52 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.34,
      "I think in April 2027,"
     ],
     [
-     1.8,
+     2.25,
      "it's plausible that a team"
     ],
     [
-     3.74,
+     3.48,
      "of humans and an AI system"
     ],
     [
-     5.69,
+     4.96,
      "will make a discovery"
     ],
     [
-     7.26,
+     6.0,
      "that will subsequently"
     ],
     [
-     8.9,
+     7.09,
      "get a Nobel Prize."
     ]
    ],
-   "cue_end": 10.45
+   "cue_end": 8.39
   },
   {
    "id": "C5",
    "kind": "clip",
    "speaker": "Jack Clark",
    "role": "co-founder, Anthropic",
-   "source": "8zIcP5WlShw ca. 35:15.5-35:22",
+   "source": "8zIcP5WlShw 35:15.75-35:22.62",
    "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2115s",
-   "src_start": 2115.5,
-   "src_end": 2122.0,
+   "src_start": 2115.75,
+   "src_end": 2122.62,
    "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
    "file": "C5.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 6.5,
-   "slot_start": 288.85,
-   "slot_end": 295.35,
+   "dur": 6.87,
+   "slot_start": 286.58,
+   "slot_end": 293.45,
    "sec": "2",
-   "transcript": "Later next year, I think we'll see autonomous companies come into existence which generate tens of millions of dollars in revenue",
-   "in": 288.85,
-   "out": 295.35,
+   "transcript": "Later next year, I think we'll see autonomous companies come into existence, which generate tens of millions of dollars in revenue.",
+   "in": 286.58,
+   "out": 293.45,
    "ampel": "gruen",
    "einordnung": "Clark's list runs on to November. By then, he expects a new kind of company.",
    "burned": false,
@@ -85,48 +85,48 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.29,
      "Later next year, I think"
     ],
     [
-     1.32,
+     1.6,
      "we'll see autonomous companies"
     ],
     [
-     2.79,
-     "come into existence"
+     3.21,
+     "come into existence,"
     ],
     [
-     3.71,
+     4.14,
      "which generate tens of millions"
     ],
     [
-     5.23,
-     "of dollars in revenue"
+     5.54,
+     "of dollars in revenue."
     ]
    ],
-   "cue_end": 6.45
+   "cue_end": 6.77
   },
   {
    "id": "C2",
    "kind": "clip",
    "speaker": "Daniel Kokotajlo",
    "role": "AI Futures Project",
-   "source": "69lmLakvDdE ca. 1:44:25-1:44:30",
+   "source": "69lmLakvDdE 1:44:25.41-1:44:29.70",
    "url": "https://www.youtube.com/watch?v=69lmLakvDdE&t=6265s",
-   "src_start": 6265.0,
-   "src_end": 6270.0,
+   "src_start": 6265.41,
+   "src_end": 6269.7,
    "lower_third": "ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026",
    "file": "C2.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 5.0,
-   "slot_start": 396.35,
-   "slot_end": 401.35,
+   "dur": 4.29,
+   "slot_start": 394.45,
+   "slot_end": 398.74,
    "sec": "3",
    "transcript": "The thing is that the people will lose their jobs after the superintelligence, not before.",
-   "in": 396.35,
-   "out": 401.35,
+   "in": 394.45,
+   "out": 398.74,
    "ampel": "gelb",
    "einordnung": "So ask him what kept you up. Which comes first? Machines that outthink us, or people losing their jobs?",
    "burned": false,
@@ -136,44 +136,44 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.0,
      "The thing is that the people"
     ],
     [
-     1.63,
+     0.78,
      "will lose their jobs"
     ],
     [
-     2.69,
+     1.6,
      "after the superintelligence,"
     ],
     [
-     4.17,
+     2.77,
      "not before."
     ]
    ],
-   "cue_end": 4.95
+   "cue_end": 3.59
   },
   {
    "id": "C1",
    "kind": "clip",
    "speaker": "Ege Erdil",
    "role": "researcher, Google DeepMind",
-   "source": "TbKkN1cesTo ca. 1:13:06-1:13:14",
+   "source": "TbKkN1cesTo 1:13:05.55-1:13:13.30",
    "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=4386s",
-   "src_start": 4386.0,
-   "src_end": 4394.0,
+   "src_start": 4385.55,
+   "src_end": 4393.3,
    "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)",
    "file": "C1.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 8.0,
-   "slot_start": 696.19,
-   "slot_end": 704.19,
+   "dur": 7.75,
+   "slot_start": 693.58,
+   "slot_end": 701.33,
    "sec": "5",
    "transcript": "Not a game they were trained to play, but an arbitrary game. – Even GTA VI or something? – End of 2027, probably yes.",
-   "in": 696.19,
-   "out": 704.19,
+   "in": 693.58,
+   "out": 701.33,
    "ampel": "gelb",
    "einordnung": "Ask him about the end of next year, though. He expects a machine that can pick up any new video game and play it all the way through. Even Grand Theft Auto Six.",
    "burned": false,
@@ -183,44 +183,44 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
+     0.2,
      "Not a game they were trained"
     ],
     [
-     2.08,
+     1.37,
      "to play, but an arbitrary game."
     ],
     [
-     4.23,
+     3.23,
      "Even GTA VI or something?"
     ],
     [
-     5.95,
+     5.2,
      "End of 2027, probably yes."
     ]
    ],
-   "cue_end": 7.95
+   "cue_end": 7.58
   },
   {
    "id": "C3",
    "kind": "clip",
    "speaker": "Ege Erdil",
    "role": "researcher, Google DeepMind",
-   "source": "TbKkN1cesTo ca. 1:23-1:33",
+   "source": "TbKkN1cesTo 1:20.55-1:32.15",
    "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=83s",
-   "src_start": 83.0,
-   "src_end": 93.0,
+   "src_start": 80.55,
+   "src_end": 92.15,
    "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026",
    "file": "C3.mp4",
-   "placeholder": true,
+   "placeholder": false,
    "fallback": false,
-   "dur": 10.0,
-   "slot_start": 751.8,
-   "slot_end": 761.8,
+   "dur": 11.6,
+   "slot_start": 748.94,
+   "slot_end": 760.54,
    "sec": "5",
-   "transcript": "I think the evidence we have is not sufficient to give high credence to that. Maybe that's 10-20% likely to happen over the next three years.",
-   "in": 751.8,
-   "out": 761.8,
+   "transcript": "And I think the evidence we have is not sufficient to give, like, high credence on that. I think maybe that's like, I don't know, 10 to 20% likely of happening over the next three years.",
+   "in": 748.94,
+   "out": 760.54,
    "ampel": "gelb",
    "einordnung": "So press him on something wilder than Clark's ten years in one. What about ten years of progress in six months?",
    "burned": false,
@@ -230,31 +230,35 @@
    "gain_db": 0,
    "cues": [
     [
-     0.15,
-     "I think the evidence we have"
+     0.09,
+     "And I think the evidence we have"
     ],
     [
-     2.08,
-     "is not sufficient"
+     3.21,
+     "is not sufficient to give,"
     ],
     [
-     3.26,
-     "to give high credence to that."
+     4.66,
+     "like, high credence on that."
     ],
     [
-     5.33,
-     "Maybe that's 10 to 20% likely"
+     6.66,
+     "I think maybe that's like,"
     ],
     [
-     7.33,
-     "to happen"
+     7.49,
+     "I don't know, 10 to 20%"
     ],
     [
-     7.95,
+     9.24,
+     "likely of happening"
+    ],
+    [
+     10.39,
      "over the next three years."
     ]
    ],
-   "cue_end": 9.95
+   "cue_end": 11.53
   }
  ]
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Film 111 (from Film 113 / 105 / 102 / 103 / 95 / 81 / 90 / 79 v2) · cut the clip sound for build_vo.py / mix.py: <clips_dir>/<id>.mp4 (clips_cfg.json 'file', or any <id>*.mp4/.mov/.m4a/.wav)
 -> <out_dir>/<id>.wav (48 kHz stereo) + <out_dir>/<id>.json {file, file_in_s, file_out_s} (the picture uses the same trim).
-Film 111: C4, C5 Jack Clark, C2 Daniel Kokotajlo, C1, C3 Ege Erdil. The cut clips come from branch f111-clips as K1-K5 (film order: K1=C4, K2=C5, K3=C2, K4=C1, K5=C3,
-clips_cfg.json 'alias'); a file named <id>* or <alias>* (e.g. K1.mp4, K1_clark.mp4) is found. CHECK the alias order against the f111-clips README before the first real run. Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
+Film 111: C4, C5 Jack Clark, C2 Daniel Kokotajlo, C1, C3 Ege Erdil. The cut clips come from the Mac as K1-K5 with the script numbering (K1=C1 Erdil game, K2=C2 Kokotajlo, K3=C3 Erdil 10-20 %, K4=C4 / K5=C5 Clark;
+clips_cfg.json 'alias', checked 24.12.2026); a file named <id>* or <alias>* (e.g. C1.mp4, K1.mp4) is found. Film 95: 'len' null (default) = the slot takes the clip's own length (build_vo.py moves everything after it). 'len' set = the slot keeps that length: sound from 'in' for exactly 'len' s (padded with silence if the file is shorter), so the real clips replace
 the silent placeholders without moving any time. 'len' null: in/out from clips_cfg.json, null = automatic (first voiced 10-ms frame (-40 dBFS) - 0.15 s .. last voiced + 0.25 s).
 'mute' [[from, to], ...] (seconds of the FILE, film 105 K2: the interviewer's "Mhm" in a pause): that sound is replaced with the clip's own room tone (room_tone()).
 A missing file is skipped: its slot stays a silent placeholder in build_vo.py. LISTEN to every wav after the first run.

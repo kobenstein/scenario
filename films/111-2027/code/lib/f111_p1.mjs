@@ -427,7 +427,7 @@ export function walker(ctx, t, x0, x1, y, h, t0, t1, o = {}) {
 export function clarkCard(ctx, t, c, I, o = {}) {
   const t0 = c.start, t1 = c.end, cues = I.cues.length ? I.cues : [I.quote], wy = o.wy ?? 300, qy = o.qy ?? 470, size = o.size ?? 54;
   const L = cues.map((s) => s.length + 6), tot = L.reduce((a, b) => a + b, 0), a0 = t0 + .35, a1 = t1 - .45; let acc = 0;
-  const win = cues.map((s, i) => { const s0 = lerp(a0, a1, acc / tot); acc += L[i]; return [s0, lerp(a0, a1, (acc - 6) / tot)]; });
+  const win = I.cueAt && I.cues.length ? K.cueWindows(I, t0) : cues.map((s, i) => { const s0 = lerp(a0, a1, acc / tot); acc += L[i]; return [s0, lerp(a0, a1, (acc - 6) / tot)]; });   // real cut: measured line starts
   const speaking = win.reduce((m, [s0, s1]) => Math.max(m, span(t, s0 - .06, s0 + .1) * (1 - span(t, s1, s1 + .18))), 0);
   const u0 = span(t, t0 - .2, t0 + .5) * (o.waveA ?? 1), flat = o.flat ?? 0;
   // waveform: 140 rounded bars, envelope tapered at both ends, smooth (no per-frame noise)

@@ -105,8 +105,8 @@ Loop-Nähte der Musik ≈ 5:19, 8:19, 13:58: dort keine Bild-Akzente setzen.
 
 - **C4, C5 Jack Clark** (Vortrag Oxford, Quelle zeigt nur eine Folie): immer `K.audioCard`, Bauchbinde ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026.
 - **C2 Kokotajlo (Lex Fridman), C1 + C3 Erdil (Dwarkesh):** Video bildfüllend, Frames per `tools/clipframes.py` nach `/tmp/claude-0/f111/clipframes/<C-ID>/`; solange keine Frames da sind, zeigt `clipShot` die Zitatkarte.
-- **IDs:** Code nutzt nur Slot-IDs C1–C5. Achtung: `audio/README.md`/`rerun.sh` mappen K1=C4, K2=C5, K3=C2, K4=C1, K5=C3; die Mac-Clips heißen aber K1 = Erdil Spiel (C1), K2 = Kokotajlo (C2), K3 = Erdil 10–20 % (C3), Clark nur Ton. Vor `rerun.sh CLIPDIR` Dateien in C-IDs umbenennen oder `clips_cfg.json` alias korrigieren.
-- Wortlaut: C3 sagt laut Untertiteln „maybe that's like, I don't know, 10 to 20% likely of happening over the next 3 years“; C1 enthält den Satz davor (beliebiges Steam-Spiel). Zitatkarten/Untertitel folgen dem Gesagten (`clips_cfg.json` cues anpassen).
+- **IDs:** Code nutzt nur Slot-IDs C1–C5. Mac-Clips K1–K5 = C1–C5 (gleiche Nummer; `clips_cfg.json` alias korrigiert 24.12.); gebaut aus `/tmp/claude-0/f111/clips/C1.mp4 …` (Symlinks). C1 hat je Einstellung eine Bauchbinde (`lt_windows`: Erdil / Dwarkesh Patel / Erdil); Clark-Karten blenden die Zitatzeilen auf den gemessenen Zeilenstarts ein (`audio/clips.json` cues).
+- Wortlaut (am Schnitt geprüft, 24.12.): C3 „And I think the evidence we have is not sufficient to give, like, high credence on that. I think maybe that's like, I don't know, 10 to 20% likely of happening over the next three years.“; C1 beginnt bei „Not a game they were trained to play…“ (der Steam-Satz davor bleibt draußen).
 - **END (15 s):** Fenster im ersten Licht des 1. Januar, Kalender 2027 an der Innenwand mit beschriebener letzter Seite, Schnee, die Scheibe klein und ruhig in der Ferne, linkes und rechtes Drittel frei für Endscreen-Karten, kein Text.
 
 ## 12. Onset-Reihenfolge (jede Zeile)
