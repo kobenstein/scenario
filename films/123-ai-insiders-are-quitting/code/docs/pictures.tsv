@@ -184,24 +184,24 @@ H.17	W	DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängend
 8.03	S	Nanda verlässt mit Karton den Google-Bau, die Bahn hängt hinter ihm im Fenster	N
 8.04	E	“I’M SHIFTING FOCUS TO BUYING US TIME.” die Zeile schiebt den Zeiger der Uhr ein Stück zurück	N
 8.05	E	Nur noch eine schmale Schicht Sand oben	B
-8.06	E	DIE PAPIERUHR: Kerben 12 bis 3, die leere Fläche rückt nach; daneben rasende Zeiger	N
-8.07	E	Mathematik: ein Kalendermonat faltet sich auf und auf bis zu einem Jahrzehnt: “AN UNUSUALLY PRODUCTIVE DECADE”	N*
-8.08	S	Friseurspiegel: derselbe Kopf von hinten zweimal, dazwischen türmen sich Bücher	N
+8.06	E	DIE PAPIERUHR steht wie eine Mauttafel mitten auf einer nächtlichen Autobahn, von schräg oben: Kerben 12 bis 3 am Rand, die Handschrift rückt nach oben, die leere Fläche folgt. Links und rechts ziehen Lichtspuren in Amber und Cyan vorbei, jede Spur schneller als die vorige: alles andere wird schneller, nur das Blatt steht	N
+8.07	E	Ein Monatsblatt an der Wand (30 Felder) klappt auf wie ein Leporello: Blatt um Blatt nach rechts, bis zehn Jahre nebeneinander stehen, jedes Feld dicht voll mit Formeln und Figuren; die Kamera fährt mit. “AN UNUSUALLY PRODUCTIVE DECADE” baut sich im Takt der Stimme auf dem Falz, PAUL CHRISTIANO darunter	N*
+8.08	S	Friseurspiegel von hinten: derselbe Kopf zweimal nebeneinander, links beim ersten Schnitt, rechts beim zweiten, dazwischen wächst das Leporello als Bücherstapel bis zur Decke; Schere schnippt, Haare fallen	N
 8.09	E	Eine Blüte öffnet sich im Zeitraffer und wächst dabei über ihren Topf hinaus	N
 8.10	E	Reihe früher Flugapparate, jeder kippt anders um, der letzte hebt ab	N
 8.11	M	Flugzeugteile auf einem Hallenboden zur Form des Flugzeugs ausgelegt, eine Linie führt zur schuldigen Schraube (keine Toten, kein Feuer)	N
 8.12	S	Flugreihe über den Wolken, jemand hält skeptisch einen Pappbecher hoch	N
-8.13	E	Zwei Bedingungen als zwei Schlüssel eines Schlosses: SOMETHING TO SEE · TIME TO LOOK	N
-8.14	E	Beide Schlüssel verschwinden: weiße Seite, zehn Jahresringe in einem Monat	B
-8.15	E	Sanduhr: ein paar Körner sind zurückgelegt	N
-8.16	E	Zwei von mehreren Trainingskurven haben eine kurze Lücke von Wochen; am Rand PAUSED · REASON UNKNOWN	N
+8.13	E	Die Flugzeughalle aus 8.11, jetzt ganz nah: eine Ermittlerin kniet mit Lampe vor einer geborstenen Schraube (SOMETHING TO SEE am Lichtkegel), hinter ihr wandert das Licht des hohen Hallenfensters ruhig über den Boden, Tag um Tag (TIME TO LOOK am Fensterlicht)	N
+8.14	E	Dieselbe Halle: im Lampenkegel werden die Teile Stück für Stück zu einem weißen, leeren Blatt. Dann schiebt sich das Leporello der zehn Jahre durchs Hallentor herein, Falte über Falte, schneller, als sie schauen kann, und deckt alles zu	B
+8.15	E	Die Sanduhr aus 8.02 ganz groß: eine winzige Figur auf einer Leiter legt mit einer Pinzette einzelne Goldkörner zurück in das obere Glas, unter ihr rinnt der Sand weiter	N
+8.16	E	Fünf Maschinenhallen in einer Reihe bei Nacht, in jeder dreht sich eine riesige Scheibe hinter dem Tor (= Training). Zwei bleiben stehen, das Licht geht aus, an ihre Tore malt jemand Kreidestriche für WEEKS (I II III), dann drehen sie weiter. Im Vordergrund geht eine Figur mit Karton weg, ihre Fußspur reicht zum Tor, hört aber davor auf: REASON UNKNOWN	N
 8.17	E	Läufer am Start, einer bleibt stehen und schaut nach links und rechts, die anderen laufen	N
 8.18	E	Die Laufbahn wird wieder zum Bankraster der Prüfung	N
 8.19	E	Der Spickzettel gleitet: PEERS DOING IT	B
 8.20	E	= CONTINUE	B
 8.21	M	Die Hand aus dem Klassenzimmer geht im Bankraster hoch, diesmal in Amber	N*
 8.22	E	Brief mit Unterschriften, aus der Hand werden viele, Zähler 1,300+, SINCE JULY	N
-8.23	E	Der Brief faltet sich zur Brücke zwischen einem Kuppelbau und Flaggenmasten ohne Hoheitszeichen: TOOLS FOR SLOWING DOWN	N
+8.23	E	Der Brief rutscht unter die Kuppel des Kapitols, die sich hebt wie der Deckel eines Topfs. Darunter liegt eine hell erleuchtete Werkstatt: Hände in verschiedenen Ärmelstoffen, auch aus anderen Ländern, reichen Teile herein und setzen einen großen Bremshebel zusammen: TOOLS FOR SLOWING DOWN	N
 8.24	E	Ein Seil läuft durch viele Räder verschiedener Farbe (Amber/Cyan-Töne), ein Zug bremst alle zugleich	N*
 8.25	S	Demonstrationszug von hinten, auf den Schildern BRAKES PLEASE	N
 8.26	S	Dein Telefon auf dem Nachttisch, deine Hand legt sich schützend darauf	N
@@ -209,9 +209,9 @@ H.17	W	DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängend
 8.28	C	Clip C6 Jacob Coxon bildfüllend, Bauchbinde	C
 8.29	E	Das Telefon bleibt an, in der Zeile MY BACK AGAIN	N
 8.30	S	Coxon zwischen zwei älteren Silhouetten im Garten; “SOLVE DISEASES BEFORE ME AND MY PARENTS GET OLD”	N
-8.31	E	Preisschild am Bremsseil	N
+8.31	E	Das Bremsseil läuft zu einer alten Ladenkasse mit Hebel: Der Zug am Seil zieht den Hebel, die Kasse klingelt, die Lade springt auf, im Fenster dreht sich die Summe und bleibt offen stehen	N
 8.32	M	Ein Medikament auf einem Förderband, das Band wird langsamer, am Ende eine wartende Reihe	N
-8.33	S	Ein leerer Sessel mit einer Strickdecke, das Licht einer Lampe	N
+8.33	S	Die Kamera fährt an der wartenden Reihe aus 8.32 entlang: zuerst die beiden älteren Silhouetten aus dem Garten (seine Eltern), dann du im orangen Mantel mit deiner Mutter am Arm	N
 8.34	E	Zweites Seil zieht in Gegenrichtung: GO FASTER	N
 8.35	E	Beide Seile enden am selben Fläschchen	B
 8.36	E	“I THINK WE GET THEIR WORLD IF WE SLOW DOWN.” das Fläschchen erreicht das langsame Band heil	N
@@ -222,10 +222,10 @@ H.17	W	DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängend
 9.04	E	Maßband unter dem Zug: MORE THAN HALF A MILE	N
 9.05	E	Personenzug darüber: ein Luftschlauch leuchtet durch alle Wagen, alle Bremsbacken schließen zugleich	N
 9.06	M	Preistafel zwischen beiden Zügen: TOO EXPENSIVE, die Dachläufer laufen weiter	N
-9.07	E	Namensschild COFFIN wird aus Holz gezimmert, dann der Hut darauf; 10 YEARS als Jahresringe im Brett	N
+9.07	E	Auf Böcken wird aus Brettern ein Sarg gezimmert, der Hammer schlägt im Takt. Der Deckel klappt hoch und ist ein Namensschild: LORENZO COFFIN. Er setzt den Hut auf, klappt den Sarg zu und stemmt sich dagegen, damit keiner hineinfällt; die Jahresringe an der Brettkante zählen ALMOST 10 YEARS	N
 9.08	E	Briefe fallen in Garben aus einem Heuschober auf Postsäcke	N
-9.09	E	Telegrafenstreifen tippt “AIR-BRAKE FANATIC”	N
-9.10	M	Testzug schiebt sich zusammen, die Puffer springen	N
+9.09	E	Telegrafenstreifen läuft durch die Finger eines Direktors mit Zylinder, das Pult voller Coffin-Briefe; der Streifen tippt “AIR-BRAKE FANATIC” und wickelt sich um seinen Finger, RAILROAD MANAGERS	N
+9.10	M	Testzug von der Seite, ganz nah an den Puffern: die Wagen stauchen sich nacheinander zusammen wie eine Ziehharmonika, ein Dachläufer landet im Heu (unverletzt, steht auf)	N
 9.11	E	50 CARS, zwei Bremswege als Balken untereinander: der neue unter einem Fünftel	N*
 9.12	S	Der Farmer nimmt den Hut ab, Sonne hinter ihm, Schultern beben leicht, aufrecht	N
 9.13	E	“THE THING CAN NOW BE DONE!” in Holzlettern	N
@@ -234,23 +234,23 @@ H.17	W	DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängend
 9.16	M	Der Zug wird länger und schneller, Wagen um Wagen	B
 9.17	E	Zwei Maßstäbe: Brett mit fast 10 YEARS, darunter die PAPIERUHR 12 MONTHS	N
 9.18	S	Du am Bahnsteig, der Zug ist durch, es ist hell	N
-9.19	E	Ein Zeiger springt vom langen auf einen kurzen Maßstab	N
+9.19	E	Ein Zug fährt am Bahnsteig ein, und seine hellen Fenster sind Bilder dieses Films: die goldene Tür, der Krug, die Seite, der Affe, die Klasse. Er wird schneller, dann bremst er, und genau das Fenster mit der OPENAI-Tür hält vor dir (you've already seen how)	N
 9.20	E	Das Papierband aus der OpenAI-Tür liegt wieder da: FOR LIFE	N
 9.21	E	Von Mund zu Mund: Sprechringe treffen sich, das Band reißt nach 6 DAYS	N
-9.22	E	Gesetzestafel mit einem Bremsseil durch alle Firmengebäude	N
+9.22	E	Von ganz unten gesehen: fünf Scheiben als Räder nebeneinander, darüber senkt sich EIN langer Bremsbalken, der aus einem gefalteten Gesetzblatt besteht (LAW), und liegt auf allen fünf zugleich auf	N
 9.23	M	Parlamentsbänke, auf dem Pult ein leeres Blatt: NEVER HEARD OF IT	N
 9.24	E	Ein einzelner Sprechring geht von dir aus	N
-9.25	S	Esstisch mit Freunden von oben, Hände, Brot, Lampe; eine Figur erzählt	N
-9.26	S	Schultern lachen, dann beugen sich alle Schatten ein Stück zur Mitte	B
-9.27	M	Aus Tellern und Messern wird der leere Planraum gelegt	N
-9.28	M	Der Salzstreuer wird zum Goldkrug, der Sand rieselt in eine Sanduhr aus zwei Gläsern	N
+9.25	S	Garten am Sommerabend: runder Tisch unter Lampions, vier Freunde, Brot und Gläser. Du (orange) erzählst mit den Händen, und auf der hellen Hauswand hinter euch wird aus ihren Schatten ein Schattentheater: ein Mann mit Karton vor einem Schreibtisch, daneben die runde Maschine, die er fragen soll	N
+9.26	S	Schultern und Lampions wackeln vor Lachen, die Schatten auf der Wand auch. Dann beugen sich alle vier zum Tisch, und die Wand wird ruhig und dunkel	B
+9.27	M	Das Schattentheater geht weiter: deine flachen Hände werden zu einem Schrank, eine Schublade fährt heraus, sie ist ein leeres helles Rechteck	N
+9.28	M	Zurück am Tisch, ganz nah: ein volles Glas mit Goldlicht bleibt am Rand stehen (die Million), du stülpst ein leeres Glas auf ein anderes, Salz rieselt vom einen ins andere: eine Sanduhr aus zwei Gläsern	N
 9.29	E	Drei neue Türen gehen auf, hinter jeder ein Umriss, IS IT TRUE?	N
 9.30	E	Eine Scheibe dreht sich weg	N
 9.31	E	Der Strom aus der Prüfung teilt sich noch einmal um die eine	N
 9.32	W	Reihe von Menschen mit Kartons im Morgenlicht, keine Scheibe darunter	N*
-9.33	E	Prüfkarte mit zwei Feldern: WHAT DID IT COST THEM? · WHAT DO THEY WANT?	N
-9.34	E	Feld zwei füllt sich mit MONEY, der Rand wird grau: BE CAREFUL	B
-9.35	E	Feld eins A LOT, Feld zwei TIME, der Rand wird warm: HEAR THEM OUT	B*
+9.33	E	Am Karton einer der Figuren hängt ein großer Kofferanhänger, er dreht sich zu uns: zwei Felder, WHAT DID IT COST THEM? · WHAT DO THEY WANT?	N
+9.34	E	Auf dem Anhänger schreibt eine Hand MONEY in Feld zwei, das Papier wird grau, der Faden zieht sich zu: BE CAREFUL	B
+9.35	E	Der nächste Anhänger: Feld eins A LOT, Feld zwei TIME, das Papier wird warm, der Karton dahinter bekommt Licht: HEAR THEM OUT	B*
 9.36	M	Nanda am Pult, die Papierbahn hat wieder Zeilen; Rahmen für den Clip	N
 9.37	C	Clip C3 Neel Nanda bildfüllend, Bauchbinde	C
 9.38	M	Der Bauplan aus 4.22 ist jetzt zur Hälfte gezeichnet	N
@@ -263,7 +263,7 @@ H.17	W	DIE GEDANKENSEITE: die Linie wird Zeile um Zeile zu einer hohen, hängend
 10.01	W	LEITBILD im Morgenlicht: dieselbe Tür steht offen, innen sitzt eine Frau am Pult vor der hohen Gedankenbahn, helle Fenster	N*
 10.02	E	Die Bahn läuft voll beschrieben weiter, am Rand mehr als zwölf Kerben, jede abgehakt mit einem Tagesstrich	N
 10.03	M	Ihr Finger hält an einer Zeile, sie leuchtet Amber	N
-10.04	S	Sie spricht mit ihrer Chefin im Gegenlicht, der Tisch zwischen ihnen ist leer, kein Papier	N
+10.04	S	Sie steht mit dem Blatt vor dem Tisch ihrer Chefin, Gegenlicht vom Fenster. Der Tisch ist leer, kein Papier, kein Stift. Die Chefin steht auf, liest mit und greift an den Hebel an der Wand	N
 10.05	M	Alle Scheiben auf der Rennbahn halten zugleich, das Bremsseil spannt, dann laufen sie weiter	N
 10.06	S	Haustür, warmes Licht, ein Teller wartet	N
 10.07	S	Du am Fenster am Morgen, Hand am Rücken, das Telefon in der anderen	N

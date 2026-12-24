@@ -1,8 +1,8 @@
 # Film 123 · Brief für jeden Bau-Agenten
 
-**Zuerst die Skills laden** (Skill-Werkzeug, volle Texte lesen): `anthropic-skills:scenario-motion` (Kanalstil, gilt bei Widerspruch), `anthropic-skills:motion-director-gates`,
-`anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`; für Zahlen-Grafiken `dataviz`. Danach `docs/MOTION.md`, deinen Teil von `docs/shots.md`
-und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`). Statt Hyperframes/three.js bauen wir in Canvas 2D (`@napi-rs/canvas`), Stil und Regeln bleiben gleich.
+**Zuerst lesen** (volle Texte, aus dem Repo, nicht die installierten Kopien, die sind älter): `/home/user/scenario/regeln/skills/scenario-motion/SKILL.md` (Kanalstil, gilt bei Widerspruch), `regeln/skills/motion-director-gates/SKILL.md`,
+`regeln/skills/fluid-motion-design/SKILL.md`, `regeln/skills/world-class-motion-design/SKILL.md`, dann `/home/user/scenario/bausatz/PRUEFPUNKTE.md` (danach benotet der Kritiker) und `/home/user/scenario/films/MOTIVE.md` (was andere Filme zeigen, ist tabu;
+unsere eigenen Motive in Zeile #123 sind frei). Danach `docs/MOTION.md`, deinen Teil von `docs/shots.md` und die Muss-Listen in `docs/motion-kritik.md` als Fehlerkatalog. Für Zahlen-Grafiken den Skill `dataviz`. Dieser Film hat seinen eigenen Bausatz `lib/f123_kit.mjs`, nicht `bausatz/`.
 
 ## Maßstab
 **Jakob, 24.12.2026, über die Rohfassung 0:00–6:42: „f123 strich ist der beste stil“, der Rest wird „in dem stil“ fertig gebaut.** Dieser Look ist damit fest. Vor der ersten Zeile Code
@@ -18,10 +18,10 @@ Verboten: Icon + Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche
 - Projekt: `/home/user/scenario/films/123-ai-insiders-are-quitting/code`. Engine `engine.mjs`, Zeitleiste `film.mjs` (Kopfkommentar lesen: Shot-Format, Träger `out: {k:'fn', …}`, Helfer `s.r/s.e/s.w/s.we`).
   Szenen: `scenes/s<Abschnitt>.mjs` mit `export default (T, R) => [shots]`. Nur deine Szenendateien ändern. `engine.mjs`, `film.mjs`, `scenes/clips123.mjs`, `audio/`, `data/`, `docs/shots.md` nicht anfassen.
 - Gemeinsamer Bausatz: `lib/f123_kit.mjs` (entsteht mit dem Hook). Spätere Agenten dürfen ihn **ergänzen**, aber Vorhandenes nicht verändern. Neues, das nur eine Station braucht, in `lib/s<Abschnitt>_parts.mjs`.
-- Aus `engine.mjs` nur diese Namen importieren: `W, H, C, canvas, rgba, clamp, lin, mix, eio, eout, prng` (das Grundgerüst wird gerade neu geschrieben und bietet genau das). Alles andere kommt aus `lib/f123_kit.mjs` oder wird neu geschrieben.
+- Aus `engine.mjs` nur diese Namen importieren: `W, H, C, canvas, rgba, clamp, lin, mix, eio, eout, prng` (das Grundgerüst ist seit 24.12. neu, der Kopfkommentar in `film.mjs` erklärt Shots, Träger und Helfer; unbekannte Zeilen und Phrasen brechen mit klarer Meldung ab). Alles andere kommt aus `lib/f123_kit.mjs` oder wird neu geschrieben.
 - Die Modell-Sperre (`tools/modell_sperre.py` im Repo) vergleicht jedes Stück Code mit dem Sitzungsprotokoll. Code, den du nur gelesen und abgeschrieben hast, fällt auf. Alles wird selbst geschrieben.
 - Kein Code, kein Motiv und kein Bausatz aus früheren Filmen (`films/*/code/lib/f*_kit.mjs`, `scenes/`), auch nicht als Vorlage lesen.
-- Alles ist eine reine Funktion von t. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren (`*=`), nie absolut setzen (`text()` aus engine.mjs setzt absolut: im Bausatz eine eigene Textfunktion). Nichts per `if` voll einschalten: wachsen, aufbauen, aus einer Form entstehen lassen.
+- Alles ist eine reine Funktion von t. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren (`*=`), nie absolut setzen. Nichts per `if` voll einschalten: wachsen, aufbauen, aus einer Form entstehen lassen.
 - Anker sind Zeilen-ids und gesprochene Wörter, nie Sekunden. Akzente ±2 Bilder auf dem Wort. Zeilen mit Marke B sind Beats im laufenden Shot (kein neuer Shot nötig).
 - Nichts steht still: jede Fläche hat eine Nebenbewegung, die Kamera atmet (globaler Atem kommt aus film.mjs, eigene Fahrten zusätzlich). Keine Stelle > 2 s ohne sichtbare Änderung.
 - Untere 18 % (y > 885) tragen keine Schrift und nichts Wichtiges (Untertitel). Schrift am Fernseher und Handy lesbar: Zahlen und Zitate groß (≥ 64 px), Beschriftung ≥ 26 px. Zitate wortgetreu wie in shots.md, mit Namen.
