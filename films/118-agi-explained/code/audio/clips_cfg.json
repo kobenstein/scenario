@@ -1,7 +1,7 @@
 {
- "C7": {"file": "C7.mp4", "in": 4.87, "out": 11.17, "source_in": "0:47:46.5"},
- "C1": {"file": "C1.mp4", "in": 4.47, "out": 11.99, "source_in": "0:05:27.0"},
- "C4": {"file": "C4.mp4", "in": 4.22, "out": 18.30, "source_in": "0:11:34.1"},
- "A3": {"file": "A3.mp4", "in": 3.40, "out": 12.35, "source_in": "0:09:18.7"},
- "C3": {"file": "C3.mp4", "in": 6.42, "out": 9.61, "source_in": "0:04:47.2"}
+ "C7": {"file": "C7.mp4", "in": 4.87, "out": 11.17, "source_in": "0:47:46.5", "speaker": "Greg Brockman", "role": "Co-founder and President, OpenAI", "year": "2026", "src": "a16z · September 2026"},
+ "C1": {"file": "C1.mp4", "in": 4.47, "out": 11.99, "source_in": "0:05:27.0", "speaker": "Shane Legg", "role": "Co-founder and Chief AGI Scientist, Google DeepMind", "year": "2026", "src": "The Straits Times · December 2026"},
+ "C4": {"file": "C4.mp4", "in": 4.22, "out": 18.3, "source_in": "0:11:34.1", "speaker": "François Chollet", "role": "Creator of the ARC-AGI games", "year": "2026", "src": "Snorkel AI · October 2026"},
+ "A3": {"file": "A3.mp4", "in": 3.4, "out": 12.35, "source_in": "0:09:18.7", "speaker": "Koray Kavukcuoglu", "role": "Senior Vice President, Google DeepMind", "year": "2026", "src": "Google DeepMind"},
+ "C3": {"file": "C3.mp4", "in": 6.42, "out": 9.61, "source_in": "0:04:47.2", "speaker": "Koray Kavukcuoglu", "role": "Senior Vice President, Google DeepMind", "year": "2026", "src": "Google DeepMind"}
 }
