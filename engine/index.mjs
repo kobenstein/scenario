@@ -41,8 +41,8 @@ export const SHADOW = 1, MIRROR = 2, MAIN = 4, ALL = 7, LINE = 8, DOT = 16;
 
 export class Gfx {
   constructor({ scale = 1, shaders = null, verts = 1 << 20 } = {}) {
-    this.w = Math.round(1920 * scale / 2) * 2; this.h = Math.round(1080 * scale / 2) * 2; this.scale = scale; this.core = loadCore(shaders); this.core.init(this.w, this.h, scale);
-    this.geo = new Geo(verts); this.core.arena(this.geo.v, this.geo.i); this.items = new Float64Array(18 * 6000); this.nItems = 0; this.mats = new Map(); this.meshes = new Map(); this.texs = new Map(); this.layerNo = 0; this.nLayers = 1;
+    this.w = Math.round(1920 * scale / 2) * 2; this.h = Math.round(1080 * scale / 2) * 2; this.scale = scale; this.core = loadCore(shaders); this.core.init(this.w, this.h, scale); this.verts = verts; this.moments = [];
+    this.items = new Float64Array(18 * 6000); this.nItems = 0; this.mats = new Map(); this.meshes = new Map(); this.texs = new Map(); this.layerNo = 0; this.nLayers = 1;
     this.lightsA = new Float32Array(8 * 16); this.ringsA = new Float32Array(6 * 64); this.wakesA = new Float32Array(8 * 8); this.cam = null; this.t = 0;
   }
   // materials are cached by content: g.mat({ ... }) in the scene is free after the first call
@@ -71,12 +71,38 @@ export class Gfx {
   lines(list, { add = false, haze = 1, flags = MIRROR | MAIN } = {}) { this.thin(list, LINE, add, haze, flags); }
   dots(list, { add = false, haze = 0, flags = MIRROR | MAIN } = {}) { this.thin(list, DOT, add, haze, flags); }
   thin(list, kind, add, haze, flags) { if (!list.length) return; const G = this.geo; let a = Math.ceil(G.nv * 8 / 12); const v = G.v; let o = a * 12; for (const q of list) { for (let k = 0; k < 12; k++) v[o + k] = q[k] ?? 0; o += 12; } G.nv = Math.ceil(o / 8); this.item(-1, this.mat({ blend: add ? 2 : 1, haze }), flags | kind, null, a, a + list.length); }
-  flush(i, n) {
-    const e = this.envNow, S = V.norm(e.sun), sh = new Float32Array(11); if (this.sh) { const U = V.norm(V.cross([0, 1, 0], S)), T = V.cross(S, U); sh.set([...U, ...T, ...this.sh.c, 1000 / this.sh.r]); }
-    this.core.env(this.envA); this.core.render(this.camA, sh, this.items, this.nItems, this.lightsA, this.nLights, this.ringsA, this.nRings, this.wakesA, this.nWakes, i, n, this.nLayers); }
-  // ---- one frame: samples over the open shutter, each with its own sub-pixel offset
+  // ---- a moment: everything the scene has set and drawn at one point in time
+  moment(k, t, scene) {
+    const K = this.moments[k] ??= { geo: new Geo(this.verts), items: new Float64Array(this.items.length), lightsA: new Float32Array(this.lightsA.length), ringsA: new Float32Array(this.ringsA.length), wakesA: new Float32Array(this.wakesA.length) };
+    for (const q of ['geo', 'items', 'lightsA', 'ringsA', 'wakesA']) this[q] = K[q];
+    this.begin(t); K.P = scene(t, this); const S = V.norm(this.envNow.sun), sh = new Float32Array(11); if (this.sh) { const U = V.norm(V.cross([0, 1, 0], S)), T = V.cross(S, U); sh.set([...U, ...T, ...this.sh.c, 1000 / this.sh.r]); }
+    return Object.assign(K, { cam: this.camA, env: this.envA, sh, nItems: this.nItems, nLights: this.nLights, nRings: this.nRings, nWakes: this.nWakes, nLayers: this.nLayers }); }
+  // two moments can be blended when they consist of the same parts
+  sameParts(A, B) {
+    if (A.geo.nv !== B.geo.nv || A.geo.ni !== B.geo.ni || ['nItems', 'nLights', 'nRings', 'nWakes', 'nLayers'].some((q) => A[q] !== B[q])) return false;
+    for (let i = 0; i < A.nItems; i++) for (const k of [0, 2, 3, 16, 17]) if (A.items[18 * i + k] !== B.items[18 * i + k]) return false;
+    return Buffer.compare(Buffer.from(A.geo.i.buffer, 0, A.geo.ni * 4), Buffer.from(B.geo.i.buffer, 0, B.geo.ni * 4)) === 0; }
+  blend(A, B, u) {
+    const M = this.mix ??= { geo: { v: new Float32Array(this.verts * 8) }, items: new Float64Array(this.items.length), lightsA: new Float32Array(this.lightsA.length), ringsA: new Float32Array(this.ringsA.length), wakesA: new Float32Array(this.wakesA.length), cam: new Float32Array(18), env: new Float32Array(160) };
+    const l = (d, a, b, n) => { for (let k = 0; k < n; k++) d[k] = a[k] + (b[k] - a[k]) * u; }; this.core.lerp(M.geo.v, A.geo.v, B.geo.v, A.geo.nv * 8, u); l(M.items, A.items, B.items, 18 * A.nItems); if (u >= .5) for (let i = 0; i < A.nItems; i++) M.items[18 * i + 1] = B.items[18 * i + 1]; else for (let i = 0; i < A.nItems; i++) M.items[18 * i + 1] = A.items[18 * i + 1];
+    l(M.lightsA, A.lightsA, B.lightsA, 8 * A.nLights); l(M.ringsA, A.ringsA, B.ringsA, 6 * A.nRings); l(M.wakesA, A.wakesA, B.wakesA, 8 * A.nWakes); l(M.cam, A.cam, B.cam, 18); l(M.env, A.env, B.env, 160); M.geo.i = A.geo.i;
+    for (const q of ['sh', 'nItems', 'nLights', 'nRings', 'nWakes', 'nLayers']) M[q] = A[q]; return M; }
+  // how far the far background moves over the picture between two cameras (px): decides how often water and sky are worked out afresh
+  drift(a, b) {
+    const ray = (c, x, y) => [0, 1, 2].map((k) => c[6 + k] + c[k] * (x - c[13]) / c[12] - c[3 + k] * (y - c[14]) / c[12]); let m = 0;
+    for (const [x, y] of [[300, 300], [1620, 300], [960, 1000]]) { let d = ray(a, x, y); if (y > 900 && d[1] < -.02 && a[10] > .1) { const s = -a[10] / d[1]; d = [0, 1, 2].map((k) => a[9 + k] + d[k] * s - b[9 + k]); }
+      const p = [0, 3, 6].map((o) => d[0] * b[o] + d[1] * b[o + 1] + d[2] * b[o + 2]); m = Math.max(m, Math.hypot(b[13] + b[12] * p[0] / p[2] - x, b[14] - b[12] * p[1] / p[2] - y)); }
+    return m; }
+  flush(K, i, n, reuse) {
+    const c = K.cam, cx = c[13], cy = c[14]; c[13] += halton(i + 1, 2) - .5; c[14] += halton(i + 1, 3) - .5; this.core.arena(K.geo.v, K.geo.i); this.core.env(K.env);
+    this.core.render(c, K.sh, K.items, K.nItems, K.lightsA, K.nLights, K.ringsA, K.nRings, K.wakesA, K.nWakes, i, n, K.nLayers, reuse); c[13] = cx; c[14] = cy; }
+  // ---- one frame: samples over the open shutter, each with its own sub-pixel offset. The scene is asked at both ends of the shutter; in between every point moves on a straight line
   frame(t, scene, { samples = 8, shutter = .5, fps = 30, yuv = false, post = {} } = {}) {
-    let P = null; for (let i = 0; i < samples; i++) { const ts = t + ((i + .5) / samples - .5) * shutter / fps; this.begin(ts); P = scene(ts, this) || P; const c = this.camA; c[13] += halton(i + 1, 2) - .5; c[14] += halton(i + 1, 3) - .5; this.flush(i, samples); }
+    const at = (i) => t + ((i + .5) / samples - .5) * shutter / fps; let P = null;
+    if (samples > 1) { const A = this.moment(0, at(0), scene), B = this.moment(1, at(samples - 1), scene); P = B.P;
+      if (this.sameParts(A, B)) { const reuse = Math.max(1, Math.min(Math.round(samples / 3.5), Math.floor(samples / Math.max(1, this.drift(A.cam, B.cam))))); for (let i = 0; i < samples; i++) this.flush(this.blend(A, B, i / (samples - 1)), i, samples, reuse); }
+      else for (let i = 0; i < samples; i++) this.flush(this.moment(0, at(i), scene), i, samples, 1); }
+    else { const A = this.moment(0, at(0), scene); P = A.P; this.flush(A, 0, 1, 1); }
     const o = { ...POSTD, seed: 0, ...(P || {}), ...post }, a = new Float32Array(48); let k = 0; for (const n of POST) { const [key, c] = n.split(':'); if (c) for (let j = 0; j < +c; j++) a[k++] = o[key][j]; else a[k++] = o[key]; }
     if (o.shafts > 0 && !post.shX) { const s = this.projectDir(this.envNow.disc); a[4] = s[0]; a[5] = s[1]; } return this.core.post(a, this.nLayers, yuv ? 1 : 0); }
 }
