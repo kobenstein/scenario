@@ -27,7 +27,7 @@ Arbeitssprache mit Jakob ist Deutsch, das Skript ist Englisch.
 | Zuschauer-Kritiker | Opus 5.6, max | Skript, Haupttitel, Bildtext von Thumbnail A, Sprechtexte der letzten 5 Filme, die drei Maßstab-Skripte | REGELN.md, Gerüst, Faktenzettel |
 | Regel-Prüfer | Opus 5.6, max | Skript, REGELN.md, `tools/regel_check.py`, `tools/ueberschneidung.py` | – |
 
-Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fable 5.2 (Jakob 23.12.); das Modell im Agent-Aufruf immer ausdrücklich setzen. Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
+Alle Rollen laufen auf Opus 5.6 (Agent model "opus") mit Denkstufe max, kein Fable 5.2 (Jakob 23.12.); im Agent-Aufruf immer die Parameter `model: "opus"` und `effort: "max"` setzen, Text im Brief zählt nicht (Jakob 24.12.). Jede Rolle ist ein eigener Agent mit frischem Kontext. Der Film-Thread schreibt nicht selbst und gibt keinem Agenten mehr mit als in der Tabelle steht.
 
 ## Ablauf
 
