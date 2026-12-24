@@ -67,34 +67,98 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | H.01 | H.02 | Schatten der Figur und Lichtkeil → Namenslinie (Kamera geht hoch und herum) |
 | H.02 | H.03 | ein Sturzflug ohne Schnitt: sein Karton auf der Karte wächst zum Haus ANTHROPIC, der Schlitz des Kartons wird der Eingang; die Warnwelle legt den Boden des nächsten Bildes frei |
 | H.03 | H.04 | die zwei gleichen Fenster drehen sich auseinander: CLAUDE auf die Kante → Bildschirm der Chefin, CHATGPT → Bürofenster zur Stadt |
-| H.04 | H.05 | Schreibtischlicht → Sprechblase, Bildschirm schwenkt zu uns |
+| H.04 | H.05 | der Bildschirm schwenkt zuerst zu uns auf, danach wächst die Sprechblase aus ihrer eigenen Spitze in sein Licht |
 | H.05 | H.06 | Chat-Cursor → Kante des Glaskrugs, Antwort zerfällt in Goldplatten |
 | H.06 | H.07 | aus dem Fuß des Krugs läuft eine Goldlinie über den Tisch → Zeitschiene, zwei leere Monatsrahmen klappen aus ihr hoch, am Ende steht das Schloss |
 | H.07 | H.08 | Schlüsselloch → Türspalt |
 | H.08 | H.09 | eine Welt: der Weg läuft vom Spalt weiter in den Park, das Haus schrumpft in die Skyline (sein Spalt leuchtet weiter), Laterne und Bank kommen ihm entgegen |
-| H.09 | H.10 | derselbe Laternenkegel wird breiter und fest → Lichtfläche des Zitats, er bleibt unten auf der Bank sitzen |
+| H.09 | H.10 | derselbe Laternenkegel wird breiter und fest → Lichtfläche des Zitats; die Kamera steigt aus dem Park in ihn hinein, links und rechts steht die Stadt auf |
 | H.10 | H.11 | Laterne zieht die Wörter ein → Scharnier des Zirkels, Kegelkanten → Schenkel; der Kegel öffnet sich wie ein Fächer → Zeichenbrett |
 | H.11 | H.12 | Lineal biegt sich zur Rennbahn, Zirkel faltet sich zu „du“ im orangen Mantel, die Kamera kommt auf Augenhöhe herunter |
-| H.12 | H.13 | Bahn kippt auf die Kante → Waagbalken, vier Scheiben → Naben |
+| H.12 | H.13 | Bahn kippt auf die Kante und löst sich unter dem Goldbalken auf → Waagbalken, vier Scheiben → Naben |
 | H.13 | H.14 | Waage dreht sich, die Namen bleiben stehen; die Waage bremst, dein Mantel behält den Schwung und landet auf dem Affen |
 | H.14 | H.15 | Fensterlicht an der Wand öffnet sich → Abendhimmel; Ringscheibe → Riesenschuh (Umriss `SHOE_OUT`), Schnur der Schale → Leine |
 | H.15 | H.16 | zweites Bein geht vorbei, Leine strafft sich → Schreiblinie |
 | H.16 | H.17 | geschriebene Lichtzeile → erste Tintenzeile: eine Papierrolle läuft aus der Maschine herunter über sie hinweg, dahinter steht dieselbe Zeile auf Papier |
 | H.17 | 1.01 | Kamera fährt über die Köpfe der Lesenden in die Bahn, bis sie das Bild füllt (siehe unten) |
-| 1.02 | 1.03 | Hintertür → Durchstreichung |
-| 1.06 | 1.07 | Papierbahn → Telefonbildschirm |
-| 1.12 | 1.13 | Gedankenwolke → Papierbahn |
-| 1.16 | 1.17 | Agent → Punkt der Zahl 1,200 |
-| 2.01 | 2.02 | erhobene Hand → Spickzettel |
+| 1.01 | 1.02 | die Gedankenseite wird zur Rückwand des Hauses aus Code; ihre Kringellinie löst sich als Lichtpunkt und zeichnet die Hintertür |
+| 1.02 | 1.03 | Hintertür → Durchstreichung: zwei Striche über die Tür, das Haus klappt zur Journalseite auf, der zweite Strich wird die Linie unter dem Titel |
+| 1.03 | 1.04 | die Seite wendet sich, die Kamera fährt aufs leere Blatt; ein Lichtstift zieht die Linien, A B C prägen sich ein und werden glattgewischt |
+| 1.04 | 1.05 | der Punkt des Zitats rollt als Scheibe aus der Seite in die Nachtstraße, die Schreiblinie wird das Kabel der Leuchtschrift |
+| 1.05 | 1.06 | die Kamera läuft mit der Scheibe an „du“ vorbei zur hängenden Gedankenbahn |
+| 1.06 | 1.07 | Papierbahn → Telefonbildschirm: die Bahn schrumpft ins Gerät, die Scheibe springt in die Kopfleiste |
+| 1.07 | 1.08 | Flug ins Glas: Papier wird Nacht, die Zeilen legen sich zum Feld, eine leuchtet |
+| 1.08 | 1.09 | Rückzug: das Feld ist eine Bettdecke, die Hügel sind Kissen, du sitzt auf der Kante |
+| 1.09 | 1.10 | die getippten Worte fliegen ins Telefon zurück; Fahrt darauf zu, von der Seite klappt es auf: vorn die Antwort, dahinter eine verhängte Seite |
+| 1.10 | 1.11 | das Tuch fällt, die Seite wächst zum Papierstreifen, die Scheibe rollt herein und schreibt |
+| 1.11 | 1.12 | Seitfahrt durch die Zwischenwand ins nächste Zimmer |
+| 1.12 | 1.13 | Gedankenwolke → Papierbahn: Fahrt in die leere Wolke, sie zieht auseinander, darin die Maschine, aus der die Bahn rollt |
+| 1.13 | 1.14 | die Bahn hebt sich und hängt als Banner, weitere fallen daneben |
+| 1.14 | 1.15 | die Banner drehen sich wie Lamellen auf die Kante → Wände eines Grundrisses, daraus kippt das Hochhaus |
+| 1.15 | 1.16 | Sturz in den einen Raum; die anderen Scheiben sinken weg, das A hebt die eine hoch |
+| 1.16 | 1.17 | Agent → Punkt der Zahl 1,200: sie springt vom T, das Wort fällt aus dem Bild, sie landet in der Menge |
+| 1.17 | 1.18 | die Lichter der Zahl schließen sich, die Kamera sinkt in die Menge, unter jeder Scheibe wächst eine Schulbank |
+| 1.18 | 1.19 | das Lineal läuft aus dem Bild, Sturz auf das mittlere Blatt |
+| 1.19 | 1.20 | die Kamera kippt aus der Draufsicht in den einen leeren Platz (deinen); harter Schnitt in die Werbepause bei 166,49 s |
+| 2.01 | 2.02 | erhobene Hand → Spickzettel: die Kamera steigt über die Bank und steht senkrecht über dem Blatt |
+| 2.02 | 2.03 | eine Welt: dieselben Bänke von oben, die Trennwände werden zu Glas |
+| 2.03 | 2.04 | Sturz auf einen der Agenten, aus ihm schießt sein Zettel ins Bild |
+| 2.04 | 2.05 | das Ausrufezeichen auf dem Zettel → Scheinwerfer |
+| 2.05 | 2.06 | der Scheinwerfer richtet sich auf, Fäden laufen aus seinem Licht zu den Fenstern: Wäscheleinen voller Zettel |
+| 2.06 | 2.07 | Mond über den Dächern → Ringscheibe; der Zettel löst sich von der Leine davor |
+| 2.07 | 2.08 | Fahrt in das beleuchtete Papier |
+| 2.08 | 2.09 | die Schattenscheibe rollt weiter und zieht den Ergebnisstrich |
 | 2.09 | 2.10 | Ergebnisstrich → Licht unter der Tür |
-| 2.15 | 2.16 | Diagrammstrom → Fassade |
-| 2.22 | 2.23 | Bekanntmachung → leerer Absender-Umriss |
-| 2.26 | 2.28 | Heftlinie → Skala → Wand aus Schlössern |
-| 3.03 | 3.04 | kürzer werdende Streifen → Treppe |
-| 3.08 | 3.12 | Zahnkranz wächst weiter |
-| 3.15 | 3.16 | aufgelöste Zeile → Leine |
-| 3.21 | 3.22 | Bleistift → Gehaltssäule |
-| 3.29 | 3.30 | Münze → Lampe |
+| 2.10 | 2.11 | das Türblatt dreht sich, seine Rückseite ist die Tafel |
+| 2.11 | 2.12 | die Kreide-Eins → Pfosten des Briefkastens, vor der Tafel wachsen die Dächer |
+| 2.12 | 2.13 | die Kamera folgt dem Zettel zum Briefkasten |
+| 2.13 | 2.14 | Rückzug, um den Kasten fallen die Schlösser ein |
+| 2.14 | 2.15 | Zifferblatt des Schlosses → Kreis der Klasse |
+| 2.15 | 2.16 | Zettelstrom der Klasse → fliegt in die Fenster der Fassade |
+| 2.16 | 2.17 | die Fassade klappt auf wie ein Puppenhaus |
+| 2.17 | 2.18 | die runde Skala rollt sich zum Lineal ab |
+| 2.18 | 2.19 | die Pulte sinken ein, die Klasse läuft in den Strom, die Kamera steigt |
+| 2.19 | 2.20 | derselbe Strom, die Kamera öffnet auf das Tal |
+| 2.20 | 2.21 | mit dem Strom in den Torbogen, der Blick dreht nach innen |
+| 2.21 | 2.22 | die erste Morgenkante läuft über das Gitter, die Stäbe bleiben stehen, wir sind draußen |
+| 2.22 | 2.23 | das leere Absenderfeld der Bekanntmachung wächst aus dem Papier → fehlendes Haus in der Reihe der Türme |
+| 2.23 | 2.24 | derselbe Platz, die Kamera steigt, die Schatten werden zur Sonnenuhr und zählen die Tage |
+| 2.24 | 2.25 | ein Turm tritt vor, die Kamera fällt an seinen Fuß |
+| 2.25 | 2.26 | durch eine Schaufensterscheibe zu einer Maschine |
+| 2.26 | 2.27 | die Kamera kommt auf Tischhöhe, die letzte 2 steht auf, die Heftlinie wird die Linie der Zeit |
+| 2.27 | 2.28 | die Linie der Zeit läuft als Schiene der Schlösserwand weiter |
+| 2.28 | 2.29 | die Wand fällt flach und wird Boden, aus jedem Schloss kommt ein Zettel |
+| 2.29 | 2.30 | am Netz der Fäden entlang zur hängenden Seite (eine Welt) |
+| 2.30 | 3.01 | Fahrt in das leere Papier, bis es das Bild füllt |
+| 3.01 | 3.02 | die Kamera weicht zurück: das Papier ist das Blatt an deiner Wand |
+| 3.02 | 3.03 | das Blatt reißt in fünf Streifen, die Maschinen ziehen sie auf der Schiene mit |
+| 3.03 | 3.04 | die kürzer werdenden Enden der Streifen → Treppe |
+| 3.04 | 3.05 | das Fragezeichen des Sprungs → Hals der Leselampe, die Maschine schlüpft in den Schirm, Regale rollen zu |
+| 3.05 | 3.06 | die Kamera steigt über ihn, die laufende Bahn biegt sich zum ersten Jahresring |
+| 3.06 | 3.07 | innerster Ring → Fassung der Lupe, der Streifen schießt hinein |
+| 3.07 | 3.08 | durch das Glas hindurch, die Kammern bleiben |
+| 3.08 | 3.09 | die zwei Ringe landen als erste und dritte Anzeige, das helle Labor geht auf |
+| 3.09 | 3.10 | derselbe Raum, die Sonne geht, die Kamera weicht zurück, er tritt ein |
+| 3.10 | 3.11 | die Kamera geht um ihn herum, zwei Anzeigen → seine Brillengläser |
+| 3.11 | 3.12 | ins Glas: die vergrößerte 7 bleibt stehen, um sie klappen die Kammern auf |
+| 3.12 | 3.13 | die Kamera fährt in die Nabe des Rades |
+| 3.13 | 3.14 | sie rückt an den Rand der leeren Seite, die Schrift läuft ein |
+| 3.14 | 3.15 | dieselbe Seite, die Gondel fährt unter die 12. Kerbe, Laterne statt Schere |
+| 3.15 | 3.16 | letzte Punktreihe → Leine, das Papier wird Dunst |
+| 3.16 | 3.17 | die Beine des Riesen bleiben stehen → zwei Türme, der Dunst wird Nacht |
+| 3.17 | 3.18 | Fahrt in sein Fenster → Rahmen des Interviews (`openInto`) |
+| 3.18 | 3.19 | das Interview schrumpft zum kleinen Bild auf der Papierbahn (`setClipOut`) |
+| 3.19 | 3.20 | der ganze Platz war der Blick in ein Fenster: der Rahmen schrumpft auf die Fassade |
+| 3.20 | 3.21 | das Licht der offenen Tür an der Wand → Licht auf dem Schreibtisch, durch das Fenster hinein |
+| 3.21 | 3.22 | Bleistift stellt sich auf → Säule aus Münzen |
+| 3.22 | 3.23 | die im Turm gefundene Scheibe rollt heraus auf die Schiene; ein Mast fährt durchs Bild und trennt Nacht und Abend |
+| 3.23 | 3.24 | auf den zwei Schienen fahren die Hallentore zu, die Schrift bleibt draußen, das Flugzeug rollt herein, er geht weiter |
+| 3.24 | 3.25 | das Tor geht auf, das Flugzeug rollt hinaus, die Kamera geht mit und um sein Heck herum: Seitenansicht → Rückenansicht |
+| 3.25 | 3.26 | Schritt zurück durch das Fenster des Flugsteigs, der Tresen mit dem Drucker kommt hoch |
+| 3.26 | 3.27 | die Bordkarte kommt auf uns zu, füllt das Bild und sinkt in der Hand des Piloten wieder |
+| 3.27 | 3.28 | eine Welt: die Kamera rückt durch den Gang vor |
+| 3.28 | 3.29 | beide schauen zum Fenster, wir fliegen hindurch: das goldene Oval darin → die Münze |
+| 3.29 | 3.30 | die Dächer schließen sich über uns, die Münze kippt flach und hängt als Lampe über einem Schreibtisch; harter Schnitt in die Werbepause bei 402,41 s |
 | 4.09 | 4.10 | langer Hebel wippt |
 | 4.11 | 4.12 | Tür → Seite des Grundrisses |
 | 4.16 | 4.17 | Schubladen → endende Gleise |
