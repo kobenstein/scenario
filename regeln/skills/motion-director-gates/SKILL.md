@@ -8,6 +8,7 @@ description: "Use with any motion design / explainer video build (code or AI vid
 Use together with the world-class-motion-design principles. Those say WHAT good motion is. These gates make sure it actually happens. Do not skip a gate.
 
 ## Gate 1: Read the reference for space, not for objects
+- **The Good Takeoff:** the reference is film #123, as pictures in `bausatz/referenz/`. Take over how it is made (light, grain for shadow, shapes, scale, depth, motion), never what is on it. The rest of this gate is for other projects.
 - Make contact sheets at 6 fps of the reference (first 20 s is enough).
 - Write down for every ~2 s: camera move (push, truck, orbit, fly-through, pull-back), depth layers (blurred foreground, sharp mid-ground, slow background), and how the shot hands over to the next one.
 - Count the scene changes. If your plan has fewer than about one per 2 s, it will feel like slides.
@@ -17,6 +18,7 @@ Use together with the world-class-motion-design principles. Those say WHAT good 
 Write into PLAN.md: Motion DNA, a through-line (one object or idea that opens AND closes the piece), the beat sheet, a transition map (the carrier for every boundary) and the onset order. Exactly ONE wow moment. No code before this file exists.
 
 ## Gate 3: Choose a tool that can do the camera
+- **The Good Takeoff:** this choice is made. Every film is drawn with the shared kit `bausatz/` on a 2D canvas: flat shapes, depth layers, and a camera that knows the floor in metres. No Three.js, no Blender, no engine per film. The rest of this gate is for other projects.
 - If the reference moves through space, a flat 2D stage (SVG, plain canvas) is the wrong tool. Use a real perspective camera: Three.js (rendered frame by frame in headless Chromium), Blender, or After Effects 3D.
 - Put flat art on planes at different depths. Give each object its own depth-of-field blur, add parallax and glow.
 - Say it openly if the tool cannot reach the reference look. Do not build anyway.
@@ -35,6 +37,7 @@ Write into PLAN.md: Motion DNA, a through-line (one object or idea that opens AN
 Render only the first 5 s at final quality and get approval on the look and the camera (for The Good Takeoff: approval by the motion critic agent, see `scenario-motion` §9). Only then build the rest in the same system.
 
 ## Gate 7: Review frames before every render
+- **The Good Takeoff:** run `bausatz/pruefen.mjs` and `bausatz/pruefen.py` first and fix every finding. They catch what stills hide: transitions that jump, single-frame pops, flashes, hidden type.
 - Keyframes every 0.33 s plus every transition.
 - Fix before rendering: empty frames, the carrier leaving frame, clumping, the camera flying through objects, text readable for < 1 s, any frame that could be a slide.
 - After the render: a contact sheet of the whole film, plus 2–3 full-resolution frames of the hero moments.
@@ -48,4 +51,6 @@ Render only the first 5 s at final quality and get approval on the look and the 
 If time or budget does not allow a gate, ask the owner BEFORE skipping it, naming what is dropped and what it saves. Never skip the critique round before the render without that answer.
 
 ## Gate 9: Honest self-check
+- **The Good Takeoff:** no similarity score. The motion critic gives two separate marks instead: own motifs (against `films/MOTIVE.md`, before opening the reference pictures) and style (next to them). A motif taken from the reference or from another film is a fault, see `bausatz/PRUEFPUNKTE.md`. For other projects:
+
 Before delivering, estimate the similarity to the reference in % and name the biggest gap. Under ~70 %: fix it or say so plainly.

@@ -1,0 +1,213 @@
+{
+ "C1": {
+  "ampel": "gruen",
+  "file": "C1.mp4",
+  "in": 1.014,
+  "out": 7.414,
+  "len": null,
+  "speaker": "Physical Intelligence",
+  "role": "π1 film (narrator not named)",
+  "year": "2026",
+  "src": "17 Dec 2026",
+  "transcript": "The robot wasn't explicitly trained for this prompt, and it has never seen this kitchen or these specific items before.",
+  "cues": [
+   "The robot wasn't explicitly",
+   "trained for this prompt,",
+   "and it has never seen this kitchen",
+   "or these specific items before."
+  ],
+  "align": [
+   "the robot wasn't explicitly",
+   "trained for this prompt",
+   "and it has never seen this kitchen",
+   "or these specific items before"
+  ],
+  "source": "Physical Intelligence · π1 film · 17 Dec 2026",
+  "url": "https://youtu.be/4-RioE5w_tM",
+  "lower_third": "PHYSICAL INTELLIGENCE · Π1 FILM · ORIGINAL FOOTAGE",
+  "src_start": "00:00:32",
+  "src_end": "00:00:38",
+  "einordnung": "lead sentence in the VO before the clip names the speaker (segments.json 'lead')",
+  "status": "OK 24.12.2026: cut from src-C1.mp4 (PI pi1 film, original) 20.686-29.100 s (frame-exact), clip = src 21.700-28.100 s (6.40 s): first word \"The\" at 21.80, \"before.\" ends 27.95, next word \"Now\" 28.68. Wording checked with ElevenLabs Scribe v2 + faster-whisper medium/large on the cut: exact ('these' confirmed by formants). No speaker on screen (narrator, company named); the film's own PROMPT / autonomous-timer overlays bottom left (no subtitles) -> lower third top left. Music bed removed (see audio_note)",
+  "starts": [
+   0.15,
+   1.39,
+   2.91,
+   4.32
+  ],
+  "starts_note": "measured line starts (energy onsets of the isolated voice in the cut, +0.05) – used when pocketsphinx alignment fails",
+  "lt_pos": "top",
+  "lt_box": true,
+  "audio_note": "the original has a music bed under the narration (tuned pad, Db/Bb minor; REGELN clip rule: music -> quote card). C1.mp4 carries the ElevenLabs voice isolation of the original sound (fal-ai/elevenlabs/audio-isolation): voice only, music removed; picture untouched"
+ },
+ "C3": {
+  "ampel": "gruen",
+  "file": "C3.mp4",
+  "in": 1.017,
+  "out": 4.137,
+  "len": null,
+  "speaker": "Deepak Pathak",
+  "role": "Co-founder & CEO, Skild AI",
+  "year": "2026",
+  "src": "AI Engineer World's Fair 2026",
+  "transcript": "We have no data. There is no internet of robotics data.",
+  "cues": [
+   "We have no data.",
+   "There is no internet",
+   "of robotics data."
+  ],
+  "align": [
+   "we have no data",
+   "there is no internet",
+   "of robotics data"
+  ],
+  "source": "AI Engineer World's Fair 2026",
+  "url": "https://youtu.be/jFHteJjRl8A",
+  "lower_third": "DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · ORIGINAL FOOTAGE",
+  "src_start": "00:06:03",
+  "src_end": "00:06:08",
+  "einordnung": "lead sentence in the VO before the clip names the speaker (segments.json 'lead')",
+  "status": "OK 24.12.2026: cut from src-C3.mp4 (talk recorded 1 Jul 2026, uploaded 24 Sep 2026) 14.963-20.100 s, clip = src 15.980-19.100 s (3.12 s, under the 4 s guideline: the quote itself is 2.7 s of speech): \"we\" at 16.13, \"data.\" ends 18.85, next \"And\" 19.31. Wording exact (Scribe v2 + whisper). Conference layout (speaker tile small bottom left, slide, TRACK 2 title band bottom centre) -> K1 crop [0,0,1515,852] baked into C3.mp4: speaker tile + slide (slide builds \"scarcer training data\"), title band and Gemini logo out. No music, no burned subtitles",
+  "starts": [
+   0.2,
+   1.01,
+   2.05
+  ],
+  "starts_note": "measured line starts (energy onsets in the cut, +0.05) – used when pocketsphinx alignment fails",
+  "lt_box": true,
+  "crop_baked": [
+   0,
+   0,
+   1515,
+   852
+  ],
+  "crop_note": "crop already applied when C3.mp4 was written (do not crop again)"
+ },
+ "C13": {
+  "ampel": "gruen",
+  "file": "C13.mp4",
+  "in": 1.017,
+  "out": 7.317,
+  "len": null,
+  "speaker": "Rodney Brooks",
+  "role": "Co-founder, iRobot and Robust.AI",
+  "year": "2026",
+  "src": "Automated Podcast (A3) · 28 Oct 2026",
+  "transcript": "some of the companies are saying we're doing deployments in the home. Oh, and by the way, they're being teleoped remotely.",
+  "cues": [
+   "Some of the companies are saying",
+   "we're doing deployments",
+   "in the home.",
+   "Oh, and by the way,",
+   "they're being teleoped remotely."
+  ],
+  "align": [
+   "some of the companies are saying",
+   "we're doing deployments",
+   "in the home",
+   "oh and by the way",
+   "they're being tele opt remotely"
+  ],
+  "source": "Automated Podcast · 28 Oct 2026",
+  "url": "https://youtu.be/moSlD1rUJzI",
+  "lower_third": "RODNEY BROOKS · CO-FOUNDER, IROBOT AND ROBUST.AI · ORIGINAL FOOTAGE",
+  "src_start": "00:41:01",
+  "src_end": "00:41:07",
+  "einordnung": "lead sentence in the VO before the clip names the speaker (segments.json 'lead')",
+  "status": "OK 24.12.2026: cut from src-C13.mp4 25.983-34.240 s (ends before the cut to the wide shot at 34.28), clip = src 27.000-33.300 s (6.30 s): starts inside the merged \"is some\" sibilant (vowel of \"is\" ends 26.97), \"remotely.\" ends 33.30, \"So\" follows at 33.31 without a pause. Real word: \"teleoped\" (script/fact check had \"tele-opted\"); \"in the home\" and \"they're being\" per ElevenLabs Scribe v2 + acoustics (Whisper hears \"into home\" / \"they've been\"). Brooks alone in frame (single shot from 21.48), no music, no burned subtitles",
+  "starts": [
+   0.05,
+   1.27,
+   2.25,
+   3.53,
+   4.85
+  ],
+  "starts_note": "measured line starts (Scribe/whisper word times + energy onsets in the cut, +0.05) – used when pocketsphinx alignment fails"
+ },
+ "C5": {
+  "ampel": "gruen",
+  "file": "C5.mp4",
+  "in": 1.018,
+  "out": 4.478,
+  "len": null,
+  "speaker": "Carolina Parada",
+  "role": "VP & head of robotics, Google DeepMind",
+  "year": "2026",
+  "src": "Automated Podcast (A3) · 17 Sep 2026",
+  "transcript": "and that's not the case today. Today we're very much in research land.",
+  "cues": [
+   "And that's not the case today.",
+   "Today we're very much",
+   "in research land."
+  ],
+  "align": [
+   "and that's not the case today",
+   "today we're very much",
+   "in research land"
+  ],
+  "source": "Automated Podcast · 17 Sep 2026",
+  "url": "https://youtu.be/YQmVLjt2PCA",
+  "lower_third": "CAROLINA PARADA · VP & HEAD OF ROBOTICS, GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+  "src_start": "00:30:32",
+  "src_end": "00:30:37",
+  "einordnung": "lead sentence in the VO before the clip names the speaker (segments.json 'lead')",
+  "status": "OK 24.12.2026: cut from src-C5.mp4 16.082-21.560 s (split screen until 21.625), clip = src 17.100-20.560 s (3.46 s, under the 4 s guideline): starts on \"and\" (17.18; \"and that's\" is connected speech, no clean cut before \"that's\"), \"land,\" ends 20.46, breath, next \"but\" 21.04. Wording per Scribe v2 + whisper. Host tile left in the source -> C5.mp4 shows only Parada's own video tile (crop [978,92,894,894] -> 960x960 at x 920, y 60 on the film's dark ground #05070f), host never in frame; name block on the dark ground left. No music, no burned subtitles",
+  "starts": [
+   0.13,
+   1.59,
+   2.51
+  ],
+  "starts_note": "measured line starts (Scribe/whisper word times + energy onsets in the cut, +0.05) – used when pocketsphinx alignment fails",
+  "lt_bg": "none",
+  "lt_wrap": true,
+  "crop_baked": [
+   978,
+   92,
+   894,
+   894
+  ],
+  "crop_note": "crop + layout already applied when C5.mp4 was written: tile [978,92,894,894] -> 960x960 at x 920, y 60 on the film's dark ground #05070f (do not crop again)"
+ },
+ "C8": {
+  "ampel": "gruen",
+  "file": "C8.mp4",
+  "in": 1.0,
+  "out": 8.97,
+  "len": null,
+  "speaker": "Sergey Levine",
+  "role": "Co-founder, Physical Intelligence",
+  "year": "2026",
+  "src": "Dwarkesh Podcast · 22 Dec 2026",
+  "transcript": "right now we're going to see seemingly slower progress in terms of robots being around us until there's enough of them, and then it takes off.",
+  "cues": [
+   "Right now we're going to see",
+   "seemingly slower progress",
+   "in terms of robots being around us",
+   "until there's enough of them,",
+   "and then it takes off."
+  ],
+  "align": [
+   "right now we're going to see",
+   "seemingly slower progress",
+   "in terms of robots being around us",
+   "until there's enough of them",
+   "and then it takes off"
+  ],
+  "source": "Dwarkesh Podcast · 22 Dec 2026",
+  "url": "https://www.dwarkesh.com/p/sergey-levine-2",
+  "url_youtube": "https://youtu.be/ZEheHVY89Iw",
+  "lower_third": "SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · ORIGINAL FOOTAGE",
+  "src_start": "00:22:34.650",
+  "src_end": "00:22:42.620",
+  "einordnung": "lead sentence in the VO before the clip names the speaker (segments.json 'lead')",
+  "status": "OK: cut from the official Dwarkesh/Mux video (same timeline as YouTube), C8.mp4 = src 22:33.650-22:43.620 (1 s margin), 1080p30; Levine alone in frame, no burned subs; Whisper: wording exact",
+  "starts": [
+   0.05,
+   1.55,
+   4.25,
+   5.79,
+   7.19
+  ],
+  "starts_note": "measured line starts (faster-whisper word times in the cut, +0.05) – used when pocketsphinx alignment fails"
+ }
+}
