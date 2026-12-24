@@ -1,264 +1,237 @@
 {
- "_comment": "Film 111 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
  "clips": [
   {
-   "id": "C4",
-   "kind": "clip",
+   "id": "C1",
    "speaker": "Jack Clark",
    "role": "co-founder, Anthropic",
-   "source": "8zIcP5WlShw 34:49.85-34:58.08",
    "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2088s",
-   "src_start": 2089.85,
-   "src_end": 2098.08,
-   "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
-   "file": "C4.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 8.23,
-   "slot_start": 70.01,
-   "slot_end": 78.24,
-   "sec": "H",
-   "transcript": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
-   "in": 70.01,
-   "out": 78.24,
+   "in": 2089.85,
+   "out": 2098.08,
+   "slot_start": 191.41,
+   "slot_end": 199.64,
    "ampel": "gruen",
-   "einordnung": "Clark doesn't stop at a feeling, either. He even names the months. Not someday. April. That's when he expects a team of people and a machine to make a discovery.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
+   "einordnung": "Everywhere else, he expects them to fly. He even has a hunch about April.",
+   "transcript": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
    "cues": [
     [
-     0.34,
+     191.87,
      "I think in April 2027,"
     ],
     [
-     2.25,
+     193.75,
      "it's plausible that a team"
     ],
     [
-     3.48,
+     194.99,
      "of humans and an AI system"
     ],
     [
-     4.96,
+     196.45,
      "will make a discovery"
     ],
     [
-     6.0,
+     197.77,
      "that will subsequently"
     ],
     [
-     7.09,
+     198.61,
      "get a Nobel Prize."
     ]
-   ],
-   "cue_end": 8.39
-  },
-  {
-   "id": "C5",
-   "kind": "clip",
-   "speaker": "Jack Clark",
-   "role": "co-founder, Anthropic",
-   "source": "8zIcP5WlShw 35:15.75-35:22.62",
-   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2115s",
-   "src_start": 2115.75,
-   "src_end": 2122.62,
-   "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
-   "file": "C5.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 6.87,
-   "slot_start": 286.58,
-   "slot_end": 293.45,
-   "sec": "2",
-   "transcript": "Later next year, I think we'll see autonomous companies come into existence, which generate tens of millions of dollars in revenue.",
-   "in": 286.58,
-   "out": 293.45,
-   "ampel": "gruen",
-   "einordnung": "Clark's list runs on to November. By then, he expects a new kind of company.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.29,
-     "Later next year, I think"
-    ],
-    [
-     1.6,
-     "we'll see autonomous companies"
-    ],
-    [
-     3.21,
-     "come into existence,"
-    ],
-    [
-     4.14,
-     "which generate tens of millions"
-    ],
-    [
-     5.54,
-     "of dollars in revenue."
-    ]
-   ],
-   "cue_end": 6.77
+   ]
   },
   {
    "id": "C2",
-   "kind": "clip",
-   "speaker": "Daniel Kokotajlo",
-   "role": "AI Futures Project",
-   "source": "69lmLakvDdE 1:44:25.41-1:44:29.70",
-   "url": "https://www.youtube.com/watch?v=69lmLakvDdE&t=6265s",
-   "src_start": 6265.41,
-   "src_end": 6269.7,
-   "lower_third": "ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026",
-   "file": "C2.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 4.29,
-   "slot_start": 394.45,
-   "slot_end": 398.74,
-   "sec": "3",
-   "transcript": "The thing is that the people will lose their jobs after the superintelligence, not before.",
-   "in": 394.45,
-   "out": 398.74,
-   "ampel": "gelb",
-   "einordnung": "So ask him what kept you up. Which comes first? Machines that outthink us, or people losing their jobs?",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
+   "speaker": "Dr. Jeffrey Weber",
+   "role": "cancer researcher, NYU Langone Health",
+   "url": "https://www.youtube.com/watch?v=3xfZDKrZxPo&t=146s",
+   "in": 146.76,
+   "out": 153.95,
+   "slot_start": 266.2,
+   "slot_end": 273.39,
+   "ampel": "gruen",
+   "einordnung": "Dr. Jeffrey Weber led one of the studies, and he told a camera at his hospital what he was waiting for.",
+   "transcript": "So that means maybe two and a half years from starting, the answer will be in. My hope is the answer is yes.",
    "cues": [
     [
-     0.0,
-     "The thing is that the people"
+     266.22,
+     "So that means maybe two and a half"
     ],
     [
-     0.78,
-     "will lose their jobs"
+     267.69,
+     "years from starting,"
     ],
     [
-     1.6,
-     "after the superintelligence,"
+     269.39,
+     "the answer will be in."
     ],
     [
-     2.77,
-     "not before."
+     271.17,
+     "My hope is the answer is yes."
     ]
-   ],
-   "cue_end": 3.59
-  },
-  {
-   "id": "C1",
-   "kind": "clip",
-   "speaker": "Ege Erdil",
-   "role": "researcher, Google DeepMind",
-   "source": "TbKkN1cesTo 1:13:05.55-1:13:13.30",
-   "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=4386s",
-   "src_start": 4385.55,
-   "src_end": 4393.3,
-   "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)",
-   "file": "C1.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 7.75,
-   "slot_start": 693.58,
-   "slot_end": 701.33,
-   "sec": "5",
-   "transcript": "Not a game they were trained to play, but an arbitrary game. – Even GTA VI or something? – End of 2027, probably yes.",
-   "in": 693.58,
-   "out": 701.33,
-   "ampel": "gelb",
-   "einordnung": "Ask him about the end of next year, though. He expects a machine that can pick up any new video game and play it all the way through. Even Grand Theft Auto Six.",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
-   "cues": [
-    [
-     0.2,
-     "Not a game they were trained"
-    ],
-    [
-     1.37,
-     "to play, but an arbitrary game."
-    ],
-    [
-     3.23,
-     "Even GTA VI or something?"
-    ],
-    [
-     5.2,
-     "End of 2027, probably yes."
-    ]
-   ],
-   "cue_end": 7.58
+   ]
   },
   {
    "id": "C3",
-   "kind": "clip",
-   "speaker": "Ege Erdil",
-   "role": "researcher, Google DeepMind",
-   "source": "TbKkN1cesTo 1:20.55-1:32.15",
-   "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=83s",
-   "src_start": 80.55,
-   "src_end": 92.15,
-   "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026",
-   "file": "C3.mp4",
-   "placeholder": false,
-   "fallback": false,
-   "dur": 11.6,
-   "slot_start": 748.94,
-   "slot_end": 760.54,
-   "sec": "5",
-   "transcript": "And I think the evidence we have is not sufficient to give, like, high credence on that. I think maybe that's like, I don't know, 10 to 20% likely of happening over the next three years.",
-   "in": 748.94,
-   "out": 760.54,
-   "ampel": "gelb",
-   "einordnung": "So press him on something wilder than Clark's ten years in one. What about ten years of progress in six months?",
-   "burned": false,
-   "offset": 0,
-   "fade_in": 0.01,
-   "fade_out": 0.06,
-   "gain_db": 0,
+   "speaker": "Marty Makary",
+   "role": "FDA commissioner at the time",
+   "url": "https://www.youtube.com/watch?v=hPT6X4SKOjw&t=355s",
+   "in": 355.8,
+   "out": 363.15,
+   "slot_start": 348.59,
+   "slot_end": 355.94,
+   "ampel": "gruen",
+   "einordnung": "So that wait protects people. Not every wait does. When Marty Makary said this, he was running the FDA himself.",
+   "transcript": "Very few people know that 45% of the drug development time is dead time.",
    "cues": [
     [
-     0.09,
-     "And I think the evidence we have"
+     348.71,
+     "Very few people know"
     ],
     [
-     3.21,
-     "is not sufficient to give,"
+     350.79,
+     "that 45% of the drug development"
     ],
     [
-     4.66,
-     "like, high credence on that."
-    ],
-    [
-     6.66,
-     "I think maybe that's like,"
-    ],
-    [
-     7.49,
-     "I don't know, 10 to 20%"
-    ],
-    [
-     9.24,
-     "likely of happening"
-    ],
-    [
-     10.39,
-     "over the next three years."
+     353.95,
+     "time is dead time."
     ]
-   ],
-   "cue_end": 11.53
+   ]
+  },
+  {
+   "id": "C4",
+   "speaker": "Commonwealth Fusion Systems team",
+   "role": "building the SPARC fusion machine",
+   "url": "https://www.youtube.com/watch?v=ksSr4mREK6I&t=119s",
+   "in": 119.8,
+   "out": 124.1,
+   "slot_start": 428.74,
+   "slot_end": 433.04,
+   "ampel": "gruen",
+   "einordnung": "One of the crew tried to explain what it's all for.",
+   "transcript": "And then eventually there's going to be a star in this space, which is the craziest thing.",
+   "cues": [
+    [
+     428.94,
+     "And then eventually there's"
+    ],
+    [
+     429.88,
+     "going to be a star in this space,"
+    ],
+    [
+     431.74,
+     "which is the craziest thing."
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "speaker": "Jack Clark",
+   "role": "co-founder, Anthropic",
+   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=1968s",
+   "in": 1968.36,
+   "out": 1972.98,
+   "slot_start": 589.01,
+   "slot_end": 593.63,
+   "ampel": "gruen",
+   "einordnung": "There is an answer, and at first it sounds like an insult. Jack Clark puts it politely.",
+   "transcript": "And let them do more work, because often humans are becoming the slow links in the chain.",
+   "cues": [
+    [
+     589.05,
+     "And let them do more work,"
+    ],
+    [
+     590.27,
+     "because often humans are becoming"
+    ],
+    [
+     591.71,
+     "the slow links in the chain."
+    ]
+   ]
+  },
+  {
+   "id": "C7",
+   "speaker": "Kyle Muldoon",
+   "role": "KJ's father",
+   "url": "https://www.youtube.com/watch?v=mUQWWLErLaY&t=122s",
+   "in": 122.28,
+   "out": 131.78,
+   "slot_start": 791.82,
+   "slot_end": 801.32,
+   "ampel": "gruen",
+   "einordnung": "Half the babies with this illness die in their first week. His dad, Kyle, had already bought him something to wear.",
+   "transcript": "I bought a Jalen Hurts jersey, like, when he was first born. It… it hit me, like, he's probably never, might not wear that jersey. You know what I mean?",
+   "cues": [
+    [
+     791.91,
+     "I bought a Jalen Hurts jersey,"
+    ],
+    [
+     794.03,
+     "like, when he was first born."
+    ],
+    [
+     795.66,
+     "It… it hit me, like,"
+    ],
+    [
+     797.93,
+     "he's probably never,"
+    ],
+    [
+     799.79,
+     "might not wear that jersey."
+    ],
+    [
+     800.75,
+     "You know what I mean?"
+    ]
+   ]
+  },
+  {
+   "id": "C8",
+   "speaker": "Kyle Muldoon",
+   "role": "KJ's father",
+   "url": "https://www.youtube.com/watch?v=mUQWWLErLaY&t=226s",
+   "in": 226.47,
+   "out": 234.89,
+   "slot_start": 865.55,
+   "slot_end": 873.97,
+   "ampel": "gruen",
+   "einordnung": "The rest was on them. This is how Kyle puts it.",
+   "transcript": "We either have to get a liver transplant or give him this medicine that's never been given to anybody before, right? I mean, what an impossible decision to make.",
+   "cues": [
+    [
+     865.94,
+     "We either have to get"
+    ],
+    [
+     867.46,
+     "a liver transplant"
+    ],
+    [
+     868.54,
+     "or give him this medicine"
+    ],
+    [
+     869.86,
+     "that's never been given"
+    ],
+    [
+     870.6,
+     "to anybody before, right?"
+    ],
+    [
+     872.26,
+     "I mean, what an impossible"
+    ],
+    [
+     873.16,
+     "decision to make."
+    ]
+   ]
   }
  ]
 }

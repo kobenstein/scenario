@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Film 105 (from Film 102 / 103 / 95 / 81 / 90 / 79 / 63) · listen-check of the ElevenLabs takes without ears. Signals per take:
+"""Film 111 · listen-check of the ElevenLabs takes without ears. Signals per take:
  1) free recognition with the pocketsphinx en-us language model, aligned against the voiced words (difflib): runs of >= MISS words
     the recogniser did not hear are flagged (a dropped or garbled phrase leaves such a run; single misses are normal ASR noise);
  2) the forced alignment of align_ps.py (<dl>/vo-<id>.json): speaking rate (words/min) against the film median (a skipped line runs fast);
@@ -10,7 +10,7 @@
     and the noise share (energy 3-8 kHz / 100-1500 Hz). A breathy or whispered sentence is quieter, less periodic and noisier than the film's
     median sentence. Score = sum of the three z-scores against all sentences of the film; flagged at score >= 5 with the level >= 2.5 dB
     below the median (film 105 v1: "Superintelligence." +9.3 / -5.4 dB was the clear case; normal sentences stay below +4).
-The Whisper check (whisper_check.py) is separate: it compares fal-ai/wizper transcripts with the script and checks that "A.I." is heard.
+The wording is checked by hear_takes.py (faster-whisper against the script); NOASR=1 leaves out the weaker recognition here.
 usage: [NOASR=1] check_takes.py <audio_dir> <dl_dir> [take ids...]"""
 import difflib, json, os, re, statistics, subprocess, sys
 import numpy as np
@@ -22,7 +22,7 @@ MISS = 3
 norm = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('’', "'")).strip("'")
 cfg = Config(hmm=get_model_path('en-us/en-us'), lm=get_model_path('en-us/en-us.lm.bin'), dict=get_model_path('en-us/cmudict-en-us.dict'), loglevel='FATAL')
 dec = Decoder(cfg)
-segs = [s for s in json.load(open(f'{A}/segments.json')) if 'text' in s and os.path.exists(f"{DL}/vo-{s['id']}.mp3")]
+segs = [s for s in json.load(open(f'{A}/segments.json')) if not s.get('slot') and os.path.exists(f"{DL}/vo-{s['id']}.mp3")]
 SR = 16000
 
 
@@ -68,7 +68,7 @@ for s in segs:
     if only and s['id'] not in only:
         continue
     raw, x = pcm(f"{DL}/vo-{s['id']}.mp3")
-    voiced = [norm(p) for w in re.sub(r'\[[^\]]*\]', ' ', s.get('voice', s['text'])).split() for p in w.split('-') if norm(p)]
+    voiced = [norm(p) for w in s['script'].split() for p in w.split('-') if norm(p)]
     hyp = voiced
     if not os.environ.get('NOASR'):   # NOASR=1: skip the (slow, noisy) free recognition, e.g. when Whisper already checked the words
         dec.start_utt(); dec.process_raw(raw, full_utt=True); dec.end_utt()
@@ -92,7 +92,7 @@ for s in segs:
         q['take'] = s['id']
     allsent += st
     rows.append({'id': s['id'], 'recall': hit / max(1, len(voiced)), 'runs': runs, 'rate': rate, 'head': head, 'tail': tail, 'end20': end20,
-                 'dur': len(x) / SR, 'tag': (re.findall(r'^\[([^\]]*)\]', s.get('voice', s['text'])) or [None])[0]})   # the tag the voice got
+                 'dur': len(x) / SR, 'tag': (re.findall(r'^\[([^\]]*)\]', s['voice']) or [None])[0]})   # the tag the voice got
 
 med_rate = statistics.median(r['rate'] for r in rows)
 mL = statistics.median(q['level'] for q in allsent)
