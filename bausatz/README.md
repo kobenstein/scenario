@@ -1,0 +1,119 @@
+# Der Zeichen-Bausatz
+
+Der Stil von Film #123 („AI Insiders Are Quitting to Warn You“), für jeden Film. Jakob am 24.12.2026: „f123 is der beste stil, wie können wir den replizieren?“
+
+Große flache Formen ohne Umrisslinie, jeder Körper von **einem** Licht geformt, der Schatten als gestempeltes Korn. Alles ist in Canvas 2D gezeichnet.
+Kein Film baut eine eigene Engine, und keiner nimmt 3D.
+
+**Gemeinsam ist das Handwerk, nie das Motiv.** Hier liegen Licht, Formen, Kamera, Schrift, Figuren, Zeitleiste und Prüfung. Dinge, Räume, Tiere und Maschinen
+zeichnet jeder Film neu, passend zu seinem Satz.
+
+## Ein Film in fünf Schritten
+
+```bash
+npm ci --prefix bausatz                                    # einmal je Rechner. Filme installieren @napi-rs/canvas nicht selbst
+cd films/NN-titel/code
+python3 ../../../bausatz/shotliste.py --neu                # aus audio/timing.json: docs/pictures.tsv mit jedem Satz, dort Typ und Bild eintragen
+python3 ../../../bausatz/shotliste.py                      # daraus docs/shots.md und data/rows.json
+node ../../../bausatz/render.mjs --snap all --sheet bogen.jpg      # jedes Bild auf einem Bogen
+node --expose-gc ../../../bausatz/render.mjs --out film.mp4 --jobs 4   # ganzer Film, nur mit Modell-Nachweis
+```
+
+```js
+// films/NN-titel/code/film.mjs
+import { createFilm } from '../../../bausatz/index.mjs';
+export const build = () => createFilm({ dir: import.meta.url, chunks: ['hook', 's1', 's2'] });
+
+// films/NN-titel/code/scenes/hook.mjs
+import { form, personF, plate, sh, stage /* … */ } from '../../../../bausatz/index.mjs';
+export default (T) => [
+  { id: 'H.01', draw(ctx, t, s) { /* ganzes Bild, 1920 × 1080 */ }, out: { k: 'fn', lead: .4, dur: 1.3, fn(ctx, u, before, after, t, s) { /* Verwandlung */ } } },
+  { id: 'H.02', draw(ctx, t, s) { /* … */ } },
+];
+```
+
+Ein vollständiger kleiner Film liegt in [`beispiel/`](beispiel/scenes/licht.mjs): drei Bilder, zwei Verwandlungen. Er zeigt die Bauweise. Seine Bilder gehören ihm.
+
+## So entsteht ein Bild
+
+```js
+const S = stage({ x: .6, h: 1.25, d: 8.6, yh: 610 });               // 1 · Kamera in Metern: wo stehen wir, wie hoch
+const wall = () => memo('hall wall', () => plate(2120, 700, (x, y) => /* 0..1, hell beim Licht */, [[0, P.ink], [.5, '#2b2560'], [1, '#e79a4c']]));   // 2 · Fläche, vom Licht aus gerechnet
+
+ctx.drawImage(wall(), -100, -100);
+castShadow(ctx, S, 0, 0, { light: [.4, 1.5, 1], tip: [500, 1030], fig: (q) => personF(q, 0, 0, 1000, { t, look: flatLook('#120f33') }) });   // 3 · Schatten vor der Figur
+personF(ctx, ...S.pt(0, 0, 0), 1.75 * S.k(0), { t, look: LOOK.yellow, arms: 'hold', thing: laterne, l: .1, r: 1 });                         // 4 · Figur, Lichtkante zur Laterne hin
+form(ctx, [[0, 0], [330, 0], [330, 1300], [0, 1300]], '#05071a', sh(330, 0, 250, 0, '#8a5230', .9));                                        // 5 · Form + Licht als Korn
+words(ctx, t, spoken(s.T, 'one', 'light', s.a), 850, 262, { size: 200 });                                                                    // 6 · Schrift im Takt der Stimme
+```
+
+1. **Zuerst das Licht.** Eine Quelle pro Bild, am besten ein Ding aus der Geschichte: Laterne, Türspalt, Fenster, Bildschirm. Wand, Boden, Lichtkanten und Schatten richten sich nach ihr.
+2. **Dann der Maßstab.** Etwas ist riesig, etwas winzig. Mindestens drei Ebenen, vorn gern etwas Dunkles direkt vor der Linse (`soft()`).
+3. **Dann die Form.** `form(ctx, umriss, grundton, …schritte)`: Grundton, helle Seite mit `sh()`, dunkle Seite mit `sh()`, Rundung mit `orb()`. Zwei bis vier Schritte reichen.
+4. **Zuletzt die Schrift**, und zwar auf etwas: Wand, Schild, Tafel, Papier, Bildschirm. Nicht auf leerem Grund.
+
+Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
+
+## Was es gibt
+
+| Datei | Inhalt |
+|---|---|
+| `base` | `W H canvas loadImage` · `clamp lin mix prng` · `rgba mixHex` · **`P`** die Palette: Nachtblau/Indigo = Welt, Gold/Amber = Licht, Mensch, Geld, Cyan = Maschine, Creme = Papier und Schrift |
+| `time` | `q4` Kamera · `xo` Landung · `xi` Abgang · `s2` weich · `bk` rastet ein · `spring ring` Physik · `at(t, start, dauer)` · `kf glide` Fahrten · `osc` nie ganz still |
+| `light` | **`sh`** gerades Licht · **`orb orbIn`** rundes Licht · `halo` Lampe · `plate` große Fläche · `memo art soft freeze` einmal malen, oft benutzen · `scaled` |
+| `shapes` | **`form`** · `blob` Kurve · `limb` Arm, Bein, Schwanz · `spline trace` · `even morph resample circlePts rrPts` Umriss A wird zu Umriss B |
+| `camera` | `stage` Kamera mit Boden in Metern · `orbitStage` dieselbe, gesteuert über das, was man sehen will · `layer` Parallaxe · `zoomTo` ein sauberer Zoom |
+| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
+| `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
+| `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` Mäntel · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
+| `shadow` | `castShadow` langer Schatten auf dem Boden |
+| `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
+| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
+
+Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
+
+## Regeln
+
+**Zeit**
+- Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`, kein Zustand von einem Bild zum nächsten. Zufall kommt aus `prng(zahl)`.
+- Bilder hängen an Zeilen (`s.r('H.03')`) und gesprochenen Wörtern (`s.w('million')`), nie an Sekunden.
+- Nichts ist in einem einzelnen Bild plötzlich da oder weg, auch kein Licht und keine Ziffer: mindestens drei Bilder Übergang.
+
+**Übergänge**
+- Bei `u = 0` zeichnet `fn` genau das alte Bild, bei `u = 1` genau das neue. Sonst springt der Film.
+- Ein Ding aus Bild A **wird** ein Ding in Bild B, an derselben Stelle. Keine Blende, kein leeres Bild dazwischen. 1,2 bis 1,5 s, Landung auf dem Wort. Ohne `out` gibt es einen harten Schnitt: nur an Werbepausen.
+
+**Malen**
+- Teure Flächen einmal malen, mit `memo`, `art`, `plate` oder `soft`. Wer eine eigene Leinwand oft zeichnet, ruft danach einmal `freeze` und ändert sie nie wieder.
+- Größe ändern nur mit `scaled`, `layer` oder `stage().on`. Ein nacktes `ctx.scale` macht das Korn grob oder zu fein.
+- `ctx.globalAlpha` nur multiplizieren (`*=`). Figuren und zusammengesetzte Dinge nicht durchsichtig machen, sonst scheinen ihre Teile durch: `flatLook` nehmen oder sie hinter etwas verschwinden lassen.
+- Farben in `sh`, `orb` und `halo`, die sich mit der Zeit ändern, in Stufen führen: `mixHex(a, b, Math.round(u * 16) / 16)`. Jede Farbe wird einmal gerechnet und behalten.
+- `sh` reicht 2048 px zu beiden Seiten seines Startpunkts. Bei sehr langen Formen nahe der Bildmitte ansetzen.
+
+**Figuren**
+- Eine Mantelfarbe je Person, den ganzen Film. Gelb ist die Regenjacke des Kanals und heißt „du“. Hat der Film eine echte Hauptperson, legt der Bewegungsplan fest, wer Gelb trägt, der andere trägt Orange. Alle übrigen tragen Indigo, Pflaume, Schiefer oder eigene dunkle Töne.
+- Gehen ohne Rutschen: `ph = strecke / (STRIDE * höhe)`. Sitzfläche bei `personS`: `.265 × höhe` über den Füßen.
+- Kein Gesicht. Haltung, Kopf und Hände erzählen. Füße stehen auf sichtbarem Boden, Hände halten wirklich, was sie halten.
+
+**Schrift**
+- Instrument Serif für Zahlen, Zitate, Titel, Inter gesperrt für Beschriftung. Zahlen und Zitate ab 64 px, Beschriftung ab 26 px, 54 px Abstand zum Rand.
+- Unter `y = 885` liegt die Untertitelzone: keine Schrift, nichts Wichtiges.
+
+## Prüfen
+
+| Werkzeug | findet |
+|---|---|
+| `render.mjs --snap all --sheet bogen.jpg` | nichts von selbst, aber alle Bilder nebeneinander: gleiche Aufteilung, leere Flächen, Unverständliches |
+| `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt |
+| `python3 …/pruefen.py vorschau.mp4` | `SPRUNG` in einem einzelnen Bild · `BLITZ` gefährliches Flackern · dazu Ruhe und Helligkeit neben den Werten von #123 |
+
+Vorschau rendern: `node --expose-gc ../../../bausatz/render.mjs --out vorschau.mp4 --scale .5 --jobs 4`, ein Stück mit `--from 60 --to 90`. Beide Prüfungen laufen nach jeder
+Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
+
+Tempo: Das Beispiel braucht 70 ms je Bild in 1080p. Über 250 ms fehlt meistens ein `memo`.
+
+## Den Bausatz ändern
+
+- Ergänzen ja, Vorhandenes umbauen nein: Andere Filme verlassen sich darauf. Was nur ein Film braucht, bleibt im Film (`code/lib/`).
+- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt.
+- Eigener Pull Request, nicht zusammen mit einem Film.
