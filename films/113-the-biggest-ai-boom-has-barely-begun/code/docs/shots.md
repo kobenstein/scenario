@@ -1,13 +1,13 @@
 # Film 113 · Shotliste (eine Zeile = ein Satz = ein Bild) · erzeugt von tools/shots.py aus docs/pictures.tsv
 
-**Erklärgrafik 68.3 %** (Ziel 60 bis 70 %, REGELN §13) · 352 Sätze · 260 eigene Bilder · Film 18:30.4 mit echter Stimme
+**Erklärgrafik 68.1 %** (Ziel 60 bis 70 %, REGELN §13) · 352 Sätze · 261 eigene Bilder · Film 18:30.4 mit echter Stimme
 
 Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Marke: N neues Bild · B Beat im laufenden Bild · * Akzent · MR letztes Bild vor der Werbepause.
 
 - H Hook: 35 Sätze, 26 Bilder, Erklärgrafik 69 %
-- 1 Der Ort: 46 Sätze, 33 Bilder, Erklärgrafik 65 %
+- 1 Der Ort: 46 Sätze, 34 Bilder, Erklärgrafik 65 %
 - 2 Das Tempo: 129 Sätze, 94 Bilder, Erklärgrafik 71 %
-- 3 Die langsamen Dinge: 92 Sätze, 73 Bilder, Erklärgrafik 70 %
+- 3 Die langsamen Dinge: 92 Sätze, 73 Bilder, Erklärgrafik 69 %
 - S Schluss: 50 Sätze, 34 Bilder, Erklärgrafik 59 %
 
 ## H · Hook
@@ -54,8 +54,8 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 
 | id | Start | s | Typ | Satz | Bild | Marke |
 |---|---|---|---|---|---|---|
-| 1.01 | 1:42.4 | 1.7 | E | Start with the place. | Dieselbe Märchenseite, Lampenlicht wandert auf die Worte „in San Francisco“, alles andere fällt ins Dunkel | B |
-| 1.02 | 1:44.1 | 1.4 | E | San Francisco. | Die Buchstaben SAN FRANCISCO stehen als Häuser auf einem steilen Hügel, Fenster in den Buchstaben, eine Kabelbahn fährt über die Schräge | N* |
+| 1.01 | 1:42.4 | 1.7 | E | Start with the place. | Dieselbe Märchenseite, die Lampe steht flach links, „San Francisco“ füllt mehr als das halbe Bild. Auf „place“ heben sich die Buchstaben wie im Pop-up-Buch aus dem Papier und werfen lange Schatten | B |
+| 1.02 | 1:44.1 | 1.4 | E | San Francisco. | Die Kamera kippt hinter die aufgestellten Buchstaben, das Papier wird zum steilen Hügel, SAN FRANCISCO steht als Häuser darauf, Fenster in den Buchstaben, eine Kabelbahn fährt über die Schräge | N* |
 | 1.03 | 1:45.6 | 2.8 | E | The story puts all of it in one city. | Schneekugel auf dunklem Tisch: innen die eine helle Stadt, draußen im Dunkel die Umrisse vieler anderer Städte. Hand schüttelt, Goldflitter bleibt innen | N |
 | 1.04 | 1:48.4 | 5.4 | M | But even in the wealthy countries, more than seven in ten people still don't use it. | Taghelles Sonnendeck genau von oben: die Kamera gleitet zuerst nah an den Liegen entlang (Bücher, Sonnenhüte, Zeitungen), steigt dann, bis alle zehn in einer Reihe stehen. Drei Schirme leuchten cyan, über die anderen sieben rollt sich ein goldenes Handtuch auf, das vorher zusammengerollt am Fußende lag. „7 IN 10“, Quelle „Global North · Microsoft · June 2026“ | N* |
 | 1.05 | 1:53.8 | 1.0 | E | Closer. | „Closer.“: drei ineinander liegende Papierausschnitte (Küste, Stadt, Straße), wir fallen durch die Löcher | N |
@@ -83,23 +83,23 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 1.27 | 2:59.7 | 4.9 | E | Artificial intelligence could draft every one of those replies from her own price list. | Die Kamera geht zu ihrer Preistafel an der Wand: sie läuft durch eine cyan Teigwalze, dahinter fächern sich fertige Antworten wie Klingen auf, zuletzt die große | N* |
 | 1.28 | 3:04.6 | 2.7 | M | She would only have to read and press send. | Ihr Handy liegt im Mehl, wir hängen dicht über dem Glas: ein bernsteinfarbener Marker liest „YES, WITHOUT NUTS. SATURDAY 10 AM.“ mit, SEND steht als echte Taste aus dem Glas, ein mehliger Finger drückt sie ein | N |
 | 1.29 | 3:07.3 | 1.4 | S | She doesn't know that. | Kamera zurück: die Karte leuchtet hinter ihrem Rücken, sie knetet weiter und sieht sie nicht | B |
-| 1.30 | 3:08.7 | 1.9 | S | Nobody has shown her. | Der leere Stuhl auf der anderen Seite der Theke, Licht fällt darauf, niemand sitzt da | B |
+| 1.30 | 3:08.7 | 1.9 | S | Nobody has shown her. | Von draußen durch ihr Fenster: Drinnen knetet sie klein im Lampenlicht, vorn auf der Theke leuchtet das Handy, davor der leere Stuhl mit cyan Licht auf dem Sitz. Zwei dunkle Leute gehen dicht an uns vorbei, die Gesichter von ihren eigenen Handys beleuchtet, keiner dreht den Kopf | N |
 | 1.31 | 3:10.6 | 2.5 | E | Then look at the few who have started. | Der Briefmarkenbogen liegt nachts in Perspektive da, ihre Marke ist dunkel, wenige leuchten. Kamera fliegt flach darüber und in das helle Fenster einer Nachbarin hinein | N |
-| 1.32 | 3:13.2 | 7.0 | E | A job that cost a dollar to hand to artificial intelligence in twenty twenty-three now costs less than a dime. | Eine Kerze brennt herunter wie ein Balken, zehn Dimes daneben sind die Skala: „$1 · 2023“ oben, „under 10¢ · 2026“ unten. Die Seite THE JOB bleibt dieselbe, Münze um Münze rollt weg, die Flamme bleibt gleich hell | N* |
-| 1.33 | 3:20.2 | 2.3 | E | You would expect them to spend less on it. | Morgenküche: am Teigglas sitzt ein Gummiband, daran ein Seil, das mit dem Schild „EXPECTED“ schlaff nach unten durchhängt, während der Teig daneben steigt | N |
-| 1.34 | 3:22.5 | 3.9 | E | Since late twenty twenty-five, their spending has doubled. | Der Teig im geraden Glas steigt und hebt das Tuch, zwei gleich hohe Klammern messen nach, genau das Doppelte. Klebeband „LATE 2025“ unten, „by June 2026“ oben, vor dem Fenster wechseln die Jahreszeiten. „SPENDING ×2“ | N* |
-| 1.35 | 3:26.3 | 3.3 | E | The cheaper it gets, the more jobs they find for it. | Auf demselben Tuch: ein Taschenmesser klappt Werkzeug um Werkzeug auf, jedes schiebt die anderen weiter, jedes für eine andere Arbeit, daran ein Preisschild, das kleiner wird. Es wird ein Fächer | N |
+| 1.32 | 3:13.2 | 7.0 | E | A job that cost a dollar to hand to artificial intelligence in twenty twenty-three now costs less than a dime. | Eine Kerze brennt herunter wie ein Balken, zehn Dimes daneben sind die Skala. „$1 · 2023“ bleibt klein oben stehen, Münze um Münze rollt weg, dann kommt „under 10¢ · 2026“ in einem Zug, keine Zwischenwerte. Die Seite THE JOB bleibt dieselbe, die Flamme bleibt gleich hell, klein „price per token“ | N* |
+| 1.33 | 3:20.2 | 2.3 | E | You would expect them to spend less on it. | Morgenküche: „SPENDING“ klebt auf dem Teigglas. Die gestrichelte Linie ist der Umriss des Teigs, sie löst sich, EXPECTED reitet darauf und sinkt auf ein Drittel; der echte Teig bleibt stehen und wirft eine Blase | N |
+| 1.34 | 3:22.5 | 3.9 | E | Since late twenty twenty-five, their spending has doubled. | Der Teig im geraden Glas steigt und hebt das Tuch, zwei gleich hohe Klammern messen nach, genau das Doppelte. Klebeband „LATE 2025“ unten, „by June 2026“ oben, klein „Silicon Data / Fortune · June 2026“, vor dem Fenster wechseln die Jahreszeiten. „SPENDING ×2“ | N* |
+| 1.35 | 3:26.3 | 3.3 | E | The cheaper it gets, the more jobs they find for it. | Auf demselben Tuch: ein Taschenmesser klappt Werkzeug um Werkzeug auf, jedes für eine andere Arbeit, es wird ein Fächer. Neben dem Griff liegt der letzte Dime aus 1.32 und wird mit jedem Werkzeug kleiner | N |
 | 1.36 | 3:29.6 | 2.2 | E | And that is only the one in five. | Fünf Brote im Regal, das Licht wandert und bleibt auf einem: „1 IN 5“ | B |
-| 1.37 | 3:31.8 | 3.0 | E | So the water is empty for one reason. | Seekarte wieder: alle möglichen Gründe stehen als Bojen darauf (NO NEED, TOO EXPENSIVE, TOO HARD) und gehen eine nach der anderen unter, eine bleibt leer; ihr Messingring dreht sich nach vorn und wird zum ersten Haken der nächsten Szene | N |
-| 1.38 | 3:34.8 | 2.6 | E | Almost nobody has arrived yet. | Theatergarderobe frontal: eine hohe Wand aus Messinghaken in langen Reihen, streifendes Licht von der Seite, jeder Haken wirft einen langen Schatten. Fast alle sind leer, nur drei Mäntel hängen weit auseinander; auf „arrived yet“ wandert das Licht über die leeren Reihen | N* |
+| 1.37 | 3:31.8 | 3.0 | E | So the water is empty for one reason. | Seekarte wieder: alle möglichen Gründe stehen als Bojen darauf (NO NEED, TOO EXPENSIVE, TOO HARD) und gehen eine nach der anderen unter, eine bleibt leer. Ihr Messingring ist von Anfang an zu sehen, dreht sich nach vorn und wird zum ersten Haken der nächsten Szene | N |
+| 1.38 | 3:34.8 | 2.6 | E | Almost nobody has arrived yet. | Theatergarderobe: nah am ersten Messinghaken, dann schräg an der hohen Wand entlang, die Reihen laufen in die Tiefe, streifendes Licht aus der offenen Tür, lange Hakenschatten, vorn ein angeschnittener Mantelärmel. Fast alle Haken sind leer, nur drei fremde Mäntel in Indigo, Schiefer und Pflaume; auf „arrived yet“ wandert das Licht über die leeren Reihen | N* |
 | 1.39 | 3:37.4 | 1.9 | M | You know the ones who haven't. | Näher: fünf leere Haken mit Messingschildern BAKER, PLUMBER, GRANDMA, ROOFER, STUDENT. In der offenen Tür daneben stehen die fünf selbst im Gegenlicht, ihre langen Schatten fallen bis unter ihre Haken | B |
-| 1.40 | 3:39.3 | 3.0 | E | Sooner or later, most of them will start. | Vier von fünf treten ein und hängen auf: Schürze und Kittel, Kappe mit Jacke, fliederfarbener Mantel, grüner Hoodie, jeder Haken federt nach, einer bleibt leer. Aus einer Manteltasche rollt die goldene Garderobenmarke | * |
-| 1.41 | 3:42.3 | 4.5 | M | Somebody will be paid to show them how, or simply to do it for them. | Zwei Schalterfenster nebeneinander, SHOW THEM und DO IT FOR THEM. Die goldene Marke ist jetzt eine Münze und rollt über die Theke, vor ihr geht Rollladen um Rollladen auf, der Installateur schaut ihr nach. Im zweiten Fenster steht nur ein ausgeschnittener Mensch aus Licht | N |
-| 1.42 | 3:46.8 | 5.1 | M | Whether you run a small business or work in one, that somebody could be you. | Eine Wand aus gefaltetem Papier mit drei Ausschnitten, dahinter Licht: Marktstand OPEN, jemand mit Kisten, eine stehende Person. Du trittst davor, dein Schatten passt genau hinein | N* |
+| 1.40 | 3:39.3 | 3.0 | E | Sooner or later, most of them will start. | Vier von fünf treten ein und hängen etwas Eigenes auf: Schal, Werkzeugtasche, fliederfarbener Hut, Rucksack, jeder Haken federt nach, ROOFER bleibt leer. Die Garderobenmarke hängt von Anfang an am Haken, fällt und rollt davon | * |
+| 1.41 | 3:42.3 | 4.5 | M | Somebody will be paid to show them how, or simply to do it for them. | Zwei Schalterfenster nebeneinander, SHOW THEM und DO IT FOR THEM. Die Marke rollt über die Theke, das erste Fenster geht auf: zwei Köpfe über einem Handy. Im zweiten liegt fertige Arbeit, die abgehakte Nachricht und die Tortenschachtel der Bäckerin, dahinter steht nur ein ausgeschnittener Mensch aus Licht: genau das Loch aus 1.42 | N |
+| 1.42 | 3:46.8 | 5.1 | M | Whether you run a small business or work in one, that somebody could be you. | Eine Wand aus gefaltetem Papier mit drei Ausschnitten, das Licht kommt von hinten: drei Lichtfiguren fallen lang und schräg auf den Boden (Marktstand OPEN, jemand mit Kisten, eine stehende Person). Du kommst von vorn, auf „be you“ deckt dein Schatten die dritte Lichtfigur Kante auf Kante zu und dein Rücken füllt das Loch genau | N* |
 | 1.43 | 3:51.9 | 1.9 | M | You don't need to be an expert. | Der Fuß eines absurd hohen Rednerpults steht mitten in der Papierwand, oben redet ein Experte in die Wolken, du gehst unten einfach hindurch | N |
 | 1.44 | 3:53.9 | 1.9 | M | Only one step ahead. | Schneefeld genau von oben: du und dahinter eine zweite Person als kleine Mäntel mit langen Figurenschatten, zwei Spuren, dazwischen eine Klammer „1 STEP“ | N* |
 | 1.45 | 3:55.8 | 3.6 | S | It sounds like the easiest time there ever was to get in. | Offene Gangway am ruhigen Morgenwasser, kein Gedränge: die Kordel löst sich, Lampe um Lampe führt hinein, die Tür geht auf, die Sonne steigt | N |
-| 1.46 | 3:59.4 | 6.6 | M | Then why did a team with almost a year's head start vanish in a single day? | Drei Spuren nebeneinander im Schnee, jeder Schritt trägt einen Monat (JUN bis MAY). Auf „single day“ zieht ein ganzer Tag darüber, Wind verweht alle Abdrücke, leeres Feld in der Dämmerung | N*MR |
+| 1.46 | 3:59.4 | 6.6 | M | Then why did a team with almost a year's head start vanish in a single day? | Vorn steckt schräg das eingeschneite Mikrofon aus dem Hook, sein Schatten läuft quer durchs Bild. Von ihm führen drei Spuren zum Horizont, tiefe Sonne links, neben den Schritten der mittleren kleine Papierfähnchen mit den Monaten JUN bis MAY. Auf „vanish“ füllt der Wind die Abdrücke, auf „single day“ zieht die Sonne darüber, am Ende ragt nur noch der Kopf des Mikrofons aus dem dunklen Feld | N*MR |
 
 ## 2 · Das Tempo
 
@@ -117,16 +117,16 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 2.10 | 4:32.7 | 6.4 | E | A shoebox of receipts, a stack of bank statements, every invoice, sorted and matched. | Die Schachtel kippt: ein Wasserfall aus Quittungen, Kontoauszügen, Rechnungen. Sie landen, sortieren sich in Reihen, Linien verbinden je zwei passende | N* |
 | 2.11 | 4:39.1 | 2.9 | E | A messy client can eat most of your week. | Wochen-Brot aus fünf Scheiben MON bis FRI, die Schachtel beißt Scheibe um Scheibe ab, nur FRI bleibt | N |
 | 2.12 | 4:42.0 | 2.7 | M | Could artificial intelligence do that job? | Ein cyan Licht fällt auf den Karton, die Schachtel wirft einen Schatten in Form eines Fragezeichens | N |
-| 2.13 | 4:44.8 | 1.6 | E | It depends on the model. | Beim Optiker: vor eine unscharfe Quittung klappt Linse um Linse, mit jeder wird sie schärfer, an den Linsen stehen Generationen | N* |
+| 2.13 | 4:44.8 | 1.6 | E | It depends on the model. | Dieselbe Wand wie eben: Stein um Stein, GEN 1 bis GEN 4, rollt an den Platz des Lichts. Mit jedem wird das Licht breiter und der Schatten der Schachtel schärfer: erst ein Klecks, dann das Fragezeichen, zuletzt die Schachtel mit allen zwölf Reitern. Du stehst klein daneben | N* |
 | 2.14 | 4:46.4 | 3.7 | E | Under every artificial intelligence app, there is one. | Eine App in Explosionsansicht, schräg von oben: oben die Bildschirm-Platte, darunter Schichten, ganz unten in der Fassung der cyan Stein | N* |
 | 2.15 | 4:50.0 | 2.7 | E | The model is the part that does the thinking. | Der Stein pulst, Licht läuft durch seine Facetten: „MODEL“ | B |
 | 2.16 | 4:52.7 | 3.4 | M | The app is only the screen you talk to it through. | Fahrkartenschalter: die App ist nur das Fenster mit der Sprechöffnung, dahinter arbeitet im Dunkeln der große Stein | N |
 | 2.17 | 4:56.1 | 2.7 | E | A handful of companies build these models. | Eine riesige offene Hand steigt aus dem Dunkel, auf jeder der fünf Fingerkuppen steht ein Turm mit einem cyan Stein | N* |
 | 2.18 | 4:58.8 | 2.1 | E | People call them the labs. | „THE LABS“ leuchtet quer über die Handfläche, Fenster in den Türmen gehen an | B |
 | 2.19 | 5:00.8 | 2.9 | E | The labs keep swapping in better ones. | Nahaufnahme Fassung: alter Stein raus, neuer rein, dreimal, jedes Mal heller, ein Klick wie ein Schloss | N |
-| 2.20 | 5:03.8 | 2.4 | M | You would love to hand that week over. | Du hältst das Wochen-Brot über eine Theke, deine Arme zittern, niemand nimmt es | N |
-| 2.21 | 5:06.2 | 1.9 | E | So you keep a test. | Auf den Karton schreibt ein goldener Stift in einem Zug „TEST“ und unterstreicht es | B |
-| 2.22 | 5:08.1 | 3.6 | M | One old shoebox, from a year filed long ago. | Langes Archivregal in Fluchtperspektive, Jahreszahlen an den Fächern, eine alte Schachtel gleitet heraus | N |
+| 2.20 | 5:03.8 | 2.4 | M | You would love to hand that week over. | Auf einem flachen Dach im Pfirsichlicht, tiefe Sonne, lange Schatten: Du stemmst das Wochenbrot MON bis FRI mit beiden Armen über den Kopf, einem riesigen leeren Kranhaken entgegen, der außer Reichweite pendelt. Am Brot hängt ein leeres cremefarbenes Etikett | N |
+| 2.21 | 5:06.2 | 1.9 | E | So you keep a test. | Auf das leere Etikett schreibt dein Bleistift „TEST“, fertig auf dem gesprochenen Wort, und unterstreicht es. Dann fliegt es davon | B |
+| 2.22 | 5:08.1 | 3.6 | M | One old shoebox, from a year filed long ago. | Langes Archivregal in Fluchtperspektive, Jahreszahlen an den Fächern, eine alte Schachtel gleitet heraus, das Etikett TEST klebt sich darauf | N |
 | 2.23 | 5:11.6 | 1.6 | E | The names are taken out. | Schere schneidet Namen aus Quittungen, die Schnipsel fallen wie Schnee, zurück bleiben Fenster im Papier | B |
 | 2.24 | 5:13.2 | 3.5 | E | Whenever a new model comes out, you give it that shoebox. | Prüfprotokoll an der Wand: Zeile um Zeile ein neuer Stein, dahinter ein Kreuz nach dem anderen | N |
 | 2.25 | 5:16.7 | 5.7 | E | On software jobs, the best of them can now finish one that takes a professional a full week. | Ein Stein rollt einen Teppich aus, fünf Tage lang: MON TUE WED THU FRI, die Kamera rollt mit. „ONE FULL WEEK“, Quelle „METR · Nov 2026 · software tasks, 50% success“ | N* |
@@ -142,21 +142,21 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 2.35 | 5:42.0 | 1.5 | M | You give it the shoebox. | Von oben: deine Hände schieben die Schachtel in sein Licht | N |
 | 2.36 | 5:43.5 | 1.2 | E | It gets through. | Am Türrahmen springt die Marke über „YOUR SHOEBOX“ | B |
 | 2.37 | 5:44.7 | 3.4 | M | You check every line, the way you have for years. | Sehr nah: Lineal und Stift laufen im Rechnungsbuch Zeile für Zeile hinunter, dein Finger folgt | N |
-| 2.38 | 5:48.1 | 1.9 | E | Every number is right. | Alle Zeilen bekommen Häkchen, wie Dominosteine von oben nach unten | B* |
-| 2.39 | 5:49.9 | 1.7 | E | You try a second old year. | Eine zweite Schachtel, anderes Jahr, dieselbe Bewegung | B |
-| 2.40 | 5:51.7 | 1.4 | E | Right again. | Wieder alles Häkchen, der goldene Stift schreibt „AGAIN“ unter das „RIGHT“ von vorhin | B |
-| 2.41 | 5:53.1 | 2.8 | S | Nobody announces what just changed. | Zeitungsstand im Morgengrauen, die Titelseiten sind leer, der Verkäufer gähnt | N |
-| 2.42 | 5:56.0 | 4.9 | E | But a job you couldn't trust to a machine on Monday, you can on Tuesday. | Bildfüllender Abreißkalender: MONDAY wird abgerissen, darunter TUESDAY in Gold. Hinter MONDAY war das Schloss zu, hinter TUESDAY ist es offen | N* |
-| 2.43 | 6:00.9 | 2.5 | S | Your first feeling may be a chill. | Eisblumen wachsen über die Fensterscheibe, du dahinter, Atem beschlägt das Glas | N |
+| 2.38 | 5:48.1 | 1.9 | E | Every number is right. | Alle Zeilen bekommen Häkchen, wie Dominosteine von oben nach unten, auf dem Schild der Schachtel „2017“ schreibt der Bleistift „RIGHT“ darunter | B* |
+| 2.39 | 5:49.9 | 1.7 | E | You try a second old year. | Eine zweite Schachtel, 2019, mit eigenen Zahlen, dieselbe Bewegung | B |
+| 2.40 | 5:51.7 | 1.4 | E | Right again. | Wieder alles Häkchen, unter „2019“ schreibt der Bleistift „AGAIN“, beide Schilder groß übereinander | B |
+| 2.41 | 5:53.1 | 2.8 | S | Nobody announces what just changed. | Zeitungsstand im Halbdunkel vor Sonnenaufgang, eine einzige warme Lampe, die Titelseiten sind leer. Hinter den Dächern steigt riesig und still der neue Stein auf, sein cyan Licht wandert als Streifen über alle leeren Seiten. Der Verkäufer gähnt mit dem Rücken dazu | N |
+| 2.42 | 5:56.0 | 4.9 | E | But a job you couldn't trust to a machine on Monday, you can on Tuesday. | Bildfüllender Abreißkalender mit demselben Bild auf beiden Blättern. MONDAY in Nachtblau: Deine Hand hält den Deckel der Schuhschachtel fest zu, rechts liegt der Stein mit seinem Licht, dazwischen eine dunkle Lücke. Abgerissen liegt TUESDAY in Gold frei: Deine Hand ist offen und leer, die Schachtel steht offen im Licht des Steins, der lange Schatten ist umgedreht | N* |
+| 2.43 | 6:00.9 | 2.5 | S | Your first feeling may be a chill. | Ganz nah an einer Scheibe: Eisblumen wachsen darüber, dahinter nur dein Atem, deine Hand am Glas und deine Augenpartie im Kapuzenrand | N |
 | 2.44 | 6:03.4 | 2.6 | E | A machine just did most of your week. | Das Wochen-Brot: MON bis THU werden Scheibe um Scheibe cyan und schweben weg | N |
 | 2.45 | 6:06.0 | 1.1 | E | Look again. | Die Kamera kippt, wir sehen es von der anderen Seite | B |
 | 2.46 | 6:07.1 | 2.7 | E | Most of your week just came free. | Die vier Tage klappen auf wie Fensterläden, dahinter ist Himmel | N* |
 | 2.47 | 6:09.8 | 4.4 | S | And for a few weeks, you may be the only bookkeeper in town who knows. | Kleinstadt bei Nacht aus der Luft, nur ein einziges Fenster brennt, deines | N |
-| 2.48 | 6:14.2 | 1.9 | E | That is an opening. | Das helle Fenster wird schmal und zu einem mandelförmigen Lichtspalt in dunklem Papier: „AN OPENING“ | N* |
-| 2.49 | 6:16.1 | 6.4 | E | Something that couldn't be done last week and can be done now, before anyone around you has noticed. | Dieselbe Papierwand zweimal: „LAST WEEK“ geschlossen, „NOW“ offen, Leute gehen vorbei und schauen in die andere Richtung | B |
+| 2.48 | 6:14.2 | 1.9 | E | That is an opening. | Das helle Fenster wird schmal und reißt als waagrechter Riss dunkles Papier auf, goldenes Licht von unten: „AN OPENING“ | N* |
+| 2.49 | 6:16.1 | 6.4 | E | Something that couldn't be done last week and can be done now, before anyone around you has noticed. | Dieselbe dunkle Papierwand zweimal: „LAST WEEK“ heil, „NOW“ aufgerissen und hell, Leute gehen vorbei und schauen in die andere Richtung | B |
 | 2.50 | 6:22.5 | 3.7 | S | Above the pharmacy, that Tuesday is still to come. | Das Büro über der Apotheke, der Kalender an der Wand zeigt noch MONDAY | N |
-| 2.51 | 6:26.2 | 4.5 | M | For lawyers, one like it has already come. | Der Lichtspalt sitzt in einer steinernen Gerichtssäule, Licht dringt heraus, eine Person in Robe legt die Hand hinein | N*MR |
-| 2.52 | 6:30.7 | 2.5 | E | Early in twenty twenty-six. | Kalenderblatt „FEB 3, 2026“ fällt auf Marmor | N |
+| 2.51 | 6:26.2 | 4.5 | M | For lawyers, one like it has already come. | Ein bildhoher Stapel dunkelblauer Aktenmappen von der Kante im Streiflicht, „LAW“ in Gold auf einem Reiter. Die goldene Linie aus dem Kalendereck legt sich zwischen zwei Mappen, das Papier reißt dort auf, eine Person in Robe greift ins Licht | N*MR |
+| 2.52 | 6:30.7 | 2.5 | E | Early in twenty twenty-six. | Ein Kalenderblatt „FEB 3, 2026“ segelt im Winterlicht an einer hohen Wand aus Gesetzbänden herunter, die Kamera fällt mit. Die Wand ist schon das Bein des Riesen aus dem nächsten Bild | N |
 | 2.53 | 6:33.1 | 7.7 | E | In a single day, Thomson Reuters, a giant in software for law firms, lost almost a fifth of its value. | Ein Riese, gebaut aus fünf Gesetzbänden, steht über der Stadt. Ein Band bricht heraus und fällt, er wankt. „−18% IN ONE DAY“, klein „Thomson Reuters · Feb 3, 2026 · Reuters“ | N* |
 | 2.54 | 6:40.8 | 2.3 | E | The trigger was a few plug-ins. | Zu seinen Füßen steckt ein winziger Stecker in der Wand, Kamera stürzt von ganz oben bis zu ihm | N* |
 | 2.55 | 6:43.1 | 1.1 | E | Add-ons. | Der Stecker groß: „PLUG-IN“ | B |
@@ -168,28 +168,28 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 2.61 | 7:01.3 | 5.7 | M | Think how long it took you, in your own trade, before you could handle a job twice as big. | Du trägst einen Balken, ächzend, dann einen doppelt so langen, dazwischen gehen Jahreszeiten durch | N |
 | 2.62 | 7:07.0 | 1.6 | E | Years, probably. | Jahresringe wachsen am Balkenende: „YEARS“ | B |
 | 2.63 | 7:08.7 | 2.7 | E | These models need about one season. | Ein Ast geht von Schnee zu Blüte, daneben verdoppelt sich ein Stein, „×2 IN ONE SEASON“ | N* |
-| 2.64 | 7:11.4 | 2.4 | E | Every trade has its shoebox. | Wand voller Schachteln, jede für ein Handwerk: Dachziegel, Zähne, Scheren, Rohre, Pflanzen, Schlüssel | N* |
+| 2.64 | 7:11.4 | 2.4 | E | Every trade has its shoebox. | Ein riesiger Setzkasten im Streiflicht, schräg von der Seite: tiefe Fächer mit langen Schatten, in jedem eine eigene kleine Schuhschachtel, aus der ihr Handwerk ragt: Dachziegel, Gebissabdruck, Scheren, Rohrstücke, Setzlinge, ein Geigenhals. Beim Vorbeifahren springen die Deckel einer nach dem anderen auf | N* |
 | 2.65 | 7:13.9 | 2.1 | E | For a roofer, it is the quote. | Ein Dach von oben: die Ziegelreihen sind die Zeilen eines Angebots, unten die Summe, „QUOTE“ | N |
 | 2.66 | 7:15.9 | 2.0 | E | For a dentist, the billing. | Rechnung in Zahnform, die Positionen stehen wie Füllungen darin, „BILL“ | N |
-| 2.67 | 7:18.0 | 2.8 | E | For each of them, a Tuesday is coming. | Über jeder Schachtel hängt ein Kalenderblatt, eins nach dem anderen springt auf TUESDAY | B |
-| 2.68 | 7:20.7 | 3.1 | M | In most of those trades, nobody is looking. | Dachdecker, Zahnärztin und Friseurin arbeiten, hinter ihrem Rücken geht der neue Stein auf, niemand dreht sich um | N |
+| 2.67 | 7:18.0 | 2.8 | E | For each of them, a Tuesday is coming. | Zurück am Setzkasten: Über jedem Fach hängt ein Kalenderblatt, eins nach dem anderen springt auf TUESDAY | B |
+| 2.68 | 7:20.7 | 3.1 | M | In most of those trades, nobody is looking. | Drei Werkstätten nebeneinander bei geschlossenen Fensterläden: Zahnärztin am Stuhl, Friseurin, Dachdecker über seinem Angebot. Cyan Licht drückt durch die Ritzen der Läden und wandert als Streifen über ihre Rücken, niemand dreht sich um | N |
 | 2.69 | 7:23.8 | 3.9 | E | The story said there was one moment, a couple of years ago. | Märchenseite, Lampenlicht auf „there was one moment“ | N |
 | 2.70 | 7:27.7 | 1.2 | E | There never was. | Goldstrich durch „one moment“ | * |
-| 2.71 | 7:29.0 | 2.8 | E | There is a new one with every model. | Entlang des Goldstrichs öffnen sich lauter Lichtspalte hintereinander, bis zum Horizont | N* |
-| 2.72 | 7:31.8 | 1.6 | E | Who sees it first? | Aus einem der Spalte fährt ein Periskop aus, dreht sich und schaut uns an | B |
+| 2.71 | 7:29.0 | 2.8 | E | There is a new one with every model. | Der Goldstrich reißt das Papier auf. Dahinter liegt der nächste Bogen mit dem nächsten Riss, Bogen hinter Bogen bis zum Horizont, über jedem ein Stein | N* |
+| 2.72 | 7:31.8 | 1.6 | E | Who sees it first? | Aus einem der Risse fährt ein Periskop aus, dreht sich und schaut uns an | B |
 | 2.73 | 7:33.3 | 5.7 | M | Whoever has the newest model in their hands that week, with a real job from their own desk. | Zwei Hände: links der neueste Stein, rechts die Schuhschachtel, sie kommen zusammen und das Licht geht durch die Schachtel | N* |
 | 2.74 | 7:39.0 | 3.3 | M | If you have never used one, that step is small. | Gelbe Gummistiefel vor einer winzigen Stufe, ein Schritt | N |
 | 2.75 | 7:42.3 | 2.3 | E | Open an app like ChatGPT. | Eine App öffnet sich wie eine Konservendose, der Deckel rollt sich auf, Licht kommt heraus | N |
 | 2.76 | 7:44.6 | 5.0 | E | Give it a job you have been putting off, in plain words, the way you would ask a colleague. | Auf dem Schirm tippt sich der Auftrag in normalen Worten: „CAN YOU SORT THESE RECEIPTS BY MONTH?“, die zerknitterte Quittung daneben glättet sich | N* |
-| 2.77 | 7:49.6 | 4.6 | S | Sam Altman runs OpenAI, the company behind ChatGPT. | Hörsaal von hinten oben, Reihen dunkler Köpfe, vorn eine Bühne mit Leinwand, zwei leere Sessel, „SAM ALTMAN · CEO, OPENAI“ | N |
+| 2.77 | 7:49.6 | 4.6 | S | Sam Altman runs OpenAI, the company behind ChatGPT. | Hörsaal von hinten oben, Reihen dunkler Köpfe, vorn eine Bühne mit großer Leinwand, davor zwei Silhouetten im Gespräch, „SAM ALTMAN · CEO, OPENAI“ | N |
 | 2.78 | 7:54.2 | 3.0 | M | Every beginner is one more customer for him. | Drehkreuz am Eingang, jeder Anfänger klickt den Zähler um eins hoch | N |
 | 2.79 | 7:57.1 | 4.0 | S | Years into the boom, listen to what he says about timing. | Kamera gleitet über die Köpfe auf die Leinwand zu, sie wird hell (Übergang in den Clip) | N |
 | C1 | 8:01.2 | 12.2 | C | My, like, chronic disappointment in MBA students is that they always want to just, like, go do the thing that was cool, like, five years ago and not do the new thing. And I think this is a great time to go do the new thing. | Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schild links unten | N |
-| 2.80 | 8:13.4 | 4.0 | E | A new Tuesday every few weeks, for anyone who is looking. | Der Clip schrumpft auf ein Kalenderblatt, Förderband voller TUESDAY-Blätter, alle paar Wochen kommt eins heran, eine Hand greift zu | N |
+| 2.80 | 8:13.4 | 4.0 | E | A new Tuesday every few weeks, for anyone who is looking. | Der Clip schrumpft auf ein Kalenderblatt, das auf einem kleinen Teller liegt: Sushi-Band von schräg oben, rundherum Gäste, die auf ihre Handys schauen. Teller um Teller ist leer, alle paar Wochen kommt ein TUESDAY vorbei, eine Hand im gelben Ärmel greift zu | N |
 | 2.81 | 8:17.4 | 2.0 | M | That sounds too easy. | Goldene Frucht hängt an einem Ast genau in Griffhöhe | N |
 | 2.82 | 8:19.4 | 1.2 | M | And it is. | Der Ast schnellt hoch, die Hand greift ins Leere | * |
-| 2.83 | 8:20.6 | 2.9 | E | Because an opening doesn't stay open. | Der Lichtspalt von vorn, riesig, seine Lider ziehen sich langsam zu | N* |
-| 2.84 | 8:23.5 | 1.6 | M | Others find it too. | Immer mehr Leute zwängen sich durch den schmalen Spalt, Schatten an Schatten | B |
+| 2.83 | 8:20.6 | 2.9 | E | Because an opening doesn't stay open. | Der Riss von vorn, riesig, seine beiden Papierbögen ziehen sich langsam wieder zu, der Lichtstreifen auf dem Boden wird schmal | N* |
+| 2.84 | 8:23.5 | 1.6 | M | Others find it too. | Immer mehr Leute zwängen sich durch den schmaler werdenden Riss, Schatten an Schatten | B |
 | 2.85 | 8:25.1 | 1.9 | M | That was always true. | Alter Kupferstich: Planwagen drängen sich an einem Bergpass, Schraffur, Sepia | N |
 | 2.86 | 8:27.0 | 2.6 | E | What is new is the speed. | Das Wagenrad im Stich dreht sich schneller, verwischt und wird zu einem cyan Lichtkreis | N* |
 | 2.87 | 8:29.5 | 5.9 | E | One early Tuesday came when artificial intelligence learned to write a decent paragraph. | Eine Schreibfeder ohne Hand schreibt einen sauberen Absatz auf Papier, die Tinte leuchtet cyan | N* |
@@ -199,34 +199,34 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 2.91 | 8:46.4 | 4.0 | E | Investors valued the company at one and a half billion dollars. | Das Geschenk hängt an einem Heißluftballon und steigt über Wolken, „$1.5 BILLION“ | N* |
 | 2.92 | 8:50.4 | 4.9 | E | Then ChatGPT arrived, and anyone could ask for that ad themselves. | Ein riesiges leeres Eingabefeld schiebt sich wie ein Horizont ins Bild, daraus nimmt sich jeder den Stein unverpackt, kleine Hände überall | N* |
 | 2.93 | 8:55.3 | 3.4 | E | Jasper cut its forecast and let people go. | Die steigende Prognoselinie hängt als Seil quer durch das Bild, kleine Leute gehen darauf bergauf. Auf „cut“ kappt eine Schere das obere Stück, es klappt herunter; auf „let people go“ steigen die Leute ab und gehen, die Jacke über dem Arm | N |
-| 2.94 | 8:58.7 | 3.0 | E | That is what it means when an opening closes. | Der Lichtspalt schließt sich ganz, letzte Lichtlinie verlischt | * |
+| 2.94 | 8:58.7 | 3.0 | E | That is what it means when an opening closes. | Der Riss schließt sich ganz, nur noch eine gezackte Naht aus Licht, dann verlischt sie | * |
 | 2.95 | 9:01.7 | 2.0 | E | The head start is over. | Die Säulen aus 2.02 wieder: die eine Figur steht noch hoch, dann steigen alle anderen Säulen auf ihre Höhe. Die Klammer „HEAD START“ dazwischen faltet sich zusammen, bis nichts mehr davon da ist | N |
 | 2.96 | 9:03.7 | 4.5 | E | From then on, anyone can do it, or someone bigger owns it. | Wegweiser an der Gabelung: „ANYONE“ zeigt auf einen Weg voller kleiner Leute, „SOMEONE BIGGER“ auf einen dunklen Hügel. Auf „bigger“ richtet sich der Hügel auf und ist ein Riese | N |
-| 2.97 | 9:08.2 | 4.0 | E | For most of history, being first was worth a lifetime. | Ein Lichtspalt so breit wie das ganze Bild, er ist der Horizont über Ackerfurchen: „A LIFETIME“ | N* |
+| 2.97 | 9:08.2 | 4.0 | E | For most of history, being first was worth a lifetime. | Ein Riss so breit wie das ganze Bild, dahinter ein Himmel: Er ist der Horizont über Ackerfurchen, „A LIFETIME“ | N* |
 | 2.98 | 9:12.1 | 3.9 | S | The first family on good land farmed it for generations. | Auf den Furchen geht eine Familie hintereinander, Großeltern, Eltern, Kinder, derselbe Hof, der Baum daneben wird größer | N |
-| 2.99 | 9:16.1 | 3.9 | E | Jasper had almost two years before a giant moved in. | Der Spalt schrumpft auf dem Zeitband auf „22 MONTHS“, darin steht ein kleines Haus JASPER mit Licht. Auf „giant moved in“ zieht ein Riese ein: Arme kommen aus den Fenstern, das Dach hebt sich wie ein Hut | N |
-| 2.100 | 9:20.0 | 2.7 | E | The podcast team had almost one. | Daneben ein halb so langer Spalt „11 MONTHS“, die kleine Mikrofon-Rakete darin | B |
+| 2.99 | 9:16.1 | 3.9 | E | Jasper had almost two years before a giant moved in. | Der Riss schrumpft auf dem Zeitband auf „22 MONTHS“, darin steht ein kleines Haus JASPER mit Licht. Auf „giant moved in“ zieht ein Riese ein: Arme kommen aus den Fenstern, das Dach hebt sich wie ein Hut | N |
+| 2.100 | 9:20.0 | 2.7 | E | The podcast team had almost one. | Daneben ein halb so langer Riss „11 MONTHS“, die kleine Mikrofon-Rakete darin | B |
 | 2.101 | 9:22.7 | 6.7 | M | Then came OpenClaw, a new artificial intelligence tool that one programmer gave away for free. | Greifautomat voller Preise: die Kralle ist eine Hummerschere, ein Programmierer schraubt den Münzschlitz ab, Schild „FREE“, „OPENCLAW“ | N* |
 | 2.102 | 9:29.4 | 4.6 | M | Nearly two hundred thousand other programmers marked it as a favorite. | Nachthimmel: jeder Programmierer hängt einen Stern auf, der Himmel füllt sich, „196,000 STARS“, klein „GitHub · Feb 2026“ | N* |
 | 2.103 | 9:34.0 | 4.5 | E | About twelve weeks after its release, its creator joined OpenAI. | Zwölf Trittsteine über einen Fluss, WEEK 1 bis 12, am anderen Ufer ein hell erleuchtetes Tor | N |
 | 2.104 | 9:38.4 | 2.1 | M | Hired, not beaten. | Ein Besucherausweis klippt an die Jacke: „OPENAI“ | B |
 | 2.105 | 9:40.5 | 1.4 | E | But count the weeks. | Die Trittsteine leuchten noch einmal einzeln auf, „12 WEEKS“ | B |
-| 2.106 | 9:41.9 | 2.4 | E | Every new model brings an opening. | Ein Stein fällt auf dunkles Papier, das Papier reißt auf: ein Lichtspalt | N* |
-| 2.107 | 9:44.3 | 2.4 | E | Every opening closes faster. | Lichtspalt nach Lichtspalt auf einem Band, jeder kürzer als der vorige, der letzte nur noch ein Blinzeln | * |
-| 2.108 | 9:46.7 | 2.5 | M | The same will happen above the pharmacy. | Das Bürofenster über der Apotheke ist selbst so ein Lichtspalt | N |
+| 2.106 | 9:41.9 | 2.4 | E | Every new model brings an opening. | Ein Stein fällt auf dunkles Papier, das Papier reißt auf, Licht kommt heraus | N* |
+| 2.107 | 9:44.3 | 2.4 | E | Every opening closes faster. | Riss nach Riss auf einem langen dunklen Papierband, jeder kürzer als der vorige, der letzte ist kaum mehr als ein Blinzeln | * |
+| 2.108 | 9:46.7 | 2.5 | M | The same will happen above the pharmacy. | Die Apotheke bei Nacht wie aus dunklem Papier geschnitten: Im ersten Stock ist dein Bürofenster selbst so ein Riss, dein Umriss steht darin | N |
 | 2.109 | 9:49.3 | 2.6 | M | How long do you get? | Ein Rollo läuft vor dem Fenster langsam herunter, Zahnrad klickt, nur ein Streifen Licht bleibt | N*MR |
-| 2.110 | 9:51.9 | 4.5 | M | That first winter, you are the only bookkeeper in town who knows. | Zugefrorener See in der Dämmerung, von schräg oben: ein Dutzend Buchhalterinnen und Buchhalter mit Angel und Schachtel sitzt vor geschlossenem Eis. Nur vor dir ist ein mandelförmiges Loch, aus dem goldenes Licht kommt, „YOU“ | N |
+| 2.110 | 9:51.9 | 4.5 | M | That first winter, you are the only bookkeeper in town who knows. | Zugefrorener See in der Dämmerung, von schräg oben: ein Dutzend Buchhalterinnen und Buchhalter mit Angel und Schachtel sitzt vor geschlossenem Eis. Nur vor dir ist das Eis gerissen, goldenes Licht kommt heraus, „YOU“ | N |
 | 2.111 | 9:56.4 | 4.0 | E | But the model that got through your shoebox gets through everyone's. | Alle Schachteln der Stadt laufen auf einem Band durch dasselbe cyan Licht und kommen sortiert heraus | N* |
 | 2.112 | 10:00.4 | 5.8 | S | One day in spring, a colleague from across town mentions it over coffee, as if it were nothing. | Frühling, zwei Kaffeetassen genau von oben, Blütenblätter auf dem Tisch, eine fremde Hand rührt beiläufig um, eine Schachtel als Zuckerwürfel | N |
 | 2.113 | 10:06.2 | 2.2 | E | The labs are racing each other. | Fünf gläserne Aufzüge an einem Hochhaus rasen Kopf an Kopf nach oben, in jedem ein Stein | N |
 | 2.114 | 10:08.5 | 3.5 | E | Whatever sells, they soon build into their own products. | Derselbe Turm greift nach der Straße zu seinen Füßen: ein kleines Geschäft nach dem anderen gleitet in ihn hinein und schiebt sich als neues Stockwerk ein, der Turm wächst mit jedem | N* |
 | 2.115 | 10:12.0 | 3.1 | E | By summer, the software simply does it. | Sommerlicht auf einer Programmoberfläche mit zwanzig Knöpfen, einer davon ist jetzt „SHOEBOX“, eine Fliege läuft darüber | N |
 | 2.116 | 10:15.1 | 3.1 | S | Now the feeling of being late makes sense. | Kai am Abend: dein langer Schatten, die Fähre fern. Jetzt sieht man: am Ufer liegen noch viele andere Boote | N |
-| 2.117 | 10:18.2 | 3.7 | M | You only ever hear about an opening once it is full. | Der Lichtspalt ist zum Platzen voll mit Leuten, daneben brüllt ein Grammophontrichter Schlagzeilen | N* |
+| 2.117 | 10:18.2 | 3.7 | M | You only ever hear about an opening once it is full. | Der Riss ist zum Platzen voll mit Leuten, daneben brüllt ein Grammophontrichter Schlagzeilen | N* |
 | 2.118 | 10:21.9 | 5.8 | M | A company makes the news when the crowd has arrived, never on the quiet morning it began. | Pressefoto: vorn eine Menge mit Blitzlichtern, wir blättern zurück zum leeren stillen Morgen an derselben Stelle | N |
 | 2.119 | 10:27.7 | 4.1 | M | By the time the story reaches your phone, the head start is spent. | Ein Eis am Stiel „HEAD START“ wandert in praller Sonne durch eine lange Reihe von Händen, bei jeder Übergabe ist weniger daran. Die letzte Hand legt den nackten Stiel auf dein Handy, eine Pfütze auf dem Schirm | N* |
 | 2.120 | 10:31.8 | 1.7 | W | You never missed the boom. | Hafen bei Nacht: weit draußen steht die große Welle noch, golden von innen, sie ist noch nicht da | N* |
-| 2.121 | 10:33.5 | 3.6 | E | You missed the openings that had already made the news. | Zeitungsausschnitte mit geschlossenen Spalten treiben auf dem Wasser und gehen unter | N |
+| 2.121 | 10:33.5 | 3.6 | E | You missed the openings that had already made the news. | Zeitungsausschnitte mit zugeklebten Rissen treiben auf dem Wasser und gehen unter | N |
 | 2.122 | 10:37.1 | 6.2 | M | This channel is built on one hope: that superintelligence works out for every one of us. | Ein großes Feuer bei Nacht, genau von oben: Ring um Ring treten Menschen aus dem Dunkel ins Licht, jeder Ring größer als der vorige, bis das Bild voll ist | N* |
 | 2.123 | 10:43.3 | 3.6 | M | For the baker, for you, not just for the labs. | Im innersten Ring nebeneinander: die Bäckerin, du, jemand im violetten Kapuzenpulli aus den Labs. Derselbe Feuerschein auf allen dreien, auf jeden Namen heller | B |
 | 2.124 | 10:46.9 | 1.6 | S | Do you share that hope? | Im Ring ist zwischen zwei Leuten noch eine Lücke, beide rücken zur Seite und schauen zu uns | N |
@@ -242,7 +242,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 3.01 | 10:57.5 | 3.4 | M | So being first alone can't be the plan. | Sandbank im flachen Wasser, darauf steckt eine Fahne „FIRST“. Das Wasser steigt ruhig darüber, nur die Fahnenspitze bleibt, dann nichts | N* |
 | 3.02 | 11:00.9 | 2.9 | M | A year from now, everybody has the tool. | Deine Straße in Regen und Blaugrün, in jeder Tür steht jemand und hält denselben cyan Stein | N* |
 | 3.03 | 11:03.7 | 2.3 | M | What do you have then that they don't? | Deine Hände groß: links der Stein wie bei allen, rechts eine leere offene Hand, Regen fällt hinein | B* |
-| 3.04 | 11:06.0 | 2.3 | E | But something here doesn't fit. | Zwei Zahnräder: ein winziges cyan rast, ein riesiges hölzernes steht fast, ihre Zähne passen nicht ineinander | N |
+| 3.04 | 11:06.0 | 2.3 | M | But something here doesn't fit. | Extrem nah: deine gelbe Regenjacke, die Druckknöpfe schnappen rasend schnell von unten nach oben zu, und am Kragen stimmt es nicht: um einen Knopf verschoben, die eine Seite steht zu hoch, der letzte Knopf hat kein Gegenstück | N |
 | 3.05 | 11:08.4 | 2.5 | E | Hold all that speed against the baker. | Tempostreifen schießen an einem Brot vorbei, das langsam aufgeht | N |
 | 3.06 | 11:10.8 | 5.2 | E | The kind of model that wrote Jasper's ads could have drafted her cake replies years ago. | Die Feder aus der Schuh-Anzeige schreibt eine Antwort über einen Kuchen, daneben blättern die Jahre 2022, 2023, 2024, 2025, 2026 weg, die Karte vergilbt | N |
 | 3.07 | 11:16.0 | 2.8 | S | She still answers every one by hand. | Ihre Hand mit Mehl auf dem Handy, tippt Buchstabe um Buchstabe | N |
@@ -261,14 +261,14 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 3.20 | 11:58.8 | 2.9 | E | A plug-in can copy a feature overnight. | Kopierer im Dunkeln, der Lichtbalken läuft: aus einem Blatt werden zwei, vier, acht | N |
 | 3.21 | 12:01.7 | 4.7 | M | It can't copy a person the client already trusts, sitting down the hall. | Eine Person setzt sich auf den Kopierer, der Lichtbalken läuft, das Blatt kommt weiß heraus | N* |
 | 3.22 | 12:06.4 | 3.1 | E | So this boom runs at two speeds. | Eine große Uhr mit zwei Zeigern: ein cyan Zeiger rast, ein bernsteinfarbener bewegt sich kaum. „TWO SPEEDS“ | N* |
-| 3.23 | 12:09.5 | 2.8 | E | What a model can do spreads in weeks. | Cyan Tinte zieht in Sekunden durch ein ganzes Blatt Papier, „WEEKS“ | N |
-| 3.24 | 12:12.3 | 4.5 | M | What people let into their shop spreads only as fast as trust. | Ein Glas Sauerteig mit Tuch wandert von Ladentür zu Ladentür. An jeder Tür erst ein Gespräch, dann geht ein Löffel davon in ein neues Glas, das langsam aufgeht. Auf dem Etikett steht „TRUST“ | N* |
+| 3.23 | 12:09.5 | 2.8 | E | What a model can do spreads in weeks. | Dein Ort als Stadtplan aus Papier, genau von oben: cyan Tinte schießt in Sekunden durch jede Straße, „WEEKS“ | N |
+| 3.24 | 12:12.3 | 4.5 | M | What people let into their shop spreads only as fast as trust. | Derselbe Plan im Abendlicht, näher: Jemand geht mit einem kleinen Glas Sauerteig „TRUST“ zu Fuß von Tür zu Tür. An jeder Tür erst ein Gespräch, dann geht ein Löffel davon hinüber und das Haus wird warm hell. Erst eines, dann zwei, dann vier, dazwischen lange nichts | N* |
 | 3.25 | 12:16.7 | 2.3 | S | The fast ones don't know the baker. | Lichtstreifen rasen draußen an der Bäckerei vorbei, keiner bremst | N |
-| 3.26 | 12:19.1 | 3.2 | S | And the baker doesn't trust the fast ones. | Die Bäckerin lässt von innen das Rollo herunter | N |
-| 3.27 | 12:22.3 | 2.3 | E | That is how both can be true. | Zwei Folien schieben sich übereinander, eine cyan, eine bernstein, zusammen ergeben sie ein scharfes Bild | N |
-| 3.28 | 12:24.6 | 2.8 | E | Gone in months, and barely begun. | Der Satz groß in zwei Hälften: „GONE IN MONTHS“ cyan, zerfällt schon, „BARELY BEGUN“ golden, wächst noch | * |
+| 3.26 | 12:19.1 | 3.2 | S | And the baker doesn't trust the fast ones. | Einer der Lichtstreifen biegt doch herein und streckt ihr über die Theke eine cyan Visitenkarte hin. Die Bäckerin lehnt sich zurück und verschränkt die mehligen Arme, die Karte bleibt unberührt in der Luft | N |
+| 3.27 | 12:22.3 | 2.3 | E | That is how both can be true. | Zwei Folien, eine cyan, eine bernstein, auf jeder nur halbe Zeichen, die niemand lesen kann. Sie schieben sich übereinander und zusammen ergeben sie zwei Zeilen Schrift | N |
+| 3.28 | 12:24.6 | 2.8 | E | Gone in months, and barely begun. | Der Satz steht da, riesig in zwei Zeilen: „GONE IN MONTHS“ cyan, zerfällt schon, „BARELY BEGUN“ golden, wächst noch | * |
 | 3.29 | 12:27.4 | 2.3 | E | A head start lasts months. | Das Eis am Stiel „HEAD START“ groß in der Sonne: es schmilzt am Stiel herunter und gibt darauf eine Skala frei, JAN, FEB, MAR, APR, Tropfen fallen | N |
-| 3.30 | 12:29.6 | 2.6 | S | The baker has been waiting for years. | Eine Bank vor der Bäckerei, Moos wächst darüber, Jahre ziehen vorbei | N |
+| 3.30 | 12:29.6 | 2.6 | S | The baker has been waiting for years. | Die Türglocke der Bäckerei von vorhin, ganz nah: Ein Vogel hat sein Nest hineingebaut. Frühling, Sommer, Herbst und Winter ziehen vorbei, unten steht klein die Bäckerin und schaut zur Tür | N |
 | 3.31 | 12:32.2 | 3.0 | M | People are also where most of the money is. | Münzen rollen einen Hang hinunter und sammeln sich bei einer Gruppe von Menschen | N |
 | 3.32 | 12:35.2 | 5.1 | E | For every dollar companies spend on software, they spend about six on services. | Ein Backblech von oben: links ein Brötchen „SOFTWARE · $1“, rechts sechs „SERVICES · $6“, eins nach dem anderen landet, klein „Sequoia estimate · 2026“ | N* |
 | 3.33 | 12:40.4 | 2.2 | M | On people who get a job done. | Die sechs Brötchen richten sich auf und sind sechs Menschen bei der Arbeit | B |
@@ -281,22 +281,22 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 3.40 | 12:57.1 | 3.3 | M | You have been standing in the six dollars all along. | Du stehst klein auf einem Platz, Kamera steigt senkrecht hoch: du standest die ganze Zeit in einer riesigen aufgemalten „$6“ | N* |
 | 3.41 | 13:00.4 | 4.5 | M | If you work inside somebody else's company, you are paid for the same thing. | Rohrpost im Großraumbüro: eine Messingkapsel mit dem Lohnzettel „FOR THE RESULT“ schießt durch Glasrohre von Schreibtisch zu Schreibtisch und landet in deiner Hand | N |
 | 3.42 | 13:04.9 | 2.3 | M | A result somebody can rely on. | Die Hängebrücke von vorhin, jetzt mit allen Brettern, jemand geht sicher darüber | N |
-| 3.43 | 13:07.2 | 4.8 | E | Why does that part hold, when so little else does? | Rundherum brechen Säulen und Bögen weg, in der Mitte hält ein einziger Pfeiler und trägt weiter | N*MR |
+| 3.43 | 13:07.2 | 4.8 | E | Why does that part hold, when so little else does? | Kamera zurück: Deine Hängebrücke ist eine von vielen über derselben Schlucht. Die anderen sind aus cyan Glas, eine nach der anderen reißt und fällt in die Tiefe. Deine aus Holz und Seil schwingt und hält | N*MR |
 | 3.44 | 13:11.9 | 1.6 | S | Take the roofer. | Der Dachdecker auf dem First im ersten Licht, tief von unten, Schindeln im Streiflicht | N* |
 | 3.45 | 13:13.5 | 2.9 | M | One day, a model writes his quote. | Ein Angebot schreibt sich in cyan von selbst, Zeile um Zeile, er schaut zu und steckt den Bleistift weg | N |
 | 3.46 | 13:16.4 | 4.8 | E | But on the day a roof is finished, a good one and a bad one look the same. | Zwei völlig gleiche Häuser nebeneinander, gleiche Dächer, gleiche Sonne, „GOOD“ und „BAD“ tauschen die Plätze | N* |
 | 3.47 | 13:21.2 | 2.6 | E | The truth shows in the third winter. | Dieselben Häuser, WINTER 1, 2, 3 ziehen durch, im dritten tropft es im rechten, die Decke wölbt sich | N* |
-| 3.48 | 13:23.7 | 5.2 | E | Work like that, where the proof comes late, is where the models are still weakest. | Diagramm: waagrecht „TIME UNTIL PROOF“, je weiter rechts, desto dunkler wird das cyan Licht, rechts außen steht ein Mensch mit eigener Lampe, klein „METR · Nov 2026“ | N |
+| 3.48 | 13:23.7 | 5.2 | E | Work like that, where the proof comes late, is where the models are still weakest. | Diagramm als langer Gang: waagrecht „TIME UNTIL PROOF“, je weiter rechts, desto dunkler wird das cyan Licht, ganz rechts arbeitet ein Mensch mit Stirnlampe weiter, klein „METR · Nov 2026“ | N |
 | 3.49 | 13:28.9 | 4.4 | S | Somebody has to know the roof is tight long before the rain says so. | Seine Hand liegt auf dem Ziegel und fühlt, weit hinten steht eine Regenfront | N |
-| 3.50 | 13:33.2 | 2.0 | E | That takes experience. | Die Handlinien werden zur Höhenkarte, darin Jahre wie Bergnamen | N* |
+| 3.50 | 13:33.2 | 2.0 | M | That takes experience. | Extrem nah: ein alter Hammerstiel, in den dreißig Jahre derselbe Griff eine glatte Mulde gescheuert haben, kleine Kerben zählen die Jahre, „30 YEARS“. Seine Hand schließt sich darum und passt genau | N* |
 | 3.51 | 13:35.2 | 4.4 | E | And nobody can release a new version of experience every eleven days. | Fortschrittsbalken „EXPERIENCE 2.0“, die Anzeige sagt „30 YEARS LEFT“, daneben fliegen Updates alle „11 DAYS“ durch | N |
 | 3.52 | 13:39.6 | 3.2 | E | The story you were told had a word for the winners. | Märchenseite, Lampenlicht sucht und findet ein Wort | N |
 | 3.53 | 13:42.9 | 1.4 | E | Young. | „young“ wird golden durchgestrichen | * |
-| 3.54 | 13:44.2 | 5.8 | M | But the people behind the fastest-growing companies of all are forty-five on average. | Geburtstagstorte von der Seite, eine Kerze nach der anderen wird angezündet bis 45, das Licht füllt den Raum, „45“, Quelle klein „Azoulay et al. 2020 · USA“ | N* |
-| 3.55 | 13:50.0 | 1.4 | E | It goes further. | Kamera steigt über die Kerzen, dahinter liegt ein ganzes Feld davon | B |
-| 3.56 | 13:51.4 | 2.0 | M | Take a founder at thirty. | Saatfeld bei Dämmerung: jemand mit 30 geht durch die Reihe und sät, ein paar hohe Halme schießen auf | N |
-| 3.57 | 13:53.4 | 2.1 | M | Now take one at fifty. | Jemand mit 50 geht die Nachbarreihe | B |
-| 3.58 | 13:55.5 | 4.4 | E | The older one is almost twice as likely to build such a company. | Dasselbe Feld von oben, gezählt: neben jedem hohen Halm links stehen rechts fast zwei, „1.8×“, klein „Azoulay et al. 2020 · USA“ | B* |
+| 3.54 | 13:44.2 | 5.8 | M | But the people behind the fastest-growing companies of all are forty-five on average. | Erntefest im Abendlicht: Ein Kürbis mit kleinen erleuchteten Bürofenstern wächst und wächst, schiebt den Tisch mit der Schleife „FASTEST-GROWING“ zur Seite und füllt das Bild. Dann tritt dahinter hervor, wer ihn gezogen hat: graue Schläfen, Gießkanne, „AGE 45“, klein „average · Azoulay et al. 2020 · USA“ | N* |
+| 3.55 | 13:50.0 | 1.4 | E | It goes further. | Kamera steigt über den Kürbis, dahinter liegt ein ganzes Feld in langen Reihen | B |
+| 3.56 | 13:51.4 | 2.0 | M | Take a founder at thirty. | Eine Reihe im Feld bei Dämmerung: jemand mit 30 geht hindurch und pflanzt, Schild „30“, einzelne Kürbisse werden riesig und bekommen Fenster | N |
+| 3.57 | 13:53.4 | 2.1 | M | Now take one at fifty. | Jemand mit 50 und grauem Haar geht die Nachbarreihe, Schild „50“ | B |
+| 3.58 | 13:55.5 | 4.4 | E | The older one is almost twice as likely to build such a company. | Dasselbe Feld genau von oben, gezählt: links fünf Riesen, rechts neun, „1.8×“, klein „Azoulay et al. 2020 · USA“ | B* |
 | 3.59 | 13:59.9 | 3.2 | E | What age gives people is the slow things. | Tropfsteinhöhle im Bernsteinlicht: ein Tropfen fällt, Stalaktit und Stalagmit wachsen aufeinander zu und berühren sich, „THE SLOW THINGS“ | N* |
 | 3.60 | 14:03.1 | 2.1 | M | People who pick up when they call. | Dosentelefone an Schnüren, eines nach dem anderen wird aufgehoben | N |
 | 3.61 | 14:05.2 | 3.0 | M | A feel for where their trade really hurts. | Eine Hand tastet über eine Wand, unter ihr wird die Wand durchsichtig: genau dort ist das undichte Rohr | N |
@@ -312,15 +312,15 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene, W Hafen, C Clip (0). Ma
 | 3.71 | 14:30.1 | 5.5 | M | Sam Altman, the same man who tells people to start, gave the warning early. | Vortragsbühne von der Seite, ein Pult, zwei Scheinwerfer: der eine golden „START“, der andere rot-orange „WARNING“ | N |
 | 3.72 | 14:35.7 | 5.9 | E | Bet on the models staying weak, he told founders, and his own company will run you over. | Wetttisch mit der Karte „MODELS STAY WEAK“, eine Straßenwalze rollt darüber, alles wird flach | N* |
 | 3.73 | 14:41.5 | 1.9 | E | It keeps coming true. | Die Walze rollt weiter, hinter ihr liegen viele platte Karten | B |
-| 3.74 | 14:43.4 | 6.2 | M | Two weeks after its launch, a start-up called Anything was on track for two million dollars a year. | Ein Marktstand „ANYTHING“ schießt in 14 Kalendertagen hoch, Stoffdach, Lichterkette, „$2M A YEAR“ | N |
-| 3.75 | 14:49.5 | 2.5 | E | It sold a tool that writes software. | Eine Schreibmaschine spuckt Programm-Ziegel aus, sie stapeln sich zu einem kleinen Haus | N |
-| 3.76 | 14:52.0 | 3.8 | M | In December of twenty twenty-six, it shut that tool down. | Der Rollladen kracht herunter: „DEC 2026“, die Lichterkette geht Birne um Birne aus | N* |
-| 3.77 | 14:55.8 | 3.2 | E | The labs now sell such tools themselves. | Kamera zurück: der Stand steht als eines von hundert Regalen in einem gewaltigen Kaufhaus | N |
+| 3.74 | 14:43.4 | 6.2 | M | Two weeks after its launch, a start-up called Anything was on track for two million dollars a year. | Ein Zirkuszelt schießt in 14 Tagen hoch, jeder Tag ein Wimpel: Mast, Seile, Stoffbahnen, Lichterkette. Oben am Mast „ANYTHING“, über dem Eingang „APP BUILDER“, „$2M A YEAR“, klein „company figure · Sept 2025“ | N |
+| 3.75 | 14:49.5 | 2.5 | E | It sold a tool that writes software. | In der Manege im Scheinwerfer spuckt eine Schreibmaschine Programm-Ziegel aus, sie stapeln sich zu einem kleinen Haus | N |
+| 3.76 | 14:52.0 | 3.8 | M | In December of twenty twenty-six, it shut that tool down. | Ein Seil wird gelöst, das Zelt „APP BUILDER“ sackt in sich zusammen, die Lichterkette geht Birne um Birne aus, „DEC 2026“. Der Mast mit dem Namen bleibt stehen | N* |
+| 3.77 | 14:55.8 | 3.2 | E | The labs now sell such tools themselves. | Kamera zurück: Das zusammengefallene Zelt liegt auf dem Parkplatz vor einem gewaltigen Kaufhaus, in jedem Schaufenster steht dieselbe Schreibmaschine | N |
 | 3.78 | 14:59.0 | 4.3 | E | Whatever the next model does for free is no ground to build on. | Ein Haus auf einer Eisscholle, die Scholle bricht rundum ab | N* |
 | 3.79 | 15:03.3 | 5.3 | E | So nobody can promise you how much of your work stays, or for how long. | Garantieurkunde mit Siegel, die Felder „HOW MUCH“ und „HOW LONG“ bleiben leer | N |
 | 3.80 | 15:08.7 | 3.7 | M | What you can choose is who hands it to the machine. | Ein Einwurfschlitz im Dunkeln, von beiden Seiten nähern sich zwei Hände mit derselben Schachtel | N* |
 | 3.81 | 15:12.3 | 2.2 | M | You, or somebody else. | Ein Ärmel ist gelb, einer grau | * |
-| 3.82 | 15:14.5 | 4.0 | M | Cling to the shoebox, and every new model is bad news. | Du klammerst dich an die Schachtel mitten in hohen Wellen, jede Welle trägt einen neuen Stein | N |
+| 3.82 | 15:14.5 | 4.0 | M | Cling to the shoebox, and every new model is bad news. | Der Schlitz ist jetzt der Briefschlitz deiner Tür. Du sitzt mit dem Rücken dagegen gestemmt, die Schachtel im Arm; mit jedem neuen Stein schießt eine weitere Zeitung herein, „BAD NEWS“, der Haufen wächst dir bis zur Brust | N |
 | 3.83 | 15:18.5 | 6.5 | M | Hand it over yourself, before anyone else in your trade does, and the week it frees is yours. | Du lässt los und gibst sie hinein: fünf goldene Tage fächern sich vor dir auf wie Karten, „YOUR WEEK“ | N* |
 | 3.84 | 15:25.0 | 2.3 | S | None of this needs clients of your own. | Du gehst morgens mit vielen anderen in ein großes Bürohaus, Regenschirme, nasser Platz | N |
 | 3.85 | 15:27.4 | 3.2 | S | Your desk may stand in somebody else's company. | Eine Reihe Schreibtische im Profil, einer davon ist deiner | N |

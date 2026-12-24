@@ -10,7 +10,7 @@
 Ein echter Motion-Design-Film in flacher Editorial-Illustration, keine Diashow und keine bewegte Illustration. Jeder Satz hat ein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**. Ein Fremder ohne Ton versteht das Standbild. Jedes Standbild könnte als Plakat hängen.
 - **Gewollt:** große gestaltete Formen, 3 bis 6 Tiefenebenen mit Parallaxe, EINE Lichtquelle mit langen Schatten, Korn, extreme Maßstäbe, mutiger Anschnitt, wechselnde Perspektiven (Schnitt, genau von oben, extrem nah, Untersicht, Totale, isometrisch). Zwei Bilder hintereinander haben nie dieselbe Perspektive und nie dieselbe Aufteilung.
 - **Verboten:** Icon mit Schlagwort in der Mitte, Schrift auf leerem Verlauf, fliegende Kleinobjekte als Träger, Kreisblende als Standardlösung, Überblendung, dasselbe Bild mit anderem Zoom als „neues“ Bild, Computerspiel- oder 3D-Flug-Look, Kleinteiliges, das man am Handy nicht erkennt.
-- Die Beschreibung in `shots.md` ist der Kern des Bildes. Komposition, Licht, Nebenhandlung und Bewegung entwirfst du. Findest du etwas, das den Satz klarer oder schöner zeigt, bau das und schreib die Zeile in `docs/pictures.tsv` um (Typ und Marke behalten).
+- Die Beschreibung in `shots.md` ist der Kern des Bildes. Komposition, Licht, Nebenhandlung und Bewegung entwirfst du. Findest du etwas, das den Satz klarer oder schöner zeigt, bau das und schreib die neue Zeile (id, Typ, Bild, Marke, mit Tabulatoren wie in `docs/pictures.tsv`) nach `/tmp/claude-0/b/<name>/plan.tsv`. In `docs/` änderst du nichts, dort arbeiten mehrere gleichzeitig.
 
 ## Bewegung
 - Akzent auf das gesprochene Wort, ±2 Bilder. Anker sind Satz-ids und gesprochene Wörter (`s.r`, `s.w`, `s.we`, `spoken()`), nie Sekunden. Jedes Schlüsselwort löst sichtbar etwas aus.
@@ -29,9 +29,10 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 - Teure feste Flächen einmal malen (`plate`, `art`, `soft`, `pixels` in `memo`), Ziel unter 250 ms pro Bild in 1080p, auch in Übergängen.
 - Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut, importierst du aus dessen Teilelager (Tabelle unten).
 - Der Code wird eingecheckt: lesbar, knapp, englische Kommentare, kein toter Code. Für dich baut niemand nach.
-- Stein, Lichtspalt, Schuhschachtel, Kalenderblatt, Wochenbrot, Backblech, Eis am Stiel, Uhr, Märchenseite, Handy, große Hände und die festen Menschen kommen immer aus `lib/props.mjs`, nie selbst gezeichnet. Fehlt dort eine Haltung oder ein Parameter, bau eine Ergänzung in deinem Teilelager und nenne sie in der Abgabe.
+- Stein, Riss (`slit`), Schuhschachtel, Kalenderblatt, Wochenbrot, Backblech, Eis am Stiel, Uhr, Märchenseite, Handy, große Hände und die festen Menschen kommen immer aus `lib/props.mjs`, nie selbst gezeichnet. Fehlt dort eine Haltung oder ein Parameter, bau eine Ergänzung in deinem Teilelager und nenne sie in der Abgabe.
 - Kein Code, kein Bausatz und kein Motiv aus anderen Filmen (`films/*`), kein `git`, keine Uploads, keine weiteren Agenten, keine Änderung außerhalb von `code/` und `/tmp/claude-0/`.
-- Der Rechner hat 4 Kerne für alle: Bögen klein halten (`--w 480`, höchstens 40 Bilder je Aufruf), höchstens zwei Prozesse gleichzeitig, keine ganzen Filme rendern.
+- Der Rechner hat 4 Kerne und 15 GB für bis zu acht Leute. Vor jeden `node`- und `ffmpeg`-Aufruf kommt `/tmp/claude-0/turn` (`/tmp/claude-0/turn node render.mjs …`), das wartet auf einen freien von vier Plätzen; gib dem Befehl darum 5 bis 10 Minuten Zeitlimit. Bögen klein halten (`--w 480`, höchstens 40 Bilder je Aufruf), höchstens zwei Aufrufe gleichzeitig, keine ganzen Filme rendern.
+- Sparsam lesen: große Einzelbilder nur für Zweifelsfälle, von langen Dateien nur die Stellen, die du brauchst (`grep -n`, `sed -n`, `cut -c`). An den Bildern selbst wird nicht gespart.
 
 **Geteilte Orte.** Sie sind fertig, importiere sie aus dem Teilelager (genaue Parameter im Kopfkommentar der Funktion). Fremde Teilelager nie ändern, eine fehlende Variante baust du in deinem eigenen.
 | Datei | Funktionen | benutzt von |
@@ -39,6 +40,8 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 | `lib/sH_parts.mjs` | `harbour(ctx, t, { sun, day, cam, boat })` ganzes Hafenbild, `sun` 0 bis 1 = wie weit die Sonne aufgegangen ist, `day` 0 Nacht bis 1 goldener Morgen · `rowboat(ctx, x, y, s, { t, row, view })` du im Boot · `planet(ctx, x, y, r, { t, light })` `light` .2 = nur das eine Fünftel, 1 = ganz hell · `beach(ctx, t, { towers: (i) => 0…1, wave, wash })` die zwölf Sandtürme und die cyan Welle · `note(ctx, x, y, w, { age, gold })` die Notiz „IDEA: …“ | s1, s2c, sS |
 | `lib/s1_parts.mjs` | `street(ctx, t, { cam, mood, lit })` deine Straße: Bäckerei, Gasse mit Lieferwagen, Apotheke mit Büro im ersten Stock, Baum, Laterne. `mood` 'evening', 'night', 'rain', 'winter', 'dawn', 'day' · `bakery(ctx, t, { mood, cam })` innen mit Theke und dem einen Stuhl · `chair(ctx, x, y, s)` · `bubbleCake(ctx, x, y, s, { grow, flags, lit })` Torte aus Sprechblasen | s2a, s2c, s3a, s3b, sS |
 | `lib/s2a_parts.mjs` | `office(ctx, t, { mood, cam, lamp })` das kleine Büro über der Apotheke · `ledger(ctx, x, y, w, { ticks, tint })` Rechnungsbuch · `ropeBridge(ctx, t, { planks: (i) => 0…1, cam })` | s2c, s3a, s3b, sS |
+
+Kleinere Helfer, die es schon gibt (Kopfkommentar lesen, bevor du etwas Ähnliches neu schreibst): `kit.mjs` `aura` (Licht, das einem Umriss folgt), `halo`, `castShadow`, `seen` · `sH_parts.mjs` `stars`, `water`, `tear` (eine Seite reißt), `mic` (Mikrofon-Rakete), `doer` (Figur, die etwas greift), `sound` · `s1_parts.mjs` `workHand`, `busy` (Mensch bei der Arbeit) · `s2a_parts.mjs` `fall` (Schnee, Blüten, Regen), `rays`, `motes`, `tick`, `pencil`, `tag`, `robed`, `pistons` (die Säulen aus 2.02), `growth` (Türrahmen), `breath`.
 
 ## Prüfen (Pflicht, in dieser Reihenfolge)
 1. `node render.mjs --sheet /tmp/claude-0/b/<name>/a.jpg --from 1.01 --to 1.09 --every .5` und **den Bogen selbst ansehen**, dazu jeden Übergang alle 0,1 s (`--at`). Einzelne Bilder groß: `--snap 1.04+1.2 --out /tmp/claude-0/b/<name>`.
@@ -53,6 +56,19 @@ Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Za
 - Das wichtigste neue Wort ist nie das kleinste. Schilder und Etiketten ganz im Bild. Keine halb angeschnittenen Köpfe.
 - Menschen gehen auf sichtbarem, durchgehendem Boden, Füße rutschen nicht (`ph = Weg / (STRIDE * Höhe)`), Profil und Front klappen nie wie eine Karte um (`personT`), Unterarme und Hände sind echte Formen und berühren, was sie halten.
 - Rennen, Diagramme und Skalen lesen sich als das, was sie sind (Start, Bahnen, Achsen, Zahlen). Teilchen liegen hinter der Schrift. Zitate nie nur als Schrift auf leerer Fläche: die Szene reagiert auf die Wörter.
+
+## Lehren aus der Kritik an unserem eigenen Film (Runde 1: Hook 7,5 · Station 1 7 · Station 2a 6)
+Jeder dieser Punkte war mehrmals ein Muss-Punkt. Wer sie beim ersten Bauen einhält, spart eine Runde.
+1. **Übergänge.** Bei u = 0 steht genau das alte Bild da, bei u = 1 genau das neue: alles, was der Träger bewegt, beginnt und endet dort, wo der Shot selbst es zeichnet, gleiche Stelle, gleiche Größe, gleiche Farbe. Dazwischen nie ein leeres oder einfarbiges Bild (Schleier, Nebel, Blitz höchstens .5, etwas Erkennbares bleibt immer stehen), keine Kreisblende, kein hartes Rechteck und kein Bild im Bild, kein Sturz in eine Farbfläche. Nichts bleibt am Rand hängen, was der Träger wegschiebt.
+2. **Nichts springt.** Was kommt oder geht, braucht mindestens 3 Bilder: Schrift und Etiketten blenden oder schreiben sich, Dinge wachsen, fallen, klappen. Zwischenwerte einer Zahl, die nicht im Faktencheck stehen, gibt es nicht.
+3. **Arme.** Jeder Arm geht bis zur Schulter oder aus dem Bild. Zeichnet die Szene eigene Arme, bekommt die Figur `arms: 'none'`, hebt sie beide, `arms: 'up'`. Nie vier Arme, nie ein Ärmelstumpf im freien Bild (`palm`, `grip`, `pinch` haben `long`), der Ärmel hat die Jackenfarbe der Figur.
+4. **Ein Licht, das man sieht.** Jedes Bild hat eine erkennbare Lichtrichtung und lange Schlagschatten, auch auf Wänden und Tischen. Gleichmäßig helle oder flach blaue Wände waren jedes Mal ein Fund. Horizont oder Boden stehen vom ersten Bild an.
+5. **Der Sinn vor der Form.** Zuerst fragen: Was sieht ein Fremder ohne Ton? Ein Zeichen auf leerer Fläche, ein Diagramm ohne Ding oder ein Schild, das alles erklären muss, ist durchgefallen. Menschen, die etwas tun, und Dinge, die sich verwandeln, haben immer gewonnen.
+6. **Eigene Motive.** Verbotene Dinge (`docs/MOTION.md`, „Eigene Motive“, und `films/MOTIVE.md`) schleichen sich als Nebensache ein: Schloss, Lupe, Preisschild, leerer Stuhl, Säulenhalle mit Goldriss. Auch innerhalb des Films kein Ding zweimal in derselben Rolle; die Bögen der fertigen Stationen ansehen.
+7. **Tempo.** Höchstens drei Wechsel je Sekunde in Feeds, Reihen, Zählern und Blättern, sonst flackert es. Höchstens drei Blitze je Sekunde.
+8. **Gesichter und Köpfe** bleiben frei: keine Sprosse, kein Schild, kein Rahmen darüber.
+9. **Ein Mensch, eine Farbe.** Wer in der Szene wiederkommt, behält Mantel und Größe. Gelb und Orange trägt niemand außer dir (der Dachdecker hat seine orangebraune Latzhose).
+10. **Der Riss** (`slit`) ist eine Öffnung in Papier: waagrecht, nie als Auge, nie hochkant. `view(c)` zeichnet einen Ort dahinter, `slitPts` gibt den Umriss für Verwandlungen (nicht für Lichtflecken auf dem Boden, die sind weiche Ellipsen).
 
 ## Abgabe
 Erst abgeben, wenn du jedes Standbild als Plakat aufhängen würdest. Dann kurz: Dateien, bekannte Schwächen, Messwerte (jumps, type, speed, calm, smooth), Pfade der Bögen. Keine Selbstbenotung, das macht ein unabhängiger Kritiker.

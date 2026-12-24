@@ -7,7 +7,7 @@ Machart: Film 123 („Insider“), Jakobs bester Stil (24.12.2026). Motive: alle
 | Bedeutung | Ding | Aussehen |
 |---|---|---|
 | Modell | **Stein** (`stone`) | geschliffener cyan Edelstein in dunkler Fassung, jede Generation größer und mit mehr Facetten, leuchtet von innen |
-| Gelegenheit | **Lichtspalt** (`slit`) | mandelförmiger Spalt goldenen Lichts in dunklem Papier, Länge = Dauer, die Ränder sind Papierlider |
+| Gelegenheit | **Riss** (`slit`) | waagrechter Riss in dunklem Papier, die beiden Bögen gehen auseinander, dahinter hängen wärmere Bögen, goldenes Licht kommt als Band von unten. Länge = Dauer. Nie eine Mandel, nie hochkant: das liest man als Auge |
 | deine Arbeit | **Schuhschachtel** (`shoebox`) | Karton mit Deckel und zwölf Monatsfächern, weiße Quittungen |
 | ein neuer Dienstag | **Kalenderblatt** (`leaf`) | Abreißblock, MONDAY in Creme, TUESDAY in Gold |
 | eine Arbeitswoche | **Wochenbrot** (`loaf`) | Brot aus fünf Scheiben MON bis FRI |
@@ -42,13 +42,13 @@ Der Film darf hell sein: mindestens jedes vierte Bild spielt am Tag oder auf hel
 | Grenze | Ende von A | Anfang von B | Träger (in A als `out`) |
 |---|---|---|---|
 | H.35 → 1.01 | Riss durch die Märchenseite, dahinter goldenes Hafenlicht | dieselbe Seite heil in derselben Lage, Lampenlicht sucht „in San Francisco“ | der Riss schließt sich wie ein Reißverschluss, das Licht wird zum Lampenkegel |
-| 1.46 → 2.01 | weißes Schneefeld, Spur hört auf | Schleifbank im Dunkeln | harter Schnitt (Werbepause) |
-| 2.51 → 2.52 | Lichtspalt in der Gerichtssäule | Kalenderblatt FEB 3, 2026 fällt auf Marmor | harter Schnitt (Werbepause) |
+| 1.46 → 2.01 | dunkles Schneefeld, nur der Kopf des Mikrofons ragt noch heraus | Schleifbank im Dunkeln | harter Schnitt (Werbepause) |
+| 2.51 → 2.52 | Riss im Stapel dunkelblauer Aktenmappen, eine Hand greift ins Licht | Kalenderblatt FEB 3, 2026 segelt an einer Wand aus Gesetzbänden herunter | harter Schnitt (Werbepause) |
 | 2.79 → C1 → 2.80 | Leinwand im Hörsaal, Lage selbst wählen, `openInto([x, y, w])` aus `scenes/clip.mjs` | Clip schrumpft auf das Kalenderblatt, `setClipOut([x, y, w])` | in `scenes/clip.mjs` fertig |
 | 2.86 → 2.87 | cyan Lichtkreis (Mitte 960/470, Radius 300) | der Kreis ist die Tinte im Glas von oben, die Feder taucht hinein | der Kreis bleibt stehen, die Umgebung wechselt unter ihm |
 | 2.109 | Rollo fast unten, Streifen Licht | Winterstraße | harter Schnitt (Werbepause), gehört ganz zu s2c |
 | 2.128 → 3.01 | Reißnagel im Kommentarzettel | Fahnenstange FIRST in der Sandbank | der Nagel wird zur Fahnenstange (Mitte x 960, Fuß y 700) |
-| 3.43 → 3.44 | ein Pfeiler steht noch | Dachdecker auf dem First | harter Schnitt (Werbepause) |
+| 3.43 → 3.44 | nur deine Hängebrücke hängt noch über der Schlucht | Dachdecker auf dem First | harter Schnitt (Werbepause) |
 | 3.92 → S.01 | warme Linien laufen auf dich zu, Hand in Hand | Fassade der Apotheke in der Dämmerung | die Linien werden Efeuranken an der Fassade |
 | S.04 → S.05 | vier goldene Kalenderblätter wie Karten auf dem Tisch, von oben | Tischtelefon | harter Schnitt (Werbepause), gehört ganz zu sS |
 Harte Schnitte gibt es nur an den fünf Werbepausen. Alle anderen Übergänge sind gestaltete Verwandlungen.
@@ -57,6 +57,7 @@ Harte Schnitte gibt es nur an den fünf Werbepausen. Alle anderen Übergänge si
 Maßgeblich ist `/home/user/scenario/films/MOTIVE.md`: Was dort bei einem anderen Film steht, ist vergeben. Der Bildplan ist am 24.12. komplett dagegen geprüft. Wer ein Bild ändert, prüft es selbst dagegen.
 **Aus Film 123, hier verboten:** Goldene Tür, Ringscheibe, Punkte-Weltkarte, isometrisches Haus, zwei Sprechfenster, Krug mit Schloss, Parkbank mit Laterne und Zitat, Zirkel auf Lineal, Rennbahn mit Scheiben, Waage mit Affe, Riesenschuh mit Leine, Handschrift-Papierbahn, Hintertür-Bauplan, geprägte Buchstaben, Neongasse, Bettkante, Vorhang-Handy, Sofapaar, Datumsbanner, 3D-Wort AGENT, Prüfungssaal, Wäscheleine, KEEP-OUT-Tür, Briefkastenstraße, Klassentorte, Tresorrad, Gittertor, Pinnwand, Skyline mit Lücke, Sonnenuhr-Zebrastreifen, Mathearbeit, Schlosswand, Lupe, Zeiger mit „=“, Brille auf Test, Münzwand, Zug, Hangar, Bordkarte, Kabine, Schreibtische von oben, Sanduhr, Planschrank, Laterne als SUBSCRIBE-Knopf, Bild in Papierebenen.
 **Abgenutzt, höchstens einmal im Film und nur, wenn der Satz es nennt.** Vergeben sind: der eine leere Stuhl (1.30, besetzt in S.20), die eine Nachtstadt mit Fenstern (2.47), das eine Haus im Schnitt (2.04). Kein weiterer leerer Stuhl, keine Lupe, kein Preisschild, kein Schlüssel, keine Laterne in der Hand, kein Stempel, keine Sanduhr, kein Münzstapel, kein weiteres Haus im Schnitt. Kalenderblatt und Uhr nur in der Form aus dem Lexikon.
+**Kommt in unserem Film genau einmal vor (die Stationen entstehen gleichzeitig, also nicht anderswo benutzen, auch nicht als Nebensache):** Kerze 1.32 · Torte 1.24, wieder in S.19 · Teigglas als Balken 1.33/1.34, kleines Glas in der Hand 3.24 · Garderobenhaken 1.38 bis 1.41 · Regalgang 2.22/2.23 · Kranhaken 2.20 · Hängebrücke 2.29/2.30, wieder in 3.42/3.43 · der Stein hinter den Dächern 2.34 und 2.41 · Aktenmappen 2.51 · Setzkasten 2.64/2.67 · Sushi-Band 2.80 · Fließband 2.111 · Hörsaal 2.77/2.79, dieselbe Bühne von der Seite 3.71 · Säulen 2.02, wieder in 2.95 · Lagerfeuer 2.122 bis 2.126 · Rollo 2.109 · Knopfjacke 3.04 · Stadtplan 3.23/3.24 · Türglocke 3.08, wieder in 3.30 · Bergrutsch 3.11 · Kürbisfeld 3.54 bis 3.58 · Schnüre mit Dosen 3.60 und 3.64 · Wasser im Raum 3.65 bis 3.70 · Zirkuszelt 3.74 bis 3.77 · Briefschlitz 3.80 bis 3.82 · Eier S.24 · Schild, das sich umdreht S.25.
 
 ## Genauigkeit
 Bilder behaupten nie mehr als der Text und `../skript/faktencheck.md`. Quellen stehen klein im Bild, wo die Shotliste sie nennt (Inter 500, 26 bis 28 px, y über 885). Der Name der Podcast-Firma (Huxe) erscheint nirgends. Firmennamen nur als Schrift, keine Logos. Zukunftsszenen (2.33 bis 2.50, 2.110 bis 2.115, S.02 bis S.34) tragen einmal klein „SCENARIO“ an ihrem Anfang.
