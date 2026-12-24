@@ -239,8 +239,8 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 2.12 | 2.13 | der Papierhut rutscht riesig in den Anschnitt, dahinter geht die Küchenlampe an |
 | 2.13 | 2.14 | im selben Bild wird Haut zu Polster und Küche zu Bad, nur das Licht bleibt stehen |
 | 2.14 | 2.15 | die Kamera fährt in derselben Bewegung bis dicht an die Hand |
-| 2.15 | 2.16 | die Schlingen des Frottees werden die Stifte der Walze |
-| 2.16 | 2.17 | die Walze dreht weiter, ihr Messing wird das Abendlicht auf einer langen Hauswand |
+| 2.15 | 2.16 | aus der Kante des geklopften Tuchs klappt das Etikett heraus und wächst |
+| 2.16 | 2.17 | die gewebten Zeilen werden die Fensterreihen einer langen Hauswand im Abendlicht |
 | 2.17 | 2.18 | das letzte Fenster dreht sich um, jetzt sehen wir es von innen |
 | 2.18 | 2.19 | das Spiegelbild tritt vor und legt seine Hand über ihre |
 | 2.20 | 2.21 | der leere Schnitt des Messers wird die Kante der Glasscheibe |

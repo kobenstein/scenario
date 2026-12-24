@@ -1,5 +1,9 @@
 {
  "C5": {
+  "speaker": "NEO’s remote operator",
+  "role": "Steering NEO inside its maker’s own building",
+  "year": 2025,
+  "src": "The Wall Street Journal, with Joanna Stern",
   "file": "C5.mp4",
   "in": 0,
   "out": 5.83,
@@ -13,6 +17,10 @@
   "voice_isolated": false
  },
  "C4": {
+  "speaker": "Jesse Orrall",
+  "role": "Reporter, CNET",
+  "year": 2026,
+  "src": "CNET",
   "file": "C4.mp4",
   "in": 0,
   "out": 6.55,
@@ -26,6 +34,10 @@
   "voice_isolated": false
  },
  "C7": {
+  "speaker": "Nagireddy Sriramyachandra",
+  "role": "Films her chores for robot training, India",
+  "year": 2026,
+  "src": "AFP",
   "file": "C7.mp4",
   "in": 0,
   "out": 13.5,
@@ -39,6 +51,10 @@
   "voice_isolated": false
  },
  "C10": {
+  "speaker": "Rodney Brooks",
+  "role": "Co-founder of iRobot, maker of the Roomba",
+  "year": 2026,
+  "src": "UC Berkeley",
   "file": "C10.mp4",
   "in": 0,
   "out": 8.3,
@@ -52,6 +68,10 @@
   "voice_isolated": false
  },
  "C3": {
+  "speaker": "Brian Marquis",
+  "role": "New Hampshire",
+  "year": 2026,
+  "src": "Associated Press",
   "file": "C3.mp4",
   "in": 0,
   "out": 13.86,
@@ -73,6 +93,10 @@
   "voice_isolated": false
  },
  "C2": {
+  "speaker": "Georgena Moran",
+  "role": "Portland, Oregon",
+  "year": 2026,
+  "src": "Hello Robot",
   "file": "C2.mp4",
   "in": 0,
   "out": 7.95,
@@ -86,6 +110,10 @@
   "voice_isolated": true
  },
  "C8": {
+  "speaker": "Chifuyu",
+  "role": "Robot pilot, Tokyo",
+  "year": 2025,
+  "src": "DamiLee",
   "file": "C8.mp4",
   "in": 0,
   "out": 9.98,
@@ -103,6 +131,10 @@
   "voice_isolated": false
  },
  "C1": {
+  "speaker": "Henry Evans",
+  "role": "Speaking through a computer voice",
+  "year": 2023,
+  "src": "Hello Robot",
   "file": "C1.mp4",
   "in": 0,
   "out": 9.3,
