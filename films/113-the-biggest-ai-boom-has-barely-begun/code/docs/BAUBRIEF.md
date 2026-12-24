@@ -1,0 +1,50 @@
+# Film 113 · Brief für jeden Bau-Agenten
+
+**Zuerst Skills laden** (Skill-Werkzeug, volle Texte lesen): `anthropic-skills:scenario-motion` (Kanalstil; §9.2 „alte Engine übernehmen“ gilt hier nicht), `anthropic-skills:motion-director-gates`, `anthropic-skills:fluid-motion-design`, `anthropic-skills:world-class-motion-design`.
+**Dann lesen:** `docs/MOTION.md` ganz, deinen Teil von `docs/shots.md` (eine Zeile = ein Satz = ein Bild), `lib/kit.mjs` (Kopf und alle Signaturen), `lib/props.mjs`, den Kopf von `film.mjs` und REGELN §13 (`/home/user/scenario/regeln/REGELN.md`).
+**Dann ansehen, das ist der Maßstab:** Film 123, von Jakob am 24.12. zum besten Stil erklärt: Bögen `/tmp/claude-0/s/a1.jpg` bis `a4.jpg`, große Bilder `/tmp/claude-0/s/big/`, Bewegung `/tmp/claude-0/s/f123.mp4` (Ausschnitte mit ffmpeg als Bildstreifen holen). Wie solche Szenen gebaut sind: `/tmp/claude-0/k/films/123-ai-insiders-are-quitting/code/scenes/sH.mjs` (nur Machart lernen, keine Motive übernehmen).
+
+## Maßstab
+Ein echter Motion-Design-Film in flacher Editorial-Illustration, keine Diashow und keine bewegte Illustration. Jeder Satz hat ein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**. Ein Fremder ohne Ton versteht das Standbild. Jedes Standbild könnte als Plakat hängen.
+- **Gewollt:** große gestaltete Formen, 3 bis 6 Tiefenebenen mit Parallaxe, EINE Lichtquelle mit langen Schatten, Korn, extreme Maßstäbe, mutiger Anschnitt, wechselnde Perspektiven (Schnitt, genau von oben, extrem nah, Untersicht, Totale, isometrisch). Zwei Bilder hintereinander haben nie dieselbe Perspektive und nie dieselbe Aufteilung.
+- **Verboten:** Icon mit Schlagwort in der Mitte, Schrift auf leerem Verlauf, fliegende Kleinobjekte als Träger, Kreisblende als Standardlösung, Überblendung, dasselbe Bild mit anderem Zoom als „neues“ Bild, Computerspiel- oder 3D-Flug-Look, Kleinteiliges, das man am Handy nicht erkennt.
+- Die Beschreibung in `shots.md` ist der Kern des Bildes. Komposition, Licht, Nebenhandlung und Bewegung entwirfst du. Findest du etwas, das den Satz klarer oder schöner zeigt, bau das und schreib die Zeile in `docs/pictures.tsv` um (Typ und Marke behalten).
+
+## Bewegung
+- Akzent auf das gesprochene Wort, ±2 Bilder. Anker sind Satz-ids und gesprochene Wörter (`s.r`, `s.w`, `s.we`, `spoken()`), nie Sekunden. Jedes Schlüsselwort löst sichtbar etwas aus.
+- Kamera: `q4`, `glide` (ein Weg durch alle Punkte). Landungen `xo`, Überschwingen nur bei Schlössern, Hebeln, Stempeln. Papier ist weich, Gold ist schwer, Cyan ist Licht. Große Rückzüge 1,2 bis 1,5 s, Landung auf dem Wort.
+- Nichts steht länger als 2 s ohne sichtbare Änderung: Nebenbewegung in jeder Fläche (Licht, Stoff, Dampf, Wasser, Papier), Vorbereitung vor und Nachklang nach jeder Hauptbewegung. Höchstens ein bis zwei Hauptbewegungen gleichzeitig, der Rest ruht.
+- Übergänge: eine Form aus Bild A wird zu einer Form in Bild B (`out: { k: 'fn', fn, lead, dur }`), Träger kommt aus der Szene. Harte Schnitte nur an den Werbepausen (MR). Zeilen mit Marke B sind Beats im laufenden Shot, dafür kein neuer Shot.
+- Schnelle Stellen als `fast: (s) => [[t0, t1]]` melden, dann rendert der Endrender echte Bewegungsunschärfe (Übergänge haben sie immer).
+
+## Schrift
+Instrument Serif für Zahlen, Zitate, Titel; Inter 500/600 für Beschriftung. Zahlen und Kernwörter mindestens 90 px, gern 200 bis 500, Beschriftung mindestens 26 px, 54 px Abstand zum Rand. **Unter y 885 keine Schrift und nichts Wichtiges** (Untertitel). Schrift ist Teil des Bildes (steht im Raum, wird beschienen, geschnitten, verdeckt), kommt Wort für Wort auf der Stimme. Kein Wort doppelt, das der Untertitel ohnehin zeigt, außer es ist der Kern.
+
+## Technik
+- Canvas 2D mit `@napi-rs/canvas`. Alles ist eine reine Funktion von t, kein `Math.random`, kein `Date`. `globalAlpha` nur multiplizieren. Nichts per `if` voll einschalten: wachsen, bauen, aus einer Form entstehen lassen.
+- Teure feste Flächen einmal malen (`plate`, `art`, `soft`, `pixels` in `memo`), Ziel unter 250 ms pro Bild in 1080p, auch in Übergängen.
+- Dateien: nur deine Szene `scenes/<name>.mjs` (`export default (T, R) => [shots]`) und dein Teilelager `lib/<name>_parts.mjs`. `lib/kit.mjs`, `lib/props.mjs`, `film.mjs`, `engine.mjs`, `render.mjs`, `tools/`, `audio/` liest du nur. Orte, die ein anderer Abschnitt baut (Tabelle unten), importierst du aus dessen Teilelager. Fehlt noch etwas, bau zuerst deine übrigen Bilder.
+- Der Code wird eingecheckt: lesbar, knapp, englische Kommentare, kein toter Code. Für dich baut niemand nach.
+- Kein Code, kein Bausatz und kein Motiv aus anderen Filmen (`films/*`), kein `git`, keine Uploads, keine weiteren Agenten, keine Änderung außerhalb von `code/` und `/tmp/claude-0/`.
+- Der Rechner hat 4 Kerne für alle: Bögen klein halten (`--w 480`, höchstens 40 Bilder je Aufruf), höchstens zwei Prozesse gleichzeitig, keine ganzen Filme rendern.
+
+| Ort | gebaut in | benutzt von |
+|---|---|---|
+| Hafen, Ruderboot, Welle, Sandtürme, Planet | `lib/sH_parts.mjs` | s1, s2c, sS |
+| Straße (Bäckerei, Lieferwagen, Apotheke mit Büro darüber), Bäckerei innen mit Theke und Stuhl, Torte aus Sprechblasen | `lib/s1_parts.mjs` | s2a, s2c, s3a, sS |
+| Büro über der Apotheke, Rechnungsbuch, Hängebrücke | `lib/s2a_parts.mjs` | s2c, s3a, s3b, sS |
+
+## Prüfen (Pflicht, in dieser Reihenfolge)
+1. `node render.mjs --sheet /tmp/claude-0/b/<name>/a.jpg --from 1.01 --to 1.09 --every .5` und **den Bogen selbst ansehen**, dazu jeden Übergang alle 0,1 s (`--at`). Einzelne Bilder groß: `--snap 1.04+1.2 --out /tmp/claude-0/b/<name>`.
+2. Nach dem ersten Durchgang die zehn schwächsten Bilder ehrlich benennen und neu komponieren, dann die nächsten fünf.
+3. `node tools/check.mjs jumps VON BIS` (Dinge, die in einem einzigen Bild da, weg oder größer sind, der häufigste Fehler), `type` (Schrift im Untertitelband oder am Rand), `speed`.
+4. Ein Stück als Video in halber Größe (`--scale .5`), `python3 tools/smooth.py`, `python3 tools/calm.py`.
+
+## Lehren aus der Kritik an Film 123 (gleich richtig machen)
+- Keine Doppelbilder, wenn eine Fläche über Dinge ausblendet. Kein Licht durch Wände im ersten Bild. Schatten müssen als Schatten lesbar sein.
+- Das wichtigste neue Wort ist nie das kleinste. Schilder und Etiketten ganz im Bild. Keine halb angeschnittenen Köpfe.
+- Menschen gehen auf sichtbarem, durchgehendem Boden, Füße rutschen nicht (`ph = Weg / (STRIDE * Höhe)`), Profil und Front klappen nie wie eine Karte um (`personT`), Unterarme und Hände sind echte Formen und berühren, was sie halten.
+- Rennen, Diagramme und Skalen lesen sich als das, was sie sind (Start, Bahnen, Achsen, Zahlen). Teilchen liegen hinter der Schrift. Zitate nie nur als Schrift auf leerer Fläche: die Szene reagiert auf die Wörter.
+
+## Abgabe
+Erst abgeben, wenn du jedes Standbild als Plakat aufhängen würdest. Dann kurz: Dateien, bekannte Schwächen, Messwerte (jumps, type, speed, calm, smooth), Pfade der Bögen. Keine Selbstbenotung, das macht ein unabhängiger Kritiker.

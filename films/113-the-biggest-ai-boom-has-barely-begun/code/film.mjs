@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import { W, H, canvas, clamp, lin, finish } from './engine.mjs';
 import { timing } from './lib/timing.mjs';
 const HERE = new URL('.', import.meta.url).pathname, STRICT = process.env.STRICT === '1';
-export const SCENES = (process.env.SCENES || 'clip,sH,s1a,s1b,s2a,s2b,s2c,s2d,s3a,s3b,s3c,sS').split(',');
+export const SCENES = (process.env.SCENES || 'clip,sH,s1,s2a,s2b,s2c,s3a,s3b,sS').split(',');
 
 // the camera never stops: a slow breath over the whole picture (after the carriers, so both shots of a carrier breathe together)
 export const breath = (t) => ({ z: 1.028 + .009 * Math.sin(t * .29 + .4) + .003 * Math.sin(t * .81 + 1), x: 11 * Math.cos(t * .41 + .5 * Math.sin(t * .15)), y: 6.5 * Math.sin(t * .35 + 1.2), r: .0017 * Math.sin(t * .25 + 1.6) });
