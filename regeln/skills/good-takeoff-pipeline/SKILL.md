@@ -49,6 +49,8 @@ Schreibt Jakob „autonom“ oder „stelle alles autonom fertig“, entfallen a
 ## Modelle
 Alle Agenten laufen auf Opus 5.6 (claude-opus-5-6) mit Denkstufe max: Texter, Hook, Kritiker, Recherche, Bau (Jakob 23.12.: Fable 5.2 nirgends mehr; vorher Texter und Kritiker auf Fable 5.2). Modell im Agent-Aufruf immer ausdrücklich setzen.
 
+**Pflicht bei jedem Agenten-Aufruf (Jakob 24.12.): die Parameter `model: "opus"` und `effort: "max"` setzen.** Steht „max“ nur im Brief-Text, läuft der Agent auf der Standard-Denkstufe; das zählt nicht (so passiert bei #113-Animation). Gilt für jeden Agenten: Recherche, Texter, Hook, Kritiker, Bau, Motion-Kritik, Animationscode. Zu Beginn prüft jeder Film-Thread, dass seine eigene Hauptsitzung auf Opus 5.6 läuft (sonst umstellen), und trägt in `films/<Nr>-…/verbrauch.md` je Schritt eine Zeile ein: Schritt, Agent, Modell, Denkstufe, Tokens.
+
 ## Geräte und Ablage
 - Bauen bevorzugt in der Cloud. Am iMac nur auf der externen Platte „Jakob - 6A“ (Ordner `2026_TheGoodTakeoff`), nie Desktop, Downloads oder /tmp. Vor einer „offline“-Meldung die Geräteliste prüfen.
 - Studio-Schritte per Remote Control + Claude in Chrome am iMac; nur eine Studio-Sitzung gleichzeitig.
