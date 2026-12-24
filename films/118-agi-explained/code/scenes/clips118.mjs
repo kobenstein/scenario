@@ -7,7 +7,7 @@ import { span, smooth, lin } from '../lib/render_tools.mjs';
 export const CLIPS = {
   C7: { row: '1.11', name: 'Greg Brockman', role: 'CO-FOUNDER AND PRESIDENT, OPENAI', src: 'A16Z · SEPTEMBER 2026' },
   C1: { row: '1.15', name: 'Shane Legg', role: 'CO-FOUNDER AND CHIEF AGI SCIENTIST, GOOGLE DEEPMIND', src: 'THE STRAITS TIMES · DECEMBER 2026' },
-  C4: { row: '2.11', name: 'François Chollet', role: 'CREATOR OF THE ARC-AGI GAMES', src: 'SNORKEL AI · OCTOBER 2026' },
+  C4: { row: '2.11', name: 'François Chollet', role: 'CREATOR OF THE ARC-AGI GAMES', src: 'SNORKEL AI · OCTOBER 2026', zoom: 1.07 },
   A3: { row: '3.10', name: 'Koray Kavukcuoglu', role: 'CHIEF AI ARCHITECT, GOOGLE', src: 'GOOGLE DEEPMIND' },
   C3: { row: '6.10', name: 'Koray Kavukcuoglu', role: 'CHIEF AI ARCHITECT, GOOGLE', src: 'GOOGLE DEEPMIND' },
 };
@@ -25,12 +25,12 @@ export async function prepareClipFrames(T, t) {
 function draw(ctx, t, T, id) {
   const c = T.clip(id), q = CLIPS[id], im = count(id) ? cache.get(file(id, t, c)) : null;
   ctx.fillStyle = '#05070f'; ctx.fillRect(-W, -H, W * 3, H * 3);
-  if (im) ctx.drawImage(im, 0, 0, W, H);
+  const z = q.zoom || 1; if (im) ctx.drawImage(im, W * (1 - z) / 2, H * (1 - z), W * z, H * z);   // zoom grows from the bottom edge: crops lettering cut off at the top
   const u = smooth(span(t, c.start + .25, c.start + .9)) * (1 - smooth(span(t, c.end - .5, c.end - .05))); if (u <= 0) return;
-  ctx.fillStyle = lin(ctx, 0, 560, 0, 900, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .7 * u)]]); ctx.fillRect(-W, 560, W * 3, H);
-  const y = 772 + 16 * (1 - u); ctx.fillStyle = rgba(C.amber, u); ctx.fillRect(110, 728, 5, 100 * u);
-  text(ctx, q.name, 136, y, { size: 56, font: 'Instrument Serif', alpha: u });
-  text(ctx, q.role, 138, y + 32, { size: 20, weight: 600, alpha: u, spacing: 3 });
-  text(ctx, q.src, 138, y + 58, { size: 16, weight: 500, color: C.muted, alpha: u, spacing: 3 });
+  ctx.fillStyle = lin(ctx, 0, 520, 0, 860, [[0, rgba('#05070f', 0)], [1, rgba('#05070f', .7 * u)]]); ctx.fillRect(-W, 520, W * 3, H);
+  const y = 744 + 16 * (1 - u); ctx.fillStyle = rgba(C.amber, u); ctx.fillRect(108, 690, 6, 132 * u);
+  text(ctx, q.name, 136, y, { size: 68, font: 'Instrument Serif', alpha: u });
+  text(ctx, q.role, 138, y + 40, { size: 28, weight: 600, alpha: u, spacing: 2 });
+  text(ctx, q.src, 138, y + 74, { size: 22, weight: 500, alpha: .8 * u, spacing: 2 });
 }
 export default async (T, R) => Object.entries(CLIPS).map(([id, q]) => ({ id: q.row, draw: (ctx, t) => draw(ctx, t, T, id), out: { k: 'cut' } }));
