@@ -1,0 +1,467 @@
+These are the thirty biggest breakthroughs of artificial intelligence this year.
+
+You probably know the machine as the thing that talks back when you type.
+
+Supposedly, it can only repeat what people already wrote.
+
+But somewhere in a hospital, there's a picture of the inside of your body.
+
+A doctor looked at it once, saw nothing, and filed it away.
+
+This year, a machine looked too. What it noticed can buy you time.
+
+So what can the machine see that we can't, and what is it still blind to?
+
+Because this year, it didn't stop at pictures.
+
+It found the ink inside a scroll that cannot be opened.
+
+It found a world hiding in old photographs.
+
+And one mathematician believes that, working with a machine, he cracked the most famous unsolved problem in mathematics.
+
+If he's right, it's a proof that no human being fully understands yet.
+
+So the old story is already wrong. The machine doesn't just repeat. It finds.
+
+And the first find on this list is right under your feet.
+
+Number thirty.
+
+Earthquakes are famous for striking without warning.
+
+So researchers gave a machine recordings of the trembling ground, and not a single example of what a warning looks like.
+
+It found warning signs anyway, weeks before most of the big ones.
+
+Nobody told it what to look for. That is exactly what makes it a discovery.
+
+Twenty-nine. Dubai.
+
+You open the Uber app, the same one you'd use anywhere, and tap the same button.
+
+The car that pulls up has nobody behind the wheel. Its only driver is software.
+
+The future didn't arrive with a new app. It slipped quietly into the old one.
+
+Twenty-eight. A chemistry lab with no chemists in it.
+
+For a month, a robot chemist worked alone, deciding for itself what to try next.
+
+By the end, it had found reactions that no textbook contained.
+
+It didn't learn them from the books. The books will have to learn them from it.
+
+Twenty-seven. The plastic in your water bottle.
+
+A machine designed hundreds of tiny proteins meant to eat that plastic.
+
+Most of them worked. Some carried seventy changes at once.
+
+One day, the bottle you threw away this morning could be broken down by a protein a machine designed.
+
+Twenty-six is the strangest place to look: inside the machine itself.
+
+For years, the honest answer to what goes on in there was that nobody really knew.
+
+Now researchers can find a single idea inside one of these machines, like the Golden Gate Bridge, and turn it up.
+
+The thing that looks everywhere is finally being looked into.
+
+And if we can look inside the machine, can the machine look inside us?
+
+Twenty-five. The DNA in every one of your cells.
+
+A machine read a million letters of DNA at once.
+
+Inside that stretch, it traced how one single change sets off a blood cancer.
+
+Not just where the fault sits. How it does the harm.
+
+Twenty-four. Materials that carry electricity without losing any of it on the way.
+
+In a single day, a machine sifted through millions of crystals.
+
+It pointed to a handful of new ones.
+
+That's the lab's claim, not yet confirmed. And all of them only work in extreme cold.
+
+The materials are a maybe. The speed is not.
+
+Twenty-three. A vaccine drawn up by a computer.
+
+Not against one coronavirus. Against the whole family.
+
+In its first test in people, it proved safe.
+
+If it also protects, the next coronavirus may meet a vaccine that was ready before it arrived.
+
+Twenty-two. Lungs that slowly scar and stiffen.
+
+Software found a target in the body that nobody had ever linked to that disease.
+
+The drug aimed at it is now in its final trials.
+
+Usually, a person has the hunch and a machine helps test it. This time, the hunch came from the machine.
+
+Twenty-one. The deep ocean.
+
+Sperm whales talk to each other in short bursts of clicks.
+
+Listening to those bursts, an algorithm heard something no human ear had caught. Vowels.
+
+Sperm whales have vowels.
+
+But hearing a vowel is not the same as understanding a word. Nobody, human or machine, knows what they are saying.
+
+So the machine can look where we can't. Under the ground, inside our cells, deep in the sea.
+
+But finding is one thing. Can it make something that has never existed?
+
+Number twenty. The answer starts with something very old.
+
+Biologists usually compare genes by their letters.
+
+This machine compared the shapes of millions of proteins instead.
+
+Among them, it spotted a tiny gripper for DNA, apparently older than CRISPR, the tool scientists use to edit genes.
+
+A tool we thought we knew may have an ancestor. It was found by its shape, not its spelling.
+
+Nineteen. An operating room.
+
+A tumour the size of a pea sits close to the nerves that carry sight.
+
+While surgeons removed it, software followed those nerves on the video, frame by frame.
+
+It never touched the patient. It just kept showing the surgeons where those nerves were.
+
+The first patient was Rhys Hibbert. He woke up, and he could see the room clearly.
+
+Eighteen. And yes, it can make things.
+
+A machine wrote a virus. Not one that harms people. A virus that only attacks bacteria.
+
+It wrote out the entire genetic code. Sixteen of its designs worked.
+
+They even killed bacteria that had fought off the natural virus.
+
+Nature never made these. A machine did.
+
+Seventeen. The back seat of a car with nobody up front.
+
+Half a million times a week, someone climbs in and lets software see the street for them.
+
+Each ride means a person decided to trust a machine with their life.
+
+The machine had to learn the street. We had to learn to let go.
+
+Sixteen. A blood cancer, and medicines we already have.
+
+A machine built to work like a research partner looked through existing drugs.
+
+It suggested some old ones as weapons against this cancer.
+
+In real cancer cells, some of them worked.
+
+The idea came from the machine. The proof came from the lab.
+
+So if the ideas start coming from the machine, what's left for us?
+
+Fifteen. A girl who walked on her toes.
+
+As a child, Kyra Benton started walking on her toes. By her teens, she needed a wheelchair.
+
+Nobody could tell her why.
+
+Then a machine re-read hundreds of medical cases that no one had ever solved.
+
+In eighteen of them, it found an answer that doctors confirmed.
+
+Kyra's was one. Just before she turned twenty-eight, she learned the reason: one typo, in one gene.
+
+For most of her life, her illness had no name. Now it does.
+
+Fourteen. Germs that shrug off our antibiotics.
+
+A machine searched through billions of molecules that could exist, and picked out one.
+
+In wounds on mice, that molecule cut one of these superbugs a hundredfold.
+
+No human could ever have searched a pile that size.
+
+Thirteen. The little padlock next to a web address.
+
+It's what keeps your bank login private.
+
+This year, two labs said their machines had spotted hidden cracks behind it.
+
+They haven't shown those cracks. So for now, they're a claim.
+
+What is confirmed is the response. The web is changing its locks years ahead of schedule.
+
+A threat nobody has seen, and a fix already on its way.
+
+Twelve. A coastline in storm season.
+
+A weather machine now gives an extra day of warning before a hurricane.
+
+A day is enough to board up the windows, fill the car, and get your grandmother out.
+
+And once, it flagged a storm a full week before that storm had even formed.
+
+It saw a hurricane that didn't exist yet.
+
+Eleven. The maths of flowing water.
+
+The equations for how water moves hide a famous open question: can they break?
+
+A rumour started going around.
+
+Ten thousand machines went chasing it at once. Within days, they found how the maths breaks.
+
+Who deserves the credit is still being fought over.
+
+And one name from that rumour will come back, at the very top of this list.
+
+Hidden cracks. A fight over credit. When discoveries start to matter, people start guarding them.
+
+So far, the machine has found things and made things. But what happens when it looks at something experts were completely sure of, and disagrees?
+
+Number ten. The night sky, in old photographs.
+
+Old NASA pictures had been sitting in an archive.
+
+Nolan Koblischke ran a machine through them.
+
+On its own, no single picture showed anything unusual.
+
+So the machine stacked them, one on top of another, until the faint light added up and something stood out.
+
+A world. About a third as wide as Pluto.
+
+Astronomers agree it's real. Whether it counts as a dwarf planet is still only a claim.
+
+Nobody pointed a telescope anywhere new. A world turned up in an archive.
+
+Nine. A grandmother who lost her voice.
+
+Mary, a nurse, can no longer speak.
+
+A chip in her brain now turns the words she wants to say into sound.
+
+And the voice isn't a robot's. It's her own, rebuilt from a home video.
+
+The first sentence she chose was: "Okay, I have a lot to say."
+
+Then she called her grandchildren.
+
+On the other end of the line, they heard her voice.
+
+For now, it's one woman, and the result is still a claim. But it's one woman with a lot to say.
+
+Eight. A scan filed as normal.
+
+Doctors had looked at these scans of the belly and seen nothing wrong.
+
+A machine went back through them. In nearly three out of four cases, it saw pancreatic cancer already there.
+
+About sixteen months before it was found.
+
+So far, that's looking backwards, at old scans. The real test is the next scan, not the last one.
+
+But if it holds up, the word "normal" will change. It won't just mean a doctor saw nothing. It will mean a machine saw nothing too.
+
+Seven. A plan that was supposed to take five years.
+
+Fermat's Last Theorem is one of the most famous proofs in history. It took humanity centuries.
+
+Kevin Buzzard leads the project to rebuild that proof so that a computer can check every step.
+
+That way, no step has to be taken on trust.
+
+His team planned five years for it.
+
+A machine did it in eleven days.
+
+Buzzard didn't take the machine's word for it. He checked its version himself.
+
+It holds.
+
+The man who planned those years is the one who confirmed those days.
+
+Six. A puzzle about dots.
+
+For eighty years, experts believed a neat, tidy grid was the best possible answer.
+
+A machine found patterns of dots that beat it.
+
+The experts weren't careless. The tidy answer simply looked right.
+
+The machine doesn't care what looks right. Only what works.
+
+Which leaves an uncomfortable question. How many of our other tidy answers are only tidy?
+
+Five. A flaw nobody could find.
+
+A machine that hasn't been released yet read through code belonging to the people who defend our computers.
+
+There, it found a bug that had been hiding for twenty-seven years.
+
+A child born the year that bug slipped in would be a grown-up by now.
+
+In one of the big web browsers alone, its finds led to hundreds of fixes.
+
+A machine that finds holes could just as easily help someone break in.
+
+This time, the defenders had it first.
+
+Four. A machine that helps build the next machine.
+
+This year, auditors took a close look at one lab.
+
+They found the lab's own machine was nearly doubling the lab's pace at building the next one.
+
+People have worried about that loop for years. Machines speeding up the making of machines.
+
+So the lab delayed its next training run, the step where a new, bigger machine gets built.
+
+There's no villain in this story. There's a race.
+
+Every lab fears falling behind the others. So every lab has a reason to rush, even when nobody wants to.
+
+That's why this delay matters. An outside check changed a decision inside the race.
+
+It's still one lab and one delay. A race doesn't stop because one runner slows down.
+
+The power to change that sits with the labs, their auditors, and the governments that write the rules.
+
+And the fix is within their reach. Make outside checks the rule for everyone, and waiting stops being a disadvantage.
+
+Not every big headline this year was true. Three of the loudest weren't.
+
+"Artificial general intelligence has arrived." One machine scored almost a hundred percent on a famous reasoning test. But only with its maker's own setup. On the standard setup, it scored sixty-three percent.
+
+"A brain chip made a blind person see." Nobody received that sight implant this year.
+
+"A famous lab's drug spin-off starts human trials." By mid-December, none had been announced or registered.
+
+The real list doesn't need any of that. It's strange enough as it is.
+
+That leaves three.
+
+One was hidden for almost two thousand years. One is waiting in a clinic near you. And one took a hundred and sixty-seven years.
+
+All three point at the one thing the machine still can't see.
+
+Number three. A scroll burned by a volcano.
+
+Almost two thousand years ago, Vesuvius buried it and turned it to charcoal.
+
+Try to unroll it, and it crumbles.
+
+So it was scanned without ever being opened.
+
+Inside, the ink is almost invisible against the charcoal.
+
+A machine learned to spot it anyway.
+
+Then people did the rest. Scholars read the words.
+
+Words nobody had read since the day the mountain exploded.
+
+The paper describing it is still waiting for other experts to review it.
+
+But notice the split. The machine found the ink. People found the meaning.
+
+Two. Back to that picture of your body.
+
+In Malmö, in Sweden, Kristina Lång has led a breast screening trial for years.
+
+Her reason isn't wonder. It's workload. There aren't enough doctors to read all the pictures.
+
+So a machine reads them too.
+
+Without the machine, screening caught about seventy-four of every hundred cancers. With it, about eighty.
+
+And it didn't call more healthy women back by mistake.
+
+It still misses about one in five.
+
+Any health system that is short of doctors can learn from that.
+
+The people running the trial are careful about who stays in charge.
+
+[CLIP C3]
+
+So the machine looks. A person decides.
+
+And whether your clinic works this way next year isn't up to the machine. It's up to the people who run your health system.
+
+Number one. A single, careful sentence.
+
+Levent Alpöge wrote that he believed that, working with a machine, he had discovered a proof of the Riemann Hypothesis.
+
+He didn't write that he had proved it. He wrote that he believed he had.
+
+His was the name in that rumour at number eleven.
+
+The Riemann Hypothesis is a guess about prime numbers, the numbers you can only divide by one and by themselves.
+
+They seem to turn up at random. Riemann guessed that, underneath, they follow a hidden order.
+
+For a hundred and sixty-seven years, nobody could prove him right.
+
+So did a machine really crack the most famous unsolved problem in mathematics?
+
+Not alone. A man and a machine built the proof together.
+
+A computer has checked it, step by step. So far, it holds.
+
+And not one human being fully understands it yet.
+
+For thousands of years, a proof was something a person could follow from start to finish. That's how you knew why it was true.
+
+This one, so far, only a computer can follow.
+
+The finding is no longer only ours. The understanding still is.
+
+The strongest objection to this whole list is a fair one.
+
+The machine didn't choose a single one of these problems. People did.
+
+People built it, aimed it, and judged what came back. Without them, it would have found nothing.
+
+All of that is true.
+
+But plans measured in years shrank to days. Scans called normal weren't. Answers experts were sure of fell.
+
+People still choose the questions. This year, the machine found answers its own makers couldn't.
+
+That makes it more than a tool. It makes it a partner, one that can't yet explain what it found.
+
+So what can the machine see that we can't?
+
+Warnings in the ground. Vowels in the sea. Cancer in a normal scan. Ink on charcoal. A proof.
+
+And what is it still blind to? What any of it means.
+
+It can't tell you what that picture means for your life. It can't say what the scroll meant to the people who wrote it. It can't yet explain the proof in a way a person understands.
+
+So what would a good twenty twenty-seven look like?
+
+The machine will find more. That part is coming either way.
+
+A good year is one where we understand more of what it finds.
+
+Where a doctor still makes the call, with more time to make it.
+
+Where a lab still waits when the evidence says wait.
+
+Where the proof gets understood, by people.
+
+And where you stop asking the machine only for answers, and start asking what its answers mean.
+
+This was the year artificial intelligence stopped talking and started discovering.
+
+It can find the ink now. Reading it is still up to you.

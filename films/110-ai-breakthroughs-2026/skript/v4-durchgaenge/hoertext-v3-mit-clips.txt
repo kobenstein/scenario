@@ -1,0 +1,526 @@
+0:00  The thirty biggest breakthroughs of artificial intelligence this year start with one word.
+
+0:06  You're in a clinic, still in the paper gown.
+
+0:09  The doctor studies a picture of the inside of your body.
+
+0:12  Then comes the word you were hoping for. Normal.
+
+0:15  It's the best word in medicine.
+
+0:17  The picture goes into a file.
+
+0:19  You get dressed. You drive home. You stop thinking about it.
+
+0:23  This year, a machine went back through files like that.
+
+0:26  In pictures doctors had called normal, it found cancer. Many months early.
+
+0:32  Which leaves a question you can't shake. If normal can be wrong, what else did we miss?
+
+0:38  A lot, it turns out.
+
+0:40  A scroll, burned by the volcano that buried Pompeii. Too fragile to unroll.
+
+0:46  This year, people read words from inside it.
+
+0:49  The most famous unsolved problem in mathematics.
+
+0:52  This year, a man and a machine may have cracked it.
+
+0:56  Those are three of the thirty.
+
+0:58  And the first one is right under your feet.
+
+1:02  Number thirty. The ground.
+
+1:05  Earthquakes are famous for one thing. They strike without warning.
+
+1:10  So researchers gave a machine records of trembling ground. They showed it no example of a warning at all.
+
+1:17  It found warning signs anyway.
+
+1:20  Nobody told it what to look for. That's what makes it a discovery.
+
+1:24  It looked back at five big quakes that had already struck.
+
+1:28  Before three of them, the signs were there. Weeks ahead.
+
+1:32  "Without warning," we always said. The ground had been warning us.
+
+1:38  Twenty-nine. The deep ocean.
+
+1:41  Sperm whales talk to each other in short bursts of clicks.
+
+1:45  To us, it always sounded like clicking. Nothing more.
+
+1:49  In September, Gašper Beguš, a Berkeley linguist who studies these whales, disagreed.
+
+1:56  [ORIGINAL CLIP, Gašper Beguš, Linguist, UC Berkeley; Linguistics Lead, Project CETI, 4 s: "And what we found is actually that these clicks are not clicks."]
+
+2:01  An algorithm listened to a thousand of those bursts.
+
+2:04  What the whales are saying is still a mystery, to us and to the machine.
+
+2:09  But it heard something no human ear had caught.
+
+2:13  Every human language builds its words out of a few small sounds.
+
+2:17  Vowels.
+
+2:18  Sperm whales have vowels.
+
+2:21  Twenty-eight. A chemistry lab with no chemists in it.
+
+2:26  For a month, a robot chemist worked alone. Nobody stood over its shoulder. It decided for itself what to try next.
+
+2:34  By the end, it had found four chemical reactions that no textbook contained.
+
+2:40  It didn't learn them from the books. The books will have to learn them from it.
+
+2:45  Twenty-seven. A vaccine drawn up by a computer.
+
+2:50  Coronaviruses keep changing. A vaccine for one may miss the next.
+
+2:55  This one isn't aimed at one coronavirus. It's aimed at the whole family behind SARS and COVID.
+
+3:02  In its first test in people, it proved safe. Whether it protects is the next question.
+
+3:07  If it does, the next coronavirus may meet a vaccine that was ready before it arrived.
+
+3:14  Twenty-six. The plastic bottle you threw away this morning.
+
+3:20  Proteins are the tiny workers inside every living thing. They digest, they build, they break things down.
+
+3:27  A machine designed six hundred tiny proteins meant to eat that kind of plastic.
+
+3:32  Two out of every three worked.
+
+3:35  One day, that bottle could be eaten by a protein no living thing ever made.
+
+3:41  Twenty-five. Lungs that slowly scar and stiffen.
+
+3:46  Every breath gets a little harder.
+
+3:48  Software found a weak spot a drug can aim at. Nobody had ever linked it to this disease.
+
+3:54  The drug built to hit it is now in its final trials. That's the last step before a drug can reach patients.
+
+4:01  Usually, a person has the hunch and a computer helps test it. This time, the hunch came from the computer.
+
+4:08  Twenty-four. The price of a thought.
+
+4:12  Early last year, getting a machine to answer one PhD-level science question cost about thirty cents.
+
+4:19  This year, a model matched that answer for a tiny fraction of a cent.
+
+4:24  Picture a new car with a fifty-thousand-dollar sticker.
+
+4:28  Now picture the same car for sixty-nine dollars. That's how far the price fell.
+
+4:33  And that's why serious artificial intelligence keeps turning up free, inside apps you already have.
+
+4:40  Twenty-three. An operating room.
+
+4:44  A tumor the size of a pea sits right against the nerves that carry sight.
+
+4:49  Here, a few millimeters decide everything. One wrong cut, and the patient could go blind.
+
+4:56  While surgeons removed it, software followed those nerves on the video, frame by frame. It kept showing the surgeons where those nerves were.
+
+5:05  Its first patient was Rhys Hibbert. He woke up, and he could see the room clearly.
+
+5:11  Twenty-two. Wires that waste nothing.
+
+5:15  Every wire in your house loses a little power as heat. A superconductor loses none. The catch: it only works in deep cold.
+
+5:25  In a single day, a machine sifted through millions of crystals.
+
+5:29  Out of millions, it pointed to four new superconductors.
+
+5:34  Twenty-one. A girl who walked on her toes.
+
+5:38  As a child, Kyra Benton started walking on her toes. By her teens, she needed a wheelchair.
+
+5:45  Nobody could tell her why. Imagine hearing that as a teenager.
+
+5:50  Then a machine re-read hundreds of medical cases that no one had ever solved.
+
+5:55  In eighteen of them, it found an answer that doctors confirmed.
+
+6:00  Kyra's was one. Just before she turned twenty-eight, she learned the reason. One typo, in one gene.
+
+6:08  For most of her life, her illness had no name. Now it does.
+
+6:13  Catherine Brownstein, a geneticist at Boston Children's Hospital, remembers how her team knew the machine was ready.
+
+6:21  [ORIGINAL CLIP, Catherine Brownstein, Scientific director, Gene Discovery Core, Manton Center for Orphan Disease Research, Boston Children's Hospital, 8 s: "When we had given it 20 solved cases and it got 19 correct, but when we looked at the one that hadn't gotten correct, we were wrong."]
+
+6:30  How many answers like hers are still sitting in a file?
+
+6:35  Twenty. Inside the machine itself.
+
+6:39  For years, even the people who build these systems couldn't say what happens in there. Now they can point to a single idea inside one, like the Golden Gate Bridge.
+
+6:49  Turn that one idea up, and the machine won't stop talking about the bridge.
+
+6:54  If machines are going to find things for us, it helps to see what they're thinking.
+
+6:59  Nineteen. A virus on our side.
+
+7:03  A machine wrote a virus. Not one that harms people. A virus that only attacks bacteria, the kind of help we may need when antibiotics stop working.
+
+7:13  It wrote out the entire genetic code. Sixteen of its designs worked.
+
+7:18  They even killed bacteria that had fought off the natural virus.
+
+7:22  Nature never made them. A machine did.
+
+7:25  Eighteen. A robot on two legs.
+
+7:29  For years, a robot that walks like you was something you only saw in a video.
+
+7:35  Last year, one Chinese company shipped more than fifty-five hundred of them.
+
+7:39  Real sales, not a demo reel.
+
+7:42  Picture them walking out of the factory, one after another.
+
+7:46  This summer, that company became the first maker of humanoid robots to go public in mainland China.
+
+7:53  The walking robot has left the video. Now it has a price tag.
+
+7:58  Seventeen. A puzzle for pencil and paper.
+
+8:01  Scatter some dots. How many pairs can you get exactly one inch apart?
+
+8:07  For eighty years, experts thought a neat, tidy grid was the best you could do. Then a machine found messier patterns, and they beat it.
+
+8:16  How many of our other tidy answers are only tidy?
+
+8:21  Sixteen. A car with nobody up front.
+
+8:25  Tonight in Phoenix, someone will climb into a car with no driver, and let software watch the street for them.
+
+8:32  No hands on the wheel. No feet on the pedals.
+
+8:35  In a talk at Stanford, Waymo's co-chief executive, Tekedra Mawakana, named the question she always asked herself.
+
+8:44  [ORIGINAL CLIP, Tekedra Mawakana, Co-CEO, Waymo, 15 s: "The question in the back of my mind always was, what would it take for people to trust technology, given that every person I'd ever met would say to me, "My cell phone constantly drops. How is this gonna work?""]
+
+9:00  This year, rides like that passed nine hundred thousand a week. Paid rides, in fifteen American cities, from Phoenix to Miami.
+
+9:09  Not in a test. In ordinary traffic.
+
+9:12  Every one of those rides is a person handing their life to a machine. And getting out at the other end.
+
+9:20  Fifteen. A giant you can download.
+
+9:23  This year, a lab in China released a huge artificial intelligence model that anyone can download.
+
+9:30  The rules for using it fit in three short paragraphs. The same rules people use for weekend hobby projects.
+
+9:37  A US government test center put it about eight months behind the best American models.
+
+9:42  Near the top, and a hospital can run it on its own computers.
+
+9:46  Your medical records never have to leave the building.
+
+9:50  Fourteen. Germs that shrug off our antibiotics.
+
+9:54  A machine searched through forty-six billion molecules that could exist. Most of them have never been made by anyone.
+
+10:02  It picked out one.
+
+10:03  In mice with infected wounds, that one molecule left a hundred times fewer germs.
+
+10:10  Thirteen. Your kid's math tutor.
+
+10:13  Would you want a machine writing to your child?
+
+10:17  Picture a kid in a British classroom, stuck on a math problem. A message from the tutor pops up.
+
+10:24  The tutor is a real person. But the words were drafted by a machine.
+
+10:29  In ten ordinary public schools, that happened almost a hundred thousand times.
+
+10:35  Nineteen times out of twenty, the tutor sent the draft without changing a word.
+
+10:40  By its maker's count, it made mistakes about as rarely as expert tutors.
+
+10:45  Did the kids learn more? On the outside exam, no more than kids with no tutor at all.
+
+10:51  The machine doesn't teach better than a person. It writes the first draft. And a person still decides what your child reads.
+
+11:00  Twelve. A recipe that kept failing.
+
+11:03  A machine came up with a new way to build a shape found in many medicines.
+
+11:08  Snip one atom out of a molecule. Stitch two common pieces together.
+
+11:13  Robots ran the plan. Three hundred and eighty-four tries. Almost every one failed.
+
+11:20  Two ingredients clashed. Neither the people nor the machine had seen it coming.
+
+11:25  A month later, the team says, it worked six times out of seven.
+
+11:30  Eleven. The math of flowing water.
+
+11:33  The same equations describe everything from the tap in your kitchen to an ocean wave.
+
+11:39  Picture a tiny whirlpool in that water, spinning faster and faster, until the math says it spins infinitely fast.
+
+11:47  Real water can't do that. If the equations say it can, they have broken.
+
+11:52  Nobody knew if that could ever happen. This year, ten thousand programs went after it at once.
+
+11:59  In four days, they found how it breaks.
+
+12:02  Twenty down, ten to go. Each of these breakthroughs could help every family, or just a handful of people. This channel is here so that superintelligence ends up being good for everyone. Are you with us? Then subscribe.
+
+12:17  Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+12:25  Before the top ten, two headlines you may have seen this year. Neither one held up.
+
+12:31  "Artificial general intelligence has arrived," said the first. Its near-perfect score on a famous puzzle test came from the maker's own setup.
+
+12:41  Under the standard rules, it scored sixty-three percent. Fewer than two out of three. Good, but a long way from the headline.
+
+12:50  "A brain chip will soon let blind people see," said the second. Nobody received that sight implant this year.
+
+12:57  Loud claims make it harder to see the real ones.
+
+13:01  And the real list doesn't need any of that. It's strange enough as it is.
+
+13:06  The top three are stranger still. One was buried by a volcano. One is a hundred and sixty-seven years old.
+
+13:14  And one begins with that word from the clinic.
+
+13:18  Ten. Too few doctors.
+
+13:21  In Sweden, there aren't enough doctors to read every mammogram twice.
+
+13:26  If your wife, your sister or your mother goes for one, someone has to read the picture.
+
+13:32  In Malmö, Kristina Lång leads a screening trial that tests a way out.
+
+13:37  So a machine reads them too.
+
+13:40  One of the researchers on the trial explains who still makes the call.
+
+13:45  [ORIGINAL CLIP, Jessie Gommers, Co-author of the MASAI study, Radboud University Medical Center, 7 s: "The breast radiologist was still the one who made the final recall decision. So at this point, AI is not taking over."]
+
+13:53  This year, the trial reported its answer.
+
+13:56  Without the machine, screening caught about seventy-four of every hundred cancers.
+
+14:02  With it, about eighty, without calling more healthy women back by mistake.
+
+14:07  That's six more women, out of every hundred with cancer. Found.
+
+14:12  Nine. The force inside every atom of your body.
+
+14:17  At the center of every atom sits a tiny core. Something holds it together.
+
+14:23  Without that grip, the center of every atom in your body would fly apart.
+
+14:28  Physicists have equations for that force. But nobody had ever proved that those equations truly add up.
+
+14:35  This year, a system built by an artificial intelligence company wrote a proof that they do.
+
+14:41  Five of the world's leading physicists, led by the Nobel Prize winner David Gross, checked it.
+
+14:47  They are independent, and in November they said it holds.
+
+14:51  But they also said they don't fully understand it yet.
+
+14:55  A machine wrote it.
+
+14:57  Eight. A coastline in storm season.
+
+15:01  If you live near the water, you know what one day is worth.
+
+15:05  A weather model now gives an extra day of warning before a hurricane.
+
+15:09  A day is enough to board up the windows, fill the car, and get your family out.
+
+15:14  And once, it flagged a storm a full week before that storm had even formed.
+
+15:19  It saw a hurricane that didn't exist yet.
+
+15:23  Seven. A plan that was supposed to take five years.
+
+15:27  Fermat's Last Theorem took humanity three and a half centuries to prove.
+
+15:32  Most proofs are trusted because experts say they're right. A computer-checked proof needs nobody's word.
+
+15:39  But for a computer, every step has to be spelled out. Nothing can be skipped.
+
+15:44  Kevin Buzzard leads the project to rebuild Fermat's proof, so that a computer can check every single step.
+
+15:51  His team planned five years for it.
+
+15:55  Then a machine took a run at it. Buzzard went through its version himself.
+
+15:59  It holds.
+
+16:00  The machine had needed eleven days.
+
+16:03  On a podcast released in December, Buzzard was asked how he took the news.
+
+16:09  [ORIGINAL CLIP, Kevin Buzzard, Professor of Pure Mathematics, Imperial College London; leads the Lean formalisation of Fermat's Last Theorem, 6 s: "I was, I was over the moon because it saved me a job, right? It was great."]
+
+16:15  Six. The little padlock next to a web address.
+
+16:21  It's what keeps your bank login private. Your messages, too.
+
+16:25  This year, two labs said their artificial intelligence had spotted hidden cracks behind it.
+
+16:31  The cracks themselves are still secret.
+
+16:33  But nobody is waiting to find out. Changing the locks of the whole internet is a huge job.
+
+16:40  And the finish line just moved two years closer.
+
+16:43  Five. The research your doctor relies on.
+
+16:47  Every new cancer treatment is built on studies that came before it.
+
+16:52  Your doctor can't read every one of them. Nobody can.
+
+16:56  This year, a machine read millions of those cancer studies.
+
+17:00  It looked for the writing fingerprints of paper mills. Those are businesses that sell fake research.
+
+17:06  It can't prove that a paper is fake. It only says how likely that is.
+
+17:11  Three journals now run it on new papers, before any expert reviews them.
+
+17:16  In the early two thousands, about one paper in a hundred carried those fingerprints.
+
+17:21  By twenty twenty-two, about one in six.
+
+17:25  Four. A grandmother who lost her voice.
+
+17:29  Mary, from Michigan, can hardly speak anymore.
+
+17:33  So far, she is the only person with this brain chip.
+
+17:36  It turns the words she wants to say into sound.
+
+17:39  And the voice isn't a robot's. It's her own, rebuilt from a home video.
+
+17:44  The first sentence she chose was: "Okay, I have a lot to say."
+
+17:49  And she does. Here she is in a recording the chip's maker released in September.
+
+17:55  [ORIGINAL CLIP, Mary, First participant in the Paradromics Connexus brain-computer interface study (Michigan), 5 s: "I love the change of seasons in Michigan, and my favorite one is the fall."]
+
+18:01  Then she called her grandchildren.
+
+18:03  On the other end of the line, they didn't hear a machine. They heard their grandmother. In her own voice.
+
+18:11  Three. A scroll, burned by the volcano that buried Pompeii.
+
+18:16  Almost two thousand years ago, the eruption turned it to charcoal.
+
+18:21  The last person to read it all lived before the eruption.
+
+18:25  Since then, every attempt to read it has destroyed a piece of it.
+
+18:29  So how do you read a book you can't open?
+
+18:32  You scan it, still rolled up.
+
+18:35  Inside, the ink is almost invisible against the charcoal. Black on black.
+
+18:40  But a machine learned to spot the ink anyway. Then scholars checked every line.
+
+18:46  This year, the scroll was read from beginning to end. And this time, nobody touched it.
+
+18:53  It's a book about how to live a good life.
+
+18:55  And more than six hundred scrolls like it are still sealed.
+
+19:00  Two. The most famous unsolved problem in mathematics.
+
+19:04  It's about prime numbers, the numbers you can only divide by one and by themselves.
+
+19:10  They are the building blocks of every whole number. They even help guard that little padlock next to your bank's web address.
+
+19:17  They seem to turn up at random. A mathematician named Riemann guessed that, underneath, they follow a hidden order.
+
+19:25  For a hundred and sixty-seven years, nobody could prove him right. Generations of the best mathematicians tried.
+
+19:33  There is a million-dollar prize for the first person who proves it.
+
+19:37  A lot of mathematics simply assumes he was right.
+
+19:41  This year, the mathematician Levent Alpöge built a proof, working with a machine.
+
+19:46  So did a man and a machine really crack it?
+
+19:51  The proof is written as code, for a computer. Independent checkers ran it, step by step, and every step holds.
+
+19:59  One expert put it this way: "Honestly the chance that anything is fishy here is approximately zero."
+
+20:06  What's missing is the human part. Written versions now exist, but mathematicians are still checking them.
+
+20:13  And the prize goes only to a proof that people understand. So officially, the problem is still open.
+
+20:20  Martin Bridson heads the institute that awards that prize. In November, he described where things stand.
+
+20:28  [ORIGINAL CLIP, Martin Bridson, President, Clay Mathematics Institute; Whitehead Professor of Pure Mathematics, University of Oxford, 9 s: "We have a Lean verification that says the Riemann hypothesis is solved, is true, but we don't have a human understanding of why that is yet."]
+
+20:38  After more than a century and a half, a machine has checked the proof. Now it's waiting for us to catch up.
+
+20:46  Number one. That word from the clinic. Normal.
+
+20:50  Pancreatic cancer is the one that is almost always found too late.
+
+20:55  Many people over forty have had a scan of their belly, for something else entirely. Maybe you have too.
+
+21:02  Those scans are still on a server.
+
+21:05  Doctors had looked at scans like these and seen nothing wrong.
+
+21:08  Somewhere in those files were people who had been told they were fine.
+
+21:12  Normal. Into the file.
+
+21:15  Then a machine went back through them. Scan after scan.
+
+21:20  The cancer that is almost always found too late was already there, in the file.
+
+21:26  On a podcast in May, Ajit Goenka, the Mayo Clinic radiologist who led that work, explained why doctors miss it.
+
+21:34  [ORIGINAL CLIP, Ajit Goenka, Radiologist, Mayo Clinic; lead author of the REDMOD study (Gut, 22 April 2026), 10 s: "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper."]
+
+21:46  Of the people who were later diagnosed, it saw the cancer in nearly three of every four.
+
+21:51  About sixteen months before anyone found it.
+
+21:55  A summer, a winter, and another summer.
+
+21:58  Sixteen months of walking around with the word normal.
+
+22:02  If normal can be wrong, what else did we miss?
+
+22:06  More than we ever knew. And for the first time, something went looking for it.
+
+22:12  This was the year artificial intelligence stopped talking and started discovering.
+
+22:17  This machine has only looked back, at old scans. Next, it has to look ahead.
+
+22:23  Not instead of your doctor. Alongside.
+
+22:26  The next time a doctor reads a scan like yours, a machine may read it too.
+
+22:31  And if something is there, the word you hear won't be normal.
+
+22:35  It'll be early.
+
+22:37  Breakthroughs like that should reach everyone, not just those who can pay the most. That's the future this channel stands for: a superintelligence that works for all of us. Will you help make it happen? Subscribe.
+
+22:51  Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+

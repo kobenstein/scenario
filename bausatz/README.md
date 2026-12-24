@@ -66,6 +66,7 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
 | `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
 | `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` fertige Leute · `dress` eigene: `dress('plum', 'light', { hair: '#3a2230', jaw: 0.9 })` · `hair`: `short`, `bun`, `bob`, `curl` · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
+| `hands` | **Hände ganz nah.** Nicht in `index.mjs`, sondern `import { hand, POSE } from '…/bausatz/hands.mjs'` · `hand` mit 33 Haltungen, frei drehbar · `mixPose` von einer Haltung zur nächsten · `aim` legt einen Finger auf einen Punkt · `handAt` sagt, wo Finger und Griff liegen · `press wave snap pat roll` Bewegungen · `handInHand` · `letGo` · `makeThing` mit `board` und `turnedBody` für alles, was sie hält |
 | `shadow` | `castShadow` langer Schatten auf dem Boden |
 | `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
 | `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
@@ -94,6 +95,13 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 - Gehen ohne Rutschen: `ph = strecke / (STRIDE * höhe)`. Sitzfläche bei `personS`: `.265 × höhe` über den Füßen.
 - Kein Gesicht. Haltung, Kopf und Hände erzählen. Füße stehen auf sichtbarem Boden, Hände halten wirklich, was sie halten.
 
+**Hände** (alle Haltungen mit ihren Angaben: [`beispiel/haende.jpg`](beispiel/haende.jpg))
+- `hand(ctx, x, y, größe, { look: LOOK.yellow, pose: POSE.pinch, yaw: 45, roll: 60, holds: ding.held() })`. `x, y` ist die Mitte der Handfläche, `größe` reicht vom Handgelenk bis zur Spitze des Mittelfingers. Derselbe `look` wie die Figur: gleiche Haut, gleicher Ärmel.
+- Was sie hält, zeichnet der Film mit `makeThing`. Es bekommt dasselbe Licht und liegt von selbst zwischen Daumen und Fingern. Zwei kurze Muster stehen in [`beispiel/haende.mjs`](beispiel/haende.mjs).
+- Handschuh: `plain: true, sleeve: false, girth: 1.05` und eine eigene Farbe in `look.skin`. Eine ganz eigene Hand auf denselben Knochen, etwa die einer Maschine: `paint`.
+- Eine Hand von 900 px kostet 50 bis 100 ms je Bild. Steht sie still, gehört sie in `art`.
+- **Noch unfertig:** Kein Motion-Kritiker hat sie bisher in einer Szene gesehen. Faust und zeigende Hand springen beim Drehen über die Kleinfingerseite in zwei Bildern leicht (`yaw` um 230 und 249), der Griff bei 71: dort nicht langsam vorbeidrehen. `handInHand` ist nur in der Ansicht vom Bogen geprüft. Kinderhände gibt es nicht, klein gezeichnet bleibt sie erwachsen.
+
 **Schrift**
 - Instrument Serif für Zahlen, Zitate, Titel, Inter gesperrt für Beschriftung. Zahlen und Zitate ab 64 px, Beschriftung ab 26 px, 54 px Abstand zum Rand.
 - Unter `y = 885` liegt die Untertitelzone: keine Schrift, nichts Wichtiges.
@@ -114,5 +122,5 @@ Tempo: Das Beispiel braucht 70 ms je Bild in 1080p. Über 250 ms fehlt meistens 
 ## Den Bausatz ändern
 
 - Ergänzen ja, Vorhandenes umbauen nein: Andere Filme verlassen sich darauf. Was nur ein Film braucht, bleibt im Film (`code/lib/`).
-- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt.
+- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt. Die Hände (`hands*.mjs`) stammen aus Film #126, ihr Nachweis liegt dort und gilt für alle Filme.
 - Eigener Pull Request, nicht zusammen mit einem Film.

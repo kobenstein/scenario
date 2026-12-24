@@ -1,0 +1,427 @@
+The thirty biggest breakthroughs of artificial intelligence this year start with one word.
+
+You're in a clinic, still in the paper gown.
+
+The doctor studies a picture of the inside of your body.
+
+Then comes the word you were hoping for. Normal.
+
+The picture goes into a file.
+
+This year, a machine went through files like that.
+
+In pictures doctors had called normal, it saw cancer, many months early.
+
+So if a machine can see that, what can you see that it can't?
+
+Inside a burned scroll that would crumble if you opened it, it spotted ink.
+
+And a mathematician believes that, working with a machine, he cracked the most famous unsolved problem in mathematics.
+
+Nobody fully understands the proof yet.
+
+Not even the man who found it.
+
+You probably know the machine as something that talks. It answers you with what people already wrote.
+
+This year, it found things nobody had ever written down.
+
+And the first of them is right under your feet.
+
+Number thirty.
+
+Earthquakes are famous for striking without warning.
+
+So researchers gave a machine recordings of the trembling ground, and not a single example of what a warning looks like.
+
+It found warning signs anyway, weeks ahead of three of the five big quakes.
+
+Nobody told it what to look for. That's what makes it a discovery.
+
+It found those signs in recordings of quakes that had already struck. The next step is finding them before the ground moves.
+
+Twenty-nine. Math class, in ten ordinary public schools in Britain.
+
+A machine drafted the messages that tutors send to kids while they learn. Almost a hundred thousand of them.
+
+By the company's own count, the human tutors sent nineteen out of twenty without changing a word.
+
+And it made mistakes about as rarely as the expert tutors did.
+
+If you have a kid in school, the next message from a tutor could start as a machine's draft.
+
+But on an outside exam, the kids it helped did no better.
+
+Twenty-eight. A chemistry lab with no chemists in it.
+
+For a month, a robot chemist worked alone, deciding for itself what to try next.
+
+By the end, it had found four reactions that no textbook contained. Four new recipes for making a substance.
+
+It didn't learn them from the books. The books will have to learn them from it.
+
+Twenty-seven. The plastic in your water bottle.
+
+A machine designed hundreds of tiny proteins meant to eat that plastic. Two out of three of them worked.
+
+A protein is a chain of building blocks. Some of these had seventy blocks swapped out at once, and they still did the job.
+
+One day, the bottle you threw away this morning could be eaten by a protein that no living thing ever made.
+
+Twenty-six is the strangest place to look: inside the machine itself.
+
+For years, nobody really knew what goes on in there.
+
+Now researchers can find a single idea inside one of these systems, like the Golden Gate Bridge.
+
+And they can turn that idea up, so the machine thinks about the bridge more.
+
+The thing that looks everywhere is finally being looked into.
+
+Twenty-five. The DNA in every one of your cells.
+
+A machine read a million letters of DNA in one go.
+
+In that stretch, it traced how one single change sets off a leukemia, step by step, from the fault to the harm.
+
+Once you know how the harm happens, you know where to look for a fix.
+
+Twenty-four. Wires that waste nothing.
+
+Every wire in your house loses a little power as heat. A superconductor loses none.
+
+In a single day, a machine sifted through millions of crystals and pointed to four new ones.
+
+Nobody outside the lab has confirmed them yet. And all four only work in deep cold.
+
+So why is a maybe on this list? Because a search that size, in one day, is not a maybe.
+
+Twenty-three. A vaccine drawn up by a computer.
+
+Not against one coronavirus. Against the whole family.
+
+In its first test in people, it proved safe.
+
+If it also protects, the next coronavirus may meet a vaccine that was ready before it arrived.
+
+Twenty-two. Lungs that slowly scar and stiffen.
+
+Software found a target, a weak spot a drug can aim at, that nobody had ever linked to this disease.
+
+The drug built to hit it is now in its final trials.
+
+Usually, a person has the hunch and a computer helps test it. This time, the hunch came from the computer.
+
+Twenty-one. The deep ocean.
+
+Sperm whales talk to each other in short bursts of clicks.
+
+Listening to a thousand of those bursts, an algorithm heard something no human ear had caught. Vowels.
+
+Sperm whales have vowels.
+
+But hearing a vowel is not the same as understanding a word. Nobody, human or machine, knows what they are saying.
+
+So it can look where we can't. Under the ground, inside our cells, deep in the sea.
+
+But looking is one thing. Can it make something that has never existed?
+
+Number twenty. Not yet. First, it found something very old.
+
+Biologists usually compare proteins by their spelling, letter by letter, in the genes.
+
+But what a protein does depends on its shape. Two very different spellings can fold into the same shape.
+
+So this machine compared two million shapes instead.
+
+Among them, it spotted a tiny gripper for DNA, apparently older than CRISPR, the tool scientists use to edit genes.
+
+Nineteen. An operating room.
+
+A tumor the size of a pea sits right against the nerves that carry sight.
+
+One wrong cut, and the patient could lose his sight.
+
+While surgeons removed it, software followed those nerves on the video, frame by frame, and kept showing the surgeons where they were.
+
+It never touched him.
+
+The first patient was Rhys Hibbert. He woke up, and he could see the room clearly.
+
+Eighteen. And now the answer is yes.
+
+A machine wrote a virus. Not one that harms people. A virus that only attacks bacteria.
+
+It wrote out the entire genetic code. Sixteen of its designs worked.
+
+They even killed bacteria that had fought off the natural virus.
+
+Nature never made them.
+
+Seventeen. A car with nobody up front.
+
+Half a million times a week, someone climbs into one and lets software watch the street for them.
+
+In Dubai, you don't even need a special app. Tap the same ride app you'd use anywhere, and the car that pulls up may have no driver at all.
+
+Every one of those rides is a person handing their life to a machine, and getting out at the other end.
+
+Sixteen. Medicines we already have.
+
+A machine built to come up with research ideas, the way a colleague would, looked through old drugs.
+
+It suggested some of them as weapons against a blood cancer.
+
+In real cancer cells, some of them worked.
+
+Fifteen. A girl who walked on her toes.
+
+As a child, Kyra Benton started walking on her toes. By her teens, she needed a wheelchair.
+
+Nobody could tell her why.
+
+Then a machine re-read hundreds of medical cases that no one had ever solved.
+
+In eighteen of them, it found an answer that doctors confirmed.
+
+Kyra's was one. Just before she turned twenty-eight, she learned the reason: one typo, in one gene.
+
+For most of her life, her illness had no name. Now it does.
+
+Fourteen. Germs that shrug off our antibiotics.
+
+A machine searched through forty-six billion molecules that could exist, and picked out one.
+
+In infected wounds on mice, that molecule left a hundred times fewer germs.
+
+No human could ever have searched a pile that size.
+
+Thirteen. The little padlock next to a web address.
+
+It's what keeps your bank login private.
+
+This year, two labs said their machines had spotted hidden cracks behind it.
+
+So is your account safe? Nobody outside those labs has seen the cracks.
+
+But nobody is waiting to find out. The web is changing its locks two years earlier than planned.
+
+Twelve. A coastline in storm season.
+
+A weather machine now gives an extra day of warning before a hurricane.
+
+A day is enough to board up the windows, fill the car, and get your grandmother out.
+
+And once, it flagged a storm a full week before that storm had even formed.
+
+It saw a hurricane that didn't exist yet.
+
+Eleven. The math of flowing water.
+
+There are equations for how water moves, from a dripping tap to a wave.
+
+One famous open question is whether those equations can ever break down, and stop making sense.
+
+Then a rumor went around about that exact question.
+
+Somebody set ten thousand programs on it at the same time. In four days, they found how the math breaks.
+
+Who deserves the credit is still being fought over.
+
+And one name from that rumor will come back, at the very top of this list.
+
+So it can find things, and it can make things. But what happens when it takes on the experts?
+
+Number ten. At first, everybody is wrong.
+
+A machine came up with a new way to build a molecule. Snip one nitrogen atom out, and stitch two common building blocks together.
+
+That shape turns up in many medicines. So a new way to build it is a new way to make medicines.
+
+It drew up the plan in three days. Robots ran the experiments.
+
+The first three hundred and eighty-four all failed.
+
+Two of the ingredients clash. The researchers wrote it down plainly: neither the humans nor the machine had picked up on that before they started.
+
+A month later, the reaction worked six times out of seven.
+
+Nine. A grandmother who lost her voice.
+
+Mary, a nurse, can no longer speak.
+
+A chip in her brain now turns the words she wants to say into sound. So far, it has worked for one person: her.
+
+And the voice isn't a robot's. It's her own, rebuilt from a home video.
+
+The first sentence she chose was: "Okay, I have a lot to say."
+
+Then she called her grandchildren.
+
+On the other end of the line, they heard their grandmother. In her own voice.
+
+Eight. Not enough doctors.
+
+In Malmö, in Sweden, Kristina Lång has led a breast screening trial for years.
+
+Her reason isn't wonder. It's workload. There aren't enough doctors to read all the pictures.
+
+So a machine reads them too.
+
+Without it, screening caught about seventy-four of every hundred cancers. With it, about eighty.
+
+And it didn't call more healthy women back by mistake.
+
+It still misses about one in five. And one of the study's authors is careful to say who stays in charge.
+
+[CLIP C3]
+
+Seven. A plan that was supposed to take five years.
+
+Fermat's Last Theorem is one of the most famous proofs in history. It took humanity centuries.
+
+Kevin Buzzard leads the project to rebuild that proof so that a computer can check every single step.
+
+That way, no step has to be taken on trust.
+
+His team planned five years for it.
+
+A machine did it in eleven days.
+
+Buzzard didn't take its word for it. He checked the new version himself.
+
+It holds.
+
+Six. A puzzle you could draw on a napkin.
+
+You place dots on a page, following one simple rule, and try to get the best score you can.
+
+For eighty years, the best arrangement anyone knew was a neat, tidy grid. Experts believed it was as good as it gets.
+
+Then a machine found messier patterns of dots that beat it.
+
+The experts weren't careless. The tidy answer simply looked right.
+
+Which leaves an uncomfortable question. How many of our other tidy answers are only tidy?
+
+Five. The research your doctor relies on.
+
+Every new cancer treatment is built on studies that came before it.
+
+This year, a machine read millions of those cancer studies.
+
+It flagged hundreds of thousands that carry the writing fingerprints of paper mills: businesses that sell fake research.
+
+In the early two thousands, about one paper in a hundred looked like that. By twenty twenty-two, more than one in six.
+
+On cases that had already been checked, it was right about nine times out of ten.
+
+Its makers are careful about what it is. It tells you how likely a paper is to be fake, not whether it is.
+
+Three journals now run it on new papers, before any expert reviews them.
+
+This was the year machines started checking science itself.
+
+Four. The force inside every atom of your body.
+
+Something holds the center of every atom together. Physicists have equations for that force.
+
+The big question is whether those equations describe a world without contradictions, all the way down.
+
+This year, a system built by an artificial intelligence company wrote a proof that they do. More than eleven hundred pages of it.
+
+Five of the world's leading physicists, led by the Nobel Prize winner David Gross, are now holding that proof.
+
+Even if it's right, it settles only half of a problem with a million-dollar prize on it. The other half is still open.
+
+The five have said they have no responsibility to the company. They won't publish it until they believe it.
+
+Some finds on this list are still waiting to be confirmed, and you've heard which ones. But three of the loudest headlines this year were simply false.
+
+"Artificial general intelligence has arrived." One machine scored almost a hundred percent on a famous reasoning test. But only when its makers ran the test their own way. Under the standard rules, it scored sixty-three.
+
+"A brain chip made a blind person see." Nobody received that sight implant this year.
+
+"A drug company born out of a famous lab starts testing on people." By mid-December, no such trial had been announced or registered.
+
+The real list doesn't need any of that. It's strange enough as it is.
+
+That leaves three.
+
+One was hidden for almost two thousand years. One may be sitting in a file right now, marked normal. And one took a hundred and sixty-seven years.
+
+Each of them brings back the question from the clinic. What can you see that it can't?
+
+Number three. A scroll, burned by the volcano that buried Pompeii.
+
+Almost two thousand years ago, the eruption turned it to charcoal.
+
+Try to unroll it, and it crumbles.
+
+So it was scanned, still rolled up.
+
+Inside, the ink is almost invisible against the charcoal.
+
+A machine learned to spot it anyway.
+
+Then scholars took it from there. What they got were the first words ever read from inside a scroll that nobody can open.
+
+Number two. Back to the clinic, and the picture in your file.
+
+Doctors had looked at these scans of the belly and seen nothing wrong.
+
+Normal. Into the file.
+
+Then a machine went back through them.
+
+In nearly three of every four cases, it saw pancreatic cancer already there.
+
+About sixteen months before anyone found it.
+
+Sixteen months of walking around with the word normal.
+
+So far, it has only looked back, at old scans. The real test is the next scan, not the last one.
+
+But if it holds up, normal will no longer be the end of the story.
+
+Number one. The most famous unsolved problem in mathematics.
+
+It's about prime numbers, the numbers you can only divide by one and by themselves.
+
+They seem to turn up at random. A mathematician named Riemann guessed that, underneath, they follow a hidden order.
+
+For a hundred and sixty-seven years, nobody could prove him right.
+
+This year, Levent Alpöge wrote one careful sentence. He believes that, working with a machine, he has discovered a proof.
+
+He didn't write that he had proved it. He wrote that he believed he had.
+
+His was the name in that rumor about flowing water, back at number eleven.
+
+So did a machine really crack the most famous unsolved problem in mathematics?
+
+Not alone. A man and a machine built the proof together. A computer has checked it, step by step, and so far it holds.
+
+But no person can follow it all the way through yet. Not even him.
+
+Think back to that clinic. You heard normal, and you believed it, without seeing what the doctor saw.
+
+This year, the best mathematicians alive are sitting in that paper gown.
+
+A computer tells them the proof holds. None of them can see yet why it's true.
+
+And the why is what a proof is for.
+
+This was the year artificial intelligence stopped talking and started discovering.
+
+Warnings in the ground. Vowels in the sea. Cancer in a normal scan. Ink on charcoal. A proof.
+
+It saw all of it. What it can't see is why any of it matters to you.
+
+So picture the clinic one more time. The same gown. The same picture of the inside of your body.
+
+This time, a machine looks too.
+
+And if something is there, the word you hear won't be normal.
+
+It'll be early.
