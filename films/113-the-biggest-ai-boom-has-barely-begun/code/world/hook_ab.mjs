@@ -31,13 +31,17 @@ export const Q = { mole: { x0: 4.85, z: 27.0, y: 1.15 }, first: 5.95, step: 1.02
 const W = Q.mole, at = (i, dz) => ({ x: Q.first + i * Q.step, y: W.y, z: W.z + .75 + dz });
 // the app: comes out of the telephone on "use", loses its light on "unopened", and hits the water on "count" (11.56)
 const APP = { a: [Q.first + 4 * Q.step - .13, W.y + 1.46, W.z + .62], b: [Q.first + 4 * Q.step + .40, W.y + 2.14, W.z + .10], size: .34, open: 8.42, grey: 10.44, hit: 11.56, vx: .82, vz: -1.45 }; APP.fall = APP.hit - Math.sqrt((APP.b[1] - .10) / 4.905); APP.at = [APP.b[0] + APP.vx * (APP.hit - APP.fall), APP.b[2] + APP.vz * (APP.hit - APP.fall)];
-function tile(g, t) { if (t < APP.open) return null; const w = (t - APP.open) / .70, a = ease.back(w, 1.5), up = ease.out(w), gr = Math.round(smooth(APP.grey, APP.grey + .26, t) * 16) / 16, q = Math.max(0, t - APP.fall), hop = smooth(APP.fall - .26, APP.fall - .10, t) * smooth(APP.fall + .02, APP.fall - .08, t), hang = .035 * Math.sin(t * 2.1) * (1 - gr);
-  const x = lerp(APP.a[0], APP.b[0], up) + APP.vx * q, y = lerp(APP.a[1], APP.b[1], up) + .22 * Math.sin(Math.PI * up) * (1 - up) + hang + .05 * hop - 4.905 * q * q, z = lerp(APP.a[2], APP.b[2], up) + APP.vz * q, rx = -.08 + 1.0 * q * q, rz = -.12 * gr - .9 * q - 1.2 * q * q; if (y < -.7) return { gone: 1 };
-  const m = M.mul(M.at(x, y, z), M.rz(rz), M.rx(rx), M.ry(.20 * Math.sin(t * 1.3) * (1 - gr) + 1.0 * q), M.scale(a * APP.size)), k = 1 - gr;
+// the app itself: a rounded plate with a spark, unit size. k: 1 lit .. 0 grey
+export function appTile(g, m, k) {
   const plate = g.mesh('app.plate', (G) => { const r = [], n = 4.2; for (const [z, s] of [[.13, .90], [.13, .97], [.10, 1.0], [-.10, 1.0], [-.13, .97], [-.13, .90]]) r.push({ o: [0, 0, z], x: [s, 0, 0], z: [0, s, 0], n }); G.loft(r, { seg: 40 }); });
   g.draw(plate, m, { dark: '#0a1846', mid: '#3a63c8', lit: '#ffd27a', hot: '#fff', amb1: .8, key: 1.2, rim: 1.4, stip: .5, haze: .1, emi: [.10 * k, .42 * k, .62 * k] });
   g.draw(g.mesh('app.spark', (G) => { const p = []; for (let i = 0; i < 48; i++) { const b = i / 48 * Math.PI * 2, c = Math.cos(b), s = Math.sin(b), rr = .70 / (Math.abs(c) ** .62 + Math.abs(s) ** .62) ** (1 / .62) * 1.0; p.push([c * rr, s * rr]); } G.extrude(p.reverse(), M.at(0, 0, -.165), .05); }), m, { unlit: 1, emi: [lerp(.20, .95, k), lerp(.26, 1.0, k), lerp(.45, 1.0, k)], hot: [lerp(.16, .72, k), lerp(.22, .96, k), lerp(.40, 1.0, k)], stip: .4, haze: 0 }, MIRROR | MAIN);
   g.draw(g.mesh('app.dot', (G) => G.ell(M.at(.80, .80, -.10), [.25, .25, .12], { seg: 20, rows: 10 })), m, { dark: '#5a3410', mid: '#c98a2a', lit: '#ffd27a', unlit: k > .5 ? 1 : 0, emi: '#ffd98a', hot: '#ffae2e', stip: .3, haze: 0 }, MIRROR | MAIN);
+}
+function tile(g, t) { if (t < APP.open) return null; const w = (t - APP.open) / .70, a = ease.back(w, 1.5), up = ease.out(w), gr = Math.round(smooth(APP.grey, APP.grey + .26, t) * 16) / 16, q = Math.max(0, t - APP.fall), hop = smooth(APP.fall - .26, APP.fall - .10, t) * smooth(APP.fall + .02, APP.fall - .08, t), hang = .035 * Math.sin(t * 2.1) * (1 - gr);
+  const x = lerp(APP.a[0], APP.b[0], up) + APP.vx * q, y = lerp(APP.a[1], APP.b[1], up) + .22 * Math.sin(Math.PI * up) * (1 - up) + hang + .05 * hop - 4.905 * q * q, z = lerp(APP.a[2], APP.b[2], up) + APP.vz * q, rx = -.08 + 1.0 * q * q, rz = -.12 * gr - .9 * q - 1.2 * q * q; if (y < -.7) return { gone: 1 };
+  const m = M.mul(M.at(x, y, z), M.rz(rz), M.rx(rx), M.ry(.20 * Math.sin(t * 1.3) * (1 - gr) + 1.0 * q), M.scale(a * APP.size)), k = 1 - gr;
+  appTile(g, m, k);
   if (k > 0) g.dots([[x, y, z + .05, 1.25 * up, .10, .42, .60, .75 * k, 1, 0, 0]], { add: true }); return { p: [x, y, z - .3], k: k * a }; }
 
 export const ENVK = { glow1: [.34, .13, .012, 20], glow2: [.034, .015, .010, 7], glow3: [.000, .006, .040, 1.4], disc0: '#ffeb96', disc1: '#f6b22e', zen: '#060a28', mid: '#0b1a5c', hor: '#1c3a9c', skyH: [1.5, 3.2], wDeep: '#081040', wLight: '#2348b0', wGlit: 6, wRefl: 1, hazeK: 9, hazeWarm: '#c98a3a', hazeCool: '#1b3694', hazeD: .003 };

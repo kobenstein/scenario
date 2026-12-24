@@ -1,9 +1,9 @@
 {
-  "scene": "films/113-the-biggest-ai-boom-has-barely-begun/code/world/hook_ab.mjs",
+  "scene": "films/113-the-biggest-ai-boom-has-barely-begun/code/world/hook.mjs",
   "from": 0,
-  "to": 12.4,
+  "to": 27.4,
   "scale": 1,
   "samples": 10,
-  "machines": 12,
-  "note": "speed test"
+  "machines": 20,
+  "note": "hook 0:00 to 0:27, first look for Jakob"
 }

@@ -70,6 +70,8 @@ export class Gfx {
   // lines and light points. list: [ax,ay,az, bx,by,bz, width m, r,g,b linear, alpha, soft px] / [x,y,z, radius m, r,g,b, alpha, glow 0..1, min px, stretch y, 0]
   lines(list, { add = false, haze = 1, flags = MIRROR | MAIN } = {}) { this.thin(list, LINE, add, haze, flags); }
   dots(list, { add = false, haze = 0, flags = MIRROR | MAIN } = {}) { this.thin(list, DOT, add, haze, flags); }
+  // the same as dots(), for very many: a = Float32Array with 12 numbers per point, already in the order of dots()
+  dotField(a, n, { add = false, haze = 0, flags = MAIN } = {}) { if (!n) return; const G = this.geo, first = Math.ceil(G.nv * 8 / 12); G.v.set(a.subarray(0, n * 12), first * 12); G.nv = Math.ceil((first + n) * 12 / 8); this.item(-1, this.mat({ blend: add ? 2 : 1, haze }), flags | DOT, null, first, first + n); }
   thin(list, kind, add, haze, flags) { if (!list.length) return; const G = this.geo; let a = Math.ceil(G.nv * 8 / 12); const v = G.v; let o = a * 12; for (const q of list) { for (let k = 0; k < 12; k++) v[o + k] = q[k] ?? 0; o += 12; } G.nv = Math.ceil(o / 8); this.item(-1, this.mat({ blend: add ? 2 : 1, haze }), flags | kind, null, a, a + list.length); }
   // ---- a moment: everything the scene has set and drawn at one point in time
   moment(k, t, scene) {
