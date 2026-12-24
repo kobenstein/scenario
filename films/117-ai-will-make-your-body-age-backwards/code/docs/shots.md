@@ -1,339 +1,334 @@
-# Film 117 · Shotliste (eine Zeile = ein Satz = ein Bild) · erzeugt von tools/shots117.py
+# Shotliste: eine Zeile = ein Satz = ein Bild (erzeugt von bausatz/shotliste.py, nicht von Hand ändern)
 
-Timing: echtes Timing /home/user/scenario/films/117-ai-will-make-your-body-age-backwards/code/audio/timing.json. Zeiten = Satzanfang; eine Zeile läuft bis zur nächsten.
+Film 17:16.8 · 280 Zeilen · 175 Motive · **Erklärgrafik 70 %** (Ziel 60–70 %)
 
-Film 17:16.8 (inkl. 15 s Endbild) · 280 Zeilen · 134 neue Motive · **Erklärgrafik 68.1 %** (Ziel 60–70 %) · E 551 s · M 288 s · S 73 s · W 41 s · C 68 s (6.5 % Clips)
+Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C Clip. Marke: N neues Motiv · B Beat im laufenden Motiv · * Akzent · MR letztes Bild vor der Werbepause.
 
-Typ: E Erklärgrafik (1) · M Grafik auf einem Szenen-Objekt (0,5) · S Szene · W Leitbild-Anker (Rückspul-Taste, Thumbnail B) · C Originalclip (je 0).
-Marke: N neues Motiv · B Beat im laufenden Motiv · A Leitbild-Anker · * Wow des Kapitels · MR letztes Bild vor der Werbepause (danach harter Schnitt mit Formreim) · R Rückspul-Geste (Bewegung läuft sichtbar rückwärts).
-Chunk = Szenendatei scenes/cNN.mjs (Builder B1 c01–c06 · B2 c07–c11 · B3 c12–c16, siehe README).
+- H: 18 Zeilen, 12 Motive, Erklärgrafik 62 %
+- 1: 16 Zeilen, 10 Motive, Erklärgrafik 78 %
+- 2: 41 Zeilen, 26 Motive, Erklärgrafik 74 %
+- 3: 55 Zeilen, 32 Motive, Erklärgrafik 72 %
+- 4: 39 Zeilen, 26 Motive, Erklärgrafik 76 %
+- 5: 52 Zeilen, 31 Motive, Erklärgrafik 72 %
+- 6: 26 Zeilen, 17 Motive, Erklärgrafik 65 %
+- S: 33 Zeilen, 16 Motive, Erklärgrafik 58 %
 
-- H: 0:00.7–0:54.1 · 18 Zeilen · 11 neue Motive · Erklärgrafik 56 %
-- 1: 0:54.1–1:51.0 · 16 Zeilen · 9 neue Motive · Erklärgrafik 59 %
-- 2: 1:51.0–4:27.3 · 41 Zeilen · 25 neue Motive · Erklärgrafik 76 %
-- 3: 4:27.3–7:55.4 · 55 Zeilen · 23 neue Motive · Erklärgrafik 68 %
-- 4: 7:55.4–10:09.3 · 39 Zeilen · 19 neue Motive · Erklärgrafik 76 %
-- 5: 10:09.3–13:30.4 · 52 Zeilen · 23 neue Motive · Erklärgrafik 69 %
-- 6: 13:30.4–15:11.5 · 26 Zeilen · 13 neue Motive · Erklärgrafik 76 %
-- S: 15:11.5–17:01.8 · 33 Zeilen · 11 neue Motive · Erklärgrafik 51 %
+## H · HOOK: artificial intelligence is learning to reverse aging; the morning you turn sixty (cut, cold, suitcase); the cells still remember (skin cells ~30 years younger); what would come back first?
 
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| H.01 | 0:00.7 | 4.4 | W | Artificial intelligence is learning to make your body age backwards. | LEITBILD, Bild 0 = Thumbnail B ohne Schrift: dein Körper als riesige nachtblaue Gestalt, Kopf und Schultern bis oben, in der Brust die goldene Rückspul-Taste als einziges Licht; du winzig davor, gelber Mantel, silberner Bob, gebeugt. „Artificial intelligence" ein schmaler Cyan-Reif senkt sich um die Gestalt und tastet sie ab · „learning" sein Licht bleibt an der Brust hängen · „backwards" die Taste flammt auf, Gold läuft rückwärts durch die Adern, die Gestalt und du richten sich auf, dein Bob wird dunkel | N* |
+| H.02 | 0:05.1 | 1.5 | M | Not slower aging. | Weite Ebene, tiefe Abendsonne hinter dir: du mit Stock, dein langer Schatten vor dir ist krumm und alt, er wächst weiter, nur langsamer ⇐ die goldene Taste sinkt als Abendsonne an den Horizont | N |
+| H.03 | 0:06.6 | 1.8 | W | Reverse aging. | Der krumme Schatten wird golden, richtet sich auf und springt als junge Gestalt davon, Goldkorn stiebt; die Sonne steigt wieder (Thumbnail C) | B* |
+| H.04 | 0:08.4 | 2.3 | S | Picture the morning you turn sixty. | Bad vor Tagesanbruch, der ovale Goldspiegel ist die einzige Lampe, du von hinten; am Beckenrand ein kleiner Kuchen mit den Kerzen 6 und 0 („sixty" sie gehen an) ⇐ der Sprungbogen der goldenen Gestalt schließt sich zum leuchtenden Oval | N |
+| H.05 | 0:10.7 | 3.8 | M | You're at the bathroom mirror, and your body has been leaving you notes. | „mirror" im Oval steht einen Atemzug lang dein junges Ich mit dunklem Bob, dann wieder du (Thumbnail A) · „your body" von oben greift die riesige nachtblaue Hand der Gestalt herein · „notes" sie drückt den dritten Zettel an den Rahmen, zwei hängen schon; darauf kleine Goldzeichnungen: Hand, Brust, Koffer | B |
+| H.06 | 0:14.5 | 3.9 | M | A cut on the back of your hand, weeks old, still open. | Dein Handrücken als Hügelland im Spiegellicht, quer darüber der Schnitt, der noch bernsteinfarben glimmt; „weeks old" ein Pflaster löst sich und fällt zu den vielen alten daneben · „still open" der Spalt atmet ⇐ die gezeichnete Hand auf dem Zettel bekommt Licht und Haut | N |
+| H.07 | 0:18.4 | 3.0 | M | A December cold you can still hear in your chest. | Deine Silhouette groß im Profil, in der Brust wie hinter rundem Glas ein nächtlicher Schneesturm; „hear" bei jedem Atemzug wirbeln die Flocken auf, das Glas zittert ⇐ der Schnitt weitet sich zum runden Fenster, dahinter schneit es | N |
+| H.08 | 0:21.4 | 3.3 | M | The suitcase you couldn't lift into the overhead bin. | Blick aus dem Gepäckfach hinaus: ringsum schwarzes Fach, vorn die Kante des Koffers und zwei zitternde Hände, dahinter warmes Kabinenlicht; er kommt bis zur Kante, „couldn't lift" und rutscht zurück ⇐ das runde Fenster wird zur gerundeten Öffnung des Fachs | N |
+| H.09 | 0:24.8 | 2.4 | M | Here is what the mirror doesn't show. | Ganz nah am Spiegel: das Goldglas wird weich wie Wasser, dein Spiegelbild löst sich in lauter runde Zellen auf, die Kamera geht hinein ⇐ die Klappe des Fachs fällt zu und ist die Spiegelfläche | N |
+| H.10 | 0:27.1 | 4.2 | E | Everything your cells knew when you were young is still written inside them. | Im Kern einer Zelle wie in einem runden Saal aus Licht: ein riesiges aufgeschlagenes Buch, jede Zeile aus feinen Goldstrichen; „still written" der Glanz läuft über alle Seiten; du winzig auf dem Rand ⇐ eine Zelle wächst, ihr Kern wird zum Saal | N* |
+| H.11 | 0:31.4 | 2.4 | E | They simply stopped reading most of it. | „stopped reading" der Lichtkegel über dem Buch zieht sich zusammen, Zeile um Zeile wird dunkel, nur ein schmaler Fleck bleibt hell | B |
+| H.12 | 0:33.7 | 1.4 | M | That isn't a hope. | Eine Hand stellt eine Glasschale hart auf den Labortisch, das Licht darin schwappt: kein Wunsch, ein Ding ⇐ der helle Fleck auf der Seite ist der Boden der Schale | N |
+| H.13 | 0:35.1 | 6.6 | E | Researchers took skin cells from middle-aged people, nudged them backwards for a couple of weeks, then measured again. | „took skin cells" eine Pipette setzt Zellen in die Schale, daneben brennt eine Kerzenuhr tief bei 50 · „nudged them backwards" der Schatten der Schale dreht sich wie auf einer Sonnenuhr rückwärts, dreizehn Runden, eine je Tag · „measured again" das Zahlenband rückt an die Flamme | B |
+| H.14 | 0:41.8 | 2.2 | E | About thirty years younger. | Untersicht, die Kerze ragt wie ein Turm: das Wachs läuft hinauf, der Rauch kehrt in den Docht zurück, die Flamme steigt am Band von 50 auf 20, das ganze Bild wird hell; groß „About thirty years younger". Klein: HUMAN SKIN CELLS IN A DISH · eLIFE 2022 | B* |
+| H.15 | 0:44.0 | 1.5 | E | And they were still skin. | Hautlandschaft aus feinen Feldern, Härchen wie Bäume; ihr Licht streicht darüber, das Muster ist dasselbe wie vorher ⇐ das Wachs erstarrt zum Relief der Haut | N |
+| H.16 | 0:45.5 | 2.0 | E | They hadn't turned into something else. | Die Schatten dessen, was sie nicht wurden, ziehen über die Haut und vergehen: eine verzweigte Nervenzelle, eine lange Muskelfaser | B |
+| H.17 | 0:47.5 | 2.0 | E | They had simply remembered. | Das Buch: der Lichtkegel geht auf, Zeile um Zeile glüht zurück, ein goldenes Leseband legt sich an seine Stelle ⇐ die Felder der Haut klappen als Seiten auf | N |
+| H.18 | 0:49.6 | 4.6 | M | So if a cell can remember, what would come back first in you? | Totale im Bad: du klein vor dem Spiegel, hinter dir an der Wand dein riesiger Schatten; „what would come back first" nacheinander glimmen in ihm Hand, Brust und Arm auf, die drei Zettel flattern ⇐ das Buch klappt zu, sein Goldschnitt ist der Spiegelrahmen | N |
 
-## H · HOOK · the mirror at sixty, cells that remember
+## 1 · READING THE CLOCK: you cannot turn back a clock you cannot read; Dunedin, ~1,000 people, at 38 bodies read under 30 / over 60; a machine looks; MID-ROLL 1
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| H.01 | 0:00.7 | 4.4 | W | Artificial intelligence is learning to make your body age backwards. | LEITBILD Frame 0 = Thumbnail B ohne Schrift: riesige goldene Rückspul-Taste ◀◀, Platinenlinien, du winzig im gelben Mantel, Hand an der Taste; langsamer Push. Auf „Artificial intelligence“ laufen Lichtimpulse die Platinenlinien entlang zur Taste; im linken Himmel steigt YOUR BODY · AGE BACKWARDS Wort für Wort | N A * | c01 |
-| H.02 | 0:05.1 | 1.5 | W | Not slower aging. | unter der These steigt SLOWER AGING, ein Strich in Creme streicht es durch; die Sterne driften weiter wie bisher | B | c01 |
-| H.03 | 0:06.6 | 1.8 | W | Reverse aging. | REVERSE AGING in Gold; die Hand drückt, beide Dreiecke blitzen auf, der Lichtteppich am Boden schießt nach vorn; die Sterndrift kehrt die Richtung um | B R | c01 |
-| H.04 | 0:08.4 | 2.3 | S | Picture the morning you turn sixty. | Badezimmer im ersten Morgenlicht: ovaler Spiegel, Lampe darüber (Heldenlicht), dunkle Kacheln, du von hinten vor dem Waschbecken; der Alters-Stempel rollt groß auf 60 und schrumpft nach oben links: AGE 60 | N | c02 |
-| H.05 | 0:10.7 | 3.8 | S | You're at the bathroom mirror, and your body has been leaving you notes. | drei Papierzettel flattern an den Spiegelrahmen und bleiben kleben, noch leer; du beugst dich nicht, du siehst hin | B | c02 |
-| H.06 | 0:14.5 | 3.9 | M | A cut on the back of your hand, weeks old, still open. | Push auf Zettel 1: Handrücken mit einem goldenen Schnitt, der offen bleibt; Stempel WEEKS OLD · STILL OPEN | N | c02 |
-| H.07 | 0:18.4 | 3.0 | M | A December cold you can still hear in your chest. | Zettel 2: Brustkorb mit Atemwölkchen, die nicht abreißen; Kalenderblatt DEC; HEARD IN YOUR CHEST | N | c02 |
-| H.08 | 0:21.4 | 3.3 | M | The suitcase you couldn't lift into the overhead bin. | Zettel 3: Koffer unter einer Gepäckablage, er rutscht zurück nach unten; COULDN'T LIFT IT | N | c02 |
-| H.09 | 0:24.8 | 2.4 | S | Here is what the mirror doesn't show. | Kamera gleitet an den Zetteln vorbei ins Spiegelglas: das Spiegelbild wird unscharf, das Glas wird zur runden Mikroskopscheibe (Träger: Spiegel-Oval → Scheibe) | N | c02 |
-| H.10 | 0:27.1 | 4.2 | E | Everything your cells knew when you were young is still written inside them. | in der Scheibe: Hautzellen, in jedem Zellkern ein winziges Buch, alle Seiten beschrieben; EVERYTHING YOUR CELLS KNEW · STILL WRITTEN | N | c02 |
-| H.11 | 0:31.4 | 2.4 | E | They simply stopped reading most of it. | die meisten Seiten dimmen, nur wenige bleiben hell (gelesen = hell, ungelesen = dunkel); STOPPED READING | B | c02 |
-| H.12 | 0:33.7 | 1.4 | E | That isn't a hope. | das Wort HOPE in der Scheibe, ein Goldstempel MEASURED legt sich darüber | N | c03 |
-| H.13 | 0:35.1 | 6.6 | E | Researchers took skin cells from middle-aged people, nudged them backwards for a couple of weeks, then measured again. | Schale mit Hautzellen von Menschen mittleren Alters (MIDDLE-AGED DONORS), Streifen 2 WEEKS läuft, darunter ein Alters-Lineal 20–90, Marker steht bei 50 | N | c03 |
-| H.14 | 0:41.8 | 2.2 | E | About thirty years younger. | der Marker rutscht sichtbar rückwärts um 30 Jahre, die Zahl rollt −30: ABOUT 30 YEARS YOUNGER (Wow des Hooks) | B * R | c03 |
-| H.15 | 0:44.0 | 1.5 | E | And they were still skin. | Großaufnahme einer Zelle: Form bleibt flach und eckig wie eine Hautzelle; STILL SKIN | N | c03 |
-| H.16 | 0:45.5 | 2.0 | E | They hadn't turned into something else. | Umrisse anderer Zelltypen (Nervenzelle, Muskelfaser) gleiten über die Zelle und fallen ab; NOTHING ELSE | B | c03 |
-| H.17 | 0:47.5 | 2.0 | E | They had simply remembered. | im Kern schlägt das kleine Buch seine Seiten zurück auf, sie leuchten wieder; REMEMBERED | B R | c03 |
-| H.18 | 0:49.6 | 4.6 | M | So if a cell can remember, what would come back first in you? | Rückzug: die Zelle schrumpft auf deinen Handrücken vor dem Spiegel; die drei Zettel glimmen nacheinander auf, ein Fragezeichen über dir: WHAT COMES BACK FIRST? | N | c03 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 1.01 | 0:54.1 | 2.7 | S | That sounds like a question for a laboratory. | Ein Labor wie eine Kathedrale: Glaskolben hoch wie Orgelpfeifen, kaltes Cyan von hinten, du winzig auf dem Steinboden ⇐ der Goldrahmen wird zum Rand des größten Kolbens | N |
+| 1.02 | 0:56.9 | 3.2 | M | The answer starts somewhere much closer to home. | Im runden Bauch des Kolbens steht klein dein eigenes Haus mit Lampe über der Tür; „closer to home" die Kamera geht durchs Glas, du stehst auf deiner Schwelle | B |
+| 1.03 | 1:00.0 | 2.5 | E | You can't turn back a clock you can't read. | Eine Kerzenuhr, groß wie du, aber ihr Zahlenband ist leer: du willst die Flamme hochschieben und weißt nicht, wohin ⇐ die Lampe über der Tür wird zur Flamme | N |
+| 1.04 | 1:02.5 | 6.1 | E | So before anything in you can be rewound, a machine has to work out how old you really are. | Der Cyan-Reif steht aufrecht wie ein Tor in der Nacht, „a machine" er fährt über dich: davor gelber Mantel, dahinter deine Gestalt aus vielen kleinen Flammen, jede anders hoch · „work out" das leere Band bekommt Zahlen · „really are" die Flamme sucht zwischen 48 und 71 ⇐ das leere Band biegt sich zum Reif | N |
+| 1.05 | 1:08.7 | 6.5 | E | And the first thing it discovers is that the number on your birthday cake may be the least honest thing about you. | Dein Geburtstagskuchen von unten, hoch wie ein Haus, die Kerzen 6 und 0; der Reif leuchtet von hinten, und „least honest" ihr Schatten an der Wand ist keine 60, er wandert 47, 53, 66; die 6 wird weich und lehnt sich verlegen weg ⇐ der Reif legt sich als Tortenrand hin | N |
+| 1.06 | 1:15.2 | 6.2 | M | In a small city in New Zealand, researchers have followed about a thousand people since the year they were born. | Dunedin zur blauen Stunde, die steilste Straße der Welt, Häuser wie Stufen am Hang, Schild DUNEDIN, NEW ZEALAND; „about a thousand people" Kinderwagen mit kleinen Lichtern stehen die Straße hinauf bis zum Himmel ⇐ die Schichten der Torte werden zu Häuserstufen | N |
+| 1.07 | 1:21.4 | 1.0 | M | Same town. | Aus den Wagen steigen Kinder, das Ortsschild leuchtet auf | B |
+| 1.08 | 1:22.4 | 1.0 | M | Same schools. | Ranzen auf jedem Rücken, alle biegen in dasselbe Tor | B |
+| 1.09 | 1:23.4 | 1.9 | M | Same songs on the radio. | Größer geworden sitzen sie auf den Stufen; vorn ein altes Radio, seine Wellen laufen Fenster für Fenster den Hang hinauf | B |
+| 1.10 | 1:25.3 | 5.1 | E | At thirty-eight, nearly every one of them was measured, from their kidneys to their gums. | Dieselben Leute mit 38 auf einer langen Bank von der Seite, jeder mit Schild 38, an jedem Platz ein anderes Gerät: Manschette, „kidneys" Schallkopf am Rücken, „gums" Spiegelchen am Zahnfleisch ⇐ der Hang kippt in die Waagrechte und wird zur Bank | N |
+| 1.11 | 1:30.4 | 2.3 | E | Some of those bodies read under thirty. | Jeder hält jetzt seine Kerze: „under thirty" einige sind fast neu | B |
+| 1.12 | 1:32.7 | 2.0 | E | Some read over sixty. | „over sixty" andere sind Stummel; die Linie der Flammen springt quer durchs ganze Bild auf und ab. Klein: DUNEDIN STUDY · PNAS 2015 | B* |
+| 1.13 | 1:34.7 | 4.9 | E | People who could have shared a birthday party, living a generation apart. | Zwei Achtunddreißigjährige an einer Festtafel, eine Torte mit 38, gleiche Haltung; „a generation apart" das Kerzenlicht wirft ihre Schatten groß an die Wand: der eine springt jung, der andere geht krumm am Stock ⇐ die Flammenlinie hängt sich als Lichterkette über den Tisch | N* |
+| 1.14 | 1:39.7 | 4.2 | M | For most of history, nobody could see that gap from the outside. | Von der Straße aus: dieselbe Feier hinter beschlagenem Glas, zwei gleiche Umrisse; „most of history" davor fahren Kutsche, Oldtimer und Kleinwagen vorbei, keiner sieht etwas ⇐ die Schattenwand beschlägt und wird zur Fensterscheibe | N |
+| 1.15 | 1:43.9 | 2.3 | M | A doctor looked at you and guessed. | Jahrmarktsbude GUESS YOUR AGE mit Glühbirnen: ein Arzt im weißen Kittel als Ausrufer mustert dich, „guessed" hebt eine Karte 52? und zuckt die Schultern ⇐ das Fenster bekommt Markise und Glühbirnen | N |
+| 1.16 | 1:46.2 | 4.8 | E | Now a machine looks, and it needs surprisingly little. | „a machine looks" die Bude wird dunkel, über dir senkt sich der Reif; „surprisingly little" er will nur einen Tropfen von deiner Fingerspitze, der löst sich und fällt groß und bernsteinfarben hindurch ⇐ die Glühbirnen rücken zum Ring zusammen | N |
 
-## 1 · HOW OLD ARE YOU REALLY · Dunedin, a thousand people, a generation apart
+## 2 · THE BLOOD MAP: one tube, thousands of proteins, 11 organ ages; one in five has a racing organ; young organs halve the risk; the eye photo; C7 Zhavoronkov; aging clocks; MID-ROLL 2
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 1.01 | 0:54.1 | 2.7 | M | That sounds like a question for a laboratory. | Träger: das Fragezeichen wird zum Hals eines Glaskolbens im Fenster eines Labors bei Nacht (Kapitel-Welt 1: eine Straße, ein Boden) | N | c04 |
-| 1.02 | 0:56.9 | 3.2 | M | The answer starts somewhere much closer to home. | Kamera fährt die Straße hinunter zu deinem Haus, ein Fenster brennt; CLOSER TO HOME | B | c04 |
-| 1.03 | 1:00.0 | 2.5 | E | You can't turn back a clock you can't read. | im Fenster ein Alters-Lineal ohne Zahlen, beschlagen, daneben eine kleine Rückspul-Taste ◀◀ grau, sie lässt sich nicht drücken; CAN'T REWIND WHAT YOU CAN'T READ | N | c04 |
-| 1.04 | 1:02.5 | 6.1 | M | So before anything in you can be rewound, a machine has to work out how old you really are. | eine Maschinenscheibe (Cyan) tastet deine Silhouette ab (Cyan-Linie von Kopf bis Fuß), das Lineal bekommt Zahlen; HOW OLD ARE YOU REALLY? | N | c04 |
-| 1.05 | 1:08.7 | 6.5 | M | And the first thing it discovers is that the number on your birthday cake may be the least honest thing about you. | Geburtstagstorte mit Zahlenkerzen 6 0, die Flammen wackeln, Label LEAST HONEST NUMBER? | N | c04 |
-| 1.06 | 1:15.2 | 6.2 | M | In a small city in New Zealand, researchers have followed about a thousand people since the year they were born. | die kleine Stadt bei Nacht (ein Boden, eine Häuserzeile, Hügel), Stempel DUNEDIN · NEW ZEALAND; 1.000 Lichtpunkte fallen in die Fenster: ≈ 1,000 PEOPLE · FOLLOWED SINCE BIRTH | N | c04 |
-| 1.07 | 1:21.4 | 1.0 | M | Same town. | das Ortsschild der Stadt leuchtet auf: SAME TOWN | B | c04 |
-| 1.08 | 1:22.4 | 1.0 | M | Same schools. | eine Schule in der Häuserzeile, ihre Fenster leuchten: SAME SCHOOLS | B | c04 |
-| 1.09 | 1:23.4 | 1.9 | M | Same songs on the radio. | ein Radio im Fenster, feine Schallbögen laufen durch alle Fenster der Straße: SAME SONGS | B | c04 |
-| 1.10 | 1:25.3 | 5.1 | M | At thirty-eight, nearly every one of them was measured, from their kidneys to their gums. | Stempel rollt auf AGE 38; aus den Fenstern treten kleine Figuren in eine Reihe unter dem Himmel; eine Messlinie läuft über sie von Niere bis Zahnfleisch (zwei Icons): MEASURED · KIDNEYS TO GUMS | N | c04 |
-| 1.11 | 1:30.4 | 2.3 | M | Some of those bodies read under thirty. | über einigen Figuren sinken goldene Marker unter die Linie 30: UNDER 30 | B | c04 |
-| 1.12 | 1:32.7 | 2.0 | M | Some read over sixty. | über anderen steigen fahle Marker über die Linie 60: OVER 60 | B | c04 |
-| 1.13 | 1:34.7 | 4.9 | E | People who could have shared a birthday party, living a generation apart. | zwei Figuren treten nach vorn, zwischen ihnen eine Torte mit 38; ihre Marker 28 und 61: A GENERATION APART (Wow Kapitel 1) | N * | c04 |
-| 1.14 | 1:39.7 | 4.2 | M | For most of history, nobody could see that gap from the outside. | eine beschlagene Scheibe schiebt sich vor die Reihe, die Marker verschwinden von außen: NOBODY COULD SEE IT | B | c04 |
-| 1.15 | 1:43.9 | 2.3 | S | A doctor looked at you and guessed. | Arztzimmer in derselben Straße: eine Ärztin (Figur, kein Gesicht) sieht dich über den Tisch an, über ihr ein Fragezeichen: GUESSED | N | c04 |
-| 1.16 | 1:46.2 | 4.8 | E | Now a machine looks, and it needs surprisingly little. | die Ärztin wird zur Cyan-Maschinenscheibe, die nur eine schmale senkrechte Leselinie aussendet: NEEDS SURPRISINGLY LITTLE (MR: die senkrechte Linie reimt auf das Röhrchen in 2.01) | N MR | c04 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 2.01 | 1:51.0 | 2.3 | M | Take a single tube of your blood. | Der Tropfen landet in einem Röhrchen, das wie ein Turm im Dunkeln steht, bernsteinfarben, selbst die Lampe des Bildes; du klein daneben ⇐ der fallende Tropfen füllt den Boden des Röhrchens | N |
+| 2.02 | 1:53.3 | 5.8 | E | Floating in it are thousands of proteins, tiny messages your organs release as they work. | Im Röhrchen wie in einem Bernsteinfluss: tausende kleine gefaltete Briefe treiben vorbei; „messages" einer öffnet sich, „your organs release" unten werfen Herz, Leber und Gehirn neue hinein ⇐ die Kamera taucht durch das Glas | N |
+| 2.03 | 1:59.1 | 2.5 | E | Each organ leaves its own handwriting. | Drei Briefe ganz nah, jeder in eigener Handschrift: große Schlaufen vom Herzen, enge Zeilen von der Leber, Zickzack vom Gehirn | B |
+| 2.04 | 2:01.6 | 6.5 | E | A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart. | Ein Feld aus Blutröhrchen bis zum Horizont, golden wie Weizen, „learning algorithm" darüber geht der Reif auf wie ein Mond · „huge number of people" sein Licht streicht übers Feld · „tell those handwritings apart" Briefe steigen auf und ordnen sich in elf Schwärme ⇐ die Schlaufen der Handschrift werden zu Halmen | N* |
+| 2.05 | 2:08.1 | 2.7 | E | Then it judges how old each one looks. | Dunkler hoher Saal: ein Kronleuchter senkt sich, sein Stamm ist das Röhrchen mit deinem Blut, elf Arme, noch ohne Licht ⇐ die elf Briefschwärme werden zu den elf Armen | N |
+| 2.06 | 2:10.8 | 1.0 | E | Your heart. | Arm 1: ein Kerzenhalter in Herzform, die Flamme springt an, HEART | B |
+| 2.07 | 2:11.9 | 0.9 | E | Your liver. | Arm 2: Leberform, die Flamme steht tiefer, LIVER | B |
+| 2.08 | 2:12.8 | 1.0 | E | Your brain. | Arm 3: Gehirnform, die Flamme steht hoch, BRAIN | B |
+| 2.09 | 2:13.8 | 4.4 | E | Eleven separate readings from one sample. | Alle elf brennen, jede in anderer Höhe, der Saal wird golden, du winzig darunter mit langem Schatten; groß „Eleven separate readings"; der leuchtende Stamm steht genau in der Bildmitte | B* MR |
+| 2.10 | 2:18.2 | 2.1 | M | No doctor could do that by eye. | HARTER SCHNITT (Pause 1): genau dort, wo der Stamm hing, hält eine Ärztin das Röhrchen ins Fensterlicht; sie sieht nur Bernstein | N |
+| 2.11 | 2:20.4 | 4.8 | E | The pattern is spread across too many proteins, each one shifting by a hair. | Eine Wand aus tausenden Plättchen wie Pailletten; ganz nah kippt eines „by a hair" · dann weit zurück: alle kippen ein wenig, und erst von fern steht im Schimmer eine Kerze ⇐ der Bernstein im Röhrchen zerfällt in Plättchen | N |
+| 2.12 | 2:25.2 | 2.8 | E | A machine doesn't need to understand why they shift. | Vor der Wand schwebt der Reif, auf dem Boden liegt ein Zettel WHY?; er lässt ihn liegen und schaut weiter | B |
+| 2.13 | 2:28.0 | 4.0 | E | It only needs to have seen enough bodies to know what a younger one looks like. | Ein langer Zug von Menschen geht von links nach rechts durch den Reif, von krumm bis aufrecht; „a younger one" beim Aufrechten klingt der Reif golden nach ⇐ die Plättchen klappen zu kleinen Menschen um | N |
+| 2.14 | 2:32.0 | 2.7 | M | And it keeps turning up something unsettling. | Der Leuchter genau von unten, elf Flammen im Kreis: eine fängt an zu zischen, alle Schatten im Saal schwanken ⇐ der goldene Reif wird zum Kreis der Flammen | N |
+| 2.15 | 2:34.7 | 5.5 | E | Nearly one in five people carries one organ that has quietly run far ahead of the rest. | Fünf riesige Menschen von hinten, dunkel wie Fenster bei Nacht, in jedem Rücken ein kleiner Leuchter; „one organ" beim fünften brennt eine Kerze an beiden Enden, weit voraus; groß „Nearly one in five". Klein: NATURE 2023 ⇐ der Leuchter verfünffacht sich in fünf Rücken | N |
+| 2.16 | 2:40.1 | 4.0 | M | You can feel perfectly fine and still have one part of you racing. | Du in der Hängematte im Garten, Mittagslicht, ein Bein baumelt; „racing" in deinem Schatten auf dem Gras brennt eine kleine Kerze an beiden Enden ⇐ die fünf Rücken legen sich als Hügel und Bäume in den Garten | N |
+| 2.17 | 2:44.2 | 1.0 | M | Nothing hurts. | Du schaukelst ruhig weiter, ein Blatt fällt auf deinen Bauch | B |
+| 2.18 | 2:45.2 | 1.6 | M | Nothing shows. | Die Matte dreht sich, dein Mantel deckt den Schatten zu, nichts ist zu sehen | B |
+| 2.19 | 2:46.8 | 4.8 | E | Imagine learning at forty-five that the problem is your kidneys, not your heart. | Zwei Kerzenhalter groß wie Statuen, Herz und Nieren, an der Wand „forty-five"; ein Lichtkegel liegt auf dem Herzen, „your kidneys" schwenkt zu den Nieren: dort brennt die Kerze an beiden Enden ⇐ die Seile der Hängematte werden zu den Dochten | N |
+| 2.20 | 2:51.6 | 4.5 | E | Every choice about food, sleep and checkups suddenly has a target. | Drei Bühnenlampen FOOD, SLEEP, CHECKUPS hängen in alle Richtungen, „a target" alle drei drehen sich auf die Nieren, das Licht wird eins | B |
+| 2.21 | 2:56.1 | 1.1 | M | Now flip it. | Das ganze Bild kippt wie eine Spielkarte um, auf der Rückseite ist Tag ⇐ das Bild selbst ist die Karte | N |
+| 2.22 | 2:57.2 | 2.9 | M | Some people carry organs that read young. | Dort stehen dieselben Halter mit hohen, fast neuen Kerzen, du gehst aufrecht zwischen ihnen durch | B |
+| 2.23 | 3:00.0 | 6.9 | E | When the brain and the immune system both came out young, the risk of dying during the study was less than half as high. | Zwei gleich große Menschen vor einer Lampe, hinter jedem liegt ein Schatten, THE RISK OF DYING DURING THE STUDY; „the brain and the immune system" im zweiten gehen Gehirn und Abwehr golden an · „less than half" sein Schatten schrumpft auf 44 Prozent. Klein: NATURE MEDICINE 2025 ⇐ zwei der hohen Kerzen werden zu den zwei Menschen | N |
+| 2.24 | 3:06.9 | 3.1 | M | So a racing organ isn't a sentence. | Ein Richterhammer, groß wie ein Haus, fällt auf die kleine Kerze mit den zwei Flammen zu und bleibt eine Handbreit darüber stehen ⇐ der lange Schatten hebt sich und ist der Stiel | N |
+| 2.25 | 3:10.0 | 1.2 | E | It's an address. | Unter der Kerze liegt jetzt ein Briefumschlag, die Adresse schreibt sich von selbst: Your kidneys | B |
+| 2.26 | 3:11.2 | 2.0 | M | It tells you where to look first. | Der Brief gleitet in einen Schlitz im riesigen dunklen Rücken der Gestalt, genau bei den Nieren geht Licht an ⇐ der Umschlag dreht sich hochkant und passt in den Schlitz | N |
+| 2.27 | 3:13.2 | 5.7 | M | For now, these blood readings live mostly in research labs, not in your doctor's office. | Vorn die Praxis deiner Ärztin am Abend, an der Decke nur ein leerer Haken, ihr seht beide hinauf; durchs Fenster fern auf dem Hügel das Labor, in dem der Leuchter strahlt („research labs" zuerst, „your doctor's office" dann) ⇐ der helle Schlitz weitet sich zum Fenster | N |
+| 2.28 | 3:18.8 | 2.3 | M | And blood isn't the only window. | Dunkle Wand, darin als schmales Fenster das Röhrchen; „the only window" daneben öffnet sich ein zweites, rund und tief: eine Pupille ⇐ der Leuchter in der Ferne zieht sich zum Röhrchen zusammen | N |
+| 2.29 | 3:21.1 | 6.5 | E | The back of your eye is the one place a doctor can see your blood vessels and nerves directly, without cutting anything. | Innen im Auge wie in einer Sternwarte ohne Sterne: durch die Pupille fällt ein Strahl, an der Rückwand wächst „blood vessels" ein goldener Baum aus Adern, „nerves" aus einer hellen Scheibe heraus; „without cutting" die Ärztin steht winzig in der Pupille und schaut nur ⇐ die Kamera geht durch die Pupille | N* |
+| 2.30 | 3:27.6 | 4.5 | E | Show artificial intelligence a single photo of it, and it will estimate your age. | Der goldene Baum ist jetzt ein rundes Foto zwischen zwei Fingern; „artificial intelligence" der Reif fährt darüber, „estimate your age" daneben steigt eine Flamme auf ihren Platz am Zahlenband ⇐ die Kuppel wird flach und rund | N |
+| 2.31 | 3:32.2 | 5.1 | E | When its guess runs well ahead of the calendar, that gap tends to follow your health. | Zwei Kerzen, CALENDAR und EYE, „that gap" zwischen den Flammen klafft ein Spalt; „follow your health" darunter gehen drei Menschen: kleiner Spalt, langer Schritt, großer Spalt, kurzer Schritt am Stock ⇐ das Foto teilt sich in zwei Flammen | N |
+| 2.32 | 3:37.3 | 2.4 | S | Imagine that at the optician one day. | Beim Optiker: vor dir das Messgerät wie eine riesige Maske aus Linsen, dahinter leuchtet die Buchstabentafel ⇐ der Spalt zwischen den Flammen wird zur hellen Tafel | N |
+| 2.33 | 3:39.6 | 8.0 | M | A flash of light, a few seconds of waiting, and next to your new prescription, a second number nobody has ever shown you before. | „A flash" Weiß füllt alle Linsen · „waiting" sie drehen sich wie ein Uhrwerk · „prescription" ein Zettel schiebt sich heraus: −1.25 · „a second number" daneben wächst groß die 58, du beugst dich vor | B |
+| 2.34 | 3:47.7 | 8.5 | M | Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age. | Jahrmarkt bei Nacht: ein Mann im Schiefermantel von hinten schiebt seine Maschine aus Reifen auf den Platz, ALEX ZHAVORONKOV · „rude" vor der Bude GUESS YOUR AGE drehen sich sieben Ärzte in weißen Kitteln gleichzeitig zu ihm um ⇐ die Linsen werden zu den Glühbirnen der Bude | N |
+| 2.35 | 3:56.1 | 9.5 | C | [CLIP C7] | Nur Ton, eigenes Bild: ein Fotoautomat auf dem Jahrmarkt, Vorhang zu, darunter deine Schuhe; „photo" Blitz, der Streifen fällt heraus, der Reif am Automaten liest ihn; „just looking at you" ein Arzt hebt den Vorhang und rät daneben. Stimm-Platte: ALEX ZHAVORONKOV · INSILICO MEDICINE · ORIGINAL AUDIO · BIOCENTURY 2026, sein Satz läuft Wort für Wort mit |  |
+| 2.36 | 4:05.7 | 5.8 | M | If he's right, the most revealing medical test of your life might not need a needle at all. | Eine Spritze hoch wie ein Kirchturm, du davor; „might not need a needle" die Nadel wird weich, biegt sich herunter und ist der Drahtauslöser einer Kamera, dein Daumen drückt, klick ⇐ der Fotostreifen richtet sich auf und wird zur Spritze | N |
+| 2.37 | 4:11.5 | 2.4 | E | So your age isn't one number. | Dein Kuchen von vorn: die Kerzen 6 und 0 schmelzen ineinander ⇐ das Blitzlicht wird zur Flamme | N |
+| 2.38 | 4:13.8 | 1.5 | E | It's a set of readings. | Aus dem Wachs wachsen elf dünne Kerzen, jede anders hoch | B |
+| 2.39 | 4:15.3 | 2.4 | E | Scientists call them aging clocks. | Jede bekommt ihr Zahlenband, im Zuckerguss steht „aging clocks" | B |
+| 2.40 | 4:17.7 | 4.2 | E | And unlike the date on your birth certificate, a clock can move. | „birth certificate" links deine Geburtsurkunde, in Stein gehauen, das Datum rührt sich nicht; „can move" rechts die Kerzenuhr: das Wachs sinkt, hält an und steigt wieder ⇐ die Tortenplatte stellt sich als Steintafel auf | N |
+| 2.41 | 4:22.0 | 5.3 | M | But what is actually moving, while one of those clocks runs ahead? | Ganz nah an der rasenden Kerze: „actually moving" die Kamera geht in die Flamme hinein, bis zum dunklen Kern; darin bewegt sich etwas, das man nicht erkennt; die Flamme steht als große orange Form in der Bildmitte ⇐ die steigende Flamme kommt näher | N* MR |
 
-## 2 · THE READINGS · one tube of blood, eleven organs, the eye, aging clocks
+## 3 · THE BOOK AND THE SWITCHES: DNA as a book, marks drift, the cell lost its place; Harvard mice, C4 Harvard Medical School; Simon / Life Unlimited; C3 Yamanaka, the four switches; OpenAI redesign, ~50x; MID-ROLL 3
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 2.01 | 1:51.0 | 2.3 | S | Take a single tube of your blood. | HARTER SCHNITT (Werbepause 1): ein einzelnes Blutröhrchen steht senkrecht an der Stelle der Linie, leuchtet amber (dein Blut = Mensch); dunkle Laborbank (Kapitel-Welt 2); ONE TUBE | N | c05 |
-| 2.02 | 1:53.3 | 5.8 | E | Floating in it are thousands of proteins, tiny messages your organs release as they work. | Push ins Röhrchen: tausende Proteine schweben als kleine gefaltete Bänder; THOUSANDS OF PROTEINS · MESSAGES FROM YOUR ORGANS | N | c05 |
-| 2.03 | 1:59.1 | 2.5 | E | Each organ leaves its own handwriting. | jedes Protein trägt einen Schriftzug; die Schriftzüge sortieren sich in Handschriften, jede an ein Organ-Icon am Rand: EACH ORGAN · ITS OWN HANDWRITING | B | c05 |
-| 2.04 | 2:01.6 | 6.5 | E | A learning algorithm, trained on blood from a huge number of people, has learned to tell those handwritings apart. | eine Cyan-Scheibe vor einer Wand aus tausenden Röhrchen (viele Menschen); Linien verbinden Handschriften mit Organen: TRAINED ON BLOOD FROM A HUGE NUMBER OF PEOPLE | N | c05 |
-| 2.05 | 2:08.1 | 2.7 | E | Then it judges how old each one looks. | die Scheibe legt unter jede Handschrift ein Alters-Lineal: HOW OLD EACH ONE LOOKS | B | c05 |
-| 2.06 | 2:10.8 | 1.0 | M | Your heart. | Zeile HEART: Herz-Icon + Lineal, der Marker landet | N | c05 |
-| 2.07 | 2:11.9 | 0.9 | M | Your liver. | Zeile LIVER | B | c05 |
-| 2.08 | 2:12.8 | 1.0 | M | Your brain. | Zeile BRAIN | B | c05 |
-| 2.09 | 2:13.8 | 4.4 | E | Eleven separate readings from one sample. | die Zeilen vervielfachen sich zum Ausdruck: elf Zeilen untereinander auf cremefarbenem Papier, je Organ-Icon + Lineal: 11 READINGS · 1 SAMPLE (Wow Kapitel 2) | N * | c05 |
-| 2.10 | 2:18.2 | 2.1 | M | No doctor could do that by eye. | eine Lupe gleitet über den Ausdruck, darunter bleibt alles gleich grau: NOT BY EYE | N | c05 |
-| 2.11 | 2:20.4 | 4.8 | E | The pattern is spread across too many proteins, each one shifting by a hair. | Zoom in eine Zeile: hunderte feine Balken, jeder zittert um ein Haar; erst zusammen ergeben sie ein Muster; SPREAD ACROSS TOO MANY PROTEINS | N | c05 |
-| 2.12 | 2:25.2 | 2.8 | E | A machine doesn't need to understand why they shift. | neben der Scheibe ein Kästchen WHY?, es bleibt zu und wird weggeschoben: DOESN'T NEED TO KNOW WHY | N | c05 |
-| 2.13 | 2:28.0 | 4.0 | M | It only needs to have seen enough bodies to know what a younger one looks like. | ein Raster aus tausenden Körper-Silhouetten fließt in die Scheibe, eine junge leuchtet gold: SEEN ENOUGH BODIES | N | c05 |
-| 2.14 | 2:32.0 | 2.7 | M | And it keeps turning up something unsettling. | zurück auf den Ausdruck: eine Zeile beginnt zu flackern | B | c05 |
-| 2.15 | 2:34.7 | 5.5 | E | Nearly one in five people carries one organ that has quietly run far ahead of the rest. | fünf Figuren, bei einer läuft in einer Organzeile der Marker weit nach rechts: ≈ 1 IN 5 · ONE ORGAN RACING AHEAD | N | c05 |
-| 2.16 | 2:40.1 | 4.0 | M | You can feel perfectly fine and still have one part of you racing. | du, aufrecht und entspannt; in deiner Silhouette glimmt ein Organ, sein Marker rast: FEEL FINE · ONE PART RACING | N | c05 |
-| 2.17 | 2:44.2 | 1.0 | M | Nothing hurts. | NOTHING HURTS (keine Schmerzlinien, die Figur atmet ruhig) | B | c05 |
-| 2.18 | 2:45.2 | 1.6 | M | Nothing shows. | NOTHING SHOWS (der Spiegel neben dir zeigt eine ganz normale Silhouette) | B | c05 |
-| 2.19 | 2:46.8 | 4.8 | M | Imagine learning at forty-five that the problem is your kidneys, not your heart. | Stempel AGE 45; der Ausdruck: Zeile KIDNEYS markiert (Marker weit rechts), HEART normal: YOUR KIDNEYS, NOT YOUR HEART | N | c05 |
-| 2.20 | 2:51.6 | 4.5 | E | Every choice about food, sleep and checkups suddenly has a target. | drei Icons Teller · Mond · Kalender, je ein Pfeil biegt zur Niere: A TARGET | N | c05 |
-| 2.21 | 2:56.1 | 1.1 | M | Now flip it. | der Ausdruck dreht sich um wie eine Karte: FLIP IT | B | c05 |
-| 2.22 | 2:57.2 | 2.9 | E | Some people carry organs that read young. | Zeilen, deren Marker links vom Kalenderalter stehen, leuchten gold: ORGANS THAT READ YOUNG | N | c05 |
-| 2.23 | 3:00.0 | 6.9 | E | When the brain and the immune system both came out young, the risk of dying during the study was less than half as high. | Gehirn- und Immunzeile jung → zwei Balken RISK OF DYING IN THE STUDY, der zweite halb so hoch: LESS THAN HALF (Quelle im Tag) | N | c05 |
-| 2.24 | 3:06.9 | 3.1 | E | So a racing organ isn't a sentence. | ein Stempel SENTENCE über dem rasenden Marker, er wird durchgestrichen | N | c05 |
-| 2.25 | 3:10.0 | 1.2 | E | It's an address. | die markierte Zeile wird zum Adressanhänger mit Pin: AN ADDRESS | B | c05 |
-| 2.26 | 3:11.2 | 2.0 | M | It tells you where to look first. | der Pin sticht in einen Körperumriss an die Niere: WHERE TO LOOK FIRST | B | c05 |
-| 2.27 | 3:13.2 | 5.7 | M | For now, these blood readings live mostly in research labs, not in your doctor's office. | der Ausdruck gleitet in ein Laborfenster; daneben die Praxis deiner Ärztin, noch dunkel: RESEARCH LABS · NOT YET AT YOUR DOCTOR'S | N | c05 |
-| 2.28 | 3:18.8 | 2.3 | M | And blood isn't the only window. | das Röhrchenlicht sinkt, daneben öffnet sich ein zweites, rundes Fenster: ANOTHER WINDOW | N | c06 |
-| 2.29 | 3:21.1 | 6.5 | E | The back of your eye is the one place a doctor can see your blood vessels and nerves directly, without cutting anything. | Augenhintergrund: runde Amber-Scheibe, Gefäßbaum wächst Ast für Ast, Sehnervscheibe: VESSELS + NERVES · NO CUTTING | N | c06 |
-| 2.30 | 3:27.6 | 4.5 | M | Show artificial intelligence a single photo of it, and it will estimate your age. | das Bild wird zum Foto im Rahmen, eine Cyan-Scheibe liest es, eine Zahl rollt: ESTIMATED AGE 63 | B | c06 |
-| 2.31 | 3:32.2 | 5.1 | E | When its guess runs well ahead of the calendar, that gap tends to follow your health. | zwei Zahlen nebeneinander: CALENDAR 60 · EYE 66, eine Klammer GAP, daran hängt eine Gesundheitslinie: THE GAP FOLLOWS YOUR HEALTH | N | c06 |
-| 2.32 | 3:37.3 | 2.4 | S | Imagine that at the optician one day. | beim Optiker an einem Morgen: du am Augengerät, Schaufenster, warmes Licht | N | c06 |
-| 2.33 | 3:39.6 | 8.0 | M | A flash of light, a few seconds of waiting, and next to your new prescription, a second number nobody has ever shown you before. | ein Blitz (Weißgold), drei Punkte warten, dann der Zettel: neue Sehstärke −1.25 und daneben eine zweite Zahl EYE AGE 58 | B | c06 |
-| 2.34 | 3:47.7 | 8.5 | E | Alex Zhavoronkov builds machines like these, and he makes a claim that sounds almost rude to every doctor who ever guessed your age. | Namenskarte ALEX ZHAVORONKOV · INSILICO MEDICINE, dahinter seine Maschinen als Cyan-Scheiben; die Denkblase einer Ärztin mit Fragezeichen platzt | N | c06 |
-| C7 | 3:56.1 | 9.5 | C | [CLIP C7] | ORIGINALCLIP Zhavoronkov bildfüllend, rein per Portal durch den Fotorahmen, Bauchbinde ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · FOUNDER & CEO, INSILICO MEDICINE · BIOCENTURY · 18 DEC 2026; raus per Pull in die Karte von 2.35 |  | c06 |
-| 2.35 | 4:05.7 | 5.8 | E | If he's right, the most revealing medical test of your life might not need a needle at all. | Karte: eine Spritze wird durchgestrichen, ein Kamerablitz bleibt: NO NEEDLE | N | c06 |
-| 2.36 | 4:11.5 | 2.4 | E | So your age isn't one number. | der Alters-Stempel 60 zerfällt in viele kleine Zahlen: NOT ONE NUMBER | N | c06 |
-| 2.37 | 4:13.8 | 1.5 | E | It's a set of readings. | die kleinen Zahlen ordnen sich zu den elf Zeilen des Ausdrucks: A SET OF READINGS | B | c06 |
-| 2.38 | 4:15.3 | 2.4 | E | Scientists call them aging clocks. | über den Linealen das Wort AGING CLOCKS (keine Zifferblätter, nur Lineale) | B | c06 |
-| 2.39 | 4:17.7 | 4.2 | E | And unlike the date on your birth certificate, a clock can move. | links eine Geburtsurkunde mit festem Datum, rechts ein Lineal, dessen Marker in beide Richtungen gleitet: A CLOCK CAN MOVE | N | c06 |
-| 2.40 | 4:22.0 | 5.3 | E | But what is actually moving, while one of those clocks runs ahead? | ein Marker rast nach vorn, Kamera fährt auf den goldenen Markerbalken: WHAT IS MOVING? (MR: der Balken reimt auf den rostigen Bolzen in 3.01) | B MR | c06 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 3.01 | 4:27.3 | 2.7 | M | We tend to picture aging as rust. | HARTER SCHNITT (Pause 2): ein Kinderrad lehnt seit Jahren im hohen Gras, Abendlicht; ein großer orangefarbener Rostfleck in Form der Flamme frisst sich genau in der Bildmitte über den Rahmen | N |
+| 3.02 | 4:30.0 | 4.6 | M | What's worn out stays worn out, and the best you can do is slow it down. | „worn out" Speichen springen, das Rad sackt ein; „slow it down" eine Ölkanne tropft, der Fleck kriecht weiter, nur langsamer | B |
+| 3.03 | 4:34.6 | 3.5 | M | For a large part of aging, that picture may be wrong. | Die Kamera fährt zurück: Rad und Wiese sind nur ein gerahmtes Gemälde an einer dunklen Wand; „may be wrong" es wird abgehängt, dahinter ist ein rundes, helles Loch | B |
+| 3.04 | 4:38.2 | 3.0 | E | Every cell in your body carries the same book. | Hinter dem Loch: deine Gestalt aus lauter runden Zellen wie ein Mosaik aus Kieseln; „the same book" in jeder liegt dasselbe kleine leuchtende Buch ⇐ das runde Loch ist die erste Zelle | N |
+| 3.05 | 4:41.2 | 1.8 | E | The book is your DNA. | Ein Buch ganz nah, dick wie ein Haus, auf dem Rücken in Gold „your DNA", du davor ⇐ eines der kleinen Bücher kommt auf uns zu | N |
+| 3.06 | 4:43.0 | 3.6 | E | A nerve cell and a skin cell hold identical copies. | Zwei Zellen als zwei Welten: links eine Nervenzelle wie ein weit verzweigter Baum bei Nacht, rechts Hautzellen wie Pflastersteine am Tag; „identical copies" beide halten dasselbe Buch ⇐ das Buch teilt sich entlang des Rückens in zwei gleiche | N |
+| 3.07 | 4:46.6 | 3.6 | E | What makes them different is which pages they keep open. | „which pages they keep open" beide Bücher schlagen auf, das eine weit vorn, das andere weit hinten; die offenen Seiten leuchten | B |
+| 3.08 | 4:50.2 | 4.8 | E | Tiny chemical marks hold some pages open and press others shut. | Der Schnitt des Buches als Steilwand aus tausend Seiten, du winzig am Fuß; „hold some pages open" goldene Klammern halten Spalten auf, Licht fällt heraus, „press others shut" kleine schwarze Gewichte drücken andere zu. Schild CHEMICAL MARKS ⇐ die offene Seite dreht sich hochkant zur Wand | N* |
+| 3.09 | 4:54.9 | 2.5 | E | Over the years, those marks drift. | „Over the years" Tageslicht wandert schnell über die Wand, die Klammern rutschen wie Geröll | B |
+| 3.10 | 4:57.5 | 2.7 | E | A page that should stay closed falls open. | Eine Seite, die zu bleiben sollte, klappt wie eine Zugbrücke herunter, ihr Licht fällt falsch ins Bild | B |
+| 3.11 | 5:00.2 | 3.5 | E | A page the cell badly needs gets pressed shut. | Ein Gewicht rutscht auf die hellste Spalte, ihr Licht geht aus; du stemmst dich von unten dagegen, vergeblich | B |
+| 3.12 | 5:03.7 | 2.1 | E | The book itself is mostly fine. | Zurück: das ganze Buch steht heil im Raum, kein Riss, keine lose Seite | B |
+| 3.13 | 5:05.8 | 2.3 | E | The cell has just lost its place. | KERNSATZ, gepflanzt: das goldene Leseband gleitet aus den Seiten und fällt lang herunter; „lost its place" es liegt vor deinen Füßen | B* |
+| 3.14 | 5:08.1 | 2.5 | M | That's why those skin cells could remember. | Die Glasschale aus dem Hook, die Hautzellen darin gehen eine nach der anderen wieder an ⇐ das Band rollt sich zum Rand der Schale | N |
+| 3.15 | 5:10.6 | 2.1 | E | Nothing in their book had been torn out. | Die Seiten laufen wie ein Daumenkino durch, jede ist da ⇐ die runde Schale kippt zum Fächer der Seiten | N |
+| 3.16 | 5:12.7 | 2.4 | E | It had only been misfiled. | „misfiled" eine Seite steckt quer an der falschen Stelle, zwei Finger ziehen sie heraus und schieben sie an ihren Platz, der Block schließt bündig | B |
+| 3.17 | 5:15.1 | 3.6 | M | In mice, scientists tested that idea head on. | Eine Maus, groß im Vordergrund, sitzt auf der offenen Seite ihres eigenen Buchs und putzt sich; hinter ihr ein Laufrad und eine kleine Kerzenuhr, Morgenrosa ⇐ zwischen zwei Seiten kommt sie hervor | N |
+| 3.18 | 5:18.7 | 4.7 | E | They scrambled the marks on purpose, without changing the DNA code itself. | „scrambled the marks" Handschuhfinger schieben an ihrem Buch alle Klammern durcheinander; „without changing the DNA code" die Goldzeilen darunter bleiben Strich für Strich gleich ⇐ wir gehen durch ihre Barthaare ganz nah an die Zeilen | N |
+| 3.19 | 5:23.4 | 1.9 | E | The mice aged faster. | Die Maus rennt im Rad, daneben brennt ihre Kerze im Zeitraffer herunter ⇐ die Zeilen biegen sich zu den Sprossen des Rads | N |
+| 3.20 | 5:25.3 | 1.4 | M | Their fur greyed. | Ihr Fell wird von der Schwanzspitze bis zur Nase grau | B |
+| 3.21 | 5:26.7 | 1.8 | M | Their bodies weakened. | Sie wird schmal, das Rad läuft aus und steht | B |
+| 3.22 | 5:28.4 | 4.3 | E | Then the team set the marks back, and the same mice grew younger again. | „set the marks back" die Klammern springen an ihren Platz zurück; „grew younger again" das Fell wird wieder braun, die Ohren gehen hoch | B |
+| 3.23 | 5:32.8 | 1.8 | E | Their clocks didn't just stop. | Rad und Kerze einen Atemzug lang ganz still | B |
+| 3.24 | 5:34.6 | 1.6 | E | They ran backwards. | Das Rad dreht sich rückwärts, der Rauch kehrt in den Docht zurück, das Wachs steigt; groß „They ran backwards". Klein: CELL 2023 | B* |
+| 3.25 | 5:36.2 | 3.9 | M | The Harvard lab behind that experiment explained it like this. | Dunkles Archiv am Abend, HARVARD MEDICAL SCHOOL: ein Filmprojektor von der Seite, seine Spule läuft rückwärts, sein Strahl legt ein helles Rechteck an die Wand ⇐ das Laufrad wird zur Filmspule | N |
+| 3.26 | 5:40.1 | 16.0 | C | [CLIP C4] | Clip C4 im Rechteck des Projektors, dann bildfüllend. Beschriftung HARVARD MEDICAL SCHOOL · 2023, ohne Namen |  |
+| 3.27 | 5:56.1 | 2.0 | E | Mice, not people. | Das Rechteck bleibt als Licht an der Wand: davor sitzt die Maus mit kleinem Schatten, weit rechts beginnt dein riesiger; zwischen beiden klafft eine Lücke ⇐ der Clip schließt sich ins Rechteck | N |
+| 3.28 | 5:58.1 | 2.8 | E | But it means the drift runs in both directions. | Der Buchschnitt quer durchs Bild wie ein Strand aus Seiten: die Klammern treiben nach rechts, bleiben stehen, „both directions" treiben zurück ⇐ die Lücke zwischen den Schatten füllt sich mit Seiten | N |
+| 3.29 | 6:01.0 | 8.0 | E | Plenty of people are already trying to push their own drift backwards, with sleep, training and food, and a reading before and after. | Ein Triptychon aus drei hohen Bildern: „sleep" ein Schlafender unter einer Decke wie ein Hügel · „training" eine Frau stemmt ein Gewicht · „food" ein Mann schneidet Gemüse · „before and after" links und rechts je eine Kerze, die zweite einen Strich höher ⇐ drei Klammern wachsen zu drei Rahmen | N |
+| 3.30 | 6:08.9 | 4.6 | M | Simon follows exactly that kind of self-testing on his channel, Life Unlimited. | Ein Zimmer bei Nacht: Simon im orangen Mantel von hinten filmt sich beim Messen, im kleinen Klappbildschirm der Kamera noch einmal er; Schild SIMON · LIFE UNLIMITED ⇐ das mittlere Bild schrumpft zum Klappbildschirm | N |
+| 3.31 | 6:13.6 | 2.5 | M | His question is the unglamorous one. | Er knipst das große Studiolicht aus, eine nackte Glühbirne bleibt, darunter ein Blatt Papier | B |
+| 3.32 | 6:16.1 | 4.6 | E | Did the number move, and did the person actually feel any different? | Auf dem Blatt zwei Zeichnungen: „the number" eine Flamme rückt einen Strich höher, sie bekommt einen Haken; „feel any different" ein Mensch vor einer Treppe, dort bleibt das Fragezeichen stehen | B |
+| 3.33 | 6:20.6 | 2.3 | E | But habits can only nudge. | Ein Finger stupst eine der Klammern am Riesenbuch: sie rückt ein Haar und rutscht halb zurück ⇐ der Strich auf dem Blatt wird zur Klammer | N |
+| 3.34 | 6:23.0 | 5.8 | E | To truly rewind, someone has to reach inside the cell and change which pages are open. | „reach inside the cell" eine riesige Hand greift durch die Haut der Zelle wie durch einen Vorhang aus Licht in den runden Saal · „which pages are open" sie schlägt ein ganzes Paket Seiten um, Gold fällt über alles, du hältst deine Kapuze fest ⇐ der Finger holt aus und wird zur Hand | N* |
+| 3.35 | 6:28.7 | 3.4 | M | The way in was found twenty years ago, in Kyoto. | Kyoto in der Dämmerung von oben: geschwungene Dächer, die fünfstöckige Pagode, dahinter Berge, ein einziges Laborfenster hell; „twenty years ago" KYOTO · 2006 ⇐ die umgeschlagenen Seiten legen sich als Dächer hin | N |
+| 3.36 | 6:32.1 | 6.5 | M | Shinya Yamanaka had become a doctor at his father's urging, then left the clinic because he felt powerless there. | „his father's urging" zwei große Hände legen einem jungen Mann von hinten den weißen Kittel um · „left the clinic" der Kittel hängt am Haken neben einem Klinikfenster, durch das Fenster geht er klein mit Schirm über den Hof davon · „powerless" vorn hängen die leeren Ärmel. SHINYA YAMANAKA, nur von hinten ⇐ das helle Laborfenster wird zum Klinikfenster | N |
+| 3.37 | 6:38.6 | 3.3 | E | He went looking for the switches that keep an embryo young. | Eine schwarze Wand mit 24 Schaltern, hoch darüber wie ein Lampion der junge Embryo aus wenigen leuchtenden Zellen; er steht klein davor, den Kopf im Nacken ⇐ der Lichtkreis der Hoflampe wird zum Embryo | N |
+| 3.38 | 6:41.9 | 5.1 | M | The project was so risky that he made a young colleague an unusual promise. | „risky" zwei Figuren auf einem schmalen Brett hoch über dem Dunkel, „promise" der Ältere streckt dem Jüngeren die Hand hin; hinter ihnen leuchtet ein Fenster im Format 16:9 ⇐ eine Schalterreihe kippt zum Brett | N |
+| 3.39 | 6:47.0 | 14.3 | C | [CLIP C3] | Clip C3 aus dem Fenster heraus bildfüllend. SHINYA YAMANAKA · NOBEL PRIZE CHANNEL 2017 |  |
+| 3.40 | 7:01.2 | 2.4 | M | The colleague never needed that job. | Eine Empfangstheke im Nachmittagslicht mit blanker Tischklingel, darüber spannt eine kleine Spinne ihr Netz: niemand hat je geklingelt ⇐ der Clip schließt sich ins Schild RECEPTION | N |
+| 3.41 | 7:03.7 | 1.6 | E | The switches were real. | Die Schalterwand: vier von 24 klappen um, der Embryo strahlt ⇐ die Klingel wird zum ersten Schalterknopf | N |
+| 3.42 | 7:05.3 | 5.0 | M | And for almost two decades after that, every new version of them was tuned by hand. | Werkbank unter einer Arbeitslampe: eine Hand feilt an einem einzigen Schalthebel, die goldenen Späne wachsen über „two decades" zu einem Berg, an dem du hochschaust ⇐ einer der vier Schalter kommt nah heran | N |
+| 3.43 | 7:10.3 | 1.5 | E | One careful guess. | Ein langes Brett im Dunkeln, darauf eine Schale mit Etikett ? ⇐ der Berg aus Spänen rieselt weg, die Tischkante bleibt als Brett | N |
+| 3.44 | 7:11.8 | 1.3 | E | One experiment. | In der Schale glimmt es auf und wird wieder trüb | B |
+| 3.45 | 7:13.1 | 2.5 | E | Often one year at a time. | „one year at a time" daneben die nächste und die nächste, 2009, 2010, 2011, das Brett läuft in die Tiefe davon | B |
+| 3.46 | 7:15.6 | 2.2 | E | Machines don't search like that. | Der Reif fährt am Brett entlang, aus jeder Schale steigen hundert neue, Regal über Regal bis unter die Decke | B |
+| 3.47 | 7:17.9 | 5.6 | E | Some artificial intelligence models have learned the shapes of proteins the way a chatbot learns words. | Zwei Zeilen im selben Takt: oben setzt sich „the way a chatbot learns words" Wort um Wort das nächste in den Satz, unten faltet sich „the shapes of proteins" Perle um Perle eine Kette zur Form; der Reif schwebt dazwischen ⇐ die Schalen in den Regalen werden zu Perlen | N |
+| 3.48 | 7:23.5 | 5.5 | E | One of them, built at OpenAI, was handed two of those switches and asked to redesign them. | „OpenAI" der Reif auf einem Sockel mit diesem Schild; „handed two" eine Hand schiebt zwei der vier Schalter auf einem Tablett hinein; „redesign" ihre Formen lösen sich in Cyan-Linien auf und setzen sich in schnellen Varianten neu zusammen ⇐ die gefaltete Kette ist der erste Schalter | N |
+| 3.49 | 7:29.0 | 5.0 | E | Its versions sent a reprogramming signal more than fifty times stronger than the originals. | LEITBILD 2: links ein einziges Flämmchen, THE ORIGINALS; „more than fifty times stronger" rechts springen in wachsenden Halbkreisen fünfzig Flammen an, ihr Schein trifft die riesige Gestalt dahinter, in ihrer Brust glüht die Rückspul-Taste auf, du hältst die Hand vor die Augen. Klein: OPENAI · RETRO BIOSCIENCES 2025 ⇐ der neue Schalter legt um, Funken | N* |
+| 3.50 | 7:34.0 | 2.0 | E | Only in cells in a lab so far. | Sehr weit zurück: das ganze Strahlen sitzt in einer kleinen Glasschale auf einem Labortisch | B |
+| 3.51 | 7:36.1 | 3.7 | E | But a twenty-year habit of guessing had just been beaten. | Das lange Brett mit zwanzig Jahresschalen: ein Cyan-Strich zieht in einem Zug darüber bis ans Ende, die Schalen klirren nach ⇐ die Tischkante wird wieder zum Brett | N |
+| 3.52 | 7:39.8 | 3.1 | E | Still, a cell in a lab isn't a body. | Die leuchtende Schale, winzig zwischen den Füßen der Gestalt; der Blick steigt an ihr hoch und hört nicht auf ⇐ die letzte Schale auf dem Brett bleibt stehen, die Brettstützen wachsen zu Beinen | N |
+| 3.53 | 7:42.9 | 3.9 | E | Even a perfect switch would have to reach every organ you own. | „every organ you own" goldene Fäden steigen aus der Schale zu elf Stellen im Körper; die meisten enden auf halber Höhe | B |
+| 3.54 | 7:46.8 | 2.0 | M | Which raises a bolder idea. | Die riesige Hand kommt aus der Nacht herunter und öffnet sich vor dir: darin nur ein runder heller Fleck ⇐ die Fäden bündeln sich zu ihrem Ärmel | N |
+| 3.55 | 7:48.8 | 6.5 | E | What if a machine skipped the switches altogether, and went straight for something you could swallow? | „skipped the switches" die Schalterwand geht Reihe um Reihe aus · „straight for" der Reif zieht sich eng zusammen · „something you could swallow" in seiner Mitte liegt eine kleine runde Tablette, hell wie ein Fenster, genau in der Bildmitte ⇐ der Fleck in der Hand zeigt die Wand dahinter | N MR |
 
-## 3 · THE BOOK · pages open and shut, the mice, Yamanaka, the switches
+## 4 · THE INVENTED MOLECULE: Insilico invents, rentosertib (a year and a half), the lung-scar drug that turned clocks back; the loop; subscribe 1; course; the honest limit; MID-ROLL 4
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 3.01 | 4:27.3 | 2.7 | S | We tend to picture aging as rust. | HARTER SCHNITT (Werbepause 2): ein rostiger Bolzen an der Stelle des Markers, Rostflecken wachsen: RUST | N | c07 |
-| 3.02 | 4:30.0 | 4.6 | E | What's worn out stays worn out, and the best you can do is slow it down. | der Rost frisst weiter, ein Bremspfeil verlangsamt ihn nur: WORN OUT STAYS WORN OUT · SLOW IT DOWN | B | c07 |
-| 3.03 | 4:34.6 | 3.5 | M | For a large part of aging, that picture may be wrong. | das Rostbild reißt wie Papier und schält sich ab: MAY BE WRONG | B | c07 |
-| 3.04 | 4:38.2 | 3.0 | M | Every cell in your body carries the same book. | darunter liegt eine Zelle wie ein runder Lesesaal (Kapitel-Welt 3), in der Mitte ein Buch auf einem Pult; dann viele Zellen, jede mit demselben Buch: THE SAME BOOK IN EVERY CELL | N | c07 |
-| 3.05 | 4:41.2 | 1.8 | E | The book is your DNA. | der Buchdeckel: YOUR DNA | B | c07 |
-| 3.06 | 4:43.0 | 3.6 | E | A nerve cell and a skin cell hold identical copies. | Nervenzelle (verzweigt) und Hautzelle (flach), jede hält das gleiche Buch: IDENTICAL COPIES | N | c07 |
-| 3.07 | 4:46.6 | 3.6 | E | What makes them different is which pages they keep open. | das Buch der Nervenzelle offen bei den Nervenseiten, das der Hautzelle bei den Hautseiten (Lesebänder an verschiedenen Stellen): WHICH PAGES ARE OPEN | B | c07 |
-| 3.08 | 4:50.2 | 4.8 | E | Tiny chemical marks hold some pages open and press others shut. | winzige goldene Klammern halten Seiten offen, kleine Gewichte pressen andere zu: CHEMICAL MARKS | N | c07 |
-| 3.09 | 4:54.9 | 2.5 | E | Over the years, those marks drift. | Stempel läuft 20 → 60, die Klammern wandern an den Seitenrändern: THE MARKS DRIFT | B | c07 |
-| 3.10 | 4:57.5 | 2.7 | E | A page that should stay closed falls open. | eine Seite, die zu bleiben sollte, fällt auf und leuchtet falsch | B | c07 |
-| 3.11 | 5:00.2 | 3.5 | E | A page the cell badly needs gets pressed shut. | eine Seite, die die Zelle braucht, wird zugedrückt, ihr Licht geht aus | B | c07 |
-| 3.12 | 5:03.7 | 2.1 | M | The book itself is mostly fine. | Rückzug: das Buch ist ganz, Rücken und Seiten heil: THE BOOK IS FINE | B | c07 |
-| 3.13 | 5:05.8 | 2.3 | E | The cell has just lost its place. | das Lesebändchen ist auf die falsche Seite gerutscht: LOST ITS PLACE (Kernsatz gepflanzt) | N | c07 |
-| 3.14 | 5:08.1 | 2.5 | M | That's why those skin cells could remember. | zurück in die Schale aus dem Hook: die Hautzellen, die sich erinnerten | N | c07 |
-| 3.15 | 5:10.6 | 2.1 | E | Nothing in their book had been torn out. | im Buch fehlt keine Seite, kein Riss: NOTHING TORN OUT | B | c07 |
-| 3.16 | 5:12.7 | 2.4 | E | It had only been misfiled. | verrutschte Seiten gleiten an ihren Platz zurück wie Karteikarten: ONLY MISFILED | B R | c07 |
-| 3.17 | 5:15.1 | 3.6 | M | In mice, scientists tested that idea head on. | zwei Mäuse aus einem Wurf auf den aufgeschlagenen Seiten: MICE | N | c08 |
-| 3.18 | 5:18.7 | 4.7 | E | They scrambled the marks on purpose, without changing the DNA code itself. | die Klammern werden absichtlich durcheinandergeworfen, der Text der Seiten bleibt gleich: MARKS SCRAMBLED · CODE UNCHANGED | N | c08 |
-| 3.19 | 5:23.4 | 1.9 | M | The mice aged faster. | eine Maus altert, ihr Lineal-Marker rast: AGED FASTER | B | c08 |
-| 3.20 | 5:25.3 | 1.4 | M | Their fur greyed. | ihr Fell wird grau | B | c08 |
-| 3.21 | 5:26.7 | 1.8 | M | Their bodies weakened. | ihr Körper wird schmal und schwach | B | c08 |
-| 3.22 | 5:28.4 | 4.3 | M | Then the team set the marks back, and the same mice grew younger again. | die Klammern springen zurück an ihre Plätze, dieselbe Maus wird wieder jung: MARKS SET BACK | B R | c08 |
-| 3.23 | 5:32.8 | 1.8 | E | Their clocks didn't just stop. | ihr Lineal-Marker bleibt stehen … | B | c08 |
-| 3.24 | 5:34.6 | 1.6 | E | They ran backwards. | … und läuft rückwärts, ein kleines ◀◀ am Marker: THEY RAN BACKWARDS | B R | c08 |
-| 3.25 | 5:36.2 | 3.9 | M | The Harvard lab behind that experiment explained it like this. | Namenskarte HARVARD MEDICAL SCHOOL, ein Laborfenster bei Nacht, Portal hinein | N | c08 |
-| C4 | 5:40.1 | 16.0 | C | [CLIP C4] | ORIGINALCLIP Harvard Medical School bildfüllend, rein durchs Laborfenster, Bauchbinde ORIGINAL FOOTAGE · HARVARD MEDICAL SCHOOL · 12 JAN 2023 (Sprechername erst nach Prüfung); raus per Pull in die Mäusekarte von 3.26 |  | c08 |
-| 3.26 | 5:56.1 | 2.0 | E | Mice, not people. | Maus-Icon neben Mensch-Icon: MICE, NOT PEOPLE | N | c08 |
-| 3.27 | 5:58.1 | 2.8 | E | But it means the drift runs in both directions. | der Driftpfeil bekommt eine zweite Spitze: BOTH DIRECTIONS | B | c08 |
-| 3.28 | 6:01.0 | 8.0 | E | Plenty of people are already trying to push their own drift backwards, with sleep, training and food, and a reading before and after. | drei Icons Bett · Hantel · Teller schieben den Marker ein Stück zurück; zwei Lesekarten BEFORE · AFTER | N | c08 |
-| 3.29 | 6:08.9 | 4.6 | M | Simon follows exactly that kind of self-testing on his channel, Life Unlimited. | Kanal-Namenskarte SIMON · LIFE UNLIMITED (YouTube-Kanal, kein Logo, kein Gesicht) | N | c08 |
-| 3.30 | 6:13.6 | 2.5 | M | His question is the unglamorous one. | ein schlichtes Notizblatt: THE UNGLAMOROUS QUESTION | B | c08 |
-| 3.31 | 6:16.1 | 4.6 | E | Did the number move, and did the person actually feel any different? | zwei Fragen untereinander auf dem Blatt: DID THE NUMBER MOVE? · DID THEY FEEL DIFFERENT? | B | c08 |
-| 3.32 | 6:20.6 | 2.3 | E | But habits can only nudge. | die Pfeile der Gewohnheiten sind kurz: ONLY A NUDGE | N | c09 |
-| 3.33 | 6:23.0 | 5.8 | E | To truly rewind, someone has to reach inside the cell and change which pages are open. | eine Hand greift in die Zelle und blättert die Seiten um: TO TRULY REWIND · CHANGE WHICH PAGES ARE OPEN | N | c09 |
-| 3.34 | 6:28.7 | 3.4 | M | The way in was found twenty years ago, in Kyoto. | Kyoto bei Nacht, ein Laborfenster, Hügel dahinter; Stempel KYOTO · 2006 | N | c09 |
-| 3.35 | 6:32.1 | 6.5 | M | Shinya Yamanaka had become a doctor at his father's urging, then left the clinic because he felt powerless there. | Namenskarte SHINYA YAMANAKA; eine Klinikfigur geht von einer Tür weg: DOCTOR → LEFT THE CLINIC | B | c09 |
-| 3.36 | 6:38.6 | 3.3 | E | He went looking for the switches that keep an embryo young. | vier Lichtschalter in einer Reihe, dahinter eine junge Embryonalzelle, die leuchtet: SWITCHES THAT KEEP AN EMBRYO YOUNG | N | c09 |
-| 3.37 | 6:41.9 | 5.1 | M | The project was so risky that he made a young colleague an unusual promise. | zwischen zwei Figuren ein kleiner gefalteter Zettel: A PROMISE (Portal hinein für den Clip) | N | c09 |
-| C3 | 6:47.0 | 14.3 | C | [CLIP C3] | ORIGINALCLIP Yamanaka bildfüllend, rein durch den Zettel, Bauchbinde ORIGINAL FOOTAGE · SHINYA YAMANAKA · NOBEL PRIZE 2012 · NOBEL PRIZE INTERVIEW · 2017; raus per Pull in den zugefalteten Zettel von 3.38 |  | c09 |
-| 3.38 | 7:01.2 | 2.4 | M | The colleague never needed that job. | der Zettel faltet sich zu und gleitet weg: NEVER NEEDED | B | c09 |
-| 3.39 | 7:03.7 | 1.6 | E | The switches were real. | die vier Schalter klicken an, Licht fließt: REAL · NOBEL PRIZE 2012 | B | c09 |
-| 3.40 | 7:05.3 | 5.0 | E | And for almost two decades after that, every new version of them was tuned by hand. | ein langer Zeitstrahl 2006 → 2026, eine Hand dreht einen Schalter von Hand: TUNED BY HAND | N | c09 |
-| 3.41 | 7:10.3 | 1.5 | E | One careful guess. | ein einzelner Punkt auf dem Strahl: ONE GUESS | B | c09 |
-| 3.42 | 7:11.8 | 1.3 | E | One experiment. | ein Kolben: ONE EXPERIMENT | B | c09 |
-| 3.43 | 7:13.1 | 2.5 | E | Often one year at a time. | der Strahl rückt Jahr für Jahr vor: ONE YEAR AT A TIME | B | c09 |
-| 3.44 | 7:15.6 | 2.2 | E | Machines don't search like that. | am Ende des Strahls erscheint eine Cyan-Scheibe: MACHINES DON'T SEARCH LIKE THAT | N | c09 |
-| 3.45 | 7:17.9 | 5.6 | E | Some artificial intelligence models have learned the shapes of proteins the way a chatbot learns words. | Proteinbänder fließen in die Scheibe wie Wörter in ein Chatfenster: PROTEIN SHAPES · LEARNED LIKE WORDS | B | c09 |
-| 3.46 | 7:23.5 | 5.5 | E | One of them, built at OpenAI, was handed two of those switches and asked to redesign them. | Label OPENAI; zwei der vier Schalter wandern in die Scheibe und verwandeln ihre Form: REDESIGN | B | c09 |
-| 3.47 | 7:29.0 | 5.0 | W | Its versions sent a reprogramming signal more than fifty times stronger than the originals. | LEITBILD-Anker 2: die neuen Schalter werden zur Rückspul-Taste, du mit der Hand daran; die Dreiecke flammen weit heller auf als zuvor, Balken ORIGINAL vs NEW: > 50× STRONGER (Wow Kapitel 3) | N A * | c09 |
-| 3.48 | 7:34.0 | 2.0 | W | Only in cells in a lab so far. | kleine Schale im Eck des Leitbilds: ONLY IN CELLS IN A LAB | B | c09 |
-| 3.49 | 7:36.1 | 3.7 | E | But a twenty-year habit of guessing had just been beaten. | der Zeitstrahl der Handarbeit (20 Jahre) schrumpft zu einem Punkt: A 20-YEAR HABIT · BEATEN | N | c09 |
-| 3.50 | 7:39.8 | 3.1 | E | Still, a cell in a lab isn't a body. | eine Zelle in der Schale neben einem ganzen Körperumriss: A CELL ISN'T A BODY | N | c09 |
-| 3.51 | 7:42.9 | 3.9 | E | Even a perfect switch would have to reach every organ you own. | vom Schalter laufen Linien zu elf Organpunkten im Körper, viele erreichen ihr Ziel nicht: EVERY ORGAN YOU OWN | B | c09 |
-| 3.52 | 7:46.8 | 2.0 | M | Which raises a bolder idea. | eine Seite schlägt um: A BOLDER IDEA | B | c09 |
-| 3.53 | 7:48.8 | 6.5 | E | What if a machine skipped the switches altogether, and went straight for something you could swallow? | die Schalter verblassen, eine flache runde Tablette liegt in einer Hand: SOMETHING YOU COULD SWALLOW (MR: Tablette im Profil reimt auf das Fensterband in 4.01) | N MR | c09 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 4.01 | 7:55.4 | 5.5 | M | That idea has already been tried, at Zhavoronkov's own company, Insilico Medicine. | HARTER SCHNITT (Pause 3): an derselben Stelle ein rundes Fenster in einer hohen nächtlichen Fassade, INSILICO MEDICINE; „Zhavoronkov's own company" der Mann im Schiefermantel geht darunter durch die Tür, hinter dem Fenster bewegen sich Cyan-Arme | N |
+| 4.02 | 8:00.9 | 3.4 | M | There, the software does something stranger than reading. | Drinnen: der Reif, der bisher nach unten las, kippt langsam nach oben, sein Licht wandert vom Tisch in die leere Luft ⇐ das runde Fenster ist der Reif von innen | N |
+| 4.03 | 8:04.2 | 1.3 | M | It invents. | Aus seiner Mitte zieht sich eine erste goldene Linie ins Leere: er zeichnet | B |
+| 4.04 | 8:05.5 | 8.6 | E | One artificial intelligence system combed through mountains of biological data, looking for a single protein that drives scarring and is linked to aging. | Gebirge aus Datenblättern bis zum Horizont, du winzig auf einem Grat; „combed" Cyan-Strahlen ziehen wie ein Kamm durch die Hänge, Blätter wirbeln · „a single protein" ein goldenes Korn bleibt in den Zinken hängen · „scarring", „aging" es dreht sich, auf der einen Seite eine Narbe, auf der anderen eine Kerze ⇐ die Linie zackt sich zur Bergkette | N* |
+| 4.05 | 8:14.1 | 8.7 | E | A second system then drew molecules that might block it, candidate after candidate, designs no chemist had sketched, and kept the most promising. | „A second system" ein zweiter Reif vor einem Block mit einer Kerbe, dem Korn von eben in groß · „candidate after candidate" er zeichnet Moleküle in Glas, hält jedes an die Kerbe und lässt es fallen · „no chemist" ein Chemiker steht mit leerem Block daneben · „most promising" eines passt und leuchtet ⇐ das Korn wächst zum Block | N |
+| 4.06 | 8:22.8 | 4.2 | E | From a blank page to a finished molecule took about a year and a half. | „a blank page" am linken Berg liegt ein leeres Blatt, „a finished molecule" am rechten steht das Molekül; dazwischen wächst eine kurze goldene Brücke auf achtzehn Pfeilern, einer je Monat, „a year and a half" ⇐ das Molekül wird zur Bergspitze rechts | N |
+| 4.07 | 8:27.0 | 3.5 | E | That step usually swallows two and a half to four years. | Darunter windet sich die alte Straße durch das ganze Tal zum selben Ziel, ein Wagen kriecht darauf: „two and a half to four years" | B |
+| 4.08 | 8:30.5 | 2.5 | E | The drug is called rentosertib. | Das Molekül dreht sich und ist eine Tablette, in ihren Rand geprägt: rentosertib ⇐ die Kamera fährt über die Brücke zum Molekül | N |
+| 4.09 | 8:33.0 | 4.5 | E | It was built for a lung disease in which tissue stiffens like an old scar. | Zwei Lungenflügel als große Segel, die sich mit Atem füllen; „stiffens" von unten wird der Stoff zu rissigem Leder und bewegt sich nicht mehr mit ⇐ die Tablette teilt sich entlang der Kerbe in zwei Flügel | N |
+| 4.10 | 8:37.5 | 3.3 | M | Nobody designed it as a reverse aging drug. | Die Schachtel des Mittels, hoch wie ein Haus, Etikett LUNG DISEASE; ein zweites Etikett „reverse aging" liegt unbenutzt auf dem Boden, du hebst es auf ⇐ die Segel falten sich zur Schachtel | N |
+| 4.11 | 8:40.8 | 6.7 | E | But when researchers ran the patients' blood through four different aging clocks, all four had moved the same way. | Vier Kerzenuhren, jede anders gebaut: rund, kantig, gedreht, schlank; „the patients' blood" durch ihre Sockel fließt Bernstein · „the same way" bei allen vieren steigt das Wachs im selben Moment ⇐ die vier Kanten der Schachtel bleiben als Kerzen stehen | N* |
+| 4.12 | 8:47.5 | 6.8 | E | After just four weeks, the people on the highest dose read around three years younger than the people on a dummy pill. | Zwei Kerzen vor dem Nachthimmel, HIGHEST DOSE und DUMMY PILL; „four weeks" der Mond geht hinter ihnen einmal durch alle Phasen; „around three years younger" am Ende liegen drei Striche zwischen den Flammen. Klein: NATURE BIOTECHNOLOGY 2026 ⇐ zwei der vier rücken nach vorn | N |
+| 4.13 | 8:54.3 | 1.8 | S | Stay with that for a moment. | Alles Licht geht aus bis auf eines: die Tablette auf schwarzem Tisch, sonst nichts ⇐ der Mond sinkt herab und liegt als Tablette da | N |
+| 4.14 | 8:56.1 | 1.0 | S | A pill. | Die Kamera kommt ihr sehr nah, sie wird zur hellen Hochebene | B |
+| 4.15 | 8:57.0 | 1.0 | M | Swallowed. | Von unten im Wasserglas gesehen: sie schlägt durch die Oberfläche und sinkt, Luftperlen steigen ⇐ die Hochebene kippt und fällt | N |
+| 4.16 | 8:58.0 | 2.1 | E | Shaped largely by software. | Im Sinken leuchten um sie die Cyan-Linien auf, nach denen sie gebaut ist | B |
+| 4.17 | 9:00.1 | 4.3 | E | Not aimed at one organ, but carried by the blood to everything. | Deine Gestalt liegt wie ein Gebirge unter der Nacht; die Tablette löst sich, Gold läuft als Flussnetz durch sie hindurch, „everything" elf Seen gehen an, du stehst klein am Ufer ⇐ die Luftperlen werden zu Sternen, das Glas zum Tal | N* |
+| 4.18 | 9:04.5 | 2.0 | E | And look at how it was found. | Von oben: der Fluss schließt sich zur liegenden Acht ⇐ die Kamera steigt senkrecht hoch | N |
+| 4.19 | 9:06.4 | 2.8 | E | One machine reads how old your organs are. | „reads" linke Schleife: der erste Reif liest einen kleinen Kerzenleuchter | B |
+| 4.20 | 9:09.2 | 2.0 | E | Another designs a molecule. | „designs" rechte Schleife: der zweite Reif zeichnet ein Molekül | B |
+| 4.21 | 9:11.2 | 3.0 | E | Then the first reads again, to see what moved. | „reads again" das Licht läuft vom zweiten zurück zum ersten: eine Flamme steht höher, die Runde schließt sich | B* |
+| 4.22 | 9:14.2 | 2.9 | M | A human team can test a few ideas a year. | Drei Forscher an einem langen Tisch, vor ihnen drei Schalen; „a year" die leeren Kaffeetassen neben ihnen stapeln sich bis unter die Decke ⇐ die Schleifen der Acht werden zu zwei der Schalen | N |
+| 4.23 | 9:17.1 | 6.2 | M | Software can rank thousands before lunch, and it never falls in love with its own first guess. | „before lunch" ein eingepacktes Butterbrot auf dem Tisch, darüber ordnen sich tausende Molekülkärtchen wie ein Vogelschwarm zu einer Rangliste · „its own first guess" sein allererster Entwurf liegt gerahmt mit Schleife da, der Reif lässt ihn ungerührt in den Papierkorb kippen ⇐ der Tassenturm kippt und flattert als Karten auf | N |
+| 4.24 | 9:23.3 | 7.1 | M | If software like this ends up working for every patient, not just a lucky few, superintelligence will have gone right. | Weite Ebene voller Menschen vor Tagesanbruch: „every patient" ein schwacher Schein liegt auf allen · „a lucky few" er schrumpft auf drei ganz vorn · „gone right" der Himmel wird hell, das Licht erreicht Reihe um Reihe bis zum Horizont ⇐ die Karten landen und stehen als Menschen da | N |
+| 4.25 | 9:30.4 | 3.2 | S | Making sure it does is the whole point of this channel. | Du mittendrin von hinten, dein Mantel fängt als Erster das Morgenlicht | B |
+| 4.26 | 9:33.6 | 2.3 | M | Is that a future you want to help push for? | „push" die Sonne steckt hinter dem Hügel fest, du stemmst dich von unten dagegen, andere kommen dazu, sie rückt ein Stück hoch ⇐ der Horizont vor dir wölbt sich zum Hügel | N |
+| 4.27 | 9:35.9 | 1.4 | M | Subscribe. | Die Sonne ist eine goldene Tablette im Blister, in sie geprägt SUBSCRIBE; ein Daumen drückt sie heraus, die Folie knackt ⇐ Hügel und Himmel werden zu Folie | N |
+| 4.28 | 9:37.3 | 2.7 | M | Want to learn how films like this are made? | Das Bild läuft rückwärts durch seine eigene Entstehung: erst fällt das Korn ab, dann die Schatten, dann die Farben, dann die Bleistiftlinien, bis zum leeren Blatt ⇐ das Blisterbild selbst zieht sich aus | N |
+| 4.29 | 9:40.0 | 2.0 | M | I will share my knowledge soon. | Auf dem leeren Blatt zieht eine Hand die erste neue Linie | B |
+| 4.30 | 9:42.0 | 2.6 | M | The waitlist is in the pinned comment. | Der Kanalzettel mit Nadel sitzt auf dem Blatt: WAITLIST · PINNED COMMENT | B |
+| 4.31 | 9:44.7 | 2.5 | E | The honest limit is right there in the numbers. | Die zwei Kerzen der Studie von sehr weit weg, winzig in einem riesigen dunklen Saal, ihr Licht reicht nur ein paar Schritte ⇐ zwei Bleistiftstriche bekommen Flammen | N |
+| 4.32 | 9:47.2 | 1.9 | E | About ten people in each group. | „About ten people" um jede steht nur ein kleiner Kreis von zehn Menschen | B |
+| 4.33 | 9:49.1 | 1.7 | E | Four weeks is a blink. | Das Bild selbst blinzelt: zwei dunkle Lider schließen und öffnen sich, der Mond im hohen Fenster ist eine Runde weiter | B |
+| 4.34 | 9:50.8 | 4.5 | E | And whether a younger clock means a younger body still needs a real answer. | „a younger clock" die Kerze steht hoch · „a younger body" daneben derselbe gebeugte Mensch wie vorher; das Gleichheitszeichen dazwischen kippt aus der Wand und hängt schief ⇐ einer aus dem Kreis tritt neben die Kerze | N |
+| 4.35 | 9:55.3 | 2.7 | M | Nothing like this is waiting at a pharmacy yet. | Apotheke bei Nacht: eine Wand aus hundert kleinen Schubladen bis zur Decke, die Apothekerin zieht eine auf, sie ist leer ⇐ die Wand hinter dem Menschen bekommt Schubladen | N |
+| 4.36 | 9:58.0 | 2.5 | E | So suppose that loop keeps speeding up. | Die liegende Acht wieder, ihr Licht läuft schneller und schneller ⇐ aus der leeren Schublade zieht sich die Leuchtspur | N |
+| 4.37 | 10:00.5 | 3.1 | E | Not as a miracle, but one system at a time. | „one system at a time" am Kronleuchter wächst eine Kerze nach, dann die nächste, dann die nächste ⇐ die rechte Schleife hebt sich zum Leuchter | N |
+| 4.38 | 10:03.6 | 1.9 | S | Back to the question from the mirror. | Aus dem Spiegel heraus gesehen: dein Umriss vor dem ersten Morgengrau, die Zettel von hinten am Rahmen, Licht scheint hindurch ⇐ der Kreis der Kerzen wird zum ovalen Rahmen | N |
+| 4.39 | 10:05.5 | 3.8 | M | Which part of you would feel it first? | Die drei Zettel glimmen nacheinander; „first" du legst die Hand ans Glas, es gibt nach wie Wasser, ein großer ovaler Ring läuft aus der Bildmitte | B MR |
 
-## 4 · THE LOOP · rentosertib: one machine measures, one designs, the first measures again
+## 5 · WHAT COMES BACK FIRST [LOESUNG]: the map from your blood; eye, skin, thymus / immune, muscle; C6 Zhavoronkov (no proven drug); the realistic range; the late 2030s checkup; trials begin with the sick; MID-ROLL 5
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 4.01 | 7:55.4 | 5.5 | M | That idea has already been tried, at Zhavoronkov's own company, Insilico Medicine. | HARTER SCHNITT (Werbepause 3): ein Gebäude bei Nacht, ein waagrechtes Fensterband leuchtet an der Stelle der Tablette: INSILICO MEDICINE · ZHAVORONKOV'S COMPANY | N | c10 |
-| 4.02 | 8:00.9 | 3.4 | M | There, the software does something stranger than reading. | drinnen eine Halle mit Maschinenscheiben (Kapitel-Welt 4): STRANGER THAN READING | B | c10 |
-| 4.03 | 8:04.2 | 1.3 | E | It invents. | eine Scheibe zeichnet eine neue Form ins Leere: IT INVENTS | N | c10 |
-| 4.04 | 8:05.5 | 8.6 | E | One artificial intelligence system combed through mountains of biological data, looking for a single protein that drives scarring and is linked to aging. | System 1 (Scheibe A) kämmt Berge aus Datenblättern, ein Protein leuchtet gold auf: ONE PROTEIN · DRIVES SCARRING · LINKED TO AGING | N | c10 |
-| 4.05 | 8:14.1 | 8.7 | E | A second system then drew molecules that might block it, candidate after candidate, designs no chemist had sketched, and kept the most promising. | System 2 (Scheibe B) zeichnet Molekül um Molekül (Strichzeichnungen), viele fallen weg, das beste bleibt: DESIGNS NO CHEMIST HAD SKETCHED | N | c10 |
-| 4.06 | 8:22.8 | 4.2 | E | From a blank page to a finished molecule took about a year and a half. | leeres Blatt → fertiges Molekül, darunter ein Balken ≈ 18 MONTHS | N | c10 |
-| 4.07 | 8:27.0 | 3.5 | E | That step usually swallows two and a half to four years. | daneben der übliche Balken USUALLY 2.5–4 YEARS | B | c10 |
-| 4.08 | 8:30.5 | 2.5 | E | The drug is called rentosertib. | das Molekül wird zur runden Tablette mit dem Namen RENTOSERTIB | N | c10 |
-| 4.09 | 8:33.0 | 4.5 | E | It was built for a lung disease in which tissue stiffens like an old scar. | Lungen als flache Formen, ein Teil versteift wie altes Narbengewebe: LUNG DISEASE · TISSUE STIFFENS LIKE AN OLD SCAR | N | c10 |
-| 4.10 | 8:37.5 | 3.3 | E | Nobody designed it as a reverse aging drug. | ein Etikett REVERSE AGING DRUG wird durchgestrichen: NOT DESIGNED FOR THAT | B | c10 |
-| 4.11 | 8:40.8 | 6.7 | E | But when researchers ran the patients' blood through four different aging clocks, all four had moved the same way. | Blut der Patienten läuft durch vier Alters-Lineale, alle vier Marker gleiten nach links: 4 AGING CLOCKS · SAME WAY | N | c10 |
-| 4.12 | 8:47.5 | 6.8 | E | After just four weeks, the people on the highest dose read around three years younger than the people on a dummy pill. | zwei Gruppen HIGHEST DOSE · DUMMY PILL, Abstand der Marker: ≈ 3 YEARS YOUNGER · AFTER 4 WEEKS (Quelle im Tag) | B | c10 |
-| 4.13 | 8:54.3 | 1.8 | M | Stay with that for a moment. | Halt: die Tablette dreht sich langsam im Licht | N | c10 |
-| 4.14 | 8:56.1 | 1.0 | M | A pill. | A PILL | B | c10 |
-| 4.15 | 8:57.0 | 1.0 | M | Swallowed. | sie fällt: SWALLOWED | B | c10 |
-| 4.16 | 8:58.0 | 2.1 | M | Shaped largely by software. | feine Platinenlinien zeichnen sich in die Tablette: SHAPED BY SOFTWARE | B | c10 |
-| 4.17 | 9:00.1 | 4.3 | E | Not aimed at one organ, but carried by the blood to everything. | Körperumriss: die Tablette löst sich, goldenes Licht läuft durchs Blut zu allen elf Organpunkten: CARRIED TO EVERYTHING | N | c10 |
-| 4.18 | 9:04.5 | 2.0 | M | And look at how it was found. | Rückzug: die beiden Scheiben stehen wieder in der Halle: HOW IT WAS FOUND | N | c10 |
-| 4.19 | 9:06.4 | 2.8 | M | One machine reads how old your organs are. | Scheibe A liest den Ausdruck mit elf Zeilen: READS | B | c10 |
-| 4.20 | 9:09.2 | 2.0 | M | Another designs a molecule. | Scheibe B zeichnet ein Molekül: DESIGNS | B | c10 |
-| 4.21 | 9:11.2 | 3.0 | E | Then the first reads again, to see what moved. | eine Platinenspur führt von B zurück zu A, A liest erneut, ein Marker rückt: READS AGAIN (Wow Kapitel 4) | B * | c10 |
-| 4.22 | 9:14.2 | 2.9 | E | A human team can test a few ideas a year. | Jahresbalken mit drei Punkten: A HUMAN TEAM · A FEW IDEAS A YEAR | N | c10 |
-| 4.23 | 9:17.1 | 6.2 | E | Software can rank thousands before lunch, and it never falls in love with its own first guess. | eine Säule aus tausenden Kandidaten sortiert sich im Nu, die erste Idee rutscht nach unten: THOUSANDS · BEFORE LUNCH | B | c10 |
-| 4.24 | 9:23.3 | 7.1 | M | If software like this ends up working for every patient, not just a lucky few, superintelligence will have gone right. | das Licht der Spur erreicht Reihen kleiner Figuren: EVERY PATIENT · NOT A LUCKY FEW | N | c11 |
-| 4.25 | 9:30.4 | 3.2 | S | Making sure it does is the whole point of this channel. | Morgendämmerung über den Figuren, du in der Mitte; der Kanalgedanke ohne Text | B | c11 |
-| 4.26 | 9:33.6 | 2.3 | S | Is that a future you want to help push for? | du siehst auf, die Dämmerung wird heller | B | c11 |
-| 4.27 | 9:35.9 | 1.4 | E | Subscribe. | Abo-Knopf im Kanalstil wird gedrückt: SUBSCRIBE | N | c11 |
-| 4.28 | 9:37.3 | 2.7 | E | Want to learn how films like this are made? | ein Skizzenbuch mit Bildern dieses Films blättert sich auf | N | c11 |
-| 4.29 | 9:40.0 | 2.0 | M | I will share my knowledge soon. | SOON | B | c11 |
-| 4.30 | 9:42.0 | 2.6 | M | The waitlist is in the pinned comment. | angeheftetes Kommentar-Symbol: WAITLIST IN THE PINNED COMMENT | B | c11 |
-| 4.31 | 9:44.7 | 2.5 | E | The honest limit is right there in the numbers. | zurück zur Ergebniskarte von Rentosertib: THE HONEST LIMIT | N | c11 |
-| 4.32 | 9:47.2 | 1.9 | E | About ten people in each group. | zwei Gruppen aus je etwa zehn Figuren: ≈ 10 PER GROUP | B | c11 |
-| 4.33 | 9:49.1 | 1.7 | E | Four weeks is a blink. | vier Wochen als winziger Splitter auf einem Lebensbalken: A BLINK | B | c11 |
-| 4.34 | 9:50.8 | 4.5 | E | And whether a younger clock means a younger body still needs a real answer. | YOUNGER CLOCK = YOUNGER BODY? mit Fragezeichen am Gleichheitszeichen | B | c11 |
-| 4.35 | 9:55.3 | 2.7 | M | Nothing like this is waiting at a pharmacy yet. | ein leeres Apothekenregal: NOT AT A PHARMACY YET | N | c11 |
-| 4.36 | 9:58.0 | 2.5 | M | So suppose that loop keeps speeding up. | der Impuls auf der Platinenspur wird schneller | N | c11 |
-| 4.37 | 10:00.5 | 3.1 | M | Not as a miracle, but one system at a time. | Systeme kommen einzeln dazu, Block für Block: ONE SYSTEM AT A TIME | B | c11 |
-| 4.38 | 10:03.6 | 1.9 | S | Back to the question from the mirror. | zurück im Badezimmer: der ovale Spiegel mit den drei Zetteln | N | c11 |
-| 4.39 | 10:05.5 | 3.8 | S | Which part of you would feel it first? | die drei Zettel glimmen nacheinander, ein Fragezeichen: WHICH PART FIRST? (MR: das Spiegel-Oval reimt auf den Körperumriss in 5.01) | B MR | c11 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 5.01 | 10:09.3 | 2.1 | E | The map would come from your blood. | HARTER SCHNITT (Pause 4): an der Stelle des Spiegels liegt ein großer ovaler Bernsteintropfen auf cremefarbenem Papier, genau von oben; er läuft in feine Adern aus und zeichnet die Karte deines Körpers | N* |
+| 5.02 | 10:11.4 | 4.0 | E | Wherever your organs run furthest ahead is where a treatment would aim. | Die Kamera senkt sich: auf der Karte stehen elf kleine Kerzen; „furthest ahead" eine ist fast heruntergebrannt, „would aim" ein Lichtstrahl richtet sich auf sie | B |
+| 5.03 | 10:15.5 | 3.5 | E | The same test, months later, would show whether it worked. | „The same test, months later" ein zweiter Tropfen, eine zweite Karte legt sich durchscheinend darüber: diese Flamme steht jetzt höher | B |
+| 5.04 | 10:19.0 | 3.6 | M | And every likely target ends at that bathroom mirror. | Die Adern werden zu Flüssen in einer Morgenlandschaft und münden alle in einen ovalen See: den Badezimmerspiegel ⇐ das Papier wölbt sich zu Hügeln | N |
+| 5.05 | 10:22.6 | 9.6 | E | Your eyes are already in line: in twenty twenty-six, the first people received a rejuvenation therapy in the eye, and the early readings point the right way. | „Your eyes" ein Auge als Landschaft, die Iris geht wie eine Sonne über dem Unterlid auf · „the first people" drei Menschen sitzen im Halbdunkel nebeneinander, 2026 · „therapy in the eye" je ein goldener Tropfen fällt · „the right way" vor ihnen steht dieselbe Bergkette, bei zweien wird sie scharf, beim dritten bleibt sie noch weich. Klein: LIFE BIOSCIENCES · PHASE 1 · 2026 ⇐ der ovale See ist das Auge | N |
+| 5.06 | 10:32.1 | 5.0 | M | Then your skin, because skin is where the thirty-year rewind began. | Haut als Hügelland im Morgenlicht; „where the thirty-year rewind began" in einer Mulde liegt die Glasschale aus dem Hook, von ihr aus glättet und erwärmt sich das Land ringsum ⇐ das scharf gewordene Gebirge rundet sich zu Haut | N |
+| 5.07 | 10:37.1 | 2.3 | M | The change that matters isn't vanity. | Ein Schminktisch mit Glühbirnen und lauter Tiegeln, du von hinten; „isn't vanity" du knipst ihn aus und gehst ⇐ die Schale wird zum ersten Tiegel | N |
+| 5.08 | 10:39.4 | 5.2 | M | It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid. | „that cut" der Schnitt auf dem Handrücken schließt sich, Tag um Tag; „fell off your bike" das Kinderrad aus dem Gras, jetzt neu und glänzend: ein Kind kippt um, steht auf, fährt weiter ⇐ die letzte Glühbirne liegt als Glut im Schnitt | N |
+| 5.09 | 10:44.7 | 3.0 | M | Then something you've probably never thought about. | Du von vorn, ganz groß, der gelbe Mantel knöpft sich auf; dahinter ist keine Brust, sondern ein tiefer dunkler Raum mit einem fernen goldenen Licht ⇐ die Speichen des Rads werden zu den Knöpfen | N |
+| 5.10 | 10:47.6 | 3.5 | E | Behind your breastbone sits a small organ called the thymus. | Im Brustkorb wie in einem Kirchenschiff aus Rippen; „small organ called the thymus" vorn hinter dem Brustbein hängt ein kleines goldenes Doppelblatt, du stehst winzig darunter ⇐ die Kamera geht durch den offenen Mantel | N |
+| 5.11 | 10:51.1 | 3.8 | E | It trains your immune cells, and it starts shrinking while you're still young. | „trains your immune cells" blasse runde Zellen ziehen durch das Blatt und kommen leuchtend heraus; „starts shrinking" es wird kleiner, der Strom wird dünner | B |
+| 5.12 | 10:54.8 | 3.1 | E | By sixty, much of it has turned to fat. | „By sixty" das Gold wird zu blassem Talg, nur ein schmaler Rand glimmt noch | B |
+| 5.13 | 10:57.9 | 3.5 | M | That's part of why a cold can sit in your chest for weeks. | Der Schneesturm aus dem Hook, jetzt von innen: Flocken treiben durch das Rippenschiff, der schmale Goldrand kommt nicht dagegen an ⇐ der Talg bröckelt und ist die erste Flocke | N |
+| 5.14 | 11:01.4 | 1.6 | M | And it may not be permanent. | Eine einzige Flocke hält an und steigt wieder nach oben | B |
+| 5.15 | 11:03.0 | 5.3 | E | In one small study, nine men in their fifties and sixties took a mix of drugs for a year. | „nine men in their fifties and sixties" neun Männer von hinten auf einer langen Bank vor einem Fenster · „a mix of drugs" drei Fläschchen auf dem Fensterbrett · „for a year" draußen geht ein Baum durch vier Jahreszeiten ⇐ die steigende Flocke landet am Baum | N |
+| 5.16 | 11:08.3 | 4.8 | E | On most of their scans, the fat in the thymus began giving way to working tissue again. | Das Fenster wird dunkel, neun Durchleuchtungen hängen darin: „the fat" alle blass, „working tissue" bei sieben kehrt Gold zurück, zwei bleiben blass. Klein: AGING CELL 2019 | B |
+| 5.17 | 11:13.1 | 2.5 | E | Nine men, no comparison group. | „no comparison group" daneben eine zweite Bank, darauf nur neun Kreideumrisse | B |
+| 5.18 | 11:15.6 | 2.9 | E | But a shrunken organ, filling back in. | Ganz groß: das geschrumpfte Doppelblatt füllt sich von den Adern her wieder mit Gold, der ganze Raum wird warm ⇐ eines der neun Bilder kommt heran | N* |
+| 5.19 | 11:18.5 | 1.5 | S | The feeling would be simple. | Eine Haustür geht nach außen auf, kalte helle Luft, eine Schwelle voll Schnee ⇐ die beiden Blatthälften schwingen als Türflügel auf | N |
+| 5.20 | 11:20.0 | 2.7 | M | Winter comes, and you stay well. | Wintermorgen, dichter Schneefall überall, nur nicht in deiner Brust: dort brennt klein ein warmes Licht, du gehst aufrecht hinaus | B |
+| 5.21 | 11:22.7 | 1.9 | E | And then muscle. | Ein Muskel als dickes Seil aus hundert Strängen, straff quer durchs Bild, warmes Seitenlicht ⇐ dein Schal zieht sich lang und wird zum Seil | N |
+| 5.22 | 11:24.6 | 4.6 | E | The quiet loss nobody notices until the day the suitcase won't go up. | „quiet loss" Strang um Strang springt lautlos auf; „the suitcase won't go up" am Ende des Seils hängt der Koffer und sinkt | B |
+| 5.23 | 11:29.2 | 8.0 | S | Muscle that remembers how to rebuild means you lift it without thinking, and the person waiting behind you never knows there was ever a question. | Wieder der Blick aus dem Gepäckfach: „lift it without thinking" der Koffer schwingt in einem Zug herein und füllt das Bild · dann im Gang: „the person waiting behind you" schaut aus dem Fenster und hat nichts bemerkt, du setzt dich schon ⇐ das Seil wird zum Griff des Koffers | N |
+| 5.24 | 11:37.1 | 2.1 | E | Notice what that list leaves out. | „that list" vier Zettel nebeneinander am Spiegelrahmen, ganz groß: Auge, Hand, Brust, Arm ⇐ die Kabinenfenster werden zu den vier Zetteln | N |
+| 5.25 | 11:39.3 | 2.1 | M | None of it is about looking thirty. | „about looking thirty" der Spiegel dreht sich am Scharnier weg, man sieht nur noch seine hölzerne Rückseite | B |
+| 5.26 | 11:41.4 | 3.3 | W | It's about a body that answers when you ask something of it. | LEITBILD 3: du hebst auf einem Hügel den Arm, und hinter dem Horizont hebt die riesige nachtblaue Gestalt im selben Augenblick ihren: dein Körper antwortet ⇐ die Holzmaserung wird zu Hügellinien | N* |
+| 5.27 | 11:44.7 | 6.1 | S | At seventy, that can be the difference between being looked after and still looking after someone you love. | Ofenlicht, ein Sessel: „being looked after" jemand legt dir mit siebzig eine Decke um die Schultern · „still looking after" dieselbe Decke, jetzt legst du sie einem schlafenden Kind um ⇐ der gehobene Arm der Gestalt legt sich als Decke herunter | N |
+| 5.28 | 11:50.8 | 3.6 | E | Which part comes back first is only half of that question. | Halbmond groß über dem dunklen Haus: „Which part" steht auf seiner hellen Hälfte ⇐ das Kissen unter dem Kopf des Kindes wird zum Mond | N |
+| 5.29 | 11:54.3 | 1.8 | E | The other half is when. | „when" erscheint auf der dunklen Hälfte, sie bleibt dunkel | B |
+| 5.30 | 11:56.1 | 1.1 | M | Not today. | Eine Wolke schiebt sich davor, darauf „Not today" | B |
+| 5.31 | 11:57.2 | 3.9 | M | Even the man whose machines designed rentosertib says so. | Der Mann im Schiefermantel vor seinem runden Fenster dreht sich zu uns um und hebt langsam die Hand, ALEX ZHAVORONKOV ⇐ hinter der Wolke kommt statt des Mondes das runde Fenster hervor | N |
+| 5.32 | 12:01.1 | 12.4 | C | [CLIP C6] | Nur Ton, eigenes Bild: eine Kerzenuhr mit einer goldenen Marke knapp über der Flamme, „one year of life"; „no drug" Tablette um Tablette rollt an ihren Fuß, die Flamme zuckt und erreicht die Marke nie; „healthy, optimized individual" daneben dehnt sich ein kerngesunder Läufer. Stimm-Platte wie bei 2.35 |  |
+| 5.33 | 12:13.6 | 3.1 | E | Here is a realistic range, not a promise. | Ein Weg führt in den Morgennebel: „range" kein Punkt, sondern ein ganzes Stück des Wegs wird hell ⇐ die goldene Marke legt sich flach hin und wird zum Weg | N |
+| 5.34 | 12:16.6 | 9.0 | E | If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold. | „fifty today" du am Meilenstein 50 · „an eye, a lung" vor dem Stein 60 gehen zwei kleine Feuer an, eines hat die Form eines Auges, eines die einer Lunge · „if the trials hold" die Brücke davor ist erst mit Kreide gezeichnet | B |
+| 5.35 | 12:25.7 | 4.6 | E | A reverse aging treatment you take simply because you're getting older is further out. | „further out" weiter hinten im Nebel ein drittes Licht, groß und unscharf | B |
+| 5.36 | 12:30.3 | 2.6 | E | Think of your late sixties or your seventies. | „late sixties or your seventies" dein älteres Ich mit weißem Bob geht dort auf dieses Licht zu | B |
+| 5.37 | 12:32.9 | 2.5 | E | Software can line up better candidates. | Der Reif setzt Tabletten in eine endlose schnurgerade Reihe, jede sitzt ⇐ die Meilensteine werden zu Tabletten | N |
+| 5.38 | 12:35.4 | 3.9 | E | It can't make a human body heal on a faster schedule. | Ein Bein im Gips auf einem Hocker; „a faster schedule" der Reif blinkt und dreht immer schneller, am Gips ändert sich nichts ⇐ die Reihe der Tabletten läuft in die Gipsbinde ein | N |
+| 5.39 | 12:39.3 | 4.2 | E | Where the machines do save time is before the trials even begin. | Die Landschaft vor dem Tor CLINICAL TRIALS ist auf Papier gezeichnet: zwei große Hände falten den langen Weg davor zusammen, plötzlich steht das Tor nah ⇐ der Gips rollt sich ab und liegt als Papierweg da | N* |
+| 5.40 | 12:43.5 | 8.1 | E | A search that used to eat years now takes months, so more candidates reach the starting line, and fewer of them are long shots. | „used to eat years" auf dem Papier frisst sich die Strecke auf Monate zusammen · „more candidates" am Kreidestrich vor dem Tor stehen statt zwei viele Tabletten · „long shots" die weit hinten im Dunkel, halb verloren, werden weniger | B |
+| 5.41 | 12:51.5 | 1.7 | S | The late twenty-thirties. | Eine Stadt am frühen Morgen mit Bäumen auf den Dächern, warme stille Luft; „late twenty-thirties" LATE 2030s ⇐ die Falten des Papiers stehen als Häuser auf | N |
+| 5.42 | 12:53.2 | 1.6 | M | A routine checkup. | Die Praxis aus Station 2: am Haken, der damals leer war, hängt jetzt der Kronleuchter, du darunter auf der Liege, die Ärztin daneben ⇐ die Morgensonne im Fenster wird zum Licht des Leuchters | N* |
+| 5.43 | 12:54.8 | 5.9 | E | Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged. | Der Befund, groß wie eine Wand: oben „cholesterol" · „eleven organ ages" darunter elf Zeilen, jede mit einer kleinen Kerze · „flagged" an einer klemmt ein goldenes Fähnchen ⇐ die elf Arme klappen herunter und liegen als Zeilen da | N |
+| 5.44 | 13:00.7 | 3.2 | E | Your liver reads nine years older than the rest of you. | Die Leberzeile ganz nah: ihre Flamme steht neun Striche tiefer als die Linie der anderen, „nine years older" | B |
+| 5.45 | 13:03.9 | 3.7 | M | For the first time, a number like that doesn't just sit in your file. | Ein Aktenschrank: die Mappe gleitet hinein wie immer, „doesn't just sit" bleibt stecken, die Lade geht wieder auf ⇐ der Befund rutscht in die Mappe | N |
+| 5.46 | 13:07.6 | 2.1 | E | It comes with somewhere to go next. | Die Mappe klappt auf und steht als Wegweiser da, NEXT | B |
+| 5.47 | 13:09.7 | 5.3 | E | Six months later, a fresh sample goes back to the same machine, and the flagged line has moved. | „Six months later" ein frischer Tropfen fällt durch denselben Reif; „has moved" auf dem Befund steigt die Leberflamme an die Linie der anderen, das Fähnchen fällt ab ⇐ der Pfeil des Wegweisers rundet sich zum Reif | N |
+| 5.48 | 13:14.9 | 1.0 | M | No fanfare. | Eine blanke Trompete liegt in ihrem Koffer, der Deckel geht leise zu ⇐ der Reif wird zum Schalltrichter | N |
+| 5.49 | 13:15.9 | 2.4 | E | Just a reading that went the right way. | Auf dem Deckel liegt nur der Befund: eine Flamme, die richtig steht | B |
+| 5.50 | 13:18.4 | 2.9 | M | The first people in that chair won't be the rich. | Vor dem Behandlungsstuhl eine goldene Kordel; ein Herr im Pelzkragen wartet davor, sie öffnet sich nicht für ihn ⇐ der Koffergriff zieht sich zur Kordel | N |
+| 5.51 | 13:21.2 | 4.8 | M | They'll be the sick, because trials begin with patients who have something to lose. | „the sick" eine Frau in eine Decke gehüllt, am Tropf, geht an ihm vorbei, die Kordel hebt sich; hinter ihr kommen andere | B |
+| 5.52 | 13:26.1 | 4.3 | E | And that whole future rests on one thing. | Stadt, Praxis, Leuchter und Menschen schrumpfen zu einer kleinen Welt, „rests on one thing" und die steht wie auf einer Nadel auf einer einzigen Kerze genau in der Bildmitte ⇐ die Kamera fährt hoch und weit zurück | N MR |
 
-## 5 · WHAT COMES BACK FIRST (solution) · eye, skin, thymus, muscle, when, the checkup
+## 6 · THE CRITIC: readings must be trustworthy; Matt Kaeberlein, statistically meaningless; C14 the same-day test (43 to 61); a clock can be fooled
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 5.01 | 10:09.3 | 2.1 | M | The map would come from your blood. | HARTER SCHNITT (Werbepause 4): ein Körperumriss an der Stelle des Spiegels, Morgenpalette (Kapitel-Welt 5); die Zeilen des Ausdrucks fliegen als Punkte an ihre Organe: THE MAP | N | c12 |
-| 5.02 | 10:11.4 | 4.0 | M | Wherever your organs run furthest ahead is where a treatment would aim. | das am weitesten vorgelaufene Organ glüht, eine Ziellinie richtet sich darauf: A TREATMENT AIMS HERE | B | c12 |
-| 5.03 | 10:15.5 | 3.5 | E | The same test, months later, would show whether it worked. | MONTHS LATER: derselbe Test, der Marker ist zurückgerückt: DID IT WORK? | B R | c12 |
-| 5.04 | 10:19.0 | 3.6 | S | And every likely target ends at that bathroom mirror. | die Linien der Karte laufen in den Badezimmerspiegel, jetzt im Morgenlicht: EVERY TARGET ENDS AT THE MIRROR | N | c12 |
-| 5.05 | 10:22.6 | 9.6 | E | Your eyes are already in line: in twenty twenty-six, the first people received a rejuvenation therapy in the eye, and the early readings point the right way. | Ziel 1 Auge: ein Auge als flache Form, Stempel 2026 · FIRST PEOPLE · REJUVENATION THERAPY IN THE EYE, ein kleiner Pfeil zeigt in die richtige Richtung | N | c12 |
-| 5.06 | 10:32.1 | 5.0 | M | Then your skin, because skin is where the thirty-year rewind began. | Ziel 2 Haut: die Schale aus dem Hook, Label WHERE THE 30-YEAR REWIND BEGAN | N | c12 |
-| 5.07 | 10:37.1 | 2.3 | M | The change that matters isn't vanity. | ein Kosmetiktiegel wird durchgestrichen: NOT VANITY | B | c12 |
-| 5.08 | 10:39.4 | 5.2 | M | It's that cut on your hand closing in days, the way it did when you fell off your bike as a kid. | Zettel 1: der Schnitt am Handrücken schließt sich in Tagen; kleines Bild daneben: ein Kind kippt vom Fahrrad und steht auf | B R | c12 |
-| 5.09 | 10:44.7 | 3.0 | M | Then something you've probably never thought about. | die Kamera gleitet vom Handrücken zur Brust | N | c12 |
-| 5.10 | 10:47.6 | 3.5 | E | Behind your breastbone sits a small organ called the thymus. | Körperumriss, hinter dem Brustbein ein kleines zweilappiges Organ leuchtet: THE THYMUS | N | c12 |
-| 5.11 | 10:51.1 | 3.8 | E | It trains your immune cells, and it starts shrinking while you're still young. | Immunzellen ziehen hindurch und leuchten auf; daneben ein Balken, der von 20 bis 60 schrumpft: TRAINS YOUR IMMUNE CELLS | B | c12 |
-| 5.12 | 10:54.8 | 3.1 | E | By sixty, much of it has turned to fat. | bei 60 ist das Gold größtenteils durch fahles Fett ersetzt: BY 60 · MUCH OF IT FAT | B | c12 |
-| 5.13 | 10:57.9 | 3.5 | M | That's part of why a cold can sit in your chest for weeks. | Zettel 2 (Atemwölkchen) hängt sich an den Thymus: WHY A COLD SITS IN YOUR CHEST | N | c12 |
-| 5.14 | 11:01.4 | 1.6 | M | And it may not be permanent. | ein Fragezeichen kippt: MAY NOT BE PERMANENT | B | c12 |
-| 5.15 | 11:03.0 | 5.3 | E | In one small study, nine men in their fifties and sixties took a mix of drugs for a year. | neun Männer-Figuren (50er und 60er), Streifen 1 YEAR, drei kleine Tabletten-Icons: 9 MEN · A MIX OF DRUGS | N | c12 |
-| 5.16 | 11:08.3 | 4.8 | E | On most of their scans, the fat in the thymus began giving way to working tissue again. | Scans: das Fett weicht, goldenes Gewebe füllt sich zurück (Wow Kapitel 5a) | B * R | c12 |
-| 5.17 | 11:13.1 | 2.5 | E | Nine men, no comparison group. | ehrliches Etikett: 9 MEN · NO COMPARISON GROUP | B | c12 |
-| 5.18 | 11:15.6 | 2.9 | E | But a shrunken organ, filling back in. | das geschrumpfte Organ füllt sich weiter, ruhiger Halt | B | c12 |
-| 5.19 | 11:18.5 | 1.5 | M | The feeling would be simple. | du trittst vor die Haustür, Winterluft | N | c12 |
-| 5.20 | 11:20.0 | 2.7 | S | Winter comes, and you stay well. | Winterstraße im Morgenlicht, Schnee, du gehst ruhig und gesund: WINTER COMES · YOU STAY WELL | B | c12 |
-| 5.21 | 11:22.7 | 1.9 | M | And then muscle. | Muskelfasern als flache Bündel, sie atmen | N | c13 |
-| 5.22 | 11:24.6 | 4.6 | S | The quiet loss nobody notices until the day the suitcase won't go up. | Flugzeuggang, Gepäckablage, der Koffer will nicht hoch (Zettel 3) | N | c13 |
-| 5.23 | 11:29.2 | 8.0 | S | Muscle that remembers how to rebuild means you lift it without thinking, and the person waiting behind you never knows there was ever a question. | der Koffer gleitet mühelos hinauf, die Person hinter dir wartet ahnungslos (Wow Kapitel 5b) | B * R | c13 |
-| 5.24 | 11:37.1 | 2.1 | M | Notice what that list leaves out. | die Liste wird mit Fingerstrichen auf den beschlagenen Badezimmerspiegel geschrieben: EYES · SKIN · THYMUS · MUSCLE | N | c13 |
-| 5.25 | 11:39.3 | 2.1 | M | None of it is about looking thirty. | auf dem Spiegel wird die Zeile LOOKING 30 gestrichen | B | c13 |
-| 5.26 | 11:41.4 | 3.3 | M | It's about a body that answers when you ask something of it. | neben jede Zeile auf dem Spiegel ein Handlungs-Icon (sehen, heilen, gesund bleiben, heben): A BODY THAT ANSWERS | B | c13 |
-| 5.27 | 11:44.7 | 6.1 | S | At seventy, that can be the difference between being looked after and still looking after someone you love. | Stempel AGE 70; du hilfst jemandem, den du liebst, die Treppe hinauf: STILL LOOKING AFTER SOMEONE | N | c13 |
-| 5.28 | 11:50.8 | 3.6 | E | Which part comes back first is only half of that question. | eine Frage in zwei Hälften: WHICH · WHEN | N | c13 |
-| 5.29 | 11:54.3 | 1.8 | E | The other half is when. | WHEN leuchtet auf | B | c13 |
-| 5.30 | 11:56.1 | 1.1 | E | Not today. | ein Kalenderblatt TODAY wird durchgestrichen: NOT TODAY | N | c13 |
-| 5.31 | 11:57.2 | 3.9 | M | Even the man whose machines designed rentosertib says so. | Namenskarte ALEX ZHAVORONKOV · HIS MACHINES DESIGNED RENTOSERTIB, Portal in den Clip | N | c13 |
-| C6 | 12:01.1 | 12.4 | C | [CLIP C6] | ORIGINALCLIP Zhavoronkov bildfüllend, Bauchbinde ORIGINAL FOOTAGE · ALEX ZHAVORONKOV · INSILICO MEDICINE · BIOCENTURY · 18 DEC 2026; raus per Pull in die Spannweite von 5.32 |  | c13 |
-| 5.32 | 12:13.6 | 3.1 | E | Here is a realistic range, not a promise. | eine Spannweite statt eines Punkts: A REALISTIC RANGE · NOT A PROMISE | N | c14 |
-| 5.33 | 12:16.6 | 9.0 | E | If you're fifty today, treatments aimed at single diseases, an eye, a lung, could reach patients within about ten years, if the trials hold. | Zeitstrahl ab AGE 50: Behandlungen für einzelne Krankheiten (Auge, Lunge) bei ≈ 10 YEARS · IF THE TRIALS HOLD | B | c14 |
-| 5.34 | 12:25.7 | 4.6 | E | A reverse aging treatment you take simply because you're getting older is further out. | weiter hinten auf dem Strahl ein zweiter Bereich: REVERSE AGING FOR AGING ITSELF · FURTHER OUT | B | c14 |
-| 5.35 | 12:30.3 | 2.6 | E | Think of your late sixties or your seventies. | der Bereich LATE 60s – 70s leuchtet | B | c14 |
-| 5.36 | 12:32.9 | 2.5 | E | Software can line up better candidates. | Software stellt Kandidaten in eine Reihe | N | c14 |
-| 5.37 | 12:35.4 | 3.9 | E | It can't make a human body heal on a faster schedule. | daneben eine Heilungsbahn mit fester Geschwindigkeit, die sich nicht beschleunigen lässt: A BODY HEALS ON ITS OWN SCHEDULE | B | c14 |
-| 5.38 | 12:39.3 | 4.2 | E | Where the machines do save time is before the trials even begin. | der Abschnitt vor den Studien wird kürzer: BEFORE THE TRIALS | B | c14 |
-| 5.39 | 12:43.5 | 8.1 | E | A search that used to eat years now takes months, so more candidates reach the starting line, and fewer of them are long shots. | YEARS → MONTHS, mehr Kandidaten an der Startlinie, weniger Außenseiter | B | c14 |
-| 5.40 | 12:51.5 | 1.7 | M | The late twenty-thirties. | Stempel LATE 2030s | N | c14 |
-| 5.41 | 12:53.2 | 1.6 | S | A routine checkup. | eine Arztpraxis im Morgenlicht, Routineuntersuchung, du auf dem Stuhl | N | c14 |
-| 5.42 | 12:54.8 | 5.9 | E | Along with your cholesterol, the printout shows eleven organ ages, and one line is flagged. | der Ausdruck mit deinem Namen: CHOLESTEROL + 11 ORGAN AGES, eine Zeile markiert | N | c14 |
-| 5.43 | 13:00.7 | 3.2 | E | Your liver reads nine years older than the rest of you. | LIVER +9 YEARS | B | c14 |
-| 5.44 | 13:03.9 | 3.7 | M | For the first time, a number like that doesn't just sit in your file. | eine Akte, die sich nicht schließt | B | c14 |
-| 5.45 | 13:07.6 | 2.1 | E | It comes with somewhere to go next. | ein Pfeil von der Zeile zu NEXT STEP | B | c14 |
-| 5.46 | 13:09.7 | 5.3 | E | Six months later, a fresh sample goes back to the same machine, and the flagged line has moved. | SIX MONTHS LATER: neue Probe in dieselbe Maschine, der markierte Marker ist zurückgerückt | B R | c14 |
-| 5.47 | 13:14.9 | 1.0 | M | No fanfare. | kein Konfetti, nur das ruhige Papier | B | c14 |
-| 5.48 | 13:15.9 | 2.4 | E | Just a reading that went the right way. | ein kleiner Haken neben der Zeile: THE RIGHT WAY | B | c14 |
-| 5.49 | 13:18.4 | 2.9 | E | The first people in that chair won't be the rich. | der Stuhl, ein Münzstapel wird durchgestrichen: NOT THE RICH | N | c14 |
-| 5.50 | 13:21.2 | 4.8 | E | They'll be the sick, because trials begin with patients who have something to lose. | Patienten-Figuren treten zuerst an: THE SICK · TRIALS BEGIN WITH PATIENTS | B | c14 |
-| 5.51 | 13:26.1 | 4.3 | E | And that whole future rests on one thing. | alles schrumpft auf einen einzigen Punkt: ONE THING (MR: der Punkt reimt auf den Messpunkt in 6.01) | N MR | c14 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| 6.01 | 13:30.4 | 2.4 | E | The readings have to be trustworthy. | HARTER SCHNITT (Pause 5): dieselbe Kerze an derselben Stelle, allein in nüchternem Schieferlicht; „trustworthy" eine Hand hält eine Wasserwaage an ihr Zahlenband | N |
+| 6.02 | 13:32.8 | 3.6 | M | Everyone in this field wants them to be, for a simple reason. | Ein Kreis von Forschern, nur Kittel und Hände im Licht, alle halten die Hände schützend um die Flamme ⇐ die Luftblase der Waage wird zur Flamme | N |
+| 6.03 | 13:36.5 | 5.1 | E | Proving that something slows aging the old way means waiting for people to grow old. | Ein Wartezimmer von vorn, zwanzig Stühle in einer Reihe, alle besetzt: „waiting for people to grow old" ihr Haar wird weiß, sie sinken zusammen, die Topfpflanze wächst bis an die Decke ⇐ die Hände werden zu den Lehnen | N |
+| 6.04 | 13:41.6 | 4.4 | E | A reading you could trust might turn twenty years of waiting into two. | „twenty years of waiting" über den zwanzig Stühlen · „into two" die Wände fahren zusammen, bis nur zwei Stühle übrig sind | B* |
+| 6.05 | 13:46.0 | 3.9 | M | That's exactly where the field's most stubborn critic comes in. | Die Tür des Wartezimmers geht auf: ein Mann im pflaumenfarbenen Mantel steht gegen den Wind darin, neben ihm ein Hund ⇐ der schmale Rest des Zimmers wird zur Türöffnung | N |
+| 6.06 | 13:49.9 | 3.4 | M | Matt Kaeberlein has spent his career studying aging. | Er geht mit dem alten, graubärtigen Hund an einer endlosen Wand voller Laborbücher entlang, MATT KAEBERLEIN ⇐ das Licht der Tür läuft als Lichtstreifen die Regale entlang | N |
+| 6.07 | 13:53.3 | 1.9 | M | He is not against the science. | Er rückt eines der Bücher sorgsam gerade | B |
+| 6.08 | 13:55.1 | 2.5 | E | He is against selling it before it works. | Ein Marktstand mit lauter gleichen Schachteln, Schild REVERSE YOUR AGE; „before it works" er zieht den Rollladen herunter, dahinter ist die Kulisse leer ⇐ die Buchrücken werden zu Schachteln | N |
+| 6.09 | 13:57.7 | 3.7 | M | And his verdict on the age tests you can order online is blunt. | Ein Paket auf einer Fußmatte, AGE TEST KIT, von oben; seine Hände heben den Deckel ⇐ eine Schachtel bleibt vor dem Rollladen liegen | N |
+| 6.10 | 14:01.3 | 2.8 | E | He calls them statistically meaningless. | Innen im Deckel steht groß „statistically meaningless", darunter MATT KAEBERLEIN | B |
+| 6.11 | 14:04.1 | 1.1 | M | He didn't just say it. | Er sitzt auf der Bettkante und krempelt den Ärmel hoch, der Hund sieht zu ⇐ der Deckel klappt zur Bettdecke | N |
+| 6.12 | 14:05.3 | 1.8 | M | He tested it on himself. | Ein Tropfen von seiner eigenen Fingerspitze | B |
+| 6.13 | 14:07.1 | 4.3 | E | On the same day, he sent his own sample to several test makers. | Der eine Tropfen teilt sich in viele gleiche Röhrchen, „several test makers" jedes fällt in einen eigenen Umschlag, alle rutschen durch denselben Briefkasten; einer liegt offen als helles Rechteck 16:9 ⇐ der Tropfen fällt | N |
+| 6.14 | 14:11.5 | 15.2 | C | [CLIP C14] | Clip C14 aus dem Umschlag heraus bildfüllend. MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025 |  |
+| 6.15 | 14:26.7 | 1.2 | E | One body. | Er steht allein vor einer langen hellen Wand ⇐ der Clip schließt sich in ein Fenster dieser Wand | N |
+| 6.16 | 14:28.0 | 1.1 | E | One day. | Die Sonne zieht einmal über ihn hinweg | B |
+| 6.17 | 14:29.0 | 2.7 | E | A spread of almost twenty years. | Hinter dem einen Menschen stehen neun Schatten, jeder anders alt, vom aufrechten bis zum gebeugten, über jedem die Zahl: 43 45 48 56 57 57 60 61 61; „almost twenty years" eine Klammer vom ersten zum letzten | B* |
+| 6.18 | 14:31.7 | 7.7 | M | So if a company offers to tell you your biological age from a mail-in kit, treat the number as a rumor, not a diagnosis. | Stille Post: „a rumor" acht Menschen in einer Reihe flüstern sich die Zahl ins Ohr, aus 43 wird 48, dann 57, dann 61 · „not a diagnosis" am Ende steht die Ärztin, hört zu und legt den Stift weg ⇐ die neun Schatten treten von der Wand und werden Menschen | N |
+| 6.19 | 14:39.4 | 2.6 | M | His point goes deeper than sloppy kits. | Unter einem Berg von Testpaketen liegt eine Luke; er schiebt sie auf, Stufen gehen nach unten ⇐ die Reihe der Menschen wird zum Stapel | N |
+| 6.20 | 14:42.0 | 6.6 | E | A test like that, he says, measures something that only tracks something else that only tracks your health. | Eine Kette aus Schatten: „your health" vorn steht ein Mensch im Licht, sein Schatten fällt auf ein Tuch, durch das Tuch fällt ein blasserer auf die Wand, und erst dort misst der Reif; die Kamera fährt vom Reif zum Menschen zurück ⇐ die Stufen führen in den Raum mit den Tüchern | N* |
+| 6.21 | 14:48.5 | 2.4 | M | And he's right about something important. | Der Mann im Pflaumenmantel steht neben dem Tuch und nickt, der Hund setzt sich | B |
+| 6.22 | 14:50.9 | 2.1 | E | A clock can be fooled. | Ein Kerzenstummel ganz nah; „fooled" ein Finger schiebt das Zahlenband herunter, bis neben der Flamme 30 steht ⇐ der blasse Schatten zieht sich zum Stummel zusammen | N |
+| 6.23 | 14:52.9 | 5.2 | E | You could build a drug that makes the clock read younger without making a single person healthier. | „the clock read younger" daneben steigt die Zahl von selbst weiter, 28, 25 · „a single person healthier" hinter der Kerze steht derselbe gebeugte Mensch, nichts an ihm hat sich gerührt | B |
+| 6.24 | 14:58.1 | 4.7 | M | A field that chases the reading instead of the life behind it will fool itself. | Nachts im Moor laufen Forscher mit Netzen einem tanzenden Irrlicht nach, immer tiefer hinein; „the life behind it" hinter ihnen sitzt der Mensch am Weg, um den es ging ⇐ die Flamme löst sich vom Stummel und fliegt davon | N* |
+| 6.25 | 15:02.9 | 3.1 | M | His worry isn't that reverse aging is a false dream. | Über dem Moor steht die goldene junge Gestalt aus dem Hook, ruhig und klar am Horizont, kein Trugbild ⇐ der Nebel des Irrlichts teilt sich | N |
+| 6.26 | 15:06.0 | 5.6 | E | It's that a fake number sold today could poison trust in the real one later. | „a fake number" ein schwarzer Tropfen fällt in ein Röhrchen mit klarem Bernstein · „poison" die Wolke breitet sich aus · „the real one later" ein Röhrchen nach dem anderen dahinter wird trüb, das Gold im Bild erlischt ⇐ die goldene Gestalt füllt das Röhrchen als Bernstein | N |
 
-## 6 · TRUST · the readings must be trustworthy, Kaeberlein, the spread, a clock can be fooled
+## S · CLOSE: the verdict (skeptics right about clocks, wrong about what it means); lift something heavy; Simon / Life Unlimited; back to the mirror; core line; subscribe 2; course
 
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| 6.01 | 13:30.4 | 2.4 | E | The readings have to be trustworthy. | HARTER SCHNITT (Werbepause 5): ein einzelner Messpunkt auf einem Lineal, die Nacht kehrt zurück (Kapitel-Welt S): TRUSTWORTHY? | N | c15 |
-| 6.02 | 13:32.8 | 3.6 | M | Everyone in this field wants them to be, for a simple reason. | viele kleine Figuren stehen um das Lineal und hoffen | B | c15 |
-| 6.03 | 13:36.5 | 5.1 | E | Proving that something slows aging the old way means waiting for people to grow old. | der alte Weg: ein Studien-Zeitstrahl über Jahrzehnte, Figuren werden älter: WAIT FOR PEOPLE TO GROW OLD | N | c15 |
-| 6.04 | 13:41.6 | 4.4 | E | A reading you could trust might turn twenty years of waiting into two. | ein vertrauenswürdiger Messwert staucht den Strahl: 20 YEARS → 2 (Wow S1) | B * | c15 |
-| 6.05 | 13:46.0 | 3.9 | M | That's exactly where the field's most stubborn critic comes in. | eine Figur tritt aus der Menge: THE MOST STUBBORN CRITIC | N | c15 |
-| 6.06 | 13:49.9 | 3.4 | M | Matt Kaeberlein has spent his career studying aging. | Namenskarte MATT KAEBERLEIN · AGING RESEARCHER | B | c15 |
-| 6.07 | 13:53.3 | 1.9 | E | He is not against the science. | SCIENCE ✓ | N | c15 |
-| 6.08 | 13:55.1 | 2.5 | E | He is against selling it before it works. | SELLING IT BEFORE IT WORKS ✗ | B | c15 |
-| 6.09 | 13:57.7 | 3.7 | E | And his verdict on the age tests you can order online is blunt. | Versandkits für Alterstests (Schachteln) stapeln sich: ORDER ONLINE | N | c15 |
-| 6.10 | 14:01.3 | 2.8 | E | He calls them statistically meaningless. | sein Wortlaut als Zitat: “STATISTICALLY MEANINGLESS” | B | c15 |
-| 6.11 | 14:04.1 | 1.1 | M | He didn't just say it. | die Zitatzeile bleibt, ein Stift setzt an | B | c15 |
-| 6.12 | 14:05.3 | 1.8 | M | He tested it on himself. | seine Figur mit einem Probenröhrchen | N | c15 |
-| 6.13 | 14:07.1 | 4.3 | E | On the same day, he sent his own sample to several test makers. | eine Probe teilt sich in mehrere Umschläge an mehrere Testfirmen: SAME DAY · SAME BODY | B | c15 |
-| C14 | 14:11.5 | 15.2 | C | [CLIP C14] | ORIGINALCLIP Kaeberlein bildfüllend, Bauchbinde ORIGINAL FOOTAGE · MATT KAEBERLEIN · OPTISPAN PODCAST · 11 MARCH 2025; raus per Pull in die Einzelfigur von 6.14 |  | c15 |
-| 6.14 | 14:26.7 | 1.2 | E | One body. | eine Figur: ONE BODY | N | c15 |
-| 6.15 | 14:28.0 | 1.1 | E | One day. | ein Kalenderblatt: ONE DAY | B | c15 |
-| 6.16 | 14:29.0 | 2.7 | E | A spread of almost twenty years. | neun Messwerte fallen auf ein Lineal 43 · 45 · 48 · 56 · 57 · 57 · 60 · 61 · 61, sein Alter 53½ markiert, Klammer ≈ 20 YEARS | N * | c15 |
-| 6.17 | 14:31.7 | 7.7 | E | So if a company offers to tell you your biological age from a mail-in kit, treat the number as a rumor, not a diagnosis. | die Zahl aus dem Kit wird zur Sprechblase RUMOR, das Wort DIAGNOSIS bleibt leer | N | c15 |
-| 6.18 | 14:39.4 | 2.6 | M | His point goes deeper than sloppy kits. | die Kits rücken zur Seite: DEEPER THAN SLOPPY KITS | B | c15 |
-| 6.19 | 14:42.0 | 6.6 | E | A test like that, he says, measures something that only tracks something else that only tracks your health. | Kette TEST → tracks → SOMETHING → tracks → HEALTH, jedes Glied gestrichelt | N | c15 |
-| 6.20 | 14:48.5 | 2.4 | M | And he's right about something important. | die Kette bleibt, ein Haken an seiner Karte: HE'S RIGHT | B | c15 |
-| 6.21 | 14:50.9 | 2.1 | E | A clock can be fooled. | ein Finger schiebt den Marker eines Lineals: A CLOCK CAN BE FOOLED | N | c15 |
-| 6.22 | 14:52.9 | 5.2 | E | You could build a drug that makes the clock read younger without making a single person healthier. | eine Tablette lässt den Marker jung springen, der Körperumriss bleibt grau: NOT ONE PERSON HEALTHIER | B | c15 |
-| 6.23 | 14:58.1 | 4.7 | E | A field that chases the reading instead of the life behind it will fool itself. | eine Menge rennt dem Marker hinterher statt dem Menschen dahinter | N | c15 |
-| 6.24 | 15:02.9 | 3.1 | E | His worry isn't that reverse aging is a false dream. | FALSE DREAM wird gestrichen | N | c15 |
-| 6.25 | 15:06.0 | 5.6 | E | It's that a fake number sold today could poison trust in the real one later. | eine falsche Zahl von heute zieht einen Sprung durch das Glas der echten Zahl von morgen: POISONED TRUST | B | c15 |
-
-## S · THE CLOSE · the verdict, the compass, what is in your hands, the mirror at 60 → 30, the leitbild
-
-| id | Start | s | Typ | Satz | zeigt wörtlich | Marke | Chunk |
-|---|---|---|---|---|---|---|---|
-| S.01 | 15:11.5 | 2.1 | M | So the verdict is this. | THE VERDICT | N | c15 |
-| S.02 | 15:13.7 | 4.4 | E | The skeptics are right about the clocks, and wrong about what that means. | zwei Spalten: RIGHT ABOUT THE CLOCKS ✓ · WRONG ABOUT WHAT IT MEANS ✗ | B | c15 |
-| S.03 | 15:18.0 | 2.6 | E | The clocks were never supposed to be the proof. | NOT THE PROOF | B | c15 |
-| S.04 | 15:20.7 | 3.2 | E | They're the compass that tells the machines where to search. | das Lineal schwingt zu einer Kompassnadel und zeigt den Maschinen, wo sie suchen: A COMPASS (Wow S2) | N * | c15 |
-| S.05 | 15:23.9 | 5.5 | E | The proof is a road you can see at night, a winter you get through, a suitcase you lift. | drei Bilder nebeneinander: Straße bei Nacht klar zu sehen · ein Winter · ein Koffer oben: THE PROOF | N | c15 |
-| S.06 | 15:29.4 | 4.1 | E | Every treatment should have to clear that bar, not just move a number. | eine Schwelle PROOF, ein bloßer Zahlensprung kommt nicht darüber | B | c15 |
-| S.07 | 15:33.5 | 2.5 | S | Which leaves one part already in your hands. | Morgendämmerung: du siehst auf deine Hände | N | c16 |
-| S.08 | 15:36.0 | 3.9 | M | A rewind, when it comes, will need something to work with. | die Rückspul-Taste klein neben deinen Händen: NEEDS SOMETHING TO WORK WITH | B | c16 |
-| S.09 | 15:39.8 | 3.3 | S | Lift something heavy, especially past forty. | du hebst eine schwere Kiste; Etikett PAST 40 | N | c16 |
-| S.10 | 15:43.2 | 4.6 | E | Every bit of muscle you keep is muscle no future drug has to rebuild. | zwei Balken: MUSCLE YOU KEEP = MUSCLE NO DRUG HAS TO REBUILD | N | c16 |
-| S.11 | 15:47.8 | 1.7 | M | Want a reading of your own today? | A READING OF YOUR OWN? | B | c16 |
-| S.12 | 15:49.5 | 5.6 | E | Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase. | das Versandkit wird gestrichen; es bleiben eine Blutdruckmanschette und ein Koffer mit Strecke: BLOOD PRESSURE · HOW FAR YOU CAN CARRY | N | c16 |
-| S.13 | 15:55.1 | 2.0 | M | They're crude, but they're honest. | CRUDE · HONEST | B | c16 |
-| S.14 | 15:57.2 | 8.0 | M | Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good. | Kanal-Namenskarte SIMON · LIFE UNLIMITED, zwei Spalten WORKS · ONLY SOUNDS GOOD | N | c16 |
-| S.15 | 16:05.2 | 3.2 | M | If you want to begin somewhere, begin there. | BEGIN THERE | B | c16 |
-| S.16 | 16:08.4 | 3.7 | S | Now go back to that morning at sixty, in front of the mirror. | der Badezimmerspiegel mit 60, jetzt im Morgenlicht, Stempel AGE 60 | N | c16 |
-| S.17 | 16:12.0 | 2.1 | S | You were reading a list of losses. | die drei Zettel als Liste der Verluste | B | c16 |
-| S.18 | 16:14.1 | 0.8 | S | The cut. | Zettel 1 löst sich: der Schnitt schließt sich | B R | c16 |
-| S.19 | 16:14.9 | 0.9 | S | The cold. | Zettel 2 löst sich: der Atem ist klar | B R | c16 |
-| S.20 | 16:15.8 | 1.3 | S | The suitcase. | Zettel 3 löst sich: der Koffer ist oben | B R | c16 |
-| S.21 | 16:17.1 | 2.8 | S | But the person you were at thirty never left. | der Stempel rollt rückwärts 60 → 30; im Spiegel steht dieselbe Silhouette (Wow des Schlusses) | B * R | c16 |
-| S.22 | 16:19.9 | 3.3 | E | Every page is still there, in every cell. | in jeder Zelle das Buch, jede Seite noch da | N | c16 |
-| S.23 | 16:23.2 | 4.9 | E | For all of human history, only a brand new life could open that book from the beginning. | eine neue Lebenszelle öffnet das Buch auf Seite eins: ONLY A NEW LIFE · FROM THE BEGINNING | B | c16 |
-| S.24 | 16:28.1 | 5.7 | E | Now a machine is learning where the page is, and exactly how far to turn it. | eine Cyan-Scheibe findet die Stelle des Lesebändchens und blättert genau so weit zurück | B R | c16 |
-| S.25 | 16:33.7 | 2.6 | W | Your body never forgot how to be young. | LEITBILD-Anker 3: die Rückspul-Taste, du an der Taste; Kernsatz Zeile 1 steigt: YOUR BODY NEVER FORGOT HOW TO BE YOUNG | N A | c16 |
-| S.26 | 16:36.3 | 2.0 | W | It only lost its place. | Zeile 2: IT ONLY LOST ITS PLACE | B A | c16 |
-| S.27 | 16:38.3 | 4.4 | W | And for the first time, something is learning to show it where to look. | die Platinenlinien leuchten auf, das Licht der Taste fällt auf dich: LEARNING TO SHOW IT WHERE TO LOOK | B A * | c16 |
-| S.28 | 16:42.7 | 8.8 | W | A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward. | Rückzug: entlang des Lichtteppichs erscheinen viele kleine Figuren: EVERYONE, NOT ONLY THE FIRST IN LINE | B A | c16 |
-| S.29 | 16:51.5 | 1.5 | W | Would you like to be part of that? | du drehst dich halb zu uns | B A | c16 |
-| S.30 | 16:53.0 | 1.4 | E | Subscribe. | Abo-Knopf: SUBSCRIBE | B | c16 |
-| S.31 | 16:54.4 | 2.7 | W | Want to learn how films like this are made? | der Kurs-Satz klein unten; das Leitbild atmet | B A | c16 |
-| S.32 | 16:57.2 | 1.9 | W | I will share my knowledge soon. | SOON | B A | c16 |
-| S.33 | 16:59.1 | 2.7 | W | The waitlist is in the pinned comment. | WAITLIST IN THE PINNED COMMENT; danach 15 s ruhiges Endbild (Rückspul-Taste, du, Platz für den Endscreen) | B A | c16 |
+| id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
+|---|---|---|---|---|---|---|
+| S.01 | 15:11.5 | 2.1 | M | So the verdict is this. | Der Richterhammer aus Station 2 senkt sich, diesmal ganz leise, und legt sich auf den Tisch ⇐ das letzte trübe Röhrchen liegt als Hammerkopf da | N |
+| S.02 | 15:13.7 | 4.4 | E | The skeptics are right about the clocks, and wrong about what that means. | „right about the clocks" die Skeptiker stehen im Kreis um die Kerze und zeigen auf das krumme Band; „wrong about what that means" die Kamera fährt über ihre Schultern: hinter ihren Rücken fällt ihr Licht auf eine Bretterwand mit einer schmalen Fuge, aus der es zieht, keiner dreht sich um ⇐ der Tisch rundet sich zum Kreis der Leute | N |
+| S.03 | 15:18.0 | 2.6 | E | The clocks were never supposed to be the proof. | Die Kerze steht auf einem Sockel, darauf „the proof"; eine Hand nimmt sie herunter | B |
+| S.04 | 15:20.7 | 3.2 | E | They're the compass that tells the machines where to search. | Die Kerze wandert an der Bretterwand entlang: plötzlich neigt sich die Flamme wie eine Kompassnadel auf die Fuge zu; „where to search" der Reif folgt ihr, ein Brett kippt weg, dahinter ist die Nacht weit und offen | B* |
+| S.05 | 15:23.9 | 5.5 | M | The proof is a road you can see at night, a winter you get through, a suitcase you lift. | „a road" Blick durch die Windschutzscheibe: verschwommene Lichter werden zur klaren Straße · „a winter" du klopfst dir vor der Tür den Schnee vom Mantel · „a suitcase" ein Griff, ein Schwung, er ist oben ⇐ die Kamera geht durch die Lücke hinaus | N |
+| S.06 | 15:29.4 | 4.1 | E | Every treatment should have to clear that bar, not just move a number. | Die Kante des Gepäckfachs als goldene Linie quer durchs Bild: „clear that bar" ein Koffer nach dem anderen kommt darüber; „a number" eine schwebende Zahl −3 prallt von unten dagegen und sinkt ⇐ die Unterkante des Fachs bleibt stehen | N |
+| S.07 | 15:33.5 | 2.5 | S | Which leaves one part already in your hands. | Deine zwei Hände ganz groß, leer, im ersten Licht ⇐ die goldene Linie wird zum Licht auf den Handkanten | N |
+| S.08 | 15:36.0 | 3.9 | E | A rewind, when it comes, will need something to work with. | „something to work with" ein Seil legt sich hinein: erst drei dünne Fasern, dann mehr | B |
+| S.09 | 15:39.8 | 3.3 | S | Lift something heavy, especially past forty. | Hof am Morgen: du hebst eine schwere Kiste vom Boden vor die Brust, silberner Bob, breiter Stand ⇐ das Seil ist um die Kiste gebunden | N |
+| S.10 | 15:43.2 | 4.6 | E | Every bit of muscle you keep is muscle no future drug has to rebuild. | Zwei Seile: „muscle you keep" das eine ist dick und ganz; „has to rebuild" am anderen setzt der Reif mühsam Faser um Faser ein ⇐ die Schnur der Kiste kommt nah heran | N |
+| S.11 | 15:47.8 | 1.7 | M | Want a reading of your own today? | Du am Tisch, vor dir das Testpaket und dein Koffer ⇐ das dicke Seil wird zum Koffergriff | N |
+| S.12 | 15:49.5 | 5.6 | E | Skip the kit and keep the plain ones, like your blood pressure, or how far you can carry a full suitcase. | „Skip the kit" du schiebst das Paket vom Tisch · „blood pressure" eine Manschette bläst sich auf, der Zeiger steht ruhig · „how far you can carry" du trägst den vollen Koffer an Pfosten vorbei, 20, 40, 60 Meter | B |
+| S.13 | 15:55.1 | 2.0 | M | They're crude, but they're honest. | Der Koffer steht, daneben ein krummer Kreidestrich auf dem Asphalt: so weit, ehrlich | B |
+| S.14 | 15:57.2 | 8.0 | E | Those plain, honest numbers are also where Simon starts on Life Unlimited, sorting what already works from what only sounds good. | Simon im orangen Mantel an einem langen Tisch, zwei Kisten: „what already works" Hantel, Laufschuhe und Kissen kommen nach links ins Licht · „only sounds good" glitzernde Fläschchen nach rechts ins Dunkel. SIMON · LIFE UNLIMITED ⇐ der Kreidestrich wird zur Tischkante | N |
+| S.15 | 16:05.2 | 3.2 | M | If you want to begin somewhere, begin there. | „begin there" auf dem Tisch bleibt ein Paar Laufschuhe, Spitzen zu dir; das Schild LIFE UNLIMITED leuchtet warm | B |
+| S.16 | 16:08.4 | 3.7 | S | Now go back to that morning at sixty, in front of the mirror. | „that morning at sixty" das Bad, jetzt mit Sonnenaufgang im Fenster, der Goldspiegel, du mit silbernem Bob ⇐ das leuchtende Schild rundet sich zum Spiegel | N |
+| S.17 | 16:12.0 | 2.1 | M | You were reading a list of losses. | Die drei Zettel am Rahmen, groß, ihre Zeichnungen dunkel | B |
+| S.18 | 16:14.1 | 0.8 | M | The cut. | Auf dem ersten schließt sich der Schnitt | B |
+| S.19 | 16:14.9 | 0.9 | M | The cold. | Auf dem zweiten hört es auf zu schneien | B |
+| S.20 | 16:15.8 | 1.3 | M | The suitcase. | Auf dem dritten hebt sich der Koffer; die Zettel lösen sich vom Rahmen | B |
+| S.21 | 16:17.1 | 2.8 | W | But the person you were at thirty never left. | „never left" im Spiegel steht dein Ich mit dreißig, dunkler Bob, und hebt die Hand, wenn du sie hebst; hinter dir an der Wand der goldene Schatten | B* |
+| S.22 | 16:19.9 | 3.3 | E | Every page is still there, in every cell. | „Every page is still there" ganz nah: das Spiegelbild besteht aus Zellen, in jeder liegt das Buch, jede Zeile leuchtet ⇐ die Kamera geht in die gehobene Hand hinein | N |
+| S.23 | 16:23.2 | 4.9 | M | For all of human history, only a brand new life could open that book from the beginning. | „a brand new life" die winzige Hand eines Neugeborenen legt sich auf das riesige Buch, „from the beginning" und es schlägt auf der ersten Seite auf ⇐ eine der Zellen wächst zum Saal mit dem Buch | N |
+| S.24 | 16:28.1 | 5.7 | E | Now a machine is learning where the page is, and exactly how far to turn it. | „a machine is learning" der Reif schwebt über dem offenen Buch, die Seiten laufen · „where the page is" er wird langsamer · „exactly how far" sie halten an einer Stelle an, das goldene Leseband legt sich hinein ⇐ die kleine Hand hebt sich, der Reif kommt an ihre Stelle | N* |
+| S.25 | 16:33.7 | 2.6 | W | Your body never forgot how to be young. | LEITBILD 4: die riesige Gestalt sitzt gebeugt in der Nacht, die Taste in ihrer Brust ist dunkel, du lehnst an ihrem Knie ⇐ der Buchrücken wird zum gebeugten Rücken | N |
+| S.26 | 16:36.3 | 2.0 | W | It only lost its place. | Das goldene Leseband hängt ihr lose aus der Brust | B |
+| S.27 | 16:38.3 | 4.4 | W | And for the first time, something is learning to show it where to look. | „something is learning" der Reif senkt sich · „where to look" sein Licht zeigt die Stelle, das Band findet hinein, die Taste flammt auf, die Gestalt richtet sich auf, am Horizont wird es Morgen | B* |
+| S.28 | 16:42.7 | 8.8 | M | A future where that help reaches everyone, not only the first in line, is what superintelligence should bring, and it's what this channel works toward. | „everyone" hinter den Hügeln sitzen hunderte solcher Gestalten, vor jeder ein kleiner Mensch · „the first in line" nur eine leuchtet · „should bring" eine nach der anderen geht an, bis zum Horizont ⇐ die Kamera steigt hoch über die Schulter der Gestalt | N |
+| S.29 | 16:51.5 | 1.5 | W | Would you like to be part of that? | Du drehst dich zu uns um | B |
+| S.30 | 16:53.0 | 1.4 | M | Subscribe. | Die beiden Dreiecke in der Brust klappen zusammen zum Knopf SUBSCRIBE und wieder zurück | B |
+| S.31 | 16:54.4 | 2.7 | W | Want to learn how films like this are made? | Du und deine Gestalt nebeneinander, ruhig, von der Seite: sie sitzt, du sitzt auf ihrer Hand ⇐ die Kamera kommt herunter zu euch | N |
+| S.32 | 16:57.2 | 1.9 | W | I will share my knowledge soon. | Am Himmel gehen Sterne an | B |
+| S.33 | 16:59.1 | 2.7 | M | The waitlist is in the pinned comment. | Der Kanalzettel hängt am Nachthimmel, die Nadel ist ein Stern: WAITLIST · PINNED COMMENT. Danach 15 s ruhiges Endbild, der Himmel links bleibt frei für zwei Elemente | B |
