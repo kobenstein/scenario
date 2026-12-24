@@ -14,7 +14,8 @@ sagt, welche Seiten noch fehlen. Geprüft wird:
   3. Jede Kritik und jede Prüfung im Zeitraum lief sauber. Sonst muss derselbe Auftrag (gleiche description) sauber neu laufen.
   4. Das Protokoll ist lückenlos: von jetzt zurück bis zum letzten Nachweis, beim ersten Mal bis zur Umstellung auf das geforderte Modell oder bis zum Anfang der Sitzung.
 Ende: 0 = frei · 2 = gesperrt, falsche Teile gefunden · 3 = gesperrt, Protokollseiten fehlen noch. Bestandenes steht in films/NN-titel/modell-nachweis.json. Mit dieser
-Datei gilt unveränderter Code sofort als frei, auch auf GitHub-Rechnern und für andere Filme, die die gemeinsame engine/ benutzen. Sie gehört mit ins Repo.
+Datei gilt unveränderter Code sofort als frei, auch auf GitHub-Rechnern. Sie gehört mit ins Repo. Der gemeinsame Zeichen-Bausatz hat seinen eigenen Nachweis in
+bausatz/modell-nachweis.json, der für alle Filme gilt. Nach Änderungen am Bausatz: --film bausatz --schritt render --einstieg index.mjs
 
 Was das Protokoll nicht von selbst hergibt: Die Denkstufe eines Agenten steht nur als Parameter im Aufruf. Fehlt er, erbt der Agent die Stufe der Hauptsitzung (gemessen
 am 24.12.2026), dann zählt deren Nachweis. Bei der Hauptsitzung stehen nur Änderungen im Protokoll. Den Startwert belegt ein Aufruf von get_session, darum gehört er an den
@@ -35,6 +36,7 @@ NACHWEIS = 'modell-nachweis.json'
 CODE = {'.mjs', '.js', '.cjs', '.ts', '.jsx', '.tsx', '.html', '.css', '.glsl', '.frag', '.vert', '.wgsl', '.cc', '.cpp', '.c', '.h', '.hpp', '.rs', '.py'}
 NICHT_BILD = {'node_modules', 'vendor', '.git', 'audio', 'tools', 'data', 'docs', 'test', 'tests'}      # fremde Bibliotheken, Ton, Messwerkzeuge, reine Daten
 SEITEN = '/tmp/claude-tool-results/*/*list_events*.txt'                                                   # hier legt das System große Werkzeug-Ergebnisse ab
+GEMEINSAM = ('bausatz', 'engine')                                                                         # Code, den mehrere Filme laden (engine/ nur noch bei #113)
 LAENGE = 32                                                                                               # Zeichen je Spur, kürzere kommen zufällig doppelt vor
 OHNE_NACHWEIS, ALTER_BAUSATZ, MAX_ALTER = .15, .30, 15 * 60                                               # gemessen an #113: sauberer Code höchstens 9 % und 13 %
 PRUEFER = {'render': r'krit|critic|critiq|prüf|pruef|check|review|abnahme|\bqa\b'}
@@ -294,8 +296,8 @@ def main():
         schreibe_nachweis(film, nw, a.nur_lesen); print(f'AUSNAHME auf Jakobs Nachricht {a.ausnahme}: Dieser Stand ist ohne Modell-Nachweis frei, nur für diesen Film. Alles Neue braucht wieder einen Nachweis.'); return 0
     if stand.items() <= nw.get('dateien', {}).items() and not nw.get('offen'):
         print(f'FREI: {len(stand)} Datei(en) unverändert seit dem Nachweis' + (f' vom {wien(nw["zeit"])}.' if nw.get('zeit') else f' (Ausnahme {nw["ausnahmen"][-1]["nachricht"]}).')); return 0
-    andere = [n for p in (ROOT / 'films').glob('*/' + NACHWEIS) if p.parent != film for n in [lade_nachweis(p.parent)] if n]
-    frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_engine = set().union(*(entpacke(n.get('spuren')) for n in andere))
+    andere = [n for p in [ROOT / 'bausatz' / NACHWEIS, *(ROOT / 'films').glob('*/' + NACHWEIS)] if p.exists() and p.parent != film for n in [lade_nachweis(p.parent)] if n]
+    frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_gemeinsam = set().union(*(entpacke(n.get('spuren')) for n in andere))
     teile = {p: list(dict.fromkeys(spuren(t, art))) for p, t in texte.items() if frei.get(rel(p)) != stand[rel(p)]}
     if not any(texte.values()): sys.exit('Nichts zu prüfen gefunden: ' + ', '.join(stand))
     if not a.sitzung: print('\nGESPERRT: Hier läuft keine Claude-Sitzung, also gibt es kein Protokoll. Die Sperre zuerst im Film-Thread laufen lassen und modell-nachweis.json einchecken:\n  ' + befehl); return 3
@@ -313,7 +315,7 @@ def main():
         urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10)
         for n in liste:
             schrieb, las = belege.get(n, (None, None)); grund = ''
-            if kurz(n) in ok or (ROOT / 'engine') in p.parents and kurz(n) in frei_engine: urteil = 'ok'
+            if kurz(n) in ok or kurz(n) in frei_gemeinsam and any(ROOT / g in p.parents for g in GEMEINSAM): urteil = 'ok'
             elif schrieb and not (las and las.zeit < schrieb.zeit):
                 urteil, grund = ich.urteil(schrieb); grund = grund and f'{ich.wer(schrieb)} ({grund})'; beitrag.add(schrieb.teil)
                 if urteil == 'ok': ok.add(kurz(n))
