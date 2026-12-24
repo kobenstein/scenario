@@ -1,8 +1,8 @@
 // What hands hold for a moment: knife, match, phone, microphone, mug, chain, banknote, controller, suitcase, sponge, plate, mango. Same options as in things.mjs, and .held({ … }) for a hand.
 import { circlePts, clamp, form, halo, mix, mixHex, orb, P, rrPts, trace } from '../../../../bausatz/index.mjs';
-import { fall } from './hands_light.mjs';
-import { board, makeThing, onFace, plateLight, ring, space, turnedBody } from './hands_solid.mjs';
-import { closed, hull } from './hands_shape.mjs';
+import { fall } from '../../../../bausatz/hands-light.mjs';
+import { board, makeThing, onFace, plateLight, ring, space, turnedBody } from '../../../../bausatz/hands-solid.mjs';
+import { closed, hull } from '../../../../bausatz/hands-shape.mjs';
 
 const STEEL = ['#b9bfdc', '#fbfcff', '#5c6396'];
 const DARK = ['#27316f', '#7d92e6', '#0e1440'];

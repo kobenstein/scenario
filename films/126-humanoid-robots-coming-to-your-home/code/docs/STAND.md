@@ -30,13 +30,13 @@ Danach: `tools/regel_check.py`, `tools/ueberschneidung.py`, `tools/modell_sperre
 **Bilder, die sich dadurch ändern:** 2.46 CONFIRMED IN A CUSTOMER'S HOME · 2.47 die Hand dreht sich nur ins Licht, sie öffnet sich nicht selbst · 2.49 RUNS ON AI · 2.51 13,000+ ORDERS AT LAUNCH · 2.52 die weiche Hand bleibt offen liegen, nur deine Hand im gelben Ärmel greift zu.
 
 ### 2. Die festen Figuren
-Am 24.12. um 18:02 Wien vom Wochenlimit mitten in der Arbeit unterbrochen. Alle 39 Dateien in `code/lib/` laden ohne Fehler, sind aber nicht abgenommen. Testbilder und Prüfskripte: `/mnt/project-files/scenario/film-126-home-robots/figuren-zwischenstand/`.
+Am 24.12. um 18:02 Wien vom Wochenlimit mitten in der Arbeit unterbrochen. Alle Dateien in `code/lib/` laden ohne Fehler, sind aber nicht abgenommen. Testbilder und Prüfskripte: `/mnt/project-files/scenario/film-126-home-robots/figuren-zwischenstand/`.
 Weiter geht es mit einem frischen Agenten je Satz, der auf diesen Dateien aufbaut und nichts neu anfängt.
 
 | Satz | Steht | Fehlt |
 |---|---|---|
 | **A Maschinen** `lib/robot*.mjs` | Riese in jeder Drehung, Gang, Sitzen, Bücken, Griff, Rückseite, Blick von unten, Brusttür, Mensch am Steuer, Faden, Stange | `sheets/robot.mjs`, `docs/robot.jpg`. `robot_parts.mjs` wurde als Letztes geändert (Kante, an der ein Teil vor das andere tritt): Drehung als Streifen prüfen, die Fassung davor liegt bei den Prüfskripten |
-| **B Hände** `lib/hands*.mjs`, `lib/things.mjs` | Mensch, Roboter, weiche Hand und Handschuh an einem Gerüst, 32 Haltungen, Loslassen, Klapsen, Drehen, über 20 Dinge | `sheets/hands.mjs`, `docs/hands.jpg`, Zeile 2.52 neu (siehe oben) |
+| **B Hände** `lib/hands*.mjs`, `lib/things.mjs` | Mensch, Roboter, weiche Hand und Handschuh an einem Gerüst, 33 Haltungen, Loslassen, Klapsen, Drehen, über 20 Dinge. **Die menschliche Hand liegt seit 25.12. für alle Filme in `bausatz/hands*.mjs`** (Bogen `bausatz/beispiel/haende.jpg`), hier bleiben Roboter, Handschuh, weiche Hand und die Dinge | `sheets/hands.mjs` und `docs/hands.jpg` für Roboter, Handschuh und Dinge, Zeile 2.52 neu (siehe oben), die kleinen Sprünge beim Drehen von Faust und zeigender Hand (`bausatz/README.md`, Hände) |
 | **C Zuhause** `lib/home_*.mjs` | Bad auf Augenhöhe, vom Boden und von oben, Haustür außen, innen und von oben, Klingel, Spion, Diele, Flur mit Kindertür, Treppe, Türenwand, Katze, Hund | `lib/home.mjs` als Einstieg, `sheets/home.mjs`, `docs/home.jpg`, **dein Haus von außen**, **das Sofa** |
 
 ### 3. Bauen

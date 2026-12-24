@@ -6,9 +6,9 @@
 // Every thing takes roll (turned clockwise in the picture), tilt (its far end or its top comes towards us), turn (round its own axis: 90 = from the edge, 180 = from behind),
 // the light of hand(): l, r, top, under, shade, and flat (one colour for a silhouette).
 import { circlePts, clamp, even, form, mix, mixHex, orb, P, prng, rrPts, spline, trace } from '../../../../bausatz/index.mjs';
-import { fall } from './hands_light.mjs';
-import { board, makeThing, onFace, plateLight, ring, space, turnedBody, turnedLamps } from './hands_solid.mjs';
-import { closed, hull } from './hands_shape.mjs';
+import { fall } from '../../../../bausatz/hands-light.mjs';
+import { board, makeThing, onFace, plateLight, ring, space, turnedBody, turnedLamps } from '../../../../bausatz/hands-solid.mjs';
+import { closed, hull } from '../../../../bausatz/hands-shape.mjs';
 import { SOCK } from './look.mjs';
 
 const D = Math.PI / 180;

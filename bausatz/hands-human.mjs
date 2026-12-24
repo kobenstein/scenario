@@ -1,9 +1,11 @@
 // The human hand: skin with a light and a dark side, webs between the fingers, the ball of the thumb, the lines of the palm, knuckles and just a hint of nails.
-import { blob, clamp, form, mix, mixHex, orb, trace } from '../../../../bausatz/index.mjs';
-import { add, dot, FINGERS, unitOf } from './hands_bones.mjs';
-import { fall, flat, rise } from './hands_light.mjs';
-import { girthOf, palmBars, RAD } from './hands_parts.mjs';
-import { along, bar, meeting, melt, wrap } from './hands_shape.mjs';
+import { clamp, mix, mixHex } from './base.mjs';
+import { add, dot, FINGERS, unitOf } from './hands-bones.mjs';
+import { fall, flat, rise } from './hands-light.mjs';
+import { girthOf, palmBars, RAD } from './hands-parts.mjs';
+import { along, bar, meeting, melt, wrap } from './hands-shape.mjs';
+import { orb } from './light.mjs';
+import { blob, form, trace } from './shapes.mjs';
 
 /** Lines of the palm in hand space, [x, y] */
 const LINES = [

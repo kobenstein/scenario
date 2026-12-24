@@ -1,10 +1,12 @@
-// Round and flat things in space for lib/things.mjs and lib/hands_props.mjs: turned on every axis, lit like the hands.
+// Round and flat bodies in space, for the things that a film puts into a hand: turned on every axis, lit like the hands.
 // A thing has its own space: x along it, y down in the picture, z to us, 1000 units = one hand (190 mm).
-import { clamp, form, scaled, trace } from '../../../../bausatz/index.mjs';
-import { dot, unitOf } from './hands_bones.mjs';
-import { barLight } from './hands_human.mjs';
-import { fall, flat, lampsFrom } from './hands_light.mjs';
-import { hull } from './hands_shape.mjs';
+import { clamp } from './base.mjs';
+import { dot, unitOf } from './hands-bones.mjs';
+import { barLight } from './hands-human.mjs';
+import { fall, flat, lampsFrom } from './hands-light.mjs';
+import { hull } from './hands-shape.mjs';
+import { scaled } from './light.mjs';
+import { form, trace } from './shapes.mjs';
 
 const D = Math.PI / 180;
 

@@ -1,8 +1,9 @@
 // A hand in the picture, before anybody draws it: its parts, how each of them lies, and which one covers which. Every skin draws the same parts, so all skins cover each other.
-import { mix, trace } from '../../../../bausatz/index.mjs';
-import { add, between, bonesOf, cross, dot, eye, FINGERS, MEASURES, minus, THUMB, unitOf } from './hands_bones.mjs';
-import { flat, rise } from './hands_light.mjs';
-import { backToFront, meeting } from './hands_shape.mjs';
+import { mix } from './base.mjs';
+import { add, between, bonesOf, cross, dot, eye, FINGERS, MEASURES, minus, THUMB, unitOf } from './hands-bones.mjs';
+import { flat, rise } from './hands-light.mjs';
+import { backToFront, meeting } from './hands-shape.mjs';
+import { trace } from './shapes.mjs';
 
 export const RAD = Math.PI / 180;
 /** Radii of a finger: knuckle, first bone, joint, second bone, joint, tip */

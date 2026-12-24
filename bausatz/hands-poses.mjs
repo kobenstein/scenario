@@ -1,16 +1,17 @@
-// Every way a hand holds itself in this film, as plain numbers, so any pose runs into any other: mixPose(POSE.open, POSE.fist, u).
+// Every way a hand holds itself, as plain numbers, so any pose runs into any other: mixPose(POSE.open, POSE.fist, u). A film adds its own the same way: { ...POSE.fist, index: POSE.open.index }
 //
 // index, middle, ring, little: [spread to the thumb side, knuckle, middle joint, last joint] · thumb: [away from the fingers, out of the palm, turned on its axis, knuckle, last joint] · degrees
 // cup 0..1: the outer edge of the palm closes · lean 0..1: curled fingers point to the ball of the thumb, in a fist they press against each other instead · wrist: [bend towards the palm, sideways]
-// grip: where a held thing lies. at, along = place and direction in hand space (see hands_bones), face = where its front looks, thick = its radius,
+// grip: where a held thing lies. at, along = place and direction in hand space (see hands-bones.mjs), face = where its front looks, thick = its radius,
 //       flat 1 = a sheet, pinch 1 = it sits between the tip of the thumb and the fingertips, middle = how far the middle finger helps there
-import { mix } from '../../../../bausatz/index.mjs';
+import { mix } from './base.mjs';
 
 const grip = (at, along, thick, more = {}) => ({ at, along, face: [0, 0, 1], thick, flat: 0, pinch: 0, middle: 0, ...more });
 const pose = (thumb, index, middle, ring, little, cup = 0, more = {}) => ({ thumb, index, middle, ring, little, cup, lean: 1, wrist: [0, 0], grip: grip([0, -40, 66], [0, -1, 0], 20, { flat: 1 }), ...more });
 /** A bar parallel to the row of the knuckles */
 const bar = (at, thick) => grip(at, [1, -0.3, -0.16], thick);
-const FIST = { lean: 0.15 };
+/** A closed hand: the fingers press against each other and the outer edge of the palm comes in */
+const closed = (thumb, index, middle, ring, little) => pose(thumb, index, middle, ring, little, 0.5, { lean: 0.15 });
 const sheet = (middle, face, along = [-0.2, -1, 0]) => grip([40, -300, 200], along, 8, { flat: 1, pinch: 1, middle, face });
 
 export const POSE = {
@@ -24,15 +25,15 @@ export const POSE = {
   rest: pose([30, 26, 14, 14, 14], [3, 24, 20, 12], [0, 26, 22, 13], [-3, 28, 22, 13], [-7, 30, 22, 12], 0.3),
   hover: pose([40, 40, -8, 16, 18], [6, 10, 28, 18], [1, 22, 36, 20], [-5, 27, 38, 22], [-12, 22, 32, 20], 0.3),
   reach: pose([42, 44, -34, 14, 10], [5, 26, 36, 20], [0, 28, 36, 20], [-4, 32, 36, 20], [-9, 34, 34, 18], 0.4),
-  // closed
-  fist: pose([37, 36, -20, 53, 46], [0, 86, 104, 62], [0, 88, 106, 64], [0, 90, 106, 62], [0, 92, 102, 58], 0.5, FIST),
-  knock: pose([12, 36, 50, 3, 26], [0, 58, 104, 52], [0, 64, 106, 54], [0, 72, 104, 54], [0, 78, 100, 52], 0.5, FIST),
-  thumb: pose([44, 26, -10, -4, -10], [0, 82, 104, 60], [0, 86, 106, 62], [0, 88, 106, 60], [0, 90, 102, 56], 0.5, FIST),
-  // one or two fingers
-  point: pose([13, 38, 2, 12, 48], [0, 4, 6, 4], [0, 80, 104, 58], [0, 84, 106, 60], [0, 88, 102, 56], 0.5, FIST),
+  // closed, with nothing in it
+  fist: closed([37, 36, -20, 53, 46], [0, 86, 104, 62], [0, 88, 106, 64], [0, 90, 106, 62], [0, 92, 102, 58]),
+  knock: closed([12, 36, 50, 3, 26], [0, 58, 104, 52], [0, 64, 106, 54], [0, 72, 104, 54], [0, 78, 100, 52]),
+  thumb: closed([44, 26, -10, -4, -10], [0, 82, 104, 60], [0, 86, 106, 62], [0, 88, 106, 60], [0, 90, 102, 56]),
+  // one or two fingers stretched out of a closed hand, and fingers that press or snap
+  point: closed([13, 38, 2, 12, 48], [0, 4, 6, 4], [0, 80, 104, 58], [0, 84, 106, 60], [0, 88, 102, 56]),
+  knuckle: closed([13, 38, 2, 12, 48], [0, 40, 96, 44], [0, 80, 104, 58], [0, 84, 106, 60], [0, 88, 102, 56]),
+  scissors: closed([12, 46, 8, 41, 39], [7, 3, 5, 3], [-5, 3, 5, 3], [0, 86, 106, 60], [0, 90, 102, 56]),
   press: pose([30, 44, 6, 24, 26], [1, 20, 14, 6], [0, 56, 70, 36], [0, 66, 76, 40], [0, 70, 72, 40], 0.6),
-  knuckle: pose([13, 38, 2, 12, 48], [0, 40, 96, 44], [0, 80, 104, 58], [0, 84, 106, 60], [0, 88, 102, 56], 0.5, FIST),
-  scissors: pose([12, 46, 8, 41, 39], [7, 3, 5, 3], [-5, 3, 5, 3], [0, 86, 106, 60], [0, 90, 102, 56], 0.5, FIST),
   snap: pose([15, 15, -56, 55, 1], [2, 34, 40, 20], [0, 70, 66, 34], [0, 80, 90, 46], [0, 80, 88, 44], 0.5),
   snapped: pose([30, 22, -50, 8, -8], [2, 26, 30, 16], [0, 90, 88, 48], [0, 84, 92, 48], [0, 82, 88, 44], 0.5, { lean: 0.4 }),
   // round a bar
