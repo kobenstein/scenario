@@ -21,13 +21,18 @@ Copy this folder to `films/NN-your-title/` (NN = the film's fixed number, the ti
 
 ## Starting the code
 
-Copy the reference film's code and replace the scenes:
+Don't copy code from an older film. The shared engine is in `engine/` at the top of the repo (it arrives with film #113). `film.mjs` and `scenes/` are the film
+itself: write them new for every film, anchored on the rows of `docs/shots.md`.
+
+Voice-over and final render only start once the model lock clears them. It reads the real session log and checks that script and animation code were written with
+the model and effort named in `regeln/modell.json`. The full rule is in `regeln/REGELN.md` §10.
 
 ```bash
-cp -r films/74-your-life-in-2050/code/{engine.mjs,render.mjs,package.json,lib,audio} films/NN-your-title/code/
+python3 tools/modell_sperre.py --film films/NN-your-title --schritt stimme --text skript/vo-vN.txt    # before every voice-over
+python3 tools/modell_sperre.py --film films/NN-your-title --schritt render --einstieg code/film.mjs   # after every section and before the final render
 ```
 
-`engine.mjs` and `render.mjs` are generic (shot timeline, carriers between shots, frame-exact render to ffmpeg).
-`film.mjs` and `scenes/` are the film itself: write them new for every film, anchored on the rows of `docs/shots.md`.
+Commit the `modell-nachweis.json` it writes into the film's folder. With that file, unchanged code is cleared at once, also on GitHub's machines.
+A new render script calls `tools/modell_sperre.mjs` before it starts; previews stay free.
 
 Skip files over 1 MB and third-party media (interview clips, press photos, source PDFs): keep them in your own storage.

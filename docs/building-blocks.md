@@ -10,7 +10,8 @@ Add a skill to Claude as a custom skill in your Claude settings, or place its fo
 | Skill | Use it for | Channel-specific? |
 |---|---|---|
 | [`good-takeoff-thema-titel`](../regeln/skills/good-takeoff-thema-titel/SKILL.md) | Find a topic with proven demand, write and score titles, check click rate after 24 h | yes, rename and adapt |
-| [`scenario-script`](../regeln/skills/scenario-script/SKILL.md) | Outline and voice-over script, writer/critic loop, banned phrases | yes, adapt the stance |
+| [`good-takeoff-skript`](../regeln/skills/good-takeoff-skript/SKILL.md) | Voice-over script: independent writer with a short brief, viewer-critic rounds, then the rule check | yes, adapt the stance |
+| [`scenario-script`](../regeln/skills/scenario-script/SKILL.md) | Older script skill, replaced by `good-takeoff-skript` | for reference |
 | [`scenario-motion`](../regeln/skills/scenario-motion/SKILL.md) | The channel's visual and motion style (Editorial grain animation) | yes, replace with your style |
 | [`world-class-motion-design`](../regeln/skills/world-class-motion-design/SKILL.md) | Craft rules for any motion design video: carriers, hand-offs, tempo, sync | no, general |
 | [`motion-director-gates`](../regeln/skills/motion-director-gates/SKILL.md) | Hard review gates so a build does not become a slideshow | no, general |
@@ -40,6 +41,7 @@ Add a skill to Claude as a custom skill in your Claude settings, or place its fo
 | [`check_descriptions.py`](../tools/check_descriptions.py) | Checks the description header of every long video, `--fix` repairs it |
 | [`yt_analytics.py`](../tools/yt_analytics.py) | YouTube Analytics queries: retention, traffic sources, per-video stats |
 | [`render-fast.mjs`](../tools/render-fast.mjs) | Parallel render of a composition (also as GitHub Action `render`) |
+| [`modell_sperre.py`](../tools/modell_sperre.py) | Model lock: no voice-over and no final render unless the session log proves the required model and effort ([`modell.json`](../regeln/modell.json)) |
 | [`thumbnails/`](../tools/thumbnails/) | Typesetting, export sizes and phone-size check images for thumbnails |
 | [`dub/`](../tools/dub/) | Dubbed versions: translate, speak, align, mix |
 | [`shorts/`](../tools/shorts/) | Cut 9:16 Shorts from the long films |
@@ -55,7 +57,8 @@ Add a skill to Claude as a custom skill in your Claude settings, or place its fo
 | `audio/build_vo.py`, `align_ps.py` | Lays voice takes and clip slots on one timeline, word timing by forced alignment |
 | `audio/mix.py`, `subs.py` | Music, SFX and ducking mix; subtitles from the word timing |
 
-Reference film with the cleanest structure: [`films/74-your-life-in-2050/code`](../films/74-your-life-in-2050/code).
+Reference film with the cleanest structure: [`films/74-your-life-in-2050/code`](../films/74-your-life-in-2050/code). Use it to see how the parts fit
+together, not as a template: scenes and motifs are written new for every film, on the shared `engine/` that arrives with film #113.
 
 ## Analyses (`kanalanalyse/`)
 
