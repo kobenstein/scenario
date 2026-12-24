@@ -2,7 +2,10 @@
 
 Aus der Rohfassung von Film #123, die Jakob am 24.12.2026 zum besten Stil erklärt hat. Der Bau-Agent sieht sie sich an, bevor er zeichnet, und der Motion-Kritiker legt jede neue
 Szene daneben. **Übernommen wird, wie es gemacht ist, nie was zu sehen ist.** Türspalt, Parkbank, Rennbahn, Affe, Stiefel, Papierrolle, Wäscheleine, Jahresringe, Flugzeug und
-Lampenraster gehören Film #123.
+Lampenraster gehören Film #123. Wer eines davon nachbaut, bekommt keinen Pluspunkt für Ähnlichkeit, sondern einen Muss-Punkt: Der Kritiker benotet Stil und eigene Motive getrennt
+([Prüfpunkte](../PRUEFPUNKTE.md)), und vergebene Motive stehen in der [Motivliste](../../films/MOTIVE.md).
+
+An jedem Bild zählt darum nur die rechte Spalte: Licht, Schatten, Form, Maßstab, Tiefe, Bewegung. Das Ding darauf ist austauschbar.
 
 ## Bilder
 

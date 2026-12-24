@@ -5,14 +5,19 @@ hier dazu, nicht in die Briefe einzelner Filme.
 
 ## So arbeitet der Motion-Kritiker
 
-1. Er hat frischen Kontext und baut nicht selbst. Er bekommt: Vorschau der Station als Video, Bogen mit einem Bild alle 0,5 s, jeden Übergang als Streifen mit 12 Bildern, `docs/shots.md`, `docs/MOTION.md`, die geprüften Fakten und die Bilder in [`referenz/`](referenz/).
+**Stil und Motiv sind zwei getrennte Urteile.** Die Referenzbilder zeigen, *wie* gezeichnet wird: Licht, Schatten, Korn, Formen, Größenverhältnisse, Tiefe, Bewegung. Sie sagen nichts darüber, *was* zu sehen sein soll.
+Ein Film, der so gut gemacht ist wie #123 und nichts daraus zeigt, ist genau richtig. Ein Film, der eine goldene Tür zeigt, weil #123 eine hatte, ist falsch, auch wenn sie schön gezeichnet ist.
+Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
+
+1. Er hat frischen Kontext und baut nicht selbst. Er bekommt: Vorschau der Station als Video, Bogen mit einem Bild alle 0,5 s, jeden Übergang als Streifen mit 12 Bildern, `docs/shots.md`, `docs/MOTION.md`, die geprüften Fakten, die [Motivliste](../films/MOTIVE.md) und die Bilder in [`referenz/`](referenz/).
 2. **Zuerst die Werkzeuge:** `pruefen.mjs` und `pruefen.py`. Jeder Fund, der bleibt, ist ein Muss-Punkt.
 3. **Dann ohne Ton:** Für jeden Satz aufschreiben, was das Bild allein sagt. Erst danach mit dem Satz vergleichen.
-4. **Neben die Referenzbilder legen:** Welches Bild fiele dort ab, und woran liegt es: Licht, Maßstab, Tiefe, Form?
-5. **Noten festlegen, bevor er frühere Runden liest:** Bild zeigt den Satz · Bewegung und Kamera · Übergänge · Abwechslung · Gesamt. 8 heißt sendefähig: Neben den Referenzbildern fällt nichts ab.
-6. **Die fünf schwächsten Szenen:** was stört (mit Zeit), was stattdessen zu sehen sein soll (ein anderes Bild, kein „schöner machen“), Stelle im Code.
-7. Muss-Liste, Kann-Liste und „Bleibt so“, damit Gutes nicht mit umgebaut wird. Alles in `docs/motion-kritik.md`.
-8. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
+4. **Note für eigene Motive, bevor er die Referenzbilder öffnet:** Für jedes Bild Ding, Ort und Blickwinkel notieren und mit der Motivliste vergleichen: Filme im Bau, zuletzt erschienene Filme, die Motive von #123. Maßstab ist der Zuschauer: Würde jemand, der die anderen Filme kennt, sagen „das Bild habe ich schon gesehen“? Dann ist es ein Muss-Punkt, und die Note bleibt bei höchstens 6, bis es neu gezeichnet ist. Dasselbe Ding an einem anderen Ort, anders gesehen und mit anderer Bedeutung ist kein Treffer. 10 heißt: Jedes dieser Bilder kann es nur in diesem Film geben.
+5. **Note für den Stil, erst jetzt mit den Referenzbildern:** Er stellt sich das Motiv dieses Films in der Hand desselben Zeichners vor. Wären Licht, Schatten, Form, Maßstab und Tiefe dort besser? Genau das ist der Fund. Was auf dem Referenzbild zu sehen ist, spielt keine Rolle.
+6. **Alle Noten festlegen, bevor er frühere Runden liest:** Bild zeigt den Satz · Stil · Eigene Motive · Bewegung und Kamera · Übergänge · Abwechslung · Gesamt. 8 heißt sendefähig. Gesamt ist nie höher als Stil oder Eigene Motive.
+7. **Die fünf schwächsten Szenen:** was stört (mit Zeit), was stattdessen zu sehen sein soll (ein anderes Bild, kein „schöner machen“), Stelle im Code. Der Vorschlag kommt aus der Welt dieses Films, nie aus einem Referenzbild und nie aus einem anderen Film.
+8. Muss-Liste, Kann-Liste und „Bleibt so“, damit Gutes nicht mit umgebaut wird. Alles in `docs/motion-kritik.md`.
+9. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
 
 ## Bild
 
@@ -60,4 +65,11 @@ hier dazu, nicht in die Briefe einzelner Filme.
 - [ ] Dieselbe Aufteilung (Ding in der Mitte, Text links, Kreis oben …) kommt nicht zweimal hintereinander.
 - [ ] Ort, Blickrichtung und Maßstab wechseln: frontal, Draufsicht, Untersicht, Schnitt, ganz nah, über die Schulter.
 - [ ] Die Farbwelt wechselt je Station, innerhalb der Palette.
-- [ ] Kein Motiv aus einem früheren Film und keines aus den Referenzbildern.
+
+## Eigene Motive
+
+- [ ] Kein Motiv aus den Referenzbildern, aus den letzten zehn Filmen oder aus einem Film, der gerade gebaut wird. Maßgeblich ist die [Motivliste](../films/MOTIVE.md).
+- [ ] Verlangt der Text ein Ding, das dort steht, hat es hier einen anderen Ort, eine andere Perspektive und ein anderes Licht.
+- [ ] Abgenutzte Dinge (leerer Stuhl, Stadt mit angehenden Fenstern, Lupe, Preisschild …) höchstens einmal im Film und nur, wenn der Satz sie nennt.
+- [ ] Neue starke Bilder und feste Zeichen dieses Films stehen in der Motivliste.
+- [ ] Was zur Handschrift des Kanals gehört (Korn, ein Licht, Figuren ohne Gesicht, gelber Mantel, Cyan-Scheibe als Maschine), ist kein Motiv und kostet nichts.
