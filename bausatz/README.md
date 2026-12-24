@@ -1,6 +1,6 @@
 # Der Zeichen-Bausatz
 
-Der Stil von Film #123 („AI Insiders Are Quitting to Warn You“), für jeden Film. Jakob am 24.12.2026: „f123 is der beste stil, wie können wir den replizieren?“
+Der Stil von Film #123 („AI Insiders Are Quitting to Warn You“), für jeden Film. Jakob am 24.12.2026: „f123 strich is der beste stil - wie können wir den replizieren?“
 
 Große flache Formen ohne Umrisslinie, jeder Körper von **einem** Licht geformt, der Schatten als gestempeltes Korn. Alles ist in Canvas 2D gezeichnet.
 Kein Film baut eine eigene Engine, und keiner nimmt 3D.
