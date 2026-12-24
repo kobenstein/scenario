@@ -65,7 +65,7 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `camera` | `stage` Kamera mit Boden in Metern · `orbitStage` dieselbe, gesteuert über das, was man sehen will · `layer` Parallaxe · `zoomTo` ein sauberer Zoom |
 | `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
 | `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
-| `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` Mäntel · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
+| `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` fertige Leute · `dress` eigene: `dress('plum', 'light', { hair: '#3a2230', jaw: 0.9 })` · `hair`: `short`, `bun`, `bob`, `curl` · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
 | `shadow` | `castShadow` langer Schatten auf dem Boden |
 | `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
 | `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
@@ -88,10 +88,9 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 - Größe ändern nur mit `scaled`, `layer` oder `stage().on`. Ein nacktes `ctx.scale` macht das Korn grob oder zu fein.
 - `ctx.globalAlpha` nur multiplizieren (`*=`). Figuren und zusammengesetzte Dinge nicht durchsichtig machen, sonst scheinen ihre Teile durch: `flatLook` nehmen oder sie hinter etwas verschwinden lassen.
 - Farben in `sh`, `orb` und `halo`, die sich mit der Zeit ändern, in Stufen führen: `mixHex(a, b, Math.round(u * 16) / 16)`. Jede Farbe wird einmal gerechnet und behalten.
-- `sh` reicht 2048 px zu beiden Seiten seines Startpunkts. Bei sehr langen Formen nahe der Bildmitte ansetzen.
 
-**Figuren**
-- Eine Mantelfarbe je Person, den ganzen Film. Gelb ist die Regenjacke des Kanals und heißt „du“. Hat der Film eine echte Hauptperson, legt der Bewegungsplan fest, wer Gelb trägt, der andere trägt Orange. Alle übrigen tragen Indigo, Pflaume, Schiefer oder eigene dunkle Töne.
+**Figuren** (alle Haltungen mit ihren Angaben: [`beispiel/figuren.jpg`](beispiel/figuren.jpg))
+- Jede Person behält Mantel, Haut und Frisur den ganzen Film. Eine Menge braucht verschiedene. Gelb ist die Regenjacke des Kanals und heißt „du“. Hat der Film eine echte Hauptperson, legt der Bewegungsplan fest, wer Gelb trägt, der andere trägt Orange. Alle übrigen tragen Indigo, Pflaume, Schiefer oder eigene dunkle Töne.
 - Gehen ohne Rutschen: `ph = strecke / (STRIDE * höhe)`. Sitzfläche bei `personS`: `.265 × höhe` über den Füßen.
 - Kein Gesicht. Haltung, Kopf und Hände erzählen. Füße stehen auf sichtbarem Boden, Hände halten wirklich, was sie halten.
 
