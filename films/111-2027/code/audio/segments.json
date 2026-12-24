@@ -1,0 +1,423 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] Get some sleep over Christmas.\n\nThat's the advice of Jack Clark, a co-founder of Anthropic, one of the companies building artificial intelligence. He said it on the news, and then he explained.\n\nTwenty twenty-seven, he said, will feel like ten times this year.\n\nTen years, packed into one. Between this Christmas and the next.\n\nYour calendar for next year is already waiting, every page still blank. Your job is on those pages. Your paycheck. The people around your kitchen table.",
+  "script": "Get some sleep over Christmas.\n\nThat's the advice of Jack Clark, a co-founder of Anthropic, one of the companies building artificial intelligence. He said it on the news, and then he explained.\n\nTwenty twenty-seven, he said, will feel like ten times this year.\n\nTen years, packed into one. Between this Christmas and the next.\n\nYour calendar for next year is already waiting, every page still blank. Your job is on those pages. Your paycheck. The people around your kitchen table.",
+  "chars": 480,
+  "tag": "calm, conversational",
+  "seed": 4302
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "If the machines get ten years of progress next year, how much of it will reach you?\n\nIt sounds like an exaggeration. But two men have bet real money on what the machines will pull off by New Year's Eve, twenty twenty-seven. One item on their list: work worthy of a Nobel Prize.\n\nOne bets the machines will make it. One bets they won't.\n\nAnd the one who says they will is risking ten times as much.",
+  "script": "If the machines get ten years of progress next year, how much of it will reach you?\n\nIt sounds like an exaggeration. But two men have bet real money on what the machines will pull off by New Year's Eve, twenty twenty-seven. One item on their list: work worthy of a Nobel Prize.\n\nOne bets the machines will make it. One bets they won't.\n\nAnd the one who says they will is risking ten times as much.",
+  "chars": 397,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "Clark doesn't stop at a feeling, either. He even names the months. Not someday. April. That's when he expects a team of people and a machine to make a discovery.",
+  "script": "Clark doesn't stop at a feeling, either. He even names the months. Not someday. April. That's when he expects a team of people and a machine to make a discovery.",
+  "chars": 161,
+  "tag": null,
+  "lead": "C4",
+  "seed": 4302
+ },
+ {
+  "id": "C4",
+  "sec": "H",
+  "slot": true,
+  "speaker": "Jack Clark",
+  "role": "co-founder, Anthropic",
+  "source": "8zIcP5WlShw ca. 34:48.5-34:59",
+  "tc_note": "ampelseite #8: YouTube-Untertitel ≈ 34:48,5–34:59 (±2 s, ≈ 10,5 s); Satzgrenzen am Original auf 0,1 s setzen.",
+  "wording": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
+  "est_dur": 10.5,
+  "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
+  "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2088s"
+ },
+ {
+  "id": "t03",
+  "sec": "H",
+  "text": "Not a smarter chatbot. A discovery, the kind that wins a Nobel Prize.\n\nAll of that, in one year? Not on your calendar.",
+  "script": "Not a smarter chatbot. A discovery, the kind that wins a Nobel Prize.\n\nAll of that, in one year? Not on your calendar.",
+  "chars": 118,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "For thousands of years, a year was a year for everyone. The farmer and the king turned the pages at the same speed. So have you, every year of your life.\n\nThe machines don't. They keep a calendar of their own.\n\nIn old contests for programmers, people got three months to crack a set of brutal puzzles. Months of evenings, false starts and cold coffee.\n\nLater, machines got the same puzzles, and a single weekend. Their scores went onto the old scoreboards.",
+  "script": "For thousands of years, a year was a year for everyone. The farmer and the king turned the pages at the same speed. So have you, every year of your life.\n\nThe machines don't. They keep a calendar of their own.\n\nIn old contests for programmers, people got three months to crack a set of brutal puzzles. Months of evenings, false starts and cold coffee.\n\nLater, machines got the same puzzles, and a single weekend. Their scores went onto the old scoreboards.",
+  "chars": 456,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "Line up a hundred of those people, each with a season of work behind them. The machines finished ahead of about ninety-seven.\n\nA weekend beat a season.\n\nTesters also measure the biggest job a machine can finish alone, in the hours a person would need. Each year, it gets about ten times bigger.\n\nSo their calendar turns about ten pages for every one of yours.\n\nWhat is actually written on next year?",
+  "script": "Line up a hundred of those people, each with a season of work behind them. The machines finished ahead of about ninety-seven.\n\nA weekend beat a season.\n\nTesters also measure the biggest job a machine can finish alone, in the hours a person would need. Each year, it gets about ten times bigger.\n\nSo their calendar turns about ten pages for every one of yours.\n\nWhat is actually written on next year?",
+  "chars": 399,
+  "tag": null,
+  "midroll": true,
+  "seed": 4301
+ },
+ {
+  "id": "t06",
+  "sec": "2",
+  "text": "Not what most people fear. Flip it forward, one page at a time.\n\nMarch. By then, America's drug regulator decides on a new pill for psoriasis, the skin disease. Computers did much of the heavy lifting in designing it. Then it went up against a rival pill, head to head. It won.",
+  "script": "Not what most people fear. Flip it forward, one page at a time.\n\nMarch. By then, America's drug regulator decides on a new pill for psoriasis, the skin disease. Computers did much of the heavy lifting in designing it. Then it went up against a rival pill, head to head. It won.",
+  "chars": 277,
+  "tag": null,
+  "seed": 4302
+ },
+ {
+  "id": "t07",
+  "sec": "2",
+  "text": "If you know someone who lives with that disease, someone who wears long sleeves all summer, you know why this page matters. For them, a better pill isn't a headline. It could mean a summer in short sleeves.\n\nApril belongs to Clark's discovery, if he's right. The prize itself would come later.",
+  "script": "If you know someone who lives with that disease, someone who wears long sleeves all summer, you know why this page matters. For them, a better pill isn't a headline. It could mean a summer in short sleeves.\n\nApril belongs to Clark's discovery, if he's right. The prize itself would come later.",
+  "chars": 293,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "On June twenty-eighth, the same regulator decides on a vaccine against skin cancer. Every dose is built from one patient's own tumor, for that patient alone. No two patients get the same vaccine. In its trial, patients who got it were about forty percent less likely to see the cancer come back, or to die.\n\nAnyone who has sat in a waiting room before a scan knows what that number is worth.",
+  "script": "On June twenty-eighth, the same regulator decides on a vaccine against skin cancer. Every dose is built from one patient's own tumor, for that patient alone. No two patients get the same vaccine. In its trial, patients who got it were about forty percent less likely to see the cancer come back, or to die.\n\nAnyone who has sat in a waiting room before a scan knows what that number is worth.",
+  "chars": 391,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "And even this vaccine leans on a machine: its maker says artificial intelligence picks the targets in each patient's tumor.\n\nJared Kaplan, another of Anthropic's co-founders, expects almost all of next year's most important scientific discoveries to involve artificial intelligence in some significant way. Almost all. In a single year.\n\nThe next time the news says scientists found something, listen for the machine in that sentence. There will still be people in it, too.",
+  "script": "And even this vaccine leans on a machine: its maker says artificial intelligence picks the targets in each patient's tumor.\n\nJared Kaplan, another of Anthropic's co-founders, expects almost all of next year's most important scientific discoveries to involve artificial intelligence in some significant way. Almost all. In a single year.\n\nThe next time the news says scientists found something, listen for the machine in that sentence. There will still be people in it, too.",
+  "chars": 473,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t10",
+  "sec": "2",
+  "text": "So how big a job can a machine carry on its own by summer?\n\nJuly. Keep the tenfold pace going, and a machine could finish about five weeks of a person's work alone. Nobody has promised that page. It's simply where the pace leads.\n\nFive weeks is the kind of project that gets its own name at your company, and its own late nights. On the machines' calendar, it's one page in July. If your work comes in projects like that, this is the page to circle.",
+  "script": "So how big a job can a machine carry on its own by summer?\n\nJuly. Keep the tenfold pace going, and a machine could finish about five weeks of a person's work alone. Nobody has promised that page. It's simply where the pace leads.\n\nFive weeks is the kind of project that gets its own name at your company, and its own late nights. On the machines' calendar, it's one page in July. If your work comes in projects like that, this is the page to circle.",
+  "chars": 449,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t11",
+  "sec": "2",
+  "text": "Clark's list runs on to November. By then, he expects a new kind of company.",
+  "script": "Clark's list runs on to November. By then, he expects a new kind of company.",
+  "chars": 76,
+  "tag": null,
+  "lead": "C5",
+  "seed": 4301
+ },
+ {
+  "id": "C5",
+  "sec": "2",
+  "slot": true,
+  "speaker": "Jack Clark",
+  "role": "co-founder, Anthropic",
+  "source": "8zIcP5WlShw ca. 35:15.5-35:22",
+  "tc_note": "ampelseite #26: ≈ 35:15,5–35:22 (±2 s, ≈ 6,5 s); Schnitt nach „revenue“, vor „and we'll see“ (Pause am Original prüfen).",
+  "wording": "Later next year, I think we'll see autonomous companies come into existence which generate tens of millions of dollars in revenue",
+  "est_dur": 6.5,
+  "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
+  "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2115s"
+ },
+ {
+  "id": "t12",
+  "sec": "2",
+  "text": "Customers, revenue, and nobody on the payroll. Just software, doing business with the world. It answers the emails, closes the deals and pays its own bills. Next December, you could buy a gift from one, get a friendly thank-you note, and never learn there was no one there.",
+  "script": "Customers, revenue, and nobody on the payroll. Just software, doing business with the world. It answers the emails, closes the deals and pays its own bills. Next December, you could buy a gift from one, get a friendly thank-you note, and never learn there was no one there.",
+  "chars": 273,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t13",
+  "sec": "2",
+  "text": "Every company you've ever worked for needed people to run it. That's an unsettling page if you work for a company. It reads very differently if you've ever wanted to start one and couldn't afford the staff.\n\nBy the last night of next year, one of the two men in that bet will have lost. Which one would you back right now?",
+  "script": "Every company you've ever worked for needed people to run it. That's an unsettling page if you work for a company. It reads very differently if you've ever wanted to start one and couldn't afford the staff.\n\nBy the last night of next year, one of the two men in that bet will have lost. Which one would you back right now?",
+  "chars": 322,
+  "tag": null,
+  "midroll": true,
+  "seed": 4301
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "Weigh the pages before you answer. Some are firmer than others. A few are dates already set. One is only where today's pace leads. The biggest come from the builders themselves. Of course they sound hopeful.\n\nBut your own page may not feel hopeful at all. Maybe you've done the math yourself, late at night, phone in hand. \"If a machine can do my job by the end of next year, I'll lose it that same year.\" It sounds logical. The forecasts say otherwise. Even the boldest.",
+  "script": "Weigh the pages before you answer. Some are firmer than others. A few are dates already set. One is only where today's pace leads. The biggest come from the builders themselves. Of course they sound hopeful.\n\nBut your own page may not feel hopeful at all. Maybe you've done the math yourself, late at night, phone in hand. \"If a machine can do my job by the end of next year, I'll lose it that same year.\" It sounds logical. The forecasts say otherwise. Even the boldest.",
+  "chars": 471,
+  "tag": null,
+  "seed": 4302
+ },
+ {
+  "id": "t15",
+  "sec": "3",
+  "text": "Take Daniel Kokotajlo. He thinks it's slightly more likely than not that next year, machines will do artificial intelligence research entirely on their own. Machines doing the work of the people who build the machines.\n\nIf that happens, the machines' calendar starts turning its own pages.\n\nSo ask him what kept you up. Which comes first? Machines that outthink us, or people losing their jobs?",
+  "script": "Take Daniel Kokotajlo. He thinks it's slightly more likely than not that next year, machines will do artificial intelligence research entirely on their own. Machines doing the work of the people who build the machines.\n\nIf that happens, the machines' calendar starts turning its own pages.\n\nSo ask him what kept you up. Which comes first? Machines that outthink us, or people losing their jobs?",
+  "chars": 394,
+  "tag": null,
+  "lead": "C2",
+  "seed": 4301
+ },
+ {
+  "id": "C2",
+  "sec": "3",
+  "slot": true,
+  "speaker": "Daniel Kokotajlo",
+  "role": "AI Futures Project",
+  "source": "69lmLakvDdE ca. 1:44:25-1:44:30",
+  "tc_note": "ampelseite #31: offizielles Transkript (01:44:25), ≈ 5 s (±2 s); Podcast = gelb, kurz halten.",
+  "wording": "The thing is that the people will lose their jobs after the superintelligence, not before.",
+  "est_dur": 5.0,
+  "lower_third": "ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026",
+  "url": "https://www.youtube.com/watch?v=69lmLakvDdE&t=6265s"
+ },
+ {
+  "id": "t16",
+  "sec": "3",
+  "text": "First, the machines get smarter than us. Only then do people lose their jobs. Not the other way around.\n\nIs your job safe, then? Not forever, and he doesn't pretend it is. But even on his fast timeline, your job isn't the first page to turn. And he still thinks people could slow the machines' calendar down. In his words: we have a shot.\n\nThis channel is betting on that shot: superintelligence that's good news for everyone. Will you take it with us? Subscribe.",
+  "script": "First, the machines get smarter than us. Only then do people lose their jobs. Not the other way around.\n\nIs your job safe, then? Not forever, and he doesn't pretend it is. But even on his fast timeline, your job isn't the first page to turn. And he still thinks people could slow the machines' calendar down. In his words: we have a shot.\n\nThis channel is betting on that shot: superintelligence that's good news for everyone. Will you take it with us? Subscribe.",
+  "chars": 463,
+  "tag": null,
+  "cta": true,
+  "voice": "First, the machines get smarter than us. Only then do people lose their jobs. Not the other way around.\n\nIs your job safe, then?\n\nNot forever, and he doesn't pretend it is. But even on his fast timeline, your job isn't the first page to turn. And he still thinks people could slow the machines' calendar down. In his words: we have a shot.\n\nThis channel is betting on that shot: superintelligence that's good news for everyone. Will you take it with us? Subscribe.",
+  "seed": 4301
+ },
+ {
+  "id": "t17",
+  "sec": "3",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "tag": null,
+  "course": true,
+  "seed": 4301
+ },
+ {
+  "id": "t18",
+  "sec": "3",
+  "text": "The money seems to back your late-night math. Goldman Sachs, one of the biggest banks on Wall Street, expects nearly two trillion dollars to pour into artificial intelligence in twenty twenty-seven. Money like that isn't spent on a hunch.\n\nYet the same bank expects only a small effect on jobs that year. The bigger changes come in the two years after.\n\nSo next year's holiday party may have nearly the same guest list. How can both be true?",
+  "script": "The money seems to back your late-night math. Goldman Sachs, one of the biggest banks on Wall Street, expects nearly two trillion dollars to pour into artificial intelligence in twenty twenty-seven. Money like that isn't spent on a hunch.\n\nYet the same bank expects only a small effect on jobs that year. The bigger changes come in the two years after.\n\nSo next year's holiday party may have nearly the same guest list. How can both be true?",
+  "chars": 441,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t19",
+  "sec": "3",
+  "text": "Part of the answer is one small word: \"can.\" When testers say a machine \"can\" do a job, they mean it gets it right about half the time. For a machine, that's still astonishing. It just isn't finished work.\n\nYou would not hand out paychecks that are right half the time.\n\nMaybe your company has already seen the demo. Someone ran it on the big screen, and the room went quiet. Then somebody asked what happens when it's wrong, and who gets the blame. And the room got loud again.",
+  "script": "Part of the answer is one small word: \"can.\" When testers say a machine \"can\" do a job, they mean it gets it right about half the time. For a machine, that's still astonishing. It just isn't finished work.\n\nYou would not hand out paychecks that are right half the time.\n\nMaybe your company has already seen the demo. Someone ran it on the big screen, and the room went quiet. Then somebody asked what happens when it's wrong, and who gets the blame. And the room got loud again.",
+  "chars": 478,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t20",
+  "sec": "3",
+  "text": "So the company does what companies do. It runs a pilot, a small trial with a few people, and checks everything twice.\n\nThe pilot is where a decade goes to wait.\n\nNo one can say how long that wait lasts. Maybe two years. Maybe one. But while it lasts, someone has to catch what the machine gets wrong. Who will that be?",
+  "script": "So the company does what companies do. It runs a pilot, a small trial with a few people, and checks everything twice.\n\nThe pilot is where a decade goes to wait.\n\nNo one can say how long that wait lasts. Maybe two years. Maybe one. But while it lasts, someone has to catch what the machine gets wrong. Who will that be?",
+  "chars": 318,
+  "tag": null,
+  "midroll": true,
+  "seed": 4301
+ },
+ {
+  "id": "t21",
+  "sec": "4",
+  "text": "Make sure it's you. Get into the pilot. Don't wait for its result. Ask to be in it.\n\nNo pilot where you work? Run your own. Hand the machine a real piece of your job, not a toy question, and check what comes back. You'll learn where it shines, and where it bluffs.\n\nPicture your own page for next November. While companies with nobody on the payroll do business, you're in a small room at the end of the hall. Three people, one screen, and a job your team usually spends weeks on.",
+  "script": "Make sure it's you. Get into the pilot. Don't wait for its result. Ask to be in it.\n\nNo pilot where you work? Run your own. Hand the machine a real piece of your job, not a toy question, and check what comes back. You'll learn where it shines, and where it bluffs.\n\nPicture your own page for next November. While companies with nobody on the payroll do business, you're in a small room at the end of the hall. Three people, one screen, and a job your team usually spends weeks on.",
+  "chars": 480,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t22",
+  "sec": "4",
+  "text": "It's back in two days. Most of it is good. Some of it is startling. A pattern your team never spotted: the customers who quietly leave every spring, and why.\n\nFor a moment, you feel what Clark meant: ten years, sitting on one screen.\n\nThe others want to send it out. You remember what \"can\" means. So you go through it, line by line, and one number, deep in the middle, looks fine and isn't.\n\nYou fix it in a minute. If it had gone out, a customer would have found it first.",
+  "script": "It's back in two days. Most of it is good. Some of it is startling. A pattern your team never spotted: the customers who quietly leave every spring, and why.\n\nFor a moment, you feel what Clark meant: ten years, sitting on one screen.\n\nThe others want to send it out. You remember what \"can\" means. So you go through it, line by line, and one number, deep in the middle, looks fine and isn't.\n\nYou fix it in a minute. If it had gone out, a customer would have found it first.",
+  "chars": 474,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t23",
+  "sec": "4",
+  "text": "And you won't be the only one checking. A few weeks later, checking becomes the law in Europe.\n\nDecember second. From that day, software sold in Europe that judges job applications, loans or exams must keep a person watching. American companies included. The machine can still do the sorting. A person has to be able to step in.\n\nIf you've ever waited on one of those decisions, you know what's riding on it. A job. A home. A place at a school.",
+  "script": "And you won't be the only one checking. A few weeks later, checking becomes the law in Europe.\n\nDecember second. From that day, software sold in Europe that judges job applications, loans or exams must keep a person watching. American companies included. The machine can still do the sorting. A person has to be able to step in.\n\nIf you've ever waited on one of those decisions, you know what's riding on it. A job. A home. A place at a school.",
+  "chars": 444,
+  "tag": null,
+  "seed": 4302
+ },
+ {
+  "id": "t24",
+  "sec": "4",
+  "text": "The man who told you to sleep wants that, too. Jack Clark builds the machines, and he still wants people in control. So does the loudest skeptic of them all: Gary Marcus, a professor emeritus at New York University. He wants a watchdog for artificial intelligence, like the one for medicines. And he's the man betting against the machines.\n\nThe builder and the skeptic disagree about the speed. They agree about who should be in charge.",
+  "script": "The man who told you to sleep wants that, too. Jack Clark builds the machines, and he still wants people in control. So does the loudest skeptic of them all: Gary Marcus, a professor emeritus at New York University. He wants a watchdog for artificial intelligence, like the one for medicines. And he's the man betting against the machines.\n\nThe builder and the skeptic disagree about the speed. They agree about who should be in charge.",
+  "chars": 436,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t25",
+  "sec": "4",
+  "text": "That's what checking really means. People, signing their name under the result.\n\nA machine may carry five weeks of work. It can't carry the blame.\n\nBut the machines' calendar doesn't stop for signatures.\n\nWhat does the most patient skeptic write on it?",
+  "script": "That's what checking really means. People, signing their name under the result.\n\nA machine may carry five weeks of work. It can't carry the blame.\n\nBut the machines' calendar doesn't stop for signatures.\n\nWhat does the most patient skeptic write on it?",
+  "chars": 252,
+  "tag": null,
+  "midroll": true,
+  "seed": 4301
+ },
+ {
+  "id": "t26",
+  "sec": "5",
+  "text": "Not Marcus. A quieter one: Ege Erdil, a researcher at Google DeepMind.\n\nHe expects machines to take over all of our work only around twenty forty. If you're fifty today, that's before you'd retire. And that's the cautious one.\n\nAsk him about the end of next year, though. He expects a machine that can pick up any new video game and play it all the way through. Even Grand Theft Auto Six.",
+  "script": "Not Marcus. A quieter one: Ege Erdil, a researcher at Google DeepMind.\n\nHe expects machines to take over all of our work only around twenty forty. If you're fifty today, that's before you'd retire. And that's the cautious one.\n\nAsk him about the end of next year, though. He expects a machine that can pick up any new video game and play it all the way through. Even Grand Theft Auto Six.",
+  "chars": 388,
+  "tag": null,
+  "lead": "C1",
+  "seed": 4301
+ },
+ {
+  "id": "C1",
+  "sec": "5",
+  "slot": true,
+  "speaker": "Ege Erdil",
+  "role": "researcher, Google DeepMind",
+  "source": "TbKkN1cesTo ca. 1:13:06-1:13:14",
+  "tc_note": "ampelseite #48: Untertitel-Block [1:12:55]–[1:13:14], Clip ≈ 1:13:06–1:13:14 (≈ 8 s, ±2 s); kurz ab der Frage ≈ 1:13:10–1:13:14. Dritte Zeile spricht Dwarkesh Patel.",
+  "wording": "Not a game they were trained to play, but an arbitrary game. – Even GTA VI or something? – End of 2027, probably yes.",
+  "est_dur": 8.0,
+  "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)",
+  "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=4386s"
+ },
+ {
+  "id": "t27",
+  "sec": "5",
+  "text": "You've probably seen this on a Christmas morning. A kid tears the wrapping off a new game. An hour of fumbling. Then the controls click, the map makes sense, and the evening disappears.\n\nThat's what he expects a machine to do with a world it has never seen. Traffic, shops, strangers, a story. It learns the streets, works out the rules, and finishes. Nobody hands it a manual.",
+  "script": "You've probably seen this on a Christmas morning. A kid tears the wrapping off a new game. An hour of fumbling. Then the controls click, the map makes sense, and the evening disappears.\n\nThat's what he expects a machine to do with a world it has never seen. Traffic, shops, strangers, a story. It learns the streets, works out the rules, and finishes. Nobody hands it a manual.",
+  "chars": 377,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t28",
+  "sec": "5",
+  "text": "If it can do that with a game, it could do it with your world, too. The tax form you dread. The software your whole office avoids. That part of next year, you might actually look forward to.\n\nSo press him on something wilder than Clark's ten years in one. What about ten years of progress in six months?",
+  "script": "If it can do that with a game, it could do it with your world, too. The tax form you dread. The software your whole office avoids. That part of next year, you might actually look forward to.\n\nSo press him on something wilder than Clark's ten years in one. What about ten years of progress in six months?",
+  "chars": 303,
+  "tag": null,
+  "lead": "C3",
+  "seed": 4301
+ },
+ {
+  "id": "C3",
+  "sec": "5",
+  "slot": true,
+  "speaker": "Ege Erdil",
+  "role": "researcher, Google DeepMind",
+  "source": "TbKkN1cesTo ca. 1:23-1:33",
+  "tc_note": "ampelseite #49: ≈ 1:23–1:33 (≈ 10 s) oder kurz ≈ 1:28–1:33 (≈ 5 s, ab „Maybe that's …“); Wortlaut am Schnitt prüfen (gesprochen vermutlich „ten to twenty percent“).",
+  "wording": "I think the evidence we have is not sufficient to give high credence to that. Maybe that's 10-20% likely to happen over the next three years.",
+  "est_dur": 10.0,
+  "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026",
+  "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=83s"
+ },
+ {
+  "id": "t29",
+  "sec": "5",
+  "text": "Coming from him, that's not a yes. But he won't rule it out.\n\nGary Marcus will. His verdict is blunt. We will not get artificial general intelligence in twenty twenty-seven, he says. No machine that can do what we can, across the board.\n\nOn the other side of his bet stands Miles Brundage, a policy researcher who used to work at OpenAI. He bet the machines would get there by the deadline.",
+  "script": "Coming from him, that's not a yes. But he won't rule it out.\n\nGary Marcus will. His verdict is blunt. We will not get artificial general intelligence in twenty twenty-seven, he says. No machine that can do what we can, across the board.\n\nOn the other side of his bet stands Miles Brundage, a policy researcher who used to work at OpenAI. He bet the machines would get there by the deadline.",
+  "chars": 390,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t30",
+  "sec": "5",
+  "text": "They agreed on a list of ten tasks. One is to learn a brand-new video game within hours. Erdil's prediction would fit right in. So even the cautious one already counts on one of the ten.\n\nAt the far end sit three of the hardest. You already know one of them: the Nobel. The other two? Work worthy of a Pulitzer. And of an Oscar.\n\nThink of the last book you couldn't put down. The last film you couldn't stop talking about. That's the bar.",
+  "script": "They agreed on a list of ten tasks. One is to learn a brand-new video game within hours. Erdil's prediction would fit right in. So even the cautious one already counts on one of the ten.\n\nAt the far end sit three of the hardest. You already know one of them: the Nobel. The other two? Work worthy of a Pulitzer. And of an Oscar.\n\nThink of the last book you couldn't put down. The last film you couldn't stop talking about. That's the bar.",
+  "chars": 438,
+  "tag": null,
+  "seed": 4302
+ },
+ {
+  "id": "t31",
+  "sec": "5",
+  "text": "The machines need eight of the ten by New Year's Eve. They can miss only two. So they have to pull off at least one of the hardest.\n\nIf they make it, Marcus donates two thousand dollars to charity. If they fall short, Brundage donates twenty thousand.\n\nSomeone read a list with a Pulitzer, an Oscar and a Nobel on it, and still bet that much on the machines.",
+  "script": "The machines need eight of the ten by New Year's Eve. They can miss only two. So they have to pull off at least one of the hardest.\n\nIf they make it, Marcus donates two thousand dollars to charity. If they fall short, Brundage donates twenty thousand.\n\nSomeone read a list with a Pulitzer, an Oscar and a Nobel on it, and still bet that much on the machines.",
+  "chars": 358,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t32",
+  "sec": "5",
+  "text": "Marcus deserves a fair hearing, though. You've heard \"next year\" from technology before. Not one page on this calendar has come true yet. And nobody wins a Pulitzer on a coin toss.\n\nBut a prediction without a date can never lose. This one can.\n\nIf the machines get their eight, Clark's ten times was no sales pitch. If they miss, the fast calendar runs slower than its builders say. So make your final guess. Write it on the last page of your new calendar.",
+  "script": "Marcus deserves a fair hearing, though. You've heard \"next year\" from technology before. Not one page on this calendar has come true yet. And nobody wins a Pulitzer on a coin toss.\n\nBut a prediction without a date can never lose. This one can.\n\nIf the machines get their eight, Clark's ten times was no sales pitch. If they miss, the fast calendar runs slower than its builders say. So make your final guess. Write it on the last page of your new calendar.",
+  "chars": 456,
+  "tag": null,
+  "seed": 4302
+ },
+ {
+  "id": "t33",
+  "sec": "5",
+  "text": "Either way, the bet only scores the machines. It won't decide what happens at your kitchen table.",
+  "script": "Either way, the bet only scores the machines. It won't decide what happens at your kitchen table.",
+  "chars": 97,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t34",
+  "sec": "S",
+  "text": "So how much of next year's ten years will reach you?\n\nOn your paycheck, probably very little. Not yet.\n\nOn what you know, as much as you choose. In the room where the machine's work gets checked, you see those ten years up close. Most people will still be waiting for the news.\n\nThe machines may move ten years. The world will move one. That gap is your head start.\n\nGet some sleep over Christmas. It sounded like a warning. Hear it again.",
+  "script": "So how much of next year's ten years will reach you?\n\nOn your paycheck, probably very little. Not yet.\n\nOn what you know, as much as you choose. In the room where the machine's work gets checked, you see those ten years up close. Most people will still be waiting for the news.\n\nThe machines may move ten years. The world will move one. That gap is your head start.\n\nGet some sleep over Christmas. It sounded like a warning. Hear it again.",
+  "chars": 439,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t35",
+  "sec": "S",
+  "text": "The machines won't sleep this Christmas. Whatever they make still has to reach you through every pilot, every regulator, every meeting you ever cursed.\n\nFor once, be grateful for those meetings. They're the reason you can sleep. And one of them is saving you a seat.\n\nOn New Year's Eve, twenty twenty-seven, the bet runs out at midnight, and a room full of people will count down from ten.\n\nBy the time they reach one, you'll already know what you did with your one year.",
+  "script": "The machines won't sleep this Christmas. Whatever they make still has to reach you through every pilot, every regulator, every meeting you ever cursed.\n\nFor once, be grateful for those meetings. They're the reason you can sleep. And one of them is saving you a seat.\n\nOn New Year's Eve, twenty twenty-seven, the bet runs out at midnight, and a room full of people will count down from ten.\n\nBy the time they reach one, you'll already know what you did with your one year.",
+  "chars": 471,
+  "tag": null,
+  "seed": 4301
+ },
+ {
+  "id": "t36",
+  "sec": "S",
+  "text": "This channel keeps an eye on both calendars, so that superintelligence works out for every one of us. Will you watch them with us? Subscribe.",
+  "script": "This channel keeps an eye on both calendars, so that superintelligence works out for every one of us. Will you watch them with us? Subscribe.",
+  "chars": 141,
+  "tag": null,
+  "cta": true,
+  "seed": 4301
+ },
+ {
+  "id": "t37",
+  "sec": "S",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "tag": null,
+  "course": true,
+  "seed": 4301
+ }
+]

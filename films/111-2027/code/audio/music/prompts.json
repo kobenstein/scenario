@@ -1,0 +1,46 @@
+{
+ "_comment": "Film 111 Lyria 3.5 prompts (google/lyria-3.5 via fal), recipe of film 98/113: prompt sent = style + ' A <len> track. ' + mood. Seven NEW tracks (not the #113 ones, the old mystic/cold Lyria tracks do not fit): one per chapter block, changes at the hook end (cross-fade), at the four MID-ROLL cuts (hard) and at the close 'So how much of next year's ten years' (cross-fade). Amazed, bright, winter/New Year, hopeful; no drums; NO choir/voices (REGELN 14.2). Every track goes through fal-ai/demucs (htdemucs, stems [vocals]); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f111/audio/music, not in the repo. Lyria 3.5 delivered 1:33-3:00 per track whatever length was asked (the long chapters loop once in mix.py with a 3-s cross-fade).",
+ "style": "Instrumental underscore for a calm, wondering documentary about the year ahead, set between Christmas and New Year: soft warm pads in slowly turning major-leaning chords, bright felt piano with long decay, delicate celesta and music-box notes, soft glockenspiel sparkle, gentle plucked harp, airy winter shimmer like frost on a window, a quiet glow. Amazed, bright, hopeful, curious, clear like a cold winter morning. Slow to medium-slow, no drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops, no sleigh bells. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not cheesy Christmas music, not a carol. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:50",
+   "mood": "the opening: a quiet Christmas night, snow outside a window, a blank calendar on a kitchen table, a sense of a whole year about to unfold ten times faster; warm low pad from the first second, single bright piano notes falling into reverb, faint celesta sparkle; amazed and still, curious, no build-up, ends on a held open chord"
+  },
+  "M1": {
+   "chapter": "1 (to MID-ROLL 1)",
+   "len": "1:40",
+   "mood": "the long sweep of history: a farmer and a king living the same slow year, seasons turning, then a hundred people lined up across time; wondering and spacious, slowly turning pad chords, a gentle repeating harp and piano figure with long gaps, soft glockenspiel; calm awe, even for the whole length"
+  },
+  "M2": {
+   "chapter": "2 (MID-ROLL 1 to 2)",
+   "len": "3:40",
+   "mood": "flipping a calendar forward one page at a time: March, June, July, November; a new medicine, a hospital window with morning light, a machine working through the night, a small company run by software; bright and hopeful, light felt piano melody that comes and goes, soft music-box notes, warm strings pad, a gentle forward flow without a beat; optimistic but restrained, even for the whole length"
+  },
+  "M3": {
+   "chapter": "3 (MID-ROLL 2 to 3)",
+   "len": "3:00",
+   "mood": "A reflective middle chapter: a quiet winter evening by a window, thinking things through, then a calmer, reassuring view; low warm pads, slow piano chords with a gently searching melody, faint celesta, a light thread of uncertainty that slowly resolves into warmth; thoughtful, reassuring, never dark",
+   "v1_declined": "weighing the pages: late at night with a phone in hand, doing the math about one's own job, then a calmer view; a bank's long forecast, a small pilot project in an office; thoughtful and reassuring, low warm pads, slow piano chords with a searching melody, faint celesta, a thin thread of tension that slowly resolves into warmth; never dark",
+   "note": "v1 (mood above in v1_declined) was declined by the Lyria content filter; v2 sent with this mood (style without 'cheesy Christmas music' / 'ooh aah'); used"
+  },
+  "M4": {
+   "chapter": "4 (MID-ROLL 3 to 4)",
+   "len": "3:10",
+   "mood": "getting into the pilot, checking the machine's work, a person signing their name, a new law that keeps a human watching; grounded and confident, steady pad chords, clear piano, plucked harp arpeggios at a slow pace, soft winter shimmer; quietly determined, hopeful, never triumphant"
+  },
+  "M5": {
+   "chapter": "5 (MID-ROLL 4 to the close)",
+   "len": "4:00",
+   "mood": "a public bet between two men, a list of ten hard tasks, a child tearing open a new game on Christmas morning, a Nobel, a Pulitzer and an Oscar; playful wonder and suspense in balance, light celesta and music-box figures, warm pads, felt piano, a gentle sense of anticipation like waiting for midnight; curious, bright, restrained"
+  },
+  "M6": {
+   "chapter": "S + end screen",
+   "len": "2:30",
+   "mood": "the close: the world moves one year while the machines move ten, gratitude for slow meetings, a seat saved, a room counting down to midnight on New Year's Eve; warm and hopeful, soft pads and felt piano with a gentle open chord progression, glowing glockenspiel and celesta, quietly moving, never triumphant; ends on one long decaying open chord into silence",
+   "v1_mood": "the close: the world moves one year while the machines move ten, gratitude for slow meetings, a seat saved, a room counting down to midnight on New Year's Eve; warm and hopeful, soft pads and felt piano with a gentle open chord progression, glowing glockenspiel and celesta, quietly moving, never triumphant; ends on one long decaying open chord into silence",
+   "note": "v1 (v1_mood) had a strong demucs vocals stem (-9.4 dB, 89/114 s above -20 dB): replaced by v2, sent as the full prompt below (vocals stem -14.5 dB, 15/118 s), used",
+   "prompt_v2": "Instrumental underscore for the closing minutes of a calm, wondering documentary about the year ahead, set on New Year's Eve: felt piano with long decay, delicate celesta and music-box notes, soft glockenspiel, gentle plucked harp, warm low string pad (strings only, bowed cello and viola, no synth voices). Warm, hopeful, quietly moving, like the last minutes before midnight. Slow, no drums, no percussion, no beat, no ticking, no impacts, no risers, no sleigh bells. Purely instrumental: absolutely no choir, no choral or vocal-like pads, no humming, no wordless vocals, no 'ooh' or 'aah', no singing, no spoken voice. Not epic, not triumphant, not a carol. Quiet, narrow dynamic range, made to sit under a speaking voice. A 2:00 track with a gentle open chord progression; ends on one long decaying open piano chord into silence."
+  }
+ }
+}

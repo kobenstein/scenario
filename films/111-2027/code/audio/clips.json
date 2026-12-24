@@ -1,0 +1,260 @@
+{
+ "_comment": "Film 111 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C4",
+   "kind": "clip",
+   "speaker": "Jack Clark",
+   "role": "co-founder, Anthropic",
+   "source": "8zIcP5WlShw ca. 34:48.5-34:59",
+   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2088s",
+   "src_start": 2088.5,
+   "src_end": 2099.0,
+   "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
+   "file": "C4.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 10.5,
+   "slot_start": 70.01,
+   "slot_end": 80.51,
+   "sec": "H",
+   "transcript": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
+   "in": 70.01,
+   "out": 80.51,
+   "ampel": "gruen",
+   "einordnung": "Clark doesn't stop at a feeling, either. He even names the months. Not someday. April. That's when he expects a team of people and a machine to make a discovery.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "I think in April 2027,"
+    ],
+    [
+     1.8,
+     "it's plausible that a team"
+    ],
+    [
+     3.74,
+     "of humans and an AI system"
+    ],
+    [
+     5.69,
+     "will make a discovery"
+    ],
+    [
+     7.26,
+     "that will subsequently"
+    ],
+    [
+     8.9,
+     "get a Nobel Prize."
+    ]
+   ],
+   "cue_end": 10.45
+  },
+  {
+   "id": "C5",
+   "kind": "clip",
+   "speaker": "Jack Clark",
+   "role": "co-founder, Anthropic",
+   "source": "8zIcP5WlShw ca. 35:15.5-35:22",
+   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2115s",
+   "src_start": 2115.5,
+   "src_end": 2122.0,
+   "lower_third": "ORIGINAL FOOTAGE · JACK CLARK · INSTITUTE FOR ETHICS IN AI, OXFORD · MAY 2026",
+   "file": "C5.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 6.5,
+   "slot_start": 288.85,
+   "slot_end": 295.35,
+   "sec": "2",
+   "transcript": "Later next year, I think we'll see autonomous companies come into existence which generate tens of millions of dollars in revenue",
+   "in": 288.85,
+   "out": 295.35,
+   "ampel": "gruen",
+   "einordnung": "Clark's list runs on to November. By then, he expects a new kind of company.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "Later next year, I think"
+    ],
+    [
+     1.32,
+     "we'll see autonomous companies"
+    ],
+    [
+     2.79,
+     "come into existence"
+    ],
+    [
+     3.71,
+     "which generate tens of millions"
+    ],
+    [
+     5.23,
+     "of dollars in revenue"
+    ]
+   ],
+   "cue_end": 6.45
+  },
+  {
+   "id": "C2",
+   "kind": "clip",
+   "speaker": "Daniel Kokotajlo",
+   "role": "AI Futures Project",
+   "source": "69lmLakvDdE ca. 1:44:25-1:44:30",
+   "url": "https://www.youtube.com/watch?v=69lmLakvDdE&t=6265s",
+   "src_start": 6265.0,
+   "src_end": 6270.0,
+   "lower_third": "ORIGINAL FOOTAGE · DANIEL KOKOTAJLO · LEX FRIDMAN PODCAST · DEC 2026",
+   "file": "C2.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 5.0,
+   "slot_start": 396.35,
+   "slot_end": 401.35,
+   "sec": "3",
+   "transcript": "The thing is that the people will lose their jobs after the superintelligence, not before.",
+   "in": 396.35,
+   "out": 401.35,
+   "ampel": "gelb",
+   "einordnung": "So ask him what kept you up. Which comes first? Machines that outthink us, or people losing their jobs?",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "The thing is that the people"
+    ],
+    [
+     1.63,
+     "will lose their jobs"
+    ],
+    [
+     2.69,
+     "after the superintelligence,"
+    ],
+    [
+     4.17,
+     "not before."
+    ]
+   ],
+   "cue_end": 4.95
+  },
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Ege Erdil",
+   "role": "researcher, Google DeepMind",
+   "source": "TbKkN1cesTo ca. 1:13:06-1:13:14",
+   "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=4386s",
+   "src_start": 4386.0,
+   "src_end": 4394.0,
+   "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026 (QUESTION: DWARKESH PATEL)",
+   "file": "C1.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 8.0,
+   "slot_start": 696.19,
+   "slot_end": 704.19,
+   "sec": "5",
+   "transcript": "Not a game they were trained to play, but an arbitrary game. – Even GTA VI or something? – End of 2027, probably yes.",
+   "in": 696.19,
+   "out": 704.19,
+   "ampel": "gelb",
+   "einordnung": "Ask him about the end of next year, though. He expects a machine that can pick up any new video game and play it all the way through. Even Grand Theft Auto Six.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "Not a game they were trained"
+    ],
+    [
+     2.08,
+     "to play, but an arbitrary game."
+    ],
+    [
+     4.23,
+     "Even GTA VI or something?"
+    ],
+    [
+     5.95,
+     "End of 2027, probably yes."
+    ]
+   ],
+   "cue_end": 7.95
+  },
+  {
+   "id": "C3",
+   "kind": "clip",
+   "speaker": "Ege Erdil",
+   "role": "researcher, Google DeepMind",
+   "source": "TbKkN1cesTo ca. 1:23-1:33",
+   "url": "https://www.youtube.com/watch?v=TbKkN1cesTo&t=83s",
+   "src_start": 83.0,
+   "src_end": 93.0,
+   "lower_third": "ORIGINAL FOOTAGE · EGE ERDIL · DWARKESH PODCAST · NOV 2026",
+   "file": "C3.mp4",
+   "placeholder": true,
+   "fallback": false,
+   "dur": 10.0,
+   "slot_start": 751.8,
+   "slot_end": 761.8,
+   "sec": "5",
+   "transcript": "I think the evidence we have is not sufficient to give high credence to that. Maybe that's 10-20% likely to happen over the next three years.",
+   "in": 751.8,
+   "out": 761.8,
+   "ampel": "gelb",
+   "einordnung": "So press him on something wilder than Clark's ten years in one. What about ten years of progress in six months?",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.15,
+     "I think the evidence we have"
+    ],
+    [
+     2.08,
+     "is not sufficient"
+    ],
+    [
+     3.26,
+     "to give high credence to that."
+    ],
+    [
+     5.33,
+     "Maybe that's 10 to 20% likely"
+    ],
+    [
+     7.33,
+     "to happen"
+    ],
+    [
+     7.95,
+     "over the next three years."
+    ]
+   ],
+   "cue_end": 9.95
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+[
+{
+"f": "M0",
+"from": 0.0,
+"fin": 2.0,
+"note": "H hook: get some sleep over Christmas, 2027 will feel like ten times this year, the blank calendar, the bet on New Year's Eve, Not someday. April, C4 Clark (Lyria 3.5 M0: warm low pad from the first second, single bright piano notes, faint celesta; amazed and still)"
+},
+{
+"f": "M1",
+"from_word": "For thousands of years",
+"dt": -0.6,
+"fin": 3.0,
+"note": "chapter 1 the two calendars: the farmer and the king, the contests, a weekend beat a season, tenfold each year, up to MID-ROLL 1 (M1: wondering and spacious, harp and piano figure with long gaps). Hook end = cross-fade, no break (REGELN §4)"
+},
+{
+"f": "M2",
+"from_midroll": 1,
+"fin": 1.4,
+"note": "chapter 2 the pages of next year from the MID-ROLL 1 cut: March pill, April discovery, June 28 vaccine, Kaplan, July five weeks, C5 Clark, up to MID-ROLL 2 (M2: bright and hopeful, light felt piano, music box, a gentle forward flow without a beat)"
+},
+{
+"f": "M3",
+"from_midroll": 2,
+"fin": 1.4,
+"note": "chapter 3 weighing the pages from the MID-ROLL 2 cut: the late-night math, Kokotajlo C2, subscribe 1, course 1, Goldman, can = half the time, the pilot, up to MID-ROLL 3 (M3 v2: reflective, low warm pads, slow piano chords, a light thread of uncertainty that resolves into warmth; v1 declined by the Lyria content filter)"
+},
+{
+"f": "M4",
+"from_midroll": 3,
+"fin": 1.4,
+"note": "chapter 4 the solution from the MID-ROLL 3 cut: get into the pilot, the number that looks fine and isn't, December 2 Europe, Clark and Marcus, up to MID-ROLL 4 (M4: grounded and confident, steady pads, clear piano, slow harp arpeggios)"
+},
+{
+"f": "M5",
+"from_midroll": 4,
+"fin": 1.4,
+"note": "chapter 5 the cautious one and the bet from the MID-ROLL 4 cut: Erdil, 2040, GTA Six C1, the Christmas-morning game, C3, Marcus vs Brundage, the ten tasks, a prediction with a date (M5: playful wonder and suspense, celesta and music-box figures)"
+},
+{
+"f": "M6",
+"from_word": "So how much of next year's",
+"dt": -1.0,
+"fin": 3.0,
+"fade_end": {
+"start_before_end": 15.0,
+"to_before_end": 1.0
+},
+"note": "close: how much will reach you, the head start, get some sleep heard again, the countdown on New Year's Eve, subscribe 2, course 2; fades out over the 15 s end screen (M6: warm and hopeful, soft pads and felt piano, glowing glockenspiel and celesta, never triumphant)"
+}
+]
