@@ -1,8 +1,0 @@
-{
-  "name": "116-ai-robots-just-had-their-chatgpt-moment",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Film 116 animation (Canvas 2D via @napi-rs/canvas). Render: see docs/MOTION.md and README in docs.",
-  "dependencies": { "@napi-rs/canvas": "0.1.80" }
-}
