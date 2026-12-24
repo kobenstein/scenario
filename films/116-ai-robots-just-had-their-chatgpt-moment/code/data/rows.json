@@ -1,0 +1,2585 @@
+[
+{
+"id": "H.01",
+"start": 0.72,
+"dur": 4.68,
+"text": "Artificial intelligence robots just had their ChatGPT moment.",
+"type": "W",
+"picture": "LEITBILD (Thumbnail A), noch fast dunkel: ein riesiger creme-goldener Roboter im Profil an deinem Herd, Kopf gesenkt, runde Ohrscheibe, dunkle Schürze, Pfanne; du winzig in Gelb links zu seinen Füßen. Auf „robots“ springt die Herdflamme an und formt ihn von unten, auf „moment“ geht das goldene Auge auf. Die Ohrscheibe und die Hände bleiben dunkel",
+"mark": "N*"
+},
+{
+"id": "H.02",
+"start": 5.4,
+"dur": 2.62,
+"text": "Picture a robot at your kitchen counter tonight.",
+"type": "W",
+"picture": "Kamera gleitet auf deiner Augenhöhe die Arbeitsplatte entlang: seine Hand, groß wie ein Auto, legt sich auf die Kante neben deine Tasse und dein Brett, im Fenster der Mond",
+"mark": "B"
+},
+{
+"id": "H.03",
+"start": 8.02,
+"dur": 4.71,
+"text": "It yanks open the drawer that always sticks, finds the pans, and cooks your dinner.",
+"type": "M",
+"picture": "Ganz nah von vorn: die Schublade klemmt schief mit einer Ecke, auf „yanks“ ein Ruck, sie schießt auf uns zu, darin glänzen Pfannen; auf „cooks“ landet eine auf der Flamme, es brutzelt hoch",
+"mark": "N"
+},
+{
+"id": "H.04",
+"start": 12.73,
+"dur": 2.33,
+"text": "It never has to ask where anything is.",
+"type": "E",
+"picture": "Alle Schubladen der Küche genau von oben als Raster (Besteck, Gewürze, Siebe, Deckel): wohin die Hand gleitet, geht immer genau die richtige auf, hinter ihr eine gerade goldene Linie",
+"mark": "N"
+},
+{
+"id": "H.05",
+"start": 15.06,
+"dur": 3.08,
+"text": "It could give you back every evening you lose to chores.",
+"type": "E",
+"picture": "Der Tag als runder Teller mit 24 Strichen von oben, das Stück EVENING liegt unter einem Berg aus Geschirr und Wäsche; die Roboterhand schiebt den Berg weg und reicht dir das Stück auf einer Tortenschaufel, sieben Mal: MON bis SUN",
+"mark": "N"
+},
+{
+"id": "H.06",
+"start": 18.14,
+"dur": 2.9,
+"text": "Or it could take the work that pays for that kitchen.",
+"type": "M",
+"picture": "Deine gelbe Brotdose mit dem Lohnzettel PAYCHECK steht bereit; der Roboter nimmt sie, geht zur Tür hinaus, und hinter ihm verlischt das Licht der Küche",
+"mark": "N"
+},
+{
+"id": "H.07",
+"start": 21.04,
+"dur": 4.31,
+"text": "On a construction site, behind a coffee counter, in an auto shop.",
+"type": "M",
+"picture": "Ein waagrechter Balken bleibt stehen, die Welt um ihn wechselt auf jedes Wort: Stahlträger am Kran, Kaffeetheke mit Siebträger, Hebebühne mit Auto; immer dieselbe Roboterhand daran",
+"mark": "N"
+},
+{
+"id": "H.08",
+"start": 25.35,
+"dur": 7.13,
+"text": "When a machine can do what your hands do, will you see it coming, or will it go the way ChatGPT did?",
+"type": "M",
+"picture": "Zwei Paar Hände kneten am selben Brett im selben Takt: deine voll Mehl, gegenüber zwei creme-goldene mit Gelenkringen; auf „see it coming“ gleitet die Kamera hoch, die fremden Hände gehören zu einer riesigen, die sich von oben rechts über dir öffnet (Thumbnail B), du schaust auf; auf „ChatGPT“ liegt in ihrer Handfläche eine Pfanne mit Glasdeckel",
+"mark": "N*"
+},
+{
+"id": "H.09",
+"start": 32.48,
+"dur": 3.4,
+"text": "Nothing, nothing, and then it's everywhere.",
+"type": "E",
+"picture": "Die Pfanne im Schnitt: goldene Maiskörner liegen still unter dem Glasdeckel, NOTHING, NOTHING, auf „everywhere“ hebt Popcorn den Deckel und füllt das ganze Bild: EVERYWHERE",
+"mark": "N*"
+},
+{
+"id": "H.10",
+"start": 35.88,
+"dur": 4.45,
+"text": "Apple co-founder Steve Wozniak was sure that day would never come.",
+"type": "M",
+"picture": "Eine Figur im dunklen Mantel (Wozniak) knickt am Tisch die Platzkarte ROBOT um und drückt sie flach aufs Tuch; Einblendung STEVE WOZNIAK · APPLE CO-FOUNDER · 2007",
+"mark": "N"
+},
+{
+"id": "H.11",
+"start": 40.33,
+"dur": 4.03,
+"text": "No robot would walk into a stranger's house and make a cup of coffee.",
+"type": "M",
+"picture": "Fremde Wohnung im Längsschnitt als Hindernislauf: Stufe, Schuhregal, Schirmständer, Katze, sechs gleiche Schranktüren mit „?“, ganz hinten klein die Kaffeetasse; der Roboter steht davor und hebt den Fuß nicht",
+"mark": "N"
+},
+{
+"id": "H.12",
+"start": 44.36,
+"dur": 1.3,
+"text": "\"Never.\"",
+"type": "E",
+"picture": "Das Wort “Never.” riesig in Serifen auf der Tischplatte, die umgestülpte Kaffeetasse landet darin als Punkt",
+"mark": "N*"
+},
+{
+"id": "H.13",
+"start": 45.66,
+"dur": 4.2,
+"text": "A robot was just brought into a stranger's home and given a recipe.",
+"type": "M",
+"picture": "Von hinten unten: ein Helfer kippt den Roboter auf einer Sackkarre über eine fremde Schwelle, drinnen hält ihm eine Hand eine Rezeptkarte vor das Auge: A HOME IT HAD NEVER SEEN",
+"mark": "N"
+},
+{
+"id": "H.14",
+"start": 49.86,
+"dur": 2.47,
+"text": "It had never cooked that mix of ingredients.",
+"type": "E",
+"picture": "Zutaten rollen auf dem Schneidebrett von oben zusammen und legen sich zu einem großen Fragezeichen: NEW MIX",
+"mark": "N"
+},
+{
+"id": "H.15",
+"start": 52.33,
+"dur": 1.3,
+"text": "Nobody steered it.",
+"type": "E",
+"picture": "Eine Fernbedienung liegt mit offenem Fach auf dem Rücken, die beiden Batterien rollen daneben aus: NOBODY STEERING",
+"mark": "N"
+},
+{
+"id": "H.16",
+"start": 53.63,
+"dur": 2.32,
+"text": "The camera never cut away.",
+"type": "E",
+"picture": "Ein Apfel wird in einem einzigen Band geschält, auf der Schale läuft der Zeitcode mit und reißt nie ab: ONE TAKE",
+"mark": "N"
+},
+{
+"id": "H.17",
+"start": 55.95,
+"dur": 2.31,
+"text": "It made the meal.",
+"type": "S",
+"picture": "Der fertige Teller von oben, Dampf steigt; seine runde Fläche öffnet sich in den echten Clip",
+"mark": "N"
+},
+{
+"id": "H.18",
+"start": 58.26,
+"dur": 7.39,
+"text": "[CLIP C1]",
+"type": "C",
+"picture": "Clip C1 bildfüllend: der echte Roboter in der echten Küche; Einblendung PHYSICAL INTELLIGENCE · π1 FILM · 2026",
+"mark": "N"
+},
+{
+"id": "H.19",
+"start": 65.65,
+"dur": 3.22,
+"text": "And listen to why Wozniak was so sure.",
+"type": "M",
+"picture": "Du drückst eine Tasse an die Wand und das Ohr daran; auf der anderen Seite der Wand spricht die Figur aus H.10, ihre Worte kommen als goldene Ringe durch den Putz",
+"mark": "N"
+},
+{
+"id": "H.20",
+"start": 68.87,
+"dur": 5.26,
+"text": "To manage it, he said, a machine would have to watch how other people make coffee.",
+"type": "M",
+"picture": "Ein Roboter sitzt klein im Sessel vor einem dicken alten Fernseher; darin machen drei Leute Kaffee, jeder anders: Filter, Herdkanne, Löffel im Glas",
+"mark": "N"
+},
+{
+"id": "H.21",
+"start": 74.13,
+"dur": 3.8,
+"text": "And no machine, he figured, could ever learn like that.",
+"type": "E",
+"picture": "Das Fernsehbild zerfällt zu Rauschen; der Roboter hebt die Kanne und gießt sauber neben die Tasse",
+"mark": "B"
+},
+{
+"id": "H.22",
+"start": 77.93,
+"dur": 3.66,
+"text": "Watching people is roughly how robots learn today.",
+"type": "E",
+"picture": "Das Bild wird klar: der Bogen, den die Hand im Fernseher gießt, läuft als goldene Linie aus dem Schirm in seinen Arm, derselbe Bogen, der Strahl trifft die Tasse",
+"mark": "B*"
+},
+{
+"id": "H.23",
+"start": 81.59,
+"dur": 3.1,
+"text": "That points to something most people get backwards.",
+"type": "E",
+"picture": "Schautafel eines Roboters, aber alles steht auf dem Kopf; ein Pfeil THE PROBLEM zeigt auf den Rumpf; die Tafel dreht sich langsam richtig herum",
+"mark": "N"
+},
+{
+"id": "H.24",
+"start": 84.69,
+"dur": 2.54,
+"text": "The body was never the main problem.",
+"type": "E",
+"picture": "Der Pfeil fällt vom Rumpf ab: Knie, Rücken und Faust arbeiten der Reihe nach tadellos, THE BODY",
+"mark": "B"
+},
+{
+"id": "H.25",
+"start": 87.23,
+"dur": 2.8,
+"text": "The mind that runs the hands was.",
+"type": "E",
+"picture": "Der Pfeil wandert den Hals hinauf und trifft die Ohrscheibe: ein schwaches Cyan läuft von dort durch den Arm bis in die Finger, THE MIND",
+"mark": "B*"
+},
+{
+"id": "H.26",
+"start": 90.03,
+"dur": 3.98,
+"text": "And that mind failed the moment a room was unfamiliar.",
+"type": "E",
+"picture": "Wieder Schubladen von oben, aber jede hat jetzt einen anderen Inhalt: die goldene Linie verheddert sich, die Hand bleibt in der Luft stehen, das Cyan geht aus: NEW ROOM",
+"mark": "N"
+},
+{
+"id": "H.27",
+"start": 94.01,
+"dur": 2.94,
+"text": "The chatbots got their mind a few years ago.",
+"type": "E",
+"picture": "Eine große leere Sprechblase im Dunkeln, in ihr zündet ein Cyan-Ring: CHATBOTS · 2022",
+"mark": "N"
+},
+{
+"id": "H.28",
+"start": 96.95,
+"dur": 2.76,
+"text": "Robots are getting theirs right now.",
+"type": "W",
+"picture": "Der Ring bleibt stehen, die Blase um ihn wird zum riesigen Kopf (Thumbnail C): er ist jetzt die Ohrscheibe, das Auge wirft seinen Strahl auf dich herunter: NOW",
+"mark": "B*"
+},
+{
+"id": "H.29",
+"start": 99.71,
+"dur": 2.47,
+"text": "And one number shows how fast.",
+"type": "E",
+"picture": "ZWEITES HAUPTBILD: ein einziger gedeckter Platz auf einem langen Tischtuch im Lichtkegel, davor eine leere Platzkarte, auf die eine Zahl gehört: “? MIN”",
+"mark": "N*"
+},
+{
+"id": "H.30",
+"start": 102.18,
+"dur": 5.4,
+"text": "It's worth knowing, because one day you'll measure your own job against it.",
+"type": "E",
+"picture": "Die Kamera fährt am leeren Tischtuch entlang ins Dunkel; am Rand stellst du deine Brotdose an den Tisch wie an ein Maßband: YOUR JOB",
+"mark": "B"
+},
+{
+"id": "1.01",
+"start": 107.58,
+"dur": 6.84,
+"text": "The robot in that kitchen runs on a brain called pi one, from a company called Physical Intelligence.",
+"type": "E",
+"picture": "Durch die Ohrscheibe wie durch ein Bullauge in den Kopf hinein: innen eine zweite Küche nur aus Cyan-Linien, mitten darin groß in Serifen π1, auf den Namen darunter PHYSICAL INTELLIGENCE",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 114.42,
+"dur": 5.43,
+"text": "A person steers the robot through a chore by remote control, and a clock runs.",
+"type": "E",
+"picture": "Profil: links eine Person an zwei Griffhebeln, rechts deckt der Roboter im selben Takt einen Tisch, zwischen ihnen läuft eine Küchenuhr in Tomatenform: BY REMOTE",
+"mark": "N"
+},
+{
+"id": "1.03",
+"start": 119.85,
+"dur": 4.24,
+"text": "Then the robot tries the same chore with nobody at the controls.",
+"type": "E",
+"picture": "Die Person nimmt die Hände von den Hebeln und tritt ins Dunkel, die Uhr dreht auf null, der Roboter fängt allein von vorn an: ALONE",
+"mark": "B"
+},
+{
+"id": "1.04",
+"start": 124.09,
+"dur": 5.3,
+"text": "Its number is the longest chore where it gets at least half the job done by itself.",
+"type": "E",
+"picture": "Drei Tische von oben, kurz, mittel, lang, quer darüber je eine goldene Marke HALF: der kurze ganz gedeckt, der mittlere knapp über der Marke, der lange weit darunter; auf „number“ bekommt der mittlere die Platzkarte",
+"mark": "B"
+},
+{
+"id": "1.05",
+"start": 129.39,
+"dur": 4.41,
+"text": "In twenty twenty-five, the company's brain managed about eight seconds.",
+"type": "E",
+"picture": "Der Tisch von der Seite im Abendlicht: genau ein Teller, darunter am Tuchsaum sein Maß, ≈ 8 SEC · 2025",
+"mark": "N"
+},
+{
+"id": "1.06",
+"start": 133.8,
+"dur": 2.63,
+"text": "This past April, about forty.",
+"type": "E",
+"picture": "Vier Teller klappern dazu, jetzt fünf: ≈ 40 SEC · APRIL 2026",
+"mark": "B"
+},
+{
+"id": "1.07",
+"start": 136.43,
+"dur": 3.24,
+"text": "Pi one: nearly seven minutes.",
+"type": "E",
+"picture": "Der Tisch schießt los, zur Küchentür hinaus und quer durch den Hof, die Kamera kommt kaum mit, 51 Plätze: π1 · ≈ 7 MIN",
+"mark": "B*"
+},
+{
+"id": "1.08",
+"start": 139.67,
+"dur": 2.58,
+"text": "Eight seconds is a single motion.",
+"type": "M",
+"picture": "Ganz nah: eine Roboterhand hebt den Deckel von einem Topf, Dampf steigt, das war alles: ONE MOTION",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 142.25,
+"dur": 4.91,
+"text": "Seven minutes is a whole chore, one small decision after another.",
+"type": "M",
+"picture": "Fahrt dicht über dem langen Tisch, an jedem Platz eine andere kleine Entscheidung: gesprungenes Glas tauschen, Messer umdrehen, Fleck abwischen, Serviette auffangen",
+"mark": "B"
+},
+{
+"id": "1.10",
+"start": 147.16,
+"dur": 4.16,
+"text": "From forty seconds to seven minutes: ten times longer.",
+"type": "E",
+"picture": "Aus dem Fünfer-Tisch ziehen sich neun gleiche Ausziehplatten heraus, eine nach der anderen rastet ein, bis er so lang ist wie der andere: ×10",
+"mark": "B"
+},
+{
+"id": "1.11",
+"start": 151.32,
+"dur": 1.96,
+"text": "In just eight months.",
+"type": "E",
+"picture": "Der Apfelbaum im Hof neben dem Tisch blüht, trägt und wird kahl: APRIL bis DECEMBER, 8 MONTHS",
+"mark": "B"
+},
+{
+"id": "1.12",
+"start": 153.28,
+"dur": 7.87,
+"text": "Sergey Levine, a Berkeley professor who co-founded the company, says robots are progressing faster than he would have thought.",
+"type": "M",
+"picture": "Eine Figur (Levine, Pflaumenmantel) hat dort, wo das Ende sein sollte, eine gestrichelte Platzkarte hingestellt, EXPECTED; der Tisch wächst daran vorbei, der Kopf geht mit; Einblendung SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · PROFESSOR, UC BERKELEY · 2026",
+"mark": "N"
+},
+{
+"id": "1.13",
+"start": 161.15,
+"dur": 5.76,
+"text": "In that stranger's house, pi one also unpacked the groceries and put away the laundry.",
+"type": "S",
+"picture": "Fremde Wohnung in zwei Beats: im Licht des offenen Kühlschranks räumt er Lauch und Eier aus einer Papiertüte ein, dann trägt er gefaltete Wäsche zur Kommode",
+"mark": "N"
+},
+{
+"id": "1.14",
+"start": 166.91,
+"dur": 4.3,
+"text": "To be fair, it got extra practice in chores like these beforehand.",
+"type": "M",
+"picture": "Eine Übungsplatte genau von oben, übersät mit Hunderten sich überlappender Tassenringe, die Hand setzt noch einen dazu: PRACTICE",
+"mark": "N"
+},
+{
+"id": "1.15",
+"start": 171.21,
+"dur": 1.74,
+"text": "Never in that house, though.",
+"type": "M",
+"picture": "Daneben eine Tischplatte ohne einen einzigen Ring, die Tasse setzt den ersten: NEW PLACE",
+"mark": "B"
+},
+{
+"id": "1.16",
+"start": 172.95,
+"dur": 2.61,
+"text": "And it doesn't get it right every time.",
+"type": "M",
+"picture": "Zurück am langen Tisch, einzelne Plätze sind verunglückt: Gabel im Glas, Teller verkehrt herum, Serviette auf der Lampe",
+"mark": "B"
+},
+{
+"id": "1.17",
+"start": 175.56,
+"dur": 2.57,
+"text": "Seven minutes may still sound modest.",
+"type": "E",
+"picture": "Totale: der lange Tisch winzig in einem riesigen dunklen Saal, du daneben mit den Händen in den Taschen: 7 MIN",
+"mark": "N"
+},
+{
+"id": "1.18",
+"start": 178.13,
+"dur": 2.37,
+"text": "Your dishwasher runs longer than that.",
+"type": "M",
+"picture": "Ein Geschirrspüler geht auf, sein Korb rollt heraus und immer weiter, bis er den Tisch überholt: YOUR DISHWASHER",
+"mark": "N"
+},
+{
+"id": "1.19",
+"start": 180.5,
+"dur": 6.19,
+"text": "But set it beside one other clock, and seven minutes is already past the moment ChatGPT was born.",
+"type": "E",
+"picture": "Ein zweiter Tisch klappt daneben auf, gedeckt mit Papierblättern statt Tellern; nach viereinhalb Plätzen steht dort eine Karte CHATGPT · 2022; der Teller-Tisch läuft weit daran vorbei",
+"mark": "N*"
+},
+{
+"id": "1.20",
+"start": 186.69,
+"dur": 8.36,
+"text": "So if robot brains can move this fast now, why did something this ordinary stay out of reach for decades?",
+"type": "M",
+"picture": "Nur eine Kaffeetasse, eine Handbreit vor dem ausgestreckten Roboterarm: das Tischtuch wird Jahrzehnt für Jahrzehnt weggezogen, 1960s, 1980s, 2000s, 2020s, der Abstand bleibt gleich; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "2.01",
+"start": 195.05,
+"dur": 3.35,
+"text": "Think about what your body does without asking you.",
+"type": "M",
+"picture": "Du in der Straßenbahn, ganz ins Telefon vertieft, hältst dich an der Schlaufe; im Umriss des Körpers arbeiten goldene Fäden von allein, der Kopf bekommt nichts mit",
+"mark": "N"
+},
+{
+"id": "2.02",
+"start": 198.4,
+"dur": 1.48,
+"text": "Keeping your balance.",
+"type": "E",
+"picture": "Die Bahn bremst, alles neigt sich, eine goldene Lotlinie vom Bauch zum Fuß pendelt aus und steht: BALANCE",
+"mark": "B"
+},
+{
+"id": "2.03",
+"start": 199.88,
+"dur": 1.73,
+"text": "Gripping a wet glass.",
+"type": "M",
+"picture": "Bildfüllend ein beschlagenes Glas, das rutscht: fünf Fingerkuppen drücken nacheinander je eine Spur fester, die Haut wird hell, es hält",
+"mark": "N"
+},
+{
+"id": "2.04",
+"start": 201.61,
+"dur": 2.81,
+"text": "Noticing that a paper bag is about to tear.",
+"type": "M",
+"picture": "Eine Papiertüte von unten: ein feuchter Fleck, Faser um Faser reißt; bevor die Zitrone fällt, liegt deine andere Hand schon darunter",
+"mark": "N"
+},
+{
+"id": "2.05",
+"start": 204.42,
+"dur": 6.39,
+"text": "You learned all of that as a toddler, through endless clumsy tries, long before you had words for it.",
+"type": "M",
+"picture": "Ein Kleinkind im winzigen gelben Mantel stapelt Becher; jeder umgefallene Turm bleibt als blasser Abdruck hinter ihm stehen, eine ganze Skyline aus schiefen Versuchen; auf „words“ ruft es nur BA!",
+"mark": "N"
+},
+{
+"id": "2.06",
+"start": 210.81,
+"dur": 3.52,
+"text": "Every spoon you threw from a high chair was an experiment.",
+"type": "E",
+"picture": "Ein Hochstuhl genau von oben, ringsum liegen Löffel wie die Strahlen eines Sterns, an jedem ein nummeriertes Versuchskärtchen; der nächste fliegt: TEST 212",
+"mark": "N*"
+},
+{
+"id": "2.07",
+"start": 214.33,
+"dur": 2.63,
+"text": "Machines never had a toddler phase.",
+"type": "M",
+"picture": "Winzige Lauflernschuhe neben einem riesigen Roboterfuß, blank und ohne einen Kratzer",
+"mark": "N"
+},
+{
+"id": "2.08",
+"start": 216.96,
+"dur": 3.73,
+"text": "And unlike the chatbots, they had nothing to read.",
+"type": "E",
+"picture": "Zwei Gäste an einem Tisch: links die Sprechblase mit Cyan-Ring vor einem Teller, der von Buchstaben überquillt, rechts der Roboter vor einem leeren",
+"mark": "N"
+},
+{
+"id": "2.09",
+"start": 220.69,
+"dur": 4.48,
+"text": "The chatbots learned from a library almost too big to imagine.",
+"type": "E",
+"picture": "Buchstabensuppe bis zum Horizont: ein Topf so groß wie ein Meer, Wellen aus Lettern, auf dem Rand winzig die Cyan-Scheibe mit einem Löffel: THE LIBRARY",
+"mark": "N*"
+},
+{
+"id": "2.10",
+"start": 225.17,
+"dur": 5.85,
+"text": "Every article, every forum post, every recipe anyone ever typed.",
+"type": "E",
+"picture": "Drei riesige Kellen kippen auf ihr Wort nach: eine Zeitungsseite, ein Knäuel aus Forumszetteln, eine Rezeptkarte; im Fallen lösen sie sich in Buchstaben auf",
+"mark": "B"
+},
+{
+"id": "2.11",
+"start": 231.02,
+"dur": 5.86,
+"text": "If you sat down to read the text they learned from, it would take you about a hundred thousand years.",
+"type": "E",
+"picture": "Du sitzt auf einem Stein und liest; um dich kommt und geht das Eis, Mammuts ziehen durch, Wald wächst und fällt, die Seite blättert: ≈ 100,000 YEARS; Einblendung KEN GOLDBERG · ROBOTICIST, UC BERKELEY · 2025",
+"mark": "N*"
+},
+{
+"id": "2.12",
+"start": 236.88,
+"dur": 2.65,
+"text": "That's longer than there have been farms.",
+"type": "E",
+"picture": "Am Horizont liegt die ganze Zeit als Strecke; erst im letzten kurzen Stück taucht hinter dir der erste Acker auf: FARMS ≈ 11,700 YEARS",
+"mark": "B"
+},
+{
+"id": "2.13",
+"start": 239.53,
+"dur": 2.74,
+"text": "Now go looking for the library of movement.",
+"type": "M",
+"picture": "Derselbe Riesentopf mit dem Schild MOVEMENT: du stemmst den Deckel hoch, dein Licht fällt auf blanken Boden",
+"mark": "N"
+},
+{
+"id": "2.14",
+"start": 242.27,
+"dur": 2.73,
+"text": "How a hand turns a sock inside out.",
+"type": "M",
+"picture": "Alles dunkel, nur die Bewegung leuchtet: zwei Hände stülpen eine Socke um und ziehen dabei goldene Leuchtspuren, die als Schleife in der Luft stehen bleiben",
+"mark": "N"
+},
+{
+"id": "2.15",
+"start": 245.0,
+"dur": 3.05,
+"text": "How hard you can squeeze a ripe tomato.",
+"type": "E",
+"picture": "Finger um eine reife goldgelbe Tomate: Druck für Druck eine Leuchtlinie mehr auf der Haut, kurz vor dem Platzen halten sie still",
+"mark": "N"
+},
+{
+"id": "2.16",
+"start": 248.05,
+"dur": 3.39,
+"text": "How you catch a glass that has started to slide.",
+"type": "M",
+"picture": "Ein Glas rutscht über die schräge Tischkante; der goldene Bogen deiner Hand ist früher unten als das Glas, sie treffen sich genau",
+"mark": "N*"
+},
+{
+"id": "2.17",
+"start": 251.44,
+"dur": 6.08,
+"text": "Ask Deepak Pathak, who runs a company that builds robot brains, where to find it.",
+"type": "M",
+"picture": "Eine Figur (Pathak, Schiefermantel) lehnt am leeren Topf und schaut hinein; Einblendung DEEPAK PATHAK · CO-FOUNDER & CEO, SKILD AI · 2026; die runde Topföffnung wird zum Bildfenster",
+"mark": "N"
+},
+{
+"id": "2.18",
+"start": 257.52,
+"dur": 4.07,
+"text": "[CLIP C3]",
+"type": "C",
+"picture": "Clip C3: Pathak eng angeschnitten, Einblendung mit Namen",
+"mark": "N"
+},
+{
+"id": "2.19",
+"start": 261.59,
+"dur": 2.67,
+"text": "Nobody ever wrote any of it down.",
+"type": "E",
+"picture": "Die Leuchtspuren aus 2.14 bis 2.16 verblassen, ein Stift kommt zu spät und findet eine leere Seite",
+"mark": "N"
+},
+{
+"id": "2.20",
+"start": 264.26,
+"dur": 2.83,
+"text": "It lived only inside human bodies.",
+"type": "M",
+"picture": "Eine Reihe dunkler Menschen, Bäckerin, Schneider, Großvater, Kind; nur in ihren Umrissen leuchten die goldenen Bewegungsspuren, in jedem andere, um sie herum schwarz",
+"mark": "N*"
+},
+{
+"id": "2.21",
+"start": 267.09,
+"dur": 5.84,
+"text": "For a robot, that meant every new kitchen was a first day on the job.",
+"type": "E",
+"picture": "Vier fremde Küchen genau von oben, in jeder liegt alles woanders; derselbe Roboter kommt herein, und jedes Mal springt sein Zähler zurück: DAY 1, DAY 1, DAY 1, DAY 1",
+"mark": "N"
+},
+{
+"id": "3.01",
+"start": 272.93,
+"dur": 3.88,
+"text": "For decades, then, robots did the one thing they could.",
+"type": "M",
+"picture": "Eine Spieluhr-Walze so groß wie eine Halle, tausend Stifte drehen sich vorbei und heben am Ende einen Roboterarm an",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 276.81,
+"dur": 1.44,
+"text": "They repeated.",
+"type": "E",
+"picture": "Dieselben drei Stifte, derselbe Griff, dreimal hintereinander: AGAIN AGAIN AGAIN",
+"mark": "B"
+},
+{
+"id": "3.03",
+"start": 278.25,
+"dur": 5.77,
+"text": "A factory arm welds the same spot on the same car, all day, every day.",
+"type": "M",
+"picture": "Autorohbauten rücken von der Seite im Takt heran, der Arm schweißt immer denselben Punkt, Funken; in den Hallenfenstern wird es Tag, Nacht, Tag",
+"mark": "N"
+},
+{
+"id": "3.04",
+"start": 284.02,
+"dur": 3.19,
+"text": "Move the car a hand's width, and it welds thin air.",
+"type": "M",
+"picture": "Eine Hand schiebt den Rohbau zur Seite, das Maß darunter: A HAND’S WIDTH; der Arm schweißt gewissenhaft in die leere Luft",
+"mark": "B*"
+},
+{
+"id": "3.05",
+"start": 287.21,
+"dur": 2.15,
+"text": "And yet you've seen the videos.",
+"type": "M",
+"picture": "Ein voller Aufzug von vorn, alle Köpfe gesenkt, in jeder Hand derselbe kleine tanzende Roboter",
+"mark": "N"
+},
+{
+"id": "3.06",
+"start": 289.36,
+"dur": 5.05,
+"text": "Humanoids dancing, doing backflips, serving drinks at parties.",
+"type": "M",
+"picture": "Der Feed rollt groß durch, drei hohe Fenster auf ihr Wort: Tanz, Rückwärtssalto als Bogen aus Körpern, Tablett mit Gläsern",
+"mark": "B"
+},
+{
+"id": "3.07",
+"start": 294.41,
+"dur": 2.22,
+"text": "You may have suspected a trick.",
+"type": "M",
+"picture": "Der Roboter verbeugt sich vor einem Vorhang; unter dem Saum schauen zwei menschliche Schuhe hervor",
+"mark": "N"
+},
+{
+"id": "3.08",
+"start": 296.63,
+"dur": 1.89,
+"text": "Often, you'd be right.",
+"type": "M",
+"picture": "Ganz nah am Boden: die Schuhe treten von einem Fuß auf den anderen, der Saum hebt sich eine Handbreit",
+"mark": "B"
+},
+{
+"id": "3.09",
+"start": 298.52,
+"dur": 6.14,
+"text": "Two years ago, at a big Tesla event, Optimus robots poured drinks and chatted with guests.",
+"type": "M",
+"picture": "Party unter violetten Scheinwerfern: eine lange Bar mit Tuch bis zum Boden, dahinter schenken zwei Roboter ein, Gäste als Silhouetten davor; Einblendung TESLA “WE, ROBOT” EVENT · OCT 2024",
+"mark": "N"
+},
+{
+"id": "3.10",
+"start": 304.66,
+"dur": 2.88,
+"text": "People behind the scenes were steering them.",
+"type": "E",
+"picture": "Die Kamera taucht unter das Tuch: dort hocken Menschen wie im Handpuppentheater und strecken die Arme nach oben in die Roboter: STEERED BY PEOPLE",
+"mark": "N*"
+},
+{
+"id": "3.11",
+"start": 307.54,
+"dur": 2.64,
+"text": "But look at what that trick gives away.",
+"type": "E",
+"picture": "Dasselbe als Schnittzeichnung, eine Linie trennt oben und unten: BODY / MIND",
+"mark": "B"
+},
+{
+"id": "3.12",
+"start": 310.18,
+"dur": 3.65,
+"text": "With a person at the controls, the body could do the job.",
+"type": "E",
+"picture": "Nur die obere Hälfte: der Körper gießt randvoll ein, kein Tropfen geht daneben, BODY ✓",
+"mark": "B"
+},
+{
+"id": "3.13",
+"start": 313.83,
+"dur": 2.16,
+"text": "Only the mind was borrowed.",
+"type": "E",
+"picture": "In der Ohrscheibe brennt ein warmes, goldenes Menschenlicht statt Cyan, daran hängt ein Leihzettel: BORROWED",
+"mark": "N"
+},
+{
+"id": "3.14",
+"start": 315.99,
+"dur": 3.38,
+"text": "Rodney Brooks has spent a career building robots.",
+"type": "M",
+"picture": "Eine Figur (Brooks, oranger Mantel) geht voran, hinter ihr watscheln Roboter aus vier Jahrzehnten im Gänsemarsch, vom sechsbeinigen Insekt bis zum Greifarm; Einblendung RODNEY BROOKS · CO-FOUNDER, iROBOT",
+"mark": "N"
+},
+{
+"id": "3.15",
+"start": 319.37,
+"dur": 7.22,
+"text": "He co-founded the company behind the Roomba and, much later, one whose robots look nothing like people.",
+"type": "M",
+"picture": "Zwei treten aus der Reihe: der runde Staubsauger ROOMBA, dann ein Rollwagen mit Säule, daneben ein leerer Menschenumriss, in den er nicht passt: ROBUST.AI",
+"mark": "B"
+},
+{
+"id": "3.16",
+"start": 326.59,
+"dur": 4.07,
+"text": "He says that kind of remote control hasn't gone away.",
+"type": "E",
+"picture": "Die Fernbedienung aus H.15: ein Daumen drückt die Batterien wieder hinein, die Klappe rastet ein, das Lämpchen geht an",
+"mark": "B"
+},
+{
+"id": "3.17",
+"start": 330.66,
+"dur": 7.25,
+"text": "[CLIP C13]",
+"type": "C",
+"picture": "Clip C13: Rodney Brooks, Einblendung CO-FOUNDER, iROBOT · CO-FOUNDER & CTO, ROBUST.AI · 2026",
+"mark": "N"
+},
+{
+"id": "3.18",
+"start": 337.91,
+"dur": 3.94,
+"text": "Brooks calls himself completely positive about robots.",
+"type": "S",
+"picture": "Er geht in die Hocke, der ganze Gänsemarsch drängt sich um ihn, er krault den Sechsbeiner; warmes Licht",
+"mark": "B"
+},
+{
+"id": "3.19",
+"start": 341.85,
+"dur": 8.63,
+"text": "Yet he has bet that even after twenty thirty-six, the skill of robot hands on the job will still be pathetic compared to yours.",
+"type": "E",
+"picture": "Eierkarton von oben, in jeder Mulde ein Jahr, das letzte Ei: AFTER 2036; deine Hand schlägt es am Schüsselrand sauber auf, YOU, die Roboterhand zerdrückt ihres, ROBOT; Einblendung RODNEY BROOKS · PREDICTIONS SCORECARD · 2026",
+"mark": "N*"
+},
+{
+"id": "3.20",
+"start": 350.48,
+"dur": 5.53,
+"text": "It's easy to conclude that robots are flashy toys, decades away from real work.",
+"type": "M",
+"picture": "Riesige Spielzeugverpackung am Haken: der Roboter steif hinter Plastik, Aufdruck BATTERIES NOT INCLUDED, im leeren Fach daneben REAL WORK: SOLD SEPARATELY",
+"mark": "N"
+},
+{
+"id": "3.21",
+"start": 356.01,
+"dur": 3.95,
+"text": "And that if you earn your living with your hands, you're safe.",
+"type": "S",
+"picture": "Du treibst auf der Luftmatratze im Planschbecken, Hände hinter dem Kopf, der Werkzeuggürtel hängt am Rand; das Wasser zieht Ringe im Takt schwerer Schritte",
+"mark": "N"
+},
+{
+"id": "3.22",
+"start": 359.96,
+"dur": 2.97,
+"text": "Except humanoids have already clocked in.",
+"type": "M",
+"picture": "Werkstor im blauen Morgen, eine Schlange von Leuten mit Brotdosen im Gegenlicht; einer hat statt eines Ohrs eine Scheibe und keine Dose: CLOCKED IN",
+"mark": "N*"
+},
+{
+"id": "3.23",
+"start": 362.93,
+"dur": 5.74,
+"text": "At BMW's car plant in South Carolina, they worked real shifts for half a year.",
+"type": "E",
+"picture": "Der Schichtplan ist eine Wand aus Blechtafeln: fünf je Woche klappen um, sechs Monatsreihen füllen sich, 6 MONTHS · MON–FRI · 10-HOUR SHIFTS; Einblendung FIGURE AI (COMPANY FIGURES) · BMW PLANT SPARTANBURG · 2025",
+"mark": "N"
+},
+{
+"id": "3.24",
+"start": 368.67,
+"dur": 3.88,
+"text": "Their maker says they handled more than ninety thousand parts.",
+"type": "E",
+"picture": "Ein Teil, ein Strich: die Kamera fährt zurück und hört nicht auf, bis 90.000 kleine Bleche als graues Meer im Bild liegen, der Roboter winzig davor: 90,000+ PARTS",
+"mark": "B"
+},
+{
+"id": "3.25",
+"start": 372.55,
+"dur": 0.98,
+"text": "No party.",
+"type": "E",
+"picture": "Ein Blech fällt in die Schweißvorrichtung, klack, eingestanzt: NO PARTY.",
+"mark": "B"
+},
+{
+"id": "3.26",
+"start": 373.53,
+"dur": 1.16,
+"text": "No audience.",
+"type": "E",
+"picture": "Das zweite rastet daneben ein: NO AUDIENCE.",
+"mark": "B"
+},
+{
+"id": "3.27",
+"start": 374.69,
+"dur": 1.27,
+"text": "Just the job.",
+"type": "E",
+"picture": "Das dritte, größer: JUST THE JOB.",
+"mark": "B"
+},
+{
+"id": "3.28",
+"start": 375.96,
+"dur": 1.82,
+"text": "Yes, robots can work now.",
+"type": "W",
+"picture": "LEITBILD in der Fabrik: derselbe riesige Roboter im Profil, statt der Pfanne ein Blech, statt der Flamme Schweißfunken, du winzig am Werkstor",
+"mark": "N*"
+},
+{
+"id": "3.29",
+"start": 377.78,
+"dur": 4.03,
+"text": "But so far, only where every day looks like the last.",
+"type": "E",
+"picture": "Hinter ihm dreht sich wieder die Walze aus 3.01, jede Umdrehung ein Tag, immer dieselben Stifte: MON = TUE = WED",
+"mark": "B"
+},
+{
+"id": "3.30",
+"start": 381.81,
+"dur": 3.1,
+"text": "For anything new, a robot needs examples.",
+"type": "E",
+"picture": "Der Roboter vor einer fremden Schublade, die Zange zögert; neben ihm liegt ein aufgeschlagenes Sammelalbum KITCHENS, fast leer",
+"mark": "N"
+},
+{
+"id": "3.31",
+"start": 384.91,
+"dur": 4.62,
+"text": "Show a robot enough kitchens, and the next one stops being a stranger.",
+"type": "E",
+"picture": "Bild um Bild klebt sich ein, die Seiten blättern, hunderte Küchen; dann geht die nächste fremde Schublade auf, und er greift sofort richtig",
+"mark": "B*"
+},
+{
+"id": "3.32",
+"start": 389.53,
+"dur": 5.07,
+"text": "So where are artificial intelligence robots on that ChatGPT path?",
+"type": "E",
+"picture": "Die Pfanne im Schnitt, am Rand eine Skala NOTHING, NOTHING, EVERYWHERE; ein Zeiger sucht seine Stelle",
+"mark": "B"
+},
+{
+"id": "3.33",
+"start": 394.6,
+"dur": 1.76,
+"text": "Still at nothing, nothing?",
+"type": "E",
+"picture": "Ganz nah auf den Pfannenboden: die Körner liegen still",
+"mark": "B"
+},
+{
+"id": "3.34",
+"start": 396.36,
+"dur": 2.8,
+"text": "Or closer to everywhere than it looks?",
+"type": "E",
+"picture": "Unter einem Korn beginnt das Öl zu perlen, es glüht auf und dreht sich",
+"mark": "B"
+},
+{
+"id": "3.35",
+"start": 399.16,
+"dur": 5.01,
+"text": "Your evenings and your paycheck both hang on the answer.",
+"type": "E",
+"picture": "Ein Fragezeichen aus Serifenschrift, groß wie ein Fleischerhaken, daran pendeln dein Abendstück aus H.05 und deine Brotdose; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "4.01",
+"start": 404.17,
+"dur": 2.08,
+"text": "Two clues say it's closer.",
+"type": "E",
+"picture": "Neben der Pfanne liegen auf dem dunklen Herd zwei aufgesprungene Körner im Mondlicht, groß wie Findlinge: 1 und 2",
+"mark": "N"
+},
+{
+"id": "4.02",
+"start": 406.25,
+"dur": 2.11,
+"text": "The first is in the factories.",
+"type": "M",
+"picture": "Die Kamera taucht in das erste Popcorn, seine Falten werden zu Dächern: im Inneren steht eine Fabrik",
+"mark": "B"
+},
+{
+"id": "4.03",
+"start": 408.36,
+"dur": 7.2,
+"text": "Between January and June, they shipped a new humanoid robot roughly every ten minutes, day and night.",
+"type": "E",
+"picture": "Die Fabrik ist eine Kuckucksuhr: alle zehn Minuten geht das Türchen auf und statt des Kuckucks kommt ein Humanoid heraus und landet in seinem Karton, am Pendel wechseln Sonne und Mond: ONE EVERY ≈ 10 MIN · JAN–JUN 2026; Einblendung IDC (VIA ROBOTICS & AUTOMATION NEWS)",
+"mark": "N*"
+},
+{
+"id": "4.04",
+"start": 415.56,
+"dur": 3.37,
+"text": "That's more than five times the pace of a year earlier.",
+"type": "E",
+"picture": "Daneben die kleine Uhr vom Vorjahr: sie ruft einmal, die große in derselben Zeit fünfmal, die Kartons stapeln sich: > 5×",
+"mark": "B"
+},
+{
+"id": "4.05",
+"start": 418.93,
+"dur": 3.4,
+"text": "Why build so many bodies before the minds are ready?",
+"type": "M",
+"picture": "Paletten voller fertiger Roboterkörper bis in die Tiefe der Halle, an jedem Kopf fehlt die Scheibe, nur ein dunkles rundes Loch; vorn im Prüfstand glimmt eine einzige: BODIES / MINDS",
+"mark": "N"
+},
+{
+"id": "4.06",
+"start": 422.33,
+"dur": 3.7,
+"text": "Because every robot out in the world collects experience.",
+"type": "M",
+"picture": "Vier Roboter mit weißen Schürzen in vier Welten: Backstube, Malerleiter, Werkstatt, Küche; jede Schürze bekommt ihre eigenen Flecken",
+"mark": "N"
+},
+{
+"id": "4.07",
+"start": 426.03,
+"dur": 2.42,
+"text": "More robots make a better brain.",
+"type": "E",
+"picture": "Mehl, Farbe, Öl und Kaffee laufen von den Schürzen nach oben zusammen in die Cyan-Scheibe, Ring um Ring wächst sie: A BETTER BRAIN",
+"mark": "B"
+},
+{
+"id": "4.08",
+"start": 428.45,
+"dur": 2.97,
+"text": "A better brain sells more robots.",
+"type": "E",
+"picture": "Ein Drehteller auf dem Spielplatz von schräg oben, die Scheibe ist seine Platte: je schneller er sich dreht, desto mehr Roboter springen auf und schieben mit",
+"mark": "N"
+},
+{
+"id": "4.09",
+"start": 431.42,
+"dur": 3.83,
+"text": "Sergey Levine wants one brain for many bodies.",
+"type": "E",
+"picture": "Eine einzige Scheibe wandert von Fassung zu Fassung: Arm auf dem Sockel, Vierbeiner, Humanoid, Rollwagen, sie passt in jeden: ONE BRAIN · MANY BODIES",
+"mark": "N"
+},
+{
+"id": "4.10",
+"start": 435.25,
+"dur": 4.77,
+"text": "Then what one robot learns, every robot running that brain can use.",
+"type": "M",
+"picture": "Der Arm bekommt mühsam ein Schraubglas auf; im selben Moment können es auch die anderen drei, jeder auf seine Art, mit Pfote, Hand und Klemme",
+"mark": "B"
+},
+{
+"id": "4.11",
+"start": 440.02,
+"dur": 6.57,
+"text": "Deepak Pathak is chasing the same prize: any robot, any task, one brain.",
+"type": "E",
+"picture": "Ein Klappbilderbuch mit drei Streifen: Körper und Aufgabe blättern wild durch (Vierbeiner trägt Ziegel, Humanoid bügelt, Arm brät), der Kopfstreifen bleibt stehen: ANY ROBOT · ANY TASK · ONE BRAIN",
+"mark": "N*"
+},
+{
+"id": "4.12",
+"start": 446.59,
+"dur": 4.12,
+"text": "Whoever gets that loop turning first may be very hard to catch.",
+"type": "M",
+"picture": "Der Drehteller rast jetzt, einer will noch aufspringen, greift ins Leere und landet im Sand",
+"mark": "B"
+},
+{
+"id": "4.13",
+"start": 450.71,
+"dur": 2.66,
+"text": "So nobody can afford to wait.",
+"type": "M",
+"picture": "Genau von oben: ringsum schieben andere hastig ihre eigenen Drehteller an, Sand spritzt in Ringen",
+"mark": "B"
+},
+{
+"id": "4.14",
+"start": 453.37,
+"dur": 3.73,
+"text": "Then there's the second clue, that other clock.",
+"type": "M",
+"picture": "Das zweite Popcorn klappt auf wie eine Blüte und gibt den Tisch mit den Papierblättern frei, darüber der Nachthimmel",
+"mark": "B"
+},
+{
+"id": "4.15",
+"start": 457.1,
+"dur": 8.29,
+"text": "Researchers time chatbots in a similar way: how long a computer task takes a person, and whether the chatbot can do it alone.",
+"type": "E",
+"picture": "Erst sitzt eine Person am Rechner, die Tomatenuhr läuft, am Ende liegt ein fertiges Blatt auf dem Tisch; dann rückt sie beiseite, nur die Cyan-Scheibe arbeitet und legt ein gleiches Blatt dazu: ALONE",
+"mark": "N"
+},
+{
+"id": "4.16",
+"start": 465.39,
+"dur": 4.7,
+"text": "Put the robot numbers next to theirs, and something uncanny appears.",
+"type": "E",
+"picture": "Die beiden langen Tische rücken Kante an Kante, ROBOTS mit Tellern, CHATBOTS mit Blättern, der Mond geht auf",
+"mark": "B"
+},
+{
+"id": "4.17",
+"start": 470.09,
+"dur": 6.82,
+"text": "When ChatGPT launched, the model behind it could manage tasks that take a person about thirty-six seconds.",
+"type": "E",
+"picture": "Am Blätter-Tisch viereinhalb Plätze, dann die Karte CHATGPT · NOV 2022 · ≈ 36 SEC, dahinter leeres Tuch; Einblendung METR · TIME HORIZONS, GPT-3.5 AT 50 % · 2025",
+"mark": "B"
+},
+{
+"id": "4.18",
+"start": 476.91,
+"dur": 2.8,
+"text": "April's robot brain: about forty.",
+"type": "E",
+"picture": "Gegenüber fünf Teller: ≈ 40 SEC · APRIL 2026, fast auf gleicher Höhe",
+"mark": "B"
+},
+{
+"id": "4.19",
+"start": 479.71,
+"dur": 3.25,
+"text": "Pi one: nearly seven minutes.",
+"type": "E",
+"picture": "Der Teller-Tisch zieht aus dem Bild, Platz um Platz, die Kamera hinterher: π1 · ≈ 7 MIN",
+"mark": "B"
+},
+{
+"id": "4.20",
+"start": 482.96,
+"dur": 4.71,
+"text": "Code and laundry are different kinds of work, on different tests.",
+"type": "E",
+"picture": "Quer über den Spalt zwischen den Tischen, ganz nah: hier Blätter mit { }, dort gefaltete Hemden, DIFFERENT WORK · DIFFERENT TESTS",
+"mark": "B"
+},
+{
+"id": "4.21",
+"start": 487.67,
+"dur": 6.4,
+"text": "But on that clock, robot brains now stand where chatbots stood the day ChatGPT arrived.",
+"type": "E",
+"picture": "Genau von oben: der Mond legt einen einzigen Lichtstreifen quer über beide Tische, er trifft 36 SEC und 40 SEC nebeneinander: THE DAY CHATGPT ARRIVED",
+"mark": "B*"
+},
+{
+"id": "4.22",
+"start": 494.07,
+"dur": 3.69,
+"text": "And pi one is already well past it.",
+"type": "E",
+"picture": "Die Kamera folgt den Tellern aus dem Streifen hinaus, weit ins Dunkel: WELL PAST IT",
+"mark": "B"
+},
+{
+"id": "4.23",
+"start": 497.76,
+"dur": 6.42,
+"text": "Artificial intelligence robots are one step toward something much bigger: superintelligence.",
+"type": "M",
+"picture": "Eine kleine Küchen-Trittleiter vor einem Schrank, hoch wie ein Turm; du stehst auf der ersten Stufe ROBOTS, ganz oben hinter der letzten Tür leuchtet ein gewaltiger Cyan-Ring: SUPERINTELLIGENCE",
+"mark": "N*"
+},
+{
+"id": "4.24",
+"start": 504.18,
+"dur": 5.59,
+"text": "This channel is here to help it end well for everybody, every pair of working hands included.",
+"type": "M",
+"picture": "Der Tisch genau von oben: von allen Seiten kommen verschiedene Händepaare, Mehl, Tinte, Arbeitshandschuh, Öl; jedes legt sein Werkzeug ab und bekommt einen Teller",
+"mark": "N"
+},
+{
+"id": "4.25",
+"start": 509.77,
+"dur": 1.75,
+"text": "Does that matter to you, too?",
+"type": "S",
+"picture": "Ein Platz bleibt frei, genau vor uns, das Licht liegt darauf",
+"mark": "B"
+},
+{
+"id": "4.26",
+"start": 511.52,
+"dur": 1.63,
+"text": "Then subscribe.",
+"type": "E",
+"picture": "Dein gelber Ärmel stellt die Platzkarte hin, sie klappt um: SUBSCRIBE",
+"mark": "B"
+},
+{
+"id": "4.27",
+"start": 513.15,
+"dur": 2.55,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Eine flache graue Roboterform ohne Licht; eine Pfeffermühle mahlt feines Korn darüber, das Korn gibt ihr Schatten und Rundung: so entsteht dieses Bild",
+"mark": "N"
+},
+{
+"id": "4.28",
+"start": 515.7,
+"dur": 1.83,
+"text": "I will share my knowledge soon.",
+"type": "M",
+"picture": "Die Mühle steht jetzt neben dir, du legst die Hand an die Kurbel: SOON",
+"mark": "B"
+},
+{
+"id": "4.29",
+"start": 517.53,
+"dur": 3.27,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Ein Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "5.01",
+"start": 520.8,
+"dur": 3.91,
+"text": "You probably remember your first chat with ChatGPT.",
+"type": "S",
+"picture": "Nacht in deiner Küche: dir gegenüber sitzt eine leuchtende Cyan-Sprechblase auf dem Stuhl wie ein Gast",
+"mark": "N"
+},
+{
+"id": "5.02",
+"start": 524.71,
+"dur": 1.38,
+"text": "Maybe you laughed.",
+"type": "S",
+"picture": "Du wirfst den Kopf zurück und lachst, der Stuhl kippelt",
+"mark": "B"
+},
+{
+"id": "5.03",
+"start": 526.09,
+"dur": 2.4,
+"text": "Maybe you felt a little uneasy.",
+"type": "S",
+"picture": "Die Blase beugt sich über den Tisch zu dir, ihr Licht steigt an dir hoch, du lehnst dich weg",
+"mark": "B"
+},
+{
+"id": "5.04",
+"start": 528.49,
+"dur": 1.24,
+"text": "It made things up.",
+"type": "E",
+"picture": "In der Blase spaziert ein Fisch auf zwei Beinen über ein kleines Museumspodest, stolz, mit Schildchen: FACT",
+"mark": "N"
+},
+{
+"id": "5.05",
+"start": 529.73,
+"dur": 2.24,
+"text": "It lost the thread in long answers.",
+"type": "M",
+"picture": "Sie strickt einen Schal aus Textzeilen, das Wollknäuel rollt vom Tisch davon, der Schal verliert seine Maschen",
+"mark": "B"
+},
+{
+"id": "5.06",
+"start": 531.97,
+"dur": 3.61,
+"text": "And it still changed what you expected from a computer.",
+"type": "M",
+"picture": "Du schiebst den alten grauen Rechner zur Seite und stellst der Blase eine Tasse hin",
+"mark": "N"
+},
+{
+"id": "5.07",
+"start": 535.58,
+"dur": 1.44,
+"text": "You know what came next.",
+"type": "E",
+"picture": "Auf dem Herd hinter euch fängt der Glasdeckel an zu klappern",
+"mark": "B"
+},
+{
+"id": "5.08",
+"start": 537.02,
+"dur": 1.14,
+"text": "Drafting emails.",
+"type": "E",
+"picture": "Plopp: ein Korn springt auf und ist ein Briefumschlag",
+"mark": "B"
+},
+{
+"id": "5.09",
+"start": 538.16,
+"dur": 0.83,
+"text": "Writing code.",
+"type": "E",
+"picture": "Plopp: { }",
+"mark": "B"
+},
+{
+"id": "5.10",
+"start": 538.99,
+"dur": 1.75,
+"text": "Helping with homework.",
+"type": "E",
+"picture": "Plopp: Bleistift und Schulheft, 7 × 8",
+"mark": "B"
+},
+{
+"id": "5.11",
+"start": 540.74,
+"dur": 5.31,
+"text": "A toy you tested with silly questions became something people work beside every day.",
+"type": "M",
+"picture": "Eine schwarze Orakelkugel mit dem Dreieck MAYBE rollt über den Tisch und wird zur Cyan-Scheibe auf einer langen Werkbank, an der links und rechts Leute mit ihr arbeiten",
+"mark": "N"
+},
+{
+"id": "5.12",
+"start": 546.05,
+"dur": 4.3,
+"text": "The robot in that kitchen may be that first chat, for bodies.",
+"type": "W",
+"picture": "LEITBILD: der riesige Roboter am Herd dreht den Kopf zu deinem Tisch; der Umriss der Sprechblase liegt um ihn, ihr Ring ist seine Ohrscheibe",
+"mark": "B*"
+},
+{
+"id": "5.13",
+"start": 550.35,
+"dur": 4.3,
+"text": "In the labs, at least, the nothing, nothing part is over.",
+"type": "E",
+"picture": "Laborbank unter kaltem Licht: eine kleine Pfanne unter der Glasglocke, drei Körner sind schon aufgesprungen: IN THE LABS",
+"mark": "N"
+},
+{
+"id": "5.14",
+"start": 554.65,
+"dur": 2.46,
+"text": "But a curve is not a kitchen.",
+"type": "M",
+"picture": "Die Kurve des Fortschritts steigt als blanke Metallbahn auf; du willst einen Teller daraufstellen, er rutscht herunter",
+"mark": "N*"
+},
+{
+"id": "5.15",
+"start": 557.11,
+"dur": 3.36,
+"text": "When a chatbot slips, you get a bad sentence.",
+"type": "E",
+"picture": "Eine gedruckte Zeile auf Papier, THE MOON IS MADE OF CHEESE., ein Wort rutscht aus der Zeile und bleibt harmlos liegen",
+"mark": "N"
+},
+{
+"id": "5.16",
+"start": 560.47,
+"dur": 4.28,
+"text": "When a robot slips, your plate hits the floor, or worse.",
+"type": "M",
+"picture": "Zeitlupe: der Teller gleitet aus der Roboterhand und zerspringt auf den Fliesen; auf „worse“ läuft der Riss durch den Boden bis an deine Zehen",
+"mark": "N*"
+},
+{
+"id": "5.17",
+"start": 564.75,
+"dur": 5.11,
+"text": "So what still stands between that curve and your home?",
+"type": "E",
+"picture": "Links die Metallkurve, rechts winzig dein Haus mit Licht; dazwischen stehen drei dunkle Türsteher: ein Toaster, eine Socke, ein Eisenfuß; harter Schnitt",
+"mark": "N MR"
+},
+{
+"id": "6.01",
+"start": 569.86,
+"dur": 6.15,
+"text": "Brooks, the man with the bet, has seen robot hype rise and crash more than once.",
+"type": "M",
+"picture": "Im Ofenfenster geht ein Soufflé in Form eines Roboterkopfs auf und fällt zusammen; Brooks sitzt davor und zuckt nicht, neben ihm stehen schon zwei zusammengefallene",
+"mark": "N*"
+},
+{
+"id": "6.02",
+"start": 576.01,
+"dur": 3.05,
+"text": "The skeptics' case starts with reliability.",
+"type": "E",
+"picture": "Ein Toaster, groß wie ein Haus, am hellen Morgen; du hängst mit deinem ganzen Gewicht am Hebel: 1 · RELIABILITY",
+"mark": "N"
+},
+{
+"id": "6.03",
+"start": 579.06,
+"dur": 3.62,
+"text": "A robot in a video only has to get it right once.",
+"type": "M",
+"picture": "Ein perfekter Toast im Rahmen eines Telefons; die Kamera fährt zurück: ringsum ein Berg aus verkohlten Scheiben",
+"mark": "N*"
+},
+{
+"id": "6.04",
+"start": 582.68,
+"dur": 5.58,
+"text": "A robot you buy has to get it right every day, with children and pets underfoot.",
+"type": "M",
+"picture": "Küchenboden genau von oben: der Roboter mit vollem Tablett sucht freie Fliesen, ein Kind auf dem Dreirad, ein Hund und ein Ball kreuzen, die freien Stellen verschwinden immer wieder",
+"mark": "N"
+},
+{
+"id": "6.05",
+"start": 588.26,
+"dur": 1.95,
+"text": "Pi one isn't there yet.",
+"type": "E",
+"picture": "Eine Reihe von Frühstückstellern, an jedem Tag ein Toast, einige davon schwarz, davor die Platzkarte π1: NOT YET",
+"mark": "B"
+},
+{
+"id": "6.06",
+"start": 590.21,
+"dur": 4.64,
+"text": "Even its makers say it still fails a large fraction of its test tasks.",
+"type": "E",
+"picture": "Aus der Reihe wird ein Feld aus Toasts von oben, ein großer Teil kippt auf Schwarz: A LARGE FRACTION FAILS",
+"mark": "B"
+},
+{
+"id": "6.07",
+"start": 594.85,
+"dur": 2.25,
+"text": "And the bar is higher for a machine.",
+"type": "E",
+"picture": "Zwei Messlatten wie vor einem Fahrgeschäft: YOU reicht bis zum Knie, MACHINE ragt oben aus dem Bild, der Roboter reckt sich danach",
+"mark": "N"
+},
+{
+"id": "6.08",
+"start": 597.1,
+"dur": 2.39,
+"text": "When you burn the toast, you shrug.",
+"type": "S",
+"picture": "Du am Frühstückstisch mit schwarzem Toast, Schulterzucken, Butter drauf",
+"mark": "N"
+},
+{
+"id": "6.09",
+"start": 599.49,
+"dur": 3.31,
+"text": "When a robot does, you want your money back.",
+"type": "M",
+"picture": "Umtauschtheke RETURNS: du trägst den Roboter steif unterm Arm wie ein Bügelbrett, hinter dir warten andere mit ihrem",
+"mark": "N"
+},
+{
+"id": "6.10",
+"start": 602.8,
+"dur": 1.87,
+"text": "Then there's speed.",
+"type": "E",
+"picture": "Eine zusammengerollte Socke kriecht wie eine Schnecke über die Tischplatte und zieht eine Spur: 2 · SPEED",
+"mark": "N"
+},
+{
+"id": "6.11",
+"start": 604.67,
+"dur": 8.75,
+"text": "On a set of tests nicknamed the Humanoid Olympics, a robot with just cameras and two-finger grippers turned a sock inside out.",
+"type": "M",
+"picture": "Eine Arena im Scheinwerferlicht, in der Mitte nur ein Tisch und eine Socke: HUMANOID OLYMPICS; zwei Zangen mit je zwei Fingern stülpen sie langsam um, das goldene Futter kommt heraus; Einblendung BENJIE HOLSON · CREATOR OF THE “HUMANOID OLYMPICS”, GENERAL ROBOTS · 2026",
+"mark": "N"
+},
+{
+"id": "6.12",
+"start": 613.42,
+"dur": 1.23,
+"text": "Remarkable.",
+"type": "M",
+"picture": "Die dunklen Ränge springen auf, die goldene Socke leuchtet",
+"mark": "B"
+},
+{
+"id": "6.13",
+"start": 614.65,
+"dur": 2.87,
+"text": "And four to ten times slower than you.",
+"type": "E",
+"picture": "Ein Tisch, zwei Seiten: beim Roboter liegt eine umgedrehte Socke, bei dir wachsen vier, dann bis zu zehn: 4–10× SLOWER",
+"mark": "N"
+},
+{
+"id": "6.14",
+"start": 617.52,
+"dur": 1.41,
+"text": "Fine for a demo.",
+"type": "M",
+"picture": "Der Scheinwerfer hängt wieder an der einen Socke, der Vorhang geht schon zu: A DEMO",
+"mark": "B"
+},
+{
+"id": "6.15",
+"start": 618.93,
+"dur": 2.15,
+"text": "Painful on a Monday morning.",
+"type": "S",
+"picture": "MONDAY: du rennst mit einem nackten Fuß dem Bus nach, in der Haustür wendet der Roboter in Ruhe deine zweite Socke",
+"mark": "N"
+},
+{
+"id": "6.16",
+"start": 621.08,
+"dur": 1.38,
+"text": "And there's weight.",
+"type": "E",
+"picture": "Ein Eisenfuß setzt auf, das ganze Bild bebt, Tassen springen im Regal: 3 · WEIGHT",
+"mark": "N"
+},
+{
+"id": "6.17",
+"start": 622.46,
+"dur": 4.41,
+"text": "A full-size walking robot is heavy, and it can fall.",
+"type": "E",
+"picture": "Die Dielen im Schnitt biegen sich unter ihm; eine Murmel rollt ihm vor den Fuß, er kippt wie ein Schrank und beschreibt einen Viertelkreis",
+"mark": "N*"
+},
+{
+"id": "6.18",
+"start": 626.87,
+"dur": 5.58,
+"text": "Brooks's own rule: never stand closer to one than three meters, about ten feet.",
+"type": "E",
+"picture": "Brooks hält einen gehenden Roboter mit einer Stange auf Abstand, die Stange ist das Maß: 3 M · ≈ 10 FT; Einblendung RODNEY BROOKS · ESSAY “WHY TODAY’S HUMANOIDS WON’T LEARN DEXTERITY” · 2025",
+"mark": "N"
+},
+{
+"id": "6.19",
+"start": 632.45,
+"dur": 2.57,
+"text": "That's hard to do in a small apartment.",
+"type": "M",
+"picture": "Dieselbe Stange in einer Einzimmerwohnung: sie ragt aus dem Fenster, du klebst mit dem Rücken an der Wand",
+"mark": "B"
+},
+{
+"id": "6.20",
+"start": 635.02,
+"dur": 4.55,
+"text": "That case deserves respect, and the builders don't pretend otherwise.",
+"type": "M",
+"picture": "Toaster, Socke und Eisenfuß liegen aufgereiht auf einer Werkbank; eine Ingenieurin nimmt den Helm ab und legt ihn dazu",
+"mark": "N"
+},
+{
+"id": "6.21",
+"start": 639.57,
+"dur": 3.84,
+"text": "Is a robot helper for your home almost ready to buy?",
+"type": "M",
+"picture": "Der Roboter liegt auf dem Kassenband zwischen Milch und Brot, das Band bleibt kurz vor der Kasse stehen: READY?",
+"mark": "N"
+},
+{
+"id": "6.22",
+"start": 643.41,
+"dur": 6.25,
+"text": "Carolina Parada leads robotics at Google DeepMind, and her answer is blunt.",
+"type": "M",
+"picture": "Eine Figur (Parada, Indigomantel) legt den Warentrenner quer vor den Roboter, klack; Einblendung CAROLINA PARADA · VP & HEAD OF ROBOTICS, GOOGLE DEEPMIND · 2026; das Trennfeld wird zum Bildfenster",
+"mark": "N"
+},
+{
+"id": "6.23",
+"start": 649.66,
+"dur": 4.43,
+"text": "[CLIP C5]",
+"type": "C",
+"picture": "Clip C5: Carolina Parada in ihrer Kachel auf dunklem Grund, Einblendung mit Namen",
+"mark": "N"
+},
+{
+"id": "6.24",
+"start": 654.09,
+"dur": 4.66,
+"text": "So that meal in a stranger's kitchen was a test, not a product.",
+"type": "E",
+"picture": "Der Teller aus H.17 mit einem Anhänger: PRODUCT ist durchgestrichen, darüber steht TEST",
+"mark": "B"
+},
+{
+"id": "6.25",
+"start": 658.75,
+"dur": 5.76,
+"text": "A robot that cooks in your kitchen every night, without fail, is the hardest case of all.",
+"type": "E",
+"picture": "Ein Turm aus Tellern, einer für jeden Abend, schwankt bis oben aus dem Bild; der Roboter legt auf Zehenspitzen den nächsten auf: EVERY NIGHT",
+"mark": "N*"
+},
+{
+"id": "6.26",
+"start": 664.51,
+"dur": 2.9,
+"text": "It will likely be one of the last to arrive.",
+"type": "M",
+"picture": "Auf dem Hügelkamm ziehen Roboter mit ihren Arbeitsdingen vorbei, Karton, Blech, Paket, Besen; ganz hinten und winzig kommt der mit der Pfanne",
+"mark": "N"
+},
+{
+"id": "6.27",
+"start": 667.41,
+"dur": 2.87,
+"text": "Those evenings back will have to wait a while.",
+"type": "M",
+"picture": "Dein Abendstück aus H.05 wird in Folie gewickelt und in den Kühlschrank gestellt, das Licht darin geht aus",
+"mark": "B"
+},
+{
+"id": "6.28",
+"start": 670.28,
+"dur": 3.14,
+"text": "On the date, Brooks may well win his bet.",
+"type": "E",
+"picture": "Das Ei AFTER 2036 steht heil in einem Eierbecher vor Brooks, er legt den Löffel wieder hin",
+"mark": "B"
+},
+{
+"id": "6.29",
+"start": 673.42,
+"dur": 2.45,
+"text": "But notice what the disagreement is about.",
+"type": "E",
+"picture": "Das Tischtuch als Zeitachse: zwei Figuren schieben dieselbe Platzkarte HOME ROBOT zwischen SOONER und LATER hin und her",
+"mark": "N"
+},
+{
+"id": "6.30",
+"start": 675.87,
+"dur": 4.39,
+"text": "Even the sharpest skeptic isn't saying never.",
+"type": "E",
+"picture": "Die Kamera erreicht das Ende des Tuchs, dort steht NEVER und dahinter geht es ins Leere; keiner von beiden schiebt die Karte über die Kante",
+"mark": "B*"
+},
+{
+"id": "7.01",
+"start": 680.26,
+"dur": 2.53,
+"text": "Trust the skeptics on the timing.",
+"type": "M",
+"picture": "Ein Tandem von der Seite auf hellem Papier: der hintere Fahrer (Brooks) zieht die Bremse: TIMING",
+"mark": "N*"
+},
+{
+"id": "7.02",
+"start": 682.79,
+"dur": 2.54,
+"text": "Trust the curve on the direction.",
+"type": "M",
+"picture": "Der vordere lenkt, die Straße steigt als Kurve vor ihm auf: DIRECTION; das Rad fährt weiter",
+"mark": "B"
+},
+{
+"id": "7.03",
+"start": 685.33,
+"dur": 2.17,
+"text": "So which jobs go first?",
+"type": "M",
+"picture": "Ein Regal mit Brotdosen vieler Berufe, auf jeder ein kleines Zeichen, Helm, Kochmütze, Besen, Schraubenschlüssel; die Roboterhand schwebt suchend davor",
+"mark": "N"
+},
+{
+"id": "7.04",
+"start": 687.5,
+"dur": 3.63,
+"text": "The test is simple: how often does the work surprise you?",
+"type": "E",
+"picture": "Deine Dose, ganz nah: du klappst den Deckel auf, eine goldene Feder springt heraus: SURPRISE",
+"mark": "N*"
+},
+{
+"id": "7.05",
+"start": 691.13,
+"dur": 2.54,
+"text": "That's what the robot's number really tracks.",
+"type": "E",
+"picture": "Der lange Tisch mit der Karte ≈ 7 MIN; die Teller drehen sich um, darunter steckt an jedem Platz eine zusammengedrückte Feder",
+"mark": "B"
+},
+{
+"id": "7.06",
+"start": 693.67,
+"dur": 2.53,
+"text": "A longer chore holds more surprises.",
+"type": "E",
+"picture": "Kurzer Tisch, eine Feder; langer Tisch, Federn über Federn, sie springen der Reihe nach auf",
+"mark": "B"
+},
+{
+"id": "7.07",
+"start": 696.2,
+"dur": 5.71,
+"text": "So every jump means a robot can handle a longer stretch of the unexpected on its own.",
+"type": "E",
+"picture": "Die Roboterhand läuft am Tisch entlang und drückt Feder um Feder zurück: bei ≈ 8 SEC war Schluss, bei ≈ 40 SEC, jetzt bei ≈ 7 MIN",
+"mark": "B"
+},
+{
+"id": "7.08",
+"start": 701.91,
+"dur": 5.53,
+"text": "Behind a coffee counter, the surprise is the customer who changes their mind mid-order.",
+"type": "E",
+"picture": "Ein Bestellzettel an der Kaffeemaschine schreibt sich um, der Becher darunter ändert sich jedes Mal mit: LATTE, OAT, ICED, NO, TEA",
+"mark": "N"
+},
+{
+"id": "7.09",
+"start": 707.44,
+"dur": 4.48,
+"text": "On a construction site, it's the wall that isn't where the plans say.",
+"type": "M",
+"picture": "Auf dem Boden der Baustelle liegt der Grundriss in Kreide; du gehst durch die gezeichnete Tür und stößt an die echte Mauer, die eine Armlänge daneben steht",
+"mark": "N"
+},
+{
+"id": "7.10",
+"start": 711.92,
+"dur": 4.53,
+"text": "In an auto shop, it's the rattle that only shows up at highway speed.",
+"type": "E",
+"picture": "Ein Auto im Schnitt in voller Fahrt, die Straßenstriche werden zu einer Linie: HIGHWAY SPEED; in einem Hohlraum der Tür tanzt eine goldene Schraube",
+"mark": "N"
+},
+{
+"id": "7.11",
+"start": 716.45,
+"dur": 2.48,
+"text": "Finding it can take a whole afternoon.",
+"type": "M",
+"picture": "Dasselbe Auto hängt in alle Teile zerlegt in der Luft, das Nachmittagslicht wandert darüber, du mittendrin",
+"mark": "B"
+},
+{
+"id": "7.12",
+"start": 718.93,
+"dur": 1.62,
+"text": "Take your own last week.",
+"type": "M",
+"picture": "Sieben Brotdosen in einer Reihe auf deiner Küchenbank: MON bis SUN, YOUR LAST WEEK",
+"mark": "N"
+},
+{
+"id": "7.13",
+"start": 720.55,
+"dur": 3.39,
+"text": "How much of it went exactly like the week before?",
+"type": "E",
+"picture": "Die Reihe der Woche davor schiebt sich darunter; wo beide gleich sind, schließt sich der Deckel mit einem Klick",
+"mark": "B"
+},
+{
+"id": "7.14",
+"start": 723.94,
+"dur": 6.62,
+"text": "How often did something leak, jam, crack, or simply turn out different?",
+"type": "E",
+"picture": "Auf jedes Wort springt eine andere Dose auf: Wasser LEAK, eine verkeilte Schublade JAM, ein Sprung CRACK, etwas völlig anderes DIFFERENT; die letzte zittert noch; harter Schnitt",
+"mark": "B* MR"
+},
+{
+"id": "8.01",
+"start": 730.56,
+"dur": 4.15,
+"text": "Two people with the same job title can get very different answers.",
+"type": "E",
+"picture": "Zwei gleiche Kochmützen, zwei gleiche Namensschilder COOK; unter der einen eine stille Brotdose, unter der anderen eine, die hüpft",
+"mark": "N"
+},
+{
+"id": "8.02",
+"start": 734.71,
+"dur": 3.03,
+"text": "One cook flips the same burger all night.",
+"type": "E",
+"picture": "Grillplatte genau von oben: ein Raster gleicher Burger, einer nach dem anderen wird im selben Takt gewendet, das Licht wird Nacht",
+"mark": "N"
+},
+{
+"id": "8.03",
+"start": 737.74,
+"dur": 2.94,
+"text": "Another cooks whatever the market had that morning.",
+"type": "M",
+"picture": "Eine Marktkiste wird jeden Morgen neu gefüllt, Artischocken, Pilze, ein ganzer Fisch; die Köchin darüber beugt sich jedes Mal anders vor",
+"mark": "N"
+},
+{
+"id": "8.04",
+"start": 740.68,
+"dur": 2.59,
+"text": "Remember the humanoids at BMW?",
+"type": "M",
+"picture": "Der Humanoid mit dem Blech aus 3.23 noch einmal, von hinten, im goldenen Nachmittag",
+"mark": "B"
+},
+{
+"id": "8.05",
+"start": 743.27,
+"dur": 3.74,
+"text": "Same parts, same spot, shift after shift.",
+"type": "E",
+"picture": "Unter ihm dreht sich die Walze mit denselben Stiften: SAME PARTS, SAME SPOT",
+"mark": "B"
+},
+{
+"id": "8.06",
+"start": 747.01,
+"dur": 2.81,
+"text": "That's the kind of job a robot takes first.",
+"type": "M",
+"picture": "Das Regal mit den Brotdosen: jetzt greift die Roboterhand zu und nimmt die stille",
+"mark": "B"
+},
+{
+"id": "8.07",
+"start": 749.82,
+"dur": 1.76,
+"text": "Not because the work is easy.",
+"type": "S",
+"picture": "Der Koch nach der Schicht, die Füße im dampfenden Eimer, der Rücken krumm",
+"mark": "N"
+},
+{
+"id": "8.08",
+"start": 751.58,
+"dur": 2.82,
+"text": "Because it hardly ever surprises.",
+"type": "E",
+"picture": "Fünf Schichten, fünf Dosen gehen auf: leer, leer, leer, leer, leer",
+"mark": "B"
+},
+{
+"id": "8.09",
+"start": 754.4,
+"dur": 3.58,
+"text": "And that turns the usual pecking order upside down.",
+"type": "E",
+"picture": "Ein Hühnerstall mit fester Rangordnung auf den Stangen, die dicke Henne ganz oben; der ganze Stall kippt auf den Kopf",
+"mark": "N*"
+},
+{
+"id": "8.10",
+"start": 757.98,
+"dur": 6.89,
+"text": "A job that pays well but repeats itself may go before one that pays little but is different every day.",
+"type": "E",
+"picture": "Zwei Dosen: eine goldene, still, PAYS WELL, und eine verbeulte, aus der es ständig springt, PAYS LITTLE; die Roboterhand nimmt die goldene",
+"mark": "N"
+},
+{
+"id": "8.11",
+"start": 764.87,
+"dur": 7.85,
+"text": "The operator running the same machine all day may meet a robot before the cleaner who never knows what the next room holds.",
+"type": "E",
+"picture": "Links eine Person an immer demselben Hebel, der Roboter tritt schon neben sie; rechts ein Hotelflur von oben, jedes Zimmer ein anderes Chaos, die Reinigungskraft schiebt ihren Wagen zur nächsten Tür: ?",
+"mark": "N"
+},
+{
+"id": "8.12",
+"start": 772.72,
+"dur": 2.14,
+"text": "Learn a trade, they said.",
+"type": "M",
+"picture": "Ein Stickbild entsteht Stich um Stich: LEARN A TRADE",
+"mark": "N*"
+},
+{
+"id": "8.13",
+"start": 774.86,
+"dur": 2.99,
+"text": "A robot will never do what your hands do.",
+"type": "E",
+"picture": "Darunter sticken sich zwei Hände in den Stoff",
+"mark": "B"
+},
+{
+"id": "8.14",
+"start": 777.85,
+"dur": 1.19,
+"text": "Parents said it.",
+"type": "S",
+"picture": "Das Bild hängt gerahmt über dem Sofa, darunter die Eltern von hinten",
+"mark": "B"
+},
+{
+"id": "8.15",
+"start": 779.04,
+"dur": 1.35,
+"text": "Teachers said it.",
+"type": "S",
+"picture": "Dasselbe Bild in der Schulwerkstatt über der Drehbank, davor ein Lehrer im Kittel",
+"mark": "B"
+},
+{
+"id": "8.16",
+"start": 780.39,
+"dur": 1.97,
+"text": "Maybe you did, too.",
+"type": "S",
+"picture": "Du sitzt am Fenster und stickst selbst den letzten Stich",
+"mark": "B"
+},
+{
+"id": "8.17",
+"start": 782.36,
+"dur": 2.76,
+"text": "For a long time, the advice held.",
+"type": "E",
+"picture": "An dem einen Faden hängt ein schwerer Werkzeugkasten, der Faden hält",
+"mark": "B"
+},
+{
+"id": "8.18",
+"start": 785.12,
+"dur": 2.14,
+"text": "Not because hands are magic.",
+"type": "M",
+"picture": "Zauberhandschuhe und ein Zylinder auf dem Tisch: die Hand greift hinein und holt nichts heraus",
+"mark": "N"
+},
+{
+"id": "8.19",
+"start": 787.26,
+"dur": 3.57,
+"text": "Their protection was always a missing piece of software.",
+"type": "E",
+"picture": "Ganz nah am Stoff werden die Stiche zu Pixeln; im gestickten Roboter fehlt in der Mitte ein Stück: MISSING SOFTWARE",
+"mark": "N*"
+},
+{
+"id": "8.20",
+"start": 790.83,
+"dur": 2.05,
+"text": "And software improves.",
+"type": "E",
+"picture": "Cyan-Stiche wachsen Reihe um Reihe in die Lücke",
+"mark": "B"
+},
+{
+"id": "8.21",
+"start": 792.88,
+"dur": 2.86,
+"text": "The advice just needs a new ending.",
+"type": "E",
+"picture": "Hinter TRADE setzt die Nadel neu an, ein goldener Faden zieht los",
+"mark": "B"
+},
+{
+"id": "8.22",
+"start": 795.74,
+"dur": 2.9,
+"text": "Move toward the messiest part of your work.",
+"type": "M",
+"picture": "Der Rahmen dreht sich um: die Rückseite ist ein Dschungel aus Fäden und Knoten, du gehst mit dem goldenen Faden in der Hand hinein",
+"mark": "N*"
+},
+{
+"id": "8.23",
+"start": 798.64,
+"dur": 3.5,
+"text": "That part will shrink too, but it shrinks last.",
+"type": "E",
+"picture": "Von den Rändern her wird der Dschungel glatt gezogen, der wilde Kern mit dir schrumpft als letzter",
+"mark": "B"
+},
+{
+"id": "8.24",
+"start": 802.14,
+"dur": 6.73,
+"text": "Be the one who gets called when the plan falls apart, and the one who can show the machine what to do next time.",
+"type": "M",
+"picture": "Ein Werkplan fällt in Streifen auseinander, alle drehen sich um und machen dir Platz; dann führst du die Roboterhand mit der Nadel durch den Knoten",
+"mark": "N"
+},
+{
+"id": "8.25",
+"start": 808.87,
+"dur": 6.17,
+"text": "At the auto shop, that's whoever chases down the rattle, not whoever rotates the tires.",
+"type": "E",
+"picture": "Hebebühne von der Seite: oben tauscht der Roboter vier Räder im Kreis, darunter liegst du mit dem Ohr am Bodenblech, dort klappert die goldene Schraube",
+"mark": "N"
+},
+{
+"id": "8.26",
+"start": 815.04,
+"dur": 4.14,
+"text": "As for when, nobody honest can give you a year.",
+"type": "E",
+"picture": "Ein Glückskeks bricht auf, der Zettel darin ist leer: 20__",
+"mark": "N"
+},
+{
+"id": "8.27",
+"start": 819.18,
+"dur": 5.97,
+"text": "But Sergey Levine, whose team built pi one, has a sense of how it will feel.",
+"type": "M",
+"picture": "Levine (Pflaumenmantel) hält die flache Hand über den Pfannendeckel und spürt die Wärme; Einblendung SERGEY LEVINE · CO-FOUNDER, PHYSICAL INTELLIGENCE · 2026; das runde Glas wird zum Bildfenster",
+"mark": "N"
+},
+{
+"id": "8.28",
+"start": 825.15,
+"dur": 8.91,
+"text": "[CLIP C8]",
+"type": "C",
+"picture": "Clip C8: Sergey Levine vor dem Bücherregal, Einblendung mit Namen",
+"mark": "N"
+},
+{
+"id": "8.29",
+"start": 834.06,
+"dur": 2.66,
+"text": "That slow start hides a trap.",
+"type": "E",
+"picture": "Du gehst über einen langen flachen Boden; im Schnitt ist er der Deckel über einer gewaltigen, gespannten Cyan-Feder: THE SLOW START",
+"mark": "N*"
+},
+{
+"id": "8.30",
+"start": 836.72,
+"dur": 5.73,
+"text": "There will be clumsy clips, missed deadlines, robots tipping over in front of crowds.",
+"type": "M",
+"picture": "Drei Beats: ein Roboter läuft gegen eine Glasscheibe, ein Zielband wird immer weiter nach hinten getragen, einer kippt vor einer Menge von der Bühne",
+"mark": "N"
+},
+{
+"id": "8.31",
+"start": 842.45,
+"dur": 3.46,
+"text": "It will all look like proof that nothing is happening.",
+"type": "M",
+"picture": "Die Pfanne auf dem Herd, völlig still, Staub auf dem Glasdeckel; ein Finger schreibt hinein: NOTHING",
+"mark": "B"
+},
+{
+"id": "8.32",
+"start": 845.91,
+"dur": 3.69,
+"text": "It's really just the stretch where it's easiest to look away.",
+"type": "S",
+"picture": "Du drehst dem Herd den Rücken zu und streckst dich; hinter dir zittert ein Korn",
+"mark": "B"
+},
+{
+"id": "8.33",
+"start": 849.6,
+"dur": 4.11,
+"text": "And when it does take off, it may look like this.",
+"type": "E",
+"picture": "Der Deckel fliegt, Popcorn füllt das ganze Bild und wird zu Schnee, der nachts auf ein Lagerhaus fällt",
+"mark": "B*"
+},
+{
+"id": "9.01",
+"start": 853.71,
+"dur": 2.43,
+"text": "Some night in the twenty-thirties.",
+"type": "W",
+"picture": "Totale: das Lagerhaus allein in der Schneenacht, SCENARIO · 2030s",
+"mark": "N"
+},
+{
+"id": "9.02",
+"start": 856.14,
+"dur": 2.89,
+"text": "A warehouse runs with its lights turned low.",
+"type": "W",
+"picture": "Innen: Gang um Gang geht das Deckenlicht zurück, bis nur schmale Bodenlichter bleiben",
+"mark": "B"
+},
+{
+"id": "9.03",
+"start": 859.03,
+"dur": 3.27,
+"text": "Robots move along the aisles, picking and packing.",
+"type": "E",
+"picture": "Die Gänge genau von oben sind ein Webstuhl: Roboter ziehen als Schiffchen hin und her, jedes Paket ein Stich",
+"mark": "N"
+},
+{
+"id": "9.04",
+"start": 862.3,
+"dur": 2.86,
+"text": "Nobody hauls heavy boxes until dawn anymore.",
+"type": "M",
+"picture": "Eine Sackkarre und ein Rückengurt an einem Nagel, dicker Staub darauf",
+"mark": "N"
+},
+{
+"id": "9.05",
+"start": 865.16,
+"dur": 3.57,
+"text": "Nobody repeats one motion until a shoulder gives out.",
+"type": "E",
+"picture": "Eine Schulter von hinten, um sie Hunderte gleicher Bögen derselben Bewegung; sie werden weniger, hören auf, die Schulter sinkt",
+"mark": "N"
+},
+{
+"id": "9.06",
+"start": 868.73,
+"dur": 2.58,
+"text": "One woman watches the floor on a screen.",
+"type": "W",
+"picture": "Eine Glaskabine hoch über der Halle, darin eine Frau im hellen Fliedermantel vor einem Schirm",
+"mark": "N"
+},
+{
+"id": "9.07",
+"start": 871.31,
+"dur": 2.22,
+"text": "She used to work these aisles herself.",
+"type": "W",
+"picture": "Unten im Boden glüht der Weg auf, den sie jahrelang gegangen ist, vom Tor bis unter ihre Kabine",
+"mark": "B"
+},
+{
+"id": "9.08",
+"start": 873.53,
+"dur": 4.05,
+"text": "When the first robot rolled in, her employer paid her to learn to run it.",
+"type": "M",
+"picture": "Rückblick im warmen Licht: der erste Roboter rollt herein, sie steht daneben mit dem Handbuch und einer Lohntüte: PAID TO LEARN",
+"mark": "N"
+},
+{
+"id": "9.09",
+"start": 877.58,
+"dur": 2.83,
+"text": "Now her whole job is the surprises.",
+"type": "E",
+"picture": "Ihr Schirm groß: der Hallenplan liegt still, hier und da springt eine goldene Feder auf, dort legt sie den Finger hin",
+"mark": "B"
+},
+{
+"id": "9.10",
+"start": 880.41,
+"dur": 2.87,
+"text": "A man nearby fixes a gripper that jammed.",
+"type": "W",
+"picture": "Unter einer Werkbanklampe zieht ein Mann ein Stück Klebeband aus einem verklemmten Greifer",
+"mark": "N"
+},
+{
+"id": "9.11",
+"start": 883.28,
+"dur": 2.16,
+"text": "He used to drive a forklift.",
+"type": "W",
+"picture": "Die Kamera geht zurück: sein Hocker ist der alte Fahrersitz eines Gabelstaplers",
+"mark": "B"
+},
+{
+"id": "9.12",
+"start": 885.44,
+"dur": 4.77,
+"text": "Around two in the morning, a robot meets a torn box it can't figure out.",
+"type": "W",
+"picture": "Ein Karton mit aufgerissener Seite, Tischtennisbälle rollen den dunklen Gang hinunter, der Roboter steht mit offenem Greifer davor: 2:00 AM",
+"mark": "N*"
+},
+{
+"id": "9.13",
+"start": 890.21,
+"dur": 4.18,
+"text": "She takes over from her chair and guides it through, once.",
+"type": "E",
+"picture": "Oben ihre Hand, unten seine, beide ziehen dieselbe goldene Linie: eine Hand unter den Riss, die andere darüber: ONCE",
+"mark": "B"
+},
+{
+"id": "9.14",
+"start": 894.39,
+"dur": 6.03,
+"text": "By morning, every robot running that brain, in every warehouse that uses it, knows the move.",
+"type": "E",
+"picture": "Blick durch offene Ladetore von Halle zu Halle zu Halle, bis ins Unendliche; in jeder hebt ein Roboter einen gerissenen Karton von unten, das Morgenlicht läuft von vorn nach hinten durch",
+"mark": "N*"
+},
+{
+"id": "9.15",
+"start": 900.42,
+"dur": 0.9,
+"text": "No memo.",
+"type": "E",
+"picture": "Eine Rohrpostkapsel ploppt aus der Wand und geht auf: leer, NO MEMO",
+"mark": "N"
+},
+{
+"id": "9.16",
+"start": 901.32,
+"dur": 1.31,
+"text": "No retraining.",
+"type": "M",
+"picture": "Eine Reihe alter Fernseher aus H.20, alle dunkel: NO RETRAINING",
+"mark": "B"
+},
+{
+"id": "9.17",
+"start": 902.63,
+"dur": 3.24,
+"text": "One correction, everywhere, overnight.",
+"type": "E",
+"picture": "Genau von oben über dem Schnee: in einem Dach glüht ein goldener Punkt, sein Ring läuft über alle anderen Dächer: ONE CORRECTION",
+"mark": "B"
+},
+{
+"id": "9.18",
+"start": 905.87,
+"dur": 2.9,
+"text": "That's what one shared brain makes possible.",
+"type": "E",
+"picture": "Die Kamera kippt hoch: die Cyan-Scheibe steht als Mond über allen Hallen",
+"mark": "B"
+},
+{
+"id": "9.19",
+"start": 908.77,
+"dur": 3.13,
+"text": "It's also why the night shift is down to two people.",
+"type": "M",
+"picture": "Der Umkleideraum der Nachtschicht: hundert leere Haken, nur zwei Mäntel",
+"mark": "N*"
+},
+{
+"id": "9.20",
+"start": 911.9,
+"dur": 2.45,
+"text": "That night is still years away.",
+"type": "E",
+"picture": "Alles läuft rückwärts: der Schnee steigt, wird Popcorn, fällt in die Pfanne zurück, der Deckel legt sich darauf: STILL YEARS AWAY",
+"mark": "B"
+},
+{
+"id": "9.21",
+"start": 914.35,
+"dur": 3.4,
+"text": "So will you see it coming?",
+"type": "S",
+"picture": "Du am Küchenfenster, mit dem Rücken zum Herd; hinter dir zittert der Deckel; harter Schnitt",
+"mark": "B MR"
+},
+{
+"id": "10.01",
+"start": 917.75,
+"dur": 2.61,
+"text": "You will, if you watch the right thing.",
+"type": "S",
+"picture": "Du drehst dich um, dein Blick wandert am Glitzern vorbei und bleibt am gedeckten Tisch hängen",
+"mark": "N"
+},
+{
+"id": "10.02",
+"start": 920.36,
+"dur": 2.34,
+"text": "Skip the dancing and the launch events.",
+"type": "M",
+"picture": "Dein Daumen, riesig, wischt Tänzer und Bühne aus dem Bild",
+"mark": "B"
+},
+{
+"id": "10.03",
+"start": 922.7,
+"dur": 1.62,
+"text": "Those can be staged.",
+"type": "E",
+"picture": "Unter dem weggewischten Vorhang bleiben die zwei Schuhe aus 3.07 stehen: STAGED",
+"mark": "B"
+},
+{
+"id": "10.04",
+"start": 924.32,
+"dur": 6.28,
+"text": "Watch one number instead: the longest chore a robot can tackle by itself, somewhere new.",
+"type": "E",
+"picture": "Der lange Tisch in schräger Perspektive, die Platzkarte dreht sich Zeile um Zeile: LONGEST CHORE · BY ITSELF · SOMEWHERE NEW",
+"mark": "N*"
+},
+{
+"id": "10.05",
+"start": 930.6,
+"dur": 1.96,
+"text": "You don't need research reports for that.",
+"type": "M",
+"picture": "Ein Stapel dicker Berichte, du legst die Füße darauf",
+"mark": "N"
+},
+{
+"id": "10.06",
+"start": 932.56,
+"dur": 1.92,
+"text": "You can follow it from your couch.",
+"type": "S",
+"picture": "Die Kamera zieht zurück: du liegst auf dem Sofa, das Telefon in der Hand",
+"mark": "B"
+},
+{
+"id": "10.07",
+"start": 934.48,
+"dur": 3.44,
+"text": "When the next robot video goes around, look closer.",
+"type": "E",
+"picture": "Zwei Finger ziehen das kleine Roboter-Video auf, bis es das ganze Bild füllt",
+"mark": "N"
+},
+{
+"id": "10.08",
+"start": 937.92,
+"dur": 1.27,
+"text": "Is it one take?",
+"type": "E",
+"picture": "Die Apfelschale in einem Band rollt sich darüber: 1 · ONE TAKE?",
+"mark": "B"
+},
+{
+"id": "10.09",
+"start": 939.19,
+"dur": 1.91,
+"text": "Is the place new to the robot?",
+"type": "E",
+"picture": "Eine fremde Schublade geht auf: 2 · NEW PLACE?",
+"mark": "B"
+},
+{
+"id": "10.10",
+"start": 941.1,
+"dur": 1.54,
+"text": "Is anyone steering?",
+"type": "E",
+"picture": "Die Batterien rollen aus der Fernbedienung: 3 · NOBODY STEERING?",
+"mark": "B"
+},
+{
+"id": "10.11",
+"start": 942.64,
+"dur": 3.44,
+"text": "If it passes, see how long it keeps going.",
+"type": "E",
+"picture": "Die Tomatenuhr läuft los und rollt am Tisch entlang, Platz um Platz",
+"mark": "B"
+},
+{
+"id": "10.12",
+"start": 946.08,
+"dur": 4.69,
+"text": "Today, the answer is minutes, about one chore's worth.",
+"type": "E",
+"picture": "Sie wird langsamer und bleibt liegen, dahinter ist der Tisch noch leer: TODAY: MINUTES",
+"mark": "B"
+},
+{
+"id": "10.13",
+"start": 950.77,
+"dur": 7.04,
+"text": "The day it's hours, robots can start taking on whole shifts of work that never goes the same way twice.",
+"type": "E",
+"picture": "Der Tisch läuft aus dem Haus, über Hügel und Brücke bis zum Horizont, kein Platz ist gedeckt wie der andere: HOURS",
+"mark": "N*"
+},
+{
+"id": "10.14",
+"start": 957.81,
+"dur": 3.02,
+"text": "Now measure your own job against that number.",
+"type": "E",
+"picture": "Du stellst deine Brotdose an den Anfang des Tisches wie an ein Maßband: YOUR JOB",
+"mark": "B"
+},
+{
+"id": "10.15",
+"start": 960.83,
+"dur": 3.38,
+"text": "Think of the messiest problem you sorted out last week.",
+"type": "M",
+"picture": "Du klappst sie auf: ein Gewirr aus Rohr, Kabel, Papier und Schlauch quillt heraus, größer als du",
+"mark": "N"
+},
+{
+"id": "10.16",
+"start": 964.21,
+"dur": 4.48,
+"text": "How long did it take, from \"that's odd\" to \"fixed\"?",
+"type": "E",
+"picture": "Du ziehst das Gewirr am Tisch entlang gerade: vorn die Karte “THAT’S ODD”, am anderen Ende “FIXED”",
+"mark": "B"
+},
+{
+"id": "10.17",
+"start": 968.69,
+"dur": 2.38,
+"text": "Maybe it was a quick fix before lunch.",
+"type": "E",
+"picture": "Kurz: drei Plätze, dann steht dort dein Teller Suppe und dampft noch: BEFORE LUNCH",
+"mark": "B"
+},
+{
+"id": "10.18",
+"start": 971.07,
+"dur": 2.27,
+"text": "Maybe it ate your whole week.",
+"type": "E",
+"picture": "Lang: der Faden läuft an fünf kalt gewordenen Suppen vorbei: MON TUE WED THU FRI",
+"mark": "B"
+},
+{
+"id": "10.19",
+"start": 973.34,
+"dur": 6.29,
+"text": "When a robot can go that long on its own, somewhere new, work like yours is within its reach.",
+"type": "E",
+"picture": "Die Roboterhand läuft auf den Fingern den Tisch entlang, Platz um Platz, bis eine Fingerspitze auf deiner Dose liegt",
+"mark": "B*"
+},
+{
+"id": "10.20",
+"start": 979.63,
+"dur": 3.96,
+"text": "The longer those problems run, the later a robot gets there.",
+"type": "M",
+"picture": "Du schiebst die Dose weit den Tisch hinunter, die Hand bleibt zurück",
+"mark": "B"
+},
+{
+"id": "10.21",
+"start": 983.59,
+"dur": 2.54,
+"text": "You'll know before the headlines do.",
+"type": "M",
+"picture": "Morgens klatscht die Zeitung vor die Haustür; du sitzt schon mit dem Kaffee am Tisch und hast die Karte in der Hand",
+"mark": "N"
+},
+{
+"id": "10.22",
+"start": 986.13,
+"dur": 5.4,
+"text": "Some year, a robot will walk into a stranger's home and make that cup of coffee.",
+"type": "W",
+"picture": "LEITBILD, weitererzählt: derselbe Hindernislauf wie in H.11, jetzt geht der Roboter hindurch, Stufe, Schirmständer, Katze, und gießt ein: SOME YEAR",
+"mark": "B*"
+},
+{
+"id": "10.23",
+"start": 991.53,
+"dur": 2.95,
+"text": "On its own, every single time.",
+"type": "M",
+"picture": "Tasse um Tasse, randvoll, keine daneben, am Rand liegen die Batterien",
+"mark": "B"
+},
+{
+"id": "10.24",
+"start": 994.48,
+"dur": 2.2,
+"text": "Wozniak was right about how.",
+"type": "E",
+"picture": "Der Fernseher aus H.20: der goldene Bogen aus dem Schirm in den Arm, HOW ✓",
+"mark": "B"
+},
+{
+"id": "10.25",
+"start": 996.68,
+"dur": 2.21,
+"text": "He was wrong about never.",
+"type": "E",
+"picture": "“Never.” auf der Tischplatte: die Tasse dreht sich um, das N fällt hinein, übrig bleibt “ever”",
+"mark": "B*"
+},
+{
+"id": "10.26",
+"start": 998.89,
+"dur": 5.33,
+"text": "So tonight, when you yank open that sticking drawer, watch your hand for a second.",
+"type": "S",
+"picture": "Deine Küche heute Nacht, deine Hand am Griff, die Schublade klemmt",
+"mark": "B"
+},
+{
+"id": "10.27",
+"start": 1004.22,
+"dur": 1.1,
+"text": "The little lift.",
+"type": "E",
+"picture": "Die Schublade im Schnitt: das Röllchen hebt sich über die Kerbe: LIFT",
+"mark": "N"
+},
+{
+"id": "10.28",
+"start": 1005.32,
+"dur": 1.62,
+"text": "The extra tug.",
+"type": "E",
+"picture": "Der Ruck, die Lade kommt frei: TUG",
+"mark": "B"
+},
+{
+"id": "10.29",
+"start": 1006.94,
+"dur": 2.55,
+"text": "That trick is still yours alone.",
+"type": "S",
+"picture": "Deine Hand groß im warmen Licht, die goldene Spur läuft noch durch sie",
+"mark": "B"
+},
+{
+"id": "10.30",
+"start": 1009.49,
+"dur": 2.0,
+"text": "The mind arrived first.",
+"type": "W",
+"picture": "LEITBILD, letzte Stufe: Auge und Ohrscheibe strahlen, die Hände liegen noch im Dunkeln",
+"mark": "B"
+},
+{
+"id": "10.31",
+"start": 1011.49,
+"dur": 2.8,
+"text": "The hands are next.",
+"type": "W",
+"picture": "Das Cyan läuft die Arme hinunter, beide Hände werden hell und öffnen sich zu uns",
+"mark": "B*"
+},
+{
+"id": "10.32",
+"start": 1014.29,
+"dur": 11.27,
+"text": "This channel will keep watching that number with you, for one simple goal: a superintelligence that turns out well for everybody, at every kitchen counter and on every job.",
+"type": "W",
+"picture": "Morgendämmerung: der lange Tisch steht quer durch deine Straße, Leute mit Helm, Schürze, Kittel und Handschuhen setzen sich, der Roboter geht hinter ihnen und trägt auf; die Kamera steigt, am Ende der Straße kommt die Sonne",
+"mark": "N*"
+},
+{
+"id": "10.33",
+"start": 1025.56,
+"dur": 1.31,
+"text": "Will you watch with us?",
+"type": "S",
+"picture": "Vorn ist ein Platz frei, darauf die Karte: YOU",
+"mark": "B"
+},
+{
+"id": "10.34",
+"start": 1026.87,
+"dur": 1.43,
+"text": "Subscribe.",
+"type": "E",
+"picture": "Die Karte klappt um: SUBSCRIBE",
+"mark": "B"
+},
+{
+"id": "10.35",
+"start": 1028.3,
+"dur": 2.54,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Eine Ecke des Tischbilds liegt flach und ohne Licht da, die Pfeffermühle mahlt Korn darüber, bis sie Tiefe hat",
+"mark": "B"
+},
+{
+"id": "10.36",
+"start": 1030.84,
+"dur": 1.85,
+"text": "I will share my knowledge soon.",
+"type": "M",
+"picture": "Die Mühle steht an deinem Platz: SOON",
+"mark": "B"
+},
+{
+"id": "10.37",
+"start": 1032.69,
+"dur": 2.87,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach 15 Sekunden der Tisch im Morgenlicht, fast still",
+"mark": "B"
+}
+]
