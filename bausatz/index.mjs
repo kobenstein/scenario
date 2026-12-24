@@ -8,7 +8,7 @@ export * from './camera.mjs';
 export * from './type.mjs';
 export * from './handwriting.mjs';
 export * from './world.mjs';
-export { flatLook, handShape, LOOK, shading } from './person-parts.mjs';
+export { dress, flatLook, handShape, LOOK, shading } from './person-parts.mjs';
 export * from './person-front.mjs';
 export * from './person-side.mjs';
 export * from './person-turn.mjs';
