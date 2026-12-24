@@ -34,8 +34,8 @@ of its lead-in shot (eC1 … eC8, `toClip` in the scenes; eC8 added in p01.mjs) 
   the render / shard / mux tools.
 - To be rebuilt from scratch: everything that draws. That is `engine.mjs` (sky, fog, glow, grain, figures, transitions; it comes from films 02,
   03 and 05), all of `lib/` (base_kit, kit, f10_editorial, f13_kit, f16_kit, f95_kit, f103_kit, f110_kit), all files in `scenes/`, and the camera
-  float and carriers in `film.mjs`. The channel now requires animation code written with Opus 5.6 at effort max; the kits come from earlier films
-  and the logs do not show that model for this film's code. Do not carry any of it over; `docs/MOTION.md` and `docs/shots.md` are a record only.
+  float and carriers in `film.mjs`. The channel requires animation code written with Opus 5.6 at effort max; this film's code was written with
+  Opus 5.5 (`../verbrauch.md`) on top of kits from earlier films. Do not carry any of it over; `docs/MOTION.md` and `docs/shots.md` are a record only.
 - May stay (no influence on the picture): the row and anchor logic (`rowTimes`, `tools/shots110.py`), `render.mjs`, `tools/shards.sh`, the checks.
 - The picture render of v4 (this code, with the clips) was stopped at 24 of 35 shards. There is no v4 master. The only finished master is the one
   below: v3, 21:19, without clips, in the old picture. Nothing is uploaded to YouTube.
