@@ -27,7 +27,20 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
 Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur EINE Studio-Sitzung gleichzeitig; Erweiterung muss angemeldet und die Claude-Desktop-App beendet sein (sonst hängt Chrome). Alles am iMac nur auf „/Volumes/Jakob - 6A“ ablegen (interne Platte voll).
-**Achtung Beschreibung:** Speichern in Studio schreibt die Beschreibung zurück, die beim Laden der Seite galt. Seite vor jeder Studio-Runde neu laden und danach `python3 tools/check_descriptions.py` (bei Fehlern `--fix`) laufen lassen. Im Auftrag immer: „Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.“ Studio-Klicks gehen nur durch, wenn Jakobs eigene Nachricht die Sitzung erreicht; den Auftrag deshalb mit seiner Nachricht starten.
+**Achtung Beschreibung:** Speichern in Studio schreibt die Beschreibung zurück, die beim Laden der Seite galt. Seite vor jeder Studio-Runde neu laden und danach `python3 tools/check_descriptions.py` (bei Fehlern `--fix`) laufen lassen. Im Auftrag immer: „Niemals Schlüsselbund, Browser-Cookies oder Passwörter lesen; wenn Chrome nicht verbunden ist, sofort abbrechen und melden.“
+**Freigabe, die am Mac auch ankommt (geprüft 25.12., #113):** Die Schritte sind dauerhaft freigegeben (REGELN §12), die Sitzung am Mac sieht das aber nicht. Sie führt Studio-Klicks nur aus, wenn Jakob im eigenen Film-Thread geantwortet hat, ein Tipp auf eine Karte reicht. Nachrichten aus dem Projekt-Chat oder aus anderen Threads kommen dort nicht an (`message_id`, viermal versucht), ein Satz in den Projektanweisungen reicht ihr nicht. Deshalb pro Film EINE Karte, spätestens beim Upload und solange Jakob da ist, und direkt nach dem Tipp den Auftrag starten. Bei #113 stand acht Minuten später alles:
+```
+Studio-Schritte für Film #NN, Video <ID> „<Titel>“, Kanal The Good Takeoff. Titel, Beschreibung, Termin und Sichtbarkeit nicht ändern, nichts löschen.
+Vorher per curl laden, sha256 vergleichen: <srt> <Thumbnail A> <B> <C>
+1) Monetarisierung AN, Anzeigeneignung ehrlich nach dem Sprechertext ausfüllen (<Link zum Skript>).
+2) Mid-Rolls: automatisch platzieren AUS, genau diese Bildschnitte (Minuten:Sekunden:Bilder): <Zeiten>. Warnsymbol melden, nichts verschieben.
+3) Test & Compare, nur Thumbnails: <A> <B> <C>.
+4) Endscreen von <Zeit> bis zum Schluss: links Video <ID>, rechts Playlist <ID>, Abonnieren <Stelle im Bild>.
+5) Untertitel Englisch, Datei „Mit Zeitangaben“, veröffentlichen.
+6) Nachsehen: KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung wie in sponsoren-aktiv.md.
+Danach neu laden, jeden Punkt ablesen, Urheberrecht, Eignung und Termin melden, Chrome auf den vorigen Kanal zurückstellen.
+```
+Die Dateien für den Auftrag liegen am besten auf dem fal-CDN (`prepare_upload`), der Mac kommt nicht an den Projektordner.
 1. **Monetarisierung → An**, Anzeigeneignung ehrlich ausfüllen, Mid-Rolls an. API-Uploads starten immer mit Werbung AUS. **Mid-Rolls von Hand, nie „automatisch platzieren“ (REGELN §12):** `python3 tools/midroll_punkte.py NN` laufen lassen, mit den `[MID-ROLL]`-Stellen des Skripts abgleichen und genau diese Zeitpunkte setzen. Anzahl nach Länge (Jakob 17.12., Filme 15–25 Min): bis 17 min 4, 17–21 min 5, darüber 6, Abstand 2,5–4 min, erste frühestens 2:00, letzte mindestens 75 s vor dem Abspann. Warnsymbol nach dem Speichern = dort keine Werbung, auf die nächste offene Frage ausweichen. Gesetzte Zeiten in die Film-Notiz.
 2. **Endscreen:** links ein Halter derselben Themenfamilie (fest gewählt, nicht „automatisch“), rechts die Themen-Playlist des Films, Abo-Element (REGELN §12; so am 17.12. für 10 Katalog-Filme gesetzt).
 3. **Test & Compare:** Thumbnails A/B/C (oder Titel A/B/C) einschalten. Laufende oder abgeschlossene Tests nie neu starten.
