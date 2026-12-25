@@ -1,0 +1,32 @@
+{
+ "_comment": "Film 110, V4. music: eleven tracks (addresses in music/tracks.txt), each from the phrase on that opens its part of the film. hits: single sounds in the pauses, at = start or end of the phrase, rel = peak against the level of the voice in dB. Everything hangs on spoken words, never on seconds.",
+ "music": [
+  {"track": "M0", "part": "hook, from the first frame", "fade_in": 0.25},
+  {"track": "M1", "part": "places 30 to 26", "from": "We grew up believing"},
+  {"track": "M1b", "part": "places 25 to 21", "from": "Grab a pencil"},
+  {"track": "M2", "part": "places 20 to 15", "from": "Number twenty is a virus"},
+  {"track": "M2b", "part": "places 14 to 11", "from": "In Phoenix you can"},
+  {"track": "M3", "part": "subscribe, course, preview", "from": "A lot of people never"},
+  {"track": "M4", "part": "places 10 to 7", "from": "Number ten comes from"},
+  {"track": "M4b", "part": "places 6 to 4", "from": "You check something almost"},
+  {"track": "M5", "part": "places 3 and 2", "from": "Number three looks like"},
+  {"track": "M5b", "part": "place 1, the scan", "from": "Number one is the scan"},
+  {"track": "M6", "part": "the study, the close, the end picture", "from": "Since last spring"}
+ ],
+ "hits": [
+  {"file": "shimmer_rings", "why": "ad break 1", "phrase": "and no one knew why", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "shimmer_rings", "why": "ad break 2", "phrase": "make something new too", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "shimmer_rings", "why": "ad break 3", "phrase": "your arm for number sixteen", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "shimmer_rings", "why": "ad break 4", "phrase": "into an operating room", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "shimmer_rings", "why": "ad break 5", "phrase": "a doctor had already checked", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "shimmer_rings", "why": "ad break 6", "phrase": "three were just as close", "at": "end", "delay": 0.15, "rel": -11, "length": 1.6},
+  {"file": "stamp", "why": "the scan is filed as normal", "phrase": "put away in a file", "at": "end", "delay": 0.05, "rel": -13, "length": 0.45},
+  {"file": "stone_click", "why": "the game piece on the old stone", "phrase": "fit the worn spots", "at": "end", "delay": 0.05, "rel": -13, "length": 0.45},
+  {"file": "bloom", "why": "eight cells light up", "phrase": "There were eight", "at": "end", "delay": 0.05, "rel": -13, "length": 0.8},
+  {"file": "gust", "why": "the hurricane that does not exist yet", "phrase": "whole week before it existed", "at": "end", "delay": 0.04, "rel": -13, "length": 0.6},
+  {"file": "pages", "why": "the scroll is read closed", "phrase": "from end to end", "at": "end", "delay": 0.05, "rel": -14, "length": 0.55},
+  {"file": "bloom", "why": "the proof", "phrase": "A machine found it", "at": "end", "delay": 0.05, "rel": -13, "length": 0.65},
+  {"file": "shimmer_rings", "why": "the thin line around the spot", "phrase": "spot inside the thin line", "at": "end", "delay": 0.35, "rel": -15, "length": 1.6},
+  {"file": "bloom", "why": "it is early", "phrase": "say it's early", "at": "end", "delay": 0.12, "rel": -12, "length": 1.4}
+ ]
+}

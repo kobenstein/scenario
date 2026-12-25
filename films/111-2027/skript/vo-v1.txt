@@ -1,0 +1,259 @@
+Artificial intelligence insiders say twenty twenty-seven will feel like ten years.
+
+Ten years of change, packed into one. Their advice: get some sleep first.
+
+Picture your calendar for that year. Same job. Same bills. Same Monday mornings. Now hang a second calendar beside it. It belongs to the machines. Same months. But on theirs, that same year counts as ten.
+
+So what happens to you in a year when the machines get ten years, and you get one?
+
+By summer, the trend points to this. A project that keeps a professional busy for more than a month. Handed to a machine. Finished alone.
+
+And in December, you most likely still have the same job.
+
+Both are true. In the same year.
+
+Between the machines' ten years and your one, a gap opens. And that gap may be the most valuable thing you own in twenty twenty-seven.
+
+That opening sentence has an author: Jack Clark. He co-founded a lab that builds and sells these machines. His exact words: "feel like ten times this year." Call it ten years in one.
+
+One man's forecast, with something to sell. So don't believe it. Measure it.
+
+One nonprofit does. It measures the longest task a machine can finish alone. That length doubles about every three and a half months. Do the math for one year: roughly ten times.
+
+So the ten is more than a feeling. On this one yardstick, it is what the trend shows.
+
+Now let two clocks run. Your calendar, month by month. And the machines' clock, if the insiders are right. One rule: every time your calendar turns a page, their clock jumps ten months.
+
+January.
+
+Start at a desk like yours.
+
+Hand a machine a task that would keep a professional busy for a full work week. Today, the best one finishes it alone. In a test. About half the time. [pause]
+
+Some twenty months earlier, the limit was about an hour.
+
+And one insider has already named the finish line. Mustafa Suleyman runs artificial intelligence at Microsoft. His forecast:
+
+Quote card, Mustafa Suleyman: "Human-level performance on most, if not all professional tasks."
+
+He means work done sitting at a computer. And he set a deadline. It runs out in the summer of twenty twenty-seven. But he sells these systems. So ask a man who doubts.
+
+Ege Erdil is a skeptic. His best guess for machines doing all the work: around twenty forty. Yet even he expects this by the end of twenty twenty-seven: a machine that downloads any computer game it has never seen. And plays it through, like a person. His host pushes him.
+
+[CLIP C1]
+Clip, Dwarkesh Patel and Ege Erdil: "Even GTA Six or something?" "End of twenty twenty-seven, probably yes."
+
+And a game is just a program nobody explained to the machine. Whatever finishes any game can, in principle, work any program in your office. No engineer has to connect it first.
+
+So if a machine already finishes a week of desk work in a test, why is your office still full?
+
+Gary Marcus, the insiders' loudest critic, has a blunt answer.
+
+Quote card, Gary Marcus: "My number one prediction is we will not get artificial general intelligence in twenty twenty-seven."
+
+His reason: the machines lack reliability and deep understanding. And he has a public bet running. Ten hard tasks. If machines manage eight of them by the last day of twenty twenty-seven, he pays. If not, his opponent pays ten times as much. Hold on to that date.
+
+The nonprofit's own testers add a warning. Their tests could overestimate what machines do in real work. And where there is no quick right or wrong, machines still seem to judge worse than human experts.
+
+Besides, passing a test is not the same as getting hired. An economist at Google DeepMind explains why the gains from new technology take time to spread. But this one, he expects, will take far less.
+
+[CLIP C2]
+Clip, Alex Imas: "Now, I think it'll be much faster than previous technologies because the way that it works is just extremely different."
+
+Faster. And yet the economists at Goldman Sachs expect, for all of twenty twenty-seven, only "a small effect on the labor market."
+
+Two findings, published one week apart. A machine finishes a week-long task alone. And the people who forecast jobs see almost nothing. [pause]
+
+For this winter, then, your desk stays yours. The machine can do the task. It cannot yet decide which task is worth doing.
+
+End of March. Three months for you. Two and a half years for the machines.
+
+But what happens when the machine no longer waits for the next task, and takes on a whole month of work alone?
+[MID-ROLL]
+
+April.
+
+Take a project that costs a professional a full month. Plan it. Build it. Fix what breaks. Hand it in. Can a machine carry that alone?
+
+First, a voice from outside the labs: a Cambridge professor of machine learning.
+
+[CLIP C3]
+Clip, Neil Lawrence: "Any abstract deductive thinking process that humans have engaged in in the past can now be done by a machine."
+
+That is today. On the yardstick, today means one work week. Now extend the doubling, every three and a half months, stubbornly. In July, the line reaches five full work weeks. Again: in a test, half the time. And there, the testers' scale ends.
+
+The testers also dug out old programming contests. Each had run about three months, with as many as four hundred people on the same puzzle. Then the machines got those puzzles. With forty-eight hours on the clock.
+
+The strongest machines finished ahead of about ninety-seven out of every hundred people. [pause]
+
+To be fair, nobody raced on the same day. The machines were scored against old rankings. And the very best human answers usually still won.
+
+Who are the people at the top? One is Tomas Rokicki. He helped prove that any Rubik's Cube can be solved in twenty moves. He finished in the top three in four of these contests. And in a typical one, only about four people still beat the machine.
+
+Four people. [pause] Is that the year that feels like ten?
+
+On the yardstick, ten times in a year is not the wild case. It is the normal year. The machines have held that pace, and the testers see no clear sign of it speeding up.
+
+The skeptic objects: on messy work that needs a long memory, he does not see ten times a year.
+
+The wild case is something else: the pace itself takes off, because machines start doing the research on machines. Jack Clark thinks that can begin in twenty twenty-seven.
+
+How likely is it? Daniel Kokotajlo, the forecaster with the fastest clock of all, calls that handover "slightly more likely than not" for twenty twenty-seven. Just better than a coin flip.
+
+Erdil, the skeptic, describes the wild case in words that sound like this film's title: "ten years of progress in six months." His odds: one in five at most, within three years.
+
+A group of careful forecasters ran the trend through a model. The chance that the pace even doubles by the end of twenty twenty-seven: about one in eight. Then they asked four of the machines. Their answer: about one in three.
+
+Each of them defines the wild year a little differently. But none says zero, and none says certain. Roughly, the odds lie between one in eight and a coin flip.
+
+Will twenty twenty-seven feel like ten years? For the machines, on that yardstick, a normal year already does. And this one may run faster. For your life, not yet.
+
+End of June. Half a year for you. Five years for the machines.
+
+So if machines really finish month-long projects by summer, why does the bank that forecasts jobs expect almost nothing to happen to your paycheck?
+[MID-ROLL]
+
+July.
+
+Out in the world, the machines' ten years don't land in your office first. They land on a construction site.
+
+In Memphis stands a single data center. It can draw more electric power than the whole city of San Diego uses on average. In twelve months, it grew about fivefold. [pause]
+
+Concrete is the fast part. Bodies are slower. Erdil, the skeptic, expects robots by the end of twenty twenty-seven that manage simple chores, like folding laundry, at about human speed. He compares them to today's software agents, the kind that operate a computer.
+
+[CLIP C4]
+Clip, Ege Erdil: "When you actually have these robots, it will feel like having computer use agents right now."
+
+The hands trail the screen. And the street waits for permits. The European Union's first regular driverless taxi service is planned for Munich, by the end of twenty twenty-seven. At last report, the approvals were still pending.
+
+And the money? About one point eight trillion dollars is forecast to flow into this technology in twenty twenty-seven, worldwide. The Goldman economists call it phase one: an investment boom with, in their words, "only limited productivity gains." Phase two comes later. Companies reorganize. And that is when jobs feel it.
+
+Out here, the ten years arrive at the speed of concrete, permits and hands.
+
+So what about your paycheck?
+
+Here the bank gets specific. A small effect on jobs in twenty twenty-seven. And "more notable effects" in twenty twenty-eight and twenty twenty-nine.
+
+Then ask the man with the fastest clock. Kokotajlo expects the labs to automate their own research first. Everyone else, he argues, comes later.
+
+[CLIP C5]
+Clip, Daniel Kokotajlo: "The thing is that the people will lose their jobs after the superintelligence, not before."
+
+The careful bank and the fastest forecaster agree on the order.
+
+If they are right, the ability arrives in twenty twenty-seven. The consequences follow one to two years later. [pause]
+
+That is the gap.
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody. A gap like this one is where that gets decided. Want that too? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+That gap has a catch.
+
+Remember the economist: he expects this technology to spread much faster than earlier ones. It runs on computers that already sit on every desk. A Goldman economist adds that job disruption "accelerates during cyclical slowdowns." In a bad year, it comes sooner. And in Kokotajlo's own picture, "after" does not come long after "before."
+
+The gap is real. It is not guaranteed. And it has an end.
+
+December. One year for you. Ten for the machines.
+
+So is that slow year your problem, or the most valuable thing you will own?
+[MID-ROLL]
+
+[LÖSUNG]
+It is the most valuable thing you will own. [pause]
+
+Leave the machines' calendar where it hangs. Turn yours back to January. Same year. This time it's yours.
+
+A slow year would only be your problem if you had to outrun the machines. You don't. You only have to get two things done before their work reaches your desk. Be ready. And have your say while the rules are still being written. For both, slow is good news. Slow employers, slow agencies, slow laws: this once, they are your cushion.
+
+Your calendar gets five dates. But January comes first, and January is yours. Three moves.
+
+Picture a Monday in January. Your team gets its first software agent. Somebody has to check what it hands back. Raise your hand.
+
+That is the first move: sit where the checking happens. Review the machine's work, and sign off on it. Because checking is where machines are weak today. Erdil, the skeptic, names a task they still fail at: reviewing someone else's changes without waving a mistake through. And his own swarm of agents, left unsupervised, soon gets nothing real done. Tasks may drift to the machine. Someone still has to answer for the result. This move protects you from a job made only of the tasks that leave first.
+
+But a good seat does not help if a bad year comes first. So the second move: use the quiet year to build a reserve. If the bank is right, twenty twenty-seven is still a normal job market. You may not get a calmer year to set aside a few months of expenses. And to line up a second option: another employer, another skill. Watch one signal: the day your own employer stops hiring beginners. This move protects you from deciding in a hurry, in a downturn.
+
+The third move costs nothing. Ask three questions at work, in writing, before the answers harden into habit. Who checks what the agent does? Who answers for it when it is wrong? And who gets the time it saves? This move protects you from rules written without you.
+
+Now look up from your desk. The whole world faces those same three questions in twenty twenty-seven. And out there, they come with dates.
+
+February. Date one of five.
+
+By early February, as they do every winter, the biggest cloud companies lay out what they plan to spend. Those plans pay for the data centers the machines run on. Boards and investors hold this lever. You can only read it. One bank expects the surge to peak in the first half of the year. Another sees spending level off the year after.
+
+If those plans collapse, the machines' clock slows. But a collapse also threatens a downturn, and a downturn closes your gap early.
+
+In February, then, you learn whether the machines' clock keeps running.
+
+And if it does, one question is left: who decides how fast that clock is allowed to run?
+[MID-ROLL]
+
+June twenty-first. Date two. Geneva.
+
+The exhibition halls of Palexpo host the fifth world summit on artificial intelligence.
+
+Listen to who is asking for limits. The people running fastest. Sam Altman, the head of OpenAI:
+
+[CLIP C6]
+Clip, Sam Altman: "We are going to need common limits about how fast and how far that is allowed to go."
+
+Microsoft's Mustafa Suleyman, the man with the summer deadline, is alarmed at the pace:
+
+Quote card, Mustafa Suleyman: "We've been boiling the frog."
+
+Jack Clark expects outside testing to become unavoidable. And Gary Marcus, their loudest critic, wants a watchdog like the one for medicines. They fight about the ten. On the need for limits, they agree.
+
+Then why doesn't anyone just slow down? Because they are racing each other. Whoever slows down alone, loses. Altman asks for limits while his own company keeps running. That is why this takes one table with all of them at it.
+
+What is needed is plain: a shared limit on the pace, one that outsiders can check. Not one more declaration.
+
+And honestly: a summit is not a treaty. Nobody has to sign anything in Geneva. Governments and lab chiefs hold this lever. But the man with the fastest clock calls a slowdown "substantially possible."
+
+Quote card, Daniel Kokotajlo: "We have a shot."
+
+Whatever gets settled inside the gap becomes the normal case afterwards. But a limit only helps while someone can still read the clock.
+
+July. Date three.
+
+This is the month that stubborn line reaches five work weeks. Watch two things. Did the machines get there? And can the testers still tell?
+
+Because the testers are running out of people. In many fields, they write, it is now hard and expensive to find humans who still outperform the models. Think of the four who still won.
+
+And they describe a case they cannot rule out: progress so fast that "humans are no longer able to meaningfully understand, assess, and react." Not a forecast. The case to prevent.
+
+For now, that case is not here. In the labs' own research, people still supply most of the judgment. But with every doubling, that gets harder to hold.
+
+A start exists. Clark says his lab moved about a hundred technical people onto safety work. Voluntary, so reversible. And the European Union plans its own test capacity for these models, expected to run by twenty twenty-seven. A plan, not yet a test bench.
+
+So say it plainly. Testing by outsiders has to become mandatory in twenty twenty-seven, and paid for. Lawmakers can require it. Labs can open the door.
+
+Today, people can still check the machine. That is what the gap is for.
+
+Limits for the labs are one thing. But what about the machine that reads your job application?
+[MID-ROLL]
+
+December second. Date four. Brussels.
+
+From this day, the European Union puts strict duties on systems that help decide about people. Software that sorts job applications. That scores your credit. That grades exams. Before such a system can be sold there, its makers must assess the risks, keep records, and keep a human watching. The aim: no machine decides about a person unwatched. And an ordinary person can file a complaint.
+
+It does not mean every system already running has been checked. And this date has been pushed back once already. So watch whether it holds.
+
+And if you live somewhere else, watch it anyway. What becomes standard in Brussels, others can copy. Or ignore.
+
+December thirty-first. Date five.
+
+One question from the winter is still open: who is right, the insiders or the critic? Tonight the deadline of his bet runs out. Eight out of ten tasks. One of them should sound familiar: learning new video games within hours. From tonight, a jury can settle it. It may take them months.
+
+You don't have to wait for the verdict. The machines' ten years are disputed. Your one year is not.
+
+So take the insider's advice. Get some sleep. Then mark five dates. [pause]
+
+The machines may move ten years. The world will move one. That gap is yours.
+
+This channel exists for one reason: so that the arrival of superintelligence goes well for everybody, on the machines' clock and on yours. Want that too? Then subscribe.
+
+Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.
+
+Their clock is already running. Yours turns one page at a time. Sleep well.

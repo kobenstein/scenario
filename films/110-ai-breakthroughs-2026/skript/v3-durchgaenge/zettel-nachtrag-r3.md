@@ -1,0 +1,7 @@
+# Nachtrag nach Kritik-Runde 3 (belegte Fakten, die der Kritiker vermisst hat)
+
+**Platz 3 Herculaneum** – CONFIRMED als Lesung (Preprint, Papyrologen haben jede Zeile geprüft) – The scroll, burned by the eruption that buried Pompeii in AD 79, was read from beginning to end without being opened: about 1.4 meters of papyrus, roughly 22 columns of Greek. It is a book on how to live a good life (Stoic ethics), from the 2nd century BC. Every earlier attempt to read it, in the 1800s, in 1969 and in the 1980s, destroyed part of it. This time nobody touched it. More than 600 Herculaneum scrolls are still sealed. [E1]
+
+**Platz 1 Pankreas** – CONFIRMED (Gut, peer-reviewed, Mayo Clinic) – Pancreatic cancer is the one that is almost always found too late. Most people over 40 have had a belly scan for something else, and those scans are still on a server. Caveats (pick ONE short one): retrospective; it wrongly flagged 81 of 430 healthy people; the forward trial has not reported. [E3]
+
+**Platz 2 Riemann, Stand** – The proof was released only as computer code for the proof checker Lean; it compiles and was re-run by independent checkers. Andrew Sutherland (MIT): "Honestly the chance that anything is fishy here is approximately zero." But no human-readable write-up exists yet; the Clay Institute still lists the problem as open and has not paid the million-dollar prize, because its rule is human understanding. Auflösung von „checked but may“: the computer has checked every step, the humans have not yet understood it, and the prize waits for them. [FZ1]

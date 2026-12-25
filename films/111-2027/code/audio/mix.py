@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Film 111 · voice, clips, music and effects become the finished sound: <work>/mix.wav and mix.m4a, -14 LUFS, true peak at most -1 dBTP.
+
+<work>/vo_only.wav, vo_master.wav   the voice alone and with the clips (timeline.py)
+<work>/music/M0.mp3 …               one track per chapter (music/prompts.json)
+<work>/effects.wav                  the effects (sfx/render.py), if there are any yet
+
+The voice is the yardstick. Music lies 12 dB below it, 7 dB lower while somebody speaks and another 8 dB lower under an interview clip.
+Where a track swells under a quiet sentence it is pulled down further, until it lies about 14 dB below that sentence.
+Effects belong to the pauses. Under a sentence they step back until they lie at least 15 dB below it.
+
+usage: mix.py <work_dir>"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, f'{HERE}/sfx')
+from level import SR, good_size, load, lufs, save, weighted  # noqa: E402
+
+WORK = sys.argv[1]
+MUSIC, SPEECH, INTERVIEW, ROOM = -12, -7, -8, 14      # dB, see above
+STEP_BACK, DIP, CLEAR = -7, -6, 15          # effects under a sentence: everything, 1 to 4 kHz on top, distance to the voice
+TARGET, CEILING = -14.0, -1.3               # LUFS, dBTP of the limiter
+
+T = json.load(open(f'{HERE}/timing.json', encoding='utf8'))
+N = int(round(T['duration'] * SR))
+HOP = SR // 100
+
+
+def db(x):
+    return 10 ** (np.asarray(x, float) / 20)
+
+
+def rms(x):
+    return float(np.sqrt(np.mean(x ** 2)) + 1e-12)
+
+
+def curve(values):
+    """100 values per second -> one per sample"""
+    return np.interp(np.arange(N) / SR, np.arange(len(values)) / 100, values).astype(np.float32)[:, None]
+
+
+def track(path):
+    """a sound file, exactly as long as the film"""
+    x = load(path)[:N].astype(np.float32)
+    return np.pad(x, ((0, N - len(x)), (0, 0)))
+
+
+def in_blocks(work, x, block=60 * SR, edge=SR):
+    """apply a short filter to a long sound, one minute at a time"""
+    out = np.empty_like(x)
+    for i in range(0, len(x), block):
+        a, b = max(0, i - edge), min(len(x), i + block + edge)
+        out[i:i + block] = work(x[a:b])[i - a:i - a + block]
+    return out
+
+
+def presence(x):
+    """the part between 1 and 4 kHz, where speech is understood"""
+    size = good_size(len(x))
+    octave = np.log2(np.maximum(np.fft.rfftfreq(size, 1 / SR), 1) / 2000)
+    return np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.clip(2.5 * (1.2 - np.abs(octave)), 0, 1)[:, None], size, axis=0)[:len(x)]
+
+
+def follow(level, up, down):
+    """a hand on the fader: seconds to get 90 % of the way up and down"""
+    y, out = 0.0, np.empty(len(level))
+    for i, x in enumerate(level):
+        y += (x - y) * (1 - np.exp(-.023 / (up if x > y else down)))
+        out[i] = y
+    return out
+
+
+# ---------------------------------------------------------------- the voice, and when somebody speaks
+voice, dry = track(f'{WORK}/vo_master.wav'), track(f'{WORK}/vo_only.wav')
+frames = np.sqrt(np.mean(voice[:N // HOP * HOP].reshape(-1, HOP, 2) ** 2, axis=(1, 2)))
+talks = frames > db(-45)
+on = np.flatnonzero(talks)
+for a, b in zip(on, on[1:]):
+    if b - a < 35:
+        talks[a:b] = True
+mine = np.sqrt(np.mean(dry[:N // HOP * HOP].reshape(-1, HOP, 2) ** 2, axis=(1, 2)))
+SPEAKING = float(np.sqrt(np.mean(mine[mine > db(-40)] ** 2)))
+interview = np.zeros(len(talks))
+for c in T['clips']:
+    interview[int(c['start'] * 100) - 30:int(c['end'] * 100) + 30] = 1
+fader = curve(SPEECH * follow(talks.astype(float), .12, .6) + INTERVIEW * follow(interview, .3, .4))
+
+
+sentences = [(row['start'], row['end']) for row in T['lines']]
+
+
+def quieter(values, seconds=.09):
+    """a gain per sentence as a curve without steps"""
+    trim, k = np.zeros(N // HOP + 1), round(50 * seconds) * 2 + 1
+    for (a, b), v in zip(sentences, values):
+        trim[max(0, int(100 * a) - 4):int(100 * b) + 6] = v
+    return db(curve(np.convolve(np.pad(trim, k // 2, 'edge'), np.ones(k) / k, 'valid')))
+
+
+def distance(over, under):
+    """dB between two sounds, sentence by sentence"""
+    power = lambda x, a, b: 10 * np.log10(np.mean(x[int(a * SR):int(b * SR)] ** 2) + 1e-14)
+    return np.array([power(over, a, b) - power(under, a, b) for a, b in sentences])
+
+
+heard = in_blocks(weighted, voice)
+
+
+# ---------------------------------------------------------------- music
+def even(x):
+    """ride the level of a track: the tracks swell and fall by 20 dB on their own, under a voice they should not"""
+    h = SR // 50
+    box = np.ones(125) / 125
+    level = np.sqrt(np.convolve(np.add.reduceat(np.mean(x ** 2, axis=1), np.arange(0, len(x), h)) / h, box, 'same') + 1e-12)
+    usual = np.median(level)
+    first = np.argmax(level > usual * db(-14)) * h      # some tracks start with seconds of near silence
+    gain = np.convolve(np.pad(np.clip(usual / level, db(-9), db(9)), 62, 'edge'), box, 'valid')
+    return (x * np.interp(np.arange(len(x)), np.arange(len(gain)) * h, gain)[:, None])[first:], usual
+
+
+def long_enough(x, need, usual):
+    """a track that is too short starts again under its own end, three seconds long; its last chord is left out for that"""
+    if len(x) >= need:
+        return x
+    seconds = np.sqrt(np.mean(x[:len(x) // SR * SR].reshape(-1, SR, 2) ** 2, axis=(1, 2)))
+    end = 1 + np.flatnonzero(seconds > usual * db(-6))[-1]
+    x, k = x[:end * SR], 3 * SR
+    down = np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+    return np.concatenate([x[:-k], x[-k:] * down + x[:k] * down[::-1], x[k:]])[:need]
+
+
+chapters = list(T['levels'].items())
+starts, fades = [0.0], [2.0]
+for (_, before), (_, chapter) in zip(chapters, chapters[1:]):
+    cut = [m['studio_time'] for m in T['midrolls'] if before['end'] - .1 <= m['studio_time'] <= chapter['start']]
+    starts.append(cut[0] if cut else chapter['start'] - .6)
+    fades.append(1.4 if cut else 3.0)
+music = np.zeros((N, 2), np.float32)
+for i, start in enumerate(starts):
+    x, usual = even(load(f'{WORK}/music/M{i}.mp3'))
+    a, last = int(start * SR), i + 1 == len(starts)
+    need = N - a if last else int((starts[i + 1] + fades[i + 1]) * SR) - a
+    x = x[-need:] if last and len(x) > need else long_enough(x, need, usual)      # the last track ends with the film
+    x = np.pad(x[:need], ((0, need - len(x[:need])), (0, 0))) * SPEAKING * db(MUSIC) / rms(x)
+    k = int(fades[i] * SR)
+    x[:k] *= np.sin(np.linspace(0, np.pi / 2, k))[:, None]
+    if not last:
+        k = int(fades[i + 1] * SR)
+        x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+    else:
+        k = 6 * SR
+        x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))[:, None]
+    music[a:a + need] += x.astype(np.float32)
+music *= db(fader)
+music *= quieter(np.minimum(0, distance(heard, in_blocks(weighted, music)) - ROOM), 1.5).astype(np.float32)
+
+
+# ---------------------------------------------------------------- effects
+effects = np.zeros((N, 2), np.float32)
+if os.path.exists(f'{WORK}/effects.wav'):
+    effects = track(f'{WORK}/effects.wav')
+    gate = np.zeros(N, np.float32)
+    for a, b in sentences:
+        i, j = max(0, int((a - .06) * SR)), min(N, int((b + .10) * SR))
+        t = np.arange(i, j) / SR
+        gate[i:j] = np.maximum(gate[i:j], np.clip((t - a + .06) / .12, 0, 1) * np.clip((b + .10 - t) / .14, 0, 1))
+    gate = (gate * gate * (3 - 2 * gate))[:, None]
+    middle = in_blocks(presence, effects)
+    effects = effects * db(STEP_BACK * gate).astype(np.float32) - middle * (1 - db(DIP)).astype(np.float32) * db(STEP_BACK).astype(np.float32) * gate
+    effects *= quieter(np.minimum(0, distance(heard, in_blocks(weighted, effects)) - CLEAR)).astype(np.float32)
+
+
+# ---------------------------------------------------------------- master
+def measure(path):
+    log = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('Summary:')[1]
+    return [float(re.search(p, log)[1]) for p in (r'I:\s+(-?[\d.]+)', r'Peak:\s+(-?[\d.]+)', r'LRA:\s+([\d.]+)')]
+
+
+mix = voice + music + effects
+gain = 12.0
+for _ in range(6):
+    save(f'{WORK}/mix.wav', mix * db(gain), f'aresample=192000,alimiter=limit={db(CEILING):.4f}:level=false:attack=2:release=80')
+    loud, peak, span = measure(f'{WORK}/mix.wav')
+    if abs(loud - TARGET) < .06:
+        break
+    gain += TARGET - loud
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{WORK}/mix.wav', '-af', 'alimiter=limit=0.84:level=false:attack=1:release=50', '-c:a', 'aac', '-b:a', '256k', f'{WORK}/mix.m4a'], check=True)
+
+print('how far music and effects lie below the voice, dB: middle sentence, closest sentence')
+under = [distance(heard, in_blocks(weighted, x)) for x in (music, effects)]
+for (key, _), start in zip(chapters, starts):
+    rows = np.array([i for i, row in enumerate(T['lines']) if row['sec'] == key])
+    close = [(np.median(d[rows]), d[rows].min(), T['lines'][rows[d[rows].argmin()]]['id']) for d in under]
+    print(f'{key}  music from {start:6.1f} s  ' + '   '.join(f'{m:5.1f} {c:5.1f} at {name}' for m, c, name in close))
+print(f"mix.wav {loud} LUFS, true peak {peak} dBTP, range {span} LU · mix.m4a true peak {measure(f'{WORK}/mix.m4a')[1]} dBTP")

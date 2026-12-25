@@ -1,0 +1,337 @@
+{
+ "_comment": "Film 110, V4: the interview clips in film order. Only this file is kept by hand; clips.py makes the sound cuts, clip_cues.json (subtitle times) and clips_cfg.json (names for the picture) from it. in/out = time in the source video, file_in/file_out = seconds in the private download. view: crop [x, y, w, h] of the source shown in full, tile = the portrait window of the speaker, set on the night ground, audio = never on screen in the source, so the film shows a drawn quote card.",
+ "clips": [
+  {
+   "id": "C1",
+   "speaker": "Gašper Beguš",
+   "role": "Linguist, UC Berkeley · Project CETI",
+   "year": "2026",
+   "src": "American Cetacean Society · Sep 2026",
+   "source_title": "Dr. Gasper Begus, \"AI-Driven Discovery: Vowels and Diphthongs in Cetacean Communications\"",
+   "channel": "American Cetacean Society San Francisco Bay Chapter",
+   "url": "https://www.youtube.com/watch?v=IvLRdEbecqs",
+   "date": "2026-10-03",
+   "in": "00:23:57.760",
+   "out": "00:24:02.000",
+   "file": "C1.mp4",
+   "file_in": 3.66,
+   "file_out": 7.9,
+   "view": {
+    "crop": [
+     1579,
+     1,
+     305,
+     172
+    ]
+   },
+   "cues": [
+    "And what we found",
+    "is actually that these clicks",
+    "are not clicks."
+   ],
+   "said": [
+    "um and what we found",
+    "is actually that these clicks",
+    "are not clicks"
+   ],
+   "transcript": "And what we found is actually that these clicks are not clicks.",
+   "heard": "Um, and what we found is actually that these clicks are not clicks.",
+   "einordnung": "Then Gašper Beguš, a linguist at Berkeley, let his software listen. It took away the one thing everyone was sure about.",
+   "burned": false,
+   "ampel": "gelb",
+   "ampel_note": "Vortrag eines gemeinnützigen Vereins (Webinar), kein Uni-Kanal; licensedContent=false; im Untertitel keine Musik markiert",
+   "fair_use": {
+    "1_kommentiert": "ja: der Satz dreht 'Nothing more' um, die Erzählung löst mit 'vowels' auf",
+    "2_kurz_kein_kern": "ja: ~5 s von 76 min",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: er meint, die Klicks sind vokalähnliche Laute (folgender Satz im Original); das sagt das Skript wenige Sätze später"
+   },
+   "skandal": "keiner (Suche 23.12.2026)"
+  },
+  {
+   "id": "C4",
+   "speaker": "Tekedra Mawakana",
+   "role": "Co-CEO, Waymo",
+   "year": "2026",
+   "src": "Stanford GSB · 2026",
+   "source_title": "Tekedra Mawakana, Co-CEO of Waymo: Building a Safer Way Home",
+   "channel": "Stanford Graduate School of Business",
+   "url": "https://www.youtube.com/watch?v=j_7X7WZcCx8",
+   "date": "2026-06-05",
+   "in": "00:00:39.200",
+   "out": "00:00:45.560",
+   "file": "C4.mp4",
+   "file_in": 12.5,
+   "file_out": 18.86,
+   "view": {},
+   "cues": [
+    "Every person I'd ever met",
+    "would say to me,",
+    "\"My cell phone constantly drops.",
+    "How is this gonna work?\""
+   ],
+   "said": [
+    "every person i'd ever met",
+    "would say to me",
+    "my cell phone constantly drops",
+    "how is this gonna work"
+   ],
+   "transcript": "Every person I'd ever met would say to me, \"My cell phone constantly drops. How is this gonna work?\"",
+   "heard": "... for people to trust technology, given that every person I'd ever met would say to me, \"My cell phone constantly drops. How is this gonna work?\"",
+   "einordnung": "Tekedra Mawakana helps run the company behind it, so she knows what you're about to say.",
+   "burned": false,
+   "ampel": "gruen",
+   "ampel_note": "Uni-Kanal (Stanford GSB, View From The Top); licensedContent=false",
+   "fair_use": {
+    "1_kommentiert": "ja: Zweifel, danach beantwortet die Erzählung ihn mit den Fahrtenzahlen",
+    "2_kurz_kein_kern": "ja: ~14 s von 49 min, Antwort auf die Einstiegsfrage",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: es geht um das Vertrauen der Leute in die Technik"
+   },
+   "skandal": "kein aktueller Skandal; ältere Kritik an ihrer Äußerung zu tödlichen Unfällen (TechCrunch Disrupt 2025)",
+   "cut": "V4: starts in the dip between \"that\" and \"every\" (12.46 to 12.57 s); the half sentence before it (\"given that\") is left out, the meaning stays."
+  },
+  {
+   "id": "C2",
+   "speaker": "Catherine Brownstein",
+   "role": "Geneticist, Boston Children's Hospital",
+   "year": "2026",
+   "src": "OpenAI Forum · Aug 2026",
+   "source_title": "How AI Helps Solve Medical Mysteries at Boston Children's Hospital | OpenAI Forum",
+   "channel": "OpenAI",
+   "url": "https://www.youtube.com/watch?v=SJJBPwlPpww",
+   "date": "2026-08-04",
+   "in": "00:36:06.365",
+   "out": "00:36:14.525",
+   "file": "C2.mp4",
+   "file_in": 3.765,
+   "file_out": 11.925,
+   "view": {
+    "crop": [
+     1030,
+     556,
+     718,
+     404
+    ]
+   },
+   "cues": [
+    "When we had given it",
+    "20 solved cases",
+    "and it got 19 correct,",
+    "but when we looked at the one",
+    "that hadn't gotten correct,",
+    "we were wrong."
+   ],
+   "said": [
+    "when we had given it um uh",
+    "twenty solved cases",
+    "and it got nineteen correct",
+    "but when we looked at the one",
+    "that hadn't gotten correct",
+    "we were wrong"
+   ],
+   "transcript": "When we had given it 20 solved cases and it got 19 correct, but when we looked at the one that hadn't gotten correct, we were wrong.",
+   "heard": "When we had given it, um, uh, 20 solved cases and it got 19 correct. But when we looked at the one that hadn't gotten correct, we were wrong.",
+   "einordnung": "First, a geneticist named Catherine Brownstein tested it on cases where she already had the answers. One of them didn't match.",
+   "burned": false,
+   "ampel": "gruen",
+   "ampel_note": "offizieller OpenAI-Kanal (OpenAI Forum); licensedContent=false; Handy-Klingelton erst bei ~37:54, außerhalb des Fensters",
+   "fair_use": {
+    "1_kommentiert": "ja: belegt, dass die Maschine sogar eine Lücke der Fachleute fand",
+    "2_kurz_kein_kern": "ja: ~9 s von 39:32, eine Antwort in der Fragerunde",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: im Original folgt, dass die Fachleute nur eine von zwei Ursachen gesehen hatten und die Maschine beide; 'we were wrong' sind ihre eigenen Worte"
+   },
+   "skandal": "keiner (Suche 23.12.2026)"
+  },
+  {
+   "id": "C5",
+   "speaker": "Kevin Buzzard",
+   "role": "Imperial College London",
+   "year": "2026",
+   "src": "aboutlogic podcast · Dec 2026",
+   "source_title": "AI Formalized Fermat's Last Theorem. Now What? | Kevin Buzzard | aboutlogic #26",
+   "channel": "aboutlogic",
+   "url": "https://www.youtube.com/watch?v=FapDpeOoumA",
+   "date": "2026-12-02",
+   "in": "00:02:23.950",
+   "out": "00:02:29.500",
+   "file": "C5.mp4",
+   "file_in": 3.05,
+   "file_out": 8.6,
+   "view": {
+    "tile": [
+     656,
+     53,
+     608,
+     817
+    ]
+   },
+   "cues": [
+    "I was, I was over the moon",
+    "because it saved me a job, right?",
+    "It was great."
+   ],
+   "said": [
+    "i was i was over the moon",
+    "because it saved me a job right",
+    "it was great"
+   ],
+   "transcript": "I was, I was over the moon because it saved me a job, right? It was great.",
+   "heard": "I was, I was over the moon because it saved me a job, right? It was great.",
+   "einordnung": "Kevin Buzzard, a mathematician in London, was rewriting that proof so a computer could check it. … You might expect him to be a little heartbroken.",
+   "burned": false,
+   "ampel": "gelb",
+   "ampel_note": "unabhängiger Podcast; licensedContent=true: Content-ID-Risiko",
+   "fair_use": {
+    "1_kommentiert": "ja",
+    "2_kurz_kein_kern": "ja, mit Hinweis: der Satz ist auch der Teaser der Folge (0:00); ~5 s von 70 min",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: Kontext ±30 s, er arbeitet weiter an einer Lern-Website zum Beweis; die Freude ist echt, der Ton heiter"
+   },
+   "skandal": "keiner"
+  },
+  {
+   "id": "C6",
+   "speaker": "Mary",
+   "role": "First Paradromics participant",
+   "year": "2026",
+   "src": "Paradromics · Sep 14, 2026",
+   "source_title": "Paradromics' First Participant: Real-Time Speech",
+   "channel": "Paradromics",
+   "url": "https://www.youtube.com/watch?v=BOYepHpDAns",
+   "date": "2026-09-14",
+   "in": "00:01:02.506",
+   "out": "00:01:09.471",
+   "file": "C6.mov",
+   "file_in": 0.0,
+   "file_out": 4.9635,
+   "view": {},
+   "cues": [
+    "I love the change of seasons",
+    "in Michigan, and my favorite one",
+    "is the fall."
+   ],
+   "said": [
+    "i love the change of seasons",
+    "in michigan and my favorite one",
+    "is the fall"
+   ],
+   "transcript": "I love the change of seasons in Michigan, and my favorite one is the fall.",
+   "heard": "I love the change of seasons in Michigan, and my favorite one is the fall.",
+   "einordnung": "This is Mary, speaking through the chip.",
+   "burned": true,
+   "ampel": "gruen",
+   "ampel_note": "offizieller Firmenkanal; licensedContent=false; keine [music]-Marken im ganzen Untertitel",
+   "fair_use": {
+    "1_kommentiert": "ja",
+    "2_kurz_kein_kern": "ja: ~8 s von 4:41; nicht der erste Satz (der Höhepunkt 'Okay, I have a lot to say.' bleibt im Skript als Zitat)",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja"
+   },
+   "skandal": "Privatperson, nur Vorname wie im Skript",
+   "cut": "C6.mov = two parts of the download (C6.mp4, 23.976 fps), cut on frames, picture and sound together: 1.006-1.882 s (Mary, up to the source's own cut to the laptop) + 3.884-7.971 s (the laptop with her decoded sentence; the chip voice 4.07-7.72 s). Left out: 2.0 s of the silent laptop shot. Mary is on screen only 0-1.88 s of the window; from 10.64 s a researcher is on screen."
+  },
+  {
+   "id": "C7",
+   "speaker": "Martin Bridson",
+   "role": "President, Clay Mathematics Institute",
+   "year": "2026",
+   "src": "Numberphile · Nov 2026",
+   "source_title": "What next for the Millennium Prizes? - Numberphile",
+   "channel": "Numberphile",
+   "url": "https://www.youtube.com/watch?v=pPIfPh8VCcI",
+   "date": "2026-11-30",
+   "in": "00:16:01.280",
+   "out": "00:16:10.650",
+   "file": "C7.mp4",
+   "file_in": 2.88,
+   "file_out": 12.25,
+   "view": {
+    "audio": true
+   },
+   "cues": [
+    "We have a Lean verification",
+    "that says the Riemann hypothesis",
+    "is solved, is true,",
+    "but we don't have a human",
+    "understanding of why that is yet."
+   ],
+   "said": [
+    "we have a lean verification",
+    "that says the the riemann hypothesis",
+    "is is solved is true",
+    "but we don't have a human",
+    "understanding of of why that is yet"
+   ],
+   "transcript": "We have a Lean verification that says the Riemann hypothesis is solved, is true, but we don't have a human understanding of why that is yet.",
+   "heard": "We have a Lean verification that says the, the Riemann hypothesis is, is solved, is true, but we don't have a human understanding of, of why that is yet.",
+   "einordnung": "Martin Bridson runs the institute that would pay it, so he's the one to ask where that leaves us.",
+   "burned": false,
+   "ampel": "gelb",
+   "ampel_note": "unabhängiger Creator; licensedContent=true: Content-ID-Risiko; keine Musik markiert",
+   "fair_use": {
+    "1_kommentiert": "ja",
+    "2_kurz_kein_kern": "ja: ~9 s von 23:46",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: Kontext ±30 s, Wehmut, dass die Maschinen dem menschlichen Verstehen voraus sind"
+   },
+   "skandal": "keiner"
+  },
+  {
+   "id": "C8",
+   "speaker": "Ajit Goenka",
+   "role": "Radiologist, Mayo Clinic",
+   "year": "2026",
+   "src": "Plain English podcast · May 2026",
+   "source_title": "One of the Deadliest Cancers in America May Have Met Its Match | Plain English",
+   "channel": "Plain English with Derek Thompson",
+   "url": "https://www.youtube.com/watch?v=fjCf1dYe8NY",
+   "date": "2026-05-05",
+   "in": "00:23:27.450",
+   "out": "00:23:37.950",
+   "file": "C8.mp4",
+   "file_in": 3.25,
+   "file_out": 13.75,
+   "view": {
+    "tile": [
+     1100,
+     15,
+     800,
+     965
+    ]
+   },
+   "cues": [
+    "So that is the challenge",
+    "with pancreas cancer,",
+    "is that it does not scream.",
+    "It whispers.",
+    "And so this is what we are trying",
+    "to do, is that we are trying",
+    "to amplify that whisper."
+   ],
+   "said": [
+    "so that is the challenge",
+    "with pancreas cancer",
+    "is that it does not scream",
+    "it whispers",
+    "and so this is what we are trying",
+    "to do is that we are trying",
+    "to amplify that whisper"
+   ],
+   "transcript": "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper.",
+   "heard": "So that is the challenge with pancreas cancer, is that it does not scream. It whispers. And so this is what we are trying to do, is that we are trying to amplify that whisper.",
+   "einordnung": "Ajit Goenka, a radiologist at the Mayo Clinic, has a way of describing this cancer that stays with you.",
+   "burned": false,
+   "ampel": "gelb",
+   "ampel_note": "Podcast (Spotify/The Ringer); licensedContent=true: Content-ID-Risiko; kein offizielles Mayo-Video gefunden (Suche 23.12.)",
+   "fair_use": {
+    "1_kommentiert": "ja",
+    "2_kurz_kein_kern": "ja: ~10 s von 42:48",
+    "3_ersetzt_nicht": "ja",
+    "4_sinn_bleibt": "ja: Kontext ±30 s, mit Symptomen ist es meist zu spät; das 'Flüstern' sind die frühen, unauffälligen Zeichen"
+   },
+   "skandal": "keiner"
+  }
+ ]
+}
