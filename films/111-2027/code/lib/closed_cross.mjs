@@ -64,38 +64,46 @@ function onFront(ctx, on, size, along, across, out, draw) {
   });
 }
 
-/** One lamp on the front: a round housing with a glass, dark or lit */
+const EMBER = '#d9803a';
+/** A colour on its way from dark to lit: it glows amber first, never grey. share 0..1 */
+function warming(dark, bright, share) {
+  if (share <= 0.45) return mixHex(dark, EMBER, share / 0.45);
+  return mixHex(EMBER, bright, (share - 0.45) / 0.55);
+}
+
+/** One lamp on the front: a round housing with a glass, lit 0 = dark … 1 = full */
 function lampOn(ctx, on, size, along, lit) {
   const share = Math.round(clamp(lit) * 12) / 12;
+  const r = LAMP.r;
+  const disc = (reach) => (c) => c.arc(0, 0, reach * r, 0, 7);
+  const ring = warming('#6a73d2', '#ffd98e', 0.9 * share);
+  const glass = warming('#1d2369', '#ffe9b4', share);
   onFront(ctx, on, size, along, 0, 0.06, (c) => {
-    const disc = (r) => (q) => q.arc(0, 0, r, 0, 7);
-    const r = LAMP.r;
-    form(c, disc(1.2 * r), STEEL.under);
-    form(c, disc(1.08 * r), mixHex('#6a73d2', '#ffd98e', 0.8 * share), sh(r, -r, -0.5 * r, 0.5 * r, mixHex('#262c80', '#c97a3c', share), 0.9));
-    form(c, disc(0.86 * r), mixHex('#1d2369', '#ffe9b4', share), share < 1 && sh(-r, 0.7 * r, 0.1 * r, -0.2 * r, '#7f88e4', 0.8 * (1 - share)), share > 0 && orb(0, 0, 0.95 * r, '#ffffff', share));
+    form(c, disc(1.2), STEEL.under);
+    form(c, disc(1.08), ring, sh(r, -r, -0.5 * r, 0.5 * r, mixHex('#262c80', '#a8582c', share), 0.9));
+    form(c, disc(0.86), glass,
+      share < 1 && sh(-r, 0.7 * r, 0.1 * r, -0.2 * r, '#7f88e4', 0.8 * (1 - share)),
+      share > 0 && orb(0, 0, 0.95 * r, '#ffffff', share));
   });
 }
 
-/** The ground light, the glow of single lamps and of the whole X */
+/** The light in the air: around each lamp, and around the whole X */
 function shine(ctx, stands, lights, strength) {
   const mean = lights.reduce((sum, { lit }) => sum + lit, 0) / lights.length;
   if (mean <= 0 || strength <= 0) return;
-  const [mx, my, k] = stands.to(stands.front(MIDDLE, 0, 0));
-  const px = k * stands.size;
-  const share = strength * mean;
-  halo(ctx, mx, my, 13 * px, P.amber, 0.42 * share, { grain: 0.3 });
+  const [x, y, k] = stands.to(stands.front(MIDDLE, 0, 0));
+  halo(ctx, x, y, 13 * k * stands.size, '#d9785c', 0.36 * strength * mean, { grain: 0.3 });
   for (const { along, frame, lit } of lights) {
     if (lit <= 0) continue;
-    const [x, y, own] = frame.on([0.2, along, 0]);
-    halo(ctx, x, y, 2.1 * own * stands.size, '#ffb765', 0.8 * lit * strength, { grain: 0 });
-    halo(ctx, x, y, 0.95 * own * stands.size, '#fff4d2', 0.75 * lit * strength, { grain: 0 });
+    const [lx, ly, near] = frame.on([0.2, along, 0]);
+    halo(ctx, lx, ly, 2.1 * near * stands.size, '#ffb765', 0.8 * lit * strength, { grain: 0 });
+    halo(ctx, lx, ly, 0.95 * near * stands.size, '#fff4d2', 0.75 * lit * strength, { grain: 0 });
   }
 }
 
 /** The frame on the ground: a heavy beam with two blocks, four long feet, the rams behind the X */
 function frameBehind(ctx, stands, rim) {
   const { to, front, from, size } = stands;
-  const px = to([0, 0, 0])[2] * size;
   const bar = (a, b, wide, tone, lit) => {
     const [p, q] = [to(a), to(b)];
     if (Math.min(p[3], q[3]) < 0.05) return;
@@ -116,7 +124,7 @@ function frameBehind(ctx, stands, rim) {
     bar(foot, middle, 0.27, '#232978', rim[0]);
   }
   for (const side of [-1, 1]) bar(front(0.1, side * 2.5, -BEAM.thick), front(MIDDLE, side * 0.15, -BEAM.thick), 0.2, STEEL.side, rim[0]); // two struts carry the middle
-  if (px > 0) bar(front(0.12, -4.7, -0.3), front(0.12, 4.7, -0.3), 0.24, '#20267a', STEEL.edge);
+  bar(front(0.12, -4.7, -0.3), front(0.12, 4.7, -0.3), 0.24, '#20267a', STEEL.edge); // the axle
 }
 function frameBefore(ctx, stands, rim, lit) {
   const { to, from } = stands;
@@ -133,6 +141,29 @@ function frameBefore(ctx, stands, rim, lit) {
     form(ctx, circlePts(hx, hy, r, 24), '#aab2f4', sh(hx + r, hy + r, hx - 0.4 * r, hy - 0.4 * r, '#3b42a2', 0.9));
     form(ctx, circlePts(hx, hy, 0.4 * r, 14), STEEL.side);
   }
+}
+
+/** One of the two long beams. arm 0 = it leans to the right, 1 = to the left · warm 0..0.5 = how much of its own light lies on the steel */
+function beam(ctx, { on, from }, arm, rim, warm) {
+  const { long, half, thick } = BEAM;
+  const lit = 2 * warm;
+  const sunny = (arm === 0) === (rim[1] > 0) ? 'right' : 'left';
+  const across = (hex, alpha, share) => (q) => sh(q[1][0], q[1][1], mix(q[1][0], q[0][0], share), mix(q[1][1], q[0][1], share), hex, alpha);
+  const towards = (hex, alpha, share) => (q) => sh(q[0][0], q[0][1], mix(q[0][0], q[1][0], share), mix(q[0][1], q[1][1], share), hex, alpha);
+  const flank = (which) => {
+    if (which === sunny || (which === 'top' && sunny === 'right')) return [mixHex(rim[0], '#ffffff', 0.15), towards(STEEL.side, 0.6, 0.8)];
+    return [which === 'right' ? STEEL.side : '#5e66ca'];
+  };
+  box(ctx, on, from, [[-thick, 0], [-long, long], [-half, half]], {
+    out: [mixHex(STEEL.front, '#a4553a', 0.8 * lit), across(STEEL.deep, 0.85, 0.8), towards(mixHex(STEEL.edge, '#ffcf90', lit), 0.5, 0.35)],
+    right: flank('right'), left: flank('left'), top: flank('top'), bottom: [STEEL.deep],
+  });
+  const strip = (a, b, tone, alpha) => { // the front has a raised edge on both sides
+    const quad = [[-long, a], [long, a], [long, b], [-long, b]].map(([along, over]) => on([0.02, along, over]));
+    if (quad.every((point) => point[3] > 0.05)) form(ctx, quad.map(([x, y]) => [x, y]), rgba(tone, alpha));
+  };
+  strip(-half, -half + 0.09, mixHex(STEEL.edge, '#ffdca4', lit), 0.95);
+  strip(half - 0.07, half, mixHex('#4a52b8', '#d99a68', lit), 0.9);
 }
 
 /** The shadow of the X on the ground. ray = [x, y, z] the way the light goes (y < 0), in the world */
@@ -177,27 +208,7 @@ export function closedCross(ctx, see, { at = [0, 0], turn = 0, high = 12, up = 1
     halo(ctx, fx, fy, 13 * k * stands.size, P.amber, 0.6 * mean * glow, { flat: 0.24, grain: 0.35 });
   }
   frameBehind(ctx, stands, rim);
-  for (const arm of [1, 0]) { // two long beams, one over the other
-    const { on, from } = frames[arm];
-    const across = (hex, alpha, share) => (q) => sh(q[1][0], q[1][1], mix(q[1][0], q[0][0], share), mix(q[1][1], q[0][1], share), hex, alpha);
-    const towards = (hex, alpha, share) => (q) => sh(q[0][0], q[0][1], mix(q[0][0], q[1][0], share), mix(q[0][1], q[1][1], share), hex, alpha);
-    const flank = (which) => {
-      const upper = which === 'top' || (arm === 0 ? which === 'left' : which === 'left');
-      const sunny = (arm === 0) === (rim[1] > 0) ? which !== 'left' : which === 'left';
-      return sunny ? [mixHex(rim[0], '#ffffff', 0.15), towards(STEEL.side, 0.6, 0.8)] : [upper ? '#5e66ca' : STEEL.side];
-    };
-    box(ctx, on, from, [[-BEAM.thick, 0], [-BEAM.long, BEAM.long], [-BEAM.half, BEAM.half]], {
-      out: [mixHex(STEEL.front, '#7a4a5c', warm), across(STEEL.deep, 0.85, 0.8), towards(mixHex(STEEL.edge, '#ffcf90', 2 * warm), 0.5, 0.35)],
-      right: flank('right'), left: flank('left'), top: flank('top'), bottom: [STEEL.deep],
-    });
-    // the front has a raised edge on both sides, and a joint between every two lamps
-    const strip = (a, b, tone, alpha) => {
-      const quad = [on([0.02, -BEAM.long, a]), on([0.02, BEAM.long, a]), on([0.02, BEAM.long, b]), on([0.02, -BEAM.long, b])];
-      if (quad.every((point) => point[3] > 0.05)) form(ctx, quad.map(([x, y]) => [x, y]), rgba(tone, alpha));
-    };
-    strip(-BEAM.half, -BEAM.half + 0.09, mixHex(STEEL.edge, '#ffdca4', 2 * warm), 0.95);
-    strip(BEAM.half - 0.07, BEAM.half, mixHex('#4a52b8', '#d99a68', 2 * warm), 0.9);
-  }
+  for (const arm of [1, 0]) beam(ctx, frames[arm], arm, rim, warm); // two long beams, one over the other
   onFront(ctx, frames[0].on, stands.size, 0, 0, 0.03, (c) => { // the plate that holds the beams together
     const plate = Array.from({ length: 8 }, (_, i) => { const a = ((i + 0.5) / 8) * 2 * Math.PI; return [1.02 * Math.cos(a), 1.02 * Math.sin(a)]; });
     form(c, plate, mixHex('#3a419e', '#9a6a62', warm), sh(1, -1, -0.4, 0.4, STEEL.deep, 0.85));
