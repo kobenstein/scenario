@@ -24,7 +24,7 @@ for (const [a, b] of home) { if (a > at) open.push([at, a]); at = b; }
 if (at < job.to) open.push([at, job.to]);
 const piece = open.reduce((n, [a, b]) => n + b - a, 0) / (job.machines ?? 20);
 const cloud = open.flatMap(([a, b]) => { const n = Math.max(1, Math.round((b - a) / piece)); return Array.from({ length: n }, (_, i) => [i ? a + Math.round((b - a) * i / n) : a, i === n - 1 ? b : a + Math.round((b - a) * (i + 1) / n)]); });
-const render = ([a, b], out) => execFileSync('node', ['render.mjs', '--from', `${a}`, '--to', `${b}`, '--jobs', '4', ...(job.args ?? []), '--out', path.resolve(out)], { cwd: code, stdio: ['ignore', 'inherit', 'inherit'] });
+const render = ([a, b], out) => execFileSync('node', ['render.mjs', '--from', `${a}`, '--to', `${b}`, '--jobs', '4', ...(job.args ?? []), '--out', path.resolve(out)], { cwd: code, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, STRICT: '1' } }); // STRICT: a scene that does not load or draw stops the machine, it never leaves a hole in the film
 const name = (i) => `part-${String(i).padStart(3, '0')}.mp4`;
 
 if (mode === 'plan') console.log(`parts=${JSON.stringify(cloud.map((_, i) => i))}`);

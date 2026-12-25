@@ -1,1 +1,1 @@
-{ "from": 0, "to": 1110.375, "args": ["--scale", ".5", "--blur"], "home": [[474, 500]], "machines": 20, "note": "preview 3 after the second round of repairs, 25 Dec 07:30" }
+{ "from": 0, "to": 1110.375, "args": ["--scale", ".5", "--blur"], "home": [[474, 500]], "machines": 20, "note": "preview 4: all scenes load on the machines, ffmpeg from the npm registry, 25 Dec 08:00" }

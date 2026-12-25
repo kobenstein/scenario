@@ -131,40 +131,40 @@ H.35	E	Bei „The end.“ reißt das Papier von selbst auf, hinter dem Riss steh
 2.50	S	Das Büro über der Apotheke, der Kalender an der Wand zeigt noch MONDAY	N
 2.51	M	Ein bildhoher Stapel dunkelblauer Aktenmappen von der Kante im Streiflicht, „LAW“ in Gold auf einem Reiter. Die goldene Linie aus dem Kalendereck legt sich zwischen zwei Mappen, das Papier reißt dort auf, eine Person in Robe greift ins Licht	N*MR
 2.52	E	Wintermorgen: Das Kalenderblatt „FEBRUARY 2026 · 3 · TUESDAY“ segelt groß an einer Wand aus Gesetzbänden herunter, die Kamera fällt mit und zieht dann weit zurück. Die Wand ist das Bein eines Riesen aus Büchern, der über den verschneiten Dächern steht	N
-2.53	E	Derselbe Ort, eine Fahrt: Ein Gesetzband bricht aus dem Bein, stürzt in die Stadt und wirbelt Schnee auf, der Riese wankt. „−18% IN ONE DAY“, klein „Thomson Reuters · Feb 3, 2026 · Reuters“, sein Schatten liegt lang über den Häusern	*
+2.53	E	Derselbe Ort, eine Fahrt: Der Riese steht in der Mitte. Aus beiden Beinen brechen sieben von siebzehn Bänden, darunter TORTS, das auf uns zufliegt; er sackt um ein Fünftel ab und bleibt so. Eine gestrichelte Linie zeigt die alte Höhe, ein Pfeil den Verlust. „−18% IN ONE DAY“, klein „Thomson Reuters · Feb 3, 2026 · Reuters“, sein Schatten liegt lang über den Häusern	*
 2.54	E	Die Kamera stürzt am Riesen entlang bis zu seinen Füßen: ein winziger Stecker steckt im untersten Band, von ihm laufen cyan Risse hinauf, sein Kabel führt durch den Schnee	*
 2.55	E	Der Stecker groß, darauf „PLUG-IN“	B
-2.56	E	Am anderen Ende des Kabels, der Riese steht klein hinten: eine Steckerleiste im Schnee führt zu einem dunklen Pult „ASSISTANT“ mit dem Stein. Fünf Stecker klicken nacheinander ein: SALES, FINANCE, DATA, MARKETING, LEGAL, klein „Anthropic plug-ins · Jan 30, 2026“	N
-2.57	E	LEGAL glüht auf, das Licht läuft im Kabel weiter zum Fuß des Riesen	B
+2.56	E	Am anderen Ende des Kabels, der geschrumpfte Riese steht klein hinten: eine Steckerleiste im Schnee führt zu einem niedrigen, breiten Pult, vorn darauf „ASSISTANT“, auf der Schräge der Stein. Fünf Stecker klicken nacheinander ein: SALES, FINANCE, DATA, MARKETING, LEGAL, klein „Anthropic plug-ins · Jan 30, 2026“	N
+2.57	E	LEGAL glüht auf, ein dickes Stück cyan Licht läuft im Kabel zum Fuß des Riesen, noch ein Buch fällt aus ihm in den Schnee	B
 2.58	E	Eine Reihe großer Kalenderblätter, alle TUESDAY, steht an einer Straße bis zum Horizont, wir fahren an ihnen vorbei, höchstens drei je Sekunde	N
-2.59	E	Goldener Wasserhahn vor grünen Kacheln, darunter läuft ein Papierstreifen mit Monaten: ein cyan Tropfen, lange nichts, noch einer. Jeder Tropfen wird auf dem Streifen zu einem Stein. „ONE A MONTH“	N*
-2.60	E	Der Hahn dreht auf, die Tropfen kommen dicht, die Steine rücken auf dem Streifen zusammen: „EVERY 11 DAYS“, Quelle „5 US labs · Jan–Apr 2026 · ARK“	B*
-2.61	M	Die Kamera fährt am Papierstreifen entlang aus dem Raum ins Freie. Dort trägst du ächzend einen Baumstamm, dann einen doppelt so langen, auf dem Streifen darunter wechseln die Jahreszeiten	N
+2.59	E	Goldener Wasserhahn vor grünen Kacheln, darunter läuft ein Papierstreifen mit Monaten (NOV, DEC, JAN, FEB …): ein cyan Tropfen, lange nichts, noch einer. Jeder Tropfen wird auf dem Streifen zu einem Stein. „ONE A MONTH“, Quelle „ARK · 5 US labs · median days between top models · 2023“	N*
+2.60	E	Der Hahn dreht auf, die Tropfen kommen dicht, die Steine rücken auf dem Streifen zusammen: „EVERY 11 DAYS“, in der Quelle rollt „2023“ zu „Jan–Apr 2026“	B*
+2.61	M	Die Kamera fährt am Papierstreifen entlang aus dem Raum ins Freie. Dort trägst du ächzend einen Baumstamm; auf „twice“ zieht vorn ein dunkler Baum durchs Bild, dahinter trägst du einen doppelt so langen, tief gebeugt, mit kurzen schweren Schritten. Auf dem Streifen darunter wechseln die Jahreszeiten	N
 2.62	E	Das Ende des Stamms groß: ein Jahresring nach dem anderen wächst, „YEARS“	N
-2.63	E	Aus dem Ring wird ein Zweig, der von Schnee zu Blüte geht. Daneben verdoppelt sich ein Stein, „×2 IN ONE SEASON“, klein „METR · Nov 20, 2026 · doubling in about 3.6 months“	N*
+2.63	E	Aus dem Ring wird ein Zweig, der von Schnee zu Blüte geht, dahinter blühende Bäume im Dunst. Daneben verdoppelt sich ein Stein, „×2 IN ONE SEASON“, klein „METR · software & research tasks · Nov 2026 · doubling in about 3.6 months“	N*
 2.64	E	Ein riesiger Setzkasten im Streiflicht: tiefe Fächer mit langen Schatten, in jedem eine kleine Schuhschachtel, aus der ihr Handwerk ragt (Dachziegel, Gebiss, Scheren, Rohre, Setzlinge, Geige). Beim Vorbeifahren springen die Deckel auf	N*
 2.65	E	Dieselbe Fahrt taucht in das Fach des Dachdeckers: im Ziegelstapel steckt ein gefalteter Zettel „QUOTE“	B
 2.66	E	Weiter ins Fach der Zahnärztin: zwischen den Zähnen steckt die Rechnung „BILL“	B
 2.67	E	Zurück am ganzen Setzkasten: Vor einem Fach nach dem anderen klappt ein goldenes Blatt TUESDAY auf, du stehst klein auf der Leiter davor	B
-2.68	M	Ein Raum, links die geschlossenen Läden (sie sind die Fachböden des Setzkastens): Zahnärztin am Stuhl, Friseurin, Dachdecker über seinem Angebot. Cyan Licht drückt durch die Ritzen und wandert in breiten Streifen über ihre Rücken, niemand dreht sich um	N
+2.68	M	Ein dunkelblauer Raum, links die geschlossenen Läden (sie sind die Fachböden des Setzkastens), nur durch sie kommt starkes cyan Licht: Es liegt in Streifen auf Boden und Tischkante und als schmale Kante auf den Rücken von Dachdecker, Friseurin und Zahnärztin. Auf „nobody“ wird es heller, niemand dreht sich um	N
 2.69	E	Die Märchenseite liegt groß da, Lampenlicht wandert auf „there was one moment“, „in San Francisco“ ist schon gestrichen	N
 2.70	E	Goldstrich durch „one moment“	*
 2.71	E	Der Goldstrich reißt die Seite auf. Durch den Riss: Seite hinter Seite liegt auf einem stillen See im Morgenlicht bis zum Horizont, jede mit ihrem eigenen Riss und einem Stein darüber	N*
 2.72	E	Aus dem nächsten Riss fährt ein Periskop aus, dreht sich und schaut uns mit einem Auge an	B
-2.73	M	Deine Hände in gelben Ärmeln: links der neueste Stein, rechts die Schuhschachtel. Der Stein sinkt hinein, der Karton leuchtet von innen	N*
-2.74	M	Die Schachtel wird hochgehoben, darunter steht eine Stufe wie eine Klippe, mit einem Marienkäfer daran. Deine gelben Gummistiefel machen den Schritt	N
+2.73	M	Deine Hand im gelben Ärmel hebt den neuesten Stein wie in einer Schale hoch, die älteren hinter ihm gehen aus. Von rechts schiebt die andere Hand die Schuhschachtel darunter, der Stein sinkt hinter den Rand, der Karton leuchtet von innen	N*
+2.74	M	Aus der Höhe eines Marienkäfers: eine Klippe im Gegenlicht. Die Kamera weicht zurück und steigt, von oben kommen deine gelben Gummistiefel ins Bild. Die Klippe ist eine Türstufe, der rechte Fuß steht am Ende oben	N
 2.75	E	Von oben: Eine App liegt wie eine flache Konservendose auf den Dielen, auf dem Deckel steht „ChatGPT“, deine Hand zieht am Ring, der Deckel rollt sich auf, Licht kommt heraus	N
-2.76	E	Im Licht der Dose tippt sich der Auftrag in normalen Worten: „CAN YOU SORT THESE RECEIPTS BY MONTH?“, die Quittungen glätten sich und legen sich unter JAN, FEB, MAR	*
+2.76	E	Im Licht der Dose tippt sich der Auftrag in normalen Worten: „CAN YOU SORT THESE RECEIPTS BY MONTH?“, die zerknüllten, bedruckten Quittungen glätten sich und legen sich unter JAN, FEB, MAR	*
 2.77	S	Hörsaal von hinten, Reihen dunkler Köpfe, vorn eine kleine Bühne mit zwei Silhouetten in Sesseln unter der großen Leinwand, darauf „SAM ALTMAN · CEO, OpenAI · the company behind ChatGPT“	N
-2.78	M	Schwenk zum sonnigen Eingang: Ein Anfänger nach dem anderen geht durchs Drehkreuz, über ihnen klickt der Zähler „CUSTOMERS +1“	N
-2.79	S	Fahrt durch den Mittelgang auf die Leinwand zu, das Saallicht geht aus, die Leinwand wird hell (Übergang in den Clip)	N
+2.78	M	Die Kamera fährt rückwärts über die Köpfe hinweg durch die Tür zum sonnigen Eingang und senkt sich hinter die Leute: Eine Person steht am Drehkreuz, die anderen kommen nacheinander von links, über ihnen klickt der Zähler „CUSTOMERS +1“	N
+2.79	S	Fahrt durch den Mittelgang auf die Leinwand zu, die Scheinwerfer gehen aus, sobald das Interviewbild hochfährt, die Leinwand wird hell (Übergang in den Clip)	N
 C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schild links unten	N
-2.80	E	Der Clip schrumpft auf ein Kalenderblatt, das auf einem Teller liegt: Sushi-Band von vorn, dahinter Gäste, die auf ihre Handys schauen. Teller um Teller ist leer, dann kommt ein TUESDAY-Block vorbei, deine Hand im gelben Ärmel greift zu	N
+2.80	E	Der Clip schrumpft gleich am Ende auf ein Kalenderblatt „MONDAY“, das auf einem Teller steht; auf „Tuesday“ reißt es ab: Sushi-Band von vorn, dahinter Gäste, die auf ihre Handys schauen. Dann kommt ein TUESDAY-Block vorbei, deine Hand im gelben Ärmel greift zu	N
 2.81	M	Von unten gesehen: goldene Frucht am Ast genau in Griffhöhe, eine Hand im gelben Ärmel streckt sich	N
 2.82	M	Der Ast schnellt hoch, die Hand greift ins Leere	*
 2.83	E	Eine Wand aus Papier mit den Riesenbuchstaben „one moment“, quer aufgerissen, dahinter Morgenlicht. Du gehst hindurch, da sackt der obere Bogen herunter, der Lichtstreifen auf dem Boden wird kürzer	N*
-2.84	M	Immer mehr Leute kommen von hinten an uns vorbei und ducken sich durch den schmaler werdenden Riss, Schatten an Schatten	B
-2.85	M	Alter Kupferstich: Planwagen ziehen über einen Bergpass, vorn ein großes Rad, Schraffur, Sepia	N
+2.84	M	Immer mehr Leute kommen von hinten an uns vorbei und bücken sich durch den schmaler werdenden Riss, dahinter werden ihre Farben zu Licht, Schatten an Schatten	B
+2.85	M	Alter Kupferstich: Planwagen ziehen über einen Bergpass, vorn zwei große Räder mit Speichen, Schraffur, Sepia	N
 2.86	E	Das Rad dreht sich schneller, verwischt, das Blatt gleitet weg und das Licht scheint durch: cyan Lichtkreis	N*
 2.87	E	Eine Schreibfeder ohne Hand schreibt einen sauberen Absatz auf Papier, die Tinte leuchtet cyan	N*
 2.88	E	Lampenlicht von links, unscharfes Bücherregal: der Stein sitzt auf dem beschriebenen Blatt, zwei Hände in violetten Ärmeln schlagen das Papier hoch, eine Goldschleife zieht zu, das Schild „JASPER“ hängt sich an	N*
@@ -198,40 +198,40 @@ C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schi
 2.116	S	Kai am Abend, dein langer Schatten, die Fähre „AI BOOM“ fern. Dann sinkt die Kamera: unter der Kaimauer liegt der Strand voller Boote	N
 2.117	M	Petrolgrüne Bretterwand mit einem Riss, der zum Platzen voll ist, Arme hängen heraus. Ein Messingtrichter bläst dir, der am Rand die Hand ans Ohr hält, einen Papierstreifen „OPENING“ entgegen, auf „full“ wird einer herausgedrückt und hängt an der Kante	N*
 2.118	M	Der Streifen wird die Titelseite: Garage mit Schild „COMPANY“, Menge, Blitze, Mikrofonangel. Auf „never“ blättert die Seite zurück: dieselbe Garage am stillen Morgen, eine Taube, das Tor geht einen Spalt auf, einer steht im Licht	N
-2.119	M	Mintgrüner Tisch von oben in praller Sonne: das Eis „HEAD START“ geht von Hand zu Hand und wird kleiner, Tropfenspur dahinter. Die letzte Hand legt es auf dein Handy mit der Schlagzeile, dort zerläuft es zur Pfütze	N*
+2.119	M	Mintgrüner Tisch von oben in praller Sonne: das Eis „HEAD START“ geht von Hand zu Hand und wird kleiner, Tropfenspur dahinter. Die letzte Hand legt es auf dein Handy mit der Schlagzeile, dort zerläuft es auf dem Glas zur Pfütze, drei Rinnsale laufen über Handykante und Daumen und tropfen auf den Tisch	N*
 2.120	W	Hafen in der Dämmerung: die große Welle steht weit draußen, golden von innen, du im Ruderboot davor, sie ist noch nicht da	N*
-2.121	E	Zeitungsausschnitte „OPENING“ mit goldenem Riss treiben vorn auf dem Wasser, einer nach dem anderen geht unter und lässt Ringe zurück	B
+2.121	E	Vier Schiffchen, gefaltet aus Zeitungen „OPENING“ mit goldenem Riss, kommen über die Kimm und liegen im freien Wasser vor dir. Auf „openings“, „had“, „made“, „news“ neigt sich je eines, läuft voll und versinkt hinter seiner Wasserlinie, zurück bleiben Ringe	B
 2.122	M	Ein großes Feuer bei Nacht genau von oben, der erste Ring sitzt auf einer Rundbank mit einer Lücke. Ring um Ring treten Menschen ins Licht, bis das Bild voll ist, acht Ringe	N*
 2.123	M	Durch die Flammen auf Augenhöhe: Bäckerin, du, jemand im violetten Kapuzenpulli nebeneinander, Stockbrot, deine offenen Hände, auf jeden Namen wird einer heller, dahinter alle anderen	N
-2.124	S	Von oben, nah an der Lücke im Ring: beide Nachbarn rücken zur Seite und schauen zu uns hoch	N
+2.124	S	Von oben, nah an der Lücke im Ring: beide Nachbarn rücken zur Seite und schauen zu uns hoch, er klopft zweimal flach auf den freien Platz, sie hält uns die offene Hand hin	N
 2.125	E	Eine Bohle mit eingebranntem „SUBSCRIBE“ fällt groß an uns vorbei in die Lücke, der Ring ist zu, Funken und Staub	B
 2.126	E	Schneidematte in der Morgensonne: das Feuer läuft als Daumenkino weiter, eine Hand lässt die Seiten laufen, auf jeder eine gezeichnete Flamme, ringsum die anderen Blätter	N*
 2.127	E	Der Stift zeichnet die nächste Flamme in einem Zug, sie bekommt Farbe, dann schiebt die Hand das Buch zu uns	B
 2.128	E	Das letzte Blatt fliegt hoch und landet flach auf der Matte als Kommentarzettel mit der kleinen Flamme: „WAIT LIST“, auf „pinned“ schlägt ein riesiger Reißnagel ein, „PINNED COMMENT“. Die Nadel wird in s3a zur Fahnenstange	N*
-3.01	M	Sandbank im flachen Wasser, darauf steckt eine Fahne „FIRST“. Das Wasser steigt ruhig darüber, nur die Fahnenspitze bleibt, dann nichts	N*
+3.01	M	Sandbank im flachen Wasser, darauf an einem Mast die Fahne „FIRST“. Kurz nach „alone“ ist die Insel weg, der Mast neigt sich, das Wasser steigt ruhig über die Fahne, FIRST geht Buchstabe für Buchstabe unter, zuletzt ragt nur der goldene Knauf mit einem Streifen Stoff heraus, dann nichts	N*
 3.02	M	Deine Straße in Regen und Blaugrün, in jeder Tür steht jemand und hält denselben cyan Stein	N*
 3.03	M	Deine Hände groß: links der Stein wie bei allen, rechts eine leere offene Hand, Regen fällt hinein	B*
 3.04	M	Extrem nah: deine gelbe Regenjacke, die Druckknöpfe schnappen rasend schnell von unten nach oben zu, und am Kragen stimmt es nicht: um einen Knopf verschoben, die eine Seite steht zu hoch, der letzte Knopf hat kein Gegenstück	N
-3.05	E	Backstube im Morgenrot, Blick über den Arbeitstisch: Die Bäckerin drückt den Teig, der langsam aufgeht. Cyan Tempostreifen schießen durch den Laden an ihr vorbei. An der Wand hängen die Schuh-Anzeige „JASPER“ und ein Jahresblock	N
-3.06	E	Beat im selben Bild: Der letzte Streifen wird langsamer, krümmt sich und ist die Feder aus der Schuh-Anzeige. Sie schreibt die Antwort auf die Karte „CAKE ORDER“, am Block reißen die Jahre 2022 bis 2026 ab, die Karte vergilbt	B
-3.07	S	Nachts über die Schulter der Bäckerin: Handy groß im Bild, ihr mehliger Finger tippt „Yes, we can do that“ Buchstabe um Buchstabe	N
-3.08	M	Laden von innen, frontal auf Fenster und Tür: Sie steht mit dem Rücken zu uns und wartet, draußen rasen Tage und Jahreszeiten durch, der Sonnenfleck läuft über den Boden. Die Messingglocke über der Tür rührt sich nicht	N*
+3.05	E	Backstube im Morgenrot, Blick über den Arbeitstisch: Die Bäckerin drückt den Teig, der langsam aufgeht. Cyan Tempostreifen schießen durch den Laden an ihr vorbei. An der Wand hängen die Anzeige aus Station 2 („JASPER · MADE FOR LONG DAYS“, brauner Schnürstiefel auf Petrol) und ein Jahresblock	N
+3.06	E	Beat im selben Bild: Der letzte Streifen wird langsamer, krümmt sich und ist die Feder aus der Stiefel-Anzeige. Sie schreibt die Antwort auf die Karte „CAKE ORDER“, am Block reißen die Jahre 2022 bis 2026 ab, die Karte vergilbt	B
+3.07	S	Nachts über die Schulter der Bäckerin: Sie hält das Handy vor sich, sein Licht liegt auf ihrem Hals und ihrer Schulter, ihr mehliger Finger mit grünem Ärmel tippt „Yes, we can do that“ Buchstabe um Buchstabe	N
+3.08	M	Laden von innen, frontal auf Fenster und Tür: Sie steht mit dem Rücken zu uns und wartet, draußen zieht je Jahreszeit genau ein Tag vorbei, der Sonnenfleck läuft über den Boden, der letzte bleibt liegen und wird das Kalenderblatt. Die Messingglocke über der Tür rührt sich nicht	N*
 3.09	E	Kanzleiwand mit Regal voller Gesetzbücher, davor das Kalenderblatt „TUESDAY · FEB 3, 2026“ mit dem Riesen aus Gesetzbänden. Das Blatt wendet sich, auf der Rückseite ist die Lampenreihe des nächsten Bildes	N
 3.10	E	Lampenreihe steil von unten in die Tiefe: Auf der größten steht „THOMSON REUTERS“, sie kracht herunter und erlischt, die nächsten sacken nach. „−18%“, klein „one day · Feb 3, 2026“	N
-3.11	E	Ein ganzer Berghang bricht ab, in der hellen Abbruchfläche steht „MORE THAN $800 BILLION“, klein „software stocks · one week · Feb 2026“. Die Zahl rollt als Ziffern herein, kein mitlaufender Zähler	N*
+3.11	E	Von der Bruchlinie wachsen Risse den Berghang hinunter, dann rutscht er in Schollen ab. In der hellen Abbruchfläche steht „MORE THAN $800 BILLION“, klein „software stocks · one week · Feb 2026“. Die Zahl rollt als Ziffern herein, kein mitlaufender Zähler	N*
 3.12	E	Frühling im Geröll: ein Trieb schiebt sich zwischen den Trümmern hoch, Blatt um Blatt, „LEGORA“, „$100M A YEAR“, klein „April 2026“	N*
 3.13	E	Eigenes Bild, Blick am Stängel hinauf gegen den Frühlingshimmel: achtzehn Knoten glimmen einer nach dem anderen, „18 MONTHS“	N
 3.14	E	Beat im selben Bild: Ein Blatt entrollt sich mit dem Zeichen § darauf, es wird danach der Einband des grünen Gesetzbuchs	B
 3.15	E	Felskante im Abendlicht: rotes Buch „LAW · THOMSON REUTERS“ und grünes Buch „§ LEGORA“ stehen darauf, das rote kippt und fällt	N
 3.16	E	Das andere schlägt mit seinen Seiten wie mit Flügeln und fliegt	B*
-3.17	E	Beat im selben Bild: Beide Bücher stehen im Gegenlicht und werden durchscheinend, das eine ist leer, im anderen stehen vier Menschen	B
+3.17	E	Beat im selben Bild: Die Kamera senkt sich zum gefallenen Buch, es liegt offen und zerschlagen auf einem Felsabsatz unter der Kante. Ein Lichtbalken geht über beide: In seinen Seiten sind nur leere Umrisse, im grünen oben stehen vier Menschen	B
 3.18	E	Beat im selben Bild: Der Buchdeckel schwingt auf wie eine Tür, Menschen mit Taschen steigen aus	B*
-3.19	M	Langer Kanzleiflur in Zentralperspektive, Tür an Tür: LAWYER, LAWYER, LAWYER, LEGORA. Aus der letzten Tür fällt warmes Licht, jemand trägt eine Akte quer über den Flur hinüber	N*
-3.20	E	Kopierer im Dunkeln, der Lichtbalken läuft: aus einem Blatt werden zwei, vier, acht	N
+3.19	M	Langer Kanzleiflur in Zentralperspektive, Tür an Tür: LAWYER, LAWYER, LAWYER, LEGORA. Eine Frau mit Akte tritt hinter dem Türrahmen von LEGORA hervor, geht hinüber und gibt sie einem Anwalt im dunklen Anzug in die offene Tür. Bei LEGORA geht das Rollo herunter, darunter bleibt ein waagrechter Lichtstreifen	N*
+3.20	E	Der Lichtstreifen legt sich auf die Glaskante: Erst aus seinem Licht taucht der Kopierer auf, der Lichtbalken läuft, aus einem Blatt werden zwei, vier, acht	N
 3.21	M	Beat im selben Kopierraum, inzwischen Morgen: Jemand setzt sich auf den Kopierer, das Licht läuft unter ihr durch, heraus kommt ein leeres weißes Blatt. Es wird das Zifferblatt der Uhr	B*
 3.22	E	Eine große Uhr mit zwei Zeigern: ein cyan Zeiger rast, ein bernsteinfarbener bewegt sich kaum. „TWO SPEEDS“	N*
 3.23	E	Dein Ort als Stadtplan aus Papier, genau von oben: cyan Tinte schießt in Sekunden durch jede Straße, „WEEKS“	N
-3.24	M	Derselbe Plan im Abendlicht, näher: Jemand geht mit einem kleinen Glas Sauerteig „TRUST“ zu Fuß von Tür zu Tür. An jeder Tür erst ein Gespräch, dann geht ein Löffel davon hinüber und das Haus wird warm hell. Erst eines, dann zwei, dann vier, dazwischen lange nichts	N*
+3.24	M	Derselbe Plan im Abendlicht, näher: Jemand geht mit einem kleinen Glas Sauerteig „TRUST“ zu Fuß von Tür zu Tür. An jeder Tür erst ein Gespräch, dann geht eine Kugel Teig in die Hände gegenüber und bleibt dort, und die Fenster werden langsam warm hell. Erst eines, dann zwei, dann vier, dazwischen lange nichts	N*
 3.25	S	Bäckerei am Abend, seitlich auf Theke und Fenster: Lichtstreifen rasen draußen vorbei, keiner bremst	N
 3.26	S	Beat im selben Bild: Einer biegt herein, eine Gestalt aus cyan Licht streckt ihr die Karte über die Theke hin. Sie lehnt sich zurück und verschränkt die Arme, die Karte bleibt unberührt und wird die erste Folie	B
 3.27	E	Dein Blick zum Ladenfenster, in jeder Hand eine Folie, cyan und bernstein, auf jeder nur halbe Zeichen. Übereinander ergeben sie zwei Zeilen	N
@@ -239,18 +239,18 @@ C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schi
 3.29	E	Beat vor demselben Fenster: Eis am Stiel „HEAD START“ in deiner Hand, es schmilzt und gibt auf dem Stiel JAN, FEB, MAR, APR frei	B
 3.30	S	Dieselbe Messingglocke ganz nah, Blick von oben in den Laden: Ein Vogel hat sein Nest hineingebaut, die Jahreszeiten wehen als Blüten, Blätter und Flocken durch, unten wartet klein die Bäckerin	N
 3.31	M	Der Klöppel fällt aus der Glocke und ist eine Münze. Sie rollt mit vielen anderen einen Hang hinunter, oben steht klein ein cyan Büroturm, unten sammeln sich die Münzen bei vier Menschen im Abendlicht	N
-3.32	E	Backblech von oben: Die letzte Münze wird das eine Brötchen „$1 SOFTWARE“, dann landen sechs für „$6 SERVICES“, klein „Sequoia estimate · 2026“	N*
-3.33	M	Beat im selben Bild, weiter genau von oben: Die sechs Brötchen sind sechs Menschen über ihrer Arbeit	B
+3.32	E	Backblech von oben im Lampenlicht, die Tischränder liegen im Dunkeln: Die letzte Münze wird das eine Brötchen „$1 SOFTWARE“, dann landen sechs für „$6 SERVICES“, ab „six“ steht „Sequoia estimate · 2026“	N*
+3.33	M	Beat im selben Bild, weiter genau von oben: Die sechs Brötchen sind sechs Menschen über ihrer Arbeit, jeder mit seinem Werkstück in den Händen	B
 3.34	E	Märchenseite, Lampenlicht auf „they took all of it“	N
-3.35	M	Goldstrich durch „all of it“ im Übergang, dann flach über das Blech: Drei Kapuzenpullis reißen an dem einen Brötchen „$1“, Krümel fliegen	N
-3.36	M	Beat im selben Bild: Das Blech dreht sich, deine Hände halten es, die sechs liegen groß vor dir. Eines davon hebst du hoch, es wird der Kupferkessel	B
+3.35	M	Goldstrich durch „all of it“ im Übergang, dann unter der Lampe ein rundes Blech: Drei mit Kapuze haben beide Hände in der Kruste des einen Brötchens „$1“ und reißen, es platzt mitten durch die Schrift auf, Krümel fliegen aus dem Riss	N
+3.36	M	Beat im selben Bild: Deine Hände in gelben Ärmeln packen das Blech am Rand und drehen es, bis die sechs groß vor dir liegen. Eines davon hebst du hoch, es wird der Kupferkessel	B
 3.37	M	Werkstattwand: die Werkzeuge hängen im Dunkeln, das Licht liegt allein auf dem fertigen Stück auf der Werkbank, einem kupfernen Kessel. Eine Papierbanderole „RESULT“ legt sich um ihn	N
 3.38	M	Dachboden von innen: Regen trommelt auf das Dachfenster, der Eimer auf den Dielen ist trocken, eine Spinnwebe hängt darin	N
 3.39	E	Beat auf demselben Dachboden: Die Kamera fährt vom trockenen Eimer zum Abakus auf den Geschäftsbüchern daneben, die Perlen rasten auf einer Linie ein. Die letzte gelbe Perle bist du von oben	B
 3.40	M	Runder Platz in deinem Ort genau von oben: Die Kamera steigt senkrecht, du stehst in einer riesigen aufgemalten „$6“	N*
-3.41	M	Großraumbüro mit Glasrohren: Die Messingkapsel schießt durch die Rohre, fällt offen in deine Hand, darin der Lohnzettel „FOR THE RESULT“	N
+3.41	M	Büro bei Nacht, eine Lampe am Schreibtisch, eine über deinem Platz, ein einziges Glasrohr: Die leuchtende Messingkapsel fliegt über die Köpfe, deine Hand schließt sich um sie, die andere zieht den Streifen heraus: „PAYSLIP · FOR THE RESULT“. Er wird das erste Brett der Brücke	N
 3.42	M	Hängebrücke von vorn: Die Großmutter geht hinüber, vor ihr legen sich die letzten Bretter in die Lücken, drüben wartest du	N
-3.43	E	Die Kamera läuft um euch herum, bis der Blick längs der Schlucht geht: Viele cyan Glasbrücken hintereinander reißen von fern nach nah. Deine aus Holz und Seil schwingt und hält, ihr beide steht darauf	N*MR
+3.43	E	Die Kamera läuft um euch herum, bis der Blick längs der Schlucht geht, die nach unten ins Dunkle fällt: Viele cyan Glasbrücken hintereinander reißen von fern nach nah. Deine aus Holz und Seil schwingt und hält, ihr beide steht darauf	N*MR
 3.44	S	Der Dachdecker auf dem First im ersten Licht, tief von unten vom Dach aus, sein Schatten läuft auf uns zu. Neben ihm liegt der neue Stein auf dem First	N*
 3.45	M	Dieselbe Einstellung läuft weiter: Aus dem Stein rollt ein Papierstreifen das Dach herunter bis zu uns, „QUOTE“ und zwei Zeilen schreiben sich in Cyan von selbst, er schaut hinunter und steckt den Bleistift hinters Ohr	B
 3.46	E	Zwei völlig gleiche Häuser nebeneinander, gleiche Dächer, gleiche Sonne, der Dachdecker geht oben über den First. Die Bretter „GOOD“ und „BAD“ tauschen die Plätze und drehen dann ihre leere Rückseite nach vorn: der Zuschauer rät mit	N*
@@ -261,10 +261,10 @@ C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schi
 3.51	E	Fortschrittsbalken als Balken an zwei Seilen im Himmel, er sitzt darauf und isst sein Brot: „EXPERIENCE 2.0“, „30 YEARS LEFT“, daneben fliegen Updates mit dem Anhänger „11 DAYS“ vorbei	N
 3.52	E	Märchenseite im Dunkeln, Lampenlicht sucht und findet „young“ (eine Einstellung mit 3.53)	N
 3.53	E	„young“ wird golden durchgestrichen, der goldene Strich läuft aus der Seite hinaus und wird die Ranke des Kürbisses	B*
-3.54	M	Kürbisfeld im Abendlicht: An der Ranke hängt ein Riesenkürbis, in ihm gehen Bürofenster an, eine Schleife „FASTEST-GROWING“ legt sich darum. Dahinter hervor tritt, wer ihn gezogen hat: graue Schläfen, Gießkanne, „AGE 45“, klein „average, USA / Azoulay et al. 2020“	N*
+3.54	M	Kürbisfeld im Abendlicht: An der Ranke hängt ein Riesenkürbis, in ihm gehen Bürofenster an, eine Schleife „FASTEST-GROWING“ legt sich darum. Dahinter hervor tritt halb zu uns gedreht, die Gießkanne in der Hand, wer ihn gezogen hat: graumeliertes Haar, „AGE 45“, klein „average, USA / Azoulay et al. 2020“	N*
 3.55	E	Kamera steigt über den Kürbis, dahinter liegt ein ganzes Feld in langen Reihen	B
-3.56	M	Eine Reihe im Feld bei Dämmerung: jemand mit 30 geht hindurch und pflanzt, Schild „30“, einzelne Kürbisse werden riesig und bekommen Fenster	N
-3.57	M	Jemand mit 50 und grauem Haar geht die Nachbarreihe, Schild „50“	B
+3.56	M	Eine Reihe im Feld bei Dämmerung, Schild „30“: Jemand mit 30 sticht auf „thirty“ den Spaten in den Boden, erst dann werden einzelne Kürbisse riesig und bekommen Fenster	N
+3.57	M	Die Nachbarreihe, Schild „50“: Jemand mit 50 und hellgrauem Haar gießt, auf „fifty“ trifft der Strahl den Boden, dann wachsen die Kürbisse auch hier	B
 3.58	E	Dasselbe Feld genau von oben, gezählt: links fünf Riesen, rechts neun, „1.8×“, klein „Azoulay et al. 2020 · USA“	B*
 3.59	E	Tropfsteinhöhle im Bernsteinlicht: ein Tropfen fällt, Stalaktit und Stalagmit wachsen aufeinander zu und berühren sich, „THE SLOW THINGS“	N*
 3.60	M	Hof mit vier Fenstern, aus jedem hängt eine Schnur. Läden klappen auf, ein Dosentelefon nach dem anderen geht ans Ohr, auf jeder Schnur läuft ein Lichtpunkt hinauf	N
@@ -278,7 +278,7 @@ C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schi
 3.68	E	Kamera geht näher: Häkchen im Rechnungsbuch werden eins nach dem anderen cyan	B
 3.69	E	Die Bretter „GOOD“ und „BAD“ aus 3.46 hängen jetzt hier und tauschen von selbst die Plätze (statt Richterhammer)	B
 3.70	E	Kamera zurück: „SOME OF IT WILL“ steht halb im Wasser	B*
-3.71	M	Vortragsbühne von der Seite, ein Pult, zwei Scheinwerfer schwenken nacheinander ein: golden „START“, kupfern „WARNING“	N
+3.71	M	Vortragsbühne: Derselbe Redner wie in 2.77 steht hinter dem Pult, zuerst in goldenem Licht mit einladend offener Hand, „START“, dann kippt das Licht in Kupfer und er hebt die flache Hand, „WARNING“	N
 3.72	E	Landstraße mit Wetttischen „MODELS STAY WEAK“, eine haushohe Straßenwalze mit dem Stein im Motor rollt über den ersten, der Mann daneben springt zurück und läuft	N*
 3.73	E	Kamera fährt mit: Er läuft am nächsten Tisch vorbei, auch der wird platt, hinter der Walze liegen flache Karten auf der Straße	B
 3.74	M	Ein Zirkuszelt schießt in 14 Tagen hoch, jeder Tag ein Wimpel: Mast, Seile, Stoffbahnen, Lichterkette. Oben am Mast „ANYTHING“, über dem Eingang „APP BUILDER“, „$2M A YEAR“, klein „company figure · Sept 2025“	N
@@ -287,19 +287,19 @@ C1	C	Originalclip Sam Altman, Stanford GSB, 21. Oktober 2026, bildfüllend, Schi
 3.77	E	Kamera zurück: Das zusammengefallene Zelt liegt vor einem gewaltigen Kaufhaus „THE LABS“, in jedem Schaufenster steht dieselbe Schreibmaschine	B
 3.78	E	Ein Haus auf einer Eisscholle, die Scholle bricht rundum ab	N*
 3.79	E	Garantieurkunde mit Siegel, eine Hand mit Füller kommt, zögert über „HOW MUCH“ und „HOW LONG“ und hinterlässt nur einen Klecks, die Felder bleiben leer	N
-3.80	M	Ein Einwurfschlitz im Dunkeln, von beiden Seiten nähern sich zwei Hände mit derselben Schachtel	N*
+3.80	M	Ein Einwurfschlitz im Dunkeln, von beiden Seiten schieben zwei Hände, vier Finger oben und der Daumen unten, dieselbe Schachtel „RECEIPTS“ hinein	N*
 3.81	M	Ein Ärmel ist gelb, einer grau	*
 3.82	M	Der Schlitz ist jetzt der Briefschlitz deiner Tür. Du sitzt mit dem Rücken dagegen gestemmt, die Schachtel im Arm; mit jedem neuen Stein schießt eine weitere Zeitung herein, „BAD NEWS“, der Haufen wächst dir bis zur Brust	N
-3.83	M	Du gibst sie selbst hinein: Das Licht hinter dem Schlitz wird golden, der Schlitz öffnet sich, dahinter rollen sich fünf goldene Tage als Straße durch ein Kornfeld aus, „YOUR WEEK“, du gehst los	N*
+3.83	M	Du gibst sie selbst hinein und ziehst die leere Hand zurück: Das Licht hinter dem Schlitz wird golden, der Schlitz öffnet sich, dahinter rollen sich fünf goldene Tage als Straße durch ein Kornfeld aus, „YOUR WEEK“, du gehst los	N*
 3.84	S	Genau von oben: nasser Platz am Morgen, bunte Regenschirme strömen zum Eingang, der gelbe bist du	N
 3.85	S	Aus dem gelben Schirm wird deine Jacke am Schreibtisch, die Kamera fährt zurück: ein ganzes Stockwerk im Profil, einer davon ist deiner	N
-3.86	M	„MONTHLY REPORT“, ein dicker Packen, wird von Tisch zu Tisch weitergeschoben, bis er bei dir liegt	N*
+3.86	M	„MONTHLY REPORT“, ein dicker Packen, wird am langen Tisch von Platz zu Platz weitergeschoben: Unterarme auf der Platte, beide Hände am Packen, bis er bei dir liegt und deine Hände darauf liegen bleiben	N*
 3.87	E	Der Kalender blättert von MONDAY auf TUESDAY, der Packen läuft durch ein Tor aus Licht, auf dem der Stein sitzt, und kommt als eine Seite heraus	N
-3.88	E	Die Seite von oben: dein Lineal, Zeile für Zeile, sechs goldene Häkchen	N
+3.88	E	Dieselbe Seite wie in 2.38, aber die Kamera liegt knapp über dem Papier: Das Lineal unter deiner Hand kommt Zeile für Zeile auf uns zu, sechs goldene Häkchen klappen hoch, am Ende steigt die Kamera in die Draufsicht	N
 3.89	S	Abend: Du drehst den Schirm zur Kollegin, sein Licht wandert auf ihr Gesicht, sie beugt sich vor	N*
 3.90	M	Heller Raum, lange Schlange an deinem Tisch, jeder trägt eine eigene Schachtel, die erste hebt ihre auf deinen Tisch und schiebt sie dir hin	N*
 3.91	E	Organigramm: Kästchen und Titel oben, aber alle Linien lösen sich, biegen sich zu einem Kästchen ohne Titel und leuchten warm (eine Einstellung mit 3.92)	N*
-3.92	M	Vor dem Organigramm legen sich zwei Hände ineinander, deine und eine andere. Danach laufen die warmen Linien als Wurzeln durch den Boden und werden der Efeu an der Apotheke (erstes Bild von S.01)	B
+3.92	M	Vor dem Organigramm legen sich zwei Hände ineinander, deine und die der Kollegin in Grün aus 3.89. Danach laufen die warmen Linien als Wurzeln durch den Boden und werden der Efeu an der Apotheke (erstes Bild von S.01)	B
 S.01	S	Fassade der Apotheke in der Morgendämmerung, Kamera klettert am Kreuz und am Efeu hinauf zum Bürofenster	N*
 S.02	M	Im offenen Fenster hängt der Kalender, im Anflug reißt der Wind MONDAY ab, TUESDAY steht in Gold da, klein „SCENARIO“	B
 S.03	M	Auf dem Tisch leuchtet die Schuhschachtel von innen, die Quittungen liegen in geraden Reihen	B
@@ -317,31 +317,31 @@ S.14	S	Ihr mehliger Finger tippt genau auf diese Zahl	B
 S.15	M	Die Kamera rückt daneben, ihr Finger schreibt „RIGHT?“ ins Mehl	B*
 S.16	M	Von oben auf deinen Schreibtisch: dein Schatten liegt auf dem Blatt, dein Finger hakt Zeile um Zeile ab, Blatt um Blatt wandert weiter; mit dem letzten geht die Kamera hinaus	N*
 S.17	E	Theke im Schnitt: oben liegt eine einzige Seite, darunter laufen Belege durch Zahnräder und leuchtende Steine	N*
-S.18	S	Über die Theke: Seite gegen Brot, alle Hände halten wirklich; draußen vor dem Fenster geht der Baum durch die Jahreszeiten	N*
-S.19	E	Die Torte aus Sprechblasen, jetzt am Tag: aus deinem Hörer fliegen goldene Antworten hinein, „DATE? NUTS? PRICE?“ werden „FRIDAY · NO NUTS · $58“	N
-S.20	S	Das ganze Tortenbild schrumpft in ihr Handy; der leere Stuhl von vorhin ist besetzt, ihr schaut zusammen darauf	N*
+S.18	S	Über die Theke: Seite gegen Brot, alle Hände halten wirklich; draußen vor dem Fenster geht der Baum durch die Jahreszeiten. Dann löst sich das Brot aus deiner Hand und wird zum Hörer, dein Arm greift ihn	N*
+S.19	E	Links nur dein Arm mit dem Hörer vor ruhiger dunkler Wand, rechts die Torte aus Sprechblasen im Licht: goldene Antworten fliegen frei hinüber, „DATE? NUTS? PRICE?“ werden „FRIDAY · NO NUTS · $58“	N
+S.20	S	Das ganze Tortenbild schrumpft in dein Handy, das du schräg zur Bäckerin hältst; der leere Stuhl von vorhin ist besetzt, ihr schaut zusammen darauf	N*
 S.21	S	Vor dem Schaufenster hält der Installateur im Lieferwagen, nimmt den Anruf an und fährt weiter	B
 S.22	S	Von oben in deine Straße: Markise um Markise, Licht um Licht geht sie auf, Haus für Haus bis ganz nach hinten	N*
 S.23	S	Aus jeder Tür rollt eine Münze auf die Straße, eine kommt bis zu uns	B
-S.24	E	Die Münze wird ein goldenes Ei: zwölf im Karton, „EVERY MONTH“, gegen eines im Eierbecher, „ONCE A YEAR“	N*
-S.25	M	Fünf dunkle Wartende stehen vor fünf Wochentagen; die Tage werden golden und rollen sich zu Sitzen aus, die Leute bekommen Farbe; an der Tür, hinter deren Glas schon jemand steht, dreht sich „FULL“ zu „COME IN“	N*
-S.26	E	Von oben: das Backblech aus Station 2, „$1“ und „$6“, die sechs Brötchen leuchten	N
+S.24	E	Die Münze wird ein goldenes Ei: sechs Hände in den Ärmelfarben deiner Kundschaft legen im Fensterlicht zwölf in den Karton, „EVERY MONTH“; eine einzige legt eines in den Eierbecher, „ONCE A YEAR“	N*
+S.25	M	Fünf dunkle Wartende stehen vor pflaumenvioletter Wand unter fünf Wochentagen; die Tage werden golden und rollen sich zu Sitzen aus, die Leute bekommen Farbe; an der petrolfarbenen Tür dreht sich auf „you“ das Schild „FULL“ zu „COME IN“, die sechste kommt herein	N*
+S.26	E	Von oben: das Backblech mit „$1“ und „$6“; die sechs Brötchen tragen Banderolen in den Mantelfarben der sechs Leute, Fensterlicht zieht über sie, das eine bleibt nackt im Schatten	N
 S.27	M	Hochsommer: der nackte Stiel mit den Monatsmarken steht in der Pfütze auf heißem Pflaster	N
 S.28	M	Der Stiel wird der Pfosten eines Schilds: „WEEKLY PAGE · 1 CLICK“, ein Finger drückt, und die ganze Straße steht voll davon	N*
 S.29	M	Die Kamera sinkt unter die Schilder auf Augenhöhe	B
-S.30	M	Alle gehen an den Schildern vorbei in deine offene, helle Tür	B*
+S.30	M	Du stehst in Gelb am Pfosten deiner hellen Tür und gibst Seiten aus; alle gehen an den Schildern vorbei zu dir, auf „you“ nimmt einer die Seite aus deiner Hand	B*
 S.31	E	Der nächste Stein fällt in einen Messingbogen über dem Wochenlaib, sein Licht schneidet den Donnerstag ab, du reichst ihn zur Tür hinaus	N
 S.32	E	Der Strand vom Anfang: die cyan Welle bricht und nimmt alle zwölf Sandtürme mit. Als das Wasser abläuft, stehen da Menschen, Hand in Hand	N*
-S.33	E	Die Sonne hinter den Menschen wird die Uhr mit den zwei Zeigern; sie kippt und ist der Boden, auf dem du genau in der Mitte stehst	N*
-S.34	M	Erst leuchtet nur der Stein unter deiner Hand, dann geht links die Theke an (Händedruck), rechts der Schreibtisch	N*
+S.33	E	Die Kamera steigt, die Menschen sinken aus dem Bild, die Sonne hinter ihnen wird die Uhr mit den zwei Zeigern; darauf du, erst genau von oben, dann kippt sie und ist der Boden, auf dem du stehst	N*
+S.34	M	Die Kamera geht nah an deine Hand auf dem Stein, an deinen Armen entlang zum Händedruck mit verschränkten Händen über der Theke und zurück, bis Theke und Schreibtisch im Bild sind	N*
 S.35	E	Kontaktliste im Handy, eine Zeile ist leer und blinkt: „FIRST CALL“	N
-S.36	E	Märchenseite im Dunkeln, nur die letzte Zeile liegt im Licht	N
+S.36	E	Märchenseite im Dunkeln: das Licht wartet auf „they took all of it.“ und rutscht erst auf „The“ zur letzten Zeile „The end.“	N
 S.37	E	„The end.“	B
 S.38	E	Die Seite sinkt zur Seite, dahinter gehen vier von fünf Lichtern an und sind der ganze Planet; „The end.“ wird gestrichen	B*
 S.39	W	Der Planet fliegt in den Kreis über dem Hafen und ist die Sonne	N*
 S.40	W	Das nächste Buch geht als leere weiße Doppelseite auf dem Wasser auf, du ruderst in seinem Falz	B
 S.41	S	Seitenansicht: die fünf vom Anfang segeln, du ruderst mit; die Lichtkante geht von Boot zu Boot	N*
-S.42	S	Die Bäckerin am Mast dreht sich zu uns	N
+S.42	S	Die Bäckerin am Mast dreht sich zu uns; dann löst sich das Segel mit SUBSCRIBE von den Rahen und liegt als Blatt auf dem Leuchttisch	N
 S.43	M	Sie zieht an der Leine, das Segel fällt auf und füllt sich: „SUBSCRIBE“	B*
 S.44	E	Leuchttisch: derselbe Hafen entsteht aus Papierteilen, dazu Schere, Pinsel, Lineal	N*
 S.45	M	Deine Hand legt das Boot auf seinen Bleistiftumriss, das Papier beginnt zu leben	B
