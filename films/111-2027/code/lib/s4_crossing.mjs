@@ -36,7 +36,7 @@ const WAY = (() => {
   }
   return list;
 })();
-const wayAt = (metre) => {
+export const wayAt = (metre) => {
   const i = clamp(Math.floor(metre), 0, WAY.length - 2);
   return WAY[i].map((value, axis) => mix(value, WAY[i + 1][axis], metre - i));
 };
@@ -101,19 +101,27 @@ function first(c, see, where, t, sunX, line) {
   c.restore();
   c.globalCompositeOperation = 'source-over';
 }
-/** All nine, the last one first. Far away they stand in the warm air */
-function queue(ctx, see, t, p, { sunX, line }) {
+/** Plane i as a small picture. flat 0..1 = it is folded together towards the middle of its tube */
+export function farPlane(c, see, t, p, i, flat = 0) {
+  const spot = planeAt(t, p, i);
+  const [x, y, k] = see([spot.at[0], 0, spot.at[2]]);
+  const ray = Math.atan2(spot.at[2] - see.at[2], spot.at[0] - see.at[0]);
+  const degrees = 2 * Math.round(((spot.heading - ray + Math.PI / 2) * 90) / Math.PI);
+  const size = k / SMALL.k;
+  const middle = y - HIGH * k;
+  c.drawImage(smallPlane(degrees), x - (SMALL.w / 2) * size, mix(y - SMALL.foot * size, middle, flat), SMALL.w * size, SMALL.h * size * (1 - flat));
+}
+/** All nine, the last one first. Far away they stand in the warm air. keep(i) = plane i is still a plane, instead(ctx) draws what became of the far ones */
+function queue(ctx, see, t, p, { sunX, line, keep = () => true, instead = null }) {
   const page = snapshot('nine planes', (c) => {
     for (let i = 8; i >= 0; i--) {
+      if (i === 3) instead?.(c);
+      if (!keep(i)) continue;
       const spot = planeAt(t, p, i);
-      const [x, y, k, deep] = see([spot.at[0], 0, spot.at[2]]);
+      const [x, , k, deep] = see([spot.at[0], 0, spot.at[2]]);
       if (deep < 1 || x < -260 * (k / SMALL.k) || x > W + 260 * (k / SMALL.k)) continue;
-      if (k < SMALL.k) {
-        const ray = Math.atan2(spot.at[2] - see.at[2], spot.at[0] - see.at[0]);
-        const degrees = 2 * Math.round(((spot.heading - ray + Math.PI / 2) * 90) / Math.PI);
-        const size = k / SMALL.k;
-        c.drawImage(smallPlane(degrees), x - (SMALL.w / 2) * size, y - SMALL.foot * size, SMALL.w * size, SMALL.h * size);
-      } else if (i) {
+      if (k < SMALL.k) farPlane(c, see, t, p, i);
+      else if (i) {
         gear(c, see, place(spot));
         plane(c, see, place(spot), { t: 0.8 * t + 3 * i, lit: 0.55 });
       } else first(c, see, place(spot), t, sunX, line);
@@ -220,11 +228,11 @@ export function youCross(ctx, see, t, p) {
   });
 }
 
-/** Everything that lives on the taxiway. see = the camera over the ground, line = its horizon, sunX = where the sun stands, paint 0..1 = the line on the ground */
-export function crossing(ctx, see, t, p, { line, sunX, paint = 1, you = true }) {
+/** Everything that lives on the taxiway. see = the camera over the ground, line = its horizon, sunX = where the sun stands, paint 0..1 = the line on the ground, keep and instead = for the planes that become something else in 4.28 */
+export function crossing(ctx, see, t, p, { line, sunX, paint = 1, you = true, keep, instead }) {
   paintedLine(ctx, see, paint, line);
   underThePlane(ctx, see, t, p);
-  queue(ctx, see, t, p, { sunX, line });
+  queue(ctx, see, t, p, { sunX, line, keep, instead });
   if (you) youCross(ctx, see, t, p);
   family(ctx, see, t, p);
 }

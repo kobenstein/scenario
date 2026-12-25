@@ -103,13 +103,13 @@ const sunny = (t, p, f = 900) => ({
   moods: [[SUNRISE, 1]], lit: 1, rim: 1, sun: 1, low: mix(0.24, 0.62, s2(lin(p.sun, p.sun + 2.8, t))), moves: t < p.sun + 2.8,
   sky: { sunAt: W / 2 + SUN_AT * f, sun: mix(-80, 26, s2(lin(p.sun, p.sun + 2.7, t))), clouds: [180, 170] },
 });
-/** 4.27: the hedges sink, the taxiway spreads, and then the ground carries nothing but paint, planes, ducks and you */
-function andDown(ctx, see, t, p) {
+/** 4.27: the hedges sink, the taxiway spreads, and then the ground carries nothing but paint, planes, ducks and you. planes = { keep, instead } of crossing(), when the planes become a chain in 4.28, and { gone: true } when the camera has passed them all */
+export function andDown(ctx, see, t, p, planes = {}) {
   const { next } = p;
   const line = see.cy;
   const sunX = W / 2 + SUN_AT * see.f;
   const sunk = Math.min(HIGH, (HIGH + 0.05) * s2(lin(next.dive - 0.06, next.sunk, t)));
-  const wide = mix(1.25, 90, s2(lin(next.dive, next.sunk - 0.1, t)) ** 2);
+  const wide = mix(1.25, 90, s2(lin(next.dive, next.sunk - 0.1, t)) ** 2) + 4000 * s2(lin(next.low, next.low + 1.6, t)) ** 2;
   const above = lifted(see, sunk);
   const base = sunny(t, p, see.f);
   const youFar = 1 - s2(lin(next.turn - 0.25, next.turn, t));
@@ -117,7 +117,7 @@ function andDown(ctx, see, t, p) {
     ...base, rim: 1 - 0.6 * (sunk / HIGH), moves: true, sunk, floor: (c) => tarmac(c, see, { wide, line, sunX }), bare: wide > 66,
     among: [[0, () => { if (t < next.turn) youInTheO(ctx, see, t, p, youFar); }], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35),
   });
-  crossing(ctx, see, t, next, { line, sunX, paint: s2(lin(next.sunk - 0.35, next.sunk + 0.1, t)), you: t >= next.turn });
+  if (!planes.gone) crossing(ctx, see, t, next, { line, sunX, paint: s2(lin(next.sunk - 0.35, next.sunk + 0.1, t)), you: t >= next.turn, ...planes });
 }
 export function slowGarden(ctx, t, s) {
   const p = risePlan(s);
