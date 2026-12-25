@@ -17,7 +17,7 @@ export function runwayPlan(s) {
     ...city,
     comes: city.above - 0.42, here: city.above + 0.62, opens: w('is carrying') - 0.12,
     vaccine: w('a vaccine') - 0.05, against: w('against') - 0.05, skin: w('skin') - 0.05, cancer: w('cancer') - 0.05,
-    dives: w('cancer') + 0.14, close: w('one person') + 0.2, made: w('made for') - 0.05, one: w('one person') - 0.05, person: w('person') - 0.05,
+    dives: w('cancer') + 0.44, close: w('person') + 0.02, made: w('made for') - 0.05, one: w('one person') - 0.05, person: w('person') - 0.05,
     shuts: s.r('H.14') - 0.2, leaves13: s.r('H.14') - 1.1, down: s.r('H.14') + 0.92, lamps: w('machines', 'H.14') - 0.05, done: w('their part', 'H.14') - 0.3,
     ours: s.r('H.15') - 0.02, missing: w('missing', 'H.15') - 0.05,
   };
@@ -95,7 +95,7 @@ export function planeOverRunway(ctx, t, s, { see = runwayCamera(t, s), among = [
     const machines = (i) => at(t, times.lamps - 0.02 + 0.024 * Math.max(0, i - 24), 0.12, s2); // the first one beside us
     const ours = flicker(t, times);
     airfield(ctx, see, t, narrow
-      ? { left: machines, right: (i) => ours * (i < 1 ? 0 : 1), tones: [CYAN, GOLD], narrow, among, waiting: 1, stack: WAITING, behind: inTheSky ? fly : null }
+      ? { left: machines, right: (i) => ours * (i < 1 ? 0 : 1), narrow, among, waiting: 1, stack: WAITING, behind: inTheSky ? fly : null }
       : { left: out, right: out });
     if (narrow) {
       const beside = GROUND[2] + 25;
@@ -136,8 +136,8 @@ function onTheWings(ctx, t, times, see, where) {
       type(c, text, x, y, { size: size * (0.88 + 0.12 * there), font: 'sans', weight: 800, sp: 0.01, color: rgba('#141a5c', ink), align: 'center' });
     }, [-1, 0, 0]);
   };
-  word('VACCINE', -1, times.vaccine, 0, 72, 208);
-  word('AGAINST', 1, times.against, -258, -44, 96);
-  word('SKIN', 1, times.skin, -308, 96, 148);
-  word('CANCER', 1, times.cancer, 218, 96, 148);
+  word('VACCINE', -1, times.vaccine, -34, 72, 204);
+  word('AGAINST', 1, times.against, 30, -196, 92);
+  word('SKIN', 1, times.skin, 30, -38, 164);
+  word('CANCER', 1, times.cancer, 30, 114, 164);
 }

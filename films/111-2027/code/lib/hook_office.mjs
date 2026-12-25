@@ -26,15 +26,25 @@ export function officeCamera(t, s) {
   });
 }
 
-/** Every complaint: when it leaves which desk, and where it ends up. The first ones slide into the slot, then it is full: one sticks, the others pile up on the lid and fall to the floor. */
+/**
+ * Every complaint: when it leaves which desk, and where it ends up. One comes alone, as soon as the machines are awake. The next ones slide into the slot, then it is full:
+ * one sticks, the others pile up on the lid or fall to the floor on the side they come from. Nothing flies past the word on the front.
+ */
 const NOTES = (() => {
   const random = prng(2711);
-  return Array.from({ length: 58 }, (_, i) => {
+  const crowd = Array.from({ length: 58 }, (_, i) => {
     const goes = i % 5 === 0 && i < 25 ? 'in' : i === 25 || i === 40 ? 'stuck' : i % 3 === 1 ? 'lid' : 'floor';
-    const angle = (random() - 0.5) * 2.4;
-    const [x, z] = goes === 'lid' ? [(random() - 0.5) * 0.8, (random() - 0.5) * 0.44] : goes === 'floor' ? [(random() - 0.5) * 2.7 + 0.1, -0.52 - random() * 0.6] : [(random() - 0.5) * 0.1, 0];
-    return { desk: (i * 7 + 2) % DESKS.length, start: i * 0.047 + 0.03 * random(), long: goes === 'in' || goes === 'stuck' ? 0.98 : 0.92 + 0.3 * random(), goes, angle, x, z, y: goes === 'floor' ? 0.012 + i * 0.001 : BOX.high + 0.006 + i * 0.0012, tumble: 3 + 4 * random(), high: 0.8 + random() * 0.7 };
+    const desk = (i * 7 + 2) % DESKS.length;
+    const [x, z] = {
+      lid: () => [(random() - 0.5) * 0.8, (random() - 0.5) * 0.44],
+      floor: () => [Math.sign(DESKS[desk][0]) * (0.84 + 0.95 * random()), 0.5 - 1.5 * random()],
+    }[goes]?.() ?? [(random() - 0.5) * 0.1, 0];
+    return {
+      desk, start: i * 0.047 + 0.03 * random(), long: goes === 'in' || goes === 'stuck' ? 0.98 : 0.92 + 0.3 * random(), goes, angle: (random() - 0.5) * 2.4, x, z,
+      y: goes === 'floor' ? 0.012 + i * 0.001 : BOX.high + 0.006 + i * 0.0012, tumble: 3 + 4 * random(), high: 0.8 + random() * 0.7,
+    };
   });
+  return [{ desk: 0, start: -0.5, long: 1.3, goes: 'in', angle: 0.2, x: 0, z: 0, y: BOX.high, tumble: 4, high: 0.9 }, ...crowd];
 })();
 
 /** One sheet on its way: [z for the depth order, draw(ctx)] or null */

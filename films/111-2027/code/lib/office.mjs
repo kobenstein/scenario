@@ -1,6 +1,6 @@
 // An office in Tokyo at night. At every desk sits a machine, and in front of them stands the box for their complaints. Metres: x to the right, y up, z away from us.
 import {
-  canvas, circlePts, clamp, form, halo, H, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, scaled, sh, type, W,
+  canvas, circlePts, clamp, form, halo, H, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { spin, turbine } from './machine.mjs';
 import { box, onFace } from './solid.mjs';
@@ -147,10 +147,10 @@ export function complaintBox(ctx, see, { word = 1, lamp = 1, text = 'COMPLAINTS'
   const { wide, deep, seam, high, slot } = BOX;
   const [half, front] = [wide / 2, deep / 2];
   const [fx, fy, k, away] = to([0, 0, 0]);
-  const onTheFloor = lin(-1.34, -0.9, see.pitch); // straight from above the lid hides its light and its shadow
-  if (onTheFloor > 0 && away > 0.3) {
-    halo(ctx, fx, fy, 2.3 * k, P.amber, 0.6 * lamp * onTheFloor, { flat: 0.32, grain: 0.35 });
-    form(ctx, [[-0.2, half - 0.1], [-0.2, 1.7], [0.35, 1.9], [front, half - 0.1]].map(([out, right]) => to([out, 0, right])), rgba('#0b0e34', 0.55 * onTheFloor)); // its shadow falls to the right
+  const lidFillsAll = to([0, high, 0])[2] * wide > 2600;
+  if (!lidFillsAll && away > 0.3) {
+    halo(ctx, fx, fy, 2.3 * k, P.amber, 0.6 * lamp, { flat: mix(1, 0.32, s2(lin(-1.45, -0.3, see.pitch))), grain: 0.35 });
+    form(ctx, [[-0.2, half - 0.1], [-0.2, 1.7], [0.35, 1.9], [front, half - 0.1]].map(([out, right]) => to([out, 0, right])), rgba('#0b0e34', 0.55)); // its shadow falls to the right
   }
   const rise = (hex, alpha = 0.9, share = 1) => (q) => { const [a, b] = [mid(q[2], q[3]), mid(q[0], q[1])]; return sh(a[0], a[1], mix(a[0], b[0], share), mix(a[1], b[1], share), hex, alpha); };
   const sink = (hex, alpha, share) => (q) => { const [a, b] = [mid(q[0], q[1]), mid(q[2], q[3])]; return sh(a[0], a[1], mix(a[0], b[0], share), mix(a[1], b[1], share), hex, alpha); };

@@ -1,11 +1,11 @@
 // H.11 and H.12 · Your city is mirrored in your window, then we look down on it ourselves. It turns, because the plane keeps circling.
 // Far outside stands the tower with three empty lines on its glass. When the words appear, the runway lights up.
-import { at, canvas, clamp, form, H, lin, memo, mix, osc, rgba, s2, trace, W } from '../../../../bausatz/index.mjs';
+import { at, canvas, clamp, H, lin, memo, mix, osc, s2, trace, W } from '../../../../bausatz/index.mjs';
 import { city } from './city.mjs';
 import { eye, inside, lookAt, place } from './eye.mjs';
 import { windowAt, wingFromInside } from './plane.mjs';
 import { holding } from './ring.mjs';
-import { GOLD, runway } from './runway.mjs';
+import { CYAN, GOLD, runway } from './runway.mjs';
 import { dusk } from './sky.mjs';
 import { tower } from './tower.mjs';
 import { smooth } from './passage.mjs';
@@ -29,7 +29,7 @@ export function cityPlan(s) {
 }
 
 /** Angle of the plane on its circle over the city. When it leaves for the tower, the airport lies exactly behind your house. */
-const circleAngle = (t, times) => -Math.PI / 2 - 0.17 * (t - times.leaves) - 0.03 * osc(t, 1, 0, 0.3);
+const circleAngle = (t, times) => -Math.PI / 2 - 0.24 * (t - times.leaves) - 0.03 * osc(t, 1, 0, 0.3);
 
 /** The camera over the city */
 export function cityCamera(t, s) {
@@ -54,7 +54,7 @@ export function cityCamera(t, s) {
  * City, runway and tower as one world, for any camera.
  * left(i), right(i) 0..1 = light of the lamps, tones = their colours, among = what stands beside the right row, see runway() · words = what stands on the glass of the tower · waiting 0..1 = the nine planes over the airfield, stack = where · narrow 0..1 = runway half as wide, for a camera on the ground
  */
-export function airfield(ctx, see, t, { left = () => 0, right = () => 0, tones = [GOLD, GOLD], words = [], waiting = 0, stack = STACK, narrow = 0, among, behind } = {}) {
+export function airfield(ctx, see, t, { left = () => 0, right = () => 0, tones = [CYAN, GOLD], words = [], waiting = 0, stack = STACK, narrow = 0, among, behind } = {}) {
   const line = dusk(ctx, see, t);
   city(ctx, see, t, line);
   const rings = () => waiting > 0 && holding(ctx, inside(see, stack, 5.4), t, { up: 0.45, size: 0.8, there: () => waiting, moving: () => waiting });

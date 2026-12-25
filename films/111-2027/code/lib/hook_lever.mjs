@@ -4,11 +4,11 @@ import { at, glide, lin, mix, osc, personF, s2, scaled } from '../../../../bausa
 import { eye } from './eye.mjs';
 import { GROUND, planeOverRunway, runwayCamera } from './hook_runway.mjs';
 import { CAST } from './people.mjs';
-import { cable, GAP, gripAt, lever, leverAt } from './switch.mjs';
+import { cable, GAP, gripAt, lever, leverAt, standing, STEP } from './switch.mjs';
 import { smooth } from './passage.mjs';
 
 const FOOT = [12.7, GROUND[2] + 71.6];
-const TURN = 0.32;
+const TURN = 0.44;
 export const where = leverAt(FOOT, TURN);
 
 /** The way out of this picture, for the shot list */
@@ -17,7 +17,7 @@ export const INTO = { lead: 0.74, dur: 1.74 };
 export function leverPlan(s) {
   const w = (phrase) => s.T.G(phrase, 0, s.r('H.16') - 0.1);
   const next = s.r('H.17');
-  return { goes: s.r('H.16') - 0.72, there: s.r('H.16') + 0.5, date: w('June') - 0.12, somebody: w('somebody') - 0.1, yes: w('yes') - 0.04, no: w('no') - 0.04, end: s.e('H.16'), dives: next - INTO.lead, lands: next - INTO.lead + INTO.dur };
+  return { goes: s.r('H.16') - 0.62, there: s.r('H.16') + 0.58, date: w('June') - 0.12, somebody: w('somebody') - 0.1, yes: w('yes') - 0.04, no: w('no') - 0.04, end: s.e('H.16'), dives: next - INTO.lead, lands: next - INTO.lead + INTO.dur };
 }
 
 /** The way through the gap, 0..1. Until 0.5 we see the lever, from then on the box. */
@@ -58,21 +58,28 @@ export function leverCamera(t, s) {
   return eye({ at: lens, yaw: mix(view.yaw, aim.yaw, turned), pitch: mix(view.pitch, aim.pitch, turned), roll: gapTurn(dive), f: 1250, near: 0.02 });
 }
 
+/** Somebody at the lever. The row of the machines on our left throws its light on this back. */
+const SOMEBODY = { ...CAST.dark, coat: ['#1d2660', '#8fe0f2', '#0a0e2c'] };
+const TALL = 1.76;
+/** `raise` in personF for a palm at this height above the feet: 0.582 of his height at 0 and 0.902 at 1 */
+const raiseFor = (height) => (height / TALL - 0.582) / 0.32;
+
 /** The lever, its cable and the person at it, for the depth order of the runway: [z, draw(ctx)] */
 export function theLever(t, s, see) {
   const times = leverPlan(s);
-  const push = glide(t, [[times.somebody, 0], [times.yes - 0.1, 0.01], [times.yes + 0.28, 0.085], [times.no - 0.12, 0.05], [times.no + 0.2, -0.085], [times.no + 0.7, 0]]);
+  const push = glide(t, [[times.somebody, 0], [times.yes - 0.14, -0.02], [times.yes + 0.3, 0.24], [times.no - 0.16, 0.2], [times.no + 0.24, -0.24], [times.no + 0.86, 0]]);
   const angle = push + 0.006 * osc(t, 1, 0, 9) * lin(times.somebody, times.yes, t);
   const no = at(t, times.no, 0.22, s2) * (1 - at(t, times.dives - 0.06, 0.3, s2));
   const yes = Math.max(at(t, times.yes, 0.22, s2) * (1 - at(t, times.no - 0.06, 0.24, s2)), at(t, times.dives - 0.06, 0.4, s2));
+  const grip = gripAt(angle);
+  const still = where.put(gripAt(0)); // his feet stay where they are
+  const foot = [still[0] - 0.42, STEP, still[2] + 0.04];
   return [FOOT[1], (ctx) => {
     cable(ctx, see, where, [7.7, FOOT[1] - 5.5]);
-    lever(ctx, see, where, { angle, yes, no, date: at(t, times.date, 0.26), t, filled: s2(lin(0.1, 0.47, gapShare(t, times))) });
-    const grip = where.put(gripAt(angle));
-    const [x, y, k, deep] = see([grip[0] - 0.33, 0, grip[2] + 0.04]);
+    lever(ctx, see, where, { angle, yes, no, date: at(t, times.date, 0.26), t, filled: s2(lin(0.1, 0.47, gapShare(t, times))), steps: true, thrown: standing(where.local(foot), grip) });
+    const [x, y, k, deep] = see(foot);
     if (deep < 1.6) return; // we have flown past
-    const raise = 0.97 + 0.62 * angle * Math.PI / 2 * 1.9;
-    scaled(ctx, x, y, k / 1000, (c) => personF(c, 0, 0, 1760, { look: CAST.dark, back: 1, t, arms: 'reach', raise, hair: 'short', nod: 0.35 + angle, lean: 2 + 10 * angle, l: 0.9, r: 0.4 + 0.6 * Math.max(yes, no) }));
+    scaled(ctx, x, y, k / 1000, (c) => personF(c, 0, 0, TALL * 1000, { look: SOMEBODY, back: 1, t, arms: 'hold', raise: raiseFor(grip[1] - STEP - 0.05), hair: 'short', nod: -0.2 + 1.1 * angle, lean: 2 - 14 * angle, l: 0.95, r: 0.7 * Math.max(yes, no) }));
   }];
 }
 

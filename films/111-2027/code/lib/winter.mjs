@@ -27,7 +27,7 @@ export function snow(ctx, t, { amount = 1, wind = -26, gust = 0, seed = 1, count
 
 const GREENS = ['#0f3f3d', '#17594a', '#23735a', '#3c9672', '#8fd3a4'];
 /** Where the bow sits: on the needles at four o'clock, in units of the wreath (500 = its radius) */
-export const KNOT = [353, 204];
+export const KNOT = [373, 166];
 
 /** One needle from (x, y): pointed at both ends, a little curved */
 function needle(c, x, y, way, long, wide) {

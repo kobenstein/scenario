@@ -198,19 +198,19 @@ function clarkBody(ctx, t, s, frame) {
 function gripAt(t, s, to, frame) {
   const { come, reach } = clarkAt(t, s);
   const [knotX, knotY, near] = to(...KNOT);
-  const chest = frame.on(mix(-120, -14, come), -704); // he carries the tag close to himself until he is out
+  const chest = frame.on(mix(-120, -14, come), -726); // he carries the tag close to himself until he is out
   return { x: mix(chest[0], knotX, reach), y: mix(chest[1], knotY + 10 * near, reach) - 30 * Math.sin(Math.PI * reach) * near };
 }
 const TAG = 268; // units of the front
 function tagHangs(ctx, t, s, to, frame) {
-  const { tied, come } = clarkAt(t, s);
-  if (come < 0.12) return; // still behind the machine
+  const { tied, come, reach } = clarkAt(t, s);
+  if (come < 0.36) return; // still behind the machine
   const now = gripAt(t, s, to, frame);
   const before = gripAt(t - 0.13, s, to, clarkFrame(t - 0.13, s, to));
   const near = to(...KNOT)[2];
   const since = Math.max(0, t - tied);
   const swing = clamp((now.x - before.x) / 330, -0.24, 0.24) + 0.13 * Math.exp(-2 * since) * Math.sin(5.6 * since) + osc(t, 0.012, 1, 2.2);
-  const long = 58 * near;
+  const long = mix(42, 58, reach) * near; // he holds it short while he carries it
   const hole = [now.x - long * Math.sin(swing), now.y + long * Math.cos(swing)];
   for (const side of [-1, 1]) form(ctx, limb([[now.x + side * 34 * near, now.y - 6 * near], [(now.x + side * 20 * near + hole[0]) / 2, (now.y + hole[1]) / 2 - 4 * near], [hole[0], hole[1] + 6 * near]], [2.4 * near, 2.4 * near, 2.4 * near]), P.g2);
   giftTag(ctx, ...hole, TAG * near, swing, (q) => {
