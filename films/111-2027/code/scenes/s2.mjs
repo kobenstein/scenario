@@ -64,5 +64,8 @@ export default () => [
   { id: '2.37', pre: 0.76, draw: roadPicture, fromClip: frameIsARoad, out: roadIsADesk },
   { id: '2.38', draw: deskPicture, out: shadowIsTheNight },
   { id: '2.39', draw: ringsPicture, out: downToYourDesk },
+  // 2.40 to 2.42 are one flight: from your desk out of the window and into the hold of the last plane
   { id: '2.40', draw: signPicture },
+  { id: '2.41', draw: signPicture },
+  { id: '2.42', draw: signPicture },
 ];

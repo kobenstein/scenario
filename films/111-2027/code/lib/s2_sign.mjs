@@ -11,6 +11,7 @@ import { circling, flightAngle, skyRing } from './ring.mjs';
 import { ringsPicture } from './s2_desk.mjs';
 import { DOWN, HIGH, landBeside, LAST, lastPlane, night, rolls } from './s2_outside.mjs';
 import { between, pageInTheAir, pageOn } from './s2_page.mjs';
+import { hold, SOCKET, socketPlan } from './s2_socket.mjs';
 import { fullArm } from './s3_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -28,7 +29,7 @@ export function signPlan(s) {
     return [from, from + WRITING * stretch * beat];
   });
   const lands = signed.map(([, end]) => end + FLIGHT);
-  return { a: row.a, b: next.a, begin, signed, lands, silent: lands.at(-1), clean: row.w('clean'), power: row.w('power'), go: row.w('power') + 1.12, there: next.a + 0.32, noon: next.a + 0.02 };
+  return { a: row.a, b: next.a, begin, signed, lands, silent: lands.at(-1), clean: row.w('clean'), power: row.w('power'), go: row.w('power') + 1.12, there: next.a + 0.32, still: next.b, noon: next.a + 0.02, socket: socketPlan(s) };
 }
 
 // ── the night outside ──
@@ -83,7 +84,11 @@ export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
   const alone = smooth(q.silent, q.silent + 0.8, t) * (1 - smooth(q.go, q.go + 0.5, t));
   if (alone > 0) halo(ctx, x, y, 560, '#2f8fc4', 0.42 * alone, { flat: 0.34, grain: 0.12 });
   skyRing(ctx, see, { at: LAST.at, r: LAST.r, w: LAST.w, tall: LAST.tall * (1 - smooth(0.2, 0.62, beside)), lit: 1 });
-  plane(ctx, see, lastPlane(t, q.noon).where, { t, lit: 1, bright: 0.45 });
+  const { where } = lastPlane(t, q.noon);
+  plane(ctx, see, where, { t, lit: 1, bright: 0.45 * (1 - smooth(0.7, 1, beside)) });
+  const night2 = Math.round(16 * smooth(0.86, 1, beside)) / 16; // beside it the night lies on its skin, only the hold shines
+  if (night2 > 0) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, sh(-60, 200, 700, 480, '#171a5c', 0.8 * night2), sh(W + 60, 900, 1230, 620, '#14164f', 0.9 * night2));
+  hold(ctx, see, where, t, q.socket);
   if (word > 0 && t > q.clean - 0.1) {
     ctx.save();
     ctx.globalAlpha *= word;
@@ -293,9 +298,10 @@ function room(ctx, t, q, { first = true } = {}) {
 
 /** The camera that flies out of your window to the last plane and ends beside its hold. share 0 = your window … 1 = beside it. side() = the place it goes to and what it looks at */
 const lookFrom = (at, to) => { const [dx, dy, dz] = to.map((value, n) => value - at[n]); return [Math.atan2(dx, dz), Math.atan2(dy, Math.hypot(dx, dz))]; };
-export const HOLD = [9.3, 0.15, 0]; // the middle of its open hold: ahead, up, right
-export function flightTo(t, q, near = 11) {
+const HOLD = [SOCKET.ahead, 0, 0]; // the middle of its open hold: ahead, up, right
+function flightTo(t, q) {
   const share = s2(lin(q.go, q.there, t));
+  const near = SOCKET.near + 0.5 + 2.4 * (1 - s2(lin(q.go + 0.6, q.still + 0.1, t))); // the last metres go slowly, until its cradle fills the picture
   const start = windowLens(t, q);
   if (share <= 0) return { see: start, share };
   const [startX, startY] = start([start.at[0], start.at[1] + 1000 * Math.sin(start.pitch), start.at[2] + 1000 * Math.cos(start.pitch)]); // the middle of its lens on the screen
@@ -315,7 +321,7 @@ export function flightTo(t, q, near = 11) {
   return { see: eye({ at, yaw: yaw + (0 - yaw0) * left, pitch: pitch + (start.pitch - pitch0) * left, f: Math.exp(mix(Math.log(start.f), Math.log(1500), share)), cx: mix(startX, 950, share), cy: mix(startY, H / 2, share), near: 0.2 }), share, magnified: far / away };
 }
 
-/** 2.40 */
+/** 2.40 to 2.42: your desk, the runway behind it, then the flight to the last plane and into its open hold */
 export function signPicture(ctx, t, s, { first = true } = {}) {
   const q = signPlan(s);
   const { see, share, magnified = 1 } = flightTo(t, q);
