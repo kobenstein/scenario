@@ -5,6 +5,7 @@ of a movement whose fastest point (or whose contact, where the text says so) lie
 """
 import numpy as np
 
+import synth
 from synth import SR, TAU, band, bell, burst, curve, drops, fall, grains, hz, modes, place, samples, stack, struck, wander, wide
 
 ROOM = {     # low air: Hz, dB · air of the room: Hz, dB · hiss: Hz, dB · hum of a machine: Hz, dB · small noises: per second, from Hz, to Hz, dB
@@ -23,6 +24,23 @@ def soft(x, corner):
     """Distance or cloth in between: the highs above `corner` Hz fall away gently."""
     f = np.fft.rfftfreq(2 * len(x), 1 / SR)
     return np.fft.irfft(np.fft.rfft(x, 2 * len(x)) / (1 + (f / corner) ** 2), 2 * len(x))[:len(x)]
+
+
+def varied_from(kit):
+    """The instrument `varied` of a kit: one of its sounds (`of`) for a row of blows, every one a little off in pitch, length and colour, as no two blows on the same thing
+    ever sound alike. by = how far, in octaves."""
+    def varied(rng, of, by=.07, pan=0, **given):
+        x = (kit.get(of) or getattr(synth, of))(rng, pan=pan, **given)
+        speed = 2 ** np.clip(rng.normal(0, by), -2 * by, 2 * by)
+        at = np.arange(int((len(x) - 1) / speed)) * speed + 1
+        i = at.astype(int)
+        x, u = np.pad(x, ((0, 4), (0, 0))), (at - i)[:, None]
+        a, b, c, d = (x[i + k] for k in (-1, 0, 1, 2))
+        y = np.r_[x[:1], b + .5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)))]
+        f = np.maximum(np.fft.rfftfreq(2 * len(y), 1 / SR), 20)
+        tilt = 10 ** (np.clip(rng.normal(0, 55 * by), -110 * by, 110 * by) * np.tanh(np.log2(f / 1500) / 2) / 20)
+        return np.fft.irfft(np.fft.rfft(y, 2 * len(y), axis=0) * tilt[:, None], 2 * len(y), axis=0)[:len(y)]
+    return varied
 
 
 def carry(x, pan, v):
@@ -282,3 +300,6 @@ def flutter(rng, dur=.9, rate=11, birds=3, pan=0):
             y[i:i + m] += (rng.uniform(.6, 1.2) * slap)[:n - i]
             t += rng.uniform(.9, 1.12) / own
     return place(y * away, pan, away)
+
+
+varied = varied_from(globals())

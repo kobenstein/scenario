@@ -5,6 +5,7 @@ of a movement whose fastest point lies `peak` seconds later. Everything is compu
 """
 import numpy as np
 
+from kit_s1 import varied_from
 from synth import SR, TAU, band, bell, burst, curve, drops, fall, grains, hz, modes, place, samples, stack, struck, wander, wide
 
 RAIN = {     # what it falls on: colour of the far drops in Hz, their level in dB · near drops from, to in Hz, how long each rings in s, how many per second
@@ -56,7 +57,7 @@ def wings(rng, dur=.8, rate=10, size=1.0, birds=1, pan=0):
     n, beats = samples(dur), np.zeros(samples(dur))
     for _ in range(birds):
         t, own = rng.uniform(0, .10) if birds > 1 else .004, rate * rng.uniform(.88, 1.14)
-        while t < dur - .02:
+        while t < dur - .052 * size:            # a beat that would not come to its end is not begun
             w, i = samples(.052 * size), int(t * SR)
             beats[i:i + w] += (np.hanning(w) ** .8 * rng.uniform(.6, 1.2) * (1 - .6 * t / dur))[:n - i]
             t += rng.uniform(.9, 1.1) / own
@@ -214,7 +215,7 @@ def rush(rng, dur=1.0, peak=.4, note='D#3', rattle=.6, pan=0):
 def copier(rng, dur=.5, note='D#3', pan=0):
     """The lamp of a copier travels under the glass: a small motor starts, runs and stops, its belt hisses, the carriage knocks at the end."""
     n = samples(dur + .12)
-    run = curve(n, (0, 0), (.06, 1), (dur - .06, 1), (dur, 0), (n / SR, 0))
+    run = curve(n, (0, 0), (.06, 1), (dur - .12, 1), (dur, 0), (n / SR, 0))
     turn = np.cumsum(hz(note) * (.72 + .28 * run)) / SR
     tone = sum(np.sin(TAU * k * turn + rng.uniform(0, TAU)) * a for k, a in ((1, .6), (2, 1), (3, .5), (4, .6), (6, .35), (9, .2), (13, .1)))
     return place(stack((-3, 0, tone * run * wander(rng, n, 34, 1.5)), (0, 0, band(rng, n, 900 + 700 * run, .8) * run * wander(rng, n, 41, 3)), (-7, 0, grains(rng, n, 1300 * run, 1900, 6500, .0005, .7)),
@@ -231,3 +232,6 @@ def lamp(rng, dur=.6, note='A#2', on=0, flicker=.6, pan=0):
     arc = grains(rng, n, 900 * level * stutter, 2200, 9500, .0004, 1.1)
     tick = (-3, dur - .03, struck(rng, 'glass', 2900, .5, .06)) if not on else (0, 0, struck(rng, 'glass', 2300, .5, .06))
     return place(stack((0, 0, hum), (-8, 0, arc), tick), pan)
+
+
+varied = varied_from(globals())

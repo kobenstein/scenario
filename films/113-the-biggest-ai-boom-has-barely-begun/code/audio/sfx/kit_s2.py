@@ -5,6 +5,7 @@ of a movement whose fastest point lies `peak` seconds later. Everything is compu
 """
 import numpy as np
 
+from kit_s1 import varied_from
 from synth import SR, TAU, band, bell, burst, curve, db, drops, fall, grains, hz, place, samples, stack, struck, wander, wide
 
 UNDER = {    # what the stone lands on: body and pitch of the answer, its level in dB against the glass, how much of the ring is left
@@ -164,7 +165,7 @@ def wings(rng, dur=.7, rate=9.0, size=1.0, away=.6, pan=0):
     """A pigeon takes off: the first beats clap, every stroke pushes air, the feathers whistle, it gets smaller."""
     n = samples(dur)
     beats, claps, t, first = np.zeros(n), np.zeros(n), .0, 0
-    while t < dur:
+    while t < dur - .062 * size:                # a beat that would not come to its end is not begun
         i, m = int(t * SR), samples(.062 * size)
         beats[i:i + m] += (np.hanning(m) * rng.uniform(.8, 1.1))[:n - i]
         if first < 3:
@@ -304,7 +305,7 @@ def tube(rng, dur=.9, tries=3, pan=0):
         t += m / SR + rng.uniform(.03, .07)
     on[int(t * SR):] = 1
     y += [(-2, t, struck(rng, 'glass', 2500, .6, .10)), (-6, t, struck(rng, 'metal', 900, .4, .05))]
-    v = np.convolve(on, np.ones(96) / 96, 'same') * curve(n, (0, 1), (t + .05, 1), (dur, .25))
+    v = np.convolve(on, np.ones(96) / 96, 'same') * curve(n, (0, 1), (t + .05, 1), (max(t + .1, dur - .3), .45), (dur, 0))
     x = pulses(rng, n, 100, 60) * v
     return place(stack((-5, 0, x - soft(x, 700)), (-20, 0, band(rng, n, 3800, .8) * v), *y)[:n], pan)
 
@@ -316,9 +317,13 @@ def snapshot(rng, size=1.0, pan=0):
 
 
 def brass(rng, dur=1.6, peak=.6, note='G#3', pan=0):
-    """A brass horn is blown: the lips search for the tone, it gets brighter the harder they blow."""
+    """A brass horn is blown: the lips search for the tone and never hold it quite still, it gets brighter the harder they blow, breath rushes with every push of the lips."""
     n = samples(dur)
     t, v = np.arange(n) / SR, bell(n, peak, .5)
-    turn = TAU * hz(note) * np.cumsum(1 - .07 * np.exp(-t / .045) + .004 * np.sin(TAU * 5.2 * t) * np.clip((t - .4) / .3, 0, 1)) / SR
-    tone = sum(np.sin(k * turn + rng.uniform(0, 6)) * v ** (1 + .22 * k) * .86 ** k / (1 + (k * hz(note) / 2600) ** 4) for k in range(1, 15))
-    return place(stack((0, 0, tone * wander(rng, n, 9, .8)), (-21, 0, band(rng, n, 1300, .9) * v * wander(rng, n, 25, 3)), (-12, 0, burst(rng, samples(.1), 500, .8, .02))), pan)
+    turn = TAU * hz(note) * np.cumsum(1 - .07 * np.exp(-t / .045) + .025 * np.log(wander(rng, n, 7, 1)) + .006 * np.sin(TAU * 5.2 * t) * np.clip((t - .4) / .3, 0, 1)) / SR
+    tone = sum(np.sin(k * turn + rng.uniform(0, 6)) * v ** (1 + .22 * k) * .86 ** k / (1 + (k * hz(note) / 2600) ** 4) * wander(rng, n, 8, .5 + .15 * k) for k in range(1, 15))
+    breath = band(rng, n, 1500 * (.7 + .5 * v), .9, 512) * (.25 + np.clip(np.sin(turn), 0, 1)) * v ** .7 * wander(rng, n, 25, 3)
+    return place(stack((0, 0, tone * wander(rng, n, 9, .8)), (-14, 0, breath), (-10, 0, burst(rng, samples(.1), 700, .9, .02))), pan)
+
+
+varied = varied_from(globals())

@@ -6,7 +6,7 @@ Things the film has shown before keep their voice: they come from the kits of th
 """
 import numpy as np
 
-from kit_s1 import dime, frost, gem, on_path, roll, room, snip      # noqa: F401  the sheet plays them by name
+from kit_s1 import dime, frost, gem, on_path, roll, room, snip, varied_from      # noqa: F401  the sheet plays them by name
 from kit_s2 import belt, birds, crowd, drip                         # noqa: F401
 from kit_s3 import coin, drag, gust, leaves, loaf                   # noqa: F401
 from synth import SR, TAU, band, bell, burst, curve, fall, grains, hz, modes, place, press, samples, stack, step, struck, wander, wide
@@ -62,14 +62,16 @@ def idle(rng, dur=4, beat=25, fan=.5):
 
 
 def rub(rng, dur=1.0, strokes=4, squeak=.5, pan=0):
-    """A hand rubs a hole into the frost: ice crumbs scrape, to and fro, and where the glass is already wet the skin squeaks."""
+    """A hand rubs a hole into the frost: ice crumbs scrape, to and fro, no stroke like the one before, and where the glass is already wet the skin squeaks."""
     n = samples(dur)
     t = np.arange(n) / n
-    v = np.abs(np.sin(np.pi * strokes * t ** .92)) ** .8 * np.minimum(1, 9 * (1 - t))
+    stroke = np.minimum(strokes * t ** .92, strokes - .01).astype(int)
+    force, back = rng.uniform(.55, 1, strokes)[stroke], np.where(stroke % 2, .78, 1.12) * rng.uniform(.88, 1.12, strokes)[stroke]
+    v = np.abs(np.sin(np.pi * strokes * t ** .92)) ** .8 * np.minimum(1, 9 * (1 - t)) * force
     pitch = 760 * (1 + .30 * v) * wander(rng, n, 9, .5)
     tone = np.cumsum(pitch) / SR
     slip = (2 * (tone % 1) - 1) * np.clip(v - .45, 0, 1) ** 1.5 * np.clip(t * 1.7 - .35, 0, 1) * wander(rng, n, 26, 5)
-    return along(stack((0, 0, band(rng, n, 1700 + 1200 * v, .8, 512) * v ** 1.4 * wander(rng, n, 60, 4)), (-7, 0, grains(rng, n, 1500 * v, 2400, 8800, .0005, .7) * v),
+    return along(stack((0, 0, band(rng, n, (1700 + 1200 * v) * back, .8, 512) * v ** 1.4 * wander(rng, n, 60, 4)), (-7, 0, grains(rng, n, 1500 * v, 2400, 8800, .0005, .7) * v),
                        (-4, 0, band(rng, n, 380, .7) * v ** 1.2 * wander(rng, n, 18, 3)), (-24 + 18 * squeak, 0, soft(slip, 2600) - soft(slip, 420))), pan, v)
 
 
@@ -91,7 +93,7 @@ def stopgo(rng, dur=2.5, halt=1.0, go=1.6, pan=0):
     level = curve(n, (0, 0), (.55 * halt, .85), (halt, .34), (go, .36), (go + .16, .75), (go + .5 * (dur - go), 1), (dur, 0))
     push = fire(n, curve(n, (0, 33), (halt, 19), (go, 19), (go + .22, 31), (go + .5 * (dur - go), 27), (dur, 40)))
     brake = band(rng, n, 2350, .05, 4096) * curve(n, (0, 0), (.62 * halt, 0), (.86 * halt, 1), (.99 * halt, 0), (dur, 0))
-    return along(stack((0, 0, band(rng, n, 84, .6, 4096) * (.2 + push) * level), (-3, 0, band(rng, n, 235, .7) * (.3 + push) * level), (-7, 0, band(rng, n, 760 * (.8 + .5 * way), .8) * way ** 1.6 * wander(rng, n, 17, 2)),
+    return along(stack((0, 0, band(rng, n, 84, .6, 4096) * (.2 + push) * level), (-3, 0, band(rng, n, 235, .7) * (.3 + push) * level), (-7, 0, band(rng, n, 760 * (.8 + .5 * way), .8) * way ** 1.6 * np.minimum(1, 3 * level) * wander(rng, n, 17, 2)),
                        (-15, 0, band(rng, n, 1500, .8) * (.2 + push) * level ** 2), (-23, 0, brake), (-9, halt, struck(rng, 'metal', 210, .3, .10)), (-7, halt + .02, burst(rng, samples(.2), 120, .7, .04)),
                        (-12, go - .03, struck(rng, 'metal', 330, .4, .08))), pan, way + .002)
 
@@ -195,3 +197,6 @@ def passer(rng, weight=.7, pan=0):
 def pane(rng, dur=2.0, rate=3.2):
     """A paper machine at work behind a shop window: only its dull beat comes through the glass."""
     return soft(press(rng, dur, rate), 620)
+
+
+varied = varied_from(globals())

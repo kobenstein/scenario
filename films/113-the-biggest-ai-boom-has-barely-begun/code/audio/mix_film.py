@@ -1,11 +1,14 @@
 """Voice, music and sound effects of the whole film -> finished mix.   usage: python3 mix_film.py out.wav [--from A --to B] [--report r.json]
 
 The effects follow the rules of the hook that Jakob heard and chose (mix_hook.py), the music follows the plan of the film (mix.py):
-  voice     vo_master.wav with the interview in its slot; the slot counts as a sentence
-  music     seven tracks (music/cues.json), each levelled flat, 12 dB under the voice, looped where it is too short, cross-faded or cut hard at the mid-rolls;
+  voice     vo_master.wav with the interview in its slot, brought to the loudness of the narrator around it; the slot counts as a sentence
+  music     seven tracks (music/cues.json), each levelled flat, 12 dB under the voice; where one is too short it goes back to an earlier bar that sounds the same.
+            At a mid-roll it dies away after the last word and is out before the cut, the next track starts with the new picture.
             7 dB lower while somebody speaks, another 8 under the interview; it leaves over the end screen
   effects   one sheet per part of the film (sfx/*.json). A track is rendered once and kept in CACHE until its sheet, an instrument or the word times change.
-            Every sheet is matched on its own: loud moments between the sentences GAP dB under the voice. Under a sentence ducked and held clear as in the hook.
+            Every sheet is matched on its own: loud moments between the sentences GAP dB under the voice. Under a sentence ducked and held clear as in the hook;
+            on top of that no single sound comes closer to a spoken word than HIT allows, and music and effects together stay BOTH dB under every sentence,
+            over all and between 1 and 5 kHz, where speech is understood.
             A sheet rings on into the next one, except where the film cuts hard: there everything is out before the cut.
   master    -14 LUFS, true peak at most -1 dBTP
 --from/--to give these seconds exactly as they are in the film, brought to -14 LUFS on their own. A sheet that does not load is replaced by its last good track.
@@ -28,11 +31,20 @@ HERE = Path(__file__).resolve().parent
 SHEETS = HERE / 'sfx'
 sys.path[:0] = [str(HERE), str(SHEETS)]
 from level import SR, TIMING, Text, lufs, weighted, windows  # noqa: E402
+from synth import impulse_response, reverb  # noqa: E402
 from mix_hook import CEILING, CLEAR, DIP, DUCK, GAP, TARGET, WORK, db, keep_clear, presence, smooth  # noqa: E402
 
 PARTS = 'hook s1 s2a s2b s2c s3a s3b sS'.split()
 CACHE = WORK / 'foley'
 TAIL, CUT = 2.5, .12         # s: how long a sheet rings on into the next one · fade before a hard cut
+CREST = 22                   # dB: no single crackle sticks out further over the 100 ms around it (a knock on wood comes to 20)
+BOTH = 14.6                  # dB: music + effects under every sentence, measured on the whole sentence
+HIT = {'H': (9, 10)}         # dB: the loudest 100 ms of the effects under a spoken word, over all and 1 to 5 kHz. The hook stays close to what Jakob approved,
+HITS = 14, 14                # the rest of the film is calmer
+# Where a track is too short it goes back to an earlier bar that sounds the same (s of the track: leave there, go on here). All of them run at 120 BPM in phrases of 8 s;
+# the places were measured (same chords, same instruments, same level). OPENS: near silence before the first note, left out, so that a new place has its music at once.
+AGAIN = {'M3': [(84.0, 36.0)], 'M4': [(90.5, 58.5), (138.5, 114.5)], 'M5': [(37.0, 21.0)]}
+OPENS = {'M2': .4, 'M3': .6, 'M5': .8, 'M6': 1.2}
 MARGIN, SIZE = SR, 2 ** 21   # samples: neighbourhood of a block that its filters may see · length of the transforms (43.7 s)
 
 
@@ -63,12 +75,18 @@ def load(path, channels=2):
     return np.frombuffer(raw, np.float32).reshape(-1, channels)
 
 
+def words(x):
+    """The part of a signal between 1 and 5 kHz, a quarter of an octave of slope outside."""
+    octave = np.abs(np.log2(np.maximum(np.fft.rfftfreq(len(x), 1 / SR), 1) / 5 ** .5 / 1000))
+    return np.fft.irfft(np.fft.rfft(x, axis=0) * np.clip(1 + 4 * (np.log2(5) / 2 - octave), 0, 1)[:, None], len(x), axis=0)
+
+
 @lru_cache
 def answer(name):
-    """Frequency response of a filter of the hook, read from its answer to a click: 'heard' = weighting of the ear, 'middle' = 1 to 4 kHz."""
+    """Frequency response of a filter, read from its answer to a click: 'heard' = weighting of the ear, 'middle' = 1 to 4 kHz as in the hook, 'words' = 1 to 5 kHz."""
     click = np.zeros((SIZE, 1))
     click[0] = 1
-    return np.fft.rfft({'heard': weighted, 'middle': presence}[name](click), axis=0).astype(np.complex64)
+    return np.fft.rfft({'heard': weighted, 'middle': presence, 'words': words}[name](click), axis=0).astype(np.complex64)
 
 
 def filtered(x, *names):
@@ -112,7 +130,16 @@ def key(name):
             more += re.findall(r'^from (kit_\w+) import', (SHEETS / f'{kit}.py').read_text(), re.M)
     files = [SHEETS / f for f in ('synth.py', 'render.py', 'level.py', *(f'{k}.py' for k in kits))] + [TIMING]
     voice = (WORK / 'vo_master.wav').stat()
-    return hashlib.sha1(b''.join([raw, *(f.read_bytes() for f in files)]) + repr((TAIL, voice.st_size, int(voice.st_mtime))).encode()).hexdigest()
+    return hashlib.sha1(b''.join([raw, *(f.read_bytes() for f in files)]) + repr((TAIL, CREST, voice.st_size, int(voice.st_mtime))).encode()).hexdigest()
+
+
+def tamed(x):
+    """The crackles of paper, fire and gravel are drawn by lot, a few come out far too sharp: they are turned down for a millisecond."""
+    peak, dip, gain = np.abs(x).max(axis=1), np.hanning(97).astype(np.float32), np.ones(len(x) + 96, np.float32)
+    over = peak / (np.maximum(along(np.sqrt(hundredths(x, 10)), 100, 0, len(x))[:, 0], 1e-6) * db(CREST))
+    for i in np.flatnonzero(over > 1):
+        gain[i:i + 97] = np.minimum(gain[i:i + 97], 1 - (1 - 1 / over[i]) * dip)
+    return x * gain[48:-48, None]
 
 
 def render(name, now):
@@ -123,7 +150,7 @@ def render(name, now):
     begin, end = sheet.get('from', 0), sheet.get('from', 0) + sheet['length']
     sheet['length'] += 0 if min(abs(end - c) for c in cuts) < .3 else TAIL
     track, report = play_sheet(sheet, Text())
-    track = track.astype(np.float32)
+    track = track.astype(np.float32) if name == 'hook' else tamed(track.astype(np.float32))      # the hook stays as Jakob heard it
     np.save(CACHE / f'{name}.npy', track)
     # level of its loud moments between the sentences against the voice that speaks there
     voice, gate, own = load(WORK / 'vo_master.wav', 1), speech(lines, end), [(a, min(b, end)) for _, a, b in lines if begin - .05 <= a < end]
@@ -192,41 +219,58 @@ def levelled(path, speaking):
     return x * np.float32(speaking * db(-12) / np.sqrt(np.mean(x ** 2, dtype=float)))
 
 
-def looped(x, need):
-    """Long enough for its part: the seam is a cross-fade of 3 s, up to 2 s may stay silent under the fade-out."""
-    k = 3 * SR
-    ramp = np.linspace(1, 0, k, dtype=np.float32)[:, None]
-    while need - len(x) > 2 * SR:
-        x = np.concatenate([x[:-k], x[-k:] * ramp + x[:k] * (1 - ramp), x[k:]])
-    return x
+def longer(x, again):
+    """A track that goes back to an earlier bar; the cross-fade of 0.12 s ends on the beat."""
+    k, out, a = int(.12 * SR), [], 0
+    rise = np.sin(np.linspace(0, np.pi / 2, k, dtype=np.float32))[:, None]
+    for leave, on in again:
+        p, q = int(leave * SR), int(on * SR)
+        out += [x[a:p - k], x[p - k:p] * rise[::-1] + x[q - k:q] * rise]
+        a = q
+    return np.concatenate([*out, x[a:]])
+
+
+def dies_away(x, said, cut):
+    """The end of a place, x from 5 s before the last word on: the music leaves after the word, its hall rings a little longer, before the cut all is out."""
+    at = np.arange(len(x)) / SR
+    leaves = np.cos(np.clip((at - said) / (cut - .7 - said), 0, 1) * np.pi / 2) ** 2
+    sent = x * (leaves * np.clip((at - said + .4) / .4, 0, 1))[:, None]
+    tail = reverb(sent, impulse_response(np.random.default_rng(113), 'hall'))
+    tail *= db(-2) * np.sqrt(windows(weighted(x[at < said])).mean() / windows(weighted(tail)).max())     # at its loudest a little under the music before it
+    return (x * leaves[:, None] + tail) * (np.cos(np.clip((at - cut + .55) / .47, 0, 1) * np.pi / 2) ** 2)[:, None]
 
 
 def music(t, speaking, i0, i1):
     """The seven tracks between two samples of the film, not yet ducked."""
     cues, end, out = json.loads((HERE / 'music/cues.json').read_text()), t['duration'], np.zeros((i1 - i0, 2), np.float32)
     plain = lambda s: re.sub(r'[.,!?":;]', '', s.lower())
-    said = [plain(w['w']) for w in t['words']]
+    said, cuts = [plain(w['w']) for w in t['words']], plan()[2]
 
     def start(c):
         if 'from_word' in c:
             phrase = [plain(w) for w in c['from_word'].split()]
             c['from'] = next(t['words'][i]['s'] for i in range(len(said)) if all(s.startswith(p) for s, p in zip(said[i:], phrase)))
-        return max(0.0, (t['midrolls'][c['from_midroll'] - 1]['studio_time'] if 'from_midroll' in c else c['from']) + c.get('dt', 0))
+        return max(0.0, (cuts[c['from_midroll'] - 1] if 'from_midroll' in c else c['from']) + c.get('dt', 0))
 
     starts, seams = [start(c) for c in cues], []
-    for c, a, nxt in zip(cues, starts, [*zip(starts[1:], (c['fin'] for c in cues[1:])), None]):
-        stop = min(end, sum(nxt)) if nxt else end                   # it plays on until the next one has faded in
+    for c, a, b, nxt in zip(cues, starts, [*starts[1:], end], [*cues[1:], {}]):
+        roll = t['midrolls'][nxt['from_midroll'] - 1] if 'from_midroll' in nxt else None
+        stop = b if roll else min(end, b + nxt.get('fin', 0))         # to the cut, or until the next one has faded in
         i, n = int(a * SR), int(stop * SR) - int(a * SR)
-        seams.append({'track': c['f'], 'from': round(a, 2), 'to': round(stop, 2)})
+        seams.append({'track': c['f'], 'from': round(a, 2), 'to': round(stop, 2), 'goes back at': [round(p - OPENS.get(c['f'], 0) + a + sum(u - v for u, v in AGAIN[c['f']][:k]), 2)
+                                                                                                  for k, (p, _) in enumerate(AGAIN.get(c['f'], []))]})
         if i >= i1 or i + n <= i0:
             continue
-        x = levelled(WORK / f"music/{c['f']}.mp3", speaking)
-        seams[-1]['looped'] = n - len(x) > 2 * SR
-        x = looped(x, n)[:n]
+        x = longer(levelled(WORK / f"music/{c['f']}.mp3", speaking), AGAIN.get(c['f'], []))[int(OPENS.get(c['f'], 0) * SR):][:n]
+        if len(x) < n - SR:
+            print(f"music {c['f']}: {n / SR - len(x) / SR:.1f} s too short", file=sys.stderr)
         at, gain = np.arange(len(x), dtype=np.float32) / SR, np.ones(len(x), np.float32)
-        gain *= np.sin(np.clip(at / c['fin'], 0, 1) * np.pi / 2) ** 2
-        if nxt:
-            gain *= np.cos(np.clip((at - (n / SR - nxt[1])) / nxt[1], 0, 1) * np.pi / 2) ** 2
+        gain *= np.sin(np.clip(at / c['fin'], 0, 1) * np.pi / 2)
+        if roll:
+            k = int((roll['question_end'] - 5 - a) * SR)
+            x[k:] = dies_away(x[k:], 5, b - roll['question_end'] + 5)
+        elif nxt:
+            gain *= np.cos(np.clip((at - (n / SR - nxt['fin'])) / nxt['fin'], 0, 1) * np.pi / 2)      # equal power: two pieces at once, no dip
         if 'fade_end' in c:
             p, q = (end - c['fade_end'][k] - a for k in ('start_before_end', 'to_before_end'))
             gain *= np.cos(np.clip((at - p) / (q - p), 0, 1) * np.pi / 2) ** 2
@@ -252,6 +296,62 @@ def talking(clips):
     return -7 * smooth(talks.astype(float), .12, .6) - 8 * np.convolve(inside, np.ones(40) / 40, 'same'), speaking
 
 
+# ── room for the voice ───────────────────────────────────────────────────────────────────────────────────────────────────
+def curve(values, n, soft):
+    """dB at 100 Hz -> gain for n samples, evened out over `soft` s."""
+    k = int(50 * soft) * 2 + 1
+    return db(along(np.convolve(np.pad(values, k // 2, 'edge'), np.ones(k) / k, 'valid'), 100, 0, n)).astype(np.float32)
+
+
+def whole(spans, values, n, soft):
+    """One value in dB for every sentence, reached before it begins and held until it ends."""
+    y, reach = np.zeros(n // (SR // 100) + 1), int(50 * soft) + 2
+    for (a, b), v in zip(spans, values):
+        k = slice(max(0, int(100 * a) - reach), int(100 * b) + reach)
+        y[k] = np.minimum(y[k], v)
+    return curve(y, n, soft)
+
+
+def hundredths(x, k):
+    """Mean power of the k hundredths of a second around every one of them."""
+    hop = SR // 100
+    return np.convolve(np.mean(x[:len(x) // hop * hop] ** 2, axis=1, dtype=float).reshape(-1, hop).mean(axis=1), np.ones(k) / k, 'same') + 1e-13
+
+
+def single(heard, voice, effects, spans, room):
+    """No 100 ms of the effects closer than `room` dB to the sentence it falls into (voice and effects of the same band), while a word is heard. Pauses are free,
+    inside a sentence too: a hit just before the first word keeps its force and is lowered only from there on."""
+    word, said, sound = hundredths(heard, 20), hundredths(voice, 20), hundredths(effects, 1)
+    need = np.zeros(len(word) + 1)
+    for (a, b), keep in zip(spans, room):
+        i, j = int(100 * a), min(int(100 * b), len(word))
+        loudest = np.convolve(sound[i:j], np.ones(10) / 10, 'same')
+        lower = np.where(word[i:j] > word[i:j].mean() * 10 ** -1.5, np.minimum(0, 10 * np.log10(said[i:j].mean() / loudest) - keep), 0)
+        whole_hit = np.lib.stride_tricks.sliding_window_view(np.pad(lower, 6), 13).min(axis=1)      # the whole sound is lowered, not only its loudest moment
+        k = slice(max(0, i - 3), j + 3)
+        need[k] = np.minimum(need[k], np.pad(whole_hit, 3, 'edge')[k.start - i + 3:][:len(need[k])])
+    return curve(need, len(effects), .06)
+
+
+def share(voice, score, effects, spans):
+    """What music and effects have to give, in dB, to stay together BOTH dB under every sentence. The music gives only where it fills more than 60 % of that on its own."""
+    power, out = lambda x, a, b: float(np.mean(x[int(a * SR):int(b * SR)] ** 2, dtype=float)) + 1e-13, []
+    for a, b in spans:
+        most, m, e = power(voice, a, b) * 10 ** (-BOTH / 10), power(score, a, b), power(effects, a, b)
+        less = min(1, .6 * most / m)
+        out.append((10 * np.log10(less), min(0, 10 * np.log10((most - m * less) / e))))
+    return zip(*out) if out else ((), ())
+
+
+def interview(voice, lines, clips):
+    """The voice with every interview as loud as the narrator in the minute around it."""
+    def loudness(spans):
+        return integrated(np.concatenate([windows(weighted(voice[int(a * SR):int(b * SR)]))[::10] for a, b in spans]))
+    for a, b in clips:
+        voice[int(a * SR):int(b * SR)] *= np.float32(db(loudness([(p, q) for _, p, q in lines if abs(p - a) < 60 and (p, q) != (a, b)]) - loudness([(a, b)])))
+    return voice
+
+
 # ── the mix ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def mix(first, last, path):
     """Writes the unmastered mix as raw float32; returns the report and the power of every 100 ms."""
@@ -262,7 +362,7 @@ def mix(first, last, path):
     duck, speaking = talking(clips)
     sheets = tracks(run[0][0], run[-1][1])
     score, seams = music(t, speaking, offset, int(round(run[-1][1] * SR)) + MARGIN)
-    voice, gate = load(WORK / 'vo_master.wav', 1) * np.float32(np.sqrt(.5)), speech(lines, t['duration'])
+    voice, gate = interview(load(WORK / 'vo_master.wav', 1) * np.float32(np.sqrt(.5)), lines, clips), speech(lines, t['duration'])
     report, steps = {}, []
     power = lambda x, a, b: 10 * np.log10(np.mean(x[a:b] ** 2, dtype=float) + 1e-12)
     with open(path, 'wb') as f:
@@ -270,7 +370,7 @@ def mix(first, last, path):
             i, n = int(round(a * SR)) - MARGIN, int(round((b - a) * SR)) + 2 * MARGIN
             own = [(name, p - i / SR, q - i / SR) for name, p, q in lines if a <= p < b]
             said, speaks = cut_out(voice, i, i + n), along(gate, 1000, i, n)
-            heard, clear = filtered(said, 'heard', 'middle')
+            heard, clear = filtered(said, 'heard', 'words')
             effects = np.zeros((n, 2), np.float32)
             for s in sheets:
                 begin = int(round(s['from'] * SR))
@@ -284,11 +384,21 @@ def mix(first, last, path):
             # as under_voice() in mix_hook.py: ducked, 1 to 4 kHz deeper, then lowered further in every sentence that needs it
             quiet = db(DUCK * speaks).astype(np.float32)
             effects = effects * quiet - filtered(effects, 'middle') * np.float32((1 - db(DIP)) * db(DUCK)) * speaks
-            middle, spans = filtered(effects, 'middle'), [(p, q) for _, p, q in own]
+            spans, near = [(p, q) for _, p, q in own], [HIT.get(name.split('.')[0], HITS) for name, _, _ in own]
+            middle = filtered(effects, 'words')
+            effects -= middle * (1 - single(heard, clear, middle, spans, [k for _, k in near]))
+            effects *= single(heard, heard, filtered(effects, 'heard'), spans, [k for k, _ in near])
+            middle = filtered(effects, 'middle')
             effects -= middle * (1 - keep_clear(clear, middle, spans)).astype(np.float32)
             effects *= keep_clear(heard, filtered(effects, 'heard'), spans).astype(np.float32)
-            rest = cut_out(score, i - offset, i - offset + n) * db(along(duck, 100, i, n)).astype(np.float32) + effects
-            fx, (heard_rest, middle) = filtered(effects, 'heard'), filtered(rest, 'heard', 'middle')
+            under = cut_out(score, i - offset, i - offset + n) * db(along(duck, 100, i, n)).astype(np.float32)
+            for band, voiced in (('words', clear), ('words', clear), ('heard', heard)):      # twice: what sits on the slopes of the filter gives only half the first time
+                part, sound = (filtered(x, band) for x in (under, effects))
+                less, fewer = share(voiced, part, sound, spans)
+                under -= (part if band == 'words' else under) * (1 - whole(spans, less, n, .25))
+                effects -= (sound if band == 'words' else effects) * (1 - whole(spans, fewer, n, .09))
+            rest = under + effects
+            fx, (heard_rest, middle) = filtered(effects, 'heard'), filtered(rest, 'heard', 'words')
             for name, p, q in own:
                 p, q = int(p * SR), int(q * SR)
                 if first * SR <= p + i < last * SR:
@@ -344,13 +454,13 @@ if __name__ == '__main__':
     for s in kept:
         print(f"effects {s['name']:5}{s['from']:9.2f} to {s['to']:8.2f} s{s['cues']:5} cues, gain {s['gain']:+.1f} dB")
     low = lambda rows: ' '.join(f'{v:7.1f}' for v in np.min(rows, axis=0))
-    print(f"{'part':9}{'sentences':>9}   lowest: voice/effects, voice/rest, 1-4 kHz   dB")
+    print(f"{'part':9}{'sentences':>9}   lowest: voice/effects, voice/rest, 1-5 kHz   dB")
     parts = {}
     for name, row in sentences.items():
         parts.setdefault(name.split('.')[0], []).append(row)
     for name, rows in parts.items():
         print(f'{name:9}{len(rows):9}   {low(rows)}')
-    print('closest:', ', '.join(f'{n} {r[1]}/{r[2]}' for n, r in sorted(sentences.items(), key=lambda x: min(x[1][1], x[1][2]))[:8]), '(voice/rest, 1-4 kHz)')
+    print('closest:', ', '.join(f'{n} {r[1]}/{r[2]}' for n, r in sorted(sentences.items(), key=lambda x: min(x[1][1], x[1][2]))[:8]), '(voice/rest, 1-5 kHz)')
     print(f'{loud:.1f} LUFS, true peak {peak:.1f} dBTP, LRA {lra:.1f}, {len(steps) / 10:.1f} s')
     if given.report:
         Path(given.report).write_text(json.dumps({'lufs': loud, 'true_peak': peak, 'lra': lra, 'effects': kept, 'music': seams, 'sentences': sentences}, indent=1))
