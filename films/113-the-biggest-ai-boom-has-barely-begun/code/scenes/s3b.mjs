@@ -99,10 +99,12 @@ export default (T, R) => {
   add('3.54', {
     draw(ctx, t, s) {
       const r = s.r, { S, tilt } = cam54(t, s), fg = s.w('fastest'), age = s.w('forty-five') - .06, t30 = s.w('thirty') - .10, t50 = s.w('fifty') - .10, cnt = r('3.58') + 1.0, hx = B.HERO.X, flat = 1 - s2(lin(.46, .74, tilt)), upr = (c) => { if (flat < 1) c.scale(1, Math.max(.04, flat)); };
-      const gone = (q) => s2(lin(s.a + .35, s.a + 1.1, q)) * .45 + s2(lin(fg + .7, age - .1, q)) * .55, home = (q) => s2(lin(r('3.55') - .45, r('3.55') + .55, q)), pace = (q) => Math.min(1, 5 * (gone(q) - gone(q - .1)) + 5 * home(q) * (1 - home(q))), walk = gone(t), back = home(t), X = hx + mix(-.1, 1.62, walk) - 1.5 * back, Z = mix(1.5, -.35, s2(lin(.42, 1, walk))) + 1.9 * back, turn = Array.from({ length: 17 }, (_, i) => s2(lin(.02, .10, pace(t + (i - 8) * .02)))).reduce((a, b) => a + b) / 8.5 - 1;      // −1 he faces us … 1 he walks to the side
-      const people = [{ X, Z, draw: (c) => { if (back < 1) S.on(c, X, Z, (k) => B.aboutTurn(k, turn, (o) => B.armsF(o, 0, 0, 1.76, { ...B.FOLK.g45, t, L: [-150, -470], R: [140, -450], l: 1, r: .15, turn: -.25, mid: (q) => B.can(q, -158, -452, .9) }), (o) => personS(o, 0, 0, 1.76, { ...B.FOLK.g45, t, arms: 'down', flip: back > 0, ph: (X - hx) / (STRIDE * 1.76), amp: pace(t), l: 1, r: .1 }))); } }];
-      if (t > r('3.55')) for (const [who, x, tt] of [['g30', -7.3, t30], ['g50', 7.4, t50]]) people.push({ X: x, Z: -2.5, draw: (c) => S.on(c, x, -2.5, (k) => { if (flat > .02) { k.save(); upr(k); B.armsF(k, 0, 0, 1.76, { ...B.FOLK[who], t, L: mixV([-134, -440], [-60, -590], at(t, tt, .4, s2)), R: mixV([134, -440], [60, -590], at(t, tt, .4, s2)), l: 1, r: .1, nod: -.2 * at(t, tt, .4, s2), turn: x < 0 ? .3 : -.3 }); k.restore(); } if (flat < 1) B.asOne(k, 1 - flat, (q) => B.topFig(q, B.FOLK[who], 1.5), 2); }) });
-      const grown = (b) => (b === B.HERO ? mix(.84, 1, bk(lin(s.a + .1, fg + .5, t), 1.3)) : b.big ? mix(.32, 1, bk(lin((b.side ? t50 : t30) + b.row * .10, (b.side ? t50 : t30) + .55 + b.row * .10, t), 1.4)) : 1);
+      const gone = (q) => s2(lin(s.a + .35, s.a + 1.1, q)) * .45 + s2(lin(fg + .7, age - .1, q)) * .55, home = (q) => s2(lin(r('3.55') - .45, r('3.55') + .55, q)), pace = (q) => Math.min(1, 5 * (gone(q) - gone(q - .1)) + 5 * home(q) * (1 - home(q))), walk = gone(t), back = home(t), X = hx + mix(-.1, 1.62, walk) - 1.5 * back, Z = mix(1.5, -.35, s2(lin(.42, 1, walk))) + 1.9 * back, go = Array.from({ length: 13 }, (_, i) => s2(lin(.02, .10, pace(t + (i - 6) * .02)))).reduce((a, b) => a + b) / 13;      // go 1 = he walks, half turned to where he goes, 0 = he stands and faces us
+      const people = [{ X, Z, draw: (c) => { if (back < 1) S.on(c, X, Z, (k) => B.grower45(k, t, { face: 1 - go, dir: back > 0 ? -1 : 1, ph: (X - hx) / (STRIDE * 1.76) + Z * .3, amp: pace(t) })); } }];
+      // 30 drives his spade in, 50 waters: only then their pumpkins shoot up
+      const work = (who, k) => { if (who === 'g30') B.grower30(k, t, { set: s2(lin(t30 - .50, t30 - .20, t)), stab: c3i(lin(t30 - .10, t30 + .02, t)), flew: t - t30 }); else B.grower50(k, t, { tip: s2(lin(t50 - .50, t50 - .06, t)), pour: lin(t50 - .10, t50 + .10, t) * (flat > .6 ? 1 : lin(.4, .6, flat)) }); };
+      if (t > r('3.55')) for (const [who, x] of [['g30', -6.3], ['g50', 6.5]]) people.push({ X: x, Z: -2.5, draw: (c) => S.on(c, x, -2.5, (k) => { if (flat > .02) { k.save(); upr(k); scaled(k, 0, 0, 1.76 / 1000, (q) => work(who, q)); k.restore(); } if (flat < 1) B.asOne(k, 1 - flat, (q) => B.topFig(q, B.FOLK[who], 1.5), 2); }) });
+      const g0 = (b) => (b.side ? t50 + .10 : t30 + .04) + b.row * .10, grown = (b) => (b === B.HERO ? mix(.84, 1, bk(lin(s.a + .1, fg + .5, t), 1.3)) : b.big ? mix(.32, 1, bk(lin(g0(b), g0(b) + .55, t), 1.4)) : 1);
       B.field(ctx, t, S, tilt, { grown, people, wins: lin(fg + .25, fg + 1.5, t), ribbon: s2(lin(fg - .08, fg + .62, t)) * (1 - s2(lin(r('3.55') + .1, r('3.55') + .7, t))), sign: (i) => lin((i ? t50 : t30) - .26, (i ? t50 : t30) + .16, t), glow: (b) => (b.big ? s2(lin(cnt + b.row * .30, cnt + .35 + b.row * .30, t)) : 0), dim: s2(lin(cnt - .2, cnt + 1.0, t)) });
       const out = 1 - s2(lin(r('3.55') - .45, r('3.55') - .1, t)); if (out > 0) { type(ctx, 'AGE 45', 1390, 400 + 40 * (1 - at(t, age, .5)), { size: 184, a: clamp(lin(age - .02, age + .14, t)) * out, color: '#341548' }); ['average, USA', 'Azoulay et al. 2020'].forEach((q, i) => type(ctx, q, 1396, 452 + 40 * i, { size: 30, font: 'inter', weight: 600, color: '#341548', a: at(t, age + .5, .5, s2) * out })); }
       const two = s.w('twice') - .06, u = at(t, two, .55); if (u > 0) { B.clipTo(ctx, B.R4(1180, 250, 760, 330), (c) => type(c, '1.8×', 1222, 524 + 330 * (1 - u), { size: 340, color: '#fff0c4' })); type(ctx, 'Azoulay et al. 2020 · USA', 1240, 610, { size: 28, font: 'inter', weight: 500, color: '#f3d3b4', a: at(t, two + .5, .5, s2) }); }
@@ -179,9 +181,13 @@ export default (T, R) => {
     out: carry(.42, 1.10, (ctx, u, dA, dB, t) => B.pan(ctx, soft(u), dA, dB, [0, 1], (c, X, Y) => { form(c, B.R4(-900, Y - 130, W + 1800, 260), '#0d0d34'); for (let i = 0; i < 16; i++) { const v = (t * .5 + B.rnd(i)) % 1; c.save(); c.globalAlpha *= .5 * Math.sin(Math.PI * v); c.strokeStyle = '#8fb4ff'; c.lineWidth = 3; c.beginPath(); c.arc(80 + i * 118 + 14 * Math.sin(t * 2 + i), Y + 120 - 330 * v, 5 + 9 * B.rnd(i + 4), 0, 7); c.stroke(); c.restore(); } }, 130)),
   });
 
-  // ── 3.71 one lectern, two lamps ──
+  // ── 3.71 one man, two lamps: he calls people in, and he is the one who puts his hand up ──
   add('3.71', {
-    draw(ctx, t, s) { const st = s.w('start'), wa = s.w('warning'); look(ctx, glide(t, [[s.a - .6, [1.06, 940, 540]], [st, [1.02, 950, 536]], [wa, [1.02, 975, 536]], [s.b + .6, [1.05, 980, 530]]]), (c) => B.sideStage(c, t, { start: lin(s.w('Altman') + .05, s.w('Altman') + 1.25, t), w1: lin(st - .16, st + .45, t), warn: lin(wa - .52, wa + .04, t), w2: lin(wa - .14, wa + .46, t) })); },
+    draw(ctx, t, s) {
+      const al = s.w('Altman'), st = s.w('start'), wa = s.w('warning');
+      look(ctx, glide(t, [[s.a - .6, [1.10, 960, 560]], [st, [1.02, 930, 540]], [wa - .5, [1.02, 940, 540]], [wa + .5, [1.0, 990, 540]], [s.b + .6, [1.04, 1000, 530]]]), (c) => B.speaker(c, t, {
+        gold: s2(lin(al + .05, al + .95, t)), call: s2(lin(st - .85, st + .02, t)), w1: lin(st - .16, st + .45, t), copper: s2(lin(wa - .55, wa, t)), stop: bk(lin(wa - .42, wa + .12, t), 1.1), w2: lin(wa - .10, wa + .46, t) }));
+    },
     // past the edge of the curtain into the open air
     out: carry(.34, 1.05, (ctx, u, dA, dB) => B.pan(ctx, soft(u), dA, dB, [1, 0], (c, X) => { for (let i = 0; i < 5; i++) { const x = X - 210 + i * 84, w = 88; form(c, (k) => { k.moveTo(x, -90); k.lineTo(x + w, -90); k.bezierCurveTo(x + w - 12, 380, x + w + 18, 760, x + w + 4, H + 90); k.lineTo(x + 4, H + 90); k.bezierCurveTo(x + 18, 760, x - 12, 380, x, -90); }, i % 2 ? '#4a357e' : '#38286a', sh(x + w, 0, x + 6, 0, mixHex('#7a62b4', '#ffd9a0', i / 4), .85)); } form(c, B.R4(X + 196, -90, 14, H + 180), P.g2, sh(X + 210, 0, X + 196, 0, P.g0, .9)); }, 220)),
   });
@@ -262,7 +268,7 @@ export default (T, R) => {
   add('3.83', {
     draw(ctx, t, s) { const ov = s.w('over'), be = s.w('before'), an = s.w('anyone'), wk = s.w('week'), d0 = wk - .22, open = c3o(lin(wk - .95, wk + .10, t)) * .35 + .65 * s2(lin(wk - .95, wk + .10, t)), k = (q) => glide(t, q);
       const week = (c) => B.goldenWeek(c, t, { sun: s2(lin(wk - 1, s.b, t)), day: (i) => lin(d0 + i * .30, d0 + .60 + i * .30, t), step: s2(lin(s.w('frees'), s.b - .1, t)), walk: s2(lin(s.w('frees'), s.b - .1, t)), word: lin(s.w('yours', 1) - .30, s.w('yours', 1) + .35, t) });
-      look(ctx, cam83(t, s.a), (c) => (open >= 1 ? week(c) : B.slotWall(c, t, { L: k([[s.a - .4, .80], [s.a + .05, .90], [ov + .60, 2], [ov + 1.25, 3]]), R: k([[be - .30, .10], [be + .45, .84], [an + .45, .86], [an + 1.10, 0]]), gold: s2(lin(ov + .55, ov + 1.35, t)), scan: lin(ov + .50, ov + 1.0, t), open, view: open > 0 ? week : null }))); },
+      look(ctx, cam83(t, s.a), (c) => (open >= 1 ? week(c) : B.slotWall(c, t, { L: k([[s.a - .4, .80], [s.a + .05, .90], [ov + .62, 2], [ov + 1.62, 3]]), R: k([[be - .30, .10], [be + .45, .84], [an + .45, .86], [an + 1.10, 0]]), gold: s2(lin(ov + .55, ov + 1.35, t)), scan: lin(ov + .50, ov + 1.0, t), open, view: open > 0 ? week : null }))); },
     // the golden road is the light that falls out of a door on a wet morning
     out: carry(.36, 1.15, (ctx, u, dA, dB, t, s) => { const z = cam83(t, s.a), q = [[864, 470], [1056, 470], [1337, 906], [583, 906]].map((p) => px(z, p)); B.turnsInto(ctx, soft(u), dA, dB, { a: [960, 720], b: [960, 440], k: 1.06, from: edges(q), to: edges([[720, 150], [1200, 150], [1480, 720], [440, 720]]), hold: .6, melt: .5 }); }),
   });
@@ -283,29 +289,32 @@ export default (T, R) => {
     out: carry(.36, 1.05, (ctx, u, dA, dB) => B.pan(ctx, soft(u), dA, dB, [1, 0], (c, X) => { form(c, B.R4(X - 120, -90, 240, H + 180), '#e4e9ee', sh(X - 120, 0, X + 60, 0, '#ffffff', .8), sh(X + 124, 0, X - 10, 0, '#7f95b0', .8)); }, 120)),
   });
 
-  // ── 3.86 nobody wants the monthly report: it is pushed from seat to seat until it lies in front of you ──
-  const HOPS = (s) => [s.w('shoebox') + .05, s.w('monthly') - .12, s.w('nobody') - .22, s.w('nobody') + .66], PLACE = [330, 960, 1590, 2220, 2740];
-  const pack86 = (t, s) => HOPS(s).reduce((o, h, i) => { const u = s2(lin(h, h + .40, t)); return { x: o.x + (PLACE[i + 1] - PLACE[i]) * u, hop: o.hop + 46 * Math.sin(Math.PI * u) }; }, { x: PLACE[0], hop: 0 });
-  const cam86 = (t, s) => { const h = HOPS(s); return glide(t, [[s.a - .5, 520], [h[0], 640], [h[0] + .62, 1010], [h[1] + .62, 1640], [h[2] + .62, 2270], [h[3] + .66, 2790], [s.b + .8, 2830]]); };
-  const draw86 = (ctx, t, s, pack = 1) => { const h = HOPS(s), p = pack86(t, s); B.reportTable(ctx, t, { cam: cam86(t, s), at: p.x, hop: p.hop, pack, reach: (i) => (i < 4 ? s2(lin(h[i] - .30, h[i], t)) * (1 - s2(lin(h[i] + .38, h[i] + .72, t))) : 0), away: (i) => (i < 4 ? s2(lin(h[i] + .34, h[i] + .80, t)) : 0), glow: s2(lin(h[3] + .3, h[3] + .9, t)) }); };
+  // ── 3.86 nobody wants the monthly report: two hands round it, it is shoved from seat to seat, until it lies in front of you and stays under your hands ──
+  const HOPS = (s) => [s.w('shoebox') + .05, s.w('monthly') - .12, s.w('nobody') - .22, s.w('nobody') + .66], PLACE = [0, 1, 2, 3, 4].map((i) => 330 + 700 * i);
+  const pack86 = (t, s) => HOPS(s).reduce((o, h, i) => { const u = s2(lin(h, h + .42, t)); return { x: o.x + (PLACE[i + 1] - PLACE[i]) * u, hop: o.hop + 10 * Math.sin(Math.PI * u) }; }, { x: PLACE[0], hop: 0 });
+  const cam86 = (t, s) => { const h = HOPS(s); return glide(t, [[s.a - .5, 600], [h[0], 700], [h[0] + .62, 1080], [h[1] + .62, 1780], [h[2] + .62, 2480], [h[3] + .66, 3060], [s.b + .8, 3110]]); };
+  const seat86 = (t, s, gone = 0) => { const h = HOPS(s), f = (a, d) => s2(lin(a, a + d, t)); return (i) => { const g = h[i - 1], q = h[i]; return { open: i < 1 ? 1 : f(g - .04, .28) * (i < 4 ? 1 : 1 - f(g + .80, .20)), hold: i < 1 ? 1 : i < 4 ? f(g + .38, .20) : 0, lay: i < 4 ? 0 : f(g + .36, .42) * (1 - gone), ...(i < 4 && { push: f(q - .10, .22) * (1 - f(q + .26, .36)), letR: f(q + .06, .30), letL: f(q + .19, .36), away: f(q + .34, .46) }) }; }; };
+  const draw86 = (ctx, t, s, only, gone) => { const p = pack86(t, s), h = HOPS(s); B.reportTable(ctx, t, { cam: cam86(t, s), at: p.x, hop: p.hop, only, seat: seat86(t, s, gone), glow: s2(lin(h[3] + .3, h[3] + .9, t)) }); };
   add('3.86', {
     draw(ctx, t, s) { draw86(ctx, t, s); },
-    // the packet stays in front of us, the room behind it changes
-    out: carry(.36, 1.05, (ctx, u, dA, dB, t, s, n) => { const e = soft(u); B.pan(ctx, e, (c) => draw86(c, t, s, 0), (c) => draw87(c, t, n, 0), [1, 0], (c, X) => form(c, B.R4(X - 90, -90, 180, 900), '#dfe8ec', sh(X + 92, 0, X - 40, 0, '#8fb0c4', .8), sh(X - 90, 0, X, 0, '#ffffff', .7)), 90); B.packet(ctx, mix(W / 2 + pack86(t, s).x - cam86(t, s), 560, e), mix(806, 826, e), .92); }),
+    // the packet stays in front of us, the room behind it changes, your hands stay behind with the room
+    out: carry(.36, 1.05, (ctx, u, dA, dB, t, s, n) => { const e = soft(u), gone = s2(lin(.16, .46, u)); B.pan(ctx, e, (c) => draw86(c, t, s, 'room', gone), (c) => draw87(c, t, n, 0), [1, 0], (c, X) => form(c, B.R4(X - 90, -90, 180, 900), '#dfe8ec', sh(X + 92, 0, X - 40, 0, '#8fb0c4', .8), sh(X - 90, 0, X, 0, '#ffffff', .7)), 90); B.packet(ctx, mix(W / 2 + pack86(t, s).x - cam86(t, s), 560, e), mix(836, 826, e), .92); if (e < 1) { ctx.save(); ctx.translate(-(W + 180) * e, 0); draw86(ctx, t, s, 'front', gone); ctx.restore(); } }),
   });
 
   // ── 3.87 on a Tuesday the stack goes through the light and comes out as one page ──
-  const draw87 = (ctx, t, s, pack = 1) => { const m = s.w('newest'), r = s.w('model') + .10; look(ctx, glide(t, [[s.a + .3, [1, 960, 540]], [r, [1, 960, 540]], [s.b + .2, [1.05, 1010, 552]]]), (c) => B.tuesday(c, t, { pack, tear: lin(s.a + .16, s.a + .86, t), lit: s2(lin(m - .08, m + .3, t)), run: lin(r, r + 1.05, t) })); };
+  const draw87 = (ctx, t, s, pack = 1, sheet = 1) => { const m = s.w('newest'), r = s.w('model') + .10; look(ctx, glide(t, [[s.a + .3, [1, 960, 540]], [r, [1, 960, 540]], [s.b + .2, [1.05, 1010, 552]]]), (c) => B.tuesday(c, t, { pack, sheet, tear: lin(s.a + .16, s.a + .86, t), lit: s2(lin(m - .08, m + .3, t)), run: lin(r, r + 1.05, t) })); };
   add('3.87', {
     draw(ctx, t, s) { draw87(ctx, t, s); },
-    out: carry(.34, 1.0, (ctx, u, dA, dB, t, s) => { const z = glide(t, [[s.w('model') + .10, [1, 960, 540]], [s.b + .2, [1.05, 1010, 552]]]), turn = ([x, y]) => [900 + x * Math.cos(.035) - y * Math.sin(.035), 540 + x * Math.sin(.035) + y * Math.cos(.035)]; B.turnsInto(ctx, soft(u), dA, dB, { a: px(z, [1500, 790]), b: turn([-5, -14]), k: 2.8, from: edges([[1300, 828], [1336, 748], [1668, 748], [1696, 828]].map((p) => px(z, p))), to: edges([[-570, 636], [-570, -664], [560, -664], [560, 636]].map(turn)), hold: .6, melt: .4 }); }),
+    // down to the sheet that came out of the gate, until the camera lies just above it
+    out: carry(.34, 1.0, (ctx, u, dA, dB, t, s, n) => { const z = glide(t, [[s.w('model') + .10, [1, 960, 540]], [s.b + .2, [1.05, 1010, 552]]]), q = view88(t, n), v = q.look, cam = q.cam, on = (p) => px(v, p); const e = soft(u), old = e <= 0 ? dA : (c) => draw87(c, t, s, 1, 1 - s2(lin(.16, .30, e))); B.turnsInto(ctx, e, old, dB, { a: px(z, [1501, 771]), b: on(B.onPage(cam)(0, -270)), k: 5.4, from: edges([[1300, 828], [1336, 748], [1668, 748], [1696, 828]].map((p) => px(z, p))), to: edges(B.PAGE(cam).map(on)), hold: .6, melt: .2 }); }),
   });
 
-  // ── 3.88 you check every line ──
+  // ── 3.88 you check every line: the camera lies just above the paper and gives way to your ruler, at the end it rises ──
   const scan = (e) => s2(lin(.60, .97, e));
+  const view88 = (t, s) => { const c0 = s.r('3.88') + .16, n = B.LINES.length, d = .285, top = s.r('3.89') - .17, q = (t - c0) / d, i = Math.floor(q), row = clamp(i + s2(lin(.40, 1, q - i)), 0, n - 1); return { row, done: (k) => lin(c0 + d * k, c0 + .20 + d * k, t), cam: B.checkCam(row, s2(lin(top - .74, top, t))), look: glide(t, [[s.a - .5, [1.04, 940, 540]], [s.b + .6, [1, 960, 540]]]) }; };
   add('3.88', {
     pre: .32,
-    draw(ctx, t, s) { const c0 = s.a + .02, n = B.LINES.length, d = .35, row = (t - c0) / d, i = Math.floor(row); look(ctx, glide(t, [[s.a - .5, [1.04, 940, 540]], [s.b + .6, [1, 960, 540]]]), (c) => B.checkPage(c, t, { row: clamp(i + s2(lin(.35, .95, row - i)), 0, n - 1), done: (k) => lin(c0 + d * k, c0 + .20 + d * k, t) })); },
+    draw(ctx, t, s) { const v = view88(t, s); look(ctx, v.look, (c) => B.checkPage(c, t, v.cam, v)); },
     // the page is the one on your screen: a line of light reads it in
     out: carry(.36, 1.05, (ctx, u, dA, dB) => B.outof(ctx, soft(u), dA, dB, { a: [895, 420], b: [960, 470], k: 1.74, cuts: [[(c, e) => { const [p, q, r, v] = B.screenQuad(-.25, 260 * (1 - s2(lin(0, .56, e)))), y = scan(e); trace(c, [mixV(p, v, y), mixV(q, r, y), r, v]); }, .985, 1]], over: (c) => { const e = soft(u), y = scan(e); if (y <= 0 || y >= 1) return; const [p, q, r, v] = B.screenQuad(-.25), l = [mixV(p, v, y), mixV(q, r, y)]; halo(c, ...mixV(...l, .5), 420, '#ffffff', .5 * Math.sin(Math.PI * y)); c.save(); c.strokeStyle = '#ffffff'; c.lineWidth = 7; c.beginPath(); trace(c, l, false); c.stroke(); c.restore(); } })),
   });

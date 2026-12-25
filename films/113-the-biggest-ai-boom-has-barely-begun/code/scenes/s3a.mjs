@@ -1,7 +1,7 @@
 // scenes/s3a.mjs · film 113, station 3, part one (3.01–3.43): being first does not help when everybody holds the same stone; the machine is everywhere in weeks, trust walks from door to door;
 // the money lies in the finished result. Places and things: lib/s3a_parts.mjs; here only what happens when.
 import { W, H, P, morph, even, rrPts, q4, s2, xo, c3o, c3i, bk, spring, ring, at, osc, kf, glide, lin, mix, clamp, rgba, mixHex, form, sh, orb, halo, circlePts, stage, scaled, type, personF, personS, personT, flatLook, STRIDE, memo, canvas } from '../lib/kit.mjs';
-import { WHO, stone, palm, grip, phone, leaf, lolly, twoClock, storyPage, storyBox, spot, rolls, rollAt, roll } from '../lib/props.mjs';
+import { WHO, stone, palm, grip, pinch, phone, leaf, lolly, twoClock, storyPage, storyBox, spot, rolls, rollAt, roll } from '../lib/props.mjs';
 import { street, bakery, busy } from '../lib/s1_parts.mjs';
 import { ropeBridge, bridgeStage, bridgeY, BRIDGE, fall, motes } from '../lib/s2a_parts.mjs';
 import { rnd, word } from '../lib/sH_parts.mjs';
@@ -15,7 +15,7 @@ export default (T, R) => {
 
   // 3.01 · the first one planted a flag; the water does not care
   add('3.01', {
-    draw(ctx, t) { const a = R['3.01'], n = w('3.01', "can't"), p = w('3.01', 'plan'); B.sandbank(ctx, t, { R: glide(t, [[a, 800], [w('3.01', 'first'), 690], [n, 300], [n + .42, 0]]), level: glide(t, [[n + .30, 0], [p + .12, 120], [p + .62, 236], [p + 1.4, 262]]), push: .05 * s2(lin(a, p + .8, t)) }); },
+    draw(ctx, t) { const a = R['3.01'], al = w('3.01', 'alone'), p = w('3.01', 'plan'); B.sandbank(ctx, t, { R: glide(t, [[a, 800], [w('3.01', 'first'), 700], [al, 420], [al + .40, 0]]), level: glide(t, [[al + .16, 0], [al + .60, 110], [p - .10, 300], [p + .50, 512], [p + 1.4, 536]]), lean: .19 * s2(lin(al + .1, p + .7, t)), push: .05 * s2(lin(a, p + .8, t)) }); },
     out: { k: 'fn', lead: .44, dur: .98, fn: (ctx, u, dA, dB, t) => B.flood(ctx, t, u, dA, dB) },
   });
 
@@ -72,35 +72,40 @@ export default (T, R) => {
     // she steps in front of us; the old card goes over into her phone as the next question
     out: { k: 'fn', lead: .52, dur: .98, fn: (ctx, u, dA, dB, t) => {
       if (u >= 1) return dB(ctx); const e = mid(u), D = W * 1.02 * (1 - e); ctx.save(); ctx.translate(-260 * e, 0); dA(ctx); ctx.restore(); B.flat(ctx, s2(lin(.60, .97, e)), (c) => { c.translate(D, 0); dB(c); });
-      ctx.save(); ctx.beginPath(); B.backPath(ctx, D + 420, 2700, 2600); ctx.rect(D + 420, -60, W + 400, H + 120); ctx.clip(); ctx.translate(D, 0); dB(ctx); ctx.restore();
+      ctx.save(); ctx.beginPath(); B.backPath(ctx, D + BX, 2700, 2600); ctx.rect(D + BX, -60, W + 400, H + 120); ctx.clip(); ctx.translate(D, 0); dB(ctx); ctx.restore();
     } },
   });
 
   // 3.07 · she still types every answer herself, letter by letter, with flour on her finger
-  const PH = [1240, 508, 4.3], shopCam = (t) => { const a = R['3.07'], b = R['3.08']; return { x: glide(t, [[a - .6, 4.30], [b - .35, 4.34], [b + .55, 4.35], [w('3.08', 'nobody') - .3, 4.38], [R['3.09'] + .5, 4.62]]), y: glide(t, [[a - .6, 1.52], [b - .35, 1.54], [b + .55, 1.40], [w('3.08', 'nobody') - .3, 1.42], [R['3.09'] + .5, 1.70]]), k: Math.exp(glide(t, [[a - .6, Math.log(740)], [b - .35, Math.log(716)], [b + .55, Math.log(436)], [w('3.08', 'nobody') - .3, Math.log(452)], [R['3.09'] + .5, Math.log(520)]])) }; };
+  const BX = 654, PH = [1118, 424, 3.35], shopCam = (t) => { const a = R['3.07'], b = R['3.08']; return { x: glide(t, [[a - .6, 4.30], [b - .35, 4.34], [b + .55, 4.35], [w('3.08', 'nobody') - .3, 4.38], [R['3.09'] + .5, 4.62]]), y: glide(t, [[a - .6, 1.52], [b - .35, 1.54], [b + .55, 1.40], [w('3.08', 'nobody') - .3, 1.42], [R['3.09'] + .5, 1.70]]), k: Math.exp(glide(t, [[a - .6, Math.log(740)], [b - .35, Math.log(716)], [b + .55, Math.log(436)], [w('3.08', 'nobody') - .3, Math.log(452)], [R['3.09'] + .5, Math.log(520)]])) }; };
   const phoneScene = (ctx, t, away) => {
     const u = lin(w('3.07', 'still') - .25, w('3.07', 'hand') + .55, t), q = B.typing(u), [X, Y, k] = PH, y = Y + 1500 * away + osc(t, 4), rot = -.035;
-    grip(ctx, X - 188, y + 268, 1.32, { flip: true, ...BK, rot: rot, l: .6, hold: (c) => { c.scale(-1, 1); phone(c, 188 / 1.32, -268 / 1.32, k / 1.32, { light: '#dff3ff', glow: .5, screen: (g) => B.chatScreen(g, t, u) }); } });
-    const cr = Math.cos(rot), sr = Math.sin(rot), dx = q.at[0] * k + 188, dy = q.at[1] * k - 268, px = X - 188 + dx * cr - dy * sr, py = y + 268 + dx * sr + dy * cr; B.pointer(ctx, px + 4, py + 26 - 22 * q.down, 1.02, { ...BK, flour: 1, rot: -.12 + .03 * Math.sin(t * 5), l: 1, press: q.down });
+    grip(ctx, X - 149, y + 296, 1.03, { flip: true, ...BK, rot: rot, l: .6, hold: (c) => { c.scale(-1, 1); phone(c, 149 / 1.03, -296 / 1.03, k / 1.03, { light: '#dff3ff', glow: .5, screen: (g) => B.chatScreen(g, t, u) }); } });
+    const cr = Math.cos(rot), sr = Math.sin(rot), dx = q.at[0] * k + 149, dy = q.at[1] * k - 296, px = X - 149 + dx * cr - dy * sr, py = y + 296 + dx * sr + dy * cr; B.pointer(ctx, px + 3, py + 20 - 17 * q.down, .80, { ...BK, flour: 1, rot: .16 + .03 * Math.sin(t * 5), l: 1, press: q.down, up: 84, cl: .55 });
   };
   add('3.07', {
     pre: .12,
-    draw(ctx, t) { shop(ctx, t, 1, 0); phoneScene(ctx, t, 0); },
+    draw(ctx, t) { shop(ctx, t, 1, 0, 0); },
     // she lowers the phone and looks up: the same room, the camera steps back
-    out: { k: 'fn', lead: .42, dur: 1.0, fn: (ctx, u, dA, dB, t) => { if (u >= 1) return dB(ctx); shop(ctx, t, 1 - s2(lin(.25, 1, u)), mid(u)); phoneScene(ctx, t, c3i(lin(0, .62, u))); } },
+    out: { k: 'fn', lead: .42, dur: 1.0, fn: (ctx, u, dA, dB, t) => { if (u >= 1) return dB(ctx); shop(ctx, t, 1 - s2(lin(.25, 1, u)), mid(u), c3i(lin(0, .62, u))); } },
   });
 
   // 3.08 · from inside: the seasons race past her door, the bell above it does not move
   // near 1 = we stand right behind her in the evening, 0 = she waits in the middle of the shop and the days fly by
-  const shop = (ctx, t, dusk, back) => {
-    const cam = shopCam(t), a = R['3.08'], v = kf(t, [[a - .5, -.46], [a + .55, .62, c3i], [R['3.09'] + .8, 5.3, (x) => x]]), night = B.nightOf(v), dark = Math.max(.80 * dusk, .46 * night);
+  // away 0 = she holds her phone in front of her, we look over her shoulder; 1 = it is gone
+  // one day for each season, all of the same length; the winter day stays until its patch of sun has become the page
+  const days = (t) => { const a = R['3.08'] - .5, b = R['3.08'] + .55, e = R['3.09'] - .44, sp = 3.025 / (e - b), s = lin(a, b, t); return t < b ? -.46 * (2 * s ** 3 - 3 * s * s + 1) + sp * (b - a) * (s ** 3 - s * s) : t < e ? sp * (t - b) : 3.025 + .12 * (1 - Math.exp((e - t) * sp / .12)); };
+  const shop = (ctx, t, dusk, back, away = 1) => {
+    const cam = shopCam(t), v = days(t), night = B.nightOf(v), dark = Math.max(.80 * dusk, .15 * night);
     bakery(ctx, t, { mood: 'day', chair: false, cam, outside: (c, S) => { B.racing(c, S, t, v); if (dusk > 0) { c.fillStyle = rgba('#0a1244', .20 * dusk); c.fillRect(-60, -60, W + 120, H + 120); } },
       behind: (c, S) => {
         // the sun runs over floor and wall, once a day
         const ang = ((v + .5) % 1 + 1) % 1 * 2 - 1, day = (1 - night) * (1 - dusk), k = S.k(1.84); c.save(); c.globalCompositeOperation = 'screen'; for (const [x0, x1] of [[1.7, 2.75], [2.9, 3.95], [4.72, 5.44]]) form(c, [S.pt(x0 - ang * 1.1, 0, 1.2), S.pt(x1 - ang * 1.1, 0, 1.2), S.pt(x1 - ang * 2.6, 0, -1.3), S.pt(x0 - ang * 2.6, 0, -1.3)], null, sh(0, S.Y(0, 1.2), 0, S.Y(0, -1.5), '#ffd79a', .85 * day, 1.5)); c.restore();
         if (dark > 0) { c.fillStyle = rgba('#0b1240', dark); c.fillRect(-60, -60, W + 120, H + 120); }
         B.shopBell(c, S.X(5.32, 1.84), S.Y(2.93, 1.84), .33 * k, { lit: 1 - .62 * dark, rot: 0 });
-        const h = mix(2600 / S.k(0), 1.66, back), x = mix(4.30 + (420 - 960) / S.k(0), 3.12, back), yF = mix((2700 - S.Y(0, 0)) / S.k(0), 0, back); S.on(c, x, 0, (m) => personF(m, 0, yF, h, { ...WHO.baker, back: true, arms: back > .5 ? 'down' : 'none', t, l: mix(.2, .25 + .6 * day * clamp(-ang + .4), back), r: mix(1, .25 + .6 * day * clamp(ang + .4), back), nod: .35 * s2(lin(w('3.08', 'her') - .2, w('3.08', 'her') + .3, t)) })); } });
+        const h = mix(2600 / S.k(0), 1.66, back), x = mix(4.30 + (BX - 960) / S.k(0), 3.12, back), yF = mix((2700 - S.Y(0, 0)) / S.k(0), 0, back); const her1 = (c, arms) => S.on(c, x, 0, (m) => personF(m, 0, yF, h, { ...WHO.baker, back: true, arms, t, l: mix(.2, .25 + .6 * day * clamp(-ang + .4), back), r: mix(1, .25 + .6 * day * clamp(ang + .4), back), nod: .35 * s2(lin(w('3.08', 'her') - .2, w('3.08', 'her') + .3, t)) })); const arm = s2(lin(.22, .78, back)), her = (c) => { if (arm <= 0 || arm >= 1) return her1(c, arm ? 'down' : 'none'); const mx = S.X(x, 0); c.save(); c.translate(mx, 0); c.scale(mix(.66, 1, s2(lin(0, .72, arm))), 1); c.translate(-mx, 0); her1(c, 'down'); c.restore(); B.flat(c, 1 - s2(lin(.72, 1, arm)), (k0) => her1(k0, 'none')); };      // her arms come out from behind her body while we step back
+        // the screen lights her hair, her neck and the shoulder next to it
+        if (away >= 1) return her(c); phoneScene(c, t, away); const k0 = S.k(0), bx = S.X(x, 0), by = S.Y(0, 0) + yF * k0, bh = h * k0; B.lit(c, her, (c) => form(c, (q) => q.rect(bx - .2 * bh, by - 1.05 * bh, .4 * bh, .7 * bh), null, sh(bx + .150 * bh, by - .80 * bh, bx + .043 * bh, by - .80 * bh, '#cdeeff', .9 * (1 - away)))); } });
   };
   add('3.08', {
     draw(ctx, t) { shop(ctx, t, 0, 1); },
@@ -151,10 +156,10 @@ export default (T, R) => {
   // 3.11 · a whole flank breaks out of the mountain; the number stands in the fresh rock
   const hitT = R['3.11'] + .60, ink = (size) => (c) => word(c, size, '#2c1b52', { key: 'rock' }, sh(0, size * .1, 0, -size * .7, '#6a2f5a', .8));
   const flank = (ctx, t, { up = 0, lamp = null, q = 0 } = {}) => {
-    const cr = lin(w('3.11', 'software') - .16, w('3.11', 'stocks') + .10, t), ts = w('3.11', 'stocks') + .10, sl = t - ts, e8 = w('3.11', 'eight'), bi = w('3.11', 'billion'), sp = R['3.12'], ta = 1 - s2(lin(.10, .55, q));
-    B.mountain(ctx, t, { up, crack: cr, slide: sl, q, spring: s2(lin(.12, 1, q)), push: .045 * s2(lin(R['3.11'] - .4, sp, t)) * (1 - q), shake: 7 * ring(t - hitT, 9, 6) + (sl > 0 ? 6 * Math.sin(sl * 47) * Math.exp(-1.7 * sl) : 0), tuft: lin(sp - .1, sp + 1.6, t),
+    const c0 = w('3.11', 'software') - .16, ts = w('3.11', 'stocks') + .10, c1 = ts - .08, cr = lin(c0, c1, t), rip = (i) => lin(mix(c0, c1, [0, .20, .36, .49, .62, .76, 1][i]) + .01, ts, t), sl = t - ts, e8 = w('3.11', 'eight'), bi = w('3.11', 'billion'), sp = R['3.12'], ta = 1 - s2(lin(.10, .55, q));
+    B.mountain(ctx, t, { up, crack: cr, slide: sl, q, spring: s2(lin(.12, 1, q)), push: .045 * s2(lin(R['3.11'] - .4, sp, t)) * (1 - q), shake: 7 * ring(t - hitT, 9, 6) + (sl > 0 ? 6 * Math.sin(sl * 47) * Math.exp(-1.7 * sl) : 0), tuft: lin(sp - .1, sp + 1.6, t), rip,
       behind: (c) => { const d = t - hitT; if (d > 0 && d < 2.4) for (let i = 0; i < 18; i++) { const u = clamp(d / (1.3 + rnd(i))), h = rnd(i + 2), r = (34 + 74 * rnd(i + 4)) * c3o(u) * (1.25 - .5 * h); orb(1172 + 330 * (rnd(i + 9) - .5) * (.25 + .75 * u) * (1.2 - h), 214 - 190 * c3o(u) * h + up, r, i % 3 ? '#e9cdb4' : '#b9a0c4', .85 * (1 - u) ** 1.3, 1)(c); } lamp?.(c); },
-      text: (c) => { if (ta <= 0) return; c.save(); c.globalAlpha *= ta; type(c, 'MORE THAN', 1010, 470, { size: 92, align: 'center', color: '#5a2f5a', sp: 8 }); B.rollIn(c, '$800 BILLION', 1016, 690, 236, (i) => xo(i < 5 ? lin(e8 - .10 + .07 * i, e8 + .26 + .07 * i, t) : lin(bi - .12 + .035 * (i - 5), bi + .22 + .035 * (i - 5), t)), ink(236), { align: 'center' }); type(c, 'software stocks · one week · Feb 2026', 1016, 756 + 14 * (1 - c3o(lin(bi + .4, bi + .8, t))), { size: 36, font: 'inter', weight: 600, align: 'center', color: '#4a2850', a: s2(lin(bi + .4, bi + .8, t)) }); c.restore(); }, plant: q > 0 ? (c) => shoot(c, t) : null });
+      text: (c) => { if (ta <= 0) return; c.save(); c.globalAlpha *= ta; type(c, 'MORE THAN', 1010, 470, { size: 92, align: 'center', color: '#5a2f5a', sp: 8 }); B.rollIn(c, '$800 BILLION', 1016, 690, 236, (i) => xo(i < 5 ? lin(e8 - .10 + .07 * i, e8 + .26 + .07 * i, t) : lin(bi - .12 + .035 * (i - 5), bi + .22 + .035 * (i - 5), t)), ink(236), { align: 'center' }); type(c, 'software stocks · one week · Feb 2026', 1016, 756 + 14 * (1 - c3o(lin(bi, bi + .4, t))), { size: 36, font: 'inter', weight: 600, align: 'center', color: '#4a2850', a: s2(lin(bi, bi + .4, t)) }); c.restore(); }, plant: q > 0 ? (c) => shoot(c, t) : null });
     if (q < .5) B.flock(ctx, 1560, 900 + up, t - ts + .1, 13);
   };
   const valley = (ctx, t, q) => { const h = w('3.12', 'hundred'), z = glide(t, [[R['3.12'] - .4, 1], [R['3.12'] + .95, 1.40], [w('3.12', 'young') - .2, 1.34], [h - .25, 1], [R['3.13'], .985]]); ctx.save(); ctx.translate(1262, 905); ctx.scale(z, z); ctx.translate(-1262, -905); flank(ctx, t, { q }); ctx.restore(); };
@@ -202,8 +207,8 @@ export default (T, R) => {
   // 3.15 … 3.18 · one book falls, one flies; light falls through both: this one is empty, in that one there are people, and they get out
   const cliff = (ctx, t, o = {}) => {
     const fe = w('3.15', 'fell'), fl = w('3.16', 'flew'), wh = w('3.17', 'What'), di = w('3.17', 'different'), le = w('3.18', 'Legora'), wi = w('3.18', 'with'), a = R['3.15'], back = s2(lin(wh - .30, wh + .12, t)), v = o.dive ?? 0;
-    B.cliff(ctx, t, { fall: Math.max(0, t - fe + .06) * (1 - back), fly: Math.max(0, t - fl + .10), land: back, scan: lin(wh + .10, di + .34, t), open: lin(le - .10, wi + .10, t), out: t - wi + .02, dim: s2(lin(le - .2, le + .3, t)), ...o,
-      cam: { x: mix(glide(t, [[a - .5, 960], [le - .3, 984], [wi + .3, 1214], [R['3.19'], 1240]]), 1296, v), y: mix(glide(t, [[a - .5, 540], [le - .3, 548], [wi + .3, 590], [R['3.19'], 588]]), 536, v), z: glide(t, [[a - .5, 1], [le - .3, 1.04], [wi + .3, 1.36], [R['3.19'], 1.42]]) * Math.exp(1.85 * v) } });
+    B.cliff(ctx, t, { fall: Math.max(0, t - fe + .06), fly: Math.max(0, t - fl + .10), land: back, down: Math.max(0, t - wh + .34), scan: lin(wh + .02, di + .62, t), open: lin(le - .10, wi + .10, t), out: t - wi + .02, dim: s2(lin(le - .2, le + .3, t)), ...o,
+      cam: { x: mix(glide(t, [[a - .5, 960], [wh - .34, 962], [wh + .46, 940], [le - .34, 948], [wi + .36, 1214], [R['3.19'], 1240]]), 1296, v), y: mix(glide(t, [[a - .5, 540], [wh - .34, 540], [wh + .46, 838], [le - .34, 836], [wi + .36, 590], [R['3.19'], 588]]), 536, v), z: glide(t, [[a - .5, 1], [wh - .34, 1.01], [wh + .46, .78], [le - .34, .79], [wi + .36, 1.36], [R['3.19'], 1.42]]) * Math.exp(1.85 * v) } });
   };
   add('3.15', {
     draw(ctx, t) { cliff(ctx, t); }, fast: () => [[w('3.15', 'fell') - .1, w('3.17', 'different')]],
@@ -214,13 +219,15 @@ export default (T, R) => {
   });
 
   // 3.19 · its own people sit inside, down the hall
-  const hallway = (ctx, t, o = {}) => B.corridor(ctx, t, { d: glide(t, [[R['3.19'] - .5, 3.4], [w('3.19', 'inside'), .2], [w('3.19', 'down'), -6.8], [w('3.19', 'lawyers') + .4, -10.6]]) - (o.go || 0), cross: lin(w('3.19', 'firm') + .1, w('3.19', 'lawyers') + .35, t), shut: o.shut });
+  const d19 = (t) => glide(t, [[R['3.19'] - .5, 3.4], [w('3.19', 'inside'), .2], [w('3.19', 'down'), -6.8], [w('3.19', 'lawyers') + .4, -10.6]]), hallway = (ctx, t, o = {}) => { const la = w('3.19', 'lawyers'); B.corridor(ctx, t, { d: d19(t) - (o.go || 0), walk: glide(t, [[w('3.19', 'inside') - .22, 0], [la - .55, .84], [la - .06, 1]]), give: lin(la - .24, la + .36, t), shut: c3i(lin(la + .40, la + .93, t)), off: o.off }); };
   add('3.19', {
     draw(ctx, t) { hallway(ctx, t); },
-    // the last door closes; the strip of light that is left is the lamp of a copier
+    // the blind is down, a level strip of light is left; it comes to us, cools down and lies on the glass of a copier, and only its light brings the copier out of the dark. Then it shrinks to the lamp that starts to scan
     out: { k: 'fn', lead: .48, dur: 1.02, fn: (ctx, u, dA, dB, t) => {
-      if (u >= 1) return dB(ctx); const g = hallway(ctx, t, { go: 4.6 * c3i(lin(0, .75, u)), shut: s2(lin(0, .52, u)) }), v = s2(lin(.44, .86, u)), m = s2(lin(.36, .92, u)); B.flat(ctx, v, dB);
-      const x = mix(g.x, 926, m), y0 = mix(g.y0, 120, m), y1 = mix(g.y1, 604, m), wd = Math.max(7, g.w * .5) * mix(1, .7, m), a = s2(lin(.10, .42, u)) * (1 - s2(lin(.84, 1, u))); if (a > 0) { ctx.save(); ctx.globalAlpha *= a; halo(ctx, x, (y0 + y1) / 2, (y1 - y0) * .8, mixHex('#ffc27a', P.c1, m), .8); form(ctx, [[x - wd, y0], [x + wd, y0], [x + wd * .8, y1], [x - wd * .8, y1]], mixHex('#ffe9c0', '#eafcff', m)); ctx.restore(); }
+      if (u >= 1) return dB(ctx); const m = mid(lin(.10, .70, u)), go = 2.6 * m, [a, b, y, h] = B.strip19(d19(t) - go), X0 = mix(a, B.GLASS[0], m), X1 = mix(b, B.GLASS[1], m), Y = mix(y, 601, m), k = (X1 - X0) / (b - a), v = mid(lin(.72, 1, u)), R0 = 2100 * c3i(lin(.40, .98, u)), wide = 1.6 + 7 * (1 - s2(lin(.40, .74, u)));
+      ctx.save(); ctx.translate(X0 - a * k, Y - y * k); ctx.scale(k, k); hallway(ctx, t, { go, off: s2(lin(.12, .52, u)) }); ctx.restore();
+      if (R0 > 1) B.lampIn(ctx, dB, mix((X0 + X1) / 2, 1100, v), Y, 40 + R0, wide);
+      const x0 = mix(X0, 902, v), x1 = mix(X1, 950, v), hh = mix(h * k, 16, m), al = s2(lin(0, .14, u)) * (1 - s2(lin(.90, 1, u))), col = mixHex('#ffe3ae', '#f4fdff', s2(lin(.25, .70, u))); if (al > 0) { ctx.save(); ctx.globalAlpha *= al; halo(ctx, (x0 + x1) / 2, Y, Math.max(260, (x1 - x0) * .85), mixHex('#ffcf8a', P.c1, s2(lin(.25, .70, u))), .75, { flat: mix(.24, 1, v) }); form(ctx, (c) => c.roundRect(x0, Y - hh / 2, x1 - x0, hh, Math.min(5, hh / 2)), col); ctx.restore(); }
     } },
   });
 
@@ -275,7 +282,7 @@ export default (T, R) => {
   const street3 = (ctx, t, cam, eve) => {
     const K = WALK(), x = glide(t, K.map(([a, b]) => [a, b])), y = glide(t, K.map(([a, , c]) => [a, c])), s1 = w('3.24', 'shop'), so = w('3.24', 'only'), s3 = w('3.24', 'trust'), face = kf(t, [[s1 - .62, 0], [s1 - .40, -1, s2], [s1 + .12, -1], [s1 + .34, 0, s2], [so - .40, 0], [so - .18, 1, s2], [so + .16, 1], [so + .38, 0, s2], [s3 - .40, 0], [s3 - .18, -1, s2]]), mv = Math.max(1 - lin(s1 - .60, s1 - .42, t), lin(s1 + .12, s1 + .3, t) * (1 - lin(so - .40, so - .22, t)), lin(so + .18, so + .36, t) * (1 - lin(s3 - .40, s3 - .22, t))), SZ = 18;
     const lit = [[2, s1, 'grandma', 1], [5, so, 'plumber', -1], [6, s3, 'baker', 1], [7, s3 + .10, 'student', -1]]; flooded(ctx, t, cam, eve, { over: (c) => { if (eve <= 0) return; c.save(); c.globalAlpha *= eve; for (const [i, t0] of lit) B.warmHome(c, i, s2(lin(t0 - .04, t0 + .34, t)), t, { awning: i === 6 }); if (t < s3 - .5) B.warmHome(c, 6, 0, t, { awning: 1 });
-      for (const [i, t0, who, d] of lit) { const h = B.HOME(i), v = s2(lin(t0 - .62, t0 - .36, t)); if (v <= 0) continue; B.overhead(c, h.x + 3, mix(h.y + d * 10, h.y + d * 25, v), 16, { a: d * Math.PI / 2 - .25 * d, amp: 0, t, who: WHO[who], hands: s2(lin(t0 - .3, t0 - .05, t)), shadow: 3.3 * v, thing: t > t0 - .02 ? (q) => { halo(q, 0, 0, 15, P.g1, .9); form(q, circlePts(0, 0, 3.4), '#f8e8c4', sh(4, 4, -1, -1, '#c99a62', .8)); } : null }); const f = lin(t0 - .26, t0, t); if (f > 0 && f < 1) { const gx = mix(x, h.x, f), gy = mix(y + face * 12, h.y + d * 18, f); halo(c, gx, gy, 14, P.g1, .9); form(c, circlePts(gx, gy, 2.6 + 1.4 * Math.sin(Math.PI * f)), '#fff0cc'); } }
+      for (const [i, t0, who, d] of lit) { const h = B.HOME(i), v = s2(lin(t0 - .62, t0 - .36, t)); if (v <= 0) continue; B.overhead(c, h.x + 3, mix(h.y + d * 10, h.y + d * 25, v), 16, { a: d * Math.PI / 2 - .25 * d, amp: 0, t, who: WHO[who], hands: s2(lin(t0 - .3, t0 - .05, t)), shadow: 3.3 * v, thing: null }); const f = lin(t0 - .30, t0, t), aa = d * Math.PI / 2 - .25 * d; if (f > 0) { const j0 = face * Math.PI / 2, e = .5 * f + .5 * s2(f), gx = mix(x + 12 * Math.cos(j0), h.x + 3 + Math.cos(aa) * 16 * .74, e), gy = mix(y + 12 * Math.sin(j0), h.y + d * 25 + Math.sin(aa) * 16 * .74, e), r = (3.4 + 1.1 * Math.sin(Math.PI * f)) * s2(lin(0, .4, f)); halo(c, gx, gy, 15 * s2(lin(0, .4, f)), P.g1, .9); if (r > .3) form(c, circlePts(gx, gy, r), '#f8e8c4', sh(gx + 4, gy + 4, gx - 1, gy - 1, '#c99a62', .8)); } }
       B.overhead(c, x, y, SZ, { a: face * Math.PI / 2, ph: (x - 150) / (STRIDE * SZ * 3.4), amp: mv, t, thing: (q) => B.jarTop(q, 5.4, { t, side: face < -.3 ? 1 : 1 }) }); c.restore(); } });
   };
   add('3.24', {
@@ -353,7 +360,7 @@ export default (T, R) => {
     draw(ctx, t) { B.downhill(ctx, t, { t0: FIRST, gold: gold31(t), toss: t >= FLIP }); if (t >= FLIP) { const c = dollar(t); B.coin(ctx, c.x, c.y, c.r, 0, { flat: c.flat, sign: '$1' }); } }, fast: () => [[R['3.31'], R['3.32']]],
     // the eyes follow the coin, then look down: the hill leaves at the top, a table turns up to us
     out: { k: 'fn', lead: .34, dur: 1.02, fn: (ctx, u, dA, dB, t) => {
-      if (u >= 1) return dB(ctx); const q = s2(lin(0, 1, u)) * .6 + .4 * q4(u), Y = mix(H + 60, -60, q), v = (H + 60 - Y) / (H + 120); ctx.save(); ctx.translate(0, -1080 * q); B.downhill(ctx, t, { t0: FIRST, gold: gold31(t), toss: 1 }); ctx.restore(); if (v > .01) { form(ctx, [[-60, Y - 70], [W + 60, Y - 70], [W + 60, Y + 4], [-60, Y + 4]], null, sh(0, Y + 4, 0, Y - 70, '#2a1838', .75 * (1 - q))); ctx.save(); ctx.translate(0, Y + 60 * v); ctx.scale(1, v); tray32(ctx, t, 0); ctx.restore(); } const c = dollar(t); B.coin(ctx, c.x, c.y, c.r, 0, { flat: c.flat, sign: '$1' });
+      if (u >= 1) return dB(ctx); const q = s2(lin(0, 1, u)) * .6 + .4 * q4(u), Y = mix(H + 60, -60, q), v = (H + 60 - Y) / (H + 120); ctx.save(); ctx.translate(0, -1080 * q); B.downhill(ctx, t, { t0: FIRST, gold: gold31(t), toss: 1 }); ctx.restore(); if (v > .01) { form(ctx, [[-60, Y - 70], [W + 60, Y - 70], [W + 60, Y + 4], [-60, Y + 4]], null, sh(0, Y + 4, 0, Y - 70, '#2a1838', .75 * (1 - q))); ctx.save(); ctx.translate(0, Y + 60 * v); ctx.scale(1, v); tray32(ctx, t, 0); ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(-60, Y, W + 120, H + 120); ctx.clip(); lamp32(ctx, s2(lin(.30, 1, u))); ctx.restore(); } const c = dollar(t); B.coin(ctx, c.x, c.y, c.r, 0, { flat: c.flat, sign: '$1' });
     } },
   });
 
@@ -361,20 +368,21 @@ export default (T, R) => {
   const lands = (i) => (i === 0 ? w('3.32', 'software') : mix(w('3.32', 'spend', 1), w('3.32', 'six') + .22, (i - 1) / 5)), peopleAt = (i, t) => lin(w('3.33', 'people') - .10 + .075 * i, w('3.33', 'people') + .30 + .075 * i, t), done33 = (t) => bk(lin(w('3.33', 'done') - .06, w('3.33', 'done') + .22, t), .8);
   const cam32 = (t) => { const p = w('3.33', 'people'), q = s2(lin(p - .30, p + .72, t)); return { z: 1 + .46 * q + .012 * Math.max(0, t - p), x: mix(960, 1112, q), y: mix(540, 604, q) }; }, see32 = ([x, y], c) => [960 + (x - c.x) * c.z, 540 + (y - c.y) * c.z];
   const tray32 = (ctx, t, coin = 1) => {
-    const so = w('3.32', 'software'), six = w('3.32', 'six'), se = w('3.32', 'services'), [x0, y0] = rollAt(0, B.TR.x, B.TR.y, B.TR.w), x6 = rollAt(2, B.TR.x, B.TR.y, B.TR.w)[0]; B.table(ctx); B.tray(ctx); const c = dollar(t); if (c.dn < 1) form(ctx, circlePts(mix(c.x + 150, x0 + 14, c.dn), mix(c.y + 330, y0 + 16, c.dn), mix(150, 98, c.dn)), rgba('#5a3a4a', .30 * c.up));
+    const so = w('3.32', 'software'), six = w('3.32', 'six'), se = w('3.32', 'services'), [x0, y0] = rollAt(0, B.TR.x, B.TR.y, B.TR.w), x6 = rollAt(2, B.TR.x, B.TR.y, B.TR.w)[0]; B.table(ctx); B.tray(ctx); const c = dollar(t); if (c.dn < 1) B.dropShade(ctx, mix(c.x + 150, x0 + 14, c.dn), mix(c.y + 330, y0 + 16, c.dn), mix(150, 98, c.dn), .58 * c.up);
     for (let i = 0; i < 7; i++) { const T = lands(i), p = i ? peopleAt(i - 1, t) : 0; if (p <= 0) B.landing(ctx, i, i ? lin(T - .34, T, t) ** 1.7 : t >= T ? 1 : 0, t - T); }
     for (let i = 0; i < 6; i++) { const p = peopleAt(i, t); if (p > 0) B.worker(ctx, i, p, t, done33(t)); }
     const lab = (x, s, name, at, at2) => { B.rollIn(ctx, s, x - 14, 196, 176, (i) => xo(lin(at - .22 + .05 * i, at + .16 + .05 * i, t)), num(176, '#4a2340', '#8a3f3a'), { align: 'right' }); type(ctx, name, x + 14, 190 + 26 * (1 - xo(lin(at2 - .1, at2 + .3, t))), { size: 46, font: 'inter', weight: 600, color: '#4a2340', sp: 3, a: s2(lin(at2 - .1, at2 + .12, t)) }); };
-    lab(x0, '$1', 'SOFTWARE', so, so + .10); lab(x6, '$6', 'SERVICES', six, se); type(ctx, 'Sequoia estimate · 2026', x0, 842, { size: 30, font: 'inter', weight: 500, color: '#6e5560', align: 'center', a: .95 * s2(lin(se, se + .35, t)) * (1 - s2(lin(w('3.33', 'people') - .3, w('3.33', 'people') + .05, t))) }); if (coin && t < so) B.coin(ctx, c.x, c.y, c.r, 0, { flat: c.flat, sign: '$1' });
+    lab(x0, '$1', 'SOFTWARE', so, so + .10); lab(x6, '$6', 'SERVICES', six, se); type(ctx, 'Sequoia estimate · 2026', x0 + 30, 842, { size: 30, font: 'inter', weight: 600, color: '#4a2340', align: 'center', a: s2(lin(six - .06, six + .30, t)) * (1 - s2(lin(w('3.33', 'people') - .3, w('3.33', 'people') + .05, t))) }); if (coin && t < so) B.coin(ctx, c.x, c.y, c.r, 0, { flat: c.flat, sign: '$1' });
   };
-  const draw32 = (ctx, t) => { const c = cam32(t); if (c.z < 1.001) return tray32(ctx, t); scaled(ctx, 960, 540, c.z, (k) => { k.translate(-c.x, -c.y); tray32(k, t); }); };
+  // the lamp hangs over the tray, towards the edges the table gets darker
+  const lamp32 = (ctx, a = 1) => form(ctx, [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], null, sh(-140, 860, 470, 600, '#3a1a3c', .56 * a, 1.5), sh(W + 140, 860, 1500, 600, '#3a1a3c', .48 * a, 1.5), sh(960, H + 230, 960, 800, '#3a1a3c', .5 * a, 1.5)), draw32 = (ctx, t) => { const c = cam32(t); if (c.z < 1.001) tray32(ctx, t); else scaled(ctx, 960, 540, c.z, (k) => { k.translate(-c.x, -c.y); tray32(k, t); }); lamp32(ctx); };
   add('3.32', {
     draw: draw32,
     // back to the single loaf: it shrinks to the full stop behind the last line of the story
     out: { k: 'fn', lead: .44, dur: 1.0, fn: (ctx, u, dA, dB, t) => {
       if (u >= 1) return dB(ctx); const c = cam32(t), p0 = see32(rollAt(0, B.TR.x, B.TR.y, B.TR.w), c), p1 = dot34(t), q = mid(lin(0, .94, u)), p = [mix(p0[0], p1[0], q), mix(p0[1], p1[1], q) + 90 * Math.sin(Math.PI * q)], z = Math.exp(Math.log(2.3) * s2(lin(0, .5, u))), r = Math.exp(kf(u, [[0, Math.log(98 * c.z)], [.44, Math.log(98 * c.z * 2.0), s2], [.94, Math.log(13), s2]])), f = lin(.12, .56, u), k2 = Math.exp(Math.log(8) * (1 - s2(lin(.30, 1, u))));
-      if (f < 1) { const o = rollAt(0, B.TR.x, B.TR.y, B.TR.w); scaled(ctx, p[0], p[1], c.z * z, (m) => { m.translate(-o[0], -o[1]); tray32(m, t); }); } const page = (m) => scaled(m, p[0], p[1], k2, (n) => { n.translate(-p1[0], -p1[1]); story34(n, t, s2(lin(.30, .9, u))); });
-      if (f >= 1) page(ctx); else if (f > 0) { const X = mix(-500, W + 60, f); B.feather(ctx, page, [X, 0], [X + 460, 60]); } if (u < .98) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.90, .98, u)); roll(ctx, p[0], p[1], r, { seed: 0 }); ctx.restore(); }
+      if (f < 1) { const o = rollAt(0, B.TR.x, B.TR.y, B.TR.w); scaled(ctx, p[0], p[1], c.z * z, (m) => { m.translate(-o[0], -o[1]); tray32(m, t); }); lamp32(ctx); } const page = (m) => scaled(m, p[0], p[1], k2, (n) => { n.translate(-p1[0], -p1[1]); story34(n, t, s2(lin(.30, .9, u))); });
+      if (f >= 1) page(ctx); else if (f > 0) { const X = mix(-500, W + 60, f); B.feather(ctx, page, [X, 0], [X + 460, 60]); } if (u < .98) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.90, .98, u)); B.lit(ctx, (c) => roll(c, p[0], p[1], r, { seed: 0 }), (c) => lamp32(c, 1 - s2(lin(.10, .55, u)))); ctx.restore(); }      // it leaves the dark edge of the table and comes into the light
     } },
   });
 
@@ -382,31 +390,59 @@ export default (T, R) => {
   const PW = 2500, line34 = memo('s3a line34', () => storyBox(canvas(8, 8)[1], 0, 0, PW, 'they took all of it')[0]), all34 = memo('s3a all34', () => storyBox(canvas(8, 8)[1], 0, 0, PW, 'all of it')[0]);
   const cam34 = (t) => ({ x: mix(line34.x + line34.w * .42, line34.x + line34.w * .60, s2(lin(R['3.34'], w('3.34', 'all') + .1, t))), y: line34.y - 60, rot: -.055, z: 1.02 + .02 * (t - R['3.34']) }), see34 = ([x, y], c) => { const X = (x - c.x) * c.z, Y = (y - c.y) * c.z, a = Math.cos(c.rot), b = Math.sin(c.rot); return [960 + X * a - Y * b, 520 + X * b + Y * a]; }, dot34 = (t) => see34([line34.x + line34.w - 19, line34.y - 12], cam34(t));
   const cut34 = (t) => s2(lin(w('3.34', 'of') + .10, w('3.34', 'it') + .24, t));
-  const story34 = (ctx, t, lamp = 1) => { const c = cam34(t), [lx, ly] = see34([mix(line34.x + line34.w * .4, all34.x + all34.w * .5, s2(lin(R['3.34'], w('3.34', 'all'), t))), line34.y - 60], c); form(ctx, [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], '#1a1440'); scaled(ctx, 960, 520, c.z, (m) => { m.translate(-c.x, -c.y); storyPage(m, 0, 0, PW, { struck: { 'in San Francisco': 1, 'one moment': 1, 'all of it': cut34(t) }, t }); }, c.rot); if (lamp > 0) spot(ctx, lx, ly, 900, { a: .86 * lamp, col: '#120c34', flat: .66, warm: .5 }); };
+  const story34 = (ctx, t, lamp = 1) => { const c = cam34(t), [lx, ly] = see34([mix(line34.x + line34.w * .4, all34.x + all34.w * .5, s2(lin(R['3.34'], w('3.34', 'all'), t))), line34.y - 60], c); form(ctx, [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], '#1a1440'); scaled(ctx, 960, 520, c.z, (m) => { m.translate(-c.x, -c.y); storyPage(m, 0, 0, PW, { struck: { 'in San Francisco': 1, 'one moment': 1, 'all of it': Math.min(.9995, cut34(t)) }, t }); }, c.rot); if (lamp > 0) spot(ctx, lx, ly, 900, { a: .86 * lamp, col: '#120c34', flat: .66, warm: .5 }); };
   add('3.34', {
     draw(ctx, t) { story34(ctx, t); }, fast: () => [[w('3.34', 'of'), R['3.35']]],
     // the page falls back and is the paper on the tray; the full stop is a loaf again, the only one they see
     out: { k: 'fn', lead: .22, dur: .96, fn: (ctx, u, dA, dB, t) => {
       if (u >= 1) return dB(ctx); const q = mid(u), p0 = dot34(t), th = turn35(t), Q = B.paper35(th), A = [[-60, -60], [W + 60, -60], [W + 60, H + 60], [-60, H + 60]], pts = A.map((a, i) => [mix(a[0], Q[i][0], q), mix(a[1], Q[i][1], q)]), y0 = pts[0][1], y1 = pts[3][1]; low35(ctx, t, { things: 0 });
       ctx.save(); ctx.beginPath(); ctx.moveTo(...pts[0]); for (const p of pts.slice(1)) ctx.lineTo(...p); ctx.closePath(); ctx.clip(); ctx.save(); ctx.translate(0, y0); ctx.scale(1, (y1 - y0) / (H + 120)); ctx.translate(0, 60); dA(ctx); ctx.restore(); const f = s2(lin(.30, .85, u)); if (f > 0) { ctx.globalAlpha *= f; form(ctx, pts, ...B.PAPER35); } ctx.restore();
-      const b = loaf35(t), r = Math.exp(mix(Math.log(13), Math.log(b.r), q)), x = mix(p0[0], b.x, q), y = mix(p0[1] + 8, b.y, q); low35(ctx, t, { ground: 0, loafAt: { x, y, r, a: s2(lin(0, .08, u)), pull: s2(lin(.6, 1, u)) }, far: s2(lin(.45, .95, u)) });
+      const b = loaf35(t), r = Math.exp(mix(Math.log(13), Math.log(b.r), q)), x = mix(p0[0], b.x, q), y = mix(p0[1] + 8, b.y, q); low35(ctx, t, { ground: 0, loafAt: { ...b, x, y, r, a: s2(lin(0, .08, u)) }, far: s2(lin(.45, .95, u)) });
     } },
   });
 
-  // 3.35 + 3.36 · three of them pull at the one; then you turn the tray, and the six lie in front of you
-  const turn35 = (t) => { const a = w('3.36', 'turn'), q = lin(a - .06, w('3.36', 'yourself') + .06, t); return Math.PI * (.35 * s2(q) + .65 * q4(q)); };
-  const tug = (t) => 13 * Math.sin((t - R['3.35']) * 6.8) + 5 * Math.sin((t - R['3.35']) * 11.3);
-  const loaf35 = (t) => { const [X, Z] = B.onTray(0, 2.35, turn35(t)), k = B.LOW.k(Z); return { x: B.LOW.X(X, Z) + tug(t) * k / 303, y: B.LOW.Y(.16, Z), r: .78 * k, k, Z }; };
+  // 3.35 + 3.36 · three of them tear at the one; then your hands take the round tray by its rim and turn it, and the six lie in front of you
+  const T35 = { a: R['3.35'], one: w('3.35', 'one'), dollar: w('3.35', 'dollar'), turn: w('3.36', 'turn'), end: w('3.36', 'yourself') + .10 };
+  const turn35 = (t) => { const q = lin(T35.turn - .08, T35.end, t); return Math.PI * (.62 * s2(q) + .38 * q4(q)); };
+  // to the left, to the right, then both at once: it rips; after that they pull on, more slowly
+  const tug = (t) => glide(t, [[T35.a + .58, 0], [T35.a + .86, -42], [T35.one + .12, 44], [T35.dollar + .02, -8], [T35.dollar + .56, -30], [T35.dollar + 1.02, 26], [T35.turn + .15, 0]]) / 44;
+  const tear35 = (t) => { const v = T35.dollar; return kf(t, [[T35.one, 0], [v - .10, .22, s2], [v + .10, 1, bk], [v + .56, .84, s2], [v + 1.02, 1.05, s2], [T35.turn + .2, .92, s2]]); };
+  const loaf35 = (t) => { const [X, Z] = B.onTray(0, 2.35, turn35(t)), k = B.LOW.k(Z), v = tug(t); return { x: B.LOW.X(X, Z) + 44 * v * k / 303, y: B.LOW.Y(.16, Z), r: .78 * k, k, Z, sx: 1 + .035 * Math.abs(v) + .02 * tear35(t), tear: tear35(t) }; };
+  const GRAB = [[[-66, -115], [-50, -127]], [[74, -112], [58, -124]]], TOP3 = [[-30, -134], [42, -133]];
+  // the two at the sides: feet braced against the loaf, knees bent, the body hangs back, both hands in the crust
+  const puller = (ctx, t, b, i, sha = 0) => {
+    const f = loaf35(t), d = i ? -1 : 1, a = T35.a, come = c3o(lin(a + .04 + .05 * i, a + .60 + .05 * i, t)), g = s2(lin(a + .46 + .05 * i, a + .62 + .05 * i, t)), k = f.k, h = 1.72 * k, run = 3.3 * (1 - come) * k, pull = -d * tug(t), go = s2(lin(T35.turn, T35.turn + .2, t)) * (1 - s2(lin(T35.end - .2, T35.end + .05, t)));
+    const fx = f.x - 31 * tug(t) * k / 303 - d * ((.86 + .12 * b.tear) * k + run), fy = f.y + .02 * k, ro = (.10 + .05 * pull) * g, L = -(1.1 + .8 * pull + .3 * b.tear) * g + .9 * (1 - come), u = h / 1000;
+    const to = (p) => { const [X, Y] = B.crust(b.x, b.y, b.r, p, b), dx = (X - fx) * d, dy = Y - fy, c = Math.cos(ro), q = Math.sin(ro); return [(dx * c - dy * q) / u, (dx * q + dy * c) / u]; }, air = [[286, -690], [300, -740]];
+    const [N, F] = [0, 1].map((j) => { const q = to(GRAB[i][j]); return [mix(air[j][0], q[0], g), mix(air[j][1], q[1], g)]; }), ph = .06 - run / (STRIDE * h) + .10 * go * Math.sin((t - T35.turn) * 22) + .012 * pull;
+    if (sha) return form(ctx, (c) => c.ellipse(fx - d * .10 * k, fy + 4, .40 * k, .075 * k, 0, 0, 7), rgba('#1c1234', .5)); ctx.save(); ctx.translate(fx, fy); ctx.rotate(-d * ro); B.tugger(ctx, 0, 0, h, { ...WHO.coderHood, near: N, far: F, dig: mix(.1, .55, g), flip: d < 0, lean: L, dip: (34 + 26 * pull) * g, ph, amp: mix(1, .80, come), nod: .3 * g, t: t + i, l: 1, r: .5 }); ctx.restore();
+  };
+  const trio = (ctx, t, b) => {
+    // the third one comes up from behind the loaf, hands first, and holds on to it from above
+    const K = WHO.coderHood.look, a = T35.a, S = B.LOW, f = loaf35(t), g = s2(lin(a + .54, a + .64, t)), up = bk(lin(a + .56, a + .88, t), .8), Z3 = f.Z + .56, k = S.k(Z3), h = 1.72 * k, u = h / 1000, x = f.x - 20 * tug(t) * f.k / 303, y = S.Y(.16, Z3) + 250 * u * 2 * (1 - up), tilt = -.05 * tug(t), top = f.y - f.r * 1.25;
+    const at3 = (c, y1, fn) => { c.save(); c.beginPath(); c.rect(-60, -60, W + 120, y1 + 60); c.clip(); c.translate(x, y); c.rotate(tilt); fn(c); c.restore(); };
+    if (g > 0) at3(ctx, f.y - f.r * .5, (c) => personF(c, 0, 0, h, { ...WHO.coderHood, arms: 'none', nod: .5, turn: .25 * tug(t), t, l: .8, r: .8 }));
+    for (const i of [1, 0]) puller(ctx, t, b, i, 1);
+    B.loaf(ctx, b.x, b.y, b.r, { mark: '$1', sx: b.sx, lit: .8, tear: b.tear, dents: g > 0 ? [...GRAB.flat(), ...TOP3].map((p) => [p[0] * .94, p[1] + 6, g]) : null });
+    const P3 = TOP3.map((p, i) => { const [X, Y] = B.crust(b.x, b.y, b.r, p, b), dx = X - x, dy = Y - y - 8, c = Math.cos(tilt), q = Math.sin(tilt); return [[(i ? 1 : -1) * 232, -650], [(dx * c + dy * q) / u, (dy * c - dx * q) / u]]; });
+    if (up > 0) at3(ctx, mix(top, f.y, s2(lin(.8, 1, up))), (c) => scaled(c, 0, 0, u, (m) => B.twoArms(m, P3, P3, 0, { K, flour: 0, t, l: .8 }))); if (g > 0) at3(ctx, H, (c) => { c.globalAlpha *= g; scaled(c, 0, 0, u, (m) => P3.forEach(([, q], i) => B.digIn(m, [q[0], q[1] + 2], i ? 1.75 : 1.39, K, .8))); });
+    for (const i of [1, 0]) puller(ctx, t, b, i);
+  };
+  // your two hands on the rim: they push it round, let it run through under the thumbs, and stop it again
+  const HAND35 = (d, t) => { const th = turn35(t), la = kf(th, d < 0 ? [[0, .56], [.40, .16, (x) => x], [2.5, .50, s2], [Math.PI, .37, s2]] : [[0, .16], [.52, .68, (x) => x], [2.5, .22, s2], [Math.PI, .37, s2]]), up = c3o(lin(T35.turn - .46, T35.turn - .10, t)), [x, y, k] = B.rimAt(d, la); return { x: x - d * 26, y: y + 420 * (1 - up), s: .80 * (k / 250) ** .7, rot: -d * (la - .37) * .55 + d * .06 }; };
+  const glow = (t) => .5 + .5 * s2(lin(w('3.36', 'toward') - .1, w('3.36', 'yourself') + .1, t));
   const low35 = (ctx, t, { ground = 1, things = 1, loafAt = null, far = 1, taken = 0 } = {}) => {
-    const th = turn35(t), S = B.LOW, a = R['3.35']; if (ground) B.lamplit(ctx, t, th); if (!things) return; const b = loafAt || loaf35(t), l = loaf35(t), list = [];
-    for (let i = 0; i < 6; i++) { const here = i === 4 ? 1 - taken : 1; if (!here) continue; const [X, Z] = B.onTray(-.88 + .88 * (i % 3), i < 3 ? 5.35 : 6.4, th); list.push([Z, () => { ctx.save(); ctx.globalAlpha *= here; const k = S.k(Z), x = S.X(X, Z), y = S.Y(.16, Z), g = .5 + .5 * s2(lin(w('3.36', 'toward') - .1, w('3.36', 'yourself') + .1, t)); B.loaf(ctx, x, y, .46 * k * bk(far, 1), { glow: g * far, sx: 1 + .02 * Math.sin(t * 2 + i) }); if (far > .4) B.steam(ctx, x, y, .46 * k, t, (.5 + .5 * g) * s2(lin(.4, 1, far)), i); ctx.restore(); }]); }
-    list.push([l.Z + .02, () => { ctx.save(); ctx.globalAlpha *= b.a ?? 1; B.loaf(ctx, b.x, b.y, b.r, { mark: '$1', sx: 1 + .045 * Math.abs(Math.sin((t - a) * 6.8)) * (b.pull ?? 1), lit: .8 }); ctx.restore(); }]);
-    [[-1.52, 2.30, 1, 0], [1.50, 2.42, -1, .5], [1.02, 3.35, -1, .9]].forEach(([X0, Z0, d, o], i) => { const [X, Z] = B.onTray(X0, Z0, th), k = S.k(Z), come = c3o(lin(a - .12 + .10 * i, a + .42 + .10 * i, t)), h = 1.62 * k, run = 5.2 * (1 - come) * k * .6, x = S.X(X, Z) - d * run + tug(t) * .35 * k / 303, y = S.Y(.16, Z), fl = Math.cos(th) < 0 ? -d : d; if (come > 0) list.push([Z, () => { form(ctx, (c) => c.ellipse(x + 20, y + 2, .42 * k, .09 * k, 0, 0, 7), rgba('#1c1234', .5)); personS(ctx, x, y, h, { ...WHO.coderHood, arms: 'pull', flip: fl < 0, lean: (1.1 + .9 * Math.sin((t - a) * 6.8 + (d > 0 ? 0 : Math.PI))) * come, ph: run / (STRIDE * h), amp: 1 - come, t: t + o, l: 1, r: .5 }); }]); });
-    list.sort((p, q) => q[0] - p[0]).forEach((q) => q[1]());
-    // crumbs fly with every pull
-    if (!loafAt) for (let i = 0; i < 26; i++) { const P0 = .462, n = Math.floor((t - a - .35 - i * .018) / P0), v = (t - a - .35 - i * .018) - n * P0 * 1; if (n < 1 || t > w('3.36', 'turn') + .2) continue; const s1 = rnd(i + n * 13), d = i % 2 ? 1 : -1, x = l.x + d * l.r * .85 + d * (120 + 420 * s1) * v, y = l.y - l.r * (.6 + .6 * rnd(i + n * 7)) - (260 + 320 * rnd(i * 3 + n)) * v + 1500 * v * v; if (y < l.y + 30) form(ctx, circlePts(x, y, 4 + 7 * s1, 6), i % 3 ? '#e6b066' : '#fff0c8'); }
-    // your hands take the tray by its rim and turn it round
-    const h = w('3.36', 'turn'), up = c3o(lin(h - .42, h - .04, t)), sw = Math.sin(Math.PI * clamp(th / Math.PI)); if (up > 0) for (const d of [-1, 1]) grip(ctx, 960 + d * mix(668, 720, sw) - 250 * sw, H + 560 * (1 - up) - 104 - (d < 0 ? 40 : -10) * sw, 1.12, { flip: d < 0, rot: d * (.10 + .16 * sw * d) });
+    const th = turn35(t), S = B.LOW, b = loafAt || loaf35(t); if (ground) B.lamplit(ctx, t);
+    const inner = (c0) => {
+      if (ground) B.tray35(c0, th); if (!things) return; const list = [];
+      for (let i = 0; i < 6; i++) { const here = i === 4 ? 1 - taken : 1; if (!here) continue; const [X, Z] = B.onTray(-.88 + .88 * (i % 3), i < 3 ? 5.35 : 6.4, th); halo(c0, S.X(X, Z), S.Y(.16, Z) - .32 * S.k(Z), 1.2 * S.k(Z), P.g1, .75 * glow(t) * far * here); list.push([Z, () => { c0.save(); c0.globalAlpha *= here; const k = S.k(Z), x = S.X(X, Z), y = S.Y(.16, Z), g = glow(t); B.loaf(c0, x, y, .46 * k * bk(far, 1), { sx: 1 + .02 * Math.sin(t * 2 + i) }); if (far > .4) B.steam(c0, x, y, .46 * k, t, (.5 + .5 * g) * s2(lin(.4, 1, far)), i); c0.restore(); }]); }
+      list.push([loaf35(t).Z, () => (b.a === undefined || b.a >= 1 ? trio(c0, t, b) : B.flat(c0, b.a, (m) => trio(m, t, b)))]); list.sort((p, q) => q[0] - p[0]).forEach((q) => q[1]());
+      // the crumbs come out of the tear, a burst when it rips and a few with every pull after that
+      if (!loafAt) for (const [t0, n, v0, m] of [[T35.dollar - .06, 26, 1, 0], [T35.dollar + .30, 9, .62, 40], [T35.dollar + .80, 9, .62, 60]]) { const v = t - t0; if (v > 0 && v < 1.1) for (let i = 0; i < n; i++) { const s1 = rnd(i + m), d = i % 2 ? 1 : -1, c = B.crust(b.x, b.y, b.r, [8 + d * 6, -40 - 84 * rnd(i * 3 + m)], b), x = c[0] + d * (40 + 430 * s1) * v0 * v, y = c[1] - (240 + 400 * rnd(i * 5 + m)) * v0 * v + 1500 * v * v; if (y < b.y + 26) form(c0, [0, 1, 2, 3, 4, 5, 6].map((j) => { const q = (5 + 9 * rnd(i * 7 + m)) * s2(lin(0, .06, v)) * (.7 + .5 * rnd(j + i * 3)), an = j * .9 + v * 9 * (s1 - .5); return [x + q * Math.cos(an), y + q * Math.sin(an)]; }), i % 3 ? '#ffe9bd' : '#e6b066'); } }
+    };
+    if (!ground || !things || t < T35.turn - .47) return inner(ctx);
+    // fingers under the rim, then the tray and all that stands on it, the thumbs on top
+    const M = ctx.getTransform(), SK = WHO.you.look.skin, then = (fn) => (c) => { c.save(); c.setTransform(M); fn(c); c.restore(); form(c, [[52, -66], [30, -30], [30, 40], [62, 120], [112, 110], [108, 0], [88, -60]], SK[0], sh(40, -20, 90, 40, SK[2], .35)); }, one = (d, hold) => { const q = HAND35(d, t); grip(ctx, q.x, q.y, q.s, { flip: d < 0, rot: q.rot, hold }); }; one(-1, then(() => one(1, then(inner))));
   };
   add('3.35', {
     draw(ctx, t) { low35(ctx, t); },
@@ -447,7 +483,7 @@ export default (T, R) => {
   // 3.40 · the camera goes straight up: you have been standing in it all along
   const PASS40 = [['plum', -58, -40, .3, 5], ['student', -66, 34, -.4, 4], ['slate', 66, -44, 2.6, 5], ['grandma', 10, 74, 3.3, 3], ['indigo', -8, -78, .1, 4], ['plumber', 74, 30, -1.9, 4]];
   const YOU40 = 6.6, square40 = (ctx, t, cam = camRise(t), you = 1) => { const al = w('3.40', 'all'), g = s2(lin(al - .1, al + .3, t)); B.townView(ctx, { cam, plaza: 1, over: (c) => { B.square(c, t, { glow: .8 * g }); for (const [who, x, y, a, v] of PASS40) { const d = v * (t - R['3.40'] - 1.5); B.overhead(c, x + Math.cos(a) * d, y + Math.sin(a) * d, 5.2, { a, ph: d / (STRIDE * 5.2 * 3.4), amp: 1, t, who: WHO[who], hands: 0, sun: .16 }); } if (you) { const [x, y] = B.SUM.eye; if (g > 0) halo(c, x + 1, y, 21, '#fffbe0', g); B.overhead(c, x, y, YOU40, { a: 1.15 - .35 * s2(lin(R['3.40'] + .6, R['3.40'] + 1.6, t)), amp: 0, t, hands: 0, shadow: 3.4, sun: .16, dark: '#8a7b98' }); } } }); };
-  const fly41 = (t) => lin(w('3.41', 'somebody'), w('3.41', 'paid') - .12, t), CAP = [...B.pipeAt(1).slice(0, 2), .8 * B.pipeAt(1)[2]];      // CAP = where it leaves the pipe
+  const FLY41 = [w('3.41', 'somebody') + .10, w('3.41', 'paid') - .12], fly41 = (t) => lin(...FLY41, t), CAP = [...B.pipeAt(1).slice(0, 2), .8 * B.pipeAt(1)[2]];      // CAP = where it leaves the pipe
   add('3.40', {
     draw(ctx, t) { square40(ctx, t); },
     // the whole square is a sheet of paper: it rolls up from both sides and goes into the capsule
@@ -458,22 +494,32 @@ export default (T, R) => {
     } },
   });
 
-  // 3.41 · the tube mail runs from desk to desk, and what lands in your hand is paid for the same thing
-  const load41 = (t) => { const so = w('3.41', 'somebody'); return 96 - 96 * c3i(lin(so - .12, so, t)); };
-  const DROP = [1348, 660], office41 = (ctx, t, { load = 1, paper = 1, glow = 1 } = {}) => {
-    const u = fly41(t), run = u * u * (3 - 2 * u) * .35 + u * .65, pa = w('3.41', 'paid'), sa = w('3.41', 'same'), others = [.31, .52, .70].map((q, i) => (q + .19 * (t - R['3.41']) * (1 + .3 * i)) % 1).filter((q) => q > .22 && q < .78), hand = c3o(lin(w('3.41', 'company') - .1, w('3.41', 'company') + .5, t)), v = t - pa, hop = v > 0 ? 30 * Math.abs(Math.cos(v * 9)) * Math.exp(-v * 5) : 0;
-    B.office(ctx, t, { runs: [...others, ...(u > 0 && u < 1 ? [run] : [])], load: load && u <= 0 ? load41(t) : null }); if (u > 0 && u < 1) { const p = B.pipeAt(run); halo(ctx, p[0], p[1], p[2] * 3.4, P.g1, .8 * Math.min(1, u * 8, (1 - u) * 14)); }
-    B.readyDesk(ctx, t); if (hand <= 0) return; const y = DROP[1] + 150 + 560 * (1 - hand) + (v > 0 ? 26 * Math.exp(-v * 7) * Math.sin(v * 16) : 0), out = c3o(lin(sa - .30, sa + .12, t)); palm(ctx, DROP[0], y, 1.06, { curl: [.25, .42, .46, .46, .5].map((q) => q * (1 - .25 * out)), rot: -.03, l: 1 }); if (u < 1) return; const fall = clamp(1 + v / .12);
-    B.capsule(ctx, mix(CAP[0], DROP[0], fall), mix(CAP[1], y - 110 - hop, fall * fall), mix(CAP[2], 50, fall), -Math.PI / 2 + (v > 0 ? .06 * Math.sin(v * 12) * Math.exp(-v * 4) : 0), { stretch: mix(1.25, 1, fall), open: c3o(lin(sa - .42, sa - .12, t)) }); if (out > 0) { const [x, y2, r] = slip41(t); if (glow > 0) halo(ctx, x, y2, 620, '#fff0c4', .5 * out * glow, { flat: .5 }); if (paper) B.slip(ctx, x, y2, SLIP[0], SLIP[1], out, 'FOR THE RESULT', { rot: r, size: 124 }); }
+  // 3.41 · somebody pushes a capsule into the pipe, it flies over all the heads into your hand, and what you pull out is your payslip
+  const load41 = (t) => { const so = w('3.41', 'somebody'); return 96 - 96 * c3i(lin(so - .16, so + .10, t)); };
+  const pan41 = (t) => 430 * mid(lin(w('3.41', 'somebody') + .30, w('3.41', 'paid') - .02, t)), OUT41 = [w('3.41', 'same') - .30, w('3.41', 'same') + .16];
+  const office41 = (ctx, t, { load = 1, hands = 1 } = {}) => {
+    const so = w('3.41', 'somebody'), u = fly41(t), run = u * u * (3 - 2 * u) * .35 + u * .65, on = s2(lin(w('3.41', 'company') - .1, w('3.41', 'company') + .3, t)), free = s2(lin(so + .12, so + .5, t)), lite = s2(lin(FLY41[0], FLY41[0] + .24, t)) * (1 - s2(lin(FLY41[1], FLY41[1] + .30, t)));
+    ctx.save(); ctx.translate(-pan41(t), 0); B.office(ctx, t, { run: u > 0 && (u < 1 || lite > 0) ? run : null, fly: u > 0 && u < 1, lite, load: load && u <= 0 ? load41(t) : null, right: on }); B.sender(ctx, t, { hold: 1 - free, load: load41(t), look: s2(lin(so - .1, so + .2, t)) }); B.yourTable(ctx, on); ctx.restore(); if (hands) hands41(ctx, t);
   };
-  const SLIP = [980, 204], slip41 = (t) => { const sa = w('3.41', 'same'), q = c3o(lin(sa - .30, sa + .3, t)); return [mix(DROP[0], 960, q), mix(DROP[1] - 60, 452, q) + osc(t, 5), -.05 + .02 * Math.sin(t * 1.4)]; };
+  // your hands, in px of the screen: the right one catches the capsule and closes, the left one pulls the strip out of it
+  const grab41 = (t) => { const pa = w('3.41', 'paid'), v = t - pa, turn = s2(lin(pa + .06, OUT41[0] + .04, t)), up = c3o(lin(w('3.41', 'company') - .1, w('3.41', 'company') + .5, t)), dip = v > 0 ? 30 * Math.exp(-v * 7) * Math.sin(v * 16) : 0, X = mix(1348 - pan41(t), 1366, turn), Y = 706 + 740 * (1 - up) + dip; return { X, Y, turn, v, up }; };
+  const hands41 = (ctx, t, { go = 0, strip = null } = {}) => {
+    const { X, Y, turn, v, up } = grab41(t); if (up <= 0) return; const [a, b] = OUT41, M = ctx.getTransform(), then = (fn) => (c) => { c.save(); c.setTransform(M); fn(c); c.restore(); };
+    const fall = clamp(1 + v / .12), u = fly41(t), r = mix(CAP[2], 92, fall), an = -Math.PI / 2 - turn * Math.PI / 2 + (v > 0 ? .05 * Math.sin(v * 12) * Math.exp(-v * 4) : 0), cx = mix(CAP[0] - pan41(t), X - 8, fall) + 700 * go, cy = mix(CAP[1], Y - 8, fall * fall) + 560 * go, open = c3o(lin(a - .16, a + .06, t));
+    const out = c3o(lin(a, b, t)), mx = cx + Math.cos(an) * r * 1.24, my = cy + Math.sin(an) * r * 1.24, near = c3o(lin(a - .42, a - .02, t)), px = mix(mix(-420, mx + 6, near), 470, out) - 700 * go, py = mix(mix(900, my + 4, near), 716, out) + 260 * go + (near >= 1 ? osc(t, 3) * out : 0);
+    const inner = (c) => { if (u >= 1) { halo(c, cx, cy, r * 3.2, '#ffcf7a', .45 * (1 - .6 * turn) * s2(lin(FLY41[1], FLY41[1] + .22, t)), { flat: .2 }); B.capsule(c, cx, cy, r, an, { stretch: mix(1.25, 1, fall), open, side: -1 }); } if (strip) strip(c); else if (out > 0) B.payslip(c, px, py, mx, my); };
+    const right = (c) => grip(c, X + 700 * go, Y + 560 * go, 1.04, { rot: mix(.62, -.30, turn), thumb: 1.5 * (1 - s2(lin(-.02, .10, v))), hold: then(inner) });
+    if (near > 0) pinch(ctx, px, py, .98, { flip: true, rot: mix(-.35, .06, near), open: 1 - s2(lin(a - .10, a, t)) + 1.4 * s2(lin(0, .3, go)), hold: then(right) }); else right(ctx);
+  };
   add('3.41', {
     draw(ctx, t) { office41(ctx, t); },
-    // the strip of paper is the first board, the others lay themselves behind it, over the gorge
+    // the hall sinks away under the strip of paper, the gorge comes down behind it, and the strip is the first board of the bridge
     out: { k: 'fn', lead: .44, dur: 1.0, fn: (ctx, u, dA, dB, t) => {
-      if (u >= 1) return dB(ctx); const q = mid(lin(0, .86, u)), Y = mix(H + 420, -420, s2(lin(.06, .84, u))); office41(ctx, t, { paper: 0, glow: 1 - s2(lin(0, .3, u)) }); B.feather(ctx, (c) => bridge42(c, t), [0, Y + 260], [0, Y - 260]);
-      const S = bridgeStage(cam42(t)), Z = BRIDGE.z0, y = bridgeY(Z), T = [[-.95, Z + .36], [.95, Z + .36], [.95, Z - .36], [-.95, Z - .36]].map(([X, z]) => S.pt(X, y, z)), [x, yy, r] = slip41(t), cs = Math.cos(r), sn = Math.sin(r), A = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const X = a * SLIP[0] / 2, V = b * SLIP[1] / 2; return [x + X * cs - V * sn, yy + X * sn + V * cs]; }), fl = Math.cos(q * Math.PI * 2), Q = A.map((a, i) => { const p = [mix(a[0], T[i][0], q), mix(a[1], T[i][1], q)]; return p; }), my = (Q[0][1] + Q[2][1]) / 2, pts = Q.map((p) => [p[0], my + (p[1] - my) * fl]), wd = s2(lin(.25, .75, u)); ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.88, .98, u)); form(ctx, pts, mixHex('#fbf0d4', '#a66a42', wd), sh(pts[1][0], pts[1][1], mix(pts[1][0], pts[0][0], .6), pts[3][1], mixHex('#d9bf94', '#ffd9a0', wd), .8)); ctx.restore(); if (u > .3) B.feather(ctx, (c) => gran42(c, S, t), [0, Y + 260], [0, Y - 260]); if (u < .2) B.flat(ctx, 1 - s2(lin(0, .2, u)), (c) => B.slip(c, x, my, SLIP[0], SLIP[1], 1, '', { rot: r }));
-      if (u < .22) { ctx.save(); ctx.translate(x, my); ctx.rotate(r); ctx.scale(1, fl); type(ctx, 'FOR THE RESULT', 0, 42, { size: 124, align: 'center', color: '#4a2340', sp: 2, a: 1 - s2(lin(.06, .22, u)) }); ctx.restore(); }
+      if (u >= 1) return dB(ctx); const D = H + 60, q = mid(lin(.02, .90, u)), e = D * q, g = mid(lin(.04, .92, u)), go = c3i(lin(0, .62, u)), seam = 330 * s2(lin(.62, .96, q)), new42 = (fn) => B.feather(ctx, (c) => { c.translate(0, e - D); fn(c); }, [0, e - 120 + seam], [0, e + seam]);
+      ctx.save(); ctx.translate(0, e); office41(ctx, t, { hands: 0 }); ctx.restore(); if (e > 1) new42((c) => bridge42(c, t));
+      const S = bridgeStage(cam42(t)), Z = BRIDGE.z0, y = bridgeY(Z), T = [[-.95, Z + .36], [.95, Z + .36], [.95, Z - .36], [-.95, Z - .36]].map(([X, z]) => S.pt(X, y, z)), { X, Y } = grab41(t), x0 = 470, y0 = 716 + osc(t, 3), x1 = X - 8 - 92 * 1.24, y1 = Y - 8, an = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), P4 = [[-22, -1], [L, -1], [L, 1], [-22, 1]].map(([a, b]) => [x0 + a * Math.cos(an) - b * B.PAY.h / 2 * Math.sin(an), y0 + a * Math.sin(an) + b * B.PAY.h / 2 * Math.cos(an)]), fl = Math.cos(g * Math.PI * 2), pts0 = P4.map((p, i) => [mix(p[0], T[i][0], g), mix(p[1], T[i][1], g)]), my = (pts0[0][1] + pts0[2][1]) / 2;
+      const strip = (c) => { if (fl > 0 && g < .25) { c.save(); c.translate(0, my); c.scale(1, fl); c.translate(0, -my); const s0 = (pts0[1][0] - pts0[0][0]) / (P4[1][0] - P4[0][0]); c.translate((pts0[0][0] + pts0[3][0]) / 2, (pts0[0][1] + pts0[3][1]) / 2); c.scale(s0, s0); c.rotate(an * (1 - g)); B.payslip(c, 22, 0, 22 + L, 0); c.restore(); } else { const pts = pts0.map((p) => [p[0], my + (p[1] - my) * fl]); form(c, pts, '#a66a42', sh(pts[1][0], pts[1][1], mix(pts[1][0], pts[0][0], .6), pts[3][1], '#ffd9a0', .8)); } };
+      ctx.save(); ctx.globalAlpha *= 1 - s2(lin(.88, .98, u)); if (go < 1) hands41(ctx, t, { go, strip }); else strip(ctx); ctx.restore(); if (u > .3) new42((c) => gran42(c, S, t));
     } },
   });
 
@@ -493,9 +539,9 @@ export default (T, R) => {
     draw(ctx, t) { bridge42(ctx, t); },
     // the camera walks a quarter round her: from behind to the side, and there are all the other bridges
     out: { k: 'fn', lead: .30, dur: 1.30, fn: (ctx, u, dA, dB, t) => {
-      if (u >= 1) return dB(ctx); const q = mid(u), X = mix(-420, W + 420, q), end = s2(lin(.94, 1, u)), start = lin(0, .045, u);
-      if (end > 0) dB(ctx); else { if (start < 1) dA(ctx); else slide42(ctx, t, 1500 * q); if (X > -300) B.feather(ctx, (c) => { c.translate(-1000 * (1 - q) ** 3, 0); gorge43(c, t); }, [X - 300, 0], [X + 300, 0]); }
-      B.flat(ctx, start * (1 - end), (c) => turn42(c, t, q));
+      if (u >= 1) return dB(ctx); const q = mid(u), X = mix(-420, W + 420, q), end = s2(lin(.87, 1, u)), start = lin(0, .045, u);
+      if (start < 1) dA(ctx); else slide42(ctx, t, 1500 * q); if (X > -300) B.feather(ctx, (c) => { c.translate(-1000 * (1 - q) ** 3, 0); gorge43(c, t); }, [X - 300, 0], [X + 300, 0]);
+      B.flat(ctx, start, (c) => turn42(c, t, q)); B.flat(ctx, end, (c) => dB(c));
     } },
   });
 
