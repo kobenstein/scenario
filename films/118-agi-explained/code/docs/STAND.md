@@ -1,4 +1,4 @@
-# #118 · Stand (24.12.2026, 23:05 Wien)
+# #118 · Stand (25.12.2026, 6:45 Wien)
 
 **Es wird gebaut.** Jakob am 24.12. um 22:26 Wien: „ok passt kannst so weitermachen und die ersten 5 filme komplett machen wenn das script überall top is“, um 22:27: „für die brauchst meine freigabe
 nicht also bau sie durch“ und „top quality“. Also: durchbauen bis zum eingeplanten Upload, ohne Abnahme, nächster freier 17:00-Termin (frisch per API prüfen, nicht vor dem 28.12., nicht direkt neben #110).
@@ -12,10 +12,11 @@ Höchstens zwei Agenten gleichzeitig (Wochenlimit bis 30.12.). Geräusche per Co
 | Gemeinsamer Bausatz statt eigener Engine | | fertig, alte Engine und Übergänge gelöscht |
 | Film-Kit `lib/f118_kit*` | | fertig, Licht und Korn aus dem Bausatz |
 | Hook `s0.mjs` | 0:00 bis 0:42,9 | im neuen Stil, Vorschau gezeigt, noch zu verfeinern |
-| Station 1 | 0:42,9 bis 3:14,2 | **erste neue Fassung, alle 41 Zeilen laufen.** 10 Funde offen, keine Kritik |
+| Station 1 | 0:42,9 bis 3:14,2 | **fertig gebaut (25.12.)**, `pruefen.mjs` ohne Fund, Kritik offen. Etwas hell (96,4), 1.38 bis 1.40 recht viel Bewegung (2,9) |
 | Station 2 | 3:14,2 bis 5:39,3 | **erste neue Fassung, alle 38 Zeilen laufen.** `pruefen.mjs` ohne Fund, keine Kritik |
 | Station 3 | 5:39,3 bis 8:45,2 | **erste neue Fassung, 43 von 47 Zeilen neu.** 3.01 bis 3.04 noch alt, 18 Funde offen, keine Kritik |
-| Station 4, 5, 6 | 8:45,2 bis 16:57,8 | **neue Bildliste steht** (24.12., 23 Uhr, 136 Zeilen, gegen die Listen von #110, #111, #113, #116, #117, #123, #126 geprüft). `s4.mjs` ist noch der alte Anfang und wird ersetzt |
+| Station 4 | 8:45,2 bis 11:05,7 | **neu gebaut (25.12.), alle 38 Zeilen**, `pruefen.mjs` ohne Fund, Kritik offen. Zum Verfeinern: 4.10/4.11 Schrift läuft aus dem Bild, 4.12 und 4.19 fast still, 4.30/4.31 unten fast schwarz, 4.34 erfundene Punktzahl entfernen |
+| Station 5, 6 | 11:05,7 bis 16:57,8 | **Bildliste steht** (98 Zeilen, gegen die Listen von sieben anderen Filmen geprüft), Bau in Runde B und C |
 | Musik, Geräusche, Mischung, Untertitel, Render, Upload | | offen |
 
 Die ersten drei Bau-Agenten wurden am 24.12. um 18:03 Wien vom Wochenlimit abgebrochen, mitten in der Verbesserung. `origin/main` ist seit 22:35 Wien im Branch (neue Schrift, neues Korn), alle Bögen von
@@ -26,8 +27,8 @@ Bögen aller Zeilen, die Pläne der Agenten und ihre Teil-Dateien: `/mnt/project
 
 ## So geht es weiter
 Immer zwei Agenten nebeneinander, nie an Nachbarstationen, `model: "opus"`, `effort: "max"`:
-1. **Runde A:** Station 1 fertig (10 Funde, Bildliste 1.05, 1.18 bis 1.21, 1.38, 1.39 abgleichen, Vorschau, `pruefen.py`, fünf schwächste Bilder neu) + Station 4 bauen.
-2. **Runde B:** Station 3 fertig (3.01 bis 3.04 im neuen Licht, dann den Block `OLD` in `scenes/s3.mjs` und die alten Funktionen am Anfang von `lib/f118_s3.mjs` löschen, 18 Funde) + Station 5 bauen.
+1. **Runde A (fertig, 25.12.):** Station 1 fertig gebaut + Station 4 gebaut.
+2. **Runde B (läuft seit 25.12., 6:50 Wien):** Station 3 fertig (3.01 bis 3.04 im neuen Licht, dann den Block `OLD` in `scenes/s3.mjs` und die alten Funktionen am Anfang von `lib/f118_s3.mjs` löschen, 18 Funde) + Station 5 bauen.
 3. **Runde C:** Station 2 fertig (Abschnitt „OLD PARTS“ in `lib/f118_s2.mjs` löschen) + Station 6 bauen.
 4. Je Station ein Kritiker mit frischem Kopf (`KRITIKBRIEF.md`), frei ab Note 8 in „Eigene Motive“ und „Stil“, höchstens drei Runden. Nach jeder Station `tools/modell_sperre.py`.
 5. Hook verfeinern (mehr Bewegung, etwas heller). Musik, Geräusche per Code, Mischung, Render in 1080p, Untertitel, Endprüfung, Feedbackraum, Upload, Master-Sicherung.
@@ -37,8 +38,7 @@ KANTE heißt: Beim Anfang oder Ende eines Übergangs springt das Bild. Die Zahl 
 
 | Station | Fund |
 |---|---|
-| 1 | KANTE 1.15 → 1.16 Anfang (4) · 1.18 → 1.22 Anfang (44) und Ende (2) · 1.23 → 1.29 Anfang (35) · 1.29 → 1.31 Ende (62) · 1.31 → 1.33 Anfang (143) · 1.38 → 1.40 Anfang (1) |
-| 1 | SCHRIFT 1.25: „Birth Certificate“ und „Diploma“ liegen in den Untertiteln · 1.34: „7,919 × 8,191“ ist mit 21 px zu klein |
+| 1 | nichts mehr (25.12.) |
 | 2 | nichts |
 | 3 | KANTE 3.01 → 3.04 Anfang (23) · **3.04 → 3.05 Anfang (1) und Ende (2304, das ganze Bild springt)** · 3.06 → 3.07 Anfang (299) · 3.07 → 3.08 Anfang (138) und Ende (3) · 3.11 → 3.13 Ende (43) |
 | 3 | KANTE 3.13 → 3.16 Anfang (114) und Ende (18) · 3.16 → 3.18 Ende (133) · 3.29 → 3.30 Anfang (6) · 3.38 → 3.40 Anfang (20) · 3.40 → 3.42 Anfang (649) · 3.42 → 3.43 Ende (223) |

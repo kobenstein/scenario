@@ -106,3 +106,8 @@ Bausatz gehört. Keine Selbstbenotung, das macht der Kritiker.
 - Nach einem starken Bild 0,8 s Ruhe, bevor der nächste Übergang beginnt.
 - `createPattern(ImageData)` verliert Bildpunkte, wenn aufgeräumt wird: über eine Leinwand gehen. Unbekannte Schriftstärken werden stillschweigend ignoriert.
 - `K.speckR` mit innerem Radius größer als dem äußeren füllt ein Quadrat: nur in einer Maske benutzen.
+- **`shadowBlur` beachtet `globalAlpha` nicht richtig:** Ein Leuchten, das ein- oder ausgeblendet wird, springt, auch bei `type(…, { glow })`. Die Farbe des Schattens selbst mit der Wurzel aus der Deckkraft
+  abschwächen, wie `haze()` in `lib/f118_s4.mjs`.
+- `sh()` lässt am Rand der vollen Fläche eine 1 Pixel dünne dunkle Linie stehen, auf großen ruhigen Flächen sieht sie aus wie ein Kratzer. Abhilfe: `speck` in `lib/f118_s4.mjs`.
+- Etwas Großes, das zum ersten Mal gemalt wird, kostet einmal viel Zeit. Einmal malen (`plate`), einmal lesen (`settle` in `lib/f118_s4.mjs`), dann ist jedes weitere Bild schnell.
+- Übernehmen heißt hier: diese Funktion selbst in die eigene Datei schreiben, nicht aus der Datei einer anderen Station importieren. Ausnahme sind die Übergaben, die im Auftrag stehen.
