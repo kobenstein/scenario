@@ -63,9 +63,9 @@ export function lever(ctx, see, where, { angle = 0, yes = 0, no = 0, date = 1, d
     onFace(ctx, to, [0, (high + low) / 2, WORDS], (c) => { // the plate with the day
       c.scale(1, clamp(date));
       form(c, (q) => q.roundRect(-81, -45, 162, 90, 7), P.cream, sh(0, 45, 0, -10, '#c9a98e', 0.7));
-      for (const x of [-73, 73]) form(c, circlePts(x, 0, 2.6, 14), '#8f7a78');
+      for (const x of [-72, 72]) form(c, circlePts(x, -36, 2.6, 14), '#8f7a78');
       type(c, dateText[0], 0, -17, { size: 23, font: 'sans', weight: 700, sp: 0.08, color: '#4a4fa4', align: 'center' });
-      type(c, dateText[1], 0, 26, { size: 38, font: 'sans', weight: 800, sp: 0, color: '#141a5c', align: 'center' });
+      type(c, dateText[1], 0, 26, { size: 36, font: 'sans', weight: 800, sp: 0, color: '#141a5c', align: 'center' });
     });
   }
 
