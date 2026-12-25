@@ -419,8 +419,9 @@ function skyOver(ctx, t, q, horizon, grey, x) {
 // ── the paper ──
 const SHEETS = () => memo('sheets on the meadow', () => {
   const random = prng(2341);
-  const first = [{ x: 0.02, z: -0.16, land: 0, last: 1.1, side: 1, phase: 0.4 }, { x: 1.02, z: 0.75, land: 0.36, last: 1.15, side: -1, phase: 2 }, { x: -0.92, z: -0.9, land: 0.58, last: 1.2, side: 1, phase: 4 }];
-  const more = Array.from({ length: 15 }, (_, i) => ({ x: -1.7 + 5.4 * random(), z: -1.5 + 6.4 * random(), land: 0.7 + 0.12 * i + 0.1 * random(), last: 1.3 + 0.5 * random(), side: random() < 0.5 ? 1 : -1, phase: random() * 7 }));
+  // the first one comes down alone, once the words have gone, and lands on the bare spot with “does”
+  const first = [{ x: 0.02, z: -0.16, land: 0, last: 0.8, side: 1, phase: 0.4 }, { x: 1.02, z: 0.75, land: 0.48, last: 0.95, side: -1, phase: 2 }, { x: -0.92, z: -0.9, land: 0.74, last: 1.05, side: 1, phase: 4 }];
+  const more = Array.from({ length: 15 }, (_, i) => ({ x: -1.7 + 5.4 * random(), z: -1.5 + 6.4 * random(), land: 0.86 + 0.1 * i + 0.1 * random(), last: 1.1 + 0.4 * random(), side: random() < 0.5 ? 1 : -1, phase: random() * 7 }));
   return [...first, ...more];
 });
 /** One sheet on its way down or in the grass */

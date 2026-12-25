@@ -6,6 +6,7 @@ import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
 import { meadowPicture, tapeFliesOff } from '../lib/s2_meadow.mjs';
 import { downToThePebble } from '../lib/s2_pebble.mjs';
+import { coneOpens, podiumPicture, sheetLandsHere } from '../lib/s2_podium.mjs';
 import { rainPicture, shadowsAreGroups } from '../lib/s2_rain.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
@@ -55,5 +56,6 @@ export default () => [
   { id: '2.31', draw: meadowPicture },
   { id: '2.32', draw: meadowPicture },
   { id: '2.33', draw: meadowPicture },
-  { id: '2.34', draw: meadowPicture },
+  { id: '2.34', draw: meadowPicture, out: sheetLandsHere },
+  { id: '2.35', draw: podiumPicture, out: coneOpens }, // 2.36 is the real film of Marty Makary
 ];
