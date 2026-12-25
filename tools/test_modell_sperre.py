@@ -50,9 +50,12 @@ class Protokoll:
 
     def schreibt(self, inhalt, modell=SOLL, teil=None): self.ruft('Write', {'file_path': 'neu', 'content': inhalt}, modell, teil)
 
-    def agent(self, name, schreibt='', liest='', modell=SOLL, **eingabe):
+    def zeigt(self, inhalt): self.ergebnis(self.ruft('Bash', {'command': 'cat a.mjs'}), inhalt)
+
+    def agent(self, name, schreibt='', liest='', modell=SOLL, tut='', **eingabe):
         id = self.ruft('Agent', {'description': name, 'prompt': 'Bau das bitte.', 'model': 'opus', 'subagent_type': 'general-purpose', **eingabe}, modell)
         if liest: self.ergebnis(self.ruft('Read', {'file_path': 'alt'}, modell, id), liest, id)
+        if tut: self.ruft('Bash', {'command': tut}, modell, id)
         self.schreibt(schreibt, modell, id); self.ergebnis(id, 'fertig', lief=modell)
 
     def holt(self, nr, **eingabe):
@@ -87,7 +90,28 @@ class Sperre(unittest.TestCase):
 
     def test_kleine_aenderung_bleibt_frei(self):
         self.p.agent('Szene bauen', code(1), effort=STUFE); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 5)); self.lauf('--anfang', sagt='FREI')
-        self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_viele_kleine_aenderungen_per_skript_sind_naehte(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); neu = code(1).replace('ctx.', 'bild.', 25); self.datei('code/scenes/a.mjs', neu); self.assertIn('Nähte', self.lauf('--anfang', '--zeige', '--nur-lesen', sagt='FREI'))
+        self.p.zeigt(neu); self.p.schreibt(neu); self.lauf('--anfang', sagt='FREI'); neu = neu.replace(' + t', ' + zeit', 25); self.datei('code/scenes/a.mjs', neu); self.lauf('--anfang', sagt='FREI')
+
+    def test_naehte_brauchen_das_ganze_protokoll(self):
+        for i in range(1, 4): self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE)
+        self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI'); [self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE) for i in range(4, 12)]; self.p.misst(STUFE)
+        self.datei('code/scenes/a.mjs', code(1) + code(9)); self.lauf('--nur-lesen', fehlt=(0,), sagt='FREI')
+        self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf(fehlt=(0,), endet=3, sagt='reicht erst bis'); self.lauf('--anfang', sagt='FREI')
+
+    def test_zu_dichte_aenderungen_sind_keine_naehte(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.').replace(' + t', ' + zeit').replace(' * t', ' * zeit')); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_naht_nur_wenn_niemand_falsches_an_dateien_war(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Namen ändern', tut="sed -i 's/ctx/bild/' a.mjs", effort='medium'); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_alter_code_mit_kleinen_aenderungen(self):
+        neu = code(1).replace('ctx.', 'bild.', 25); self.p.agent('Szene bauen', neu, liest=code(1), effort=STUFE); self.datei('code/scenes/a.mjs', neu); self.lauf('--anfang', endet=2, sagt='nur abgeschrieben')
+
+    def test_alter_block_zwischen_sauberem_code(self):
+        self.p.agent('Szene bauen', code(1) + code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(1) + code(3) + code(2)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
 
     def test_agent_ohne_effort_erbt_die_hauptsitzung(self):
         self.p.agent('Szene bauen', code(1)); self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI')
