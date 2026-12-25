@@ -1,8 +1,9 @@
 # #113 · The Biggest AI Boom Has Barely Begun
 
-- Video: folgt nach dem Upload
-- Termin: nächster freier Termin um 17:00 Wien, Ziel 25.12.2026
-- Länge: 18:30, 351 Sätze, fünf Werbepausen auf Bildschnitten (4:05,9 · 6:30,7 · 9:51,9 · 13:12,0 · 16:06,2)
+- Video: https://youtu.be/nmxe1k7ya4I (die erste Fassung GpcIHO5tEps bleibt privat)
+- Termin: 25.12.2026, 17:00 Wien
+- Master: 3.131.365.468 Bytes, 33.311 Bilder, sha256 `13f9100c2c7a12f42e88cbbc648c8d4613308f0c7250b70981156301e385931e`
+- Länge: 18:30, 351 Sätze, fünf Werbepausen auf Bildschnitten (im Studio 4:05:28 · 6:30:19 · 9:51:28 · 13:11:29 · 16:06:05)
 - Skript: `skript/vo-v4.txt`, Fakten in `skript/faktencheck.md`
 - Bild: eigene Szenen und eigener Zeichensatz `code/lib/kit/`, im Stil von #123. Alles mit Opus 5.6, Denkstufe max, Nachweis in `modell-nachweis.json`
 - Kritik: `code/docs/motion-kritik.md`, die vollen Berichte in `code/docs/kritik/`
