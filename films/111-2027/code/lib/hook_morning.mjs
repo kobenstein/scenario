@@ -1,27 +1,28 @@
-// H.05 · The next morning, seen from the foot of your bed: the sun stands in the window, you sit up, and a first grader pulls at your blanket.
+// H.05 · You sleep behind closed curtains, they open, the sun stands behind you, you stretch, and a first grader pulls at your blanket.
 import {
-  art, at, blob, c3i, circlePts, clamp, form, H, halo, limb, lin, memo, mix, osc, P, plate, prng, rgba, ring, s2, scaled, sh, spring, stage, W,
+  art, at, blob, c3o, canvas, castShadow, circlePts, clamp, form, H, halo, limb, lin, memo, mix, orb, osc, P, plate, prng, rgba, ring, s2, scaled, sh, spring, stage, W,
 } from '../../../../bausatz/index.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
 import { carView, dropOff, LAMP } from './hook_car.mjs';
 import { CAST, childF } from './people.mjs';
 import { through, timesOf, zoomBetween } from './passage.mjs';
+import { onSheet, tint } from './sheet.mjs';
 
 const BED = { x: 0.66, wide: 0.8, high: 0.6 }; // middle, half the width, height of the mattress
 const WALL = 2; // metres behind the foot of the bed
 const S = stage({ x: 0, h: 1.25, d: 3.7, yh: 330, f: 1700 });
 
-/** The sun in the window, on the screen */
-export const SUN = { x: 1000, y: 214, r: 84 };
+/** The sun in the window, on the screen: right behind you when you sit up */
+const SUN = { x: 1192, y: 236, r: 128 };
 const PANE = { x: 846, y: -80, w: 604, h: 486 };
 
 // ── the room, everything that does not move ──
 const sky = () => memo('morning sky', () => plate(PANE.w, PANE.h, (x, y) => clamp(0.1 + (0.95 * y) / PANE.h - 0.16 * Math.abs(x + PANE.x - SUN.x) / PANE.w),
-  [[0, '#5d78d8'], [0.32, '#a9a3e6'], [0.56, '#ffc7a0'], [0.8, '#ffd98a'], [1, '#ffe9b0']], { grain: 0.3, seed: 31 }));
+  [[0, '#4f66cf'], [0.3, '#8f86dc'], [0.55, '#f0a08e'], [0.8, '#ffb765'], [1, '#ffcf7e']], { grain: 0.3, seed: 31 }));
 /** What we see through the window: the sky, the sun, and hills with a few trees */
 function view(c) {
   c.drawImage(sky(), PANE.x, PANE.y);
-  halo(c, SUN.x, SUN.y, 330, P.g1, 0.95);
+  halo(c, SUN.x, SUN.y, 330, P.g1, 0.55);
   form(c, circlePts(SUN.x, SUN.y, SUN.r, 90), P.g0);
   form(c, (q) => blob(q, [[840, 420, 1], [840, 352], [960, 330], [1090, 356], [1240, 318], [1380, 340], [1460, 326], [1460, 420, 1]]), '#b58fc8', sh(960, 300, 1010, 390, '#ffe0b0', 0.95));
   form(c, (q) => blob(q, [[840, 420, 1], [840, 384], [930, 376], [1040, 392], [1180, 372], [1330, 388], [1460, 366], [1460, 420, 1]]), '#6d5aa8', sh(1000, 356, 1020, 404, '#ffc18a', 0.9));
@@ -61,13 +62,6 @@ const room = () => art('morning room', W, H, (c) => {
     const [x, wide] = [i * 0.34, 0.012];
     form(c, [S.pt(x - wide, 0, WALL), S.pt(x + wide, 0, WALL), S.pt(x + wide, 0, -2.4), S.pt(x - wide, 0, -2.4)], rgba('#1a1140', 0.55));
   }
-  // the sun lies on the floor beside the bed: the window with its cross, drawn out towards us
-  for (const [from, to] of [[-1.42, -1.0], [-0.93, -0.5]]) {
-    for (const [far, near] of [[1.4, 0.55], [0.42, -1.05]]) {
-      const slide = (z) => 0.13 * (1.4 - z);
-      form(c, [S.pt(from - slide(far), 0, far), S.pt(to - slide(far), 0, far), S.pt(to - slide(near), 0, near), S.pt(from - slide(near), 0, near)], rgba('#ffc277', 0.72), sh(700, 700, 520, 960, P.g0, 0.5));
-    }
-  }
   // bedside table with the lamp, switched off
   const table = (X, Y) => S.pt(X, Y, 1.45);
   form(c, [table(2.22, 0.52), table(2.84, 0.52), table(2.84, 0), table(2.22, 0)], '#4a2b58', sh(...table(2.18, 0.3), ...table(2.44, 0.3), '#d98a78', 0.75), sh(0, 830, 0, 660, '#1d1244', 0.8));
@@ -91,16 +85,77 @@ const room = () => art('morning room', W, H, (c) => {
   form(c, (q) => q.rect(PANE.x - 52, PANE.y + PANE.h, PANE.w + 104, 26), '#d9a8a8', sh(0, PANE.y + PANE.h - 2, 0, PANE.y + PANE.h + 16, '#fff6dc', 0.95), sh(1520, 0, 1250, 0, '#7a5596', 0.8));
 }, 1);
 
-/** Curtains to the left and right of the window, the morning wind moves them */
-function curtain(c, side, t) {
-  const x = side < 0 ? 800 : 1496;
-  const blow = (y) => side * -1 * (14 + 10 * Math.sin(t * 1.3 + side)) * (y / 640) ** 2 * 2.2;
-  const folds = 5;
-  for (let i = folds - 1; i >= 0; i--) {
-    const [a, b] = [x + side * i * 30, x + side * (i + 1) * 30 + side * 6];
+/** The sun on the floor beside the bed: the window with its cross, drawn out towards us */
+const sunOnTheBoards = () => art('sun on the boards', W, H, (c) => {
+  for (const [from, to] of [[-1.42, -1.0], [-0.93, -0.5]]) {
+    for (const [far, near] of [[1.4, 0.55], [0.42, -1.05]]) {
+      const slide = (z) => 0.13 * (1.4 - z);
+      form(c, [S.pt(from - slide(far), 0, far), S.pt(to - slide(far), 0, far), S.pt(to - slide(near), 0, near), S.pt(from - slide(near), 0, near)], rgba('#ffc277', 0.72), sh(700, 700, 520, 960, P.g0, 0.5));
+    }
+  }
+}, 1);
+
+// ── the times ──
+function plan(s) {
+  const wake = s.w('wake up') - 0.06;
+  const comes = s.w('but she') - 0.78;
+  return { shuts: s.a - 0.8, opens: wake - 0.1, wake, comes, there: comes + 0.86, tugs: [s.w('still'), s.w('first grade'), s.w('grade')].map((time) => time - 0.05) };
+}
+/** 1 = the curtains are closed */
+const closedAt = (t, { shuts, opens }) => at(t, shuts, 0.58, s2) * (1 - at(t, opens, 0.62, c3o));
+/** How much of the day is in the room */
+const dayAt = (t, { opens }) => at(t, opens + 0.02, 0.5, s2);
+
+// ── the curtains ──
+const MEET = 1174; // where the two halves touch
+const FOLDS = 8;
+const DUSK = '#130c3c'; // lies over everything as long as the curtains are closed
+/** One half: side −1 = left. Its lower end follows a little late. */
+function curtain(c, side, t, times) {
+  const outer = side < 0 ? 650 : 1646;
+  const line = (late) => { // where the folds are at the rail, in the middle, at the hem
+    const closed = closedAt(t - late, times);
+    const inner = mix(side < 0 ? 800 : 1496, MEET - side, closed);
+    return { closed, at: (share) => mix(inner, outer, share) };
+  };
+  const [rail, middle, hem] = [line(0), line(0.05), line(0.1)];
+  const wind = side * -1 * (14 + 10 * Math.sin(t * 1.3 + side)) * 2.2 * (1 - 0.8 * hem.closed);
+  const lit = side < 0 ? 1 : -1; // the side of a fold that looks at the gap
+  for (let i = FOLDS - 1; i >= 0; i--) {
+    const [near, far] = [i / FOLDS, (i + 1) / FOLDS + 0.03];
     const wave = 4 * Math.sin(t * 1.1 + i * 1.3);
-    form(c, (q) => blob(q, [[a, -60, 1], [b, -60, 1], [b + 0.5 * blow(330), 300], [b + blow(640) + wave, 622, 1], [a + blow(640) + wave, 630, 1], [a + 0.5 * blow(330), 300]]), i % 2 ? '#7d5fa6' : '#9b78bd',
-      sh(side < 0 ? a + 30 : a - 30, 0, side < 0 ? a - 24 : a + 24, 0, '#ffe3c0', i < 2 ? 0.95 : 0.5), sh(0, 660, 0, 300, '#3b2768', 0.7));
+    const [a, b] = [rail.at(near), rail.at(far)];
+    const wide = Math.abs(b - a);
+    form(c, (q) => blob(q, [[a, -60, 1], [b, -60, 1], [middle.at(far) + 0.27 * wind, 300], [hem.at(far) + wind + wave, 622, 1], [hem.at(near) + wind + wave, 630, 1], [middle.at(near) + 0.27 * wind, 300]]), i % 2 ? '#7d5fa6' : '#9b78bd',
+      sh(a + lit * 0.1 * wide, 0, a - lit * 0.75 * wide, 0, '#ffe3c0', mix(i < 2 ? 0.95 : 0.5, 0.35, rail.closed)), sh(b - lit * 0.1 * wide, 0, b + lit * 0.6 * wide, 0, '#3b2768', 0.65), sh(0, 660, 0, 300, '#3b2768', 0.7));
+  }
+}
+/** Both halves. While they are closed, what shines behind them is a round glow in the cloth. behind = where it shines, in the picture of the room */
+function curtains(ctx, t, times, behind = SUN) {
+  const dusk = 1 - dayAt(t, times);
+  const closed = closedAt(t, times);
+  const draw = (c) => {
+    curtain(c, -1, t, times);
+    curtain(c, 1, t, times);
+  };
+  if (dusk <= 0) {
+    draw(ctx);
+    return;
+  }
+  onSheet(ctx, 'curtains', (c) => {
+    draw(c);
+    tint(c, DUSK, 0.52 * dusk);
+    const { x, y, r } = behind;
+    const inCloth = { op: 'source-atop', grain: 0.22 }; // the light stays in the cloth
+    halo(c, x, y, 3.6 * r, '#d9703c', 0.85 * dusk, inCloth);
+    halo(c, x, y, 2.3 * r, P.g3, 0.9 * dusk, inCloth);
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha *= dusk;
+    form(c, circlePts(x, y, r, 90), rgba(P.g2, 0.42), orb(x, y, 1.25 * r, P.g1, 0.8, 0.55)); // the folds stay visible in it
+  });
+  if (closed > 0.985) { // a blade of light where they touch
+    const a = lin(0.985, 1, closed) * dusk;
+    form(ctx, limb([[MEET, -60], [MEET - 1, 250], [MEET - 3, 626]], [0.6, 1.5, 2.1]), rgba(P.g0, a));
   }
 }
 
@@ -124,29 +179,57 @@ function headOfBed(c) {
   }
 }
 
+const PYJAMAS = { cloth: '#d08a24', rim: '#fff0bf', fold: '#8a4a18', warm: '#f7c052' }; // the sun is behind you: bright edges, a quiet front
+/** One arm in metres from the middle of the head: shoulder joint, elbow, wrist. stretch 0 = the hands lie in your lap, 1 = one line up into the air */
+function armOf(side, stretch) {
+  const down = [[0.132, 0.236], [0.214, 0.425], [0.098, 0.55]];
+  const high = [[0.118, 0.196], [0.208, 0.012], [0.262, -0.178]];
+  const over = 0.05 * Math.sin(Math.PI * clamp(stretch)); // on the way up the elbow leads
+  return down.map(([x, y], i) => [side * (mix(x, high[i][0], stretch) + (i === 1 ? over : 0)), mix(y, high[i][1], stretch) - (i === 1 ? over : 0)]);
+}
+/** Trunk in metres, `grow` larger all round */
+function trunkOf(stretch, grow) {
+  const lift = 0.03 * stretch; // the shoulders go up with the arms, the waist gets long
+  const half = [[0.05, 0.07], [0.09, 0.142 - lift], [mix(0.15, 0.132, stretch), 0.19 - lift], [mix(0.163, 0.148, stretch), 0.27], [mix(0.142, 0.126, stretch), 0.46], [0.16, 0.66], [0.17, 0.9, 1]];
+  const right = half.map(([x, y, corner]) => [x + grow, y - (y < 0.2 ? grow : 0), corner]);
+  return [...right, ...right.toReversed().map(([x, y, corner]) => [-x, y, corner])];
+}
 /** You: up 0 = asleep in the pillow, 1 = sitting. stretch 0..1 = both arms in the air. look −1 … 1 = where the head turns */
 function you(c, { up, stretch, look, nod, tilt, jolt }) {
   const Z = mix(1.42, 1.02, up);
-  const [x, y] = S.pt(BED.x - 0.02 + jolt, mix(0.985, 1.47, up), Z);
+  const [x, y] = S.pt(BED.x - 0.02 + jolt, mix(0.985, 1.47, up) + 0.035 * stretch, Z);
   scaled(c, x, y, S.k(Z), (q) => {
-    const { coat: [coat, lit, dark], skin } = CAST.you;
-    const arm = (side) => {
-      const down = [[side * 0.165, 0.245], [side * 0.25, 0.44], [side * 0.13, 0.57]];
-      const high = [[side * 0.165, 0.215], [side * 0.31, 0.06], [side * 0.24, -0.24]];
-      const [shoulder, elbow, wrist] = down.map((point, i) => point.map((value, axis) => mix(value, high[i][axis], stretch)));
-      form(q, (p) => p.ellipse(wrist[0] - side * 0.012 * stretch, wrist[1] - 0.05 * stretch + 0.01, 0.04, 0.05, side * 0.3, 0, 7), skin[0], sh(wrist[0] - 0.05, wrist[1] - 0.03, wrist[0] + 0.02, wrist[1], skin[1], 0.95));
-      form(q, limb([shoulder, elbow, wrist], [0.062, 0.054, 0.043]), coat, sh(elbow[0] - 0.08, elbow[1], elbow[0] + 0.01, elbow[1], lit, side < 0 ? 0.95 : 0.6), sh(elbow[0] + 0.08, elbow[1] + 0.06, elbow[0] - 0.02, elbow[1], dark, 0.7));
-    };
     if (up > 0.02) {
-      form(q, (p) => blob(p, [[-0.055, 0.1], [0.055, 0.1], [0.14, 0.17], [0.205, 0.225], [0.19, 0.42], [0.2, 0.85, 1], [-0.2, 0.85, 1], [-0.19, 0.42], [-0.205, 0.225], [-0.14, 0.17]], { k: 0.42 }), coat,
-        sh(-0.22, 0.3, -0.05, 0.34, lit, 1), sh(0.22, 0.4, 0.02, 0.36, dark, 0.85), sh(0, 0.09, 0, 0.2, lit, 0.6));
-      for (const stripe of [-0.12, -0.06, 0.06, 0.12]) form(q, limb([[stripe, 0.2], [stripe, 0.8]], [0.005, 0.005]), rgba(stripe < 0 ? '#fff3c4' : dark, 0.5)); // pyjamas
-      form(q, limb([[-0.055, 0.12], [0, 0.2], [0.055, 0.12]], [0.012, 0.014, 0.012]), lit);
-      arm(1);
-      arm(-1);
+      const { skin } = CAST.you;
+      const arms = [-1, 1].map((side) => armOf(side, stretch));
+      const sleeve = (points, grow) => limb([...points.slice(0, 2), [mix(points[1][0], points[2][0], 0.8), mix(points[1][1], points[2][1], 0.8)]], [0.055 + grow, 0.05 + grow, 0.042 + grow]);
+      const handOf = ([, elbow, wrist], grow) => (p) => { // the bare wrist and a fist
+        const way = Math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0]);
+        const at2 = (far) => [wrist[0] + far * Math.cos(way), wrist[1] + far * Math.sin(way)];
+        blob(p, limb([at2(-0.06), at2(0.01)], [0.027 + grow, 0.028 + grow], 6), { k: 0.3 });
+        p.moveTo(at2(0.045)[0] + 0.043 + grow, at2(0.045)[1]);
+        p.ellipse(...at2(0.045), 0.043 + grow, 0.038 + grow, way, 0, 7);
+      };
+      // first everything a little larger in the colour of the light, then the same shapes in the colour of the cloth: one outline
+      const rim = 0.0095;
+      for (const arm of arms) form(q, handOf(arm, rim), PYJAMAS.rim);
+      form(q, (p) => blob(p, trunkOf(stretch, rim), { k: 0.5 }), PYJAMAS.rim);
+      for (const arm of arms) form(q, sleeve(arm, rim), PYJAMAS.rim);
+      const cloth = [sh(0, 0.9, 0, 0.3, PYJAMAS.warm, 0.75), sh(0, 0.06, 0, 0.3, PYJAMAS.fold, 0.45 * (1 - 0.6 * stretch)), sh(0.26, 0.3, 0.06, 0.32, PYJAMAS.fold, 0.4)];
+      for (const arm of arms) form(q, handOf(arm, 0), skin[0], sh(arm[2][0], arm[2][1] + 0.05, arm[2][0], arm[2][1] - 0.05, skin[2], 0.5));
+      form(q, (p) => blob(p, trunkOf(stretch, 0), { k: 0.5 }), PYJAMAS.cloth, ...cloth);
+      for (const arm of arms) form(q, sleeve(arm, 0), PYJAMAS.cloth, ...cloth);
+      // what tells the arm from the trunk is a fold, nothing else
+      for (const side of [-1, 1]) {
+        const low = mix(0.44, 0.27, stretch);
+        form(q, limb([[side * mix(0.118, 0.142, stretch), 0.262], [side * mix(0.158, 0.13, stretch), 0.262 + 0.5 * (low - 0.262)], [side * mix(0.166, 0.112, stretch), low]], [0.001, 0.0065, 0.001]), rgba(PYJAMAS.fold, 0.8));
+      }
+      for (const stripe of [-0.095, -0.048, 0.048, 0.095]) form(q, limb([[stripe * 0.9, 0.215], [stripe * 0.94, 0.45], [stripe * 1.15, 0.84]], [0.001, 0.0035, 0.0045]), rgba(PYJAMAS.fold, 0.32));
+      form(q, limb([[-0.05, 0.1], [0, 0.196], [0.05, 0.1]], [0.012, 0.015, 0.012]), PYJAMAS.rim, sh(0.06, 0.2, -0.02, 0.12, PYJAMAS.warm, 0.8));
+      for (const button of [0.27, 0.38, 0.49]) form(q, circlePts(0, button, 0.0085, 14), PYJAMAS.rim);
     }
     scaled(q, 0, 0, 0.00134, (p) => {
-      headF(p, CAST.you, 'short', look, nod, { l: 1, r: 0.55 });
+      headF(p, CAST.you, 'short', look, nod, { l: 1, r: 1 });
       for (const [from, to] of [[[-16, -90], [-44, -110]], [[14, -92], [30, -124]]]) { // the hair stands up after such a night
         form(p, limb([from, [mix(from[0], to[0], 0.5) - 5, mix(from[1], to[1], 0.5)], to], [15, 9, 1.5]), CAST.you.hair, sh(from[0] - 30, 0, from[0] - 4, 0, '#ffd9a0', 0.5));
       }
@@ -193,7 +276,7 @@ function footOfBed(c) {
 function blanket(c, { breath, up, corner, slid }) {
   const { wide, high } = BED;
   const x = BED.x - slid;
-  const chest = mix(0.93 + 0.016 * breath, 0.8, up);
+  const chest = mix(0.93 + 0.03 * breath, 0.8, up);
   // sheet turned over the upper edge, then chest or lap
   const upper = [[x - wide - 0.03, high + 0.02], [x - 0.5, high + 0.13], [BED.x - 0.24, mix(chest - 0.06, 0.8, up)], [BED.x, chest], [BED.x + 0.26, mix(chest - 0.07, 0.8, up)], [x + 0.55, high + 0.12], [x + wide + 0.03, high + 0.01]];
   ridge(c, upper, 1.12, 620);
@@ -235,13 +318,15 @@ function blanket(c, { breath, up, corner, slid }) {
 }
 
 /** One arm with a fist that grips the blanket. She stands with her back to us, so it is drawn before her body. */
-function herArm(c, from, to, near) {
+function herArm(c, from, to, near, k) {
   const { coat, skin } = CAST.child;
-  const bend = [mix(from[0], to[0], 0.52), mix(from[1], to[1], 0.5) + (near ? 40 : 22)];
-  form(c, limb([from, bend, to], [35, 29, 21]), near ? coat[0] : coat[2], sh(bend[0], bend[1] - 40, bend[0] - 4, bend[1] - 6, coat[1], near ? 0.8 : 0.4), sh(bend[0], bend[1] + 34, bend[0], bend[1] - 8, coat[2], 0.85));
-  form(c, limb([[to[0] - 12, to[1] - 3], [to[0] - 2, to[1]]], [23, 23]), coat[2]);
-  form(c, (q) => blob(q, [[to[0] - 6, to[1] - 21], [to[0] + 16, to[1] - 23], [to[0] + 30, to[1] - 6], [to[0] + 26, to[1] + 15], [to[0] + 5, to[1] + 21], [to[0] - 10, to[1] + 13]]), skin[0], sh(to[0] + 6, to[1] - 28, to[0] + 4, to[1] + 6, skin[1], 0.95));
-  for (const i of [0, 1, 2]) form(c, limb([[to[0] + 8 + i * 7, to[1] - 13 + i * 3], [to[0] + 9 + i * 7, to[1] + 9 + i * 2]], [1.2, 2.2]), rgba(skin[2], 0.7));
+  const bend = [mix(from[0], to[0], 0.52), mix(from[1], to[1], 0.5) + (near ? 40 : 22) * k];
+  form(c, limb([from, bend, to], [35 * k, 29 * k, 21 * k]), near ? coat[0] : coat[2], sh(bend[0], bend[1] - 40 * k, bend[0] - 4, bend[1] - 6 * k, coat[1], near ? 0.8 : 0.4), sh(bend[0], bend[1] + 34 * k, bend[0], bend[1] - 8 * k, coat[2], 0.85));
+  scaled(c, ...to, k, (q) => {
+    form(q, limb([[-12, -3], [-2, 0]], [23, 23]), coat[2]);
+    form(q, (p) => blob(p, [[-6, -21], [16, -23], [30, -6], [26, 15], [5, 21], [-10, 13]]), skin[0], sh(6, -28, 4, 6, skin[1], 0.95));
+    for (const i of [0, 1, 2]) form(q, limb([[8 + i * 7, -13 + i * 3], [9 + i * 7, 9 + i * 2]], [1.2, 2.2]), rgba(skin[2], 0.7));
+  });
 }
 
 /** The camera moves in very slowly */
@@ -256,19 +341,39 @@ function sunAt(t, s) {
 /** The upper left corner of the blanket, where she grabs it */
 const CORNER = { x: 866, y: 654 };
 
+/** Her outline on the floor: the sun stands behind her, so it comes towards us, with plaits and schoolbag */
+function herShadow(ctx, X, Z, pose, day) {
+  if (Z < -1.7) return; // still beside us, outside the picture
+  const [wide, high, size] = [620, 700, 600];
+  const [sheet, c] = memo('her shadow', () => canvas(wide, high));
+  c.save();
+  c.clearRect(0, 0, wide, high);
+  childF(c, wide / 2, high - 20, size, pose);
+  c.globalCompositeOperation = 'source-in';
+  const fade = c.createLinearGradient(0, high - 20, 0, high - 20 - 1.05 * size);
+  fade.addColorStop(0, 'rgba(42, 14, 58, .92)');
+  fade.addColorStop(1, 'rgba(60, 20, 66, .6)');
+  c.fillStyle = fade;
+  c.fillRect(0, 0, wide, high);
+  c.restore();
+  const k = 1000 / size;
+  castShadow(ctx, S, X, Z, {
+    h: 1.22, light: [X + 0.3, 2, Z + 3], a: day, tip: S.fl(X - 0.3, Math.max(Z - 1.02, -2.9)),
+    fig: (q) => q.drawImage(sheet, (-wide / 2) * k, (20 - high) * k, wide * k, high * k),
+  });
+}
+
 /** The whole picture. s = the times of H.05 */
 export function morning(ctx, t, s) {
-  const wake = s.w('wake up') - 0.06;
-  const comes = s.w('but she') - 0.78;
-  const there = comes + 0.86;
-  const tugs = [s.w('still'), s.w('first grade'), s.w('grade')].map((time) => time - 0.05);
+  const times = plan(s);
+  const { wake, comes, there, tugs } = times;
+  const day = dayAt(t, times);
   const up = t < wake ? 0 : clamp(spring(t - wake, 1.05, 5.2), 0, 1.04);
-  const stretch = at(t, wake + 0.16, 0.34, s2) * (1 - at(t, there - 0.1, 0.34, s2));
+  const stretch = at(t, wake + 0.14, 0.42, s2) * (1 - at(t, there - 0.1, 0.34, s2));
   const pull = tugs.reduce((sum, time) => sum + ring(t - time, 1.7, 5.4), 0); // every tug snaps back a little
   const gained = tugs.reduce((sum, time, i) => sum + [0.05, 0.08, 0.24][i] * at(t, time, [0.28, 0.28, 0.5][i]), 0);
-  const breath = Math.sin(t * 2.1) * (1 - Math.min(1, up));
+  const breath = Math.sin(t * 2.6) * (1 - Math.min(1, up));
   const looks = at(t, there - 0.05, 0.3, s2);
-  const sway = osc(t, 1, 3, 1.4);
 
   const drift = driftAt(t, s);
   ctx.save();
@@ -276,45 +381,69 @@ export function morning(ctx, t, s) {
   ctx.scale(drift, drift);
   ctx.translate(-MIDDLE[0], -MIDDLE[1]);
   ctx.drawImage(room(), 0, 0, W, H);
-  // the sun is alive: its glow breathes over the bars
-  halo(ctx, SUN.x, SUN.y, 420 + 14 * sway, P.g1, 0.55);
-  curtain(ctx, -1, t);
-  curtain(ctx, 1, t);
-  headOfBed(ctx);
-  you(ctx, { up, stretch, look: mix(-0.35 * (1 - Math.min(1, up)), -0.75, looks), nod: mix(0.5, 0.1, Math.min(1, up)) + 0.25 * looks, tilt: mix(-0.42, 0, Math.min(1, up)) - 0.06 * looks + 0.05 * pull, jolt: -0.035 * pull - 0.1 * gained });
+  if (day > 0) {
+    ctx.save();
+    ctx.globalAlpha *= day;
+    ctx.drawImage(sunOnTheBoards(), 0, 0, W, H);
+    halo(ctx, SUN.x, SUN.y, 430 + 14 * osc(t, 1, 3, 1.4), P.g1, 0.26); // the sun is alive: its glow breathes over the bars
+    ctx.restore();
+  }
+  if (day < 1) {
+    ctx.beginPath(); // the wall and the floor lie in the dark, the window does not
+    ctx.rect(-60, -60, W + 120, H + 120);
+    ctx.rect(PANE.x, PANE.y, PANE.w, PANE.h);
+    ctx.fillStyle = rgba(DUSK, 0.52 * (1 - day));
+    ctx.fill('evenodd');
+    halo(ctx, SUN.x, SUN.y, 620, P.g3, 0.3 * (1 - day));
+  }
+  curtains(ctx, t, times);
 
-  const back = 300 * gained; // step by step she goes backwards with the blanket
-  // where she is: she runs in from behind us and stops at the corner of the bed
-  const run = clamp((t - comes) / (there - comes));
-  const way = s2(run) * 0.35 + run * 0.65;
-  const [gx, gz] = [mix(-1.62, -0.84, way), mix(-2.75, -0.46, way)];
-  const gk = S.k(gz);
-  const tall = 1.22 * gk;
-  const [hipX, floorY] = [S.X(gx, gz) - back * 0.86, S.Y(0, gz)];
-  const hold = at(t, there - 0.12, 0.2, s2);
-  const lean = -30 * Math.max(0, pull) - 60 * gained;
   const taken = at(t, there + 0.08, 0.3, s2);
-  const grip = [CORNER.x - 88 * taken - 54 * pull - back - 40 * gained, CORNER.y - 22 * taken - 26 * pull - 60 * gained];
-  const corner = { time: t, at: t > there + 0.08 ? grip : null };
-  footOfBed(ctx);
-  blanket(ctx, { breath, up: Math.min(1, up), corner, slid: gained });
-  shafts(ctx, t);
+  const back = 240 * gained; // step by step she goes backwards with the blanket
+  const grip = [CORNER.x - 96 * taken - 46 * pull - back - 30 * gained, CORNER.y - 62 * taken - 22 * pull - 40 * gained];
+  const bed = (c) => {
+    headOfBed(c);
+    you(c, { up, stretch, look: mix(-0.35 * (1 - Math.min(1, up)), -0.75, looks), nod: mix(0.5, 0.1, Math.min(1, up)) - 0.3 * stretch + 0.25 * looks, tilt: mix(-0.42, 0, Math.min(1, up)) - 0.06 * looks + 0.05 * pull, jolt: -0.035 * pull - 0.1 * gained });
+    footOfBed(c);
+    blanket(c, { breath, up: Math.min(1, up), corner: { time: t, at: t > there + 0.08 ? grip : null }, slid: gained });
+  };
+  if (day < 1) {
+    onSheet(ctx, 'bed', (c) => {
+      bed(c);
+      tint(c, DUSK, 0.48 * (1 - day));
+    });
+  } else {
+    bed(ctx);
+  }
+  shafts(ctx, t, day);
   if (t > comes) {
+    // where she is: she runs in from behind us and stops beside the bed
+    const run = clamp((t - comes) / (there - comes));
+    const way = s2(run) * 0.35 + run * 0.65;
+    const [X, Z] = [mix(-1.55, -0.8, way) - back * 0.86 / S.k(0.25), mix(-2.3, 0.25, way)];
+    const tall = 1.22 * S.k(Z);
+    const [x, y] = S.fl(X, Z);
+    const hold = at(t, there - 0.12, 0.2, s2);
     const steps = 2.6 * run;
     const amp = 1 - at(t, there - 0.16, 0.2, s2);
-    const shoulder = [hipX + 0.1 * tall + lean, floorY - 0.655 * tall];
-    form(ctx, (q) => q.ellipse(hipX + 8, floorY - 4, 0.2 * tall, 0.026 * tall, 0, 0, 7), rgba('#1b1040', 0.75));
+    const leans = -0.055 * Math.max(0, pull) - 0.1 * gained; // shares of her height
+    const pose = { t, turn: 0.55 * hold, nod: -0.1 + 0.2 * pull, sway: 0.4 * Math.sin(t * 9) * amp - 1.2 * pull, l: 0.35, r: 1, arms: 'none', lean: 850 * leans, ph: steps, amp };
+    herShadow(ctx, X, Z, pose, day);
+    const shoulder = [x + (0.1 + leans) * tall, y - 0.655 * tall];
     const swing = amp * Math.sin(2 * Math.PI * steps);
-    const reach = (far) => [mix(shoulder[0] + 0.08 * tall, grip[0] - (far ? 4 : 18), hold), mix(shoulder[1] + (0.25 + 0.05 * swing) * tall, grip[1] + (far ? -20 : 14), hold)];
-    if (hold > 0.3) herArm(ctx, [shoulder[0] - 0.05 * tall, shoulder[1] + 6], reach(true), false);
-    herArm(ctx, shoulder, reach(false), true);
-    childF(ctx, hipX, floorY + 8 * Math.abs(Math.sin(steps * Math.PI)) * -amp, tall, { t, turn: 0.55 * hold, nod: -0.1 + 0.2 * pull, sway: 0.4 * Math.sin(t * 9) * amp - 1.2 * pull, l: 0.35, r: 1, arms: 'none', lean: lean / (tall / 850), ph: steps, amp });
+    const reach = (far) => [mix(shoulder[0] + 0.08 * tall, grip[0] - (far ? 4 : 16), hold), mix(shoulder[1] + (0.25 + 0.05 * swing) * tall, grip[1] + (far ? -17 : 12), hold)];
+    if (hold > 0.3) herArm(ctx, [shoulder[0] - 0.05 * tall, shoulder[1] + 6], reach(true), false, tall / 640);
+    herArm(ctx, shoulder, reach(false), true, tall / 640);
+    childF(ctx, x, y - 8 * Math.abs(Math.sin(steps * Math.PI)) * amp, tall, pose);
   }
   ctx.restore();
 }
 
 /** The light that falls through the window, with dust in it */
-function shafts(ctx, t) {
+function shafts(ctx, t, day) {
+  if (day <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= day;
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   for (const [a, b, c, d, strength] of [[870, 1130, 640, 120, 0.2], [1150, 1430, 1230, 760, 0.12]]) {
@@ -334,51 +463,28 @@ function shafts(ctx, t) {
     form(ctx, circlePts(x, y, 1.6 + 2.6 * size, 12), P.g0);
     ctx.restore();
   }
+  ctx.restore();
 }
 
-/** The camera runs into the head lamp of the car, its light takes the whole frame, and it is the sun in your window. */
-export const lampToSun = {
-  k: 'fn', lead: 0.8, dur: 1.4,
+const CLOSE = { x: 1040, y: 600, zoom: 2.9 }; // so near the window that the open curtains hang outside the frame
+/** The camera goes up to the head lamp of the car. Curtains close in front of it, its light shines through the cloth, and when the camera comes back it is the morning behind your window. */
+export const lampToMorning = {
+  k: 'fn', lead: 0.9, dur: 1.5,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u > 0.99) return after(ctx);
-    const swap = 0.44;
-    const deep = { x: 900, y: 590, r: 760 };
     const next = timesOf(s, 'H.05', 'H.06');
-    let disc;
-    if (u < swap) {
-      const { x, y, k } = carView(t, s);
-      disc = zoomBetween({ x: x - LAMP.x * k, y: y + LAMP.y * k, r: LAMP.r * k }, deep, c3i(u / swap) * 0.4 + s2(u / swap) * 0.6);
-      const near = disc.r / LAMP.r;
-      dropOff(ctx, t, s, { view: { x: disc.x + LAMP.x * near, y: disc.y - LAMP.y * near, k: near } });
-    } else {
-      const sun = sunAt(t, next);
-      disc = zoomBetween(deep, sun, s2(lin(swap, 1, u)));
-      through(ctx, sun, disc, (c) => morning(c, t, next));
+    const sun = sunAt(t, next);
+    const near = { x: CLOSE.x, y: CLOSE.y, r: CLOSE.zoom * sun.r };
+    if (u >= 0.5) {
+      through(ctx, sun, zoomBetween(near, sun, s2(lin(0.5, 1, u))), (c) => morning(c, t, next));
+      return;
     }
-    const bloom = s2(lin(0.16, swap - 0.02, u)) * (1 - s2(lin(swap + 0.04, 0.86, u)));
-    if (bloom <= 0) return;
-    ctx.fillStyle = rgba('#ffd992', 0.94 * bloom);
-    ctx.fillRect(-60, -60, W + 120, H + 120);
-    ctx.save(); // rays turn slowly round the disc
-    ctx.globalAlpha *= bloom;
-    ctx.translate(disc.x, disc.y);
-    ctx.rotate(t * 0.22);
-    for (let i = 0; i < 14; i++) {
-      const [angle, half] = [(i / 14) * 2 * Math.PI, 0.07 + 0.035 * (i % 3)];
-      const far = disc.r * (1.7 + 0.35 * (i % 2));
-      form(ctx, [[disc.r * 1.05 * Math.cos(angle - half), disc.r * 1.05 * Math.sin(angle - half)], [far * Math.cos(angle), far * Math.sin(angle)], [disc.r * 1.05 * Math.cos(angle + half), disc.r * 1.05 * Math.sin(angle + half)]], '#fff0bd');
-    }
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha *= bloom;
-    form(ctx, circlePts(disc.x, disc.y, disc.r, 120), P.g0, sh(disc.x + disc.r, disc.y + disc.r, disc.x + disc.r * 0.2, disc.y + disc.r * 0.2, '#ffdf94', 0.8));
-    ctx.restore();
-    const random = prng(36); // snowflakes in the light of the lamp, dust in the light of the sun
-    for (let i = 0; i < 60; i++) {
-      const [angle, start, size] = [random() * 2 * Math.PI, random(), 4 + 9 * random()];
-      const way = disc.r * (1.04 + 1.3 * ((start + t * 0.45) % 1));
-      form(ctx, circlePts(disc.x + way * Math.cos(angle), disc.y + way * Math.sin(angle), size, 16), rgba(P.g0, bloom));
-    }
+    const { x, y, k } = carView(t, s);
+    const lamp = zoomBetween({ x: x - LAMP.x * k, y: y + LAMP.y * k, r: LAMP.r * k }, near, s2(u / 0.5));
+    const size = lamp.r / LAMP.r;
+    dropOff(ctx, t, s, { view: { x: lamp.x + LAMP.x * size, y: lamp.y - LAMP.y * size, k: size } });
+    const zoom = near.r / SUN.r;
+    through(ctx, { x: SUN.x, y: SUN.y, r: SUN.r }, near, (c) => curtains(c, t, plan(next), { x: SUN.x + (lamp.x - near.x) / zoom, y: SUN.y + (lamp.y - near.y) / zoom, r: lamp.r / zoom }));
   },
 };

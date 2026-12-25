@@ -198,7 +198,7 @@ function clarkBody(ctx, t, s, frame) {
 function gripAt(t, s, to, frame) {
   const { come, reach } = clarkAt(t, s);
   const [knotX, knotY, near] = to(...KNOT);
-  const chest = frame.on(mix(-120, -14, come), -628); // he carries the tag close to himself until he is out
+  const chest = frame.on(mix(-120, -14, come), -704); // he carries the tag close to himself until he is out
   return { x: mix(chest[0], knotX, reach), y: mix(chest[1], knotY + 10 * near, reach) - 30 * Math.sin(Math.PI * reach) * near };
 }
 const TAG = 268; // units of the front

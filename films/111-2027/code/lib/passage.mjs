@@ -1,5 +1,5 @@
 // What the ways from one picture into the next have in common.
-import { lin, mix } from '../../../../bausatz/index.mjs';
+import { lin, mix, withUnit } from '../../../../bausatz/index.mjs';
 
 /** Starts and stops very softly between two moments. Never above 1, so that (1 - smooth(…)) ** 2.2 stays a number. */
 export const smooth = (from, to, t) => {
@@ -27,6 +27,6 @@ export function through(ctx, seen, now, picture) {
   ctx.translate(now.x, now.y);
   ctx.scale(size, size);
   ctx.translate(-seen.x, -seen.y);
-  picture(ctx);
+  withUnit(size, () => picture(ctx)); // the grain keeps its size on the screen
   ctx.restore();
 }
