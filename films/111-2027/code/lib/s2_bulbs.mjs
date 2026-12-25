@@ -46,12 +46,15 @@ function around(share, creep = 0) {
   const x = mix(CLOSE.x, BACK.x, share);
   return eye({ at, yaw: Math.atan2(-at[0], -at[2]) - Math.atan((x - W / 2) / 1500), pitch: mix(CLOSE.pitch, BACK.pitch, share), f: 1500 });
 }
-/** The camera of 2.17 and 2.18: it goes back and rises a little while his lamps go on, so that the row opens and the crate stays in the picture. It starts where BACK stands. Then it goes on backwards, until the last dark lamps and the lever stand in front of us. */
+/**
+ * The camera of 2.17 and 2.18: it goes back and rises a little while his lamps go on, so that the row opens and the crate stays in the picture. It starts where BACK stands.
+ * Then it goes on backwards along the row, looks to the left while it passes the lever, and turns to it when it stands far enough away.
+ */
 function risen(t, p) {
   const start = around(1);
   const [x, y, z, yaw, pitch] = glide(t, [
     [p.yes - 0.5, [...start.at, start.yaw, start.pitch]], [p.end - 0.05, [2.5, 2.2, -6.2, -0.118, -0.0466]],
-    [p.end + 1.7, [2.5, 1.5, -17.5, -0.118, 0.0133]], [p.last + 1, [2.5, 1.46, -17, -0.118, 0.015]],
+    [p.end + 0.5, [2.05, 1.95, -11.4, -0.27, -0.022]], [p.end + 1, [1.85, 1.66, -16.2, -0.3, 0]], [p.end + 1.72, [1.8, 1.5, -18.2, 0.02, 0.0133]], [p.last + 1, [1.85, 1.46, -17.7, 0.02, 0.015]],
   ]);
   return eye({ at: [x, y, z], yaw, pitch, f: 1500 });
 }
@@ -408,7 +411,7 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
 // ── 2.18: the last piece stays dark ───────────────────────────
 
 /** The copper lever beside the dark end of the row */
-const LEVER = leverAt([4, -9.7], 0.4);
+const LEVER = leverAt([4.75, -9.7], 0.4);
 
 /** 2.18: we have gone back so far that the dark end of the row stands in front of us, and beside it the lever that nobody has thrown yet */
 export function juneFirst(ctx, t, s) {
@@ -428,7 +431,7 @@ export function juneFirst(ctx, t, s) {
         lever(c, see, LEVER, { angle, no: 0.85 * refuses, date: 1, dateText: ['BY', 'JUNE 28'], t });
         const [px, py] = see(LEVER.put([0, 2.07, 0.58]));
         halo(c, px, py, 1.5 * k, '#ffb350', 0.75 * tells, { grain: 0.2 });
-        for (const [dx, z, grown] of [[0.2, -10.7, 3.7], [-0.1, -11, 2.9]]) grassAtItsFoot(c, see, [4 + dx, z], 4.6, { height: -12, grown }); // it has stood here for two summers
+        for (const [px2, z, grown] of [[4.95, -10.7, 3.9], [4.7, -11.1, 3.4], [4.4, -11.5, 2.6]]) grassAtItsFoot(c, see, [px2, z], 5, { height: -12, grown }); // it has stood here for two summers
       },
     },
   });

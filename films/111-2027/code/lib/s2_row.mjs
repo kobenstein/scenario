@@ -111,6 +111,10 @@ const gilded = (n) => art(`meadow by lamplight ${n}`, LONG, TALL, (c) => {
   c.globalCompositeOperation = 'destination-in';
   c.fillStyle = fade;
   c.fillRect(0, 0, LONG, TALL);
+  const foot = c.createLinearGradient(0, TALL, 0, TALL - 110); // the feet of the blades stay in the dark
+  for (const [at, a] of [[0, 0.1], [0.3, 0.3], [1, 1]]) foot.addColorStop(at, `rgba(0,0,0,${a})`);
+  c.fillStyle = foot;
+  c.fillRect(0, 0, LONG, TALL);
 });
 
 /** The rows of the meadow: distance from the first lamp in metres (negative = nearer to us), height, which strip, phase of the wind, and whether it is only needed when the lens stands higher and looks into the gaps */
@@ -218,9 +222,9 @@ export function groundOf(ctx, see, t, { height, snow = 0, cyan = 1, shining = 0 
     if (points) form(ctx, points, paint);
   }
   if (shining > 0) {
-    for (const [a, light] of [[-1.2, 0.2], [-4.6, 0.16], [-6.6, 0.12], [-9.5, 0.09], [-14, 0.06], [-21, 0.04]]) {
-      const points = strip(see, a, 0, -1.6, shining);
-      if (points) form(ctx, points, rgba('#ffa45c', light));
+    for (let j = 0; j < 14; j++) { // many thin layers, so that the light has no edge
+      const points = strip(see, -1.2 - 0.95 * j ** 1.28, 0, 1.2 - 0.42 * j, shining);
+      if (points) form(ctx, points, rgba('#ffa45c', 0.045));
     }
   }
   for (let i = 44; i >= 0; i--) {
