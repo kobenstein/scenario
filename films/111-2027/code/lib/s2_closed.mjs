@@ -1,11 +1,11 @@
 // 2.19 to 2.23 · One flight with one camera: the pebble, the crowd behind the grass, and then all look to the right. A second runway lies there. Nine lamps go on, one for every day, and behind them the sign for a closed runway gets up, as high as a house.
 import { clamp, dress, form, halo, mix, personF, rgba, sh, words } from '../../../../bausatz/index.mjs';
-import { closedCross, onCross } from './closed_cross.mjs';
+import { ARM_LAMPS, closedCross, onCross } from './closed_cross.mjs';
 import { inside } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { flightAngle, holding } from './ring.mjs';
 import { LAMP } from './s2_bulb.mjs';
-import { CLOSED, pebblePlan, placeOfPebble } from './s2_pebble.mjs';
+import { CLOSED, lensOfPebble, pebblePlan, placeOfPebble } from './s2_pebble.mjs';
 import { farHills, horizon, lamps } from './s2_row.mjs';
 import { watchers } from './s2_watchers.mjs';
 import { firm } from './s3_teile.mjs';
@@ -19,7 +19,7 @@ const DAYS = 9;
 /** The nine lamps lead from the people to the sign: [ahead, right] of the first and of the last */
 const LAMPS = [[6.3, -2.35], [13.4, 6.4]];
 const CROSS = { ahead: 20.5, right: 0.75, turn: CLOSED - 0.24, high: 11 };
-export const crossPlace = { at: (([x, , z]) => [x, z])(onIt(CROSS.ahead, CROSS.right)), turn: CROSS.turn, high: CROSS.high };
+const crossPlace = { at: (([x, , z]) => [x, z])(onIt(CROSS.ahead, CROSS.right)), turn: CROSS.turn, high: CROSS.high };
 
 /** Its asphalt with the stripes at the beginning. shine 0..1 = light of the X on it */
 function closedRunway(ctx, see, shine) {
@@ -74,9 +74,25 @@ function rings(ctx, see, t) {
   holding(ctx, far, t, { angle: (i) => flightAngle(i, t, 0.3), size: 1.6 });
 }
 
-/** Everything on the right */
-function rightHand(ctx, see, t, q) {
-  const shine = smooth(q.light, q.light + 0.35, t);
+/** Where the X stands on the screen at time t: its middle, and its two beams as outlines of four corners that begin at the middle of the upper end and run clockwise. more = px wider */
+export function crossOnTheScreen(t, s) {
+  const see = lensOfPebble(t, pebblePlan(s));
+  const [mx, my, k] = onCross(see, { ...crossPlace }, 0, 0);
+  const beam = (top, foot) => (more) => {
+    const [a, b] = [onCross(see, crossPlace, top, 1), onCross(see, crossPlace, foot, 1)];
+    const long = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const [dx, dy] = [(a[0] - b[0]) / long, (a[1] - b[1]) / long];
+    const wide = 0.07 * CROSS.high * k + more;
+    const at = ([x, y], end, side) => [x + dx * end * more - dy * side * wide, y + dy * end * more + dx * side * wide];
+    return [at(a, 1, 0), at(a, 1, 1), at(b, -1, 1), at(b, -1, -1), at(a, 1, -1)];
+  };
+  const [one, two] = [beam(0, 2), beam(3, 1)];
+  return { middle: [mx, my], beams: (more = 0) => [one(more), two(more)] };
+}
+
+/** Everything on the right. alive(arm, n) 0..1 = what is left of the light of each lamp of the X, mean = of all of them */
+function rightHand(ctx, see, t, q, alive, mean) {
+  const shine = mean * smooth(q.light, q.light + 0.35, t);
   farHills(ctx, see, -9);
   closedRunway(ctx, see, shine);
   const up = upAt(t, q);
@@ -86,7 +102,8 @@ function rightHand(ctx, see, t, q) {
     const [gx, gy, gk] = see(onIt(CROSS.ahead - 3, CROSS.right));
     halo(ctx, gx, gy, 14 * gk, '#ffb060', 0.75 * shine, { flat: 0.16, grain: 0.3 });
   }
-  closedCross(ctx, see, { ...crossPlace, up, lit: lightAt(t, q), glow: 1, rim: ['#c98bb0', -1] });
+  const lit = lightAt(t, q);
+  closedCross(ctx, see, { ...crossPlace, up, lit: (arm, n) => lit(arm, n) * alive(arm, n), glow: 1, rim: ['#c98bb0', -1] });
   crew(ctx, see, t, shine);
   nineLamps(ctx, see, (i) => smooth(q.lamp(i), q.lamp(i) + 0.14, t) * (1 - 0.92 * smooth(q.light, q.light + 0.3, t)));
 }
@@ -116,10 +133,11 @@ function saying(ctx, t, q) {
   words(ctx, t, [{ w: 'STOPPED', t: q.stopped }], 104, 416, { size: 196, lead: 0 });
 }
 
-/** 2.19 to 2.23: whoever draws one of these rows draws the whole flight */
-export function flight(ctx, t, s, { word = 1, see } = {}) {
+/** 2.19 to 2.23: whoever draws one of these rows draws the whole flight. word = how much of the writing is there, alive as in rightHand() */
+export function flight(ctx, t, s, { word = 1, see, alive = () => 1 } = {}) {
   const q = closedPlan(pebblePlan(s));
-  const glow = smooth(q.light, q.light + 0.35, t);
+  const mean = Array.from({ length: ARM_LAMPS + 1 }, (_, n) => alive(0, n) * (n ? 4 : 1)).reduce((sum, one) => sum + one, 0) / (4 * ARM_LAMPS + 1);
+  const glow = mean * smooth(q.light, q.light + 0.35, t);
   placeOfPebble(ctx, t, s, {
     ...(see && { see }),
     open: smooth(q.stop - 0.05, q.stop + 0.95, t),
@@ -127,7 +145,7 @@ export function flight(ctx, t, s, { word = 1, see } = {}) {
     below: 0.55 * glow,
     far: (c, lens) => {
       if (t > q.rowEnd - 0.2 && lens.yaw < 0.9) rings(c, lens, t);
-      if (lens.yaw > 0.1) rightHand(c, lens, t, q);
+      if (lens.yaw > 0.1) rightHand(c, lens, t, q, alive, mean);
     },
     people: (c, lens) => { if (t > q.stop - 0.05) watchers(c, lens, t, { turned: (late) => smooth(q.turn - 0.02 + late, q.turn + 0.4 + late, t), glow }); },
   });

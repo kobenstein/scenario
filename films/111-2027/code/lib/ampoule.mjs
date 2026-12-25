@@ -106,25 +106,31 @@ function label(c, words, spin, glow) {
   c.restore();
 }
 
-/** The violet cap with its ridges */
-function cap(c, dim) {
+/** Colours of the cap: [lit by the medicine, not lit, shade on the right, shade on the left, ridges, lower edge] */
+const VIOLET = ['#c9cffb', '#7078c4', '#5a62c4', '#8a92e8', '#4a52b4', '#7a82da'];
+/** The cap of the medicine of another company */
+export const ROSE = ['#f3cfc4', '#b88a98', '#a86a7e', '#dca79f', '#8a4f6c', '#c98f94'];
+
+/** The cap with its ridges */
+function cap(c, dim, tones) {
   const [top, foot] = AMPOULE.cap;
-  form(c, (q) => q.roundRect(-0.155, top, 0.31, foot - top, 0.035), mixHex('#c9cffb', '#7078c4', dim),
-    sh(0.16, 0, -0.04, 0, '#5a62c4', 0.9), sh(-0.16, 0, -0.1, 0, '#8a92e8', 0.7));
+  form(c, (q) => q.roundRect(-0.155, top, 0.31, foot - top, 0.035), mixHex(tones[0], tones[1], dim),
+    sh(0.16, 0, -0.04, 0, tones[2], 0.9), sh(-0.16, 0, -0.1, 0, tones[3], 0.7));
   for (let i = -4; i <= 4; i++) { // ridges, closer together towards the sides
     const x = 0.15 * Math.sin((i / 5) * (Math.PI / 2));
-    form(c, (q) => q.rect(x - 0.0022, top + 0.03, 0.0044, foot - top - 0.055), rgba('#4a52b4', 0.4));
+    form(c, (q) => q.rect(x - 0.0022, top + 0.03, 0.0044, foot - top - 0.055), rgba(tones[4], 0.4));
   }
-  form(c, (q) => q.rect(-0.155, foot - 0.04, 0.31, 0.016), '#7a82da');
+  form(c, (q) => q.rect(-0.155, foot - 0.04, 0.31, 0.016), tones[5]);
 }
 
 /**
  * The ampoule. x, y = its middle on the screen · h = height in px, cap included · t = film time (the fluid moves, bubbles rise)
  * turn = how far it leans (radians, the fluid stays level) · spin = turned around its own axis (0 = the label looks at us)
  * glow 0..1 = how much it shines, shine = how much of that reaches the air around it · full 0..1 = how much is in it
- * label = false leaves the paper off · words = [made for, one, person], each 0..1 = what already stands on it
+ * label = false leaves the paper off, a function(c) draws another one in the measures of the glass · words = [made for, one, person], each 0..1 = what already stands on it
+ * cap = the colours of the cap, see ROSE
  */
-export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine = 1, full = 1, label: paper = true, words = [1, 1, 1] } = {}) {
+export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine = 1, full = 1, label: paper = true, words = [1, 1, 1], cap: tones = VIOLET } = {}) {
   const k = h / AMPOULE.high;
   const breath = 0.9 + 0.1 * Math.sin(t * 2.6);
   if (glow * shine > 0) {
@@ -136,11 +142,19 @@ export function ampoule(ctx, x, y, h, t, { turn = 0, spin = 0, glow = 1, shine =
     form(c, glass(-0.013), mixHex('#4d477c', '#fff0c4', glow), sh(0.26, 0, 0.12, 0, mixHex('#2c2a66', '#e2b46a', glow), 0.7), sh(-0.26, 0, -0.17, 0, mixHex('#8a86d0', '#ffffff', glow), 0.6),
       (q) => fluid(q, t, turn, full, glow));
     form(c, (q) => q.roundRect(0.2, -0.12, 0.013, 0.6, 0.006), rgba('#fff4d0', 0.35 + 0.3 * glow)); // light that comes through on the far side
-    if (paper) label(c, words, spin, glow);
+    if (typeof paper === 'function') paper(c);
+    else if (paper) label(c, words, spin, glow);
     form(c, (q) => q.roundRect(-0.21, -0.145, 0.028, 0.66, 0.014), rgba('#ffffff', 0.9)); // gleam on the glass
     form(c, (q) => q.ellipse(-0.105, -0.262, 0.05, 0.013, -0.62, 0, 7), rgba('#ffffff', 0.85)); // and on its shoulder
-    cap(c, 0.55 * (1 - glow));
+    cap(c, 0.55 * (1 - glow), tones);
   }, turn);
+}
+
+/** Its outline as points in its own measures, from the middle of the cap clockwise: for a shape that turns into it. more = wider on every side */
+export function ampoulePoints(more = 0) {
+  const bow = Array.from({ length: 9 }, (_, i) => { const u = (i + 1) / 10; const v = 1 - u; return [v ** 3 * 0.115 + 3 * v * v * u * 0.115 + 3 * v * u * u * 0.25 + u ** 3 * 0.25, v ** 3 * -0.365 + 3 * v * v * u * -0.275 + 3 * v * u * u * -0.295 + u ** 3 * -0.135]; });
+  const right = [[0, -0.565 - more], [0.12 + more, -0.565 - more], [0.155 + more, -0.53 - more], [0.155 + more, -0.375 + more], [0.115 + more, -0.375 + more], ...[[0.115, -0.365], ...bow, [0.25, -0.135], [0.25, 0.495]].map(([x, y]) => [x + more, y]), [0.23 + more, 0.545 + more], [0.18 + more, 0.565 + more], [0, 0.565 + more]];
+  return [...right, ...right.slice(1, -1).reverse().map(([x, y]) => [-x, y])];
 }
 
 /** Points along the outline of the glass, the cap and the label, in dashes of the same length: [[x0, y0, x1, y1], …] in its own measures */
