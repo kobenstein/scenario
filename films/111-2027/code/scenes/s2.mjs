@@ -1,8 +1,10 @@
 // 3:41–6:22 · One of the nine planes is taken out of its ring: a medicine for one person. The wait that protects, and the paper that only lies on a desk.
 import { answerPicture, augustPicture, bulbsPicture, juneFirst, windowIsTheBulb, yearsPicture } from '../lib/s2_bulbs.mjs';
 import { cabinetPicture, glassCloses } from '../lib/s2_cabinet.mjs';
+import { flight } from '../lib/s2_closed.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
+import { downToThePebble } from '../lib/s2_pebble.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { take } from '../lib/s2_take.mjs';
@@ -29,5 +31,11 @@ export default () => [
   { id: '2.15', draw: augustPicture },
   { id: '2.16', draw: yearsPicture },
   { id: '2.17', draw: answerPicture },
-  { id: '2.18', draw: juneFirst },
+  { id: '2.18', draw: juneFirst, out: downToThePebble },
+  // 2.19 to 2.23 are one flight with one camera
+  { id: '2.19', draw: flight },
+  { id: '2.20', draw: flight },
+  { id: '2.21', draw: flight },
+  { id: '2.22', draw: flight },
+  { id: '2.23', draw: flight },
 ];

@@ -7,9 +7,8 @@ import { firm } from './s3_teile.mjs';
 import { tower } from './tower.mjs';
 
 const TURN = 2 * Math.PI;
-/** The lamps of the row: the far ones, and how many more stand on our side of number 0 (they are only seen in 2.18) */
+/** Number of the last lamp of the row */
 export const FAR = 62;
-export const HERE = -6;
 
 /** Height of the sun in degrees, then the sky from top to horizon and the ground from our feet to the horizon */
 const LIGHTS = [
@@ -137,16 +136,19 @@ export const horizon = (see) => see([see.at[0] + 9000 * Math.sin(see.yaw), see.a
 /** A direction in the sky: az to the right of the row, up, both in radians */
 export const inTheSky = (see, az, up) => see([see.at[0] + 9000 * Math.sin(az) * Math.cos(up), see.at[1] + 9000 * Math.sin(up), see.at[2] + 9000 * Math.cos(az) * Math.cos(up)]);
 
-/** The sky down to the horizon. height = of the sun in degrees (it colours everything), drift = px the clouds have moved, cloudy 0..1 = how many there are, below 0..1 = light of the lamps on them */
-export function skyOver(ctx, see, t, { height, drift = 0, cloudy = 1, below = 0 }) {
+/** The sky down to the horizon. height = of the sun in degrees (it colours everything), drift = px the clouds have moved, cloudy 0..1 = how many there are, below 0..1 = light of the lamps on them, more = other streaks of cloud, [az, up, size, which] */
+export function skyOver(ctx, see, t, { height, drift = 0, cloudy = 1, below = 0, more = [] }) {
   const line = horizon(see);
   form(ctx, (c) => c.rect(-80, -80, W + 160, line + 84), toneAt(height, 0));
   faded(ctx, height, (i) => ctx.drawImage(skyPlate(i), -80, line - 898, WIDE, 900));
   const night = smooth(4, 11, -height);
   if (night > 0) {
     const random = prng(19);
-    for (let i = 0; i < 110; i++) {
-      const [x, y, size, phase] = [random() * (W + 120) - 60, random() ** 1.3 * (line - 90), 1.1 + 1.7 * random() ** 3, random() * 7];
+    for (let i = 0; i < 420; i++) { // they stand in the sky, not on the screen
+      const [az, up, size, phase] = [-1.6 + 4.4 * random(), 0.05 + 0.75 * random(), 1.1 + 1.7 * random() ** 3, random() * 7];
+      if (Math.abs(az - see.yaw) > 0.95) continue;
+      const [x, y] = inTheSky(see, az, up);
+      if (x < -10 || x > W + 10 || y < -10) continue;
       form(ctx, circlePts(x, y, size, 10), rgba('#dfe6ff', night * (0.45 + 0.35 * Math.sin(1.7 * t + phase))));
     }
   }
@@ -154,7 +156,7 @@ export function skyOver(ctx, see, t, { height, drift = 0, cloudy = 1, below = 0 
     ctx.save();
     ctx.globalAlpha *= cloudy;
     const k = see.f / 1500;
-    for (const [az, up, size, n] of STREAKS) {
+    for (const [az, up, size, n] of [...STREAKS, ...more]) {
       const [x, y] = inTheSky(see, az, up);
       const [w, h] = [1500 * size * k, 150 * size * k];
       if (x + drift + w / 2 < -80 || x + drift - w / 2 > W + 80) continue;
@@ -182,6 +184,11 @@ export function sunDisc(ctx, x, y, r, power = 1, low = 0) {
 
 /** Low hills along the horizon and the small tower far on the right. The place where the sun goes down stays free. */
 function farAway(ctx, see, t, height, snow) {
+  farHills(ctx, see, height, snow);
+  tower(ctx, see, t, { at: [212, 640], people: 0, lit: clamp((8 - height) / 10), light: [mixHex('#e79a86', '#5f6cd0', clamp(-height / 12)), -1] });
+}
+/** Only the hills. height = of the sun in degrees */
+export function farHills(ctx, see, height, snow = 0) {
   const line = horizon(see);
   const k = see.f / 1500;
   const base = mixHex(toneAt(height, 1), '#1c1a58', 0.62);
@@ -195,7 +202,6 @@ function farAway(ctx, see, t, height, snow) {
     });
     form(ctx, [...points, [W + 700, line + 8], [-700, line + 8]], mixHex(snow ? '#7f8ad8' : base, lit, 1 - tone - 0.25), sh(0, line + 4, 0, line - 26 * k, lit, 0.4));
   }
-  tower(ctx, see, t, { at: [212, 640], people: 0, lit: clamp((8 - height) / 10), light: [mixHex('#e79a86', '#5f6cd0', clamp(-height / 12)), -1] });
 }
 
 /** A flat strip along the row, x from a to b, z from … to. Its points lie closer together near the lens. */

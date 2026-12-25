@@ -418,10 +418,13 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
 /** The copper lever beside the dark end of the row */
 const LEVER = leverAt([4.75, -9.7], 0.4);
 
-/** 2.18: we have gone back so far that the dark end of the row stands in front of us, and beside it the lever that nobody has thrown yet */
-export function juneFirst(ctx, t, s) {
+/** The camera of 2.18 at time t */
+export const lensAtTheLever = (t, s) => camera(t, bulbPlan(s));
+
+/** 2.18: we have gone back so far that the dark end of the row stands in front of us, and beside it the lever that nobody has thrown yet. see = another camera, word 0..1 = how much of the writing in the sky is there */
+export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
   const p = bulbPlan(s);
-  const see = camera(t, p);
+  const see = other ?? camera(t, p);
   const tells = smooth(p.june - 0.12, p.june + 0.12, t) * (1 - smooth(p.june + 0.5, p.june + 1.1, t));
   const refuses = smooth(p.no - 0.1, p.no + 0.1, t) * (1 - 0.6 * smooth(p.no + 0.5, p.no + 1, t));
   const tremble = lin(p.no - 0.08, p.no + 0.7, t);
@@ -440,8 +443,12 @@ export function juneFirst(ctx, t, s) {
       },
     },
   });
+  if (word <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= word;
   words(ctx, t, [{ w: 'FDA', t: p.fda }], 560, 300, { size: 230, align: 'center', lead: 0 });
   words(ctx, t, [{ w: 'IT', t: p.could - 0.16 }, { w: 'COULD', t: p.could }, { w: 'SAY', t: p.say }, { w: 'NO', t: p.no }], 560, 414, { size: 92, align: 'center', lead: 0 });
+  ctx.restore();
 }
 
 // ── ways ──────────────────────────────────────────────────────
