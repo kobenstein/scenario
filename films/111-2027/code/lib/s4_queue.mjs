@@ -1,0 +1,127 @@
+// 4.14 to 4.16 in one take: the ride through all ages ends behind those who wait, and now we see what they look at. Nine planes stand in the sky, all noses towards us, and wait for us.
+import {
+  art, blob, circlePts, form, glide, H, halo, lin, mix, prng, rgba, s2, scaled, sh, W,
+} from '../../../../bausatz/index.mjs';
+import { eye, place } from './eye.mjs';
+import { plane } from './plane.mjs';
+import { ages, agesPlan, airOf, pole } from './s4_ages.mjs';
+import { fromBehind } from './s4_folk.mjs';
+import { folder, laid } from './s4_folder.mjs';
+
+const LINE = 748;
+export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
+/** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance */
+const QUEUE = [[1236, 420, 880], [492, 356, 580], [214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
+/** Those who wait, in the order of the ages. You are the last */
+const ROW = [['fur', 176], ['ship', 470], ['rain', 758], ['harvest', 1054], ['call', 1352], ['you', 1688]];
+const SEAT = { y: 1022, h: 444 };
+
+export function queuePlan(s) {
+  return { ...agesPlan(s), first: s.w('first time'), something: s.w('something'), waiting: s.w('waiting for us'), us: s.w('us', 1) };
+}
+/** Where plane i hangs, as place() of eye.mjs. shift = px to the side, bow 0..1 = it lowers its nose to us */
+export function planeInQueue(i, t, { shift = 0, bow = 0 } = {}) {
+  const [sx, sy, span] = QUEUE[i];
+  const deep = (40 * VIEW.f) / span;
+  const at = [((sx + shift - W / 2) * deep) / VIEW.f, ((LINE - sy - 0.012 * span * Math.sin(0.9 * t + 1.7 * i)) * deep) / VIEW.f, deep];
+  const flat = Math.hypot(at[0], at[2]);
+  return place({ at, heading: Math.atan2(-at[2], -at[0]) + 0.05 * Math.sin(0.5 * t + i), climb: -0.94 * Math.atan2(at[1], flat) + 0.02 * Math.sin(0.6 * t + 1.1 * i) - 0.15 * bow, bank: 0.02 + 0.03 * Math.sin(0.7 * t + 2.3 * i), size: 1 });
+}
+/** Two landing lights where the wings grow out of the tube. on 0..1 */
+export function landingLights(ctx, see, where, on) {
+  if (on <= 0) return;
+  for (const side of [-1, 1]) {
+    const [x, y, k] = see(where.put([7.4, -1.7, 3.3 * side]));
+    halo(ctx, x, y, 5 * k * (0.7 + 0.3 * on), '#ffe3a0', 0.85 * on, { grain: 0.3 });
+    halo(ctx, x, y, 1.5 * k, '#fffbe6', on, { grain: 0 });
+    form(ctx, circlePts(x, y, Math.max(1.6, 0.4 * k) * Math.min(1, 1.6 * on), 18), '#ffffff');
+  }
+}
+const land = () => art('land under the queue', W + 1200, 420, (c) => {
+  c.translate(600, -700);
+  form(c, (q) => q.rect(-620, LINE, W + 1240, 400), '#2b2878', sh(0, LINE, 0, LINE + 70, '#e58f7a', 0.75), sh(0, 1080, 0, LINE + 60, '#0e0c3c', 0.95));
+  const random = prng(63);
+  for (let i = 0; i < 90; i++) { // the lights of the land
+    const [x, y] = [-600 + (W + 1200) * random(), LINE + 8 + 130 * random() ** 2];
+    form(c, circlePts(x, y, 1 + 0.012 * (y - LINE) + 0.8 * random(), 8), rgba(i % 4 ? '#ffd9a0' : '#9fe9ff', 0.75));
+  }
+  form(c, (q) => blob(q, [[-620, 1200, 1], [-620, 930], [-160, 962], [420, 922], [1000, 936], [1560, 918], [2080, 950], [2560, 930, 1], [2560, 1200, 1]]), '#3b2f82', sh(0, 1090, 0, 940, '#0d0a36', 0.95), sh(0, 912, 0, 962, '#c98aa0', 0.65));
+});
+/** One of them from behind. As long as nobody moves it is a picture that breathes */
+function sitter(ctx, who, x, t, up, turn) {
+  const light = { l: 0.6, r: 0.85 };
+  if ((up > 0 && up < 1) || turn) {
+    fromBehind(ctx, who, x, SEAT.y, SEAT.h, { t: 0, up, turn, ...light });
+    return;
+  }
+  const [wide, high] = [400, 420];
+  const still = art(`${who} from behind ${up}`, wide, high, (c) => fromBehind(c, who, wide / 2, high - 10, SEAT.h, { t: 0, up, ...light }));
+  ctx.drawImage(still, x - wide / 2, SEAT.y - high + 10, wide, high);
+}
+
+function queue(ctx, t, o, p) {
+  airOf(ctx, ['#0c1348', '#3b3692', '#f0a078'], 800);
+  const far = 0.16 * o;
+  const random = prng(31);
+  for (let i = 0; i < 60; i++) { const [x, y, r] = [(W + 500) * random() - 100 + far, 520 * random() ** 1.3, 1.1 + 1.5 * random()]; form(ctx, circlePts(x, y, r, 8), rgba('#fff3dc', 0.3 + 0.5 * Math.sin(1.1 * t + i) ** 2)); }
+  ctx.drawImage(land(), -600 + 0.4 * o, 700);
+  for (let i = QUEUE.length - 1; i >= 0; i--) {
+    const bow = s2(lin(p.us - 0.12 + 0.03 * i, p.us + 0.3 + 0.03 * i, t)) * (1 - s2(lin(p.us + 0.5 + 0.03 * i, p.us + 1.1, t)));
+    const where = planeInQueue(i, t, { shift: far, bow });
+    plane(ctx, VIEW, where, { t: 0.32 * t + i, lit: 0.8, bright: 0.18 });
+    const start = p.first + 0.16 * (QUEUE.length - 1 - i); // their lights go on one after the other, the nearest last
+    landingLights(ctx, VIEW, where, s2(lin(start, start + 0.22, t)) * (0.92 + 0.08 * Math.sin(7 * t + 3 * i)));
+  }
+  ROW.forEach(([who, x], i) => {
+    const up = s2(lin(p.waiting + 0.05 + 0.13 * i, p.waiting + 0.5 + 0.13 * i, t));
+    const turn = who === 'you' ? glide(t, [[p.us + 0.25, 0], [p.us + 0.6, -0.75], [p.us + 1.3, -0.7]]) : 0;
+    if (x + o < W + 260) sitter(ctx, who, x + o, t, up, turn);
+  });
+}
+
+/** 4.14 to 4.16 */
+export function waitingForUs(ctx, t, s) {
+  const p = queuePlan(s);
+  const edge = ages(ctx, t, p);
+  if (edge > W + 260) return;
+  const from = Math.max(-40, edge);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(from, -40, W + 80 - from, H + 80);
+  ctx.clip();
+  queue(ctx, t, edge + 300, p);
+  ctx.restore();
+  if (edge > -300) ctx.drawImage(pole(), edge - 260, H + 40 - 1120, 520, 1120);
+}
+
+/** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
+export const folderIsRock = {
+  k: 'fn', lead: 0.45, dur: 1.02,
+  fn(ctx, u, before, after) {
+    if (u === 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const TURN = 0.47;
+    if (u < TURN + 0.06) {
+      before(ctx);
+      const share = s2(lin(0, TURN, u));
+      const near = lin(0, TURN, u);
+      const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
+      const deep = mix(3.4, 0.2, 1 - (1 - near) ** 1.7);
+      const at = [mix(3, 0.02, share), mix(-1.1, 0, share), deep];
+      const flat = 1 - share;
+      folder(ctx, see, laid(at, [0.9 * flat - 0.25, 1 - 0.6 * flat, 0.2 * flat], [-0.5 * flat, 0.35 * flat, -1], 1.45), { dim: 0.15 + 0.6 * share });
+      form(ctx, (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#2f2468', s2(lin(TURN - 0.16, TURN - 0.02, u))));
+    }
+    if (u <= TURN - 0.02) return;
+    const back = s2(lin(TURN - 0.02, 1, u));
+    const zoom = 3.1 ** (1 - back);
+    const [px, py] = [372, 922]; // inside the rock
+    ctx.save();
+    ctx.globalAlpha *= s2(lin(TURN - 0.02, TURN + 0.06, u));
+    ctx.translate(mix(W / 2, px, back), mix(H / 2, py, back));
+    ctx.scale(zoom, zoom);
+    ctx.translate(-px, -py);
+    after(ctx);
+    ctx.restore();
+  },
+};

@@ -219,8 +219,8 @@ export const alongTheLight = {
     half(seam - W * 1.4, old, before);
     half(seam, next, after);
     form(ctx, (c) => c.rect(seam - gap - 3, -40, 2 * gap + 6, H + 80), '#0c1040');
-    form(ctx, (c) => c.rect(seam - gap - 520, -40, 520, H + 80), null, sh(seam - gap, 0, seam - gap - 520, 0, '#0c1040', 1));
-    form(ctx, (c) => c.rect(seam + gap, -40, 520, H + 80), null, sh(seam + gap, 0, seam + gap + 520, 0, '#0c1040', 1));
+    form(ctx, (c) => c.rect(seam - gap - 520, -40, 520, H + 80), null, sh(seam - gap, 0, seam - gap - 520, 0, '#0c1040', s2(lin(0, 0.3, u))));
+    form(ctx, (c) => c.rect(seam + gap, -40, 520, H + 80), null, sh(seam + gap, 0, seam + gap + 520, 0, '#0c1040', 1 - s2(lin(0.7, 1, u))));
     const light = Math.sin(Math.PI * s2(u));
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
