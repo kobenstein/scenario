@@ -1,0 +1,75 @@
+# #113 · The Biggest AI Boom Has Barely Begun
+
+- Video: https://youtu.be/nmxe1k7ya4I
+- Veröffentlicht: 2026-12-25 (public)
+- Länge: 18m31s
+
+## Titel
+
+The Biggest AI Boom Has Barely Begun
+
+## Beschreibung
+
+```
+The biggest AI boom has barely begun: about four in five people of working age still don't use AI at all. So why does it feel as if the winners were picked years ago? And if you start today, what will you have in a year that can't be wiped out in a day? This is not another list of AI business ideas. It is about where the AI opportunity really is, for small businesses and the people who work in them.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 The biggest AI boom has barely begun
+1:42 Who still doesn't use AI: four in five people
+4:05 How fast AI models get better
+6:30 The AI plug-ins that crashed software stocks
+10:57 The two speeds of the AI boom
+13:11 What AI can't copy: experience and trust
+15:55 Your first move in the AI boom
+
+Which job at your work could the next AI model get through first?
+
+SOURCES
+
+AI adoption
+• Microsoft, Global AI diffusion (working age, Global North; data to Jun 2026), Sep 21, 2026: https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/
+• US Census Bureau, Business Trends and Outlook Survey (firms with 1–4 employees, data to Oct 2026): https://www.census.gov/hfp/btos/data
+
+AI prices and spending
+• Fortune, AI spending vs. token prices (per token; spending data to Jun 2026), Jun 17, 2026: https://fortune.com/2026/06/17/why-is-ai-spending-increasing-as-tokens-get-cheaper-jevons-paradox/
+• Epoch AI, The plunging price of thought, Sep 22, 2026: https://epoch.ai/publications/the-plunging-price-of-thought
+
+AI model progress
+• METR, Q4 2026 capability update (software and research tasks), Nov 20, 2026: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+• OfficeChai/ARK, model release gaps (5 US labs, data to Apr 2026), Apr 29, 2026: https://officechai.com/ai/frontier-labs-are-releasing-new-models-faster-than-ever-shows-data/
+
+Openings that closed
+• TechCrunch, Huxe shuts down, May 22, 2026: https://techcrunch.com/2026/05/22/audio-generation-app-huxe-founded-by-former-notebooklm-developers-shuts-down/
+• MacRumors, Apple hiring deal with Huxe, Oct 9, 2026: https://macrumors.com/2026/10/09/apple-signs-hiring-deal-ai-podcast-startup-huxe
+• TechCrunch, Jasper at a $1.5B valuation, Oct 18, 2022: https://techcrunch.com/2022/10/18/ai-content-platform-jasper-raises-125m-at-a-1-7b-valuation/
+• Contrary Research, Jasper (customers as of 2022): https://research.contrary.com/company/jasper
+• Maginative, Jasper cuts valuation, Sep 29, 2023: https://www.maginative.com/article/jasper-cuts-internal-valuation-as-ai-growth-slows/
+• Engadget, OpenAI hires OpenClaw developer (stars as of Feb 2026), Feb 15, 2026: https://www.engadget.com/ai/openai-has-hired-the-developer-behind-ai-agent-openclaw-092934041.html
+• TechCrunch, Anything shuts down its app builder, Dec 6, 2026: https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/
+• Fortune via Yahoo, The easy money is gone, Dec 12, 2026: https://finance.yahoo.com/technology/ai/articles/easy-money-gone-two-ai-125900866.html
+• The Decoder, Altman's steamroll warning (2024): https://the-decoder.com/sam-altman-explains-why-openai-might-steamroll-your-ai-startup/
+
+Software stocks, Legora, services
+• Reuters via Yahoo, Anthropic's AI tools deepen selloff, Feb 3, 2026: https://finance.yahoo.com/news/anthropics-ai-tools-deepen-selloff-054551832.html
+• ITPro, Why Anthropic sent software stocks into freefall, Feb 5, 2026: https://www.itpro.com/technology/artificial-intelligence/why-anthropic-sent-software-stocks-into-freefall
+• Bessemer, Legora reaches $100M ARR, Apr 1, 2026: https://www.bvp.com/atlas/legora-the-fastest-enterprise-business-to-reach-100m-arr
+• Sequoia, Julien Bek, Services: The New Software (estimate), Mar 2026: https://www.sequoiacap.com/
+
+Founder age
+• Azoulay, Jones, Kim, Miranda, Age and High-Growth Entrepreneurship (US data 2007–2014), AER: Insights, 2020: https://econpapers.repec.org/RePEc:aea:aerins:v:2:y:2020:i:1:p:65-82
+
+ORIGINAL FOOTAGE
+• Sam Altman, Stanford Graduate School of Business, Oct 21, 2026: https://youtu.be/anAmTGcewX8
+
+Disclosure: This film was researched and written with the help of Claude, an AI model made by Anthropic, whose AI model is mentioned in this film. Nothing in this film is financial advice.
+```
+
+## Tags
+
+ai boom, ai bubble, ai business ideas, ai for small business, ai jobs, ai opportunity, ai startups, future of work, how to use ai, the biggest ai boom, the good takeoff
