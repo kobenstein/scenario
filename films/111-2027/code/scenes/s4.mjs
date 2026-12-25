@@ -8,6 +8,7 @@ import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
 import { blossomOpens, lost } from '../lib/s4_lost.mjs';
 import { folderIsRock, waitingForUs } from '../lib/s4_queue.mjs';
 import { overgrown, slowGarden } from '../lib/s4_rise.mjs';
+import { linkIsTable, roundTable } from '../lib/s4_round.mjs';
 import { alongTheLight, sheetTips, survey } from '../lib/s4_survey.mjs';
 import { onAndOn, signIsTable } from '../lib/s4_table.mjs';
 import { corridorWalk, oneOfMany } from '../lib/s4_walkway.mjs';
@@ -25,5 +26,6 @@ export default () => [
   { id: '4.22', draw: carpetNight, out: oneOfMany }, // with 4.23
   { id: '4.24', draw: corridorWalk, out: overgrown },
   { id: '4.25', draw: slowGarden }, // with 4.26 and 4.27
-  { id: '4.28', pre: 0.41, draw: chainOfPlanes }, // with 4.29
+  { id: '4.28', pre: 0.41, draw: chainOfPlanes, out: linkIsTable }, // with 4.29
+  { id: '4.30', draw: roundTable }, // with 4.31 and 4.32
 ];

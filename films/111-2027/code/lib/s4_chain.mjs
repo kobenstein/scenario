@@ -110,8 +110,8 @@ export function goldAt(t, p) {
   const loose = Math.max(0, own - 0.1);
   return { ...link, tilt: link.tilt - 0.42 * s2(own / 0.4) - 0.9 * loose, high: link.high - 6 * s2(own / 0.2) - 95 * loose * loose, m: link.m - 7 * own };
 }
-/** The whole picture. gold = with the golden link after the snap, as long as nobody else draws it */
-export function chainPicture(ctx, t, p, { gold = true } = {}) {
+/** The whole picture. gold(ctx, see) draws the golden link while it falls, somebody else may do it at the same place among the other things */
+export function chainPicture(ctx, t, p, { gold = (c, see) => hang(c, see, goldLink(true), goldAt(t, p), wayAt) } = {}) {
   const see = chainCamera(t, p);
   const { links: whole, spin, speed } = chainAt(t, p);
   const sunX = W / 2 + SUN_AT * see.f;
@@ -142,7 +142,7 @@ export function chainPicture(ctx, t, p, { gold = true } = {}) {
     c.globalCompositeOperation = 'source-over';
   });
   ctx.drawImage(page, 0, 0, W, H);
-  if (loose && gold) hang(ctx, see, goldLink(true), goldAt(t, p), wayAt);
+  if (loose) gold(ctx, see);
   pincers(ctx, t, p);
   const [x, z] = wayAt(goldAt(p.snap, p).m - 27);
   const [sx, sy] = see([x, HANG, z]);

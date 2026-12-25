@@ -93,11 +93,11 @@ const pointOf = ({ m, high, tilt = 0, flat = 1 }, way) => {
     return [x, high + u * st + v * flat * ct, z];
   };
 };
-/** Hangs a picture of a link into the world, in so many tiles that its edges stay smooth */
-export function hang(ctx, see, picture, link, way) {
+/** Hangs a picture of a link into the world, in so many tiles that its edges stay smooth. moved = where a point of the screen goes from there, for a link that has left the chain */
+export function hang(ctx, see, picture, link, way, moved = (point) => point) {
   const point = pointOf(link, way);
   const k = see(point(0, 0))[2];
-  inTiles(ctx, picture, (p, q) => see(point((p - 0.5) * PAGE.wide, (0.5 - q) * PAGE.high)), Math.round(clamp(2 * k, 6, 30)), k > 5 ? 4 : 2, 2);
+  inTiles(ctx, picture, (p, q) => moved(see(point((p - 0.5) * PAGE.wide, (0.5 - q) * PAGE.high))), Math.round(clamp(2 * k, 6, 30)), k > 5 ? 4 : 2, 2);
 }
 /** The same picture as a shadow on the ground. sun = [dx, dz] for every metre of height */
 function throwShadow(ctx, see, name, link, way, [dx, dz]) {
