@@ -224,3 +224,22 @@ Maßstab: 0,8 s zum Lesen nach jeder Landung. Insgesamt ist der Hook nicht zu sc
 | H.17 | Meanwhile, in an office in Tokyo, the machines have started to complain. | In einem Büro in Tokio sitzen Maschinen statt Menschen, der Beschwerdekasten läuft über. | Trifft genau und ist witzig. Wort verdeckt (Muss 15). |
 
 **Stand nach Runde 1:** nicht frei. Offen sind 15 Muss-Punkte. H.03 braucht ein neues Bild, H.01, H.04 und der Weg durch das Fenster (H.11) einen Umbau, der Rest sind einzelne Korrekturen.
+
+## Hook, nach Runde 1 eingearbeitet
+
+Alle 15 Muss-Punkte, danach neu gemessen (0:00 bis 1:01): `pruefen.mjs` in Ordnung, `pruefen.py` 0 Sprünge, 0 Blitze, 0 harte Schnitte, Bewegung 1,37 (Spitzen 7,42), Stillstand 0,44 %. Benotet ist diese Fassung noch nicht.
+
+| Punkt | jetzt |
+|---|---|
+| 1 | Kranz und Maschine ganz nah über deine Schulter, der Mann in Petrol beugt sich von hinten herum und hängt den Anhänger an |
+| 2, 3 | Lampe mit Stoffschirm genau in der Mitte ihres Lichtkreises. Der Reif bleibt offen, durch ihn sieht man schon den Horizont mit der kleinen Scheibe |
+| 4, 5 | zwei Wischer schieben ganze Jahreszeiten aus dem Bild: Januar, Sommer, Dezember. Mädchen mit Pony, Zöpfen und hellblauen Bändern |
+| 6, 7 | Die Sonne steht als Scheibe hinter dem geschlossenen Vorhang, der auf „wake up“ aufgeht. Du streckst dich als eine Gestalt, Schatten lang über die Dielen |
+| 8 | Augenhöhe zwischen zwei Ringen, zehn sind zählbar. Das Etikett geht mit dem einen Ring |
+| 9, 10 | Flügelwurzel und Arm des Triebwerks, Abendlicht bis hinter die Wolken. Was neben der Linse liegt, blendet vorher aus |
+| 11, 12 | Du bleibst undurchsichtig, die Kamera fährt an deiner Schulter vorbei ins Glas. Laternen mit rundem Schein |
+| 13 | AGAINST, SKIN und CANCER stehen untereinander, die Fahrt beginnt später |
+| 14 | Der Mann steht auf Stufen, sein Schatten fällt wie der der Tafel. Der Hebel schwingt sichtbar |
+| 15 | Ein erster Zettel allein, alle weiteren fallen neben oder in den Kasten, vor dem Wort fliegt keiner |
+
+Von der Kann-Liste dazu: Lampen links von Anfang an cyan, Stadt dreht schneller, Zettel schon bei „the machines“, Flugzeuge kommen hinter den Tannen hervor, Winterrad steht in der Motivliste bei #123.

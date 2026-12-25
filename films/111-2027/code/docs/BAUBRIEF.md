@@ -7,7 +7,8 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Hö
 2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht, Schatten, Formen, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
 3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
 4. [MOTION.md](MOTION.md), dein Teil von [shots.md](shots.md), REGELN §13.
-5. **`scenes/hook.mjs` und alles in `lib/`:** Der Hook ist abgenommen und zeigt, wie dieser Film gezeichnet wird. Die Teile in `lib/` sind für alle da, siehe unten.
+5. **`scenes/hook.mjs` und alles in `lib/`:** Der Hook zeigt, wie dieser Film gezeichnet wird. Sieh dir seine Bilder an (Vorschau und Bogen nennt dir der Auftrag). Die Teile in `lib/` sind für alle da, siehe unten.
+6. [motion-kritik.md](motion-kritik.md), Hook Runde 1: die 15 Muss-Punkte. Jeder davon ist ein Fehler, der dir auch passieren kann.
 
 ## Dein Teil
 
@@ -25,27 +26,30 @@ Wow-Momente stehen in [MOTION.md](MOTION.md) unter „Bau-Stationen“. Sie beko
 
 ## Gemeinsame Teile in `lib/`
 Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehen. Nimm sie von dort, zeichne sie nicht neu und ändere sie nicht. Fehlt eine Ansicht, ergänze sie in deiner eigenen Datei und melde es.
-Über jeder Funktion steht, was ihre Werte bedeuten. Vor dem ersten Einsatz lesen: `grep -B3 "^export" lib/plane.mjs`.
+Über jeder Funktion steht, was ihre Werte bedeuten. Vor dem ersten Einsatz lesen: `grep -B4 "^export" lib/plane.mjs`.
 
 | Datei | was sie zeichnet | Funktionen |
 |---|---|---|
-| `lib/ring.mjs` | Jahresring wie ein Tor (Gold = unseres, Cyan = Maschinenjahr) · flacher Ring am Himmel, kreisendes Licht, Warteschleife aus neun Ringen | `yearRing yearLine ringLight` · `skyRing circling holding underTheStack LEVELS` |
-| `lib/plane.mjs` | Flugzeug aus Körpern, von jeder Seite: vorn, unten, oben, schräg. Zwölf runde Fenster, `who` = wer dahinter sitzt, `lit`, `bright` | `plane windowAt wingFromInside` |
+| `lib/ring.mjs` | Jahresring wie ein Tor (Gold = unseres, Cyan = Maschinenjahr) · flacher Ring am Himmel, kreisendes Licht, Warteschleife aus neun Ringen. `holding` zeichnet nur Ringe und Lichter, Flugzeuge kommen danach mit `plane` dazu | `yearRing yearsInside yearLine ringLight hoop sector` · `skyRing circling flightAngle holding underTheStack levelAt LEVELS` |
+| `lib/plane.mjs` | Flugzeug aus Körpern, von jeder Seite: vorn, unten, oben, schräg. Zwölf runde Fenster, `who` = wer dahinter sitzt, `lit`, `bright`. Fliegt die Kamera daran vorbei, blendet `passed` aus, was hinter dir liegt | `plane windowAt windowAhead wingFromInside skin` |
 | `lib/cabin.mjs` | dasselbe Flugzeug von oben mit offenem Dach, leere Sitze, Ampulle | `cabin cabinAtAnAngle PASSENGER` |
 | `lib/runway.mjs` | Landebahn 27, jede Lampe einzeln (`left(i)`, `right(i)`), `number: null` ohne 27 | `runway lampPlace CYAN GOLD` |
 | `lib/boards.mjs` | leuchtende Schilder neben der Bahn, zwei Zeilen | `board` |
 | `lib/tower.mjs` | Tower, von fern bis dicht vor der Kanzel, Worte auf dem Glas (`stroke` = leerer Strich, `there` = Wort) | `tower CAB` |
-| `lib/switch.mjs` | Tafel mit Kupferhebel, YES und NO, Schild dazwischen (`dateText`), `angle` −1 NO … 0 offen … 1 YES | `lever leverAt gripAt cable` |
+| `lib/switch.mjs` | Tafel mit Kupferhebel, YES und NO, Schild dazwischen (`dateText`), `angle` −1 NO … 0 offen … 1 YES, Stufen davor (`steps`), Schatten der Tafel (`thrown`) | `lever leverAt gripAt standing cable` |
 | `lib/office.mjs` | Büro in Tokio bei Nacht mit zwanzig Maschinen, Beschwerdekasten, Zettel im Raum | `office complaintBox beam note DESKS machineAt` |
 | `lib/machine.mjs` | die Cyan-Scheibe: haushoch, auf dem Tisch oder als Triebwerk | `turbine turbineInto spin` |
-| `lib/people.mjs` | alle Mäntel dieses Films, die Erstklässlerin mit Ranzen, Büste im Auto, du mit Becher | `CAST childF bust mug` |
-| `lib/home.mjs` | dein Bett genau von oben im Lichtkreis der Lampe, dein kleines Haus | `bedAbove rimOfLight POOL smallHouse PANE` |
+| `lib/people.mjs` | alle Mäntel dieses Films, die Erstklässlerin mit Ranzen und Zöpfen, Büste im Auto, du mit Becher | `CAST childF childHead bust mug` |
+| `lib/bed.mjs`, `lib/home.mjs` | dein Bett genau von oben im Lichtkreis der Lampe · dein kleines Haus, ferne Häuser in vier Formen | `bedAbove roomAbove rimOfLight darkLamp POOL` · `smallHouse farHouse PANE` |
 | `lib/city.mjs`, `lib/sky.mjs` | deine Stadt bei Nacht aus der Luft · Abendhimmel mit Sternen für jede Kamera, Wolkenmeer | `city` · `dusk cloudSea` |
-| `lib/trees.mjs`, `lib/winter.mjs` | kahler Baum, Krone mit Laub oder Blüten, Tannen, Hügel, segelnde Blätter · Schnee, Kranz, Schleife, Geschenkanhänger | `bareTree crown firTree hills sailing` · `snow wreath bow giftTag` |
+| `lib/trees.mjs`, `lib/winter.mjs` | kahler Baum, Krone mit Laub oder Blüten, Tannen (auch von unten), Hügel, segelnde Blätter · Schnee, Kranz, Schleife, Geschenkanhänger | `bareTree crown firTree firFromBelow hills sailing` · `snow wreath wreathPicture bow giftTag KNOT` |
 | `lib/signs.mjs` | Ziffernrolle wie ein Kilometerzähler, Maßlinie | `rolling measure` |
-| `lib/solid.mjs` | Kasten aus Flächen vor jeder Kamera, Schrift oder Zeichnung auf einer seiner Flächen | `box onFace` |
-| `lib/eye.mjs` | Kamera, die überallhin schaut, auch senkrecht nach oben oder unten; Umriss und Lage fester Dinge | `eye lookAt inside place outline together outOfPicture` |
+| `lib/solid.mjs`, `lib/front.mjs`, `lib/tilt.mjs` | Kasten aus Flächen vor jeder Kamera, Schrift auf einer seiner Flächen · runde Scheibe schräg im Raum · Boden, der unter der Kamera wegkippt | `box onFace` · `frontAt` · `tiltedGround` |
+| `lib/eye.mjs` | Kamera, die überallhin schaut, auch senkrecht nach oben oder unten; Umriss und Lage fester Dinge | `eye lookAt inside place outline together facing outOfPicture` |
 | `lib/passage.mjs` | für Übergänge: weiche Fahrt ohne Ruck am Anfang und am Ende, gleichmäßiger Zoom von Kreis zu Kreis, Zeiten des nächsten Bildes | `smooth zoomBetween through timesOf` |
+| `lib/sheet.mjs` | halbdurchsichtige Lagen, die sich überlappen, ohne sichtbare Kanten auf einem eigenen Blatt | `onSheet tint` |
+
+Die Dateien `lib/hook_*.mjs` gehören nur dem Hook. Du darfst dort nachlesen, wie ein Bild gebaut ist, aber keines davon noch einmal zeigen.
 
 Clarks Haus mit dem runden flackernden Fenster zeichnet Station 1 zuerst (1.32), in `lib/clarks_house.mjs`, denn der Schluss braucht es dreimal.
 
@@ -67,17 +71,24 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - **Fahrt mit Umkehr:** Der Zoom kommt genau dort zur Ruhe, wo das Bild wechselt, nur die Drehung läuft weiter.
 - **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
 - **Nichts taucht in einem einzigen Bild auf oder verschwindet so.** `pruefen.py` findet jede solche Stelle in der Vorschau, `pruefen.mjs` nicht. Die häufigsten Ursachen im Hook: Ein Ding neben oder hinter der Linse wird weggelassen, sein Lichtschein füllte aber noch das halbe Bild (erst ausblenden, dann weglassen, siehe `lampRow` in `lib/runway.mjs`). Ein Licht springt an (mindestens 0,2 s). Eine Fahrt kommt einer Fläche zu nah (höchstens 12 % Vergrößerung je Bild, sonst zählt sie als harter Schnitt).
+- **Was drei Bilder lang falsch ist, meldet kein Werkzeug.** Jede Fahrt und jeden Übergang deshalb Bild für Bild ansehen: `python3 ../../../bausatz/streifen.py vorschau.mp4 streifen.jpg --start 61 --from 72 --to 73.5`.
+- **Ein Licht, eine Richtung:** Jeder Schatten im Bild fällt in dieselbe Richtung, auch der von Menschen. Lange, sichtbare Schatten gibt es nur, wenn das Licht hinter oder neben den Dingen steht. Ein Oval unter den Füßen ist kein Schatten. Werkzeug: `castShadow` aus `bausatz/shadow.mjs`.
+- **Menschen sind nie durchsichtig** und liegen nie über einem zweiten Bild. Sie gehen aus dem Bild, oder die Kamera fährt an ihnen vorbei.
+- **Arme** kommen aus der Schulter und enden in einer Hand, die das Ding wirklich hält. Zuerst rechnen, wo der Griff liegt, dann den Menschen so hinstellen, dass er ihn erreicht (`personF` mit `arms: 'hold'` oder `'reach'`, `raise`). Ein Schalter auf vollem YES hat den Griff in 3,4 m Höhe, von der Stufe aus reicht man bis 2,3 m: In 5.11 und 5.24 springt der Hebel das letzte Stück von selbst hinauf.
+- **Jedes Wort im Bild** steht mindestens 0,8 s ganz da, bevor die Kamera losfährt oder etwas davorfliegt, auch Schrift auf bewegten Dingen. Nichts davon liegt unter `y = 885`.
+- **Großes Licht auf vergrößertem Stoff:** `halo(…, { op: 'source-atop' })` in `withUnit(…)`. Eine `plate` nie strecken, sondern in der Größe anlegen, in der man sie sieht.
 - **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig.
 - `T.G('Wort', n)` zählt die Treffer ab 0. Bei `--snap` ist `2.15` die Zeile 2.15; eine Sekunde schreibst du mit drei Stellen: `222.151`.
 - Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.
 - Unter 250 ms je Bild in 1080p.
+- **Speicher:** Ein Programm, das Filmbilder zeichnet, braucht bis 3,5 GB in voller Größe und 1,9 GB in halber. Es arbeiten zwei Agenten auf dem Rechner, also bei dir nie mehr als zwei solche Programme gleichzeitig, `--jobs 2` zählt als zwei. Was länger als zwei Minuten dauert, in Stücken im Hintergrund. Beende nur Programme, die du selbst gestartet hast.
 - Nichts ins Netz schreiben, nichts einchecken, keine weiteren Agenten starten. Die Dateien `skript-v6.md`, `kritik-0-fassung-v6.md`, alte `vo-*` und `umbau/` nicht öffnen.
 
 ## Ablauf
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
-2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.0,72.1,72.2,…`.
+2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.001,72.101,72.201,…`.
 3. **Neben die Referenzbilder und neben den Hook legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), dann `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …` und jeden Übergang mit `streifen.py`. Alle Funde beheben. Nach einer Korrektur nur das Stück neu rendern, das sich geändert hat.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.

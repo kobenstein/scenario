@@ -69,12 +69,12 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 
 | von | nach | was sich verwandelt |
 |---|---|---|
-| H.01 | H.02 | Der glühende Rand des Lampenlichts richtet sich auf und ist der goldene Ring |
-| H.02 | H.03 | Der Ring wird ein Tannenkranz, Schnee fällt |
-| H.03 | H.04 | Die Scheibe hinter dem Kranz wird der Kühler eines Autos, der Kranz bleibt daran hängen |
-| H.04 | H.05 | Ein Scheinwerfer wird die Morgensonne im Fenster |
-| H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, es bleibt als Licht in deinem Haus |
-| H.06 | H.12 | Eine einzige Kamerafahrt ohne Übergang: unter die Ringe, in den Stapel, zum untersten Flugzeug, durch die Spiegelung in deinem Fenster hinaus über die Stadt, am Tower vorbei zur Landebahn |
+| H.01 | H.02 | Die Kamera schaut hoch, der Boden des Zimmers kippt weg und ist eine Ebene. Der glühende Rand des Lampenlichts ist der goldene Ring, die Lampe in seiner Mitte wird die Maschine am Horizont |
+| H.02 | H.03 | Diese Maschine kommt durch die Mitte des Rings auf uns zu, über das Gold wachsen Tannennadeln |
+| H.03 | H.04 | Hinein in die drehenden Schaufeln und wieder heraus: Sie sind der Kühler eines Autos, der Kranz hängt noch daran |
+| H.04 | H.05 | Ein Scheinwerfer wird der runde Schein hinter zugezogenen Vorhängen, hinter ihnen steht die Morgensonne |
+| H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, dabei geht die Sonne unter, es bleibt als Licht in deinem Haus |
+| H.06 | H.12 | Eine einzige Kamerafahrt ohne Übergang: unter die Ringe, in den Stapel, zum untersten Flugzeug, an deiner Schulter vorbei in die gespiegelte Stadt, am Tower vorbei zur Landebahn |
 | H.12 | H.13 | Die Kamera bleibt senkrecht über der Landebahn stehen, ein Flugzeug schiebt sich darunter und öffnet sein Dach |
 | H.13 | H.14 | Der Sitz mit der Ampulle wird klein, das Dach schließt sich, das Flugzeug zieht uns voraus die Landebahn entlang und muss durchstarten. Die Kamera schaut ihm erst nach und sinkt dabei bis fast auf den Boden |
 | H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Ende, dort steht der Schalter |

@@ -113,6 +113,7 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 | `render.mjs --snap all --sheet bogen.jpg` | nichts von selbst, aber alle Bilder nebeneinander: gleiche Aufteilung, leere Flächen, Unverständliches |
 | `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt |
 | `python3 …/pruefen.py vorschau.mp4` | `SPRUNG` in einem einzelnen Bild · `BLITZ` gefährliches Flackern · dazu Ruhe und Helligkeit neben den Werten von #123 |
+| `python3 …/streifen.py vorschau.mp4 streifen.jpg --start 60 --from 72 --to 73.5` | nichts von selbst, aber jedes einzelne Bild einer Fahrt nebeneinander. Was nur zwei oder drei Bilder lang falsch ist, meldet kein anderes Werkzeug |
 
 Vorschau rendern: `node --expose-gc ../../../bausatz/render.mjs --out vorschau.mp4 --scale .5 --jobs 4`, ein Stück mit `--from 60 --to 90`. Beide Prüfungen laufen nach jeder
 Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
