@@ -1,6 +1,6 @@
 // An office in Tokyo at night. At every desk sits a machine, and in front of them stands the box for their complaints. Metres: x to the right, y up, z away from us.
 import {
-  canvas, circlePts, clamp, form, halo, H, limb, memo, mix, mixHex, orb, P, plate, prng, rgba, scaled, sh, type, W,
+  canvas, circlePts, clamp, form, halo, H, limb, lin, memo, mix, mixHex, orb, P, plate, prng, rgba, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
 import { spin, turbine } from './machine.mjs';
 import { box, onFace } from './solid.mjs';
@@ -79,7 +79,8 @@ export function office(ctx, see, t, { on = () => 1, named = 1, t0 = 0, among = [
   };
   if (see.pitch > -0.8) {
     const front = see.at[2] + 1.2;
-    quad([[-side, 0, wall], [side, 0, wall], [side, 0, front], [-side, 0, front]], '#1c2270', (q) => sh(...mid(q[2], q[3]), ...mid(q[0], q[1]), '#0c1044', 0.95), (q) => sh(...mid(q[0], q[1]), ...mid(q[1], q[2], 0.4), '#6a5aa6', 0.5));
+    const there = clamp((see.pitch + 0.8) / 0.42); // seen from straight above the floor has no depth and no light from the window
+    quad([[-side, 0, wall], [side, 0, wall], [side, 0, front], [-side, 0, front]], rgba('#1c2270', there), (q) => sh(...mid(q[2], q[3]), ...mid(q[0], q[1]), '#0c1044', 0.95 * there), (q) => sh(...mid(q[0], q[1]), ...mid(q[1], q[2], 0.4), '#6a5aa6', 0.5 * there));
     // the city, far away: it only moves when we turn
     const [cx, horizon] = see([see.at[0], see.at[1], see.at[2] + 4000]);
     const glass = [[-side, WINDOW.low, wall], [side, WINDOW.low, wall], [side, WINDOW.high, wall], [-side, WINDOW.high, wall]].map(see);
@@ -146,9 +147,10 @@ export function complaintBox(ctx, see, { word = 1, lamp = 1, text = 'COMPLAINTS'
   const { wide, deep, seam, high, slot } = BOX;
   const [half, front] = [wide / 2, deep / 2];
   const [fx, fy, k, away] = to([0, 0, 0]);
-  if (see.pitch > -1.2 && away > 0.3) {
-    halo(ctx, fx, fy, 2.3 * k, P.amber, 0.6 * lamp, { flat: 0.32, grain: 0.35 });
-    form(ctx, [[-0.2, half - 0.1], [-0.2, 1.7], [0.35, 1.9], [front, half - 0.1]].map(([out, right]) => to([out, 0, right])), rgba('#0b0e34', 0.55)); // its shadow falls to the right
+  const onTheFloor = lin(-1.34, -0.9, see.pitch); // straight from above the lid hides its light and its shadow
+  if (onTheFloor > 0 && away > 0.3) {
+    halo(ctx, fx, fy, 2.3 * k, P.amber, 0.6 * lamp * onTheFloor, { flat: 0.32, grain: 0.35 });
+    form(ctx, [[-0.2, half - 0.1], [-0.2, 1.7], [0.35, 1.9], [front, half - 0.1]].map(([out, right]) => to([out, 0, right])), rgba('#0b0e34', 0.55 * onTheFloor)); // its shadow falls to the right
   }
   const rise = (hex, alpha = 0.9, share = 1) => (q) => { const [a, b] = [mid(q[2], q[3]), mid(q[0], q[1])]; return sh(a[0], a[1], mix(a[0], b[0], share), mix(a[1], b[1], share), hex, alpha); };
   const sink = (hex, alpha, share) => (q) => { const [a, b] = [mid(q[0], q[1]), mid(q[2], q[3])]; return sh(a[0], a[1], mix(a[0], b[0], share), mix(a[1], b[1], share), hex, alpha); };

@@ -75,7 +75,8 @@ export function plain(c, lit = 1) {
 
 /** Ten years arrive on the voice, the last one on “one” */
 const landing = (i, s) => mix(s.w('feel') - 0.05, s.w('one'), i / 9);
-const FLIGHT = 0.72;
+const FLIGHT = 0.95;
+const DEPTH = 24; // so many times farther away than the big ring is where they come from
 
 /** You from behind. come 0 = at the ring, on wet ground … 1 = in the yard, on snow */
 function fromBehind(c, t, { x = FOOT.x, y = FOOT.y, h = FOOT.h, come = 0, light = 1 } = {}) {
@@ -107,11 +108,11 @@ function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash
     const u = lin(-FLIGHT, 0, since);
     if (u <= 0 || u >= 1) return;
     const final = ((414 - i * 15.6 - 4.7) / 500) * r;
-    const near = 1 / mix(26, 1, u ** 0.8);
+    const near = DEPTH ** (u - 1); // the same factor in every frame: no last leap
     c.save();
     c.globalAlpha *= lin(0, 0.12, u);
-    c.lineWidth = Math.max(1.6, (9.4 / 500) * r * near * 1.15);
-    c.strokeStyle = mixHex(yearColour(i), P.c0, 0.35);
+    c.lineWidth = Math.max(1.6, (9.4 / 500) * r * near);
+    c.strokeStyle = mixHex(yearColour(i), P.c0, mix(0.35, 1, lin(0.7, 1, u)));
     c.beginPath();
     c.arc(mix(FAR.x, x, near), mix(FAR.y, y, near), final * near, 0, 7);
     c.stroke();
@@ -184,10 +185,12 @@ export const eyeCloses = {
     if (u === 0) return before(ctx);
     if (u > 0.985) return after(ctx);
     const { s: size, r: roll } = bedCamera(t);
-    const [x, y] = [mix(POOL.x, YEAR.x, q4(lin(0.2, 0.86, u))), mix(POOL.y, YEAR.y, q4(lin(0.2, 0.86, u)))];
-    const r = mix(POOL.r * size, YEAR.r, q4(lin(0.2, 0.86, u)));
+    const { x: left, y: up, z } = yearCamera(t, next); // the ring ends where this camera sees it
+    const move = q4(lin(0.2, 0.86, u));
+    const [x, y] = [mix(POOL.x, W / 2 + z * (YEAR.x - W / 2 - left), move), mix(POOL.y, H / 2 + z * (YEAR.y - H / 2 - up), move)];
+    const r = mix(POOL.r * size, YEAR.r * z, move);
     // the night outside comes first, the room is only left inside the eye
-    year(ctx, t, next, { withRing: false, withYou: false, lit: s2(lin(0.36, 0.92, u)) });
+    year(ctx, t, next, { withRing: false, withYou: false, lit: s2(lin(0.36, 0.92, u)), mirror: s2(lin(0.6, 0.94, u)) });
     if (u < 0.44) {
       const squash = Math.max(0.012, 1 - shut);
       const around = 1 - s2(lin(0, 0.2, u)); // the dark room round the circle sinks into the night
@@ -281,33 +284,36 @@ function drift(c) {
 const MAN = 326;
 const CORNER = 1680; // here he turns, right of the housing
 function clarkAt(t, s) {
-  const turn = s.w('from one') - 0.12;
+  const turn = s.w('from one') - 0.05;
   const tied = s.w('these machines') - 0.02;
   const near = s2(lin(turn - 0.3, turn + 0.5, t)); // from behind the machine to the front of it
   const still = s2(lin(turn - 0.16, turn + 0.04, t)) * (1 - s2(lin(turn + 0.28, turn + 0.46, t)));
   return {
-    x: glide(t, [[turn - 1, 1366], [turn + 0.06, CORNER], [turn + 0.24, CORNER], [tied - 0.05, KNOT.x + 164]]),
-    y: mix(848, 862, near), h: MAN * mix(0.95, 1, near), tied, behind: t < turn, round: s2(lin(turn, turn + 0.32, t)),
-    walking: s2(lin(turn - 1, turn - 0.8, t)) * (1 - still) * (1 - s2(lin(tied - 0.24, tied, t))),
+    x: glide(t, [[turn - 1.5, 1150], [turn + 0.06, CORNER], [turn + 0.24, CORNER], [tied - 0.05, KNOT.x + 164]]),
+    y: mix(848, 862, near), h: MAN * mix(0.95, 1, near), tied, behind: t < turn, lit: s2(lin(turn - 0.34, turn - 0.04, t)), round: s2(lin(turn, turn + 0.32, t)),
+    walking: s2(lin(turn - 1.5, turn - 1.2, t)) * (1 - still) * (1 - s2(lin(tied - 0.24, tied, t))),
     up: s2(lin(tied - 0.6, tied - 0.12, t)) * (1 - 0.45 * s2(lin(tied + 0.3, tied + 0.8, t))),
   };
 }
 function clark(c, t, s) {
-  const { x, y, h, walking, up, round } = clarkAt(t, s);
+  const { x, y, h, walking, up, round, lit } = clarkAt(t, s);
   const figure = (look, px, py, light) => {
     if (round > 0 && round < 1) personT(c, px, py, h, { t, u: 1 - Math.abs(2 * round - 1), side: round < 0.5 ? 1 : -1, look, ...light });
     else personS(c, px, py, h, { t, ph: (round ? CORNER - x : x) / (STRIDE * MAN), amp: walking, flip: round === 1, look, arms: 'open', act: up, nod: 0.35 * up, front: 0.7, ...light });
   };
-  c.save(); // the light of the disc throws his shadow to the right
-  c.globalAlpha *= 0.42;
-  c.transform(1, 0, -1.25, -0.32, x + 6, y - 4);
-  figure(flatLook('#12235e'), 0, 0, {});
-  c.restore();
+  if (lit > 0) {
+    c.save(); // the light of the disc throws his shadow to the right, as soon as he comes out from behind it
+    c.globalAlpha *= 0.42 * lit;
+    c.transform(1, 0, -1.25, -0.32, x + 6, y - 4);
+    figure(flatLook('#12235e'), 0, 0, {});
+    c.restore();
+  }
   figure(CAST.clark, x, y, { l: 0.35, r: 1 });
 }
 function tag(c, t, s) {
-  const { x, y, h, tied, up, round } = clarkAt(t, s);
-  const hand = [x + mix(1, -1, round) * mix(0.212, 0.254, up) * h, y - mix(0.586, 0.772, up) * h + 8];
+  const { x, y, h, tied, up, round, behind } = clarkAt(t, s);
+  const hidden = behind ? 1 - s2(lin(1360, 1540, x)) : 0; // as long as the disc hides him he holds the tag higher, or it would show below it
+  const hand = [x + mix(1, -1, round) * mix(0.212, 0.254, up) * h, y - mix(0.586, 0.772, up) * h + 8 - 46 * hidden];
   const since = t - tied;
   const long = 64;
   const swing = 1.02 * Math.exp(-2.1 * Math.max(0, since)) * Math.cos(5.4 * Math.max(0, since));
@@ -319,6 +325,12 @@ function tag(c, t, s) {
     type(q, 'GET SOME', 0, 103, { size: 58, align: 'center', color: '#1b1c4e' });
     type(q, 'SLEEP', 0, 160, { size: 58, align: 'center', color: '#1b1c4e' });
   });
+}
+
+/** He and the tag, always together */
+function carrier(c, t, s) {
+  clark(c, t, s);
+  tag(c, t, s);
 }
 
 /** How the turbine of this picture runs: it wakes up on “machines” and slows down again when it has become the grille of a car */
@@ -339,16 +351,12 @@ export function yard(ctx, t, s, { cam = yardCamera(t, s), straight = 0 } = {}) {
   scaled(ctx, cam.x, cam.y, cam.s, (c) => {
     yardGrounds(c);
     const { behind } = clarkAt(t, s);
-    const him = () => {
-      clark(c, t, s);
-      tag(c, t, s);
-    };
-    if (behind) him();
+    if (behind) carrier(c, t, s);
     cradle(c);
     disc(c, t, s, { straight });
     wreath(c, GREEN.x, GREEN.y, GREEN.r, { squash: mix(DISC.squash, 1, straight), sway: osc(t, 0.6, 0, 1.6), snowy: 1 });
     drift(c);
-    if (!behind) him();
+    if (!behind) carrier(c, t, s);
     snow(c, t, { wind: -30, gust: -spin(t, s.w('machines'), 190, 0.6), near: false });
     fromBehind(c, t, { ...HERE, come: 1 });
   });
@@ -402,6 +410,7 @@ export const ringToWreath = {
       scaled(ctx, cam.x, cam.y, cam.s, (c) => {
         c.save();
         c.globalAlpha *= born;
+        if (born === 1) carrier(c, t, next); // he has set off, but the machine still hides him
         cradle(c);
         disc(c, t, next, { blur: mix(1, 0.12, s2(lin(0.6, 1, u))), lit: mix(1, 0.62, born) });
         drift(c);

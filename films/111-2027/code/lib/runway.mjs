@@ -1,5 +1,5 @@
 // Runway 27. It lies along z: the threshold at z = 0, we land away from the camera. Left the cyan lamps of the machines, right the golden ones of the people.
-import { clamp, form, halo, H, mix, mixHex, orb, P, rgba, sh, trace, W } from '../../../../bausatz/index.mjs';
+import { clamp, form, halo, H, lin, mix, mixHex, orb, P, rgba, sh, trace, W } from '../../../../bausatz/index.mjs';
 
 /** Half the width of the runway, how far its lamps stand from the middle, and from lamp to lamp, in metres */
 export const HALF = 22;
@@ -87,7 +87,9 @@ function lampRow(ctx, see, at, side, light, tones, narrow, among = []) {
     while (waiting.length && waiting[0][0] > place[2]) waiting.shift()[1](ctx);
     const [x, y, k, deep] = see(place);
     if (deep < Math.max(1.2, see.near * 3) || x < -W * 0.4 || x > W * 1.4 || y > H + 2 * k + 400) continue;
-    lamp(ctx, see, place, clamp(light(i)), tones, mix(1, 1.45, narrow));
+    // a lamp that has left the picture still lights the ground: it goes out softly, not from one picture to the next
+    const leaving = lin(0, 0.28 * W, Math.min(x + W * 0.4, W * 1.4 - x)) * lin(0, 300, H + 2 * k + 400 - y);
+    lamp(ctx, see, place, clamp(light(i)) * leaving, tones, mix(1, 1.45, narrow));
   }
 }
 

@@ -26,7 +26,7 @@ export function tower(ctx, see, t, { at = [0, 0], words = [], size = 3.4, people
   const [x, z] = at;
   const foot = see([x, 0, z]);
   const top = see([x, 60, z]);
-  if (foot[3] < 8) return;
+  if (Math.min(foot[3], top[3]) < 10) return; // we fly over it or stand in front of its door
   const { towards, half } = sideOf(see, at);
   const ring = ([height, radius]) => Array.from({ length: 30 }, (_, i) => see([x + radius * Math.cos((i / 30) * TURN), height, z + radius * Math.sin((i / 30) * TURN)]));
   const body = (profile) => {

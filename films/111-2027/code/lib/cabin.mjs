@@ -1,11 +1,13 @@
 // The cabin of a plane from exactly above, in metres: x = to the right, y = towards the tail, the origin in the middle of the plane.
 // Fifteen empty rows, and on one seat a glowing ampoule, strapped in like a passenger.
-import { art, circlePts, clamp, form, halo, mix, mixHex, orb, P, rgba, scaled, sh, type } from '../../../../bausatz/index.mjs';
+import { art, canvas, circlePts, clamp, form, H, halo, memo, mix, mixHex, orb, P, rgba, scaled, sh, type } from '../../../../bausatz/index.mjs';
 
 const ROWS = 15;
 const PITCH = 1.45;
 const FIRST = -9.5; // y of the first row
 const SEATS = [-1.95, -0.955, 0.955, 1.95];
+/** From where to where the roof opens (y) */
+const [FRONT, BACK] = [-10.7, 12.2];
 /** Where the ampoule sits */
 export const PASSENGER = { x: SEATS[2], y: FIRST + 6 * PITCH };
 
@@ -82,11 +84,11 @@ function ampoule(c, t, glow, words) {
 
 /**
  * The open cabin. open 0..1 = how far the roof has slid back, from the nose to the tail · glow 0..1 = light of the ampoule
- * words = [made for, one, person], each 0..1 = what stands on its label
+ * words = [made for, one, person], each 0..1 = what stands on its label · tall = height of the canvas, rows outside of it are left out
  */
-export function cabin(ctx, x, y, k, t, { open = 1, glow = 1, words = [0, 0, 0] } = {}) {
+export function cabin(ctx, x, y, k, t, { open = 1, glow = 1, words = [0, 0, 0], tall = H } = {}) {
   if (open <= 0) return;
-  const [front, back] = [-10.7, mix(-10.7, 12.2, open)];
+  const [front, back] = [FRONT, mix(FRONT, BACK, open)];
   const wall = 2.55;
   const room = (q) => q.roundRect(-wall, front, 2 * wall, Math.max(0.1, back - front), [2.2, 2.2, 0.5, 0.5].map((r) => Math.min(r, (back - front) / 2)));
   const close = k > 300;
@@ -107,7 +109,7 @@ export function cabin(ctx, x, y, k, t, { open = 1, glow = 1, words = [0, 0, 0] }
       const sy = FIRST + row * PITCH;
       if (sy - 0.7 > back) break;
       const onScreen = y + sy * k;
-      if (onScreen < -k || onScreen > 1080 + k) continue;
+      if (onScreen < -k || onScreen > tall + k) continue;
       for (const sx of SEATS) {
         const far = Math.hypot(sx - PASSENGER.x, sy - PASSENGER.y);
         const warm = Math.round(clamp(1.12 - far / 2.2) * 5 * glow) / 5;
@@ -121,4 +123,38 @@ export function cabin(ctx, x, y, k, t, { open = 1, glow = 1, words = [0, 0, 0] }
     form(c, room, null, open < 1 && sh(0, back + 0.1, 0, back - 1.6, '#0b1040', 0.9), sh(0, front, 0, front + 1.4, '#0b1040', 0.6));
     c.restore();
   });
+}
+
+const FLOOR = 1.4; // height of the seats above the middle of the plane
+const WIDE = 5.5;
+const PAGE = [1500, 2300];
+const page = () => memo('page for the cabin', () => {
+  const [picture, c] = canvas(...PAGE);
+  return { picture, c };
+});
+/**
+ * The same cabin for a camera that looks at the plane at an angle: painted flat, then laid into the plane in narrow strips from wall to wall.
+ * to([ahead, up, right]) → [x, y, px per metre, metres in front of the lens]
+ */
+export function cabinAtAnAngle(ctx, to, t, options = {}) {
+  const inPicture = Array.from({ length: 48 }, (_, i) => mix(FRONT - 0.3, BACK + 0.3, i / 47)).filter((y) => {
+    const [, sy, , deep] = to([-y, FLOOR, 0]);
+    return deep > 0.5 && sy > -80 && sy < H + 80;
+  });
+  if (inPicture.length < 2 || options.open <= 0) return;
+  const [first, last] = [inPicture[0] - 0.5, inPicture.at(-1) + 0.5];
+  const k = Math.min(PAGE[0] / WIDE, PAGE[1] / (last - first), 1.15 * to([-(first + last) / 2, FLOOR, 0])[2]);
+  const { picture, c } = page();
+  c.clearRect(0, 0, ...PAGE);
+  cabin(c, (WIDE / 2) * k, -first * k, k, t, { ...options, tall: PAGE[1] });
+  const strip = 0.5;
+  for (let y = first; y < last; y += strip) {
+    const middle = y + strip / 2;
+    const [o, right, back] = [to([-middle, FLOOR, 0]), to([-middle, FLOOR, 0.5]), to([-middle - 0.5, FLOOR, 0])];
+    if (o[3] < 0.5) continue;
+    ctx.save();
+    ctx.transform(2 * (right[0] - o[0]), 2 * (right[1] - o[1]), 2 * (back[0] - o[0]), 2 * (back[1] - o[1]), o[0], o[1]);
+    ctx.drawImage(picture, 0, (y - first) * k, WIDE * k, strip * k, -WIDE / 2, -strip / 2, WIDE, strip * 1.04);
+    ctx.restore();
+  }
 }

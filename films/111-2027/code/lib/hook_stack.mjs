@@ -7,7 +7,7 @@ import { eye, lookAt, place } from './eye.mjs';
 import { PANE, smallHouse } from './home.mjs';
 import { cityAtNight, cityPlan, mirroredCity } from './hook_city.mjs';
 import { morning } from './hook_morning.mjs';
-import { timesOf, zoomBetween } from './passage.mjs';
+import { smooth, timesOf, zoomBetween } from './passage.mjs';
 import { plane, WINDOW, windowAt } from './plane.mjs';
 import { holding, levelAt, LEVELS, skyRing, underTheStack } from './ring.mjs';
 import { measure, rolling } from './signs.mjs';
@@ -111,7 +111,6 @@ const litAt = (i, times) => mix(times.first, times.ten - 0.16, i / 9);
 // ── your plane: the lowest of the nine ──
 const TOY = 0.045; // metres of the sky with the rings per metre of the plane
 export const YOU = 0; // the window behind which you sit: the first one, from there no wing hides the ground
-const smooth = (from, to, t) => { const x = lin(from, to, t); return x * x * x * (x * (6 * x - 15) + 10); };
 /** Turned angle of a flight that starts slowly at `start` */
 const flown = (t, start, speed) => { const x = Math.max(0, t - start); return speed * (x < 0.8 ? (x * x) / 1.6 : x - 0.4); };
 /** Where the plane on ring i is, as an angle on its ring. Yours slows down when we fly up to it, otherwise the sky would race past behind it. */
@@ -150,7 +149,7 @@ export function stackCamera(t, s) {
   const stand = flight.put(standAt(t, times));
   const from = ground.at.map((value, i) => mix(value, stand[i], share));
   const pitch = Math.PI / 2 - 0.03;
-  const skywards = [0, ground.at[1] + 12 * Math.sin(pitch), 12 * Math.cos(pitch)];
+  const skywards = [ground.at[0], ground.at[1] + 12 * Math.sin(pitch), ground.at[2] + 12 * Math.cos(pitch)]; // exactly where we looked before
   const aim = flight.put(aimAt(t, times));
   const to = skywards.map((value, i) => mix(value, aim[i], smooth(times.takesOff - 0.15, times.beside - 0.25, t)));
   return { up: 1, away: share, see: lookAt(from, to, { f: mix(660, 1350, share), near: 0.004 }) };

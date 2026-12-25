@@ -16,7 +16,7 @@ import numpy as np
 import synth
 from level import SR, Text, good_size, lufs, save, weighted, windows
 
-VOICE = -25.4        # weighted loudness of the voice while it speaks (vo_only.wav), LUFS
+VOICE = -25.0        # weighted loudness of the voice while it speaks (vo_only.wav), LUFS
 
 
 def spread(rng, hits):

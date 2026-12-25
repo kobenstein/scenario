@@ -233,6 +233,11 @@ export function holding(ctx, see, t, { x = 0, z = 0, up = 0, levels = [1, 2, 3, 
   for (const i of order) {
     const { y, r, w } = levelAt(i, up);
     circling(ctx, see, { at: [x, y, z], r, w: craft ? 0.8 * w : w, angle: angle(i), a: moving(i), size });
-    if (craft && moving(i) > 0) craft(i, angle(i), { x, y, z, r: r - w / 2 });
+    if (craft && moving(i) > 0) {
+      ctx.save();
+      ctx.globalAlpha *= moving(i);
+      craft(i, angle(i), { x, y, z, r: r - w / 2 });
+      ctx.restore();
+    }
   }
 }

@@ -1,5 +1,11 @@
 // What the ways from one picture into the next have in common.
-import { mix } from '../../../../bausatz/index.mjs';
+import { lin, mix } from '../../../../bausatz/index.mjs';
+
+/** Starts and stops very softly between two moments. Never above 1, so that (1 - smooth(…)) ** 2.2 stays a number. */
+export const smooth = (from, to, t) => {
+  const x = lin(from, to, t);
+  return Math.min(1, x * x * x * (x * (6 * x - 15) + 10));
+};
 
 /** One zoom. from, to = { x, y, r }: a circle on the screen, in px. The size grows evenly for the eye, and the middle follows it on a straight line. */
 export function zoomBetween(from, to, share) {

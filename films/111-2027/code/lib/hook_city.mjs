@@ -8,6 +8,7 @@ import { holding } from './ring.mjs';
 import { GOLD, runway } from './runway.mjs';
 import { dusk } from './sky.mjs';
 import { tower } from './tower.mjs';
+import { smooth } from './passage.mjs';
 
 /** Where everything lies: your house at [0, 0], the threshold of the runway and the tower outside the town */
 export const THRESHOLD = [0, 720];
@@ -26,7 +27,6 @@ export function cityPlan(s) {
     lights: w('to land') + 0.2, tips: s.r('H.13') - 0.85, above: s.r('H.13') + 0.45,
   };
 }
-const smooth = (from, to, t) => { const x = lin(from, to, t); return x * x * x * (x * (6 * x - 15) + 10); };
 
 /** Angle of the plane on its circle over the city. When it leaves for the tower, the airport lies exactly behind your house. */
 const circleAngle = (t, times) => -Math.PI / 2 - 0.17 * (t - times.leaves) - 0.03 * osc(t, 1, 0, 0.3);

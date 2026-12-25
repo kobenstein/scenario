@@ -1,7 +1,7 @@
 // One plane, built from solid parts in metres, so that any camera can look at it from any side:
 // a tube with twelve big round windows on each side, two swept wings, two engines, a tail.
 // Its own directions are [ahead, up, right], the origin lies in the middle of the cabin.
-import { art, circlePts, clamp, form, halo, limb, mix, mixHex, orb, P, personF, rgba, scaled, sh, unit, withUnit } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, halo, limb, lin, mix, mixHex, orb, P, personF, rgba, scaled, sh, unit, withUnit } from '../../../../bausatz/index.mjs';
 import { facing, outline, outOfPicture, together } from './eye.mjs';
 import { turbineInto } from './machine.mjs';
 import { CAST } from './people.mjs';
@@ -231,16 +231,9 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
   const waist = to([-7, 0, 0]);
   const above = to([0, 3, 0]);
   const below = to([0, -3, 0]);
-  const headOn = Math.hypot(from[1], from[2]) < 0.3 * Math.abs(from[0]); // we look along the tube: no belts, light from above
-  const alongTube = headOn && [
-    sh(below[0], below[1], mix(below[0], above[0], 0.75), mix(below[1], above[1], 0.75), tone.shade, 0.95),
-    sh(above[0], above[1], mix(above[0], below[0], 0.55), mix(above[1], below[1], 0.55), tone.light, 0.9),
-    ...(from[0] > 0 ? [[38, 86], [94, 142]].map(([a, b]) => (c) => { // the two panes of the cockpit
-      const pane = [[18.3, a], [18.3, b], [16.2, b - (b - 90) * 0.12], [16.2, a - (a - 90) * 0.12]].map(([ahead, angle]) => to(skin(ahead, angle * RAD)));
-      form(c, pane, '#151b58', sh(pane[0][0], pane[0][1], pane[2][0], pane[2][1], P.c3, 0.7));
-    }) : []),
-  ];
-  form(ctx, body, tone.side, ...(alongTube || [
+  // the more we look along the tube, the less we see of its belts: then the light simply comes from above
+  const headOn = Math.round(lin(0.52, 0.32, Math.hypot(from[1], from[2]) / Math.abs(from[0])) * 16) / 16;
+  const belts = headOn < 1 ? [
     flatBelt(-150 * RAD, -30 * RAD, tone.shade),
     fade(-30 * RAD, 6 * RAD, tone.shade, 0.95), fade(-150 * RAD, -186 * RAD, tone.shade, 0.95),
     fade(-90 * RAD, -40 * RAD, tone.deep, 0.9), fade(-90 * RAD, -140 * RAD, tone.deep, 0.9),
@@ -252,7 +245,20 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
       const points = belt(a * RAD, b * RAD, 18.2 - Math.abs(90 - (a + b) / 2) / 90, 16.6 - Math.abs(90 - (a + b) / 2) / 110);
       if (points.length > 2) form(c, points, '#151b58', sh(points[0][0], points[0][1], points.at(-1)[0], points.at(-1)[1], P.c3, 0.6));
     }),
-  ]));
+  ] : [];
+  const alongTube = headOn > 0 ? [
+    headOn < 1 && ((c) => form(c, body, rgba(tone.side, headOn))),
+    sh(below[0], below[1], mix(below[0], above[0], 0.75), mix(below[1], above[1], 0.75), tone.shade, 0.95 * headOn),
+    sh(above[0], above[1], mix(above[0], below[0], 0.55), mix(above[1], below[1], 0.55), tone.light, 0.9 * headOn),
+    ...(from[0] > 0 ? [[38, 86], [94, 142]].map(([a, b]) => (c) => { // the two panes of the cockpit
+      const pane = [[18.3, a], [18.3, b], [16.2, b - (b - 90) * 0.12], [16.2, a - (a - 90) * 0.12]].map(([ahead, angle]) => to(skin(ahead, angle * RAD)));
+      c.save();
+      c.globalAlpha *= headOn;
+      form(c, pane, '#151b58', sh(pane[0][0], pane[0][1], pane[2][0], pane[2][1], P.c3, 0.7));
+      c.restore();
+    }) : []),
+  ] : [];
+  form(ctx, body, tone.side, ...belts, ...alongTube);
   for (const which of [1, -1]) {
     const angle = which > 0 ? WINDOW.angle : Math.PI - WINDOW.angle;
     if (!view.part(angle - 0.05, angle + 0.05)) continue;

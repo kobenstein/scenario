@@ -1,21 +1,21 @@
 // H.17 · We come out of the slot of a box. It stands in an office in Tokyo at night, and from every desk a machine sends its complaint.
-import { at, clamp, lin, mix, osc, prng, s2 } from '../../../../bausatz/index.mjs';
+import { at, canvas, clamp, H, lin, memo, mix, osc, prng, s2, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
-import { GAP_PX, gapShare, gapTurn, leverPlan, runwayToLever } from './hook_lever.mjs';
+import { GAP_PX, gapShare, gapTurn, INTO, leverPlan, runwayToLever } from './hook_lever.mjs';
 import { beam, BOX, complaintBox, DESKS, machineAt, note, office } from './office.mjs';
+import { smooth } from './passage.mjs';
 
 export function officePlan(s) {
   const w = (phrase) => s.T.G(phrase, 0, s.r('H.17') - 0.1);
   return { ...leverPlan(s), tokyo: w('Tokyo') - 0.05, machines: w('machines') - 0.05, started: w('started') - 0.1, complain: w('complain') - 0.06, over: s.r('1.01') };
 }
-const smooth = (from, to, t) => { const x = lin(from, to, t); return x * x * x * (x * (6 * x - 15) + 10); };
 
 /** Out of the slot, straight up from the lid, then down in front of the box until the whole office lies behind it */
 export function officeCamera(t, s) {
   const times = officePlan(s);
   const since = Math.max(0, t - (times.dives + times.lands) / 2);
   const close = 1250 * BOX.slot.half / GAP_PX;
-  const far = close * Math.exp(Math.log(3.35 / close) * (1 - Math.exp(-((since / 0.4) ** 1.7)))) + 0.12 * since;
+  const far = close * Math.exp(Math.log(3.35 / close) * (1 - Math.exp(-((since / 0.45) ** 1.7)))) + 0.12 * since;
   const down = smooth(0.02, 1.42, since);
   const pitch = mix(-Math.PI / 2, -0.085, down);
   const aim = [mix(0, 0.42, down), mix(BOX.high, 1.46, down), mix(0, 0.5, down)];
@@ -79,8 +79,23 @@ export function complaints(ctx, t, s) {
   beam(ctx, see, at(t, times.lands - 0.2, 0.7, s2));
 }
 
-/** Through the gap between the copper jaws and out of the slot of the box. The pictures change in the middle, where both are nothing but dark. */
+const page = () => memo('page for the box', () => {
+  const [picture, c] = canvas(W, H);
+  return { picture, c };
+});
+/** The dark gap between the copper jaws is the slot of the box: same size, same place, same turn. In the middle of the way both cameras stand still in front of it, and copper becomes brass and wood. */
 export const intoTheBox = {
-  k: 'fn', lead: 0.62, dur: 1.34,
-  fn: (ctx, u, before, after, t, s) => (u < 0.5 ? runwayToLever(ctx, t, s) : complaints(ctx, t, s)),
+  k: 'fn', ...INTO,
+  fn(ctx, u, before, after, t, s) {
+    const box = s2(lin(0.42, 0.58, u));
+    if (box < 1) runwayToLever(ctx, t, s);
+    if (box === 0) return;
+    if (box === 1) { complaints(ctx, t, s); return; }
+    const { picture, c } = page();
+    complaints(c, t, s);
+    ctx.save();
+    ctx.globalAlpha *= box;
+    ctx.drawImage(picture, 0, 0, W, H);
+    ctx.restore();
+  },
 };
