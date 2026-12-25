@@ -76,8 +76,11 @@ export function plate(w, h, f, stops, { grain = .15, step = 6, seed = 0, coarse 
 let U = 1; export const unit = () => U;
 export function scaled(ctx, x, y, s, fn, rot = 0, flip = false) { const u0 = U; U *= Math.abs(s); ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.scale(flip ? -s : s, s); fn(ctx); ctx.restore(); U = u0; }
 const LENS = [48, 96, 192, 384, 768, 1400];
+// grain sprites are made per colour, and a colour that moves with time makes a new one in every frame: only the ones used last are kept, 400 MB in all
+const grain = new Map(); let grainSize = 0;
+const lately = (k, f) => { let v = grain.get(k); if (v) grain.delete(k); else { v = f(); grainSize += v.width * v.height * 4; } grain.set(k, v); for (const [old, c] of grain) { if (grainSize < 4e8 || old === k) break; grain.delete(old); grainSize -= c.width * c.height * 4; } return v; };
 // ramp sprite: one colour, dense at the left edge, breaking up into stipple towards the right edge
-const ramp = (col, len, hard) => memo(`ramp${col}|${len}|${hard}`, () => { const h = len < 200 ? 512 : 1024, [c, x] = canvas(len, h), im = x.createImageData(len, h), d = im.data, C = hex(col);
+const ramp = (col, len, hard) => lately(`ramp${col}|${len}|${hard}`, () => { const h = len < 200 ? 512 : 1024, [c, x] = canvas(len, h), im = x.createImageData(len, h), d = im.data, C = hex(col);
   for (let X = 0; X < len; X++) { const u = X / (len - 1), p = (1 - u) ** 1.25 * 1.12 - .06; for (let y = 0; y < h; y++) { const n = NC[(y & 1023) * NS + ((X + len * 3) & 1023)] / 255, o = (y * len + X) * 4; d[o] = C[0]; d[o + 1] = C[1]; d[o + 2] = C[2]; d[o + 3] = 255 * clamp(.5 + (p - n) * hard) * clamp((1 - u) * 6); } }
   x.putImageData(im, 0, 0); return freeze(c); });
 // sh(x0, y0, x1, y1, colour, a): a shading step for form(): full colour at (x0, y0), gone in grain at (x1, y1); covers the whole clip on the dense side
@@ -85,12 +88,13 @@ export const sh = (x0, y0, x1, y1, col, a = 1, hard = 2.2) => (ctx) => {
   if (a <= 0) return; const L = Math.hypot(x1 - x0, y1 - y0) || 1, len = LENS.find((l) => l >= L * U * .8) || 1400, r = ramp(col, len, hard), th = r.height / U;
   ctx.save(); ctx.globalAlpha *= a; ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0)); const [ax, ay, bx, by] = seen(ctx);
   if (ax < .6 / U) { ctx.fillStyle = col; ctx.fillRect(ax, ay, .6 / U - ax, by - ay); }
-  if (bx > 0 && ax < L) for (let i = Math.floor(ay / th), e = Math.ceil(by / th); i < e; i++) ctx.drawImage(r, 0, i * th, L, th + .5 / U); ctx.restore();
+  const i0 = Math.floor(ay / th), i1 = Math.ceil(by / th);      // a sheet seen almost from its edge spans millions of tiles in its own space and is less than a line on the screen
+  if (bx > 0 && ax < L && i1 - i0 < 400) for (let i = i0; i < i1; i++) ctx.drawImage(r, 0, i * th, L, th + .5 / U); ctx.restore();
 };
 // seen(ctx): the part of the current user space that is on the canvas, [x0, y0, x1, y1]
 export const seen = (ctx) => { const m = ctx.getTransform(), D = m.a * m.d - m.b * m.c || 1e-9, { width: w, height: h } = ctx.canvas, X = [], Y = []; for (const [p, q] of [[-2, -2], [w + 2, -2], [-2, h + 2], [w + 2, h + 2]]) { X.push((m.d * (p - m.e) - m.c * (q - m.f)) / D); Y.push((m.a * (q - m.f) - m.b * (p - m.e)) / D); } return [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]; };
 // orb(x, y, r, colour, a): radial shading step for form(): full colour in the middle, gone in grain at r. orbIn(…): the other way round (dark rim)
-const radial = (col, S, inv, pow) => memo(`rad${col}|${S}|${inv}|${pow}`, () => { const [c, x] = canvas(S, S), im = x.createImageData(S, S), d = im.data, C = hex(col), R = S / 2;
+const radial = (col, S, inv, pow) => lately(`rad${col}|${S}|${inv}|${pow}`, () => { const [c, x] = canvas(S, S), im = x.createImageData(S, S), d = im.data, C = hex(col), R = S / 2;
   for (let y = 0; y < S; y++) for (let X = 0; X < S; X++) { const q = Math.hypot(X + .5 - R, y + .5 - R) / R, u = inv ? clamp(1 - q) : q, p = clamp(1 - u) ** pow * 1.1 - .05, n = NC[((y + 77) & 1023) * NS + ((X + S) & 1023)] / 255, o = (y * S + X) * 4; d[o] = C[0]; d[o + 1] = C[1]; d[o + 2] = C[2]; d[o + 3] = 255 * clamp(.5 + (p - n) * 2) * (inv ? 1 : clamp((1 - q) * 8)) * clamp(p * 5); }
   x.putImageData(im, 0, 0); return freeze(c); });
 const SZ = [128, 256, 512, 1024]; const pick = (r) => SZ.find((s) => s >= r * U * 1.5) || 1024;
@@ -298,7 +302,7 @@ export function personS(ctx, x, y, h, { t = 0, ph = 0, amp = 0, sit = 0, arms = 
     const kf0 = leg(1, true), kn0 = leg(0, false);
     c.save(); c.translate(lean * -40 + hip[0], bob + D2 - br * .5); c.rotate(lean * .10 + .010 * amp * Math.sin(2 * w));
     const fr = Math.max(kf0[0], kn0[0]) - hip[0], bk2 = Math.min(kf0[0], kn0[0]) - hip[0], sw = 10 * Math.sin(w * 2 - .8) * amp + 3 * Math.sin(t * 1.4), hy = mix(mix(-288, -452, sit), -442, short), fx = mix(mix(104 + Math.max(0, fr - 40) * .55 * amp, 226, sit), 82 + 70 * sit, short), bx = mix(mix(-126 + Math.min(0, bk2 + 20) * .7 * amp - wind * 90, -104, sit), -94, short), A = look.arms || K;
-    const farArm = () => { if (arms === 'box') form(c, limb([[10 - 10 * ho, -764], [mix(60, -6, ho) + lx * .6, -622 + ly * .42], [mix(176, 22, ho) + lx, mix(-566, -486, ho) + ly]], [42, 40, 30]), A[2]); else if (arms === 'down') { const a = Math.sin(w) * amp; form(c, limb([[0, -764], [-6 + a * 70, -616], [22 + a * 128, -486 - Math.abs(a) * 26]], [42, 38, 28]), A[2]); } else if (arms === 'open') { form(c, limb([[14, -764], [120, -660], [mix(190, 268, act), mix(-592, -752, act)]], [42, 38, 27]), A[2]); handShape(c, look, mix(212, 288, act), mix(-592, -776, act), -1.0 * act, 1, 1); } else if (arms === 'desk') form(c, limb([[14, -764], [80, -626], [230, -590]], [42, 38, 27]), A[2]); };
+    const farArm = () => { if (arms === 'box') form(c, limb([[10 - 10 * ho, -764], [mix(60, -6, ho) + lx * .6, -622 + ly * .42], [mix(176, 22, ho) + lx, mix(-566, -486, ho) + ly]], [42, 40, 30]), A[2]); else if (arms === 'down') { const a = Math.sin(w) * amp; form(c, limb([[0, -764], [-6 + a * 70, -616], [22 + a * 128, -486 - Math.abs(a) * 26]], [42, 38, 28]), A[2]); handShape(c, look, 26 + a * 142, -462 - Math.abs(a) * 30, 1.3 - a * .5, 1); } else if (arms === 'open') { form(c, limb([[14, -764], [120, -660], [mix(190, 268, act), mix(-592, -752, act)]], [42, 38, 27]), A[2]); handShape(c, look, mix(212, 288, act), mix(-592, -776, act), -1.0 * act, 1, 1); } else if (arms === 'desk') form(c, limb([[14, -764], [80, -626], [230, -590]], [42, 38, 27]), A[2]); };
     if (bow) {      // he bends from the hip: the skirt of the coat hangs on, the upper body turns forward
       form(c, (q) => blob(q, [[-46, -556], [-92, -452], [bx + sw, hy, 1], [-20, hy + 16], [fx + sw * .6, hy + 4, 1], [90, -440], [74, -556]]), K[0], !f && sh(120, -460, -40, -480, K[2], shade * (1 - front)), !f && sh(0, hy + 26, 0, hy - 170, K[2], shade * .7), !f && l && sh(Math.min(bx, -100) - 4, -560, -46, -560, K[1], l), !f && r && sh(Math.max(fx, 100) + 6, -560, 52, -560, K[1], r)); c.translate(0, -474); c.rotate(bow); c.translate(0, 474); }
     farArm();
