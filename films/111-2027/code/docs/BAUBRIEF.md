@@ -7,8 +7,8 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Hö
 2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht, Schatten, Formen, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
 3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
 4. [MOTION.md](MOTION.md), dein Teil von [shots.md](shots.md), REGELN §13.
-5. **`scenes/hook.mjs` und alles in `lib/`:** Der Hook zeigt, wie dieser Film gezeichnet wird. Sieh dir seine Bilder an (Vorschau und Bogen nennt dir der Auftrag). Die Teile in `lib/` sind für alle da, siehe unten.
-6. [motion-kritik.md](motion-kritik.md), Hook Runde 1: die 15 Muss-Punkte. Jeder davon ist ein Fehler, der dir auch passieren kann.
+5. **`scenes/hook.mjs` und die gemeinsamen Teile in `lib/`:** Der Hook zeigt, wie dieser Film gezeichnet wird. Sieh dir seine Bilder und die der fertigen Stationen an (Vorschau und Bogen nennt dir der Auftrag). Dein Teil soll daneben aussehen wie aus derselben Hand und kein Bild davon wiederholen.
+6. [motion-kritik.md](motion-kritik.md): alle Muss-Punkte an Hook und Stationen. Jeder davon ist ein Fehler, der dir auch passieren kann.
 
 ## Dein Teil
 
@@ -48,18 +48,15 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 | `lib/eye.mjs` | Kamera, die überallhin schaut, auch senkrecht nach oben oder unten; Umriss und Lage fester Dinge | `eye lookAt inside place outline together facing outOfPicture` |
 | `lib/passage.mjs` | für Übergänge: weiche Fahrt ohne Ruck am Anfang und am Ende, gleichmäßiger Zoom von Kreis zu Kreis, Zeiten des nächsten Bildes | `smooth zoomBetween through timesOf` |
 | `lib/sheet.mjs` | halbdurchsichtige Lagen, die sich überlappen, ohne sichtbare Kanten auf einem eigenen Blatt | `onSheet tint` |
+| `lib/mill.mjs` | Mühle aus 1.01: Rad mit Wasser und Scheibe darin, Mehl, Säcke. Teuer, rund 190 ms je Bild | `mill millView sack flourStream ringOnScreen onTheWater` |
+| `lib/clarks_house.mjs` | Clarks Haus bei Nacht mit dem runden flackernden Fenster (1.32), auch der Blick hinein | `clarksHouse candlelight roundWindow houseAt flicker` |
+| `lib/needed.mjs` | Wand aus Scheiben, flach oder vor jeder Kamera, mit dem Umriss eines Menschen als hellem Loch · goldenes Schild NEEDED FOR: (`text: 'SAYING YES'`). `personF` mit `STANDS.you` passt genau ins Loch | `discWall wallBefore personHole outlineAt neededSign STANDS` |
+| `lib/pinned_note.mjs` | Zettel mit Nadel WAITLIST · PINNED COMMENT (3.18) | `pinnedNote needle` |
 
-Die Dateien `lib/hook_*.mjs` gehören nur dem Hook. Du darfst dort nachlesen, wie ein Bild gebaut ist, aber keines davon noch einmal zeigen.
+Die Dateien `lib/hook_*.mjs`, `lib/s1_*.mjs` und `lib/s3_*.mjs` gehören nur ihrem Teil. Du darfst dort nachlesen, wie ein Bild gebaut ist, aber keines davon noch einmal zeigen.
+Lesenswert, wenn du so etwas brauchst: in `lib/s3_teile.mjs` ein Arm, der genau an einem Punkt endet (`armTo`), lange Schatten auf jedem Boden (`longShadow`), ein drehbarer Helm; dazu Licht, das als Front durchs Bild geht, farbiges Licht durch Stoff, eine Kamera genau von oben, ein Blatt, das sich faltet.
 
-**Dinge, die zwei Stationen zeigen.** Wer sie zuerst braucht, zeichnet sie in eine eigene Datei, mit Angaben für Ort, Größe und Zustand und einem Kommentar darüber. Die andere Station nimmt sie von dort und zeichnet sie nicht neu.
-
-| Ding | zeichnet | Datei | braucht auch |
-|---|---|---|---|
-| Mühlrad mit Wasser und Säcken (1.01) | Station 1, als Allererstes | `lib/mill.mjs`: `mill(ctx, { … })`, `sack(ctx, x, y, h, { full, gold, … })` | Station 3 (3.49, bitte zuletzt bauen) |
-| Clarks Haus mit dem runden flackernden Fenster (1.32) | Station 1 | `lib/clarks_house.mjs` | Schluss (S.17, S.25, S.26) |
-| Umriss eines Menschen als helles Loch (3.35), Wand aus Scheiben (3.50), goldenes Schild NEEDED FOR: (3.50, 3.53) | Station 3 | `lib/needed.mjs` | Station 4 (4.17, 4.18) |
-| Zettel mit Nadel WAITLIST · PINNED COMMENT (3.18) | Station 3 | `lib/pinned_note.mjs` | Schluss (S.20) |
-| Haltung des Wartens, Kinn in der Hand (4.14) | Station 4 | `lib/waiting.mjs` | Schluss (S.05) |
+**Ein Ding fehlt noch:** die Haltung des Wartens, Kinn in der Hand (4.14). Station 4 zeichnet sie in `lib/waiting.mjs`, mit Angaben für Ort, Größe und Person und einem Kommentar darüber. Der Schluss nimmt sie von dort (S.05).
 
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
@@ -67,7 +64,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 
 - **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Logos, Porträts.
 - **Gewollt:** große gestaltete Formen, ein Licht, das zur Geschichte gehört, echte Tiefe (3 bis 6 Ebenen), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, ganz nah, Untersicht, über die Schulter), Material und Korn.
-- **Tempo:** Nach jeder Landung mindestens 0,8 s, in denen man das Bild lesen kann. Kurze Sätze sind Beats im laufenden Bild, kein neues Bild.
+- **Tempo:** Im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Übergänge dauern 0,9 bis 1,5 s, danach eine halbe Sekunde ohne neue Hauptbewegung und mindestens 0,8 s zum Lesen. Kurze Sätze sind Beats im laufenden Bild, kein neues Bild.
 
 ## Technik
 - Gezeichnet wird in Canvas 2D mit dem gemeinsamen Bausatz: `import { … } from '../../../../bausatz/index.mjs'`, Hände aus `'../../../../bausatz/hands.mjs'`. Keine eigene Engine, kein 3D, kein Code und kein Motiv aus früheren Filmen, auch nicht als Vorlage lesen. `@napi-rs/canvas` nicht selbst installieren.
@@ -79,25 +76,30 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - **Fahrt mit Umkehr:** Der Zoom kommt genau dort zur Ruhe, wo das Bild wechselt, nur die Drehung läuft weiter.
 - **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
 - **Nichts taucht in einem einzigen Bild auf oder verschwindet so.** `pruefen.py` findet jede solche Stelle in der Vorschau, `pruefen.mjs` nicht. Die häufigsten Ursachen im Hook: Ein Ding neben oder hinter der Linse wird weggelassen, sein Lichtschein füllte aber noch das halbe Bild (erst ausblenden, dann weglassen, siehe `lampRow` in `lib/runway.mjs`). Ein Licht springt an (mindestens 0,2 s). Eine Fahrt kommt einer Fläche zu nah (höchstens 12 % Vergrößerung je Bild, sonst zählt sie als harter Schnitt).
+- **Schnelle Stellen melden:** Was in einem Bild besonders schnell ist, steht in seiner Zeile als `fast: (s) => [[s.w('falls'), s.w('falls') + .4]]`. Dort und in allen Übergängen rechnet der Endrender Bewegungsunschärfe.
+- **Nach einem echten Clip** liegen 0,9 s bis zum nächsten Satz, so lange stünde das letzte Bild des Clips still. `pre: 0.76` an der Zeile danach behebt das. Eigene Öffnungen zwischen zwei Clipbildern enden lassen, sonst meldet `pruefen.mjs` eine falsche `KANTE`.
+- **Schrift** kennt nur Zeichen, die in unseren Schriften stehen. Pfeil, Haken, ≈ und ≤ sind Formen, die du zeichnest, sonst bricht das Programm ab.
+- **Bekannte Sprünge in den Figuren:** `personF` und `headF` von hinten wechseln die Wange, wenn sich der Kopf durch die Mitte dreht, außer `away` ist dort 1. Bei `plane` tauschen Lampen und Leitwerk in einem Bild die Seite, wenn `bank` genau 0 ist. Hände aus `hands.mjs`: Faust und Zeigehand springen leicht um `yaw` 230 und 249, der Griff um 71.
 - **Was drei Bilder lang falsch ist, meldet kein Werkzeug.** Jede Fahrt und jeden Übergang deshalb Bild für Bild ansehen: `python3 ../../../bausatz/streifen.py vorschau.mp4 streifen.jpg --start 61 --from 72 --to 73.5`.
 - **Ein Licht, eine Richtung:** Jeder Schatten im Bild fällt in dieselbe Richtung, auch der von Menschen. Lange, sichtbare Schatten gibt es nur, wenn das Licht hinter oder neben den Dingen steht. Ein Oval unter den Füßen ist kein Schatten. Werkzeug: `castShadow` aus `bausatz/shadow.mjs`.
 - **Menschen sind nie durchsichtig** und liegen nie über einem zweiten Bild. Sie gehen aus dem Bild, oder die Kamera fährt an ihnen vorbei.
 - **Arme** kommen aus der Schulter und enden in einer Hand, die das Ding wirklich hält. Zuerst rechnen, wo der Griff liegt, dann den Menschen so hinstellen, dass er ihn erreicht (`personF` mit `arms: 'hold'` oder `'reach'`, `raise`). Ein Schalter auf vollem YES hat den Griff in 3,4 m Höhe, von der Stufe aus reicht man bis 2,3 m: In 5.11 und 5.24 springt der Hebel das letzte Stück von selbst hinauf.
 - **Jedes Wort im Bild** steht mindestens 0,8 s ganz da, bevor die Kamera losfährt oder etwas davorfliegt, auch Schrift auf bewegten Dingen. Nichts davon liegt unter `y = 885`.
 - **Großes Licht auf vergrößertem Stoff:** `halo(…, { op: 'source-atop' })` in `withUnit(…)`. Eine `plate` nie strecken, sondern in der Größe anlegen, in der man sie sieht.
-- **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig.
+- **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig. Keine neue Leinwand je Bild: eine behalten und mit `ctx.reset()` leeren (nicht mit `clearRect`), sonst räumt der Speicher mitten im Film auf.
 - `T.G('Wort', n)` zählt die Treffer ab 0. Bei `--snap` ist `2.15` die Zeile 2.15; eine Sekunde schreibst du mit drei Stellen: `222.151`.
 - Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.
 - Unter 250 ms je Bild in 1080p.
 - **Speicher:** Ein Programm, das Filmbilder zeichnet, braucht bis 3,5 GB in voller Größe und 1,9 GB in halber. Es arbeiten zwei Agenten auf dem Rechner, also bei dir nie mehr als zwei solche Programme gleichzeitig, `--jobs 2` zählt als zwei. Was länger als zwei Minuten dauert, in Stücken im Hintergrund. Beende nur Programme, die du selbst gestartet hast.
+- **Code entsteht mit Write und Edit**, nicht mit Skripten, die Szenen erzeugen oder umschreiben. Lange reine Zahlenlisten kommen nach `data/`. Die Modell-Sperre prüft das.
 - Nichts ins Netz schreiben, nichts einchecken, keine weiteren Agenten starten. Die Dateien `skript-v6.md`, `kritik-0-fassung-v6.md`, alte `vo-*` und `umbau/` nicht öffnen.
 
 ## Ablauf
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
 2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.001,72.101,72.201,…`.
 3. **Neben die Referenzbilder und neben den Hook legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), dann `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …` und jeden Übergang mit `streifen.py`. Alle Funde beheben. Nach einer Korrektur nur das Stück neu rendern, das sich geändert hat.
+4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), dann `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start … --ausschnitte /tmp/claude-0/sN/spruenge/` (legt die Bilder vor und nach jedem Sprung nebeneinander) und jeden Übergang mit `streifen.py`. Alle Funde beheben, `TEMPO` und `KURZ` ernst nehmen. Nach einer Korrektur nur das Stück neu rendern, das sich geändert hat.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
-**Abgabe:** Dateien, Pfad von Bogen und Vorschau (ganze Station in halber Größe), Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste, Abweichungen von shots.md und MOTION.md (diese Dateien ändert die Hauptsitzung). Keine Selbstbenotung, das macht der Kritiker.
+**Abgabe** als letzte Nachricht und wortgleich als `/tmp/claude-0/sN/bericht.txt`: Dateien, Pfad von Bogen und Vorschau (ganze Station in halber Größe), Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste, Abweichungen von shots.md und MOTION.md (diese Dateien ändert die Hauptsitzung). Keine Selbstbenotung, das macht der Kritiker.
 Dazu `docs/geraeusche-sN.md`: jeder Moment, den man hören würde, eine Zeile je Moment: Zeile und Wort, Versatz in Sekunden, was klingt (Material, schwer oder leicht), wo im Bild (links, Mitte, rechts, nah, fern), wie lange. Daraus entstehen die Geräusche.
