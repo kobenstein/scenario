@@ -1,0 +1,67 @@
+# Renders a film (films/NN-title/code with its own render.mjs) on up to 20 machines at once.
+# Start: change films/NN-title/code/render-job.json on a work branch and push. Fetch and join at home: node tools/cloud_render.mjs fetch films/NN-title/code out.mp4
+# Interview clips are never in the repo, so the ranges in "home" of the job are left out here and rendered at home by fetch.
+name: render-film
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['films/*/code/render-job.json']
+permissions:
+  contents: read
+concurrency:
+  group: render-film-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.p.outputs.code }}
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: tools
+      - id: p
+        run: |
+          job=$(git log -1 --format= --name-only -- 'films/*/code/render-job.json' | grep render-job.json | head -1)
+          git sparse-checkout add "$(dirname "$job")"
+          echo "code=$(dirname "$job")" >> "$GITHUB_OUTPUT"
+          node tools/cloud_render.mjs plan "$(dirname "$job")" >> "$GITHUB_OUTPUT"
+
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            regeln
+            stil/tests/shared/fonts
+            ${{ needs.plan.outputs.code }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          (cd "${{ needs.plan.outputs.code }}" && npm ci --no-audit --no-fund --ignore-scripts) &
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /dev/null &
+          wait; lscpu | grep -E "Model name|^CPU\(s\)"
+      - name: Render
+        run: node tools/cloud_render.mjs part "${{ needs.plan.outputs.code }}" ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.i }}
+          path: part-*.mp4
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
