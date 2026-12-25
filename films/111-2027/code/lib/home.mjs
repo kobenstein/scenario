@@ -1,5 +1,5 @@
-// Your small house, seen from outside.
-import { blob, circlePts, form, halo, limb, P, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
+// Your small house, seen from outside, and the houses of the others, far away.
+import { art, blob, circlePts, form, halo, limb, P, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
 import { hoop } from './ring.mjs';
 
 // ── the house from outside, in metres. Origin on the ground under the middle of its front, y upwards negative ──
@@ -59,4 +59,43 @@ export function smallHouse(ctx, x, y, k, t, { inside, glow = 1, gold = 0 }) {
     form(c, limb([[-3.86, -2.2], [0, -6.06]], [0.05, 0.05]), rgba('#12123f', 0.7));
     form(c, limb([[3.86, -2.2], [0, -6.06]], [0.05, 0.05]), rgba('#12123f', 0.7));
   });
+}
+
+const DOT = 12; // px per metre of these pictures
+/** Somebody else's house in the snow at night, (x, y) = on the ground under its middle, k = px per metre. kind 0 = gable, 1 = long side, 2 = tall and narrow, 3 = the church */
+export function farHouse(ctx, x, y, k, kind = 0) {
+  const picture = art(`far house ${kind}`, 20 * DOT, 20 * DOT, (c) => {
+    c.translate(10 * DOT, 19 * DOT);
+    c.scale(DOT, DOT);
+    const wall = (points) => form(c, points, '#33337a', sh(0, 0.4, 0, -2.6, '#1a1a55', 0.8), sh(5, 0, -1, 0, '#1a1a55', 0.6), sh(-5, -2, -2, -2, '#7a7ccc', 0.6));
+    const roof = (points) => form(c, points, '#dfe6fb', sh(5, -3, -1, -5, '#7387d4', 0.9));
+    const windows = (places, wide = 0.8, high = 1) => {
+      for (const [wx, wy] of places) {
+        halo(c, wx, wy, 2, '#ffb257', 0.7, { grain: 0 });
+        form(c, (q) => q.rect(wx - wide / 2, wy - high / 2, wide, high), P.g1, sh(0, wy + high, 0, wy - high / 2, '#ff9f45', 0.7));
+      }
+    };
+    if (kind === 0) {
+      wall([[-3.4, 0], [-3.4, -3.4], [0, -6.6], [3.4, -3.4], [3.4, 0]]);
+      roof([[-4.1, -2.9], [0, -6.8], [4.1, -2.9], [4.1, -3.7], [0, -7.6], [-4.1, -3.7]]);
+      windows([[-1.4, -1.8], [1.4, -1.8], [0, -4.3]]);
+    } else if (kind === 1) {
+      form(c, (q) => q.rect(2.2, -7, 0.9, 2.4), '#4a4288');
+      wall([[-5, 0], [-5, -3.2], [5, -3.2], [5, 0]]);
+      roof([[-5.7, -3], [-3.9, -6.3], [3.9, -6.3], [5.7, -3]]);
+      windows([[-3.3, -1.7], [-1.1, -1.7], [3.2, -1.7]]);
+    } else if (kind === 2) {
+      wall([[-2.4, 0], [-2.4, -6.2], [0, -8.6], [2.4, -6.2], [2.4, 0]]);
+      roof([[-3, -5.8], [0, -8.8], [3, -5.8], [3, -6.6], [0, -9.6], [-3, -6.6]]);
+      windows([[-0.9, -1.8], [-0.9, -4.6], [1, -4.6]]);
+    } else {
+      wall([[-1, 0], [-1, -4], [6, -4], [6, 0]]);
+      roof([[-1.4, -3.9], [-0.4, -7], [5.2, -7], [6.6, -3.9]]);
+      wall([[-3.4, 0], [-3.4, -9], [-0.4, -9], [-0.4, 0]]);
+      roof([[-3.8, -8.8], [-1.9, -16.4], [0, -8.8]]);
+      windows([[1.4, -2], [3, -2], [4.6, -2]], 0.6, 1.7);
+      windows([[-1.9, -6.8]], 0.9, 1.3);
+    }
+  }, 1);
+  ctx.drawImage(picture, x - 10 * k, y - 19 * k, 20 * k, 20 * k);
 }

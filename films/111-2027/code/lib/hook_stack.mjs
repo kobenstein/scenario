@@ -4,12 +4,12 @@ import {
   art, at, bk, blob, clamp, form, glide, H, halo, lin, memo, mix, mixHex, osc, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye, lookAt, place } from './eye.mjs';
-import { PANE, smallHouse } from './home.mjs';
+import { farHouse, PANE, smallHouse } from './home.mjs';
 import { cityAtNight, cityPlan, mirroredCity } from './hook_city.mjs';
 import { morning } from './hook_morning.mjs';
 import { smooth, timesOf, zoomBetween } from './passage.mjs';
 import { plane, WINDOW, windowAt } from './plane.mjs';
-import { holding, levelAt, LEVELS, skyRing, underTheStack } from './ring.mjs';
+import { holding, levelAt, LEVELS, skyRing, underTheStack, WALL } from './ring.mjs';
 import { measure, rolling } from './signs.mjs';
 import { cloudSea, dusk } from './sky.mjs';
 import { firFromBelow, firTree } from './trees.mjs';
@@ -46,12 +46,14 @@ const woods = LAND.map(({ line, trees = 0, high = 0 }, layer) => {
   }).filter(({ x }) => layer !== 3 || x < 12 || x > 88) // “1 year for you” stands there
     .sort((one, other) => one.x - other.x);
 });
-/** Your own city lies far out in the valley */
+/** Your own city begins right behind your hill: houses on the next two slopes, [x, kind] … */
+const HOUSES = { 2: [[-132, 1], [-118, 0], [-104, 2], [-66, 0], [-52, 3], [-38, 1], [24, 1], [39, 0], [54, 2], [104, 1], [119, 0], [133, 2]], 3: [[-79, 0], [-64, 1], [-49, 2], [96, 0]] };
+/** … and lights far out on both sides */
 const town = () => memo('town in the valley', () => {
   const random = prng(49);
-  return Array.from({ length: 170 }, () => {
+  return Array.from({ length: 330 }, (_, i) => {
     const spread = (random() + random() + random()) / 1.5 - 1;
-    return { x: 215 + 95 * spread, y: 3 + 9 * random() ** 2 * (1 - Math.abs(spread)), size: 0.5 + random(), phase: random() * 7 };
+    return { x: (i % 2 ? 205 : -165) + 115 * spread, y: 3 + 9 * random() ** 2 * (1 - Math.abs(spread)), size: 0.5 + random(), phase: random() * 7 };
   });
 });
 
@@ -63,8 +65,10 @@ function valley(ctx, see, t, line, { gold = 0, cyan = 0, k }) {
     if (crest[3] < 1 || crest[1] > H + 80) return;
     const reach = 15 * crest[2] + 34;
     if (layer === 1) {
-      const [x, y] = see([215, 5, 420]);
-      halo(ctx, x, y, 300, P.amber, 0.5, { flat: 0.3 });
+      for (const side of [-165, 205]) {
+        const [x, y] = see([side, 5, 420]);
+        halo(ctx, x, y, 360, P.amber, 0.5, { flat: 0.3 });
+      }
       for (const { x: tx, y: ty, size, phase } of town()) {
         const [px, py] = see([tx, ty, 420]);
         ctx.fillStyle = rgba(P.g1, Math.round((0.6 + 0.4 * Math.sin(t * 2 + phase)) * 12) / 12);
@@ -74,6 +78,10 @@ function valley(ctx, see, t, line, { gold = 0, cyan = 0, k }) {
     for (const { x, y, high, seed } of woods[layer]) {
       const [px, py, pk] = see([x, y, z]);
       if (px > -80 && px < W + 80) firTree(ctx, px, py, high * pk, { seed, tone: mixHex('#141c58', tone, 0.35), lit });
+    }
+    for (const [x, kind] of HOUSES[layer] ?? []) {
+      const [px, py, pk] = see([x, heightAt(heights, x) - 0.5, z]);
+      if (px > -160 && px < W + 160) farHouse(ctx, px, py, pk, kind);
     }
     hillLine(ctx, see, z, heights, line, tone, sh(W / 2, crest[1] - 6, W / 2, crest[1] + reach, lit, 0.8), sh(W / 2, crest[1] + 2.6 * reach, W / 2, crest[1] + 0.7 * reach, '#262f86', 0.7));
   });
@@ -92,7 +100,7 @@ function valley(ctx, see, t, line, { gold = 0, cyan = 0, k }) {
 const lastLook = (s) => art('bedroom through the window', 640, 360, (c) => {
   c.scale(1 / 3, 1 / 3);
   const times = timesOf(s, 'H.05', 'H.06');
-  morning(c, times.b + 0.9, times);
+  morning(c, times.b + 0.9, times, { evening: 1 });
 }, 1);
 
 // ── the times ──
@@ -123,12 +131,38 @@ function angleOf(i, t, times) {
   }
   return 0.9 + i * 2.4 - flown(t, times.circle, 0.42 * (1 + 0.16 * Math.sin(i * 2.2)));
 }
-/** A plane on a ring: it flies along the tangent and leans into the turn */
-const onRing = (angle, { r, y }, bank = 0.24) => place({ at: [r * Math.cos(angle), y, r * Math.sin(angle)], heading: angle - Math.PI / 2, bank, size: TOY });
 const LIFT = 0.3; // it flies a little above its ring
+const SWING = 1.05; // seconds from the edge of the picture into the ring
+/** When the plane on ring i has reached it: one after the other */
+const joins = (i, times) => times.circle - 0.2 + SWING + 0.045 * (i - 1);
+/**
+ * The plane on ring i at time t: it comes out from behind the wood, swings into its ring and circles there. r = radius, y = height of its flight.
+ * null as long as it is still outside the picture.
+ */
+function flightOf(i, t, times, { r, y }, bank = 0.24) {
+  const on = (time) => { const angle = angleOf(i, time, times); return [r * Math.cos(angle), r * Math.sin(angle)]; };
+  const there = joins(i, times);
+  if (t >= there) return place({ at: [on(t)[0], y, on(t)[1]], heading: angleOf(i, t, times) - Math.PI / 2, bank, size: TOY });
+  const share = 1 - (there - t) / SWING;
+  if (share <= 0) return null;
+  const end = on(there);
+  const heading = angleOf(i, there, times) - Math.PI / 2;
+  const ahead = [Math.cos(heading), Math.sin(heading)];
+  const edge = (y - 1.6) * (1100 / 660); // so far out it is hidden, seen from the ground
+  const side = Math.abs(ahead[0]) < 0.35 ? Math.sign(end[0]) : -Math.sign(ahead[0]);
+  const bow = 0.45 * edge;
+  const bend = end.map((value, n) => value - ahead[n] * bow); // from here on it flies straight into the ring
+  const start = [side * edge, clamp(bend[1] - ahead[1] * 0.3 * edge, -0.4 * edge, 0.4 * edge)];
+  const arrives = (0.42 * r * SWING) / (2 * bow); // no faster than it circles afterwards
+  const way = share * share * (3 - 2 * share) + 2.1 * share * (1 - share) ** 2 - arrives * share * share * (1 - share);
+  const at = start.map((value, n) => (1 - way) ** 2 * value + 2 * way * (1 - way) * bend[n] + way * way * end[n]);
+  const [first, last] = [start.map((value, n) => bend[n] - value), end.map((value, n) => value - bend[n])];
+  const turn = (first[1] * last[0] - first[0] * last[1]) / (Math.hypot(...first) * Math.hypot(...last)); // above 0 to the right
+  return place({ at: [at[0], y, at[1]], heading: Math.atan2(mix(first[1], last[1], way), mix(first[0], last[0], way)), bank: mix(0.6 * turn * Math.sin(Math.PI * way), bank, way ** 3), size: TOY });
+}
 function yourFlight(t, times) {
   const { r, y, w } = levelAt(1, 1);
-  return onRing(angleOf(1, t, times), { r: r - w / 2, y: y + LIFT }, 0.16 + 0.02 * osc(t, 1, 1, 0.8));
+  return flightOf(1, t, times, { r: r - w / 2, y: y + LIFT }, 0.16 + 0.02 * osc(t, 1, 1, 0.8));
 }
 
 // Where the camera is beside your plane, and where it looks, both in metres of the plane [ahead, up, right]. It never stops: past the nose, up to your window, in the end through the glass.
@@ -164,30 +198,39 @@ export function tenOverYou(ctx, t, s, { cam = stackCamera(t, s), inside = null }
   const lit = (i) => at(t, litAt(i, times), 0.22, s2);
   if (away === 0) fromTheGround(ctx, t, s, { see, up, times, line, lit, inside });
   else cloudSea(ctx, see, t, line, { high: 0.55 });
-  if (up > 0.5 && away < 0.4) {
+  const wood = () => {
+    if (up <= 0.5 || away >= 0.4) return;
     for (const [round, far, high, seed] of TOPS) firFromBelow(ctx, see, [far * Math.cos(round), -1, far * Math.sin(round)], high, { seed, tone: '#0b1248', lit: '#3f74dc', floors: 14 });
-  }
+  };
+  if (away > 0) wood();
   const passed = clamp((away - 0.3) / 0.35);
   holding(ctx, see, t, {
     up, lit,
     levels: away > 0 ? [2, 3, 4, 5, 6, 7, 8, 9] : undefined,
     there: (i) => at(t, litAt(i, times) - 0.05, 0.16, s2) * (1 - passed),
-    moving: (i) => at(t, times.circle + 0.05 * (i - 1), 0.35, s2) * (i === 1 ? 1 - clamp(away * 3) : 1 - passed),
+    moving: (i) => at(t, joins(i, times) - 0.12, 0.35, s2) * (i === 1 ? 1 - clamp(away * 3) : 1 - passed), // the light it drags along its ring
     angle: (i) => angleOf(i, t, times),
-    craft: (i, angle, ring) => { if (i > 1) plane(ctx, see, onRing(angle, { ...ring, y: ring.y + LIFT }), { t: t + i, bright: 1, fin: P.c2, finLight: P.c0 }); },
   });
+  for (const i of [9, 8, 7, 6, 5, 4, 3, 2]) {
+    const { r, y, w } = levelAt(i, up);
+    const flight = passed < 1 && flightOf(i, t, times, { r: r - w / 2, y: y + LIFT });
+    if (!flight) continue;
+    ctx.save();
+    ctx.globalAlpha *= 1 - passed;
+    plane(ctx, see, flight, { t: t + i, bright: 1, fin: P.c2, finLight: P.c0 });
+    ctx.restore();
+  }
   if (away > 0) { // your ring gets as thin as a track in the sky
     const { y, r, w } = levelAt(1, 1);
     const thin = mix(w, 0.035, s2(lin(0.1, 0.9, away)));
     skyRing(ctx, see, { at: [0, y, 0], r: r - w / 2 + thin / 2, w: thin, a: mix(1, 0.7, away) });
   }
   labels(ctx, t, times, see, lit, up, away);
-  if (t > times.circle) {
-    ctx.save();
-    ctx.globalAlpha *= at(t, times.circle, 0.35, s2);
-    plane(ctx, see, yourFlight(t, times), { t, bright: 1 - s2(lin(0.45, 0.95, away)), who: (i, side) => (i === YOU && side > 0 ? 'you' : i % 4 === 1 ? 'nobody' : 'somebody'), mirrors: (i, side) => (i === YOU && side > 0 ? mirroredCity(t, s) : null) });
-    ctx.restore();
+  const yours = yourFlight(t, times);
+  if (yours) {
+    plane(ctx, see, yours, { t, bright: 1 - s2(lin(0.45, 0.95, away)), who: (i, side) => (i === YOU && side > 0 ? 'you' : i % 4 === 1 ? 'nobody' : 'somebody'), mirrors: (i, side) => (i === YOU && side > 0 ? mirroredCity(t, s) : null) });
   }
+  if (away === 0) wood(); // the planes come out from behind it
   if (up < 0.6) snow(ctx, t, { amount: 0.5, wind: -20, near: false, a: 0.8 * (1 - up / 0.6) * lin(700, 300, see([0, 0, 0])[2]) });
 }
 // The tops of the wood around us when we look up: direction, distance, height, kind. Most of them stand at the left and at the right.
@@ -208,7 +251,7 @@ function fromTheGround(ctx, t, s, { see, up, times, line, lit, inside }) {
   const [hx, hy, k, deep] = see([0, 0, 0]);
   valley(ctx, see, t, line, { gold: landed * (1 - up), cyan: lit(0) * (1 - gold), k });
   const height = mix(LEVELS[0].y, 0.35, fall);
-  const mine = { at: [0, height, 0], r: 8.2, w: mix(0.8, 1.1, gold), lit: Math.max(lit(0), gold), a: lit(0) };
+  const mine = { at: [0, height, 0], r: 8.2, w: mix(0.8, 1.1, gold), tall: WALL * (1 - up), lit: Math.max(lit(0), gold), a: lit(0) };
   const showHouse = deep > 0.4 && hy - 7.4 * k < H + 40; // its chimney is the last thing to leave the picture
   if (showHouse) {
     if (gold > 0.5) skyRing(ctx, see, { ...mine, part: 'back', tone: 'gold' });
@@ -216,7 +259,7 @@ function fromTheGround(ctx, t, s, { see, up, times, line, lit, inside }) {
       gold: landed,
       inside: inside ?? ((c) => c.drawImage(lastLook(s), -PANE.w / 2, -PANE.h / 2, PANE.w, PANE.h)),
     });
-    halo(ctx, hx, hy + PANE.y * k, 3.6 * k, P.g1, 0.55 * lin(420, 110, k)); // close by we look through the glass, not into its glare
+    halo(ctx, hx, hy + PANE.y * k, 3.6 * k, P.g1, 0.5 * lin(230, 90, k)); // close by we look through the glass, not into its glare
   }
   // the ring that comes down to you changes its colour on the way
   if (showHouse || height > 5) {
@@ -261,7 +304,8 @@ function labels(ctx, t, times, see, lit, up, away) {
     const [, bottom] = point(mix(LEVELS[0].y, LEVELS[1].y, leaves));
     const [, top] = point(mix(mix(LEVELS[0].y, LEVELS[1].y, leaves), LEVELS[9].y, clamp((count - 1) / 9)));
     measure(ctx, side, top, bottom, { ticks: LEVELS.map(({ y }) => point(y)[1]), colour: P.c1, a: shown * (1 - tilt), wide: 4 * size, stroke: 30 * size });
-    type(ctx, 'YEARS FOR THE MACHINES', side + 52 * size, mix(first, last, 0.5) + 158 * size, { size: 34 * size, font: 'sans', weight: 700, sp: 0.14, color: P.c1, a: shown * (1 - tilt) });
+    // this belongs to the ten: it goes when one of them leaves
+    type(ctx, 'YEARS FOR THE MACHINES', side + 52 * size, mix(first, last, 0.5) + 158 * size, { size: 34 * size, font: 'sans', weight: 700, sp: 0.14, color: P.c1, a: shown * (1 - tilt) * (1 - at(t, times.sinks, 0.24, s2)) });
   }
   const middle = s2(lin(0.1, 0.85, up));
   const high = mix(330 * size, 205, middle);
@@ -294,7 +338,7 @@ export const outOfTheWindow = {
       cam: { up: 0, away: 0, see: near },
       inside: size > 90 ? (c) => scaled(c, 0, 0, PANE.w / W, (room) => {
         room.translate(-W / 2, -H / 2);
-        before(room);
+        morning(room, t, s, { evening: smooth(0, 0.45, u) }); // a whole day goes by while we leave
       }) : null,
     });
   },

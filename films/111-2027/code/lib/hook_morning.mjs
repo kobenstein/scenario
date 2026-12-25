@@ -1,6 +1,6 @@
 // H.05 · You sleep behind closed curtains, they open, the sun stands behind you, you stretch, and a first grader pulls at your blanket.
 import {
-  art, at, blob, c3o, canvas, castShadow, circlePts, clamp, form, H, halo, limb, lin, memo, mix, orb, osc, P, plate, prng, rgba, ring, s2, scaled, sh, spring, stage, W,
+  art, at, blob, c3o, canvas, castShadow, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, osc, P, plate, prng, rgba, ring, s2, scaled, sh, spring, stage, W,
 } from '../../../../bausatz/index.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
 import { carView, dropOff, LAMP } from './hook_car.mjs';
@@ -19,13 +19,28 @@ const PANE = { x: 846, y: -80, w: 604, h: 486 };
 // ── the room, everything that does not move ──
 const sky = () => memo('morning sky', () => plate(PANE.w, PANE.h, (x, y) => clamp(0.1 + (0.95 * y) / PANE.h - 0.16 * Math.abs(x + PANE.x - SUN.x) / PANE.w),
   [[0, '#4f66cf'], [0.3, '#8f86dc'], [0.55, '#f0a08e'], [0.8, '#ffb765'], [1, '#ffcf7e']], { grain: 0.3, seed: 31 }));
-/** What we see through the window: the sky, the sun, and hills with a few trees */
-function view(c) {
+/** What we see through the window: the sky, the sun, and two hills. sets 0..1 = the sun goes down behind them */
+function view(c, sets = 0) {
   c.drawImage(sky(), PANE.x, PANE.y);
-  halo(c, SUN.x, SUN.y, 330, P.g1, 0.55);
-  form(c, circlePts(SUN.x, SUN.y, SUN.r, 90), P.g0);
+  if (sets > 0) form(c, (q) => q.rect(PANE.x, PANE.y, PANE.w, PANE.h), rgba('#1c1f6b', 0.9 * sets), sh(0, 420, 0, 120, '#e0705f', 0.7 * sets));
+  const y = SUN.y + 262 * sets;
+  halo(c, SUN.x, y, 330, P.g1, 0.55 * (1 - 0.6 * sets));
+  form(c, circlePts(SUN.x, y, SUN.r, 90), mixHex(P.g0, '#ffb45c', sets));
   form(c, (q) => blob(q, [[840, 420, 1], [840, 352], [960, 330], [1090, 356], [1240, 318], [1380, 340], [1460, 326], [1460, 420, 1]]), '#b58fc8', sh(960, 300, 1010, 390, '#ffe0b0', 0.95));
   form(c, (q) => blob(q, [[840, 420, 1], [840, 384], [930, 376], [1040, 392], [1180, 372], [1330, 388], [1460, 366], [1460, 420, 1]]), '#6d5aa8', sh(1000, 356, 1020, 404, '#ffc18a', 0.9));
+  if (sets > 0) form(c, (q) => blob(q, [[840, 420, 1], [840, 352], [960, 330], [1090, 356], [1240, 318], [1380, 340], [1460, 326], [1460, 420, 1]]), rgba('#241f66', 0.8 * sets));
+}
+/** The view with the bars of the window in front of it */
+function pane(c, sets = 0) {
+  c.save();
+  c.beginPath();
+  c.rect(PANE.x, PANE.y, PANE.w, PANE.h);
+  c.clip();
+  view(c, sets);
+  c.restore();
+  const bar = (x, y, w, h) => form(c, (q) => q.rect(x, y, w, h), mixHex('#b98bb0', '#7a4a6e', sets), sh(x, y, x + Math.min(w, 60) * 0.7, y, mixHex('#fff0d0', '#ffb978', sets), 0.9));
+  bar(PANE.x + PANE.w / 2 - 9, PANE.y, 18, PANE.h);
+  bar(PANE.x, 88, PANE.w, 15);
 }
 
 const wallPlate = () => memo('morning wall', () => plate(2160, 800, (x, y) => {
@@ -73,15 +88,7 @@ const room = () => art('morning room', W, H, (c) => {
   scaled(c, 1700, 132, 0.92, drawing, 0.03);
   // window: reveal, view, bars
   form(c, (q) => q.rect(PANE.x - 26, PANE.y - 20, PANE.w + 52, PANE.h + 44), '#f0d3c4', sh(PANE.x + PANE.w + 30, 0, PANE.x + PANE.w - 40, 0, '#a978a8', 0.9), sh(PANE.x - 30, 200, PANE.x + 60, 200, '#fff3d8', 0.8));
-  c.save();
-  c.beginPath();
-  c.rect(PANE.x, PANE.y, PANE.w, PANE.h);
-  c.clip();
-  view(c);
-  c.restore();
-  const bar = (x, y, w, h) => form(c, (q) => q.rect(x, y, w, h), '#b98bb0', sh(x, y, x + Math.min(w, 60) * 0.7, y, '#fff0d0', 0.9));
-  bar(PANE.x + PANE.w / 2 - 9, PANE.y, 18, PANE.h);
-  bar(PANE.x, 88, PANE.w, 15);
+  pane(c);
   form(c, (q) => q.rect(PANE.x - 52, PANE.y + PANE.h, PANE.w + 104, 26), '#d9a8a8', sh(0, PANE.y + PANE.h - 2, 0, PANE.y + PANE.h + 16, '#fff6dc', 0.95), sh(1520, 0, 1250, 0, '#7a5596', 0.8));
 }, 1);
 
@@ -110,6 +117,7 @@ const dayAt = (t, { opens }) => at(t, opens + 0.02, 0.5, s2);
 const MEET = 1174; // where the two halves touch
 const FOLDS = 8;
 const DUSK = '#130c3c'; // lies over everything as long as the curtains are closed
+const LAMPLIGHT = '#7d3520'; // and this one when only the lamp on the table burns
 /** One half: side −1 = left. Its lower end follows a little late. */
 function curtain(c, side, t, times) {
   const outer = side < 0 ? 650 : 1646;
@@ -131,19 +139,21 @@ function curtain(c, side, t, times) {
   }
 }
 /** Both halves. While they are closed, what shines behind them is a round glow in the cloth. behind = where it shines, in the picture of the room */
-function curtains(ctx, t, times, behind = SUN) {
+function curtains(ctx, t, times, behind = SUN, evening = 0) {
   const dusk = 1 - dayAt(t, times);
   const closed = closedAt(t, times);
   const draw = (c) => {
     curtain(c, -1, t, times);
     curtain(c, 1, t, times);
   };
-  if (dusk <= 0) {
+  if (dusk <= 0 && evening <= 0) {
     draw(ctx);
     return;
   }
   onSheet(ctx, 'curtains', (c) => {
     draw(c);
+    tint(c, LAMPLIGHT, 0.5 * evening);
+    if (dusk <= 0) return;
     tint(c, DUSK, 0.52 * dusk);
     const { x, y, r } = behind;
     const inCloth = { op: 'source-atop', grain: 0.22 }; // the light stays in the cloth
@@ -159,6 +169,7 @@ function curtains(ctx, t, times, behind = SUN) {
   }
 }
 
+const LAMP_ON_THE_TABLE = { x: S.X(2.52, 1.45), y: S.Y(0.56, 1.45) - 102 }; // middle of its shade
 const BLANKET = ['#e79c2b', '#fff2b8', '#8c4316'];
 const SHEET = ['#cbb8e2', '#fffaf0', '#7d68ae'];
 
@@ -363,11 +374,12 @@ function herShadow(ctx, X, Z, pose, day) {
   });
 }
 
-/** The whole picture. s = the times of H.05 */
-export function morning(ctx, t, s) {
+/** The whole picture. s = the times of H.05 · evening 0..1 = the sun goes down in the window, the lamp on the table goes on */
+export function morning(ctx, t, s, { evening = 0 } = {}) {
   const times = plan(s);
   const { wake, comes, there, tugs } = times;
-  const day = dayAt(t, times);
+  const dark = 1 - dayAt(t, times);
+  const day = (1 - dark) * (1 - evening);
   const up = t < wake ? 0 : clamp(spring(t - wake, 1.05, 5.2), 0, 1.04);
   const stretch = at(t, wake + 0.14, 0.42, s2) * (1 - at(t, there - 0.1, 0.34, s2));
   const pull = tugs.reduce((sum, time) => sum + ring(t - time, 1.7, 5.4), 0); // every tug snaps back a little
@@ -381,6 +393,7 @@ export function morning(ctx, t, s) {
   ctx.scale(drift, drift);
   ctx.translate(-MIDDLE[0], -MIDDLE[1]);
   ctx.drawImage(room(), 0, 0, W, H);
+  if (evening > 0) pane(ctx, evening);
   if (day > 0) {
     ctx.save();
     ctx.globalAlpha *= day;
@@ -388,15 +401,16 @@ export function morning(ctx, t, s) {
     halo(ctx, SUN.x, SUN.y, 430 + 14 * osc(t, 1, 3, 1.4), P.g1, 0.26); // the sun is alive: its glow breathes over the bars
     ctx.restore();
   }
-  if (day < 1) {
+  for (const [colour, alpha] of [[DUSK, 0.52 * dark], [LAMPLIGHT, 0.46 * evening]]) {
+    if (alpha <= 0) continue;
     ctx.beginPath(); // the wall and the floor lie in the dark, the window does not
     ctx.rect(-60, -60, W + 120, H + 120);
     ctx.rect(PANE.x, PANE.y, PANE.w, PANE.h);
-    ctx.fillStyle = rgba(DUSK, 0.52 * (1 - day));
+    ctx.fillStyle = rgba(colour, alpha);
     ctx.fill('evenodd');
-    halo(ctx, SUN.x, SUN.y, 620, P.g3, 0.3 * (1 - day));
   }
-  curtains(ctx, t, times);
+  if (dark > 0) halo(ctx, SUN.x, SUN.y, 620, P.g3, 0.3 * dark);
+  curtains(ctx, t, times, SUN, evening);
 
   const taken = at(t, there + 0.08, 0.3, s2);
   const back = 240 * gained; // step by step she goes backwards with the blanket
@@ -410,12 +424,19 @@ export function morning(ctx, t, s) {
   if (day < 1) {
     onSheet(ctx, 'bed', (c) => {
       bed(c);
-      tint(c, DUSK, 0.48 * (1 - day));
+      tint(c, DUSK, 0.48 * dark);
+      tint(c, LAMPLIGHT, 0.26 * evening);
     });
   } else {
     bed(ctx);
   }
   shafts(ctx, t, day);
+  if (evening > 0) {
+    const { x, y } = LAMP_ON_THE_TABLE;
+    halo(ctx, x - 60, y + 40, 900, '#ff8a34', 0.6 * evening);
+    halo(ctx, x, y, 330, P.g2, 0.6 * evening);
+    form(ctx, [[x - 36, y - 44], [x + 36, y - 44], [x + 58, y + 44], [x - 58, y + 44]], rgba(P.g0, evening));
+  }
   if (t > comes) {
     // where she is: she runs in from behind us and stops beside the bed
     const run = clamp((t - comes) / (there - comes));

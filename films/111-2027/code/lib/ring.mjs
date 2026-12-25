@@ -151,12 +151,18 @@ function slab(see, at, outer, inner, from, to, count = 96) {
   return [...line(outer), ...line(inner).reverse()];
 }
 
+/** The upright wall of a ring between two angles, from its lower edge up to its upper one */
+function wall(see, [x, y, z], radius, tall, from, to) {
+  const line = (height) => Array.from({ length: 49 }, (_, i) => see(onRing([x, height, z], radius, mix(from, to, i / 48)))).filter((point) => point[3] > Math.min(0.4, 1.5 * see.near));
+  return [...line(y + tall / 2), ...line(y - tall / 2).reverse()];
+}
+
 /**
- * A ring that lies flat in the air and glows. at = its middle in metres, r = radius, w = width of its band
+ * A ring that lies flat in the air and glows. at = its middle in metres, r = radius, w = width of its band, tall = height of its wall: a ring at the height of our eyes is a bar instead of nothing
  * part: 'all' | 'back' | 'front' = the half behind or in front of what stands in its middle
  * tone: 'cyan' | 'gold', lit 0..1
  */
-export function skyRing(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, part = 'all', tone = 'cyan', lit = 1, a = 1 } = {}) {
+export function skyRing(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, tall = 0, part = 'all', tone = 'cyan', lit = 1, a = 1 } = {}) {
   if (a <= 0) return;
   const [deep, base, light, glow] = tone === 'gold' ? [P.g4, P.g2, P.g0, P.g2] : [P.c3, P.c2, P.c0, P.c2];
   const [from, to] = { all: [0, TURN], back: [0, Math.PI], front: [Math.PI, TURN] }[part];
@@ -176,12 +182,16 @@ export function skyRing(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, part = 'all
     }
     ctx.restore();
   }
-  const body = slab(see, at, r, r - w, from, to);
-  form(ctx, body, mixHex(deep, base, lit),
+  const shading = [
     sh(right[0], right[1], mix(right[0], left[0], 0.75), left[1], deep, 0.75),
-    sh(mix(left[0], right[0], -0.03), left[1], mix(left[0], right[0], 0.5), right[1], light, 0.35 + 0.6 * lit));
+    sh(mix(left[0], right[0], -0.03), left[1], mix(left[0], right[0], 0.5), right[1], light, 0.35 + 0.6 * lit)];
+  const fromBelow = see(onRing(at, r, TURN / 4))[1] > see(onRing(at, r, -TURN / 4))[1];
+  const face = [at[0], at[1] + (fromBelow ? -0.5 : 0.5) * tall, at[2]]; // the side that looks at us
+  if (tall > 0 && part !== 'front') form(ctx, wall(see, at, r - w, tall, 0, Math.PI), mixHex(deep, base, 0.6 * lit), ...shading);
+  form(ctx, slab(see, face, r, r - w, from, to), mixHex(deep, base, lit), ...shading);
   // the inner edge is the brightest line
-  form(ctx, slab(see, at, r - w * 0.82, r - w, from, to), mixHex(base, light, 0.4 + 0.6 * lit));
+  form(ctx, slab(see, face, r - w * 0.82, r - w, from, to), mixHex(base, light, 0.4 + 0.6 * lit));
+  if (tall > 0 && part !== 'back') form(ctx, wall(see, at, r, tall, Math.PI, TURN), mixHex(deep, base, lit), ...shading);
   ctx.restore();
 }
 
@@ -219,37 +229,31 @@ export const flightAngle = (i, t, speed = 0.42) => {
 
 /** Height, radius and width of level i of the holding pattern over your house (metres) */
 export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ y: 9.3 + i * 2.55, r: 8.2, w: 0.8 }));
+export const WALL = 0.34;
 /** The same rings for somebody who stands under them (up 1): thinner, and the higher the smaller, so that all nine can be counted */
-export const levelAt = (i, up = 0) => ({ y: LEVELS[i].y, r: LEVELS[i].r - 0.3 * up * Math.max(0, i - 1), w: mix(LEVELS[i].w, 0.3, up) });
+export const levelAt = (i, up = 0) => ({ y: LEVELS[i].y, r: LEVELS[i].r - 0.3 * up * Math.max(0, i - 1), w: mix(LEVELS[i].w, 0.3, up), tall: WALL * (1 - up) });
 
 /** The camera of that picture. up 0 = we stand on the next hill and see the whole stack from the side … 1 = we stand under it and look straight up */
 export function underTheStack(up, { drift = 0, f = 1500 } = {}) {
   const angle = up * (Math.PI / 2 - 0.03);
   const away = mix(66, 23.5, Math.sin(angle) ** 0.8);
-  const middle = mix(17, 25.1, up);
+  const middle = mix(18.2, 25.1, up); // from the side our eyes are between two rings, never level with one
   return eye({ at: [drift, Math.max(1.6, middle - away * Math.sin(angle)), -away * Math.cos(angle)], pitch: angle, f: mix(f, 660, up), cy: mix(470, H / 2, up) });
 }
 
 /**
  * The holding pattern: nine cyan rings one above the other, on every one circles a plane, far away a light.
  * levels = numbers of the rings, up = see levelAt, there(i) 0..1 = how much of ring i can be seen, moving(i) 0..1 = how much of its light, angle(i) = where it is
- * craft(i, angle, level) draws the plane itself, if we are near enough to see one
  */
-export function holding(ctx, see, t, { x = 0, z = 0, up = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = () => 1, lit = () => 1, there = () => 1, angle = (i) => flightAngle(i, t), part = 'all', size = 1, craft = null } = {}) {
+export function holding(ctx, see, t, { x = 0, z = 0, up = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = () => 1, lit = () => 1, there = () => 1, angle = (i) => flightAngle(i, t), part = 'all', size = 1 } = {}) {
   // From below the highest ring lies farthest away, so it goes first
   const order = [...levels].sort((one, other) => other - one);
   for (const i of order) {
-    const { y, r, w } = levelAt(i, up);
-    skyRing(ctx, see, { at: [x, y, z], r, w, lit: lit(i), a: there(i), part });
+    const { y, r, w, tall } = levelAt(i, up);
+    skyRing(ctx, see, { at: [x, y, z], r, w, tall, lit: lit(i), a: there(i), part });
   }
   for (const i of order) {
     const { y, r, w } = levelAt(i, up);
-    circling(ctx, see, { at: [x, y, z], r, w: craft ? 0.8 * w : w, angle: angle(i), a: moving(i), size });
-    if (craft && moving(i) > 0) {
-      ctx.save();
-      ctx.globalAlpha *= moving(i);
-      craft(i, angle(i), { x, y, z, r: r - w / 2 });
-      ctx.restore();
-    }
+    circling(ctx, see, { at: [x, y, z], r, w, angle: angle(i), a: moving(i), size });
   }
 }
