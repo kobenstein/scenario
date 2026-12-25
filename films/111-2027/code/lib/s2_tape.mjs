@@ -1,10 +1,14 @@
 // The recipe: a paper tape with the letters A C G T on it, on any way through the picture. It comes out of the spot on the skin (2.02), winds round the ampoule (2.03), lies wet in the rain (2.27) and runs out of the disc (2.30).
-import { art, clamp, form, mix, mixHex, P, prng, rgba, trace, type } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, memo, mix, mixHex, P, prng, rgba, trace, type } from '../../../../bausatz/index.mjs';
 
 /** Letter number i of the recipe. The first eight are the ones that can be read in the spot: A C G T T A G C */
 export const letterAt = (i) => {
   if (i >= 0 && i < 8) return 'ACGTTAGC'[i];
-  return 'ACGT'[Math.floor(prng((((i * 7919) % 100003) + 100003) % 100003)() * 4)];
+  const all = memo('the whole recipe', () => {
+    const random = prng(1914);
+    return Array.from({ length: 4099 }, () => 'ACGT'[Math.floor(random() * 4)]);
+  });
+  return all[((i % all.length) + all.length) % all.length];
 };
 const BOX = [110, 130];
 /** One letter as a frozen picture, so that hundreds of them cost nothing */
