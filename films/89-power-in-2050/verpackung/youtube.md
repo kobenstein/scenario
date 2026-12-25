@@ -27,7 +27,7 @@
 - Untertitel eingebrannt (Prüfung 3/3, 385 Zeilen mit Clip-Wortlaut); `.srt` nicht per API (403, Token ohne Untertitel-Recht), liegt in Drive „#89 …/1 Film“ für Studio
 - Ton −14,0 LUFS, True Peak −1,2 dBFS, LRA 3,7 · Pop-Check (§13.15) ohne offene Funde · `calm.py` OK
 - Master sha256 b4820b8816e8815eb2e24bcb23c600691fa0638f8e3c19bbef64bb9d9bd64f33 (1.330.529.922 B, 1080p30)
-- Sicherung: fal, 15 Teile (je 32 Byte ftyp-Kopf + Stück des Masters, alle per Download und sha256 geprüft, zusammengesetzt = Master-sha256); Teile-Liste im Vorschau-Raum unter films/89/v2/master-parts.json; in Drive „#89 …/1 Film“ ein Platzhalter mit Wiederherstellungsbefehlen und sha256. Voller Master auf Drive und „Jakob - 6A“: offen (Drive-Connector nimmt nur ~7,5 MB)
+- Sicherung: fal, 15 Teile (je 32 Byte ftyp-Kopf + Stück des Masters, alle per Download und sha256 geprüft, zusammengesetzt = Master-sha256); Teile-Liste im Vorschau-Raum unter films/89/v2/master-parts.json; in Drive „#89 …/1 Film“ ein Platzhalter mit Wiederherstellungsbefehlen und sha256. **Voller Master seit 24.12.2026 in Drive** „#89 2050 Why the Powerful Finally Shared AI/1 Film“ (Datei 1bYpLLdICBH6EUZNUWMTnXL7uLgaiRdFk, 1.330.529.922 Bytes, sha256 beim Kopieren mit dem Original verglichen; Weg: fal-Teile, MacBook, Google Drive für Desktop). Zweite Kopie auf „Jakob - 6A“: offen, der iMac war am 24. und 25.12. nicht erreichbar
 - Beschreibung: beschreibung.txt (Stand 24.12.: ORIGINAL FOOTAGE-Block vor SOURCES, YPP-Zeile mit Clip-Hinweis; 4.865 Zeichen; `tools/check_descriptions.py`: OK)
 - Vorschau-Raum: films.json #89 Fassung V2 (films/89/v2/), V1-Dateien entfernt
 
@@ -60,4 +60,45 @@
 - **Thumbnail-Test A/B/C läuft** („Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 7.1.2027). Bis dahin Titel und Thumbnail nicht von Hand oder per API ändern, sonst endet er
 - Werbung „Aktiviert“, drei Mid-Rolls ohne Warnung, automatische Platzierung aus, keine Urheberrechtsansprüche
 - Kurs-Kommentar angepinnt (`tools/check_pins.py`: 65 von 65), `tools/check_descriptions.py`: OK
-- Offen: Klickrate nach 24 Stunden (25.12.), danach Titel-Test alt gegen neu nach Testende; voller Master auf Drive „1 Film“ und „Jakob - 6A“
+- Offen: Titel-Test (Stand im nächsten Abschnitt) und die zweite Kopie des Masters auf „Jakob - 6A“. Erledigt: Klickrate nach 24 Stunden (25.12.), voller Master in Drive „1 Film“ (24.12.)
+
+## 24 Stunden nach dem Start, 25.12.2026 (Studio 17:18 bis 17:21 Wien, nur gelesen)
+- **Klickrate 4,8 %** bei 19.013 Impressionen, 4.115 Aufrufe. Studio nennt als üblichen Bereich 2.900 bis 7.800 Aufrufe
+- Im Schnitt 4:16 Minuten gesehen (37 %), 103,2 Stunden Wiedergabezeit, 100 % positive Bewertungen, 6-mal geteilt, 3 neue Abos. Den Halt bei 0:30 zeigte Studio noch nicht an
+- Herkunft: Startseite 89,9 %, Vorschläge 5,0 %, Suche 1,8 %, Kanalseiten 1,4 %, Sonstiges 1,9 %
+- Thumbnail-Test nach einem Tag, Anteil an der Wiedergabezeit: **C Turm 39,6 %**, A Hände 31,6 %, B Tor 28,9 %. Geschätzte Restdauer 12 Tage 23 Stunden
+- In der Reihe Good 2050 ist das ein guter Start: 3.997 öffentlich gezählte Aufrufe nach einem Tag. Money steht nach 12 Tagen bei 3.967, Poverty nach 8 Tagen bei 2.860, Health nach 4 Tagen bei 1.893 (Spirituality 5.106, Earth 5.950, Road 9.349)
+- Kommentare: 9 fremde. Der mit den meisten Likes (8) wünscht sich weniger 2050 und mehr über 2027 bis 2030, ein anderer nennt den Kanal „repetitive“. Fünf Antwortvorschläge liegen in der Freigabe-Tabelle
+- Einordnung: §8.10 greift (unter 6 %), die Pflicht aus §15.3 nicht (über 2.000 Aufrufe). Ein neuer Titel oder ein anderes Thumbnail würde den laufenden Test beenden. Deshalb ist Jakob gefragt, statt dass getauscht wird
+- Wann die Aufrufe kommen (Analytics API, 38 lange Filme, älter als 28 Tage): Der typische Film hat 57 % seiner bisherigen Aufrufe in den ersten 2 Tagen bekommen, 89 % in den ersten 7 und 95 % in den ersten 14 (Median). Nach Aufrufen gewichtet sind es 72 % in 7 Tagen, weil große Treffer länger laufen. Das Ergebnis eines Tests über zwei Wochen kommt für einen typischen Film also zu spät
+
+### Vorschlag an Jakob (25.12., 17:30 Wien, noch offen)
+- **Empfohlen:** Thumbnail C Turm festlegen und einen Test „Nur Titel“ starten: jetziger Titel, „Why AI Billionaires Will Have to Share“, „Why AI Billionaires Still Need You“
+- Alternative: den Thumbnail-Test bis etwa 7.1.2027 laufen lassen, der Titel bleibt so lange
+- Ohne seine Wahl ändert niemand Titel, Thumbnail oder Test
+
+### Titel-Werkstatt (Skill thema-titel, Schritte 3a bis 6a)
+Suchbegriff „ai billionaires“: 39.778 Suchen im Monat, Wettbewerb 71 (vidIQ, 25.12.). YouTube schlägt ihn beim Tippen selbst vor.
+
+| Titel | Zeichen | Urteil |
+|---|---|---|
+| Why AI Billionaires Will Have to Share | 38 | **im Vorschlag:** Suchbegriff vorne, gleiches Versprechen wie der jetzige Titel, ohne „2050“ |
+| Why AI Billionaires Still Need You | 34 | **im Vorschlag:** spricht den Zuschauer an und ist wörtlich die These des Films |
+| How We Got the Powerful to Share AI | 35 | „the powerful“ bleibt blass, kaum anders als jetzt |
+| Why the Rich Will Have to Share AI | 34 | „the Rich“ steht schon im Titel vom 21.12. |
+| The Rich Only Share When They Need You | 38 | KI fehlt im Titel (§8.6) |
+| The Powerful Only Share When They Need You | 42 | KI fehlt im Titel (§8.6) |
+| AI for All: Why the Powerful Will Have to Share | 47 | wiederholt den Bildtext, über 45 Zeichen |
+| World in 2050: Who Made the Rich Share AI | 41 | wieder „2050“, liest sich wie eine Frage |
+| They'll Only Share AI While They Need You | 41 | „They“ ohne Bezug |
+| The Deal That Makes AI Work for Everyone | 40 | zu nah an #2 „The Plan to Give Everyone a Share of AI“ |
+| The Powerful Still Need You. AI Ends That. | 42 | zwei Sätze mit Kontrast, negativ |
+| AI Is Ending Your Power Over the Elite | 38 | negativ, passt nicht zur Reihe (§8.13) |
+
+Selbstprüfung der zwei Vorschläge:
+1. Fremden-Test: Es geht um KI-Milliardäre, und um teilen oder „dich“. Beides versteht man ohne den Bildtext.
+2. Bild im Kopf: Milliardäre, die etwas abgeben müssen, oder die von dir abhängen.
+3. Einlösung: „They shared because they needed us. Our work. Our taxes. Our votes.“ ab 0:38, „while they still need you. And today, they still do.“ von 0:55 bis 1:00, dann wieder ab 10:32.
+4. Neben den Treffern: Der eigene Vorläufer ist #72 „Why AI Billionaires Are Building Bunkers“ (8.12., 37.872 Aufrufe).
+5. Dagegen spricht: Das Wort „billionaires“ fällt im Film nicht, dort heißen sie „owners“ und „the people in power“. „Will Have to Share“ klingt sicherer als der Film, denn dort muss der Deal erst erkämpft werden. Und beide Titel beginnen wie #72.
+6. Abwechslung, geprüft gegen die Filme vom 16. bis 25.12.: kein gleiches Titelmuster und keine gleiche Jahreszahl. Am nächsten liegt „Will AI's New Cures Reach You, or Only the Rich?“ vom 21.12.
