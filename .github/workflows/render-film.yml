@@ -26,13 +26,17 @@ jobs:
           sparse-checkout: tools
       - id: p
         run: |
-          job=$(git log -1 --format= --name-only -- 'films/*/code/render-job.json' | grep render-job.json | head -1)
+          last=$(git log -1 --no-merges --format=%H -- 'films/*/code/render-job.json')
+          # A job that is already on main came along with a merge of main: that film is rendered, there is nothing to do on this branch.
+          if git merge-base --is-ancestor "$last" origin/main; then echo "job of ${last:0:7} is already on main"; echo 'parts=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          job=$(git show --format= --name-only "$last" -- 'films/*/code/render-job.json' | head -1)
           git sparse-checkout add "$(dirname "$job")"
           echo "code=$(dirname "$job")" >> "$GITHUB_OUTPUT"
           node tools/cloud_render.mjs plan "$(dirname "$job")" >> "$GITHUB_OUTPUT"
 
   part:
     needs: plan
+    if: needs.plan.outputs.parts != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
