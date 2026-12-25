@@ -65,7 +65,7 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `light` | **`sh`** gerades Licht · **`orb orbIn`** rundes Licht · `halo` Lampe · `plate` große Fläche · `memo art soft freeze` einmal malen, oft benutzen · `scaled` |
 | `shapes` | **`form`** · `blob` Kurve · `limb` Arm, Bein, Schwanz · `spline trace` · `even morph resample circlePts rrPts` Umriss A wird zu Umriss B |
 | `camera` | `stage` Kamera mit Boden in Metern · `orbitStage` dieselbe, gesteuert über das, was man sehen will · `layer` Parallaxe · `zoomTo` ein sauberer Zoom |
-| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
+| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` · `letTypeGlide` Schrift gleitet mit ihrem Ding, statt von Pixel zu Pixel zu rucken (für den ganzen Film: `createFilm({ typeGlides: true })`) |
 | `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
 | `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` fertige Leute · `dress` eigene: `dress('plum', 'light', { hair: '#3a2230', jaw: 0.9 })` · `hair`: `short`, `bun`, `bob`, `curl` · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
 | `hands` | **Hände ganz nah.** Nicht in `index.mjs`, sondern `import { hand, POSE } from '…/bausatz/hands.mjs'` · `hand` mit 33 Haltungen, frei drehbar · `mixPose` von einer Haltung zur nächsten · `aim` legt einen Finger auf einen Punkt · `handAt` sagt, wo Finger und Griff liegen · `press wave snap pat roll` Bewegungen · `handInHand` · `letGo` · `makeThing` mit `board` und `turnedBody` für alles, was sie hält |
