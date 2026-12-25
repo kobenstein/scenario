@@ -461,25 +461,24 @@ function writing(ctx, t, q, a) {
   ctx.restore();
 }
 
-/** 2.31 to 2.34. machine 0 = without the machine (the passage brings it), word 0..1 = what is written */
-export function meadowPicture(ctx, t, s, { machine = 1, word = 1 } = {}) {
+/** 2.31 to 2.34. machine 0 = without the machine (the passage brings it), near 0..1 = how much of its wind and its shadow has reached the grass, word 0..1 = what is written */
+export function meadowPicture(ctx, t, s, { machine = 1, near = 1, word = 1 } = {}) {
   const q = meadowPlan(s);
   const see = lensOver(t, q);
   const [spotX, spotY, spotK] = see([0, 0, 0]);
   const horizon = horizonOf(see, mix(548, 812, smooth(q.sink, q.sink + SINK, t)));
   const grey = smooth(q.not - 0.12, q.not + 0.75, t);
   const disc = machineOver(t, q, see);
-  const pushed = [disc.foot[0] + 0.42 * disc.up, disc.foot[1] + 0.12 * disc.up, 1.5 * machine * (1 - smooth(q.back + 0.2, q.back + 0.9, t))];
+  const pushed = [disc.foot[0] + 0.42 * disc.up, disc.foot[1] + 0.12 * disc.up, 1.5 * near * (1 - smooth(q.back + 0.2, q.back + 0.9, t))];
   const done = q.fronts.filter((start) => t >= start + PASS).length;
   const side = smooth(-1.1, -0.7, see.pitch);
   skyOver(ctx, t, q, horizon, grey, spotX);
 
   const among = [];
   const discWithLight = () => {
-    if (machine <= 0) return;
     const [fx, fy, fk] = see([disc.foot[0], 0, disc.foot[1]]);
-    halo(ctx, fx, fy, 0.62 * fk, '#060a28', 0.6, { flat: mix(1, 0.2, side), op: 'source-over', grain: 0.1 });
-    shiningMachine(ctx, disc, disc.lit * (1 - 0.6 * grey));
+    halo(ctx, fx, fy, 0.62 * fk, '#060a28', 0.6 * near, { flat: mix(1, 0.2, side), op: 'source-over', grain: 0.1 });
+    if (machine > 0) shiningMachine(ctx, disc, disc.lit * (1 - 0.6 * grey));
   };
   if (side > 0) {
     const [hx, hy, hk] = see([HER[0], 0, HER[1]]);
@@ -579,7 +578,7 @@ export const tapeFliesOff = {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const q = meadowPlan(s);
-    const { rows, pitch, shade } = tapeInTheSky(t, s);
+    const { rows, pitch, lit, shade, fresh } = tapeInTheSky(t, s);
     const middle = rows.reduce((best, row) => (Math.abs((row.a[0] + row.b[0]) / 2 - 1010) + Math.abs((row.a[1] + row.b[1]) / 2 - 742) < Math.abs((best.a[0] + best.b[0]) / 2 - 1010) + Math.abs((best.a[1] + best.b[1]) / 2 - 742) ? row : best));
     const [mx, my] = [1010, 742];
     const come = clamp(u / 0.46);
@@ -611,7 +610,7 @@ export const tapeFliesOff = {
       ctx.beginPath();
       trace(ctx, under);
       ctx.clip();
-      meadowPicture(ctx, t, s, { machine: 0, word: 0 });
+      meadowPicture(ctx, t, s, { machine: 0, near: smooth(0.6, 0.98, u), word: 0 });
       const drop = 40 + 190 * go;
       for (let i = 0; i < 8; i++) { // the shadow of the tape runs over the grass
         ctx.fillStyle = rgba('#070d34', 0.1);
@@ -622,7 +621,13 @@ export const tapeFliesOff = {
       ctx.restore();
     }
     const large = size > 2.2;
-    tape(ctx, flying, { pitch, size: 0.62, lit: () => (large ? 0 : 1), paper: '#fdf1e0' });
+    tape(ctx, flying, { pitch, size: 0.62, lit: (i, at) => (large ? 0 : Math.max(lit(i, at), smooth(0, 0.16, u))), paper: '#fdf1e0' });
+    if (u < 0.2) {
+      ctx.save();
+      ctx.globalAlpha *= 1 - smooth(0, 0.2, u);
+      fresh(ctx, flying.filter((row, i) => i % 5 === 0));
+      ctx.restore();
+    }
     const old = 1 - smooth(0.12, 0.4, u);
     if (old > 0) { // the light that lay on it in the sky goes with it for a while
       ctx.save();

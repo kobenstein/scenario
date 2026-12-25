@@ -142,15 +142,15 @@ export function sistersShadows(t, s) {
   return { outlines: (more = 0) => shadows.map((one) => shadowPoints(one, more)), cast: castOnTheWall };
 }
 
-/** 2.24. down, there, word = what is not there yet while we come from the X, shapes = other outlines instead of the shadows, gold 0..1 = the light in them, raise = px the lamp has been pulled up */
-export function sistersPicture(ctx, t, s, { down = 0, there = 1, word = 1, shapes = null, gold = 1, raise = 0 } = {}) {
+/** 2.24. down, there, word = what is not there yet while we come from the X, shapes = other outlines instead of the shadows, gold 0..1 = the light in them, raise = px the lamp has been pulled up, lamp = false: somebody else paints it */
+export function sistersPicture(ctx, t, s, { down = 0, there = 1, word = 1, shapes = null, gold = 1, raise = 0, lamp = true } = {}) {
   const q = sistersPlan(s);
   const now = hanging(t, q);
   wall(ctx, [mix(now.lamp[0], 1250, 0.72), 470 - 0.5 * raise]);
   castOnTheWall(ctx, shapes ?? ((more) => now.shadows.map((one) => shadowPoints(one, more))));
   for (const one of now.shadows) goldInside(ctx, one, gold);
   table(ctx, t, now, down);
-  lampOn(ctx, [now.lamp[0], now.lamp[1] - raise], there);
+  if (lamp) lampOn(ctx, [now.lamp[0], now.lamp[1] - raise], there);
   if (word <= 0) return;
   ctx.save();
   ctx.globalAlpha *= word;
@@ -186,20 +186,23 @@ export const beamsAreShadows = {
     const close = s2(clamp((u - 0.3) / 0.6));
     const beams = (more) => cross.beams(more / near).map((points) => resample(points.map(placed), 180));
     const shapes = (more) => { const from = beams(more); return shadows.map((one, i) => morph(from[i], shadowPoints(one, more), close)); };
-    sistersPicture(c, t, s, { down: 600 * (1 - smooth(0.36, 0.94, u)), there: 0, word: 0, shapes, gold: smooth(0.86, 1, u) });
+    sistersPicture(c, t, s, { down: 600 * (1 - smooth(0.36, 0.94, u)), lamp: false, word: 0, shapes, gold: smooth(0.86, 1, u) });
     c.restore();
     const reach = mix(40, 2300, smooth(0.1, 0.74, u) ** 1.4);
-    const fade = c.createRadialGradient(at[0] + 60, at[1] + 60, 0.35 * reach, at[0] + 60, at[1] + 60, reach);
+    const fade = c.createRadialGradient(at[0] + 60, at[1] + 60, mix(0.35, 0.96, smooth(0.6, 0.98, u)) * reach, at[0] + 60, at[1] + 60, reach);
     fade.addColorStop(0, 'rgba(0,0,0,1)');
     fade.addColorStop(0.5, 'rgba(0,0,0,.72)');
     fade.addColorStop(1, 'rgba(0,0,0,0)');
     c.globalCompositeOperation = 'destination-in';
     c.fillStyle = fade;
     c.fillRect(0, 0, W + 120, H + 120);
+    ctx.save();
+    ctx.globalAlpha *= smooth(0.06, 0.18, u);
     ctx.drawImage(picture, -60, -60);
+    ctx.restore();
     if (u < 0.7) castOnTheWall(ctx, shapes, smooth(0.1, 0.34, u) * (1 - smooth(0.55, 0.7, u)), mixHex('#161850', '#28154f', close));
     ctx.save();
-    ctx.globalAlpha *= smooth(0.12, 0.3, u);
+    ctx.globalAlpha *= smooth(0, 0.12, u); // it takes the place of the lamp in the middle, before the wall comes out behind it
     lampOn(ctx, at, smooth(0.42, 0.8, u));
     ctx.restore();
     return undefined;

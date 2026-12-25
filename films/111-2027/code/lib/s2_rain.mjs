@@ -437,7 +437,7 @@ function waterInHand(c, t, out, since) {
 
 // ── what is written ──
 function saying(ctx, t, q, see) {
-  const gone = 1 - smooth(1.12, 1.9, see.k);
+  const gone = 1 - smooth(1.04, 1.42, see.k); // before the edge of the picture cuts them
   if (gone > 0) {
     onGround(ctx, see, (c) => { // it lies on the stone and goes with it when we come nearer
       c.globalAlpha *= gone;
@@ -461,8 +461,8 @@ export function ampouleOnTheScreen(t, s) {
   return { x: 960 + (her.x + g.middle[0] - see.x) * see.k, y: 540 + (her.y + g.middle[1] - see.y) * see.k, h: g.tall * see.k };
 }
 
-/** 2.25 to 2.28 in one piece. opened(stand) 0..1 = the umbrellas while the picture begins, ground, word, wet 0..1 = what is already there */
-export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1, wet = 1, under = null } = {}) {
+/** 2.25 to 2.28 in one piece. opened(stand) 0..1 = the umbrellas while the picture begins, ground, word, wet 0..1 = what is already there, held = false: the ampoule has left the hand */
+export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1, wet = 1, under = null, held = true } = {}) {
   const q = rainPlan(s);
   const see = hanging(t, q);
   ctx.save();
@@ -482,7 +482,7 @@ export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1,
   const goodThing = (c) => {
     if (her.crouch < 0.5) return;
     drawGood(c, t, g, 'behind');
-    withUnit(1 / see.k, () => { // the ampoule keeps its own grain
+    if (held) withUnit(1 / see.k, () => { // the ampoule keeps its own grain
       c.save();
       c.scale(1 / see.k, 1 / see.k);
       ampoule(c, g.middle[0] * see.k, g.middle[1] * see.k, g.tall * see.k, t, { turn: mix(0.32, 0, g.turn), glow: mix(0.7, 1, light), shine: mix(0.12, 1, light) });
@@ -535,7 +535,7 @@ export const shadowsAreGroups = {
     if (u < 0.62) sistersPicture(ctx, t, s, { down: 600 * smooth(0, 0.36, u), word: 1 - smooth(0, 0.16, u), raise: 900 * smooth(0, 0.46, u) ** 1.3, shapes, gold: 1 - smooth(0, 0.14, u) });
     const grey = smooth(0.16, 0.6, u);
     const full = (stand) => s2(clamp((u - 0.44 - 0.06 * stand.from) / 0.3));
-    rainPicture(ctx, t, s, { opened: full, ground: grey, word: 0, wet: smooth(0.5, 0.95, u), under: (c) => cast(c, shapes, grey * (1 - smooth(0.62, 0.96, u))) });
+    rainPicture(ctx, t, s, { opened: full, ground: grey, wet: smooth(0.5, 0.95, u), under: (c) => cast(c, shapes, grey * (1 - smooth(0.62, 0.96, u))) });
     return undefined;
   },
 };

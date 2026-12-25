@@ -5,7 +5,7 @@ import { art, blob, canvas, clamp, form, glide, H, halo, limb, lin, memo, mix, m
 import { ampoule } from './ampoule.mjs';
 import { spin, turbine } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { ampouleOnTheScreen } from './s2_rain.mjs';
+import { ampouleOnTheScreen, rainPicture } from './s2_rain.mjs';
 import { along, flowing, lengthOf, partOf, tape } from './s2_tape.mjs';
 
 const TURN = 2 * Math.PI;
@@ -130,11 +130,19 @@ function ribbonRows(x0, t) {
   const share = (long - start) / (rows.at(-1).s - start);
   return rows.map((row) => ({ ...row, s: start + (row.s - start) * share }));
 }
-/** The written tape in the sky for whoever takes it away: its rows, the distance of its letters and shade(ctx) for the light on it */
+/** The written tape in the sky for whoever takes it away: its rows, the distance of its letters, lit(i, s) = which of them stand there, shade(ctx) for the light on it and fresh(ctx, rows) for the shine of the new letters */
 export function tapeInTheSky(t, s) {
-  const x0 = cameraAt(t, trailsPlan(s));
-  const rows = ribbonRows(x0, t);
-  return { rows, pitch: LETTERS, shade: (ctx) => ribbonShade(ctx, rows, x0) };
+  const q = trailsPlan(s);
+  const x0 = cameraAt(t, q);
+  const [rows, done] = [ribbonRows(x0, t), machineAlong(t, q)];
+  return { rows, pitch: LETTERS, lit: written(done), shade: (ctx) => ribbonShade(ctx, rows, x0), fresh: (ctx, there) => freshLetters(ctx, there, done) };
+}
+/** Letter i, s px along the line, stands there as soon as the machine has passed it */
+const written = (done) => (i, s) => clamp((done - 60 - s) / 70);
+/** Letters that have just been written still shine */
+function freshLetters(ctx, rows, done) {
+  const fresh = rows.filter((row) => row.s < done - 40 && row.s > done - 620);
+  fresh.forEach((row, i) => { if (i % 3 === 0) halo(ctx, (row.a[0] + row.b[0]) / 2, (row.a[1] + row.b[1]) / 2, 120, P.c2, 0.34 * clamp(1 - (done - row.s) / 620), { grain: 0 }); });
 }
 /** It turns away from the light on the right and comes back on the left, and near its beginning the gold of the trail is still in it */
 function ribbonShade(ctx, rows, x0) {
@@ -148,13 +156,10 @@ function ribbon(ctx, x0, t, done, a = 1) {
   const rows = ribbonRows(x0, t);
   ctx.save();
   ctx.globalAlpha *= a;
-  tape(ctx, rows, { pitch: LETTERS, size: 0.62, lit: (i, s) => clamp((done - 60 - s) / 70), paper: '#fdf1e0' });
+  tape(ctx, rows, { pitch: LETTERS, size: 0.62, lit: written(done), paper: '#fdf1e0' });
   ribbonShade(ctx, rows, x0);
   ctx.restore();
-  // letters that have just been written still shine
-  const fresh = rows.filter((row) => row.s < done - 40 && row.s > done - 620);
-  fresh.forEach((row, i) => { if (i % 3 === 0) halo(ctx, (row.a[0] + row.b[0]) / 2, (row.a[1] + row.b[1]) / 2, 120, P.c2, 0.34 * clamp(1 - (done - row.s) / 620), { grain: 0 }); });
-  return rows;
+  freshLetters(ctx, rows, done);
 }
 
 /** Where the machine is in the sky: { x, y, r } on the screen, turn and blur for the turbine */
@@ -220,10 +225,12 @@ export const lightIsATrail = {
     const flown = go ** 2.1;
     const line = (x) => level(x - 960 + x0);
     const x = mix(from.x, 2150, flown);
-    const y = mix(from.y, line(x), smooth(0, 0.4, u));
-    const h = from.h * mix(1, 0.2, smooth(0.12, 0.72, u));
+    const y = mix(from.y, line(x), smooth(0.14, 0.44, u));
+    const h = from.h * mix(1, 0.2, smooth(0.14, 0.72, u));
+    const free = smooth(0, 0.14, u); // its light outshines the fingers, then it leaves the hand
     if (u < 0.86) {
-      before(ctx);
+      if (free < 1) before(ctx);
+      else rainPicture(ctx, t, s, { held: false });
       form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d1340', 0.86 * smooth(0, 0.5, u)));
     }
     // the sky opens from the line upwards and downwards
@@ -258,8 +265,11 @@ export const lightIsATrail = {
       form(ctx, limb([[left, line(left)], [mix(left, x, 0.5), line(mix(left, x, 0.5))], [x, y]], [1, 4, 7], 40), '#fff0c0');
       ctx.restore();
     }
-    halo(ctx, x, y, mix(620, 240, go), '#ff9a3c', 0.75 * (1 - smooth(0.7, 0.95, u)), { grain: 0.1 });
+    halo(ctx, x, y, mix(620, 240, go), '#ff9a3c', 0.75 * smooth(0, 0.2, u) * (1 - smooth(0.7, 0.95, u)), { grain: 0.1 });
+    ctx.save();
+    ctx.globalAlpha *= free;
     ampoule(ctx, x, y, h, t, { turn: 0.5 * Math.PI * smooth(0.16, 0.5, u), glow: 1, shine: 1 });
+    ctx.restore();
     halo(ctx, x, y, 0.95 * h, '#fff6d8', 0.9 * smooth(0.2, 0.55, u), { grain: 0 });
     return undefined;
   },

@@ -76,7 +76,7 @@ function fluid(c, t, turn, full, glow) {
   }
 }
 
-/** The paper label. spin = how far the glass is turned around its own axis (radians) · words = [made for, one, person], each 0..1 */
+/** The paper label. spin = how far the glass is turned around its own axis (radians) · words = [made for, one, person], each 0..1. A word that would be smaller than 26 px on the screen is a bar */
 function label(c, words, spin, glow) {
   const cos = Math.cos(spin);
   if (cos <= 0.05) return;
@@ -98,10 +98,17 @@ function label(c, words, spin, glow) {
   c.translate(0.24 * Math.sin(spin), 0);
   c.scale(cos, 1);
   scaled(c, 0, -DOWN, 0.001, (q) => {
-    const line = (text, y, size, there, font, weight) => there > 0 && type(q, text, 0, y, { size: size * mix(0.92, 1, there), font, weight, sp: font === 'sans' ? 0.03 : 0, color: '#1a1f66', align: 'center', a: there });
-    line('MADE FOR', -222, 64, words[0], 'sans', 700);
-    line('one', -86, 190, words[1], 'serif', 400);
-    line('PERSON', 18, 76, words[2], 'sans', 800);
+    const { c: across, d: down } = q.getTransform();
+    const px = Math.hypot(across, down); // of the screen, for one of the 1000 parts
+    const line = (text, y, size, there, font, weight, [wide, high]) => {
+      if (there <= 0) return;
+      const read = clamp((size * px - 26) / 3);
+      if (read > 0) type(q, text, 0, y, { size: size * mix(0.92, 1, there), font, weight, sp: font === 'sans' ? 0.03 : 0, color: '#1a1f66', align: 'center', a: there * read });
+      if (read < 1) form(q, (z) => z.roundRect(-wide / 2, y - 0.36 * size - high / 2, wide, high, 0.4 * high), rgba('#1a1f66', 0.86 * there * (1 - read)));
+    };
+    line('MADE FOR', -222, 64, words[0], 'sans', 700, [270, 26]);
+    line('one', -86, 190, words[1], 'serif', 400, [190, 70]);
+    line('PERSON', 18, 76, words[2], 'sans', 800, [230, 28]);
   });
   c.restore();
 }

@@ -276,13 +276,18 @@ export const sheetLandsHere = {
     /** The page on its way, with its shadow on the lectern below it */
     const page = (c) => {
       const drop = mix(120, 9, land);
+      const flat = smooth(0.84, 1, u); // once it lies there its shadow is as narrow as in the picture
       if (u > 0.5) {
         for (let i = 0; i < 6; i++) {
-          c.fillStyle = rgba('#070720', 0.09);
+          c.fillStyle = rgba('#070720', 0.09 * (1 - flat));
           c.beginPath();
           trace(c, pageOutline(point).map(([x, y]) => [mx + (x - mx) * (1 - 0.03 * i) + 0.4 * drop, my + (y - my) * (1 - 0.03 * i) + drop]));
           c.fill();
         }
+        c.fillStyle = rgba('#120d36', 0.5 * flat);
+        c.beginPath();
+        trace(c, pageOutline(point).map(([x, y]) => [x + 9, y + 9]));
+        c.fill();
       }
       pageOn(c, point, { light: (v) => mix(0.5 * Math.sin(5 * v + 6 * u) - 0.22, -0.1 + 0.1 * Math.cos(3 * v), land) });
       halo(c, mx, my, 210, '#ffe3a0', 0.55 * smooth(0.6, 0.95, u), { flat: 0.7, grain: 0.15 });
@@ -292,7 +297,7 @@ export const sheetLandsHere = {
       before(ctx);
       form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0a0a2c', dark));
     } else {
-      podiumPicture(ctx, t, s, { sheet: lies ? page : 0, word: 0, light: smooth(0.5, 0.9, u) });
+      podiumPicture(ctx, t, s, { sheet: lies ? page : 0, light: smooth(0.5, 0.9, u) });
       form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0a0a2c', 1 - smooth(0.42, 0.74, u)));
     }
     if (lies) return;

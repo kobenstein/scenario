@@ -307,7 +307,11 @@ export const roadIsADesk = {
     ctx.globalAlpha *= smooth(0.12, 0.46, u);
     deskPicture(ctx, t, s, { things: smooth(0.42, 0.72, u), you: smooth(0.4, 0.52, u) });
     ctx.restore();
-    if (u < 0.86) road((c) => vanThatWaits(c, dark));
+    if (u >= 0.86) return;
+    ctx.save();
+    ctx.globalAlpha *= smooth(0, 0.14, u); // it stands in the old picture too, at the same place
+    road((c) => vanThatWaits(c, dark));
+    ctx.restore();
   },
 };
 
