@@ -5,6 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import modell_sperre
 CFG = json.loads((HIER.parent / 'regeln/modell.json').read_text(encoding='utf-8'))
 SOLL, STUFE, ALT = CFG['modell'], CFG['denkstufe'], 'claude-opus-5-5'
 JAKOB = 'cmsg_' + '0' * 24                                                          # erfundene Nachricht für den Test der Ausnahme
@@ -90,6 +92,10 @@ class Sperre(unittest.TestCase):
     def test_agent_ohne_effort_erbt_die_hauptsitzung(self):
         self.p.agent('Szene bauen', code(1)); self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI')
 
+    def test_nachweis_als_abstaende_und_in_der_alten_form(self):
+        werte = {modell_sperre.kurz(str(i)) for i in range(50000)}; neu = modell_sperre.packe(werte); alt = ''.join(sorted(werte))
+        self.assertEqual((modell_sperre.entpacke(neu), modell_sperre.entpacke(alt), modell_sperre.entpacke(modell_sperre.packe(set()))), (werte, werte, set())); self.assertLess(len(neu), .6 * len(alt))
+
     # ---------- wird gestoppt ----------
     def test_agent_auf_medium(self):
         self.p.agent('Szene bauen', code(1), effort='medium'); self.datei('code/scenes/a.mjs', code(1))
@@ -156,6 +162,12 @@ class Sperre(unittest.TestCase):
         self.p = Protokoll(); self.p.misst(STUFE); self.p.agent('Bausatz schreiben', code(5, 'figur'), effort=STUFE); self.lauf(*bausatz, sagt='FREI: 2 Datei(en)')
         self.p = film_thread; self.lauf('--anfang', sagt='FREI: 4 Datei(en)')
         self.datei('../../bausatz/figur.mjs', code(5, 'figur') + code(6, 'hand')); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs (50%)')
+
+    def test_szenen_die_der_bausatz_laedt(self):
+        self.datei('../../bausatz/index.mjs', 'export const createFilm = async ({ dir, chunks }) => Promise.all(chunks.map((name) => import(new URL(`scenes/${name}.mjs`, dir))));\n')
+        self.datei('code/film.mjs', "import { createFilm } from '../../../bausatz/index.mjs';\nexport const build = () => createFilm({ dir: import.meta.url, chunks: ['a'] });\n")
+        self.datei('code/lib/alt.mjs', code(3)); self.datei('code/scenes/a.mjs', code(1)); self.p.agent('Szene bauen', code(1), effort=STUFE, modell=ALT); self.lauf('--anfang', endet=2, sagt='code/scenes/a.mjs')
+        self.p.agent('Szene neu bauen', code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(2)); self.assertIn('nicht geprüft: code/lib/alt.mjs', self.lauf('--anfang', sagt='FREI: 3 Datei(en)'))
 
     def test_ohne_sitzung_und_ohne_nachweis(self): self.datei('code/scenes/a.mjs', code(1)); self.lauf(sitzung=None, endet=3, sagt='keine Claude-Sitzung')
 
