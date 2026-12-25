@@ -22,7 +22,7 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Hö
 | Schluss | S.01 bis S.38 | 15:16 bis 17:36 | `scenes/s6.mjs`, `lib/s6_teile.mjs` | Morgendämmerung im Tower → Silvester → Spielküche → ruhige Landebahn |
 
 Wow-Momente stehen in [MOTION.md](MOTION.md) unter „Bau-Stationen“. Sie bekommen den größten Maßstab, das meiste Licht und Zeit.
-Übergabe am Anfang und am Ende: Übergangskarte in MOTION.md. Der Übergang aus deinem letzten Bild in die nächste Station ist ein harter Schnitt in die Werbepause (nur H.17 → 1.01 nicht, den baut Station 1 mit `out` an H.17 in `lib/`).
+Übergabe am Anfang und am Ende: Übergangskarte in MOTION.md. Der Übergang aus deinem letzten Bild in die nächste Station ist ein harter Schnitt in die Werbepause (nur H.17 → 1.01 nicht: Den zeichnet Station 1 in `lib/s1_teile.mjs` und trägt ihn in `scenes/hook.mjs` bei H.17 als `out` ein, sonst ändert sie dort nichts).
 
 ## Gemeinsame Teile in `lib/`
 Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehen. Nimm sie von dort, zeichne sie nicht neu und ändere sie nicht. Fehlt eine Ansicht, ergänze sie in deiner eigenen Datei und melde es.
@@ -51,7 +51,15 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 
 Die Dateien `lib/hook_*.mjs` gehören nur dem Hook. Du darfst dort nachlesen, wie ein Bild gebaut ist, aber keines davon noch einmal zeigen.
 
-Clarks Haus mit dem runden flackernden Fenster zeichnet Station 1 zuerst (1.32), in `lib/clarks_house.mjs`, denn der Schluss braucht es dreimal.
+**Dinge, die zwei Stationen zeigen.** Wer sie zuerst braucht, zeichnet sie in eine eigene Datei, mit Angaben für Ort, Größe und Zustand und einem Kommentar darüber. Die andere Station nimmt sie von dort und zeichnet sie nicht neu.
+
+| Ding | zeichnet | Datei | braucht auch |
+|---|---|---|---|
+| Mühlrad mit Wasser und Säcken (1.01) | Station 1, als Allererstes | `lib/mill.mjs`: `mill(ctx, { … })`, `sack(ctx, x, y, h, { full, gold, … })` | Station 3 (3.49, bitte zuletzt bauen) |
+| Clarks Haus mit dem runden flackernden Fenster (1.32) | Station 1 | `lib/clarks_house.mjs` | Schluss (S.17, S.25, S.26) |
+| Umriss eines Menschen als helles Loch (3.35), Wand aus Scheiben (3.50), goldenes Schild NEEDED FOR: (3.50, 3.53) | Station 3 | `lib/needed.mjs` | Station 4 (4.17, 4.18) |
+| Zettel mit Nadel WAITLIST · PINNED COMMENT (3.18) | Station 3 | `lib/pinned_note.mjs` | Schluss (S.20) |
+| Haltung des Wartens, Kinn in der Hand (4.14) | Station 4 | `lib/waiting.mjs` | Schluss (S.05) |
 
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
@@ -91,4 +99,5 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), dann `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …` und jeden Übergang mit `streifen.py`. Alle Funde beheben. Nach einer Korrektur nur das Stück neu rendern, das sich geändert hat.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
-**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
+**Abgabe:** Dateien, Pfad von Bogen und Vorschau (ganze Station in halber Größe), Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste, Abweichungen von shots.md und MOTION.md (diese Dateien ändert die Hauptsitzung). Keine Selbstbenotung, das macht der Kritiker.
+Dazu `docs/geraeusche-sN.md`: jeder Moment, den man hören würde, eine Zeile je Moment: Zeile und Wort, Versatz in Sekunden, was klingt (Material, schwer oder leicht), wo im Bild (links, Mitte, rechts, nah, fern), wie lange. Daraus entstehen die Geräusche.
