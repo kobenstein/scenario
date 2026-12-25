@@ -22,6 +22,12 @@ const SUBTITLES = 885; // type above this line only
 const SMALLEST = 26; // px on screen
 const EVERY = 0.25; // seconds between two looks at the type
 
+/** Frees the pictures that nobody needs any more. The canvas library only lets go of them when the program pauses for a moment. */
+const tidyUp = () => {
+  globalThis.gc?.();
+  return new Promise((done) => setImmediate(done));
+};
+
 /** Mean colour of every 30 × 30 px block. Film grain disappears in the mean, a jumping hand does not. */
 export function blocks(picture) {
   const bytes = picture.data();
@@ -86,7 +92,7 @@ export async function checkTransitions(film, from = 0, to = film.duration) {
         break;
       }
     }
-    globalThis.gc?.();
+    await tidyUp();
   }
   return found;
 }
@@ -111,7 +117,7 @@ export async function checkType(film, from = 0, to = film.duration) {
       seen = [];
       await film.prepare(t);
       film.frame(t);
-      if (Math.round(t / EVERY) % 8 === 0) globalThis.gc?.();
+      if (Math.round(t / EVERY) % 8 === 0) await tidyUp();
       for (const { text, left, right, top, bottom, size } of seen) {
         const key = `${shot.id} ${text}`;
         const line = lines.get(key) ?? { id: shot.id, text, first: t, size: 0, low: 0, cut: 0, times: 0 };

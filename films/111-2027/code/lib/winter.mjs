@@ -1,20 +1,22 @@
 // Snow, the fir wreath with its golden bow, and the gift tag.
 import { art, blob, circlePts, form, mix, mixHex, orb, P, prng, rgba, scaled, sh, W, H } from '../../../../bausatz/index.mjs';
 
-/** Falling snow over the whole frame. amount 0..1 = how much of it falls, wind = px per second to the side, seed = another sky */
-export function snow(ctx, t, { amount = 1, wind = -26, seed = 1, count = 150, near = true, a = 0.9, top = -40, bottom = H + 40 } = {}) {
+/** Falling snow over the whole frame. amount 0..1 = how much of it falls, wind = px per second to the side,
+ *  gust = px that a gust has carried it on top of that (it has to grow with time, so give it the way, not the speed), seed = another sky */
+export function snow(ctx, t, { amount = 1, wind = -26, gust = 0, seed = 1, count = 150, near = true, a = 0.9, top = -40, bottom = H + 40 } = {}) {
   const random = prng(700 + seed);
   const high = bottom - top;
+  const whole = a * ctx.globalAlpha;
   ctx.save();
   for (let i = 0; i < count; i++) {
     const [x0, y0, size, phase] = [random() * (W + 300), random() * high, random() ** 2.4, random() * 7];
     if (i / count > amount) continue;
     const speed = 46 + 210 * size;
     const y = top + ((y0 + t * speed) % high);
-    const x = (((x0 + t * wind * (0.5 + 1.6 * size) + 24 * Math.sin(t * 0.9 + phase)) % (W + 300)) + W + 300) % (W + 300) - 150;
+    const x = (((x0 + (t * wind + gust) * (0.5 + 1.6 * size) + 24 * Math.sin(t * 0.9 + phase)) % (W + 300)) + W + 300) % (W + 300) - 150;
     const r = 1.6 + 6.4 * size;
     if (!near && size > 0.55) continue;
-    ctx.globalAlpha = a * (0.45 + 0.5 * size);
+    ctx.globalAlpha = whole * (0.45 + 0.5 * size);
     ctx.fillStyle = size > 0.35 ? P.cream : P.c0;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, 7);

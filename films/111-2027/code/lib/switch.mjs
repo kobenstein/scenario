@@ -12,6 +12,7 @@ const BOARD = { up: [0.42, 3.72], wide: [-1.3, 1.6], thick: [-0.2, 0] };
 const WORDS = 0.58; // where the middle of the words is
 /** The dark gap between the jaws of YES: its middle in the measures of the lever, half its length, and how wide it is compared to that */
 export const GAP = { middle: [0.36, HINGE + BLADE - 0.12, JAWS], half: 0.24, slim: 0.075 / 0.24, rim: 0.07 / 0.24 };
+const [TOP, BOTTOM] = [HINGE + BLADE - 0.12, HINGE - BLADE + 0.12]; // the jaws of YES and of NO
 const COPPER = { base: '#e08a4e', light: '#ffd9a0', dark: '#8a3f2c', deep: '#4a1f28' };
 
 /** The lever in the world: at = [x, z] of its foot, turn = how far the board looks to our left. put([out, up, right]) and local() as in place() */
@@ -28,9 +29,9 @@ export function gripAt(angle) {
 
 /**
  * angle −1 … 1 = the blade (−1 NO, 1 YES) · yes, no 0..1 = light in the two words · date 0..1 = light on the plate between them, dateText = what stands on it
- * between(ctx) is drawn after the board and before the blade
+ * filled 0..1 = how far the dark has risen between the jaws of YES, from the bottom (0) to their front edge (1) · between(ctx) is drawn after the board and before the blade
  */
-export function lever(ctx, see, where, { angle = 0, yes = 0, no = 0, date = 1, dateText = ['BY', 'JUNE 28'], t = 0, between = null } = {}) {
+export function lever(ctx, see, where, { angle = 0, yes = 0, no = 0, date = 1, dateText = ['BY', 'JUNE 28'], t = 0, filled = 0, between = null } = {}) {
   const to = (point) => see(where.put(point));
   const from = where.local(see.at);
   const down = (hex, alpha = 0.9, share = 1) => (q) => sh(q[3][0], q[3][1], mix(q[3][0], q[0][0], share), mix(q[3][1], q[0][1], share), hex, alpha);
@@ -69,21 +70,21 @@ export function lever(ctx, see, where, { angle = 0, yes = 0, no = 0, date = 1, d
   }
 
   // the jaws: two copper cheeks each, with a gap for the blade
-  const cheek = (up, side, out = 0.36) => box(ctx, to, from, [[0, out], [up - 0.24, up + 0.24], side > 0 ? [JAWS + 0.075, JAWS + 0.145] : [JAWS - 0.145, JAWS - 0.075]], {
-    out: [COPPER.light], right: [COPPER.base, down(COPPER.dark, 0.9), (q) => sh(q[0][0], q[0][1], mix(q[0][0], q[2][0], 0.5), mix(q[0][1], q[2][1], 0.5), COPPER.light, 0.8)], left: [COPPER.dark, down(COPPER.deep)], top: COPPER.light, bottom: COPPER.deep,
+  const cheek = (up, side) => box(ctx, to, from, [[0, GAP.middle[0]], [up - 0.24, up + 0.24], side > 0 ? [JAWS + 0.075, JAWS + 0.145] : [JAWS - 0.145, JAWS - 0.075]], {
+    out: mixHex(COPPER.light, P.g3, side > 0 ? 0.42 * filled : 0), right: [COPPER.base, down(COPPER.dark, 0.9), (q) => sh(q[0][0], q[0][1], mix(q[0][0], q[2][0], 0.5), mix(q[0][1], q[2][1], 0.5), COPPER.light, 0.8)], left: [COPPER.dark, down(COPPER.deep)], top: COPPER.light, bottom: COPPER.deep,
   });
   const plateOf = (up) => box(ctx, to, from, [[0, 0.06], [up - 0.34, up + 0.34], [JAWS - 0.27, JAWS + 0.27]], { out: ['#b5683e', down(COPPER.deep, 0.9)], right: COPPER.dark, left: COPPER.deep, top: COPPER.light });
-  const dark = (up) => box(ctx, to, from, [[0.05, 0.07], [up - 0.24, up + 0.24], [JAWS - 0.076, JAWS + 0.076]], { out: '#0b0e34' }); // no light reaches the bottom of the gap
+  const dark = (up, level = 0.07) => box(ctx, to, from, [[0.05, level], [up - 0.24, up + 0.24], [JAWS - 0.076, JAWS + 0.076]], { out: '#0b0e34', top: '#0b0e34', bottom: '#0b0e34' }); // no light reaches the bottom of the gap
   const near = from[2] > JAWS ? 1 : -1;
   const spark = (up, on) => on > 0 && halo(ctx, ...to([0.3, up, JAWS]).slice(0, 2), 0.95 * k, P.amber, 0.7 * on, { grain: 0.25 });
-  const jaws = [HINGE + BLADE - 0.12, HINGE, HINGE - BLADE + 0.12];
+  const jaws = [TOP, HINGE, BOTTOM];
   for (const up of jaws) {
     plateOf(up);
     cheek(up, -near);
   }
-  spark(jaws[0], yes);
+  spark(jaws[0], yes * (1 - filled)); // its light goes out as we come close
   spark(jaws[2], no);
-  jaws.forEach(dark);
+  jaws.forEach((up, i) => dark(up, i === 0 ? mix(0.07, GAP.middle[0], filled) : undefined));
   between?.(ctx);
 
   // the blade: its broad side looks to the right, its narrow side is its edge
@@ -103,7 +104,16 @@ export function lever(ctx, see, where, { angle = 0, yes = 0, no = 0, date = 1, d
   form(ctx, circlePts(d[0], d[1], 0.125 * d[2], 30), '#2f379c', sh(d[0] + 0.1 * d[2], d[1] + 0.1 * d[2], d[0] - 0.05 * d[2], d[1] - 0.05 * d[2], '#0c1040', 0.95), orb(d[0] - 0.05 * d[2], d[1] - 0.06 * d[2], 0.08 * d[2], '#c3c9ff', 0.9));
   form(ctx, limb([a, b], [0.12 * a[2], 0.12 * b[2]], 8), P.g2, sh(a[0], a[1] + 0.12 * a[2], a[0], a[1] - 0.05 * a[2], P.g4, 0.9));
 
-  for (const up of [HINGE + BLADE - 0.12, HINGE - BLADE + 0.12]) cheek(up, near);
+  for (const up of [TOP, BOTTOM]) cheek(up, near);
+  if (filled > 0) { // what we see of the dark through the mouth of the gap
+    const slice = (out) => [[0.24, -0.075], [0.24, 0.075], [-0.24, 0.075], [-0.24, -0.075]].map(([up, right]) => to([out, TOP + up, JAWS + right]));
+    ctx.save();
+    ctx.beginPath();
+    trace(ctx, slice(GAP.middle[0]));
+    ctx.clip();
+    form(ctx, slice(mix(0.07, GAP.middle[0], filled)), '#0b0e34');
+    ctx.restore();
+  }
   cheek(HINGE, near);
   const bolt = to([0.2, HINGE, JAWS + 0.15 * near]);
   form(ctx, circlePts(bolt[0], bolt[1], 0.075 * bolt[2], 24), P.g2, sh(bolt[0] + 0.06 * bolt[2], bolt[1] + 0.06 * bolt[2], bolt[0] - 0.04 * bolt[2], bolt[1] - 0.04 * bolt[2], P.g4, 0.9));

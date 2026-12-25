@@ -1,7 +1,7 @@
 // H.06 to H.10 · Your house on its hill, and over it the ten years of the machines, one above the other. One comes down to you, nine stay up there.
 // The camera goes under them and looks up: they are planes that have to wait. It flies up to the lowest one, and behind one of its windows sits you.
 import {
-  art, at, bk, blob, clamp, form, glide, H, halo, lin, memo, mix, mixHex, osc, P, prng, rgba, s2, sh, type, W, widthOf,
+  art, at, bk, blob, clamp, form, glide, H, halo, lin, memo, mix, mixHex, osc, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye, lookAt, place } from './eye.mjs';
 import { PANE, smallHouse } from './home.mjs';
@@ -293,11 +293,10 @@ export const outOfTheWindow = {
     const near = eye({ at: [(W / 2 - now.x) / size, -PANE.y + (now.y - 470) / size, -far], f: 1500, cy: 470 });
     tenOverYou(ctx, t, next, {
       cam: { up: 0, away: 0, see: near },
-      inside: size > 90 ? (c) => {
-        c.scale(PANE.w / W, PANE.w / W);
-        c.translate(-W / 2, -H / 2);
-        before(c);
-      } : null,
+      inside: size > 90 ? (c) => scaled(c, 0, 0, PANE.w / W, (room) => {
+        room.translate(-W / 2, -H / 2);
+        before(room);
+      }) : null,
     });
   },
 };

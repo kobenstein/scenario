@@ -6,7 +6,7 @@ import { bedAbove, POOL, rimOfLight } from './home.mjs';
 import { spin, turbine } from './machine.mjs';
 import { timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { yearColour, yearRing } from './ring.mjs';
+import { ringLight, yearColour, yearLine, yearRing } from './ring.mjs';
 import { giftTag, snow, wreath } from './winter.mjs';
 
 // ── H.01 · the bed from above, the lamp goes out ──
@@ -77,18 +77,23 @@ export function plain(c, lit = 1) {
 const landing = (i, s) => mix(s.w('feel') - 0.05, s.w('one'), i / 9);
 const FLIGHT = 0.72;
 
-function youAtTheRing(c, t, { x = FOOT.x, y = FOOT.y, h = FOOT.h, shadow = 1 } = {}) {
-  c.save();
-  c.globalAlpha *= 0.62 * shadow;
-  c.translate(x, y - 4);
-  c.scale(1.12, -1.75);
-  personF(c, 0, 0, h, { t, back: 1, look: flatLook('#120d30') });
-  c.restore();
-  personF(c, x, y, h, { t, back: 1, look: CAST.you, l: 1, r: 1, nod: 0.5, shade: 0.8 });
+/** You from behind. come 0 = at the ring, on wet ground … 1 = in the yard, on snow */
+function fromBehind(c, t, { x = FOOT.x, y = FOOT.y, h = FOOT.h, come = 0, light = 1 } = {}) {
+  const under = (strength, colour, matrix) => {
+    if (strength <= 0) return;
+    c.save();
+    c.globalAlpha *= strength;
+    c.transform(...matrix);
+    personF(c, 0, 0, h, { t, back: 1, look: flatLook(colour) });
+    c.restore();
+  };
+  under(0.62 * light * (1 - lin(0, 0.3, come)), '#120d30', [1.12, 0, 0, -1.75, x, y - 4]); // the ground mirrors you
+  under(0.4 * lin(0.1, 0.5, come), '#101c56', [1, 0, 0.9, -0.3, x - 4, y - 6]); // the snow takes your shadow
+  personF(c, x, y, h, { t, back: 1, look: CAST.you, l: mix(1, 0.25, come), r: 1, nod: mix(0.5, 0.4, come), turn: 0.2 * come, shade: 0.8 });
 }
 
-/** The ring with everything that has landed in it at time t */
-function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash = 1, glow, mirror = false } = {}) {
+/** The ring with everything that has landed in it at time t, and (without `landed`) the years that are still on their way */
+function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash = 1, glow, landed = false } = {}) {
   const inside = Array.from({ length: 10 }, (_, i) => t - landing(i, s));
   const years = inside.filter((since) => since >= 0).length;
   const beat = inside.reduce((sum, since) => sum + (since > 0 ? 0.004 * ring(since, 5, 7) : 0), 0);
@@ -96,7 +101,7 @@ function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash
     gold, squash, years, marks: s2(lin(2.45, 3.1, t)), glow: glow ?? 0.62 + 0.024 * years,
     fresh: (i) => Math.exp(-3.4 * Math.max(0, inside[i])),
   });
-  if (mirror) return;
+  if (landed) return;
   // those that are still on their way: out of the machine at the horizon, growing, a little too large at first
   inside.forEach((since, i) => {
     const u = lin(-FLIGHT, 0, since);
@@ -114,9 +119,12 @@ function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash
   });
 }
 
-export function year(ctx, t, s, { withRing = true, withYou = true, lit = 1, gone = 0 } = {}) {
+const yearCamera = (t, s) => {
   const share = lin(s.a - 0.6, s.b + 0.4, t);
-  const cam = { x: mix(10, -14, share), y: mix(4, -4, share), z: mix(1, 1.045, s2(share)) };
+  return { x: mix(10, -14, share), y: mix(4, -4, share), z: mix(1, 1.045, s2(share)) };
+};
+export function year(ctx, t, s, { withRing = true, withYou = true, mirror = withRing ? 1 : 0, lit = 1, gone = 0 } = {}) {
+  const cam = yearCamera(t, s);
   layer(ctx, cam, 0.35, (c) => plain(c, lit));
   layer(ctx, cam, 0.5, (c) => { // the machine, far away
     const on = at(t, s.a + 0.15, 1.2);
@@ -126,16 +134,18 @@ export function year(ctx, t, s, { withRing = true, withYou = true, lit = 1, gone
     }
   });
   layer(ctx, cam, 1, (c) => {
-    if (withRing) {
-      c.save(); // the wet ground mirrors it
+    if (mirror > 0) {
+      c.save(); // the wet ground mirrors the ring
       c.beginPath();
       c.rect(-100, 838, W + 200, H - 700);
       c.clip();
-      c.globalAlpha *= 0.2 * lit;
+      c.globalAlpha *= 0.2 * lit * mirror;
       c.translate(0, 838 * 2 - 6);
       c.scale(1, -1);
-      yearNow(c, t, s, { mirror: true, glow: 0 });
+      yearNow(c, t, s, { landed: true, glow: 0 });
       c.restore();
+    }
+    if (withRing) {
       yearNow(c, t, s);
       // one light runs once round the year: January to December
       const round = s2(lin(s.w('twenty twenty-seven') - 0.1, s.w('is going') + 0.35, t));
@@ -145,7 +155,7 @@ export function year(ctx, t, s, { withRing = true, withYou = true, lit = 1, gone
         halo(c, x, y, 120, P.g0, 0.9 * Math.sin(Math.PI * round) ** 0.4);
       }
     }
-    if (withYou) youAtTheRing(c, t, { shadow: lit });
+    if (withYou) fromBehind(c, t, { light: lit });
   });
   layer(ctx, cam, 1.1, (c) => {
     const word = (text, start, x, y, size, color) => {
@@ -212,7 +222,7 @@ export const eyeCloses = {
         ctx.beginPath(); // the light uncovers him from the ground up
         ctx.rect(0, FOOT.y - FOOT.h * 1.15 * you, W, H);
         ctx.clip();
-        youAtTheRing(ctx, t, { shadow: you });
+        fromBehind(ctx, t, { light: you });
         ctx.restore();
       }
     }
@@ -339,20 +349,12 @@ export function yard(ctx, t, s, { cam = yardCamera(t, s), straight = 0 } = {}) {
     wreath(c, GREEN.x, GREEN.y, GREEN.r, { squash: mix(DISC.squash, 1, straight), sway: osc(t, 0.6, 0, 1.6), snowy: 1 });
     drift(c);
     if (!behind) him();
-    snow(c, t, { wind: -30 - 190 * s2(lin(s.w('machines'), s.w('machines') + 0.6, t)), amount: 1, near: false });
-    youInTheYard(c, t);
+    snow(c, t, { wind: -30, gust: -spin(t, s.w('machines'), 190, 0.6), near: false });
+    fromBehind(c, t, { ...HERE, come: 1 });
   });
   snow(ctx, t * 1.25, { seed: 4, count: 46, wind: -50 });
 }
 const HERE = { x: 566, y: 912, h: 404 };
-function youInTheYard(c, t, { x = HERE.x, y = HERE.y, h = HERE.h } = {}) {
-  c.save();
-  c.globalAlpha *= 0.4;
-  c.transform(1, 0, 0.9, -0.3, x - 4, y - 6);
-  personF(c, 0, 0, h, { t, back: 1, look: flatLook('#101c56') });
-  c.restore();
-  personF(c, x, y, h, { t, back: 1, look: CAST.you, l: 0.25, r: 1, nod: 0.4, turn: 0.2, shade: 0.8 });
-}
 
 /** A picture that is only there in a soft round patch, which loses itself at the edge */
 function softPatch(draw, x, y, wide, high) {
@@ -381,14 +383,19 @@ export const ringToWreath = {
     const move = q4(lin(0.05, 0.95, u));
     const cam = yardCamera(t, next);
     const onScreen = (x, y) => [x * cam.s + cam.x, y * cam.s + cam.y];
-    year(ctx, t, s, { withRing: false, withYou: false, gone: s2(lin(0, 0.34, u)) });
+    const { x: left, y: up, z } = yearCamera(t, s); // where the camera of the ring picture stands right now
+    const inYear = (x, y) => [W / 2 + z * (x - W / 2 - left), H / 2 + z * (y - H / 2 - up)];
+    const [ringX, ringY] = inYear(YEAR.x, YEAR.y);
+    year(ctx, t, s, { withRing: false, withYou: false, mirror: 1 - s2(lin(0, 0.24, u)), gone: s2(lin(0, 0.34, u)) });
     // the snow covers the ground from the foot of the ring outwards
     const cover = s2(lin(0.06, 0.72, u));
-    if (cover > 0) ctx.drawImage(softPatch((c) => scaled(c, cam.x, cam.y, cam.s, yardGrounds), YEAR.x, 800, 120 + 2900 * cover, 40 + 2300 * cover ** 1.25), 0, 0);
+    if (cover > 0) ctx.drawImage(softPatch((c) => scaled(c, cam.x, cam.y, cam.s, yardGrounds), ringX, 800, 120 + 2900 * cover, 40 + 2300 * cover ** 1.25), 0, 0);
     const [gx, gy] = onScreen(GREEN.x, GREEN.y);
-    const [x, y, r] = [mix(YEAR.x, gx, move), mix(YEAR.y, gy, move), mix(YEAR.r, GREEN.r * cam.s, move)];
+    const [x, y, r] = [mix(ringX, gx, move), mix(ringY, gy, move), mix(YEAR.r * z, GREEN.r * cam.s, move)];
     const [dx, dy] = onScreen(DISC.x, DISC.y);
     const turn = mix(1, DISC.squash, move);
+    const green = s2(lin(0.1, 0.66, u)); // needles grow from January to December
+    ringLight(ctx, x, y, r, 0.86 * (1 - green));
     // the machine: the ten years widen to its blades
     const born = s2(lin(0.34, 0.8, u));
     if (born > 0) {
@@ -402,21 +409,17 @@ export const ringToWreath = {
       });
     }
     const spread = q4(lin(0.02, 0.62, u));
-    for (let i = 0; i < 10; i++) {
-      const inside = ((414 - i * 15.6 - 4.7) / 500) * YEAR.r;
-      const outside = mix(438, 150, i / 9) / 500 * DISC.r * cam.s;
-      const radius = mix(inside, outside, spread);
-      ctx.save();
-      ctx.globalAlpha *= 1 - s2(lin(0.5, 0.78, u));
-      ctx.lineWidth = mix(7.4, 15, spread);
-      ctx.strokeStyle = yearColour(i);
-      ctx.beginPath();
-      ctx.ellipse(mix(YEAR.x, dx, spread), mix(YEAR.y, dy, spread), radius * turn, radius, 0, 0, 7);
-      ctx.stroke();
-      ctx.restore();
+    const lines = 1 - s2(lin(0.5, 0.78, u));
+    if (lines > 0) {
+      const size = (YEAR.r * z) / 500;
+      scaled(ctx, mix(ringX, dx, spread), mix(ringY, dy, spread), size, (c) => {
+        c.scale(turn, 1);
+        for (let i = 0; i < 10; i++) {
+          const outside = (mix(438, 150, i / 9) / 500) * DISC.r * cam.s;
+          yearLine(c, mix(414 - i * 15.6 - 4.7, outside / size, spread), mix(9.4, 18, spread), i, { alpha: lines, fresh: Math.exp(-3.4 * Math.max(0, t - landing(i, s))) });
+        }
+      });
     }
-    // needles grow from January to December
-    const green = s2(lin(0.1, 0.66, u));
     if (green < 1) {
       ctx.save();
       if (green > 0) {
@@ -426,7 +429,7 @@ export const ringToWreath = {
         ctx.closePath();
         ctx.clip();
       }
-      yearRing(ctx, x, y, r, { marks: 1 - green, glow: 0.8 * (1 - green) });
+      yearRing(ctx, x, y, r, { marks: 1 - green, glow: 0 });
       ctx.restore();
     }
     wreath(ctx, x, y, r, { squash: turn, to: green, withBow: spring(lin(0.6, 1, u) * 1.1, 1.1, 6), sway: osc(t, 0.6, 0, 1.6), snowy: s2(lin(0.6, 1, u)) });
@@ -437,10 +440,10 @@ export const ringToWreath = {
       snow(c, t, { wind: -30, near: false });
       c.restore();
     });
-    const [hx, hy] = onScreen(HERE.x, HERE.y);
+    const [from, to] = [[...inYear(FOOT.x, FOOT.y), FOOT.h * z], [...onScreen(HERE.x, HERE.y), HERE.h * cam.s]];
     const come = s2(lin(0, 0.92, u));
-    const size = Math.exp(mix(Math.log(FOOT.h), Math.log(HERE.h * cam.s), come));
-    const share = (size - FOOT.h) / (HERE.h * cam.s - FOOT.h);
-    youInTheYard(ctx, t, { x: mix(FOOT.x, hx, share), y: mix(FOOT.y, hy, share), h: size });
+    const h = Math.exp(mix(Math.log(from[2]), Math.log(to[2]), come));
+    const share = (h - from[2]) / (to[2] - from[2]);
+    fromBehind(ctx, t, { x: mix(from[0], to[0], share), y: mix(from[1], to[1], share), h, come });
   },
 };

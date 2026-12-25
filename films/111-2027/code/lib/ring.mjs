@@ -59,6 +59,16 @@ const ringGlow = (colour) => soft(`year ring glow ${colour}`, 1500, 1500, (c) =>
 /** The colour of year number i (0 … 9) of the machines: the outermost is the lightest */
 export const yearColour = (i) => mixHex(P.c1, P.c2, i / 9);
 
+/** The golden light round a ring */
+export function ringLight(ctx, x, y, r, strength) {
+  if (strength <= 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha *= strength;
+  ctx.drawImage(ringGlow(P.g2), x - 1.5 * r, y - 1.5 * r, 3 * r, 3 * r);
+  ctx.restore();
+}
+
 /**
  * The ring that stands like a gate. (x, y) = its middle, r = its outer radius in px.
  * gold 0..1 = how much of the band is there, from a glowing line (0) to the whole band (1) · marks 0..1 = strokes and month names
@@ -68,13 +78,7 @@ export const yearColour = (i) => mixHex(P.c1, P.c2, i / 9);
 export function yearRing(ctx, x, y, r, { gold = 1, marks = 1, years = 0, fresh = () => 0, glow = 0.6, squash = 1, lean = 0 } = {}) {
   scaled(ctx, x, y, r / 500, (c) => {
     if (squash !== 1) c.scale(1, squash);
-    if (glow > 0) {
-      c.save();
-      c.globalCompositeOperation = 'screen';
-      c.globalAlpha *= glow;
-      c.drawImage(ringGlow(P.g2), -750, -750, 1500, 1500);
-      c.restore();
-    }
+    ringLight(c, 0, 0, 500, glow);
     for (let i = 0; i < Math.ceil(years); i++) {
       const [outer, there] = [LAYER.first - i * LAYER.step, clamp(years - i)];
       yearLine(c, outer - LAYER.width / 2, LAYER.width, i, { alpha: there, fresh: fresh(i) });

@@ -89,3 +89,11 @@ export function facing([, up, right], radius) {
     },
   };
 }
+
+/** true if nothing within `reach` px of (x, y) can be seen, whatever the drawing is moved or scaled by. Saves the work for things beside the picture. */
+export function outOfPicture(ctx, x, y, reach) {
+  const { a, b, c, d, e, f } = ctx.getTransform();
+  const [left, top] = [a * x + c * y + e, b * x + d * y + f];
+  const far = reach * Math.max(Math.hypot(a, b), Math.hypot(c, d));
+  return left + far < 0 || top + far < 0 || left - far > ctx.canvas.width || top - far > ctx.canvas.height;
+}

@@ -1,7 +1,7 @@
 // H.17 · We come out of the slot of a box. It stands in an office in Tokyo at night, and from every desk a machine sends its complaint.
 import { at, clamp, lin, mix, osc, prng, s2 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
-import { GAP_PX, gapShare, gapTurn, leverPlan } from './hook_lever.mjs';
+import { GAP_PX, gapShare, gapTurn, leverPlan, runwayToLever } from './hook_lever.mjs';
 import { beam, BOX, complaintBox, DESKS, machineAt, note, office } from './office.mjs';
 
 export function officePlan(s) {
@@ -15,7 +15,7 @@ export function officeCamera(t, s) {
   const times = officePlan(s);
   const since = Math.max(0, t - (times.dives + times.lands) / 2);
   const close = 1250 * BOX.slot.half / GAP_PX;
-  const far = close * Math.exp(Math.log(3.35 / close) * (1 - Math.exp(-since / 0.33))) + 0.12 * since;
+  const far = close * Math.exp(Math.log(3.35 / close) * (1 - Math.exp(-((since / 0.4) ** 1.7)))) + 0.12 * since;
   const down = smooth(0.02, 1.42, since);
   const pitch = mix(-Math.PI / 2, -0.085, down);
   const aim = [mix(0, 0.42, down), mix(BOX.high, 1.46, down), mix(0, 0.5, down)];
@@ -78,3 +78,9 @@ export function complaints(ctx, t, s) {
   });
   beam(ctx, see, at(t, times.lands - 0.2, 0.7, s2));
 }
+
+/** Through the gap between the copper jaws and out of the slot of the box. The pictures change in the middle, where both are nothing but dark. */
+export const intoTheBox = {
+  k: 'fn', lead: 0.62, dur: 1.34,
+  fn: (ctx, u, before, after, t, s) => (u < 0.5 ? runwayToLever(ctx, t, s) : complaints(ctx, t, s)),
+};

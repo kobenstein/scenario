@@ -21,8 +21,8 @@ const smooth = (from, to, t) => { const x = lin(from, to, t); return x * x * x *
 export const gapShare = (t, times) => smooth(times.dives, times.lands, t);
 /** How much of the quarter turn is done, in radians */
 export const gapTurn = (share) => share * Math.PI / 2;
-/** Half the length of the gap on the screen when the pictures change, in px */
-export const GAP_PX = 1500;
+/** Half the length of the gap on the screen when the pictures change, in px: then there is nothing but the dark and its two edges */
+export const GAP_PX = 1800;
 
 /** Along the dark row to the lever, then into its upper jaws */
 export function leverCamera(t, s) {
@@ -42,7 +42,7 @@ export function leverCamera(t, s) {
   // the gap itself, and the point in front of it from which it fills the picture
   const gap = where.put(GAP.middle);
   const close = 1250 * GAP.half / GAP_PX;
-  const u = Math.min(1, dive * 2);
+  const u = smooth(times.dives, (times.dives + times.lands) / 2, t); // comes to rest where the pictures change, only the turn goes on
   const away = Math.hypot(...from.map((value, i) => value - gap[i]));
   const metres = Math.exp(mix(Math.log(away), Math.log(close), u));
   const straight = where.put([GAP.middle[0] + 1, GAP.middle[1], GAP.middle[2]]).map((value, i) => value - gap[i]);
@@ -64,7 +64,7 @@ export function theLever(t, s, see) {
   const yes = Math.max(at(t, times.yes, 0.12, s2) * (1 - at(t, times.no - 0.06, 0.16, s2)), at(t, times.dives - 0.1, 0.4, s2));
   return [FOOT[1], (ctx) => {
     cable(ctx, see, where, [7.7, FOOT[1] - 5.5]);
-    lever(ctx, see, where, { angle, yes, no, date: at(t, times.date, 0.26), t });
+    lever(ctx, see, where, { angle, yes, no, date: at(t, times.date, 0.26), t, filled: s2(lin(0.1, 0.47, gapShare(t, times))) });
     const grip = where.put(gripAt(angle));
     const [x, y, k, deep] = see([grip[0] - 0.33, 0, grip[2] + 0.04]);
     if (deep < 1.6) return; // we have flown past

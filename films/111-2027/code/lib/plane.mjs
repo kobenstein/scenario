@@ -2,7 +2,7 @@
 // a tube with twelve big round windows on each side, two swept wings, two engines, a tail.
 // Its own directions are [ahead, up, right], the origin lies in the middle of the cabin.
 import { art, circlePts, clamp, form, halo, limb, mix, mixHex, orb, P, personF, rgba, scaled, sh, unit, withUnit } from '../../../../bausatz/index.mjs';
-import { facing, outline, together } from './eye.mjs';
+import { facing, outline, outOfPicture, together } from './eye.mjs';
 import { turbineInto } from './machine.mjs';
 import { CAST } from './people.mjs';
 
@@ -80,6 +80,7 @@ function windowOn(ctx, see, where, i, side, { who, t, lit, mirror }) {
   const [bx, by] = see(where.put(middle.map((value, axis) => value - 0.3 * upwards[axis])));
   const axes = [(ax - cx) / 0.3, (ay - cy) / 0.3, (bx - cx) / 0.3, (by - cy) / 0.3];
   const px = k * where.size;
+  if (outOfPicture(ctx, cx, cy, 2.2 * px)) return;
   if (px * WINDOW.r < 2.2) {
     form(ctx, circlePts(cx, cy, Math.max(1, px * WINDOW.r), 10), P.g1);
     return;
