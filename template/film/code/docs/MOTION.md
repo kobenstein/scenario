@@ -15,7 +15,7 @@ Zustände: {Zeile → voll}, {Zeile → stockt}, {Zeile → leer}, {Zeile → ke
 ## Bewegung
 | | |
 |---|---|
-| Tempo | ruhig, von der Stimme geführt; ein Bild pro Satz, Sätze über 5 s mit zwei bis drei Beats auf ihr Wort |
+| Tempo | ruhig, von der Stimme geführt; ein Bild pro Satz, im Mittel mindestens 4 s, jedes mindestens 1,5 s ohne Übergang; Sätze unter 2 s sind Beats im laufenden Bild, Sätze über 5 s haben zwei bis drei Beats auf ihr Wort |
 | Kurven | Kamera `q4`, Landungen `xo`, Überschwingen nur bei Dingen, die einrasten |
 | Physik | {je Material: Papier fällt weich und schwingt nach, Gold ist schwer, …} |
 | Schrift | Zitate Wort für Wort im Takt der Stimme, der Name von Anfang an darunter |
@@ -34,6 +34,13 @@ Höchstens ~55 Zeilen je Agent. Der Hook wird zuerst gebaut und abgenommen.
 | Agent | Abschnitte | Zeit | Wow-Moment |
 |---|---|---|---|
 | Hook + 1 | | | |
+
+## Nähte
+Jede Grenze zwischen zwei Agenten, festgelegt, bevor einer von beiden anfängt. Sonst passen die Bilder nicht zusammen, und beide bauen noch einmal.
+
+| Grenze | letztes Bild | erstes Bild | Ding, das bleibt: Stelle, Größe, Farbe | Hintergrund | Übergang zeichnet |
+|---|---|---|---|---|---|
+| Hook → 1 | | | | | |
 
 ## Übergangskarte
 Jede Grenze, bevor gebaut wird. Dasselbe Ding trägt nie zweimal.

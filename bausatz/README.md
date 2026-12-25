@@ -16,8 +16,10 @@ cd films/NN-titel/code
 python3 ../../../bausatz/shotliste.py --neu                # aus audio/timing.json: docs/pictures.tsv mit jedem Satz, dort Typ und Bild eintragen
 python3 ../../../bausatz/shotliste.py                      # daraus docs/shots.md und data/rows.json
 node ../../../bausatz/render.mjs --snap all --sheet bogen.jpg      # jedes Bild auf einem Bogen
-node --expose-gc ../../../bausatz/render.mjs --out film.mp4 --jobs 4   # ganzer Film, nur mit Modell-Nachweis
+node --expose-gc ../../../bausatz/render.mjs --out vorschau.mp4 --scale .5 --jobs 4   # ganzer Film, klein, mit --from 60 --to 90 nur ein Stück
 ```
+
+Ist alles gebaut und benotet, folgen [Endrender und Master](#endrender-und-master).
 
 ```js
 // films/NN-titel/code/film.mjs
@@ -79,13 +81,18 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`, kein Zustand von einem Bild zum nächsten. Zufall kommt aus `prng(zahl)`.
 - Bilder hängen an Zeilen (`s.r('H.03')`) und gesprochenen Wörtern (`s.w('million')`), nie an Sekunden.
 - Nichts ist in einem einzelnen Bild plötzlich da oder weg, auch kein Licht und keine Ziffer: mindestens drei Bilder Übergang.
+- **Tempo:** im Mittel mindestens 4 s je Bild, und jedes steht mindestens 1,5 s ohne Übergang. Sätze unter 2 s sind meistens ein Beat im laufenden Bild, kein neues. Jakob am 24.12. zum ersten Hook von #113, der schneller war: „vl minimal zu schnell“.
+- Was schnell ist (Fall, Schwenk, Zeitraffer), nennt die Szene in Sekunden: `fast: (s) => [[s.w('falls'), s.w('falls') + .4]]`. Der Endrender gibt diesen Stellen und jedem Übergang Bewegungsunschärfe.
 
 **Übergänge**
 - Bei `u = 0` zeichnet `fn` genau das alte Bild, bei `u = 1` genau das neue. Sonst springt der Film.
-- Ein Ding aus Bild A **wird** ein Ding in Bild B, an derselben Stelle. Keine Blende, kein leeres Bild dazwischen. 1,2 bis 1,5 s, Landung auf dem Wort. Ohne `out` gibt es einen harten Schnitt: nur an Werbepausen.
+- Ein Ding aus Bild A **wird** ein Ding in Bild B, an derselben Stelle. Keine Blende, kein leeres Bild dazwischen. Ohne `out` gibt es einen harten Schnitt: nur an Werbepausen.
+- 0,9 bis 1,5 s, je weiter der Weg, desto länger, Landung auf dem Wort. Danach hat das neue Bild etwa eine halbe Sekunde ohne neue Hauptbewegung, damit das Auge ankommt.
 
 **Malen**
 - Teure Flächen einmal malen, mit `memo`, `art`, `plate` oder `soft`. Wer eine eigene Leinwand oft zeichnet, ruft danach einmal `freeze` und ändert sie nie wieder.
+- Eine Hilfsleinwand, die jedes Bild neu gefüllt wird, vorher mit `ctx.reset()` leeren, nicht mit `clearRect`: Sonst behält sie jedes frühere Bild im Speicher, 8 MB je Bild.
+- Hilfen, die direkt ins Bild malen und dabei verschieben oder ausschneiden, stehen zwischen `ctx.save()` und `ctx.restore()`. Sonst verrutscht alles, was danach kommt.
 - Größe ändern nur mit `scaled`, `layer` oder `stage().on`. Ein nacktes `ctx.scale` macht das Korn grob oder zu fein.
 - `ctx.globalAlpha` nur multiplizieren (`*=`). Figuren und zusammengesetzte Dinge nicht durchsichtig machen, sonst scheinen ihre Teile durch: `flatLook` nehmen oder sie hinter etwas verschwinden lassen.
 - Farben in `sh`, `orb` und `halo`, die sich mit der Zeit ändern, in Stufen führen: `mixHex(a, b, Math.round(u * 16) / 16)`. Jede Farbe wird einmal gerechnet und behalten.
@@ -105,23 +112,41 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 **Schrift**
 - Instrument Serif für Zahlen, Zitate, Titel, Inter gesperrt für Beschriftung. Zahlen und Zitate ab 64 px, Beschriftung ab 26 px, 54 px Abstand zum Rand.
 - Unter `y = 885` liegt die Untertitelzone: keine Schrift, nichts Wichtiges.
+- Pfeile, Haken, ≈ und ≤ haben unsere Schriften nicht. `type` und `words` brechen dann mit einer Meldung ab: als Form zeichnen oder anders schreiben.
 
 ## Prüfen
 
 | Werkzeug | findet |
 |---|---|
 | `render.mjs --snap all --sheet bogen.jpg` | nichts von selbst, aber alle Bilder nebeneinander: gleiche Aufteilung, leere Flächen, Unverständliches |
-| `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt |
+| `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt. Dazu als Hinweis das `TEMPO` und jedes Bild, das zu `KURZ` steht |
 | `python3 …/pruefen.py vorschau.mp4` | `SPRUNG` in einem einzelnen Bild · `BLITZ` gefährliches Flackern · dazu Ruhe und Helligkeit neben den Werten von #123 |
+| … mit `--ausschnitte ordner/` | legt vor und nach jedem `SPRUNG` zwei Bilder nebeneinander. Alle ansehen: Bei #113 war einer von 94 echt, und den hätte sonst niemand bemerkt |
 | `python3 …/streifen.py vorschau.mp4 streifen.jpg --start 60 --from 72 --to 73.5` | nichts von selbst, aber jedes einzelne Bild einer Fahrt nebeneinander. Was nur zwei oder drei Bilder lang falsch ist, meldet kein anderes Werkzeug |
 
-Vorschau rendern: `node --expose-gc ../../../bausatz/render.mjs --out vorschau.mp4 --scale .5 --jobs 4`, ein Stück mit `--from 60 --to 90`. Beide Prüfungen laufen nach jeder
-Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
+Beide Prüfungen laufen auf der Vorschau jeder Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
 
 Tempo: Das Beispiel braucht 70 ms je Bild in 1080p. Über 250 ms fehlt meistens ein `memo`.
+
+## Endrender und Master
+
+Den Endrender machen bis zu 20 GitHub-Rechner gleichzeitig. Film #113 (18:30) war so nach 10 Minuten fertig, ein einzelner Rechner hätte über zwei Stunden gebraucht.
+
+```bash
+# oben im Repo. Eingecheckt ist alles, was der Film liest: code/ mit data/, audio/timing.json und audio/clips_cfg.json, dazu modell-nachweis.json
+echo '{"args": ["--blur"], "note": "Endrender 1"}' > films/NN-titel/code/render-job.json       # einchecken und pushen startet den Ablauf render-film
+CLIP_FRAMES=/ordner/der/clips node tools/cloud_render.mjs fetch films/NN-titel/code film.mp4    # wartet, holt alle Teile und setzt sie zusammen
+python3 bausatz/pruefen.py film.mp4 --vergleich vorschau.mp4                                    # ANDERS: Der Endrender zeigt nicht, was die geprüfte Vorschau zeigte
+python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4                            # Untertitel einbrennen, Ton dazu, Master prüfen
+```
+
+- `--blur` macht die Bewegungsunschärfe. Schnelle Bilder dauern damit fünfmal so lange, darum nur hier.
+- Echte Clips liegen nie im Repo. Die GitHub-Rechner lassen ihre Sekunden aus, `fetch` rendert sie auf dem eigenen Rechner. Bricht der Aufruf ab, macht der nächste dort weiter.
+- Noch ein Lauf nach einer Korrektur: `note` ändern und pushen. Geänderte Szenen allein starten nichts. Ein Stück des Films: `"from": 60, "to": 90`.
+- `master.py` meldet fehlende Untertitel, falsche Lautheit (−14 LUFS, Spitze −1 dBTP) und ungleiche Länge von Bild und Ton. Seine drei Standbilder mit Untertiteln trotzdem ansehen, erst dann hochladen (REGELN §14.4).
 
 ## Den Bausatz ändern
 
 - Ergänzen ja, Vorhandenes umbauen nein: Andere Filme verlassen sich darauf. Was nur ein Film braucht, bleibt im Film (`code/lib/`).
-- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt. Die Hände (`hands*.mjs`) stammen aus Film #126, ihr Nachweis liegt dort und gilt für alle Filme.
+- Danach `npm test` in `bausatz/` und der Modell-Nachweis: `python3 tools/modell_sperre.py --film bausatz --schritt render --einstieg index.mjs`. `modell-nachweis.json` mit einchecken, sonst sind alle Filme gesperrt. Filme, die schon einen Nachweis haben, holen `main` und lassen ihre Sperre einmal neu laufen. Die Hände (`hands*.mjs`) stammen aus Film #126, ihr Nachweis liegt dort und gilt für alle Filme.
 - Eigener Pull Request, nicht zusammen mit einem Film.

@@ -30,7 +30,8 @@ class Jumps(unittest.TestCase):
         film[50:, 10:14, 30:34] = 200
         found, cuts = pruefen.find_jumps(fields(film), 30, 100)
         self.assertEqual(len(found), 1)
-        self.assertIn('1:41.67', found[0])
+        self.assertIn('1:41.67', found[0].text)
+        self.assertEqual(found[0].frame, 50)
         self.assertEqual(cuts, [])
 
     def test_moving_and_fading_are_no_jumps(self):
@@ -64,6 +65,33 @@ class Flashes(unittest.TestCase):
         for i in range(0, 120, 6):
             film[i:i + 3, 5:8, 5:8] = 250
         self.assertEqual(pruefen.find_flashes(fields(film), 30, 0), [])
+
+
+class Differences(unittest.TestCase):
+    """The final render next to the preview that was checked"""
+
+    def setUp(self):
+        self.preview, self.blurred = still(), still()
+        columns = np.arange(pruefen.WIDE)
+        for i in range(120):  # a bright post sweeps through, 45 px per frame. With blur it is as wide as its way in half a frame
+            for film, smear in (self.preview, 0), (self.blurred, 0.8):
+                left = i * 1.5 % 50
+                covered = np.clip(np.minimum(columns + 1, left + 3 + smear) - np.maximum(columns, left - smear), 0, 1) * 3 / (3 + 2 * smear)
+                film[i, 10:30] = (60 + 140 * covered)[:, None]
+
+    def test_motion_blur_is_no_difference(self):
+        self.assertEqual(pruefen.find_differences(fields(self.blurred), fields(self.preview), 30, 0), [])
+
+    def test_a_layer_that_stayed_empty(self):
+        self.preview[:, 2:5, 40:43] = 160
+        self.blurred[:, 2:5, 40:43] = 160
+        self.blurred[40:60, 2:5, 40:43] = 60
+        found = pruefen.find_differences(fields(self.blurred), fields(self.preview), 30, 60)
+        self.assertEqual(len(found), 1)
+        self.assertIn('1:01.53  9 Felder um x 1245 y 105', found[0])
+
+    def test_a_film_of_another_length(self):
+        self.assertIn('120 Bilder, die Vorschau 90', pruefen.find_differences(fields(self.blurred), fields(self.preview[:90]), 30, 0)[0])
 
 
 class Video(unittest.TestCase):
