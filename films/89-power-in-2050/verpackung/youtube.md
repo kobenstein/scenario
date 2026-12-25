@@ -78,12 +78,15 @@
 - Ohne seine Wahl ändert niemand Titel, Thumbnail oder Test
 
 ### Titel-Werkstatt (Skill thema-titel, Schritte 3a bis 6a)
-Suchbegriff „ai billionaires“: 39.778 Suchen im Monat, Wettbewerb 71 (vidIQ, 25.12.). YouTube schlägt ihn beim Tippen selbst vor.
+Suchbegriff „ai billionaires“: 39.778 Suchen im Monat, Wettbewerb 71 (vidIQ, 25.12.). YouTube schlägt ihn beim Tippen selbst vor. 15 Titel, 5 davon mit dem Suchbegriff.
 
 | Titel | Zeichen | Urteil |
 |---|---|---|
 | Why AI Billionaires Will Have to Share | 38 | **im Vorschlag:** Suchbegriff vorne, gleiches Versprechen wie der jetzige Titel, ohne „2050“ |
 | Why AI Billionaires Still Need You | 34 | **im Vorschlag:** spricht den Zuschauer an und ist wörtlich die These des Films |
+| AI Billionaires Need You More Than You Think | 44 | Suchbegriff ganz vorne, aber eine abgenutzte Wendung und länger als „Still Need You“ |
+| What AI Billionaires Still Need From You | 40 | macht neugierig, klingt aber nach Daten oder Geld statt nach Arbeit, Steuern und Stimme |
+| When AI Billionaires Stop Needing You | 37 | negativ, passt weder zur Reihe (§8.13) noch zum Bildtext „2050: AI FOR ALL“ |
 | How We Got the Powerful to Share AI | 35 | „the powerful“ bleibt blass, kaum anders als jetzt |
 | Why the Rich Will Have to Share AI | 34 | „the Rich“ steht schon im Titel vom 21.12. |
 | The Rich Only Share When They Need You | 38 | KI fehlt im Titel (§8.6) |
@@ -102,3 +105,4 @@ Selbstprüfung der zwei Vorschläge:
 4. Neben den Treffern: Der eigene Vorläufer ist #72 „Why AI Billionaires Are Building Bunkers“ (8.12., 37.872 Aufrufe).
 5. Dagegen spricht: Das Wort „billionaires“ fällt im Film nicht, dort heißen sie „owners“ und „the people in power“. „Will Have to Share“ klingt sicherer als der Film, denn dort muss der Deal erst erkämpft werden. Und beide Titel beginnen wie #72.
 6. Abwechslung, geprüft gegen die Filme vom 16. bis 25.12.: kein gleiches Titelmuster und keine gleiche Jahreszahl. Am nächsten liegt „Will AI's New Cures Reach You, or Only the Rich?“ vom 21.12.
+7. Bildtext „2050: AI FOR ALL“ bleibt und ergänzt beide Titel: Das Bild sagt, was kommt, der Titel sagt, warum die Milliardäre mitmachen.
