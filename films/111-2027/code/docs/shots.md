@@ -83,7 +83,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 
 | id | Start | s | Typ | Satz | zeigt wörtlich | Marke |
 |---|---|---|---|---|---|---|
-| 2.01 | 3:42.4 | 2.6 | M | Take the plane with the cancer vaccine. | (Reim auf die kreisenden Lichter:) Deine Hand mit gelbem Ärmel greift ein Flugzeug wie ein Modell aus seinem Ring heraus und dreht es, in seinem Bauch leuchtet cyan die Ampulle | N |
+| 2.01 | 3:42.4 | 2.6 | M | Take the plane with the cancer vaccine. | (Reim auf die kreisenden Lichter:) Deine Hand mit gelbem Ärmel greift ein Flugzeug wie ein Modell aus seinem Ring heraus und dreht es, in seinem Bauch leuchtet golden die Ampulle mit dem Schild MADE FOR ONE PERSON (die aus 0:46) | N |
 | 2.02 | 3:45.0 | 3.5 | M | A program reads the tumor of one single person. | ⇐ das Leuchten der Ampulle wird der Lichtkreis einer Hautarztlampe, die Lampe ist die Scheibe. Milchiges Lavendel: ein Mensch von hinten auf der Liege, eine Schulter frei, darauf ein dunkler Fleck. Im Licht wird der Fleck lesbar: A C G T T A G C | N |
 | 2.03 | 3:48.5 | 5.7 | E | Then it writes the recipe for a vaccine that would be useless to anyone else on Earth. | ⇐ die Buchstaben laufen als Papierband aus dem Fleck, das Band wickelt sich um eine Ampulle. Ihr Licht streicht über eine Menschenmenge bis zum Horizont, alle bleiben grau, eine einzige Gestalt leuchtet auf: FITS ONE PERSON | N* |
 | 2.04 | 3:54.2 | 4.9 | E | By June twenty-eighth, the FDA wants to decide whether doctors can use it. | Die Ampulle steht hinter Glas in einem Wandschrank wie der Feuerlöscher im Flur. Davor drei weiße Kittel, die Hände in den Taschen. Auf dem Schild: FDA · BY JUNE 28 · YES OR NO | N |
