@@ -10,6 +10,7 @@ import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { take } from '../lib/s2_take.mjs';
+import { lightIsATrail, trailsPicture } from '../lib/s2_trails.mjs';
 import { emptyChair, filmPicture, finderCloses, finderOpens, glassIsTheSky, glassPicture, screenIsTheWindow, sunIsTheLamp } from '../lib/s2_weber.mjs';
 
 export default () => [
@@ -45,5 +46,8 @@ export default () => [
   { id: '2.25', draw: rainPicture },
   { id: '2.26', draw: rainPicture },
   { id: '2.27', draw: rainPicture },
-  { id: '2.28', draw: rainPicture },
+  { id: '2.28', draw: rainPicture, out: lightIsATrail },
+  // 2.29 and 2.30 are one sky with one camera
+  { id: '2.29', draw: trailsPicture },
+  { id: '2.30', draw: trailsPicture },
 ];
