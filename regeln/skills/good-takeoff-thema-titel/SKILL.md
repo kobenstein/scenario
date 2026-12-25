@@ -87,6 +87,6 @@ Die gewählten Titel A/B/C gehen in Test & Compare.
 
 ## Schritt 8: Nach dem Release (Pflicht)
 - **Nach 2 h und 24 h** Klickrate im Studio lesen (Erweiterter Modus, Impressionen + Klickrate; per API nicht verfügbar).
-- **Unter 6 % nach 24 h:** neuen Titel oder Bildtext aus der Werkstatt-Liste setzen, Jakob in einer Zeile melden. Laufende Test-&-Compare-Tests nie neu starten.
+- **Unter 6 % nach 24 h:** neuen Titel oder Bildtext aus der Werkstatt-Liste setzen, Jakob in einer Zeile melden. Laufende Test-&-Compare-Tests nie neu starten. Solange ein Test läuft, beendet ihn jede Änderung an Titel oder Thumbnail (REGELN §8.10): dann Jakob vorher eine Karte mit dem Vorschlag zeigen.
 - **Über 5k in 24 h:** binnen 1–2 Tagen einen zweiten Film aus derselben Spur vorschlagen.
 - Ergebnis (Thema, Titel, Klickrate 24 h, Aufrufe 7 Tage) in den Tab „Filme“ des Zahlen-Sheets eintragen. Weicht ein Muster von diesem Skill ab, die Lehre in REGELN.md §2/§8 mit Datum eintragen.
