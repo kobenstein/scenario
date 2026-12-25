@@ -11,7 +11,7 @@
 ## Dein Teil
 - Station {Name}, Zeilen {S.01} bis {S.30}, {0:00} bis {0:00}. Datei: `scenes/{s1}.mjs`, eigene Bauteile in `lib/{s1}_teile.mjs`.
 - Wow-Moment: {Zeile und Bild}. Er bekommt den größten Maßstab, das meiste Licht und Zeit.
-- Übergabe am Anfang: {womit das letzte Bild davor endet}. Übergabe am Ende: {womit dein letztes Bild endet, oder harter Schnitt in die Werbepause}.
+- Übergabe am Anfang und am Ende: Tabelle „Nähte“ in `docs/MOTION.md`. Dein erstes und dein letztes Bild sehen genau so aus, wie es dort steht.
 
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
@@ -25,6 +25,8 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Nur deine Dateien ändern. Fehlt im Bausatz etwas, schreibst du es in `lib/{s1}_teile.mjs` und meldest es bei der Abgabe.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues.
+- Tempo: im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Übergänge 0,9 bis 1,5 s, danach eine halbe Sekunde ohne neue Hauptbewegung. Schnelle Stellen in `fast` eintragen.
+- Szenen mit Write und Edit schreiben, nicht mit Skripten umbauen: Die Modell-Sperre erkennt sonst zu viele Zeilen nicht wieder. Reine Zahlenlisten gehören nach `data/`.
 - Übergänge stehen in `docs/MOTION.md`. Fehlende Grenzen entwirfst du selbst und trägst sie dort ein: welches Ding aus A wird welche Form in B.
 - Zitate wortgetreu wie in `docs/shots.md`, mit Namen. Behauptet wird nicht mehr als im Faktencheck: {Pfad}.
 - Unter 250 ms je Bild in 1080p.
@@ -34,7 +36,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
 2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap S.01,S.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 12.0,12.1,12.2,…`.
 3. **Neben die Referenzbilder legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS={s1} node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+4. `CHUNKS={s1} node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start … --ausschnitte /tmp/spruenge`. Jeden Ausschnitt ansehen, alle Funde beheben.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.

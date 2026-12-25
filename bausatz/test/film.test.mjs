@@ -8,7 +8,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from '../beispiel/film.mjs';
 import { createFilm, timing } from '../index.mjs';
-import { blocks, checkTransitions, checkType, difference } from '../pruefen.mjs';
+import { blocks, checkTransitions, checkType, difference, tempo } from '../pruefen.mjs';
 
 const kit = fileURLToPath(new URL('..', import.meta.url));
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'bausatz-test-'));
@@ -53,6 +53,17 @@ test('a transition that does not end on the new picture, and one that runs empty
   assert.equal(found.length, 2, found.join('\n'));
   assert.match(found[0], /KANTE.*A\.1 → A\.2, Ende: \d+ Felder/);
   assert.match(found[1], /LEER.*A\.1 → A\.2/);
+});
+
+test('the tempo counts how long a picture stands without a transition', async () => {
+  const film = await build();
+  const [first, second, third] = tempo(film);
+  const [into, out] = film.shots.map(film.transition);
+  assert.equal(first.free, into.start - first.start);
+  assert.ok(Math.abs(second.free - (out.start - into.start - into.dur)) < 1e-9);
+  assert.ok(second.free < second.stands);
+  assert.ok(Math.abs(third.start + third.stands - film.duration) < 1e-9);
+  assert.deepEqual(tempo(film, second.start, third.start).map(({ id }) => id), [second.id]);
 });
 
 test('type in the subtitles, at the edge or too small is found', async () => {
