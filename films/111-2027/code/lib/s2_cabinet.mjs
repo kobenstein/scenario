@@ -130,7 +130,7 @@ function corridor(ctx, see, warm) {
 // ── the three ──
 const COAT = ['#b1acdf', '#fff0cf', '#3f3788'];
 const DOCTORS = [
-  { x: -2.4, z: -1.8, high: 1.9, look: dress(COAT, 'light', { hair: '#43283a' }), hair: 'short', side: 1 },
+  { x: -2.24, z: -1.8, high: 1.9, look: dress(COAT, 'light', { hair: '#43283a' }), hair: 'short', side: 1 },
   { x: -1.42, z: -1.2, high: 1.7, look: dress(COAT, 'brown', { hair: '#191338' }), hair: 'bob', side: 1 },
   { x: 1.72, z: -1.5, high: 1.8, look: dress(COAT, 'tan', { hair: '#2a1b3c' }), hair: 'curl', side: -1 },
 ];

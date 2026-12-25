@@ -305,7 +305,7 @@ function flowers(ctx, t, gust, there) {
     const [x0, high, phase, turn] = [random(), random(), 7 * random(), 7 * random()];
     const x = 60 + (i / 16) * 1500 + 70 * (x0 - 0.5);
     const bend = 0.16 + gust * (0.62 + 0.2 * Math.sin(8.2 * t + phase) + 0.1 * Math.sin(13 * t + 2 * phase)) + 0.04 * Math.sin(1.7 * t + phase);
-    const low = Math.abs(x - 640) < 270 ? 0.6 : 1; // free sight of the house
+    const low = Math.abs(x - 800) < 290 ? 0.55 : 1; // free sight of the house
     flower(ctx, x, 1130 + 360 * (1 - there), (200 + 170 * high) * low, bend, i % 3, turn);
   }
   const torn = prng(5);
@@ -321,6 +321,14 @@ function flowers(ctx, t, gust, there) {
 function youInTheWind(ctx, x, y, h, t, gust) {
   scaled(ctx, x, y, h / 1000, (c) => {
     const shake = gust * (3 * Math.sin(17 * t) + 2 * Math.sin(29 * t));
+    const arms = (part) => {
+      for (const side of [1, -1]) {
+        const name = side < 0 ? 'left' : 'right';
+        const palm = [side * 72 - 16 * gust + shake * 0.5, -962 + 1.2 * Math.abs(shake)];
+        fullArm(c, CAST.you, [side * 92 - 16 * gust, -760], palm, { pose: mixPose(POSE.flat, POSE.relaxed, 0.35), side: name, ...turnTo([-side * 0.5, -0.86, 0.05], [-side * 0.42, 0.1, -0.9], name), t }, { elbow: [side * 226 - 16 * gust + shake, -858 + 6 * Math.sin(9 * t + side)], size: 116, wide: [52, 44, 30], sun: [-0.8, -0.6], shine: 0.95, rim: 0.25, shade: 0.8, part });
+      }
+    };
+    arms('upper'); // the back hides where they grow out of the shoulders
     personF(c, 0, 0, 1000, { t, look: CAST.you, back: 1, hood: 1, arms: 'none', lean: -16 * gust, nod: 0.45, turn: -0.12, wind: 0.5 + 0.9 * gust + 0.25 * Math.sin(9 * t) * gust, l: 0.9, r: 0.25, shade: 0.85 });
     const [, lit, dark] = CAST.you.coat;
     const pull = -16 * gust;
@@ -333,11 +341,7 @@ function youInTheWind(ctx, x, y, h, t, gust) {
     }
     form(c, limb([[pull - 2, -1012], [pull + 7, -960], [pull + 4, -900], [pull, -846]], [1, 2.4, 2.4, 1], 16), rgba(dark, 0.5)); // seam of the hood
     for (const side of [1, -1]) form(c, limb([[side * 44 + pull, -946], [side * 25 + pull, -925 + flap], [side * 14 + pull, -884]], [1, 4, 0.8], 12), rgba(dark, 0.42));
-    for (const side of [1, -1]) {
-      const name = side < 0 ? 'left' : 'right';
-      const palm = [side * 72 - 16 * gust + shake * 0.5, -962 + 4 * Math.abs(shake) * 0.3];
-      fullArm(c, CAST.you, [side * 98 - 16 * gust, -768], palm, { pose: mixPose(POSE.flat, POSE.relaxed, 0.35), side: name, ...turnTo([-side * 0.5, -0.86, 0.05], [-side * 0.42, 0.1, -0.9], name), t }, { elbow: [side * 226 - 16 * gust + shake, -858 + 6 * Math.sin(9 * t + side)], size: 116, sun: [-0.8, -0.6], shine: 0.95, rim: 0.25, shade: 0.8 });
-    }
+    arms('below');
   });
 }
 
