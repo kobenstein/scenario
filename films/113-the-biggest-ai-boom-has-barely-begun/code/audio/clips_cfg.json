@@ -1,0 +1,45 @@
+{
+ "C1": {
+  "ampel": "gruen",
+  "einordnung": "Sam Altman runs OpenAI, the company behind ChatGPT. Every beginner is one more customer for him. Years into the boom, listen to what he says about timing.",
+  "file": "C1.mp4",
+  "in": 0.0,
+  "out": null,
+  "len": null,
+  "speaker": "Sam Altman",
+  "role": "CEO of OpenAI",
+  "year": "2026",
+  "src": "Stanford GSB, View From The Top, 21.10.2026",
+  "transcript": "My, like, chronic disappointment in MBA students is that they always want to just, like, go do the thing that was cool, like, five years ago and not do the new thing. And I think this is a great time to go do the new thing.",
+  "cues": [
+   "My, like, chronic disappointment",
+   "in MBA students is",
+   "that they always want to just,",
+   "like, go do the thing",
+   "that was cool, like,",
+   "five years ago",
+   "and not do the new thing.",
+   "And I think this is a great time",
+   "to go do the new thing."
+  ],
+  "align": [
+   "my like chronic disappointment",
+   "in m b a students is",
+   "that they always want to just",
+   "like go do the thing",
+   "that was cool like",
+   "five years ago",
+   "and not do the new thing",
+   "and i think this is a great time",
+   "to go do the new thing"
+  ],
+  "topic": "station 2: the man who sells the tool says now is the time to do the new thing",
+  "source": "anAmTGcewX8 ca. 25:08-25:21",
+  "tc_note": "laut YouTube-Transkript ca. 25:08–25:21 (~13 s); Sekunden am iMac setzen, Clip endet mit „…go do the new thing.“ Wortlaut am Schnitt prüfen.",
+  "url": "https://www.youtube.com/watch?v=anAmTGcewX8&t=1508s",
+  "lower_third": "ORIGINAL FOOTAGE · SAM ALTMAN · CEO, OPENAI · STANFORD GSB · 21 OCT 2026",
+  "src_start": 1508.0,
+  "src_end": 1521.0,
+  "est_dur": 13.0
+ }
+}

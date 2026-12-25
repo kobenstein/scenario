@@ -1,0 +1,77 @@
+# Renders a film (films/NN-title/code with its own render.mjs) on up to 20 machines at once.
+# Start: change films/NN-title/code/render-job.json on a work branch and push. Fetch and join at home: node tools/cloud_render.mjs fetch films/NN-title/code out.mp4
+# Interview clips are never in the repo, so the ranges in "home" of the job are left out here and rendered at home by fetch.
+name: render-film
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['films/*/code/render-job.json']
+permissions:
+  contents: read
+concurrency:
+  group: render-film-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.p.outputs.code }}
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: tools
+      - id: p
+        run: |
+          last=$(git log -1 --no-merges --format=%H -- 'films/*/code/render-job.json')
+          # A job that is already on main came along with a merge of main: that film is rendered, there is nothing to do on this branch.
+          if git merge-base --is-ancestor "$last" origin/main; then echo "job of ${last:0:7} is already on main"; echo 'parts=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          job=$(git show --format= --name-only "$last" -- 'films/*/code/render-job.json' | head -1)
+          git sparse-checkout add "$(dirname "$job")"
+          echo "code=$(dirname "$job")" >> "$GITHUB_OUTPUT"
+          node tools/cloud_render.mjs plan "$(dirname "$job")" >> "$GITHUB_OUTPUT"
+
+  part:
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            regeln
+            bausatz
+            stil/tests/shared/fonts
+            ${{ needs.plan.outputs.code }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          (cd "${{ needs.plan.outputs.code }}" && npm ci --no-audit --no-fund --ignore-scripts) &
+          # ffmpeg as one static file from the npm registry, pinned by its checksum: apt mirrors that did not answer have held machines for 9 and 18 minutes
+          (mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff" && for n in 1 2 3 4 5 6; do
+             curl -sSfL --max-time 90 -o ff.tgz https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz &&
+             [ "$(openssl dgst -sha512 -binary ff.tgz | base64 -w0)" = "Y5BWhGLU/WpQjOArNIgXD3z5mxxdV8c41C+U15nsE5yF8tVcdCGet5zPs5Zy3Ta6bU7haGpIzryutqCGQA/W8A==" ] &&
+             tar xzf ff.tgz && break; echo "ffmpeg try $n failed"; sleep 5; done) &
+          wait; ln -sfn "$PWD/${{ needs.plan.outputs.code }}/node_modules" node_modules      # bausatz/ imports the canvas as well and looks for it from the root
+          echo "$RUNNER_TEMP/ff/package" >> "$GITHUB_PATH"; "$RUNNER_TEMP/ff/package/ffmpeg" -version | head -1; lscpu | grep -E "Model name|^CPU\(s\)"
+      - name: Render
+        run: node tools/cloud_render.mjs part "${{ needs.plan.outputs.code }}" ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.i }}
+          path: part-*.mp4
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
