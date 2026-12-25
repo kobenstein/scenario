@@ -104,22 +104,23 @@ duration = round(end_start + END_SCREEN, 3)
 for a, b in zip(words, words[1:]):
     assert a['s'] < a['e'] and a['e'] <= b['s'] + 1e-6, ('words overlap', a, b)
 
-# 2. one row per sentence, numbered per chapter: H.01, H.02 …
-lines, count, sentence = [], {}, []
+# 2. one row per sentence and per clip, numbered per chapter like the picture list: H.01, H.02 …
+lines, sentence = [], []
 for i, w in enumerate(words):
     sentence.append(w)
     last = i + 1 == len(words) or words[i + 1]['sec'] != w['sec']
     if last or re.search(r'[.?!]["”]?$', w['w']) and w['w'] != 'Dr.':
-        chapter = sections[w['sec']]['sec']
-        count[chapter] = count.get(chapter, 0) + 1
-        name = f'{chapter}.{count[chapter]:02d}'
-        for x in sentence:
-            x['line'] = name
-        lines.append({'id': name, 'sec': chapter, 'take': w['sec'], 'start': sentence[0]['s'], 'end': w['e'],
-                      'text': ' '.join(x['w'] for x in sentence)})
+        lines.append({'sec': sections[w['sec']]['sec'], 'take': w['sec'], 'start': sentence[0]['s'], 'end': w['e'],
+                      'text': ' '.join(x['w'] for x in sentence), 'words': sentence})
         sentence = []
-lines += [{'id': c['id'], 'sec': c['sec'], 'start': c['start'], 'end': c['end'], 'text': c['transcript'], 'speaker': c['speaker']} for c in slots]
-lines.sort(key=lambda row: row['start'])
+lines += [{'sec': c['sec'], 'clip': c['id'], 'start': c['start'], 'end': c['end'], 'text': c['transcript'], 'speaker': c['speaker']} for c in slots]
+count = {}
+for row in sorted(lines, key=lambda row: row['start']):
+    count[row['sec']] = count.get(row['sec'], 0) + 1
+    row['id'] = f"{row['sec']}.{count[row['sec']]:02d}"
+    for x in row.pop('words', []):
+        x['line'] = row['id']
+lines = [{'id': row['id'], **row} for row in sorted(lines, key=lambda row: row['start'])]
 
 for name, s in sections.items():
     if s.get('midroll'):
