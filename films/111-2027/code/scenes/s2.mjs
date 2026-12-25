@@ -5,6 +5,7 @@ import { flight } from '../lib/s2_closed.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
 import { downToThePebble } from '../lib/s2_pebble.mjs';
+import { rainPicture, shadowsAreGroups } from '../lib/s2_rain.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
@@ -39,5 +40,10 @@ export default () => [
   { id: '2.21', draw: flight },
   { id: '2.22', draw: flight },
   { id: '2.23', draw: flight, out: beamsAreShadows },
-  { id: '2.24', draw: sistersPicture },
+  { id: '2.24', draw: sistersPicture, out: shadowsAreGroups },
+  // 2.25 to 2.28 are one place in the rain, seen from straight above
+  { id: '2.25', draw: rainPicture },
+  { id: '2.26', draw: rainPicture },
+  { id: '2.27', draw: rainPicture },
+  { id: '2.28', draw: rainPicture },
 ];

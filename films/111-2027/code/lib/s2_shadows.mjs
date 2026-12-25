@@ -81,7 +81,7 @@ const grainOfTheTable = () => memo('grain of the lamp table', () => {
 });
 /** The table with the two ampoules on it. down = px it still stands below its place, q as from hanging() */
 function table(ctx, t, { lamp, u }, down = 0) {
-  if (down > 420) return;
+  if (down >= 600) return;
   ctx.save();
   ctx.translate(0, down);
   form(ctx, (c) => c.rect(-60, TABLE, W + 120, H + 520 - TABLE), '#1d1246', (c) => halo(c, lamp[0] - 160, TABLE + 60, 980, '#c5664c', 0.9, { flat: 0.4, grain: 0.3, op: 'source-over' }), (c) => halo(c, lamp[0] - 110, TABLE + 66, 520, '#ffb56e', 0.85, { flat: 0.32, grain: 0.3, op: 'source-over' }), (c) => {
@@ -136,15 +136,21 @@ function saying(ctx, t, q) {
   words(ctx, t, [{ w: 'TWO', t: q.two }, { w: 'COMPANIES', t: q.companies }], 110, 358, { size: 72, lead: 0 });
 }
 
-/** 2.24. down, there, word = what is not there yet while we come from the X, shapes = other outlines instead of the shadows */
-export function sistersPicture(ctx, t, s, { down = 0, there = 1, word = 1, shapes = null, gold = 1 } = {}) {
+/** The two shadows as they lie on the wall at time t, for the picture that comes after them: outlines(more) = [one, the other], cast(ctx, shapes, a) = draws any outlines in the same way */
+export function sistersShadows(t, s) {
+  const { shadows } = hanging(t, sistersPlan(s));
+  return { outlines: (more = 0) => shadows.map((one) => shadowPoints(one, more)), cast: castOnTheWall };
+}
+
+/** 2.24. down, there, word = what is not there yet while we come from the X, shapes = other outlines instead of the shadows, gold 0..1 = the light in them, raise = px the lamp has been pulled up */
+export function sistersPicture(ctx, t, s, { down = 0, there = 1, word = 1, shapes = null, gold = 1, raise = 0 } = {}) {
   const q = sistersPlan(s);
   const now = hanging(t, q);
-  wall(ctx, [mix(now.lamp[0], 1250, 0.72), 470]);
+  wall(ctx, [mix(now.lamp[0], 1250, 0.72), 470 - 0.5 * raise]);
   castOnTheWall(ctx, shapes ?? ((more) => now.shadows.map((one) => shadowPoints(one, more))));
-  for (const one of now.shadows) goldInside(ctx, one, gold * (shapes ? 0 : 1));
+  for (const one of now.shadows) goldInside(ctx, one, gold);
   table(ctx, t, now, down);
-  lampOn(ctx, now.lamp, there);
+  lampOn(ctx, [now.lamp[0], now.lamp[1] - raise], there);
   if (word <= 0) return;
   ctx.save();
   ctx.globalAlpha *= word;
@@ -180,7 +186,7 @@ export const beamsAreShadows = {
     const close = s2(clamp((u - 0.3) / 0.6));
     const beams = (more) => cross.beams(more / near).map((points) => resample(points.map(placed), 180));
     const shapes = (more) => { const from = beams(more); return shadows.map((one, i) => morph(from[i], shadowPoints(one, more), close)); };
-    sistersPicture(c, t, s, { down: 420 * (1 - smooth(0.42, 0.94, u)), there: 0, word: 0, shapes });
+    sistersPicture(c, t, s, { down: 600 * (1 - smooth(0.36, 0.94, u)), there: 0, word: 0, shapes, gold: smooth(0.86, 1, u) });
     c.restore();
     const reach = mix(40, 2300, smooth(0.1, 0.74, u) ** 1.4);
     const fade = c.createRadialGradient(at[0] + 60, at[1] + 60, 0.35 * reach, at[0] + 60, at[1] + 60, reach);
