@@ -170,7 +170,7 @@ function room(ctx, to, k, t) {
   scaled(ctx, ax, ay, own, ladder);
 }
 /** The lamp somebody has hung up in the door, on its cable */
-function workLamp(ctx, to, t) {
+export function workLamp(ctx, to, t) {
   const swing = 0.05 * Math.sin(1.3 * t);
   const [x, y, k] = to([LAMP[0] + 0.8 * swing, LAMP[1], LAMP[2]]);
   form(ctx, limb([to([LAMP[0], 2.6, LAMP[2]]), to([LAMP[0] + 0.3 * swing, 2, LAMP[2]]), [x, y - 0.14 * k]], [0.02 * k, 0.02 * k], 10), '#17134a');

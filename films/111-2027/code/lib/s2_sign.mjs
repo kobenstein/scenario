@@ -158,20 +158,27 @@ function desk(ctx, t) {
   halo(ctx, ax, ay - 46, 120, '#ffb350', 0.5, { grain: 0.08 });
   ampoule(ctx, ax, ay - 0.565 * 96, 96, t, { turn: 0, glow: 0.75, words: [1, 1, 1] });
 }
+/** The edge of paper i that faces you, with its little coloured marker. upper, lower = point(u, v) on its upper and its lower side, flag 0..1 = how much of the marker hangs out */
+function paperEdge(ctx, upper, lower, i, flag = 1) {
+  const at = (u, share) => { const [a, b] = [upper(u, 1), lower(u, 1)]; return [mix(a[0], b[0], share), mix(a[1], b[1], share)]; };
+  form(ctx, [at(0, 0), at(1, 0), at(1, 1), at(0, 1)], mixHex('#f0c696', '#ffe9c8', 0.5 + 0.5 * Math.sin(i * 5.1)), sh(at(0, 0)[0], 0, at(1, 0)[0], 0, '#8a6aa0', 0.6));
+  for (const share of [0.33, 0.66]) {
+    const [[lx, ly], [rx, ry]] = [at(0, share), at(1, share)];
+    form(ctx, [[lx, ly], [rx, ry], [rx, ry + 1.6], [lx, ly + 1.6]], rgba('#5a3a6a', 0.35));
+  }
+  if (flag <= 0) return;
+  const [x, y] = at(0.16 + 0.6 * ((Math.sin(i * 7.7) + 1) / 2), 0.4);
+  form(ctx, [[x, y], [x + 34, y], [x + 34 + flag, y + 15 * flag], [x + flag, y + 15 * flag]], ['#37bde0', '#a48cf0', '#f08aa8'][i % 3]);
+}
 /** The papers that still lie there. top = number of the uppermost one, count = how many */
 function papers(ctx, count, top) {
   if (count <= 0) return;
   const high = count * THICK;
   form(ctx, [on(-10.5 - 1.25 * high, 0, 29), on(-10, 0, 29.6), on(10.6, 0, 0), on(-10.6 - 1.25 * high, 0, 0.6)], rgba('#1a1446', 0.5));
   for (let n = count - 1; n >= 0; n--) {
-    const [low, up] = [(count - 1 - n) * THICK, (count - n) * THICK];
-    const [a, b] = [paperAt(top + n, up), paperAt(top + n, low)];
-    form(ctx, [a(0, 1), a(1, 1), b(1, 1), b(0, 1)], mixHex('#f0c696', '#ffe9c8', (0.5 + 0.5 * Math.sin((top + n) * 5.1))), sh(a(0, 1)[0], 0, a(1, 1)[0], 0, '#8a6aa0', 0.6));
-    for (const share of [0.33, 0.66]) form(ctx, [[mix(a(0, 1)[0], b(0, 1)[0], share), mix(a(0, 1)[1], b(0, 1)[1], share)], [mix(a(1, 1)[0], b(1, 1)[0], share), mix(a(1, 1)[1], b(1, 1)[1], share)], [mix(a(1, 1)[0], b(1, 1)[0], share), mix(a(1, 1)[1], b(1, 1)[1], share) + 1.6], [mix(a(0, 1)[0], b(0, 1)[0], share), mix(a(0, 1)[1], b(0, 1)[1], share) + 1.6]], rgba('#5a3a6a', 0.35));
-    const flag = 0.16 + 0.6 * ((Math.sin((top + n) * 7.7) + 1) / 2);
-    const [fx, fy] = [mix(a(flag, 1)[0], b(flag, 1)[0], 0.4), mix(a(flag, 1)[1], b(flag, 1)[1], 0.4)];
-    form(ctx, [[fx, fy], [fx + 34, fy], [fx + 35, fy + 15], [fx + 1, fy + 15]], ['#37bde0', '#a48cf0', '#f08aa8'][(top + n) % 3]);
-    form(ctx, [a(0, 0), a(1, 0), a(1, 1), a(0, 1)], '#d8c8d8');
+    const [upper, lower] = [paperAt(top + n, (count - n) * THICK), paperAt(top + n, (count - 1 - n) * THICK)];
+    paperEdge(ctx, upper, lower, top + n);
+    form(ctx, [upper(0, 0), upper(1, 0), upper(1, 1), upper(0, 1)], '#d8c8d8');
   }
   pageOn(ctx, paperAt(top, high), { seed: top % 7, steps: 14, light: (v) => 0.12 - 0.34 * (1 - v) });
 }
@@ -393,7 +400,12 @@ export const downToYourDesk = {
     const sheet = () => {
       ctx.save();
       ctx.globalAlpha *= smooth(0.02, 0.1, u);
-      pageOn(ctx, point, { seed: 0, steps: 14, light: (v) => 0.1 - 0.3 * (1 - v) });
+      const lands = smooth(0.8, 1, way2);
+      // it carries its other sheets with it, on the pile we see their edge
+      const under = paperAt(0, highOf(COUNT - 1));
+      if (lands > 0) paperEdge(ctx, point, (a, b) => { const [p0, p1, p2] = [point(a, b), lies(a, b), under(a, b)]; return [0, 1].map((n) => p0[n] + (p2[n] - p1[n]) * lands); }, 0, lands);
+      pageOn(ctx, point, { seed: 0, steps: 14, light: (v) => mix(0.1, 0.12, lands) - mix(0.3, 0.34, lands) * (1 - v) });
+      if (work(t, q).now === 0) ink(ctx, point, work(t, q).w); // you begin to sign as soon as it lies there
       ctx.restore();
     };
     const outdoors = way2 < 0.66;

@@ -185,7 +185,6 @@ function lyingAround(ctx, see, t, light) {
     const rise = (0.13 * t + i / 9) % 1;
     halo(ctx, mx + 10 * Math.sin(1.1 * t + 5 * rise) * rise + 26 * rise, ty - 8 - 210 * rise, 22 + 54 * rise, '#b9a8e6', 0.3 * smooth(0, 0.16, rise) * (1 - rise) ** 1.3, { op: 'source-over', grain: 0.08 });
   }
-  form(ctx, (c) => c.ellipse(mx + 5.6 * mk, (my + ty) / 2, 2.6 * mk, 3 * mk, 0, 0, TURN), null);
   form(ctx, (c) => { c.ellipse(mx + 5.2 * mk, mix(ty, my, 0.45), 2.9 * mk, 3.1 * mk, 0, 0, TURN); c.ellipse(mx + 5.2 * mk, mix(ty, my, 0.45), 1.7 * mk, 1.9 * mk, 0, TURN, 0, true); }, '#2f5f8e', sh(mx + 8 * mk, 0, mx + 4 * mk, 0, '#ffc98a', 0.7 * light));
   form(ctx, (c) => { c.moveTo(mx - 4.9 * mk, ty); c.lineTo(mx - 4.4 * mk, my); c.ellipse(mx, my, 4.4 * mk, 1.7 * mk, 0, Math.PI, 0, true); c.lineTo(mx + 4.9 * mk, ty); c.closePath(); }, '#2c5f94', sh(mx - 5 * mk, 0, mx + 1 * mk, 0, '#161a5c', 0.9), sh(mx + 5 * mk, 0, mx + 1.4 * mk, 0, '#ffc98a', 0.75 * light));
   form(ctx, (c) => c.ellipse(mx, ty, 4.9 * mk, 1.8 * mk, 0, 0, TURN), '#6f93c8', sh(mx - 5 * mk, 0, mx + 5 * mk, 0, '#2a3a8a', 0.7));
@@ -239,7 +238,7 @@ function youDownHere(ctx, see, t, covered, light) {
 }
 
 /** 2.38. shadow 0 = without the shadow (it stands up in the passage), lamp 0..1 = the lamp goes out, things 0..1 = everything that lies on the wood comes out of the dark, you 0..1 */
-export function deskPicture(ctx, t, s, { shadow = 1, lamp = 1, things = 1, you = 1 } = {}) {
+export function deskPicture(ctx, t, s, { shadow = 1, shaded = shadow, lamp = 1, things = 1, you = 1, under = null } = {}) {
   const q = deskPlan(s);
   const see = overDesk(t, q);
   const light = smooth(q.lamp, q.lamp + 0.22, t) * lamp;
@@ -258,10 +257,11 @@ export function deskPicture(ctx, t, s, { shadow = 1, lamp = 1, things = 1, you =
     form(ctx, (c) => { for (const part of towerParts(t, q, high)) trace(c, part.map(put)); }, rgba('#17144a', 0.94 * light * shadow));
     for (const [points, bright] of windowsOf(high)) form(ctx, points.map(put), rgba(windowTone(bright), bright * light * shadow));
   }
+  if (under) under(ctx); // the shadow that begins to stand up still lies below you and the pile
   if (you > 0) {
     ctx.save();
     ctx.globalAlpha *= you;
-    youDownHere(ctx, see, t, smooth(23.5, 26.5, high) * shadow, light);
+    youDownHere(ctx, see, t, smooth(23.5, 26.5, high) * shaded, light);
     ctx.restore();
   }
   if (things > 0) {
@@ -342,17 +342,6 @@ export const shadowIsTheNight = {
     const q = deskPlan(s);
     const [see, high, lens] = [overDesk(t, q), heightAt(t, q), ringsLens(t, q)];
     const sinks = 1240 * lin(0.36, 0.8, u) ** 2.2;
-    night(ctx, lens, t, { stars: smooth(0.72, 1, u) });
-    if (sinks < 1200) {
-      ctx.save();
-      ctx.translate(0, sinks);
-      deskPicture(ctx, t, s, { shadow: 0, lamp: 1 - smooth(0.26, 0.5, u) });
-      ctx.restore();
-      ctx.save(); // the night comes down over it from above
-      ctx.globalAlpha *= smooth(0.42, 0.68, u);
-      night(ctx, lens, t, { stars: smooth(0.72, 1, u) });
-      ctx.restore();
-    }
     // the tower: from where the shadow lies to where it stands, turned about its foot
     const turned = smooth(0, 0.46, u);
     const lying = ([up, side, from]) => see(onWood(...falls(up, side, from)));
@@ -367,7 +356,26 @@ export const shadowIsTheNight = {
       const [a, b] = [mix(own[0], 20 * Math.max(-0.5, place[0]), turned), mix(own[1], -20 * place[1], turned)];
       return [fx + a * Math.cos(now) - b * Math.sin(now), fy + a * Math.sin(now) + b * Math.cos(now)];
     };
-    form(ctx, (c) => { for (const part of towerParts(t, q, high)) trace(c, part.map(point)); }, rgba(mixHex('#17144a', DARK, Math.round(12 * smooth(0.4, 0.8, u)) / 12), mix(0.94, 1, smooth(0, 0.2, u)) * (1 - smooth(0.62, 0.9, u))));
+    const over = smooth(0, 0.18, u); // it gets up from below you and the pile, so its picture over them comes little by little
+    const tower = (c, a) => form(c, (p) => { for (const part of towerParts(t, q, high)) trace(p, part.map(point)); }, rgba(mixHex('#17144a', DARK, Math.round(12 * smooth(0.4, 0.8, u)) / 12), a * (1 - smooth(0.62, 0.9, u))));
+    night(ctx, lens, t, { stars: smooth(0.72, 1, u) });
+    if (sinks < 1200) {
+      ctx.save();
+      ctx.translate(0, sinks);
+      deskPicture(ctx, t, s, {
+        shadow: 0, shaded: 1, lamp: 1 - smooth(0.26, 0.5, u),
+        under: over < 1 && ((c) => {
+          tower(c, 0.94);
+          for (const [corners, bright] of windowsOf(high)) form(c, corners.map(point), rgba(windowTone(bright), bright));
+        }),
+      });
+      ctx.restore();
+      ctx.save(); // the night comes down over it from above
+      ctx.globalAlpha *= smooth(0.42, 0.68, u);
+      night(ctx, lens, t, { stars: smooth(0.72, 1, u) });
+      ctx.restore();
+    }
+    tower(ctx, over);
     twoRings(ctx, lens, t, { lit: [smooth(0.64, 0.96, u), smooth(0.64, 0.96, u)], a: smooth(0.6, 0.78, u) });
     // every window drifts to a star of its own
     const stars = starsSeen(lens);
@@ -379,7 +387,7 @@ export const shadowIsTheNight = {
       const star = stars[(i * 37) % stars.length];
       const [x, y] = [mix(mx, star[0], drift), mix(my, star[1], drift)];
       const small = mix(1, 0.1, smooth(0, 0.7, drift));
-      ctx.fillStyle = rgba(mixHex(windowTone(bright), '#eef6ff', Math.round(12 * drift) / 12), bright * (1 - 0.3 * drift) * (1 - smooth(0.95, 1, u)));
+      ctx.fillStyle = rgba(mixHex(windowTone(bright), '#eef6ff', Math.round(12 * drift) / 12), over * bright * (1 - 0.3 * drift) * (1 - smooth(0.95, 1, u)));
       ctx.beginPath();
       if (small > 0.24) trace(ctx, quad.map(([px, py]) => [x + (px - mx) * small, y + (py - my) * small]));
       else ctx.arc(x, y, mix(4.5, star[2], smooth(0.6, 1, drift)), 0, TURN);

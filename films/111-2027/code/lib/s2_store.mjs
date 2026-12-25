@@ -7,7 +7,7 @@ import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { hoop } from './ring.mjs';
-import { cradle, sign, signAngle, SOCKET, socketPlan, standing } from './s2_socket.mjs';
+import { cradle, sign, signAngle, SOCKET, socketPlan, standing, workLamp } from './s2_socket.mjs';
 import { fullArm, gripAround } from './s3_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -289,11 +289,15 @@ function signAt(t, q) {
   return { angle, place: { y: mix(0.2, 2.475, rise), from: mix(1.74, 4.2, rise), size: mix(1, 0.74, rise), light: mix(mix(1, 0.24, smooth(0.1, 0.7, rise)), 1, lit), word: angle > 1.5 * Math.PI ? lit : 1 } };
 }
 
+/** The camera: it goes a little to the left, so that we look round the edge of the hole, and comes slowly nearer. The wall itself does not move sideways */
+function storeLens(t, q) {
+  const [aside, near] = [0.3 * (1 - xo(lin(q.a - 0.2, q.a + 2, t))), SOCKET.near - 0.24 * s2(lin(q.a + 0.2, q.a + 2.7, t))];
+  return eye({ at: [aside, 0, -near], f: SOCKET.lens, cx: BIG.x + (aside * SOCKET.lens) / near, cy: BIG.y, near: 0.2 });
+}
 /** 2.43. bare: without the sign, for the passage */
 export function storePicture(ctx, t, s, { bare = false } = {}) {
   const q = storePlan(s);
-  const near = 0.24 * s2(lin(q.a, q.a + 2.6, t));
-  const see = eye({ at: [0.3 * (1 - xo(lin(q.a - 0.2, q.a + 2, t))), 0, -SOCKET.near + near], f: SOCKET.lens, cx: BIG.x, cy: BIG.y, near: 0.2 });
+  const see = storeLens(t, q);
   const [wx, wy, k] = see([0, 0, 0]);
   const m = k / PX;
   const spot = spotAt(t, q);
@@ -329,14 +333,17 @@ export const cradleIsABin = {
     if (light <= 0) before(ctx);
     else storePicture(ctx, t, s, { bare: true });
     form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d0b38', light > 0 ? 1 - light : dark));
-    const steel = 1 - smooth(0.58, 0.92, u);
-    if (steel > 0) {
+    const faded = (a, draw) => {
+      if (a <= 0) return;
       ctx.save();
-      ctx.globalAlpha *= steel;
-      cradle(ctx, standing, t, q.hold, { warm: 1 - 0.7 * dark, away: smooth(0.2, 0.6, u) });
+      ctx.globalAlpha *= a;
+      draw();
       ctx.restore();
-    }
+    };
+    const over = smooth(0, 0.16, u); // ring, sign and lamp are painted a second time over the picture that goes dark
+    faded(over * (1 - smooth(0.58, 0.92, u)), () => cradle(ctx, standing, t, q.hold, { warm: 1 - 0.7 * dark, away: smooth(0.2, 0.6, u) }));
     const { angle, place } = signAt(t, q);
-    sign(ctx, standing, angle, place);
+    faded(over, () => sign(ctx, light > 0 ? storeLens(t, q) : standing, angle, place));
+    faded(over * (1 - dark), () => workLamp(ctx, standing, t));
   },
 };
