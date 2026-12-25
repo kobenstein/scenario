@@ -24,6 +24,7 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 - Danach: Thumbnail A per `thumbnails/set`, `.srt` als Untertitel (wenn der Token es darf), Bytezahl im Log mit der Datei vergleichen.
 - `python3 tools/check_descriptions.py` laufen lassen, bei Fehlern `--fix`.
 - Video-ID, Termin und Titel in die Projekt-Erinnerung (Zeile des Films + RELEASE-SLOTS), in die Film-Notiz, Sheet „Filme und Ideen“ und `themen/nummern-liste.md` eintragen.
+- **Video-ID und Themenfamilie in `kanalanalyse/familien.json`** (REGELN §15.1), sonst misst `tools/treffer_schleife.py` den Film nicht. Im Dezember 2026 fehlten dort 23 Filme, darunter der Treffer #108.
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
 Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur EINE Studio-Sitzung gleichzeitig; Erweiterung muss angemeldet und die Claude-Desktop-App beendet sein (sonst hängt Chrome). Alles am iMac nur auf „/Volumes/Jakob - 6A“ ablegen (interne Platte voll).
