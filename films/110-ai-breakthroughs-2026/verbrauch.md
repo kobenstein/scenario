@@ -59,3 +59,13 @@ Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6,
 | Musik | keine neue: die elf Tracks der Fassung V3 |
 
 **24.12., 16:40 UTC: angehalten**, bis Jakob #113 und #123 abgenommen hat. Für das Bild ist noch kein Agent gelaufen.
+
+## Animation V4 (ab 25.12., 10:57 UTC)
+
+| Schritt | Agent | Modell | Denkstufe | Zeit | Tokens |
+|---|---|---|---|---|---|
+| `film.mjs`, `look.mjs`, `line.mjs`, Clip-Bilder, Aufträge | Hauptsitzung | claude-opus-5-6 | max | 10:57 bis 11:11 UTC | nicht gemessen |
+| Hook und gemeinsame Dinge | Animation #110 Hook + gemeinsame Dinge | Aufruf mit `model: "opus"` | max | 11:11 bis 14:18 UTC, angehalten | nicht gemeldet, weil abgebrochen |
+| Teil 3 | Animation #110 Teil 3 (Plätze 10 bis 4) | Aufruf mit `model: "opus"` | max | 11:11 bis 14:18 UTC, angehalten | nicht gemeldet, weil abgebrochen |
+
+**25.12., 14:25 UTC: angehalten** auf Jakobs Wunsch von 13:10 UTC, bis #123, #118 und #111 fertig sind.
