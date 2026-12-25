@@ -46,7 +46,7 @@ export default (T, R) => {
     pre: -.30,
     draw(ctx, t, s) {
       const a = s.a, k = at(t, s.w('models'), .6, s2); B.corridor(ctx, t, { ...cam48(t, s), on: (i) => (i ? s2(lin(a + .10 + i * .15, a + .34 + i * .15, t)) * (i === 6 && t < a + 1.9 ? .4 + .6 * Math.abs(Math.sin(t * 17)) : 1) : 1), curve: s2(lin(a + .1, s.w('late') + .35, t)), axis: s2(lin(a, s.w('late'), t)), beam: at(t, s.w('late') + .1, .3, s2) });
-      type(ctx, 'TIME UNTIL PROOF', 130, 836, { size: 96, a: at(t, s.w('proof') - .45, .5, s2) }); type(ctx, 'METR · Nov 2026', 134, 873, { size: 27, font: 'inter', weight: 500, color: '#9fb2e2', a: k });
+      type(ctx, 'TIME UNTIL PROOF', 130, 845, { size: 84, a: at(t, s.w('proof') - .45, .5, s2) }); type(ctx, 'METR · Nov 2026', 134, 878, { size: 27, font: 'inter', weight: 500, color: '#9fb2e2', a: k });
     },
     // into the light of the headlamp: the tile it lies on is the tile under his hand by day
     out: carry(.34, 1.05, (ctx, u, dA, dB, t, s) => { const S = B.corridorStage(cam48(t, s)), a = S.pt(14.2, .72, .1); B.through(ctx, s2(u), dA, dB, { a, b: [1120, 700], k: 8, hole: (c, e) => B.swell(c, [[-150, 66], [-60, -34], [70, -78], [96, -30], [-20, 54]].map(([x, y]) => [a[0] + x * s2(lin(0, .2, e)), a[1] + y * s2(lin(0, .2, e))]), 620 * c3i(e) + 60 * e) }); }),
@@ -168,7 +168,7 @@ export default (T, R) => {
     draw(ctx, t, s) { const k = [s.w('moves') - .14, s.w('every') - .14, s.w('season') - .06], G = (v, a, b) => glide(t, [[s.a - .5, a[0]], [s.a + .8, a[1]], [k[0], a[2]], [k[0] + .46, b[0]], [k[1], b[0] - v], [k[1] + .38, b[1]], [k[2], b[1] - v], [k[2] + .46, b[2]], [s.b + .4, b[2] - 3 * v]]);
       look(ctx, glide(t, [[s.a - .4, [1.05, 980, 570]], [s.b + .4, [1, 960, 540]]]), (c) => B.quay(c, t, { level: G(4, [842, 812, 806], [688, 564, 440]), sea: G(0, [0, 0, 0], [1, 2, 3]), back: lin(k[2] - .05, k[2] + .85, t) })); },
     // it is what you see from your office window, and behind you the night has begun
-    out: carry(.32, 1.10, (ctx, u, dA, dB, t, s, n) => { const S = cam67(t, n), [x0, sill, w, h] = ROOM.win, p = S.pt(x0, sill + h, 1.5), q = S.pt(x0 + w, sill, 1.5); B.outof(ctx, soft(u), dA, dB, { a: [960, 560], b: mixV(p, q, .5), k: W / (q[0] - p[0]), cuts: [[(c) => c.rect(p[0], p[1], q[0] - p[0], q[1] - p[1]), .58, 1]] }); }),
+    out: carry(.32, 1.10, (ctx, u, dA, dB, t, s, n) => { const S = cam67(t, n), [x0, sill, w, h] = ROOM.win, p = S.pt(x0, sill + h, 1.5), q = S.pt(x0 + w, sill, 1.5); B.outof(ctx, soft(u), dA, dB, { a: [960, 560], b: mixV(p, q, .5), k: W / (q[0] - p[0]), cuts: [[(c) => { const n = S.k(.12), w = .82 * n, bx = S.X(-.42, .12) - .512 * w, by = S.Y(.62, .12) - .36 * n - .364 * w; c.moveTo(p[0], p[1]); c.lineTo(q[0], p[1]); c.lineTo(q[0], by); c.lineTo(bx, by); c.lineTo(bx, q[1]); c.lineTo(p[0], q[1]); c.closePath(); }, .58, 1]] }); }),   // the open book on the desk stands in front of the window
   });
 
   // ── 3.67 – 3.70 the water stands in your office: feet up, then the ticks go cyan, then the boards change places by themselves ──
@@ -226,7 +226,7 @@ export default (T, R) => {
       const u = xo(lin(dec, dec + .5, t)) - c3i(lin(z - .5, z - .16, t)); if (u > 0) B.clipTo(ctx, B.R4(80, 120, 760, 190), (c) => type(c, 'DEC 2026', 118, 270 + 190 * (1 - u), { size: 156, color: '#dfe6ff' })); },
     // the white heap of cloth on the ground is a floe on the water
     out: carry(.36, 1.15, (ctx, u, dA, dB, t, s, n) => { const cam = cam76(t, s), S = B.iceStage(...cam78(t, n)), O = B.floe(S), heap = Array.from({ length: 40 }, (_, i) => { const a = Math.PI + i / 40 * 2 * Math.PI, y = Math.sin(a); return px(cam, [960 + 590 * Math.cos(a), 806 + (y < 0 ? 96 : 16) * y]); }), a = px(cam, [960, 780]), b = S.pt(0, 0, 0);
-      B.turnsInto(ctx, soft(u), dA, dB, { a, b, k: (O[5][0] - O[11][0]) / (1180 * cam[0]), from: even(heap, 96, 0), to: even(O, 96, 0), hold: .6, melt: .4 }); }),
+      B.turnsInto(ctx, soft(u), dA, dB, { a, b, k: (O[5][0] - O[11][0]) / (1180 * cam[0]), from: even(heap, 96, 0), to: even(O, 96, 0), hold: .6, melt: .4, also: [B.houseOnFloe(S)] }); }),
   });
 
   // ── 3.78 a house on free ground ──
@@ -329,7 +329,7 @@ export default (T, R) => {
 
   // ── 3.90 they come with their own boxes ──
   add('3.90', {
-    draw(ctx, t, s) { const st = s.w('people') - .35, adv = (i, q = t) => -1 + s2(lin(st + i * .11, st + .95 + i * .11, q)), gv = s.w('desk') + .15; look(ctx, glide(t, [[s.a - .5, [1.05, 980, 560]], [s.b + .6, [1, 960, 540]]]), (c) => B.queue(c, t, { adv, amp: (i) => clamp(6 * (adv(i, t + .05) - adv(i, t - .05))), give: lin(gv - .1, gv + .95, t) })); },
+    draw(ctx, t, s) { const st = s.w('people') - .35, adv = (i, q = t) => -1 + s2(lin(st + i * .11, st + .95 + i * .11, q)), gv = s.w('desk') + .15; look(ctx, glide(t, [[s.a - .5, [1.05, 980, 560]], [s.b + .6, [1, 960, 540]]]), (c) => B.queue(c, t, { adv, amp: (i) => clamp(6 * (adv(i, t + .05) - adv(i, t - .05))), give: lin(gv - .1, gv + .95, t), push: lin(gv + .425, gv + 1.5, t) })); },
     // the picture on the wall behind them is the chart of the company
     out: carry(.34, 1.10, (ctx, u, dA, dB) => { const [x, y, w, h] = B.POSTER; B.through(ctx, soft(u), dA, dB, { a: [x + w / 2, y + h / 2], b: [960, 540], k: W / w, far: 0, melt: .25, hole: (c, e) => c.rect(x - 6 * e, y - 6 * e, w + 12 * e, h + 12 * e) }); }),
   });

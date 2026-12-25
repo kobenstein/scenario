@@ -69,13 +69,13 @@ export default (T, R) => {
       if (u < .5) { ctx.save(); ctx.beginPath(); trace(ctx, B.box4(q[0], q[1], 700 * q[2], 900 * q[2], rot)); ctx.clip(); ctx.translate(-W * e, 0); ctx.globalAlpha *= 1 - s2(lin(.05, .5, u)); B.shade16(ctx, t, { nod: 7 * Math.sin(t * 2.1) }); ctx.restore(); } } } });
 
   // ── S.17 one page on top, the whole machine under the counter ──
-  const a18 = R['S.18'], a19 = R['S.19'];
+  const a18 = R['S.18'], a19 = R['S.19'], tilt18 = (t) => -.06 * s2(lin(a18 - .28, a18 + .5, t));      // the page starts to lean only once the two drawings of it are one
   add('S.17', { draw(ctx, t) { B.counterCut(ctx, t, { run: t - a17, her: .5 + .5 * Math.sin(t * 1.6), page: !bare.on }); },
-    out: { k: 'fn', lead: .40, dur: .95, fn: (ctx, u, dA, dB) => B.handover(ctx, u, u > .11 ? without(dA) : dA, dB, { qa: B.box4(...B.PAGE17), qb: B.box4(780, 560, 252, 324, -.06), from: 'down', start: .22, hold: .11 }) } });
+    out: { k: 'fn', lead: .40, dur: .95, fn: (ctx, u, dA, dB, t) => B.handover(ctx, u, u > .11 ? without(dA) : dA, dB, { qa: B.box4(...B.PAGE17), qb: B.box4(780, 560, 252, 324, tilt18(t)), from: 'down', start: .22, hold: .11 }) } });
 
   // ── S.18 bread for a page; outside her window the years go by ──
   const cam18 = (t) => glide(t, [[a18, [1, 0]], [a19 + .5, [1.05, 16]]]), a20 = R['S.20'], cam19 = (t) => glide(t, [[a19 - .4, 1.0], [a20 + .4, 1.045]]);      // zoom, drop
-  add('S.18', { draw(ctx, t) { const g = w('S.18', 'result'), p = w('S.18', 'person'), y0 = w('S.18', 'trusted'), [z, d] = cam18(t); scaled(ctx, W / 2, H / 2, z, (c) => { c.translate(-W / 2, -H / 2 - d); B.trade(c, t, { loaf: !bare.on, give: lin(g - .10, g + .80, t), back: lin(p + .10, p + 1.0, t), year: glide(t, [[p + .45, 1.12], [w('S.18', 'years') + .35, 2.38]]), nod: Math.sin(Math.PI * lin(y0, y0 + .6, t)), thanks: s2(lin(p + .8, p + 1.3, t)) }); }); },
+  add('S.18', { draw(ctx, t) { const g = w('S.18', 'result'), p = w('S.18', 'person'), y0 = w('S.18', 'trusted'), [z, d] = cam18(t); scaled(ctx, W / 2, H / 2, z, (c) => { c.translate(-W / 2, -H / 2 - d); B.trade(c, t, { loaf: !bare.on, tilt: tilt18(t), grab: lin(a18 + .02, a18 + .24, t), give: lin(g - .10, g + .80, t), back: lin(p + .10, p + 1.0, t), year: glide(t, [[p + .45, 1.12], [w('S.18', 'years') + .35, 2.38]]), nod: Math.sin(Math.PI * lin(y0, y0 + .6, t)), thanks: s2(lin(p + .8, p + 1.3, t)) }); }); },
     // the loaf in your hand is the receiver in your hand, while the empty wall slides in behind it
     out: { k: 'fn', lead: .50, dur: .98, fn: (ctx, u, dA, dB, t) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); const g = s2(lin(0, .74, u)), X = -260 + 2600 * g, [z, d] = cam18(t), k = cam19(t), at = (v, c) => c + (v - c) * z / k; ctx.save(); ctx.translate(140 * g, 0); without(dA)(ctx); ctx.restore(); ctx.save(); ctx.beginPath(); trace(ctx, [[-400, -60], [X, -60], [X + 20, H * .5], [X - 190, H + 60], [-400, H + 60]]); ctx.clip(); ctx.translate(-220 * (1 - g), 0); without(dB)(ctx); ctx.restore();
       scaled(ctx, W / 2, H / 2, k, (c) => { c.translate(-W / 2, -H / 2); B.loafToPhone(c, t, u, [at(770, W / 2) + 140 * g, at(700 - d, H / 2), 1.02 * z / k, -.05]); }); } } });
@@ -102,11 +102,11 @@ export default (T, R) => {
     out: { k: 'fn', lead: .46, dur: .92, fn: (ctx, u, dA, dB, t) => { const C = B.cam3(AVE22(HERO[1])), [x, z, r] = hero(HERO[1]), p = C.pt([x, r, z]), k = r * C.k([x, r, z]); const un = u > 0 && u < 1 ? without : (d) => d; B.handover(ctx, u, un(dA), un(dB), { qa: circlePts(p[0], p[1], k, 80).map(([a, b]) => [p[0] + (a - p[0]) * .84 + (a > p[0] ? .134 * k : 0), b]), qb: B.eggPts(...EGG0), from: 'down', start: .30, lift: 90, own: (c, e, o) => B.coinEgg(c, o, e) }); if (u > 0 && u < 1) B.layEggs(ctx, t, CART[0], up24, low24, [0]); } } });      // the first hand closes over the egg
 
   // ── S.24 each of the six lays an egg above and an egg below: twelve golden eggs a year instead of one ──
-  const CART = [[960, 600, 1.20], [1282, 640, .90]], EGG0 = [CART[0][0] - 490 * CART[0][2], CART[0][1] - 154 * CART[0][2], .94 * CART[0][2]], wh = w('S.24', 'where'), up24 = (i) => w('S.24', 'pays') - .05 + i * .064, low24 = (i) => w('S.24', 'every') + .04 + i * .064, once24 = w('S.24', 'once') - .02;
-  add('S.24', { draw(ctx, t) { const e = s2(lin(wh - .08, wh + .74, t)), c1 = CART[0].map((v, i) => mix(v, CART[1][i], e)), on = (k, d = 0) => at(t, w('S.24', k) - .12 + d, .36, s2), y1 = at(t, w('S.24', 'yearly') - .12, .5, bk), cup = [356, mix(1500, 640, y1)]; B.eggTable(ctx, t);
-    if (y1 > 0) B.eggCup(ctx, ...cup, 1.42, t > once24 + .03); B.carton(ctx, ...c1, { full: (i) => (i === 0 ? !bare.on : t > (i < 6 ? up24(i) : low24(i - 6)) + .03) }); B.panes24(ctx); B.monthNames(ctx, ...c1);
-    type(ctx, 'EVERY MONTH', c1[0], mix(232, 330, e), { size: mix(196, 138, e), align: 'center', color: '#fff2cc', a: on('every') }); if (y1 > 0) type(ctx, 'ONCE A YEAR', 356, 330, { size: 96, align: 'center', color: '#ffffff', a: on('once') }); B.layEggs(ctx, t, c1, up24, low24, bare.on ? [1, 2, 3, 4, 5] : undefined); B.layOnce(ctx, t, [cup[0], cup[1] - 40], once24); },
-    fast: () => [[up24(0) - .3, up24(5)], [low24(0) + .15, low24(5) + .5]],
+  const CART = [[960, 600, 1.20], [638, 640, .90]], EGG0 = [CART[0][0] - 490 * CART[0][2], CART[0][1] - 154 * CART[0][2], .94 * CART[0][2]], wh = w('S.24', 'where'), up24 = (i) => w('S.24', 'pays') - .05 + i * .064, low24 = (i) => w('S.24', 'every') + .04 + i * .064, once24 = w('S.24', 'once') - .02;
+  add('S.24', { draw(ctx, t) { const e = s2(lin(wh - .08, wh + .74, t)), c1 = CART[0].map((v, i) => mix(v, CART[1][i], e)), on = (k, d = 0) => at(t, w('S.24', k) - .12 + d, .36, s2), cup = [c1[0] + 1029 * c1[2], c1[1], 1.58 * c1[2]]; B.eggTable(ctx, t);      // the cup stood beside them all along: the camera draws back and finds it
+    if (e > 0) B.eggCup(ctx, ...cup, t > once24 + .03); B.carton(ctx, ...c1, { full: (i) => (i === 0 ? !bare.on : t > (i < 6 ? up24(i) : low24(i - 6)) + .03) }); B.panes24(ctx); B.monthNames(ctx, ...c1);
+    type(ctx, 'EVERY MONTH', c1[0], mix(232, 330, e), { size: mix(196, 138, e), align: 'center', color: '#fff2cc', a: on('every') }); if (e > 0) type(ctx, 'ONCE A YEAR', 1564, 330, { size: 96, align: 'center', color: '#ffffff', a: on('once') }); B.layEggs(ctx, t, c1, up24, low24, bare.on ? [1, 2, 3, 4, 5] : undefined); B.layOnce(ctx, t, [cup[0], cup[1] - 40], once24); },
+    fast: () => [[up24(0) - .3, up24(5)], [low24(0) + .15, low24(5) + .5], [wh, wh + .66], [once24 - .60, once24 - .08], [once24 + .18, once24 + .70]],
     // the camera lifts its head: over the far edge of the table up the wall behind it
     out: { k: 'fn', lead: .46, dur: .95, fn: (ctx, u, dA, dB) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); const e = s5(u) * H, k = s2(lin(.6, 1, u)); for (const [d, y] of [[dA, e], [dB, e - H]]) { ctx.save(); ctx.translate(0, y); ctx.beginPath(); ctx.rect(-80, d === dB ? -80 : 0, W + 160, H + (d === dB ? 80 + 24 * k : 160)); ctx.clip(); d(ctx); ctx.restore(); } B.farEdge(ctx, e + 24 * k, 1 - k); } } });
 
@@ -139,8 +139,9 @@ export default (T, R) => {
   // ── S.31 the next stone falls into its setting and cuts the next piece out of the week; you hand it out of your door ──
   const a32 = R['S.32'], w31 = (k, n) => w('S.31', k, n);
   add('S.31', { draw(ctx, t) { const over = w31('over'), go = over + .16, you31 = w31('you', 1);
-    B.slicer(ctx, t, { fall: lin(w31('next') - .10, w31('model') + .10, t), beam: c3o(lin(w31('model') + .10, w31('takes') + .12, t)), tint: s2(lin(w31('takes') - .02, over + .12, t)), slice: t > go && glide(t, [[go, [852, 676, 0]], [w31('piece') + .10, [1010, 660, .10]], [w31('they') - .12, [1022, 654, .10]], [w31('get') + .10, [1352, 560, .02]], [you31 + .30, [1452, 540, -.02]], [a32 + .6, [1474, 536, -.02]]]),
+    B.slicer(ctx, t, { fall: lin(w31('next') - .10, w31('model') + .10, t), beam: c3o(lin(w31('model') + .10, w31('takes') + .12, t)), tint: s2(lin(w31('takes') - .02, over + .12, t)), slice: t > go && glide(t, [[go, [852, 676, 0]], [w31('piece') - .02, [934, 676, 0]], [w31('your') - .04, [938, 676, 0]], [w31('they') - .12, [1022, 654, .10]], [w31('get') + .10, [1352, 560, .02]], [you31 + .30, [1452, 540, -.02]], [a32 + .6, [1474, 536, -.02]]]),
       you: s2(lin(w31('piece') + .02, w31('week'), t)) - s2(lin(you31 - .05, you31 + .45, t)), they: s2(lin(w31('they') - .06, w31('get') + .08, t)), reachT: at(t, w31('get'), .4, s2) }); },
+    fast: () => [[w31('next') + .1, w31('model') + .12], [w31('piece') + .12, w31('week') - .04], [w31('they') - .02, w31('get') + .12], [w31('you', 1), w31('you', 1) + .42]],
     // the light that cut the bread is the sea: the wave from the beginning of the film
     out: { k: 'fn', lead: .50, dur: 1.10, fn: (ctx, u, dA, dB, t) => B.surge(ctx, t, u, dA, dB) } });
 

@@ -36,7 +36,7 @@ const TITLES = ['LAW REPORTS', 'CASE LAW', 'STATUTES', 'TAX CODE', 'CONTRACTS', 
 const LEG = Array.from({ length: 17 }, (_, i) => ({ w: 126 + 16 * i / 16 + 8 * (rnd(i + 2) - .5), dx: 9 * (rnd(i * 3 + 1) - .5), i: (i * 5 + (i % 3)) % 6, title: TITLES[(i * 4) % 11], pages: i % 6 === 3 ? 1 : 0 }));
 const OUT = [6, 12], DROP = 26 * (OUT[1] - OUT[0] + 1), breaks = (i) => i >= OUT[0] && i <= OUT[1];      // the volumes that break out of each leg: 182 of his 989, that is 18 %
 export const TORTS = { ...LEG[10], y: 26 * 11 };                 // one of them flies at us. y = its lower edge above the ground
-const TRUNK = [[356, 32, 0], [376, 31, 2, 'CORPORATE LAW'], [394, 34, 4], [414, 30, 3, 'CASE LAW'], [446, 62, 2, 'THOMSON REUTERS'], [462, 33, 1], [484, 32, 5, 'STATUTES']];
+const TRUNK = [[356, 32, 0], [376, 31, 2, 'CORPORATE LAW'], [394, 34, 4], [414, 30, 3, 'CASE LAW'], [446, 62, 2, 'THOMSON REUTERS'], [462, 33, 1], [484, 32, 5]];
 // the giant, tenths of a metre, feet on y = 0 around x = 0. part: only these parts. gone 1 = seven volumes of each leg are out, gap 0 … 1 = what stood on them has dropped, tilt = the upper body leans (rad), out = arms go out for balance, tie = swing of the ribbon
 export function giant(c, { gap = 0, gone = 0, tilt = 0, out = 0, tie = 0, shine = 0 } = {}) {
   const drop = DROP * gap, [vx0, vy0, vx1, vy1] = (() => { const m = c.getTransform(), k = Math.hypot(m.a, m.b) || 1; return [(-60 - m.e) / k, (-60 - m.f) / k, (W + 60 - m.e) / k, (H + 60 - m.f) / k]; })(), see = (x, y, w, h) => x + w / 2 > vx0 && x - w / 2 < vx1 && y > vy0 && y - h < vy1;
@@ -52,8 +52,8 @@ export function giant(c, { gap = 0, gone = 0, tilt = 0, out = 0, tie = 0, shine 
   for (const [w, h, i] of [[430, 30, 0], [404, 30, 4]]) { volume(c, 0, -y, w, h, { i }); y += h; }
   TRUNK.forEach(([w, h, i, title = ''], j) => { volume(c, 6 * (rnd(j + 9) - .5), -y, w, h + .4, { i, title, pages: j === 2 ? 1 : 0 }); if (j === 4 && shine > 0 && shine < 1) form(c, [[-w / 2, -y - h], [w / 2, -y - h], [w / 2, -y], [-w / 2, -y]], null, (k) => { const X = mix(-w * .75, w * .65, shine); k.fillStyle = rgba('#fff6d0', .62); k.beginPath(); trace(k, [[X, -y], [X + 26, -y - h], [X + 78, -y - h], [X + 52, -y]]); k.fill(); }); y += h; });
   arm(-1); volume(c, 0, -y, 560, 38, { i: 0, title: '' }); y += 38;
-  // the ribbon of the top volume hangs over his chest like a tie
-  form(c, (k) => blob(k, [[-15, -y + 4, 1], [15, -y + 4, 1], [20 + tie * .4, -y + 110], [24 + tie, -y + 214, 1], [2 + tie, -y + 192, 1], [-20 + tie, -y + 214, 1], [-14 + tie * .4, -y + 110]]), '#e0a02c', sh(-24, 0, 14, 0, '#fff0b6', .9), sh(30, -y + 220, -10, -y + 70, '#8a4a1c', .8));
+  // the ribbon of the top volume hangs over his chest like a short tie, it ends above the name
+  form(c, (k) => blob(k, [[-15, -y + 4, 1], [15, -y + 4, 1], [19 + tie * .2, -y + 50], [22 + tie * .45, -y + 97, 1], [1 + tie * .45, -y + 82, 1], [-20 + tie * .45, -y + 97, 1], [-15 + tie * .2, -y + 50]]), '#e0a02c', sh(-24, 0, 14, 0, '#fff0b6', .9), sh(30, -y + 104, -10, -y + 30, '#8a4a1c', .8));
   volume(c, 0, -y, 116, 26, { i: 3 }); y += 26; c.save(); c.translate(0, -y); c.rotate(-tilt * .6); [[160, 30, 1], [176, 33, 5], [168, 30, 0]].reduce((q, [w, h, i], j) => { volume(c, 4 - 5 * j, -q, w, h, { i, pages: j === 1 ? 1 : 0 }); return q + h; }, 0);
   // an open book, face down, is his hair
   form(c, [[-104, -84], [0, -138], [0, -126], [-96, -76]], EDGE[0], sh(-104, 0, 10, 0, EDGE[1], .9)); form(c, [[104, -84], [0, -138], [0, -126], [96, -76]], EDGE[2], sh(104, 0, 0, 0, '#5a4568', .7)); form(c, [[-110, -86], [0, -143], [0, -133], [-106, -78]], LEATHER[2][0], sh(-110, 0, 0, 0, '#ffd694', .9)); form(c, [[110, -86], [0, -143], [0, -133], [106, -78]], LEATHER[2][2]); c.restore(); c.restore();
@@ -143,13 +143,13 @@ export function strip(ctx, S, near, at) {
 }
 // the assistant: a low, broad desk, its slope towards us with the stone on it, five lamps along its front. (X, Z) = the middle of its front on the snow, beat 0 … 1 = a plug-in has just arrived, lamps = how many are in
 export function assistant(ctx, S, [X, Z], t, { beat = 0, lamps = 0 } = {}) {
-  if (S.d + Z < .9) return; const p = (x, y, z) => S.pt(X + x, y, Z + z), k = S.k(Z), B0 = .88, B1 = .62, top = .64, back = 1.06, [sx, sy] = p(-.05, .98, .34), face = (q, col, ...steps) => form(ctx, q.map((v) => p(...v)), col, ...steps), [l, y0] = p(-B0, 0, 0), [r, y1] = p(B0, top, 0);
-  face([[-B0, 0, 0], [B0, 0, 0], [B0 + .8, 0, -.30], [-B0 + .5, 0, -.26]], rgba('#6f75ba', .6)); halo(ctx, sx, y0, 1.7 * k, P.c2, .35 + .3 * beat, { flat: .2 });
-  face([[-B0, 0, 0], [-B0, top, 0], [-B0, back, B1], [-B0, 0, B1]], '#4a56a0', sh(l - .2 * k, 0, l + .05 * k, 0, '#ffe2ba', .9)); face([[-B0, 0, 0], [B0, 0, 0], [B0, top, 0], [-B0, top, 0]], '#1c2766', sh(0, y0 + 6, 0, y1, '#0b1036', .85), sh(l, 0, l + .5 * k, 0, '#ffd9ac', .6));
-  face([[-B0, top, 0], [B0, top, 0], [B0, back, B1], [-B0, back, B1]], '#33418f', sh(r, 0, sx, 0, '#141b52', .8), sh(l - .1 * k, 0, l + .4 * k, 0, '#ffd9ac', .7), orb(sx, sy + .1 * k, .75 * k, P.c2, .8 + .2 * beat)); face([[-B0, back + .012, B1], [B0, back + .012, B1], [B0, back - .012, B1], [-B0, back - .012, B1]], '#8fd9f2');
+  if (S.d + Z < .9) return; const p = (x, y, z) => S.pt(X + x, y, Z + z), k = S.k(Z), B0 = .88, BR = 1.3, B1 = .62, top = .64, back = 1.06, [sx, sy] = p(-.05, .98, .34), face = (q, col, ...steps) => form(ctx, q.map((v) => p(...v)), col, ...steps), [l, y0] = p(-B0, 0, 0), [r, y1] = p(BR, top, 0);
+  face([[-B0, 0, 0], [BR, 0, 0], [BR + .8, 0, -.30], [-B0 + .5, 0, -.26]], rgba('#6f75ba', .6)); halo(ctx, sx, y0, 1.7 * k, P.c2, .35 + .3 * beat, { flat: .2 });
+  face([[-B0, 0, 0], [-B0, top, 0], [-B0, back, B1], [-B0, 0, B1]], '#4a56a0', sh(l - .2 * k, 0, l + .05 * k, 0, '#ffe2ba', .9)); face([[-B0, 0, 0], [BR, 0, 0], [BR, top, 0], [-B0, top, 0]], '#1c2766', sh(0, y0 + 6, 0, y1, '#0b1036', .85), sh(l, 0, l + .5 * k, 0, '#ffd9ac', .6));
+  face([[-B0, top, 0], [BR, top, 0], [BR, back, B1], [-B0, back, B1]], '#33418f', sh(r, 0, sx, 0, '#141b52', .8), sh(l - .1 * k, 0, l + .4 * k, 0, '#ffd9ac', .7), orb(sx, sy + .1 * k, .75 * k, P.c2, .8 + .2 * beat)); face([[-B0, back + .012, B1], [BR, back + .012, B1], [BR, back - .012, B1], [-B0, back - .012, B1]], '#8fd9f2');
   for (let i = 0; i < 5; i++) { const [x, y] = p(-.5 + .25 * i, top + .055, .08), u = clamp(lamps - i); if (u > 0) halo(ctx, x, y, .16 * k, P.c1, .8 * u); form(ctx, (c) => c.ellipse(x, y, .045 * k, .024 * k, 0, 0, 7), mixHex('#0c1138', '#d8fbff', u)); }
   stone(ctx, sx, sy, (.30 + .012 * beat) * k, { gen: 4, t, lit: .85 + .15 * beat, socket: 1, glow: .7 + .7 * beat });
-  face([[-B0 - .02, top + .012, -.02], [B0 + .02, top + .012, -.02], [B0 + .02, top - .20, -.02], [-B0 - .02, top - .20, -.02]], '#2b3a8c', sh(l, 0, l + .6 * k, 0, '#ffdcb4', .75), sh(0, y1 + .2 * k, 0, y1 + .04 * k, '#141b52', .8)); face([[-B0 - .02, top + .014, -.02], [B0 + .02, top + .014, -.02], [B0 + .02, top - .006, -.02], [-B0 - .02, top - .006, -.02]], '#9fe4f8');
+  face([[-B0 - .02, top + .012, -.02], [BR + .02, top + .012, -.02], [BR + .02, top - .20, -.02], [-B0 - .02, top - .20, -.02]], '#2b3a8c', sh(l, 0, l + .6 * k, 0, '#ffdcb4', .75), sh(0, y1 + .2 * k, 0, y1 + .04 * k, '#141b52', .8)); face([[-B0 - .02, top + .014, -.02], [BR + .02, top + .014, -.02], [BR + .02, top - .006, -.02], [-B0 - .02, top - .006, -.02]], '#9fe4f8');
   const [ax, ay] = p(0, top - .158, -.02); type(ctx, 'ASSISTANT', ax, ay, { size: .155 * k, font: 'inter', weight: 600, color: '#dbe6ff', align: 'center', sp: .024 * k });
 }
 
@@ -611,13 +611,13 @@ export function hall(ctx, t, { cam, screen, light = '#dfe8ff', spots = 1, veil =
   return S;
 }
 // a turnstile from the side: a post with three bars that turn round it at the height of the hip and a counter on top. origin = where the bars sit, 100 units = 1 m.
-// turn = thirds of a turn so far; plus(i) 0 … 1 = the tile "+1" number i drops onto the counter; part 0 = behind the people, 1 = the bars on our side of them
+// it stands on our side of the people: they walk behind the post. turn = thirds of a turn so far; plus(i) 0 … 1 = the tile "+1" number i drops onto the counter; part 0 = the bars that reach into their lane, drawn before them, 1 = everything else, drawn after them
 export function turnstile(ctx, x, y, k, { turn = 0, plus = () => 0, part = 0 } = {}) {
   scaled(ctx, x, y, k / 100, (c) => {
-    for (let i = 0; i < 3; i++) { const a = (turn + i) / 3 * 2 * Math.PI - .63, z = Math.cos(a), tip = [Math.sin(a) * 60, z * 19]; if ((z > 0) !== !!part) continue; const r = 4.4 + 2.2 * z, near = s2(lin(-.45, .45, z)); form(c, limb([[0, 0], [tip[0] / 2, tip[1] / 2], tip], [4.8, (4.8 + r) / 2, r], 8), mixHex('#7d88c4', '#c9d6f2', near), sh(0, Math.min(0, tip[1]) - 7, 0, Math.max(0, tip[1]) + 4, mixHex('#c4ccf4', '#ffffff', near), .8), sh(0, Math.max(0, tip[1]) + 8, 0, Math.min(0, tip[1]) + 2, '#4a5aa0', .6 * near)); }
-    if (part) { form(c, (v) => v.roundRect(-11, -9, 22, 18, 5), '#aebcf0', sh(-12, 0, 6, 0, '#ffffff', .9), sh(12, 0, -2, 0, '#33408c', .8)); return; }
+    const bars = () => { for (let i = 0; i < 3; i++) { const a = (turn + i) / 3 * 2 * Math.PI - .63, z = Math.cos(a), tip = [Math.sin(a) * 60, z * 19]; if ((z > 0) !== !!part) continue; const r = 4.4 + 2.2 * z, near = s2(lin(-.45, .45, z)); form(c, limb([[0, 0], [tip[0] / 2, tip[1] / 2], tip], [4.8, (4.8 + r) / 2, r], 8), mixHex('#7d88c4', '#c9d6f2', near), sh(0, Math.min(0, tip[1]) - 7, 0, Math.max(0, tip[1]) + 4, mixHex('#c4ccf4', '#ffffff', near), .8), sh(0, Math.max(0, tip[1]) + 8, 0, Math.min(0, tip[1]) + 2, '#4a5aa0', .6 * near)); } }; if (!part) return bars();
     form(c, [[-9, -90], [9, -90], [9, 100], [-9, 100]], '#33408c', sh(-10, 0, 5, 0, '#c4d0ff', .85), sh(10, 0, 0, 0, '#141a4c', .8)); form(c, (v) => v.roundRect(-84, -154, 168, 68, 7), '#232c6c', sh(-84, 0, 30, 0, '#8298ee', .85), sh(0, -86, 0, -100, '#10163f', .8)); type(c, 'CUSTOMERS', 0, -139.5, { size: 12.5, font: 'inter', weight: 600, color: '#ffe9bd', align: 'center', sp: 2 });
     c.save(); c.beginPath(); c.roundRect(-78, -134, 156, 42, 3); c.clip(); form(c, (v) => v.rect(-80, -136, 160, 46), '#0b1036'); for (let i = 0; i < 3; i++) { const u = plus(i); if (u <= 0) continue; const X = -52 + i * 52, Y = -113 - 52 * (1 - bk(u, 1.3)); form(c, (v) => v.roundRect(X - 24, Y - 19, 48, 38, 3), '#eeb648', sh(X - 23, Y - 19, X + 20, Y + 16, '#fff0b0', .9)); type(c, '+1', X, Y + 12.5, { size: 37, color: '#2b1a4a', align: 'center' }); } c.restore();
+    bars(); form(c, (v) => v.roundRect(-11, -9, 22, 18, 5), '#aebcf0', sh(-12, 0, 6, 0, '#ffffff', .9), sh(12, 0, -2, 0, '#33408c', .8));
   });
 }
 

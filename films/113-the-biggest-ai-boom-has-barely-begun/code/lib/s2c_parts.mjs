@@ -26,11 +26,11 @@ export function inkGlass(ctx, x, y, r, t, { dip = -1 } = {}) {
 }
 const FEATHER = [[2, -196], [-84, -300], [-124, -460], [-156, -650], [-196, -840], [-196, -980], [-150, -1062, 1], [-58, -1010], [34, -850], [82, -660], [88, -470], [58, -310]];
 const SPINE = [[0, 0], [6, -200], [2, -430], [-20, -650], [-72, -880], [-146, -1050]];
-const quillArt = (flat) => art('quill' + flat, 460, 1130, (c) => { c.translate(270, 1096); if (flat) { form(c, (k) => blob(k, FEATHER), flat); form(c, limb(SPINE.slice(0, 3), [3, 9, 10]), flat); return; }
+const quillArt = (flat) => art('quill' + flat, 460, 1130, (c) => { c.translate(270, 1096); if (flat) { const both = (k) => { blob(k, FEATHER); trace(k, limb(SPINE.slice(0, 3), [3, 9, 10]).reverse()); }; form(c, both, null, sh(0, -120, -140, -1380, flat, 1)); return; }
   form(c, (k) => blob(k, FEATHER), '#ded9ee', sh(110, 0, -70, 0, '#6d64ae', .9), sh(-190, -900, -40, -640, '#fffdf6', .8), sh(0, -190, 0, -640, '#7fe0f6', .8));
   c.save(); c.beginPath(); blob(c, FEATHER); c.clip(); const S = spline(SPINE, 60); for (let i = 14; i < 58; i++) { const [x, y] = S[i], q = i / 60; for (const d of [-1, 1]) stroke(c, [[x, y], [x + d * 70, y - 46], [x + d * 150, y - 128]], d < 0 ? '#8f86c4' : '#463c86', 2.4, { a: .34 + .2 * Math.sin(i * 2.7), smooth: 1 }); if (i % 9 === 3) stroke(c, [[x - 160, y - 112], [x - 60, y - 48]], '#1a4f78', 9 * (1 - q), { a: .6 }); if (i % 11 === 5) stroke(c, [[x + 140, y - 116], [x + 46, y - 40]], '#221c58', 9 * (1 - q), { a: .55 }); } c.restore();
   form(c, limb(SPINE, [2, 8, 9, 8, 6, 3], 40), '#f6f1e2', sh(10, 0, -6, 0, '#7d6f9c', .8)); form(c, [[-9, -176], [10, -176], [6, -64], [0, 0], [-5, -64]], '#1b2350', sh(0, 0, 0, -96, WET, 1)); });
-export const quill = (ctx, x, y, s, rot, flat = '') => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.drawImage(quillArt(flat), -270, -1096); ctx.restore(); };
+export const quill = (ctx, x, y, s, rot, flat = '', a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.drawImage(quillArt(flat), -270, -1096); ctx.restore(); };
 export const PARA = ['Good shoes are made for long days.', 'Ours are cut by hand, stitched twice', 'and ready for rain, for stairs', 'and for the long way home.'];
 const paraW = (c) => memo('paraW', () => { const w = PARA.map((q) => widthOf(c, q, { size: 1, font: 'italic' })), size = 1190 / Math.max(...w); return { size, w: w.map((q) => q * size), all: w.reduce((a, b) => a + b, 0) * size }; });
 // the paragraph on the sheet (origin = its middle), p 0…1 of it is written; fresh ink glows and dries. Returns where the nib is
