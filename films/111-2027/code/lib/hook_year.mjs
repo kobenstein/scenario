@@ -4,6 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { bedAbove, POOL, rimOfLight } from './home.mjs';
 import { spin, turbine } from './machine.mjs';
+import { timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { yearColour, yearRing } from './ring.mjs';
 import { giftTag, snow, wreath } from './winter.mjs';
@@ -167,7 +168,7 @@ export function year(ctx, t, s, { withRing = true, withYou = true, lit = 1, gone
 export const eyeCloses = {
   k: 'fn', lead: 0.42, dur: 1.32,
   fn(ctx, u, before, after, t, s) {
-    const next = { ...s, a: s.b, b: s.r('H.03') };
+    const next = timesOf(s, 'H.02', 'H.03');
     const shut = s2(lin(0, 0.42, u)); // 0 open … 1 closed to a line
     const open = spring(lin(0.42, 1, u) * 1.15, 1.05, 6.2) * lin(0.4, 0.44, u);
     if (u === 0) return before(ctx);
@@ -376,7 +377,7 @@ export const ringToWreath = {
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u > 0.985) return after(ctx);
-    const next = { ...s, a: s.b, b: s.r('H.04') };
+    const next = timesOf(s, 'H.03', 'H.04');
     const move = q4(lin(0.05, 0.95, u));
     const cam = yardCamera(t, next);
     const onScreen = (x, y) => [x * cam.s + cam.x, y * cam.s + cam.y];

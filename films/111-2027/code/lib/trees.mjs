@@ -1,5 +1,5 @@
 // Trees through the year, and what the wind takes off them.
-import { even, form, H, limb, orb, P, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
+import { art, blob, even, form, H, limb, mixHex, orb, P, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
 
 /** A bare tree. (x, y) = foot of the trunk, h = its height. snowy = snow on every branch that lies flat enough */
 export function bareTree(c, x, y, h, { seed = 1, colour = '#1a1f52', lit = '#7f8fd6', snowy = 0, levels = 6 } = {}) {
@@ -89,4 +89,29 @@ export function hills(c, y, wide, tones, seed = 3) {
     const ridge = even(Array.from({ length: 13 }, (_, i) => [(i / 12) * wide, y - high * (0.35 + 0.65 * random())]).concat([[wide, y + 30, 1], [0, y + 30, 1]]), 140);
     form(c, ridge, base, sh(0, y - high, 0, y, lit, 0.85));
   });
+}
+
+/**
+ * A fir tree as a sprite, 100 units high, (0, 0) = foot of the trunk. snowy = snow on its branches
+ * Draw it with firTree(c, x, y, height, …) as often as you like.
+ */
+const firPicture = (seed, tone, lit, snowy) => art(`fir ${seed} ${tone} ${lit} ${snowy}`, 420, 560, (page) => {
+  page.translate(210, 540);
+  page.scale(5, 5);
+  const random = prng(430 + seed);
+  form(page, (q) => q.rect(-2.2, -10, 4.4, 12), mixHex(tone, '#000010', 0.4));
+  const floors = 7;
+  for (let i = 0; i < floors; i++) { // from the lowest branches to the top
+    const y = -8 - (i / floors) * 78;
+    const wide = 31 * (1 - i / (floors + 0.6)) * (0.92 + 0.16 * random());
+    const high = 24 - i * 1.2;
+    const tip = (side) => [side * wide, y + 3 * random(), 1];
+    const branch = [[0, y - high, 1], [wide * 0.42, y - high * 0.42], tip(1), [wide * 0.55, y - 1], [wide * 0.2, y + 2.4], [-wide * 0.2, y + 1], [-wide * 0.55, y - 0.4], tip(-1), [-wide * 0.42, y - high * 0.42]];
+    form(page, (q) => blob(q, branch, { k: 0.3 }), tone, sh(-wide, y - 4, -wide * 0.1, y - 2, lit, 0.75), sh(0, y + 4, 0, y - high * 0.5, '#050724', 0.45));
+    if (snowy) form(page, (q) => blob(q, [[0, y - high, 1], [-wide * 0.42, y - high * 0.42], [...tip(-1).slice(0, 2), 1], [-wide * 0.6, y - high * 0.22], [-wide * 0.2, y - high * 0.42], [wide * 0.15, y - high * 0.5]], { k: 0.3 }), P.cream, sh(wide * 0.2, y, -wide * 0.4, y - 8, '#8ea4e2', 0.9));
+  }
+}, 1);
+export function firTree(c, x, y, high, { seed = 1, tone = '#1c2a6c', lit = '#6c7fd6', snowy = 0 } = {}) {
+  const size = high / 500; // the tree itself is 500 px high on its page
+  c.drawImage(firPicture(seed, tone, lit, snowy), x - 210 * size, y - 540 * size, 420 * size, 560 * size);
 }

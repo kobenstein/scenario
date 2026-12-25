@@ -3,6 +3,7 @@ import { art, at, blob, circlePts, clamp, form, halo, limb, lin, mix, osc, P, pe
 import { BOARD, HORIZON, monthOn, seasonOf, showPlace, WINDOWS } from './hook_school.mjs';
 import { DISC, running, yard, yardCamera } from './hook_year.mjs';
 import { turbine } from './machine.mjs';
+import { timesOf, zoomBetween } from './passage.mjs';
 import { CAST, childF, childHead } from './people.mjs';
 import { sailing } from './trees.mjs';
 import { snow, wreath } from './winter.mjs';
@@ -336,22 +337,16 @@ export const machineToGrille = {
     if (u > 0.985) return after(ctx);
     const deepest = 0.36;
     const deep = { x: 1080, y: 800, r: 1400 }; // nothing but blades and the upper half of the wreath
-    /** One zoom from a to b: the radius grows evenly, the middle follows it in a straight line */
-    const between = (a, b, share) => {
-      const r = Math.exp(mix(Math.log(a.r), Math.log(b.r), share));
-      const along = (r - a.r) / (b.r - a.r);
-      return { r, x: mix(a.x, b.x, along), y: mix(a.y, b.y, along) };
-    };
     if (u < deepest) {
       const cam = yardCamera(t, s);
       const share = s2(u / deepest);
-      const { x, y, r } = between({ x: DISC.x * cam.s + cam.x, y: DISC.y * cam.s + cam.y, r: DISC.r * cam.s }, deep, share);
+      const { x, y, r } = zoomBetween({ x: DISC.x * cam.s + cam.x, y: DISC.y * cam.s + cam.y, r: DISC.r * cam.s }, deep, share);
       const size = r / DISC.r;
       yard(ctx, t, s, { cam: { s: size, x: x - DISC.x * size, y: y - DISC.y * size }, straight: share });
     } else {
-      const next = { ...s, a: s.b, b: s.r('H.05') };
+      const next = timesOf(s, 'H.04', 'H.05');
       const end = carView(t, next);
-      const { x, y, r } = between(deep, { x: end.x, y: end.y + GRILLE.y * end.k, r: GRILLE.r * end.k }, s2(lin(deepest, 1, u)));
+      const { x, y, r } = zoomBetween(deep, { x: end.x, y: end.y + GRILLE.y * end.k, r: GRILLE.r * end.k }, s2(lin(deepest, 1, u)));
       const k = r / GRILLE.r;
       dropOff(ctx, t, next, { view: { x, y: y - GRILLE.y * k, k } });
     }

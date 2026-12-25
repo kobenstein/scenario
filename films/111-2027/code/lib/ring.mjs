@@ -217,24 +217,24 @@ export const flightAngle = (i, t, speed = 0.42) => {
 };
 
 /** Height, radius and width of level i of the holding pattern over your house (metres) */
-export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ y: 10.5 + i * 3.35, r: 8.2, w: 0.6 }));
+export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ y: 9.3 + i * 2.55, r: 8.2, w: 0.8 }));
 /** The camera of that picture. up 0 = we stand on the next hill and see the whole stack from the side … 1 = we stand under it and look straight up */
 export function underTheStack(up, { drift = 0, f = 1500 } = {}) {
   const angle = up * (Math.PI / 2 - 0.03);
   const away = mix(66, 23.5, Math.sin(angle) ** 0.8);
-  const middle = mix(21.5, 25.6, up);
-  return eye({ at: [drift, Math.max(1.6, middle - away * Math.sin(angle)), -away * Math.cos(angle)], pitch: angle, f: mix(f, 1120, up), cy: H / 2 });
+  const middle = mix(17, 25.1, up);
+  return eye({ at: [drift, Math.max(1.6, middle - away * Math.sin(angle)), -away * Math.cos(angle)], pitch: angle, f: mix(f, 1120, up), cy: mix(470, H / 2, up) });
 }
 
 /**
  * The holding pattern: nine cyan rings one above the other, on every one circles a light.
- * levels = numbers of the rings that are there, moving 0..1 = how much the lights are lit, part as in skyRing
+ * levels = numbers of the rings, there(i) 0..1 = how much of ring i can be seen, moving 0..1 = how much the lights are lit, part as in skyRing
  */
-export function holding(ctx, see, t, { x = 0, z = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = 1, lit = () => 1, speed = 0.42, part = 'all', size = 1 } = {}) {
+export function holding(ctx, see, t, { x = 0, z = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = 1, lit = () => 1, there = () => 1, speed = 0.42, part = 'all', size = 1 } = {}) {
   // From below the highest ring lies farthest away, so it goes first
   for (const i of [...levels].sort((one, other) => other - one)) {
     const { y, r, w } = LEVELS[i];
-    skyRing(ctx, see, { at: [x, y, z], r, w, lit: lit(i), part });
+    skyRing(ctx, see, { at: [x, y, z], r, w, lit: lit(i), a: there(i), part });
   }
   for (const i of levels) {
     const { y, r, w } = LEVELS[i];
