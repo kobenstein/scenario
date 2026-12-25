@@ -1,6 +1,7 @@
 // The year as a ring: gold = our year, cyan = a year of the machines.
 // It stands like a gate (yearRing), or it lies flat in the sky and lights circle on it (skyRing, circling, holding).
-import { art, circlePts, clamp, form, halo, mix, mixHex, P, prng, rgba, scaled, sh, soft, trace, type, W, H } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, halo, mix, mixHex, P, prng, rgba, scaled, sh, soft, trace, type, H } from '../../../../bausatz/index.mjs';
+import { eye } from './eye.mjs';
 
 export const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const TURN = 2 * Math.PI;
@@ -124,29 +125,13 @@ export const yearRadius = (i, r) => ((LAYER.first - LAYER.width / 2 - i * LAYER.
 export const yearWidth = (r) => (LAYER.width / 500) * r;
 
 // ── rings that lie in the sky ──
-/**
- * A camera that may look up and down, for things in the air. at = [x, y, z] in metres (y up, z away from us), pitch up, yaw to the right, roll in radians, f in px.
- * Returns see([x, y, z]) → [screen x, screen y, px per metre, metres in front of the lens]
- */
-export function eye({ at = [0, 1.7, -30], pitch = 0, yaw = 0, roll = 0, f = 1500, cx = W / 2, cy = H / 2 } = {}) {
-  const [cp, sp, cw, sw, cr, sr] = [Math.cos(pitch), Math.sin(pitch), Math.cos(yaw), Math.sin(yaw), Math.cos(roll), Math.sin(roll)];
-  return ([x, y, z]) => {
-    const [dx, dy, dz] = [x - at[0], y - at[1], z - at[2]];
-    const ahead = dx * sw + dz * cw;
-    const deep = dy * sp + ahead * cp;
-    const k = f / Math.max(0.05, deep);
-    const [px, py] = [(dx * cw - dz * sw) * k, -(dy * cp - ahead * sp) * k];
-    return [cx + px * cr - py * sr, cy + px * sr + py * cr, k, deep];
-  };
-}
-
 /** Point on a flat ring: middle [x, y, z], radius, angle (0 = right, then away from us) */
 const onRing = ([x, y, z], radius, angle) => [x + radius * Math.cos(angle), y, z + radius * Math.sin(angle)];
 
 /** The piece of a flat ring between two angles as an outline on the screen. What lies behind the lens is left out. */
 function slab(see, at, outer, inner, from, to, count = 96) {
   const parts = Math.max(4, Math.ceil((count * Math.abs(to - from)) / TURN));
-  const line = (radius) => Array.from({ length: parts + 1 }, (_, i) => see(onRing(at, radius, mix(from, to, i / parts)))).filter((point) => point[3] > 0.4);
+  const line = (radius) => Array.from({ length: parts + 1 }, (_, i) => see(onRing(at, radius, mix(from, to, i / parts)))).filter((point) => point[3] > Math.min(0.4, 1.5 * see.near));
   return [...line(outer), ...line(inner).reverse()];
 }
 
@@ -185,7 +170,7 @@ export function skyRing(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, part = 'all
 }
 
 /** A light that circles on a ring: a plane far away. It drags a short tail of light. angle in radians, way = direction */
-export function circling(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, angle = 0, way = 1, size = 1, a = 1, tail = 0.55 } = {}) {
+export function circling(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, angle = 0, way = -1, size = 1, a = 1, tail = 0.55 } = {}) {
   if (a <= 0) return;
   const radius = r - w / 2;
   const [x, y, k, deep] = see(onRing(at, radius, angle));
@@ -210,36 +195,40 @@ export function circling(ctx, see, { at = [0, 10, 0], r = 8, w = 0.5, angle = 0,
   ctx.restore();
 }
 
-/** Where the light of level i stands at time t. Every level has its own speed and its own start, no two fly side by side. */
+/** Where the light of level i stands at time t. Every level has its own speed and its own start, no two fly side by side. They all turn to the right, as planes do that have to wait. */
 export const flightAngle = (i, t, speed = 0.42) => {
   const random = prng(90 + 17 * i);
-  return random() * TURN + t * speed * (0.8 + 0.4 * random());
+  return random() * TURN - t * speed * (0.8 + 0.4 * random());
 };
 
 /** Height, radius and width of level i of the holding pattern over your house (metres) */
 export const LEVELS = Array.from({ length: 10 }, (_, i) => ({ y: 9.3 + i * 2.55, r: 8.2, w: 0.8 }));
+/** The same rings for somebody who stands under them (up 1): thinner, and the higher the smaller, so that all nine can be counted */
+export const levelAt = (i, up = 0) => ({ y: LEVELS[i].y, r: LEVELS[i].r - 0.3 * up * Math.max(0, i - 1), w: mix(LEVELS[i].w, 0.3, up) });
+
 /** The camera of that picture. up 0 = we stand on the next hill and see the whole stack from the side … 1 = we stand under it and look straight up */
 export function underTheStack(up, { drift = 0, f = 1500 } = {}) {
   const angle = up * (Math.PI / 2 - 0.03);
   const away = mix(66, 23.5, Math.sin(angle) ** 0.8);
   const middle = mix(17, 25.1, up);
-  return eye({ at: [drift, Math.max(1.6, middle - away * Math.sin(angle)), -away * Math.cos(angle)], pitch: angle, f: mix(f, 1120, up), cy: mix(470, H / 2, up) });
+  return eye({ at: [drift, Math.max(1.6, middle - away * Math.sin(angle)), -away * Math.cos(angle)], pitch: angle, f: mix(f, 660, up), cy: mix(470, H / 2, up) });
 }
 
 /**
- * The holding pattern: nine cyan rings one above the other, on every one circles a light.
- * levels = numbers of the rings, there(i) 0..1 = how much of ring i can be seen, moving 0..1 = how much the lights are lit, part as in skyRing
+ * The holding pattern: nine cyan rings one above the other, on every one circles a plane, far away a light.
+ * levels = numbers of the rings, up = see levelAt, there(i) 0..1 = how much of ring i can be seen, moving(i) 0..1 = how much of its light, angle(i) = where it is
+ * craft(i, angle, level) draws the plane itself, if we are near enough to see one
  */
-export function holding(ctx, see, t, { x = 0, z = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = 1, lit = () => 1, there = () => 1, speed = 0.42, part = 'all', size = 1 } = {}) {
+export function holding(ctx, see, t, { x = 0, z = 0, up = 0, levels = [1, 2, 3, 4, 5, 6, 7, 8, 9], moving = () => 1, lit = () => 1, there = () => 1, angle = (i) => flightAngle(i, t), part = 'all', size = 1, craft = null } = {}) {
   // From below the highest ring lies farthest away, so it goes first
-  for (const i of [...levels].sort((one, other) => other - one)) {
-    const { y, r, w } = LEVELS[i];
+  const order = [...levels].sort((one, other) => other - one);
+  for (const i of order) {
+    const { y, r, w } = levelAt(i, up);
     skyRing(ctx, see, { at: [x, y, z], r, w, lit: lit(i), a: there(i), part });
   }
-  for (const i of levels) {
-    const { y, r, w } = LEVELS[i];
-    const on = clamp(typeof moving === 'function' ? moving(i) : moving);
-    circling(ctx, see, { at: [x, y, z], r, w, angle: flightAngle(i, t, speed), a: on, size });
+  for (const i of order) {
+    const { y, r, w } = levelAt(i, up);
+    circling(ctx, see, { at: [x, y, z], r, w: craft ? 0.8 * w : w, angle: angle(i), a: moving(i), size });
+    if (craft && moving(i) > 0) craft(i, angle(i), { x, y, z, r: r - w / 2 });
   }
 }
-
