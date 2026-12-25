@@ -49,6 +49,8 @@ Jakob zum Hook von #113: „vl minimal zu schnell“, „sonst top, nicht zu vie
 - Der Rechner hat vier Kerne für zwei Agenten: Vorschauen mit `--jobs 1` oder `2`, Befehle kürzer als neun Minuten, lange Vorschauen in Stücken. Von langen Dateien nur lesen, was du brauchst. An den Bildern selbst wird nicht gespart.
 
 ## Ablauf
+Arbeite in Stücken von acht bis zehn Bildern: bauen, ansehen, verbessern, dann das nächste Stück. Führe nebenbei `/tmp/f110/bau/<teil>/notizen.md` (was fertig ist, was offen ist, was du über den Bausatz gelernt hast), damit du nach einer langen Strecke weißt, wo du stehst.
+
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Dazu der Blickwinkel, damit er nicht zweimal hintereinander gleich ist. Erst dann Code.
 2. Bauen, dann Bogen ansehen (aus `code/`): `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/f110/bau/<teil>/bogen.jpg`. Einzelne Bilder auch in voller Größe (`--snap 1.06+1.2 --out <ordner>`).
 3. **Neben die Referenzbilder legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
@@ -56,7 +58,7 @@ Jakob zum Hook von #113: „vl minimal zu schnell“, „sonst top, nicht zu vie
    `node tools/boegen.mjs vorschau.mp4 --start … --out …` macht aus der Vorschau Bögen mit einem Bild je halber Sekunde und jeden Übergang als Streifen mit zwölf Bildern, `--at 78.2,81` nur einzelne Stellen. **Alle ansehen.** Bewegung sieht man nur dort.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
-**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, geänderte Bilder mit Zeile, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Dazu die **Geräusch-Momente** als Liste (Zeile, Wort, was man sieht, Material, links oder rechts): Daraus macht die Hauptsitzung die Geräusche per Code. Keine Selbstbenotung, das macht der Kritiker.
+**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, geänderte Bilder mit Zeile, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Höchstens 40 Zeilen. Die **Geräusch-Momente** kommen in eine eigene Datei `docs/geraeusche/<teil>.md`, eine Tabelle: Zeile, Wort oder Zeit, was man sieht, Material, leise oder kräftig, links, Mitte oder rechts. Daraus macht die Hauptsitzung die Geräusche per Code. Keine Selbstbenotung, das macht der Kritiker.
 
 ---
 
