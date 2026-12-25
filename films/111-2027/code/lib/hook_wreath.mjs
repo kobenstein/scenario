@@ -203,7 +203,8 @@ function gripAt(t, s, to, frame) {
 }
 const TAG = 268; // units of the front
 function tagHangs(ctx, t, s, to, frame) {
-  const { tied } = clarkAt(t, s);
+  const { tied, come } = clarkAt(t, s);
+  if (come < 0.12) return; // still behind the machine
   const now = gripAt(t, s, to, frame);
   const before = gripAt(t - 0.13, s, to, clarkFrame(t - 0.13, s, to));
   const near = to(...KNOT)[2];
@@ -352,7 +353,7 @@ export const ringToWreath = {
     const rest = running(t, s.T);
     const size = unit * Math.exp(mix(Math.log(machine.r * farZoom), Math.log((TURBINE * view.r) / 500), nearer));
     const off = (1 - nearer) * unit;
-    const inRing = { x: (farX - ring.x) * off, y: (farY - ring.y) * off, r: size, turn: machine.turn + rest.turn, blur: mix(0.4, rest.blur, nearer), lit: mix(machine.lit, rest.lit, nearer) };
+    const inRing = { x: (farX - ring.x) * off, y: (farY - ring.y) * off, r: size, turn: machine.turn, blur: mix(0.4, rest.blur, nearer), lit: mix(machine.lit, rest.lit, nearer) };
     ctx.save();
     ctx.translate(view.x, view.y);
     ctx.scale(Math.cos(view.yaw), 1);
@@ -369,7 +370,9 @@ export const ringToWreath = {
       ctx.restore();
     }
     const [hubX, hubY, near] = to(inRing.x, inRing.y);
-    halo(ctx, hubX, hubY, 150 * farZoom, P.c2, 0.85 * (1 - s2(lin(0, 0.6, u))));
+    const glare = 1 - s2(lin(0, 0.6, u)); // the light it had in the distance
+    halo(ctx, hubX, hubY, 150 * farZoom, P.c2, 0.85 * glare);
+    halo(ctx, hubX, hubY, 1.75 * machine.r * farZoom, P.c2, 0.66 * glare);
     to.lay(ctx, changing(t, s, { machine: inRing, green, body }), HALF);
     halo(ctx, hubX, hubY, 640 * near, P.c1, 0.24 * nearer);
     snow(ctx, t, { wind: -30, near: false, a: 0.8 * s2(lin(0, 0.5, u)) });

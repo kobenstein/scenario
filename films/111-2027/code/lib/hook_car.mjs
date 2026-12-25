@@ -1,5 +1,7 @@
-// H.04 · your car from the front. Its single wiper sweeps the windscreen like the hand of a clock, and with every stroke it sweeps the whole season away.
-import { art, at, blob, circlePts, clamp, form, halo, limb, lin, mix, osc, P, personF, prng, rgba, s2, scaled, sh, type } from '../../../../bausatz/index.mjs';
+// H.04 · your car from the front. Its single wiper sweeps the windscreen like the hand of a clock, and with two strokes it sweeps a whole year away.
+import {
+  art, at, blob, circlePts, clamp, form, H, halo, limb, lin, mix, osc, P, personF, prng, rgba, s2, scaled, sh, type,
+} from '../../../../bausatz/index.mjs';
 import { BOARD, HORIZON, monthOn, seasonOf, showPlace, WINDOWS } from './hook_school.mjs';
 import { atTheWreath, frontView, running, TURBINE } from './hook_wreath.mjs';
 import { turbine } from './machine.mjs';
@@ -80,12 +82,10 @@ const snowCap = () => art('snow on the car', 1080, 960, (page) => scaled(page, 5
 }), 1.5);
 
 // ── who sits where ──
-// The girl gets older with every season, moves to the front and then behind the wheel
+// The girl gets older, moves to the front and then behind the wheel
 const RIDERS = [
   { girl: 'back', tall: 122, you: 'wheel' },
-  { girl: 'back', tall: 138, you: 'wheel' },
   { girl: 'front', tall: 152, you: 'wheel' },
-  { girl: 'wheel', tall: 163, you: 'front' },
   { girl: 'wheel', tall: 171, you: null },
 ];
 const SEAT = { back: -5, front: -32, wheel: 32 };
@@ -95,7 +95,7 @@ function sitter(c, seat, who, tall, { t, nod = 0, turn = 0, bounce = 0 }) {
   const x = SEAT[seat];
   const eyes = (seat === 'back' ? -128.5 - 0.3 * (tall - 122) : -138 + 0.34 * (176 - tall)) - bounce;
   const h = tall * (seat === 'back' ? 0.92 : 1);
-  if (who === 'girl') childF(c, x, eyes + childHead(grown) * h, h, { t, back: 0, bag: seat === 'back' ? 1 : 0, turn, nod, grown, arms: 'none', l: 1, r: 0.5, sway: 0.5 * Math.sin(t * 5) });
+  if (who === 'girl') childF(c, x, eyes + childHead(grown) * h, h, { t, back: 0, bag: 0, turn, nod, grown, arms: 'none', l: 1, r: 0.5, sway: 0.5 * Math.sin(t * 5) });
   else personF(c, x, eyes + 0.922 * h, h, { t, look: CAST.you, arms: 'none', turn, nod, l: 1, r: 0.5, shade: 0.6 });
 }
 function hands(c, look, { lift = 0 } = {}) {
@@ -145,9 +145,9 @@ function inside(c, index, t, { greet = 0, startled = 0 } = {}) {
   hands(c, girl === 'wheel' ? CAST.child : CAST.you, { lift: greet });
 }
 
-/** Snow, petals or leaves that stick to the glass. all = nobody has wiped yet, otherwise only the corners the wiper cannot reach */
+/** Snow on the glass. all = nobody has wiped yet, otherwise only the corners the wiper cannot reach */
 const onGlass = (index, all) => art(`on the glass ${index} ${all}`, 700, 330, (page) => scaled(page, 350, 860, 5, (c) => {
-  const p = seasonOf(index);
+  if (!seasonOf(index).winter) return;
   const random = prng(60 + index);
   if (!all) { // outside the wiper's circle
     c.beginPath();
@@ -156,15 +156,8 @@ const onGlass = (index, all) => art(`on the glass ${index} ${all}`, 700, 330, (p
     c.arc(...PIVOT, REACH + 0.6, 0, 7);
     c.clip('evenodd');
   }
-  if (p.winter) {
-    form(c, (q) => q.rect(-80, -180, 160, 90), P.cream, sh(80, -100, -30, -150, '#8ea4e2', 0.8), sh(-80, -96, 0, -130, '#b7c6f2', 0.6));
-    for (let i = 0; i < 26; i++) form(c, circlePts(-70 + 140 * random(), -168 + 66 * random(), 3 + 6 * random(), 20), P.cream, sh(0, -100, 0, -150, '#a9bbf0', 0.5));
-  } else if (p.leaves && p.month !== 'JULY') {
-    for (let i = 0; i < 46; i++) {
-      const [x, y] = [-70 + 140 * random(), -168 + 66 * random()];
-      form(c, (q) => q.ellipse(x, y, 4.6, 2, random() * 3, 0, 7), p.leaves[1 + Math.floor(random() * 4)], sh(x + 4, y + 3, x - 2, y - 1, p.leaves[0], 0.7));
-    }
-  }
+  form(c, (q) => q.rect(-80, -180, 160, 90), P.cream, sh(80, -100, -30, -150, '#8ea4e2', 0.8), sh(-80, -96, 0, -130, '#b7c6f2', 0.6));
+  for (let i = 0; i < 26; i++) form(c, circlePts(-70 + 140 * random(), -168 + 66 * random(), 3 + 6 * random(), 20), P.cream, sh(0, -100, 0, -150, '#a9bbf0', 0.5));
 }), 1.5);
 
 /**
@@ -213,41 +206,71 @@ export function carFront(ctx, x, y, k, index, t, { lamps = 1, turn = 0, blur = 0
 }
 
 // ── the picture ──
-/** The strokes of the wiper: [start, end, from which side, season before, season after]. The first one only takes the snow off the glass. */
+/** The strokes of the wiper: [start, end, from which side, season before, season after]. The first one only takes the snow off the glass, the second goes through January, the third brings December on its word. */
 function strokes(s) {
   const first = s.w('first grader') - 0.42;
-  const rush = s.w('and in December') - 0.5; // 16.1
-  const beat = 0.33;
+  const [summer, december] = [s.w('in January') + 0.36, s.w('and in December') + 0.19];
   return [
     [first, first + 0.56, 1, 0, 0],
-    [rush, rush + beat, -1, 0, 1],
-    [rush + beat, rush + 2 * beat, 1, 1, 2],
-    [rush + 2 * beat, rush + 3 * beat, -1, 2, 3],
-    [rush + 3 * beat, rush + 4 * beat + 0.06, 1, 3, 4],
+    [summer, summer + 0.42, -1, 0, 1],
+    [december, december + 0.42, 1, 1, 2],
   ];
 }
 function wiperAt(t, s) {
-  const all = strokes(s);
-  let state = { angle: Math.PI, season: 0, next: null, dir: 1, share: 0, wiped: false };
-  for (const [start, end, dir, before, after] of all) {
+  let state = { angle: Math.PI, season: 0, next: null, dir: 1, wiped: false, clearing: false };
+  for (const [start, end, dir, before, after] of strokes(s)) {
     if (t < start) break;
     const share = s2(lin(start, end, t));
     const angle = dir > 0 ? Math.PI * (1 + share) : Math.PI * (2 - share); // from the left over the top to the right, and back
-    state = { angle, dir, share, season: share >= 1 ? after : before, next: share < 1 && after !== before ? after : null, wiped: before !== after || share >= 1, clearing: before === after && share < 1 };
+    state = { angle, dir, season: share >= 1 ? after : before, next: share < 1 && after !== before ? after : null, wiped: before !== after || share >= 1, clearing: before === after && share < 1 };
   }
   return state;
 }
-/** Clips to all that the line through the pivot has already passed, on both sides of the pivot */
-function passed(c, [x, y], { angle, dir }, far) {
-  const from = dir > 0 ? Math.PI : 2 * Math.PI;
+const FOOT = 1400; // px that the edge between two seasons turns below the car, so that it is one line through the whole picture
+/** Where this edge is: on the glass at the blade, and the farther out the faster. [x at the top, x at the bottom, its lean] */
+function edgeAt({ x, y, k }, { angle }) {
+  const across = Math.cos(angle);
+  const slope = (0.8 * REACH * k * across * (1 + 11 * Math.abs(across) ** 5)) / (FOOT - (PIVOT[1] - 0.6 * REACH) * k); // px to the side per px upwards
+  return { at: (row) => x + slope * (y + FOOT - row), lean: Math.atan(slope) };
+}
+const [ABOVE, BELOW] = [-160, 1240];
+/** Clips to the side of the edge that already belongs to the next season */
+function passed(c, edge, dir) {
+  const outside = dir > 0 ? -600 : 2520;
   c.beginPath();
-  for (const half of [0, Math.PI]) {
-    c.moveTo(x, y);
-    c.arc(x, y, far, from - half, angle - half, dir < 0);
-    c.closePath();
-  }
+  c.moveTo(outside, ABOVE);
+  c.lineTo(edge.at(ABOVE), ABOVE);
+  c.lineTo(edge.at(BELOW), BELOW);
+  c.lineTo(outside, BELOW);
+  c.closePath();
   c.clip();
 }
+/** What the wiper pushes along in front of it: the snow of the winter, the leaves of the summer */
+const pushed = (index) => art(`pushed by the wiper ${index}`, 420, 1700, (c) => {
+  const random = prng(90 + index);
+  if (index) {
+    const leaves = ['#1d6b52', '#3b9562', '#86c86f', '#e08a2b', '#ffb94e', '#b45f1c'];
+    for (let i = 0; i < 520; i++) {
+      const [x, y] = [150 + 210 * random() ** 2.4, 1700 * random()];
+      form(c, (q) => q.ellipse(x, y, 17, 8, 7 * random(), 0, 7), leaves[Math.floor(6 * random())]);
+    }
+    return;
+  }
+  const shade = '#8ea4e2';
+  /** A lump as snow breaks: no two sides alike */
+  const lump = (x, y, r) => form(c, (q) => blob(q, Array.from({ length: 7 }, (_, i) => {
+    const [angle, out] = [(i / 7) * 2 * Math.PI, r * (0.66 + 0.5 * random())];
+    return [x + out * Math.cos(angle), y + 0.8 * out * Math.sin(angle)];
+  })), P.cream, sh(x + 0.8 * r, y + 0.9 * r, x - 0.2 * r, y - 0.2 * r, shade, 0.85));
+  for (let i = 0; i < 120; i++) { // what already flies
+    const far = random() ** 1.8;
+    lump(196 + 200 * far, 1700 * random(), 17 - 13 * far);
+  }
+  // the ridge that rolls in front of the blade
+  const front = Array.from({ length: 34 }, (_, i) => [168 + 34 * random(), -20 + (i / 33) * 1740]);
+  form(c, (q) => blob(q, [[150, -20, 1], ...front, [150, 1720, 1]]), P.cream, sh(150, 0, 196, 4, shade, 0.9));
+  for (let i = 0; i < 90; i++) lump(162 + 44 * random(), 1700 * random(), 12 + 18 * random());
+}, 1);
 function blade(c, { angle }) {
   const shown = clamp(angle, Math.PI + 0.07, 2 * Math.PI - 0.07);
   const out = (r, side = 0) => [PIVOT[0] + r * Math.cos(shown) - side * Math.sin(shown), PIVOT[1] + r * Math.sin(shown) + side * Math.cos(shown)];
@@ -269,7 +292,7 @@ function boardGlows(c, index, share) {
   halo(c, BOARD.x + BOARD.w / 2, BOARD.y + BOARD.h / 2, 400, P.g1, 0.5 * share);
   monthOn(c, seasonOf(index).month, share);
 }
-const lampsOf = [0.85, 0.12, 0, 0.35, 0.8];
+const lampsOf = [0.85, 0, 0.8];
 
 export function dropOff(ctx, t, s, { view = carView(t, s) } = {}) {
   const wiper = wiperAt(t, s);
@@ -296,10 +319,10 @@ export function dropOff(ctx, t, s, { view = carView(t, s) } = {}) {
       if (dim > 0) form(ctx, (q) => q.roundRect(BOARD.x, BOARD.y, BOARD.w, BOARD.h, 5), rgba('#20205e', 0.66 * dim));
       if (dim < 1) boardGlows(ctx, index, 1 - dim);
     }
-    if (index === 4) boardGlows(ctx, index, 1);
+    if (index === 2) boardGlows(ctx, index, 1);
     ctx.restore();
     if (p.winter) snow(ctx, t, { wind: -40, near: false });
-    const people = { greet: index === 4 ? at(t, s.w('herself'), 0.3, s2) * (1 - at(t, s.w('herself') + 0.62, 0.3, s2)) : 0, startled: index === 4 ? 1 - at(t, s.w('she drives'), 0.4) : 0 };
+    const people = { greet: index === 2 ? at(t, s.w('herself'), 0.3, s2) * (1 - at(t, s.w('herself') + 0.62, 0.3, s2)) : 0, startled: index === 2 ? 1 - at(t, s.w('she drives'), 0.4) : 0 };
     const covered = index === 0 && !wiper.wiped ? (c) => {
       if (!wiper.clearing) return;
       c.beginPath(); // everything the wiper has not passed yet
@@ -309,16 +332,22 @@ export function dropOff(ctx, t, s, { view = carView(t, s) } = {}) {
       c.closePath();
       c.clip('evenodd');
     } : null;
-    carFront(ctx, x, y, k, index, t, { lamps: lampsOf[index] + (index === 4 ? flare : 0), turn, blur, lit, covered, bounce: 0.35 * Math.sin(t * 31) * (0.4 + flare) + bounce, people });
-    if (p.month === 'APRIL') sailing(ctx, t, { colours: p.leaves.slice(1), count: 90, size: 9, wind: -160, fall: 120 });
-    if (p.month === 'OCTOBER') sailing(ctx, t, { colours: p.leaves.slice(1), count: 100, size: 13, wind: -260, fall: 190 });
+    carFront(ctx, x, y, k, index, t, { lamps: lampsOf[index] + (index === 2 ? flare : 0), turn, blur, lit, covered, bounce: 0.35 * Math.sin(t * 31) * (0.4 + flare) + bounce, people });
+    if (p.leaves) sailing(ctx, t, { colours: [P.cream, '#fff6c8'], count: 46, size: 7, wind: -190, fall: 60 }); // seeds of dandelions
     if (p.winter) snow(ctx, t * 1.2, { seed: 6, count: 44, wind: -60 });
   };
   season(wiper.season);
   if (wiper.next !== null) {
+    const edge = edgeAt(view, wiper);
     ctx.save();
-    passed(ctx, [x + PIVOT[0] * k, y + PIVOT[1] * k], wiper, 2700);
+    passed(ctx, edge, wiper.dir);
     season(wiper.next);
+    ctx.restore();
+    ctx.save(); // on the side that is still to be wiped
+    ctx.translate(edge.at(H / 2), H / 2);
+    ctx.rotate(edge.lean);
+    ctx.scale(wiper.dir, 1);
+    ctx.drawImage(pushed(wiper.season), -150, -850);
     ctx.restore();
   }
   scaled(ctx, x, y, k, (c) => {

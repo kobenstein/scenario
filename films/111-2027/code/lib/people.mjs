@@ -43,13 +43,57 @@ function schoolbag(c, { l = 1, r = 1, label = true } = {}) {
   }
 }
 
-/** Two plaits. They follow every movement a little late: sway −1 … 1 */
+const hairOf = (look) => ({ colour: look.hair, lit: mixHex(look.hair, '#e79a5c', 0.62), dark: mixHex(look.hair, '#02020f', 0.55) });
+/** One of her two plaits: a light-blue band at the height of her chin, two strands wound round each other, a second band, a tuft. It follows every movement a little late: sway −1 … 1 */
 function plait(c, look, side, { sway = 0, l = 1, r = 1, long = 1 } = {}) {
-  const x = side * 58;
-  const points = [[x, 4], [x + side * 30 + sway * 6, 34 * long], [x + side * 34 + sway * 18, 84 * long], [x + side * 24 + sway * 30, 128 * long]];
-  const outline = limb(points, [15, 25, 22, 5]);
-  form(c, outline, look.hair, sh(x - 40, 60, x + 4, 60, mixHex(look.hair, look.coat[1], 0.5), 0.9 * l), sh(x + 62, 60, x + 18, 60, mixHex(look.hair, look.coat[1], 0.5), 0.8 * r));
-  form(c, (q) => q.ellipse(x + side * 7, 12, 14, 10, 0, 0, 7), P.c1);
+  const { colour, lit, dark } = hairOf(look);
+  const at = (u) => [side * (46 + 24 * Math.sin(1.9 * u)) + 34 * sway * u ** 1.6, 24 + 158 * long * u];
+  const band = (u, wide) => {
+    const [x, y] = at(u);
+    form(c, (q) => q.ellipse(x, y, wide, wide * 0.52, side * -0.22, 0, 7), P.c1, sh(x, y + wide * 0.6, x, y - wide * 0.2, P.c3, 0.7));
+  };
+  const [endX, endY] = at(1);
+  const [lastX, lastY] = at(0.86);
+  form(c, (q) => blob(q, [[lastX - 7, lastY, 1], [lastX + 7, lastY, 1], [endX + 10, endY - 2], [endX + 2 * side, endY + 12, 1], [endX - 10, endY - 4]]), colour, sh(0, endY + 12, 0, lastY, dark, 0.7));
+  const rows = 6;
+  for (let i = rows - 1; i >= 0; i--) { // from below, so that every strand lies on the next one
+    const u = mix(0.24, 0.78, i / (rows - 1));
+    const [x, y] = at(u);
+    const size = mix(21, 13, u);
+    const over = i % 2 ? 1 : -1;
+    for (const hand of [-over, over]) {
+      const [cx, cy] = [x + hand * size * 0.42, y + (hand === over ? 0 : -size * 0.34)];
+      form(c, (q) => q.ellipse(cx, cy, size * 0.82, size * 0.56, hand * -0.72, 0, 7), colour,
+        sh(cx, cy + size * 0.62, cx, cy - size * 0.1, dark, 0.85), sh(cx - size * 0.95, cy - size * 0.6, cx - size * 0.3, cy, lit, 0.95 * l), sh(cx + size * 0.95, cy - size * 0.6, cx + size * 0.3, cy, lit, 0.8 * r));
+    }
+  }
+  band(0.13, 13.5);
+  band(0.86, 8.5);
+}
+/** Her hair on top of the head of the kit. From the front a fringe, from behind a parting down to the neck. turn, nod as in personF */
+function girlHair(c, look, { turn = 0, nod = 0, l = 1, r = 1, back = 0 } = {}) {
+  const { colour, lit, dark } = hairOf(look);
+  const m = 27 * Math.sin(turn * Math.PI / 2); // the middle of her face
+  const low = 9 * nod;
+  const edges = [sh(-62, -30, -44, -22, lit, 0.95 * l), sh(62, -30, 46, -22, lit, 0.7 * r)];
+  if (back) {
+    form(c, (q) => q.roundRect(-31, 18, 62, 50, 8), look.skin[2]);
+    form(c, (q) => blob(q, [[-52, 34], [-60, -18], [-48, -70], [0, -94], [48, -70], [60, -18], [52, 34], [m + 20, 38], [m, 24], [m - 20, 38]]), colour, ...edges, sh(0, 50, 0, 6, dark, 0.8));
+    form(c, limb([[m * 0.8, -92], [m, -40], [m, 25]], [0.8, 1.9, 1.2]), look.skin[0]);
+    return;
+  }
+  for (const side of [-1, 1]) form(c, limb([[side * 49, -8], [side * 53, 16], [side * 51.5, 44]], [9, 10, 8]), colour, sh(side * 64, 0, side * 50, 6, lit, 0.7 * (side < 0 ? l : r)), sh(0, 48, 0, 20, dark, 0.8));
+  form(c, (q) => { // the top, the strands beside her face, the lower edge of the fringe
+    q.moveTo(-53, 30);
+    q.bezierCurveTo(-67, -10, -72, -93, 0, -95);
+    q.bezierCurveTo(68, -92, 65, -10, 53, 30);
+    q.bezierCurveTo(46, 22, 45 + m * 0.2, 0, 41 + m * 0.35, -17 + low);
+    q.bezierCurveTo(26 + m, -23 + low, 12 + m, -24 + low, 3 + m, -30 + low);
+    q.bezierCurveTo(-10 + m, -22 + low, -26 + m, -21 + low, -41 + m * 0.35, -15 + low);
+    q.bezierCurveTo(-45 + m * 0.2, 0, -46, 22, -53, 30);
+    q.closePath();
+  }, colour, ...edges, sh(0, -8 + low, 0, -34 + low, dark, 0.6), orb(-26 + 0.5 * m, -66, 34, lit, 0.55 * l));
+  form(c, limb([[m * 0.55, -92], [m * 0.8, -62], [m + 3, -31 + low]], [0.7, 1.7, 0.6]), look.skin[0]); // the parting
 }
 
 /**
@@ -70,16 +114,16 @@ export function childF(ctx, x, y, h, { t = 0, back = 1, bag = 1, turn = 0, nod =
     if (bag && !back) {
       for (const side of [-1, 1]) form(c, limb([[side * 82 * wide + shift, neck + 34 * tall], [side * 92 * wide + shift, neck + 210 * tall]], [13 * wide, 12 * wide]), PACK.dark);
     }
-    scaled(c, shift, neck - 92 * wide, wide * mix(1.42, 1.04, grown), (q) => {
-      if (!back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
+    scaled(c, shift, neck - mix(92, 110, grown) * wide, wide * mix(1.42, 1.04, grown), (q) => {
       headF(q, look, 'short', turn, nod, { l, r, back });
-      if (back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
+      girlHair(q, look, { turn, nod, l, r, back });
+      for (const side of [-1, 1]) plait(q, look, side, { sway, l, r }); // in front of her shoulders, or down her back
     });
   });
 }
 
 /** How high the middle of her head is above her feet, as a share of her height */
-export const childHead = (grown = 0) => 812 / mix(1130, 1000, grown) + 92 / mix(850, 1000, grown);
+export const childHead = (grown = 0) => 812 / mix(1130, 1000, grown) + mix(92, 110, grown) / mix(850, 1000, grown);
 
 /**
  * Head and shoulders of somebody in a car or behind a window, looking to the right. (x, y) = the middle of the head, h = the height of that person if they stood.

@@ -1,4 +1,4 @@
-// The place of H.04: a school behind its lawn, painted five times. January, April, July, October, December.
+// The place of H.04: a school behind its lawn, painted three times. January, a summer, December.
 import { art, circlePts, clamp, form, H, orb, P, plate, prng, rgba, sh, type, W } from '../../../../bausatz/index.mjs';
 import { bareTree, crown, hills } from './trees.mjs';
 import { wreath } from './winter.mjs';
@@ -18,28 +18,12 @@ const YEAR = [
     wall: ['#6a5596', '#c79ab4', '#2c2560'], roof: ['#dfe6fb', '#ffffff', '#7f92d2'], trim: ['#e8ddea', '#8f85b8'], window: '#ffd98c', path: '#8ea2dc',
   },
   {
-    month: 'APRIL', seed: 2,
-    sky: [[0, '#6b86e2'], [0.45, '#a6b0f0'], [0.75, '#e5c9ea'], [1, '#ffe9dc']],
-    ground: [[0, '#2f8a78'], [0.4, '#56b592'], [0.75, '#a4dfb0'], [1, '#e4f7cd']],
-    hills: [['#6f9fc0', '#c9d8ea'], ['#62b79b', '#c4ecc6']],
-    wall: ['#c08a9c', '#ffdfd2', '#77507f'], roof: ['#6f5f9e', '#b7a8dd', '#40356f'], trim: ['#fff4ec', '#c8a9c0'], window: '#cfe4ff', path: '#efdfca',
-    leaves: ['#a75f95', '#cf86ae', '#ecb2cb', '#fbd6e0', '#fff3f2'],
-  },
-  {
-    month: 'JULY', seed: 3,
+    seed: 3, // no month on its sign: we only pass through
     sky: [[0, '#1f7fd0'], [0.5, '#55b9ec'], [0.85, '#b9eafa'], [1, '#f3fbf0']],
     ground: [[0, '#8f9a3c'], [0.4, '#c9b64a'], [0.75, '#f1d469'], [1, '#fff0a8']],
     hills: [['#3f8f9c', '#a5dbe0'], ['#8fae58', '#e8e08e']],
     wall: ['#d39a72', '#fff0cf', '#8a5667'], roof: ['#4d5a9e', '#a6b8ea', '#2a3270'], trim: ['#fffbee', '#d8b89b'], window: '#8fd4f2', path: '#fdf0c8',
     leaves: ['#0f4a44', '#1d6b52', '#3b9562', '#86c86f', '#d8ee9a'],
-  },
-  {
-    month: 'OCTOBER', seed: 4,
-    sky: [[0, '#4a3a86'], [0.45, '#8d64a6'], [0.75, '#e39c84'], [1, '#ffdc9c']],
-    ground: [[0, '#7a4a3c'], [0.4, '#b9783f'], [0.75, '#e8ae58'], [1, '#ffdf98']],
-    hills: [['#6a4e8c', '#c98f9c'], ['#a96a4a', '#f0b070']],
-    wall: ['#8f5a78', '#f2b79a', '#47305e'], roof: ['#4b3a70', '#9a80b8', '#2a1f4a'], trim: ['#fbe6cf', '#b98a92'], window: '#ffd98c', path: '#e2b37c',
-    leaves: ['#7a3b17', '#b45f1c', '#e08a2b', '#ffb94e', '#ffe39a'],
   },
   {
     month: 'DECEMBER', winter: 1, night: 1, seed: 5,
@@ -87,7 +71,7 @@ function school(c, p) {
   form(c, (q) => q.rect(202, 338, 796, 16), trim, sh(0, 356, 0, 342, trimDark, 0.8));
   for (const [x, y] of WINDOWS) {
     form(c, (q) => q.rect(x - 8, y - 8, 78, 108), trim, sh(x + 76, y + 90, x + 20, y + 30, trimDark, 0.85));
-    form(c, (q) => q.rect(x, y, 62, 90), p.window, p.winter || p.month === 'OCTOBER' ? orb(x + 31, y + 66, 56, '#fff3cf', 0.9) : sh(x + 64, y + 92, x + 10, y + 10, '#4a78c0', 0.8), sh(x, y - 4, x, y + 34, wallDark, 0.55));
+    form(c, (q) => q.rect(x, y, 62, 90), p.window, p.winter ? orb(x + 31, y + 66, 56, '#fff3cf', 0.9) : sh(x + 64, y + 92, x + 10, y + 10, '#4a78c0', 0.8), sh(x, y - 4, x, y + 34, wallDark, 0.55));
     form(c, (q) => {
       q.rect(x + 28.5, y, 5, 90);
       q.rect(x, y + 42, 62, 5);
@@ -140,7 +124,7 @@ function sign(c, p) {
   form(c, (q) => q.roundRect(x - 14, y - 14, w + 28, h + 28, 14), '#241d56', sh(x + w + 20, y + h + 20, x + w - 120, y, '#0f0c33', 0.8), sh(x - 20, y - 20, x + 90, y + 60, '#8a7fd6', 0.7));
   form(c, (q) => q.roundRect(x, y, w, h, 5), '#fff4d6', orb(x + w / 2, y + h / 2, 260, '#ffffff', 0.8), sh(0, y + h + 6, 0, y + h - 60, '#ecc88c', 0.6));
   for (const line of [38, 120]) form(c, (q) => q.rect(x, y + line, w, 2.5), rgba('#b99a6a', 0.55)); // the rails that hold the letters
-  monthOn(c, p.month);
+  if (p.month) monthOn(c, p.month);
   if (p.winter) {
     form(c, (q) => {
       q.moveTo(x - 20, y - 10);
@@ -176,7 +160,7 @@ function ground(c, p) {
   }
 }
 
-/** One of the five pictures, a little larger than the frame, so that the camera can move */
+/** One of the three pictures, a little larger than the frame, so that the camera can move */
 export const place = (index) => art(`school ${index}`, WIDE, HIGH, (c) => {
   const p = YEAR[index];
   c.translate(LEFT, TOP);
@@ -212,17 +196,6 @@ export const place = (index) => art(`school ${index}`, WIDE, HIGH, (c) => {
         form(c, circlePts(px, py, 11, 18), rgba(P.g2, 0.28));
         form(c, circlePts(px, py, 4.4, 14), P.g0);
       }
-    }
-  }
-  if (p.leaves) {
-    const random = prng(9);
-    for (let i = 0; i < (p.month === 'JULY' ? 0 : 260); i++) { // what has already come down
-      const [px, py] = [random() * W, 690 + 390 * random() ** 1.4];
-      const size = 4 + 12 * ((py - 640) / 440);
-      c.fillStyle = p.leaves[1 + Math.floor(random() * 4)];
-      c.beginPath();
-      c.ellipse(px, py, size, size * 0.34, random() * 0.8 - 0.4, 0, 7);
-      c.fill();
     }
   }
   sign(c, p);

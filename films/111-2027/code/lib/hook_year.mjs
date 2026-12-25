@@ -1,16 +1,17 @@
 // Hook, first part: the lamp goes out, and its edge becomes the ring of the year.
 import {
-  art, at, flatLook, form, H, halo, layer, lin, memo, mix, mixHex, orb, P, personF, plate, prng, q4, rgba, ring, s2, scaled, sh, spring, type, W,
+  art, at, canvas, flatLook, form, H, halo, layer, lin, memo, mix, mixHex, orb, P, personF, plate, prng, rgba, ring, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
-import { bedAbove, POOL, rimOfLight } from './home.mjs';
+import { bedAbove, darkLamp, POOL, rimOfLight, roomAbove } from './bed.mjs';
 import { turbine } from './machine.mjs';
-import { timesOf } from './passage.mjs';
+import { through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { yearColour, yearRing } from './ring.mjs';
+import { tiltedGround } from './tilt.mjs';
 
 // ── H.01 · the bed from above, the lamp goes out ──
 const CLICK = 1.42; // the moment the lamp goes out, right after “sleep”
-const bedCamera = (t) => ({ s: 1.035 - 0.035 * s2(lin(0, 2.1, t)), r: -0.012 * (1 - s2(lin(0, 2.1, t))) });
+const bedCamera = (t) => ({ s: mix(1.075, 1, s2(lin(-0.9, 2.1, t))), r: -0.03 * (1 - s2(lin(-0.9, 2.1, t))) });
 export function sleep(ctx, t) {
   const lamp = 1 - at(t, CLICK, 0.13, s2);
   const { s, r } = bedCamera(t);
@@ -69,6 +70,43 @@ export function plain(c, lit = 1) {
   c.drawImage(hills(), -100, HORIZON - 122, W + 200, 160);
   c.drawImage(nightGround(), -100, HORIZON);
   if (lit < 1) form(c, [[-100, -100], [W + 100, -100], [W + 100, H + 100], [-100, H + 100]], rgba('#050820', 0.82 * (1 - lit)));
+}
+
+/** The light of the ring on dark ground, seen from above: a round pool, 520 px from its middle to its edge */
+const poolOfLight = () => memo('pool of light', () => plate(2080, 2080, (x, y) => Math.exp(-((Math.hypot(x - 1040, y - 1040) / 520) ** 1.7)),
+  [[0.05, '#0a1038', 0], [0.22, '#1a1c55', 0.75], [0.52, '#5c3a55', 1], [0.8, '#c17b36', 1], [1, '#f1bd5c', 1]], { grain: 0.34, seed: 14 }));
+/** The plain while the camera still looks up. horizon = its height on the screen, pool = { y, high, lit } the light of the ring on the ground, there 0..1 = the plain as it is at the end */
+function plainUnder(ctx, t, s, horizon, pool, there) {
+  const cam = yearCamera(t, s);
+  ctx.fillStyle = '#0a1038';
+  ctx.fillRect(-100, -100, W + 200, H + 200);
+  layer(ctx, cam, 0.35, (c) => {
+    c.translate(0, horizon - HORIZON);
+    if (horizon > -200) {
+      c.drawImage(nightSky(), 0, 0, W + 200, 8, -100, -1100, W + 200, 1004); // above it the same night goes on
+      c.drawImage(nightSky(), -100, -100);
+      c.drawImage(stars(), -100, -100, W + 200, HORIZON + 100);
+      c.drawImage(hills(), -100, HORIZON - 122, W + 200, 160);
+      c.fillStyle = '#0a1038';
+      c.fillRect(-100, HORIZON, W + 200, 2400);
+    }
+    if (there > 0) {
+      c.save();
+      c.globalAlpha *= there;
+      c.drawImage(nightGround(), -100, HORIZON);
+      c.restore();
+    }
+  });
+  if (there >= 1) return;
+  ctx.save(); // up to the horizon and no further
+  ctx.beginPath();
+  ctx.rect(-100, Math.max(-100, horizon), W + 200, 2 * H);
+  ctx.clip();
+  ctx.globalAlpha *= pool.lit * (1 - there);
+  ctx.translate(pool.x, pool.y);
+  ctx.scale(1, pool.high / 520);
+  ctx.drawImage(poolOfLight(), -1040, -1040);
+  ctx.restore();
 }
 
 /** Ten years arrive on the voice, the last one on “one” */
@@ -130,9 +168,22 @@ export function farMachine(t, s) {
   const nearer = s2(lin(s.w('packed') - 0.1, leaves + 0.5, t));
   return {
     x: YEAR.x, y: mix(560, 548, nearer), r: Math.exp(mix(Math.log(26), Math.log(62), nearer)),
-    turn: t < leaves ? -3.5 * SLOWING - 7 * (leaves - t) : -3.5 * SLOWING * (1 - lin(0, SLOWING, t - leaves)) ** 2,
-    lit: at(t, s.a + 0.15, 1.2),
+    turn: 0.25 * t - (t < leaves ? 3.5 * SLOWING + 7 * (leaves - t) : 3.5 * SLOWING * (1 - lin(0, SLOWING, t - leaves)) ** 2), // in the end as slow as the turbine behind the wreath
+    lit: at(t, s.a - 0.25, 0.9),
   };
+}
+/** The wet ground mirrors the ring */
+function ringInTheWet(c, t, s, strength) {
+  if (strength <= 0) return;
+  c.save();
+  c.beginPath();
+  c.rect(-100, 838, W + 200, H - 700);
+  c.clip();
+  c.globalAlpha *= 0.2 * strength;
+  c.translate(0, 838 * 2 - 6);
+  c.scale(1, -1);
+  yearNow(c, t, s, { landed: true, glow: 0 });
+  c.restore();
 }
 export function year(ctx, t, s, { withRing = true, withYou = true, withMachine = true, mirror = withRing ? 1 : 0, lit = 1, gone = 0 } = {}) {
   const cam = yearCamera(t, s);
@@ -145,17 +196,7 @@ export function year(ctx, t, s, { withRing = true, withYou = true, withMachine =
     }
   });
   layer(ctx, cam, 1, (c) => {
-    if (mirror > 0) {
-      c.save(); // the wet ground mirrors the ring
-      c.beginPath();
-      c.rect(-100, 838, W + 200, H - 700);
-      c.clip();
-      c.globalAlpha *= 0.2 * lit * mirror;
-      c.translate(0, 838 * 2 - 6);
-      c.scale(1, -1);
-      yearNow(c, t, s, { landed: true, glow: 0 });
-      c.restore();
-    }
+    ringInTheWet(c, t, s, lit * mirror);
     if (withRing) {
       yearNow(c, t, s);
       // one light runs once round the year: January to December
@@ -185,59 +226,80 @@ export function year(ctx, t, s, { withRing = true, withYou = true, withMachine =
   });
 }
 
-/** The circle closes like an eye that falls asleep, and opens again as the ring of the year. */
-export const eyeCloses = {
-  k: 'fn', lead: 0.42, dur: 1.32,
+const LOOKING_UP = 1.32; // s
+/** The lamp is out, only the edge of its light is left. The camera looks up: the floor of the room sinks away and becomes the plain, the ring stands up, and the lamp in its middle flies to the horizon and is the machine. */
+export const lampToMachine = {
+  k: 'fn', lead: 0.42, dur: LOOKING_UP,
   fn(ctx, u, before, after, t, s) {
-    const next = timesOf(s, 'H.02', 'H.03');
-    const shut = s2(lin(0, 0.42, u)); // 0 open … 1 closed to a line
-    const open = spring(lin(0.42, 1, u) * 1.15, 1.05, 6.2) * lin(0.4, 0.44, u);
     if (u === 0) return before(ctx);
     if (u > 0.985) return after(ctx);
-    const { s: size, r: roll } = bedCamera(t);
+    const next = timesOf(s, 'H.02', 'H.03');
+    const cam = bedCamera(t);
     const { x: left, y: up, z } = yearCamera(t, next); // the ring ends where this camera sees it
-    const move = q4(lin(0.2, 0.86, u));
-    const [x, y] = [mix(POOL.x, W / 2 + z * (YEAR.x - W / 2 - left), move), mix(POOL.y, H / 2 + z * (YEAR.y - H / 2 - up), move)];
-    const r = mix(POOL.r * size, YEAR.r * z, move);
-    // the night outside comes first, the room is only left inside the eye
-    year(ctx, t, next, { withRing: false, withYou: false, lit: s2(lin(0.36, 0.92, u)), mirror: s2(lin(0.6, 0.94, u)) });
-    if (u < 0.44) {
-      const squash = Math.max(0.012, 1 - shut);
-      const around = 1 - s2(lin(0, 0.2, u)); // the dark room round the circle sinks into the night
-      const room = (c) => {
-        c.scale(size, size);
-        c.translate(-POOL.x, -POOL.y);
-        bedAbove(c, t, { lamp: 1 - at(t, CLICK, 0.13, s2), rim: 0 });
-      };
-      if (around > 0) {
-        ctx.save();
-        ctx.globalAlpha *= around;
-        ctx.translate(POOL.x, POOL.y);
-        ctx.rotate(roll);
-        room(ctx);
-        ctx.restore();
-      }
+    const inYear = (x, y, depth) => {
+      const zoom = 1 + (z - 1) * (0.35 + 0.65 * depth);
+      return [W / 2 + zoom * (x - W / 2 - left * depth), H / 2 + zoom * (y - H / 2 - up * depth), zoom];
+    };
+    const [ringX, ringY, ringZoom] = inYear(YEAR.x, YEAR.y, 1);
+    const move = s2(lin(0.06, 0.9, u));
+    const [x, y, r] = [mix(POOL.x, ringX, move), mix(POOL.y, ringY, move), mix(POOL.r * cam.s, YEAR.r * ringZoom, move)];
+    const squash = 1 - 0.3 * Math.sin(Math.PI * lin(0.04, 0.9, u)) ** 2;
+    // the plain, with its horizon coming down from above
+    const [, horizonAtRest] = inYear(0, HORIZON, 0.35);
+    const size = r / POOL.r;
+    const pitch = s2(lin(0.02, 0.88, u)) * (Math.PI / 2 + Math.atan((horizonAtRest - ringY) / (1700 * size)));
+    const horizon = Math.max(-1500, y - (1700 * size) / Math.max(1e-3, Math.tan(pitch)));
+    const horizonNow = pitch >= Math.PI / 2 ? y + 1700 * size * Math.tan(pitch - Math.PI / 2) : horizon;
+    const pool = { x, y: mix(y, inYear(0, 836, 0.35)[1], move), high: 520 * Math.max(0.365, Math.cos(pitch)), lit: s2(lin(0.1, 0.55, u)) };
+    plainUnder(ctx, t, next, horizonNow, pool, s2(lin(0.6, 0.94, u)));
+    // the room
+    const there = 1 - s2(lin(0.1, 0.5, u));
+    if (there > 0) {
+      const [floor, c] = memo('room that sinks away', () => canvas(W, H));
+      roomAbove(c, t);
       ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(x, y, r, r * squash, 0, 0, 7);
-      ctx.clip();
-      ctx.translate(x, y);
-      ctx.scale(1, squash);
-      ctx.rotate(roll);
-      room(ctx);
+      ctx.translate(POOL.x, POOL.y);
+      ctx.rotate(cam.r * (1 - move));
+      ctx.translate(-POOL.x, -POOL.y);
+      ctx.globalAlpha *= there;
+      const edge = s2(lin(0, 0.18, u)); // its far edge must not come down with it
+      tiltedGround(ctx, floor, { about: [POOL.x, POOL.y], x, y, size, pitch, sink: POOL.r * 1.07 * move, there: (away) => 1 - edge * s2(lin(230, 430, away)) });
       ctx.restore();
-      rimOfLight(ctx, x, y, r, { squash, a: 1 });
-    } else {
-      yearRing(ctx, x, y, r, { gold: s2(lin(0.46, 0.9, u)), marks: s2(lin(2.45, 3.1, t)), squash: mix(0.012, 1, open), glow: 0.62 });
-      const you = s2(lin(0.72, 0.96, u));
-      if (you > 0) {
-        ctx.save();
-        ctx.beginPath(); // the light uncovers him from the ground up
-        ctx.rect(0, FOOT.y - FOOT.h * 1.15 * you, W, H);
-        ctx.clip();
-        fromBehind(ctx, t, you);
-        ctx.restore();
-      }
+    }
+    // the lamp: its pleats become blades
+    const machine = farMachine(t, next);
+    const [farX, farY, farZoom] = inYear(machine.x, machine.y, 0.5);
+    const away = s2(lin(0.08, 0.92, u));
+    const radius = Math.exp(mix(Math.log(100 * cam.s), Math.log(machine.r * farZoom), away));
+    const [hubX, hubY] = [mix(x, farX, away), mix(y, farY, away)];
+    const wakes = s2(lin(0.14, 0.52, u));
+    if (wakes < 1) darkLamp(ctx, hubX, hubY, radius, 3.5 * wakes * u * LOOKING_UP);
+    halo(ctx, hubX, hubY, 150 * farZoom * mix(1.5, 1, away), P.c2, 0.85 * wakes);
+    ctx.save();
+    ctx.globalAlpha *= wakes;
+    turbine(ctx, hubX, hubY, radius, { turn: machine.turn, blur: 0.4, lit: wakes, glow: 1.2 });
+    ctx.restore();
+    // the ring: first only the edge of the light, then gold
+    const solid = s2(lin(0.2, 0.44, u));
+    rimOfLight(ctx, x, y, r, { squash, a: 1 - solid });
+    if (solid > 0) {
+      ctx.save();
+      ctx.globalAlpha *= solid;
+      yearRing(ctx, x, y, r, { gold: s2(lin(0.3, 0.86, u)), marks: s2(lin(2.45, 3.1, t)), squash, glow: 0.62 });
+      ctx.restore();
+    }
+    layer(ctx, yearCamera(t, next), 1, (c) => ringInTheWet(c, t, next, s2(lin(0.74, 0.97, u))));
+    // you stand there dark against the light first, then it falls on your back
+    const stands = s2(lin(0.5, 0.68, u));
+    if (stands > 0) {
+      const lit = s2(lin(0.66, 0.96, u));
+      const [footX, footY, footZoom] = inYear(FOOT.x, FOOT.y, 1);
+      through(ctx, { x: FOOT.x, y: FOOT.y, r: 1 }, { x: footX, y: footY, r: footZoom }, (c) => {
+        c.globalAlpha *= stands;
+        if (lit < 1) personF(c, FOOT.x, FOOT.y, FOOT.h, { t, back: 1, look: flatLook('#120d30'), nod: 0.5 });
+        c.globalAlpha *= lit;
+        if (lit > 0) fromBehind(c, t, lit);
+      });
     }
   },
 };
