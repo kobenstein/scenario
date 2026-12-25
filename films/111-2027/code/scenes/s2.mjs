@@ -2,6 +2,7 @@
 import { cabinetPicture, glassCloses } from '../lib/s2_cabinet.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
+import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { take } from '../lib/s2_take.mjs';
 
@@ -12,5 +13,9 @@ export default () => [
   { id: '2.04', draw: cabinetPicture, out: mirrorIsTheMachine },
   // 2.05 and 2.06 are one picture
   { id: '2.05', draw: dust },
-  { id: '2.06', draw: dust },
+  { id: '2.06', draw: dust, out: rimIsTheRope },
+  // 2.07 to 2.09 are one place with one camera
+  { id: '2.07', draw: overHome },
+  { id: '2.08', draw: overHome },
+  { id: '2.09', draw: overHome },
 ];
