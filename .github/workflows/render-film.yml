@@ -60,7 +60,8 @@ jobs:
              curl -sSfL --max-time 90 -o ff.tgz https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz &&
              [ "$(openssl dgst -sha512 -binary ff.tgz | base64 -w0)" = "Y5BWhGLU/WpQjOArNIgXD3z5mxxdV8c41C+U15nsE5yF8tVcdCGet5zPs5Zy3Ta6bU7haGpIzryutqCGQA/W8A==" ] &&
              tar xzf ff.tgz && break; echo "ffmpeg try $n failed"; sleep 5; done) &
-          wait; echo "$RUNNER_TEMP/ff/package" >> "$GITHUB_PATH"; "$RUNNER_TEMP/ff/package/ffmpeg" -version | head -1; lscpu | grep -E "Model name|^CPU\(s\)"
+          wait; ln -sfn "$PWD/${{ needs.plan.outputs.code }}/node_modules" node_modules      # bausatz/ imports the canvas as well and looks for it from the root
+          echo "$RUNNER_TEMP/ff/package" >> "$GITHUB_PATH"; "$RUNNER_TEMP/ff/package/ffmpeg" -version | head -1; lscpu | grep -E "Model name|^CPU\(s\)"
       - name: Render
         run: node tools/cloud_render.mjs part "${{ needs.plan.outputs.code }}" ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
