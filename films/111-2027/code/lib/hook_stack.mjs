@@ -304,8 +304,10 @@ function labels(ctx, t, times, see, lit, up, away) {
     const [, bottom] = point(mix(LEVELS[0].y, LEVELS[1].y, leaves));
     const [, top] = point(mix(mix(LEVELS[0].y, LEVELS[1].y, leaves), LEVELS[9].y, clamp((count - 1) / 9)));
     measure(ctx, side, top, bottom, { ticks: LEVELS.map(({ y }) => point(y)[1]), colour: P.c1, a: shown * (1 - tilt), wide: 4 * size, stroke: 30 * size });
-    // this belongs to the ten: it goes when one of them leaves
-    type(ctx, 'YEARS FOR THE MACHINES', side + 52 * size, mix(first, last, 0.5) + 158 * size, { size: 34 * size, font: 'sans', weight: 700, sp: 0.14, color: P.c1, a: shown * (1 - tilt) * (1 - at(t, times.sinks, 0.24, s2)) });
+    // this belongs to the ten: it comes as soon as the whole line has room in the picture, and goes when one of them leaves
+    const [line, x, style] = ['YEARS FOR THE MACHINES', side + 52 * size, { size: 45 * size, font: 'sans', weight: 700, sp: 0.1 }];
+    const room = W - 40 - x - widthOf(ctx, line, style);
+    type(ctx, line, x, mix(first, last, 0.5) + 167 * size, { ...style, color: P.c1, a: shown * s2(lin(0, 60, room)) * (1 - tilt) * (1 - at(t, times.sinks, 0.24, s2)) });
   }
   const middle = s2(lin(0.1, 0.85, up));
   const high = mix(330 * size, 205, middle);
@@ -315,7 +317,7 @@ function labels(ctx, t, times, see, lit, up, away) {
   if (mine > 0) {
     const [, y] = see([beside, 1.6, 0]);
     type(ctx, '1', side + 44 * size, y + 34 * size, { size: 210 * size * Math.min(mine, 1.2), color: P.g1, a: clamp(mine) });
-    type(ctx, 'YEAR FOR YOU', side + 132 * size, y + 30 * size, { size: 34 * size, font: 'sans', weight: 700, sp: 0.14, color: P.g1, a: clamp(mine) });
+    type(ctx, 'YEAR FOR YOU', side + 132 * size, y + 33 * size, { size: 45 * size, font: 'sans', weight: 700, sp: 0.1, color: P.g1, a: clamp(mine) });
   }
 }
 

@@ -185,27 +185,32 @@ export const lampsMultiply = {
     const p = eveningPlan(timesOf(s, '1.07', '1.08'));
     if (u < 0.02) { seen(ctx, t, s); return; }
     ctx.drawImage(fog(), -40, -40, W + 80, H + 80);
-    const behind = 1 - smooth(0.0, 0.42, u);
-    // the old table shrinks into the row, to the place where the third table will stand
-    const [tx, ty, tk] = spot(0, FIRST + EVERY * 2, glides(t, p));
-    const shrinks = smooth(0, 0.86, u);
-    const size = Math.exp(mix(0, Math.log((tk * 1.62) / 1720), shrinks));
-    row(ctx, t, { ahead: glides(t, p), first: 2, on: (i) => at(t, burns(i, p), 0.18, s2) * smooth(0.25, 0.7, u) });
+    const behind = 1 - smooth(0.0, 0.32, u);
     if (behind > 0) {
       ctx.save();
       ctx.globalAlpha *= behind;
       ctx.drawImage(wall(), -40, -40, W + 80, H + 80);
       ctx.restore();
     }
-    if (u < 0.86) seen(ctx, t, s, { back: { x: mix(960, tx + 0.1 * tk, shrinks), y: mix(540, ty - 1.02 * tk, shrinks), fx: 960, fy: 540, size } });
-    // a bank of fog drifts in front of it, and behind the fog it is one table of many
-    const bank = smooth(0.5, 0.8, u) * (1 - smooth(0.9, 1, u));
-    if (bank > 0) for (const [dx, dy, r] of [[0, -1.1, 2.1], [-1.2, -0.7, 1.7], [1.3, -0.8, 1.8]]) halo(ctx, tx + dx * tk, ty + dy * tk, r * tk, '#8a5288', bank, { flat: 0.95, grain: 0.35, op: 'source-over' });
+    // the old table goes away from us along the row, and the fog closes over it until nothing of it is left
+    const [tx, ty, tk] = spot(0, FIRST + EVERY * 2, glides(t, p));
+    const shrinks = smooth(0, 0.74, u);
+    const size = Math.exp(mix(0, Math.log(0.165), shrinks));
+    const closes = smooth(0.19, 0.47, u);
+    if (closes < 1) {
+      seen(ctx, t, s, { back: { x: mix(960, tx + 0.1 * tk, shrinks), y: mix(540, ty - 1.02 * tk, shrinks), fx: 960, fy: 540, size } });
+      ctx.save();
+      ctx.globalAlpha *= closes;
+      ctx.drawImage(fog(), -40, -40, W + 80, H + 80);
+      ctx.restore();
+    }
+    // and through the fog come the lamps, one after the other to the horizon. One of them hangs where he sat: it is one evening of many
+    row(ctx, t, { ahead: glides(t, p), first: 2, on: (i) => at(t, burns(i, p), 0.18, s2) * smooth(0.29, 0.6, u) * (i === 2 ? smooth(0.44, 0.74, u) : 1) });
     // the tables that were behind us come into the picture one after the other
     for (const i of [1, 0]) {
       const z = FIRST + EVERY * i - glides(t, p);
-      const from = 0.3 + 0.22 * (1 - i);
-      const comes = smooth(from, from + 0.48, u);
+      const from = 0.15 + 0.32 * (1 - i);
+      const comes = smooth(from, from + 0.52, u);
       if (comes <= 0) continue;
       const near = 1 / mix(1 / 0.58, 1 / z, comes);
       const k = F / near;

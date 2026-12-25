@@ -1,12 +1,12 @@
 // 3.32 to 3.34 · A wall full of bosses, and none of them has a face to spare. The last one has none at all. The stripes of its tie run out as two bars: what came in, and what it cost.
 import { art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, P, plate, rgba, s2, scaled, sh, spline, W, widthOf } from '../../../../bausatz/index.mjs';
-import { handShape } from '../../../../bausatz/person-parts.mjs';
+import { aim, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { spin, turbine } from './machine.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { bust } from './people.mjs';
 import { bossTheBoss, hoopPlan, NOTE_COUNT, noteAt, paperNote, SAID, said, saidAt, saidShadow, trackAt } from './s3_hoop.mjs';
 import { storeRoom } from './s3_store.mjs';
-import { clipped, type } from './s3_teile.mjs';
+import { clipped, fullArm, gripAround, type } from './s3_teile.mjs';
 
 /** When what happens in 3.32 to 3.34 */
 export function bossesPlan(s) {
@@ -20,7 +20,7 @@ export function bossesPlan(s) {
 // ── the frames ──
 const SUITS = [['#3a4a94', '#a9bdf6', '#151d52'], ['#6a4a8c', '#e0b0dc', '#2c1a50'], ['#4b5b7a', '#b6d3ea', '#1b2748'], ['#4f6a62', '#c4e6c4', '#1c3240'], ['#5a4460', '#e6bcc4', '#24183c']];
 const TIES = [['#e9b6c8', '#7a4a8c'], ['#8fd0e6', '#2a4a8c'], ['#f0c98a', '#8a5a7a'], ['#c3b2f0', '#4a3a9c'], ['#bfe0c8', '#3a6a72']];
-const GROUNDS = ['#8fa4dc', '#e7b6bc', '#b9a2e0', '#9fc9d2', '#ecca9f', '#c98fb4'];
+const GROUNDS = ['#4f66bc', '#c0788a', '#7a5cba', '#4f8c9e', '#c08f5e', '#8d5088'];
 /** x, y, w, h of every picture on the wall, and what the boss holds before the face. The last one is ours. */
 export const FRAMES = [
   { x: 56, y: 72, w: 296, h: 368, kind: 'paper' }, { x: 56, y: 512, w: 296, h: 368, kind: 'mug' }, { x: 420, y: 150, w: 372, h: 470, kind: 'phone' }, { x: 420, y: 694, w: 372, h: 300, kind: 'laptop' },
@@ -65,7 +65,7 @@ const HELD = {
     for (const y of [-76, -48]) form(c, circlePts(-24, y, 10, 20), '#6a7ae0');
   },
   laptop: (c) => {
-    form(c, (q) => q.roundRect(-150, -78, 300, 196, 14), '#c4b4e2', sh(170, 0, 0, 0, '#5a4a9c', 0.8), sh(-160, 0, -90, 0, '#fff', 0.7));
+    form(c, (q) => q.roundRect(-150, -78, 300, 196, 14), '#c4b4e2', sh(170, 0, 0, 0, '#5a4a9c', 0.8), sh(-160, 0, -90, 0, '#ffffff', 0.7));
     form(c, circlePts(0, 16, 20, 30), '#8f7cc8');
     form(c, (q) => q.rect(-168, 112, 336, 14), '#8f7cc8', sh(180, 0, 0, 0, '#3f2f7c', 0.8));
   },
@@ -75,7 +75,7 @@ const portrait = (i) => {
   const { w, h, kind } = FRAMES[i];
   return art(`boss ${i}`, w, h, (c) => {
     const ground = GROUNDS[(i * 5 + 1) % GROUNDS.length];
-    form(c, (q) => q.rect(0, 0, w, h), ground, sh(w + 40, h, w * 0.25, h * 0.2, '#5a4592', 0.75), sh(-30, -30, w * 0.5, h * 0.4, '#fff3e4', 0.55));
+    form(c, (q) => q.rect(0, 0, w, h), ground, sh(w + 40, h, w * 0.25, h * 0.2, '#271a5e', 0.85), sh(-30, -30, w * 0.4, h * 0.3, '#ffdcb8', 0.4));
     const tone = SUITS[(i * 2 + 1) % SUITS.length];
     const k = (w / 300) * 0.94;
     const y = h * (kind === 'laptop' || h < 320 ? 0.4 : 0.38);
@@ -96,13 +96,13 @@ function gold(c, x, y, w, h, wide = 24) {
   for (const [a, b, q, d, base, lit] of sides) form(c, [a, b, q, d], base, sh((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (q[0] + d[0]) / 2, (q[1] + d[1]) / 2, lit, 0.55));
   form(c, [[x - 5, y - 5], [x + w + 5, y - 5], [x + w, y], [x, y], [x, y + h], [x - 5, y + h + 5]], '#7a4a3c');
 }
-/** The wall before anything hangs on it. It is drawn 30 px higher than it is painted */
+/** The wall before anything hangs on it, plum-coloured, with two shafts of evening light. It is drawn 30 px higher than it is painted */
 const bareWall = () => art('boss bare wall', 2900, H + 60, (c) => {
   c.drawImage(plate(2900, H + 60, (x, y) => clamp(0.1 + 0.62 * (x / 2900) + 0.32 * clamp((y - 500) / 640) + 0.12 * clamp((200 - y) / 260)),
-    [[0, '#f2b7a8'], [0.3, '#d08aa8'], [0.62, '#8d5fa4'], [1, '#4b3484']], { grain: 0.15, step: 5, seed: 91 }), 0, 0);
-  for (let x = 20; x < 2900; x += 104) form(c, (q) => q.rect(x, 0, 40, H + 60), rgba('#fff0e6', 0.07)); // wallpaper
-  for (const dx of [0, 300]) form(c, [[180 + dx, 0], [430 + dx, 0], [40 + dx, H + 60], [-210 + dx, H + 60]], rgba('#fff0cc', 0.24));
-  form(c, (q) => q.rect(0, 1040, 2900, 110), '#4b3484', sh(0, 1030, 0, 1070, '#c98fb4', 0.7));
+    [[0, '#b9698c'], [0.3, '#874a88'], [0.62, '#523580'], [1, '#22165a']], { grain: 0.15, step: 5, seed: 91 }), 0, 0);
+  for (let x = 20; x < 2900; x += 104) form(c, (q) => q.rect(x, 0, 40, H + 60), rgba('#ffd9d0', 0.06)); // wallpaper
+  for (const dx of [0, 300]) form(c, [[180 + dx, 0], [430 + dx, 0], [40 + dx, H + 60], [-210 + dx, H + 60]], rgba('#ffbf94', 0.24));
+  form(c, (q) => q.rect(0, 1040, 2900, 110), '#22165a', sh(0, 1030, 0, 1070, '#8a5a98', 0.7));
 }, 1);
 const wallAndFrames = () => art('boss wall', 2900, H + 60, (c) => {
   c.drawImage(bareWall(), 0, 0, 2900, H + 60);
@@ -131,31 +131,34 @@ function picture(ctx, t, i) {
   const cy = y + h * (low ? 0.4 : 0.38);
   const wave = Math.sin(t * 1.7 + i * 1.9);
   clipped(ctx, (c) => c.rect(x, y, w, h), (c) => scaled(c, x + w / 2 + wave * 2, cy + 6 + wave * 3, k, (q) => {
-    const skin = dress(SUITS[(i * 2 + 1) % SUITS.length], ['light', 'tan', 'brown', 'deep'][(i * 3) % 4]);
-    const [coat, , dark] = skin.coat;
-    const sleeve = (from, to) => form(q, limb([from, [mix(from[0], to[0], 0.5) + Math.sign(from[0]) * 14, mix(from[1], to[1], 0.55)], to], [36, 32, 25]), coat, sh(from[0], from[1] + 30, to[0], to[1], dark, 0.7));
-    if (kind === 'paper') {
-      for (const side of [-1, 1]) sleeve([side * 150, 330], [side * 138, 96]);
-      q.drawImage(held(kind, i), -200, -150, 400, 300);
-      for (const side of [-1, 1]) handShape(q, skin, side * 140, 52, -Math.PI / 2 - side * 0.5, side, 1.2, side);
-    } else if (kind === 'laptop') q.drawImage(held(kind, i), -200, -150, 400, 300);
-    else {
-      sleeve([124, 330], [70, 128]);
-      if (kind === 'mug') {
-        q.rotate(-0.12 + 0.1 * wave);
-        q.drawImage(held(kind, i), -200, -150, 400, 300);
-        handShape(q, skin, 74, 26, -Math.PI / 2 - 0.9, 1, 1.25, 1);
-      } else {
-        q.drawImage(held(kind, i), -200, -150, 400, 300);
-        handShape(q, skin, 26, 84, -Math.PI / 2 - 0.3, 1, 1.3, 1);
-      }
-    }
+    if (kind === 'mug') q.rotate(-0.1 + 0.07 * wave);
+    q.drawImage(holding(i), -320, -200, 640, 640);
   }, 0.02 * wave));
 }
 const MUGS = [undefined, ['#d98a86', '#efb0a0', '#7a3a68'], ['#5fa8a4', '#8fcfc4', '#24566c']];
-const held = (kind, i = 0) => art(`boss holds ${kind} ${kind === 'mug' ? i % 3 : ''}`, 400, 300, (c) => {
-  c.translate(200, 150);
-  HELD[kind](c, kind === 'mug' ? MUGS[i % 3] : undefined);
+/** What boss i holds before the face, together with the arms that hold it, painted once. (320, 200) = middle of the face */
+const holding = (i) => art(`boss ${i} holds`, 640, 640, (c) => {
+  c.translate(320, 200);
+  const { kind } = FRAMES[i];
+  const look = dress(SUITS[(i * 2 + 1) % SUITS.length], ['light', 'tan', 'brown', 'deep'][(i * 3) % 4]);
+  const cloth = { sun: [-0.75, -0.55], shine: 0.7, rim: 0.25, shade: 0.75, wide: [48, 42, 31], part: 'below' };
+  if (kind === 'paper') { // four fingers of each hand lie on our side of it, the thumbs are behind
+    scaled(c, 0, 0, 0.84, HELD.paper);
+    for (const side of [-1, 1]) {
+      const name = side < 0 ? 'right' : 'left';
+      fullArm(c, look, [side * 98, 154], [side * 128, 40], { pose: POSE.clasp, side: name, ...turnTo([-side * 0.62, -0.78, 0.1], [0, 0, -1], name) }, { ...cloth, size: 124, elbow: [side * 158, 300] });
+    }
+  } else if (kind === 'phone') { // the back of the hand lies on the back of the phone
+    HELD.phone(c);
+    fullArm(c, look, [98, 154], [18, 84], { pose: POSE.phone, side: 'left', ...turnTo([-0.2, -1, 0], [0.12, 0, -1], 'left') }, { ...cloth, size: 134, elbow: [72, 330] });
+  } else if (kind === 'mug') { // a fist round the handle
+    const elbow = [176, 260];
+    const how = gripAround('left', Math.atan2(4 - elbow[1], 98 - elbow[0]), Math.PI / 2, { pitch: -20 });
+    const palm = aim([98, 4], 'grip', 116, how);
+    fullArm(c, look, [98, 154], palm, { ...how, only: 'behind' }, { ...cloth, size: 116, elbow });
+    HELD.mug(c, MUGS[i % 3]);
+    fullArm(c, look, [98, 154], palm, how, { ...cloth, size: 116, elbow, part: 'front' });
+  } else HELD.laptop(c);
 }, 1.3);
 const ourGround = () => art('boss ours', OURS.w, OURS.h, (c) => {
   form(c, (q) => q.rect(0, 0, OURS.w, OURS.h), '#24308c', sh(OURS.w, OURS.h, 100, 100, '#0f1450', 0.8));
@@ -196,7 +199,7 @@ function papering(ctx, u, x) {
     const y = mix(-thick - 90, H + 2 * thick, go); // its shadow, too, waits above the picture
     if (go < 1) for (const [reach, dark] of [[150, 0.12], [96, 0.16], [52, 0.2]]) form(ctx, (q) => q.roundRect(left - 6, y - 60, wide + 12 + 0.34 * reach, 60 + thick + 0.5 * reach, 24), rgba('#1c1046', dark)); // its shadow on the street
     clipped(ctx, (q) => q.rect(left - 0.5, -10, wide + 1, y + 10), (q) => q.drawImage(bareWall(), -x, -30));
-    if (go < 1) form(ctx, (q) => q.roundRect(left - 7, y - thick, wide + 14, 2 * thick, 9), '#e8bdb6', sh(0, y + 1.2 * thick, 0, y - 0.2 * thick, '#6a3f82', 0.95), sh(0, y - 1.1 * thick, 0, y - 0.25 * thick, '#fff4e6', 0.95));
+    if (go < 1) form(ctx, (q) => q.roundRect(left - 7, y - thick, wide + 14, 2 * thick, 9), '#cf94a6', sh(0, y + 1.2 * thick, 0, y - 0.2 * thick, '#3c2368', 0.95), sh(0, y - 1.1 * thick, 0, y - 0.25 * thick, '#ffe2cc', 0.95));
   });
 }
 /** All the notes turn over in the air. On their back is a picture, and every one finds its nail. */
@@ -215,7 +218,7 @@ export const notesAreFrames = {
       const n = [3, 9, 'big', 12, 5, 1, 7, 13, 10, 0, 11][i];
       const start = n === 'big' ? 0.42 : 0.02 + 0.03 * ((i * 4) % 9); // the small ones are in the air before the paper reaches the ground
       return { frame, i, n, go: smooth(start, start + 0.52, u) };
-    });
+    }).filter(({ frame }) => frame !== OURS); // the last one hangs outside the picture. Nobody may see before 3.33 who is in it
     flips.sort((a, b) => Number(a.n === 'big' && a.go < 0.5) - Number(b.n === 'big' && b.go < 0.5)); // the big note is on top until it turns over
     for (let n = 0; n < NOTE_COUNT; n++) { // what still lies on the street lies as before. Those that never lift off are papered over with it
       const at = !flips.some((f) => f.n === n && f.go > 0) && noteAt(n, t, plan);
@@ -255,8 +258,10 @@ export const notesAreFrames = {
 };
 
 // ── 3.34 ──
-/** What the store took in and what Luna cost, both from the same line on. 36,300 to 32,922 dollars, from the text of the film's fact sheet */
-export const BARS = { x: 150, taken: 1560, cost: 1560 * (32922 / 36300), high: 150, y: [130, 430] };
+/** What the store took in and what Luna cost, both from the same line on. 36,300 to 32,922 dollars, from the text of the film's fact sheet. They hang close under each other above the counter like two awnings, so one sees how little is left, and the store below them stays free */
+export const BARS = { x: 150, taken: 1560, cost: 1560 * (32922 / 36300), high: 150, y: [24, 192] };
+/** So many px lower than usual she hangs in 3.34, to be seen under them */
+export const SINK = 62;
 const STRIPE = [['#fbeedd', '#fffaf0', '#b79cc4'], ['#6a55b8', '#c9a4d8', '#33246e']];
 const GOLD_BAR = ['#d79f38', '#ffe9a4', '#9a5f3c'];
 const EMBER = ['#c77648', '#ffca98', '#7a3b42']; // the way from violet to gold goes through this, not through grey
@@ -307,8 +312,8 @@ export function clothLight(ctx, t, s, a, back = [0, 0]) {
   const slim = clamp((hers / BARS.cost - 0.5) / 0.5) ** 2; // the closer her cost comes to what was taken in, the brighter what is left
   const edge = right + SLANT * (top - under); // of the golden light, where her cloth hangs
   const passes = Math.max(0, edge - end); // so much of it goes past her cloth
-  lay([[BARS.x, under - 20], [right, under - 20], [edge + SLANT * (H - top), H], [edge - passes + SLANT * (H - top), H], [edge - passes, top], [BARS.x, top]], lightOf('#ff9a4c', 0.78, 0.3), a * turnGold);
-  lay([[BARS.x, below - 20], [end, below - 20], [end + SLANT * (H - top), H], [BARS.x, H]], lightOf('#1f9be0', 0.62, 0.2), a * Math.min(1, hers / 300));
+  lay([[BARS.x, under - 20], [right, under - 20], [edge + SLANT * (H - top), H], [edge - passes + SLANT * (H - top), H], [edge - passes, top], [BARS.x, top]], lightOf('#ff7a2a', 0.5, 0.06), a * turnGold);
+  lay([[BARS.x, below - 20], [end, below - 20], [end + SLANT * (H - top), H], [BARS.x, H]], lightOf('#1187d8', 0.44, 0.06), a * Math.min(1, hers / 300));
   const rest = a * slim * turnGold * clamp(passes / 110);
   if (rest <= 0) return;
   const [floor, falls] = [910, (y) => SLANT * (y - top)];
@@ -320,7 +325,7 @@ export function barsAndPost(ctx, t, s, back = [0, 0]) {
   const plan = bossesPlan(s);
   const { full, gone, striped, taken, cost, out, turnGold } = clothsAt(t, plan, back);
   // the stripes of the tie roll back, one after the other
-  for (const [i, row] of [[0, 1], [2, 3], [4, 5], [1, 4], [3, -1], [5, 6]]) cloth(ctx, BARS.y[0] + BARS.high * row, full * gone(i), BARS.high + 1, STRIPE[(row + 1) % 2 === 0 ? 0 : 1], { t });
+  for (const [i, row] of [[0, 1], [2, 3], [4, 5], [1, 4], [3, -1], [5, 6], [3.5, 7]]) cloth(ctx, BARS.y[0] + BARS.high * row, full * gone(i), BARS.high + 1, STRIPE[(row + 1) % 2 === 0 ? 0 : 1], { t });
   const first = turnGold <= 0 ? STRIPE[1] : [0, 1, 2].map((k) => (turnGold < 0.5 ? between(STRIPE[1][k], EMBER[k], 2 * turnGold) : between(EMBER[k], GOLD_BAR[k], 2 * turnGold - 1)));
   cloth(ctx, BARS.y[0], taken, BARS.high, first, { t });
   const label = (text, y, time, colour, long, rolled, out = long) => { // the words go into the roller with their cloth. out = so far the cloth is out by now
@@ -329,7 +334,7 @@ export function barsAndPost(ctx, t, s, back = [0, 0]) {
     if (come > 0 && rolled < 1) clipped(ctx, (c) => c.rect(BARS.x, y, Math.max(0, Math.min((90 + widthOf(ctx, text, style)) * s2(come), out * (1 - rolled) - 14)), BARS.high), (c) => type(c, text, BARS.x + 52 - long * rolled, y + 105, style));
   };
   label('TAKEN IN', BARS.y[0], plan.taken, '#33205c', BARS.taken, back[0]);
-  cloth(ctx, BARS.y[1], cost, BARS.high, striped ? STRIPE[1] : CYAN_BAR, { t });
+  cloth(ctx, striped ? BARS.y[0] + 2 * BARS.high : BARS.y[1], cost, BARS.high, striped ? STRIPE[1] : CYAN_BAR, { t }); // first it is the third stripe, then it comes out again close under the golden one
   label('COST OF RUNNING LUNA', BARS.y[1], plan.cost + 0.04, '#0b2350', BARS.cost, back[1], out);
   roller(ctx);
 }
@@ -337,7 +342,7 @@ export function barsAndPost(ctx, t, s, back = [0, 0]) {
 export const SHADE = { colour: '#1c1248', a: 0.3 };
 /** 3.34 */
 export function takenIn(ctx, t, s) {
-  storeRoom(ctx, t, { wide: true, wake: 0.35, boss: 0.6, hung: false, light: (c) => clothLight(c, t, s, 1) });
+  storeRoom(ctx, t, { wide: true, wake: 0.35, boss: 0.6, hung: false, sink: SINK, light: (c) => clothLight(c, t, s, 1) });
   ctx.save();
   ctx.globalAlpha *= SHADE.a;
   ctx.fillStyle = SHADE.colour;

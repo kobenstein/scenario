@@ -1,10 +1,11 @@
 // 3.28 · The store from inside, before anybody is there. The shutter goes up slat by slat, the light comes over the floor to the counter, and Kaia turns the key.
 import { art, blob, canvas, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, P, personF, rgba, s2, scaled, sh, soft, trace, W } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { spin, turbine } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { DOOR_DISC, noHands } from './s3_interview.mjs';
-import { armTo, clipped, type } from './s3_teile.mjs';
+import { clipped, fullArm, type } from './s3_teile.mjs';
 
 /** In metres: how far the front of the store is, how wide and high its glass, where the door is in it. x to the right, y up, z away from us */
 const FRONT = { z: 8, x0: -4.3, x1: 3.05, high: 3, door: [1.32, 2.62], doorHigh: 2.35 };
@@ -36,15 +37,15 @@ function openAt(t, plan) {
 
 // ── outside ──
 const street = () => art('morning street', 1700, 800, (c) => { // 100 px = 1 m, its lower edge is the pavement
-  form(c, (q) => q.rect(0, 0, 1700, 800), '#f7b9a8', sh(0, -40, 0, 420, '#a78fd8', 0.95), sh(0, 820, 0, 420, '#ffe3bd', 0.9));
-  halo(c, 1060, 470, 620, '#fff1cd', 0.95);
+  form(c, (q) => q.rect(0, 0, 1700, 800), '#e58a8c', sh(0, -40, 0, 480, '#5a4dac', 0.95), sh(0, 840, 0, 470, '#ffb880', 0.9));
+  halo(c, 1060, 470, 360, '#ffdc9c', 0.95);
   form(c, circlePts(1062, 452, 96, 80), '#fffdf0');
-  // the houses across the street, uphill is on the left from in here
-  for (const [x0, x1, top, tone, dark] of [[-20, 250, 150, '#cf9cc4', '#a885c4'], [240, 520, 260, '#dba8c2', '#b792c6'], [510, 760, 350, '#e7b8c0', '#c49fc4'], [1330, 1540, 470, '#e7b8c0', '#c49fc4'], [1530, 1720, 540, '#dba8c2', '#b792c6']]) {
-    form(c, [[x0, 800], [x0, top], [x0 + 24, top - 26], [x1 - 24, top - 26], [x1, top], [x1, 800]], tone, sh(x0 - 10, 0, x0 + 130, 0, dark, 0.7), sh(0, 760, 0, top + 80, '#ffdcc0', 0.75));
-    for (let y = top + 50; y < 640; y += 128) for (let x = x0 + 44; x < x1 - 50; x += 92) form(c, (q) => q.rect(x, y, 38, 72), rgba(dark, 0.75), sh(x, y + 90, x, y, '#ffdcc0', 0.6));
+  // the houses across the street, uphill is on the left from in here. They stand against the light
+  for (const [x0, x1, top, tone, dark] of [[-20, 250, 150, '#84599f', '#5a4192'], [240, 520, 260, '#9c6aa6', '#6d4d9a'], [510, 760, 350, '#b87fa8', '#83599f'], [1330, 1540, 470, '#b87fa8', '#83599f'], [1530, 1720, 540, '#9c6aa6', '#6d4d9a']]) {
+    form(c, [[x0, 800], [x0, top], [x0 + 24, top - 26], [x1 - 24, top - 26], [x1, top], [x1, 800]], tone, sh(x0 - 10, 0, x0 + 130, 0, dark, 0.75), sh(0, 780, 0, top + 120, '#f0a68e', 0.7));
+    for (let y = top + 50; y < 640; y += 128) for (let x = x0 + 44; x < x1 - 50; x += 92) form(c, (q) => q.rect(x, y, 38, 72), (x + y) % 3 ? rgba(dark, 0.85) : '#ffcf8e', sh(x, y + 90, x, y, '#f0a68e', 0.5)); // a few of them are up
   }
-  form(c, [[-10, 640], [1710, 742], [1710, 810], [-10, 810]], '#d39ac0', sh(0, 800, 0, 660, '#a47cc0', 0.7), sh(1100, 690, 700, 660, '#ffe6c4', 0.8));
+  form(c, [[-10, 640], [1710, 742], [1710, 810], [-10, 810]], '#9a69ab', sh(0, 800, 0, 660, '#5f479a', 0.75), sh(1100, 690, 760, 660, '#ffcf9c', 0.85));
 }, 1.2);
 
 // ── the shutter ──
@@ -64,7 +65,7 @@ function lightOnTheFloor(t, plan, open, figure) {
   const { x0, x1, high, door, doorHigh } = FRONT;
   const strip = (from, to) => [lands(x0, from), lands(x1, from), lands(x1, to), lands(x0, to)];
   const up = open * high;
-  if (up > 0.01) form(c, strip(0, up), '#ffcfa2', sh(0, -10, 0, 420, '#fff0cc', 0.95), sh(0, 840, 0, 380, '#f0a69c', 0.55));
+  if (up > 0.01) form(c, strip(0, up), '#ffbd86', sh(0, -10, 0, 380, '#ffe6b4', 0.95), sh(0, 840, 0, 340, '#dd8398', 0.7));
   // through every gap of the closed part falls one thin line
   for (let i = 0; i < SLATS; i++) {
     const h = ((i + 1) / SLATS) * high;
@@ -181,6 +182,15 @@ export function herPlace(t, s) {
   const cam = morningCamera(t, plan);
   return { x: cam.X(-0.98, 1.6), y: cam.Y(2.44, 1.6) + 6 * Math.sin(t * 1.3), r: 0.43 * cam.k(1.6), day: 0.9 * s2(openAt(t, plan)) };
 }
+/** One of Kaia's arms while she stands in the door, the light behind her. reach 0..1 = how far this hand is at the lock, lock = the lock in her units, swing = how far her arms swing as she walks */
+function armAtTheDoor(c, side, reach, lock, swing) {
+  const name = side < 0 ? 'right' : 'left';
+  const ahead = Math.max(0, side * swing);
+  const palm = [mix(side * (146 - 0.5 * ahead), lock[0], reach), mix(-426 - ahead, lock[1], reach)];
+  const elbow = [mix(side * 143, -134, reach), mix(-606, -592, reach)];
+  const how = { pose: mixPose(POSE.relaxed, POSE.pinch, reach), side: name, ...turnTo([mix(side * 0.05, -0.94, reach), mix(1, -0.2, reach), mix(0.12, 0, reach)], [mix(-side, 0.1, reach), mix(0, -0.4, reach), mix(0.05, -0.9, reach)], name) };
+  fullArm(c, CAST.kaia, [side * 98, -768], palm, how, { elbow, size: 112, wide: [45, 40, 29], sun: [side * 0.86, -0.4], shine: 0.95, rim: 0.2, shade: 0.7 });
+}
 /** 3.28. show = { her: false } leaves the machine out (for the passage), more = so many px the room goes on beyond the right edge */
 export function morning(ctx, t, s, show = {}) {
   const plan = morningPlan(s);
@@ -203,19 +213,19 @@ export function morning(ctx, t, s, show = {}) {
   clipped(ctx, [[cam.X(x0, z), cam.Y(high, z)], [cam.X(x1, z), cam.Y(high, z)], [cam.X(x1, z), floorY + 1], [cam.X(x0, z), floorY + 1]], (c) => {
     const far = 13;
     const size = cam.k(far) / 100;
+    form(c, (q) => q.rect(cam.X(x0, z), cam.Y(0, far), (x1 - x0) * k, floorY + 4 - cam.Y(0, far)), '#b77ba8'); // close up the street ends above the step: no dark line between them
     c.drawImage(street(), cam.X(2.35, far) - 1062 * size, cam.Y(0, far) - 700 * size, 1700 * size, 800 * size);
-    form(c, [[cam.X(x0, z), cam.Y(0, 9.6)], [cam.X(x1, z), cam.Y(0, 9.6)], [cam.X(x1, z), floorY + 4], [cam.X(x0, z), floorY + 4]], '#e0a9bc', sh(0, floorY, 0, cam.Y(0, 9.6), '#9a78c0', 0.6)); // the step
+    form(c, [[cam.X(x0, z), cam.Y(0, 9.6)], [cam.X(x1, z), cam.Y(0, 9.6)], [cam.X(x1, z), floorY + 4], [cam.X(x0, z), floorY + 4]], '#b77ba8', sh(0, floorY, 0, cam.Y(0, 9.6), '#5f479a', 0.7)); // the step
     if (open > 0.02) {
       const size1 = 1.68 * cam.k(figure.z);
       const [fx, fy] = [cam.X(figure.x, figure.z), cam.Y(0, figure.z)];
-      form(c, (q) => blob(q, [[fx - size1 * 0.13, fy], [fx, fy - size1 * 0.02], [fx + size1 * 0.13, fy], [fx + size1 * 0.2, fy + size1 * 0.4], [fx - size1 * 0.26, fy + size1 * 0.4]]), rgba('#8f6cb4', 0.7));
+      form(c, (q) => blob(q, [[fx - size1 * 0.1, fy], [fx, fy - size1 * 0.02], [fx + size1 * 0.1, fy], [fx + size1 * 0.16, fy + size1 * 0.4], [fx - size1 * 0.2, fy + size1 * 0.4]]), rgba('#3a2470', 0.75)); // her shadow towards us, darker than the step
       const reach = smooth(plan.comes + 0.3, plan.unlocks - 0.1, t) * (1 - smooth(plan.door - 0.05, plan.door + 0.4, t));
       personF(c, fx, fy, size1, { t, ph: walk * 1.9 + enter * 1.2, amp: 0.85 * Math.max(Math.sin(Math.PI * walk) ** 0.6, Math.sin(Math.PI * clamp(enter * 1.05)) ** 0.6), look: CAST.kaia, hair: 'bun', arms: 'none', turn: -0.18 * reach, nod: -0.5 * reach, l: 1, r: 1, shade: 0.75 });
       scaled(c, fx, fy, size1 / 1000, (q) => {
         const lock = [((LOCK.x - figure.x) / 1.68) * 1000 + 14, -(LOCK.y / 1.68) * 1000];
-        const rest = [-150, -452];
-        armTo(q, CAST.kaia, [98, -768], [146, -450], { bend: -1, l: 0.2, r: 1 });
-        armTo(q, CAST.kaia, [-98, -768], [mix(rest[0], lock[0], reach), mix(rest[1], lock[1], reach)], { bend: 1, l: 1, r: 0.3, thumb: 1 });
+        const swing = 34 * Math.max(Math.sin(Math.PI * walk), Math.sin(Math.PI * clamp(enter * 1.05))) * Math.sin((walk * 1.9 + enter * 1.2) * 2 * Math.PI);
+        for (const side of [1, -1]) armAtTheDoor(q, side, side < 0 ? reach : 0, lock, swing);
       });
     }
     // what is still closed
@@ -307,7 +317,7 @@ export function morning(ctx, t, s, show = {}) {
 // ── 3.27 → 3.28 ──
 /** We go once round her. She turns her back to us, and behind her comes the store from inside. */
 export const roundHer = {
-  k: 'fn', lead: 0.14, dur: 0.86,
+  k: 'fn', lead: 0.03, dur: 0.84,
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);

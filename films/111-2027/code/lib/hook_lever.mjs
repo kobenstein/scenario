@@ -11,8 +11,8 @@ const FOOT = [12.7, GROUND[2] + 71.6];
 const TURN = 0.44;
 export const where = leverAt(FOOT, TURN);
 
-/** The way out of this picture, for the shot list */
-export const INTO = { lead: 0.74, dur: 1.74 };
+/** The way out of this picture, for the shot list. It does not begin earlier: NO is the last word of the sentence and wants to be read */
+export const INTO = { lead: 0.54, dur: 1.62 };
 
 export function leverPlan(s) {
   const w = (phrase) => s.T.G(phrase, 0, s.r('H.16') - 0.1);
@@ -34,7 +34,7 @@ export function leverCamera(t, s) {
   const start = runwayCamera(times.goes, s);
   const share = smooth(times.goes, times.there, t);
   const yaw = -0.25;
-  const far = glide(t, [[times.there - 0.5, 7.5], [times.end + 0.4, 6.5]]);
+  const far = glide(t, [[times.there - 0.5, 7.5], [times.end + 0.4, 6.1]]);
   const aside = 1.42;
   const stand = [FOOT[0] - far * Math.sin(yaw) - aside * Math.cos(yaw), 1.62 + 0.012 * osc(t, 1, 0, 1.1), FOOT[1] - far * Math.cos(yaw) + aside * Math.sin(yaw)];
   const hop = 1.5 * Math.sin(Math.PI * smooth(times.goes + 0.15, times.there, t)) ** 2; // over the lamps, not between them
@@ -69,8 +69,8 @@ export function theLever(t, s, see) {
   const times = leverPlan(s);
   const push = glide(t, [[times.somebody, 0], [times.yes - 0.14, -0.02], [times.yes + 0.3, 0.24], [times.no - 0.16, 0.2], [times.no + 0.24, -0.24], [times.no + 0.86, 0]]);
   const angle = push + 0.006 * osc(t, 1, 0, 9) * lin(times.somebody, times.yes, t);
-  const no = at(t, times.no, 0.22, s2) * (1 - at(t, times.dives - 0.06, 0.3, s2));
-  const yes = Math.max(at(t, times.yes, 0.22, s2) * (1 - at(t, times.no - 0.06, 0.24, s2)), at(t, times.dives - 0.06, 0.4, s2));
+  const no = at(t, times.no, 0.14, s2) * (1 - at(t, times.dives + 0.12, 0.26, s2));
+  const yes = Math.max(at(t, times.yes, 0.22, s2) * (1 - at(t, times.no - 0.06, 0.24, s2)), at(t, times.dives + 0.12, 0.36, s2));
   const grip = gripAt(angle);
   const still = where.put(gripAt(0)); // his feet stay where they are
   const foot = [still[0] - 0.42, STEP, still[2] + 0.04];

@@ -1,14 +1,15 @@
-// 3.42 to 3.44 · You lean on the cover and laugh. Then ten years fall on the smallest store, one after the other, and it goes through the glass.
+// 3.42 to 3.44 · You double up over the cover and beat on it with laughter. Then ten years fall on the smallest store, one after the other, and it goes through the glass.
 import {
-  art, bk, clamp, form, halo, limb, lin, mix, mixHex, P, personF, plate, prng, rgba, s2, scaled, sh, withUnit,
+  art, bk, clamp, form, halo, kf, limb, lin, mix, mixHex, P, personS, plate, prng, rgba, s2, scaled, sh, STRIDE, withUnit,
 } from '../../../../bausatz/index.mjs';
-import { handShape } from '../../../../bausatz/person-parts.mjs';
+import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
+import { joint } from '../../../../bausatz/person-parts.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { yearColour } from './ring.mjs';
-import { calls, KNOCK, ringSize, callsPlan } from './s3_calls.mjs';
+import { calls, KNOCK, ringSize, callsPlan, YES } from './s3_calls.mjs';
 import { beam, COVER, cover, lab, PANES, ROW, SMALLEST, storeHigh, storeX, tableTop, tinyStore, winter } from './s3_lab.mjs';
-import { clipped, type } from './s3_teile.mjs';
+import { bentPlace, clipped, fullArm, type } from './s3_teile.mjs';
 import { giftTag, snow, wreath } from './winter.mjs';
 
 const YEARS = 10;
@@ -163,38 +164,60 @@ function falling(ctx, t, plan, g) {
 }
 
 // ── you ──
-/** 3.42: you lean on the cover from behind and laugh. From the first year on you step back and look up */
+const YOU = { x: 1372, y: 1010, h: 930, goes: 450 }; // px of the lab: you stand behind the table, seen from the side, and go so far back
+const BEATS_AT = 1046; // here your flat hand meets the glass
+/** The three moments when it comes down on the cover */
+const slaps = (plan) => [0.5, 0.86, 1.2].map((after) => plan.laugh + after);
+/** Everything on the table hops when the hand comes down, what stands further away a little later and lower. x = px of the lab */
+function hopAt(t, plan, x) {
+  const far = Math.abs(x - BEATS_AT);
+  return slaps(plan).reduce((sum, hit) => {
+    const u = (t - hit - far / 6500) / 0.27;
+    return sum + (u > 0 && u < 1 ? 4 * u * (1 - u) : 0) * (1 - 0.4 * clamp(far / 900));
+  }, 0);
+}
+/** How the cover trembles after every blow, px */
+const tremble = (t, plan) => slaps(plan).reduce((sum, hit) => sum + (t > hit ? 5 * Math.exp(-(t - hit) * 11) * Math.sin((t - hit) * 62) : 0), 0);
+const SHADED = { ...CAST.you, coat: [mixHex(CAST.you.coat[0], CAST.you.coat[2], 0.5), CAST.you.coat[0], CAST.you.coat[2]], skin: [mixHex(CAST.you.skin[0], CAST.you.skin[2], 0.5), CAST.you.skin[0], CAST.you.skin[2]] };
+/** 3.42: you throw your head back, then you double up and beat on the glass with your flat hand. With the first year you straighten up, step back and look up */
 function you(ctx, t, plan) {
-  const back = smooth(plan.ten + 0.1, plan.c + 0.1, t);
-  const laugh = (1 - smooth(plan.ten - 0.1, plan.ten + 0.16, t)) * smooth(plan.a - 0.4, plan.laugh, t);
-  const beat = Math.sin((t - plan.laugh) * 2 * Math.PI * 4.3);
-  const h = 1000;
-  const [x, y] = [mix(1330, 1820, back), mix(1150, 1190, back) + 9 * beat * laugh];
-  const step = back > 0 && back < 1 ? 14 * Math.abs(Math.sin(back * 9)) : 0; // two steps backwards
-  const look = CAST.you;
-  const nod = mix(0.62 + 0.3 * Math.sin((t - plan.laugh) * 5.2) * laugh, 1, smooth(plan.ten - 0.1, plan.ten + 0.2, t));
-  const light = { l: 1, r: 0.35 };
-  if (back >= 1) return personF(ctx, x, y - step, h, { t, look, nod: 1, turn: -0.62, arms: 'down', ...light });
-  personF(ctx, x, y - step, h, { t, look, nod, turn: mix(-0.25, -0.62, back), lean: -26 * (1 - back), arms: 'none', ...light });
-  // forearms on the glass, the left hand pats it and stays well below the chin (the chin in the hand means waiting in this film)
-  const pat = laugh * Math.max(0, Math.sin((t - plan.laugh) * 2 * Math.PI * 2.15)) ** 1.5;
-  const [coat, lit, dark] = look.coat;
-  scaled(ctx, x, y - step, h / 1000, (c) => {
-    c.translate(-26 * (1 - back), 0);
-    const top = COVER.top - y; // the glass
-    for (const side of [1, -1]) {
-      const rest = side > 0 ? { elbow: [214, top - 26], wrist: [18, top - 34], palm: [-8, top - 32] } : { elbow: [-222, top - 26], wrist: [-60 - 12 * pat, top - 58 - 42 * pat], palm: [-34 - 14 * pat, top - 52 - 62 * pat] };
-      const down = { elbow: [side * 138, -606], wrist: [side * 134, -466], palm: [side * 134, -440] };
-      const at = (part) => [mix(rest[part][0], down[part][0], back), mix(rest[part][1], down[part][1], back)];
-      const [elbow, wrist, palm] = ['elbow', 'wrist', 'palm'].map(at);
-      const outline = limb([[side * 98, -768], elbow, wrist], [47, 46, 33]);
-      const low = Math.max(...outline.map(([, py]) => py));
-      form(c, outline, coat, sh(0, low + 24, 0, low - 66, dark, 0.7), sh(Math.min(...outline.map(([px]) => px)) - 10, 0, Math.min(...outline.map(([px]) => px)) + 44, 0, lit, 0.9), sh(0, elbow[1] - 70, 0, elbow[1] - 34, lit, 0.4 * (1 - back)));
-      const way = Math.atan2(palm[1] - wrist[1], palm[0] - wrist[0]);
-      handShape(c, look, ...palm, way, -1, 1.05, side);
-    }
-  });
-  return undefined;
+  const { laugh, ten, c: tower } = plan;
+  const [one, two, three] = slaps(plan);
+  const up = ten - 0.02;
+  const back = smooth(ten + 0.2, tower + 0.2, t);
+  const fall = (u) => u ** 2.2; // the hand and the head come down faster and faster
+  const rise = (u) => 1 - (1 - u) ** 2;
+  const keys = (list) => kf(t, list);
+  const bow = keys([[laugh - 0.36, 0.24], [laugh + 0.1, -0.17, s2], [one - 0.16, -0.15, s2], [one + 0.02, 0.66, fall], [one + 0.19, 0.5, rise], [two + 0.02, 0.76, fall], [two + 0.19, 0.6, rise], [three + 0.02, 0.8, fall], [three + 0.32, 0.68, rise], [up - 0.1, 0.5, s2], [up + 0.36, 0, s2]]);
+  const nod = keys([[laugh - 0.36, -0.2], [laugh + 0.08, 1, s2], [one - 0.16, 1, s2], [one + 0.04, -0.6, s2], [two - 0.08, 0.1, s2], [two + 0.06, -0.8, s2], [three + 0.04, -0.9, s2], [three + 0.5, 0.2, s2], [up + 0.02, 0.4, s2], [up + 0.5, 1, s2]]);
+  const shakes = smooth(laugh - 0.2, laugh + 0.1, t) * (1 - smooth(up - 0.35, up, t)) * Math.sin((t - laugh) * 2 * Math.PI * 5.4); // shoulders that laugh
+  const walked = YOU.goes * back;
+  const pose = { lean: 0.35 * smooth(laugh - 0.3, laugh + 0.12, t) * (1 - smooth(one - 0.16, one, t)), bow: bow + 0.02 * shakes, dip: 5 * shakes, t };
+  const x = YOU.x + walked;
+  personS(ctx, x, YOU.y, YOU.h, { ...pose, flip: true, look: CAST.you, nod, arms: 'none', ph: -walked / (STRIDE * YOU.h), amp: 0.8 * Math.sin(Math.PI * back) ** 0.7, l: 0.35, r: 1, front: 0.6, shade: 0.6 });
+  scaled(ctx, x, YOU.y, YOU.h / 1000, (c) => { // from here on ahead = to the right
+    const place = bentPlace(pose);
+    const glass = (COVER.top - YOU.y) / (YOU.h / 1000) - 13;
+    const beats = (YOU.x - BEATS_AT) / (YOU.h / 1000);
+    const hangs = smooth(up - 0.05, up + 0.42, t);
+    // your near hand: [x, y, the way the fingers point (0 = ahead, −1 = up), 1 = its palm lies against you]
+    const lies = [beats, glass, 0, 0];
+    const lifted = [beats - 40, glass - 178, -1.05, 0];
+    const again = [beats - 24, glass - 118, -0.75, 0];
+    const belly = [96 + 3 * shakes, -590 + 5 * shakes, -0.28, 1];
+    const [nx, ny, turned, inward] = keys([[laugh - 0.36, lies], [laugh + 0.06, belly, s2], [one - 0.24, belly, s2], [one - 0.09, lifted, s2], [one, lies, fall], [one + 0.05, lies], [one + 0.2, again, rise], [two, lies, fall], [two + 0.05, lies], [two + 0.2, again, rise], [three, lies, fall], [up - 0.05, lies], [up + 0.42, [18, -452, 1.5, 0.5], s2]]);
+    const near = [nx, ny];
+    const flat = (angle, side, own = 0) => ({ pose: mixPose(mixPose(POSE.flat, POSE.pat, own), POSE.relaxed, hangs), side, ...turnTo([Math.cos(angle), Math.sin(angle), 0.12], [-Math.sin(angle) * (1 - own), Math.cos(angle) * (1 - own), -own], side) });
+    const other = [mix(keys([[laugh - 0.36, 330], [laugh + 0.12, 236, s2], [one - 0.16, 240, s2], [one + 0.02, 372, fall], [three + 0.3, 366, s2]]), 34, hangs), mix(glass + 2, -450, hangs)];
+    const sun = [0.75, -0.66];
+    const elbowOver = (from, to) => { // the sleeve rests on the glass, it does not go through it
+      const [ex, ey] = joint(from, [to[0] - 34 * Math.cos(hangs * 1.5), to[1] - 34 * Math.sin(hangs * 1.5)], 164, 138, -1);
+      return [ex, mix(Math.min(ey, glass - 26), ey, hangs)];
+    };
+    const [far, close] = [place([12, -764]), place([-8, -760])];
+    if (hangs < 1) fullArm(c, SHADED, far, other, flat(1.5 * hangs, 'left'), { elbow: elbowOver(far, other), sun, shine: 0.5, wide: [42, 39, 28] });
+    fullArm(c, CAST.you, close, near, flat(turned, 'right', inward), { elbow: elbowOver(close, near), sun, shine: 0.85, rim: 0.25, size: 124 });
+  }, 0, true);
 }
 
 /** Pieces of glass that fly when it goes through the cover */
@@ -214,7 +237,6 @@ export function growing(ctx, t, s, show = {}) {
   const g = floors(t, plan);
   const cam = camera(t, plan);
   const through2 = lands(2, plan) + 0.1; // now it reaches the glass
-  const laugh = smooth(plan.a, plan.laugh, t) * (1 - smooth(plan.ten - 0.1, plan.ten + 0.1, t));
   ctx.save();
   ctx.translate(cam.sx, cam.sy);
   ctx.scale(cam.z, cam.z);
@@ -242,7 +264,6 @@ export function growing(ctx, t, s, show = {}) {
     // the row. The big one pushes its neighbours aside
     form(ctx, (c) => c.rect(COVER.x, ROW.y - 6, COVER.right - COVER.x, 12), '#7f5f9a');
     const wide = (ROW.wide / 2) * sizeAt(g);
-    const jump = laugh * Math.abs(Math.sin((t - plan.laugh) * 2 * Math.PI * 2.15));
     for (const i of [0, 1, 2, 3, 4, 5, 14, 13, 12, 11, 10, 9, 8, 7]) {
       const side = i < SMALLEST ? -1 : 1;
       const order = Math.abs(i - SMALLEST);
@@ -250,21 +271,22 @@ export function growing(ctx, t, s, show = {}) {
       const x = side < 0 ? Math.min(storeX(i), free) : Math.max(storeX(i), free);
       const pushed = clamp(Math.abs(x - storeX(i)) / 120);
       if (x < COVER.x + 40 || x > COVER.right - 40) continue;
+      const jump = hopAt(t, plan, x);
       ctx.save();
-      ctx.translate(x, ROW.y - 16 * jump * (0.5 + 0.5 * Math.abs(Math.sin(i * 1.9))));
-      ctx.rotate(side * 0.1 * pushed * (order < 3 ? 1 : 0.4) + 0.05 * jump * (i % 2 ? 1 : -1));
+      ctx.translate(x, ROW.y - 34 * jump * (0.6 + 0.4 * Math.abs(Math.sin(i * 1.9))));
+      ctx.rotate(side * 0.1 * pushed * (order < 3 ? 1 : 0.4) + 0.09 * jump * (i % 2 ? 1 : -1));
       tinyStore(ctx, i, t, { open: 0, light: 0, day: 0.4 + 0.2 * clamp(g / 5) });
       ctx.restore();
     }
     ctx.save();
-    ctx.translate(STORE.x, STORE.y);
+    ctx.translate(STORE.x, STORE.y - 26 * hopAt(t, plan, STORE.x));
     halo(ctx, 0, -roofAt(g) * 0.55, Math.max(200, roofAt(g) * 0.62), P.c1, 0.34 * clamp(g / 3), { flat: 1.5, grain: 0.5 });
     grown(ctx, t, plan, g);
     ctx.restore();
     // the cover, and what has gone through it
     const broken = t > through2;
     ctx.save();
-    ctx.translate(0, -5 * jump);
+    ctx.translate(0, tremble(t, plan));
     if (broken) { // open where the tower stands
       ctx.beginPath();
       ctx.rect(-700, -1300, 700 + STORE.x - wide * 0.9, 2700);
@@ -333,7 +355,7 @@ export const ringOpens = {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const next = timesOf(s, '3.42', '3.43');
-    const from = { x: KNOCK.x, y: KNOCK.y, r: ringSize(15, t, callsPlan(s)) };
+    const from = { x: KNOCK.x, y: KNOCK.y, r: ringSize(YES[1], t, callsPlan(s)) };
     const share = s2(u);
     const now = { x: mix(from.x, 960, share), y: mix(from.y, 540, share), r: from.r * Math.exp(Math.log(3.9) * share) };
     through(ctx, from, now, () => calls(ctx, t, s));

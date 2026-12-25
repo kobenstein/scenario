@@ -4,7 +4,7 @@
 import {
   art, at, blob, circlePts, clamp, form, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, plate, prng, rgba, s2, scaled, sh, type, W, widthOf, withUnit,
 } from '../../../../bausatz/index.mjs';
-import { headF } from '../../../../bausatz/person-parts.mjs';
+import { handShape, headF } from '../../../../bausatz/person-parts.mjs';
 import { turbine } from './machine.mjs';
 import { CAST } from './people.mjs';
 import { layOn } from './mill.mjs';
@@ -33,22 +33,25 @@ export function panorama({ at: eye, R, cx = W / 2, yh }) {
 }
 const SHORE = 60; // the waterline
 const NEAR = { x: 0, y: 2.9, z: 62, R: 1500, yh: 690 }; // on the water, close to the pier
-const ALL = { x: 0, y: 6.6, z: 0, R: 611, yh: 604 }; // half a circle of beach
+const ALL = { x: 1.6, y: 2.9, z: 4.6, R: 611, yh: 604 }; // half a circle of beach, seen from right behind the first row
 const YOURS = { x: 2.35, y: 1.42, z: 8.1, R: 880, yh: 660 }; // beside your deck chair, low
 export const PAN = 2300; // px to the hill on which the smoke begins
+/** 0 = we look over the whole beach … 1 = we are down beside your chair */
+const lowers = (t, p) => smooth(p.most - 0.55, p.most + 0.75, t);
 export function beachCamera(t, p) {
   const back = smooth(p.if - 0.58, p.if + 0.4, t);
-  const down = smooth(p.most - 0.55, p.most + 0.75, t);
+  const down = lowers(t, p);
   const tilt = smooth(p.but - 0.55, p.but + 0.4, t); // up into the sky
   const pan = smooth(p.it - 0.14, p.jack + 0.8, t); // along the smoke
   const near = { ...NEAR, R: NEAR.R * (1 + 0.004 * (t - p.from)) };
   const goes = (from, to, u, key) => (key === 'R' ? Math.exp(mix(Math.log(from.R), Math.log(to.R), u)) : mix(from[key], to[key], u));
   const [x, y, z, R, yh] = ['x', 'y', 'z', 'R', 'yh'].map((key) => { const first = goes(near, { ...ALL, R: ALL.R * (1 + 0.003 * (t - p.if)) }, back, key); return mix(first, YOURS[key], down); });
-  return { back, down, tilt, pan, see: panorama({ at: [x, y, z], R, yh: yh + 362 * tilt - 70 * pan, cx: W / 2 - PAN * pan }) };
+  const over = 3.4 * Math.sin(Math.PI * back) ** 2; // on its way back the camera flies over everybody's heads
+  return { back, down, tilt, pan, see: panorama({ at: [x, y + over, z], R, yh: yh + 362 * tilt - 70 * pan, cx: W / 2 - PAN * pan }) };
 }
 
 // ── sky, clouds, sea ──
-const sky = () => memo('July sky', () => plate(W + 80, 1300, (x, y) => clamp(y / 1240 + 0.03 * Math.sin(x * 0.004 + y * 0.006)), [[0, '#123f9e'], [0.38, '#2c76cf'], [0.68, '#63b7e2'], [0.88, '#b5e2e4'], [1, '#ffe7bf']], { grain: 0.26, seed: 119 }));
+const sky = () => memo('July sky', () => plate(W + 80, 1300, (x, y) => clamp(y / 1240 + 0.03 * Math.sin(x * 0.004 + y * 0.006)), [[0, '#0d2f86'], [0.46, '#1a55b4'], [0.66, '#2f7fcf'], [0.82, '#66b4dd'], [0.93, '#b2dfe0'], [1, '#ffe2b4']], { grain: 0.26, seed: 119 }));
 const cloudPicture = (seed) => art(`cloud ${seed}`, 900, 420, (c) => {
   const random = prng(900 + seed);
   const puffs = [];
@@ -146,9 +149,12 @@ const cloth = (row) => art(`banner ${ROWS[row].year}`, ROWS[row].long, BAND, (c)
   const look = { size: 90, font: 'serif', color: INK, sp: 1 };
   type(c, year, 24, 85, look);
   const start = 24 + widthOf(c, year, look) + 26;
-  const plain = { size: 42, font: 'sans', weight: 700 };
-  const sp = (long - 48 - start - widthOf(c, words, plain)) / (words.length - 1); // the letters stand so far apart that they fill the cloth
-  type(c, words, start, 71, { ...plain, color: INK, sp: Math.max(0, sp) });
+  const plain = { size: row ? 58 : 42, font: 'sans', weight: 700, sp: row ? 1.5 : 0 };
+  type(c, words, start, row ? 77 : 71, { ...plain, color: INK });
+  // the rest of the cloth is the time itself: four hours in which the sun climbs, five days as strokes. The great banner counts its weeks in the same strokes
+  const [from, to] = [start + widthOf(c, words, plain) + 52, long - 62];
+  if (row === 1) for (let hour = 0; hour < 4; hour++) form(c, circlePts(mix(from + 16, to - 16, hour / 3), mix(76, 38, hour / 3), 15, 40), '#e8962e', sh(0, 100, 0, 30, '#c4682c', 0.5));
+  if (row === 2) for (let day = 0; day < 5; day++) form(c, (q) => q.roundRect(mix(from, to - 15, day / 4), 27, 15, 58, 5), INK);
 }, 2);
 /** One banner: (x, y) = the upper corner at its pole. shows = px of cloth that have come off the roll */
 function banner(c, row, t, shows) {
@@ -375,82 +381,170 @@ function sand(ctx, see, t) {
   edge(SHORE, 0.8, '#c98f6a');
   edge(SHORE - 3.4, 0.5, '#f6d295', sh(0, H + 40, 0, see.yh + 120, '#e8ad6c', 0.75), sh(0, see.yh, 0, see.yh + 90, '#fff0c8', 0.8));
 }
-/** Little hollows in the sand: they show how it goes into the distance */
+/** Little hollows in the sand: they show how it goes into the distance. And your own footprints, from us to your chair */
 function hollows(ctx, see, shade) {
   const random = prng(31);
-  for (let i = 0; i < 150; i++) {
-    const [x, z] = [(random() - 0.5) * 110, 6 + 44 * random() ** 1.3];
-    const wide = 0.25 + 0.5 * random();
+  const flat = (d) => see.at[1] / d; // how low we look at the sand there
+  for (let i = 0; i < 170; i++) {
+    const [x, z] = [(random() - 0.5) * 110, 7.6 + 43 * random() ** 1.3];
+    const wide = 0.2 + 0.4 * random();
     const [sx, sy, k, d] = see([x, 0, z]);
-    if (z <= see.at[2] + 1 || sx < -60 || sx > W + 60 || sy > H + 20) continue;
-    form(ctx, (c) => c.ellipse(sx, sy, wide * k, Math.max(0.8, (0.1 * see.R * see.at[1] * 0.6) / d ** 1.6), 0, 0, 7), shade(x) > 0.5 ? rgba('#4a3088', 0.5) : rgba('#d9985f', 0.6));
+    if (z <= see.at[2] + 0.4 || sx < -160 || sx > W + 160 || sy > H + 20) continue;
+    form(ctx, (c) => c.ellipse(sx, sy, wide * k, Math.max(0.8, 0.13 * k * flat(d)), 0, 0, 7), shade(x, z) > 0.5 ? rgba('#4a3088', 0.42) : rgba('#d9985f', 0.5));
+  }
+  for (let i = 0; i < 13; i++) {
+    const u = i / 12;
+    const [x, z] = [mix(0.5, YOU.x - 1.1, u) + 0.16 * Math.sin(u * 5) + (i % 2 ? 0.1 : -0.1), mix(7.2, YOU.z - 0.5, u)];
+    if (z <= see.at[2] + 0.4) continue;
+    const [sx, sy, k, d] = see([x, 0, z]);
+    if (sy > H + 40) continue;
+    const dark = shade(x, z) > 0.5;
+    form(ctx, (c) => { c.ellipse(sx, sy, 0.052 * k, 0.1 * k * flat(d), 0.12, 0, 7); c.moveTo(sx, sy); c.ellipse(sx - 0.02 * k, sy + 0.15 * k * flat(d), 0.036 * k, 0.05 * k * flat(d), 0, 0, 7); }, dark ? rgba('#3f2a80', 0.62) : rgba('#b9713f', 0.72));
   }
 }
 
-// ── the guests: small pictures, 330 px for three metres, feet at the lower edge. In the shadow they look up ──
+// ── the guests: small pictures, 330 px for three metres, feet at the lower edge. When the shadow comes they look up ──
 const CELL = 330;
 const PERSON = [
   ['#7a4a38', '#ffd9a0', '#4a2a30', '#3c2f8e'], ['#c98f69', '#ffe3b4', '#8a5540', '#1c8ea6'], ['#a96f4c', '#ffd9a0', '#643a2e', '#e9dff5'], ['#8d5a3e', '#ffd9a0', '#50302e', '#d678a4'], ['#d9a27c', '#ffe9c4', '#94604a', '#2b5fb8'],
 ].map(([skin, light, deep, shirt]) => ({ coat: [shirt, mixHex(shirt, '#fff2cc', 0.7), mixHex(shirt, '#1a1450', 0.55)], skin: [skin, light, deep], legs: [skin, light, deep], shoe: skin, hair: '#17133f', jaw: 1 }));
-const guestPicture = (kind, up, fine) => art(`guest ${kind} ${up} ${fine}`, CELL, CELL, (c) => {
+const STEPS = 12; // so many pictures lead from a hanging arm to a raised hand
+const FIRST_ROW = 10; // from this kind on they stand right in front of us
+/** kind = who · raised 0 … STEPS = how far they have looked up · dark 1 = they stand in the shadow of the banner */
+const guestPicture = (kind, raised, dark, fine) => art(`guest ${kind} ${raised} ${dark} ${fine}`, CELL, CELL, (c) => {
   c.translate(CELL / 2, CELL - 14);
   const k = 110;
-  const parasol = (x, tones, lean, inside) => {
-    if (!up) form(c, (q) => q.ellipse(x - 0.5 * k, 3, 1.05 * k, 9, 0, 0, 7), rgba('#6b3f86', 0.55));
-    else form(c, (q) => q.ellipse(x, 1, 0.2 * k, 3, 0, 0, 7), rgba('#1a0c4a', 0.6));
+  const up = raised / STEPS;
+  const under = (x, wide, deep) => { // its own shadow falls towards us and to the left. In the shade there is only a dark spot where it touches the sand
+    if (dark) form(c, (q) => q.ellipse(x, 1, 0.3 * wide, 3, 0, 0, 7), rgba('#1a0c4a', 0.55));
+    else form(c, (q) => q.ellipse(x - 0.62 * wide, 3, wide, deep, 0, 0, 7), rgba('#6b3f86', 0.52));
+  };
+  const pose = (points) => ({ back: 1, away: 1, short: 1, nod: 0.9 * up, arms: points && raised ? 'reach' : 'down', raise: 0.95 * up, l: 0.3, r: 0.95 });
+  const parasol = (x, tones, lean, inside, under1 = 1.05) => {
+    under(x, under1 * k, 9);
+    form(c, limb([[x, 0], [x - Math.sin(-lean) * 1.9 * k, -Math.cos(lean) * 1.9 * k]], [3, 3]), '#fff3da', sh(x + 8, 0, x, 0, '#a77a8c', 0.6));
     inside?.();
     c.save();
     c.translate(x, 0);
     c.rotate(lean);
-    form(c, limb([[0, 0], [0, -2.15 * k]], [3, 3]), '#fff3da', sh(8, 0, 0, 0, '#a77a8c', 0.6));
     const [a, b] = tones;
     const top = -2.3 * k;
     const rib = 6;
     form(c, (q) => { q.moveTo(-1.15 * k, -1.72 * k); q.quadraticCurveTo(-0.9 * k, top, 0, top); q.quadraticCurveTo(0.9 * k, top, 1.15 * k, -1.72 * k); for (let i = 0; i < rib; i++) { const x1 = 1.15 * k - ((i + 1) * 2.3 * k) / rib; q.quadraticCurveTo(x1 + (1.15 * k) / rib, -1.83 * k, x1, -1.72 * k); } q.closePath(); }, a);
     for (const [x0, x1] of [[-1.15, -0.767], [-0.383, 0], [0.383, 0.767]]) form(c, (q) => { q.moveTo(x0 * k, -1.72 * k); q.quadraticCurveTo(x0 * 0.72 * k, top + 0.02 * k, 0, top); q.quadraticCurveTo(x1 * 0.72 * k, top + 0.02 * k, x1 * k, -1.72 * k); q.quadraticCurveTo(((x0 + x1) / 2) * k, -1.83 * k, x0 * k, -1.72 * k); q.closePath(); }, b);
     form(c, (q) => { q.moveTo(-1.15 * k, -1.72 * k); q.quadraticCurveTo(-0.9 * k, top, 0, top); q.quadraticCurveTo(0.9 * k, top, 1.15 * k, -1.72 * k); q.closePath(); }, null, sh(-1.3 * k, 0, -0.2 * k, 0, '#5a3a8c', 0.45), sh(1.1 * k, top, 0.4 * k, top + 0.3 * k, '#fffbe8', 0.8));
+    form(c, limb([[0, top - 7], [0, top + 2]], [2, 3.4]), '#fff3da');
     c.restore();
   };
-  const sits = (x, look, hair) => personF(c, x, 0.02 * k, 1.72 * k, { back: 1, sit: 1, look: PERSON[look], hair, short: 1, arms: up ? 'reach' : 'down', raise: 0.8, nod: up ? 0.9 : 0, away: 1, l: 0.3, r: 0.9 });
-  const stands = (x, look, hair, h = 1.72, more = {}) => { form(c, (q) => (up ? q.ellipse(x, 1, 0.17 * k, 3, 0, 0, 7) : q.ellipse(x - 0.42 * k, 2, 0.6 * k, 6, 0, 0, 7)), up ? rgba('#1a0c4a', 0.6) : rgba('#6b3f86', 0.5)); personF(c, x, 0, h * k, { back: 1, look: PERSON[look], hair, short: 1, arms: up ? 'reach' : 'down', raise: 0.85, nod: up ? 0.9 : 0, away: 1, l: 0.3, r: 0.95, ...more }); };
-  const towel = (x, tone, stripe, look) => {
-    form(c, [[x - 1.02 * k, 0], [x + 0.95 * k, 0], [x + 1.08 * k, -0.3 * k], [x - 0.86 * k, -0.3 * k]], tone);
-    for (const u of [0.18, 0.5, 0.82]) form(c, [[x + mix(-1.02, 0.95, u) * k, 0], [x + mix(-1.02, 0.95, u + 0.08) * k, 0], [x + mix(-0.86, 1.08, u + 0.08) * k, -0.3 * k], [x + mix(-0.86, 1.08, u) * k, -0.3 * k]], stripe);
+  /** Sitting on the sand, seen from behind: the crossed legs look out on both sides, the hands lie on the towel */
+  const sits = (x, look, hair, points = 0, h = 1.72) => {
+    const { skin } = PERSON[look];
+    if (!dark) form(c, (q) => q.ellipse(x - 0.4 * k, 2, 0.6 * k, 8, 0, 0, 7), rgba('#6b3f86', 0.5));
+    for (const side of [-1, 1]) form(c, limb([[x + side * 0.1 * k, -0.13 * k], [x + side * 0.41 * k, -0.12 * k], [x + side * 0.2 * k, -0.035 * k]], [0.1 * k, 0.085 * k, 0.045 * k]), skin[0], sh(0, 0.02 * k, 0, -0.13 * k, skin[2], 0.8), side > 0 ? sh(x + 0.52 * k, 0, x + 0.36 * k, 0, skin[1], 0.9) : sh(0, -0.24 * k, 0, -0.15 * k, skin[1], 0.4));
+    c.save();
+    c.beginPath();
+    c.rect(x - 1.4 * k, -3 * k, 2.8 * k, 3 * k + 2);
+    c.clip();
+    personF(c, x, 0.42 * h * k, h * k, { ...pose(points), look: PERSON[look], hair });
+    c.restore();
+  };
+  const stands = (x, look, hair, points = 0, h = 1.72) => { under(x, 0.6 * k, 6); personF(c, x, 0, h * k, { ...pose(points), look: PERSON[look], hair }); };
+  const mat = (x, wide, deep, tone, stripe) => {
+    form(c, [[x - 1.02 * wide * k, 0], [x + 0.95 * wide * k, 0], [x + 1.08 * wide * k, -deep * k], [x - 0.86 * wide * k, -deep * k]], tone);
+    for (const u of [0.18, 0.5, 0.82]) form(c, [[x + mix(-1.02, 0.95, u) * wide * k, 0], [x + mix(-1.02, 0.95, u + 0.08) * wide * k, 0], [x + mix(-0.86, 1.08, u + 0.08) * wide * k, -deep * k], [x + mix(-0.86, 1.08, u) * wide * k, -deep * k]], stripe);
+  };
+  const lies = (x, tone, stripe, look) => {
+    mat(x, 1, 0.3, tone, stripe);
     const { skin, coat, hair } = PERSON[look];
     form(c, limb([[x - 0.88 * k, -0.16 * k], [x - 0.2 * k, -0.2 * k]], [0.05 * k, 0.09 * k]), skin[0], sh(0, -0.3 * k, 0, -0.16 * k, skin[1], 0.9));
     form(c, limb([[x - 0.22 * k, -0.2 * k], [x + 0.42 * k, -0.22 * k]], [0.12 * k, 0.14 * k]), coat[0], sh(0, -0.38 * k, 0, -0.2 * k, coat[1], 0.8));
-    form(c, circlePts(x + 0.7 * k, -(up ? 0.34 : 0.24) * k, 0.12 * k, 24), hair);
+    form(c, circlePts(x + 0.7 * k, -mix(0.24, 0.36, up) * k, 0.12 * k, 24), hair);
   };
-  if (kind === 0) parasol(0.1 * k, ['#1c8ea6', '#fff3da'], 0.06, () => sits(-0.35 * k, 0, 'short'));
-  else if (kind === 1) parasol(0, ['#5a45b8', '#efe2fa'], -0.08, () => towel(-0.1 * k, '#fff3da', '#d678a4', 1));
-  else if (kind === 2) parasol(-0.1 * k, ['#d678a4', '#fff3da'], 0.1, () => { sits(-0.5 * k, 2, 'bob'); sits(0.45 * k, 4, 'short'); });
+  if (kind === 0) parasol(0.1 * k, ['#1c8ea6', '#fff3da'], 0.06, () => sits(-0.35 * k, 0, 'short', 1));
+  else if (kind === 1) parasol(0, ['#5a45b8', '#efe2fa'], -0.08, () => lies(-0.1 * k, '#fff3da', '#d678a4', 1));
+  else if (kind === 2) parasol(-0.1 * k, ['#d678a4', '#fff3da'], 0.1, () => { sits(-0.5 * k, 2, 'bob'); sits(0.45 * k, 4, 'short', 1); });
   else if (kind === 3) parasol(0, ['#2b5fb8', '#d9f1ff'], 0.02, () => sits(0.3 * k, 3, 'bun'));
-  else if (kind === 4) stands(0, 4, 'short');
+  else if (kind === 4) stands(0, 4, 'short', 1);
   else if (kind === 5) stands(0, 2, 'bob');
-  else if (kind === 6) { stands(-0.42 * k, 1, 'curl', 1.7); stands(0.32 * k, 0, 'bun', 1.05); }
-  else if (kind === 7) towel(0, '#1c8ea6', '#fff3da', 3);
-  else if (kind === 8) towel(0, '#efe2fa', '#5a45b8', 0);
-  else { stands(-0.2 * k, 3, 'short', 1.0); form(c, [[0.18 * k, 0], [0.42 * k, 0], [0.46 * k, -0.24 * k], [0.14 * k, -0.24 * k]], '#1c8ea6'); form(c, (q) => blob(q, [[0.5 * k, 2], [0.72 * k, -0.34 * k], [1.0 * k, 2]]), '#e8ad6c', sh(1.05 * k, 0, 0.7 * k, 0, '#fff0c8', 0.7)); }
-  if (up) { // in the shadow of the banner: violet, and only a thin edge of light from the sea
+  else if (kind === 6) { stands(-0.42 * k, 1, 'curl', 0, 1.7); stands(0.32 * k, 0, 'bun', 1, 1.05); }
+  else if (kind === 7) lies(0, '#1c8ea6', '#fff3da', 3);
+  else if (kind === 8) lies(0, '#efe2fa', '#5a45b8', 0);
+  else if (kind === 9) { stands(-0.2 * k, 3, 'short', 1, 1.0); form(c, [[0.18 * k, 0], [0.42 * k, 0], [0.46 * k, -0.24 * k], [0.14 * k, -0.24 * k]], '#1c8ea6'); form(c, (q) => blob(q, [[0.5 * k, 2], [0.72 * k, -0.34 * k], [1.0 * k, 2]]), '#e8ad6c', sh(1.05 * k, 0, 0.7 * k, 0, '#fff0c8', 0.7)); }
+  else if (kind === FIRST_ROW) { // two under a big parasol, one of them shows it to the other
+    parasol(-0.06 * k, ['#1c8ea6', '#fff3da'], -0.07, () => {
+      mat(-0.02 * k, 0.98, 0.26, '#efe2fa', '#5a45b8');
+      form(c, (q) => q.roundRect(0.86 * k, -0.42 * k, 0.4 * k, 0.4 * k, 8), '#d678a4', sh(1.34 * k, 0, 1.1 * k, 0, '#ffe3d6', 0.8), sh(0, 0, 0, -0.26 * k, '#7a3f8c', 0.6));
+      form(c, limb([[0.94 * k, -0.42 * k], [1.06 * k, -0.6 * k], [1.18 * k, -0.42 * k]], [3, 3, 3], 14), '#fff3da');
+      sits(-0.44 * k, 1, 'curl', 0, 1.78);
+      sits(0.4 * k, 2, 'bun', 1, 1.66);
+    }, 1.1);
+  } else { // he holds on to his hat, the child beside him wears a swim ring and points
+    const [tall, small] = [1.86, 1.12];
+    under(0.34 * k, 0.62 * k, 8);
+    scaled(c, 0.34 * k, 0, (tall * k) / 1000, (q) => {
+      const { coat } = PERSON[0];
+      const sleeve = (points, side) => form(q, limb(points, [47, 44, 29]), coat[0], sh(side * 40, -640, side * 160, -640, coat[2], 0.6), side > 0 ? sh(250, -760, 130, -740, coat[1], 0.95) : sh(-190, 0, -140, 0, coat[1], 0.3));
+      sleeve([[-98, -768], [-140, -606], [-134, -470]], -1);
+      handShape(q, PERSON[0], -134, -442, Math.PI / 2, -1, 1, 0);
+      personF(q, 0, 0, 1000, { back: 1, away: 1, short: 1, nod: 0.9 * up, arms: 'none', look: PERSON[0], hair: 'short', l: 0.3, r: 0.95 });
+      const drop = 14 * up; // the hat leans back with his head
+      form(q, (g) => g.ellipse(0, -968 + drop, 126, 24 + 16 * up, 0, 0, 7), '#e8c988', sh(0, -930, 0, -985, '#a8763f', 0.7), sh(140, 0, 50, 0, '#fff6d8', 0.9));
+      form(q, (g) => blob(g, [[-70, -966 + drop], [-60, -1040 + drop], [-20, -1066 + drop], [26, -1064 + drop], [62, -1036 + drop], [70, -966 + drop], [0, -950 + drop]]), '#f0d59a', sh(-90, -960, 0, -1000, '#a8763f', 0.6), sh(90, -1080, 24, -1010, '#fff8e0', 0.9));
+      form(q, limb([[-69, -978 + drop], [0, -960 + drop], [69, -978 + drop]], [9, 9, 9], 12), '#3f2f8c');
+      const [elbow, wrist] = [[mix(140, 214, up), mix(-606, -868, up)], [mix(134, 122, up), mix(-470, -962, up)]];
+      sleeve([[98, -768], elbow, wrist], 1);
+      handShape(q, PERSON[0], mix(134, 104, up), mix(-442, -978, up), mix(Math.PI / 2, Math.PI + 0.5, up), 1, 1, up > 0.5 ? -1 : 0);
+    });
+    const [cx, waist] = [-0.42 * k, -0.52 * k];
+    const ring = (from, to, n) => { // a tube around the waist in pieces of two colours
+      for (let i = 0; i < n; i++) {
+        const points = Array.from({ length: 6 }, (_, j) => { const a = mix(from, to, (i + j / 5) / n); return [cx + 0.3 * k * Math.cos(a), waist + 0.095 * k * Math.sin(a)]; });
+        form(c, limb(points, points.map(() => 0.082 * k), 14), i % 2 ? '#fff3da' : '#1c8ea6', sh(0, waist + 0.2 * k, 0, waist, '#4a2a72', 0.6), sh(cx + 0.44 * k, 0, cx + 0.26 * k, 0, '#fffbe8', 0.8));
+      }
+    };
+    under(cx, 0.4 * k, 7);
+    ring(Math.PI, 2 * Math.PI, 5);
+    c.save();
+    c.translate(cx, 0);
+    c.scale(-1, 1); // it points with its left hand, and the light still comes from the right
+    personF(c, 0, 0, small * k, { ...pose(1), l: 0.95, r: 0.3, look: PERSON[3], hair: 'bob' });
+    c.restore();
+    ring(Math.PI, 0, 5);
+  }
+  if (dark) { // in the shadow of the banner: violet, and only a thin edge of light from the sea
     c.globalCompositeOperation = 'source-atop';
-    c.fillStyle = rgba('#38217e', 0.58);
+    c.fillStyle = rgba('#38217e', 0.54);
     c.fillRect(-CELL, -CELL * 1.2, 2 * CELL, 2 * CELL);
   }
 }, fine);
 const YOU = { x: 3.5, z: 11.6, h: 1.74 }; // your feet
-const NEAR_YOU = [[-7.2, 11.4, 2, false], [-2.6, 10.6, 7, true], [9.3, 13.2, 0, true], [-13.5, 13.5, 1, false], [13.4, 11, 8, false], [-0.6, 15.4, 3, false], [6.6, 17.2, 4, false], [1.9, 18.6, 6, false], [11.8, 19.5, 2, true]];
+const NEAR_YOU = [[-7.2, 11.4, 2, false], [-2.6, 10.6, 7, true], [9.3, 13.2, 0, true], [-13.5, 13.5, 1, false], [13.4, 11, 8, false], [-0.6, 15.4, 3, false], [6.6, 17.2, 4, false], [1.9, 18.6, 6, false], [11.8, 19.5, 2, true], [-2.1, 6.05, FIRST_ROW, false], [5.1, 6.3, FIRST_ROW + 1, false]];
 const GUESTS = (() => {
   const random = prng(2107);
-  const list = NEAR_YOU.map(([x, z, kind, flip]) => ({ x, z, kind, flip, size: 1 }));
-  for (let n = 0; n < 2400 && list.length < 124; n++) {
+  const list = NEAR_YOU.map(([x, z, kind, flip], i) => ({ x, z, kind, flip, size: 1, late: 0.05 * (i % 4) }));
+  for (let n = 0; n < 2400 && list.length < 126; n++) {
     const z = 14 + 38.5 * random() ** 1.1;
     const x = (random() - 0.5) * (34 + 3.4 * z);
     if (Math.hypot(x - YOU.x, (z - YOU.z) * 0.9) < 4.6) continue; // there you lie
     if (list.some((g) => Math.hypot((g.x - x) * (16 / z), (g.z - z) * (16 / z)) < 2.3)) continue;
-    list.push({ x, z, kind: Math.floor(random() * 10), flip: random() < 0.5, size: 0.94 + 0.12 * random() });
+    list.push({ x, z, kind: Math.floor(random() * 10), flip: random() < 0.5, size: 0.94 + 0.12 * random(), late: (n % 7) * 0.05 });
   }
   return list.sort((a, b) => b.z - a.z);
 })();
+/** The ball lies in the sun in front of your chair. The wind under the great cloth takes it along */
+const BALL = { x: 1.25, z: 8.75, r: 0.19 };
+function beachBall(ctx, see, t, p) {
+  if (BALL.z < see.at[2] + 0.05) return;
+  const way = 2.7 * smooth(p.if + 0.1, p.if + 5.8, t);
+  const [sx, sy, k] = see([BALL.x - way, 0, BALL.z]);
+  const r = BALL.r * k;
+  if (sx < -3 * r || sx > W + 3 * r || sy - 2 * r > H) return;
+  const turn = -way / BALL.r;
+  form(ctx, (c) => c.ellipse(sx - 0.95 * r, sy + 0.05 * r, 1.35 * r, 0.3 * r, 0, 0, 7), rgba('#6b3f86', 0.5));
+  form(ctx, circlePts(sx, sy - r, r, 48), '#fff3da');
+  ['#1c8ea6', '#d678a4', '#5a45b8'].forEach((tone, i) => form(ctx, (c) => { c.moveTo(sx, sy - r); c.arc(sx, sy - r, r, turn + (i * TURN) / 3, turn + (i * TURN) / 3 + TURN / 6); c.closePath(); }, tone));
+  form(ctx, circlePts(sx, sy - r, r, 48), null, sh(sx - 1.1 * r, sy + 0.2 * r, sx + 0.1 * r, sy - 1.1 * r, '#5a2f80', 0.55), sh(sx + 1.1 * r, sy - 1.9 * r, sx + 0.2 * r, sy - 1.1 * r, '#fffbe8', 0.8));
+}
 
 // ── you: the deck chair, the towel, the way home. Metres from your feet, you look to the right ──
 const BATHER = { ...CAST.you, legs: CAST.you.skin, shoe: CAST.you.skin[0] };
@@ -574,27 +668,35 @@ function you(ctx, see, t, p, dark) {
   { const [a, b] = [at3(bar, -1), at3(bar, 1)]; form(ctx, limb([a.slice(0, 2), b.slice(0, 2)], [0.022 * a[2], 0.022 * b[2]]), wood[0]); }
 }
 function guests(ctx, see, t, p, shade) {
-  let drawn = false;
-  const yours = () => { if (!drawn) { drawn = true; you(ctx, see, t, p, shade(YOU.x)); } };
-  for (const { x, z, kind, flip, size } of GUESTS) {
-    if (z < YOU.z) yours();
-    if (z < see.at[2] + 1.2) continue;
+  const others = [[YOU.z, () => you(ctx, see, t, p, shade(YOU.x, YOU.z))], [BALL.z, () => beachBall(ctx, see, t, p)]]; // what stands between the guests
+  const upTo = (z) => { while (others.length && z < others[0][0]) others.shift()[1](); };
+  for (const guest of GUESTS) {
+    const { x, z, kind, flip, size, late } = guest;
+    upTo(z);
+    if (z < see.at[2] + 0.05) continue; // whoever we fly past goes out of the picture at the side
     const [sx, sy, k] = see([x, 0, z]);
     const w = 3 * k * size;
-    if (sx < -w || sx > W + w || sy - w > H) continue;
-    const dark = shade(x);
-    for (const up of [0, 1]) {
-      const a = up ? dark : 1 - s2(lin(0.6, 1, dark));
-      if (a <= 0) continue;
-      ctx.save();
-      ctx.globalAlpha *= a;
-      ctx.translate(sx, sy + (14 / CELL) * w);
-      if (flip) ctx.scale(-1, 1);
-      ctx.drawImage(guestPicture(kind, up, w > 420 ? 3 : 1), -w / 2, -w, w, w);
-      ctx.restore();
+    if (sx < -0.6 * w || sx > W + 0.6 * w || sy - w > H) continue;
+    guest.when ??= arrival(x, p) + late;
+    const since = t - guest.when; // since the beginning of the cloth has gone over them
+    const big = w > 420;
+    const look = s2(lin(0, 0.44, since)) * STEPS;
+    const raised = big ? Math.round(look) : 2 * Math.round(look / 2);
+    const dark = shade(x, z);
+    const gust = since > 0 ? 0.05 * Math.exp(-2.2 * since) * Math.sin(13 * since) : 0; // the wind under the cloth shakes the parasols
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(0.007 * Math.sin(1.1 * t + 3 * x) + gust * (kind < 4 || kind === FIRST_ROW ? 1 : 0.25));
+    if (flip) ctx.scale(-1, 1);
+    const draw = (night) => ctx.drawImage(guestPicture(kind, raised, night, big ? 3 : 1), -w / 2, -w + (14 / CELL) * w, w, w);
+    if (dark < 1) draw(0);
+    if (dark > 0) {
+      ctx.globalAlpha *= dark;
+      draw(1);
     }
+    ctx.restore();
   }
-  yours();
+  upTo(-Infinity);
 }
 
 // ── the banner of five weeks. Metres along the cloth, its beginning at 0 ──
@@ -635,12 +737,18 @@ const greatCloth = () => art('great banner', letters().long * BIG.px, BIG.high *
   c.scale(BIG.px, BIG.px);
   const h = BIG.high;
   form(c, (q) => q.rect(0, 0, long, h), '#ffeecb', sh(0, h + 2, 0, h * 0.45, '#e0a679', 0.65), sh(0, -1, 0, h * 0.2, '#ffffff', 0.8));
-  const random = prng(12);
-  for (let x = 5; x < long; x += 6 + 5 * random()) { // folds
+  for (const x of folds()) {
     form(c, [[x - 2.6, 0], [x, 0], [x + 0.6, h], [x - 2, h]], null, sh(x + 0.2, 0, x - 2.4, 0, '#dca67e', 0.42));
     form(c, [[x, 0], [x + 1.6, 0], [x + 2.2, h], [x + 0.6, h]], null, sh(x, 0, x + 1.6, 0, '#ffffff', 0.7));
   }
 }, 1);
+/** The metres along the cloth where it has a fold */
+const folds = memo.bind(null, 'folds of the great banner', () => {
+  const random = prng(12);
+  const list = [];
+  for (let x = 5; x < letters().long; x += 6 + 5 * random()) list.push(x);
+  return list;
+});
 const greatWords = () => art('words of the great banner', letters().long * BIG.px, BIG.high * BIG.px, (c) => {
   c.scale(BIG.px, BIG.px);
   for (const { text, x, y, look, dot, day } of letters().list) {
@@ -672,30 +780,32 @@ const along = (keys, t) => {
   const [u2, u3] = [u * u, u * u * u];
   return (2 * u3 - 3 * u2 + 1) * v0 + (u3 - 2 * u2 + u) * long * tangent(i) + (3 * u2 - 2 * u3) * v1 + (u3 - u2) * long * tangent(i + 1);
 };
-/** How far away it hangs, in metres from the last camera: it drifts towards us and is largest at FIVE WEEKS */
-const away = (t, p) => mix(mix(mix(45, 40, lin(p.if, p.good, t)), 26.5, smooth(p.can - 0.3, p.five + 0.1, t)), 50, smooth(p.most - 0.55, p.most + 0.75, t));
+/** How far out over the sea it hangs, in metres: it drifts towards us and is largest at FIVE WEEKS */
+const away = (t, p) => mix(mix(mix(49.6, 44.6, lin(p.if, p.good, t)), 31.1, smooth(p.can - 0.3, p.five + 0.1, t)), 50, lowers(t, p));
+/** How high its lower edge hangs: down beside your chair we look up to it more steeply */
+const lowAt = (t, p) => mix(BIG.low - 3.7, BIG.low, lowers(t, p));
 /** Where the end of the cloth is on the screen: [x, y of its middle] */
 export function clothEnd(see, t, p) {
-  const [x, y] = see([letters().long - clothAt(t, p) + see.at[0], BIG.low + BIG.high / 2, away(t, p)]);
+  const [x, y] = see([letters().long - clothAt(t, p) + see.at[0], lowAt(t, p) + BIG.high / 2, away(t, p)]);
   return [x, y];
 }
 /** The line in the sky along which the cloth has flown: y at the screen place x */
-export const wayOfCloth = (see, x, t, p) => see.yh - (see.R * (BIG.low + BIG.high / 2 - see.at[1]) * Math.cos(clamp((x - see.cx) / see.R, -1.4, 1.4))) / (away(t, p) - see.at[2]);
+export const wayOfCloth = (see, x, t, p) => see.yh - (see.R * (lowAt(t, p) + BIG.high / 2 - see.at[1]) * Math.cos(clamp((x - see.cx) / see.R, -1.4, 1.4))) / (away(t, p) - see.at[2]);
 function greatBanner(ctx, see, t, p) {
   const goes = clothAt(t, p);
-  const z = away(t, p);
+  const [z, low] = [away(t, p), lowAt(t, p)];
   const { long } = letters();
   if (z - see.at[2] < 0.5) return;
-  const point = (b, up) => see([b - goes + see.at[0], BIG.low + up + (0.45 * Math.sin(b * 0.085 - t * 2.6) + 0.22 * Math.sin(b * 0.21 + t * 1.9)) * Math.min(1, b / 14), z]);
+  const point = (b, up) => see([b - goes + see.at[0], low + up + (0.45 * Math.sin(b * 0.085 - t * 2.6) + 0.22 * Math.sin(b * 0.21 + t * 1.9)) * Math.min(1, b / 14), z]);
   const reach = 9 * (z - see.at[2]); // what lies further out is thinner than a hair
   const [from, to] = [Math.max(0, goes - reach), Math.min(long, goes + reach)];
   if (to <= from) return;
   // the towing plane and its rope
   if (goes < 130) {
-    const nose = see([-26 - goes, BIG.low + 6.5, z]);
+    const nose = see([-26 - goes + see.at[0], low + 6.5, z]);
     if (nose[0] > -300 && nose[0] < W + 300 && nose[1] > -260) {
-      const [tail, a, b] = [see([-17.8 - goes, BIG.low + 6.4, z]), point(0, 0), point(0, BIG.high)];
-      const knot = see([-6 - goes, BIG.low + 6, z]);
+      const [tail, a, b] = [see([-17.8 - goes + see.at[0], low + 6.4, z]), point(0, 0), point(0, BIG.high)];
+      const knot = see([-6 - goes + see.at[0], low + 6, z]);
       for (const [q, r] of [[tail, knot], [knot, a], [knot, b]]) form(ctx, limb([q.slice(0, 2), r.slice(0, 2)], [1.3, 1.3]), rgba('#fff3da', 0.9));
       scaled(ctx, nose[0], nose[1], (nose[2] * 8.2) / 205, (c) => smallPlane(c, t, 5));
     }
@@ -748,23 +858,67 @@ function layPart(ctx, picture, steps, point) {
     ctx.restore();
   }
 }
-/** Where its shadow begins and ends on the sand, in metres to the side. In between everything lies in the shade */
-const shadowFrom = (t, p) => -clothAt(t, p) - 7;
-const shadowTo = (t, p) => shadowFrom(t, p) + letters().long + 4;
+// ── its shadow on the sand: cut like the cloth, a broad band with the same waves. In front of it and behind it the sun lies on the beach ──
+// v = 0 is the lower edge of the cloth, its shadow lies far from us, v = 1 the upper edge. The sun stands over the sea and a little to the right
+const SHADE = { far: 27.5, near: 9.4 };
+const lag = (v) => 5 + 3.4 * v;
+const flutter = (b, v, t) => (0.6 * Math.sin(b * 0.085 - t * 2.6) + 0.34 * Math.sin(b * 0.21 + t * 1.9) + 0.17 * Math.sin(b * 0.62 - t * 3.1)) * clamp(b / 14) * mix(2.4, 1, v);
+/** The place on the sand that the point (b metres along the cloth, v) keeps dark: [x, z] */
+const falls = (b, v, t, p) => [b - clothAt(t, p) - lag(v), mix(SHADE.far, SHADE.near, v) + flutter(b, v, t)];
+/** When the beginning of the shadow reaches the place x */
+const arrival = (x, p) => {
+  let [a, b] = [p.if - 1, p.if + 2];
+  for (let i = 0; i < 24; i++) {
+    const m = (a + b) / 2;
+    if (-clothAt(m, p) - 7 > x) a = m;
+    else b = m;
+  }
+  return b;
+};
+/** Its beginning sweeps in at 70 metres a second. So many metres of it are smeared, as our eyes would see it */
+const smear = (t, p) => { const goes = clothAt(t, p); return goes > 80 ? 0 : clamp((clothAt(t + 1 / 60, p) - clothAt(t - 1 / 60, p)) * 2.6, 0, 9); };
+/** How dark it is at the place (x, z) on the sand, 0 … 1 */
+function shadeAt(x, z, t, p) {
+  const v = clamp((SHADE.far - z) / (SHADE.far - SHADE.near));
+  const b = x + clothAt(t, p) + lag(v);
+  const { long } = letters();
+  if (b < -2 || b > long + 2) return 0;
+  const [far, near] = [SHADE.far + flutter(b, 0, t), SHADE.near + flutter(b, 1, t)];
+  return s2(lin(-1.2, 1.2 + smear(t, p), b)) * s2(lin(-1.2, 1.2, long - 5 * (1 - Math.abs(2 * v - 1)) - b)) * s2(lin(-0.5, 0.5, z - near)) * s2(lin(-1.2, 1.2, far - z));
+}
 function shadow(ctx, see, t, p) {
-  const [front, rear] = [shadowFrom(t, p), shadowTo(t, p)];
-  const zone = 50;
-  if (see.at[2] > zone - 1) return;
-  const near = see.at[2] + 0.7;
-  const line = (x) => Array.from({ length: 15 }, (_, i) => see([x, 0, mix(near, zone, (i / 14) ** 1.7)]).slice(0, 2));
-  const deep = zone - see.at[2];
-  const far = [];
-  for (let i = 0; i <= 50; i++) { const x = see.at[0] + deep * Math.tan(-1.52 + i * 0.0608); if (x > front && x < rear) far.push(see([x, 0, zone + 0.5 * Math.sin(x * 0.2)]).slice(0, 2)); }
-  if (!far.length) return;
-  const [left, right] = [line(front), line(rear)];
-  const open = rear > see.at[0] + 60; // its end is still far out to the right
-  const around = [...left, ...far, ...(open ? [[W + 80, see.yh + 3], [W + 80, H + 80]] : [...right].reverse()), [open ? W + 80 : right[0][0], Math.max(H + 80, right[0][1])], [Math.min(left[0][0], W + 80), H + 80]];
-  form(ctx, around, rgba('#5a3a9c', 0.72), sh(0, H + 60, 0, see.yh + 100, '#3a2280', 0.55));
+  if (see.at[2] > SHADE.far - 1.5) return;
+  const goes = clothAt(t, p);
+  const { long } = letters();
+  const spot = (b, v) => { const [x, z] = falls(b, v, t, p); return see([x, 0, Math.max(z, see.at[2] + 0.3)]).slice(0, 2); };
+  const edge = (v, from, to) => { // along the band at equal angles, so that it stays smooth out to the horizon
+    const deep = Math.max(0.3, mix(SHADE.far, SHADE.near, v) - see.at[2]);
+    const list = [from];
+    for (let angle = -1.545; angle <= 1.546; angle += 0.03) { const b = see.at[0] + deep * Math.tan(angle) + goes + lag(v); if (b > from && b < to) list.push(b); }
+    return [...list, to];
+  };
+  const across = (b, cut = 0) => Array.from({ length: 13 }, (_, i) => { const v = 1 - (1 - i / 12) ** 1.6; return spot(b - cut * (1 - Math.abs(2 * v - 1)), v); }); // from the far edge to the near one
+  const band = (from, to, cut = 0) => [...edge(1, from, to).map((b) => spot(b, 1)), ...across(to, cut).reverse(), ...edge(0, from, to).reverse().map((b) => spot(b, 0)), ...across(from)];
+  const violet = [rgba('#6242a8', 0.7), sh(0, H + 40, 0, see.yh + 60, '#3a2280', 0.42)];
+  const soft = smear(t, p);
+  form(ctx, band(soft, long, 5), ...violet);
+  if (soft > 0.2) for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.globalAlpha *= (i + 0.5) / 6;
+    form(ctx, band((soft * i) / 6, (soft * (i + 1)) / 6), ...violet);
+    ctx.restore();
+  }
+  // the cloth is thin: where it is doubled, at its hems and in its folds, the shadow is darker
+  const thick = ([x, z], metres) => { const d = Math.max(0.4, Math.hypot(x - see.at[0], z - see.at[2])); return Math.max(0.4, (0.5 * metres * see.R * see.at[1]) / d ** 2); };
+  for (const [v, metres] of [[0.045, 0.7], [0.965, 0.26]]) {
+    const line = edge(v, soft + 0.4, long - 0.4);
+    form(ctx, limb(line.map((b) => spot(b, v)), line.map((b) => thick(falls(b, v, t, p), metres)), line.length), rgba('#33207a', 0.4));
+  }
+  for (const b of folds()) {
+    const [x] = falls(b, 0.6, t, p);
+    if (Math.abs(x - see.at[0]) > 75 || b > long - 6 || b < soft + 2) continue;
+    form(ctx, [...across(b - 1.5), ...across(b + 0.2).reverse()], rgba('#33207a', 0.12));
+  }
 }
 
 /** 1.19 to 1.24 on the beach. camera = beachCamera(t, p) · behind() is drawn right after the sky */
@@ -772,7 +926,7 @@ export function beach(ctx, t, p, { see, back }, behind = null) {
   heaven(ctx, see, t);
   behind?.();
   sea(ctx, see, t);
-  const shade = (x) => s2(lin(-1.4, 1.4, x - shadowFrom(t, p))) * s2(lin(-1.4, 1.4, shadowTo(t, p) - x));
+  const shade = (x, z) => shadeAt(x, z, t, p);
   // what the first camera saw becomes small and stands out on the water
   const first = see([-30.8, 0, 122])[2] / (NEAR.R / 67.4);
   const anchor = (x, y, z0) => { const [sx, sy, k, d] = see([x, y, z0]); return { sx, sy, k, d }; };

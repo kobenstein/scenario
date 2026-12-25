@@ -5,7 +5,7 @@ Räume, damit es zusammengehört: Maschine = weicher, tiefer Schaufelton mit etw
 
 | Zeile · Wort | Versatz s | Filmzeit | Was klingt | Wo im Bild | Dauer s |
 |---|---|---|---|---|---|
-| 1.01 · Of * | -1.00 | 1:00.03 | Hunderte Zettel reißt es aus dem Kasten in einen Wirbel: trockenes Papier, leicht, viel Luft | Mitte, von nah nach überall | 1,2 |
+| 1.01 · Of * | -1.00 | 1:00.03 | Gut hundert Zettel fliegen aus dem Kasten und legen sich wie ein Kranz um die Scheibe, eine einzige ruhige Runde, dann weit nach außen: trockenes Papier, leicht, viel Luft, kein Flattern | Mitte, von nah nach überall | 1,2 |
 | 1.01 · Of | -0.15 | 1:00.88 | Das Papierrauschen wird Wasser: ein Bach fällt auf Holzschaufeln, nass, breit | Mitte, dann links oben | 1,2 |
 | 1.01 · course | +0.10 | 1:01.37 | Das Mühlrad läuft: altes Holz knarrt tief und langsam, darunter der weiche Ton der Scheibe | links, groß | 4,0 |
 | 1.01 · makes | +0.05 | 1:03.49 | Mehl rinnt in den Sack, feines trockenes Rieseln, der Stoff füllt sich | rechts unten, nah | 2,2 |
@@ -21,9 +21,9 @@ Räume, damit es zusammengehört: Maschine = weicher, tiefer Schaufelton mit etw
 | 1.06 · One | -0.50 | 1:16.80 | Vier Stühle rücken; die Kamera fällt vom Tisch auf Augenhöhe, eine Karte schnappt aus dem Filz in eine Hand | Mitte nach rechts | 1,3 |
 | 1.06 · see * | -0.12 | 1:19.41 | Das Cyan-Licht geht durch die Karten: ein weicher Schlag, der Schaufelton hebt sich | links unten nach rechts oben | 0,6 |
 | 1.06 · cards | +0.20 | 1:20.44 | Er reißt die Karten an die Brust: Pappe auf Stoff, ein kurzer Atem | rechts, nah | 0,5 |
-| 1.07 · Six * | -0.45 | 1:21.07 | Lampe um Lampe klickt an und läuft zum Horizont davon, jedes Klicken kleiner und ferner | von links nah nach Mitte fern | 1,3 |
+| 1.07 · Six * | -0.15 | 1:21.37 | Aus dem Nebel kommen Lampen, eine nach der anderen klickt an, die Reihe läuft zum Horizont davon; zwei Tische ziehen dicht an uns vorbei (1:21.7 und 1:22.2), bis der dritte stehen bleibt | von Mitte fern nach links nah | 1,0 |
 | 1.07 · lot | -0.05 | 1:22.46 | Viele Tische zugleich: gedämpftes Kartenmischen in dickem Nebel | Mitte, fern | 1,8 |
-| 1.08 · Brown | -0.65 | 1:23.64 | Wir fahren die Reihe entlang, eine Lampe nach der anderen zieht als weicher Wischer an uns vorbei | rechts und links | 1,4 |
+| 1.08 · Brown | -0.27 | 1:24.02 | Wir fahren die Reihe entlang, eine Lampe nach der anderen zieht als weicher Wischer an uns vorbei | links | 1,2 |
 | 1.08 · winter | -0.20 | 1:26.64 | Schritte auf Dielen, im Mantel, vier, ruhig; draußen dämpft Schnee alles | von rechts nach Mitte | 1,1 |
 | 1.08 · gave | -0.02 | 1:27.53 | Ein verpacktes Kartenspiel wird auf Holz abgelegt, leicht, Zellophan knistert | Mitte, nah | 0,4 |
 | 1.08 · new | +0.00 | 1:27.84 | Die neue Scheibe erwacht, größer und tiefer als die alte | Mitte | 1,2 |
@@ -44,8 +44,9 @@ Räume, damit es zusammengehört: Maschine = weicher, tiefer Schaufelton mit etw
 | 1.12 · machine | +0.00 | 1:45.80 | Eine Scheibe rollt über das Sideboard, schweres Rollen auf Holz; hinter ihr steht mit einem Glaston die erste Flasche | links | 0,8 |
 | 1.12 · again | +0.05 | 1:46.62 | Zweite Flasche, tieferer Glaston | Mitte links | 0,5 |
 | 1.12 · better | +0.05 | 1:47.48 | Dritte Flasche, noch größer und tiefer | Mitte rechts | 0,5 |
-| 1.12 · watching | +0.00 | 1:48.48 | Vierte Flasche, groß wie ein Fass; im Fernseher jubelt es | rechts | 0,9 |
-| 1.13 · stings * | +0.00 | 1:50.18 | Der Finger trifft die Spitze: ein kleiner heller Pieks, Zusammenzucken, Stoff | Mitte, ganz nah | 0,4 |
+| 1.12 · watching | +0.00 | 1:48.48 | Vierte Flasche, groß wie ein Fass; die Scheibe rollt rechts aus dem Bild, ihr Rollen verklingt; im Fernseher jubelt es | rechts | 0,9 |
+| 1.13 · stings * | +0.00 | 1:50.18 | Der Finger trifft die Spitze: ein kleiner heller Pieks wie ein Funke | Mitte, ganz nah | 0,3 |
+| 1.13 · stings | +0.12 | 1:50.30 | Die Hand fährt zurück und schüttelt sich aus, Stoff, ein kurzer Atem durch die Zähne | Mitte nach rechts, ganz nah | 1,0 |
 | 1.14 · On * | -0.45 | 1:51.71 | Das Spriet dreht sich und ist ein Bleistift; eine Zeitungsseite klappt darunter hoch, dünnes großes Papier | Mitte | 1,0 |
 | 1.14 · morning | +0.10 | 1:52.65 | Der Bleistift schwebt suchend, tippt zweimal aufs Papier | links, rechts, links | 1,8 |
 | 1.15 · alarm | -0.08 | 1:55.42 | Zwei Wecker rasseln, blechern, klein, genau gleichzeitig | links und rechts | 0,45 |
@@ -71,7 +72,7 @@ Räume, damit es zusammengehört: Maschine = weicher, tiefer Schaufelton mit etw
 | 1.20 · Since | -0.45 | 2:11.19 | Zweiter Doppeldecker zieht herein, sein Banner rollt ab, länger | rechts nach links | 1,2 |
 | 1.20 · jobs | -0.30 | 2:12.34 | Dritter, sein Tuch rollt und rollt | rechts nach links | 1,1 |
 | 1.21 · If * | -0.50 | 2:14.07 | Wir werden vom Steg zurückgerissen: ein langer Sog, die Motoren schrumpfen, ein riesiges Tuch schlägt über uns auf | nah nach überall | 1,0 |
-| 1.21 · pace * | +0.20 | 2:15.15 | Der Schatten läuft über den Strand: Badelärm und Möwen werden dumpf, als ginge eine Tür zu | rechts nach links | 1,6 |
+| 1.21 · pace * | -0.15 | 2:14.80 | Der Schatten des Tuchs fegt über den Strand: Badelärm und Möwen werden dumpf, als ginge eine Tür zu. Er liegt nur auf der Mitte, vor uns bleibt Sonne, also nicht ganz stumm | rechts nach links | 0,6 |
 | 1.21 · machine | +0.00 | 2:17.95 | Fünf Wochen werden abgezählt: feine Ticks für die Tage, fünf Klacks für die Wochen | links nach rechts über den ganzen Himmel | 2,6 |
 | 1.22 · don't | -0.10 | 2:22.19 | Ein Liegestuhl klappt zusammen, Holz und Leinen; ein Handtuch schlägt zweimal, Sand rieselt | Mitte rechts, nah | 1,0 |
 | 1.22 · vacation | +0.00 | 2:23.14 | Der Stuhl schleift durch den Sand davon, die Sonne und die Stimmen kommen zurück | Mitte nach rechts | 1,5 |
@@ -89,7 +90,8 @@ Räume, damit es zusammengehört: Maschine = weicher, tiefer Schaufelton mit etw
 | 1.28 · when * | +0.00 | 2:38.37 | Die Töpferscheibe läuft an, tief und rund; nasser Ton schleift und wächst | Mitte | 2,3 |
 | 1.28 · successor * | -0.10 | 2:39.94 | Die Glasur springt wie dünnes Eis, der Teller ist eine Scheibe aus Glas und Metall | Mitte oben | 0,7 |
 | 1.28 · better * | -0.10 | 2:41.01 | Sie hebt ab: Lichtstoß, ein heller voller Ton, Tontropfen fallen auf Dielen | Mitte | 0,9 |
-| 1.28 · nobody | +0.00 | 2:42.18 | Der Nachtwächter schnarcht einmal, die Katze seufzt im Schlaf | rechts und links unten | 1,4 |
+| 1.28 · nobody | +0.00 | 2:42.18 | Der Nachtwächter schnarcht einmal über seinem Tisch, die Katze seufzt im Schlaf | rechts und links unten | 0,9 |
+| 1.28 · awake | -0.07 | 2:43.11 | Seine Mütze rutscht ihm übers Gesicht: Wolle, ein Schnaufen, er schläft weiter | rechts unten | 0,4 |
 | 1.29 · At | -0.35 | 2:44.13 | Die Kamera geht durch die Wand in eine Halle aus Stein; die Scheibe öffnet sich zum Ring | Mitte | 0,9 |
 | 1.29 · Anthropic * | +0.25 | 2:44.89 | Der Ring rastet schwer in seine Halterung, Eisen in Stein | Mitte, groß | 0,5 |
 | 1.29 · At | +0.30 | 2:44.78 | Eine lange Stahlschiene gleitet von rechts vor den Ring, glatt und kühl, und sitzt mit einem Klack | rechts nach links | 1,1 |

@@ -6,7 +6,7 @@ import { bedAbove, darkLamp, POOL, rimOfLight, roomAbove } from './bed.mjs';
 import { turbine } from './machine.mjs';
 import { through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { yearColour, yearRing } from './ring.mjs';
+import { ringLight, yearColour, yearRing } from './ring.mjs';
 import { tiltedGround } from './tilt.mjs';
 
 // ── H.01 · the bed from above, the lamp goes out ──
@@ -129,16 +129,28 @@ function fromBehind(c, t, light = 1) {
   personF(c, FOOT.x, FOOT.y, FOOT.h, { t, back: 1, look: CAST.you, nod: 0.5, shade: 0.8 });
 }
 
+/** On “one” the tenth year is in: the ring gives once and its light flares up, over all ten hoops and on the wet ground. 0..1, over before the camera leaves */
+const packed = (t, s) => {
+  const since = t - landing(9, s);
+  return since <= 0 ? 0 : lin(0, 0.07, since) * Math.exp(-2.9 * since) * (1 - s2(lin(0.28, 0.58, since)));
+};
+/** 0..1 = how much year i still glows: from its own landing, and on “one” once more, when a wave of light runs from the tenth outwards through all of them */
+export const glows = (i, t, s) => {
+  const since = t - landing(9, s) - 0.02 * (9 - i);
+  const wave = since <= 0 ? 0 : 0.95 * lin(0, 0.05, since) * Math.exp(-4.6 * since);
+  return Math.max(Math.exp(-3.4 * Math.max(0, t - landing(i, s))), wave);
+};
 /** The ring with everything that has landed in it at time t, and (without `landed`) the years that are still on their way */
 function yearNow(c, t, s, { x = YEAR.x, y = YEAR.y, r = YEAR.r, gold = 1, squash = 1, glow, landed = false } = {}) {
   const inside = Array.from({ length: 10 }, (_, i) => t - landing(i, s));
   const years = inside.filter((since) => since >= 0).length;
-  const beat = inside.reduce((sum, since) => sum + (since > 0 ? 0.004 * ring(since, 5, 7) : 0), 0);
+  const beat = inside.reduce((sum, since, i) => sum + (since > 0 ? (i === 9 ? 0.021 : 0.004) * ring(since, i === 9 ? 3.4 : 5, 7) : 0), 0);
   yearRing(c, x, y, r * (1 + beat), {
     gold, squash, years, marks: s2(lin(2.45, 3.1, t)), glow: glow ?? 0.62 + 0.024 * years,
-    fresh: (i) => Math.exp(-3.4 * Math.max(0, inside[i])),
+    fresh: (i) => glows(i, t, s),
   });
   if (landed) return;
+  ringLight(c, x, y, r, 0.62 * packed(t, s));
   const far = farMachine(t, s);
   // those that are still on their way: out of the machine at the horizon, growing, a little too large at first
   inside.forEach((since, i) => {
@@ -187,7 +199,16 @@ function ringInTheWet(c, t, s, strength) {
 }
 export function year(ctx, t, s, { withRing = true, withYou = true, withMachine = true, mirror = withRing ? 1 : 0, lit = 1, gone = 0 } = {}) {
   const cam = yearCamera(t, s);
-  layer(ctx, cam, 0.35, (c) => plain(c, lit));
+  layer(ctx, cam, 0.35, (c) => {
+    plain(c, lit);
+    const flare = withRing ? packed(t, s) : 0;
+    if (flare <= 0) return;
+    c.save();
+    c.globalCompositeOperation = 'screen';
+    c.globalAlpha *= 0.55 * flare;
+    c.drawImage(nightGround(), -100, HORIZON);
+    c.restore();
+  });
   layer(ctx, cam, 0.5, (c) => { // the machine, far away
     const far = farMachine(t, s);
     if (withMachine && far.lit > 0) {
@@ -289,13 +310,15 @@ export const lampToMachine = {
       ctx.restore();
     }
     layer(ctx, yearCamera(t, next), 1, (c) => ringInTheWet(c, t, next, s2(lin(0.74, 0.97, u))));
-    // you stand there dark against the light first, then it falls on your back
-    const stands = s2(lin(0.5, 0.68, u));
+    // you stand there dark against the light first, then it falls on your back. Seen from above you are short, and you grow as the camera looks up
+    const stands = s2(lin(0.4, 0.7, u));
     if (stands > 0) {
       const lit = s2(lin(0.66, 0.96, u));
       const [footX, footY, footZoom] = inYear(FOOT.x, FOOT.y, 1);
       through(ctx, { x: FOOT.x, y: FOOT.y, r: 1 }, { x: footX, y: footY, r: footZoom }, (c) => {
-        c.globalAlpha *= stands;
+        c.translate(FOOT.x, FOOT.y);
+        c.scale(mix(0.7, 1, stands), stands);
+        c.translate(-FOOT.x, -FOOT.y);
         if (lit < 1) personF(c, FOOT.x, FOOT.y, FOOT.h, { t, back: 1, look: flatLook('#120d30'), nod: 0.5 });
         c.globalAlpha *= lit;
         if (lit > 0) fromBehind(c, t, lit);

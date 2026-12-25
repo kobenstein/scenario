@@ -3,12 +3,13 @@
 import {
   art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, mix, orb, P, prng, rgba, s2, scaled, sh, type, W, withUnit, xo,
 } from '../../../../bausatz/index.mjs';
+import { handShape, headF } from '../../../../bausatz/person-parts.mjs';
 import { turbine } from './machine.mjs';
 import { smooth, timesOf, through, zoomBetween } from './passage.mjs';
 import { natures, smoke, written } from './s1_smoke.mjs';
-import { MARK, eveningWithoutSmoke, smokePlan } from './s1_skywriting.mjs';
+import { MARK, eveningWithoutSmoke, nameplate, smokePlan } from './s1_skywriting.mjs';
 import { benchAt, benchBehind, benchFront, caliperPlan, discBecomesRing, ringIsLit } from './s1_caliper.mjs';
-import { reachS, step, turned, worn } from './s1_teile.mjs';
+import { step, turned } from './s1_teile.mjs';
 
 const TURN = 2 * Math.PI;
 export const potterPlan = (s) => {
@@ -176,37 +177,85 @@ function clayBody(c, t, turn, { profile, plate, falls }, lit, warm) {
 // ── the sleepers ──
 const WATCH = dress(['#2f3a86', '#ffc487', '#161b4e'], ['#b97f60', '#ffd3a0', '#5b3a4a'], { hair: '#241a3c' });
 const peakedCap = (c) => {
-  form(c, (q) => blob(q, [[-60, -52], [-66, -84], [-34, -112], [20, -116], [62, -96], [66, -62], [50, -50]]), '#232c70', sh(-70, 0, -20, 0, '#0f1440', 0.7), sh(80, -50, 40, -70, '#ffc487', 0.75));
-  form(c, limb([[-58, -52], [0, -42], [58, -50]], [9, 10, 9], 14), '#141a4c');
-  form(c, circlePts(46, -76, 9, 16), P.g2);
-  form(c, (q) => blob(q, [[34, -50, 1], [66, -50], [106, -22], [98, -10], [44, -26]]), '#10143e', sh(110, 0, 60, -30, '#ffc487', 0.5));
+  form(c, (q) => blob(q, [[-60, -52], [-66, -84], [-34, -112], [20, -116], [62, -96], [66, -62], [50, -50]]), '#3a48a6', sh(-70, 0, -10, 0, '#141a4c', 0.8), sh(80, -70, 30, -80, '#ffc487', 0.85));
+  form(c, limb([[-58, -52], [0, -42], [58, -50]], [9, 10, 9], 14), '#10143e');
+  form(c, circlePts(48, -78, 10, 16), P.g2);
+  form(c, (q) => blob(q, [[34, -50, 1], [66, -50], [112, -18], [102, -6], [44, -26]]), '#0d1136', sh(118, 0, 60, -30, '#ffc487', 0.7));
 };
+/** He sits on his chair and has sunk forward onto the table: head on his folded arms, the cap over his face */
 function watchman(c, t, p, lit) {
-  const [x, y, h] = [1694, 1014, 580];
-  const unit = h / 1000;
-  const breath = Math.sin(t * 1.55);
-  const sinks = smooth(p.awake - 0.05, p.awake + 0.2, t) * (1 - smooth(p.awake + 0.35, p.awake + 0.95, t)); // at AWAKE he only sinks a little deeper
+  const [x, y] = [1694, 1014]; // the floor under his hips
   const TOP = 792; // his table
-  // chair
+  const breath = Math.sin(t * 1.55);
+  const slips = smooth(p.awake - 0.07, p.awake + 0.26, t); // at AWAKE his cap slides deeper over his face, and he sinks a little
+  const sinks = 5 * smooth(p.awake - 0.02, p.awake + 0.4, t);
+  const [coat, warm, deep] = WATCH.coat;
+  const [skin, , skinDeep] = WATCH.skin;
   const wood = ['#6a4058', '#efb088', '#2c1744'];
-  form(c, limb([[x + 78, y], [x + 62, y - 170], [x + 108, y - 372]], [10, 11, 9], 20), wood[0], sh(x + 130, 0, x + 80, 0, wood[2], 0.8));
-  for (const up of [250, 306, 358]) form(c, limb([[x + 34, y - up - 4], [x + 96, y - up]], [8, 8]), wood[2]);
-  form(c, limb([[x - 96, y], [x - 88, y - 160]], [9, 10]), wood[2]);
-  form(c, (q) => q.roundRect(x - 104, y - 176, 194, 22, 6), wood[0], sh(0, y - 140, 0, y - 172, wood[2], 0.8));
-  // the far legs of the table
-  for (const [px, tone] of [[x - 350, wood[2]], [x - 112, wood[2]]]) form(c, limb([[px, y - 16], [px, TOP + 16]], [9, 10]), tone);
+  const cold = '#6fdcf2'; // the light of the new disc
+  const to = (dx, up) => [x + dx, y - up];
+  const line = (points, radii, tone, ...light) => form(c, limb(points.map(([dx, up]) => to(dx, up)), radii, 26), tone, ...light);
   const [lx, ly] = [x - 336, TOP + 2];
+  // the chair: its back stands free behind him
+  const post = (up) => 86 + 0.2 * Math.max(0, up - 150);
+  line([[post(0) - 40, 12], [post(150) - 40, 150], [post(372) - 40, 372]], [8, 8, 7], wood[2]);
+  for (const up of [244, 300, 354]) line([[post(up) - 40, up + 4], [post(up), up]], [8, 8], wood[2], sh(x + post(up) - 60, 0, x + post(up) + 10, 0, wood[0], 0.7));
+  line([[-34, 12], [-32, 150]], [8, 8], wood[2]);
+  // the far legs of the table
+  for (const dx of [-350, -112]) line([[dx, 16], [dx, 210]], [9, 10], wood[2]);
   halo(c, lx, ly - 70, 560, '#ffb35c', 0.66 + 0.02 * Math.sin(t * 7), { grain: 0.5 });
-  const pose = { t, look: WATCH, flip: true, sit: 1, lean: 0, bow: 1.0 + 0.016 * breath + 0.03 * sinks, nod: -0.7, l: 1, r: 0.1 + 0.35 * lit, shade: 0.85, dip: -3 * breath, turn: 1 };
-  const onTop = (dx, dy = -10) => [x - dx, TOP + dy];
-  reachS(c, x, y, h, pose, { far: { to: onTop(282, -22), bend: -1, palm: 0.1, size: 1 }, near: null });
-  scaled(c, x, y, unit, (q) => worn(q, pose, { head: peakedCap }), 0, true);
-  // the table and the arm that lies on it
-  form(c, [[x - 390, TOP - 6], [x - 78, TOP - 6], [x - 64, TOP + 12], [x - 404, TOP + 12]], '#8a5668', sh(0, TOP + 16, 0, TOP - 8, '#4a2a50', 0.7), orb(lx, TOP, 260, '#ffc98a', 0.8));
+  // legs: one bent under the chair, the other stretched out under the table
+  const trousers = ['#27306f', '#0f1338'];
+  line([[24, 178], [-122, 170], [-196, 40]], [32, 26, 16], trousers[1], sh(x - 240, 0, x - 150, 0, warm, 0.35));
+  form(c, (q) => blob(q, [to(-176, 34), to(-184, 8), to(-236, 2), to(-262, 22), to(-252, 34), to(-214, 46), to(-196, 58)]), '#0a0d28', sh(x - 268, y - 40, x - 214, y - 10, warm, 0.6));
+  line([[36, 180], [-130, 176], [-96, 34]], [36, 29, 18], trousers[0], sh(0, y - 140, 0, y - 196, trousers[1], 0.7), sh(x - 176, 0, x - 112, 0, warm, 0.55), sh(x + 60, 0, x - 30, 0, trousers[1], 0.8));
+  form(c, (q) => blob(q, [to(-74, 32), to(-74, 0, 1), to(-160, 0), to(-170, 14), to(-140, 28), to(-116, 44)]), '#0c102f', sh(x - 176, 0, x - 128, 0, warm, 0.6));
+  // the seat and the legs on our side
+  form(c, (q) => q.roundRect(x - 52, y - 166, 154, 18, 6), wood[0], sh(0, y - 142, 0, y - 164, wood[2], 0.8), sh(x - 60, 0, x + 10, 0, wood[1], 0.4));
+  line([[-44, 0], [-42, 152]], [9, 9], wood[0], sh(x - 30, 0, x - 46, 0, wood[2], 0.8));
+  // the table
+  form(c, [to(-390, 228), to(-78, 228), to(-64, 210), to(-404, 210)], '#8a5668', sh(0, TOP + 16, 0, TOP - 8, '#4a2a50', 0.7), orb(lx, TOP, 260, '#ffc98a', 0.8));
   form(c, (q) => q.rect(x - 404, TOP + 12, 340, 20), wood[0], sh(0, TOP + 40, 0, TOP + 14, wood[2], 0.9));
-  for (const px of [x - 384, x - 84]) form(c, limb([[px, y + 6], [px, TOP + 30]], [10, 11]), wood[0], sh(px + 14, 0, px - 4, 0, wood[2], 0.8), sh(px - 14, 0, px - 2, 0, wood[1], px < x - 200 ? 0.5 : 0.2));
-  reachS(c, x, y, h, pose, { body: false, near: { to: onTop(262, -13), bend: -1, palm: 0.05, thumb: 1, size: 1.05 } });
-  if (lit > 0) halo(c, x - 90, y - 300, 330, '#59d3ee', 0.3 * lit, { grain: 0.8 });
+  for (const dx of [-384, -84]) line([[dx, -6], [dx, 192]], [10, 11], wood[0], sh(x + dx + 14, 0, x + dx - 4, 0, wood[2], 0.8), sh(x + dx - 14, 0, x + dx - 2, 0, wood[1], dx < -200 ? 0.5 : 0.2));
+  form(c, (q) => q.ellipse(x - 190, TOP - 1, 128, 9, 0, 0, TURN), rgba('#1c0d38', 0.6));
+  // the far arm lies under his head
+  line([[-120, 268], [-168, 240], [-286, 242]], [26, 23, 17], deep, sh(x - 300, 0, x - 200, 0, warm, 0.5));
+  handShape(c, WATCH, x - 304, y - 239, Math.PI, 1, 0.62, 0);
+  // the body: bent round, it goes up and down with his breath
+  const b = 4.5 * breath - sinks;
+  const back = [[70, 149, 0], [72, 200, 0.2], [58, 256, 0.6], [18, 306, 1], [-40, 338, 1], [-98, 342, 0.8], [-146, 318, 0.6], [-156, 276, 0.4], [-120, 236, 0.1], [-86, 208, 0], [-76, 172, 0], [-62, 148, 0]];
+  const outline = (q) => blob(q, back.map(([dx, up, moves]) => to(dx, up + moves * b)));
+  form(c, outline, coat, sh(x + 124, y - 180, x - 30, y - 300, deep, 0.95), sh(0, y - 140, 0, y - 230, deep, 0.6), sh(x - 190, y - 300, x - 70, y - 262, warm, 0.7), sh(x - 120, y - 380, x - 60, y - 306, cold, 0.75 * lit));
+  c.save();
+  c.beginPath();
+  outline(c);
+  c.clip();
+  line([[-90, 184], [0, 178], [100, 186]], [9, 9, 9], '#0c102f'); // his belt
+  line([[-34, 336 + b], [-14, 262], [-12, 196]], [1.4, 2.6, 1.4], rgba('#0f1440', 0.7)); // the seam in the middle of his back
+  c.restore();
+  // keys on the belt: they swing with his breath
+  const [kx, ky] = to(40, 172);
+  scaled(c, kx, ky, 1, (q) => {
+    form(q, limb(Array.from({ length: 17 }, (_, i) => [13 * Math.sin((i / 16) * TURN), 14 - 13 * Math.cos((i / 16) * TURN)]), Array(17).fill(2.4), 34), P.g2);
+    for (const [dx, long] of [[-7, 34], [1, 40], [8, 31]]) { form(q, limb([[dx * 0.6, 25], [dx, 25 + long]], [2.6, 2.6]), P.g2, sh(10, 0, -6, 0, '#7a4a30', 0.7)); form(q, circlePts(dx * 0.7, 30, 5, 14), P.g2); }
+  }, 0.09 * Math.sin(t * 1.55 - 0.8));
+  // neck, head and cap
+  const [hx, hy] = to(-208, 296 + 0.5 * b);
+  form(c, limb([to(-120, 314 + 0.8 * b), [hx + 26, hy + 2]], [24, 21], 14), skin, sh(0, y - 280, 0, y - 316, skinDeep, 0.9));
+  line([[-104, 340 + 0.8 * b], [-140, 300 + 0.5 * b]], [15, 14], deep, sh(0, y - 370, 0, y - 316, cold, 0.6 * lit));
+  scaled(c, hx, hy, 0.66, (q) => {
+    q.rotate(-0.98 + 0.012 * breath);
+    headF(q, WATCH, 'short', -1, 0, { l: 0.95, r: 0.15 + 0.3 * lit });
+    q.translate(mix(3, -13, slips), mix(-4, 24, slips));
+    q.rotate(mix(0.46, -0.2, slips));
+    q.scale(-1, 1);
+    peakedCap(q);
+  });
+  // the near arm, folded in front of it
+  line([[-92, 306 + 0.6 * b], [-122, 254], [-262, 240]], [31, 28, 19], coat, sh(0, y - 222, 0, y - 262, deep, 0.85), sh(x - 292, 0, x - 200, 0, warm, 0.8), sh(x - 60, 0, x - 116, 0, deep, 0.8), sh(x - 110, y - 350, x - 98, y - 296, cold, 0.5 * lit));
+  form(c, limb([to(-256, 260), to(-258, 221)], [3, 3]), deep);
+  handShape(c, WATCH, x - 283, y - 238, Math.PI, 1, 0.66, 1);
+  if (lit > 0) halo(c, x - 90, y - 300, 330, '#59d3ee', 0.2 * lit, { grain: 0.8 });
   // the lantern beside his head
   form(c, (q) => q.ellipse(lx, ly, 40, 6, 0, 0, TURN), rgba('#160b34', 0.6));
   form(c, [[lx - 30, ly - 4], [lx + 30, ly - 4], [lx + 24, ly - 96], [lx - 24, ly - 96]], '#ffd98f', orb(lx, ly - 40, 60, '#fff6dc', 1), sh(0, ly + 6, 0, ly - 50, '#f09a46', 0.6));
@@ -364,7 +413,15 @@ export const markToClay = {
     const evening = smokePlan(s);
     const back = s2(u);
     const seen = zoomBetween(PANE_SEEN, look(t, p), back);
-    workshop(ctx, t, p, seen, (c) => c.drawImage(stillEvening(evening), 0, 0, W, H));
+    const named = 1 - s2(lin(0.02, 0.4, u)); // in the small window his name could not be read any more: it goes on the way
+    workshop(ctx, t, p, seen, (c) => {
+      c.drawImage(stillEvening(evening), 0, 0, W, H);
+      if (named <= 0) return;
+      c.save();
+      c.globalAlpha *= named;
+      nameplate(c, t, evening, 0);
+      c.restore();
+    });
     meltingMark(ctx, t, p, NIGHT, seen);
   },
 };

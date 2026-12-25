@@ -118,7 +118,7 @@ function writer(ctx, t, p, shift) {
   reachS(ctx, x + shift, y, h, { t, look: CLARK, flip: true, l: 1, r: 0.15, shade: 0.9, wind: 0.55, lean: -0.1, nod: 0.24 * Math.sin(angle) - 0.02, turn: 1 }, { clark: true, near: { to: hand, bend: 1, palm: Math.atan2(hand[1] - (y - 0.758 * h), -(hand[0] - x - shift)), thumb: -1, size: 1.12 }, far: { to: null } });
 }
 /** His name on the dark hill */
-function nameplate(ctx, t, p, shift) {
+export function nameplate(ctx, t, p, shift) {
   const on = lin(p.clark - 0.12, p.clark + 0.3, t);
   if (on <= 0) return;
   ctx.save();
@@ -336,12 +336,12 @@ function rings(ctx, t, p) {
   label('NEXT YEAR', BIG.x, p.next);
 }
 
-/** The evening on the hill once the question mark is there, without the smoke: seen again through a window */
+/** The evening on the hill once the question mark is there, without the smoke and without his name: seen again through a window */
 export function eveningWithoutSmoke(ctx, t, p) {
   const hour = hourAt(t, p, 1);
   evening(ctx, t, p, 1, 0, Math.max(0, hour - 1));
   land(ctx, t, p, 0);
-  writerBehind(ctx, t, p, 0);
+  writerBehind(ctx, t, p, 0, false);
 }
 const hourAt = (t, p, pan) => (pan <= 0 ? 0 : s2(lin(0.1, 0.9, pan)) + 0.62 * s2(lin(p.sleep, p.quote[0], t)) + 0.3 * s2(lin(p.why - 0.6, p.end, t)));
 /** 1.19 to 1.27 */
@@ -366,10 +366,10 @@ export function july(ctx, t, s) {
     writerBehind(ctx, t, p, shift);
   }
 }
-function writerBehind(ctx, t, p, shift) {
+function writerBehind(ctx, t, p, shift, named = true) {
   if (HILLMAN.x - 400 + shift > W + 100) return hill(ctx, shift);
   writer(ctx, t, p, shift);
   hill(ctx, shift);
-  nameplate(ctx, t, p, shift);
+  if (named) nameplate(ctx, t, p, shift);
 }
 void [blob, scaled];

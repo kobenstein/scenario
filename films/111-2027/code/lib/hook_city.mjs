@@ -24,7 +24,7 @@ export function cityPlan(s) {
     leaves: w('waiting') - 0.35, arrives: w('from the tower') + 0.35,
     strokes: [w('three') - 0.05, w('three') + 0.14, w('words') - 0.07],
     words: [w('cleared') - 0.06, w('to land') - 0.05, w('land', 0) - 0.02],
-    lights: w('to land') + 0.2, tips: s.r('H.13') - 0.85, above: s.r('H.13') + 0.45,
+    lights: w('to land') + 0.2, tips: s.r('H.13') - 0.54, above: s.r('H.13') + 0.73, // LAND is the last word on the glass and wants to be read before we tip over
   };
 }
 

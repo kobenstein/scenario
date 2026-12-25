@@ -1,6 +1,6 @@
 // 3.52 and 3.53 · What ran along the top of the wall is a road made of gold, without an exit. It passes over your roof, and only its shadow comes down to you.
 import {
-  art, clamp, form, H, halo, limb, lin, memo, mix, P, plate, prng, rgba, sh, W, widthOf,
+  art, clamp, form, H, halo, kf, limb, lin, memo, mix, P, plate, prng, rgba, sh, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { layOn } from './mill.mjs';
@@ -27,13 +27,17 @@ export function roadPlan(s) {
   const w = (phrase, from) => s.T.G(phrase, 0, from);
   return {
     a, comes: w('in', a), goes: w('out', a), none: w('none', a), stops: w('stops', a), house: w('house', a),
-    b, fast: w('fast part', b), us: w('us', b), what: w('what', b), need: w('need', b), you: w('you', b + 3), end: b + 6.5,
+    b, fast: w('fast part', b), us: w('us', b), what: w('what', b), any: w('anybody', b), need: w('need', b), you: w('you', b + 3), end: b + 6.5,
   };
 }
 
 // ── two places to look from, and the ways between them ──
 const HIGH = { at: [-12, 20, -13], yaw: -0.95, pitch: -0.3, cy: 494 };
-const DOWN = { at: [HERE[0], 1.45, HERE[2] - 4.8], yaw: 0, pitch: 0, cy: 708 };
+const FAR = 6; // metres from you, where the camera arrives
+const CLOSE = 0.83; // and where it ends: the sign fills the picture
+const DOWN = { at: [HERE[0], 1.45, HERE[2] - FAR], yaw: 0, pitch: 0, cy: 742 };
+const LIFTED = 0.56; // so high you hold the sign out to us, see withSign()
+const SIGN_Y = TALL * mix(0.43, 0.72, LIFTED); // metres above the ground: its middle
 const cameraAt = ({ at, yaw, pitch, cy }) => eye({ at, yaw, pitch, f: 1250, cy, near: 0.3 });
 const between = (a, b, u, rise = u) => ({ at: [mix(a.at[0], b.at[0], u), mix(a.at[1], b.at[1], rise), mix(a.at[2], b.at[2], u)], yaw: mix(a.yaw, b.yaw, u), pitch: mix(a.pitch, b.pitch, u), cy: mix(a.cy, b.cy, u) });
 /** 3.52: it goes slowly on along the road */
@@ -42,8 +46,13 @@ const highNow = (t, p) => {
   const closer = smooth(p.none - 0.3, p.house + 0.7, t);
   return { at: [HIGH.at[0] - 0.4 * u - 2.6 * closer, HIGH.at[1] - 0.1 * u - 2.6 * closer, HIGH.at[2] - 0.1 * u - 1.4 * closer], yaw: HIGH.yaw - 0.03 * closer, pitch: HIGH.pitch - 0.02 * closer, cy: HIGH.cy };
 };
-/** 3.53: very slowly closer to you */
-const downNow = (t, p) => ({ ...DOWN, at: [DOWN.at[0], DOWN.at[1], DOWN.at[2] + 0.045 * Math.min(6.5, t - p.b)] });
+/** 3.53: it stands with you in the shadow, then, with the question, it goes to the empty line of your sign. Every frame the picture grows by the same share */
+const downNow = (t, p) => {
+  const u = smooth(p.what - 0.2, p.you + 0.78, t);
+  const far = FAR - 0.045 * Math.min(6.5, t - p.b);
+  const deep = far * (CLOSE / far) ** u;
+  return { ...DOWN, at: [HERE[0], SIGN_Y + (DOWN.at[1] - SIGN_Y) * (1 - u) * (deep / far), HERE[2] - deep], cy: mix(DOWN.cy, 500, u) };
+};
 
 // ── drawing on planes that go past the lens ──
 /** A flat piece of the world, cut off in front of the lens: its corners on the screen */
@@ -67,8 +76,8 @@ const strip = (ctx, see, [z0, y0], [z1, y1], colour, ...steps) => flat(ctx, see,
 
 // ── land and sky ──
 const PATH = [HERE[0] - 1, HERE[0] + 1];
-const LAND = ['#e4ae69', '#d99a5f', '#eec084', '#cf8d5c', '#e9b878'];
-const sky = () => memo('road sky', () => plate(W + 120, 900, (x, y) => clamp((y / 880) ** 1.7 + 0.1 * Math.exp(-(((x - 700) / 700) ** 2)) - 0.05), [[0, '#6b5cb8'], [0.35, '#b886b8'], [0.62, '#f0ad92'], [0.84, '#ffd796'], [1, '#fff3cf']], { grain: 0.18, step: 6, seed: 521 }));
+const LAND = ['#c17e4e', '#b06c48', '#cf9159', '#a05d40', '#c88850']; // clearly darker than the road, so that the gold is the brightest thing there is
+const sky = () => memo('road sky', () => plate(W + 120, 900, (x, y) => clamp((y / 880) ** 1.7 + 0.1 * Math.exp(-(((x - 700) / 700) ** 2)) - 0.05), [[0, '#443a9a'], [0.32, '#8b5a9e'], [0.58, '#da8180'], [0.82, '#ffb978'], [1, '#ffe6ae']], { grain: 0.18, step: 6, seed: 521 }));
 const TREES = [['#2a2468', '#3a3288', '#4d3f9c', '#7a5aa8', '#e0a070'], ['#33286e', '#44368c', '#5c469c', '#9a6aa0', '#f0b878']];
 const treePicture = (kind) => art(`road tree ${kind}`, 420, 460, (c) => {
   form(c, (q) => q.rect(199, 300, 22, 150), '#4a3d94', sh(224, 0, 206, 0, '#241d62', 0.85), sh(196, 0, 206, 0, '#c79aa0', 0.7));
@@ -99,16 +108,16 @@ const FRONT_TREES = [{ x: -56, z: -21, high: 6.4, kind: 0 }, { x: -68, z: -18.5,
 function land(ctx, see) {
   const horizon = see([see.at[0] + 1e5 * Math.sin(see.yaw), see.at[1], see.at[2] + 1e5 * Math.cos(see.yaw)])[1];
   ctx.drawImage(sky(), -60, horizon - 890);
-  form(ctx, (c) => c.rect(-60, horizon - 2, W + 120, 12), '#fff2cc');
+  form(ctx, (c) => c.rect(-60, horizon - 2, W + 120, 12), '#ffe2a4');
   form(ctx, (c) => c.rect(-60, horizon + 8, W + 120, Math.max(10, H - horizon + 80)), LAND[0]);
   for (let row = 0; row < 9; row++) for (let i = 0; i < 12; i++) { // fields like a quilt
     const [x0, z0] = [-190 + i * 24 + (row % 2) * 9, -34 + row * 17];
     const inset = 0.35;
     flat(ctx, see, [[x0 + inset, 0, z0 + inset], [x0 + 24 - inset, 0, z0 + inset], [x0 + 24 - inset, 0, z0 + 17 - inset], [x0 + inset, 0, z0 + 17 - inset]], LAND[Math.floor(5 * chance(i, row, 5))]);
   }
-  form(ctx, (c) => c.rect(-60, horizon - 2, W + 120, H), null, sh(0, horizon + 4, 0, horizon + 190, '#fff2cc', 1));
+  form(ctx, (c) => c.rect(-60, horizon - 2, W + 120, H), null, sh(0, horizon + 4, 0, horizon + 170, '#ffdc98', 1));
   const origin = see([-6000, 0, 0]);
-  if (origin[3] > 1) halo(ctx, origin[0], horizon, 620, '#ffffff', 0.8, { flat: 0.5, grain: 0.4 }); // there the road comes from
+  if (origin[3] > 1) halo(ctx, origin[0], horizon, 520, '#fff3cf', 0.8, { flat: 0.5, grain: 0.4 }); // there the road comes from
   // the path from your garden under the road into the light
   flat(ctx, see, [[PATH[0], 0, -60], [PATH[1], 0, -60], [PATH[1], 0, 240], [PATH[0], 0, 240]], '#fff0c6', sh(0, horizon + 260, 0, horizon + 60, '#f6cf8c', 0.6));
   return horizon;
@@ -317,21 +326,24 @@ function house(ctx, see, t) {
   halo(ctx, at[0], at[1] - 3.6 * at[2], 3.6 * at[2], '#ffb257', 0.28, { grain: 0.4 });
 }
 /** You in the shadow, from the front, with the golden sign in both hands */
-function yourself(ctx, see, t, { nod = 0, lift = 0.56, glint = 0 } = {}) {
+function yourself(ctx, see, t, { nod = 0, turn = 0, lift = LIFTED, glint = 0 } = {}) {
   const [x, y, k, deep] = see(HERE);
-  if (deep < 1) return;
+  if (deep < 0.4) return;
   const h = TALL * k;
   if (h < 130) { // small, from above: a little shorter
-    withSign(ctx, x, y, h, { t, lift: 0.4, size: 0.62, sign: { glow: 1, lit: 0.9, words: false }, l: 0.9, r: 0.2 });
+    withSign(ctx, x, y, h, { t, lift: Math.min(0.4, lift), size: 0.62, sign: { glow: 1, lit: 0.9, words: false }, l: 0.9, r: 0.2 });
     halo(ctx, x, y - 0.5 * h, 1.1 * h, P.g2, 0.5, { grain: 0.4 });
     return;
   }
-  withSign(ctx, x, y, h, { t, lift, size: 0.62, nod, sign: { glow: 0.55, lit: 0.8, from: -1 }, l: 0.75, r: 0.55, hair: 'short' });
-  if (glint > 0 && glint < 1) { // a light runs along the empty line
+  withSign(ctx, x, y, h, { t, lift, size: 0.62, nod, turn, sign: { glow: 0.55, lit: 0.8, from: -1 }, l: 0.75, r: 0.55, hair: 'short' });
+  if (glint > 0 && glint < 1) { // a light looks for something on the empty line, from its beginning to its end
     const wide = 0.62 * h;
     const middle = y + mix(-430, -720, lift) * (h / 1000);
     const u = wide / 460;
-    halo(ctx, x + mix(-170, 170, glint) * u, middle + 74 * u, 34 * u, '#ffffff', 0.95 * Math.sin(Math.PI * glint), { grain: 0 });
+    const at = [x + mix(-184, 184, glint) * u, middle + 74 * u];
+    const a = Math.min(1, 6 * glint, 6 * (1 - glint));
+    halo(ctx, ...at, 58 * u, '#fff3c0', 0.6 * a, { flat: 0.5, grain: 0.1 });
+    halo(ctx, ...at, 26 * u, '#ffffff', a, { flat: 0.6, grain: 0 });
   }
 }
 
@@ -345,7 +357,13 @@ export function neededFor(ctx, t, s, show = {}) {
   const p = roadPlan(s);
   world(ctx, show.see ?? cameraAt(downNow(t, p)), t, { standing: standingNow(t, p), ...show });
 }
-const standingNow = (t, p) => ({ nod: -0.55 * smooth(p.what - 0.1, p.what + 0.4, t) * (1 - smooth(p.need - 0.1, p.need + 0.4, t)), glint: lin(p.you + 0.1, p.you + 1, t) });
+/** First you look up at the edge where the gold rushes by, and your head goes with it. Then you look down at your sign, lift it and hold it out to us */
+const standingNow = (t, p) => ({
+  nod: kf(t, [[p.fast - 0.1, 0], [p.fast + 0.4, 0.85], [p.what - 0.25, 0.85], [p.what + 0.12, -0.6], [p.any + 0.1, -0.6], [p.need, 0.05]]),
+  turn: kf(t, [[p.fast + 0.1, 0], [p.fast + 0.55, -0.6], [p.us - 0.3, -0.5], [p.us + 0.3, 0.55], [p.what - 0.2, 0.5], [p.what + 0.12, 0.05], [p.any, 0]]),
+  lift: kf(t, [[p.what - 0.02, 0.14], [p.what + 0.42, LIFTED + 0.05], [p.what + 0.68, LIFTED]]),
+  glint: lin(p.need - 0.1, p.you + 0.7, t),
+});
 
 // ── 3.51 → 3.52 ──
 /** The camera rises over the upper edge of the wall: what shone behind it is a road of gold. */

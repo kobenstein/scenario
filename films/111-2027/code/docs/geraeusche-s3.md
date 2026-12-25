@@ -8,13 +8,14 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 |---|---|---|---|---|---|
 | 3.01 · You | +0.00 | 6:24.25 | Harter Schnitt aus der Eisenwarenhandlung in die Halle: Das kleine Zimmer bricht ab, ein riesiger kalter Raum steht da, zwei Stahlhälften gleiten an Ketten aufeinander zu | Mitte, riesig | 0,55 |
 | 3.01 · one * | +0.06 | 6:24.83 | Zwei Ringhälften aus Stahl schlagen unten ineinander, jede so groß wie ein Haus: ein tiefer, satter Schlag, der lange in der Halle steht | Mitte unten, riesig | 1,6 |
-| 3.02 · Outside | -0.42 | 6:25.25 | Die Kamera fährt zurück und die Halle geht auf: Ketten, Werkzeug sehr fern, hoher kalter Raum | Mitte nach überall | 1,8 |
-| 3.02 · Boston | -0.07 | 6:26.00 | Das letzte Stück des Rings schwebt an einem goldenen Kranhaken herein: Seile knarren, oben brummt eine Winde. Ganz vorn winkt jemand es mit dem Arm ein, Handschuh und Ärmel | Mitte rechts oben; vorn rechts nah | 2,0 |
-| 3.02 · furnace * | +0.05 | 6:28.26 | Es rutscht in die Lücke, der Ring ist zu: Stahl auf Stahl, tiefer und runder als der erste Schlag, Funken prasseln auf den Hallenboden, die Leute machen einen kleinen Hopser | Mitte rechts oben, riesig | 1,5 |
+| 3.02 · Outside | -0.60 | 6:25.07 | Gleich nach dem Schlag fährt die Kamera zurück und die Halle geht auf: Ketten, Werkzeug sehr fern, hoher kalter Raum | Mitte nach überall | 1,5 |
+| 3.02 · Boston | +0.10 | 6:26.17 | Das letzte Stück des Rings schwebt groß von rechts an einem goldenen Kranhaken herein: Seile knarren, oben brummt eine Winde. Ein Scheinwerfer am Kran geht mit. Ganz vorn am Geländer winkt eine Frau das Stück mit beiden Armen heran, Handschuhe und Ärmel | rechts oben nach Mitte; vorn rechts nah | 2,0 |
+| 3.02 · furnace * | +0.05 | 6:28.26 | Es rutscht in die Lücke, der Ring ist zu: Stahl auf Stahl, tiefer und runder als der erste Schlag, Funken prasseln auf den Hallenboden, die Leute machen einen kleinen Hopser. Vorn klatschen zwei Handschuhe über dem Kopf zusammen | Mitte rechts oben, riesig; der Klatscher vorn rechts nah | 1,5 |
 | 3.02 · furnace | +0.45 | 6:28.66 | Die Seile schnappen los, der Haken fährt hoch und aus dem Bild; die heißen Fugen ticken beim Abkühlen | rechts oben nach oben | 0,9 |
+| 3.02 · furnace | +0.67 | 6:28.88 | Die Leute räumen den Platz vor dem Ring: Schritte auf Hallenboden, Leitersprossen, bis 6:30.4 | Mitte nach links und rechts, fern | 1,5 |
 | 3.02 · twenty | +0.00 | 6:29.21 | Die ersten beiden Ziffern am Kranträger gehen an, ein Relais, warmes Glühen | links oben | 0,3 |
 | 3.02 · twenty-seven | +0.00 | 6:29.47 | Die letzten beiden, dasselbe Relais eine Spur höher | links oben | 0,3 |
-| 3.02 · is | -0.03 | 6:30.22 | Drei Arbeitslampen gehen nacheinander aus, drei schwere Schalter (6:30.22, 6:30.48, 6:30.74). Danach hält die Halle die Luft an: ein halber Atemzug fast ohne Ton | links oben, rechts oben, links unten | 1,0 |
+| 3.02 · is | -0.03 | 6:30.22 | Drei Arbeitslampen gehen nacheinander aus, drei schwere Schalter (6:30.22, 6:30.48, 6:30.74), zuletzt bei 6:30.76 der Scheinwerfer am Kran, der schwerste von allen. Danach hält die Halle die Luft an: ein halber Atemzug fast ohne Ton | links oben, rechts oben, links unten, dann oben | 1,0 |
 | 3.02 · light * | +0.05 | 6:31.28 | Der Ring zündet: ein weicher tiefer Stoß, dann ein sonniges, sattes Brausen, irgendwo klirrt loses Blech | Mitte, groß | 1,0 |
 | 3.02 · ten | +0.10 | 6:32.30 | Zehn Lichtschlitze gehen nacheinander aus, zehn gedämpfte Klacks im gleichen Abstand (0,13 s), das Brausen wird mit jedem kürzer | rund um den Ring | 1,3 |
 | 3.02 · seconds | +0.66 | 6:33.25 | Flug an die Seite des Rings, zwei Schnitte im Stahl gehen auseinander: schweres Metall auf Stein | Mitte nach rechts | 1,25 |
@@ -43,20 +44,21 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.07 · hands | +0.82 | 6:58.06 | Die Kamera fährt zurück, aus dem Gips wird der Kopf eines riesigen Bolzens: ein ruhiger Luftzug, der Raum wird groß | Mitte nach überall | 1,35 |
 | 3.07 · hands | +1.48 | 6:58.72 | Die Messuhr kommt am Stahlseil herunter, das Seil schnurrt | oben nach Mitte links | 0,65 |
 | 3.08 · it * | +0.01 | 6:59.38 | Die Hand fängt sie: schwerer Stahl in Leder, sitzt | Mitte, nah | 0,35 |
-| 3.08 · took | -0.08 | 6:59.44 | Zwei Balken laufen genau gleich schnell: links blättern Spielkarten, rechts klackt Bolzen auf Bolzen, derselbe Takt | rechts | 3,1 |
+| 3.08 · took | -0.08 | 6:59.44 | Neun gleiche Schläge, etwa alle 0,33 s, der letzte bei 7:02.5. Oben rollt die Scheibe an neun Spielkarten entlang, jede klappt um: Karton. Unten rollt jemand auf einem Wagen an neun Bolzen entlang, an jeden tippt eine Messuhr: Stahl. Karte und Bolzen klingen immer zusammen | rechts, links nach rechts | 3,1 |
 | 3.08 · measured * | -0.12 | 7:02.40 | Der Bolzen wird golden, von der Hand aus in alle Richtungen: ein reiner heller Ton, der sich ausbreitet | Mitte links | 0,9 |
-| 3.08 · bolts | +0.40 | 7:03.40 | Hinein in die Messuhr: drei Stahlringe schieben sich unter ihr hervor, Stahl auf Stahl, jeder größer und eine Spur tiefer; dazu zwölf Ticks im Halbkreis, jeder ein Bolzen | Mitte nach außen | 0,72 |
-| 3.09 · Half | +0.02 | 7:03.98 | Der Zeiger steht, ein weicher Anschlag | Mitte | 0,35 |
-| 3.09 · them | +0.75 | 7:05.10 | Ein goldener Bolzen flammt auf und ist eine Stirnlampe; Luft zieht, der Raum wird ein Rohr aus Stahl | Mitte | 1,2 |
+| 3.08 · bolts | +0.30 | 7:03.30 | Hinein in die Messuhr: drei Stahlringe schieben sich unter ihr hervor, Stahl auf Stahl, jeder größer und eine Spur tiefer; dazu zwölf Ticks im Halbkreis, jeder ein Bolzen | Mitte nach außen | 0,66 |
+| 3.09 · Half | +0.10 | 7:04.06 | Der Zeiger steht, ein weicher Anschlag | Mitte | 0,35 |
+| 3.09 · them | +1.12 | 7:05.47 | Ein goldener Bolzen flammt auf und ist eine Stirnlampe; Luft zieht, der Raum wird ein Rohr aus Stahl | Mitte | 0,94 |
 | 3.10 · tried | +0.24 | 7:06.23 | Der Helm kommt vom Kopf: Riemen, Kunststoff, Haar | Mitte rechts, nah | 0,4 |
 | 3.10 · what | +0.25 | 7:07.25 | Er dreht den Helm um wie eine Schüssel; hinter ihm legt der Kollege Werkzeug auf Blech | Mitte | 0,4 |
 | 3.10 · all | +0.07 | 7:07.38 | Im Helm beginnt es zu leuchten, der Ofenton ganz klein und warm | Mitte unten | 0,95 |
 | 3.11 · Clip C4 | -0.41 | 7:08.33 | Der echte Film geht aus dem Helm auf, das Rohr öffnet sich in die echte Halle | Mitte nach überall | 0,95 |
 | 3.11 · Clip C4 | +0.54 | 7:09.28 | Unter dem echten Ton nichts | überall | 3,8 |
 | 3.12 · And | -0.88 | 7:13.06 | Gleich nach dem letzten echten Wort zieht sich das Bild in den Helm zurück und nimmt seinen Raumton mit, ein kurzer Sog; bis zur Stimme bleibt das stille Rohr | überall nach Mitte unten | 0,7 |
-| 3.12 · someone | -0.18 | 7:14.26 | Er zuckt mit den Schultern, dicker Stoff, ein halbes Lachen durch die Nase | Mitte | 0,6 |
-| 3.12 · works | +0.09 | 7:15.04 | Helm wieder auf, der Riemen klickt bei 7:15.52 | Mitte | 0,5 |
+| 3.12 · And | -0.03 | 7:13.91 | Helm wieder auf: Kunststoff, Haar, der Riemen klickt bei 7:14.40, im selben Moment geht seine Stirnlampe an | Mitte | 0,5 |
+| 3.12 · someone | +0.00 | 7:14.44 | Er zuckt mit beiden Schultern und öffnet die Hände: dicker Stoff, ein halbes Lachen durch die Nase | Mitte | 0,8 |
 | 3.12 · there * | +0.20 | 7:15.60 | Rückwärts aus dem Rohr: Schaufeln schließen sich vom Rand her, ein Triebwerk läuft an, immer tiefer und immer größer | Mitte nach überall | 2,15 |
+| 3.12 · there | +0.22 | 7:15.62 | Er dreht sich um und geht wieder an die Arbeit: zwei, drei Schritte auf Bohlen, schnell fern | Mitte | 0,9 |
 | 3.13 · biggest * | +0.39 | 7:17.47 | Das größte Flugzeug dreht ein und zieht über uns weg: kein Lärm, ein Tragen, das man im Bauch spürt; Dachziegel und Scheiben zittern | rechts nach links, über uns | 3,3 |
 | 3.13 · superintelligence | -0.12 | 7:20.31 | Siebzehn Fenster gehen der Reihe nach an, ein schneller leiser Lauf aus Glas | links nach rechts | 0,8 |
 | 3.13 · superintelligence * | +1.51 | 7:21.94 | Unter dem Rumpf geht eine Lampe an, ihr Strahl klappt auf wie ein Fächer | Mitte oben nach unten | 1,0 |
@@ -78,7 +80,8 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.18 · The | -0.07 | 7:35.88 | Ein Zettel landet auf der Tischplatte, die Kamera rückt nach rechts | rechts | 0,4 |
 | 3.18 · pinned * | +0.03 | 7:36.88 | Die Nadel sticht durch Papier in Holz, kurz und trocken | rechts, ganz nah | 0,25 |
 | 3.18 · comment | +0.91 | 7:38.10 | Die ganze Tischplatte fällt weg, Dosen und Papier stürzen in die Tiefe, nur die Nadel bleibt | Mitte nach unten | 1,05 |
-| 3.19 · why | +0.44 | 7:39.16 | Flugfeld vor Sonnenaufgang, sehr weit und leer; ein Holzhammer holt aus, der Ärmel streift den Mantel | Mitte | 1,6 |
+| 3.19 · why | +0.44 | 7:39.16 | Flugfeld vor Sonnenaufgang, sehr weit und leer; ein Holzhammer in zwei Händen, der Ärmel streift den Mantel | Mitte | 1,6 |
+| 3.19 · skip | +0.02 | 7:39.67 | Du setzt den Hammer an den untersten Klotz an und tippst: leises Holz auf Holz, bei 7:40.21 noch einmal, leiser. Ausgeholt wird erst nach „tower“ | Mitte unten | 0,7 |
 | 3.20 · doctor | +0.07 | 7:41.30 | Erster Schlag, Holz auf Holz: der unterste Klotz schießt nach links weg, der Turm sackt eine Stufe, zwei Lotsen machen einen Hopser | Mitte unten nach links | 0,6 |
 | 3.20 · signature | +0.07 | 7:42.16 | Zweiter Schlag, derselbe Klang eine Stufe höher, weil der Turm kürzer ist | Mitte unten nach links | 0,6 |
 | 3.20 · bolts * | +0.05 | 7:43.20 | Dritter Schlag, die Kanzel sitzt auf dem Boden: Glas scheppert kurz, Kaffee schwappt | Mitte unten | 0,6 |
@@ -99,29 +102,29 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.26 · I | -0.45 | 8:00.06 | Ihr Name rutscht als kleines Schild in die Ecke des Gesprächs, trocken wie ein Fingertipp auf Glas | links oben | 0,3 |
 | 3.26 · I | -0.06 | 8:00.45 | Er zuckt zusammen: Stuhl, Hemdstoff | rechts unten, nah | 0,35 |
 | 3.26 · no | +0.00 | 8:00.89 | Der Mond rückt in den Satz und ist das O von NO, ein kleiner runder Plopp | Mitte | 0,35 |
-| 3.27 · She | -0.12 | 8:02.35 | Der Anruf ist zu Ende: ein weicher Tropfen, das O geht auf, dahinter der dunkle Laden, links und rechts von ihr kommen die Regale; bei 8:02.70 schiebt sich die Ladentür davor, leise auf ihrer Schiene | Mitte, die Tür von rechts | 0,9 |
+| 3.27 · She | -0.50 | 8:01.97 | Der Anruf ist zu Ende: ein weicher Tropfen, das O geht auf, dahinter der dunkle Laden, links und rechts von ihr kommen die Regale; bei 8:02.30 schiebt sich die Ladentür davor, leise auf ihrer Schiene | Mitte, die Tür von rechts | 0,86 |
 | 3.27 · hands | +0.00 | 8:03.01 | Leere Handschuhe baumeln am Messinggriff, Stoff an Metall, zweimal, dann ruhig | Mitte rechts | 0,8 |
-| 3.27 · either | +0.79 | 8:04.30 | Einmal um die Scheibe herum, ihr Ton wandert von vorn nach hinten | im Halbkreis | 0,85 |
+| 3.27 · either | +0.90 | 8:04.41 | Einmal um die Scheibe herum, ihr Ton wandert von vorn nach hinten | im Halbkreis | 0,84 |
 | 3.28 · So * | +0.16 | 8:04.60 | Das Rollgitter geht hoch: Lamellen, eine Kette, mit jeder Lamelle ein Strich Morgen mehr | Mitte hinten | 2,1 |
 | 3.28 · comes | +0.00 | 8:08.19 | Schritte draußen auf Pflaster, ein Schlüsselbund | rechts | 0,8 |
 | 3.28 · unlocks * | +0.00 | 8:09.05 | Schlüssel im Schloss, der Riegel geht zurück | rechts, nah | 0,35 |
 | 3.28 · door | +0.00 | 8:09.60 | Die Ladenglocke, klein und hell; die Tür geht auf uns zu auf und die Straße kommt herein | Mitte rechts | 0,95 |
 | 3.28 · door | +0.60 | 8:10.20 | Um die Ecke des Raums, ein Streifen Licht läuft über die Wand | rechts nach links | 1,3 |
-| 3.29 · wanted | +0.18 | 8:11.02 | Runde 1: acht Punkte fallen in das Feld wie Murmeln auf ein Holzregal, das Regal schüttelt den Kopf, alle rollen hinaus | Mitte, dann nach rechts unten | 1,25 |
-| 3.29 · store | +0.16 | 8:11.40 | Kaia macht ein Foto, ein Klick | rechts | 0,15 |
-| 3.29 · more | +0.10 | 8:12.22 | Zweites Foto | rechts | 0,15 |
-| 3.29 · more | +0.20 | 8:12.32 | Runde 2, dasselbe Holz, eine Spur müder | Mitte | 1,25 |
-| 3.29 · but | +0.00 | 8:12.93 | FOR WEEKS: acht Holzbuchstaben fallen von oben auf die Bank, der erste landet bei 8:13.33, der letzte bei 8:13.69; danach wächst eine Pflanze hindurch, Blätter knistern im Zeitraffer | oben nach unten, links nach rechts | 2,6 |
-| 3.29 · weeks | +0.11 | 8:13.62 | Runde 3 | Mitte | 1,25 |
-| 3.29 · remember | -0.06 | 8:14.92 | Runde 4, das Kopfschütteln ist das deutlichste | Mitte | 1,25 |
+| 3.29 · store | +0.16 | 8:11.40 | Kaia macht ein Foto, ein Klick; das Bild fliegt an eine Schnur und hängt bei 8:11.90, eine Holzklammer | rechts, dann rechts oben | 0,6 |
+| 3.29 · more | +0.10 | 8:12.22 | Zweites Foto, derselbe Klick, die Klammer bei 8:12.72 | rechts, dann rechts oben | 0,6 |
+| 3.29 · online | +0.10 | 8:12.59 | Runde 1: acht Kugeln rollen von links aus Luna in das Regal und klacken aneinander wie Murmeln auf Holz. Das Regal schüttelt den Kopf (8:13.21 bis 8:13.57) und kippt, ab 8:13.45 rollen alle rechts hinaus und fallen Kaia vor die Füße, die letzte bei 8:14.27 | links nach Mitte, dann nach rechts unten | 1,7 |
+| 3.29 · for | -0.05 | 8:13.29 | FOR WEEKS: große Holzbuchstaben steigen hinter der Bank auf, WEEKS bei 8:13.46, am Ende ein kleiner Hüpfer auf Holz (bis 8:13.96); danach wächst eine Pflanze hindurch, Blätter knistern im Zeitraffer | Mitte unten, links nach rechts | 2,4 |
+| 3.29 · weeks | +0.38 | 8:13.89 | Runde 2, dasselbe Holz, eine Spur müder | links nach Mitte, dann nach rechts unten | 1,7 |
+| 3.29 · remember | +0.23 | 8:15.21 | Runde 3, das Kopfschütteln (8:15.83 bis 8:16.19) ist das deutlichste | links nach Mitte, dann nach rechts unten | 1,4 |
+| 3.29 · Instagram | -0.20 | 8:15.37 | INSTAGRAM · PASSWORD steigt über dem Regal auf, bis 8:15.80: Holz gleitet in eine Nut | Mitte | 0,43 |
 | 3.29 · password | +0.51 | 8:16.57 | Der letzte Punkt rollt zur Tür hinaus, auf der Straße wird er groß und schwer | Mitte nach rechts | 1,0 |
 | 3.30 · have | +0.45 | 8:17.60 | Kaia treibt die Scheibe wie einen Reifen die Steigung hinauf: Schritte auf Pflaster, ein Stöckchen tippt auf den Rand, schweres Rollen, ihr Atem wird kürzer | links nach rechts, bergauf | 3,8 |
 | 3.30 · Kaia | -0.10 | 8:20.42 | Das Straßenschild mit ihrem Namen dreht sich einmal um seinen Pfosten und pendelt aus, ein rostiges Quietschen | rechts, Mitte | 0,9 |
 | 3.31 · She | -0.12 | 8:21.46 | Die Scheibe stolpert, ihr Ton verschluckt sich, Zettel stieben auf | Mitte | 0,4 |
 | 3.31 · forgets * | +0.19 | 8:21.90 | Der große Zettel klatscht davor | Mitte, nah | 0,3 |
 | 3.31 · things | +0.77 | 8:22.98 | Sieben Tapetenbahnen rollen von oben über die Straße, von beiden Seiten zur Mitte: schweres Papier, sieben Mal derselbe Zug, dicht hintereinander | links und rechts nach Mitte | 0,57 |
-| 3.31 · things | +1.16 | 8:23.37 | Dabei drehen sich alle Zettel in der Luft um, der große als letzter, und hängen als Bilder an der Wand: Papier, dann elf kleine Nägel | überall | 0,55 |
-| 3.32 · us | +0.30 | 8:23.92 | Elf Bosse in ihren Rahmen: Zeitung, Telefonhörer, Kaffeelöffel, Gemurmel ohne ein verständliches Wort | links nach rechts verteilt | 1,8 |
+| 3.31 · things | +1.16 | 8:23.37 | Dabei drehen sich alle Zettel in der Luft um, der große als letzter, und hängen als Bilder an der Wand: Papier, dann zehn kleine Nägel | überall | 0,55 |
+| 3.32 · us | +0.30 | 8:23.92 | Zehn Bosse in ihren Rahmen: Zeitungspapier, ein Daumen auf dem Telefon, Schlürfen aus Bechern, Gemurmel ohne ein verständliches Wort | links nach rechts verteilt | 1,8 |
 | 3.32 · boss | +0.36 | 8:24.94 | Die Kamera geht die Wand entlang, das Gemurmel zieht vorbei | rechts nach links | 1,05 |
 | 3.33 · face | +0.00 | 8:26.31 | Im letzten Rahmen die Scheibe im Anzug: eine einzige Umdrehung, höflich leise | Mitte rechts | 0,7 |
 | 3.33 · face | +1.06 | 8:27.37 | In die Krawatte hinein, Seide wird Markisenstoff | Mitte | 1,0 |
@@ -134,7 +137,7 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.35 · Kaia | +0.85 | 8:34.70 | Durch das Loch, das ihre Form hat, ein ruhiger Zug Luft | Mitte | 1,15 |
 | 3.36 · lab | +0.08 | 8:35.86 | Eine große stille Halle im Winter; fünfzehn winzige Scheiben summen, jede in ihrem Laden, ein dünner Chor | Mitte, klein | 8,6 |
 | 3.36 · test * | +0.00 | 8:36.89 | Der lange Glasdeckel setzt auf: ein voller, runder Glaston, danach klingt der Chor wie unter Wasser | überall, dann nur innen | 1,5 |
-| 3.36 · test | +0.50 | 8:37.39 | Vier Hände lassen das Glas los, zwei Mäntel drehen sich um, Schritte gehen weg | links und rechts außen | 1,2 |
+| 3.36 · test | +0.24 | 8:37.13 | Vier Hände lassen die beiden Messingstangen des Deckels los, zwei Kittel drehen sich um, Schritte gehen hinaus (8:37.63 bis 8:38.4) | links und rechts, dann nach außen | 1,3 |
 | 3.37 · Fifteen | +0.12 | 8:38.07 | Die Kamera fliegt an das linke Ende der Reihe, ein weicher Zug dicht über Holz; der Chor kommt ganz nah, man hört einzelne Läden | Mitte nach links | 1,1 |
 | 3.37 · companies * | +0.71 | 8:39.15 | Fünfzehn Maschinen laufen der Reihe nach an, alle 0,1 s eine: ein kleiner Schalter, ein Hopser auf Holz, ein Schaufelton mehr; beim fünfzehnten ist der Chor voll | links nach rechts | 1,4 |
 | 3.37 · three | -0.45 | 8:40.18 | Eine kleine Sonne fährt auf ihrer Schiene über die Dächer, drei Tage in drei Zügen (je 0,86 s), ein Uhrwerk wie in einem Spielzeug | links nach rechts, dreimal | 2,6 |
@@ -152,7 +155,8 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.41 · Twice | -0.04 | 8:54.91 | Ein Klopfring wird golden, ein warmer Ton; der zweite bei 8:55.25, dazu zweimal Kragenstoff vom Nicken | Mitte links | 0,7 |
 | 3.41 · yes | -0.10 | 8:55.81 | 2 × YES, die beiden Töne zusammen | Mitte | 0,5 |
 | 3.41 · yes | +0.94 | 8:56.85 | Ein goldener Ring geht auf und wir fahren hindurch | Mitte | 0,85 |
-| 3.42 · laugh | +0.00 | 8:57.35 | Du lachst, kurz und freundlich; auf dem Tisch hüpfen fünfzehn Läden im Takt mit, Holz auf Holz | Mitte; vorn klein | 1,6 |
+| 3.42 · laugh | +0.00 | 8:57.35 | Du lachst aus vollem Hals, der Kopf fliegt zurück, dann krümmst du dich über den Glasdeckel | Mitte rechts, nah | 1,6 |
+| 3.42 · laugh | +0.50 | 8:57.85 | Dreimal die flache Hand auf den Glasdeckel (8:57.85, 8:58.21, 8:58.55), bei jedem Schlag hüpfen fünfzehn Läden, Holz auf Holz | Mitte; vorn klein | 0,95 |
 | 3.43 · it * | +0.00 | 8:59.22 | Zehn blaue Ringe fallen flach auf ein Dach, mit jedem ein Stockwerk: zehn Schläge (Abstand 0,112 s), jeder einen Schritt höher | Mitte nach oben | 1,2 |
 | 3.43 · ten | +0.15 | 8:59.55 | Der Glasdeckel springt in große klare Stücke, die liegen bleiben | Mitte nach außen | 0,8 |
 | 3.44 · machine | -0.06 | 9:00.60 | Der Tannenkranz setzt sich ganz oben auf den Turm: Nadeln, ein sehr fernes Glöckchen | Mitte oben | 0,4 |
@@ -184,7 +188,7 @@ Vier Orte: Ofen = Stahl, großer kalter Raum, links heiß, rechts still. Flugfel
 | 3.52 · goes | -0.14 | 9:31.66 | MONEY OUT: dasselbe Rauschen geht von uns weg, eine Spur tiefer | rechts vorn nach Mitte hinten | 1,6 |
 | 3.52 · stops | +0.00 | 9:33.72 | Nichts hält an: keine Bremse, kein Blinker. Unten der stille Garten | überall | 1,2 |
 | 3.52 · house | +0.51 | 9:34.99 | Wir sinken unter die Straße, das helle Rauschen wird zu einem dumpfen Rumpeln über dem Kopf, darunter fast nichts | oben, wird dumpf | 1,45 |
-| 3.53 · what | -0.10 | 9:38.04 | Du schaust auf das Schild herunter: Kragen, das Schild tickt einmal an einen Knopf | Mitte, nah | 0,4 |
-| 3.53 · need | -0.10 | 9:39.29 | Du schaust auf, ein Atemzug | Mitte, nah | 0,8 |
-| 3.53 · you * | +0.10 | 9:39.86 | Ein Lichtstreif läuft über die leere Linie: ein einziger feiner Ton, der nicht aufgelöst wird | Mitte, links nach rechts | 0,9 |
+| 3.53 · what | -0.02 | 9:38.12 | Du schaust auf das Schild herunter und hebst es mit beiden Händen hoch: Ärmel, Karton, die Schnur rutscht über den Kragen | Mitte, nah | 0,6 |
+| 3.53 · anybody | +0.10 | 9:38.78 | Du schaust auf, ein Atemzug; wir kommen dem Schild immer näher | Mitte, nah | 0,6 |
+| 3.53 · need * | -0.10 | 9:39.29 | Ein Licht läuft langsam über die leere Linie, sie füllt jetzt das Bild: ein einziger feiner Ton, der nicht aufgelöst wird, bis 9:40.46 | Mitte, links nach rechts | 1,17 |
 | 3.53 · for | +0.91 | 9:40.80 | Nichts mehr. Nur das Rumpeln über dir, das bis zur Werbepause leiser wird | oben | 1,05 |

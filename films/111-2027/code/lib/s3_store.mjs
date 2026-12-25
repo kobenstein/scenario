@@ -201,9 +201,9 @@ function bossPlate(c, x, y, lit) {
  * The room with its boss, 1920 × 1080. density = which painted size to take (share 0..1 between the small and the full one)
  * wide: the counter ends, and to the right of it one sees floor and door, as far as WIDE goes
  * boss 0..1 = light in the plate BOSS, disc = false leaves her out, tags = [luna, kaia] how far each tag is (null = not there), wake 0..1 = how fast and bright she is
- * light(c) draws light on the wall, behind everything that stands before it
+ * sink = so many px lower than usual she hangs · light(c) draws light on the wall, behind everything that stands before it
  */
-export function storeRoom(ctx, t, { full = 1, boss = 1, disc = true, wake = 1, tags = [null, null], plan = null, hung = true, wide = false, light = null } = {}) {
+export function storeRoom(ctx, t, { full = 1, boss = 1, disc = true, wake = 1, tags = [null, null], plan = null, hung = true, wide = false, sink = 0, light = null } = {}) {
   const both = (picture, x, y, w, h) => {
     if (full < 1) ctx.drawImage(picture(PANE.size), x, y, w, h);
     if (full <= 0) return;
@@ -217,7 +217,7 @@ export function storeRoom(ctx, t, { full = 1, boss = 1, disc = true, wake = 1, t
   light?.(ctx);
   if (hung) apron(ctx, HOOK.x + 12, HOOK.y + 14, 500, { swing: 0.012 * Math.sin(t * 1.1) + (tags[1] === null ? 0 : 0.05 * swingAfter(t, plan?.staff)), lit: '#c4f4fc', shade: '#7d5f9e' });
   if (disc) {
-    const float = 7 * Math.sin(t * 1.3);
+    const float = sink + 7 * Math.sin(t * 1.3);
     halo(ctx, LUNA.x, LUNA.y + float, LUNA.r * 1.9, P.c2, 0.6 * wake);
     turbine(ctx, LUNA.x, LUNA.y + float, LUNA.r, { turn: spin(t, -20, 1.1) + (plan ? spin(t, plan.machine - 0.1, 4.2, 0.8) : 4.2 * t), blur: 0.25 + 0.3 * wake, lit: 0.55 + 0.45 * wake, glow: 0.7 });
     if (tags[0] !== null) hang(ctx, t, LUNA.x - 16, LUNA.y + float + 128, 430, ['LUNA', 'BOSS'], plan?.luna);
@@ -244,24 +244,25 @@ const streetAt = (x) => 1126 - SLOPE * x;
 const skyFog = () => memo('store skyFog', () => plate(W + 160, H + 160, (x, y) => {
   const near = Math.hypot((x - 300) * 0.5, y - 520) / 900;
   return clamp(0.35 * clamp((620 - y) / 620) + 0.62 * near);
-}, [[0, '#fff3d8'], [0.14, '#ffdcb8'], [0.32, '#f9bfae'], [0.54, '#d7a4c6'], [0.78, '#a993d6'], [1, '#7f7fcb']], { grain: 0.16, step: 5, seed: 28 }));
+}, [[0, '#ffeec8'], [0.12, '#ffcf9e'], [0.27, '#f7a192'], [0.46, '#bf7cb0'], [0.74, '#7361b4'], [1, '#3d4699']], { grain: 0.16, step: 5, seed: 28 }));
 let fogSkyOnce;
 /** What rises out of the fog far away: the two towers of the bridge, and hills with houses */
 const beyond = () => art('store beyond', 1300, 700, (c) => {
+  const [steel, sunny, haze] = ['#7c5ba6', '#ffb48a', '#ee9f98'];
   // the bridge: towers with their crossbars, the cable between them
   for (const [x, k] of [[250, 1], [860, 0.62]]) {
-    for (const side of [-1, 1]) form(c, [[x + side * 34 * k - 11 * k, 620], [x + side * 30 * k - 8 * k, 640 - 520 * k], [x + side * 30 * k + 8 * k, 640 - 520 * k], [x + side * 34 * k + 11 * k, 620]], '#b795c8', sh(x - 60 * k, 0, x + 20 * k, 0, '#ffd2ae', 0.8), sh(0, 620, 0, 640 - 330 * k, '#f4c6bd', 0.95));
-    for (const up of [500, 410, 310, 200]) form(c, (q) => q.rect(x - 32 * k, 640 - up * k, 64 * k, 15 * k), '#b795c8', sh(x - 60 * k, 0, x + 20 * k, 0, '#ffd2ae', 0.7), sh(0, 620, 0, 640 - 330 * k, '#f4c6bd', 0.8));
+    for (const side of [-1, 1]) form(c, [[x + side * 34 * k - 11 * k, 620], [x + side * 30 * k - 8 * k, 640 - 520 * k], [x + side * 30 * k + 8 * k, 640 - 520 * k], [x + side * 34 * k + 11 * k, 620]], steel, sh(x - 60 * k, 0, x + 20 * k, 0, sunny, 0.8), sh(0, 620, 0, 640 - 330 * k, haze, 0.95));
+    for (const up of [500, 410, 310, 200]) form(c, (q) => q.rect(x - 32 * k, 640 - up * k, 64 * k, 15 * k), steel, sh(x - 60 * k, 0, x + 20 * k, 0, sunny, 0.7), sh(0, 620, 0, 640 - 330 * k, haze, 0.8));
   }
   const cable = (from, to, sag, count = 24) => Array.from({ length: count + 1 }, (_, i) => {
     const u = i / count;
     return [mix(from[0], to[0], u), mix(from[1], to[1], u) + sag * 4 * u * (1 - u)];
   });
   const [a, b] = [[250, 126], [860, 320]];
-  form(c, limb(cable(a, b, 150), Array(8).fill(3.4)), '#b795c8');
-  form(c, limb(cable([-40, 330], a, 40), Array(8).fill(3.4)), '#b795c8');
-  form(c, limb(cable(b, [1300, 470], 40), Array(8).fill(2.4)), '#b795c8');
-  for (const [x, y] of cable(a, b, 150, 30).slice(1, -1)) form(c, (q) => q.rect(x, y, 1.6, 560 - y), rgba('#b795c8', 0.6));
+  form(c, limb(cable(a, b, 150), Array(8).fill(3.4)), steel);
+  form(c, limb(cable([-40, 330], a, 40), Array(8).fill(3.4)), steel);
+  form(c, limb(cable(b, [1300, 470], 40), Array(8).fill(2.4)), steel);
+  for (const [x, y] of cable(a, b, 150, 30).slice(1, -1)) form(c, (q) => q.rect(x, y, 1.6, 560 - y), rgba(steel, 0.6));
 }, 1);
 const FRONT = { x: 534, right: 1734 };
 /** A house of this street: walls, cornice, a bay window. x0..x1, top = y of its roof edge */
@@ -279,7 +280,7 @@ function house(c, x0, x1, top, { wall, lit, shade, trim, dark, seed = 1, fog = 0
     form(c, (q) => q.rect(m - w / 2, y, w, h), random() > 0.72 ? '#ffd9a0' : dark, sh(m - w / 2, y, m + w / 2, y + h, '#9d8cd8', 0.5));
     form(c, (q) => { q.rect(m - 2.5, y, 5, h); q.rect(m - w / 2, y + h * 0.46, w, 5); }, trim);
   }
-  if (fog > 0) form(c, [[x0 - 20, streetAt(x0) + 30], [x0 - 20, top - 20], [x1 + 20, top - 20], [x1 + 20, streetAt(x1) + 30]], null, sh(0, streetAt(x0), 0, top + 60, '#f6cfc4', fog));
+  if (fog > 0) form(c, [[x0 - 20, streetAt(x0) + 30], [x0 - 20, top - 20], [x1 + 20, top - 20], [x1 + 20, streetAt(x1) + 30]], null, sh(0, streetAt(x0), 0, top + 60, '#d58fa6', fog));
 }
 /** The stripes of the awning: how many, and [base, lit, dark] of the light and of the violet ones */
 export const STRIPES = { count: 24, tones: [['#fbeedd', '#fffaf0', '#b79cc4'], ['#6a55b8', '#c9a4d8', '#33246e']] };
@@ -302,44 +303,45 @@ const front = (density) => art(`store front ${density}`, W + 160, H + 160, (c) =
   c.translate(80, 80);
   const { x, right } = FRONT;
   const { x: px, y: py, wide, high } = PANE;
-  form(c, [[x, streetAt(x) + 24], [x, -80], [right, -80], [right, streetAt(right) + 24]], '#8d76c6', sh(right + 20, 0, mix(x, right, 0.4), 0, '#4a3990', 0.7), sh(x - 20, 0, x + 300, 0, '#ffcbb0', 0.8), sh(0, 1100, 0, 700, '#4a3990', 0.5));
-  for (let y = -70; y < 90; y += 23) form(c, (q) => q.rect(x, y, right - x, 2), rgba('#4a3990', 0.4));
+  const [trim, dusk] = ['#cbb0d8', '#43348a']; // what is painted light, and the shadow on it
+  form(c, [[x, streetAt(x) + 24], [x, -80], [right, -80], [right, streetAt(right) + 24]], '#5d4aa4', sh(right + 20, 0, mix(x, right, 0.4), 0, '#2a1d6a', 0.8), sh(x - 20, 0, x + 260, 0, '#ffa48e', 0.75), sh(0, 1100, 0, 640, '#2a1d6a', 0.7));
+  for (let y = -70; y < 90; y += 23) form(c, (q) => q.rect(x, y, right - x, 2), rgba('#2a1d6a', 0.45));
   // the lower edge of a bay window on the first floor
-  form(c, [[714, -80], [1334, -80], [1334, -10], [1284, 26], [764, 26], [714, -10]], '#ead6e6', sh(1354, 0, 854, 0, '#7866b4', 0.8), sh(0, 30, 0, -20, '#7866b4', 0.6));
-  form(c, (q) => q.rect(774, -80, 500, 62), '#4b3f98', sh(774, -80, 1154, 0, '#b0a0e4', 0.5));
-  form(c, (q) => { for (const at of [932, 1108]) q.rect(at, -80, 8, 64); }, '#ead6e6');
+  form(c, [[714, -80], [1334, -80], [1334, -10], [1284, 26], [764, 26], [714, -10]], trim, sh(1354, 0, 854, 0, dusk, 0.85), sh(0, 30, 0, -20, dusk, 0.6));
+  form(c, (q) => q.rect(774, -80, 500, 62), '#32267c', sh(774, -80, 1154, 0, '#8d7ccc', 0.5));
+  form(c, (q) => { for (const at of [932, 1108]) q.rect(at, -80, 8, 64); }, trim);
   // frame of the window and of the door
-  form(c, (q) => q.rect(px - 30, py - 30, wide + 60, high + 92), '#ead6e6', sh(px + wide + 40, 0, px + 200, 0, '#7866b4', 0.75), sh(0, py + high + 66, 0, py + high - 20, '#7866b4', 0.6));
-  form(c, (q) => q.rect(px - 12, py - 12, wide + 24, high + 24), '#4b3a86', sh(px + wide, 0, px + 200, 0, '#231760', 0.8));
+  form(c, (q) => q.rect(px - 30, py - 30, wide + 60, high + 92), trim, sh(px + wide + 40, 0, px + 200, 0, dusk, 0.8), sh(0, py + high + 66, 0, py + high - 20, dusk, 0.7));
+  form(c, (q) => q.rect(px - 12, py - 12, wide + 24, high + 24), '#3a2a74', sh(px + wide, 0, px + 200, 0, '#1a114e', 0.8));
   c.save();
   c.globalCompositeOperation = 'destination-out';
   c.fillRect(px, py, wide, high);
   c.restore();
-  for (let i = 0; i < 6; i++) form(c, (q) => q.roundRect(px + 6 + i * 134, py + high + 78, 118, 90, 5), rgba('#4a3990', 0.42), sh(px + i * 134 + 120, 0, px + i * 134 + 60, 0, '#c4a6dc', 0.5)); // panels under it
-  form(c, (q) => q.rect(1460, py - 30, 208, 640), '#ead6e6', sh(1684, 0, 1514, 0, '#7866b4', 0.8));
-  form(c, (q) => q.rect(1484, py - 6, 160, 620), '#5a48a8', sh(1654, 0, 1524, 0, '#2a1e6c', 0.8), sh(1474, 0, 1526, 0, '#ffb9a0', 0.4));
-  form(c, (q) => q.rect(1504, py + 14, 120, 300), '#2c2070', sh(1504, py, 1624, py + 300, '#7f9fe0', 0.6), sh(1484, 0, 1574, 0, P.c2, 0.45));
+  for (let i = 0; i < 6; i++) form(c, (q) => q.roundRect(px + 6 + i * 134, py + high + 78, 118, 90, 5), rgba('#2a1d6a', 0.5), sh(px + i * 134 + 120, 0, px + i * 134 + 60, 0, '#8f73c0', 0.5)); // panels under it
+  form(c, (q) => q.rect(1460, py - 30, 208, 640), trim, sh(1684, 0, 1514, 0, dusk, 0.85));
+  form(c, (q) => q.rect(1484, py - 6, 160, 620), '#43358e', sh(1654, 0, 1524, 0, '#1d1356', 0.8), sh(1474, 0, 1526, 0, '#ff9f8c', 0.4));
+  form(c, (q) => q.rect(1504, py + 14, 120, 300), '#1f1658', sh(1504, py, 1624, py + 300, '#6685d4', 0.6), sh(1484, 0, 1574, 0, P.c2, 0.45));
   form(c, circlePts(1628, py + 372, 9, 20), '#f0b75a');
   // the step in front of the door
-  form(c, [[1444, 766], [1684, 766], [1684, streetAt(1684) + 30], [1444, streetAt(1444) + 30]], '#cdb2d6', sh(1694, 0, 1484, 0, '#6a57a8', 0.8));
+  form(c, [[1444, 766], [1684, 766], [1684, streetAt(1684) + 30], [1444, streetAt(1444) + 30]], '#9a80c0', sh(1694, 0, 1484, 0, '#3d2f80', 0.85));
 }, density);
-/** Pavement and street, both climb to the right */
+/** Pavement and street, both climb to the right. The low sun comes from the left, the right end lies in shadow */
 const pavement = () => art('store pavement', W + 160, 760, (c) => {
   c.translate(80, -360);
   const strip = (from, to) => [[-80, streetAt(-80) + from], [W + 80, streetAt(W + 80) + from], [W + 80, streetAt(W + 80) + to], [-80, streetAt(-80) + to]];
-  form(c, strip(0, 96), '#c5a5cc', sh(W, 0, W * 0.3, 0, '#7c66b0', 0.6), sh(-80, 0, 700, 0, '#ffd8c0', 0.8));
-  for (let x = -60; x < W + 60; x += 128) form(c, limb([[x, streetAt(x)], [x - 46, streetAt(x - 46) + 96]], [1.6, 2.4]), rgba('#6a57a8', 0.6));
-  form(c, strip(92, 122), '#f0dbe2', sh(0, 1200, 0, 700, '#8f7cc0', 0.5), sh(W, 0, W * 0.4, 0, '#8f7cc0', 0.6));
-  form(c, strip(120, 900), '#6e59a4', sh(W, 0, W * 0.4, 0, '#33256e', 0.85), sh(-80, 1100, 600, 1000, '#e3a4ae', 0.75));
-  for (const [from, wide] of [[196, 9], [228, 5], [330, 12]]) form(c, strip(from, from + wide), rgba('#2a1e60', 0.65)); // the rails of the cable car
-  for (const from of [193, 326]) form(c, strip(from, from + 3), rgba('#ffd9c4', 0.6));
+  form(c, strip(0, 96), '#8a6cb4', sh(W, 0, W * 0.3, 0, '#3d2f80', 0.8), sh(-80, 0, 620, 0, '#ffbd98', 0.85));
+  for (let x = -60; x < W + 60; x += 128) form(c, limb([[x, streetAt(x)], [x - 46, streetAt(x - 46) + 96]], [1.6, 2.4]), rgba('#33266f', 0.6));
+  form(c, strip(92, 122), '#d3b0cc', sh(0, 1200, 0, 700, '#5f4c9e', 0.6), sh(W, 0, W * 0.4, 0, '#4a3a8c', 0.75));
+  form(c, strip(120, 900), '#46357e', sh(W, 0, W * 0.4, 0, '#1b134e', 0.9), sh(-80, 1100, 560, 1000, '#c87a92', 0.75));
+  for (const [from, wide] of [[196, 9], [228, 5], [330, 12]]) form(c, strip(from, from + wide), rgba('#150e42', 0.7)); // the rails of the cable car
+  for (const from of [193, 326]) form(c, strip(from, from + 3), rgba('#ffc4a4', 0.6));
 }, 1);
 /** Fog that moves slowly along the street. y = where it lies, dense 0..1 */
 function fogBank(ctx, t, y, dense, seed, speed = 14) {
   const random = prng(seed);
   for (let i = 0; i < 7; i++) {
     const x = ((i * 380 + 240 * random() + t * speed) % 2700) - 380;
-    halo(ctx, x, y + 60 * (random() - 0.5) + SLOPE * (900 - x) * 0.6, 420 + 120 * random(), i % 2 ? '#ffe4d2' : '#e9cbe0', dense * (0.5 + 0.3 * random()), { flat: 0.34, op: 'source-over', grain: 0.4 });
+    halo(ctx, x, y + 60 * (random() - 0.5) + SLOPE * (900 - x) * 0.6, 420 + 120 * random(), i % 2 ? '#e8a2a6' : '#a27cbc', dense * (0.5 + 0.3 * random()), { flat: 0.34, op: 'source-over', grain: 0.4 });
   }
 }
 /** A street lamp close to the lens, still lit */
@@ -403,14 +405,14 @@ function zoomTo(share) {
 function outside(ctx, t, z, before, near = 0, there = 1) {
   if (!before) {
     ctx.drawImage(fogSkyOnce ??= skyFog(), -80, -80);
-    halo(ctx, 190, 470, 420, '#fff6de', 0.8, { grain: 0.3 });
+    halo(ctx, 190, 470, 400, '#ffe3b0', 0.75, { grain: 0.3 });
     ctx.drawImage(beyond(), -40, 60);
-    fogBank(ctx, t, 610, 0.72, 5, 9);
+    fogBank(ctx, t, 610, 0.62, 5, 9);
     const left = art('store houses left', 760, H + 160, (c) => {
       c.translate(120, 80);
-      house(c, -110, 96, 782, { wall: '#cfa9cc', lit: '#ffdcc4', shade: '#9a83bc', trim: '#f4dce2', dark: '#8b78ba', seed: 3, fog: 0.95 });
-      house(c, 84, 306, 690, { wall: '#b394cb', lit: '#ffd3b8', shade: '#7f6ab2', trim: '#f0d8e2', dark: '#6f5da8', seed: 4, fog: 0.85 });
-      house(c, 296, 540, 566, { wall: '#9a7fc2', lit: '#ffc6ac', shade: '#5f4b9e', trim: '#ead0e0', dark: '#54459a', seed: 9, fog: 0.6 });
+      house(c, -110, 96, 782, { wall: '#a078b6', lit: '#ffc4a2', shade: '#6d55a2', trim: '#dcb4cc', dark: '#5f4a98', seed: 3, fog: 0.9 });
+      house(c, 84, 306, 690, { wall: '#7f63ae', lit: '#ffb796', shade: '#4d3b8e', trim: '#ccaad0', dark: '#46368a', seed: 4, fog: 0.75 });
+      house(c, 296, 540, 566, { wall: '#614c9e', lit: '#ffa58c', shade: '#34276f', trim: '#b99bca', dark: '#32267c', seed: 9, fog: 0.5 });
     }, 1);
     ctx.drawImage(left, -120, -80);
     return;
@@ -432,7 +434,7 @@ function outside(ctx, t, z, before, near = 0, there = 1) {
   if (z < 1.9) {
     const right = art('store house right', 400, H + 160, (c) => {
       c.translate(-1710, 80);
-      house(c, 1734, 2120, -160, { wall: '#7461b4', lit: '#e9a9a8', shade: '#33267a', trim: '#c9b2da', dark: '#33287a', seed: 6 });
+      house(c, 1734, 2120, -160, { wall: '#483a8c', lit: '#c4808e', shade: '#1f1558', trim: '#9f86c0', dark: '#1f165c', seed: 6 });
     }, 1);
     ctx.drawImage(right, 1710, -80);
   }
@@ -474,7 +476,7 @@ export const wheelIsTheBoss = {
     };
     if (x > 0) side(-60, x, -900 * smooth(0, 1, u) ** 1.4, () => firstOnes(ctx, t, s, { wheel: { there: false, shade: 1 - lin(0, 0.2, u) } }));
     if (x < W) side(Math.max(-60, x), W + 60, 760 * (1 - come), () => bossOfTheStore(ctx, t, next, { disc: u >= 0.86, lamp: smooth(0.74, 1, u) })); // the lamp stands nearest to us and comes out of the haze last
-    fogWall(ctx, x);
+    fogWall(ctx, x, t);
     // the wheel stays before our eyes
     const [fx, fy, turn] = wheelOnScreen(t, plan, trackAt(t, plan));
     const to = [PANE.x + LUNA.x * PANE.size, PANE.y + (LUNA.y + 7 * Math.sin(t * 1.3)) * PANE.size];
@@ -490,18 +492,40 @@ export const wheelIsTheBoss = {
     return undefined;
   },
 };
-/** A bank of fog as high as the picture, x = its middle */
-function fogWall(ctx, x) {
-  const picture = art('store fog wall', 1500, 700, (c) => {
-    const random = prng(77);
-    for (let i = 0; i < 90; i++) {
-      const [px, py] = [470 + 560 * random(), 40 + 620 * random()];
-      halo(c, px, py, 190 + 140 * random(), ['#ffe7d6', '#f7d2cc', '#e6c6de'][i % 3], 0.95, { op: 'source-over', grain: 0.5 });
+const FOG = {
+  wide: 1900, high: 1400, top: -150,
+  depths: [ // far … near: how far it reaches, how far apart its rows are, how much faster than the middle it passes, its three tones
+    { reach: 1, row: 168, pace: -80, tone: '#8368b8', lit: '#c98fb6', foot: '#5f4a9c' },
+    { reach: 0.74, row: 196, pace: 20, tone: '#9a79c2', lit: '#eaaab2', foot: '#7459ab' },
+    { reach: 0.46, row: 236, pace: 140, tone: '#b08cca', lit: '#f6c0b2', foot: '#8768b8' },
+  ],
+};
+/** One depth of the fog bank, its middle at wide / 2: big round puffs inside, small ones at the rim, the morning on every crown. Low over the street it runs ahead, high up it stays behind */
+const fogDepth = (k) => art(`store fog depth ${k}`, FOG.wide, FOG.high, (c) => {
+  const random = prng(61 + 7 * k);
+  const { reach, row, tone, lit, foot } = FOG.depths[k];
+  const puffs = [];
+  for (let y = 30; y < FOG.high + 60; y += row) {
+    const low = clamp(y / FOG.high);
+    const [ahead, behind] = [reach * mix(420, 700, low ** 1.5), reach * mix(660, 460, low)];
+    for (let x = -ahead, r = 0; x < behind; x += r * (0.95 + 0.35 * random())) {
+      const inside = clamp(Math.min(x + ahead, behind - x) / 320);
+      r = mix(80, 214, inside) * (0.76 + 0.48 * random());
+      puffs.push([FOG.wide / 2 + x, y + 120 * (random() - 0.5), r]);
     }
-    for (let i = 0; i < 26; i++) { // its edges billow
-      const side = i % 2 ? 1 : -1;
-      halo(c, 750 + side * (330 + 150 * random()), 60 + (i / 26) * 600, 110 + 90 * random(), ['#ffe7d6', '#f7d2cc', '#e6c6de'][i % 3], 0.85, { op: 'source-over', grain: 0.5 });
-    }
-  }, 0.5);
-  ctx.drawImage(picture, x - 640, -300, 1280, 1720); // it never covers more than half of the picture
+  }
+  if (k === 0) { // behind everything: here one street is cut off and the next one begins
+    c.fillStyle = tone;
+    c.fillRect(FOG.wide / 2 - 170, 0, 340, FOG.high);
+  }
+  puffs.sort((a, b) => a[1] + 0.4 * a[2] - b[1] - 0.4 * b[2]);
+  for (const [x, y, r] of puffs) form(c, (q) => q.arc(x, y, r, 0, 7), tone, sh(x - 0.35 * r, y - r, x + 0.1 * r, y + 0.15 * r, lit, 0.85), sh(x + 0.2 * r, y + r, x, y, foot, 0.7));
+}, 0.6);
+/** A bank of fog as high as the picture, x = its middle, where one street ends and the next one begins. Its near puffs pass faster than its far ones, so it rolls in */
+function fogWall(ctx, x, t) {
+  const far = (x - W / 2) / W;
+  FOG.depths.forEach(({ reach, pace }, k) => {
+    const middle = x + pace * far;
+    if (Math.abs(middle - W / 2) < W / 2 + 830 * reach) ctx.drawImage(fogDepth(k), middle - FOG.wide / 2, FOG.top + 12 * Math.sin(2.2 * t + 2 * k), FOG.wide, FOG.high);
+  });
 }

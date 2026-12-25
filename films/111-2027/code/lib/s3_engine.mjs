@@ -44,7 +44,7 @@ export const ringIsAnEngine = {
     const plan = flightPlan(timesOf(s, '3.13', '3.14'));
     const { see, where, r, yaw, pitch } = wayOut(t, plan, s2(u));
     const back = START / r - 1;
-    const up = s2(lin(0, 0.24, s2(u))); // meanwhile the camera rises to the middle of the tunnel
+    const up = s2(lin(Math.log(1.5), Math.log(4.7), Math.log(START / r))); // on the way back the camera rises to the middle of the tunnel, once he is small enough to stay in the picture
     const view = { back, rise: 1.06 * up, x: mix(742, 960, up), horizon: mix(434, 540, up) };
     if (r > 1180) {
       stepBack(ctx, t, s, view);

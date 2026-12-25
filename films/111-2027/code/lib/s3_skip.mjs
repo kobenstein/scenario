@@ -2,11 +2,11 @@
 import {
   art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, LOOK, memo, mix, mixHex, P, personF, plate, prng, rgba, s2, scaled, sh, W, widthOf, withUnit, xo,
 } from '../../../../bausatz/index.mjs';
-import { joint } from '../../../../bausatz/person-parts.mjs';
+import { aim, POSE } from '../../../../bausatz/hands.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { needle } from './pinned_note.mjs';
-import { armTo, clipped, type } from './s3_teile.mjs';
+import { clipped, fullArm, gripAround, lowElbow, type } from './s3_teile.mjs';
 import { needleInTheNote, stencils } from './s3_stencils.mjs';
 
 const HORIZON = 640;
@@ -16,14 +16,15 @@ const TOWER_X = 846;
 const YOU = { x: 1322, h: 676 };
 const slopeAt = (y) => (y - HORIZON) / 2100; // how much of a ring at this height we see
 const NEEDLE = needleInTheNote();
-const LONG = NEEDLE.long; // the hammer, from its free end to the middle of its head
+const LONG = NEEDLE.long; // the needle, from its point to the middle of its head
+const SHORT = 300; // the hammer, from its free end to the middle of its head
 
-/** When what happens in 3.19 and 3.20 */
+/** When what happens in 3.19 and 3.20. aim = the hammer touches the lowest block */
 export function skipPlan(s) {
   const own = s.id === '3.19' || s.id === '3.20';
   const a = own ? (s.id === '3.19' ? s.a : s.r('3.19')) : s.r('3.19');
   const w = (word) => s.T.G(word, 0, a);
-  return { a, hits: [w('doctor') + 0.07, w('signature') + 0.07, w('bolts') + 0.05], end: s.r('3.21') };
+  return { a, aim: w('skip') + 0.02, up: w('tower'), hits: [w('doctor') + 0.07, w('signature') + 0.07, w('bolts') + 0.05], end: s.r('3.21') };
 }
 
 // ── round things seen by a camera that stands on the ground ──
@@ -129,8 +130,9 @@ function cabin(c, x, y, { jump = 0, sway = 0, t = 0 } = {}) {
 }
 
 // ── the hammer ──
-/** free = [x, y] of its free end, angle = direction of its head seen from there, wood 0..1 = 0: it is still the needle of the note */
-function hammer(c, free, angle, wood = 1, long = LONG) {
+/** free = [x, y] of its free end, angle = direction of its head seen from there, wood 0..1 = 0: it is still the needle of the note, which is longer */
+function hammer(c, free, angle, wood = 1) {
+  const long = mix(LONG, SHORT, wood);
   const head = [free[0] + long * Math.cos(angle), free[1] + long * Math.sin(angle)];
   if (wood <= 0) return needle(c, free, head, NEEDLE.r);
   const step = Math.round(wood * 16) / 16;
@@ -157,44 +159,52 @@ function hammer(c, free, angle, wood = 1, long = LONG) {
 
 // ── the swing ──
 const deg = Math.PI / 180;
-const REST = { free: NEEDLE.point, angle: NEEDLE.angle, lean: 26 };
-const BACK = { free: [1440, 440], angle: -40 * deg, lean: 58 };
-const HIT = { free: [1270, 392], angle: 90 * deg, lean: -34 };
-const THROUGH = { free: [1236, 396], angle: 117 * deg, lean: -58 };
-const between = (a, b, u) => ({ free: [mix(a.free[0], b.free[0], u), mix(a.free[1], b.free[1], u)], angle: mix(a.angle, b.angle, u), lean: mix(a.lean, b.lean, u) });
-/** How you hold the hammer at t */
+// free = the free end of the handle, angle = where the head is, seen from there, lean = how far your weight goes to the right, twist −1 … 1 = your shoulders turn to the tower or away from it
+const REST = { free: NEEDLE.point, angle: NEEDLE.angle, lean: 20, twist: 0.6 };
+const AIM = { free: [1296, 486], angle: 96 * deg, lean: -6, twist: -0.1 };
+const BACK = { free: [1404, 402], angle: -26 * deg, lean: 52, twist: 1 };
+const HIT = { free: [1283, 489], angle: 97 * deg, lean: -34, twist: -0.3 };
+const THROUGH = { free: [1246, 480], angle: 130 * deg, lean: -60, twist: -1 };
+const between = (a, b, u) => ({ free: [mix(a.free[0], b.free[0], u), mix(a.free[1], b.free[1], u)], angle: mix(a.angle, b.angle, u), lean: mix(a.lean, b.lean, u), twist: mix(a.twist, b.twist, u) });
+/** How you hold the hammer at t: first you put it to the lowest block and measure, then you swing three times */
 function holdAt(t, plan) {
-  let pose = REST;
+  let pose = between(REST, AIM, s2(lin(plan.aim - 0.46, plan.aim, t)));
+  const tap = lin(plan.aim + 0.24, plan.aim + 0.54, t); // once more, softly
+  if (tap > 0) pose = between(pose, REST, 0.085 * Math.sin(Math.PI * tap));
   plan.hits.forEach((hit, i) => {
-    const before = i === 0 ? 0.62 : 0.3; // the first time you take your time
+    const before = i === 0 ? 0.6 : 0.34; // the first time you take your time
+    const from = i === 0 ? pose : THROUGH;
     if (t < hit - 0.15 - before) return;
-    if (t < hit - 0.15) pose = between(REST, BACK, s2(lin(hit - 0.15 - before, hit - 0.17, t)));
+    if (t < hit - 0.15) pose = between(from, BACK, s2(lin(hit - 0.15 - before, hit - 0.17, t)));
     else if (t < hit) pose = between(BACK, HIT, lin(hit - 0.15, hit, t) ** 1.7);
     else if (t < hit + 0.13) pose = between(HIT, THROUGH, xo(lin(hit, hit + 0.13, t)));
-    else pose = between(THROUGH, REST, s2(lin(hit + 0.13, hit + 0.5, t)));
+    else pose = i < 2 ? THROUGH : between(THROUGH, REST, s2(lin(hit + 0.3, hit + 0.8, t)));
   });
   return pose;
 }
-/** You with the hammer, from the front. hold = holdAt(), wood = as in hammer() */
-function you(ctx, t, hold, wood = 1) {
+const HAND = 142; // his hands, in units of the body: a little larger than life, they are what we look at
+/** You with the hammer, from the front: straight arms like somebody who plays croquet. hold = holdAt(), wood = as in hammer() */
+function you(ctx, t, hold, wood = 1, nod = 0) {
   const { x, h } = YOU;
   const k = h / 1000;
-  const { free, angle, lean } = hold;
-  personF(ctx, x, FLOOR, h, { t, lean, turn: -0.62, nod: -0.1 + lean * 0.002, look: LOOK.yellow, arms: 'none', l: 1, r: 0.3, shade: 0.75 });
-  hammer(ctx, free, angle, wood);
-  const grip = (way) => [(free[0] + way * Math.cos(angle) - x) / k, (free[1] + way * Math.sin(angle) - FLOOR) / k];
-  scaled(ctx, x, FLOOR, k, (c) => {
-    const [near, far] = [grip(44), grip(112)];
-    const across = angle + Math.PI / 2;
-    const shade = ([sx, sy], [hx, hy], bend) => { // the arm throws a shadow on the coat
-      const [ex, ey] = joint([sx, sy], [hx, hy], 165, 160, bend);
-      clipped(c, (q) => q.rect(-150 + lean, -800, 300, 560), (q) => form(q, limb([[sx + 26, sy + 40], [ex + 30, ey + 46], [hx + 24, hy + 50]], [44, 46, 24]), rgba('#7a3f1c', 0.62)));
-    };
-    const [left, right] = [[-98 + lean, -764], [98 + lean, -764]];
-    armTo(c, LOOK.yellow, right, far, { bend: -1, palm: across + Math.PI, l: 0.5, r: 0.25, shade: 0.75, upper: 165, fore: 160 });
-    shade(left, near, 1);
-    armTo(c, LOOK.yellow, left, near, { bend: 1, palm: across + Math.PI, l: 1, r: 0, shade: 0.6, upper: 165, fore: 160 });
+  const { free, angle, lean, twist } = hold;
+  personF(ctx, x, FLOOR, h, { t, lean, turn: -0.62, nod: -0.1 + lean * 0.002 + nod, look: LOOK.yellow, arms: 'none', l: 1, r: 0.3, shade: 0.75 });
+  const spot = (way) => [(free[0] + way * Math.cos(angle) - x) / k, (free[1] + way * Math.sin(angle) - FLOOR) / k];
+  const aside = Math.abs(twist);
+  const arms = [1, -1].map((side) => { // his left arm lies behind, the right one in front of it
+    const shoulder = [side * (98 - 34 * aside) + lean + 8 * twist, -764 - side * 12 * twist];
+    const held = spot(side < 0 ? 24 : 92);
+    const elbow = lowElbow(shoulder, held, side);
+    const how = gripAround(side < 0 ? 'right' : 'left', Math.atan2(held[1] - elbow[1], held[0] - elbow[0]), angle, { pose: POSE.mic, name: 'mic', pitch: -20 });
+    return { side, shoulder, elbow, how, palm: aim(held, 'grip', HAND, how) };
   });
+  const draw = (part, only) => ({ side, shoulder, palm, elbow, how }) => scaled(ctx, x, FLOOR, k, (c) => {
+    if (part === 'all') clipped(c, (q) => q.rect(-150 + lean, -790, 300, 560), (q) => form(q, limb([[shoulder[0] + 22, shoulder[1] + 34], [elbow[0] + 26, elbow[1] + 40], [palm[0] + 20, palm[1] + 44]], [42, 42, 22]), rgba('#7a3f1c', 0.55))); // its shadow on the coat
+    fullArm(c, LOOK.yellow, shoulder, palm, { ...how, only }, { elbow, sun: [-0.85, -0.5], shine: side < 0 ? 0.95 : 0.6, shade: 0.7, size: HAND, part });
+  });
+  arms.forEach(draw('all', 'behind'));
+  hammer(ctx, free, angle, wood);
+  arms.forEach(draw('front', 'before'));
 }
 /** What the head of the hammer leaves behind when it is fast */
 function trail(ctx, t, plan) {
@@ -206,7 +216,7 @@ function trail(ctx, t, plan) {
     const { free, angle } = holdAt(t - 0.075 * (i / 15), plan);
     return [free[0] + radius(i / 15) * Math.cos(angle), free[1] + radius(i / 15) * Math.sin(angle)];
   });
-  form(ctx, [...points((u) => LONG + 62 * (1 - u)), ...points((u) => LONG - 62 * (1 - u)).reverse()], rgba('#ffdf9c', 0.5 * clamp(turn - 0.35)));
+  form(ctx, [...points((u) => SHORT + 62 * (1 - u)), ...points((u) => SHORT - 62 * (1 - u)).reverse()], rgba('#ffdf9c', 0.5 * clamp(turn - 0.35)));
 }
 
 // ── how the tower takes it ──
@@ -382,7 +392,7 @@ export function skipping(ctx, t, s, show = {}) {
     toy(ctx, t, plan, show);
     dust(ctx, t, plan);
     trail(ctx, t, plan);
-    if (show.you !== false) you(ctx, t, hold, show.wood ?? 1);
+    if (show.you !== false) you(ctx, t, hold, show.wood ?? 1, 0.42 * smooth(plan.up - 0.2, plan.up + 0.1, t) * (1 - smooth(plan.hits[0] - 0.62, plan.hits[0] - 0.3, t)));
     ctx.drawImage(grass('left', 5), -180, 868);
     ctx.drawImage(grass('right', 8), 1420, 884);
   });

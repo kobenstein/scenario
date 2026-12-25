@@ -195,7 +195,7 @@ function outerJaw(ctx, x, { value, on, about, rolled }) {
   const card = [left + 17, top + 18, wide - 34, high - 34, 9];
   form(ctx, (c) => c.roundRect(card[0] - 5, card[1] - 5, card[2] + 10, card[3] + 10, 12), STEEL.deep);
   form(ctx, (c) => c.roundRect(...card), '#fbf1dd', sh(0, top + high + 20, 0, top + 70, '#d5b9c4', 0.75));
-  type(ctx, 'OUTSIDE TESTERS', left + wide / 2, top + high + 46, { size: 33, font: 'sans', weight: 800, sp: 5, align: 'center', color: STEEL.ink });
+  type(ctx, 'MEASURED', left + wide / 2, top + high + 48, { size: 36, font: 'sans', weight: 800, sp: 9, align: 'center', color: STEEL.ink }); // who measures stands on her back
   if (on <= 0) return;
   ctx.save();
   ctx.beginPath();

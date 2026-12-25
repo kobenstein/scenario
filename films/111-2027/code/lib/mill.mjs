@@ -455,7 +455,7 @@ export function mill(ctx, { see = millView(), t = 0, turn = 0, water = 1, source
     }
   }
   if (!source) flume(ctx, see, t, water, source);
-  if (machine > 0.6) beam(ctx, see, [HUB[0], HUB[1], WALL_AT], [HUB[0], HUB[1], -WHEEL.half - 0.3], 0.5, '#4a4a9a', '#9aa0f0', '#1c1c55');
+  if (machine > 0.995) beam(ctx, see, [HUB[0], HUB[1], WALL_AT], [HUB[0], HUB[1], -WHEEL.half - 0.3], 0.5, '#4a4a9a', '#9aa0f0', '#1c1c55'); // gone before the blades open, or its end floats in the hole
   wheel(ctx, see, turn, { lit, blur, wood, machine });
   if (water > 0) {
     const begins = source ? 0 : (FLUME.to - FLUME.from) / wayLength(source);

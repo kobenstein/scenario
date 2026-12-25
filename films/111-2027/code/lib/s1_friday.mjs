@@ -373,7 +373,7 @@ function labels(ctx, t, p) {
 const EYES = 508; // the height of our eyes in this picture
 const FULL = 608; // px per metre when we have arrived
 export const toTheLastLamp = {
-  k: 'fn', lead: 0.7, dur: 1.52,
+  k: 'fn', lead: 0.27, dur: 1.36, // not earlier: 2,000 EVENINGS wants to stand for a moment. OPENAI on the machine is lit when it is said
   fn(ctx, u, before, after, t, s) {
     const next = timesOf(s, '1.08', '1.10');
     const p = eveningPlan(s);

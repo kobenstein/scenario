@@ -171,6 +171,7 @@ function curtains(ctx, t, times, behind = SUN, evening = 0) {
 
 const LAMP_ON_THE_TABLE = { x: S.X(2.52, 1.45), y: S.Y(0.56, 1.45) - 102 }; // middle of its shade
 const BLANKET = ['#e79c2b', '#fff2b8', '#8c4316'];
+const AWAY = ['#b26a22', '#f3bf66', '#54261f']; // the same cloth where it hangs down before the bed: the sun is behind it
 const SHEET = ['#cbb8e2', '#fffaf0', '#7d68ae'];
 
 /** Headboard and pillows */
@@ -306,21 +307,26 @@ function blanket(c, { breath, up, corner, slid }) {
   for (let i = 0; i <= 9; i++) drop.push([mix(right + 8, left - 6, i / 9), hem + [12, -6, 16, 2, -8, 14, -2, 10, -6, 6][i] + swing * (i / 9)]);
   const pulled = corner.at;
   const front = [[left, edge, 1], [mix(left, right, 0.2), edge - 8], [mix(left, right, 0.5), edge - 12], [mix(left, right, 0.8), edge - 7], [right, edge, 1], ...drop];
-  form(c, (q) => blob(q, front, { k: 0.42 }), BLANKET[0], sh(0, hem + 30, 0, edge + 10, BLANKET[2], 0.95), sh(0, edge - 14, 0, edge + 22, BLANKET[1], 0.85), sh(right, 0, mix(left, right, 0.45), 0, BLANKET[2], 0.55));
+  // it looks away from the window: only its upper edge is lit, and on the left the bright boards shine back at it
+  form(c, (q) => blob(q, front, { k: 0.42 }), AWAY[0], sh(0, hem + 40, 0, edge + 20, AWAY[2], 0.95), sh(right, 0, mix(left, right, 0.35), 0, AWAY[2], 0.6), sh(left - 60, hem + 20, mix(left, right, 0.3), edge + 60, BLANKET[0], 0.6), sh(0, edge - 14, 0, edge + 20, BLANKET[1], 0.95));
   // folds hang from the edge, no two alike
   for (const [share, from, to, thick] of [[0.09, 60, 1, 9], [0.2, 18, 0.72, 15], [0.31, 90, 1, 11], [0.44, 30, 0.86, 17], [0.55, 110, 1, 8], [0.66, 22, 0.64, 14], [0.77, 70, 1, 13], [0.9, 36, 0.9, 15]]) {
     const [px, py, end] = [mix(left, right, share), edge + from, mix(edge, hem, to)];
     const lean = 9 * Math.sin(share * 17);
-    form(c, limb([[px, py], [px - 5, mix(py, end, 0.5)], [px + lean, end + 4]], [1.5, thick * 0.75, thick]), rgba(BLANKET[2], 0.6));
-    form(c, limb([[px - thick - 3, py + 12], [px - thick - 8, mix(py, end, 0.5)], [px + lean - thick - 5, end - 6]], [1, thick * 0.42, thick * 0.3]), rgba(BLANKET[1], 0.4));
+    form(c, limb([[px, py], [px - 5, mix(py, end, 0.5)], [px + lean, end + 4]], [1.5, thick * 0.75, thick]), rgba(AWAY[2], 0.62));
+    form(c, limb([[px - thick - 3, py + 12], [px - thick - 8, mix(py, end, 0.5)], [px + lean - thick - 5, end - 6]], [1, thick * 0.42, thick * 0.3]), rgba(AWAY[1], 0.3));
   }
   if (!pulled) return;
   // the corner in her hands: a tent of cloth between the bed and her fists
   const [hx, hy] = pulled;
   const root = [mix(left, right, 0.26), edge - 7];
   const low = [left + 34, hem - 34];
+  // where it leaves the front it has the front's tone, towards her hands the sun shines through it
+  const seam = [mix(root[0], low[0], 0.5), mix(root[1], low[1], 0.5)];
+  const long = Math.hypot(low[0] - root[0], low[1] - root[1]);
+  const across = [-(low[1] - root[1]) / long, (low[0] - root[0]) / long];
   form(c, (q) => blob(q, [[...root, 1], [mix(root[0], hx, 0.5), mix(root[1], hy, 0.5) + 16], [hx, hy - 12, 1], [hx - 10, hy + 12], [hx + 6, hy + 64], [mix(hx, low[0], 0.55), mix(hy, low[1], 0.6) + 20], [...low, 1]], { k: 0.4 }), BLANKET[0],
-    sh(0, hy + 190, 0, hy + 10, BLANKET[2], 0.85), sh(hx, hy - 24, hx + 30, hy + 34, BLANKET[1], 0.9), sh(root[0], root[1] - 12, root[0] - 12, root[1] + 26, BLANKET[1], 0.8));
+    sh(0, hy + 190, 0, hy + 10, BLANKET[2], 0.85), sh(hx, hy - 24, hx + 30, hy + 34, BLANKET[1], 0.9), sh(seam[0], seam[1], seam[0] + 130 * across[0], seam[1] + 130 * across[1], AWAY[0], 1), sh(root[0], root[1] - 12, root[0] - 12, root[1] + 26, BLANKET[1], 0.8));
   for (const [share, dip] of [[0.35, 26], [0.62, 34], [0.86, 26]]) {
     const end = [mix(root[0], low[0], share), mix(root[1], low[1], share)];
     form(c, limb([[hx + 8, hy + 6], [mix(hx, end[0], 0.5), mix(hy, end[1], 0.5) + dip], end], [2, 8, 2]), rgba(BLANKET[2], 0.62));
@@ -383,7 +389,8 @@ export function morning(ctx, t, s, { evening = 0 } = {}) {
   const up = t < wake ? 0 : clamp(spring(t - wake, 1.05, 5.2), 0, 1.04);
   const stretch = at(t, wake + 0.14, 0.42, s2) * (1 - at(t, there - 0.1, 0.34, s2));
   const pull = tugs.reduce((sum, time) => sum + ring(t - time, 1.7, 5.4), 0); // every tug snaps back a little
-  const gained = tugs.reduce((sum, time, i) => sum + [0.05, 0.08, 0.24][i] * at(t, time, [0.28, 0.28, 0.5][i]), 0);
+  const jerk = (share) => s2(share ** 0.7); // quick, but the cloth needs a moment until it follows
+  const gained = tugs.reduce((sum, time, i) => sum + [0.05, 0.08, 0.24][i] * at(t, time, [0.28, 0.28, 0.5][i], jerk), 0);
   const breath = Math.sin(t * 2.6) * (1 - Math.min(1, up));
   const looks = at(t, there - 0.05, 0.3, s2);
 

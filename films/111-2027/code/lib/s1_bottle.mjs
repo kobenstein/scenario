@@ -381,7 +381,8 @@ function stands(ctx, entry, t, { born = 1, clipTo = null, live = false, poleToo 
 
 /** Where the machine rolls: from bottle to bottle, each word lets go of one */
 const rolls = (t, p) => {
-  const stops = [[p.now - 0.9, 2200], [p.now + 0.1, 318], [p.machine - 0.12, 330], [p.machine + 0.34, 612], [p.again - 0.1, 640], [p.again + 0.4, 980], [p.better - 0.1, 1010], [p.better + 0.44, 1420], [p.watching - 0.2, 1450], [p.watching + 0.4, 2090]];
+  // after the last one it goes on until it stands beside the picture and only its light still falls in: behind your finger it has to be quiet
+  const stops = [[p.now - 0.9, 2200], [p.now + 0.1, 318], [p.machine - 0.12, 330], [p.machine + 0.34, 612], [p.again - 0.1, 640], [p.again + 0.4, 980], [p.better - 0.1, 1010], [p.better + 0.44, 1420], [p.watching - 0.2, 1450], [p.watching + 0.4, 2120], [p.football + 0.75, 2336]];
   let x = stops[0][1];
   for (let i = 1; i < stops.length; i++) x += (stops[i][1] - stops[i - 1][1]) * smooth(stops[i - 1][0], stops[i][0], t);
   return x;
@@ -428,7 +429,7 @@ export function couch(ctx, t, s, { view = null, yours = true, poleToo = true, po
       const born = lin(births[i], births[i] + 0.8, t);
       if (x > entry[1] - 760 * entry[2]) stands(ctx, entry, t, { born: Math.min(1, born), clipTo: x < entry[1] + 760 * entry[2] + 30 ? x : null, live: (cam.k > 1.02 || !poleToo || poleTurn !== 0) && i === 3, poleToo, poleTurn, poleMove });
     });
-    if (x < W + 260) {
+    if (x < W + 560) {
       halo(ctx, x, BOARD - RIM, 3.2 * RIM, P.c1, 0.62, { grain: 0.4 });
       form(ctx, (c) => c.ellipse(x, BOARD + 6, RIM * 0.8, 9, 0, 0, 7), rgba('#050520', 0.6));
       turbine(ctx, x, BOARD - RIM, RIM, { turn: x / RIM, blur: 0.25, lit: 1, glow: 1 });
@@ -471,36 +472,47 @@ export const mastTip = (cam) => {
   const { x, y, k } = seat(ROW[4]);
   return [cam.sx + (x + POLE.to[0] * k - cam.x) * cam.k, cam.sy + (y + POLE.to[1] * k - cam.y) * cam.k];
 };
-/** Your finger comes, touches the tip and jumps back */
+/** Your finger comes and presses on the tip. It stings, and only two frames later the hand flies back and shakes the pain off */
 export function finger(ctx, t, p, tip, { away = 0 } = {}) {
-  const comes = smooth(p.that - 0.36, p.stings - 0.01, t);
+  const comes = smooth(p.that - 0.36, p.stings - 0.07, t);
   if (comes <= 0) return;
   const hurt = t - p.stings;
-  const jumps = hurt > 0 ? xo(clamp(hurt / 0.16)) * (1 - 0.38 * s2(lin(0.5, 1.3, hurt))) : 0;
-  const shakes = hurt > 0 ? Math.exp(-hurt * 2.6) * Math.sin(hurt * 34) : 0;
-  const curl = hurt > 0 ? xo(clamp(hurt / 0.2)) * (1 - 0.5 * s2(lin(0.6, 1.4, hurt))) : 0;
-  const pose = mixPose(POSE.point, POSE.relaxed, 0.42 * curl);
-  const options = { pose, look: CAST.you, side: 'right', yaw: 74, roll: -86 + 14 * jumps + 5 * shakes, pitch: 6, l: 0.9, r: 0.35, top: 0.35, shade: 0.8, t, elbow: [2300, 1240] };
+  const back = hurt - 0.05; // so long the finger still sits on the tip
+  const presses = 13 * smooth(p.stings - 0.09, p.stings - 0.01, t) * (1 - s2(lin(0, 0.09, back))); // the soft fingertip gives way
+  const jumps = s2(lin(0, 0.2, back)) * (1 - 0.32 * s2(lin(0.5, 1.6, back)));
+  const wags = back > 0 ? s2(lin(0.05, 0.2, back)) * Math.exp(-1.7 * back) * Math.sin(2 * Math.PI * 2.7 * (back - 0.05)) : 0;
+  const curl = s2(lin(0, 0.24, back)) * (1 - 0.35 * s2(lin(0.6, 1.5, back)));
+  const pose = mixPose(POSE.point, POSE.relaxed, 0.36 * curl + 0.1 * wags);
+  const turn = 14 * jumps + 13 * wags; // degrees round the wrist
+  const options = { pose, look: CAST.you, side: 'right', yaw: 74, roll: -86 + turn, pitch: 6, l: 0.9, r: 0.35, top: 0.35, shade: 0.8, t, elbow: [2300, 1240] };
   const size = 760;
-  const goal = [tip[0] + 900 * (1 - comes) ** 1.2 + 190 * jumps + 16 * shakes + 1300 * away, tip[1] + 330 * (1 - comes) - 70 * jumps + 20 * shakes];
+  const goal = [tip[0] + 900 * (1 - comes) ** 1.2 - presses + 250 * jumps + 1300 * away, tip[1] + 330 * (1 - comes) - 84 * jumps - 104 * wags];
   const [x, y] = aim(goal, 'index', size, options);
   hand(ctx, x, y, size, options);
-  // the sting: light that swells as the finger comes near, and short strokes that jump from the tip, as in a comic
-  if (hurt > -0.16 && hurt < 0.9) {
-    const u = clamp(hurt / 0.5);
-    halo(ctx, ...tip, 260, P.g2, 0.9 * (1 - lin(0.08, 0.9, hurt)) * s2(lin(-0.16, 0.08, hurt)), { grain: 0.3 });
-    if (hurt > 0) for (let i = 0; i < 9; i++) {
-      const a = -0.5 + (i / 9) * 2 * Math.PI;
-      if (Math.abs(((a + Math.PI) % (2 * Math.PI)) - Math.PI + Math.PI) < 0.1) continue;
-      const [r0, r1] = [34 + 90 * xo(u), 34 + 130 * xo(clamp(u * 1.6))];
-      const wide = 6 * lin(0, 0.1, hurt) * (1 - lin(0.2, 0.62, hurt));
-      if (wide > 0.2 && r1 - r0 > 2) form(ctx, limb([[tip[0] + r0 * Math.cos(a), tip[1] + r0 * Math.sin(a)], [tip[0] + r1 * Math.cos(a), tip[1] + r1 * Math.sin(a)]], [wide, wide * 0.3]), '#fff0c0');
+  // a small bright drop comes out of the fingertip
+  const drop = 10.5 * s2(lin(0.3, 0.95, back)) * (1 - away);
+  if (drop > 0.4) form(ctx, (c) => c.ellipse(goal[0] + 5, goal[1] + 5, drop * 0.86, drop, 0, 0, 7), '#e0803a', sh(goal[0] + 14, goal[1] + 16, goal[0], goal[1] + 2, '#8a3f24', 0.8), sh(goal[0] - 8, goal[1] - 8, goal[0] + 3, goal[1] + 4, '#ffe2b0', 0.95));
+  // the sting: light at the place where they touch, and short strokes that run out of it, as in a comic. It swells within five frames round the word, while the finger is still there
+  const flares = hurt + 0.1;
+  if (flares > 0 && flares < 1.05) {
+    const spot = [tip[0] - 5, tip[1]];
+    const swells = s2(lin(0, 0.17, flares));
+    halo(ctx, ...spot, mix(150, 330, swells), P.g2, 0.95 * swells * (1 - s2(lin(0.2, 1.05, flares))), { grain: 0.3 });
+    halo(ctx, ...spot, mix(40, 90, swells), '#fffbe6', swells * (1 - s2(lin(0.16, 0.5, flares))), { grain: 0.15 });
+    for (let i = 0; i < 11; i++) {
+      const a = -0.42 + (i / 11) * 2 * Math.PI;
+      const far = i % 2 ? 1 : 0.72;
+      const [r0, r1] = [18 + 140 * s2(lin(0.05, 0.42, flares)) * far, 24 + 198 * s2(lin(0.02, 0.27, flares)) * far];
+      const wide = 9 * s2(lin(0.02, 0.14, flares)) * (1 - lin(0.24, 0.7, flares));
+      if (wide > 0.2 && r1 - r0 > 2) form(ctx, limb([[spot[0] + r0 * Math.cos(a), spot[1] + r0 * Math.sin(a)], [spot[0] + r1 * Math.cos(a), spot[1] + r1 * Math.sin(a)]], [wide * 0.4, wide], 8), '#fff0c0');
     }
   }
 }
+/** The tip of the mast still trembles for a moment */
+export const trembles = (t, p) => { const since = t - p.stings - 0.067; return since > 0 ? [0, 9 * Math.exp(-5.5 * since) * Math.sin(44 * since)] : [0, 0]; };
 export function sting(ctx, t, s) {
   const p = bottlePlan(s);
-  couch(ctx, t, s);
+  couch(ctx, t, s, { poleMove: trembles(t, p) });
   finger(ctx, t, p, mastTip(couchCamera(t, p)));
 }
 

@@ -124,16 +124,19 @@ export function yearLine(c, radius, width, i, { alpha = 1, fresh = 0 } = {}) {
   c.beginPath();
   c.arc(0, 0, radius, 0, TURN);
   c.stroke();
-  // each hoop is round: a lighter line on its upper side, a darker one below
+  // each hoop is round: a lighter line on its upper side, a darker one below. Both run out softly, or ten ends side by side make a line right across the ring
   c.lineWidth = width * 0.34;
-  c.strokeStyle = rgba(P.c0, 0.75);
-  c.beginPath();
-  c.arc(0, 0, radius + width * 0.2, Math.PI * 1.02, Math.PI * 1.78);
-  c.stroke();
-  c.strokeStyle = rgba(P.c4, 0.7);
-  c.beginPath();
-  c.arc(0, 0, radius + width * 0.26, Math.PI * 0.05, Math.PI * 0.8);
-  c.stroke();
+  for (const [tone, strength, shift, towards] of [[P.c0, 0.8, 0.2, 1.4], [P.c4, 0.75, 0.26, 0.425]]) {
+    const [x, y] = [radius * Math.cos(Math.PI * towards), radius * Math.sin(Math.PI * towards)];
+    const fades = c.createLinearGradient(x, y, 0.06 * x, 0.06 * y);
+    fades.addColorStop(0, rgba(tone, strength));
+    fades.addColorStop(0.45, rgba(tone, 0.72 * strength));
+    fades.addColorStop(1, rgba(tone, 0));
+    c.strokeStyle = fades;
+    c.beginPath();
+    c.arc(0, 0, radius + width * shift, Math.PI * (towards - 0.5), Math.PI * (towards + 0.5));
+    c.stroke();
+  }
   c.restore();
 }
 /** Radius of year i inside a ring of outer radius r */

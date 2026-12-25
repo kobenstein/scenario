@@ -162,7 +162,8 @@ function river(ctx, t, flow, taken) {
     // long threads of light run down in it
     for (const side of [-1, 1]) {
       clipped(c, armOutline(side), (q) => {
-        [[-0.42, 26, '#ffcd55'], [0.4, 30, '#ffcd55'], [-0.8, 6, '#fff6cf'], [-0.2, 5, '#fffbe6'], [0.14, 4, '#b96c28'], [0.62, 5, '#fff6cf'], [-0.6, 3, '#b96c28']].forEach(([lane, wide, colour], i) => {
+        // slim, all of them: what is wide swims in the stream like a lemon
+        [[-0.42, 10, '#ffcd55'], [0.4, 12, '#ffcd55'], [-0.8, 6, '#fff6cf'], [-0.2, 5, '#fffbe6'], [0.14, 4, '#b96c28'], [0.62, 5, '#fff6cf'], [-0.6, 3, '#b96c28']].forEach(([lane, wide, colour], i) => {
           const phase = t * 6.5 - i * 1.9;
           for (let n = Math.floor((23 / 15 - phase) / (2 * Math.PI)) - 1; ; n++) { // one thread for every swell of the stream: thin at both ends, thicker the nearer it comes
             const [from, to] = [-0.47, 3.61].map((angle) => (angle + 2 * Math.PI * n + phase) / 23);

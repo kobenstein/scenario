@@ -98,7 +98,7 @@ function littlePlane(c, { view = 1, turn = 0, fast = 1, solid = 0, gear = true, 
   const wing = (side) => { // side −1 = the near one, on the left when it comes at us
     const at = (x) => nose + (x - nose) * Math.max(0.16, view);
     const tip = side * 330 * aside;
-    const [up, wide] = side < 0 ? [100 * view, 1.24] : [-26 * view, 0.8];
+    const [up, wide] = side < 0 ? [52 * view, 1.5] : [-18 * view, 0.86]; // from the side it is a flat board over the cabin, not a hat
     const [front, back] = [at(124), at(-72)];
     const middle = (front + back) / 2;
     const half = ((front - back) / 2) * wide;
@@ -165,30 +165,39 @@ const skyMorning = () => memo('first ones skyMorning', () => plate(W + 160, H + 
   const up = clamp((760 - y) / 760);
   const near = Math.hypot((x - 1560) * 0.55, y - 690) / 900;
   return clamp(0.62 * up + 0.4 * near);
-}, [[0, '#fff0cf'], [0.1, '#ffd9b0'], [0.26, '#fbb9a4'], [0.45, '#dba3c4'], [0.68, '#a796dc'], [1, '#6f78cc']], { grain: 0.16, step: 5, seed: 8 }));
+}, [[0, '#ffeec6'], [0.08, '#ffcf9c'], [0.2, '#f9a68f'], [0.36, '#c981b0'], [0.6, '#7a66ba'], [1, '#3b4498']], { grain: 0.16, step: 5, seed: 8 }));
 let morningOnce;
 const SUN = [1452, 548];
-/** The sky of 3.21. sun 0..1 = how far the sun has come up */
+/** The sky of 3.21. sun 0..1 = how far the sun has come up. At 0 it is still below the edge of the picture, so it never appears all at once */
 export function morning(ctx, sun = 1) {
   ctx.drawImage(morningOnce ??= skyMorning(), -80, -80);
   if (sun <= 0) return;
-  const [x, y] = [SUN[0], SUN[1] + 420 * (1 - sun)];
-  halo(ctx, x, y, 620, '#fff0c8', 0.75 * sun, { grain: 0.3 });
+  const [x, y] = [SUN[0], SUN[1] + 680 * (1 - sun)];
+  halo(ctx, x, y, 560, '#ffe6b4', 0.7 * sun, { grain: 0.3 });
   form(ctx, circlePts(x, y, 104, 80), '#fff8e2', sh(x, y + 120, x, y + 10, '#ffd29a', 0.8));
 }
-/** Hills with their houses in the fog, painted 1 : 1. They go past slowly */
+/** Hills with their town in the haze, painted 1 : 1: houses wall to wall in rows down the slope, here and there somebody is already up. They go past slowly */
 const hillsInFog = () => art('first ones hills', 3000, 420, (c) => {
   const random = prng(71);
-  for (const [base, height, tone, lit, foot] of [[250, 120, '#b8a0d4', '#ffd8c0', '#f3c4bd'], [330, 100, '#9a86c8', '#ffcdb2', '#e9b6bf']]) {
+  for (const { base, height, tone, foot, lit, walls } of [
+    { base: 250, height: 120, tone: '#7a65b0', foot: '#c98fb2', lit: '#ffbf9e', walls: ['#8f7ac0', '#806ab4', '#9d84c6'] },
+    { base: 330, height: 100, tone: '#4b3b8c', foot: '#8f669f', lit: '#ffa98c', walls: ['#5f4d9e', '#524192', '#6d57a8'] },
+  ]) {
     const top = (x) => base - height * (0.5 + 0.5 * Math.sin(x * 0.0034 + base)) - 26 * Math.sin(x * 0.011 + 2 * base);
     const line = [[-20, 440, 1]];
     for (let x = -20; x <= 3020; x += 40) line.push([x, top(x)]);
     line.push([3020, 440, 1]);
-    form(c, (q) => blob(q, line), tone, sh(0, 430, 0, base - 40, foot, 0.95));
-    for (let x = 10; x < 2990; x += 26 + 40 * random()) {
-      const [w, h] = [20 + 22 * random(), 24 + 34 * random()];
-      const y = top(x + w / 2) + 8;
-      form(c, (q) => { q.moveTo(x, y); q.lineTo(x, y - h); q.lineTo(x + w / 2, y - h - 12); q.lineTo(x + w, y - h); q.lineTo(x + w, y); }, tone, sh(x + w + 4, 0, x + w * 0.4, 0, lit, 0.8), sh(0, y + 4, 0, y - h, foot, 0.6));
+    form(c, (q) => blob(q, line), tone, sh(0, 430, 0, base - 40, foot, 0.9));
+    for (const down of [4, 36, 72]) {
+      const houses = [];
+      for (let x = -30 * random(); x < 3000;) {
+        const [w, h] = [26 + 22 * random(), 21 + 15 * random()];
+        houses.push({ x, w, h, y: top(x + w / 2) + 14 + down, gable: random() < 0.5 ? 8 : 0, wall: Math.floor(3 * random()), up: random() < 0.3 });
+        x += w + (random() < 0.12 ? 34 + 40 * random() : 0); // here and there a garden
+      }
+      walls.forEach((wall, n) => form(c, (q) => { for (const { x, y, w, h, gable, wall: own } of houses) if (own === n) { q.moveTo(x, y + 16); q.lineTo(x, y - h); q.lineTo(x + w / 2, y - h - gable); q.lineTo(x + w, y - h); q.lineTo(x + w, y + 16); } }, wall, sh(0, 430, 0, base - 60, foot, 0.7)));
+      form(c, (q) => { for (const { x, y, w, h } of houses) q.rect(x + w - 6, y - h, 6, h + 16); }, rgba(lit, 0.75), sh(0, 420, 0, base - 40, foot, 0.6)); // their side to the sun
+      form(c, (q) => { for (const { x, y, w, h, up } of houses) if (up) q.rect(x + w * 0.3, y - h + 7, 5, 8); }, '#ffdf9a');
     }
   }
 }, 1);
@@ -198,7 +207,7 @@ const bushes = () => art('first ones bushes', 1500, 210, (c) => {
   const random = prng(33);
   for (let i = 0; i < 26; i++) {
     const [x, r] = [1500 * random(), 40 + 52 * random()];
-    form(c, circlePts(x, 205 - r * 0.45, r, 40), '#6f7fb0', sh(x, 214, x, 205 - r, '#b99ac8', 0.9), sh(x + r, 205 - 1.5 * r, x + 0.2 * r, 205 - 0.6 * r, '#ffd9b4', 0.85));
+    form(c, circlePts(x, 205 - r * 0.45, r, 40), '#3f4a88', sh(x, 214, x, 205 - r, '#6a4f98', 0.9), sh(x + r, 205 - 1.5 * r, x + 0.2 * r, 205 - 0.6 * r, '#ffc394', 0.85));
   }
 }, 1);
 /** A strip of grass, seen from the side. Repeats every 1200 px */
@@ -213,7 +222,7 @@ const tufts = (key, high, tones, seed) => art(`tufts ${key}`, TUFT + 80, high + 
   }
 }, 1);
 const ROWS_OF_GRASS = [0.36, 0.42, 0.5, 0.6, 0.72, 0.86, 1.03, 1.22, 1.45, 1.75, 2.1, 2.55];
-const GRASS = [['#d9adc4', '#ffd3b6', '#b698cc', '#f3c0b8'], ['#a98cc4', '#efb9b2', '#9079b4', '#c79bbf'], ['#7b66aa', '#c894b6', '#64519a', '#9c7cb4'], ['#4b3c88', '#8d6ba6', '#3a2d74', '#62509a']];
+const GRASS = [['#b57fae', '#ffc296', '#8a6cb2', '#e39c98'], ['#7d62aa', '#df9890', '#614c96', '#a572a6'], ['#544290', '#ad749c', '#40307c', '#745898'], ['#33276e', '#73528c', '#261c5a', '#473780']];
 function strip(ctx, picture, offset, y, long) {
   let x = -(((offset % long) + long) % long) - 40;
   for (; x < W + 80; x += long) ctx.drawImage(picture, x, y);
@@ -223,14 +232,15 @@ const SHOP = { x: 12.6, wide: 900, high: 640, k: 0.82 };
 const shop = () => art('first ones shop', SHOP.wide + 40, SHOP.high + 20, (c) => {
   c.translate(10, SHOP.high + 10);
   const { wide, high } = SHOP;
-  form(c, (q) => q.rect(0, -high, wide, high), '#8f7cc6', sh(0, 0, 0, -high * 0.8, '#5c4c9e', 0.75), sh(wide * 1.05, -high, wide * 0.4, -high * 0.5, '#ffc3a8', 0.8));
-  form(c, (q) => q.rect(-10, -high - 8, wide + 20, 34), '#e8d3e4', sh(0, -high + 30, 0, -high, '#8a76bc', 0.9));
-  form(c, (q) => q.rect(0, -372, wide, 14), '#d9c4e2', sh(0, -352, 0, -372, '#7866ae', 0.9));
+  form(c, (q) => q.rect(0, -high, wide, high), '#5c4aa0', sh(0, 0, 0, -high * 0.8, '#342777', 0.8), sh(wide * 1.05, -high, wide * 0.5, -high * 0.5, '#f39a98', 0.6));
+  form(c, (q) => q.rect(-10, -high - 8, wide + 20, 34), '#c9aed8', sh(0, -high + 30, 0, -high, '#5a479c', 0.9));
+  form(c, (q) => q.rect(0, -372, wide, 14), '#b79ccc', sh(0, -352, 0, -372, '#4c3a8c', 0.9));
   for (const x of [110, 400, 690]) { // the flat above it, curtains still drawn
-    form(c, (q) => q.roundRect(x - 62, -580, 124, 164, [62, 62, 4, 4]), '#d9c4e2', sh(x + 70, 0, x - 40, 0, '#ffe7cf', 0.7));
-    form(c, (q) => q.roundRect(x - 50, -568, 100, 148, [50, 50, 2, 2]), '#5d4fa6', sh(0, -420, 0, -560, '#a08ed8', 0.8));
-    form(c, (q) => q.rect(x - 3, -568, 6, 148), '#d9c4e2');
+    form(c, (q) => q.roundRect(x - 62, -580, 124, 164, [62, 62, 4, 4]), '#b79ccc', sh(x + 70, 0, x - 40, 0, '#ffd2b4', 0.7));
+    form(c, (q) => q.roundRect(x - 50, -568, 100, 148, [50, 50, 2, 2]), '#32267a', sh(0, -420, 0, -560, '#6f5cb6', 0.8));
+    form(c, (q) => q.rect(x - 3, -568, 6, 148), '#b79ccc');
   }
+  halo(c, 320, -150, 560, '#ffb45f', 0.5, { op: 'source-atop', grain: 0.5 }); // the ovens are on: the wall round the window is warm
   // the window with its cakes
   form(c, (q) => q.roundRect(60, -330, 520, 262, 10), '#efe0ea', sh(0, -60, 0, -200, '#9684c4', 0.8));
   form(c, (q) => q.rect(76, -316, 488, 232), '#ffcf8f', sh(0, -316, 0, -190, '#c9789a', 0.7), sh(0, -80, 0, -180, '#fff0c4', 0.9));
@@ -281,15 +291,21 @@ function leaves(ctx, t, plan, cam) {
   const since = t - plan.hedge; // they stay where they have fallen
   if (since < 0) return;
   const random = prng(909);
+  const drag = (time) => (1 - Math.exp(-1.7 * time)) / 1.7;
   for (let i = 0; i < 74; i++) {
     const [vx, vy] = [3 + 15 * random(), 2 + 7.5 * random()];
     const [x0, y0, turn, size] = [0.2 + 1.9 * random(), 0.3 + 1.5 * random(), 7 * random(), 6 + 9 * random()];
-    const drag = (1 - Math.exp(-1.7 * since)) / 1.7;
-    const x = x0 + vx * drag;
-    const y = Math.max(-0.55 * random(), y0 + vy * drag - 3.4 * since * since);
-    const [px, py] = [W / 2 + (x - cam.x) * M, cam.ground - y * M];
+    const [ground, pace] = [-0.55 * random(), 5 + 9 * random()]; // every leaf takes all its numbers, also one that is out of the picture: otherwise the ones after it would jump
+    const high = (time) => y0 + vy * drag(time) - 3.4 * time * time;
+    const [px, py] = [W / 2 + (x0 + vx * drag(since) - cam.x) * M, cam.ground - Math.max(ground, high(since)) * M];
     if (px < -30 || px > W + 30) continue;
-    const spinning = turn + since * (5 + 9 * random()) * (y > 0 ? 1 : 0);
+    let [flying, lands] = [0, 4]; // it flies in one bow and comes down once
+    for (let k = 0; k < 14; k++) {
+      const middle = (flying + lands) / 2;
+      if (high(middle) > ground) flying = middle;
+      else lands = middle;
+    }
+    const spinning = turn + pace * Math.min(since, lands);
     const [tone, lit, dark] = LEAVES[i % 2];
     form(ctx, (q) => q.ellipse(px, py, size, size * (0.25 + 0.6 * Math.abs(Math.cos(spinning * 1.3))), spinning, 0, 7), [tone, lit, dark][i % 3]);
   }
@@ -344,11 +360,11 @@ function land(ctx, t, plan, cam) {
   if (horizon > H + 420) return;
   const px = (x, f = 1) => W / 2 + (x - cam.x) * M * f;
   ctx.drawImage(hillsInFog(), -560 - cam.x * 6.4, horizon - 352);
-  halo(ctx, 960, horizon + 6, 1300, '#ffe6cf', 0.75, { flat: 0.1, grain: 0.3, op: 'source-over' });
+  halo(ctx, 1300, horizon + 6, 1100, '#ffd0a6', 0.6, { flat: 0.1, grain: 0.3, op: 'source-over' });
   strip(ctx, bushes(), cam.x * 30 + 4000, horizon - 126, 1500);
   // the meadow in the first sun
-  form(ctx, (c) => c.rect(-60, horizon + 40, W + 120, H + 200 - horizon), '#8f78b8', sh(0, horizon + 30, 0, horizon + 150, '#ffd9b4', 0.95), sh(0, H + 20, 0, ground - 10, '#3d2f7c', 0.9));
-  halo(ctx, SUN[0], ground - 20, 900, '#ffd9a8', 0.5, { flat: 0.2, grain: 0.5 });
+  form(ctx, (c) => c.rect(-60, horizon + 40, W + 120, H + 200 - horizon), '#5a4694', sh(0, horizon + 30, 0, horizon + 130, '#ffbf92', 0.95), sh(0, H + 20, 0, ground - 10, '#231a5c', 0.95));
+  halo(ctx, SUN[0], ground - 20, 900, '#ffc48c', 0.45, { flat: 0.2, grain: 0.5 });
   const kerb = px(0.7);
   const at = (x, f) => [px(x, f), horizon + (ground - horizon) * f];
   if (kerb > -900) {
@@ -371,14 +387,14 @@ function land(ctx, t, plan, cam) {
   }
   if (px(0.7, 1.7) < W + 100) {
     const [a, b, c, d] = [at(0.7, 0.42), at(80, 0.42), at(80, 3.1), at(0.7, 3.1)];
-    form(ctx, [a, [W + 400, b[1]], [W + 400, c[1]], d], '#bfa6d2', sh(0, H + 20, 0, ground - 20, '#54449a', 0.92), sh(0, horizon + 40, 0, horizon + 190, '#ffe2c8', 0.85));
+    form(ctx, [a, [W + 400, b[1]], [W + 400, c[1]], d], '#7a62b0', sh(0, H + 20, 0, ground - 90, '#251c62', 0.95), sh(0, horizon + 40, 0, horizon + 150, '#ffc79a', 0.9));
     for (let i = 1; i < 26; i++) {
       const x = 0.7 + 1.5 * i;
       if (px(x, 0.42) > W + 700) break;
-      form(ctx, limb([at(x, 0.42), at(x, 3.1)], [1, 3.6]), rgba('#54449a', 0.5));
+      form(ctx, limb([at(x, 0.42), at(x, 3.1)], [1, 3.6]), rgba('#2c2168', 0.5));
     }
-    for (const f of [0.62, 0.92, 1.36, 1.9]) form(ctx, (q) => { const [x0, y0] = at(0.7, f); q.rect(x0, y0, W + 400 - x0, 1.2 + 2 * f); }, rgba('#54449a', 0.42));
-    form(ctx, limb([a, d], [3, 13]), '#f1dfe6', sh(0, H, 0, ground, '#8f7cc0', 0.6)); // its kerb
+    for (const f of [0.62, 0.92, 1.36, 1.9]) form(ctx, (q) => { const [x0, y0] = at(0.7, f); q.rect(x0, y0, W + 400 - x0, 1.2 + 2 * f); }, rgba('#2c2168', 0.42));
+    form(ctx, limb([a, d], [3, 13]), '#e6c3cf', sh(0, H, 0, ground, '#5f4b9e', 0.8)); // its kerb
   }
   if (px(SHOP.x, SHOP.k) < W + 40) street(ctx, t, plan, cam);
 }
@@ -386,7 +402,8 @@ function land(ctx, t, plan, cam) {
 function street(ctx, t, plan, cam) {
   const foot = cam.horizon + (cam.ground - cam.horizon) * SHOP.k;
   const x = W / 2 + (SHOP.x - cam.x) * M * SHOP.k;
-  form(ctx, [[x, foot], [x + SHOP.wide, foot], [x + SHOP.wide - 210, foot + 96], [x - 210, foot + 96]], rgba('#5c4a98', 0.55)); // its shadow, away from the sun
+  form(ctx, [[x, foot], [x + SHOP.wide, foot], [x + SHOP.wide - 210, foot + 96], [x - 210, foot + 96]], rgba('#231a5c', 0.55)); // its shadow, away from the sun
+  halo(ctx, x + 330, foot + 40, 420, '#ffb45f', 0.6, { flat: 0.2, grain: 0.5 }); // the light of its window lies before it
   ctx.drawImage(shop(), x - 10, foot - SHOP.high - 10);
   ctx.save();
   ctx.translate(x, foot);
@@ -410,7 +427,7 @@ function planeShadow(ctx, now, x, cam, a = 1) {
   form(ctx, (c) => {
     blob(c, [on(230, -6), on(40, -16), on(-420, 6), [...on(-760, 4), 1], [...on(-820, 40), 1], on(-430, 34), on(40, 20)]);
     blob(c, [[...on(-120, -30), 1], [...on(-300, -34), 1], [...on(-640, 104), 1], [...on(-400, 112), 1]], { k: 0.2 });
-  }, rgba('#33276c', 0.6 * a * (1 - 0.5 * clamp(now.y / 5))));
+  }, rgba('#1c1450', 0.62 * a * (1 - 0.5 * clamp(now.y / 5))));
 }
 /** How its propeller turns: it runs down when the hedge has torn off the leg */
 const propAt = (t, plan) => {

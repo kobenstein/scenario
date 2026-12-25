@@ -1,12 +1,13 @@
 // 3.50 and 3.51 · A wall of discs, as high as a house. You walk along its foot with your golden sign and look for your gap. Then the camera goes back, and there is none.
 import {
-  canvas, circlePts, clamp, form, H, halo, lin, memo, mix, osc, P, personS, plate, prng, rgba, s2, scaled, sh, W,
+  canvas, circlePts, clamp, form, H, halo, lin, memo, mix, mixHex, osc, P, personS, plate, prng, rgba, s2, scaled, sh, W,
 } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
 import { neededSign, outlineAt, WALL, wallBefore } from './needed.mjs';
 import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { armTo, clipped, longShadow } from './s3_teile.mjs';
+import { clipped, fullArm, longShadow } from './s3_teile.mjs';
 
 const ROWS = 16;
 /** Upper edge of the wall in metres: what lies on it is the road of 3.52 */
@@ -50,7 +51,7 @@ export function lightOfYou(t, p) {
   const [from, to] = [TRIES[i], TRIES[i + 1]];
   const rests = t - starts - (i + 0.7) * leg;
   return {
-    x: STOPS + mix(from[0], to[0], share), y: mix(from[1], to[1], share) + 0.5 * Math.sin(Math.PI * share), h: mix(TALL, 4.4, s2(lin(0, 0.7, way))), u: smooth(starts - 0.05, starts + 0.3, t),
+    x: STOPS + mix(from[0], to[0], share), y: mix(from[1], to[1], share) + 0.5 * Math.sin(Math.PI * share), h: mix(TALL, 3.3, s2(lin(0, 0.7, way))), u: smooth(starts - 0.05, starts + 0.3, t),
     no: rests > 0 && way > 0 ? 0.13 * Math.exp(-rests * 9) * Math.sin(rests * 34) : 0,
   };
 }
@@ -65,24 +66,27 @@ const insideYou = memo('search mask', () => {
   return (x, y) => { const [i, j] = [Math.round(w / 2 + x * 0.4), Math.round(h - 10 + y * 0.4)]; return i >= 0 && j >= 0 && i < w && j < h && data[(j * w + i) * 4 + 3] > 120; };
 });
 
-/** You from the side, walking to the right, one hand on the wall behind you, in the other one the sign, it hangs from its upper edge. (x, y) = feet, h = px */
-export function searcher(ctx, x, y, h, { t = 0, ph = 0, amp = 0, up = 0, feel = 1, lit = 1 } = {}) {
-  const look = CAST.you;
+/** Your arm on the far side lies in shade */
+const SHADED = { ...CAST.you, coat: [mixHex(CAST.you.coat[0], CAST.you.coat[2], 0.42), CAST.you.coat[0], CAST.you.coat[2]] };
+/** You from the side, walking to the right. One open hand feels along the wall behind you, the other one holds the sign at its upper edge. (x, y) = feet, h = px, up 0..1 = you stop and look up */
+export function searcher(ctx, x, y, h, { t = 0, ph = 0, amp = 0, up = 0, lit = 1 } = {}) {
   const k = h / 1000;
   const swing = 0.035 * amp * Math.sin(4 * Math.PI * ph) + osc(t, 0.008);
   const wide = 500;
-  const top = -528; // its upper edge
-  scaled(ctx, x, y, k, (c) => { // the far hand feels along the discs
-    armTo(c, look, [22, -760], [212 + 22 * Math.sin(2 * Math.PI * ph) * amp, -742 - 46 * up], { bend: -1, l: 0, r: 0.9 * lit, palm: -1.2, back: look.coat[2], thumb: -1 });
+  const top = -528; // the upper edge of the sign
+  const feels = 24 * Math.sin(2 * Math.PI * ph) * amp;
+  scaled(ctx, x, y, k, (c) => {
+    const how = { pose: mixPose(POSE.open, POSE.spread, up), side: 'left', ...turnTo([0.4 - 0.12 * up, -0.92, 0], [0, 0, -1], 'left') };
+    fullArm(c, SHADED, [24, -764], [214 + feels, -812 - 34 * up], how, { elbow: [130 + 0.4 * feels, -648 - 8 * up], wide: [41, 37, 27], size: 112, sun: [0.86, 0.3], shine: 0.9 * lit, shade: 0.6 });
   });
-  personS(ctx, x, y, h, { t, ph, amp, look, arms: 'none', lean: 0.12 + 0.2 * up, turn: 0.8, nod: 0.15 + 0.75 * up, away: 0.36, l: 0.35, r: 0.8 * lit });
+  personS(ctx, x, y, h, { t, ph, amp, look: CAST.you, arms: 'none', lean: 0.12 + 0.2 * up, turn: 0.8, nod: 0.15 + 0.75 * up, away: 0.36, l: 0.35, r: 0.8 * lit });
   const [hx, hy] = [22, top + 4];
   ctx.save();
   ctx.translate(x + hx * k, y + hy * k);
   ctx.rotate(swing);
   neededSign(ctx, 0, (0.285 * wide + 6) * k, wide * k, { lit, from: 1, glow: 0.7 });
   ctx.restore();
-  scaled(ctx, x, y, k, (c) => armTo(c, look, [-10, -762], [hx, top - 2], { bend: -1, l: 0.75, r: 0.35, palm: 1.35, thumb: 1, upper: 140, fore: 128 }));
+  scaled(ctx, x, y, k, (c) => fullArm(c, CAST.you, [-10, -762], [hx + 4, top - 14], { pose: POSE.hook, side: 'right', ...turnTo([0.12, 1, 0.1], [0, 0, -1], 'right') }, { elbow: [-62, -628], size: 112, sun: [0.86, -0.3], shine: 0.7 * lit, shade: 0.7 }));
 }
 
 /**
@@ -189,6 +193,9 @@ export function searching(ctx, t, s, show = {}) {
     const pace = { ph: x / (0.6 * TALL) + 0.12, amp: 0.85 * smooth(p.a - 0.6, p.a + 0.2, t) * (1 - smooth(p.fire - 0.3, p.fire + 0.3, t)) };
     const up = s2(lin(p.fire + 0.25, p.you + 0.2, t));
     const tip = see([x - 0.35, 0, -AWAY - 1.9]);
+    const [lx, ly, lk] = see([x + 0.1, 0, -AWAY - 0.05]); // the sign also lights the floor round your feet, dark trousers stand out against it
+    halo(ctx, lx, ly, 1.7 * lk, P.amber, 0.62 * mix(0.55, 1, lamp) * light, { flat: 0.32, grain: 0.42 });
+    halo(ctx, lx, ly, 0.95 * lk, P.g1, 0.6 * mix(0.55, 1, lamp) * light, { flat: 0.3, grain: 0.3 });
     longShadow(ctx, [px, py], [tip[0], tip[1]], h, (c, look) => personS(c, 0, 0, 1000, { t, ...pace, look, arms: 'down', lean: 0.12 }), { colour: '#050822', a: 0.75 });
     searcher(ctx, px, py, h, { t, ...pace, up });
   }

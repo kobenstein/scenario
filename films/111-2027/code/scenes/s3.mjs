@@ -36,7 +36,7 @@ export default () => [
   { id: '3.05', draw: dome, out: handSetsTheGauge },
   { id: '3.08', draw: bolts, out: dialIsARing },
   { id: '3.09', draw: half, out: boltIsALamp },
-  { id: '3.10', draw: crew, out: helmetOpens },
+  { id: '3.10', pre: -0.24, draw: crew, out: helmetOpens }, // he comes with the word "crew", so that HALF can be read
   { id: '3.12', pre: 0.76, draw: shrugging, screen: IN_THE_HELMET, out: ringIsAnEngine }, // the real film closes when its sound is over, not at the next word
   { id: '3.13', draw: overUs, out: lightFalls },
   { id: '3.14', draw: everybody, out: downToTheGround },

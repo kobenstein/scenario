@@ -3,10 +3,13 @@ import {
   art, blob, circlePts, clamp, dress, form, H, halo, limb, lin, mix, mixHex, P, personF, personS, personT,
   plate, prng, rgba, s2, scaled, sh, STRIDE, W, widthOf, withUnit,
 } from '../../../../bausatz/index.mjs';
+import { collar } from '../../../../bausatz/coat.mjs';
+import { aim, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { seenFrom as bodyFrom } from '../../../../bausatz/slices.mjs';
 import { spin, turbine } from './machine.mjs';
 import { personHole } from './needed.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { armTo, clipped, type } from './s3_teile.mjs';
+import { clipped, fullArm, type } from './s3_teile.mjs';
 import { HOLE, inTheHole, without } from './s3_without.mjs';
 import { firTree } from './trees.mjs';
 import { snow } from './winter.mjs';
@@ -17,6 +20,8 @@ export const ROW = { count: 15, pitch: 113, y: 762, wide: 98 };
 export const storeX = (i) => 960 + (i - (ROW.count - 1) / 2) * ROW.pitch;
 /** The glass cover: x from … to, y = its top and its lower edge */
 export const COVER = { x: 88, right: 1832, top: 470, low: 766 };
+/** The two brass bars on top of it: x = the middle of each, half their length, how far above the glass */
+const GRIPS = { x: [262, 1658], half: 96, up: 44 };
 /** The beam below it that carries the words. It has four sides and turns */
 export const BEAM = { x: 66, right: 1854, y: 766, high: 108 };
 /** The smallest store, the one that grows later */
@@ -31,7 +36,8 @@ export function labPlan(s) {
 }
 
 // ── the lab ──
-const PEOPLE = [dress(['#3a4690', '#a9bdf6', '#171d55'], 'light', { hair: '#251a2c' }), dress(['#344a78', '#a5c8f0', '#152046'], 'brown', { hair: '#120e24' })];
+/** The two who put the cover down, in white coats */
+const PEOPLE = [dress(['#b9c6f0', '#ffffff', '#4a58ac'], 'light', { hair: '#3a2430' }), dress(['#aebde8', '#fdfcff', '#434f9e'], 'brown', { hair: '#120e24' })];
 const PANES = [[352, 392], [764, 392], [1176, 392]]; // x and width of the three windows
 const winter = () => art('lab winter', 1300, 560, (c) => {
   c.drawImage(plate(1300, 560, (x, y) => clamp(y / 520 + 0.16 * Math.abs(x - 760) / 760), [[0, '#101a58'], [0.42, '#26429a'], [0.74, '#5b86d4'], [1, '#a9cdf2']], { grain: 0.15, step: 5, seed: 336 }), 0, 0);
@@ -206,18 +212,22 @@ export function cover(ctx, dy, { shine = 1, crack = null } = {}) {
   ctx.beginPath();
   dome(ctx, 11);
   ctx.stroke();
-  // rim of brass, handles at both ends
+  // rim of brass, two bars to lift it by
   form(ctx, (c) => c.roundRect(x - 8, low - 12, right - x + 16, 14, 6), P.g3, sh(0, low + 4, 0, low - 10, '#7a4a4a', 0.7), sh(x, 0, 900, 0, P.g1, 0.5));
-  for (const side of [-1, 1]) {
-    const px = side < 0 ? x : right;
-    form(ctx, limb([[px, HANDLE - 44], [px + side * 34, HANDLE - 34], [px + side * 34, HANDLE + 34], [px, HANDLE + 44]], [8, 8, 8, 8]), P.g3, sh(px + side * 44, HANDLE + 50, px, HANDLE - 20, '#7a4a4a', 0.7), sh(0, HANDLE - 56, 0, HANDLE - 20, P.g0, 0.8));
+  const bar = top - GRIPS.up;
+  for (const px of GRIPS.x) {
+    for (const side of [-1, 1]) {
+      const at = px + side * (GRIPS.half - 14);
+      form(ctx, limb([[at, top], [at, bar]], [7, 7]), P.g3, sh(at + 12, 0, at - 4, 0, '#7a4a4a', 0.75));
+      form(ctx, (c) => c.roundRect(at - 15, top - 7, 30, 10, 4), P.g3, sh(0, top + 6, 0, top - 6, '#7a4a4a', 0.7));
+    }
+    form(ctx, limb([[px - GRIPS.half, bar], [px + GRIPS.half, bar]], [9, 9]), P.g3, sh(0, bar + 13, 0, bar - 3, '#7a4a4a', 0.75), sh(0, bar - 12, 0, bar - 2, P.g0, 0.8));
   }
   ctx.restore();
 }
-const HANDLE = 640; // y of the handles when the cover is in its place
 const INK = '#ffe9b8';
-const TRACE = '#52356a'; // words that are not lit yet: only a trace in the wood
-/** Words cut into one side of the beam: a list of [text, 0..1 how bright, 'plain' = no dot after it]. They share the width */
+const WOOD = '#52356a';
+/** Words cut into one side of the beam: a list of [text, 0..1 how bright, 'plain' = no dot after it]. They share the width. A word that has not been said yet leaves its place empty */
 function engraved(c, words, wide) {
   const text = words.map(([word]) => word);
   const gap = 58;
@@ -225,12 +235,14 @@ function engraved(c, words, wide) {
   const size = Math.min(84, (78 * (wide - 110)) / (at(78) - gap * (text.length - 1)) - 1.5 * text.length);
   let x = -at(size) / 2;
   text.forEach((word, i) => {
-    const bright = words[i][1];
-    const step = Math.round(bright * 16) / 16;
-    type(c, word, x, 3 + size * 0.36, { size, font: 'sans', weight: 800, sp: 2.5, color: mixHex(TRACE, '#1a1040', 0.25 + 0.75 * step) });
-    type(c, word, x, size * 0.36, { size, font: 'sans', weight: 800, sp: 2.5, color: mixHex(TRACE, INK, step) });
+    const step = Math.round(words[i][1] * 16) / 16;
+    if (step > 0) {
+      type(c, word, x, 3 + size * 0.36, { size, font: 'sans', weight: 800, sp: 2.5, color: mixHex(WOOD, '#1a1040', step) });
+      type(c, word, x, size * 0.36, { size, font: 'sans', weight: 800, sp: 2.5, color: mixHex(WOOD, INK, step) });
+    }
     x += widthOf(c, word, { size, font: 'sans', weight: 800, sp: 2.5 }) + gap / 2;
-    if (i < text.length - 1 && words[i][2] !== 'plain') form(c, circlePts(x - 4, 0, 6, 16), mixHex(TRACE, INK, Math.round(Math.min(bright, words[i + 1][1]) * 16) / 16));
+    const both = i < text.length - 1 && words[i][2] !== 'plain' ? Math.round(Math.min(words[i][1], words[i + 1][1]) * 16) / 16 : 0;
+    if (both > 0) form(c, circlePts(x - 4, 0, 6, 16), mixHex(WOOD, INK, both));
     x += gap / 2;
   });
 }
@@ -276,31 +288,56 @@ const shutAt = (i, plan) => plan.one - 0.16 + i * 0.062;
 const hop = (t, start) => (t < start || t > start + 0.34 ? 0 : Math.abs(Math.sin(((t - start) / 0.34) * 2 * Math.PI)) * (1 - (t - start) / 0.34));
 
 /** One of the two who put the cover down. side −1 left, 1 right. up = px the cover is above its place, gone = seconds since they left */
-function helper(ctx, t, side, dy, plan) {
-  const look = PEOPLE[side < 0 ? 0 : 1];
-  const h = 930;
-  const [x, y] = [side < 0 ? 74 : W - 74, 1290];
-  const free = plan.test + 0.5; // they let go
-  const turn = free + 0.22;
-  const go = turn + 0.3;
-  const hair = side < 0 ? 'curl' : 'bob';
+const LIFT = 214; // so high over its place they hold the cover at first: under the chin, so their faces stay free
+const HOLD = { size: 128, h: 840, y: 914 }; // their hands in units of the body, and how they stand behind the table
+/** Roll of a hand that holds a level bar with its fingers up */
+const levelRoll = (name, yaw, pitch) => {
+  const angle = (handAt(0, 0, 1000, { pose: POSE.mic, side: name, yaw, pitch }).grip.angle * 180) / Math.PI;
+  return -((((angle + 90) % 180) + 180) % 180) + 90;
+};
+/**
+ * One of the two who put the cover down. side −1 left, 1 right. They stand behind the table, both hands at the brass bar. dy = where the cover is above its place
+ * part: 'body' = everything that lies behind the bar · 'fingers' = what goes round it in front
+ */
+function helper(ctx, t, side, dy, plan, part = 'body') {
+  const i = side < 0 ? 0 : 1;
+  const look = PEOPLE[i];
+  const { size, h, y } = HOLD;
+  const x = GRIPS.x[i];
+  const free = plan.test + 0.24; // they let go
+  const turn = free + 0.24;
+  const go = turn + 0.26;
+  const hair = i ? 'bob' : 'curl';
+  const light = i ? { l: 0.95, r: 0.25 } : { l: 0.25, r: 0.95 }; // from the windows
   if (t < turn) {
     const drop = smooth(free, turn, t);
+    if (part === 'fingers' && drop > 0) return; // the hands go down behind the glass
+    const bar = (COVER.top - GRIPS.up + dy - y) / (h / 1000);
     scaled(ctx, x, y, h / 1000, (c) => {
-      const inner = -side;
-      const goal = [((side < 0 ? COVER.x - 26 : COVER.right + 26) - x) / (h / 1000), (HANDLE + dy - y) / (h / 1000)];
-      const hang = [inner * 134, -440];
-      personF(c, 0, 0, 1000, { t, look, hair, arms: 'none', turn: inner * 0.45 * (1 - drop), l: side < 0 ? 0.3 : 0.9, r: side < 0 ? 0.9 : 0.3, nod: mix(0.5, -0.3, clamp(1 + dy / 300)) * (1 - drop) });
-      armTo(c, look, [inner * 98, -768], [mix(goal[0], hang[0], drop), mix(goal[1], hang[1], drop)], { bend: side < 0 ? 1 : -1, l: side < 0 ? 0.2 : 0.9, r: side < 0 ? 0.9 : 0.2 });
+      if (part === 'body') personF(c, 0, 0, 1000, { t, look, hair, arms: 'none', turn: -side * 0.42 * (1 - drop), ...light, shade: 0.6, nod: mix(0.7, -0.45, s2(clamp(1 + dy / LIFT))) * (1 - drop) });
+      for (const arm of [-1, 1]) {
+        const name = arm < 0 ? 'right' : 'left';
+        const [yaw, pitch] = [0, -30];
+        const grips = { pose: POSE.mic, side: name, yaw, pitch, roll: levelRoll(name, yaw, pitch) };
+        const held = aim([arm * 46, bar], 'grip', size, grips);
+        const palm = [mix(held[0], arm * 134, drop) + arm * 40 * Math.sin(Math.PI * drop), mix(held[1], -440, drop)];
+        const shoulder = [arm * 98, -768];
+        const low = s2(clamp(1 + dy / LIFT)); // they hold it before them: the elbows hang down, first the forearms go up from there, at the end they come towards us
+        const elbow = [arm * mix(mix(148, 170, low), 138, drop), mix(mix(-636, -612, low), -606, drop)];
+        const how = { ...grips, pose: mixPose(POSE.mic, POSE.relaxed, drop), yaw: -arm * 100 * drop, pitch: mix(pitch, 0, drop), roll: mix(grips.roll, arm * 180, drop) };
+        fullArm(c, look, shoulder, palm, part === 'body' ? { ...how, only: drop > 0 ? null : 'behind' } : { ...how, only: 'before' }, { elbow, size, wide: [46, 42, 29], sun: i ? [-0.86, -0.4] : [0.86, -0.4], shine: 0.95, rim: 0.2, shade: 0.75, part: part === 'body' ? 'all' : 'front' });
+      }
+      if (part === 'body') collar(c, look, bodyFrom(0), light);
     });
     return;
   }
+  if (part === 'fingers') return;
   const u = 1 - smooth(turn, go, t);
   const out = Math.max(0, t - go + 0.1);
-  if (out > 1.6) return;
-  const way = 520 * (out < 0.3 ? (out * out) / 0.6 : out - 0.15);
-  if (u > 0) personT(ctx, x, y, h, { t, u, side, look, hair, l: 0.6, r: 0.6 });
-  else personS(ctx, x + side * way, y, h, { t, flip: side < 0, ph: way / (STRIDE * h), amp: smooth(0, 0.3, out), look, hair, l: 0.8, r: 0.2 });
+  if (out > 1.4) return;
+  const way = 560 * (out < 0.3 ? (out * out) / 0.6 : out - 0.15);
+  if (u > 0) personT(ctx, x, y, h, { t, u, side, look, hair, ...light });
+  else personS(ctx, x + side * way, y, h, { t, flip: side < 0, ph: way / (STRIDE * h), amp: smooth(0, 0.3, out), look, hair, l: 0.95, r: 0.25 });
 }
 
 /** When the machine of store i starts: one after the other, from the left */
@@ -344,10 +381,10 @@ export function fifteen(ctx, t, s, show = {}) {
   const far = (1 + DEEP) / (1 / ahead + DEEP);
   seenFrom(ctx, cam.wide * far, 960 + (cam.x - 960) / (1 + DEEP), cam.home + (cam.y - cam.home) * SINK, () => behindTheTable(ctx, t));
   seenFrom(ctx, cam.z, cam.x, cam.y, () => {
-    tableTop(ctx);
     const fall = clamp((t - plan.a - 0.5) / (plan.test - plan.a - 0.5));
-    const dy = t < plan.test ? -300 * (1 - fall ** 1.7) : -7 * Math.exp(-(t - plan.test) * 9) * Math.abs(Math.sin((t - plan.test) * 26));
+    const dy = t < plan.test ? -LIFT * (1 - fall ** 1.7) : -7 * Math.exp(-(t - plan.test) * 9) * Math.abs(Math.sin((t - plan.test) * 26));
     for (const side of [-1, 1]) helper(ctx, t, side, dy, plan);
+    tableTop(ctx);
     // the light of the row on the wall behind it and on the table
     halo(ctx, 960, 640, 1000, '#ffcf8a', 0.16 + 0.3 * light, { flat: 0.34, grain: 0.5 });
     halo(ctx, 960, 800, 900, mixHex('#6fc9ff', '#ffd08a', Math.round(light * 8) / 8), 0.4, { flat: 0.2, grain: 0.5 });
@@ -384,6 +421,7 @@ export function fifteen(ctx, t, s, show = {}) {
       ctx.restore();
     }
     cover(ctx, dy, { shine: 0.75 + 0.25 * light });
+    for (const side of [-1, 1]) helper(ctx, t, side, dy, plan, 'fingers');
     const on = (time) => s2(lin(time - 0.1, time + 0.16, t));
     beam(ctx, [
       null,

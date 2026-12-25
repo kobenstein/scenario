@@ -9,7 +9,7 @@ import { CHUTE, flourStream, HUB, mill, millView, onTheWater, ringOnScreen, sack
 import { DESKS, machineAt } from './office.mjs';
 import { smooth, through } from './passage.mjs';
 import { sector, yearRing } from './ring.mjs';
-import { arm, CLARK, clarkS, groundShadow, leaf, turned } from './s1_teile.mjs';
+import { arm, CLARK, clarkS, groundShadow, leaf, step, turned } from './s1_teile.mjs';
 import { CAST } from './people.mjs';
 
 const TURN = 2 * Math.PI;
@@ -170,14 +170,17 @@ function hisLiving(ctx, see, t, p, flour) {
 }
 const between01 = (t, from, to) => s2(lin(from, from + 0.35, t)) * (1 - s2(lin(to, to + 0.4, t)));
 
-// ── out of the box: every note is caught by the machine, whirls round it, and is water ──
+// ── out of the box: every note is caught by the machine, goes round it with the others like one wreath, and is water ──
+/** Few and large, spread evenly and all lying in the direction in which they fly: a crowd of small white ones, each turning on its own, flickers */
+const LEAVES = 112;
 const SWIRL = (() => {
   const random = prng(90210);
-  return Array.from({ length: 210 }, (_, i) => {
-    const band = 2 * random() - 1;
-    return { angle: random() * TURN, band: 0.42 * Math.sign(band) * Math.abs(band) ** 1.35 + 0.02, size: 0.8 + 0.75 * random(), spin: random() * TURN, tumble: 2 + 5 * random(), late: random(), side: 1.8 * random() - 0.9, i };
+  return Array.from({ length: LEAVES }, (_, i) => {
+    const band = 2 * ((i * 0.618034) % 1) - 1;
+    return { angle: ((i + 0.7 * (random() - 0.5)) / LEAVES) * TURN, band: 0.42 * Math.sign(band) * Math.abs(band) ** 1.2 + 0.02, size: 1.3 + 0.7 * random(), lean: 0.9 * (random() - 0.5), sways: 1.1 + 0.9 * random(), phase: random() * TURN, late: random(), side: 1.8 * random() - 0.9, i };
   });
 })();
+const ROUND = 1.75; // radians per second
 const START = 1.0; // seconds before the row begins: the box is said and read by then
 export const paperToWater = {
   k: 'fn', lead: START, dur: 3.3, // until the last note has gone down in the foam
@@ -220,10 +223,10 @@ export const paperToWater = {
 function whirl(ctx, t, p, p0, seen, now, edge, opens, goal) {
   const size = goal.r / 324;
   const wheel = millView(camera(t, p));
-  for (const { angle, band, size: big, spin: turn0, tumble, late, side, i } of SWIRL) {
+  for (const { angle, band, size: big, lean, sways, phase, late, side, i } of SWIRL) {
     const joins = lin(p0 + 0.02 + 0.55 * late, p0 + 0.5 + 0.55 * late, t); // on its way from the box to the wheel
     if (joins <= 0) continue;
-    const turnAt = (time) => angle + 3.6 * (time - p0) + 0.5 * band;
+    const turnAt = (time) => angle + ROUND * (time - p0) + 0.5 * band;
     const turnNow = turnAt(t);
     const radius = Math.max(now.r * 1.06, edge) * (1 + mix(0.3, 0.42, opens) * band) + 14;
     let [x, y] = [now.x + radius * Math.cos(turnNow), now.y + radius * Math.sin(turnNow)];
@@ -232,8 +235,13 @@ function whirl(ctx, t, p, p0, seen, now, edge, opens, goal) {
       const go = s2(joins);
       [x, y] = [mix(box.x, x, go), mix(box.y, y, go) - 300 * Math.sin(Math.PI * go) * (1 - 0.5 * go)];
     }
-    let px = 74 * big * size * mix(0.55, 1, joins) * (1 + 1.5 * opens);
-    const spinNow = turn0 + tumble * (t - p0);
+    const px = 74 * big * size * mix(0.45, 1, joins) * (1 + 1.5 * opens);
+    const spinNow = turnNow + Math.PI / 2 + mix(2.4 * lean, lean, joins) + 0.22 * Math.sin(sways * t + phase);
+    const tilt = 0.42 + 0.5 * Math.sin(1.3 * sways * t + 2 * phase);
+    // the light comes from the top right, where the water will be. Down on the left the paper lies in the blue of the night
+    const lies = 0.5 + 0.5 * Math.cos(turnNow + 0.9);
+    const paper = step('#e9dfd6', step('#7f7ac2', '#c9c0e4', lies, 8), s2(lin(0.15, 0.8, joins)), 8);
+    const look = { paper, shade: '#6e68b4', lit: step('#a9a4e0', '#fff3e0', lies, 8) };
     // whoever is over the water when the wheel stands there slips onto it and runs down with it
     const slips = p.opens + 0.05 + 0.3 * late;
     const above = (((turnAt(slips) + Math.PI / 2) % TURN) + TURN + Math.PI) % TURN - Math.PI; // from the top of the wheel, clockwise
@@ -247,13 +255,16 @@ function whirl(ctx, t, p, p0, seen, now, edge, opens, goal) {
         const [nx, ny] = wheel(onTheWater(Math.min(1, runs + 0.012), side, { up: 0.08 }));
         ctx.save();
         ctx.globalAlpha *= 1 - s2(lin(0.93, 1, runs)); // in the foam it is gone
-        leaf(ctx, mix(x, wx, go), mix(y, wy, go), mix(px, 0.66 * wk, go), mix(Math.atan2(Math.sin(spinNow), Math.cos(spinNow)), Math.atan2(ny - wy, nx - wx), go), mix(Math.sin(t * tumble + turn0) * 1.1, 0.2, go), s2(lin(0.5, 1, flows)));
+        const way = Math.atan2(ny - wy, nx - wx);
+        const off = spinNow - way;
+        leaf(ctx, mix(x, wx, go), mix(y, wy, go), mix(px, 0.66 * wk, go), way + Math.atan2(Math.sin(off), Math.cos(off)) * (1 - go), mix(tilt, 0.2, go), s2(lin(0.5, 1, flows)), look);
         ctx.restore();
         continue;
       }
     }
     if (x < -400 || x > W + 400 || y < -400 || y > H + 400) continue;
-    leaf(ctx, x, y, px, spinNow, Math.sin(t * tumble + turn0) * 1.15, 0);
+    leaf(ctx, x + 0.06 * px, y + 0.1 * px, px, spinNow, tilt, 0, { lines: false, paper: '#1c1a52', shade: '#1c1a52', lit: '#1c1a52' }); // its shadow on the leaf below
+    leaf(ctx, x, y, px, spinNow, tilt, 0, look);
   }
 }
 void form; void circlePts; void CLARK;

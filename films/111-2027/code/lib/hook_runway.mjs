@@ -15,7 +15,7 @@ export function runwayPlan(s) {
   const city = cityPlan(s);
   return {
     ...city,
-    comes: city.above - 0.42, here: city.above + 0.62, opens: w('is carrying') - 0.12,
+    comes: city.above - 0.5, here: city.above + 0.58, opens: w('is carrying') - 0.08,
     vaccine: w('a vaccine') - 0.05, against: w('against') - 0.05, skin: w('skin') - 0.05, cancer: w('cancer') - 0.05,
     dives: w('cancer') + 0.44, close: w('person') + 0.02, made: w('made for') - 0.05, one: w('one person') - 0.05, person: w('person') - 0.05,
     shuts: s.r('H.14') - 0.2, leaves13: s.r('H.14') - 1.1, down: s.r('H.14') + 0.92, lamps: w('machines', 'H.14') - 0.05, done: w('their part', 'H.14') - 0.3,
@@ -85,7 +85,7 @@ export function planeOverRunway(ctx, t, s, { see = runwayCamera(t, s), among = [
   const times = runwayPlan(s);
   const { arrive, where } = thePlane(t, s, see);
   const [x, y, k] = see(where.put([0, 1.4, 0]));
-  const open = at(t, times.opens, 0.62) * (1 - at(t, times.shuts, 0.6, s2));
+  const open = at(t, times.opens, 0.58, s2) * (1 - at(t, times.shuts, 0.6, s2)); // the roof starts softly: its edge must not leap into the picture
   const narrow = t > times.close ? 1 : 0;
   const covered = k > 520 && open > 0.99; // nothing but the cabin in the picture
   const inTheSky = t > s.r('H.16'); // far away, behind everything on the field
@@ -136,8 +136,9 @@ function onTheWings(ctx, t, times, see, where) {
       type(c, text, x, y, { size: size * (0.88 + 0.12 * there), font: 'sans', weight: 800, sp: 0.01, color: rgba('#141a5c', ink), align: 'center' });
     }, [-1, 0, 0]);
   };
-  word('VACCINE', -1, times.vaccine, -34, 72, 204);
-  word('AGAINST', 1, times.against, 30, -196, 92);
-  word('SKIN', 1, times.skin, 30, -38, 164);
-  word('CANCER', 1, times.cancer, 30, 114, 164);
+  // between the leading edge and the line of the flaps, so that no line runs through a letter
+  word('VACCINE', -1, times.vaccine, 6, -34, 200);
+  word('AGAINST', 1, times.against, -2, -290, 90);
+  word('SKIN', 1, times.skin, -2, -138, 158);
+  word('CANCER', 1, times.cancer, -2, 8, 158);
 }

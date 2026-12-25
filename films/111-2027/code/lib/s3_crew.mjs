@@ -1,11 +1,14 @@
 // 3.10–3.12 · Inside the ring: somebody of the crew takes his helmet off, and what he wants to explain is in it. The real picture comes out of the helmet and goes back into it.
 import {
-  art, at, blob, circlePts, clamp, form, H, halo, lin, limb, mix, mixHex, orb, P, personF, personS, personT, rgba, s2, scaled, sh, spline, trace, W,
+  art, blob, circlePts, clamp, form, H, halo, kf, lin, limb, mix, mixHex, orb, P, personF, personS, personT, rgba, s2, scaled, sh, spline, STRIDE, trace, W,
 } from '../../../../bausatz/index.mjs';
-import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { collar } from '../../../../bausatz/coat.mjs';
+import { handAt, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
+import { breath } from '../../../../bausatz/person-parts.mjs';
+import { seenFrom } from '../../../../bausatz/slices.mjs';
 import { through, timesOf } from './passage.mjs';
 import { boltFromAbove, half, LAST_BOLT, RING, tickAngle } from './s3_bolts.mjs';
-import { clipped, CREW, CREW_BROWN, GLOVED, helmet, longShadow } from './s3_teile.mjs';
+import { clipped, CREW, CREW_BROWN, fullArm, GLOVED, helmet, longShadow } from './s3_teile.mjs';
 
 const TURN = 2 * Math.PI;
 
@@ -268,7 +271,6 @@ const HOSES = [W - 700, -120];
 
 // ── who explains ──
 const HIM = { x: 742, foot: 1868, h: 1650 };
-const SHOULDER = [98, -768]; // in thousandths of his height
 const ON = { x: HIM.x, y: HIM.foot - 0.93 * HIM.h, R: 118, phi: -0.2 };
 const BOWL = { x: HIM.x + 2, y: 742, R: 168, phi: 1.94 };
 /** The 16:9 screen in the helmet that takes the real picture back: [x, y, width] */
@@ -277,12 +279,12 @@ export const IN_THE_HELMET = [BOWL.x - 140, BOWL.y - 80, 280];
 /** When what happens in 3.10 */
 export function crewPlan(s) {
   const off = s.w('tried') + 0.24;
-  return { start: s.a, off, down: off + 0.34, held: off + 1.02, glow: [off + 1.15, s.b - 0.42], open: s.b - 0.45 };
+  return { start: s.r('3.10'), off, down: off + 0.34, held: off + 1.02, glow: [off + 1.15, s.b - 0.42] };
 }
-/** When what happens in 3.12 */
+/** When what happens in 3.12: his helmet goes on, he shrugs, his arms sink and he turns round to go back to work */
 export function shrugPlan(s) {
-  const shrug = s.w('someone') - 0.02;
-  return { start: s.a, shrug, up: shrug + 0.62, on: shrug + 1.1, turn: shrug + 1.16, dark: [s.a + 0.5, s.a + 0.85] };
+  const shrug = s.w('someone');
+  return { start: s.a, up: shrug - 0.53, on: shrug - 0.04, shrug, sink: shrug + 0.84, turn: shrug + 1.18, dark: [s.a + 0.46, s.a + 0.74] };
 }
 /** The way of the helmet from his head (0) to the front of his chest (1) */
 function helmetAt(u, t) {
@@ -294,57 +296,60 @@ function helmetAt(u, t) {
     phi: mix(ON.phi, BOWL.phi, round), tilt: 0.05 * Math.sin(Math.PI * u) + 0.012 * Math.sin(t * 1.3) * down, u,
   };
 }
-/** One of his arms. side −1 | 1 = left or right in the picture, at = where the hand is, bend = where the elbow goes: [x, y] */
-function sleeve(ctx, shoulder, elbow, { l, r }) {
-  const [coat, lit, dark] = CREW.coat;
-  const side = Math.sign(shoulder[0] - HIM.x);
-  const way = Math.atan2(elbow[1] - shoulder[1], elbow[0] - shoulder[0]);
-  const [ux, uy] = [-Math.sin(way) * side, Math.cos(way) * side]; // across the arm, to its lower side
-  form(ctx, limb([shoulder, elbow], [80, 66]), coat, sh(mix(shoulder[0], elbow[0], 0.6) + ux * 84, mix(shoulder[1], elbow[1], 0.6) + uy * 84, mix(shoulder[0], elbow[0], 0.6) - ux * 10, mix(shoulder[1], elbow[1], 0.6) - uy * 10, dark, 0.75),
-    side > 0 && sh(Math.max(shoulder[0], elbow[0]) + 78, 0, Math.max(shoulder[0], elbow[0]) - 10, 0, lit, r), side < 0 && sh(Math.min(shoulder[0], elbow[0]) - 78, 0, Math.min(shoulder[0], elbow[0]) - 6, 0, lit, l));
+/** The same angle, written so that the way to it from `last` is the short one */
+const nearTo = (last, angle) => angle + 360 * Math.round((last - angle) / 360);
+/**
+ * One of his arms in the units of his body, side −1 | 1 = left or right in the picture. Three things it can do, and all ways between them:
+ * hold the helmet from the side, open 0..1 = go out with the palm up, rest 0..1 = hang down like personF({ arms: 'down' }) · high 0..1 = the shoulder is pulled up
+ */
+function armOf(side, cap, { open = 0, rest = 0, high = 0, glow = 0 }) {
+  const name = side > 0 ? 'left' : 'right';
+  const rim = [cap.x + side * 1.12 * cap.R * Math.cos(cap.tilt), cap.y + side * 1.12 * cap.R * Math.sin(cap.tilt) + mix(6, 10, cap.u)];
+  const holds = { palm: [((rim[0] - HIM.x) * 1000) / HIM.h, ((rim[1] - HIM.foot) * 1000) / HIM.h], elbow: [side * kf(cap.u, [[0, 206, s2], [0.34, 176, s2], [1, 206, s2]]), kf(cap.u, [[0, -772, s2], [0.34, -846, s2], [1, -634, s2]])], yaw: -side * mix(16, 20, cap.u), pitch: 0, roll: side * mix(-14, -30, cap.u) };
+  const out = turnTo([side * 0.9, -0.24, 0.36], [side * 0.06, -0.8, 0.6], name);
+  const asks = { palm: [side * 292, -706 - 26 * high], elbow: [side * 160, -606 - 22 * high], yaw: nearTo(holds.yaw, out.yaw), pitch: out.pitch, roll: nearTo(holds.roll, out.roll) };
+  const hangs = { palm: [side * 134, -440], elbow: [side * 138, -606], yaw: nearTo(asks.yaw, -side * 100), pitch: 0, roll: nearTo(asks.roll, side * 180) };
+  const value = (pick) => mix(mix(pick(holds), pick(asks), open), pick(hangs), rest);
+  return {
+    side, shoulder: [side * mix(98, 94, high), -768 - 40 * high], elbow: [value((p) => p.elbow[0]), value((p) => p.elbow[1])], palm: [value((p) => p.palm[0]), value((p) => p.palm[1])],
+    how: { side: name, plain: true, girth: 1.06, l: 0.35, r: 1, under: 0.25 * glow, shade: 0.75, pose: mixPose(mixPose(POSE.pat, POSE.open, open), POSE.relaxed, rest), yaw: value((p) => p.yaw), pitch: value((p) => p.pitch), roll: value((p) => p.roll) },
+  };
 }
 /**
- * He, from the hips up. cap = where his helmet is, see helmetAt() · shrug 0..1 · glow 0..1 = the light in the helmet, it also lights his face
- * lamp 0..1 · nod, turn = his head · rest 0..1 = his arms sink to his sides, 1 = like personF({ arms: 'down' })
+ * He, from the hips up. cap = where his helmet is, see helmetAt() · open, rest, high = what his arms do, see armOf() · glow 0..1 = the light in the helmet, it also lights his face
+ * lamp 0..1 · nod, turn = his head
  */
-function explainer(ctx, t, { cap, shrug = 0, rest = 0, glow = 0, lamp = 1, nod = 0, turn = 0, lean = 0 }) {
+function explainer(ctx, t, { cap, open = 0, rest = 0, high = 0, glow = 0, lamp = 1, nod = 0, turn = 0 }) {
   const { x, foot, h } = HIM;
-  const worn = cap.u <= 0;
-  const light = { l: 0.35, r: 1 };
-  const lift = 50 * shrug;
-  // what he does with his hands: they hold the rim from both sides
-  const sides = [-1, 1].map((side) => {
-    const free = side > 0 ? shrug : 0; // one hand lets go when he shrugs
-    const shoulder = [x + lean + side * SHOULDER[0] * h / 1000, foot + (SHOULDER[1] / 1000) * h - lift];
-    const held = [cap.x + side * 1.12 * cap.R * Math.cos(cap.tilt), cap.y + side * 1.12 * cap.R * Math.sin(cap.tilt) + mix(6, 10, cap.u)];
-    const down = (value, low) => mix(value, low, rest);
-    const palm = [down(mix(held[0], x + 340, free), x + side * 0.134 * h) + side * 90 * Math.sin(Math.PI * rest), down(mix(held[1], 744, free), foot - 0.44 * h)];
-    const high = [x + side * mix(300, 262, s2(cap.u)), mix(560, 912, s2(cap.u))];
-    const elbow = [down(mix(high[0], x + 270, free), x + side * 0.138 * h), down(mix(high[1], 930, free) - lift * 0.6, foot - 0.606 * h)];
-    return {
-      side, shoulder, elbow, palm, size: mix(176, 206, cap.u),
-      options: {
-        look: GLOVED, side: side > 0 ? 'left' : 'right', plain: true, girth: 1.06, l: light.l, r: light.r, under: 0.25 * glow, shade: 0.75, elbow, t,
-        yaw: down(-side * mix(mix(16, 20, cap.u), 50, free), -side * 100), roll: side * down(mix(mix(-14, -30, cap.u), 84, free), 180), pitch: mix(0, -36, free), pose: rest > 0 ? mixPose(POSE.pat, POSE.relaxed, rest) : mixPose(POSE.pat, POSE.open, free),
-      },
-    };
-  });
-  personF(ctx, x, foot, h, { t, look: CREW, hair: 'short', arms: 'none', nod, turn, lean: lean / (h / 1000), l: light.l, r: light.r, shade: 0.62 });
+  const size = mix(114, 126, cap.u);
+  const cloth = { size, sun: [0.86, -0.4], shine: 0.95, rim: 0.4, shade: 0.8, wide: [48, 43, 31] };
+  const arms = [-1, 1].map((side) => armOf(side, cap, { open, rest, high, glow }));
+  personF(ctx, x, foot, h, { t, look: CREW, hair: 'short', arms: 'none', nod, turn, l: 0.35, r: 1, shade: 0.62 });
   if (glow > 0) { // the light out of the helmet reaches his chest and, from below, his chin
     halo(ctx, cap.x, cap.y, 2.7 * cap.R, '#bfe6ff', 0.6 * glow, { grain: 0.3 });
-    clipped(ctx, (c) => c.ellipse(x + lean, foot - 0.915 * h, 0.051 * h, 0.066 * h, 0, 0, 7), (c) => halo(c, x, foot - 0.8 * h, 0.115 * h, '#d9f2ff', 0.62 * glow, { grain: 0.12 }));
+    clipped(ctx, (c) => c.ellipse(x, foot - 0.915 * h, 0.051 * h, 0.066 * h, 0, 0, 7), (c) => halo(c, x, foot - 0.8 * h, 0.115 * h, '#d9f2ff', 0.62 * glow, { grain: 0.12 }));
   }
-  for (const arm of sides) sleeve(ctx, arm.shoulder, arm.elbow, light);
-  for (const arm of sides) hand(ctx, ...arm.palm, arm.size, arm.options);
+  scaled(ctx, x, foot, h / 1000, (c) => {
+    const lit = Math.abs(1 - 2 * rest); // hanging sleeves are lit like those of the figure that turns round afterwards. On the way there the light leaves the inner edge of the left one before it comes to the outer edge
+    for (const { side, shoulder, palm, how, elbow } of arms) {
+      const light = side < 0 ? { sun: [0.86 * (1 - 2 * rest), -0.4 * lit], shine: mix(0.95, 0.35, rest) * s2(lit), shade: 0.8 * s2(lit) } : {};
+      fullArm(c, GLOVED, shoulder, palm, how, { ...cloth, ...light, rim: 0.4 * (1 - rest), elbow });
+    }
+    c.translate(0, -breath(t));
+    collar(c, CREW, seenFrom(0), { l: 0.35, r: 1 });
+  });
   safetyHelmet(ctx, cap.x, cap.y, cap.R, { phi: cap.phi, tilt: cap.tilt, lamp, glow, l: 0.45, r: 1 });
-  for (const arm of sides) { // the fingers are behind the rim, the thumb lies on it
-    if (rest > 0 || (arm.side > 0 && shrug > 0.02)) continue;
-    const { thumb, wrist } = handAt(...arm.palm, arm.size, arm.options);
-    const root = [mix(thumb[0], wrist[0], 0.62), mix(thumb[1], wrist[1], 0.62)];
-    clipped(ctx, limb([[thumb[0], thumb[1]], root], [0.085 * arm.size, 0.13 * arm.size]), (c) => hand(c, ...arm.palm, arm.size, arm.options));
-  }
-  return worn;
+  if (open > 0 || rest > 0) return;
+  scaled(ctx, x, foot, h / 1000, (c) => {
+    for (const { shoulder, palm, how, elbow } of arms) { // the fingers are behind the rim, the thumb lies on it
+      const { thumb, wrist } = handAt(...palm, size, { ...how, elbow });
+      const root = [mix(thumb[0], wrist[0], 0.62), mix(thumb[1], wrist[1], 0.62)];
+      clipped(c, limb([[thumb[0], thumb[1]], root], [0.085 * size, 0.13 * size]), (q) => fullArm(q, GLOVED, shoulder, palm, how, { ...cloth, elbow, part: 'hand' }));
+    }
+  });
 }
+/** GLOVED for a cut through the coat: nothing dark lies under it that could show as a line along the cut */
+const GLOVED_CUT = { ...GLOVED, legs: CREW.coat, shoe: CREW.coat[0] };
 /** He turns round and goes back to work. round 0 = he looks at us … 1 = we see his back, ph = steps. The helmet and the gloves stay with him */
 export function leaving(ctx, t, { round, ph = 0, amp = 0 }) {
   const { x, foot, h } = HIM;
@@ -354,7 +359,7 @@ export function leaving(ctx, t, { round, ph = 0, amp = 0 }) {
     else personT(c, x, foot, h, { t, look, hair: 'short', side: 1, back: round > 0.5 ? 1 : 0, u: Math.abs(1 - 2 * round), ...light });
   };
   figure(ctx, CREW);
-  clipped(ctx, (c) => c.rect(x - 0.3 * h, foot - 0.468 * h, 0.6 * h, 0.13 * h), (c) => figure(c, GLOVED));
+  clipped(ctx, (c) => c.rect(x - 0.3 * h, foot - 0.52 * h, 0.6 * h, 0.182 * h), (c) => figure(c, GLOVED_CUT));
   const aside = Math.sin(Math.PI * s2(round));
   safetyHelmet(ctx, x + 0.012 * h * aside, ON.y - 0.004 * h * aside, ON.R, { phi: ON.phi, yaw: Math.PI * s2(round), lamp: 1, l: 0.45, r: 1 });
 }
@@ -379,17 +384,20 @@ export function crew(ctx, t, s) {
   ctx.drawImage(hoses(), HOSES[0], HOSES[1]);
   if (cap.u < 0.5) flare(ctx, LAMP.x + cap.x - ON.x, LAMP.y + cap.y - ON.y, LAMP.r, lamp);
 }
-/** The helmet is on: its lamp shines and his arms go down */
-const atRest = (t, plan) => ({ rest: s2(lin(plan.on + 0.04, plan.on + 0.52, t)), lamp: s2(lin(plan.on - 0.05, plan.on + 0.15, t)) });
+/** What he does in 3.12: the light in his helmet goes out and it goes on his head, its lamp shines, and he shrugs with both arms and shakes his head, because he cannot explain it better */
+const shrugAt = (t, plan) => ({
+  cap: helmetAt(1 - lin(plan.up, plan.on, t), t),
+  open: s2(lin(plan.shrug, plan.shrug + 0.27, t)), rest: s2(lin(plan.sink, plan.sink + 0.36, t)),
+  high: kf(t, [[plan.shrug + 0.04, 0], [plan.shrug + 0.26, 1, s2], [plan.sink - 0.12, 0.86, s2], [plan.sink + 0.22, 0, s2]]),
+  glow: 1 - s2(lin(...plan.dark, t)), lamp: s2(lin(plan.on - 0.05, plan.on + 0.15, t)),
+  nod: kf(t, [[plan.up, 0.1], [plan.on, 0, s2], [plan.shrug + 0.26, -0.2, s2], [plan.sink, -0.2, s2], [plan.sink + 0.3, 0, s2]]),
+  turn: kf(t, [[plan.shrug + 0.08, 0], [plan.shrug + 0.28, -0.3, s2], [plan.shrug + 0.54, 0.34, s2], [plan.shrug + 0.78, -0.2, s2], [plan.sink + 0.24, 0, s2]]),
+});
 /** 3.12 */
 export function shrugging(ctx, t, s) {
   const plan = shrugPlan(s);
   ctx.drawImage(place(), -120, -120);
-  const u = lin(plan.up, plan.on, t);
-  const cap = helmetAt(1 - u, t);
-  const shrug = s2(lin(plan.shrug - 0.16, plan.shrug + 0.1, t)) * (1 - s2(lin(plan.shrug + 0.42, plan.up + 0.06, t)));
-  const glow = 1 - s2(lin(...plan.dark, t));
-  explainer(ctx, t, { cap, shrug, glow, ...atRest(t, plan), nod: mix(0.12, 0, u), turn: mix(-0.22 * shrug, 0, u), lean: -10 * shrug });
+  explainer(ctx, t, shrugAt(t, plan));
   ctx.drawImage(hoses(), HOSES[0], HOSES[1]);
   flare(ctx, LAMP.x, LAMP.y, LAMP.r, s2(lin(plan.on, plan.on + 0.3, t)));
 }
@@ -402,12 +410,14 @@ export function stepBack(ctx, t, s, view) {
   bore(ctx, { back: view });
   boards(ctx, view);
   colleague(ctx, view);
-  const z = BORE.f * 1.8 / HIM.h;
-  const [x, foot, k] = inTheBore(-bend(z), -((HIM.foot - BORE.horizon) * z) / BORE.f, z, view);
-  through(ctx, { x: HIM.x, y: HIM.foot, r: BORE.f / z }, { x, y: foot, r: k }, (c) => {
-    const round = lin(plan.on + 0.52, plan.on + 0.98, t);
-    if (round > 0) leaving(c, t, { round, ph: Math.max(0, t - plan.on - 0.98) * 1.1, amp: s2(lin(plan.on + 0.98, plan.on + 1.2, t)) });
-    else explainer(c, t, { cap: helmetAt(1 - lin(plan.up, plan.on, t), t), ...atRest(t, plan) });
+  const ph = Math.max(0, t - plan.turn - 0.46) * 1.1;
+  const near = BORE.f * 1.8 / HIM.h;
+  const z = near + STRIDE * 1.8 * ph; // he really walks away from us
+  const [x, foot, k] = inTheBore(-bend(near), -((HIM.foot - BORE.horizon) * near) / BORE.f, z, view);
+  through(ctx, { x: HIM.x, y: HIM.foot, r: BORE.f / near }, { x, y: foot, r: k }, (c) => {
+    const round = lin(plan.turn, plan.turn + 0.46, t);
+    if (round > 0) leaving(c, t, { round, ph, amp: s2(lin(plan.turn + 0.46, plan.turn + 0.68, t)) });
+    else explainer(c, t, shrugAt(t, plan));
     flare(c, LAMP.x, LAMP.y, LAMP.r, s2(lin(plan.on, plan.on + 0.3, t)) * (1 - s2(lin(0, 0.42, round))));
   });
   const gone = 1100 * s2(lin(0, 1.1, view.back)); // the hoses hang where the camera has been: they swing out of its way
@@ -416,7 +426,7 @@ export function stepBack(ctx, t, s, view) {
 
 // ── 3.09 → 3.10 · the last golden bolt is the lamp on a helmet ──
 export const boltIsALamp = {
-  k: 'fn', lead: 0.13, dur: 1.22,
+  k: 'fn', lead: 0, dur: 0.94, // HALF has stood for a second and a half
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
@@ -440,10 +450,10 @@ export const boltIsALamp = {
       const wide = lens * 0.7 + 1700 * open ** 2.2;
       const next = timesOf(s, '3.10', '3.11');
       clipped(ctx, (c) => c.arc(lamp.x, lamp.y, wide, 0, 7), (c) => through(c, LAMP, lamp, (q) => crew(q, t, next)));
-      if (open < 1) form(ctx, (c) => {
-        c.arc(lamp.x, lamp.y, wide + 16 * (1 - open), 0, TURN);
+      if (open < 1) for (const [ahead, much] of [[150, 0.12], [70, 0.2], [16, 0.9]]) form(ctx, (c) => { // a bright edge, and its light runs ahead of it
+        c.arc(lamp.x, lamp.y, wide + ahead * (1 - open), 0, TURN);
         c.arc(lamp.x, lamp.y, Math.max(1, wide - 10 * (1 - open)), TURN, 0, true);
-      }, rgba('#fff3cf', 0.9 * (1 - open)));
+      }, rgba('#fff3cf', much * (1 - open)));
     }
     const flash = s2(lin(0.12, 0.36, u)) * (1 - s2(lin(0.42, 0.95, u)));
     const at1 = open > 0 ? lamp : { x: now.x, y: now.y, r: 0.72 * now.r };

@@ -1,11 +1,12 @@
 // 3.01 and 3.02 · The hall outside Boston: two halves of a steel ring hang from the crane and close, the last piece comes down and slides in. Then the star inside is lit, for ten seconds.
 import {
-  art, at, clamp, flatLook, form, halo, lin, mix, mixHex, orb, P, personF, plate, prng, rgba, ring as wobble, s2, scaled, sh, stage, trace, W, H, memo, widthOf,
+  art, at, clamp, flatLook, form, halo, kf, lin, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, ring as wobble, s2, scaled, sh, stage, STRIDE, trace, W, H, memo, widthOf,
 } from '../../../../bausatz/index.mjs';
+import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
 import { hoop } from './ring.mjs';
 import { smooth } from './passage.mjs';
 import { furnace, OPENING, sectionOutline, sector, SECTIONS, shafts, slitAngle } from './s3_ring.mjs';
-import { armTo, clipped, CREW, CREW_BROWN, GLOVED, helmet, longShadow, tiny, type } from './s3_teile.mjs';
+import { clipped, CREW, CREW_BROWN, fullArm, GLOVED, helmet, longShadow, tiny, type } from './s3_teile.mjs';
 
 /** The ring in the world: metres. The front of its body stands at Z = 0 */
 const R = 8.4;
@@ -23,12 +24,12 @@ export function hallPlan(s) {
   const light = w('light it') + 0.05;
   const seat = w('furnace') + 0.05; // the last piece is in
   return {
-    a: first.a, lock, back: lock + 0.42, there: lock + 2.05,
-    named: w('outside') + 0.1, // the place is written on the wall all the time, but it can only be read when it is said
+    a: first.a, lock, back: lock + 0.24, there: lock + 1.7, // we stand far enough away when the place is named
+    named: w('boston') - 0.08,
     over: seat - 0.84, seat,
     year: [w('twenty'), w('twenty-seven')],
     dark: [0, 1, 2].map((i) => light - 1.06 + i * 0.26), // the work lamps go out, one after the other
-    light, off: (i) => light + 1.02 + i * 0.13,
+    light, ten: w('ten') - 0.03, off: (i) => light + 1.02 + i * 0.13,
   };
 }
 /** Brightness of slit i: they come on together and go out one after the other, clockwise from the top */
@@ -171,7 +172,8 @@ function cutFaces(ctx, S, x, side) {
 
 // ── the last piece ──
 const LAST = 0; // the section to the right of the top
-const AWAY = -4.8; // metres in front of the ring, there it comes down
+const AWAY = -4.8; // metres in front of the ring, there it stops
+const NEAR = -13; // so close to us it comes in
 const PIECE = 420; // px, radius of the ring its picture is painted at
 const outline = sectionOutline(LAST);
 const lastPicture = (ctx, x, y, r) => {
@@ -181,15 +183,17 @@ const lastPicture = (ctx, x, y, r) => {
   furnace(ctx, 0, 0, PIECE, { only: LAST, still: 'last piece' });
   ctx.restore();
 };
-/** Where the last piece is: metres from its place, and how far it swings. It comes from above on the right, stops before its gap and slides in */
+/** Where the last piece is: metres from its place, and how far it swings. It comes from the right, close to us and large, its foot trails behind; it stops before its gap, swings out and slides in */
 function lastAt(t, plan) {
-  const come = smooth(plan.back + 0.2, plan.over, t);
+  const way = lin(plan.lock + 0.8, plan.over, t);
+  const come = s2(way);
   const down = smooth(plan.over - 0.12, plan.seat - 0.22, t);
   const slide = lin(plan.seat - 0.3, plan.seat, t);
   const out = 1.5 * (1 - down); // on the line from the middle of the ring through the gap
+  const still = Math.max(0, t - plan.over + 0.1);
   return {
-    dx: 7.5 * (1 - come) + 0.31 * out, dy: 11.5 * (1 - come) ** 1.2 + 0.95 * out, dz: AWAY * (1 - slide * slide),
-    swing: 0.05 * Math.sin(3.6 * (t - plan.back)) * (1 - smooth(plan.over - 0.2, plan.seat - 0.3, t)),
+    dx: 14.5 * (1 - come) + 0.31 * out, dy: -0.8 * (1 - come) + 0.95 * out, dz: mix(NEAR, AWAY, come) * (1 - slide * slide),
+    swing: 0.36 * way * (1 - way) - 0.07 * Math.sin(7 * still) * Math.exp(-3.4 * still) * (1 - lin(plan.seat - 0.3, plan.seat - 0.1, t)),
   };
 }
 /** A body between two outlines, the front one and the one behind it: only its sides, in one colour */
@@ -240,7 +244,45 @@ function lastPiece(ctx, S, plan, t, behind) {
   ctx.rotate(-swing);
   lastPicture(ctx, 0, 0, R * k);
   ctx.restore();
+  const lit = floodAt(t, plan).on;
+  if (lit > 0) { // the floodlight of the crane stands on it
+    const [crown, foot] = [place([310, -1090], dz), place([190, -OPENING], dz)];
+    form(ctx, layer(dz), null, sh(...crown, ...mid(crown, foot, 0.9), COLD, 0.95 * lit));
+  }
 }
+const mid = (a, b, u) => a.map((v, i) => mix(v, b[i], u));
+
+// ── the light ──
+const COLD = '#dfe8ff'; // of the floodlight. The warm light belongs to the star
+/** The floodlight on the crane goes with the last piece, opens over the whole ring and is the last one to go out. X, Z = where it stands on the floor, wide = half its width there */
+function floodAt(t, plan) {
+  const { dx, dz } = lastAt(t, plan);
+  const follow = 1 - smooth(plan.lock + 1.3, plan.seat - 0.3, t);
+  return {
+    on: at(t, plan.lock + 0.75, 0.45, s2) * (1 - at(t, plan.dark[2] + 0.02, 0.24, s2)),
+    X: 0.3 + follow * (dx * 0.62 + 0.9), Z: mix(-3.4, 0.62 * dz, follow), wide: mix(15.5, 7.5, follow),
+  };
+}
+/** Its cone in the dust and its pool on the floor, behind the ring and the people */
+function flood(ctx, S, t, plan) {
+  const { on, X, Z, wide } = floodAt(t, plan);
+  if (on <= 0) return;
+  const k = S.k(Z);
+  const [x, y] = S.pt(X, 0, Z);
+  const [ax, ay] = S.pt(X * 0.72 + 0.3, 18.6, Z);
+  for (const [share, a] of [[1, 0.09], [0.86, 0.1], [0.7, 0.11]]) form(ctx, [[ax - 0.9 * k, ay], [ax + 0.9 * k, ay], [x + share * wide * k, y + 6], [x - share * wide * k, y + 6]], rgba('#7f94ff', a * on), sh(ax, ay, x, y - 60, COLD, 0.2 * on));
+  halo(ctx, x, y + 8, mix(10, 17, lin(7.5, 15.5, wide)) * k, '#7f92f2', 0.95 * on, { flat: 0.18, grain: 0.5 });
+  halo(ctx, x, y + 8, mix(6, 10, lin(7.5, 15.5, wide)) * k, COLD, 0.85 * on, { flat: 0.16, grain: 0.6 });
+}
+/** The same light on the steel of the ring, from above */
+function floodOnRing(ctx, S, t, plan, [cx, cy]) {
+  const { on } = floodAt(t, plan);
+  const strength = on * smooth(plan.over - 0.9, plan.over + 0.2, t);
+  if (strength <= 0) return;
+  const r = R * S.k(0);
+  form(ctx, hoop(cx, cy, 1.0 * r, (OPENING / 1000) * r), null, sh(cx + 0.2 * r, cy - 1.2 * r, cx, cy - 0.1 * r, COLD, 0.72 * strength));
+}
+
 const HOOK = [2.65, 11.7]; // metres from the middle of the ring to the hook over the last piece
 /** Hook, rope and slings of the last piece. After it is in they let go of it and go up */
 function hook(ctx, S, plan, t, glow) {
@@ -329,20 +371,18 @@ function crane(ctx, S, plan, t, glow, gapX) {
     form(ctx, (c) => {
       for (let X = -44; X < 26; X += 4.4) if (X < -31.5 || X > -19.5) c.rect(S.X(X, 0), y(high - 0.42), 0.3 * k, (high - low - 0.84) * k);
     }, '#161c5c', sh(0, y(high), 0, y(low), '#5a66cc', 0.4));
-    // the number
+    // the number: nobody sees it before it is switched on
     const size = 3.6 * k;
     const style = { size, font: 'serif' };
     const x = S.X(-29.1, 0);
     const base = y(low + 0.86);
     ['20', '27'].forEach((text, i) => {
-      const on = at(t, plan.year[i] - 0.05, 0.28, s2);
+      const on = at(t, plan.year[i] - 0.05, 0.2, s2);
+      if (on <= 0) return;
       const left = x + i * widthOf(ctx, '20', style);
-      type(ctx, text, left + 3, base + 3, { ...style, color: '#0a0e38' });
-      type(ctx, text, left, base, { ...style, color: '#5b66c0' });
-      if (on > 0) {
-        type(ctx, text, left, base, { ...style, color: P.g1, a: on });
-        halo(ctx, left + 0.45 * size, base - 0.32 * size, 1.5 * size, P.g2, 0.42 * on, { grain: 0.15 });
-      }
+      type(ctx, text, left + 3, base + 3, { ...style, color: '#0a0e38', a: on });
+      type(ctx, text, left, base, { ...style, color: P.g1, a: on });
+      halo(ctx, left + 0.45 * size, base - 0.32 * size, 1.5 * size, P.g2, 0.42 * on, { grain: 0.15 });
     });
   }
   // the trolleys and the chains that hold the two halves
@@ -449,12 +489,31 @@ function thrown(ctx, S, X, Z, [sx, sy], { name, look, ...pose }, a) {
   longShadow(ctx, [fx, fy], [fx + away[0] * reach, fy + away[1] * reach], h, (c) => tiny(c, `crew ${name} shadow`, 0, 0, 1000, (q, x, foot, high) => personF(q, x, foot, high, { back: 1, short: 1, ...pose, look: flatLook('#0b0e34') })), { a });
 }
 
-const CREW_SPOTS = [ // X, Z, how
-  { name: 'a', X: -6.4, Z: -5.4, look: CREW },
-  { name: 'b', X: -4.9, Z: -6.4, look: CREW_BROWN, arms: 'reach', raise: 0.45 },
-  { name: 'c', X: 3.6, Z: -7.4, look: CREW_BROWN },
-  { name: 'd', X: 9.9, Z: -4.2, look: CREW, arms: 'carry' },
+const CREW_SPOTS = [ // X, Z, how · go = metres they walk aside before the star is lit, late = seconds after the others
+  { name: 'a', X: -6.4, Z: -5.4, look: CREW, go: -5.2, late: 0.18 },
+  { name: 'b', X: -4.4, Z: -6.4, look: CREW_BROWN, arms: 'reach', raise: 0.45, go: -5.6, late: 0 },
+  { name: 'c', X: 3.6, Z: -7.4, look: CREW_BROWN, go: 4.6, late: 0.3 },
+  { name: 'd', X: 8.6, Z: -4.2, look: CREW, go: 3.6, late: 0.1 },
 ];
+/** The ring is closed and everybody gets out of its way: how far somebody is, 0..1, and how fast */
+const leave = (t, plan, late) => {
+  const u = lin(plan.seat + 0.62 + late, plan.dark[0] + 0.12 + late, t);
+  return { u: s2(u), amp: Math.min(1, 5 * u * (1 - u)) };
+};
+/** One of the crew on the floor: stands and looks up at the ring, hops when it closes, walks aside, turns round to it again */
+function onFloor(ctx, S, t, plan, { name, X, Z, go, late, ...how }, glow) {
+  const { u, amp } = leave(t, plan, late);
+  const hop = 0.2 * hopAt(t - plan.seat - 0.02);
+  if (glow > 0) thrown(ctx, S, X + go * u, Z, S.pt(0, 0, 1.5), { name, look: how.look }, 0.85 * glow);
+  const pool = floodAt(t, plan);
+  if (pool.on > 0 && glow <= 0) thrown(ctx, S, X + go * u, Z, [S.X(pool.X * 0.8, Z), S.Y(0, Z) - 260], { name, look: how.look }, 0.62 * pool.on * clamp(1.5 - Math.abs(X + go * u - pool.X) / 9));
+  if (amp <= 0) return worker(ctx, S, X + go * u, Z, t, { name: u ? `${name} waits` : name, y: hop, glow, from: Math.sign(-X), ...(u ? { look: how.look } : how) });
+  const [px, py] = S.pt(X + go * u, 0, Z);
+  const h = 1.76 * S.k(Z);
+  personS(ctx, px, py, h, { t, ph: (Math.abs(go) * u) / (STRIDE * 1.76) + late, amp, flip: go < 0, look: how.look, bow: 0.05 * amp, l: 0.5, r: 0.5, shade: 0.75 });
+  scaled(ctx, px + Math.sign(go) * 0.045 * h * amp, py - 0.93 * h, 1, (c) => helmet(c, 0, 0, 0.066 * h, { turn: 1, l: 0.8, r: 0.4 }), 0, go < 0);
+  return null;
+}
 
 /** Where the ring stands on the screen when the camera has come to rest */
 export const AT_REST = { x: 1172, y: 528, r: R * 36 };
@@ -479,21 +538,24 @@ export function hall(ctx, t, s, { direct = false } = {}) {
   const far = S.k(WALL);
   const perPx = far / PER_M;
   ctx.drawImage(wallPicture(), S.X(-51, WALL), S.Y(TOP, WALL), 2200 * perPx, 900 * perPx);
-  // what is painted on the wall
-  const wallType = (text, X, Y, high, colour, a) => type(ctx, text, S.X(X, WALL), S.Y(Y, WALL), { size: high * far, color: colour, a });
-  if (star < 1) wallType('OUTSIDE BOSTON', -36.9, 15.3, 3.45, mixHex('#232a78', '#aab3f2', smooth(plan.named, plan.named + 0.5, t)), 1);
+  // what stands on the wall comes with its word and runs in from the left
+  const wallType = (text, X, Y, high, colour, a, shown = 1) => clipped(ctx, (c) => c.rect(S.X(X - 1, WALL), 0, shown * (text.length * 0.78 * high + 2) * far, H), (c) => type(c, text, S.X(X, WALL), S.Y(Y, WALL), { size: high * far, color: colour, a }));
+  const named = at(t, plan.named, 0.24);
+  if (named > 0 && star < 1) wallType('OUTSIDE BOSTON', -36.9, 15.3, 3.45, '#c6d0ff', 1, named);
   if (glow > 0) {
     halo(ctx, cx, cy, 34 * k, P.g4, 0.8 * glow, { grain: 0.12 });
     halo(ctx, cx, cy, 20 * k, P.g3, 0.6 * glow, { grain: 0.2 });
     wallType('OUTSIDE BOSTON', -36.9, 15.3, 3.45, P.g1, glow);
   }
   if (inner > 0) halo(ctx, cx, cy, 8.6 * k, P.g2, 0.95 * inner, { grain: 0.3 });
-  const seconds = Math.min(1, 1.25 * glow);
-  for (const [colour, a] of [['#1f2670', 1 - seconds], [P.g0, seconds]]) {
-    wallType('10', -37.1, 6.7, 9.9, colour, a);
-    wallType('SECONDS', -29.0, 6.7, 4.3, colour, a);
+  const ten = at(t, plan.ten - 0.04, 0.26);
+  if (ten > 0) { // it begins to glow with its word, as if the star had lit it
+    const lit = Math.min(1, 0.3 + 1.6 * glow);
+    wallType('10', -37.1, 6.7, 9.9, P.g0, lit * ten);
+    wallType('SECONDS', -29.0, 6.7, 4.3, P.g0, lit * at(t, plan.ten + 0.14, 0.3));
   }
   floor(ctx, S, glow);
+  flood(ctx, S, t, plan);
   // before the star is lit the hall holds its breath: the work lamps are out
   const hush = smooth(plan.dark[0], plan.light - 0.12, t) * (1 - lin(plan.light, plan.light + 0.3, t));
   if (hush > 0) {
@@ -520,6 +582,7 @@ export function hall(ctx, t, s, { direct = false } = {}) {
     }
   }
   if (hush > 0) form(ctx, hoop(cx, cy, 1.1 * R * k, 0.98 * (OPENING / 1000) * R * k), rgba('#070a2c', 0.24 * hush));
+  if (shut) floodOnRing(ctx, S, t, plan, [cx, cy]);
   crane(ctx, S, plan, t, glow, shut ? 0 : gap);
   const hit = t - plan.lock;
   if (hit > 0 && hit < 0.6) halo(ctx, cx, cy + 0.8 * R * k, (1.4 + 2 * hit) * k, P.g1, 0.85 * Math.min(1, hit / 0.09) * (1 - hit / 0.6) ** 2);
@@ -542,13 +605,15 @@ export function hall(ctx, t, s, { direct = false } = {}) {
     worker(ctx, S, 10.9, -1.2, t, { name: 'f', y: 6.6, glow, from: -1, look: CREW_BROWN });
     ladder(ctx, S, 2.2, 5.6, glow);
     ladder(ctx, S, -7.3, 9.4, glow);
-    worker(ctx, S, 2.2, -1.3, t, { name: 'g', y: 2.9, glow, from: 0, arms: 'reach', raise: 0.5 });
-    worker(ctx, S, -7.3, -1.0, t, { name: 'h', y: 5.6, glow, look: CREW_BROWN, arms: 'reach', raise: 0.7 });
+    // the two on the ladders climb down, rung by rung, when the ring is closed
+    const down = (rungs, late) => {
+      const passed = rungs * lin(plan.seat + 0.55 + late, plan.dark[1] + late, t);
+      return 0.38 * (Math.floor(passed) + s2(clamp((passed % 1) * 1.6)));
+    };
+    worker(ctx, S, 2.2, -1.3, t, { name: 'g', y: 2.9 - down(6, 0.12), glow, from: 0, arms: 'reach', raise: 0.5 });
+    worker(ctx, S, -7.3, -1.0, t, { name: 'h', y: 5.6 - down(9, 0), glow, look: CREW_BROWN, arms: 'reach', raise: 0.7 });
     [[-11.4, 10.4], [12.6, 8.3], [-7.0, 0.9]].forEach(([X, Y], i) => lamp(ctx, S, X, Y, t, glow, 1 - at(t, plan.dark[i], 0.2, s2)));
-    for (const { X, Z, ...how } of CREW_SPOTS) {
-      if (glow > 0) thrown(ctx, S, X, Z, S.pt(0, 0, 1.5), how, 0.85 * glow);
-      worker(ctx, S, X, Z, t, { ...how, y: 0.2 * hopAt(t - plan.seat - 0.02), glow, from: Math.sign(-X) });
-    }
+    for (const one of CREW_SPOTS) onFloor(ctx, S, t, plan, one, glow);
     welding(ctx, S, t, plan);
   }
   foreground(ctx, t, plan, glow);
@@ -586,27 +651,64 @@ function welding(ctx, S, t, plan) {
   });
 }
 
-/** Close to us: the railing of the gallery and somebody who waves the last piece in */
+const NEAR_US = { x: 1664, foot: 1520, h: 890 }; // the woman at the railing, seen from behind: her jacket ends below the picture
+const RAIL = 972;
+/** Where the palms of the woman at the railing are and how they stand, for the hand on the left; the right one is its mirror image. In units of her body */
+const HANDS = {
+  rest: { at: [-150, -604], up: [0.35, -0.5, -0.75], palm: [0, 1, -0.2], pose: POSE.rest },
+  come: { at: [-214, -972], up: [-0.1, -1, -0.1], palm: [0.25, 0, 1], pose: POSE.flat },
+  here: { at: [-208, -900], up: [0.1, -0.5, 0.86], palm: [0.2, 0.75, 0.6], pose: POSE.relaxed },
+  wide: { at: [-205, -1046], up: [0.02, -1, -0.12], palm: [1, 0, 0.12], pose: POSE.flat },
+  shut: { at: [-19, -1062], up: [0.02, -1, -0.12], palm: [1, 0, 0.12], pose: POSE.flat },
+  hurray: { at: [-196, -1078], up: [-0.12, -1, 0], palm: [0.3, 0, -1], pose: POSE.fist },
+  shield: { at: [-52, -1010], up: [0.96, -0.3, 0], palm: [0, 0.1, -1], pose: POSE.flat },
+};
+/** Between two of them */
+const between = (a, b, u) => ({ at: a.at.map((v, i) => mix(v, b.at[i], u)), up: a.up.map((v, i) => mix(v, b.up[i], u)), palm: a.palm.map((v, i) => mix(v, b.palm[i], u)), pose: mixPose(a.pose, b.pose, u) });
+/**
+ * What her hands do: they beckon the piece in, then they show how far it still has to go, and meet when it is in. A short cheer, both hands on the railing,
+ * and when the star is lit one of them goes up before her eyes
+ */
+function handsOf(t, plan, side) {
+  const beckon = (0.5 - 0.5 * Math.cos((2 * Math.PI * (t - plan.over + 0.1)) / 0.52)) * (1 - lin(plan.over - 0.15, plan.over, t));
+  let pose = between(HANDS.come, HANDS.here, beckon);
+  const shown = at(t, plan.over - 0.12, 0.26, s2);
+  if (shown > 0) pose = between(pose, between(HANDS.wide, HANDS.shut, smooth(plan.over + 0.12, plan.seat, t)), shown);
+  const cheer = at(t, plan.seat + 0.1, 0.2, s2);
+  if (cheer > 0) pose = between(pose, HANDS.hurray, cheer);
+  const calm = at(t, plan.seat + (side < 0 ? 0.66 : 0.74), 0.5, s2);
+  if (calm > 0) pose = between(pose, HANDS.rest, calm);
+  const blinded = side < 0 ? at(t, plan.light + 0.1, 0.3, s2) : 0;
+  return blinded > 0 ? between(pose, HANDS.shield, blinded) : pose;
+}
+/** Close to us: the railing of the gallery and somebody who guides the last piece in */
 function foreground(ctx, t, plan, glow) {
   const u = smooth(plan.back, plan.there, t);
   if (u <= 0) return;
-  const below = 760 * (1 - u) ** 1.4; // it comes into the picture while we go back
-  const [x, foot, h] = [1748, 1392 + below, 700]; // her jacket ends below the picture
-  const [l, r] = [0.3 + 0.7 * glow, 0.12];
-  // the arm goes up when the piece comes, sinks with it, shakes once when it is in, and goes down again
-  const raised = smooth(plan.back + 0.5, plan.over - 0.1, t) * (1 - smooth(plan.seat + 0.42, plan.seat + 1.0, t));
-  const sink = smooth(plan.over, plan.seat, t) - 0.9 * smooth(plan.seat, plan.seat + 0.16, t);
-  const wave = 13 * Math.sin((t - plan.over) * 9) * raised * (1 - smooth(plan.seat - 0.3, plan.seat, t));
-  const hand = [mix(-70, -214 + wave, raised), mix(-560, -985 + 96 * sink, raised)];
-  scaled(ctx, x, foot, h / 1000, (c) => { // both arms are on the far side of the body
-    armTo(c, GLOVED, [98, -768], [66, -556], { bend: -1, l: 0.1, r, shade: 0.95 });
-    armTo(c, GLOVED, [-96, -770], hand, { bend: 1, l, r: 0, shade: 0.95, palm: mix(1.2, -Math.PI / 2 + 0.02 * wave, raised) });
+  const below = 820 * (1 - u) ** 1.4; // it comes into the picture while we go back
+  const { x, h } = NEAR_US;
+  const foot = NEAR_US.foot + below;
+  const { on } = floodAt(t, plan);
+  const l = Math.min(1, 0.25 + 0.55 * on + 0.75 * glow);
+  const lift = 26 * hopAt((t - plan.seat - 0.1) / 1.2);
+  const bent = 0.06 * smooth(plan.light + 0.05, plan.light + 0.35, t); // the light pushes her back a little
+  const light = { sun: [-0.85, -0.5], shine: l, rim: 0.1, shade: 0.85, size: 122, wide: [50, 45, 33] };
+  ctx.save();
+  ctx.translate(x, foot - lift);
+  ctx.rotate(bent * 0.5);
+  scaled(ctx, 0, 0, h / 1000, (c) => { // both arms are on the far side of the body
+    for (const side of [1, -1]) {
+      const { at: [px, py], up, palm, pose } = handsOf(t, plan, side);
+      const way = (v) => [-side * v[0], v[1], v[2]];
+      fullArm(c, GLOVED, [side * 98, -768], [-side * px, py], { plain: true, pose, side: side < 0 ? 'left' : 'right', ...turnTo(way(up), way(palm), side < 0 ? 'left' : 'right'), l: 0.2 + 0.8 * l, r: 0.1, top: 0.5 * on }, { ...light, bend: side < 0 ? 1 : -1 });
+    }
   });
-  const look = mix(-0.5, 0.35, smooth(plan.back + 0.8, plan.seat, t));
+  const look = kf(t, [[plan.back + 0.6, -0.55], [plan.over, 0.3], [plan.seat + 0.75, 0.3], [plan.year[0] + 0.1, 0.62], [plan.dark[0] - 0.1, 0.62], [plan.dark[1], 0.32]]);
   const away = 1 - 0.08 * Math.tanh(Math.abs(look) / 0.22); // half way she looks straight away from us, or her cheek would change its side in one frame
-  personF(ctx, x, foot, h, { t, back: 1, look: CREW, short: 1, hair: 'bun', nod: 0.35, away, turn: -look, l, r, shade: 0.95, arms: 'none' });
-  helmet(ctx, x - 2, foot - 0.93 * h, 0.066 * h, { back: 1, turn: look, l: 0.35 + 0.65 * glow, r: 0.12 });
-  const rail = foot - 0.6 * h;
-  form(ctx, [[-100, rail], [W + 100, rail], [W + 100, rail + 22], [-100, rail + 22]], '#0a0d33', sh(0, rail - 6, 0, rail + 12, glow > 0.02 ? P.g2 : '#5a65c6', 0.35 + 0.5 * glow));
-  form(ctx, (c) => { for (let px = 60; px < W + 100; px += 310) c.rect(px, rail, 16, 400); }, '#090c30', sh(0, rail - 4, 0, rail + 90, '#3a4398', 0.5));
+  personF(ctx, 0, 0, h, { t, back: 1, look: CREW, short: 1, hair: 'bun', nod: 0.35, away, turn: -look, l, r: 0.12, shade: 0.95, arms: 'none' });
+  helmet(ctx, -2, -0.93 * h, 0.066 * h, { back: 1, turn: look, l: 0.35 + 0.65 * Math.max(glow, 0.7 * on), r: 0.12 });
+  ctx.restore();
+  const rail = RAIL + below;
+  form(ctx, [[-100, rail], [W + 100, rail], [W + 100, rail + 26], [-100, rail + 26]], '#080b2c', sh(0, rail - 6, 0, rail + 12, glow > 0.02 ? P.g2 : '#7280dc', 0.35 + 0.5 * glow));
+  form(ctx, (c) => { for (let px = 60; px < W + 100; px += 310) c.rect(px, rail, 18, 400); }, '#070a28', sh(0, rail - 4, 0, rail + 90, '#2c3480', 0.5));
 }

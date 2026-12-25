@@ -87,9 +87,9 @@ const paper = (key, h, letter = '', { density = 1.3, far = 0 } = {}) => art(`del
   form(c, (q) => q.roundRect(0, 0, w, h + 30, 13), '#f6ecdc', sh(-34, h * 0.6, 84, h * 0.3, '#b9a2d0', 0.8), sh(0, h + 60, 0, h * 0.55, '#b49cc8', 0.6), sh(w + 8, 0, w - 46, 0, '#fffdf4', 0.95));
   for (let y = 34; y < h; y += 17) form(c, (q) => q.rect(0, y, w, 1.1), rgba('#8f7fc4', 0.28));
   if (letter) type(c, letter, w / 2, h - 62, { size: 164, align: 'center', color: '#251c66' });
-  if (far > 0) {
+  if (far > 0) { // the rows behind step back into the evening
     c.globalCompositeOperation = 'source-atop';
-    c.fillStyle = rgba('#a07fb8', 0.42 * far);
+    c.fillStyle = rgba('#5f479a', 0.6 * far);
     c.fillRect(0, 0, w, h);
   }
 }, density);
@@ -200,8 +200,8 @@ const sky = () => memo('delaware sky', () => plate(W + 240, SEA + 100, (x, y) =>
   const up = Math.max(0, SEA + 60 - y) / 640;
   const side = Math.abs(x - 1500) / 1500;
   return clamp(1 - (up * (0.98 + 0.55 * side)) ** 0.72);
-}, [[0, '#14154f'], [0.2, '#25247a'], [0.42, '#51409a'], [0.64, '#a55f9e'], [0.82, '#ee9488'], [1, '#ffd3a0']], { grain: 0.22, step: 6, seed: 452 }));
-const sea = () => memo('delaware sea', () => plate(W + 240, H + 120 - SEA, (x, y) => clamp((y / 470) ** 0.55 + 0.12 * Math.abs(x - 1400) / 1400), [[0, '#ffc79a'], [0.16, '#d9849a'], [0.4, '#7552a2'], [0.68, '#373288'], [1, '#191b5a']], { grain: 0.16, step: 5, seed: 453 }));
+}, [[0, '#101148'], [0.24, '#1d1d6e'], [0.5, '#43328c'], [0.72, '#8c4a90'], [0.87, '#df7d7c'], [1, '#ffc58c']], { grain: 0.18, step: 6, seed: 452 }));
+const sea = () => memo('delaware sea', () => plate(W + 240, H + 120 - SEA, (x, y) => clamp((y / 470) ** 0.55 + 0.12 * Math.abs(x - 1400) / 1400), [[0, '#ffba88'], [0.12, '#c76f8e'], [0.32, '#5c4192'], [0.6, '#282672'], [1, '#12134a']], { grain: 0.16, step: 5, seed: 453 }));
 /** The lighthouse at the end of the strip, 260 × 1000, its lamp at (130, 128) */
 const lighthouse = () => art('delaware lighthouse', 260, 1000, (c) => {
   const half = (y) => mix(50, 86, (y - 190) / 810);
@@ -281,7 +281,7 @@ export function delaware(ctx, t, s, show = {}) {
       form(ctx, limb([[x - wide / 2 + drift, y], [x - wide * 0.14 + drift, y - high * 0.6], [x + wide * 0.2 + drift, y + 2], [x + wide / 2 + drift, y - 3]], [2, high, high * 0.8, 2]), rgba('#ff9f98', a), sh(0, y - high, 0, y + high * 0.4, '#6a4a9c', 0.75));
     }
     ctx.drawImage(sea(), -120, SEA);
-    halo(ctx, 1500, SEA + 6, 760, '#ffcf96', 0.6, { flat: 0.34, grain: 0.4 });
+    halo(ctx, 1500, SEA + 6, 700, '#ffb070', 0.42, { flat: 0.3, grain: 0.4 });
     // the lighthouse stands at its left end, its light goes round
     const round = t * 0.9 + 1.2;
     const away = Math.cos(round);

@@ -138,13 +138,13 @@ function fence(ctx, see, { shut, cold, light, shake }) {
 // x and z = where it stands in the end, r in metres, from = the side it rolls in from, late = seconds after the first one, way = where it flies [right, up, away]
 const CROWD = [
   { x: -5.9, z: -13.1, r: 0.82, from: -1, late: 0.0, way: [-0.62, 0.4, 0.7] },
-  { x: 1.7, z: -12.95, r: 0.74, from: 1, late: 0.32, way: [0.4, 0.52, 0.72] },
-  { x: -3.0, z: -12.85, r: 0.78, from: -1, late: 0.62, way: [-0.2, 0.56, 0.75] },
-  { x: -0.55, z: -13.0, r: 0.7, from: 1, late: 0.86, way: [0.16, 0.62, 0.72] },
+  { x: 1.7, z: -12.95, r: 0.74, from: 1, late: 0.32, way: [0.52, 0.46, 0.72] },
+  { x: -3.0, z: -12.85, r: 0.78, from: -1, late: 0.62, way: [-0.46, 0.5, 0.73] },
+  { x: -0.55, z: -13.0, r: 0.7, from: 1, late: 0.86, way: [0.36, 0.55, 0.75] }, // past the window on its right side, he stays in sight
   { x: 3.6, z: -13.4, r: 0.9, from: 1, late: 1.1, way: [0.66, 0.36, 0.66] },
   { x: -4.5, z: -14.7, r: 0.76, from: -1, late: 1.3, way: [-0.42, 0.5, 0.74] },
-  { x: -1.75, z: -14.6, r: 0.88, from: -1, late: 1.55, way: [-0.04, 0.5, 0.86] },
-  { x: 0.9, z: -15.0, r: 0.8, from: 1, late: 1.75, way: [0.3, 0.4, 0.86] },
+  { x: -1.75, z: -14.6, r: 0.88, from: -1, late: 1.55, way: [-0.2, 0.56, 0.8] }, // and this one on its left side
+  { x: 0.9, z: -15.0, r: 0.8, from: 1, late: 1.75, way: [0.22, 0.62, 0.75] },
   { x: -3.3, z: -16.4, r: 0.92, from: -1, late: 2.0, way: [-0.3, 0.38, 0.88] },
 ];
 /** Where machine i is, how fast it turns, and how far it has become a plane */
@@ -241,14 +241,23 @@ export const ringToWindow = {
     const old = caliperPlan(s);
     after(ctx);
     const state = benchAt(t, old);
-    const out = 1 - s2(lin(p.from - 0.33, p.from + 0.02, t));
-    if (out > 0) {
-      ctx.save();
-      ctx.globalAlpha *= out;
-      onSheet(ctx, 'the hall goes dark', (c) => benchBehind(c, t, old, state.cam));
-      ctx.restore();
-    }
     const view = gardenCamera(t, p);
+    const light = lin(p.from - 0.35, p.from + 0.2, t);
+    if (light < 1) { // the lamps in the hall go out, and from the ring the light of the candle runs outwards over the boards of his house
+      onSheet(ctx, 'the hall goes dark', (c) => {
+        benchBehind(c, t, old, state.cam);
+        tint(c, '#0b0830', 0.8 * s2(lin(0, 0.7, light)));
+        const edge = 2200 * s2(light);
+        if (edge < 1) return;
+        const lit = c.createRadialGradient(view.x, view.y, Math.max(0, edge - 620), view.x, view.y, edge);
+        lit.addColorStop(0, 'rgba(0,0,0,1)');
+        lit.addColorStop(0.5, 'rgba(0,0,0,.5)');
+        lit.addColorStop(1, 'rgba(0,0,0,0)');
+        c.globalCompositeOperation = 'destination-out';
+        c.fillStyle = lit;
+        c.fillRect(-60, -60, W + 120, H + 120);
+      });
+    }
     const k = F / view.back;
     const print = 1 - s2(lin(p.from + 0.1, p.from + 0.7, t));
     if (print > 0) scaled(ctx, view.x, view.y, k / (300 / ROUND.r), (c) => { c.globalAlpha *= print; arcText(c, 'JACK CLARK', 0, 0, 334, 1, { size: 74, sp: 8, color: '#43220c' }); });

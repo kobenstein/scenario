@@ -209,7 +209,7 @@ export function carFront(ctx, x, y, k, index, t, { lamps = 1, turn = 0, blur = 0
 /** The strokes of the wiper: [start, end, from which side, season before, season after]. The first one only takes the snow off the glass, the second goes through January, the third brings December on its word. */
 function strokes(s) {
   const first = s.w('first grader') - 0.42;
-  const [summer, december] = [s.w('in January') + 0.36, s.w('and in December') + 0.19];
+  const [summer, december] = [s.w('in January') + 0.22, s.w('and in December') + 0.29]; // between them the summer wants to be seen, too
   return [
     [first, first + 0.56, 1, 0, 0],
     [summer, summer + 0.42, -1, 0, 1],
@@ -315,7 +315,7 @@ export function dropOff(ctx, t, s, { view = carView(t, s) } = {}) {
         const dark = 1 - at(t, windowsOn + 0.035 * ((i * 5) % 12), 0.12, s2);
         if (dark > 0) form(ctx, (q) => q.rect(wx, wy, 62, 90), rgba('#1a1a55', 0.86 * dark));
       });
-      const dim = 1 - at(t, s.w('in January') - 0.02, 0.22, s2);
+      const dim = 1 - at(t, s.w('in January') - 0.14, 0.22, s2);
       if (dim > 0) form(ctx, (q) => q.roundRect(BOARD.x, BOARD.y, BOARD.w, BOARD.h, 5), rgba('#20205e', 0.66 * dim));
       if (dim < 1) boardGlows(ctx, index, 1 - dim);
     }

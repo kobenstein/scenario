@@ -1,7 +1,7 @@
 // 1.36 and 1.37 · The one word is pulled apart, and in its gaps sits a whole room full of people. The discovery, a small bright disc with APRIL on it, goes from hand to hand,
 // every face bends over it, is lit from below and nods. At the far end waits a smooth golden disc: the prize, later.
 import {
-  art, clamp, form, H, halo, limb, lin, memo, mix, mixHex, P, personS, plate, prng, s2, scaled, sh, type, W, widthOf, xo,
+  art, clamp, form, H, halo, limb, lin, memo, mix, mixHex, P, personS, plate, prng, rgba, s2, scaled, sh, type, W, widthOf, xo,
 } from '../../../../bausatz/index.mjs';
 import { smooth } from './passage.mjs';
 import { onPart, reachS } from './s1_teile.mjs';
@@ -28,6 +28,8 @@ export const rowEye = (along, { x = 0, y = 0, z = 0 } = {}) => {
   const [cx, cy, cz] = [STEP[0] * along + x, EYES + y, STEP[1] * along + z];
   return ([px, py, pz]) => { const deep = pz - cz; const k = F / Math.max(0.05, deep); return [W / 2 + (px - cx) * k, HORIZON - (py - cy) * k, k, deep]; };
 };
+/** … and while the first one still looks at it, the camera already leans slowly along the row */
+const rowCamera = (t, p, y = 0) => rowEye(Math.max(0, along(t, p) - 0.1) * 0.93 + 0.17 * smooth(p.found, p.later + 0.9, t), { y, z: 0.12 * lin(p.next, p.later, t) });
 /** How many seats the light has gone on: everybody gets time to look and to nod. Faster than this, light and dark would change more than three times a second */
 const HOPS = 6;
 export const along = (t, p) => HOPS * lin(p.later + 0.35, p.end - 0.42, t) ** 1.2;
@@ -50,12 +52,21 @@ export function lightAt(t, p) {
   return { at: [mix(a[0], b[0], go), mix(a[1], b[1], go) + 0.2 * Math.sin(Math.PI * go), mix(a[2], b[2], go)], i, go };
 }
 
-/** Somebody in the dark, sitting, from the side. 1000 units = 400 px, feet at (200, 420) */
-const sitter = (kind) => art(`sitter ${kind}`, 420, 440, (c) => {
+/**
+ * Somebody in the dark, sitting, from the side. 1000 units = 400 px, feet at (200, 420). The dark of the room lies on him, the more the further back his row is: nobody here is transparent.
+ * dip 0 … NODS = how far he has nodded
+ */
+const NODS = 4;
+const sitter = (kind, row, dip) => art(`sitter ${kind} in row ${row}, nod ${dip}`, 420, 440, (c) => {
   const { hair } = LOOKS[kind % 6];
+  const u = dip / NODS;
   chair(c, 200, 420, 0.4);
-  personS(c, 200, 420, 400, { look: { coat: ['#1c1652', '#8a6ad0', '#0f0b36'], skin: ['#4a3270', '#f0b890', '#241a4c'], legs: ['#120e40', '#3a2f86', '#0c0930'], shoe: '#0c0930', hair: '#130e3c', jaw: 1 }, hair, sit: 1, arms: 'down', nod: [0, 0.25, -0.2][kind % 3], lean: [0, 0.1, -0.1][kind % 3], l: 0.15, r: 0.75, shade: 0.9 });
-}, 2);
+  personS(c, 200, 420, 400, { look: { coat: ['#2b2170', '#8a6ad0', '#150f45'], skin: ['#6b4884', '#d9a08e', '#35265f'], legs: ['#2f2570', '#6a58b4', '#19134e'], shoe: '#0f0b38', hair: '#130e3c', jaw: 1 }, hair, sit: 1, arms: 'down', bow: 0.0001 + 0.11 * u, nod: [0, 0.25, -0.2][kind % 3] - 0.62 * u, lean: [0, 0.1, -0.1][kind % 3], l: 0.15, r: 0.75, shade: 0.9 });
+  c.globalCompositeOperation = 'source-atop';
+  c.globalAlpha = mix(0.06, 0.72, (row - 1) / 4);
+  c.fillStyle = '#231a56';
+  c.fillRect(0, 0, 420, 440);
+}, row < 3 ? 1.7 : 1.25);
 function chair(c, x, y, k) {
   scaled(c, x, y, k, (q) => {
     form(q, limb([[-196, -640], [-176, -300], [-184, 0]], [13, 13, 11]), '#2a1f63', sh(-220, 0, -170, 0, '#0f0b36', 0.8));
@@ -89,7 +100,8 @@ function person(ctx, see, t, p, i, light) {
   const behind = Math.round(clamp(1.5 * reach) * (1 - smooth(-0.55, -0.05, mine)) * 10) / 10;
   const warm = Math.max(0.75 * shine, 0.85 * behind);
   const lit = { coat: [dim(look.coat[0]), mixHex(dim(look.coat[1]), '#ffd09a', warm), look.coat[2]], skin: [mixHex(dim(look.skin[0]), '#f0a070', 0.35 * shine), mixHex(dim(look.skin[1], 0.5), '#fff0cc', 0.6 * shine), mixHex(look.skin[2], '#120c3a', 0.3)], legs: [dim(look.legs[0]), mixHex(look.legs[1], '#ffd9a0', warm), look.legs[2]], shoe: look.shoe, hair: dim(look.hair), jaw: 1 };
-  const pose = { t: t + i, look: lit, hair, sit: 1, bow: 0.0001 + bends, nod: 0.1 - 0.75 * near - 0.5 * nods - own, l: 0.12 + 0.88 * behind, r: (0.42 + 0.55 * near) * (1 - 0.6 * behind), shade: 0.9 };
+  const alive = Math.sin(1.7 * t + 2.3 * i); // nobody sits like stone
+  const pose = { t: t + i, look: lit, hair, sit: 1, bow: 0.0001 + bends + 0.008 * alive, nod: 0.1 - 0.75 * near - 0.5 * nods - own + 0.05 * Math.sin(1.1 * t + 1.7 * i), l: 0.12 + 0.88 * behind, r: (0.42 + 0.55 * near) * (1 - 0.6 * behind), shade: 0.9 };
   const sits = (c) => {
     chair(c, sx, sy, h / 1000);
     reachS(c, sx, sy, h, pose, { near: { to: to(-1), palm: 0.5, thumb: 1, size: 1.05 }, far: { to: to(1), palm: 0.3, thumb: 1, size: 1 } });
@@ -116,16 +128,58 @@ export function discovery(ctx, x, y, r, t, a = 1) {
   if (s > 12) type(ctx, 'APRIL', x, y + 0.21 * s, { size: 0.64 * s, font: 'serif', sp: 0.02 * s, align: 'center', color: '#4a2260', a });
 }
 
-/** The prize: smooth gold, nothing on it. shine 0 … 1 */
+/** Two branches of laurel beaten out of the gold, open at the top. The disc has a radius of 400 here */
+const laurel = () => art('laurel on the prize', 800, 800, (c) => {
+  c.translate(400, 400);
+  const branches = (dx, dy, tone, ...light) => {
+    for (const side of [-1, 1]) {
+      const angle = (u) => Math.PI / 2 - side * mix(0.1, 2.34, u);
+      const on = (u, off = 0) => [dx + (232 + off) * Math.cos(angle(u)), dy + 10 + (232 + off) * Math.sin(angle(u))];
+      form(c, limb(Array.from({ length: 17 }, (_, i) => on(i / 16)), Array.from({ length: 17 }, (_, i) => mix(8, 3, i / 16)), 40), tone, ...light);
+      for (let i = 0; i < 9; i++) {
+        const u = 0.1 + i * 0.105;
+        const ahead = angle(u) - (side * Math.PI) / 2; // the way the branch grows
+        const long = mix(92, 66, i / 8);
+        for (const out of i === 8 ? [0] : [-0.62, 0.62]) {
+          const [x, y] = on(u, 4 * Math.sign(out) * side);
+          const way = ahead + out;
+          form(c, limb([[x, y], [x + 0.5 * long * Math.cos(way), y + 0.5 * long * Math.sin(way)], [x + long * Math.cos(way - 0.18 * Math.sign(out)), y + long * Math.sin(way - 0.18 * Math.sign(out))]], [3, 17, 0.6], 16), tone, ...light);
+        }
+      }
+    }
+  };
+  branches(7, 8, P.g4);
+  branches(-5, -6, P.g0);
+  branches(0, 0, P.g2, sh(300, 300, -160, -160, P.g3, 0.9));
+}, 1);
+/** The prize: a heavy golden disc with an edge, a raised rim and two branches of laurel. shine 0 … 1 */
 export function prizeDisc(ctx, x, y, r, shine, a = 1) {
   if (a <= 0) return;
+  const ringOf = (outer, inner) => (c) => { c.arc(x, y, outer * r, 0, TURN); c.closePath(); c.moveTo(x + inner * r, y); c.arc(x, y, inner * r, 0, TURN, true); c.closePath(); };
   ctx.save();
   ctx.globalAlpha *= a;
   halo(ctx, x, y, 2.1 * r, '#ffae55', 0.9 * shine, { grain: 0.5 });
-  form(ctx, (c) => c.arc(x, y, r, 0, TURN), P.g3, sh(x + 0.8 * r, y + 0.9 * r, x - 0.1 * r, y - 0.1 * r, P.g4, 0.95), sh(x - 0.9 * r, y - 0.9 * r, x, y, P.g1, 0.95));
-  form(ctx, (c) => { c.arc(x, y, r, 0, TURN); c.closePath(); c.moveTo(x + 0.93 * r, y); c.arc(x, y, 0.93 * r, 0, TURN, true); c.closePath(); }, P.g2, sh(x + 0.7 * r, y + 0.7 * r, x - 0.1 * r, y - 0.2 * r, P.g4, 0.9), sh(x - 0.7 * r, y - 0.8 * r, x + 0.2 * r, y + 0.2 * r, P.g0, 1));
+  form(ctx, (c) => c.arc(x - 0.075 * r, y + 0.012 * r, 0.985 * r, 0, TURN), P.g4, sh(x - 1.05 * r, y - 0.7 * r, x - 0.6 * r, y + 0.3 * r, P.g2, 0.75)); // we see its thick edge on the left
+  form(ctx, (c) => c.arc(x, y, r, 0, TURN), P.g3, sh(x + 0.9 * r, y + 0.9 * r, x - 0.35 * r, y - 0.35 * r, P.g4, 0.6), sh(x - 0.2 * r, y - 0.95 * r, x + 0.1 * r, y + 0.2 * r, P.g2, 0.7));
+  ctx.save(); // two bands of light lie across it: it is flat and polished
+  ctx.beginPath();
+  ctx.arc(x, y, 0.9 * r, 0, TURN);
+  ctx.clip();
+  for (const [from, wide, strong] of [[-0.62, 0.42, 0.5], [0.02, 0.13, 0.36]]) form(ctx, [[x + (from + 0.75) * r, y - r], [x + (from + 0.75 + wide) * r, y - r], [x + (from - 0.75 + wide) * r, y + r], [x + (from - 0.75) * r, y + r]], rgba(P.g0, strong));
+  ctx.drawImage(laurel(), x - 0.9 * r, y - 0.9 * r, 1.8 * r, 1.8 * r);
+  ctx.restore();
+  form(ctx, ringOf(1, 0.9), P.g2, sh(x + 0.7 * r, y + 0.7 * r, x - 0.1 * r, y - 0.2 * r, P.g4, 0.9), sh(x - 0.7 * r, y - 0.8 * r, x + 0.2 * r, y + 0.2 * r, P.g0, 1));
+  form(ctx, ringOf(0.9, 0.868), P.g3, sh(x - 0.7 * r, y - 0.7 * r, x + 0.1 * r, y + 0.1 * r, P.g4, 1), sh(x + 0.7 * r, y + 0.7 * r, x, y, P.g0, 0.95)); // its rim throws a shadow on the upper left and catches the light on the lower right
   ctx.restore();
 }
+
+/** The same disc before its light comes on. Its middle is the middle of the sheet, its radius 1 / 2.4 of the sheet */
+const prizeInTheDark = () => art('the prize in the dark', 480, 480, (c) => {
+  prizeDisc(c, 240, 240, 200, 0);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = rgba('#2c2068', 0.84);
+  c.fillRect(0, 0, 480, 480);
+}, 1.6);
 
 // ── the word ──
 /** Its letters side by side as in the sentence, in em from the middle of the word: [middle of the letter, …] */
@@ -172,18 +226,14 @@ function others(ctx, see, t, p) {
     const [sx, sy, k, deep] = see([px, up, pz]);
     if (deep < 1.2 || sx < -260 || sx > W + 200) continue;
     const s = (1.72 * k) / 400;
-    ctx.save();
-    ctx.globalAlpha *= mix(0.95, 0.5, (row - 1) / 4);
-    ctx.drawImage(sitter(kind), sx - 200 * s, sy - 420 * s + 9 * s * nods(i + row), 420 * s, 440 * s);
-    ctx.restore();
+    ctx.drawImage(sitter(kind, row, Math.round(NODS * nods(i + row))), sx - 200 * s, sy - 420 * s, 420 * s, 440 * s); // everybody nods with his own head
   }
 }
 /**
  * The whole room. rise 0 … 1 = the camera has come down from the wall to the people
  */
 export function room(ctx, t, p, { rise = 1 } = {}) {
-  const now = along(t, p);
-  const see = rowEye(Math.max(0, now - 0.1) * 0.93, { y: 2.6 * (1 - rise), z: 0.12 * lin(p.next, p.later, t) });
+  const see = rowCamera(t, p, 2.6 * (1 - rise));
   ctx.drawImage(dark(), -200, -380 + 260 * (1 - rise));
   const [px, py, pk] = see(PRIZE.at);
   const shows = s2(lin(p.prize - 0.12, p.prize + 0.24, t));
@@ -199,7 +249,7 @@ export function room(ctx, t, p, { rise = 1 } = {}) {
   block(0.74, 1.62, 0.34, '#3d2e80');
   block(0.9, 1.8, 1.62, '#4b3a92');
   const flare = s2(lin(p.end - 0.5, p.end - 0.1, t));
-  if (shows < 1) form(ctx, (c) => c.arc(px, py, PRIZE.r * pk, 0, TURN), '#4a3478', sh(px + PRIZE.r * pk, py + PRIZE.r * pk, px, py, '#1d1552', 0.9), sh(px - PRIZE.r * pk, py - PRIZE.r * pk, px - 0.2 * PRIZE.r * pk, py - 0.2 * PRIZE.r * pk, '#a078b8', 0.8));
+  if (shows < 1) ctx.drawImage(prizeInTheDark(), px - 1.2 * PRIZE.r * pk, py - 1.2 * PRIZE.r * pk, 2.4 * PRIZE.r * pk, 2.4 * PRIZE.r * pk);
   prizeDisc(ctx, px, py, PRIZE.r * pk, 0.55 * shows + 0.45 * flare, shows);
   const label = 1 - s2(lin(p.people + 0.5, p.looked + 0.3, t));
   if (shows > 0 && label > 0) {
@@ -213,16 +263,17 @@ export function room(ctx, t, p, { rise = 1 } = {}) {
   const on = xo(lin(p.found - 0.04, p.found + 0.36, t));
   const light = { ...lightAt(t, p), on };
   const [lx, ly, lk] = see(light.at);
-  halo(ctx, lx + 0.05 * lk, ly - 0.1 * lk, 1.25 * lk, '#ff8f4a', 0.4 * on, { grain: 0.5 });
+  const beats = lin(p.april - 0.06, p.april + 0.1, t) * Math.exp(-3.2 * Math.max(0, t - p.april - 0.1)); // on APRIL it swells once
+  halo(ctx, lx + 0.05 * lk, ly - 0.1 * lk, (1.25 + 0.2 * beats) * lk, '#ff8f4a', (0.36 + 0.2 * beats) * on, { grain: 0.1 }); // hardly any grain: behind it one still wants to see the faces
   for (let i = 10; i > light.i; i--) person(ctx, see, t, p, i, light);
   for (let i = light.i; i >= 0; i--) {
     person(ctx, see, t, p, i, light);
-    if (i === light.i) discovery(ctx, lx, ly, 0.17 * lk, t, on);
+    if (i === light.i) discovery(ctx, lx, ly, (0.17 + 0.02 * beats) * lk, t, on);
   }
   return see;
 }
 /** Where the prize is on the screen at time t: { x, y, r } */
 export function prizeSeen(t, p) {
-  const [x, y, k] = rowEye(Math.max(0, along(t, p) - 0.1) * 0.93, { z: 0.12 * lin(p.next, p.later, t) })(PRIZE.at);
+  const [x, y, k] = rowCamera(t, p)(PRIZE.at);
   return { x, y, r: PRIZE.r * k };
 }

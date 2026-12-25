@@ -1,10 +1,11 @@
 // 3.08–3.09 · The hand sets a gauge on a bolt that is larger than the person it belongs to. Six years of poker take a machine as long as measuring the bolts takes a crew. Half of them.
 import {
   art, at, blob, c3o, circlePts, clamp, flatLook, form, H, halo, lin, limb, memo, mix, mixHex, orb, orbIn, P, personS,
-  plate, rgba, s2, scaled, sh, unit, W, widthOf, xo,
+  plate, rgba, s2, scaled, sh, unit, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { hand, handPath, mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { smooth, through, timesOf, zoomBetween } from './passage.mjs';
+import { turbine } from './machine.mjs';
+import { through, timesOf, zoomBetween } from './passage.mjs';
 import { dome, domePlan, REACH, reaching } from './s3_dome.mjs';
 import { armTo, clipped, CREW, GLOVED, helmet, type } from './s3_teile.mjs';
 
@@ -86,12 +87,12 @@ const DIAL = { x: 440, y: 232, r: 84 };
 const HAND = { x: 545, y: 292, size: 51 };
 const HIM = { x: 664, foot: 654, h: 470 };
 const SHOULDER = [659, 298];
-/** When what happens in 3.08 */
+/** When what happens in 3.08. poker = the words on the upper beam, each with the moment it is said */
 export function boltPlan(s) {
+  const poker = s.w('poker');
   return {
-    start: s.a, set: s.a + 0.84,
-    labels: [s.a + 0.62, s.a + 0.84], run: [s.a + 0.9, s.w('measured') + 0.02], gold: s.w('measured') - 0.05,
-    zoom: s.b - 0.56, there: s.b + 0.16,
+    set: s.a + 0.84, run: [s.a + 0.9, s.w('measured') + 0.02], gold: s.w('measured') - 0.05,
+    poker: [['SIX', s.w('six years')], ['YEARS', s.w('years of poker')], ['OF', poker - 0.12], ['POKER,', poker], ['REDONE', poker + 0.28]], measured: s.w('measured') - 0.1,
   };
 }
 const needleAt = (t, plan) => {
@@ -188,38 +189,6 @@ const hall = () => memo('bolts hall', () => plate(W + 200, H + 100, (x, y) => {
   const floor = 0.3 * lin(860, 1130, y);
   return 0.1 + 0.62 * lamp + floor * (0.4 + 0.6 * lamp) + 0.06 * Math.exp(-(((y - 420) / 300) ** 2));
 }, [[0, '#0a0e3a'], [0.22, '#1a1d62'], [0.45, '#35307e'], [0.68, '#6b4b92'], [0.85, '#b87590'], [1, '#f3b888']], { grain: 0.26, seed: 541 }));
-/** The other bolts stand in a row that bends away into the hall */
-const row = () => art('bolts row', W + 200, 420, (c) => {
-  for (let i = 0; i < 9; i++) {
-    const u = i / 8;
-    const [x, foot, size] = [mix(960, 1960, u ** 0.86), 330 - 96 * u, mix(0.215, 0.112, u ** 0.8)];
-    scaled(c, x, foot, size, (q) => {
-      q.translate(-410, -1016);
-      form(q, [[300, 1010], [540, 1010], [-560, 1240], [-900, 1240]], null, sh(420, 1000, -500, 1210, '#0a0d3c', 0.8));
-      giantBolt(q, 'steel');
-      form(q, (p) => p.rect(90, 100, 640, 930), null);
-    });
-  }
-  c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = rgba('#1b1c62', 0.62);
-  c.fillRect(0, 0, W + 200, 420);
-}, 1);
-
-// ── two bars, exactly as long as each other ──
-const BAR = { x: 896, wide: 924, high: 96, y: [292, 582] };
-const ITEMS = 21;
-const card = (c, x, y, i) => scaled(c, x, y, 1, (q) => {
-  form(q, (p) => p.roundRect(-17, -27, 38, 56, 5), rgba('#0a3a55', 0.75));
-  form(q, (p) => p.roundRect(-20, -29, 38, 56, 5), '#f4fbff', sh(-22, 34, 14, -6, '#8ec4de', 0.85));
-  const suit = [(p) => blob(p, [[-1, -13, 1], [9, 0, 1], [-1, 13, 1], [-11, 0, 1]]), (p) => blob(p, [[-1, -6, 1], [4, -11], [10, -9], [10.5, -2], [-1, 12, 1], [-12.5, -2], [-12, -9], [-6, -11]]), (p) => {
-    for (const [cx, cy] of [[-1, -7], [-7.4, 2], [5.4, 2]]) {
-      p.moveTo(cx + 5.6, cy);
-      p.arc(cx, cy, 5.6, 0, 7);
-    }
-    p.rect(-2.6, 0, 3.2, 12);
-  }][i % 3];
-  form(q, suit, '#123f74');
-}, 0.09 * Math.sin(i * 2.4));
 /** A bolt from exactly above, r = half its width across the corners */
 export function boltFromAbove(c, x, y, r, metal, { shade = 1, turn = 0.26 } = {}) {
   const [base, lit, dark, deep] = METAL[metal];
@@ -232,51 +201,126 @@ export function boltFromAbove(c, x, y, r, metal, { shade = 1, turn = 0.26 } = {}
     if (shade < 1) form(q, circlePts(0, 0, 113, 48), rgba(deep, 0.6 * (1 - shade)));
   });
 }
-const strip = (which) => art(`bolts strip ${which}`, BAR.wide, BAR.high, (c) => {
-  const [base, lit, dark] = which ? ['#e2a33a', '#fff0be', '#9a5a26'] : ['#37bde0', '#d6f8ff', '#0f7f9f'];
-  form(c, (q) => q.rect(0, 0, BAR.wide, BAR.high), base, sh(0, BAR.high + 14, 0, BAR.high * 0.35, dark, 0.85), sh(0, -4, 0, 13, lit, 1));
-  for (let i = 0; i < ITEMS; i++) {
-    const x = ((i + 0.5) * BAR.wide) / ITEMS;
-    if (which) {
-      form(c, circlePts(x - 4, BAR.high / 2 + 4, 20, 30), rgba('#6b3a22', 0.6));
-      boltFromAbove(c, x, BAR.high / 2, 17.5, 'steel', { turn: 0.26 + 0.5 * Math.sin(i * 1.7) });
-    } else card(c, x, BAR.high / 2, i);
+
+// ── two rows, exactly as long as each other: on the upper beam the years of poker, on the lower one the bolts ──
+const ROWS = { x: 908, pitch: 92, count: 9, cards: 366, bolts: 756, beam: 80 }; // cards, bolts = the beam they stand on, px
+const WAY = [900, 1748]; // from where to where the moment runs in which a card turns and a bolt is measured
+const VAN = 62; // so far in front of it are the middle of the disc and the one on the cart
+const DISC = 66; // radius of the machine's disc
+const placeOf = (i) => ROWS.x + (i + 0.5) * ROWS.pitch;
+/** The one moment that runs along both rows, as a place in px. An even pace, with a soft start and a soft stop */
+const momentAt = (t, plan) => {
+  const [u, soft] = [lin(...plan.run, t), 0.06];
+  const gone = u < soft ? u ** 2 / (2 * soft) : u > 1 - soft ? 1 - soft - (1 - u) ** 2 / (2 * soft) : u - soft / 2;
+  return mix(...WAY, gone / (1 - soft));
+};
+const SUITS = [
+  (p) => blob(p, [[0, -21, 1], [15, 0, 1], [0, 21, 1], [-15, 0, 1]]),
+  (p) => blob(p, [[0, -9, 1], [8, -18], [17, -14], [18, -3], [0, 21, 1], [-18, -3], [-17, -14], [-8, -18]]),
+  (p) => blob(p, [[0, -21, 1], [18, 4], [15, 13], [6, 12], [3, 8], [6, 22, 1], [-6, 22, 1], [-3, 8], [-6, 12], [-15, 13], [-18, 4]]),
+  (p) => {
+    for (const [cx, cy] of [[0, -11], [-11, 4], [11, 4]]) {
+      p.moveTo(cx + 9, cy);
+      p.arc(cx, cy, 9, 0, 7);
+    }
+    p.rect(-3, 2, 6, 20);
+  },
+];
+/** A playing card that stands on its lower edge, the middle of that edge at (55, 140). suit: 0 … 3, or −1 = its back */
+const card = (suit) => art(`bolts card ${suit}`, 110, 150, (c) => {
+  c.translate(55, 140);
+  const edge = (grow) => (q) => q.roundRect(-41 - grow, -122 - grow, 82 + 2 * grow, 122 + 2 * grow, 9 + grow);
+  if (suit < 0) {
+    form(c, edge(0), '#aab6f0', sh(-50, 0, 20, -90, '#5561b6', 0.9), sh(52, 0, 24, 0, '#fff0d2', 0.8));
+    form(c, edge(-7), '#2f3f9f', sh(-40, 10, 30, -110, '#171d62', 0.9));
+    clipped(c, edge(-7), (q) => {
+      for (let i = -9; i < 10; i++) for (const way of [-1, 1]) form(q, limb([[i * 15 - 75 * way, 0], [i * 15 + 75 * way, -130]], [1.5, 1.5]), rgba('#8d9cf0', 0.75));
+    });
+    return;
+  }
+  const ink = suit < 2 ? '#c03f63' : '#1c2a72';
+  form(c, edge(0), '#f7fbff', sh(-50, 20, 26, -70, '#9fc3e6', 0.9), sh(52, 0, 28, 0, '#fff0d2', 0.7));
+  scaled(c, 0, -61, 1.15, (q) => form(q, SUITS[suit], ink));
+  for (const side of [-1, 1]) scaled(c, side * 28, -61 + side * 44, 0.36, (q) => form(q, SUITS[suit], ink), side > 0 ? Math.PI : 0);
+}, 1.5);
+const smallBolt = (metal) => art(`bolts small ${metal}`, 110, 150, (c) => scaled(c, 55, 142, 0.142, (q) => {
+  q.translate(-410, -1016);
+  giantBolt(q, metal);
+}), 1.5);
+/** What both rows stand on: two steel beams on posts. The words are written on the beams */
+const rack = () => art('bolts rack', W + 200, H, (c) => {
+  const left = ROWS.x - 62;
+  for (const x of [left + 16, 1372]) {
+    form(c, [[x, 1010], [x + 18, 1010], [x - 130, 1068], [x - 170, 1068]], null, sh(x, 1000, x - 110, 1062, '#070a30', 0.85));
+    form(c, (q) => q.rect(x, ROWS.cards + 20, 18, 990 - ROWS.cards), '#3d3f8e', sh(x + 21, 0, x + 5, 0, '#ffd9ae', 0.9), sh(x - 3, 0, x + 9, 0, '#121552', 0.8));
+    form(c, (q) => q.rect(x - 9, 1002, 36, 10), '#4a4b9e', sh(0, 1000, 0, 1008, '#ffd9ae', 0.6));
+  }
+  for (const y of [ROWS.cards, ROWS.bolts]) {
+    form(c, (q) => q.rect(left, y, W + 200 - left, ROWS.beam), '#262c82', sh(0, y + ROWS.beam + 16, 0, y + 24, '#10144c', 0.95), sh(W + 160, 0, 1300, 0, '#7a5f9e', 0.6));
+    form(c, (q) => q.rect(left - 8, y, W + 208 - left, 9), '#5a5cb4', sh(0, y - 2, 0, y + 6, '#ffd9ae', 0.85));
+    form(c, (q) => q.rect(left - 8, y + ROWS.beam - 7, W + 208 - left, 7), '#393f9c', sh(0, y + ROWS.beam - 9, 0, y + ROWS.beam - 3, '#ffd9ae', 0.4));
+    for (let i = 0; i < ROWS.count; i++) form(c, (q) => q.ellipse(placeOf(i) - 16, y + 3, 52, 4.5, 0, 0, 7), rgba('#0b0e3e', 0.55));
   }
 }, 1);
-function bars(ctx, t, plan) {
-  const u = lin(plan.run[0], plan.run[1], t);
-  ['SIX YEARS OF POKER, REDONE', 'BOLTS, MEASURED'].forEach((label, k) => {
-    const born = at(t, plan.labels[k], 0.5, xo);
-    if (born <= 0) return;
-    const y = BAR.y[k];
-    const open = at(t, plan.labels[k] + 0.06, 0.55, c3o);
-    type(ctx, label, BAR.x, y - 26 + 22 * (1 - born), { size: 66, a: born, color: P.cream, sp: 1 });
-    form(ctx, (c) => c.roundRect(BAR.x - 9, y - 9, (BAR.wide + 18) * open, BAR.high + 18, 14), '#0b0f40', sh(0, y - 14, 0, y + 30, '#05072a', 0.9), sh(0, y + BAR.high + 12, 0, y + BAR.high - 4, '#5a57b4', 0.7));
-    if (u <= 0) return;
-    clipped(ctx, (c) => c.roundRect(BAR.x, y, BAR.wide * u, BAR.high, u >= 1 ? 7 : [7, 0, 0, 7]), (c) => c.drawImage(strip(k), BAR.x, y));
-    const front = BAR.x + BAR.wide * u;
-    const live = lin(plan.run[0], plan.run[0] + 0.3, t) * (1 - lin(plan.run[1], plan.run[1] + 0.45, t));
-    if (live > 0) {
-      halo(ctx, front, y + BAR.high / 2, 120, k ? P.g1 : P.c1, 0.75 * live, { flat: 0.8 });
-      form(ctx, (c) => c.rect(front - 4, y, 5, BAR.high), rgba('#ffffff', live));
-    }
+/** Somebody of the crew on a small cart: he rolls backwards past the bolts and holds his gauge to each of them. x = where the gauge is, gone = px he has rolled */
+function roller(c, x, t, gone, busy) {
+  const [seat, h, wheel] = [x + VAN + 8, 242, 11];
+  const board = ROWS.bolts - 2 * wheel - 5;
+  for (const side of [-46, 40]) scaled(c, seat + side, ROWS.bolts - wheel, wheel / 100, (q) => {
+    form(q, circlePts(0, 0, 100, 30), '#10144c', sh(110, -40, 30, 0, '#ffd9ae', 0.8));
+    form(q, circlePts(0, 0, 58, 24), '#8088d8');
+    for (let i = 0; i < 3; i++) form(q, limb([[-56, 0], [56, 0]].map(([px]) => [px * Math.cos(gone / wheel + (i * Math.PI) / 3), px * Math.sin(gone / wheel + (i * Math.PI) / 3)]), [9, 9]), '#10144c');
   });
-  // one and the same moment: a line that joins both. It leaves out the words between them
-  const line = at(t, plan.run[0], 0.3, s2);
-  if (line > 0 && t > plan.labels[1]) {
-    const x = BAR.x + BAR.wide * u;
-    const words = BAR.x + widthOf(ctx, 'BOLTS, MEASURED', { size: 66, sp: 1 });
-    const gap = 36 * (1 - smooth(words + 6, words + 70, x)); // px to both sides of the middle of the words
-    const [top, middle] = [BAR.y[0] - 18, BAR.y[1] - 48];
-    const low = mix(top, BAR.y[1] + BAR.high + 18, line);
-    form(ctx, (c) => { c.rect(x - 1.5, top, 3, Math.min(low, middle - gap) - top); if (low > middle + gap) c.rect(x - 1.5, middle + gap, 3, low - middle - gap); }, rgba('#fff6dc', 0.85));
+  form(c, (q) => q.rect(seat + 2, board - 0.262 * h, 9, 0.262 * h), '#3d3f8e', sh(seat + 13, 0, seat + 4, 0, '#ffd9ae', 0.8));
+  form(c, (q) => q.roundRect(seat - 66, board - 3, 124, 9, 4), '#8a5a4c', sh(0, board - 5, 0, board + 3, '#ffd9ae', 1), sh(seat - 70, 0, seat, 0, '#3a2350', 0.7));
+  const nod = -0.12 + 0.1 * busy * Math.sin((gone / ROWS.pitch) * 2 * Math.PI);
+  personS(c, seat, board - 2, h, { t, sit: 1, flip: true, arms: 'none', look: CREW, nod, l: 0.95, r: 0.35, shade: 0.7 });
+  helmet(c, seat + 0.028 * h, board - 2 - 0.72 * h, 0.067 * h, { turn: -0.8, lamp: 1, l: 0.4, r: 1, tilt: -0.05 });
+  const reach = [(1000 * (seat - x)) / h, -470 + 14 * busy * Math.sin((gone / ROWS.pitch) * 2 * Math.PI)];
+  scaled(c, seat, board - 2, h / 1000, (q) => armTo(q, GLOVED, [-36, -548], [reach[0] - 30, reach[1]], { bend: -1, wide: [50, 46, 33], l: 0.95, r: 0.2, shade: 0.7 }), 0, true);
+  gauge(c, x, board - 2 + (reach[1] / 1000) * h, 17, { needle: 3 * busy * Math.abs(Math.sin((gone / ROWS.pitch) * Math.PI)), stem: false });
+}
+/** Both rows at t. The disc rolls along the cards and turns them over, the cart rolls along the bolts, and both are always at the same place */
+function rows(ctx, t, plan) {
+  ctx.drawImage(rack(), 0, 0);
+  const now = momentAt(t, plan);
+  const gone = now - WAY[0];
+  const busy = lin(plan.run[0], plan.run[0] + 0.2, t) * (1 - lin(plan.run[1] - 0.1, plan.run[1] + 0.2, t));
+  for (let i = 0; i < ROWS.count; i++) {
+    const x = placeOf(i);
+    const u = lin(x - 6, x + 57, now); // the last one is ready when both stop
+    const up = Math.sin(Math.PI * u);
+    const wide = Math.cos(Math.PI * s2(u));
+    ctx.save();
+    ctx.translate(x, ROWS.cards - 9 * up);
+    ctx.scale(Math.max(0.05, Math.abs(wide)), 1);
+    ctx.drawImage(card(wide > 0 ? -1 : i % 4), -55, -140, 110, 150);
+    ctx.restore();
+    const [left, top] = [x - 55, ROWS.bolts - 142];
+    ctx.drawImage(smallBolt('steel'), left, top, 110, 150);
+    if (u > 0) clipped(ctx, (c) => c.arc(x - 4, ROWS.bolts - 104, 128 * s2(u), 0, 7), (c) => c.drawImage(smallBolt('gold'), left, top, 110, 150));
+    if (up > 0.02) {
+      halo(ctx, x, ROWS.cards - 60, 120, P.c1, 0.6 * up, { grain: 0.3 });
+      halo(ctx, x, ROWS.bolts - 84, 130, P.g1, 0.75 * up, { grain: 0.3 });
+    }
   }
+  turbine(ctx, now + VAN, ROWS.cards - DISC, DISC, { turn: gone / DISC, blur: 0.3, lit: 0.85, glow: 0.7 });
+  roller(ctx, now, t, gone, busy);
+  // the words come when they are said
+  let x = ROWS.x - 40;
+  for (const [word, from] of plan.poker) {
+    const born = at(t, from, 0.24, c3o);
+    if (born > 0) type(ctx, word, x, ROWS.cards + 62 + 10 * (1 - born), { size: 64, a: born, color: P.cream, sp: 1 });
+    x += widthOf(ctx, `${word} `, { size: 64, sp: 1 });
+  }
+  const born = at(t, plan.measured, 0.24, c3o);
+  if (born > 0) type(ctx, 'BOLTS, MEASURED', ROWS.x - 40, ROWS.bolts + 62 + 10 * (1 - born), { size: 64, a: born, color: P.cream, sp: 1 });
 }
 
-/** Everything of 3.08 behind the group: hall, floor, the other bolts */
-function room(ctx) {
+/** Everything of 3.08 behind the group: the hall and the two rows */
+function room(ctx, t, plan) {
   ctx.drawImage(hall(), -100, -50);
-  ctx.drawImage(row(), 0, 640);
+  rows(ctx, t, plan);
 }
 /** The shadow of bolt and scaffold on the floor: the lamp stands on the right */
 const floorShadow = (c) => form(c, [[250, 1010], [800, 1010], [420, 1150], [-500, 1150]], null, sh(560, 1000, -200, 1130, '#070a30', 0.9));
@@ -284,10 +328,9 @@ const floorShadow = (c) => form(c, [[250, 1010], [800, 1010], [420, 1150], [-500
 /** 3.08 */
 export function bolts(ctx, t, s) {
   const plan = boltPlan(s);
-  room(ctx);
+  room(ctx, t, plan);
   floorShadow(ctx);
   measuring(ctx, t, plan, { golden: s2(lin(plan.gold - 0.1, plan.gold + 0.85, t)) });
-  bars(ctx, t, plan);
 }
 
 // ── 3.07 → 3.08 · the camera goes back: the plaster was the head of a bolt ──
@@ -302,8 +345,9 @@ export const handSetsTheGauge = {
     const grip = reaching(t, old);
     const share = s2(u);
     const now = zoomBetween({ x: grip.x, y: grip.y, r: grip.size }, { x: HAND.x, y: HAND.y, r: HAND.size }, share);
-    room(ctx);
     const seen = { x: HAND.x, y: HAND.y, r: HAND.size };
+    ctx.drawImage(hall(), -100, -50);
+    through(ctx, seen, { x: mix(seen.x, now.x, 0.4), y: mix(seen.y, now.y, 0.4), r: seen.r * (now.r / seen.r) ** 0.4 }, (c) => rows(c, t, plan)); // they stand further back, so they come nearer to their place more slowly
     const close = lin(0.45, 0.92, u);
     through(ctx, seen, now, (c) => {
       floorShadow(c);
@@ -320,7 +364,6 @@ export const handSetsTheGauge = {
         hand(c, HAND.x, HAND.y, HAND.size, { ...grip.options, elbow: fromFar(1050, 960) });
       });
     }
-    bars(ctx, t, plan);
     return undefined;
   },
 };
@@ -392,7 +435,7 @@ const oneBolt = (metal) => art(`bolts from above ${metal}`, PICTURE, PICTURE, (c
 
 /** When what happens in 3.09 */
 export function halfPlan(s) {
-  return { start: s.a, sweep: [s.a - 0.46, s.a + 0.16], word: s.a + 0.02 };
+  return { sweep: [s.a - 0.52, s.a + 0.1], word: s.a };
 }
 /** The bolt where the gauge's hand stops: twelve of twenty-four are half. It becomes the lamp of 3.10 */
 export const LAST_BOLT = 12;
@@ -428,7 +471,7 @@ export function half(ctx, t, s, { there = 1, alone = false } = {}) {
 
 // ── 3.08 → 3.09 · into the gauge: its ticks are bolts, seen from above ──
 export const dialIsARing = {
-  k: 'fn', lead: 0.56, dur: 0.72,
+  k: 'fn', lead: 0.66, dur: 0.66,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
@@ -438,15 +481,10 @@ export const dialIsARing = {
     const inside = s2(lin(0.32, 0.8, u));
     const needle = needleAt(t, plan) * (1 - lin(0, 0.2, u)) + swept(t, halfPlan(next));
     through(ctx, DIAL, now, (c) => {
-      c.drawImage(hall(), -100, -50);
-      c.drawImage(row(), 0, 640);
+      room(c, t, plan);
       floorShadow(c);
       measuring(c, t, plan, { golden: 1, needle });
     });
-    ctx.save();
-    ctx.globalAlpha *= 1 - lin(0, 0.3, u);
-    bars(ctx, t, plan);
-    ctx.restore();
     // from under the gauge comes the steel it sits on, and covers bolt and crew
     if (u > SLIDES[0][1]) {
       steelSlidesOut(ctx, now, u);

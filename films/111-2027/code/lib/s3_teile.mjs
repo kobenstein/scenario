@@ -1,6 +1,7 @@
 // What several pictures of station 3 share: the furnace crew, arms that end where a thing is, long shadows on any ground, and boards with words on them.
-import { art, blob, circlePts, clamp, dress, flatLook, form, limb, mix, mixHex, orb, P, rgba, scaled, sh, trace, type } from '../../../../bausatz/index.mjs';
-import { handShape, joint } from '../../../../bausatz/person-parts.mjs';
+import { art, blob, circlePts, clamp, dress, flatLook, form, limb, memo, mix, mixHex, orb, P, rgba, scaled, sh, trace, type } from '../../../../bausatz/index.mjs';
+import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
+import { breath, handShape, joint } from '../../../../bausatz/person-parts.mjs';
 
 export { type };
 
@@ -46,6 +47,105 @@ export function armTo(c, look, shoulder, hand, { bend = 1, palm = null, l = 0.4,
   if (part !== 'hand') form(c, limb([shoulder, elbow, wrist], wide), back ?? coat, ...steps);
   if (part !== 'sleeve') handShape(c, look, hand[0], hand[1], palm ?? way, r >= l ? 1 : -1, 1.05, thumb);
 }
+
+// ── arms with a real hand at their end, for people who stand large in the picture ──
+/** Outline of one piece of a sleeve from a to b, so wide to each side. flat = it ends straight at b, like a cuff */
+function sleevePiece(a, b, wideA, wideB, flat) {
+  const way = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const quarter = Math.PI / 2;
+  const round = ([x, y], r, from, to) => Array.from({ length: 13 }, (_, i) => [x + r * Math.cos(way + mix(from, to, i / 12)), y + r * Math.sin(way + mix(from, to, i / 12))]);
+  const put = (out, aside) => [b[0] + out * Math.cos(way) - aside * Math.sin(way), b[1] + out * Math.sin(way) + aside * Math.cos(way)];
+  return [...round(a, wideA, quarter, 3 * quarter), ...(flat ? [put(0, -wideB), put(4, 0), put(0, wideB)] : round(b, wideB, -quarter, quarter))];
+}
+/** Fills that piece and lets the light fall on it from the direction `sun` = [x, y] */
+function clothPiece(c, look, a, b, wideA, wideB, flat, { sun, shine, shade, rim }) {
+  const [coat, lit, dark] = look.coat;
+  const outline = sleevePiece(a, b, wideA, wideB, flat);
+  if (look.flat) return form(c, outline, coat);
+  const long = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const across = [-(b[1] - a[1]) / long, (b[0] - a[0]) / long];
+  const facing = across[0] * sun[0] + across[1] * sun[1];
+  const side = facing < 0 ? -1 : 1;
+  const w = Math.max(wideA, wideB);
+  const [mx, my] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const at = (u) => [mx + side * across[0] * w * u, my + side * across[1] * w * u];
+  return form(c, outline, coat,
+    sh(...at(-1.15), ...at(0.35), dark, shade),
+    shine > 0 && sh(...at(1.1), ...at(0.1), lit, shine * (0.4 + 0.6 * Math.abs(facing))),
+    rim > 0 && sh(...at(-1.08), ...at(-0.62), lit, rim),
+    flat && ((q) => form(q, limb([[b[0] - 9 * (b[0] - a[0]) / long - across[0] * wideB * 1.1, b[1] - 9 * (b[1] - a[1]) / long - across[1] * wideB * 1.1], [b[0] - 9 * (b[0] - a[0]) / long + across[0] * wideB * 1.1, b[1] - 9 * (b[1] - a[1]) / long + across[1] * wideB * 1.1]], [1.5, 1.5], 6), rgba(dark, 0.7))));
+}
+/**
+ * One arm with a hand of hands.mjs, in the units of the body (1000 = height, feet at 0). It ends where the middle of the palm has to be.
+ * how = everything hand() takes: pose, yaw, pitch, roll, side, holds, only, plain … · bend: 1 | −1 = to which side the elbow goes, or elbow = its place
+ * part: 'all' | 'upper' | 'hand' | 'fore' | 'below' (hand and forearm) | 'front' (only the fingers in front of a held thing, after 'all' with only: 'behind' and the thing) · size = from the wrist to the tip of the middle finger · wide = half the sleeve at shoulder, elbow and cuff
+ * sun = direction the light comes from · shine 0..1 = lit edge there · rim 0..1 = lit edge on the other side · shade 0..1 = depth of the shadow
+ */
+export function fullArm(c, look, shoulder, palm, how, { bend = 1, elbow = null, upper = 164, fore = 138, size = 118, wide = [47, 43, 30], sun = [0.8, -0.6], shine = 0.9, rim = 0, shade = 0.6, part = 'all' } = {}) {
+  const options = { look, l: sun[0] < 0 ? 0.9 : 0.15, r: sun[0] > 0 ? 0.9 : 0.15, top: sun[1] < -0.4 ? 0.5 : 0, shade: 0.7, lines: 0, ...how, sleeve: false };
+  const loose = handAt(...palm, size, options).wrist;
+  const joints = elbow ?? joint(shoulder, loose, upper, fore, bend);
+  const drawn = { ...options, elbow: [mix(loose[0], joints[0], 0.62), mix(loose[1], joints[1], 0.62)] }; // the bare forearm ends inside the sleeve
+  const [wx, wy] = handAt(...palm, size, drawn).wrist;
+  const long = Math.hypot(wx - joints[0], wy - joints[1]) || 1;
+  const cuff = [wx - (6 * (wx - joints[0])) / long, wy - (6 * (wy - joints[1])) / long];
+  const light = { sun, shine, shade, rim };
+  if (part === 'front') hand(c, ...palm, size, { ...drawn, only: 'before' }); // the kit draws the bare forearm with it, the sleeve goes over that again
+  if (part === 'all' || part === 'upper') clothPiece(c, look, shoulder, joints, wide[0], wide[1], false, light);
+  if (part === 'all' || part === 'hand' || part === 'below') {
+    if (!look.flat) form(c, (q) => q.ellipse(...cuff, wide[2] * 0.3, wide[2] * 0.96, Math.atan2(wy - joints[1], wx - joints[0]), 0, 7), look.coat[2]); // the dark inside of the cuff
+    hand(c, ...palm, size, drawn);
+  }
+  if (part === 'all' || part === 'fore' || part === 'below' || part === 'front') clothPiece(c, look, joints, cuff, wide[1], wide[2], true, light);
+  return joints;
+}
+/** The elbow of an arm that hangs: of its two possible places the lower one that lies more to the outside. In between it comes towards us, so it never jumps. out = −1 | 1: the side of the body this arm is on */
+export const lowElbow = (shoulder, palm, out = 0, upper = 164, fore = 186) => {
+  const [a, b] = [1, -1].map((bend) => joint(shoulder, palm, upper, fore, bend));
+  const good = ([x, y]) => y + 0.4 * out * x;
+  const x = clamp(0.5 + (good(a) - good(b)) / (0.7 * (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1)));
+  const share = x * x * (3 - 2 * x);
+  return [mix(b[0], a[0], share), mix(b[1], a[1], share)];
+};
+
+const DEGREE = Math.PI / 180;
+/** Angle of a held bar in the picture for every fifth degree of yaw from the back of the hand (180) over the thumb to the palm (0), without roll */
+const barAngles = (pose, side, pitch) => {
+  const first = handAt(0, 0, 1000, { pose, side, yaw: 180, pitch }).grip.angle / DEGREE;
+  let last = first;
+  return Array.from({ length: 37 }, (_, i) => {
+    let now = handAt(0, 0, 1000, { pose, side, yaw: 180 - 5 * i, pitch }).grip.angle / DEGREE;
+    now += 180 * Math.round((last - now) / 180);
+    last = now;
+    return now;
+  });
+};
+/**
+ * A fist round a bar, as options for hand() and fullArm(): the bar lies at the angle `bar` in the picture, the forearm comes along the angle `fore` (radians). The hand turns so that its wrist follows the forearm as well as it can.
+ * pose = POSE.grip for a thin bar, POSE.mic or POSE.bottle for a thicker one
+ */
+export function gripAround(side, fore, bar, { pose = POSE.grip, pitch = -50, name = 'grip' } = {}) {
+  const table = memo(`bar angles ${name} ${side} ${pitch}`, () => barAngles(pose, side, pitch));
+  const [start, end] = [table[0], table.at(-1)];
+  const middle = (start + end) / 2;
+  let want = (bar - fore) / DEGREE - 90;
+  want -= 180 * Math.round((want - middle) / 180); // a bar has no front and no back
+  const rising = end > start;
+  want = clamp(want, Math.min(start, end), Math.max(start, end));
+  const i = Math.max(1, table.findIndex((angle) => (rising ? angle >= want : angle <= want)));
+  const share = clamp((want - table[i - 1]) / (table[i] - table[i - 1] || 1));
+  const yaw = 180 - 5 * (i - 1 + share);
+  let roll = bar / DEGREE - mix(table[i - 1], table[i], share);
+  roll -= 180 * Math.round((roll - fore / DEGREE - 90) / 180);
+  return { pose, side, yaw, pitch, roll };
+}
+
+/** Where a place of the upper body lies when somebody seen from the side (personS, standing still) leans and bends: from the units of the upright body to those of the figure. The same lean, bow, dip and t as in personS */
+export const bentPlace = ({ lean = 0, bow = 0, dip = 0, t = 0 } = {}) => ([px, py]) => {
+  const about = ([x, y], angle, pivot) => [x * Math.cos(angle) - (y - pivot) * Math.sin(angle), pivot + x * Math.sin(angle) + (y - pivot) * Math.cos(angle)];
+  const [x, y] = about(about([px, py], bow, -474), 0.1 * lean, 0); // −474 = the hip of the kit
+  return [x - 40 * lean, y + dip - breath(t)];
+};
 
 // ── long shadows on any ground ──
 /** The shadow of somebody on the ground: feet at [x, y], the shadow of the head ends at [tx, ty], h = height of the person in px. draw(c, look) draws the figure 1000 units high with its feet at 0 */

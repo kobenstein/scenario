@@ -384,39 +384,38 @@ export function everybody(ctx, t, s) {
   field(ctx, t, fieldPlan(s));
 }
 
-// ── 3.13 → 3.14 · a lamp under the wing goes on, and where its light falls, people are standing ──
+// ── 3.13 → 3.14 · a lamp under the wing goes on, and where its light falls, people are standing. Then the plane passes over us and takes the lamp along ──
+/** How far the light is open to each side in the end: 84°. It never opens further than flat, so no wedge of the old picture stays between its edges: they leave through the upper corners */
+const WIDEST = 1.466;
 export const lightFalls = {
   k: 'fn', lead: 0.42, dur: 1.02,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const next = timesOf(s, '3.14', '3.15');
     const sky = flight(t, flightPlan(s));
-    const from = sky.see(sky.where.put([4, -4.1, -1]));
-    const lamps = lampsOf(landing(t, fieldPlan(next)));
-    const to = [(lamps[0][0] + lamps[1][0]) / 2, lamps[0][1]];
-    const move = s2(lin(0.3, 0.95, u));
-    const [x, y] = [mix(from[0], to[0], move), mix(from[1], to[1], move)];
+    const [x, from] = sky.see(sky.where.put([4, -4.1, -1]));
+    const open = 0.05 * s2(lin(0, 0.12, u)) + (WIDEST - 0.05) * s2(lin(0.1, 0.62, u)) ** 1.2;
+    const gone = from + 90 + Math.max(x, W - x) / Math.tan(WIDEST); // so far up both edges are out of the picture
+    const y = from - gone * s2(lin(0.38, 1, u));
+    ctx.save();
+    ctx.translate(0, y - from);
     before(ctx);
-    const open = 0.05 * s2(lin(0, 0.12, u)) + (Math.PI - 0.05) * s2(lin(0.1, 0.92, u)) ** 1.35;
-    const fan = (more) => {
-      const wide = Math.min(Math.PI, open + more);
-      return [[x, y], ...Array.from({ length: 41 }, (_, i) => {
-        const angle = Math.PI / 2 - wide + (i / 40) * 2 * wide;
-        return [x + 2600 * Math.cos(angle), y + 2600 * Math.sin(angle)];
-      })];
-    };
-    const flash = at(u, 0, 0.08, s2) * (1 - s2(lin(0.45, 1, u)));
-    const ray = 1 - s2(lin(0.1, 0.34, u)); // at first it is a thin ray, and nothing but light
-    form(ctx, fan(0.05 * Math.min(1, 12 * u)), rgba('#ffe9b8', 0.35 * flash));
+    ctx.restore();
+    const fan = (more) => [[x, y], ...[1, 0.5, 0, -0.5, -1].map((side) => {
+      const angle = Math.PI / 2 + side * Math.min(1.55, open + more);
+      return [x + 4200 * Math.cos(angle), y + 4200 * Math.sin(angle)];
+    })];
+    const on = at(u, 0, 0.08, s2);
+    for (const more of [0.034, 0.022, 0.011]) form(ctx, fan(more * Math.min(1, 8 * u)), rgba('#ffe9b8', 0.15 * on)); // its edge is soft
     clipped(ctx, fan(0), after);
-    if (flash > 0) {
-      const shine = ctx.createRadialGradient(x, y, 0, x, y, 1500);
-      [[0, 0.95], [0.18, 0.72], [0.5, 0.42], [1, 0.16]].forEach(([stop, alpha]) => shine.addColorStop(stop, rgba('#fff3cf', mix(alpha, 0.96 - 0.3 * stop, ray) * flash)));
-      clipped(ctx, fan(0.02 * Math.min(1, 12 * u)), (c) => form(c, (q) => q.rect(-60, -60, W + 120, H + 120), shine));
-      halo(ctx, x, y, 620, '#fff0c4', flash, { grain: 0.3 });
-      halo(ctx, x, y, 170, '#ffffff', flash);
-    }
+    // the light itself: first a thin ray, nothing but light, then it draws back towards the lamp, and the people stand there in their own colours. It leaves with the lamp
+    const glow = on * (1 - s2(lin(0.56, 0.97, u)));
+    const reach = mix(2300, 760, s2(lin(0.06, 0.34, u)));
+    const shine = ctx.createRadialGradient(x, y, 0, x, y, reach);
+    [[0, 0.97], [0.22, 0.86], [0.5, 0.5], [0.78, 0.15], [1, 0]].forEach(([stop, alpha]) => shine.addColorStop(stop, rgba('#fff3cf', alpha * glow)));
+    clipped(ctx, fan(0), (c) => form(c, (q) => q.rect(-60, -60, W + 120, H + 120), shine));
+    halo(ctx, x, y, 620, '#fff0c4', 0.9 * glow, { grain: 0.3 });
+    halo(ctx, x, y, 170, '#ffffff', glow);
     return undefined;
   },
 };

@@ -24,13 +24,14 @@ const spot = ([x, y], side) => [(side ? FRAME.right : FRAME.left) + x, FRAME.y +
 
 /** The kitchen, 844 × 700, printed in few colours, the low sun comes in hard from the left */
 const kitchen = (monday) => art(`kitchen ${monday}`, 844, 700, (c) => {
-  form(c, (q) => q.rect(0, 0, 844, 700), '#7f93cc', sh(844, 0, 300, 200, '#4f62ab', 0.8), sh(0, 0, 0, 260, '#5a6db4', 0.4));
-  // the light of the window lies across the wall
-  form(c, [[196, 330], [640, 118], [844, 150], [844, 420], [560, 620], [250, 560]], '#f7e7c4', sh(844, 200, 520, 330, '#dcc7c0', 0.7));
-  form(c, [[402, 226], [432, 212], [600, 640], [560, 640]], '#8c9ccf');
-  form(c, [[214, 442], [844, 262], [844, 300], [226, 486]], '#8c9ccf');
-  // floor
-  form(c, (q) => q.rect(0, 600, 844, 100), '#5364a8', sh(0, 720, 0, 600, '#2c3672', 0.8));
+  // a quiet wall: warm round the window, and darker the further away from it
+  form(c, (q) => q.rect(0, 0, 844, 700), '#8c9ed4', sh(844, 60, 240, 260, '#6f83c4', 0.8), sh(0, 0, 0, 200, '#6c80c2', 0.5), orb(262, 236, 430, '#f6dcb4', 0.72, 1.3)); // bright enough that the violet pencil can be read on it
+  form(c, (q) => q.rect(0, 572, 844, 28), '#5b6db4', sh(0, 604, 0, 574, '#3a4688', 0.6), sh(0, 0, 420, 0, '#c9c4dc', 0.4));
+  // floor: the light of the window falls towards us, below the window, with its cross in it
+  form(c, (q) => q.rect(0, 600, 844, 100), '#4a5aa0', sh(0, 720, 0, 600, '#2c3672', 0.8), sh(844, 0, 300, 0, '#2c3672', 0.6));
+  form(c, [[26, 606], [176, 606], [118, 706], [-60, 706]], '#f3dcb0', sh(0, 720, 0, 630, '#c99c86', 0.5));
+  form(c, [[98, 606], [106, 606], [36, 706], [24, 706]], '#5364a8');
+  form(c, [[2, 640], [154, 640], [149, 648], [-3, 648]], '#5364a8');
   // the window: roofs, the sun just over them
   form(c, (q) => q.rect(52, 58, 300, 330), '#f4efe2', sh(360, 0, 330, 0, '#8d9ccc', 0.8), sh(0, 396, 0, 372, '#8d9ccc', 0.8));
   c.save();
@@ -69,13 +70,18 @@ const kitchen = (monday) => art(`kitchen ${monday}`, 844, 700, (c) => {
   form(c, (q) => q.roundRect(772, 176, 100, 430, 14), '#dfe5f6', sh(764, 0, 790, 0, '#ffffff', 0.9), sh(860, 0, 810, 0, '#8d9ccc', 0.7));
   form(c, (q) => q.rect(772, 322, 100, 5), '#8d9ccc');
   form(c, (q) => q.rect(796, 214, 34, 44), '#ffe3a4', sh(832, 0, 812, 0, '#d9b98a', 0.7));
-  // you at the table
+  // you at the table, on a kitchen chair
+  form(c, limb([[744, 402], [752, 520], [756, 706]], [7, 8, 7]), '#33408a', sh(768, 0, 746, 0, '#1f2a62', 0.7));
   personS(c, 652, 700, 640, { t: 0, flip: true, sit: 1, arms: 'none', bow: 0.05, look: CAST.you, nod: -0.05, l: 0.15, r: 1, shade: 0.7, front: 1 });
-  // the table with its cloth
-  form(c, [[196, 506], [742, 506], [760, 652], [214, 652]], rgba('#3a4688', 0.5));
-  form(c, (q) => { q.moveTo(184, 496); q.lineTo(736, 496); q.lineTo(752, 632); for (let i = 0; i < 9; i++) { const x = 752 - (i + 1) * 65; q.quadraticCurveTo(x + 32, 650, x, 632); } q.lineTo(168, 632); q.closePath(); }, '#fbf4e4', sh(760, 0, 470, 0, '#aab4dc', 0.9), sh(0, 646, 0, 590, '#c3c9e6', 0.6));
+  // the table with its cloth. Only where the window is does the sun reach it
+  form(c, [[196, 506], [742, 506], [760, 652], [214, 652]], rgba('#2c3672', 0.5));
+  form(c, (q) => { q.moveTo(184, 496); q.lineTo(736, 496); q.lineTo(752, 632); for (let i = 0; i < 9; i++) { const x = 752 - (i + 1) * 65; q.quadraticCurveTo(x + 32, 650, x, 632); } q.lineTo(168, 632); q.closePath(); }, '#d3d3ec', sh(760, 0, 400, 0, '#8f9bd0', 0.9), sh(0, 646, 0, 590, '#a9b2dc', 0.6));
+  for (const [x0, x1] of [[206, 282], [290, 366]]) for (const [y0, y1] of [[499, 556], [563, 626]]) { // four panes of light
+    const lean = (x, y) => [x - 0.16 * (y - 499), y];
+    form(c, [lean(x0, y0), lean(x1, y0), lean(x1, y1), lean(x0, y1)], '#fff3d6', sh(0, 640, 0, 560, '#f0cfa4', 0.6));
+  }
   for (const x of [262, 352, 446, 540, 640]) form(c, limb([[x, 516], [x - 8, 570], [x + 2, 626]], [1, 3.4, 1.4]), rgba('#8d9ccc', 0.7));
-  form(c, (q) => q.rect(180, 490, 560, 9), '#ffffff', sh(744, 0, 520, 0, '#aab4dc', 0.8));
+  form(c, (q) => q.rect(180, 490, 560, 9), '#f2effa', sh(744, 0, 480, 0, '#8f9bd0', 0.8), sh(180, 0, 380, 0, '#fff6e0', 0.9));
   // plate with toast, a knife
   form(c, (q) => q.ellipse(530, 489, 62, 8, 0, 0, 7), '#ffffff', sh(0, 500, 0, 486, '#9aa8d4', 0.8));
   form(c, (q) => q.roundRect(498, 466, 62, 20, 7), '#d99a56', sh(0, 490, 0, 472, '#a3643c', 0.8), sh(494, 0, 520, 0, '#ffe0a4', 0.8));
@@ -109,12 +115,12 @@ function steam(c, t) {
     form(c, limb(line, [0.8, 3.6, 5.4, 6.2, 6, 5, 3.6, 2, 0.4], 40), rgba('#ffffff', 0.6 - 0.12 * Math.abs(side)));
   }
 }
-const paper = () => memo('newspaper', () => plate(W + 160, H + 160, (x, y) => 0.55 + 0.3 * Math.exp(-(((x - 520) / 900) ** 2) - ((y - 380) / 620) ** 2) + 0.03 * Math.sin(x * 0.02 + y * 0.013), [[0, '#b9b4d2'], [0.5, '#e4d9d2'], [1, '#fff6e2']], { grain: 0.22, seed: 114 }));
+const paper = () => memo('newspaper', () => plate(W + 160, H + 160, (x, y) => 0.55 + 0.3 * Math.exp(-(((x - 520) / 900) ** 2) - ((y - 380) / 620) ** 2) + 0.03 * Math.sin(x * 0.02 + y * 0.013), [[0, '#a29cc4'], [0.5, '#d2c6c8'], [1, '#f2e5cf']], { grain: 0.22, seed: 114 }));
 /** Everything that is printed: headlines, rules, columns that go on under the pictures */
 const print = () => art('printed page', W + 160, H + 160, (c) => {
   c.translate(80, 80);
-  type(c, 'SPOT THE DIFFERENCE', W / 2, 66, { size: 34, font: 'sans', weight: 700, sp: 9, align: 'center', color: INK, a: 0.85 });
-  form(c, (q) => { q.rect(-80, 88, 830 - 80 + 80, 3); q.rect(1170, 88, 840, 3); }, rgba(INK, 0.6));
+  type(c, 'SPOT THE DIFFERENCE', W / 2, 68, { size: 42, font: 'sans', weight: 700, sp: 9, align: 'center', color: INK });
+  form(c, (q) => { q.rect(FRAME.left - 7, 52, 520, 3); q.rect(FRAME.right + FRAME.w + 7 - 520, 52, 520, 3); }, rgba(INK, 0.6)); // the headline stands in its rule
   type(c, 'FRIDAY', FRAME.left + FRAME.w / 2, 152, { size: 84, font: 'serif', sp: 9, align: 'center', color: INK });
   type(c, 'MONDAY', FRAME.right + FRAME.w / 2, 152, { size: 84, font: 'serif', sp: 9, align: 'center', color: INK });
   for (const x of [FRAME.left, FRAME.right]) form(c, (q) => { q.rect(x - 7, FRAME.y - 7, FRAME.w + 14, FRAME.h + 14); q.rect(x + FRAME.w, FRAME.y, -FRAME.w, FRAME.h); }, INK);

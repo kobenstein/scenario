@@ -8,7 +8,7 @@ import { limb } from '../../../../bausatz/shapes.mjs';
 import { outlineAt, personHole } from './needed.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { barsAndPost, clothLight, SHADE } from './s3_bosses.mjs';
+import { barsAndPost, clothLight, SHADE, SINK } from './s3_bosses.mjs';
 import { apron, goods, HOOK, HOOKS, storeRoom } from './s3_store.mjs';
 import { longShadow } from './s3_teile.mjs';
 
@@ -94,7 +94,7 @@ export function without(ctx, t, s, { cam = 1, inside = inTheHole, before = null,
   ctx.scale(z, z);
   ctx.translate(-CAM.x * cam, -CAM.y * cam);
   withUnit(z, () => {
-    storeRoom(ctx, t, { wide: true, wake: mix(0.35, 0.9, cam), boss: 0.6, hung: false, light: light && ((c) => light(c, 1)) });
+    storeRoom(ctx, t, { wide: true, wake: mix(0.35, 0.9, cam), boss: 0.6, hung: false, sink: SINK * (1 - cam), light: light && ((c) => light(c, 1)) });
     ctx.save(); // evening in the store
     ctx.globalAlpha *= SHADE.a;
     ctx.fillStyle = SHADE.colour;

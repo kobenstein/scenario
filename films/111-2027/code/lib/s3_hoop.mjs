@@ -3,7 +3,7 @@ import { memo, art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix
 import { turbine } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { dot, dotAt, password, passwordPlan, passwordPush } from './s3_password.mjs';
+import { dot, lastDot, password, passwordPlan, passwordPush } from './s3_password.mjs';
 import { armTo, clipped, longShadow, type } from './s3_teile.mjs';
 
 const SLOPE = 0.235;
@@ -29,7 +29,7 @@ function wheelX(t, plan) {
 
 // ── the street ──
 const sky = () => memo('hoop sky', () => plate(W + 200, H + 120, (x, y) => clamp(0.1 + 0.9 * clamp(1 - y / 760) - 0.25 * clamp(1 - x / 500)),
-  [[0, '#fff0d2'], [0.3, '#ffcfae'], [0.6, '#eaa6b4'], [1, '#8f7fd0']], { grain: 0.14, step: 5, seed: 71 }));
+  [[0, '#ffe9c0'], [0.26, '#ffb98e'], [0.56, '#d07f9f'], [1, '#5c50b0']], { grain: 0.14, step: 5, seed: 71 }));
 /** One big house front of boards: x0..x1, top. The words come later */
 function facade(c, x0, x1, top, { wall, lit, shade, trim, dark, door, seed }) {
   form(c, [[x0, top], [x1, top], [x1, uphill(x1) + 30], [x0, uphill(x0) + 30]], wall, sh(x1 + 20, 0, x0 + (x1 - x0) * 0.4, 0, shade, 0.65), sh(x0 - 10, 0, x0 + 260, 0, lit, 0.75), sh(0, uphill(x0) + 40, 0, uphill(x0) - 340, shade, 0.5));
@@ -50,41 +50,43 @@ function facade(c, x0, x1, top, { wall, lit, shade, trim, dark, door, seed }) {
 }
 /** The two house fronts along the street: x0 to x1, top edge, colours, door = which of the lower openings is one */
 export const HOUSES = [
-  { x0: 150, x1: 964, top: 60, wall: '#5f6cc8', lit: '#ffc4b0', shade: '#34368c', trim: '#dfd0f0', dark: '#2f2f7c', door: 2, seed: 3 },
-  { x0: 980, x1: 2120, top: -40, wall: '#8a63b4', lit: '#ffb9a6', shade: '#4b3288', trim: '#ecd3e2', dark: '#3b2a78', door: 0, seed: 8 },
+  { x0: 150, x1: 964, top: 60, wall: '#3a48ac', lit: '#ff9f8c', shade: '#1a1c66', trim: '#b3a2dc', dark: '#1a1a58', door: 2, seed: 3 },
+  { x0: 980, x1: 2120, top: -40, wall: '#623f98', lit: '#e8848c', shade: '#291a66', trim: '#c09fcc', dark: '#22175e', door: 0, seed: 8 },
 ];
+/** The low sun comes up the street from the left: house fronts and pavement are warm there, to the right and towards us everything lies in deep shade */
 const street = () => art('hoop street', W + 200, H + 120, (c) => {
   c.drawImage(sky(), 0, 0);
   c.translate(100, 60);
   // down the hill, the bay and the bridge in the fog
-  halo(c, 40, 600, 380, '#fff6de', 0.9);
-  form(c, [[-100, 800], [-100, 640], [160, 640], [160, 800]], '#e9b7bf', sh(0, 800, 0, 650, '#c99fc8', 0.7));
-  for (const [x, k] of [[36, 1], [128, 0.6]]) for (const side of [-1, 1]) form(c, (q) => q.rect(x + side * 15 * k - 4 * k, 640 - 250 * k, 8 * k, 260 * k), '#c890ae', sh(0, 650, 0, 640 - 140 * k, '#ffdcc4', 0.9));
-  form(c, limb(spline([[-100, 500], [36, 396], [84, 476], [128, 492], [170, 540]], 30), Array(5).fill(2.6)), '#c890ae');
-  form(c, [[-100, 760], [40, 742], [160, 748], [160, 1100], [-100, 1100]], '#d79fb8', sh(0, 1000, 0, 750, '#a880bc', 0.8));
+  halo(c, 40, 600, 330, '#fff0cc', 0.9);
+  form(c, [[-100, 800], [-100, 640], [160, 640], [160, 800]], '#d48fa2', sh(0, 800, 0, 650, '#9a6aae', 0.8));
+  for (const [x, k] of [[36, 1], [128, 0.6]]) for (const side of [-1, 1]) form(c, (q) => q.rect(x + side * 15 * k - 4 * k, 640 - 250 * k, 8 * k, 260 * k), '#96609e', sh(0, 650, 0, 640 - 140 * k, '#f5b49a', 0.9));
+  form(c, limb(spline([[-100, 500], [36, 396], [84, 476], [128, 492], [170, 540]], 30), Array(5).fill(2.6)), '#96609e');
+  form(c, [[-100, 760], [40, 742], [160, 748], [160, 1100], [-100, 1100]], '#a76f9f', sh(0, 1000, 0, 750, '#5f4796', 0.85));
   for (const house of HOUSES) facade(c, house.x0, house.x1, house.top, house);
   // the gap between them, in shade
-  form(c, [[962, -80], [982, -80], [982, uphill(982) + 20], [962, uphill(962) + 20]], '#33256e');
+  form(c, [[962, -80], [982, -80], [982, uphill(982) + 20], [962, uphill(962) + 20]], '#170f48');
   // pavement, kerb, street, rails
   const strip = (from, to) => [[-110, uphill(-110) + from], [W + 110, uphill(W + 110) + from], [W + 110, uphill(W + 110) + to], [-110, uphill(-110) + to]];
-  form(c, strip(-6, 58), '#dcb4c8', sh(W, 0, 600, 0, '#9a7cc0', 0.6), sh(-100, 0, 700, 0, '#ffe0c8', 0.75));
-  for (let x = -80; x < W + 100; x += 118) form(c, limb([[x, uphill(x) - 6], [x - 34, uphill(x - 34) + 58]], [1.4, 2.2]), rgba('#7a5aa8', 0.55));
-  form(c, strip(56, 82), '#f6dfe2', sh(W, 0, 500, 0, '#a088c8', 0.7));
-  form(c, strip(80, 1200), '#8a6cb4', sh(0, H + 120, 300, 700, '#4a3488', 0.8), sh(-100, 900, 800, 700, '#ffb9a4', 0.6));
-  for (const [from, wide] of [[196, 10], [236, 6], [392, 13]]) form(c, strip(from, from + wide), rgba('#3a2674', 0.7));
-  for (const from of [192, 387]) form(c, strip(from, from + 4), rgba('#ffe0c8', 0.7));
+  form(c, strip(-6, 58), '#a17ab4', sh(W, 0, 500, 0, '#4a3990', 0.8), sh(-100, 0, 760, 0, '#ffc9a0', 0.85));
+  for (let x = -80; x < W + 100; x += 118) form(c, limb([[x, uphill(x) - 6], [x - 34, uphill(x - 34) + 58]], [1.4, 2.2]), rgba('#3d2c7a', 0.55));
+  form(c, strip(56, 82), '#e8c0c8', sh(W, 0, 400, 0, '#5d4a9e', 0.85));
+  form(c, strip(80, 1200), '#4c3a88', sh(0, H + 120, 300, 640, '#1b1250', 0.95), sh(-100, 900, 760, 700, '#d67f8c', 0.7));
+  for (const [from, wide] of [[196, 10], [236, 6], [392, 13]]) form(c, strip(from, from + wide), rgba('#150d42', 0.75));
+  for (const from of [192, 387]) form(c, strip(from, from + 4), rgba('#ffc6a6', 0.7));
 }, 1);
 /** Something dark close to the lens: a hydrant at the kerb */
 const hydrant = () => art('hoop hydrant', 320, 460, (c) => {
-  const lit = (x) => sh(x, 0, x + 46, 0, '#ffb79c', 0.85);
-  form(c, (q) => q.roundRect(92, 380, 136, 90, 10), '#33256e', lit(88));
-  form(c, (q) => blob(q, [[104, 390, 1], [108, 170], [212, 170], [216, 390, 1]], { k: 0.3 }), '#33256e', lit(98), sh(230, 0, 160, 0, '#1a1148', 0.8));
-  form(c, (q) => q.ellipse(160, 268, 44, 44, 0, 0, 7), '#46348c', sh(110, 230, 160, 268, '#ffb79c', 0.8));
-  form(c, circlePts(160, 268, 15, 24), '#1f1656');
-  for (const x of [66, 214]) form(c, (q) => q.roundRect(x, 218, 40, 60, 8), '#33256e', lit(x - 4));
-  form(c, (q) => q.roundRect(90, 150, 140, 30, 8), '#46348c', lit(86));
-  form(c, (q) => blob(q, [[104, 152, 1], [118, 96], [160, 76], [202, 96], [216, 152, 1]]), '#33256e', lit(100));
-  form(c, (q) => q.roundRect(142, 48, 36, 36, 6), '#46348c', lit(138));
+  const [iron, ring] = ['#1c1450', '#2b2068'];
+  const lit = (x) => sh(x, 0, x + 34, 0, '#f79c8c', 0.85);
+  form(c, (q) => q.roundRect(92, 380, 136, 90, 10), iron, lit(88));
+  form(c, (q) => blob(q, [[104, 390, 1], [108, 170], [212, 170], [216, 390, 1]], { k: 0.3 }), iron, lit(98), sh(230, 0, 160, 0, '#0f0a34', 0.8));
+  form(c, (q) => q.ellipse(160, 268, 44, 44, 0, 0, 7), ring, sh(110, 230, 150, 262, '#f79c8c', 0.8));
+  form(c, circlePts(160, 268, 15, 24), '#0f0a34');
+  for (const x of [66, 214]) form(c, (q) => q.roundRect(x, 218, 40, 60, 8), iron, lit(x - 4));
+  form(c, (q) => q.roundRect(90, 150, 140, 30, 8), ring, lit(86));
+  form(c, (q) => blob(q, [[104, 152, 1], [118, 96], [160, 76], [202, 96], [216, 152, 1]]), iron, lit(100));
+  form(c, (q) => q.roundRect(142, 48, 36, 36, 6), ring, lit(138));
 }, 1);
 /** The sign with the name of the street, on both sides the same: whose words these are can be read from the first one on. round 0..1 = half a turn about its post */
 function streetSign(ctx, t, round) {
@@ -110,7 +112,7 @@ function signTurns(t, plan) {
 function wallWords(ctx, t, plan) {
   const lines = [
     { x: 206, y: 206, size: 150, words: [['“I', 0], ['HAVE', 1]] }, { x: 252, y: 350, size: 150, words: [['TO', 2], ['BOSS', 3]] }, { x: 252, y: 494, size: 150, words: [['THE', 4], ['BOSS', 5]] },
-    { x: 1036, y: 142, size: 136, words: [['MORE', 6], ['THAN', 7]] }, { x: 1036, y: 274, size: 136, words: [['IN', 8], ['A', 9], ['NORMAL', 10]] }, { x: 1036, y: 406, size: 136, words: [['SITUATION”', 11]] },
+    { x: 1036, y: 170, size: 126, words: [['MORE', 6], ['THAN', 7]] }, { x: 1036, y: 290, size: 126, words: [['IN', 8], ['A', 9], ['NORMAL', 10]] }, { x: 1036, y: 410, size: 126, words: [['SITUATION”', 11]] },
   ];
   for (const { x, y, size, words } of lines) {
     let at = x;
@@ -136,14 +138,14 @@ function apronSide(c, t, flutter) {
   form(c, limb([[30, -742], [22, -784], [2, -818]], [8, 8, 7]), '#efe0d8', sh(-20, 0, 40, 0, '#a58ac6', 0.6));
   form(c, limb([[60, -566], [-20, -560], [-82, -566]], [7, 7, 7]), '#efe0d8', sh(0, -540, 0, -566, '#a58ac6', 0.6));
   for (const [dx, dy, k] of [[-96, 34, 1], [-74, 62, -1]]) form(c, limb(spline([[-80, -566], [-80 + dx * 0.5, -566 + dy * 0.2 + wave * k], [-80 + dx, -566 + dy + wave]], 10), [8, 11, 6]), '#fbeee4', sh(-80 + dx, -480, -80, -566, '#a58ac6', 0.6));
-  form(c, (q) => blob(q, [[22, -746, 1], [70, -738], [88, -650], [90, -566], [128 + wave * 0.4, -450], [150 + wave, -336], [96 + wave * 0.6, -316], [44, -330], [36, -450], [30, -566]]), '#fbeee4', sh(10, 0, 74, 0, '#a58ac6', 0.6), sh(170, 0, 110, 0, '#fff', 0.5), sh(0, -300, 0, -430, '#a58ac6', 0.45));
+  form(c, (q) => blob(q, [[22, -746, 1], [70, -738], [88, -650], [90, -566], [128 + wave * 0.4, -450], [150 + wave, -336], [96 + wave * 0.6, -316], [44, -330], [36, -450], [30, -566]]), '#fbeee4', sh(10, 0, 74, 0, '#a58ac6', 0.6), sh(170, 0, 110, 0, '#ffffff', 0.5), sh(0, -300, 0, -430, '#a58ac6', 0.45));
 }
 /** Kaia behind the wheel, (x, y) = her feet. reach = where the tip of her stick is, in px */
 function driver(ctx, t, x, y, way, running, tip, shade) {
   const ph = way / (STRIDE * KAIA);
   const options = { t, ph, amp: 0.95 * running, look: CAST.kaia, hair: 'bun', arms: 'none', lean: -0.35 * running, bow: 0.1 * running, wind: 0.5 * running, l: 1, r: 0.3 };
   const [sx, sy] = [x + 0.262 * KAIA, y - 0.72 * KAIA + 8 * Math.sin(ph * 12.6) * running]; // her hand
-  longShadow(ctx, [x + 6, y - 2], [x + 470, y + 96], KAIA, (c, look) => personS(c, 0, 0, 1000, { ...options, look, arms: 'down' }), { colour: '#4a3488', a: 0.75 * shade });
+  longShadow(ctx, [x + 6, y - 2], [x + 470, y + 96], KAIA, (c, look) => personS(c, 0, 0, 1000, { ...options, look, arms: 'down' }), { colour: '#1b1250', a: 0.7 * shade });
   scaled(ctx, x, y, 1, (c) => {
     scaled(c, 0, 0, KAIA / 1000, (q) => { // the arm on the far side swings
       const swing = Math.sin(ph * 2 * Math.PI) * running;
@@ -178,7 +180,8 @@ export function noteAt(i, t, plan) {
   if (since <= 0) return null;
   const from = [1286, uphill(1286) - WHEEL];
   const goal = [note.x, uphill(note.x) + note.deep];
-  const u = clamp(since / 0.95);
+  const flown = clamp(since / 1.08);
+  const u = flown < 0.6 ? 1.25 * flown : 1 - 1.5625 * (1 - flown) ** 2; // the last bit it sinks more and more slowly, as paper does
   const x = mix(from[0], goal[0], 1 - (1 - u) ** 1.6) + 26 * Math.sin(since * 7 + i) * (1 - u);
   const y = mix(from[1], goal[1], u) - 330 * (0.7 + 0.5 * ((i * 37) % 10) / 10) * 4 * u * (1 - u) * (1 - 0.4 * u);
   return { x, y, turn: mix(note.spin * 0.6, note.lie, s2(u)), flat: mix(Math.cos(since * 11 + i), 0.52, u ** 2), size: note.size * (0.7 + 0.5 * (note.deep / 210)), down: u >= 1 };
@@ -194,7 +197,7 @@ export function saidAt(t, plan) {
 }
 /** The shadow the big note throws on the street */
 export function saidShadow(ctx, x, y, k, turn, much = 1) {
-  scaled(ctx, x + 22 * k, y + 26 * k, k, (c) => form(c, (q) => q.rect(-SAID.wide / 2, -SAID.high / 2, SAID.wide, SAID.high), rgba('#3a2674', 0.45 * much)), turn);
+  scaled(ctx, x + 22 * k, y + 26 * k, k, (c) => form(c, (q) => q.rect(-SAID.wide / 2, -SAID.high / 2, SAID.wide, SAID.high), rgba('#150d42', 0.5 * much)), turn);
 }
 /** Its paper and what is written on it. (0, 0) = its middle */
 export function said(c, first, second) {
@@ -228,7 +231,7 @@ export function bossTheBoss(ctx, t, s, show = {}) {
   const turn = ((x - start) * Math.sqrt(1 + SLOPE ** 2)) / WHEEL;
   const shade = show.shade ?? 1;
   const far = (2 * WHEEL) / KAIA; // the shadow of the wheel falls the way hers does
-  longShadow(ctx, [x + 4, uphill(x) - 2], [x + 4 + 470 * far, uphill(x) - 2 + 96 * far], 2 * WHEEL, (c) => form(c, circlePts(0, -500, 500, 60), '#4a3488'), { a: 0.75 * shade });
+  longShadow(ctx, [x + 4, uphill(x) - 2], [x + 4 + 470 * far, uphill(x) - 2 + 96 * far], 2 * WHEEL, (c) => form(c, circlePts(0, -500, 500, 60), '#1b1250'), { a: 0.7 * shade });
   if (show.wheel !== false) {
     halo(ctx, wx, wy, 330, P.c2, 0.5);
     const kx = x - 214;
@@ -290,7 +293,7 @@ export const dotIsTheBoss = {
     ctx.restore();
     if (u > 0.86) return;
     // the dot on its way
-    const at = dotAt(t, passwordPlan(s), 3, 0);
+    const at = lastDot(t, passwordPlan(s));
     const push = passwordPush(t, passwordPlan(s));
     const x = wheelX(t, plan);
     const goal = [x, uphill(x) - WHEEL * 1.02];

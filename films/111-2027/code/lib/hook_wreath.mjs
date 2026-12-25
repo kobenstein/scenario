@@ -2,11 +2,11 @@
 import {
   art, at, blob, canvas, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, mixHex, orb, osc, P, personF, plate, rgba, s2, scaled, sh, spring, type, W,
 } from '../../../../bausatz/index.mjs';
-import { hand, POSE, mixPose } from '../../../../bausatz/hands.mjs';
+import { aim, hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
 import { frontAt } from './front.mjs';
 import { spin, turbine } from './machine.mjs';
-import { farMachine, FOOT, landing, mirrored, SLOWING, YEAR, year, yearCamera } from './hook_year.mjs';
+import { farMachine, FOOT, glows, mirrored, SLOWING, YEAR, year, yearCamera } from './hook_year.mjs';
 import { smooth, through, timesOf, zoomBetween } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { hoop, ringLight, sector, yearRing, yearsInside } from './ring.mjs';
@@ -105,11 +105,12 @@ function moments(s) {
   const tied = s.w('these machines') + 0.02;
   return { out, tied, away: tied + 0.34 };
 }
-/** come 0 = behind the machine … 1 = beside it · reach 0..1 = with the tag at the bow · free 0..1 = his hands are off again */
+/** come 0 = behind the machine … 1 = beside it · reach 0..1 = with the tag at the bow · alone 0..1 = his second hand has let go of the ribbon · free 0..1 = both hands are off again */
 function clarkAt(t, s) {
   const { out, tied, away } = moments(s);
   return {
-    come: s2(lin(out - 0.4, out + 0.62, t)), reach: s2(lin(out + 0.5, tied - 0.22, t)), pull: Math.sin(Math.PI * lin(tied - 0.16, tied + 0.14, t)), free: s2(lin(away - 0.06, away + 0.34, t)), tied,
+    come: s2(lin(out - 0.4, out + 0.62, t)), reach: s2(lin(out + 0.5, tied - 0.22, t)), alone: s2(lin(out + 0.4, out + 0.86, t)),
+    pull: Math.sin(Math.PI * lin(tied - 0.16, tied + 0.14, t)), free: s2(lin(away - 0.06, away + 0.34, t)), tied,
   };
 }
 
@@ -153,15 +154,16 @@ function sleeveHalf(c, from, to, thick, thin) {
   const at = (share) => [middle[0] + across[0] * way * thick * share, middle[1] + across[1] * way * thick * share];
   form(c, limb([from, to], [thick, thin]), coat, sh(...at(-1), ...at(0.25), dark, 0.9), sh(...at(1.06), ...at(0.3), lit, 0.9));
 }
-/** His arm: from the shoulder over the elbow to the hand that holds the ribbon at `grip` */
+/** His arm: from the shoulder over the elbow to the hand. What he has between his fingers lies exactly at `grip` */
 function arm(c, shoulder, elbow, grip, k, { side, yaw, pose, t }) {
   const size = 158 * k;
   const way = Math.atan2(elbow[1] - grip[1], elbow[0] - grip[0]);
-  const wrist = [grip[0] + 104 * k * Math.cos(way), grip[1] + 104 * k * Math.sin(way)];
-  const palm = [mix(grip[0], wrist[0], 0.5), mix(grip[1], wrist[1], 0.5)];
+  const held = { pose, side, yaw, roll: (way / Math.PI) * 180 - 90 };
+  const palm = aim(grip, 'grip', size, held);
+  const { wrist } = handAt(...palm, size, held);
   const cuff = [mix(wrist[0], elbow[0], 0.2), mix(wrist[1], elbow[1], 0.2)];
   sleeveHalf(c, shoulder, elbow, 66 * k, 58 * k);
-  hand(c, ...palm, size, { look: { ...KNIT, skin: CLARK.skin }, pose, side, yaw, roll: (way / Math.PI) * 180 - 90, elbow, t, sleeve: 18, l: 1, r: 0.1, shade: 0.8 });
+  hand(c, ...palm, size, { ...held, look: { ...KNIT, skin: CLARK.skin }, elbow, t, sleeve: 18, l: 1, r: 0.1, shade: 0.8 });
   sleeveHalf(c, elbow, cuff, 58 * k, 46 * k);
 }
 
@@ -202,36 +204,47 @@ function gripAt(t, s, to, frame) {
   return { x: mix(chest[0], knotX, reach), y: mix(chest[1], knotY + 10 * near, reach) - 30 * Math.sin(Math.PI * reach) * near };
 }
 const TAG = 268; // units of the front
+/** The ribbon of the tag is a loop. In his fingers it is narrow, at the bow so wide that it goes round the knot. ends = its two upper corners, held = where he has it between his fingers */
+function loopAt(t, s, to, frame) {
+  const { reach, pull } = clarkAt(t, s);
+  const near = to(...KNOT)[2];
+  const { x, y } = gripAt(t, s, to, frame);
+  const opens = s2(lin(0.45, 1, reach));
+  const [wide, top] = [mix(7, 34, opens) * near, y - 6 * near];
+  const right = [x + wide + 10 * near * pull, top + 13 * near * pull]; // he pulls it tight
+  return { x, y, near, opens, ends: [[x - wide, top], right], held: [mix(x - wide, right[0], opens), right[1]] };
+}
 function tagHangs(ctx, t, s, to, frame) {
   const { tied, come, reach } = clarkAt(t, s);
   if (come < 0.36) return; // still behind the machine
-  const now = gripAt(t, s, to, frame);
+  const { x, y, near, opens, ends } = loopAt(t, s, to, frame);
   const before = gripAt(t - 0.13, s, to, clarkFrame(t - 0.13, s, to));
-  const near = to(...KNOT)[2];
   const since = Math.max(0, t - tied);
-  const swing = clamp((now.x - before.x) / 330, -0.24, 0.24) + 0.13 * Math.exp(-2 * since) * Math.sin(5.6 * since) + osc(t, 0.012, 1, 2.2);
+  const swing = clamp((x - before.x) / 330, -0.24, 0.24) + 0.13 * Math.exp(-2 * since) * Math.sin(5.6 * since) + osc(t, 0.012, 1, 2.2);
   const long = mix(42, 58, reach) * near; // he holds it short while he carries it
-  const hole = [now.x - long * Math.sin(swing), now.y + long * Math.cos(swing)];
-  for (const side of [-1, 1]) form(ctx, limb([[now.x + side * 34 * near, now.y - 6 * near], [(now.x + side * 20 * near + hole[0]) / 2, (now.y + hole[1]) / 2 - 4 * near], [hole[0], hole[1] + 6 * near]], [2.4 * near, 2.4 * near, 2.4 * near]), P.g2);
+  const hole = [x - long * Math.sin(swing), y + long * Math.cos(swing)];
+  const thick = 2.4 * near;
+  for (const end of ends) form(ctx, limb([end, [(mix(x, end[0], 0.59) + hole[0]) / 2, (y + hole[1]) / 2 - 4 * near], [hole[0], hole[1] + 6 * near]], [thick, thick, thick]), P.g2);
+  if (opens < 0.98) form(ctx, limb([ends[0], [x, ends[0][1] - 5 * near], ends[1]], [thick, thick * (1 - opens), thick]), P.g2); // its upper end, until it is behind the knot
   giftTag(ctx, ...hole, TAG * near, swing, (q) => {
     type(q, 'GET SOME', 0, 104, { size: 62, align: 'center', color: '#1b1c4e' });
     type(q, 'SLEEP', 0, 162, { size: 62, align: 'center', color: '#1b1c4e' });
   });
 }
+/** Both hands bring the tag, one of them hangs it onto the bow. Afterwards they lie on each other before him */
 function clarkArms(ctx, t, s, to, frame) {
-  const { reach, free, pull } = clarkAt(t, s);
+  const { reach, alone, free } = clarkAt(t, s);
   const { k, on } = frame;
-  const near = to(...KNOT)[2];
-  const { x, y } = gripAt(t, s, to, frame);
-  const spread = 36 + 34 * pull;
-  const open = mixPose(POSE.pinch, POSE.relaxed, free);
-  // [side, where he holds the ribbon, where the hand goes when the tag hangs, where the elbow is beside his body, how far it sinks when he reaches out]
-  for (const [side, holds, rests, bent, sinks] of [[1, [x + (spread + 14) * near, y - 2 * near], on(52, -556), on(158, -588), 74], [-1, [x - spread * near, y - 8 * near], on(-86, -540), on(-168, -592), 92]]) {
+  const { held, near } = loopAt(t, s, to, frame);
+  // off 0..1 = this hand has let go · rests = where it goes then · bent = the elbow beside his body · out 0..1 = the elbow has followed the hand to the bow
+  for (const { side, holds, off, rests, bent, out, yaw } of [
+    { side: 1, holds: [held[0] + 9 * near, held[1] + 3 * near], off: alone, rests: on(6, -572), bent: on(158, -588), out: 0, yaw: 160 },
+    { side: -1, holds: held, off: free, rests: on(-22, -548), bent: on(-168, -592), out: reach * (1 - free), yaw: 96 },
+  ]) {
     const shoulder = on(side * 98, -752);
-    const grip = [mix(holds[0], rests[0], free), mix(holds[1], rests[1], free)];
-    const stretched = [mix(shoulder[0], grip[0], 0.46), mix(shoulder[1], grip[1], 0.46) + sinks * k];
-    const out = reach * (1 - free);
-    arm(ctx, shoulder, [mix(bent[0], stretched[0], out), mix(bent[1], stretched[1], out)], grip, k, { side: side > 0 ? 'left' : 'right', yaw: side > 0 ? 160 : 96, pose: open, t: t + 3 * side });
+    const grip = [mix(holds[0], rests[0], off), mix(holds[1], rests[1], off)];
+    const stretched = [mix(shoulder[0], grip[0], 0.46), mix(shoulder[1], grip[1], 0.46) + 104 * k];
+    arm(ctx, shoulder, [mix(bent[0], stretched[0], out), mix(bent[1], stretched[1], out)], grip, k, { side: side > 0 ? 'left' : 'right', yaw, pose: mixPose(POSE.pinch, POSE.relaxed, off), t: t + 3 * side });
   }
 }
 
@@ -303,7 +316,7 @@ function changing(t, s, { machine, green, body }) {
     }
     const inFront = machine.r > 262; // up to here it fits into the hole
     if (!inFront) turbine(q, machine.x, machine.y, machine.r, { ...machine, glow: 0 });
-    yearsInside(q, 10, (i) => Math.exp(-3.4 * Math.max(0, t - landing(i, s))));
+    yearsInside(q, 10, (i) => glows(i, t, s));
     if (green < 1) {
       q.save();
       sector(q, green, 1);

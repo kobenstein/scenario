@@ -1,5 +1,6 @@
 // A ship in a bottle, drawn as a thing one can hold: yours with three masts, and the ones the machine makes, each larger and with more sails.
 import { blob, clamp, form, halo, limb, mix, orb, P, prng, rgba, s2, sh } from '../../../../bausatz/index.mjs';
+import { smooth } from './passage.mjs';
 import { step } from './s1_teile.mjs';
 
 /** The bottle lies on its side, its neck to the right. Origin = middle of the body, units: the body has a radius of 300, the lip ends at 760 */
@@ -70,11 +71,12 @@ export function ship(c, kind, t, { up = () => 1, set = () => 1, without = null, 
   }
   // masts, one after the other, each with its sails and its pennant
   masts.forEach(([x, high, rows, wide], i) => {
+    const lies = 1 - up(i);
     c.save();
     c.translate(x, -h * 0.9);
-    c.rotate(-1.42 * (1 - up(i)));
+    c.rotate(-1.42 * lies);
     const real = high + (spike && i === masts.length - 1 ? spike : 0);
-    form(c, limb([[0, 10], [0, -real]], [5.4, 2.2]), wood[0], sh(8, 0, -2, 0, wood[1], 0.8));
+    form(c, limb([[0, 10], [0, -real]], [5.4, mix(2.2, 3.4, lies)]), step(wood[0], '#a5654a', lies), sh(8, 0, -2, 0, wood[1], 0.8));
     for (let r = rows - 1; r >= 0; r--) {
       const absent = without && without[0] === i && without[1] === r;
       if (absent && ghost <= 0) continue;
@@ -83,6 +85,7 @@ export function ship(c, kind, t, { up = () => 1, set = () => 1, without = null, 
       c.save();
       if (absent) c.globalAlpha *= ghost;
       c.translate(2, -20 - share * (r + 1) + 4);
+      c.rotate(1.53 * smooth(0.1, 0.8, lies)); // as long as the mast lies, its yards lie along it: like this it went through the neck
       squareSail(c, w, share * 0.9, 0.8 + 0.2 * Math.sin(t * 1.7 + i + r), cloth, set(i, r));
       c.restore();
     }

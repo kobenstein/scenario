@@ -323,15 +323,15 @@ export function onCircle(ctx, text, x, y, radius, angle, { size = 80, font = 'se
   });
 }
 
-/** A leaf of paper that whirls: (x, y) = its middle, size = width in px, spin = rotation, tilt = how it is turned to us (radians), tone 0 = paper … 1 = water */
-export function leaf(ctx, x, y, size, spin, tilt, tone = 0, { lines = true, lit = '#fff8e6', shade = '#9a8cc6' } = {}) {
+/** A leaf of paper that whirls: (x, y) = its middle, size = width in px, spin = rotation, tilt = how it is turned to us (radians), tone 0 = paper … 1 = water, paper = its colour where it is just now */
+export function leaf(ctx, x, y, size, spin, tilt, tone = 0, { lines = true, lit = '#fff8e6', shade = '#9a8cc6', paper = '#ece2d2' } = {}) {
   const flat = Math.cos(tilt);
   const high = 0.72 * mix(1, 0.16, tone) * Math.max(0.09, Math.abs(flat));
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(spin);
   ctx.scale(size, size);
-  const base = step(step('#ece2d2', shade, clamp(-flat) * 0.6 + 0.25 * (1 - Math.abs(flat))), '#cfe9ff', tone, 10);
+  const base = step(step(paper, shade, clamp(-flat) * 0.6 + 0.25 * (1 - Math.abs(flat))), '#cfe9ff', tone, 10);
   ctx.fillStyle = base;
   ctx.beginPath();
   if (tone > 0.35) ctx.ellipse(0, 0, 0.5 * mix(1, 1.5, tone), high / 2, 0, 0, TURN);

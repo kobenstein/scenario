@@ -137,7 +137,18 @@ export function seen(ctx, t, s, { back = null } = {}) {
     if (!back) ctx.drawImage(wall(), -40, -40, W + 80, H + 80);
     projection(ctx, t, shows, stays, sway);
     dust(ctx, t, light);
+    ctx.save();
+    if (back) { // from further away one sees below the edge of the table: there it is dark, and the table stands on a foot
+      ctx.beginPath();
+      ctx.rect(-3000, -3000, 8000, 3000 + LOW.y + 40);
+      ctx.clip();
+    }
     playerAt(ctx, t, p, SEAT, hides, light);
+    ctx.restore();
+    if (back) {
+      form(ctx, (c) => c.ellipse(LOW.x, 1905, 640, 62, 0, 0, 7), '#150a33', sh(LOW.x - 660, 0, LOW.x - 200, 0, '#4a2f78', 0.6));
+      form(ctx, [[LOW.x - 250, 1200], [LOW.x + 250, 1200], [LOW.x + 170, 1560], [LOW.x + 300, 1900], [LOW.x - 300, 1900], [LOW.x - 170, 1560]], '#1a0d3a', sh(LOW.x - 300, 0, LOW.x + 20, 0, '#5a3a86', 0.6), sh(0, 1180, 0, 1620, '#0c0726', 0.9));
+    }
     table(ctx, LOW, { light: 0.25, brass: 1 });
     halo(ctx, 420, 1010, 760, P.c2, 0.45 * light, { grain: 0.4 });
     onTheTable(ctx, light);

@@ -430,7 +430,7 @@ export const DOOR_DISC = DISC;
 // ── 3.26 → 3.27 ──
 /** The O of NO comes closer. It is her, and the black round her is the dark store: a door slides before it. */
 export const letterIsTheStore = {
-  k: 'fn', lead: 0.12, dur: 0.92,
+  k: 'fn', lead: 0.5, dur: 0.86, // so the empty gloves hang there for a second and a half
   fn(ctx, u, before, after, t, s) {
     if (u <= 0) return before(ctx);
     if (u >= 1) return after(ctx);
