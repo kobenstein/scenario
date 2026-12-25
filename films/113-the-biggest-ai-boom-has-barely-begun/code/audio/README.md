@@ -8,6 +8,15 @@ Alles neu bauen: `bash rerun.sh [CLIPDIR]`, Dauer etwa 3,5 min. Arbeitsdateien l
 
 timing.est.json ist die Schätzung vor den Takes; damit wurde geprüft, dass `lines` dieselben 351 Satz-IDs mit demselben Text tragen wie MOTION.md (H 35 · 1 46 · 2 128 · 3 92 · S 50).
 
+## Stand 25.12.2026 (gilt)
+- **Dauer 1110,375 s (18:30,4).** Clip C1 ist drin (7:56,8 bis 8:20, mit eigenem Ton).
+- **Geräusche per Code** (`sfx/`): `render.py` erzeugt sie je Abschnitt aus den Rezepten in `kit_*.py` und `synth.py`, die Zeitpunkte stehen in den JSON-Dateien und hängen an Wörtern und Bildern. Kein Mirelo, `mirelo.py` war nur der Vergleich für den Hook.
+- **Endmischung** `mix_film.py`: −14,0 LUFS, True Peak −1,1 dBTP, LRA 3,2. Für AAC um 0,2 dB gesenkt, weil das Kodieren die Spitzen hebt.
+- **Werbepausen** auf den Bildschnitten: 4:05,93 · 6:30,66 · 9:51,90 · 13:11,95 · 16:06,17. Endkarte ab 18:15,4.
+- **Untertitel** `subs.py`: 673 Zeilen, höchstens 34 Zeichen.
+
+Alles ab hier beschreibt den ersten Bau vom 23.12. Zeiten, Akzente und Mischung daraus gelten nicht mehr, Stimme, Musikstücke und Regeln schon.
+
 ## Stand 23.12.2026: CLIP-PLATZHALTER (C1 stumm)
 - **Dauer 1112,16 s (18:32,2)**, also unter 21:00 und mit 5 Mid-Rolls regelkonform. Das letzte VO-Wort endet bei 1096,16 s, die Endkarte läuft von 1097,16 bis 1112,16 s (15 s).
 - **Mix:** −14,0 LUFS, True Peak −1,4 dBTP (m4a: −14,0 / −1,1), LRA 3,3.
