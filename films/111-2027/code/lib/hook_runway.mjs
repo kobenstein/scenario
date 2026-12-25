@@ -17,8 +17,8 @@ export function runwayPlan(s) {
     ...city,
     comes: city.above - 0.42, here: city.above + 0.62, opens: w('is carrying') - 0.12,
     vaccine: w('a vaccine') - 0.05, against: w('against') - 0.05, skin: w('skin') - 0.05, cancer: w('cancer') - 0.05,
-    dives: w('cancer') + 0.42, close: w('one person') + 0.42, made: w('made for') - 0.05, one: w('one person') - 0.05, person: w('person') - 0.05,
-    shuts: s.r('H.14') - 0.13, leaves13: s.r('H.14') - 1.1, down: s.r('H.14') + 0.92, lamps: w('machines', 'H.14') - 0.05, done: w('their part', 'H.14') - 0.3,
+    dives: w('cancer') + 0.14, close: w('one person') + 0.2, made: w('made for') - 0.05, one: w('one person') - 0.05, person: w('person') - 0.05,
+    shuts: s.r('H.14') - 0.2, leaves13: s.r('H.14') - 1.1, down: s.r('H.14') + 0.92, lamps: w('machines', 'H.14') - 0.05, done: w('their part', 'H.14') - 0.3,
     ours: s.r('H.15') - 0.02, missing: w('missing', 'H.15') - 0.05,
   };
 }
@@ -85,7 +85,7 @@ export function planeOverRunway(ctx, t, s, { see = runwayCamera(t, s), among = [
   const times = runwayPlan(s);
   const { arrive, where } = thePlane(t, s, see);
   const [x, y, k] = see(where.put([0, 1.4, 0]));
-  const open = at(t, times.opens, 0.62) * (1 - at(t, times.shuts, 0.42, s2));
+  const open = at(t, times.opens, 0.62) * (1 - at(t, times.shuts, 0.6, s2));
   const narrow = t > times.close ? 1 : 0;
   const covered = k > 520 && open > 0.99; // nothing but the cabin in the picture
   const inTheSky = t > s.r('H.16'); // far away, behind everything on the field
@@ -129,7 +129,7 @@ function onTheWings(ctx, t, times, see, where) {
     const middle = [-2.1, -0.7, side * 7.7];
     const px = to(middle)[2];
     const there = at(t, from, 0.3, bk);
-    const ink = clamp(there * 1.4) * lin(330, 240, px) * lin(14, 26, px); // gone when we are very close and when it is far away
+    const ink = clamp(there * 1.4) * lin(150, 100, px) * lin(14, 26, px); // only as long as the whole word fits into the picture and can be read
     if (ink <= 0) return;
     onFace(ctx, to, middle, (c) => {
       c.rotate(side * 0.36);

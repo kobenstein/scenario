@@ -31,7 +31,7 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 |---|---|---|
 | `lib/ring.mjs` | Jahresring wie ein Tor (Gold = unseres, Cyan = Maschinenjahr) · flacher Ring am Himmel, kreisendes Licht, Warteschleife aus neun Ringen | `yearRing yearLine ringLight` · `skyRing circling holding underTheStack LEVELS` |
 | `lib/plane.mjs` | Flugzeug aus Körpern, von jeder Seite: vorn, unten, oben, schräg. Zwölf runde Fenster, `who` = wer dahinter sitzt, `lit`, `bright` | `plane windowAt wingFromInside` |
-| `lib/cabin.mjs` | dasselbe Flugzeug genau von oben mit offenem Dach, leere Sitze, Ampulle | `cabin PASSENGER` |
+| `lib/cabin.mjs` | dasselbe Flugzeug von oben mit offenem Dach, leere Sitze, Ampulle | `cabin cabinAtAnAngle PASSENGER` |
 | `lib/runway.mjs` | Landebahn 27, jede Lampe einzeln (`left(i)`, `right(i)`), `number: null` ohne 27 | `runway lampPlace CYAN GOLD` |
 | `lib/boards.mjs` | leuchtende Schilder neben der Bahn, zwei Zeilen | `board` |
 | `lib/tower.mjs` | Tower, von fern bis dicht vor der Kanzel, Worte auf dem Glas (`stroke` = leerer Strich, `there` = Wort) | `tower CAB` |
@@ -45,7 +45,7 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 | `lib/signs.mjs` | Ziffernrolle wie ein Kilometerzähler, Maßlinie | `rolling measure` |
 | `lib/solid.mjs` | Kasten aus Flächen vor jeder Kamera, Schrift oder Zeichnung auf einer seiner Flächen | `box onFace` |
 | `lib/eye.mjs` | Kamera, die überallhin schaut, auch senkrecht nach oben oder unten; Umriss und Lage fester Dinge | `eye lookAt inside place outline together outOfPicture` |
-| `lib/passage.mjs` | für Übergänge: gleichmäßiger Zoom von Kreis zu Kreis, Zeiten des nächsten Bildes | `zoomBetween through timesOf` |
+| `lib/passage.mjs` | für Übergänge: weiche Fahrt ohne Ruck am Anfang und am Ende, gleichmäßiger Zoom von Kreis zu Kreis, Zeiten des nächsten Bildes | `smooth zoomBetween through timesOf` |
 
 Clarks Haus mit dem runden flackernden Fenster zeichnet Station 1 zuerst (1.32), in `lib/clarks_house.mjs`, denn der Schluss braucht es dreimal.
 
@@ -66,6 +66,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - **So geht ein Übergang:** `out: { k: 'fn', lead: .5, dur: 1.3, fn(ctx, u, before, after, t, s) {…} }`. Ohne `k: 'fn'` wird er ohne Meldung zum harten Schnitt. Bei `u = 0` steht genau das alte Bild da, mit seiner Kamera, seinem Licht und seinen Spiegelungen, bei `u = 1` genau das neue. `s` gehört zum alten Bild, für Zeiten aus dem neuen `timesOf(s, '1.05', '1.06')` nehmen. Zeichnest du `before` oder `after` verkleinert, dann mit `scaled(…)`, sonst passt das Korn nicht.
 - **Fahrt mit Umkehr:** Der Zoom kommt genau dort zur Ruhe, wo das Bild wechselt, nur die Drehung läuft weiter.
 - **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
+- **Nichts taucht in einem einzigen Bild auf oder verschwindet so.** `pruefen.py` findet jede solche Stelle in der Vorschau, `pruefen.mjs` nicht. Die häufigsten Ursachen im Hook: Ein Ding neben oder hinter der Linse wird weggelassen, sein Lichtschein füllte aber noch das halbe Bild (erst ausblenden, dann weglassen, siehe `lampRow` in `lib/runway.mjs`). Ein Licht springt an (mindestens 0,2 s). Eine Fahrt kommt einer Fläche zu nah (höchstens 12 % Vergrößerung je Bild, sonst zählt sie als harter Schnitt).
 - **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig.
 - `T.G('Wort', n)` zählt die Treffer ab 0. Bei `--snap` ist `2.15` die Zeile 2.15; eine Sekunde schreibst du mit drei Stellen: `222.151`.
 - Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.

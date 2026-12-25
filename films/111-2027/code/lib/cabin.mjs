@@ -72,7 +72,7 @@ function ampoule(c, t, glow, words) {
   form(c, (q) => q.rect(-0.245, -0.3, 0.49, 0.36), P.cream, sh(0.25, 0, 0.1, 0, '#d8b98a', 0.8), sh(-0.25, 0, -0.17, 0, '#e6cfa6', 0.6));
   scaled(c, 0, 0, 0.001, (q) => {
     const line = (text, y, size, there, font, weight) => there > 0 && type(q, text, 0, y, { size: size * mix(0.92, 1, there), font, weight, sp: font === 'sans' ? 0.03 : 0, color: '#1a1f66', align: 'center', a: there });
-    line('MADE FOR', -222, 54, words[0], 'sans', 700);
+    line('MADE FOR', -222, 64, words[0], 'sans', 700);
     line('one', -86, 190, words[1], 'serif', 400);
     line('PERSON', 18, 76, words[2], 'sans', 800);
   });

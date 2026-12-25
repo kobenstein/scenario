@@ -140,8 +140,8 @@ function engine(ctx, to, side, { from, t, k, tone }) {
   const middle = [-3.05, 6.9 * side];
   form(ctx, slab(to, [[7.4, -1.9, middle[1], 0.4], [1.6, -1.8, middle[1], 0.4], [0.6, -1.4, middle[1], 0.4], [6, -1.3, middle[1], 0.4]]), tone.shade);
   const rings = NACELLE.map(([a, radius]) => round([a, radius, middle[0]], 16).map(([x, u, r]) => to([x, u, r + middle[1]])));
-  const [top, low] = [to([6.4, middle[0] + 1.6, middle[1]]), to([6.4, middle[0] - 1.6, middle[1]])];
-  const [one, two] = Math.hypot(top[0] - low[0], top[1] - low[1]) > 1.2 * k ? [top, low] : [to([6.4, middle[0], middle[1] - 1.6]), to([6.4, middle[0], middle[1] + 1.6])];
+  const lit = (share) => to([6.4, middle[0] + 1.15 * share, middle[1] - 1.15 * share]); // the light always comes from above and a little from the left
+  const [one, two] = [lit(1), lit(-1)];
   form(ctx, together(rings.slice(1).map((ring, i) => outline([...rings[i], ...ring]))), tone.side, sh(two[0], two[1], mix(two[0], one[0], 0.75), mix(two[1], one[1], 0.75), tone.deep, 0.9), sh(one[0], one[1], mix(one[0], two[0], 0.45), mix(one[1], two[1], 0.45), tone.light, 0.85));
   if (from[0] > 9.4) {
     const c = to([9.2, middle[0], middle[1]]);

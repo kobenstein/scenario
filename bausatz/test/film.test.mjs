@@ -55,6 +55,17 @@ test('a transition that does not end on the new picture, and one that runs empty
   assert.match(found[1], /LEER.*A\.1 → A\.2/);
 });
 
+test('something fast is no jump at the end of a transition, something that vanishes beside it is one', async () => {
+  const scenes = (more) => `export default () => {
+    const bar = (c, t) => { wall(c, P.navy); form(c, [[1300, 300], [1500, 300], [1500, 700], [1300, 700]], P.sky); const x = 800 + 4000 * (t - 2.5); form(c, [[x, 200], [x + 300, 200], [x + 300, 800], [x, 800]], P.cream); };
+    return [{ id: 'A.1', draw: bar, out: { k: 'fn', lead: .5, dur: 1, fn(c, u, before, after, t) { bar(c, t); ${more} } } }, { id: 'A.2', draw: bar }];
+  };`;
+  assert.deepEqual(await checkTransitions(await createFilm(filmFolder('schnell', scenes('')))), []);
+  const found = await checkTransitions(await createFilm(filmFolder('weg', scenes('if (u > .5) form(c, [[100, 100], [400, 100], [400, 400], [100, 400]], P.g2);'))));
+  assert.equal(found.length, 1, found.join('\n'));
+  assert.match(found[0], /KANTE.*A\.1 → A\.2, Ende/);
+});
+
 test('type in the subtitles, at the edge or too small is found', async () => {
   const film = await createFilm(filmFolder('schrift', `import { type } from ${JSON.stringify(pathToFileURL(path.join(kit, 'index.mjs')).href)};
   export default () => [{ id: 'A.1', draw(c) { wall(c, P.navy); type(c, 'FINE', 300, 400, { size: 80 }); type(c, 'TOO LOW', 300, 930, { size: 80 }); type(c, 'CUT OFF AT THE EDGE', 1500, 300, { size: 90 }); type(c, 'tiny label', 300, 600, { size: 14, font: 'sans' }); } }];`));

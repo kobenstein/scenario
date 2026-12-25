@@ -76,9 +76,9 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, es bleibt als Licht in deinem Haus |
 | H.06 | H.12 | Eine einzige Kamerafahrt ohne Übergang: unter die Ringe, in den Stapel, zum untersten Flugzeug, durch die Spiegelung in deinem Fenster hinaus über die Stadt, am Tower vorbei zur Landebahn |
 | H.12 | H.13 | Die Kamera bleibt senkrecht über der Landebahn stehen, ein Flugzeug schiebt sich darunter und öffnet sein Dach |
-| H.13 | H.14 | Die Kamera fällt bis auf den Boden der Landebahn, das Flugzeug muss durchstarten |
+| H.13 | H.14 | Der Sitz mit der Ampulle wird klein, das Dach schließt sich, das Flugzeug zieht uns voraus die Landebahn entlang und muss durchstarten. Die Kamera schaut ihm erst nach und sinkt dabei bis fast auf den Boden |
 | H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Ende, dort steht der Schalter |
-| H.16 | H.17 | Der dunkle Spalt zwischen den Kupferbacken wird der Schlitz im Deckel des Holzkastens |
+| H.16 | H.17 | Der dunkle Spalt zwischen den Kupferbacken wird der Schlitz im Deckel des Holzkastens: gleicher Ort, gleiche Größe, gleiche Drehung, die Kamera ruht in dem Moment, nur die Drehung läuft weiter |
 | H.17 | 1.01 | Die Zettel strömen aus dem Kasten und werden das Wasser auf dem Mühlrad |
 | 1.01 | 1.02 | Das Mühlrad bleibt stehen und ist ein leerer Jahresring |
 | 1.02 | 1.03 | Der Ring wird der Lichtkreis der Kartenlampe |
@@ -261,7 +261,7 @@ Harter Schnitt genau an der Marke, mit Formreim: 3:41 nach 1.40 · 6:22 nach 2.4
 
 ## Nicht wiederholen
 Die ganze Bildliste ist gegen [MOTIVE.md](../../../MOTIVE.md) und die Bildlisten von 14 Filmen geprüft. Knapp daneben liegt:
-- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster. Die Kabine nur in H.13, als leerer Sitzplan genau von oben.
+- **Flugzeug, #123 3.24 und 3.27** (Seitenansicht im Hangar mit langer Fensterreihe, Kabine von hinten mit Gurten). Hier: Flugzeuge nur draußen am Himmel oder beim Landen, nie im Hangar, nie als flache Seitenansicht mit vielen kleinen Fenstern. Immer zwölf große runde Fenster. Die Kabine nur in H.13, als leerer Sitzplan von oben.
 - **Ringe, #123 3.06** (Papierringe mit Handschrift um einen Schreibtisch). Hier: leuchtendes Metall und Licht, stehend wie ein Tor oder flach gestapelt am Himmel, nie Papier, nie Handschrift.
 - **Lampenraster, #123** (Schreibtische schräg von oben). Hier: 1.07 auf Augenhöhe im Nebel, 4.05 dicht über den Tischplatten.
 - **Wäscheleine, Türspalt, Parkbank, Rennbahn von oben, Papierrolle, Jahresringe, Lampe als SUBSCRIBE-Knopf** gehören #123. 5.14 zeigt darum Beine von der Seite, keine Bahn von oben. 5.15 läuft auf uns zu.
