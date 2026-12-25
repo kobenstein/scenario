@@ -6,6 +6,7 @@ import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { take } from '../lib/s2_take.mjs';
+import { emptyChair, filmPicture, finderCloses, finderOpens, glassIsTheSky, glassPicture, screenIsTheWindow, sunIsTheLamp } from '../lib/s2_weber.mjs';
 
 export default () => [
   { id: '2.01', pre: 1.4, draw: take, out: glowIsALamp }, // the picture changes exactly at the ad break, not at the first word
@@ -19,7 +20,11 @@ export default () => [
   { id: '2.07', draw: overHome },
   { id: '2.08', draw: overHome },
   { id: '2.09', draw: overHome, out: windowIsTheBulb },
-  { id: '2.10', draw: bulbsPicture },
+  { id: '2.10', draw: bulbsPicture, out: sunIsTheLamp },
+  // the corridor before and after the real film of Dr. Weber
+  { id: '2.11', draw: filmPicture, out: finderOpens },
+  { id: '2.13', pre: 0.76, draw: emptyChair, fromClip: finderCloses, out: screenIsTheWindow },
+  { id: '2.14', draw: glassPicture, out: glassIsTheSky },
   // 2.15 to 2.18 are one place, the camera of 2.10 stands where it stood
   { id: '2.15', draw: augustPicture },
   { id: '2.16', draw: yearsPicture },

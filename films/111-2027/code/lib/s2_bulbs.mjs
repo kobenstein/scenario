@@ -218,6 +218,11 @@ function heLooksThrough(ctx, see, t, p) {
 
 /** Where the sun stands in 2.10: just behind the bulb he holds up */
 const LOW = { az: -0.034, up: 12.6 };
+/** The sun of 2.10 on the screen at time t: { x, y, r } in px */
+export function sunBehindTheBulb(t, s) {
+  const [x, y] = inTheSky(camera(t, bulbPlan(s)), LOW.az, LOW.up * RAD);
+  return { x, y, r: 74 };
+}
 
 /** 2.10 */
 export function bulbsPicture(ctx, t, s, { arm = true } = {}) {
