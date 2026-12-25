@@ -1,23 +1,8 @@
-// What several pictures of station 3 share: type that glides, the furnace crew, arms that end where a thing is, long shadows on any ground, and boards with words on them.
-import { art, blob, circlePts, clamp, dress, flatLook, form, limb, mix, mixHex, orb, P, rgba, scaled, sh, trace, type as levelType } from '../../../../bausatz/index.mjs';
+// What several pictures of station 3 share: the furnace crew, arms that end where a thing is, long shadows on any ground, and boards with words on them.
+import { art, blob, circlePts, clamp, dress, flatLook, form, limb, mix, mixHex, orb, P, rgba, scaled, sh, trace, type } from '../../../../bausatz/index.mjs';
 import { handShape, joint } from '../../../../bausatz/person-parts.mjs';
 
-// ── type that glides ──
-/** The least slant that the drawing library takes for one */
-const SLANT = 0.0006;
-/**
- * type() of the kit, for words on things that drift or grow slowly. The drawing library puts the foot of a level line on whole pixels, so the words tick up and down on their sign (measured in 3.53: a whole pixel in one frame, three times in three seconds).
- * With a slant that nobody sees, less than a pixel on the width of a line, it lets them glide.
- */
-export function type(ctx, text, x, y, style) {
-  const { b, d } = ctx.getTransform();
-  if (Math.abs(b) > SLANT) return levelType(ctx, text, x, y, style); // it is not level anyway
-  const slant = (b < 0 ? -SLANT : SLANT) / (d || 1);
-  ctx.save();
-  ctx.transform(1, slant, 0, 1, 0, -slant * x);
-  levelType(ctx, text, x, y, style);
-  ctx.restore();
-}
+export { type };
 
 // ── who works at the furnace ──
 /** The green suits and blue gloves are the ones of the real crew in clip C4 */

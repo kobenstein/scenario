@@ -30,7 +30,7 @@ import { borrowOne, downToTheGround } from '../lib/s3_wand.mjs';
 import { barsRollUp, without } from '../lib/s3_without.mjs';
 
 export default () => [
-  { id: '3.01', draw: hall, out: intoTheWall },
+  { id: '3.01', pre: 1.4, draw: hall, out: intoTheWall }, // the picture changes exactly at the ad break, not at the first word
   { id: '3.03', draw: wallCut, out: wallTipsOver },
   { id: '3.04', draw: valley, out: valleyIsADome },
   { id: '3.05', draw: dome, out: handSetsTheGauge },

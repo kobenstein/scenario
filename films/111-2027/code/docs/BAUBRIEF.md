@@ -22,7 +22,7 @@ Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Hö
 | Schluss | S.01 bis S.38 | 15:16 bis 17:36 | `scenes/s6.mjs`, `lib/s6_teile.mjs` | Morgendämmerung im Tower → Silvester → Spielküche → ruhige Landebahn |
 
 Wow-Momente stehen in [MOTION.md](MOTION.md) unter „Bau-Stationen“. Sie bekommen den größten Maßstab, das meiste Licht und Zeit.
-Übergabe am Anfang und am Ende: Übergangskarte in MOTION.md. Der Übergang aus deinem letzten Bild in die nächste Station ist ein harter Schnitt in die Werbepause (nur H.17 → 1.01 nicht: Den zeichnet Station 1 in `lib/s1_teile.mjs` und trägt ihn in `scenes/hook.mjs` bei H.17 als `out` ein, sonst ändert sie dort nichts).
+Übergabe am Anfang und am Ende: Übergangskarte in MOTION.md. Der Übergang aus deinem letzten Bild in die nächste Station ist ein harter Schnitt in die Werbepause (nur H.17 → 1.01 nicht, der ist fertig). **Deine erste Zeile bekommt `pre: 1.4`:** So wechselt das Bild genau an der Werbemarke, 1,4 s vor dem ersten Wort. Diese Zeit gehört dem neuen Bild, dort lebt es schon, und die Musik setzt mit ihm neu ein.
 
 ## Gemeinsame Teile in `lib/`
 Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehen. Nimm sie von dort, zeichne sie nicht neu und ändere sie nicht. Fehlt eine Ansicht, ergänze sie in deiner eigenen Datei und melde es.

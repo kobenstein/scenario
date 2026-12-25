@@ -6,6 +6,7 @@ import { createFilm } from '../../../bausatz/index.mjs';
 export const build = () => createFilm({
   dir: import.meta.url,
   chunks: ['hook', 's1', 's2', 's3', 's4', 's5', 's6'],
+  typeGlides: true,
   // C1 is only a slide in the original, so station 1 draws it (row 1.35) and only its sound is real
   clips: {
     C2: { row: '2.12' }, C3: { row: '2.36' }, C4: { row: '3.11' }, C6: { row: '4.03' }, C7: { row: '5.05' }, C8: { row: '5.22' },

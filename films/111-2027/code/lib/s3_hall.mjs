@@ -16,7 +16,7 @@ const TOP = 32;
 
 /** When things happen in 3.01 and 3.02 */
 export function hallPlan(s) {
-  const first = s.id === '3.01' ? s : { ...s, a: s.r('3.01') };
+  const first = s.id === '3.01' ? s : { ...s, a: s.r('3.01') - 1.4 };
   const T = s.T;
   const w = (phrase, nth = 0) => T.G(phrase, nth, first.a - 0.2);
   const lock = w('one') + 0.06;
