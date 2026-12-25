@@ -159,7 +159,7 @@
 
   {"id": "90-queue", "word": "people", "line": "3.90", "dt": -0.255, "play": "step", "with": {"ground": "wood", "weight": 0.9}, "hits": {"n": 8, "dur": 1.35, "jitter": 0.05}, "scatter": 0.25, "db": -8, "pan": [0.7, 0.1], "room": "hall", "material": "shoes on an office floor", "see": "they move up to your desk"},
   {"id": "90-box", "word": "with", "line": "3.90", "dt": 0.31, "play": "thud", "with": {"pitch": 130, "weight": 0.25, "hard": 0.35, "dust": 0.1, "material": "board"}, "db": -6, "pan": 0.15, "room": "desk", "material": "shoebox on a desk", "see": "the first shoebox is put down"},
-  {"id": "90-push", "word": "their", "line": "3.90", "dt": 0.18, "play": "drag", "with": {"dur": 0.55, "peak": 0.22, "pitch": 235, "grit": 0.2}, "db": -6, "pan": [0.15, -0.1], "room": "desk", "material": "shoebox on a desk", "see": "and pushed over to you"},
+  {"id": "90-push", "word": "their", "line": "3.90", "dt": 0.26, "play": "drag", "with": {"dur": 0.55, "peak": 0.22, "pitch": 235, "grit": 0.2}, "db": -6, "pan": [0.15, -0.1], "room": "desk", "material": "shoebox on a desk", "see": "and pushed over to you"},
   {"id": "90-chart", "at": "3.91", "dt": -0.315, "play": "paper", "with": {"dur": 1.05, "peak": 0.6, "size": 1.7, "stiff": 0.7}, "db": -7, "room": "book", "material": "poster", "see": "the poster behind them comes close: the chart of the company"},
 
   {"id": "91-lines", "word": "title", "line": "3.91", "dt": -0.095, "play": "string", "with": {"note": "G2", "dur": 0.8, "pull": 0.22, "hard": 0.5}, "hits": [0, 0.17, 0.33, 0.5], "gain": [0, -1, -1, 0], "db": -8, "pan": [-0.6, 0.6], "material": "cord", "see": "the lines let go of their boxes and swing over to the one without a title"},

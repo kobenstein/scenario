@@ -168,7 +168,14 @@ export default (T, R) => {
     draw(ctx, t, s) { const k = [s.w('moves') - .14, s.w('every') - .14, s.w('season') - .06], G = (v, a, b) => glide(t, [[s.a - .5, a[0]], [s.a + .8, a[1]], [k[0], a[2]], [k[0] + .46, b[0]], [k[1], b[0] - v], [k[1] + .38, b[1]], [k[2], b[1] - v], [k[2] + .46, b[2]], [s.b + .4, b[2] - 3 * v]]);
       look(ctx, glide(t, [[s.a - .4, [1.05, 980, 570]], [s.b + .4, [1, 960, 540]]]), (c) => B.quay(c, t, { level: G(4, [842, 812, 806], [688, 564, 440]), sea: G(0, [0, 0, 0], [1, 2, 3]), back: lin(k[2] - .05, k[2] + .85, t) })); },
     // it is what you see from your office window, and behind you the night has begun
-    out: carry(.32, 1.10, (ctx, u, dA, dB, t, s, n) => { const S = cam67(t, n), [x0, sill, w, h] = ROOM.win, p = S.pt(x0, sill + h, 1.5), q = S.pt(x0 + w, sill, 1.5); B.outof(ctx, soft(u), dA, dB, { a: [960, 560], b: mixV(p, q, .5), k: W / (q[0] - p[0]), cuts: [[(c) => { const n = S.k(.12), w = .82 * n, bx = S.X(-.42, .12) - .512 * w, by = S.Y(.62, .12) - .36 * n - .364 * w; c.moveTo(p[0], p[1]); c.lineTo(q[0], p[1]); c.lineTo(q[0], by); c.lineTo(bx, by); c.lineTo(bx, q[1]); c.lineTo(p[0], q[1]); c.closePath(); }, .58, 1]] }); }),   // the open book on the desk stands in front of the window
+    // the open book lies on the desk in front of that window: while we draw back it comes up from below, the view stays clear of it
+    out: carry(.32, 1.10, (ctx, u, dA, dB, t, s, n) => {
+      const S = cam67(t, n), [x0, sill, w, h] = ROOM.win, p = S.pt(x0, sill + h, 1.5), q = S.pt(x0 + w, sill, 1.5), wide = .82 * S.k(.12);
+      const left = S.X(-.42, .12) - .512 * wide, page = S.Y(.62, .12) - .36 * S.k(.12) - .364 * wide, sunk = (1 - c3o(lin(0, .3, u))) * (q[1] - page), top = page + sunk;
+      const view = (c) => trace(c, [[p[0], p[1]], [q[0], p[1]], [q[0], top], [left, top], [left, q[1]], [p[0], q[1]]]);
+      const book = (c) => { c.beginPath(); c.rect(left, top, q[0] - left, q[1] - top); c.rect(q[0], page - 3, left + 1.04 * wide - q[0], q[1] - page + 3); c.clip(); c.translate(0, sunk); dB(c); };      // right of the window frame it takes the bit of wall above it along
+      B.outof(ctx, soft(u), dA, dB, { a: [960, 560], b: mixV(p, q, .5), k: W / (q[0] - p[0]), cuts: [[view, .58, 1]], over: sunk > .5 ? book : null });
+    }),
   });
 
   // ── 3.67 – 3.70 the water stands in your office: feet up, then the ticks go cyan, then the boards change places by themselves ──
