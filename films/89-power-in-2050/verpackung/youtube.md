@@ -60,7 +60,7 @@
 - **Thumbnail-Test A/B/C gestartet** („Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 7.1.2027). Am 25.12. um 21:45 nach Jakobs Wahl beendet, siehe „Thumbnail C Turm festgelegt“
 - Werbung „Aktiviert“, drei Mid-Rolls ohne Warnung, automatische Platzierung aus, keine Urheberrechtsansprüche
 - Kurs-Kommentar angepinnt (`tools/check_pins.py`: 65 von 65), `tools/check_descriptions.py`: OK
-- Offen: Titel-Test (Stand im nächsten Abschnitt) und die zweite Kopie des Masters auf „Jakob - 6A“. Erledigt: Klickrate nach 24 Stunden (25.12.), voller Master in Drive „1 Film“ (24.12.)
+- Offen: Ergebnis des Titel-Tests (um den 8.1.2027, siehe letzter Abschnitt) und die zweite Kopie des Masters auf „Jakob - 6A“. Erledigt: Klickrate nach 24 Stunden (25.12.), voller Master in Drive „1 Film“ (24.12.)
 
 ## 24 Stunden nach dem Start, 25.12.2026 (Studio 17:18 bis 17:21 Wien, nur gelesen)
 - **Klickrate 4,8 %** bei 19.013 Impressionen, 4.115 Aufrufe. Studio nennt als üblichen Bereich 2.900 bis 7.800 Aufrufe
@@ -75,7 +75,7 @@
 ### Vorschlag an Jakob (25.12., 17:30 Wien)
 - **Empfohlen:** Thumbnail C Turm festlegen und einen Test „Nur Titel“ starten: jetziger Titel, „Why AI Billionaires Will Have to Share“, „Why AI Billionaires Still Need You“
 - Alternative: den Thumbnail-Test bis etwa 7.1.2027 laufen lassen, der Titel bleibt so lange
-- **Jakob wählte am 25.12. um 21:43 die Empfehlung** („Bild festlegen, Titel testen“). Stand der Umsetzung: „Thumbnail C Turm festgelegt“ am Ende dieser Datei
+- **Jakob wählte am 25.12. um 21:43 die Empfehlung** („Bild festlegen, Titel testen“). Umgesetzt am selben Abend, siehe die zwei letzten Abschnitte dieser Datei
 
 ### Titel-Werkstatt (Skill thema-titel, Schritte 3a bis 6a)
 Suchbegriff „ai billionaires“: 39.778 Suchen im Monat, Wettbewerb 71 (vidIQ, 25.12.). YouTube schlägt ihn beim Tippen selbst vor. 15 Titel, 5 davon mit dem Suchbegriff.
@@ -112,4 +112,12 @@ Selbstprüfung der zwei Vorschläge:
 - Stand unmittelbar davor (21:44): Klickrate 4,7 % bei 19.775 Impressionen, 4.236 Aufrufe, im Schnitt 4:15 Minuten gesehen (37 %), 105,5 Stunden Wiedergabezeit, 3 neue Abos
 - **Endstand des Thumbnail-Tests** nach 28 Stunden und 45 Minuten (24.12. 17:00 bis 25.12. 21:45), Anteil an der Wiedergabezeit: **C Turm 39,2 %**, A Hände 32,0 %, B Tor 28,8 %. Von Hand beendet, bevor YouTube selbst ein Ergebnis nannte
 - C Turm ist jetzt für alle das Thumbnail (Studio nach dem Neuladen gelesen, dazu das öffentliche Bild mit den drei Vorlagen verglichen). Titel, Beschreibung, 11 Tags, Sichtbarkeit und Werbung sind unverändert
-- **Titel-Test noch nicht gestartet.** Studio fragt vorher: „Neues Experiment starten? Dadurch wird das aktuelle Experiment gelöscht. Möchtest du fortfahren?“ Damit wäre der Bericht des Thumbnail-Tests in Studio vermutlich weg. Das stand nicht auf der Karte, deshalb hat die Sitzung dort abgebrochen und Jakob entscheidet noch einmal. Die Anteile oben sind die Sicherung
+- Für den Titel-Test musste der alte Test in Studio gelöscht werden („Neues Experiment starten? Dadurch wird das aktuelle Experiment gelöscht. Möchtest du fortfahren?“). Das stand nicht auf der ersten Karte, deshalb hat Jakob es um 21:56 auf einer zweiten freigegeben („Ja, Titel-Test starten“). Die Anteile oben sind die Sicherung, um 21:57 noch einmal gleich abgelesen
+
+## Titel-Test läuft seit 25.12.2026, 21:58 Wien
+- Studio, „A/B-Test“, „Nur Titel“, drei Titel in dieser Reihenfolge: „2050: Why the Powerful Finally Shared AI“ (bisheriger Titel), „Why AI Billionaires Will Have to Share“, „Why AI Billionaires Still Need You“
+- Status nach dem Neuladen: „Wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 8.1.2027, 21:00. Anteile standen noch bei keinem Titel
+- Danach geprüft: Titel, Beschreibung, 11 Tags und Sichtbarkeit per API gleich wie vorher (22:00, sechsmal gelesen), Thumbnail C Turm, Werbung „Aktiviert“ mit Mid-Rolls, `tools/check_descriptions.py`: OK
+- **Bis zum Testende Titel und Thumbnail nicht ändern**, weder in Studio noch per API, sonst endet der Test. Die Beschreibung möglichst auch nicht per API: `videos.update` schickt den Titel mit, und ob das den Test beendet, ist nicht geprüft
+- Vergleichswert vor dem Start: Klickrate 4,7 % seit der Veröffentlichung (21:44)
+- YouTube wertet die Wiedergabezeit. Ohne klaren Sieger bleibt der bisherige Titel stehen. Auswertung am 9.1.2027
