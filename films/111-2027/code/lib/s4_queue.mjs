@@ -6,7 +6,7 @@ import { eye, place } from './eye.mjs';
 import { plane } from './plane.mjs';
 import { ages, agesPlan, airOf, pole } from './s4_ages.mjs';
 import { fromBehind } from './s4_folk.mjs';
-import { folder, laid } from './s4_folder.mjs';
+import { COVER, folder, laid } from './s4_folder.mjs';
 
 const LINE = 748;
 export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
@@ -17,7 +17,7 @@ const ROW = [['fur', 176], ['ship', 470], ['rain', 758], ['harvest', 1054], ['ca
 const SEAT = { y: 1022, h: 444 };
 
 export function queuePlan(s) {
-  return { ...agesPlan(s), first: s.w('first time'), something: s.w('something'), waiting: s.w('waiting for us'), us: s.w('us', 1) };
+  return { ...agesPlan(s), first: s.w('first time'), something: s.w('something'), waiting: s.w('waiting for us'), us: s.w('us') };
 }
 /** Where plane i hangs, as place() of eye.mjs. shift = px to the side, bow 0..1 = it lowers its nose to us */
 export function planeInQueue(i, t, { shift = 0, bow = 0 } = {}) {
@@ -59,20 +59,22 @@ function sitter(ctx, who, x, t, up, turn) {
   ctx.drawImage(still, x - wide / 2, SEAT.y - high + 10, wide, high);
 }
 
-function queue(ctx, t, o, p) {
+/** The evening with the planes. o = px it still lies to the right, only = numbers of the planes that are drawn (null = all nine), people = with those who wait */
+function queue(ctx, t, o, p, { only = null, people = true } = {}) {
   airOf(ctx, ['#0c1348', '#3b3692', '#f0a078'], 800);
   const far = 0.16 * o;
   const random = prng(31);
   for (let i = 0; i < 60; i++) { const [x, y, r] = [(W + 500) * random() - 100 + far, 520 * random() ** 1.3, 1.1 + 1.5 * random()]; form(ctx, circlePts(x, y, r, 8), rgba('#fff3dc', 0.3 + 0.5 * Math.sin(1.1 * t + i) ** 2)); }
   ctx.drawImage(land(), -600 + 0.4 * o, 700);
   for (let i = QUEUE.length - 1; i >= 0; i--) {
+    if (only && !only.includes(i)) continue;
     const bow = s2(lin(p.us - 0.12 + 0.03 * i, p.us + 0.3 + 0.03 * i, t)) * (1 - s2(lin(p.us + 0.5 + 0.03 * i, p.us + 1.1, t)));
     const where = planeInQueue(i, t, { shift: far, bow });
     plane(ctx, VIEW, where, { t: 0.32 * t + i, lit: 0.8, bright: 0.18 });
     const start = p.first + 0.16 * (QUEUE.length - 1 - i); // their lights go on one after the other, the nearest last
     landingLights(ctx, VIEW, where, s2(lin(start, start + 0.22, t)) * (0.92 + 0.08 * Math.sin(7 * t + 3 * i)));
   }
-  ROW.forEach(([who, x], i) => {
+  if (people) ROW.forEach(([who, x], i) => {
     const up = s2(lin(p.waiting + 0.05 + 0.13 * i, p.waiting + 0.5 + 0.13 * i, t));
     const turn = who === 'you' ? glide(t, [[p.us + 0.25, 0], [p.us + 0.6, -0.75], [p.us + 1.3, -0.7]]) : 0;
     if (x + o < W + 260) sitter(ctx, who, x + o, t, up, turn);
@@ -94,33 +96,38 @@ export function waitingForUs(ctx, t, s) {
   if (edge > -300) ctx.drawImage(pole(), edge - 260, H + 40 - 1120, 520, 1120);
 }
 
+/** The same evening later on, with the second plane alone: what is left of it in the hole of the wall (4.17). s = the times of 4.14 */
+export const eveningThatWaits = (ctx, t, s) => queue(ctx, t, 0, queuePlan(s), { only: [1], people: false });
+
 /** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
 export const folderIsRock = {
-  k: 'fn', lead: 0.45, dur: 1.02,
+  k: 'fn', lead: 0.5, dur: 1.2,
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const TURN = 0.47;
-    if (u < TURN + 0.06) {
-      before(ctx);
-      const share = s2(lin(0, TURN, u));
-      const near = lin(0, TURN, u);
+    const [FULL, OPEN] = [0.4, 0.5]; // here it covers everything … and here only the rock is left
+    if (u < OPEN) {
+      if (u < FULL) before(ctx);
+      const near = lin(0, FULL, u);
+      const turn = s2(lin(0.15, 1, near)); // it flies like the others, then it rears up in front of us
       const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
-      const deep = mix(3.4, 0.2, 1 - (1 - near) ** 1.7);
-      const at = [mix(3, 0.02, share), mix(-1.1, 0, share), deep];
-      const flat = 1 - share;
-      folder(ctx, see, laid(at, [0.9 * flat - 0.25, 1 - 0.6 * flat, 0.2 * flat], [-0.5 * flat, 0.35 * flat, -1], 1.45), { dim: 0.15 + 0.6 * share });
-      form(ctx, (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#2f2468', s2(lin(TURN - 0.16, TURN - 0.02, u))));
+      const at = glide(near, [[0, [3.5, 0.25, 3]], [0.45, [1.55, 0.02, 1.75]], [1, [0, 0, 0.62]]]);
+      const wall = laid(at, [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)], [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], 1.45);
+      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.3, 0.85, near)), write: () => {} });
+      const { long, wide, thick } = COVER;
+      const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, thick, r])));
+      form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.5, 0.98, near)))); // it turns away from the light and takes on the colour of the rock
     }
-    if (u <= TURN - 0.02) return;
-    const back = s2(lin(TURN - 0.02, 1, u));
+    if (u <= FULL) return;
+    const back = s2(lin(FULL, 1, u));
     const zoom = 3.1 ** (1 - back);
-    const [px, py] = [372, 922]; // inside the rock
+    const aside = (1 - 1 / zoom) / (1 - 1 / 3.1);
+    const [x, y] = [mix(W / 2, 372, aside), mix(H / 2, 900, aside)]; // from the inside of the rock to the whole picture
     ctx.save();
-    ctx.globalAlpha *= s2(lin(TURN - 0.02, TURN + 0.06, u));
-    ctx.translate(mix(W / 2, px, back), mix(H / 2, py, back));
+    ctx.globalAlpha *= s2(lin(FULL, OPEN, u));
+    ctx.translate(W / 2, H / 2);
     ctx.scale(zoom, zoom);
-    ctx.translate(-px, -py);
+    ctx.translate(-x, -y);
     after(ctx);
     ctx.restore();
   },

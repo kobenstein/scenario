@@ -190,7 +190,7 @@ export function fromBehind(ctx, who, x, y, h, { t = 0, up = 0, l = 0.7, r = 0.9,
     fullArm(c, sleeve, shoulder, palm, how, { ...options, part: 'below' }); // the forearm goes up in front of the shoulder, away from us
     c.save();
     c.beginPath();
-    c.rect(-900, -1500, 1800, 1500 + SEAT_AT + 12);
+    c.rect(-900, -1500, 1800, 1500 + SEAT_AT - 3 + 15 * bent); // nothing of the legs below the seat
     c.clip();
     c.translate(0, down - 214);
     personF(c, 0, 0, 1000, { t, back: 1, sit: 1, arms: 'none', look, hair, l, r, shade, turn, nod: mix(1, 0.4, up), away: 1 - 0.55 * Math.abs(turn) });

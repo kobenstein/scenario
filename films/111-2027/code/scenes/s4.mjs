@@ -2,7 +2,9 @@
 import { asked, boss, zeroTurnsChair } from '../lib/s4_boss.mjs';
 import { cooler, intoTheBottle } from '../lib/s4_cooler.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
+import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
 import { blossomOpens, lost } from '../lib/s4_lost.mjs';
+import { folderIsRock, waitingForUs } from '../lib/s4_queue.mjs';
 import { alongTheLight, sheetTips, survey } from '../lib/s4_survey.mjs';
 
 export default () => [
@@ -11,5 +13,7 @@ export default () => [
   { id: '4.06', draw: boss, out: intoTheBottle },
   { id: '4.07', draw: cooler, out: alongTheLight },
   { id: '4.08', draw: survey, out: sheetTips }, // with 4.09 and 4.10
-  { id: '4.11', draw: asked }, // with 4.12 and 4.13
+  { id: '4.11', draw: asked, out: folderIsRock }, // with 4.12 and 4.13
+  { id: '4.14', draw: waitingForUs, out: engineIsWall }, // with 4.15 and 4.16
+  { id: '4.17', draw: openJob }, // with 4.18
 ];

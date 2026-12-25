@@ -192,7 +192,6 @@ function atGreenField(ctx, t, o) {
     }
   };
   row(24, 700, 78, GROUND - 40, 0.8, 0.86 * o + 60, 1);
-  form(ctx, (c) => c.rect(o - 100, GROUND - 60, 1900, 90), rgba('#0f3f4a', 0.0001)); // the shade between the rows
   row(17, 820, 92, GROUND + 12, 0.98, o, 0);
   form(ctx, (c) => blob(c, [[-100 + o, GROUND, 1], [500 + o, GROUND - 5], [900 + o, GROUND + 4], [1400 + o, GROUND - 6], [1900 + o, GROUND, 1], [1900 + o, H + 60, 1], [-100 + o, H + 60, 1]]), '#4a5a62', sh(0, H + 40, 0, GROUND + 20, '#152247', 0.95), sh(0, GROUND - 8, 0, GROUND + 26, '#d7e59a', 0.85));
   for (const [x, y, k] of [[318, GROUND, 0.8], [350, GROUND - 190, 0.8]]) scaled(ctx, x + o, y, k, SEATS.crate); // more crates, all of them empty
