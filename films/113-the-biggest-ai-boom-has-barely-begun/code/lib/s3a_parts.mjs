@@ -9,7 +9,7 @@ import { shoe } from './s2c_parts.mjs';
 export const mid = (x) => .5 * s2(x) + .5 * q4(x);          // when a whole picture moves
 // one flat layer for things that fade as a whole
 const page = (k) => { const [im, c] = memo('s3a page' + k, () => canvas(W, H)); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); return [im, c]; };
-export const flat = (ctx, a, fn) => { if (a <= .003) return; if (a >= .997) return fn(ctx); const [im, c] = page('flat'); fn(c); ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
+export const flat = (ctx, a, fn) => { if (a <= .003) return; if (a >= .997) { ctx.save(); fn(ctx); return ctx.restore(); } const [im, c] = page('flat'); fn(c); ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
 
 // a layer that fades out along the line from p (still solid) to q (gone): two places that pass by in one pan
 export function feather(ctx, fn, p, q) { const [im, c] = page('feather'); c.save(); fn(c); c.restore(); c.save(); c.globalCompositeOperation = 'destination-out'; const g = c.createLinearGradient(...p, ...q); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = g; c.fillRect(-60, -60, W + 120, H + 120); c.restore(); ctx.drawImage(im, 0, 0); }
@@ -580,7 +580,7 @@ const petal = (c, x, y, r, rot, i, col) => { c.save(); c.translate(x, y); c.rota
 const BLOW = [['#ffc3d4', '#d9779a'], ['#ffe0e6', '#eba0b8'], ['#9ccf86', '#4f8a5a'], ['#ffd07a', '#d98a2e'], ['#fff1ec', '#f0b6c6']];
 const front = (u, y) => mix(-420, W + 520, u) + 150 * Math.sin(y * .0052 + 1 + u * 4) + 60 * Math.sin(y * .017 + u * 9);
 export function gust(ctx, u, fn) {
-  if (u >= 1) return fn(ctx); if (u <= 0) return; const pts = [[-80, -80]]; for (let y = -80; y <= H + 80; y += 40) pts.push([front(u, y), y]); pts.push([-80, H + 80]); ctx.save(); ctx.beginPath(); trace(ctx, pts); ctx.clip(); fn(ctx); ctx.restore();
+  if (u >= 1) { ctx.save(); fn(ctx); return ctx.restore(); } if (u <= 0) return; const pts = [[-80, -80]]; for (let y = -80; y <= H + 80; y += 40) pts.push([front(u, y), y]); pts.push([-80, H + 80]); ctx.save(); ctx.beginPath(); trace(ctx, pts); ctx.clip(); fn(ctx); ctx.restore();
   for (let i = 0; i < 150; i++) { const q = rnd(i), y = -60 + (H + 120) * ((i * .618) % 1) + 60 * Math.sin(u * 7 + i), d = (rnd(i + 40) + rnd(i + 90) - 1), x = front(u, y) + 520 * d * d * Math.sign(d) - 20; petal(ctx, x, y, 26 + 52 * q * (1 - .4 * Math.abs(d)), u * (9 + 8 * q) * (i % 2 ? 1 : -1) + i, i, BLOW[i % 5]); }
 }
 

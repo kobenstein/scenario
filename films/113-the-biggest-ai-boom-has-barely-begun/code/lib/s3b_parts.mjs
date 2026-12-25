@@ -20,7 +20,7 @@ export const clipTo = (ctx, path, fn) => { ctx.save(); ctx.beginPath(); typeof p
 export const lampLight = (ctx, x, y, r, o) => { ctx.save(); ctx.globalAlpha *= o.a; ctx.fillStyle = o.col; ctx.beginPath(); trace(ctx, FULL); ctx.rect(-80, -80, W + 160, H + 160); ctx.fill('evenodd'); ctx.restore(); spot(ctx, x, y, r, o); };
 // a second page: a whole picture that has to fade or bend as one thing is painted here first
 const page = (n) => memo('s3b-page' + n, () => canvas(W, H));
-export const asOne = (ctx, a, fn, n = 0) => { if (a <= .002) return; if (a >= .998) return fn(ctx); const [im, c] = page(n); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); c.setTransform(ctx.getTransform()); fn(c); c.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
+export const asOne = (ctx, a, fn, n = 0) => { if (a <= .002) return; if (a >= .998) { ctx.save(); fn(ctx); return ctx.restore(); } const [im, c] = page(n); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); c.setTransform(ctx.getTransform()); fn(c); c.restore(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
 // the camera flies so that the spot a of picture A becomes the spot b of picture B; A grows k times. hole(c, e) = the outline (px of A) through which B is seen; at e = 1 it is wider than the picture.
 // far = size of B at the start: it lies behind the hole and grows less than the hole does; far 0 = B is a flat thing in A, 1/k of its size, and takes its place there while e goes from 0 to melt
 export function through(ctx, e, dA, dB, { a, b, k, hole, far = .84, melt = 0, over = null }) {

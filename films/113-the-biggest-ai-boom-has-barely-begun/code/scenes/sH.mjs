@@ -14,7 +14,7 @@ export default () => {
   const soft = (x) => .55 * s2(x) + .45 * q4(x);         // when a whole picture moves: a pure quart is faster than the eye can follow
   const nextPage = () => memo('nextPage', () => canvas(W, H));      // scratch canvas for the picture that comes
   // a figure fades as one flat layer: its legs must not shine through the coat
-  const fade = (ctx, a, fn) => { if (a <= 0) return; if (a >= 1) return fn(ctx); const [im, b] = memo('fadePage', () => canvas(W, H)); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, W, H); fn(b); ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
+  const fade = (ctx, a, fn) => { if (a <= 0) return; if (a >= 1) { ctx.save(); fn(ctx); return ctx.restore(); } const [im, b] = memo('fadePage', () => canvas(W, H)); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, W, H); fn(b); ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(im, 0, 0); ctx.restore(); };
 
   // H.01 · night harbour: only a sliver of the sun is up, the fine circle shows how big it will be
   const line1 = () => S.word('THE BIGGEST AI BOOM', 194, P.cream, { gap: [18, rgba(sky, .8)] }, sh(0, 30, 0, -120, '#ffdf9c', .55)), line2 = () => S.word('HAS BARELY BEGUN', 194, '#ffcf48', { gap: [18, rgba('#0d1848', .8)] }, sh(0, 20, 0, -90, '#fff0ae', .8), sh(0, -150, 0, -60, '#f0a83a', .5)), hot = () => S.word('HAS BARELY BEGUN', 194, '#fff3c0', { key: 'hot' });

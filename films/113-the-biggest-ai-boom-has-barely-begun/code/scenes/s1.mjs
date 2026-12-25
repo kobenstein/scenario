@@ -279,7 +279,7 @@ const RIPS = memo('ripLine', () => { const r = prng(77), o = []; for (let i = 0;
 const P11 = { z: 2.05, C: (ctx) => { const b = sfBox(ctx); return [b.c[0] + 74, b.c[1] + 26]; } };
 // fn on a sheet of its own, laid over the picture with alpha a
 function veil(ctx, a, fn) {
-  if (a <= 0) return; if (a >= 1) return fn(ctx); const { width: w, height: h } = ctx.canvas, [c2, x2] = memo('s1veil' + w, () => canvas(w, h)); x2.save(); x2.setTransform(1, 0, 0, 1, 0, 0); x2.clearRect(0, 0, w, h); x2.setTransform(ctx.getTransform()); fn(x2); x2.restore();
+  if (a <= 0) return; if (a >= 1) { ctx.save(); fn(ctx); return ctx.restore(); } const { width: w, height: h } = ctx.canvas, [c2, x2] = memo('s1veil' + w, () => canvas(w, h)); x2.save(); x2.setTransform(1, 0, 0, 1, 0, 0); x2.clearRect(0, 0, w, h); x2.setTransform(ctx.getTransform()); fn(x2); x2.restore();
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= a; ctx.drawImage(c2, 0, 0); ctx.restore();
 }
 function strikePage(ctx, t, s) {

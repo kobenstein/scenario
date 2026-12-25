@@ -79,9 +79,16 @@ export async function build({ scenes = SCENES, missing = true } = {}) {
 
   // Three sheets: one moment, the sum of several, the finished frame. Each is emptied with reset(): a sheet that is only painted over keeps every picture that was ever taken from it, 8 MB a frame
   const [now, nowPen] = canvas(W, H), [sum, sumPen] = canvas(W, H), [done, donePen] = canvas(W, H);
+  // And a fourth for a picture that takes part in a turn: it is finished there, then laid into the frame in one go. Painted layer by layer through a stencil, each layer would leave a trace along the edge, together a bright hairline
+  const [page, pagePen] = canvas(W, H);
+  const asOnePiece = (shot, t) => (ctx) => {
+    if (ctx !== nowPen) return picture(ctx, shot, t);      // the turn has a sheet of its own for this one
+    pagePen.reset(); pagePen.setTransform(ctx.getTransform()); picture(pagePen, shot, t);
+    ctx.save(); ctx.resetTransform(); ctx.drawImage(page, 0, 0); ctx.restore();
+  };
   const paint = (t) => {
     const { s: shot, A: leaving } = live(t); nowPen.reset(); nowPen.fillStyle = NIGHT; nowPen.fillRect(0, 0, W, H); nowPen.save();
-    if (leaving) { const { fn, t0, dur } = leaving.tr; fn(nowPen, clamp((t - t0) / dur), (ctx) => picture(ctx, leaving, t), (ctx) => picture(ctx, leaving.next, t), t, leaving.h); } else picture(nowPen, shot, t);
+    if (leaving) { const { fn, t0, dur } = leaving.tr; fn(nowPen, clamp((t - t0) / dur), asOnePiece(leaving, t), asOnePiece(leaving.next, t), t, leaving.h); } else picture(nowPen, shot, t);
     nowPen.restore();
   };
   const breathing = (ctx, t, a = 1) => {
