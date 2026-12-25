@@ -4,12 +4,13 @@ import { lampToSun, morning } from '../lib/hook_morning.mjs';
 import { runwayToLever } from '../lib/hook_lever.mjs';
 import { complaints, intoTheBox } from '../lib/hook_office.mjs';
 import { outOfTheWindow, tenOverYou } from '../lib/hook_stack.mjs';
-import { eyeCloses, ringToWreath, sleep, yard, year } from '../lib/hook_year.mjs';
+import { atTheWreath, ringToWreath } from '../lib/hook_wreath.mjs';
+import { eyeCloses, sleep, year } from '../lib/hook_year.mjs';
 
 export default () => [
   { id: 'H.01', draw: sleep, out: eyeCloses },
   { id: 'H.02', draw: year, out: ringToWreath },
-  { id: 'H.03', draw: yard, out: machineToGrille },
+  { id: 'H.03', draw: atTheWreath, out: machineToGrille },
   { id: 'H.04', draw: dropOff, out: lampToSun },
   { id: 'H.05', draw: morning, out: outOfTheWindow },
   { id: 'H.06', draw: tenOverYou },

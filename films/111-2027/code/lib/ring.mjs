@@ -69,6 +69,21 @@ export function ringLight(ctx, x, y, r, strength) {
   ctx.restore();
 }
 
+/** Clips to a sector round the origin, in turns from January (the top) clockwise */
+export function sector(c, from, to) {
+  if (to - from >= 1) return;
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.arc(0, 0, 800, (from - 0.25) * TURN, (to - 0.25) * TURN);
+  c.closePath();
+  c.clip();
+}
+
+/** The cyan years inside the ring (its radius = 500 units), count = how many of them are there */
+export function yearsInside(c, count, fresh = () => 0) {
+  for (let i = 0; i < Math.ceil(count); i++) yearLine(c, LAYER.first - i * LAYER.step - LAYER.width / 2, LAYER.width, i, { alpha: clamp(count - i), fresh: fresh(i) });
+}
+
 /**
  * The ring that stands like a gate. (x, y) = its middle, r = its outer radius in px.
  * gold 0..1 = how much of the band is there, from a glowing line (0) to the whole band (1) · marks 0..1 = strokes and month names
@@ -79,10 +94,7 @@ export function yearRing(ctx, x, y, r, { gold = 1, marks = 1, years = 0, fresh =
   scaled(ctx, x, y, r / 500, (c) => {
     if (squash !== 1) c.scale(1, squash);
     ringLight(c, 0, 0, 500, glow);
-    for (let i = 0; i < Math.ceil(years); i++) {
-      const [outer, there] = [LAYER.first - i * LAYER.step, clamp(years - i)];
-      yearLine(c, outer - LAYER.width / 2, LAYER.width, i, { alpha: there, fresh: fresh(i) });
-    }
+    yearsInside(c, years, fresh);
     if (gold < 1) {
       // still only a line of light: it lies where the outer edge will be and grows inwards
       const wide = mix(13, 500 - INNER, gold);

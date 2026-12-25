@@ -55,10 +55,13 @@ const spinning = () => art('turbine blur', SIZE, SIZE, (c) => {
   }
 }, 2);
 
-const spinner = () => art('turbine hub', 280, 280, (c) => {
+const hub = () => art('turbine hub', 280, 280, (c) => {
   c.translate(140, 140);
   form(c, hoop(0, 0, 124, 0.1), P.c4, orbIn(0, 0, 126, P.c5, 0.9), orb(-22, -30, 120, P.c2, 0.95), orb(-34, -46, 62, P.c0, 0.9));
-  // the white spiral that every engine has: it shows how fast it turns
+}, 2);
+/** The white spiral that every engine has on its hub: it shows how fast it turns */
+const spiral = () => art('turbine spiral', 280, 280, (c) => {
+  c.translate(140, 140);
   const steps = 60;
   const line = Array.from({ length: steps + 1 }, (_, i) => {
     const share = i / steps;
@@ -67,6 +70,14 @@ const spinner = () => art('turbine hub', 280, 280, (c) => {
   const at = ({ angle, radius }, more) => [(radius + more) * Math.cos(angle), (radius + more) * Math.sin(angle)];
   form(c, [...line.map((point) => at(point, point.half)), ...line.toReversed().map((point) => at(point, -point.half))], P.c0);
 }, 2);
+/** The hub stands still in the light, only its spiral turns */
+function drawHub(c, turn) {
+  c.drawImage(hub(), -140, -140, 280, 280);
+  c.save();
+  c.rotate(turn);
+  c.drawImage(spiral(), -140, -140, 280, 280);
+  c.restore();
+}
 
 const cowling = () => art('turbine cowling', SIZE, SIZE, (c) => {
   form(c, hoop(MID, MID, 500, TIP), '#0d4a66', sh(MID + 370, MID + 380, MID - 20, MID - 40, P.c5, 0.95), sh(MID - 360, MID - 400, MID + 110, MID + 120, P.c2, 0.85));
@@ -110,10 +121,7 @@ export function turbine(ctx, x, y, r, { turn = 0, blur = 0.35, lit = 1, squash =
     c.restore();
     if (lit < 1) form(c, hoop(0, 0, TIP + 4, 0.1), rgba('#041526', 0.78 * (1 - lit)));
     c.drawImage(cowling(), -MID, -MID, SIZE, SIZE);
-    c.save();
-    c.rotate(turn);
-    c.drawImage(spinner(), -140, -140, 280, 280);
-    c.restore();
+    drawHub(c, turn);
     if (lit < 1) form(c, hoop(0, 0, 500, 0.1), rgba('#041526', 0.35 * (1 - lit)));
     if (lit > 0) halo(c, 0, 0, 430, P.c1, 0.42 * lit, { grain: 0.5 });
   }, lean);
@@ -138,10 +146,7 @@ export function turbineInto(ctx, [x, y], [ax, ay], [bx, by], { turn = 0, blur = 
   ctx.drawImage(spinning(), -MID, -MID, SIZE, SIZE);
   ctx.restore();
   ctx.drawImage(cowling(), -MID, -MID, SIZE, SIZE);
-  ctx.save();
-  ctx.rotate(turn);
-  ctx.drawImage(spinner(), -140, -140, 280, 280);
-  ctx.restore();
+  drawHub(ctx, turn);
   ctx.restore();
   if (lit > 0) halo(ctx, x, y, r * 1.5, P.c2, 0.5 * lit);
 }

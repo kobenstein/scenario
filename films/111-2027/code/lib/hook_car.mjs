@@ -1,15 +1,15 @@
 // H.04 · your car from the front. Its single wiper sweeps the windscreen like the hand of a clock, and with every stroke it sweeps the whole season away.
 import { art, at, blob, circlePts, clamp, form, halo, limb, lin, mix, osc, P, personF, prng, rgba, s2, scaled, sh, type } from '../../../../bausatz/index.mjs';
 import { BOARD, HORIZON, monthOn, seasonOf, showPlace, WINDOWS } from './hook_school.mjs';
-import { DISC, running, yard, yardCamera } from './hook_year.mjs';
+import { atTheWreath, frontView, running, TURBINE } from './hook_wreath.mjs';
 import { turbine } from './machine.mjs';
-import { timesOf, zoomBetween } from './passage.mjs';
+import { smooth, timesOf, zoomBetween } from './passage.mjs';
 import { CAST, childF, childHead } from './people.mjs';
 import { sailing } from './trees.mjs';
 import { snow, wreath } from './winter.mjs';
 
 // ── the car, in centimetres. Origin on the road under its middle, y upwards negative ──
-export const GRILLE = { x: 0, y: -66, r: 28 };
+export const GRILLE = { x: 0, y: -66, r: 29 }; // r = of the wreath round it
 export const LAMP = { x: 68, y: -71, r: 14.5 };
 const PIVOT = [0, -105.5]; // of the wiper
 const REACH = 57;
@@ -195,9 +195,9 @@ export function carFront(ctx, x, y, k, index, t, { lamps = 1, turn = 0, blur = 0
     }
     c.restore();
     c.drawImage(shell(), -108, -184, 216, 192);
-    turbine(c, GRILLE.x, GRILLE.y, GRILLE.r, { turn, blur, lit, glow: 0.35 });
+    turbine(c, GRILLE.x, GRILLE.y, (GRILLE.r * TURBINE) / 500, { turn, blur, lit, glow: 0.35 });
     if (p.winter) {
-      wreath(c, GRILLE.x - 0.7, GRILLE.y, 14.35, { snowy: 1, sway: osc(t, 0.4, 0, 2) });
+      wreath(c, GRILLE.x, GRILLE.y, GRILLE.r, { sway: osc(t, 0.4, 0, 2) });
       c.drawImage(snowCap(), -108, -184, 216, 192);
     }
     for (const side of [-1, 1]) {
@@ -336,13 +336,11 @@ export const machineToGrille = {
     if (u === 0) return before(ctx);
     if (u > 0.985) return after(ctx);
     const deepest = 0.36;
-    const deep = { x: 1080, y: 800, r: 1400 }; // nothing but blades and the upper half of the wreath
+    const deep = { x: 1080, y: 800, r: 1500 }; // nothing but blades and the upper half of the wreath
     if (u < deepest) {
-      const cam = yardCamera(t, s);
+      const rest = frontView(t, s);
       const share = s2(u / deepest);
-      const { x, y, r } = zoomBetween({ x: DISC.x * cam.s + cam.x, y: DISC.y * cam.s + cam.y, r: DISC.r * cam.s }, deep, share);
-      const size = r / DISC.r;
-      yard(ctx, t, s, { cam: { s: size, x: x - DISC.x * size, y: y - DISC.y * size }, straight: share });
+      atTheWreath(ctx, t, s, { view: { ...zoomBetween(rest, deep, share), yaw: rest.yaw * (1 - smooth(0, 0.8 * deepest, u)) }, haze: 1 - share });
     } else {
       const next = timesOf(s, 'H.04', 'H.05');
       const end = carView(t, next);

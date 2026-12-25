@@ -116,7 +116,7 @@ function school(c, p) {
     q.closePath();
   }, '#33285f', orb(600, 470, 54, p.window, p.winter ? 1 : 0.5), sh(0, 664, 0, 560, '#1a1440', 0.6));
   form(c, (q) => q.rect(597.5, 500, 5, 160), trimDark);
-  if (p.winter) wreath(c, 600, 560, 26, { snowy: 1 });
+  if (p.winter) wreath(c, 600, 560, 26);
   for (const [x, w, y] of [[534, 132, 654], [522, 156, 664]]) form(c, (q) => q.rect(x, y, w, 12), trim, sh(0, y + 14, 0, y + 2, trimDark, 0.7));
 }
 
