@@ -3,11 +3,13 @@ import { asked, boss, zeroTurnsChair } from '../lib/s4_boss.mjs';
 import { cooler, intoTheBottle } from '../lib/s4_cooler.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
 import { blossomOpens, lost } from '../lib/s4_lost.mjs';
+import { alongTheLight, sheetTips, survey } from '../lib/s4_survey.mjs';
 
 export default () => [
   { id: '4.01', pre: 1.4, draw: lost, out: blossomOpens }, // with 4.02
   { id: '4.04', pre: 0.76, draw: hall, fromClip: blossomCloses, out: zeroTurnsChair }, // with 4.05
   { id: '4.06', draw: boss, out: intoTheBottle },
-  { id: '4.07', draw: cooler },
+  { id: '4.07', draw: cooler, out: alongTheLight },
+  { id: '4.08', draw: survey, out: sheetTips }, // with 4.09 and 4.10
   { id: '4.11', draw: asked }, // with 4.12 and 4.13
 ];
