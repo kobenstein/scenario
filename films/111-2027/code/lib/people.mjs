@@ -1,0 +1,120 @@
+// Who is who in this film, and the first grader. Yellow is you, orange is Kyle, nobody else wears these two colours.
+import { blob, dress, form, limb, LOOK, mixHex, orb, P, personF, rrPts, scaled, sh, type } from '../../../../bausatz/index.mjs';
+import { headF } from '../../../../bausatz/person-parts.mjs';
+
+export const CAST = {
+  you: LOOK.yellow,
+  kyle: dress('orange', 'light', { hair: '#3b2418', jaw: 1.08 }),
+  clark: dress(['#125e66', '#9fe9dc', '#07303a'], 'light', { hair: '#2b1c22' }),
+  brown: dress(['#5b2450', '#ffc3a4', '#2a0f2b'], 'light', { hair: '#1d1322', jaw: 1.03 }),
+  weber: dress(['#d3daee', '#ffffff', '#7682b2'], 'light', { hair: '#aab2cf' }),
+  rebecca: dress(['#74afe2', '#e8f7ff', '#335f95'], 'light', { hair: '#4a2c1c', jaw: 0.9 }),
+  kaia: dress(['#9a89da', '#f0e8ff', '#4c3d8e'], 'tan', { hair: '#2a1a2e', jaw: 0.9 }),
+  child: dress(['#5cc89d', '#deffee', '#1f6c59'], 'tan', { hair: '#3a2118', jaw: 0.94 }),
+  dark: dress(['#18204f', '#ffd9a0', '#0a0e2c'], 'brown'),
+};
+
+const PACK = { body: '#6a58c9', light: '#cfc5ff', dark: '#2f2476' };
+
+/** Her schoolbag from behind, about the width of her back plus a hand on each side. Origin between the shoulder blades, units of the body (1000 = height of a grown-up) */
+function schoolbag(c, { l = 1, r = 1, label = true } = {}) {
+  // straps and handle
+  form(c, (q) => {
+    q.roundRect(-46, -226, 92, 60, 28);
+    q.roundRect(-28, -208, 56, 34, 15);
+  }, PACK.dark);
+  form(c, (q) => blob(q, rrPts(-190, -190, 380, 420, 132)), PACK.body,
+    sh(0, 250, 0, -20, PACK.dark, 0.85), sh(-196, -40, -70, 10, PACK.light, 0.95 * l), sh(196, -40, 84, 10, PACK.light, 0.7 * r), orb(-40, -130, 200, PACK.light, 0.35));
+  // the flap ends in an arch, two bright straps hold it
+  form(c, (q) => {
+    q.moveTo(-176, 34);
+    q.bezierCurveTo(-120, 78, 120, 78, 176, 34);
+    q.lineTo(176, 46);
+    q.bezierCurveTo(120, 92, -120, 92, -176, 46);
+    q.closePath();
+  }, PACK.dark);
+  for (const side of [-1, 1]) {
+    form(c, (q) => q.roundRect(side * 98 - 13, -52, 26, 168, 9), P.c1, sh(0, 130, 0, 20, P.c3, 0.7));
+    form(c, (q) => q.roundRect(side * 98 - 20, 58, 40, 34, 8), P.c0);
+  }
+  if (label) {
+    form(c, (q) => q.arc(0, -34, 70, 0, 7), P.cream, sh(70, 34, -20, -40, '#b9b2d6', 0.8));
+    type(c, '1', 0, 6, { size: 118, font: 'sans', weight: 800, align: 'center', color: PACK.dark });
+  }
+}
+
+/** Two plaits. They follow every movement a little late: sway −1 … 1 */
+function plait(c, look, side, { sway = 0, l = 1, r = 1, long = 1 } = {}) {
+  const x = side * 58;
+  const points = [[x, 4], [x + side * 30 + sway * 6, 34 * long], [x + side * 34 + sway * 18, 84 * long], [x + side * 24 + sway * 30, 128 * long]];
+  const outline = limb(points, [15, 25, 22, 5]);
+  form(c, outline, look.hair, sh(x - 40, 60, x + 4, 60, mixHex(look.hair, look.coat[1], 0.5), 0.9 * l), sh(x + 62, 60, x + 18, 60, mixHex(look.hair, look.coat[1], 0.5), 0.8 * r));
+  form(c, (q) => q.ellipse(x + side * 7, 12, 14, 10, 0, 0, 7), P.c1);
+}
+
+/**
+ * The first grader. (x, y) = between her feet, h = her height in px. Like personF, but with the proportions of a six-year-old: big head, short legs.
+ * bag: 1 = the huge schoolbag on her back · sway −1 … 1 = how the plaits swing · everything else goes to personF
+ */
+export function childF(ctx, x, y, h, { t = 0, back = 1, bag = 1, turn = 0, nod = 0, sway = Math.sin(t * 2.1) * 0.35, l = 1, r = 1, look = CAST.child, lean = 0, ph = 0, amp = 0, ...rest } = {}) {
+  const [wide, tall] = [h / 850, h / 1130]; // the body is stout: broader than high compared with a grown-up
+  const swing = amp * Math.sin(2 * Math.PI * ph);
+  scaled(ctx, x, y, 1, (c) => {
+    c.save();
+    c.scale(wide / tall, 1);
+    personF(c, 0, 0, 1000 * tall, { t, back, short: 1, look, l, r, lean, ph, amp, shade: 0.5, ...rest });
+    c.restore();
+    const neck = -812 * tall;
+    const shift = (lean - 11 * swing) * wide;
+    if (bag && back) scaled(c, shift, -640 * tall, h / 1000, (q) => schoolbag(q, { l, r }));
+    if (bag && !back) {
+      for (const side of [-1, 1]) form(c, limb([[side * 82 * wide + shift, neck + 34 * tall], [side * 92 * wide + shift, neck + 210 * tall]], [13 * wide, 12 * wide]), PACK.dark);
+    }
+    scaled(c, shift, neck - 92 * wide, wide * 1.42, (q) => {
+      if (!back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
+      headF(q, look, 'short', turn, nod, { l, r, back });
+      if (back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
+    });
+  });
+}
+
+/**
+ * Head and shoulders of somebody in a car or behind a window, looking to the right. (x, y) = the middle of the head, h = the height of that person if they stood.
+ * plaits: the first grader · flip: looks to the left
+ */
+export function bust(ctx, x, y, h, look, { hair = 'short', nod = 0, turn = 1, l = 0.6, r = 1, flip = false, plaits = false, big = 1 } = {}) {
+  scaled(ctx, x, y, h / 1000, (c) => {
+    const [coat, coatLit, coatDark] = look.coat;
+    form(c, (q) => blob(q, [[-34, 62], [38, 70], [82, 108], [104, 200], [108, 420, 1], [-118, 420, 1], [-112, 190], [-84, 96]], { k: 0.2 }), coat,
+      sh(-120, 300, 20, 220, coatDark, 0.75), sh(118, 160, 36, 190, coatLit, r), sh(0, 50, 0, 150, coatLit, 0.4 * r));
+    scaled(c, 0, 0, big, (q) => {
+      if (plaits) plait(q, look, -1, { l, r, sway: nod });
+      headF(q, look, hair, turn, nod, { l, r });
+    });
+  }, 0, flip);
+}
+
+/** You with a mug of coffee, seen from the front */
+export function mug(c, x, y, size, { steam = 0, t = 0 } = {}) {
+  scaled(c, x, y, size / 100, (q) => {
+    q.save();
+    q.lineWidth = 12;
+    q.strokeStyle = P.cream;
+    q.beginPath();
+    q.arc(46, -4, 22, -1.4, 1.4);
+    q.stroke();
+    q.restore();
+    form(q, (p) => p.roundRect(-44, -48, 88, 96, 14), P.cream, sh(50, 10, -10, 0, '#a59fc6', 0.9), sh(-46, 0, -12, 0, '#ffffff', 0.9));
+    form(q, (p) => p.ellipse(0, -46, 44, 10, 0, 0, 7), '#5a3218');
+    if (steam) {
+      for (const side of [-1, 1]) {
+        const wave = (i) => 9 * Math.sin(i * 0.9 + t * 2.4 + side);
+        const line = Array.from({ length: 7 }, (_, i) => [side * 15 + wave(i), -58 - i * 17]);
+        q.save();
+        q.globalAlpha *= 0.4 * steam;
+        form(q, limb(line, [2, 6, 8, 8, 6, 4, 1]), P.cream);
+        q.restore();
+      }
+    }
+  });
+}

@@ -1,0 +1,13 @@
+// Film 111 · AI Insiders: 2027 Will Feel Like 10 Years. The plan of its pictures: docs/MOTION.md, the pictures themselves: scenes/
+//   node ../../../bausatz/render.mjs --snap H.02,H.12 --scale .5 --sheet /tmp/bogen.jpg
+//   CLIP_FRAMES=/tmp/clips node --expose-gc ../../../bausatz/render.mjs --out film.mp4 --jobs 4
+import { createFilm } from '../../../bausatz/index.mjs';
+
+export const build = () => createFilm({
+  dir: import.meta.url,
+  chunks: ['hook', 's1', 's2', 's3', 's4', 's5', 's6'],
+  // C1 is only a slide in the original, so station 1 draws it (row 1.35) and only its sound is real
+  clips: {
+    C2: { row: '2.12' }, C3: { row: '2.36' }, C4: { row: '3.11' }, C6: { row: '4.03' }, C7: { row: '5.05' }, C8: { row: '5.22' },
+  },
+});
