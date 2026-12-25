@@ -1,5 +1,11 @@
 // scenes/sH.mjs · film 113 · the hook, H.01 to H.35 (0:00 to 1:42). Places and things: lib/sH_parts.mjs; here only what happens when.
-import { W, H, P, q4, s2, xo, c3o, c3i, bk, at, osc, glide, lin, mix, clamp, rgba, form, sh, halo, orb, blob, circlePts, limb, stage, layer, type, scaled, personF, personS, personT, STRIDE, memo, canvas, freeze } from '../lib/kit.mjs';
+import {
+  H, STRIDE, W, P,                                          // sizes and colours
+  at, bk, c3i, c3o, clamp, glide, lin, mix, osc, q4, s2, xo,      // time
+  blob, circlePts, form, limb, orb, rgba, sh, halo,         // shapes and light
+  canvas, freeze, layer, memo, scaled, stage,               // sheets and space
+  personF, personS, personT, type,                          // people and words
+} from '../lib/kit.mjs';
 import { WHO } from '../lib/props.mjs';
 import * as S from '../lib/sH_parts.mjs';
 
@@ -183,40 +189,74 @@ export default () => {
       for (let i = 0; i < 22; i++) { const v = (i + .5) / 22, w = 30 + 46 * S.rnd(i + 3), X1 = x0 + v * q.w + 14 * Math.sin(t * 1.3 + i * 2); ctx.fillStyle = rgba(i % 3 ? '#fff1cf' : '#d9b6e8', .5 + .3 * Math.sin(t * 3 + i * 1.7)); ctx.beginPath(); S.lens(ctx, X1, Y + 3 + 9 * S.rnd(i + 40), w, 3); ctx.fill(); } }
     S.rowboat(ctx, x, Y, k, { t, row: st, view: 'side', light: .9 });
     const A = [x + 206 * k, Y - 82 * k], B = [x0 + 46, Y - 128 + bob], sag = 16 + 46 * (1 - pull); ctx.save(); ctx.lineCap = 'round'; for (const [w, col, d] of [[13, '#4a2a3c', 2], [8, '#f0c886', 0]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(A[0], A[1] + d); ctx.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 2 * sag + d, B[0], B[1] + d); ctx.stroke(); for (const j of [-13, 0, 13]) { ctx.beginPath(); ctx.moveTo(B[0] - 6, B[1] + j + d); ctx.lineTo(B[0] + 66, B[1] + j - 7 + d); ctx.stroke(); } } ctx.restore(); };
+  // Where everything is while the microphone flies: straight up out of the hall (H.15), then the camera tips over its nose and we look down the track into a hole in the clouds (H.16),
+  // then the day comes and the track lies down as a line of months (H.17), the big rocket passes, and the last stretch of the line sinks onto one single day on the water (H.18)
+  const flight = (t, s) => {
+    const said = Object.fromEntries(['podcasts', 'artificial', 'early', 'year', 'later', 'Spotify', 'own', 'shut', 'next'].map((word) => [word, s.w(word)])), launch = GO(s), [h16, h17, h18] = [16, 17, 18].map((n) => s.r(`H.${n}`));
+    const { podcasts, early, year, later, own, shut, next } = said, keys = (...stops) => glide(t, stops), ease = (from, to) => q4(lin(from, to, t)), smooth = (from, to) => s2(lin(from, to, t));
+    const over = ease(h16 - .44, early - .06), tilt = over * (1 - ease(h17 - .10, year + .26)), stay = over * (1 - ease(year - .10, later + .06)), swing = ease(h17 - .12, year + .3), drift = lin(early, h17 + .4, t), pad = padAt(t, s);
+    const size = keys([launch - .05, pad[2]], [podcasts + .1, .62], [h16 - .45, .64], [early, 1.24], [h17, 1.32], [later, .40], [own + .3, .40], [h18 + .48, .44], [h18 + 1.5, .44]);
+    const outside = keys([launch - .05, pad.slice(0, 2)], [podcasts + .1, [1330, 500]], [h16 - .45, [1322, 476]], [h17, [1322, 476]], [year + .2, [1530, 322]], [own + .3, [1550, 300]], [h18 + .48, [1330, LINE]], [h18 + 1.5, [1290, LINE]]);
+    // from behind the nose: the head of the microphone holds the middle, so its foot, where the sound comes out, hangs one length away from it
+    const head = keys([h16 - .45, [1322, 151]], [early, [1446, 262]], [h17, [1440, 256]], [year + .26, [1640, 300]]), length = 508 * size * (1 + .1 * tilt) * Math.cos(tilt * Math.PI / 2), lean = swing * Math.PI / 2;
+    const foot = [mix(outside[0], head[0] - length * Math.sin(lean), tilt), mix(outside[1], head[1] + length * Math.cos(lean), tilt)], gate = S.tipOver(over, drift).at(S.HOLE), hole = [mix(foot[0], gate[0], s2(lin(0, .22, over))), gate[1]], depth = Math.hypot(hole[0] - foot[0], hole[1] - foot[1]);
+    const course = lean + Math.PI / 2, bow = keys([h17, 0], [year + .3, 250], [own + .3, 250], [h18 + .48, 0]);
+    // Seen from above, the track is a straight line down to its hole. When the day comes, its near end lies down first; the far end stays in the hole until the light has passed it
+    const sunk = (d) => { if (over <= 0 || Math.max(tilt, stay) <= 0) return [0, 0]; return [mix(Math.min(1, d / depth), 1 - 270 / (270 + d), tilt), t < h17 - .1 ? 1 : mix(tilt, stay, d / (d + 330))]; };
+    const track = (d) => { const flat = [foot[0] + d * Math.cos(course), foot[1] + d * Math.sin(course) + bow * (d / 1500) ** 2], [far, share] = sunk(d); return share > 0 ? flat.map((v, axis) => mix(v, mix(foot[axis], hole[axis], far), share)) : flat; };
+    return {
+      ...said, launch, h16, h17, h18, over, tilt, stay, swing, drift, size, foot, track, lean, scale: Math.min(1.25, size / .64), pan: pan19(t, s),
+      rise: keys([launch - .05, 0], [launch + .3, 400], [podcasts + .1, 1290], [podcasts + 1, 1400], [h16, 1540], [early, 1600]), slim: (d) => { const [far, share] = sunk(d); return 1 - far * share * s2(over * 5); },
+      shake: Math.sin(Math.PI * lin(said.Spotify, own + .7, t)), morning: lin(h17 - .08, later + .02, t), dusk: smooth(own + .30, h18 + .42), last: smooth(h18 - .1, h18 + .15),
+      silent: lin(shut + .5, shut + .62, t), hush: (d) => { const wait = .62 * (1 - d / 1350); return 1 - smooth(shut - .1 + wait, shut + .12 + wait); }, sink: lin(next + .02, next + 1.2, t) ** 2,
+    };
+  };
+  // The sky we climb into: the words hang between the clouds and we rise up to them; when the camera tips over, all of it leaves over the upper edge
+  const wordsInTheSky = (ctx, t, F) => {
+    const { podcasts, h16, over, foot, scale, size, rise } = F, wait = 620 * (h16 - podcasts), climbed = rise + glide(t, [[podcasts - .2, 0], [podcasts + .5, 330], [h16 - .8, wait - 476], [h16 + .2, wait - 336]]), up = rise - 1400;
+    const clouds = (list) => { for (const [kind, x, start, speed, big, flip] of list) { const y = (start + climbed * speed) % 1900; S.cloud(ctx, kind, x, (y + 1900) % 1900 - 360, big, flip); } };
+    ctx.save(); if (over > 0) ctx.translate(0, -1500 * over); else { ctx.translate(...foot); ctx.scale(size / .64, size / .64); ctx.translate(-1322, -476); }
+    clouds([[3, 250, 700, .22, .30, 1], [0, 900, 1500, .22, .34, -1], [1, 1700, 300, .26, .36, 1], [2, 640, 1050, .5, .58, 1], [1, 1610, 1700, .5, .60, -1], [0, 1130, 200, .5, .50, -1], [2, 40, 1560, 1.1, 1.0, 1]]);
+    S.put(ctx, night2('AI PODCASTS', 206), 104, 392 + up, { align: 'left' });
+    const shown = at(t, F.artificial - .06, .5);
+    if (shown > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 424 + up, 1100, 190); ctx.clip(); S.put(ctx, S.word('JUNE 2025', 150, '#ffcf48', {}, sh(0, 20, 0, -90, '#fff0ae', .7)), 108, 726 + up - 170 * shown, { align: 'left' }); ctx.restore(); }
+    clouds([[0, 1890, 700, 1.4, 1.05, -1], [1, 1960, 1750, 1.4, .9, 1]]); ctx.restore();
+  };
+  // One slat for every month in the air. The slipstream of the big rocket knocks them over like a fence, JUNE first; only the twelfth one stays
+  const months = (ctx, t, F, shown) => {
+    const flown = 11 * c3o(lin(F.year - .3, F.later + .3, t)); if (shown <= 0) return;
+    MON.slice(0, 12).forEach((name, i) => {
+      const edge = i % 11 === 0, lastOne = i === 11, hit = lastOne ? 0 : lin(F.Spotify + .06 + .026 * i, F.Spotify + .50 + .026 * i, t); if (hit >= 1 || flown < i - .4 || (lastOne && F.last >= 1)) return;
+      const d = 60 + 124 * (flown - i), [x, y] = F.track(d), then = F.track(d + 124), apart = Math.hypot(then[0] - x, then[1] - y), room = F.stay > 0 ? clamp(3 * apart / 124 - 1.8) : 1, alpha = shown * room * clamp(3 * (flown - i + .4)) * (1 - lin(.75, 1, hit)); if (alpha <= 0) return;
+      const to = x < 1000 ? -1 : 1, hop = hit < .5 ? 60 * Math.sin(Math.PI * clamp(2 * hit)) : 0, tall = edge ? 104 : 92;
+      ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x + 150 * to * hit * hit, y + tall + 760 * hit ** 2.4 - hop); ctx.rotate(1.9 * to * hit ** 1.6); ctx.fillStyle = P.cream; ctx.fillRect(-3, -2 * tall, 6, 2 * tall);
+      type(ctx, name, edge ? -24 : 0, edge ? 60 : 42, { font: 'inter', weight: 600, size: edge ? 54 : 34, align: edge ? 'left' : 'center', color: P.cream, sp: 1, a: lastOne ? 1 - lin(F.Spotify + .1, F.Spotify + .3, t) : 1 }); ctx.restore();
+    });
+  };
   add('H.15', {
     draw(ctx, t, s) {
-      const go = GO(s), pod = s.w('podcasts'), ai = s.w('artificial'), h16 = s.r('H.16'), early = s.w('early'), h17 = s.r('H.17'), year = s.w('year'), later = s.w('later'), spot = s.w('Spotify'), own = s.w('own'), h18 = s.r('H.18'), shut = s.w('shut'), next = s.w('next'), pan = pan19(t, s);
-      const D = glide(t, [[go - .05, 0], [go + .3, 400], [pod + .1, 1290], [pod + 1, 1400], [h16, 1540], [early, 1600]]), [px, py, ps] = padAt(t, s), down = q4(lin(h16 - .44, early - .06, t)), tilt = down * (1 - q4(lin(h17 - .10, year + .26, t))), drift = lin(early, h17 + .4, t), end16 = S.tipOver(down, drift).at(S.HOLE), stay = down * (1 - q4(lin(year - .10, later + .06, t))), hard = Math.sin(Math.PI * lin(spot, own + .7, t));
-      const [ax, ay] = glide(t, [[go - .05, [px, py]], [pod + .1, [1330, 500]], [h16 - .45, [1322, 476]], [h17, [1322, 476]], [year + .2, [1530, 322]], [own + .3, [1550, 300]], [h18 + .48, [1330, LINE]], [h18 + 1.5, [1290, LINE]]]), size = glide(t, [[go - .05, ps], [pod + .1, .62], [h16 - .45, .64], [early, 1.24], [h17, 1.32], [later, .40], [own + .3, .40], [h18 + .48, .44], [h18 + 1.5, .44]]);
-      const gap = glide(t, [[h16 - .45, 20], [h17, 20], [later, 17], [own + .3, 17], [h18 + .45, 22]]), amp0 = glide(t, [[h16 - .45, 165], [early, 215], [h17, 215], [later, 84], [own + .3, 84], [h18 + .45, 128]]), turn = q4(lin(h17 - .12, year + .3, t)), off16 = 508 * Math.cos(tilt * Math.PI / 2) * size * (1 + .1 * tilt), [hx, hy] = glide(t, [[h16 - .45, [1322, 151]], [early, [1446, 262]], [h17, [1440, 256]], [year + .26, [1640, 300]]]), nx = mix(ax, hx - off16 * Math.sin(turn * Math.PI / 2), tilt), ny = mix(ay, hy + off16 * Math.cos(turn * Math.PI / 2), tilt), th = Math.PI / 2 * (1 + turn), bow = glide(t, [[h17, 0], [year + .3, 250], [own + .3, 250], [h18 + .48, 0]]), dawn2 = lin(h17 - .08, later + .02, t);
-      const far = (d) => 1 / (1 + d / 270), side = (d) => [nx + d * Math.cos(th), ny + d * Math.sin(th) + bow * (d / 1500) ** 2], hole = [mix(nx, end16[0], s2(lin(0, .22, down))), end16[1]], deep = Math.hypot(hole[0] - nx, hole[1] - ny);
-      // seen from above the track is a straight line into the depth, down to its hole in the clouds; when the day comes its near end lies down first, the far end stays in the hole until the light has passed it
-      const lie = (d) => down <= 0 || (tilt <= 0 && stay <= 0) ? [0, 0] : [mix(Math.min(1, d / deep), 1 - far(d), tilt), t < h17 - .1 ? 1 : mix(tilt, stay, d / (d + 330))];
-      const path = (d) => { const [q, w] = lie(d), [x, y] = side(d); return w > 0 ? [mix(x, mix(nx, hole[0], q), w), mix(y, mix(ny, hole[1], q), w)] : [x, y]; }, thin = (d) => { const [q, w] = lie(d); return 1 - q * w * s2(down * 5); }, f = Math.min(1.25, size / .64), dusk = s2(lin(own + .30, h18 + .42, t)), dead = (d) => 1 - s2(lin(shut - .1 + .62 * (1 - d / 1350), shut + .12 + .62 * (1 - d / 1350), t)), off = lin(shut + .5, shut + .62, t), sink = lin(next + .02, next + 1.2, t) ** 2;
-      S.climb(ctx, glide(t, [[go, 0], [pod + .1, 640], [h16 - .45, 720], [early, 330]]));
-      // the sky we climb into: type hangs in the air between the clouds, we rise up to it; then the camera tips over the nose and all of it leaves over the upper edge
-      if (D > 0 && down < .97) { ctx.save(); if (down > 0) ctx.translate(0, -1500 * down); else { ctx.translate(nx, ny); ctx.scale(size / .64, size / .64); ctx.translate(-1322, -476); } const y = (Y, d) => Y + (D - 1400) * d, sky2 = D + glide(t, [[pod - .2, 0], [pod + .5, 330], [h16 - .8, 330 + 620 * (h16 - pod - 1.3)], [h16 + .2, 470 + 620 * (h16 - pod - 1.3)]]), stream = (L) => { for (const [k, x, y0, d, z, q] of L) S.cloud(ctx, k, x, ((y0 + sky2 * d) % 1900 + 1900) % 1900 - 360, z, q); };
-        stream([[3, 250, 700, .22, .30, 1], [0, 900, 1500, .22, .34, -1], [1, 1700, 300, .26, .36, 1], [2, 640, 1050, .5, .58, 1], [1, 1610, 1700, .5, .60, -1], [0, 1130, 200, .5, .50, -1], [2, 40, 1560, 1.1, 1.0, 1]]);
-        S.put(ctx, night2('AI PODCASTS', 206), 104, y(392, 1), { align: 'left' }); const u = at(t, ai - .06, .5); if (u > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, y(424, 1), 1100, 190); ctx.clip(); S.put(ctx, S.word('JUNE 2025', 150, '#ffcf48', {}, sh(0, 20, 0, -90, '#fff0ae', .7)), 108, y(556, 1) + 170 * (1 - u), { align: 'left' }); ctx.restore(); }
-        stream([[0, 1890, 700, 1.4, 1.05, -1], [1, 1960, 1750, 1.4, .9, 1]]); ctx.restore(); }
-      if (t < go + .7) { ctx.save(); ctx.translate(0, D); inHall(ctx, t, s); ctx.restore(); if (D > 0) { form(ctx, [[-60, D - 250], [W + 60, D - 250], [W + 60, D + 6], [-60, D + 6]], '#051527', sh(0, D + 10, 0, D - 120, '#2f7f88', .8)); } }
-      if (dawn2 < 1) S.cloudTop(ctx, t, down, lin(early - .26, early + .22, t), drift);
-      if (dawn2 > 0 && dusk < 1) { ctx.save(); ctx.globalAlpha *= 1 - dusk; S.daybreak(ctx, dawn2, (c) => S.day(c, t, { x: 60 * (h17 - t), noon: 1 })); ctx.restore(); }
-      // the timeline: one tick for every month the microphone has flown
-      // when the big rocket passes, its slipstream knocks the months over like the slats of a fence, JUNE first; only the last one stays
-      const m = 11 * c3o(lin(year - .3, later + .3, t)), tick = (i, a) => { const big = i === 0 || i === 11, q = i < 11 ? lin(spot + .06 + .026 * i, spot + .50 + .026 * i, t) : 0, d = 60 + (m - i) * 124; if (m < i - .4 || a <= 0 || q >= 1) return; const [x, y] = path(d), [x1, y1] = path(d + 124), room = stay > 0 ? clamp(Math.hypot(x1 - x, y1 - y) / 124 * 3 - 1.8) : 1, v = room * clamp((m - i + .4) * 3) * a * (1 - lin(.75, 1, q)); if (v <= 0) return; const side = x < 1000 ? -1 : 1, foot = big ? 104 : 92;
-        ctx.save(); ctx.globalAlpha *= v; ctx.translate(x + side * 150 * q * q, y + foot + 760 * q ** 2.4 - 60 * Math.sin(Math.PI * clamp(q * 2)) * (q < .5 ? 1 : 0)); ctx.rotate(side * 1.9 * q ** 1.6); ctx.fillStyle = P.cream; ctx.fillRect(-3, -2 * foot, 6, 2 * foot); const a2 = i < 11 ? 1 : 1 - lin(spot + .1, spot + .3, t); type(ctx, MON[i], big ? -24 : 0, big ? 60 : 42, { size: big ? 54 : 34, font: 'inter', weight: 600, color: P.cream, align: big ? 'left' : 'center', a: a2, sp: 1 }); ctx.restore(); };
-      const gy = glide(t, [[spot - .14, 1160], [spot + .46, -860], [own + .22, -912], [h18 + .16, -3560]]), near = lin(h17 + .25, h17 + .42, t), last = s2(lin(h18 - .1, h18 + .15, t)); S.giant(ctx, 1060, gy, t); S.exhaust(ctx, t, lin(own + .34, h18 + 1.0, t), dusk);
-      const len = mix(mix(1300, 1700, turn), 4400, tilt), run2 = 460 * (Math.min(t, h17) - go) + 285 * Math.max(0, t - h17); if (t > go) { const out = c3o(lin(go, go + .24, t)); halo(ctx, ...path(130), 420 * f, P.g2, .75 * (1 - off) * out, { grain: .25 }); S.sound(ctx, t, path, { len: len * out, gap, w: mix(5, 10, lin(7, 20, gap)), shift: run2, amp: (d) => amp0 * thin(d) * clamp(d / (60 * f + 1)) * clamp((len * out - d) / 90) * dead(d) * (1 - .4 * hard * Math.abs(Math.sin(t * 23 + d))), line: mix(2, 7, s2(lin(own + .5, shut + .4, t))) }); }
-      for (let i = 0; i < 12; i++) tick(i, i < 11 ? near : near * (last < 1 ? 1 : 0));
-      if (dusk > 0) {
-        const u = at(t, next - .04, .34, (x) => bk(x, 1.2)), x0 = nx - 60 - pan, w = s2(lin(shut + .3, next + .5, t)); S.still(ctx, t, LINE, { a: w, dx: pan }); if (w > 0) { ctx.fillStyle = rgba('#ffd978', w); ctx.fillRect(nx, LINE - 3, (W - nx + 40) * w, 7); }
-        oneDay(ctx, x0, u);
-        S.mic(ctx, nx + 40 * sink - pan, ny + 540 * sink, size, { rot: (90 + 78 * s2(lin(next, next + .9, t))) * Math.PI / 180, on: 1 - off, t }); S.still(ctx, t, LINE, { part: 1, a: w, dx: pan });
-        dates18(ctx, x0, u, last); tow19(ctx, t, s);
-      } else if (t >= go - .05) S.micOver(ctx, nx + 3.3 * lin(go + .12, go - .05, t) * Math.sin(t * 61), ny + 1.6 * lin(go + .12, go - .05, t) * Math.sin(t * 47), size, tilt, { rot: turn * Math.PI / 2 + .05 * hard * Math.sin(t * 27), t });
+      const F = flight(t, s), { launch, podcasts, h16, h17, h18, early, own, shut, next, over, size, foot, dusk, morning, silent, rise } = F;
+      S.climb(ctx, glide(t, [[launch, 0], [podcasts + .1, 640], [h16 - .45, 720], [early, 330]]));
+      if (rise > 0 && over < .97) wordsInTheSky(ctx, t, F);
+      if (t < launch + .7) { ctx.save(); ctx.translate(0, rise); inHall(ctx, t, s); ctx.restore(); if (rise > 0) form(ctx, [[-60, rise + 6], [-60, rise - 250], [W + 60, rise - 250], [W + 60, rise + 6]], '#051527', sh(0, rise + 10, 0, rise - 120, '#2f7f88', .8)); }
+      if (morning < 1) S.cloudTop(ctx, t, over, lin(early - .26, early + .22, t), F.drift);
+      if (morning > 0 && dusk < 1) { ctx.save(); ctx.globalAlpha *= 1 - dusk; S.daybreak(ctx, morning, (c) => S.day(c, t, { x: 60 * (h17 - t), noon: 1 })); ctx.restore(); }
+      S.giant(ctx, 1060, glide(t, [[F.Spotify - .14, 1160], [F.Spotify + .46, -860], [own + .22, -912], [h18 + .16, -3560]]), t); S.exhaust(ctx, t, lin(own + .34, h18 + 1.0, t), dusk);
+      if (t > launch) {      // the voice it leaves behind: a wave along the whole track, slower once the line lies there, and quiet from the far end on when the shop is shut
+        const born = c3o(lin(launch, launch + .24, t)), long = born * mix(mix(1300, 1700, F.swing), 4400, F.tilt), gap = glide(t, [[h16 - .45, 20], [h17, 20], [F.later, 17], [own + .3, 17], [h18 + .45, 22]]), loud = glide(t, [[h16 - .45, 165], [early, 215], [h17, 215], [F.later, 84], [own + .3, 84], [h18 + .45, 128]]);
+        halo(ctx, ...F.track(130), 420 * F.scale, P.g2, .75 * born * (1 - silent), { grain: .25 });
+        S.sound(ctx, t, F.track, { len: long, gap, w: mix(5, 10, lin(7, 20, gap)), shift: 460 * (Math.min(t, h17) - launch) + 285 * Math.max(0, t - h17), line: mix(2, 7, s2(lin(own + .5, shut + .4, t))), amp: (d) => loud * F.slim(d) * F.hush(d) * clamp(d / (1 + 60 * F.scale)) * clamp((long - d) / 90) * (1 - .4 * F.shake * Math.abs(Math.sin(d + 23 * t))) });
+      }
+      months(ctx, t, F, lin(h17 + .25, h17 + .42, t));
+      if (dusk > 0) {      // evening: the line of light is the water now, the microphone goes down in it, and one day is left
+        const { sink, pan } = F, calm = s2(lin(shut + .3, next + .5, t)), day = foot[0] - 60 - pan, u = at(t, next - .04, .34, (x) => bk(x, 1.2)); S.still(ctx, t, LINE, { a: calm, dx: pan });
+        if (calm > 0) { ctx.fillStyle = rgba('#ffd978', calm); ctx.fillRect(foot[0], LINE - 3, calm * (W + 40 - foot[0]), 7); }
+        oneDay(ctx, day, u); S.mic(ctx, foot[0] - pan + 40 * sink, foot[1] + 540 * sink, size, { t, on: 1 - silent, rot: Math.PI / 2 + s2(lin(next, next + .9, t)) * Math.PI * 78 / 180 });
+        S.still(ctx, t, LINE, { part: 1, a: calm, dx: pan }); dates18(ctx, day, u, F.last); tow19(ctx, t, s); return;
+      }
+      if (t < launch - .05) return; const tremble = lin(launch + .12, launch - .05, t); S.micOver(ctx, foot[0] + 3.3 * tremble * Math.sin(61 * t), foot[1] + 1.6 * tremble * Math.sin(47 * t), size, F.tilt, { t, rot: F.lean + .05 * F.shake * Math.sin(27 * t) });
     },
-    fast: (s) => [[GO(s) - .05, s.w('podcasts') + .3], [s.r('H.16') - .3, s.w('early')], [s.r('H.17') - .1, s.w('later')], [s.w('Spotify') - .2, s.w('Spotify') + .55], [s.w('own') + .2, s.r('H.18') + .3]],
+    fast: (s) => { const { launch, podcasts, h16, early, h17, later, Spotify, own, h18 } = flight(s.r('H.15'), s); return [[launch - .05, podcasts + .3], [h16 - .3, early], [h17 - .1, later], [Spotify - .2, Spotify + .55], [own + .2, h18 + .3]]; },
   });
 
   // H.19 · along the waterline: you row, and behind you on a rope you tow the question

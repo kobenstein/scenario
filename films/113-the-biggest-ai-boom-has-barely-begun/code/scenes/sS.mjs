@@ -1,5 +1,9 @@
 // scenes/sS.mjs · film 113 · the ending, S.01 to S.50 and the end card (15:56 to 18:30). Places and things: lib/sS_parts.mjs; here only what happens when.
-import { W, H, rgba, clamp, lin, mix, s2, xo, c3o, c3i, bk, ring, at, glide, form, trace, circlePts, scaled, type } from '../lib/kit.mjs';
+import {
+  W, H,                                                     // size of the picture
+  at, bk, c3i, c3o, clamp, glide, lin, mix, ring, s2, xo,   // time
+  circlePts, form, rgba, scaled, trace, type,               // shapes and words
+} from '../lib/kit.mjs';
 import { WHO } from '../lib/props.mjs';
 import { note } from '../lib/s2a_parts.mjs';
 import { harbour, rowboat } from '../lib/sH_parts.mjs';
@@ -35,18 +39,37 @@ export default (T, R) => {
     scaled(ctx, W / 2, H / 2, z, (c) => { c.translate(-x, -y); B.phoneCall(c, t, { ray: lin(w('S.05', 'simplest') + .35, w('S.05', 'is') + .1, t), hand: lin(grab - .42, grab + .02, t), lift, call: lin(call5 + .1, w('S.06', 'baker') + .1, t), her: s2(lin(w('S.06', 'baker') - .1, w('S.06', 'baker') + .42, t)) }); }); },
     // the ice grows over this picture: we have been looking through a windscreen, the car closes in around it
     out: { k: 'fn', lead: .62, dur: 1.15, fn: (ctx, u, dA, dB, t) => B.car(ctx, t, { behind: dA, cold: lin(.04, .92, u), close: s2(lin(.12, 1, u)) }) } });
-  // ── S.07 – S.09 her car: the mirror knows last year by heart, the pane ahead is frozen. A peephole, then one stroke ──
-  const a8 = R['S.08'], a9 = R['S.09'], a10 = R['S.10'], ROAD = { at: [0, 1.75, 8], d: 9.4, pitch: .012, f: 1180, cy: 566 }, road = B.cam3(ROAD), town = (ctx, C, t, o = {}) => { B.avenueSky(ctx, C, t, o); B.avenueGround(ctx, C, t); B.band(ctx, C, t, { e: 0 }); B.avenue(ctx, C, t, o); };
-  const drive = (ctx, t, o = {}) => { const r0 = a8 + .05, wipe = s2(lin(a9 - .10, a9 + .40, t)), sunny = s2(lin(a9 + .02, a9 + .62, t)); B.car(ctx, t, { behind: t > r0 ? (c) => town(c, road, t) : () => {}, rub: lin(r0, r0 + .95, t), away: t < r0 ? 1 - lin(r0 - .42, r0, t) : lin(r0 + .95, r0 + 1.35, t), wipe, melt: lin(a9 + .28, a9 + .9, t), sun: sunny, ...o }); };
-  add('S.07', { draw: (ctx, t) => drive(ctx, t),
-    // through the pane and down to the road: the houses sink, the dashes on the road grow into the weeks of a year
-    out: { k: 'fn', lead: .54, dur: 1.14, fn: (ctx, u, dA, dB, t) => { const e = s2(u), g = s2(lin(0, .75, u)), C = B.cam3(B.camMix(ROAD, WEEKS(t), e)); if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); B.car(ctx, t, { behind: (c) => { B.avenueSky(c, C, t); B.avenueGround(c, C, t, { grass: e }); B.hills(c, C, e); B.furrows(c, C, t, s2(lin(.4, 1, u))); B.band(c, C, t, { e, up: page(t) }); c.save(); c.globalAlpha *= 1 - s2(lin(.62, .98, g)); B.avenue(c, C, t, { high: 1 - g }); c.restore(); }, sun: 1 - s2(lin(.3, .95, u)), cold: 0, close: 1 - s2(lin(0, .6, u)) }); } } });
+  // ── S.07 to S.09 · her car on a winter morning. The mirror shows last year in full, the glass ahead is frozen: she rubs a peephole, then one stroke clears it ──
+  const [a8, a9, a10, a11] = [8, 9, 10, 11].map((n) => R[`S.${String(n).padStart(2, '0')}`]), street = { f: 1180, cy: 566, pitch: .012, d: 9.4, at: [0, 1.75, 8] }, ahead = B.cam3(street);
+  const winter = (c, t) => { B.avenueSky(c, ahead, t); B.avenueGround(c, ahead, t); B.band(c, ahead, t, { e: 0 }); B.avenue(c, ahead, t); };
+  add('S.07', {
+    draw(ctx, t) {
+      const rub0 = a8 + .05, rub1 = rub0 + .95, looking = t > rub0;      // before the first rub there is nothing behind the ice, and her hand is still on its way up
+      B.car(ctx, t, {
+        behind: (c) => { if (looking) winter(c, t); }, rub: lin(rub0, rub1, t), away: looking ? lin(rub1, rub1 + .4, t) : lin(rub0, rub0 - .42, t),
+        wipe: s2(lin(a9 - .10, a9 + .40, t)), melt: lin(a9 + .28, a9 + .9, t), sun: s2(lin(a9 + .02, a9 + .62, t)),
+      });
+    },
+    // out through the glass and down onto the road: the houses sink away and the dashes of the middle line grow into the weeks of a year
+    out: { k: 'fn', lead: .54, dur: 1.14, fn(ctx, u, mine, next, t) {
+      if (u <= 0 || u >= 1) return (u <= 0 ? mine : next)(ctx);
+      const dive = s2(u), sinking = s2(lin(0, .75, u)), C = B.cam3(B.camMix(street, weeksFrom(t), dive));
+      const land = (c) => {
+        B.avenueSky(c, C, t); B.avenueGround(c, C, t, { grass: dive }); B.hills(c, C, dive); B.furrows(c, C, t, s2(lin(.4, 1, u))); B.band(c, C, t, { up: standing(t), e: dive });
+        c.save(); c.globalAlpha *= s2(lin(.98, .62, sinking)); B.avenue(c, C, t, { high: 1 - sinking }); c.restore();
+      };
+      B.car(ctx, t, { behind: land, cold: 0, sun: s2(lin(.95, .3, u)), close: s2(lin(.6, 0, u)) });
+    } },
+  });
 
-  // ── S.10 one page a week: 52 weeks run to the horizon, the pages stand up one after the other ──
-  const a11 = R['S.11'], WEEKS = (t) => ({ at: [glide(t, [[a10 - .5, -1.15], [a11 + .5, -.72]]), .95, glide(t, [[a10 - .5, 7.6], [a10 + 1.2, 8.0], [a11 + .5, 8.7]])], d: 9.4, pitch: .20, f: 1420, cy: 560 }), one = w('S.10', 'one') - .10, page = (t) => (i) => { const q = one + (i ? .34 + .98 * (1 - Math.exp(-(i - 1) / 9)) : 0); return bk(lin(q, q + (i ? .40 : .46), t), 1.2); };
-  add('S.10', { draw(ctx, t) { const C = B.cam3(WEEKS(t)); B.avenueSky(ctx, C, t); B.avenueGround(ctx, C, t, { grass: 1 }); B.hills(ctx, C); B.furrows(ctx, C, t); B.band(ctx, C, t, { e: 1, up: page(t) }); },
-    // the first page comes to us and lies on her table
-    out: { k: 'fn', lead: .46, dur: .92, fn: (ctx, u, dA, dB, t) => B.handover(ctx, u, dA, dB, { qa: B.weekAt(B.cam3(WEEKS(t)), 0).box, qb: B.cam3(TABLE(t)).poly([[-.5, .004, 0], [.5, .004, 0], [.5, .004, 1.36], [-.5, .004, 1.36]]), lift: 150, start: .42 }) } });
+  // ── S.10 · one page a week: fifty-two of them lie along the road to the horizon and stand up, the first alone, then faster and faster ──
+  const firstPage = w('S.10', 'one') - .10, weeksFrom = (t) => { const x = glide(t, [[a10 - .5, -1.15], [a11 + .5, -.72]]), z = glide(t, [[a10 - .5, 7.6], [a10 + 1.2, 8.0], [a11 + .5, 8.7]]); return { f: 1420, cy: 560, pitch: .20, d: 9.4, at: [x, .95, z] }; };
+  const standing = (t) => (week) => { const [begin, lasts] = week === 0 ? [firstPage, .46] : [firstPage + 1.32 - .98 * Math.exp((1 - week) / 9), .40]; return bk(lin(begin, begin + lasts, t), 1.2); };
+  add('S.10', {
+    draw(ctx, t) { const C = B.cam3(weeksFrom(t)); for (const [paint, ...more] of [[B.avenueSky, t], [B.avenueGround, t, { grass: 1 }], [B.hills], [B.furrows, t], [B.band, t, { up: standing(t), e: 1 }]]) paint(ctx, C, ...more); },
+    // week one comes towards us and settles on her table
+    out: { k: 'fn', lead: .46, dur: .92, fn(ctx, u, mine, next, t) { const sheet = [[-.5, 0], [.5, 0], [.5, 1.36], [-.5, 1.36]].map(([x, z]) => [x, .004, z]); B.handover(ctx, u, mine, next, { start: .42, lift: 150, qa: B.weekAt(B.cam3(weeksFrom(t)), 0).box, qb: B.cam3(TABLE(t)).poly(sheet) }); } },
+  });
 
   // ── S.11 – S.15 the page on her table: what came in, what went out, what is due. She asks one thing ──
   const a12 = R['S.12'], a13 = R['S.13'], a14 = R['S.14'], a15 = R['S.15'], a16 = R['S.16'], inn = w('S.11', 'in'), outw = w('S.12', 'out'), duew = w('S.13', 'due'), tap = w('S.14', 'thing') - .02;
@@ -80,11 +103,25 @@ export default (T, R) => {
     out: { k: 'fn', lead: .50, dur: .98, fn: (ctx, u, dA, dB, t) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); const g = s2(lin(0, .74, u)), X = -260 + 2600 * g, [z, d] = cam18(t), k = cam19(t), at = (v, c) => c + (v - c) * z / k; ctx.save(); ctx.translate(140 * g, 0); without(dA)(ctx); ctx.restore(); ctx.save(); ctx.beginPath(); trace(ctx, [[-400, -60], [X, -60], [X + 20, H * .5], [X - 190, H + 60], [-400, H + 60]]); ctx.clip(); ctx.translate(-220 * (1 - g), 0); without(dB)(ctx); ctx.restore();
       scaled(ctx, W / 2, H / 2, k, (c) => { c.translate(-W / 2, -H / 2); B.loafToPhone(c, t, u, [at(770, W / 2) + 140 * g, at(700 - d, H / 2), 1.02 * z / k, -.05]); }); } } });
 
-  // ── S.19 the cake of questions gets its answers over the phone ──
-  const a21 = R['S.21'], a22 = R['S.22'], tell = w('S.19', 'tell') - .05, flip19 = [w('S.19', 'those'), w('S.19', 'cake'), w('S.19', 'messages')];
-  add('S.19', { draw(ctx, t) { scaled(ctx, W / 2, H / 2, cam19(t), (c) => { c.translate(-W / 2, -H / 2); B.cakeCall(c, t, { arm: !bare.on, ringing: lin(a19 + .48, a19 + .8, t), answered: lin(tell + .3, w('S.19', 'messages') + .35, t), swap: flip19.map((q) => s2(lin(q - .02, q + .34, t))), candle: at(t, w('S.19', 'messages') + .45, .3, s2), fly: Array.from({ length: 17 }, (_, i) => [lin(tell + i * .10, tell + .55 + i * .10, t), i]) }); }); },
-    // the whole picture is what her phone shows
-    out: { k: 'fn', lead: .50, dur: .95, fn: (ctx, u, dA, dB) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); dB(ctx); const e = s2(u), [x, y, s, r] = B.PH20, c0 = [1210, 560], k = (194 * s) / 1010 * 1.0; scaled(ctx, mix(W / 2, x, e), mix(H / 2, y, e), 1, (c) => { c.scale(mix(1, B.TURN20, e), 1); B.phoneBody(c, mix(W / 2 + 40, 44 * s, e), mix(H / 2 + 40, 97 * s, e), mix(64, 6.5 * s, e), mix(40, 10 * s, e), B.EDGE20 * s * s2(lin(.3, 1, u))); scaled(c, 0, 0, Math.exp(mix(0, Math.log(k), e)), (d) => { d.translate(-mix(W / 2, c0[0], s2(lin(0, .6, u))), -mix(H / 2, c0[1], s2(lin(0, .6, u)))); dA(d); }); if (u > .8) { c.globalAlpha *= lin(.8, 1, u); scaled(c, 0, 0, s, B.screen20); } }, r * e); if (u > .7) B.grip20(ctx, s2(lin(.7, .95, u))); } } });
+  // ── S.19 · the cake with all the questions on it gets its answers over the phone ──
+  const a21 = R['S.21'], a22 = R['S.22'], answers = w('S.19', 'tell') - .05, swaps = ['those', 'cake', 'messages'].map((word) => w('S.19', word));
+  add('S.19', {
+    draw(ctx, t) {
+      const lit = swaps[2] + .45, rises = Array.from({ length: 17 }, (_, i) => [lin(answers + .10 * i, answers + .10 * i + .55, t), i]);
+      scaled(ctx, W / 2, H / 2, cam19(t), (c) => { c.translate(-W / 2, -H / 2); B.cakeCall(c, t, { arm: !bare.on, fly: rises, swap: swaps.map((from) => s2(lin(from - .02, from + .34, t))), ringing: lin(a19 + .48, a19 + .8, t), answered: lin(answers + .3, swaps[2] + .35, t), candle: at(t, lit, .3, s2) }); });
+    },
+    // this whole picture turns out to be what stands on her phone: it shrinks into the screen, the case closes around it, a hand takes hold
+    out: { k: 'fn', lead: .50, dur: .95, fn(ctx, u, mine, next) {
+      if (u <= 0) return mine(ctx); next(ctx); if (u >= 1) return;
+      const e = s2(u), aim = s2(lin(0, .6, u)), [px, py, size, tilt] = B.PH20, to = (big, small) => mix(big, small * size, e);
+      scaled(ctx, mix(W / 2, px, e), mix(H / 2, py, e), 1, (c) => {
+        c.scale(mix(1, B.TURN20, e), 1); B.phoneBody(c, to(W / 2 + 40, 44), to(H / 2 + 40, 97), to(64, 6.5), to(40, 10), size * B.EDGE20 * s2(lin(.3, 1, u)));
+        scaled(c, 0, 0, (194 * size / 1010) ** e, (d) => { d.translate(-mix(W / 2, 1210, aim), -mix(H / 2, 560, aim)); mine(d); });
+        const swap = lin(.8, 1, u); if (swap > 0) { c.globalAlpha *= swap; scaled(c, 0, 0, size, B.screen20); }
+      }, tilt * e);
+      if (u > .7) B.grip20(ctx, s2(lin(.7, .95, u)));
+    } },
+  });
 
   // ── S.20 + S.21 the chair is taken. Outside, the plumber picks up in his van and drives on ──
   const vx = (t) => glide(t, [[a21 - .34, -2300], [a21 + .60, 250], [a21 + 1.26, 340], [a21 + 2.10, 3000]]);
@@ -110,12 +147,23 @@ export default (T, R) => {
     // the camera lifts its head: over the far edge of the table up the wall behind it
     out: { k: 'fn', lead: .46, dur: .95, fn: (ctx, u, dA, dB) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); const e = s5(u) * H, k = s2(lin(.6, 1, u)); for (const [d, y] of [[dA, e], [dB, e - H]]) { ctx.save(); ctx.translate(0, y); ctx.beginPath(); ctx.rect(-80, d === dB ? -80 : 0, W + 160, H + (d === dB ? 80 + 24 * k : 160)); ctx.clip(); d(ctx); ctx.restore(); } B.farEdge(ctx, e + 24 * k, 1 - k); } } });
 
-  // ── S.25 the five days of the week become seats for the people you used to send away ──
-  const a26 = R['S.26'], a27 = R['S.27'], gave = w('S.25', 'gave'), makes = w('S.25', 'makes'), you25 = w('S.25', 'you'), used = w('S.25', 'used');
-  add('S.25', { draw(ctx, t) { B.waiting(ctx, t, { gold: (i) => s2(lin(gave - .08 + i * .07, gave + .30 + i * .07, t)), roll: (i) => s2(lin(makes - .24 + i * .16, makes + .42 + i * .16, t)), sit: (i) => lin(makes + .30 + i * .16, makes + .78 + i * .16, t), flip: s2(lin(you25 - .30, you25 + .04, t)), open: s2(lin(used + .06, used + .64, t)), step: lin(used + .16, used + .96, t) }); },
-    // the camera looks down at the table in front of them: six heads, six rolls
-    out: { k: 'fn', lead: .48, dur: .94, fn: (ctx, u, dA, dB, t) => { if (u <= 0) return dA(ctx); if (u >= 1) return dB(ctx); const e = s2(u); ctx.save(); ctx.translate(0, -.6 * H * e); dA(ctx); ctx.restore(); ctx.save(); ctx.translate(0, (H + 90) * (1 - e)); ctx.beginPath(); ctx.rect(-80, 0, W + 160, H + 120); ctx.clip(); B.tray26(ctx, t, { six: 0, num: 0 }); form(ctx, B.R4(-80, 0, W + 160, 12 * (1 - e)), '#d9fff0'); ctx.restore();
-      [0, 1, 2, 3, 4, 5].forEach((i) => { const k = [1, 4, 2, 5, 3, 6][i], g = s2(lin(.02 + i * .03, .82 + i * .03, u)), h = B.LAP25[i], p = B.ROLL26(k); if (u > .02) B.banded(ctx, mix(h[0], p[0], g), mix(h[1], p[1], g) - 120 * Math.sin(Math.PI * g), B.TRAY[2] * .068 * mix(.10 + .6 * s2(lin(.02, .20, u)), 1, g), k); }); } } });
+  // ── S.25 · the five days of the week fold into seats, and the people you used to send away sit down on them ──
+  const a26 = R['S.26'], a27 = R['S.27'], [gave, makes, forYou, used] = ['gave', 'makes', 'you', 'used'].map((word) => w('S.25', word));
+  add('S.25', {
+    draw(ctx, t) {
+      const wave = (from, lasts, apart, shape = s2) => (i) => { const begin = from + apart * i; return shape(lin(begin, begin + lasts, t)); };      // the same thing five times, one after the other
+      B.waiting(ctx, t, { gold: wave(gave - .08, .38, .07), roll: wave(makes - .24, .66, .16), sit: wave(makes + .30, .48, .16, (v) => v), flip: s2(lin(forYou - .30, forYou + .04, t)), open: s2(lin(used + .06, used + .64, t)), step: lin(used + .16, used + .96, t) });
+    },
+    // we look down onto the table in front of them: the row of people leaves upwards, and out of every lap a roll lands on the tray
+    out: { k: 'fn', lead: .48, dur: .94, fn(ctx, u, mine, next, t) {
+      if (u <= 0 || u >= 1) return (u <= 0 ? mine : next)(ctx);
+      const down = s2(u), left = 1 - down;
+      ctx.save(); ctx.translate(0, -.6 * H * down); mine(ctx); ctx.restore();
+      ctx.save(); ctx.translate(0, (H + 90) * left); ctx.beginPath(); ctx.rect(-80, 0, W + 160, H + 120); ctx.clip(); B.tray26(ctx, t, { num: 0, six: 0 }); form(ctx, B.R4(-80, 0, W + 160, 12 * left), '#d9fff0'); ctx.restore();
+      if (u <= .02) return; const grown = .10 + .6 * s2(lin(.02, .20, u));
+      B.LAP25.slice(0, 6).forEach(([x0, y0], i) => { const roll = [1, 4, 2, 5, 3, 6][i], [x1, y1] = B.ROLL26(roll), way = s2(lin(.02 + .03 * i, .82 + .03 * i, u)); B.banded(ctx, mix(x0, x1, way), mix(y0, y1, way) - 120 * Math.sin(Math.PI * way), .068 * B.TRAY[2] * mix(grown, 1, way), roll); });
+    } },
+  });
 
   // ── S.26 the tray: the six are the six dollars ──
   const six = w('S.26', 'six');
