@@ -5,7 +5,9 @@ A cue: {"id", anchor ("at" or "word" + "line", "dt"), "play": instrument in synt
   room    reverberation of the place, "wet" = dB added to its usual share · "fade": [in, out] in seconds for the sound of a place
   hits    several contacts in one cue: offsets in s, or {"n", "dur", "ease", "jitter"}; "last" = parameters of the last one, "gain" = dB of each,
           "scatter" = random place around "pan"; a pan path is walked from the first to the last hit
+A sheet may cover a part of the film: "from" = second of the film at which its track starts, "kit" = module next to this file with instruments of its own.
 """
+import importlib
 import inspect
 import json
 import sys
@@ -30,9 +32,9 @@ def between(first, last, u):
     return {k: a + (last[k] - a) * u if k in last and not isinstance(a, (str, list)) else a for k, a in first.items()}
 
 
-def play(rng, cue):
+def play(rng, cue, kit=synth):
     """All contacts of a cue as one stereo sound that starts at its anchor."""
-    make, given, pan = getattr(synth, cue['play']), cue.get('with', {}), cue.get('pan', 0)
+    make, given, pan = getattr(kit, cue['play'], None) or getattr(synth, cue['play']), cue.get('with', {}), cue.get('pan', 0)
     placed = 'pan' in inspect.signature(make).parameters
     if 'hits' not in cue:
         return make(rng, **given, **({'pan': pan} if placed else {}))
@@ -57,14 +59,15 @@ def tidy(x, fade):
 
 
 def render(sheet, text):
-    n = int(round(sheet['length'] * SR))
+    n, begin = int(round(sheet['length'] * SR)), sheet.get('from', 0)
+    kit = importlib.import_module(sheet['kit']) if 'kit' in sheet else synth
     dry, halls, report = np.zeros((n, 2)), {}, []
     for cue in sheet['cues']:
         rng = np.random.default_rng([sheet['seed'], zlib.crc32(cue['id'].encode())])
-        x = tidy(play(rng, cue), cue.get('fade', (.0004, .02)))
+        x = tidy(play(rng, cue, kit), cue.get('fade', (.0004, .02)))
         x *= synth.db(VOICE + cue['db'] - lufs(windows(weighted(x)).max()))
         t = text.at(cue)
-        i = int(round(t * SR))
+        i = int(round((t - begin) * SR))
         a, b = max(0, -i), min(len(x), n - i)
         dry[i + a:i + b] += x[a:b]
         if 'room' in cue:
