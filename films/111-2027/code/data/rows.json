@@ -1,0 +1,2513 @@
+[
+{
+"id": "H.01",
+"start": 0.6,
+"dur": 1.43,
+"text": "Get some sleep.",
+"type": "S",
+"picture": "Genau von oben: Du liegst unter einer gelben Decke in einem tiefblauen Schlafzimmer, die Nachttischlampe legt einen goldenen Lichtkreis um Bett und Kissen. Klick, das Licht geht aus, nur der Rand des Kreises glüht nach",
+"mark": "N"
+},
+{
+"id": "H.02",
+"start": 2.03,
+"dur": 5.86,
+"text": "Artificial intelligence in twenty twenty-seven is going to feel like ten years packed into one.",
+"type": "E",
+"picture": "⇐ der glühende Rand richtet sich auf: LEITBILD, ein goldener Ring wie ein Tor, zwölf Striche, JAN bis DEC, das ist ein Jahr; du winzig im gelben Mantel davor. Aus der Tiefe fallen zehn Cyan-Ringe nacheinander hinein, jeder macht ihn dicker und heller: 2027 · TEN YEARS IN ONE",
+"mark": "N*"
+},
+{
+"id": "H.03",
+"start": 7.89,
+"dur": 4.6,
+"text": "That advice came just before Christmas, from one of the people behind these machines.",
+"type": "M",
+"picture": "⇐ Schnee fällt, der Ring wird ein Tannenkranz mit goldener Schleife, vorn an eine haushohe Cyan-Scheibe gebunden. Ein Mann in Petrol kommt hinter der Maschine hervor und hängt einen Geschenkanhänger an den Kranz: GET SOME SLEEP",
+"mark": "N"
+},
+{
+"id": "H.04",
+"start": 12.49,
+"dur": 6.7,
+"text": "If he's right, that's like dropping your first grader off at school in January, and in December she drives herself there.",
+"type": "M",
+"picture": "⇐ der Kranz hängt jetzt klein am Kühler eines Autos. Von der Seite, die Straße ist das Jahr: JANUARY im Schnee, Blüten, Sommersonne, Laub, DECEMBER im Schnee. Hinten wächst mit jeder Jahreszeit das Kind, rückt nach vorn und sitzt im Dezember selbst am Steuer. Du bleibst mit dem Kaffeebecher am Schultor stehen",
+"mark": "N*"
+},
+{
+"id": "H.05",
+"start": 19.19,
+"dur": 3.84,
+"text": "So you sleep, you wake up, but she's still in first grade.",
+"type": "S",
+"picture": "⇐ die Scheinwerfer werden die Morgensonne im Fenster: dein Bett von der Seite, eine Erstklässlerin in Mintgrün, kaum höher als die Matratze, auf dem Rücken ein riesiger runder Ranzen, zupft an deiner gelben Decke",
+"mark": "N"
+},
+{
+"id": "H.06",
+"start": 23.03,
+"dur": 1.86,
+"text": "The machines get ten years.",
+"type": "E",
+"picture": "⇐ die Kamera fliegt rückwärts durch das Schlafzimmerfenster hinaus: dein kleines Haus auf einem Hügel in der Dämmerung, darüber stehen flach übereinander zehn Cyan-Ringe: 10",
+"mark": "N"
+},
+{
+"id": "H.07",
+"start": 24.89,
+"dur": 1.28,
+"text": "You get one.",
+"type": "E",
+"picture": "Einer sinkt, wird golden und legt sich um dein Haus: 1",
+"mark": "B"
+},
+{
+"id": "H.08",
+"start": 26.17,
+"dur": 1.91,
+"text": "Where do the other nine go?",
+"type": "E",
+"picture": "Neun bleiben oben, die Kamera kippt nach oben in den Stapel hinein",
+"mark": "B"
+},
+{
+"id": "H.09",
+"start": 28.08,
+"dur": 1.52,
+"text": "They're circling.",
+"type": "E",
+"picture": "WARTESCHLEIFE: auf jedem Ring beginnt ein Licht zu kreisen, neun Lichter, neun Höhen",
+"mark": "B*"
+},
+{
+"id": "H.10",
+"start": 29.6,
+"dur": 2.3,
+"text": "Like your flight home at night.",
+"type": "M",
+"picture": "⇐ das unterste Licht kommt näher und ist ein Flugzeug: zwölf runde Fenster in einer Reihe, hinter einem sitzt du im gelben Mantel, die Stirn an der Scheibe",
+"mark": "N"
+},
+{
+"id": "H.11",
+"start": 31.9,
+"dur": 6.93,
+"text": "You can see the lights of your own city, but the plane keeps turning, waiting for three words from the tower.",
+"type": "M",
+"picture": "Dein Blick hinaus: Über der gekippten Tragfläche dreht sich langsam die ganze Stadt, mittendrin golden dein Haus; eine gepunktete Schleife zieht sich einmal ganz herum. Weit draußen winzig der Tower, vor ihm drei leere Striche: ___ ___ ___",
+"mark": "N*"
+},
+{
+"id": "H.12",
+"start": 38.83,
+"dur": 2.06,
+"text": "Cleared to land.",
+"type": "W",
+"picture": "⇐ die drei Striche werden die Mittellinie der Landebahn. Sie läuft auf uns zu, Lampe um Lampe, am Ende riesig die 27, und auf den Strichen steht CLEARED · TO · LAND",
+"mark": "N*"
+},
+{
+"id": "H.13",
+"start": 40.89,
+"dur": 6.19,
+"text": "One of those planes is carrying a vaccine against skin cancer, made for one person at a time.",
+"type": "E",
+"picture": "Die Lampen gehen wieder aus, ein Flugzeug zieht darüber hinweg, wir sehen genau von oben in seine Kabine: alle Sitze leer, nur auf einem ist eine leuchtende Ampulle angeschnallt. SKIN CANCER VACCINE · MADE FOR ONE PERSON",
+"mark": "N"
+},
+{
+"id": "H.14",
+"start": 47.08,
+"dur": 2.02,
+"text": "The machines have done their part.",
+"type": "E",
+"picture": "⇐ die zwei Sitzreihen werden die zwei Lampenreihen der Landebahn, von vorn, ganz flach über dem Boden. Links springt die Cyan-Reihe an: THE MACHINES · DONE",
+"mark": "N"
+},
+{
+"id": "H.15",
+"start": 49.1,
+"dur": 2.19,
+"text": "Ours is still missing.",
+"type": "E",
+"picture": "Die goldene Reihe rechts bleibt dunkel, eine Lampe flackert einmal und geht aus: OURS · MISSING",
+"mark": "B*"
+},
+{
+"id": "H.16",
+"start": 51.29,
+"dur": 4.17,
+"text": "By June twenty-eighth, somebody is supposed to say yes or no.",
+"type": "E",
+"picture": "Am Fuß der dunklen Reihe steht der Schalter: ein Messerschalter aus Kupfer, doppelt so hoch wie der Mensch davor. Oben YES, unten NO, die schwere Klinge steht waagerecht in der Luft: BY JUNE 28",
+"mark": "N"
+},
+{
+"id": "H.17",
+"start": 55.46,
+"dur": 5.57,
+"text": "Meanwhile, in an office in Tokyo, the machines have started to complain.",
+"type": "M",
+"picture": "⇐ der Spalt zwischen den zwei Kupferbacken wird der Schlitz eines Holzkastens: COMPLAINTS. Die Kamera fährt zurück, ein Großraumbüro in Tokio bei Nacht; an jedem Tisch eine Cyan-Scheibe, aus allen gleiten Zettel in den überquellenden Kasten",
+"mark": "N"
+},
+{
+"id": "1.01",
+"start": 61.03,
+"dur": 4.9,
+"text": "Of course, the man who told us to sleep makes his living off these machines.",
+"type": "E",
+"picture": "⇐ der Strom aus Zetteln wird Wasser und läuft über ein Mühlrad, das Mühlrad ist die Scheibe. Der Mann in Petrol hält unten einen Sack auf, goldenes Mehl läuft hinein: HIS LIVING",
+"mark": "N"
+},
+{
+"id": "1.02",
+"start": 65.93,
+"dur": 2.5,
+"text": "So are those years even real?",
+"type": "M",
+"picture": "⇐ das Mühlrad bleibt stehen und ist ein leerer Jahresring, hoch wie eine Scheune. Du klopfst mit dem Knöchel dagegen und horchst: hohl?",
+"mark": "N"
+},
+{
+"id": "1.03",
+"start": 68.43,
+"dur": 1.44,
+"text": "Ask Noam Brown.",
+"type": "S",
+"picture": "⇐ der Ring wird der Lichtkreis einer tiefen Kartenlampe über violettem Filz. Am Rand des Lichts ein Mann in Aubergine, von hinten, ein Kartenspiel in der Hand: NOAM BROWN",
+"mark": "N"
+},
+{
+"id": "1.04",
+"start": 69.87,
+"dur": 4.14,
+"text": "He spent six years of his life teaching a machine to play poker.",
+"type": "E",
+"picture": "Genau von oben: Er legt Karte um Karte in Kreisen um die Scheibe, mit jedem Kreis ein Jahr, bis der ganze Tisch voll ist: 6 YEARS",
+"mark": "N*"
+},
+{
+"id": "1.05",
+"start": 74.01,
+"dur": 3.29,
+"text": "In the end it beat the best players in the world.",
+"type": "E",
+"picture": "Vier Spieler am Tischrand legen ihre Karten hin, ihre Chips rutschen über den Filz zur Scheibe: 2017 · FOUR TOP PROS",
+"mark": "B*"
+},
+{
+"id": "1.06",
+"start": 77.3,
+"dur": 4.22,
+"text": "One of them said it felt like the thing could see his cards.",
+"type": "M",
+"picture": "Hinter dem Rücken eines Spielers: Das Cyan-Licht scheint durch die Karten in seiner Hand und wirft Herz und Pik riesig an die Wand hinter ihm. Er drückt sie an die Brust, zu spät",
+"mark": "N*"
+},
+{
+"id": "1.07",
+"start": 81.52,
+"dur": 2.77,
+"text": "Six years is a lot of evenings.",
+"type": "E",
+"picture": "⇐ die Kartenlampe vervielfacht sich: auf Augenhöhe Lampe hinter Lampe bis zum Horizont wie Straßenlaternen im Nebel, unter jeder derselbe Mann am selben Tisch: MORE THAN 2,000 EVENINGS",
+"mark": "N"
+},
+{
+"id": "1.08",
+"start": 84.29,
+"dur": 7.35,
+"text": "Brown works at OpenAI now, and this winter he gave a new machine the same job and one weekend to do it.",
+"type": "M",
+"picture": "Freitagabend, Schnee vor dem Fenster. Er legt ein frisches, noch verschlossenes Kartenspiel vor eine neue, größere Scheibe, OPENAI. Er zieht den Mantel an. Er knipst das Licht aus: Neben sechs Kreisen aus Karten liegen nur zwei Karten, SAT · SUN",
+"mark": "N"
+},
+{
+"id": "1.09",
+"start": 91.64,
+"dur": 4.04,
+"text": "Forty-eight hours later, he says, it had built a better one.",
+"type": "E",
+"picture": "48 Striche laufen um die Scheibe herum, dann löst sich eine zweite, hellere von ihr ab: 48 HOURS · A BETTER ONE · SAYS NOAM BROWN",
+"mark": "N"
+},
+{
+"id": "1.10",
+"start": 95.68,
+"dur": 5.08,
+"text": "And on the side, it had picked up an idea he'd given up on, and made it work.",
+"type": "M",
+"picture": "⇐ der Luftzug der Scheibe weht die Tür zur Abstellkammer auf. Dort hängt an einem Nagel ein verstaubter Drachen, der nie geflogen ist: HIS OLD IDEA. Der Wind greift darunter, der Drachen hebt ab, er schaut ihm nach",
+"mark": "N*"
+},
+{
+"id": "1.11",
+"start": 100.76,
+"dur": 4.65,
+"text": "Think of the thing you're proudest of at work, the one that cost you years.",
+"type": "M",
+"picture": "⇐ die Drachenschnur wird der Faden, mit dem du die Segel deines Schiffs in der Flasche aufrichtest: riesige Flasche, ein warmes Licht darin, Staub von Jahren, du winzig mit der Pinzette davor: YOUR YEARS",
+"mark": "N"
+},
+{
+"id": "1.12",
+"start": 105.41,
+"dur": 4.46,
+"text": "Now a machine does it again, better, while you're watching football.",
+"type": "M",
+"picture": "Du auf dem Sofa von hinten, vor dir leuchtet grün ein Footballfeld. Hinter deinem Rücken stellt die Scheibe Flasche um Flasche ins Regal, jedes Schiff größer als deins",
+"mark": "N"
+},
+{
+"id": "1.13",
+"start": 109.87,
+"dur": 2.29,
+"text": "That stings.",
+"type": "S",
+"picture": "Du drehst dich um. Der Mast des neuesten Schiffs ragt aus dem Flaschenhals und pikst dir in den Finger",
+"mark": "B"
+},
+{
+"id": "1.14",
+"start": 112.16,
+"dur": 3.22,
+"text": "On Monday morning, what was different in your life?",
+"type": "E",
+"picture": "Suchbild wie in der Zeitung: zweimal dieselbe Küche in hartem Montagslicht, links FRIDAY, rechts MONDAY. Ein Bleistift wandert suchend hin und her",
+"mark": "N*"
+},
+{
+"id": "1.15",
+"start": 115.38,
+"dur": 1.24,
+"text": "The alarm went off.",
+"type": "E",
+"picture": "Der Bleistift kringelt den Wecker ein, links wie rechts: SAME",
+"mark": "B"
+},
+{
+"id": "1.16",
+"start": 116.62,
+"dur": 1.87,
+"text": "The coffee tasted the same.",
+"type": "E",
+"picture": "Er kringelt die Kaffeetasse ein, derselbe Dampf: SAME",
+"mark": "B"
+},
+{
+"id": "1.17",
+"start": 118.49,
+"dur": 4.78,
+"text": "Six years had just passed over your house, and you slept right through them.",
+"type": "M",
+"picture": "⇐ der letzte Kringel wird dein Haus von oben bei Nacht: Sechs Flugzeugschatten gleiten nacheinander über Dach, Garten und das Planschbecken. Durch das Dachfenster sieht man dich schlafen, eine Hand hängt aus dem Bett: 6 YEARS",
+"mark": "N*"
+},
+{
+"id": "1.18",
+"start": 123.27,
+"dur": 2.92,
+"text": "How many more weekends like that are on the way?",
+"type": "W",
+"picture": "Die Kamera hebt sich aus dem Garten bis zum Horizont: Dort steht eine ganze Kette von Lichtern im Anflug",
+"mark": "B"
+},
+{
+"id": "1.19",
+"start": 126.19,
+"dur": 5.45,
+"text": "Two years ago, a machine could finish a programming job that takes a person a lunch break.",
+"type": "E",
+"picture": "⇐ das erste Licht kommt näher, es wird Tag: Badestrand im Juli, ein kleines Flugzeug zieht ein kurzes Banner, 2024 · A LUNCH BREAK. Auf dem Steg isst jemand ein Sandwich, genau so lang wie das Banner",
+"mark": "N"
+},
+{
+"id": "1.20",
+"start": 131.64,
+"dur": 2.93,
+"text": "Since then, the jobs have kept growing.",
+"type": "E",
+"picture": "Das Banner wird länger: 2025 · A MORNING, dann noch länger: 2026 · A WORK WEEK",
+"mark": "B"
+},
+{
+"id": "1.21",
+"start": 134.57,
+"dur": 7.08,
+"text": "If that pace holds, by July, on a good day, a machine can finish one that takes a person five weeks.",
+"type": "E",
+"picture": "Jetzt reicht es von Horizont zu Horizont und legt seinen Schatten über den ganzen Strand. Es zieht mit der Stimme vorbei: IF THAT PACE HOLDS · BY JULY · ON A GOOD DAY · 5 WEEKS",
+"mark": "N*"
+},
+{
+"id": "1.22",
+"start": 141.65,
+"dur": 2.81,
+"text": "Most of us don't get that much vacation.",
+"type": "M",
+"picture": "Du klappst den Liegestuhl zusammen, schüttelst das Handtuch aus und gehst nach Hause. Das Banner zieht immer noch vorbei",
+"mark": "B"
+},
+{
+"id": "1.23",
+"start": 144.46,
+"dur": 2.18,
+"text": "But ten years in one?",
+"type": "E",
+"picture": "⇐ hinter dem Banner bleibt Rauch stehen und wird Himmelsschrift: 10 YEARS IN 1?",
+"mark": "N"
+},
+{
+"id": "1.24",
+"start": 146.64,
+"dur": 2.03,
+"text": "That part is still a prediction.",
+"type": "E",
+"picture": "Der Wind zieht die Buchstaben auseinander, stehen bleibt: A PREDICTION",
+"mark": "B"
+},
+{
+"id": "1.25",
+"start": 148.67,
+"dur": 3.62,
+"text": "It comes from Jack Clark, the man with the sleep advice.",
+"type": "M",
+"picture": "Die Rauchspur führt hinunter zu einem Mann in Petrol auf einem Hügel, der mit ausgestrecktem Arm in den Himmel schreibt: JACK CLARK · CO-FOUNDER, ANTHROPIC",
+"mark": "N"
+},
+{
+"id": "1.26",
+"start": 152.29,
+"dur": 4.2,
+"text": "He said next year would feel like \"ten times this year.\"",
+"type": "E",
+"picture": "Er schreibt weiter, Wort für Wort: “TEN TIMES THIS YEAR”, darunter ein goldener Ring und daneben zehn Cyan-Ringe",
+"mark": "B*"
+},
+{
+"id": "1.27",
+"start": 156.49,
+"dur": 1.0,
+"text": "Why?",
+"type": "M",
+"picture": "Der Rauch kringelt sich zu einem Fragezeichen",
+"mark": "B"
+},
+{
+"id": "1.28",
+"start": 157.49,
+"dur": 6.99,
+"text": "He thinks that's when a machine could build its own successor, a better one, with nobody even awake.",
+"type": "M",
+"picture": "⇐ das Fragezeichen wird ein Klumpen Ton auf einer Töpferscheibe: nächtliche Werkstatt, die Scheibe dreht sich und zieht ohne Hände eine größere, hellere Scheibe hoch. In der Ecke schlafen der Nachtwächter und die Katze: JACK CLARK'S PREDICTION",
+"mark": "N*"
+},
+{
+"id": "1.29",
+"start": 164.48,
+"dur": 7.93,
+"text": "At Anthropic, the company he co-founded, outside testers measured the past year and found about two years of progress.",
+"type": "E",
+"picture": "⇐ die neue Scheibe wird der Ring vom letzten Jahr. Zwei Prüfer mit OUTSIDE TESTERS auf dem Rücken setzen einen mannshohen Messschieber an. Erwartet: 1 YEAR. Der Schieber rutscht weiter, noch einmal so weit: ABOUT 2 YEARS",
+"mark": "N*"
+},
+{
+"id": "1.30",
+"start": 172.41,
+"dur": 5.15,
+"text": "Even if he's way off, the machines still got an extra year, and you didn't.",
+"type": "E",
+"picture": "Derselbe Messschieber an deinem goldenen Ring: YOU · 1 YEAR, kein Haar mehr. Daneben steht der doppelte Cyan-Ring",
+"mark": "B"
+},
+{
+"id": "1.31",
+"start": 177.56,
+"dur": 1.7,
+"text": "Neither did Clark.",
+"type": "E",
+"picture": "Er klappt an einen dritten Ring: JACK CLARK · 1 YEAR",
+"mark": "B"
+},
+{
+"id": "1.32",
+"start": 179.26,
+"dur": 6.56,
+"text": "Shortly before he sent us all to bed, something was going on at his house that none of his machines could speed up.",
+"type": "W",
+"picture": "⇐ Clarks Ring wird das runde, warm flackernde Fenster seines Hauses bei Nacht. Am Gartenzaun drängen sich die Cyan-Scheiben und drehen immer schneller, das Licht im Fenster flackert in aller Ruhe weiter",
+"mark": "N*"
+},
+{
+"id": "1.33",
+"start": 185.82,
+"dur": 2.94,
+"text": "Everywhere else, he expects them to fly.",
+"type": "M",
+"picture": "Die Scheiben geben auf und schießen als Flugzeuge in den Himmel, der Garten ist wieder still",
+"mark": "B"
+},
+{
+"id": "1.34",
+"start": 188.76,
+"dur": 2.65,
+"text": "He even has a hunch about April.",
+"type": "E",
+"picture": "Eins zieht so nah an uns vorbei, dass nur sein Bauch und die Fensterreihe ins Bild passen, von schräg unten, der ganze Abendhimmel dahinter. Zwölf große runde Fenster sind zwölf Monate, drei sind dunkel, das vierte geht an: APRIL",
+"mark": "N"
+},
+{
+"id": "1.35",
+"start": 191.41,
+"dur": 9.13,
+"text": "[CLIP C1]",
+"type": "C",
+"picture": "Echter Ton, gezeichnete Karte: Hörsaal in Oxford von ganz hinten, viele Köpfe im Dunkeln, vorn winzig Jack Clark am Pult. Der Strahl des Projektors läuft über alle hinweg, auf der Wand steht sein Satz Wort für Wort. ORIGINAL AUDIO · JACK CLARK, CO-FOUNDER, ANTHROPIC",
+"mark": ""
+},
+{
+"id": "1.36",
+"start": 200.54,
+"dur": 3.72,
+"text": "There's one small word in there: subsequently.",
+"type": "E",
+"picture": "Die Kamera fährt in die Wand hinein: Alles andere wird dunkel, ein Wort bleibt und dehnt sich, zwischen den Buchstaben wird immer mehr Platz: SUBSEQUENTLY",
+"mark": "B*"
+},
+{
+"id": "1.37",
+"start": 204.26,
+"dur": 7.25,
+"text": "The discovery comes in April, and the prize comes later, once a room full of people has looked at it and nodded.",
+"type": "E",
+"picture": "⇐ in die Lücken setzen sich Menschen: Die leuchtende Entdeckung, APRIL, wandert von Hand zu Hand durch die Reihen eines ganzen Saals. Jedes Profil beugt sich darüber, wird von unten hell und nickt. Ganz vorn wartet eine glatte goldene Scheibe: THE PRIZE · LATER",
+"mark": "N*"
+},
+{
+"id": "1.38",
+"start": 211.51,
+"dur": 2.8,
+"text": "The insiders call all this takeoff.",
+"type": "W",
+"picture": "⇐ die goldene Scheibe wird das Triebwerk eines Flugzeugs, das genau über uns abhebt: TAKEOFF",
+"mark": "N"
+},
+{
+"id": "1.39",
+"start": 214.31,
+"dur": 2.32,
+"text": "You hear a lot less about the landing.",
+"type": "M",
+"picture": "Am Zaun des Flughafens fotografiert eine lange Reihe von Leuten den Start. Nur du hast dich umgedreht: Hinter euch hängen still die Lichter, die nicht herunterkommen",
+"mark": "N"
+},
+{
+"id": "1.40",
+"start": 216.63,
+"dur": 5.77,
+"text": "So who's sitting in that tower, and why won't they let these years land?",
+"type": "W",
+"picture": "Der Tower steil von unten, neun Lichter kreisen um seine Spitze. Die Kamera steigt an ihm hoch bis zur Kanzel, hinter Milchglas brennt Licht, etwas bewegt sich",
+"mark": "N* MR"
+},
+{
+"id": "2.01",
+"start": 222.4,
+"dur": 2.59,
+"text": "Take the plane with the cancer vaccine.",
+"type": "M",
+"picture": "(Reim auf die kreisenden Lichter:) Deine Hand mit gelbem Ärmel greift ein Flugzeug wie ein Modell aus seinem Ring heraus und dreht es, in seinem Bauch leuchtet cyan die Ampulle",
+"mark": "N"
+},
+{
+"id": "2.02",
+"start": 224.99,
+"dur": 3.51,
+"text": "A program reads the tumor of one single person.",
+"type": "M",
+"picture": "⇐ das Leuchten der Ampulle wird der Lichtkreis einer Hautarztlampe, die Lampe ist die Scheibe. Milchiges Lavendel: ein Mensch von hinten auf der Liege, eine Schulter frei, darauf ein dunkler Fleck. Im Licht wird der Fleck lesbar: A C G T T A G C",
+"mark": "N"
+},
+{
+"id": "2.03",
+"start": 228.5,
+"dur": 5.72,
+"text": "Then it writes the recipe for a vaccine that would be useless to anyone else on Earth.",
+"type": "E",
+"picture": "⇐ die Buchstaben laufen als Papierband aus dem Fleck, das Band wickelt sich um eine Ampulle. Ihr Licht streicht über eine Menschenmenge bis zum Horizont, alle bleiben grau, eine einzige Gestalt leuchtet auf: FITS ONE PERSON",
+"mark": "N*"
+},
+{
+"id": "2.04",
+"start": 234.22,
+"dur": 4.93,
+"text": "By June twenty-eighth, the FDA wants to decide whether doctors can use it.",
+"type": "E",
+"picture": "Die Ampulle steht hinter Glas in einem Wandschrank wie der Feuerlöscher im Flur. Davor drei weiße Kittel, die Hände in den Taschen. Auf dem Schild: FDA · BY JUNE 28 · YES OR NO",
+"mark": "N"
+},
+{
+"id": "2.05",
+"start": 239.15,
+"dur": 2.14,
+"text": "But the program isn't even new.",
+"type": "M",
+"picture": "⇐ im Glas spiegelt sich die Scheibe, wir drehen uns zu ihr um: Du wischst mit dem gelben Ärmel den Staub von ihrem Rand",
+"mark": "N"
+},
+{
+"id": "2.06",
+"start": 241.29,
+"dur": 2.95,
+"text": "Its first version was finished ten years ago.",
+"type": "E",
+"picture": "Unter dem Staub kommt eine Gravur zum Vorschein: VERSION 1 · TEN YEARS AGO",
+"mark": "B"
+},
+{
+"id": "2.07",
+"start": 244.24,
+"dur": 2.8,
+"text": "That plane has been in the air ever since.",
+"type": "E",
+"picture": "⇐ der gravierte Rand wird die Flugbahn einer alten Propellermaschine. Sie ist so oft dieselbe Runde geflogen, dass ihre Linie dick wie ein Schiffstau geworden ist: 10 YEARS",
+"mark": "N"
+},
+{
+"id": "2.08",
+"start": 247.04,
+"dur": 3.98,
+"text": "And now nine more years are coming in, all at once.",
+"type": "E",
+"picture": "Hinter dem dunklen Hügel gehen neun Lichter auf einmal auf und steigen in den Himmel, die alte Maschine muss ausweichen: + 9 YEARS, ALL AT ONCE",
+"mark": "N*"
+},
+{
+"id": "2.09",
+"start": 251.02,
+"dur": 2.59,
+"text": "It's getting crowded over your house.",
+"type": "W",
+"picture": "Zehn Bahnen dicht übereinander über deinem Dach. Unten zerrt der Wind an den Blumen, und du hältst dir mit beiden Händen die Kapuze fest",
+"mark": "B*"
+},
+{
+"id": "2.10",
+"start": 253.61,
+"dur": 5.27,
+"text": "But before that vaccine could land, somebody had to find out if it works.",
+"type": "S",
+"picture": "⇐ das Licht in deinem Fenster schrumpft zu einer Glühbirne in einer Hand: Abend auf der Landebahn, ein Mann im weißen Kittel, von hinten, schraubt sie in die dunkle goldene Reihe. Neben ihm steht eine Kiste voller Birnen",
+"mark": "N*"
+},
+{
+"id": "2.11",
+"start": 258.88,
+"dur": 7.32,
+"text": "Dr. Jeffrey Weber led one of the studies, and he told a camera at his hospital what he was waiting for.",
+"type": "M",
+"picture": "⇐ die Birne wird die Lampe über einer Kamera auf einem Stativ, Krankenhausflur, der weiße Kittel setzt sich davor: DR. JEFFREY WEBER · LED ONE OF THE STUDIES. Wir gehen um das Stativ herum und schauen in den Sucher",
+"mark": "N"
+},
+{
+"id": "2.12",
+"start": 266.2,
+"dur": 8.09,
+"text": "[CLIP C2]",
+"type": "C",
+"picture": "Der Rahmen des Suchers öffnet sich zum echten Bild: Dr. Jeffrey Weber. ORIGINAL FOOTAGE · DR. JEFFREY WEBER",
+"mark": ""
+},
+{
+"id": "2.13",
+"start": 274.29,
+"dur": 1.96,
+"text": "He never got to hear it.",
+"type": "S",
+"picture": "Das Bild schrumpft in den Sucher zurück und ist ein Fenster am Ende des Flurs. Das Licht darin geht aus",
+"mark": "B"
+},
+{
+"id": "2.14",
+"start": 276.25,
+"dur": 2.51,
+"text": "Dr. Weber got cancer himself.",
+"type": "S",
+"picture": "Im dunklen Glas spiegelt sich sein weißer Kittel, und im Spiegelbild ist es ein Patientenhemd",
+"mark": "N"
+},
+{
+"id": "2.15",
+"start": 278.76,
+"dur": 4.08,
+"text": "He worked until a week before he died, on a day in August.",
+"type": "S",
+"picture": "⇐ die Scheibe wird der Augusthimmel über der Landebahn: Er schraubt Birne um Birne ein, die Sonne sinkt. Als sie weg ist, steht nur noch die Kiste mit den Birnen da: AUGUST",
+"mark": "N"
+},
+{
+"id": "2.16",
+"start": 282.84,
+"dur": 4.88,
+"text": "Two years and one day later, the results of the last big study were in.",
+"type": "E",
+"picture": "Zwei goldene Jahresringe ziehen langsam über das leere Feld, dann geht noch ein einziges Mal die Sonne auf: 2 YEARS + 1 DAY",
+"mark": "N"
+},
+{
+"id": "2.17",
+"start": 287.72,
+"dur": 1.99,
+"text": "The answer was yes.",
+"type": "W",
+"picture": "Seine Birnen gehen an, eine nach der anderen, bis zum Horizont: YES",
+"mark": "N*"
+},
+{
+"id": "2.18",
+"start": 289.71,
+"dur": 4.25,
+"text": "The FDA still has until June, and it could say no.",
+"type": "E",
+"picture": "Das letzte Stück der Reihe bleibt dunkel. Daneben der Kupferschalter, die Klinge steht noch immer waagerecht zwischen YES und NO: FDA · BY JUNE 28 · IT COULD SAY NO",
+"mark": "B"
+},
+{
+"id": "2.19",
+"start": 293.96,
+"dur": 2.39,
+"text": "It's hard not to get angry at that.",
+"type": "S",
+"picture": "Du trittst einen Kiesel gegen den Fuß des Towers, der Kiesel prallt ab, oben rührt sich nichts",
+"mark": "N"
+},
+{
+"id": "2.20",
+"start": 296.35,
+"dur": 2.93,
+"text": "A computer did its part ten years ago.",
+"type": "E",
+"picture": "⇐ der Kiesel rollt an der Cyan-Reihe entlang: Sie brennt seit zehn Jahren, zwischen den Lampen wächst hohes Gras: ON FOR 10 YEARS",
+"mark": "B"
+},
+{
+"id": "2.21",
+"start": 299.28,
+"dur": 2.26,
+"text": "What is everybody waiting for?",
+"type": "M",
+"picture": "Eine ganze Menge sitzt auf ihren Jacken am Rand der Bahn, Thermoskannen, alle Köpfe im Nacken",
+"mark": "N"
+},
+{
+"id": "2.22",
+"start": 301.54,
+"dur": 1.79,
+"text": "Well, for this.",
+"type": "M",
+"picture": "Alle Köpfe drehen sich auf einmal nach rechts",
+"mark": "B"
+},
+{
+"id": "2.23",
+"start": 303.33,
+"dur": 5.83,
+"text": "Nine days after Dr. Weber's answer came in, the trial of a second vaccine was stopped.",
+"type": "E",
+"picture": "Rechts liegt eine zweite Landebahn: neun Lampen gehen an, eine für jeden Tag. Dann richtet sich ein haushohes leuchtendes X auf, das echte Zeichen für eine gesperrte Bahn: TRIAL STOPPED",
+"mark": "N*"
+},
+{
+"id": "2.24",
+"start": 309.16,
+"dur": 5.32,
+"text": "Another company had built that one on the same idea, and the two were practically sisters.",
+"type": "E",
+"picture": "⇐ die Balken des X werden die Schatten zweier Ampullen, die vor einer tiefen Lampe stehen. Die Schatten fallen übereinander und decken sich fast ganz: SAME IDEA · TWO COMPANIES",
+"mark": "N"
+},
+{
+"id": "2.25",
+"start": 314.48,
+"dur": 4.87,
+"text": "But in the group that got it, more patients had died than in the group that didn't.",
+"type": "E",
+"picture": "Genau von oben, grauer Regen: zwei gleich große Gruppen unter lavendelfarbenen Schirmen, GOT IT und DIDN'T GET IT. Still schließt sich Schirm um Schirm, links bleiben mehr Stellen leer als rechts. SCHEMATIC",
+"mark": "N*"
+},
+{
+"id": "2.26",
+"start": 319.35,
+"dur": 3.45,
+"text": "Whether it was the vaccine, nobody can say yet.",
+"type": "E",
+"picture": "Jemand im weißen Kittel hockt sich an eine leere Stelle und hält die offene Hand in den Regen: NOBODY KNOWS YET",
+"mark": "B"
+},
+{
+"id": "2.27",
+"start": 322.8,
+"dur": 2.27,
+"text": "You can't read that off a recipe.",
+"type": "E",
+"picture": "Das Rezeptband liegt nass daneben, jeder Buchstabe gestochen scharf, und nirgends steht ein Warum",
+"mark": "B"
+},
+{
+"id": "2.28",
+"start": 325.07,
+"dur": 1.15,
+"text": "And the good one?",
+"type": "M",
+"picture": "Eine Hand hebt die erste Ampulle aus dem Regen ins Licht",
+"mark": "B"
+},
+{
+"id": "2.29",
+"start": 326.22,
+"dur": 3.93,
+"text": "Check it after half a year, and you'd think it did nothing at all.",
+"type": "E",
+"picture": "⇐ ihr Lichtstreif wird ein Kondensstreifen am Abendhimmel, ein zweiter liegt genau darauf: WITH und WITHOUT. AFTER HALF A YEAR: NO DIFFERENCE. Erst ganz weit rechts laufen sie auseinander",
+"mark": "N"
+},
+{
+"id": "2.30",
+"start": 330.15,
+"dur": 2.89,
+"text": "A machine can write the recipe for your medicine.",
+"type": "M",
+"picture": "Die Scheibe schreibt ein neues Band voll, schneller, als man lesen kann: YOUR MEDICINE",
+"mark": "B"
+},
+{
+"id": "2.31",
+"start": 333.04,
+"dur": 3.38,
+"text": "What it can't work out is whether your cancer will come back.",
+"type": "M",
+"picture": "⇐ das Band flattert über eine Wiese, genau von oben: eine runde kahle Stelle, dort wurde ein Unkraut ausgerissen. Die Scheibe schwebt darüber und findet nichts: WILL IT COME BACK?",
+"mark": "N"
+},
+{
+"id": "2.32",
+"start": 336.42,
+"dur": 3.7,
+"text": "There's only one way to find out, and it takes two years.",
+"type": "E",
+"picture": "Sommer, Schnee, Sommer, Schnee ziehen über die Stelle, der Rand wächst langsam zu: 2 YEARS",
+"mark": "B*"
+},
+{
+"id": "2.33",
+"start": 340.12,
+"dur": 2.27,
+"text": "So that wait protects people.",
+"type": "M",
+"picture": "Eine Frau im weißen Kittel sitzt auf einem Hocker daneben und passt auf, die ganze Zeit: THIS WAIT PROTECTS",
+"mark": "B"
+},
+{
+"id": "2.34",
+"start": 342.39,
+"dur": 1.71,
+"text": "Not every wait does.",
+"type": "S",
+"picture": "Das Licht wird grau, ein Blatt Papier segelt auf die Wiese, dann noch eins, dann viele",
+"mark": "B"
+},
+{
+"id": "2.35",
+"start": 344.1,
+"dur": 4.49,
+"text": "When Marty Makary said this, he was running the FDA himself.",
+"type": "M",
+"picture": "⇐ eins der Blätter landet auf einem Rednerpult. Ein Mann im Anzug von hinten, vor ihm ein voller Saal im Gegenlicht: MARTY MAKARY · RUNNING THE FDA, APRIL 2026",
+"mark": "N"
+},
+{
+"id": "2.36",
+"start": 348.59,
+"dur": 8.25,
+"text": "[CLIP C3]",
+"type": "C",
+"picture": "Der Lichtkegel auf dem Pult öffnet sich zum echten Bild. ORIGINAL FOOTAGE · MARTY MAKARY",
+"mark": ""
+},
+{
+"id": "2.37",
+"start": 356.84,
+"dur": 4.91,
+"text": "In dead time, no patient gets treated and nothing gets tested.",
+"type": "E",
+"picture": "⇐ der Bildrand wird eine Landstraße, der ganze Weg eines Medikaments. 45 Prozent davon sind grau und still: Ein Mikroskop steht zugedeckt am Rand wie ein schlafender Papageienkäfig, eine Liege ist leer: 45% DEAD TIME · MARTY MAKARY'S FIGURE",
+"mark": "N"
+},
+{
+"id": "2.38",
+"start": 361.75,
+"dur": 3.14,
+"text": "Mostly, it's paper, lying on a desk.",
+"type": "E",
+"picture": "⇐ die graue Strecke wird eine Schreibtischplatte bei Nacht, der Tisch ist eine Landschaft: Ein einziger Stapel Papier wirft den Schatten eines Hochhauses",
+"mark": "N"
+},
+{
+"id": "2.39",
+"start": 364.89,
+"dur": 5.62,
+"text": "And from down here, the wait that protects you looks exactly like the wait for a signature.",
+"type": "E",
+"picture": "Von ganz unten: zwei genau gleiche Lichtringe am Nachthimmel. Die Kamera steigt zwischen ihnen hoch. Auf dem einen sitzt eine Ärztin und beobachtet, auf dem anderen liegt ein Blatt Papier: PROTECTS YOU | NEEDS A SIGNATURE",
+"mark": "N*"
+},
+{
+"id": "2.40",
+"start": 370.51,
+"dur": 6.11,
+"text": "You could sign every one of those papers tonight, and the plane with the clean power still couldn't come down.",
+"type": "M",
+"picture": "⇐ das Blatt rutscht auf deinen Tisch: Du unterschreibst im Akkord, bei jeder Unterschrift setzt draußen vor dem Fenster ein Flugzeug auf. Der Stapel ist weg, die Nacht ist still, aber eins kreist noch: CLEAN POWER",
+"mark": "N"
+},
+{
+"id": "2.41",
+"start": 376.62,
+"dur": 1.69,
+"text": "It's waiting for a star.",
+"type": "E",
+"picture": "Sein Laderaum steht offen: eine leere, runde Halterung, groß wie ein Zimmer, Schild daran: STAR",
+"mark": "B"
+},
+{
+"id": "2.42",
+"start": 378.31,
+"dur": 2.58,
+"text": "A real one, just small.",
+"type": "E",
+"picture": "Das Schild dreht sich um: SMALL, BUT REAL",
+"mark": "B"
+},
+{
+"id": "2.43",
+"start": 380.89,
+"dur": 3.36,
+"text": "Where on Earth do you get a star?",
+"type": "M",
+"picture": "⇐ die runde Halterung wird das runde Fach in der Wand einer Eisenwarenhandlung: SCREWS · BULBS · PIPES · STARS. Das letzte ist leer. Du stehst davor und schaust hinein",
+"mark": "N* MR"
+},
+{
+"id": "3.01",
+"start": 384.25,
+"dur": 1.42,
+"text": "You build one.",
+"type": "W",
+"picture": "(Reim auf das runde, leere Fach:) Zwei Hälften eines haushohen Stahlrings hängen am Kran und schließen sich",
+"mark": "N"
+},
+{
+"id": "3.02",
+"start": 385.67,
+"dur": 8.08,
+"text": "Outside Boston, they're putting together a fusion furnace, and twenty twenty-seven is the year they want to light it, for ten seconds.",
+"type": "M",
+"picture": "Die Halle in Indigo, OUTSIDE BOSTON: winzige Menschen auf Leitern am Ring, auf dem Kranbalken steht 2027. Dann glüht der Ring weißgold auf, zehn Striche laufen ab, 10 SECONDS, und es ist wieder dunkel",
+"mark": "N*"
+},
+{
+"id": "3.03",
+"start": 393.75,
+"dur": 5.39,
+"text": "Hotter than the center of the sun, a few steps from magnets colder than Pluto.",
+"type": "E",
+"picture": "Quer durch die Wand des Rings gesehen: links Weißglut, HOTTER THAN THE CENTER OF THE SUN, ein paar Schritte weiter blauer Reif, COLDER THAN PLUTO. Eine Arbeiterin geht hinüber, bei jedem Schritt zieht sie etwas über, vom Hemd bis zum Pelzmantel",
+"mark": "N*"
+},
+{
+"id": "3.04",
+"start": 399.14,
+"dur": 7.19,
+"text": "If it works, the next one is a power plant without smoke, and Google has already ordered half the electricity.",
+"type": "E",
+"picture": "⇐ der Reif wird eine Winterlandschaft: Der nächste Ring steht zwischen Hügeln, daneben kein Schornstein, NO SMOKE. Ein goldener Strom fließt heraus und teilt sich in zwei gleich breite Arme, HALF → GOOGLE. Darunter: IF IT WORKS",
+"mark": "N"
+},
+{
+"id": "3.05",
+"start": 406.33,
+"dur": 7.5,
+"text": "Nobody has switched the furnace on yet, so an artificial intelligence gets to practice on millions of make-believe stars.",
+"type": "M",
+"picture": "Ein Planetarium: In der Mitte steht die Scheibe als Projektor, an der Kuppel flammen erfundene Sterne auf und verlöschen, es werden Millionen: PRACTICE STARS. Durch die offene Tür sieht man den echten Ofen, dunkel: OFF",
+"mark": "N*"
+},
+{
+"id": "3.06",
+"start": 413.83,
+"dur": 2.99,
+"text": "But you can't light a star inside a computer.",
+"type": "M",
+"picture": "Der Projektor geht aus, die Kuppel ist nur weißer Gips",
+"mark": "B"
+},
+{
+"id": "3.07",
+"start": 416.82,
+"dur": 1.72,
+"text": "That takes hands.",
+"type": "S",
+"picture": "Eine Hand im Arbeitshandschuh greift bildgroß ins Licht",
+"mark": "B*"
+},
+{
+"id": "3.08",
+"start": 418.54,
+"dur": 5.42,
+"text": "In about the time it took a machine to redo six years of poker, they measured the bolts.",
+"type": "E",
+"picture": "⇐ die Hand setzt eine Messuhr auf einen Bolzen, größer als ein Mensch. Darunter zwei gleich lange Balken: SIX YEARS OF POKER, REDONE | BOLTS, MEASURED",
+"mark": "N"
+},
+{
+"id": "3.09",
+"start": 423.96,
+"dur": 1.27,
+"text": "Half of them.",
+"type": "E",
+"picture": "Der Bolzenkranz genau von oben, exakt die Hälfte glänzt golden: HALF",
+"mark": "B*"
+},
+{
+"id": "3.10",
+"start": 425.23,
+"dur": 3.51,
+"text": "One of the crew tried to explain what it's all for.",
+"type": "S",
+"picture": "⇐ der letzte goldene Bolzen wird die Stirnlampe eines Helms: Jemand aus der Mannschaft setzt den Helm ab und dreht sich zu uns, hinter ihm der Ring",
+"mark": "N"
+},
+{
+"id": "3.11",
+"start": 428.74,
+"dur": 5.2,
+"text": "[CLIP C4]",
+"type": "C",
+"picture": "Der Helm gibt das echte Bild frei. ORIGINAL FOOTAGE · COMMONWEALTH FUSION SYSTEMS TEAM",
+"mark": ""
+},
+{
+"id": "3.12",
+"start": 433.94,
+"dur": 2.33,
+"text": "And that's someone who works there.",
+"type": "S",
+"picture": "Dieselbe Gestalt zuckt mit den Schultern, setzt den Helm auf und steigt zurück in den Ring",
+"mark": "B"
+},
+{
+"id": "3.13",
+"start": 436.27,
+"dur": 6.09,
+"text": "One day the biggest plane of all will be circling over us: superintelligence.",
+"type": "W",
+"picture": "⇐ der Ring wird das Triebwerk eines Flugzeugs, so groß wie der Himmel. Es schiebt sich über die Dächer, seine Fenster sind Buchstaben: SUPERINTELLIGENCE",
+"mark": "N*"
+},
+{
+"id": "3.14",
+"start": 442.36,
+"dur": 4.75,
+"text": "Landing that one safely for everybody is going to take a lot of hands.",
+"type": "W",
+"picture": "Eine ganze Stadt steht auf dem Flugfeld und winkt es mit leuchtenden Einweiserstäben herein, Kinder auf den Schultern: FOR EVERYBODY",
+"mark": "N*"
+},
+{
+"id": "3.15",
+"start": 447.11,
+"dur": 4.45,
+"text": "Could this channel borrow one of yours, just long enough to subscribe?",
+"type": "E",
+"picture": "Ein Paar Stäbe liegt noch am Boden. Gelbe Ärmel greifen danach, am Griff sitzt ein Knopf: SUBSCRIBE. Ein Klick, und sie leuchten",
+"mark": "N*"
+},
+{
+"id": "3.16",
+"start": 451.56,
+"dur": 2.55,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "⇐ das Licht des Stabs wird Farbe aus einer Sprühdose: drei Schablonen legen sich nacheinander aufs Papier, Blau, Gold, Gelb, und abgezogen steht da das Bild von eben, das Flugfeld mit dir",
+"mark": "N"
+},
+{
+"id": "3.17",
+"start": 454.11,
+"dur": 1.84,
+"text": "I will share my knowledge soon.",
+"type": "M",
+"picture": "Vierte Schablone, ein einziges Wort: SOON",
+"mark": "B"
+},
+{
+"id": "3.18",
+"start": 455.95,
+"dur": 2.49,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Ein Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "3.19",
+"start": 458.44,
+"dur": 2.62,
+"text": "So why not just skip the tower?",
+"type": "M",
+"picture": "⇐ die Nadel wird der Stiel eines Riesenhammers: Du holst aus, vor dir der Tower, er besteht aus lauter übereinandergelegten Holzscheiben, obenauf die Kanzel",
+"mark": "N"
+},
+{
+"id": "3.20",
+"start": 461.06,
+"dur": 2.96,
+"text": "No doctor, no signature, no bolts.",
+"type": "E",
+"picture": "Drei Schläge, drei Scheiben schießen seitlich heraus: DOCTOR · SIGNATURE · BOLTS. Die Kanzel sackt jedes Mal ein Stück und steht am Ende auf dem Boden",
+"mark": "B*"
+},
+{
+"id": "3.21",
+"start": 464.02,
+"dur": 4.31,
+"text": "The first ones are already trying it, and this is how that's going.",
+"type": "M",
+"picture": "Ein kleines Flugzeug landet ohne Tower, hoppelt durch eine Hecke, verliert ein Rad und bleibt schief vor einem Schaufenster stehen",
+"mark": "N"
+},
+{
+"id": "3.22",
+"start": 468.33,
+"dur": 3.85,
+"text": "In San Francisco there's a store where the boss is a machine.",
+"type": "S",
+"picture": "⇐ das Rad rollt weiter und wird die Scheibe hinter der Theke: Morgennebel in San Francisco, steile Straße, gestreifte Markise. Wo sonst der Chef steht, hängt eine Cyan-Scheibe: BOSS",
+"mark": "N"
+},
+{
+"id": "3.23",
+"start": 472.18,
+"dur": 3.49,
+"text": "Her name is Luna, and she hired the staff herself.",
+"type": "M",
+"picture": "Sie steht über der Kasse wie ein Mond. Zwei Namensschilder werden angesteckt: LUNA · BOSS, KAIA · STAFF",
+"mark": "B"
+},
+{
+"id": "3.24",
+"start": 475.67,
+"dur": 2.95,
+"text": "One applicant couldn't see her during the interview.",
+"type": "S",
+"picture": "⇐ das kleine Schild wird ein Laptop auf einem Küchentisch: Jemand sitzt davor, von hinten, frisch gebügeltes Hemd. Das andere Fenster im Gespräch ist schwarz",
+"mark": "N"
+},
+{
+"id": "3.25",
+"start": 478.62,
+"dur": 1.89,
+"text": "Luna had an explanation.",
+"type": "M",
+"picture": "Im Schwarz geht eine schmale Cyan-Sichel auf: LUNA",
+"mark": "B"
+},
+{
+"id": "3.26",
+"start": 480.51,
+"dur": 1.96,
+"text": "\"I have no face!\"",
+"type": "E",
+"picture": "Der Satz füllt das ganze schwarze Fenster: “I HAVE NO FACE!”",
+"mark": "B*"
+},
+{
+"id": "3.27",
+"start": 482.47,
+"dur": 1.97,
+"text": "She has no hands, either.",
+"type": "M",
+"picture": "Der Laden von außen vor Sonnenaufgang: An der Türklinke hängt ein Paar leerer Handschuhe, die Scheibe leuchtet drinnen, nichts passiert",
+"mark": "N"
+},
+{
+"id": "3.28",
+"start": 484.44,
+"dur": 6.08,
+"text": "So in the morning Kaia Rivera, who's twenty-two, comes in and unlocks the door.",
+"type": "S",
+"picture": "Von innen: Der Rollladen geht hoch, Streifen für Streifen fällt Morgenlicht über den Boden bis zur Theke, eine junge Frau in Lavendel dreht den Schlüssel um: KAIA RIVERA, 22",
+"mark": "N*"
+},
+{
+"id": "3.29",
+"start": 490.52,
+"dur": 6.57,
+"text": "Kaia wanted the store to post more online, but for weeks Luna couldn't remember the Instagram password.",
+"type": "E",
+"picture": "⇐ der letzte Lichtstreifen wird ein Passwortfeld, lang wie ein Regalbrett: INSTAGRAM · PASSWORD. Luna legt Punkt um Punkt hinein, das Brett schüttelt den Kopf, alle Punkte rollen herunter. Noch einmal, und noch einmal: FOR WEEKS",
+"mark": "N"
+},
+{
+"id": "3.30",
+"start": 497.09,
+"dur": 4.49,
+"text": "\"I have to boss the boss more than in a normal situation,\" Kaia says.",
+"type": "M",
+"picture": "⇐ ein Punkt rollt aus der Tür und ist die Scheibe: Kaia treibt sie mit einem Stöckchen die steile Straße hinauf wie ein Kind seinen Reifen. An den Hauswänden Wort für Wort: “I HAVE TO BOSS THE BOSS MORE THAN IN A NORMAL SITUATION” · KAIA RIVERA",
+"mark": "N*"
+},
+{
+"id": "3.31",
+"start": 501.58,
+"dur": 1.56,
+"text": "\"She forgets things.\"",
+"type": "M",
+"picture": "Aus der Scheibe fallen kleine Zettel und bleiben auf der Straße liegen: “SHE FORGETS THINGS.”",
+"mark": "B"
+},
+{
+"id": "3.32",
+"start": 503.14,
+"dur": 2.22,
+"text": "Most of us have had that boss.",
+"type": "M",
+"picture": "⇐ ein Zettel hängt gerahmt an der Wand: eine ganze Wand voller Chefs mit Krawatte, vor jedem Gesicht ein Telefon, eine Zeitung, ein Becher",
+"mark": "N"
+},
+{
+"id": "3.33",
+"start": 505.36,
+"dur": 2.31,
+"text": "Ours just had a face.",
+"type": "M",
+"picture": "Der letzte Rahmen ganz rechts: Da ist nur die Scheibe",
+"mark": "B"
+},
+{
+"id": "3.34",
+"start": 507.67,
+"dur": 4.69,
+"text": "So far, the store has taken in barely more than it cost to run Luna.",
+"type": "E",
+"picture": "⇐ die Streifen einer Krawatte werden die Streifen der Markise, zwei davon laufen als Balken nach rechts: TAKEN IN ist kaum länger als COST OF RUNNING LUNA",
+"mark": "N"
+},
+{
+"id": "3.35",
+"start": 512.36,
+"dur": 2.48,
+"text": "But what happens without a Kaia?",
+"type": "M",
+"picture": "Kaia hängt die Schürze an den Haken und geht. Wo sie stand, bleibt ihr Umriss als helles Loch mitten im Laden",
+"mark": "N"
+},
+{
+"id": "3.36",
+"start": 514.84,
+"dur": 3.11,
+"text": "This winter, a lab put that to the test.",
+"type": "E",
+"picture": "⇐ durch das Loch schauen wir in ein Labor im Winter: Auf einem langen Tisch steht eine Reihe winziger Läden unter einer Glashaube",
+"mark": "N"
+},
+{
+"id": "3.37",
+"start": 517.95,
+"dur": 5.19,
+"text": "Fifteen companies, run by machines, got three days and no human help.",
+"type": "E",
+"picture": "In jedem Laden eine kleine Scheibe, dreimal wird es hell und dunkel: 15 COMPANIES · 3 DAYS · NO HUMAN HELP",
+"mark": "B"
+},
+{
+"id": "3.38",
+"start": 523.14,
+"dur": 2.15,
+"text": "Not one made a profit.",
+"type": "E",
+"picture": "Alle fünfzehn Markisen klappen zu, eine nach der anderen: 0 MADE A PROFIT",
+"mark": "B*"
+},
+{
+"id": "3.39",
+"start": 525.29,
+"dur": 6.05,
+"text": "The best result came from a machine that did the math and decided the smartest thing was to do nothing.",
+"type": "M",
+"picture": "Eine der Scheiben schreibt eine ganze Wand voll Rechnungen, am Ende steht = 0. Aus dem Gleichheitszeichen klappt ein Liegestuhl auf, sie legt sich hinein: BEST RESULT: DO NOTHING",
+"mark": "N*"
+},
+{
+"id": "3.40",
+"start": 531.34,
+"dur": 3.61,
+"text": "And twenty-one times, it asked a human for help anyway.",
+"type": "E",
+"picture": "Sie klopft von innen ans Glas, 21 Klopfringe breiten sich aus. Draußen steht jemand mit dem Rücken zu ihr und rührt in seinem Kaffee: 21 CALLS FOR HELP",
+"mark": "N"
+},
+{
+"id": "3.41",
+"start": 534.95,
+"dur": 2.14,
+"text": "Twice, it got a yes.",
+"type": "E",
+"picture": "Zwei der Ringe werden golden: 2 × YES",
+"mark": "B*"
+},
+{
+"id": "3.42",
+"start": 537.09,
+"dur": 1.75,
+"text": "You can laugh about that.",
+"type": "S",
+"picture": "Du lehnst von außen an der Haube und lachst, dass die kleinen Läden wackeln",
+"mark": "B"
+},
+{
+"id": "3.43",
+"start": 538.84,
+"dur": 1.66,
+"text": "Now give it ten years.",
+"type": "E",
+"picture": "Zehn Ringe fallen auf den kleinsten Laden, mit jedem wächst er um ein Stockwerk, erst bis zur Haube, dann durch sie hindurch",
+"mark": "B"
+},
+{
+"id": "3.44",
+"start": 540.5,
+"dur": 2.8,
+"text": "For a machine, that could be next Christmas.",
+"type": "E",
+"picture": "Er steht jetzt über dir, ganz oben hängt der Tannenkranz: NEXT CHRISTMAS?",
+"mark": "B*"
+},
+{
+"id": "3.45",
+"start": 543.3,
+"dur": 4.49,
+"text": "Most big American companies live in Delaware, at least on paper.",
+"type": "E",
+"picture": "⇐ der Turm wird einer von vielen: ein winziger Küstenstreifen, DELAWARE, dicht an dicht voll Wolkenkratzer, dünn wie Spielkarten. Ein Windstoß vom Meer, und alle flattern: ON PAPER",
+"mark": "N*"
+},
+{
+"id": "3.46",
+"start": 547.79,
+"dur": 5.28,
+"text": "There's already a draft law there for a new kind, run by a machine instead of a person.",
+"type": "E",
+"picture": "Ein Bleistift zeichnet einen neuen dazu, gestrichelt, oben in der Chefetage sitzt die Scheibe: DRAFT LAW",
+"mark": "B"
+},
+{
+"id": "3.47",
+"start": 553.07,
+"dur": 2.03,
+"text": "It could own the house next door.",
+"type": "M",
+"picture": "⇐ das gestrichelte Blatt faltet sich zu einem Haus: Es steht direkt neben deinem, in jedem Fenster Cyan. Am Gartentor: OWNER",
+"mark": "N"
+},
+{
+"id": "3.48",
+"start": 555.1,
+"dur": 2.13,
+"text": "It could sue you over the fence.",
+"type": "M",
+"picture": "Ein Brief schiebt sich über den Gartenzaun und hört nicht mehr auf: LAWSUIT. Du stehst mit der Gießkanne da",
+"mark": "B*"
+},
+{
+"id": "3.49",
+"start": 557.23,
+"dur": 6.81,
+"text": "And by November, Clark expects companies like that to take in tens of millions, all by themselves.",
+"type": "E",
+"picture": "⇐ das Wasser aus deiner Gießkanne läuft über das Mühlrad vom Anfang. Diesmal ist kein Mensch da, die Säcke füllen sich allein und stehen bis zum Horizont: TENS OF MILLIONS · BY NOVEMBER · JACK CLARK'S PREDICTION",
+"mark": "N*"
+},
+{
+"id": "3.50",
+"start": 564.04,
+"dur": 3.88,
+"text": "If he's right, a company like that doesn't have to fire you.",
+"type": "E",
+"picture": "⇐ die Säcke werden Scheiben: eine Wand aus Scheiben, hoch wie ein Haus, Reihe über Reihe dicht gepackt. Du gehst mit deinem Schild in der Hand davor entlang und suchst deine Lücke",
+"mark": "N"
+},
+{
+"id": "3.51",
+"start": 567.92,
+"dur": 2.54,
+"text": "It never needed you in the first place.",
+"type": "E",
+"picture": "Die Kamera fährt zurück: Nirgends in der ganzen Wand ist ein Loch in deiner Form",
+"mark": "B*"
+},
+{
+"id": "3.52",
+"start": 570.46,
+"dur": 4.93,
+"text": "Money comes in, money goes out, and none of it ever stops by your house.",
+"type": "E",
+"picture": "Eine goldene Hochstraße ohne Ausfahrt läuft über dein Dach hinweg: MONEY IN, MONEY OUT. Unten bei dir kommt nur ihr Schatten an",
+"mark": "N*"
+},
+{
+"id": "3.53",
+"start": 575.39,
+"dur": 6.5,
+"text": "So if the fast part works without us, what does anybody still need you for?",
+"type": "M",
+"picture": "Im Schatten der Hochstraße, du allein von vorn, klein. Auf dem goldenen Schild in deiner Hand steht NEEDED FOR: und dahinter eine leere Linie",
+"mark": "N* MR"
+},
+{
+"id": "4.01",
+"start": 581.89,
+"dur": 4.41,
+"text": "There is an answer, and at first it sounds like an insult.",
+"type": "M",
+"picture": "(Reim auf die leere Linie:) die Oberkante einer Hecke, dann der ganze Garten in der Abenddämmerung: Du stehst zwischen hohen, sauber geschnittenen Hecken mit seltsamen Kurven. Von hier unten ergibt es keinen Sinn",
+"mark": "N"
+},
+{
+"id": "4.02",
+"start": 586.3,
+"dur": 2.71,
+"text": "Jack Clark puts it politely.",
+"type": "S",
+"picture": "Der Mann in Petrol reicht dir über die Hecke einen großen Blumenstrauß, mit einer kleinen Verbeugung",
+"mark": "N"
+},
+{
+"id": "4.03",
+"start": 589.01,
+"dur": 5.52,
+"text": "[CLIP C6]",
+"type": "C",
+"picture": "Der Strauß gibt das echte Bild frei. ORIGINAL FOOTAGE · JACK CLARK, CO-FOUNDER, ANTHROPIC",
+"mark": ""
+},
+{
+"id": "4.04",
+"start": 594.53,
+"dur": 4.91,
+"text": "In Tokyo the machines say it themselves, and they've dropped the polite part.",
+"type": "M",
+"picture": "⇐ die Blüten fallen ab, die kahlen Stiele stecken im Schlitz des Holzkastens in Tokio: COMPLAINTS. Eine Scheibe schiebt den nächsten Zettel hinein, ganz ohne Blumen",
+"mark": "N"
+},
+{
+"id": "4.05",
+"start": 599.44,
+"dur": 8.54,
+"text": "At NEC, a big Japanese company, one department has more than two hundred employees, and not one of them is a person.",
+"type": "E",
+"picture": "Langer Flug ganz dicht über die Tischplatten des Büros bei Nacht: Tisch um Tisch taucht aus dem Dunkel auf, auf jedem steht eine Scheibe, NEC · MORE THAN 200 EMPLOYEES. Der Flug endet am Eingang vor dem Schuhregal: Da steht kein einziges Paar, 0 PEOPLE",
+"mark": "N*"
+},
+{
+"id": "4.06",
+"start": 607.98,
+"dur": 4.71,
+"text": "The boss has a name, Osamu Zentai, and he's a machine as well.",
+"type": "M",
+"picture": "Am Fensterplatz steht der größte Schreibtisch mit der größten Scheibe, hinter ihr die Lichter der Stadt. Ein Tischschild wird hingestellt: OSAMU ZENTAI · DEPARTMENT HEAD",
+"mark": "N"
+},
+{
+"id": "4.07",
+"start": 612.69,
+"dur": 2.39,
+"text": "But an office is an office.",
+"type": "S",
+"picture": "Drei Scheiben stehen um den Wasserspender herum, eine große Luftblase steigt auf, keine sagt etwas",
+"mark": "N"
+},
+{
+"id": "4.08",
+"start": 615.08,
+"dur": 5.92,
+"text": "Every Friday they all fill out a staff survey, with a section for what they want from the humans.",
+"type": "E",
+"picture": "⇐ das Licht des Wasserspenders fällt auf einen Fragebogen, hoch wie eine Wand, schräg von der Seite: STAFF SURVEY · FRIDAY. Cyan-Striche füllen Zeile um Zeile, unten bleibt ein großes Feld: WHAT DO YOU WANT FROM THE HUMANS?",
+"mark": "N"
+},
+{
+"id": "4.09",
+"start": 621.0,
+"dur": 3.27,
+"text": "For weeks now, the same complaint has been in there.",
+"type": "E",
+"picture": "Woche um Woche legt sich ein neues Blatt darüber, wie dünne Folien, und immer an derselben Stelle wird es dunkler",
+"mark": "B"
+},
+{
+"id": "4.10",
+"start": 624.27,
+"dur": 1.68,
+"text": "Too slow.",
+"type": "E",
+"picture": "Durch alle Blätter hindurch stehen zwei Wörter: TOO SLOW. Klein darunter: TRANSLATED",
+"mark": "B*"
+},
+{
+"id": "4.11",
+"start": 625.95,
+"dur": 5.3,
+"text": "In December, someone asked the boss if anything was stuck, waiting for a human.",
+"type": "M",
+"picture": "Ein kleiner Mensch mit Aktentasche steht vor dem riesigen Schreibtisch und schaut zur großen Scheibe hoch: DECEMBER · ANYTHING STUCK?",
+"mark": "N"
+},
+{
+"id": "4.12",
+"start": 631.25,
+"dur": 1.95,
+"text": "Twenty things, he said.",
+"type": "E",
+"picture": "Über dem Schreibtisch heben zwanzig Mappen ab und kreisen wie die Flugzeuge über deinem Haus: 20",
+"mark": "B*"
+},
+{
+"id": "4.13",
+"start": 633.2,
+"dur": 3.58,
+"text": "\"Once you decide, the machines can move ahead right away.\"",
+"type": "E",
+"picture": "Das Zitat Wort für Wort auf der Scheibe: “ONCE YOU DECIDE, THE MACHINES CAN MOVE AHEAD RIGHT AWAY.” · OSAMU ZENTAI · TRANSLATED",
+"mark": "B"
+},
+{
+"id": "4.14",
+"start": 636.78,
+"dur": 3.81,
+"text": "As long as there have been people, we've been the ones who wait.",
+"type": "W",
+"picture": "⇐ eine Mappe wird ein Felsen am Meer: Darauf sitzt jemand im Fellumhang, das Kinn in der Hand, Blick nach oben. Dann beginnt eine lange Fahrt nach rechts durch alle Zeiten, immer dieselbe Haltung",
+"mark": "N*"
+},
+{
+"id": "4.15",
+"start": 640.59,
+"dur": 3.99,
+"text": "For rain, for the harvest, for the doctor to call back.",
+"type": "M",
+"picture": "Eine Bäuerin unter einer dunklen Wolke. Ein Mann am Rand eines grünen Feldes. Eine Frau neben einem Telefon. Immer das Kinn in der Hand",
+"mark": "B"
+},
+{
+"id": "4.16",
+"start": 644.58,
+"dur": 4.79,
+"text": "Now, for the first time, something is waiting for us.",
+"type": "W",
+"picture": "Die Kamera dreht sich um und zeigt, wohin sie schauen: Am Himmel stehen neun Flugzeuge, alle Nasen zu uns, und warten",
+"mark": "B*"
+},
+{
+"id": "4.17",
+"start": 649.37,
+"dur": 5.53,
+"text": "Because one job in that department is still open, and none of the two hundred can take it.",
+"type": "E",
+"picture": "⇐ das größte Flugzeug wird die Wand aus zweihundert Scheiben in Tokio, und mitten in dieser Wand ist ein Loch in der Form eines Menschen. Eine Scheibe nach der anderen rollt hinein und fällt hinten wieder heraus",
+"mark": "N*"
+},
+{
+"id": "4.18",
+"start": 654.9,
+"dur": 2.26,
+"text": "Somebody has to say yes.",
+"type": "E",
+"picture": "Du stellst dich hinein: Es passt, warmes Licht geht an. Auf deinem goldenen Schild steht jetzt NEEDED FOR: SAYING YES",
+"mark": "B*"
+},
+{
+"id": "4.19",
+"start": 657.16,
+"dur": 3.8,
+"text": "If a machine gets one wrong, it simply moves on to the next.",
+"type": "M",
+"picture": "Ein langer Tisch bei Nacht, die Scheibe schiebt Mappe um Mappe weiter. Eine rutscht über die Kante und fällt, sie macht im selben Takt weiter",
+"mark": "N"
+},
+{
+"id": "4.20",
+"start": 660.96,
+"dur": 1.83,
+"text": "It doesn't need any sleep.",
+"type": "M",
+"picture": "Draußen wird es dunkel und wieder hell und wieder dunkel, der Takt bleibt",
+"mark": "B"
+},
+{
+"id": "4.21",
+"start": 662.79,
+"dur": 2.51,
+"text": "But it won't lose any over you, either.",
+"type": "M",
+"picture": "Unten auf dem Boden liegt die eine Mappe im Schatten, auf dem Reiter steht: YOU",
+"mark": "B"
+},
+{
+"id": "4.22",
+"start": 665.3,
+"dur": 3.5,
+"text": "And when it's about your kid, you want somebody who would.",
+"type": "S",
+"picture": "Ganz unten auf dem Teppich, drei Uhr nachts: Von der Bettkante über dir hängt eine kleine Hand herunter, du liegst wach auf dem Boden und hältst sie fest",
+"mark": "N*"
+},
+{
+"id": "4.23",
+"start": 668.8,
+"dur": 2.33,
+"text": "That's what they still need you for.",
+"type": "M",
+"picture": "Neben dir brennt eine einzige goldene Lampe der Landebahn als Nachtlicht",
+"mark": "B"
+},
+{
+"id": "4.24",
+"start": 671.13,
+"dur": 6.03,
+"text": "Maybe lately you've felt too slow for all this, like some lab decides it without you.",
+"type": "M",
+"picture": "⇐ die Lampe wird eine von vielen in der Decke eines Flughafengangs: Auf dem Rollsteig sausen die Scheiben vorbei, du gehst zu Fuß daneben. Hinter einer Glaswand sitzt ein Labor am Tisch und entscheidet, ohne aufzuschauen",
+"mark": "N"
+},
+{
+"id": "4.25",
+"start": 677.16,
+"dur": 2.13,
+"text": "Well, you are slow.",
+"type": "E",
+"picture": "⇐ der Gang wird ein Weg zwischen den Hecken vom Anfang, und jetzt steigt die Kamera hoch: Die Hecken schreiben ein Wort, SLOW, und du stehst mitten im O",
+"mark": "N*"
+},
+{
+"id": "4.26",
+"start": 679.29,
+"dur": 5.06,
+"text": "And that's the best news you'll hear about artificial intelligence in twenty twenty-seven.",
+"type": "W",
+"picture": "Die Sonne geht auf und vergoldet jede Kante, das Wort leuchtet bis zum Horizont: BEST NEWS OF 2027",
+"mark": "B"
+},
+{
+"id": "4.27",
+"start": 684.35,
+"dur": 4.61,
+"text": "The one everybody has to wait for is the one who gets to decide.",
+"type": "E",
+"picture": "⇐ der Weg im O wird eine Rollbahn: Neun riesige Flugzeuge stehen Nase an Heck still, weil eine Entenfamilie hinüberwatschelt. Hinter der letzten Ente gehst du mit dem Kaffeebecher",
+"mark": "N*"
+},
+{
+"id": "4.28",
+"start": 688.96,
+"dur": 4.58,
+"text": "But if you're the slow link, why don't they just take you out of the chain?",
+"type": "E",
+"picture": "⇐ die Reihe der Flugzeuge wird eine Ankerkette: Cyan-Glieder, die schnell durchlaufen, dazwischen ein goldenes, das langsam ist, YOU. Von rechts schiebt sich eine große Zange heran",
+"mark": "N"
+},
+{
+"id": "4.29",
+"start": 693.54,
+"dur": 1.79,
+"text": "Some of them plan to.",
+"type": "E",
+"picture": "Schnapp: Das goldene Glied fällt, die Kette läuft ohne Lücke weiter",
+"mark": "B*"
+},
+{
+"id": "4.30",
+"start": 695.33,
+"dur": 7.13,
+"text": "Ask the bosses of twenty big companies who expects machines to decide without a human yes in a few years.",
+"type": "E",
+"picture": "⇐ das fallende Glied wird ein runder Konferenztisch, genau von oben: ringsum zwanzig Paar Manschetten, in der Mitte steht die Frage: MACHINES DECIDE, NO HUMAN YES, IN A FEW YEARS?",
+"mark": "N"
+},
+{
+"id": "4.31",
+"start": 702.46,
+"dur": 1.64,
+"text": "Eight hands go up.",
+"type": "E",
+"picture": "Acht Arme schnellen über den Tisch hoch: 8 OF 20",
+"mark": "B*"
+},
+{
+"id": "4.32",
+"start": 704.1,
+"dur": 3.72,
+"text": "Ask who has all the safeguards ready, and you get one.",
+"type": "E",
+"picture": "Die Frage wechselt: ALL SAFEGUARDS READY? Lange nichts, dann ein einziger Arm: 1 OF 20",
+"mark": "B"
+},
+{
+"id": "4.33",
+"start": 707.82,
+"dur": 6.44,
+"text": "Honestly, if your own kid were waiting for a medicine, every human in that chain would cost her a day.",
+"type": "E",
+"picture": "Eine Menschenkette quer durchs Bild reicht ein goldenes Päckchen weiter, ganz rechts wartet deine Erstklässlerin auf einem Stuhl. Bei jeder Hand geht dahinter die Sonne einmal auf und unter: + 1 DAY, + 1 DAY, + 1 DAY",
+"mark": "N*"
+},
+{
+"id": "4.34",
+"start": 714.26,
+"dur": 1.8,
+"text": "You'd want them gone, too.",
+"type": "E",
+"picture": "Die Leute verblassen, das Päckchen fliegt allein durch die Luft",
+"mark": "B"
+},
+{
+"id": "4.35",
+"start": 716.06,
+"dur": 1.9,
+"text": "But remember the second vaccine.",
+"type": "M",
+"picture": "Eine Gestalt in der Mitte bleibt golden stehen. Hinter ihr, dunkel, das große X der gesperrten Landebahn",
+"mark": "B"
+},
+{
+"id": "4.36",
+"start": 717.96,
+"dur": 3.28,
+"text": "Somebody had to be watching to stop that trial.",
+"type": "E",
+"picture": "Sie hebt die Hand, das X leuchtet auf: SOMEBODY WAS WATCHING",
+"mark": "B*"
+},
+{
+"id": "4.37",
+"start": 721.24,
+"dur": 3.93,
+"text": "So keep the tower, and clear the paper off the desk.",
+"type": "E",
+"picture": "Der Tower bei Tag: Aus allen Fenstern der Kanzel fliegt das Papier davon wie ein Taubenschwarm. Der Tower steht, der Tisch darin ist leer",
+"mark": "N*"
+},
+{
+"id": "4.38",
+"start": 725.17,
+"dur": 1.63,
+"text": "How do you do both?",
+"type": "M",
+"picture": "Ein letztes Blatt bleibt am Geländer hängen und zappelt: HOW?",
+"mark": "B"
+},
+{
+"id": "4.39",
+"start": 726.8,
+"dur": 3.63,
+"text": "Health insurers, of all people, have a rule for that.",
+"type": "S",
+"picture": "⇐ das Blatt wird unter einer Scheibe durchgeschoben: die Halle einer Versicherung, hoch und streng, ein Schalter, dahinter nur zwei gefaltete Hände: HEALTH INSURANCE",
+"mark": "N"
+},
+{
+"id": "4.40",
+"start": 730.43,
+"dur": 5.41,
+"text": "The easy yes, the kind nobody loses sleep over, can come from a machine.",
+"type": "E",
+"picture": "Zwei Wege wie bei der Passkontrolle. Der linke: Vor dir klappt ein Glastor von selbst auf, Cyan-Licht: EASY YES · MACHINE",
+"mark": "N*"
+},
+{
+"id": "4.41",
+"start": 735.84,
+"dur": 2.16,
+"text": "A no needs a person.",
+"type": "E",
+"picture": "Der rechte: ein Schalter, dahinter sitzt ein Mensch und liest: NO · A PERSON",
+"mark": "B*"
+},
+{
+"id": "4.42",
+"start": 738.0,
+"dur": 1.55,
+"text": "You know their holding pattern.",
+"type": "M",
+"picture": "Du sitzt auf einem Karussellpferd, den Hörer am Ohr, und drehst dich",
+"mark": "N"
+},
+{
+"id": "4.43",
+"start": 739.55,
+"dur": 1.44,
+"text": "It comes with music.",
+"type": "M",
+"picture": "Über dem Karussell ziehen Noten ihre Runden: PLEASE HOLD",
+"mark": "B"
+},
+{
+"id": "4.44",
+"start": 740.99,
+"dur": 6.55,
+"text": "But in one test, the wait to get a medicine approved went from a whole workday to twenty-nine seconds.",
+"type": "E",
+"picture": "Runde um Runde dreht es sich vom Morgenlicht bis in den Abend: A WHOLE WORKDAY. Dann noch einmal: Nach einer Vierteldrehung hält es, du steigst ab: 29 SECONDS · ONE TEST, OPTUM",
+"mark": "B*"
+},
+{
+"id": "4.45",
+"start": 747.54,
+"dur": 5.56,
+"text": "And before a medical no goes out, somebody who has a face has to look at it.",
+"type": "M",
+"picture": "⇐ das Licht des Karussells wird eine Leselampe: Briefe mit einem großen NO laufen an ihr vorbei. Bei jedem beugt sich jemand vor, und sein Profil fällt als Schatten auf das Papier",
+"mark": "N*"
+},
+{
+"id": "4.46",
+"start": 753.1,
+"dur": 1.42,
+"text": "That's their promise.",
+"type": "E",
+"picture": "Unten auf jedem Blatt: LOOKED AT BY: und eine leere Linie",
+"mark": "B"
+},
+{
+"id": "4.47",
+"start": 754.52,
+"dur": 3.04,
+"text": "Go ahead and laugh, but hold them to it.",
+"type": "S",
+"picture": "Du faltest eins davon zusammen und steckst es in die Tasche des gelben Mantels",
+"mark": "B"
+},
+{
+"id": "4.48",
+"start": 757.56,
+"dur": 3.9,
+"text": "When a no comes, ask which human being looked at it.",
+"type": "E",
+"picture": "Derselbe strenge Schalter, diesmal von deiner Seite: Du legst das Blatt hin, der Finger liegt auf der leeren Linie: WHICH HUMAN BEING LOOKED AT IT?",
+"mark": "N"
+},
+{
+"id": "4.49",
+"start": 761.46,
+"dur": 2.3,
+"text": "That leaves the hard yes.",
+"type": "E",
+"picture": "Alle Lampen der Halle gehen aus. Übrig bleibt im Licht ein einziger großer Kupferschalter, die Klinge waagerecht: THE HARD YES",
+"mark": "N"
+},
+{
+"id": "4.50",
+"start": 763.76,
+"dur": 4.26,
+"text": "So what does it look like when one of those years finally lands?",
+"type": "W",
+"picture": "⇐ der Lichtkegel wird der Strahl von Landelichtern: Regen, dicke Wolken, dann brechen zwei Lichter durch und kommen direkt auf uns zu",
+"mark": "N*"
+},
+{
+"id": "4.51",
+"start": 768.02,
+"dur": 3.72,
+"text": "And who's in the tower when it does?",
+"type": "W",
+"picture": "Im Tower geht das Licht an. Hinter dem Milchglas stehen drei Schatten, zwei große und ein ganz kleiner",
+"mark": "N* MR"
+},
+{
+"id": "5.01",
+"start": 771.74,
+"dur": 6.07,
+"text": "KJ Muldoon was only days old when doctors in Philadelphia found out what he had.",
+"type": "S",
+"picture": "(Reim auf den ganz kleinen Schatten:) Ein Klinikzimmer genau von oben, tiefes Nachtblau, in der Mitte ein warmer Lichtkreis: ein cremefarbenes Bündel, nicht größer als die Hände daneben. KJ MULDOON · DAYS OLD · PHILADELPHIA",
+"mark": "N"
+},
+{
+"id": "5.02",
+"start": 777.81,
+"dur": 6.15,
+"text": "His body couldn't get rid of a poison it makes itself, because of a wrong letter in his DNA.",
+"type": "E",
+"picture": "⇐ das Bündel wird ein kleines Rohrsystem aus Messing, Wasser läuft golden hindurch. Ein Ventil hat die Form eines Buchstabens und steht verkehrt herum, dahinter staut es sich violett: ONE WRONG LETTER",
+"mark": "N*"
+},
+{
+"id": "5.03",
+"start": 783.96,
+"dur": 3.77,
+"text": "Half the babies with this illness die in their first week.",
+"type": "E",
+"picture": "Zehn kleine Lampen in zehn Fenstern der Klinik, sieben Nächte ziehen darüber hinweg, still gehen fünf davon aus: HALF · IN THE FIRST WEEK",
+"mark": "N"
+},
+{
+"id": "5.04",
+"start": 787.73,
+"dur": 4.09,
+"text": "His dad, Kyle, had already bought him something to wear.",
+"type": "S",
+"picture": "⇐ hinter einem der hellen Fenster: ein großer Mann in Orange zieht aus einer Papiertüte ein winziges grünes Trikot und hält es mit zwei Fingern hoch: KYLE, HIS DAD",
+"mark": "N"
+},
+{
+"id": "5.05",
+"start": 791.82,
+"dur": 10.4,
+"text": "[CLIP C7]",
+"type": "C",
+"picture": "Das Trikot gibt das echte Bild frei. ORIGINAL FOOTAGE · KYLE MULDOON, KJ'S FATHER",
+"mark": ""
+},
+{
+"id": "5.06",
+"start": 802.22,
+"dur": 4.62,
+"text": "But one evening that same week, KJ's doctor wrote an email.",
+"type": "M",
+"picture": "Abend, alle sind weg: Eine Ärztin in Hellblau sitzt klein vor einem wandhohen dunklen Feld. Ein goldener Cursor, größer als sie, blinkt und wartet",
+"mark": "N"
+},
+{
+"id": "5.07",
+"start": 806.84,
+"dur": 6.02,
+"text": "Her name is Rebecca Ahrens-Nicklas, and she was asking for a medicine that didn't exist.",
+"type": "E",
+"picture": "Sie tippt, der Cursor zeichnet: eine gestrichelte, leere Ampulle, hoch wie die Wand: REBECCA AHRENS-NICKLAS, KJ'S DOCTOR · A MEDICINE THAT DIDN'T EXIST",
+"mark": "B"
+},
+{
+"id": "5.08",
+"start": 812.86,
+"dur": 3.27,
+"text": "It would have to find that one letter and fix it.",
+"type": "E",
+"picture": "Die gestrichelte Ampulle fährt an Tausenden Buchstaben-Ventilen entlang, findet das eine und dreht es richtig herum",
+"mark": "B*"
+},
+{
+"id": "5.09",
+"start": 816.13,
+"dur": 3.89,
+"text": "Something like that usually takes the better part of a decade.",
+"type": "E",
+"picture": "⇐ das Ventilrad wird ein Jahresring, dann noch einer, fast zehn, sie füllen das ganze Bild: USUALLY: MOST OF A DECADE",
+"mark": "N"
+},
+{
+"id": "5.10",
+"start": 820.02,
+"dur": 2.37,
+"text": "Half a year later, it was ready.",
+"type": "E",
+"picture": "Alle fallen weg bis auf einen halben Ring, und die gestrichelte Ampulle darin füllt sich mit Licht: HALF A YEAR",
+"mark": "B*"
+},
+{
+"id": "5.11",
+"start": 822.39,
+"dur": 5.25,
+"text": "And the FDA, that same FDA, said yes in a week.",
+"type": "E",
+"picture": "Der Kupferschalter vom Anfang: Sieben kleine Lampen gehen daneben an, eine für jeden Tag, dann schlägt die Klinge nach oben ein, Funken: FDA · YES · IN A WEEK",
+"mark": "N*"
+},
+{
+"id": "5.12",
+"start": 827.64,
+"dur": 2.9,
+"text": "So that's what ten years in one looks like.",
+"type": "W",
+"picture": "Beide Lampenreihen leuchten, Cyan und Gold, ein kleines Flugzeug setzt weich auf: TEN YEARS IN ONE",
+"mark": "B*"
+},
+{
+"id": "5.13",
+"start": 830.54,
+"dur": 3.41,
+"text": "It already happened, and the fast ones were people.",
+"type": "E",
+"picture": "Das Flugzeug von unten: Statt Rädern laufen da Dutzende Beine, in Kitteln, Turnschuhen und Clogs",
+"mark": "N*"
+},
+{
+"id": "5.14",
+"start": 833.95,
+"dur": 5.51,
+"text": "They'd spent two years practicing for it, and it was an exception, for one child.",
+"type": "E",
+"picture": "Davor dieselben Beine auf zwei Proberunden um den Platz: 2 YEARS OF PRACTICE. In der Kabine ist ein einziger, winziger Sitz: ONE CHILD",
+"mark": "B"
+},
+{
+"id": "5.15",
+"start": 839.46,
+"dur": 5.41,
+"text": "Still, nobody gets to tell you anymore that careful has to mean slow.",
+"type": "M",
+"picture": "⇐ der Platz wird ein Sportplatz: Eierlauf in weißen Kitteln, alle rennen, so schnell sie können, und kein Ei fällt: CAREFUL ≠ SLOW",
+"mark": "N*"
+},
+{
+"id": "5.16",
+"start": 844.87,
+"dur": 4.52,
+"text": "But the hardest yes in this story wasn't up to the FDA.",
+"type": "M",
+"picture": "⇐ eins der Eier wird ein fernes helles Fenster: Der Schalter der FDA wird klein und bleibt zurück, die Kamera zieht an ihm vorbei auf dieses eine Fenster zu",
+"mark": "N"
+},
+{
+"id": "5.17",
+"start": 849.39,
+"dur": 2.55,
+"text": "It was up to KJ's mom and dad.",
+"type": "W",
+"picture": "Das Fenster ist die Kanzel des Towers: zwei Menschen, dazwischen ein Kinderbett, dahinter die ganze Nacht: MOM AND DAD",
+"mark": "N*"
+},
+{
+"id": "5.18",
+"start": 851.94,
+"dur": 2.97,
+"text": "His doctor made them only one promise.",
+"type": "S",
+"picture": "Die Ärztin in Hellblau geht vor ihnen in die Knie",
+"mark": "B"
+},
+{
+"id": "5.19",
+"start": 854.91,
+"dur": 6.38,
+"text": "\"I don't know if it will work, but I promise I will do everything I can to make sure it is safe.\"",
+"type": "E",
+"picture": "Auf dem dunklen Glas der Kanzel steht ihr Satz, Wort für Wort: “I DON'T KNOW IF IT WILL WORK, BUT I PROMISE I WILL DO EVERYTHING I CAN TO MAKE SURE IT IS SAFE.” · REBECCA AHRENS-NICKLAS. Die erste Hälfte bleibt blass, ab PROMISE wird es hell",
+"mark": "B"
+},
+{
+"id": "5.20",
+"start": 861.29,
+"dur": 1.92,
+"text": "The rest was on them.",
+"type": "S",
+"picture": "Die Ärztin geht hinaus. Die beiden stehen allein vor ihrem eigenen Kupferschalter, die Klinge waagerecht",
+"mark": "B"
+},
+{
+"id": "5.21",
+"start": 863.21,
+"dur": 2.34,
+"text": "This is how Kyle puts it.",
+"type": "S",
+"picture": "Kyle hebt den Kopf und dreht sich zu uns",
+"mark": "B"
+},
+{
+"id": "5.22",
+"start": 865.55,
+"dur": 9.32,
+"text": "[CLIP C8]",
+"type": "C",
+"picture": "Das Glas der Kanzel gibt das echte Bild frei. ORIGINAL FOOTAGE · KYLE MULDOON, KJ'S FATHER",
+"mark": ""
+},
+{
+"id": "5.23",
+"start": 874.87,
+"dur": 2.34,
+"text": "They asked a lot of questions.",
+"type": "M",
+"picture": "Ein Fensterbrett in der Klinik, ein leerer Kaffeebecher nach dem anderen stellt sich dazu, bis keiner mehr passt. Draußen wird es langsam hell",
+"mark": "N"
+},
+{
+"id": "5.24",
+"start": 877.21,
+"dur": 1.96,
+"text": "And then they said yes.",
+"type": "W",
+"picture": "Zwei Hände legen sich um den Griff und drücken die Klinge nach oben, Kupfer trifft Kupfer: YES. Draußen geht die goldene Reihe an",
+"mark": "B*"
+},
+{
+"id": "5.25",
+"start": 879.17,
+"dur": 1.86,
+"text": "KJ isn't cured.",
+"type": "S",
+"picture": "Morgen im Klinikflur: Der Medikamentenbeutel hängt noch an seinem Ständer: NOT CURED",
+"mark": "N"
+},
+{
+"id": "5.26",
+"start": 881.03,
+"dur": 2.87,
+"text": "But today he walks, and he talks.",
+"type": "S",
+"picture": "Unter dem Ständer: winzige Schuhe neben riesigen Arbeitsstiefeln, KJ geht an einem Finger seines Vaters, über ihm eine Sprechblase, größer als er selbst",
+"mark": "B*"
+},
+{
+"id": "5.27",
+"start": 883.9,
+"dur": 1.17,
+"text": "And the jersey?",
+"type": "M",
+"picture": "Das winzige grüne Trikot kommt ins Bild und wird ihm vor den Bauch gehalten",
+"mark": "N"
+},
+{
+"id": "5.28",
+"start": 885.07,
+"dur": 0.99,
+"text": "Too small.",
+"type": "M",
+"picture": "Es reicht gerade bis zum Bauchnabel: TOO SMALL",
+"mark": "B"
+},
+{
+"id": "5.29",
+"start": 886.06,
+"dur": 2.45,
+"text": "His dad had to buy him a bigger one.",
+"type": "E",
+"picture": "Daneben legt sich ein größeres, dieselbe 1 auf der Brust",
+"mark": "B"
+},
+{
+"id": "5.30",
+"start": 888.51,
+"dur": 1.86,
+"text": "Kyle is a steamfitter.",
+"type": "S",
+"picture": "⇐ der Strich der 1 wird ein langes Rohr: Kyle hebt es auf die Schulter, es geht quer durchs ganze Bild: STEAMFITTER",
+"mark": "N"
+},
+{
+"id": "5.31",
+"start": 890.37,
+"dur": 5.71,
+"text": "He puts in pipes on construction sites, and on the side he coaches high school football.",
+"type": "M",
+"picture": "Er setzt es ins Gerüst ein. Das Rohr kippt und ist die Yardlinie eines Footballfelds, Flutlicht geht an, er steht mit der Trillerpfeife am Rand: COACH",
+"mark": "B"
+},
+{
+"id": "5.32",
+"start": 896.08,
+"dur": 5.08,
+"text": "While KJ was in the hospital, he took a job right next door, to be close to him.",
+"type": "M",
+"picture": "⇐ das Flutlicht wird die Baulampe: links die Fassade der Klinik mit einem warmen Fenster, rechts daneben Stahlträger. Auf gleicher Höhe hängt Kyle im Gurt und schaut hinüber: NEXT DOOR",
+"mark": "N"
+},
+{
+"id": "5.33",
+"start": 901.16,
+"dur": 2.85,
+"text": "That's where the hospital's new building is going up.",
+"type": "E",
+"picture": "Die Träger wachsen, Stockwerk um Stockwerk: THE HOSPITAL'S NEW BUILDING",
+"mark": "B"
+},
+{
+"id": "5.34",
+"start": 904.01,
+"dur": 2.05,
+"text": "Twenty-six stories.",
+"type": "E",
+"picture": "Die Zahl klettert am Stahl mit hoch, 1 bis 26",
+"mark": "B"
+},
+{
+"id": "5.35",
+"start": 906.06,
+"dur": 1.23,
+"text": "It's a tower.",
+"type": "W",
+"picture": "Obenauf setzt sich die Kanzel aus Milchglas: Es ist der Tower",
+"mark": "B*"
+},
+{
+"id": "5.36",
+"start": 907.29,
+"dur": 4.41,
+"text": "This whole time, it felt like you were on the ground, looking up.",
+"type": "M",
+"picture": "Von dort oben senkrecht hinunter: Ganz klein stehst du unten auf dem Feld, den Kopf im Nacken, im gelben Mantel",
+"mark": "N"
+},
+{
+"id": "5.37",
+"start": 911.7,
+"dur": 4.41,
+"text": "But what if something's been waiting for you, too?",
+"type": "W",
+"picture": "Eins der neun Lichter am Himmel dreht sich, sein Strahl wandert über das Feld und bleibt auf dir stehen. Dein Schatten wird lang",
+"mark": "N* MR"
+},
+{
+"id": "S.01",
+"start": 916.11,
+"dur": 3.51,
+"text": "It has, just like those twenty things in Tokyo.",
+"type": "E",
+"picture": "(Reim auf den Lichtkegel:) Dein Küchentisch am Abend unter der Hängelampe: Über deinem Telefon kreisen kleine Flugzeuge, so wie die zwanzig Mappen in Tokio: WAITING FOR YOU",
+"mark": "N"
+},
+{
+"id": "S.02",
+"start": 919.62,
+"dur": 3.17,
+"text": "There's that one email you keep marking as unread.",
+"type": "M",
+"picture": "Eins mit einem goldenen Punkt will landen. Du pustest es wieder hoch: MARK AS UNREAD",
+"mark": "B"
+},
+{
+"id": "S.03",
+"start": 922.79,
+"dur": 3.55,
+"text": "The school wants to know if your first grader can go on the field trip.",
+"type": "M",
+"picture": "⇐ das Flugzeug wird ein Schulbus mit offener Tür: Alle sitzen schon drin, deine Erstklässlerin steht auf der untersten Stufe und hält dir einen Zettel hin: FIELD TRIP · YES OR NO",
+"mark": "N"
+},
+{
+"id": "S.04",
+"start": 926.34,
+"dur": 5.34,
+"text": "And your dad's doctor wants to put him on something new, something a machine helped to find.",
+"type": "M",
+"picture": "⇐ das Licht der Bustür wird Abendlicht in einem Wohnzimmer: Dein Vater von hinten in der Strickjacke, auf seinem Knie eine kleine Schachtel, aus der es cyan schimmert: SOMETHING NEW",
+"mark": "N"
+},
+{
+"id": "S.05",
+"start": 931.68,
+"dur": 3.43,
+"text": "For once, the doctor is waiting for you to call back.",
+"type": "M",
+"picture": "In der Praxis gegenüber sitzt seine Ärztin neben dem Telefon, das Kinn in der Hand, genau die Haltung aus allen Zeiten",
+"mark": "B*"
+},
+{
+"id": "S.06",
+"start": 935.11,
+"dur": 4.07,
+"text": "Those are smaller yeses than Kyle's, but they're yours to give.",
+"type": "E",
+"picture": "⇐ ihr Telefon wird deine offene Hand mit drei kleinen Kippschaltern aus Gold. Daneben steht riesig der Kupferschalter von Kyle",
+"mark": "N"
+},
+{
+"id": "S.07",
+"start": 939.18,
+"dur": 2.68,
+"text": "You're up in the tower, right next to Kyle.",
+"type": "W",
+"picture": "Die Kanzel von innen, warmes Morgengrauen: du in Gelb neben Kyle in Orange, beide von hinten, vor euch über dem Land die neun Lichter",
+"mark": "N*"
+},
+{
+"id": "S.08",
+"start": 941.86,
+"dur": 2.55,
+"text": "Cleared to land, that's your line.",
+"type": "W",
+"picture": "Du beugst dich zum Mikrofon, die Worte stehen draußen am Himmel: CLEARED TO LAND",
+"mark": "B*"
+},
+{
+"id": "S.09",
+"start": 944.41,
+"dur": 5.37,
+"text": "KJ's year landed because one person sat down one evening and wrote an email.",
+"type": "M",
+"picture": "Unten auf dem dunklen Feld steht ein einziger Schreibtisch mit Lampe, die Ärztin in Hellblau tippt. Ihre Buchstaben laufen vom Tisch auf den Boden und werden Landelichter, ein kleines Flugzeug setzt auf",
+"mark": "B"
+},
+{
+"id": "S.10",
+"start": 949.78,
+"dur": 6.91,
+"text": "So when something is circling over your own house, a treatment or a permit, ask what it's waiting for.",
+"type": "E",
+"picture": "Zwei Ringe über deinem Dach, TREATMENT und PERMIT. Du stehst davor im Gras, die Hände am Mund, dein Ruf steigt als Schrift hinauf: WHAT ARE YOU WAITING FOR?",
+"mark": "N"
+},
+{
+"id": "S.11",
+"start": 956.69,
+"dur": 3.21,
+"text": "Somebody who's being careful, or a piece of paper?",
+"type": "E",
+"picture": "Die Kamera steigt mit hinauf: Auf dem einen Ring sitzt jemand und passt auf, auf dem anderen liegt ein Blatt Papier",
+"mark": "B"
+},
+{
+"id": "S.12",
+"start": 959.9,
+"dur": 3.08,
+"text": "And if the answer is you, write back tonight.",
+"type": "E",
+"picture": "⇐ das Blatt wird dein Telefon: Du tippst YES. Im Garten gehen die Weglampen an, eine nach der anderen, wie eine kleine Landebahn",
+"mark": "N*"
+},
+{
+"id": "S.13",
+"start": 962.98,
+"dur": 6.37,
+"text": "This channel wants the other nine years to land well for everybody, and after them, superintelligence.",
+"type": "W",
+"picture": "⇐ die Weglampen werden die große Landebahn: Neun Flugzeuge sinken hintereinander herein, weit dahinter das eine, das so groß ist wie der Himmel. Die ganze Stadt steht mit Lampen am Rand: FOR EVERYBODY · SUPERINTELLIGENCE",
+"mark": "N"
+},
+{
+"id": "S.14",
+"start": 969.35,
+"dur": 0.9,
+"text": "Are you in?",
+"type": "M",
+"picture": "Das Mikrofon dreht sich zu dir",
+"mark": "B"
+},
+{
+"id": "S.15",
+"start": 970.25,
+"dur": 1.25,
+"text": "Then subscribe.",
+"type": "E",
+"picture": "An seinem Fuß leuchtet die Sprechtaste: SUBSCRIBE",
+"mark": "B*"
+},
+{
+"id": "S.16",
+"start": 971.5,
+"dur": 1.45,
+"text": "But don't go to bed yet.",
+"type": "S",
+"picture": "⇐ die Taste wird der Schalter deiner Nachttischlampe: Du liegst schon halb im Bett, das Licht geht wieder an",
+"mark": "N"
+},
+{
+"id": "S.17",
+"start": 972.95,
+"dur": 2.9,
+"text": "We still haven't been to Jack Clark's house.",
+"type": "W",
+"picture": "Bei Nacht, viel näher als vorhin: Clarks Haus mit dem runden Fenster, es flackert warm",
+"mark": "N"
+},
+{
+"id": "S.18",
+"start": 975.85,
+"dur": 2.54,
+"text": "Want to learn how films like this are made?",
+"type": "E",
+"picture": "Eine Hand hebt eine Schablone ab: Das runde Fenster ist frisch gesprühtes Gold, die Sprühdose steht noch auf der Wiese",
+"mark": "N"
+},
+{
+"id": "S.19",
+"start": 978.39,
+"dur": 1.74,
+"text": "I will share my knowledge soon.",
+"type": "M",
+"picture": "Die Dose sprüht ein Wort auf den Gartenzaun: SOON",
+"mark": "B"
+},
+{
+"id": "S.20",
+"start": 980.13,
+"dur": 2.64,
+"text": "The waitlist is in the pinned comment.",
+"type": "E",
+"picture": "Daran hängt ein Zettel mit Nadel: WAITLIST · PINNED COMMENT",
+"mark": "B"
+},
+{
+"id": "S.21",
+"start": 982.77,
+"dur": 4.31,
+"text": "And so your year goes by, no faster than any other.",
+"type": "E",
+"picture": "⇐ die Latten des Gartenzauns werden die Lampen der Landebahn 27: Du gehst sie zu Fuß entlang, zwölf Lampenpaare, JAN bis DEC, die Jahreszeiten ziehen im Gras vorbei",
+"mark": "N"
+},
+{
+"id": "S.22",
+"start": 987.08,
+"dur": 6.31,
+"text": "It's New Year's Eve, twenty twenty-seven, and the whole world counts from ten down to one.",
+"type": "E",
+"picture": "Hinter der Lampe DEC die Stadt an Silvester, zehn Cyan-Ringe stehen übereinander am Himmel. Mit jeder Zahl fällt einer in den nächsten: 10, 9, 8 bis 1",
+"mark": "N*"
+},
+{
+"id": "S.23",
+"start": 993.39,
+"dur": 1.24,
+"text": "Midnight.",
+"type": "W",
+"picture": "Ein einziger goldener Ring, Mitternacht, er springt auf und ist ein Feuerwerk",
+"mark": "B*"
+},
+{
+"id": "S.24",
+"start": 994.63,
+"dur": 4.4,
+"text": "Your first grader is in second grade now, and way past her bedtime.",
+"type": "S",
+"picture": "⇐ das Feuerwerk steht hinter eurem Fenster: du von hinten, auf deiner Schulter schläft das Kind mit einem Papierhut: SECOND GRADE",
+"mark": "N*"
+},
+{
+"id": "S.25",
+"start": 999.03,
+"dur": 2.28,
+"text": "And the man who sent us all to bed?",
+"type": "M",
+"picture": "Dasselbe Gold fällt auf Clarks Haus, das runde Fenster flackert noch",
+"mark": "B"
+},
+{
+"id": "S.26",
+"start": 1001.31,
+"dur": 5.82,
+"text": "A little over a week before he gave that advice, Jack Clark had a kid at home with a fever.",
+"type": "S",
+"picture": "Die Kamera schwebt durch das runde Fenster hinein: ein Bündel aus Decken auf dem Sofa, nur ein Haarschopf schaut heraus, ein Fieberthermometer auf dem Tisch: JACK CLARK · DECEMBER 2026",
+"mark": "N"
+},
+{
+"id": "S.27",
+"start": 1007.13,
+"dur": 3.38,
+"text": "So he spent the whole weekend at a toy kitchen.",
+"type": "S",
+"picture": "Daneben sitzt ein großer Mann in Petrol, die Knie fast an den Ohren, vor einer winzigen Spielküche",
+"mark": "B*"
+},
+{
+"id": "S.28",
+"start": 1010.51,
+"dur": 1.25,
+"text": "There were tea parties.",
+"type": "S",
+"picture": "Er hält eine Teetasse, so klein wie ein Fingerhut, mit abgespreiztem Finger",
+"mark": "B"
+},
+{
+"id": "S.29",
+"start": 1011.76,
+"dur": 3.18,
+"text": "There were popsicles, and he kept them coming.",
+"type": "S",
+"picture": "Ein Eis am Stiel, dann noch eins, dann noch eins. Im Glas daneben sammeln sich die Stiele",
+"mark": "B"
+},
+{
+"id": "S.30",
+"start": 1014.94,
+"dur": 3.32,
+"text": "A machine can fit six years into a weekend.",
+"type": "E",
+"picture": "Draußen über demselben Dach dreht sich die Scheibe, sechs Ringe rasen durch: 6 YEARS · 1 WEEKEND",
+"mark": "N"
+},
+{
+"id": "S.31",
+"start": 1018.26,
+"dur": 2.79,
+"text": "It couldn't have made this one a minute shorter.",
+"type": "M",
+"picture": "Drinnen löst sich ein Tropfen vom Eis und fällt so langsam wie immer",
+"mark": "B*"
+},
+{
+"id": "S.32",
+"start": 1021.05,
+"dur": 2.63,
+"text": "So where do the other nine go?",
+"type": "W",
+"picture": "⇐ der Tropfen fällt und wird dein Haus auf dem Hügel, die neun Ringe darüber",
+"mark": "N"
+},
+{
+"id": "S.33",
+"start": 1023.68,
+"dur": 4.27,
+"text": "One of these years, KJ is going to walk into school with a book bag.",
+"type": "S",
+"picture": "⇐ ein Ring sinkt und wird die Sonne über einem Schulweg: Ein Junge von hinten, grünes Trikot, Schultasche, geht auf das offene Tor zu",
+"mark": "N*"
+},
+{
+"id": "S.34",
+"start": 1027.95,
+"dur": 3.16,
+"text": "His dad says he might have to take that day off.",
+"type": "S",
+"picture": "Am Gerüst hängen ein Helm und ein Gurt. Kyle steht am Zaun der Schule und schaut ihm nach",
+"mark": "B"
+},
+{
+"id": "S.35",
+"start": 1031.11,
+"dur": 2.16,
+"text": "Go ahead, get some sleep.",
+"type": "S",
+"picture": "Wieder von der Decke: dein Bett, die gelbe Decke, Klick, das Licht geht aus, der goldene Rand bleibt stehen",
+"mark": "B"
+},
+{
+"id": "S.36",
+"start": 1033.27,
+"dur": 1.9,
+"text": "The machines get ten years.",
+"type": "E",
+"picture": "Die Cyan-Ringe drehen im Nachthimmel hinter dem Fenster weiter",
+"mark": "B"
+},
+{
+"id": "S.37",
+"start": 1035.17,
+"dur": 1.49,
+"text": "You get one.",
+"type": "E",
+"picture": "Der goldene Ring um dein Bett bleibt ganz ruhig",
+"mark": "B"
+},
+{
+"id": "S.38",
+"start": 1036.66,
+"dur": 4.01,
+"text": "And every one of theirs has to land in yours.",
+"type": "W",
+"picture": "⇐ der goldene Ring zieht sich auf zur Landebahn: zwölf goldene Lampenpaare, die 27 am Anfang, neun Lichter in einer Reihe im Anflug. ABSPANN: Sie landen langsam, eins nach dem anderen, links und rechts bleibt ruhiger Nachthimmel für die Endkarten",
+"mark": "N*"
+}
+]
