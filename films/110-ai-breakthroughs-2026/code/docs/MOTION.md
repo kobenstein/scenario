@@ -121,7 +121,7 @@ Die drei Werte je Zeile sind Anker (dunkel, mittel, Licht), keine Fesseln.
 | 5 · S.01 bis Schlussbild | eine Nacht, die Bild für Bild heller wird, bis es Morgen ist | `#0b1242` `#5b4f9a` `#ffd98f` |
 
 ## Bau-Stationen
-Der Hook wird zuerst gebaut und abgenommen. Danach höchstens zwei Agenten gleichzeitig, nie zwei Nachbarn.
+Höchstens zwei Bau-Agenten gleichzeitig, nie zwei Nachbarn. Reihenfolge und Begründung stehen im [`BAUBRIEF.md`](BAUBRIEF.md): Hook und 3 · 1a und 2a · 1b und 4a · 2c und 4b · 2b und 5.
 
 | Agent | Abschnitte | Zeilen | Zeit | Wow-Momente |
 |---|---|---|---|---|

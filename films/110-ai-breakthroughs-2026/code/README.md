@@ -1,6 +1,6 @@
 # Film 110 · Code
 
-**Stand 24.12.2026: geplant, noch keine Szene gebaut.** Jakob hat den Film freigegeben („für die brauchst meine freigabe nicht also bau sie durch“, „top quality“). Der Bau beginnt auf Zeichen des Koordinators, sobald #113 gerendert ist, damit das Wochenlimit reicht.
+**Stand 25.12.2026: Die Animation wird gebaut** (seit 10:57 UTC, #113 ist gerendert). Jakob hat den Film freigegeben („für die brauchst meine freigabe nicht also bau sie durch“, „top quality“, „fang halt dann automatisch an aobald die fertig sind“).
 
 | Teil | Stand |
 |---|---|
@@ -8,15 +8,17 @@
 | Ton (`audio/`, eigene README) | Stimme, Clips, Musik und Untertitel fertig, 21:15,8. Sechs Geräusche stammen noch aus der Bibliothek und werden durch Geräusche aus Code ersetzt |
 | Bildliste (`docs/pictures.tsv`, daraus `docs/shots.md` und `data/rows.json`) | fertig: 287 Zeilen, 69 % erklären etwas, gegen `films/MOTIVE.md` geprüft und dort eingetragen |
 | `docs/MOTION.md` | fertig: Leitbild, Zeichen, Personen, Farben, Werbepausen, Genauigkeit, Übergangskarte |
-| `docs/BAUBRIEF.md` | fertig: Auftrag für den Hook und neun Teile, gemeinsame Dinge, Tempo |
-| Szenen | noch nicht begonnen |
+| `docs/BAUBRIEF.md`, `docs/KRITIKBRIEF.md` | fertig: Auftrag für den Hook und neun Teile, gemeinsame Dinge, Tempo · Auftrag für die Kritiker |
+| `film.mjs`, `lib/look.mjs`, `lib/line.mjs` | fertig: Zeitleiste, alle Leute und Farben, die Cyan-Zeile |
+| Clip-Bilder (`audio/clip_frames.sh`, `audio/clip_stage.mjs`) | geschnitten, liegen nur auf dem Rechner. C1, C5 und C8 kommen in die Bühne ihres Teils |
+| Szenen | siehe `docs/motion-kritik.md`, dort steht je Teil Runde und Note |
 
 Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) und die Abo-Blöcke hat kein Kritiker mehr gelesen.
 
 ## So geht es weiter
-1. Während der Hook gebaut wird, schreibt die Hauptsitzung `film.mjs`, holt die Clip-Bilder (30 fps, 1920×1080, `CLIP_FRAMES/<id>/f%05d.jpg`, erstes Bild = Beginn des Clips) und schreibt `audio/clip_stage.mjs`: Es setzt die Clips C1, C5 und C8 in die Bühne, die ihr Teil als `stageC1` und so weiter liefert.
-2. Hook zuerst und allein (die Hände kommen fertig aus dem Bausatz, PR #161). Dann 1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5, höchstens zwei zugleich, nie zwei Nachbarn. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
-3. Nach jedem Teil: `pruefen.mjs`, `pruefen.py`, `python3 tools/modell_sperre.py --film films/110-ai-breakthroughs-2026 --schritt render --einstieg code/film.mjs`, Motion-Kritik mit frischem Kontext (frei ab 8 ohne offenes Muss, höchstens drei Runden).
+1. Vor dem ersten Bild `export CLIP_FRAMES=/tmp/f110/v4/clipframes DISABLE_SYSTEM_FONTS_LOAD=1`. Fehlen die Clip-Bilder: `ton-v4.tar` aus dem Projektordner nach `/tmp/f110/v4` auspacken, dann `bash audio/clip_frames.sh /tmp/f110/v4/clipsrc /tmp/f110/v4/clipframes`.
+2. Runden, immer zwei Teile zugleich, nie Nachbarn: Hook und 3 · 1a und 2a · 1b und 4a · 2c und 4b · 2b und 5. Nach der ersten Runde läuft die Kritik allein, ihre Lehren kommen in den BAUBRIEF. Danach darf die Kritik einer Runde neben dem Bau der nächsten laufen. Jeder Aufruf mit `model: "opus"` und `effort: "max"`.
+3. Nach jedem Teil: `pruefen.mjs`, `pruefen.py`, `python3 tools/modell_sperre.py --film films/110-ai-breakthroughs-2026 --schritt render --einstieg code/film.mjs`, Motion-Kritik nach `docs/KRITIKBRIEF.md`: Runde 1 benotet und baut selbst um, Runde 2 benotet mit frischem Kontext (frei ab 8 ohne offenes Muss, höchstens drei Runden). Vor jeder Kritik den Stand einchecken.
 4. Geräusche aus Code nach den Listen der Bau-Agenten, Ton neu mischen auf −14 LUFS.
 5. Modell-Sperre, Render, Untertitel einbrennen, Endkontrolle, Upload, nächster freier Termin um 17:00, Film in den Feedbackraum. Master nach 6A und über das MacBook nach Drive (Jakob 24.12.: „ja sicher“).
 
@@ -34,10 +36,10 @@ Die Noten gelten für die Textfassung v10a. Den letzten Schliff danach (v11a) un
 | C1 Beguš | 1.10 | 1:46 | Kachel nur 305×172 px: nicht aufziehen, als kleine gerahmte Karte auf gezeichnetem Grund |
 | C4 Mawakana | 2.42 | 8:30 | ganzes Bild |
 | C2 Brownstein | 2.70 | 10:41 | Ausschnitt [1030, 556, 718, 404] |
-| C5 Buzzard | 3.23 | 13:36 | hochkante Kachel als Karte |
+| C5 Buzzard | 3.23 | 13:36 | hochkante Kachel 588×804 als Karte |
 | C6 Mary | 3.42 | 15:05 | ganzes Bild, das Datum steht im Quellenkasten (`audio/clips_cfg.json`) |
 | C7 Bridson | 4.21 | 17:00 | nur Ton: Zitatkarte „ORIGINAL AUDIO · NUMBERPHILE · NOV 2026“, er ist nie im Bild. Nicht in `clips` von film.mjs eintragen |
-| C8 Goenka | 4.44 | 18:42 | hochkante Kachel als Karte |
+| C8 Goenka | 4.44 | 18:42 | hochkante Kachel 800×956 als Karte |
 
 **Hinweise zum Bild**
 - Der Scan trägt die Marke „illustration“. Die Stelle ist ab H.01 schon im Scan, die dünne Linie erscheint erst bei „Do you see the spot inside the thin line?“ (4.27).

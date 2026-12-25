@@ -29,15 +29,19 @@ Jakob zum Hook von #113: „vl minimal zu schnell“, „sonst top, nicht zu vie
 
 ## Technik
 - Gezeichnet wird in Canvas 2D mit dem gemeinsamen Bausatz: aus `scenes/` und `lib/` heraus `import { … } from '../../../../bausatz/index.mjs'`. Keine eigene Engine, kein 3D, kein Code und kein Motiv aus früheren Filmen, auch nicht als Vorlage lesen. Dazu gehört die alte Fassung dieses Films in der Git-Geschichte. `@napi-rs/canvas` nicht selbst installieren.
+- **Zuerst in jeder neuen Shell:** `cd /home/user/scenario/films/110-ai-breakthroughs-2026/code && export CLIP_FRAMES=/tmp/f110/v4/clipframes DISABLE_SYSTEM_FONTS_LOAD=1 CHUNKS=<dein Teil>`. Der Endrender läuft auf Rechnern ohne Systemschriften. Benutze nur Zeichen, die Instrument Serif und Inter haben. Pfeile, Haken und Sterne zeichnest du als Formen.
 - **Nur deine Dateien ändern:** `scenes/<teil>.mjs` und `lib/<teil>_parts.mjs`, dazu die gemeinsamen Dateien, die unten bei deinem Teil stehen. Fehlt anderswo etwas, ergänzt du es in deinem Teilelager und meldest es bei der Abgabe.
+- **Code schreibst du mit Write und Edit,** ganze Funktionen am Stück, nicht mit Ketten kleiner Ersetzungen per Skript. Die Modell-Sperre des Projekts liest aus dem Protokoll, woher jede Zeile stammt, und erkennt Stückwerk nicht wieder.
 - Code und Kommentare auf Englisch, knapp, wie in `bausatz/`: sprechende Namen, eine Funktion je Ding, die Angaben als Kommentar direkt darüber. Keine Reste, keine auskommentierten Versuche.
-- Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren. Hilfsflächen, die mehrmals gezeichnet werden, nach dem Malen mit `freeze` einfrieren, sonst frisst ein einziges Bild Gigabytes.
+- Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren. Hilfsflächen, die mehrmals gezeichnet werden, nach dem Malen mit `freeze` einfrieren, sonst frisst ein einziges Bild Gigabytes. Wer eine Fläche wiederverwendet, leert sie mit `ctx.reset()`, nie mit `clearRect`.
+- Malt eine Hilfe direkt ins Bild, gehören `save()` und `restore()` um ihren Aufruf. Sonst wandert eine Verschiebung ins nächste Bild.
+- Was aus dem Nichts wächst, beginnt bei mindestens 2 % seiner Größe. Bei fast null platzen die Korn-Kacheln.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. In der Bildliste stehen die Wörter in „…“, das Bild dahinter kommt auf dieses Wort. Die Sekunden in diesem Brief sind nur Wegweiser, maßgeblich ist `data/rows.json`.
-- Übergänge stehen in der Bildliste hinter „⇐“ und in der Übergangskarte: welches Ding aus A wird welche Form in B. Baue sie als `out: { k: 'fn', … }`. Dazwischen nie ein leeres oder einfarbiges Bild, keine Überblendung, keine Kreisblende (die eine im Film gehört dem Hook).
+- Übergänge stehen in der Bildliste hinter „⇐“ und in der Übergangskarte: welches Ding aus A wird welche Form in B. Baue sie als `out: { k: 'fn', … }`. Dazwischen nie ein leeres oder einfarbiges Bild, keine Überblendung, keine Kreisblende (die eine im Film gehört dem Hook). Wird ein Bild durch eine Form geschnitten oder verschoben, malst du es zuerst ganz auf ein eigenes Blatt (`canvas()`) und setzt es am Stück ein. Direkt durch eine Maske gemalt bleibt an der Kante eine helle Haarlinie.
 - **Werbepausen:** Alle sechs Marken `T.MR(n)` liegen genau 1,4 s vor dem Beginn der nächsten Zeile. Der Shot danach bekommt `pre: 1.4`, sicherer `pre: T.G('<erste Wörter>', 0, T.MR(n)) - T.MR(n)`. Der Shot davor hat kein `out`: harter Schnitt, mit dem Formreim aus `MOTION.md` an derselben Stelle.
 - **Weiche Grenzen zwischen zwei Teilen** (H.13 → 1.01, 1.34 → 1.35, 4.24 → 4.25, 4.55 → S.01): Der letzte Shot des früheren Teils sagt nur `out: (next) => next.wayIn`. Der erste Shot des späteren Teils bringt die Verwandlung mit: `wayIn: { k: 'fn', lead, dur, fn }`. In der Vorschau eines einzelnen Teils ist dort ein harter Schnitt, das ist in Ordnung.
-- **Echte Clips:** Der Shot davor bekommt `out: openInto([x, y, breite])`, der Shot danach die Angabe `screen: [x, y, breite]`. Beides ist ein 16:9-Feld, das im gezeichneten Bild schon als helle Fläche da ist. Vor jedem Aufruf `export CLIP_FRAMES=/tmp/f110/v4/clipframes`. Unten links steht der Name des Menschen (Kasten bei 84/706, 142 hoch), oben links die Quelle (80/54): Dort zeichnest du nichts.
-- **Clips als Karte (C1, C5, C8):** Diese drei sind klein oder tragen Fremdes am Rand. Du schreibst in deinem Teilelager eine Bühne `stageC1(ctx, t, tile)`, die das ganze Bild zeichnet und den Clip `tile` in eine gerahmte Karte setzt. Das Skript `audio/clip_stage.mjs` der Hauptsitzung macht daraus die Einzelbilder. Beim Namen bleibt Platz.
+- **Echte Clips:** Der Shot davor bekommt `out: openInto([x, y, breite])`, der Shot danach die Angabe `screen: [x, y, breite]`. Beides ist ein 16:9-Feld, das im gezeichneten Bild schon als helle Fläche da ist. Unten links steht der Name des Menschen (Kasten bei 84/706, 142 hoch), oben links die Quelle (80/54): Dort zeichnest du nichts.
+- **Clips als Karte (C1, C5, C8):** Diese drei sind klein oder tragen Fremdes am Rand. Du schreibst in deinem Teilelager eine Bühne `stageC1(ctx, t, tile)`, die das ganze Bild zeichnet und den Clip `tile` (ein geladenes Bild, `t` ist die Filmzeit) in eine gerahmte Karte setzt. Die Seitenverhältnisse: C1 1216 × 688, aus einem winzigen Bild vergrößert, darum höchstens 760 px breit zeigen · C5 588 × 804 · C8 800 × 956. `node audio/clip_stage.mjs C1 --every 15` macht daraus Einzelbilder zum Ansehen, ohne `--every` alle. Danach zeigt auch die Vorschau den Clip. Beim Namen bleibt Platz.
 - Zitate wortgetreu wie in `docs/shots.md`, mit Namen vom ersten Wort an. Behauptet wird nicht mehr als in `../skript/staunen-faktenzettel-v4.md`, `../skript/ampelseite-v4.md` und `docs/MOTION.md`, Abschnitt Genauigkeit.
 - Schrift im Film ist englisch. Zahlen und Zitate Instrument Serif ab 64 px, Beschriftung Inter ab 26 px, 54 px Rand, nichts Wichtiges unter `y = 885`.
 - Unter 250 ms je Bild in 1080p, auch in Übergängen.
@@ -46,9 +50,10 @@ Jakob zum Hook von #113: „vl minimal zu schnell“, „sonst top, nicht zu vie
 
 ## Ablauf
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Dazu der Blickwinkel, damit er nicht zweimal hintereinander gleich ist. Erst dann Code.
-2. Bauen, dann Bogen ansehen (aus `code/`): `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/f110/bau/<teil>/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.0,72.1,72.2,…`. Einzelne Bilder auch in voller Größe.
+2. Bauen, dann Bogen ansehen (aus `code/`): `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/f110/bau/<teil>/bogen.jpg`. Einzelne Bilder auch in voller Größe (`--snap 1.06+1.2 --out <ordner>`).
 3. **Neben die Referenzbilder legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS=<deine Datei> node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+4. `node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`node --expose-gc ../../../bausatz/render.mjs --out /tmp/f110/bau/<teil>/vorschau.mp4 --scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben. Jeden `SPRUNG` als Ausschnitt ansehen: In #113 war einer von 94 echt, und den hätte sonst niemand bemerkt.
+   `node tools/boegen.mjs vorschau.mp4 --start … --out …` macht aus der Vorschau Bögen mit einem Bild je halber Sekunde und jeden Übergang als Streifen mit zwölf Bildern, `--at 78.2,81` nur einzelne Stellen. **Alle ansehen.** Bewegung sieht man nur dort.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, geänderte Bilder mit Zeile, was in den Bausatz gehört, neue starke Bilder für die Motivliste. Dazu die **Geräusch-Momente** als Liste (Zeile, Wort, was man sieht, Material, links oder rechts): Daraus macht die Hauptsitzung die Geräusche per Code. Keine Selbstbenotung, das macht der Kritiker.
@@ -56,14 +61,14 @@ Jakob zum Hook von #113: „vl minimal zu schnell“, „sonst top, nicht zu vie
 ---
 
 ## Gemeinsame Dinge
-Der Hook-Agent baut sie zuerst, weil der Hook sie fast alle braucht. Jede Datei hat im Kopf ihre Angaben, und `sheets/dinge.mjs` zeichnet `docs/dinge.jpg` (unter 1 MB): jedes Ding groß und klein, darunter der Aufruf, der es erzeugt. Danach greifen neun andere Agenten danach, ohne den Code zu lesen.
+`lib/look.mjs` und `lib/line.mjs` gibt es schon, sie kommen von der Hauptsitzung. Wer darin etwas vermisst, darf ergänzen, die vorhandenen Aufrufe bleiben, wie sie sind. Alles andere baut der Hook-Agent **zuerst, noch vor seinen Szenen,** weil der Hook es fast alles braucht. Jede Datei hat im Kopf ihre Angaben, und `sheets/dinge.mjs` zeichnet `docs/dinge.jpg` (unter 1 MB): jedes Ding groß und klein, darunter der Aufruf, der es erzeugt. Danach greifen neun andere Agenten danach, ohne den Code zu lesen.
 
 | Datei | Inhalt | braucht |
 |---|---|---|
-| `lib/look.mjs` | `WHO`: alle Leute aus MOTION.md als fertige `dress`, dazu `crowd(i)` für alle anderen in eigenen dunklen Tönen. Farben `GOLD` (Fund), `AMBER` (Lampe, Sonne), `LINE` (Cyan), `SCAN` (Grautöne) | alle |
+| `lib/look.mjs` ✓ | `WHO`: alle Leute aus MOTION.md, `personF(ctx, x, y, h, { ...WHO.doctor, t })`, dazu `crowd(i)` für alle anderen in eigenen dunklen Tönen. Farben `GOLD` (Fund), `AMBER` (Lampe, Sonne), `LINE` (Cyan), `SCAN` (Grautöne) | alle |
 | `lib/scan.mjs` | `scan(ctx, x, y, w, …)`: das Schnittbild, gemalt wie ein beleuchtetes Fenster. `SPOT` ist die Stelle, etwa .64 / .42 der Ovalbox, rund 2,6 % ihrer Breite, einen Hauch dunkler als ihre Umgebung, **von H.01 an in jedem Bild**. Angaben: `gold` 0 bis 1 zieht die feine Linie um die Stelle (nur ab 4.27), `rim` Schimmer um den Rand (H.12), `back` Rückseite des Blatts, `label` ILLUSTRATION, `lit` Helligkeit. `yours: true` ist dein eigener, gesunder Scan aus H.02: gleiche Machart, **ohne** Stelle | Hook, 1b, 2c, 3, 4b, 5 |
 | `lib/files.mjs` | `field(ctx, t, …)` das Aktenfeld von der Kante und von oben, `folder(ctx, …)` eine Mappe groß, zu bis offen, mit Inhalt und Licht. Texte der Reiter als Funktion, ein Reiter YOU in Gelb | Hook, 1a, 2c, 5 |
-| `lib/line.mjs` | `line(ctx, punkte, …)`: die Cyan-Zeile, dünn, mit Licht auf dem, worüber sie wandert. Gerade, gebogen, als Schrift, als Strich, der sich aufrichtet | alle |
+| `lib/line.mjs` ✓ | `line(ctx, punkte, …)`: die Cyan-Zeile, gerade, mit `bow` gebogen, mit `to` als Schrift, die sich schreibt. `lit(ctx, a, b, …)` ist ihr Licht auf dem, worüber sie wandert: zuerst zeichnen, im Ausschnitt des Dings, dann die Zeile darüber | alle |
 | `lib/star.mjs` | `starPts` 29 Lichter auf den Kanten eines fünfzackigen Sterns und die Mitte, `star(ctx, …)` mit Helligkeit je Licht | Hook, 4b, 5 |
 | `lib/clinic.mjs` | das Sprechzimmer aus zwei Richtungen (von der Liege, von hinter der Liege), Papierbahn auf der Liege mit Falten, Leuchtkasten, die Ärztin mit und ohne Blatt im Gesicht. Das Blatt ist Papier, das weich hängt, mit Zeilen, nie eine Maske | Hook, 4b, 5 |
 | `lib/parking.mjs` | der Parkplatz im Abendlicht, genau von oben, mit NORMAL als Straßenschrift, ein Mensch geht, sein Schatten hüpft. Angaben: wer geht, wie hoch der Schatten springt, `gap` lässt in der Mitte des Schattens ein Stück fehlen | Hook, 4b |
@@ -100,15 +105,22 @@ Vorschläge für die Haltung, 37 Bilder:
 - Drei Teile exportieren kleine Andenken als `keepsakes = { stone: (ctx, x, y, h) => … }`: 1a Schallplatte, Papagei, Stein · 1b Dia · 2a Würfel, Flasche, Pflaster. Sie stehen in 2.45 auf dem Fensterbrett, die aus 1a hängen schon in 1.62 als Papier am Mobile.
 
 ## Reihenfolge
-Hook allein, Kritik, frei. Dann höchstens zwei Teile gleichzeitig aus dieser Liste, immer der nächste, der kein Nachbar des laufenden ist:
-**1a → 3 → 2a → 4a → 1b → 2c → 2b → 4b → 5.** 1b braucht die Andenken aus 1a, 2b die aus 1a, 1b und 2a, 5 braucht alles.
+Immer zwei Teile zugleich, nie Nachbarn:
+
+| Runde | Teile | warum so |
+|---|---|---|
+| 1 | Hook und 3 | Der Hook baut die gemeinsamen Dinge. Teil 3 braucht davon nur Kohle und Scan, beide erst in 3.46: Dieses Bild baut er zuletzt. Er baut `lib/phone.mjs` für 2c. Nach dieser Runde kommt die Kritik allein, was sie findet, steht danach in diesem Brief |
+| 2 | 1a und 2a | bringen die ersten Andenken und Zahlen |
+| 3 | 1b und 4a | 1b braucht die Andenken aus 1a |
+| 4 | 2c und 4b | 2c braucht das Telefon aus 3, 4b das Dach, den Parkplatz und den Weg aus dem Hook |
+| 5 | 2b und 5 | 2b braucht die Andenken aus 1a, 1b und 2a, 5 braucht alles. Darum schreibt 2b seine drei Zahlen (`numbers`) als Allererstes |
 
 ---
 
 ## Die Teile
 
 ### Hook · H.01 bis H.13 · 0:00 bis 1:06 · `scenes/hook.mjs`
-Er wird zuerst gebaut und setzt den Maßstab für alle anderen. Dazu gehören alle gemeinsamen Dinge aus der Tabelle oben.
+Er setzt den Maßstab für alle anderen. Dazu gehören alle gemeinsamen Dinge aus der Tabelle oben, die noch kein ✓ haben. Neben dir arbeitet der Agent für Teil 3, er wartet auf `lib/coal.mjs` und `lib/scan.mjs`: Baue diese beiden zuerst.
 - **Das allererste Bild (t = 0) ist fertig komponiert und fehlerfrei.** Es löst Thumbnail A ein, wirklich ansehen: `/mnt/project-files/scenario/thumbnails/uebersicht-2026-12-24/2 30 Breakthroughs.jpg`, oberstes Bild. Du von hinten auf einem flachen Dach, kleine Nachtstadt, ein Streifen Wasser, darüber der Stern. Die Schrift steht schon da: 30 AI BREAKTHROUGHS, die 30 in Gold. Nach fünf Sekunden ohne Ton muss jeder sagen können: Dreißig Dinge, und in der Mitte fehlt eins.
 - YOU CAN'T SEE THIS ONE YET kommt erst auf „can't see it“.
 - H.01 steht als eigene Funktion `roof(ctx, t, { gold })` in `lib/hook_parts.mjs`: 4b zeichnet in 4.30 genau dasselbe Bild noch einmal, nur mit der goldenen Linie.
@@ -168,7 +180,7 @@ Er wird zuerst gebaut und setzt den Maßstab für alle anderen. Dazu gehören al
 - Ende, Werbepause 5: das fahle Oval im Spalt der letzten Mappe, Mitte (1240, 380), 260 breit, 190 hoch.
 
 ### Teil 3 · 3.01 bis 3.46 · 11:58 bis 15:24 · `scenes/s3.mjs`
-Der längste Teil. Dauert er zu lang, wird er nach 3.25 geteilt (`scenes/s3a.mjs`, `scenes/s3b.mjs`), das entscheidet die Hauptsitzung.
+Der längste Teil. Neben dir arbeitet der Hook-Agent und baut `lib/coal.mjs` und `lib/scan.mjs`: 3.46 kommt darum bei dir zuletzt, die Bögen dieser Dinge siehst du dann in `docs/dinge.jpg`. Das Telefon (`lib/phone.mjs`) kommt von dir.
 - Anfang nach dem harten Schnitt: die ovale Loipe um die Tanne, Mitte (1240, 380), 260 mal 190. Die 1 ist eine Skispur bei x um 1000. Auf „ten“ (718,3 s) sind die beiden so tief wie die Unterkante der Schlaufe, damit Spur und Loipe als 10 zu lesen sind.
 - Wow: 3.02 (die Bindung) · 3.07 (der leere Mantel) · 3.10 und 3.11 (IT HOLDS) · 3.14 (der Sturm passt) · 3.21 (11 DAYS) · 3.36 (Wörter wie Möbel) · 3.45 (der Satz hinter dem Vorhang).
 - 3.03 bis 3.05: genau hundert Frauen, 80 und 74 zum Nachzählen.
