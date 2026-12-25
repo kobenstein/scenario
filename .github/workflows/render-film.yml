@@ -1,6 +1,6 @@
-# Renders a film (films/NN-title/code with its own render.mjs) on up to 20 machines at once.
+# Renders a film (films/NN-title/code, drawn with bausatz/ or with a render.mjs of its own) on up to 20 machines at once.
 # Start: change films/NN-title/code/render-job.json on a work branch and push. Fetch and join at home: node tools/cloud_render.mjs fetch films/NN-title/code out.mp4
-# Interview clips are never in the repo, so the ranges in "home" of the job are left out here and rendered at home by fetch.
+# Interview clips are never in the repo, so their seconds ("home" of the job) are left out here and rendered at home by fetch.
 name: render-film
 on:
   push:
@@ -58,13 +58,14 @@ jobs:
           node-version: 22
       - name: Tools
         run: |
-          (cd "${{ needs.plan.outputs.code }}" && npm ci --no-audit --no-fund --ignore-scripts) &
+          kit="${{ needs.plan.outputs.code }}"; [ -f "$kit/package.json" ] || kit=bausatz      # a film drawn with bausatz/ has no packages of its own
+          (cd "$kit" && npm ci --no-audit --no-fund --ignore-scripts) &
           # ffmpeg as one static file from the npm registry, pinned by its checksum: apt mirrors that did not answer have held machines for 9 and 18 minutes
           (mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff" && for n in 1 2 3 4 5 6; do
              curl -sSfL --max-time 90 -o ff.tgz https://registry.npmjs.org/@ffmpeg-installer/linux-x64/-/linux-x64-4.1.0.tgz &&
              [ "$(openssl dgst -sha512 -binary ff.tgz | base64 -w0)" = "Y5BWhGLU/WpQjOArNIgXD3z5mxxdV8c41C+U15nsE5yF8tVcdCGet5zPs5Zy3Ta6bU7haGpIzryutqCGQA/W8A==" ] &&
              tar xzf ff.tgz && break; echo "ffmpeg try $n failed"; sleep 5; done) &
-          wait; ln -sfn "$PWD/${{ needs.plan.outputs.code }}/node_modules" node_modules      # bausatz/ imports the canvas as well and looks for it from the root
+          wait; ln -sfn "$PWD/$kit/node_modules" node_modules      # bausatz/ imports the canvas as well and looks for it from the root
           echo "$RUNNER_TEMP/ff/package" >> "$GITHUB_PATH"; "$RUNNER_TEMP/ff/package/ffmpeg" -version | head -1; lscpu | grep -E "Model name|^CPU\(s\)"
       - name: Render
         run: node tools/cloud_render.mjs part "${{ needs.plan.outputs.code }}" ${{ matrix.i }}

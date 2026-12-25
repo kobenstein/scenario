@@ -154,6 +154,7 @@ if (import.meta.main ?? process.argv[1] === new URL(import.meta.url).pathname) {
   const { build } = await import(pathToFileURL(path.resolve(options.film)).href);
   const film = await build();
   const range = [Number(options.from), Number(options.to ?? film.duration)];
+  film.complete(...range);
   const found = [...await checkTransitions(film, ...range), ...await checkType(film, ...range)];
   found.push(...[...film.problems].map((problem) => `WORT     ${problem}`));
   found.forEach((line) => console.log(line));

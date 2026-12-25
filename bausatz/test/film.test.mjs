@@ -88,6 +88,53 @@ test('a preview in parts is finished although a scene file is missing, and says 
   assert.equal(Number(probe.stdout), 30);
 });
 
+// nothing between the scene and the pixels: no camera breath, no vignette, no grain
+const bare = { float: () => ({ x: 0, y: 0, z: 1, r: 0 }), finish: () => {} };
+const colours = (picture) => new Set(new Uint32Array(Uint8Array.from(picture.data()).buffer)).size;
+
+test('a transition leaves no hairline where its outline cuts through the layers of a picture', async () => {
+  const film = await createFilm({ ...bare, ...filmFolder('haarlinie', `const both = (c) => { wall(c, P.cream); wall(c, P.navy); };
+  export default () => [
+    { id: 'A.1', draw: both, out: { k: 'fn', lead: .5, dur: 1, fn(c, u, before, after) { before(c); c.beginPath(); c.arc(960, 540, 300.5, 0, 7); c.clip(); after(c); } } },
+    { id: 'A.2', draw: both },
+  ];`) });
+  const [still, turning] = [0.5, 2].map((t) => Uint8Array.from(film.frame(t).data()));
+  assert.ok(turning.every((value, i) => Math.abs(value - still[i]) <= 2)); // 2 = rounding
+});
+
+test('blur mixes only what is quick, and never reaches across a hard cut', async () => {
+  const film = await createFilm({ ...bare, ...filmFolder('unschaerfe', `export default () => [
+    { id: 'A.1', draw: (c, t) => { wall(c, P.navy); c.fillStyle = P.g2; c.fillRect(t * 1000, 300, 200, 200); }, fast: () => [[1, 1.5]] },
+    { id: 'A.2', draw: (c) => wall(c, P.cream), fast: (s) => [[s.a, s.b]] },
+  ];`) });
+  assert.equal(colours(film.frame(0.5, { blur: true })), 2, 'slow part');
+  assert.equal(colours(film.frame(1.2)), 2, 'without blur');
+  assert.ok(colours(film.frame(1.2, { blur: true })) > 6, 'quick part');
+  assert.equal(colours(film.frame(2, { blur: true })), 1, 'first frame after the cut');
+});
+
+test('a character that our fonts do not have is an error, not an empty box', async () => {
+  const film = await createFilm(filmFolder('zeichen', `import { type } from ${JSON.stringify(pathToFileURL(path.join(kit, 'index.mjs')).href)};
+  export default () => [{ id: 'A.1', draw(c, t) { type(c, t < 1 ? '“Größe” – 5 € × 2' : 'A → B', 300, 400, { font: t < .5 ? 'serif' : 'sans' }); } }];`));
+  film.frame(0.2);
+  film.frame(0.8);
+  assert.throws(() => film.frame(1.5), /"sans" has no character "→" \(in "A → B"\)/);
+});
+
+test('clips without frames stop the final render only where they are seen', async () => {
+  const given = filmFolder('clip', `export default () => [{ id: 'A.1', draw(c) { wall(c, P.navy); } }];`);
+  const timingFile = new URL('audio/timing.json', given.dir);
+  fs.writeFileSync(timingFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(timingFile, 'utf8')), clips: [{ id: 'C1', start: 2.1, end: 3.9 }] }));
+  fs.writeFileSync(new URL('audio/clips_cfg.json', given.dir), JSON.stringify({ C1: { speaker: 'A B', role: 'c', year: 2026, src: 'd' } }));
+  fs.writeFileSync(new URL(given.dir), `import { createFilm } from ${JSON.stringify(pathToFileURL(path.join(kit, 'index.mjs')).href)};\nexport const build = () => createFilm({ dir: import.meta.url, chunks: ['teil'], clips: { C1: { row: 'A.2' } } });`);
+  const run = (...range) => spawnSync(process.execPath, [path.join(kit, 'render.mjs'), '--film', fileURLToPath(given.dir), '--out', path.join(folder, 'clip.mp4'), ...range], { encoding: 'utf8' });
+  const before = run('--to', '0.2');
+  assert.equal(before.status, 0, before.stderr);
+  const touching = run('--to', '1');
+  assert.equal(touching.status, 3);
+  assert.match(touching.stderr, /no frames of clip C1/);
+});
+
 test('phrases: case and punctuation do not matter, nth and after choose, ad breaks have a time', () => {
   const file = path.join(folder, 'timing.json');
   const words = ['He', 'said:', '“One', 'light.”', 'One', 'lighter', 'day'].map((w, i) => ({ w, s: i, e: i + 0.5 }));

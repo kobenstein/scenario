@@ -1,5 +1,6 @@
 // The ground every picture stands on: canvas, fonts, arithmetic, colours, seeded chance, and the print finish that lies over each finished frame.
 import { fileURLToPath } from 'node:url';
+import './fonts.mjs';
 import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
 
 export { createCanvas, loadImage };
