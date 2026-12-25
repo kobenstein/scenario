@@ -1,0 +1,237 @@
+{
+ "clips": [
+  {
+   "id": "C1",
+   "speaker": "Jack Clark",
+   "role": "co-founder, Anthropic",
+   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=2088s",
+   "in": 2089.85,
+   "out": 2098.08,
+   "slot_start": 191.41,
+   "slot_end": 199.64,
+   "ampel": "gruen",
+   "einordnung": "Everywhere else, he expects them to fly. He even has a hunch about April.",
+   "transcript": "I think in April 2027, it's plausible that a team of humans and an AI system will make a discovery that will subsequently get a Nobel Prize.",
+   "cues": [
+    [
+     191.87,
+     "I think in April 2027,"
+    ],
+    [
+     193.75,
+     "it's plausible that a team"
+    ],
+    [
+     194.99,
+     "of humans and an AI system"
+    ],
+    [
+     196.45,
+     "will make a discovery"
+    ],
+    [
+     197.77,
+     "that will subsequently"
+    ],
+    [
+     198.61,
+     "get a Nobel Prize."
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "speaker": "Dr. Jeffrey Weber",
+   "role": "cancer researcher, NYU Langone Health",
+   "url": "https://www.youtube.com/watch?v=3xfZDKrZxPo&t=146s",
+   "in": 146.76,
+   "out": 153.95,
+   "slot_start": 266.2,
+   "slot_end": 273.39,
+   "ampel": "gruen",
+   "einordnung": "Dr. Jeffrey Weber led one of the studies, and he told a camera at his hospital what he was waiting for.",
+   "transcript": "So that means maybe two and a half years from starting, the answer will be in. My hope is the answer is yes.",
+   "cues": [
+    [
+     266.22,
+     "So that means maybe two and a half"
+    ],
+    [
+     267.69,
+     "years from starting,"
+    ],
+    [
+     269.39,
+     "the answer will be in."
+    ],
+    [
+     271.17,
+     "My hope is the answer is yes."
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "speaker": "Marty Makary",
+   "role": "FDA commissioner at the time",
+   "url": "https://www.youtube.com/watch?v=hPT6X4SKOjw&t=355s",
+   "in": 355.8,
+   "out": 363.15,
+   "slot_start": 348.59,
+   "slot_end": 355.94,
+   "ampel": "gruen",
+   "einordnung": "So that wait protects people. Not every wait does. When Marty Makary said this, he was running the FDA himself.",
+   "transcript": "Very few people know that 45% of the drug development time is dead time.",
+   "cues": [
+    [
+     348.71,
+     "Very few people know"
+    ],
+    [
+     350.79,
+     "that 45% of the drug development"
+    ],
+    [
+     353.95,
+     "time is dead time."
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "speaker": "Commonwealth Fusion Systems team",
+   "role": "building the SPARC fusion machine",
+   "url": "https://www.youtube.com/watch?v=ksSr4mREK6I&t=119s",
+   "in": 119.8,
+   "out": 124.1,
+   "slot_start": 428.74,
+   "slot_end": 433.04,
+   "ampel": "gruen",
+   "einordnung": "One of the crew tried to explain what it's all for.",
+   "transcript": "And then eventually there's going to be a star in this space, which is the craziest thing.",
+   "cues": [
+    [
+     428.94,
+     "And then eventually there's"
+    ],
+    [
+     429.88,
+     "going to be a star in this space,"
+    ],
+    [
+     431.74,
+     "which is the craziest thing."
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "speaker": "Jack Clark",
+   "role": "co-founder, Anthropic",
+   "url": "https://www.youtube.com/watch?v=8zIcP5WlShw&t=1968s",
+   "in": 1968.36,
+   "out": 1972.98,
+   "slot_start": 589.01,
+   "slot_end": 593.63,
+   "ampel": "gruen",
+   "einordnung": "There is an answer, and at first it sounds like an insult. Jack Clark puts it politely.",
+   "transcript": "And let them do more work, because often humans are becoming the slow links in the chain.",
+   "cues": [
+    [
+     589.05,
+     "And let them do more work,"
+    ],
+    [
+     590.27,
+     "because often humans are becoming"
+    ],
+    [
+     591.71,
+     "the slow links in the chain."
+    ]
+   ]
+  },
+  {
+   "id": "C7",
+   "speaker": "Kyle Muldoon",
+   "role": "KJ's father",
+   "url": "https://www.youtube.com/watch?v=mUQWWLErLaY&t=122s",
+   "in": 122.28,
+   "out": 131.78,
+   "slot_start": 791.82,
+   "slot_end": 801.32,
+   "ampel": "gruen",
+   "einordnung": "Half the babies with this illness die in their first week. His dad, Kyle, had already bought him something to wear.",
+   "transcript": "I bought a Jalen Hurts jersey, like, when he was first born. It… it hit me, like, he's probably never, might not wear that jersey. You know what I mean?",
+   "cues": [
+    [
+     791.91,
+     "I bought a Jalen Hurts jersey,"
+    ],
+    [
+     794.03,
+     "like, when he was first born."
+    ],
+    [
+     795.66,
+     "It… it hit me, like,"
+    ],
+    [
+     797.93,
+     "he's probably never,"
+    ],
+    [
+     799.79,
+     "might not wear that jersey."
+    ],
+    [
+     800.75,
+     "You know what I mean?"
+    ]
+   ]
+  },
+  {
+   "id": "C8",
+   "speaker": "Kyle Muldoon",
+   "role": "KJ's father",
+   "url": "https://www.youtube.com/watch?v=mUQWWLErLaY&t=226s",
+   "in": 226.47,
+   "out": 234.89,
+   "slot_start": 865.55,
+   "slot_end": 873.97,
+   "ampel": "gruen",
+   "einordnung": "The rest was on them. This is how Kyle puts it.",
+   "transcript": "We either have to get a liver transplant or give him this medicine that's never been given to anybody before, right? I mean, what an impossible decision to make.",
+   "cues": [
+    [
+     865.94,
+     "We either have to get"
+    ],
+    [
+     867.46,
+     "a liver transplant"
+    ],
+    [
+     868.54,
+     "or give him this medicine"
+    ],
+    [
+     869.86,
+     "that's never been given"
+    ],
+    [
+     870.6,
+     "to anybody before, right?"
+    ],
+    [
+     872.26,
+     "I mean, what an impossible"
+    ],
+    [
+     873.16,
+     "decision to make."
+    ]
+   ]
+  }
+ ]
+}

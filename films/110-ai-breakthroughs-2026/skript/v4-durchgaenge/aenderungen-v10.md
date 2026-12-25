@@ -1,0 +1,22 @@
+# Änderungen v9a → v10 · Film #110
+
+- **0:56:** „There was even an answer …“ → „The answer … was hiding in numbers you've counted past all your life. At the end you'll look at this scan again, and then you'll see it.“ · Das Rätsel passt jetzt zu „angesehen und übersehen“, der Scan ist versprochen.
+- **26:** Supraleiter → Spielstein, „That's how number twenty-six got one … lose at it online.“ · Er bekommt den zweiten Blick aus 27.
+- **25:** „You can try twenty-five yourself“ → „Grab a pencil for number twenty-five.“ · Klingt nicht mehr nach 25 Versuchen.
+- **23:** freies Modell → Hubble, „While you're lying there … nothing we have a name for.“ · Schließt an den Schlaf an.
+- **21:** Golden Gate Bridge → Samuel und Penelope, „You probably know a couple … talk about it again.“ · Erste Stelle, an der man um jemanden bangt.
+- **Brücke:** „The signs in the rock …“ → „Those eight cells … just like the thing you missed on that scan. But a child is something the world has never had.“ · Scan kehrt wieder, das Kind öffnet die nächste Frage.
+- **18:** „would come as far as your fridge“ → „is a protein that eats plastic bottles“ · Sofort klar, was kommt.
+- **14:** Sofa-Brücke weg, Mawakana und Clip C4 neu, danach „it worked for ninety rides a minute“ · Die Zahl beantwortet ihre Frage.
+- **13:** neu „probably even yours“ und „It would have ended in the trash, but the people at the bench noticed what the machine had missed.“ · Man merkt, was verloren gewesen wäre.
+- **Schlagzeilen (52 Wörter):** neu, „There were two headlines … nobody has that chip.“ · Vertrauen und Taktwechsel.
+- **12, erster Satz:** „Would you let it into …, though?“ → „Would you still let a machine into an operating room?“ · Mehr Gewicht nach den Fehlschlägen.
+- **9:** „Nobody had ever proved the math …“ → „… without anyone checking the foundation … all of us live upstairs.“ · Eigenes Gefühl, die Erleichterung.
+- **8, Einstieg:** „Can you rely on something like that?“ → „The house you actually sleep in is a job for number eight.“ · Naht zu 9.
+- **7:** Wortbrücke weg, „Nobody was in a hurry with number seven“, Fermat genannt · Name und Nummer kommen sofort.
+- **5:** „about one in a hundred“ als Ausgangswert ergänzt · Erst der Vergleich erschreckt.
+- **Nach Mary:** Predigt weg → „The last three, the ones you've been waiting for, were just as close.“ · Nur ein Atemzug.
+- **3 und nach Clip C7:** „if you leave yourself behind“ → „if you forget who you are“, in 2 weitergeführt mit „we're the ones who ask why“ · Beim ersten Hören klar.
+- **2:** neu „Then, on a Friday this November … A machine found it.“ als eigener Absatz, danach Alpöge · Erst Staunen, dann Schmerz.
+- **2, gestrichen:** Bankkonto, „posted the proof“, drei von 803 Teilen · Länge, unklarer Satz, Nähe zu #115.
+- **1:** neu „You may have a scan like this in your own file“, „two whole summers of believing the word normal“ und die Studie seit März · Ich bin gemeint, spüre die Zeit und kenne den Stand.

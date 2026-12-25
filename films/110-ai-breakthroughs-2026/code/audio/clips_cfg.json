@@ -1,0 +1,44 @@
+{
+ "C1": {
+  "speaker": "Gašper Beguš",
+  "role": "Linguist, UC Berkeley · Project CETI",
+  "year": "2026",
+  "src": "American Cetacean Society · Sep 2026"
+ },
+ "C4": {
+  "speaker": "Tekedra Mawakana",
+  "role": "Co-CEO, Waymo",
+  "year": "2026",
+  "src": "Stanford GSB · 2026"
+ },
+ "C2": {
+  "speaker": "Catherine Brownstein",
+  "role": "Geneticist, Boston Children's Hospital",
+  "year": "2026",
+  "src": "OpenAI Forum · Aug 2026"
+ },
+ "C5": {
+  "speaker": "Kevin Buzzard",
+  "role": "Imperial College London",
+  "year": "2026",
+  "src": "aboutlogic podcast · Dec 2026"
+ },
+ "C6": {
+  "speaker": "Mary",
+  "role": "First Paradromics participant",
+  "year": "2026",
+  "src": "Paradromics · Sep 14, 2026"
+ },
+ "C7": {
+  "speaker": "Martin Bridson",
+  "role": "President, Clay Mathematics Institute",
+  "year": "2026",
+  "src": "Numberphile · Nov 2026"
+ },
+ "C8": {
+  "speaker": "Ajit Goenka",
+  "role": "Radiologist, Mayo Clinic",
+  "year": "2026",
+  "src": "Plain English podcast · May 2026"
+ }
+}

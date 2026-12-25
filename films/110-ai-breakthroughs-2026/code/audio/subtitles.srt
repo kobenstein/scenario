@@ -1,0 +1,2816 @@
+1
+00:00:00,600 --> 00:00:01,550
+You're looking at one of the
+
+2
+00:00:01,590 --> 00:00:03,600
+year's 30 biggest breakthroughs
+
+3
+00:00:03,640 --> 00:00:05,200
+in artificial intelligence,
+
+4
+00:00:05,240 --> 00:00:07,020
+and you can't see it yet.
+
+5
+00:00:07,620 --> 00:00:08,770
+It's somewhere in this scan
+
+6
+00:00:08,810 --> 00:00:10,310
+of a belly, and yours
+
+7
+00:00:10,350 --> 00:00:11,610
+would look just the same.
+
+8
+00:00:12,060 --> 00:00:13,340
+You're sitting on that crinkly
+
+9
+00:00:13,380 --> 00:00:14,730
+paper in the clinic,
+
+10
+00:00:14,770 --> 00:00:17,020
+trying to read the doctor's face,
+
+11
+00:00:17,060 --> 00:00:17,900
+until she says
+
+12
+00:00:17,940 --> 00:00:19,400
+that it looks normal.
+
+13
+00:00:19,820 --> 00:00:20,930
+There's no better word
+
+14
+00:00:20,970 --> 00:00:23,020
+in medicine, so you call home
+
+15
+00:00:23,060 --> 00:00:24,000
+from the parking lot
+
+16
+00:00:24,040 --> 00:00:25,310
+with the good news.
+
+17
+00:00:25,760 --> 00:00:27,130
+But the scan on your screen
+
+18
+00:00:27,170 --> 00:00:28,690
+was called normal, too,
+
+19
+00:00:28,730 --> 00:00:30,380
+and put away in a file.
+
+20
+00:00:30,680 --> 00:00:32,440
+Then a machine went back through
+
+21
+00:00:32,480 --> 00:00:34,160
+old files like this one,
+
+22
+00:00:34,240 --> 00:00:35,500
+and it saw what you still
+
+23
+00:00:35,540 --> 00:00:36,570
+can't see.
+
+24
+00:00:37,120 --> 00:00:38,780
+A good doctor had looked straight
+
+25
+00:00:38,820 --> 00:00:40,510
+at it, just like you.
+
+26
+00:00:40,960 --> 00:00:42,650
+So what else have we all looked
+
+27
+00:00:42,690 --> 00:00:43,790
+at and missed?
+
+28
+00:00:44,440 --> 00:00:46,100
+A whole book, for one.
+
+29
+00:00:46,240 --> 00:00:48,360
+A volcano had burned it black,
+
+30
+00:00:48,400 --> 00:00:50,200
+with the words still inside.
+
+31
+00:00:50,360 --> 00:00:52,080
+The answer to the most famous
+
+32
+00:00:52,120 --> 00:00:54,020
+riddle in mathematics was hiding
+
+33
+00:00:54,060 --> 00:00:55,290
+in numbers you've counted
+
+34
+00:00:55,330 --> 00:00:56,970
+past all your life.
+
+35
+00:00:57,170 --> 00:00:58,100
+At the end you'll look
+
+36
+00:00:58,140 --> 00:00:59,460
+at this scan again,
+
+37
+00:00:59,500 --> 00:01:00,840
+and then you'll see it.
+
+38
+00:01:01,290 --> 00:01:02,800
+But it all starts right under
+
+39
+00:01:02,840 --> 00:01:05,020
+your feet, with number 30.
+
+40
+00:01:06,120 --> 00:01:07,300
+We grew up believing
+
+41
+00:01:07,340 --> 00:01:08,580
+that an earthquake comes
+
+42
+00:01:08,620 --> 00:01:09,690
+without a word.
+
+43
+00:01:09,970 --> 00:01:12,000
+Then a computer was given the old
+
+44
+00:01:12,040 --> 00:01:14,290
+records of five big quakes.
+
+45
+00:01:14,720 --> 00:01:16,310
+Weeks before three of them,
+
+46
+00:01:16,350 --> 00:01:17,910
+the rock had quietly begun
+
+47
+00:01:17,950 --> 00:01:19,510
+to behave strangely.
+
+48
+00:01:19,850 --> 00:01:21,520
+So some earthquakes do
+
+49
+00:01:21,560 --> 00:01:22,810
+announce themselves.
+
+50
+00:01:23,100 --> 00:01:25,230
+Nobody can warn California yet,
+
+51
+00:01:25,280 --> 00:01:26,460
+but now there's something
+
+52
+00:01:26,500 --> 00:01:27,510
+to listen for.
+
+53
+00:01:28,260 --> 00:01:31,130
+Number 29 lives in the deep ocean,
+
+54
+00:01:31,260 --> 00:01:32,860
+and we did listen to it.
+
+55
+00:01:33,080 --> 00:01:34,170
+Sperm whales make
+
+56
+00:01:34,210 --> 00:01:35,500
+a clicking sound,
+
+57
+00:01:35,540 --> 00:01:37,980
+and clicking is all we ever heard.
+
+58
+00:01:38,240 --> 00:01:39,840
+Then Gašper Beguš,
+
+59
+00:01:39,880 --> 00:01:41,140
+a linguist at Berkeley,
+
+60
+00:01:41,180 --> 00:01:42,800
+let his software listen.
+
+61
+00:01:43,070 --> 00:01:44,620
+It took away the one thing
+
+62
+00:01:44,660 --> 00:01:46,230
+everyone was sure about.
+
+63
+00:01:46,730 --> 00:01:48,170
+And what we found
+
+64
+00:01:48,210 --> 00:01:49,780
+is actually that these clicks
+
+65
+00:01:49,820 --> 00:01:51,040
+are not clicks.
+
+66
+00:01:51,670 --> 00:01:53,410
+There are vowels in there.
+
+67
+00:01:53,690 --> 00:01:55,050
+Your family and theirs
+
+68
+00:01:55,090 --> 00:01:57,350
+split 90 million years ago.
+
+69
+00:01:57,590 --> 00:01:59,320
+Still, they shape their voices
+
+70
+00:01:59,360 --> 00:02:00,610
+a little the way you do
+
+71
+00:02:00,650 --> 00:02:02,020
+when you say good morning.
+
+72
+00:02:02,410 --> 00:02:03,500
+What they're saying,
+
+73
+00:02:03,540 --> 00:02:04,600
+we don't know yet.
+
+74
+00:02:05,350 --> 00:02:06,120
+You may have heard
+
+75
+00:02:06,160 --> 00:02:08,080
+that these programs only repeat
+
+76
+00:02:08,120 --> 00:02:09,380
+what's on the internet.
+
+77
+00:02:09,660 --> 00:02:11,170
+Those vowels weren't.
+
+78
+00:02:11,480 --> 00:02:14,010
+And number 28 was news even
+
+79
+00:02:14,050 --> 00:02:15,480
+to lung doctors.
+
+80
+00:02:15,730 --> 00:02:18,100
+One deadly disease slowly turns
+
+81
+00:02:18,140 --> 00:02:20,390
+the lungs to scars, until a flight
+
+82
+00:02:20,430 --> 00:02:22,100
+of stairs is too much.
+
+83
+00:02:22,430 --> 00:02:24,620
+Software found a weak spot in it,
+
+84
+00:02:24,660 --> 00:02:26,330
+and a drug aimed at that spot
+
+85
+00:02:26,370 --> 00:02:28,400
+is now in its final trials.
+
+86
+00:02:29,150 --> 00:02:31,180
+Think of the $50,000 car
+
+87
+00:02:31,220 --> 00:02:32,690
+in your neighbor's driveway.
+
+88
+00:02:32,950 --> 00:02:35,470
+Now picture it for $69.
+
+89
+00:02:35,650 --> 00:02:37,170
+That's number 27.
+
+90
+00:02:37,390 --> 00:02:38,800
+A good answer from a computer
+
+91
+00:02:38,840 --> 00:02:40,730
+has become that much cheaper,
+
+92
+00:02:40,770 --> 00:02:42,290
+in less than a year and a half.
+
+93
+00:02:42,510 --> 00:02:43,980
+So somebody can finally
+
+94
+00:02:44,020 --> 00:02:45,200
+afford a second look
+
+95
+00:02:45,240 --> 00:02:46,680
+at almost everything.
+
+96
+00:02:47,430 --> 00:02:49,370
+Number 26 is an old,
+
+97
+00:02:49,410 --> 00:02:51,870
+flat stone in a Dutch museum.
+
+98
+00:02:52,240 --> 00:02:53,520
+Somebody scratched lines
+
+99
+00:02:53,560 --> 00:02:55,270
+into it in Roman times,
+
+100
+00:02:55,310 --> 00:02:56,790
+and no one knew why.
+
+101
+00:02:58,240 --> 00:03:00,240
+So two programs played each other
+
+102
+00:03:00,280 --> 00:03:02,110
+on it, changing the rules until
+
+103
+00:03:02,150 --> 00:03:04,360
+their moves fit the worn spots.
+
+104
+00:03:04,660 --> 00:03:06,380
+It's most likely a board game,
+
+105
+00:03:06,420 --> 00:03:07,870
+and tonight you can lose
+
+106
+00:03:07,910 --> 00:03:09,080
+at it online.
+
+107
+00:03:09,830 --> 00:03:12,010
+Grab a pencil for number 25.
+
+108
+00:03:12,470 --> 00:03:14,530
+Put some dots on a sheet of paper,
+
+109
+00:03:14,570 --> 00:03:16,250
+with as many pairs as possible
+
+110
+00:03:16,290 --> 00:03:18,340
+exactly one inch apart.
+
+111
+00:03:18,610 --> 00:03:20,510
+You'll end up with a neat grid.
+
+112
+00:03:20,690 --> 00:03:22,770
+So did the best mathematicians,
+
+113
+00:03:22,810 --> 00:03:24,290
+for 80 years.
+
+114
+00:03:24,550 --> 00:03:26,150
+Then a computer came back
+
+115
+00:03:26,190 --> 00:03:27,090
+with something that looks
+
+116
+00:03:27,130 --> 00:03:28,650
+like spilled pepper.
+
+117
+00:03:28,940 --> 00:03:30,210
+The pepper wins.
+
+118
+00:03:30,960 --> 00:03:33,430
+24 is something you'll do tonight,
+
+119
+00:03:33,480 --> 00:03:34,890
+with your eyes closed.
+
+120
+00:03:35,390 --> 00:03:37,320
+One night in a sleep lab can show
+
+121
+00:03:37,360 --> 00:03:40,400
+early signs of 130 diseases.
+
+122
+00:03:40,750 --> 00:03:42,310
+Some show up years ahead,
+
+123
+00:03:42,350 --> 00:03:43,440
+like Parkinson's,
+
+124
+00:03:43,480 --> 00:03:45,760
+heart attacks or prostate cancer.
+
+125
+00:03:46,310 --> 00:03:48,550
+One bad sign is a sleeping brain
+
+126
+00:03:48,590 --> 00:03:49,660
+with a heart that's
+
+127
+00:03:49,700 --> 00:03:51,100
+still wide awake.
+
+128
+00:03:51,850 --> 00:03:54,380
+For number 23, software looked
+
+129
+00:03:54,420 --> 00:03:55,990
+through what the Hubble telescope
+
+130
+00:03:56,030 --> 00:03:57,940
+has photographed above your roof
+
+131
+00:03:57,980 --> 00:03:59,220
+while you were asleep.
+
+132
+00:03:59,590 --> 00:04:01,250
+At one picture a second,
+
+133
+00:04:01,290 --> 00:04:02,110
+that would take you over
+
+134
+00:04:02,150 --> 00:04:03,590
+three years.
+
+135
+00:04:03,870 --> 00:04:04,920
+The software found more
+
+136
+00:04:04,960 --> 00:04:07,380
+than 800 things no one had ever
+
+137
+00:04:07,420 --> 00:04:09,490
+described, and a few dozen fit
+
+138
+00:04:09,530 --> 00:04:11,190
+nothing we have a name for.
+
+139
+00:04:11,940 --> 00:04:13,840
+Fill a glass at the kitchen tap,
+
+140
+00:04:13,880 --> 00:04:16,040
+and you're holding number 22.
+
+141
+00:04:16,360 --> 00:04:18,200
+Water follows equations,
+
+142
+00:04:18,240 --> 00:04:19,730
+but can they break?
+
+143
+00:04:19,970 --> 00:04:22,290
+10,000 programs went looking,
+
+144
+00:04:22,330 --> 00:04:23,710
+and within days they found
+
+145
+00:04:23,750 --> 00:04:25,340
+the spot, a whirl
+
+146
+00:04:25,380 --> 00:04:27,420
+that spins infinitely fast.
+
+147
+00:04:27,730 --> 00:04:29,000
+Your water is fine.
+
+148
+00:04:29,110 --> 00:04:30,040
+It's our description
+
+149
+00:04:30,080 --> 00:04:31,130
+that has a hole.
+
+150
+00:04:31,880 --> 00:04:33,510
+You probably know a couple
+
+151
+00:04:33,550 --> 00:04:34,380
+who used to talk
+
+152
+00:04:34,420 --> 00:04:35,960
+about having children,
+
+153
+00:04:36,040 --> 00:04:37,970
+until one day they stopped.
+
+154
+00:04:38,610 --> 00:04:40,660
+Number 21 is about two people
+
+155
+00:04:40,700 --> 00:04:41,790
+in New Jersey.
+
+156
+00:04:42,020 --> 00:04:43,300
+We'll call them Samuel
+
+157
+00:04:43,340 --> 00:04:44,960
+and Penelope, and they had been
+
+158
+00:04:45,000 --> 00:04:47,100
+trying for two and a half years.
+
+159
+00:04:47,500 --> 00:04:49,290
+Samuel was born with a condition
+
+160
+00:04:49,330 --> 00:04:51,130
+that left him without sperm.
+
+161
+00:04:51,410 --> 00:04:52,540
+After an operation,
+
+162
+00:04:52,580 --> 00:04:53,770
+specialists searched
+
+163
+00:04:53,810 --> 00:04:55,610
+his sample under a microscope,
+
+164
+00:04:55,650 --> 00:04:57,880
+hoping for even a single cell.
+
+165
+00:04:58,630 --> 00:04:59,820
+They found nothing.
+
+166
+00:05:00,570 --> 00:05:01,670
+There isn't much two people
+
+167
+00:05:01,710 --> 00:05:02,670
+can say to each other
+
+168
+00:05:02,710 --> 00:05:03,890
+on a day like that.
+
+169
+00:05:04,340 --> 00:05:05,970
+Then a machine in New York
+
+170
+00:05:06,010 --> 00:05:07,620
+went through the same sample.
+
+171
+00:05:08,320 --> 00:05:09,380
+There were eight.
+
+172
+00:05:10,030 --> 00:05:11,350
+It only takes one.
+
+173
+00:05:11,800 --> 00:05:13,050
+Penelope was driving home
+
+174
+00:05:13,090 --> 00:05:15,000
+from work when the doctor called.
+
+175
+00:05:15,240 --> 00:05:16,630
+A boy was on the way.
+
+176
+00:05:16,910 --> 00:05:17,830
+By spring,
+
+177
+00:05:17,870 --> 00:05:19,200
+the machine had found something
+
+178
+00:05:19,240 --> 00:05:21,230
+for about one man in four.
+
+179
+00:05:21,480 --> 00:05:22,680
+Maybe that couple you know
+
+180
+00:05:22,720 --> 00:05:24,120
+can talk about it again.
+
+181
+00:05:24,570 --> 00:05:26,150
+Those eight cells had been
+
+182
+00:05:26,190 --> 00:05:27,640
+there the whole time,
+
+183
+00:05:27,890 --> 00:05:29,010
+just like the thing you missed
+
+184
+00:05:29,050 --> 00:05:30,110
+on that scan.
+
+185
+00:05:30,400 --> 00:05:31,660
+But a child is something
+
+186
+00:05:31,700 --> 00:05:33,460
+the world has never had.
+
+187
+00:05:33,870 --> 00:05:34,770
+Could a machine make
+
+188
+00:05:34,810 --> 00:05:36,310
+something new, too?
+
+189
+00:05:37,760 --> 00:05:40,580
+Number 20 is a virus on our side.
+
+190
+00:05:40,770 --> 00:05:42,740
+A program wrote whole viruses
+
+191
+00:05:42,780 --> 00:05:43,750
+from scratch,
+
+192
+00:05:43,790 --> 00:05:45,690
+and 16 of them worked.
+
+193
+00:05:46,000 --> 00:05:47,220
+That should make you sit up,
+
+194
+00:05:47,260 --> 00:05:48,640
+so here's the rest.
+
+195
+00:05:49,040 --> 00:05:50,510
+They've never left the lab,
+
+196
+00:05:50,550 --> 00:05:52,710
+and all they attack is bacteria.
+
+197
+00:05:53,060 --> 00:05:54,500
+Even where bacteria had learned
+
+198
+00:05:54,540 --> 00:05:56,260
+to fight off the natural virus,
+
+199
+00:05:56,300 --> 00:05:58,220
+the written ones got through.
+
+200
+00:05:58,670 --> 00:06:00,310
+On the day an antibiotic stops
+
+201
+00:06:00,350 --> 00:06:02,370
+working for you, you'd probably
+
+202
+00:06:02,410 --> 00:06:03,960
+say yes to one of them.
+
+203
+00:06:04,240 --> 00:06:06,440
+But today, while you feel fine,
+
+204
+00:06:06,620 --> 00:06:07,670
+how close would you let
+
+205
+00:06:07,710 --> 00:06:08,820
+a machine get?
+
+206
+00:06:09,570 --> 00:06:12,310
+Number 19 starts in your mouth.
+
+207
+00:06:12,920 --> 00:06:15,140
+Chew some spearmint gum, then bite
+
+208
+00:06:15,180 --> 00:06:17,430
+into rye bread with caraway seeds.
+
+209
+00:06:17,690 --> 00:06:18,510
+You've just tasted
+
+210
+00:06:18,550 --> 00:06:20,420
+the same molecule twice,
+
+211
+00:06:20,460 --> 00:06:22,140
+only mirrored, like your left
+
+212
+00:06:22,180 --> 00:06:23,460
+hand and your right.
+
+213
+00:06:23,790 --> 00:06:24,610
+In a medicine,
+
+214
+00:06:24,650 --> 00:06:26,520
+one can heal you and the other
+
+215
+00:06:26,560 --> 00:06:27,610
+can hurt you.
+
+216
+00:06:28,010 --> 00:06:29,630
+A robot in a Polish lab
+
+217
+00:06:29,670 --> 00:06:31,280
+decided thousands of times
+
+218
+00:06:31,320 --> 00:06:33,330
+on its own what to mix next.
+
+219
+00:06:33,560 --> 00:06:34,760
+It found four ways
+
+220
+00:06:34,800 --> 00:06:36,500
+to make just one of the two,
+
+221
+00:06:36,540 --> 00:06:38,230
+and no textbook had them.
+
+222
+00:06:38,440 --> 00:06:39,760
+That's worth a lot when you're
+
+223
+00:06:39,800 --> 00:06:41,500
+the one who swallows the pill.
+
+224
+00:06:42,250 --> 00:06:43,530
+There's probably a plastic
+
+225
+00:06:43,570 --> 00:06:45,260
+bottle within your reach.
+
+226
+00:06:45,600 --> 00:06:48,060
+Number 18 could take it apart,
+
+227
+00:06:48,100 --> 00:06:49,930
+down to its building blocks.
+
+228
+00:06:50,080 --> 00:06:51,630
+It's a protein no living
+
+229
+00:06:51,670 --> 00:06:53,250
+thing has ever made.
+
+230
+00:06:53,420 --> 00:06:54,650
+A computer drew it,
+
+231
+00:06:54,690 --> 00:06:56,350
+and it works more than 30 times
+
+232
+00:06:56,390 --> 00:06:58,020
+better than one from nature.
+
+233
+00:06:58,230 --> 00:07:00,220
+So far, that's only in the lab.
+
+234
+00:07:00,260 --> 00:07:02,270
+But one day your bottle could
+
+235
+00:07:02,310 --> 00:07:04,900
+become a new one, again and again.
+
+236
+00:07:05,650 --> 00:07:08,530
+For number 17, picture a hospital
+
+237
+00:07:08,570 --> 00:07:10,560
+bed with somebody you love in it.
+
+238
+00:07:10,890 --> 00:07:12,500
+It was only a new knee,
+
+239
+00:07:12,600 --> 00:07:14,300
+but the wound won't close.
+
+240
+00:07:14,610 --> 00:07:15,490
+You've held that hand
+
+241
+00:07:15,530 --> 00:07:17,570
+a thousand times, and now
+
+242
+00:07:17,610 --> 00:07:19,480
+you have to pull on gloves first.
+
+243
+00:07:19,820 --> 00:07:22,330
+The germ is MRSA,
+
+244
+00:07:22,410 --> 00:07:23,310
+and most of the usual
+
+245
+00:07:23,350 --> 00:07:24,980
+medicines don't work on it.
+
+246
+00:07:25,260 --> 00:07:27,250
+Out of 46 billion possible
+
+247
+00:07:27,290 --> 00:07:29,790
+molecules, a program picked one.
+
+248
+00:07:30,100 --> 00:07:31,780
+In mice with infected wounds,
+
+249
+00:07:31,820 --> 00:07:34,280
+it left 100 times fewer germs.
+
+250
+00:07:34,560 --> 00:07:36,190
+No person has had it yet.
+
+251
+00:07:36,430 --> 00:07:38,140
+But standing there in your gloves,
+
+252
+00:07:38,180 --> 00:07:38,970
+you wouldn't ask how
+
+253
+00:07:39,010 --> 00:07:40,230
+close it may come.
+
+254
+00:07:40,470 --> 00:07:41,890
+You'd ask how soon.
+
+255
+00:07:42,540 --> 00:07:43,650
+Would you hold out your arm
+
+256
+00:07:43,690 --> 00:07:44,970
+for number 16?
+
+257
+00:07:46,420 --> 00:07:47,890
+SARS and COVID came
+
+258
+00:07:47,930 --> 00:07:49,360
+from the same family,
+
+259
+00:07:49,450 --> 00:07:51,690
+and that family has more children.
+
+260
+00:07:51,980 --> 00:07:54,000
+So a computer drew one shot
+
+261
+00:07:54,040 --> 00:07:55,360
+against all of them.
+
+262
+00:07:55,700 --> 00:07:56,310
+The first people
+
+263
+00:07:56,350 --> 00:07:57,670
+who got it were fine.
+
+264
+00:07:57,930 --> 00:07:58,610
+Whether it also
+
+265
+00:07:58,650 --> 00:08:00,990
+protects you is the next test.
+
+266
+00:08:01,740 --> 00:08:03,550
+Number 15 would even
+
+267
+00:08:03,590 --> 00:08:04,700
+move in with you.
+
+268
+00:08:05,000 --> 00:08:06,420
+It's a small robot shaped
+
+269
+00:08:06,460 --> 00:08:08,460
+like a person, and it dances.
+
+270
+00:08:08,560 --> 00:08:09,610
+You'd love it,
+
+271
+00:08:09,800 --> 00:08:11,290
+until you met it in the dark
+
+272
+00:08:11,330 --> 00:08:12,780
+on your way to the bathroom.
+
+273
+00:08:13,080 --> 00:08:14,300
+It went on sale in China
+
+274
+00:08:14,340 --> 00:08:16,540
+for under $1,500.
+
+275
+00:08:17,290 --> 00:08:18,520
+In Phoenix, you can get
+
+276
+00:08:18,560 --> 00:08:20,470
+into number 14 tonight.
+
+277
+00:08:20,610 --> 00:08:21,950
+The car comes to your door,
+
+278
+00:08:21,990 --> 00:08:23,040
+and there's no one in
+
+279
+00:08:23,080 --> 00:08:24,170
+the driver's seat.
+
+280
+00:08:24,530 --> 00:08:26,110
+Tekedra Mawakana helps run
+
+281
+00:08:26,150 --> 00:08:27,360
+the company behind it,
+
+282
+00:08:27,400 --> 00:08:28,500
+so she knows what
+
+283
+00:08:28,540 --> 00:08:29,700
+you're about to say.
+
+284
+00:08:30,050 --> 00:08:31,630
+Every person I'd ever met
+
+285
+00:08:31,670 --> 00:08:32,850
+would say to me,
+
+286
+00:08:32,890 --> 00:08:35,120
+"My cell phone constantly drops.
+
+287
+00:08:35,160 --> 00:08:36,510
+How is this gonna work?"
+
+288
+00:08:37,260 --> 00:08:38,700
+One week in December,
+
+289
+00:08:38,740 --> 00:08:41,160
+it worked for 90 rides a minute.
+
+290
+00:08:41,380 --> 00:08:42,460
+You'd probably stare
+
+291
+00:08:42,500 --> 00:08:44,290
+at the steering wheel for a while,
+
+292
+00:08:44,330 --> 00:08:46,070
+and then out of the window.
+
+293
+00:08:46,820 --> 00:08:48,790
+Until now, the machine always
+
+294
+00:08:48,830 --> 00:08:50,480
+saw what we had missed.
+
+295
+00:08:50,780 --> 00:08:52,030
+With number 13,
+
+296
+00:08:52,070 --> 00:08:53,510
+it was the other way around.
+
+297
+00:08:53,850 --> 00:08:55,310
+A program wrote a recipe
+
+298
+00:08:55,350 --> 00:08:57,090
+for a shape that many medicines
+
+299
+00:08:57,130 --> 00:08:59,480
+share, maybe even one of yours.
+
+300
+00:08:59,880 --> 00:09:02,740
+A robot tried it almost 400 times,
+
+301
+00:09:02,780 --> 00:09:04,620
+and nearly always failed.
+
+302
+00:09:04,990 --> 00:09:06,670
+It could have ended in the trash,
+
+303
+00:09:06,710 --> 00:09:08,410
+but human chemists noticed
+
+304
+00:09:08,450 --> 00:09:09,440
+that two ingredients
+
+305
+00:09:09,480 --> 00:09:11,000
+couldn't stand each other.
+
+306
+00:09:11,470 --> 00:09:12,780
+Weeks later, it worked
+
+307
+00:09:12,820 --> 00:09:14,900
+in six cases out of seven.
+
+308
+00:09:15,350 --> 00:09:16,750
+The two loudest headlines
+
+309
+00:09:16,790 --> 00:09:17,990
+of the year are missing
+
+310
+00:09:18,030 --> 00:09:19,950
+from this list on purpose.
+
+311
+00:09:20,300 --> 00:09:21,960
+One said human-level
+
+312
+00:09:22,000 --> 00:09:23,170
+artificial intelligence
+
+313
+00:09:23,210 --> 00:09:24,270
+had arrived.
+
+314
+00:09:24,550 --> 00:09:26,690
+Its nearly perfect test score came
+
+315
+00:09:26,730 --> 00:09:28,590
+with its maker's own setup,
+
+316
+00:09:28,630 --> 00:09:30,170
+and under the standard rules
+
+317
+00:09:30,210 --> 00:09:32,060
+it was 63%.
+
+318
+00:09:32,560 --> 00:09:34,770
+The other said one company's brain
+
+319
+00:09:34,810 --> 00:09:37,100
+chip will let blind people see.
+
+320
+00:09:37,470 --> 00:09:39,810
+So far, nobody has that chip.
+
+321
+00:09:40,460 --> 00:09:41,740
+Would you still let a machine
+
+322
+00:09:41,780 --> 00:09:43,180
+into an operating room?
+
+323
+00:09:44,630 --> 00:09:47,440
+For number 12, Rhys Hibbert did.
+
+324
+00:09:47,660 --> 00:09:49,360
+When he woke up, he could see
+
+325
+00:09:49,400 --> 00:09:51,570
+"everything in the room clearly".
+
+326
+00:09:51,830 --> 00:09:52,730
+You only say a thing
+
+327
+00:09:52,770 --> 00:09:54,390
+like that if you've been afraid
+
+328
+00:09:54,430 --> 00:09:55,560
+of the opposite.
+
+329
+00:09:55,880 --> 00:09:56,910
+A tumor the size
+
+330
+00:09:56,950 --> 00:09:58,480
+of a pea had been pressing
+
+331
+00:09:58,520 --> 00:10:00,420
+against the nerves he sees with.
+
+332
+00:10:00,700 --> 00:10:02,650
+While the surgeon worked, software
+
+333
+00:10:02,690 --> 00:10:04,570
+tracked those nerves live.
+
+334
+00:10:04,850 --> 00:10:06,530
+There were human hands in there,
+
+335
+00:10:06,640 --> 00:10:07,970
+with a second pair of eyes
+
+336
+00:10:08,010 --> 00:10:09,520
+that never had to blink.
+
+337
+00:10:10,270 --> 00:10:11,750
+Rhys at least knew what
+
+338
+00:10:11,790 --> 00:10:12,900
+was wrong with him.
+
+339
+00:10:13,330 --> 00:10:16,010
+Number 11 is about Kyra Benton,
+
+340
+00:10:16,070 --> 00:10:17,020
+who was in a wheelchair
+
+341
+00:10:17,060 --> 00:10:18,920
+by the time she was 13,
+
+342
+00:10:19,100 --> 00:10:21,240
+and no doctor could tell her why.
+
+343
+00:10:21,630 --> 00:10:23,260
+Her file ended with the word
+
+344
+00:10:23,300 --> 00:10:25,620
+unknown, like hundreds of others.
+
+345
+00:10:25,960 --> 00:10:26,640
+She had stopped
+
+346
+00:10:26,680 --> 00:10:27,940
+expecting an answer.
+
+347
+00:10:28,480 --> 00:10:29,350
+Then a team
+
+348
+00:10:29,390 --> 00:10:30,840
+in Boston had a program
+
+349
+00:10:30,880 --> 00:10:32,570
+read those files again.
+
+350
+00:10:32,910 --> 00:10:34,570
+First, a geneticist named
+
+351
+00:10:34,610 --> 00:10:36,040
+Catherine Brownstein
+
+352
+00:10:36,110 --> 00:10:37,170
+tested it on cases
+
+353
+00:10:37,210 --> 00:10:39,310
+where she already had the answers.
+
+354
+00:10:39,610 --> 00:10:41,370
+One of them didn't match.
+
+355
+00:10:41,720 --> 00:10:43,910
+When we had given it
+
+356
+00:10:43,950 --> 00:10:45,110
+20 solved cases
+
+357
+00:10:45,150 --> 00:10:46,710
+and it got 19 correct,
+
+358
+00:10:46,750 --> 00:10:47,740
+but when we looked at the one
+
+359
+00:10:47,780 --> 00:10:48,930
+that hadn't gotten correct,
+
+360
+00:10:48,970 --> 00:10:50,080
+we were wrong.
+
+361
+00:10:50,730 --> 00:10:52,280
+So they gave it the cases
+
+362
+00:10:52,320 --> 00:10:53,910
+that had beaten everyone.
+
+363
+00:10:54,240 --> 00:10:55,940
+18 of them got an answer.
+
+364
+00:10:56,280 --> 00:10:58,860
+For Kyra, it had been 15 years.
+
+365
+00:10:59,210 --> 00:11:00,530
+Then her phone rang,
+
+366
+00:11:00,570 --> 00:11:01,620
+and a voice said,
+
+367
+00:11:01,910 --> 00:11:03,310
+"We have some news for you."
+
+368
+00:11:03,610 --> 00:11:06,070
+It was one typo in one gene.
+
+369
+00:11:06,270 --> 00:11:07,980
+It had been sitting in her file.
+
+370
+00:11:08,310 --> 00:11:09,480
+That's not a cure.
+
+371
+00:11:09,860 --> 00:11:11,740
+But when no one can tell you why,
+
+372
+00:11:11,780 --> 00:11:12,570
+you start to wonder
+
+373
+00:11:12,610 --> 00:11:13,660
+what you did wrong.
+
+374
+00:11:14,030 --> 00:11:15,980
+She hadn't done anything wrong.
+
+375
+00:11:17,080 --> 00:11:17,840
+A lot of people
+
+376
+00:11:17,880 --> 00:11:19,410
+never get that call.
+
+377
+00:11:19,570 --> 00:11:20,870
+They're the reason this channel
+
+378
+00:11:20,910 --> 00:11:21,990
+follows breakthroughs
+
+379
+00:11:22,030 --> 00:11:23,600
+in artificial intelligence,
+
+380
+00:11:23,640 --> 00:11:25,400
+and the reason superintelligence
+
+381
+00:11:25,440 --> 00:11:27,510
+has to work out for everybody.
+
+382
+00:11:27,950 --> 00:11:29,190
+Should we tell you when the next
+
+383
+00:11:29,230 --> 00:11:30,200
+call comes?
+
+384
+00:11:30,410 --> 00:11:32,040
+Subscribe, and we will.
+
+385
+00:11:32,490 --> 00:11:33,610
+Want to learn how films
+
+386
+00:11:33,650 --> 00:11:34,740
+like this are made?
+
+387
+00:11:35,140 --> 00:11:36,840
+I will share my knowledge soon.
+
+388
+00:11:37,340 --> 00:11:37,880
+The waitlist
+
+389
+00:11:37,920 --> 00:11:39,330
+is in the pinned comment.
+
+390
+00:11:39,780 --> 00:11:40,970
+Your doctor has a file
+
+391
+00:11:41,010 --> 00:11:42,040
+on you, too.
+
+392
+00:11:42,310 --> 00:11:43,700
+How many answers are lying
+
+393
+00:11:43,740 --> 00:11:45,680
+in files like that, under a word
+
+394
+00:11:45,720 --> 00:11:48,170
+like unknown, or normal?
+
+395
+00:11:48,510 --> 00:11:49,470
+This list ends
+
+396
+00:11:49,510 --> 00:11:51,500
+with a book no one could open,
+
+397
+00:11:51,540 --> 00:11:53,490
+a riddle no one could solve,
+
+398
+00:11:53,620 --> 00:11:54,370
+and a scan
+
+399
+00:11:54,410 --> 00:11:56,530
+that a doctor had already checked.
+
+400
+00:11:57,980 --> 00:12:00,130
+Number 10 comes from Sweden,
+
+401
+00:12:00,170 --> 00:12:01,680
+where two doctors are supposed
+
+402
+00:12:01,720 --> 00:12:03,550
+to read every mammogram.
+
+403
+00:12:03,850 --> 00:12:04,910
+There are too few,
+
+404
+00:12:04,950 --> 00:12:07,270
+so one of them, Kristina Lång,
+
+405
+00:12:07,360 --> 00:12:09,060
+let software read along.
+
+406
+00:12:09,440 --> 00:12:10,660
+With it, they found
+
+407
+00:12:10,700 --> 00:12:13,080
+80 out of every 100 cancers.
+
+408
+00:12:13,230 --> 00:12:15,020
+Without it, 74.
+
+409
+00:12:15,500 --> 00:12:17,710
+Six more may not sound like much,
+
+410
+00:12:17,800 --> 00:12:19,220
+until you know one of them.
+
+411
+00:12:19,970 --> 00:12:21,190
+No scan will ever
+
+412
+00:12:21,230 --> 00:12:22,540
+show you number 9,
+
+413
+00:12:22,670 --> 00:12:24,440
+but your bathroom scale does.
+
+414
+00:12:24,730 --> 00:12:27,120
+About 99% of what you weigh
+
+415
+00:12:27,160 --> 00:12:28,540
+isn't stuff at all.
+
+416
+00:12:28,740 --> 00:12:30,260
+It's pure energy,
+
+417
+00:12:30,380 --> 00:12:32,070
+from the force that keeps the core
+
+418
+00:12:32,110 --> 00:12:33,850
+of every atom together.
+
+419
+00:12:34,190 --> 00:12:35,520
+When you lift your hand,
+
+420
+00:12:35,560 --> 00:12:37,430
+that's nearly all you're lifting.
+
+421
+00:12:37,790 --> 00:12:39,440
+For about 70 years,
+
+422
+00:12:39,480 --> 00:12:40,730
+physicists have been building
+
+423
+00:12:40,770 --> 00:12:42,180
+their house on the equations
+
+424
+00:12:42,220 --> 00:12:43,920
+of that force, without knowing
+
+425
+00:12:43,960 --> 00:12:45,700
+whether the foundation holds.
+
+426
+00:12:46,030 --> 00:12:47,660
+Now a machine has delivered
+
+427
+00:12:47,700 --> 00:12:49,180
+the proof that it does,
+
+428
+00:12:49,280 --> 00:12:51,580
+and five leading physicists agree.
+
+429
+00:12:51,910 --> 00:12:52,940
+That's a relief,
+
+430
+00:12:52,980 --> 00:12:54,810
+since all of us live upstairs.
+
+431
+00:12:55,560 --> 00:12:57,530
+Number 8 is a weather program
+
+432
+00:12:57,570 --> 00:12:59,020
+that saw a hurricane coming
+
+433
+00:12:59,060 --> 00:13:01,390
+a whole week before it existed.
+
+434
+00:13:01,720 --> 00:13:03,040
+Then the storm formed
+
+435
+00:13:03,080 --> 00:13:04,280
+and hit Florida.
+
+436
+00:13:04,670 --> 00:13:05,890
+Usually you only gain
+
+437
+00:13:05,930 --> 00:13:07,370
+one extra day.
+
+438
+00:13:07,530 --> 00:13:09,330
+But one day means you pack the car
+
+439
+00:13:09,370 --> 00:13:10,780
+in daylight, while the road
+
+440
+00:13:10,820 --> 00:13:12,240
+is still empty and the kids
+
+441
+00:13:12,280 --> 00:13:13,760
+still think it's a trip.
+
+442
+00:13:14,510 --> 00:13:15,690
+Nobody was in a hurry
+
+443
+00:13:15,730 --> 00:13:16,910
+with number 7.
+
+444
+00:13:17,250 --> 00:13:19,840
+It took over 350 years
+
+445
+00:13:19,880 --> 00:13:21,840
+to prove Fermat's Last Theorem.
+
+446
+00:13:22,210 --> 00:13:23,080
+Kevin Buzzard,
+
+447
+00:13:23,120 --> 00:13:24,810
+a mathematician in London,
+
+448
+00:13:24,890 --> 00:13:26,270
+was rewriting that proof
+
+449
+00:13:26,310 --> 00:13:28,070
+so a computer could check it.
+
+450
+00:13:28,390 --> 00:13:28,910
+He had planned
+
+451
+00:13:28,950 --> 00:13:30,660
+five years for that.
+
+452
+00:13:30,860 --> 00:13:33,390
+A machine did it in 11 days.
+
+453
+00:13:33,700 --> 00:13:34,580
+You might expect him
+
+454
+00:13:34,620 --> 00:13:36,240
+to be a little heartbroken.
+
+455
+00:13:36,730 --> 00:13:38,850
+I was, I was over the moon
+
+456
+00:13:38,890 --> 00:13:40,540
+because it saved me a job, right?
+
+457
+00:13:40,580 --> 00:13:42,200
+It was great.
+
+458
+00:13:42,990 --> 00:13:45,070
+Then he ran the check himself,
+
+459
+00:13:45,110 --> 00:13:45,810
+which you should do
+
+460
+00:13:45,850 --> 00:13:46,660
+with everything
+
+461
+00:13:46,700 --> 00:13:47,870
+a machine hands you.
+
+462
+00:13:48,110 --> 00:13:49,010
+It holds.
+
+463
+00:13:49,710 --> 00:13:51,350
+You check something almost every
+
+464
+00:13:51,390 --> 00:13:53,180
+day, the little padlock next
+
+465
+00:13:53,220 --> 00:13:54,470
+to your bank's address.
+
+466
+00:13:54,840 --> 00:13:56,960
+For number 6, machines found
+
+467
+00:13:57,000 --> 00:13:58,900
+cracks in the math behind it.
+
+468
+00:13:59,210 --> 00:14:01,390
+At risk is a kind of ID card
+
+469
+00:14:01,430 --> 00:14:02,360
+that proves the page
+
+470
+00:14:02,400 --> 00:14:04,410
+you're on really is your bank.
+
+471
+00:14:04,770 --> 00:14:05,760
+Those cards are now being
+
+472
+00:14:05,800 --> 00:14:07,580
+swapped all over the web,
+
+473
+00:14:07,710 --> 00:14:08,900
+so when your phone asks
+
+474
+00:14:08,940 --> 00:14:11,060
+to install an update, let it.
+
+475
+00:14:11,810 --> 00:14:14,330
+Number 5 is about fake studies,
+
+476
+00:14:14,370 --> 00:14:16,530
+and your doctor may have read one.
+
+477
+00:14:16,970 --> 00:14:19,040
+Whole factories turn out invented
+
+478
+00:14:19,080 --> 00:14:20,900
+research, and software looked
+
+479
+00:14:20,940 --> 00:14:22,440
+for their marks in millions
+
+480
+00:14:22,480 --> 00:14:23,790
+of cancer papers.
+
+481
+00:14:24,070 --> 00:14:25,460
+In the early 2000s,
+
+482
+00:14:25,500 --> 00:14:27,700
+about one in 100 had them.
+
+483
+00:14:27,970 --> 00:14:30,830
+By 2022, it was one in six.
+
+484
+00:14:31,160 --> 00:14:32,910
+That isn't proof, but it tells
+
+485
+00:14:32,950 --> 00:14:34,880
+your doctor where to be careful.
+
+486
+00:14:35,630 --> 00:14:36,680
+So there are piles
+
+487
+00:14:36,720 --> 00:14:38,480
+of pages out there, full
+
+488
+00:14:38,520 --> 00:14:40,830
+of words that no one ever meant.
+
+489
+00:14:41,140 --> 00:14:42,070
+And in Michigan
+
+490
+00:14:42,110 --> 00:14:43,310
+there was a grandmother
+
+491
+00:14:43,350 --> 00:14:44,650
+who meant every word
+
+492
+00:14:44,690 --> 00:14:46,440
+and could hardly get one out.
+
+493
+00:14:46,720 --> 00:14:47,840
+Her name is Mary,
+
+494
+00:14:47,880 --> 00:14:49,190
+and she's number 4.
+
+495
+00:14:49,520 --> 00:14:51,230
+A chip in her brain now speaks
+
+496
+00:14:51,270 --> 00:14:53,820
+for her, in her own old voice,
+
+497
+00:14:53,860 --> 00:14:55,550
+rebuilt from a home video.
+
+498
+00:14:55,850 --> 00:14:57,610
+The first thing she said was,
+
+499
+00:14:57,800 --> 00:15:00,020
+"Okay, I have a lot to say."
+
+500
+00:15:00,320 --> 00:15:01,990
+Then she called her grandchildren.
+
+501
+00:15:02,280 --> 00:15:03,260
+This is Mary,
+
+502
+00:15:03,300 --> 00:15:04,730
+speaking through the chip.
+
+503
+00:15:06,150 --> 00:15:07,560
+I love the change of seasons
+
+504
+00:15:07,600 --> 00:15:09,090
+in Michigan, and my favorite one
+
+505
+00:15:09,130 --> 00:15:10,040
+is the fall.
+
+506
+00:15:10,893 --> 00:15:12,563
+She could have said anything.
+
+507
+00:15:12,683 --> 00:15:13,293
+She told us
+
+508
+00:15:13,333 --> 00:15:14,633
+that she likes the fall.
+
+509
+00:15:14,883 --> 00:15:16,293
+A sentence like that had been
+
+510
+00:15:16,333 --> 00:15:18,043
+inside her the whole time,
+
+511
+00:15:18,083 --> 00:15:18,903
+while the people
+
+512
+00:15:18,943 --> 00:15:20,293
+who love her were sitting
+
+513
+00:15:20,333 --> 00:15:21,403
+right next to it.
+
+514
+00:15:22,053 --> 00:15:24,343
+The last three were just as close.
+
+515
+00:15:25,793 --> 00:15:27,113
+Number 3 looks
+
+516
+00:15:27,153 --> 00:15:28,703
+like a lump of coal.
+
+517
+00:15:28,963 --> 00:15:30,403
+It used to be a scroll,
+
+518
+00:15:30,443 --> 00:15:32,083
+until the volcano that buried
+
+519
+00:15:32,123 --> 00:15:34,013
+Pompeii burned it black.
+
+520
+00:15:34,393 --> 00:15:35,843
+Three times people tried
+
+521
+00:15:35,883 --> 00:15:37,603
+to open it, and each time
+
+522
+00:15:37,643 --> 00:15:39,093
+they destroyed a part.
+
+523
+00:15:39,423 --> 00:15:41,173
+This time it stayed closed,
+
+524
+00:15:41,213 --> 00:15:42,903
+and software read what was left
+
+525
+00:15:42,943 --> 00:15:44,303
+from end to end.
+
+526
+00:15:44,523 --> 00:15:46,803
+It's over 2,000 years old,
+
+527
+00:15:46,843 --> 00:15:47,543
+and it's about how
+
+528
+00:15:47,583 --> 00:15:49,203
+to become a better person.
+
+529
+00:15:49,553 --> 00:15:50,933
+You can search for something,
+
+530
+00:15:50,973 --> 00:15:53,103
+it says, and still not understand
+
+531
+00:15:53,143 --> 00:15:55,263
+it, if you forget who you are.
+
+532
+00:15:56,013 --> 00:15:58,433
+Number 2 is the most famous riddle
+
+533
+00:15:58,473 --> 00:15:59,623
+in mathematics,
+
+534
+00:15:59,663 --> 00:16:01,393
+and it's about prime numbers,
+
+535
+00:16:01,503 --> 00:16:02,983
+the ones you can't divide,
+
+536
+00:16:03,023 --> 00:16:04,693
+like 7 or 11.
+
+537
+00:16:04,963 --> 00:16:06,823
+They seem scattered at random,
+
+538
+00:16:06,903 --> 00:16:09,243
+but in 1859 a man named
+
+539
+00:16:09,283 --> 00:16:10,613
+Riemann guessed there's
+
+540
+00:16:10,653 --> 00:16:12,143
+a hidden order in them.
+
+541
+00:16:12,413 --> 00:16:13,443
+He couldn't prove it.
+
+542
+00:16:13,733 --> 00:16:15,533
+Neither could anyone after him,
+
+543
+00:16:15,663 --> 00:16:17,683
+not even for a million dollars.
+
+544
+00:16:18,133 --> 00:16:20,233
+Then, on a Friday in November,
+
+545
+00:16:20,273 --> 00:16:21,403
+there was a proof.
+
+546
+00:16:21,903 --> 00:16:24,223
+For 167 years,
+
+547
+00:16:24,263 --> 00:16:26,283
+the best minds we had were missing
+
+548
+00:16:26,323 --> 00:16:27,803
+the decisive step.
+
+549
+00:16:28,453 --> 00:16:30,023
+A machine found it.
+
+550
+00:16:30,473 --> 00:16:32,473
+Levent Alpöge had been preparing
+
+551
+00:16:32,513 --> 00:16:33,463
+for this riddle since
+
+552
+00:16:33,503 --> 00:16:34,693
+he was a student.
+
+553
+00:16:35,003 --> 00:16:36,683
+He worked on it side by side
+
+554
+00:16:36,723 --> 00:16:37,943
+with the machine his own
+
+555
+00:16:37,983 --> 00:16:39,333
+employer had built.
+
+556
+00:16:39,753 --> 00:16:41,423
+Near the finish, he says,
+
+557
+00:16:41,593 --> 00:16:43,323
+the machine outpaced him.
+
+558
+00:16:43,773 --> 00:16:45,013
+Think of something you've wanted
+
+559
+00:16:45,053 --> 00:16:46,903
+for that long, and then picture
+
+560
+00:16:46,943 --> 00:16:49,113
+someone else getting there first.
+
+561
+00:16:49,563 --> 00:16:50,943
+A program called Lean
+
+562
+00:16:50,983 --> 00:16:52,763
+has checked every step.
+
+563
+00:16:52,973 --> 00:16:54,673
+The prize hasn't been paid.
+
+564
+00:16:55,003 --> 00:16:56,843
+Martin Bridson runs the institute
+
+565
+00:16:56,883 --> 00:16:57,893
+that would pay it,
+
+566
+00:16:57,933 --> 00:16:59,373
+so he's the one to ask
+
+567
+00:16:59,413 --> 00:17:00,583
+where that leaves us.
+
+568
+00:17:00,933 --> 00:17:02,543
+We have a Lean verification
+
+569
+00:17:02,583 --> 00:17:05,163
+that says the Riemann hypothesis
+
+570
+00:17:05,203 --> 00:17:07,333
+is solved, is true,
+
+571
+00:17:07,373 --> 00:17:08,203
+but we don't have a human
+
+572
+00:17:08,243 --> 00:17:10,343
+understanding of why that is yet.
+
+573
+00:17:11,153 --> 00:17:12,523
+The first mathematicians
+
+574
+00:17:12,563 --> 00:17:13,433
+are writing down
+
+575
+00:17:13,473 --> 00:17:14,883
+what they understand,
+
+576
+00:17:14,993 --> 00:17:16,563
+and it's slow work.
+
+577
+00:17:16,763 --> 00:17:18,553
+We've always lived with questions
+
+578
+00:17:18,593 --> 00:17:20,023
+that have no answer.
+
+579
+00:17:20,233 --> 00:17:21,943
+This time, the answer was there
+
+580
+00:17:21,983 --> 00:17:24,033
+before anyone could explain it.
+
+581
+00:17:24,983 --> 00:17:26,363
+Number 1 is the scan
+
+582
+00:17:26,403 --> 00:17:27,923
+from the very beginning.
+
+583
+00:17:28,103 --> 00:17:29,323
+Look at it once more.
+
+584
+00:17:29,643 --> 00:17:30,663
+Do you see the spot
+
+585
+00:17:30,703 --> 00:17:31,993
+inside the thin line?
+
+586
+00:17:34,143 --> 00:17:35,583
+Even now, it looks almost
+
+587
+00:17:35,623 --> 00:17:37,053
+like everything around it,
+
+588
+00:17:37,093 --> 00:17:38,463
+and that's the trouble.
+
+589
+00:17:39,163 --> 00:17:41,313
+This is cancer of the pancreas.
+
+590
+00:17:42,063 --> 00:17:43,173
+It was there the first time
+
+591
+00:17:43,213 --> 00:17:44,113
+you looked.
+
+592
+00:17:44,213 --> 00:17:45,463
+Somebody was told that it looks
+
+593
+00:17:45,503 --> 00:17:46,813
+normal, and called home
+
+594
+00:17:46,853 --> 00:17:47,953
+with the good news.
+
+595
+00:17:48,403 --> 00:17:49,233
+You may have a scan
+
+596
+00:17:49,273 --> 00:17:51,013
+like this in your own file,
+
+597
+00:17:51,053 --> 00:17:52,993
+taken for something else entirely.
+
+598
+00:17:53,293 --> 00:17:54,233
+Americans get about
+
+599
+00:17:54,273 --> 00:17:55,923
+30 million a year.
+
+600
+00:17:56,123 --> 00:17:57,903
+The machine was given old ones,
+
+601
+00:17:57,943 --> 00:17:59,383
+from people who later turned out
+
+602
+00:17:59,423 --> 00:18:00,793
+to have this cancer.
+
+603
+00:18:01,093 --> 00:18:02,753
+In nearly three out of four,
+
+604
+00:18:02,793 --> 00:18:05,433
+it saw the signs, about 16 months
+
+605
+00:18:05,473 --> 00:18:06,953
+before anyone else did.
+
+606
+00:18:07,343 --> 00:18:09,073
+That can be two whole summers
+
+607
+00:18:09,113 --> 00:18:11,063
+of believing the word normal.
+
+608
+00:18:11,513 --> 00:18:12,743
+Take 100 people
+
+609
+00:18:12,783 --> 00:18:14,653
+whose cancer has already spread
+
+610
+00:18:14,693 --> 00:18:15,713
+when it's found.
+
+611
+00:18:16,033 --> 00:18:17,833
+Five years later, about three
+
+612
+00:18:17,873 --> 00:18:19,343
+of them are still alive.
+
+613
+00:18:19,793 --> 00:18:21,283
+Catch it early, while it's still
+
+614
+00:18:21,323 --> 00:18:24,143
+in one place, and it's about 44.
+
+615
+00:18:24,593 --> 00:18:26,163
+It would be easy to be angry
+
+616
+00:18:26,203 --> 00:18:27,303
+at the doctor now.
+
+617
+00:18:27,503 --> 00:18:28,743
+But specialists looked
+
+618
+00:18:28,783 --> 00:18:30,563
+at the same scans, and they found
+
+619
+00:18:30,603 --> 00:18:32,923
+it in fewer than two out of five.
+
+620
+00:18:33,263 --> 00:18:35,383
+So this wasn't carelessness.
+
+621
+00:18:35,713 --> 00:18:36,793
+Ajit Goenka,
+
+622
+00:18:36,833 --> 00:18:38,953
+a radiologist at the Mayo Clinic,
+
+623
+00:18:38,993 --> 00:18:40,163
+has a way of describing
+
+624
+00:18:40,203 --> 00:18:42,173
+this cancer that stays with you.
+
+625
+00:18:42,633 --> 00:18:43,993
+So that is the challenge
+
+626
+00:18:44,033 --> 00:18:44,993
+with pancreas cancer,
+
+627
+00:18:45,033 --> 00:18:47,593
+is that it does not scream.
+
+628
+00:18:47,633 --> 00:18:49,003
+It whispers.
+
+629
+00:18:49,043 --> 00:18:50,133
+And so this is what we are trying
+
+630
+00:18:50,173 --> 00:18:51,213
+to do, is that we are trying
+
+631
+00:18:51,253 --> 00:18:53,003
+to amplify that whisper.
+
+632
+00:18:53,873 --> 00:18:55,113
+The machine had heard
+
+633
+00:18:55,153 --> 00:18:56,093
+that whisper.
+
+634
+00:18:56,413 --> 00:18:57,463
+But it was only listening
+
+635
+00:18:57,503 --> 00:18:58,583
+to the past.
+
+636
+00:18:58,853 --> 00:19:00,473
+And in one out of five healthy
+
+637
+00:19:00,513 --> 00:19:02,103
+people, it heard a whisper
+
+638
+00:19:02,143 --> 00:19:03,283
+that wasn't there.
+
+639
+00:19:03,793 --> 00:19:05,313
+If you say that's far too
+
+640
+00:19:05,353 --> 00:19:06,583
+many people lying awake
+
+641
+00:19:06,623 --> 00:19:08,473
+for nothing, you're right.
+
+642
+00:19:08,773 --> 00:19:10,253
+That's why it should only raise
+
+643
+00:19:10,293 --> 00:19:12,223
+its hand, and a doctor who knows
+
+644
+00:19:12,263 --> 00:19:14,133
+you should decide what it means.
+
+645
+00:19:14,583 --> 00:19:16,473
+Since last spring, a study
+
+646
+00:19:16,513 --> 00:19:18,173
+has been working toward that.
+
+647
+00:19:18,373 --> 00:19:20,073
+It's signing up 100 people
+
+648
+00:19:20,113 --> 00:19:22,023
+over 50 who have just learned
+
+649
+00:19:22,063 --> 00:19:24,273
+they have diabetes, and this time
+
+650
+00:19:24,313 --> 00:19:26,543
+the machine reads fresh scans.
+
+651
+00:19:26,793 --> 00:19:28,173
+There are no results yet.
+
+652
+00:19:28,413 --> 00:19:30,373
+New diabetes can be the first
+
+653
+00:19:30,413 --> 00:19:32,313
+thing that gives this cancer away.
+
+654
+00:19:32,503 --> 00:19:34,833
+About 99 times out of 100,
+
+655
+00:19:34,873 --> 00:19:36,543
+it's only diabetes.
+
+656
+00:19:36,763 --> 00:19:37,533
+Still, it's
+
+657
+00:19:37,573 --> 00:19:39,273
+a fair question for your doctor.
+
+658
+00:19:40,373 --> 00:19:42,403
+So what else did we miss?
+
+659
+00:19:42,743 --> 00:19:43,613
+Once you've heard about
+
+660
+00:19:43,653 --> 00:19:44,503
+the whisper,
+
+661
+00:19:44,543 --> 00:19:46,583
+you find it all over this list.
+
+662
+00:19:46,883 --> 00:19:47,973
+The ground whispered
+
+663
+00:19:48,013 --> 00:19:49,153
+before it shook.
+
+664
+00:19:49,433 --> 00:19:50,973
+The whales had vowels,
+
+665
+00:19:51,013 --> 00:19:52,313
+and we heard clicking.
+
+666
+00:19:52,643 --> 00:19:54,573
+Kyra's answer was one typo
+
+667
+00:19:54,613 --> 00:19:55,753
+in her own file.
+
+668
+00:19:56,003 --> 00:19:57,723
+The world was never hiding any
+
+669
+00:19:57,763 --> 00:19:58,803
+of it from us.
+
+670
+00:19:58,923 --> 00:19:59,883
+It was quiet,
+
+671
+00:20:00,013 --> 00:20:00,723
+and we were listening
+
+672
+00:20:00,763 --> 00:20:02,283
+for whatever screams.
+
+673
+00:20:02,933 --> 00:20:03,723
+To hear something
+
+674
+00:20:03,763 --> 00:20:05,753
+that quiet, you have to stop
+
+675
+00:20:05,793 --> 00:20:07,163
+talking for a moment.
+
+676
+00:20:09,313 --> 00:20:10,253
+This was the year
+
+677
+00:20:10,293 --> 00:20:12,033
+artificial intelligence stopped
+
+678
+00:20:12,073 --> 00:20:14,363
+talking and started discovering.
+
+679
+00:20:15,613 --> 00:20:17,603
+As for your own old scan,
+
+680
+00:20:17,643 --> 00:20:19,623
+there's most likely nothing in it.
+
+681
+00:20:19,893 --> 00:20:21,553
+But one day you may be sitting
+
+682
+00:20:21,593 --> 00:20:23,123
+on that crinkly paper again
+
+683
+00:20:23,163 --> 00:20:24,223
+when the doctor turns
+
+684
+00:20:24,263 --> 00:20:25,593
+the screen toward you.
+
+685
+00:20:25,993 --> 00:20:28,243
+This time she won't say normal.
+
+686
+00:20:28,443 --> 00:20:29,593
+She'll say that they found
+
+687
+00:20:29,633 --> 00:20:31,083
+something, and the room
+
+688
+00:20:31,123 --> 00:20:32,643
+will get very quiet.
+
+689
+00:20:33,893 --> 00:20:35,483
+Then she'll say the one thing
+
+690
+00:20:35,523 --> 00:20:36,943
+that's better than normal,
+
+691
+00:20:37,123 --> 00:20:38,173
+because it's true,
+
+692
+00:20:38,323 --> 00:20:39,893
+and because there's still time.
+
+693
+00:20:40,543 --> 00:20:42,433
+She'll say it's early.
+
+694
+00:20:43,983 --> 00:20:45,443
+With superintelligence,
+
+695
+00:20:45,483 --> 00:20:46,973
+it's still early, too.
+
+696
+00:20:47,163 --> 00:20:48,293
+There's time to get it right
+
+697
+00:20:48,333 --> 00:20:49,473
+for everybody.
+
+698
+00:20:49,833 --> 00:20:50,843
+Would you subscribe,
+
+699
+00:20:50,883 --> 00:20:52,723
+and stay with us until we do?
+
+700
+00:20:53,173 --> 00:20:54,293
+Want to learn how films
+
+701
+00:20:54,333 --> 00:20:55,423
+like this are made?
+
+702
+00:20:55,823 --> 00:20:57,523
+I will share my knowledge soon.
+
+703
+00:20:58,023 --> 00:20:58,563
+The waitlist
+
+704
+00:20:58,603 --> 00:21:00,013
+is in the pinned comment.
+

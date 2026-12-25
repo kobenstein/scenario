@@ -14,6 +14,11 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | CES-Passage neu, Skript v6 | Texter | Opus 5.6 | max | 243.941 |
 | Protokollseiten für die Modell-Sperre holen | Helfer | Opus 5.6 | max | 252.388 |
 | Bildliste, Bewegungsplan, Baubrief im Stil von #123 | Hauptsitzung | Opus 5.6 | max | nicht erfasst |
+| Faktencheck der neuen Sätze in Fassung 6 | Faktenprüfer | Opus 5.6 | max | 274.863 |
+| Zuschauer-Kritik an Fassung 6 | Kritiker | Opus 5.6 | max | 340.864 |
+| Feste Figuren A, die Maschinen | Bau-Agent | Opus 5.6 | max | 180.576 (vom Wochenlimit gestoppt, unfertig) |
+| Feste Figuren B, Hände und Dinge | Bau-Agent | Opus 5.6 | max | 378.858 (vom Wochenlimit gestoppt, unfertig) |
+| Feste Figuren C, dein Zuhause | Bau-Agent | Opus 5.6 | max | 324.159 (vom Wochenlimit gestoppt, unfertig) |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max.
 
