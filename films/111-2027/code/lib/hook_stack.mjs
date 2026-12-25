@@ -228,7 +228,7 @@ export function tenOverYou(ctx, t, s, { cam = stackCamera(t, s), inside = null }
   labels(ctx, t, times, see, lit, up, away);
   const yours = yourFlight(t, times);
   if (yours) {
-    plane(ctx, see, yours, { t, bright: 1 - s2(lin(0.45, 0.95, away)), who: (i, side) => (i === YOU && side > 0 ? 'you' : i % 4 === 1 ? 'nobody' : 'somebody'), mirrors: (i, side) => (i === YOU && side > 0 ? mirroredCity(t, s) : null) });
+    plane(ctx, see, yours, { t, bright: 1 - s2(lin(0.45, 0.95, away)), who: (i, side) => (i === YOU && side > 0 ? 'you' : i % 4 === 1 ? 'nobody' : 'somebody'), mirrors: (i, side) => (i === YOU && side > 0 ? mirroredCity(t, s) : null), passed: smooth(times.through + 0.05, times.through + 0.8, t) });
   }
   if (away === 0) wood(); // the planes come out from behind it
   if (up < 0.6) snow(ctx, t, { amount: 0.5, wind: -20, near: false, a: 0.8 * (1 - up / 0.6) * lin(700, 300, see([0, 0, 0])[2]) });

@@ -9,7 +9,7 @@ import { CAST } from './people.mjs';
 const RAD = Math.PI / 180;
 /** Radius of the cabin */
 export const CABIN = 3;
-const NIGHT = { side: '#8f96e6', light: '#f0efff', shade: '#3b43a8', deep: '#1a2068', wing: '#767ed8', under: '#2a318c', tip: '#5f8fd8' };
+const NIGHT = { side: '#8f96e6', light: '#f0efff', shade: '#3b43a8', deep: '#151a5a', wing: '#767ed8', under: '#2a318c', tip: '#5f8fd8' };
 /** The wing in front of the lights of a city: only its front edge shines */
 const DARK = { side: '#5560c4', light: '#7480dc', shade: '#141a58', deep: '#0e1246', wing: '#333c9c', under: '#1b2170', tip: '#7f8be6' };
 /** The same plane high above us: its belly is lit by the ring on which it flies */
@@ -62,15 +62,14 @@ function cabin(c, i, who) {
   if (who === 'somebody') scaled(c, -0.02, 1.62, 0.001, (q) => personF(q, 0, 0, 1700, { t: i, look: CAST.dark, turn: 0.8, nod: 0.1, hair: ['short', 'bob', 'curl', 'bun'][i % 4], arms: 'down', l: 0.5, r: 0.7 }));
 }
 const cabinPicture = (i, who) => art(`cabin behind window ${i} ${who}`, 400, 400, (c) => scaled(c, 200, 200, 250, (q) => cabin(q, i, who)));
-/** What we see through a window from outside. who: 'you' | 'somebody' | 'nobody' */
-function inside(c, i, { who, t }) {
-  if (unit() > 300) cabin(c, i, who);
-  else c.drawImage(cabinPicture(i, who), -0.8, -0.8, 1.6, 1.6);
-  if (who === 'you') scaled(c, 0.2, 1.62, 0.001, (q) => personF(q, 0, 0, 1760, { t, look: CAST.you, turn: -0.55, nod: 0.55, lean: -16, arms: 'down', l: 0.8, r: 0.6, shade: 0.4 }));
-}
+/** You behind your window. passed 0..1 = how far we have flown past your shoulder: you come closer and leave to the right */
+const you = (c, t, passed) => {
+  const near = 1 + 0.6 * passed;
+  scaled(c, 0.2 + 0.8 * passed, 1.62 * near, 0.001 * near, (q) => personF(q, 0, 0, 1760, { t, look: CAST.you, turn: -0.55, nod: 0.55, lean: -16, arms: 'down', l: 0.8, r: 0.6, shade: 0.4 }));
+};
 
-/** One round window on the skin, drawn in its own plane: x = ahead, y = down */
-function windowOn(ctx, see, where, i, side, { who, t, lit, mirror }) {
+/** One round window on the skin, drawn in its own plane: x = ahead, y = down. who: 'you' | 'somebody' | 'nobody' */
+function windowOn(ctx, see, where, i, side, { who, t, lit, mirror, passed }) {
   const angle = side > 0 ? WINDOW.angle : Math.PI - WINDOW.angle;
   const middle = windowAt(i, side);
   const upwards = [0, side * Math.cos(angle), -side * Math.sin(angle)].map((value, axis) => (axis === 1 ? Math.abs(value) : -Math.abs(value) * Math.sign(side) * Math.sign(Math.sin(angle))));
@@ -86,22 +85,26 @@ function windowOn(ctx, see, where, i, side, { who, t, lit, mirror }) {
     return;
   }
   if (lit > 0) halo(ctx, cx, cy, 2.1 * px, P.amber, 0.42 * lit);
-  withUnit(Math.max(Math.hypot(axes[0], axes[1]), Math.hypot(axes[2], axes[3])), () => {
+  const disc = (radius) => (c) => c.arc(0, 0, radius, 0, 7);
+  const onPane = (...layers) => withUnit(Math.max(Math.hypot(axes[0], axes[1]), Math.hypot(axes[2], axes[3])), () => {
     ctx.save();
     ctx.transform(...axes, cx, cy);
-    const disc = (radius) => (c) => c.arc(0, 0, radius, 0, 7);
-    form(ctx, disc(0.84), '#aeb4f4', sh(0.8, -0.5, -0.1, 0.1, '#4d55bc', 0.8), sh(-0.7, 0.6, 0, 0, '#f0efff', 0.8));
-    form(ctx, disc(0.68), '#242a7a', sh(-0.6, 0.5, 0, 0, '#5c64cc', 0.8));
-    form(ctx, disc(WINDOW.r), P.g2, (c) => inside(c, i, { who, t }));
-    if (px * WINDOW.r > 16) { // the pane catches the last light of the sky
-      form(ctx, disc(WINDOW.r), null, (c) => form(c, [[-0.62, -0.1], [0.12, -0.7], [0.32, -0.7], [-0.62, 0.12]], rgba('#ffffff', 0.2)), (c) => form(c, [[-0.62, 0.22], [0.42, -0.7], [0.48, -0.7], [-0.62, 0.3]], rgba('#ffffff', 0.16)));
-    }
+    for (const [radius, ...steps] of layers) form(ctx, disc(radius), ...steps);
     ctx.restore();
   });
+  onPane(
+    [0.84, '#aeb4f4', sh(0.8, -0.5, -0.1, 0.1, '#4d55bc', 0.8), sh(-0.7, 0.6, 0, 0, '#f0efff', 0.8)],
+    [0.68, '#242a7a', sh(-0.6, 0.5, 0, 0, '#5c64cc', 0.8)],
+    [WINDOW.r, P.g2, (c) => (unit() > 300 ? cabin(c, i, who) : c.drawImage(cabinPicture(i, who), -0.8, -0.8, 1.6, 1.6))],
+  );
   if (mirror) { // what the glass mirrors is drawn as large as on the screen, like everything far away
     const round = Array.from({ length: 48 }, (_, n) => (n / 48) * 2 * Math.PI).map((a) => [Math.cos(a) * WINDOW.r, Math.sin(a) * WINDOW.r]);
     mirror(ctx, { x: cx, y: cy, r: WINDOW.r * px, path: round.map(([x, y]) => [cx + x * axes[0] + y * axes[2], cy + x * axes[1] + y * axes[3]]) });
   }
+  // you sit in front of what the glass mirrors, and the glass catches the last light of the sky
+  onPane([WINDOW.r, null, who === 'you' && passed < 1 && ((c) => you(c, t, passed)), px * WINDOW.r > 16 && ((c) => {
+    for (const [from, to, alpha] of [[-0.1, 0.12, 0.2], [0.22, 0.3, 0.16]]) form(c, [[-0.62, from], [from * -1.2 + (alpha < 0.2 ? 0.684 : 0), -0.7], [to * -1.2 + (alpha < 0.2 ? 0.84 : 0.464), -0.7], [-0.62, to]], rgba('#ffffff', alpha * (1 - passed)));
+  })]);
 }
 
 /** A flat part with some thickness: corners [ahead, up, right, thickness] */
@@ -136,31 +139,67 @@ function wing(ctx, to, side, { from, flex, k, tone, begin = 0, more = [] }) {
 }
 
 const NACELLE = [[9.2, 1.3], [8.9, 1.5], [8, 1.66], [5.6, 1.6], [3.8, 1.2], [2.9, 0.8]];
+/** The arm that holds the engine under the wing: [ahead, up] */
+const ARM = [[8, -1.92], [6.6, -1.42], [4.4, -0.98], [0.6, -1.3], [-1, -1.55], [2.6, -2.6], [6.6, -2.6]];
 function engine(ctx, to, side, { from, t, k, tone }) {
-  const middle = [-3.05, 6.9 * side];
-  form(ctx, slab(to, [[7.4, -1.9, middle[1], 0.4], [1.6, -1.8, middle[1], 0.4], [0.6, -1.4, middle[1], 0.4], [6, -1.3, middle[1], 0.4]]), tone.shade);
+  const middle = [-3.3, 6.9 * side];
+  const above = from[1] > -1.4;
+  const arm = () => {
+    const thick = 0.26 * (from[2] > middle[1] ? 1 : -1);
+    form(ctx, outline(ARM.flatMap(([a, u]) => [to([a, u, middle[1] + thick]), to([a, u, middle[1] - thick])])), above ? '#dfe1ff' : tone.deep);
+    const flank = ARM.map(([a, u]) => to([a, u, middle[1] + thick]));
+    if (flank.every((point) => point[3] > 0.02)) form(ctx, flank, tone.side, sh(flank[5][0], flank[5][1], flank[2][0], flank[2][1], tone.shade, 0.95));
+  };
+  if (!above) arm();
   const rings = NACELLE.map(([a, radius]) => round([a, radius, middle[0]], 16).map(([x, u, r]) => to([x, u, r + middle[1]])));
   const lit = (share) => to([6.4, middle[0] + 1.15 * share, middle[1] - 1.15 * share]); // the light always comes from above and a little from the left
   const [one, two] = [lit(1), lit(-1)];
   form(ctx, together(rings.slice(1).map((ring, i) => outline([...rings[i], ...ring]))), tone.side, sh(two[0], two[1], mix(two[0], one[0], 0.75), mix(two[1], one[1], 0.75), tone.deep, 0.9), sh(one[0], one[1], mix(one[0], two[0], 0.45), mix(one[1], two[1], 0.45), tone.light, 0.85));
+  // what sits in its two openings goes out before we fly past it: behind the lens it would lie across the whole picture
+  const opening = (ahead, draw) => {
+    const c = to([ahead, middle[0], middle[1]]);
+    const seen = lin(1.2, 3.4, (c[3] * to([0, 0, 0])[2]) / k); // how far it is in front of us, in metres of the plane
+    if (seen <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= seen;
+    draw(c);
+    ctx.restore();
+  };
   if (from[0] > 9.4) {
-    const c = to([9.2, middle[0], middle[1]]);
-    const axis = (point) => [point[0] - c[0], point[1] - c[1]];
-    turbineInto(ctx, c, axis(to([9.2, middle[0], middle[1] - 1.42])), axis(to([9.2, middle[0] - 1.42, middle[1]])), { turn: t * 7, blur: 0.65, lit: 0.8 });
+    opening(9.2, (c) => {
+      const axis = (point) => [point[0] - c[0], point[1] - c[1]];
+      turbineInto(ctx, c, axis(to([9.2, middle[0], middle[1] - 1.42])), axis(to([9.2, middle[0] - 1.42, middle[1]])), { turn: t * 7, blur: 0.65, lit: 0.8 });
+    });
   } else if (from[0] < 2.8) {
-    const back = outline(rings.at(-1));
-    form(ctx, back, P.c5);
-    const c = to([2.9, middle[0], middle[1]]);
-    halo(ctx, c[0], c[1], 1.7 * k, P.c2, 0.6);
+    opening(2.9, (c) => {
+      form(ctx, outline(rings.at(-1)), P.c5);
+      halo(ctx, c[0], c[1], 1.7 * k, P.c2, 0.6);
+    });
   }
+  if (above) arm();
+}
+
+/** Where a wing grows out of the tube, the skin swells: [ahead, share of its full girth] */
+const SWELL = Array.from({ length: 17 }, (_, i) => [1 + 7.4 * Math.cos((Math.PI * i) / 16), Math.sin((Math.PI * i) / 16) ** 0.85]);
+function root(ctx, to, side, { from, tone }) {
+  const rings = SWELL.map(([ahead, girth]) => Array.from({ length: 18 }, (_, i) => {
+    const angle = (i / 18) * 2 * Math.PI;
+    return to([ahead, -1.86 + 0.86 * girth * Math.sin(angle), (1.5 + 1.7 * girth * Math.cos(angle)) * side]);
+  }));
+  const body = together(rings.slice(1).map((ring, i) => outline([...rings[i], ...ring])));
+  const here = clamp(from[0], -4, 7);
+  const [top, foot] = [to([here, -1, 2.4 * side]), to([here, -2.7, 2.4 * side])];
+  const high = from[1] > -1;
+  form(ctx, body, high ? mixHex(tone.side, tone.shade, 0.4) : tone.under, sh(foot[0], foot[1], mix(foot[0], top[0], 0.95), mix(foot[1], top[1], 0.95), tone.deep, 1), high && sh(top[0], top[1], mix(top[0], foot[0], 0.3), mix(top[1], foot[1], 0.3), tone.side, 0.8));
 }
 
 /**
  * The plane. see = a camera from eye.mjs, where = its place from eye.mjs
  * who(i, side) → 'you' | 'somebody' | 'nobody' behind window i · lit 0..1 = light in the cabin · fin = colour of its tail fin
  * bright 0..1 = how much its belly is lit from below · mirrors(i, side) → null or a function(ctx, { x, y, r, path }) that paints what the glass of window i mirrors
+ * passed 0..1 = how far we have flown past your shoulder on the way in through your window
  */
-export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, bright = 0, mirrors = () => null, fin = P.g2, finLight = P.g0 } = {}) {
+export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, bright = 0, mirrors = () => null, passed = 0, fin = P.g2, finLight = P.g0 } = {}) {
   const tone = between(bright);
   const from = where.local(see.at);
   const to = (point) => see(where.put(point));
@@ -181,10 +220,11 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
     if (over) engine(ctx, to, which, { from, t, k, tone });
     wing(ctx, to, which, { from, flex, k, tone });
     if (!over) engine(ctx, to, which, { from, t, k, tone });
+    root(ctx, to, which, { from, tone });
     lamp([-5.4, 0.1 + flex, 19.9 * which], which > 0 ? '#8dffd6' : P.amber, 0.95);
   };
   const stabiliser = (which) => {
-    const corners = [[-15.6, 1.9, 1.3 * which, 0.4], [-19.7, 2.3, 7.4 * which, 0.12], [-21, 2.3, 7.4 * which, 0.1], [-19.8, 1.9, 0.9 * which, 0.3]];
+    const corners = [[-15.6, 1.9, 1.76 * which, 0.4], [-19.7, 2.3, 7.4 * which, 0.12], [-21, 2.3, 7.4 * which, 0.1], [-19.8, 1.9, 0.77 * which, 0.3]];
     form(ctx, slab(to, corners), tone.light);
     const flat = face(to, corners, from[1] > 2);
     form(ctx, flat, from[1] > 2 ? tone.wing : tone.under, sh(flat[0][0], flat[0][1], flat[1][0], flat[1][1], tone.shade, 0.7));
@@ -214,12 +254,15 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
     return [...edge(part[0]), ...edge(part[1]).reverse()];
   };
   const here = clamp(from[0], -9, 11);
-  /** full colour at angle `a`, gone at angle `b` */
+  /** full colour at angle `a`, gone at angle `b`. If `a` lies on the side we do not see, it begins weaker at the outline of the tube. */
   const fade = (a, b, colour, alpha) => (c) => {
+    const part = view.part(Math.min(a, b), Math.max(a, b));
+    if (!part) return;
     const points = belt(Math.min(a, b), Math.max(a, b));
-    if (points.length < 3) return;
-    const [[x0, y0], [x1, y1]] = [to(skin(here, a)), to(skin(here, b))];
-    form(c, points, null, sh(x0, y0, x1, y1, colour, alpha));
+    const begins = a < b ? part[0] : part[1];
+    const hidden = Math.abs(Math.atan2(Math.sin(begins - a), Math.cos(begins - a))) / Math.abs(b - a);
+    const [[x0, y0], [x1, y1]] = [to(skin(here, begins)), to(skin(here, b))];
+    if (points.length > 2) form(c, points, null, sh(x0, y0, x1, y1, colour, alpha * (1 - hidden)));
   };
   const flatBelt = (a, b, colour, a0, a1) => (c) => {
     const points = belt(a, b, a0, a1);
@@ -236,7 +279,7 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
   const belts = headOn < 1 ? [
     flatBelt(-150 * RAD, -30 * RAD, tone.shade),
     fade(-30 * RAD, 6 * RAD, tone.shade, 0.95), fade(-150 * RAD, -186 * RAD, tone.shade, 0.95),
-    fade(-90 * RAD, -40 * RAD, tone.deep, 0.9), fade(-90 * RAD, -140 * RAD, tone.deep, 0.9),
+    fade(-90 * RAD, -14 * RAD, tone.deep, 1), fade(-90 * RAD, -166 * RAD, tone.deep, 1),
     fade(96 * RAD, 34 * RAD, tone.light, 1), fade(84 * RAD, 146 * RAD, tone.light, 1),
     flatBelt(-11 * RAD, -5 * RAD, P.g2, 17.6), flatBelt(185 * RAD, 191 * RAD, P.g2, 17.6),
     sh(rear[0], rear[1], waist[0], waist[1], tone.shade, 0.55),
@@ -263,7 +306,7 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
     const angle = which > 0 ? WINDOW.angle : Math.PI - WINDOW.angle;
     if (!view.part(angle - 0.05, angle + 0.05)) continue;
     // the farthest window first
-    for (const i of Array.from({ length: 12 }, (_, n) => n).sort((one, other) => Math.abs(windowAhead(other) - from[0]) - Math.abs(windowAhead(one) - from[0]))) windowOn(ctx, see, where, i, which, { who: who(i, which), t, lit, mirror: mirrors(i, which) });
+    for (const i of Array.from({ length: 12 }, (_, n) => n).sort((one, other) => Math.abs(windowAhead(other) - from[0]) - Math.abs(windowAhead(one) - from[0]))) windowOn(ctx, see, where, i, which, { who: who(i, which), t, lit, mirror: mirrors(i, which), passed });
   }
   if (overhead) drawFin();
   else {

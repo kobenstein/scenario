@@ -91,11 +91,7 @@ const page = () => memo('page for the mirrored city', () => {
   const [picture, c] = canvas(W, H);
   return { picture, c };
 });
-const twin = () => memo('second page for the mirrored city', () => {
-  const [picture, c] = canvas(W, H);
-  return { picture, c };
-});
-/** What your window mirrors, for the picture of the plane: first dark glass, then the lights of the city */
+/** What your window mirrors, for the picture of the plane: first dark glass, then the lights of the city. On the way through the glass the mirrored picture becomes the real one. */
 export function mirroredCity(t, s) {
   const times = cityPlan(s);
   const there = at(t, times.mirrored, 0.7, s2);
@@ -104,37 +100,20 @@ export function mirroredCity(t, s) {
   return (ctx, { x, y, r, path }) => {
     const { picture, c } = page();
     cityAtNight(c, t, s, { wing: t > times.out - 0.3 });
-    if (into < 1) { // glass mirrors only what shines: multiplied by itself the dark town disappears, the lights stay
+    if (into < 1) { // glass mirrors only what shines: the town gets dark, its lights stay
       c.save();
       c.globalCompositeOperation = 'multiply';
-      c.globalAlpha *= 1 - into;
-      const copy = twin();
-      copy.c.drawImage(picture, 0, 0);
-      c.drawImage(copy.picture, 0, 0);
-      c.drawImage(copy.picture, 0, 0);
+      c.globalAlpha *= 0.85 * (1 - s2(into));
+      c.drawImage(picture, 0, 0); // multiplied by itself
       c.restore();
     }
-    const aside = 0.3 * r * (1 - s2(clamp(into / 0.62))); // the light of your house lies beside you, not on your face
-    for (const [px, py, reach, dark] of [[0.25, 0.02, 0.44, 0.94], [0.32, 0.66, 0.62, 0.72]]) { // where you sit the glass mirrors less
-      const shade = c.createRadialGradient(W / 2 + aside + px * r, H / 2 + py * r, 0, W / 2 + aside + px * r, H / 2 + py * r, reach * r);
-      for (const [stop, share] of [[0, 1], [0.6, 0.92], [1, 0]]) shade.addColorStop(stop, rgba('#000000', share * dark * (1 - into)));
-      c.fillStyle = shade;
-      c.fillRect(0, 0, W, H);
-    }
+    const aside = 0.3 * r * (1 - s2(clamp(into / 0.62))); // the light of your house lies beside you, not behind your face
     ctx.save();
     ctx.beginPath();
     trace(ctx, path);
     ctx.clip();
-    form(ctx, path, rgba('#10154a', 0.42 * there));
-    const show = (op, share) => {
-      ctx.save();
-      ctx.globalCompositeOperation = op;
-      ctx.globalAlpha *= share;
-      ctx.drawImage(picture, x - W / 2 - aside, y - H / 2, W, H);
-      ctx.restore();
-    };
-    show('screen', there * (1 - into));
-    if (into > 0) show('source-over', s2(into)); // on the way through the glass the mirrored picture becomes the real one
+    ctx.globalAlpha *= there;
+    ctx.drawImage(picture, x - W / 2 - aside, y - H / 2, W, H);
     ctx.restore();
   };
 }

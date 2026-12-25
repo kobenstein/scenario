@@ -1,5 +1,5 @@
 // The night in which the whole film begins: stars, the first light along the horizon, and a sea of clouds below the planes.
-import { art, clamp, form, H, memo, mix, orb, P, plate, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, H, memo, mix, orb, P, plate, prng, rgba, sh, trace, W } from '../../../../bausatz/index.mjs';
 
 const HIGH = 2300;
 /** Night above, and the first light along the horizon. Its lower edge is the horizon. */
@@ -25,6 +25,7 @@ export function dusk(ctx, see, t) {
   ctx.fillStyle = '#070a26';
   ctx.fillRect(-60, -60, W + 120, H + 120);
   ctx.drawImage(beforeSunrise(), -100, line - HIGH + 30);
+  if (line < H + 30) form(ctx, (c) => c.rect(-60, line + 28, W + 120, H + 60 - line), '#ffcf8a', sh(0, line + 380, 0, line + 40, '#7a4a96', 0.95)); // between the clouds the light goes on below the horizon
   for (const { to, size, phase, low } of stars()) {
     const [x, y, , deep] = see(to);
     if (deep < 1 || x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
@@ -37,28 +38,40 @@ export function dusk(ctx, see, t) {
   return line;
 }
 
-// [height of the bank on its page, colour, light on its crowns, shade below, how many crowns, their size]
+// drop = how far below the horizon its clouds stand (px), lit = the light along their upper edges, count and size of the clouds, speed in px per second
 const BANKS = [
-  { tone: '#7a5aa8', lit: '#ffb98c', shade: '#4a3d94', count: 46, size: 34 },
-  { tone: '#5f55b0', lit: '#f0a3a0', shade: '#38358c', count: 34, size: 58 },
-  { tone: '#4a4cae', lit: '#b79be0', shade: '#262d84', count: 24, size: 96 },
-  { tone: '#353d9c', lit: '#8a90ea', shade: '#161c62', count: 15, size: 168 },
+  { drop: 14, tone: '#8a62ac', lit: '#ffc08e', shade: '#5b479c', count: 34, size: 27, speed: 5 },
+  { drop: 58, tone: '#6a58b2', lit: '#ffab98', shade: '#413a94', count: 19, size: 50, speed: 12 },
+  { drop: 160, tone: '#5052b2', lit: '#d3a4d4', shade: '#2c328c', count: 11, size: 98, speed: 30 },
+  { drop: 400, tone: '#3a43a6', lit: '#9a9cf0', shade: '#1b2270', count: 6, size: 205, speed: 78 },
 ];
 const LONG = 3200; // px, one bank is a strip that repeats
-/** One bank of clouds as a strip: round crowns in groups, lit from behind along their upper edge */
-const bank = (n) => art(`cloud bank ${n}`, LONG, 700, (c) => {
+const PAGE = { high: 1200, foot: 460 }; // and on it the clouds stand at this height
+/** One bank of clouds as a strip. Every cloud is one heap of round crowns with one edge of light, because the light comes from behind it. */
+const bank = (n) => art(`cloud bank ${n}`, LONG, PAGE.high, (c) => {
   const { tone, lit, shade, count, size } = BANKS[n];
   const random = prng(480 + n);
-  const crowns = Array.from({ length: count }, (_, i) => {
-    const x = ((i + 0.7 * random()) / count) * LONG;
-    const hill = 0.5 + 0.5 * Math.sin((x / LONG) * 2 * Math.PI * 3 + n * 1.9) * Math.sin((x / LONG) * 2 * Math.PI * 5 + n);
-    return { x, r: size * (0.6 + 0.8 * random()) * (0.65 + 0.6 * hill), y: 230 - size * 0.9 * hill };
-  });
-  const all = crowns.flatMap((crown) => [crown, { ...crown, x: crown.x + LONG }, { ...crown, x: crown.x - LONG }]).filter(({ x, r }) => x > -r - 20 && x < LONG + r + 20);
-  const under = (q) => { for (const { x, y, r } of all) { q.moveTo(x + r, y); q.arc(x, y, r, 0, 7); q.rect(x - r, y, 2 * r, 700 - y); } };
-  form(c, under, tone, sh(0, 700, 0, 260, shade, 0.95));
-  for (const { x, y, r } of all) form(c, (q) => q.arc(x, y, r, 0, 7), null, orb(x, y - r * 0.72, r * 0.95, lit, 0.7));
-  form(c, under, null, sh(0, 470, 0, 215, tone, 0.9), sh(0, 700, 0, 330, shade, 0.9));
+  const heaps = Array.from({ length: count }, (_, i) => {
+    const middle = ((i + 0.7 * random()) / count) * LONG;
+    const [tall, wide, foot] = [0.5 + 0.9 * random(), 1.7 + 0.9 * random(), PAGE.foot + size * 0.9 * random()];
+    const crowns = Array.from({ length: 7 }, (_, j) => {
+      const out = (j - 3) / 3 + 0.12 * (random() - 0.5);
+      return [middle + out * wide * size, foot - size * tall * Math.max(0, 1 - out * out) + 0.2 * size * random(), size * (0.98 - 0.42 * Math.abs(out)) * (0.75 + 0.4 * random())];
+    });
+    return { crowns, foot, middle, half: wide * size, top: Math.min(...crowns.map(([, y, r]) => y - r)) };
+  }).sort((one, other) => one.foot - other.foot);
+  for (const { crowns, foot, middle, half, top } of heaps) {
+    for (const shift of [-LONG, 0, LONG]) {
+      if (middle + shift < -2 * half || middle + shift > LONG + 2 * half) continue;
+      const heap = (dx, dy) => (q) => {
+        for (const [x, y, r] of crowns) { q.moveTo(x + shift + dx + r, y + dy); q.arc(x + shift + dx, y + dy, r, 0, 7); }
+        q.rect(middle + shift + dx - 1.15 * half, foot + dy, 2.3 * half, PAGE.high - foot);
+        trace(q, [[crowns[0][0], PAGE.high], ...crowns, [crowns[6][0], PAGE.high]].map(([x, y]) => [x + shift + dx, y + dy])); // no holes between the crowns
+      };
+      form(c, heap(0, 0), lit, (q) => form(q, heap(0.03 * size, Math.min(0.1 * size, 11)), tone,
+        sh(0, top, 0, top + 1.5 * size, lit, 0.62), sh(0, foot + 1.9 * size, 0, foot - 0.5 * size, shade, 1)));
+    }
+  }
 }, 1);
 
 /** A sea of clouds up to the horizon. line = height of the horizon (from dusk), high = how far we fly above it, 0..1, f = focal length of the camera */
@@ -67,12 +80,12 @@ export function cloudSea(ctx, see, t, line, { high = 0.5, speed = 1, a = 1 } = {
   const zoom = see.f / 1400;
   ctx.save();
   ctx.globalAlpha *= a;
-  BANKS.forEach((_, n) => {
-    const drop = [4, 26, 96, 265][n] * mix(0.6, 1.5, high);
-    const turn = see.yaw * 1400 + t * speed * [5, 12, 30, 78][n];
+  BANKS.forEach((own, n) => {
+    const turn = see.yaw * 1400 + t * speed * own.speed;
     const x = -(((turn % LONG) + LONG) % LONG);
-    const y = line + (drop - 150) * zoom;
-    for (let i = 0; i < 3; i++) if (x * zoom + i * LONG * zoom < W + 60) ctx.drawImage(bank(n), (x + i * LONG) * zoom - 60, y, LONG * zoom + 1, 700 * zoom);
+    const y = line + (own.drop * mix(0.6, 1.5, high) - PAGE.foot) * zoom;
+    for (let i = 0; i < 3; i++) if (x * zoom + i * LONG * zoom < W + 60) ctx.drawImage(bank(n), (x + i * LONG) * zoom - 60, y, LONG * zoom + 1, PAGE.high * zoom);
+    if (y + PAGE.high * zoom < H + 60) form(ctx, (c) => c.rect(-60, y + PAGE.high * zoom - 1, W + 120, H), own.shade);
   });
   ctx.restore();
 }

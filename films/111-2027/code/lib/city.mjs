@@ -166,6 +166,15 @@ const gardens = () => memo('trees of the city', () => {
   }
   return all;
 });
+/** The round glow around the head of a street lamp */
+const lampGlow = () => memo('glow of a street lamp', () => {
+  const [picture, c] = canvas(128, 128);
+  const glow = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [share, alpha] of [[0, 0.75], [0.25, 0.42], [0.55, 0.13], [1, 0]]) glow.addColorStop(share, rgba('#ffb45c', alpha));
+  c.fillStyle = glow;
+  c.fillRect(0, 0, 128, 128);
+  return picture;
+});
 /** The light under one lamp, a soft round spot */
 const pool = () => memo('light under a lamp', () => {
   const [spot, c] = canvas(64, 64);
@@ -259,8 +268,7 @@ export function city(ctx, see, t, line, { gold = 1, inside = warmRoom } = {}) {
       fill(ctx, '#7486dc', [[x, y - size], [x - 0.3 * size, y], [x, y + 0.05 * size]]);
       fill(ctx, '#1f2c80', [[x, y - size], [x + 0.3 * size, y], [x, y + 0.05 * size]]);
     } else {
-      ctx.fillStyle = rgba('#ffb45c', 0.3);
-      ctx.fillRect(x - 2 * size, y - 2 * size, 4 * size, 4 * size);
+      ctx.drawImage(lampGlow(), x - 4 * size, y - 4 * size, 8 * size, 8 * size);
       ctx.fillStyle = P.g0;
       ctx.beginPath();
       ctx.arc(x, y, size, 0, 7);
