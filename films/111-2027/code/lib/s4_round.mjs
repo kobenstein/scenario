@@ -71,8 +71,8 @@ export function onTheTable(ctx, t, p) {
   ctx.drawImage(shade, 0, 0, W, H);
   ctx.restore();
 }
-/** Everybody round the table */
-export function bosses(ctx, t, p) {
+/** Everybody round the table. one = false: the single arm at the end is drawn by somebody else */
+export function bosses(ctx, t, p, { one = true } = {}) {
   const seats = seated(t, p);
   const arms = armsUp(t, p);
   for (const i of seats) {
@@ -81,6 +81,7 @@ export function bosses(ctx, t, p) {
     boss(ctx, i, { out: outAt(t, p, i) + 2.2 * Math.sin(1.1 * t + phase), back: drawnBack(t, p, i), look: lookAtOthers(t, p, i), nod: 0.5 * Math.sin(0.8 * t + 2 * phase), turn: 0.025 * Math.sin(0.7 * t + phase), beat: drums, without: arms.some((arm) => arm.i === i) ? -1 : 0 });
   }
   for (const { i, q } of arms) {
+    if (i === ONE && !one) continue;
     const goes = i === ONE ? p.get - 0.1 : p.hands + 0.082 * EIGHT.indexOf(i);
     const still = Math.abs(q - 1) < 0.004 && t > goes + 0.5;
     raisedArm(ctx, i, q, { still, sway: 2.5 * Math.sin(1.7 * t + i) * s2(lin(goes + 0.4, goes + 1, t)) });
@@ -119,21 +120,21 @@ function writing(ctx, t, p) {
   count(ctx, t, p.one - 0.02, '1 OF 20', 62);
 }
 
-/** The whole picture from above */
-export function roundPicture(ctx, t, p) {
-  ctx.drawImage(floor(), -20, -20);
+/** The whole picture from above. more = px that the floor reaches further up and down than the picture · one: as in bosses() */
+export function roundPicture(ctx, t, p, { more = 0, one = true } = {}) {
+  ctx.drawImage(floor(more), -20, -20 - more);
   pool(ctx, 0.75 + 0.25 * Math.sin(0.5 * t));
   tableShadow(ctx);
   layTable(ctx);
   onTheTable(ctx, t, p);
   writing(ctx, t, p);
-  bosses(ctx, t, p);
+  bosses(ctx, t, p, { one });
   sunStripes(ctx, t);
 }
 const TOP = 2 * RING.out + 20;
 const layTable = (ctx) => ctx.drawImage(tableTop(), MIDDLE[0] - TOP / 2, MIDDLE[1] - TOP / 2, TOP, TOP);
 /** Two slow movements of the camera: down to the table while they come, and a breath up when the arms come towards us */
-const nearness = (t, p) => glide(t, [[p.start + 0.12, 1], [p.question[0][0].t - 0.2, 1.035], [p.eight - 0.1, 1.05], [p.up + 0.1, 1.005], [p.all[1][0].t, 1.03], [p.one, 1.045], [p.out + 0.6, 1.02]]);
+export const nearness = (t, p) => glide(t, [[p.start + 0.12, 1], [p.question[0][0].t - 0.2, 1.035], [p.eight - 0.1, 1.05], [p.up + 0.1, 1.005], [p.all[1][0].t, 1.03], [p.one, 1.045], [p.out + 0.6, 1.02]]);
 function closer(ctx, size, draw) {
   ctx.save();
   ctx.translate(...MIDDLE);

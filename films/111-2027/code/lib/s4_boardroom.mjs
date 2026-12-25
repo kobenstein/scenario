@@ -104,7 +104,7 @@ const handPicture = (i, side) => art(`boss hand ${i} ${side}`, 200, 200, (c) => 
 }, 1.7);
 
 /** One half of a sleeve on the screen: round at a, cut straight at b (if cut). Its long edge towards the sun shines, the other one lies in the shade */
-function tube(c, [ax, ay], [bx, by], ra, rb, coat, cut) {
+export function tube(c, [ax, ay], [bx, by], ra, rb, coat, cut) {
   const long = Math.hypot(bx - ax, by - ay) || 1;
   const [ux, uy] = [(bx - ax) / long, (by - ay) / long];
   const side = -uy * SUN[0] + ux * SUN[1] > 0 ? 1 : -1;
@@ -263,17 +263,28 @@ function raisedParts(i, q, sway = 0) {
 const wristOf = ({ x, y, size, o }) => handAt(x, y, size, o).wrist;
 /** Places back from the screen to the seat, for the sleeve */
 const toSeat = (i, [px, py]) => { const [cos, sin] = [Math.cos(angleOf(i)), Math.sin(angleOf(i))]; const [dx, dy] = [px - MIDDLE[0], py - MIDDLE[1]]; return [-dx * sin + dy * cos, RING.out - dx * cos - dy * sin]; };
+/** The sleeve of that arm: shoulder, elbow and cuff in the places of the seat, and half its width at each of them */
+function raisedSleeve(i, parts) {
+  const { size, share } = parts;
+  const [wx, wy] = toSeat(i, wristOf(parts));
+  const shoulder = [-64, -124];
+  const long = Math.hypot(wx - shoulder[0], wy - shoulder[1]);
+  const back = 0.32 * size;
+  const cuff = [wx + ((shoulder[0] - wx) / long) * back, wy + ((shoulder[1] - wy) / long) * back];
+  const elbow = [(cuff[0] + shoulder[0]) / 2 - 22 * (1 - 0.7 * share), (cuff[1] + shoulder[1]) / 2 - 12 * (1 - share)];
+  return { points: [shoulder, elbow, cuff], radii: [34, 31 + 9 * share, 20 + 22 * share] };
+}
+/** Everything about the arm that is up at seat i, on the screen: the middle and the size of the hand, how it is turned, the three points of the sleeve */
+export function raisedGeometry(i) {
+  const parts = raisedParts(i, 1);
+  const { points, radii } = raisedSleeve(i, parts);
+  return { palm: [parts.x, parts.y], size: parts.size, how: parts.o, sleeve: points.map((point) => atSeat(i, point)), radii };
+}
 export function raisedArm(ctx, i, q, { sway = 0, still = false } = {}) {
   const draw = (c, parts) => {
-    const { x, y, size, o, share } = parts;
-    hand(c, x, y, size, o);
-    const [wx, wy] = toSeat(i, wristOf(parts));
-    const shoulder = [-64, -124];
-    const long = Math.hypot(wx - shoulder[0], wy - shoulder[1]);
-    const back = 0.32 * size;
-    const cuff = [wx + ((shoulder[0] - wx) / long) * back, wy + ((shoulder[1] - wy) / long) * back];
-    const elbow = [(cuff[0] + shoulder[0]) / 2 - 22 * (1 - 0.7 * share), (cuff[1] + shoulder[1]) / 2 - 12 * (1 - share)];
-    sleeve(c, i, [shoulder, elbow, cuff], [34, 31 + 9 * share, 20 + 22 * share]);
+    hand(c, parts.x, parts.y, parts.size, parts.o);
+    const { points, radii } = raisedSleeve(i, parts);
+    sleeve(c, i, points, radii);
   };
   if (!still) return draw(ctx, raisedParts(i, q, sway));
   const picture = art(`boss arm up ${i}`, 640, 640, (c) => {
@@ -304,16 +315,16 @@ export function raisedShadow(ctx, i, q) {
 }
 
 // ── the room ──
-/** Dark carpet with a paler border round the table, warm where the sun falls in */
-export const floor = () => art('floor of the boardroom', W + 40, H + 40, (c) => {
-  c.drawImage(plate(W + 40, H + 40, (x, y) => {
-    const [dx, dy] = [x - 980, y - 560];
+/** Dark carpet with a paler border round the table, warm where the sun falls in. more = px that the picture reaches further up and down than usual */
+export const floor = (more = 0) => art(`floor of the boardroom ${more}`, W + 40, H + 40 + 2 * more, (c) => {
+  c.drawImage(plate(W + 40, H + 40 + 2 * more, (x, y) => {
+    const [dx, dy] = [x - 980, y - 560 - more];
     const far = Math.hypot(dx, dy);
     const sunny = clamp(0.62 - 0.00052 * (dx + 1.1 * dy));
     const inside = far < 400 ? 0.2 * (1 - (far / 400) ** 2) : 0;
     return clamp(0.06 + 0.5 * sunny + inside);
   }, [[0, '#0b0930'], [0.3, '#16134c'], [0.55, '#231e69'], [0.8, '#392c8a'], [1, '#6b4bab']], { grain: 0.3, seed: 43 }), 0, 0);
-  c.translate(20, 20);
+  c.translate(20, 20 + more);
   c.save();
   c.globalAlpha = 0.5;
   for (const r of [700, 716]) form(c, hoop(...MIDDLE, r, r - 5), '#7b62c4');
