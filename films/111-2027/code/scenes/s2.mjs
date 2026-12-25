@@ -12,6 +12,7 @@ import { rainPicture, shadowsAreGroups } from '../lib/s2_rain.mjs';
 import { frameIsARoad, roadPicture } from '../lib/s2_road.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
+import { downToYourDesk, signPicture } from '../lib/s2_sign.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { take } from '../lib/s2_take.mjs';
 import { lightIsATrail, trailsPicture } from '../lib/s2_trails.mjs';
@@ -62,5 +63,6 @@ export default () => [
   { id: '2.35', draw: podiumPicture, out: coneOpens }, // 2.36 is the real film of Marty Makary
   { id: '2.37', pre: 0.76, draw: roadPicture, fromClip: frameIsARoad, out: roadIsADesk },
   { id: '2.38', draw: deskPicture, out: shadowIsTheNight },
-  { id: '2.39', draw: ringsPicture },
+  { id: '2.39', draw: ringsPicture, out: downToYourDesk },
+  { id: '2.40', draw: signPicture },
 ];
