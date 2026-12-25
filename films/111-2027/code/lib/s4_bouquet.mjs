@@ -178,18 +178,25 @@ export function head(c, flower, t, { dx = 0, dy = 0, spin = 0, size = 1 } = {}) 
 }
 /**
  * The whole bouquet. (x, y) = where the stems are bound together, size = px per unit (the blossoms reach 600 units up and are 560 wide, the stems 250 down)
- * wrapped = in paper and with a ribbon · there(flower) = false once it has gone, the film then draws it falling with `head` · leaves = 0..1, how much foliage is still there
+ * wrapped = in paper and with a ribbon · there(flower) = false once it has gone, the film then draws it falling with `head` · fallen = seconds since the foliage came loose, it drops to both sides
  */
-export function bouquet(ctx, x, y, size, { t = 0, turn = 0, wrapped = true, there = () => true, leaves = 1 } = {}) {
+export function bouquet(ctx, x, y, size, { t = 0, turn = 0, wrapped = true, there = () => true, fallen = 0 } = {}) {
   scaled(ctx, x, y, size, (c) => {
     const rustle = 0.012 * Math.sin(2.1 * t);
     const green = (picture, angle) => {
-      if (leaves <= 0) return;
-      c.save();
-      c.globalAlpha *= leaves;
-      c.rotate(angle);
-      c.drawImage(picture, -PAGE.x, -PAGE.y, PAGE.w, PAGE.h);
-      c.restore();
+      if (fallen <= 0) {
+        c.save();
+        c.rotate(angle);
+        c.drawImage(picture, -PAGE.x, -PAGE.y, PAGE.w, PAGE.h);
+        c.restore();
+      } else if (fallen < 1) for (const side of [-1, 1]) {
+        c.save();
+        c.translate(side * (300 * fallen + 260 * fallen * fallen), 2600 * fallen * fallen);
+        c.rotate(angle + side * 1.5 * fallen);
+        const half = PAGE.w / 2;
+        c.drawImage(picture, side < 0 ? 0 : picture.width / 2, 0, picture.width / 2, picture.height, side < 0 ? -half : 0, -PAGE.y, half, PAGE.h);
+        c.restore();
+      }
     };
     green(foliage(), rustle);
     if (wrapped) lay(c, 'behind');
