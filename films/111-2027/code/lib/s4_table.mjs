@@ -4,10 +4,10 @@
 import {
   art, circlePts, clamp, form, H, halo, limb, lin, mix, mixHex, P, prng, rgba, s2, sh, W,
 } from '../../../../bausatz/index.mjs';
-import { eye } from './eye.mjs';
+import { eye, outline } from './eye.mjs';
 import { turbine } from './machine.mjs';
 import { chance, neededSign } from './needed.mjs';
-import { folder, laid } from './s4_folder.mjs';
+import { COVER, folder, laid } from './s4_folder.mjs';
 import { SIGN_AT } from './s4_hole.mjs';
 import { type } from './s3_teile.mjs';
 
@@ -274,3 +274,12 @@ export const signIsTable = {
     ctx.restore();
   },
 };
+
+/** For the way into the next picture: where your folder lies on the screen, as an outline, and between which heights the golden edge of the table runs */
+export function underTheTable(t, s) {
+  const p = tablePlan(s);
+  const see = tableCamera(t, p);
+  const { where } = folderAt(YOURS, t, p);
+  const corners = [[-1, -1], [-1, 1], [1, 1], [1, -1]].flatMap(([a, r]) => [-1, 1].map((u) => see(where.put([a * COVER.long, u * COVER.thick, r * COVER.wide]))));
+  return { folder: outline(corners), edge: [see([0, TOP, FRONT])[1], see([0, TOP - THICK, FRONT])[1]] };
+}

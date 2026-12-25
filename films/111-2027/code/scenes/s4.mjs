@@ -1,5 +1,6 @@
 // Station 4 · You feel too slow for all of this, and that is the best news of 2027
 import { asked, boss, zeroTurnsChair } from '../lib/s4_boss.mjs';
+import { carpetNight, shadowIsBed } from '../lib/s4_carpet.mjs';
 import { cooler, intoTheBottle } from '../lib/s4_cooler.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
 import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
@@ -17,5 +18,6 @@ export default () => [
   { id: '4.11', draw: asked, out: folderIsRock }, // with 4.12 and 4.13
   { id: '4.14', draw: waitingForUs, out: engineIsWall }, // with 4.15 and 4.16
   { id: '4.17', draw: openJob, out: signIsTable }, // with 4.18
-  { id: '4.19', draw: onAndOn }, // with 4.20 and 4.21
+  { id: '4.19', draw: onAndOn, out: shadowIsBed }, // with 4.20 and 4.21
+  { id: '4.22', draw: carpetNight }, // with 4.23
 ];
