@@ -34,6 +34,11 @@ function camera(t, p) {
   ]);
   return eye({ at: [x, y, z], pitch, yaw, f });
 }
+/** The lit window of your house on the screen: its middle, half its width and half its height in px */
+export function windowAt(t, s) {
+  const [x, y, k] = camera(t, ropePlan(s))([0, 3.62, 0]);
+  return { x, y, w: 1.1 * k, h: 0.62 * k };
+}
 /** A direction in the sky on the screen: az to the right, el up, in radians */
 const towards = (see, az, el) => see([see.at[0] + 9000 * Math.sin(az) * Math.cos(el), see.at[1] + 9000 * Math.sin(el), see.at[2] + 9000 * Math.cos(az) * Math.cos(el)]);
 

@@ -1,4 +1,5 @@
 // 3:41–6:22 · One of the nine planes is taken out of its ring: a medicine for one person. The wait that protects, and the paper that only lies on a desk.
+import { answerPicture, augustPicture, bulbsPicture, juneFirst, windowIsTheBulb, yearsPicture } from '../lib/s2_bulbs.mjs';
 import { cabinetPicture, glassCloses } from '../lib/s2_cabinet.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
@@ -17,5 +18,11 @@ export default () => [
   // 2.07 to 2.09 are one place with one camera
   { id: '2.07', draw: overHome },
   { id: '2.08', draw: overHome },
-  { id: '2.09', draw: overHome },
+  { id: '2.09', draw: overHome, out: windowIsTheBulb },
+  { id: '2.10', draw: bulbsPicture },
+  // 2.15 to 2.18 are one place, the camera of 2.10 stands where it stood
+  { id: '2.15', draw: augustPicture },
+  { id: '2.16', draw: yearsPicture },
+  { id: '2.17', draw: answerPicture },
+  { id: '2.18', draw: juneFirst },
 ];
