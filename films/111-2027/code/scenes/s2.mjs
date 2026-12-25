@@ -8,6 +8,7 @@ import { meadowPicture, tapeFliesOff } from '../lib/s2_meadow.mjs';
 import { downToThePebble } from '../lib/s2_pebble.mjs';
 import { coneOpens, podiumPicture, sheetLandsHere } from '../lib/s2_podium.mjs';
 import { rainPicture, shadowsAreGroups } from '../lib/s2_rain.mjs';
+import { frameIsARoad, roadPicture } from '../lib/s2_road.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
@@ -58,4 +59,5 @@ export default () => [
   { id: '2.33', draw: meadowPicture },
   { id: '2.34', draw: meadowPicture, out: sheetLandsHere },
   { id: '2.35', draw: podiumPicture, out: coneOpens }, // 2.36 is the real film of Marty Makary
+  { id: '2.37', pre: 0.76, draw: roadPicture, fromClip: frameIsARoad },
 ];
