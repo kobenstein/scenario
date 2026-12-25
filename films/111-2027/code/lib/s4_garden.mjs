@@ -150,7 +150,7 @@ export const DAWN = {
 export const SUNRISE = {
   name: 'sunrise', to: [0.42, 0.91], low: 0.6,
   shade: ['#0e0b3a', '#1c1856', '#2f2a68', '#4c3f78', '#8f6a72'], dim: ['#2c1c5c', '#5a3866', '#94585e', '#cf8a52', '#f8c468'], light: ['#8a5018', '#c9822a', '#ffb840', '#ffdc78', '#fffad6'],
-  top: ['#c07c20', '#f0ac38', '#ffcb56', '#ffe898', '#fffdea'], lawn: '#5f6a52', lawnDark: '#3c3f5a', dots: '#f6d98a', path: '#ecbf7c', shadow: '#2a1b5a', sunlit: '#a3a052', haze: '#e88a90',
+  top: ['#c07c20', '#f0ac38', '#ffcb56', '#ffe898', '#fffdea'], lawn: '#3c7078', lawnDark: '#2c4668', dots: '#d6ecb0', path: '#ecbf7c', shadow: '#2a1b5a', sunlit: '#5aa08e', haze: '#e88a90',
 };
 const mixTone = (moods, name) => (moods.length < 2 ? moods[0][0][name] : mixHex(moods[0][0][name], moods[1][0][name], moods[1][1]));
 
@@ -455,7 +455,8 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
       soft.addColorStop(1, tone);
       ctx.fillStyle = soft;
     } else ctx.fillStyle = tone;
-    ctx.fillRect(sx, Math.max(-20, top), wide + 0.7, Math.min(H + 20, foot) - Math.max(-20, top));
+    const [left, right] = [Math.round(sx), Math.round(sx + wide)]; // whole pixels and no overlap: this layer is clear, twice would be a dark line
+    ctx.fillRect(left, Math.max(-20, top), right - left, Math.min(H + 20, foot) - Math.max(-20, top));
   }
   if (crown) for (const [sizes, a, part, parts] of fringes) lay(sizes, CROWN, a, HIGH - FRINGE.under, CROWN, part, parts);
 }
@@ -602,7 +603,7 @@ function lawn(ctx, see, mood, { sun = 1, low = null, share = 1, onLawn = null, m
   } else page = art(`garden lawn ${mood.name} ${sun} ${low}`, w, h, (c) => paintLawn(c, mood, { sun, low, onLawn }));
   ctx.save();
   ctx.globalAlpha *= share;
-  layFlat(ctx, see, page, { x0, z1, k });
+  layFlat(ctx, see, page, { x0, z1, k, strip: see.at[1] > 9 ? 1 : 2 }); // from high above the long shadows show every step
   ctx.restore();
 }
 

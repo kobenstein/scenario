@@ -13,7 +13,7 @@ const MEET = [1078, 548]; // where the two hands meet
 export const EDGE = 372; // the upper edge of the bed's rail
 const RAIL = 118;
 const FLOOR = 952; // where you lie
-export const LAMP = { x: 806, y: 640, r: 92 }; // the middle of its dome
+const LAMP = { x: 806, y: 640, r: 92 }; // the middle of its dome
 const BODY = 1.9; // px per unit of a body
 
 export function carpetPlan(s) {
@@ -213,17 +213,26 @@ function warmBed(ctx, g) {
     form(c, (q) => q.rect(118, EDGE + RAIL, 84, 380), null, sh(212, 0, 130, 0, '#f09a52', 0.6));
   }, g);
 }
-const warmBlanket = (ctx, g) => still(ctx, 'warm blanket', (c) => form(c, (q) => blob(q, BLANKET), null, orb(LAMP.x, LAMP.y + 10, 620, '#ffa45c', 0.95), sh(1010, 470, 1100, 410, '#ffd08a', 0.75)), g);
+const warmBlanket = (ctx, g) => still(ctx, 'warm blanket', (c) => form(c, (q) => blob(q, BLANKET), null, orb(LAMP.x + 30, 530, 290, '#f08c50', 0.75), sh(1016, 440, 1084, 404, '#ffc27c', 0.8)), g);
 
 // ── the picture ──
 const breathAt = (t, p) => 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - p.start)) / 3.9);
 const POSES = { small: { ...POSE.pat, thumb: [34, 30, 6, 16, 18] } };
-export function carpetAt(ctx, t, p) {
+const CLOSER = [980, 600]; // we come closer to this place all the time, very slowly
+function pushAt(t, p) {
   const run = clamp((t - (p.start - 0.4)) / (p.end + 0.3 - (p.start - 0.4)));
-  const push = 0.1 * (0.62 * run + 0.38 * s2(run)); // we come closer all the time, very slowly
+  return 0.1 * (0.62 * run + 0.38 * s2(run));
+}
+/** Where the dome of the lamp is on the screen, as a circle */
+export function lampOnCarpet(t, p) {
+  const zoom = 1 + pushAt(t, p) * 0.85;
+  return { x: CLOSER[0] + (LAMP.x - CLOSER[0]) * zoom, y: CLOSER[1] + (LAMP.y - CLOSER[1]) * zoom, r: LAMP.r * zoom };
+}
+export function carpetAt(ctx, t, p) {
+  const push = pushAt(t, p);
   const layer = (depth, draw) => {
     const zoom = 1 + push * depth;
-    const [fx, fy] = [980, 600];
+    const [fx, fy] = CLOSER;
     ctx.save();
     ctx.translate(fx, fy);
     ctx.scale(zoom, zoom);

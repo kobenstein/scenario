@@ -1,0 +1,178 @@
+// 4.25 and 4.26 · You stand between hedges, and the camera goes up: the hedges write SLOW, and you are the dot in the middle of the O. Then the sun rises and gilds every edge up to the horizon, and in front of the word the flowers open: BEST NEWS OF 2027.
+// The garden itself: s4_garden.mjs. Metres, you stand at (0, 0, 0). The camera already belongs to the end of the corridor in 4.24, so that one movement leads from there up into the sky.
+import { art, clamp, form, glide, H, halo, lin, mix, mixHex, P, personF, prng, rgba, s2, sh, W, widthOf } from '../../../../bausatz/index.mjs';
+import { eye } from './eye.mjs';
+import { timesOf } from './passage.mjs';
+import { CAST } from './people.mjs';
+import { DAWN, garden, layFlat, SUNRISE } from './s4_garden.mjs';
+import { type } from './s3_teile.mjs';
+import { snapshot } from './s4_tiles.mjs';
+
+const TALL = 1.75;
+
+export function risePlan(s) {
+  const start = s.r('4.25');
+  const sun = s.r('4.26');
+  return { start, back: start - 0.84, up: start + 0.08, slow: s.w('are slow') + 0.28, sun, best: s.w('best'), news: s.w('news'), of: s.w('in twenty'), year: s.w('twenty-seven'), end: s.r('4.27') };
+}
+/** First it goes back until you are small, then up over the hedges, and when the sun comes it sinks until the horizon is in the picture. Heights and distances as logarithms, so that the way looks even */
+export function riseCamera(t, p) {
+  const at = (height, far, cy, f, x = 0, z = 0) => [Math.log(height), Math.log(far), cy, f, x, z];
+  const [height, far, cy, f, x, z] = glide(t, [
+    [p.back, at(1.737, 3.35, 470, 1100)],
+    [p.up - 0.1, at(1.8, 5.2, 470, 1100)],
+    [p.up + 0.22, at(4.3, 6.5, 262, 1080, -0.05)], // over the front hedge of the O; your feet stay in the picture
+    [p.slow + 0.1, at(37, 33.8, -346, 900, -2)],
+    [p.sun - 0.4, at(37.8, 34.5, -346, 900, -2)],
+    [p.sun + 0.85, at(17.6, 31.8, 172, 900, -1.4, -9.5)],
+    [p.end + 0.6, at(16.4, 30.2, 172, 900, -1.4, -9.5)],
+  ]);
+  return eye({ at: [x, Math.exp(height), z - Math.exp(far)], f, cy, near: 0.05 });
+}
+
+/** The words lie on the lawn as beds of flowers, a little raised */
+const BED = { z1: -13.7, deep: 5.6, k: 44, wide: 14, size: 4.1 };
+const STYLE = { size: 100, font: 'sans', weight: 800 };
+/** Every word and where it begins, in metres: the line has its middle in front of the O */
+function words(ctx) {
+  const long = ['BEST', 'NEWS', 'OF', '2027'].map((word) => [word, (widthOf(ctx, word, STYLE) / STYLE.size) * BED.size]);
+  const gap = 0.36 * BED.size;
+  let x = -1.4 - (long.reduce((sum, [, wide]) => sum + wide, 0) + 3 * gap) / 2;
+  return long.map(([word, wide]) => { const at = x; x += wide + gap; return [word, at]; });
+}
+const bed = (word) => art(`flower bed ${word}`, BED.wide * BED.k, BED.deep * BED.k, (c) => {
+  const { k, deep, wide } = BED;
+  const TALLER = 1.42; // seen at an angle it looks right again
+  const letters = (x, y, color) => type(c, word, x * k, (y / TALLER) * k, { ...STYLE, size: BED.size * k, color });
+  c.save();
+  c.scale(1, TALLER);
+  letters(0.1, 4.62, '#ffe08a');
+  c.restore();
+  c.globalCompositeOperation = 'source-atop'; // the blossoms fill the letters
+  const random = prng(2027);
+  for (let i = 0; i < 3000; i++) {
+    const [x, y, size, tone] = [random() * wide * k, random() * deep * k, 0.07 + 0.08 * random(), random()];
+    c.fillStyle = tone < 0.45 ? '#fff6d2' : tone < 0.8 ? '#ffffff' : tone < 0.93 ? '#ffc94e' : '#ff9f3c';
+    c.beginPath();
+    c.arc(x, y, size * k, 0, 7);
+    c.fill();
+  }
+  c.globalCompositeOperation = 'destination-over'; // the earth they grow in
+  c.save();
+  c.scale(1, TALLER);
+  letters(0.1, 5.2, '#2a1b5a');
+  letters(0.1, 4.95, '#2a1b5a');
+  c.restore();
+});
+function flowers(ctx, see, t, p) {
+  const line = words(ctx);
+  [p.best, p.news, p.of, p.year].forEach((from, i) => {
+    const open = s2(lin(from - 0.06, from + 0.42, t));
+    if (open <= 0) return;
+    const [word, x] = line[i];
+    const { wide, z1, deep } = BED;
+    const front = x + mix(-1, wide + 1, open);
+    ctx.save();
+    ctx.beginPath(); // they open from left to right
+    [[x - 1, z1 + 0.3], [front, z1 + 0.3], [front, z1 - deep - 0.3], [x - 1, z1 - deep - 0.3]].forEach(([px, pz], n) => { const [sx, sy] = see([px, 0, pz]); if (n) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
+    ctx.closePath();
+    ctx.clip();
+    ctx.globalAlpha *= clamp(open * 2.2);
+    layFlat(ctx, see, bed(word), { x0: x, z1, k: BED.k, strip: 1 });
+    ctx.restore();
+  });
+}
+/** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it */
+export function youInTheO(ctx, see, t, p) {
+  const [x, y, k] = see([0, 0, 0]);
+  const day = s2(lin(p.sun + 0.2, p.sun + 1.6, t));
+  const up = s2(lin(p.sun, p.sun + 0.7, t));
+  const small = s2(lin(96, 40, k)); // from far away a soft light keeps you in sight
+  if (small < 1) form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.08 * k, 0, 0, 7), rgba('#0a0b33', 0.7 * (1 - small)));
+  if (small > 0) halo(ctx, x, y - 0.9 * k, 3.2 * k, P.g1, small * (0.35 + 0.3 * day), { grain: 0.2 });
+  personF(ctx, x, y, TALL * k * mix(1, 1.25, lin(100, 34, k)), { t, back: 1, look: CAST.you, arms: 'down', nod: mix(-0.38, 0.8, up), l: 0.3 + 0.5 * day, r: 0.35 + 0.65 * day, shade: 0.65 });
+}
+/** The same garden in two lights. The sun does not fade in: its light comes over the hedges from the horizon, like a tide */
+const before = (t, p) => ({ moods: [[DAWN, 1]], lit: 0.5, rim: 0.25, sun: 0.2, low: 0.16, sky: { sunAt: W / 2 + 415, sun: null, clouds: [180, 170] } });
+const sunny = (t, p) => ({
+  moods: [[SUNRISE, 1]], lit: 1, rim: 1, sun: 1, low: mix(0.24, 0.62, s2(lin(p.sun, p.sun + 2.8, t))), moves: t < p.sun + 2.8,
+  sky: { sunAt: W / 2 + 415, sun: mix(-80, 26, s2(lin(p.sun, p.sun + 2.7, t))), clouds: [180, 170] },
+});
+export function slowGarden(ctx, t, s) {
+  const p = risePlan(s);
+  const see = riseCamera(t, p);
+  const among = [[0, () => youInTheO(ctx, see, t, p)], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35);
+  const tide = lin(p.sun + 0.02, p.sun + 1.5, t);
+  if (tide < 1) garden(ctx, see, t, { ...before(t, p), among: among.slice(0, 1) });
+  if (tide <= 0) return;
+  if (tide >= 1) {
+    garden(ctx, see, t, { ...sunny(t, p), among });
+    return;
+  }
+  const [x, y] = [mix(2060, -420, s2(tide)), mix(-460, 1500, s2(tide))]; // from the sun, top right, to the bottom left
+  const lightTo = snapshot('how far the sun reaches', (c) => form(c, (q) => q.rect(-10, -10, W + 20, H + 20), null, sh(x + 70, y - 100, x - 170, y + 240, '#000000', 1, 1.6)));
+  const page = snapshot('garden in the sun', (c) => {
+    garden(c, see, t, { ...sunny(t, p), among: [] });
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(lightTo, 0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+  });
+  ctx.drawImage(page, 0, 0, W, H);
+  // the edge of the light glows
+  const glow = Math.sin(Math.PI * clamp(tide * 1.1 - 0.05));
+  if (glow > 0) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, (c) => {
+    c.globalCompositeOperation = 'screen';
+    const line = [[x + 1800, y + 1265], [x - 1800, y - 1275]]; // at right angles to the way of the light
+    form(c, [...line, [x - 2200, y - 720], [x + 1400, y + 1820]], null, sh(x, y, x - 175, y + 248, '#ff9a4c', 0.42 * glow));
+    form(c, [...line, [x - 1400, y - 1820], [x + 2200, y + 720]], null, sh(x, y, x + 175, y - 248, '#ff9a4c', 0.42 * glow));
+  });
+  for (const [, draw] of among) draw();
+}
+
+/**
+ * 4.24 → 4.25: the corridor is overgrown. Hedges grow up from the floor to over its ceiling, you stand still in front of them.
+ */
+const SPROUTS = (() => {
+  const random = prng(4250);
+  return Array.from({ length: 460 }, (_, i) => ({ x: -80 + (W + 160) * ((i * 0.618034) % 1), late: random(), up: random(), size: 0.6 + 0.8 * random(), turn: random(), tone: random() }));
+})();
+export const overgrown = {
+  k: 'fn', lead: 0.72, dur: 1.02,
+  fn(ctx, u, before, after, t, s) {
+    if (u <= 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const p = risePlan(timesOf(s, '4.25', '4.27'));
+    // the edge of the green: at the sides it is faster than in the middle, and never straight
+    const edge = (x) => {
+      const side = Math.abs(x - W / 2) / (W / 2);
+      const bumps = 34 * Math.sin(x / 71 + 1) + 22 * Math.sin(x / 29 + 2.4) + 13 * Math.sin(x / 13);
+      return mix(H + 170, -230, clamp(s2(clamp(u * 1.16 - 0.16 * (1 - side) ** 1.2)))) + bumps * Math.sin(Math.PI * clamp(u * 1.05));
+    };
+    before(ctx);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-80, H + 80);
+    for (let x = -80; x <= W + 80; x += 16) ctx.lineTo(x, edge(x));
+    ctx.lineTo(W + 80, H + 80);
+    ctx.closePath();
+    ctx.clip();
+    after(ctx);
+    ctx.restore();
+    // young shoots along the edge
+    const tones = [DAWN.shade[1], DAWN.shade[2], DAWN.shade[3], DAWN.dim[3], DAWN.top[1]];
+    for (const { x, up, size, turn, tone } of SPROUTS) {
+      const y = edge(x) + 46 - 78 * up;
+      if (y > H + 90 || y < -90) continue;
+      const long = 74 * size;
+      const angle = -Math.PI / 2 + (turn - 0.5) * 2.1;
+      const [dx, dy] = [Math.cos(angle) * long, Math.sin(angle) * long];
+      form(ctx, (c) => {
+        c.moveTo(x, y);
+        c.quadraticCurveTo(x + dx * 0.5 - dy * 0.34, y + dy * 0.5 + dx * 0.34, x + dx, y + dy);
+        c.quadraticCurveTo(x + dx * 0.5 + dy * 0.34, y + dy * 0.5 - dx * 0.34, x, y);
+      }, mixHex(tones[Math.floor(tone * 4.99)], tones[1], 0.6 * (1 - up)));
+    }
+    youInTheO(ctx, riseCamera(t, p), t, p);
+    return undefined;
+  },
+};
