@@ -1,7 +1,6 @@
 // 4.06, 4.11 to 4.14 and 4.19 to 4.21 · A folder with papers in it: it lies on a pile, it slides over a table, or it flies like a plane.
-import { circlePts, clamp, form, limb, mix, mixHex, rgba, sh } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, form, limb, mix, mixHex, rgba, sh, withUnit } from '../../../../bausatz/index.mjs';
 import { outline } from './eye.mjs';
-import { onFace } from './solid.mjs';
 
 /** [shadow, colour, light] */
 export const FOLDER = { sand: ['#6b3a66', '#e59a78', '#ffd8b0'], you: ['#a35a1c', '#f3b62c', '#fff1ab'], blue: ['#191d63', '#5563c8', '#b4c4ff'] };
@@ -11,6 +10,18 @@ export const COVER = { long: 0.5, wide: 0.37, thick: 0.028 };
 const minus = (a, b) => a.map((value, i) => value - b[i]);
 const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
 const unit = (a) => { const long = Math.hypot(...a) || 1; return a.map((value) => value / long); };
+/** Draws in cm round one point of the cover, tilted as the cover is just there. to(up, right) → the screen */
+function onCover(ctx, to, up, right, draw) {
+  const STEP = 0.04;
+  const [m, a, b, c, d] = [to(up, right), to(up, right + STEP), to(up, right - STEP), to(up - STEP, right), to(up + STEP, right)];
+  const [ax, ay, bx, by] = [a[0] - b[0], a[1] - b[1], c[0] - d[0], c[1] - d[1]].map((value) => value / (200 * STEP));
+  withUnit(Math.max(Math.hypot(ax, ay), Math.hypot(bx, by)), () => {
+    ctx.save();
+    ctx.transform(ax, ay, bx, by, m[0], m[1]);
+    draw(ctx);
+    ctx.restore();
+  });
+}
 /** Like place() from eye.mjs, but by two directions: `ahead` = where its tab points, `out` = where its front cover looks (needs not be exactly at right angles) */
 export function laid(at, ahead, out, size = 1) {
   const [ax, ay, az] = unit(ahead);
@@ -25,7 +36,8 @@ export function laid(at, ahead, out, size = 1) {
 
 /**
  * where = place({ at, heading, bank, climb, size }) from eye.mjs: ahead = towards its upper edge with the tab, up = out of its front cover.
- * light = where the light comes from, dim 0..1 = how dark it is there, thick = how many papers it holds (1 = normal), write(c) = draws on the front cover in cm, (0, 0) = its middle
+ * light = where the light comes from, dim 0..1 = how dark it is there, thick = how many papers it holds (1 = normal)
+ * write(c) = draws on the front cover in cm, x to the right, y down, (0, 0) = its middle. Or a list [[[up, right], draw], …]: each drawing with its own middle, in metres from the middle of the cover, so it fits the cover in a strong perspective too
  * lies = it lies on something, so nobody sees its lower side
  */
 export function folder(ctx, see, where, { tone = 'sand', light = [-0.35, 0.75, -0.55], dim = 0, thick = 1, write = null, lies = false } = {}) {
@@ -60,7 +72,7 @@ export function folder(ctx, see, where, { tone = 'sand', light = [-0.35, 0.75, -
   const open = Math.abs((ur[0] - ul[0]) * (ll[1] - ul[1]) - (ur[1] - ul[1]) * (ll[0] - ul[0])) / (small * small); // how much of the cover we see
   if (small < 34 || open < 0.04) return;
   if (write) {
-    onFace(ctx, ([, up, right]) => to(up, deep, right), [0, 0, 0], write);
+    for (const [[up, right], draw] of Array.isArray(write) ? write : [[[0, 0], write]]) onCover(ctx, (a, r) => to(a, deep, r), up, right, draw);
     return;
   }
   const label = [to(0.3, deep, -0.2), to(0.3, deep, 0.2), to(0.1, deep, 0.2), to(0.1, deep, -0.2)];
