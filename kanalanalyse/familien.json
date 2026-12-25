@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-30",
+ "stand": "2026-12-25",
  "erklaerung": "Themenfamilien für die Treffer-Schleife (REGELN.md §15). Jede neue Film-ID hier eintragen, bevor der Film einen Sendeplatz bekommt. Punktestand rechnet tools/treffer_schleife.py aus der Analytics API.",
  "familien": {
   "koerper": {
@@ -233,8 +233,100 @@
    "familie": "ankunft"
   },
   {
+   "video": "q6CGAq-mTNE",
+   "familie": "geld"
+  },
+  {
+   "video": "ALS2aYCl5uQ",
+   "familie": "alltag"
+  },
+  {
+   "video": "9oR0hyWowPo",
+   "familie": "person"
+  },
+  {
+   "video": "gC7H84CzyNE",
+   "familie": "alltag"
+  },
+  {
+   "video": "eUlKizERl6k",
+   "familie": "alltag"
+  },
+  {
+   "video": "cBrGHzQEdNw",
+   "familie": "firmen"
+  },
+  {
+   "video": "pnOeoY6hag4",
+   "familie": "person"
+  },
+  {
+   "video": "LE7adXfKGu4",
+   "familie": "person"
+  },
+  {
+   "video": "jN7tKkCQ5xQ",
+   "familie": "macht"
+  },
+  {
+   "video": "yizBwtL5Mqc",
+   "familie": "geld"
+  },
+  {
+   "video": "W25LqiguFLI",
+   "familie": "job"
+  },
+  {
+   "video": "_ZClCHKgW2w",
+   "familie": "geld"
+  },
+  {
+   "video": "7a2DgAPSPnA",
+   "familie": "person"
+  },
+  {
+   "video": "XF3MtVmnO0I",
+   "familie": "alltag"
+  },
+  {
+   "video": "HmoY_KIf9uM",
+   "familie": "ankunft"
+  },
+  {
+   "video": "WsMMqtMZo2I",
+   "familie": "geld"
+  },
+  {
+   "video": "s4WPzI1ytq0",
+   "familie": "geld"
+  },
+  {
+   "video": "N7Rk830K0Ko",
+   "familie": "psyche"
+  },
+  {
+   "video": "Omt-ewyS8UE",
+   "familie": "wissenschaft"
+  },
+  {
+   "video": "-cs5W9hUSJo",
+   "familie": "geld"
+  },
+  {
+   "video": "3zTKhi6P4lc",
+   "familie": "koerper"
+  },
+  {
+   "video": "X4yjVDYR8LU",
+   "familie": "wissenschaft"
+  },
+  {
    "video": "9gqBPkzC5d4",
    "familie": "macht"
+  },
+  {
+   "video": "nmxe1k7ya4I",
+   "familie": "geld"
   }
  ]
 }

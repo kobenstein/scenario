@@ -748,5 +748,53 @@
   ],
   "thumbnail_quelle": "drive:#113/2 Thumbnails (V2: a-4in5, b2-opportunity, c-wideopen = Upload)",
   "code_herkunft": "films/113-the-biggest-ai-boom-has-barely-begun/code"
+ },
+ {
+  "nr": 96,
+  "ordner": "96-your-money-in-2050",
+  "titel": "Your Money in 2050 If We Get AI Right",
+  "video": "_ZClCHKgW2w",
+  "veroeffentlicht": "2026-12-13",
+  "skript_quellen": [
+   "film-96-money-2050"
+  ],
+  "thumbnail_quelle": "thumbnails/film-96",
+  "code_herkunft": "claude/project-thread-mlc2pp:films/96-your-money-in-2050"
+ },
+ {
+  "nr": 100,
+  "ordner": "100-the-day-poverty-ends",
+  "titel": "The Day Poverty Ends, If We Get AI Right",
+  "video": "s4WPzI1ytq0",
+  "veroeffentlicht": "2026-12-17",
+  "skript_quellen": [
+   "film-100-armut-endet"
+  ],
+  "thumbnail_quelle": "thumbnails/film-100",
+  "code_herkunft": "claude/project-thread-wjjqxv:films/100-the-day-poverty-ends"
+ },
+ {
+  "nr": 101,
+  "ordner": "101-spirituality-in-2050",
+  "titel": "Spirituality in 2050 If We Get AI Right",
+  "video": "N7Rk830K0Ko",
+  "veroeffentlicht": "2026-12-18",
+  "skript_quellen": [
+   "film-101-spiritualitaet-2050"
+  ],
+  "thumbnail_quelle": "thumbnails/film-101",
+  "code_herkunft": "claude/project-thread-u60dbk:films/101-spirituality-in-2050"
+ },
+ {
+  "nr": 108,
+  "ordner": "108-ai-can-now-hear-and-see",
+  "titel": "GPT-6.3's Crazy New Abilities",
+  "video": "HmoY_KIf9uM",
+  "veroeffentlicht": "2026-12-16",
+  "skript_quellen": [
+   "film-108-astra"
+  ],
+  "thumbnail_quelle": "films/108-ai-can-now-hear-and-see/verpackung (Bilder nicht im Repo)",
+  "code_herkunft": "claude/f108-astra:films/108-ai-can-now-hear-and-see"
  }
 ]
