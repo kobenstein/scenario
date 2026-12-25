@@ -119,21 +119,37 @@ function bothTrails(ctx, x0, t, tip) {
   form(ctx, body(0.28, 0.08), '#ffe19a');
 }
 
-/** The blank tape and the letters that the machine leaves on it. done = how far the machine has come, in px along the line */
-function ribbon(ctx, x0, t, done, a = 1) {
+/** The rows of the blank tape as it lies on the screen at time t. The letters stand every LETTERS px along s */
+const LETTERS = 55;
+function ribbonRows(x0, t) {
   const { points, start, long } = withIt();
   const seen = partOf(points, start + 4, long);
-  const [first, all] = [start, long - start];
   const wide = (u) => mix(14, 106, smooth(0.01, 0.2, u)) * mix(1, 0.62, smooth(0.36, 0.86, u));
   const moved = seen.map(([x, y], i) => { const u = i / (seen.length - 1); return [x - x0 + 960 + 5 * Math.sin(0.11 * i - 2.1 * t) * u, y + 9 * Math.sin(0.07 * i - 1.7 * t) * smooth(0, 0.2, u)]; });
-  const rows = along(moved, wide, { start: first });
+  const rows = along(moved, wide, { start });
+  const share = (long - start) / (rows.at(-1).s - start);
+  return rows.map((row) => ({ ...row, s: start + (row.s - start) * share }));
+}
+/** The written tape in the sky for whoever takes it away: its rows, the distance of its letters and shade(ctx) for the light on it */
+export function tapeInTheSky(t, s) {
+  const x0 = cameraAt(t, trailsPlan(s));
+  const rows = ribbonRows(x0, t);
+  return { rows, pitch: LETTERS, shade: (ctx) => ribbonShade(ctx, rows, x0) };
+}
+/** It turns away from the light on the right and comes back on the left, and near its beginning the gold of the trail is still in it */
+function ribbonShade(ctx, rows, x0) {
+  const at = (x) => x - x0 + 960;
+  form(ctx, [...rows.map((row) => row.a), ...rows.toReversed().map((row) => row.b)], null,
+    sh(at(4420), 520, at(4130), 500, '#7d62a8', 0.85), orb(at(3500), 316, 250, '#8d6fb2', 0.95), sh(at(2240), 0, at(3000), 0, '#ffc36c', 0.8, 1.2), sh(0, 790, 0, 640, '#d9a5b8', 0.5), sh(at(4400), 120, at(4180), 170, '#ffffff', 0.6));
+}
+
+/** The blank tape and the letters that the machine leaves on it. done = how far the machine has come, in px along the line */
+function ribbon(ctx, x0, t, done, a = 1) {
+  const rows = ribbonRows(x0, t);
   ctx.save();
   ctx.globalAlpha *= a;
-  for (const row of rows) row.s = first + ((row.s - first) / (rows.at(-1).s - first)) * all;
-  tape(ctx, rows, { pitch: 55, size: 0.62, lit: (i, s) => clamp((done - 60 - s) / 70), paper: '#fdf1e0' });
-  const at = (x) => x - x0 + 960;
-  form(ctx, [...rows.map((row) => row.a), ...rows.toReversed().map((row) => row.b)], null, // it turns away from the light on the right and comes back on the left
-    sh(at(4420), 520, at(4130), 500, '#7d62a8', 0.85), orb(at(3500), 316, 250, '#8d6fb2', 0.95), sh(at(2240), 0, at(3000), 0, '#ffc36c', 0.8, 1.2), sh(0, 790, 0, 640, '#d9a5b8', 0.5), sh(at(4400), 120, at(4180), 170, '#ffffff', 0.6));
+  tape(ctx, rows, { pitch: LETTERS, size: 0.62, lit: (i, s) => clamp((done - 60 - s) / 70), paper: '#fdf1e0' });
+  ribbonShade(ctx, rows, x0);
   ctx.restore();
   // letters that have just been written still shine
   const fresh = rows.filter((row) => row.s < done - 40 && row.s > done - 620);
@@ -141,24 +157,30 @@ function ribbon(ctx, x0, t, done, a = 1) {
   return rows;
 }
 
-/** 2.29 and 2.30. tip = how far the trails have grown (x in the world), word = 0..1 what is written, seenAs = where the machine is not drawn */
+/** Where the machine is in the sky: { x, y, r } on the screen, turn and blur for the turbine */
+export function machineInTheSky(t, s) {
+  const q = trailsPlan(s);
+  const done = machineAlong(t, q);
+  const { points, long } = withIt();
+  const here = partOf(points, Math.max(0, done - 30), Math.max(31, done)).at(-1) ?? points.at(-1);
+  const slow = smooth(long - 700, long, done);
+  return { x: here[0] - cameraAt(t, q) + 960, y: here[1] + 7 * Math.sin(1.9 * t) * slow, r: mix(112, 88, smooth(3300, 5000, done)), turn: spin(t, q.machine - 1, 16, 0.6), blur: mix(0.6, 0.35, slow) };
+}
+/** The machine as a lamp of its own. lit 0..1 = how much it shines on what is round it */
+export function shiningMachine(ctx, { x, y, r, turn, blur }, lit = 1) {
+  halo(ctx, x, y, 4.2 * r, '#1c8fd0', 0.5 * lit, { grain: 0.2 });
+  turbine(ctx, x, y, r, { turn, blur, lit: mix(0.45, 1, lit), glow: lit });
+  halo(ctx, x, y, 1.05 * r, P.c1, 0.5 * lit, { grain: 0.2 });
+}
+
+/** 2.29 and 2.30. tip = how far the trails have grown (x in the world), word = 0..1 what is written, band and machine 0 = without the tape and without the machine */
 export function trailsPicture(ctx, t, s, { tip = Infinity, word = 1, band = 1, machine = 1 } = {}) {
   const q = trailsPlan(s);
   const x0 = cameraAt(t, q);
   sky(ctx, x0, t);
   bothTrails(ctx, x0, t, tip);
-  const done = machineAlong(t, q);
-  if (x0 > PAPER - 1000 && band > 0) ribbon(ctx, x0, t, done, band);
-  if (t > q.machine - 0.02 && machine > 0) {
-    const { points, long } = withIt();
-    const here = partOf(points, Math.max(0, done - 30), Math.max(31, done)).at(-1) ?? points.at(-1);
-    const slow = smooth(long - 700, long, done);
-    const [x, y] = [here[0] - x0 + 960, here[1] + 7 * Math.sin(1.9 * t) * slow];
-    const r = mix(112, 88, smooth(3300, 5000, done));
-    halo(ctx, x, y, 4.2 * r, '#1c8fd0', 0.5, { grain: 0.2 });
-    turbine(ctx, x, y, r, { turn: spin(t, q.machine - 1, 16, 0.6), blur: mix(0.6, 0.35, slow), lit: 1, glow: 1 });
-    halo(ctx, x, y, 1.05 * r, P.c1, 0.5, { grain: 0.2 });
-  }
+  if (x0 > PAPER - 1000 && band > 0) ribbon(ctx, x0, t, machineAlong(t, q), band);
+  if (t > q.machine - 0.02 && machine > 0) shiningMachine(ctx, machineInTheSky(t, s));
   if (word > 0) saying(ctx, t, q, x0, word);
 }
 

@@ -4,6 +4,7 @@ import { cabinetPicture, glassCloses } from '../lib/s2_cabinet.mjs';
 import { flight } from '../lib/s2_closed.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
+import { meadowPicture, tapeFliesOff } from '../lib/s2_meadow.mjs';
 import { downToThePebble } from '../lib/s2_pebble.mjs';
 import { rainPicture, shadowsAreGroups } from '../lib/s2_rain.mjs';
 import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
@@ -49,5 +50,10 @@ export default () => [
   { id: '2.28', draw: rainPicture, out: lightIsATrail },
   // 2.29 and 2.30 are one sky with one camera
   { id: '2.29', draw: trailsPicture },
-  { id: '2.30', draw: trailsPicture },
+  { id: '2.30', draw: trailsPicture, out: tapeFliesOff },
+  // 2.31 to 2.34 is one meadow: first from straight above, then from the side
+  { id: '2.31', draw: meadowPicture },
+  { id: '2.32', draw: meadowPicture },
+  { id: '2.33', draw: meadowPicture },
+  { id: '2.34', draw: meadowPicture },
 ];
