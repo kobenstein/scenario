@@ -1,5 +1,5 @@
 // Who is who in this film, and the first grader. Yellow is you, orange is Kyle, nobody else wears these two colours.
-import { blob, dress, form, limb, LOOK, mixHex, orb, P, personF, rrPts, scaled, sh, type } from '../../../../bausatz/index.mjs';
+import { blob, dress, form, limb, LOOK, mix, mixHex, orb, P, personF, rrPts, scaled, sh, type } from '../../../../bausatz/index.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
 
 export const CAST = {
@@ -54,15 +54,15 @@ function plait(c, look, side, { sway = 0, l = 1, r = 1, long = 1 } = {}) {
 
 /**
  * The first grader. (x, y) = between her feet, h = her height in px. Like personF, but with the proportions of a six-year-old: big head, short legs.
- * bag: 1 = the huge schoolbag on her back · sway −1 … 1 = how the plaits swing · everything else goes to personF
+ * bag: 1 = the huge schoolbag on her back · sway −1 … 1 = how the plaits swing · grown 0..1 = from the first grader to a grown-up · everything else goes to personF
  */
-export function childF(ctx, x, y, h, { t = 0, back = 1, bag = 1, turn = 0, nod = 0, sway = Math.sin(t * 2.1) * 0.35, l = 1, r = 1, look = CAST.child, lean = 0, ph = 0, amp = 0, ...rest } = {}) {
-  const [wide, tall] = [h / 850, h / 1130]; // the body is stout: broader than high compared with a grown-up
+export function childF(ctx, x, y, h, { t = 0, back = 1, bag = 1, turn = 0, nod = 0, sway = Math.sin(t * 2.1) * 0.35, l = 1, r = 1, look = CAST.child, lean = 0, ph = 0, amp = 0, grown = 0, ...rest } = {}) {
+  const [wide, tall] = [h / mix(850, 1000, grown), h / mix(1130, 1000, grown)]; // the body is stout: broader than high compared with a grown-up
   const swing = amp * Math.sin(2 * Math.PI * ph);
   scaled(ctx, x, y, 1, (c) => {
     c.save();
     c.scale(wide / tall, 1);
-    personF(c, 0, 0, 1000 * tall, { t, back, short: 1, look, l, r, lean, ph, amp, shade: 0.5, ...rest });
+    personF(c, 0, 0, 1000 * tall, { t, back, short: 1 - grown, look, l, r, lean, ph, amp, shade: 0.5, ...rest });
     c.restore();
     const neck = -812 * tall;
     const shift = (lean - 11 * swing) * wide;
@@ -70,13 +70,16 @@ export function childF(ctx, x, y, h, { t = 0, back = 1, bag = 1, turn = 0, nod =
     if (bag && !back) {
       for (const side of [-1, 1]) form(c, limb([[side * 82 * wide + shift, neck + 34 * tall], [side * 92 * wide + shift, neck + 210 * tall]], [13 * wide, 12 * wide]), PACK.dark);
     }
-    scaled(c, shift, neck - 92 * wide, wide * 1.42, (q) => {
+    scaled(c, shift, neck - 92 * wide, wide * mix(1.42, 1.04, grown), (q) => {
       if (!back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
       headF(q, look, 'short', turn, nod, { l, r, back });
       if (back) for (const side of [-1, 1]) plait(q, look, side, { sway, l, r });
     });
   });
 }
+
+/** How high the middle of her head is above her feet, as a share of her height */
+export const childHead = (grown = 0) => 812 / mix(1130, 1000, grown) + 92 / mix(850, 1000, grown);
 
 /**
  * Head and shoulders of somebody in a car or behind a window, looking to the right. (x, y) = the middle of the head, h = the height of that person if they stood.

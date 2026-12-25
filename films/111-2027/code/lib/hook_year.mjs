@@ -219,14 +219,14 @@ export const eyeCloses = {
 };
 
 // ── H.03 · a wreath on a machine as high as a house ──
-const DISC = { x: 1200, y: 440, r: 402, squash: 0.94, deep: 74 };
+export const DISC = { x: 1200, y: 440, r: 402, squash: 0.94, deep: 74 };
 const GREEN = { x: 1190, y: 440, r: 206 }; // the wreath hangs on the hub
 const KNOT = { x: 1190, y: 634 }; // the bow, here the tag is tied on
 const SNOW_LINE = 672;
 const TAG = 286;
 
 /** The camera of this picture: first the whole machine, then close to the tag */
-function yardCamera(t, s) {
+export function yardCamera(t, s) {
   const z = glide(t, [[s.a, 1], [s.w('from one'), 1.05], [s.w('machines') - 0.15, 1.42], [s.b + 0.8, 1.5]]);
   const share = clamp((z - 1) / 0.42);
   return { s: z, x: mix(1195, 1000, share) - 1195 * z, y: mix(640, 520, share) - 640 * z };
@@ -310,17 +310,21 @@ function tag(c, t, s) {
   });
 }
 
-/** The turbine of this picture. It wakes up on “machines”. */
-function disc(c, t, s, { blur = null, lit = null } = {}) {
-  const wake = s.w('machines') - 0.1;
-  const awake = s2(lin(wake, wake + 0.7, t));
+/** How the turbine of this picture runs: it wakes up on “machines” and slows down again when it has become the grille of a car */
+export function running(t, T) {
+  const wake = T.G('these machines') + 0.1;
+  const awake = s2(lin(wake, wake + 0.7, t)) * (1 - s2(lin(wake + 1, wake + 2.4, t)));
+  return { turn: 0.25 * t + spin(t, wake, 11, 0.9) - spin(t, wake + 1, 9.5, 1.4), blur: mix(0.12, 0.85, awake), lit: mix(0.62, 1, awake), awake };
+}
+function disc(c, t, s, { blur = null, lit = null, straight = 0 } = {}) {
+  const now = running(t, s.T);
   turbine(c, DISC.x, DISC.y, DISC.r, {
-    turn: 0.25 * t + spin(t, wake, 11, 0.9), blur: blur ?? mix(0.12, 0.85, awake), lit: lit ?? mix(0.62, 1, awake), squash: DISC.squash, deep: DISC.deep, glow: mix(0.6, 1.1, awake),
+    turn: now.turn, blur: blur ?? now.blur, lit: lit ?? now.lit, squash: mix(DISC.squash, 1, straight), deep: DISC.deep * (1 - straight), glow: mix(0.6, 1.1, now.awake),
   });
 }
 
-export function yard(ctx, t, s, { withDisc = true, withWreath = true, withYou = true } = {}) {
-  const cam = yardCamera(t, s);
+/** straight 0..1 = the machine turns to face us, for the way into the next picture */
+export function yard(ctx, t, s, { cam = yardCamera(t, s), straight = 0 } = {}) {
   scaled(ctx, cam.x, cam.y, cam.s, (c) => {
     yardGrounds(c);
     const { behind } = clarkAt(t, s);
@@ -329,15 +333,13 @@ export function yard(ctx, t, s, { withDisc = true, withWreath = true, withYou = 
       tag(c, t, s);
     };
     if (behind) him();
-    if (withDisc) {
-      cradle(c);
-      disc(c, t, s);
-    }
-    if (withWreath) wreath(c, GREEN.x, GREEN.y, GREEN.r, { squash: DISC.squash, sway: osc(t, 0.6, 0, 1.6), snowy: 1 });
-    if (withDisc) drift(c);
+    cradle(c);
+    disc(c, t, s, { straight });
+    wreath(c, GREEN.x, GREEN.y, GREEN.r, { squash: mix(DISC.squash, 1, straight), sway: osc(t, 0.6, 0, 1.6), snowy: 1 });
+    drift(c);
     if (!behind) him();
     snow(c, t, { wind: -30 - 190 * s2(lin(s.w('machines'), s.w('machines') + 0.6, t)), amount: 1, near: false });
-    if (withYou) youInTheYard(c, t);
+    youInTheYard(c, t);
   });
   snow(ctx, t * 1.25, { seed: 4, count: 46, wind: -50 });
 }
