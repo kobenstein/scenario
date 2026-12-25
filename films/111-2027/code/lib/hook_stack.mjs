@@ -166,7 +166,7 @@ export function tenOverYou(ctx, t, s, { cam = stackCamera(t, s), inside = null }
   if (away === 0) fromTheGround(ctx, t, s, { see, up, times, line, lit, inside });
   else cloudSea(ctx, see, t, line, { high: 0.55 });
   if (up > 0.5 && away < 0.4) {
-    for (const [round, far, high, seed] of TOPS) firFromBelow(ctx, see, [far * Math.cos(round), -1, far * Math.sin(round)], high, { seed, tone: '#0c1348', lit: '#4a63c8', snowy: 1, floors: 14 });
+    for (const [round, far, high, seed] of TOPS) firFromBelow(ctx, see, [far * Math.cos(round), -1, far * Math.sin(round)], high, { seed, tone: '#0b1248', lit: '#3f74dc', floors: 14 });
   }
   const passed = clamp((away - 0.3) / 0.35);
   holding(ctx, see, t, {
@@ -191,8 +191,15 @@ export function tenOverYou(ctx, t, s, { cam = stackCamera(t, s), inside = null }
   }
   if (up < 0.6) snow(ctx, t, { amount: 0.5, wind: -20, near: false, a: 0.8 * (1 - up / 0.6) * lin(700, 300, see([0, 0, 0])[2]) });
 }
-// Trees that stand around us when we look up: direction, distance, height, kind
-const TOPS = [[-0.34, 10.5, 12.4, 0], [0.1, 12.5, 14.6, 1], [0.52, 11, 11.4, 2], [0.95, 13, 12.6, 3], [2.2, 13, 12.4, 0], [2.6, 11, 12, 2], [3.0, 12.4, 15, 1], [3.44, 10.6, 11.8, 3], [3.95, 12.4, 12.6, 0], [-0.8, 12.6, 12.8, 2]];
+// The tops of the wood around us when we look up: direction, distance, height, kind. Most of them stand at the left and at the right.
+const TOPS = (() => {
+  const random = prng(58);
+  const side = (from) => [-0.78, -0.55, -0.36, -0.17, 0.03, 0.2, 0.39, 0.6, 0.82].map((angle, i) => {
+    const high = 12.4 + 3 * random();
+    return [from + angle + 0.05 * random(), (high - 2.6) * (0.9 + 0.14 * (i % 2) + 0.14 * Math.abs(angle) + 0.1 * random()), high, Math.floor(random() * 4)];
+  });
+  return [...side(0), ...side(Math.PI)].sort((one, other) => other[1] / other[2] - one[1] / one[2]);
+})();
 
 /** House, hill and the ring that comes down to you */
 function fromTheGround(ctx, t, s, { see, up, times, line, lit, inside }) {

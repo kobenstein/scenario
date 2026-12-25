@@ -101,17 +101,27 @@ const firPicture = (seed, tone, lit, snowy, floors) => art(`fir ${seed} ${tone} 
   const random = prng(430 + seed);
   form(page, (q) => q.rect(-2.2, -10, 4.4, 12), mixHex(tone, '#000010', 0.4));
   for (let i = 0; i < floors; i++) { // from the lowest branches to the top
-    const y = -8 - (i / floors) * 78;
+    const y = -8 - (i / floors) * (floors > 7 ? 85 : 78);
+    if (floors > 7) { // close to us every branch hangs on its own and ends in several twigs
+      const share = 1 - i / (floors + 0.4);
+      for (const side of [-1, 1]) {
+        const wide = side * (28 * share ** 0.74 * (0.82 + 0.34 * random()) + 1.4);
+        const hangs = 2.6 + 5.4 * share * (0.8 + 0.4 * random());
+        const under = [0.86, 0.72, 0.58, 0.44, 0.3, 0.16].map((out, n) => [wide * out, y + hangs * out ** 1.4 + (n % 2 ? 1.1 + 2 * share * random() : 0.2) * (0.5 + 0.5 * share), 1]);
+        const branch = [[0, y - 6 - 3 * share, 1], [wide * 0.4, y - 2.4 - 0.6 * share + hangs * 0.2], [wide, y + hangs * 0.94, 1], ...under, [0, y + 3, 1]];
+        form(page, (q) => blob(q, branch, { k: 0.3 }), tone, side < 0 && sh(wide, y + hangs * 0.5, wide * 0.2, y - 1, lit, 0.75), sh(0, y + 5, 0, y - 5, '#050724', 0.4));
+      }
+      continue;
+    }
     const wide = 31 * (1 - i / (floors + 0.6)) * (0.92 + 0.16 * random());
-    const high = (floors > 7 ? 15 : 24) - (i * 8.4) / floors;
+    const high = 24 - (i * 8.4) / floors;
     const tip = (side) => [side * wide, y + 3 * random(), 1];
-    const fringe = (side) => (floors > 7 // close to us every branch ends in several twigs
-      ? [tip(side), [side * wide * 0.8, y - 3.2, 1], [side * wide * (0.66 + 0.08 * random()), y + 2.6 + random(), 1], [side * wide * 0.52, y - 2.2, 1], [side * wide * 0.36, y + 3.4 + random(), 1], [side * wide * 0.2, y - 1, 1]]
-      : [tip(side), [side * wide * 0.55, y - 1], [side * wide * 0.2, y + 2.4]]);
+    const fringe = (side) => [tip(side), [side * wide * 0.55, y - 1], [side * wide * 0.2, y + 2.4]];
     const branch = [[0, y - high, 1], [wide * 0.42, y - high * 0.42], ...fringe(1), ...fringe(-1).reverse(), [-wide * 0.42, y - high * 0.42]];
     form(page, (q) => blob(q, branch, { k: 0.3 }), tone, sh(-wide, y - 4, -wide * 0.1, y - 2, lit, 0.75), sh(0, y + 4, 0, y - high * 0.5, '#050724', 0.45));
     if (snowy) form(page, (q) => blob(q, [[0, y - high, 1], [-wide * 0.42, y - high * 0.42], [...tip(-1).slice(0, 2), 1], [-wide * 0.6, y - high * 0.22], [-wide * 0.2, y - high * 0.42], [wide * 0.15, y - high * 0.5]], { k: 0.3 }), P.cream, sh(wide * 0.2, y, -wide * 0.4, y - 8, '#8ea4e2', 0.9));
   }
+  if (floors > 7) form(page, (q) => blob(q, [[0, -98, 1], [1.3, -84, 1], [-1.3, -84, 1]]), tone);
 }, floors > 7 ? 2 : 1);
 export function firTree(c, x, y, high, { seed = 1, tone = '#1c2a6c', lit = '#6c7fd6', snowy = 0, floors = 7 } = {}) {
   const size = high / 500; // the tree itself is 500 px high on its page

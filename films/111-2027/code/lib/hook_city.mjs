@@ -12,7 +12,9 @@ import { tower } from './tower.mjs';
 /** Where everything lies: your house at [0, 0], the threshold of the runway and the tower outside the town */
 export const THRESHOLD = [0, 720];
 export const TOWER = [-36, 778];
-const STACK = [170, 96, 1330]; // the holding pattern beside the runway
+export const STACK = [170, 96, 1330]; // the holding pattern beside the runway
+/** From here we look straight down on the runway */
+export const OVERHEAD = [0, 96, 884];
 
 export function cityPlan(s) {
   const w = (phrase, nth) => s.T.G(phrase, nth, s.r('H.11') - 0.1);
@@ -45,21 +47,33 @@ export function cityCamera(t, s) {
   const to = orbit.to.map((value, i) => mix(value, aim[i], smooth(times.leaves - 0.3, times.arrives - 0.45, t)));
   const roll = 0.13 * (1 - smooth(times.leaves - 0.2, times.arrives - 0.3, t)) + 0.012 * osc(t, 1, 2, 0.9);
   if (tip === 0) return lookAt(from, to, { f: 1500, near: 1, roll });
-  return lookAt(from.map((value, i) => mix(value, [0, 96, 812][i], tip)), to.map((value, i) => mix(value, [0, 0, 812.4][i], smooth(times.tips, times.above - 0.2, t))), { f: 1500, near: 1 });
+  return lookAt(from.map((value, i) => mix(value, OVERHEAD[i], tip)), to.map((value, i) => mix(value, [0, 0, OVERHEAD[2] + 0.4][i], smooth(times.tips, times.above - 0.2, t))), { f: 1500, near: 1 });
 }
 
-/** City, runway and tower as one world */
-export function cityAtNight(ctx, t, s, { see = cityCamera(t, s), wing = true } = {}) {
-  const times = cityPlan(s);
+/**
+ * City, runway and tower as one world, for any camera.
+ * left(i), right(i) 0..1 = light of the lamps, tones = their colours, among = what stands beside the right row, see runway() · words = what stands on the glass of the tower · waiting 0..1 = the nine planes over the airfield, stack = where · narrow 0..1 = runway half as wide, for a camera on the ground
+ */
+export function airfield(ctx, see, t, { left = () => 0, right = () => 0, tones = [GOLD, GOLD], words = [], waiting = 0, stack = STACK, narrow = 0, among, behind } = {}) {
   const line = dusk(ctx, see, t);
   city(ctx, see, t, line);
-  const lamp = (i) => at(t, times.lights + 0.016 * i, 0.16, s2);
-  runway(ctx, see, t, { at: THRESHOLD, left: lamp, right: lamp, tones: [GOLD, GOLD] });
-  const words = ['CLEARED', 'TO', 'LAND'].map((text, i) => ({ text, stroke: at(t, times.strokes[i], 0.3) * (1 - at(t, times.words[i], 0.12, s2)), there: at(t, times.words[i], 0.16, s2) }));
+  const rings = () => waiting > 0 && holding(ctx, inside(see, stack, 5.4), t, { up: 0.45, size: 0.8, there: () => waiting, moving: () => waiting });
+  if (narrow) rings(); // seen from the ground everything on the field stands in front of the sky
+  behind?.(ctx);
+  runway(ctx, see, t, { at: THRESHOLD, left, right, tones, narrow, among });
+  if (!narrow) rings();
   tower(ctx, see, t, { at: TOWER, words, size: 4.5 });
-  // over the airfield the nine still circle
-  const waiting = at(t, times.leaves + 0.3, 0.5, s2);
-  if (waiting > 0) holding(ctx, inside(see, STACK, 5.4), t, { up: 0.45, size: 0.8, there: () => waiting, moving: () => waiting });
+}
+
+/** The picture of H.11 and H.12 */
+export function cityAtNight(ctx, t, s, { see = cityCamera(t, s), wing = true } = {}) {
+  const times = cityPlan(s);
+  const lamp = (i) => at(t, times.lights + 0.016 * i, 0.16, s2);
+  airfield(ctx, see, t, {
+    left: lamp, right: lamp,
+    words: ['CLEARED', 'TO', 'LAND'].map((text, i) => ({ text, stroke: at(t, times.strokes[i], 0.3) * (1 - at(t, times.words[i], 0.12, s2)), there: at(t, times.words[i], 0.16, s2) })),
+    waiting: at(t, times.leaves + 0.3, 0.5, s2),
+  });
   // the wing swings into the picture when the plane leans into its turn, and stays behind when we set off for the tower
   const away = 1 - smooth(times.out - 0.3, times.out + 0.75, t) + smooth(times.leaves - 0.1, times.leaves + 0.75, t);
   if (wing && away < 1) {
@@ -100,12 +114,18 @@ export function mirroredCity(t, s) {
       c.drawImage(copy.picture, 0, 0);
       c.restore();
     }
+    const aside = 0.3 * r * (1 - s2(clamp(into / 0.62))); // the light of your house lies beside you, not on your face
+    for (const [px, py, reach, dark] of [[0.25, 0.02, 0.44, 0.94], [0.32, 0.66, 0.62, 0.72]]) { // where you sit the glass mirrors less
+      const shade = c.createRadialGradient(W / 2 + aside + px * r, H / 2 + py * r, 0, W / 2 + aside + px * r, H / 2 + py * r, reach * r);
+      for (const [stop, share] of [[0, 1], [0.6, 0.92], [1, 0]]) shade.addColorStop(stop, rgba('#000000', share * dark * (1 - into)));
+      c.fillStyle = shade;
+      c.fillRect(0, 0, W, H);
+    }
     ctx.save();
     ctx.beginPath();
     trace(ctx, path);
     ctx.clip();
     form(ctx, path, rgba('#10154a', 0.42 * there));
-    const aside = 0.3 * r * (1 - s2(clamp(into / 0.62))); // the light of your house lies beside you, not on your face
     const show = (op, share) => {
       ctx.save();
       ctx.globalCompositeOperation = op;

@@ -37,6 +37,7 @@ const houses = () => memo('houses of the city', () => {
         for (let n = 0; n < lots; n++) {
           if (random() < (town > 0.35 ? 0.12 : 0.1 + 0.022 * g)) continue; // gardens and parks
           const angle = middle + ((n + 0.5) / lots - 0.5) * (room / r);
+          if (g === RINGS.length - 2 && Math.sin(angle) > 0 && Math.abs(r * Math.cos(angle)) < 140) continue; // the way out to the airport
           const tall = town > 0.35 && random() < 0.75;
           const w = Math.min((room / lots) * 0.72, tall ? 25 : 13 + g) * (0.85 + 0.25 * random());
           const h = tall ? 26 + 96 * town * random() ** 1.3 : 4.6 + 1.1 * g * random() + 1.6 * random();

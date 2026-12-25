@@ -57,7 +57,7 @@ export const windowAt = (i, side = 1) => skin(windowAhead(i), side > 0 ? WINDOW.
 function cabin(c, i, who) {
   const yours = who === 'you';
   form(c, (q) => q.rect(-0.8, -0.8, 1.6, 1.6), yours ? '#6a4fb4' : P.g2, sh(0, 0.7, 0, -0.35, yours ? '#2a1f66' : '#c96f3c', 0.85), orb(0.1, -0.62, 0.9, yours ? '#d9a6d0' : P.g0, 0.95));
-  form(c, (q) => q.roundRect(-0.7, -0.56, 1.4, 0.07, 0.03), P.g0); // light along the ceiling
+  if (!yours) form(c, (q) => q.roundRect(-0.7, -0.56, 1.4, 0.07, 0.03), P.g0); // light along the ceiling
   form(c, (q) => q.roundRect(-0.62, -0.28, 0.5, 1.2, 0.16), '#6d58c4', sh(0.1, 0, -0.4, 0, '#c9b8ff', 0.5), sh(-0.6, 0.6, -0.4, 0, '#2f2476', 0.8)); // the seat
   if (who === 'somebody') scaled(c, -0.02, 1.62, 0.001, (q) => personF(q, 0, 0, 1700, { t: i, look: CAST.dark, turn: 0.8, nod: 0.1, hair: ['short', 'bob', 'curl', 'bun'][i % 4], arms: 'down', l: 0.5, r: 0.7 }));
 }
@@ -189,12 +189,17 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
     form(ctx, flat, from[1] > 2 ? tone.wing : tone.under, sh(flat[0][0], flat[0][1], flat[1][0], flat[1][1], tone.shade, 0.7));
   };
 
+  const overhead = from[1] > 3 && from[1] > 1.4 * Math.abs(from[2]); // from above both wings lie below the tube and the fin stands on it
   side(-near);
+  if (overhead) side(near);
   stabiliser(-near);
+  if (overhead) stabiliser(near);
   const tail = [[-13.4, 3, 0, 0.2], [-18.8, 9.4, 0, 0.2], [-21.4, 9.4, 0, 0.2], [-19.6, 2.4, 0, 0.2]].map(([a, u]) => [a, u]);
   const sheet = outline(tail.flatMap(([a, u]) => [to([a, u, 0.12]), to([a, u, -0.12])]));
   const [finFoot, finTop] = [to([-16.5, 2.6, 0]), to([-20, 9.4, 0])];
-  form(ctx, sheet, fin, sh(finFoot[0], finFoot[1], mix(finFoot[0], finTop[0], 0.8), mix(finFoot[1], finTop[1], 0.8), P.g4, 0.75), sh(finTop[0], finTop[1], mix(finTop[0], finFoot[0], 0.5), mix(finTop[1], finFoot[1], 0.5), finLight, 0.8));
+  const drawFin = () => form(ctx, sheet, fin, sh(finFoot[0], finFoot[1], mix(finFoot[0], finTop[0], 0.8), mix(finFoot[1], finTop[1], 0.8), P.g4, 0.75), sh(finTop[0], finTop[1], mix(finTop[0], finFoot[0], 0.5), mix(finTop[1], finFoot[1], 0.5), finLight, 0.8));
+
+  if (!overhead) drawFin();
 
   // the tube with its belts of light and shade
   const view = facing(from, CABIN);
@@ -253,8 +258,11 @@ export function plane(ctx, see, where, { t = 0, who = () => 'nobody', lit = 1, b
     // the farthest window first
     for (const i of Array.from({ length: 12 }, (_, n) => n).sort((one, other) => Math.abs(windowAhead(other) - from[0]) - Math.abs(windowAhead(one) - from[0]))) windowOn(ctx, see, where, i, which, { who: who(i, which), t, lit, mirror: mirrors(i, which) });
   }
-  stabiliser(near);
-  side(near);
+  if (overhead) drawFin();
+  else {
+    stabiliser(near);
+    side(near);
+  }
 
   lamp([-21.2, 2.3, 0], P.c0, 0.9);
   const beat = clamp(Math.sin(t * 5.2) * 2 - 0.9);

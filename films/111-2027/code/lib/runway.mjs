@@ -7,6 +7,8 @@ export const LAMP_AT = 25;
 export const LAMP_STEP = 18;
 export const LAMPS = 60;
 const LONG = LAMPS * LAMP_STEP;
+/** The narrow runway: how much is left of its width, and of the way from lamp to lamp */
+const NARROW = [0.3, 0.4];
 /** Colours of a row: the lamp itself, the light around it */
 export const CYAN = [P.c1, P.c2];
 export const GOLD = [P.g1, '#ff9a3c'];
@@ -40,9 +42,12 @@ const DIGITS = {
 /**
  * The runway. at = [x, z] of its threshold · ground = colour of the snow beside it
  * left(i), right(i) 0..1 = light of lamp i on each side · tones = colours of both rows · marks 0..1 = white paint · number = what stands on it, or null
+ * among = [[z, draw(ctx)], …] things that stand beside the right row, drawn between its lamps
+ * narrow 0..1 = both rows closer together and more lamps in them, so that a camera on the ground has large lamps on both sides
  */
-export function runway(ctx, see, t, { at = [0, 0], left = () => 0, right = () => 0, tones = [CYAN, GOLD], marks = 1, number = '27', reach = LONG } = {}) {
-  const flat = (from, to, a, b, step) => (c) => strip(c, see, at, from, to, typeof a === 'function' ? a : () => a, typeof b === 'function' ? b : () => b, step);
+export function runway(ctx, see, t, { at = [0, 0], left = () => 0, right = () => 0, tones = [CYAN, GOLD], marks = 1, number = '27', reach = LONG, narrow = 0, among = [] } = {}) {
+  const across = mix(1, NARROW[0], narrow);
+  const flat = (from, to, a, b, step) => (c) => strip(c, see, at, from, to, () => a * across, () => b * across, step);
   const [far, near] = [see([at[0], 0, at[1] + reach]), see([at[0], 0, Math.max(at[1], see.at[2] + 10)])];
   const over = see.at[1];
   const step = clamp(over * 0.35, 1.2, 14);
@@ -60,34 +65,37 @@ export function runway(ctx, see, t, { at = [0, 0], left = () => 0, right = () =>
       const digits = [...number];
       const [w, h, gap] = [8.4, 21, 3.4];
       digits.forEach((digit, n) => {
-        const x0 = at[0] + (n - (digits.length - 1) / 2) * (w + gap) - w / 2;
-        const points = DIGITS[digit].map(([gx, gy]) => see([x0 + (gx / 6) * w, 0, at[1] + 46 + (gy / 9) * h]));
+        const x0 = (n - (digits.length - 1) / 2) * (w + gap) - w / 2;
+        const points = DIGITS[digit].map(([gx, gy]) => see([at[0] + across * (x0 + (gx / 6) * w), 0, at[1] + 82 + (gy / 9) * h]));
         if (points.every((point) => point[3] > see.near * 2)) draw((c) => trace(c, points));
       });
     }
-    for (let z = number ? 84 : 10; z < reach; z += 40) if (z > begin - 40) draw(flat(z, z + 24, -0.75, 0.75, step)); // the middle line
+    for (let z = number ? 122 : 10; z < reach; z += 40) if (z > begin - 40) draw(flat(z, z + 24, -0.75, 0.75, step)); // the middle line
     for (const side of [-1, 1]) for (const z of [150, 300]) for (let i = 0; i < 3; i++) draw(flat(z, z + 24, side * (7 + i * 3.4) - 1.1, side * (7 + i * 3.4) + 1.1, step));
   }
-  lampRow(ctx, see, at, -1, left, tones[0]);
-  lampRow(ctx, see, at, 1, right, tones[1]);
+  lampRow(ctx, see, at, -1, left, tones[0], narrow);
+  lampRow(ctx, see, at, 1, right, tones[1], narrow, among);
 }
 
 /** Where lamp i of one side stands: side −1 = left, 1 = right */
-export const lampPlace = ([x, z], side, i) => [x + side * LAMP_AT, 0, z + i * LAMP_STEP];
+export const lampPlace = ([x, z], side, i, narrow = 0) => [x + side * LAMP_AT * mix(1, NARROW[0], narrow), 0, z + i * LAMP_STEP * mix(1, NARROW[1], narrow)];
 
-function lampRow(ctx, see, at, side, light, tones) {
-  for (let i = LAMPS - 1; i >= 0; i--) {
-    const place = lampPlace(at, side, i);
+function lampRow(ctx, see, at, side, light, tones, narrow, among = []) {
+  const waiting = among.toSorted(([one], [other]) => other - one);
+  for (let i = Math.round(LAMPS / mix(1, NARROW[1], narrow)) - 1; i >= 0; i--) {
+    const place = lampPlace(at, side, i, narrow);
+    while (waiting.length && waiting[0][0] > place[2]) waiting.shift()[1](ctx);
     const [x, y, k, deep] = see(place);
     if (deep < Math.max(1.2, see.near * 3) || x < -W * 0.4 || x > W * 1.4 || y > H + 2 * k + 400) continue;
-    lamp(ctx, see, place, k, clamp(light(i)), tones);
+    lamp(ctx, see, place, clamp(light(i)), tones, mix(1, 1.45, narrow));
   }
 }
 
 /** One lamp: a short post with a glass dome. Far away only its light is left. */
-function lamp(ctx, see, [x, , z], k, lit, [tone, glow]) {
-  const [bx, by] = see([x, 0, z]);
-  const [hx, hy] = see([x, 0.95, z]);
+function lamp(ctx, see, [x, , z], lit, [tone, glow], size) {
+  const [bx, by, px] = see([x, 0, z]);
+  const [hx, hy] = see([x, 0.95 * size, z]);
+  const k = px * size;
   const r = 0.46 * k;
   const off = '#3b3f8c';
   if (lit > 0) {
