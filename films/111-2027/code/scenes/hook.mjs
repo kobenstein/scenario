@@ -6,6 +6,7 @@ import { complaints, intoTheBox } from '../lib/hook_office.mjs';
 import { outOfTheWindow, tenOverYou } from '../lib/hook_stack.mjs';
 import { atTheWreath, ringToWreath } from '../lib/hook_wreath.mjs';
 import { lampToMachine, sleep, year } from '../lib/hook_year.mjs';
+import { paperToWater } from '../lib/s1_mill.mjs';
 
 export default () => [
   { id: 'H.01', draw: sleep, out: lampToMachine },
@@ -15,5 +16,5 @@ export default () => [
   { id: 'H.05', draw: morning, out: outOfTheWindow },
   { id: 'H.06', draw: tenOverYou },
   { id: 'H.13', draw: runwayToLever, out: intoTheBox },
-  { id: 'H.17', draw: complaints },
+  { id: 'H.17', draw: complaints, out: paperToWater },
 ];
