@@ -159,13 +159,46 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 3.27 | 3.28 | eine Welt: die Kamera rückt durch den Gang vor |
 | 3.28 | 3.29 | beide schauen zum Fenster, wir fliegen hindurch: das goldene Oval darin → die Münze |
 | 3.29 | 3.30 | die Dächer schließen sich über uns, die Münze sinkt mit in den dunklen Raum, kippt flach, ein Kabel fängt sie: Lampe über einem Schreibtisch; harter Schnitt in die Werbepause bei 402,41 s |
-| 4.09 | 4.10 | langer Hebel wippt |
-| 4.11 | 4.12 | Tür → Seite des Grundrisses |
-| 4.16 | 4.17 | Schubladen → endende Gleise |
-| 4.24 | 4.25 | Lampe → Knopf |
-| 5.04 | 5.05 | Warnschild → Werbetafel |
-| 5.08 | 5.10 | Hauswand → Leitungen darin (Clip dazwischen) |
-| 5.14 | 5.15 | Zahl → Ballon |
+| 4.01 | 4.02 | eine Fahrt: die Kamera weicht aus dem Büro durch die Glastür auf die Straße, dort stehen die anderen und du vor dem hellen Fenster |
+| 4.02 | 4.03 | du hebst dein Telefon, sein Bildschirm öffnet sich zum Clip C4 (`openInto`) |
+| 4.03 | 4.04 | der Clip schrumpft in das Trittfeld eines riesigen Bremspedals voller Spinnweben, darauf steht BRAKE (`setClipOut`) |
+| 4.04 | 4.05 | Kokotajlo fährt im Aufzug durch den Boden, die Kamera mit: im Keller füttert der größte Goldkrug das andere Pedal |
+| 4.05 | 4.06 | Seitfahrt durch die Kellerwand: das Gold läuft unter der Erde als Rohr weiter bis unter deine Veranda |
+| 4.06 | 4.07 | eine Welt, die Kamera rückt an dich heran: du sitzt so still, dass Nest, Ranken und Schnecke an dir ansetzen |
+| 4.07 | 4.08 | Schwenk zum Fuß des Stuhls: neben dem Goldgewicht an der Kette geht ein zweites an, ein Herz |
+| 4.08 | 4.09 | die Kette fällt, das Herz leuchtet den ganzen Weg durch die Nacht und landet in der Schale des Hebels in der Halle |
+| 4.09 | 4.10 | eine Welt: der lange Hebel wippt, sein Balken wird hell und trägt das Zitat |
+| 4.10 | 4.11 | Vierteldrehung nach links zur Ausgangswand; sie kommt dunkel herein und geht erst beim Drehen an, während der Saal hinter ihm verlischt; Coxon läuft dabei los (Seitenansicht → Rückenansicht) |
+| 4.11 | 4.12 | die Kamera steigt über die goldene Wand, bis sie nur noch eine Linie im Grundriss ist; ihr Goldboden öffnet sich zu zwei dunklen Räumen |
+| 4.12 | 4.14 | ein Grundriss, eine Fahrt: Raum BUILDING IT mit der Maschine, durch die Tür in Raum SAFETY; dort kippt die Draufsicht zur Seitenansicht vor den Planschrank |
+| 4.14 | 4.15 | der Schrank wächst, bis seine Oberkante eine Straße ist; er springt hinauf, die Becher fallen |
+| 4.15 | 4.16 | Rückzug: die Schubladen kommen als Treppe heraus, NO · GOOD · PLAN, dahinter das Meer der Schränke |
+| 4.16 | 4.17 | das Schild THE PLAN bleibt stehen, alles andere wechselt: vier Goldkanten der Schubladen → vier Schwellen, er springt in die Schublade, sie ist ein Wagen |
+| 4.17 | 4.18 | Fahrt auf dasselbe Schild; als es uns loslässt, sitzt es wieder am Schrank |
+| 4.18 | 4.19 | Sturz in die leere Schublade, ihr gestricheltes Rechteck stellt sich auf → leerer Rahmen an der Museumswand |
+| 4.19 | 4.20 | eine Welt, Seitfahrt zur Tür, über der EXIT angeht |
+| 4.20 | 4.21 | durch diese Tür: der Rahmen rauscht vorbei, das Land dahinter bewegt sich kaum; dieselbe Tür steht noch einmal allein in der Ebene |
+| 4.21 | 4.22 | die Kamera steigt, die Tür kippt um; ihr Rahmen liegt auf der Ebene und ist der Rand des Planblatts, es beginnt zu leuchten |
+| 4.22 | 4.23 | senkrecht über das Blatt, die Nacht fällt auch auf das Papier: aus Hell wird Blaupause, die Linien bleiben, wo sie sind |
+| 4.23 | 4.24 | das Blatt fällt mit allen Filmen weg, das zuletzt gefundene Stück bleibt in der Luft: sein Licht ist das Glas der Laterne, Kappen und Bügel wachsen heraus, deine Hand kommt |
+| 4.24 | 4.25 | das Glas der Laterne wird breit → Knopf SUBSCRIBE |
+| 4.25 | 4.26 | das ganze Bild war ein Ebenenstapel: es kippt weg, hängt auf einer dunklen Bühne und fächert sich auf |
+| 4.26 | 4.27 | die Ebenen schließen sich zu einem flachen Blatt, es ist das erste Blatt eines Buchs und schlägt um |
+| 4.27 | 4.28 | das Buch wird Teil einer Pinnwand, die von unten kommt; der Zettel fährt daneben |
+| 4.28 | 5.01 | die Kamera fährt, wohin der Pfeil zeigt, über den unteren Rand der Pinnwand: der Pfeil → Lichtteppich aus der Tür von oben |
+| 5.01 | 5.02 | ein Kranschwenk über demselben Platz: von senkrecht oben auf Augenhöhe, die Leute kommen auf uns zu und gehen vorbei |
+| 5.02 | 5.03 | auf dem Lichtteppich durch die Tür hinein; was dort leuchtet, ist die Papieruhr |
+| 5.03 | 5.04 | die Kamera verlässt die Halle nach oben, die bernsteinfarbene 12 kommt mit und öffnet sich → Warndreieck über der Straße |
+| 5.04 | 5.05 | eine Straße: auf „or“ reißt das Dreieck zum Stern der Grabbelkiste auf, dann hinunter ins Schaufenster |
+| 5.05 | 5.06 | die Tafel SOLD kommt aus dem Fenster, dreht sich einmal und hängt ihm als ANTHROPIC um den Hals; die Kamera geht mit hinunter in den Park |
+| 5.06 | 5.07 | eine Welt: die Kamera geht mit dem echten Coxon mit, er spannt den Schirm auf |
+| 5.07 | 5.08 | er dreht den Schirm zu uns, bis der Stoff alles bedeckt; seine Speichen laufen in einem Punkt zusammen, dahinter öffnet sich der Flur |
+| 5.08 | 5.09 | der dunkle Bildschirm im Flur öffnet sich zum Clip C5 (`openInto`) |
+| 5.09 | 5.10 | der Clip schrumpft in denselben Bildschirm; der Alarm ist aus, das Licht kommt jetzt aus dem offenen Schaltkasten |
+| 5.10 | 5.11 | an der glühenden Leitung entlang durch die Wand hinaus: sie läuft als Freileitung über das Feld weiter |
+| 5.11 | 5.15 | ein Feld, eine Kamera: Untertasse über den zwei Forschern → nah auf die Ausweise → ihr Koffer EVIDENCE, leer → aus ihm steigen die Zahlen als Ballons → die Nadel an einem davon |
+| 5.15 | 5.16 | der helle Punkt der Nadelspitze bleibt in der Bildmitte, der Himmel zieht weg, vor der Wand ist er Kreide an einer Stange |
+| 5.16 | 5.17 | eine Welt: die Kamera geht an die Scheibe heran; harter Schnitt in die Werbepause bei 594,55 s |
 | 6.01 | 6.02 | Papierband → endloser Vertrag |
 | 6.02 | 6.03 | Vertragszeile → Fußnote |
 | 6.03 | 6.04 | zwei Schwärzungsbalken → Deckelhälften des schwarzen Kastens |
@@ -202,19 +235,88 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 7.09 | 7.10 | leere Buchseite → Schnee vor der Tür |
 | 7.10 | 7.11 | vier Fußspuren → vier Bremsseile |
 | 7.11 | 7.12 | ein Tuch fällt über den Punkt. Endlage für 8.01: Tuch flieder #c9b8d8, Mitte x 960, Oberkante y ≈ 125, Saum y ≈ 915, Breite oben ≈ 450, unten ≈ 550, Lichtellipse darunter; Pendel schwingt mit 1,0 s Periode, Ausschlag 88 px bei y ≈ 645; Grund dunkles Petrol |
-| 7.11 | 8.01 | Punkt unter dem Tuch → Uhr aus Licht |
-| 8.02 | 8.05 | Goldkrug → Sand der Sanduhr |
-| 8.11 | 8.12 | ausgelegtes Flugzeug → Kabinenfenster |
-| 8.17 | 8.18 | Laufbahnen → Bankraster |
-| 8.21 | 8.22 | erhobene Hand → Unterschrift |
-| 8.36 | 8.37 | Förderband → Schienen |
-| 9.05 | 9.11 | Luftschlauch → 50 Wagen |
-| 9.13 | 9.14 | Holzlettern → Gesetzblatt |
-| 9.21 | 9.22 | gerissenes Band → Bremsseil |
-| 9.24 | 9.25 | Sprechring → runder Esstisch |
-| 9.35 | 9.36 | warmer Kartenrand → Pultlampe |
-| 10.08 | 10.09 | Zeichnung → offener Gedankentext |
-| 10.10 | 10.11 | Fingerabdruck-Licht → Licht in der offenen Tür |
+| 7.12 | 8.01 | Werbepause, harter Schnitt bei 777,44 s: dasselbe Tuch in derselben Lage; es fällt, und unter ihm steht statt des Punktes die Uhr aus Licht |
+| 8.01 | 8.02 | die Uhr aus Licht zieht ihre Mitte ein und ist eine Sanduhr; der Boden sinkt, die zwei Simse mit Gehalt und Krug kommen hoch |
+| 8.02 | 8.03 | Fahrt in den fallenden Sand: der goldene Faden wird breit wie eine Tür und ist die helle Tür, aus der er geht; die Körner fliegen als Schnee weiter |
+| 8.03 | 8.04 | die Kamera geht zur Uhr an der Hausecke, bis das Zifferblatt das Bild ist |
+| 8.04 | 8.05 | das goldene Zifferblatt kippt nach hinten und ist die Oberfläche des Sandes; er läuft ab, bis nur die schmale Schicht bleibt |
+| 8.05 | 8.06 | die obere Glashälfte streckt sich gerade → hohe Papierbahn; der Sand läuft unten heraus und verteilt sich als Lichter über die Autobahn |
+| 8.06 | 8.07 | das Blatt bleibt, wo es ist: die Straße kippt unter ihm weg und ist der Fußboden, die Schrift verblasst zu dreißig leeren Tagen |
+| 8.07 | 8.08 | die zehn Blätter bleiben in der Reihe, die Wand dahinter wechselt wie ein Prospekt, die Bodenlinie ist die Kante der Ablage; Blatt um Blatt fliegt hoch, klappt zu und ist ein Buch auf dem Stapel |
+| 8.08 | 8.09 | die zwei Spiegel gehen auf, bis sie ein Fenster sind; zwei Bücher bleiben auf der Fensterbank, die anderen schließen sich zum Topf, aus zehn Jahren Arbeit wächst die Blüte |
+| 8.09 | 8.10 | hinaus durch das Fenster: die Blütenblätter lösen sich, werden im Flug blass und lang, jedes ist ein Stück Leinwand an einem der ersten Flugapparate |
+| 8.10 | 8.11 | der letzte Apparat hebt über unsere Köpfe ab, der Blick geht senkrecht nach unten: sein Schatten im Gras nimmt die Form eines Verkehrsflugzeugs an, Teil um Teil wird hineingelegt |
+| 8.11 | 8.12 | die ausgelegten Teile schließen sich, das Flugzeug hebt vom Hallenboden ab, legt sich am Himmel auf die Seite, eines seiner Kabinenfenster geht vier Sitze breit auf |
+| 8.12 | 8.13 | mit dem Kaffeetropfen hinunter: aus der Kabine, durch die Wolken, durch das Oberlicht der Halle; wo er auf das Papier trifft, geht ihre Lampe an |
+| 8.13 | 8.14 | selbe Halle, ein Bild: das Papier unter der Schraube wächst über den Boden und löscht die Teile, durch das Tor kommt das Leporello der zehn Jahre herein |
+| 8.14 | 8.15 | alle Seiten der zehn Jahre werden in das Licht der Lampe hinaufgezogen; übrig bleibt ein leuchtendes Korn zwischen den Backen seiner Pinzette |
+| 8.15 | 8.16 | die obere Glashälfte rundet sich zur Scheibe hinter dem mittleren Tor, ihre zwei Säulen sind der Torrahmen; die Kamera weicht zurück, es sind fünf Hallen im Schnee |
+| 8.16 | 8.17 | eine Welt: die Kamera geht um das Ende der Reihe herum, die Scheiben rollen aus ihren Toren, jede in die Bahn, die ihr Licht gezeichnet hat; es wird Tag, und es ist ein Start |
+| 8.17 | 8.18 | dasselbe Gitter von weiter oben: die Laufbahnen sind die Reihen der Prüfung, Platte um Platte wird der Hallenboden, die Läufer rollen in die Plätze, um jeden geht das Glas hoch |
+| 8.18 | 8.21 | eine Halle, eine Kamera: der Zettel gleitet heran und sinkt wieder weg, dahinter sitzt der Mensch, der sich meldet |
+| 8.21 | 8.22 | Fahrt zur erhobenen Hand; sie kommt herunter und hat einen Bleistift. Ihr Licht läuft über den Hallenboden, der Boden ist Papier, das Glas sinkt hinein, die Scheiben fallen flach |
+| 8.22 | 8.23 | der Brief, breit wie ein Land, zieht sich zu einem langen Blatt zusammen und stellt sich auf; hinter seiner fernen Kante kommt die Kuppel hoch, unter deren Deckel er rutscht |
+| 8.23 | 8.24 | die Hände lassen los, der Deckel fliegt weg, der Topf fährt hinunter wie eine Bühne: nur der Hebel bleibt, hinter ihm steht das erste der großen Räder, über die sein Seil läuft |
+| 8.24 | 8.25 | rückwärts aus dem Tor der eigenen Industrie und über die Köpfe des Zuges; die sieben Räder kommen mit, jedes wird auf einem Stock aufgefangen |
+| 8.25 | 8.26 | der Zug ist ein Video in deiner Hand: das Telefon schließt sich um die Straße und legt sich auf den Nachttisch; die Scheibe über ihrem Tor ist die Assistentin, ihre Schilder sind der Chat |
+| 8.26 | 8.27 | die Lampe am Bett wird die Morgensonne, ihr Licht öffnet den Park; dein Telefon dreht sich quer und ist der Bildschirm der Kamera |
+| 8.27 | 8.28 | der Bildschirm der Kamera, in dem er schon auf der Bank sitzt, öffnet sich zum Clip C6 (`openInto`) |
+| 8.28 | 8.29 | der Clip schrumpft in dein quer gehaltenes Telefon (`setClipOut`), das Bremsseil löst sich davon |
+| 8.29 | 8.30 | das Telefon sinkt, die Gartentür schiebt sich auf, wir gehen hindurch zu ihm auf die Schaukel |
+| 8.30 | 8.31 | die Kamera läuft am alten Baum vorbei, hinter seinem Stamm beginnt der Laden; das Bremsseil, das hinter dem Stamm hervorkommt, zieht die Kurbel der Kasse. Der Laden liegt im Dunkeln, nur das Seil leuchtet; das Licht geht an, wenn wir ankommen |
+| 8.31 | 8.32 | die Lade hört nicht auf herauszukommen: sie ist das Förderband. Die Kamera fährt auf ihrer Stirnseite in die Nacht hinaus, die Kasse bleibt am fernen Ende, wo die Maschine steht |
+| 8.32 | 8.33 | eine Einstellung: die Kamera geht an der Schlange entlang, vom Fläschchen bis zu dir |
+| 8.33 | 8.34 | die Kamera geht an der Schlange weiter, die Nacht wird heller; die hinteren Wartenden haben ein Seil aufgehoben und ziehen |
+| 8.34 | 8.36 | eine Einstellung: die Kamera folgt dem Seil am Fläschchen vorbei bis zu ihm, dabei wird es Morgen |
+| 8.36 | 8.37 | die Kamera tritt hinter ihn und schaut das Band entlang in die Sonne: das Förderband sinkt auf den Boden und ist ein Gleis, die Sonne an seinem Ende der Scheinwerfer einer Lokomotive |
+| 8.37 | 9.01 | Werbepause, harter Schnitt bei 933,07 s, Formreim Schienen. Endlage: Gleis genau in der Mitte der Kamera, Fluchtpunkt x 900 / Horizont y 588, Augenhöhe 0,95 m, halbe Spur 0,75 m (`stage({ x: 0, h: .95, d: 2.4, yh: 588, cx: 900, f: 1700 })`), Masten bei X −3,4 |
+| 9.01 | 9.02 | die Kamera geht in den Rücken des Farmers: die Nadelstreifen der Weste sind die Planken eines Güterwagens, die Rückennaht ist der Lichtspalt zwischen zwei Wagen, die Kamera sinkt an der Wand herab |
+| 9.02 | 9.03 | gerade zurück aus der Lücke; der Farmer verschwindet hinter dem Wagen, der Zug fährt, wir laufen neben ihm |
+| 9.03 | 9.04 | Fall auf den Zug, die Wagenwand füllt das Bild, in der Bewegung dieselbe Bretterwand, Schwenk in die Flucht des Zuges (Treffer-Schnitt bei 951,885 s, der einzige im Teil). Beim Aufziehen auf den ganzen Zug schmelzen die drei Feinheiten der Wagen ineinander, nichts schaltet um |
+| 9.04 | 9.05 | das Maßband schnappt dem Zug hinterher, die Kamera steigt über beide Schienen und legt sich auf der anderen Seite ins Gleisbett, dort überholt uns der Personenzug |
+| 9.05 | 9.06 | der Luftschlauch strafft sich und ist die Kante des Viadukts |
+| 9.06 | 9.07 | die Tafel TOO EXPENSIVE fällt mit in die Scheune und ist der Sargdeckel; der Schlauch ist vorher in sein Rohr zurückgeschlüpft |
+| 9.07 | 9.08 | die Scheune schrumpft in die Heubodenluke, davor steht der Postwagen |
+| 9.08 | 9.09 | ein Brief fliegt auf uns zu und füllt das Bild; der Strich, den die Feder zieht, zerfällt in Punkte und Striche, das Papier wird schmal und ist der Streifen des Telegrafen |
+| 9.09 | 9.10 | der Streifen wird straff und ist die Schiene |
+| 9.10 | 9.11 | dieselbe Einstellung, die Kamera steigt von der Kupplung über den ganzen Zug |
+| 9.11 | 9.12 | Kran herunter zu dem Mann neben der Lok |
+| 9.12 | 9.13 | er reißt den Hut hoch und lässt ihn los: der Hut überschlägt sich im Abendhimmel (erst von der Seite, dann kippt er auf die Oberseite) und landet neben dem Setzkasten, der von unten kommt |
+| 9.13 | 9.14 | ein blasser Druckbogen legt sich über die Lettern; die Kamera geht zurück, er liegt auf dem Schreibtisch des Präsidenten, erst auf dem ruhenden Blatt druckt sich 1893 ein |
+| 9.14 | 9.15 | das Gesetzblatt richtet sich auf, der Zug kommt aus einem Tunnel in ihm, dahinter liegt die Prärie |
+| 9.15 | 9.16 | dieselbe Fahrt |
+| 9.16 | 9.17 | der Zug verläuft zu Streifen, sie sind die Maserung des Bretts am Zaun |
+| 9.17 | 9.18 | die Filmseite reißt sich vom Nagel, füllt das Bild und fliegt über deinen Kopf in deine Hand |
+| 9.18 | 9.19 | dieselbe Fahrt, der Schnellzug fährt ein |
+| 9.19 | 9.20 | durch das Zugfenster auf den Platz |
+| 9.20 | 9.21 | dieselbe Fahrt, Kran |
+| 9.21 | 9.22 | das FOR-LIFE-Band reißt quer durch, das lose Ende rollt sich ein und schlägt hoch, die Kamera folgt ihm über das Dach in den Himmel; hängend ist es der Bremsbalken über den fünf Rädern, die von unten ins Bild rollen |
+| 9.22 | 9.23 | das Licht des mittleren Rads geht aus, die Kamera fährt hinein (Rad und Saal wechseln weich, solange beide Bilder gleich sind), das Rad legt sich hin: seine acht Ringe sind die Bankreihen des Saals, die Leute kommen dahinter hoch, der Tisch mit dem Gesetzblatt schiebt sich von unten herein |
+| 9.23 | 9.24 | dieselbe Fahrt, du stehst am Pult |
+| 9.24 | 9.25 | dein Sprechring legt sich hin und ist der Rand des runden Esstischs, du setzt dich |
+| 9.25 | 9.27 | derselbe Abend, das Schattentheater läuft weiter (9.26 lachen und vorbeugen); die Unterarme liegen bis zum Tisch, jede Schattenfigur sinkt hinter ihre Leute, bevor die nächste aufsteht |
+| 9.27 | 9.28 | eine Kamera: an deiner Schulter vorbei von der Wand hinunter auf den Tisch, die Freunde werden unscharf, das Goldglas am Rand ist so hoch wie das Bild, auf „million“ dreht sich sein Preisschild um |
+| 9.28 | 9.29 | es wird Nacht um den Salzfaden, er ist der Lichtspalt zwischen zwei Türflügeln; die Flügel gehen auf, die Tür ist dabei nie leer |
+| 9.29 | 9.31 | dieselbe Fahrt nach vorn; die aufgehende Scheibe schiebt IS IT TRUE? aus dem Bild (9.30) und dreht dir den Rücken zu; du trittst dabei klein hinter der mittleren Tür hervor; in 9.31 geht sie hinter dem Horizont unter, der Strom der vielen Scheiben kommt von vorn an der Kamera vorbei |
+| 9.31 | 9.32 | die goldene Scheibe verliert ihre Ringe (Gold auf Gold) und ist die Sonne hinter dem Hügel, die übrigen drehen sich auf die Kante und sind weg |
+| 9.32 | 9.35 | eine Fahrt den Hügel hinunter bis an den Karton; zu 9.35 erst seitlich am ersten Mann vorbei, dann an den zweiten heran |
+| 9.35 | 9.36 | das goldene Band HEAR THEM OUT füllt das Bild und ist der Kopf der Lampe (Gold auf Gold, nichts blendet über) |
+| 9.36 | 9.37 | die Kamera zieht sich durch das Fenster eines Hauses zurück, der Clip C3 wächst aus dem Fenster (`openInto`) |
+| 9.37 | 9.38 | der Clip schließt sich in das Schild, das sie hochhält (`setClipOut`) |
+| 9.38 | 9.41 | eine Fahrt über den Plan; beim Schwenk liegt Morgendunst über der fernen Hälfte, alles auf deinem Feld steht klar davor |
+| 9.41 | 9.42 | der Lichtkreis der Lampe hebt sich als Knopf SUBSCRIBE aus dem Plan, richtet sich auf und ist das Schild über dem Papiertheater |
+| 9.42 | 9.43 | das Schild bleibt am Rahmen hängen, der Deckel steigt aus dem Boden und schließt sich über der Bühne: das Papiertheater ist ein Heft |
+| 9.43 | 9.44 | das Heft legt sich hin, darunter liegt der erste Kommentar |
+| 9.44 | 10.01 | die Kamera taucht in den goldenen Nadelkopf, bis nur Gold da ist: er ist die goldene Kugel in der Halle, auf ihr glühen die Ringe der Scheibe auf, von ihr zurück durch die offene Tür |
+| 10.01 | 10.03 | dieselbe Fahrt an der Seite entlang |
+| 10.03 | 10.04 | die übrigen Zeilen treten zurück, die Zeile in Amber bleibt stehen (Papier auf Papier), dann kommen die Risskanten von außen herein: die Seite ist das Blatt in ihrer Hand |
+| 10.04 | 10.05 | der Hebel zieht das Seil, die Kamera fliegt mit ihm durchs Fenster auf die Bahn |
+| 10.05 | 10.06 | eine Fahrt: das Schild LAW löst sich, taumelt und liegt als Teller auf ihrem Tisch, die Kamera fährt dabei rückwärts durch ihre Haustür; draußen fallen die Seile, die Räder rollen aus |
+| 10.06 | 10.07 | hinaus zum Zweig, an ihm vergeht ein Jahr, zurück durch dein Fenster; die Kamera fährt dicht an dir vorbei, du kommst vom linken Rand ins Bild |
+| 10.07 | 10.08 | du drehst dich um, der Arm schwingt das Telefon seitlich hoch, aus seinem Bild wächst die Röntgenscheibe über deinen Rücken |
+| 10.08 | 10.09 | die Scheibe ist das Bild im aufrechten Telefon, dahinter klappt die Gedankenseite auf (Zeichnung → offener Gedankentext) |
+| 10.09 | 10.10 | das Tuch liegt als Haufen am Boden, Fahrt auf den Fingerabdruck in Amber neben der Zeile |
+| 10.10 | 10.11 | der innerste Bogen des Fingerabdrucks ist die Tür, die anderen Linien verblassen: Flug hindurch, dann zurück in den Saal, sie steht offen |
 
 ### Nähte und Flackern (gilt für jeden Übergang, geprüft in Hook und Teil 1 bis 3)
 
@@ -238,6 +340,54 @@ Die Kamera ist beim Zeilenbeginn 1.01 (73,63 s) noch in Bewegung und kommt 0,5 s
 Endlage: s = 1,76, x = 960, Zeile 7 („no, that is not right yet“) steht fertig geschrieben auf Bildhöhe y ≈ 560, darunter ist die Bahn leer: Zeile 8 gehört 1.01
 (y ≈ 735, Zeilenabstand 176 px). Danach steigt die Kamera 26 px in 3 s; braucht 1.01 mehr Zeilen, muss sie schneller steigen (y > 885 bleibt frei).
 Schrift der Bahn: `BIG` (`xh` 34, `pitch` 100, `left` −436, Text über `bigText(i)`); eigene Zeilen über `text: (i) => …`.
+
+### Teil 8: Abweichungen vom Bildplan (`docs/shots.md`), jeweils weil das Bild den Satz so auch ohne Ton zeigt
+
+- **8.04** Die Zeile legt sich in die Zeit, die der Zeiger beim Zurückgehen freigibt; er läuft dem letzten Wort voraus. **8.05** ist dieselbe Uhr, gekippt.
+- **8.02** Goldplatten und Krug zerfallen beim Kippen zu Sand, beide Strahlen fallen in dasselbe Glas. **8.07** Das Blatt geht wie eine Ziehharmonika auf: die Maschine zieht am Ende, jede Seite wächst aus der Kante der vorigen.
+- **8.12** Flugzeug von außen, aufgeschnitten auf vier Sitze: „we“ trägt Orange. **8.13** heißt SOMETHING TO LOOK AT (Wortlaut des Satzes), TIME TO LOOK steht als Licht am Hallentor.
+- **8.15** Die Sanduhr steht riesig vor der Stadt, der Mann auf der Leiter trägt Petrol. **8.16** Fünf Hallen ohne Namen, zwei stehen still, WEEKS, REASON UNKNOWN. **8.17** Die Läufer sind die Scheiben selbst.
+- **8.19/8.20** Der Zettel trägt das ganze Zitat mit Absender ONE OF THE AGENTS. **8.21** Es meldet sich ein Mensch zwischen den Scheiben, deren Rand sich in seinem Licht golden färbt.
+- **8.22** Kein Zähler: 1.386 Namen (63 × 22) stehen wirklich auf dem Papier, dahinter MORE THAN 1,300 als stehende Zahl, SINCE JULY. Auf „companies like these“ bekommt jeder Name ein kleines Scheiben-Siegel.
+- **8.23** Erst Nadelstreifen (US-Regierung) und ein Ärmel der Unterzeichner, auf „together with other countries“ vier Ärmel aus anderen Stoffen. **8.24** Eine Person legt den Hebel um, sieben Räder stehen gleichzeitig.
+- **8.25** Auf den Rücken der Demonstrierenden das Scheiben-Zeichen ihrer eigenen Firmen; sieben Schilder sind die Räder aus 8.24. Die Bremsbacke sitzt seitlich am Rad (oben sah sie aus wie eine Augenbraue).
+- **8.26** Das Bremsseil liegt schon um dein Telefon und zieht. **8.27** Bank von vorn, die Kamera geht um ihn herum: auf „left the million dollars“ kommt hinter seinem Karton der Goldkrug zum Vorschein, den er stehen ließ. Er wird gefilmt, der Clip beginnt im Bildschirm der Kamera, gleicher Ausschnitt. **8.29** Telefon quer in beiden Händen, die alte Frage MY BACK HURTS (1.09) rutscht samt Antwort hoch, darunter tippen die Daumen MY BACK AGAIN.
+- **8.30** Er sitzt auf der Schaukel seiner Kindheit zwischen seinen Eltern, volles Zitat, auf „old“ wird das Laub golden. **8.31** Schild NOT FREE; die Summe bleibt auf Fragezeichen stehen, weil der Satz keine Zahl nennt.
+- **8.32/8.33** Eine Einstellung bei Nacht: Maschine, Band, Bremshebel, lange Schlange; auf „yours“ dreht sich der Kopf im orangen Mantel zu uns. **8.34 bis 8.36** Eine Einstellung bis zum Sonnenaufgang: Tauziehen um dasselbe Fläschchen, er hält sein Seil um einen Poller.
+- **8.37** Eine Lokomotive auf „anyone“, sieben auf „whole industry“.
+
+### Teil 9 und 10: Abweichungen vom Bildplan (`docs/shots.md`), jeweils weil das Bild den Satz so auch ohne Ton zeigt
+
+- **9.03** Der Zug fährt über eine Holzbrücke, man sieht die Tiefe unter den Männern; auf „every“ zieht die Kamera auf, jeder Wagen hat seinen Mann am Rad. **9.04** Ein Maßband am letzten Wagen misst den Bremsweg. **9.05** Aus Radhöhe. **9.06** Unter dem Viadukt.
+- **9.07** Sarg und Baumstamm mit 9¾ Ringen: ALMOST 10 YEARS. **9.08** Säcke mit U.S. MAIL, ein Brief fliegt auf uns zu. **9.09** RAILROAD MANAGERS als Tafel, der Streifen läuft davor.
+- **9.10** Der Bremser auf dem Dach wird abgeworfen und landet im Heu, er steht wieder auf und winkt. **9.11** Freie Kamera in Metern, Schienen mit Schwellen in echter Perspektive; die Wagen bleiben auf einen Schlag stehen. BEFORE und LESS THAN A FIFTH als zwei Balken mit gleicher Nulllinie (830 m und 145 m, gezeichnet ohne Meterzahl).
+- **9.13** Setzkasten mit Messingschild. **9.14** Ein Präsident unterschreibt (kein Gesicht), Coffin steht klein am Zaun; der Bogen trägt LAW und 1893.
+- **9.17** Das Brett hat für jedes Jahr dieselbe Länge (160 px, 9,72 Jahre). Darunter die Filmseite mit 12 Kerben: genau ein Jahr.
+- **9.20/9.21** Ein Platz, eine Kamera: Tage 1 bis 6, das FOR-LIFE-Band reißt nach 6 DAYS. **9.22** Neun Menschen springen zusammen auf den Balken, auf „together“ stehen alle fünf Räder.
+- **9.23** Die Abgeordneten zucken mit den Schultern, NEVER HEARD OF IT steht auf dem leeren Gesetzblatt. **9.24** Du stehst am Pult (orange).
+- **9.25 bis 9.28** Salzfläschchen und Serviette stehen den ganzen Abend vorn auf dem Tisch; in 9.28 wird aus ihnen die Sanduhr und das erste Stück Plan. Die Öllampe ist das eine Licht des Abends.
+- **9.29 bis 9.32, 9.38** Schatten am Boden haben die Form der Leute (Beine, Mantel, Kopf), das Türlicht nimmt mit dem Abstand zur Tür ab. **9.29** Drei Türen stehen frei auf der Ebene, ihre Flügel gehen aus dem Lichtspalt auf. **9.30** Die Scheibe geht wie ein Mond auf und dreht dir den Rücken zu. **9.31** Der Strom der Scheiben teilt sich um die goldene.
+- **9.32** N*: Sie kommen mit Kartons über einen Hügel, die Köpfe zuerst. Coxon gelb, Kokotajlo violett, die anderen in Tagesfarben ohne Namen. **9.34** Das Feld „cost“ bleibt leer.
+- **9.36** Die drei Punkte der Seite werden wieder Zeilen, dann Hausfront im Morgenlicht mit einem 16:9-Fenster. **9.39** Drei Filmstreifen zeichnen den fehlenden Teil wie Stifte.
+- **9.40 bis 9.44** Gegenstück zu 4.24 bis 4.28 mit eigenen Bildern: Lampe auf dem Plan, Lichtkreis = SUBSCRIBE, Papiertheater mit dem Güterzug, Heft SOON, erster Kommentar mit goldener Nadel.
+- **10.01** Die Tür aus dem Hook von innen, offen, mit Sonne; die Frau in Rosa (`HER`) führt durch das Kapitel. **10.02** Sie hakt die Monate 13 bis 19 ab. **10.03** „better hide this step“ steht in Amber: genau die Zeile, die man sonst nicht gesehen hätte.
+- **10.05** Fünf Räder an fünf Seilen eines Schilds LAW, keine Firmennamen. **10.08** Röntgenscheibe mit sechs Beschriftungen. **10.09** Dieselbe Seite wie 1.10, das Tuch fällt herunter.
+- **10.11** Ihr Weg nach Hause durch die offene Tür. Ab 1162 s fast ruhig bis zum Filmende; x 110–720 und 1200–1810, y 260–610 bleiben leere Wand (Endkarten).
+
+### Teil 4 und 5: Abweichungen vom Bildplan (`docs/shots.md`)
+
+Der Satz bleibt, das Motiv ist genauer, reicher oder wäre sonst schon verbraucht gewesen (Münzstapel, leerer Stuhl, Wochenleiste, Kittel am Haken, Lupe, Kompass).
+
+- **4.02** Über jedem der Leute vor der Glasfront steht dieselbe Denkblase, ein brennendes Haus mit Fragezeichen; „du“ in Orange. **4.04/4.05** Pedalraum in Riesengröße: auf der Bremse steht niemand, auf dem anderen Pedal ein Schuh, darunter der Goldkrug statt Münzstapeln.
+- **4.06** Steinblock MORTGAGE auf dem Dach zerspringt, MONTH 1 und MONTH 2 gehen als Monde hinter den Hügeln auf. **4.07** Veranda, an dir wachsen Nest, Ranken und Schnecke. **4.08** zwei Gewichte am Stuhl, Gold und Herz.
+- **4.09** das Herz liegt auf dem Hebel. **4.15** sieben Becher M bis S auf der Schrankkante, ONE WEEK. **4.16** Schubladentreppe NO · GOOD · PLAN, dahinter gehen alle anderen Schränke mit auf.
+- **4.17** die Schublade ist ein Wagen mit fünf Leuten, das Gleis bricht vor uns ab. **4.18** Karton und Goldkrug auf dem Schrank, er zieht die leere Schublade für uns heraus und geht mit dem Karton.
+- **4.19** Museumssaal voller Vitrinen mit allem, was wir gesehen haben, nur der Rahmen THE PLAN ist leer. **4.20/4.21** die EXIT-Tür desselben Saals steht danach allein in der Ebene THE FUTURE.
+- **4.26** hängende Ebenen SKY · HILLS · PEOPLE · LIGHT auf einer Bühne. **4.27** Buch mit SOON. **4.28** Zettel an der Pinnwand zwischen dunklen Kommentarzetteln.
+- **5.02** ein Platz statt dreier Schnitte: die drei Namen an den Häusern, zehn Leute mit Kartons, 10 am Himmel, die Gründe auf dem Lichtteppich. **5.05** Schaufenster mit Drehtafel statt Fünfziger-Plakat.
+- **5.06** der andere Coxon, der wirbt, wartet mit Schild auf der Bank, bis der Krug aufgeht; der echte ist schon gegangen. **5.07** Schirm bei klarem Himmel statt Kompass.
+- **5.08/5.10** Flur mit Alarmlicht FIRE, er fühlt die kühle Wand. Danach prüft jemand in Ruhe den Schaltkasten, die anderen gehen zum EXIT, er bleibt stehen. **5.12** Ausweise SCIENTIST, er trägt denselben. **5.13** offener Koffer EVIDENCE mit leeren Mulden.
+- **5.14** die Zahlen sind Ballons aus dem leeren Koffer. **5.16** Kreide an einer langen Stange, die Wand sinkt in der Linie weg. Narayanan trägt Graphit (Export `NARA` in `lib/s5_parts.mjs`), Blau gehört Christiano.
 
 ## Werbepausen (harter Schnitt genau an der Marke, mit Formreim)
 
