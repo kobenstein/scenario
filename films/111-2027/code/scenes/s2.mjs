@@ -3,6 +3,7 @@ import { answerPicture, augustPicture, bulbsPicture, juneFirst, windowIsTheBulb,
 import { cabinetPicture, glassCloses } from '../lib/s2_cabinet.mjs';
 import { flight } from '../lib/s2_closed.mjs';
 import { crowdPicture, lettersRunOut } from '../lib/s2_crowd.mjs';
+import { deskPicture, ringsPicture, roadIsADesk, shadowIsTheNight } from '../lib/s2_desk.mjs';
 import { dust, mirrorIsTheMachine } from '../lib/s2_dust.mjs';
 import { meadowPicture, tapeFliesOff } from '../lib/s2_meadow.mjs';
 import { downToThePebble } from '../lib/s2_pebble.mjs';
@@ -59,5 +60,7 @@ export default () => [
   { id: '2.33', draw: meadowPicture },
   { id: '2.34', draw: meadowPicture, out: sheetLandsHere },
   { id: '2.35', draw: podiumPicture, out: coneOpens }, // 2.36 is the real film of Marty Makary
-  { id: '2.37', pre: 0.76, draw: roadPicture, fromClip: frameIsARoad },
+  { id: '2.37', pre: 0.76, draw: roadPicture, fromClip: frameIsARoad, out: roadIsADesk },
+  { id: '2.38', draw: deskPicture, out: shadowIsTheNight },
+  { id: '2.39', draw: ringsPicture },
 ];

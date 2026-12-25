@@ -206,8 +206,8 @@ const lab = () => art('lab on the hill', 190, 170, (c) => {
   form(c, (q) => q.arc(-18, -46, 30, 0, TURN), '#2a2464');
   form(c, (q) => q.arc(-18, -46, 25, 0, TURN), '#8fe6ff', sh(-44, -20, -10, -60, '#0f7f9f', 0.8));
 }, 2);
-/** Your house at the other end, a light in its round window */
-const yourHouse = () => art('house at the end of the road', 190, 190, (c) => {
+/** Your house at the other end, a light in its round window: 190 units wide and high, its foot 12 units above the lower edge */
+export const yourHouse = () => art('house at the end of the road', 190, 190, (c) => {
   c.translate(95, 178);
   form(c, (q) => q.rect(22, -140, 18, 46), '#6a5ab0', sh(42, 0, 24, 0, '#2a2464', 0.8));
   form(c, [[-56, 2], [-56, -66], [0, -116], [56, -66], [56, 2]], '#e9dfe0', sh(60, 0, 0, 0, '#7d6cb4', 0.9), sh(0, 6, 0, -40, '#8a7abf', 0.5), sh(-60, 0, -20, 0, '#fff4dc', 0.8));
@@ -272,7 +272,7 @@ function lampLight(ctx, t, q, grown) {
 
 const VAN = { w: 156, h: 112 };
 /** A small delivery van that drives to the right, 150 units long, its wheels at (0, 0). In its round window stands the medicine */
-const vanPicture = () => art('van with a medicine', VAN.w, VAN.h, (c) => {
+const drawVan = (c) => {
   c.translate(VAN.w / 2, VAN.h - 12);
   form(c, (q) => q.ellipse(0, 3, 72, 7, 0, 0, TURN), rgba('#0c0b2c', 0.45));
   form(c, (q) => blob(q, [[24, -10, 1], [24, -74, 1], [48, -72], [62, -44], [72, -36], [74, -10, 1]], { k: 0.4 }), '#efe6d6', sh(80, 0, 40, -20, '#8a7abf', 0.9), sh(0, -2, 0, -34, '#7a6cb4', 0.7));
@@ -288,7 +288,34 @@ const vanPicture = () => art('van with a medicine', VAN.w, VAN.h, (c) => {
     form(c, (q) => q.arc(x, -9, 16, 0, TURN), '#17143f', sh(x - 14, -24, x, -10, '#6d62ab', 0.7));
     form(c, (q) => q.arc(x, -9, 6.5, 0, TURN), '#c9c2e4', sh(x + 6, -2, x - 3, -11, '#6d62ab', 0.8));
   }
-}, 2);
+};
+const vanPicture = () => art('van with a medicine', VAN.w, VAN.h, drawVan, 2);
+/** The van that is caught in the grey part, once more: a passage lays something over the road and needs it on top. dark 0..1 = how far it has gone into the night. Same place as in the picture */
+export function vanThatWaits(ctx, dark) {
+  const step = Math.round(12 * dark) / 12;
+  const picture = art(`van in the dark ${step}`, VAN.w, VAN.h, (c) => {
+    c.save();
+    drawVan(c);
+    c.restore();
+    c.globalCompositeOperation = 'saturation';
+    c.fillStyle = 'rgb(122,122,134)';
+    c.fillRect(0, 0, VAN.w, VAN.h);
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = rgba('#0c0d38', 0.86 * step);
+    c.fillRect(0, 0, VAN.w, VAN.h);
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(vanPicture(), 0, 0, VAN.w, VAN.h);
+    c.globalCompositeOperation = 'source-over';
+  }, 5);
+  const [[x, y], [ax, ay], [bx, by]] = [WAY[176], WAY[169], WAY[184]];
+  const [angle, wide] = [Math.atan2(by - ay, bx - ax), wideAt(y)];
+  const size = (1.06 * wide) / 100;
+  ctx.save();
+  ctx.translate(x - 0.2 * wide * Math.sin(angle), y + 0.2 * wide * Math.cos(angle));
+  ctx.rotate(angle);
+  ctx.drawImage(picture, (-VAN.w / 2) * size, (12 - VAN.h) * size, VAN.w * size, VAN.h * size);
+  ctx.restore();
+}
 /** [part of the road it comes from, when, part where it stops, when]. The first one is caught in the grey part, two wait before it, and one has been through already and brings its medicine home */
 const vansOf = (q) => [
   [104, q.a - 1.1, 176, q.dead + 0.95], [40, q.a - 1, 97, q.patient + 0.2], [-8, q.a - 0.6, 70, q.nothing + 0.2], [290, q.a - 1.4, 388, q.tested + 0.3],
