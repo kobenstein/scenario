@@ -92,7 +92,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.
 - Unter 250 ms je Bild in 1080p.
 - **Speicher:** Ein Programm, das Filmbilder zeichnet, braucht bis 3,5 GB in voller Größe und 1,9 GB in halber. Es arbeiten zwei Agenten auf dem Rechner, also bei dir nie mehr als zwei solche Programme gleichzeitig, `--jobs 2` zählt als zwei. Was länger als zwei Minuten dauert, in Stücken im Hintergrund. Beende nur Programme, die du selbst gestartet hast.
-- **Code entsteht mit Write und Edit**, nicht mit Skripten, die Szenen erzeugen oder umschreiben. Lange reine Zahlenlisten kommen nach `data/`. Die Modell-Sperre prüft das.
+- **Code entsteht mit Write und Edit**, nicht mit Skripten, die Szenen erzeugen oder umschreiben. Lange reine Zahlenlisten kommen nach `data/`. Die Modell-Sperre prüft das: Jedes Stück Code muss einmal am Stück geschrieben worden sein. Darum Dateien mit Write anlegen und beim Edit die Zeile davor und danach mit in `new_string` nehmen, bei größeren Umbauten gleich die ganze Funktion. Nichts per `sed` oder Skript umbenennen.
 - Nichts ins Netz schreiben, nichts einchecken, keine weiteren Agenten starten. Die Dateien `skript-v6.md`, `kritik-0-fassung-v6.md`, alte `vo-*` und `umbau/` nicht öffnen.
 
 ## Ablauf
