@@ -79,12 +79,12 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | H.13 | H.14 | Der Sitz mit der Ampulle wird klein, das Dach schließt sich, das Flugzeug zieht uns voraus die Landebahn entlang und muss durchstarten. Die Kamera schaut ihm erst nach und sinkt dabei bis fast auf den Boden |
 | H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Ende, dort steht der Schalter |
 | H.16 | H.17 | Der dunkle Spalt zwischen den Kupferbacken wird der Schlitz im Deckel des Holzkastens: gleicher Ort, gleiche Größe, gleiche Drehung, die Kamera ruht in dem Moment, nur die Drehung läuft weiter |
-| H.17 | 1.01 | Hinter dem Kasten läuft die Turbine des Büros weiter, die Zettel strömen heraus, legen sich als Kranz um sie und werden das Wasser auf dem Mühlrad |
+| H.17 | 1.01 | Hinter dem Kasten läuft die Turbine des Büros weiter, rund hundert große Blätter gleiten heraus, legen sich gemeinsam als ruhiger Kranz um sie und werden das Wasser auf dem Mühlrad |
 | 1.01 | 1.02 | Das Mühlrad bleibt stehen und ist ein leerer Jahresring |
 | 1.02 | 1.03 | Der Ring wird der Lichtkreis der Kartenlampe |
 | 1.03 | 1.04 | Die Kamera steigt über seine Schulter senkrecht über den Tisch, der Lichtkreis bleibt stehen |
 | 1.05 | 1.06 | Die Kamera sinkt von der Decke auf Tischhöhe, eine Karte steht aus dem Filz auf, dreht uns ihr Gesicht zu und ist eine von fünf in seiner Hand |
-| 1.06 | 1.07 | Die Lampe hinter den Karten vervielfacht sich bis zum Horizont |
+| 1.06 | 1.07 | Der Tisch mit dem Spieler geht in den Nebel, bis nichts mehr von ihm da ist, und durch den Nebel kommen die Lampen, eine nach der anderen bis zum Horizont |
 | 1.07 | 1.08 | Wir fliegen die Lampenreihe entlang, die letzte Lampe hängt über seinem Schreibtisch, und hinter dem Fenster liegt eine verschneite Straße |
 | 1.08 | 1.09 | Das Licht geht aus, vom Raum bleibt nur der Rand der Scheibe |
 | 1.09 | 1.10 | Die Kamera fährt rückwärts durch die Tür, die der Luftzug der neuen Scheibe aufdrückt, und steht in der Abstellkammer |
@@ -95,9 +95,9 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 1.18 | 1.19 | Das vorderste Landelicht wird die Sonne, eine Welle aus Tageslicht mit körniger Kante läuft über den Schnee, und wo das Licht war, dreht der Propeller des ersten Bannerflugzeugs |
 | 1.22 | 1.23 | Aus dem Ende des Tuchs quillt Rauch und wird Schrift |
 | 1.24 | 1.25 | Die Kamera folgt der Rauchspur hinunter bis zur Hand, die sie schreibt |
-| 1.27 | 1.28 | Wir fahren rückwärts durch ein Fenster, das Fragezeichen fließt auf eine Drehscheibe und ist Ton |
+| 1.27 | 1.28 | Wir fahren rückwärts durch ein Fenster, das Fragezeichen fließt auf eine Drehscheibe und ist Ton. Clarks Name verblasst, sobald das Fenster klein wird |
 | 1.28 | 1.29 | Die Kamera fährt seitlich durch die Wand, die Mitte der neuen Scheibe öffnet sich, sie rastet als Ring vom letzten Jahr in den Hallenboden ein, davor gleitet die Schiene des Messschiebers ins Bild |
-| 1.31 | 1.32 | Die Prüfer ziehen den Schieber heraus, Clark steigt in seinen Ring und ist der Schatten hinter dem runden Fenster seines Hauses |
+| 1.31 | 1.32 | In der Halle gehen die Lampen aus, vom Ring aus läuft das Kerzenlicht über die Bretter seines Hauses, Clark ist der Schatten hinter dem runden Fenster |
 | 1.33 | 1.34 | Eines der neun Flugzeuge zieht dicht an uns vorbei |
 | 1.34 | 1.35 | Durch das vierte Fenster, APRIL, hinein: Dahinter liegt der Hörsaal |
 | 1.36 | 1.37 | Die Buchstaben drehen sich in die Tiefe und schweben über den Reihen, unter ihnen sitzen Menschen |
@@ -138,22 +138,22 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 3.04 | 3.05 | Die Landschaft sinkt wie eine Theaterkulisse, die Krümmung des Tals ist der Rand der Kuppel |
 | 3.07 | 3.08 | Die Gipskuppel ist der Kopf des Bolzens, die Hand setzt die Messuhr auf |
 | 3.08 | 3.09 | Hinein in die Messuhr, drei Stahlringe schieben sich unter ihr hervor, ihre Striche sind die Bolzen |
-| 3.09 | 3.10 | Der zwölfte goldene Bolzen wird die Stirnlampe |
+| 3.09 | 3.10 | Der zwölfte goldene Bolzen wird die Stirnlampe, sie kommt erst mit dem Wort „crew“ |
 | 3.10 | 3.11 | Der echte Film geht aus dem umgedrehten Helm auf |
-| 3.11 | 3.12 | Der echte Film schließt sich in den Helm, dieselbe Gestalt hält ihn |
+| 3.11 | 3.12 | Der echte Film schließt sich rund in die Öffnung des Helms und geht mit dessen Licht aus, dieselbe Gestalt hält ihn |
 | 3.12 | 3.13 | Rückwärts aus dem Rohr, seine Mündung ist der Einlass des Triebwerks |
-| 3.13 | 3.14 | Das Licht des Flugzeugs fällt auf das Feld und auf alle, die dort stehen |
+| 3.13 | 3.14 | Das Licht unter dem Flugzeug klappt auf wie ein Fächer, dann zieht das Flugzeug nach oben hinaus und nimmt es mit |
 | 3.14 | 3.15 | Die Kamera sinkt zwischen den Leuten bis auf den Boden |
 | 3.15 | 3.16 | Das Licht geht als Front durchs Bild und lässt Farbe zurück |
 | 3.18 | 3.19 | Die Tischplatte fällt weg, die Nadel bleibt und ist der Stiel des Hammers |
 | 3.20 | 3.21 | Die Holzscheibe BOLTS dreht sich zu uns und ist der Propeller, aus Nacht wird Morgen |
-| 3.21 | 3.22 | Das Rad rollt durch eine Nebelbank, verliert den Reifen und ist die Scheibe |
+| 3.21 | 3.22 | Das Rad rollt vor einer Nebelbank aus runden Ballen her und wird die Scheibe |
 | 3.23 | 3.24 | Der goldene Rahmen des Namensschilds öffnet sich auf den Rücken eines Hemds |
 | 3.26 | 3.27 | Das O von NO geht auf und ist die Scheibe im dunklen Laden |
 | 3.27 | 3.28 | Einmal um die Scheibe herum, hinter ihr der geschlossene Rollladen |
 | 3.28 | 3.29 | Um die Ecke des Raums, der Lichtstreifen wird das Passwortfeld |
 | 3.29 | 3.30 | Ein Punkt rollt aus der Tür und ist die Scheibe |
-| 3.31 | 3.32 | Tapetenbahnen rollen über die Straße, die Zettel drehen sich um und sind gerahmte Bilder |
+| 3.31 | 3.32 | Zehn Zettel werden Bilder, das Bild mit Luna hängt schon außerhalb |
 | 3.33 | 3.34 | In die Krawatte hinein, ihre Streifen sind Markisenstoff |
 | 3.34 | 3.35 | Beide Bahnen rollen in den Pfosten zurück, die Kamera tritt zurück bis zum Haken |
 | 3.35 | 3.36 | Durch das helle Loch ins Labor |

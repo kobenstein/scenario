@@ -71,7 +71,7 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `hands` | **Hände ganz nah.** Nicht in `index.mjs`, sondern `import { hand, POSE } from '…/bausatz/hands.mjs'` · `hand` mit 33 Haltungen, frei drehbar · `mixPose` von einer Haltung zur nächsten · `aim` legt einen Finger auf einen Punkt · `handAt` sagt, wo Finger und Griff liegen · `press wave snap pat roll` Bewegungen · `handInHand` · `letGo` · `makeThing` mit `board` und `turnedBody` für alles, was sie hält |
 | `shadow` | `castShadow` langer Schatten auf dem Boden |
 | `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
-| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
+| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus. Die Zeile danach nennt mit `screen` das Rechteck, in das es sich schließt, oder bringt mit `fromClip` einen eigenen Weg heraus mit |
 
 Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 

@@ -53,8 +53,14 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 | `lib/needed.mjs` | Wand aus Scheiben, flach oder vor jeder Kamera, mit dem Umriss eines Menschen als hellem Loch · goldenes Schild NEEDED FOR: (`text: 'SAYING YES'`). `personF` mit `STANDS.you` passt genau ins Loch | `discWall wallBefore personHole outlineAt neededSign STANDS` |
 | `lib/pinned_note.mjs` | Zettel mit Nadel WAITLIST · PINNED COMMENT (3.18) | `pinnedNote needle` |
 
-Die Dateien `lib/hook_*.mjs`, `lib/s1_*.mjs` und `lib/s3_*.mjs` gehören nur ihrem Teil. Du darfst dort nachlesen, wie ein Bild gebaut ist, aber keines davon noch einmal zeigen.
-Lesenswert, wenn du so etwas brauchst: in `lib/s3_teile.mjs` ein Arm, der genau an einem Punkt endet (`armTo`), lange Schatten auf jedem Boden (`longShadow`), ein drehbarer Helm; dazu Licht, das als Front durchs Bild geht, farbiges Licht durch Stoff, eine Kamera genau von oben, ein Blatt, das sich faltet.
+**Arme, Schatten und Hilfen zum Mitbenutzen** (importieren, nicht ändern, nicht abschreiben):
+
+| Datei | wofür | Funktionen |
+|---|---|---|
+| `lib/s3_teile.mjs` | **Arm aus zwei Stücken mit Ellbogen und echter Hand für jede große Figur**, Ellbogen eines hängenden Arms, Faust um einen Stiel, Griff an einem gebeugten Körper · einfacher Arm für kleinere Figuren · langer Schatten auf jedem Boden · winzige Leute, Schild auf Beinen, Bild in einer Form | `fullArm lowElbow gripAround bentPlace` · `armTo` · `longShadow` · `tiny sign clipped firm evenly` |
+| `lib/s1_teile.mjs` | jemand von der Seite, dessen Hände an Orte im Bild gehen (auch Jack Clark mit Mütze und Schal) · was er trägt · Spielkarte, Blatt Papier, Schrift auf einem Kreis · ein Bild ohne Rand, das in ein anderes ausläuft | `reachS clarkS worn onBody` · `card leaf onCircle` · `island onPart between turned` |
+
+Alle anderen Dateien `lib/hook_*.mjs`, `lib/s1_*.mjs` und `lib/s3_*.mjs` gehören nur ihrem Teil. Du darfst dort nachlesen, wie ein Bild gebaut ist (Licht als Front durchs Bild, farbiges Licht durch Stoff, Kamera genau von oben, ein Blatt, das sich faltet), aber keines davon noch einmal zeigen.
 
 **Ein Ding fehlt noch:** die Haltung des Wartens, Kinn in der Hand (4.14). Station 4 zeichnet sie in `lib/waiting.mjs`, mit Angaben für Ort, Größe und Person und einem Kommentar darüber. Der Schluss nimmt sie von dort (S.05).
 
@@ -65,6 +71,45 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Logos, Porträts.
 - **Gewollt:** große gestaltete Formen, ein Licht, das zur Geschichte gehört, echte Tiefe (3 bis 6 Ebenen), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, ganz nah, Untersicht, über die Schulter), Material und Korn.
 - **Tempo:** Im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Übergänge dauern 0,9 bis 1,5 s, danach eine halbe Sekunde ohne neue Hauptbewegung und mindestens 0,8 s zum Lesen. Kurze Sätze sind Beats im laufenden Bild, kein neues Bild.
+
+## Was bisher Noten gekostet hat
+Der Hook bekam im zweiten Anlauf 8, Station 1 im ersten 7,5, Station 3 im ersten 7. An den Ideen lag es nie, immer an diesen Dingen. Prüfe jedes deiner Bilder dagegen, bevor du es zeigst.
+
+**Menschen**
+- Schläuche als Arme, Kissen als Oberarme, Kartoffeln als Hände. Wer groß im Bild steht, bekommt `fullArm`: zwei Stücke, Ellbogen, Hand aus `hands.mjs`, die das Ding wirklich hält. Bei Händen am Ding zuerst den Berührungspunkt festlegen und die Hand von dort aus rechnen (`aim(punkt, 'grip', …)`).
+- Gesichter bleiben frei und ganz: kein Arm, kein Griff, kein Bildrand darüber.
+- Eine Geste muss ohne Ton zu lesen sein. Ein Schulterzucken sind beide Schultern, beide offenen Hände und der Kopf. Lachen ist der Kopf im Nacken und die Hand auf dem Bauch.
+- Ursache und Wirkung im selben Augenblick: Der Stich leuchtet auf der Berührung, die Hand zuckt zwei Bilder später zurück.
+- Wer weit weg sitzt oder steht, wird als Ganzes dunkler, nie nur der Körper ohne die Hände.
+
+**Licht**
+- Milchig heißt: helle Flächen ohne tiefe Schatten. Tageslicht wird schnell so. Dunkle, farbige Wände und Böden, ein klares Licht, dunkler Vordergrund. Ziel im Mittel 79 bis 90, einzelne helle Bilder dürfen darüber liegen.
+- Dunkel auf dunkel ist genauso schlimm: Jedes Bild braucht ein klares Licht, das zeigt, wohin man schaut.
+- Steht das Licht hinter etwas, liegt alles, was zu uns zeigt, im Schatten, auch Bettkanten und Gesichter. Der Lichtfleck eines Fensters liegt nie auf der Wand, in der das Fenster ist.
+- Ein Schatten hat die Form des Dings, das ihn wirft. Vor und hinter ihm scheint die Sonne, sonst sieht man ihn nicht.
+
+**Bewegung**
+- Direkt nach der Werbung und direkt davor darf nichts stehen bleiben. Dort schalten Leute weg.
+- Eins nach dem anderen. Vier Dinge gleichzeitig sind Lärm, und nichts fliegt durch eine Schrift.
+- Viele kleine helle Formen, die sich einzeln drehen, flimmern (`BLITZ`). Lieber wenige große in gemeinsamer Richtung, im Schatten dunkler.
+- Ein Bild, das länger als 6 s steht, braucht eine Entwicklung, die man sieht, nicht nur eine Drift.
+
+**Übergänge**
+- Zwei Räume nie durcheinander blenden, auch nicht vier Bilder lang. Entweder läuft das Licht vom gemeinsamen Ding aus (runde Maske), oder der alte Raum verschwindet erst ganz im Nebel.
+- Jedes Licht eines Übergangs ist vor dessen letztem Bild aus. Was sich öffnet, öffnet sich über den Bildrand hinaus und lässt keinen Keil vom alten Bild stehen.
+- Leuchtet am Ende des alten Bilds etwas Neues, benutzt der Übergang dieselbe Funktion dafür, sonst springt es (`KANTE`).
+
+**Schrift und Zahlen**
+- Schrift erscheint erst mit ihrem Wort. Vorher ist sie gar nicht da, auch nicht als Schatten oder Gravur. Sie kommt in mindestens vier Bildern.
+- Buchstaben so setzen, dass man Wörter liest. Zu weit gesperrt zerfallen sie. Keine Linie, Fuge oder Kante läuft durch sie hindurch.
+- Vergleiche sind wirkliche Dinge in zwei Reihen (Karten gegen Bolzen, Banner gegen Banner). Leuchtende Balken, die im Nichts schweben, sind eine Benutzeroberfläche.
+
+**Code**
+- `at()` startet hart. Bei großen hellen Flächen `s2` nehmen oder über fünf Bilder anschwellen lassen.
+- `smooth(a, b, t)` nur mit a kleiner als b, sonst ist es schon vorher fertig. Haltepunkte einer Fahrt müssen zeitlich aufsteigen.
+- In Schleifen mit `prng` zieht jedes Ding alle seine Zufallszahlen vor dem ersten `continue`, sonst springen die folgenden.
+- Farben immer sechsstellig: aus `'#fff'` macht `rgba()` ein Blau.
+- Eigene Mess-Skripte zeichnen höchstens 20 s Film je Programm, sonst läuft der Speicher voll.
 
 ## Technik
 - Gezeichnet wird in Canvas 2D mit dem gemeinsamen Bausatz: `import { … } from '../../../../bausatz/index.mjs'`, Hände aus `'../../../../bausatz/hands.mjs'`. Keine eigene Engine, kein 3D, kein Code und kein Motiv aus früheren Filmen, auch nicht als Vorlage lesen. `@napi-rs/canvas` nicht selbst installieren.
@@ -77,14 +122,14 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
 - **Nichts taucht in einem einzigen Bild auf oder verschwindet so.** `pruefen.py` findet jede solche Stelle in der Vorschau, `pruefen.mjs` nicht. Die häufigsten Ursachen im Hook: Ein Ding neben oder hinter der Linse wird weggelassen, sein Lichtschein füllte aber noch das halbe Bild (erst ausblenden, dann weglassen, siehe `lampRow` in `lib/runway.mjs`). Ein Licht springt an (mindestens 0,2 s). Eine Fahrt kommt einer Fläche zu nah (höchstens 12 % Vergrößerung je Bild, sonst zählt sie als harter Schnitt).
 - **Schnelle Stellen melden:** Was in einem Bild besonders schnell ist, steht in seiner Zeile als `fast: (s) => [[s.w('falls'), s.w('falls') + .4]]`. Dort und in allen Übergängen rechnet der Endrender Bewegungsunschärfe.
-- **Nach einem echten Clip** liegen 0,9 s bis zum nächsten Satz, so lange stünde das letzte Bild des Clips still. `pre: 0.76` an der Zeile danach behebt das. Eigene Öffnungen zwischen zwei Clipbildern enden lassen, sonst meldet `pruefen.mjs` eine falsche `KANTE`.
+- **Nach einem echten Clip** liegen 0,9 s bis zum nächsten Satz, so lange stünde das letzte Bild des Clips still. `pre: 0.76` an der Zeile danach behebt das. Der Clip schließt sich in das Rechteck `screen: [x, y, breite]` dieser Zeile. War der Rahmen vorher nicht eckig, bringt sie mit `fromClip: { k: 'fn', … }` ihren eigenen Weg heraus mit: So wie er aufging, geht er auch zu (Vorbild: `helmetOpens` und `helmetCloses` in `lib/s3_crew.mjs`). Eigene Öffnungen zwischen zwei Clipbildern enden lassen, sonst meldet `pruefen.mjs` eine falsche `KANTE`.
 - **Schrift gleitet von selbst** mit den Dingen, auf denen sie steht (`typeGlides` in `film.mjs`). Dafür immer `type`, `words` oder `typed` aus dem Bausatz nehmen, nie `ctx.fillText`.
 - **Schrift** kennt nur Zeichen, die in unseren Schriften stehen. Pfeil, Haken, ≈ und ≤ sind Formen, die du zeichnest, sonst bricht das Programm ab.
 - **Bekannte Sprünge in den Figuren:** `personF` und `headF` von hinten wechseln die Wange, wenn sich der Kopf durch die Mitte dreht, außer `away` ist dort 1. Bei `plane` tauschen Lampen und Leitwerk in einem Bild die Seite, wenn `bank` genau 0 ist. Hände aus `hands.mjs`: Faust und Zeigehand springen leicht um `yaw` 230 und 249, der Griff um 71.
 - **Was drei Bilder lang falsch ist, meldet kein Werkzeug.** Jede Fahrt und jeden Übergang deshalb Bild für Bild ansehen: `python3 ../../../bausatz/streifen.py vorschau.mp4 streifen.jpg --start 61 --from 72 --to 73.5`.
 - **Ein Licht, eine Richtung:** Jeder Schatten im Bild fällt in dieselbe Richtung, auch der von Menschen. Lange, sichtbare Schatten gibt es nur, wenn das Licht hinter oder neben den Dingen steht. Ein Oval unter den Füßen ist kein Schatten. Werkzeug: `castShadow` aus `bausatz/shadow.mjs`.
 - **Menschen sind nie durchsichtig** und liegen nie über einem zweiten Bild. Sie gehen aus dem Bild, oder die Kamera fährt an ihnen vorbei.
-- **Arme** kommen aus der Schulter und enden in einer Hand, die das Ding wirklich hält. Zuerst rechnen, wo der Griff liegt, dann den Menschen so hinstellen, dass er ihn erreicht (`personF` mit `arms: 'hold'` oder `'reach'`, `raise`). Ein Schalter auf vollem YES hat den Griff in 3,4 m Höhe, von der Stufe aus reicht man bis 2,3 m: In 5.11 und 5.24 springt der Hebel das letzte Stück von selbst hinauf.
+- **Arme** kommen aus der Schulter und enden in einer Hand, die das Ding wirklich hält. Zuerst rechnen, wo der Griff liegt, dann den Menschen so hinstellen, dass er ihn erreicht (groß im Bild: `fullArm`, klein und fern: `personF` mit `arms: 'hold'` oder `'reach'`, `raise`). Ein Schalter auf vollem YES hat den Griff in 3,4 m Höhe, von der Stufe aus reicht man bis 2,3 m: In 5.11 und 5.24 springt der Hebel das letzte Stück von selbst hinauf.
 - **Jedes Wort im Bild** steht mindestens 0,8 s ganz da, bevor die Kamera losfährt oder etwas davorfliegt, auch Schrift auf bewegten Dingen. Nichts davon liegt unter `y = 885`.
 - **Großes Licht auf vergrößertem Stoff:** `halo(…, { op: 'source-atop' })` in `withUnit(…)`. Eine `plate` nie strecken, sondern in der Größe anlegen, in der man sie sieht.
 - **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig. Keine neue Leinwand je Bild: eine behalten und mit `ctx.reset()` leeren (nicht mit `clearRect`), sonst räumt der Speicher mitten im Film auf.

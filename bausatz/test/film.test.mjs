@@ -7,7 +7,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from '../beispiel/film.mjs';
-import { createFilm, timing } from '../index.mjs';
+import { closeInto, createFilm, timing } from '../index.mjs';
 import { blocks, checkTransitions, checkType, difference, tempo } from '../pruefen.mjs';
 
 const kit = fileURLToPath(new URL('..', import.meta.url));
@@ -155,6 +155,12 @@ test('clips without frames stop the final render only where they are seen', asyn
   const touching = run('--to', '1');
   assert.equal(touching.status, 3);
   assert.match(touching.stderr, /no frames of clip C1/);
+});
+
+test('a clip closes into the rectangle of the next shot, or in the way that this shot brings along', () => {
+  assert.equal(closeInto({ screen: [0, 0, 100] }).k, 'fn');
+  const own = { k: 'fn', dur: 1, fn() {} };
+  assert.equal(closeInto({ fromClip: own }), own);
 });
 
 test('phrases: case and punctuation do not matter, nth and after choose, ad breaks have a time', () => {

@@ -243,3 +243,100 @@ Alle 15 Muss-Punkte, danach neu gemessen (0:00 bis 1:01): `pruefen.mjs` in Ordnu
 | 15 | Ein erster Zettel allein, alle weiteren fallen neben oder in den Kasten, vor dem Wort fliegt keiner |
 
 Von der Kann-Liste dazu: Lampen links von Anfang an cyan, Stadt dreht schneller, Zettel schon bei „the machines“, Flugzeuge kommen hinter den Tannen hervor, Winterrad steht in der Motivliste bei #123.
+
+## Hook, Runde 2
+
+Neuer Kritiker, geprüft 0:00 bis 1:01. Alle 15 Punkte aus Runde 1 sind behoben. Die Noten gelten für den Stand vor seinen eigenen Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 9 |
+| **Gesamt** | **8** |
+
+Es trägt: eine einzige Erzählung vom Bett über den Jahresring bis zur Warteschleife, fast jeder Satz ist ohne Ton lesbar, und die Übergänge gehen durch Dinge statt durch Blenden.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · H.17 → 1.01 | 210 kleine helle Blätter taumelten einzeln und blitzten (BLITZ auf 22 % des Bildes) | rund hundert große Blätter gleiten gemeinsam, im Schatten dunkler |
+| 2 · H.12 | LAND stand nur 0,6 s, dann stürzte die Kamera | steht 0,8 s frei, längerer und weicherer Bogen |
+| 3 · H.04 | der Sommer stand nur 0,5 s | erster Wischer früher, zweiter genau auf „December“ |
+| 4 · H.16 | NO leuchtete nur 0,25 s | Fahrt in den Spalt beginnt später |
+| 5 · H.02 | harte Schnittkante quer durch alle zehn Reife, ausgefranste Bogenenden | Licht läuft auf jedem Reif weich aus |
+| 6 · H.13 | die Klappenlinie strich VACCINE und CANCER durch | Wörter stehen zwischen Vorderkante und Klappenlinie |
+
+Von den Kann-Punkten dazu: Schlag auf „one“ (Welle aus Licht durch alle zehn Reife), Hände am Anhänger, Bettfront im Gegenlicht dunkel.
+**Bleibt so:** H.01 erstes Bild und Kippen · H.02 als Leitbild · H.04 Kranz wird Kühler, Wischer als Zeiger · H.05 → H.06 · H.07 bis H.11 · H.13 Ampulle · H.14 · H.16 → H.17.
+
+## Station 1, Runde 1
+
+Geprüft 1:01 bis 3:42, Zeilen 1.01 bis 1.40 mit C1. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,5** |
+
+Es trägt: Einfälle, die es so noch nicht gab (Kartenkreise, Drachen wird Segel, Fragezeichen wird Ton, Preis wird Triebwerk). Unter der 8 hielten die Station zwei Wow-Bilder, das falsche Licht der Küche und ein Stich, der erst kam, als der Finger schon weg war.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · 1.21 | neun Sekunden flaches Violett, der Schatten des Banners war nicht als Schatten zu lesen, du nur 40 px groß | Schatten geschnitten wie das Tuch, davor und dahinter Sonne, erste Reihe groß im Vordergrund |
+| 2 · 1.28 | der Wächter lag wie ein Brett auf dem Stuhl, das Bein kam aus dem Bauch | runder Rücken, Kopf auf den verschränkten Armen, Mütze rutscht |
+| 3 · 1.13 | der Funke kam erst, als der Finger weg war, danach stand die Hand 1,5 s still | Stich genau auf der Berührung, dann zuckt die Hand zurück und schüttelt sich |
+| 4 · 1.14 bis 1.16 | die Sonne stand im Fenster, ihr Lichtfleck aber auf derselben Wand | Licht fällt zu uns, auf Boden und Tischtuch |
+| 5 · 1.37 | Körper verschwanden im Dunkeln, Hände und Schöße blieben hell stehen | wer fern sitzt, wird als Ganzes dunkler |
+| 6 · 1.07 | stand nur 1,2 s frei | über 1,5 s |
+| 7 · 1.06 → 1.07 | der alte Tisch stand vier Bilder lang halb durchsichtig hinter dem neuen | er verschwindet erst ganz im Nebel |
+| 8 · 1.11 | vier helle Striche schwebten im Glas (Rahen ohne Mast) | der umgelegte Mast ist ganz zu sehen |
+| 9 · 1.20 | A MORNING und A WORK WEEK so weit gesperrt, dass die Wörter zerfielen | normal gesetzt, der Rest des Tuchs zeigt die Zeit |
+
+Alle elf Kann-Punkte sind bearbeitet, Einzelheiten stehen in den Bildtexten von shots.md.
+**Bleibt so:** 1.01 HIS LIVING · 1.03 bis 1.06 · 1.08 bis 1.10 · 1.12 · 1.15 und 1.16 „same“ · 1.17 bis 1.19 · 1.22 bis 1.27 · 1.27 → 1.28 · 1.29 · 1.30 · 1.32 · 1.34 · 1.36 · 1.38 bis 1.40.
+
+## Station 3, Runde 1
+
+Geprüft 6:23 bis 9:42, Zeilen 3.01 bis 3.53. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 7,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7** |
+
+Es trägt: Fast jeder Satz hat ein eigenes Bild, das man ohne Ton versteht, und die Verwandlungen kommen aus der Sache. Unter der 8 hielten die Station Menschen und Licht: Arme wie Schläuche und Hände wie Kartoffeln in fünf Szenen, milchige Strecken und fast stehende Bilder direkt nach und direkt vor der Werbung.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · 3.13 → 3.14 | der Lichtkegel öffnete sich weiter als 180°, neun Bilder lang stand ein Keil mit dem alten Bild oben | klappt auf wie ein Fächer, das Flugzeug zieht hinaus und nimmt das Licht mit |
+| 2 · 3.02 | nach der Werbung 4,3 s fast still, dunkel auf dunkel, Schrift lange vor ihrem Wort | Scheinwerfer geht mit dem Stück mit, Frau weist es mit beiden Armen ein, Schrift auf ihr Wort |
+| 3 · 3.10 und 3.12 | Oberarme wie Kissen, das Schulterzucken war nicht zu lesen | Arme aus zwei Stücken mit Ellbogen, beide Schultern, Kopfschütteln |
+| 4 · 3.19 | der Arm lag wie ein Schal über der Brust | holt aus wie beim Krocket, beide Hände am Stiel |
+| 5 · 3.32 | Hände wie Kartoffeln mit Daumen, ohne Arm | Manschette, Ärmel, Finger, die das Ding halten |
+| 6 · 3.42 | kein Klopfen, kein Lachen zu sehen | Kopf zurück, Hand auf dem Bauch, drei Schläge auf die Haube |
+| 7 · 3.50 | Hosenbeine durchsichtig | deckend, eine Hand tastet über die Scheiben |
+| 8 · 3.53 | 5,4 s fast ein Standbild, dann Werbung | Schild geht hoch, Kamera fährt auf die leere Linie zu |
+| 9 · 3.29 | vier Dinge gleichzeitig, Kugeln quer durch die Überschrift | eins nach dem anderen |
+| 10 · 3.08 | zwei leuchtende Balken schwebten im Nichts wie eine Benutzeroberfläche | Stahlregal mit Spielkarten oben und Bolzen unten |
+| 11 · 3.09, 3.27 | standen nur 1,0 s frei | über 1,5 s |
+| 12 · 3.36 | ein Griff lag quer über einem Gesicht, beide Gesichter vom Rand halbiert | beide ganz und frei hinter dem Tisch |
+| 13 · 3.37 | NO HUMAN HELP stand als Schattenschrift da, bevor es gesagt wurde | jedes Wort erst, wenn es gesagt wird |
+| 14 · 7:44 bis 8:31, 9:07 bis 9:35 | milchig: helle Flächen ohne tiefe Schatten | dunkle, farbige Wände und Böden, ein klares Licht je Bild |
+
+Elf von zwölf Kann-Punkten sind erledigt. Offen mit Absicht: In 3.28 haben die Schatten der Buchstaben am Glas keine Buchstaben (sie stünden dort auf dem Kopf), und BOSS steht in 3.23 zweimal (Schild = Platz, Anhänger = Name).
+**Bleibt so:** 3.01 · 3.03 (Wow) · 3.04 bis 3.07 · 3.10 → 3.11 · 3.13 bis 3.18 · Tower als Schlagturm · 3.21 · 3.24 bis 3.26 · 3.28 · 3.30 · 3.33 → 3.34 · 3.35 · 3.39 · 3.43 bis 3.45 · 3.47 → 3.49 · 3.50 → 3.52.
+
+**Stand nach dieser Runde:** alle 29 Muss-Punkte behoben, jede geänderte Stelle Bild für Bild angesehen (Hauptsitzung, 25.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Sprünge, keine Blitze, keine harten Schnitte. Hook und Station 1: Bewegung 1,31 (Spitzen 5,80), Stillstand 0,71 %, Helligkeit 89. Station 3: 0,98 (6,78), 0,70 %, Helligkeit 97. Noch nicht neu benotet.

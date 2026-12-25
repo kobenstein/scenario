@@ -108,8 +108,8 @@ export const openInto = (rect) => ({
   },
 });
 
-/** Way out of a clip: the picture closes into the 16:9 rectangle that the next shot names as `screen: [x, y, width]` */
-export const closeInto = (next) => ({
+/** Way out of a clip: the picture closes into the 16:9 rectangle that the next shot names as `screen: [x, y, width]`. A shot that needs another way brings its own as `fromClip`. */
+export const closeInto = (next) => next.fromClip ?? ({
   k: 'fn',
   lead: 0.12,
   dur: 0.7,

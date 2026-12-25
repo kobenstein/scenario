@@ -273,8 +273,6 @@ const HOSES = [W - 700, -120];
 const HIM = { x: 742, foot: 1868, h: 1650 };
 const ON = { x: HIM.x, y: HIM.foot - 0.93 * HIM.h, R: 118, phi: -0.2 };
 const BOWL = { x: HIM.x + 2, y: 742, R: 168, phi: 1.94 };
-/** The 16:9 screen in the helmet that takes the real picture back: [x, y, width] */
-export const IN_THE_HELMET = [BOWL.x - 140, BOWL.y - 80, 280];
 
 /** When what happens in 3.10 */
 export function crewPlan(s) {
@@ -463,39 +461,54 @@ export const boltIsALamp = {
   },
 };
 
+/**
+ * The real picture in the opening of the helmet. near 0 = it is as large as the opening … 1 = it fills the screen, and `outside` came along as if the camera had dived in
+ * shown 0..1 = the picture, edge 0..1 = the bright rim around it
+ */
+function filmInTheHelmet(ctx, near, outside, clip, { shown, edge }) {
+  const grow = (from, to) => Math.exp(mix(Math.log(from), Math.log(to), near));
+  const [wide, tall] = [0.95 * BOWL.R, 0.95 * BOWL.R * Math.sin(BOWL.phi)];
+  const [x, y] = [mix(BOWL.x, W / 2, near), mix(BOWL.y, H / 2, near)];
+  through(ctx, { x: BOWL.x, y: BOWL.y, r: wide }, { x, y, r: grow(wide, 1010) }, outside);
+  const [a, b] = [grow(wide, W / 2 + 2), grow(tall, H / 2 + 2)];
+  const power = 2 / mix(2, 0.06, near); // from an ellipse to a rectangle
+  const outline = (more) => Array.from({ length: 121 }, (_, i) => {
+    const angle = (i / 120) * TURN;
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    return [x + (a + more) * Math.sign(cos) * Math.abs(cos) ** (1 / power), y + (b + more) * Math.sign(sin) * Math.abs(sin) ** (1 / power)];
+  });
+  ctx.save();
+  ctx.globalAlpha *= shown;
+  clipped(ctx, outline(0), (c) => {
+    const size = grow(Math.max(wide / (W / 2), tall / (H / 2)) * 1.02, 1);
+    c.translate(x, y);
+    c.scale(size, size);
+    c.translate(-W / 2, -H / 2);
+    clip(c);
+  });
+  ctx.restore();
+  if (edge > 0) form(ctx, (c) => {
+    trace(c, outline(7));
+    trace(c, outline(-4).reverse());
+  }, rgba('#f2fbff', 0.8 * edge * shown));
+}
+
 // ── 3.10 → 3.11 · we dive into the helmet, and the real picture is in it ──
 export const helmetOpens = {
   k: 'fn', lead: 0.45, dur: 0.96, // ends between two frames of the real film, not on one
   fn(ctx, u, before, clip) {
     if (u === 0) return before(ctx);
     if (u >= 1) return clip(ctx);
-    const v = s2(u);
-    const grow = (from, to) => Math.exp(mix(Math.log(from), Math.log(to), v));
-    const [wide, tall] = [0.95 * BOWL.R, 0.95 * BOWL.R * Math.sin(BOWL.phi)];
-    const [x, y] = [mix(BOWL.x, W / 2, v), mix(BOWL.y, H / 2, v)];
-    through(ctx, { x: BOWL.x, y: BOWL.y, r: wide }, { x, y, r: grow(wide, 1010) }, before);
-    const [a, b] = [grow(wide, W / 2 + 2), grow(tall, H / 2 + 2)];
-    const power = 2 / mix(2, 0.06, v); // from an ellipse to a rectangle
-    const outline = (more) => Array.from({ length: 121 }, (_, i) => {
-      const angle = (i / 120) * TURN;
-      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-      return [x + (a + more) * Math.sign(cos) * Math.abs(cos) ** (1 / power), y + (b + more) * Math.sign(sin) * Math.abs(sin) ** (1 / power)];
-    });
-    ctx.save();
-    ctx.globalAlpha *= lin(0, 0.16, u);
-    clipped(ctx, outline(0), (c) => {
-      const size = grow(Math.max(wide / (W / 2), tall / (H / 2)) * 1.02, 1);
-      c.translate(x, y);
-      c.scale(size, size);
-      c.translate(-W / 2, -H / 2);
-      clip(c);
-    });
-    ctx.restore();
-    const edge = 1 - lin(0.45, 0.95, u);
-    if (edge > 0) form(ctx, (c) => {
-      trace(c, outline(7));
-      trace(c, outline(-4).reverse());
-    }, rgba('#f2fbff', 0.8 * edge * lin(0, 0.16, u)));
-    return undefined;
+    return filmInTheHelmet(ctx, s2(u), before, clip, { shown: lin(0, 0.16, u), edge: 1 - lin(0.45, 0.95, u) });
+  },
+};
+
+// ── 3.11 → 3.12 · we come out of the helmet again, and the picture goes out together with the light in it ──
+export const helmetCloses = {
+  k: 'fn', lead: 0.12, dur: 0.84, // over before he lifts the helmet
+  fn(ctx, u, clip, after) {
+    if (u === 0) return clip(ctx);
+    if (u >= 1) return after(ctx);
+    return filmInTheHelmet(ctx, 1 - s2(u), after, clip, { shown: 1 - lin(0.72, 1, u), edge: lin(0.05, 0.55, u) });
   },
 };

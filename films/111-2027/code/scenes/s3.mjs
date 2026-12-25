@@ -2,7 +2,7 @@
 import { bolts, dialIsARing, half, handSetsTheGauge } from '../lib/s3_bolts.mjs';
 import { calls, glassBeforeUs } from '../lib/s3_calls.mjs';
 import { delaware, towerIsACard } from '../lib/s3_delaware.mjs';
-import { boltIsALamp, crew, helmetOpens, IN_THE_HELMET, shrugging } from '../lib/s3_crew.mjs';
+import { boltIsALamp, crew, helmetCloses, helmetOpens, shrugging } from '../lib/s3_crew.mjs';
 import { dome, valleyIsADome } from '../lib/s3_dome.mjs';
 import { ringIsAnEngine } from '../lib/s3_engine.mjs';
 import { garden, sheetIsAHouse } from '../lib/s3_fence.mjs';
@@ -37,7 +37,7 @@ export default () => [
   { id: '3.08', draw: bolts, out: dialIsARing },
   { id: '3.09', draw: half, out: boltIsALamp },
   { id: '3.10', pre: -0.24, draw: crew, out: helmetOpens }, // he comes with the word "crew", so that HALF can be read
-  { id: '3.12', pre: 0.76, draw: shrugging, screen: IN_THE_HELMET, out: ringIsAnEngine }, // the real film closes when its sound is over, not at the next word
+  { id: '3.12', pre: 0.76, draw: shrugging, fromClip: helmetCloses, out: ringIsAnEngine }, // the real film closes when its sound is over, not at the next word
   { id: '3.13', draw: overUs, out: lightFalls },
   { id: '3.14', draw: everybody, out: downToTheGround },
   { id: '3.15', draw: borrowOne, out: lightIsPaint },
