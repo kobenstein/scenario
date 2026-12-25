@@ -1,0 +1,41 @@
+{
+ "_comment": "Film 111, music briefs for google/lyria-3.5 on fal, one track per chapter. Prompt = style + ' A <len> track. ' + mood. The film's own sound: a turning figure of four notes, like an aircraft in a holding pattern, that only comes to rest in the last chapter. Audio files are not in the repo.",
+ "style": "Instrumental underscore for a calm documentary set at night: the lights of aircraft circle slowly over a sleeping city and wait for permission to land. Deep, slowly evolving drones, wide soft pads in long open chords, felt piano with a long decay, bowed glass and glass harmonica, a thin shimmer far above. Mysterious, weightless, full of wonder, thoughtful. Slow. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: no choir, no choral pads, no humming, no wordless vocals, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop, not a carol. Quiet, narrow dynamic range, the same level from the first second to the last, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:30",
+   "mood": "The opening, a few days before Christmas. Somebody falls asleep, and high above the house nine lights turn in a slow circle. A small figure of four piano notes goes round and round and never comes to rest, over a low drone that is there from the first second; faint bowed glass answers it. Amazed and very still, a question left open. It ends on an open chord."
+  },
+  "M1": {
+   "chapter": "1",
+   "len": "2:50",
+   "mood": "A machine plays cards through the night and finishes six years of somebody's work in one weekend, while the whole house sleeps. Curious, a little sly, astonished: low pads, soft plucked notes far apart, single low piano notes, a glassy figure that keeps gathering a little more. Wonder with a small sting. Even for the whole length."
+  },
+  "M2": {
+   "chapter": "2",
+   "len": "2:50",
+   "mood": "A waiting room at night, one lamp, long corridors. Somebody waits for one single answer and never gets to hear it. Grave, tender, dignified: a low string drone held very softly, sparse felt piano with long silences, cool bowed glass. Patient, never sentimental, never hopeless. Even for the whole length."
+  },
+  "M3": {
+   "chapter": "3",
+   "len": "3:00",
+   "mood": "[0:00-1:15] Awe: a small star is being built by hand in a cold hall. A deep shimmering drone, slow glass harmonica, wide open fifths. [1:15-3:00] Dry, gentle humour: a shop at night where the boss is a machine without a face. The drone stays, and soft mallet notes and muted plucked strings play an odd, curious little figure over it, with glints of glass. Playful in a quiet way, never cute, never silly."
+  },
+  "M4": {
+   "chapter": "4",
+   "len": "3:00",
+   "mood": "[0:00-0:50] A large office at night, two hundred machines working in silence, all of them waiting for one person: watchful, precise, cool glass tones over a low pad. [0:50-1:50] A quiet turn, slowly warmer: broad soft piano chords, low strings, dignified and calm, sure of itself. [1:50-3:00] Clear and deliberate, open, still warm, with a question that stays in the air. Never triumphant."
+  },
+  "M5": {
+   "chapter": "5",
+   "len": "2:40",
+   "mood": "A newborn in the middle of the night, a father, one doctor who sits down in the evening and writes a letter. Intimate felt piano, very close, warm low strings, breathy bowed glass. Fragile hope that slowly grows steadier; a turning figure of four notes gets slower and nearly comes to rest. Moving and restrained, never sentimental, never triumphant."
+  },
+  "M6": {
+   "chapter": "S + end screen",
+   "len": "2:30",
+   "mood": "[0:00-2:00] The last hour of New Year's Eve, a child asleep long past bedtime, a father on the kitchen floor. Outside, the circling lights come down one after another. The turning figure of four piano notes finally comes to rest, over a warm low drone, with a few glass tones like lights going out one by one. Peaceful, grateful, at home. [2:00-2:30] Only one long open chord that fades into silence."
+  }
+ }
+}

@@ -1,0 +1,65 @@
+AI in 2027 will feel like ten times this year, says Anthropic co-founder Jack Clark. Here are the AI predictions for 2027 from insiders and skeptics: a Nobel-worthy discovery in April, companies with nobody on the payroll, AI research that runs on its own. Which pages of next year are firm, which are hope, and what a decade packed into one year means for your job.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: why AI keeps a calendar ten times faster than ours, the dates already set for 2027 (a computer-designed psoriasis pill, a personal skin-cancer vaccine, Europe's AI Act rules for hiring and loans), what Daniel Kokotajlo, Goldman Sachs and Ege Erdil expect for AI and jobs, and the bet between Gary Marcus and Miles Brundage on AGI by the end of 2027.
+
+Disclosure: this film was made with the help of Claude, an A.I. model made by Anthropic, whose co-founders Jack Clark and Jared Kaplan are quoted in it. Anthropic had no editorial input. Facts as of Dec 24, 2026.
+
+Every animation in this film was built from scratch for it, in code. The narration uses a synthetic voice. Sources are listed below. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+0:00 AI in 2027: ten times this year, says Jack Clark
+1:29 Why AI runs on a faster calendar than you
+2:29 AI predictions 2027: March, a computer-designed pill
+3:10 June: a personal cancer vaccine, AI in science
+4:13 July and November: 5 weeks of work, no staff
+5:34 Will AI take your job in 2027? Daniel Kokotajlo
+7:16 Goldman Sachs: $1.8 trillion for AI, small job effect
+8:42 How to get ahead of AI: get into the pilot
+9:56 Europe's AI Act: a person stays in charge
+11:07 Ege Erdil: AI could finish GTA 6 by end of 2027
+12:46 AGI by 2027? The Gary Marcus vs Miles Brundage bet
+14:39 What AI in 2027 means for you
+
+Which side of the bet would you back? Tell us below.
+
+SOURCES
+
+Jack Clark and Anthropic
+• Sky News interview, Dec 15, 2026: https://www.youtube.com/watch?v=4JYEDaWYfY0
+• Interview transcript: https://vanja.io/get-some-sleep-2027/
+• Dealroom, Dec 16, 2026: https://dealroom.co/news/182209-anthropic-s-clark-ai-in-2027-will-feel-like-10-times-this-year/
+• Import AI 458, Clark's predictions: https://jack-clark.net/2026/05/26/import-ai-458-reckoning-with-the-future-and-a-singularity-story/
+• Nature, Jared Kaplan, Dec 11, 2026: https://www.nature.com/articles/d41586-026-04061-4
+• The Next Web, Dec 14, 2026: https://thenextweb.com/news/jared-kaplan-ai-discoveries-2027-nature-amodei-thin-skin
+
+The AI calendar
+• METR, Q4 2026 capability update: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+
+Medicine in 2027
+• Takeda, FDA priority review: https://www.takeda.com/newsroom/newsreleases/2026/fda-priority-review-zasocitinib-psoriasis/
+• Takeda, head-to-head study: https://www.newswire.ca/news-releases/takeda-s-zasocitinib-achieved-significantly-greater-complete-skin-clearance-than-deucravacitinib-in-phase-3-psoriasis-study-promising-to-redefine-oral-treatment-expectations-816683667.html
+• Schrödinger, how the pill was designed: https://www.schrodinger.com/design-of-a-highly-selective-allosteric-picomolar-tyk2-inhibitor-using-novel-fep-strategies/
+• Merck, Dec 22, 2026: https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/
+• Moderna, AI picks the targets: https://modernatx.com/media-center/all-media/blogs/advancing-fight-against-cancer
+
+AI and jobs
+• Dwarkesh Podcast, Kokotajlo and Erdil: https://www.dwarkesh.com/p/daniel-kokotajlo-ege-erdil
+• Lex Fridman, Kokotajlo transcript: https://lexfridman.com/daniel-kokotajlo-transcript
+• Goldman Sachs Research, Nov 13, 2026: https://www.goldmansachs.com/insights/articles/the-global-economy-is-forecast-to-grow-2-point-8-percent-in-2027-as-oil-prices-decline
+
+Rules
+• EU AI Act: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+• AI Act, Article 14: https://artificialintelligenceact.eu/article/14/
+
+The bet
+• Gary Marcus and Miles Brundage: https://garymarcus.substack.com/p/where-will-ai-be-at-the-end-of-2027
+• Gary Marcus at GITEX, Dec 2026: https://saudishopper.com.sa/en/gary-marcus-gitex-2026/
+
+ORIGINAL FOOTAGE
+• Jack Clark, Institute for Ethics in AI (University of Oxford): https://www.youtube.com/watch?v=8zIcP5WlShw
+• Daniel Kokotajlo, Lex Fridman Podcast: https://www.youtube.com/watch?v=69lmLakvDdE
+• Ege Erdil and Dwarkesh Patel, Dwarkesh Podcast: https://www.youtube.com/watch?v=TbKkN1cesTo
