@@ -16,11 +16,12 @@ Dazwischen kommt sie nur als kleine Lichter im Hintergrund vor (1.39, 1.40, 2.39
 
 ## Feste Zeichen
 - **Landebahn 27** (H.12, 2.10 bis 2.23, 5.12, S.13, S.21, S.38): zwei Lampenreihen. Links Cyan = der Teil der Maschinen, immer an. Rechts Gold = unser Teil, geht nur mit einem Ja an. Bei KJ (5.12) ohne „27“, das war 2025.
-- **Messerschalter aus Kupfer** (H.16, 2.18, 4.49, 5.11, 5.16, 5.20, 5.24, S.06): YES oben, NO unten, Klinge waagerecht = noch nichts entschieden. Doppelt so hoch wie ein Mensch.
+- **Messerschalter aus Kupfer** (H.16, 2.18, 4.49, 5.11, 5.16, 5.20, 5.24, S.06): eine Tafel, doppelt so hoch wie ein Mensch, YES oben, NO unten, dazwischen ein Schild, worum es geht. Der Hebel mit dem gelben Ring steht waagerecht in der Luft = noch nichts entschieden.
 - **Tower** (H.11 winzig, 1.40, 2.19, 3.19, 4.37, 4.51, 5.17, 5.35, S.07): Kanzel aus Milchglas. Die Frage „Wer sitzt darin?“ läuft durch den ganzen Film. Antwort: Kyle, dann du.
 - **Goldenes Schild** NEEDED FOR: ____ (3.50, 3.53) → SAYING YES (4.18). **Umriss eines Menschen als helles Loch**: 3.35 Kaia fehlt → 3.51 nirgends ein Loch für dich → 4.17 da ist eins → 4.18 du passt hinein.
 - **Kinn in der Hand** = warten (4.14, 4.15) → in S.05 wartet die Ärztin so auf dich.
-- **Holzkasten** COMPLAINTS (H.17, 4.04). **Clarks Haus** mit dem runden flackernden Fenster (1.32, S.17, S.25, S.26). **Tannenkranz** (H.03, H.04, 3.44).
+- **Schilder am Rand der Landebahn** (H.14, H.15: THE MACHINES · DONE, OURS · MISSING): so beschriftet dieser Film die zwei Lampenreihen.
+- **Holzkasten** COMPLAINTS mit Vorhängeschloss (H.17, 4.04). **Clarks Haus** mit dem runden flackernden Fenster (1.32, S.17, S.25, S.26). **Tannenkranz** (H.03, H.04, 3.44).
 - **Zettel mit Nadel** WAITLIST · PINNED COMMENT (3.18, S.20).
 
 ## Bewegung
@@ -70,16 +71,14 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 |---|---|---|
 | H.01 | H.02 | Der glühende Rand des Lampenlichts richtet sich auf und ist der goldene Ring |
 | H.02 | H.03 | Der Ring wird ein Tannenkranz, Schnee fällt |
-| H.03 | H.04 | Der Kranz schrumpft an den Kühler eines Autos |
-| H.04 | H.05 | Die Scheinwerfer werden die Morgensonne im Fenster |
+| H.03 | H.04 | Die Scheibe hinter dem Kranz wird der Kühler eines Autos, der Kranz bleibt daran hängen |
+| H.04 | H.05 | Ein Scheinwerfer wird die Morgensonne im Fenster |
 | H.05 | H.06 | Die Kamera fliegt rückwärts durch dieses Fenster hinaus, es bleibt als Licht in deinem Haus |
-| H.09 | H.10 | Das unterste Licht kommt näher und ist ein Flugzeug |
-| H.10 | H.11 | Dein rundes Fenster wächst über den Bildrand, wir sehen mit deinen Augen hinaus |
-| H.11 | H.12 | Die drei leeren Striche werden die Mittellinie der Landebahn |
-| H.12 | H.13 | Die Kamera kippt senkrecht nach unten, die Mittellinie wird der Mittelgang der Kabine |
-| H.13 | H.14 | Die zwei Sitzreihen werden die zwei Lampenreihen |
-| H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Fuß, dort steht der Schalter |
-| H.16 | H.17 | Der Spalt zwischen den Kupferbacken wird der Schlitz des Holzkastens |
+| H.06 | H.12 | Eine einzige Kamerafahrt ohne Übergang: unter die Ringe, in den Stapel, zum untersten Flugzeug, durch die Spiegelung in deinem Fenster hinaus über die Stadt, am Tower vorbei zur Landebahn |
+| H.12 | H.13 | Die Kamera bleibt senkrecht über der Landebahn stehen, ein Flugzeug schiebt sich darunter und öffnet sein Dach |
+| H.13 | H.14 | Die Kamera fällt bis auf den Boden der Landebahn, das Flugzeug muss durchstarten |
+| H.15 | H.16 | Fahrt an der dunklen Reihe entlang bis zu ihrem Ende, dort steht der Schalter |
+| H.16 | H.17 | Der dunkle Spalt zwischen den Kupferbacken wird der Schlitz im Deckel des Holzkastens |
 | H.17 | 1.01 | Die Zettel strömen aus dem Kasten und werden das Wasser auf dem Mühlrad |
 | 1.01 | 1.02 | Das Mühlrad bleibt stehen und ist ein leerer Jahresring |
 | 1.02 | 1.03 | Der Ring wird der Lichtkreis der Kartenlampe |

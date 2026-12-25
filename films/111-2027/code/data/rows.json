@@ -32,7 +32,7 @@
 "dur": 6.7,
 "text": "If he's right, that's like dropping your first grader off at school in January, and in December she drives herself there.",
 "type": "M",
-"picture": "⇐ der Kranz hängt jetzt klein am Kühler eines Autos. Von der Seite, die Straße ist das Jahr: JANUARY im Schnee, Blüten, Sommersonne, Laub, DECEMBER im Schnee. Hinten wächst mit jeder Jahreszeit das Kind, rückt nach vorn und sitzt im Dezember selbst am Steuer. Du bleibst mit dem Kaffeebecher am Schultor stehen",
+"picture": "⇐ der Kranz sitzt jetzt am Kühler eines Autos. Von vorn, direkt vor der Schule: Du sitzt am Steuer, die Erstklässlerin mit ihrem runden Ranzen hinten. Jeder Wischerschlag wischt eine Jahreszeit von der Scheibe: Schnee, Blüten, Sommersonne, Laub, wieder Schnee. Mit jedem Schlag ist sie größer und ein Stück weiter vorn, im Dezember sitzt sie selbst am Steuer",
 "mark": "N*"
 },
 {
@@ -41,7 +41,7 @@
 "dur": 3.84,
 "text": "So you sleep, you wake up, but she's still in first grade.",
 "type": "S",
-"picture": "⇐ die Scheinwerfer werden die Morgensonne im Fenster: dein Bett von der Seite, eine Erstklässlerin in Mintgrün, kaum höher als die Matratze, auf dem Rücken ein riesiger runder Ranzen, zupft an deiner gelben Decke",
+"picture": "⇐ der Scheinwerfer wird die Morgensonne im Fenster: dein Bett vom Fußende her, du setzt dich vor der riesigen Sonne auf. Eine Erstklässlerin in Mintgrün, kaum höher als die Matratze, auf dem Rücken der riesige runde Ranzen, zieht dir die gelbe Decke weg",
 "mark": "N"
 },
 {
@@ -50,7 +50,7 @@
 "dur": 1.86,
 "text": "The machines get ten years.",
 "type": "E",
-"picture": "⇐ die Kamera fliegt rückwärts durch das Schlafzimmerfenster hinaus: dein kleines Haus auf einem Hügel in der Dämmerung, darüber stehen flach übereinander zehn Cyan-Ringe: 10",
+"picture": "⇐ die Kamera fliegt rückwärts durch das Schlafzimmerfenster hinaus, es bleibt als Licht in deinem kleinen Haus auf dem Hügel. Darüber schweben flach übereinander zehn Cyan-Ringe, eine Ziffernrolle zählt sie: 10. Ab hier ist alles eine einzige Fahrt bis H.12",
 "mark": "N"
 },
 {
@@ -68,7 +68,7 @@
 "dur": 1.91,
 "text": "Where do the other nine go?",
 "type": "E",
-"picture": "Neun bleiben oben, die Kamera kippt nach oben in den Stapel hinein",
+"picture": "Neun bleiben oben. Die Kamera steigt durch die Tannen und kippt senkrecht in den Stapel hinein, wir stehen in einem Brunnen aus Ringen",
 "mark": "B"
 },
 {
@@ -77,7 +77,7 @@
 "dur": 1.52,
 "text": "They're circling.",
 "type": "E",
-"picture": "WARTESCHLEIFE: auf jedem Ring beginnt ein Licht zu kreisen, neun Lichter, neun Höhen",
+"picture": "WARTESCHLEIFE: auf jedem Ring kreist ein Flugzeug, von unten vom Licht seines Rings beschienen",
 "mark": "B*"
 },
 {
@@ -86,8 +86,8 @@
 "dur": 2.3,
 "text": "Like your flight home at night.",
 "type": "M",
-"picture": "⇐ das unterste Licht kommt näher und ist ein Flugzeug: zwölf runde Fenster in einer Reihe, hinter einem sitzt du im gelben Mantel, die Stirn an der Scheibe",
-"mark": "N"
+"picture": "Das unterste Flugzeug kommt nah heran: große runde Fenster, hinter einem sitzt du im gelben Mantel, die Stirn an der Scheibe. Im Glas spiegeln sich die Lichter der Stadt",
+"mark": "B"
 },
 {
 "id": "H.11",
@@ -95,7 +95,7 @@
 "dur": 6.93,
 "text": "You can see the lights of your own city, but the plane keeps turning, waiting for three words from the tower.",
 "type": "M",
-"picture": "Dein Blick hinaus: Über der gekippten Tragfläche dreht sich langsam die ganze Stadt, mittendrin golden dein Haus; eine gepunktete Schleife zieht sich einmal ganz herum. Weit draußen winzig der Tower, vor ihm drei leere Striche: ___ ___ ___",
+"picture": "Durch die Spiegelung hinaus: Unter der gekippten Tragfläche dreht sich langsam die ganze runde Stadt, mittendrin golden dein Haus. Weit draußen der Tower, um seine Kanzel laufen drei leere Striche: ___ ___ ___",
 "mark": "N*"
 },
 {
@@ -104,8 +104,8 @@
 "dur": 2.06,
 "text": "Cleared to land.",
 "type": "W",
-"picture": "⇐ die drei Striche werden die Mittellinie der Landebahn. Sie läuft auf uns zu, Lampe um Lampe, am Ende riesig die 27, und auf den Strichen steht CLEARED · TO · LAND",
-"mark": "N*"
+"picture": "Die Kamera fliegt an der Kanzel vorbei, die drei Striche werden Worte: CLEARED · TO · LAND. Dahinter springt die Landebahn an, Lampe um Lampe",
+"mark": "B*"
 },
 {
 "id": "H.13",
@@ -113,7 +113,7 @@
 "dur": 6.19,
 "text": "One of those planes is carrying a vaccine against skin cancer, made for one person at a time.",
 "type": "E",
-"picture": "Die Lampen gehen wieder aus, ein Flugzeug zieht darüber hinweg, wir sehen genau von oben in seine Kabine: alle Sitze leer, nur auf einem ist eine leuchtende Ampulle angeschnallt. SKIN CANCER VACCINE · MADE FOR ONE PERSON",
+"picture": "⇐ die Kamera steht senkrecht über der Bahn, ein Flugzeug schiebt sich darunter, sein Dach öffnet sich: alle Sitze leer, nur auf einem ist eine leuchtende Ampulle angeschnallt, auf dem Etikett MADE FOR one PERSON. Auf den Tragflächen steht VACCINE · AGAINST SKIN CANCER",
 "mark": "N"
 },
 {
@@ -122,7 +122,7 @@
 "dur": 2.02,
 "text": "The machines have done their part.",
 "type": "E",
-"picture": "⇐ die zwei Sitzreihen werden die zwei Lampenreihen der Landebahn, von vorn, ganz flach über dem Boden. Links springt die Cyan-Reihe an: THE MACHINES · DONE",
+"picture": "⇐ die Kamera fällt bis auf den Boden der Landebahn, das Flugzeug muss durchstarten und kreist wieder. Links brennt die Cyan-Reihe bis zum Horizont, am Schild steht THE MACHINES · DONE",
 "mark": "N"
 },
 {
@@ -140,7 +140,7 @@
 "dur": 4.17,
 "text": "By June twenty-eighth, somebody is supposed to say yes or no.",
 "type": "E",
-"picture": "Am Fuß der dunklen Reihe steht der Schalter: ein Messerschalter aus Kupfer, doppelt so hoch wie der Mensch davor. Oben YES, unten NO, die schwere Klinge steht waagerecht in der Luft: BY JUNE 28",
+"picture": "Fahrt an der dunklen Reihe entlang. An ihrem Ende steht der Schalter: eine Tafel, doppelt so hoch wie der Mensch davor, oben YES, unten NO, dazwischen auf dem Schild BY JUNE 28. Der Kupferhebel steht waagerecht in der Luft, eine Hand liegt am Griff und zittert",
 "mark": "N"
 },
 {
@@ -149,7 +149,7 @@
 "dur": 5.57,
 "text": "Meanwhile, in an office in Tokyo, the machines have started to complain.",
 "type": "M",
-"picture": "⇐ der Spalt zwischen den zwei Kupferbacken wird der Schlitz eines Holzkastens: COMPLAINTS. Die Kamera fährt zurück, ein Großraumbüro in Tokio bei Nacht; an jedem Tisch eine Cyan-Scheibe, aus allen gleiten Zettel in den überquellenden Kasten",
+"picture": "⇐ der dunkle Spalt zwischen den zwei Kupferbacken wird der Schlitz im Deckel eines Holzkastens mit Vorhängeschloss: COMPLAINTS. Die Kamera fährt zurück, ein Großraumbüro in Tokio bei Nacht, zwanzig Tische, an jedem eine Cyan-Scheibe, von allen gleiten Zettel in den Kasten",
 "mark": "N"
 },
 {

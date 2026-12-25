@@ -25,17 +25,29 @@ Wow-Momente stehen in [MOTION.md](MOTION.md) unter „Bau-Stationen“. Sie beko
 
 ## Gemeinsame Teile in `lib/`
 Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehen. Nimm sie von dort, zeichne sie nicht neu und ändere sie nicht. Fehlt eine Ansicht, ergänze sie in deiner eigenen Datei und melde es.
+Über jeder Funktion steht, was ihre Werte bedeuten. Vor dem ersten Einsatz lesen: `grep -B3 "^export" lib/plane.mjs`.
 
-| Datei | was sie zeichnet |
-|---|---|
-| `lib/ring.mjs` | Jahresring (Gold = unseres, Cyan = Maschinenjahr), stehend oder flach, zwölf Striche, Warteschleife mit kreisenden Lichtern |
-| `lib/plane.mjs` | Flugzeug als Maschinenjahr: von vorn im Anflug, schräg von der Seite, von unten, winzig als Licht |
-| `lib/runway.mjs` | Landebahn 27 mit zwei Lampenreihen, jede Lampe einzeln schaltbar |
-| `lib/tower.mjs` | Tower mit Milchglas-Kanzel, von fern und von unten |
-| `lib/switch.mjs` | Messerschalter aus Kupfer mit YES und NO |
-| `lib/machine.mjs` | die Cyan-Scheibe: Drehzahl, Helligkeit, von vorn und schräg |
-| `lib/people.mjs` | die Leute dieses Films mit ihren Mänteln, die Erstklässlerin |
-| `lib/home.mjs` | dein Haus auf dem Hügel, dein Bett von oben, Clarks Haus |
+| Datei | was sie zeichnet | Funktionen |
+|---|---|---|
+| `lib/ring.mjs` | Jahresring wie ein Tor (Gold = unseres, Cyan = Maschinenjahr) · flacher Ring am Himmel, kreisendes Licht, Warteschleife aus neun Ringen | `yearRing yearLine ringLight` · `skyRing circling holding underTheStack LEVELS` |
+| `lib/plane.mjs` | Flugzeug aus Körpern, von jeder Seite: vorn, unten, oben, schräg. Zwölf runde Fenster, `who` = wer dahinter sitzt, `lit`, `bright` | `plane windowAt wingFromInside` |
+| `lib/cabin.mjs` | dasselbe Flugzeug genau von oben mit offenem Dach, leere Sitze, Ampulle | `cabin PASSENGER` |
+| `lib/runway.mjs` | Landebahn 27, jede Lampe einzeln (`left(i)`, `right(i)`), `number: null` ohne 27 | `runway lampPlace CYAN GOLD` |
+| `lib/boards.mjs` | leuchtende Schilder neben der Bahn, zwei Zeilen | `board` |
+| `lib/tower.mjs` | Tower, von fern bis dicht vor der Kanzel, Worte auf dem Glas (`stroke` = leerer Strich, `there` = Wort) | `tower CAB` |
+| `lib/switch.mjs` | Tafel mit Kupferhebel, YES und NO, Schild dazwischen (`dateText`), `angle` −1 NO … 0 offen … 1 YES | `lever leverAt gripAt cable` |
+| `lib/office.mjs` | Büro in Tokio bei Nacht mit zwanzig Maschinen, Beschwerdekasten, Zettel im Raum | `office complaintBox beam note DESKS machineAt` |
+| `lib/machine.mjs` | die Cyan-Scheibe: haushoch, auf dem Tisch oder als Triebwerk | `turbine turbineInto spin` |
+| `lib/people.mjs` | alle Mäntel dieses Films, die Erstklässlerin mit Ranzen, Büste im Auto, du mit Becher | `CAST childF bust mug` |
+| `lib/home.mjs` | dein Bett genau von oben im Lichtkreis der Lampe, dein kleines Haus | `bedAbove rimOfLight POOL smallHouse PANE` |
+| `lib/city.mjs`, `lib/sky.mjs` | deine Stadt bei Nacht aus der Luft · Abendhimmel mit Sternen für jede Kamera, Wolkenmeer | `city` · `dusk cloudSea` |
+| `lib/trees.mjs`, `lib/winter.mjs` | kahler Baum, Krone mit Laub oder Blüten, Tannen, Hügel, segelnde Blätter · Schnee, Kranz, Schleife, Geschenkanhänger | `bareTree crown firTree hills sailing` · `snow wreath bow giftTag` |
+| `lib/signs.mjs` | Ziffernrolle wie ein Kilometerzähler, Maßlinie | `rolling measure` |
+| `lib/solid.mjs` | Kasten aus Flächen vor jeder Kamera, Schrift oder Zeichnung auf einer seiner Flächen | `box onFace` |
+| `lib/eye.mjs` | Kamera, die überallhin schaut, auch senkrecht nach oben oder unten; Umriss und Lage fester Dinge | `eye lookAt inside place outline together outOfPicture` |
+| `lib/passage.mjs` | für Übergänge: gleichmäßiger Zoom von Kreis zu Kreis, Zeiten des nächsten Bildes | `zoomBetween through timesOf` |
+
+Clarks Haus mit dem runden flackernden Fenster zeichnet Station 1 zuerst (1.32), in `lib/clarks_house.mjs`, denn der Schluss braucht es dreimal.
 
 ## Maßstab
 Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
@@ -51,6 +63,11 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 - Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
 - Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues. Zeilen vom Typ C sind echte Clips: Die zeigt `film.mjs`, du baust nur den Rahmen davor und danach (`openInto`, `closeInto`).
 - Übergänge stehen in MOTION.md. Weichst du ab, trägst du dort die neue Verwandlung ein: welches Ding aus A wird welche Form in B.
+- **So geht ein Übergang:** `out: { k: 'fn', lead: .5, dur: 1.3, fn(ctx, u, before, after, t, s) {…} }`. Ohne `k: 'fn'` wird er ohne Meldung zum harten Schnitt. Bei `u = 0` steht genau das alte Bild da, mit seiner Kamera, seinem Licht und seinen Spiegelungen, bei `u = 1` genau das neue. `s` gehört zum alten Bild, für Zeiten aus dem neuen `timesOf(s, '1.05', '1.06')` nehmen. Zeichnest du `before` oder `after` verkleinert, dann mit `scaled(…)`, sonst passt das Korn nicht.
+- **Fahrt mit Umkehr:** Der Zoom kommt genau dort zur Ruhe, wo das Bild wechselt, nur die Drehung läuft weiter.
+- **Was schneller oder langsamer wird, wird aufsummiert** (`spin(t, start, tempo, anlauf)`), nie `tempo(t) * t`: Das springt.
+- **Schnell genug bleiben:** Was außerhalb des Bildes liegt, nicht zeichnen (`outOfPicture`). Große Flächen, die stillstehen, in `art(…)` oder `plate(…)`. In Nahaufnahmen direkt zeichnen, denn vergrößerte Zwischenbilder werden streifig.
+- `T.G('Wort', n)` zählt die Treffer ab 0. Bei `--snap` ist `2.15` die Zeile 2.15; eine Sekunde schreibst du mit drei Stellen: `222.151`.
 - Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.
 - Unter 250 ms je Bild in 1080p.
 - Nichts ins Netz schreiben, nichts einchecken, keine weiteren Agenten starten. Die Dateien `skript-v6.md`, `kritik-0-fassung-v6.md`, alte `vo-*` und `umbau/` nicht öffnen.
@@ -59,7 +76,7 @@ Ein Fremder ohne Ton muss das Standbild verstehen.
 1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
 2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.0,72.1,72.2,…`.
 3. **Neben die Referenzbilder und neben den Hook legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
-4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs --from … --to …` in Stücken von höchstens 60 s, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
 5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
 
 **Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
