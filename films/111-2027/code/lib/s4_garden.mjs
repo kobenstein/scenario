@@ -371,16 +371,16 @@ function columnsOf(see, sx, wide, wall) {
 }
 
 const CROWN = HIGH + TILE.over;
-/** One upright piece of one wall. crown = with the leaves along the upper edge, body = with the wall below them */
-function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air, body = true, crown = true }) {
+/** One upright piece of one wall. crown = with the leaves along the upper edge, body = with the wall below them, sunk = so deep it already stands in the ground */
+function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air, sunk = 0, body = true, crown = true }) {
   const [x, high, z] = see.at;
   const line = horizonOf(see);
   const deepAt = (at) => ((wall.ax - x) * wall.nx + (wall.az - z) * wall.nz) / Math.min(-1e-4, rayAt(see, at) * wall.nx + wall.nz);
   const deep = deepAt(sx + wide / 2);
   const k = see.f / deep;
-  const [lowest, highest] = [Math.max(body ? 0 : HIGH - FRINGE.under, high - (H + 20 - line) / k), Math.min(crown ? CROWN : HIGH, high + (line + 20) / k)]; // what of it lies in the picture
+  const [lowest, highest] = [Math.max(body ? sunk : HIGH - FRINGE.under, high - (H + 20 - line) / k), Math.min(crown ? CROWN : HIGH, high + (line + 20) / k)]; // what of it lies in the picture
   if (lowest >= highest) return;
-  const least = body ? 0 : HIGH - 1.5 / k;
+  const least = body ? sunk : HIGH - 1.5 / k;
   const placeAt = (at) => { const own = clamp(deepAt(at), 0.05, deep * 4); return [x + rayAt(see, at) * own, z + own]; };
   const [one, other] = [placeAt(sx), placeAt(sx + wide)].map(([px, pz]) => wall.u + (px - wall.ax) * wall.tx + (pz - wall.az) * wall.tz);
   const spread = Math.min(0.9, Math.abs(other - one)); // metres of wall in this column
@@ -408,9 +408,9 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
     }
     const [own, picture] = sizes[level];
     const u = ((start % TILE.wide) + TILE.wide) % TILE.wide;
-    const edge = line + (high - HIGH) * k;
+    const [edge, ground] = [line + (high - HIGH) * k, line + (high - sunk) * k];
     ctx.save();
-    if (Math.max(foot0, foot1) + BAND.high > HIGH) { ctx.beginPath(); ctx.rect(sx - 50, edge, wide + 100, H + 60 - edge); ctx.clip(); }
+    if (Math.max(foot0, foot1) + BAND.high > HIGH || Math.min(foot0, foot1) < sunk) { ctx.beginPath(); ctx.rect(sx - 50, edge, wide + 100, ground - edge); ctx.clip(); }
     ctx.globalAlpha = a;
     ctx.transform(1, lean, 0, 1, 0, -lean * sx);
     ctx.drawImage(picture, u * own, 0, Math.max(0.5, spread * own), BAND.high * own, sx, line + (high - foot0 - BAND.high) * k, wide + 0.7, BAND.high * k);
@@ -446,7 +446,7 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
     const shut = 0.36 * (0.5 - 0.5 * (nx * main.to[0] + nz * main.to[1]));
     const thick = haze * 0.62 * (1 - Math.exp(-deep / 60));
     const both = 1 - (1 - shut) * (1 - thick);
-    const [top, foot] = [line + (high - HIGH) * k, line + high * k];
+    const [top, foot] = [line + (high - HIGH) * k, line + (high - sunk) * k];
     const tone = mixHex('#060822', air, Math.round((40 * thick) / both) / 40);
     ctx.globalAlpha = both;
     if (wall.round && k > 40) { // softly towards the upper edge, there it is open sky
@@ -484,7 +484,7 @@ function hedges(ctx, see, lines, { near = 0.1, far = 1e6, moods, plans, ...optio
   for (const [mood, share] of moods) {
     if (share <= 0) continue;
     ctx.globalAlpha = share;
-    for (const { from, to, k, near: own = 0.05, far: until = 1e6 } of plans) layFlat(ctx, see, tops(mood, from, to, k), { x0: from[0], z1: to[1], k, y: HIGH, near: Math.max(near, own), far: Math.min(far, until), strip: k > 34 && see.at[1] > 9 ? 1 : 2 });
+    for (const { from, to, k, near: own = 0.05, far: until = 1e6 } of plans) layFlat(ctx, see, tops(mood, from, to, k), { x0: from[0], z1: to[1], k, y: HIGH, near: Math.max(near, own), far: Math.min(far, until), strip: options.sunk > 0 || (k > 34 && see.at[1] > 9) ? 1 : 2 });
     ctx.globalAlpha = 1;
   }
   walls({ body: false }, 40);
@@ -537,9 +537,9 @@ const carpet = () => memo('garden blades and pebbles', () => {
   }
   return { blades, pebbles };
 });
-function grass(ctx, see, mood, share, sun) {
+function grass(ctx, see, mood, share, sun, sunk = 0) {
   const line = horizonOf(see);
-  const [x0, over, z0] = see.at;
+  const [x0, over, z0] = [see.at[0], see.at[1] - sunk, see.at[2]];
   const { blades, pebbles } = carpet();
   const inPicture = (x, z) => {
     const deep = z - z0;
@@ -575,7 +575,7 @@ function grass(ctx, see, mood, share, sun) {
   ctx.globalAlpha = 1;
 }
 /** Paints the lawn with the shadows of the hedges, from above */
-function paintLawn(c, mood, { sun, low, onLawn }) {
+function paintLawn(c, mood, { sun, low, onLawn, sunk }) {
   const { x0, x1, z0, z1, k } = PLOT;
   const [w, h] = [(x1 - x0) * k, (z1 - z0) * k];
   c.drawImage(lawnPicture(mood), 0, 0);
@@ -583,7 +583,7 @@ function paintLawn(c, mood, { sun, low, onLawn }) {
   const [dark, d] = memo('garden shadow page', () => canvas(w, h));
   d.reset();
   d.fillStyle = mood.shadow;
-  const long = HIGH / (low ?? mood.low);
+  const long = Math.max(0, HIGH - sunk) / (low ?? mood.low);
   shadowPlan(d, k, x0, z1, [-mood.to[0] * long, -mood.to[1] * long]);
   c.globalAlpha = 0.84 * mix(0.5, 1, sun);
   c.drawImage(dark, 0, 0);
@@ -591,19 +591,19 @@ function paintLawn(c, mood, { sun, low, onLawn }) {
   onLawn?.(c, { x0, z1, k });
 }
 /** The lawn on the screen. sun = 0..1, how much light reaches the ground outside of the shadows, low = height of the sun, moves = the light on it changes right now */
-function lawn(ctx, see, mood, { sun = 1, low = null, share = 1, onLawn = null, moves = false }) {
+function lawn(ctx, see, mood, { sun = 1, low = null, share = 1, onLawn = null, moves = false, sunk = 0 }) {
   const { x0, x1, z0, z1, k } = PLOT;
   const [w, h] = [(x1 - x0) * k, (z1 - z0) * k];
   let page;
   if (moves) {
     const [own, c] = memo('garden lawn page', () => canvas(w, h));
     c.reset();
-    paintLawn(c, mood, { sun, low, onLawn });
+    paintLawn(c, mood, { sun, low, onLawn, sunk });
     page = freeze(own);
-  } else page = art(`garden lawn ${mood.name} ${sun} ${low}`, w, h, (c) => paintLawn(c, mood, { sun, low, onLawn }));
+  } else page = art(`garden lawn ${mood.name} ${sun} ${low}`, w, h, (c) => paintLawn(c, mood, { sun, low, onLawn, sunk }));
   ctx.save();
   ctx.globalAlpha *= share;
-  layFlat(ctx, see, page, { x0, z1, k, strip: see.at[1] > 9 ? 1 : 2 }); // from high above the long shadows show every step
+  layFlat(ctx, see, page, { x0, z1, k, y: sunk, strip: see.at[1] - sunk > 9 ? 1 : 2 }); // from high above the long shadows show every step
   ctx.restore();
 }
 
@@ -646,8 +646,11 @@ const treePicture = (mood, kind, seed) => art(`garden tree ${mood.name} ${kind} 
     }
   }
 });
-function distance(ctx, see, moods) {
-  const [x, high, z] = see.at;
+/** sunk = how deep the hedges and the nearer trees already stand in the ground. The trees at the horizon stay. */
+function distance(ctx, see, moods, sunk = 0) {
+  const [x, , z] = see.at;
+  const high = see.at[1] - sunk;
+  const [tall, left] = [HIGH - sunk, 1 - sunk / HIGH];
   const line = horizonOf(see);
   const tone = (pick) => (moods.length < 2 ? pick(moods[0][0]) : mixHex(pick(moods[0][0]), pick(moods[1][0]), moods[1][1]));
   const [front, top, air] = [tone((mood) => mood.shade[1]), tone((mood) => mood.top[1]), mixTone(moods, 'haze')];
@@ -656,25 +659,27 @@ function distance(ctx, see, moods) {
     const k = see.f / deep;
     const thick = 0.8 * (1 - Math.exp(-deep / 210));
     if (thing.tree) {
-      const [sx, tall] = [W / 2 + (thing.x - x) * k, thing.high * k];
-      if (sx < -tall || sx > W + tall || line + (high - thing.high) * k > H || line + high * k < 0) continue;
+      const [sx, size] = [W / 2 + (thing.x - x) * k, (thing.high * k) / 590];
+      const stays = thing.z > 280 ? 1 : left;
+      if (stays <= 0 || sx < -590 * size || sx > W + 590 * size || line + (high - thing.high) * k > H || line + high * k < 0) continue;
+      const shown = stays < 1 ? 30 + 590 * stays : 640;
       for (const [mood, share] of moods) {
         if (share <= 0) continue;
         ctx.globalAlpha = share;
-        const size = tall / 590;
-        ctx.drawImage(treePicture(mood, thing.tree, thing.seed), sx - 230 * size, line + high * k - 620 * size, 460 * size, 640 * size);
+        ctx.drawImage(treePicture(mood, thing.tree, thing.seed), 0, 0, 460, shown, sx - 230 * size, line + high * k - (stays < 1 ? shown : 620) * size, 460 * size, shown * size);
       }
       ctx.globalAlpha = 1;
       continue;
     }
+    if (left <= 0) continue;
     const [l, r] = [W / 2 + (thing.x0 - x) * k, W / 2 + (thing.x1 - x) * k];
     if (r < -20 || l > W + 20) continue;
-    const [edge, foot] = [line + (high - HIGH) * k, line + high * k];
+    const [edge, foot] = [line + (high - tall) * k, line + high * k];
     ctx.fillStyle = mixHex(front, air, thick);
     ctx.fillRect(l, edge, r - l, foot - edge);
-    if (high > HIGH) {
+    if (high > tall) {
       const back = see.f / (deep + thing.deep);
-      const [bl, br, by] = [W / 2 + (thing.x0 - x) * back, W / 2 + (thing.x1 - x) * back, line + (high - HIGH) * back];
+      const [bl, br, by] = [W / 2 + (thing.x0 - x) * back, W / 2 + (thing.x1 - x) * back, line + (high - tall) * back];
       form(ctx, [[l, edge], [r, edge], [br, by - 1], [bl, by - 1]], mixHex(top, air, thick * 0.6));
     } else {
       ctx.fillStyle = mixHex(top, air, thick * 0.6);
@@ -736,16 +741,27 @@ export const PLANS = [{ from: [-66, 18], to: [66, 58], k: 14 }, { from: [-60, -1
 /**
  * The whole garden for a camera from gardenEye. moods = [[mood, 1], [mood, share]], among = [[z, draw(ctx, see)], …] what stands between the hedges
  * lit = sun on the walls, sun = on the lawn, low = height of the sun, rim = light along the upper edges, plans = which pictures of the tops lie where, onLawn(c, plot) paints on the lawn from above, moves = the light on the lawn changes
+ * sunk 0 … HIGH = the hedges sink into the ground until only their golden tops lie on it. The ground then has the height `sunk`, the camera must stand higher by as much. floor(ctx) paints on the ground, under all hedges, bare = it hides the whole lawn
  */
-export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, onLawn = null, moves = false } = {}) {
+export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, onLawn = null, moves = false, sunk = 0, floor = null, bare = false } = {}) {
   const line = horizonOf(see);
   gardenSky(ctx, line, t, moods, sky);
   form(ctx, (c) => c.rect(-60, line, W + 120, H + 80 - line), mixHex(mixTone(moods, 'lawn'), mixTone(moods, 'sunlit'), 0.86 * sun), sh(0, line - 10, 0, line + 190, mixTone(moods, 'haze'), 0.8));
-  distance(ctx, see, moods);
-  for (const [mood, share] of moods) if (share > 0) { lawn(ctx, see, mood, { sun, low, share, onLawn, moves }); if (see.at[1] < 9) grass(ctx, see, mood, share * clamp((9 - see.at[1]) / 3), sun); }
+  floor?.(ctx);
+  distance(ctx, see, moods, sunk);
+  const over = see.at[1] - sunk;
+  if (!bare) for (const [mood, share] of moods) if (share > 0) { lawn(ctx, see, mood, { sun, low, share, onLawn, moves, sunk }); if (over < 9) grass(ctx, see, mood, share * clamp((9 - over) / 3), sun, sunk); }
+  if (floor && !bare) { // once more over the lawn itself, which was laid on it
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-60, line + (over * see.f) / (PLOT.z1 - see.at[2]), W + 120, H + 200);
+    ctx.clip();
+    floor(ctx);
+    ctx.restore();
+  }
   let far = 1e6;
-  const lines = sightLines(see);
-  const options = { moods, lit, low, rim, haze, plans };
+  const lines = sunk < HIGH ? sightLines(see) : [];
+  const options = { moods, lit, low, rim, haze, plans, sunk };
   for (const [z, draw] of among.toSorted(([one], [other]) => other - one)) {
     const deep = z - see.at[2];
     hedges(ctx, see, lines, { near: Math.max(0.1, deep), far, ...options });

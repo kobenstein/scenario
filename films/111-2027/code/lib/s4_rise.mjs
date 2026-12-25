@@ -1,10 +1,11 @@
-// 4.25 and 4.26 · You stand between hedges, and the camera goes up: the hedges write SLOW, and you are the dot in the middle of the O. Then the sun rises and gilds every edge up to the horizon, and in front of the word the flowers open: BEST NEWS OF 2027.
+// 4.25 to 4.27 · You stand between hedges, and the camera goes up: the hedges write SLOW, and you are the dot in the middle of the O. Then the sun rises and gilds every edge up to the horizon, and in front of the word the flowers open: BEST NEWS OF 2027. In 4.27 the hedges sink, the camera comes down into the O, and there the planes wait for the ducks.
 // The garden itself: s4_garden.mjs. Metres, you stand at (0, 0, 0). The camera already belongs to the end of the corridor in 4.24, so that one movement leads from there up into the sky.
 import { art, clamp, form, glide, H, halo, lin, mix, mixHex, P, personF, prng, rgba, s2, sh, W, widthOf } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { DAWN, garden, layFlat, SUNRISE } from './s4_garden.mjs';
+import { crossing, crossingPlan, LOW, SUN_AT, tarmac } from './s4_crossing.mjs';
+import { DAWN, garden, HIGH, layFlat, SUNRISE } from './s4_garden.mjs';
 import { type } from './s3_teile.mjs';
 import { snapshot } from './s4_tiles.mjs';
 
@@ -13,9 +14,9 @@ const TALL = 1.75;
 export function risePlan(s) {
   const start = s.r('4.25');
   const sun = s.r('4.26');
-  return { start, back: start - 0.84, up: start + 0.08, slow: s.w('are slow') + 0.28, sun, best: s.w('best'), news: s.w('news'), of: s.w('in twenty'), year: s.w('twenty-seven'), end: s.r('4.27') };
+  return { start, back: start - 0.84, up: start + 0.08, slow: s.w('are slow') + 0.28, sun, best: s.w('best'), news: s.w('news'), of: s.w('in twenty'), year: s.w('twenty-seven'), end: s.r('4.27'), next: crossingPlan(s) };
 }
-/** First it goes back until you are small, then up over the hedges, and when the sun comes it sinks until the horizon is in the picture. Heights and distances as logarithms, so that the way looks even */
+/** First it goes back until you are small, then up over the hedges, and when the sun comes it sinks until the horizon is in the picture. In 4.27 it comes down into the O, to the height of a duck. Heights and distances as logarithms, so that the way looks even */
 export function riseCamera(t, p) {
   const at = (height, far, cy, f, x = 0, z = 0) => [Math.log(height), Math.log(far), cy, f, x, z];
   const [height, far, cy, f, x, z] = glide(t, [
@@ -25,10 +26,14 @@ export function riseCamera(t, p) {
     [p.slow + 0.1, at(37, 33.8, -346, 900, -2)],
     [p.sun - 0.4, at(37.8, 34.5, -346, 900, -2)],
     [p.sun + 0.85, at(17.6, 31.8, 172, 900, -1.4, -9.5)],
-    [p.end + 0.6, at(16.4, 30.2, 172, 900, -1.4, -9.5)],
+    [p.next.dive, at(16.4, 30.2, 172, 900, -1.4, -9.5)],
+    [p.next.low, at(LOW.height, LOW.far, LOW.cy, LOW.f, LOW.x)],
+    [p.next.end + 0.6, at(LOW.height, LOW.far - 0.1, LOW.cy, LOW.f, LOW.x)],
   ]);
-  return eye({ at: [x, Math.exp(height), z - Math.exp(far)], f, cy, near: 0.05 });
+  return Object.assign(eye({ at: [x, Math.exp(height), z - Math.exp(far)], f, cy, near: 0.05 }), { cy });
 }
+/** The same camera, `lift` metres higher over a world that has risen by as much */
+const lifted = (see, lift) => Object.assign(([x, y, z]) => see([x, y - lift, z]), { at: [see.at[0], see.at[1] + lift, see.at[2]], f: see.f, near: see.near });
 
 /** The words lie on the lawn as beds of flowers, a little raised */
 const BED = { z1: -13.7, deep: 5.6, k: 44, wide: 14, size: 4.1 };
@@ -83,24 +88,44 @@ function flowers(ctx, see, t, p) {
   });
 }
 /** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it */
-export function youInTheO(ctx, see, t, p) {
+export function youInTheO(ctx, see, t, p, glow = 1) {
   const [x, y, k] = see([0, 0, 0]);
   const day = s2(lin(p.sun + 0.2, p.sun + 1.6, t));
   const up = s2(lin(p.sun, p.sun + 0.7, t));
   const small = s2(lin(96, 40, k)); // from far away a soft light keeps you in sight
   if (small < 1) form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.08 * k, 0, 0, 7), rgba('#0a0b33', 0.7 * (1 - small)));
-  if (small > 0) halo(ctx, x, y - 0.9 * k, 3.2 * k, P.g1, small * (0.35 + 0.3 * day), { grain: 0.2 });
+  if (small * glow > 0) halo(ctx, x, y - 0.9 * k, 3.2 * k, P.g1, small * glow * (0.35 + 0.3 * day), { grain: 0.2 });
   personF(ctx, x, y, TALL * k * mix(1, 1.25, lin(100, 34, k)), { t, back: 1, look: CAST.you, arms: 'down', nod: mix(-0.38, 0.8, up), l: 0.3 + 0.5 * day, r: 0.35 + 0.65 * day, shade: 0.65 });
 }
 /** The same garden in two lights. The sun does not fade in: its light comes over the hedges from the horizon, like a tide */
 const before = (t, p) => ({ moods: [[DAWN, 1]], lit: 0.5, rim: 0.25, sun: 0.2, low: 0.16, sky: { sunAt: W / 2 + 415, sun: null, clouds: [180, 170] } });
-const sunny = (t, p) => ({
+const sunny = (t, p, f = 900) => ({
   moods: [[SUNRISE, 1]], lit: 1, rim: 1, sun: 1, low: mix(0.24, 0.62, s2(lin(p.sun, p.sun + 2.8, t))), moves: t < p.sun + 2.8,
-  sky: { sunAt: W / 2 + 415, sun: mix(-80, 26, s2(lin(p.sun, p.sun + 2.7, t))), clouds: [180, 170] },
+  sky: { sunAt: W / 2 + SUN_AT * f, sun: mix(-80, 26, s2(lin(p.sun, p.sun + 2.7, t))), clouds: [180, 170] },
 });
+/** 4.27: the hedges sink, the taxiway spreads, and then the ground carries nothing but paint, planes, ducks and you */
+function andDown(ctx, see, t, p) {
+  const { next } = p;
+  const line = see.cy;
+  const sunX = W / 2 + SUN_AT * see.f;
+  const sunk = Math.min(HIGH, (HIGH + 0.05) * s2(lin(next.dive - 0.06, next.sunk, t)));
+  const wide = mix(1.25, 90, s2(lin(next.dive, next.sunk - 0.1, t)) ** 2);
+  const above = lifted(see, sunk);
+  const base = sunny(t, p, see.f);
+  const youFar = 1 - s2(lin(next.turn - 0.25, next.turn, t));
+  garden(ctx, above, t, {
+    ...base, rim: 1 - 0.6 * (sunk / HIGH), moves: true, sunk, floor: (c) => tarmac(c, see, { wide, line, sunX }), bare: wide > 66,
+    among: [[0, () => { if (t < next.turn) youInTheO(ctx, see, t, p, youFar); }], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35),
+  });
+  crossing(ctx, see, t, next, { line, sunX, paint: s2(lin(next.sunk - 0.35, next.sunk + 0.1, t)), you: t >= next.turn });
+}
 export function slowGarden(ctx, t, s) {
   const p = risePlan(s);
   const see = riseCamera(t, p);
+  if (t > p.next.dive - 0.06) {
+    andDown(ctx, see, t, p);
+    return;
+  }
   const among = [[0, () => youInTheO(ctx, see, t, p)], [BED.z1 - 0.2, () => flowers(ctx, see, t, p)]].filter(([z]) => z > see.at[2] + 0.35);
   const tide = lin(p.sun + 0.02, p.sun + 1.5, t);
   if (tide < 1) garden(ctx, see, t, { ...before(t, p), among: among.slice(0, 1) });

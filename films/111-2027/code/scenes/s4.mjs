@@ -23,5 +23,5 @@ export default () => [
   { id: '4.19', draw: onAndOn, out: shadowIsBed }, // with 4.20 and 4.21
   { id: '4.22', draw: carpetNight, out: oneOfMany }, // with 4.23
   { id: '4.24', draw: corridorWalk, out: overgrown },
-  { id: '4.25', draw: slowGarden }, // with 4.26
+  { id: '4.25', draw: slowGarden }, // with 4.26 and 4.27
 ];
