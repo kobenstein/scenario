@@ -305,7 +305,7 @@ export default (T, R) => {
   };
   // ── 2.46 four of the five days open like shutters, behind them is sky ──
   const s246 = (ctx, t, s) => {
-    const O = [s.a - .06, s.w('your') - .08, s.w('week') - .02, s.w('just') + .01], fr = s.w('free'), z = 1 + .05 * s2(lin(s.a, s.b, t));
+    const O = [s.a + .01, s.w('your') - .08, s.w('week') - .02, s.w('just') + .01], fr = s.w('free'), z = 1 + .05 * s2(lin(s.a, s.b, t));
     // the wings fly open in 8 frames, bang against the wall, bounce back and come to rest
     const fling = (q) => (q <= 0 ? 0 : q < .27 ? (q / .27) ** 1.5 : 1 - .19 * Math.exp(-5.2 * (q - .27)) * Math.abs(Math.sin(2 * Math.PI * 1.9 * (q - .27)))), knock = O.reduce((a, q) => a + ring(t - q - .27, 7, 11), 0);
     scaled(ctx, W / 2, 560, z, (c) => { c.translate(-W / 2, -560 + 5 * knock); B.fiveWindows(c, t, { open: (i) => (i > 3 ? 0 : fling(t - O[i])), free: s2(lin(fr - .15, fr + 1.5, t)), up: bk(lin(fr - .12, fr + .30, t), 1.3) - .05 * s2(lin(fr + .3, fr + .7, t)) + .03 * Math.sin(7 * (t - fr)) * lin(fr + .5, fr + .9, t) }); });

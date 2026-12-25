@@ -25,7 +25,7 @@ export default (T, R) => {
       neat: (i) => bk(lin(got + .06 + i * .118, got + .34 + i * .118, t), 1.2), gem: t > a3 - .3 && [B.BOX[0] + .06 * Math.sin((z - 1.2) * 5) + .62 * s2(lin(thru + .2, a4 + .5, t)), glide(t, [[a3 - .3, 5.02], [got, 5.40], [thru, 5.38]]) - .50 * fall * fall + .10 * Math.sin(Math.PI * lin(thru + .24, thru + .52, t)) * (t > thru + .24), z, .082],
       cards: t > a4 - .3 && ((c, C) => B.dayCards(c, C, t, { land: (i) => lin(a4 - .22 + i * .15, a4 + .42 + i * .15, t), push })),
       hand: t > a4 + .5 && ((c, C) => { const p = C.pt([B.cardAt(0, push)[0], B.DESK, B.cardAt(0, push)[2] - .10]), e = xo(lin(a4 + .62, a4 + 1.16, t)); B.pointer(c, p[0] + 60 * (1 - e), p[1] + 700 * (1 - e) - 10 * Math.sin(Math.PI * lin(a4 + 1.02, a4 + 1.14, t)), .86, { rot: .10 + .05 * push }); }) }); };
-  add('S.01', { pre: 1.2, draw(ctx, t) { up(ctx, t); note(ctx, 250, 132, 'SCENARIO', { u: xo(lin(w('S.01', 'above'), w('S.01', 'above') + .4, t)) }); } });
+  add('S.01', { pre: 1.2, draw(ctx, t, s) { up(ctx, t); note(ctx, 250, 132, 'SCENARIO', { u: xo(lin(w('S.01', 'above'), w('S.01', 'above') + .4, t)) * (1 - s2(lin(s.b - .75, s.b - .2, t))) }); } });
   add('S.03', { draw: up });
   add('S.04', { draw: up });      // hard cut into the advertising break
 

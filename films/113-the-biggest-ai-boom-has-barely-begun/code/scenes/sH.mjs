@@ -383,11 +383,10 @@ export default () => {
         const y0 = mix(1180, -260, open ** 1.5), k = .194 * s2(open * 1.2) + .006 * lin(end + .4, s.b - .45, t); S.tear(c, y0, k, { paper: S.sheet34, behind: (b) => dawn(b, t) }); halo(c, 960, 640, 900, P.g1, .30 * s2(open), { grain: .3, flat: 1.1 });
       }, lean34(t, s)); },
     fast: (s) => [[s.w('wrong') + .4, s.w('ending') + .4]],
-    // the tear closes from top to bottom like a zip fastener, the page behind it is whole and clean again; the light leans over and becomes the cone of the lamp
+    // the tear closes from top to bottom like a zip fastener, the page behind it is whole and clean again and lies in the light of the lamp
     out: { k: 'fn', lead: .45, dur: .8, fn: (ctx, u, dA, dB, t, s) => {
       if (u > .985) return dB(ctx); const e = q4(u), [z0, y0] = look34(t, s), z = mix(z0, 1, e), y = mix(y0, 540, q4(clamp(u * 1.5))), whole = s2(lin(.1, .5, u)), zip = mix(-260, 1240, s2(lin(0, .84, u))), k = .2, [im, b] = nextPage(); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, W, H); dB(b);
       scaled(ctx, 960, 540, z, (c) => { c.translate(-960, -y); S.tear(c, zip, k, { paper: (p) => { S.sheet34(p); p.save(); p.globalAlpha *= whole; p.drawImage(im, 0, 0); p.restore(); }, behind: (h) => dawn(h, t) }); halo(c, 960, 640, 900, P.g1, .30 * (1 - whole), { grain: .3, flat: 1.1 }); }, lean34(t, s) * (1 - e));
-      const m = s2(lin(.15, .85, u)), top = (zip - y) * z + 540, w = k * Math.max(0, 1080 - top) * z, q = (a, v) => a.map((n, i) => mix(n, v[i], m)), A = q([960, top], [1210, 40]), B = q([960, 1080], [980, 660]), g = .75 * Math.sin(Math.PI * clamp(u * 1.05)), n = 3 + 57 * m ** 3; ctx.save(); ctx.globalCompositeOperation = 'screen'; form(ctx, [[A[0] - n, A[1]], [A[0] + n, A[1]], q([960 + w, 1080], [1560, 640]), q([960 - w, 1080], [380, 640])], null, sh(...B, ...A, '#ffc678', g * (1 - m), 1.1), sh(...A, ...B, '#ffc678', g * m * m, 1.1)); ctx.restore();
     } },
   });
   return shots;
