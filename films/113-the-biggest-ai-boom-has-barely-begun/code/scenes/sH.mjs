@@ -1,5 +1,5 @@
 // scenes/sH.mjs · film 113 · the hook, H.01 to H.35 (0:00 to 1:42). Places and things: lib/sH_parts.mjs; here only what happens when.
-import { W, H, P, q4, s2, xo, c3o, c3i, bk, at, osc, glide, lin, mix, clamp, rgba, form, sh, halo, blob, circlePts, limb, stage, layer, type, scaled, personF, personS, personT, STRIDE, memo, canvas, freeze } from '../lib/kit.mjs';
+import { W, H, P, q4, s2, xo, c3o, c3i, bk, at, osc, glide, lin, mix, clamp, rgba, form, sh, halo, orb, blob, circlePts, limb, stage, layer, type, scaled, personF, personS, personT, STRIDE, memo, canvas, freeze } from '../lib/kit.mjs';
 import { WHO } from '../lib/props.mjs';
 import * as S from '../lib/sH_parts.mjs';
 

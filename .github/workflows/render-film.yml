@@ -54,9 +54,9 @@ jobs:
       - name: Tools
         run: |
           (cd "${{ needs.plan.outputs.code }}" && npm ci --no-audit --no-fund --ignore-scripts) &
-          echo 'Acquire::Retries "8"; Acquire::http::Timeout "12"; Acquire::https::Timeout "12";' | sudo tee /etc/apt/apt.conf.d/99fast > /dev/null   # a mirror that does not answer once held a machine for 15 minutes
-          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg) > /dev/null &
-          wait; lscpu | grep -E "Model name|^CPU\(s\)"
+          # a mirror that does not answer has held a machine for 18 minutes, in spite of apt's own time limits: every try is ended after 100 s
+          (for n in 1 2 3 4 5; do sudo timeout -k 5 100 bash -c 'apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg' > /dev/null && break; echo "apt try $n failed"; sudo dpkg --configure -a > /dev/null || true; sleep 3; done) &
+          wait; ffmpeg -version | head -1; lscpu | grep -E "Model name|^CPU\(s\)"
       - name: Render
         run: node tools/cloud_render.mjs part "${{ needs.plan.outputs.code }}" ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
