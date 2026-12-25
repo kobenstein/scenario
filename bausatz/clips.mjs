@@ -13,7 +13,7 @@ const KEEP = 12; // decoded frames
 const NEAR = 1.5; // seconds before and after the clip in which a transition may still show it
 
 /**
- * The shots for all clips of a film, and prepare(t) that loads the frames around t.
+ * The shots for all clips of a film, prepare(t) that loads the frame for t, and missing(from, to).
  * slots = { C2: { row: '3.18', crop: [x, y, w, h], first: 1 } }. row = row of the shot list, crop = cut out of the source (to lose a burnt-in label), first = first frame that may be seen
  * about = { C2: { speaker, role, year, src } } from audio/clips_cfg.json, folder = where the frames are
  */
@@ -56,7 +56,9 @@ export function interviewClips({ T, slots, about, folder }) {
       caption(ctx, about[id], xo(lin(T.clip(id).start + 0.2, T.clip(id).start + 0.9, t)));
     },
   }));
-  return { shots, prepare, missing: Object.keys(slots).filter((id) => !count(id)) };
+  /** The clips without frames that would be seen between two seconds of the film */
+  const missing = (from, to) => Object.keys(slots).filter((id) => !count(id) && T.clip(id).start - NEAR < to && T.clip(id).end + NEAR > from);
+  return { shots, prepare, missing };
 }
 
 /** Name, role and year at the bottom left, source at the top left. All of it stays above the subtitles (y 885). */

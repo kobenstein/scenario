@@ -47,4 +47,7 @@ python3 tools/modell_sperre.py --film films/NN-your-title --schritt render --ein
 Commit the `modell-nachweis.json` it writes into the film's folder. With that file, unchanged code is cleared at once, also on GitHub's machines.
 The renderer of the kit asks the lock by itself; previews stay free.
 
+The final render runs on up to 20 of GitHub's machines at once, then one command burns in the subtitles and checks the master. Commands and details:
+[`bausatz/README.md`, “Endrender und Master”](../../bausatz/README.md#endrender-und-master).
+
 Skip files over 1 MB and third-party media (interview clips, press photos, source PDFs): keep them in your own storage.

@@ -1,12 +1,31 @@
 // Type. It belongs to the scene: painted on a wall, printed on paper, stamped on a crate. Serif capitals for the big words, small spaced Inter for labels.
 // Every function takes the same style: { size, font: 'serif' | 'italic' | 'sans', weight, sp }. sp = letter spacing in px, the two serifs know only one weight.
-import { clamp, lin, P } from './base.mjs';
+import { canvas, clamp, lin, P } from './base.mjs';
 import { xo } from './time.mjs';
 
 const SERIFS = { serif: 'Instrument Serif', italic: 'Instrument Serif Italic' };
 const face = (size, font, weight) => (font in SERIFS ? `${size}px "${SERIFS[font]}"` : `${weight} ${size}px "Inter"`);
 /** How much of a line lies to the left of its x */
 const BEFORE = { left: 0, center: 0.5, right: 1 };
+
+const [probe, probeCtx] = canvas(64, 64);
+function lookOf(sign, sample) {
+  probeCtx.reset();
+  probeCtx.font = sample;
+  probeCtx.fillText(sign, 8, 48);
+  return Buffer.from(probe.data());
+}
+/** face → the characters it has. Our font files know Latin letters, figures and the usual marks, no arrows and no ticks: such a character would be drawn as an empty box. */
+const written = {};
+function checkCharacters(text, font, weight) {
+  const sample = face(40, font, weight);
+  const known = (written[sample] ??= { box: lookOf('\u{10FFFF}', sample), signs: new Set() });
+  for (const sign of text) {
+    if (known.signs.has(sign)) continue;
+    if (lookOf(sign, sample).equals(known.box)) throw new Error(`the font "${font}" has no character "${sign}" (in "${text}"): draw it as a shape or write it differently`);
+    known.signs.add(sign);
+  }
+}
 
 /** face → text → width in em. Measuring leaks a little memory in the library, so no text is measured twice. */
 const measured = {};
@@ -27,6 +46,7 @@ export function widthOf(ctx, text, { size = 40, font = 'serif', weight = 600, sp
 export function type(ctx, text, x, y, { color = P.cream, align = 'left', a = 1, ...style } = {}) {
   if (a < 0.004) return;
   const { size = 40, font = 'serif', weight = 600, sp = 0 } = style;
+  checkCharacters(text, font, weight);
   const share = BEFORE[align] ?? 0;
   const before = share && share * (widthOf(ctx, text, style) - sp);
   ctx.save();

@@ -16,14 +16,19 @@
 //   out   the way into the next shot. Without it: a hard cut. { k: 'fn', fn, lead = .4, dur = .9 }: from `lead` seconds before the next shot on, for `dur` seconds, fn paints both.
 //         u runs 0 → 1, before(ctx) and after(ctx) paint the two shots. At u = 0 the picture has to be exactly `before`, at u = 1 exactly `after`, or it jumps.
 //         out may also be a function (next, s) that returns such an object.
+//   fast  (s) => [[from, to], …]: seconds of the film in which something inside the picture is so quick that sharp frames would stutter. Only matters for a render with --blur
 //   s     helpers of the shot: a and b = its start and end, r(id) and e(id) = start and end of a row, w(phrase, nth) and we(phrase, nth) = start and end of spoken words from this shot on
 import fs from 'node:fs';
-import { canvas, grain, H, vignette, W } from './base.mjs';
+import { canvas, clamp, grain, H, vignette, W } from './base.mjs';
 import { cameraFloat } from './camera.mjs';
 import { interviewClips } from './clips.mjs';
 import { timing } from './timing.mjs';
 
 const readJson = (url) => JSON.parse(fs.readFileSync(url, 'utf8'));
+
+// Motion blur: how long the shutter stands open, a good half of a frame at 30 per second, and how many moments of that time are mixed
+const SHUTTER = 0.55 / 30;
+const MOMENTS = 5;
 
 /**
  * dir      import.meta.url of the film, next to data/rows.json ([{ id, start, dur, text }], one row per sentence) and audio/timing.json
@@ -31,7 +36,8 @@ const readJson = (url) => JSON.parse(fs.readFileSync(url, 'utf8'));
  * clips    { C2: { row: '3.18' } }, see clips.mjs. Their frames lie in the folder CLIP_FRAMES (environment)
  * finish   what lies over every finished picture
  *
- * Returns { duration, T, shots, problems, prepare(t), frame(t) }. Call prepare(t) before frame(t). frame returns the same canvas every time.
+ * Returns { duration, T, shots, problems, complete(from, to), prepare(t), frame(t) }. Call prepare(t) before frame(t). frame returns the same canvas every time.
+ * Both take { blur: true } as well: then everything quick (each transition, the `fast` seconds of a shot) gets motion blur.
  */
 export async function createFilm({
   dir, chunks, clips = {}, background = '#0b0f2a', float = cameraFloat,
@@ -70,7 +76,6 @@ export async function createFilm({
     about: Object.keys(clips).length ? readJson(new URL('audio/clips_cfg.json', dir)) : {},
     folder: process.env.CLIP_FRAMES ?? '',
   });
-  real.missing.forEach((id) => report(`no frames of clip ${id} in CLIP_FRAMES`));
   shots.push(...real.shots.map((shot) => ({ ...shot, chunk: 'clips' })));
   if (!shots.length) throw new Error('the film has no shots');
 
@@ -103,13 +108,36 @@ export async function createFilm({
     };
   }
 
+  /** Is everything there between two seconds of the film? Clips without frames are reported here: outside of that range they do not matter, and the machines of the final render never have them. */
+  function complete(from = 0, to = T.duration) {
+    real.missing(from, to).forEach((id) => report(`no frames of clip ${id} in CLIP_FRAMES`));
+    return problems.size === 0;
+  }
+
   // ── draw ──
+  // Three pages that are used again for every frame. reset() empties them for good: after clearRect or a new coat of paint the library still holds on to what was there before.
   const [picture, ctx] = canvas(); // without camera breath and finish
   const [finished, out] = canvas();
+  const [page, pageCtx] = canvas(); // one of the two pictures of a transition
   const paint = (target, shot, t) => {
     target.save();
     shot.draw(target, t, shot.s);
     target.restore();
+  };
+  /**
+   * What before() and after() do: the picture is finished on a page of its own and then put down in one stroke. If it were painted straight through the outline of a transition,
+   * every single layer would shimmer through at the edge, and together that makes a bright hairline. It also lets a whole picture fade: globalAlpha counts once, for the page.
+   */
+  const putDown = (target, shot, t) => {
+    const { width, height } = target.canvas;
+    if (width !== W || height !== H) return paint(target, shot, t);
+    pageCtx.reset();
+    pageCtx.setTransform(target.getTransform()); // painted at its final size, so nothing gets soft
+    paint(pageCtx, shot, t);
+    target.save();
+    target.resetTransform();
+    target.drawImage(page, 0, 0);
+    return target.restore();
   };
   /** The way from `shot` into the next one, if there is one: { from, to, start, dur, fn } */
   function transition(shot) {
@@ -120,28 +148,52 @@ export async function createFilm({
   }
   const isLive = (way, t) => way && t >= way.start && t < way.start + way.dur;
 
-  function frame(t) {
+  /** What is to be seen at t: a shot, and the transition if one is under way */
+  function sceneAt(t) {
     const index = Math.max(0, shots.findLastIndex((shot) => t >= shot.a));
-    const way = [transition(shots[index]), transition(shots[index - 1])].find((candidate) => isLive(candidate, t));
-    ctx.save();
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, W, H);
-    if (way) way.fn(ctx, (t - way.start) / way.dur, (c) => paint(c, way.from, t), (c) => paint(c, way.to, t), t, way.from.s);
-    else paint(ctx, shots[index], t);
-    ctx.restore();
+    const [shot, earlier] = [shots[index], shots[index - 1]];
+    return { shot, earlier, way: [transition(shot), transition(earlier)].find((candidate) => isLive(candidate, t)) };
+  }
 
-    const { x, y, z, r } = float(t);
-    out.save();
+  /** The moments a frame is made of: t alone, or with blur several around t if something is quick there. They never reach across a hard cut. */
+  function momentsOf(t, blur) {
+    const { shot, earlier, way } = sceneAt(t);
+    if (!blur || !(way || shot.fast?.(shot.s).some(([from, to]) => t >= from && t < to))) return [t];
+    const first = earlier && !transition(earlier) ? shot.a : 0;
+    const last = (shot.next && !transition(shot) ? shot.b : T.duration) - 1e-6;
+    return Array.from({ length: MOMENTS }, (_, i) => clamp(t + SHUTTER * ((i + 0.5) / MOMENTS - 0.5), first, last));
+  }
+
+  async function prepare(t, { blur = false } = {}) {
+    for (const moment of momentsOf(t, blur)) await real.prepare(moment);
+  }
+
+  function frame(t, { blur = false } = {}) {
+    out.reset();
     out.fillStyle = background;
     out.fillRect(0, 0, W, H);
-    out.translate(W / 2 + x, H / 2 + y);
-    out.rotate(r);
-    out.scale(z, z);
-    out.drawImage(picture, -W / 2, -H / 2);
-    out.restore();
+    for (const [i, moment] of momentsOf(t, blur).entries()) {
+      const { shot, way } = sceneAt(moment);
+      ctx.reset();
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      if (way) way.fn(ctx, (moment - way.start) / way.dur, (c) => putDown(c, way.from, moment), (c) => putDown(c, way.to, moment), moment, way.from.s);
+      else paint(ctx, shot, moment);
+      ctx.restore();
+
+      const { x, y, z, r } = float(moment);
+      out.save();
+      out.globalAlpha = 1 / (i + 1); // all of the first, half of the second, a third of the third …, so in the end each has the same share
+      out.translate(W / 2 + x, H / 2 + y);
+      out.rotate(r);
+      out.scale(z, z);
+      out.drawImage(picture, -W / 2, -H / 2);
+      out.restore();
+    }
     finish(out, t);
     return finished;
   }
 
-  return { duration: T.duration, T, rows, shots, problems, transition, prepare: real.prepare, frame };
+  return { duration: T.duration, T, rows, shots, problems, complete, transition, prepare, frame };
 }

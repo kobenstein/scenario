@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """Checks a rendered film or preview for what only shows in motion.
 
-  python3 bausatz/pruefen.py preview.mp4 [--start 163.2]      --start = second of the film at which the preview begins
+  python3 bausatz/pruefen.py preview.mp4 [--start 163.2] [--ausschnitte crops/]      --start = second of the film at which the preview begins
+  python3 bausatz/pruefen.py film.mp4 --vergleich preview.mp4                        after the final render: does it look like the preview that was checked?
 
   SPRUNG   something jumps for a single frame inside a picture: a hand, a word, a whole layer. (Transitions: pruefen.mjs)
+           Most of them turn out to be harmless, a few are real and nobody else sees them. --ausschnitte puts two frames before and two after every jump side by side
   BLITZ    a large area flashes 3 times or more in one second. Danger for people with epilepsy, WCAG 2.3.1 allows 3
+  ANDERS   the final render does not show what the preview showed: a layer that stayed empty, a picture that is missing. Motion blur does not count
   Ruhe     hard cuts per minute, amount of motion, share of standstill, brightness, next to the values of film #123
 
-Needs ffmpeg and numpy. Ends with code 1 if there are jumps or flashes. A light or a number that switches in one frame counts as a jump too: give it 3 frames.
+Needs ffmpeg and numpy. Ends with code 1 if there is anything to look at. A light or a number that switches in one frame counts as a jump too: give it 3 frames.
 """
 import argparse
 import re
 import statistics
 import subprocess
 import sys
+from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
 WIDE, HIGH = 64, 36  # one field = 30 x 30 px of a 1080p picture
 FLASH = 0.05  # change of the relative luminance (0..1) of a large area
 FLASH_AREAS = 10  # of 49 overlapping areas
+EVERY = 15  # frames between two looks at the final render
 REFERENCE = {'motion': (0.8, 1.8), 'p90': (4, 8), 'still': (0.3, 2.7), 'light': (79, 90)}  # film #123, 24.12.2026
 
 
@@ -32,6 +38,18 @@ def ffmpeg(video, filters, *output):
 
 def clock(seconds):
     return f'{int(seconds // 60)}:{seconds % 60:05.2f}'
+
+
+class Jump(NamedTuple):
+    frame: int  # first frame after the jump
+    x: float
+    y: float
+    text: str
+
+
+def place(fields_found):
+    """Middle of some fields, in px of a 1080p picture"""
+    return (fields_found % WIDE).mean() * 30 + 15, (fields_found // WIDE).mean() * 30 + 15
 
 
 def read_fields(video):
@@ -61,9 +79,40 @@ def find_jumps(fields, fps, start):
             cuts.append(start + (i + 1) / fps)
         elif not busy[i] and not busy[i + 2] and jumps[i].sum() >= 3:  # several frames in a row: something sweeps through the picture
             where = np.flatnonzero(jumps[i])
-            x, y = (where % WIDE).mean() * 30 + 15, (where // WIDE).mean() * 30 + 15
-            found.append(f'SPRUNG   {clock(start + (i + 1) / fps)}  {len(where)} Felder um x {x:.0f} y {y:.0f}, bis {change[i][where].max()} von 255')
+            x, y = place(where)
+            found.append(Jump(i + 1, x, y, f'SPRUNG   {clock(start + (i + 1) / fps)}  {len(where)} Felder um x {x:.0f} y {y:.0f}, bis {change[i][where].max()} von 255'))
     return found, cuts
+
+
+def show_jumps(video, jumps, fps, folder):
+    """One strip per jump: two frames before, two after, a quarter of the picture around the spot. Six strips on a sheet, in the order of the list."""
+    size, strips = 320, []
+    for frame, x, y, _ in jumps:
+        left, top = np.clip(x - 240, 0, 1440) / 1920, np.clip(y - 240, 0, 600) / 1080
+        crop = f'crop=iw/4:iw/4:{left:.4f}*iw:{top:.4f}*ih,scale={size}:{size},tile=4x1,format=rgb24'
+        done = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, frame - 2.5) / fps:.4f}', '-i', video, '-an', '-vf', crop, '-frames:v', '1', '-f', 'rawvideo', '-'], capture_output=True, check=True)
+        strips.append(np.frombuffer(done.stdout, np.uint8).reshape(size, 4 * size, 3))
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    for first in range(0, len(strips), 6):
+        sheet = np.concatenate(strips[first:first + 6])
+        name = Path(folder, f'spruenge-{first + 1:03}.jpg')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{4 * size}x{len(sheet)}', '-i', '-', '-q:v', '3', name], input=sheet.tobytes(), check=True)
+        print(f'{name}: Sprung {first + 1} bis {min(first + 6, len(strips))}, je zwei Bilder davor und danach')
+
+
+def find_differences(film, preview, fps, start):
+    """Where the final render does not show what the preview showed. A field may differ by as much as the preview itself moves there from one frame to the next: that is motion blur."""
+    if abs(len(film) - len(preview)) > 1:
+        return [f'ANDERS   Der Film hat {len(film)} Bilder, die Vorschau {len(preview)}']
+    film, preview = film.astype(np.int16), preview.astype(np.int16)
+    found = []
+    for i in range(1, min(len(film), len(preview)) - 1, EVERY):
+        moving = around(np.abs(np.diff(preview[i - 1:i + 2], axis=0)).max(axis=2)).max(axis=0)
+        where = np.flatnonzero(np.abs(film[i] - preview[i]).max(axis=1) > 14 + 2 * moving)
+        if len(where) >= 3:
+            x, y = place(where)
+            found.append(f'ANDERS   {clock(start + i / fps)}  {len(where)} Felder um x {x:.0f} y {y:.0f} sehen anders aus als in der Vorschau')
+    return found
 
 
 def find_flashes(fields, fps, start):
@@ -116,6 +165,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('video')
     parser.add_argument('--start', type=float, default=0)
+    parser.add_argument('--ausschnitte', metavar='ORDNER')
+    parser.add_argument('--vergleich', metavar='VORSCHAU')
     options = parser.parse_args()
 
     probe = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', options.video], capture_output=True, text=True)
@@ -127,8 +178,12 @@ def main():
     if len(fields) < 6:
         sys.exit('The video is too short.')
     jumps, cuts = find_jumps(fields, fps, options.start)
-    found = jumps + find_flashes(fields, fps, options.start)
-    print('\n'.join(found) or 'Keine Sprünge, keine Blitze.')
+    found = [jump.text for jump in jumps] + find_flashes(fields, fps, options.start)
+    if options.vergleich:
+        found += find_differences(fields, read_fields(options.vergleich), fps, options.start)
+    print('\n'.join(found) or 'Keine Sprünge, keine Blitze.' + (' Alles wie in der Vorschau.' if options.vergleich else ''))
+    if options.ausschnitte and jumps:
+        show_jumps(options.video, jumps, fps, options.ausschnitte)
 
     minutes = len(fields) / fps / 60
     calm = measure_calm(options.video)

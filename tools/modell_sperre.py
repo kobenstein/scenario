@@ -23,7 +23,7 @@ Anfang jedes Film-Threads. Kleine Änderungen aus sed und Ähnlichem und üblich
 Nachweis sein. Das Siegel im Nachweis fängt Versehen ab, es ist keine Verschlüsselung.
 
 Ausnahme nur, wenn Jakob für genau diesen Film schreibt, dass Vorhandenes bleiben darf: --ausnahme <id seiner Nachricht>. Sie steht danach sichtbar im Nachweis."""
-import argparse, base64, hashlib, json, os, re, subprocess, sys, time
+import argparse, base64, hashlib, itertools, json, os, re, subprocess, sys, time, zlib
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,7 +36,7 @@ NACHWEIS = 'modell-nachweis.json'
 CODE = {'.mjs', '.js', '.cjs', '.ts', '.jsx', '.tsx', '.html', '.css', '.glsl', '.frag', '.vert', '.wgsl', '.cc', '.cpp', '.c', '.h', '.hpp', '.rs', '.py'}
 NICHT_BILD = {'node_modules', 'vendor', '.git', 'audio', 'tools', 'data', 'docs', 'test', 'tests'}      # fremde Bibliotheken, Ton, Messwerkzeuge, reine Daten
 SEITEN = '/tmp/claude-tool-results/*/*list_events*.txt'                                                   # hier legt das System große Werkzeug-Ergebnisse ab
-GEMEINSAM = ('bausatz', 'engine')                                                                         # Code, den mehrere Filme laden (engine/ nur noch bei #113)
+GEMEINSAM = ROOT / 'bausatz'                                                                              # Code, den alle Filme laden
 VOLLE_SEITE = 100                                                                                         # mehr Ereignisse gibt list_events nicht her
 LAENGE = 32                                                                                               # Zeichen je Spur, kürzere kommen zufällig doppelt vor
 OHNE_NACHWEIS, ALTER_BAUSATZ, MAX_ALTER = .15, .30, 15 * 60                                               # gemessen an #113: sauberer Code höchstens 9 % und 13 %
@@ -72,8 +72,19 @@ def spuren(text, art):
 
 
 def kurz(spur): return base64.b85encode(hashlib.sha1(spur.encode()).digest()[:4]).decode()
-def packe(menge): return ''.join(sorted(menge))
-def entpacke(text): return {text[i:i + 5] for i in range(0, len(text or ''), 5)}
+
+
+def packe(menge):
+    """Die sortierten Werte als Abstände, nach Bytestellen geordnet und gepackt, das ist halb so lang wie die Werte selbst. Am Doppelpunkt vorne erkennt entpacke() diese Form,
+    in base85 kommt er nicht vor."""
+    werte = sorted(int.from_bytes(base64.b85decode(x), 'big') for x in menge); abstand = [b - a for a, b in zip([0, *werte], werte)]
+    return ':' + base64.b85encode(zlib.compress(b''.join(bytes(a >> stelle & 255 for a in abstand) for stelle in (24, 16, 8, 0)), 9)).decode() if menge else ''
+
+
+def entpacke(text):
+    if not (text or '').startswith(':'): return {text[i:i + 5] for i in range(0, len(text or ''), 5)}      # Nachweise bis 25.12.2026: jeder Wert für sich
+    b = zlib.decompress(base64.b85decode(text[1:])); n = len(b) // 4
+    return {base64.b85encode(w.to_bytes(4, 'big')).decode() for w in itertools.accumulate(int.from_bytes(b[i::n], 'big') for i in range(n))}
 
 
 # ---------- Protokoll lesen ----------
@@ -222,13 +233,12 @@ def im_bild(p, wurzel): return p.is_file() and p.suffix in CODE and not NICHT_BI
 
 
 def bild_dateien(einstieg, film):
-    """Der Einstieg und alles, was er direkt oder indirekt lädt. Von der gemeinsamen engine/ zählt jede Datei, sobald eine benutzt wird."""
-    offen, fertig, engine = [einstieg.resolve()], set(), ROOT / 'engine'
+    """Der Einstieg und alles, was er direkt oder indirekt lädt. Der Ordner scenes/ neben ihm zählt immer ganz: Aus ihm lädt der Bausatz die Szenen, im Film steht davon kein import."""
+    einstieg = einstieg.resolve(); offen, fertig = [einstieg, *(einstieg.parent / 'scenes').rglob('*')], set()
     while offen:
         p = offen.pop(); wurzel = next((w for w in (film, ROOT) if w in p.parents), p.parent)
         if p in fertig or not im_bild(p, wurzel): continue
         fertig.add(p)
-        if engine in p.parents: offen += engine.rglob('*')
         for treffer in _import.findall(p.read_text(encoding='utf-8', errors='replace')):
             ziel = next(filter(None, treffer)); fest = ziel.split('${')[0]
             if fest == ziel: offen.append((p.parent / ziel).resolve())
@@ -297,6 +307,8 @@ def main():
     if art == 'text': texte = {p: sprechtext(p) for t in a.text or sys.exit('--text <Datei mit dem Sprechtext> fehlt') for p in [finde(t, '.', film, ROOT)]}
     else: texte = {p: p.read_text(encoding='utf-8', errors='replace') for p in bild_dateien(finde(a.einstieg, '.', film, ROOT), film)}
     stand = {rel(p): pruefsumme(p) for p in texte}; nw = lade_nachweis(film)
+    if art == 'code' and film != GEMEINSAM and (ungeladen := sorted(str(p.relative_to(film)) for p in (film / 'code').rglob('*') if im_bild(p, film) and p not in texte)):
+        print(f"Hinweis: Diese Dateien lädt der Film nicht, darum sind sie nicht geprüft: {', '.join(ungeladen[:8])}{f' und {len(ungeladen) - 8} weitere' if ungeladen[8:] else ''}")
     if a.ausnahme:
         if not re.fullmatch(r'cmsg_\w{20,}', a.ausnahme): sys.exit('--ausnahme braucht die id von Jakobs Nachricht (cmsg_…)')
         nw = {'modell': SOLL, 'denkstufe': STUFE, **nw, 'dateien': {**nw.get('dateien', {}), **stand}, 'ausnahmen': [*nw.get('ausnahmen', []), {'schritt': a.schritt, 'nachricht': a.ausnahme, 'dateien': stand}],
@@ -304,7 +316,7 @@ def main():
         schreibe_nachweis(film, nw, a.nur_lesen); print(f'AUSNAHME auf Jakobs Nachricht {a.ausnahme}: Dieser Stand ist ohne Modell-Nachweis frei, nur für diesen Film. Alles Neue braucht wieder einen Nachweis.'); return 0
     if stand.items() <= nw.get('dateien', {}).items() and not nw.get('offen'):
         print(f'FREI: {len(stand)} Datei(en) unverändert seit dem Nachweis' + (f' vom {wien(nw["zeit"])}.' if nw.get('zeit') else f' (Ausnahme {nw["ausnahmen"][-1]["nachricht"]}).')); return 0
-    andere = [n for p in [ROOT / 'bausatz' / NACHWEIS, *(ROOT / 'films').glob('*/' + NACHWEIS)] if p.exists() and p.parent != film for n in [lade_nachweis(p.parent)] if n]
+    andere = [n for p in [GEMEINSAM / NACHWEIS, *(ROOT / 'films').glob('*/' + NACHWEIS)] if p.exists() and p.parent != film for n in [lade_nachweis(p.parent)] if n]
     frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_gemeinsam = set().union(*(entpacke(n.get('spuren')) for n in andere))
     teile = {p: list(dict.fromkeys(spuren(t, art))) for p, t in texte.items() if frei.get(rel(p)) != stand[rel(p)]}
     if not any(texte.values()): sys.exit('Nichts zu prüfen gefunden: ' + ', '.join(stand))
@@ -323,7 +335,7 @@ def main():
         urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10)
         for n in liste:
             schrieb, las = belege.get(n, (None, None)); grund = ''
-            if kurz(n) in ok or kurz(n) in frei_gemeinsam and any(ROOT / g in p.parents for g in GEMEINSAM): urteil = 'ok'
+            if kurz(n) in ok or kurz(n) in frei_gemeinsam and GEMEINSAM in p.parents: urteil = 'ok'
             elif schrieb and not (las and las.zeit < schrieb.zeit):
                 urteil, grund = ich.urteil(schrieb); grund = grund and f'{ich.wer(schrieb)} ({grund})'; beitrag.add(schrieb.teil)
                 if urteil == 'ok': ok.add(kurz(n))
