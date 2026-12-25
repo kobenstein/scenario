@@ -73,7 +73,7 @@ export default (T, R) => {
     const t0 = s.b - 1.0, u = lin(t0, s.b + .15, t); if (u > 0) P2.push([mix(W + 700, 960, c3o(u)), mix(300, 400, u), 1.5 + .5 * u, -.05 * (1 - u), 1]); return P2; };
   add('3.51', {
     pre: -.30,
-    draw(ctx, t, s) { B.installer(ctx, t, { fill: .034, title: at(t, s.w('version') - .25, .6, (x) => x), sub: at(t, s.w('experience') + .25, .6, (x) => x), packs: packs(t, s), bite: Math.max(0, Math.sin((t - s.a) * 1.9)) ** 1.5 }); },
+    draw(ctx, t, s) { B.installer(ctx, t, { fill: .034, title: at(t, s.w('version') - .25, .6, (x) => x) * (1 - s2(lin(s.b - 1.0, s.b - .6, t))), sub: at(t, s.w('experience') + .25, .6, (x) => x), packs: packs(t, s), bite: Math.max(0, Math.sin((t - s.a) * 1.9)) ** 1.5 }); },
     // the tag of the last parcel comes so close that it is the page of the story
     out: carry(.10, .95, (ctx, u, dA, dB, t, s, n) => { const [x, y, k] = packs(Math.min(t, s.b + .15), s).at(-1), a = [x, y + 74 * k], turn = (c, w, h) => [[-w, -h], [w, -h], [w, h], [-w, h]].map(([X, Y]) => [c[0] + X * Math.cos(-.05) - Y * Math.sin(-.05), c[1] + X * Math.sin(-.05) + Y * Math.cos(-.05)]), cam = cam52(t, n, word53(ctx));
       B.turnsInto(ctx, soft(u), dA, dB, { a, b: px(cam, PG), k: PG[2] * cam[0] / (224 * k), from: even(turn(a, 112 * k, 36 * k), 80, 0), to: even(turn(PG, PG[2] / 2, PG[2] * .59).map((p) => px(cam, p)), 80, 0), melt: .3, dusk: '#1a1030' }); }),
@@ -81,7 +81,7 @@ export default (T, R) => {
 
   // ── 3.52 + 3.53 the old story in the lamp light: one more word goes ──
   const PG = [900, 760, 1240], word53 = (ctx) => { const b = storyBox(ctx, ...PG, 'young')[0]; return [b.x + b.w / 2, b.y - b.size * .3, b.w]; }, cut53 = (s) => s.r('3.53') - .02;
-  const cam52 = (t, s, q) => { const y = cut53(s); return glide(t, [[s.a - .1, [.86, 940, 640]], [s.w('word'), [.94, 960, 600]], [y, [1.28, mix(960, q[0], .75), mix(600, q[1], .8)]], [s.b + .5, [1.36, mix(960, q[0], .86), mix(600, q[1], .88)]]]); };
+  const cam52 = (t, s, q) => { const y = cut53(s); return glide(t, [[s.a - .1, [.86, 940, 765]], [s.w('word'), [.94, 960, 715]], [y, [1.28, mix(960, q[0], .75), mix(600, q[1], .8) + 65]], [s.b + .5, [1.36, mix(960, q[0], .86), mix(600, q[1], .88) + 65]]]); };
   add('3.52', {
     draw(ctx, t, s) { const y = cut53(s), q = word53(ctx), u = s2(lin(s.w('word') - .3, s.w('winners') + .45, t)), cam = cam52(t, s, q);
       look(ctx, cam, (c) => { c.save(); c.translate(PG[0], PG[1]); c.rotate(-.05); c.translate(-PG[0], -PG[1]); form(c, B.R4(-900, -900, 3800, 3400), '#2b1c40', sh(1900, -300, 300, 900, '#8a4b3c', .8), sh(-500, 1700, 500, 700, '#120d2c', .9)); form(c, B.R4(PG[0] - 700, PG[1] - 690, 1300, 1560), null, sh(PG[0] - 640, 0, PG[0] - 480, 0, '#0c0a24', .1)); storyPage(c, ...PG, { t, struck: ['in San Francisco', 'one moment', 'all of it'] });
@@ -174,7 +174,7 @@ export default (T, R) => {
   add('3.67', {
     draw(ctx, t, s) { const ch = s.w('checking') - .12, ju = s.w('judging') - .10, wl = s.w('will') - .16, S = cam67(t, s);
       B.flood(ctx, t, S, { level: glide(t, [[s.a - .6, .06], [s.r('3.68'), .33], [s.r('3.71') + .6, .56]]), lift: s2(lin(s.w('day') + .05, s.w('day') + .65, t)), tick4: (i) => lin(ch + i * .30, ch + .24 + i * .30, t), swap: s2(lin(ju, ju + .62, t)), lit: s2(lin(ju - .15, ju + .2, t)) });
-      B.wetWord(ctx, t, 'SOME OF IT WILL', 520, S.Y(.47, -2.4), 190, lin(wl, wl + .6, t)); },
+      B.wetWord(ctx, t, 'SOME OF IT WILL', 560, S.Y(.47, -1.5), 150, lin(wl, wl + .6, t)); },
     // down under the surface, where it is dark: a hall
     out: carry(.42, 1.10, (ctx, u, dA, dB, t) => B.pan(ctx, soft(u), dA, dB, [0, 1], (c, X, Y) => { form(c, B.R4(-900, Y - 130, W + 1800, 260), '#0d0d34'); for (let i = 0; i < 16; i++) { const v = (t * .5 + B.rnd(i)) % 1; c.save(); c.globalAlpha *= .5 * Math.sin(Math.PI * v); c.strokeStyle = '#8fb4ff'; c.lineWidth = 3; c.beginPath(); c.arc(80 + i * 118 + 14 * Math.sin(t * 2 + i), Y + 120 - 330 * v, 5 + 9 * B.rnd(i + 4), 0, 7); c.stroke(); c.restore(); } }, 130)),
   });
@@ -237,7 +237,7 @@ export default (T, R) => {
     draw(ctx, t, s) { const m = s.w('how', 0), l = s.w('long') - .28, [p, q] = B.BLANKS, n = (i, d = 0) => [B.BLANKS[i][0] + 390 + d, B.BLANKS[i][1] - 12], pen = [0, 1].map((i) => glide(t, [[s.a + .2, [1900, 900][i]], [m + .05, n(0)[i]], [m + 1.0, n(0, 26)[i] - 6 * i], [l - .1, n(0, 10)[i] - 14 * i], [l + .42, n(1)[i]], [s.b - .2, n(1, 10)[i]], [s.b + .5, [1500, 560][i]]]));
       look(ctx, cam79(t, s.a), (c) => B.guarantee(c, t, { pen, lift: .35 + .3 * Math.sin(t * 2.6) ** 2, drop: lin(l + .55, l + 1.15, t), lines: (i) => lin([m, l][i] - .12, [m, l][i] + .4, t) })); },
     // the empty line is a slot in a wall
-    out: carry(.34, 1.10, (ctx, u, dA, dB, t, s) => { const [cx, cy, w, h] = B.SLOT, z = cam80(t, s.b), L = B.blankLine(1).map((p) => px(cam79(t, s.a), p)); B.turnsInto(ctx, soft(u), dA, dB, { a: mixV(L[0], L[2], .5), b: px(z, [cx, cy]), k: 1.42, from: even(L, 80, 0), to: even(B.R4(cx - w / 2, cy - h / 2, w, h).map((p) => px(z, p)), 80, 0), hold: .6, melt: .3, dusk: '#141338' }); }),
+    out: carry(.34, 1.10, (ctx, u, dA, dB, t, s) => { const [cx, cy, w, h] = B.SLOT, z = cam80(t, s.b), L = B.blankLine(1).map((p) => px(cam79(t, s.a), p)); B.turnsInto(ctx, soft(u), dA, dB, { a: mixV(L[0], L[2], .5), b: px(z, [cx, cy]), k: 1.42, from: even(L, 80, 0), to: even(B.R4(cx - w / 2, cy - h / 2, w, h).map((p) => px(z, p)), 80, 0), hold: .6, melt: .3, dusk: '#141338', grow: 1 }); }),
   });
 
   // ── 3.80 + 3.81 one slot, two sleeves ──
