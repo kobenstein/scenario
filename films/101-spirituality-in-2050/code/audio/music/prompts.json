@@ -1,0 +1,38 @@
+{
+ "_comment": "Film 101 Lyria 3.5 prompts (google/lyria-3.5 via fal). One track per chapter block (hook = intimate Sunday kitchen · today + the clock · the machine is already here + should it answer · the solution + ways 1-2 · ways 3-4 + the price = wide starry questions · stages + next 12 months + the hilltop under the stars + 15 s end screen = hopeful). Mystic, no drums, NO choir/voices/organ (REGELN 13.14). Prompt sent = style + ' A <len> track (<s> seconds long). ' + mood. Every track goes through fal-ai/demucs (htdemucs, stems [vocals], wav); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f101/audio/music, not in the repo; URLs in music_urls.txt. Results: M0 54.7 s, M1 118.3 s, M2 100.2 s, M3 128.0 s, M4 159.8 s, M5 159.2 s (Lyria makes them shorter than asked); vocals stem vs. track: M0 -30.8, M1 -36.9, M2 -21.6, M3 -42.1, M4 -28.6, M5 -47.9 dB (removed).",
+ "style": "Instrumental underscore for a calm, contemplative documentary about the big questions of life in a gentle, hopeful future (a quiet Sunday breakfast in a sunlit kitchen, a child's question, a night sky full of stars): deep slow evolving drones, warm soft pads in long chords, sparse piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mystical, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice, no church organ. Not epic, not trailer music, not triumphant, not uplifting pop. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "1",
+   "len": "1:10",
+   "mood": "the opening: a quiet Sunday morning at a sunlit kitchen table in a peaceful future, a grandparent and a small granddaughter at breakfast, the whole day free; then the child asks a big question and a gentle household assistant listens; intimate and warm, close and tender, soft felt piano in a low register, a warm pad and a low drone present from the very first second (no fade-in, no intro), one small glass tone; in the second half a hint of mystery and wonder; steady, no build-up, ends on a held warm tone"
+  },
+  "M1": {
+   "chapter": "2-3",
+   "len": "2:00",
+   "mood": "the question is already here today: people everywhere asking machines and their makers what life is for; then a clock running slowly toward the year 2030 and the free time that is coming; thoughtful and curious, a little cooler and more open than the opening, a deep drone with open fifths, a slow three-note piano figure with long gaps, soft bowed glass, a sense of time passing slowly; even and steady for the whole length"
+  },
+  "M2": {
+   "chapter": "4-5",
+   "len": "1:40",
+   "mood": "a quiet old stone room at dusk lit by a single candle, an all-knowing machine glowing softly in the corner; then two sides weighed carefully, yes and no; mysterious and suspended, a little darker, low drone, sparse minor piano notes that never quite resolve, cool bowed glass, faint airy shimmer; grave but calm, never frightening, never loud, even for the whole length"
+  },
+  "M3": {
+   "chapter": "6-8",
+   "len": "2:30",
+   "mood": "the turn: a clear and gentle answer, the machines take the work but leave the big questions to people; then careful practical steps, fair rules and a round table in daylight where people of many traditions sit together; warmer and grounded, open major chords on soft pads, warm felt piano with a gentle unhurried melody, light glass shimmer, quiet confidence and kindness; never triumphant, even for the whole length"
+  },
+  "M4": {
+   "chapter": "9-11",
+   "len": "2:50",
+   "mood": "time that has to produce nothing: a day of rest, a night sky full of stars slowly fading behind city light, white shrines raised by many hands on a mountain plain at dawn, the whole planet seen from far away; wide and spacious, full of quiet awe, a vast slow drone, long soft pad swells, high glass harmonica tones like distant stars, sparse piano notes falling into a long reverb; patient and open, mysterious, even and steady for the whole length"
+  },
+  "M5": {
+   "chapter": "12-14+end",
+   "len": "2:40",
+   "mood": "the closing: a quiet green hilltop under a clear sky full of stars, the soft lights of a small town dimmed far below, a long calm breath of open air; hopeful and tender, warm and open, soft strings and felt piano with a gentle open chord progression, glowing glass shimmer like starlight, a quiet sense of arrival under a wide sky, never triumphant, never pop; the last 30 seconds stay calm and steady and end on one long decaying open chord into silence",
+   "note": "v2 (used). v1 (len 2:20, mood below) was declined by Lyria's content filter, no output; v2 rewritten as a pure landscape (no people, no story), like film 95's M2/M3 v2.",
+   "mood_v1_declined": "the road ahead, 2030, 2035, 2040, then back to the Sunday: that night a grandparent takes the granddaughter up a hill, the town has dimmed its lights and the stars are back, she looks up for a long time and begins to answer; hopeful and tender, warm and open, soft strings and felt piano with a gentle open chord progression, glowing glass shimmer like starlight, a quiet sense of arrival under a wide night sky, never triumphant, never pop; the last 30 seconds stay calm and steady and end on one long decaying open chord into silence"
+  }
+ }
+}

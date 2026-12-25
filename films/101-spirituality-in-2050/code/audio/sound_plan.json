@@ -1,0 +1,77 @@
+{
+ "_comment": "Film 101 sound plan, read by mix.py. Sparse on purpose: the voice carries the film. A spoon goes down on the breakfast table (hook), a soft glass shimmer after the key line 'It must not take our question.', a soft boom at each of the three mid-roll questions (1.7 s beat), and a night bed (crickets, wind) under the closing hilltop scene, running on under the 15 s end screen. 'skip' = seconds cut from the file start (spoon: the clink sits at 0.82 s of the Mirelo file; shimmer_rings swells from 0.3 s). Hits ONLY in gaps between sentences (mix.py caps every hit at the gap to the next word minus 50 ms; build_vo.py cuts the breaths after 'spoon.' and 'question.' for them). Anchors = script phrases (words of timing.json). rel = dB against the voice's speaking level; hits are peak-matched. Sources: sfx-bibliothek (boom_soft, shimmer_rings, nightsky) + one spoon made with Mirelo SFX 2.0 (not in the library; sfx_urls.txt).",
+ "files": {
+  "spoon": "sfx/spoon.wav",
+  "boom": "sfx/boom_soft.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "night": "sfx/nightsky.mp3"
+ },
+ "beds": [
+  {
+   "f": "night",
+   "what": "2050 night on the hill: crickets and soft wind (low), through the end screen",
+   "from": "That night, you take her up the hill",
+   "dt": -0.3,
+   "to": "END",
+   "rel": -31,
+   "fade": 2.5,
+   "fade_out": 8.0
+  }
+ ],
+ "hits": [
+  {
+   "f": "spoon",
+   "what": "hook: your granddaughter puts down her spoon",
+   "word": "puts down her spoon",
+   "at": "end",
+   "dt": 0.05,
+   "rel": -18,
+   "d": 0.85,
+   "fade": 0.25,
+   "skip": 0.78
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1: should a machine answer this question at all? (1.7 s beat)",
+   "word": "answer this question at all",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2: who decides what a machine should say ... about God? (1.7 s beat)",
+   "word": "your granddaughter asks about God",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3: if all four hold, who loses? (1.7 s beat)",
+   "word": "all four hold, who loses",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.6,
+   "fade": 0.6
+  },
+  {
+   "f": "shimmer",
+   "what": "key line: A.I. can take our work. It must not take our question.",
+   "word": "It must not take our question",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -21,
+   "d": 1.0,
+   "fade": 0.4,
+   "after": 600,
+   "skip": 0.3
+  }
+ ],
+ "mutes": []
+}

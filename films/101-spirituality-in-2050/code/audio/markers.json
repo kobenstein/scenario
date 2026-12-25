@@ -1,0 +1,182 @@
+{
+ "chapters": {
+  "1": "HOOK · EIN SONNTAG IM GUTEN 2050 · Variante A",
+  "2": "HEUTE · DIE FRAGE IST SCHON DA",
+  "3": "DIE UHR · WARUM ES ALLE TRIFFT",
+  "4": "DIE MASCHINE IST SCHON DA",
+  "5": "DIE OFFENE SPANNUNG · SOLL EINE MASCHINE ANTWORTEN",
+  "6": "DIE LÖSUNG",
+  "7": "WEG 1 VON 4 · KEIN ORAKEL",
+  "8": "WEG 2 VON 4 · DIE TRADITIONEN AM TISCH",
+  "9": "WEG 3 VON 4 · ZEIT, DIE NICHTS PRODUZIEREN MUSS",
+  "10": "WEG 4 VON 4 · KEINE EINHEITSANTWORT",
+  "11": "DER PREIS · DIE GEGENSTIMMEN",
+  "12": "ETAPPEN 2030 · 2035 · 2040",
+  "13": "DIE NÄCHSTEN ZWÖLF MONATE",
+  "14": "ZURÜCK IN DEN SONNTAG"
+ },
+ "cards": [
+  {
+   "kind": "OVERLAY",
+   "text": "SCENARIO · THE GOOD 2050",
+   "sec": "1",
+   "after": null
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "TODAY",
+   "sec": "2",
+   "after": "The machine hands the question back."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "YouTube, South Korea · 900,215 views in 5 days (Dec. 7–12, 2026) · small channel, about 10,000 subscribers",
+   "sec": "2",
+   "after": "In South Korea, a small channel had an A.I. read the Bible and the Buddhist sutras, then asked what comes after death. The answer matters less than the audience: nine hundred thousand views in under a week."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "American Time Use Survey · TV 2.6 hours a day, half of all leisure time (2025) · personal religious practice 2.4 minutes a day (2023)",
+   "sec": "3",
+   "after": "But free time alone is no answer. In the United States, half of it already goes to television. Personal prayer and scripture reading: under three minutes a day."
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "John Maynard Keynes, 1930 – \"for the first time since his creation man will be faced with his real, his permanent problem\"",
+   "sec": "3",
+   "after": "The economist John Maynard Keynes named this problem long ago. Within a hundred years, he wrote, the struggle to make a living might be over. Then, \"for the first time since his creation,\" man would face \"his permanent problem\": how to live wisely and well."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "St. Peter's Chapel, Lucerne · Aug.–Oct. 2024 · about 900 conversations · 290 questionnaires: about 6 in 10 found it spiritually stimulating · Lucerne University of Applied Sciences (HSLU), Nov. 2024",
+   "sec": "4",
+   "after": "Lucerne, Switzerland. A chapel put an A.I. in its confessional, speaking as Jesus. Six in ten surveyed visitors found the conversation spiritually stimulating."
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "Rayan Krishnan, Vals AI – \"People are matter-of-factly saying that they are looking to build a machine God.\" · The New York Times, May 26, 2026",
+   "sec": "4",
+   "after": "And an industry insider reports: \"People are matter-of-factly saying that they are looking to build a machine God.\""
+  },
+  {
+   "kind": "SOURCE",
+   "text": "Pew Research Center, Sept. 2025 · 73 % of U.S. adults · case reports: Rolling Stone, May 2025, and The New York Times, June 2025",
+   "sec": "5",
+   "after": "The case for no. Nearly three in four Americans want A.I. to play no role in advising people about faith. Reporters have documented chatbot users sliding into spiritual delusions."
+  },
+  {
+   "kind": "QUOTE CARD (picture only)",
+   "text": "Sam Altman, CEO of OpenAI, on X, Oct. 3, 2026 – \"I am very uncomfortable about people trying to ascribe religious force or a surrender of human judgment to AI models, and think it is a real safety issue.\"",
+   "sec": "5",
+   "after": "The case for no. Nearly three in four Americans want A.I. to play no role in advising people about faith. Reporters have documented chatbot users sliding into spiritual delusions."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "California SB 243, in force since Jan. 1, 2026 · EU AI Act, Article 5(1)(b): vulnerabilities due to age, disability or a social or economic situation",
+   "sec": "7",
+   "after": "California now makes companion chatbots refer people in crisis to help. Europe bans A.I. that manipulates people or exploits their vulnerability. Yet its list of vulnerabilities leaves out spiritual crisis."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "The New York Times, Sept. 29, 2026",
+   "sec": "8",
+   "after": "One big A.I. lab has already met with dozens of religious scholars from many faiths."
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "Dr. Mohammed Gamal Abdelnour, 2025 – \"Muslims can encounter AI not with fear, but with discernment and moral clarity.\"",
+   "sec": "8",
+   "after": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims can meet A.I. \"not with fear, but with discernment.\" A Hindu teacher asks what makes us unique. And a South African writer, on Ubuntu, warns: \"intelligence should never be confused with wisdom.\""
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "Swami Sarvapriyananda, Oct. 2026 – \"what it is that distinguishes us, makes us unique, and where we should invest ourselves\"",
+   "sec": "8",
+   "after": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims can meet A.I. \"not with fear, but with discernment.\" A Hindu teacher asks what makes us unique. And a South African writer, on Ubuntu, warns: \"intelligence should never be confused with wisdom.\""
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "Thabiso Bob Mbuyisa and Nozibusiso Innocentia Bhengu, Mail & Guardian, Sept. 16, 2026, on Ubuntu – \"intelligence should never be confused with wisdom\"",
+   "sec": "8",
+   "after": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims can meet A.I. \"not with fear, but with discernment.\" A Hindu teacher asks what makes us unique. And a South African writer, on Ubuntu, warns: \"intelligence should never be confused with wisdom.\""
+  },
+  {
+   "kind": "QUOTE CARD (picture only)",
+   "text": "The Dalai Lama, Mind & Life dialogue, Oct. 2025 – \"If we can hold these kind of dialogues every now and then it will be really wonderful.\"",
+   "sec": "8",
+   "after": "And the traditions speak for themselves. An Islamic scholar in Oxford: Muslims can meet A.I. \"not with fear, but with discernment.\" A Hindu teacher asks what makes us unique. And a South African writer, on Ubuntu, warns: \"intelligence should never be confused with wisdom.\""
+  },
+  {
+   "kind": "QUOTE CARD",
+   "text": "Abraham Joshua Heschel, 1951 – \"the Sabbaths are our great cathedrals\"",
+   "sec": "9",
+   "after": "The rabbi Abraham Joshua Heschel called the Sabbaths \"our great cathedrals\": built of time, not stone. Nearly every tradition guards time like that."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "Kyba et al., Science, 2023",
+   "sec": "9",
+   "after": "But the oldest place to ask is fading: the night sky. At today's pace, a child born under two hundred and fifty visible stars will see only about a hundred at eighteen. We are losing the sky under which humans first asked why we are here."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "Gelephu, Bhutan · Nov. 1, 2026 · 108 stupas, about 15 metres each, built in a single day · AFP and AP via Al Jazeera",
+   "sec": "9",
+   "after": "And still, people build. In Bhutan, thousands of volunteers raised one hundred and eight Buddhist shrines in a single day, each taller than a house. Officials called it \"a physical form of prayer made permanent in stone and earth.\""
+  },
+  {
+   "kind": "SOURCE",
+   "text": "Global Flourishing Study · Nature Mental Health, April 2025 · more than 200,000 people, 22 countries",
+   "sec": "10",
+   "after": "When researchers compared how well lives go in twenty-two countries, the rich ones did not win. Indonesia came first. Japan last."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "France · adult baptisms at Easter: 4,124 in 2016, 13,234 in 2026 · French Bishops' Conference · Mass at least once a month: about 5.5 % of adults · Ifop for La Croix, 2025",
+   "sec": "11",
+   "after": "And this is no religious revival. In France, adult baptisms more than tripled in ten years, yet few go to Mass each week. The question is getting louder."
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "SCENARIO · 2030",
+   "sec": "12",
+   "after": "And this is no religious revival. In France, adult baptisms more than tripled in ten years, yet few go to Mass each week. The question is getting louder."
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "SCENARIO · 2035",
+   "sec": "12",
+   "after": "Now run the clock forward. Twenty thirty: Keynes's deadline. In this scenario, every A.I. says what it is, and crisis protocols are as standard as smoke alarms."
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "SCENARIO · 2040",
+   "sec": "12",
+   "after": "Twenty thirty-five. Every big lab has a public council: believers and non-believers, no secrecy."
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "TODAY · THE NEXT 12 MONTHS",
+   "sec": "13",
+   "after": "Twenty forty. Every city has places built for silence, and good A.I. exists in every major language and tradition."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "California SB 243 · first annual reports due July 1, 2027 · the state posts the data online",
+   "sec": "13",
+   "after": "None of that is on a calendar. This is: July first, twenty twenty-seven. The first reports under California's law come due, and we see how often chatbots referred people to help."
+  },
+  {
+   "kind": "SOURCE",
+   "text": "\"Awe walks\" · Emotion, 2020 · 15 minutes a week for 8 weeks",
+   "sec": "13",
+   "after": "Three steps need no law. A fifteen-minute walk each week, looking for something bigger than you: in a study of older adults, it raised joy and eased distress. One day a week without a screen, to guard the time. And when the big question comes, take it to a person, not only to a machine. A person can say, \"I don't know either.\""
+  },
+  {
+   "kind": "OVERLAY",
+   "text": "SCENARIO · THE GOOD 2050",
+   "sec": "14",
+   "after": "Three steps need no law. A fifteen-minute walk each week, looking for something bigger than you: in a study of older adults, it raised joy and eased distress. One day a week without a screen, to guard the time. And when the big question comes, take it to a person, not only to a machine. A person can say, \"I don't know either.\""
+  }
+ ]
+}
