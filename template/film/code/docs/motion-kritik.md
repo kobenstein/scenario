@@ -5,7 +5,7 @@
 ## {Station}, Runde {1}
 
 Geprüft: {0:00 bis 0:00}, Zeilen {S.01 bis S.30}. Grundlage: {Vorschau, Bögen, Streifen}.
-Werkzeuge: `pruefen.mjs` {Funde} · `pruefen.py` {Sprünge, Blitze, harte Schnitte/min, Bewegung, Stillstand}.
+Werkzeuge: `pruefen.mjs` {Funde, Tempo, zu kurze Bilder} · `pruefen.py` {Sprünge, Blitze, harte Schnitte/min, Bewegung, Stillstand}.
 
 | | Note |
 |---|---|
@@ -34,6 +34,8 @@ Code: {Datei:Zeile}
 ### Muss
 ### Kann
 ### Bleibt so
+### Selbst ausgebessert
+{Nach den Noten: Pfad des Diffs, was er ändert, welche Stellen nach dem Einbau Bild für Bild anzusehen sind. Sonst weglassen.}
 
 ### Satz für Satz
 | Zeile | Satz | was das Bild ohne Ton sagt | Urteil |

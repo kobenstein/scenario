@@ -1,6 +1,6 @@
 # Prüfpunkte: was jede Szene in diesem Stil können muss
 
-Gesammelt aus den Kritikrunden an Film #123 (Hook 7 → 7,5 → 8,5, die Teile 1 bis 3 je 7,5). **Der Bau-Agent baut danach, der Motion-Kritiker benotet danach.** Neue Lehren kommen
+Gesammelt aus den Kritikrunden an Film #123 (Hook 7 → 7,5 → 8,5, die Teile 1 bis 3 je 7,5) und #113. **Der Bau-Agent baut danach, der Motion-Kritiker benotet danach.** Neue Lehren kommen
 hier dazu, nicht in die Briefe einzelner Filme.
 
 ## So arbeitet der Motion-Kritiker
@@ -9,15 +9,16 @@ hier dazu, nicht in die Briefe einzelner Filme.
 Ein Film, der so gut gemacht ist wie #123 und nichts daraus zeigt, ist genau richtig. Ein Film, der eine goldene Tür zeigt, weil #123 eine hatte, ist falsch, auch wenn sie schön gezeichnet ist.
 Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 
-1. Er hat frischen Kontext und baut nicht selbst. Er bekommt: Vorschau der Station als Video, Bogen mit einem Bild alle 0,5 s, jeden Übergang als Streifen mit 12 Bildern, `docs/shots.md`, `docs/MOTION.md`, die geprüften Fakten, die [Motivliste](../films/MOTIVE.md) und die Bilder in [`referenz/`](referenz/).
-2. **Zuerst die Werkzeuge:** `pruefen.mjs` und `pruefen.py`. Jeder Fund, der bleibt, ist ein Muss-Punkt.
+1. Er hat frischen Kontext und an dieser Station nichts gebaut. Er bekommt: Vorschau der Station als Video, Bogen mit einem Bild alle 0,5 s, jeden Übergang als Streifen mit 12 Bildern, `docs/shots.md`, `docs/MOTION.md`, die geprüften Fakten, die [Motivliste](../films/MOTIVE.md) und die Bilder in [`referenz/`](referenz/).
+2. **Zuerst die Werkzeuge:** `pruefen.mjs` und `pruefen.py`. Jeder Fund, der bleibt, ist ein Muss-Punkt. Jeden `SPRUNG` als Ausschnitt ansehen (`--ausschnitte`): Die meisten sind harmlos, einzelne sind echt. `TEMPO` und `KURZ` sind Hinweise für sein Auge.
 3. **Dann ohne Ton:** Für jeden Satz aufschreiben, was das Bild allein sagt. Erst danach mit dem Satz vergleichen.
 4. **Note für eigene Motive, bevor er die Referenzbilder öffnet:** Für jedes Bild Ding, Ort und Blickwinkel notieren und mit der Motivliste vergleichen: Filme im Bau, zuletzt erschienene Filme, die Motive von #123. Maßstab ist der Zuschauer: Würde jemand, der die anderen Filme kennt, sagen „das Bild habe ich schon gesehen“? Dann ist es ein Muss-Punkt, und die Note bleibt bei höchstens 6, bis es neu gezeichnet ist. Dasselbe Ding an einem anderen Ort, anders gesehen und mit anderer Bedeutung ist kein Treffer. 10 heißt: Jedes dieser Bilder kann es nur in diesem Film geben.
 5. **Note für den Stil, erst jetzt mit den Referenzbildern:** Er stellt sich das Motiv dieses Films in der Hand desselben Zeichners vor. Wären Licht, Schatten, Form, Maßstab und Tiefe dort besser? Genau das ist der Fund. Was auf dem Referenzbild zu sehen ist, spielt keine Rolle.
 6. **Alle Noten festlegen, bevor er frühere Runden liest:** Bild zeigt den Satz · Stil · Eigene Motive · Bewegung und Kamera · Übergänge · Abwechslung · Gesamt. 8 heißt sendefähig. Gesamt ist nie höher als Stil oder Eigene Motive.
 7. **Die fünf schwächsten Szenen:** was stört (mit Zeit), was stattdessen zu sehen sein soll (ein anderes Bild, kein „schöner machen“), Stelle im Code. Der Vorschlag kommt aus der Welt dieses Films, nie aus einem Referenzbild und nie aus einem anderen Film.
 8. Muss-Liste, Kann-Liste und „Bleibt so“, damit Gutes nicht mit umgebaut wird. Alles in `docs/motion-kritik.md`.
-9. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
+9. **Ausbessern darf er selbst, sobald alle Noten stehen:** kleine Muss-Punkte in einer Kopie des Filmordners beheben, rendern und als Diff mitliefern. Das spart eine ganze Runde. Der Film-Thread baut den Diff mit Edit ein und sieht jede geänderte Stelle danach Bild für Bild an (bei #113 erschien so ein Buch in einem einzigen Bild). Die nächste Runde benotet ein neuer Kritiker.
+10. Frei ist eine Station ab Gesamtnote 8 ohne offenen Muss-Punkt, nach höchstens drei Runden.
 
 ## Bild
 
@@ -33,12 +34,13 @@ Gleiche Motive sind darum nie ein Plus und andere Motive nie ein Minus.
 - [ ] Bei `u = 0` steht genau das alte Bild da, bei `u = 1` genau das neue. Nichts springt um ein paar Prozent, kein Schatten, kein Seil, kein Etikett.
 - [ ] Ein Ding aus Bild A ist sichtbar das Ding in Bild B, an derselben Stelle. Wer nur überblendet, hat noch keinen Übergang.
 - [ ] Nirgends ein leeres, schwarzes oder einfarbiges Bild dazwischen, keine Doppelbelichtung. Ein Schleier deckt höchstens gut die Hälfte.
-- [ ] 1,2 bis 1,5 s mit Landung auf dem Wort. Der Wow-Moment bekommt Zeit und ist nicht vor seinem Wort vorbei.
+- [ ] 0,9 bis 1,5 s mit Landung auf dem Wort, danach kommt das Auge eine halbe Sekunde an. Der Wow-Moment bekommt Zeit und ist nicht vor seinem Wort vorbei.
 - [ ] Kreisblenden höchstens einmal im Hook.
 
 ## Bewegung
 
 - [ ] Nichts erscheint, verschwindet oder kippt in einem einzelnen Bild.
+- [ ] Im Mittel mindestens 4 s je Bild, jedes steht mindestens 1,5 s ohne Übergang. Kurze Sätze sind Beats im laufenden Bild.
 - [ ] Nichts steht länger als 2 s still, und nichts zappelt: ein bis zwei Bewegungen gleichzeitig.
 - [ ] Höchstens drei Blitze in einer Sekunde, auch bei Zeitraffer, Tag und Nacht, vorbeiziehenden Lichtern und Bildschirmen.
 - [ ] Akzente sitzen auf ihrem Wort, höchstens zwei Bilder daneben. Ein Schild erscheint mit dem Wort, nicht eine halbe Sekunde davor.

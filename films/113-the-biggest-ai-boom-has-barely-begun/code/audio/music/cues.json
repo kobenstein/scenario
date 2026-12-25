@@ -1,0 +1,49 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0,
+  "note": "H hook: four in five, you feel late, the podcast team, 45 years, the San Francisco story, the note in your phone (new Lyria 3.5, music/prompts.json M0)"
+ },
+ {
+  "f": "M1",
+  "from_word": "Start with the place",
+  "dt": -0.6,
+  "fin": 3.0,
+  "note": "chapter 1 the place: your street, the baker, open water, cheaper and used more, one step ahead, up to MID-ROLL 1. Hook end = cross-fade, no break (REGELN \u00a74)"
+ },
+ {
+  "f": "M2",
+  "from_midroll": 1,
+  "fin": 0.2,
+  "note": "chapter 2a from the MID-ROLL 1 cut: every few weeks, the office above the pharmacy, the shoebox test, the Tuesday, up to MID-ROLL 2 (hard change, 0.2 s against a click)"
+ },
+ {
+  "f": "M3",
+  "from_midroll": 2,
+  "fin": 0.2,
+  "note": "chapter 2b from the MID-ROLL 2 cut: Thomson Reuters, 11 days, every trade has its shoebox, C1 Sam Altman, Jasper, OpenClaw, up to MID-ROLL 3"
+ },
+ {
+  "f": "M4",
+  "from_midroll": 3,
+  "fin": 0.2,
+  "note": "chapter 2c + 3a from the MID-ROLL 3 cut: the opening closes, late news, subscribe 1, course 1, the baker still waits, Legora, two speeds, one dollar vs six, up to MID-ROLL 4"
+ },
+ {
+  "f": "M5",
+  "from_midroll": 4,
+  "fin": 0.2,
+  "note": "chapter 3b from the MID-ROLL 4 cut: the roofer, experience, age 45, the fear, Altman's warning, Anything, who hands it to the machine, the colleague's desk, up to MID-ROLL 5"
+ },
+ {
+  "f": "M6",
+  "from_midroll": 5,
+  "fin": 0.2,
+  "fade_end": {
+   "start_before_end": 15.0,
+   "to_before_end": 1.0
+  },
+  "note": "close from the MID-ROLL 5 cut: call the baker, one page a week, the six dollars, both speeds, the end was wrong, subscribe 2, course 2, open the note; fades out over the 15 s end screen"
+ }
+]

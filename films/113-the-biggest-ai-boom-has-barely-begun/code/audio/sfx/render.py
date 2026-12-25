@@ -1,0 +1,93 @@
+"""Cue list -> one track of sound effects.   usage: python3 render.py hook.json out.wav [report.json]
+
+A cue: {"id", anchor ("at" or "word" + "line", "dt"), "play": instrument in synth.py, "with": its parameters, "db", "pan", "room", "material", "see"}
+  db      loudest 100 ms against the speaking voice (weighted loudness); nothing is lowered under the voice here, mix_hook.py does that
+  room    reverberation of the place, "wet" = dB added to its usual share · "fade": [in, out] in seconds for the sound of a place
+  hits    several contacts in one cue: offsets in s, or {"n", "dur", "ease", "jitter"}; "last" = parameters of the last one, "gain" = dB of each,
+          "scatter" = random place around "pan"; a pan path is walked from the first to the last hit
+A sheet may cover a part of the film: "from" = second of the film at which its track starts, "kit" = module next to this file with instruments of its own.
+"""
+import importlib
+import inspect
+import json
+import sys
+import zlib
+
+import numpy as np
+
+import synth
+from level import SR, Text, good_size, lufs, save, weighted, windows
+
+VOICE = -25.4        # weighted loudness of the voice while it speaks (vo_only.wav), LUFS
+
+
+def spread(rng, hits):
+    if isinstance(hits, list):
+        return np.array(hits, float)
+    u = np.linspace(0, 1, hits['n']) ** hits.get('ease', 1)
+    return np.maximum(0, hits['dur'] * u + rng.normal(0, hits.get('jitter', 0), hits['n']) * (u > 0))
+
+
+def between(first, last, u):
+    return {k: a + (last[k] - a) * u if k in last and not isinstance(a, (str, list)) else a for k, a in first.items()}
+
+
+def play(rng, cue, kit=synth):
+    """All contacts of a cue as one stereo sound that starts at its anchor."""
+    make, given, pan = getattr(kit, cue['play'], None) or getattr(synth, cue['play']), cue.get('with', {}), cue.get('pan', 0)
+    placed = 'pan' in inspect.signature(make).parameters
+    if 'hits' not in cue:
+        return make(rng, **given, **({'pan': pan} if placed else {}))
+    at, parts = spread(rng, cue['hits']), []
+    ends = pan if isinstance(pan, list) else (pan, pan)
+    for i, t in enumerate(at):
+        u = i / max(1, len(at) - 1)
+        side = np.clip(ends[0] + (ends[1] - ends[0]) * u + cue.get('scatter', 0) * rng.uniform(-1, 1), -.95, .95)
+        parts.append((cue['gain'][i] if 'gain' in cue else rng.normal(0, 1.2), t, make(rng, **between(given, cue.get('last', {}), u), pan=side)))
+    return synth.stack(*parts)
+
+
+def tidy(x, fade):
+    """No DC, no rumble below 25 Hz, no edge that clicks."""
+    n, size = len(x), good_size(len(x) + SR // 5)
+    f = np.maximum(np.fft.rfftfreq(size, 1 / SR), 1e-3)
+    x = np.fft.irfft(np.fft.rfft(x, size, axis=0) / (1 + (25 / f) ** 6)[:, None], size, axis=0)[:n]
+    up, down = (max(8, min(n // 2, int(s * SR))) for s in fade)
+    x[:up] *= np.sin(np.linspace(0, np.pi / 2, up))[:, None] ** 2
+    x[-down:] *= np.cos(np.linspace(0, np.pi / 2, down))[:, None] ** 2
+    return x
+
+
+def render(sheet, text):
+    n, begin = int(round(sheet['length'] * SR)), sheet.get('from', 0)
+    kit = importlib.import_module(sheet['kit']) if 'kit' in sheet else synth
+    dry, halls, report = np.zeros((n, 2)), {}, []
+    for cue in sheet['cues']:
+        rng = np.random.default_rng([sheet['seed'], zlib.crc32(cue['id'].encode())])
+        x = tidy(play(rng, cue, kit), cue.get('fade', (.0004, .02)))
+        x *= synth.db(VOICE + cue['db'] - lufs(windows(weighted(x)).max()))
+        t = text.at(cue)
+        i = int(round((t - begin) * SR))
+        a, b = max(0, -i), min(len(x), n - i)
+        dry[i + a:i + b] += x[a:b]
+        if 'room' in cue:
+            share = synth.db(synth.ROOMS[cue['room']][3] + cue.get('wet', 0))
+            halls.setdefault(cue['room'], np.zeros((n, 2)))[i + a:i + b] += share * x[a:b]
+        level = np.abs(x).max(axis=1)
+        report.append({'id': cue['id'], 'play': cue['play'], 'time': round(t, 3), 'onset_ms': round(1000 * np.argmax(level > .1 * level.max()) / SR, 1),
+                       'top_ms': int(10 * np.argmax(windows(x, .03))), 'length': round(len(x) / SR, 2), 'peak_db': round(20 * np.log10(level.max()), 1), 'lufs': round(VOICE + cue['db'], 1)})
+    for name, sent in halls.items():
+        dry += synth.reverb(sent, synth.impulse_response(np.random.default_rng([sheet['seed'], zlib.crc32(name.encode())]), name))
+    return tidy(dry, (.002, .03)), report
+
+
+if __name__ == '__main__':
+    sheet = json.load(open(sys.argv[1]))
+    track, report = render(sheet, Text())
+    save(sys.argv[2], track)
+    print(f"{'cue':24}{'instrument':11}{'time':>8}{'onset ms':>9}{'top ms':>7}{'length':>7}{'peak dB':>8}{'LUFS':>7}")
+    for r in sorted(report, key=lambda r: r['time']):
+        print(f"{r['id']:24}{r['play']:11}{r['time']:8.2f}{r['onset_ms']:9.1f}{r['top_ms']:7}{r['length']:7.2f}{r['peak_db']:8.1f}{r['lufs']:7.1f}")
+    print(f"{len(report)} cues, track peak {20 * np.log10(np.abs(track).max()):.1f} dBFS, DC {np.abs(track.mean(axis=0)).max():.1e}")
+    if len(sys.argv) > 3:
+        json.dump(report, open(sys.argv[3], 'w'), indent=1)
