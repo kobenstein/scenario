@@ -212,7 +212,7 @@
 "dur": 2.77,
 "text": "Six years is a lot of evenings.",
 "type": "E",
-"picture": "⇐ die Kartenlampe vervielfacht sich: Reihe hinter Reihe bis zum Horizont dieselbe Lampe, darunter derselbe Mann am selben Tisch: MORE THAN 2,000 EVENINGS",
+"picture": "⇐ die Kartenlampe vervielfacht sich: auf Augenhöhe Lampe hinter Lampe bis zum Horizont wie Straßenlaternen im Nebel, unter jeder derselbe Mann am selben Tisch: MORE THAN 2,000 EVENINGS",
 "mark": "N"
 },
 {
@@ -302,7 +302,7 @@
 "dur": 4.78,
 "text": "Six years had just passed over your house, and you slept right through them.",
 "type": "M",
-"picture": "⇐ der letzte Kringel wird dein Haus von oben bei Nacht: Sechs Flugzeugschatten gleiten nacheinander über Dach, Garten und Wäscheleine. Durch das Dachfenster sieht man dich schlafen, eine Hand hängt aus dem Bett: 6 YEARS",
+"picture": "⇐ der letzte Kringel wird dein Haus von oben bei Nacht: Sechs Flugzeugschatten gleiten nacheinander über Dach, Garten und das Planschbecken. Durch das Dachfenster sieht man dich schlafen, eine Hand hängt aus dem Bett: 6 YEARS",
 "mark": "N*"
 },
 {
@@ -455,7 +455,7 @@
 "dur": 2.65,
 "text": "He even has a hunch about April.",
 "type": "E",
-"picture": "Eins fliegt von der Seite ganz nah vorbei, zwölf runde Fenster sind zwölf Monate. Das vierte geht an: APRIL",
+"picture": "Eins zieht so nah an uns vorbei, dass nur sein Bauch und die Fensterreihe ins Bild passen, von schräg unten, der ganze Abendhimmel dahinter. Zwölf große runde Fenster sind zwölf Monate, drei sind dunkel, das vierte geht an: APRIL",
 "mark": "N"
 },
 {
@@ -590,7 +590,7 @@
 "dur": 2.59,
 "text": "It's getting crowded over your house.",
 "type": "W",
-"picture": "Zehn Bahnen dicht übereinander über deinem Dach. Unten flattert die Wäsche, und du hältst dir mit beiden Händen die Kapuze fest",
+"picture": "Zehn Bahnen dicht übereinander über deinem Dach. Unten zerrt der Wind an den Blumen, und du hältst dir mit beiden Händen die Kapuze fest",
 "mark": "B*"
 },
 {
@@ -1418,7 +1418,7 @@
 "dur": 8.54,
 "text": "At NEC, a big Japanese company, one department has more than two hundred employees, and not one of them is a person.",
 "type": "E",
-"picture": "Langer Flug über das Büro bei Nacht: Tisch an Tisch, auf jedem eine Scheibe, NEC · MORE THAN 200 EMPLOYEES. Der Flug endet am Eingang vor dem Schuhregal: Da steht kein einziges Paar, 0 PEOPLE",
+"picture": "Langer Flug ganz dicht über die Tischplatten des Büros bei Nacht: Tisch um Tisch taucht aus dem Dunkel auf, auf jedem steht eine Scheibe, NEC · MORE THAN 200 EMPLOYEES. Der Flug endet am Eingang vor dem Schuhregal: Da steht kein einziges Paar, 0 PEOPLE",
 "mark": "N*"
 },
 {

@@ -1,0 +1,65 @@
+# Film 111 · Brief für jeden Bau-Agenten
+
+Aufruf jedes Agenten mit den Parametern `model: "opus"` und `effort: "max"`. Höchstens zwei Agenten gleichzeitig, nie an Nachbarstationen.
+
+## Zuerst laden und lesen
+1. Skills, volle Texte aus dem Repo (`regeln/skills/<Name>/SKILL.md`): `scenario-motion` (Kanalstil, gilt bei Widerspruch), `motion-director-gates`, `fluid-motion-design`, `world-class-motion-design`. Für Zahlen-Grafiken dazu der Skill `dataviz`.
+2. `bausatz/README.md`, `bausatz/PRUEFPUNKTE.md` und `bausatz/beispiel/scenes/licht.mjs`. **Die Bilder in `bausatz/referenz/` wirklich ansehen:** So soll dein Teil gemacht sein, bei Licht, Schatten, Formen, Maßstab und Bewegung. Was darauf zu sehen ist, gehört Film #123 und kommt bei dir nicht vor.
+3. `films/MOTIVE.md`: welche Bilder schon anderen Filmen gehören. Der Kritiker gibt dafür eine eigene Note.
+4. [MOTION.md](MOTION.md), dein Teil von [shots.md](shots.md), REGELN §13.
+5. **`scenes/hook.mjs` und alles in `lib/`:** Der Hook ist abgenommen und zeigt, wie dieser Film gezeichnet wird. Die Teile in `lib/` sind für alle da, siehe unten.
+
+## Dein Teil
+
+| Station | Zeilen | Zeit | Datei, eigene Bauteile | Farbwelt |
+|---|---|---|---|---|
+| 1 | 1.01 bis 1.40 | 1:01 bis 3:42 | `scenes/s1.mjs`, `lib/s1_teile.mjs` | violette Nacht mit Bernsteinlampe → graublauer Montag → Julihimmel → Abend |
+| 2 | 2.01 bis 2.43 | 3:42 bis 6:24 | `scenes/s2.mjs`, `lib/s2_teile.mjs` | milchiges Lavendel und Creme mit Cyan-Licht → Augustabend → grauer Regen |
+| 3 | 3.01 bis 3.53 | 6:24 bis 9:42 | `scenes/s3.mjs`, `lib/s3_teile.mjs` | Weißgold in Indigo → Morgen in Pfirsich und Lavendel → Büronacht |
+| 4 | 4.01 bis 4.51 | 9:42 bis 12:52 | `scenes/s4.mjs`, `lib/s4_teile.mjs` | Dämmerungsgarten → Tokio bei Nacht → Regen, Ernte → Flughafenlicht |
+| 5 | 5.01 bis 5.37 | 12:52 bis 15:16 | `scenes/s5.mjs`, `lib/s5_teile.mjs` | Klinik bei Nacht mit warmem Fenster → Sonnenaufgang |
+| Schluss | S.01 bis S.38 | 15:16 bis 17:36 | `scenes/s6.mjs`, `lib/s6_teile.mjs` | Morgendämmerung im Tower → Silvester → Spielküche → ruhige Landebahn |
+
+Wow-Momente stehen in [MOTION.md](MOTION.md) unter „Bau-Stationen“. Sie bekommen den größten Maßstab, das meiste Licht und Zeit.
+Übergabe am Anfang und am Ende: Übergangskarte in MOTION.md. Der Übergang aus deinem letzten Bild in die nächste Station ist ein harter Schnitt in die Werbepause (nur H.17 → 1.01 nicht, den baut Station 1 mit `out` an H.17 in `lib/`).
+
+## Gemeinsame Teile in `lib/`
+Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehen. Nimm sie von dort, zeichne sie nicht neu und ändere sie nicht. Fehlt eine Ansicht, ergänze sie in deiner eigenen Datei und melde es.
+
+| Datei | was sie zeichnet |
+|---|---|
+| `lib/ring.mjs` | Jahresring (Gold = unseres, Cyan = Maschinenjahr), stehend oder flach, zwölf Striche, Warteschleife mit kreisenden Lichtern |
+| `lib/plane.mjs` | Flugzeug als Maschinenjahr: von vorn im Anflug, schräg von der Seite, von unten, winzig als Licht |
+| `lib/runway.mjs` | Landebahn 27 mit zwei Lampenreihen, jede Lampe einzeln schaltbar |
+| `lib/tower.mjs` | Tower mit Milchglas-Kanzel, von fern und von unten |
+| `lib/switch.mjs` | Messerschalter aus Kupfer mit YES und NO |
+| `lib/machine.mjs` | die Cyan-Scheibe: Drehzahl, Helligkeit, von vorn und schräg |
+| `lib/people.mjs` | die Leute dieses Films mit ihren Mänteln, die Erstklässlerin |
+| `lib/home.mjs` | dein Haus auf dem Hügel, dein Bett von oben, Clarks Haus |
+
+## Maßstab
+Ein echter Motion-Design-Film, keine animierte Illustration und keine Diashow. Jeder Satz hat sein eigenes, für diesen Film komponiertes Bild, das **wörtlich zeigt, was gesagt wird**.
+Ein Fremder ohne Ton muss das Standbild verstehen.
+
+- **Verboten:** Symbol mit Schlagwort in der Mitte, Text auf leerem Verlauf, immer gleiche Bildaufteilung, wiederkehrende fliegende Punkte, Gesichter, Rot, Logos, Porträts.
+- **Gewollt:** große gestaltete Formen, ein Licht, das zur Geschichte gehört, echte Tiefe (3 bis 6 Ebenen), extreme Maßstäbe, Anschnitt, wechselnde Perspektiven (Schnitt, Draufsicht, ganz nah, Untersicht, über die Schulter), Material und Korn.
+- **Tempo:** Nach jeder Landung mindestens 0,8 s, in denen man das Bild lesen kann. Kurze Sätze sind Beats im laufenden Bild, kein neues Bild.
+
+## Technik
+- Gezeichnet wird in Canvas 2D mit dem gemeinsamen Bausatz: `import { … } from '../../../../bausatz/index.mjs'`, Hände aus `'../../../../bausatz/hands.mjs'`. Keine eigene Engine, kein 3D, kein Code und kein Motiv aus früheren Filmen, auch nicht als Vorlage lesen. `@napi-rs/canvas` nicht selbst installieren.
+- Nur deine Dateien ändern. Fehlt im Bausatz etwas, schreibst du es in `lib/sN_teile.mjs` und meldest es bei der Abgabe.
+- Jedes Bild ist eine reine Funktion von `t`. Kein `Math.random`, kein `Date`. `ctx.globalAlpha` nur multiplizieren.
+- Bilder hängen an Zeilen und gesprochenen Wörtern, nie an Sekunden. Zeilen mit Marke B sind Beats im laufenden Bild und brauchen kein neues. Zeilen vom Typ C sind echte Clips: Die zeigt `film.mjs`, du baust nur den Rahmen davor und danach (`openInto`, `closeInto`).
+- Übergänge stehen in MOTION.md. Weichst du ab, trägst du dort die neue Verwandlung ein: welches Ding aus A wird welche Form in B.
+- Zitate wortgetreu wie in shots.md, mit Namen. Behauptet wird nicht mehr als in MOTION.md unter „Genauigkeit“ und in `skript/ampelseite-v7.md`.
+- Unter 250 ms je Bild in 1080p.
+- Nichts ins Netz schreiben, nichts einchecken, keine weiteren Agenten starten. Die Dateien `skript-v6.md`, `kritik-0-fassung-v6.md`, alte `vo-*` und `umbau/` nicht öffnen.
+
+## Ablauf
+1. Drei Zeilen je Bild vorab: Wo ist das Licht, was ist riesig, was sieht man ohne Ton? Erst dann Code.
+2. Bauen, dann Bogen ansehen: `node ../../../bausatz/render.mjs --snap 1.01,1.02,… --scale .4 --sheet /tmp/bogen.jpg`. Jeden Übergang als Streifen: `--snap 72.0,72.1,72.2,…`.
+3. **Neben die Referenzbilder und neben den Hook legen** und nur Licht, Schatten, Form, Maßstab und Tiefe vergleichen. Die schwächsten Bilder neu komponieren, nicht nachbessern. Wieder ansehen.
+4. `CHUNKS=s1 node --expose-gc ../../../bausatz/pruefen.mjs`, Vorschau rendern (`--scale .5 --jobs 2 --from … --to …`), `python3 ../../../bausatz/pruefen.py vorschau.mp4 --start …`. Alle Funde beheben.
+5. Abgeben, wenn du jedes Standbild als Plakat aufhängen würdest.
+
+**Abgabe:** Dateien, Pfad von Bogen und Vorschau, Messwerte, bekannte Schwächen, was in `lib/` oder in den Bausatz gehört, neue starke Bilder für die Motivliste. Keine Selbstbenotung, das macht der Kritiker.
