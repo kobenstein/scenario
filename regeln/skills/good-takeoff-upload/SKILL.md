@@ -24,6 +24,7 @@ Release-Standard: privat hochladen, `publishAt` 17:00 Wien. Beschreibungsregeln:
 - Danach: Thumbnail A per `thumbnails/set`, `.srt` als Untertitel (wenn der Token es darf), Bytezahl im Log mit der Datei vergleichen.
 - `python3 tools/check_descriptions.py` laufen lassen, bei Fehlern `--fix`.
 - Video-ID, Termin und Titel in die Projekt-Erinnerung (Zeile des Films + RELEASE-SLOTS), in die Film-Notiz, Sheet „Filme und Ideen“ und `themen/nummern-liste.md` eintragen.
+- **Video-ID und Themenfamilie in `kanalanalyse/familien.json`** (REGELN §15.1), sonst misst `tools/treffer_schleife.py` den Film nicht. Im Dezember 2026 fehlten dort 23 Filme, darunter der Treffer #108.
 
 ## 3. Studio-Schritte am iMac (Pflicht, gehen nicht per API)
 Per Remote Control auf dem iMac, nur über die Claude-in-Chrome-Erweiterung. Nur EINE Studio-Sitzung gleichzeitig; Erweiterung muss angemeldet und die Claude-Desktop-App beendet sein (sonst hängt Chrome). Alles am iMac nur auf „/Volumes/Jakob - 6A“ ablegen (interne Platte voll).
@@ -49,7 +50,7 @@ Die Dateien für den Auftrag liegen am besten auf dem fal-CDN (`prepare_upload`)
 
 ## 4. Nach dem Release
 - **~17:20:** öffentlich? Beschreibung ok? Test & Compare läuft? Monetarisierung an? Jakob eine Zeile.
-- **Wecker für +24 h anlegen (Pflicht):** Klickrate im Studio lesen. Unter 6 % neuen Titel oder Bildtext aus der Titel-Werkstatt setzen (Skill `good-takeoff-thema-titel`, Schritt 8), Jakob eine Zeile.
+- **Wecker für +24 h anlegen (Pflicht):** Klickrate im Studio lesen. Unter 6 % neuen Titel oder Bildtext aus der Titel-Werkstatt setzen (Skill `good-takeoff-thema-titel`, Schritt 8), Jakob eine Zeile. Läuft Test & Compare noch, beendet jede Änderung an Titel oder Thumbnail den Test (REGELN §8.10): dann nur lesen und Jakob eine Karte mit dem Vorschlag zeigen.
 - **Kommentare:** in den ersten 48 h die 5–10 meistgelikten in das Freigabe-Sheet „Kommentar-Antworten – zur Freigabe“ eintragen (Ich-Form als Jakob, Stil `jakob-schreibstil`); nur Zeilen mit „ok“/„eigene“ per Chrome posten. Antworten anpinnen nur auf Jakobs Auftrag.
 - **Angepinnter Kanal-Kommentar (Pflicht, Jakob 27.11.2026):** gleich nach dem Release (~17:20) als @thegoodtakeoff per Claude-in-Chrome posten und oben anpinnen (die API hat keine Kommentarrechte): beginnt direkt mit der Kurs-Frage, z. B. „Want to learn how to make films like this? Join the waitlist: https://aistronauts.at/film-course“, kein Kaffee-/Spendenlink (Jakob 2.12.). Keine Frage zum Filminhalt, kein Passionfroot (Jakob 27.11.). Gilt für jeden Film; fehlt er bei einem älteren, nachtragen.
 ## 5. Archiv (Pflicht, am Release-Tag, gilt erst als erledigt, wenn alle fünf Haken stehen)

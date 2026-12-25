@@ -19,11 +19,13 @@ bausatz/modell-nachweis.json, der für alle Filme gilt. Nach Änderungen am Baus
 
 Was das Protokoll nicht von selbst hergibt: Die Denkstufe eines Agenten steht nur als Parameter im Aufruf. Fehlt er, erbt der Agent die Stufe der Hauptsitzung (gemessen
 am 24.12.2026), dann zählt deren Nachweis. Bei der Hauptsitzung stehen nur Änderungen im Protokoll. Den Startwert belegt ein Aufruf von get_session, darum gehört er an den
-Anfang jedes Film-Threads. Kleine Änderungen aus sed und Ähnlichem und übliche Formeln findet das Skript nicht eindeutig wieder, darum dürfen je Datei bis zu 15 % ohne
-Nachweis sein. Das Siegel im Nachweis fängt Versehen ab, es ist keine Verschlüsselung.
+Anfang jedes Film-Threads. Übliche Formeln findet das Skript nicht eindeutig wieder, darum dürfen je Datei bis zu 15 % ohne Nachweis sein. Auch kleine Änderungen per sed oder
+Skript stehen nirgends am Stück. Reicht das Protokoll bis zur Umstellung zurück, erkennt das Skript sie als Nähte, siehe naehte(). Das Siegel im Nachweis fängt Versehen ab, es ist
+keine Verschlüsselung.
 
 Ausnahme nur, wenn Jakob für genau diesen Film schreibt, dass Vorhandenes bleiben darf: --ausnahme <id seiner Nachricht>. Sie steht danach sichtbar im Nachweis."""
 import argparse, base64, hashlib, itertools, json, os, re, subprocess, sys, time, zlib
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,9 +42,12 @@ GEMEINSAM = ROOT / 'bausatz'                                                    
 VOLLE_SEITE = 100                                                                                         # mehr Ereignisse gibt list_events nicht her
 LAENGE = 32                                                                                               # Zeichen je Spur, kürzere kommen zufällig doppelt vor
 OHNE_NACHWEIS, ALTER_BAUSATZ, MAX_ALTER = .15, .30, 15 * 60                                               # gemessen an #113: sauberer Code höchstens 9 % und 13 %
+NAHT = 2 * LAENGE                                                                                         # Lücke um eine kleine Änderung. #111: danach höchstens 6 % offen, alter Code über 87 %
+SCHREIBEND = {'Bash', 'Write', 'Edit', 'MultiEdit', 'NotebookEdit'}                                       # damit lassen sich Dateien ändern
 PRUEFER = {'render': r'krit|critic|critiq|prüf|pruef|check|review|abnahme|\bqa\b'}
 PRUEFER['stimme'] = PRUEFER['render'] + r'|fakt|fact|recherch|research|quelle'
 ERBT_STUFE = {None, 'general-purpose', 'claude', 'fork'}                                                  # Agenten ohne eigene Voreinstellung
+UNBEKANNT = '~'                                                                                           # sortiert hinter jeder Zeitangabe
 OHNE_STUFE = 'Denkstufe der Hauptsitzung steht nicht im Protokoll'
 
 
@@ -63,12 +68,15 @@ _zahl, _nach_zeichen = re.compile(r'#[0-9a-fA-F]{3,8}\b|0x[0-9a-fA-F]+|\d+(?:\.\
 _kein_wort, _wortanfang = re.compile(r'[^a-z0-9]+'), re.compile(r'(?<= )[a-z0-9]')
 
 
-def spuren(text, art):
-    """Kurze Stücke fester Länge ab jeder Stelle nach einem Satzzeichen (Code) oder ab jedem Wort (Text). Eine kleine Änderung trifft nur die Stücke um sie herum.
-    Leerraum, Zeilennummern, Zahlen und Farben spielen keine Rolle, damit Feinabstimmung nicht als neuer Code gilt."""
-    text = text.replace('\\n', '\n'); stellen = _nach_zeichen if art == 'code' else _wortanfang
+def stellen(text, art):
+    """(Lage, Spur) der Reihe nach: kurze Stücke fester Länge ab jeder Stelle nach einem Satzzeichen (Code) oder ab jedem Wort (Text). Eine kleine Änderung trifft nur die Stücke
+    um sie herum. Leerraum, Zeilennummern, Zahlen und Farben spielen keine Rolle, damit Feinabstimmung nicht als neuer Code gilt."""
+    text = text.replace('\\n', '\n'); anfang = _nach_zeichen if art == 'code' else _wortanfang
     n = _zahl.sub('#', _leer.sub('', _nummer.sub('', text))) if art == 'code' else ' ' + _kein_wort.sub(' ', text.lower())
-    return [n[m.start():m.start() + LAENGE] for m in stellen.finditer(n, 0, max(0, len(n) - LAENGE + 1))]
+    return [(m.start(), n[m.start():m.start() + LAENGE]) for m in anfang.finditer(n, 0, max(0, len(n) - LAENGE + 1))]
+
+
+def spuren(text, art): return [spur for _, spur in stellen(text, art)]
 
 
 def kurz(spur): return base64.b85encode(hashlib.sha1(spur.encode()).digest()[:4]).decode()
@@ -225,6 +233,21 @@ def herkunft(ich, andere, bedarf, art):
     return {n: (schrieb.get(n), las.get(n)) for n in bedarf}
 
 
+def naehte(lage, wann, belege, tabu, fremde):
+    """Spuren, die nur fehlen, weil jemand in sauber geschriebenem Code etwas Kleines geändert hat, etwa einen Namen per Skript. lage: stellen() der Datei, wann: saubere Spur -> Zeit,
+    zu der sie schon dastand, fremde: Zeiten, zu denen jemand mit falschem Modell oder falscher Denkstufe an Dateien konnte. So eine Änderung lässt eine kurze Lücke, davor und dahinter
+    steht Sauberes, und zu lesen war die Stelle erst, als dieses schon dastand. Alter Code fällt damit nicht durch: Kopiert fehlt er am Stück, und wer ihn abschreibt und dabei Kleines
+    ändert, hat ihn vorher gelesen. Eine Spur, die auch nur einmal außerhalb einer Naht steht, zählt nicht."""
+    naht, sonst = set(), set(tabu)
+    for fehlt, lauf in itertools.groupby(range(len(lage)), lambda i: lage[i][1] not in wann):
+        if not fehlt: continue
+        lauf = list(lauf); rand = [wann[lage[i][1]] for i in (lauf[0] - 1, lauf[-1] + 1) if 0 <= i < len(lage)]; kurze = len(rand) == 2 and lage[lauf[-1]][0] - lage[lauf[0]][0] <= NAHT
+        for n in {lage[i][1] for i in lauf}:
+            stand, las = min(rand, default=''), belege[n][1]; gelesen = las.zeit if las else UNBEKANNT
+            (naht if kurze and stand < gelesen and bisect_right(fremde, stand) == bisect_left(fremde, gelesen) else sonst).add(n)
+    return naht - sonst
+
+
 # ---------- Was wird geprüft? ----------
 _import = re.compile(r'''(?:\bfrom|\bimport)\s*\(?\s*["'`](\.{1,2}/[^"'`]+)["'`]|\brequire\(\s*["'](\.{1,2}/[^"']+)["']|\bnew URL\(\s*["'`](\.{1,2}/[^"'`]+)["'`]|\b(?:src|href)=["'](?!https?:|//|data:)([^"']+\.(?:m?js|css))["']''')
 
@@ -318,7 +341,7 @@ def main():
         print(f'FREI: {len(stand)} Datei(en) unverändert seit dem Nachweis' + (f' vom {wien(nw["zeit"])}.' if nw.get('zeit') else f' (Ausnahme {nw["ausnahmen"][-1]["nachricht"]}).')); return 0
     andere = [n for p in [GEMEINSAM / NACHWEIS, *(ROOT / 'films').glob('*/' + NACHWEIS)] if p.exists() and p.parent != film for n in [lade_nachweis(p.parent)] if n]
     frei = {d: summe for n in [*andere, nw] for d, summe in n.get('dateien', {}).items()}; frei_gemeinsam = set().union(*(entpacke(n.get('spuren')) for n in andere))
-    teile = {p: list(dict.fromkeys(spuren(t, art))) for p, t in texte.items() if frei.get(rel(p)) != stand[rel(p)]}
+    lagen = {p: stellen(t, art) for p, t in texte.items() if frei.get(rel(p)) != stand[rel(p)]}; teile = {p: list(dict.fromkeys(n for _, n in lage)) for p, lage in lagen.items()}
     if not any(texte.values()): sys.exit('Nichts zu prüfen gefunden: ' + ', '.join(stand))
     if not a.sitzung: print('\nGESPERRT: Hier läuft keine Claude-Sitzung, also gibt es kein Protokoll. Die Sperre zuerst im Film-Thread laufen lassen und modell-nachweis.json einchecken:\n  ' + befehl); return 3
 
@@ -329,23 +352,30 @@ def main():
     ich = sitzungen.pop(a.sitzung, None) or Sitzung([]); k = ich.ketten; fern = os.environ.get('CLAUDE_CODE_REMOTE_SESSION_ID', '').replace('cse_', 'session_') or '<session_id aus get_session>'
 
     # 3. Wer hat was zuerst geschrieben?
-    gesichert = entpacke(nw.get('spuren')); ok = set(gesichert); bedarf = {n for t in teile.values() for n in t}; alt = altbestand(film, bedarf, frei) if art == 'code' else {}
-    belege = herkunft(ich, sitzungen.values(), {n for n in bedarf if kurz(n) not in ok}, art); rot, offen, fremd, beitrag = {}, {}, {}, set()
+    gesichert = entpacke(nw.get('spuren')); bedarf = {n for t in teile.values() for n in t}; neues = {n for n in bedarf if kurz(n) not in gesichert}; alt = altbestand(film, bedarf, frei) if art == 'code' else {}
+    belege = herkunft(ich, sitzungen.values(), bedarf, art); ok = set(gesichert); rot, offen, fremd, beitrag, genaeht = {}, {}, {}, set(), set()
+    fremde = [e.zeit for e in ich.ereignisse if any(name in SCHREIBEND for _, name, _ in e.rufe) and ich.urteil(e)[0] != 'ok']
     for p, liste in teile.items():
-        urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10)
+        urteile, gruende, bausatz, erlaubt = Counter(), Counter(), Counter(alt[n] for n in liste if n in alt), max(OHNE_NACHWEIS * len(liste), 10); wann, tabu = {}, {n for n in liste if n in alt}
         for n in liste:
-            schrieb, las = belege.get(n, (None, None)); grund = ''
-            if kurz(n) in ok or kurz(n) in frei_gemeinsam and GEMEINSAM in p.parents: urteil = 'ok'
-            elif schrieb and not (las and las.zeit < schrieb.zeit):
-                urteil, grund = ich.urteil(schrieb); grund = grund and f'{ich.wer(schrieb)} ({grund})'; beitrag.add(schrieb.teil)
+            schrieb, las = belege[n]; zuerst = schrieb if schrieb and not (las and las.zeit < schrieb.zeit) else None
+            urteil, grund = ich.urteil(zuerst) if zuerst else ('offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben')
+            zeiten = [zuerst.zeit] if urteil == 'ok' else []
+            if n not in neues: urteil, grund = 'ok', ''; zeiten.append(nw.get('bis') or UNBEKANNT)                      # spätestens beim letzten Nachweis stand es da
+            elif kurz(n) in frei_gemeinsam and GEMEINSAM in p.parents: urteil, grund = 'ok', ''; zeiten.append(UNBEKANNT)
+            elif zuerst:
+                beitrag.add(zuerst.teil); grund = grund and f'{ich.wer(zuerst)} ({grund})'
                 if urteil == 'ok': ok.add(kurz(n))
-            else: urteil, grund = 'offen', 'nur abgeschrieben, stand vorher schon da' if schrieb else 'im Protokoll nirgends geschrieben'
+                else: tabu.add(n)
+            if urteil == 'ok': wann[n] = min(zeiten)
             urteile[urteil] += 1; gruende[grund] += bool(grund)
-        ohne = urteile['falsch'] + urteile['offen']; anteil = lambda zahl: f'{zahl / max(1, len(liste)):.0%}'
-        if a.zeige: print(f"  {rel(p)}: {anteil(urteile['ok'])} von {len(liste)} Stellen sauber" + ''.join(f', {anteil(w)} {g}' for g, w in gruende.most_common(3) if w))
+        ohne = urteile['falsch'] + urteile['offen']; anteil = lambda zahl: f'{zahl / max(1, len(liste)):.0%}'; naht = naehte(lagen[p], wann, belege, tabu, fremde) if art == 'code' else set()
+        if a.zeige: print(f"  {rel(p)}: {anteil(urteile['ok'])} von {len(liste)} Stellen sauber" + ''.join(f', {anteil(w)} {g}' for g, w in gruende.most_common(3) if w) + (f', davon {anteil(len(naht))} Nähte' if naht else ''))
         if bausatz and max(bausatz.values()) > max(ALTER_BAUSATZ * len(liste), 10): rot[p] = f'alter Bausatz aus {max(bausatz, key=bausatz.get)}', anteil(max(bausatz.values()))
+        elif ohne > erlaubt >= ohne - min(len(naht), urteile['ok']): genaeht |= {kurz(n) for n in naht}                 # Nähte zählen höchstens so oft wie wörtlich Belegtes
         elif ohne > erlaubt: (rot if urteile['falsch'] > erlaubt else offen)[p] = gruende.most_common(1)[0][0], anteil(ohne)
         if (p in rot or p in offen) and (wer := anderer_thread(p, fern)): fremd[p] = wer, anteil(ohne); rot.pop(p, None); offen.pop(p, None)
+    ok |= genaeht
 
     # 4. Steht die Sitzung jetzt richtig?
     jetzt = [f'Denkstufe {s}' for s in dict.fromkeys([stufe_jetzt, *(s for _, s, _ in ich.stufen[-1:])]) if s not in (None, STUFE)]
@@ -356,7 +386,7 @@ def main():
     aufrufe, fehlt = [], []
     hole = lambda **cursor: aufrufe.append({'session_id': fern, 'limit': 100, **cursor}) if {'session_id': fern, 'limit': 100, **cursor} not in aufrufe else None
     grenze = ich.umstellung[0] if ich.umstellung else k[0][0].zeit if k and a.anfang else ''; seit = max(grenze, nw.get('bis') or '' if nw.get('sitzung') == a.sitzung else '')
-    von = grenze if offen else seit; bekannt = {e.id for x in k for e in x}
+    von = grenze if offen or genaeht else seit; bekannt = {e.id for x in k for e in x}
     if k and not ich.stufen: fehlt.append(f'{OHNE_STUFE}. Einmal mcp__claude-code-remote__get_session ohne Angaben aufrufen, erst danach die neueste Seite holen.'); hole()
     if not k: fehlt.append('Von dieser Sitzung liegt noch keine Protokollseite vor.'); hole()
     elif sekunden(k[-1][-1].zeit) < max([time.time() - MAX_ALTER, *(p.stat().st_mtime - 5 for p in teile)]): fehlt.append(f'Die neueste Seite endet {wien(k[-1][-1].zeit)}, danach wurde noch gearbeitet.'); hole()
@@ -393,7 +423,7 @@ def main():
                    agenten=sorted({*(nw.get('agenten') or []), *(f"{x.start.zeit[:16]}Z · {x.name} · {'/'.join(sorted(x.gelaufen))} · {ich.stufe_agent(x)}" for x in sauber)}))
     if jetzt or rot or kritik or fremd:
         if any(len(liste) > 10 and not (p in rot or p in offen or p in fremd) for p, liste in teile.items()): schreibe_nachweis(film, neu, a.nur_lesen)      # Teilerfolg sichern
-        melde_falsch(a, film, jetzt, kritik, rot, fremd, sum(bool(w) for w, _ in belege.values()) > .05 * len(belege), aufrufe, fern, befehl); return 2
+        melde_falsch(a, film, jetzt, kritik, rot, fremd, sum(bool(belege[n][0]) for n in neues) > .05 * len(neues), aufrufe, fern, befehl); return 2
     if aufrufe: print('\nGESPERRT: Falsches ist nicht gefunden, aber der Nachweis ist noch nicht vollständig.\n' + '\n'.join('  ' + f for f in fehlt)); melde_seiten(aufrufe, befehl); return 3
     neu.update(dateien={**(nw.get('dateien') or {}), **stand}, zeit=datetime.now(timezone.utc).isoformat(timespec='seconds')); schreibe_nachweis(film, neu, a.nur_lesen)
     print(f"FREI: {len(stand)} Datei(en) nachweislich mit {SOLL} und Denkstufe {STUFE} entstanden, {len(neu['agenten'])} saubere Agenten, Protokoll lückenlos ab {wien(seit or k[-1][0].zeit)}. Nachweis: {rel(film / NACHWEIS)} (mit einchecken).")
