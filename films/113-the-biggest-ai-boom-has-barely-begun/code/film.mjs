@@ -6,18 +6,18 @@
 //   pre       how many seconds before its sentence it begins
 //   out       how it turns into the next picture: { k: 'cut' }, or { k: 'fn', lead, dur, fn(ctx, u, mine, next, t, s) }. fn begins `lead` seconds before the change and lasts `dur`; u climbs evenly from 0 to 1;
 //             mine(ctx) and next(ctx) paint the two pictures. A form becomes another form, nobody dissolves anything. A function (nextShot, s) => out works too
-//   fast      (s) => [[from, to], …]: here something is so quick that sharp frames would stutter, so the render mixes five moments of a frame into motion blur. Every out.fn gets that anyway, and lib/quick.mjs lists what was measured on top
+//   fast      (s) => [[from, to], …]: here something is so quick that sharp frames would stutter, so the render mixes five moments of a frame into motion blur. Every out.fn gets that anyway, and data/quick.json lists what was measured on top
 //   prepare   async (t), runs before a frame that needs it (pictures of a film clip) · print: options for the paper finish of the whole frame
 // The third argument s knows when things are said: s.a and s.b, where the shot begins and ends · s.r(id), s.e(id), begin and end of a sentence · s.w('a phrase', nth), s.we('a phrase', nth), when a phrase starts and when it is over · s.T, the whole voice
 //
 // With STRICT=1, as in every real render, the first mistake stops everything. Otherwise a broken scene only leaves a line on the console, so the others can still be worked on.
 import fs from 'node:fs';
 import { H, W, canvas, clamp, finish } from './engine.mjs';
-import { QUICK } from './lib/quick.mjs';
 import { timing } from './lib/timing.mjs';
 
 export const SCENES = (process.env.SCENES || 'clip sH s1 s2a s2b s2c s3a s3b sS').split(/[ ,]+/);
 const HOME = new URL('./', import.meta.url), FRAME = 1 / 30, SHUTTER = .55 * FRAME, NIGHT = '#070a22';
+const MEASURED = JSON.parse(fs.readFileSync(new URL('./data/quick.json', HOME), 'utf8')).windows;      // [from, to, moments], see `fast` above
 
 const problems = new Set();
 function complain(text) {
@@ -35,7 +35,7 @@ export function breath(t) {
 async function gather(names, voice) {
   const found = [];
   for (const name of names) {
-    const file = new URL(`scenes/${name}.mjs`, HOME); let shots = [];
+    const file = new URL(`./scenes/${name}.mjs`, HOME); let shots = [];      // written this way, tools/modell_sperre.py finds the scenes too
     if (!fs.existsSync(file)) { if (process.env.STRICT === '1') complain(`there is no scene ${name}`); continue; }
     try { const scene = await import(file.href); shots = await scene.default(voice, voice.R); } catch (problem) { complain(`scene ${name} cannot be loaded: ${problem.message}`); }
     for (const shot of shots) if (voice.R[shot.id] === undefined) complain(`scene ${name} has a picture for ${shot.id}, but no such sentence exists`); else found.push({ ...shot, file: name });
@@ -94,7 +94,7 @@ export async function build({ scenes = SCENES, missing = true } = {}) {
     transition: ({ tr, next }) => (tr ? { to: next, start: tr.t0, dur: tr.dur } : null),      // bausatz/pruefen.mjs asks for this
     // how many moments a blurred frame at second t is mixed from
     moments(t) {
-      const { s: shot, A: leaving } = live(t), quick = QUICK.find(([from, to]) => from < t && t < to)?.[2] ?? 1;
+      const { s: shot, A: leaving } = live(t), quick = MEASURED.find(([from, to]) => from < t && t < to)?.[2] ?? 1;
       return Math.max(quick, leaving || shot.fastAt.some(([from, to]) => from - FRAME < t && t < to + FRAME) ? 5 : 1);
     },
     async prepare(t) { for (const shot of shots) if (shot.prepare && shot.a - 1.5 < t && t < shot.b + 1.5) await shot.prepare(t); },
