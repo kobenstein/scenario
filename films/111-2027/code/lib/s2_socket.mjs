@@ -55,15 +55,15 @@ export function chain(ctx, [x0, y0], [x1, y1], k) {
   }
 }
 /**
- * The sign on its two chains. angle: see signAngle, a whole turn = STARS · x, y = its middle · from = height where the chains begin
- * light 0..1 = how much of the lamp falls on it
+ * The sign on its two chains. angle: see signAngle, a whole turn = STARS · x, y = its middle · from = height where the chains begin · size 1 = as large as in the hold
+ * light 0..1 = how much of the lamp falls on it · word 0..1 = how well we can read it
  */
-export function sign(ctx, to, angle, { x = 0, y = BOARD.y, from = 1.74, light = 1 } = {}) {
+export function sign(ctx, to, angle, { x = 0, y = BOARD.y, from = 1.74, size = 1, light = 1, word = 1 } = {}) {
   const [c, s] = [Math.cos(angle), Math.sin(angle)];
   const face = c >= 0 ? 1 : -1;
-  const point = (u, v, out = 0) => to([x + u * BOARD.wide * c + out * s, y + v * BOARD.high, u * BOARD.wide * s - out * c]);
+  const point = (u, v, out = 0) => to([x + size * (u * BOARD.wide * c + out * s), y + size * v * BOARD.high, size * (u * BOARD.wide * s - out * c)]);
   const k = to([x, y, 0])[2];
-  for (const side of [-1, 1]) chain(ctx, to([x + side * 0.92, from, 0]), point(side * 0.9, 1), k);
+  for (const side of [-1, 1]) chain(ctx, to([x + side * 0.92 * size, from, 0]), point(side * 0.9, 1), k);
   const corners = (more, out) => [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([u, v]) => point(u * more, v * (1 - (1 - more) * (BOARD.wide / BOARD.high)), out));
   form(ctx, outline([...corners(1, 0.035), ...corners(1, -0.035)]), mixHex('#4a3f86', '#a08fc0', light));
   const quad = corners(1, 0.036 * face);
@@ -72,12 +72,13 @@ export function sign(ctx, to, angle, { x = 0, y = BOARD.y, from = 1.74, light = 
   const ink = mixHex('#2a2264', '#33287c', light);
   form(ctx, band(corners(0.95, 0.036 * face), corners(0.925, 0.036 * face)), ink);
   const side = Math.round(angle / Math.PI);
-  if (Math.abs(c) < 0.06 || side < 0) return; // before anybody says "star" we look at its empty back
+  if (Math.abs(c) < 0.06 || side < 0 || word <= 0) return; // before anybody says "star" we look at its empty back
   const [o, right, left, low, up] = [point(0, 0, 0.036 * face), point(0.5 * face, 0, 0.036 * face), point(-0.5 * face, 0, 0.036 * face), point(0, -0.5, 0.036 * face), point(0, 0.5, 0.036 * face)];
   const [wide, high] = [100 * BOARD.wide, 100 * BOARD.high];
   ctx.save();
+  ctx.globalAlpha *= word;
   ctx.transform((right[0] - left[0]) / wide, (right[1] - left[1]) / wide, (low[0] - up[0]) / high, (low[1] - up[1]) / high, o[0], o[1]);
-  for (const [text, size, down] of SIDES[Math.min(side, 2)]) type(ctx, text, 0, down, { size, weight: 700, sp: 0.02 * size, color: ink, align: 'center' });
+  for (const [text, tall, down] of SIDES[Math.min(side, 2)]) type(ctx, text, 0, down, { size: tall, weight: 700, sp: 0.02 * tall, color: ink, align: 'center' });
   ctx.restore();
 }
 
@@ -102,8 +103,8 @@ function arm(c, reach, turned, glow) {
   halo(c, 2.24, 0, 0.42, P.c1, glow, { grain: 0.05 });
   form(c, (q) => q.arc(2.24, 0, 0.075, 0, TURN), mixHex('#1d6f92', P.c0, glow));
 }
-/** The ring with its eight arms. warm 0..1 = light of the lamp that hangs in front of it */
-export function cradle(ctx, to, t, q, { warm = 1 } = {}) {
+/** The ring with its eight arms. warm 0..1 = light of the lamp that hangs in front of it, away 0..1 = its arms are pulled back into the ring */
+export function cradle(ctx, to, t, q, { warm = 1, away = 0 } = {}) {
   const [cx, cy, k] = to([0, 0, 0]);
   // the inner wall of the ring runs away from us
   const [front, back] = [circle(to, SOCKET.inner), circle(to, SOCKET.inner, 1)];
@@ -116,11 +117,15 @@ export function cradle(ctx, to, t, q, { warm = 1 } = {}) {
     form(c, (q2) => { for (let i = 0; i < 64; i++) { const [x, y] = [2.275 * Math.cos((i * TURN) / 64), 2.275 * Math.sin((i * TURN) / 64)]; q2.moveTo(x + 0.026, y); q2.arc(x, y, 0.026, 0, TURN); } }, '#8c98ea');
     form(c, (q2) => { for (let i = 0; i < PADS; i++) { const a = (i * TURN) / PADS; const [x, y] = [Math.cos(a), Math.sin(a)]; trace(q2, [[2 * x - 0.014 * y, 2 * y + 0.014 * x], [2.55 * x - 0.014 * y, 2.55 * y + 0.014 * x], [2.55 * x + 0.014 * y, 2.55 * y - 0.014 * x], [2 * x + 0.014 * y, 2 * y - 0.014 * x]]); } }, STEEL.deep);
   });
+  if (away >= 1) return;
+  ctx.save();
+  ctx.globalAlpha *= 1 - smooth(0.55, 1, away);
   for (let i = 0; i < PADS; i++) {
     const turned = ((i + 0.5) * TURN) / PADS;
     const glow = 0.3 + 0.7 * clamp(Math.cos(2.4 * t - turned)) ** 5;
-    scaled(ctx, cx, cy, k, (c) => arm(c, reachOf(i, t, q), turned, glow), turned);
+    scaled(ctx, cx, cy, k, (c) => arm(c, mix(reachOf(i, t, q), 0.02, smooth(0, 0.7, away)), turned, glow * (1 - away)), turned);
   }
+  ctx.restore();
 }
 
 // ── the room behind it ──

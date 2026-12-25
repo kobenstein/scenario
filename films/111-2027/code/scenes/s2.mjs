@@ -14,6 +14,7 @@ import { overHome, rimIsTheRope } from '../lib/s2_rope.mjs';
 import { beamsAreShadows, sistersPicture } from '../lib/s2_shadows.mjs';
 import { downToYourDesk, signPicture } from '../lib/s2_sign.mjs';
 import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
+import { cradleIsABin, storePicture } from '../lib/s2_store.mjs';
 import { take } from '../lib/s2_take.mjs';
 import { lightIsATrail, trailsPicture } from '../lib/s2_trails.mjs';
 import { emptyChair, filmPicture, finderCloses, finderOpens, glassIsTheSky, glassPicture, screenIsTheWindow, sunIsTheLamp } from '../lib/s2_weber.mjs';
@@ -67,5 +68,6 @@ export default () => [
   // 2.40 to 2.42 are one flight: from your desk out of the window and into the hold of the last plane
   { id: '2.40', draw: signPicture },
   { id: '2.41', draw: signPicture },
-  { id: '2.42', draw: signPicture },
+  { id: '2.42', draw: signPicture, out: cradleIsABin },
+  { id: '2.43', draw: storePicture },
 ];
