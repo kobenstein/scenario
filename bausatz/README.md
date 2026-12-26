@@ -136,13 +136,14 @@ Den Endrender machen bis zu 20 GitHub-Rechner gleichzeitig. Film #113 (18:30) wa
 echo '{"args": ["--blur"], "note": "Endrender 1"}' > films/NN-titel/code/render-job.json       # einchecken und pushen startet den Ablauf render-film
 CLIP_FRAMES=/ordner/der/clips node tools/cloud_render.mjs fetch films/NN-titel/code film.mp4    # wartet, holt alle Teile und setzt sie zusammen
 python3 bausatz/pruefen.py film.mp4 --vergleich vorschau.mp4                                    # ANDERS: Der Endrender zeigt nicht, was die geprüfte Vorschau zeigte
-python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4                            # Untertitel einbrennen, Ton dazu, Master prüfen
+python3 bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte films/NN-titel/code/audio/timing.json   # Untertitel mit Gold einbrennen, Ton dazu, Master prüfen
 ```
 
 - `--blur` macht die Bewegungsunschärfe. Schnelle Bilder dauern damit fünfmal so lange, darum nur hier.
 - Echte Clips liegen nie im Repo. Die GitHub-Rechner lassen ihre Sekunden aus, `fetch` rendert sie auf dem eigenen Rechner. Bricht der Aufruf ab, macht der nächste dort weiter.
 - Noch ein Lauf nach einer Korrektur: `note` ändern und pushen. Geänderte Szenen allein starten nichts. Ein Stück des Films: `"from": 60, "to": 90`.
-- `master.py` meldet fehlende Untertitel, falsche Lautheit (−14 LUFS, Spitze −1 dBTP) und ungleiche Länge von Bild und Ton. Seine drei Standbilder mit Untertiteln trotzdem ansehen, erst dann hochladen (REGELN §14.4).
+- **Das gesprochene Wort steht auf Goldgelb** (Jakob 26.12., REGELN §14.4). Das macht `master.py` über `wortgold.py` von selbst: Die `untertitel.ass` des Films bleibt, wie sie ist, die Zeiten kommen aus `timing.json`. Zahlen bekommen die Zeit der Wörter, für die sie stehen. In den echten Clips gibt es keine Wortzeiten, dort verteilt sich die Zeit der Zeile auf ihre Wörter: kurz mitlesen, ob es passt.
+- `master.py` meldet fehlende Untertitel, fehlendes Gold, falsche Lautheit (−14 LUFS, Spitze −1 dBTP) und ungleiche Länge von Bild und Ton. Seine drei Standbilder mit Untertiteln trotzdem ansehen, erst dann hochladen (REGELN §14.4).
 
 ## Den Bausatz ändern
 
