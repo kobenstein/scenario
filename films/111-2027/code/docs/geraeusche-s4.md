@@ -48,7 +48,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.11 · human | +0.49 | 10:30.75 | Das Blatt wird hochgezogen, es schnappt zusammen | Mitte links nach oben | 0,6 |
 | 4.12 · Twenty * | -0.10 | 10:31.15 | Zwanzig Mappen heben ab, eine nach der anderen, und kreisen um den Sessel: Karton in der Luft, zwanzigmal im gleichen Takt, dann ein ruhiges Rauschen im Kreis | rechts zuerst, dann rundherum | 1,4 |
 | 4.12 · he | -0.08 | 10:32.20 | Wir steigen zwischen den Mappen zur Scheibe hinauf, sie ziehen vorn und hinten vorbei | von allen Seiten zur Mitte | 1,75 |
-| 4.14 · As | -0.38 | 10:36.40 | Eine Mappe kommt von rechts und schiebt sich vor alles: ein großer Schwung Papierwind, bei 10:37.00 ist es dunkel, dann schlagartig Weite | rechts nach überall | 0,7 |
+| 4.14 · As | -0.38 | 10:36.40 | Eine Mappe kommt von rechts und schiebt sich vor alles: ein großer Schwung Papierwind. Bei 10:37.00 ist ihr Deckel ein Fels, ein kurzes Knirschen, dann schlagartig Weite | rechts nach überall | 0,7 |
 | 4.14 · long | +0.13 | 10:37.05 | Meer am Morgen der Zeit: Brandung an Steinen, Wind im Fell | überall, unten nah | 2,2 |
 | 4.14 · we've | +0.17 | 10:38.85 | Eine Säule zieht dicht vorbei; dahinter Zikaden, ein warmer Hof | rechts nach links, sehr nah | 0,3 |
 | 4.15 · For | -0.39 | 10:40.20 | Ein dürrer Baum zieht vorbei, trockene Zweige | rechts nach links, nah | 0,3 |
