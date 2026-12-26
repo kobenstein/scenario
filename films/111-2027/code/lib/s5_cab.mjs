@@ -1,6 +1,6 @@
-// 5.17 to 5.21 · In the cabin of the tower, one room, one way of the camera. Behind the shadows of 4.51 stand two people. Between them the crib, behind them the whole night.
+// 5.17 to 5.21 · In the cabin of the tower, one room, one way of the camera. Behind the shadows of 4.51 stand two people. Between them the crib with the tiny jersey pinned to it, behind them the whole night.
 // His doctor kneels down before them, we see her from behind against the small lamp. What she says stands word for word on the dark glass above the three heads.
-// Then she leaves, and the two of them stand alone before a switch of their own. At last they turn to the window, and the glass clears onto the real picture.
+// Then she goes round a switch of their own and is gone, and the two of them stand alone before it, each with one hand on the crib. At last they turn to the window, and the glass clears onto the real picture.
 // Metres: x to the right, y up from the floor, z away from us. The parents stand on the line z = 0. The night outside is the airfield of s5_night.mjs, fifty metres below.
 import { clamp, form, H, halo, kf, limb, lin, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
@@ -10,10 +10,10 @@ import { CAST } from './people.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { longShadow } from './s3_teile.mjs';
 import { BACK, body, LEFT, RIGHT } from './s5_body.mjs';
-import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, stand } from './s5_family.mjs';
+import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, pinned, stand } from './s5_family.mjs';
 import { hardestWorld } from './s5_hardest.mjs';
 import { farWood, field, mirrored, pearls, RUNWAY } from './s5_night.mjs';
-import { cruise, jersey, once, ringGlow } from './s5_teile.mjs';
+import { cruise, once, ringGlow } from './s5_teile.mjs';
 import { lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -94,17 +94,6 @@ function bars(ctx, see) {
     form(ctx, limb([[foot[0] + inner * low, foot[1]], [head[0] + inner * high, head[1]]], [0.012 * foot[2], 0.012 * head[2]], 4), rgba('#ffc79a', 0.4));
   }
 }
-/** The bag with the jersey stands behind him by the glass: he has it with him, for one day */
-function bag(ctx, see) {
-  const [x, y, k] = see([-1.92, 0, 0.75]);
-  const [w, h] = [0.17 * k, 0.4 * k];
-  if (x < -3 * w || y - 1.6 * h > H) return;
-  form(ctx, [[x + 0.9 * w, y - 2], [x - w, y - 2], [x - 4.2 * w, y + 0.13 * h], [x - 1.6 * w, y + 0.16 * h]], rgba('#070a30', 0.42));
-  jersey(ctx, x + 0.12 * w, y - 1.17 * h, 1.9 * w, { hang: 0.8, l: 0.1, r: 0.9, tilt: 0.1, one: 0 });
-  const teeth = Array.from({ length: 15 }, (_, i) => [x + mix(-0.94, 0.94, i / 14) * w, y - h + (i % 2 ? 0.05 * h : 0)]);
-  form(ctx, [...teeth, [x + w, y], [x - w, y]], '#a86f52', sh(x - 1.05 * w, 0, x + 0.3 * w, 0, '#3f2450', 0.9), sh(x + 1.1 * w, 0, x + 0.2 * w, 0, '#ffd8a0', 0.9));
-  form(ctx, limb([[x + 0.3 * w, y - 0.9 * h], [x + 0.16 * w, y - 0.5 * h], [x + 0.34 * w, y - 0.08 * h]], [0.02 * w, 0.045 * w, 0.02 * w], 14), rgba('#4c2946', 0.55));
-}
 /** The glass and the floor. lamp 0..1 = how far the light of the small lamp reaches */
 function room(ctx, t, pose, see, { stars = 1, lamp = 1 } = {}) {
   night(ctx, t, pose, stars);
@@ -140,23 +129,31 @@ function acting(t, p) {
   const late = smooth(p.kyle + 0.3, p.puts + 0.62, t);
   const arrives = smooth(p.doctor - 0.35, p.doctor + 0.5, t); // both look at the one who comes in
   const listens = smooth(p.doctor + 0.6, p.promise, t) * (1 - smooth(p.safe, p.safe + 0.7, t));
+  const round = clamp((walked - 0.4) / 3); // she goes round their switch and is gone behind it
   return {
     doctor: {
-      there: comes > 0, x: walked > 0 ? DOCTOR.x + walked : mix(DOCTOR.from, DOCTOR.x, 0.75 * comes + 0.25 * s2(comes)), amp: walked > 0 ? smooth(0.05, 0.4, goes) : 1 - smooth(0.76, 0.98, comes),
-      angle: out > 0 ? mix(BACK, RIGHT, out) : mix(LEFT, BACK, smooth(p.doctor + 0.4, p.doctor + 0.82, t)),
+      there: comes > 0, x: walked > 0 ? DOCTOR.x + walked : mix(DOCTOR.from, DOCTOR.x, 0.75 * comes + 0.25 * s2(comes)), z: mix(DOCTOR.z, 1, cruise(round, 0.3)), amp: walked > 0 ? smooth(0.05, 0.4, goes) : 1 - smooth(0.76, 0.98, comes),
+      angle: out > 0 ? mix(BACK, RIGHT + 0.55 * Math.sin(Math.PI * round), out) : mix(LEFT, BACK, smooth(p.doctor + 0.4, p.doctor + 0.82, t)),
       down: smooth(p.doctor + 0.66, p.promise - 0.02, t) * (1 - smooth(p.safe + 0.02, p.safe + 0.72, t)),
       hand: smooth(p.doctor + 0.85, p.promise + 0.1, t) * (1 - smooth(p.safe - 0.1, p.safe + 0.5, t)),
       // first she looks at him, with the promise at her, then at him again
       head: 0.62 * smooth(p.promise - 0.5, p.promise + 0.2, t) - 1.24 * smooth(p.swears - 0.55, p.swears + 0.05, t) + 0.9 * smooth(p.safe - 1.5, p.safe - 0.8, t) - 0.28 * smooth(p.safe + 0.1, p.safe + 0.6, t),
     },
-    kyle: { angle: mix(RIGHT, 0.88 * BACK, away), watches: 1 - 0.75 * smooth(p.dad + 0.35, p.dad + 0.85, t) - 0.25 * smooth(p.rest - 0.2, p.rest + 0.4, t) + 0.25 * listens, nod: listens, holds: 1 - smooth(p.rest + 0.05, p.rest + 0.7, t) },
-    mother: { angle: mix(mix(LEFT, RIGHT, smooth(p.rest + 0.28, p.rest + 0.95, t)), 1.12 * BACK, late), watches: 1 - 0.75 * smooth(p.dad + 0.5, p.dad + 1, t) - 0.25 * smooth(p.rest - 0.4, p.rest + 0.1, t) + 0.25 * listens, holds: 1 - smooth(p.rest - 0.25, p.rest + 0.35, t) },
+    // whatever they look at, one hand of each stays on the crib
+    kyle: {
+      angle: mix(RIGHT, 0.88 * BACK, away), watches: 1 - 0.75 * smooth(p.dad + 0.35, p.dad + 0.85, t) - 0.25 * smooth(p.rest - 0.2, p.rest + 0.4, t) + 0.25 * listens, nod: listens,
+      leans: 1 - 0.35 * smooth(p.dad + 0.35, p.dad + 0.85, t), holds: 1 - smooth(p.rest + 0.05, p.rest + 0.7, t),
+    },
+    mother: {
+      angle: mix(mix(LEFT, RIGHT, smooth(p.rest + 0.28, p.rest + 0.95, t)), 1.12 * BACK, late), watches: 1 - 0.75 * smooth(p.dad + 0.5, p.dad + 1, t) - 0.25 * smooth(p.rest - 0.4, p.rest + 0.1, t) + 0.25 * listens,
+      holds: 1 - smooth(p.rest - 0.25, p.rest + 0.35, t), heart: smooth(p.rest + 0.6, p.rest + 1.15, t) * (1 - smooth(p.kyle - 0.05, p.kyle + 0.45, t)),
+    },
     arrives,
   };
 }
-function doctor(ctx, t, see, { there, x, amp, angle, down, hand, head }) {
+function doctor(ctx, t, see, { there, x, z, amp, angle, down, hand, head }) {
   if (!there) return;
-  const at = stand(see, { ...DOCTOR, x });
+  const at = stand(see, { ...DOCTOR, x, z });
   const [dx, dy, dh] = at;
   if (dx - 0.4 * dh > W + 60) return;
   halo(ctx, dx, dy, mix(0.24, 0.36, down) * dh, '#070a30', 0.7, { flat: 0.16, op: 'multiply', grain: 0.3 });
@@ -164,7 +161,7 @@ function doctor(ctx, t, see, { there, x, amp, angle, down, hand, head }) {
   const towards = clamp(1 - Math.abs(angle - BACK) / RIGHT); // with her back to us the lamp only draws her edges
   const [base, lit, dark] = CAST.rebecca.coat;
   const her = {
-    t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: Math.abs(x - (x > DOCTOR.x + 0.001 && angle < BACK ? DOCTOR.x : DOCTOR.from)) / (0.6 * DOCTOR.h),
+    t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: (x > DOCTOR.x + 0.001 && angle < BACK ? Math.hypot(x - DOCTOR.x, 0.5 * (z - DOCTOR.z)) : Math.abs(x - DOCTOR.from)) / (0.6 * DOCTOR.h),
     l: mix(1, 0.85, towards), r: mix(0.3, 0.6, towards), shade: mix(0.6, 1, towards), sun: [-0.75, -0.65], shine: 0.95, rim: 0.2, size: 104,
   };
   const arm = { on: hand, at: rim, elbow: [rim[0] - 44, rim[1] + 176], up: [0.06, -0.5, 0.86], face: [0, 0.86, 0.5], pose: POSE.rest };
@@ -197,13 +194,15 @@ export function cabWorld(ctx, t, s, { type: withType = true, behind = null, lamp
   const { nod: listens, ...his } = acts.kyle;
   const people = (c) => {
     crib(c, see, t);
+    pinned(c, see, t);
     father(c, see, t, { ...his, nod: mix(mix(0, -0.55, his.watches), -0.36, listens) });
     mother(c, see, t, { ...acts.mother, nod: mix(mix(0, -0.5, acts.mother.watches), -0.4, listens) });
   };
   const floor = see([0, 0, 0])[1];
   if (floor < H + 40) mirrored(ctx, floor, 0.15, people, { from: floor });
-  bag(ctx, see);
   nightLight(ctx, see, lamp * (1 + 0.45 * smooth(p.swears - 0.15, p.swears + 0.45, t) * (1 - smooth(p.safe + 0.6, p.rest + 0.3, t)))); // with the promise it gets a little lighter
+  const past = acts.doctor.x > 1.95 && acts.doctor.z > DOCTOR.z + 0.1; // she has left the crib and goes round their switch
+  if (past) doctor(ctx, t, see, acts.doctor);
   if (see([SWITCH_AT[0] - 1, 0, 0])[0] < W + 80) {
     const [x, y, k] = see([SWITCH_AT[0], 0, SWITCH_AT[1]]);
     halo(ctx, x, y, 1.5 * k, '#070a30', 0.6, { flat: 0.2, op: 'multiply', grain: 0.3 });
@@ -211,7 +210,7 @@ export function cabWorld(ctx, t, s, { type: withType = true, behind = null, lamp
   }
   if (floor < H + 200) shadows(ctx, t, see);
   people(ctx);
-  doctor(ctx, t, see, acts.doctor);
+  if (!past) doctor(ctx, t, see, acts.doctor);
   if (withType) title(ctx, t, p);
 }
 function title(ctx, t, p) {

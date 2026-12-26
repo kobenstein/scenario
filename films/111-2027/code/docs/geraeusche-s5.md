@@ -89,8 +89,8 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.19 · "I | -0.20 | 14:14.71 | Ihr Satz schreibt sich an das Glas, Wort für Wort: eine Fingerkuppe auf kalter Scheibe, kaum da. Neue Zeilen bei 14:16.40, 14:17.54 und 14:19.17, jede schiebt die davor ein Stück hinauf | Mitte oben | 5,7 | 1 |
 | 5.19 · promise * | -0.15 | 14:16.71 | Bei PROMISE wird die kleine Lampe ein wenig heller: ein warmes Aufatmen, der Glaston auf F von ganz fern | Mitte | 0,6 | 2 |
 | 5.19 · safe." | +0.02 | 14:20.19 | Sie steht auf: Stoff, ein Knie | Mitte | 0,7 | 2 |
-| 5.20 · The | -0.10 | 14:21.19 | Sie geht nach rechts hinaus, fünf Schritte, eine Tür hört man nicht | Mitte nach rechts | 1,3 | 2 |
-| 5.20 · on * | -0.03 | 14:22.10 | Die beiden drehen sich um, und da steht ihr eigener Schalter, klein, aus demselben Kupfer. Die Klinge steht waagerecht und knarrt ganz leise hin und her | rechts | 1,2 | 3 |
+| 5.20 · The | -0.10 | 14:21.19 | Sie geht nach rechts, um den Schalter herum und dahinter hinaus: sieben Schritte auf Teppich, der erste 14:21.71, dann alle 0,33 s, jeder leiser und weiter weg. Eine Tür hört man nicht | Mitte nach rechts hinten | 2,6 | 2 |
+| 5.20 · on * | -0.03 | 14:22.10 | Die Mutter dreht sich um, eine Hand bleibt auf dem Bettrand, und da steht ihr eigener Schalter, klein, aus demselben Kupfer. Die Klinge steht waagerecht und knarrt ganz leise hin und her | rechts | 1,2 | 3 |
 | 5.21 · is | -0.14 | 14:23.33 | Erst er, dann sie wenden sich zum Fenster: schwere Jacke, Mantel, Sohlen auf Teppich | links und rechts der Mitte | 1,5 | 2 |
 | 5.22 · Clip, Anfang | -0.45 | 14:25.10 | Zwischen den beiden hindurch auf das Glas zu, es klart noch einmal auf, dahinter ist der Raum des Clips | Mitte nach überall | 0,95 | 2 |
 | 5.22 · Clip, Ende | +0.02 | 14:33.99 | Wir treten von der Scheibe zurück, der Clip bleibt dahinter und wird Morgendämmerung: sein Raumton geht zu wie ein Fenster | überall zur Mitte | 0,85 | 2 |
