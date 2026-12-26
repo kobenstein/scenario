@@ -37,3 +37,13 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 26.12. | Konto B übernimmt (11:02, Guthaben 8 % verbraucht): Aufträge, Geräusche Hook bis Station 3 | Hauptsitzung | claude-opus-5-6 | max | |
 | 26.12. | Motion-Kritik mit Ausbesserung: Station 2 | Agent | claude-opus-5-6 | max | 380.793 |
 | 26.12. | Motion-Kritik mit Ausbesserung: Station 4 | Agent | claude-opus-5-6 | max | 367.013 |
+
+## Messung in Konto B (Wochenguthaben, Werte von Lino)
+
+| Zeitpunkt (Wien) | verbraucht | was dazwischen lief |
+|---|---|---|
+| 26.12., 11:02 | 8 % | Start |
+| 26.12., 16:43 | 25 % | Kritik mit Ausbesserung an Station 2 und 4, Geräusche Hook bis Station 3, Bildlisten, Beginn der letzten zwei Teile |
+| 26.12., 19:24 | 33 % | Station 5 bis Bild 31, Schluss bis Bild 34 |
+
+Andere Dienste (vidIQ, fal, ElevenLabs) wurden in diesem Konto für den Film bisher nicht benutzt.
