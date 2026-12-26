@@ -1399,3 +1399,165 @@ Nahtbilder 6.01 vor und nach dem Umbau gleich, Byte für Byte.
 - `docs/pictures.tsv` Zeile 6.11 ist angepasst, `docs/shots.md` noch nicht neu erzeugt (`python3 tools/shots118.py .`).
 
 Motion-Kritik ✓ – frei zum Render
+
+## Hook · Runde 2 · Note 7,9
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 8,5 | 8,5 | 8 | 7,5 | 7,5 | 8,5 | **7,9** |
+
+Vergleich mit vier Referenzbildern (Tür, Klassenzimmer, Winter, Lampen): Licht, Korn und Schatten halten mit. Der Hook ist eher dunkler und klarer als der Rest des Films, das ist richtig.
+Kein Treffer in der Motivliste: Blatt als Monolith, Stoppuhr mit fünf Ringteilen, zwei Leitungen, Finger der Fremden, vier Lehnen gehören nur diesem Film.
+
+### Schwächste Szenen
+1. **H.07, 23,6 bis 23,9 s:** Die Scheibe schrumpft, „0:00“ hängt halb darüber hinaus: oben dunkle Ziffern auf Creme, unten nur Umrisse auf Blau. Sieht aus wie ein Fehler. Stattdessen: „0:00“ steht vollständig auf dem Zifferblatt, bis der Ring zu ist, und verschwindet mit ihm.
+2. **H.03, 9,0 bis 9,5 s und 10,3 bis 12,1 s:** Die Fahrt von der Uhr zur Tischplatte dauert 0,3 s, danach fährt die Kamera noch einmal hinein und wieder heraus: zwei große Bewegungen in zwei Sekunden, die hektischste Stelle des Films. Stattdessen: eine ruhigere Landung (0,5 bis 0,6 s) und eine einzige sanfte Fahrt aufs Telefon, dann stehen.
+3. **H.10, 28,0 bis 28,6 s:** Die Küche kippt schnell in die Seitenansicht, genau auf „Don't take it personally“. Ruhiger landen.
+4. **H.12, 34,9 bis 35,4 s:** Die vier Lehnen werden in einer halben Sekunde zur Kästchenspalte. Etwas mehr Zeit für die Form.
+
+### Muss
+- H.07 „0:00“ sauber auf dem Zifferblatt halten (Punkt 1).
+- H.03 beruhigen, ohne Bild und Wort zu verschieben (Punkt 2).
+
+### Kann
+- H.10 und H.12 einen Hauch ruhiger.
+
+### Bleibt so
+Leitbild H.01 mit den drei Haken und der Scheibe hinter dem Blatt · Uhr H.02 · zwei Leitungen H.04 · Chat H.05 mit den Blasen, die von links überschrieben werden (H.06) · Finger der Fremden H.08 · vier Lehnen H.11 mit PNAS · Kasten in der Nacht H.13 · Morgenflur H.14 (Naht zu 1.01, nicht anfassen).
+
+### Selbst ausgebessert
+
+Bilder, Bildfolge und Wörter sind gleich geblieben, nur das Tempo ist ruhiger.
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| H.01 → H.03 | Der Kippblick von der Uhr auf den Tisch dauert sichtbar 0,7 s statt 0,35 s (weiche Kurve, früherer Beginn). Der Tisch steht dann 0,45 s, bevor die Kamera zum Handy geht | 8,65 bis 9,8 | 24 Standbilder, `pruefen.mjs`, `pops.py` |
+| H.03 | Die Fahrt zum Handy dauert 1,0 s statt 0,9 s und geht weniger tief (4,6-fach statt 5,2-fach), dadurch ist auch der Rückweg ruhiger | 10,05 bis 12,35 | dieselben Standbilder |
+| H.07 | Nahaufnahme korrigiert meinen Befund: Die 0:00 springt nicht über den Rand, sie wechselt genau an der Kante der Scheibe von Dunkel zu Hell. Das lief nur in zwei Bildern ab. Jetzt schließt sich die Scheibe in 0,4 s statt 0,28 s, man sieht den Wechsel | 23,45 bis 23,9 | 16 Standbilder, `pruefen.mjs` |
+| H.09 → H.10 | Der Tisch richtet sich in 1,04 s auf statt in 0,86 s | 27,75 bis 28,8 | 10 Standbilder, `pruefen.mjs` |
+
+### Noch offen
+- H.12 (34,9 bis 35,4 s) bleibt, wie es ist: Ein längerer Übergang stößt an die nächste Bewegung des Blattes und erzeugt einen Sprung, und die Zahl braucht ihre Sekunde.
+- Der Hook liegt unter 8, deshalb keine Freigabe von mir. Die neue Note gibt ein Dritter.
+
+## Station 1 · Runde 2 · Note 7,9
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 8,5 | 8 | 8,5 | 8 | 7,5 | 8,5 | **7,9** |
+
+Neben den Referenzbildern: Licht und Korn stimmen fast überall, nur an wenigen Stellen (1.19) wird aus Haarsträhnen ein abstraktes Schraffurmuster ohne lesbaren Körper. Motive: nichts aus der Liste.
+
+### Schwächste Szenen
+1. **1.12 → 1.13, 91,58 bis 91,80 s:** Zwischen Mondabdruck und den Buchstaben steht für etwa sieben Bilder nur schwarzer Himmel über einer glatten blauen Platte. Leeres Bild im Übergang. Stattdessen: die Ebene kommt schon mit den Zeilen und dem ersten Buchstaben (oder dem Mondlicht) an, nie nur Verlauf.
+2. **1.19, 115,2 bis 118,9 s:** Drei helle Etagen, klein in der Mitte, ringsum dunkle schräge Striche, die niemand als Haar erkennt. Der Mann am Seil ist winzig. Stattdessen: die Etagen größer (gut die Hälfte des Bildes), Haaransatz und Ohr als Körper erkennbar im Anschnitt.
+3. **1.30, 153,3 s:** Die goldene Zeile SMALL TALK schießt in vier Bildern über das ganze Tuch. Stattdessen: sie wird in etwa 0,4 s gezogen, wie ein Haken.
+
+### Muss
+- 1.12 → 1.13: kein leeres Bild (Punkt 1).
+
+### Kann
+- 1.19 größer und als Kopf lesbar (Punkt 2) · 1.30 ruhiger ziehen (Punkt 3).
+
+### Bleibt so
+Blatt als Hügel und die Hand (1.01 bis 1.04) · Tintenwolke und Regenmantel (1.05, 1.06) · Titelmoment mit Tropfen (1.07) · Regenmesser (1.08, 1.09) · Land aus Zeilen und Fahne WE'RE HERE (1.10) · Mond geht durch das G auf (1.13) · Hochsprung bis zur Latte auf deinem Scheitel (1.14 bis 1.17) · Kopf als Berg (1.18) · Theater mit Teenager-Schatten und Beweisturm (1.23 bis 1.28) · Glocke als Burgerhaube (1.29) · Treppe mit übersprungener Stufe (1.31, 1.32) · Faltblatt (1.33) · Rechnerturm und Sonnenuhr (1.34, 1.35) · Mitternacht und Mittag (1.36) · Spieltisch (1.37) · sieben Lebensalter (1.39) · Bücherschlucht (1.40) · weiße Leere am Schluss (1.41, gewollt, letztes Bild vor der Werbung).
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 1.12 → 1.13 | Der leere Moment ist weg. Der Mann, die Spitzen von A und G und der Mond steigen jetzt schon hinter der Kante der Sohlenrille auf, während der Rand des Fußabdrucks oben noch hinausfährt. Der goldene Horizont kommt weich dazu statt in einem Bild. Landung (92,5 s), Namenskarte und Kamera wie vorher | 91,55 bis 92,5 s | Standbilder 91,37 bis 92,03 · `pruefen.mjs` 86 bis 97: „Alles in Ordnung“ · `pops.py`: nur Kratersturz und Karte, beides gewollt |
+| 1.30 | Die goldene Zeile SMALL TALK wird weich über 0,6 s gezogen (vorher in vier Bildern da) | 153,1 bis 153,75 s | Standbilder 153,2 bis 153,75 · `pruefen.mjs` 145 bis 158: „Alles in Ordnung“ · `pops.py`: nur die laufende Spitze der Zeile |
+
+### Noch offen
+- 1.19 (115,2 bis 118,9 s) habe ich nicht angefasst. In Runde 1 galt das Bild als das schönste der Station, mir sind die Etagen im Kopf etwas klein. Das ist Geschmack, kein Fehler.
+- Die Station liegt unter 8, deshalb keine Freigabe von mir. Die neue Note gibt ein Dritter.
+
+## Station 3 · Runde 2 · Note 7,9
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 8,5 | 8,5 | 8,5 | 7,5 | 7,5 | 8,5 | **7,9** |
+
+Die stärkste Station des Films, was Licht betrifft: ein tiefes Morgenlicht von links, dem alles gehorcht. Neben den Referenzbildern hält sie mit. Motive: nichts aus der Liste.
+
+### Schwächste Szenen
+1. **3.05 und 3.06, 357,0 bis 364,4 s:** Sechs Orte in siebeneinhalb Sekunden, dazu zwei Dinge, die dicht vor der Linse durchs ganze Bild wischen (Bauklotz bei 361,9, Handtuchturm bei 362,95). Kein Ort steht länger als etwa eine Sekunde. Stattdessen: die drei Wohnzimmer langsamer, jeder neue Ort landet mindestens eine halbe Sekunde, die Wischer weicher.
+2. **3.25 → 3.26, 449,0 bis 449,5 s:** Der runde Tisch sinkt aus dem Bild, darunter steht für einen Moment eine dunkle leere Fläche, und am Ende springt eine Kante um ein paar Bildpunkte (Werkzeug: 7:29,44, 6 Felder).
+3. **3.26 und 3.27, 451,9 und 452,2 s:** Einzelne Münzen erscheinen in einem einzigen Bild neben den Stapeln.
+4. **3.16 → 3.17, 412,9 bis 413,3 s:** Die Stuhlbeine aus dem Vordergrund hängen als dunkle Balken oben in der Luft, bevor sie weg sind.
+
+### Muss
+- KANTE bei 7:29,44 beheben (Punkt 2).
+- 3.05/3.06 beruhigen (Punkt 1).
+- Münzen wachsen statt aufzuploppen (Punkt 3).
+
+### Kann
+- Stuhlbeine früher aus dem Bild (Punkt 4).
+
+### Bleibt so
+Siegel wird Sonne über dem Handtuchgebirge (3.03, 3.04) · Reihe der Versuche auf den Dielen (3.07) · Knäuel wird Papier wird Blatt (3.08) · Koray mit dem Stift (3.09) · zwei Bäume, einer kopfüber (3.11, 3.12) · Laken mit Schatten (3.13) · Turm aus Decken (3.14, 3.15) · Urkunden und helle Flecken (3.16) · Ahnenreihe zur Sonne (3.18) · Domino-Allee (3.19 bis 3.21) · **Lichtkante den Hang hinunter (3.27)** · Uhr aus der leeren Marke (3.30) · Schärfe wandert zu ihr (3.32) · Schatten erzählt (3.33) · geblieben / gegangen (3.36, 3.37) · Lichtstrich wird Linie (3.38, 3.39) · Kasten als Fenster (3.40) · Brief gegen das Licht (3.41) · Linie als Horizont deines Lebens, Schrift sinkt als Silhouette hinein (3.42) · Maschine rät den Morgen nach (3.44, 3.45) · endlose Wand aus Fensterlicht (3.46) · Auto vor dem Haus (3.47, letztes Bild vor der Werbung, nicht anfassen).
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 3.05 | Zwei Wohnungen statt drei, die Fahrt ist ein Drittel langsamer. Jede Wohnung steht jetzt rund 1,3 s statt 0,9 s. Pflanze, Katze, Tisch, Schuhe, Schirm, Korb und Sofa sind alle noch da. Die Katze hat jetzt erkennbare Ohren. Zeile in `docs/pictures.tsv` angepasst | 356,7 bis 361,0 s | Standbilder 356,8 bis 361,0 · `pruefen.mjs` 354 bis 366,5: „Alles in Ordnung“ · `pops.py`: nur Fahrtbewegung und derselbe Schwung hinter die Falte wie vorher |
+| 3.06 | Drei Klötze statt vier, ruhiger im Fall. Der lange Klotz ist ein Drittel schlanker und fällt langsamer (0,8 statt 0,6 s), er deckt höchstens knapp die Hälfte des Bildes (vorher zwei Drittel). Der Schwenk am Handtuchturm vorbei dauert 1,15 statt 0,9 s und geht weniger weit | 361,0 bis 363,8 s | Standbilder 361,0 bis 363,9 alle 0,1 s · gleicher Prüflauf |
+| 3.25 → 3.26 | Der Kamerablick steigt jetzt gleichmäßig über den Münzhaufen, statt ihn in einer Viertelsekunde nach unten wegzureißen. Danach steht der Hang rund eine halbe Sekunde still, bevor der Prüfer sein Schild setzt. Die gemeldete KANTE bei 7:29,44 kommt in keinem Lauf mehr | 448,0 bis 449,4 s | Standbilder 448,46 bis 449,09 · `pruefen.mjs` 444 bis 456: „Alles in Ordnung“ · `pops.py` 447,8 bis 453,6 |
+| 3.26 | Münzen fallen einzeln auf ihren Platz statt in einem Bild da zu sein. Die gesetzten Schilder wachsen in 0,5 statt 0,34 s. Dazu ein Fehler im Helfer `coinPile` behoben: Die schiefe Lage der Münzen hing an der Kamera, deshalb sprangen ganze Stapel bei 452,17 s | 449,6 bis 452,3 s | Standbilder und Ausschnitte 451,4 bis 452,3 · gleicher Prüflauf |
+| 3.16 → 3.17 | Die Kamera taucht zwischen Tisch und Stuhl hindurch: Der Tisch geht nach links hinaus, der Stuhl mit dem Mantel nach rechts. Vorher zogen beide nach oben, ihre Beine endeten in der Luft | 412,4 bis 413,1 s | Standbilder 412,4 bis 413,24 alle 0,06 s · `pruefen.mjs` 408 bis 418 · `pops.py` 412 bis 414 |
+
+### Noch offen
+- Kein Muss und kein Kann mehr offen. Die KANTE bei 7:29,44 ließ sich schon vor der Änderung nicht mehr auslösen (sechs Läufe), der Übergang ist trotzdem neu getaktet.
+- `docs/shots.md` nennt bei 3.05 noch drei Wohnzimmer. Die Liste wird aus `docs/pictures.tsv` erzeugt, dort steht es richtig.
+- Die Station liegt unter 8, deshalb keine Freigabe von mir. Die neue Note gibt ein Dritter.
+
+## Station 5 · Runde 2 · Note 7,5
+
+| Bild zeigt den Satz | Stil | Eigene Motive | Bewegung und Kamera | Übergänge | Abwechslung | **Gesamt** |
+|---|---|---|---|---|---|---|
+| 8 | 8 | 7,5 | 7,5 | 6,5 | 8,5 | **7,5** |
+
+Neben den Referenzbildern: Licht und Korn stimmen, die Klinik ist durchgehend mittelhell und violett, darum fehlt ihr der kräftige Kontrast von Tür und Lampen; das ist gewollt (Morgendämmerung) und kein Fehler. Motive: 5.23 kommt in der Nahaufnahme der goldenen Tür aus #123 nahe.
+
+### Schwächste Szenen
+1. **5.23 → 5.24, 755,4 bis 756,2 s:** Harter Sprung in ein halb leeres dunkles Bild, oben klebt ein Stück Sockel mit „may contain mistakes“ und dir kniend, gleichzeitig stehst du mit deiner Mutter schon klein auf dem Grat: du zweimal im selben Bild, dann schiebt sich die Mauer rechts hinaus. Der Wow-Moment der Station beginnt mit dem unverständlichsten Bild. Stattdessen: Aus der Sonne im Tor wächst die Aufnahme, das Tor umrahmt sie, während die Kamera hindurchfährt; auf dem Grat dahinter steht ihr beide erst, wenn der Sockel und du kniend aus dem Bild sind.
+2. **5.26, 762,4 bis 764,2 s:** Der wichtigste Satz der Szene („Ask her doctor about that one.“) hat nur 0,6 s ohne Übergang. Die Ärztin steht kaum, da schiebt sich schon das Fensterlicht darüber. Stattdessen: Landung früher, die Ärztin steht mindestens 1,2 s ruhig.
+3. **5.16 → 5.17, 729,2 s:** Kristina Lång wechselt in einem einzigen Bild von der Rückenansicht in die Seitenansicht. Stattdessen: sie dreht sich sichtbar um.
+4. **5.23 Nahaufnahme, 753,5 bis 755,3 s:** Hoher goldener Bogen in einer violetten Mauer, davor winzig eine Figur: das kennt man als goldene Tür aus #123. Stattdessen: durch die Öffnung sieht man dieselbe helle Ebene wie draußen, der Bogen steht frei im Land, das Kleingedruckte ist die Hauptsache.
+5. **5.32 (0,8 s) und 5.37 (0,9 s):** Zwei schöne Bilder, die gehen, bevor man sie gelesen hat.
+
+### Muss
+- 5.23 → 5.24 neu bauen (Punkt 1).
+- 5.17: Drehung statt Umschaltung (Punkt 3).
+- 5.26 länger stehen lassen (Punkt 2).
+- 5.23 nah: nicht als goldene Tür lesbar (Punkt 4).
+
+### Kann
+- 5.32 und 5.37 je etwa 0,4 s mehr Ruhe · 5.46 (829,7 bis 830,2 s): Schwenk über die leere Wand etwas kürzer oder mit dem Regal im Bild.
+
+### Bleibt so
+Zwei gleiche Scheiben, eine aus Papier (5.01) · Leuchtwand mit Kristina Lång (5.02) · Treppenhalle mit Lostrommel und Lichtschrift (5.03 bis 5.06) · Haken wird hereingetragen, „NOT ENOUGH ON THEIR OWN“ (5.07, 5.08) · Licht unter dem Mantel im Schnee (5.09, 5.10) · Zeitraffer mit Papierstern und Birkengrün (5.12) · MISSED: NO MORE THAN WITHOUT AI (5.14) · Haken im goldenen Licht mit deiner Mutter (5.15) · Archivwand (5.16) · Testbogen mit kreisendem Stift und Tier aus Elch und Fisch (5.19 bis 5.21) · Aufnahme am Fenster (5.22) · **ringförmige Finsternis (5.25)** · Stethoskop als Fragezeichen (5.26) · Aufnahme als Tisch (5.27) · Punkt über der Null (5.28) · Kaugummiautomat (5.29, 5.30) · HOMEWORK in der Auktion (5.31) · Boxenstopp (5.33, 5.34) · Sämann im Schnee (5.35, 5.36) · Pflegerin mit Lichtspur (5.37) · Papageienschatten (5.38) · TRUST US (5.39) · Küchentisch als Prüferin (5.40 bis 5.44) · Erbauer am Fenster (5.45) · Mantel mit der Scheibe (5.46, letztes Bild vor der Werbung, nicht anfassen).
+
+### Blick über alle vier Teile (Hook, 1, 3, 5)
+- **Gleiche Komposition:** Eine tiefe Sonne knapp über einem flachen Horizont, davor ein großes Ding und eine winzige Figur, kommt oft: 1.10, 1.31, 1.39, 3.11, 3.18, 3.29, 3.42, 5.10, 5.23, 5.24, 5.29. Das trägt als Farbwelt der Tageszeiten, nur 5.23 und 5.24 stehen direkt hintereinander und sind beide „großer Bogen/Himmel mit Sonne, du klein davor“. Ein Grund mehr, 5.23 nah anders zu lassen.
+- **Gleiche Kamerafahrt:** „Aus dem kleinen Rechteck wird das ganze Bild“ (Kasten → Fenster 3.40, Aufnahme → Halle 5.16, Blatt → Kunstauktion 5.31, Vorhang → Kühlschrank 5.32) kommt in Station 5 dreimal hintereinander. Noch in Ordnung, weil das Material jedes Mal anders ist.
+- **Gleiches Motiv mehrmals:** nichts, was nicht Faden ist (Flur, Punkt, Haken, Scheibe).
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 5.23 → 5.24 | Ursache gefunden: Das Bild hinter dem Tor wurde mit `after()` mitten in `before()` gemalt, beide teilen sich im Bausatz eine Seite. Dadurch war das Tor ausgewischt, der Sockel sprang rund 760 px nach oben und du warst doppelt da. Jetzt wird die Aufnahme vorher auf eine eigene Seite gemalt. Die Nacht wächst aus der Sonne im Tor, das Tor rahmt sie, das Paar auf dem Grat kommt erst, wenn der Sockel weg ist. Der Anfang von 5.24 ist unverändert | 755,2 bis 756,7 | 20 Standbilder, `pruefen.mjs`, `pops.py` |
+| 5.23 | Hinter dem Tor liegt jetzt dasselbe helle Land wie daneben, mit einer runden Sonne über den Hügeln, statt einer leuchtenden Türfläche | 750,8 bis 754,2 | 9 Standbilder |
+| 5.17 | Kristina Lång nimmt erst den Arm herunter, dreht sich mit dem Rücken zu uns zur Wand und geht dann los. Kein Umspringen aus der Vorderansicht in den vollen Schritt mehr | 728,6 bis 729,8 | 40 Standbilder, `pops.py` |
+| 5.26 | Die Ärztin steht 0,2 s früher (auf „doctor“) und bleibt 1,3 s ruhig stehen statt 1,0 s, auch der Schlauch ist bei der Landung fertig. Im Bild danach legt sich der Ring erst nach der Landung um den Fleck | 761,9 bis 765,9 | 18 Standbilder, `pruefen.mjs` |
+| 5.32 | steht 1,4 s ohne Übergang statt 1,1 s | 782,6 bis 786,9 | Standbilder, `pruefen.mjs` |
+| 5.37 → 5.38 | Die Lehrerin kommt auf ihr Wort „Teachers“, der Nachtflur steht 1,2 s statt 1,0 s | 802,1 bis 803,5 | Standbilder, `pruefen.mjs` |
+
+### Noch offen
+- 5.46 (829,7 bis 830,2 s) habe ich nicht angefasst: Regal und Türrahmen füllen die Wand schon, und die Zeile steht unter „Bleibt so“.
+- 5.17: Die Drehung besteht aus gezeichneten Ansichten, bei 729,03 und 729,30 s wechselt die Ansicht. Im Lauf liest es sich als Drehung, wer sehr genau hinschaut, sieht die beiden Wechsel.
+- 5.26, 5.32, 5.37 und 5.38 stehen 1,2 bis 1,4 s ohne Übergang (Hinweis KURZ). Mehr gibt der gesprochene Satz nicht her.
+- Die Station liegt unter 8, deshalb keine Freigabe von mir. Die neue Note gibt ein Dritter.
