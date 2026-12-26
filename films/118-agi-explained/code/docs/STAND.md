@@ -1,4 +1,4 @@
-# #118 · Stand (26.12.2026, 05:10 Wien)
+# #118 · Stand (26.12.2026, 09:15 Wien)
 
 **Es wird gebaut.** Jakob am 24.12. um 22:26 Wien: „ok passt kannst so weitermachen und die ersten 5 filme komplett machen wenn das script überall top is“, um 22:27: „für die brauchst meine freigabe
 nicht also bau sie durch“ und „top quality“. Also: durchbauen bis zum eingeplanten Upload, ohne Abnahme, nächster freier 17:00-Termin (frisch per API prüfen, Ziel Sonntag 27.12., nicht direkt neben #110). Für die Schritte im Studio braucht die
@@ -34,6 +34,18 @@ Immer zwei Agenten nebeneinander, nie an Nachbarstationen, `model: "opus"`, `eff
 3. **Runde C (fertig, 26.12.):** Station 2 fertig gebaut + Station 6 gebaut.
 4. **Kritikrunden (seit 26.12., 05:15 Wien):** je Station ein Agent mit frischem Kopf, der zuerst benotet und danach selbst ausbessert. Auftrag `auftraege/kritik-bau.md`, bekannte Funde `auftraege/bekannt-sN.md` im Projektordner, Bögen von `werkzeug/material.py`. Paare: 6 + 1, dann 2 + 4, dann 3 + 5. Frei ab 8 in „Eigene Motive“ und „Stil“ ohne offenen Muss-Punkt, sonst benotet ein neuer Kritiker. Danach `tools/modell_sperre.py`.
 5. Hook verfeinern (mehr Bewegung, etwas heller). Musik, Geräusche per Code, Mischung, Render in 1080p, Untertitel, Endprüfung, Feedbackraum, Upload, Master-Sicherung.
+
+## Kritikrunden, Stand
+| Station | Runde 1 (Noten vor dem Ausbessern) | behoben | offen für Runde 2 |
+|---|---|---|---|
+| 1 | 7,5 (Satz 8 · Stil 8,5 · Motive 8,5 · Bewegung 7 · Übergänge 7,5 · Abwechslung 8) | alle 11 Muss | Helligkeit 95,7; Clipnamen 1.11, 1.15 erst nach 0,4 s lesbar (`bausatz/clips.mjs`, Zeile 56) |
+| 2 | 7,7 (8,3 · 8,0 · 9,0 · 7,5 · 7,3 · 8,5) | alle Muss | kein Muss |
+| 3 | läuft seit 26.12., 09:15 | | |
+| 4 | 7,5 (7,5 · 7,5 · 8,5 · 7,5 · 8,5 · 7,5) | alle Muss | kein Muss |
+| 5 | läuft seit 26.12., 09:15 | | |
+| 6 | 7,6 (8,3 · 8,2 · 9,0 · 7,5 · 7,9 · 8,6) | alle 11 Muss | 6.25 SUBSCRIBE steht nur 0,7 s; 6.16 „CHECKED IT?“ knapp am Zettelrand |
+
+Danach: Vorschau des ganzen Films neu rendern (`/tmp/f118/ganz/render.sh`), Bögen mit `material.py`, neue Kritiker mit frischem Kopf benoten je mehrere Stationen (Runde 2, frei ab 8 ohne Muss).
 
 ## Offene Funde aus `pruefen.mjs`, 25.12., 19:20 Wien, mit dem neuen Bausatz (PR 166)
 Station 1, 4 und 5 ohne Fund. Station 3: KANTE 7:29,44, Ende von 3.18 → 3.26, sechs Felder springen, bis 22 von 255, um x 1130, y 615. Station 2 und 6 ohne Fund (26.12.), der Hook ist mit dem neuen Bausatz noch nicht geprüft.
