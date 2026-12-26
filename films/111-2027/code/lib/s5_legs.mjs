@@ -156,9 +156,11 @@ export const CAP = { x: -46, y: FLOOR - 185, r: 38 };
 // ── who runs ──
 const NEAR = Array.from({ length: 12 }, (_, i) => ({ x: -1700 + 338 * i, kind: (i * 3 + 1) % 7, off: (i * 0.382) % 1, h: 1 + 0.03 * Math.sin(i * 2.1) }));
 const FAR = Array.from({ length: 12 }, (_, i) => ({ x: -1530 + 338 * i, kind: (i * 2 + 4) % 7, off: (i * 0.618 + 0.3) % 1, h: 0.955 + 0.02 * Math.sin(i * 1.7) }));
-function runners(c, t, { view, row, step, uneven, far, ground }) {
+/** closer = how much the picture is enlarged once more on the way to the cap of 5.14. Whoever is out of it must not be painted: his grain would need a gigabyte in every frame */
+function runners(c, t, { view, row, step, uneven, far, ground, closer = 1 }) {
+  if (closer > 2.4) return; // only the seat is left in the picture, high above the legs
   for (const { x, kind, off, h } of row) {
-    if (Math.abs(x - view.x) * view.zoom > W / 2 + 330 * view.zoom + 80) continue;
+    if (Math.abs(x - view.x) * view.zoom > (W / 2) / closer + 330 * view.zoom + 80) continue;
     const phase = t / PERIOD + mix(off, 0.25 * (row === FAR), step) + uneven * 0.16 * Math.sin(t * 5.1 + 7 * off);
     runningLegs(c, x + uneven * 70 * Math.sin(t * 3.4 + 9 * off), ground, 1000 * h, phase, RUNNERS[kind], { far });
   }
@@ -181,7 +183,7 @@ function drops(c, t, view) {
 }
 
 /** Everything from 5.13 to 5.14 */
-export function legsWorld(ctx, t, s, { type: withType = true } = {}) {
+export function legsWorld(ctx, t, s, { type: withType = true, closer = 1 } = {}) {
   const p = legsPlan(s);
   const view = legsPose(t, p);
   const see = eyeOf(t, p, view);
@@ -196,7 +198,7 @@ export function legsWorld(ctx, t, s, { type: withType = true } = {}) {
   lampRows(ctx, see, { cyan: () => 1, gold: () => 1, paint: 1 });
   const world = (draw) => { ctx.save(); ctx.translate(W / 2 - view.x * zoom, ground); ctx.scale(zoom, zoom); draw(ctx); ctx.restore(); };
   const all = (c, mirror) => {
-    const how = { view, step, uneven };
+    const how = { view, step, uneven, closer };
     runners(c, t, { ...how, row: FAR, far: 0.34, ground: mirror ? 0 : -34 });
     runners(c, t, { ...how, row: NEAR, far: 0, ground: 0 });
     if (mirror) return;
@@ -212,7 +214,7 @@ export function legsWorld(ctx, t, s, { type: withType = true } = {}) {
       if (filled < 3400) edge(c, filled, 1);
     }
   };
-  world((c) => { c.save(); c.scale(1, -1); c.globalAlpha *= 0.22; all(c, true); c.restore(); });
+  if (closer < 1.3) world((c) => { c.save(); c.scale(1, -1); c.globalAlpha *= 0.22; all(c, true); c.restore(); });
   world((c) => { all(c, false); drops(c, t, view); });
   if (withType) text(ctx, t, p, view);
 }

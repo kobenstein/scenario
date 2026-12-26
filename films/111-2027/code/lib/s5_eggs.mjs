@@ -257,7 +257,8 @@ export const capIsAnEgg = {
     const { zoom, x, ground } = legsPose(t, legsPlan(s));
     const cap = { x: W / 2 + (CAP.x - x) * zoom, y: ground + CAP.y * zoom, r: 1 };
     const near = q4(clamp(u / 0.6));
-    through(ctx, cap, { x: mix(cap.x, W / 2, near), y: mix(cap.y, 560, near), r: Math.exp(Math.log(6.2) * near) }, (c) => legsWorld(c, t, s));
+    const closer = Math.exp(Math.log(6.2) * near);
+    through(ctx, cap, { x: mix(cap.x, W / 2, near), y: mix(cap.y, 560, near), r: closer }, (c) => legsWorld(c, t, s, { closer }));
     const open = clamp((u - 0.24) / 0.76);
     const radius = 1350 * open ** 2;
     if (radius > 1) {
