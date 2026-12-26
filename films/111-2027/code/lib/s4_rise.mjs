@@ -1,6 +1,6 @@
 // 4.25 to 4.27 · You stand between hedges, and the camera goes up: the hedges write SLOW, and you are the dot in the middle of the O. Then the sun rises and gilds every edge up to the horizon, and in front of the word the flowers open: BEST NEWS OF 2027. In 4.27 the hedges sink, the camera comes down into the O, and there the planes wait for the ducks.
 // The garden itself: s4_garden.mjs. Metres, you stand at (0, 0, 0). The camera already belongs to the end of the corridor in 4.24, so that one movement leads from there up into the sky.
-import { art, clamp, form, glide, H, halo, lin, mix, mixHex, P, personF, prng, rgba, s2, sh, W, widthOf } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, glide, H, halo, lin, memo, mix, mixHex, P, personF, prng, rgba, s2, sh, W, widthOf } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
@@ -35,57 +35,147 @@ export function riseCamera(t, p) {
 /** The same camera, `lift` metres higher over a world that has risen by as much */
 const lifted = (see, lift) => Object.assign(([x, y, z]) => see([x, y - lift, z]), { at: [see.at[0], see.at[1] + lift, see.at[2]], f: see.f, near: see.near });
 
-/** The words lie on the lawn as beds of flowers, a little raised */
-const BED = { z1: -13.7, deep: 5.6, k: 44, wide: 14, size: 4.1 };
-const STYLE = { size: 100, font: 'sans', weight: 800 };
-/** Every word and where it begins, in metres: the line has its middle in front of the O */
+/** The words lie on the lawn as beds of flowers: a low edge of clipped box, and inside of it one blossom beside the other. All in metres, left = how far the first letter stands from the left edge of its bed, high = how high the blossoms stand */
+const BED = { z1: -13.7, deep: 5.6, k: 56, wide: 14.4, size: 3.85, left: 0.5, high: 0.3 };
+const STYLE = { size: 100, font: 'sans', weight: 800, sp: 6 }; // every letter has its own bed, so there is lawn between them
+/** Every word and where it begins, in metres: the line and its shadow have their middle in front of the O */
 function words(ctx) {
   const long = ['BEST', 'NEWS', 'OF', '2027'].map((word) => [word, (widthOf(ctx, word, STYLE) / STYLE.size) * BED.size]);
-  const gap = 0.36 * BED.size;
-  let x = -1.4 - (long.reduce((sum, [, wide]) => sum + wide, 0) + 3 * gap) / 2;
-  return long.map(([word, wide]) => { const at = x; x += wide + gap; return [word, at]; });
+  const gap = 0.3 * BED.size;
+  let x = -1 - (long.reduce((sum, [, wide]) => sum + wide, 0) + 3 * gap) / 2;
+  return long.map(([word, wide]) => { const at = x; x += wide + gap; return [word, at, wide]; });
 }
+/** Is this place inside of a letter? x to the right and z towards us, from the far left corner of the bed */
+const letterAt = (word) => memo(`letters of the bed ${word}`, () => {
+  const [fine, taller] = [40, 1.46]; // the letters are longer than usual: seen at an angle they look right again
+  const [w, h] = [Math.round(BED.wide * fine), Math.round(BED.deep * fine)];
+  const [, c] = canvas(w, h);
+  c.scale(1, taller);
+  type(c, word, BED.left * fine, (4.62 / taller) * fine, { ...STYLE, size: BED.size * fine, sp: (STYLE.sp / STYLE.size) * BED.size * fine, color: '#ffffff' });
+  const { data } = c.getImageData(0, 0, w, h);
+  return (x, z) => {
+    const [i, j] = [Math.round(x * fine), Math.round(z * fine)];
+    return i >= 0 && i < w && j >= 0 && j < h && data[(j * w + i) * 4 + 3] > 127;
+  };
+});
+const ROUND = Array.from({ length: 14 }, (_, i) => [Math.cos((i / 7) * Math.PI), Math.sin((i / 7) * Math.PI)]);
+/** The bed without its blossoms: its shadow on the lawn, the edge of clipped box and the leaves between the letters' edges */
+const GREEN = ['#14234e', '#1d4a5e', '#33745f', '#7fb45e', '#ece596'];
 const bed = (word) => art(`flower bed ${word}`, BED.wide * BED.k, BED.deep * BED.k, (c) => {
   const { k, deep, wide } = BED;
-  const TALLER = 1.42; // seen at an angle it looks right again
-  const letters = (x, y, color) => type(c, word, x * k, (y / TALLER) * k, { ...STYLE, size: BED.size * k, color });
-  c.save();
-  c.scale(1, TALLER);
-  letters(0.1, 4.62, '#ffe08a');
-  c.restore();
-  c.globalCompositeOperation = 'source-atop'; // the blossoms fill the letters
-  const random = prng(2027);
-  for (let i = 0; i < 3000; i++) {
-    const [x, y, size, tone] = [random() * wide * k, random() * deep * k, 0.07 + 0.08 * random(), random()];
-    c.fillStyle = tone < 0.45 ? '#fff6d2' : tone < 0.8 ? '#ffffff' : tone < 0.93 ? '#ffc94e' : '#ff9f3c';
-    c.beginPath();
-    c.arc(x, y, size * k, 0, 7);
-    c.fill();
+  const inside = letterAt(word);
+  const random = prng(2026);
+  const drops = GREEN.map(() => []);
+  const [shadow, earth] = [[], []];
+  for (let i = 0; i < 30000; i++) {
+    const [x, z, lie, chance] = [random() * wide, random() * deep, random(), random()];
+    if (inside(x, z)) { // young leaves under the blossoms
+      if (chance < 0.4) shadow.push([x - 0.24 * lie, z + 0.46 * lie, 0.13]); // from the foot of the box to the end of its shadow, without a gap
+      drops[chance < 0.5 ? 0 : chance < 0.9 ? 1 : 2].push([x, z, 0.15 + 0.08 * lie, lie * 40]);
+      continue;
+    }
+    const reach = [0.05, 0.1, 0.15, 0.2].find((far) => ROUND.some(([dx, dz]) => inside(x + dx * far, z + dz * far)));
+    if (!reach) continue;
+    shadow.push([x - 0.24 * lie, z + 0.46 * lie, 0.12], [x - 0.24, z + 0.46, 0.12]);
+    if (reach > 0.16) {
+      if (chance < 0.6) earth.push([x, z, 0.05 + 0.04 * lie]);
+      continue;
+    }
+    const [dx, dz] = ROUND.reduce(([sx, sz], [rx, rz]) => (inside(x + rx * reach * 1.4, z + rz * reach * 1.4) ? [sx - rx, sz - rz] : [sx, sz]), [0, 0]); // away from the letter
+    const facing = (0.42 * dx - 0.91 * dz) / (Math.hypot(dx, dz) || 1); // 1 = this side of the box looks at the sun
+    drops[Math.round(clamp(1.25 + 1.75 * facing + 1.4 * (chance - 0.5), 0, 4))].push([x, z, 0.12 + 0.07 * lie, Math.atan2(dz, dx) + 2 * (lie - 0.5)]);
   }
-  c.globalCompositeOperation = 'destination-over'; // the earth they grow in
-  c.save();
-  c.scale(1, TALLER);
-  letters(0.1, 5.2, '#2a1b5a');
-  letters(0.1, 4.95, '#2a1b5a');
-  c.restore();
+  const dots = (tone, list) => {
+    c.fillStyle = tone;
+    c.beginPath();
+    for (const [x, z, r] of list) { c.moveTo((x + r) * k, z * k); c.arc(x * k, z * k, r * k, 0, 7); }
+    c.fill();
+  };
+  dots(rgba('#231a55', 0.76), shadow);
+  dots('#3a2152', earth);
+  drops.forEach((list, tone) => {
+    c.fillStyle = GREEN[tone];
+    c.beginPath();
+    for (const [x, z, long, turn] of list) { c.moveTo(x * k + Math.cos(turn) * long * 0.5 * k, z * k + Math.sin(turn) * long * 0.5 * k); c.ellipse(x * k, z * k, long * 0.5 * k, long * 0.24 * k, turn, 0, 7); }
+    c.fill();
+  });
 });
+/** One blossom from above: five petals and a warm middle. kind = its colour, turn = how it is turned */
+const PETALS = [['#ffffff', '#cdbff0'], ['#fff5d2', '#e6b9b4'], ['#ffd669', '#e58a3a'], ['#ffc096', '#d8686a']];
+const blossom = (kind, turn, fine) => art(`blossom ${kind} ${turn} ${fine}`, 40, 40, (c) => {
+  const [light, dark] = PETALS[kind];
+  const petals = Array.from({ length: 5 }, (_, i) => turn * 0.42 + (i / 5) * 2 * Math.PI);
+  form(c, (q) => { for (const a of petals) { q.moveTo(18.6, 21.8); q.ellipse(18.6 + 8.8 * Math.cos(a), 21.8 + 8.8 * Math.sin(a), 9.6, 7.8, a, 0, 7); } }, rgba('#14234e', 0.6)); // its own shadow on the leaves
+  for (const a of petals.toSorted((one, other) => Math.cos(one + 2.2) - Math.cos(other + 2.2))) form(c, (q) => q.ellipse(20 + 8.8 * Math.cos(a), 20 + 8.8 * Math.sin(a), 9.6, 7.8, a, 0, 7), light, sh(20 + 12 * Math.cos(a), 20 + 12 * Math.sin(a), 20, 20, dark, 0.6, 1.3), sh(24, 14, 6, 36, dark, 0.28, 1.3));
+  form(c, (q) => q.arc(20, 20, 4.2, 0, 7), '#ef8a2c', sh(17, 24, 23, 16, '#ffe07a', 0.9));
+}, fine);
+/** Where the blossoms of a word stand, the farthest first: [x, z from the far left corner of the bed, height, diameter, colour, turn, how much later than its neighbours it opens]. First the ones along the edge of the letters, so that every letter keeps its shape */
+const blossoms = (word) => memo(`blossoms of ${word}`, () => {
+  const inside = letterAt(word);
+  const random = prng(2027);
+  const list = [];
+  for (const [tries, edge, apart] of [[16000, true, 0.185], [12000, false, 0.2]]) {
+    for (let i = 0; i < tries; i++) {
+      const [x, z, tone, big, turn, late] = [random() * BED.wide, random() * BED.deep, random(), random(), random(), random()];
+      if (!inside(x, z) || !ROUND.every(([dx, dz]) => inside(x + 0.06 * dx, z + 0.06 * dz))) continue;
+      if (edge && ROUND.every(([dx, dz]) => inside(x + 0.11 * dx, z + 0.11 * dz))) continue;
+      if (list.some((other) => (other[0] - x) ** 2 + (other[1] - z) ** 2 < apart * apart)) continue;
+      list.push([x, z, BED.high + 0.09 * big, 0.29 + 0.07 * big, tone < 0.52 ? 0 : tone < 0.86 ? 1 : tone < 0.96 ? 2 : 3, Math.floor(turn * 3), late]);
+    }
+  }
+  return list.sort((one, other) => one[1] - other[1]);
+});
+/** Loose petals that the opening beds throw into the wind: [which word, x and z in it 0..1, how high, how fast, phase, tone] */
+const LOOSE = (() => {
+  const random = prng(2028);
+  return Array.from({ length: 84 }, (_, i) => [i % 4, random(), random(), random(), random(), random(), random()]);
+})();
 function flowers(ctx, see, t, p) {
+  const { wide, z1, deep, left, k: fine } = BED;
   const line = words(ctx);
-  [p.best, p.news, p.of, p.year].forEach((from, i) => {
-    const open = s2(lin(from - 0.06, from + 0.42, t));
-    if (open <= 0) return;
-    const [word, x] = line[i];
-    const { wide, z1, deep } = BED;
-    const front = x + mix(-1, wide + 1, open);
+  const starts = [p.best, p.news, p.of, p.year];
+  /** When the blossoms at this place of a word open: from left to right */
+  const opens = (i, x) => starts[i] - 0.06 + 0.4 * clamp((x - left) / line[i][2]);
+  line.forEach(([word, x, long], i) => { // first the green, a little ahead of the blossoms
+    const front = lin(starts[i] - 0.14, starts[i] + 0.34, t);
+    if (front <= 0) return;
+    const until = x - 1.6 + (long + 3.2) * front;
     ctx.save();
-    ctx.beginPath(); // they open from left to right
-    [[x - 1, z1 + 0.3], [front, z1 + 0.3], [front, z1 - deep - 0.3], [x - 1, z1 - deep - 0.3]].forEach(([px, pz], n) => { const [sx, sy] = see([px, 0, pz]); if (n) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
-    ctx.closePath();
-    ctx.clip();
-    ctx.globalAlpha *= clamp(open * 2.2);
-    layFlat(ctx, see, bed(word), { x0: x, z1, k: BED.k, strip: 1 });
+    if (front < 1) { // it does not come with a straight edge, but in bushes
+      const edge = Array.from({ length: 57 }, (_, n) => [until + 0.62 * Math.sin(0.29 * n + 2 * i) + 0.36 * Math.sin(0.83 * n + 9 * front) + 0.2 * Math.abs(Math.sin(1.4 * n)), z1 + 0.3 - (n / 56) * (deep + 0.6)]);
+      ctx.beginPath();
+      [[x - 2, z1 + 0.3], ...edge, [x - 2, z1 - deep - 0.3]].forEach(([px, pz], n) => { const [sx, sy] = see([px, 0, pz]); if (n) ctx.lineTo(sx, sy); else ctx.moveTo(sx, sy); });
+      ctx.closePath();
+      ctx.clip();
+    }
+    layFlat(ctx, see, bed(word), { x0: x - left, z1, k: fine, strip: 1 });
     ctx.restore();
   });
+  line.forEach(([word, x], i) => {
+    if (t < starts[i] - 0.1) return;
+    for (const [bx, bz, high, big, kind, turn, late] of blossoms(word)) {
+      const age = (t - opens(i, bx) - 0.13 * late) / 0.34;
+      if (age <= 0) continue;
+      const [sx, sy, k, away] = see([x - left + bx, high * clamp(age * 1.6), z1 - bz]);
+      if (away < 0.4 || sx < -200 || sx > W + 200 || sy > H + 200) continue;
+      const size = big * k * (age >= 3 ? 1 : 1 - Math.exp(-4.2 * age) * Math.cos(5.2 * age)); // it springs open
+      const flat = mix(0.62, 1, clamp((see.at[1] - high) / away)); // seen from the side it is flatter
+      ctx.drawImage(blossom(kind, turn, k > 110 ? 3 : 0.6), sx - size / 2, sy - (size * flat) / 2, size, size * flat);
+    }
+  });
+  for (const [i, px, pz, up, fast, phase, tone] of LOOSE) {
+    const age = t - opens(i, left + px * line[i][2]) - 0.1 - 0.5 * phase;
+    const life = 1.5 + 1.3 * fast;
+    if (age <= 0 || age >= life) continue;
+    const [sx, sy, k, away] = see([
+      line[i][1] + px * line[i][2] - age * (0.7 + 1.5 * fast) + 0.35 * Math.sin(3.4 * age + 7 * phase),
+      0.35 + (1 + 2.6 * up) * (1 - Math.exp(-1.9 * age)) - 0.16 * age * age,
+      z1 - 0.5 - pz * 4 - 0.3 * age,
+    ]);
+    const size = 0.13 * k * s2(Math.min(age / 0.2, (life - age) / 0.5)) * s2(lin(4, 11, away)); // none of them right in front of the lens
+    if (away < 4 || size < 0.2) continue;
+    form(ctx, (c) => c.ellipse(sx, sy, size, size * (0.35 + 0.3 * Math.abs(Math.sin(4.6 * age + 9 * phase))), 3 * age + 7 * phase, 0, 7), PETALS[tone < 0.5 ? 0 : tone < 0.85 ? 1 : 2][0]);
+  }
 }
 /** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it. glow, ground 0..1 = the soft light round you, the shadow on the ground */
 export function youInTheO(ctx, see, t, p, glow = 1, ground = 1) {

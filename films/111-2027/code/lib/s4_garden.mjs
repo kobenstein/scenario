@@ -243,41 +243,101 @@ const wallSizes = (mood, name) => inSizes(`wall ${mood.name} ${name}`, () => wal
 const bandSizes = (mood, name) => inSizes(`band ${mood.name} ${name}`, () => bandTile(`${mood.name} ${name}`, mood[name]));
 const fringeSizes = (mood, name) => inSizes(`fringe ${mood.name} ${name}`, () => fringeTile(`${mood.name} ${name}`, mood[name]));
 
-/** Nearest piece of wall to a place inside the hedge, if it is closer than half a metre: [distance, nx, nz] */
+/** Which walls pass close to every square metre: nobody has to look at the ones that lie elsewhere */
+const CLOSE = (() => {
+  const squares = new Map();
+  for (const wall of WALLS) {
+    const own = new Set();
+    for (let along = 0; along < wall.long + 0.4; along += 0.4) {
+      const [x, z] = [wall.ax + wall.tx * Math.min(along, wall.long), wall.az + wall.tz * Math.min(along, wall.long)];
+      for (const dx of [-0.55, 0, 0.55]) for (const dz of [-0.55, 0, 0.55]) own.add(Math.floor(x + dx) * 1000 + Math.floor(z + dz));
+    }
+    for (const square of own) squares.set(square, [...(squares.get(square) ?? []), wall]);
+  }
+  return squares;
+})();
+const NOWHERE = [0.5, 0, 0];
+/** Nearest piece of wall to a place, if it is closer than half a metre: [distance, nx, nz] */
 function nearestEdge(x, z) {
-  let best = [0.5, 0, 0];
-  for (const { ax, az, tx, tz, nx, nz, long } of WALLS) {
+  const walls = CLOSE.get(Math.floor(x) * 1000 + Math.floor(z));
+  if (!walls) return NOWHERE;
+  let best = NOWHERE;
+  for (const { ax, az, tx, tz, nx, nz, long } of walls) {
     if (Math.abs((x - ax) * nx + (z - az) * nz) > best[0]) continue;
     const along = clamp((x - ax) * tx + (z - az) * tz, 0, long);
-    const far = Math.hypot(x - ax - tx * along, z - az - tz * along);
+    const far = Math.sqrt((x - ax - tx * along) ** 2 + (z - az - tz * along) ** 2);
     if (far < best[0]) best = [far, nx, nz];
   }
   return best;
 }
-/** The clipped tops of the hedges from above. from = [left, near edge], to = [right, far edge], k = px per metre. The word is brighter than the rest of the garden. */
-export const tops = (mood, [x0, z0], [x1, z1], k) => art(`hedge tops ${mood.name} ${x0} ${z0} ${k}`, (x1 - x0) * k, (z1 - z0) * k, (c) => {
-  form(c, (q) => onPlan(q, k, x0, z1, MAZE_RINGS), mixHex(mood.top[0], mood.shade[2], 0.35));
-  form(c, (q) => onPlan(q, k, x0, z1, WORD_RINGS), mood.top[1]);
-  form(c, (q) => onPlan(q, k, x0, z1), null, (q) => {
-    const random = prng(4011);
-    const size = Math.max(0.1, 2.6 / k);
-    const count = Math.min(150000, ((x1 - x0) * (z1 - z0) * 2.4) / (size * size * 0.5));
-    const drops = mood.top.map(() => []);
-    for (let i = 0; i < count; i++) {
-      const [x, z, lie, chance] = [mix(x0, x1, random()), mix(z0, z1, random()), random(), random()];
-      const where = inHedge(x, z);
-      if (!where) continue;
-      const [far, nx, nz] = nearestEdge(x, z);
-      const facing = nx * mood.to[0] + nz * mood.to[1];
-      const light = (where === 1 ? 1.75 : 0.5) + (where === 1 ? 2.6 : 3) * clamp(1 - far / 0.46) * facing + 1.9 * (chance - 0.5);
-      drops[Math.round(clamp(light, 0, 4))].push([(x - x0) * k, (z1 - z) * k, size * k * (0.8 + 0.5 * lie), size * k * 0.45, lie * 40]);
+/** A clipped hedge is no lawn: from above it swells in round cushions, one beside the other. Every cushion: [x, z, radius, how much lighter or darker than its neighbours, where it grows as in inHedge], in metres */
+const CUSHION = 0.86;
+const CUSHIONS = (() => {
+  const random = prng(4012);
+  const [x0, z0, wide, deep] = [-70, -18, Math.ceil(140 / CUSHION), Math.ceil(82 / CUSHION)];
+  const list = Array.from({ length: wide * deep }, (_, i) => {
+    const [x, z] = [x0 + ((i % wide) + 0.5 + 0.7 * (random() - 0.5)) * CUSHION, z0 + (Math.floor(i / wide) + 0.5 + 0.7 * (random() - 0.5)) * CUSHION];
+    return [x, z, 0.46 + 0.16 * random(), random() - 0.5, inHedge(x, z)];
+  });
+  /** The cushion a place belongs to, how far it is from its middle (1 = one radius), and how deep it lies inside of it (0 = in the furrow to the next one, 1 = on its back) */
+  return (x, z) => {
+    const [column, row] = [Math.floor((x - x0) / CUSHION), Math.floor((z - z0) / CUSHION)];
+    let [best, first, second] = [list[0], 9, 9];
+    for (let j = Math.max(0, row - 1); j <= Math.min(deep - 1, row + 1); j++) {
+      for (let i = Math.max(0, column - 1); i <= Math.min(wide - 1, column + 1); i++) {
+        const one = list[j * wide + i];
+        const far = Math.sqrt((x - one[0]) ** 2 + (z - one[1]) ** 2) / one[2];
+        if (far < first) [best, first, second] = [one, far, first];
+        else if (far < second) second = far;
+      }
     }
-    drops.forEach((list, tone) => {
-      q.fillStyle = mood.top[tone];
-      q.beginPath();
-      for (const [x, y, long, wide, turn] of list) leaf(q, x, y, long, wide, turn);
-      q.fill();
-    });
+    return [best, first, clamp((second - first) / 0.75)];
+  };
+})();
+/** The clipped tops of the hedges from above. from = [left, near edge], to = [right, far edge], k = px per metre. The word is brighter than the rest of the garden. No edge is a straight cut: cushions swell over it, tufts of leaves stick out, and where it looks towards the sun it has a bright seam. */
+export const tops = (mood, [x0, z0], [x1, z1], k) => art(`hedge tops ${mood.name} ${x0} ${z0} ${k}`, (x1 - x0) * k, (z1 - z0) * k, (c) => {
+  form(c, (q) => onPlan(q, k, x0, z1, MAZE_RINGS), mixHex(mood.top[0], mood.shade[1], 0.55));
+  form(c, (q) => onPlan(q, k, x0, z1, WORD_RINGS), mixHex(mood.top[0], mood.shade[1], 0.3));
+  const random = prng(4011);
+  const size = Math.max(0.13, 3.5 / k);
+  const drops = mood.top.map(() => []);
+  const add = (light, x, z, long, wide, turn) => drops[Math.round(clamp(light, 0, 4))].push([(x - x0) * k, (z1 - z) * k, long * k, wide * k, turn]);
+  const step = size * 0.56;
+  const [columns, rows] = [Math.ceil((x1 - x0) / step), Math.ceil((z1 - z0) / step)];
+  for (let i = 0; i < columns * rows; i++) {
+    const [dx, dz, lie, chance] = [random(), random(), random(), random()];
+    const [x, z] = [x0 + ((i % columns) + dx) * step, z0 + (Math.floor(i / columns) + dz) * step];
+    const inside = inHedge(x, z);
+    const [edge, nx, nz] = nearestEdge(x, z);
+    if (!inside && edge > 0.3) continue;
+    const [cushion, far, back] = CUSHIONS(x, z);
+    const where = inside || (far < 0.72 ? cushion[4] : 0); // a cushion may swell over the edge
+    if (!where) continue;
+    const facing = nx * mood.to[0] + nz * mood.to[1];
+    const lean = ((x - cushion[0]) * mood.to[0] + (z - cushion[1]) * mood.to[1]) / cushion[2]; // −1 on the far side of the cushion … 1 where it looks at the sun
+    const light = (where === 1 ? 1.15 : 0.15) + 1.5 * back ** 0.7 + 0.95 * lean + 0.5 * cushion[3] + (where === 1 ? 1.9 : 2.2) * clamp(1 - edge / 0.4) * facing + 1.1 * (chance - 0.5);
+    add(light, x, z, size * (0.8 + 0.6 * lie), size * 0.42, Math.atan2(cushion[1] - z, x - cushion[0]) + 2.2 * (lie - 0.5));
+  }
+  for (const { name, ax, az, tx, tz, nx, nz, long } of WALLS) { // tufts along the edge
+    if (Math.max(ax, ax + tx * long) < x0 || Math.min(ax, ax + tx * long) > x1 || Math.max(az, az + tz * long) < z0 || Math.min(az, az + tz * long) > z1) continue;
+    const facing = nx * mood.to[0] + nz * mood.to[1];
+    for (let along = 0.2 * random(); along < long; along += 0.12 + 0.16 * random()) {
+      const [root, big] = [0.13 * random() - 0.13, 0.75 + 0.7 * random()];
+      for (let n = 0; n < 5; n++) {
+        const [turn, chance] = [(random() - 0.5) * 2.7, random()];
+        const [ux, uz] = [nx * Math.cos(turn) - nz * Math.sin(turn), nz * Math.cos(turn) + nx * Math.sin(turn)]; // which way the leaf points, away from the hedge
+        const reach = Math.max(1.5 * size, 0.2) * big;
+        add((name === 'maze' ? 0.7 : 1.7) + 2.1 * facing + 1.5 * (chance - 0.5), ax + tx * along + nx * root + ux * reach * 0.42, az + tz * along + nz * root + uz * reach * 0.42, reach, reach * 0.34, Math.atan2(-uz, ux));
+      }
+    }
+  }
+  drops.forEach((list, tone) => {
+    c.fillStyle = mood.top[tone];
+    for (let from = 0; from < list.length; from += 4000) { // in portions, one huge path is slow
+      c.beginPath();
+      for (const [x, y, long, wide, turn] of list.slice(from, from + 4000)) leaf(c, x, y, long, wide, turn);
+      c.fill();
+    }
   });
 });
 
