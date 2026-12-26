@@ -8,7 +8,7 @@ import { eye } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { sunBehindTheBulb } from './s2_bulbs.mjs';
-import { patient, whiteCoatFront } from './s2_front.mjs';
+import { patient, whiteCoatFront, whiteCoatSide, widthAt } from './s2_front.mjs';
 import { sunDisc } from './s2_row.mjs';
 import { whiteCoat } from './s2_whitecoat.mjs';
 import { clipped, longShadow } from './s3_teile.mjs';
@@ -28,8 +28,8 @@ export function weberPlan(s) {
   const [film, heard, glass] = [timesOf(s, '2.11', '2.12'), timesOf(s, '2.13', '2.14'), timesOf(s, '2.14', '2.15')];
   const [studies, hospital, waiting] = [film.w('studies'), film.w('hospital'), film.w('waiting')];
   return {
-    a: film.a, weber: film.w('Weber'), jeffrey: film.w('Jeffrey'), led: film.w('led'), one: film.w('one'), studies, tie: [studies + 1.14, studies + 1.5, hospital - 0.22, hospital + 0.06], b: film.b,
-    walk: [[film.a + 0.42, 0], [film.a + 1.7, 1.5], [studies + 1, 2.86]], go: [studies + 0.94, hospital - 0.06], turn: [hospital - 0.02, hospital + 0.34], sit: [hospital + 0.32, hospital + 1.02], near: [waiting - 0.3, film.b + 0.7], live: film.w('told'),
+    a: film.a, weber: film.w('Weber'), jeffrey: film.w('Jeffrey'), led: film.w('led'), one: film.w('one'), studies, tie: [studies + 1.1, studies + 1.52, hospital - 0.38, hospital + 0.02], b: film.b,
+    walk: [[film.a + 0.42, 0], [film.a + 1.7, 1.5], [studies + 1, 2.86]], go: [studies + 0.94, hospital - 0.06], turn: [hospital - 0.04, hospital + 0.46], sit: [hospital + 0.38, hospital + 1.06], near: [waiting - 0.3, film.b + 0.7], live: film.w('told'),
     heard: heard.a, out: heard.w('hear'), dark: heard.b,
     glass: glass.a, lift: [glass.a + 0.2, glass.w('cancer') - 0.04], touch: glass.w('cancer') - 0.02, himself: glass.w('himself'), lower: [glass.b - 0.66, glass.b - 0.2], end: glass.b,
   };
@@ -258,31 +258,38 @@ const inTheLight = (look, u) => {
   return { ...look, coat: [mixHex('#4a408f', '#d9cfec', n), mixHex('#ffb878', '#fff6e2', n), mixHex('#231a62', '#7d70bf', n)], skin: [mixHex('#6d4660', '#d69a78', n), '#ffd9b0', mixHex('#3c2450', '#8a5560', n)], hair: mixHex('#55508f', '#b9bcdc', n), legs: ['#1c1758', '#a99ff0', '#0f0b38'] };
 };
 
+/** One of his arms seen from behind. tie 0..1 = his hand is at his bow tie, before him: on its way there and back it goes round outside his body */
+function atHisTie(side, tie) {
+  if (tie <= 0.02) return 'down';
+  const round = (from, over, to) => [0, 1].map((i) => (i ? 1 : side) * ((1 - tie) ** 2 * from[i] + 2 * tie * (1 - tie) * over[i] + tie ** 2 * to[i]));
+  return {
+    palm: round([137, -444], [262, -600], [40, -792]), elbow: round([140, -606], [214, -640], [212, -690]), far: tie > 0.5 && 'below',
+    how: { pose: mixPose(POSE.relaxed, POSE.pinch, tie), side: side < 0 ? 'left' : 'right', yaw: 170, pitch: 0, roll: side * mix(170, 60, tie) },
+  };
+}
+
 function drWeber(ctx, see, t, p) {
   const { at: [x, z], ph, amp } = walking(t, p);
   const sit = smooth(...p.sit, t);
   const [sx, sy, k] = see([x, 0, z + 0.06 * sit]);
   const h = TALL * k;
   const look = inTheLight(CAST.weber, smooth(-0.7, 0.7, z));
-  const turned = lin(...p.turn, t);
-  if (turned < 0.5) {
-    const tie = smooth(p.tie[0], p.tie[1], t) * (1 - smooth(p.tie[2], p.tie[3], t)); // both hands at his bow tie, we see the elbows
-    const arm = (side) => (tie > 0.02 ? {
-      palm: [side * mix(137, 40, tie), mix(-444, -792, tie)], elbow: [side * mix(140, 212, tie), mix(-606, -690, tie)], far: tie > 0.5,
-      how: { pose: mixPose(POSE.relaxed, POSE.pinch, tie), side: side < 0 ? 'left' : 'right', yaw: 170, pitch: 0, roll: side * mix(170, 60, tie) },
-    } : 'down');
-    if (z > 0.2) {
-      const [tx, ty] = see([x * 1.9 - 0.05, 0, z + 2.4]);
-      longShadow(ctx, [sx, sy], [tx, ty], h, (c, flat) => whiteCoat(c, 0, 0, 1000, { t, look: flat, ph, amp, left: arm(-1), right: arm(1) }), { colour: '#0c0836', a: 0.36 * smooth(0.2, 0.9, z), wide: 1.3 });
-    }
+  const angle = Math.PI * smooth(...p.turn, t);
+  const tie = smooth(p.tie[0], p.tie[1], t) * (1 - smooth(p.tie[2], p.tie[3], t)); // both hands at his bow tie, we see the elbows
+  const [left, right] = [atHisTie(-1, tie), atHisTie(1, tie)];
+  const shadow = 0.36 * smooth(0.2, 0.9, z) * (1 - smooth(p.turn[0], p.turn[1], t));
+  if (shadow > 0) {
+    const [tx, ty] = see([x * 1.9 - 0.05, 0, z + 2.4]);
+    longShadow(ctx, [sx, sy], [tx, ty], h, (c, flat) => whiteCoat(c, 0, 0, 1000, { t, look: flat, ph, amp, left, right }), { colour: '#0c0836', a: shadow, wide: 1.3 });
+  }
+  if (angle < Math.PI / 3) {
     ctx.save();
     ctx.translate(sx, 0);
-    ctx.scale(mix(1, 0.26, s2(2 * turned)), 1);
-    whiteCoat(ctx, 0, sy, h, { t, look, l: 1, r: 0.5, shade: 0.6, ph, amp, turn: -0.25 * (1 - amp), left: arm(-1), right: arm(1) });
+    ctx.scale(widthAt(angle), 1);
+    whiteCoat(ctx, 0, sy, h, { t, look, l: 1, r: 0.5, shade: 0.6, ph, amp, turn: -0.25 * (1 - amp), left, right });
     ctx.restore();
-    return;
-  }
-  whiteCoatFront(ctx, sx, sy, h, { t, look, l: 0.5, r: 1, shade: 0.55, sit, turn: mix(0.26, 1, s2(2 * turned - 1)) });
+  } else if (angle < (2 * Math.PI) / 3) whiteCoatSide(ctx, sx, sy, h, { t, look, angle, l: 1, r: 0.5, shade: 0.6 });
+  else whiteCoatFront(ctx, sx, sy, h, { t, look, l: 0.5, r: 1, shade: 0.55, sit, turn: widthAt(angle) });
 }
 
 /** 2.11. live = false: the finder is left dark, somebody else draws into it */

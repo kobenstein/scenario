@@ -1,8 +1,7 @@
 // 2.04 · The medicine stands behind glass in a cabinet on the wall, like the fire extinguisher in the corridor. Three white coats stand before it with their hands in their pockets.
 import {
-  at as rises, canvas, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, orb, P, rgba, s2, scaled, sh, trace, type, W,
+  at as rises, canvas, circlePts, clamp, dress, form, H, halo, limb, lin, memo, mix, orb, P, rgba, rrPts, s2, scaled, sh, trace, type, W,
 } from '../../../../bausatz/index.mjs';
-import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye } from './eye.mjs';
 import { turbine } from './machine.mjs';
@@ -49,28 +48,44 @@ const onWall = (ctx, see, draw, z = 0) => {
 };
 const [HW, HH] = CABINET.half.map((value) => value * 100);
 
-/** Steel frame of the door as one path with its window cut out */
-const frame = (out, inner) => (c) => {
-  c.roundRect(-HW - out, -HH - out, 2 * (HW + out), 2 * (HH + out), 9 + out * 0.4);
-  const [x, y, w, h] = [HW - inner, HH - inner, 2 * (HW - inner), 2 * (HH - inner)];
-  c.moveTo(-x, -y);
-  c.lineTo(-x, -y + h);
-  c.lineTo(-x + w, -y + h);
-  c.lineTo(-x + w, -y);
-  c.closePath();
-};
-
-/** The door while it closes, open 0..1: 1 = it stands out towards us, hinged on the left. We see its glass and its steel frame */
-function door(ctx, see, open) {
-  const angle = open * 1.9;
-  const wide = 2 * CABINET.half[0];
-  const at = (u, v) => see([CABINET.x - CABINET.half[0] + u * wide * Math.cos(angle), CABINET.y + v * CABINET.half[1], -0.06 - u * wide * Math.sin(angle)]);
-  const quad = (u0, u1, v0, v1) => [at(u0, v1), at(u1, v1), at(u1, v0), at(u0, v0)];
-  const e = 0.055;
-  const [left, right] = [at(0, 0), at(1, 0)];
-  form(ctx, quad(e, 1 - e, -0.955, 0.955), rgba('#cfe9ff', 0.1), sh(right[0], 0, mix(right[0], left[0], 0.7), 0, '#dff4ff', 0.28));
-  const [outer, hole] = [quad(0, 1, -1, 1), quad(e, 1 - e, -0.955, 0.955).reverse()];
-  form(ctx, (c) => { trace(c, outer); trace(c, hole); }, '#9d95e0', sh(right[0], 0, mix(right[0], left[0], 0.5), 0, '#fff3d8', 0.8), sh(left[0], 0, mix(left[0], right[0], 0.4), 0, '#3f3790', 0.8));
+const mirror = () => memo('mirror of the cabinet', () => canvas(640, 640));
+/**
+ * The glass door of the cabinet with its steel frame, lock and handle. open 0..1: 1 = it stands out towards us, hinged on the left, 0 = shut. there 0..1 = how much of the machine shows in the glass of the shut door
+ * All its parts are measured in centimetres from the middle of the shut door, and laid on the door as it stands
+ */
+function door(ctx, see, t, open, there = 0) {
+  const angle = 1.9 * open;
+  const on = ([a, b]) => see([CABINET.x + (-HW + (a + HW) * Math.cos(angle)) / 100, CABINET.y - b / 100, (-(a + HW) * Math.sin(angle)) / 100]).slice(0, 2);
+  const laid = (points) => points.map(on);
+  const light = (a, b, colour, alpha) => sh(...on(a), ...on(b), colour, alpha);
+  const [w, h] = [HW - 9, HH - 9];
+  const pane = laid([[-w, -h], [w, -h], [w, h], [-w, h]]);
+  if (there > 0) { // the machine
+    onWall(ctx, see, (c) => clipped(c, (q) => q.rect(-HW, -HH, 2 * HW, 2 * HH), (q) => {
+      const [picture, p] = mirror();
+      p.reset();
+      turbine(p, 320, 320, 290, { turn: -1.4 * t, blur: 0.6, lit: 1, glow: 0 });
+      const size = (640 * MIRROR.r * 100) / 290;
+      q.globalAlpha *= 0.8 * there;
+      q.globalCompositeOperation = 'screen';
+      q.drawImage(picture, 100 * MIRROR.x - size / 2, -100 * MIRROR.y - size / 2, size, size);
+    }));
+  }
+  clipped(ctx, pane, (c) => { // what the glass mirrors runs over it while it swings
+    const tint = smooth(0, 0.3, open);
+    if (tint > 0) form(c, pane, rgba('#cfe9ff', 0.1 * tint), light([w, 0], [-w * 0.4, 0], '#dff4ff', 0.28 * tint));
+    const slide = 8 * Math.sin(0.5 * t) - 190 * open;
+    for (const [x, wide, a] of [[-70, 34, 0.2], [-26, 12, 0.16], [66, 52, 0.13], [210, 40, 0.18]]) form(c, laid([[x + slide + 90, -HH - 10], [x + slide + 90 + wide, -HH - 10], [x + slide - 90 + wide, HH + 10], [x + slide - 90, HH + 10]]), rgba('#dff1ff', a));
+  });
+  const [outer, hole] = [laid(rrPts(-HW - 6, -HH - 6, 2 * HW + 12, 2 * HH + 12, 11.4, 120)), pane.toReversed()];
+  form(ctx, (c) => { trace(c, outer); trace(c, hole); }, '#a89fea', light([HW + 8, HH], [-HW * 0.4, -HH * 0.2], '#3f3790', 0.85), light([0, -HH - 8], [0, -HH + 8], '#fbf6ff', 0.85), light([-HW + 12, 0], [-HW - 4, 0], '#ffd9a0', 0.55));
+  onWall(ctx, see, (c) => { // the hinges belong to the wall
+    for (const y of [-HH * 0.62, HH * 0.62]) form(c, (q) => q.roundRect(-HW - 14, y - 15, 13, 30, 4), '#5d54ad', sh(-HW - 14, 0, -HW - 4, 0, '#cfc8ff', 0.8));
+  });
+  if (pane[1][0] <= pane[0][0]) return; // now we see its other side
+  form(ctx, laid(rrPts(HW - 19, -14, 14, 62, 7, 60)), '#2b2370', light([HW - 20, 0], [HW - 10, 0], '#d9d2ff', 0.7)); // handle
+  form(ctx, laid(circlePts(HW - 12, 66, 5.5, 20)), '#e2b056', light([HW - 6, 72], [HW - 14, 62], '#7a4a2c', 0.8)); // lock
+  form(ctx, laid(circlePts(HW - 12, 66, 1.8, 12)), '#3a1c3e');
 }
 
 /** The cabinet on the wall and what stands in it */
@@ -87,32 +102,6 @@ function cabinet(ctx, see, t) {
   ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: 1, shine: 0.55 });
 }
 
-const mirror = () => memo('mirror of the cabinet', () => canvas(640, 640));
-/** Glass, frame, lock and handle of the closed door, and the machine that shows in it (there 0..1) */
-function closedDoor(ctx, see, t, there) {
-  onWall(ctx, see, (c) => {
-    clipped(c, (q) => q.rect(-HW, -HH, 2 * HW, 2 * HH), (q) => {
-      if (there > 0) {
-        const [picture, p] = mirror();
-        p.reset();
-        turbine(p, 320, 320, 290, { turn: -1.4 * t, blur: 0.6, lit: 1, glow: 0 });
-        const size = (640 * MIRROR.r * 100) / 290;
-        q.save();
-        q.globalAlpha *= 0.8 * there;
-        q.globalCompositeOperation = 'screen';
-        q.drawImage(picture, 100 * MIRROR.x - size / 2, -100 * MIRROR.y - size / 2, size, size);
-        q.restore();
-      }
-      const slide = 8 * Math.sin(0.5 * t);
-      for (const [x, w, a] of [[-70, 34, 0.2], [-26, 12, 0.16], [66, 52, 0.13]]) form(q, [[x + slide + 90, -HH - 10], [x + slide + 90 + w, -HH - 10], [x + slide - 90 + w, HH + 10], [x + slide - 90, HH + 10]], rgba('#dff1ff', a));
-    });
-    form(c, frame(6, 9), '#a89fea', sh(HW + 8, HH, -HW * 0.4, -HH * 0.2, '#3f3790', 0.85), sh(0, -HH - 8, 0, -HH + 8, '#fbf6ff', 0.85), sh(-HW + 12, 0, -HW - 4, 0, '#ffd9a0', 0.55));
-    for (const y of [-HH * 0.62, HH * 0.62]) form(c, (q) => q.roundRect(-HW - 14, y - 15, 13, 30, 4), '#5d54ad', sh(-HW - 14, 0, -HW - 4, 0, '#cfc8ff', 0.8));
-    form(c, (q) => q.roundRect(HW - 19, -14, 14, 62, 7), '#2b2370', sh(HW - 20, 0, HW - 10, 0, '#d9d2ff', 0.7)); // handle
-    form(c, circlePts(HW - 12, 66, 5.5, 20), '#e2b056', sh(HW - 6, 72, HW - 14, 62, '#7a4a2c', 0.8)); // lock
-    form(c, circlePts(HW - 12, 66, 1.8, 12), '#3a1c3e');
-  });
-}
 
 /** The corridor: wall, skirting, shining floor */
 function corridor(ctx, see, warm) {
@@ -132,13 +121,12 @@ const COAT = ['#b1acdf', '#fff0cf', '#3f3788'];
 const DOCTORS = [
   { x: -2.24, z: -1.8, high: 1.9, look: dress(COAT, 'light', { hair: '#43283a' }), hair: 'short', side: 1 },
   { x: -1.42, z: -1.2, high: 1.7, look: dress(COAT, 'brown', { hair: '#191338' }), hair: 'bob', side: 1 },
-  { x: 1.72, z: -1.5, high: 1.8, look: dress(COAT, 'tan', { hair: '#2a1b3c' }), hair: 'curl', side: -1 },
+  { x: 1.72, z: -1.5, high: 1.8, look: dress(COAT, 'tan', { hair: '#2a1b3c' }), hair: 'curl', side: -1, dares: true },
 ];
-/** One of them, 1000 units high, feet at 0. reach 0..1 = the left hand goes to the handle of the door, and thinks better of it */
+/** One of them, 1000 units high, feet at 0. reach 0..1 = the left hand of the one who dares comes out of the pocket and goes to the handle of the door, and thinks better of it */
 function doctor(c, one, t, i, { look = one.look, turn = 0, reach = 0 } = {}) {
   const light = one.side > 0 ? { l: 0.1, r: 1 } : { l: 1, r: 0.1 };
-  const left = reach > 0 ? { palm: [mix(-128, -404, reach), mix(-474, -694, reach)], bend: 1, how: { pose: mixPose(POSE.relaxed, POSE.reach, reach), side: 'left', yaw: mix(165, 172, reach), pitch: 0, roll: mix(-160, -82, reach) } } : 'pocket';
-  whiteCoat(c, 0, 0, 1000, { t: t + i * 1.7, look, hair: one.hair, away: 1 - 0.3 * Math.abs(turn), turn, nod: 0.12, lean: 5 * Math.sin(t * 0.7 + i * 2), shade: 0.8, ...light, left });
+  whiteCoat(c, 0, 0, 1000, { t: t + i * 1.7, look, hair: one.hair, away: 1 - 0.3 * Math.abs(turn), turn, nod: 0.12, lean: 5 * Math.sin(t * 0.7 + i * 2), shade: 0.8, ...light, left: one.dares ? { out: reach, palm: [-404, -694], roll: -82 } : 'pocket' });
 }
 
 /** The plate on the wall: whose decision, until when, which two answers */
@@ -173,10 +161,9 @@ export function cabinetPicture(ctx, t, s, { open = 0, dark = 0 } = {}) {
     form(c, (q) => q.roundRect(-17, 24, 34, 15, 4), '#dcaa58', sh(0, 40, 0, 26, '#6b3f3a', 0.8), sh(18, 0, 8, 0, '#fff0c8', 0.8));
   });
   cabinet(ctx, see, t);
-  if (open > 0.001) door(ctx, see, open);
-  else closedDoor(ctx, see, t, s2(lin(p.mirror, p.mirror + 0.5, t)));
+  door(ctx, see, t, open, s2(lin(p.mirror, p.mirror + 0.5, t)));
   plateOnTheWall(ctx, see, t, p);
-  const reach = smooth(p.reach, p.reach + 0.5, t) * (1 - smooth(p.pocket, p.pocket + 0.5, t));
+  const reach = smooth(p.reach, p.reach + 0.66, t) * (1 - smooth(p.pocket, p.pocket + 0.6, t));
   for (const [i, one] of DOCTORS.entries()) {
     const [x, y, k] = see([one.x, 0, one.z]);
     const [tx, ty] = see([one.x * 1.62, 0, one.z - 1.85]);
@@ -193,7 +180,10 @@ export function cabinetPicture(ctx, t, s, { open = 0, dark = 0 } = {}) {
     form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0b0c36', dark));
     halo(ctx, lamp.x, lamp.y + lamp.h / 2, 0.8 * lamp.h, '#e8805a', 0.8 * dark, { flat: 0.2 });
     ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: 1, shine: 0.55 + 0.2 * dark });
-    if (open > 0.001) door(ctx, see, open);
+    ctx.save();
+    ctx.globalAlpha *= smooth(0.02, 0.6, 1 - dark); // the door comes out of the dark with the corridor
+    door(ctx, see, t, open);
+    ctx.restore();
   }
 }
 

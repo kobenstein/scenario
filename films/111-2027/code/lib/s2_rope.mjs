@@ -330,7 +330,7 @@ function youInTheWind(ctx, x, y, h, t, gust) {
       for (const side of [1, -1]) {
         const name = side < 0 ? 'left' : 'right';
         const palm = [side * 72 - 16 * gust + shake * 0.5, -962 + 1.2 * Math.abs(shake)];
-        fullArm(c, CAST.you, [side * 92 - 16 * gust, -760], palm, { pose: mixPose(POSE.flat, POSE.relaxed, 0.35), side: name, ...turnTo([-side * 0.5, -0.86, 0.05], [-side * 0.42, 0.1, -0.9], name), t }, { elbow: [side * 226 - 16 * gust + shake, -858 + 6 * Math.sin(9 * t + side)], size: 116, wide: [52, 44, 30], sun: [-0.8, -0.6], shine: 0.95, rim: 0.25, shade: 0.8, part });
+        fullArm(c, CAST.you, [side * 92 - 16 * gust, -760], palm, { pose: mixPose(POSE.flat, POSE.relaxed, 0.35), side: name, ...turnTo([-side * 0.5, -0.86, 0.05], [-side * 0.42, 0.1, -0.9], name), t }, { elbow: [side * 226 - 16 * gust + shake, -858 + 6 * Math.sin(9 * t + side)], size: 116, wide: [52, 44, 30], sun: [-0.25, -1], shine: 0.95, rim: 0.25, shade: 0.8, part }); // from above: so the light stays on the upper side of both arms while they shake
       }
     };
     arms('upper'); // the back hides where they grow out of the shoulders
@@ -404,7 +404,7 @@ export function overHome(ctx, t, s, { round = true } = {}) {
   const come = rises(t, p.third + 0.05, 0.95, s2);
   if (come > 0) {
     flowers(ctx, t, gust, come);
-    youInTheWind(ctx, 1500 + 620 * (1 - come), 1760 + 160 * (1 - come), 1330, t, gust);
+    youInTheWind(ctx, 1500 + 900 * (1 - come), 1760 + 160 * (1 - come), 1330, t, gust);
   }
 }
 

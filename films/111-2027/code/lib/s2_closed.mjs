@@ -68,10 +68,13 @@ function upAt(t, q) {
 /** Light of its lamps: the one in the middle first, then out along the four arms */
 const lightAt = (t, q) => (arm, n) => clamp((t - q.light - 0.035 * n) / 0.09);
 
-/** The rings that circle over your house, far away on the left: that is what they all look at */
-function rings(ctx, see, t) {
+/** The rings that circle over your house, far away on the left: that is what they all look at. a 0..1 = how much of them is there */
+function rings(ctx, see, t, a) {
   const far = inside(see, [-49, 0, 82], 1);
+  ctx.save();
+  ctx.globalAlpha *= a;
   holding(ctx, far, t, { angle: (i) => flightAngle(i, t, 0.3), size: 1.6 });
+  ctx.restore();
 }
 
 /** Where the X stands on the screen at time t: its middle, and its two beams as outlines of four corners that begin at the middle of the upper end and run clockwise. more = px wider */
@@ -144,10 +147,11 @@ export function flight(ctx, t, s, { word = 1, see, alive = () => 1 } = {}) {
     height: mix(-8.2, -11, smooth(q.turn, q.turn + 2, t)),
     below: 0.55 * glow,
     far: (c, lens) => {
-      if (t > q.rowEnd - 0.2 && lens.yaw < 0.9) rings(c, lens, t);
+      const seen = smooth(q.rowEnd + 0.06, q.rowEnd + 0.56, t); // when the writing is gone
+      if (seen > 0 && lens.yaw < 0.9) rings(c, lens, t, seen);
       if (lens.yaw > 0.1) rightHand(c, lens, t, q, alive, mean);
     },
-    people: (c, lens) => { if (t > q.stop - 0.05) watchers(c, lens, t, { turned: (late) => smooth(q.turn - 0.02 + late, q.turn + 0.4 + late, t), glow }); },
+    people: (c, lens) => { if (t > q.stop - 0.05) watchers(c, lens, t, { turned: (late) => smooth(q.turn - 0.02 + late, q.turn + 0.4 + late, t), glow, up: smooth(q.stop - 0.04, q.stop + 0.85, t) }); },
   });
   if (word <= 0) return;
   ctx.save();

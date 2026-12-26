@@ -281,9 +281,10 @@ function flask(ctx, see, t, [x, z]) {
 }
 
 // ── the tower, looked at from its foot ──
-/** The tower of the film stands here in a small world of its own: its foot is widened as a short lens would show it from close by */
-function fromItsFoot(see) {
-  const { at: [x, z], size } = TOWER;
+/** The tower of the film stands here in a small world of its own: its foot is widened as a short lens would show it from close by. aside = metres it has moved to the right */
+function fromItsFoot(see, aside = 0) {
+  const { at: [home, z], size } = TOWER;
+  const x = home + aside;
   const wide = (up) => mix(2.75, 1, smooth(0, 40, up)) + 0.25 * smooth(0, 6, 6 - up);
   const own = ([a, up, b]) => {
     const [sx, sy, k, deep] = see([x + a * size * wide(up), up * size, z + b * size * wide(up)]);
@@ -296,9 +297,9 @@ const GLASS = [[44, 20.2], [55.4, 25.4]];
 const ROOF = [[55.4, 27], [56.7, 27.4], [58.2, 26], [60, 17], [61.2, 7], [61.8, 2.6]];
 /** Radius of the stem at a height */
 const stemAt = (height) => { const n = Math.max(0, STEM.findIndex(([h]) => h >= height) - 1); const [[h0, r0], [h1, r1]] = [STEM[n], STEM[n + 1]]; return mix(r0, r1, clamp((height - h0) / (h1 - h0))); };
-/** knock = seconds since the pebble hit it (below 0: not yet): the blow climbs up the concrete as a line of light and dies half way */
-function towerAbove(ctx, see, t, knock) {
-  const own = fromItsFoot(see);
+/** knock = seconds since the pebble hit it (below 0: not yet): the blow climbs up the concrete as a line of light and dies half way. gone 0..1 = how far it has left the picture on the right: it goes a little faster than the camera makes it go, so that it is out before the grass rises */
+function towerAbove(ctx, see, t, knock, gone = 0) {
+  const own = fromItsFoot(see, 3.1 * gone);
   const towards = Math.atan2(own.at[2], own.at[0]);
   const ring = ([height, radius], count = 44) => Array.from({ length: count }, (_, i) => own([radius * Math.cos((i / count) * TURN), height, radius * Math.sin((i / count) * TURN)]));
   const body = (profile) => { const rings = profile.map((one) => ring(one)); return together(rings.slice(1).map((one, i) => outline([...rings[i], ...one]))); };
@@ -336,7 +337,7 @@ function towerAbove(ctx, see, t, knock) {
       form(c, (q) => blob(q, [[px - 0.3 * h, py + 6, 1], [px - 0.27 * h, py - 0.5 * h], [px - 0.1 * h, py - 0.7 * h], [px + 0.1 * h, py - 0.7 * h], [px + 0.27 * h, py - 0.5 * h], [px + 0.3 * h, py + 6, 1]], { k: 0.5 }), tone, sh(px + flip * 0.32 * h, 0, px + flip * 0.1 * h, 0, '#ffcf8c', 0.7));
     }
   });
-  halo(ctx, mix(left[0], right[0], 0.5), mix(floor, ceiling, 0.5), 0.95 * (right[0] - left[0]), '#ff9a4c', 0.4, { flat: 0.55, grain: 0.3 });
+  halo(ctx, mix(left[0], right[0], 0.5), mix(floor, ceiling, 0.5), 0.95 * (right[0] - left[0]), '#ff9a4c', 0.4 * (1 - gone), { flat: 0.55, grain: 0.3 });
   for (let i = -5; i <= 5; i++) {
     const a = towards + i * 0.29;
     const [low, high] = [own([20.2 * Math.cos(a), 44, 20.2 * Math.sin(a)]), own([25.4 * Math.cos(a), 55.4, 25.4 * Math.sin(a)])];
@@ -440,7 +441,7 @@ export function placeOfPebble(ctx, t, s, { people = null, open = 0, height = -8.
   const p = pebblePlan(s);
   skyOver(ctx, see, t, { height, drift: 40 + 12 * (t - p.a), cloudy: 0.9, below, more: MORE_CLOUDS });
   concrete(ctx, see);
-  if (t < p.years) towerAbove(ctx, see, t, t - p.hit);
+  if (t < p.stop) towerAbove(ctx, see, t, t - p.hit, smooth(p.roll + 0.3, p.stop - 0.08, t));
   far?.(ctx, see);
   meadowOfLamps(ctx, see, t, { people, open });
   struck(ctx, see, t - p.hit);
@@ -451,7 +452,7 @@ export function placeOfPebble(ctx, t, s, { people = null, open = 0, height = -8.
     for (const [wide, a] of [[0.62, 0.16], [0.34, 0.2], [0.14, 0.35]]) form(ctx, limb(line.map((point) => point.slice(0, 2)), line.map((point, i) => Math.max(0.5, (wide * R * point[2] * i) / 7)), 24), rgba('#fff0d6', a));
   }
   const cyan = clamp((0.4 - see.at[0]) / 1.4);
-  if (t > p.part) flask(ctx, see, t, FLASK);
+  if (t > p.roll) flask(ctx, see, t, FLASK);
   pebble(ctx, see, stone, cyan);
   if (t < p.part) youStand(ctx, t, p, see);
   if (t > p.kick && t < p.kick + 0.3) { // grit from the ground

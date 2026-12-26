@@ -44,7 +44,7 @@ export function bulb(ctx, x, y, k, { turn = 0, lit = 0, sun = [-1, 1], tone = '#
     // behind the front of the glass: a foot of glass, two wires and the coil between them
     if (lit < 1) form(c, glass, rgba('#2b2a6a', body), sh(0, -330, 0, -190, sky, 0.3), sh(0, -80, 0, -190, '#1c1a52', 0.35));
     const glow = Math.round(lit * 16) / 16;
-    if (glow > 0) form(c, glass, rgba('#ffb347', clamp(1.2 * lit)), orb(0, -226, 112, '#ffe9a6', clamp(1.1 * lit)), orb(0, -230, 70, '#fffdf0', lit, 1.1));
+    if (lit > 0) form(c, glass, rgba(mixHex('#f08a34', '#ffb347', glow), clamp(2.4 * lit)), orb(0, -226, 112, '#ffe9a6', clamp(1.4 * lit - 0.3)), orb(0, -230, 70, '#fffdf0', clamp(1.5 * lit - 0.5), 1.1)); // it begins to glow deep golden, white comes last
     if (fine || k > 60) {
       const across = Math.cos(turn);
       const deep = Math.sin(turn) * dip * 34;
@@ -91,7 +91,7 @@ export function glowOf(ctx, x, y, r, lit, reach = 1) {
   if (lit <= 0) return;
   halo(ctx, x, y, r * 11 * reach, '#e8805a', 0.5 * lit, { grain: 0.3 });
   halo(ctx, x, y, r * 5.4 * reach, '#ffb350', 0.75 * lit, { grain: 0.25 });
-  halo(ctx, x, y, r * 2.3, '#ffe9b0', 0.8 * lit, { grain: 0 });
+  halo(ctx, x, y, r * 2.3, '#ffe9b0', 0.8 * lit ** 2, { grain: 0 });
 }
 
 const METAL = { base: '#48428c', lit: '#ffbe86', dark: '#221d5a' };

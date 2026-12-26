@@ -1,7 +1,7 @@
 // Dr. Weber from the front, in his open white coat with striped shirt and bow tie (2.11), and somebody in a hospital gown (2.14, in the dark glass). Neither of them has a face.
 import { blob, circlePts, form, limb, mix, mixHex, rgba, scaled, sh } from '../../../../bausatz/index.mjs';
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
-import { breath, headF, legShape, shoeFront } from '../../../../bausatz/person-parts.mjs';
+import { breath, handShape, headF, legShape, SHOE_SIDE, shoeFront } from '../../../../bausatz/person-parts.mjs';
 import { CAST } from './people.mjs';
 import { fullArm, lowElbow } from './s3_teile.mjs';
 
@@ -80,6 +80,44 @@ export function whiteCoatFront(ctx, x, y, h, { t = 0, look = CAST.weber, hair = 
       headF(c, look, hair, 0, 0, { l, r });
       c.restore();
     }
+    c.restore();
+  });
+}
+
+/** How wide somebody looks who turns round, angle = radians from straight away from us: 1 seen from behind and from the front, about half of that from the side */
+export const widthAt = (angle) => Math.hypot(Math.cos(angle), 0.5 * Math.sin(angle));
+/**
+ * The same man in his white coat from the side, for the short middle of a turn (angle π/3 … 2π/3, 0 = away from us, π = towards us; he turns over his left shoulder, so he looks to the left of the picture)
+ * feet at (x, y), h = height in px, units of the body as in the kit. It has no head: here the finder of the film camera covers it. l, r, shade as in whiteCoat()
+ */
+export function whiteCoatSide(ctx, x, y, h, { t = 0, look = CAST.weber, angle = Math.PI / 2, l = 1, r = 0.5, shade = 0.65 } = {}) {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const wide = widthAt(angle) / 0.5; // his depth, and at both ends of this view a part of his shoulders
+  const fromBehind = Math.max(0, cos) * 2;
+  scaled(ctx, x, y, h / 1000, (c) => {
+    const [coat, lit, dark] = look.coat;
+    const steps = (...list) => (look.flat ? [] : list);
+    for (const side of [1, -1]) { // the right leg, then the left one, which is nearer to us now
+      const at = side * 46 * cos + side * 13 * sin;
+      legShape(c, look, [[at * 0.9, -470], [at - 4, -262], [at, -40]], [58, 45, 31], { l, r, dark: [0, -330, 0, -180] });
+      form(c, (q) => blob(q, SHOE_SIDE.map(([px, py, ...rest]) => [at - px * mix(0.6, 1, sin), py, ...rest]), { k: 0.4 }), look.shoe, ...steps(sh(at - 90, 0, at - 30, 0, lit, 0.4 * l)));
+    }
+    c.save();
+    c.translate(0, -breath(t));
+    const cut = [[-34, -858, 1], [-62, -832], [-78, -766], [-82, -664], [-78, -560], [-85, -430], [-92, -290, 1], [0, -283], [90, -292, 1], [82, -400], [70, -520], [68, -600], [80, -700], [77, -790], [54, -840], [36, -858, 1]].map(([px, py, ...rest]) => [px * wide, py, ...rest]);
+    form(c, (q) => blob(q, cut, { k: 0.42 }), coat, ...steps(
+      sh(0, -280, 0, -560, dark, 0.5 * shade), sh(104 * wide, -560, 4, -580, dark, 0.95 * shade), sh(-96 * wide, -560, -34 * wide, -552, lit, l), sh(96 * wide, -560, 62 * wide, -556, lit, 0.7 * r),
+      ...[[-46, -62], [40, 58]].map(([from, to]) => (q) => form(q, limb([[from * wide, -560], [mix(from, to, 0.6) * wide, -420], [to * wide, -284]], [3, 12, 18]), null, sh(to * wide + 20, 0, to * wide - 16, 0, dark, 0.6 * shade))),
+    ));
+    if (!look.flat && fromBehind > 0) form(c, (q) => q.roundRect(16, -580, 56 * wide, 28, 9), rgba(mixHex(coat, lit, 0.35), Math.min(1, fromBehind * 1.6)), sh(0, -550, 0, -570, dark, 0.5 * shade)); // the end of his half-belt
+    if (!look.flat) form(c, limb([[-46 * wide, -852], [-72 * wide, -780], [-60 * wide, -700], [-70 * wide, -560], [-80 * wide, -292]], [2, 3, 2.4, 2, 2]), rgba(dark, 0.5)); // the open edge
+    // his left arm hangs in front of the coat and goes from the left side to the right one while he turns
+    const at = -101 * cos;
+    const [elbow, wrist] = [1.36 * at + 10 * sin, 1.34 * at - 12 * sin];
+    handShape(c, look, wrist, -442, Math.PI / 2, -1, 1, -1);
+    form(c, limb([[at, -768], [elbow, -610], [wrist, -468]], [46, 43, 30]), coat, ...steps(sh(elbow + 52, -620, elbow - 24, -620, dark, 0.95 * shade), sh(0, -470, 0, -600, dark, 0.35 * shade), sh(elbow - 46, -640, elbow - 4, -634, lit, l)));
+    if (!look.flat) form(c, limb([[wrist - 30, -478], [wrist + 30, -478]], [2, 2]), rgba(dark, 0.6));
+    form(c, (q) => blob(q, [[-52 * wide, -838], [-40, -868], [32, -868], [52 * wide, -836], [0, -806]], { k: 0.4 }), look.flat ? coat : mixHex(coat, lit, 0.4), ...steps(sh(60 * wide, -830, 0, -836, dark, 0.8 * shade))); // collar
     c.restore();
   });
 }

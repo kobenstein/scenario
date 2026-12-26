@@ -1,6 +1,6 @@
 // 2.21, 2.22 · Behind the grass sits a whole crowd at the edge of the runway, wrapped up for the night, and looks up to the lights that circle and cannot land. Then all heads turn to the right at once.
 // The world is the one of s2_pebble: the cyan row stands in front of them and lights them from below. s2_closed puts them into the picture.
-import { art, blob, clamp, dress, form, H, limb, memo, mix, mixHex, P, personF, prng, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, dress, form, limb, memo, mix, mixHex, P, personF, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { handShape } from '../../../../bausatz/person-parts.mjs';
 import { clump } from './s2_pebble.mjs';
 
@@ -123,14 +123,22 @@ const everybody = () => memo('the people behind the row', () => {
   }).toReversed();
 });
 
-/** The slope with everybody on it, from the back to the front. turned(late) 0..1 = how far their heads have turned to the right, late = seconds one of them is behind the others, glow 0..1 = light of the X on them */
-export function watchers(ctx, see, t, { turned = () => 0, glow = 0 } = {}) {
+/** The slope with everybody on it, from the back to the front. turned(late) 0..1 = how far their heads have turned to the right, late = seconds one of them is behind the others, glow 0..1 = light of the X on them, up 0..1 = how far they have come up from behind the high grass while the camera rises */
+export function watchers(ctx, lens, t, { turned = () => 0, glow = 0, up = 1 } = {}) {
+  const see = ([x, y, z]) => lens([x, y - 0.1 * z * (1 - up), z]);
+  const edge = Array.from({ length: 13 }, (_, i) => lens([mix(-26, -1.05, (i / 12) ** 0.5), 0, 2.2])).filter((point) => point[3] > 0.2).map((point) => point.slice(0, 2)); // where the meadow begins: the ground of nobody reaches further towards us
+  ctx.save();
+  if (up < 1 && edge.length > 1) { // while they come up nobody shows below the meadow
+    ctx.beginPath();
+    trace(ctx, [...edge, [edge.at(-1)[0], -90], [edge[0][0], -90]]);
+    ctx.clip();
+  }
   for (const { z, row, list } of everybody()) {
     // the ground of this row: it covers the row behind it
     const line = Array.from({ length: 25 }, (_, i) => { const x = mix(endOf(z) + 0.2, -7 - 1.5 * z, (i / 24) ** 1.4); return see([x, slope(x, z + 0.3), z + 0.3]); }).filter((point) => point[3] > 0.2).map((point) => point.slice(0, 2));
-    if (line.length > 2) {
+    if (line.length > 2 && edge.length > 1) {
       const top = Math.min(...line.map((point) => point[1]));
-      form(ctx, [...line, [line.at(-1)[0], H + 60], [line[0][0], H + 60]], mixHex('#20276f', '#17185a', row / 9), sh(0, top + 260, 0, top - 20, '#3f3c92', 0.6));
+      form(ctx, [...line, ...edge], mixHex('#20276f', '#17185a', row / 9), sh(0, top + 260, 0, top - 20, '#3f3c92', 0.6));
       const step = 0.26 + 0.035 * z;
       for (let i = 0, x = endOf(z) + 0.1; x > -5.6 - 1.05 * z; x -= step, i++) clump(ctx, see, t, [x, slope(x, z + 0.3) - 0.03, z + 0.3], 0.2 + 0.05 * Math.sin(4.1 * i + row), (i + row) % 4, 'back', { flip: i % 2 === 0 });
     }
@@ -150,4 +158,5 @@ export function watchers(ctx, see, t, { turned = () => 0, glow = 0 } = {}) {
       }
     }
   }
+  ctx.restore();
 }

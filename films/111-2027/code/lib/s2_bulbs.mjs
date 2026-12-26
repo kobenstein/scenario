@@ -250,36 +250,52 @@ function onHisWay(t, p) {
   return { z, working: moving ? 0 : clamp(Math.min(t - t0, t1 - t) / 0.12), step: moving };
 }
 
+/** The height of the sun in degrees from 2.15 on into the first dusk of 2.16, and how much of its light is still in the sky, 0..1 */
+const evening = (t, p) => ({
+  up: glide(t, [[p.day - 0.6, 7.4], [p.day + 0.5, 6.2], [p.gone - 0.12, -3], [p.gone + 0.9, -7], [p.years + 0.9, -10.5]]),
+  left: 1 - smooth(p.years - 0.1, p.years + 1, t),
+});
+
 /** 2.15 */
 export function augustPicture(ctx, t, s) {
   const p = bulbPlan(s);
   const see = camera(t, p);
   const { z, working, step } = onHisWay(t, p);
-  const up = glide(t, [[p.day - 0.6, 7.4], [p.day + 0.5, 6.2], [p.gone - 0.12, -3], [p.gone + 0.9, -7]]);
-  const gone = t > p.gone + 0.1;
+  const { up, left } = evening(t, p);
+  const here = 1 - smooth(p.gone - 0.24, p.gone + 0.12, t); // at the end he is only a dark speck in front of the sun, and then not even that
   const number = Math.max(0, Math.ceil(z / LAMP.step - 0.4));
-  const sun = { az: 0, up, r: 88, low: clamp((8 - up) / 8), power: 1 };
+  const sun = { az: 0, up, r: 88, low: clamp((8 - up) / 8), power: left };
   const far = smooth(9, 40, z);
   place(ctx, see, t, {
     sky: up, sun, left: 7, drift: 26 * (t - p.day), split: Math.min(FAR - 1, number),
-    holds: (i) => (gone || i * LAMP.step < z - 0.6 || (Math.abs(i * LAMP.step - z) < 0.7 && working > 0.5) ? 0 : null),
+    holds: (i) => (here <= 0 || i * LAMP.step < z - 0.6 || (Math.abs(i * LAMP.step - z) < 0.7 && working > 0.5) ? 0 : null),
     among: (c) => {
-      if (gone) return;
-      const [x, y, k] = see([0.55, 0, z + 0.12]);
-      const h = 1.8 * k;
-      const look = inThisLight(CAST.weber, 0.2 + 0.8 * far);
-      const [tx, ty] = shadowTip(see, [0.55, z], 1.8, [0, Math.max(5, up)]);
-      const pose = { t, look, l: 1, r: 0.4, shade: 0.85, ph: 1.9 * t, amp: step * 0.9, turn: -0.3 * working, wind: -6, left: working > 0 ? { palm: [mix(-150, -300, working), mix(-480, -672, working)], bend: 1, how: { pose: POSE.mug, side: 'left', yaw: 160, pitch: 0, roll: mix(-150, -70, working) } } : 'down', right: 'down' };
-      if (z < 40) longShadow(c, [x, y], [tx, ty], h, (q, flat) => whiteCoat(q, 0, 0, 1000, { ...pose, look: flat }), { colour: '#120d3e', a: 0.5 * clamp(up / 3) });
-      whiteCoat(c, x, y, h, pose);
-      if (far > 0) { // the sun behind him swallows him
+      const glare = far * (1 - smooth(p.gone - 0.06, p.gone + 0.6, t));
+      if (here > 0) {
+        const [x, y, k] = see([0.55, 0, z + 0.12]);
+        const h = 1.8 * k;
+        const look = inThisLight(CAST.weber, 0.2 + 0.8 * far);
+        const [tx, ty] = shadowTip(see, [0.55, z], 1.8, [0, Math.max(5, up)]);
+        const pose = { t, look, l: 1, r: 0.4, shade: 0.85, ph: 1.9 * t, amp: step * 0.9, turn: -0.3 * working, wind: -6, left: working > 0 ? { palm: [mix(-150, -300, working), mix(-480, -672, working)], bend: 1, how: { pose: POSE.mug, side: 'left', yaw: 160, pitch: 0, roll: mix(-150, -70, working) } } : 'down', right: 'down' };
+        c.save();
+        c.globalAlpha *= here;
+        if (z < 40) longShadow(c, [x, y], [tx, ty], h, (q, flat) => whiteCoat(q, 0, 0, 1000, { ...pose, look: flat }), { colour: '#120d3e', a: 0.5 * clamp(up / 3) });
+        whiteCoat(c, x, y, h, pose);
+        c.restore();
+      }
+      if (glare > 0) { // the sun behind him swallows him
         const [sx, sy] = inTheSky(see, 0, up * RAD);
-        halo(c, sx, sy, 330, '#ffb350', 0.5 * far, { grain: 0.2 });
-        halo(c, sx, sy, 170, '#ffe2a0', 0.9 * far, { grain: 0 });
+        halo(c, sx, sy, 330, '#ffb350', 0.5 * glare, { grain: 0.2 });
+        halo(c, sx, sy, 170, '#ffe2a0', 0.9 * glare, { grain: 0 });
       }
     },
   });
-  if (t > p.august - 0.1) words(ctx, t, [{ w: 'AUGUST', t: p.august }], 1180, 372, { size: 176, align: 'center', lead: 0 });
+  const word = 1 - smooth(p.dayEnd - 0.24, p.dayEnd - 0.01, t); // the month goes with the light, before the first year comes
+  if (t < p.august - 0.1 || word <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= word;
+  words(ctx, t, [{ w: 'AUGUST', t: p.august }], 1180, 372, { size: 176, align: 'center' });
+  ctx.restore();
 }
 
 // ── 2.16: two rings and one day ───────────────────────────────
@@ -335,7 +351,8 @@ export function yearsPicture(ctx, t, s) {
     ctx.restore();
   };
   const [first, second] = rings;
-  if (first < 1500) place(ctx, see, t, { ...FIELD, sky: glide(t, [[p.gone + 0.9, -7], [p.years + 0.9, -10.5]]), drift: 26 * (t - p.day) });
+  const dusk = evening(t, p);
+  if (first < 1500) place(ctx, see, t, { ...FIELD, sky: dusk.up, sun: { az: 0, up: dusk.up, r: 88, low: 1, power: dusk.left }, drift: 26 * (t - p.day) });
   const winter = (seed) => {
     ctx.drawImage(season('winter', { snow: 1, old: 0.5 }), -80, -80);
     snow(ctx, t, { amount: 1, count: 110, wind: -60, seed, a: 0.8 });
@@ -368,9 +385,9 @@ export function yearsPicture(ctx, t, s) {
       }
     }
     for (const r of [first, second]) {
-      if (r < 3 || r > 1700) continue;
+      if (r < 3 || r > 2300) continue;
       layer.save();
-      layer.globalAlpha *= clamp(r / 30);
+      layer.globalAlpha *= clamp(r / 30) * (1 - smooth(1500, 2250, r)); // its light still reaches into the picture when the ring itself has passed us
       yearRing(layer, cx, cy, r, { gold: 1, marks: 1, glow: 0.7 });
       layer.restore();
     }
@@ -399,7 +416,7 @@ export function yearsPicture(ctx, t, s) {
 
 /** When lamp number i goes on: the first with the sun, then the next ones one by one, faster and faster, and with "yes" the light is at the horizon */
 const goesOn = (i, p) => (i <= 0 ? p.landing : p.answer + 0.1 + (p.yes - p.answer - 0.12) * (1 - Math.exp(-i / 4.2)));
-const litAt = (i, t, p) => (i < 0 ? 0 : i === 0 ? smooth(p.landing - 0.1, p.landing + 0.08, t) : rises(t, goesOn(i, p), 0.2, xo));
+const litAt = (i, t, p) => (i < 0 ? 0 : i === 0 ? smooth(p.landing - 0.1, p.landing + 0.08, t) : smooth(goesOn(i, p) - 0.03, goesOn(i, p) + 0.16, t));
 /** How many metres of the row are lit */
 const litTo = (t, p) => {
   const share = (t - p.answer - 0.1) / (p.yes - p.answer - 0.12);
@@ -428,7 +445,7 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
     const u = lin(goesOn(i, p), goesOn(i, p) + 0.42, t);
     if (u <= 0 || u >= 1) continue;
     const [x, y, k] = lens([0, LAMP.high + 0.158, i * LAMP.step]);
-    halo(ctx, x, y, k * (0.5 + 0.9 * u), '#fff0c4', 0.75 * (1 - u) ** 1.6, { grain: 0 });
+    halo(ctx, x, y, k * (0.5 + 0.9 * u), '#ffdc92', 0.85 * smooth(0, 0.24, u) * (1 - u) ** 1.4, { grain: 0 });
   }
   if (t > p.yes - 0.1 && word > 0) {
     ctx.save();

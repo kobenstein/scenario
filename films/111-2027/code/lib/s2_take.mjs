@@ -115,7 +115,8 @@ function yourArm(ctx, see, where, t, { begin, grab }, part) {
   const at = palm.map((value) => value / unit);
   const elbow = [at[0] - 420 * Math.cos(fore), at[1] - 420 * Math.sin(fore)]; // it comes from where we stand, so it gets wider towards us and its elbow is outside
   const shoulder = [elbow[0] - 170 * Math.cos(fore - 0.2), elbow[1] - 170 * Math.sin(fore - 0.2)];
-  scaled(ctx, 0, 0, unit, (c) => fullArm(c, LOOK.yellow, shoulder, at, { ...how, pose: mixPose(OPEN, CLOSED, closed), only: part === 'behind' ? 'behind' : undefined }, { elbow, wide: [110, 96, 32], sun: [-0.75, -0.55], shine: 0.95, rim: 0.35, shade: 0.75, part: part === 'behind' ? 'all' : 'front' }));
+  const sun = [Math.cos(fore - 1.3), Math.sin(fore - 1.3)]; // the glow of the evening and of the plane lies on the lower side of the sleeve and stays there while the arm swings
+  scaled(ctx, 0, 0, unit, (c) => fullArm(c, LOOK.yellow, shoulder, at, { ...how, pose: mixPose(OPEN, CLOSED, closed), only: part === 'behind' ? 'behind' : undefined }, { elbow, wide: [110, 96, 32], sun, shine: 0.95, rim: 0.35, shade: 0.75, part: part === 'behind' ? 'all' : 'front' }));
 }
 
 /** 2.01 */
