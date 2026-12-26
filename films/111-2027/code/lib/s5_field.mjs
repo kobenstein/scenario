@@ -9,11 +9,11 @@ import { plane } from './plane.mjs';
 import { circling, skyRing } from './ring.mjs';
 import { PANE, PROFILE } from './s5_crown.mjs';
 import { horizon, meadow, SHADE, towerShadow, TREES, trees, treeShadows } from './s5_land.mjs';
-import { ALL, CAB, nextEye, nextPlan, STOREY, YOU } from './s5_newbuilding.mjs';
+import { ALL, CAB, depthOf, nextEye, nextPlan, STOREY, YOU } from './s5_newbuilding.mjs';
 import { nextWorld } from './s5_nextdoor.mjs';
 import { drawClouds, someClouds, warmAir } from './s5_steam.mjs';
 import { beams } from './s5_steel.mjs';
-import { once } from './s5_teile.mjs';
+import { deepen, once } from './s5_teile.mjs';
 import { headAt, largerAt, yourShadow, youThere } from './s5_you.mjs';
 import { coneOfLight } from './s6_teile.mjs';
 
@@ -302,6 +302,7 @@ function evening(ctx, see, t, p, last) {
     grass(ctx, see, t, { a: 0 }, 0, close);
     youAndYourShadow(ctx, see, t, p, last);
     grassInFront(ctx, see, t, 0, smooth(78, 112, k), 0);
+    deepen(ctx, depthOf({ ...EVENING, last }));
     return;
   }
   const light = ninth(see, far, t, p);
@@ -329,6 +330,7 @@ function evening(ctx, see, t, p, last) {
   grassInFront(ctx, see, t, wind, close, lamp);
   dustInBeam(ctx, t, light, [left, right], beam * lamp);
   lightSource(ctx, t, p, light);
+  deepen(ctx, depthOf({ ...EVENING, last }));
 }
 
 /** 5.36 and 5.37 as one flight */

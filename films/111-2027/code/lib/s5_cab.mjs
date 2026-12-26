@@ -221,7 +221,7 @@ function quote(ctx, t, p, s, see) {
   if (t < p.quote - 0.2 || t > p.rest + 0.5) return;
   const [, y] = see([0, 3.05, GLASS_AT]); // it stands on the glass: when the camera looks down again, it leaves upwards
   const [, still] = eye(cabPose(p.safe + 0.3, p))([0, 3.05, GLASS_AT]);
-  const dy = t > p.safe + 0.3 ? y - still : 0;
+  const dy = t > p.safe + 0.3 ? y - still - 380 * s2(lin(p.rest - 0.28, p.rest + 0.46, t)) : 0; // and it is a little ahead of the camera, so that nothing of it is left when their switch comes
   const said = (from, to, after) => spoken(s.T, from, to, after - 0.1).map(({ w, t: at }) => ({ w: /^WORK/.test(w) ? 'WORK,' : /^SAFE/.test(w) ? 'SAFE.”' : w.replace(/[.,]$/, ''), t: at }));
   const list = [
     [{ w: '“I', t: s.T.G("I don't", 0, p.quote - 0.1) }, ...said("don't", 'work', p.quote)],

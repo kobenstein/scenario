@@ -9,7 +9,7 @@ import { CAST } from './people.mjs';
 import { body, RIGHT } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { beam, beams, crane, grownFrom, hardHat, roundLine, steam, tube } from './s5_steel.mjs';
-import { once, step } from './s5_teile.mjs';
+import { deepen, once, step } from './s5_teile.mjs';
 import { strokeOnScreen, walkWorld } from './s5_walk.mjs';
 
 const TURN = 2 * Math.PI;
@@ -94,7 +94,8 @@ const BESIDE = 640; // px more on both sides, for the moment when the camera tur
 /** The colour of the sun in the air around it, smooth, above y = line (or below it, for the ground) */
 export function warmAir(ctx, x, y, r, colour, a, line, below = false) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  for (const [at, share] of [[0, 1], [0.18, 0.86], [0.4, 0.52], [0.66, 0.2], [0.86, 0.05], [1, 0]]) g.addColorStop(at, rgba(colour, a * share));
+  // orange over blue would be grey: farther out the warm light turns to rose first
+  for (const [at, share, rose] of [[0, 1, 0], [0.18, 0.86, 0], [0.4, 0.52, 0.42], [0.66, 0.2, 0.75], [0.86, 0.05, 0.85], [1, 0, 0.85]]) g.addColorStop(at, rgba(below ? colour : mixHex(colour, '#d873b4', rose), a * share));
   ctx.fillStyle = g;
   if (below) ctx.fillRect(-BESIDE, line, W + 2 * BESIDE, H + 120 - line);
   else ctx.fillRect(-BESIDE, -300, W + 2 * BESIDE, line + 302);
@@ -333,7 +334,7 @@ export function siteWorld(ctx, t, s, { pose = null } = {}) {
     ctx.beginPath();
     ctx.rect(-1500, -600, 3000, 600);
     ctx.clip(); // they rise from behind the pipe and sink behind it again
-    words(ctx, t, [{ w: 'STEAMFITTER', t: p.fitter }], -150, -THICK * k + 2 + 220 * gone, { size: 206, align: 'right', color: '#1f2170' });
+    words(ctx, t, [{ w: 'STEAMFITTER', t: p.fitter }], -150, -THICK * k + 2 + 220 * gone, { size: 206, align: 'right', color: '#fffdf0' }); // deepen() makes it the cream of all other lines
     ctx.restore();
   };
   worker(ctx, see, t, p, dusk, { pose, letters });
@@ -341,6 +342,7 @@ export function siteWorld(ctx, t, s, { pose = null } = {}) {
   const [tx, ty, tk] = see(along(pipeAt(t, p), LONG));
   steam(ctx, tx, ty, tk, t - p.sites - 0.01, { tones: [tone('#eef0ff', '#c98fb4', dusk), tone('#fffaf0', '#ffc09a', dusk), tone('#a7a6dc', '#5a4a9c', dusk)], size: 1.1, last: 1.5, seed: 1.2 });
   ctx.restore();
+  deepen(ctx, mix(0.86, 0.66, dusk));
 }
 
 // ── 5.29 → 5.30: the long stroke of the 1 comes off the jersey, grows, becomes round and falls on the shoulder of his father. His morning opens around it ──

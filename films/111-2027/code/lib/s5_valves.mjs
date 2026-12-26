@@ -66,9 +66,10 @@ const strip = (variant, density) => art(`strip of valves ${variant} ${density}`,
 }, density);
 
 /**
- * The wall. full = how far the golden water has come behind the wrong wheel, clean 0..1 = the violet has gone again, wheel = [turn, lit, ill] of the one
+ * The wall. full = how far the golden water has come behind the wrong wheel, stuck = from where to the wheel the water stands violet,
+ * clean 0..1 = the violet light has gone again, wheel = [turn, lit, ill] of the one
  */
-export function wallOfValves(ctx, see, t, { full = 0, clean = 0, wheel = [Math.PI, 0, 1], live = true } = {}) {
+export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, wheel = [Math.PI, 0, 1], live = true } = {}) {
   const [cos, sin] = [Math.cos(see.yaw), Math.sin(see.yaw)];
   const away = -see.at[2];
   const nearest = sin > 0.02 ? (0.9 - away * cos) / sin : -1e9; // what lies farther to the left is behind the camera
@@ -99,18 +100,20 @@ export function wallOfValves(ctx, see, t, { full = 0, clean = 0, wheel = [Math.P
     bands(rows, x0, x1, 0.05, 0.15, tones[1]);
   };
   water(others, from, to, GOLD);
-  const stuck = STUCK * (1 - clean);
-  water([0], from, Math.min(to, Math.max(from, clean >= 1 ? full : stuck)), GOLD);
+  water([0], from, Math.min(to, Math.max(from, stuck)), GOLD);
   water([0], Math.max(from, stuck), 0, VIOLET);
   if (full > 0) water([0], Math.max(from, 0), Math.min(to, full), GOLD);
   // light that runs along in the water
   const run = t * 7;
   form(ctx, (c) => {
     for (const row of all) {
-      if (row === 0 && clean < 1) continue;
       for (let i = 0; i < 26; i++) {
-        const x = Math.floor(from / 5.3) * 5.3 + i * 5.3 + ((run + row * 2.17) % 5.3);
-        if (x > from && x < Math.min(to, from + 140)) quad(c, x, x + 1.5 + ((row * 7 + i * 3 + 700) % 5) * 0.2, row * UP - 0.02 + 0.05 * (row & 1), row * UP + 0.045 + 0.05 * (row & 1));
+        const cell = Math.floor(from / 5.3) + i;
+        const x = cell * 5.3 + ((run + row * 2.17) % 5.3);
+        if (x <= from || x >= Math.min(to, from + 140)) continue;
+        const tip = x + 1.5 + ((((row * 7 + cell * 3) % 5) + 5) % 5) * 0.2;
+        const gold = row !== 0 ? 1e9 : x >= 0 ? full : stuck < -0.05 ? stuck : 1e9; // in the one row only as far as the gold has come
+        quad(c, x, Math.min(tip, gold), row * UP - 0.02 + 0.05 * (row & 1), row * UP + 0.045 + 0.05 * (row & 1));
       }
     }
   }, '#fffbe2');
@@ -168,7 +171,7 @@ const wrench = (t, p) => q4(lin(p.docks + 0.1, p.turned, t)) + 0.05 * ring(t - p
 /** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis */
 export function flying(t, p) {
   const launch = q4(lin(p.start + 0.06, p.start + 0.82, t));
-  const back = Math.sin(Math.PI * clamp(lin(p.start - 0.02, p.start + 0.34, t))) * 0.16; // it leans back before it starts
+  const back = Math.sin(Math.PI * lin(p.start, p.start + 0.36, t)) ** 2 * 0.16; // it leans back before it starts
   const brake = smooth(p.one - 0.2, p.one + 0.04, t) * (1 - smooth(p.one + 0.06, p.letter - 0.06, t));
   const come = q4(lin(p.one + 0.08, p.letter + 0.12, t));
   const grip = q4(lin(p.docks - 0.14, p.docks, t));
@@ -178,7 +181,7 @@ export function flying(t, p) {
   const held = [wheel.x + rho * Math.cos(angle), wheel.y + rho * Math.sin(angle)];
   const fly = [850 + 10 * Math.sin(t * 3.1) + 150 * brake, 372 + 9 * Math.sin(t * 4.3) - 20 * brake];
   const way = [mix(mix(THERE.x, fly[0], launch), held[0], come), mix(mix(THERE.y, fly[1], launch) - 70 * Math.sin(Math.PI * launch), held[1], come) - 60 * Math.sin(Math.PI * come)];
-  const turnFly = 1.5 * launch - back - 0.62 * brake + 0.03 * Math.sin(t * 5);
+  const turnFly = 1.5 * launch - back - 0.62 * brake + 0.03 * launch * Math.sin(t * 5);
   const turnHeld = angle - DOCK + (120 * Math.PI) / 180;
   return { x: way[0], y: way[1], h: Math.exp(mix(mix(Math.log(THERE.h), Math.log(430), launch), Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.7, launch) };
 }
@@ -201,7 +204,8 @@ export function emptyAmpoule(ctx, { x, y, h, turn, slim = 1, dark = 1 }, t, ligh
 /** How the row of the wrong wheel looks */
 export function waterAt(t, p) {
   const since = t - (p.turned - 0.1);
-  return { full: since > 0 ? 3 + 74 * since ** 1.4 : 0, clean: smooth(p.turned - 0.1, p.turned + 0.35, t), wheel: [Math.PI * (1 + wrench(t, p)), smooth(p.turned - 0.08, p.turned + 0.12, t), 1 - smooth(p.turned - 0.16, p.turned + 0.04, t)] };
+  const stuck = glide(since, [[0, STUCK], [0.12, -9], [0.2, -3.6], [0.26, -2.2], [0.42, -0.95], [0.5, 0]]); // the piece of pipe before the wheel is big in the picture: there the front takes its time
+  return { full: since > 0 ? 1 + 74 * since ** 1.4 : 0, stuck, clean: smooth(p.turned - 0.1, p.turned + 0.4, t), wheel: [Math.PI * (1 + wrench(t, p)), smooth(p.turned - 0.08, p.turned + 0.12, t), 1 - smooth(p.turned - 0.16, p.turned + 0.04, t)] };
 }
 /** see = another camera: 5.09 draws back from the same wall */
 export function valvesWorld(ctx, t, p, { ampoule = true, see = valvesEye(t, p) } = {}) {

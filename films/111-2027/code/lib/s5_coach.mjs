@@ -12,7 +12,7 @@ import { stand } from './s5_family.mjs';
 import { stride } from './s5_run.mjs';
 import { openSky, pipeOnScreen, siteWorld, steamPlan, warmAir } from './s5_steam.mjs';
 import { bank, beamOf, beams, football, grownFrom, teamCap, tube } from './s5_steel.mjs';
-import { once } from './s5_teile.mjs';
+import { deepen, once } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const F = 1500;
@@ -265,6 +265,7 @@ export function coachWorld(ctx, t, s, { him = true } = {}) {
     ballInTheAir(ctx, see, t, p);
     coach(ctx, see, t, p);
   }
+  deepen(ctx, 0.5);
   const leaves = smooth(p.end - 0.56, p.end - 0.3, t);
   if (t > p.coaches - 0.12 && leaves < 1) {
     ctx.save();

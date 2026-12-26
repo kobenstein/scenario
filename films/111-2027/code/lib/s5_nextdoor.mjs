@@ -10,9 +10,9 @@ import { body, LEFT, RIGHT } from './s5_body.mjs';
 import { ballOnScreen } from './s5_coach.mjs';
 import { crown, lastBeams, storeysCounted } from './s5_crown.mjs';
 import { horizon, hours } from './s5_land.mjs';
-import { alley, around, craneMast, EYE, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, tarpaulin, WINDOW } from './s5_newbuilding.mjs';
+import { alley, around, craneMast, depthOf, EYE, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, tarpaulin, WINDOW } from './s5_newbuilding.mjs';
 import { bank, football, grownFrom, hardHat, softly, tube } from './s5_steel.mjs';
-import { cot, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
+import { cot, deepen, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const MOTHER = { x: -0.62, z: 0.45, h: 1.78 };
@@ -185,7 +185,7 @@ export function rider(ctx, see, t, p, h) {
   }
   const big = mix(1, 2.2, smooth(70, 18, k));
   const place = (() => { const [x, y] = at(HIM.x, seat); return [x, y + 0.432 * HIM.h * big * k, HIM.h * big * k]; })();
-  if (k < 60) halo(ctx, place[0], place[1] - 0.62 * place[2], 0.75 * place[2], '#ff9a4a', 0.5 * smooth(60, 30, k), { flat: 0.2, grain: 0 });
+  if (k < 60 && h.dusk > 0.01) halo(ctx, place[0], place[1] - 0.62 * place[2], 0.8 * place[2], '#ff9a4a', 0.45 * h.dusk * smooth(60, 30, k), { flat: 0.7, grain: 0 });
   // the beam itself
   const low = top + BEAM.high * k;
   form(ctx, [[x0, top], [x1, top], [x1, low], [x0, low]], hours(h, '#4c54ac', '#5c68c4', '#4a4298'), sh(0, low + 4, 0, mix(low, top, 0.7), hours(h, '#20266e', '#3a4498', '#28246c'), 0.85), sh(x0 - 4, 0, x0 + 0.5 * k, 0, '#ffb878', 0.75 * h.dusk));
@@ -278,6 +278,7 @@ export function nextWorld(ctx, t, s, { share = 1, long = 200, ground = null } = 
     }
     rider(ctx, see, t, p, h);
   }
+  deepen(ctx, depthOf(h));
   writing(ctx, see, t, p);
   storeysCounted(ctx, see, t, p);
 }

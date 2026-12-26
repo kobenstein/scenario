@@ -12,7 +12,7 @@ import { BACK, body } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { kj } from './s5_kj.mjs';
 import { hall, LINE, medicineStand, shadowOf } from './s5_morning.mjs';
-import { cut, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
+import { cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
 import { LAST_LAMP } from './s5_yes.mjs';
 
 const TURN = 2 * Math.PI;
@@ -22,6 +22,7 @@ const DAD = { x: 0.34, h: 1.96 };
 const STAND = { x: -0.565, z: 0.2 };
 const FIRST = 3.1; // how far away he is when 5.26 begins
 const SPEED = 0.42; // metres a second
+const MORNING = 0.72; // how deep this morning is, see deepen()
 
 export function walkPlan(s) {
   const w = (phrase, id) => s.T.G(phrase, 0, s.r(id) - 0.1);
@@ -78,12 +79,19 @@ const crownOf = (share) => (c) => {
 };
 /** From standing to sitting on his heels, both knees on the floor, left and right of the boy. Units of the body, the floor at 0. wide = how much of the width of his hips one sees while he turns */
 function goesDown(c, share, wide) {
-  for (const s of [-1, 1]) workBoot(c, s * mix(45 * wide, 60, share), mix(0, -34, share), s, 0);
+  const boots = () => { for (const s of [-1, 1]) workBoot(c, s * mix(45 * wide, 60, share), mix(0, -34, share), s, 0); };
+  boots();
   for (const s of [-1, 1]) {
     const knee = [s * mix(49 * wide, 132, share), mix(-262, -84, share)];
     const [x] = knee;
-    form(c, limb([[s * mix(46 * wide, 56, share), mix(-470, -180, share)], knee, [s * mix(45 * wide, 146, share), mix(-100, -58, share)]], [mix(58, 66, share), mix(45, 66, share), mix(33, 56, share)], 110), KYLE.legs[0], sh(x + mix(48, 74, share), -120, x + mix(28, 20, share), -112, KYLE.legs[1], mix(0.5, 0.75, share)), sh(0, mix(-330, -20, share), 0, mix(-170, -110, share), KYLE.legs[2], mix(0.9, 0.7, share)));
+    form(c, limb([[s * mix(46 * wide, 56, share), mix(-470, -180, share)], knee, [s * mix(45 * wide, 146, share), mix(-64, -58, share)]], [mix(58, 66, share), mix(45, 66, share), mix(31, 56, share)], 110), KYLE.legs[0], sh(x + mix(48, 74, share), -120, x + mix(28, 20, share), -112, KYLE.legs[1], mix(0.5, 0.75, share)), sh(0, mix(-330, -20, share), 0, mix(-170, -110, share), KYLE.legs[2], mix(0.9, 0.7, share)));
   }
+  const over = 1 - smooth(0.04, 0.4, share); // as long as he stands, the shafts reach over his trousers, as they do while he walks. On his knees it is the other way round
+  if (over <= 0) return;
+  c.save();
+  c.globalAlpha *= over;
+  boots();
+  c.restore();
 }
 
 // ── he talks ──
@@ -171,7 +179,7 @@ export function walkWorld(ctx, t, s, { one = 1 } = {}) {
   const see = walkEye(t, p);
   const far = FIRST + walked(t, p); // how far away he is now
   const fold = clamp((t - p.talks - 0.68) / 0.82); // the bubble becomes the jersey
-  const steps = 1 - smooth(p.talks + 0.5, p.talks + 0.85, t);
+  const steps = 1 - smooth(p.talks + 0.2, p.talks + 0.58, t); // both feet are on the floor before he turns round
   const turned = smooth(p.talks + 0.6, p.jersey + 0.24, t); // his father comes round to the other side of him and kneels down
   const boy = { x: BOY.x, z: far, h: BOY.h };
   const at0 = stand(see, boy);
@@ -278,22 +286,23 @@ export function walkWorld(ctx, t, s, { one = 1 } = {}) {
   }
 
   ctx.restore();
+  deepen(ctx, MORNING);
 
   // ── type ──
   const leaves = smooth(p.b - 0.16, p.b + 0.16, t);
   if (leaves < 1) {
     ctx.save();
     ctx.globalAlpha *= 1 - leaves;
-    words(ctx, t, [{ w: 'NOT', t: p.isnt }], 120, 316 - 60 * leaves, { size: 226, color: '#1f2170' });
-    words(ctx, t, [{ w: 'CURED', t: p.cured }], 120, 534 - 60 * leaves, { size: 226, color: '#1f2170' });
+    words(ctx, t, [{ w: 'NOT', t: p.isnt }], 120, 316 - 60 * leaves, { size: 226, color: P.g0 });
+    words(ctx, t, [{ w: 'CURED', t: p.cured }], 120, 534 - 60 * leaves, { size: 226, color: P.g0 });
     ctx.restore();
   }
   const goes = smooth(p.e + 0.1, p.e + 0.5, t);
   if (t > p.too - 0.12 && goes < 1) {
     ctx.save();
     ctx.globalAlpha *= 1 - goes;
-    words(ctx, t, [{ w: 'TOO', t: p.too }], 104, 330 + 50 * goes, { size: 226, color: '#1f2170' });
-    words(ctx, t, [{ w: 'SMALL', t: p.small }], 104, 548 + 50 * goes, { size: 226, color: '#1f2170' });
+    words(ctx, t, [{ w: 'TOO', t: p.too }], 104, 330 + 50 * goes, { size: 226, color: P.g0 });
+    words(ctx, t, [{ w: 'SMALL', t: p.small }], 104, 548 + 50 * goes, { size: 226, color: P.g0 });
     ctx.restore();
   }
 }

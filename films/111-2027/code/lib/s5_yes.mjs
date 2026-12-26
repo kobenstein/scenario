@@ -151,7 +151,8 @@ function question(ctx, x, y, size, grow, t, beat, a = 1) {
   const line = askLine();
   const until = Math.max(3, Math.ceil(line.length * grow));
   const wave = (v) => 0.018 * (0.4 + v) * Math.sin(5.2 * v - 2.6 * t + beat) + 0.01 * Math.sin(9 * v - 4.1 * t + 2 * beat);
-  const points = line.slice(0, until).map(([px, py, r], i) => ({ at: [x + size * (px + wave(py)), y - size * py], r: size * r * Math.min(1, (until - i) / 7 + (grow >= 1 ? 1 : 0)) }));
+  const full = smooth(0.35, 1, grow); // as long as it grows it runs out thin at its end, and it gets its body little by little
+  const points = line.slice(0, until).map(([px, py, r], i) => ({ at: [x + size * (px + wave(py)), y - size * py], r: size * r * Math.min(1, mix(0.62, 1, full) * ((until - i) / 7 + full)) }));
   const outer = points.map(({ at }) => at);
   ctx.save();
   ctx.globalAlpha *= a;
@@ -159,6 +160,8 @@ function question(ctx, x, y, size, grow, t, beat, a = 1) {
   form(ctx, limb(outer, points.map(({ r }) => Math.max(0.5, r)), 60), rgba('#fff6e4', 0.92), sh(x - 0.34 * size, 0, x + 0.05 * size, 0, '#ffffff', 0.7));
   ctx.restore();
 }
+/** A cup comes in at the right edge of the picture, so many metres beside its middle, and slides for so many seconds. The eye must be able to follow it */
+const [ENTERS, SLIDES] = [1.12, 0.52];
 /** When cup i stands, and where it is before that: from the right along the sill, the last one from above, there is no place left */
 const cupTimes = (p) => ORDER.map((_, i) => mix(p.start + 0.7, p.questions + 0.12, (i / (ORDER.length - 1)) ** 0.95));
 /** How tall the question over each cup is: tall and small ones take turns, so each has its own place */
@@ -169,12 +172,12 @@ function cups(ctx, see, t, p, d) {
   const last = ORDER.length - 1;
   const list = ORDER.flatMap((kind, i) => {
     const stands = times[i];
-    const come = lin(stands - 0.42, stands, t);
+    const come = lin(stands - (i === last ? 0.42 : SLIDES), stands, t);
     if (come <= 0) return [];
     const tops = i === last;
     const hit = Math.max(0, t - (times[i + 1] ?? 1e9)); // the next one bumps into it
     const shake = 0.05 * Math.exp(-9 * hit) * Math.sin(38 * hit) * (hit > 0 ? 1 : 0);
-    const x = tops ? place(last - 1) + 0.006 : place(i) + (1.75 - place(i)) * (1 - xo(come)) + 0.03 * shake;
+    const x = tops ? place(last - 1) + 0.006 : place(i) + (ENTERS - place(i)) * (1 - come) ** 2.1 + 0.03 * shake;
     const lift = tops ? KINDS[ORDER[last - 1]].tall - 0.004 + 0.5 * (1 - s2(come)) ** 1.4 : 0;
     const tilt = tops ? 0.11 * Math.exp(-4 * Math.max(0, t - stands)) * Math.sin(13 * Math.max(0, t - stands)) + 0.03 : 0.5 * shake;
     return [{ kind, i, x, lift, tilt, stands }];

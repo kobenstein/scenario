@@ -39,7 +39,7 @@ export function landingEye(t, s) {
 }
 /** The plane: out of the dark, down, then it brakes towards us */
 export function landingPlane(t, p) {
-  const z = glide(t - p.touch, [[-2.6, 360], [-1.75, 236], [-1.2, 160], [-0.62, 82], [0, TOUCH], [0.3, 14.5], [0.62, 8], [1, 2.2], [1.4, -5.5], [2, -15]]);
+  const z = glide(t - p.touch, [[-2.6, 2600], [-2.2, 1150], [-1.75, 480], [-1.2, 186], [-0.62, 83], [0, TOUCH], [0.3, 14.5], [0.62, 8], [1, 2.2], [1.4, -5.5], [2, -15]]);
   const high = HIGH + 0.085 * Math.max(0, z - TOUCH) * smooth(TOUCH, TOUCH + 60, z) + 0.05 * Math.sin(t * 17) * smooth(p.touch, p.touch + 0.3, t);
   const settle = smooth(p.touch + 0.05, p.touch + 0.7, t);
   return { z, high, where: place({ at: [RUNWAY.x, high, z], heading: -Math.PI / 2, bank: 0.012 + 0.05 * Math.sin(t * 1.9) * (1 - settle), climb: 0.085 * (1 - settle) }) };
@@ -124,10 +124,14 @@ export function landingWorld(ctx, t, s, { see = landingEye(t, s), type: withType
     bellyMarks(c, see, where, smooth(p.touch + 0.6, p.touch + 1.1, t));
   };
   const thing = [z - 9, (c) => {
-    if (t < p.touch - 2.4) return;
+    const there = smooth(-2.24, -1.95, t - p.touch); // more than a kilometre out it comes from the dark
+    if (there <= 0) return;
     const [, foot, , deep] = see([RUNWAY.x, 0, z + 4]);
     if (deep > 12) mirrored(c, foot, 0.3 * smooth(150, 60, deep) * smooth(12, 24, deep), draw);
+    c.save();
+    c.globalAlpha *= there;
     draw(c);
+    c.restore();
     landingLights(c, see, where, t, p);
     spray(c, see, t, p, z);
   }];
@@ -162,7 +166,7 @@ export const underTheBelly = {
     landingWorld(ctx, t, s);
     const [x, y] = [W / 2, 720];
     const radius = 1500 * u ** 1.9;
-    lightOver(ctx, 'under the belly', (c) => legsWorld(c, t, timesOf(s, '5.13', '5.15')), ringOfLight(x, y, 0, radius, 60 + 0.45 * radius));
+    lightOver(ctx, 'under the belly', (c) => legsWorld(c, t, timesOf(s, '5.13', '5.15')), ringOfLight(x, y, 0, radius, Math.min(60, 2 * radius) + 0.45 * radius));
     ringGlow(ctx, x, y, radius, 90 + 0.35 * radius, '#ffb861', 0.55 * Math.sin(Math.PI * u));
     return undefined;
   },

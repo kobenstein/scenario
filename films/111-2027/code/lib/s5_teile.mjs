@@ -12,6 +12,19 @@ export const WHITES = ['#c9d2ee', '#ffffff', '#6c79b4'];
 
 /** A colour that changes in steps, so that the pictures of the grain are used again */
 export const step = (from, to, share, steps = 14) => mixHex(from, to, Math.round(clamp(share) * steps) / steps);
+/**
+ * The last thing in every picture that plays by day: the picture times itself, share 0..1. Light stays light, everything else gets deeper and stronger in colour,
+ * so that the day is as deep as the nights of this film and not pale. For pictures without transparent places; type comes after it
+ */
+export function deepen(ctx, share) {
+  if (share <= 0.004) return;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.globalAlpha *= share;
+  ctx.drawImage(ctx.canvas, 0, 0);
+  ctx.restore();
+}
 /** Moves by `way` and comes back: 0 at both ends of from … to, 1 in the middle */
 export const hump = (t, from, to) => (t <= from || t >= to ? 0 : Math.sin(Math.PI * (t - from) / (to - from)) ** 2);
 

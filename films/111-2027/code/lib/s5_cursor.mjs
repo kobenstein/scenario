@@ -107,7 +107,7 @@ const leaves = (p) => p.asking - 0.5;
 /** How brightly the cursor shines. While she types it does not blink, as cursors do */
 function blink(t, p, clip) {
   const long = 1.06;
-  const from = clip + 0.62; // it has just come out of the clip, so it is there for a moment
+  const from = clip + 0.92; // it has just come out of the clip, so it is there for a moment
   const off = (start, end) => s2(lin(start, start + 0.13, t)) * (1 - s2(lin(end - 0.13, end, t)));
   let dark = 0;
   for (let i = 0; i < 6; i++) if (from + i * long + 0.5 < p.wrote - 0.1) dark = Math.max(dark, off(from + i * long, from + i * long + 0.5));
@@ -421,7 +421,7 @@ export const clipBecomesCursor = {
     const [bx, by, k] = onWallNow([BAR.from, (BAR.top + BAR.foot) / 2], t, p); // there the cursor stands on the wall
     const x = mix(W / 2, bx, shut);
     const y = mix(H / 2, by, low);
-    const half = [Math.exp(mix(Math.log(W / 2 + 14), Math.log((k * BAR.wide) / 2), shut)), Math.exp(mix(Math.log(H / 2 + 14), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
+    const half = [Math.exp(mix(Math.log(W / 2), Math.log((k * BAR.wide) / 2), shut)), Math.exp(mix(Math.log(H / 2), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
     office(ctx, t, p, { shine: smooth(0.1, 0.95, u), bar: 0 });
     const gold = smooth(0.42, 0.94, u);
     const box = (more) => (c) => c.roundRect(x - half[0] - more, y - half[1] - more, 2 * (half[0] + more), 2 * (half[1] + more), 7);

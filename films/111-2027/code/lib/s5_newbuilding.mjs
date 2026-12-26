@@ -66,6 +66,8 @@ export function hourAt(t, p) {
   const [night, evening] = [1 - smooth(p.c + 0.3, p.building + 0.7, t), smooth(p.count + 0.15, p.tower - 0.05, t)];
   return { night, evening, last: 0, dusk: Math.max(night, 0.72 * evening), morning: smooth(p.c + 0.2, p.c + 1.1, t) * (1 - smooth(p.up, p.up + 1, t)), late: smooth(p.count + 0.1, p.stories + 0.4, t) };
 }
+/** How deep the tones of this hour are, see deepen(). At night they are deep enough by themselves */
+export const depthOf = (h) => (1 - h.night) * mix(0.86, 0.62, h.evening) * (1 - h.last);
 /** The sun: [degrees to the right, degrees above the horizon] */
 export const sunAt = (t, p) => (t < p.up + 0.5
   ? glide(t, [[p.c + 0.3, [27, -3]], [p.c + 1.4, [25, 14]], [p.up + 0.4, [21, 31]]])
@@ -194,7 +196,7 @@ function wall(ctx, see, clad, h) {
   const parts = pieces(see, [panel(from, right + 0.2, 0, whole * STOREY), panel(from, mix(from, right + 0.2, clad - whole), whole * STOREY - 0.01, (whole + 1) * STOREY)]);
   if (!parts.length) return;
   const [x0, x1] = [see([from, 0, 0])[0], see([right, 0, 0])[0]];
-  const [ground, top] = [see([0, 0, 0])[1], see([0, whole * STOREY, 0])[1]];
+  const [ground, top] = [see([0, 0, 0])[1], see([0, Math.max(0.6, clad) * STOREY, 0])[1]]; // grows evenly, or the light on the panes jumps with every storey
   beams(ctx, parts, hours(h, '#3d43a2', '#666fd4', '#5d56b2'), sh(0, ground, 0, mix(ground, top, 0.55), hours(h, '#1b2068', '#3f49aa', '#2b2a78'), 0.75), sh(x1 + 4, 0, mix(x1, x0, 0.4), 0, hours(h, '#6a72c8', '#fff0d0', '#3a3590'), 0.7), h.late > 0 && sh(x0 - 4, 0, mix(x0, x1, 0.55), 0, '#ffae86', 0.85 * h.late));
   const [panes, lamps, lines] = [[], [], []];
   const random = prng(5329);

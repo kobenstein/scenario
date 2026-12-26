@@ -218,8 +218,11 @@ function medicine(ctx, see, t, p, first) {
     mirrored(ctx, foot, 0.34 * near, (c) => ampoule(c, x, y, h, t, { shine: 0.3, turn: lean }), { from: foot });
   }
   const real = smooth(p.ready - 0.02, p.ready + 0.3, t); // the light that rises in it turns the drawing into glass
-  if (real < 1) {
+  if (real < 1) { // the drawing with its cool shine goes while the glass comes, not in one frame at the end
+    ctx.save();
+    ctx.globalAlpha *= 1 - smooth(0.45, 1, real);
     emptyAmpoule(ctx, { x, y, h, turn: 0, dark: mix(0.75, 1, lin(200, 400, h)) }, t, full);
+    ctx.restore();
   }
   if (real > 0) {
     const breath = 0.9 + 0.1 * Math.sin(t * 2.6);
@@ -306,7 +309,8 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
   field(ctx, see, t, { warm });
   const machines = smooth(p.fda - 0.35, p.fda + 0.5, t); // when we turn towards the runway, the row of the machines is already lit
   const known = smooth(p.ready + 0.06, p.fda - 0.05, t); // the light of the medicine reaches the switch
-  const board = [0, (c) => theSwitch(c, see, t, p, { months: 1 - smooth(p.fda - 0.2, p.fda + 0.25, t) })]; // it stands beside the lamps, so what comes along the runway passes in front of it or behind it
+  const months = 1 - smooth(p.fda - 0.2, p.fda + 0.25, t);
+  const board = [0, (c) => theSwitch(c, see, t, p, { months })]; // it stands beside the lamps, so what comes along the runway passes in front of it or behind it
   if (round > 0) lampRows(ctx, see, { cyan: () => machines, gold: (z) => (z < 4 ? s2(lin(0, 0.35, t - p.yes - 0.5 + 0.02 * z)) : s2(lin(z - 3, z + 9, lightAt))), paint: machines, among: known >= 1 ? [board, ...among] : among });
 
   // the wall with the valves is still there, inside the second year; it goes as the night opens behind the first one
@@ -335,12 +339,11 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
     if (split > 0) gate(ctx, [x, y], away, t, { part: [0.5, 1], glow: 0.6 });
     else gate(ctx, [x, y], away, t, { a: isYear, glow: 0.6 * isYear, wet: opened });
   }
-  if (known > 0 && known < 1) {
-    halfRing(ctx, see, { months: 1 });
+  if (known < 1 && split >= 1) {
+    halfRing(ctx, see, { months });
     const radius = 1250 * known ** 1.3;
-    lightOver(ctx, 'the switch', (c) => { c.save(); theSwitch(c, see, t, p, { arc: 0 }); c.restore(); }, ringOfLight(x, y, 0, radius, 80 + 0.4 * radius));
-    halfRing(ctx, see, { months: 1 });
-  } else if (known <= 0 && split >= 1) halfRing(ctx, see, { months: 1 });
+    if (known > 0) lightOver(ctx, 'the switch', (c) => { c.save(); theSwitch(c, see, t, p, { months }); c.restore(); }, ringOfLight(x, y, 0, radius, Math.min(80, 2 * radius) + 0.4 * radius)); // the half ring belongs to it: its knob stands in front of the months from the start
+  }
 
   // the ampoule comes from the rim of the wheel into the middle
   const settle = q4(lin(p.start - 0.02, p.a + 0.62, t));
@@ -356,7 +359,8 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
   const u = t - p.yes - 0.02;
   if (u > 0 && u < 1.5) { // copper meets copper
     const [sx, sy, k] = see(SWITCH.put([0.36, HEART[1] + 0.9, -0.72]));
-    halo(ctx, sx, sy, 3.4 * k, '#fff0c0', 0.9 * Math.exp(-3.2 * u) * smooth(0, 0.05, u), { grain: 0.2 });
+    halo(ctx, sx, sy, 2.5 * k, '#ffc65c', 0.9 * Math.exp(-3.2 * u) * smooth(0, 0.13, u), { grain: 0.25 });
+    halo(ctx, sx, sy, 0.9 * k, '#fff3cf', Math.exp(-4.4 * u) * smooth(0, 0.09, u), { grain: 0 });
     sparks(ctx, sx, sy, u, k / 215);
   }
   if (withType) text(ctx, t, p);
