@@ -1,8 +1,8 @@
 {
   "film": "AI Insiders: 2027 Will Feel Like 10 Years",
-  "konto": "A",
-  "stand": "wartet",
-  "branch": "claude/project-thread-nqphuj",
+  "konto": "B",
+  "stand": "baut",
+  "branch": "claude/project-thread-ib2j2q",
   "seit": "2026-12-26",
-  "hinweis": "Übergabe an Konto B vorbereitet, siehe docs/zweites-konto.md. Vorher muss Konto A die Modell-Sperre für den fertigen Bildcode laufen lassen."
+  "hinweis": "Von Konto B übernommen (Lino, 26.12.). Der Stand von Konto A liegt unverändert auf claude/project-thread-nqphuj. Konto A bitte nichts mehr an #111 ändern."
 }
