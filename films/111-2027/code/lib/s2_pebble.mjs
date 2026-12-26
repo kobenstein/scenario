@@ -121,7 +121,7 @@ export function clump(ctx, see, t, [x, y, z], size, n, kind, { flip = false, gus
   ctx.save();
   ctx.globalAlpha *= there;
   ctx.translate(sx, sy + 0.02 * k);
-  if (lean) ctx.rotate(lean);
+  if (lean) ctx.transform(1, 0, -Math.sin(lean), Math.cos(lean), 0, 0); // every blade goes down round its own foot, and all the feet stay where they are
   ctx.transform(flip ? -1 : 1, 0, 0.05 * gust * Math.sin(1.6 * t + 0.9 * x + z) + 0.03 * gust * Math.sin(3.7 * t + 2 * x), 1, 0, 0);
   ctx.drawImage(tallGrass(n, kind), -w / 2, -h, w, h * 1.01);
   ctx.restore();
@@ -470,66 +470,75 @@ export function placeOfPebble(ctx, t, s, { people = null, open = 0, height = -8.
   }
 }
 
-/** The tall grass right in front of the lens, in metres: where a blade stands (x to the right, z away from us), how high and how wide it is, how far it leans, how much light it gets, and whether it carries an ear */
-const TALL = () => memo('tall grass at the lens', () => {
+/** The high grass right in front of the lens, row behind row and blade beside blade, so dense that for a moment nothing else is there. Far rows first. z = metres we have to go to the row, step = metres from blade to blade */
+const ROWS = [{ z: 2.3, step: 0.034 }, { z: 1.85, step: 0.036 }, { z: 1.45, step: 0.05 }, { z: 1.1, step: 0.085 }, { z: 0.8, step: 0.13 }, { z: 0.55, step: 0.17 }];
+const HIGH = 2.05; // metres, as high as the blades are on the average
+const BLADES = () => memo('high grass at the lens', () => {
   const random = prng(2191);
-  return Array.from({ length: 128 }, (_, i) => {
-    const z = 0.42 + 2.7 * (((i * 0.618) % 1) * 0.8 + 0.2 * random());
-    const side = i % 2 ? 1 : -1;
-    return { z, x: side * (0.03 + (0.98 * z + 0.1) * random()), high: 0.56 + 0.46 * random(), wide: 0.006 + 0.01 * random(), lean: 0.34 * (random() - 0.5) + 0.05 * side, light: random(), ear: random() > 0.76, phase: 7 * random() };
-  }).sort((one, two) => two.z - one.z);
+  return ROWS.flatMap(({ z, step }) => {
+    const many = Math.ceil((2 * (0.95 * z + 0.25)) / step);
+    return Array.from({ length: many }, (_, i) => ({
+      x: (i - (many - 1) / 2) * step + 0.5 * step * (random() - 0.5), z: z + 0.16 * (random() - 0.5), high: HIGH + 0.7 * (random() - 0.5),
+      wide: 0.021 + 0.011 * random(), lean: 0.55 * (random() - 0.5), light: random(), ear: random() > 0.84, phase: 7 * random(),
+    })).sort((one, two) => two.z - one.z);
+  });
 });
-/** We sink into this grass and push through it. eyes = metres over the ground, way = metres we have gone forward, line = height of the horizon in the picture */
+const ALONG_IT = [[-0.35, 1], [0, 1], [0.22, 1], [0.44, 0.93], [0.64, 0.76], [0.82, 0.47], [0.94, 0.2], [1, 0.02]]; // share of its height, share of its width
+/** The colour of a blade by its distance: near ones are dark, behind them hangs the light of the evening. far 0..1 */
+const bladeTone = (far) => (far < 0.5 ? mixHex('#1c2270', '#474ab0', 2 * far) : mixHex('#474ab0', '#8a62b4', 2 * far - 1));
+/** We sink into this grass and push it aside. eyes = metres over the ground, way = metres we have gone forward, line = height of the horizon in the picture */
 function throughTheGrass(ctx, t, eyes, way, line) {
-  for (const { z, x, high, wide, lean, light, ear, phase } of TALL()) {
+  for (const { z, x, high, wide, lean, light, ear, phase } of BLADES()) {
     const deep = z - way;
-    const there = smooth(0.13, 0.27, deep);
-    if (there <= 0) continue;
-    const [k, aside] = [1100 / deep, Math.sign(x) * 0.17 * (1 - smooth(0.2, 0.95, deep))]; // what stands in our way bends to the side
-    const sway = lean + 0.035 * Math.sin(2.1 * t + phase) + 1.6 * aside;
-    const at = (share) => [W / 2 + k * (x + aside + sway * Math.max(0, share) ** 2.1), line + k * (eyes - high * share)];
-    if (at(1)[1] > H + 80) continue;
-    const spine = [-0.5, 0, 0.22, 0.44, 0.64, 0.82, 1].map(at);
-    if (Math.min(...spine.map(([px]) => px)) > W + 200 || Math.max(...spine.map(([px]) => px)) < -200) continue;
-    const half = k * wide * (ear ? 0.42 : 1);
-    const far = Math.round(8 * smooth(0.5, 2.4, deep)) / 8;
-    const [px, py] = spine[4];
-    ctx.save();
-    ctx.globalAlpha *= there;
-    form(ctx, limb(spine, [1, 1, 0.98, 0.84, 0.62, 0.36, ear ? 0.3 : 0.02].map((share) => Math.max(0.6, half * share)), 44), mixHex('#0e1346', '#2f3186', far), sh(px + half, py + 0.2 * half, px - 0.2 * half, py, '#070a2e', 0.75), light > 0.35 && sh(px - 1.1 * half, py - 0.2 * half, px - 0.1 * half, py, light > 0.7 ? '#e59aa0' : '#6f78d8', 0.8 * light));
-    if (ear) {
-      const [[ax, ay], [bx, by]] = [at(0.84), at(1.02)];
-      form(ctx, limb([[ax, ay], [mix(ax, bx, 0.5), mix(ay, by, 0.5)], [bx, by]], [0.8 * half, 2.3 * half, 0.5 * half], 24), mixHex('#241a5a', '#5b3f86', far), sh(ax - 2 * half, mix(ay, by, 0.5), ax + half, mix(ay, by, 0.5), '#f0a79c', 0.8));
-    }
-    ctx.restore();
+    if (deep < 0.12) continue; // by then it has been pushed out of the picture
+    const k = 1100 / deep;
+    const [tips, foot] = [0.95 * (1 - smooth(0.2, 1.3, deep)), 0.4 * (1 - smooth(0.12, 0.62, deep))]; // what stands in our way is bent to the side: first its tip, then all of it
+    const sway = lean + 0.03 * Math.sin(2.1 * t + phase);
+    const at = (share) => [W / 2 + k * (x + Math.sign(x) * (foot + tips * Math.max(0, share) ** 1.15) + sway * Math.max(0, share) ** 2.1), line + k * (eyes - high * share)];
+    if (at(1)[1] > H + 60) continue;
+    const half = k * wide * (ear ? 0.55 : 1);
+    const spine = ALONG_IT.map(([share]) => at(share));
+    const [low, high2] = [Math.min(...spine.map(([px]) => px)), Math.max(...spine.map(([px]) => px))];
+    if (low > W + 60 + half || high2 < -60 - half) continue;
+    const edge = (side) => spine.map(([px, py], i) => {
+      const [[ax, ay], [bx, by]] = [spine[Math.max(0, i - 1)], spine[Math.min(spine.length - 1, i + 1)]];
+      const long = Math.hypot(bx - ax, by - ay) || 1;
+      const w = side * half * ALONG_IT[i][1];
+      return [px - (w * (by - ay)) / long, py + (w * (bx - ax)) / long];
+    });
+    const far = Math.round(8 * lin(0.35, 2, deep)) / 8;
+    const [[lx, ly], [mx, my]] = [at(0.2), at(0.46)]; // the piece of it that stands in the middle of the picture while the grass is closed
+    const [, top] = at(1);
+    const [, root] = at(-0.1);
+    const [ax, ay] = [(half * (ly - my)) / Math.hypot(lx - mx, ly - my), (half * (mx - lx)) / Math.hypot(lx - mx, ly - my)]; // across the blade
+    form(ctx, (c) => blob(c, [...edge(-1), ...edge(1).toReversed()], { k: 0.5 }), bladeTone(far),
+      sh(mx + 1.1 * ax, my + 1.1 * ay, mx - 0.3 * ax, my - 0.3 * ay, '#0d1147', 0.75), light > 0.25 && sh(mx - 1.1 * ax, my - 1.1 * ay, mx - 0.02 * ax, my - 0.02 * ay, light > 0.6 ? '#ffb3a4' : '#8f97f0', 0.4 + 0.55 * light),
+      sh(0, root, 0, mix(root, top, 0.42), '#10154f', 0.85), sh(0, top, 0, mix(top, root, 0.5), '#f09aa0', 0.45 * far));
+    if (!ear) continue;
+    const [[ex, ey], [tx, ty]] = [at(0.8), at(1.03)];
+    form(ctx, limb([[ex, ey], [mix(ex, tx, 0.5), mix(ey, ty, 0.5)], [tx, ty]], [0.7 * half, 2.1 * half, 0.4 * half], 20), mixHex('#37266e', '#8a5aa6', far), sh(ex - 2 * half, mix(ey, ty, 0.5), ex + half, mix(ey, ty, 0.5), '#ffbda6', 0.85));
   }
 }
-/** What stands between the blades in the middle of the grass: the last of the evening, low over the ground. line = height of the horizon, a = 0..1 how much of it there is */
-function duskInTheGrass(ctx, line, a) {
-  if (a <= 0) return;
-  ctx.save();
-  ctx.globalAlpha *= a;
-  form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), '#161a5c', sh(0, line, 0, line - 720, '#7b4589', 0.95, 1.5), sh(0, line, 0, line - 300, '#d68792', 0.62, 1.8), sh(0, line + 150, 0, line - 10, '#1a1c62', 1, 1.2));
-  ctx.globalAlpha *= smooth(0.45, 0.95, a); // the hard edge of the ground goes before your legs come
-  form(ctx, (c) => c.rect(-60, line, W + 120, H), '#1a1c62', sh(0, H, 0, line, '#0d1144', 0.9, 1.4));
-  ctx.restore();
-}
-/** 2.18 → 2.19: beside the lever the camera sinks to the ground, into the grass that has grown there. We push through between the blades, and behind them a pebble lies in front of your foot */
+const COVERED = 0.44; // now there is nothing but grass, and the place behind it is another one
+/** 2.18 → 2.19: beside the lever the camera sinks to the ground, and the grass that has grown there closes in front of it. We push it aside with both hands, and behind it a pebble lies in front of your foot */
 export const downToThePebble = {
   k: 'fn',
   lead: 0.3,
-  dur: 1.02,
+  dur: 1.08,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    if (u < 0.5) {
+    const eyes = mix(3.4, 0.36, s2(lin(0, 0.48, u)));
+    const way = 2.62 * s2(lin(0.12, 0.98, u));
+    const line = mix(620, 700, smooth(0.2, 0.6, u));
+    if (u < COVERED) {
       const from = lensAtTheLever(t, s);
       const down = smooth(0, 0.62, u);
       juneFirst(ctx, t, s, { see: eye({ at: [from.at[0] + 0.1 * down, mix(from.at[1], 0.42, down), from.at[2] + 0.35 * down], yaw: from.yaw + 0.04 * down, pitch: from.pitch + 0.05 * down, f: from.f }), word: 1 - smooth(0.02, 0.3, u) });
+      const inside = line + (1100 / (ROWS[0].z + 0.1 - way)) * (eyes - 0.5 * HIGH); // up to here one cannot look between the blades of the last row
+      if (inside < H) form(ctx, (c) => c.rect(-60, inside, W + 120, H + 60 - inside), '#23256f', sh(0, H, 0, inside, '#0d1148', 0.9));
     } else after(ctx);
-    const line = mix(620, 780, smooth(0.22, 0.6, u));
-    duskInTheGrass(ctx, line, u < 0.5 ? smooth(0.2, 0.48, u) : 1 - smooth(0.52, 0.86, u));
-    throughTheGrass(ctx, t, mix(2.3, 0.34, smooth(0, 0.46, u)), 3.05 * s2(lin(0.22, 1.03, u)), line);
+    throughTheGrass(ctx, t, eyes, way, line);
     return undefined;
   },
 };

@@ -77,8 +77,10 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.17 · yes * | +0.00 | 4:48.66 | YES. Der Klang steht offen und darf atmen | überall | 1,0 |
 | 2.18 · The | +0.00 | 4:49.71 | Wir gehen rückwärts die Reihe entlang, die Lampen ziehen als leise warme Töne vorbei | links | 1,7 |
 | 2.18 · June | -0.12 | 4:51.48 | Das Schild am Hebel leuchtet auf, Blech | rechts | 0,3 |
+| 2.18 · could | +0.06 | 4:52.56 | Auf der Tafel geht das Licht hinter YES aus und mit „no“ hinter NO an: zwei alte Relais | rechts oben, dann rechts unten | 0,5 |
 | 2.18 · no * | -0.08 | 4:52.85 | Der große Hebel zittert an NO und bleibt waagerecht stehen: schweres Kupfer, das nicht fällt | rechts | 0,7 |
-| 2.19 · It's | -0.30 | 4:53.66 | Wir sinken ins hohe Gras, Halme streifen die Kamera | überall, nah | 1,0 |
+| 2.19 · It's | -0.30 | 4:53.66 | Wir sinken ins hohe Gras, es schließt sich ganz dicht vor uns (4:54.1): feste Halme, dicht an den Ohren | unten nach überall, sehr nah | 0,5 |
+| 2.19 · hard | +0.10 | 4:54.20 | Wir schieben es mit beiden Händen auseinander, dahinter ist es wieder weit und still | Mitte nach links und rechts | 0,45 |
 | 2.19 · angry * | -0.03 | 4:54.98 | Der Schuh trifft den Kiesel, Sand spritzt | links unten, nah | 0,25 |
 | 2.19 · angry | +0.31 | 4:55.32 | Er prallt vom Tower ab, Beton, klein | rechts | 0,4 |
 | 2.19 · that | +0.03 | 4:55.61 | Drei Sprünge zurück zu uns | rechts nach Mitte | 0,5 |

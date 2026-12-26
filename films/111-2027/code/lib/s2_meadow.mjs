@@ -1,7 +1,7 @@
 // 2.31 to 2.34 · A meadow, seen straight from above. In it a round bare spot: here a weed was pulled out. The machine hovers over the earth, sends its rings across it and finds nothing.
 // Summer, snow, summer, snow pass over the spot, and the grass closes it. Then the camera sinks to the side, and there sits the woman in the white coat, who has watched it all the time. At last the light turns grey, and sheets of paper come down.
 // Real space in metres: the spot lies round [0, 0, 0], x to the right, z away from us in the view from the side, which is up in the view from above. The sun stands on the right.
-import { art, blob, canvas, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, plate, prng, rgba, sh, soft, trace, type, W, withUnit, words } from '../../../../bausatz/index.mjs';
+import { art, blob, canvas, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, plate, prng, rgba, sh, soft, spline, trace, type, W, withUnit, words } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { spin } from './machine.mjs';
 import { smooth, timesOf } from './passage.mjs';
@@ -73,16 +73,41 @@ const earth = () => art('bare earth where the weed was', 720, 720, (c) => {
     c.fill();
     form(c, (q) => blob(q, lump, { k: 0.5 }), mixHex('#4d2e63', '#6b4272', seed), sh(x + r, y - 0.4 * r, x - 0.5 * r, y + 0.2 * r, '#b57a86', 0.75), sh(x - r, y + 0.5 * r, x, y, '#2a163f', 0.8));
   }
-  // the hole where the root came out
-  form(c, (q) => blob(q, [[-8, -56], [40, -44], [58, -4], [38, 44], [-12, 54], [-52, 34], [-60, -10], [-42, -46]], { k: 0.5 }), '#5a3868', sh(60, -30, -30, 20, '#b57a86', 0.6));
-  form(c, (q) => blob(q, [[-6, -40], [30, -32], [42, 0], [26, 32], [-10, 38], [-38, 22], [-42, -10], [-30, -34]], { k: 0.5 }), '#0f0826', sh(-44, 10, 6, 0, '#4b2c5e', 0.9));
+  // where the root came out the earth is heaped up and torn open
+  const heap = Array.from({ length: 15 }, (_, i) => { const a = (i / 15) * TURN; const r = 112 + 20 * Math.sin(3 * a + 1) + 13 * Math.sin(7 * a + 2); return [r * Math.cos(a), 0.94 * r * Math.sin(a)]; });
+  form(c, (q) => blob(q, heap.map(([x, y]) => [x - 13, y + 8]), { k: 0.5 }), rgba('#140a2c', 0.55));
+  form(c, (q) => blob(q, heap, { k: 0.5 }), '#4a2a5e', sh(126, -44, 26, 0, '#b57a86', 0.75, 1.4), sh(-124, 50, -34, 6, '#1f1036', 0.85, 1.3));
+  for (const [a, from, to, thick] of [[0.35, 40, 104, 7], [1.5, 40, 92, 5], [2.5, 44, 112, 8], [3.7, 42, 96, 5], [4.6, 40, 108, 7], [5.6, 42, 88, 5]]) { // cracks run out of the hole
+    const at = (r, aside) => [r * Math.cos(a) - aside * Math.sin(a), 0.94 * r * Math.sin(a) + aside * Math.cos(a)];
+    form(c, limb([at(from, 0), at(mix(from, to, 0.45), 9), at(mix(from, to, 0.7), -5), at(to, 3)], [thick, 0.6 * thick, 0.4 * thick, 0.6], 12), '#1c0e34');
+  }
+  const hole = [[-10, -62, 1], [16, -48], [48, -52, 1], [50, -18], [66, 6, 1], [40, 26], [34, 58, 1], [2, 46], [-34, 60, 1], [-44, 26], [-66, 10, 1], [-50, -18], [-48, -46, 1], [-26, -44]];
+  form(c, (q) => blob(q, hole, { k: 0.4 }), '#0c0620', sh(-66, 14, -8, 2, '#7a4a72', 0.95, 1.2), (q) => { // fine roots have stayed in its wall
+    for (const [x, y, dx, dy] of [[-54, -14, 38, 20], [-48, 26, 34, -8], [-20, 52, 14, -34], [-30, -46, 22, 26]]) form(q, limb([[x, y], [x + 0.5 * dx + 5, y + 0.5 * dy - 5], [x + dx, y + dy]], [3.4, 2.2, 0.7], 10), '#b98390');
+  });
 }, 1.3);
-/** One leaf of the weed from (0, 0) to the right, with teeth like a dandelion's */
-const toothed = (long, wide) => {
-  const side = (way) => Array.from({ length: 11 }, (_, i) => { const u = (i + 1) / 12; const high = wide * Math.sin(Math.PI * u ** 0.75) * (i % 2 ? 1 : 0.42); return [long * (u - (i % 2 ? 0.05 : 0)), way * high]; });
-  return [[0, 3], ...side(1), [long, 0], ...side(-1).reverse(), [0, -3]];
-};
-const weed = () => art('weed that was pulled out', 620, 420, (c) => { // its neck at (300, 210), the root to the left
+/** One leaf of the weed: way = points from its foot to its tip, wide = half its width, with thorns like a thistle's. The half that is turned to the sun is lighter */
+function thornyLeaf(c, way, wide, [dark, body, lit]) {
+  const spine = spline(way, 14);
+  const side = (hand) => spine.slice(1, -1).map(([x, y], n) => {
+    const [[ax, ay], [bx, by]] = [spine[n], spine[n + 2]];
+    const long = Math.hypot(bx - ax, by - ay);
+    const [u, thorn] = [(n + 1) / 14, n % 2 === 0];
+    const out = hand * wide * Math.sin(Math.PI * u ** 0.7) ** 0.8 * (thorn ? 1 : 0.4);
+    const ahead = thorn ? 0.42 * wide * (1 - 0.5 * u) : 0;
+    return [x + (ahead * (bx - ax) - out * (by - ay)) / long, y + (ahead * (by - ay) + out * (bx - ax)) / long];
+  });
+  const [one, two] = [side(1), side(-1)];
+  const low = (points) => points.reduce((sum, [, y]) => sum + y, 0);
+  const sunny = low(one) > low(two) ? one : two;
+  const [top, bottom] = [Math.min(...one.map(([, y]) => y), ...two.map(([, y]) => y)), Math.max(...one.map(([, y]) => y), ...two.map(([, y]) => y))];
+  form(c, [spine[0], ...one, spine.at(-1), ...two.toReversed()], body, sh(0, top - 4, 0, mix(top, bottom, 0.7), dark, 0.9));
+  form(c, [...spine, ...sunny.toReversed()], lit, sh(0, top - 4, 0, mix(top, bottom, 0.8), body, 0.85), sh(...spine[0], ...spine[5], dark, 0.6));
+  form(c, limb(spine, [3.6, 2.6, 1.6, 0.6], 16), '#d3b0e4');
+}
+const THISTLE = [['#1f1148', '#3f2a80', '#6b4ab0'], ['#251551', '#4a3192', '#8a62c6']];
+/** A thistle, pulled out with its root: the leaves already hang, and there is still earth on the root */
+const weed = () => art('weed that was pulled out', 620, 420, (c) => { // its neck at (300, 210), the root to the left. On the meadow it is turned so that the sun stands below it here
   c.translate(300, 210);
   const random = prng(2312);
   const root = [[6, 0], [-70, 10], [-150, -8], [-214, 16], [-262, 4]];
@@ -92,16 +117,27 @@ const weed = () => art('weed that was pulled out', 620, 420, (c) => { // its nec
     const way = i % 2 ? 1 : -1;
     form(c, limb([[x, y], [x - 26 - 20 * random(), y + way * (22 + 18 * random())], [x - 58 - 40 * random(), y + way * (30 + 34 * random())]], [4.4, 2.6, 0.8], 14), '#a87283');
   }
-  form(c, limb(root, [23, 19, 12, 6, 1.6], 40), '#b98390', sh(0, 26, 0, -6, '#5b3264', 0.85), sh(0, -24, 0, 0, '#ffd2ac', 0.8));
-  for (let i = 0; i < 12; i++) form(c, (q) => q.ellipse(mix(-10, -190, random()), 8 + 12 * (random() - 0.5) * 2, 5 + 7 * random(), 4 + 5 * random(), random() * 3, 0, TURN), '#3a2050', sh(20, -20, -20, 10, '#7d4c78', 0.6));
-  for (const [angle, long, wide, tone] of [[-1.25, 170, 25, 0], [1.2, 180, 26, 0], [-0.9, 220, 29, 1], [0.86, 214, 28, 0], [-0.52, 246, 31, 1], [0.5, 250, 32, 1], [-0.16, 262, 33, 2], [0.18, 236, 30, 2]]) {
-    c.save();
-    c.rotate(angle);
-    form(c, toothed(long, wide), ['#3e2374', '#4c2c86', '#5d3799'][tone], sh(0, wide, 0, -0.4 * wide, '#22124c', 0.85), sh(0, -wide, 0, 0.1 * wide, '#b27cd0', 0.8));
-    form(c, limb([[4, 0], [0.5 * long, 2], [0.94 * long, 0]], [4, 2.6, 0.8], 16), '#c9a3dc');
-    c.restore();
+  form(c, limb(root, [24, 20, 12, 6, 1.6], 40), '#b98390', sh(0, -26, 0, 8, '#4f2a5c', 0.9), sh(0, 26, 0, 2, '#ffd2ac', 0.85));
+  for (const x of [-34, -62, -96, -128, -164]) form(c, limb([[x + 5, -20 * (1 + x / 260)], [x - 3, 2], [x + 4, 20 * (1 + x / 260)]], [0.8, 2, 0.8], 10), rgba('#5b3264', 0.7)); // rings round the root
+  for (let i = 0; i < 13; i++) { // clods of earth hang on it, on both sides
+    const [x, r] = [mix(-6, -205, (i + random()) / 13), 6 + 9 * random()];
+    const y = (i % 2 ? 1 : -1) * (15 * (1 + x / 330) + 0.3 * r);
+    const lump = Array.from({ length: 7 }, (_, n) => { const a = (n / 7) * TURN; const own = r * (0.8 + 0.3 * random()); return [x + own * Math.cos(a), y + 0.85 * own * Math.sin(a)]; });
+    form(c, (q) => blob(q, lump, { k: 0.45 }), '#4b2b5a', sh(x, y - r, x, y + 0.2 * r, '#1f1036', 0.9), sh(x, y + r, x, y, '#c08a8c', 0.75));
   }
-  form(c, (q) => q.ellipse(4, 0, 20, 23, 0, 0, TURN), '#8b5aa8', sh(20, -20, -16, 12, '#e3b7d8', 0.8));
+  // the leaves at its foot have fallen to both sides, the ones on the stem hang
+  thornyLeaf(c, [[2, -8], [34, -74], [26, -138], [-26, -186]], 39, THISTLE[0]);
+  thornyLeaf(c, [[2, 8], [40, 76], [34, 142], [-12, 192]], 41, THISTLE[1]);
+  thornyLeaf(c, [[10, -6], [72, -62], [118, -112], [186, -134]], 38, THISTLE[0]);
+  thornyLeaf(c, [[10, 6], [82, 62], [136, 112], [204, 126]], 41, THISTLE[1]);
+  form(c, limb([[-8, 0], [80, -10], [160, 8], [228, -6]], [14, 10, 8, 7], 30), '#6a4aa6', sh(0, -16, 0, 6, '#2a1758', 0.9), sh(0, 18, 0, 2, '#d3a8e0', 0.8));
+  thornyLeaf(c, [[92, -10], [138, -46], [186, -56], [226, -84]], 24, THISTLE[0]);
+  thornyLeaf(c, [[128, 4], [168, 44], [222, 50], [262, 80]], 25, THISTLE[1]);
+  // its flower
+  const fan = Array.from({ length: 34 }, (_, i) => ({ a: 1.5 * ((i * 0.618) % 1) - 0.75, long: 46 + 22 * random(), pick: random() }));
+  for (const { a, long, pick } of fan) form(c, limb([[246 + 10 * Math.cos(a), -8 + 17 * Math.sin(a)], [246 + 0.6 * long * Math.cos(a), -8 + 0.62 * long * Math.sin(a)], [246 + long * Math.cos(0.86 * a), -8 + long * Math.sin(0.86 * a)]], [3.6, 3.2, 1.6], 8), pick < 0.3 ? '#8d3f9e' : pick < 0.72 ? '#cf62b4' : '#ffa6cf');
+  form(c, (q) => blob(q, [[222, -30, 1], [250, -34], [268, -8], [250, 20], [222, 14, 1], [212, -8]], { k: 0.5 }), '#54379a', sh(0, -36, 0, 4, '#22124c', 0.9), sh(0, 24, 0, 0, '#b88ade', 0.8));
+  for (const [x, y] of [[226, -22], [226, -6], [226, 8], [240, -16], [240, 0]]) form(c, limb([[x, y - 5], [x + 10, y], [x, y + 5]], [0.6, 1.8, 0.6], 8), rgba('#22124c', 0.7)); // its scales
 }, 1.4);
 
 // ── the grass ──
@@ -291,8 +327,8 @@ function season(ctx, see, t, q, n, horizon, options = {}) {
     if (!low) for (const [, draw] of flowers) draw();
     if (n === 0) {
       onTheGround(ctx, see, [-1.36, -0.94], 2.42, (c) => { // its shadow and the weed itself
-        c.globalAlpha *= 0.42;
-        c.drawImage(weedShadow(), -300 - 26, -210 + 14, 620, 420);
+        c.globalAlpha *= 0.55;
+        c.drawImage(weedShadow(), -300 + 8, -210 - 24, 620, 420); // away from the sun, like all the others
       });
       onTheGround(ctx, see, [-1.36, -0.94], 2.42, (c) => c.drawImage(weed(), -300, -210, 620, 420));
     }
@@ -349,14 +385,18 @@ function rings(ctx, see, t, q, foot) {
     const r = mix(0.1, 1.05, 1 - (1 - u) ** 1.7);
     const a = smooth(0, 0.12, u) * (1 - smooth(0.6, 1, u));
     const hoop = (wide) => (c) => { for (const [size, way] of [[r + wide, 1], [Math.max(0.01, r - wide), -1]]) { for (let i = 0; i <= 60; i++) { const angle = way * (i / 60) * TURN; const [x, y] = see([foot[0] + size * Math.cos(angle), 0, foot[1] + size * Math.sin(angle)]); if (i) c.lineTo(x, y); else c.moveTo(x, y); } c.closePath(); } };
-    ctx.save();
-    ctx.beginPath();
-    spotShape(see, spotAt(t, q) * 1.03)(ctx);
-    ctx.clip();
-    form(ctx, hoop(0.085), rgba('#37bde0', 0.2 * a));
-    form(ctx, hoop(0.045), rgba('#5fd2ee', 0.34 * a));
-    form(ctx, hoop(0.013), rgba('#dcfbff', 0.9 * a));
-    ctx.restore();
+    const spot = spotShape(see, spotAt(t, q) * 1.03);
+    for (const [bare, share] of [[true, 1], [false, 0.36]]) { // on the earth it is bright, and in the grass round it only a glimmer goes on
+      ctx.save();
+      ctx.beginPath();
+      if (!bare) ctx.rect(-60, -60, W + 120, H + 120);
+      spot(ctx);
+      ctx.clip(bare ? 'nonzero' : 'evenodd');
+      form(ctx, hoop(0.085), rgba('#37bde0', 0.2 * a * share));
+      form(ctx, hoop(0.045), rgba('#5fd2ee', 0.34 * a * share));
+      form(ctx, hoop(0.013), rgba('#dcfbff', 0.9 * a * share));
+      ctx.restore();
+    }
   }
 }
 

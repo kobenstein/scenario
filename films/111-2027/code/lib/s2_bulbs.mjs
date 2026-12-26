@@ -482,6 +482,7 @@ export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
   const see = other ?? camera(t, p);
   const tells = smooth(p.june - 0.12, p.june + 0.12, t) * (1 - smooth(p.june + 0.5, p.june + 1.1, t));
   const refuses = smooth(p.no - 0.1, p.no + 0.1, t) * (1 - 0.6 * smooth(p.no + 0.5, p.no + 1, t));
+  const hopes = 0.9 * (1 - smooth(p.could + 0.06, p.no, t)); // the light of YES is still there, and with "no" it has gone over to the other word
   const tremble = lin(p.no - 0.08, p.no + 0.7, t);
   const angle = -0.075 * Math.sin(Math.PI * Math.min(1, 1.6 * tremble)) + 0.03 * (1 - tremble) * Math.sin(46 * (t - p.no)) * (tremble > 0 ? 1 : 0);
   answerPicture(ctx, t, s, {
@@ -491,7 +492,7 @@ export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
       among: (c) => {
         const [x, , k, deep] = see(LEVER.put([0, 0, 0]));
         if (deep < 1 || x > W + 2 * k) return;
-        lever(c, see, LEVER, { angle, no: 0.85 * refuses, date: 1, dateText: ['BY', 'JUNE 28'], t });
+        lever(c, see, LEVER, { angle, yes: hopes, no: 0.85 * refuses, date: 1, dateText: ['BY', 'JUNE 28'], t });
         stonesAtNight(c, see);
         const [px, py] = see(LEVER.put([0, 2.07, 0.58]));
         halo(c, px, py, 1.5 * k, '#ffb350', 0.75 * tells, { grain: 0.2 });

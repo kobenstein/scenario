@@ -308,7 +308,8 @@ export const sheetLandsHere = {
   },
 };
 
-/** 2.35 → the real pictures: the light on the sheet gets brighter and wider, and in it stands the man himself, from the front */
+const HIM = [690, 430]; // where he stands at the beginning of the real film, px
+/** 2.35 → the real pictures: the light on the sheet grows to a disc of nothing but light. Out of its brightness the real film comes up, with the man himself in the middle, from the front, and the disc opens over the hall */
 export const coneOpens = {
   k: 'fn',
   lead: 0.62,
@@ -322,35 +323,32 @@ export const coneOpens = {
     const near = smooth(0, 0.9, u);
     const size = 1 + 1.3 * near ** 2;
     const [nx, ny] = [mix(x, 960, near), mix(y, 540, near)];
-    if (u < 0.9) through(ctx, { x, y, r: 100 }, { x: nx, y: ny, r: 100 * size }, before);
-    const open = smooth(0.06, 0.98, u);
-    const [rx, ry] = [mix(70, 1560, open ** 1.7), mix(48, 1120, open ** 1.6)];
+    if (u < 0.92) through(ctx, { x, y, r: 100 }, { x: nx, y: ny, r: 100 * size }, before);
+    const open = smooth(0, 0.98, u);
+    const [rx, ry] = [mix(60, 1500, open ** 1.5), mix(42, 1080, open ** 1.42)];
+    halo(ctx, nx, ny, 1.75 * rx, '#ffc470', 0.95 * smooth(0, 0.2, u) * (1 - smooth(0.6, 0.92, u)), { flat: ry / rx, grain: 0.25 }); // it shines on the hall, never on the film
     const [picture, c] = memo('the film in the cone', () => canvas(W, H));
     c.reset();
-    c.save();
-    const shown = clamp(Math.max(rx / (0.86 * 960), ry / (0.86 * 540)), 0.3, 1); // the film always fills the light, so none of its edges can be seen
-    const share = 1 - smooth(0.78, 1, shown);
-    c.translate(mix(960, nx, share), mix(540, ny, share));
-    c.scale(shown, shown);
-    c.translate(-W / 2, -H / 2);
-    clip(c);
-    c.restore();
-    c.fillStyle = rgba('#fff0cc', 1 - smooth(0.16, 0.62, u));
+    if (u > 0.26) { // the film always fills the disc, so none of its edges can be seen
+      const share = 1 - smooth(0.36, 0.92, u);
+      const [px, py] = [mix(HIM[0], nx, share), mix(HIM[1], ny, share)];
+      const fill = Math.max(0.36, (px - Math.max(0, nx - rx)) / HIM[0], (Math.min(W, nx + rx) - px) / (W - HIM[0]), (py - Math.max(0, ny - ry)) / HIM[1], (Math.min(H, ny + ry) - py) / (H - HIM[1]));
+      through(c, { x: HIM[0], y: HIM[1], r: 100 }, { x: px, y: py, r: 100 * fill }, clip);
+    }
+    c.fillStyle = rgba('#fff0cc', 1 - smooth(0.28, 0.62, u));
     c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'destination-in';
     c.translate(nx, ny);
     c.scale(1, ry / rx);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx);
-    const soft = mix(0.35, 0.86, open);
-    g.addColorStop(0, '#000');
-    g.addColorStop(soft, '#000');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    c.fillStyle = g;
+    const edge = c.createRadialGradient(0, 0, 0, 0, 0, rx);
+    const firm = mix(0.3, 0.93, smooth(0, 0.42, u)); // up to here it is all there: at first it is only a glow on the paper, then a disc
+    for (const [at, a] of [[0, 1], [firm, 1], [mix(firm, 1, 0.5), 0.5], [1, 0]]) edge.addColorStop(at, `rgba(0,0,0,${a})`);
+    c.fillStyle = edge;
     c.fillRect(-4000, -4000, 8000, 8000);
     ctx.save();
-    ctx.globalAlpha *= smooth(0, 0.14, u);
+    ctx.globalAlpha *= smooth(0, 0.16, u);
     ctx.drawImage(picture, 0, 0);
     ctx.restore();
-    halo(ctx, nx, ny, rx * 1.5, '#ffc470', 0.85 * smooth(0, 0.18, u) * (1 - smooth(0.4, 0.85, u)), { flat: ry / rx, grain: 0.1 });
+    return undefined;
   },
 };
