@@ -6,15 +6,17 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 
 | Zeile · Wort | Versatz s | Filmzeit | Was klingt | Wo im Bild | Dauer s |
 |---|---|---|---|---|---|
-| 2.01 · Take * | -1.40 | 3:41.00 | Harter Schnitt aus der Werbung mitten in den Himmel: Neun Lichter ziehen dicht vor uns ihre Runden, ein tiefer Chor aus Triebwerken, jedes zieht einmal vorbei | rundherum, Mitte | 1,5 |
-| 2.01 · Take | -1.05 | 3:41.35 | Dein Arm kommt ins Bild, dicker Stoff | rechts unten nach Mitte, nah | 1,1 |
+| 2.01 · Take * | -1.40 | 3:41.00 | Harter Schnitt aus der Werbung an den Tower aus Station 1, hinter dem Glas schläft er noch: Wir fliegen daran hinauf mitten in die neun Lichter, Wind, der Chor aus Triebwerken kommt von oben und ist dann rund um uns | Mitte, unten nach oben, dann rundherum | 1,5 |
+| 2.01 · Take | -0.60 | 3:41.80 | Dein Arm kommt ins Bild, dicker Stoff | rechts unten nach Mitte, nah | 0,7 |
 | 2.01 · Take * | +0.12 | 3:42.52 | Die Hand schließt sich um das Heck: Blech wie bei einem Modellflugzeug, und das Triebwerk wird unter den Fingern leise | Mitte, nah | 0,4 |
 | 2.01 · Take | +0.22 | 3:42.62 | Es löst sich aus dem Ring, der Ring atmet aus, die anderen acht kreisen weiter | Mitte | 0,9 |
 | 2.01 · cancer | +0.02 | 3:43.34 | Zwei Klappen am Bauch gleiten auf, darin ein warmer Glaston | Mitte, nah | 0,6 |
-| 2.02 · A | -0.32 | 3:44.67 | Das goldene Licht wächst und ist die Lampe beim Hautarzt: ein kleiner stiller Raum, eine Uhr weit weg | Mitte nach überall | 1,1 |
-| 2.02 · reads | -0.24 | 3:45.34 | Die Lupe schwenkt am Gelenk über die Schulter, die Scheibe darin summt ganz leise | links oben nach Mitte | 0,7 |
-| 2.02 · tumor * | +0.06 | 3:46.08 | Acht Zeichen werden lesbar, alle 0,18 s ein trockener kleiner Tick | Mitte | 1,4 |
-| 2.02 · person | +0.20 | 3:47.70 | Ein Papierband läuft aus der Lupe, trocken, schnell | Mitte nach rechts | 1,4 |
+| 2.02 · A | -0.32 | 3:44.67 | Das goldene Licht wächst und ist ein runder Lichtkreis auf nackter Haut: ganz nah, ganz still, ein Atem | Mitte nach überall | 1,1 |
+| 2.02 · reads | -0.05 | 3:45.53 | Ein heller Strich streicht über den Lichtkreis, ein leises Surren wie ein Lesegerät; bei 3:46.09 ein zweites Mal | links nach rechts | 0,6 |
+| 2.02 · reads | +0.12 | 3:45.70 | Vier Zeichen werden lesbar, alle 0,085 s ein trockener kleiner Tick | Mitte | 0,3 |
+| 2.02 · tumor * | +0.24 | 3:46.26 | Vier weitere Zeichen, dieselben Ticks | Mitte | 0,3 |
+| 2.02 · one | -0.12 | 3:46.66 | Wir gehen zurück und sehen den ganzen Menschen: ein kleiner stiller Raum beim Hautarzt, die Lampe mit den Schaufeln summt ganz leise | Mitte nach überall, Lampe links oben | 1,1 |
+| 2.02 · person | +0.25 | 3:47.75 | Ein Papierband läuft aus dem dunklen Fleck, trocken, schnell | Mitte nach rechts | 1,4 |
 | 2.03 · writes | -0.12 | 3:49.02 | Das Band wickelt sich um das leere Glas, Papier an Glas | Mitte | 1,3 |
 | 2.03 · recipe | -0.40 | 3:49.17 | Die Ampulle füllt sich, der Ton steigt wie in einer Flasche | Mitte | 1,2 |
 | 2.03 · vaccine | +0.10 | 3:50.43 | Das Band weht weg | rechts oben | 0,5 |
@@ -50,22 +52,22 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.10 · somebody * | -0.36 | 4:15.62 | Dritte Drehung bis zum Anschlag: klein und fest | Mitte, sehr nah | 0,4 |
 | 2.10 · somebody | +0.12 | 4:16.10 | Die Hand lässt los, wir gehen rückwärts durch trockenes Gras | Mitte nach überall | 1,4 |
 | 2.10 · find | +0.20 | 4:16.97 | Er hebt die nächste Birne aus der Kiste ins letzte Licht, Glas an Glas | rechts der Mitte | 0,6 |
-| 2.11 · Dr. | -0.36 | 4:18.52 | Der Abend geht aus bis auf das Licht hinter der Birne, dann ein langer Flur mit leiser Lüftung | überall zur Mitte | 1,2 |
-| 2.11 · Jeffrey | +0.10 | 4:19.30 | Fünf ruhige Schritte auf Linoleum | rechts nach Mitte | 2,7 |
-| 2.11 · studies | +0.94 | 4:21.95 | Wir gehen hinter die Filmkamera, ein kleines Surren | links nach Mitte | 1,3 |
-| 2.11 · told | -0.13 | 4:22.11 | Er zupft an seiner Fliege, Stoff | Mitte | 0,4 |
-| 2.11 · hospital | -0.08 | 4:23.28 | Er dreht sich langsam zu uns um, Sohlen auf Linoleum | Mitte | 0,65 |
-| 2.11 · hospital | +0.48 | 4:23.84 | Er setzt sich, der Stuhl knarrt | Mitte | 0,65 |
-| 2.11 · waiting | +0.27 | 4:24.88 | Der Sucher wird scharf und geht auf: Aus dem kleinen Lautsprecher wird der echte Raum | Mitte nach überall | 1,7 |
+| 2.11 · Dr. | -0.36 | 4:18.52 | Wir gehen rückwärts durch ein Fenster, der Abend bleibt draußen: ein langer Flur mit leiser Lüftung | überall zur Mitte | 1,3 |
+| 2.11 · Jeffrey | -0.02 | 4:19.18 | Sieben ruhige Schritte auf Linoleum | rechts nach Mitte | 2,8 |
+| 2.11 · told | -0.24 | 4:22.00 | Er setzt sich mit dem Rücken zu uns, der Stuhl knarrt | Mitte | 0,7 |
+| 2.11 · told | -0.10 | 4:22.14 | Das kleine Licht an der Filmkamera geht an, ein leises Surren beginnt | Mitte | 0,3 |
+| 2.11 · waiting | +0.27 | 4:24.88 | Der Monitor wird scharf und geht auf: Aus dem kleinen Lautsprecher wird der echte Raum | Mitte rechts nach überall | 1,7 |
 | 2.12 · Clip | +0.00 | 4:26.20 | Echter Film bis 4:33.39: nur der Originalton, sonst nichts | überall | 7,2 |
-| 2.13 · He | -0.88 | 4:33.41 | Der Film schrumpft in den Sucher zurück: Der Ton wird blechern und ist weg, der Flur ist leer | überall zur Mitte | 1,2 |
-| 2.13 · hear * | +0.02 | 4:35.11 | Das Licht im Sucher geht aus, ein kleiner Schalter, danach fast nichts | Mitte | 0,3 |
-| 2.14 · Dr. | -0.55 | 4:35.70 | Das dunkle Glas kommt auf uns zu, die Lüftung bleibt zurück | Mitte | 1,1 |
-| 2.14 · cancer | -0.02 | 4:37.21 | Fingerspitzen an kaltem Glas, sehr leise | Mitte rechts | 0,3 |
-| 2.14 · himself | +0.49 | 4:38.10 | Die Hand sinkt, ein Atemzug | Mitte | 0,5 |
-| 2.15 · He | -0.30 | 4:38.46 | Hinter der Scheibe wird es Abend: Gras, Grillen | Mitte nach überall | 1,2 |
-| 2.15 · until | +0.00 | 4:39.21 | Birne um Birne wird eingedreht, immer weiter weg und dichter (4:39.2, 4:39.8, 4:40.3, 4:40.8, dann nur noch ein feines Klirren) | links nach fern | 2,4 |
-| 2.15 · August | +0.04 | 4:41.74 | Die Sonne ist weg, die Schritte sind weg, zuletzt hören auch die Grillen auf. Nur die Kiste steht noch da | Mitte | 1,0 |
+| 2.13 · He | -0.88 | 4:33.41 | Der Film schrumpft in den Monitor zurück: Der Ton wird blechern, der Flur ist leer | überall zur Mitte | 1,2 |
+| 2.13 · never | +0.00 | 4:34.34 | Der Monitor geht aus, ein kleiner Schalter | rechts der Mitte | 0,2 |
+| 2.13 · hear * | +0.02 | 4:35.11 | Die Kugellampe geht aus, ein Glühdraht knistert noch einmal, danach fast nichts | oben Mitte | 0,3 |
+| 2.14 · Dr. | -0.80 | 4:35.45 | Wir gehen an der Filmkamera vorbei auf ihn zu, die Lüftung bleibt zurück | rechts vorbei, dann Mitte | 1,4 |
+| 2.14 · cancer | +0.04 | 4:37.27 | Er zieht den weißen Kittel über die Schultern, weicher Stoff | links der Mitte, nah | 0,8 |
+| 2.14 · himself | +0.49 | 4:38.10 | Der Kittel sitzt, ein Atemzug | links der Mitte | 0,4 |
+| 2.15 · He | -0.56 | 4:38.20 | Wir gehen an ihm vorbei durch das Fenster, draußen ist wieder August: Gras, Grillen | Mitte nach überall | 1,3 |
+| 2.15 · until | +0.00 | 4:39.21 | Weit weg dreht er die letzte Birne ein, ein feines Klirren | Mitte, fern | 0,5 |
+| 2.15 · week | +0.34 | 4:39.86 | Er geht ein paar Schritte weiter ins Licht, trockenes Gras | Mitte, fern | 1,6 |
+| 2.15 · August | +0.04 | 4:41.74 | Die Sonne ist weg, zuletzt hören auch die Grillen auf. Er steht noch da | Mitte | 1,0 |
 | 2.16 · Two | -0.14 | 4:42.70 | Der erste Jahresring geht auf: ein tiefer Atem, Schnee dämpft alles, dann ist wieder Sommer | Mitte rechts nach überall | 1,5 |
 | 2.16 · and | -0.04 | 4:43.42 | Der zweite Ring, eine Stufe heller, wieder Winter und Sommer | Mitte rechts nach überall | 1,5 |
 | 2.16 · results | -0.12 | 4:44.82 | Der eine Tag: Die Sonne geht auf und zieht einmal über den Himmel, Vögel für einen Tag | rechts über oben nach links | 2,9 |

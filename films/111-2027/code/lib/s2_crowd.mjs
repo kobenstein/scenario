@@ -25,7 +25,7 @@ export function crowdPlan(s) {
 
 // ── the tape ──
 const BOTTLE = { x: 1090, y: 566, h: 800 }; // the ampoule when we stand close to it
-const WIND = { r: 214, rise: 208, y: 880, wide: 104, squash: 0.17 };
+const WIND = { r: 189, rise: 208, y: 880, wide: 104, squash: 0.17 };
 const [ON, UNTIL] = [0.25, 2.25]; // the tape touches the glass in front, and two turns later it leaves it in front
 const STEP = 66; // px from letter to letter
 const LONG = 2100; // px of tape
@@ -57,15 +57,22 @@ function recipe(ctx, t, p, part = 'front') {
   if (until <= 0 || from >= FIRST + ROUND + LAST) return;
   const look = { pitch: STEP, shift: until - 8 * STEP, count: 260 };
   const turn = (s) => clamp(ON + (s - FIRST) / (TURN * WIND.r), ON, UNTIL);
-  for (const run of wound(BOTTLE.x, WIND.y, WIND.r, { ...WIND, from: turn(from), until: turn(until), start: FIRST - ON * TURN * WIND.r, part })) tape(ctx, run, look);
-  if (part === 'back') return;
-  const end = Math.min(until, FIRST);
-  const free = partOf(WAY, from, end);
-  if (free.length > 1) tape(ctx, meeting(along(free, (u) => WIND.wide * mix(0.66, 1, clamp((from + u * (end - from)) / 260)), { start: from, light: (u) => 0.3 * Math.sin((from + u * (end - from) - FIRST) / 230) }), FIRST), look);
-  const over = FIRST + ROUND; // from here on it has left the glass
-  const [low, high] = [Math.max(0, from - over), Math.min(LAST, until - over)];
-  const away = high > low ? partOf(OFF, low, high) : [];
-  if (away.length > 1) tape(ctx, meeting(along(away, WIND.wide, { start: over + low, light: (u) => -0.42 * Math.sin((low + u * (high - low)) / 210) }), over), look);
+  const pieces = wound(BOTTLE.x, WIND.y, WIND.r, { ...WIND, from: turn(from), until: turn(until), start: FIRST - ON * TURN * WIND.r, part });
+  if (part === 'front') { // what comes to the glass, what lies on it and what leaves it is one piece of paper: a letter that stands where two of them meet must not be cut
+    const over = FIRST + ROUND; // from here on it has left the glass
+    const end = Math.min(until, FIRST);
+    const free = partOf(WAY, from, end);
+    const comes = free.length > 1 ? meeting(along(free, (u) => WIND.wide * mix(0.6, 1, clamp((from + u * (end - from)) / 260)), { start: from, light: (u) => 0.3 * Math.sin((from + u * (end - from) - FIRST) / 230) }), FIRST) : [];
+    const [low, high] = [Math.max(0, from - over), Math.min(LAST, until - over)];
+    const away = high > low ? partOf(OFF, low, high) : [];
+    const leaves = away.length > 1 ? meeting(along(away, WIND.wide, { start: over + low, light: (u) => -0.42 * Math.sin((low + u * (high - low)) / 210) }), over) : [];
+    if (comes.length && pieces.length) pieces[0] = [...comes, ...pieces[0].slice(1)];
+    else if (comes.length) pieces.push(comes);
+    if (leaves.length && pieces.length) pieces[pieces.length - 1] = [...pieces.at(-1).slice(0, -1), ...leaves];
+    else if (leaves.length) pieces.push(leaves);
+  }
+  for (const piece of pieces) if (piece.length > 1) tape(ctx, piece, look);
+  if (part === 'front' && from <= 0) halo(ctx, ...WAY[0], 62, '#3d1540', 1, { op: 'source-over', grain: 0.2 }); // it comes out of the dark of the spot
 }
 
 // ── the crowd ──
@@ -255,6 +262,13 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
   if (!withLamp) return;
   // the ampoule and its tape
   const size = lamp.h / BOTTLE.h;
+  const early = (1 - awake) * (1 - dark); // as long as it is the only thing there, it stands in a quiet light from above
+  if (early > 0) {
+    form(ctx, [[lamp.x - 90 * size, -60], [lamp.x + 90 * size, -60], [lamp.x + 560 * size, lamp.foot], [lamp.x - 560 * size, lamp.foot]], null, sh(0, -60, 0, lamp.foot, '#4a40a8', 0.6 * early));
+    halo(ctx, lamp.x, lamp.foot, 640 * size, '#7a70e0', 0.95 * early, { flat: 0.2, grain: 0.5 });
+    halo(ctx, lamp.x, lamp.foot, 330 * size, '#d6d2ff', 0.55 * early * (1 - full), { flat: 0.17, grain: 0.4 });
+    form(ctx, (c) => c.ellipse(lamp.x + 26 * size, lamp.foot + 4 * size, 186 * size, 17 * size, 0, 0, TURN), rgba('#0b0c36', 0.55 * early));
+  }
   const close = (draw) => {
     ctx.save();
     ctx.translate(lamp.x, lamp.y);
