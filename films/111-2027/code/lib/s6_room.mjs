@@ -100,7 +100,12 @@ const wideRoom = (warm, breath) => art(`your room wider than the frame ${warm} $
   foot(c, k, warm, 5 * breath);
   c.drawImage(middle(warm, breath), 0, 0);
   darkLamp(c, POOL.x, POOL.y, 100);
-  if (warm) form(c, (q) => q.arc(POOL.x, POOL.y, 101, 0, 7), rgba('#c0602a', 0.42));
+  if (!warm) return;
+  form(c, (q) => q.arc(POOL.x, POOL.y, 101, 0, 7), rgba('#c0602a', 0.42));
+  const deep = c.createRadialGradient(BED.x, BED.y, 440, BED.x, BED.y, 780); // the light lies on the bed, close to your ring the floor is a deep brown
+  for (const [at, a] of [[0, 0], [0.3, 0.1], [0.6, 0.36], [0.85, 0.66], [1, 0.8]]) deep.addColorStop(at, rgba('#4a1f12', a));
+  c.fillStyle = deep;
+  c.fillRect(WIDE.x, WIDE.y, WIDE.w, WIDE.h);
 }, 1);
 
 /** How far the breath is: 0 = out … 1 = in, the same as in lib/bed.mjs */
@@ -122,14 +127,17 @@ export function roomFrom(ctx, t, { x, y, size = 1, turn = 0, pivot = [POOL.x, PO
 
 // ── the round piece of it inside your ring, lying on the ground of a larger world ──
 const DISC = 1660; // px of the room
-const disc = (warm, breath) => art(`round piece of your room ${warm} ${breath}`, DISC, DISC, (c) => {
+const RIM = 750; // px, where your ring lies
+/** cut: it ends sharply under your ring. Otherwise its edge runs out into the ground */
+const disc = (warm, breath, cut = false) => art(`round piece of your room ${warm} ${breath} ${cut}`, DISC, DISC, (c) => {
   c.save();
   c.translate(DISC / 2 - BED.x, DISC / 2 - BED.y);
   c.drawImage(wideRoom(warm, breath), WIDE.x, WIDE.y, WIDE.w, WIDE.h);
   c.restore();
   c.globalCompositeOperation = 'destination-in';
   const mask = c.createRadialGradient(DISC / 2, DISC / 2, 0, DISC / 2, DISC / 2, DISC / 2);
-  for (const [at, a] of [[0, 1], [0.56, 1], [0.66, 0.92], [0.78, 0.5], [0.9, 0.1], [1, 0]]) mask.addColorStop(at, `rgba(0,0,0,${a})`);
+  const rim = RIM / (DISC / 2);
+  for (const [at, a] of cut ? [[0, 1], [rim - 0.004, 1], [rim + 0.008, 0], [1, 0]] : [[0, 1], [0.56, 1], [0.66, 0.92], [0.78, 0.5], [0.9, 0.1], [1, 0]]) mask.addColorStop(at, `rgba(0,0,0,${a})`);
   c.fillStyle = mask;
   c.fillRect(0, 0, DISC, DISC);
 }, 0.6);
@@ -137,9 +145,9 @@ const disc = (warm, breath) => art(`round piece of your room ${warm} ${breath}`,
 export const groundIn = (see, y) => see.at[2] + see.at[1] / Math.tan(Math.atan((y - see.cy) / see.f) - see.pitch);
 /**
  * Lays that piece on the ground of `see`, the bed across, its head on the left. metre = px of the room in one metre there.
- * It is put down in strips of a few whole rows of the screen, so that no seam can be seen between them.
+ * cut 0..1 = how sharply it still ends at your ring. It is put down in strips of a few whole rows of the screen, so that no seam can be seen between them.
  */
-export function roomLying(ctx, see, t, { metre, warm = 0, a = 1 }) {
+export function roomLying(ctx, see, t, { metre, warm = 0, a = 1, cut = 0 }) {
   if (a <= 0) return;
   const half = DISC / 2;
   const [near, far] = [see([0, 0, -half / metre]), see([0, 0, half / metre])];
@@ -163,7 +171,13 @@ export function roomLying(ctx, see, t, { metre, warm = 0, a = 1 }) {
     }
     ctx.restore();
   };
-  lay(disc(false, -1), a);
-  lay(disc(false, 1), a * breathing(t));
+  if (warm < 1) {
+    lay(disc(false, -1), a);
+    lay(disc(false, 1), a * breathing(t));
+    if (cut > 0) lay(disc(false, -1, true), a * cut);
+  }
+  if (warm <= 0) return;
   lay(disc(true, -1), a * warm);
+  lay(disc(true, 1), a * warm * breathing(t));
+  if (cut > 0) { lay(disc(true, -1, true), a * warm * cut); lay(disc(true, 1, true), a * warm * cut * breathing(t)); }
 }
