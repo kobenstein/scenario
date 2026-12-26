@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wortgold import GOLD, gild
+from wortgold import GOLD, STRENGTH, gild
 
 W, H, FPS = 1920, 1080, 30
 LOUDNESS, PEAK = -14, -1  # LUFS and dBTP
@@ -69,11 +69,13 @@ def grey(video, t):
     return np.frombuffer(raw, np.uint8).reshape(H, W).astype(np.int16)
 
 
-def gold_in(still):
-    """Pixels in the colour of the word that is being spoken, below BAND"""
-    raw = call('ffmpeg', '-v', 'error', '-i', still, '-vf', 'format=rgb24', '-f', 'rawvideo', '-').stdout
-    wanted = [int(GOLD[i:i + 2], 16) for i in (1, 3, 5)]
-    return (np.abs(np.frombuffer(raw, np.uint8).reshape(H, W, 3)[BAND:].astype(np.int16) - wanted).max(axis=2) < 24).sum()
+def gold_in(master, picture, t):
+    """Pixels below BAND that became what the picture looks like under the gold of wortgold.py"""
+    after, before = (np.frombuffer(call('ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', video, '-frames:v', '1', '-vf', f'crop={W}:{H - BAND}:0:{BAND},format=rgb24', '-f', 'rawvideo', '-').stdout,
+                                   np.uint8).reshape(-1, 3).astype(np.int16) for video in (master, picture))
+    gold = np.array([int(GOLD[i:i + 2], 16) for i in (1, 3, 5)])
+    wanted = before + (gold - before) * STRENGTH
+    return ((np.abs(after - wanted).max(axis=1) < 24) & (np.abs(after - before).max(axis=1) > 10)).sum()
 
 
 def main():
@@ -115,7 +117,7 @@ def main():
         call('ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', given.master, '-frames:v', '1', '-q:v', '2', stills[-1])
         if changed[BAND:].sum() < 800:
             faults.append(f'Bei {t:.1f} s sind keine Untertitel im Bild')
-    if all(gold_in(still) < 800 for still in stills):  # one still alone may fall into a pause between two words
+    if all(gold_in(given.master, given.picture, t) < 800 for t in spoken_moments(subtitles)):  # one still alone may fall into a pause between two words
         faults.append('An keiner der drei Stellen ist das gesprochene Wort goldgelb hinterlegt')
 
     minutes, rest = divmod(round(frames / FPS), 60)
