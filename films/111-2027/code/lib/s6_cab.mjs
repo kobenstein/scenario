@@ -9,7 +9,7 @@ import { plane } from './plane.mjs';
 import { GOLD, runway } from './runway.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { landingLights } from './s4_queue.mjs';
-import { flyingType, inSteps, underneath } from './s6_teile.mjs';
+import { flyingType, glance, inSteps, underneath } from './s6_teile.mjs';
 
 export function cabPlan(s) {
   const cleared = s.w('cleared');
@@ -108,18 +108,34 @@ function layer(c, deep, way, over, draw) {
   scaled(c, 960, over, deep / left, (q) => { q.translate(-960, -over); draw(q); });
 }
 const DARK = { wall: '#1d1140', lit: '#e89a62', deep: '#0f0a2c' };
-export const STRUT = { top: [226, 40], bottom: [150, 830], wide: [34, 46] };
+const STRUT = { top: [226, 40], bottom: [150, 830], wide: [34, 46] }; // the left one of the two great struts
+const PANES = 3.7; // so many metres in front of us is the glass, when we stand where we stop
+const STEP = 1.3; // so many metres behind that place we come in
+/** How far we have come forward inside the cab, in metres: from the stairs to a place right behind the two, then hardly at all */
+const stepIn = (t, p) => -STEP * (1 - glide(t, [[p.start - 0.62, 0], [p.kyle + 0.1, 1]])) + 0.16 * glide(t, [[p.start - 0.6, 0], [p.row9, 1]]);
+/** Where the left strut stands on the screen at time t, for the way in */
+export function strutNow(t, s) {
+  const k = PANES / (PANES - stepIn(t, cabPlan(s)));
+  const at = ([x, y]) => [960 + (x - 960) * k, 600 + (y - 600) * k];
+  return { top: at(STRUT.top), bottom: at(STRUT.bottom), wide: STRUT.wide.map((px) => px * k) };
+}
 function glass(c) {
-  // the two great struts, the frame, the blinds
+  // the two great struts, behind them on both sides one more, the frame, the blinds
   for (const side of [-1, 1]) {
     const X = (x) => (side < 0 ? x : W - x);
     const { top, bottom, wide } = STRUT;
-    form(c, [[X(top[0] - wide[0]), top[1]], [X(top[0]), top[1]], [X(bottom[0]), bottom[1]], [X(bottom[0] - wide[1]), bottom[1]]].map(([x, y]) => [x, y, 1]), DARK.wall, sh(X(196), 0, X(168), 0, DARK.lit, 0.75));
-    form(c, [[X(-300), 34, 1], [X(top[0]), 44, 1], [X(top[0]), 66, 1], [X(-300), 74, 1]], DARK.wall);
-    form(c, [[X(-200), 40], [X(196), 40], [X(188), 140 + 20 * side], [X(-200), 150 + 20 * side]], '#2b1a55', sh(0, 176, 0, 110, '#a86a74', 0.6));
-    for (let i = 0; i < 4; i++) form(c, (q) => q.rect(Math.min(X(-200), X(194)), 60 + 24 * i, 394, 3), rgba(DARK.deep, 0.6));
+    const strut = (dx, dy) => form(c, [[X(top[0] - wide[0] + dx), top[1]], [X(top[0] + dx), top[1]], [X(bottom[0] + dy), bottom[1]], [X(bottom[0] - wide[1] + dy), bottom[1]]].map(([x, y]) => [x, y, 1]), DARK.wall, sh(X(196 + dx), 0, X(168 + dx), 0, DARK.lit, 0.75));
+    const blind = (from, to) => {
+      form(c, [[X(from), 40], [X(to), 40], [X(to - 8), 140 + 20 * side], [X(from), 150 + 20 * side]], '#2b1a55', sh(0, 176, 0, 110, '#a86a74', 0.6));
+      for (let i = 0; i < 4; i++) form(c, (q) => q.rect(Math.min(X(from), X(to - 2)), 60 + 24 * i, to - from - 2, 3), rgba(DARK.deep, 0.6));
+    };
+    strut(0, 0);
+    strut(-500, -590);
+    form(c, [[X(-900), 34, 1], [X(top[0]), 44, 1], [X(top[0]), 66, 1], [X(-900), 74, 1]], DARK.wall);
+    blind(-250, 196);
+    blind(-900, -306);
   }
-  form(c, (q) => { q.moveTo(-600, -600); q.lineTo(W + 600, -600); q.lineTo(W + 600, 48); q.quadraticCurveTo(960, 84, -600, 48); q.closePath(); }, DARK.deep, sh(0, 82, 0, 44, '#9a5a5e', 0.7));
+  form(c, (q) => { q.moveTo(-900, -900); q.lineTo(W + 900, -900); q.lineTo(W + 900, 44); q.quadraticCurveTo(960, 86, -900, 44); q.closePath(); }, DARK.deep, sh(0, 82, 0, 44, '#9a5a5e', 0.7));
   // a breath of light on the panes
   for (const [a, b] of [[330, 420], [452, 478]]) form(c, [[a + 300, 40], [b + 300, 40], [b, 830], [a, 830]], rgba('#fff0d8', 0.07));
 }
@@ -166,13 +182,13 @@ function pair(c, t, p) {
   const his = 442 + 0.922 * kyle.h;
   const lays = s2(lin(p.line - 0.3, p.line + 0.12, t)); // his hand on your shoulder
   const bends = -46 * lays;
-  personF(c, kyle.x, his, kyle.h, { t: t + 1.3, back: 1, short: 1, look: CAST.kyle, hair: 'short', arms: 'none', lean: bends, turn: -0.85 * looks - 0.25 * nods, nod: -0.5 * nods, away: 1, l: 1, r: 0.75, shade: 0.95 });
+  personF(c, kyle.x, his, kyle.h, { t: t + 1.3, back: 1, short: 1, look: CAST.kyle, hair: 'short', arms: 'none', lean: bends, ...glance(-0.9 * looks - 0.6 * lays), nod: -0.5 * nods, l: 1, r: 0.75, shade: 0.95 });
   // you on the left
   const you = { x: 566, h: 1260 };
   const unit = you.h / 1000;
   const feet = 466 + 0.922 * you.h;
   const lean = 104 * leans;
-  personF(c, you.x, feet, you.h, { t, back: 1, look: CAST.you, hair: 'short', arms: 'none', lean, turn: 0.5 * looks + 0.62 * leans, nod: -0.35 * leans, away: 1, l: 0.75, r: 1, shade: 0.92 });
+  personF(c, you.x, feet, you.h, { t, back: 1, look: CAST.you, hair: 'short', arms: 'none', lean, ...glance(0.8 * looks * (1 - leans) + 0.66 * leans), nod: -0.35 * leans, l: 0.75, r: 1, shade: 0.92 });
   scaled(c, you.x, feet, unit, (q) => {
     const light = { shine: 0.9, rim: 0.5, shade: 0.8 };
     fullArm(q, CAST.you, [-98 + lean, -756], [-150 + 0.6 * lean, -470], { pose: POSE.relaxed, side: 'left', yaw: 160, pitch: 0.6, roll: 184 }, { bend: 1, elbow: [-170 + 0.8 * lean, -610], size: 116, sun: [-0.8, -0.3], ...light });
@@ -308,7 +324,7 @@ function desk(c, see, t, p) {
   c.rect(x - k, y - 3 * k, 2 * k, 2.56 * k);
   c.clip();
   const up = s2(lin(touchdown(p) - 0.5, touchdown(p) - 0.05, t)); // it is there: she looks up
-  personF(c, x, y, h, { t, back: 1, sit: 1, look, hair: 'bob', arms: 'none', turn: mix(0.42, 0.95, up), nod: mix(-0.25, 0.1, up) + 0.04 * Math.sin(6 * t) * types, away: 1, l: 0.1, r: 1, shade: 0.8 });
+  personF(c, x, y, h, { t, back: 1, sit: 1, look, hair: 'bob', arms: 'none', ...glance(mix(0.5, 0.95, up)), nod: mix(-0.25, 0.1, up) + 0.04 * Math.sin(6 * t) * types, l: 0.1, r: 1, shade: 0.8 });
   c.restore();
   scaled(c, x, y, h / 1000, (q) => {
     const tap = (phase) => 7 * types * Math.max(0, Math.sin(17 * t + phase));
@@ -388,13 +404,13 @@ export function cab(ctx, t, s, { tilt = 0, lifted = false } = {}) {
     blades(ctx, tilt, t, down);
   }
   // inside
-  const way = 3.7 * lin(p.row9 - 0.56, p.row9 + 0.32, t) ** 1.7;
-  const slow = 0.16 * glide(t, [[p.start - 0.6, 0], [p.row9, 1]]);
+  const goes = PANES * lin(p.row9 - 0.56, p.row9 + 0.32, t) ** 1.7; // out through the glass
+  const way = goes + stepIn(t, p);
   words(ctx, t, p, 1 - s2(lin(p.row9 - 0.42, p.row9 - 0.1, t)));
   if (down >= 1) return;
   const talks = s2(lin(p.cleared - 0.22, p.cleared - 0.1, t)) * (1 - 0.5 * s2(lin(p.line + 0.6, p.line + 0.9, t)));
-  const over = mix(560, 300, lin(0, 1.2, way)); // we rise a little, over the microphone
-  layer(ctx, 3.7, way + slow, 600, glass);
-  layer(ctx, 3.1, way + slow, over, (c) => { console2(c, t, p, talks); microphone(c, s2(lin(p.cleared - 0.7, p.cleared - 0.25, t)), talks); });
-  layer(ctx, 2.3, way + slow, 560, (c) => pair(c, t, p));
+  const over = mix(560, 300, lin(0, 1.2, goes)); // we rise a little, over the microphone
+  layer(ctx, PANES, way, 600, glass);
+  layer(ctx, 3.1, way, over, (c) => { console2(c, t, p, talks); microphone(c, s2(lin(p.cleared - 0.7, p.cleared - 0.25, t)), talks); });
+  layer(ctx, 2.3, way, 560, (c) => pair(c, t, p));
 }

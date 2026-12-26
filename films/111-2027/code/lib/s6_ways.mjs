@@ -6,7 +6,7 @@ import { lightOver, ringOfLight } from './s2_light.mjs';
 import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
 import { awake } from './s6_awake.mjs';
 import { doorAt } from './s6_bus.mjs';
-import { cab, fieldHorizon, fieldLamps, grassLamp, STRUT } from './s6_cab.mjs';
+import { cab, fieldHorizon, fieldLamps, grassLamp, strutNow } from './s6_cab.mjs';
 import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
@@ -94,11 +94,11 @@ export function receiverToHand(ctx, u, before, after, t, s) {
 }
 
 /** S.06 → S.07 · A copper bar of the great lever passes right before us. Behind it is the cab of the tower, and the bar stays as the strut of its window */
-export function barIsStrut(ctx, u, before, after) {
+export function barIsStrut(ctx, u, before, after, t, s) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
   // the strut goes on above and below the picture; its two edges at y = −40 and y = H + 40
-  const { top, bottom, wide } = STRUT;
+  const { top, bottom, wide } = strutNow(t, timesOf(s, 'S.07', 'S.10'));
   const at = (y, half) => mix(top[0], bottom[0], (y - top[1]) / (bottom[1] - top[1])) - half * mix(wide[0], wide[1], (y - top[1]) / (bottom[1] - top[1]));
   const share = smooth(0, 1, u);
   const COVERS = 0.6; // from here on the old picture is gone behind the bar, and its left edge comes back to where the strut ends
