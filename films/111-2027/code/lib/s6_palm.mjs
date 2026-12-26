@@ -104,14 +104,14 @@ const flips = (p) => [p.yours + 0.02, mix(p.yours, p.give, 0.52), p.give + 0.04]
 export function palm(ctx, t, s, { lying = true } = {}) {
   const p = palmPlan(s);
   const { rise, hx, hy } = handPlace(t, p);
-  const see = eye({ at: [0.05, 0.6, 0.3 * rise], pitch: 0.245, f: 1240, cx: 960, cy: 700, near: 0.3 });
+  const see = eye({ at: [0.05, 0.6, 0.3 * rise], pitch: 0.155, f: 1240, cx: 960, cy: 700, near: 0.3 });
   great(ctx, t, p, see);
   const light = flips(p).map((from) => s2(lin(from, from + 0.12, t)));
   ctx.drawImage(openHand(), hx - 640, hy - 460);
   const all = light.reduce((sum, value) => sum + value, 0) / 3;
   if (all > 0) halo(ctx, hx + 30, hy - 90, 520, '#ffbe58', 0.35 * all, { flat: 0.5 });
-  const comes = (i) => p.smaller + 0.14 + 0.13 * i;
-  const still = 1 - s2(lin(p.smaller + 0.08, p.smaller + 0.36, t));
+  const comes = (i) => p.smaller + 0.18 + 0.13 * i;
+  const still = 1 - s2(lin(p.smaller + 0.14, p.smaller + 0.4, t));
   if (lying && still > 0) {
     ctx.save();
     ctx.globalAlpha *= Math.min(1, 2.5 * still);

@@ -1,12 +1,15 @@
 // The ways from one picture of the ending into the next.
-import { form, H, halo, lin, mix, mixHex, rgba, s2, scaled, sh, W, withUnit } from '../../../../bausatz/index.mjs';
+import { form, H, halo, lin, mix, mixHex, rgba, s2, scaled, sh, trace, W, withUnit } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { doorAt } from './s6_bus.mjs';
-import { STRUT } from './s6_cab.mjs';
+import { cab, fieldHorizon, fieldLamps, grassLamp, STRUT } from './s6_cab.mjs';
+import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
+import { everybody } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
+import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 
 // ── transforms as [a, b, c, d, e, f], like ctx.transform ──
 export const joined = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
@@ -58,7 +61,7 @@ export function doorIsWindow(ctx, u, before, after, t, s) {
     const r = 470 * s2(lin(0, 0.42, open)) + 1650 * lin(0.36, 1, open) ** 1.9;
     lightOver(ctx, 'the evening behind the door', (c) => under(c, [size, 0, 0, size, cx - to[0] * size, cy - to[1] * size], after), ringOfLight(cx, cy, 0, r, 40 + 0.16 * r));
   }
-  const still = 1 - s2(lin(0.62, 0.86, u)); // the frame of the door goes over into the frame of the window, which is at the same place by then
+  const still = s2(lin(0, 0.14, u)) * (1 - s2(lin(0.62, 0.86, u))); // the frame of the door goes over into the frame of the window, which is at the same place by then
   if (still <= 0) return;
   ctx.save();
   ctx.globalAlpha *= still;
@@ -86,50 +89,108 @@ export function receiverToHand(ctx, u, before, after, t, s) {
   if (u >= 1) return after(ctx);
   const next = timesOf(s, 'S.06', 'S.07');
   const from = receiverAt(t, s);
-  const share = smooth(0.04, 0.96, u);
+  const share = smooth(0.1, 0.94, u);
   const size = Math.exp(mix(Math.log(from[2]), Math.log(LYING.size), share));
   const lies = LYING.at(t, next);
   const [x, y] = [mix(from[0], lies[0], share), mix(from[1], lies[1], share) - 150 * Math.sin(Math.PI * share)];
-  father(ctx, t, s, { lifted: true });
+  const lifted = u > 0.1; // before that the one on top comes in softly, because it lies outside the light of her lamp
+  father(ctx, t, s, { lifted });
   const open = lin(0.26, 1, u);
   if (open > 0) {
     const r = 130 * s2(lin(0, 0.24, open)) + 1700 * open ** 2.1;
     lightOver(ctx, 'your hand under the receiver', (c) => palm(c, t, next, { lying: false }), ringOfLight(x, y + 30 * size, 0, r, 40 + 0.2 * r));
     halo(ctx, x, y + 30 * size, r + 90, '#ffd9a0', 0.55 * Math.sin(Math.PI * Math.min(1, 1.2 * open)), { grain: 0.4 });
   }
+  ctx.save();
+  ctx.globalAlpha *= lifted ? 1 : lin(0, 0.1, u);
   scaled(ctx, x, y, size, receiverAlone, 0.34 * Math.sin(Math.PI * share));
+  ctx.restore();
 }
 
 /** S.06 → S.07 · A copper bar of the great lever passes right before us. Behind it is the cab of the tower, and the bar stays as the strut of its window */
 export function barIsStrut(ctx, u, before, after) {
   if (u === 0) return before(ctx);
   if (u >= 1) return after(ctx);
+  // the strut goes on above and below the picture; its two edges at y = −40 and y = H + 40
+  const { top, bottom, wide } = STRUT;
+  const at = (y, half) => mix(top[0], bottom[0], (y - top[1]) / (bottom[1] - top[1])) - half * mix(wide[0], wide[1], (y - top[1]) / (bottom[1] - top[1]));
   const share = smooth(0, 1, u);
-  // its two edges, at the top and at the bottom of the picture
-  const edge = (top, side) => {
-    const [x, half] = top ? [STRUT.top[0], STRUT.wide[0]] : [STRUT.bottom[0], STRUT.wide[1]];
-    const goal = [x + (side < 0 ? -half : 0) - (top ? 0 : 40), x + (side < 0 ? -half : 0)][top ? 1 : 0];
-    const start = W + (side < 0 ? 60 : 560) + (top ? 120 : 0);
-    const early = side < 0 ? smooth(0, 0.9, u) : share;
-    return mix(start, goal, early);
+  const COVERS = 0.6; // from here on the old picture is gone behind the bar, and its left edge comes back to where the strut ends
+  const edge = (y, half) => {
+    const slant = 120 * (1 - y / H);
+    if (!half) return mix(W + 460 + slant, at(y, 0), share);
+    return u < COVERS ? mix(W + 60 + slant, -260, smooth(0, COVERS, u)) : mix(-260, at(y, 1), smooth(COVERS, 1, u));
   };
-  const bar = [[edge(true, -1), -40], [edge(true, 1), -40], [edge(false, 1), H + 40], [edge(false, -1), H + 40]];
-  const middle = (bar[0][0] + bar[1][0] + bar[2][0] + bar[3][0]) / 4;
-  scaled(ctx, 0, 0, 1, (c) => { c.translate(-0.28 * (W - middle) * share, 0); before(c); });
+  const [y0, y1] = [-40, H + 40];
+  const bar = [[edge(y0, 1), y0], [edge(y0, 0), y0], [edge(y1, 0), y1], [edge(y1, 1), y1]];
+  if (u < COVERS) scaled(ctx, 0, 0, 1, (c) => { c.translate(-0.3 * (W + 460 - bar[1][0]) * share, 0); before(c); });
   ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(bar[1][0] - 2, -40);
-  ctx.lineTo(W + 700, -40);
-  ctx.lineTo(W + 700, H + 40);
-  ctx.lineTo(bar[2][0] - 2, H + 40);
-  ctx.closePath();
-  ctx.clip();
-  scaled(ctx, 0, 0, 1, (c) => { c.translate(0.12 * Math.max(0, middle - STRUT.top[0]), 0); after(c); });
+  if (u < COVERS) {
+    ctx.beginPath();
+    trace(ctx, [[bar[1][0] - 2, y0], [W + 700, y0], [W + 700, y1], [bar[2][0] - 2, y1]].map(([x, y]) => [x, y, 1]));
+    ctx.clip();
+  }
+  scaled(ctx, 0, 0, 1, (c) => { c.translate(0.12 * (bar[1][0] - at(y0, 0)), 0); after(c); });
   ctx.restore();
-  const copper = 1 - s2(lin(0.5, 0.96, u));
-  const tone = (a, b) => mixHex(b, a, copper);
+  const dark = s2(lin(0.45, 0.9, u));
+  const tone = (a, b) => mixHex(a, b, dark);
   const [left, right] = [Math.min(bar[0][0], bar[3][0]), Math.max(bar[1][0], bar[2][0])];
+  ctx.save();
+  ctx.globalAlpha *= 1 - s2(lin(0.9, 1, u)); // it lies exactly on the strut by then
   form(ctx, bar.map(([x, y]) => [x, y, 1]), tone('#c56f3c', '#1d1140'), sh(left - 10, 0, mix(left, right, 0.55), 0, tone('#4a1f28', '#0f0a2c'), 0.9), sh(right + 6, 0, mix(right, left, 0.4), 0, tone('#ffd9a0', '#e89a62'), 0.8));
+  ctx.restore();
+}
+
+/** S.09 → S.10 · We look up from her field. The two rows of lamps rise into the night, close to two rings and turn cold, and in their light stands your own house */
+export function lampsAreRings(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = timesOf(s, 'S.10', 'S.12');
+  const tilt = (callHorizon(t, next) - fieldHorizon(t, s)) * smooth(0, 0.7, u);
+  cab(ctx, t, s, { tilt, lifted: true });
+  const open = lin(0.4, 1, u);
+  if (open > 0) {
+    const r = 330 * s2(lin(0, 0.3, open)) + 1700 * open ** 1.9;
+    lightOver(ctx, 'your house under the rings', (c) => callPicture(c, t, next, { lit: s2(lin(0.5, 0.96, u)) }), ringOfLight(800, 250, 0, r, 90 + 0.35 * r));
+  }
+  fieldLamps(t, s, tilt).forEach(([x, y, k, lit], i) => {
+    const side = i % 2 ? 1 : -1;
+    const n = Math.floor(i / 2);
+    const share = smooth(0.02 + 0.018 * n, 0.66 + 0.018 * n, u);
+    const [gx, gy, gk] = onCallRing(t, next, side, -1.2 + side * (n / 10) * 2 * Math.PI + 0.9 * (1 - share));
+    const size = Math.exp(mix(Math.log(k), Math.log(0.62 * gk), share));
+    grassLamp(ctx, mix(x, gx, share) + side * 90 * Math.sin(Math.PI * share), mix(y, gy, share ** 0.8), size, lit * (1 - s2(lin(0.74, 0.96, u))), 1 - s2(lin(0, 0.16, share)), s2(lin(0.3, 0.9, share)));
+  });
+}
+
+/** S.11 → S.12 · The sheet slides off its ring and sails down to us. Behind it your garden opens, and in your hand the sheet is a phone */
+export function sheetIsPhone(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = timesOf(s, 'S.12', 'S.13');
+  const off = 0.75 * smooth(0, 0.6, u);
+  const mine = s2(lin(0, 0.12, u));
+  callPicture(ctx, t, s, { off, sheet: 1 - s2(lin(0.1, 0.18, u)) });
+  const from = callSheet(t, s, off);
+  const share = (v) => smooth(0.08 + 0.1 * v, 0.84 + 0.1 * v, u);
+  const middle = [from(0.5, 0.5), onPhone(0.5, 0.5)];
+  const open = lin(0.26, 0.96, u);
+  if (open > 0) {
+    const [x, y] = [0, 1].map((i) => mix(middle[0][i], middle[1][i], share(0.5)));
+    const r = 260 * s2(lin(0, 0.3, open)) + 2000 * open ** 1.9;
+    lightOver(ctx, 'your garden behind the sheet', (c) => pathPicture(c, t, next, { held: false }), ringOfLight(x, y, 0, r, 60 + 0.25 * r));
+  }
+  const comes = 1 - smooth(0.4, 0.97, u);
+  phoneInHand(ctx, t, next, { from, share, phone: smooth(0.24, 0.94, u), reach: [620 * comes, 980 * comes], a: mine });
+}
+
+/** S.12 → S.13 · One world: we rise from your garden path, the house moves away to the vanishing point, and the path between its lamps becomes as wide as the great runway */
+export function pathIsRunway(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  everybody(ctx, t, timesOf(s, 'S.13', 'S.16'), { way: smooth(0.02, 1, u) });
+  const drop = smooth(0, 0.52, u);
+  if (drop < 1) phoneInHand(ctx, t, s, { drop: [300 * drop, 1300 * drop] });
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

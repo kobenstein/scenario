@@ -23,23 +23,28 @@ export function cabPlan(s) {
 const FAR = 300;
 const NEAR = 5.8;
 const HORIZON = 556;
-function flight(t, p) {
+function flight(t, p, tilt = 0) {
   const down = smooth(p.row9 - 0.5, p.person + 0.12, t);
   const far = Math.exp(mix(Math.log(FAR), Math.log(NEAR), down));
   const share = (far - NEAR) / (FAR - NEAR);
   const calm = glide(t, [[p.person - 0.3, 0], [p.end + 1, 1]]);
-  const see = eye({ at: [mix(0.6, 6, share) + 0.16 * calm, mix(2.35, 50, share) - 0.12 * calm, -far + 0.5 * calm], f: 1350, cx: W / 2, cy: mix(HORIZON, 392, down), near: 0.3 });
+  const see = eye({ at: [mix(0.6, 6, share) + 0.16 * calm, mix(2.35, 50, share) - 0.12 * calm, -far + 0.5 * calm], f: 1350, cx: W / 2, cy: mix(HORIZON, 392, down) + tilt, near: 0.3 });
   return { see, down, night: s2(lin(0.12, 0.62, down)) };
 }
 
 // ── the land ──
-function sky(c, horizon, night) {
+/** The sky over a horizon at the height `horizon`, night 0 = dawn … 1 = night. Everything in it hangs on the horizon, so a camera can tilt */
+export function sky(c, horizon, night) {
   c.fillStyle = inSteps('#34419c', '#0b1040', night);
   c.fillRect(-60, -60, W + 120, H + 120);
-  form(c, (q) => q.rect(-60, -60, W + 120, horizon + 60), inSteps('#4a4fb0', '#0d1348', night), sh(0, -40, 0, horizon - 120, inSteps('#2f3c96', '#090d38', night), 0.8), sh(0, horizon + 4, 0, horizon - 430, inSteps('#e8906e', '#2f2c86', night), 0.95), sh(0, horizon + 4, 0, horizon - 170, inSteps('#ffd391', '#7c4a92', night), 0.85));
+  if (horizon < -40) return;
+  form(c, (q) => q.rect(-60, -60, W + 120, horizon + 60), inSteps('#4a4fb0', '#0d1348', night), sh(0, horizon - 620, 0, horizon - 120, inSteps('#2f3c96', '#090d38', night), 0.8), sh(0, horizon + 4, 0, horizon - 430, inSteps('#e8906e', '#2f2c86', night), 0.95), sh(0, horizon + 4, 0, horizon - 170, inSteps('#ffd391', '#7c4a92', night), 0.85));
   if (night > 0.2) {
     const random = prng(19);
-    for (let i = 0; i < 70; i++) form(c, circlePts(W * random(), (horizon - 120) * random(), 1 + 1.8 * random(), 8), rgba('#e4e4ff', (0.35 + 0.5 * random()) * lin(0.2, 0.9, night)));
+    for (let i = 0; i < 150; i++) {
+      const [x, y, r, a] = [W * random(), horizon - 110 - 900 * random(), 1 + 1.8 * random(), 0.35 + 0.5 * random()];
+      if (y > -4) form(c, circlePts(x, y, r, 8), rgba('#e4e4ff', a * lin(0.2, 0.9, night)));
+    }
   }
   const sun = 1 - lin(0, 0.7, night);
   if (sun <= 0) return;
@@ -48,7 +53,8 @@ function sky(c, horizon, night) {
   // long thin clouds, lit from below
   for (const [x, y, w] of [[300, 372, 330], [1540, 318, 380], [1190, 436, 210], [640, 456, 190], [80, 262, 260]]) form(c, limb([[x - w, y + 6], [x - 0.3 * w, y - 5], [x + 0.4 * w, y + 3], [x + w, y - 4]], [1, 9, 10, 1], 40), rgba('#ffd9a8', 0.5 * sun), sh(0, y - 14, 0, y + 3, '#8f7cc8', 0.7));
 }
-function land(c, see, night) {
+/** Hills and ground under that sky. see.horizon = its height in the picture */
+export function land(c, see, night) {
   const horizon = see.horizon;
   const tone = (day, dark) => inSteps(day, dark, night);
   // hills at the edge
@@ -226,17 +232,20 @@ function field(c, see, t, p, night) {
     form(c, [[a[0] - 0.007 * a[2], a[1], 1], [b[0], b[1], 1], [a[0] + 0.007 * a[2], a[1], 1]], inSteps('#1d1d62', '#e9a452', near, 8));
   }
 }
-function lamps(c, see, t, p) {
-  for (let i = 0; i < 2 * SIGNS; i++) {
-    const lit = s2(lin(falls(i, p) + FALL - 0.07, falls(i, p) + FALL + 0.1, t));
-    if (lit <= 0) continue;
-    const [x, y, k, deep] = see(lampOf(i));
-    if (deep < 0.6) continue;
-    halo(c, x, y, 1.9 * k, '#ff9a3c', 0.6 * lit, { flat: 0.24, grain: 0.6 }); // its light on the grass
-    halo(c, x, y - 0.12 * k, 0.72 * k + 9, '#ffa94e', 0.8 * lit, { grain: 0.35 });
-    form(c, circlePts(x, y - 0.12 * k, Math.max(2.8, 0.085 * k) * lit, 20), '#fff0bc');
-  }
+/** One lamp in the grass, k = px per metre. ground 0..1 = its light on the grass, cold 0..1 = it turns cyan: both for the way out */
+export function grassLamp(c, x, y, k, lit, ground = 1, cold = 0) {
+  if (lit <= 0) return;
+  if (ground > 0) halo(c, x, y, 1.9 * k, '#ff9a3c', 0.6 * lit * ground, { flat: 0.24, grain: 0.6 });
+  halo(c, x, y - 0.12 * k, 0.72 * k + 9, inSteps('#ffa94e', '#37bde0', cold), 0.8 * lit, { grain: 0.35 });
+  form(c, circlePts(x, y - 0.12 * k, Math.max(2.8, 0.085 * k) * lit, 20), inSteps('#fff0bc', '#ecfcff', cold));
 }
+/** All twenty lamps as [x, y, px per metre, light], for the way out. tilt = so many px the camera has looked up */
+export function fieldLamps(t, s, tilt = 0) {
+  const p = cabPlan(s);
+  const { see } = flight(t, p, tilt);
+  return Array.from({ length: 2 * SIGNS }, (_, i) => { const [x, y, k] = see(lampOf(i)); return [x, y, k, s2(lin(falls(i, p) + FALL - 0.07, falls(i, p) + FALL + 0.1, t))]; });
+}
+export const fieldHorizon = (t, s) => { const { see } = flight(t, cabPlan(s)); return see([0, see.at[1], 5000])[1]; };
 /** Her letters: up from the screen into the sky, and from there down to the ground */
 function letters(c, see, t, p) {
   const from = see(SCREEN);
@@ -314,8 +323,10 @@ function desk(c, see, t, p) {
   });
 }
 /** Grass right before the lens, dark */
-function blades(c, see, t, night) {
-  if (night < 0.9) return;
+function blades(c, tilt, t, night) {
+  if (night < 0.9 || tilt > 330) return;
+  c.save();
+  c.translate(0, 1.2 * tilt);
   const random = prng(71);
   for (let i = 0; i < 64; i++) {
     const along = (i % 32) / 31;
@@ -324,6 +335,7 @@ function blades(c, see, t, night) {
     const [high, bend, wide] = [70 + (90 + 170 * random()) * (1 - along) ** 0.8, (i < 32 ? 1 : -1) * (12 + 70 * random()), 5 + 7 * random()];
     form(c, limb([[x, H + 30], [x + bend * 0.3, H - high * 0.5], [x + bend + 5 * Math.sin(1.2 * t + i), H - high]], [wide, wide * 0.7, 0.8], 14), '#0d0b30', sh(x + (x < 960 ? 14 : -14), 0, x, 0, '#7a4a5c', 0.5));
   }
+  c.restore();
 }
 /** KJ's plane: small, with a green fin. It goes round in the dark until there are lamps, then it comes down to them */
 function hisPlane(c, see, t, p, night) {
@@ -347,10 +359,10 @@ function hisPlane(c, see, t, p, night) {
 /** When its wheels touch the ground */
 export const touchdown = (p) => p.email + 0.06;
 
-/** S.07 to S.09 */
-export function cab(ctx, t, s) {
+/** S.07 to S.09. tilt = so many px the camera looks up, lifted = the lamps have left the ground, both for the way out */
+export function cab(ctx, t, s, { tilt = 0, lifted = false } = {}) {
   const p = cabPlan(s);
-  const { see, down, night } = flight(t, p);
+  const { see, down, night } = flight(t, p, tilt);
   see.horizon = see([0, see.at[1], 5000])[1];
   sky(ctx, see.horizon, night);
   land(ctx, see, night);
@@ -364,7 +376,7 @@ export function cab(ctx, t, s) {
   }
   nine(ctx, t, p, 1 - s2(lin(0.05, 0.3, night)));
   hisPlane(ctx, see, t, p, night);
-  if (night > 0.3) lamps(ctx, see, t, p);
+  if (night > 0.3 && !lifted) for (const [x, y, k, lit] of fieldLamps(t, s, tilt)) grassLamp(ctx, x, y, k, lit);
   field(ctx, see, t, p, night);
   if (night > 0.15) {
     ctx.save();
@@ -372,7 +384,7 @@ export function cab(ctx, t, s) {
     desk(ctx, see, t, p);
     ctx.restore();
     letters(ctx, see, t, p);
-    blades(ctx, see, t, down);
+    blades(ctx, tilt, t, down);
   }
   // inside
   const way = 3.7 * lin(p.row9 - 0.56, p.row9 + 0.32, t) ** 1.7;
