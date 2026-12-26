@@ -42,13 +42,16 @@ function armFromThePocket(c, look, side, { out, palm, pose = POSE.reach, yaw = 1
  * look, hair, turn (−1 … 1 the head looks to that side), away (1 = straight away from us, less = we see more of the cheek), nod: as in personF · lean = units to the side · tilt = radians, the whole body leans
  * ph, amp = walk (away from us) · wind = units the hem is blown to the right · l, r 0..1 = light on the left and right edge · shade 0..1 = depth of the shadows
  * left, right = what the arms do: 'pocket' | 'down' | null (none) | { out: 0..1, palm: [x, y], pose, yaw, roll } = its hand comes out of the pocket | { palm: [x, y], how, bend, elbow, wide, far } = an arm of fullArm() that ends there; far: true = it is behind the body, 'below' = only the forearm and the hand are
+ * round = radians he has already turned over his left shoulder, 0 … π/3: the middle of his back goes to the right, and his right arm goes behind him. Whoever calls it makes him narrower at the same time, see widthAt() in s2_front.mjs
  */
 export function whiteCoat(ctx, x, y, h, {
-  t = 0, look = CAST.weber, hair = 'short', turn = 0, away = 1, nod = 0, lean = 0, tilt = 0, ph = 0, amp = 0, wind = 0, l = 1, r = 0.15, shade = 0.65, left = 'pocket', right = 'pocket',
+  t = 0, look = CAST.weber, hair = 'short', turn = 0, away = 1, nod = 0, lean = 0, tilt = 0, ph = 0, amp = 0, wind = 0, l = 1, r = 0.15, shade = 0.65, left = 'pocket', right = 'pocket', round = 0,
 } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
     const [coat, lit, dark] = look.coat;
     const steps = (...list) => (look.flat ? [] : list);
+    const narrow = Math.hypot(Math.cos(round), 0.5 * Math.sin(round));
+    const [squeeze, shift] = [Math.cos(round) / narrow, (72 * Math.sin(round)) / narrow];
     const cycle = TURN * ph;
     const swing = amp * Math.sin(cycle);
     const drop = amp * (7 - 15 * Math.abs(Math.sin(cycle))) - breath(t);
@@ -85,18 +88,20 @@ export function whiteCoat(ctx, x, y, h, {
         return;
       }
       const down = what === 'down';
-      const points = down ? [[side * 101, -768], [side * 139, -610], [side * 137, -468 + nearer * side]] : [[side * 101, -768], [side * 156, -622], [side * 118, -492]];
-      if (down) handShape(c, look, side * 137, -444 + nearer * side, side < 0 ? Math.PI / 2 : Math.PI / 2, side, 1, 0);
-      const outer = side * (down ? 176 : 192);
+      const points = down ? [[side * 101 * squeeze, -768], [side * 139 * squeeze, -610], [side * 137 * squeeze, -468 + nearer * side]] : [[side * 101, -768], [side * 156, -622], [side * 118, -492]];
+      const wrist = side * 137 * squeeze;
+      if (down) handShape(c, look, wrist, -444 + nearer * side, Math.PI / 2, side, 1, 0);
+      const [inner, outer] = [side * (74 - 139 * (1 - squeeze)), side * (down ? 176 - 139 * (1 - squeeze) : 192)];
       form(c, limb(points, [45, 42, down ? 30 : 35]), coat, ...steps(
-        sh(side * 74, -620, side * 150, -620, dark, 0.95 * shade), sh(0, -470, 0, -600, dark, 0.4 * shade),
+        sh(inner, -620, inner + side * 76, -620, dark, 0.95 * shade), sh(0, -470, 0, -600, dark, 0.4 * shade),
         sh(outer, -640, outer - side * 46, -634, lit, side < 0 ? l : r)));
-      if (down) form(c, limb([[side * 137 - 30, -478 + nearer * side], [side * 137 + 30, -478 + nearer * side]], [2, 2]), rgba(dark, 0.6));
+      if (down) form(c, limb([[wrist - 30, -478 + nearer * side], [wrist + 30, -478 + nearer * side]], [2, 2]), rgba(dark, 0.6));
       else edgeOfPocket();
     };
     const behind = (what) => typeof what === 'object' && what?.far;
     const both = [[-1, left], [1, right]];
     for (const [side, what] of both) if (behind(what)) arm(side, what.far === 'below' ? { ...what, part: 'below' } : what);
+    if (round > 0) arm(1, right); // it goes behind him
 
     // the coat
     const drag = (px, py) => px + flare * clamp((py + 640) / 350) ** 1.6;
@@ -108,14 +113,29 @@ export function whiteCoat(ctx, x, y, h, {
       (q) => form(q, limb([[104, -700], [70, -640], [40, -590]], [2, 10, 3]), null, sh(80, -610, 70, -660, dark, 0.5 * shade)),
     ));
     if (!look.flat) {
+      c.save();
+      if (round > 0) { // the middle of his back goes to the right
+        c.beginPath();
+        blob(c, cut(flare), { k: 0.42 });
+        c.clip();
+        c.transform(squeeze, 0, 0, 1, shift, 0);
+      }
       form(c, limb([[0, -838], [1.5, -700], [0, -574]], [1.6, 1.8, 1.6]), rgba(dark, 0.55)); // the seam
       form(c, [[-2, -470], [2, -470], [drag(9, -290), -282], [drag(-7, -290), -282]], mixHex(coat, dark, 0.85)); // the vent
       form(c, (q) => q.roundRect(-66, -574, 132, 30, 9), rgba(dark, 0.6)); // the half-belt and its shadow
       form(c, (q) => q.roundRect(-66, -580, 132, 28, 9), mixHex(coat, lit, 0.35), sh(0, -550, 0, -570, dark, 0.5 * shade), sh(-70, 0, -30, 0, lit, l), sh(70, 0, 30, 0, lit, r));
       for (const side of [-1, 1]) form(c, (q) => q.arc(side * 51, -566, 7.5, 0, 7), mixHex(coat, dark, 0.7), sh(side * 51 - 6, -572, side * 51 + 2, -564, lit, 0.7));
+      c.restore();
     }
     for (const [side, what] of both) {
-      if (!behind(what)) arm(side, what);
+      if (side > 0 && round > 0) { // his right arm: the coat covers it from the inside to the outside
+        c.save();
+        c.beginPath();
+        c.rect(mix(20, 230, smooth(0, 0.7, round)), -1000, 700, 1200);
+        c.clip();
+        arm(side, what);
+        c.restore();
+      } else if (!behind(what)) arm(side, what);
       else if (what.far === 'below') arm(side, { ...what, part: 'upper' });
     }
 

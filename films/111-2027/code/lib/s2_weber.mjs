@@ -29,7 +29,7 @@ export function weberPlan(s) {
   const [studies, hospital, waiting] = [film.w('studies'), film.w('hospital'), film.w('waiting')];
   return {
     a: film.a, weber: film.w('Weber'), jeffrey: film.w('Jeffrey'), led: film.w('led'), one: film.w('one'), studies, tie: [studies + 1.1, studies + 1.52, hospital - 0.38, hospital + 0.02], b: film.b,
-    walk: [[film.a + 0.42, 0], [film.a + 1.7, 1.5], [studies + 1, 2.86]], go: [studies + 0.94, hospital - 0.06], turn: [hospital - 0.04, hospital + 0.46], sit: [hospital + 0.38, hospital + 1.06], near: [waiting - 0.3, film.b + 0.7], live: film.w('told'),
+    walk: [[film.a + 0.42, 0], [film.a + 1.7, 1.5], [studies + 1, 2.86]], go: [studies + 0.94, hospital - 0.06], turn: [hospital - 0.08, hospital + 0.58], sit: [hospital + 0.48, hospital + 1.14], near: [waiting - 0.3, film.b + 0.7], live: film.w('told'),
     heard: heard.a, out: heard.w('hear'), dark: heard.b,
     glass: glass.a, lift: [glass.a + 0.2, glass.w('cancer') - 0.04], touch: glass.w('cancer') - 0.02, lower: [glass.b - 0.66, glass.b - 0.2], end: glass.b,
   };
@@ -285,10 +285,14 @@ function drWeber(ctx, see, t, p) {
     ctx.save();
     ctx.translate(sx, 0);
     ctx.scale(widthAt(angle), 1);
-    whiteCoat(ctx, 0, sy, h, { t, look, l: 1, r: 0.5, shade: 0.6, ph, amp, turn: -0.25 * (1 - amp), left, right });
+    whiteCoat(ctx, 0, sy, h, { t, look, l: 1, r: 0.5, shade: 0.6, ph, amp, turn: -0.25 * (1 - amp), left, right, round: angle });
     ctx.restore();
-  } else if (angle < (2 * Math.PI) / 3) whiteCoatSide(ctx, sx, sy, h, { t, look, angle, l: 1, r: 0.5, shade: 0.6 });
-  else whiteCoatFront(ctx, sx, sy, h, { t, look, l: 0.5, r: 1, shade: 0.55, sit, turn: widthAt(angle) });
+    return;
+  }
+  const round = smooth(Math.PI / 3, 0.8 * Math.PI, angle); // while he turns, the light goes round him from his back to his other side
+  const body = { t, look, l: mix(1, 0.5, round), r: mix(0.5, 1, round), shade: mix(0.6, 0.55, round) };
+  if (angle < Math.PI / 2) whiteCoatSide(ctx, sx, sy, h, { ...body, angle });
+  else whiteCoatFront(ctx, sx, sy, h, { ...body, sit, angle: Math.PI - angle });
 }
 
 /** 2.11. live = false: the finder is left dark, somebody else draws into it */

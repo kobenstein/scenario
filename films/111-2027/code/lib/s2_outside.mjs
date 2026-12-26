@@ -148,7 +148,10 @@ export function landBeside(ctx, see, t, { lamps = () => 0.6, puffs = [], planes 
   const line = horizonOf(see);
   if (line > H + 60) return;
   const { lowRidges } = LAND();
-  for (const [i, points] of lowRidges.entries()) form(ctx, [...points.map((point) => see(point)), [W + 4000, line + 60], [-4000, line + 60]], ['#5f479a', '#40388c'][i], sh(0, line + 6, 0, line - 60, ['#a86c9e', '#6a4f9e'][i], 0.7));
+  for (const [i, points] of Math.abs(see.yaw) < 0.9 ? lowRidges.entries() : []) { // they lie straight ahead. Beside the last plane its body hides them, and a part of them is behind the lens
+    const seen = points.map((point) => see(point)).filter((point) => point[3] > 400);
+    form(ctx, [...seen, [W + 4000, line + 60], [-4000, line + 60]], ['#5f479a', '#40388c'][i], sh(0, line + 6, 0, line - 60, ['#a86c9e', '#6a4f9e'][i], 0.7));
+  }
   form(ctx, (c) => c.rect(-60, line, W + 120, H + 120 - line), '#1b1f68', sh(0, line - 4, 0, line + 130, '#5b4894', 0.95), sh(0, line + 520, 0, line + 200, '#0e1145', 0.9));
   const at = (x, z, y = 0) => see([x, y, z]);
   for (const [n, [x, z, wide]] of [[-1500, 5200, 700], [420, 4200, 520], [1750, 5600, 800], [-520, 3000, 260]].entries()) {
@@ -163,9 +166,13 @@ export function landBeside(ctx, see, t, { lamps = () => 0.6, puffs = [], planes 
     }
   }
   for (const [z, high, tone, seed] of [[1750, 20, '#242a7c', 3], [1290, 15, '#181d62', 8]]) { // rows of trees behind it
-    if (at(0, z, high)[1] > H + 200 || at(0, z)[3] < 60) continue; // we have flown past them
-    const top = Array.from({ length: 111 }, (_, i) => { const x = mix(-900, 900, i / 110) * (z / 1000); return at(x, z, high * (0.62 + 0.24 * Math.sin(i * 1.31 + seed) + 0.2 * Math.sin(i * 0.47 + 2 * seed))); });
-    form(ctx, (c) => { c.moveTo(-2000, at(0, z)[1]); for (const [x, y] of top) c.lineTo(x, y); c.lineTo(W + 2000, at(0, z)[1]); c.closePath(); }, tone, sh(0, at(0, z, high)[1] - 6, 0, at(0, z)[1], '#5a4aa0', 0.5));
+    const row = Array.from({ length: 111 }, (_, i) => {
+      const x = mix(-900, 900, i / 110) * (z / 1000);
+      return [at(x, z, high * (0.62 + 0.24 * Math.sin(i * 1.31 + seed) + 0.2 * Math.sin(i * 0.47 + 2 * seed))), at(x, z)];
+    }).filter(([top, foot]) => Math.min(top[3], foot[3]) > 60); // what is left of the row before the lens: beside the last plane we look along it
+    if (row.length < 2) continue;
+    const [, foot] = row[Math.floor(row.length / 2)];
+    form(ctx, [...row.map(([top]) => top), ...row.map(([, low]) => low).toReversed()], tone, sh(0, foot[1] - high * foot[2] - 6, 0, foot[1], '#5a4aa0', 0.5));
   }
   const { z, half, long } = RUNWAY;
   if (!withStrip || at(0, z + half + 9)[1] > H + 260 || at(0, z - half - 9)[3] < 60) return; // far below us and behind the lens

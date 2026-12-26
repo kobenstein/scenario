@@ -54,8 +54,8 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.11 · Jeffrey | +0.10 | 4:19.30 | Fünf ruhige Schritte auf Linoleum | rechts nach Mitte | 2,7 |
 | 2.11 · studies | +0.94 | 4:21.95 | Wir gehen hinter die Filmkamera, ein kleines Surren | links nach Mitte | 1,3 |
 | 2.11 · told | -0.13 | 4:22.11 | Er zupft an seiner Fliege, Stoff | Mitte | 0,4 |
-| 2.11 · hospital | -0.04 | 4:23.32 | Er dreht sich um, Sohlen auf Linoleum | Mitte | 0,5 |
-| 2.11 · hospital | +0.38 | 4:23.74 | Er setzt sich, der Stuhl knarrt | Mitte | 0,7 |
+| 2.11 · hospital | -0.08 | 4:23.28 | Er dreht sich langsam zu uns um, Sohlen auf Linoleum | Mitte | 0,65 |
+| 2.11 · hospital | +0.48 | 4:23.84 | Er setzt sich, der Stuhl knarrt | Mitte | 0,65 |
 | 2.11 · waiting | +0.27 | 4:24.88 | Der Sucher wird scharf und geht auf: Aus dem kleinen Lautsprecher wird der echte Raum | Mitte nach überall | 1,7 |
 | 2.12 · Clip | +0.00 | 4:26.20 | Echter Film bis 4:33.39: nur der Originalton, sonst nichts | überall | 7,2 |
 | 2.13 · He | -0.88 | 4:33.41 | Der Film schrumpft in den Sucher zurück: Der Ton wird blechern und ist weg, der Flur ist leer | überall zur Mitte | 1,2 |
