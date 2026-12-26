@@ -44,7 +44,7 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.07 · didn't * | -0.28 | 13:31.11 | Der Cursor kippt, steigt und legt sich als letzter Strich auf den Umriss (13:31.72): ein leiser Glaston auf C, noch hohl, es ist nichts darin | rechts oben | 0,6 | 3 |
 | 5.08 · It | -0.56 | 13:32.30 | Die Ampulle holt Schwung und schießt los: dünnes Glas in der Luft | rechts nach Mitte | 0,8 | 3 |
 | 5.08 · It * | -0.30 | 13:32.56 | Dahinter geht eine Wand aus tausenden Rädern auf: goldenes Wasser in tausend Rohren, ein breites, warmes Rauschen | Mitte nach überall | 1,0 | 4 |
-| 5.08 · It | +0.04 | 13:32.90 | Flug an der Wand entlang: Rad um Rad zischt vorbei, so schnell, dass ein Brummen daraus wird, das bei 13:34 langsamer wird und in einzelne Räder zerfällt | rechts nach links, nah | 1,2 | 4 |
+| 5.08 · It | +0.04 | 13:32.90 | Flug an der Wand entlang: Rad um Rad zischt vorbei, ganz gleichmäßig, zehn in der Sekunde. Ab 13:33.7 wird es langsamer, bei 13:34.06 steht es | rechts nach links, nah | 1,15 | 4 |
 | 5.08 · one | -0.10 | 13:33.90 | Zu weit geflogen: Vollbremsung, kurzes Schleifen von Glas auf Luft, dann ein Stück zurück | Mitte rechts nach Mitte | 0,6 | 3 |
 | 5.08 · fix | -0.07 | 13:34.94 | Die Ampulle rastet am Rand des einen falschen Rades ein: Glas auf Messing, klick | Mitte | 0,15 | 3 |
 | 5.08 · fix | +0.03 | 13:35.04 | Sie dreht das Rad eine halbe Runde: altes Gewinde, das zuerst nicht will | Mitte, groß | 0,4 | 4 |
@@ -128,9 +128,9 @@ KJ ist ein echtes Kind: kein Weinen, kein Schmerz, keine erfundene Kinderstimme.
 | 5.32 · next * | +0.06 | 14:59.01 | Der Träger sitzt: Stahl auf Stahl, satt, er federt kurz nach. Jetzt sind die beiden auf einer Höhe | rechts | 0,4 | 4 |
 | 5.32 · close | -0.12 | 14:59.83 | Er hebt den Arm und winkt, drüben winkt sie mit der kleinen Hand zurück: zwei Ärmel, einer hinter Glas | rechts, dann links | 2,5 | 1 |
 | 5.33 · That's | -0.44 | 15:00.72 | Die Kamera fährt weit zurück, der Spalt wird eine ganze Baustelle: Luft, Wind, es wird Morgen | nah nach fern | 1,35 | 3 |
-| 5.33 · That's | +0.29 | 15:01.45 | Stockwerk um Stockwerk wächst hinauf, jedes ein Stahlschlag, erst einzeln: 15:01.45, .66, .98, 15:02.32, .67, 15:03.01, .28, .48, .62, .73, .84, .94 | rechts der Mitte, steigt | 2,6 | 3 |
+| 5.33 · That's | +0.29 | 15:01.45 | Stockwerk um Stockwerk wächst hinauf, jedes ein Stahlschlag, erst einzeln, ab "up" im Takt: 15:01.45, .66, .98, 15:02.35, .83, 15:03.22, .46, .58, .68, .77, .86, .95 | rechts der Mitte, steigt | 2,6 | 3 |
 | 5.33 · hospital's * | -0.16 | 15:01.53 | Eine Bauplane rollt sich am Stahl aus, erst bis THE HOSPITAL'S, ab 15:02.22 ganz: schweres Tuch, ein Ruck, dann knattert es im Wind | rechts der Mitte | 1,1 | 4 |
-| 5.34 · Twenty-six * | +0.05 | 15:04.06 | Die Zahl klettert mit, von 17 an jedes Stockwerk ein Schlag, immer schneller: 15:04.06, .15, .23, .31, .38, .46, .54, .63, .74, und bei 15:04.97 die 26, sie sitzt | links, steigt | 0,95 | 4 |
+| 5.34 · Twenty-six * | +0.05 | 15:04.06 | Die Zahl klettert mit, von 17 an jedes Stockwerk ein Schlag, gleichmäßig wie ein Zählwerk, zehn in der Sekunde: 15:04.06, .15, .26, .36, .47, .57, .67, .77, .88, und bei 15:05.02 die 26, sie sitzt | links, steht fast still, danach sinkt sie ins Bild | 0,97 | 4 |
 | 5.34 · Twenty-six | +0.60 | 15:04.61 | Der Wind nimmt mit jedem Stock zu, die Stadt unten wird leiser | überall | 1,4 | 2 |
 | 5.35 · It's | -0.90 | 15:05.16 | Von oben sinkt etwas Riesiges an vier Seilen herunter: ein tiefes Summen, das näher kommt, die Seile singen | oben Mitte nach unten | 1,0 | 4 |
 | 5.35 · tower * | -0.08 | 15:06.15 | Die Kanzel setzt auf: der tiefste Schlag der ganzen Station, der Stahl darunter antwortet bis ins Erdgeschoss, Staub, die Seile werden schlaff und klatschen gegen das Dach. Das ist der Tower, um den es die ganze Zeit ging | Mitte, riesig | 1,1 | 5 |
