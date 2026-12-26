@@ -1,5 +1,5 @@
 // S.17 · Out of your window and over the sleeping land to Jack Clark's house, much closer than before. Only its round window is awake, and it flickers.
-import { circlePts, form, glide, H, halo, limb, lin, mix, prng, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
+import { circlePts, form, glide, halo, limb, lin, mix, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
 import { clarksHouse, flicker, roundWindow } from './clarks_house.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
@@ -91,4 +91,3 @@ export function clarksNight(ctx, t, s, { inside = null } = {}) {
 }
 /** S.17 */
 export const clarks = (ctx, t, s) => clarksNight(ctx, t, s);
-void [H, s2];

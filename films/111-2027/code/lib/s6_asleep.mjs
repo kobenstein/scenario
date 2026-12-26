@@ -6,11 +6,13 @@ import { POSE } from '../../../../bausatz/hands.mjs';
 import { timesOf } from './passage.mjs';
 import { CAST, childF, childHead } from './people.mjs';
 import { fullArm } from './s3_teile.mjs';
-import { cityAtMidnight, flashes, midnightPlan, paperHat } from './s6_midnight.mjs';
-import { typeOn, underneath } from './s6_teile.mjs';
+import { cityAtMidnight, comets, flashes, midnightPlan, paperHat } from './s6_midnight.mjs';
+import { reversed, through2, typeOn, underneath } from './s6_teile.mjs';
+import { weekendPlan } from './s6_weekend.mjs';
+import { blossomAt, windowOutside } from './s6_winter.mjs';
 
 export function asleepPlan(s) {
-  return { a: s.r('S.24'), second: s.w('second grade'), grade: s.w('grade now'), bed: s.w('bedtime'), end: s.r('S.25'), show: midnightPlan(timesOf(s, 'S.22', 'S.24')) };
+  return { a: s.r('S.24'), second: s.w('second grade'), grade: s.w('grade now'), bed: s.w('bedtime'), end: s.r('S.25'), show: midnightPlan(timesOf(s, 'S.22', 'S.24')), house: weekendPlan(timesOf(s, 'S.25', 'S.32')) };
 }
 export const PANE = { x0: 640, x1: 1840, y0: 52, y1: 868 };
 /** The city as it stands in the window, as a transform */
@@ -193,11 +195,24 @@ export function asleepCamera(t, p) {
   const near = 1 + 0.035 * glide(t, [[p.a, 0], [p.end + 0.4, 1]]);
   return [near, 0, 0, near, 1100 * (1 - near), 420 * (1 - near)];
 }
+/** One last rocket climbs from the harbour to the place [x, y] on the screen where the golden blossom opens at `opens`: the way into S.25 begins there */
+function lastRocket(ctx, t, p, camera) {
+  const opens = blossomAt(p.house);
+  const { x, y } = windowOutside(opens, p.house);
+  const at = (when) => { const left = Math.max(0, opens - when); return through2(reversed(camera), [x + 26 * left + 5 * Math.sin(9 * when), y + 470 * left ** 1.5]); };
+  if (t < opens - 0.85) return;
+  const a = s2(lin(opens - 0.85, opens - 0.65, t));
+  const [tail, middle, head] = [at(t - 0.4), at(t - 0.16), at(t)];
+  halo(ctx, ...head, 90, '#ffb14e', 0.6 * a, { grain: 0.2 });
+  comets(ctx, [[tail, head, 1]], rgba('#f6b63e', 0.8 * a), 5);
+  comets(ctx, [[middle, head, 1]], rgba('#fff2c0', a), 4.4);
+}
 /** S.24 */
 export function asleep(ctx, t, s) {
   const p = asleepPlan(s);
+  const camera = asleepCamera(t, p);
   ctx.save();
-  ctx.transform(...asleepCamera(t, p));
+  ctx.transform(...camera);
   ctx.save();
   ctx.beginPath();
   ctx.rect(PANE.x0 - 4, PANE.y0 - 4, PANE.x1 - PANE.x0 + 8, PANE.y1 - PANE.y0 + 8);
@@ -206,6 +221,7 @@ export function asleep(ctx, t, s) {
   ctx.transform(...OUTSIDE);
   cityAtMidnight(ctx, t, p.show);
   ctx.restore();
+  lastRocket(ctx, t, p, camera);
   ctx.restore();
   insideYourRoom(ctx, t, s);
   ctx.restore();

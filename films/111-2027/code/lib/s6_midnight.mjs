@@ -255,7 +255,7 @@ function ring(ctx, { j, h, light }, part, tone, { a = 1, wide = 1, joined = 0 } 
 // ── the firework ──
 const COLOURS = { gold: ['#ffe9a8', '#f6b63e'], cream: ['#fffdf0', '#ffd98c'], cyan: ['#e6fbff', '#55c8ea'], rose: ['#ffe3e0', '#ef8fa8'], violet: ['#efe4ff', '#a58af0'] };
 /** Sparks whose tails run out to nothing, all in one path. list = [[tail, head, size], …] in px, wide = half their width at the head */
-function comets(ctx, list, colour, wide) {
+export function comets(ctx, list, colour, wide) {
   ctx.fillStyle = colour;
   ctx.beginPath();
   for (const [[x0, y0], [x1, y1], size = 1] of list) {

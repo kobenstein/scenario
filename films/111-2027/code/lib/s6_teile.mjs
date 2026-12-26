@@ -1,5 +1,31 @@
-// What several pictures of the ending share: type on any surface, a cone of light, planes in a small world, a page that opens round a thing.
+// What several pictures of the ending share: transforms, type on any surface, a cone of light, planes in a small world, a page that opens round a thing.
 import { canvas, clamp, form, halo, memo, mix, mixHex, rgba, sh, type, widthOf, withUnit } from '../../../../bausatz/index.mjs';
+
+// ── transforms as [a, b, c, d, e, f], like ctx.transform ──
+export const joined = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+export const reversed = ([a, b, c, d, e, f]) => {
+  const det = a * d - b * c;
+  return [d / det, -b / det, -c / det, a / det, (c * f - d * e) / det, (b * e - a * f) / det];
+};
+export const through2 = (m, [x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+export const sizeOf = ([a, b, c, d]) => Math.sqrt(Math.abs(a * d - b * c));
+/** From one transform to another as one zoom: the size grows evenly for the eye, the point `on` travels with it on a straight line */
+export function between(from, to, share, on) {
+  const [s0, s1] = [sizeOf(from), sizeOf(to)];
+  const size = Math.exp(mix(Math.log(s0), Math.log(s1), share));
+  const along = Math.abs(s1 - s0) < 1e-6 ? share : (size - s0) / (s1 - s0);
+  const turn = [0, 1, 2, 3].map((i) => size * mix(from[i] / s0, to[i] / s1, share));
+  const [p0, p1] = [through2(from, on), through2(to, on)];
+  const [x, y] = [mix(p0[0], p1[0], along), mix(p0[1], p1[1], along)];
+  return [...turn, x - turn[0] * on[0] - turn[2] * on[1], y - turn[1] * on[0] - turn[3] * on[1]];
+}
+/** Draws under a transform, the grain keeps its size */
+export function under(ctx, m, draw) {
+  ctx.save();
+  ctx.transform(...m);
+  withUnit(sizeOf(m), () => draw(ctx));
+  ctx.restore();
+}
 
 const BEFORE = { left: 0, center: 0.5, right: 1 };
 /**

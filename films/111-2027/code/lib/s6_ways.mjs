@@ -1,5 +1,5 @@
 // The ways from one picture of the ending into the next.
-import { form, H, halo, lin, mix, mixHex, rgba, s2, scaled, sh, trace, W, withUnit } from '../../../../bausatz/index.mjs';
+import { form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
@@ -10,37 +10,14 @@ import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
-import { cityAtMidnight, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
+import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
+import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
-
-// ── transforms as [a, b, c, d, e, f], like ctx.transform ──
-export const joined = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
-export const reversed = ([a, b, c, d, e, f]) => {
-  const det = a * d - b * c;
-  return [d / det, -b / det, -c / det, a / det, (c * f - d * e) / det, (b * e - a * f) / det];
-};
-export const through2 = (m, [x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
-export const sizeOf = ([a, b, c, d]) => Math.sqrt(Math.abs(a * d - b * c));
-/** From one transform to another as one zoom: the size grows evenly for the eye, the point `on` travels with it on a straight line */
-export function between(from, to, share, on) {
-  const [s0, s1] = [sizeOf(from), sizeOf(to)];
-  const size = Math.exp(mix(Math.log(s0), Math.log(s1), share));
-  const along = Math.abs(s1 - s0) < 1e-6 ? share : (size - s0) / (s1 - s0);
-  const turn = [0, 1, 2, 3].map((i) => size * mix(from[i] / s0, to[i] / s1, share));
-  const [p0, p1] = [through2(from, on), through2(to, on)];
-  const [x, y] = [mix(p0[0], p1[0], along), mix(p0[1], p1[1], along)];
-  return [...turn, x - turn[0] * on[0] - turn[2] * on[1], y - turn[1] * on[0] - turn[3] * on[1]];
-}
-/** Draws under a transform, the grain keeps its size */
-export function under(ctx, m, draw) {
-  ctx.save();
-  ctx.transform(...m);
-  withUnit(sizeOf(m), () => draw(ctx));
-  ctx.restore();
-}
+import { weekendPlan } from './s6_weekend.mjs';
+import { blossomAt, goldToSnow, windowOutside } from './s6_winter.mjs';
 
 /** S.03 → S.04 · The door of the bus closes, the evening lies in its panes, and it is the window in your father's living room */
 export function doorIsWindow(ctx, u, before, after, t, s) {
@@ -318,6 +295,32 @@ export function backThroughYourWindow(ctx, u, before, after, t, s) {
   const z = Math.exp(Math.log(4.8) * (1 - share)); // the frame of the window, its bar and the balloon come in from outside the picture
   const [cx, cy] = [(PANE.x0 + PANE.x1) / 2, (PANE.y0 + PANE.y1) / 2];
   under(ctx, joined(mine, [z, 0, 0, z, cx * (1 - z), cy * (1 - z)]), (c) => insideYourRoom(c, t, next, { closer: 860 * (1 - share) ** 0.8 }));
+}
+
+/** S.24 → S.25 · The last rocket opens into a golden blossom. As far as its sparks have come stands Jack Clark's house in the snow, and the heart of the blossom is its round window */
+export function blossomIsWindow(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const p = weekendPlan(timesOf(s, 'S.25', 'S.32'));
+  const { x, y, frame } = windowOutside(t, p);
+  before(ctx);
+  const r = 1.02 * frame * s2(lin(0, 0.16, u)) + 1300 * lin(0.1, 0.94, u) ** 1.55;
+  halo(ctx, x, y, 1.7 * r + 60, '#ffae45', 0.85 * s2(lin(0, 0.08, u)) * (1 - s2(lin(0.6, 0.95, u))), { grain: 0.4 });
+  lightOver(ctx, 'the winter night behind the gold', after, ringOfLight(x, y, 0, r, 14 + 0.1 * r));
+  halo(ctx, x, y, 2.6 * frame, '#ffe9b0', 0.95 * s2(lin(0, 0.05, u)) * (1 - s2(lin(0.1, 0.5, u))), { grain: 0.2 });
+  // its sparks: at the edge the first ones, thick and bright, behind them those that will be snow. In the new picture these are already there
+  const beyond = 1 - s2(lin(0.5, 0.85, u));
+  if (beyond > 0) { ctx.save(); ctx.globalAlpha *= beyond; goldToSnow(ctx, [x, y], t - blossomAt(p)); ctx.restore(); }
+  const random = prng(2550);
+  const sparks = Array.from({ length: 76 }, (_, i) => {
+    const [angle, far, size] = [((i + 0.6 * random()) / 76) * 2 * Math.PI, 0.94 + 0.34 * random(), 0.7 + 0.7 * random()];
+    const at = (way) => [x + way * Math.cos(angle), y + way * Math.sin(angle) + 0.00012 * way * way];
+    return [at(0.62 * far * r), at(far * r + 12), size, at(0.82 * far * r)];
+  });
+  const a = s2(lin(0, 0.06, u)) * (1 - s2(lin(0.66, 0.96, u)));
+  if (a <= 0) return;
+  comets(ctx, sparks, rgba('#ee9a34', 0.8 * a), 4 + 0.0052 * r);
+  comets(ctx, sparks.map(([, head, size, middle]) => [middle, head, size]), rgba('#ffe29a', a), 3.4 + 0.0045 * r);
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */
