@@ -1,6 +1,7 @@
 // The ways from one picture of the ending into the next.
 import { form, H, halo, lin, mix, mixHex, prng, rgba, s2, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
+import { hoop } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
 import { awake } from './s6_awake.mjs';
@@ -10,6 +11,7 @@ import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
+import { lampLight } from './s6_landing.mjs';
 import { cityAtMidnight, comets, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
@@ -17,7 +19,7 @@ import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, s
 import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
 import { fallingDrop, nine, nineEye, ninePlan, ringSinks } from './s6_nine.mjs';
-import { school, schoolEye, schoolPlan, sunAt as schoolSun } from './s6_school.mjs';
+import { school, schoolEye, schoolPlan, sunAt as schoolSun, sunDisc } from './s6_school.mjs';
 import { edgeOfFloor, weekendPlan } from './s6_weekend.mjs';
 import { blossomAt, goldToSnow, windowOutside } from './s6_winter.mjs';
 
@@ -373,6 +375,37 @@ export function ringIsSun(ctx, u, before, after, t, s) {
   ctx.globalAlpha *= s2(lin(0, 0.2, open)); // first one only sees through the disc: its light, and the tip of a tower before it
   lightOver(ctx, 'the morning round the ring', (c) => { c.translate(0, rises); school(c, t, next, { sun: [sun[0], sun[1] - rises, sun[2]] }); }, ringOfLight(sun[0], sun[1], 0, r, 24 + 0.24 * (r - 0.86 * sun[2])));
   ctx.restore();
+}
+
+/** S.34 → S.35 · We fly into the sun over the school. Out of its glare comes the lamp beside your bed, then everything on which its light falls. The morning stands round it until it has come to rest, then the night spreads from its edge */
+export function sunIsLamp(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const [sx, sy, sr] = schoolSun(schoolEye(t, schoolPlan(s)));
+  const [lx, ly, lr] = lampLight(t, timesOf(s, 'S.35', 'S.38'));
+  const share = smooth(0, 0.7, u);
+  const [x, y, r] = [mix(sx, lx, share), mix(sy, ly, share), Math.exp(mix(Math.log(sr), Math.log(lr), share))];
+  const [grown, room] = [r / sr, r / lr];
+  under(ctx, [grown, 0, 0, grown, x - sx * grown, y - sy * grown], (c) => school(c, t, s, { sun: [sx, sy, sr], vane: 1 - s2(lin(0.06, 0.2, u)) }));
+  const yours = (c) => under(c, [room, 0, 0, room, x - lx * room, y - ly * room], after);
+  const glare = lin(0, 0.24, u); // it outshines what stands before it, from its middle to its edge
+  const clear = lin(0.2, 0.62, u);
+  halo(ctx, x, y, 2.4 * r, '#ffc98a', 0.75 * s2(glare) * (1 - s2(lin(0.5, 0.95, u))), { grain: 0.3 });
+  halo(ctx, x, y, 1.7 * r, '#fff0c8', s2(lin(0, 0.6, glare)) * (1 - s2(lin(0.7, 1, glare))), { grain: 0.2 });
+  if (glare < 1) lightOver(ctx, 'the glare of the sun', (c) => sunDisc(c, [x, y, r], { glow: 0 }), ringOfLight(x, y, 0, 1.6 * r * glare - 0.5 * r, 0.55 * r));
+  else sunDisc(ctx, [x, y, r], { glow: 0 });
+  if (clear > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 7);
+    ctx.clip();
+    lightOver(ctx, 'your room in the sun', yours, ringOfLight(x, y, 0, 1.5 * r * clear ** 1.2 - 0.36 * r * (1 - clear), 0.36 * r));
+    ctx.restore();
+    const rim = 1 - s2(lin(0.5, 0.82, u)); // the bright edge of the sun gets thinner and is the edge of the lamplight
+    form(ctx, hoop(x, y, r, mix(0.93, 0.986, s2(lin(0.2, 0.7, u))) * r), rgba('#fff3c8', rim));
+  }
+  const night = lin(0.56, 1, u);
+  if (night > 0) lightOver(ctx, 'the night round your lamp', yours, ringOfLight(x, y, 0, r + 1750 * night ** 1.55, 8 + 420 * night));
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

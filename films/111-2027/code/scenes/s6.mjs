@@ -7,6 +7,7 @@ import { callPicture } from '../lib/s6_call.mjs';
 import { everybody } from '../lib/s6_everybody.mjs';
 import { father } from '../lib/s6_father.mjs';
 import { kitchen } from '../lib/s6_kitchen.mjs';
+import { landing } from '../lib/s6_landing.mjs';
 import { midnight } from '../lib/s6_midnight.mjs';
 import { palm } from '../lib/s6_palm.mjs';
 import { pathPicture } from '../lib/s6_path.mjs';
@@ -16,7 +17,7 @@ import { advice } from '../lib/s6_winter.mjs';
 import { nine } from '../lib/s6_nine.mjs';
 import { school } from '../lib/s6_school.mjs';
 import {
-  backThroughYourWindow, barIsStrut, blossomIsWindow, doorIsWindow, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, ringIsSun, sheetIsPhone, slatsAreLamps,
+  backThroughYourWindow, barIsStrut, blossomIsWindow, doorIsWindow, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, ringIsSun, sheetIsPhone, slatsAreLamps, sunIsLamp,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
@@ -36,5 +37,6 @@ export default () => [
   { id: 'S.24', draw: asleep, out: { k: 'fn', lead: 0.42, dur: 1.05, fn: blossomIsWindow } }, // the last golden blossom, and in the middle of it the round window of Jack Clark's house
   { id: 'S.25', draw: advice, out: { k: 'fn', lead: 0.5, dur: 0.6, fn: dropFalls } }, // with S.26 to S.31: one ride through the window into the attic, to him, to the tea, back to the machine outside, up to one drop. The camera falls after it into the night
   { id: 'S.32', draw: nine, out: { k: 'fn', lead: 0.43, dur: 1.4, fn: ringIsSun } }, // one of the nine rings sinks and is the sun over a school
-  { id: 'S.33', draw: school }, // with S.34: behind him to the gate, there his father stays with us
+  { id: 'S.33', draw: school, out: { k: 'fn', lead: 0.5, dur: 1.15, fn: sunIsLamp } }, // with S.34: behind him to the gate, there his father stays with us. Then we fly into the sun, and it is the lamp beside your bed
+  { id: 'S.35', draw: landing }, // with S.36 to S.38 and the end screen: one camera, from the ceiling of your room to the last of the nine that lands
 ];

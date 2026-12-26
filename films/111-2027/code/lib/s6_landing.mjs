@@ -281,17 +281,22 @@ function yourLight(ctx, x, y, r, a, flash = 0) {
   halo(ctx, x, y, 1.75 * r, '#ffd08a', 0.6 * flash, { grain: 0.4 });
 }
 
+/** How much nearer than in the end we are to your bed when we come to it, 1 … 0 */
+const nearer = (t, p) => 1 - s2(lin(p.a - 0.4, p.machines - 0.3, t));
+/** The circle of light of your lamp on the screen: [x, y, radius] */
+export const lampLight = (t, s) => [POOL.x, POOL.y, POOL.r * (1 + 0.06 * nearer(t, landingPlan(s)))];
+
 /** S.35 to S.37, everything from straight above */
 function fromAbove(ctx, t, p) {
   const lamp = 1 - s2(lin(p.click, p.click + 0.13, t));
   const rise = smooth(p.machines - 0.34, p.years + 0.5, t);
   if (rise <= 0) {
-    const calm = 1 - s2(lin(p.a - 0.4, p.machines - 0.3, t));
-    scaled(ctx, POOL.x, POOL.y, 1 + 0.06 * calm, (c) => {
+    const near = nearer(t, p);
+    scaled(ctx, POOL.x, POOL.y, 1 + 0.06 * near, (c) => {
       c.translate(-POOL.x, -POOL.y);
       if (lamp > 0) bedAbove(c, t, { lamp, rim: 1 - lamp });
       else { roomFrom(c, t, { x: POOL.x, y: POOL.y }); rimOfLight(c, POOL.x, POOL.y, POOL.r); }
-    }, -0.024 * calm);
+    }, -0.024 * near);
     return;
   }
   const [x, y] = [mix(POOL.x, W / 2, rise), mix(POOL.y, H / 2, rise)];

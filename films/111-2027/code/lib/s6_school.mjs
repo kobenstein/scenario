@@ -98,9 +98,6 @@ const schoolSheet = () => art('school before the sun', 36 * M, 20 * M, (c) => {
   form(c, tower, '#3d2b6e', sh(1.9, 0, 0.9, 0, lit, 0.95), sh(-1.9, 0, -1.2, 0, lit, 0.6), sh(0, -8, 0, -10.6, dark, 0.9));
   form(c, (q) => q.rect(-2.05, -14.7, 4.1, 0.42), '#5a3f86', sh(2.2, 0, 0.4, 0, lit, 0.95), sh(0, -14.8, 0, -14.4, lit, 0.7));
   form(c, [[-1.95, -14.7], [1.95, -14.7], [0.1, -17.7], [-0.1, -17.7]], '#33276c', sh(1.8, -15.5, 0.2, -16, lit, 0.95), sh(-2, -15, -0.6, -15.6, '#c98a86', 0.6));
-  form(c, limb([[0, -17.6], [0, -18.9]], [0.06, 0.045], 6), '#33276c');
-  form(c, (q) => { q.arc(0, -18.05, 0.16, 0, TURN); }, '#ffd68e');
-  form(c, [[-0.75, -18.72], [0.35, -18.72], [0.35, -18.9], [0.8, -18.62], [0.35, -18.34], [0.35, -18.52], [-0.75, -18.52]], '#33276c'); // the wind vane
   form(c, (q) => q.rect(-3.5, -8.7, 7, 8.7), '#553d82', sh(0, 0.6, 0, -4.6, dark, 0.85), sh(3.8, 0, 2.4, 0, lit, 0.7), sh(-3.8, 0, -2.8, 0, lit, 0.35));
   form(c, [[-4, -8.6], [4, -8.6], [0, -11]], '#3a2b70', sh(4.2, -8.6, 0.4, -9.8, lit, 0.9), sh(-4.2, -8.8, -1, -9.4, '#c98a86', 0.55));
   form(c, [[-3, -8.75], [3, -8.75], [0, -10.45]], '#4a3678', sh(0, -8.6, 0, -9.8, dark, 0.7));
@@ -127,6 +124,16 @@ const schoolSheet = () => art('school before the sun', 36 * M, 20 * M, (c) => {
   const random = prng(334);
   for (const side of [-1, 1]) form(c, (q) => blob(q, [[side * 3.7, 0.4, 1], ...Array.from({ length: 10 }, (_, i) => [side * mix(3.8, 15.6, i / 9), -0.55 - 0.35 * random()]), [side * 16, 0.4, 1]]), '#2b2158', sh(0, -1.1, 0, -0.3, '#c9786e', 0.55));
 }, 1.15);
+/** The wind vane on the tip of the tower. a 0..1 = the sun outshines it when we fly into it */
+function windVane(ctx, x, y, k, a) {
+  if (a <= 0) return;
+  scaled(ctx, x, y, k, (c) => {
+    c.globalAlpha *= a;
+    form(c, limb([[0, -17.6], [0, -18.9]], [0.06, 0.045], 6), '#33276c');
+    form(c, (q) => { q.arc(0, -18.05, 0.16, 0, TURN); }, '#ffd68e');
+    form(c, [[-0.75, -18.72], [0.35, -18.72], [0.35, -18.9], [0.8, -18.62], [0.35, -18.34], [0.35, -18.52], [-0.75, -18.52]], '#33276c');
+  });
+}
 /** The bell hangs in the opening of the tower, turn in radians */
 function bell(ctx, x, y, k, turn) {
   scaled(ctx, x, y - 13.42 * k, k, (c) => {
@@ -416,8 +423,8 @@ function leaves(ctx, t, see) {
     form(ctx, (q) => q.ellipse(x, y, 9 * near + 2, (9 * near + 2) * (0.2 + 0.36 * Math.abs(turn)), phase + turn, 0, TURN), ['#ffd08a', '#f0935c', '#c4607a'][Math.floor(3 * tone)]);
   }
 }
-/** S.33 and S.34. sun: [x, y, r] = where the sun is drawn on its way in, null = at its place · far = only what lies behind the school */
-export function school(ctx, t, s, { sun = null, disc = {} } = {}) {
+/** S.33 and S.34. sun: [x, y, r] = where the sun is drawn on its way in, null = at its place · vane 0..1 = how much of the wind vane can be seen */
+export function school(ctx, t, s, { sun = null, disc = {}, vane = 1 } = {}) {
   const p = schoolPlan(s);
   const see = schoolEye(t, p);
   const place = sunAt(see);
@@ -439,6 +446,7 @@ export function school(ctx, t, s, { sun = null, disc = {} } = {}) {
   const since = t - p.school + 0.03;
   bell(ctx, sx, sy, k, since < 0 ? 0 : 0.62 * Math.sin(8.2 * since) * Math.min(1, since / 0.08) * Math.exp(-0.62 * since));
   ctx.drawImage(schoolSheet(), sx - 18 * k, sy - 19 * k, 36 * k, 20 * k);
+  windVane(ctx, sx, sy, k, vane);
   pigeons(ctx, t, p, [sx, sy, k]);
   ground(ctx, see, t, p, boy, dad);
   halo(ctx, place[0] - 60, LINE + 30, 520, '#ffb062', 0.5, { flat: 0.32, grain: 0.5 }); // light in the air over the yard
