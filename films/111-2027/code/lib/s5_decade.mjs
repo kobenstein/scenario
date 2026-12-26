@@ -251,9 +251,9 @@ export function sinking(ctx, gone, y, size, draw) {
   ctx.save();
   if (gone > 0) {
     ctx.beginPath();
-    ctx.rect(-60, y - 1.02 * size, W + 120, 1.3 * size);
+    ctx.rect(-60, y - 1.02 * size, W + 120, 1.05 * size); // capitals only, so the cut is at the foot of the letters and never reaches the line below
     ctx.clip();
-    ctx.translate(0, 1.15 * size * gone * gone);
+    ctx.translate(0, 0.9 * size * gone * gone);
   }
   draw(ctx);
   ctx.restore();
