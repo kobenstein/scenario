@@ -16,7 +16,8 @@ import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
 import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
-import { weekendPlan } from './s6_weekend.mjs';
+import { fallingDrop, ninePlan } from './s6_nine.mjs';
+import { edgeOfFloor, weekendPlan } from './s6_weekend.mjs';
 import { blossomAt, goldToSnow, windowOutside } from './s6_winter.mjs';
 
 /** S.03 → S.04 · The door of the bus closes, the evening lies in its panes, and it is the window in your father's living room */
@@ -321,6 +322,33 @@ export function blossomIsWindow(ctx, u, before, after, t, s) {
   if (a <= 0) return;
   comets(ctx, sparks, rgba('#ee9a34', 0.8 * a), 4 + 0.0052 * r);
   comets(ctx, sparks.map(([, head, size, middle]) => [middle, head, size]), rgba('#ffe29a', a), 3.4 + 0.0045 * r);
+}
+
+/** S.31 → S.32 · The camera falls after the drop, past the front edge of the attic floor. Under it lies the night with the nine rings */
+export function dropFalls(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const p = weekendPlan(timesOf(s, 'S.25', 'S.32'));
+  const { y, k, at } = edgeOfFloor(t, p);
+  const thick = 70 * k;
+  if (y > 0) before(ctx);
+  if (y + thick < H) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-10, Math.max(-10, y + thick - 1), W + 20, H + 20);
+    ctx.clip();
+    after(ctx);
+    form(ctx, (q) => q.rect(-10, y + thick - 2, W + 20, 260 * k), null, sh(0, y + thick, 0, y + thick + 150 * k, '#05061f', 0.85));
+    ctx.restore();
+  }
+  if (y < H && y + thick > 0) { // the ends of the boards, and the beam under them
+    form(ctx, (q) => q.rect(-10, y, W + 20, thick), '#3a1f4c', sh(at(2700), 0, at(1700), 0, '#1a0f38', 0.8), sh(at(500), 0, at(1500), 0, '#1a0f38', 0.8), sh(0, y - 0.1 * thick, 0, y + 0.34 * thick, '#d98a52', 0.6), sh(0, y + thick, 0, y + 0.35 * thick, '#0e0828', 0.95));
+    form(ctx, (q) => { for (let x = -2600; x < 5600; x += 170) q.rect(at(x), y, 2.4 * k, 0.3 * thick); q.rect(-10, y + 0.3 * thick, W + 20, 3 * k); }, rgba('#120a2c', 0.8));
+  }
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0, 0.25, u)) * (1 - s2(lin(0.8, 1, u))); // over the floor as well. In the new picture it is already there
+  fallingDrop(ctx, t, ninePlan(timesOf(s, 'S.32', 'S.33')));
+  ctx.restore();
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

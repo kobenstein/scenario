@@ -9,7 +9,7 @@ import { yearLine } from './ring.mjs';
 import { CLARK } from './s1_teile.mjs';
 import { fullArm } from './s3_teile.mjs';
 import {
-  DEEP, FLOOR, GLASS, glassOfSticks, ICE, KITCHEN, LANTERN, LONG, popsicle, pot, POT, rabbit, room, smallTable, steam, toyKitchen,
+  DEEP, FLOOR, glassOfSticks, ICE, KITCHEN, LANTERN, lens, LONG, popsicle, pot, POT, rabbit, room, smallTable, steam, toyKitchen,
 } from './s6_playroom.mjs';
 import { between, typeOn, underneath, wayOf } from './s6_teile.mjs';
 
@@ -46,7 +46,7 @@ export function weekendView(t, p) {
   view = to('tea', smooth(p.tea - 1.0, p.tea + 0.12, t), view, [1750, 400]);
   view = to('machine', smooth(p.machine - 0.5, p.machine + 0.6, t), view, [1600, 300]);
   view = to('drop', smooth(p.inside + 0.06, p.inside + 1.16, t), view, [1650, 480]);
-  return view;
+  return follow(t, p, view);
 }
 
 // ── the man ──
@@ -269,22 +269,42 @@ function onTheWall(ctx, t, cam, p) {
 }
 
 // ── the drop ──
-/** It gathers at the lowest corner of the ice for more than a second, then it lets go. In px of the set, y grows downwards. fallen = px it has fallen */
-export function dropAt(t, p) {
+/** It gathers at the lowest corner of the ice for more than a second, then it lets go. In px of the set, y grows downwards. fallen = px it has fallen, [cx, cy] = its middle, r = its radius */
+function dropAt(t, p) {
   const go = p.shorter + 0.04;
   const grown = glide(t, [[p.inside + 0.5, 0], [go - 0.12, 0.86], [go, 1]]);
   const run = Math.max(0, t - go);
-  return { x: CORNER[0], y: CORNER[1], grown, fallen: 620 * run * run, go };
+  const fallen = 800 * run * run;
+  const r = 13.5 * grown ** 0.7;
+  const long = mix(1.05, 1.75, smooth(0.55, 1, grown)) * mix(1, 0.8, smooth(0.02, 0.3, run)); // it gets longer before it lets go, then round again
+  return { y: CORNER[1], grown, run, fallen, r, long, cx: CORNER[0] + 0.4 * r, cy: CORNER[1] - 2 + fallen + (long - 0.45) * r };
+}
+/** The camera falls after the drop and draws back while it does so */
+function follow(t, p, view) {
+  const { run, fallen } = dropAt(t, p);
+  if (run <= 0) return view;
+  return { x: view.x, y: view.y + fallen * smooth(0.02, 0.56, run), zoom: Math.exp(mix(Math.log(view.zoom), Math.log(1.15), smooth(0.03, 0.82, run))) };
+}
+/** The drop on the screen, for the way into the next picture: it falls on outside the house */
+export function dropOnScreen(t, p) {
+  const { cx, cy, r } = dropAt(t, p);
+  const [x, y, k] = lens(weekendView(t, p)).on(DEEP.sofa, [cx, cy]);
+  return { x, y, r: r * k };
+}
+/** Where the front edge of the attic floor is on the screen at time t, and how many px a px of the set has there. at(x) = where x of the set lies on it */
+export function edgeOfFloor(t, p) {
+  const cam = lens(weekendView(t, p));
+  const front = -1.15; // metres, just before the rug
+  if (cam.away + front < 0.12) return { y: 1e5, k: 1, at: () => 0 }; // the camera is still further inside
+  const [, y, k] = cam.on(front, [0, FLOOR]);
+  return { y, k, at: (x) => cam.on(front, [x, FLOOR])[0] };
 }
 function drop(c, t, p) {
-  const { x, y, grown, fallen, go } = dropAt(t, p);
+  const { y, grown, run, fallen, r, long, cx, cy } = dropAt(t, p);
   if (grown <= 0) return;
   const [base, lit, dark] = ICE.orange;
-  const r = 13.5 * grown ** 0.7;
-  const long = mix(1.05, 1.75, smooth(0.55, 1, grown)) * mix(1, 0.8, smooth(0.02, 0.3, t - go)); // it gets longer before it lets go, then round again
-  const [cx, cy] = [x + 0.4 * r, y - 2 + fallen + (long - 0.45) * r];
   const neck = fallen > 0 ? 0 : 1;
-  const top = fallen > 0 ? cy - (long + 0.5 * smooth(0.02, 0.2, t - go)) * r * 1.18 : y - 9;
+  const top = fallen > 0 ? cy - (long + 0.5 * smooth(0.02, 0.2, run)) * r * 1.18 : y - 9;
   halo(c, cx, cy, 5.5 * r, '#ffb14e', 0.55 * grown, { grain: 0.2 });
   form(c, (q) => {
     const w = neck ? mix(0.8, 0.34, smooth(0.6, 1, grown)) * r : 0;
@@ -346,4 +366,3 @@ export function weekend(ctx, t, s, cam) {
   });
   on(DEEP.table, (c) => smallTable(c, t, glide(t, [[p.name, 0.16], [p.fever, 0.24], [p.fever + 0.55, 0.78], [p.spent, 0.8]])));
 }
-void GLASS;

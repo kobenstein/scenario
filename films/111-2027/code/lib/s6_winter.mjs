@@ -231,6 +231,7 @@ function outsideTheHouse(ctx, t, s, p, now) {
 /** S.25 to S.31 */
 export function advice(ctx, t, s) {
   const p = weekendPlan(s);
+  if (t >= p.in + 0.92) return weekend(ctx, t, s, lens(weekendView(t, p))); // the flight is over
   const now = flight(t, p);
   const corner = Math.hypot(Math.max(now.x, W - now.x), Math.max(now.y, H - now.y));
   if (ROUND.r * now.k > corner + 4) return weekend(ctx, t, s, lens(now.view)); // the window lies behind us
