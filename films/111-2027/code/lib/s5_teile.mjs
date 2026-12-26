@@ -48,7 +48,7 @@ export const GREEN = ['#1f9a68', '#a9f7d2', '#0b4a40', '#e9fff4'];
 /** The figure 1 as a block letter: its middle at 0, 0, 100 units high. Its long stroke is the one that becomes a pipe */
 export const ONE = [[-10, -50], [11, -50], [11, 34], [24, 34], [24, 50], [-24, 50], [-24, 34], [-9, 34], [-9, -26], [-24, -18], [-24, -36]];
 /** The outline of the jersey: 100 units wide under the arms, its collar at 0. hang 0..1 = how far it has unfolded, sway −1 … 1 = its hem swings */
-const cut = (hang, sway) => {
+export const cut = (hang = 1, sway = 0) => {
   const low = (y) => y * hang;
   const right = [[15, -4], [30, -2], [48, 4, 1], [66, low(20)], [86, low(40), 1], [67, low(60), 1], [52, low(46), 1], [50, low(80)], [52, low(128), 1]];
   const hem = [[26, low(131)], [0, low(132)], [-26, low(131)]];

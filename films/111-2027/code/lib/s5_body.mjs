@@ -39,17 +39,18 @@ function step(phase) {
 /**
  * body(ctx, x, y, h, options): feet at (x, y), h = height in px.
  * angle   where the front looks: 0 to us, RIGHT, BACK, LEFT and everything between · short 1 = a jacket · down 0..1 = kneels, seen from behind · lean, bow (radians) = bends over, only from the side
- * ph, amp walk, only from the side
- * head    how far the head turns further than the body, in radians · nod −1..1
+ * ph, amp walk, ph counts two steps · boots(c, x, y, side, lift) = draws a foot instead of the shoe, seen from the front or from behind
+ * head    how far the head turns further than the body, in radians · nod −1..1 · bowed 0..1 = the head sinks forward into the collar (draw the hair over the face with hat(c, looks))
  * left, right = its own two arms: { on: 0 hangs … 1 where it has to be, at: [x, y] = the middle of the palm in units from the feet on the screen, or to: [aside to its left, y, ahead] on the body,
- *         up, face = where fingers and palm point, as [aside to its left, y down, ahead], pose, elbow: [x, y] in units from the feet or bend, only, holds, size, last: 1 = in front of the head }
+ *         up, face = where fingers and palm point, as [aside to its left, y down, ahead], or turned = { yaw, pitch, roll } of the hand on the screen, pose, elbow: [x, y] in units from the feet or bend,
+ *         only, holds, size, last: 1 = in front of the head, hidden: 1 = not drawn }
  * l, r    lit edges on the screen, shade, front as in the kit · sun = where the light on the arms comes from
- * Returns where things are, in units from the feet: { shoulder(k), head }
+ * parts   'all' | 'body' = without the two arms | 'arms' = only the arms, when something stands between them and the body
  */
 export function body(ctx, x, y, h, options) {
   const {
-    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, look, hair = 'short', left = null, right = null,
-    l = 1, r = 1, shade = 0.6, front = 0, sun = [0.8, -0.5], shine = 0.9, rim = 0.12, legs = true, size = 114, wide = [50, 46, 31], wind = 0, hat = null,
+    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, bowed = 0, look, hair = 'short', left = null, right = null,
+    l = 1, r = 1, shade = 0.6, front = 0, sun = [0.8, -0.5], shine = 0.9, rim = 0.12, legs = true, boots = null, size = 114, wide = [50, 46, 31], wind = 0, hat = null, parts = 'all',
   } = options;
   const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
   const seen = seenFrom(angle);
@@ -78,18 +79,22 @@ export function body(ctx, x, y, h, options) {
       const stand = near ? -40 : 38;
       const [stepX, stepY, stepTurn] = step((((ph + (near ? 0 : 0.5)) % 1) + 1) % 1);
       const turn = stepTurn * amp;
-      const foot = [now(mix(stand, stepX, amp), 45 * s), mix(0, -stepY, amp)];
+      const beat = cycle + (near ? 0 : Math.PI); // from the front and from behind one sees the foot come nearer, go away and rise
+      const [ahead, lift] = [amp * Math.cos(beat) * facing, amp * Math.max(0, -Math.sin(beat))];
+      const foot = [now(mix(stand, stepX, amp), (45 + 5 * lift) * s), mix(mix(0, -stepY, amp), 28 * ahead - 62 * lift, share)];
       const hip = [now(0, 46 * s), hipY + mix(0, 12, share)];
-      const ankle = [foot[0] + side * (1 - share) * (Math.sin(turn) * 34 - 6), foot[1] - mix(46, 40, share) - Math.max(0, turn) * 12];
+      const ankle = [foot[0] + side * (1 - share) * (Math.sin(turn) * 34 - 6), foot[1] - mix(46, 40, share) - (1 - share) * Math.max(0, turn) * 12];
       const bent = joint([0, hipY - 20], [side * ankle[0], ankle[1]], 238, 224);
-      const standing = [now(4, 49 * s), mix(-256, -262, share) + 0.5 * KNEEL * down];
-      const knee = amp > 0 ? [mix(standing[0], side * bent[0], Math.min(1, 3 * amp)), mix(standing[1], bent[1], Math.min(1, 3 * amp))] : standing;
+      const standing = [now(4, (49 + 9 * lift) * s), mix(-256, -262 + 10 * ahead - 48 * lift, share) + 0.5 * KNEEL * down];
+      const goes = Math.min(1, 3 * amp) * (1 - share);
+      const knee = [mix(standing[0], side * bent[0], goes), mix(standing[1], bent[1], goes)];
       const [base, edge, dark] = look.legs;
       const cloth = near || look.flat ? look : { ...look, legs: [mixHex(base, dark, 0.7 * (1 - share)), edge, dark] };
       legShape(c, cloth, [hip, knee, ankle], [mix(66, 58, share), mix(47, 45, share), 31], { l: l * (near ? 0.8 : 0.4), r: r * (near ? 0.8 : 0.4), dark: [0, -400 + 0.6 * KNEEL * down, 0, -170 + 0.5 * KNEEL * down] });
-      return { foot, turn, s };
+      return { foot, turn, s, lift };
     };
-    const shoe = ({ foot, turn, s }) => {
+    const shoe = ({ foot, turn, s, lift }) => {
+      if (boots) { boots(c, foot[0], foot[1], s, lift); return; }
       c.save();
       c.translate(...foot);
       c.rotate(side * turn * (1 - share));
@@ -100,7 +105,7 @@ export function body(ctx, x, y, h, options) {
       c.restore();
     };
     const order = nearness(1) >= 0 ? [-1, 1] : [1, -1]; // the far one first
-    if (legs) {
+    if (legs && parts !== 'arms') {
       const both = order.map(leg);
       if (down <= 0) both.forEach(shoe);
       else c.save(), c.beginPath(), c.rect(-400, -400, 800, 460), c.clip(), both.forEach(shoe), c.restore();
@@ -115,24 +120,29 @@ export function body(ctx, x, y, h, options) {
       const on = own.on ?? (own.at || own.to ? 1 : 0);
       const name = k > 0 ? 'left' : 'right';
       const top = [now(near ? -10 : 0, 98 * s), -766];
-      const swung = (point) => (amp > 0 ? about([point[0] - top[0], point[1] - top[1]], side * (near ? -0.46 : 0.46) * swing, 0).map((value, i) => value + top[i]) : point);
+      const swung = (point, lower) => { // from the side the arm turns round the shoulder, from the front and from behind it only seems to hang lower or higher
+        if (!(amp > 0)) return point;
+        const turned = about([point[0] - top[0], point[1] - top[1]], side * (near ? -0.46 : 0.46) * swing, 0);
+        return [mix(turned[0] + top[0], point[0] + 0.5 * lower * swing * s * k, share), mix(turned[1] + top[1], point[1] + lower * swing * k, share)];
+      };
       const hang = {
-        palm: moved(swung([now(near ? 12 : 26, 137 * s), mix(-444, -434, share)])),
-        elbow: moved(swung([now(near ? -14 : -6, 146 * s), mix(-610, -604, share)])),
+        palm: moved(swung([now(near ? 12 : 26, 137 * s), mix(-444, -434, share)], 17)),
+        elbow: moved(swung([now(near ? -14 : -6, 146 * s), mix(-610, -604, share)], 6)),
         up: [0.03 * k, 1, 0.12 + 0.4 * (near ? 1 : -1) * swing], face: [-k, 0, -0.4],
       };
       const shoulder = moved(top);
       const aim = own.at ?? (own.to ? moved([across(own.to)[0], own.to[1]]) : hang.palm);
       const palm = [mix(hang.palm[0], aim[0], on), mix(hang.palm[1], aim[1], on)];
       const mixed = (from, to) => (to ? from.map((value, i) => mix(value, to[i], on)) : from);
-      const how = { pose: mixPose(POSE.relaxed, own.pose ?? POSE.relaxed, on), side: name, ...turnTo(across(mixed(hang.up, own.up)), across(mixed(hang.face, own.face)), name), only: own.only ?? null, holds: own.holds ?? null, t: t + (k > 0 ? 0 : 3) };
+      const turned = own.turned ?? turnTo(across(mixed(hang.up, own.up)), across(mixed(hang.face, own.face)), name);
+      const how = { pose: mixPose(POSE.relaxed, own.pose ?? POSE.relaxed, on), side: name, ...turned, only: own.only ?? null, holds: own.holds ?? null, t: t + (k > 0 ? 0 : 3) };
       const long = (own.size ?? size);
       let elbow = own.elbow ?? null;
       if (!elbow && on > 0) elbow = joint(shoulder, [aim[0] - (aim[0] - shoulder[0]) * 0.12, aim[1] - (aim[1] - shoulder[1]) * 0.12], 164, 142, own.bend ?? 1);
       const bent = elbow ? [mix(hang.elbow[0], elbow[0], on), mix(hang.elbow[1], elbow[1], on)] : hang.elbow;
       const dark = near || look.flat ? look : { ...look, coat: [mixHex(look.coat[2], look.coat[0], 0.35 + 0.65 * share), look.coat[1], look.coat[2]] };
       return { near, own, draw: (alpha = 1) => {
-        if (alpha <= 0) return;
+        if (alpha <= 0 || own.hidden || parts === 'body') return;
         c.save();
         c.globalAlpha *= alpha;
         longArm(c, dark, shoulder, palm, how, { elbow: bent, size: long, wide, sun, shine: near ? shine : 0.5 * shine, rim, shade, part: own.part ?? 'all' });
@@ -142,7 +152,8 @@ export function body(ctx, x, y, h, options) {
     const arms = order.map(armOf);
     const inside = (picture) => { c.save(); c.translate(-40 * leaning, drop); c.rotate(0.1 * leaning); picture(); c.restore(); };
     const farOut = smooth(-0.75, -0.2, nearness(order[0]));
-    if (arms[0].own.hidden !== true) arms[0].draw();
+    if (parts === 'arms') { arms.forEach((arm) => arm.draw()); return; }
+    arms[0].draw();
     for (const arm of arms) if (arm.own.behind) arm.draw();
 
     // ── coat ──
@@ -168,7 +179,7 @@ export function body(ctx, x, y, h, options) {
       if (Math.abs(bends) > 0.001) upper();
       neckline(c, look, seen);
       c.save();
-      c.translate(12 * Math.sin(looks), -922 + 3 * amp * Math.sin(2 * cycle - 0.5));
+      c.translate(12 * Math.sin(looks), -922 + 58 * bowed + 3 * amp * Math.sin(2 * cycle - 0.5));
       c.rotate(0.012 * Math.sin(t * 0.8) - 0.35 * bends - 0.06 * leaning);
       headF(c, look, hair, Math.sign(looks || 1) * Math.min(1, around), nod, { l, r, back: clamp(around - 1) });
       hat?.(c, looks);

@@ -103,7 +103,7 @@ function runner(ctx, x, h, t, { kind, hair, skin, off, far, near, bare = 0 }) {
     form(c, limb([on([-85, -508]), on([0, -499]), on([87, -508])], [11, 11, 11], 24), mixHex(tone, dark, 0.55), sh(...on([90, -520]), ...on([-10, -500]), light, 0.55)); // the belt of the coat
     if (h > 700) { // the badge flies behind on its ribbon
       const flies = Math.sin(t * 13 + off * 9);
-      const [neck, end] = [on([30, -800]), [on([-150, -796])[0], on([-150, -796])[1] + 20 * flies]];
+      const [neck, end] = [on([30, -800]), [on([-150, -858])[0], on([-150, -858])[1] + 20 * flies]]; // above the egg of the runner behind him
       const middle = [(neck[0] + end[0]) / 2 + 6, (neck[1] + end[1]) / 2 - 26 - 12 * Math.sin(t * 13 + off * 9 + 1.2)];
       form(c, limb([on([72, -752]), neck, middle, end], [5, 5, 5, 4.5], 40), '#37bde0', sh(neck[0] + 20, neck[1] - 10, middle[0], middle[1] + 10, '#c8f6ff', 0.8));
       c.save();

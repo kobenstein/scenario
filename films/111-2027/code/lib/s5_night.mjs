@@ -135,6 +135,18 @@ export function lampRows(ctx, see, { cyan = () => 0, gold = () => 0, paint = 1, 
   for (const [, draw] of waiting) draw(ctx);
 }
 
+/** Both rows seen from far away, two strings of pearls. cyan(z), gold(z) 0..1 = their light, goldSize = how much larger the golden ones are, white = how pale the lamps are. An unlit lamp is a small dull dot */
+export function pearls(ctx, see, { cyan = () => 1, gold = () => 1, size = 1, goldSize = 1, white = 0.6 } = {}) {
+  for (const [side, [tone, glow], light, more] of [[1, GOLD, gold, goldSize], [-1, CYAN, cyan, 1]]) {
+    const lamps = Array.from({ length: RUNWAY.count }, (_, i) => { const [x, z] = lampAt(side, i); const [sx, sy, k, deep] = see([x, 1, z]); return { x: sx, y: sy, k: k * size * more, deep, lit: Math.round(8 * clamp(light(z))) / 8 }; })
+      .filter(({ x, y, deep }) => deep > 1 && x > -40 && x < W + 40 && y < H + 40);
+    const dots = (list, more = 1) => (c) => { for (const { x, y, k } of list) { const r = more * Math.max(1.8, 0.55 * k); c.moveTo(x + r, y); c.arc(x, y, r, 0, TURN); } };
+    form(ctx, dots(lamps.filter(({ lit }) => lit < 1), 0.9), side > 0 ? '#6f5c8e' : '#4b62a8');
+    for (const { x, y, k, lit } of lamps) if (lit > 0) halo(ctx, x, y, 4.4 * k, glow, 0.85 * lit, { grain: 0 });
+    form(ctx, dots(lamps.filter(({ lit }) => lit >= 0.5)), mixHex(tone, '#ffffff', white));
+  }
+}
+
 /** Woods or hills far behind everything, always as far away from the camera, and in front of them dark ground, so that lamps and towers stand on something. rows = [[metres away, lowest top, how much more the highest, how many tops], …], the farthest first */
 export function farWood(ctx, see, rows, { tones = ['#4a3d8e', '#272a72'], ground = 0.92, deep = 210 } = {}) {
   const { at, yaw } = see;

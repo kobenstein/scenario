@@ -7,13 +7,12 @@ import { POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { CYAN, GOLD } from './runway.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { longShadow } from './s3_teile.mjs';
 import { BACK, body, LEFT, RIGHT } from './s5_body.mjs';
 import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, stand } from './s5_family.mjs';
 import { hardestWorld } from './s5_hardest.mjs';
-import { farWood, field, lampAt, mirrored, RUNWAY } from './s5_night.mjs';
+import { farWood, field, mirrored, pearls, RUNWAY } from './s5_night.mjs';
 import { once, ringGlow } from './s5_teile.mjs';
 import { lever, leverAt } from './switch.mjs';
 
@@ -76,11 +75,7 @@ function night(ctx, t, pose, a) {
       c.arc(x, y, r, 0, TURN);
     }
   }, rgba('#ffd9a0', 0.85));
-  for (const [side, [tone, glow]] of [[1, GOLD], [-1, CYAN]]) {
-    const lamps = Array.from({ length: RUNWAY.count }, (_, i) => lampAt(side, i)).map(([x, z]) => out([x, 1, z])).filter(([x, y]) => x > -40 && x < W + 40 && y < H + 40);
-    for (const [x, y, k] of lamps) halo(ctx, x, y, 4.4 * k, glow, 0.85, { grain: 0 });
-    form(ctx, (c) => { for (const [x, y, k] of lamps) { const r = Math.max(1.8, 0.55 * k); c.moveTo(x + r, y); c.arc(x, y, r, 0, TURN); } }, mixHex(tone, '#ffffff', 0.6));
-  }
+  pearls(ctx, out, { gold: () => 0 }); // the golden row waits for these two
 }
 /** The glass and the floor. lamp 0..1 = how far the light of the small lamp reaches */
 function room(ctx, t, pose, see, { stars = 1, lamp = 1 } = {}) {
@@ -263,7 +258,10 @@ export const glassOpens = {
         q.scale(1 / now.r, 1 / now.r);
         q.translate(-now.x, -now.y);
         if (clear >= 1) clip(q);
-        else lightOver(q, 'the glass clears', clip, ringOfLight(now.x, now.y, 0, 1700 * clear ** 1.5, 60 + 300 * clear));
+        else {
+          q.globalAlpha *= smooth(0, 0.08, u);
+          lightOver(q, 'the glass clears', clip, ringOfLight(now.x, now.y, 0, 1700 * clear ** 1.5, 60 + 300 * clear));
+        }
         q.restore();
       },
     }));

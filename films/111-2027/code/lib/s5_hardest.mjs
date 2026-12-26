@@ -7,7 +7,7 @@ import { lightOver, ringOfLight } from './s2_light.mjs';
 import { decadePlan, theSwitch } from './s5_decade.mjs';
 import { egg, eggsPlan, eggsWorld, FAR_EGG } from './s5_eggs.mjs';
 import { crib, father, mother } from './s5_family.mjs';
-import { farWood, field, lampRows, streak } from './s5_night.mjs';
+import { farWood, field, lampRows, RUNWAY, streak } from './s5_night.mjs';
 import { ringGlow } from './s5_teile.mjs';
 import { CAB, tower } from './tower.mjs';
 
@@ -92,7 +92,9 @@ export function hardestWorld(ctx, t, s) {
     tower(c, see, t, { at: TOWER, people: 0, lit: 1, light: ['#e79a86', -1] });
     glass = milkGlass(c, see, t);
   };
-  lampRows(ctx, see, { cyan: () => 1, gold: () => 1, paint: 1, among: [[z, far], [0, (c) => theSwitch(c, see, t, decadePlan(s), { months: 0 })]] });
+  // it was not up to the FDA: the golden row, which its YES had lit, goes out again, from here to the far end
+  const waits = (at) => 1 - s2(clamp((t - p.wasnt - 0.12 - (at - RUNWAY.from) / 760) / 0.22));
+  lampRows(ctx, see, { cyan: () => 1, gold: waits, paint: 1, among: [[z, far], [0, (c) => theSwitch(c, see, t, decadePlan(s), { months: 0 })]] });
   return glass;
 }
 export const hardest = (ctx, t, s) => { hardestWorld(ctx, t, s); };

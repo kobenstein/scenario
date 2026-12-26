@@ -10,6 +10,8 @@ import { backOntoTheRunway, landing, underTheBelly } from '../lib/s5_landing.mjs
 import { legs } from '../lib/s5_legs.mjs';
 import { bundleIsPipes, endsAreWindows, pipes, throughHisWindow, windows } from '../lib/s5_pipes.mjs';
 import { ampouleFliesOff, valves } from '../lib/s5_valves.mjs';
+import { lampIsMedicine, walk } from '../lib/s5_walk.mjs';
+import { paneCloses, yes } from '../lib/s5_yes.mjs';
 
 export default () => [
   { id: '5.01', pre: 1.4, draw: crib, out: bundleIsPipes },
@@ -24,4 +26,6 @@ export default () => [
   { id: '5.15', draw: eggs, out: eggIsAWindow },
   { id: '5.16', draw: hardest, out: throughTheGlass },
   { id: '5.17', draw: cab, out: glassOpens },
+  { id: '5.23', pre: 0.76, draw: yes, fromClip: paneCloses, out: lampIsMedicine },
+  { id: '5.25', draw: walk },
 ];
