@@ -31,7 +31,7 @@ const A1 = memo('1.01', (L) => {
   return { pen, grab, fil, doo, mach, too, chk, gets, so, many, lines, late, few, still, empty, one, alm, wr, down, end, rows, e1, T, tilt: L.R['1.01'] + .56, ck: { 1: chk, 0: gets, 2: many - .06, 4: lines - .02, 6: late - .02 } };
 });
 // how far row i is written at t: [box, word]
-const PART = [[.02, .2, .26, .76], [.02, .24, .3, .98], [0, .42, .2, 1]];
+const PART = [[.02, .19, .24, .69], [.02, .24, .3, .98], [0, .42, .2, 1]];
 const rowA = (t, q, i) => { const [t0, d] = q.rows[i], u = (t - t0) / d, p = PART[Math.min(2, i)]; return u <= 0 ? [0, 0] : [seg(u, p[0], p[1]), seg(u, p[2], p[3])]; };
 // relief of the sheet: a hill whose crest lies just before the far edge
 const reliefA = (A) => (y) => (y < 150 ? A * (1 - ((150 - y) / 62) ** 2) : A * (.5 + .5 * Math.cos(Math.PI * clamp((y - 150) / 540))));
@@ -135,7 +135,7 @@ function tipA(t, q) {
   if (u < p[1]) { const v = seg(u, p[0], p[1]) * 4, n = Math.min(3, Math.floor(v)); return [lerp(b[n][0], b[n + 1][0], v - n), lerp(b[n][1], b[n + 1][1], v - n), 0]; }
   if (u < p[2]) { const v = E.sio(seg(u, p[1], p[2])), a = T(0); return [lerp(b[4][0], a[0], v), lerp(b[4][1], a[1], v), 0]; }
   if (i || u < p[3]) return [...T(seg(u, p[2], p[3])).slice(0, 2), 0];
-  const v = E.io(seg(u, p[3], 1)), a = T(1), n = S.boxPts(BX, RY(1), BS, 4)[0]; return [lerp(a[0], n[0], v), lerp(a[1], n[1], v), .16 * Math.sin(Math.PI * v)];
+  const v = E.sio(seg(u, p[3], 1)), a = T(1), n = S.boxPts(BX, RY(1), BS, 4)[0]; return [lerp(a[0], n[0], v), lerp(a[1], n[1], v), .16 * Math.sin(Math.PI * v)];
 }
 // the drop: where it stands in the picture and how big it is
 function dropA(t) { const q = A1(), cq = camA(t), Z = reliefA(hillA(t)), C = eye({ ...cq, z: Z(cq.y) }), y = RY(8), m = C.p(TX + 156, y + 4, 0), g = E.outC(seg(t, q.down + .02, q.down + .5)), sw = E.in(seg(t, q.down + .4, q.end + .2)); return { x: m[0], y: m[1], r: g > 0 ? m[2] * (4 + 7 * g + 10 * sw) * (1 + .03 * Math.sin(t * 9) * (1 - sw)) : 0 }; }
@@ -544,7 +544,7 @@ function shot113(ctx, t) { world13(ctx, t); card13(ctx, t); }
 // 1.12 → 1.13: down into the print. One rib turns level and is the ridge, the dark behind it is the sky
 function ribToRidge(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); const q = A12(), z = cam12(t), c = -.86 + 1.74 * 9.5 / RIBS12, map = (p) => [(p[0] - 1180 - 24 * seg(t, q.a, q.end)) * z + 1180, (p[1] - 640) * z + 640], a = map(PR12(c + .044, -.2, -3)), b = map(PR12(c + .044, .5, -3)), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-  const HALF = .42, SOON = .345, v = clamp((u - HALF) / (1 - HALF)), w = clamp((u - SOON) / (1 - SOON)), e = E.sio(w), C1 = cam13(t), cy = lerp(GY - (GY - 540) / 1.4, C1[1], e), z1 = lerp(1.4, C1[2], e), h = (GY - cy) * z1 + 540, k = 1 - E.sio(seg(v, 0, .5)), k2 = 1 - seg(w, .01, .1);
+  const HALF = .4776, SOON = .41, v = clamp((u - HALF) / (1 - HALF)), w = clamp((u - SOON) / (1 - SOON)), e = E.sio(w), C1 = cam13(t), cy = lerp(GY - (GY - 540) / 1.4, C1[1], e), z1 = lerp(1.4, C1[2], e), h = (GY - cy) * z1 + 540, k = 1 - E.sio(seg(v, 0, .5)), k2 = 1 - seg(w, .01, .1);
   // the letters and the moon already come up in the dark of the print, so the picture never stands empty
   const letters = () => { world13(ctx, t, { cam: [lerp(990, C1[0], e), cy, z1], rise: lerp(.13, 1, E.outC(w)), dusk: 1 - E.sio(seg(w, 0, .86)), sky: (c) => { const k = 1 - E.sio(seg(v, 0, .6)); if (k > 0) { c.fillStyle = rgba('#060a2c', k); c.fillRect(-100, -100, 2120, 1300); } } }); if (k2 > 0) { ctx.fillStyle = rgba('#060a2c', k2); ctx.fillRect(-100, h - 14, 2120, 14); } };
   if (u < HALF) { const e = u / HALF, zz = Math.exp(Math.log(25) * (.5 * e * e + .5 * E.sio(e))), g = E.sio(Math.min(1, e * 1.15)); ctx.save(); ctx.translate(lerp(m[0], 960, g), lerp(m[1], GY, g)); ctx.rotate(-ang * g); ctx.scale(zz, zz); ctx.translate(-m[0], -m[1]); before(ctx); ctx.restore(); const s = E.sio(seg(e, .5, .92)); if (s > 0 && w <= 0) K.stars(ctx, t, { a: .75 * s, dx: -1.8, hide: (X, Y) => Y > 330 || Y < GY - 31 * zz });   // the first stars already stand in the dark of the print
@@ -967,7 +967,7 @@ function bellToLid(ctx, u1, before, after, t) {
 }
 // 1.30 → 1.31: noon runs out. Behind the golden line the heading of the page rises as three steps, and the camera comes down to your shoes
 function rowToLine(ctx, u, before, after, t) {
-  if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); const e = E.ioC(u), C = eyeMix(eyeK(t), cam31(t), e), night = E.sio(seg(u, .1, .85)), back = u < .1, g = E.sio(seg(u, .03, .56)), old = 1 - E.sio(seg(u, .1, .3));
+  if (u <= 0) return before(ctx); if (u >= 1) return after(ctx); const e = E.sio(u), C = eyeMix(eyeK(t), cam31(t), e), night = E.sio(seg(u, .1, .85)), back = u < .1, g = E.sio(seg(u, .03, .56)), old = 1 - E.sio(seg(u, .1, .3));
   world29(ctx, t, { cam: C, day: 1 - night, me: 0 }); shot131(ctx, t, { cam: C, strip: E.sio(seg(u, .3, .5)), night, off: 3 * RH31 * (1 - g), deep: u > .9 ? 1600 : TD31 + 34 + 1500 * E.in(seg(u, .5, .9)), L: lerp(1, SZ31, e), noMe: back, old, sa: 1 - old, dim: E.sio(seg(u, 0, .6)), right: lerp(71, XR31, E.in(seg(u, .45, .9))) });
   if (back) { const P = at31(eye(C)), p = P(-55.9 + .8 * u * 10, 0, -61 + 2 * u * 10), h = 100 * p[2] * lerp(1, SZ31, e); ctx.save(); ctx.globalAlpha *= .5; fill(ctx, ell(p[0] - h * .16, p[1] + h * .01, h * .26, h * .035), '#8a4a2a'); ctx.restore(); ctx.save(); ctx.translate(p[0], 0); ctx.scale(lerp(1, .54, E.sio(u * 10)), 1); ctx.translate(-p[0], 0); K.du(ctx, p[0], p[1], h, t, { pose: 'back', light: [.7, -.7], rim: '#fffbe0', look: .5 * (1 - u * 10), wind: .5, turn: E.sio(u * 10) }); ctx.restore(); }
 }
@@ -1487,7 +1487,7 @@ function age39(ctx, i, x, y, z, t, o = {}) {
 }
 const letter39 = (i) => S.baked('139L|' + i, 340, 700, (c) => { const s = 390, w = textW(LET[i], { size: s }); c.save(); c.translate(170, 690); c.scale(Math.min(1.12, 300 / w), 2.42); type(c, LET[i], 0, 0, { size: s, align: 'center', col: '#33216a' }); c.restore(); });
 const grow39 = (t, i) => { const q = A38(); return E.outC(seg(t, q.gen - .16 + Math.abs(i - 3) * .075, q.gen + .5 + Math.abs(i - 3) * .075)); };
-function letters39(ctx, t, C, mg = 0) { const em = E.io(mg); for (let i = 0; i < 7; i++) { const g = grow39(t, i); if (g <= 0) continue; const im = letter39(i), X = (i - 3) * SLOT * (1 - em), N = 64; ctx.save(); ctx.globalAlpha *= .94; const xe = 960 + X * C.z, y0 = edge38(C, xe); fill(ctx, poly([[xe - 26 * C.z, y0], [xe + 26 * C.z, y0], [xe + 40 * C.z, y0 + 60 * C.z], [xe - 40 * C.z, y0 + 60 * C.z]]), rgba('#33216a', .8)); for (let j = 0; j < N; j++) { const v = j / N; if (v > g) break; const a = v * (.7 + .3 * v), b = (v + 1 / N) * (.7 + .3 * (v + 1 / N)), Y0 = 44 + 860 * a, Y1 = 44 + 860 * b, p = 1 + .2 * Y0 / 955, xc = 960 + X * C.z * p, w = 430 * C.z * p * (1 - .7 * em); ctx.drawImage(im, 0, v * im.height, im.width, im.height / N + .5, xc - w / 2, y0 + Y0 * C.z, w, (Y1 - Y0) * C.z + .8); } ctx.restore(); } }
+function letters39(ctx, t, C, mg = 0) { const em = E.sio(clamp(mg * 1.15)); for (let i = 0; i < 7; i++) { const g = grow39(t, i); if (g <= 0) continue; const im = letter39(i), X = (i - 3) * SLOT * (1 - em), N = 64; ctx.save(); ctx.globalAlpha *= .94; const xe = 960 + X * C.z, y0 = edge38(C, xe); fill(ctx, poly([[xe - 26 * C.z, y0], [xe + 26 * C.z, y0], [xe + 40 * C.z, y0 + 60 * C.z], [xe - 40 * C.z, y0 + 60 * C.z]]), rgba('#33216a', .8)); for (let j = 0; j < N; j++) { const v = j / N; if (v > g) break; const a = v * (.7 + .3 * v), b = (v + 1 / N) * (.7 + .3 * (v + 1 / N)), Y0 = 44 + 860 * a, Y1 = 44 + 860 * b, p = 1 + .2 * Y0 / 955, xc = 960 + X * C.z * p, w = 430 * C.z * p * (1 - .7 * em); ctx.drawImage(im, 0, v * im.height, im.width, im.height / N + .5, xc - w / 2, y0 + Y0 * C.z, w, (Y1 - Y0) * C.z + .8); } ctx.restore(); } }
 const rise39 = (t, i) => { const q = A38(); return E.outC(seg(t, q.b - .16 + Math.abs(i - 3) * .06, q.b + .34 + Math.abs(i - 3) * .06)); };
 function stand38(ctx, t, dx, dy) { const y = 1080; ctx.save(); ctx.translate(dx, dy); const m = { fill: '#241d5c', light: [1, -.3], lit: '#e08a5c', litW: 8 }; solid(ctx, limb([[0, 330], [0, y]], [11, 14]), m); solid(ctx, limb([[0, 820], [-130, y + 40]], [9, 9]), m); solid(ctx, limb([[0, 820], [130, y + 40]], [9, 9]), m); ctx.translate(0, 300); ctx.rotate(-.42); solid(ctx, blob([[-70, -52, 1], [70, -74, 1], [96, -86], [96, 86], [70, 74, 1], [-70, 52, 1], [-92, 0]], .6), m); ctx.restore(); }
 function world38(ctx, t, o = {}) {
@@ -1495,7 +1495,7 @@ function world38(ctx, t, o = {}) {
   if (C.e < .02) return table137(ctx, t, { up: up38(t) });
   sky38(ctx, t, C, o); const ds = away * 1000, dy = away * 900;
   // younger and older ones come up from behind the ridge
-  if (t > q.b - .2) for (const i of [0, 6, 1, 5, 2, 4]) { const u = rise39(t, i), mg = E.io(clamp((o.merge ?? 0) * 1.5 - (3 - Math.abs(i - 3)) * .12)), x = X(XC8() + (i - 3) * SLOT * (1 - mg)), yy = edge38(C, x) + 2; if (u > 0 && mg < .97) age39(ctx, i, x, yy + (1 - u) * 300 * z / .45, z, t); }
+  if (t > q.b - .2) for (const i of [0, 6, 1, 5, 2, 4]) { const u = rise39(t, i), mg = E.sio(clamp((o.merge ?? 0) * 1.5 - (3 - Math.abs(i - 3)) * .12)), x = X(XC8() + (i - 3) * SLOT * (1 - mg)), yy = edge38(C, x) + 2; if (u > 0 && mg < .97) age39(ctx, i, x, yy + (1 - u) * 300 * z / .45, z, t); }
   if (away < 1) {
     // the rooms and the bay
     if (X(768) > -200) set38(ctx, t, X(-ds * 1.2), C.gy + (-623.8 + dy) * z, zr, 1920, 1439.6, 'EVENING', z, -ds * 1.2, (c) => table137(c, t, { up: up38(t), noYou: walk > 0 }));
@@ -1652,7 +1652,7 @@ export default (T) => {
     { id: '1.05', draw: shot105, out: { k: 'fn', lead: .36, dur: .72, fn: pageGrows } },
     { id: '1.08', draw: shot108, fast: quick(['1.09', -.3, .7]), out: { k: 'fn', lead: .3, dur: 1.35, fn: tipToLand } },
     { id: '1.10', draw: shot110, out: { k: 'cut' } },
-    { id: '1.12', pre: (R, T) => R['1.12'] - T.clip('C7').end, screen: [1490, 72, 200], draw: shot112, fast: quick(['1.12', -.96, -.45]), out: { k: 'fn', lead: .5, dur: 1.45, fn: ribToRidge } },
+    { id: '1.12', pre: (R, T) => R['1.12'] - T.clip('C7').end, screen: [1490, 72, 200], draw: shot112, fast: quick(['1.12', -.96, -.45]), out: { k: 'fn', lead: .66, dur: 1.61, fn: ribToRidge } },
     { id: '1.13', draw: shot113, fast: quick(['1.14', -.3, .65]), out: { k: 'cut' } },
     { id: '1.16', pre: (R, T) => R['1.16'] - T.clip('C1').end + .012, screen: [845, 480, 231], draw: shot113, fast: quick(['1.16', -.92, -.4]), out: { k: 'fn', lead: .46, dur: 1.45, fn: intoHead } },
     { id: '1.18', draw: shot118, fast: quick(['1.19', -.4, .5], ['1.21', -.65, 1]), out: { k: 'fn', lead: .62, dur: 1.15, fn: toKitchen } },

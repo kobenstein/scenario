@@ -122,7 +122,7 @@ function deskOf(ctx, V, t) {
   // your hand hangs over the next empty box, gives up and lays the pen down
   const leave = E.in(seg(t, lain + 0.22, lain + 0.95));
   if (t > q.up + 0.6 && leave < 1) {
-    const h = box(7), lay = E.io(seg(t, q.give - 0.12, lain)), open = E.sio(seg(t, lain, lain + 0.26)), s0 = (V.p(0, 0, 0.45)[2] * 0.15) / 352, s = lerp(s0 * 1.12, size, lay);
+    const h = box(7), lay = E.sio(seg(t, q.give - 0.34, lain)), open = E.sio(seg(t, lain, lain + 0.26)), s0 = (V.p(0, 0, 0.45)[2] * 0.15) / 352, s = lerp(s0 * 1.12, size, lay);
     const x = lerp(h[0] + 34 + 5 * sway(t, 1, 2), p0[0], lay) + 40 * open + 760 * leave, y = lerp(h[1] - 46 + 6 * sway(t, 2, 2), p0[1], lay) - 60 * Math.sin(Math.PI * lay) + 10 * open + 620 * leave, r = lerp(0.12, turn + (52 * Math.PI) / 180, lay) - 0.1 * open;
     ctx.save(); ctx.globalAlpha *= 0.34 * (1 - leave); fill(ctx, blob(xf([[30, 20], [120, -20], [260, -30], [420, 60], [900, 380], [900, 620], [360, 260], [150, 130]], { x: x - 6, y: y + 26, s, r: r * 0.9 }), 0.9), '#0e0628'); ctx.restore();
     K.hand(ctx, 'pinch', x, y, s, t, { close: 1 - open, light, m: K.skinIn(0.3), r, sleeveLen: 900, rim: '#ffd9a0', rimA: 0.7, item: t < lain ? (c, k) => penAt(c, k.x, k.y, k.s, r - (52 * Math.PI) / 180, null) : t < lain + 0.16 ? (c) => { c.save(); c.globalAlpha *= 1 - E.sio(seg(t, lain, lain + 0.16)); penAt(c, p0[0], p0[1], size, turn, null); c.restore(); } : null });
@@ -1301,7 +1301,8 @@ function proofPlace(ctx, t) {
   const flash = flashAt(t), opt = { night, shadeTo, shadeA: 1 - E.sio(seg(night, 0.25, 0.8)) }, stone = (p, g) => over(ctx, p.a, (c) => L.stone34(c, V, p.i, p, { ...opt, glow: g }));
   for (const p of down) stone(p, flash * 0.4);
   const board = seg(t, q.again19 + 0.1, q.again19 + 0.55), tick = seg(t, T.k === 6 ? T.at + (PROOF.n - 1) * T.dt + 0.2 : 1e9, T.k === 6 ? T.at + (PROOF.n - 1) * T.dt + 0.55 : 1e9 + 1), miss = T.gap > 0 ? T.at + (T.gap - 1) * T.dt + FALL : 1e9, sad = Math.exp(-Math.max(0, t - miss) * 6) * (t > miss ? 1 : 0);
-  const signAt = [ax(1.9) + 1.02, 1.9], drawSign = () => { if (board <= 0) return; ctx.save(); const f = V.p(signAt[0], 0, signAt[1]); ctx.translate(0, (1 - E.back(board)) * -520); L.verdict(ctx, V, ...signAt, t, { tick, lit: tick > 0 ? 0.8 * E.sio(tick) : 0, night, shake: sad }); ctx.restore(); void f; };
+  const no = seg(t, q.finds - 0.08, q.finds + 0.86), says = 0.13 * E.sio(clamp(no * 5)) * (1 - no) * Math.sin(no * TAU * 2.25); // "right away it finds out": the board shakes its head once, its box stays empty
+  const signAt = [ax(1.9) + 1.02, 1.9], drawSign = () => { if (board <= 0) return; ctx.save(); const f = V.p(signAt[0], 0, signAt[1]); if (says) { ctx.translate(f[0], f[1]); ctx.rotate(says); ctx.translate(-f[0], -f[1]); } ctx.translate(0, (1 - E.back(board)) * -520); L.verdict(ctx, V, ...signAt, t, { tick, lit: tick > 0 ? 0.8 * E.sio(tick) : 0, night, shake: sad }); ctx.restore(); };
   let signDone = false; for (const p of up) { if (!signDone && p.z < signAt[1]) { drawSign(); signDone = true; } stone(p, t < q.again19 + 0.3 ? 0.55 * seg(t, setAt(p.i), setAt(p.i) + 0.1) * (1 - seg(t, setAt(p.i) + 0.1, setAt(p.i) + 0.45)) : flash * 0.4); } if (!signDone) drawSign();
   if (T.gap > 0 && t > q.tries) L.missing34(ctx, V, STONES[T.gap], seg(t, miss - 0.05, miss + 0.05) * (1 - T.back) * (0.55 + 0.45 * Math.sin((t - miss) * 13)));
   // the machine: behind it the way is empty; then it sets its own stones
@@ -1766,12 +1767,14 @@ const hallCam = (t) => {
     [q.r + 0.1, q.late - q.r - 0.36, [1262, 452, 1.3], E.sio], [q.late - 0.34, 0.56, [1010, 330, 1.74], E.io], [q.late + 0.2, 0.6, [1012, 330, 1.78], E.sio],
     [q.r32 - 0.22, 0.98, [150, 618, 1.06], E.io], [q.r32 + 0.8, q.r33 - q.r32 - 1.1, [206, 612, 1.13], E.sio],
     [q.r33 - 0.3, 0.95, [1330, 578, 0.9], E.io], [q.r33 + 0.65, q.r34 - q.r33 - 0.72, [2440, 572, 0.92], (v) => 0.35 * v + 0.65 * v * v * (3 - 2 * v)],
-    [q.r34 - 0.12, 0.5, [1072, 312, 2.5], E.io], [q.r34 + 0.4, q.r35 - q.r34 - 0.5, [1064, 300, 2.66], E.sio],
-    [q.r35 - 0.16, 0.8, [345, 652, 1.46], E.sio], [q.r35 + 0.56, q.r36 - q.r35 - 0.7, [322, 640, 1.58], E.sio],
-    [q.r36 - 0.12, 0.62, [1290, 772, 1.2], E.io], [q.r36 + 0.55, 0.5, [1282, 768, 1.22], E.sio], [q.stayed + 0.62, q.turned - q.stayed - 0.35, WIDEHALL, E.sio],
+    [q.r34 - 0.42, 0.98, [1072, 312, 2.5], E.sio], [q.r34 + 0.58, q.r35 - q.r34 - 0.68, [1064, 300, 2.66], E.sio],
+    [q.r35 - 0.16, 0.8, [345, 652, 1.46], E.sio], [q.r35 + 0.56, q.r36 - q.r35 - 0.84, [322, 640, 1.58], E.sio],
+    [q.r36 - 0.28, 0.9, [1290, 772, 1.2], E.sio], [q.r36 + 0.64, 0.46, [1282, 768, 1.22], E.sio], [q.stayed + 0.72, q.turned - q.stayed - 0.38, WIDEHALL, E.sio],
   ]);
   void tale;
 };
+/** The turn of the head from the girl at the window to the stairs: 0 … 1, the same pace as the camera. In its middle neither of the two is in the picture */
+const toStairs = (t) => { const q = Q30(); return E.sio(seg(t, q.r36 - 0.28, q.r36 + 0.62)); };
 /** A look upwards: the picture leans back a little */
 const leaning = (ctx, a, draw) => { if (a <= 0) return draw(ctx); ctx.save(); ctx.translate(960, 540); ctx.transform(1, -0.115 * a, 0.16 * a, 1 - 0.1 * a, 0, 0); ctx.translate(-960, -540); draw(ctx); ctx.restore(); };
 /** The second hand jumps, and trembles after the jump */
@@ -1779,17 +1782,17 @@ const secondHand = (t) => { const n = Math.floor(t), f = t - n; return (n + 1 - 
 const HER = { x: 300, y: 1062, h: 540 };
 const lightField = (u) => [[lerp(1130, 950, u), lerp(452, 70, u)], [lerp(1452, 4700, u), lerp(414, 40, u)], [lerp(1518, 4700, u), lerp(788, 846, u)], [lerp(1196, 1040, u), lerp(826, 852, u)]];
 function hallMorning(ctx, t) {
-  const q = Q30(), [cx, cy, z] = hallCam(t), C = cam([cx, cy, z]), up = E.sio(seg(t, q.r34 - 0.05, q.r34 + 0.34)) * (1 - E.sio(seg(t, q.r35 - 0.16, q.r35 + 0.5)));
-  const sun = E.sio(seg(t, q.used - 0.1, q.morning + 0.2)), wide = E.sio(seg(t, q.r33 - 0.05, q.school + 0.1)) * (1 - E.sio(seg(t, q.r34 - 0.1, q.r34 + 0.3)));
-  const jump = seg(t, q.late - 0.02, q.late + 0.4), marks = seg(t, q.one - 0.1, q.one + 0.5), onStairs = t > q.r36 + 0.12;
+  const q = Q30(), [cx, cy, z] = hallCam(t), C = cam([cx, cy, z]), up = E.sio(seg(t, q.r34 - 0.3, q.r34 + 0.5)) * (1 - E.sio(seg(t, q.r35 - 0.16, q.r35 + 0.5)));
+  const sun = E.sio(seg(t, q.used - 0.1, q.morning + 0.2)), wide = E.sio(seg(t, q.r33 - 0.05, q.school + 0.1)) * (1 - E.sio(seg(t, q.r34 - 0.35, q.r34 + 0.42)));
+  const jump = seg(t, q.late - 0.02, q.late + 0.4), marks = seg(t, q.one - 0.1, q.one + 0.5), turn = toStairs(t), onStairs = turn > 0;
   const dim = 0.85 * E.sio(seg(t, q.keys - 0.75, q.keys - 0.1)) * (1 - E.sio(seg(t, q.daughter - 0.22, q.daughter + 0.34))), keysOn = t > q.r32 - 0.3 && t < q.r33 + 0.8, tell = E.sio(seg(t, q.daughter + 0.3, q.telling)) * (1 - E.sio(seg(t, q.r35 + 0.3, q.r35 + 0.8)));
   const pats = lightField(wide);
   const scene = (c) => {
     leaning(c, up, (g) => {
-      L.hallway(g, C, t, { sun, patchAt: pats, cross: 1 - E.sio(clamp(wide * 1.6)), clock: false, door: 0, dust: 26, wall: (w, P4) => { if (wide > 0.02) clipTo(w, poly(P4), () => over(w, t > q.r34 - 0.4 ? 1 - seg(t, q.r34 - 0.1, q.r34 + 0.06) : 1, (g2) => tales(g2, C, t, wide))); else if (sun > 0.9 && t > q.r32 && !onStairs) clipTo(w, poly(P4), () => L.silhouette(w, '#6a5494', (s) => L.daughter(s, C.X(1336), C.Y(858), 372 * z, t, { tell, sheet: 'back' }), 0.7)); else if (onStairs) clipTo(w, poly(P4), () => 0); } });
+      L.hallway(g, C, t, { sun, patchAt: pats, cross: 1 - E.sio(clamp(wide * 1.6)), clock: false, door: 0, dust: 26, wall: (w, P4) => { if (sun > 0.9 && t > q.r32 - 0.05 && !onStairs) clipTo(w, poly(P4), () => tales(w, C, t, wide, tell)); } });
       L.hallClock(g, C.X(1016), C.Y(268), 134 * z, { h: 8, m: 47 + 24 * E.sio(seg(t, q.r36 + 0.1, q.nothing + 0.3)), hands: jump, marks, second: t > q.late ? secondHand(t) : null, a: 1, u: sun });
       if (t < q.r32) L.raincoat(g, C.X(1668), C.Y(500), 1.04 * z, 0.012 * Math.sin(t * 1.7)); // it still hangs there, a moment later you have it on
-      if (!onStairs && t > q.r32 - 0.3) L.daughter(g, C.X(HER.x), C.Y(HER.y), HER.h * z, t, { tell, sheet: 'back', look: 0.5, glint: 0.5 + 0.5 * Math.sin(t * 2.2) });
+      if (turn < 1 && t > q.r32 - 0.3) L.daughter(g, C.X(HER.x - 520 * turn), C.Y(HER.y), HER.h * z, t, { tell, sheet: 'back', look: 0.5, glint: 0.5 + 0.5 * Math.sin(t * 2.2) });
     });
     if (onStairs) stairs36(c, C, t);
   };
@@ -1801,12 +1804,13 @@ function hallMorning(ctx, t) {
 const handsOf = (t, u) => { const w = Math.sin(t * 5.2), v = Math.sin(t * 5.2 + 2.3); return [[lerp(17 + 6 * w, 19 + 5 * w, u), lerp(-62 - 13 * w, -66 - 12 * w, u)], [lerp(-11.5, 23 + 5 * v, u), lerp(-43, -58 - 13 * v, u)]]; };
 /** The upper edge of the light on the wall at x: her shadow stays under it from the first moment on, with all of her head */
 const lightTop = (u, x) => { const [a, b] = lightField(u); return lerp(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0]))); };
-/** The shadow on the wall: she grows with the light, the lid of her school bag springs open, and the story tumbles out of it, down and along the wall */
-function tales(ctx, C, t, u0) {
-  const q = Q30(), z = C.z, u = clamp(u0), x = lerp(1336, 1345, u), h = 858 - lightTop(u, x) - lerp(34, 24, u), k = h / 100, col = '#4d3a7e', open = E.back(seg(t, q.school - 0.28, q.school + 0.12)), lid = open * (1.0 + 0.05 * Math.sin(t * 7)), B = (a, b) => [C.X(x + a * k), C.Y(858 + b * k)], turnLid = (a, b) => { const dx = a - 11.4, dy = b + 67.5, w = -1.75 * lid, c = Math.cos(w), s = Math.sin(w); return B(11.4 + dx * c - dy * s, -67.5 + dx * s + dy * c); };
-  L.silhouette(ctx, col, (s) => { L.daughter(s, C.X(x), C.Y(858), h * z, t, { sheet: null, hands: handsOf(t, clamp(u * 1.4)), look: 0.5 }); if (open > 0) fill(s, blob([turnLid(11.4, -69.8), turnLid(18, -71), turnLid(25, -67.5), turnLid(27, -59), turnLid(23.6, -58.6), turnLid(20.4, -64.6), turnLid(11.4, -65.4)], 0.8), col); }, 0.94);
-  const at = [q.school - 0.04, q.school + 0.56, q.going - 0.12, q.long - 0.1, q.long + 0.42, q.oneE + 0.12];
-  L.shadowTale(ctx, C.X(1660), C.Y(846), 2.72 * z, t, (i) => seg(t, at[i], at[i] + 0.5), { colour: col, light: '#ffe2a8', from: B(18, -65), pour: Math.max(0, t - q.school + 0.2) });
+/** The shadow on the wall: she grows with the light, the lid of her school bag springs open, and the story tumbles out of it, down and along the wall. When you look up at the clock, the light closes over the story and she shrinks back beside the window */
+function tales(ctx, C, t, u0, tell = 1) {
+  const q = Q30(), z = C.z, u = clamp(u0), x = lerp(1336, 1345, u), grown = E.sio(clamp(u / 0.3)), h = lerp(372, 858 - lightTop(u, x) - lerp(34, 24, u), grown), k = h / 100, col = mixc('#6a5494', '#4d3a7e', Math.round(grown * 16) / 16), told = 1 - E.sio(seg(t, q.r34 - 0.24, q.r34 + 0.24)), open = E.back(seg(t, q.school - 0.28, q.school + 0.12)) * E.sio(clamp((u - 0.3) / 0.4)), lid = open * (1.0 + 0.05 * Math.sin(t * 7)), B = (a, b) => [C.X(x + a * k), C.Y(858 + b * k)], turnLid = (a, b) => { const dx = a - 11.4, dy = b + 67.5, w = -1.75 * lid, c = Math.cos(w), s = Math.sin(w); return B(11.4 + dx * c - dy * s, -67.5 + dx * s + dy * c); };
+  L.silhouette(ctx, col, (s) => { L.daughter(s, C.X(x), C.Y(858), h * z, t, { tell, sheet: grown < 0.5 ? 'back' : null, hands: u > 0 ? handsOf(t, clamp(u * 1.4)) : null, look: lerp(0.35, 0.5, grown) }); if (open > 0) fill(s, blob([turnLid(11.4, -69.8), turnLid(18, -71), turnLid(25, -67.5), turnLid(27, -59), turnLid(23.6, -58.6), turnLid(20.4, -64.6), turnLid(11.4, -65.4)], 0.8), col); }, lerp(0.7, 0.94, grown) * seg(t, q.r32 - 0.05, q.r32 + 0.35));
+  if (u <= 0 || told <= 0 || t < q.r33) return;
+  const at = [q.school - 0.04, q.school + 0.56, q.going - 0.12, q.long - 0.1, q.long + 0.42, q.oneE - 0.12];
+  over(ctx, told, (g) => L.shadowTale(g, C.X(1660), C.Y(846), 2.72 * z, t, (i) => seg(t, at[i], at[i] + 0.5), { colour: col, light: '#ffe2a8', from: B(18, -65), pour: Math.max(0, t - q.school + 0.2) }));
 }
 /** The car keys in your hand, huge and close; your sleeve comes from the left, out of the dark */
 function keysInHand(ctx, t) {
@@ -1821,7 +1825,7 @@ const mixJoint = (a, b, w) => (Array.isArray(a) ? a.map((v, i) => mixJoint(v, b[
 const poseMix = (from, to, w) => (t, o) => { const a = (typeof from === 'function' ? from : K.POSES[from])(t, o), b = K.POSES[to](t, o); return Object.fromEntries(Object.keys(a).map((k) => [k, b[k] == null ? a[k] : mixJoint(a[k], b[k], w)])); };
 const seated = (t, o) => { const j = K.POSES.sit(t, o), d = o.drop ?? 10; return { ...j, kN: [19.8, -33.6], aN: [20.6, -4 - d], kF: [21.4, -34], aF: [24.2, -4 - d] }; };
 function stairs36(ctx, C0, t) {
-  const q = Q30(), come = 1 - E.outC(seg(t, q.r36 - 0.02, q.r36 + 0.62)), C = cam([C0.cx - 900 * come, C0.cy - 60 * come, C0.z]), { X, Y, z } = C, look = 0.25 + 0.55 * E.sio(seg(t, q.stayed + 0.2, q.turned + 0.3)) * (1 - 0.7 * E.sio(seg(t, q.nothing + 0.25, q.nothing + 0.7))), laugh = seg(t, q.nothing + 0.06, q.nothing + 0.5), shake1 = 2.2 * Math.sin(t * 24) * Math.sin(Math.PI * laugh);
+  const q = Q30(), come = 1 - toStairs(t), C = cam([C0.cx - 900 * come, C0.cy - 60 * come, C0.z]), { X, Y, z } = C, look = 0.25 + 0.55 * E.sio(seg(t, q.stayed + 0.2, q.turned + 0.3)) * (1 - 0.7 * E.sio(seg(t, q.nothing + 0.25, q.nothing + 0.7))), laugh = seg(t, q.nothing + 0.06, q.nothing + 0.5), shake1 = 2.2 * Math.sin(t * 24) * Math.sin(Math.PI * laugh);
   L.hallStairs(ctx, C, { part: 'back' });
   // you, one step higher, an arm round her; the keys lie beside you
   const y2 = L.stairAt(2)[1], y1 = L.stairAt(1)[1];
@@ -1830,7 +1834,7 @@ function stairs36(ctx, C0, t) {
   L.hallStairs(ctx, C, { part: 'front' });
   // flat on the step behind you, in its shadow
   { const [sx, sy] = L.stairAt(3); ctx.save(); ctx.translate(X(sx + 18), Y(sy - 25)); ctx.scale(1, 0.56); ctx.save(); ctx.globalAlpha *= 0.55; fill(ctx, ell(52 * z, 14 * z, 62 * z, 15 * z), '#3a1f3c'); ctx.restore(); ctx.rotate(-1.44); L.keys3(ctx, 0, 0, 0.57 * z, 0.1, 0); ctx.restore(); }
-  const grow = E.sio(seg(t, q.r36 + 0.35, q.turned - 0.1)), fly = E.sio(seg(t, q.stayed + 0.2, q.nothing + 0.1)), bx = lerp(1228, 905, fly) + 16 * Math.sin(t * 1.9), by = lerp(800, 520, fly) + 12 * Math.sin(t * 2.4), r = lerp(20, 150, grow);
+  const grow = E.sio(seg(t, q.r36 + 0.35, q.turned - 0.1)), fly = E.sio(seg(t, q.stayed + 0.2, q.nothing + 0.1)), bx = lerp(1228, 905, fly) + 16 * Math.sin(t * 1.9), by = lerp(800, 520, fly) + 12 * Math.sin(t * 2.4), r = lerp(20, 150, grow) * E.outC(seg(t, q.r36 + 0.35, q.r36 + 0.65));
   if (t > q.r36 + 0.35) L.storyBubble(ctx, X(bx), Y(by), r * z, t, seg(t, q.nothing, q.nothing + 0.5));
 }
 shot({ id: '3.30', rows: ['3.30', '3.31', '3.32', '3.33', '3.34', '3.35', '3.36'], draw: hallMorning, get out() { return doorSweeps; } });
@@ -2013,7 +2017,7 @@ const Q40 = times('3.40', (S) => ({
   r42: S.r('3.42'), one: S.w('one', 0, '3.42'), line: S.w('line', 0, '3.42'), page: S.w('page', 0, '3.42'), pageE: S.we('page', 0, '3.42'), and: S.w('and', 0, '3.42'), most: S.w('most', 0, '3.42'), life: S.w('life', 0, '3.42'), lifeE: S.we('life', 0, '3.42'), r43: S.r('3.43'),
 }));
 const LOOKOUT = [180, 288, 3.0];
-const cam40 = (t) => { const q = Q40(); return along(t, [1010, 500, 1.02], [[q.dinner - 0.2, q.let - q.dinner, [990, 492, 1.1], E.sio], [q.go - 0.1, 1.15, LOOKOUT, E.io], [q.r41 + 0.4, 2.6, [186, 284, 3.12], E.sio]]); };
+const cam40 = (t) => { const q = Q40(); return along(t, [1010, 500, 1.02], [[q.dinner - 0.2, q.let - q.dinner, [990, 492, 1.1], E.sio], [q.go - 0.24, 1.36, LOOKOUT, E.sio], [q.r41 + 0.4, 2.6, [186, 284, 3.12], E.sio]]); };
 /** The way of the bubble: over the table, back, then out of the window, where it is the sun of the next morning */
 const SUN40 = [30, 270];
 /** The bubble of the kit with a tail that always finds your mouth, however far it leans over the table. tip = the point it speaks from, T 0…1 how much of the tail is left */
@@ -2044,7 +2048,7 @@ function drawFree(ctx, t, C, sun = 0) {
   if (sun > 0) { wash(ctx, x, y, 230 * C.z, '#ffb274', 0.7 * sun, { op: 'source-over', core: 0.2 }); wash(ctx, x, y, 96 * C.z, '#ffd79a', sun, { op: 'source-over', core: 0.3 }); ctx.save(); ctx.globalAlpha *= sun; fill(ctx, circ(x, y, w * 0.5), '#fffbec'); ctx.restore(); }
 }
 function dinnerAndMorning(ctx, t) {
-  const q = Q40(), [cx, cy, z] = cam40(t), B = cam([cx, cy, z]), near = E.sio(seg(z, 1.12, 2.7)), Fr = cam([lerp(cx, cx - 40, near), cy, z * (1 + 0.62 * near)]), dawn = E.sio(seg(t, q.goE + 0.2, q.r41 + 0.42)), gone = seg(wishFree(t).u, 0.8, 0.84);
+  const q = Q40(), [cx, cy, z] = cam40(t), B = cam([cx, cy, z]), near = E.sio(seg(z, 1.12, 2.7)), Fr = cam([lerp(cx, cx - 40, near) - 124 * E.sio(seg(z, 1.8, 2.7)), cy, z * (1 + 0.62 * near)]) /* she is out of the picture before the table is no longer drawn */, dawn = E.sio(seg(t, q.goE + 0.2, q.r41 + 0.42)), gone = seg(wishFree(t).u, 0.8, 0.84);
   const up = E.sio(seg(t, q.say - 0.05, q.thing + 0.1)) * (1 - E.sio(seg(t, q.let, q.go))), after = E.sio(seg(t, q.let + 0.3, q.goE + 0.2));
   L.eveningWall(ctx, B, t, { dawn, between: (c) => { if (gone > 0) drawFree(c, t, B, dawn); } });
   if (near < 1) L.eveningTable(ctx, Fr, t, { lookL: lerp(0.12, -0.28, up), lookR: lerp(0.1, -0.5, after) });

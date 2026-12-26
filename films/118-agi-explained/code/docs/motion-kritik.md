@@ -1561,3 +1561,220 @@ Zwei gleiche Scheiben, eine aus Papier (5.01) · Leuchtwand mit Kristina Lång (
 - 5.17: Die Drehung besteht aus gezeichneten Ansichten, bei 729,03 und 729,30 s wechselt die Ansicht. Im Lauf liest es sich als Drehung, wer sehr genau hinschaut, sieht die beiden Wechsel.
 - 5.26, 5.32, 5.37 und 5.38 stehen 1,2 bis 1,4 s ohne Übergang (Hinweis KURZ). Mehr gibt der gesprochene Satz nicht her.
 - Die Station liegt unter 8, deshalb keine Freigabe von mir. Die neue Note gibt ein Dritter.
+
+# Runde 3 (26.12., 16:08 bis 16:50 Wien): letzte Benotung von Hook, Station 1, 3 und 5
+Neuer Kritiker ohne Kenntnis der alten Noten. Danach sind alle Stationen frei zum Render.
+
+## Hook · Runde 3 · Note 8,3
+
+**Note beim Ansehen** (fest, vor jeder Änderung)
+
+| | |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8,3** |
+
+Ohne Ton verständlich von H.01 bis H.14. Jeder Übergang trägt ein Ding weiter: Kasten wird Uhr, Uhr wird Tisch, Eingabefeld wird Uhr, Ring teilt sich in zwei Leitungen, Stuhllehnen werden Kästchen, Kasten wird Fenster, Fensterlicht wird Blatt. Werkzeuge: 9 Sprünge, alle als Ausschnitt angesehen, alle harmlos (Lichtpuls mit dem Sekundenschlag, blinkender Cursor, Ziffernwechsel, Blase „my back“ knickt auf ihr Wort).
+
+**Schwächste Stellen**
+1. H.07, 23,65 bis 23,80: Das schrumpfende Zifferblatt läuft über die Ziffern 0:00, für vier Bilder sind sie halb Gold auf Weiß. Besser: Ziffern sind schon frei, wenn das Blatt kleiner wird.
+2. H.02, 8,3 bis 8,8: Zeiger steht bei rund 6 Sekunden, die Ziffern sagen 4:58. Nur für Pedanten.
+3. H.10, 28,0 bis 28,6: Die Drehung von oben in die Seitenansicht ist die schnellste Stelle des Hooks, bleibt aber lesbar.
+
+**Muss:** nichts.
+**Kann:** 1 und 2.
+**Bleibt so:** H.01 ganz, Uhr wird Tisch (8,9 bis 9,6), H.04 mit beiden Leitungen, H.05 und H.06 (dieselben drei Blasen in Cyan), geteilter Ring 24,1 bis 24,4, H.09, H.11 mit den Lehnen, H.12 (Liste hängt in die Nacht), H.13, H.14.
+
+**Note nach dem Ausbessern: 8,3** (nichts geändert, alle Teilnoten wie oben)
+
+Die beiden Kann-Stellen noch einmal als Standbilder angesehen (23,40 bis 24,10 und 8,00 bis 9,30) und bewusst gelassen: Die Ziffern 0:00 wechseln genau an der Kante des schrumpfenden Blatts von Dunkel auf Gold, das ist sauber und gewollt. Der Zeiger gehört zum Bild Uhr wird Tisch, das gut ist.
+
+### Selbst ausgebessert
+
+Nichts. Kein Muss, und an diesen Bildern soll nichts mehr verändert werden.
+
+### Noch offen
+
+- Nichts.
+
+**Motion-Kritik ✓ – frei zum Render**
+
+## Station 1 · Runde 3 · Note 8,4
+
+**Note beim Ansehen** (fest, vor jeder Änderung)
+
+| | |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8,5 |
+| Abwechslung | 9 |
+| **Gesamt** | **8,4** |
+
+Die abwechslungsreichste der vier Stationen: Blatt als Hügel, Tintenwolke, Regenmesser, Mond durch das G, Latte auf deinem Scheitel, dein Kopf als Berg voller Etagen, Schatten eines schüchternen Teenagers, Glocke wird Burgerhaube, Turm als Sonnenuhr, sieben Lebensalter, Bücherschlucht. Jeder Übergang trägt ein Ding weiter. Werkzeuge: 2 Sprünge, beide als Ausschnitt angesehen, beide harmlos (Schwenk der Naht, Gold läuft durch die Zeile). 79,13 ist der gewollte Stoß der Fahne.
+
+**Schwächste Stellen**
+1. 1.12 zu 1.13, 91,20 bis 91,60: Der Sturz in den Stiefelabdruck geht in 0,4 s vom ganzen Mond ins Schwarze, die schnellste Fahrt der Station. Zu sehen sein soll: dieselbe Fahrt, gut ein Drittel ruhiger.
+2. 1.01, 45,69 bis 45,77: Die schreibende Hand springt in drei Bildern ans Zeilenende zurück. Zu sehen sein soll: derselbe Weg in sechs bis sieben Bildern.
+3. 1.30 zu 1.31, 154,47 bis 154,77: Die Fahrt an die Treppe heran ist kurz sehr schnell.
+4. 1.39 zu 1.40, 185,80 bis 186,00: Die sieben Lebensalter rutschen in sechs Bildern zu einem gelben Knäuel zusammen.
+
+**Muss:** nichts.
+**Kann:** 1, 2, 3, 4.
+**Bleibt so:** alles andere, besonders 1.05 bis 1.07, 1.13, 1.16 bis 1.18, 1.24 bis 1.29, 1.33 bis 1.36, 1.39, 1.40, 1.41.
+
+**Note nach dem Ausbessern** (neue Standbilder und Vorschau angesehen)
+
+| | vorher | nachher |
+|---|---|---|
+| Bild zeigt den Satz | 9 | 9 |
+| Stil | 8,5 | 8,5 |
+| Eigene Motive | 9 | 9 |
+| Bewegung und Kamera | 8 | 8,5 |
+| Übergänge | 8,5 | 8,5 |
+| Abwechslung | 9 | 9 |
+| **Gesamt** | **8,4** | **8,6** |
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 1.12 → 1.13 | Die Fahrt in den Stiefelabdruck dauert 0,77 s statt 0,61 s. Sie beginnt früher, das Ende bleibt gleich. | 90,92 bis 91,69 | Standbilder, Vorschau, pruefen.mjs |
+| 1.01 | Die schreibende Hand fährt in sieben bis acht Bildern an den Zeilenanfang zurück statt in vier, mit weicher Kurve. | 45,56 bis 45,82 | Standbilder, Vorschau, pruefen.mjs |
+| 1.30 → 1.31 | Die Fahrt an die Treppe läuft gleichmäßig statt mit einem Ruck in der Mitte. Schub je Bild 264 → 75 px. | 154,13 bis 155,38 | Standbilder, Vorschau, pruefen.mjs |
+| 1.39 → 1.40 | Die sieben Lebensalter gleiten über 14 Bilder zusammen statt über sechs, die Buchstaben mit ihnen. | 185,65 bis 186,12 | Standbilder, Vorschau, pruefen.mjs |
+
+Vergleichsbogen: (Bogen nicht im Repo) (1.01, 1.12, 1.30, 1.39).
+
+### Noch offen
+
+- Am Bild nichts.
+- Rechenzeit: Der Sprung in den Fußabdruck (90,9 bis 91,6) braucht in 1080p 0,53 bis 0,60 s je Standbild samt Schreiben der Datei, mehr als die vorgegebenen 250 ms. Vor meiner Änderung waren es 0,51 s. Es kostet nur Renderzeit, darum nicht angefasst.
+
+**Motion-Kritik ✓ – frei zum Render**
+
+## Station 3 · Runde 3 · Note 8,0
+
+**Note beim Ansehen** (fest, vor jeder Änderung)
+
+| | |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 8 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8,0** (nicht frei, solange die drei Muss offen sind) |
+
+Die Bilder sind stark und gehören nur diesem Film: Handtuch als Gebirge, Deckenturm mit HER MOTHER, Baum kopfüber, Ahnenreihe gegen den leeren Weg, Hang mit der Lichtkante, eingelaufener Mantel, Geschichte als Schattenspiel, Gang aus Fensterlicht. Gemessen ist es aber die unruhigste der vier Stationen, vor allem im Flur.
+
+**Schwächste Szenen**
+1. 3.34, 479,00 bis 479,23: Reißschwenk vom Schattenspiel zur Uhr in vier Bildern, dabei springt das Bild einmal um eine volle Breite, und der Schatten im Lichtfleck erscheint in einem Bild (479,23, ebenso 470,85). Zu sehen sein soll: ein ruhiger Schwenk von gut einer halben Sekunde, der auf „clock“ steht.
+2. 3.36, 481,88 bis 482,05: Reißschwenk in fünf Bildern, die Tochter am Fenster verschwindet dabei in einem Bild und sitzt schon auf der Treppe. Zu sehen sein soll: Der Schwenk nimmt sich gut eine halbe Sekunde, sie bleibt stehen, bis sie aus dem Bild ist.
+3. 3.02, 344,33 bis 344,47: Die Hand springt in vier Bildern vom Schreiben zum Ablegen des Stifts. Zu sehen sein soll: eine ruhige Bewegung von einer halben Sekunde.
+4. 3.20, 425,0 bis 428,3: Die Reihe bleibt an der Lücke stehen, danach reagiert über drei Sekunden nichts, auch nicht auf „right away it finds out“. Zu sehen sein soll: Das Notenschild antwortet sofort, der Kasten bleibt leer und das Schild schüttelt sich einmal.
+5. 3.40, 500,65 bis 501,00: Flug vom Esstisch zum Fenster in gut 0,3 s, zu schnell für den ruhigsten Satz der Station.
+
+**Muss:** 1, 2, 3.
+**Kann:** 4, 5. Dazu 3.06 (361,7 bis 363,9): drei Orte in 3,5 s, dicht, aber jeder auf seinem Wort.
+**Bleibt so:** 3.03 bis 3.05, 3.07 bis 3.19, 3.21 bis 3.29, 3.33 (das Schattenspiel selbst), 3.37 bis 3.39, 3.41 bis 3.47.
+
+**Note nach dem Ausbessern** (neue Standbilder und Vorschau angesehen)
+
+| | vorher | nachher |
+|---|---|---|
+| Bild zeigt den Satz | 8,5 | 8,5 |
+| Stil | 8,5 | 8,5 |
+| Eigene Motive | 9 | 9 |
+| Bewegung und Kamera | 7 | 8 |
+| Übergänge | 8 | 8,5 |
+| Abwechslung | 8,5 | 8,5 |
+| **Gesamt** | **8,0** | **8,4** |
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 3.34 | Der Schwenk zur Uhr dauert 0,98 s statt 0,5 s und steht auf „clock“. Das Licht schließt sich über der Geschichte, und ihr Schatten schrumpft in den kleinen Fleck zurück, statt zu springen. Schub je Bild 598 → 164 px. | 478,55 bis 479,55 | Standbilder, Vorschau, pruefen.mjs |
+| 3.36 | Der Schwenk zur Treppe dauert 0,9 s statt 0,6 s. Die Tochter steht am Fenster, bis sie links aus dem Bild ist, dann ist die Wand einen Moment leer, erst danach kommt die Treppe von rechts. Schub je Bild 273 → 112 px. | 481,50 bis 482,40 | Standbilder, Vorschau, pruefen.mjs |
+| 3.32 | Ihr Schatten im Lichtfleck blendet ein, statt in einem Bild da zu sein. | 470,78 bis 471,18 | Standbilder, pruefen.mjs |
+| 3.02 | Die Hand legt den Stift in 0,57 s statt 0,35 s ab, mit weichem Anlauf, und kommt auf „up“ an. | 344,00 bis 344,57 | Standbilder, Vorschau, pruefen.mjs |
+| 3.20 | Auf „finds out“ schüttelt sich das Notenschild einmal, der Kasten bleibt leer. | 425,94 bis 426,88 | Standbilder, Vorschau, pruefen.mjs |
+| 3.40 | Der Flug vom Esstisch zum Fenster folgt der Blase in 1,36 s mit weicher Kurve. Die Frau am Tisch geht ganz aus dem Bild, bevor der Tisch wegfällt. Schub je Bild 314 → 194 px (vorn), das Fenster höchstens 131 px. | 500,11 bis 501,47 | Standbilder, Vorschau, pruefen.mjs |
+
+Vergleichsbogen: (Bogen nicht im Repo) (3.02, 3.20, 3.34, 3.36, 3.40).
+
+### Noch offen
+
+- Kann: 3.06, 361,7 bis 363,9, drei Orte in 3,5 s. Dicht, aber jeder steht auf seinem Wort. Nicht angefasst.
+- Rechenzeit in 1080p, je Standbild samt Schreiben der Datei: Drehung an der Uhr (478,6 bis 479,3) 0,19 s, Drehung zur Treppe (481,6 bis 482,3) 0,25 s.
+
+**Motion-Kritik ✓ – frei zum Render**
+
+## Station 5 · Runde 3 · Note 8,1
+
+**Note beim Ansehen** (fest, vor jeder Änderung)
+
+| | |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8,1** (nicht frei, solange das Muss offen ist) |
+
+Fast jeder Satz ist ohne Ton lesbar, viele Bilder gibt es nur hier: getragener Haken, Licht unter dem Mantel, Elch mit Fischschwanz, Finsternis hinter der Aufnahme, Fragezeichen aus dem Stethoskop, Automat mit der Firma im Sockel, Hausaufgabe in der Auktion, Papageienschatten, Scheibe in der Kapuze.
+
+**Schwächste Szenen**
+1. 5.16, 729,03: Kristina Lång klappt in einem einzigen Bild vom Profil in die Rückenansicht um, gut sichtbar im Licht des Kastens. Zu sehen sein soll: Sie dreht sich in vier bis sechs Bildern weg, oder sie geht im Profil los.
+2. 5.41, 812,8 bis 815,5: 2,7 s ohne eine Bewegung außer dem Kameraatem. Zu sehen sein soll: eine kleine Geste auf „you're the one giving the test“, dazu der Prüfling gegenüber, der sich aufrichtet.
+3. 5.04, 682,7 bis 687,2: das leerste Bild der Station. Zwei kleine Räume am oberen Rand, darunter glatte Wand, in der Mitte ein trübes dunkles Fenster, das eben noch hell war. Zu sehen sein soll: Räume und Ärztinnen größer, Fenster bleibt hell.
+4. 5.09, 702,95 bis 703,25: Die Halle wird in fünf Bildern fast schwarz, und die Gruppe im Fenster ist kurz durchsichtig (Doppelbelichtung). Zu sehen sein soll: Die Frauen gehen schon fest im Schnee, wenn das Fenster aufgeht.
+5. 5.24, 759,0 bis 759,9: I'M SURE OF THAT ist nur rund 0,8 s ganz zu lesen.
+
+**Muss**
+- 5.16, 729,03: Umklappen von Kristina Lång in einem Bild.
+
+**Kann:** 2, 3, 4, 5.
+**Bleibt so:** 5.01, 5.02 und 5.03 (Aufnahme öffnet sich zur Halle), 5.07, 5.08, 5.10 bis 5.15, die Archivwand in 5.16, 5.18 bis 5.27, 5.29 bis 5.40, 5.42 bis 5.46.
+
+**Note nach dem Ausbessern** (neue Standbilder und Vorschau angesehen)
+
+| | vorher | nachher |
+|---|---|---|
+| Bild zeigt den Satz | 8,5 | 8,5 |
+| Stil | 8,5 | 8,5 |
+| Eigene Motive | 9 | 9 |
+| Bewegung und Kamera | 7,5 | 8,5 |
+| Übergänge | 8,5 | 8,5 |
+| Abwechslung | 8 | 8 |
+| **Gesamt** | **8,1** | **8,5** |
+
+### Selbst ausgebessert
+
+| Zeile | was | Zeit | womit geprüft |
+|---|---|---|---|
+| 5.16 | Kristina Lång dreht sich wirklich um: Der Dutt wandert über den Hinterkopf, die Naht über den Mantel, die Wange geht links und kommt rechts. Elf Bilder statt Umklappen in einem, das Licht bleibt links beim Kasten. Neue Funktion `turnRound` in `lib/f118_s5.mjs`, nur hier benutzt. Der Ton bei 729,1 liegt mitten in der Drehung. | 728,96 bis 729,40 | Standbilder Bild für Bild, Vorschau, pruefen.mjs |
+| 5.41 | Der Stift tippt auf „one“ und auf „test“ auf die Karte, dazwischen hüpft die Scheibe wie bisher auf ihren Büchern. | 813,94 bis 815,08 | Standbilder, Vorschau, pruefen.mjs |
+| 5.04 | Das Fenster zwischen den zwei Räumen bleibt hell, Schnee und Birken sind zu sehen. | 682,0 bis 688,1 | Standbilder, pruefen.mjs |
+| 5.09 | Die Frauen gehen schon fest im Schnee, wenn die Halle dunkel wird, keine durchsichtige Gruppe mehr. Der Türrahmen leuchtet früher auf. | 702,56 bis 703,68 | Standbilder, Vorschau, pruefen.mjs |
+| 5.24 | I’M SURE OF THAT bleibt 0,3 s länger stehen. | 759,8 bis 760,5 | Standbilder, Vorschau, pruefen.mjs |
+
+Vergleichsbogen: (Bogen nicht im Repo) (5.04, 5.09, 5.16, 5.24, 5.41).
+
+### Noch offen
+
+- Nichts Zwingendes. Ruhige Strecken mit nur kleinem Kameraatem: 684,1 bis 686,1 · 689,2 bis 691,0 · 745,4 bis 747,3. Sie tragen den Text und dürfen so bleiben.
+- Rechenzeit in 1080p, je Standbild samt Schreiben der Datei: Drehung von Kristina Lång (728,9 bis 729,4) 0,17 s.
+
+**Motion-Kritik ✓ – frei zum Render**

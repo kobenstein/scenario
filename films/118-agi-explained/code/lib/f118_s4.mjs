@@ -43,11 +43,12 @@ const HANDBOX = new Map();
 /**
  * A hand that keeps its pose is painted once and then only moved, turned and scaled. key = row, pose and light; S = the size it is painted in, s = its size now, o as in K.hand.
  * o.r turns the finished picture (the light stays where it is on the screen), a = how much of it is seen.
+ * lit = the turn its light is painted for. A hand that keeps turning needs a fixed one, otherwise its picture depends on which frame asks for it first.
  */
 export function stillHand(ctx, key, pose, x, y, s, S, o = {}) {
-  const { r = 0, a = 1, ...rest } = o;
+  const { r = 0, a = 1, lit = r, ...rest } = o;
   if (a <= 0.004) return;
-  if (r && rest.light) rest.light = [rest.light[0] * Math.cos(r) + rest.light[1] * Math.sin(r), rest.light[1] * Math.cos(r) - rest.light[0] * Math.sin(r)];
+  if (lit && rest.light) rest.light = [rest.light[0] * Math.cos(lit) + rest.light[1] * Math.sin(lit), rest.light[1] * Math.cos(lit) - rest.light[0] * Math.sin(lit)];
   if (!HANDBOX.has(key)) { // how far hand and sleeve reach: measured on a small picture
     const n = 1500, q = 0.25, [, x0] = canvas(n, n); x0.translate(n / 2, n / 2); K.hand(x0, pose, 0, 0, S * q, 0, rest);
     const px = x0.getImageData(0, 0, n, n).data, b = [n, n, 0, 0];
@@ -2022,7 +2023,7 @@ export function hangingLamp(ctx, x, y, w, foot, a) {
 const GIANT = { S: 3.0, skin: { ...K.SKIN.dusk, fill: '#8f6a86', lit: '#ffcf9c', shade: '#3a2862', dark: '#1d1742', line: '#4a3260', nail: '#dcb0a8', nailLit: '#ffeedd', rim: '#ffe3b0' } };
 export function liftHand(ctx, x, y, a, thick, open = 0) {
   const s = thick / 52, close = -1.0, o = { m: GIANT.skin, sl: K.SLEEVE.night, light: [-0.75, -0.7], sleeveLen: 620, rimA: 0.7 }, at = [x - (88 * Math.cos(a) + 63 * Math.sin(a)) * s, y - (88 * Math.sin(a) - 63 * Math.cos(a)) * s];
-  if (open > 0.002) K.hand(ctx, 'pinch', at[0], at[1], s, 0, { ...o, r: a, close: close - 1.1 * open }); else stillHand(ctx, '4.30 giant', 'pinch', at[0], at[1], s, GIANT.S, { ...o, r: a, close });
+  if (open > 0.002) K.hand(ctx, 'pinch', at[0], at[1], s, 0, { ...o, r: a, close: close - 1.1 * open }); else stillHand(ctx, '4.30 giant', 'pinch', at[0], at[1], s, GIANT.S, { ...o, r: a, lit: 0, close });
 }
 /**
  * A waste-paper basket as large as a house, of wire. (x, y) = the middle of its opening, r = half the width of the opening.

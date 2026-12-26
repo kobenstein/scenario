@@ -110,7 +110,7 @@ H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf 
 3.17	E	Dasselbe Zimmer, Kamera am Boden: Vorn riesig ein offener Schuh, ein zerknülltes Handtuch, dahinter das ungemachte Bett. Das Cyan-Licht will sie heben und rutscht ab, nichts bewegt sich	N
 3.18	E	Wiese im Gegenlicht, zwei Wege zur Sonne: Links stehst du, hinter dir alle deine Vorfahren bis zur Sonne. Rechts schwebt die Scheibe, und ihr Weg ist leer	N
 3.19	E	Eine Allee aus Dominosteinen auf Tischhöhe, die Steine groß wie Türme: Die Scheibe stellt sich Stein um Stein ihren eigenen Beweis auf	N
-3.20	E	Die Reihe läuft auf uns zu und bricht an einer Lücke ab; sofort bleibt der Kasten am Ende leer	N
+3.20	E	Die Reihe läuft auf uns zu und bricht an einer Lücke ab; der Kasten am Ende bleibt leer, und auf „finds out“ schüttelt sich sein Schild einmal	N
 3.21	E	Dieselbe Allee wieder und wieder, das Licht wandert dabei ruhig von Abend über Nacht zu Morgen; beim letzten Mal fällt der letzte Stein, Haken	B
 3.22	E	Aus dem Haken klimpert eine einzige winzige Münze auf den Tisch, so leicht, dass ein Hauch sie wegbläst: NEXT TO NOTHING	N
 3.23	M	Die Münze rollt an ein Handtuch, das groß wie ein Hügel auf einem runden Tisch liegt; die Scheibe schubst es an, es gibt nach und bleibt ein Haufen	N
@@ -216,7 +216,7 @@ H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf 
 5.38	M	Klassenzimmer, über die Schulter der Lehrerin: Ein Kind sagt vor der Tafel seinen Satz auf. Sein Schatten auf der Tafel wächst zu einem Papagei mit Schnabel und Federn. Den goldenen Punkt hält sie hinter dem Rücken zurück	N*
 5.39	E	Vor Krankenhaus und Schule liegt dieselbe Spur aus goldenen Punkten auf dem Pflaster. Ein Verkäufer schiebt seine Cyan-Scheibe auf einem Wagen heran, über ihm bläht sich eine Sprechblase immer größer: TRUST US. Die Pflegerin zeigt auf die Spur: erst da entlang. Die Blase wird schlaff	N
 5.40	S	Der Platz wird dunkel, ein goldener Punkt bleibt und ist die Öffnung deiner Küchenlampe: dein Küchentisch, die Lampe geht an	N
-5.41	M	Das Bild aus dem Hook, umgedreht: Jetzt sitzt du auf der Seite der Prüferin, den Unterarm auf dem Tisch, mit Stift und Karte TEN CASES, und dir gegenüber wartet die Cyan-Scheibe auf einem Stapel Bücher, klein wie ein Prüfling	B*
+5.41	M	Das Bild aus dem Hook, umgedreht: Jetzt sitzt du auf der Seite der Prüferin, den Unterarm auf dem Tisch, mit Stift und Karte TEN CASES, und dir gegenüber wartet die Cyan-Scheibe auf einem Stapel Bücher, klein wie ein Prüfling. Dein Stift tippt auf „one“ und auf „test“ auf die Karte	B*
 5.42	E	Von oben im Lampenlicht: zehn Karten, dein Filzstift zieht über jeden Namen einen schwarzen Balken: TEN CASES	N
 5.43	E	Deine Antworten bleiben unter deiner Hand. Die Karten gleiten ins Cyan-Licht, seine Antworten kommen zurück, und je zwei Hälften einer Zeichnung legen sich aneinander, oben AI, unten YOU	B
 5.44	E	Sieben Zeichnungen passen zusammen. Drei rutschen auseinander und glühen bernsteinfarben; draußen ist es Nacht, im Türrahmen tappen Kinderfüße im Schlafanzug vorbei	B*

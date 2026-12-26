@@ -26,18 +26,8 @@ export function speckRS(ctx, x, y, r0, r1, col, a = 1, o = {}) {
   ctx.save(); ctx.globalAlpha *= Math.min(1, a * st); const f = Math.min(r0, r1) / R, D = discOf(ctx, x, y, R, sy, `sp|${col}|${f.toFixed(3)}|${r0 > r1}`, (c, r, q) => K.speckR(c, 0, 0, r0 > r1 ? r : f * r, r0 > r1 ? f * r : r, col, 1, { soft: .95, grain: 0, top: .75, sy: q }), null, r0 > r1);
   if (r0 > r1) { ctx.fillStyle = col; const F = 4000; ctx.beginPath(); ctx.rect(x - F, y - F, 2 * F, 2 * F); ctx.rect(D[0], D[1], D[2] - D[0], D[3] - D[1]); ctx.fill('evenodd'); } ctx.restore();
 }
-// a straight fade like K.speck. Its grain is a repeating pattern, and a pattern costs five times as much as a picture: a colour that comes back gets its ramp as one long picture
-const LENS = [48, 96, 192, 384, 768, 1400], TALL = 4096, RAMPS = new Map(), ASKED = new Map(); let rampPx = 0;
-const rampOf = (col, w) => { const key = col + w; let e = RAMPS.get(key); if (e) { RAMPS.delete(key); RAMPS.set(key, e); return e; } const n = (ASKED.get(key) || 0) + 1; ASKED.set(key, n); if (n < 5) { if (ASKED.size > 4000) ASKED.clear(); return null; }
-  const [cv, x] = canvas(w, TALL); K.speck(x, 0, 0, w, 0, col, 1, { soft: .95, grain: 0, top: .75 }); lean(x); e = freeze(cv); RAMPS.set(key, e); rampPx += w * TALL; for (const [k, v] of RAMPS) { if (rampPx <= 5e7 || k === key) break; RAMPS.delete(k); ASKED.delete(k); rampPx -= v.width * TALL; } return e; };
-export function speckS(ctx, x0, y0, x1, y1, col, a = 1, o = {}) {
-  const al = Math.min(1, a * Math.min(1, ((o.soft ?? .6) + (o.grain ?? .6)) / .95) * Math.min(1.1, (o.top ?? .8) / .75)); if (al <= 0) return; const px = pxOf(ctx), L = Math.hypot(x1 - x0, y1 - y0) || 1, w = LENS.find((c) => c >= L * px * .8) || 1400, im = rampOf(col, w); if (!im) return K.speck(ctx, x0, y0, x1, y1, col, a, o);
-  ctx.save(); ctx.globalAlpha *= al; ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0)); ctx.scale(1 / px, 1 / px);
-  // which rows of the ramp the canvas shows. The picture starts at a full turn of the pattern, so the grain lies as it did
-  const { a: A, b: B, c: C, d: D, e: X, f: Y } = ctx.getTransform(), det = A * D - B * C || 1, W = ctx.canvas.width, H = ctx.canvas.height, vs = [[0, 0], [W, 0], [0, H], [W, H]].map(([sx, sy]) => (A * (sy - Y) - B * (sx - X)) / det), lo = Math.floor((Math.min(...vs) - 4) / 1024) * 1024;
-  if (Math.max(...vs) + 4 > lo + TALL) { ctx.restore(); return K.speck(ctx, x0, y0, x1, y1, col, a, o); }
-  ctx.fillStyle = col; ctx.fillRect(-8000, -8000, 8000 + .6 * al ** 3, 16000); ctx.scale(L * px / w, 1); ctx.drawImage(im, 0, lo); ctx.restore();
-}
+// a straight fade. It used to keep its ramps as pictures after a few uses: that saved no time in 1080p, and the grain jumped where a part of the final render starts with empty memory
+export const speckS = K.speck;
 /** Light or shade that follows a line: n bands on both sides of it, dense at the line, gone after w. Every band is painted once, with the grain that n strokes on top of each other would give */
 const BANDS = new Map();
 const bandsOf = (col, a, n) => { const key = `${col}|${a}|${n}`; let e = BANDS.get(key); if (!e) { e = []; for (let s = 1; s <= n; s++) { const [cv, x] = canvas(256, 256); x.globalAlpha = a; for (let j = n; j >= s; j--) { x.fillStyle = K.pat(col, (1 - (j - .5) / n) ** 1.15 * K.LV); x.fillRect(0, 0, 256, 256); } e.push(x.createPattern(freeze(cv), 'repeat')); } } else BANDS.delete(key); BANDS.set(key, e); if (BANDS.size > 40) BANDS.delete(BANDS.keys().next().value); return e; };

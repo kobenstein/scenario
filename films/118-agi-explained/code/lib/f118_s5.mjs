@@ -18,6 +18,7 @@ const legs = (f, l, s) => ({ fill: f, lit: l, shade: s, dark: s });
 const cloth = (fill, lit, shade, dark = shade) => ({ fill, lit, shade, dark, seam: dark });
 Object.assign(K.WEAR, {
   e5white: { m: cloth('#d9cfe6', '#fff6ec', '#8474ae', '#675892'), hem: 27, leg: legs('#3b3272', '#8d7cc0', '#1c1746') }, // Kristina Lång, the doctors
+  e5whiteTurn: { m: cloth('#d9cfe6', '#fff6ec', '#a99dc6', '#8a7eb0'), hem: 27, leg: legs('#3b3272', '#8d7cc0', '#1c1746') }, // the same coat while she turns: its fold is no darker than the coat seen from the side
   e5lilac: { m: cloth('#a68fd2', '#f1e1fb', '#594690', '#43346f'), hem: 23, leg: legs('#3a3268', '#8a78b8', '#1d1844') }, // your mother's coat
   e5cardi: { m: cloth('#a68fd2', '#f1e1fb', '#594690', '#43346f'), hem: 40, leg: legs('#3a3268', '#8a78b8', '#1d1844') }, // her cardigan
   e5sage: { m: cloth('#86a58f', '#dfeecb', '#42605f', '#304849'), hem: 41, leg: legs('#7c9a86', '#c5d8b8', '#38534f') }, // the nurse
@@ -56,6 +57,20 @@ export function fromBehind(ctx, x, y, h, t, o = {}) {
   const k = h / 100, up = -(o.breathe ?? 1) * breath(t, o.ph ?? 0) * 0.55, turn = (o.turn ?? 0) + 0.06 * sway(t, 4), st = (o.shift ?? 0) + 0.25 * sway(t, 2.2, 0.6), hx = st * 0.8 + turn * 1.2, hy = -92 + up * 1.2 + (o.look ?? 0) * 2.6, L = o.light ?? [0.55, -0.8];
   const N = o.neck ?? SKIN5[2], cx = hx * 0.6; /* the kit gives everybody without a hood a blue neck */
   ctx.save(); ctx.globalAlpha *= o.a ?? 1; solid(ctx, poly([[hx - 3.7, hy + 4], [hx + 3.7, hy + 4], [cx + 4.9, -78.7 + up], [cx + 2.6, -79.7 + up], [cx, -80.1 + up], [cx - 2.6, -79.7 + up], [cx - 4.9, -78.7 + up]].map(([u, v]) => [x + u * k, y + v * k])), { fill: N.fill, light: [0, 1], lit: N.lit, litW: 2 * k, litA: 0.5, shade: N.shade, shadeW: 7 * k, shadeA: 0.7, ...softly }); backHair(ctx, x + hx * k, y + hy * k, k, o.hair ?? 'round', m, L, o.rim ?? '#ffe6cf', o.rimA ?? 1); if (o.hair === 'pony') ponyTail(ctx, x + hx * k, y + hy * k, k, m, L, o.rim ?? '#ffe6cf', o.rimA ?? 1); ctx.restore();
+}
+/** Somebody turns round with the back to us: a = 0 seen from the side, facing left … 1 facing right. The bun goes across the back of the head, the seam across the coat, the cheek leaves on one side and comes on the other, so no drawing takes the place of another from one picture to the next. side(g, dir) draws the standing figure at x = 0; o.wearBack = the outfit from behind */
+export function turnRound(ctx, x, y, h, t, a, side, o = {}) {
+  const k = h / 100, f = (a - 0.5) * Math.PI, c = Math.cos(f), s = Math.sin(f), from = 0.3, m = o.hairM, N = o.neck ?? SKIN5[2], L = o.light ?? [-0.85, -0.5], w = lerp(0.64, 1, E.sio(clamp((c - from) / (1 - from))));
+  if (c < from) { ctx.save(); ctx.translate(x, 0); ctx.scale(lerp(1, 0.9, c / from), 1); side(ctx, s < 0 ? -1 : 1); ctx.restore(); return; }
+  { const g = ctx, hx = 2.4 * s, hy = -92 - breath(t, o.ph ?? 0) * 0.6, cx = 0, at = ([u, v, e]) => (e ? [x + u * k, y + v * k, 1] : [x + u * k, y + v * k]), skin = (sh, W) => solid(g, sh, { fill: N.fill, light: L, lit: N.lit, litW: W * k, litA: 0.5, shade: N.shade, shadeW: 5 * k, shadeA: 0.5, ...softly });
+    g.save(); g.beginPath(); g.rect(x - 60 * k, y - 79.3 * k, 120 * k, 90 * k); g.clip(); g.translate(x, 0); g.scale(-w, 1); // mirrored: the kit shades the left half of a back, here the light stands on the left
+    K.standBack(g, 0, y, h, t, { ...o, wear: o.wearBack ?? o.wear, hair: 'round', skin: N.fill, light: [-L[0], L[1]], wind: 0, turn: 1.2 * s, shift: 0 }); g.restore();
+    skin(poly([[hx - 3.7, hy + 4], [hx + 3.7, hy + 4], [cx + 4.9, -78.1], [cx + 2.6, -79], [cx, -79.2], [cx - 2.6, -79], [cx - 4.9, -78.1]].map(at)), 2);
+    const q = 1.2 * clamp((Math.abs(s) - 0.15) / 0.8) * Math.sign(s); if (q) skin(blob([[hx + 5.2 * q - 6, hy - 2], [hx + 5.2 * q, hy - 6.6], [hx + 5.2 * q + 6, hy - 2], [hx + 5.2 * q + 5.4, hy + 4.4], [hx + 5.2 * q, hy + 7.4], [hx + 5.2 * q - 5.4, hy + 4.4]].map(at), 1), 3);
+    backHair(g, x + hx * k, y + hy * k, k, 'round', m, L, o.rim, o.rimA ?? 1);
+    const bx = hx - 9 * s, by = hy - 4.1 - 1.4 * c, bun = blob([[bx - 3.7, by], [bx - 2.4, by - 3.5], [bx + 2.4, by - 3.5], [bx + 3.7, by], [bx + 2.2, by + 3.3], [bx - 2.2, by + 3.3]].map(at), 1);
+    K.drop(g, bun, 0.6 * k, 0.8 * k, m.shade, 0.6 * c); solid(g, bun, { fill: m.fill, light: [L[0], -0.8], lit: m.lit, litW: 3 * k, litA: 0.85, shade: m.shade, shadeW: 4 * k, ...softly, rim: o.rim, rimW: 0.5 * k, rimA: 0.8 * (o.rimA ?? 1) });
+  }
 }
 // a head from behind, (x, y) = its middle, k = px per unit of a figure of 100
 export function backHair(ctx, x, y, k, hair, m, L = [0, -1], rim = null, rimA = 1) {
@@ -1998,12 +2013,13 @@ export function markArm(ctx, x, y, r) {
 }
 /** your hand flat on the table from above, painted once */
 export function handOnTable(ctx, key, x, y, r, flip, light) { const im = plate(`5.43 hand ${key}`, 900, 1100, (g) => layHand(g, 450, 300, 1.72, r, flip, { ...YOURS, curl: 0.25, light, len: 640, shadow: 0.5, dark: '#2a1420' })); ctx.drawImage(im, x - 450, y - 300); }
-/** your right arm on the table, seen from behind you: from the shoulder down to the elbow, the forearm on the edge of the table, the hand writes on the cover of the pile */
-export function penArm(ctx, V, t, u, back = 0) {
-  const Y = KIT5.y, w = 0.004 * Math.sin(t * 2.6), d = 0.05 * (1 - u), P = (x, y, z) => V.p(x + d + 0.5 * w + 0.25 * back, y + 0.1 * back, z + w - 1.25 * back), G = P(0.2, Y + 0.04, 1.33), W = P(0.385, Y + 0.045, 1.1), E = P(0.36, Y - 0.05, 0.62), S = V.p(-0.2, 0.8, 0.45 - 0.6 * back); if (back >= 1 || E[3] < 0.25 || G[3] < 0.25) return;
+/** your right arm on the table, seen from behind you: from the shoulder down to the elbow, the forearm on the edge of the table, the hand writes on the cover of the pile. tap 0…1 = the pen is lifted for a tap */
+export function penArm(ctx, V, t, u, back = 0, tap = 0) {
+  const Y = KIT5.y, w = 0.004 * Math.sin(t * 2.6), d = 0.05 * (1 - u), P = (x, y, z) => V.p(x + d + 0.5 * w + 0.25 * back, y + 0.1 * back, z + w - 1.25 * back), G = P(0.2, Y + 0.04 + 0.062 * tap, 1.33), W = P(0.385, Y + 0.045 + 0.05 * tap, 1.1), E = P(0.36, Y - 0.05 + 0.008 * tap, 0.62), S = V.p(-0.2, 0.8, 0.45 - 0.6 * back); if (back >= 1 || E[3] < 0.25 || G[3] < 0.25) return;
   const M = NIGHT5.m, L = [-0.4, -0.92], cl = (sh, r) => solid(ctx, sh, { fill: M.fill, light: L, lit: M.lit, litW: 0.62 * r, litA: 0.75, shade: M.shade, shadeW: 1.15 * r, shadeA: 0.9, soft: 0.8, grain: 0.42, rim: '#ffd890', rimW: 0.03 * r, rimA: 0.6 }), at = (p) => [p[0], p[1]], rE = 0.1 * E[2], rW = 0.066 * W[2], rS = 0.115 * S[2];
   { const a = P(0.31, Y + 0.002, 1.32), b = P(0.5, Y + 0.002, 0.82), q = limb([at(a), at(b)], [0.05 * a[2], 0.085 * b[2]]), [x0, x1, z0, z1] = KIT5.tab, top = V.cut([[x0, Y, z0], [x1, Y, z0], [x1, Y, z1], [x0, Y, z1]]); if (top.length > 2) clipTo(ctx, poly(top.map(at)), () => { for (const [d, al] of [[0.02, 0.3], [0.045, 0.24]]) { ctx.save(); ctx.translate(d * a[2], 0.4 * d * a[2]); fill(ctx, q, rgba('#1c0d2c', al)); ctx.restore(); } }); }
-  S4.stillHand(ctx, '5.41 pen', 'pinch', G[0], G[1], 0.00118 * G[2], 0.72, { m: { ...K.SKIN.low, fill: '#c98558', lit: '#ffd3a0', shade: '#6d3f42' }, light: L, r: 0.62, sleeve: false, close: 1, item: (c, q) => K.pen(c, q.x, q.y, q.s, -1.46) });
+  ctx.save(); if (tap) { ctx.translate(W[0], W[1]); ctx.rotate(0.1 * tap); ctx.translate(-W[0], -W[1]); }
+  S4.stillHand(ctx, '5.41 pen', 'pinch', G[0], G[1], 0.00118 * G[2], 0.72, { m: { ...K.SKIN.low, fill: '#c98558', lit: '#ffd3a0', shade: '#6d3f42' }, light: L, r: 0.62, sleeve: false, close: 1, item: (c, q) => K.pen(c, q.x, q.y, q.s, -1.46) }); ctx.restore();
   const f = limb([at(W), [lerp(W[0], E[0], 0.5) + 0.012 * E[2], lerp(W[1], E[1], 0.5)], at(E)], [rW, 0.52 * (rW + rE), rE], { capA: 0 }), up = limb([at(S), [lerp(S[0], E[0], 0.5), lerp(S[1], E[1], 0.5) - 0.02 * E[2]], at(E)], [rS, 0.5 * (rS + rE), rE]); K.drop(ctx, f, 10, 16, '#1c0d2c', 0.35);
   cl(up, rS); cl(f, rE); const ax = Math.atan2(E[1] - W[1], E[0] - W[0]), n = [-Math.sin(ax), Math.cos(ax)], c = [W[0] + Math.cos(ax) * 0.3 * rW, W[1] + Math.sin(ax) * 0.3 * rW]; line(ctx, curveOpen([[c[0] + n[0] * rW * 1.02, c[1] + n[1] * rW * 1.02], [c[0] + Math.cos(ax) * 0.16 * rW, c[1] + Math.sin(ax) * 0.16 * rW], [c[0] - n[0] * rW * 1.02, c[1] - n[1] * rW * 1.02]], 6), M.dark ?? M.line, 3, { a: 0.6 });
   line(ctx, curveOpen([[E[0] - 0.2 * rE, E[1] - 0.62 * rE], [E[0] - 0.62 * rE, E[1] - 0.2 * rE], [E[0] - 0.95 * rE, E[1] - 0.2 * rE]], 6), M.dark ?? M.line, 3, { a: 0.4 });
