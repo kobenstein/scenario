@@ -61,6 +61,9 @@ const STEPS = 12;
 const looks = Array.from({ length: STEPS + 1 }, (_, i) => ({ ...dress(CAST.you.coat.map((colour, n) => mixHex(colour, DIM[n], i / STEPS)), 'tan'), legs: CAST.you.legs, shoe: CAST.you.shoe }));
 export const youIn = (dusk) => looks[Math.round(clamp(dusk) * STEPS)];
 
+/** Your right arm from the shoulder over the elbow and the wrist to the palm, as [metres aside, height, metres in front of you]. It hangs, or its hand is over your eyes. Each time seen from far above, and with the measures of the kit */
+const HANGS = [[[0.18, 1.39, -0.01], [0.238, 1.1, -0.03], [0.242, 0.82, 0.05], [0.242, 0.76, 0.07]], [[0.165, 1.325, -0.01], [0.262, 1.05, -0.03], [0.242, 0.82, 0.05], [0.242, 0.76, 0.07]]];
+const OVER = [[[0.18, 1.41, 0], [0.4, 1.47, 0.08], [0.15, 1.68, 0.13], [0.09, 1.71, 0.14]], [[0.165, 1.325, 0], [0.355, 1.375, 0], [0.15, 1.51, 0], [0.105, 1.545, 0]]];
 /** You, built from rings. looksUp 0..1 = your head goes back: from above one sees your face · lift 0..1 = your hand is over your eyes · sun = where the light comes from on the screen */
 function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -0.7], shine = 1 }) {
   const at = ([px, py, pz]) => see([x + px * size, py * size, z + pz * size]);
@@ -79,15 +82,16 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
   }
   const between = (hangs, raised, u) => hangs.map((point, i) => point.map((value, axis) => mix(value, raised[i][axis], u)));
   const rings = between(COAT, COAT_OF_KIT, settled).map(ring);
-  const armAt = (side) => between([[side * mix(0.18, 0.165, settled), mix(1.39, 1.325, settled), -0.01], [side * mix(0.238, 0.262, settled), mix(1.1, 1.05, settled), -0.03], [side * 0.242, 0.82, 0.05], [side * 0.242, 0.76, 0.07]],[[0.18, 1.41, 0], [0.4, 1.47, 0.08], [0.15, 1.68, 0.13], [0.09, 1.71, 0.14]], side > 0 ? lift : 0);
-  const arm = (side) => {
-    const [shoulder, elbow, wrist, palm] = armAt(side).map(flat);
+  const armAt = (side) => between(between(...HANGS, settled), between(...OVER, settled), side > 0 ? lift : 0).map(([aside, high, ahead]) => [side * aside, high, ahead]);
+  /** from = 0: the whole arm, 1: only its lower half with the hand */
+  const arm = (side, from = 0) => {
+    const [palm, ...sleeve] = armAt(side).map(flat).toReversed();
     form(ctx, (c) => c.arc(...palm, 0.05 * k, 0, TURN), look.skin[0], sh(palm[0] - 0.06 * k, palm[1] - 0.06 * k, palm[0], palm[1], look.skin[1], 0.8 * shine));
-    form(ctx, limb([shoulder, elbow, wrist], [0.078 * k, 0.07 * k, 0.05 * k], 20), coat, shade(armAt(side)[1], 0.12, 0.7), light(armAt(side)[0], 0.13, side < 0 || lift > 0.5 ? 1 : 0.45));
+    form(ctx, limb(sleeve.toReversed().slice(from), [0.078 * k, 0.07 * k, 0.05 * k].slice(from), 20), coat, shade(armAt(side)[1], 0.12, 0.7), light(armAt(side)[0], 0.13, side < 0 || lift > 0.5 ? 1 : 0.45));
   };
   form(ctx, together(rings.slice(1).map((one, i) => outline([...rings[i], ...one]))), coat, shade([0, 0.95, 0], 0.3), light([0, 1.2, 0], 0.32));
   arm(-1);
-  if (lift < 0.5) arm(1);
+  arm(1);
   // the hood hangs on your back
   const [hx, hy] = flat([0, mix(1.4, 1.375, settled), -0.13]);
   form(ctx, (c) => c.ellipse(hx, hy, mix(0.135, 0.185, settled) * k, across(mix(0.1, 0.15, settled), 0.09) * k, 0, 0, TURN), coat, sh(hx, hy + 0.12 * k, hx, hy - 0.02 * k, dark, 0.8), sh(hx - 0.14 * k, hy - 0.1 * k, hx + 0.02 * k, hy, lit, 0.85 * shine));
@@ -97,7 +101,7 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
   const from = mix(Math.PI / 2, 0.6, looksUp); // how far the face is turned away from the sky. Seen from behind it has gone
   const facing = Math.sin(see.tip - from);
   if (facing > 0.03) form(ctx, (c) => c.ellipse(cx, cy - 0.07 * Math.cos(see.tip - from) * k, 0.074 * k, 0.092 * facing * k, 0, 0, TURN), look.skin[0], sh(cx + sun[0] * 0.1 * k, cy - 0.1 * k, cx + 0.03 * k, cy - 0.02 * k, look.skin[1], 0.9));
-  if (lift >= 0.5) arm(1);
+  if (lift >= 0.5 && settled < 0.5) arm(1, 1); // from far above the hand lies over your face, from behind your head hides it
 }
 
 /**

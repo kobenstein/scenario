@@ -28,6 +28,8 @@ function fieldPlan(s) {
 }
 /** 0 = late sun … 1 = the sun has gone */
 const sunGone = (t, p) => smooth(p.gone[0], p.gone[1], t);
+/** 1 = the long shadows lie on the meadow … 0 = none is left. They stay until the horizon is in the picture: on the whole way down the shadow of the tower leads to you, and at the end to the tower itself */
+const shadowsLeft = (t, p) => mix(1, 0.85, sunGone(t, p)) * (1 - smooth(p.leavesRing - 0.62, p.leavesRing - 0.02, t));
 /** Your head goes back with “looking up” */
 const looksUpAt = (t, p) => mix(0.55, 1, smooth(p.looking - 0.05, p.upwards + 0.15, t));
 
@@ -37,8 +39,8 @@ const SHADOW = { half: 14.75, solid: 19 * STOREY, floors: [19, ALL, STOREY], pro
 /** More trees far behind you: one sees them at the end, when one stands on the ground */
 const FAR_TREES = [[222, -170, 4.6, 5], [236, -150, 5.2, 5.6], [247, -186, 4.2, 4.6], [252, -128, 4.8, 5.2], [268, -148, 5.4, 5.8], [214, -96, 4.6, 5], [230, -78, 5.4, 5.8], [292, -110, 5, 5.4], [60, -74, 4.6, 5], [44, -92, 5.2, 5.6], [30, -60, 4.4, 4.8]];
 const ALL_TREES = [...TREES, ...FAR_TREES];
-function lateGround(ctx, see, last, back) {
-  const sun = 1 - smooth(0.1, 0.75, last);
+/** sun = how strong the long shadows are */
+function lateGround(ctx, see, last, back, sun = 1) {
   meadow(ctx, see, { last, back });
   towerShadow(ctx, see, [CAB.x, CAB.z], SHADOW, sun);
   treeShadows(ctx, see, ALL_TREES, sun);
@@ -47,8 +49,8 @@ function lateGround(ctx, see, last, back) {
 function youAndYourShadow(ctx, see, t, p, last) {
   const [, , k] = see([HERE[0], 0, HERE[1]]);
   const size = largerAt(k);
-  const lift = 1 - smooth(p.upwards + 0.02, p.upwards + 0.48, t); // your hand shields your eyes from the late sun, and sinks when it has gone
-  yourShadow(ctx, see, HERE, { way: SHADE.way, long: 1.55 * (1 + 0.9 * last), size, a: 0.8 * (1 - smooth(0.1, 0.75, last)), lift });
+  const lift = 1 - smooth(p.leavesRing - 0.6, p.leavesRing - 0.06, t); // your hand shields your eyes from the late sun, and sinks when it has gone
+  yourShadow(ctx, see, HERE, { way: SHADE.way, long: 1.55 * (1 + 0.9 * last), size, a: 0.8 * shadowsLeft(t, p), lift });
   youThere(ctx, see, t, HERE, { size, looksUp: looksUpAt(t, p), dusk: last, sun: 1 - last, lift });
 }
 
@@ -74,6 +76,7 @@ function farLand(ctx, see, t) {
   const z = HERE[1] + 640;
   const list = hedge().map(([x, high, r]) => { const [px, py, k] = see([HERE[0] + x, 0, z]); return [px, py, high * k, r * k]; });
   const [, foot] = see([HERE[0], 0, z]);
+  form(ctx, (c) => c.rect(-60, line - 1, W + 120, Math.max(1, foot + 8 - line)), '#8f588f'); // as long as we are still high up, one sees the land behind the trees up to the horizon
   form(ctx, (c) => { c.rect(-60, foot - 7, W + 120, 14); for (const [x, y, high, r] of list) { c.moveTo(x + r, y); c.ellipse(x, y, r, 1.1 * high, 0, 0, TURN); } }, '#2b2767', sh(0, foot - 26, 0, foot - 4, '#a85f8e', 0.7), sh(300, 0, 1300, 0, '#c96f84', 0.35));
   for (let i = 0; i < 15; i++) for (const side of [0, 1]) {
     const x = 1190 + 24 * i + side * (150 - 7 * i);
@@ -294,7 +297,7 @@ function evening(ctx, see, t, p, last) {
   farTower(ctx, far, t);
   waitingLights(ctx, far, t, p);
   farLand(ctx, see, t);
-  lateGround(ctx, see, last, last > 0 ? 900 : 44);
+  lateGround(ctx, see, last, last > 0 ? 900 : 44, shadowsLeft(t, p));
   const [, , k] = see([HERE[0], 0, HERE[1]]);
   const close = smooth(26, 80, k);
   if (close > 0) form(ctx, (c) => c.rect(-60, 700, W + 120, H), null, sh(0, H + 60, 0, 760, '#1d2560', 0.6 * close));
