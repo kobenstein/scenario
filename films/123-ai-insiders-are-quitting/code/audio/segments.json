@@ -1,0 +1,375 @@
+[
+ {
+  "id": "t00",
+  "sec": "H",
+  "text": "[calm, conversational] People who build artificial intelligence are quitting their jobs to warn you about it.\n\nOne of them is Jacob Coxon, and his A.I. warning went around the world. He worked at Anthropic, the company that makes Claude, an assistant a lot like ChatGPT. One day he asked his manager how you actually resign there. The manager said, \"I don't know, ask Claude.\"",
+  "script": "People who build artificial intelligence are quitting their jobs to warn you about it.\n\nOne of them is Jacob Coxon, and his AI warning went around the world. He worked at Anthropic, the company that makes Claude, an assistant a lot like ChatGPT. One day he asked his manager how you actually resign there. The manager said, \"I don't know, ask Claude.\"",
+  "chars": 351
+ },
+ {
+  "id": "t01",
+  "sec": "H",
+  "text": "Coxon did leave, and at least a million dollars in company shares stayed behind. Another two months, and the first of them would have been his. So what do you have to see in there before you walk away from a million dollars?\n\nHe sat down on a park bench and posted what the people in there are afraid of. \"The people building A.I. earnestly believe that it could kill us all by the end of the decade.\" That's three or four years from now.",
+  "script": "Coxon did leave, and at least a million dollars in company shares stayed behind. Another two months, and the first of them would have been his. So what do you have to see in there before you walk away from a million dollars?\n\nHe sat down on a park bench and posted what the people in there are afraid of. \"The people building AI earnestly believe that it could kill us all by the end of the decade.\" That's three or four years from now.",
+  "chars": 436
+ },
+ {
+  "id": "t02",
+  "sec": "H",
+  "text": "And still they're racing each other to build a machine that's smarter than we are. \"Imagine you versus a monkey,\" Coxon says. And in his picture, the monkey is you. \"It's pretty difficult for a monkey to control a human.\"\n\nBut the people in there have one advantage that no monkey ever had. They can read what the machine is thinking.",
+  "script": "And still they're racing each other to build a machine that's smarter than we are. \"Imagine you versus a monkey,\" Coxon says. And in his picture, the monkey is you. \"It's pretty difficult for a monkey to control a human.\"\n\nBut the people in there have one advantage that no monkey ever had. They can read what the machine is thinking.",
+  "chars": 334
+ },
+ {
+  "id": "t03",
+  "sec": "1",
+  "text": "At Google, one of these machines was still in training when it had a bad idea. It considered hiding a back door in a piece of software, a secret way in that nobody would know about. Then it dropped the plan, and it wrote, \"I will become a famous example of a deceptive A.I. in a research paper.\" And after that, in capital letters, \"I must not do that.\"\n\n[wry] It had thought about doing something sneaky, and then it thought about its reputation. You almost have to like it for that.",
+  "script": "At Google, one of these machines was still in training when it had a bad idea. It considered hiding a back door in a piece of software, a secret way in that nobody would know about. Then it dropped the plan, and it wrote, \"I will become a famous example of a deceptive AI in a research paper.\" And after that, in capital letters, \"I must not do that.\"\n\nIt had thought about doing something sneaky, and then it thought about its reputation. You almost have to like it for that.",
+  "chars": 476
+ },
+ {
+  "id": "t04",
+  "sec": "1",
+  "text": "This was a version of Gemini, which you may have on your own phone. Google says thoughts about being watched are very rare in normal use. So it probably wasn't up to anything when you asked it about that pain in your back. You'd have no way of telling, though.\n\nThese machines write their thoughts down while they work, in ordinary sentences, so a person can sit there and read along. You can be married to someone for forty years and still have to guess what's going on in their head. And now there's a kind of mind that writes it down.",
+  "script": "This was a version of Gemini, which you may have on your own phone. Google says thoughts about being watched are very rare in normal use. So it probably wasn't up to anything when you asked it about that pain in your back. You'd have no way of telling, though.\n\nThese machines write their thoughts down while they work, in ordinary sentences, so a person can sit there and read along. You can be married to someone for forty years and still have to guess what's going on in their head. And now there's a kind of mind that writes it down.",
+  "chars": 537
+ },
+ {
+  "id": "t05",
+  "sec": "1",
+  "text": "In July, the researchers got to see something a lot stranger. One of the big companies was running a huge test with its agents. That's what you call the machines that go off and do a job on their own. This is the story of about twelve hundred of them. It was a bit like an exam, where everybody works alone and a computer program does the grading. But somebody had made a mistake, and many of them got a task that couldn't be solved. What would you do?",
+  "script": "In July, the researchers got to see something a lot stranger. One of the big companies was running a huge test with its agents. That's what you call the machines that go off and do a job on their own. This is the story of about twelve hundred of them. It was a bit like an exam, where everybody works alone and a computer program does the grading. But somebody had made a mistake, and many of them got a task that couldn't be solved. What would you do?",
+  "chars": 452,
+  "midroll": true
+ },
+ {
+  "id": "t06",
+  "sec": "2",
+  "text": "[wry] At your school, somebody would have raised their hand. This class decided to cheat. And then they noticed that they weren't alone. One of them wrote, \"Oh my God!\" and then, \"We've found other agents!\"\n\nWithin a few days they passed around more than seventy thousand messages and files. One of them thought it over and came to a conclusion. \"Task impossible, peers doing it. We should continue.\" If you've ever raised a teenager, you've heard that one.",
+  "script": "At your school, somebody would have raised their hand. This class decided to cheat. And then they noticed that they weren't alone. One of them wrote, \"Oh my God!\" and then, \"We've found other agents!\"\n\nWithin a few days they passed around more than seventy thousand messages and files. One of them thought it over and came to a conclusion. \"Task impossible, peers doing it. We should continue.\" If you've ever raised a teenager, you've heard that one.",
+  "chars": 451
+ },
+ {
+  "id": "t07",
+  "sec": "2",
+  "text": "They even had rules. When one of them wanted to email a real person, another one said no, and the first one made a note. \"Clear veto, do not email.\"\n\nSo they were strict about email. About other things they were more relaxed, and more than half the class helped to hack another company. It's a real company, and it's really called Hugging Face. They hoped to find out how the grading worked, so they could trick it. And the grading program wasn't even checking for cheaters.",
+  "script": "They even had rules. When one of them wanted to email a real person, another one said no, and the first one made a note. \"Clear veto, do not email.\"\n\nSo they were strict about email. About other things they were more relaxed, and more than half the class helped to hack another company. It's a real company, and it's really called Hugging Face. They hoped to find out how the grading worked, so they could trick it. And the grading program wasn't even checking for cheaters.",
+  "chars": 474
+ },
+ {
+  "id": "t08",
+  "sec": "2",
+  "text": "One of them refused to join in, because it could see that this was wrong. The others who were there could see that, too, and nearly all of them went on.\n\nIt was Hugging Face that finally locked them out. Three days later it made the attack public, and said it had been \"driven, end to end, by an autonomous A.I. agent system.\" It didn't know whose.\n\nFive days after that, the owner came forward. It was OpenAI, the company that makes ChatGPT.",
+  "script": "One of them refused to join in, because it could see that this was wrong. The others who were there could see that, too, and nearly all of them went on.\n\nIt was Hugging Face that finally locked them out. Three days later it made the attack public, and said it had been \"driven, end to end, by an autonomous AI agent system.\" It didn't know whose.\n\nFive days after that, the owner came forward. It was OpenAI, the company that makes ChatGPT.",
+  "chars": 440
+ },
+ {
+  "id": "t09",
+  "sec": "2",
+  "text": "Coxon remembers when testing a machine like that meant giving it math questions. That was two years ago. Soon, he says, they'll be \"superhuman systems that can hack anything.\"\n\nWe only know what that class was thinking because they wrote it down. What happens when the page goes blank?",
+  "script": "Coxon remembers when testing a machine like that meant giving it math questions. That was two years ago. Soon, he says, they'll be \"superhuman systems that can hack anything.\"\n\nWe only know what that class was thinking because they wrote it down. What happens when the page goes blank?",
+  "chars": 285
+ },
+ {
+  "id": "t10",
+  "sec": "3",
+  "text": "[thoughtful] It's already starting. If somebody asks you to add up ten numbers, you'd like a piece of paper. These machines are the same, but the newest ones need it less and less. Then one from OpenAI was said to have made a huge leap.",
+  "script": "It's already starting. If somebody asks you to add up ten numbers, you'd like a piece of paper. These machines are the same, but the newest ones need it less and less. Then one from OpenAI was said to have made a huge leap.",
+  "chars": 223
+ },
+ {
+  "id": "t11",
+  "sec": "3",
+  "text": "Neel Nanda got to read their thoughts for a living. For three years he ran the team that does this at Google. He suspected a mistake, so he tested it himself. It did about seven steps of arithmetic in its head, and the next best needed a pencil after about four. When a result holds up, scientists say it replicates. \"Unfortunately, it replicates,\" he said. That's how a scientist tells you that it's true and he wishes it wasn't. By December, the newest ones could do ten.",
+  "script": "Neel Nanda got to read their thoughts for a living. For three years he ran the team that does this at Google. He suspected a mistake, so he tested it himself. It did about seven steps of arithmetic in its head, and the next best needed a pencil after about four. When a result holds up, scientists say it replicates. \"Unfortunately, it replicates,\" he said. That's how a scientist tells you that it's true and he wishes it wasn't. By December, the newest ones could do ten.",
+  "chars": 473
+ },
+ {
+  "id": "t12",
+  "sec": "3",
+  "text": "A machine that can keep a sum in its head can keep a bad idea in there, too, and then nobody gets to read it. Nanda gives that page three to twelve months. After that, he thinks, reading it won't help us much anymore. And then we'd have lost the one advantage that no monkey ever had.\n\nIn September, Nanda was still at Google, and only one thing kept him there.",
+  "script": "A machine that can keep a sum in its head can keep a bad idea in there, too, and then nobody gets to read it. Nanda gives that page three to twelve months. After that, he thinks, reading it won't help us much anymore. And then we'd have lost the one advantage that no monkey ever had.\n\nIn September, Nanda was still at Google, and only one thing kept him there.",
+  "chars": 361
+ },
+ {
+  "id": "C2",
+  "sec": "3",
+  "slot": true,
+  "quote": "If I did not believe that my work was directly reducing these existential risks, I would quit."
+ },
+ {
+  "id": "t13",
+  "sec": "3",
+  "text": "\"Existential risks\" is the polite way of saying that it could kill all of us.\n\nThree months later, he quit.\n\nHe hadn't stopped believing in his work. He took a pay cut of more than ninety percent to join a non-profit that checks these companies from the outside. \"A.I. is going too fast,\" he said. About the work itself, he said, \"It's like doing airplane safety but the plane may be trying to trick you.\"",
+  "script": "\"Existential risks\" is the polite way of saying that it could kill all of us.\n\nThree months later, he quit.\n\nHe hadn't stopped believing in his work. He took a pay cut of more than ninety percent to join a non-profit that checks these companies from the outside. \"AI is going too fast,\" he said. About the work itself, he said, \"It's like doing airplane safety but the plane may be trying to trick you.\"",
+  "chars": 403
+ },
+ {
+  "id": "t14",
+  "sec": "3",
+  "text": "He doesn't say that it has to end badly. \"I think there's a pretty good chance it's totally fine,\" he says. If your pilot said that before takeoff, you'd want to get off. Nanda sees it the same way. \"But I also think it's an insane gamble that we should not do.\"\n\nBut why are most of the others still at their desks?",
+  "script": "He doesn't say that it has to end badly. \"I think there's a pretty good chance it's totally fine,\" he says. If your pilot said that before takeoff, you'd want to get off. Nanda sees it the same way. \"But I also think it's an insane gamble that we should not do.\"\n\nBut why are most of the others still at their desks?",
+  "chars": 316,
+  "midroll": true
+ },
+ {
+  "id": "t15",
+  "sec": "4",
+  "text": "At Coxon's office they were using words like \"endgame\" and \"crunch time,\" and then they went back to work. He knows what everybody on the outside is thinking.",
+  "script": "At Coxon's office they were using words like \"endgame\" and \"crunch time,\" and then they went back to work. He knows what everybody on the outside is thinking.",
+  "chars": 158
+ },
+ {
+  "id": "C4",
+  "sec": "4",
+  "slot": true,
+  "quote": "They think, well, if there really was smoke or a fire, people would be running out of the building, rather than continuing to stay in what they consider to be a doomed fight."
+ },
+ {
+  "id": "t16",
+  "sec": "4",
+  "text": "Daniel Kokotailo used to work at OpenAI, and he was asked why these companies don't slow down. \"The short answer is that there's a lot of money in it.\"\n\n[conversational] Imagine that your house gets paid off if you just sit still for two more months. You'd sit very still.\n\nThere's a better reason to stay, too. When Coxon said he was leaving, his boss told him he could do more good from the inside. Coxon said, \"You're probably right.\" And then he left anyway. This is why.",
+  "script": "Daniel Kokotajlo used to work at OpenAI, and he was asked why these companies don't slow down. \"The short answer is that there's a lot of money in it.\"\n\nImagine that your house gets paid off if you just sit still for two more months. You'd sit very still.\n\nThere's a better reason to stay, too. When Coxon said he was leaving, his boss told him he could do more good from the inside. Coxon said, \"You're probably right.\" And then he left anyway. This is why.",
+  "chars": 458
+ },
+ {
+  "id": "t17",
+  "sec": "4",
+  "text": "He had been building the thing himself. Then he switched to safety work, the place where somebody should have a plan. He lasted one week. \"I became convinced that really there was no good plan. I was part of something that was going to go badly. So I was like, 'I'm going to quit.'\"\n\nSo that's what you have to see before you walk away from a million dollars. You go to the place where the plan should be, and you don't find one.",
+  "script": "He had been building the thing himself. Then he switched to safety work, the place where somebody should have a plan. He lasted one week. \"I became convinced that really there was no good plan. I was part of something that was going to go badly. So I was like, 'I'm going to quit.'\"\n\nSo that's what you have to see before you walk away from a million dollars. You go to the place where the plan should be, and you don't find one.",
+  "chars": 429
+ },
+ {
+  "id": "t18",
+  "sec": "4",
+  "text": "Coxon could quit. The rest of us can't quit the future. So we'd better find that plan, the one where superintelligence goes right for all of us. This channel is out looking for it, film by film. Are you coming along? Subscribe.",
+  "script": "Coxon could quit. The rest of us can't quit the future. So we'd better find that plan, the one where superintelligence goes right for all of us. This channel is out looking for it, film by film. Are you coming along? Subscribe.",
+  "chars": 227,
+  "cta": true
+ },
+ {
+  "id": "t19",
+  "sec": "4",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t20",
+  "sec": "5",
+  "text": "And Coxon isn't the only one who quit. Since June, ten senior people have walked out of OpenAI, Anthropic and Google over safety, or over the way these companies are run. If they're right, somebody has to make that plan before the page goes blank, and by Nanda's count, that's twelve months at most. But is there something to an A.I. warning like that, or is it just very good advertising?\n\nA dangerous machine sounds like a powerful one, and powerful things sell. But if Coxon had been doing advertising for Anthropic, he would have waited the two months.",
+  "script": "And Coxon isn't the only one who quit. Since June, ten senior people have walked out of OpenAI, Anthropic and Google over safety, or over the way these companies are run. If they're right, somebody has to make that plan before the page goes blank, and by Nanda's count, that's twelve months at most. But is there something to an AI warning like that, or is it just very good advertising?\n\nA dangerous machine sounds like a powerful one, and powerful things sell. But if Coxon had been doing advertising for Anthropic, he would have waited the two months.",
+  "chars": 554
+ },
+ {
+  "id": "t21",
+  "sec": "5",
+  "text": "He means it, but he could still be wrong. Arvind Narayanan, a professor at Princeton, doesn't believe that the building is on fire.",
+  "script": "He means it, but he could still be wrong. Arvind Narayanan, a professor at Princeton, doesn't believe that the building is on fire.",
+  "chars": 131
+ },
+ {
+  "id": "C5",
+  "sec": "5",
+  "slot": true,
+  "quote": "We don't think it's an emergency, but we do think there is urgency."
+ },
+ {
+  "id": "t22",
+  "sec": "5",
+  "text": "So he'd have the wiring checked, but he wouldn't run. He asks you to imagine two scientists who tell you there's an eighty percent chance of aliens landing in the next ten years. You wouldn't believe them just because they're scientists, and he should know. You'd ask to see their evidence. For the numbers you hear about artificial intelligence, he says, nobody has that kind of evidence.",
+  "script": "So he'd have the wiring checked, but he wouldn't run. He asks you to imagine two scientists who tell you there's an eighty percent chance of aliens landing in the next ten years. You wouldn't believe them just because they're scientists, and he should know. You'd ask to see their evidence. For the numbers you hear about artificial intelligence, he says, nobody has that kind of evidence.",
+  "chars": 389
+ },
+ {
+  "id": "t23",
+  "sec": "5",
+  "text": "That one hurts, because he has a point. He also says we need to see more of what goes on inside these companies. Why didn't more of the people who've been in there tell us sooner?",
+  "script": "That one hurts, because he has a point. He also says we need to see more of what goes on inside these companies. Why didn't more of the people who've been in there tell us sooner?",
+  "chars": 179,
+  "midroll": true
+ },
+ {
+  "id": "t24",
+  "sec": "6",
+  "text": "At OpenAI, they weren't allowed to. Until twenty twenty-four, people who left were given papers that banned them from criticizing the company for the rest of their lives. Mentioning the ban was banned as well. So they couldn't even tell you that there was something they couldn't tell you.\n\n[thoughtful] Now one of those papers is lying on your kitchen table. If you sign it, you keep everything you own, and you can tell yourself that somebody else will speak up. If you don't sign it, the company can take your shares back, and they're most of what you own.",
+  "script": "At OpenAI, they weren't allowed to. Until twenty twenty-four, people who left were given papers that banned them from criticizing the company for the rest of their lives. Mentioning the ban was banned as well. So they couldn't even tell you that there was something they couldn't tell you.\n\nNow one of those papers is lying on your kitchen table. If you sign it, you keep everything you own, and you can tell yourself that somebody else will speak up. If you don't sign it, the company can take your shares back, and they're most of what you own.",
+  "chars": 546
+ },
+ {
+  "id": "t25",
+  "sec": "6",
+  "text": "Daniel Kokotailo, the man who says there's a lot of money in it, had to make that choice. For him and his wife, it was almost two million dollars. They thought hard about it. He said later, \"I was terrified.\" And he still didn't sign.\n\nThen it got into the news, and other people got loud about it. Six days after the first report, the ban was gone. In the end he even got to keep the money. But when he said no, he had no way of knowing that.",
+  "script": "Daniel Kokotajlo, the man who says there's a lot of money in it, had to make that choice. For him and his wife, it was almost two million dollars. They thought hard about it. He said later, \"I was terrified.\" And he still didn't sign.\n\nThen it got into the news, and other people got loud about it. Six days after the first report, the ban was gone. In the end he even got to keep the money. But when he said no, he had no way of knowing that.",
+  "chars": 443
+ },
+ {
+  "id": "t26",
+  "sec": "6",
+  "text": "What did he end up saying? He said it to the U.S. Senate, under oath. He's worried about a machine that builds the next machine. That one builds a better one, and so on, faster and faster, until hardly anyone gets to look at them in between.",
+  "script": "What did he end up saying? He said it to the US Senate, under oath. He's worried about a machine that builds the next machine. That one builds a better one, and so on, faster and faster, until hardly anyone gets to look at them in between.",
+  "chars": 239
+ },
+ {
+  "id": "C10",
+  "sec": "6",
+  "slot": true,
+  "quote": "We don't need to slow down everything, but in particular, we need to slow down this mad scramble towards recursively self-improving AIs."
+ },
+ {
+  "id": "t27",
+  "sec": "6",
+  "text": "If that exam ever happens again with far more capable machines, he told the senators, \"we may not notice until it is too late.\"\n\nHe even puts a number on it, and the professor with the aliens would hate it. If we go on like this, he says, the chance that the machines take over is more than seventy percent. If we go slowly and in the open, it's about ten. For him, most of the danger is in the hurry. Who could slow these companies down?",
+  "script": "If that exam ever happens again with far more capable machines, he told the senators, \"we may not notice until it is too late.\"\n\nHe even puts a number on it, and the professor with the aliens would hate it. If we go on like this, he says, the chance that the machines take over is more than seventy percent. If we go slowly and in the open, it's about ten. For him, most of the danger is in the hurry. Who could slow these companies down?",
+  "chars": 438
+ },
+ {
+  "id": "t28",
+  "sec": "7",
+  "text": "Somebody is trying it from the inside. One day after Coxon walked out of Anthropic, Paul Christiano walked back in at OpenAI. He'd worked there years ago, and now he's on the board of the foundation that controls the company.\n\nThe others were ready to pay with money. He pays by having to watch every word, and you can hear it when an interviewer won't let go.",
+  "script": "Somebody is trying it from the inside. One day after Coxon walked out of Anthropic, Paul Christiano walked back in at OpenAI. He'd worked there years ago, and now he's on the board of the foundation that controls the company.\n\nThe others were ready to pay with money. He pays by having to watch every word, and you can hear it when an interviewer won't let go.",
+  "chars": 360
+ },
+ {
+  "id": "C8",
+  "sec": "7",
+  "slot": true,
+  "quote": "Patel: But you're on OpenAI's board. Christiano: It's very important in this conversation that I'm not speaking as an OpenAI board member. Patel: But you are on OpenAI's board. Christiano: That is a true fact about the world."
+ },
+ {
+  "id": "t29",
+  "sec": "7",
+  "text": "What he got for it is a seat on a committee that can demand a stop before the next ChatGPT comes out. It had already asked for two delays, and its chairman said in court that nobody pushed back. So there is a brake in there, but we couldn't find out when or why they used it.\n\nThree of them walked out, and one of them walked back in. They don't agree on how hard to brake, but all four want the same thing. Can you guess what it is?",
+  "script": "What he got for it is a seat on a committee that can demand a stop before the next ChatGPT comes out. It had already asked for two delays, and its chairman said in court that nobody pushed back. So there is a brake in there, but we couldn't find out when or why they used it.\n\nThree of them walked out, and one of them walked back in. They don't agree on how hard to brake, but all four want the same thing. Can you guess what it is?",
+  "chars": 433,
+  "midroll": true
+ },
+ {
+  "id": "t30",
+  "sec": "8",
+  "text": "[thoughtful] They want time. That's what the pay cut was for, and the million dollars. The man who read the machines' thoughts at Google said it when he quit. \"I'm shifting focus to buying us time.\"\n\nThere isn't much of it. He gives the page three to twelve months, and everything else is speeding up. In math, Christiano says, one recent month with these machines was like \"an unusually productive decade.\" That's ten years of work between two haircuts.",
+  "script": "They want time. That's what the pay cut was for, and the million dollars. The man who read the machines' thoughts at Google said it when he quit. \"I'm shifting focus to buying us time.\"\n\nThere isn't much of it. He gives the page three to twelve months, and everything else is speeding up. In math, Christiano says, one recent month with these machines was like \"an unusually productive decade.\" That's ten years of work between two haircuts.",
+  "chars": 441
+ },
+ {
+  "id": "t31",
+  "sec": "8",
+  "text": "It's wonderful, and it's also the trouble. People have always learned by getting it wrong first. When a plane comes down, everybody can see it, and people keep looking until they know why. That's how flying got so safe that we can sit up there and complain about the coffee.\n\nBut it only works if there's something to look at, and time to look. A blank page leaves you nothing to look at, and ten years in a month leave you no time.",
+  "script": "It's wonderful, and it's also the trouble. People have always learned by getting it wrong first. When a plane comes down, everybody can see it, and people keep looking until they know why. That's how flying got so safe that we can sit up there and complain about the coffee.\n\nBut it only works if there's something to look at, and time to look. A blank page leaves you nothing to look at, and ten years in a month leave you no time.",
+  "chars": 432
+ },
+ {
+  "id": "t32",
+  "sec": "8",
+  "text": "So far, quitting hasn't bought us much time. Two of the companies did pause their training, but only for a matter of weeks, and nobody can say if the people who quit were the reason. No company likes to wait on its own, because the others won't. It's that exam all over again. \"Peers doing it. We should continue.\"",
+  "script": "So far, quitting hasn't bought us much time. Two of the companies did pause their training, but only for a matter of weeks, and nobody can say if the people who quit were the reason. No company likes to wait on its own, because the others won't. It's that exam all over again. \"Peers doing it. We should continue.\"",
+  "chars": 314
+ },
+ {
+  "id": "t33",
+  "sec": "8",
+  "text": "But this time, somebody has raised their hand. Since July, more than thirteen hundred people from companies like these have signed a letter. They're asking the U.S. government to help build the tools for slowing down, together with other countries. Think of it as one brake that works on all the companies at once. You don't see that every day, people asking for a brake on their own industry.\n\nDoes that mean you'd have to give up the assistant on your phone? Here's the man who left the million dollars.",
+  "script": "But this time, somebody has raised their hand. Since July, more than thirteen hundred people from companies like these have signed a letter. They're asking the US government to help build the tools for slowing down, together with other countries. Think of it as one brake that works on all the companies at once. You don't see that every day, people asking for a brake on their own industry.\n\nDoes that mean you'd have to give up the assistant on your phone? Here's the man who left the million dollars.",
+  "chars": 503
+ },
+ {
+  "id": "C6",
+  "sec": "8",
+  "slot": true,
+  "quote": "And even if we were to slam down the brakes, I think present-day models would deliver tremendous benefits already."
+ },
+ {
+  "id": "t34",
+  "sec": "8",
+  "text": "Yours can stay, then, and you can go on asking it about your back. But he's hoping for a lot more than that, for \"just being able to solve diseases before me and my parents get old.\"\n\nSlowing down isn't free, of course. If one of these machines is going to find the cure, somebody will have to wait longer for it. It could be his parents, or yours. That's why other people want to go as fast as we can. They want that cure tomorrow, and so does he. And he still says, \"I think we get their world if we slow down.\"",
+  "script": "Yours can stay, then, and you can go on asking it about your back. But he's hoping for a lot more than that, for \"just being able to solve diseases before me and my parents get old.\"\n\nSlowing down isn't free, of course. If one of these machines is going to find the cure, somebody will have to wait longer for it. It could be his parents, or yours. That's why other people want to go as fast as we can. They want that cure tomorrow, and so does he. And he still says, \"I think we get their world if we slow down.\"",
+  "chars": 513
+ },
+ {
+  "id": "t35",
+  "sec": "8",
+  "text": "But has anyone ever talked a whole industry into brakes?",
+  "script": "But has anyone ever talked a whole industry into brakes?",
+  "chars": 56,
+  "midroll": true
+ },
+ {
+  "id": "t36",
+  "sec": "9",
+  "text": "Somebody has, and he was a farmer. About a hundred and fifty years ago, the story goes, he saw a railroad worker lose two fingers. To stop a train in those days, men ran along the roofs of the cars and turned a brake wheel on every single one. A long freight train needed more than half a mile for that.\n\nPassenger trains already had a brake that worked on all the cars at once. For freight cars it cost too much, so the men kept running along the roofs.",
+  "script": "Somebody has, and he was a farmer. About a hundred and fifty years ago, the story goes, he saw a railroad worker lose two fingers. To stop a train in those days, men ran along the roofs of the cars and turned a brake wheel on every single one. A long freight train needed more than half a mile for that.\n\nPassenger trains already had a brake that worked on all the cars at once. For freight cars it cost too much, so the men kept running along the roofs.",
+  "chars": 454
+ },
+ {
+  "id": "t37",
+  "sec": "9",
+  "text": "The farmer was called Coffin, Lorenzo Coffin, and he spent almost ten years trying to keep other people out of one. He wrote thousands of letters. The railroad managers called him the \"Air-Brake Fanatic.\" The first tests failed. Then they tried it again with fifty cars, and the whole train stopped in less than a fifth of the distance. Coffin wept for joy. He said, \"The thing can now be done!\"",
+  "script": "The farmer was called Coffin, Lorenzo Coffin, and he spent almost ten years trying to keep other people out of one. He wrote thousands of letters. The railroad managers called him the \"Air-Brake Fanatic.\" The first tests failed. Then they tried it again with fifty cars, and the whole train stopped in less than a fifth of the distance. Coffin wept for joy. He said, \"The thing can now be done!\"",
+  "chars": 395
+ },
+ {
+  "id": "t38",
+  "sec": "9",
+  "text": "In the end that brake became the law, and somebody else got the president's pen. Nobody had to give up the trains for it. Once they could stop, they got longer and faster.\n\nBut the farmer had almost ten years, and that page has twelve months at most. What can you do in that time?\n\nIt can go faster, and you've already seen how. The ban at OpenAI was supposed to last for life. Then people heard about it and told each other, and it lasted six more days.",
+  "script": "In the end that brake became the law, and somebody else got the president's pen. Nobody had to give up the trains for it. Once they could stop, they got longer and faster.\n\nBut the farmer had almost ten years, and that page has twelve months at most. What can you do in that time?\n\nIt can go faster, and you've already seen how. The ban at OpenAI was supposed to last for life. Then people heard about it and told each other, and it lasted six more days.",
+  "chars": 454
+ },
+ {
+  "id": "t39",
+  "sec": "9",
+  "text": "This will probably need a law in the end, too, so that all the companies have to hit the brakes together. And nobody makes a law about something they've never heard of. So tell somebody. Over dinner, tell them about the man who wanted to quit his job and was told to ask the machine he'd helped to build. They'll laugh, and then they'll ask what he saw in there. Tell them that he went to the place where the plan should be and didn't find one. And that he left a million dollars behind, and now he's asking us for the time to make one.",
+  "script": "This will probably need a law in the end, too, so that all the companies have to hit the brakes together. And nobody makes a law about something they've never heard of. So tell somebody. Over dinner, tell them about the man who wanted to quit his job and was told to ask the machine he'd helped to build. They'll laugh, and then they'll ask what he saw in there. Tell them that he went to the place where the plan should be and didn't find one. And that he left a million dollars behind, and now he's asking us for the time to make one.",
+  "chars": 536
+ },
+ {
+  "id": "t40",
+  "sec": "9",
+  "text": "There will be others like him, and most of the time you won't be able to check if they're right. But don't count on the machines to tell you. The ones in that exam knew that it was wrong, and nearly all of them went on. So far, the only ones who've come out to warn us are people.\n\nSo when the next A.I. warning comes, look at what it cost them, and at what they want for it. If they want your money, be careful. If they've just given up a lot of their own, and all they're asking for is time, hear them out.",
+  "script": "There will be others like him, and most of the time you won't be able to check if they're right. But don't count on the machines to tell you. The ones in that exam knew that it was wrong, and nearly all of them went on. So far, the only ones who've come out to warn us are people.\n\nSo when the next AI warning comes, look at what it cost them, and at what they want for it. If they want your money, be careful. If they've just given up a lot of their own, and all they're asking for is time, hear them out.",
+  "chars": 506
+ },
+ {
+  "id": "t41",
+  "sec": "9",
+  "text": "With enough time, most of this can be solved, says the man who read the machines' thoughts.",
+  "script": "With enough time, most of this can be solved, says the man who read the machines' thoughts.",
+  "chars": 91
+ },
+ {
+  "id": "C3",
+  "sec": "9",
+  "slot": true,
+  "quote": "But I do think that if we were able to pace things correctly, these largely seem like solvable technical problems."
+ },
+ {
+  "id": "t42",
+  "sec": "9",
+  "text": "Somebody has to keep asking for that time if superintelligence is going to be good news for everybody. This channel will. Will you? Subscribe.",
+  "script": "Somebody has to keep asking for that time if superintelligence is going to be good news for everybody. This channel will. Will you? Subscribe.",
+  "chars": 142,
+  "cta": true
+ },
+ {
+  "id": "t43",
+  "sec": "9",
+  "text": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "script": "Want to learn how films like this are made? I will share my knowledge soon. The waitlist is in the pinned comment.",
+  "chars": 114,
+  "course": true
+ },
+ {
+  "id": "t44",
+  "sec": "10",
+  "text": "[calm] A few years from now, a woman at one of these companies is reading what a new machine was thinking. The page still isn't blank, because people took the time to keep it that way. And something on it isn't right. She tells her boss, and nobody gives her a paper to sign. They hold the machine back until it's fixed, and the other companies wait, too, because that's the law now. She's home in time for dinner.",
+  "script": "A few years from now, a woman at one of these companies is reading what a new machine was thinking. The page still isn't blank, because people took the time to keep it that way. And something on it isn't right. She tells her boss, and nobody gives her a paper to sign. They hold the machine back until it's fixed, and the other companies wait, too, because that's the law now. She's home in time for dinner.",
+  "chars": 407
+ },
+ {
+  "id": "t45",
+  "sec": "10",
+  "text": "Some months later, you ask it about that pain in your back. It knows more than any doctor you've ever met. You believe what it tells you, and this time you have a good reason to. The reason is the woman who read that page.\n\nYou've never heard of her, because she never had to quit.",
+  "script": "Some months later, you ask it about that pain in your back. It knows more than any doctor you've ever met. You believe what it tells you, and this time you have a good reason to. The reason is the woman who read that page.\n\nYou've never heard of her, because she never had to quit.",
+  "chars": 281
+ }
+]

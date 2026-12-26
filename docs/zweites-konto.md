@@ -32,13 +32,14 @@ Die geplanten Aufgaben laufen nur in Konto A. In Konto B nicht noch einmal anleg
 
 **Stand:** Text, Stimme, Clips, Musik, Untertitel fertig (17:36). Vom Bild stehen Hook und Station 1 bis 4 (12:50). Es fehlen Kritik an Station 2 und 4, Station 5, der Schluss, die zweite Benotung, Geräusche, Render und Upload.
 
-**Bevor Konto B anfängt:** In Konto A muss der Film-Thread die Modell-Sperre laufen lassen und `modell-nachweis.json` einchecken. Der heutige Nachweis deckt nur den Text ab, nicht den Bildcode. Danach steht `films/belegung/111.json` auf `frei`.
+**Modell-Nachweis:** Seit 26.12. deckt er auf dem Branch den ganzen Bildcode ab (207 Dateien) und den Bausatz (21 Dateien). Unveränderter Code gilt damit auch in Konto B als frei. Was Konto B neu schreibt oder ändert, belegt dessen eigene Sitzung. `films/belegung/111.json` steht auf `frei`.
 
-**Dann in Konto B:**
+**In Konto B:**
 1. In `films/belegung/111.json` Konto B eintragen und mergen.
 2. `git fetch origin claude/project-thread-nqphuj && git merge FETCH_HEAD` in den eigenen Branch.
 3. Ton, Musik, Clips und Hilfswerkzeuge auspacken, Befehle in `good-takeoff-intern/uebergabe/111/README.md`.
-4. `films/111-2027/code/docs/STAND.md` lesen. Dort stehen die Reihenfolge, die bekannten Schwächen und die Zeiten. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner.
+4. `films/111-2027/code/docs/STAND.md` lesen. Dort stehen die Reihenfolge, die bekannten Schwächen, das Einrichten (Bilder der Clips schneiden, Vorschauen rendern) und die Angaben für den Upload. Danach `BAUBRIEF.md` und `MOTION.md` im selben Ordner, die fertigen Aufträge für Agenten liegen in `auftraege/`.
+   Der Bausatz ist auf diesem Branch erweitert. Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request.
 5. Für Upload und Studio-Schritte gilt der Skill `good-takeoff-upload`. Vor dem Einplanen den freien Termin frisch über die YouTube-API prüfen, weil auch Konto A einplant.
 
 ## Übergabe Film #110 „The 30 Biggest AI Breakthroughs of 2026“
