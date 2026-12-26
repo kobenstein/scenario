@@ -194,7 +194,8 @@ function nine(c, see, t, p) {
 }
 
 // ── the microphone ──
-export const KEY = { x: 960, top: 668, foot: 852, wide: [424, 482], press: [1296, 772] };
+/** Its talk key. The word stands in the middle of it, press = where your finger meets it: right behind the last letter */
+export const KEY = { x: 960, top: 668, foot: 852, wide: [424, 482], press: [1350, 776] };
 /** Its head: half its width and half its height in px, how deep it is, and where its ribs run, in degrees round its upright axis */
 const HEAD = { half: 166, high: 232, deep: 0.62, ribs: [-66, -44, -22, 0, 22, 44, 66], bottom: 574 };
 /** The head of a classic microphone: ribs from top to bottom, round them a golden frame, across them a golden belt. turn 0 = it looks at us, −1.5 = to the left. warm 0..1 = the light that shines out of it */
@@ -269,8 +270,8 @@ function microphone(c, t, p) {
   form(c, flat(top - 34, wide[0] + 52, H + 60, wide[1] + 104, 46), '#231f66', sh(0, H, 0, top + 120, '#0b0a30', 0.9), sh(0, top - 40, 0, top + 30, '#8d87e0', 0.8), lit > 0 && orb(960, 770, 640, '#e8873c', 0.5 * lit, 2.4));
   form(c, flat(top - 9, wide[0] + 14, foot + 14, wide[1] + 16, 34), '#0c0b32');
   const sink = 7 * down;
-  form(c, flat(top + sink, wide[0], foot + sink, wide[1], 28), inSteps('#37338a', '#ffcf62', lit), sh(0, foot + 20, 0, top + 30, inSteps('#1a1852', '#d9822c', lit), 0.75), sh(0, top - 10, 0, top + 40, inSteps('#7a75d6', '#fff6cc', lit), 0.8), lit > 0 && orb(940, 760, 460, '#fff3bd', 0.65 * lit));
-  if (lit > 0) type(c, 'SUBSCRIBE', KEY.x - 82, 814 + sink, { size: 158, font: 'serif', weight: 700, sp: 0.02, align: 'center', color: '#3a1a08', a: lit });
+  form(c, flat(top + sink, wide[0], foot + sink, wide[1], 28), inSteps('#37338a', '#ffcf62', lit), sh(0, foot + 20, 0, top + 30, inSteps('#1a1852', '#d9822c', lit), 0.75), sh(0, top - 10, 0, top + 40, inSteps('#7a75d6', '#fff6cc', lit), 0.8), lit > 0 && orb(KEY.x, 760, 460, '#fff3bd', 0.65 * lit));
+  if (lit > 0) type(c, 'SUBSCRIBE', KEY.x, 815 + sink, { size: 160, font: 'serif', weight: 700, sp: 0.02, align: 'center', color: '#3a1a08', a: lit });
   c.restore();
 }
 /** 0..1 = how far the finger holds the key down */

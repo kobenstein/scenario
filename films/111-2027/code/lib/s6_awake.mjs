@@ -34,8 +34,8 @@ function windowFrame(c) {
   form(c, (q) => q.roundRect(x0 - 176, 4, x1 - x0 + 352, 17, 8), '#c98a4a', sh(x1 + 180, 0, x0, 0, '#ffe2a8', 0.8));
 }
 
-/** The lamp: a large shade, a foot of brass. on 0..1. Its button lies exactly where the finger is */
-const FOOT = [1452, 812];
+/** The lamp: a large shade, a foot of brass. on 0..1. Its button lies exactly where the finger is, on the left of the foot */
+const FOOT = [KEY.press[0] + 156, KEY.press[1] + 40];
 function bedsideLamp(c, on) {
   const [x, y] = FOOT;
   form(c, (q) => q.ellipse(x, y + 18, 236, 52, 0, 0, 7), '#5a3416', sh(x - 240, 0, x, 0, '#c98a3a', 0.6));
@@ -131,7 +131,7 @@ export function awake(ctx, t, s, { on = 1, touch = true, view = true } = {}) {
   };
   round(() => {
     ctx.drawImage(wall(), 0, 0);
-    halo(ctx, 1452, 260, 1250, '#ff9d4a', 0.55 * on, { grain: 0.5 });
+    halo(ctx, FOOT[0], 260, 1250, '#ff9d4a', 0.55 * on, { grain: 0.5 });
   });
   windowFrame(ctx);
   ctx.drawImage(drawing(), 930, 498);
