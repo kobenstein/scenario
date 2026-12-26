@@ -1,17 +1,18 @@
 // 5.32 to 5.35 · Next door. The football in his arm has become the bundle in the arm of the mother, at the warm corner window of the old clinic, and the floodlight is the lamp of the building site next to it.
 // From below a beam comes up, and on its end sits Kyle. It stops exactly at the height of the window: he took the job next door. The tiny hand waves, he waves back.
 // Then the camera goes straight back. The beam carries him up, storey by storey, he stays the orange dot at the top. After 26 storeys the crane sets the cab on it: it is the tower.
-import { blob, clamp, even, form, glide, H, halo, kf, limb, mix, mixHex, morph, orb, P, rgba, s2, scaled, sh, spline, trace, W, words, xo } from '../../../../bausatz/index.mjs';
+import { blob, clamp, even, form, glide, H, halo, limb, mix, mixHex, morph, P, rgba, s2, scaled, sh, spline, trace, W, words } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE, wave } from '../../../../bausatz/hands.mjs';
 import { SHOE_SIDE } from '../../../../bausatz/person-parts.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { body, LEFT, RIGHT } from './s5_body.mjs';
 import { ballOnScreen } from './s5_coach.mjs';
-import { around, cabOnRopes, craneMast, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, WINDOW } from './s5_newbuilding.mjs';
+import { crown, lastBeams, storeysCounted } from './s5_crown.mjs';
+import { horizon, hours } from './s5_land.mjs';
+import { alley, around, craneMast, EYE, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, tarpaulin, WINDOW } from './s5_newbuilding.mjs';
 import { bank, football, grownFrom, hardHat, softly, tube } from './s5_steel.mjs';
 import { cot, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
-import { rolling } from './signs.mjs';
 
 const TURN = 2 * Math.PI;
 const MOTHER = { x: -0.62, z: 0.45, h: 1.78 };
@@ -165,53 +166,55 @@ function harness(c) {
   form(c, (q) => { q.arc(58, -704, 12, 0, TURN); q.arc(58, -704, 6.5, 0, TURN, true); }, '#dfe6ff', sh(76, -704, 54, -704, '#7f88cc', 0.8));
   strap([[-8, -724], [34, -716], [58, -704]], 6);
 }
-function rider(ctx, see, t, p, h) {
+/** He sits on the end of the highest beam, from the window up to the last storey. The farther away we are, the larger he is drawn: he has to stay the orange dot that everybody finds */
+export function rider(ctx, see, t, p, h) {
   const seat = seatAt(t, p);
   const at = (x, y, z = 0) => see([x, y, z]);
   const [, top, k] = at(0, seat);
-  const [x0, , ] = at(STEEL.left, seat);
-  if (top - 1.1 * k > H + 60) return;
+  const [x0] = at(STEEL.left, seat);
+  if (top - 2 * k > H + 60 || top < -120) return;
   const close = k > 34;
   const x1 = Math.min(at(BEAM.right, seat)[0], W + 80);
   const swings = 0.012 * Math.sin(2.2 * t) * (1 - smooth(p.next, p.next + 0.4, t));
-  // the two ropes and the hook
-  const hook = at(4.7, seat + BEAM.hook);
-  form(ctx, (c) => { for (const x of BEAM.ropes) { const [rx, ry] = at(x, seat); const w = Math.max(0.7, 0.012 * k); c.moveTo(rx - w, ry); c.lineTo(hook[0] - w, hook[1]); c.lineTo(hook[0] + w, hook[1]); c.lineTo(rx + w, ry); c.closePath(); } c.rect(hook[0] - Math.max(0.7, 0.016 * k), -80, Math.max(1.4, 0.032 * k), Math.max(0, hook[1] + 80)); }, close ? '#8f97dc' : '#5a62b4');
-  const place = (() => { const [x, y] = at(HIM.x, seat); return [x, y + 0.432 * HIM.h * k, HIM.h * k]; })();
-  if (!close) { // the orange dot, a little larger than he would be
-    const [x, y] = at(HIM.x, seat);
-    const d = k * mix(1, 1.9, smooth(34, 9, k));
-    form(ctx, limb([[x, y - 0.1 * d], [x - 0.44 * d, y - 0.1 * d], [x - 0.45 * d, y + 0.42 * d]], [0.12 * d, 0.11 * d, 0.08 * d], 14), '#1d2560');
-    form(ctx, limb([[x, y - 0.06 * d], [x - 0.02 * d, y - 0.6 * d]], [0.2 * d, 0.18 * d], 10), '#ff7d1f');
-    form(ctx, (c) => c.arc(x - 0.04 * d, y - 0.86 * d, 0.15 * d, 0, TURN), '#fff4e4');
-    halo(ctx, x, y - 0.4 * d, 10 + 1.4 * d, '#ff9a4a', 0.6, { flat: 0.2, grain: 0 });
+  // the two ropes and the hook. When all floors stand, the crane needs its hook for the cab
+  const free = smooth(p.count + 0.35, p.count + 0.85, t) ** 2;
+  if (free < 1) {
+    const up = 34 * k * free;
+    const hook = at(4.7, seat + BEAM.hook);
+    form(ctx, (c) => { for (const x of BEAM.ropes) { const [rx, ry] = at(x, seat); const w = Math.max(0.7, 0.012 * k); c.moveTo(rx - w, ry - up); c.lineTo(hook[0] - w, hook[1] - up); c.lineTo(hook[0] + w, hook[1] - up); c.lineTo(rx + w, ry - up); c.closePath(); } c.rect(hook[0] - Math.max(0.7, 0.016 * k), -80, Math.max(1.4, 0.032 * k), Math.max(0, hook[1] - up + 80)); }, close ? '#8f97dc' : hours(h, '#6a72c4', '#4a55b0', '#33307c'));
   }
+  const big = mix(1, 2.2, smooth(70, 18, k));
+  const place = (() => { const [x, y] = at(HIM.x, seat); return [x, y + 0.432 * HIM.h * big * k, HIM.h * big * k]; })();
+  if (k < 60) halo(ctx, place[0], place[1] - 0.62 * place[2], 0.75 * place[2], '#ff9a4a', 0.5 * smooth(60, 30, k), { flat: 0.2, grain: 0 });
   // the beam itself
   const low = top + BEAM.high * k;
-  form(ctx, [[x0, top], [x1, top], [x1, low], [x0, low]], '#4c54ac', sh(0, low + 4, 0, mix(low, top, 0.7), '#20266e', 0.85), sh(x0 - 4, 0, x0 + 0.5 * k, 0, '#ffb878', 0.75 * h.dusk));
+  form(ctx, [[x0, top], [x1, top], [x1, low], [x0, low]], hours(h, '#4c54ac', '#5c68c4', '#4a4298'), sh(0, low + 4, 0, mix(low, top, 0.7), hours(h, '#20266e', '#3a4498', '#28246c'), 0.85), sh(x0 - 4, 0, x0 + 0.5 * k, 0, '#ffb878', 0.75 * h.dusk));
   if (close) {
     form(ctx, (c) => { c.rect(x0 - 0.012 * k, top, x1 - x0, 0.052 * k); c.rect(x0 - 0.012 * k, low - 0.052 * k, x1 - x0, 0.052 * k); }, '#8a92e0', sh(x0 - 0.02 * k, 0, x0 + 0.9 * k, 0, '#ffd9a4', 0.9), sh(x1, 0, x0 + 0.9 * k, 0, '#e8edff', 0.7));
     form(ctx, (c) => { for (const [bx, by] of [[0.16, 0.16], [0.16, 0.27], [0.27, 0.16], [0.27, 0.27]]) { c.moveTo(x0 + bx * k + 0.017 * k, top + by * k); c.arc(x0 + bx * k, top + by * k, 0.017 * k, 0, TURN); } }, '#171c58');
-    // his line runs up to the column
-    const link = [place[0] + (58 * place[2]) / 1000, place[1] - (704 * place[2]) / 1000];
-    const [ax, ay] = at(STEEL.first - 0.12, seat + 1.72);
-    form(ctx, limb(spline([link, [mix(link[0], ax, 0.45), Math.max(link[1], ay) + 0.16 * k], [ax, ay]], 14), [2.4, 2.4], 40), '#f4c25a', sh(0, link[1] - 20, 0, link[1] + 60, '#fff3c8', 0.6));
-    const greets = smooth(p.close - 0.12, p.close + 0.26, t);
-    const w = wave(t, { from: p.close + 0.1, to: p.goes + 1.6, speed: 2, wide: 19 });
-    const he = { t, look: CAST.kyle, short: 1, angle: LEFT, lean: 0.05, tip: 0.05 * greets, l: 1, r: 0.8, shade: 0.8, sun: [-0.85, -0.35], shine: 1, rim: 0.2, wide: [55, 51, 34], size: 126, legs: false, hat: (c) => { c.scale(-1, 1); hardHat(c, { l: 1, r: 1 }); } };
-    const right = { on: greets, at: [-176, -930], bend: 1, free: 1, pose: w.pose, turned: { yaw: 44, pitch: 4, roll: -8 + w.roll } };
-    const left = { at: [58, -452], elbow: [86, -612], pose: mixPose(POSE.rest, POSE.hook, 0.35), turned: { yaw: 178, pitch: 6, roll: 186 } };
-    ctx.save();
-    ctx.translate(place[0], place[1]);
-    ctx.rotate(swings);
-    ctx.translate(-place[0], -place[1]);
-    body(ctx, ...place, { ...he, parts: 'arms', right, left: { hidden: true } });
-    scaled(ctx, place[0], place[1], place[2] / 1000, (c) => hanging(c, CAST.kyle, t));
-    body(ctx, ...place, { ...he, parts: 'body' });
-    scaled(ctx, place[0], place[1], place[2] / 1000, harness);
-    body(ctx, ...place, { ...he, parts: 'arms', left, right: { hidden: true } });
-    ctx.restore();
   }
+  // his line runs to the column
+  const link = [place[0] + (58 * place[2]) / 1000, place[1] - (704 * place[2]) / 1000];
+  const [ax, ay] = at(STEEL.first - 0.12, seat + mix(1.72, 0.45, smooth(p.stories - 0.5, p.stories, t)));
+  const thin = close ? 2.4 : Math.max(0.8, 0.045 * k);
+  form(ctx, limb(spline([link, [mix(link[0], ax, 0.45), Math.max(link[1], ay) + 0.16 * k], [ax, ay]], 14), [thin, thin], 40), '#f4c25a', sh(0, link[1] - 20, 0, link[1] + 60, '#fff3c8', 0.6));
+  // first he greets the two at the window, at the very top he greets the tower
+  const greets = Math.max(smooth(p.close - 0.12, p.close + 0.26, t) * (1 - smooth(p.goes + 1.7, p.goes + 2.2, t)), smooth(p.lands + 0.3, p.lands + 0.62, t));
+  const w = t < p.count ? wave(t, { from: p.close + 0.1, to: p.goes + 1.8, speed: 2, wide: 19 }) : wave(t, { from: p.lands + 0.45, to: p.end + 1, speed: 2, wide: 19 });
+  const turns = smooth(p.stories + 0.05, p.stories + 0.5, t);
+  const he = { t, look: CAST.kyle, short: 1, angle: LEFT, head: 1.25 * turns, lean: 0.05, tip: 0.05 * greets + 0.3 * turns, l: 1, r: 0.8, shade: 0.8, sun: [-0.85, -0.35], shine: 1, rim: 0.2, wide: [55, 51, 34], size: 126, legs: false, hat: (c, looks) => { c.scale(looks < 0 ? -1 : 1, 1); hardHat(c, { l: 1, r: 1 }); } };
+  const right = { on: greets, at: [-176, -930], bend: 1, free: 1, pose: w.pose, turned: { yaw: 44, pitch: 4, roll: -8 + w.roll } };
+  const left = { at: [58, -452], elbow: [86, -612], pose: mixPose(POSE.rest, POSE.hook, 0.35), turned: { yaw: 178, pitch: 6, roll: 186 } };
+  ctx.save();
+  ctx.translate(place[0], place[1]);
+  ctx.rotate(swings);
+  ctx.translate(-place[0], -place[1]);
+  body(ctx, ...place, { ...he, parts: 'arms', right, left: { hidden: true } });
+  scaled(ctx, place[0], place[1], place[2] / 1000, (c) => hanging(c, CAST.kyle, t));
+  body(ctx, ...place, { ...he, parts: 'body' });
+  scaled(ctx, place[0], place[1], place[2] / 1000, harness);
+  body(ctx, ...place, { ...he, parts: 'arms', left, right: { hidden: true } });
+  ctx.restore();
 }
 /** The lamp of the site stands on the floor behind him. In front of the football field it was the same one */
 function workLamp(ctx, see, h) {
@@ -231,56 +234,52 @@ function workLamp(ctx, see, h) {
 }
 
 // ── type ──
+/** NEXT stands on the wall over her window, DOOR in the sky over him. Both are part of the place: when the camera goes, they stay where they are and get small with it */
 function writing(ctx, see, t, p) {
-  const leaves = smooth(p.goes - 0.2, p.goes + 0.04, t);
-  if (leaves < 1) {
+  const rest = nextEye(p.goes, p);
+  const closest = rest([0, EYE, 0])[2];
+  const [ex, ey, ez] = rest.at;
+  for (const { w, said, x, y } of [{ w: 'NEXT', said: p.next, x: 92, y: 236 }, { w: 'DOOR', said: p.door, x: 1050, y: 236 }]) {
+    if (t < said - 0.12) continue;
+    const metre = 1 / closest;
+    const [sx, sy, k] = see([ex + (x - rest.cx) * metre, ey - (y - rest.cy) * metre, ez + rest.f / closest]);
+    const there = smooth(0.4, 0.78, k / closest);
+    if (there <= 0) continue;
     ctx.save();
-    ctx.globalAlpha *= 1 - leaves;
-    if (t > p.next - 0.12) words(ctx, t, [{ w: 'NEXT', t: p.next }], 86, 226, { size: 226, color: P.g0 });
-    if (t > p.door - 0.12) words(ctx, t, [{ w: 'DOOR', t: p.door }], 1052, 226, { size: 226, color: P.g0 });
+    ctx.globalAlpha *= there;
+    words(ctx, t, [{ w, t: said }], sx, sy, { size: (222 * k) / closest, color: P.g0 });
     ctx.restore();
   }
-  const gone = smooth(p.count - 0.32, p.count - 0.06, t);
-  if (t > p.hospitals - 0.12 && gone < 1) {
-    ctx.save();
-    ctx.globalAlpha *= 1 - gone;
-    words(ctx, t, [{ w: 'THE', t: p.hospitals - 0.04 }, { w: 'HOSPITAL\'S', t: p.hospitals }], 92, 206, { size: 96, color: P.g1 });
-    words(ctx, t, [{ w: 'NEW', t: p.fresh }, { w: 'BUILDING', t: p.building }], 86, 352, { size: 146, color: P.g0 });
-    ctx.restore();
-  }
-  // the number stands on the upper edge of the steel and climbs with it
-  const off = smooth(p.end - 0.42, p.end - 0.14, t);
-  const on = smooth(p.count - 0.08, p.count + 0.16, t);
-  if (on <= 0 || off >= 1) return;
-  const [x, y] = see([STEEL.left, storeysAt(t, p) * STOREY, 0]);
-  ctx.save();
-  ctx.globalAlpha *= 1 - off;
-  form(ctx, (c) => c.rect(x - 132 - 430 * on, y - 3, 430 * on, 6), P.g1); // beside the steel there is room for the cab
-  ctx.save();
-  ctx.globalAlpha *= on;
-  rolling(ctx, storeysAt(t, p), x - 347, y - 24, { size: 260, color: P.g0 });
-  ctx.restore();
-  if (t > p.stories - 0.12) words(ctx, t, [{ w: 'STORIES', t: p.stories }], x - 142, y + 116, { size: 118, color: P.g1, align: 'right' });
-  ctx.restore();
 }
 
 // ── the picture ──
-/** share 0..1 = how much the football has become the bundle, long = the length of the ball in units of her body */
-export function nextWorld(ctx, t, s, { share = 1, long = 200 } = {}) {
+/**
+ * share 0..1 = how much the football has become the bundle, long = the length of the ball in units of her body
+ * ground(see, h, p) = what lies on the ground in front of the two buildings. One sees it when the camera draws back from the tower (5.36)
+ */
+export function nextWorld(ctx, t, s, { share = 1, long = 200, ground = null } = {}) {
   const p = nextPlan(s);
   const see = nextEye(t, p);
   const h = hourAt(t, p);
-  const [, line] = see([0, see.at[1], 9]);
-  around(ctx, see, t, p, h, line);
-  craneMast(ctx, see, h);
-  cabOnRopes(ctx, see, t, p, h); // from down here the last floor hides its foot
-  newBuilding(ctx, see, t, p, h, { front: t > p.next + 0.1 });
-  workLamp(ctx, see, h);
-  oldClinic(ctx, see, h);
-  room(ctx, see, t, p, share, long);
-  frame(ctx, see, h);
-  rider(ctx, see, t, p, h);
+  around(ctx, see, t, p, h);
+  ground?.(see, h, p);
+  if (horizon(see) > -700) { // from straight above only the ground is left
+    craneMast(ctx, see, h);
+    alley(ctx, see, h);
+    lastBeams(ctx, see, t, p, h);
+    crown(ctx, see, t, p, h); // from down here the last floor hides its foot
+    newBuilding(ctx, see, t, p, h, { front: t > p.next + 0.1 });
+    workLamp(ctx, see, h);
+    tarpaulin(ctx, see, t, p, h);
+    oldClinic(ctx, see, h);
+    if (see([0, FLOOR, 0])[1] > -60 && see([0, FLOOR, 0])[1] < H + 900) {
+      room(ctx, see, t, p, share, long);
+      frame(ctx, see, h);
+    }
+    rider(ctx, see, t, p, h);
+  }
   writing(ctx, see, t, p);
+  storeysCounted(ctx, see, t, p);
 }
 export const nextdoor = (ctx, t, s) => nextWorld(ctx, t, s);
 
