@@ -6,7 +6,7 @@ import { ampouleShape, ampouleToBe } from './ampoule.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
-import { cursorPlan, dashedAmpoule, EMPTY, office, THERE } from './s5_cursor.mjs';
+import { cursorPlan, dashedAmpoule, EMPTY, office, onWallNow, THERE } from './s5_cursor.mjs';
 import { GOLD, VIOLET } from './s5_pipework.mjs';
 import { BRASS, cruise, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
 
@@ -166,7 +166,7 @@ export function wallOfValves(ctx, see, t, { full = 0, stuck = STUCK, clean = 0, 
 const [DOCK, SIZE] = [-150 * (Math.PI / 180), 352];
 /** How far it has turned the wheel, 0..1 with a little too much */
 const wrench = (t, p) => q4(lin(p.docks + 0.1, p.turned, t)) + 0.05 * ring(t - p.turned + 0.05, 2.6, 6);
-/** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis */
+/** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis · p.from = [x, y, scale] of the outline it starts from */
 export function flying(t, p) {
   const launch = q4(lin(p.start + 0.06, p.start + 0.82, t));
   const back = Math.sin(Math.PI * lin(p.start, p.start + 0.36, t)) ** 2 * 0.16; // it leans back before it starts
@@ -178,10 +178,11 @@ export function flying(t, p) {
   const rho = wheel.r * 0.8 + SIZE / 2 + 74 * (1 - grip) + 7 * Math.sin((t - p.letter) * 5) * (1 - grip);
   const held = [wheel.x + rho * Math.cos(angle), wheel.y + rho * Math.sin(angle)];
   const fly = [850 + 10 * Math.sin(t * 3.1) + 150 * brake, 372 + 9 * Math.sin(t * 4.3) - 20 * brake];
-  const way = [mix(mix(THERE.x, fly[0], launch), held[0], come), mix(mix(THERE.y, fly[1], launch) - 70 * Math.sin(Math.PI * launch), held[1], come) - 60 * Math.sin(Math.PI * come)];
+  const [fromX, fromY, large] = p.from ?? [THERE.x, THERE.y, 1];
+  const way = [mix(mix(fromX, fly[0], launch), held[0], come), mix(mix(fromY, fly[1], launch) - 70 * Math.sin(Math.PI * launch), held[1], come) - 60 * Math.sin(Math.PI * come)];
   const turnFly = 1.5 * launch - back - 0.62 * brake + 0.03 * launch * Math.sin(t * 5);
   const turnHeld = angle - DOCK + (120 * Math.PI) / 180;
-  return { x: way[0], y: way[1], h: Math.exp(mix(mix(Math.log(THERE.h), Math.log(430), launch), Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.7, launch) };
+  return { x: way[0], y: way[1], h: Math.exp(mix(mix(Math.log(THERE.h * large), Math.log(430), launch), Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.7, launch) };
 }
 function see0(t, p) {
   const [x, y, r] = valvesEye(t, p)([0, 0, 0]);
@@ -236,7 +237,7 @@ export const ampouleFliesOff = {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
     const p = valvesPlan(s);
-    const now = flying(t, p);
+    const now = flying(t, { ...p, from: onWallNow([THERE.x, THERE.y], p.start, cursorPlan(s)) }); // it starts exactly where it hung on the wall
     const open = lin(0.04, 0.94, u);
     office(ctx, t, cursorPlan(s), { shine: 0, bar: 0, s, bare: true });
     const radius = 60 + 2150 * open ** 1.9;

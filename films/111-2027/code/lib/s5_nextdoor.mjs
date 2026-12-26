@@ -23,7 +23,11 @@ const LAMP = { x: 7.49, y: 19.46, z: 11.5, wide: 1.4 }; // where the floodlight 
 
 // ── the bundle ──
 const BALL = () => { const pts = []; const curve = (a, b, c, d) => { for (let i = 0; i < 12; i++) { const u = i / 12; const v = 1 - u; pts.push([0, 1].map((n) => v ** 3 * a[n] + 3 * v * v * u * b[n] + 3 * v * u * u * c[n] + u ** 3 * d[n])); } }; curve([-50, 0], [-36, -30], [-16, -31], [0, -31]); curve([0, -31], [16, -31], [36, -30], [50, 0]); curve([50, 0], [36, 30], [16, 31], [0, 31]); curve([0, 31], [-16, 31], [-36, 30], [-50, 0]); return pts; };
-const CLOTH = [[-122, 4], [-108, -26], [-66, -46], [-8, -58], [44, -62], [88, -54], [104, -26], [110, 8], [100, 36], [52, 56], [-20, 58], [-78, 46], [-114, 28]];
+const CLOTH = [[-124, 6], [-112, -24], [-76, -52], [-22, -72], [34, -78], [80, -66], [104, -36], [112, 4], [101, 36], [52, 57], [-20, 60], [-78, 48], [-115, 29]];
+/** The cloth is wrapped twice round him, as in the crib of 5.01: [the edge of the layer, on which side of its way it lies, the corners that close it outside the bundle]. The second lies on top */
+const WRAPS = [[[[118, 40], [72, 12], [18, -24], [-26, -94]], -1, [[-150, -94], [-150, 90], [118, 90]]], [[[96, -84], [50, -50], [6, 2], [-22, 84]], 1, [[-150, 84], [-150, -94]]]];
+/** A line beside a line: so many units to the side of its way */
+const beside = (points, far) => points.map(([x, y], i) => { const [[ax, ay], [bx, by]] = [points[Math.max(0, i - 1)], points[Math.min(points.length - 1, i + 1)]]; const long = Math.hypot(bx - ax, by - ay) || 1; return [x - (far * (by - ay)) / long, y + (far * (bx - ax)) / long]; });
 /** He lies on her forearm, his head in her hand: that is how one holds a football. (0, 0) = the middle, units of the body. share 0..1 = how much the football has become a bundle already, long = the length of the ball, waves 0..1 = his hand is out */
 function bundle(c, share, long, t, { l = 0.9, r = 0.5, waves = 0 } = {}) {
   const tilt = 0.2;
@@ -34,21 +38,31 @@ function bundle(c, share, long, t, { l = 0.9, r = 0.5, waves = 0 } = {}) {
   const cap = s2(clamp((share - 0.4) / 0.6));
   c.save();
   c.rotate(tilt);
-  if (cap > 0) littleCap(c, mix(40, 112, cap), mix(0, -24, cap), 47 * cap, { l, r });
+  if (cap > 0) littleCap(c, mix(40, 114, cap), mix(0, -28, cap), 50 * cap, { l, r });
   if (waves > 0) arm(c, t, waves);
   c.globalAlpha *= there;
   const shape = morph(even(BALL().map(([x, y]) => [(x * long) / 100, (y * long) / 100]), 120), even(CLOTH.map(([x, y]) => [x, y < 0 ? y - breath : y]), 120), s2(share));
   const [base, lit, dark] = [step('#a5552f', '#f6e7c8', share), step('#ffb676', '#fffdf0', share), step('#4f2138', '#cf9a72', share)];
-  form(c, shape, base, sh(-20, 84, 14, 0, dark, 0.95), sh(-120, -50, -30, -10, lit, 0.95 * l), sh(130, -60, 56, -14, step('#ffb676', '#dfe6ff', share), 0.8 * r), (q) => {
-    for (const [at, colour] of [[-46, '#4fae98'], [-34, '#7f9fe0'], [22, '#4fae98'], [34, '#7f9fe0']]) form(q, limb([[at - 20, 70], [at, 6], [at + 24, -70]], [2.7 * share, 2.7 * share, 2.7 * share], 16), colour);
-    form(q, limb(spline([[-116, 26], [-50, 14], [20, -8], [86, -46]], 8), [0.4, 2.4, 0.4], 20), rgba('#cf9a72', 0.75 * share)); // the edge of the cloth
+  const light = [sh(-20, 88, 14, -4, dark, 0.95), sh(-120, -60, -30, -14, lit, 0.95 * l), sh(130, -70, 56, -18, step('#ffb676', '#dfe6ff', share), 0.8 * r)];
+  form(c, shape, base, ...light, (q) => {
+    if (cap <= 0) return;
+    q.globalAlpha *= cap;
+    for (const [edge, side, corners] of WRAPS) {
+      const line = spline(edge, 10);
+      const along = (far, wide) => limb(beside(line, side * far), [wide, wide], 34);
+      form(q, along(-5, 6), rgba('#9a6260', 0.36)); // it throws a little shadow on the layer under it
+      form(q, [...line, ...corners], base, ...light);
+      form(q, along(1.6, 1.8), rgba('#fffdf0', 0.8));
+      form(q, along(10, 3), '#4fae98');
+      form(q, along(19, 2.3), '#7f9fe0');
+    }
   });
   c.restore();
 }
 /** His own small arm, out of the cloth, and her fingers move it */
 const TINY = { ...CAST.child, skin: ['#e3b18a', '#ffe9c6', '#a86f5c'] };
 const waving = (t) => 0.32 * Math.sin(9.5 * t);
-const ARM = { from: [34, -46], long: 68 };
+const ARM = { from: [30, -56], long: 70 };
 const handOf = (t, share) => { const a = -Math.PI / 2 + 0.24 + waving(t) * share; return [ARM.from[0] + ARM.long * share * Math.cos(a), ARM.from[1] + ARM.long * share * Math.sin(a), a]; };
 function arm(c, t, share) {
   const [x, y, a] = handOf(t, share);
@@ -307,7 +321,7 @@ export const ballIsABundle = {
     before(ctx);
     grownFrom(ctx, 'next door', (c) => { c.translate(dx, dy); nextWorld(c, t, own, { share: smooth(0.16, 0.66, u), long: ball.long / unit }); }, twoLights([ball.x, ball.y, one, soft(one)], [lx + dx, ly + dy, two, soft(two)]));
     ringGlow(ctx, ball.x, ball.y, one + 0.4 * soft(one), 20 + 0.6 * soft(one), '#ffc27a', 0.5 * Math.sin(Math.PI * clamp(1.1 * u)) * smooth(0, 0.1, u));
-    ringGlow(ctx, lx + dx, ly + dy, two + 0.4 * soft(two), 20 + 0.6 * soft(two), '#fff2cf', 0.4 * Math.sin(Math.PI * clamp(1.1 * (u - 0.12))) * smooth(0.14, 0.26, u));
+    ringGlow(ctx, lx + dx, ly + dy, two + 0.4 * soft(two), 20 + 0.6 * soft(two), '#fff2cf', 0.4 * Math.sin(Math.PI * clamp((u - 0.12) / 0.8)) * smooth(0.14, 0.26, u));
     return undefined;
   },
 };

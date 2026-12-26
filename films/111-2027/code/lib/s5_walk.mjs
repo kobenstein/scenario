@@ -324,7 +324,7 @@ export const lampIsMedicine = {
     const p = walkPlan(own);
     const [x, y] = walkEye(t, p)([STAND.x + 0.106, 1.85, FIRST + walked(t, p) + STAND.z]);
     const near = zoomBetween({ x: LAST_LAMP[0], y: LAST_LAMP[1], r: 0.035 }, { x, y, r: 1 }, s2(clamp(u / 0.7)));
-    const r = near.r * 380 + 1650 * s2(clamp((u - 0.5) / 0.5)) ** 1.5;
+    const r = (near.r * 380 + 1650 * s2(clamp((u - 0.5) / 0.5)) ** 1.5) * smooth(0, 0.14, u); // it grows out of the lamp
     const soft = Math.min(0.36 * r, 260);
     before(ctx);
     halo(ctx, near.x, near.y, Math.min(900, 1.7 * r + 60), '#ffb04a', 0.75 * smooth(0, 0.16, u) * (1 - smooth(0.55, 1, u)), { flat: 0.2, grain: 0.2 });

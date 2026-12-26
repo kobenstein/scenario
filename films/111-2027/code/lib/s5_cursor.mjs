@@ -283,7 +283,7 @@ function lens(t, p) {
   return { close: Math.exp(glide(t, [[p.wrote - 3.5, Math.log(1.94)], [p.wrote - 2.1, Math.log(1.83)], [p.wrote + 0.5, 0]])), push: 1.012 + 0.03 * come, drift: 14 * Math.sin((t - p.wrote) * 0.42) };
 }
 /** Where a point of the wall lies on the screen, and how large the wall is there: [x, y, scale] */
-function onWallNow([x, y], t, p) {
+export function onWallNow([x, y], t, p) {
   const { close, push, drift } = lens(t, p);
   const [wx, wy] = [760 + drift + (x - 760) * push, 560 + (y - 560) * push];
   return [STAYS[0] + (wx - STAYS[0]) * close, STAYS[1] + (wy - STAYS[1]) * close, push * close];
@@ -424,19 +424,21 @@ export const clipBecomesCursor = {
     const half = [Math.exp(mix(Math.log(W / 2), Math.log((k * BAR.wide) / 2), shut)), Math.exp(mix(Math.log(H / 2), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
     office(ctx, t, p, { shine: smooth(0.1, 0.95, u), bar: 0 });
     const gold = smooth(0.42, 0.94, u);
-    const box = (more) => (c) => c.roundRect(x - half[0] - more, y - half[1] - more, 2 * (half[0] + more), 2 * (half[1] + more), 7);
-    halo(ctx, x, y, 300 + 200 * (1 - gold), P.g2, 0.42 * gold, { grain: 0.2 });
+    const box = (c) => c.roundRect(x - half[0], y - half[1], 2 * half[0], 2 * half[1], 7 * k);
+    const asOnWall = (size, draw) => { ctx.save(); ctx.translate(x, y); ctx.scale(size, size); draw(ctx); ctx.restore(); }; // in the measures of the wall, so that in the end it is the cursor to the last grain
+    asOnWall(mix(1, k, gold), (c) => halo(c, 0, 0, 300 + 200 * (1 - gold), P.g2, 0.42 * gold, { grain: 0.2 }));
     const size = Math.max(half[0] / (W / 2), half[1] / (H / 2)); // the picture is always as large as the opening
-    if (gold < 1) clipped(ctx, box(0), (c) => {
+    if (gold < 1) clipped(ctx, box, (c) => {
       c.translate(x, y);
       c.scale(size, size);
       c.translate(-W / 2, -H / 2);
       clip(c);
     });
-    ctx.save();
-    ctx.globalAlpha *= gold;
-    form(ctx, box(0), '#ffe79c', sh(x + half[0], 0, x - 0.2 * half[0], 0, '#fffdf0', 0.9), sh(x - half[0] - 1, 0, x - 0.4 * half[0], 0, '#ffc85e', 0.8));
-    ctx.restore();
+    asOnWall(k, (c) => {
+      const [wide, high] = half.map((value) => value / k);
+      c.globalAlpha *= gold;
+      form(c, (q) => q.roundRect(-wide, -high, 2 * wide, 2 * high, 7), '#ffe79c', sh(wide, 0, -0.2 * wide, 0, '#fffdf0', 0.9), sh(-wide - 1, 0, -0.4 * wide, 0, '#ffc85e', 0.8));
+    });
     const edge = smooth(0.02, 0.2, u) * (1 - gold); // the two folding edges glow
     if (edge > 0) for (const side of [-1, 1]) form(ctx, (c) => c.rect(x + side * half[0] - (side < 0 ? 5 : 1), y - half[1], 6, 2 * half[1]), rgba('#ffe9b4', edge));
     return undefined;

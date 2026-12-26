@@ -168,7 +168,7 @@ export function storeysCounted(ctx, see, t, p) {
   if (off >= 1) return;
   ctx.save();
   ctx.beginPath();
-  ctx.rect(0, y - 330, W, 326);
+  ctx.rect(0, y - 208, W, 204); // the window of a counter: what goes up disappears just above the number
   ctx.clip();
   ctx.translate(0, 230 * s2(off));
   const rises = xo(lin(p.count - 0.08, p.count + 0.3, t));
