@@ -340,3 +340,81 @@ Elf von zwölf Kann-Punkten sind erledigt. Offen mit Absicht: In 3.28 haben die 
 **Bleibt so:** 3.01 · 3.03 (Wow) · 3.04 bis 3.07 · 3.10 → 3.11 · 3.13 bis 3.18 · Tower als Schlagturm · 3.21 · 3.24 bis 3.26 · 3.28 · 3.30 · 3.33 → 3.34 · 3.35 · 3.39 · 3.43 bis 3.45 · 3.47 → 3.49 · 3.50 → 3.52.
 
 **Stand nach dieser Runde:** alle 29 Muss-Punkte behoben, jede geänderte Stelle Bild für Bild angesehen (Hauptsitzung, 25.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Sprünge, keine Blitze, keine harten Schnitte. Hook und Station 1: Bewegung 1,31 (Spitzen 5,80), Stillstand 0,71 %, Helligkeit 89. Station 3: 0,98 (6,78), 0,70 %, Helligkeit 97. Noch nicht neu benotet.
+
+## Station 2, Runde 1
+
+Geprüft 3:41 bis 6:23, Zeilen 2.01 bis 2.43 mit C2 und C3. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7 |
+| Eigene Motive | 7 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 6 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+Es tragen die eigenen Einfälle: das Schiffstau, die überwachsene Lampenreihe, das X, das zum Schatten wird, die Schirme von oben, die zwei Ringe, das leere Fach STARS. Unter der 8 hielten die Station Dr. Weber (dreimal falsch gezeigt), sein zu kleiner Wow-Moment, das unsaubere erste Bild nach der Werbung und neun Übergänge mit demselben Trick: ein Ding bleibt, alles andere fällt in Schwarz.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · 2.01 | Ringe aus der Nähe kaputt gezeichnet, unten leer | Flug am Tower hinauf in neun saubere Ringe über dem Abendland |
+| 2 · 2.02 | eine Lupe verdeckte den Fleck, dazu abgenutzt | Lichtkreis direkt auf der Haut, darin die Buchstaben, dann zurück zum ganzen Menschen |
+| 3 · 2.03 | Band zerschnitten, Glas auf leerem Blau | Band läuft sauber ums Glas, beleuchteter Boden |
+| 4 · 2.04 | Hand griff daneben | sie kommt bis dicht vor den Griff |
+| 5 · 2.06 | AGO stand nur 0,4 s frei | knapp 0,9 s |
+| 6 · 2.08 | Scheinwerfer leuchteten nach oben, ALL AT ONCE stand 0,55 s | Licht zu uns und zum Boden, Schrift 0,8 s |
+| 7 · 2.10 | Finger steckten in der Birne | die Birne liegt in den Fingern |
+| 8, 10, 11 · 2.11, 2.13, 2.14 | Dr. Weber von vorn ohne Kopf, leerer Stuhl, Schaufensterpuppe | nur noch von hinten: über seine Schulter auf den Monitor, Monitor und Lampe gehen aus, am Fenster zieht er den Kittel über das Patientenhemd |
+| 9 · 2.12, 2.36 | Beschriftung der echten Clips lag auf den Gesichtern | die Schilder stehen je Clip dort, wo Platz ist (`film.mjs`, auch bei C4) |
+| 12 · 2.15 | er glitt und wurde durchsichtig | er geht ruhig und steht dann still vor der Sonne |
+| 13 · 2.17 (Wow) | Lampenreihe zu klein, schon vor „yes“ fertig | die Kamera steigt über die Reihe, Lampe um Lampe bis zum Horizont |
+| 14 · 2.18 | die Kiste verschwand in einem Bild | sie bleibt stehen |
+| 15 · 2.26 | der Arm erschien in einem Bild | er wächst aus der Hocke heraus |
+| 16 · 2.18 → 2.19 | Fuß und Tower halb durchsichtig | dichtes Gras schließt sich ganz und geht wieder auf |
+| 17 · 2.23 (Wow) | acht Lampen neben 9 DAYS LATER | alle neun |
+| 18 · 2.37 | alles gleich klein, Tuch wie ein Weihnachtsbaum | große leere Liege, dann großes Mikroskop, beide Lichter gehen aus |
+| 19 · 2.38 | Papier fiel alle 0,13 s, Stempel obenauf | vier schwere Packen, der Schatten wächst ruhig |
+| 20 · 2.39 → 2.40 | Blatt fiel durchs Dach, Haus im Schnitt | es segelt über die Tischkante auf den Stapel |
+| 21 · 2.40 → 2.41 | Flugzeug klein von der Seite | Anflug von schräg vorn unten, der Ring läuft groß durchs Bild |
+| 22 · neun Übergänge | alles außer einem Ding fiel in Schwarz | acht sind neu: Die alte Welt bleibt stehen, bis die neue da ist. 2.42 → 2.43 bleibt dunkel, so steht es im Bewegungsplan |
+
+Neun Kann-Punkte sind mit erledigt. Offen: die Zeichenzeit der neuen Übergänge, ein schmaler Bandstreifen bei 229,8 s in einem Bild.
+**Bleibt so:** 2.03 Leuchtturm · 2.04 Wandschrank · 2.07 Tau · 2.09 · 2.10 Birne vor der Sonne · 2.16 der eine Tag · 2.18 Schalter · 2.19 Tritt · 2.20 bis 2.30 im Kern · 2.32 bis 2.35 · 2.36 → 2.37 · 2.38 Hochhausschatten · 2.39 zwei Ringe · 2.40 Tisch · 2.41 und 2.42 Halterung · 2.43 Fach STARS.
+
+## Station 4, Runde 1
+
+Geprüft 9:40 bis 12:50, Zeilen 4.01 bis 4.51 mit C6. Noten vor den Korrekturen.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 8 |
+| **Gesamt** | **7,5** |
+
+Es tragen die lange Fahrt durch alle Zeiten, der Garten, der SLOW schreibt, die Wartenden vor der Flugzeugschlange, das Karussell und die Schattenprofile. Unter der 8 hielten die Station zwölf Sekunden mit fünf Papierpuppen nebeneinander, das verstopfte Loch in der Wand und Hecken, die im Wow-Moment wie gerechnete Buchstaben aussahen.
+
+| Muss | was störte | jetzt |
+|---|---|---|
+| 1 · 4.33 bis 4.36 | fünf gleich große Figuren nebeneinander, 12 s derselbe Ausschnitt | die Kette kommt aus der Tiefe bis ganz nach vorn, die Sonne geht mit, die Frau im Kittel steht groß vor dem X |
+| 2 · 4.17 | eine Flugzeugnase steckte im Loch | das Loch ist voller Abendlicht, ein heller Mensch liegt auf dem Boden |
+| 3 · 4.18 | NEEDED FOR: und SAYING YES klebten aneinander | mit Luft dazwischen |
+| 4 · 4.25, 4.26 (Wow) | Hecken und Beet wie gerechnete Schrift | Laubkissen mit ausgefranster Kante, Beete aus einzelnen Blüten |
+| 5 · 4.11 | die Frage schien von der Maschine zu kommen | NOVEMBER reißt ab, der kleine Mensch wirft eine Papierrolle hinauf |
+| 6 · 4.02 | Röhren statt Arme | Ellbogen außen, der Strauß fällt in die Hände |
+| 7 · 4.27 | Tasse unsichtbar, Kärtchen an der Ente | blaue Tasse, richtiger Flügelspiegel |
+| 8 · 4.22 | die Kinderhand war kaum zu finden | sie hängt hell und allein im Mondlicht, deine Hand kommt hoch und nimmt sie |
+| 9 · 4.21 → 4.22 | 0,7 s gelber Klumpen auf Schwarz | die goldene Tischkante zieht das Kinderzimmer wie ein Rollo herunter |
+| 10 · 4.13 → 4.14 | fünf einfarbige Bilder | die Mappe trägt das Bild des Felsens |
+| 11 · 4.05 | Schuhregal flach von vorn | schräg und tief im Lampenlicht, dicke Holzbuchstaben |
+| 12 · 4.38 | lose Oberarme | Schultern, die sich zum Zucken heben |
+
+Vier von fünf Kann-Punkten sind erledigt, 4.49 bleibt kurz, weil der Satz so kurz ist. Dazu zwei Fehler, die kein Werkzeug meldet: ein zitternder Manschettenrand in 4.22 und 4.23 und blinkende Schlitze in den Hecken.
+**Bleibt so:** 4.01 · 4.04 · Flug in 4.05 · 4.06 bis 4.10 · 4.12 bis 4.16 · 4.19 bis 4.21 · 4.28, 4.29 · 4.31, 4.32 · 4.37 · 4.39 bis 4.49 · 4.51.
+
+**Stand nach dieser Runde:** alle 34 Muss-Punkte behoben, jede geänderte Stelle mit zehn Bildern je Sekunde angesehen (Hauptsitzung, 26.12.). `pruefen.mjs` in Ordnung, `pruefen.py` keine Blitze, keine harten Schnitte. Station 2: Bewegung 1,22 (Spitzen 5,07), Stillstand 0,91 %, Helligkeit 88,7 ohne die Clips. Station 4: 1,61 (5,89), 0,84 %, 88,6. Noch nicht neu benotet.

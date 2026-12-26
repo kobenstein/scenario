@@ -107,14 +107,14 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 1.40 | 2.01 | **Werbepause**, Reim: kreisende Lichter → Hand greift ein Flugzeug aus dem Kreis |
 | 2.01 | 2.02 | Das Leuchten der Ampulle wird der Lichtkreis der Hautarztlampe |
 | 2.02 | 2.03 | Die Buchstaben laufen als Papierband aus dem Fleck |
-| 2.03 | 2.04 | Eine Glasscheibe schließt sich vor der Ampulle, das Licht der Menge erlischt |
-| 2.04 | 2.05 | Im Glas spiegelt sich die Scheibe, wir drehen uns zu ihr um |
+| 2.03 | 2.04 | Ein Stahlrahmen schließt sich um die Ampulle, wir gehen rückwärts aus dem Wandschrank, die Glastür schwingt zu |
+| 2.04 | 2.05 | Wir gehen an der Wand entlang nach rechts, hinter dem nächsten Pfosten steht die Scheibe im Lager |
 | 2.06 | 2.07 | Aus dem gravierten Rand wachsen die Stränge eines Taus, es ist die Flugbahn der alten Maschine |
 | 2.07 | 2.08 | Die Kamera kippt vom Tau hinunter zu deinem Haus, dahinter gehen die neun Lichter auf |
 | 2.09 | 2.10 | Wir gehen auf dein Fenster zu, sein Licht wird rund und ist das Glas der Birne in seiner Hand |
-| 2.10 | 2.11 | Die tiefe Sonne genau hinter der Birne leuchtet weiter und ist die Kugellampe über der Filmkamera |
-| 2.13 | 2.14 | Das dunkle Glas des Suchers wird das Fenster, er kommt davor aus dem Dunkeln |
-| 2.14 | 2.15 | Draußen wird es hell, das Spiegelbild vergeht, das Fenster zieht an uns vorbei |
+| 2.10 | 2.11 | Die tiefe Sonne genau hinter der Birne leuchtet weiter und ist die Kugellampe über der Filmkamera, wir gehen rückwärts durchs Fenster in den Flur |
+| 2.13 | 2.14 | Kein Übergang, ein Weg: Monitor und Lampe sind aus, am Ende des Flurs steht er von hinten am Fenster |
+| 2.14 | 2.15 | Wir gehen an ihm vorbei durchs Fenster, das Licht eines Augustabends läuft von der Sonne über das Feld |
 | 2.15 | 2.16 | Um den Punkt, an dem die Sonne verschwand, legen sich zwei Ringe |
 | 2.16 | 2.17 | Die Sonne des einen Tages zieht einmal über den Himmel und landet in seiner ersten Birne |
 | 2.18 | 2.19 | Die Kamera sinkt ins hohe Gras und schiebt sich zwischen den Halmen hindurch zu deinem Fuß, dort liegt der Kiesel |
@@ -125,9 +125,9 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 2.30 | 2.31 | Das volle Band hebt sich über uns weg, unter seiner Kante liegt die Wiese |
 | 2.34 | 2.35 | Eins der Blätter kommt auf uns zu, es wird dunkel, im Saal gehen die Lampen an, es liegt auf dem Rednerpult |
 | 2.36 | 2.37 | Der Film bleibt als Werbetafel an der Landstraße stehen, darüber rollt das nächste Plakat |
-| 2.37 | 2.38 | Die graue Strecke wird die Schreibtischplatte |
-| 2.38 | 2.39 | Der Schatten des Stapels richtet sich als Turm auf, seine Fenster treiben auseinander und sind die Sterne |
-| 2.39 | 2.40 | Wir sinken mit dem Blatt durch dein aufgeschnittenes Dach, es segelt durchs Fenster auf den Stapel |
+| 2.37 | 2.38 | Die graue Strecke endet an der Kante des Schreibtischs |
+| 2.38 | 2.39 | Der Schatten wächst über alles, wir schauen hoch, seine Fenster steigen auf und sind die Sterne, und die zwei Ringe gehen hinter der Tischkante auf |
+| 2.39 | 2.40 | Wir schauen dem Blatt nach, es segelt über die Kante deines Tischs auf den Stapel |
 | 2.42 | 2.43 | Alles um die Halterung geht aus, dann geht das Ladenlicht an, und der Ring ist der Holzrand eines Fachs in der Eisenwarenhandlung |
 | 2.43 | 3.01 | **Werbepause**, Reim: rundes leeres Fach → Stahlring |
 | 3.01 | 3.02 | Rückfahrt, der Ring schrumpft zwischen winzige Leitern |
@@ -175,7 +175,7 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 4.13 | 4.14 | Eine Mappe wird der Felsen am Meer |
 | 4.16 | 4.17 | Das Triebwerk des nächsten Flugzeugs ist eine der zweihundert Scheiben, um es wächst die Wand |
 | 4.18 | 4.19 | Das goldene Schild gleitet nach unten, seine Oberkante bleibt als Tischkante liegen |
-| 4.21 | 4.22 | Die gelbe Mappe streckt sich und ist dein Mantel auf dem Teppich, die Tischkante wird die Bettkante |
+| 4.21 | 4.22 | Die goldene Tischkante sinkt wie ein Rollo, zieht das Kinderzimmer herunter und wird die Bettkante, die gelbe Mappe streckt sich und ist dein Mantel auf dem Teppich |
 | 4.23 | 4.24 | Wir tauchen in die Lampe ein und schauen an einer ganzen Reihe davon herunter, sie hängt in der Decke des Gangs |
 | 4.24 | 4.25 | Der Gang wächst zu und wird ein Weg zwischen den Hecken |
 | 4.26 | 4.27 | Kein Schnitt: Die Hecken sinken, SLOW bleibt als goldene Farbe auf einer Rollbahn liegen, die Kamera taucht auf Entenhöhe |
