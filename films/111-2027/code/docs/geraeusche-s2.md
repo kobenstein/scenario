@@ -1,0 +1,145 @@
+# Geräusche Station 2 · 3:41 bis 6:22.85 (Zeilen 2.01 bis 2.43)
+
+Jede Zeile ist ein Moment, den man hören würde. Der Versatz zählt vom Anfang des genannten Wortes (gibt es das Wort in der Zeile mehrmals, zählt das erste), die Filmzeit ist daraus gerechnet (`audio/timing.json`). Stern = Akzent, darf vorn stehen. Alles andere liegt unter der Stimme.
+Räume, damit es zusammengehört: Himmel = weiche tiefe Triebwerke wie am Ende von Station 1, nie dröhnend. Maschine = derselbe weiche tiefe Schaufelton mit etwas Luft, nie Elektronik-Piepen. Medizin = ein warmer Glaston, immer derselbe (2.01, 2.03, 2.28).
+Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Effekt, kein tiefer Schlag. Der Regen (2.25 bis 2.28) = Stoff und Stein, ganz ruhig, kein einziger Akzent bis zur Ampulle. Danach Wiese, Amt, Landstraße, Nacht; der Laden am Schluss = Holz und Metall, klein und nah.
+
+| Zeile · Wort | Versatz s | Filmzeit | Was klingt | Wo im Bild | Dauer s |
+|---|---|---|---|---|---|
+| 2.01 · Take * | -1.40 | 3:41.00 | Harter Schnitt aus der Werbung mitten in den Himmel: Neun Lichter ziehen dicht vor uns ihre Runden, ein tiefer Chor aus Triebwerken, jedes zieht einmal vorbei | rundherum, Mitte | 1,5 |
+| 2.01 · Take | -1.05 | 3:41.35 | Dein Arm kommt ins Bild, dicker Stoff | rechts unten nach Mitte, nah | 1,1 |
+| 2.01 · Take * | +0.12 | 3:42.52 | Die Hand schließt sich um das Heck: Blech wie bei einem Modellflugzeug, und das Triebwerk wird unter den Fingern leise | Mitte, nah | 0,4 |
+| 2.01 · Take | +0.22 | 3:42.62 | Es löst sich aus dem Ring, der Ring atmet aus, die anderen acht kreisen weiter | Mitte | 0,9 |
+| 2.01 · cancer | +0.02 | 3:43.34 | Zwei Klappen am Bauch gleiten auf, darin ein warmer Glaston | Mitte, nah | 0,6 |
+| 2.02 · A | -0.32 | 3:44.67 | Das goldene Licht wächst und ist die Lampe beim Hautarzt: ein kleiner stiller Raum, eine Uhr weit weg | Mitte nach überall | 1,1 |
+| 2.02 · reads | -0.24 | 3:45.34 | Die Lupe schwenkt am Gelenk über die Schulter, die Scheibe darin summt ganz leise | links oben nach Mitte | 0,7 |
+| 2.02 · tumor * | +0.06 | 3:46.08 | Acht Zeichen werden lesbar, alle 0,18 s ein trockener kleiner Tick | Mitte | 1,4 |
+| 2.02 · person | +0.20 | 3:47.70 | Ein Papierband läuft aus der Lupe, trocken, schnell | Mitte nach rechts | 1,4 |
+| 2.03 · writes | -0.12 | 3:49.02 | Das Band wickelt sich um das leere Glas, Papier an Glas | Mitte | 1,3 |
+| 2.03 · recipe | -0.40 | 3:49.17 | Die Ampulle füllt sich, der Ton steigt wie in einer Flasche | Mitte | 1,2 |
+| 2.03 · vaccine | +0.10 | 3:50.43 | Das Band weht weg | rechts oben | 0,5 |
+| 2.03 · that | -0.20 | 3:50.82 | Wir steigen rückwärts hoch und sehen die Menge bis zum Horizont: ein riesiger Raum voller Menschen, die fast nichts sagen | Mitte nach überall | 3,0 |
+| 2.03 · would | +0.02 | 3:51.18 | Das Licht geht los wie bei einem Leuchtturm: ein langes tiefes Streichen, an allen vorbei | links fern nach rechts nah | 1,9 |
+| 2.03 · on * | +0.02 | 3:53.10 | Das Licht hält an, bei einem einzigen Menschen: der warme Glaston, einmal | Mitte rechts | 0,9 |
+| 2.04 · By | -0.10 | 3:54.12 | Die Menge geht aus wie ein Saal | überall zur Mitte | 0,4 |
+| 2.04 · twenty-eighth | +0.15 | 3:54.80 | Eine schwere Glastür schwingt zu, kalte Luft wird eingesperrt | links nach rechts | 0,5 |
+| 2.04 · twenty-eighth * | +0.63 | 3:55.28 | Die Tür fällt ins Schloss, satt, danach das leise Brummen eines Kühlschranks | Mitte | 0,5 |
+| 2.04 · FDA | +0.00 | 3:55.67 | Das Blechschild bekommt seine Zeilen: ein Klick, bei 3:55.83 der zweite | rechts oben | 0,4 |
+| 2.04 · decide | +0.00 | 3:56.64 | Der dritte Klick: YES OR NO. Zwei Köpfe drehen sich zueinander, Kittelstoff | rechts oben, links | 0,5 |
+| 2.04 · doctors | -0.12 | 3:57.34 | Eine Ärztin zieht die Hand aus der Tasche und greift zur Klinke, Stoff | rechts der Mitte | 0,7 |
+| 2.04 · use | +0.12 | 3:58.30 | Sie lässt es. Hand wieder in die Tasche, ein kurzer Atem | rechts der Mitte | 0,6 |
+| 2.04 · it | +0.27 | 3:58.73 | Im Glas spiegelt sich die Scheibe hinter uns, ihr Schaufelton kommt erst aus dem Glas und ist dann echt | Mitte | 1,0 |
+| 2.05 · program | +0.04 | 3:59.35 | Wir gehen ganz nah an den Rand der Maschine: ein Lagerraum, der lange zu war, Staub, dumpf | Mitte | 1,1 |
+| 2.05 · new * | -0.06 | 4:00.34 | Die Hand legt sich auf staubiges Metall | links, nah | 0,3 |
+| 2.06 · first | +0.00 | 4:01.44 | Der Ärmel wischt VERSION 1 frei, Staub rieselt | links nach Mitte | 0,85 |
+| 2.06 · ten | -0.08 | 4:02.76 | Zweiter Strich, TEN YEARS AGO, das Metall klingt hell mit | Mitte nach rechts | 0,85 |
+| 2.06 · ago | +0.30 | 4:03.79 | Die Hand geht aus dem Bild | rechts | 0,4 |
+| 2.07 · That | -0.04 | 4:04.20 | Aus dem Metallrand wird ein Tau: Es knarrt wie auf einem Schiff, und um uns geht die Nacht auf | Mitte nach oben | 1,1 |
+| 2.07 · been | +0.00 | 4:05.02 | Die alte Propellermaschine, warme Kolbenmotoren, einer etwas unrund. Sie legt einen frischen Strang in das Tau | von rechts über die Mitte nach links, oben nah | 2,4 |
+| 2.07 · air | -0.12 | 4:05.33 | 10 YEARS, das Tau strafft sich einmal | Mitte | 0,5 |
+| 2.08 · And | -0.35 | 4:06.69 | Die Kamera kippt vom Tau hinunter zum Haus | oben nach unten | 1,0 |
+| 2.08 · nine * | -0.04 | 4:07.61 | Neun Landelichter gehen hinter dem Hügel im selben Moment an: ein tiefer weicher Stoß | rechts, fern | 0,8 |
+| 2.08 · more | +0.00 | 4:08.13 | Neun Düsen kommen auf uns zu, es wächst stetig, nie schrill | rechts fern nach überall nah | 3,0 |
+| 2.08 · years | +0.30 | 4:08.67 | Der alte Motor heult kurz auf und weicht aus | links oben | 1,2 |
+| 2.08 · once * | +0.55 | 4:10.64 | Sie ziehen dicht über unsere Köpfe | vorn nach hinten oben | 1,2 |
+| 2.09 · It's | +0.05 | 4:11.07 | Neun Bahnen legen sich über das Tau, alle 0,055 s ein weiches Einrasten | links oben | 0,9 |
+| 2.09 · crowded | +0.00 | 4:11.39 | Du hältst die Kapuze fest, Stoff schlägt im Wind, die Blumen zerren | rechts, nah | 1,8 |
+| 2.10 · But | -0.44 | 4:13.17 | Der Wind fällt in sich zusammen. Dein Fenster wird eine Glühbirne: Stille, Grillen, ein warmer Abend | links nach Mitte | 1,1 |
+| 2.10 · vaccine | +0.03 | 4:14.50 | Erste Drehung: Blechgewinde, etwas Sand darin | Mitte, sehr nah | 0,36 |
+| 2.10 · land | -0.03 | 4:15.10 | Zweite Drehung | Mitte, sehr nah | 0,36 |
+| 2.10 · somebody * | -0.36 | 4:15.62 | Dritte Drehung bis zum Anschlag: klein und fest | Mitte, sehr nah | 0,4 |
+| 2.10 · somebody | +0.12 | 4:16.10 | Die Hand lässt los, wir gehen rückwärts durch trockenes Gras | Mitte nach überall | 1,4 |
+| 2.10 · find | +0.20 | 4:16.97 | Er hebt die nächste Birne aus der Kiste ins letzte Licht, Glas an Glas | rechts der Mitte | 0,6 |
+| 2.11 · Dr. | -0.36 | 4:18.52 | Der Abend geht aus bis auf das Licht hinter der Birne, dann ein langer Flur mit leiser Lüftung | überall zur Mitte | 1,2 |
+| 2.11 · Jeffrey | +0.10 | 4:19.30 | Fünf ruhige Schritte auf Linoleum | rechts nach Mitte | 2,7 |
+| 2.11 · studies | +0.94 | 4:21.95 | Wir gehen hinter die Filmkamera, ein kleines Surren | links nach Mitte | 1,3 |
+| 2.11 · told | -0.13 | 4:22.11 | Er zupft an seiner Fliege, Stoff | Mitte | 0,4 |
+| 2.11 · hospital | -0.04 | 4:23.32 | Er dreht sich um, Sohlen auf Linoleum | Mitte | 0,5 |
+| 2.11 · hospital | +0.38 | 4:23.74 | Er setzt sich, der Stuhl knarrt | Mitte | 0,7 |
+| 2.11 · waiting | +0.27 | 4:24.88 | Der Sucher wird scharf und geht auf: Aus dem kleinen Lautsprecher wird der echte Raum | Mitte nach überall | 1,7 |
+| 2.12 · Clip | +0.00 | 4:26.20 | Echter Film bis 4:33.39: nur der Originalton, sonst nichts | überall | 7,2 |
+| 2.13 · He | -0.88 | 4:33.41 | Der Film schrumpft in den Sucher zurück: Der Ton wird blechern und ist weg, der Flur ist leer | überall zur Mitte | 1,2 |
+| 2.13 · hear * | +0.02 | 4:35.11 | Das Licht im Sucher geht aus, ein kleiner Schalter, danach fast nichts | Mitte | 0,3 |
+| 2.14 · Dr. | -0.55 | 4:35.70 | Das dunkle Glas kommt auf uns zu, die Lüftung bleibt zurück | Mitte | 1,1 |
+| 2.14 · cancer | -0.02 | 4:37.21 | Fingerspitzen an kaltem Glas, sehr leise | Mitte rechts | 0,3 |
+| 2.14 · himself | +0.49 | 4:38.10 | Die Hand sinkt, ein Atemzug | Mitte | 0,5 |
+| 2.15 · He | -0.30 | 4:38.46 | Hinter der Scheibe wird es Abend: Gras, Grillen | Mitte nach überall | 1,2 |
+| 2.15 · until | +0.00 | 4:39.21 | Birne um Birne wird eingedreht, immer weiter weg und dichter (4:39.2, 4:39.8, 4:40.3, 4:40.8, dann nur noch ein feines Klirren) | links nach fern | 2,4 |
+| 2.15 · August | +0.04 | 4:41.74 | Die Sonne ist weg, die Schritte sind weg, zuletzt hören auch die Grillen auf. Nur die Kiste steht noch da | Mitte | 1,0 |
+| 2.16 · Two | -0.14 | 4:42.70 | Der erste Jahresring geht auf: ein tiefer Atem, Schnee dämpft alles, dann ist wieder Sommer | Mitte rechts nach überall | 1,5 |
+| 2.16 · and | -0.04 | 4:43.42 | Der zweite Ring, eine Stufe heller, wieder Winter und Sommer | Mitte rechts nach überall | 1,5 |
+| 2.16 · results | -0.12 | 4:44.82 | Der eine Tag: Die Sonne geht auf und zieht einmal über den Himmel, Vögel für einen Tag | rechts über oben nach links | 2,9 |
+| 2.17 · answer * | -0.05 | 4:47.78 | Die erste Birne nimmt das Sonnenlicht, ein warmer Glaston | links, nah | 0,4 |
+| 2.17 · answer * | +0.10 | 4:47.93 | Eine nach der anderen geht an, bis zum Horizont, immer dichter. Es endet als Klang, nicht als Schlag | links nach Mitte fern | 1,0 |
+| 2.17 · yes * | +0.00 | 4:48.66 | YES. Der Klang steht offen und darf atmen | überall | 1,0 |
+| 2.18 · The | +0.00 | 4:49.71 | Wir gehen rückwärts die Reihe entlang, die Lampen ziehen als leise warme Töne vorbei | links | 1,7 |
+| 2.18 · June | -0.12 | 4:51.48 | Das Schild am Hebel leuchtet auf, Blech | rechts | 0,3 |
+| 2.18 · no * | -0.08 | 4:52.85 | Der große Hebel zittert an NO und bleibt waagerecht stehen: schweres Kupfer, das nicht fällt | rechts | 0,7 |
+| 2.19 · It's | -0.30 | 4:53.66 | Wir sinken ins hohe Gras, Halme streifen die Kamera | überall, nah | 1,0 |
+| 2.19 · angry * | -0.03 | 4:54.98 | Der Schuh trifft den Kiesel, Sand spritzt | links unten, nah | 0,25 |
+| 2.19 · angry | +0.31 | 4:55.32 | Er prallt vom Tower ab, Beton, klein | rechts | 0,4 |
+| 2.19 · that | +0.03 | 4:55.61 | Drei Sprünge zurück zu uns | rechts nach Mitte | 0,5 |
+| 2.20 · A | -0.31 | 4:56.04 | Er rollt an deinen Schuhen vorbei die cyanblaue Reihe entlang, an jeder Lampe ein kurzes Summen | Mitte nach links | 3,1 |
+| 2.20 · ago | +0.68 | 4:59.16 | Er stößt an eine Thermosflasche, hohler Blechton | links der Mitte | 0,3 |
+| 2.21 · What | +0.05 | 4:59.33 | Das Gras geht auf, dahinter sitzt eine Menge: Jacken, Becher, leises Reden, fern die kreisenden Triebwerke | Mitte nach überall, die Ringe links oben | 2,2 |
+| 2.22 · this * | -0.02 | 5:02.27 | Alle Köpfe drehen sich nach rechts, das Reden bricht ab | links nach rechts | 0,4 |
+| 2.22 · this | +0.10 | 5:02.39 | Die Kamera schwenkt mit | Mitte nach rechts | 1,5 |
+| 2.23 · Nine * | +0.30 | 5:03.63 | Neun Lampen, alle 0,26 s ein schwerer Schalter, jeder weiter weg | Mitte nach rechts | 2,2 |
+| 2.23 · trial * | -0.18 | 5:06.13 | Das X richtet sich auf, haushoher Stahl, Winden, ein langes tiefes Ächzen | rechts, riesig | 1,6 |
+| 2.23 · was | -0.17 | 5:07.75 | Es rastet ein, der Boden zittert | rechts | 0,5 |
+| 2.23 · stopped * | +0.00 | 5:08.07 | Die Lampen des X gehen von der Mitte in die Arme an: ein tiefer Stoß, dann Summen wie in einem Umspannwerk; die neun gehen dabei aus | rechts, riesig | 1,1 |
+| 2.24 · Another | +0.00 | 5:09.16 | Die Arme des X gehen von den Spitzen her aus, das Summen fällt in eine einzige Lampe zusammen | rechts außen zur Mitte | 0,9 |
+| 2.24 · had | -0.05 | 5:09.88 | Die Lampe pendelt am Kabel, eine alte Öse, 3,1 s hin und zurück, immer leiser | rechts der Mitte | 3,5 |
+| 2.24 · practically | +0.30 | 5:13.04 | Die beiden Schatten liegen aufeinander: einen Moment ganz still | Mitte | 0,7 |
+| 2.25 · But | -0.50 | 5:13.98 | Weicher grauer Regen auf Stoff und Stein, er bleibt bis 5:25 | überall | 1,4 |
+| 2.25 · group | +0.30 | 5:15.13 | Jemand geht langsam den Gang herauf, nasse Sohlen | unten nach Mitte | 3,8 |
+| 2.25 · more | -0.42 | 5:15.71 | Acht Schirme schließen sich, einer nach dem anderen, alle 0,43 s: nur nasser Stoff, kein Akzent | fünf links, drei rechts | 4,4 |
+| 2.26 · Whether | -0.20 | 5:19.15 | Wir sinken hinunter, jetzt hört man einzelne Tropfen | Mitte | 1,4 |
+| 2.26 · was | +0.00 | 5:19.69 | Sie hockt sich hin, Stoff auf Stein | Mitte rechts | 0,7 |
+| 2.26 · nobody | +0.00 | 5:20.99 | Tropfen fallen in ihre offene Hand | Mitte, sehr nah | 1,5 |
+| 2.27 · You | -0.30 | 5:22.50 | Das Rezeptband treibt nass herein, Papier auf Stein, ein Rinnsal | links nach rechts, unten | 1,3 |
+| 2.28 · And | -0.36 | 5:24.71 | Die andere Hand dreht sich und geht auf | Mitte | 0,6 |
+| 2.28 · And * | -0.10 | 5:24.97 | Die Ampulle leuchtet auf: derselbe Glaston wie bei 3:53.10, der Regen tritt zurück | Mitte | 0,9 |
+| 2.29 · Check | -0.36 | 5:25.86 | Ihr Licht läuft nach links hinaus und wird ein Kondensstreifen, die Ampulle fliegt davon: Höhe, dünne Luft, kein Regen mehr | Mitte nach rechts | 1,1 |
+| 2.29 · all | -0.08 | 5:29.06 | Die beiden Streifen laufen auseinander, aus einem Ton werden zwei | Mitte nach rechts | 1,2 |
+| 2.30 · machine * | -0.02 | 5:30.18 | Die Scheibe rast auf das Band und schreibt: Hunderte Ticks, so dicht, dass es ein Schnurren ist | links nach rechts | 2,2 |
+| 2.31 · What | -0.52 | 5:32.52 | Das Band hebt sich über uns weg, Papier so groß wie ein Segel, darunter eine Sommerwiese, Insekten | Mitte nach oben | 1,4 |
+| 2.31 · work | -0.05 | 5:33.55 | Vier Lichtringe gehen über die Erde (5:33.55, 5:34.18, 5:34.60, 5:34.91), keiner bekommt ein Echo | Mitte | 1,9 |
+| 2.31 · back | +0.20 | 5:35.72 | Der Schaufelton läuft aus, die Scheibe wartet | Mitte nach rechts | 0,8 |
+| 2.32 · way * | -0.46 | 5:36.64 | Schnee, alles wird dumpf | überall | 0,8 |
+| 2.32 · find | +0.08 | 5:37.50 | Sommer: Insekten, Gras schiebt sich an den Rand der kahlen Stelle | überall | 0,8 |
+| 2.32 · takes | -0.18 | 5:38.37 | Wieder Schnee, wieder dumpf | überall | 0,8 |
+| 2.32 · two | +0.32 | 5:39.24 | Wieder Sommer, eine Spur heller, die Stelle ist fast zu | überall | 0,8 |
+| 2.33 · So | -0.16 | 5:39.96 | Wir sinken zur Seite, ein Hocker knarrt, jemand sitzt schon lange da | Mitte nach rechts | 1,6 |
+| 2.34 · Not | -0.12 | 5:42.27 | Das Licht wird grau, die Insekten hören auf, Wind | überall | 0,8 |
+| 2.34 · does | -0.06 | 5:43.14 | Das erste Blatt Papier landet im Gras, dann viele | links, dann überall | 0,8 |
+| 2.35 · When | -0.56 | 5:43.54 | Ein Blatt kommt auf uns zu, es wird dunkel, dann geht ein großer Saal an, gedämpftes Publikum | Mitte nach überall | 1,4 |
+| 2.35 · said | -0.06 | 5:44.96 | Er legt die Hand auf den Rand des Blatts, das Mikrofon nimmt es mit | links der Mitte, nah | 0,4 |
+| 2.35 · himself | +0.81 | 5:47.97 | Der Lichtkegel auf dem Pult geht auf, aus dem Saal wird der echte Ton | Mitte nach überall | 1,1 |
+| 2.36 · Clip | +0.00 | 5:48.59 | Echter Film bis 5:55.94: nur der Originalton, sonst nichts | überall | 7,35 |
+| 2.37 · In | -0.90 | 5:55.94 | Der Film schrumpft in einen Rahmen, der eine Landstraße ist: Reifen, offenes Land, ein warmer Abend | überall zur Mitte | 1,3 |
+| 2.37 · dead | -0.27 | 5:56.74 | Auf der Werbetafel rollt ein Plakat herunter; darunter gehen vierzig Laternen an, bis 5:57.2 | Mitte oben, dann die ganze Straße | 0,5 |
+| 2.37 · dead * | +0.20 | 5:57.21 | Fast die halbe Straße wird grau: Achtzehn Laternen gehen aus, ein schneller Lauf dumpfer Klicks, zwei Motoren sterben ab | links nach rechts | 1,0 |
+| 2.37 · patient | +0.06 | 5:58.28 | Die Lampe über der leeren Liege senkt den Kopf, ein müdes Gelenk | links der Mitte | 0,7 |
+| 2.37 · nothing | -0.30 | 5:59.50 | Ein Tuch fällt über das Mikroskop | rechts der Mitte | 1,0 |
+| 2.38 · Mostly | -0.56 | 6:01.19 | Die graue Straße wird Holz: ein Zimmer bei Nacht, eine Uhr | Mitte | 1,1 |
+| 2.38 · paper * | -0.32 | 6:02.37 | Die Schreibtischlampe geht an, so groß wie ein Mond: ein schwerer Kippschalter | rechts oben | 0,3 |
+| 2.38 · paper | -0.16 | 6:02.53 | Acht Blätter fallen nacheinander auf den Stapel, jedes klingt wie ein Stockwerk, bis 6:03.67 | rechts der Mitte | 1,2 |
+| 2.38 · desk * | +0.02 | 6:03.89 | Ein Stempel schlägt obenauf, der ganze Tisch zittert | rechts der Mitte | 0,4 |
+| 2.39 · And | -0.66 | 6:04.23 | Die Lampe geht aus, der Schatten des Stapels steht als Turm auf, seine Fenster treiben auseinander und sind die Sterne | Mitte nach oben | 1,3 |
+| 2.39 · the | -0.25 | 6:05.58 | Zwei genau gleiche weiche Töne nebeneinander; wir steigen zwischen ihnen hoch | links und rechts | 3,6 |
+| 2.39 · like | +0.00 | 6:08.51 | Rechts raschelt das Blatt Papier, ein einziges Mal | rechts | 0,5 |
+| 2.40 · You | -0.56 | 6:09.95 | Das Blatt rutscht über die Kante des Rings, wir fallen durch dein Dach, es segelt draußen am Fenster vorbei, herein und auf den Stapel (6:11.1) | oben rechts nach Mitte | 1,3 |
+| 2.40 · every * | +0.10 | 6:11.16 | Siebenmal der Stift, jedes Mal kürzer (0,22 bis 0,12 s), jedes Mal fliegt ein Blatt zum Fenster hinaus | Mitte unten, nah | 1,7 |
+| 2.40 · one | +0.17 | 6:11.68 | Auf jede Unterschrift setzt draußen ein Flugzeug auf: zwei Reifen, sehr fern (6:11.68, 6:12.00, 6:12.26, 6:12.51, 6:12.75, 6:12.97, 6:13.18) | Fenster | 1,9 |
+| 2.40 · and | +0.15 | 6:13.39 | Der Tisch ist leer, die Nacht ist still, oben zieht noch ein einziger Motor | oben | 1,6 |
+| 2.40 · come | +0.01 | 6:15.49 | Zum Fenster hinaus und hinauf, ihm entgegen | Mitte nach oben | 1,5 |
+| 2.41 · waiting | +0.20 | 6:16.94 | Eine offene Luke im Flugzeug: kalter Wind, ein großer Laderaum, Ketten | Mitte | 2,0 |
+| 2.41 · star | +0.08 | 6:17.37 | Das Schild dreht sich zu uns und hängt still | Mitte | 0,5 |
+| 2.42 · real * | -0.05 | 6:18.32 | Acht gepolsterte Arme gehen weit auf, Gelenke, Leder | rundherum | 0,4 |
+| 2.42 · just | -0.03 | 6:19.21 | Das Schild dreht sich um, die Ketten schlagen aneinander | Mitte | 0,6 |
+| 2.43 · Where | -0.50 | 6:20.39 | Alles geht aus bis auf den Ring; das Schild fährt an seinen Ketten nach oben | Mitte nach oben | 0,6 |
+| 2.43 · Where | +0.06 | 6:20.95 | Eine Taschenlampe klickt an: ein kleiner Laden, Holz, Schrauben in Kisten | Mitte, nah | 0,3 |
+| 2.43 · do | +0.00 | 6:21.73 | Im größten Fach nur etwas Sternenstaub, er rieselt, und eine Spinne lässt sich herunter | Mitte | 1,0 |
+| 2.43 · star * | -0.05 | 6:22.01 | Das Licht springt auf das Schild darüber: STARS. Ein Kettenglied tickt nach | oben Mitte | 0,3 |
+| 2.43 · star | +0.79 | 6:22.85 | Harter Schnitt in die Werbung, mitten im Raumton | alles | 0,0 |
