@@ -67,6 +67,15 @@ export const plantSoft = () => soft('H04plant', 900, 1200, (c) => { const lf = (
 export const BOSS = { coat: ['#40306f', '#86dcf2', '#1a1340'], legs: ['#141b48', '#7fd6ee', '#0a0e2c'], shoe: '#080b22', hair: '#0f1236', skin: ['#7d5548', '#9fd3e2', '#3a2836'] };
 // ── H.05: the screen from the front. local px = frame px; the plate is a little larger than the frame ──
 export const screenArt = () => memo('H05screen', () => plate(2200, 1280, (x, y) => { const q = Math.hypot((x - 1330) / 1250, (y - 560) / 900); return clamp(.95 - q * .78 + .04 * Math.sin(x * .004 + 2)); }, [[0, '#04172a'], [.3, '#063650'], [.6, '#0b5d7c'], [.85, '#1486a6'], [1, '#2aa4c2']], { grain: .2 }));
+// the office around that screen, far out of focus: window and lamp of H.04 on the left, the desk below. Same local px as screenArt (frame px + 140 / + 100)
+export const room5Soft = () => soft('H05room', 2200, 1280, (c) => {
+  form(c, (q) => q.rect(0, 0, 2200, 1280), '#17124a', sh(0, 0, 900, 0, '#2c1c56', .7), sh(1100, 1300, 1100, 700, '#090b2c', .9));
+  // the window: deep blue, the lights of the town as large soft dots, the dark cross of the frame
+  c.save(); c.beginPath(); c.rect(-40, -40, 352, 660); c.clip(); form(c, (q) => q.rect(-40, -40, 352, 660), '#101a5c', sh(130, 640, 130, 120, '#3a3f9c', .8), sh(130, -60, 130, 200, '#0a0d38', .8)); for (const [x, y, r, k, a] of [[176, 262, 15, 0, .95], [222, 214, 11, 1, .7], [246, 292, 17, 0, .85], [160, 330, 12, 1, .8], [206, 356, 14, 0, .9], [262, 236, 9, 0, .7], [270, 366, 13, 1, .75], [150, 210, 9, 0, .6], [232, 172, 7, 1, .5], [190, 160, 6, 0, .45], [236, 420, 14, 0, .8], [170, 440, 12, 0, .8]]) { c.globalAlpha = a; c.fillStyle = k ? '#8fb0ff' : '#ffc978'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } c.restore();
+  c.fillStyle = '#080b28'; c.fillRect(290, -40, 30, 700); c.fillRect(-40, 128, 352, 13); c.fillRect(-40, 600, 360, 30);
+  form(c, (q) => q.rect(0, 1108, 2200, 172), '#3a2149', sh(1150, 1080, 1150, 1230, '#1c7f9a', .62), sh(-60, 1130, 760, 1130, '#c77a3e', .8)); c.fillStyle = '#c98d5a'; c.globalAlpha = .55; c.fillRect(0, 1106, 2200, 5); c.globalAlpha = 1;
+  form(c, (q) => { q.rect(1130, 1060, 220, 70); q.ellipse(1240, 1132, 300, 24, 0, 0, 7); }, '#080b24', sh(1130, 0, 1200, 0, '#1a5a74', .5));
+}, 9, 3);
 export const BACKLIT = { coat: ['#a6760f', '#fff0a8', '#43291c'], legs: ['#0d1236', '#8fe6ff', '#070a22'], shoe: '#070a22', hair: '#0a0f30', skin: ['#5a3b38', '#c2f4ff', '#1d1430'] };
 
 // Coxon from behind, big and out of focus (one frozen sprite, 900 × 1100; head at 430, 330)
@@ -80,10 +89,16 @@ export const roomSoft = () => soft('H06room', 2800, 1000, (c) => {
   form(c, (q) => { q.rect(1640, 250, 900, 26); q.rect(1640, 520, 900, 26); }, '#171a48'); const cols = ['#2a3272', '#5a3f63', '#8a5a4a', '#1b2358', '#6b4a63']; for (let i = 0; i < 26; i++) { const h = 120 + (i * 37 % 60); c.fillStyle = cols[i % 5]; c.fillRect(1660 + i * 33, 250 - h, 27, h); if (i % 3) c.fillRect(1660 + i * 33, 520 - h * .9, 26, h * .9); }
 }, 20, 4);
 // a month that never came: a calendar sheet as an outline, all 30 days empty. w × h px, origin = bottom left. lit 0..1 = the outline warms up
-export function monthFrame(ctx, w, h, title, { lit = 0 } = {}) {
-  const lw = w * .011, line = mixHex('#d9cfae', '#ffdf92', lit); form(ctx, (c) => c.roundRect(0, -h, w, h, w * .03), rgba('#0b1038', .62), sh(0, 0, 0, -h * .8, '#1c1c50', .5)); ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = line; ctx.lineWidth = lw; ctx.beginPath(); ctx.roundRect(lw / 2, -h + lw / 2, w - lw, h - lw, w * .03); ctx.moveTo(lw, -h * .775); ctx.lineTo(w - lw, -h * .775); ctx.stroke();
+export function monthFrame(ctx, w, h, title, { lit = 0, jug = .7 } = {}) {
+  const lw = w * .011, line = mixHex('#d9cfae', '#ffdf92', lit), cw = w * .84 / 6, ch = h * .64 / 5, cells = (c) => { for (let i = 0; i < 30; i++) c.roundRect(w * .08 + (i % 6) * cw + cw * .10, -h * .715 + ((i / 6) | 0) * ch + ch * .10, cw * .80, ch * .80, w * .012); };
+  // a pane, not a drawing: it stands on the desk, throws a shadow towards us, and the light of the jug (on the right) comes through it
+  form(ctx, [[0, 0], [w, 0], [w * .95, h * .13], [-w * .11, h * .13]], null, sh(0, -h * .02, 0, h * .14, '#05071f', .75 * jug + .2, 1.3));
+  form(ctx, (c) => c.roundRect(0, -h, w, h, w * .03), rgba('#141a58', .84), sh(w * 1.14, h * .10, w * .02, -h * .62, '#b06f42', .66 * jug), sh(-w * .05, -h * 1.06, w * .5, -h * .42, '#4654b8', .62), sh(w / 2, h * .02, w / 2, -h * .26, '#0a0c33', .5));
+  form(ctx, (c) => c.roundRect(lw, -h + lw, w - 2 * lw, h * .225 - lw, [w * .025, w * .025, 0, 0]), rgba('#2b3288', .55), sh(w, 0, w * .25, 0, '#c4824e', .55 * jug));
+  form(ctx, cells, rgba('#0a0e3a', .62), sh(w * 1.05, -h * .06, w * .3, -h * .6, '#5a3b52', .6 * jug));
+  ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = line; ctx.lineWidth = lw; ctx.beginPath(); ctx.roundRect(lw / 2, -h + lw / 2, w - lw, h - lw, w * .03); ctx.moveTo(lw, -h * .775); ctx.lineTo(w - lw, -h * .775); ctx.stroke();
   for (const q of [.2, .8]) { ctx.beginPath(); ctx.roundRect(w * q - w * .014, -h - w * .04, w * .028, w * .095, w * .014); ctx.fillStyle = '#12174a'; ctx.fill(); ctx.stroke(); }
-  type(ctx, title, w / 2, -h * .845, { size: h * .082, font: 'sans', weight: 600, sp: h * .018, align: 'center', color: line }); ctx.lineWidth = lw * .55; ctx.globalAlpha *= .62; const cw = w * .84 / 6, ch = h * .64 / 5; ctx.beginPath(); for (let i = 0; i < 30; i++) ctx.roundRect(w * .08 + (i % 6) * cw + cw * .10, -h * .715 + ((i / 6) | 0) * ch + ch * .10, cw * .80, ch * .80, w * .012); ctx.stroke(); ctx.restore();
+  type(ctx, title, w / 2, -h * .845, { size: h * .082, font: 'sans', weight: 600, sp: h * .018, align: 'center', color: line }); ctx.lineWidth = lw * .55; ctx.globalAlpha *= .62; ctx.beginPath(); cells(ctx); ctx.stroke(); ctx.restore();
 }
 
 // ───────────────────────── H.09 / H.10 · park at night ─────────────────────────

@@ -1,7 +1,7 @@
 // Film 123 · HOOK · H.01–H.17 (0:00–1:13.6). Plan: docs/MOTION.md, docs/shots.md. Kit: lib/f123_kit.mjs, props of this station only: lib/sH_parts.mjs.
 import { W, H, P, LOOK, flatLook, rgba, clamp, lin, mix, q4, s2, xo, xi, c3o, c3i, bk, spring, ring, at, osc, kf, glide, sh, orb, orbIn, halo, form, blob, limb, spline, resample, morph, circlePts, rrPts, memo, swap, plate, soft, art, stage, orbitStage, layer, type, widthOf, disc, DOOR, goldenDoor, doorFloor, castShadow, box, lantern, personF, personS, personT, STRIDE, even, scaled, worldDots, CITIES, mixHex } from '../lib/f123_kit.mjs';
 import { words, typed, spoken, freeze, pixels, unit, trace, jug, tag, padlock, chain, PLATES, plateArt, jugOutline, monkey, scrawl, thoughtText, PAGE, BIG, pageLine, seamless } from '../lib/f123_kit.mjs';
-import { bubblePts, WIN, chatWindow, officeWall, officeWindow, deskLamp, desk, monitorSide, chair, plantSoft, BOSS, BACKLIT, screenArt, shoulderSoft, roomSoft, monthFrame, parkBack, parkTrees, parkLantern, moths, benchBack, boardArt, dividers, bend, bandPath, wall13, column, pan, flyCoat, namePlate, shoe, SHOE_OUT, rope, ropePts, sky15, hall17, page17, WIDE17 } from '../lib/sH_parts.mjs';
+import { bubblePts, WIN, chatWindow, officeWall, officeWindow, deskLamp, desk, monitorSide, chair, plantSoft, BOSS, BACKLIT, screenArt, room5Soft, shoulderSoft, roomSoft, monthFrame, parkBack, parkTrees, parkLantern, moths, benchBack, boardArt, dividers, bend, bandPath, wall13, column, pan, flyCoat, namePlate, shoe, SHOE_OUT, rope, ropePts, sky15, hall17, page17, WIDE17 } from '../lib/sH_parts.mjs';
 
 export default (T, R) => {
   const g = (ph, after = 0, nth = 0) => T.G(ph, nth, after);
@@ -215,8 +215,13 @@ export default (T, R) => {
   const T5 = w5.i - .72, BB = { x: 540, y: 170, w: 1280, h: 470, r: 84 }, RB = { x: 540, y: 694, w: 300, h: 152, r: 64 };
   const amberBubble = () => bubblePts(BB.x, BB.y, BB.w, BB.h, BB.r, { at: .88, w: 96, to: [BB.x + BB.w - 40, BB.y + BB.h + 74] });
   const cam5 = (t) => { const [z, px] = glide(t, [[T5, [1.0, 26]], [w5.i, [1.02, 8]], [w5.clE, [1.065, -14]], [w5.next + .8, [1.11, -30]]]); return { x: -px, y: 0, z }; };
-  const screen5 = (ctx, t, u = 1, broken = false) => {
-    const cam = cam5(t);
+  // the screen stands in the office of H.04: its left and lower edge can be seen, behind them the window, the lamp and the desk out of focus
+  const mon5 = (t) => { const c = cam5(t), a = layerPt(c, .55, 196, -170), b = layerPt(c, .55, W + 300, 946); return [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]]; };
+  const room5 = (ctx, t) => layer(ctx, cam5(t), .3, (c) => c.drawImage(room5Soft(), -140, -100, 2200, 1280));
+  const bezel5 = (ctx, M, w = 1) => { ctx.save(); ctx.lineJoin = 'miter'; ctx.strokeStyle = '#080a26'; ctx.lineWidth = 60 * w; ctx.beginPath(); trace(ctx, M); ctx.closePath(); ctx.stroke(); ctx.strokeStyle = '#2f7f9e'; ctx.lineWidth = 5 * w; ctx.beginPath(); trace(ctx, M); ctx.closePath(); ctx.stroke(); ctx.restore(); };
+  const screen5 = (ctx, t, u = 1, broken = false) => { room5(ctx, t); glass5(ctx, t, u, broken, mon5(t)); back5(ctx, t, u); };
+  const glass5 = (ctx, t, u, broken, M, w = 1) => {
+    const cam = cam5(t); bezel5(ctx, M, w); ctx.save(); ctx.beginPath(); trace(ctx, M); ctx.closePath(); ctx.clip();
     layer(ctx, cam, .55, (c) => { c.drawImage(screenArt(), -140, -100); halo(c, 1420, 420, 900, P.c2, .20 + .02 * Math.sin(t * 1.7)); });
     layer(ctx, cam, .85, (c) => {
       const pop = 1 + .018 * ring(t - w5.clE - .05, 2.2, 6), g5 = bk(lin(.42, .98, u), .7), gx = BB.x + BB.w - 40, gy = BB.y + BB.h + 74, M = amberBubble(), shd = broken ? 1 - s2(lin(T6, T6 + .16, t)) : 1;
@@ -229,15 +234,18 @@ export default (T, R) => {
       const nc = xo(lin(w5.clE + .04, w5.clE + .42, t)); if (nc > 0) { const nx = RB.x + RB.w + 34, ny = RB.y + 76; c.save(); c.beginPath(); c.rect(nx - 6, ny - 60, 640, 120); c.clip(); disc(c, nx + 34 - 90 * (1 - nc), ny, 34, t, { glow: .3, think: 1, spin: 2 }); type(c, 'CLAUDE', nx + 88 - 260 * (1 - nc), ny + 22, { size: 64, color: '#d8f7ff', sp: 2, a: nc }); c.restore(); }
       const o = bk(lin(w5.clE + .02, w5.clE + .32, t), 1.2); if (o > 0) { c.save(); c.translate(RB.x + 30, RB.y + RB.h + 40); c.scale(o, o); c.translate(-RB.x - 30, -RB.y - RB.h - 40); form(c, bubblePts(RB.x, RB.y, RB.w, RB.h, RB.r, { at: .2, w: 64, to: [RB.x + 14, RB.y + RB.h + 46] }), '#052336', sh(RB.x, RB.y + RB.h + 60, RB.x + 60, RB.y + 20, '#0d4a66', .8)); c.restore(); }
       if (!broken) cursor5(c, t, 0);
-    });
-    layer(ctx, cam, 1.55, (c) => { const e = xo(lin(.30, 1.1, u)); c.save(); c.translate(mix(-900, -226, e), 118 + 7 * Math.sin(t * .9)); c.rotate(.012 * Math.sin(t * .7) - .02 * s2(lin(w5.clE + .3, w5.next, t))); c.drawImage(shoulderSoft(), 0, 0, 1000, 1100); c.restore(); });
+    }); ctx.restore();
+  };
+  const back5 = (ctx, t, u) => {
+    layer(ctx, cam5(t), 1.55, (c) => { const e = xo(lin(.30, 1.1, u)); c.save(); c.translate(mix(-900, -226, e), 118 + 7 * Math.sin(t * .9)); c.rotate(.012 * Math.sin(t * .7) - .02 * s2(lin(w5.clE + .3, w5.next, t))); c.drawImage(shoulderSoft(), 0, 0, 1000, 1100); c.restore(); });
   };
   // the waiting cursor; grow 0..1: it stretches into the edge of the glass jug
-  const cursor5 = (c, t, grow) => { const b = grow > 0 ? 1 : lin(w5.clE + .2, w5.clE + .3, t) * (Math.cos((t - w5.clE - .3) * 2 * Math.PI * 1.7) > -.25 ? 1 : .06); if (b <= 0) return; const x = RB.x + 66, y = RB.y + 24; halo(c, x + 8, y + 52, 190, P.c1, .75 * b, { grain: .15 }); c.save(); c.globalAlpha *= b; c.fillStyle = '#f2fdff'; c.fillRect(x, y, 16, 104); c.restore(); };
+  const cursor5 = (c, t, grow) => { const on = grow > 0 ? 1 : s2(lin(w5.clE + .2, w5.clE + .34, t)), b = on * (grow > 0 ? 1 : mix(.06, 1, s2(lin(-.75, .15, Math.cos((t - T6) * 2 * Math.PI * 1.7 - .5))))); if (b <= 0) return; const x = RB.x + 66, y = RB.y + 24; halo(c, x + 8, y + 52, 190, P.c1, .22 * on + .34 * b, { grain: .15 }); c.save(); c.globalAlpha *= b; c.fillStyle = '#f2fdff'; c.fillRect(x, y, 16, 104); c.restore(); };
   // carrier H.04 → H.05
   const turn45 = { k: 'fn', lead: .0, dur: .72, fn: (ctx, u, dA, dB, t) => {
-    dA(ctx); const f = (a, b) => q4(lin(a, b, u)), m = layerPt(cam4(t), .8, D4.mon, 0), A = [[m[0] - 13, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 58)], [m[0] - 13, m2(t, D4.y - 58)]], B = [[-90, -90], [W + 90, -90], [W + 90, H + 90], [-90, H + 90]], r = f(0, .74), l = f(.16, .96), v = f(.02, .86);
-    ctx.save(); ctx.beginPath(); trace(ctx, [[mix(A[0][0], B[0][0], l), mix(A[0][1], B[0][1], f(.12, .94))], [mix(A[1][0], B[1][0], r), mix(A[1][1], B[1][1], v)], [mix(A[2][0], B[2][0], r), mix(A[2][1], B[2][1], v)], [mix(A[3][0], B[3][0], l), mix(A[3][1], B[3][1], f(.12, .94))]]); ctx.clip(); ctx.globalAlpha *= s2(lin(0, .17, u)); dB(ctx); ctx.restore(); } };      // the edge of the monitor lights up first, then it turns to us
+    dA(ctx); const f = (a, b) => q4(lin(a, b, u)), m = layerPt(cam4(t), .8, D4.mon, 0), A = [[m[0] - 13, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 254)], [m[0] + 14, m2(t, D4.y - 58)], [m[0] - 13, m2(t, D4.y - 58)]], B = mon5(t), r = f(0, .74), l = f(.16, .96), v = f(.02, .86);
+    const rm = s2(lin(.30, .60, u)); if (rm > 0) { ctx.save(); ctx.globalAlpha *= rm; room5(ctx, t); ctx.restore(); }
+    const M = [[mix(A[0][0], B[0][0], l), mix(A[0][1], B[0][1], f(.12, .94))], [mix(A[1][0], B[1][0], r), mix(A[1][1], B[1][1], v)], [mix(A[2][0], B[2][0], r), mix(A[2][1], B[2][1], v)], [mix(A[3][0], B[3][0], l), mix(A[3][1], B[3][1], f(.12, .94))]]; ctx.save(); ctx.globalAlpha *= s2(lin(0, .17, u)); glass5(ctx, t, u, false, M, l); ctx.restore(); back5(ctx, t, u); } };      // the edge of the monitor lights up first, then it turns to us
   const layerPt = (cam, d, x, y) => { const z = 1 + (cam.z - 1) * (.35 + .65 * d); return [W / 2 + (x - W / 2 - cam.x * d) * z, H / 2 + (y - H / 2 - cam.y * d) * z]; }, m2 = (t, y) => layerPt(cam4(t), .8, 0, y)[1];
 
   // ───────────────────────── H.06 + H.07 · one desk: the jug of shares stays, two months short of the lock ─────────────────────────
@@ -248,10 +256,16 @@ export default (T, R) => {
     if (t < w6.first - .12) return [0, 0]; if (t < HIT) return [lin(w6.first - .12, HIT, t) ** 1.9, 0]; const q = t - HIT, dn = lin(w6.would - .02, w6.would + .30, t);
     if (dn <= 0) return [1 - .20 * Math.abs(Math.sin(Math.PI * q / .30)) * Math.exp(-3.2 * q), Math.exp(-7 * q) + .55 * Math.exp(-9 * Math.max(0, q - .30)) * (q > .30 ? 1 : 0)]; return [Math.max(0, 1 - dn * dn) + .05 * Math.abs(ring(t - w6.would - .30, 2.6, 9)), 0]; };
   const land = (t, p, i) => lin(0, 1, (t - T6 - .10 - .40 * p.k - .10 * p.back - .05 * ((i * 7) % 5) / 5) / .52);
+  // the chain runs round the jug on "stayed"; the padlock drops out of the top of the picture, open, catches the chain on "behind", snaps shut and swings out
+  const LOCK6 = w6.beh + .01, lock6 = (ctx, jx, jy, h, t, rattle) => {
+    const run = s2(lin(w6.stay - .05, w6.stay + .29, t)); if (run <= 0) return; const q = t - LOCK6, dip = 44 * ring(q, 2.4, 6.5), top = -1000 * jy / h - 420, fall = lin(-.27, 0, q), y = q < 0 ? mix(top, -352, fall * fall) : -352 + dip;
+    scaled(ctx, jx, jy, h / 1000, (c) => { chain(c, Array.from({ length: 16 }, (_, i) => { const v = i / 7.5 - 1; return [v * 366, -420 + (96 + dip) * (1 - v * v) + 8 * Math.sin(t * .9 + i)]; }), .84, { u: run });
+      if (q > -.27) padlock(c, 0, y, .86, { open: 1 - s2(lin(.03, .11, q)), rot: rattle + .02 * Math.sin(t * 1.2) + (q < 0 ? .30 * (1 - fall) : .16 * ring(q, 1.9, 4)) }); }); };
   const jug6 = (ctx, t, S, o = {}) => {
-    const k = S.k(0), h = k * JH / 1000, jx = S.X(0, 0), jy = S.Y(0, 0), lv = lin(w6.stay - .05, w6.beh + .10, t), lock = lv < .55 ? lv : Math.max(.58, .55 + .45 * lin(.55, 1.42, lin(w6.stay - .05, w6.beh + .10, t) + lin(w6.beh + .10, w6.beh + .42, t) * .42)) /* never a ghost: solid from its first frame */, lid = c3i(lin(w6.stay - .46, w6.stay - .02, t)), rattle = .12 * ring(t - w6.his + .02, 5, 5) + .05 * ring(t - w6.beh - .1, 4, 5) + .07 * ring(t - HIT, 5, 6), up7 = climb(t), hx7 = PLATES[HOT], cz = cam5(t), pc = (i) => { const n = i % 49, cx = BB.x + 70 + (n % 10) * 126, cy = BB.y + 52 + ((n / 10) | 0) * 92, q = layerPt(cz, .85, cx, cy); return [(q[0] - jx) / (h / 1000), (q[1] - jy) / (h / 1000), .85 * 126 * cz.z / (176 * .78 * h / 1000)]; };
+    const k = S.k(0), h = k * JH / 1000, jx = S.X(0, 0), jy = S.Y(0, 0), lid = c3i(lin(w6.stay - .46, w6.stay - .02, t)), rattle = .12 * ring(t - w6.his + .02, 5, 5) + .05 * ring(t - w6.beh - .1, 4, 5) + .07 * ring(t - HIT, 5, 6), up7 = climb(t), hx7 = PLATES[HOT], cz = cam5(t), pc = (i) => { const n = i % 49, cx = BB.x + 70 + (n % 10) * 126, cy = BB.y + 52 + ((n / 10) | 0) * 92, q = layerPt(cz, .85, cx, cy); return [(q[0] - jx) / (h / 1000), (q[1] - jy) / (h / 1000), .85 * 126 * cz.z / (176 * .78 * h / 1000)]; };
     const flying = t < T6 + 1.2, sheen = (i, p) => { const u = land(t, p, i); if (!flying || u >= 1) return i === HOT && up7[0] > 0 ? [-p.x * s2(up7[0]) + 5 * Math.sin(t * 11) * up7[0], -172 * up7[0], -p.r * s2(up7[0]) + .05 * Math.sin(t * 7) * up7[0], 1, 1 + .55 * s2(up7[0])] : [0, 0, 0, 1, 1]; const [cx, cy, sc] = pc(i), e = u ** 1.5, a = [cx, cy], b = [p.x * .5, -1010], v = 1 - e, x = v * v * a[0] + 2 * v * e * b[0] + e * e * p.x, y = v * v * a[1] + 2 * v * e * b[1] + e * e * p.y; return [x - p.x, y - p.y, (u - 1) * 2.2 * Math.sin(i * 1.9) - p.r * (1 - Math.min(1, u * 3)), clamp(u * (p.back ? 6 : 14)), mix(sc, 1, q4(u))]; };
-    jug(ctx, jx, jy, h, { t, fill: sheen, glass: s2(lin(T6 + .10, T6 + .5, t)), lid: t < w6.stay - .46 ? 0 : lid * (1 - .035 * up7[1]), lock, lockRot: rattle, glow: lin(T6 + .5, T6 + 1.2, t), hot: HOT, heat: s2(lin(w6.first - .2, w6.first + .06, t)) * (1 - s2(lin(w6.would + .1, w6.would + .42, t))), ...o });
+    jug(ctx, jx, jy, h, { t, fill: sheen, glass: s2(lin(T6 + .10, T6 + .5, t)), lid: t < w6.stay - .46 ? 0 : lid * (1 - .035 * up7[1]), lock: 0, glow: lin(T6 + .5, T6 + 1.2, t), hot: HOT, heat: s2(lin(w6.first - .2, w6.first + .06, t)) * (1 - s2(lin(w6.would + .1, w6.would + .42, t))), ...o });
+    lock6(ctx, jx, jy, h, t, rattle);
     if (up7[0] > 0) { const f = h / 1000, y = jy + (hx7.y - 172 * up7[0]) * f, x = jx + hx7.x * (1 - s2(up7[0])) * f, a = s2(up7[0] * 1.6); halo(ctx, x, y, 300 * f, P.g1, .85 * a, { grain: .2 }); halo(ctx, x, y - 60 * f, 620 * f, P.amber, .40 * a, { flat: .8 }); }
   };
   const deskWorld = (ctx, t) => {
@@ -281,7 +295,7 @@ export default (T, R) => {
     const u = q4(lin(w6.beh + .42, w6.two + .02, t)); if (u <= 0) return; const k = S.k(MZ7), y = S.Y(0, MZ7), xr = S.X(-.30, MZ7), xl = mix(xr, S.X(MO7[0] - .05, MZ7), u);
     const over = s2(lin(w6.next - .30, w6.next + .10, t));
     form(ctx, [[xl, y - 3], [xr, y - 3], [xr, y + 4], [xl, y + 4]], '#ffd98a', sh(xl, 0, mix(xl, xr, .6), 0, '#c98a34', .6)); halo(ctx, xl, y, 60, P.g1, .8 * (1 - over), { grain: 0 });
-    MO7.forEach((X, i) => { const t0 = [w6.two - .16, w6.months - .16][i], r = bk(lin(t0, t0 + .42, t), 1.15); if (r <= .004) return; const lit = i ? 0 : s2(lin(w6.first - .15, w6.first + .15, t)) * (1 - s2(lin(w6.would, w6.would + .35, t))); ctx.save(); ctx.translate(S.X(X, MZ7), y); ctx.transform(1, 0, .10 * (1 - r) - .008 * Math.sin(t * 1.1 + i), r, 0, 0); monthFrame(ctx, MW7 * k, MH7 * k, i ? 'MONTH 2' : 'MONTH 1', { lit }); ctx.restore(); });
+    MO7.forEach((X, i) => { const t0 = [w6.two - .16, w6.months - .16][i], r = bk(lin(t0, t0 + .42, t), 1.15); if (r <= .004) return; const lit = i ? 0 : s2(lin(w6.first - .15, w6.first + .15, t)) * (1 - s2(lin(w6.would, w6.would + .35, t))); ctx.save(); ctx.translate(S.X(X, MZ7), y); ctx.transform(1, 0, .10 * (1 - r) - .008 * Math.sin(t * 1.1 + i), r, 0, 0); monthFrame(ctx, MW7 * k, MH7 * k, i ? 'MONTH 2' : 'MONTH 1', { lit, jug: i ? .95 : .5 }); ctx.restore(); });
     const size = .47 * k, w = widthOf(ctx, '2 MONTHS', { size }); words(ctx, t, [{ w: '2', t: w6.two }, { w: 'MONTHS', t: w6.months }], S.X((MO7[0] + MO7[1] + MW7) / 2, MZ7), S.Y(1.27, MZ7), { size, align: 'center', color: '#fff3d0', lead: .09, dur: .36 });
   };
   // carrier H.05 → H.06: the waiting cursor stretches, the screen splits along it, the amber answer breaks into plates, the line lands as the edge of the glass
@@ -394,7 +408,7 @@ export default (T, R) => {
   // the lamp goes out and takes the words back with it (gone 0..1)
   const text10 = (ctx, t, gone = 0) => { const { hd } = lamp10(t), dim = dim10(t), k = Math.max(.001, 1 - gone), A = [hd[0], hd[1] - 30]; if (gone < .97) scaled(ctx, A[0], A[1], k, (c) => { c.translate(-A[0], -A[1]);
       for (const [i0, i1, y, size] of L10) words(c, t, q10.slice(i0, i1), hd[0] + 4, y + 4 * Math.sin(t * .6), { size, align: 'center', dur: .34, lead: .09, tint: () => mixHex('#1d1031', i0 === 9 ? '#fff0b8' : '#ffcf7e', s2(lin(w10.end + .16 + y * .00012, w10.end + .28 + y * .00012, t))) });
-      const n = xo(lin(w10.kill - .5, w10.kill, t)), nx = hd[0]; c.save(); c.beginPath(); c.rect(nx - 500, 824, 1000, 48); c.clip(); type(c, 'JACOB COXON', nx, 860 + 40 * (1 - n), { size: 34, font: 'sans', weight: 600, sp: 9, align: 'center', color: mixHex('#5a3414', '#e9b060', dim), a: n }); c.restore(); }); };
+      const n = xo(lin(a10 + .06, a10 + .50, t)) /* the name stands from the first word on */, nx = hd[0]; c.save(); c.beginPath(); c.rect(nx - 500, 820, 1000, 52); c.clip(); type(c, 'JACOB COXON', nx, 860 + 44 * (1 - n), { size: 40, font: 'sans', weight: 600, sp: 9, align: 'center', color: mixHex('#5a3414', '#e9b060', dim), a: n }); c.restore(); }); };
   const quote10 = (ctx, t, gone = 0) => { world89(ctx, t, dim10(t)); text10(ctx, t, gone); };
 
   // ───────────────────────── H.11 + H.12 · one board: a ruler of years bends into the race track, the camera comes down to eye level ─────────────────────────
@@ -405,12 +419,24 @@ export default (T, R) => {
   // the camera round the ring: a, b = its half axes on screen, yc = its middle, h = the one who stands there, p = radius / distance (how strongly near and far differ)
   const ring12 = (t) => { const [a, b, yc, wd, h, p] = glide(t, [[a12 - .2, [700, 345, 500, 230, 150, .22]], [w12.race - .3, [735, 300, 404, 232, 148, .37]], [w12.each + .1, [724, 290, 402, 234, 146, .41]], [w12.build + .10, [648, 246, 452, 226, 140, .385]], [w12.build + .56, [690, 196, 540, 232, 136, .34]], [w12.smart - .02, [860, 118, 712, 246, 128, .27]], [T13, [812, 104, 720, 236, 148, .25]]]), e = E13(t); return { a: mix(a, BL, e), b: mix(b, 2.5, e), yc: mix(yc, PV, e), wd: mix(wd, 8, e), h: mix(h, 246, e), p: mix(p, .1, e), e }; };
   const roomBack = (ctx, t, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.drawImage(wall13(), -190 - 16 * Math.sin(t * .35), -160 + 10 * Math.cos(t * .3)); ctx.restore(); };
+  // chalk on the board: circles of the same size round both points meet where the hinge has to stand; the way of the moving point stays as a trail
+  const draft11 = (ctx, t, u) => {
+    const a = 1 - s2(lin(0, .26, u)); if (a <= 0 || t < w11.three - .4) return; const leg = 742, A = [YX(0), RY], ch = (al, w) => { ctx.globalAlpha = al; ctx.lineWidth = w; ctx.stroke(); };
+    const arc = (cx, side, half, q, al) => { if (q <= 0 || al <= 0) return; const at = Math.acos(half / leg), a0 = at - .045, a1 = mix(a0, 1.30, q); ctx.save(); const g = ctx.globalAlpha; ctx.strokeStyle = '#a9c4ff'; ctx.beginPath(); if (side > 0) ctx.arc(cx, RY, leg, -a0, -a1, true); else ctx.arc(cx, RY, leg, Math.PI + a0, Math.PI + a1); ch(g * al * .16, 9); ch(g * al * .62, 2.6); ctx.restore(); };
+    ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = 'round'; const q3 = xo(lin(w11.three - .02, w11.three + .45, t)), q4a = xo(lin(w11.four - .02, w11.four + .55, t)), o3 = 1 - .72 * s2(lin(w11.four - .2, w11.four + .2, t));
+    arc(YX(0), 1, 483, q3, o3); arc(YX(3), -1, 483, q3, o3); arc(YX(0), 1, 644, q4a, 1); arc(YX(4), -1, 644, q4a, 1);
+    // the axis above the hinge
+    const ax = xo(lin(w11.four + .15, w11.four + .6, t)); if (ax > 0) { const x = (YX(0) + YX(4)) / 2; ctx.save(); ctx.setLineDash([26, 14, 5, 14]); ctx.strokeStyle = '#a9c4ff'; ctx.globalAlpha *= .5; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, 222); ctx.lineTo(x, mix(222, 10, ax)); ctx.stroke(); ctx.restore(); }
+    // the trail of the moving point
+    const x3 = YX(3), x4 = YX(4), xt = clamp((tips11(t).r[0] - x3) / (x4 - x3)) * (t > w11.four - .27 ? 1 : 0); if (xt > .02) { ctx.save(); ctx.strokeStyle = '#ffd98a'; ctx.setLineDash([3, 15]); ctx.lineWidth = 6; ctx.globalAlpha *= .85; ctx.beginPath(); for (let i = 0; i <= 40; i++) { const q = i / 40 * xt, X = mix(x3, x4, q), Y = RY - 12 - 78 * Math.sin(Math.PI * q); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+  };
   const board = (ctx, t) => {
     const u = bendU(t), G = ring12(t), cz = u < 1 ? mix(glide(t, [[T11, 1.0], [w11.years, 1.015], [a12, 1.04]]), 1, u) : 1; ctx.fillStyle = '#070a24'; ctx.fillRect(-60, -60, W + 120, H + 120);
     const hz = 3.3 * G.b, yt = G.yc - hz * .82, yb = G.yc + hz * 1.5 + 6, hw = mix(1500, BL + 12, q4(lin(T13 + .16, T13 + D13, t))); if (yt > -20) roomBack(ctx, t); if (t > w13.you - .33) shade13(ctx, t, bal(t), { dy: G.yc - PV });
     ctx.save(); ctx.globalAlpha *= 1 - s2(lin(T13 + D13 * .72, T13 + D13 - .012, t)); ctx.translate(960, 500); ctx.scale(cz, cz); ctx.translate(-960, -500);      // on its edge the board melts away under the golden beam
     if (G.e < 1) { const nar = mix(1, .8, lin(345, 90, G.b)), slab = [[960 - hw * nar, yt], [960 + hw * nar, yt], [960 + hw * 1.25, yb], [960 - hw * 1.25, yb]]; ctx.save(); ctx.beginPath(); trace(ctx, slab); ctx.clip(); const q = s2(lin(322, 206, G.b)), y0 = mix(-170 + 8 * Math.cos(t * .4), yt, q); ctx.drawImage(boardArt(), 0, 0, 2300, 1400, -190 - 14 * Math.sin(t * .3) * (1 - q), y0, 2300, Math.max(4, mix(1400, yb - yt, q))); ctx.restore(); if (yt > -20) { ctx.fillStyle = '#8fa6e8'; ctx.globalAlpha *= .7; ctx.fillRect(960 - hw * nar, yt - 2, 2 * hw * nar, 4); ctx.globalAlpha /= .7; }
-      track(ctx, t, u, G); } ctx.restore();
+      if (u < .3) draft11(ctx, t, u); track(ctx, t, u, G); } ctx.restore();
     if (u < 1) tools11(ctx, t, u, cz, G); if (u > .5) racers(ctx, t, u, G);
   };
   const ringF = (u, G) => { const F = bend(u, { a: G.a, b: G.b, wd: mix(152, G.wd, u), bx: 960, by: mix(RY + 80, G.yc + G.b, u) }); return (s, v) => { const [x, y] = F(s, v), dy = clamp((y - G.yc) / Math.max(G.b, 1), -1.6, 1.6), k = mix(1, 1 / (1 - G.p * dy), u); return [960 + (x - 960) * k, u >= 1 ? G.yc + dy * G.b * k : mix(y, G.yc + dy * G.b * k, u), k]; }; };
@@ -480,7 +506,7 @@ export default (T, R) => {
   const hold14 = (t) => s2(lin(w14.you + .06, w14.you + .5, t)), grip14 = (t) => { const q = hold14(t); return [mix(156 + 1.3 * 8 * Math.sin(t * 1.7), 306, q), mix(-178, -960, q)]; }, bend14 = (t) => mix(-1, 1, s2(lin(.30, .92, hold14(t))));
   const passenger = (ctx, t, B, me, flat = null) => {
     const E2 = me ? B.me : B.mo, ty = E2.y + DROP * E2.k, k = E2.k; if (me) { if (t < hop0) return; const u = lin(hop0, w13.you, t), air = u < 1, off = t >= COAT0, x = mix(960, E2.x, u), y = air ? mix(PV - 12, ty, u * u * .55 + u * .45) - 84 * Math.sin(Math.PI * u) : ty; const sq = ring(t - w13.you, 3, 7) * .06; ctx.save(); ctx.translate(x, y + 4); ctx.scale(1 + sq, 1 - sq); personF(ctx, 0, 0, 262 * k, { t, arms: 'down', hood: off ? 0 : 1, short: off ? 1 : 0, turn: kf(t, [[w13.you, 0], [w13.mon - .4, .1], [w13.mon - .1, .9], [w13.cox + .2, .5], [a14 + .2, .5], [COAT0, 0, s2], [COAT0 + .40, -.95, s2]]), nod: .1 + .3 * s2(lin(COAT0, COAT0 + .3, t)), wind: air ? 1.2 * Math.sin(Math.PI * u) : 0, amp: air ? Math.sin(Math.PI * u) : 0, ph: u * .5, l: 1, r: .5, shade: .65, look: flat || (off ? BARE : LOOK.you) }); ctx.restore(); }
-    else { const f = lin(w13.mon - .34, w13.mon, t); if (f <= 0) return; const y = mix(-260, ty, f * f), co = Math.abs(Math.cos(B.th)), sx = mix(.45, 1, s2(co / .3)), land = Math.exp(-4 * Math.max(0, t - w13.mon)) * (f >= 1 ? 1 : 0) + .6 * Math.exp(-6 * Math.max(0, t - COAT1)) * lin(COAT1 - .05, COAT1, t), hold = hold14(t); ctx.save(); ctx.translate(E2.x, y + 4); ctx.scale(sx, 1); monkey(ctx, 0, 0, 236 * k, { t, flip: B.th < Math.PI / 2, crouch: .9 * land + .05, hand: f < 1 ? [230, -900] : hold > 0 ? grip14(t) : null, hand2: f < 1 ? [280, -840] : null, bend: f < 1 ? null : bend14(t), nod: .25 * Math.sin(t * 1.5) - .4 * hold, coat: coatOn(t), wag: 1.3, l: 1, r: .5, ...(flat ? { look: flat } : {}) }); ctx.restore(); }
+    else { const f = lin(w13.mon - .34, w13.mon, t); if (f <= 0) return; const y = mix(-260, ty, f * f), co = Math.abs(Math.cos(B.th)), sx = mix(.45, 1, s2(co / .3)), land = Math.exp(-4 * Math.max(0, t - w13.mon)) * (f >= 1 ? 1 : 0) + .6 * Math.exp(-6 * Math.max(0, t - COAT1)) * lin(COAT1 - .05, COAT1, t), hold = hold14(t); ctx.save(); ctx.translate(E2.x, y + 4); ctx.scale(sx, 1); monkey(ctx, 0, 0, 236 * k, { t, flip: B.th < Math.PI / 2, crouch: .9 * land + .05, hand: f < 1 ? [230, -900] : hold > 0 ? grip14(t) : null, hand2: f < 1 ? [280, -840] : null, bend: f < 1 ? null : bend14(t), nod: .25 * Math.sin(t * 1.5) - .4 * hold + .5 * (s2(lin(w13.mon + .60, w13.mon + .86, t)) - s2(lin(w13.mon + 1.50, w13.mon + 1.85, t))) /* it looks down at you on the other pan */, coat: coatOn(t), wag: 1.3, l: 1, r: .5, ...(flat ? { look: flat } : {}) }); ctx.restore(); }
   };
   const FL13 = flatLook('#1a1346'), PLW = 368;
   const un13 = (t, me = true) => { const t0 = w13.you - .33 + (me ? 0 : .05); return s2(lin(t0, t0 + .31, t)) + .03 * ring(t - t0 - .31, 3, 9); };

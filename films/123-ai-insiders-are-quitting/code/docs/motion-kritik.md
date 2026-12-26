@@ -1299,3 +1299,642 @@ Eigene Motive: Einziger Fund sind die Haken in 10.02 (#118), als Kann, weil der 
 
 - Zusammen mit Teil 9 gemessen, die Werte stehen dort. In Teil 10 gibt es keinen harten Schnitt.
 - `textcheck.mjs` meldet nur die Monatszahlen in 10.02, die sind Beiwerk.
+
+## Teil 6, Runde 1
+
+Geprüft: 9:54.55 bis 11:55.1 (594,55 bis 715,1 s), Zeilen 6.01 bis 6.27, Clip C10 nur an den Rändern. Erst Werkzeuge, dann alle halben Sekunden ohne Ton, dann 80 große Bilder, dann jeder Übergang Bild für Bild.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 7 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7** |
+
+Festgelegt, bevor ich die Abgabe und die früheren Runden gelesen habe.
+
+Die Ideen sind stark, und man folgt der Geschichte auch ohne Ton. Teil 6 fällt aber beim Licht aus der Reihe: Er ist im Mittel doppelt so hell wie die Teile 4/5 und 7 (L 131 gegen 67 und 80), und mehrere Szenen sind heller als das hellste Referenzbild (L 159). Helle Bilder darf der Film haben, 6.01 und die Küche zeigen, wie es geht. 6.16 und der Anfang von 6.22 sind dagegen nicht hell, sondern blass: kein Licht, kein Schatten, kaum Farbe. Zwei Rückbezüge gehen dabei verloren: Die Prüfung war in Teil 2 nachtblau, der Professor stand in Teil 5 nachts auf dem Feld.
+
+### Die fünf schwächsten Szenen
+
+**1. 6.16 Die Brücke im Nebel · 10:56.6 bis 11:00.4 (656,6 bis 660,4 s)**
+Was stört:
+- Das hellste Bild des ganzen Films (L 206) kommt auf den Satz, in dem er am meisten Angst hat. Der Nebel ist eine Traube aus weißen Ballons, die Brücke verschwindet fast im Grund, das Licht hat keine Quelle.
+
+Stattdessen: Blauviolette Nacht kurz vor Morgen. Hinter ihm steht das warme Licht der Küche und liegt auf den Platten, die er schon gegangen ist, vor ihm ist eine dunkle Nebelwand. Nur die Platte unter seinem Fuß leuchtet auf, wenn er auftritt („no“, „no“, „way“). `scenes/s6.mjs:404` (`pic616`), `:403` (`fog616`), `:421` (`cloud6`), `:422` (`slab616`).
+
+**2. 6.22 Die Prüfhalle · 11:24.6 bis 11:29.4 (684,6 bis 689,4 s)**
+Was stört:
+- „that exam“ meint die Prüfung aus Teil 2: nachtblaue Räume, eine Lampe je Tisch. Hier sind die Räume mintweiß wie ein Krankenhaus (L 199), niemand erkennt sie wieder, und die Scheiben haben keinen Kontrast.
+
+Stattdessen: Dieselben petrolblauen Räume von oben mit je einem warmen Lichtkreis auf dem Tisch. Wenn die Scheiben wachsen, decken sie einen Lichtkreis nach dem anderen zu, am Ende ist nur noch das eine übrig, in dem jemand sitzt. `scenes/s6.mjs:535` (`hall622`), `lib/s6_parts.mjs:262` (`room622`).
+
+**3. 6.23 Der Professor mit den Ballons · 11:33.7 bis 11:38.4 (693,7 bis 698,4 s)**
+Was stört:
+- „the professor with the aliens“ stand in Teil 5 nachts im Feld, die Ballons leuchteten von innen, der Kegel der Untertasse war das Licht. Hier ist flacher Mittag mit Wattewolken. Die Schnur läuft an der Hand vorbei, und der Zettel hängt an nichts (Muss 2).
+
+Stattdessen: Dasselbe Nachtfeld wie 9:24 bis 9:44, der große Ballon glüht wie eine Laterne und beleuchtet Kokotajlo, der Kegel beleuchtet den Professor. Die Schnur geht durch die Faust, der Zettel ist mit einer Schlaufe daran geknotet. `scenes/s6.mjs:560` (`sky623`), `:565` (`pic623`).
+
+**4. 6.09 Die zwei Geldtürme · 10:35.1 bis 10:39.3 (635,1 bis 639,3 s)**
+Was stört:
+- Zwei Türme auf leerem hellem Beige (L 174), vier Sekunden lang fast ohne Bewegung. Groß gegen klein stimmt, aber das Bild hat keine Tiefe und kein Licht.
+
+Stattdessen: Tiefe Abendsonne von der Seite, die langen Schatten der Türme fallen über die zwei kleinen Leute. So wird aus der Summe ein Gewicht. `scenes/s6.mjs:215` (`pic609`), `:234` (`folk609`).
+
+**5. 6.15 Alles kommt zurück · 10:53.9 bis 10:56 (653,9 bis 656 s)**
+Was stört:
+- Seine Arme stehen wie ein Zelt über dem Tisch, der Unterarm ist halb so lang wie der Oberarm. Auf „keep“ und „money“ schaut man auf die Arme statt auf das Geld. Der Schatten hinter ihm sieht aus wie der von SOMEBODY ELSE.
+
+Stattdessen: Die Ellbogen liegen seitlich auf dem Tisch, beide Unterarme führen um das Bündel SHARES, und auf „money“ zieht er es ein Stück zu sich. `scenes/s6.mjs:375` (`pic615`), Arme in `:387` bis `:390`.
+
+### Muss
+
+1. **10:56.6 bis 11:00.4 · 6.16 und 11:24.6 bis 11:29.4 · 6.22:** fast weiße, kontrastarme Bilder (L 206 und 199, Referenz höchstens 159). Zwischen dunklen Nachbarn wirken sie wie unfertig. Umbau wie oben unter 1 und 2.
+2. **11:34.3 bis 11:37.9 · 6.23:** Kokotajlos Hand hält die Schnur nicht, sie läuft unter der Faust vorbei und endet hinter dem Ärmel. Der Zettel „– – %“ schwebt ohne Befestigung in der Luft. `scenes/s6.mjs:565` (`pic623`).
+3. **10:09.6 bis 10:13 · 6.04:** Der Karton des Kollegen schwebt vor ihm. Beide Hände sind sichtbar woanders: Eine winkt, dann liegt sie am Mund, die andere fehlt. `scenes/s6.mjs:116` (`folk604`).
+4. **10:54.3 bis 10:56 · 6.15:** Arme wie ein Zelt, siehe oben unter 5.
+5. **10:08.2 bis 10:09.1 · 6.03:** Quer über dem schwarzen Balken liegt ein rötlicher, unscharfer Wischer. Es ist der Schatten des Filzstifts, der heller ist als das Schwarz darunter. `lib/s6_parts.mjs:132` (`mkShade`), `:133` (`marker`).
+
+### Kann
+
+- 10:39.4 bis 10:41 · 6.10: Die Sprossen werfen Schatten auf den Boden, die beiden Menschen davor nicht. Sie wirken aufgeklebt. `scenes/s6.mjs:239` (`frame610`).
+- 10:46.6 bis 10:47.7 · 6.13: Links neben NEWS steht jemand im grünen Mantel zwischen zwei Zeitungen. Die Finger der Nachbarn liegen genau an seinem Bauch und sehen aus wie seine, ohne Blatt dazwischen. `scenes/s6.mjs:303` (`ROWS13`).
+- 10:53.9 bis 10:56 · 6.15: Der Schatten hinter ihm hat halblange Haare und keinen Bart, es ist nicht seiner.
+- 10:28.2 · 6.07: Die Faust sieht aus wie vier gestapelte Würstchen und verdeckt das Fahrrad, an dem sie ziehen soll.
+- Zu hell, aber gut gebaut: 6.02 (L 170), 6.06 (171), 6.12 (182), 6.13 (174), 6.25 (167). Je ein Ton tiefer reicht, 6.12 zuerst: Da steht nur Papier.
+- 11:24.0 bis 11:33.2 · 6.22: Das ganze Zitat ist erst auf seinem letzten Wort zu Ende und 0,2 s später weg.
+- 11:51.2 · 6.26: Rechts steht jemand im selben Blau, das 13 s später Christiano trägt.
+- 10:29.7 · 6.08: Das Haus vor dem Fenster sieht aus wie eine Trommel.
+
+### Bleibt so
+
+- **6.02** Drei Leute gehen auf dem Vertrag, während er sich ausrollt, und werden dabei alt. **6.03** Die Fußnote wird geschwärzt.
+- **6.06** Der Schatten SOMEBODY ELSE, zu dem niemand gehört. **6.07** Die Sonne geht weg, ein Ärmel räumt den Tisch ab.
+- **6.11** Ein helles Fenster in einer dunklen Hausfront. **6.12** Die Kappe geht zurück auf den Stift, und die leere Zeile sagt alles.
+- **6.19 und 6.20** Maschinen bauen Maschinen, die Prüferin mit dem Auge bleibt zurück: das beste Bild des Teils.
+- **6.24 bis 6.27** Zehn Felder, dann hebt sich die Eile als Wand aus dem Boden und wird zur Drehtür: eine Bewegung über vier Sätze.
+- Übergänge **6.04 → 6.05** (die Bahn löst sich und landet als Blatt auf dem Tisch), **6.12 → 6.13** (die Zeile wird die Linie unter NEWS), **6.14 → 6.15** (das Band landet auf dem Tisch), **6.22 → 6.23** (die Scheibe bläht sich zum Ballon), **6.25 → 6.26**.
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9 bis 9,5 | 6.02, 6.06, 6.11, 6.12, 6.19, 6.20, 6.24, 6.26, 6.27 |
+| 8,5 | 6.01, 6.03, 6.04, 6.05, 6.07, 6.08, 6.13, 6.14, 6.17, 6.18, 6.25 |
+| 8 | 6.10, 6.15 |
+| 7 bis 7,5 | 6.09, 6.16, 6.22, 6.23 |
+
+Ohne Ton: **6.04** trägt (geschwärzte Zeilen werden leer überklebt, der Kollege legt den Finger an die Lippen), **6.08** trägt (derselbe Tisch, der Mann mit Bart, sein Name, das Geld), **6.13** trägt (alle lesen dieselbe Seite, dann werden Megafone daraus), **6.26** trägt.
+
+Die Fakten stimmen. **6.15** behauptet nichts Falsches: Erst kommen die Dinge zurück, dann das Geld, es bleibt bei ihm. **6.09** bleibt unter der Linie, ALMOST steht in der Lücke. In 6.23 ist die Zahl noch offen, in 6.24 steht sie. Schriften und Zitate stimmen mit shots.md überein.
+
+Küchentisch (6.05 bis 6.15): bestanden. Es ist Morgenlicht von links durchs Fenster, keine Lampe, keine Nacht über dem Tisch.
+
+Eigene Motive: kein Treffer gegen einen anderen Film. Nah dran sind 6.10 (Stadt bei Nacht, in der Fenster angehen, steht auf der Liste „Abgenutzt“) und 6.16 (Brücke auf Pfeilern, ähnlich #117 und dem eigenen 9.05).
+
+### Messung
+
+- `pruefen.py`: Bewegung 1,39 (594 bis 636 s), 1,24 (636 bis 677 s), 0,69 (677 bis 716 s, mit Clip). Stillstand 0 / 0,6 / 0,5 %. Gemeldete Sprünge angesehen: schnelle Papier- und Bodenkanten in den Übergängen, kein Fehler.
+- `flash.py`: höchstens 23,2 % der Fläche (11:55.1) und 22,9 % (10:50.7), erlaubt sind 25 %. Dort ist wenig Luft, Helligkeit nur vorsichtig ändern.
+- `textcheck.mjs`: SHARES und SAVINGS laufen 10:20 bis 10:25 in Bewegung durch die Untertitelzone, sonst nichts. Nach Augenmaß stehen in 6.15 die Ziffern des Bandes knapp darüber (y 880).
+
+### Repariert
+
+Belegbilder: `/tmp/f123/kritik-67/beleg/`, oben vorher, unten nachher. Neue Vorschau: `/tmp/f123/kritik-67/neu67.mp4` (594,55 bis 777,44 s). Die Zeilennummern oben gelten für den Stand vor der Reparatur.
+
+**Muss**
+
+1. **6.16 und 6.22, zu blass:** 6.16 spielt jetzt in der Nacht vor dem Morgen. Licht kommt nur aus der offenen Haustür hinter ihm, vor ihm steht eine dunkle Nebelwand, und jede Platte leuchtet erst, wenn er auftritt (L 207 → 68). 6.22 ist wieder die petrolblaue Prüfung aus Teil 2 mit einer Lampe je Tisch, auf „late“ gehen die Lampen aus (L 161 → 89). `6.16.jpg`, `6.22.jpg`
+2. **6.23, Schnur und Zettel:** Die Schnur läuft durch seine Faust, die andere Hand knotet das Schild „– – %“ daran. Dazu das Nachtfeld aus Teil 5, der Ballon leuchtet wie eine Laterne, und auf „would hate it“ streckt der Professor die Nadel nach ihm aus (L 163 → 67). `6.23.jpg`
+3. **6.04, Karton:** Der Kollege trägt ihn im einen Arm, mit der anderen Hand redet er und legt dann den Finger an die Lippen. `6.04.jpg`
+4. **6.15, Arme:** Die Ellbogen liegen auf der Tischkante, auf „keep“ öffnen sich die Hände, auf „money“ schließen sie sich um SHARES und die zwei Geldstapel. `6.15.jpg`
+5. **6.03, Wischer:** Der Schatten des Filzstifts dunkelt ab, statt aufzuhellen, der helle Fleck auf dem Schwarz ist weg. `6.03.jpg`
+
+**Schwächste Szenen und Kann**
+
+- **6.09:** Die Abendsonne steht tief in der Lücke zwischen den Türmen, ihr Schatten läuft auf die beiden zu und liegt auf „two million“ über ihnen (L 172 → 127). `6.09.jpg`
+- **6.10:** Die beiden Menschen werfen Schatten auf den Boden wie die Sprossen. `6.10.jpg`
+- **6.02:** Der Mittagshimmel ist einen Ton tiefer.
+- **6.12:** Der Vertrag liegt in der Dämmerung des Zimmers, das Fensterlicht trifft nur die leere Zeile. Geht der Stift, wird es auf dem ganzen Blatt hell, und daraus wird die Zeitung (L 185 → 131). `6.12-6.13.jpg`
+- **6.13:** Kein grüner Mantel mehr zwischen fremden Fingern, Papier und Himmel einen Ton tiefer (L 169 → 160).
+- **6.15:** Der Schatten hinter ihm ist sein eigener, mit Bart.
+- **6.07 und 6.08:** Die Faust hat einen Daumen über vier Fingern. Das Haus vor dem Fenster hat Giebel, Seitenwand und Schornstein. `6.07-6.08.jpg`
+- **6.18:** Das Publikum hat eine Lichtkante und Kapuzen statt flacher Schattenrisse. **6.24 bis 6.26:** Über die Felder ziehen Wolkenschatten, und niemand trägt dort mehr Christianos Blau. `6.18-6.26.jpg`, `6.24.jpg`
+- **6.22:** Das ganze Zitat steht jetzt 0,8 s.
+
+**Beim Nachmessen gefunden und behoben** (beide Stellen kamen erst mit meinem Umbau hinein)
+
+- 10:35.7 · 6.08 → 6.09: Der Schein der Sonne sprang in einem Bild über die Türme. Danach habe ich Anfang und Ende jedes Übergangs beider Teile einzeln gemessen (letztes Bild davor gegen erstes danach): kein Sprung mehr.
+- 10:56.6 · 6.15 → 6.16: Die Wolken wechselten die Farbe so schnell, dass es wie ein Schnitt wirkte. Jetzt gehen sie von Creme über Rosa nach Nachtblau.
+
+Gemessen an der neuen Vorschau (beide Teile): kein harter Schnitt, Bewegung 0,92, Stillstand 1,9 %, Blitzregel höchstens 23,3 % der Fläche. Helligkeit von Teil 6 ohne Clip 136 → 119.
+
+### Offen
+
+- Teil 6 bleibt heller als seine Nachbarn, weil Küche, Zeitungen und Felder am Tag spielen. 6.06 (L 165) und 6.25 (L 163) liegen weiter knapp über dem hellsten Referenzbild (159). Dort ist die Sonne die Idee der Szene, deshalb habe ich das Licht gelassen.
+- 6.16 bleibt eine Brücke auf Pfeilern, nah an #117 und am eigenen 9.05. 6.10 bleibt eine Stadt bei Nacht, in der Fenster angehen (Liste „Abgenutzt“).
+- 11:55.1 · 6.27 → 7.01: 23,3 % bei der Blitzregel, erlaubt sind 25 %. Dort nichts heller machen.
+
+## Teil 7, Runde 1
+
+Geprüft: 11:55.1 bis 12:57.44 (715,1 bis 777,44 s), Zeilen 7.01 bis 7.12, Clip C8 nur an den Rändern. Derselbe Weg wie Teil 6.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8** |
+
+Festgelegt, bevor ich die Abgabe und die früheren Runden gelesen habe.
+
+Teil 7 ist sendefähig, sobald Muss 1 erledigt ist. Er hat das Licht, das Teil 6 fehlt, und erzählt mit wenigen Dingen: Tür, Rad, Waage, Signal, Bremse, Tuch. 7.01 und 7.09 gehören zu den besten Bildern des Films.
+
+### Die fünf schwächsten Szenen
+
+**1. 7.07 Das Stellwerk · 12:29.5 bis 12:35.5 (749,5 bis 755,5 s)**
+Was stört:
+- Sechs Sekunden lang rührt sich fast nichts: Bilddifferenz 0,24 bis 0,48, der ruhigste gebaute Abschnitt beider Teile. Der Zug steht von Anfang an, deshalb sieht man nicht, dass „a stop“ ihn anhält.
+
+Stattdessen: Der Zug rollt auf uns zu, das Licht seiner Lampen wandert über die Schienen und über die Köpfe. Auf „stop“ fällt der Arm, und erst dann bremst er. `scenes/s7.mjs:208` (`pic707`).
+
+**2. 7.08 Der Vorsitzende vor Gericht · 12:39 bis 12:42 (759 bis 762 s)**
+Was stört:
+- Er trägt eine hellblaue Jacke im selben Schnitt wie Christiano und fast dieselbe Haarfarbe (Muss 1).
+
+Stattdessen: Er bekommt eine eigene Figur, zum Beispiel graues Haar und Tweed in Rostbraun, im Stellwerk und vor Gericht dieselbe. `scenes/s7.mjs:203` (`CHAIR7`), `:247` (`court708`).
+
+**3. 7.05 Die Goldwaage · 12:16 bis 12:18 (736 bis 738 s)**
+Was stört:
+- Um WORD zucken acht Zickzacklinien. Gemeint ist das Zittern, wenn der Interviewer nicht locker lässt, zu lesen ist es nicht: Es sieht aus wie Rauch oder Strom. Dazu liegen auf seinem blauen Ärmel zwei harte helle Ecken, und seine Hand ist unten halb abgeschnitten.
+
+Stattdessen: Die Waage selbst zittert, und der Interviewer beugt sich ins Bild, sein Mikrofon rückt näher. `scenes/s7.mjs:182` bis `:191` (Leute und Linien in `pic705`).
+
+**4. 7.04 Drei Kartons · 12:10.7 bis 12:12.9 (730,7 bis 732,9 s)**
+Was stört:
+- Drei gleiche Figuren frontal nebeneinander, nur Farbe und Aufkleber unterscheiden sie. Die Idee mit dem Versandaufkleber ist gut, das Bild bleibt ein Aufsteller.
+
+Stattdessen: Jeder reagiert auf seinen Preis: Der Karton sackt ab, wenn der Aufkleber sitzt, der schwerste am tiefsten, und die beiden anderen schauen hin. `scenes/s7.mjs:153` (`glue704`), `:147` (`who704`).
+
+**5. 7.10 Laub von oben · 12:48 bis 12:49 (768 bis 769 s)**
+Was stört:
+- Nanda tritt aus der Tür mitten ins Licht und ist einen Moment lang ausgewaschen. Von den dreien, die hinausgehen, zählt man deshalb erst nur zwei.
+
+Stattdessen: Das Licht bleibt hinter ihr, ihr Mantel behält sein Petrol, nur die Kante leuchtet. `scenes/s7.mjs:285` (`pic710`), `:284` (`man710`).
+
+### Muss
+
+1. **12:31 bis 12:36 · 7.07 und 12:39 bis 12:42 · 7.08:** Der Vorsitzende kann für Paul Christiano gehalten werden: hellblaue Jacke mit Kapuze, braunes kurzes Haar (`#6a4634` gegen `#5a4640`). Christiano ist seit 11:58 der Mann in Blau. Dann würde das Bild sagen, er habe vor Gericht ausgesagt, und das ist falsch. `scenes/s7.mjs:203` (`CHAIR7`).
+
+### Kann
+
+- Die Szenen 1 und 3 bis 5 oben, am meisten lohnt 7.07.
+- 12:13.6 und 12:16.8 · 7.05: harte helle Ecke unten auf Christianos Ärmel.
+- Köpfe von hinten vor einer Bühne: 6.18, 7.07 und 7.08 in anderthalb Minuten. 7.08 hat das Beweisstück und das Pult, da dürfen es weniger Köpfe sein.
+
+### Bleibt so
+
+- **7.01** Einer geht gegen den Strom der Kartons in die goldene Tür. **7.02** Ein Abend, eine Nacht, ein Morgen, dieselbe Straße: Man versteht den Satz ohne ein Wort.
+- **7.03** Fünf Leute halten das Rad, auf dem die Firma steht, und jede Hand greift wirklich zu.
+- **7.09** Der Bremsbalken auf dem Rad und das Buch, in dem unter WHEN und WHY nichts steht. **7.11** Vier Fäuste, vier Hebel, ein Ring. **7.12** Das Tuch.
+- Übergänge **7.03 → 7.04** (das Haus wird der Karton in ihrem Arm), **7.07 → 7.08** (der Abend hängt als Beweisstück im Saal), **7.08 → 7.09** (durchs Beweisstück in den Zug), **7.09 → 7.10** (leere Seiten werden Laub).
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9 bis 9,5 | 7.01, 7.02, 7.03, 7.09 |
+| 8,5 | 7.05, 7.07, 7.08, 7.10, 7.11, 7.12 |
+| 8 | 7.04 |
+
+Ohne Ton: **7.02** trägt vollständig, **7.09** auch. **7.08** trägt bis auf die Verwechslung aus Muss 1. Schriften stimmen mit shots.md überein, NOBODY PUSHED BACK steht richtig ohne Anführungszeichen.
+
+Eigene Motive: kein Treffer. Der leere Platz in 7.07 steht im Satz.
+
+### Messung
+
+- `pruefen.py`: Bewegung 1,04 (716 bis 750 s, mit Clip), 0,74 (750 bis 777 s). Stillstand 4,9 % (Clip) und 2,2 % (7.07). Kein harter Schnitt außer dem geplanten nach 7.12.
+- `flash.py`: höchstens 21,0 % der Fläche. `textcheck.mjs`: nichts.
+
+### Repariert
+
+Belegbilder und neue Vorschau wie bei Teil 6.
+
+**Muss**
+
+1. **7.07 und 7.08, der Vorsitzende:** Er trägt jetzt braunen Tweed und graues Haar, am Hebel und vor Gericht dieselbe Figur. Mit Christiano (blaue Jacke, braunes Haar) ist er nicht mehr zu verwechseln. `7.07-7.08.jpg`
+
+**Schwächste Szenen und Kann**
+
+- **7.07:** Der Zug rollt vom Horizont heran, sein Licht wandert über Schienen und Köpfe. Auf „stop“ fällt der Arm, erst dann bremst er mit Funken und ruckt beim Halt nach. Die Kamera geht dabei langsam auf das Fenster zu. COMMITTEE steht jetzt 59 px vom oberen Rand, vorher waren es 45. `7.07-7.08.jpg`
+- **7.05:** Keine Zickzacklinien mehr. Die Waage und die Karte WORD zittern, am Mikrofon stehen kurze Schallbögen, und der Interviewer beugt sich vor. Die hellen Ecken auf dem Ärmel sind weg. `7.04-7.05.jpg`
+- **7.04:** Jeder Karton sackt ab, wenn sein Aufkleber sitzt, der schwerste am tiefsten, und die beiden anderen schauen hin. `7.04-7.05.jpg`
+- **7.10:** Das Türlicht liegt hinter den dreien, Nandas Mantel behält sein Petrol. `7.10.jpg`
+
+Die Endlage des Tuchs in 7.12 ist unverändert.
+
+### Offen
+
+- 7.07 bleibt der ruhigste gebaute Abschnitt (Bilddifferenz 0,4 bis 1,0, vorher 0,24 bis 0,48). Nach „stop“ steht der Zug zwei Sekunden, das gehört zum Satz.
+- 7.08 hat weiter volle Bänke mit Köpfen von hinten. Je mehr Leute sitzen bleiben, desto klarer wird NOBODY PUSHED BACK.
+- Nur gemeldet, nicht meine Datei: `field5` in `lib/s5_parts.mjs:220` schaltet die Lichtkante der Masten in einem einzigen Bild um, sobald der Kegel angeht. In 6.23 habe ich es umgangen, in Teil 5 (5.11) steckt es noch.
+
+## Hook, Runde 4
+
+Geprüft: 0:00 bis 1:13.6 (Zeilen H.01 bis H.17) in `/tmp/f123/pv_h1.mp4`. Erst Werkzeuge, dann alle halben Sekunden ohne Ton, dann jeder Übergang Bild für Bild, dann 20 große Standbilder und alle Hände in voller Größe.
+
+### Noten
+
+| | Runde 4 |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 9 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8,5 |
+| Übergänge | 9 |
+| Abwechslung | 9 |
+| **Gesamt** | **8,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+Der Hook hält, was das Vorschaubild verspricht. Alle vier Sekunden kommt ein neues Bild mit eigenem Licht, und man versteht die Geschichte ohne Ton: Er geht, er lässt eine Million stehen, er warnt, und am Ende bist du der Affe. Was fehlt, sind Kleinigkeiten, eine davon ein echter Fehler (das Schloss).
+
+### Muss-Prüfung aus Runde 3
+
+Runde 3 hatte keinen Muss-Punkt. Von ihren fünf schwächsten Stellen sind vier behoben: H.01 → H.02 (die Wand fliegt als festes Stück hinaus), H.03 → H.04 (das Türkis wird zum Bildschirmlicht), H.16 (der dunkle Klotz ist weg), H.13 (die Säule ist deckend). Das Schloss bei 0:27.60 stand dort als Kann und ist noch da, jetzt Muss 1.
+
+### Die fünf schwächsten Szenen
+
+Keine davon ist unter sendefähig, sie sind nur schwächer als ihre Nachbarn.
+
+**1. H.05 Die Antwort der Chefin · 0:20.9 bis 0:23.1**
+Was stört: Eine Sprechblase auf glattem Türkis. Es ist das einzige Bild im Hook ohne Ort, es könnte aus jedem Erklärfilm sein. Die Schreibmarke der leeren Antwort schaltet ihren großen Schein in einem Bild aus und an.
+Stattdessen: Das Büro aus H.04 bleibt da. Hinter der Blase liegt unscharf das Fenster mit der Stadt und die Lampe, das Türkis ist das Licht des Bildschirms auf dieser Wand. Der Schein der Marke atmet, statt zu schalten.
+
+**2. H.07 Zwei Monate · 0:28.9 bis 0:32.3**
+Was stört: Die zwei Kalender sind reine Umrisse, daneben steht ein Krug aus Glas, Gold und Korn. Sie wirken wie Bauteile einer App.
+Stattdessen: Dieselben zwei Blätter mit Fläche, Korn und Licht vom Krug, die Tagesfelder leise eingedrückt. Sie bleiben dunkel, denn diese Monate hat er nicht mehr bekommen.
+
+**3. H.11 Drei bis vier Jahre · 0:48.4 bis 0:50.7**
+Was stört: Zirkel und Lineal liegen auf leerem Blau, der Zirkel wirft keinen Schatten.
+Stattdessen: Es ist ein Zeichenbrett: feine Hilfslinien, ein angerissener Bogen um jede Spitze, der Schatten des Zirkels auf dem Papier.
+
+**4. H.13 Die Waage · 0:55.7 bis 0:59.1**
+Was stört: Fünf Sekunden zwei Schalen, die ein wenig wippen. Die Waage ist ein abgenutztes Zeichen, sie lebt hier nur vom Affen.
+Stattdessen: Bleibt, weil H.14 daraus den besten Einfall des Hooks macht (der Mantel fliegt). Der Affe darf dich in H.13 ansehen und den Kopf schief legen.
+
+**5. H.16 Die Leine wird Schrift · 1:05.9 bis 1:09.5**
+Was stört: Ein geteiltes Bild, links Abend, rechts Halle. Man muss sich entscheiden, wohin man schaut.
+Stattdessen: Bleibt so geplant, die linke Seite darf früher und dunkler aus dem Bild gehen.
+
+### Muss
+
+1. **0:27.60 · H.06:** Das Vorhängeschloss ist in einem einzigen Bild ganz da, groß, unter der Kette. Im Bild davor ist nichts. Es muss hereinfallen oder an der Kette hereinschwingen.
+2. **0:42.2 bis 0:45.4 · H.10:** JACOB COXON steht erst nach mehr als drei Sekunden unter dem Zitat, bis dahin weiß man ohne Ton nicht, wer spricht. Die Regel heißt: vom ersten Wort an.
+
+### Kann
+
+- Die Szenen 1 bis 3 oben.
+- 0:22.87 · H.05: Schein der Schreibmarke weich.
+
+### Bleibt so
+
+- **H.01** die Tür, die drei Figuren, die Schatten auf uns zu. **H.03** das Haus und die zwei gleichen Fenster. **H.06** der Krug. **H.08** der Spalt und der Lichtstreifen auf dem Weg. **H.10** das Zitat im Laternenlicht. **H.12** die Bahn von oben. **H.14** der fliegende Mantel. **H.15** der Riesenschuh. **H.17** die Gedankenseite.
+- Übergänge **H.01 → H.02 → H.03** (Schatten, Karte, Karton, Haus), **H.07 → H.08** (Schlüsselloch wird Türspalt), **H.09 → H.10 → H.11** (Laternenkegel, Zitat, Zirkel), **H.14 → H.15** (Scheibe wird Schuh), **H.16 → H.17**.
+- Alle Hände halten, was sie halten (Kartons, Telefon, Laterne geprüft).
+
+### Eigene Motive
+
+Alle Motive stehen in der Zeile #123 der Liste. Abgenutzte Dinge (Laterne, Stadt bei Nacht) kommen vor, weil der Satz sie braucht oder weil sie zum Leitbild gehören.
+
+### Messung
+
+`pruefen.py`: 9 Sprünge gemeldet, 8 davon sind schnelle Bewegung oder die Schreibmarke, einer ist echt (0:27.60). Kein Blitz. `flash.py`: höchstens 1 je Sekunde. Untertitelzone frei.
+
+### Repariert
+
+Belege in `/tmp/f123/kritik-H123/snap/`.
+
+- **Muss 1 · 0:27.60 · H.06:** Das Schloss fällt offen an der Kette herunter, federt nach und schnappt zu, kein Bild schaltet es ein. `r1.jpg`, vorher `oldh06.jpg`
+- **Muss 2 · 0:42 · H.10:** JACOB COXON steht vom ersten Wort bis zum letzten unter dem Zitat. `r2.jpg`, vorher `oldh10.jpg`
+- **Schwach 1 · H.05:** Der Bildschirm steht jetzt im Büro: Rahmen links und unten, dahinter unscharf das Fenster mit den Stadtlichtern und der Schreibtisch. Beim Schwenk aus H.04 hat er einen echten Rahmen. Die Schreibmarke atmet, statt zu schalten. `h05.jpg`, `r05.jpg`, vorher `oldh05.jpg`
+- **Schwach 2 · H.07:** Die zwei Monate sind Scheiben mit Fläche und Korn, das Licht vom Krug scheint von rechts hindurch, die Tagesfelder liegen vertieft, am Fuß ein Schatten. `r07.jpg`, vorher `oldh07.jpg`
+- **Schwach 3 · H.11:** Kreide auf dem Zeichenbrett: Zwei Kreisbögen schneiden sich im Scharnier, eine Achse darüber, der Weg der Spitze von 2029 nach 2030 bleibt als Bogen stehen. `r11.jpg`, vorher `oldh11.jpg`
+- **Schwach 4 · H.13:** Der Affe senkt bei „Coxon says“ den Kopf und schaut zu dir auf die andere Schale. `h13b.jpg`
+
+### Offen
+
+- H.16: Die linke Seite geht noch so spät aus dem Bild wie vorher. Das geteilte Bild funktioniert, ich habe es nicht angefasst.
+- 0:20.4 bis 0:20.6 · H.04 → H.05: Fünf Bilder lang verblasst Coxon von der Seite, während er vorn schon von hinten hereinkommt.
+- Messung am neuen Stand, Hook und Teil 1 zusammen: kein harter Schnitt außer dem gewollten zur Werbepause bei 2:46.50, höchstens 23,0 % der Fläche über 3 Blitze je Sekunde (erlaubt sind 25 %), Bewegung 1,43 im Median. Die 29 gemeldeten Sprünge sind Schreibmarken und schnelle Fahrten mit sichtbaren Zwischenbildern.
+
+## Teil 1, Runde 2
+
+Geprüft: 1:13.6 bis 2:46.5 (Zeilen 1.01 bis 1.20) auf demselben Weg.
+
+### Noten
+
+| | Runde 2 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8,5** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+Teil 1 ist frei. Er hat die meisten eigenen Einfälle: das Haus aus Code, die Scheibe, die sich hinter der Gedankenbahn versteckt, die Bettdecke aus tausend Gedanken, das alte Paar vor der Bilderwand. Nur die Mitte ist einfarbig: 1.08, 1.09, 1.10 und 1.13 liegen alle in derselben blauvioletten Dämmerung.
+
+### Muss-Prüfung aus Runde 1
+
+| Punkt | Stand | Was jetzt zu sehen ist |
+|---|---|---|
+| 1 · 1.10 → 1.11 Tuch | behoben | 2:01.05 bis 2:01.45 fällt es nach unten, danach dreht sich die Seite |
+| 2 · 1.02 → 1.03 Blende | behoben | 1:26.5 bis 1:26.9 drehen sich die Ziegelreihen einzeln um |
+| 3 · 1.08 Quelle | behoben | SOURCE: GOOGLE steht ab 1:52.8 mit VERY RARE da, dürfte noch größer sein (Kann) |
+| 4 · 1.11 „first“ | behoben | 2:07.7 bis 2:09.0 steht der ganze Satz im Bild |
+| 5 · 1.12 → 1.13 Wolke | behoben | 2:14.5 bis 2:14.8 wächst dieselbe Wolke, bis sie deckt |
+| 6 · 1.08 Dreieck | behoben | 1:50.2 bis 1:50.5 sauber |
+
+### Die fünf schwächsten Szenen
+
+**1. 1.13 Ein Kopf, der es aufschreibt · 2:15.2 bis 2:18.4**
+Was stört: Eine Scheibe und eine Papierrolle auf leerem Violett, wie ein Produktbild. Davor hatte das Paar ein Zimmer, danach kommt die Halle mit JULY 2026.
+Stattdessen: Wir sind in der Wolke, also zeigen wir sie. Wolkenbänke stehen links, rechts und unten, das Licht der Maschine liegt auf ihren Rändern, die Bahn läuft wie ein Weg über das Wolkenmeer auf uns zu und wirft einen Schatten.
+
+**2. 1.09 Die Bettkante · 1:54.8 bis 1:59.4**
+Was stört: Das Zimmer ist fast schwarzviolett, rechts ist es bis zur Schrift 2 s lang leer.
+Stattdessen: Ein schmaler Mondstreifen vom Fenster über Decke und Boden, dazu ein Nachttisch mit Glas auf der leeren Seite. Das Telefon bleibt das hellste Licht.
+
+**3. 1.08 Die Bettdecke · 1:52.2 bis 1:54.6**
+Was stört: Die Unterzeilen IN NORMAL USE und SOURCE: GOOGLE sind klein und stehen dicht untereinander.
+Stattdessen: beide etwas größer, mit Luft dazwischen.
+
+**4. 1.04 Das leere Blatt · 1:32.9 bis 1:33.6**
+Was stört: Etwa eine halbe Sekunde ist nur beiges Papier zu sehen, danach kommen erst Linien und Buchstaben.
+Stattdessen: Der Lichtstift ist schon beim Umwenden da, die erste Linie läuft mit dem Blatt herein.
+
+**5. 1.15 Der Turm der Prüfung · 2:23.4 bis 2:27.2**
+Was stört: Ein starker Bau, aber er schwebt ohne Boden im Violett.
+Stattdessen: Er steht in einer Straße, am Fuß ein Lichtsaum und kleine Nachbarhäuser.
+
+### Muss
+
+Keins.
+
+### Kann
+
+- Die Szenen 1 bis 4 oben.
+- 1:46.5 bis 1:47.8 · 1.07: Von der Hand sind zuerst nur zwei Fingerkuppen zu sehen, sie sehen wie Eier aus. Die Hand darf früher ganz im Bild sein.
+
+### Bleibt so
+
+- **1.02** das Haus aus Code mit der Hintertür. **1.03** die Seite aus der Fachzeitschrift. **1.05** die Leuchtschrift. **1.06** die Scheibe, die sich versteckt. **1.11** die Schreibrolle. **1.12** das Paar. **1.14** JULY 2026. **1.16** AGENT. **1.17** die 1,200. **1.18 bis 1.20** die Prüfung und dein Platz.
+- Übergänge **1.02 → 1.03** (Ziegel drehen sich zur Seite), **1.04 → 1.05** (der Punkt rollt davon), **1.07 → 1.08 → 1.09** (Glas, Nacht, Bettdecke), **1.16 → 1.17 → 1.18**, **1.19 → 1.20**.
+
+### Eigene Motive
+
+Alles aus der Zeile #123. Keine Doppelung innerhalb des Films, die nicht als Faden geplant ist.
+
+### Messung
+
+`pruefen.py`: 18 Sprünge gemeldet, alle sind Lichtläufe (AGENT, MY BACK HURTS, Durchstreichung), kein echter. Ein harter Schnitt bei 2:46.5, gewollt (Werbepause). Untertitelzone frei.
+
+### Repariert
+
+Belege in `/tmp/f123/kritik-H123/snap/`.
+
+- **Schwach 1 · 1.13:** Ein Wolkenmeer aus fünf Bänken, die Papierbahn läuft darüber auf uns zu. In 1.14 sinken die Bänke weg, wenn die Bahn zum Banner wird. `a113.jpg`, vorher `old1a.jpg`
+- **Schwach 2 · 1.09:** Der Mond wirft das Fenster auf den Boden, die leere rechte Seite hat Licht. Einen Nachttisch habe ich probiert und verworfen, er drängte sich an die Schrift. `a109.jpg`
+- **Schwach 3 · 1.08:** IN NORMAL USE und SOURCE: GOOGLE größer und mit Luft. `a109.jpg`
+- **Schwach 4 · 1.04:** Der Lichtstift zieht seine Linien schon beim Umwenden auf das neue Blatt, sie liegen auf der Seite und fahren mit ihr. Es gibt kein leeres Bild mehr. `a104.jpg`
+- **Schwach 5 · 1.15:** Der Turm steht in einer Stadt bei Nacht: niedrigere Häuser mit Dächern und Fenstern, Straßen mit Laternenlicht, ein paar Autos. `a115.jpg`, `a115g.jpg`, vorher `old115.jpg`
+- **Kann · 1.07:** Das Telefon steht weiter weg und höher, drei Finger und der Daumen sind da, sobald man das Telefon erkennt. Die Finger klettern an der Kante hoch, statt über das Glas zu ziehen. `a107.jpg`, `k107b.jpg`, vorher `n107.jpg`
+
+### Offen
+
+- 2:15 bis 2:19 · 1.13: Das Wolkenmeer ist deutlich heller als das alte Bild. Hook und Teil 1 liegen dadurch im Mittel bei 91,3, der Richtwert endet bei 90 (vorher 90,4).
+- 1:43 bis 1:52 · 1.06 bis 1.08: Die Handschrift der KI läuft als Bildstoff bis unter y 885. Die Zeile, die man lesen soll, steht darüber. Die Untertitel brauchen dort einen eigenen dunklen Grund.
+
+## Teil 2, Runde 2
+
+Geprüft: 2:46.5 bis 4:37.3 (Zeilen 2.01 bis 2.30) in `/tmp/f123/pv_s23.mp4` auf demselben Weg.
+
+### Noten
+
+| | Runde 2 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 7,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+Teil 2 erzählt den Betrug der Klasse klar und mit Witz (das KEEP OUT-Zimmer, der Briefkasten, REFUSED). Er hat aber das schwächste Bild der ersten sieben Minuten (2.15), und drei Übergänge sind hastig oder blenden zwei Bilder übereinander.
+
+### Muss-Prüfung aus Runde 1
+
+| Punkt | Stand | Was jetzt zu sehen ist |
+|---|---|---|
+| 1 · 2.24 Flackern | behoben | 4:10.4 bis 4:11.8 bleibt es Tag, `flash.py` zählt höchstens 1 je Sekunde |
+| 2 · 3:16.90 leeres Bild | behoben | Das Türblatt ist auf der Kante zu sehen, dahinter der helle Flur |
+| 3 · 2.18 → 2.19 Band | behoben | Das Bett des Stroms öffnet sich aus einer Linie |
+| 4 · 2.11 → 2.12 Dach | behoben | Das Dach steigt von unten auf, die Kreide-Eins wird sichtbar zum Pfosten |
+| 5 · 2.04 erfundener Satz | behoben | unlesbare Wellenlinien |
+| 6 · 3:13.12 Rechenstrich | behoben | wächst über mehrere Bilder zum Rand |
+| 7 · 4:08.31 OWNER | behoben | bleibt auf dem Papier |
+| 8 · 4:24.38, 9 · 4:18.15 Scheibe | behoben | steht still |
+| 10 · KEEP OUT! | behoben | rund 90 px Abstand nach oben |
+| 11 · Tempo | behoben | die vier genannten Übergänge dauern 1,24 bis 1,6 s |
+
+Aus der Liste des Werkzeugs: 3:09.7 ist noch da (Muss 1), 3:16.9 behoben.
+
+### Die fünf schwächsten Szenen
+
+**1. 2.15 Mehr als die Hälfte der Klasse · 3:30.8 bis 3:36.0**
+Was stört: Zwei Sekunden lang eine Punktwolke auf leerem Dunkelblau, dann ein Tortenstück und fette Druckschrift daneben. Kein Ort, kein Licht, keine Klasse. Es ist das einzige Diagramm im ganzen Ausschnitt und sieht aus wie aus einer Präsentation.
+Stattdessen: Ein runder Hörsaal genau von oben: Bankringe aus Holz, Gänge wie die Striche des Zifferblatts, aus dem er entsteht, in der Mitte eine Lampe. Auf jedem Platz eine Scheibe. Auf „more than half“ fällt das Licht über mehr als die Hälfte der Ränge, genau diese stehen auf und rollen hinaus. Die Schrift in der Serifenschrift des Films.
+
+**2. 2.18 Der Prüfarm · 3:44.8 bis 3:48.2**
+Was stört: Alles spielt in der oberen Hälfte, darunter ist nur dunkler Boden. Dass geschummelt wird, sieht man kaum.
+Stattdessen: Vorn, groß und dunkel, die Rücken von zwei Scheiben, die sich unter der Bank einen Zettel zuschieben, während der Arm dahinter weiterzieht.
+
+**3. 2.26 Das Rechenheft · 4:17.9 bis 4:22.6**
+Was stört: Coxons Arm steht wie ein gelber Pfosten neben dem Heft, sein Kopf liegt als dunkle Kugel daneben. Arm und Schulter hängen nicht zusammen.
+Stattdessen: Der Arm kommt aus der Schulter, mit Ellenbogen und Falte, und liegt auf dem Tisch auf.
+
+**4. 2.07 Der Zettel vor dem Licht · 3:07.4 bis 3:09.6**
+Was stört: Scheibe und Zettel auf leerem Verlauf, zwei Sekunden fast still, und danach springt das Papier in vier Bildern auf Bildgröße.
+Stattdessen: Die Halle mit den Wäscheleinen bleibt dunkel im Hintergrund stehen, die Fahrt ins Papier beginnt früher und bleibt gleichmäßig.
+
+**5. 2.23 Wem gehört die Maschine? · 4:09.0 bis 4:10.4**
+Was stört: Der gestrichelte Umriss landet zuerst auf einem fremden Turm und hüpft dann in einem Bild 190 Pixel weiter in die Lücke. Das liest sich wie ein Fehler.
+Stattdessen: Er schwebt an dem Turm vorbei, mit Anlauf und Landung, und setzt sich in die Lücke.
+
+### Muss
+
+1. **3:09.60 bis 3:09.73 · 2.07 → 2.08:** Das Papier wächst in vier Bildern von halber auf volle Bildgröße. Man sieht einen Schnitt, das Werkzeug zählt ihn auch als solchen. Längere, gleichmäßige Fahrt.
+2. **3:59.7 bis 4:00.9 · 2.21:** Das Fallgitter fällt vor das Schild HUGGING FACE. Der Name, um den es in dem Satz geht, ist durchgestrichen. Das Gitter gehört hinter das Schild.
+3. **4:25.6 bis 4:29.0 · 2.28:** JACOB COXON steht erst nach dem Zitat da. Vom ersten Wort an.
+
+### Kann
+
+- Die fünf Szenen oben, am meisten lohnt 2.15.
+- 3:57.83 bis 3:57.97 · 2.20 → 2.21: Im Torbogen liegen für fünf Bilder zwei verschiedene Mengen übereinander.
+- 3:25.7 · 2.13: Der Zettel zitiert wörtlich, hat aber keine Anführungszeichen, shots.md schon.
+- 2:59.30 · 2.04 → 2.05: Der Lichtkegel aus dem Ausrufezeichen hat oben eine eckige Kappe, man sieht das Vieleck.
+
+### Bleibt so
+
+- **2.01** das Klassenzimmer. **2.03** die Halle aus Glas. **2.06** der Zähler an der Leine. **2.08/2.09** die Rechnung mit den Schatten dahinter. **2.10** KEEP OUT. **2.12** der Briefkasten. **2.16/2.17** das Haus und der Tresor. **2.19/2.20** REFUSED. **2.22** die Bekanntmachung. **2.25** das Schild OPENAI. **2.28** die Schlösserwand. **2.29/2.30** der Weg aus Zetteln.
+- Übergänge **2.05 → 2.06**, **2.09 → 2.10** (Ergebnisstrich wird Licht unter der Tür), **2.11 → 2.12** (Kreide-Eins wird Pfosten), **2.17 → 2.18** (Skala wird Lineal), **2.25 → 2.26**, **2.28 → 2.29**.
+
+### Eigene Motive
+
+Alles aus der Zeile #123. Das Tortenstück in 2.15 ist kein vergebenes Motiv, aber ein beliebiges.
+
+### Messung
+
+`pruefen.py` meldet einen harten Schnitt bei 3:09.70, das ist Muss 1. Von 20 Sprüngen ist sonst keiner echt (Zähler, Streifen, Schlösser, abrollende Bekanntmachung). `flash.py`: höchstens 1 je Sekunde. Untertitelzone frei.
+
+### Repariert
+
+Belege in `/tmp/f123/kritik-H123/snap/`.
+
+- **Muss 1 · 3:09.6 · 2.07 → 2.08:** Eine gleichmäßige Fahrt von 0,96 s in das Papier, kein Schnittgefühl mehr. `a207.jpg`, vorher `old207.jpg`
+- **Muss 2 · 3:59.7 · 2.21:** Zwei Gitter fallen hinter dem Schild, HUGGING FACE bleibt ganz lesbar. `a221.jpg`, `a221b.jpg`, vorher `old221.jpg`
+- **Muss 3 · 4:25.6 · 2.28:** JACOB COXON steht schon bei „he says“ da und bleibt bis zum Ende des Zitats. `b228.jpg`, vorher `old228.jpg`
+- **Schwach 1 · 2.15:** Neu gebaut: ein runder Hörsaal genau von oben mit 185 Plätzen in fünf Blöcken, Gängen, Lampe und Bäumen am Rand. Auf „more than half“ fällt das Licht auf drei der fünf Blöcke, genau diese stehen auf und gehen. Schrift in der Serifenschrift des Films. `a215.jpg`, `a215v.jpg`, `a215w.jpg`, vorher `old215.jpg`
+- **Schwach 2 · 2.18:** Vorn sitzt eine dunkle, unscharfe Reihe und gibt dreimal einen Zettel weiter, während der Prüfarm hinten arbeitet. `a218.jpg`, vorher `old218.jpg`
+- **Schwach 3 · 2.26:** Coxon hat Kopf, Schulter und Ellbogen, der Arm liegt auf dem Tisch. `b226.jpg`, `b226b.jpg`, vorher `old226.jpg`
+- **Schwach 4 · 2.07:** Die Gasse mit den Leinen bleibt dunkel im Hintergrund stehen. `a207.jpg`
+- **Schwach 5 · 2.23:** Der Umriss hebt ab, schwebt am fremden Turm vorbei und landet weich in der Lücke. `a223.jpg`, vorher `old223.jpg`
+- **Kann:** 2.20 → 2.21 ohne Doppelbelichtung (`a221.jpg`), Anführungszeichen am Zettel in 2.13 und runder Lichtkegel in 2.04 → 2.05 (`a213.jpg`, vorher `old213.jpg`).
+
+### Offen
+
+- Messung am neuen Stand, Teil 2 und Teil 3 zusammen: 0 harte Schnitte (vorher 1), keine Flackerstelle (vorher 1), höchstens 20,7 % der Fläche über 3 Blitze je Sekunde, Bewegung 1,22 im Median, Helligkeit 90,3. Die 35 gemeldeten Sprünge sind schnelle Fahrten mit sichtbaren Zwischenbildern. Das langsamste neue Bild rechnet 0,2 s.
+- 4:31.9 bis 4:34.6 · 2.29 und 2.30: Handschrift auf der Papierbahn läuft auch durch die Untertitelzone, sie ist nur Bildstoff.
+
+## Teil 3, Runde 2
+
+Geprüft: 4:37.3 bis 6:42.4 (Zeilen 3.01 bis 3.30), Clip C2 nur an den Rändern, auf demselben Weg.
+
+### Noten
+
+| | Runde 2 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8** |
+
+Festgelegt, bevor ich die früheren Runden gelesen habe.
+
+Teil 3 hat mit Nanda eine Figur, die man überall wiedererkennt, und mit dem Flugzeug die beste Bilderkette des Ausschnitts (3.24 bis 3.28). Abzüge gibt es für das Flackern bei THREE MONTHS LATER, einen abgeschnittenen Ärmel und Schrift, die unter den Untertiteln läge.
+
+### Muss-Prüfung aus Runde 1
+
+| Punkt | Stand | Was jetzt zu sehen ist |
+|---|---|---|
+| 1 · Rechnung | behoben | 6 × 3 × 2 ÷ 4 × 5 + 7 − 8 + 4 = 48 in 3.07, 3.08 und 3.13 |
+| 2 · 3.11 Arm, Punkte, Brille | behoben | Er dreht sich mit Arm, keine Punkte im Gesicht |
+| 3 · 3.22 „MORE THAN −90%“ | behoben | PAY CUT, darunter MORE THAN 90% |
+| 4 · 3.23 Name | behoben | NEEL NANDA steht vom ersten Wort bis zum Hallentor oben links |
+| 5 · 3.14 Schere | behoben | eine Hand in jedem Ring |
+| 6 · 3.17 Schild | behoben | GOOGLE erscheint auf dem Wort und bleibt ganz im Bild |
+| 7 · 3.02 → 3.03 | behoben | erst gehen die Zahlen, dann reißt das Blatt |
+| 8 · Einzelbild-Sprünge | behoben bis auf Reste | größter Rest 4:55.69 (3.05 → 3.06, elf kleine Felder am Pult) |
+
+Aus der Liste des Werkzeugs: 6:01.8 flackert noch (Muss 1). 4:43.8 behoben. 4:56.2, 5:39.9 und 6:29.5 sind keine Sprünge, aber hastige Fahrten (Kann). Die Summe bei 5:00 stimmt, 6:07 und 6:14 auch.
+
+### Die fünf schwächsten Szenen
+
+**1. 3.07 Der Prüftisch · 4:59.9 bis 5:03.2**
+Was stört: Der Ärmel der schreibenden Hand endet nach einer Unterarmlänge als runder Stumpf mitten auf dem Tisch. Die Lupe hat bei 5:00.0 noch keinen Griff, und auf der 48 verdeckt sie das Gleichheitszeichen, man liest „4 48“.
+Stattdessen: Beide Arme kommen vom Bildrand, die Lupe hat ihren Griff von Anfang an, unter dem Glas steht „= 48“.
+
+**2. 3.28 Dieselbe Haltung · 6:33.4 bis 6:35.0**
+Was stört: Beide heben den Arm, aber die Hände sind nur Kugeln.
+Stattdessen: Offene Hände mit Fingern und Daumen, wie beim Piloten eine Szene vorher.
+
+**3. 3.13 Der dunkle Gedanke · 5:26.4 bis 5:30.4**
+Was stört: Vier Sekunden ein Rad auf leerem Blau, nach dem schönen Schneebild wirkt das wie eine Schautafel.
+Stattdessen: Der Winter bleibt hinter dem Rad als dunkler Hügel mit Flocken und mit seiner kleinen Figur stehen, sie schaut hinauf und sieht den Knoten nicht mehr.
+
+**4. 3.04 Der Sprung · 4:48.2 bis 4:52.4**
+Was stört: Eine Treppe auf Blau. Das Schild OPENAI hängt auf den ersten Stufen in der Untertitelzone.
+Stattdessen: Das Schild hängt über der Stufe statt davor, die Stufen werfen Schatten, hinter der Treppe liegt Dunst.
+
+**5. 3.02 Zehn Zahlen · 4:39.8 bis 4:43.6**
+Was stört: Die 92 fliegt quer über dein Gesicht.
+Stattdessen: Die Zahlen ziehen hinter deinem Kopf vorbei.
+
+### Muss
+
+1. **6:01.8 bis 6:02.6 · 3.20:** Die Lichtbalken des Zeitraffers huschen öfter als dreimal je Sekunde über fast ein Drittel des Bildes. Das flackert und verstößt gegen die Blitzregel. Eine einzige ruhige Lichtwanderung genügt, die Zeit erzählen Blätter, Regen und Schnee.
+2. **5:00.0 bis 5:01.4 · 3.07:** Der abgeschnittene Ärmel. Er muss aus dem Bild laufen.
+3. **5:14.9 bis 5:17.0 · 3.10** und **6:25.6 bis 6:27.9 · 3.26:** NEEL NANDA steht erst nach dem Zitat da. Vom ersten Wort an, wie in 3.23, 3.24 und 3.29.
+4. **5:18.6 bis 5:21.9 · 3.11:** Die Zeilen TEST 2 und TEST 3 stehen auf y 890 und y 1000, also in der Untertitelzone. Die Aussage „dreimal dasselbe“ wäre verdeckt.
+
+### Kann
+
+- Die Szenen 2 bis 5 oben.
+- 6:15.9 bis 6:22 · 3.24: Der Bleistift steckt frei in seinem Rücken, ohne Riemen und ohne Hand.
+- 5:39.60 bis 5:39.80 · 3.15 → 3.16: Der Stiefel kommt mit 220 Pixeln je Bild herein, die Punktreihe liegt dabei vor ihm. Ruhiger, und die Punkte dahinter.
+- 4:56.13 bis 4:56.30 · 3.05 → 3.06: Die Kamera steigt in sechs Bildern über ihn, dabei wird seine Vorderansicht flach gedrückt.
+- 5:35.6 bis 5:39 · 3.15: Seine Beine sind vor dem Dunkel kaum zu sehen.
+
+### Bleibt so
+
+- **3.03** die kürzer werdenden Streifen. **3.05** der Lesesaal. **3.06** die Jahresringe. **3.08** die zwei Räder mit dem Zettel. **3.09** die drei Anzeigen. **3.11** Nanda ohne Brille. **3.12** der Schnee. **3.14** die Schere an der Gedankenseite. **3.19** das abgezogene Etikett und ALL OF US. **3.22** Mauer und kleines Haus. **3.23** der Fahrtwind. **3.24 bis 3.27** Flugzeug, Startbahnen, Bordkarte, Kabine. **3.29/3.30** Münze und Lampen.
+- Übergänge **3.02 → 3.03 → 3.04**, **3.07 → 3.08**, **3.10 → 3.11** (Anzeigen werden Brillengläser), **3.21 → 3.22** (Bleistift wird Münzsäule), **3.24 → 3.25 → 3.26 → 3.27**, **3.28 → 3.29 → 3.30**.
+- Die Rechnung stimmt an jeder Stelle: 6 × 3 × 2 ÷ 4 × 5 + 7 − 8 + 4 = 48, die Zwischenwerte 6, 18, 36, 9, 45, 52, 44, 48 und die Summe 510 in 3.02 auch.
+
+### Eigene Motive
+
+Alles aus der Zeile #123. Die Lupe steht auf der Liste der abgenutzten Dinge, hier prüft er damit wirklich etwas.
+
+### Messung
+
+`pruefen.py`: 1 × BLITZ auf 31 % der Fläche (Muss 1), 17 Sprünge, alle schnelle Bewegung, am härtesten 5:39.67 und 6:29.40. `flash.py`: höchstens 2 je Sekunde. `textcheck.mjs` meldet nichts Echtes und übersieht TEST 2 und TEST 3 (Muss 4).
+
+### Repariert
+
+Belege in `/tmp/f123/kritik-H123/snap/`.
+
+- **Muss 1 · 6:01.8 · 3.20:** Ein einziger ruhiger Lichtlauf statt der huschenden Balken. `a320.jpg`, vorher `old320.jpg`
+- **Muss 2 · 5:00.0 · 3.07:** Der Ärmel läuft vom Bildrand herein, die Lupe hat ihren Griff von Anfang an, unter dem Glas steht „= 48 ?“. `a307.jpg`, vorher `old307.jpg`
+- **Muss 3 · 5:14.9 · 3.10 und 6:25.6 · 3.26:** NEEL NANDA steht jeweils vom ersten Wort an, in 3.26 im Kopf der Bordkarte. `a310.jpg`, `b326.jpg`, vorher `old310.jpg`, `old326.jpg`
+- **Muss 3, Nachtrag · 6:35.1 · 3.29:** Auch hier kam der Name 0,55 s nach dem ersten Wort, das hatte ich in der Kritik oben übersehen. Er steht jetzt ab „But“. `k329b.jpg`, vorher `k329a.jpg`
+- **Muss 4 · 5:18.6 · 3.11:** Die Kamera steht höher, TEST 1 bis TEST 3 enden über y 885. `a311.jpg`, vorher `old311.jpg`
+- **Schwach 2 · 3.28:** Beide heben offene Hände mit fünf Fingern. `a328.jpg`, vorher `old328.jpg`
+- **Schwach 3 · 3.13:** Der Winterhügel mit Tannen, Schnee und Nanda bleibt dunkel hinter dem Rad stehen. `a313.jpg`, `a313v.jpg`, vorher `old313.jpg`
+- **Schwach 4 · 3.04:** OPENAI hängt als Schild im Schlepp neben der Scheibe, über der Untertitelzone, die Stufen werfen Schatten, dahinter ferne Treppen im Dunst. `a304.jpg`, vorher `old304.jpg`
+- **Schwach 5 · 3.02:** Die Zahlen ziehen hinter deinem Kopf vorbei, das Gesicht bleibt frei. `a302.jpg`
+- **Kann:** Der Bleistift in 3.24 hängt an einem Gurt (`k324g.jpg`). In 3.15 → 3.16 kommen die Stiefel ruhiger herein (höchstens 150 statt 247 px je Bild), die Punktreihe läuft hinter ihnen (`k316.jpg`). In 3.05 → 3.06 steigt die Kamera gleichmäßiger über ihn (`k306.jpg`, vorher `oldk306.jpg`). In 3.15 fällt das Licht der Laterne auf die Bretter, seine Beine stehen davor (`a315.jpg`, vorher `n315.jpg`). In 3.27 verdeckt der Daumen des Piloten das „IT’S“ auf der Bordkarte nicht mehr (`k327c.jpg`).
+
+### Offen
+
+- 4:49.0 · 3.04: Das Schild OPENAI kommt links für etwa 0,1 s angeschnitten herein.
+- 5:59.9 · 3.19 und 6:29.4 · 3.26 → 3.27: Papierrolle und Bordkarte bleiben schnell. Jedes Bild zeigt eine Zwischenstufe, ruhiger ginge es nur mit mehr Zeit im Text.
