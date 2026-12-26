@@ -290,8 +290,9 @@ function hands(ctx, t, p, g) {
   const stroke = t < p.stroke ? 0 : 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - p.stroke)) / 1.7); // there and back
   const sway = (1 - 0.7 * close) * osc(t, 1, 0.4, 0.55);
   const held = mixPose(mixPose(POSE.relaxed, POSE.bowl, s2(lin(0.3, 0.95, come))), POSE.clasp, 0.84 * close); // it only opens on its way up
+  // pitch must not be 0: then the kit cannot tell whether we look into your cuff or not, and its edge trembles from frame to frame. With a little more than 0 we always look into it
   handInHand(ctx, MEET.x + 3 * sway, MEET.y - 8 * close + 1.5 * sway, MEET.size, {
-    yaw: 4, pitch: 0, roll: 22, small: 0.62, at: [-16, -240 - below, 132], way: [mix(-0.4, -0.22, close) + 0.02 * sway, 0.94, 0],
+    yaw: 4, pitch: 0.6, roll: 22, small: 0.62, at: [-16, -240 - below, 132], way: [mix(-0.4, -0.22, close) + 0.02 * sway, 0.94, 0],
     holder: { side: 'left', look: HOLDS(g), pose: { ...held, thumb: held.thumb.map((bend, i) => bend + [13, -6, 0, 6, 8][i] * stroke) }, elbow: [978, 906 + (MEET.size * below) / 1000], l: 0.12 + 0.75 * g, r: 1, top: 0.5, shade: 0.6 },
     held: { side: 'right', look: KID(g), girth: 1.12, pose: mixPose(mixPose(POSES.small, POSE.relaxed, 0.35), POSE.rest, 0.5 * close), t, elbow: [70 - 5 * sway, -800], l: 0.25 + 0.6 * g, r: 1, top: 0.7, shade: 0.5 },
   });

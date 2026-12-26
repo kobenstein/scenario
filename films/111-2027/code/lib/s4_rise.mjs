@@ -98,7 +98,7 @@ const bed = (word) => art(`flower bed ${word}`, BED.wide * BED.k, BED.deep * BED
   const young = (q, x, z, long, turn) => { q.moveTo(x * k + Math.cos(turn) * long * 0.5 * k, z * k + Math.sin(turn) * long * 0.5 * k); q.ellipse(x * k, z * k, long * 0.5 * k, long * 0.24 * k, turn, 0, 7); };
   const [dark, darkCtx] = canvas(Math.ceil(wide * k), Math.ceil(deep * k)); // the shadow has a canvas of its own: opaque there, and here all of it lets the lawn through
   scatter(darkCtx, '#231a55', shadow, dot);
-  c.globalAlpha = 0.76;
+  c.globalAlpha = 0.9;
   c.drawImage(dark, 0, 0);
   c.globalAlpha = 1;
   scatter(c, '#3a2152', earth, dot);

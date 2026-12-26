@@ -86,7 +86,11 @@ const MAZE = (() => {
 const MAZE_RINGS = MAZE.map(([l, r, near, far]) => ({ name: 'maze', points: [[l, near], [r, near], [r, far], [l, far]] }));
 const RINGS = [...WORD_RINGS, ...MAZE_RINGS];
 
-/** Every straight piece of wall: a = where it starts, t = its direction, n = out into the open air, u = how far along the outline it starts. round = [n at its start, n at its end]: on a curve the light changes softly from piece to piece */
+const LEAVES = 6; // metres of wall, then its leaves repeat
+/**
+ * Every straight piece of wall: a = where it starts, t = its direction, n = out into the open air, u = how far along the outline it starts. round = [n at its start, n at its end]: on a curve the light changes softly from piece to piece
+ * joined = [the wall before it, the wall after it] where it goes on as a curve, null at a corner · fit = by how much its leaves are stretched: round the O they repeat a whole number of times, or there would be a cut where its outline closes
+ */
 const WALLS = RINGS.flatMap(({ name, points }) => {
   let u = 0;
   const walls = points.map(([ax, az], i) => {
@@ -103,10 +107,14 @@ const WALLS = RINGS.flatMap(({ name, points }) => {
     const size = Math.hypot(x, z);
     return [x / size, z / size];
   };
+  const fit = name === 'O' || name === 'hole' ? (LEAVES * Math.round(u / LEAVES)) / u : 1;
   walls.forEach((wall, i) => {
+    wall.fit = fit;
     const own = [wall.nx, wall.nz];
-    const [before, after] = [between(walls.at(i - 1), wall), between(wall, walls[(i + 1) % walls.length])];
+    const [last, next] = [walls.at(i - 1), walls[(i + 1) % walls.length]];
+    const [before, after] = [between(last, wall), between(wall, next)];
     wall.round = before || after ? [before ?? own, after ?? own] : null;
+    wall.joined = [before && last, after && next];
   });
   return walls;
 });
@@ -154,7 +162,7 @@ export const SUNRISE = {
 const mixTone = (moods, name) => (moods.length < 2 ? moods[0][0][name] : mixHex(moods[0][0][name], moods[1][0][name], moods[1][1]));
 
 // ── leaves ──
-const TILE = { wide: 6, over: 0.24, spare: 1 }; // metres: a wall repeats after `wide`, `over` = what sticks out above the edge, `spare` = repeated once more at the right end
+const TILE = { wide: LEAVES, over: 0.24, spare: 1 }; // metres: a wall repeats after `wide`, `over` = what sticks out above the edge, `spare` = repeated once more at the right end
 const FINEST = 384; // px per metre
 /** One leaf: a pointed oval */
 function leaf(c, x, y, long, wide, turn) {
@@ -164,6 +172,8 @@ function leaf(c, x, y, long, wide, turn) {
   c.quadraticCurveTo(x + sx, y + sy, x + dx, y + dy);
   c.quadraticCurveTo(x - sx, y - sy, x - dx, y - dy);
 }
+/** All places where a leaf has to be painted, so that the leaves go on without a cut when the picture repeats */
+const repeats = (x) => [x - TILE.wide, x, x + TILE.wide].filter((at) => at > -0.2 && at < TILE.wide + TILE.spare + 0.2);
 /** A clipped wall of leaves, seen from the front. Its upper edge is straight, and here and there a leaf sticks out. */
 const wallTile = (name, tones) => art(`hedge wall ${name}`, (TILE.wide + TILE.spare) * FINEST, (HIGH + TILE.over) * FINEST, (c) => {
   c.scale(FINEST, FINEST);
@@ -185,7 +195,7 @@ const wallTile = (name, tones) => art(`hedge wall ${name}`, (TILE.wide + TILE.sp
     drops.forEach((list, tone) => {
       c.fillStyle = tones[tone];
       c.beginPath();
-      for (const [x, y, long, wide, turn] of list) for (const shift of [0, TILE.wide]) if (x + shift < TILE.wide + TILE.spare + 0.1) leaf(c, x + shift, y, long, wide, turn);
+      for (const [x, y, long, wide, turn] of list) for (const at of repeats(x)) leaf(c, at, y, long, wide, turn);
       c.fill();
     });
   }
@@ -193,7 +203,7 @@ const wallTile = (name, tones) => art(`hedge wall ${name}`, (TILE.wide + TILE.sp
     const [x, lie, big] = [random() * TILE.wide, random(), 0.6 + 0.5 * random()];
     c.fillStyle = tones[2 + Math.floor(1.9 * lie)];
     c.beginPath();
-    for (const shift of [0, TILE.wide]) if (x + shift < TILE.wide + TILE.spare + 0.1) leaf(c, x + shift, TILE.over - 0.012, 0.11 * big, 0.05 * big, -Math.PI / 2 + (lie - 0.5) * 1.5);
+    for (const at of repeats(x)) leaf(c, at, TILE.over - 0.012, 0.11 * big, 0.05 * big, -Math.PI / 2 + (lie - 0.5) * 1.5);
     c.fill();
   }
 });
@@ -211,7 +221,7 @@ const bandTile = (name, tones) => art(`hedge band ${name}`, (TILE.wide + TILE.sp
   drops.forEach((list, tone) => {
     c.fillStyle = tones[tone];
     c.beginPath();
-    for (const [x, y, long, wide, turn] of list) for (const shift of [0, TILE.wide]) if (x + shift < TILE.wide + TILE.spare + 0.1) leaf(c, x + shift, y, long, wide, turn);
+    for (const [x, y, long, wide, turn] of list) for (const at of repeats(x)) leaf(c, at, y, long, wide, turn);
     c.fill();
   });
 });
@@ -224,7 +234,7 @@ const fringeTile = (name, tones) => art(`hedge fringe ${name}`, (TILE.wide + TIL
     const [x, deep, lie, big, chance] = [random() * TILE.wide, random(), random(), 0.62 + 0.45 * random(), random()];
     c.fillStyle = tones[Math.round(clamp(3.1 - 1.7 * deep + 1.8 * (chance - 0.5), 1, 4))];
     c.beginPath();
-    for (const shift of [0, TILE.wide]) if (x + shift < TILE.wide + TILE.spare + 0.1) leaf(c, x + shift, FRINGE.over - 0.03 + 0.11 * deep * deep, 0.11 * big, 0.05 * big, -Math.PI / 2 + (lie - 0.5) * 2.2);
+    for (const at of repeats(x)) leaf(c, at, FRINGE.over - 0.03 + 0.11 * deep * deep, 0.11 * big, 0.05 * big, -Math.PI / 2 + (lie - 0.5) * 2.2);
     c.fill();
   }
 });
@@ -371,7 +381,7 @@ export const tops = (mood, from, to, k, quiet = mood.quiet) => art(`hedge tops $
 // ── the camera ──
 export const horizonOf = (see) => see([see.at[0], see.at[1], see.at[2] + 1e6])[1];
 
-/** Lays a picture that was painted from above on the height y, line by line. picture spans from x0 to the right and from z1 (its upper edge) towards us, k px per metre. Only what lies between the depths near and far. */
+/** Lays a picture that was painted from above on the height y, line by line. picture spans from x0 to the right and from z1 (its upper edge) towards us, k px per metre. Only what lies between the depths near and far. The strips lie on whole pixels and do not overlap, or soft edges would get the teeth of a comb. */
 export function layFlat(ctx, see, picture, { x0, z1, k, y = 0, near = 0.3, far = 1e6, strip = 2 }) {
   const over = see.at[1] - y;
   if (over <= 0.02) return;
@@ -385,7 +395,7 @@ export function layFlat(ctx, see, picture, { x0, z1, k, y = 0, near = 0.3, far =
     if (ey <= 0 || sy >= picture.height) continue;
     const [fromY, untilY] = [Math.max(0, sy), Math.min(picture.height, ey)];
     const size = see.f / middle;
-    ctx.drawImage(picture, 0, fromY, picture.width, untilY - fromY, W / 2 + (x0 - see.at[0]) * size, row + ((fromY - sy) / (ey - sy)) * strip, (picture.width / k) * size, ((untilY - fromY) / (ey - sy)) * strip + 0.8);
+    ctx.drawImage(picture, 0, fromY, picture.width, untilY - fromY, W / 2 + (x0 - see.at[0]) * size, row + ((fromY - sy) / (ey - sy)) * strip, (picture.width / k) * size, ((untilY - fromY) / (ey - sy)) * strip);
   }
 }
 
@@ -404,14 +414,17 @@ function meets(x, z, dx) {
   }
   return found.sort((one, other) => other.deep - one.deep);
 }
-/** How far it is from a place on a wall to the next hedge towards the sun */
-function freeTowards(x, z, [dx, dz]) {
+/** How far it is from a place on a wall, `at` metres from its beginning, to the next hedge towards the sun. In an inner corner that is the wall next to it. Only on a curve the neighbours do not count, they would shade each other in stripes. */
+function freeAt(wall, at, [dx, dz]) {
+  const own = clamp(at, Math.min(0.02, wall.long / 2), Math.max(wall.long - 0.02, wall.long / 2)); // exactly in the corner it could be either side
+  const [x, z] = [wall.ax + wall.tx * own + wall.nx * 0.05, wall.az + wall.tz * own + wall.nz * 0.05];
+  const nearest = wall.round ? 0.3 : 0;
   let best = 60;
   for (const { ax, az, tx, tz, nx, nz, long } of WALLS) {
     const facing = dx * nx + dz * nz;
     if (facing >= -1e-4) continue;
     const far = ((ax - x) * nx + (az - z) * nz) / facing;
-    if (far < 0.3 || far > best) continue;
+    if (far < nearest || far > best) continue;
     const along = (x + dx * far - ax) * tx + (z + dz * far - az) * tz;
     if (along >= 0 && along <= long) best = far;
   }
@@ -421,25 +434,43 @@ const BLOCK = 64; // px, the widest piece of the picture that is drawn at once
 const rayAt = (see, sx) => (sx - W / 2) / see.f;
 /** The narrowest column in px. From high above they are finer, because there the walls are short and their slanting edges count. */
 const finest = (see) => (see.at[1] > 9 ? 2 : 4);
-/** What the camera sees of the walls: [left edge on the screen, width, walls that are met there (the farthest first)]. A block is halved until it meets the same walls everywhere. */
+/**
+ * What the camera sees of the walls: [left edge on the screen, width, walls that are met there (the farthest first)].
+ * Between two corners every line of sight meets the same walls. So a block is halved around the corners in it, and the last small piece is cut exactly at them. Looking only here and there would miss a wall that we see almost from its end: it would blink, and its edge would move in steps.
+ */
 function sightLines(see) {
   const [x, high, z] = see.at;
   const under = high < HIGH - 0.05; // from below the next hedge hides everything behind it
   const look = (sx) => { const all = meets(x, z, rayAt(see, sx)); return under ? all.slice(-1) : all; };
-  const same = (one, other) => one.length === other.length && one.every(({ wall }, i) => wall === other[i].wall);
+  const corners = [];
+  for (const { ax, az, tx, tz, nx, nz, long } of WALLS) {
+    if ((x - ax) * nx + (z - az) * nz <= 0) continue; // it looks away from us
+    for (const along of [0, long]) {
+      const deep = az + tz * along - z;
+      const sx = W / 2 + (see.f * (ax + tx * along - x)) / Math.max(0.05, deep);
+      if (deep <= 0.05 || sx <= -20 || sx >= W + 20) continue;
+      if (!under || !(look(sx)[0]?.deep < deep - 0.05)) corners.push(sx);
+    }
+  }
+  corners.sort((one, other) => one - other);
   const fine = finest(see);
   const list = [];
-  const split = (sx, wide, first, last) => {
-    const middle = look(sx + wide / 2);
-    if (wide <= fine || (same(first, middle) && same(middle, last))) {
-      if (middle.length) list.push([sx, wide, middle]);
+  const split = (sx, wide, cuts) => {
+    if (cuts.length && wide > fine) {
+      const middle = sx + wide / 2;
+      split(sx, wide / 2, cuts.filter((cut) => cut < middle));
+      split(middle, wide / 2, cuts.filter((cut) => cut > middle));
       return;
     }
-    split(sx, wide / 2, first, middle);
-    split(sx + wide / 2, wide / 2, middle, last);
+    let from = sx;
+    for (const to of [...cuts, sx + wide]) {
+      if (to - from < 0.2) continue; // nobody can see so little
+      const hits = look((from + to) / 2);
+      if (hits.length) list.push([from, to - from, hits]);
+      from = to;
+    }
   };
-  let first = look(-20);
-  for (let sx = -20; sx < W + 20; sx += BLOCK) { const last = look(sx + BLOCK); split(sx, BLOCK, first, last); first = last; }
+  for (let sx = -20; sx < W + 20; sx += BLOCK) split(sx, BLOCK, corners.filter((cut) => cut > sx && cut < sx + BLOCK));
   return list;
 }
 /** Into how many columns a block of one wall is cut: so many that its slanting edges make no steps, and that the light on a curve changes softly */
@@ -452,20 +483,30 @@ function columnsOf(see, sx, wide, wall) {
 }
 
 const CROWN = HIGH + TILE.over;
-/** One upright piece of one wall. crown = with the leaves along the upper edge, body = with the wall below them, sunk = so deep it already stands in the ground, clear 0..1 = how much of it shows */
-function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air, sunk = 0, body = true, crown = true, clear = 1 }) {
+/**
+ * One upright piece of one wall, between two places on the screen. crown = with the leaves along the upper edge, body = with the wall below them, sunk = so deep it already stands in the ground, clear 0..1 = how much of it shows, reach = how far its leaves go on under the next piece, in px
+ * It begins and ends on a whole pixel: if two pieces shared one, the dark layers would shine through there as a hairline. Only where the wall ends for us, at a corner or where a curve turns away, does its edge glide in between.
+ */
+function piece(ctx, see, from, to, wall, { sets, lit, low, rim, haze, main, air, sunk = 0, body = true, crown = true, clear = 1 }, reach = 0.7) {
   const [x, high, z] = see.at;
   const line = horizonOf(see);
   const deepAt = (at) => ((wall.ax - x) * wall.nx + (wall.az - z) * wall.nz) / Math.min(-1e-4, rayAt(see, at) * wall.nx + wall.nz);
-  const deep = deepAt(sx + wide / 2);
+  const deep = deepAt((from + to) / 2);
   const k = see.f / deep;
   const [lowest, highest] = [Math.max(body ? sunk : HIGH - FRINGE.under, high - (H + 20 - line) / k), Math.min(crown ? CROWN : HIGH, high + (line + 20) / k)]; // what of it lies in the picture
   if (lowest >= highest) return;
   const least = body ? sunk : HIGH - 1.5 / k;
-  const placeAt = (at) => { const own = clamp(deepAt(at), 0.05, deep * 4); return [x + rayAt(see, at) * own, z + own]; };
-  const [one, other] = [placeAt(sx), placeAt(sx + wide)].map(([px, pz]) => wall.u + (px - wall.ax) * wall.tx + (pz - wall.az) * wall.tz);
-  const spread = Math.min(0.9, Math.abs(other - one)); // metres of wall in this column
-  const start = Math.min(one, other);
+  const alongAt = (at) => { const own = clamp(deepAt(at), 0.05, deep * 4); return (x + rayAt(see, at) * own - wall.ax) * wall.tx + (z + own - wall.az) * wall.tz; }; // metres from the beginning of the wall
+  const goesOn = (next) => next && (x - next.ax) * next.nx + (z - next.az) * next.nz > 0;
+  const [left, right] = [from, to].map((at) => {
+    const metres = alongAt(at);
+    return (metres < 1e-3 && !goesOn(wall.joined[0])) || (metres > wall.long - 1e-3 && !goesOn(wall.joined[1])) ? at : Math.round(at);
+  });
+  const wide = right - left;
+  if (wide <= 0) return;
+  const [one, other] = [alongAt(left), alongAt(right)];
+  const spread = Math.min(0.9, Math.abs(other - one)) * wall.fit; // metres of leaves in this column
+  const start = (wall.u + Math.min(one, other)) * wall.fit;
   const enough = Math.min(k, (2.2 * wide) / Math.max(1e-4, spread));
   const level = Math.min(sets[0].shade.length - 1, Math.max(0, Math.floor(Math.log2(FINEST / Math.max(1, enough)))));
   /** A picture whose upper edge lies at the height `upper`, between two heights */
@@ -475,7 +516,7 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
     const [own, picture] = sizes[level];
     const u = (((start + (spread * part) / parts) % TILE.wide) + TILE.wide) % TILE.wide;
     ctx.globalAlpha = a * clear;
-    ctx.drawImage(picture, u * own, (upper - top) * own, Math.max(0.5, (spread / parts) * own), (top - bottom) * own, sx + (wide * part) / parts, line + (high - top) * k, wide / parts + 0.7, (top - bottom) * k);
+    ctx.drawImage(picture, u * own, (upper - top) * own, Math.max(0.5, (spread / parts) * own), (top - bottom) * own, left + (wide * part) / parts, line + (high - top) * k, wide / parts + (part < parts - 1 ? 0.7 : reach), (top - bottom) * k);
   };
   const slice = (sizes, a, low1, high1, part, parts) => lay(sizes, CROWN, a, Math.max(low1, least), high1, part, parts);
   /** The ragged edge of the light. Its foot lies at the height foot0 on the left and foot1 on the right, and the picture leans with it: so every leaf stays whole. */
@@ -491,13 +532,13 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
     const u = ((start % TILE.wide) + TILE.wide) % TILE.wide;
     const [edge, ground] = [line + (high - HIGH) * k, line + (high - sunk) * k];
     ctx.save();
-    if (Math.max(foot0, foot1) + BAND.high > HIGH || Math.min(foot0, foot1) < sunk) { ctx.beginPath(); ctx.rect(sx - 50, edge, wide + 100, ground - edge); ctx.clip(); }
+    if (Math.max(foot0, foot1) + BAND.high > HIGH || Math.min(foot0, foot1) < sunk) { ctx.beginPath(); ctx.rect(left - 50, edge, wide + 100, ground - edge); ctx.clip(); }
     ctx.globalAlpha = a;
-    ctx.transform(1, lean, 0, 1, 0, -lean * sx);
-    ctx.drawImage(picture, u * own, 0, Math.max(0.5, spread * own), BAND.high * own, sx, line + (high - foot0 - BAND.high) * k, wide + 0.7, BAND.high * k);
+    ctx.transform(1, lean, 0, 1, 0, -lean * left);
+    ctx.drawImage(picture, u * own, 0, Math.max(0.5, spread * own), BAND.high * own, left, line + (high - foot0 - BAND.high) * k, wide + reach, BAND.high * k);
     ctx.restore();
   };
-  const along = clamp(((one + other) / 2 - wall.u) / wall.long);
+  const along = clamp((one + other) / 2 / wall.long);
   const [nx, nz] = wall.round ? wall.round[0].map((value, i) => mix(value, wall.round[1][i], along)) : [wall.nx, wall.nz];
   const fringes = [];
   for (const { mood, share, shade, dim, light, dimEdge, lightEdge, dimFringe, lightFringe } of sets) {
@@ -505,7 +546,7 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
     const sun = nx * mood.to[0] + nz * mood.to[1];
     const strong = lit * clamp(sun * 1.7);
     const [weak, full] = [s2(strong / 0.3), s2((strong - 0.24) / 0.5)];
-    const [dark0, dark1] = weak > 0.003 ? [sx, sx + wide].map((at) => { const [px, pz] = placeAt(at); return HIGH - freeTowards(px + wall.nx * 0.05, pz + wall.nz * 0.05, mood.to) * (low ?? mood.low); }) : [HIGH + 9, HIGH + 9]; // up to here it lies in the shadow of the next hedge
+    const [dark0, dark1] = weak > 0.003 ? [one, other].map((metres) => HIGH - freeAt(wall, metres, mood.to) * (low ?? mood.low)) : [HIGH + 9, HIGH + 9]; // up to here it lies in the shadow of the next hedge
     const highest1 = Math.max(dark0, dark1);
     slice(shade, share, 0, weak * share > 0.995 ? Math.min(CROWN, highest1 + BAND.sure + 0.03) : CROWN);
     const lifted = rim > 0 && sun < 0.35 ? clamp(1.7 * rim * (0.6 - sun)) : 0; // light along the upper edge of a wall that lies in the shade
@@ -536,8 +577,8 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
       soft.addColorStop(1, tone);
       ctx.fillStyle = soft;
     } else ctx.fillStyle = tone;
-    const [left, right] = [Math.round(sx), Math.round(sx + wide)]; // whole pixels and no overlap: this layer is clear, twice would be a dark line
-    ctx.fillRect(left, Math.max(-20, top), right - left, Math.min(H + 20, foot) - Math.max(-20, top));
+    const [first, last] = [Math.round(left), Math.round(right)]; // whole pixels and no overlap, even at a corner: this layer is clear, twice would be a dark line
+    ctx.fillRect(first, Math.max(-20, top), last - first, Math.min(H + 20, foot) - Math.max(-20, top));
   }
   if (crown) for (const [sizes, a, part, parts] of fringes) lay(sizes, CROWN, a, HIGH - FRINGE.under, CROWN, part, parts);
 }
@@ -551,11 +592,12 @@ function hedges(ctx, see, lines, { near = 0.1, far = 1e6, moods, plans, ...optio
   const above = see.at[1] > HIGH + 0.02;
   const walls = (more, least = 0) => {
     const given = { ...options, sets, main: moods[0][0], air: mixTone(moods, 'haze'), ...more };
-    for (const [sx, wide, hits] of lines) {
+    for (const [n, [sx, wide, hits]] of lines.entries()) {
       for (const { deep, wall } of hits) {
         if (deep < near || deep >= far || see.f / deep <= least) continue;
         const count = columnsOf(see, sx, wide, wall);
-        for (let i = 0; i < count; i++) piece(ctx, see, sx + (i * wide) / count, wide / count, wall, given);
+        const drawn = lines[n + 1]?.[2].some((hit) => hit.wall === wall && hit.deep >= far); // behind you or the flowers this wall is finished already, a leaf reaching over it would stay there as a bright line
+        for (let i = 0; i < count; i++) piece(ctx, see, sx + (i * wide) / count, sx + ((i + 1) * wide) / count, wall, given, drawn && i === count - 1 ? 0 : 0.7);
       }
     }
     ctx.globalAlpha = 1;
