@@ -19,8 +19,9 @@ from PIL import ImageFont
 
 W, H = 1920, 1080
 GOLD, INK = '#F2B632', '#17142B'  # the gold of the channel, and the night blue of the word on it
-SIDE, CORNER = 10, 12  # px: gold left and right of the word (a space is 16 wide), radius
-TOP, BOTTOM = 0.88, 0.31  # gold above and below the baseline, in parts of the font size
+STRENGTH = 0.8  # how much the gold covers the picture. Full gold was too loud (Jakob, 26.12.2026: „eine Spur dezenter“)
+SIDE, CORNER = 8, 12  # px: gold left and right of the word (a space is 16 wide), radius
+TOP, BOTTOM = 0.84, 0.27  # gold above and below the baseline, in parts of the font size
 SHORTEST = 0.1  # s: "a" and "of" would only flash otherwise
 PAUSE = 0.35  # s: up to here the gold waits on the word for the next one
 
@@ -146,10 +147,10 @@ def gild(subtitles, words):
             if on < off:
                 shape = box(x0 - SIDE, base - TOP * font.em, x1 + SIDE, base + BOTTOM * font.em, CORNER)
                 soft = f'\\fad({come if on - start < 0.05 else 0},{go if end - off < 0.05 else 0})'
-                gold.append(f'Dialogue: 0,{clock(on)},{clock(off)},{name},,0,0,0,,{{\\an7\\pos(0,0)\\bord0\\shad0\\1c{colour(GOLD)}{soft}\\p1}}{shape}')
+                gold.append(f'Dialogue: 0,{clock(on)},{clock(off)},{name},,0,0,0,,{{\\an7\\pos(0,0)\\bord0\\shad0\\1c{colour(GOLD)}\\1a&H{round(255 * (1 - STRENGTH)):02X}&{soft}\\p1}}{shape}')
             a, b = round((on - start) * 1000), round((off - start) * 1000)
             plain = f'\\1c&H{style["PrimaryColour"][-6:]}&\\3c&H{style["OutlineColour"][-6:]}&\\3a&H{style["OutlineColour"][2:4]}&\\bord{style["Outline"]}'
-            dark = f'\\1c{colour(INK)}\\3c{colour(INK)}\\3a&H00&\\bord1'
+            dark = f'\\1c{colour(INK)}\\3c{colour(INK)}\\3a&H00&\\bord0.5'
             parts.append(f'{{{plain}\\t({a},{a + 1},{dark})\\t({b},{b + 1},{plain})}}{word}' if a > 0 else f'{{{dark}\\t({b},{b + 1},{plain})}}{word}')
         out += [*gold, f'Dialogue: 1,{begin.strip()},{finish.strip()},{name},{actor},{left},{right},{bottom},{effect},{tags}{" ".join(parts)}']
 
