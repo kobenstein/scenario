@@ -1,6 +1,6 @@
 # Film 123 · Stand (26.12.2026)
 
-Fertig animiert, vertont und gemischt. Laufzeit 19:37 (1.177,05 s, 35.312 Bilder bei 30 fps).
+Fertig, hochgeladen (https://youtu.be/D3zu9Y29Qcw), online ab 26.12.2026, 17:00 Wien. Laufzeit 19:37 (1.177,05 s, 35.312 Bilder bei 30 fps).
 
 - **Animation:** Grundgerüst, Bausatz und alle elf Teile (Hook, Teil 1 bis 10) mit Opus 5.6 max geschrieben. Nachweis in `../modell-nachweis.json`.
 - **Kritik:** letzte Noten je Teil am Ende von `motion-kritik.md`, kein Muss offen.
