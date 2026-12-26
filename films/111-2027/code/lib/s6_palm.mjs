@@ -24,10 +24,10 @@ export function farPlane(c, x, y, r, gold = 0, a = 1) {
 
 // ── the great lever ──
 /** Where its foot stands, how much larger it is than in station 5, how far its board looks to our left */
-const GREAT = { at: [1.55, 0, 4.6], size: 1.15, turn: 0.95 };
+const GREAT = { at: [1.55, 0, 4.6], size: 1.05, turn: 0.95 };
 const STANDS = leverAt([0, 0], GREAT.turn);
-/** We look up to it from the ground, over your hand */
-const lookUp = (rise) => eye({ at: [0, 0.6, 0.2 * rise], pitch: 0.22, f: 1100, cx: 960, cy: 738, near: 0.3 });
+/** We look up to it from the ground, over your hand. Its three words stand between the upper edge and the subtitles */
+const lookUp = (rise) => eye({ at: [0, 0.6, 0.2 * rise], pitch: 0.22, f: 1100, cx: 960, cy: 652, near: 0.3 });
 /** The second at which copper meets copper, and what is left of the blow at time t, 1 … 0 */
 const meets = (p) => p.kyle + 0.2;
 const blow = (t, p) => (t < meets(p) ? 0 : Math.exp(-7 * (t - meets(p))));
