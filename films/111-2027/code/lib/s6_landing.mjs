@@ -319,8 +319,8 @@ function fromAbove(ctx, t, p) {
     yourLight(ctx, x, y, r, warm, flash);
     inside(closes, () => room(ctx, warm >= 1));
   } else room(ctx);
-  // the light runs from your ring to the middle and lies on you
-  if (warm > 0 && warm < 1) inside(r, () => lightOver(ctx, 'golden light in your ring', (c) => room(c, true), ringOfLight(x, y, r * (1 - 1.35 * warm), 1.5 * r, 0.35 * r)));
+  // the light runs from your ring to the middle and lies on you. It begins outside, so that nothing is lit before it is there
+  if (warm > 0 && warm < 1) inside(r, () => lightOver(ctx, 'golden light in your ring', (c) => room(c, true), ringOfLight(x, y, r * mix(1.36, -0.35, warm), 2.4 * r, 0.35 * r)));
   rimOfLight(ctx, x, y, r, { wide: 9 + 2 * rise + 5 * flash });
   if (outside) stack((c) => theirYears(c, see, t, p, gold));
 }
@@ -386,11 +386,16 @@ function clockOf(i, t, p) {
   return Math.min(t, rest) + (1 - Math.exp(-2.2 * Math.max(0, t - rest))) / 2.2 + dark;
 }
 const FINS = ['#f6cf62', '#8fe6ff', '#c9b6ff'];
+/** How much of its side a plane shows us, 0 = it points straight at us. From there one sees no window, so there is no light from them either */
+function sideOf(see, { at, heading }) {
+  const [dx, dz] = [see.at[0] - at[0], see.at[2] - at[2]];
+  return s2(lin(0.1, 0.36, Math.abs(Math.cos(heading) * dz - Math.sin(heading) * dx) / (Math.hypot(dx, dz) || 1)));
+}
 function drawPlane(ctx, see, i, t, p, flight) {
   const where = place({ at: flight.at, heading: flight.heading, climb: flight.climb, bank: flight.bank, size: DOWN.size });
   ctx.save();
   ctx.imageSmoothingQuality = 'medium';
-  plane(ctx, see, where, { t: clockOf(i, t, p), lit: (0.35 + 0.65 * s2(lin(0, 0.7, flight.since))) * (1 - 0.7 * flight.stands), fin: FINS[i % 3] });
+  plane(ctx, see, where, { t: clockOf(i, t, p), lit: (0.35 + 0.65 * s2(lin(0, 0.7, flight.since))) * (1 - 0.7 * flight.stands) * sideOf(see, flight), fin: FINS[i % 3] });
   ctx.restore();
   return where;
 }

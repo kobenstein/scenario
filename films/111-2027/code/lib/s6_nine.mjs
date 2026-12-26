@@ -66,7 +66,7 @@ export function axisOf(at, open, angle) {
 export function askew(ctx, see, { at, r, up, round = 2.4 }, t, { lit = 1, fresh = 0, gold = 0, a = 1 } = {}) {
   const middle = see(at);
   if (middle[3] < 2 || a <= 0) return;
-  const u = unit(cross(up, Math.abs(up[2]) > 0.95 ? [1, 0, 0] : [0, 0, 1]));
+  const u = unit(cross(up, [1, 0, 0])); // no ring ever turns its axis to the side, so the light on it never jumps
   const v = cross(up, u);
   const point = (radius, angle, low = 0) => see([0, 1, 2].map((i) => at[i] + radius * (u[i] * Math.cos(angle) + v[i] * Math.sin(angle)) - low * up[i]));
   const line = (radius, low = 0, count = 84) => Array.from({ length: count }, (_, i) => point(radius, (i / count) * TURN, low));
