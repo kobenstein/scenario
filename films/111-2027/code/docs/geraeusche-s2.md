@@ -146,7 +146,8 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.41 · star | +0.08 | 6:17.37 | Das Schild dreht sich zu uns und hängt still | Mitte | 0,5 |
 | 2.42 · real * | -0.05 | 6:18.32 | Acht gepolsterte Arme gehen weit auf, Gelenke, Leder | rundherum | 0,4 |
 | 2.42 · just | -0.03 | 6:19.21 | Das Schild dreht sich um, die Ketten schlagen aneinander | Mitte | 0,6 |
-| 2.43 · Where | -0.50 | 6:20.39 | Alles geht aus bis auf den Ring; das Schild fährt an seinen Ketten nach oben | Mitte nach oben | 0,6 |
+| 2.42 · small | -0.16 | 6:19.49 | Die acht Arme schließen sich eng um das Schild, schwer und weich, und wippen einmal nach | rundherum zur Mitte | 0,5 |
+| 2.43 · Where | -0.50 | 6:20.39 | Alles geht aus bis auf den Ring, die Arme lassen los, das Schild fährt an seinen Ketten nach oben | Mitte nach oben | 0,6 |
 | 2.43 · Where | +0.06 | 6:20.95 | Eine Taschenlampe klickt an: ein kleiner Laden, Holz, Schrauben in Kisten | Mitte, nah | 0,3 |
 | 2.43 · do | +0.00 | 6:21.73 | Im größten Fach nur etwas Sternenstaub, er rieselt, und eine Spinne lässt sich herunter | Mitte | 1,0 |
 | 2.43 · star * | -0.05 | 6:22.01 | Das Licht springt auf das Schild darüber: STARS. Ein Kettenglied tickt nach | oben Mitte | 0,3 |

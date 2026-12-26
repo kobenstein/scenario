@@ -84,10 +84,12 @@ export function sign(ctx, to, angle, { x = 0, y = BOARD.y, from = 1.74, size = 1
 }
 
 // ── the cradle ──
-/** How far arm i holds its pad towards the middle, in metres. They breathe one after the other; when the voice says "real" they all open wide */
+/** How far arm i holds its pad towards the middle, in metres. They breathe one after the other. When the voice says "real" they all open wide, and with "small" they close in as if what they wait for were no larger than the sign */
 function reachOf(i, t, q) {
-  const wide = smooth(q.real - 0.05, q.real + 0.22, t) * (1 - smooth(q.just, q.small + 0.1, t));
-  return mix(0.27 + 0.085 * Math.sin(1.9 * t - (i * TURN) / PADS), 0.12, wide);
+  const wide = smooth(q.real - 0.05, q.real + 0.22, t);
+  const near = smooth(q.small - 0.16, q.small + 0.26, t);
+  const swing = t > q.small + 0.26 ? 0.022 * Math.exp(-5 * (t - q.small - 0.26)) * Math.sin(17 * (t - q.small - 0.26)) : 0; // they are heavy
+  return mix(mix(0.27 + 0.085 * Math.sin(1.9 * t - (i * TURN) / PADS), 0.1, wide), 0.52, near) - swing;
 }
 /** One arm with its padded end, seen from the front, drawn outwards from the middle along x. turned = where it sits on the ring, so that its light comes from above on the left */
 function arm(c, reach, turned, glow) {
