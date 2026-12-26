@@ -1,6 +1,9 @@
 """Cue list -> one track of sound effects.   usage: python3 render.py hook.json out.wav [report.json]
 
-A cue: {"id", anchor ("at" or "word" + "line", "dt"), "play": instrument in synth.py, "with": its parameters, "db", "pan", "room", "material", "see"}
+A sheet covers one part of the film: "from" = second of the film at which its track starts (0), "length" in s, "out" = seconds in which everything dies away at its end (.03).
+Its "presets" are sounds that come back: a cue with "use": "lamp" takes everything from there that it does not say itself.
+
+A cue: {"id", anchor ("on": "1.02 years -.1", or "at" or "word" + "line", "dt"), "play": instrument in synth.py, "with": its parameters, "db", "pan", "room", "material", "see"}
   db      loudest 100 ms against the speaking voice (weighted loudness); nothing is lowered under the voice here, mix_hook.py does that
   room    reverberation of the place, "wet" = dB added to its usual share · "fade": [in, out] in seconds for the sound of a place
   hits    several contacts in one cue: offsets in s, or {"n", "dur", "ease", "jitter"}; "last" = parameters of the last one, "gain" = dB of each,
@@ -56,15 +59,28 @@ def tidy(x, fade):
     return x
 
 
+def whole(cues, presets):
+    """Cues with everything their preset adds; a cue without a name is called after its anchor and its sound."""
+    seen = {}
+    for cue in cues:
+        base = presets[cue['use']] if 'use' in cue else {}
+        cue = {**base, **cue, 'with': {**base.get('with', {}), **cue.get('with', {})}}
+        name = cue.get('id') or f"{cue['on']} {cue.get('use', cue['play'])}"
+        seen[name] = seen.get(name, 0) + 1
+        yield {**cue, 'id': name if seen[name] == 1 else f'{name} {seen[name]}'}
+
+
 def render(sheet, text):
-    n = int(round(sheet['length'] * SR))
+    n, begin = int(round(sheet['length'] * SR)), sheet.get('from', 0)
     dry, halls, report = np.zeros((n, 2)), {}, []
-    for cue in sheet['cues']:
+    for cue in whole(sheet['cues'], sheet.get('presets', {})):
         rng = np.random.default_rng([sheet['seed'], zlib.crc32(cue['id'].encode())])
         x = tidy(play(rng, cue), cue.get('fade', (.0004, .02)))
         x *= synth.db(VOICE + cue['db'] - lufs(windows(weighted(x)).max()))
         t = text.at(cue)
-        i = int(round(t * SR))
+        i = int(round((t - begin) * SR))
+        if i > n or i + len(x) < 0:
+            raise SystemExit(f"{cue['id']} lies outside of this sheet")
         a, b = max(0, -i), min(len(x), n - i)
         dry[i + a:i + b] += x[a:b]
         if 'room' in cue:
@@ -75,7 +91,7 @@ def render(sheet, text):
                        'top_ms': int(10 * np.argmax(windows(x, .03))), 'length': round(len(x) / SR, 2), 'peak_db': round(20 * np.log10(level.max()), 1), 'lufs': round(VOICE + cue['db'], 1)})
     for name, sent in halls.items():
         dry += synth.reverb(sent, synth.impulse_response(np.random.default_rng([sheet['seed'], zlib.crc32(name.encode())]), name))
-    return tidy(dry, (.002, .03)), report
+    return tidy(dry, (.002, sheet.get('out', .03))), report
 
 
 if __name__ == '__main__':
