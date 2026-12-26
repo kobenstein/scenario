@@ -60,8 +60,9 @@ function valve(c, x, y, letter) {
   letterWheel(c, x, y, 100, letter, 0, { plate: PLATE });
 }
 const one = (letter, density) => art(`valve ${letter} ${density}`, 310, 260, (c) => valve(c, 155, 130, letter), density);
+/** Twenty wheels in one picture. They are put together from finished ones: painted one by one, each of them holds 30 MB until the frame is done, and sixteen strips in one frame were 10 GB */
 const strip = (variant, density) => art(`strip of valves ${variant} ${density}`, 310, ROWS * UP * 100, (c) => {
-  for (let row = LOW; row <= HIGH; row++) valve(c, 155, (HIGH - row + 0.5) * UP * 100, letterAt(variant, row));
+  for (let row = LOW; row <= HIGH; row++) c.drawImage(one(letterAt(variant, row), density), 0, (HIGH - row + 0.5) * UP * 100 - 130, 310, 260);
 }, density);
 
 /**
