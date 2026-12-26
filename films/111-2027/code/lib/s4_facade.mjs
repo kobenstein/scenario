@@ -4,9 +4,9 @@ import { art, clamp, form, H, halo, limb, mix, mixHex, plate, prng, rgba, s2, sh
 import { turbine } from './machine.mjs';
 
 /** The slot with its counter: middle, half its width, height of the table and of its upper edge, depth of the table towards us and to the inside, and where its lamp hangs */
-export const SLOT = { x: 4.6, half: 0.95, low: 1, high: 1.66, out: 0.5, back: 0.42, lamp: 0.36 };
-/** The gate: middle, half its width, height of its doors, of the field above them, and the disc in that field */
-export const GATE = { x: -4.4, half: 1.6, door: 3.3, top: 5.1, disc: 4.22, r: 0.76 };
+export const SLOT = { x: 4, half: 0.86, low: 1, high: 1.61, out: 0.5, back: 0.42, lamp: 0.37 };
+/** The gate: middle, half its width, height of its doors, of the field above them, the disc in that field, and the lines of its sign */
+export const GATE = { x: -3.95, half: 1.5, door: 3.05, top: 4.7, disc: 3.88, r: 0.69, sign: [5.42, 5.03] };
 export const STONE = { base: '#1c4c50', lit: '#8ccfbf', dark: '#071f29', line: '#06191f' };
 export const BRASS = { base: '#c08a3a', lit: '#ffe3a0', dark: '#5a3517' };
 export const GOLD = '#ffdf93';
@@ -54,7 +54,7 @@ const columnPicture = () => art('half column of the insurance', 1.5 * PX, HIGH *
   for (let n = 1; n < 6; n++) { const x = w * (0.1 + 0.8 * (0.5 - 0.5 * Math.cos((Math.PI * n) / 6))); form(c, (q) => q.rect(x - 4, 0, 8, h - 0.95 * PX), rgba(STONE.dark, 0.6), sh(x + 4, 0, x - 1, 0, '#8ccfbf', 0.6)); }
   for (const [y, out, high] of [[0.95, 0.06, 0.16], [0.79, 0, 0.79]]) form(c, (q) => q.rect(out * w, h - y * PX, (1 - 2 * out) * w, high * PX), '#2a6663', sh(0, 0, 0.35 * w, 0, '#bdf0dd', 0.85), sh(w, 0, 0.45 * w, 0, STONE.dark, 0.95), sh(0, h - y * PX + high * PX, 0, h - y * PX + 0.3 * high * PX, STONE.dark, 0.5));
 }, 1);
-const COLUMNS = [-8.3, 0.1, 8.2];
+const COLUMNS = [-7.75, 0.2, 7.8];
 
 /** Floor and wall without the gate and the counter */
 export function bareHall(ctx, see) {
@@ -139,13 +139,13 @@ export function gate(ctx, see, t, { open = 0, turn = 0, lit = 1, easy = Infinity
   if (t <= easy - 0.2 || gone >= 1) return;
   const size = 0.94 * k;
   const say = { align: 'center', color: '#e4fbff' };
-  const [sx, sy] = at(0, 5.92);
+  const [sx, sy] = at(0, GATE.sign[0]);
   ctx.save();
   ctx.globalAlpha *= 1 - gone;
   halo(ctx, sx, sy - 0.35 * size, 3.1 * k, '#37bde0', 0.45 * clamp((t - easy) / 0.5), { flat: 0.42, grain: 0.25 });
   words(ctx, t, [{ w: 'EASY', t: easy }, { w: 'YES', t: yes }], sx, sy, { ...say, size });
   const small = 0.33 * size;
-  words(ctx, t, [{ w: 'MACHINE', t: machine }], sx, at(0, 5.49)[1], { ...say, size: small, font: 'sans', weight: 800, sp: 0.16 * small, color: '#8fe6ff' });
+  words(ctx, t, [{ w: 'MACHINE', t: machine }], sx, at(0, GATE.sign[1])[1], { ...say, size: small, font: 'sans', weight: 800, sp: 0.16 * small, color: '#8fe6ff' });
   ctx.restore();
 }
 
@@ -156,7 +156,7 @@ export function deskLamp(ctx, see, warm = 1) {
   const k = see([x, low, 0])[2];
   const [lx, ly] = see([x + lamp, high, 0]);
   const [mx, my] = see([x, low, 0.5 * back]);
-  if (warm > 0) form(ctx, [[lx - 0.1 * k, ly + 0.05 * k], [lx + 0.06 * k, ly + 0.1 * k], [mx + 0.5 * k, my], [mx - 0.5 * k, my]], null, sh(lx, ly, mix(lx, mx, 1.05), mix(ly, my, 1.05), '#ffcf86', 0.36 * warm));
+  if (warm > 0) for (const wide of [0.3, 0.42, 0.54, 0.66]) form(ctx, [[lx - 0.1 * k, ly + 0.05 * k], [lx + 0.06 * k, ly + 0.1 * k], [mx + wide * k, my], [mx - wide * k, my]], null, sh(lx, ly, mix(lx, mx, 1.05), mix(ly, my, 1.05), '#ffcf86', 0.12 * warm)); // four cones, one in the other, so that the light has no hard edge
   ctx.save();
   ctx.translate(lx, ly + 0.02 * k);
   ctx.rotate(0.5);
@@ -195,8 +195,8 @@ export function darkAbove(ctx, see, veil, frame = null) {
   const [from, to, up] = frame ?? [box[0], box[0] + box[2], box[1]];
   form(ctx, (c) => c.rect(from - 20, up - 20, to - from + 40, my - up + 40), null, sh(0, box[1] + 0.22 * k, 0, my - 0.02 * k, '#0b0823', veil));
 }
-/** All of it for the closed slot. body(c), table(c), hands(c) paint the woman, what lies on the table, and her hands · warm 0..1 = the lamp · veil 0..1 = how dark it is above her hands */
-export function insideSlot(ctx, see, { body, table, hands, warm = 1, veil = 0.5 } = {}) {
+/** All of it for the closed slot. body(c), upper(c), sheet(c), lower(c) paint the woman, her upper arms, what lies on the table, and her forearms with the hands · warm 0..1 = the lamp · veil 0..1 = how dark it is above her hands */
+export function insideSlot(ctx, see, { body, upper, sheet, lower, warm = 1, veil = 0.5 } = {}) {
   const { x, half, low, high } = SLOT;
   const [bx, by, bw, bh] = slab(see, x - half, low, x + half, high);
   ctx.save();
@@ -204,12 +204,13 @@ export function insideSlot(ctx, see, { body, table, hands, warm = 1, veil = 0.5 
   ctx.rect(bx, by, bw, bh + 1);
   ctx.clip();
   darkRoom(ctx, see, { warm });
-  body?.(ctx);
-  darkAbove(ctx, see, veil);
-  herTable(ctx, see, { warm });
-  table?.(ctx);
-  hands?.(ctx);
   deskLamp(ctx, see, warm);
+  body?.(ctx);
+  herTable(ctx, see, { warm });
+  upper?.(ctx);
+  darkAbove(ctx, see, veil);
+  sheet?.(ctx);
+  lower?.(ctx);
   ctx.restore();
 }
 /** The pane in front of it with its gap. type(c, k) writes on the glass */
@@ -221,7 +222,7 @@ export function pane(ctx, see, { type = null } = {}) {
   ctx.beginPath();
   ctx.rect(bx, by, bw, bh);
   ctx.clip();
-  for (const [from, wide, a] of [[0.06, 0.09, 0.1], [0.175, 0.03, 0.12], [0.74, 0.11, 0.07]]) form(ctx, [[bx + from * bw, by + bh], [bx + (from + wide) * bw, by + bh], [bx + (from + wide) * bw + 0.62 * bh, by], [bx + from * bw + 0.62 * bh, by]], rgba('#c9f3e8', a));
+  for (const [from, wide, a] of [[-0.12, 0.07, 0.11], [-0.032, 0.022, 0.13], [0.8, 0.05, 0.08]]) form(ctx, [[bx + from * bw, by + bh], [bx + (from + wide) * bw, by + bh], [bx + (from + wide) * bw + 0.62 * bh, by], [bx + from * bw + 0.62 * bh, by]], rgba('#c9f3e8', a));
   type?.(ctx, k);
   ctx.restore();
   form(ctx, (c) => c.rect(bx, by + bh - 0.009 * k, bw, 0.018 * k), BRASS.base, sh(0, by + bh - 0.012 * k, 0, by + bh + 0.004 * k, BRASS.lit, 0.9), sh(0, by + bh + 0.012 * k, 0, by + bh, BRASS.dark, 0.7));

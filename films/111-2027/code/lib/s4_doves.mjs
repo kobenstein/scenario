@@ -153,7 +153,7 @@ function cabin(ctx, see, t, p, { woman = true } = {}) {
   const table = (share, less = 0.4) => (angle) => onGlass(see, angle, share, less);
   form(ctx, flat([...arc(FRONT - 0.74, FRONT + 0.74, 24, table(DESK / 11.4)), ...arc(FRONT + 0.74, FRONT - 0.74, 24, table(-0.02))]), '#141a58', sh(0, feet[1] - DESK * feet[2] - 1, 0, feet[1], '#4b63c4', 0.6));
   form(ctx, flat([...arc(FRONT - 0.75, FRONT + 0.75, 24, table(DESK / 11.4 + 0.012, 0.9)), ...arc(FRONT + 0.75, FRONT - 0.75, 24, table(DESK / 11.4 - 0.012, 0.3))]), '#7f97ea', sh(W + 60, 0, 700, 0, '#fff0cc', 0.85));
-  if (woman) clerk(ctx, feet[0], feet[1], KEEPER.tall * feet[2], t, { ...she, part: 'hands' });
+  if (woman) clerk(ctx, feet[0], feet[1], KEEPER.tall * feet[2], t, { ...she, part: 'arms' });
   piles(ctx, see, t, p);
   ctx.restore();
   for (let j = -4; j <= 4; j++) { // the frames of the glass
@@ -342,18 +342,25 @@ export const upTheTower = {
     land(ctx, see, horizon);
     form(ctx, (c) => c.rect(-20, horizon - 1, W + 40, H), rgba(NIGHT, 0.8 * (1 - day)));
     relayPicture(ctx, t, old, { back: { sky: false, land: 1 - smooth(0, 0.4, u) }, front: false });
-    const page = snapshot('the tower at first light', (c) => { // it stands there as a dark shape before the light reaches it
+    const stands = (c) => {
       tower(c, see, t, { people: 0, lit: 0.2, light: ['#ffd49a', 1] });
       cabin(c, see, t, p);
       gallery(c, see);
-      c.globalCompositeOperation = 'source-atop';
-      c.fillStyle = rgba(NIGHT, 0.94 * (1 - day));
-      c.fillRect(0, 0, W, H);
-    });
-    ctx.save();
-    ctx.globalAlpha *= smooth(0.02, 0.2, u);
-    ctx.drawImage(page, 0, 0, W, H);
-    ctx.restore();
+    };
+    const settled = smooth(0.78, 0.97, u); // the glow of its lamp looks different on an empty page, so at the end it changes over to the picture itself
+    if (settled > 0) stands(ctx);
+    if (settled < 1) {
+      const page = snapshot('the tower at first light', (c) => { // it stands there as a dark shape before the light reaches it
+        stands(c);
+        c.globalCompositeOperation = 'source-atop';
+        c.fillStyle = rgba(NIGHT, 0.94 * (1 - day));
+        c.fillRect(0, 0, W, H);
+      });
+      ctx.save();
+      ctx.globalAlpha *= smooth(0.02, 0.2, u) * (1 - settled);
+      ctx.drawImage(page, 0, 0, W, H);
+      ctx.restore();
+    }
     const risen = see.at[1] - dovesCamera(p.start - 0.3, p).at[1];
     relayPicture(ctx, t, old, { back: false, sunk: [50 * risen, 230 * risen] });
   },
