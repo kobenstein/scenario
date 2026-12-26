@@ -70,14 +70,14 @@ function wood(ctx, see, light, edge, room) {
 }
 /** A thing on the wood that stands upright: its shadow as an outline of points [x, y, z] */
 const throws = (ctx, see, points, a) => form(ctx, (c) => blob(c, points.map((point) => see(cast(point))), { k: 0.3 }), rgba('#1d1650', a));
-/** A mug, as far away as a cooling tower, and its steam */
-function mug(ctx, see, t, light) {
+/** A mug, as far away as a cooling tower, and its steam before the room behind it */
+function mug(ctx, see, t, light, steam) {
   const [x, z] = [-55, 150];
   if (!ahead(see, x, z)) return;
   const [mx, my, mk] = see([x, 0, z]);
   const [, ty] = see([x, 10.5, z]);
   form(ctx, [[-3, 0, 4], [-3, 10, 4], [3, 10, -4], [3, 0, -4]].map(([dx, y, dz]) => see(cast([x + dx, y, z + dz]))), rgba('#1d1650', 0.55 * light));
-  for (let i = 0; i < 9; i++) {
+  if (steam) for (let i = 0; i < 9; i++) {
     const rise = (0.13 * t + i / 9) % 1;
     halo(ctx, mx + 10 * Math.sin(1.1 * t + 5 * rise) * rise + 26 * rise, ty - 8 - 210 * rise, 22 + 54 * rise, '#b9a8e6', 0.3 * smooth(0, 0.16, rise) * (1 - rise) ** 1.3, { op: 'source-over', grain: 0.08 });
   }
@@ -151,7 +151,7 @@ export function deskPicture(ctx, t, s, { see, lamp = LAMP, room = 1, haze = 1 } 
   const light = smooth(q.lamp, q.lamp + 0.26, t) * lamp.light;
   wood(ctx, from, light, edge, room);
   if (edge < H + 50) {
-    mug(ctx, from, t, light);
+    mug(ctx, from, t, light, room > 0);
     books(ctx, from, light);
     sheets(ctx, from, light);
     pencil(ctx, from, light);

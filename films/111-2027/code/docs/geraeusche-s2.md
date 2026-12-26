@@ -133,12 +133,13 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.39 · from | +0.02 | 6:05.01 | Wir sinken ins Gras und schauen hoch: Halme rascheln dicht an den Ohren, Grillen | überall, nah | 0,9 |
 | 2.39 · the | -0.25 | 6:05.58 | Zwei genau gleiche weiche Töne nebeneinander; das Gras bleibt unter uns, wir steigen zwischen ihnen hoch | links und rechts | 3,6 |
 | 2.39 · like | +0.00 | 6:08.51 | Rechts raschelt das Blatt Papier, ein einziges Mal | rechts | 0,5 |
-| 2.40 · You | -0.56 | 6:09.95 | Das Blatt rutscht über die Kante des Rings, wir fallen durch dein Dach, es segelt draußen am Fenster vorbei, herein und auf den Stapel (6:11.1) | oben rechts nach Mitte | 1,3 |
-| 2.40 · every * | +0.10 | 6:11.16 | Siebenmal der Stift, jedes Mal kürzer (0,22 bis 0,12 s), jedes Mal fliegt ein Blatt zum Fenster hinaus | Mitte unten, nah | 1,7 |
+| 2.40 · You | -0.56 | 6:09.95 | Das Blatt rutscht vom Ring, wir schauen ihm nach, dein Schreibtisch kommt hoch: ein Zimmer bei Nacht, das Blatt legt sich auf den Stapel (6:11.0) | oben rechts nach Mitte unten | 1,1 |
+| 2.40 · every * | +0.10 | 6:11.16 | Die erste Unterschrift ist ganz nah: eine Feder auf Papier, jeder Zug zu hören, das Blatt hebt ab | Mitte, sehr nah | 0,3 |
+| 2.40 · one | -0.04 | 6:11.47 | Wir schauen hoch. Noch sechsmal der Stift, jedes Mal kürzer und leiser (bis 0,12 s), jedes Mal fliegt ein Blatt zum Fenster hinaus | Mitte unten, weiter weg | 1,4 |
 | 2.40 · one | +0.17 | 6:11.68 | Auf jede Unterschrift setzt draußen ein Flugzeug auf: zwei Reifen, sehr fern (6:11.68, 6:12.00, 6:12.26, 6:12.51, 6:12.75, 6:12.97, 6:13.18) | Fenster | 1,9 |
 | 2.40 · and | +0.15 | 6:13.39 | Der Tisch ist leer, die Nacht ist still, oben zieht noch ein einziger Motor | oben | 1,6 |
-| 2.40 · come | +0.01 | 6:15.49 | Zum Fenster hinaus und hinauf, ihm entgegen | Mitte nach oben | 1,5 |
-| 2.41 · waiting | +0.20 | 6:16.94 | Eine offene Luke im Flugzeug: kalter Wind, ein großer Laderaum, Ketten | Mitte | 2,0 |
+| 2.40 · come | -0.23 | 6:15.25 | Zum Fenster hinaus und hinauf, von unten vor seine Nase: Der einzelne Motor wird groß, zwei weiche tiefe Triebwerke (am nächsten bei 6:16.7), der leuchtende Ring zieht unter uns weg | Mitte, dann rundherum | 1,6 |
+| 2.41 · waiting | +0.30 | 6:17.04 | Wir sind an seiner Seite, die Triebwerke bleiben unter uns: eine offene Luke, kalter Wind, ein großer Laderaum, Ketten | Mitte | 1,9 |
 | 2.41 · star | +0.08 | 6:17.37 | Das Schild dreht sich zu uns und hängt still | Mitte | 0,5 |
 | 2.42 · real * | -0.05 | 6:18.32 | Acht gepolsterte Arme gehen weit auf, Gelenke, Leder | rundherum | 0,4 |
 | 2.42 · just | -0.03 | 6:19.21 | Das Schild dreht sich um, die Ketten schlagen aneinander | Mitte | 0,6 |

@@ -1,6 +1,6 @@
 // The night over the runway, for every camera: from straight below (2.39: stars, two rings) up to high above the land, where the runway runs to the horizon between the two rings.
 // In metres, y up, z away from us, the ground is y = 0.
-import { art, clamp, form, H, halo, memo, mix, mixHex, P, prng, rgba, sh, soft, spline, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, halo, memo, mix, mixHex, P, prng, rgba, sh, soft, spline, trace, W } from '../../../../bausatz/index.mjs';
 import { eye, place } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { plane } from './plane.mjs';
@@ -229,6 +229,68 @@ export function rolls(ctx, see, x, up, climb, { a = 1, aside = 0 } = {}) {
 // ── the one that cannot come down ──
 /** Its ring: middle, radius, width and height of the band */
 export const LAST = { at: [165, 126, 1000], r: 95, w: 5.5, tall: 2.6 };
+const SMALLER = 6; // the light round the ring is painted this much smaller and out of focus
+const glowSheet = () => memo('light round the last ring', () => canvas(Math.ceil((W + 480) / SMALLER), Math.ceil((H + 480) / SMALLER)));
+/**
+ * Its ring as a solid hoop, for a camera that comes up to it and may be below, beside or above it, but always outside. We see exactly the sides of it that look at us.
+ * wake = the angle at which its plane is: the band is brightest just behind it · a 0..1 = how much of it is there
+ */
+export function greatRing(ctx, see, { at, r, w, tall }, { wake, a = 1 } = {}) {
+  if (a <= 0) return;
+  const inner = r - w;
+  const line = (radius, height, from, end) => Array.from({ length: 145 }, (_, i) => {
+    const angle = mix(from, end, i / 144);
+    return see([at[0] + radius * Math.cos(angle), at[1] + height, at[2] + radius * Math.sin(angle)]);
+  }).filter((point) => point[3] > 0.4);
+  const flat = (one, other, height, from = 0, end = TURN) => [...line(one, height, from, end), ...line(other, height, from, end).reverse()];
+  const wall = (radius, from, end) => [...line(radius, tall / 2, from, end), ...line(radius, -tall / 2, from, end).reverse()];
+  const [dx, up, dz] = see.at.map((value, i) => value - at[i]);
+  const [away, towards] = [Math.hypot(dx, dz), Math.atan2(dz, dx)];
+  const [left, right] = [Math.PI, 0].map((angle) => see([at[0] + r * Math.cos(angle), at[1], at[2] + r * Math.sin(angle)]));
+  const nearest = see([at[0] + r * Math.cos(towards), at[1], at[2] + r * Math.sin(towards)]);
+  ctx.save();
+  ctx.globalAlpha *= a;
+  const [picture, c] = glowSheet();
+  const size = w * Math.sqrt(nearest[2] * see(at)[2]); // its width in px, somewhere between its near and its far side
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  for (const [reach, strength] of [[0.4, 0.75], [1.5, 0.9]]) {
+    c.reset();
+    c.filter = `blur(${clamp((reach * size) / SMALLER, 1.2, 40)}px)`;
+    c.setTransform(1 / SMALLER, 0, 0, 1 / SMALLER, 240 / SMALLER, 240 / SMALLER);
+    c.fillStyle = '#1fa3d6';
+    c.beginPath();
+    trace(c, flat(r + 0.1 * w, inner - 0.1 * w, 0));
+    c.fill();
+    ctx.save();
+    ctx.globalAlpha *= strength;
+    ctx.drawImage(picture, -240, -240, picture.width * SMALLER, picture.height * SMALLER);
+    ctx.restore();
+  }
+  ctx.restore();
+  const shading = [
+    sh(right[0], right[1], mix(right[0], left[0], 0.75), left[1], P.c3, 0.75),
+    sh(mix(left[0], right[0], -0.16), left[1], mix(left[0], right[0], 0.5), right[1], P.c0, 0.9)]; // the light starts well outside the band: where it starts there is a hairline
+  const hidden = Math.acos(clamp(inner / away));
+  form(ctx, wall(inner, towards + hidden, towards + TURN - hidden), mixHex(P.c3, P.c2, 0.45), sh(right[0], right[1], left[0], left[1], P.c4, 0.4)); // its inside, on the far half
+  if (Math.abs(up) > tall / 2) {
+    const face = (Math.sign(up) * tall) / 2;
+    form(ctx, flat(r, inner, face), P.c2, ...shading);
+    if (wake !== undefined) { // many thin layers, so that it has no edges
+      ctx.fillStyle = rgba('#f2feff', 0.045);
+      for (let i = 0; i < 24; i++) {
+        ctx.beginPath();
+        trace(ctx, flat(r - 0.06 * w, inner + 0.2 * w, face, wake + 0.34 * (i / 24), wake + 0.36 + 1.5 * (1 - i / 24) ** 1.5));
+        ctx.fill();
+      }
+    }
+    form(ctx, flat(inner + 0.17 * w, inner, face), P.c0); // the inner edge is the brightest line
+    form(ctx, flat(r, r - 0.05 * w, face), rgba(mixHex(P.c2, P.c0, 0.8), 0.85));
+  }
+  const half = Math.acos(clamp(r / away));
+  form(ctx, wall(r, towards - half, towards + half), mixHex(P.c2, P.c3, 0.35), ...shading);
+  ctx.restore();
+}
 /** Where it flies: round and round. noon = when it is on the side that is nearest to us, there it flies to the left and shows us its left side */
 export function lastPlane(t, noon) {
   const angle = -Math.PI / 2 - 0.42 * (t - noon);

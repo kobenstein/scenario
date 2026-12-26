@@ -16,8 +16,8 @@ const BASE = [-3.4, 0.8];
 /** A place on it: ahead = metres from where we stand, right = metres to the right of its middle line, up */
 const onIt = (ahead, right, up = 0) => [BASE[0] + ahead * SA + right * CA, up, BASE[1] + ahead * CA - right * SA];
 const DAYS = 9;
-/** The nine lamps lead from the people to the sign: [ahead, right] of the first and of the last */
-const LAMPS = [[6.3, -2.35], [13.4, 6.4]];
+/** The nine lamps lead from the people to the sign: [ahead, right] of the first and of the last. All nine have to be in the picture, somebody will count them */
+const LAMPS = [[5.9, -2.95], [13.6, 4.85]];
 const CROSS = { ahead: 20.5, right: 0.75, turn: CLOSED - 0.24, high: 11 };
 const crossPlace = { at: (([x, , z]) => [x, z])(onIt(CROSS.ahead, CROSS.right)), turn: CROSS.turn, high: CROSS.high };
 
