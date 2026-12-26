@@ -307,7 +307,7 @@ export const tableIsSun = {
       ctx.rotate(spin);
       ctx.scale(size, size);
       ctx.translate(-960, -540);
-      roundPicture(ctx, t, old, { more: 200, one: u < 0.1 });
+      roundPicture(ctx, t, old, { one: u < 0.1 });
       ctx.restore();
     }
     if (gold > 0) {

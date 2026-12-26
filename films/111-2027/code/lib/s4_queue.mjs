@@ -120,10 +120,10 @@ export const folderIsRock = {
       const edge = glide(near, [[0, 2440], [0.3, 1740], [0.6, 1040], [1, -120]]); // px, its front edge: it wanders over the picture evenly, about 130 px in a frame
       const at = [((edge - W / 2) * (deep + ahead[2] * reach)) / 1400 - ahead[0] * reach, 0.25 * (1 - near) ** 2, deep];
       const wall = laid(at, ahead, [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], SIZE);
-      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.3, 0.85, near)), thick: STUFFED, write: () => {} });
+      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.1, 0.9, near)), thick: STUFFED, write: () => {} });
       const { long, wide, thick } = COVER;
       const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));
-      form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.5, 0.98, near)))); // it turns away from the light and takes on the colour of the rock
+      form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.2, 1, near)))); // slowly it turns away from the light and takes on the colour of the rock
     }
     if (u <= FULL) return;
     const back = s2(lin(FULL, 1, u));

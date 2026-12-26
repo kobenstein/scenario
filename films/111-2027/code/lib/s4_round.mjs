@@ -2,7 +2,7 @@
 // The table and the people: s4_boardroom.mjs. Everything in px on the screen.
 import { clamp, form, glide, H, lin, memo, mix, mixHex, P, plate, prng, s2, sh, spring, trace, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
-import { AWAY, boss, floor, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
+import { AWAY, boss, layCarpet, MIDDLE, pool, raisedArm, raisedShadow, RING, SEATS, sunStripes, tableShadow, tableTop, thingOf } from './s4_boardroom.mjs';
 import { chainPicture, chainPlan, goldAt } from './s4_chain.mjs';
 import { wayAt } from './s4_crossing.mjs';
 import { goldLink, hang } from './s4_links.mjs';
@@ -120,14 +120,14 @@ function writing(ctx, t, p) {
   count(ctx, t, p.one - 0.02, '1 OF 20', 62);
 }
 
-/** The whole picture from above. more = px that the floor reaches further up and down than the picture · one: as in bosses() */
-export function roundPicture(ctx, t, p, { more = 0, one = true } = {}) {
-  ctx.drawImage(floor(more), -20, -20 - more);
+/** The whole picture from above. turn = how far the camera has turned, the words stay level all the same · one: as in bosses() */
+export function roundPicture(ctx, t, p, { turn = 0, one = true } = {}) {
+  layCarpet(ctx);
   pool(ctx, 0.75 + 0.25 * Math.sin(0.5 * t));
   tableShadow(ctx);
   layTable(ctx);
   onTheTable(ctx, t, p);
-  writing(ctx, t, p);
+  seen(ctx, { turn: -turn }, () => writing(ctx, t, p));
   bosses(ctx, t, p, { one });
   sunStripes(ctx, t);
 }
@@ -135,17 +135,22 @@ const TOP = 2 * RING.out + 20;
 const layTable = (ctx) => ctx.drawImage(tableTop(), MIDDLE[0] - TOP / 2, MIDDLE[1] - TOP / 2, TOP, TOP);
 /** Two slow movements of the camera: down to the table while they come, and a breath up when the arms come towards us */
 export const nearness = (t, p) => glide(t, [[p.start + 0.12, 1], [p.question[0][0].t - 0.2, 1.035], [p.eight - 0.1, 1.05], [p.up + 0.1, 1.005], [p.all[1][0].t, 1.03], [p.one, 1.045], [p.out + 0.6, 1.02]]);
-function closer(ctx, size, draw) {
+/** And the swing of the fallen link goes on in it: the whole room turns, slower and slower, and stands still when the arms go up. In radians, never more than the carpet reaches */
+const turning = (t, p) => glide(t, [[p.start - 0.9, -0.36], [p.start + 1.4, -0.235], [p.hands + 0.1, 0]]);
+/** What draw() paints, seen by a camera that is so near and has turned so far round the middle of the table */
+function seen(ctx, { near = 1, turn = 0 }, draw) {
   ctx.save();
   ctx.translate(...MIDDLE);
-  ctx.scale(size, size);
+  ctx.rotate(turn);
+  ctx.scale(near, near);
   ctx.translate(-MIDDLE[0], -MIDDLE[1]);
   draw();
   ctx.restore();
 }
 export function roundTable(ctx, t, s) {
   const p = roundPlan(s);
-  closer(ctx, nearness(t, p), () => roundPicture(ctx, t, p));
+  const turn = turning(t, p);
+  seen(ctx, { near: nearness(t, p), turn }, () => roundPicture(ctx, t, p, { turn }));
 }
 
 // ── the link becomes the table ──
@@ -206,7 +211,11 @@ export const linkIsTable = {
       chainPicture(c, t, old, { gold: (q, camera) => { see = camera; } }); // the falling link lies over both, it comes further down
       form(c, (q) => q.rect(-20, 620, W + 40, 460), null, sh(0, 1082, 0, 640, '#17144f', strong, 1.6));
     });
-    ctx.drawImage(floor(), -20, seam - 20);
+    const [near, turn] = [nearness(t, p), turning(t, p)];
+    ctx.save();
+    ctx.translate(0, seam);
+    seen(ctx, { near, turn }, () => layCarpet(ctx));
+    ctx.restore();
     if (seam > 0) ctx.drawImage(page, 0, seam - 1080, W, H);
     form(ctx, (c) => c.rect(-20, seam, W + 40, 340), null, sh(0, seam - 2, 0, seam + 320, '#17144f', strong * (1 - smooth(0.5, 0.96, u)), 1.6));
     pool(ctx, (0.75 + 0.25 * Math.sin(0.5 * t)) * smooth(0.6, 1, u));
@@ -233,14 +242,14 @@ export const linkIsTable = {
       });
       ctx.restore();
     }
-    const near = nearness(t, p);
     if (u >= TURNS) {
       const open = Math.sin((Math.PI / 2) * smooth(TURNS - 0.02, 0.93, u));
       const now = mix(SMALL, 1, smooth(TURNS - 0.1, 0.98, u)) * near;
-      const lifted = 58 + 420 * (1 - flat);
+      const lifted = (58 + 420 * (1 - flat)) * near;
+      const away = Math.atan2(AWAY[1], AWAY[0]) + turn; // the way of its shadow
       ctx.save(); // the shadow comes to meet it
       ctx.globalAlpha *= 0.62 * smooth(TURNS, 0.9, u);
-      ctx.translate(x + lifted * AWAY[0] * near, y + lifted * AWAY[1] * near);
+      ctx.translate(x + lifted * Math.hypot(...AWAY) * Math.cos(away), y + lifted * Math.hypot(...AWAY) * Math.sin(away));
       ctx.rotate(tilt);
       ctx.scale(now, now * open);
       form(ctx, (c) => { c.arc(0, 0, RING.out - 4, 0, 2 * Math.PI); c.moveTo(RING.in + 4, 0); c.arc(0, 0, RING.in + 4, 0, -2 * Math.PI, true); }, '#0a0828');
@@ -251,7 +260,7 @@ export const linkIsTable = {
         ctx.translate(x, y);
         ctx.rotate(tilt);
         ctx.scale(now, now * open);
-        ctx.rotate(-tilt);
+        ctx.rotate(turn - tilt);
         ctx.drawImage(tableTop(), -TOP / 2, -TOP / 2, TOP, TOP);
         ctx.restore();
       }
@@ -260,7 +269,7 @@ export const linkIsTable = {
       goldenHoop(ctx, x, y, ((RING.out + RING.in) / 2) * now, ((RING.out + RING.in) / 2) * now * open, ((RING.out - RING.in) / 2) * now, tilt);
       ctx.restore();
     }
-    closer(ctx, near, () => {
+    seen(ctx, { near, turn }, () => {
       onTheTable(ctx, t, p);
       bosses(ctx, t, p);
       sunStripes(ctx, t, smooth(0.6, 1, u));

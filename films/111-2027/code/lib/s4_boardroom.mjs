@@ -317,21 +317,24 @@ export function raisedShadow(ctx, i, q) {
 }
 
 // ── the room ──
-/** Dark carpet with a paler border round the table, warm where the sun falls in. more = px that the picture reaches further up and down than usual */
-export const floor = (more = 0) => art(`floor of the boardroom ${more}`, W + 40, H + 40 + 2 * more, (c) => {
-  c.drawImage(plate(W + 40, H + 40 + 2 * more, (x, y) => {
-    const [dx, dy] = [x - 980, y - 560 - more];
+/** So many px the carpet reaches further than the picture on every side: enough for a camera that has turned by 0.36 */
+const MORE = [160, 340];
+/** Dark carpet with a paler border round the table, warm where the sun falls in */
+const carpet = () => art('carpet of the boardroom', W + 2 * MORE[0], H + 2 * MORE[1], (c) => {
+  c.drawImage(plate(W + 2 * MORE[0], H + 2 * MORE[1], (x, y) => {
+    const [dx, dy] = [x - MIDDLE[0] - MORE[0], y - MIDDLE[1] - MORE[1]];
     const far = Math.hypot(dx, dy);
     const sunny = clamp(0.62 - 0.00052 * (dx + 1.1 * dy));
     const inside = far < 400 ? 0.2 * (1 - (far / 400) ** 2) : 0;
     return clamp(0.06 + 0.5 * sunny + inside);
   }, [[0, '#0b0930'], [0.3, '#16134c'], [0.55, '#231e69'], [0.8, '#392c8a'], [1, '#6b4bab']], { grain: 0.3, seed: 43 }), 0, 0);
-  c.translate(20, 20 + more);
+  c.translate(...MORE);
   c.save();
   c.globalAlpha = 0.5;
   for (const r of [700, 716]) form(c, hoop(...MIDDLE, r, r - 5), '#7b62c4');
   c.restore();
 });
+export const layCarpet = (ctx) => ctx.drawImage(carpet(), -MORE[0], -MORE[1]);
 /** The ring of the table: walnut in twenty pieces between two golden edges */
 export const tableTop = () => art('ring table', 2 * RING.out + 20, 2 * RING.out + 20, (c) => {
   const o = RING.out + 10;
@@ -363,8 +366,8 @@ export function tableShadow(ctx, high = 58, a = 0.62) {
   ctx.restore();
 }
 /** Broad stripes of sun through the windows, over everything but the words in the middle */
-const stripes = () => soft('sun through the windows', 2700, 1700, (c) => {
-  c.translate(1350, 850);
+const stripes = () => soft('sun through the windows', 2700, 2100, (c) => {
+  c.translate(1350, 1050);
   c.rotate(Math.atan2(AWAY[1], AWAY[0]));
   for (const [y, wide] of [[-590, 150], [-400, 150], [236, 150], [426, 150]]) {
     form(c, (q) => q.rect(-1500, y, 3000, wide), null, sh(-1200, 0, 1100, 0, '#ff9d5c', 1, 1.2));
@@ -378,7 +381,7 @@ export function sunStripes(ctx, t, a = 1) {
     ctx.save();
     ctx.globalAlpha *= share * a;
     ctx.globalCompositeOperation = op;
-    ctx.drawImage(stripes(), MIDDLE[0] - 1350 + dx, MIDDLE[1] - 850 + dy, 2700, 1700);
+    ctx.drawImage(stripes(), MIDDLE[0] - 1350 + dx, MIDDLE[1] - 1050 + dy, 2700, 2100);
     ctx.restore();
   }
   ctx.restore();
