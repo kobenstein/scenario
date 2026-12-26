@@ -1,16 +1,17 @@
 // 4.14 to 4.16 in one take: the ride through all ages ends behind those who wait, and now we see what they look at. Nine planes stand in the sky, all noses towards us, and wait for us.
 import {
-  art, blob, circlePts, form, glide, H, halo, lin, mix, prng, rgba, s2, sh, W,
+  art, blob, circlePts, form, glide, H, halo, lin, mix, prng, rgba, s2, sh, trace, W,
 } from '../../../../bausatz/index.mjs';
 import { eye, place } from './eye.mjs';
 import { plane } from './plane.mjs';
-import { ages, agesPlan, airOf, pole, ROCK } from './s4_ages.mjs';
+import { ages, agesPlan, airOf, pole } from './s4_ages.mjs';
 import { fromBehind } from './s4_folk.mjs';
 import { COVER, folder, laid, STUFFED } from './s4_folder.mjs';
+import { snapshot } from './s4_tiles.mjs';
 
 const LINE = 748;
 export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
-/** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance. Through the hole of the wall (4.17) one sees x 460 to 600 of it, and there only the second one may hang */
+/** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance */
 const QUEUE = [[1236, 420, 880], [492, 380, 580], [284, 174, 332], [676, 118, 270], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1640, 158, 134], [1780, 250, 114]];
 /** Those who wait, in the order of the ages. You are the last */
 const ROW = [['fur', 202], ['ship', 486], ['rain', 766], ['harvest', 1056], ['call', 1352], ['you', 1688]];
@@ -68,14 +69,13 @@ function scaledTo(ctx, [x, y], size) {
   ctx.scale(size, size);
   ctx.translate(-x, -y);
 }
-/** The evening with the planes. o = px it still lies to the right, only = numbers of the planes that are drawn (null = all nine), people = with those who wait */
-function queue(ctx, t, o, p, { only = null, people = true } = {}) {
+/** The evening with the planes and those who wait. o = px it still lies to the right */
+function queue(ctx, t, o, p) {
   const share = comeCloser(t, p);
   ctx.save();
   scaledTo(ctx, CLOSER.engine, mix(1, CLOSER.far, share));
-  evening(ctx, t, o, p, only);
+  evening(ctx, t, o, p);
   ctx.restore();
-  if (!people) return;
   const sunk = 100 * s2(lin(p.out - 0.35, p.out + 0.6, t)); // while we fly up to the planes they stay behind below us
   ctx.save();
   scaledTo(ctx, CLOSER.engine, mix(1, CLOSER.near, share));
@@ -86,14 +86,13 @@ function queue(ctx, t, o, p, { only = null, people = true } = {}) {
   });
   ctx.restore();
 }
-function evening(ctx, t, o, p, only) {
+function evening(ctx, t, o, p) {
   airOf(ctx, ['#0c1348', '#3b3692', '#f0a078'], 800);
   const far = 0.16 * o;
   const random = prng(31);
   for (let i = 0; i < 60; i++) { const [x, y, r] = [(W + 500) * random() - 100 + far, 520 * random() ** 1.3, 1.1 + 1.5 * random()]; form(ctx, circlePts(x, y, r, 8), rgba('#fff3dc', 0.3 + 0.5 * Math.sin(1.1 * t + i) ** 2)); }
   ctx.drawImage(land(), -600 + 0.4 * o, 700);
   for (let i = QUEUE.length - 1; i >= 0; i--) {
-    if (only && !only.includes(i)) continue;
     const bow = s2(lin(p.us - 0.12 + 0.03 * i, p.us + 0.3 + 0.03 * i, t)) * (1 - s2(lin(p.us + 0.5 + 0.03 * i, p.us + 1.1, t)));
     const where = planeInQueue(i, t, { shift: far, bow });
     plane(ctx, VIEW, where, { t: 0.32 * t + i, lit: 0, bright: 0.18 }); // no light in the windows: seen from the front it would jump from one side of the nose to the other
@@ -117,52 +116,56 @@ export function waitingForUs(ctx, t, s) {
   if (edge > -300) ctx.drawImage(pole(), edge - 260, H + 40 - 1120, 520, 1120);
 }
 
-/** The same evening later on, with the second plane alone: what is left of it in the hole of the wall (4.17). s = the times of 4.14 */
-export const eveningThatWaits = (ctx, t, s) => queue(ctx, t, 0, queuePlan(s), { only: [1], people: false });
-
-/** A place in the middle of the rock by the sea, and so close to it that nothing else is in the picture */
-const INSIDE = { x: 372, y: 900, zoom: 3.1 };
-/** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
+/** So close to the rock by the sea that we see its cracks, its edge in the evening light and the hem of the fur */
+const INSIDE = { x: 566, y: 742, zoom: 3 };
+/** One of the circling folders flies right through the picture. While it comes nearer its cover turns to stone, with cracks and an edge in the evening light, and when nothing is left but the cover it is the rock by the sea */
 export const folderIsRock = {
   k: 'fn', lead: 0.46, dur: 1.46,
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [CRACKS, FULL, OPEN] = [0.438, 0.5, 0.58]; // from here the cracks of the rock show … here the folder covers everything … and here only the rock is left
-    if (u < OPEN) {
-      if (u < FULL) before(ctx);
-      const near = lin(0, FULL, u);
-      const turn = s2(lin(0.15, 1, near)); // it flies like the others, then it rears up in front of us
-      const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
-      const SIZE = 1.45;
-      const ahead = [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)];
-      const reach = (COVER.long * SIZE) / Math.hypot(...ahead); // from its middle to its front edge
-      const deep = glide(near, [[0, 2.1], [0.5, 1.1], [1, 0.62]]);
-      const edge = glide(near, [[0, 2440], [0.3, 1740], [0.6, 1040], [1, -120]]); // px, its front edge: it wanders over the picture evenly, about 130 px in a frame
-      const at = [((edge - W / 2) * (deep + ahead[2] * reach)) / 1400 - ahead[0] * reach, 0.25 * (1 - near) ** 2, deep];
-      const wall = laid(at, ahead, [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], SIZE);
-      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.1, 0.9, near)), thick: STUFFED, write: () => {} });
-      const { long, wide, thick } = COVER;
-      const cover = u < FULL ? [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r]))) : [[-40, -40], [W + 40, -40], [W + 40, H + 40], [-40, H + 40]];
-      const share = s2(lin(0.2, 1, near)); // slowly it turns away from the light and takes on the colour of the rock, with the same shade and grain
-      ctx.save();
-      ctx.translate(W / 2, H / 2);
-      ctx.scale(INSIDE.zoom, INSIDE.zoom);
-      ctx.translate(-INSIDE.x, -INSIDE.y);
-      form(ctx, cover.map(([px, py]) => [INSIDE.x + (px - W / 2) / INSIDE.zoom, INSIDE.y + (py - H / 2) / INSIDE.zoom]), rgba(ROCK.tone, share), ...ROCK.shade(share));
-      ctx.restore();
-    }
-    if (u <= CRACKS) return;
-    const back = s2(lin(FULL, 1, u));
+    const FULL = 0.5; // here the folder covers everything
+    const near = lin(0, FULL, u);
+    const back = s2(lin(0.34, 1, u));
     const zoom = INSIDE.zoom ** (1 - back);
     const aside = (1 - 1 / zoom) / (1 - 1 / INSIDE.zoom);
     const [x, y] = [mix(W / 2, INSIDE.x, aside), mix(H / 2, INSIDE.y, aside)]; // from the inside of the rock to the whole picture
+    const rock = (ctx2, slides) => { // slides = px that it still lies to the right: it is printed on the cover and comes along with it
+      ctx2.translate(W / 2 + slides, H / 2);
+      ctx2.scale(zoom, zoom);
+      ctx2.translate(-x, -y);
+      after(ctx2);
+    };
+    if (near >= 1) {
+      ctx.save();
+      rock(ctx, 0);
+      ctx.restore();
+      return;
+    }
+    before(ctx);
+    const turn = s2(lin(0.15, 1, near)); // it flies like the others, then it rears up in front of us
+    const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
+    const SIZE = 1.45;
+    const ahead = [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)];
+    const reach = (COVER.long * SIZE) / Math.hypot(...ahead); // from its middle to its front edge
+    const deep = glide(near, [[0, 2.1], [0.5, 1.1], [1, 0.62]]);
+    const edge = glide(near, [[0, 2440], [0.3, 1740], [0.6, 1040], [1, -120]]); // px, its front edge: it wanders over the picture evenly, about 130 px in a frame
+    const at = [((edge - W / 2) * (deep + ahead[2] * reach)) / 1400 - ahead[0] * reach, 0.25 * (1 - near) ** 2, deep];
+    const wall = laid(at, ahead, [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], SIZE);
+    folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.1, 0.9, near)), thick: STUFFED, write: () => {} });
+    const { long, wide, thick } = COVER;
+    const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));
+    const stone = s2(lin(0.2, 0.62, near));
+    if (stone <= 0) return;
+    const slides = 0.42 * (edge + 120);
     ctx.save();
-    ctx.globalAlpha *= s2(lin(CRACKS, OPEN, u));
-    ctx.translate(W / 2, H / 2);
-    ctx.scale(zoom, zoom);
-    ctx.translate(-x, -y);
-    after(ctx);
+    ctx.beginPath();
+    trace(ctx, cover);
+    ctx.clip();
+    if (stone < 1) {
+      ctx.globalAlpha *= stone;
+      ctx.drawImage(snapshot('rock on the cover', (c) => rock(c, slides)), 0, 0, W, H);
+    } else rock(ctx, slides);
     ctx.restore();
   },
 };

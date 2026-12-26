@@ -6,9 +6,9 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { eye, outline } from './eye.mjs';
 import { turbine } from './machine.mjs';
-import { chance, neededSign } from './needed.mjs';
+import { chance } from './needed.mjs';
 import { COVER, folder, laid } from './s4_folder.mjs';
-import { SIGN_AT } from './s4_hole.mjs';
+import { SIGN_AT, yesSign } from './s4_hole.mjs';
 import { type } from './s3_teile.mjs';
 
 const TOP = 0.76; // height of the table
@@ -273,7 +273,7 @@ export const signIsTable = {
     after(ctx);
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(0.86, 1, u));
-    neededSign(ctx, x, y, SIGN_AT.wide * size, { text: 'SAYING YES', lit: 1, from: -1, glow: 0 });
+    yesSign(ctx, x, y, SIGN_AT.wide * size);
     const night = s2(lin(FULL, 0.84, u));
     form(ctx, (c) => c.rect(-40, y - half + mix(60, 40, down), W + 80, 2 * half + 200), rgba('#0b0936', 0.97 * night)); // below the edge it gets dark
     ctx.restore();
