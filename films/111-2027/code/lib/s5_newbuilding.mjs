@@ -1,7 +1,7 @@
 // 5.32 to 5.35, the two buildings · The old clinic with its one warm window, and wall to wall with it the new one: steel that grows storey by storey, until the crane sets the cab of the tower on top of it.
 // The hours run with it: it is still dark, then it gets light, noon, evening.
 // Metres: x to the right, 0 = the corner of the old clinic · y up from the ground · z away from us, 0 = both fronts.
-import { circlePts, clamp, form, glide, H, halo, limb, mix, mixHex, P, prng, rgba, sh, spline, type, W } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, form, glide, H, halo, limb, mix, P, prng, rgba, sh, spline, type, W } from '../../../../bausatz/index.mjs';
 import { eye, inside, outline, together } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { frosted } from './s1_tower.mjs';
@@ -190,7 +190,7 @@ function wall(ctx, see, clad, h) {
 }
 
 // ── the cab of the tower, on the ropes of the crane ──
-const CONE = [[0, 9.4], [1.2, 10.2], [3.2, 13.6], [5, 20.6]]; // [metres above its foot, radius]: the same head as on the tower of the whole film
+const CONE = [[0, 9.4], [1.2, 10.2], [2.8, 13.6], [4.2, 20.2]]; // [metres above its foot, radius]: the same head as on the tower of the whole film
 const ROOF = [[16.4, 27], [17.7, 27.4], [19.2, 26], [21, 17], [22.2, 7], [22.8, 2.6], [25.4, 2]];
 /** Where it hangs: first on the right beside the steel, then over it, then it sits on the last storey */
 export function cabAt(t, p) {
@@ -216,6 +216,9 @@ export function cabOnRopes(ctx, see, t, p, h) {
   ctx.translate(...hook);
   ctx.rotate(swings);
   ctx.translate(-hook[0], -hook[1]);
+  const [warm, dark] = [hours(h, '#8f97e0', '#fff0d0', '#ffb7a0'), hours(h, '#1f2577', '#4a55b4', '#1f2577')];
+  const side = h.late > 0.5 ? -1 : 1; // the sun stands on the right in the morning, on the left in the evening
+  // from below the near edge of a ring lies on top. So everything on the roof stands behind its edge, and the cone covers the back of the glass
   const away = smooth(lands + 0.28, lands + 0.7, t); // the ropes let go of it
   if (away < 1) {
     ctx.save();
@@ -223,24 +226,20 @@ export function cabOnRopes(ctx, see, t, p, h) {
     form(ctx, (c) => { for (const s of [-19, -7, 7, 19]) c.moveTo(...at(19.5, s)), c.lineTo(...at(62, s * 0.03 + 0.12)), c.lineTo(...at(62, s * 0.03 - 0.12)), c.lineTo(...at(19.5, s - 0.24)), c.closePath(); }, hours(h, '#7f88dc', '#3f489c', '#2a2870'));
     ctx.restore();
   }
-  const [warm, dark] = [hours(h, '#8f97e0', '#fff0d0', '#ffb7a0'), hours(h, '#1f2577', '#4a55b4', '#1f2577')];
-  const side = h.late > 0.5 ? -1 : 1; // the sun stands on the right in the morning, on the left in the evening
-  const [, rim] = at(5, 0);
-  form(ctx, body(CONE), hours(h, '#4a4fae', '#6f79d6', '#474ba8'), sh(0, rim - 1 * k, 0, rim + 6 * k, dark, 0.7), sh(...across(-20 * side, 0, 3), dark, 0.9), sh(...across(20 * side, 9 * side, 3), warm, 0.7));
-  // from below one sees the ceiling that juts out over the glass
+  const [low, tip] = [see([x, y + 21, z]), see([x, y + 38, z])];
+  form(ctx, limb([low, tip].map(([px, py]) => [px, py]), [0.5 * k, 0.16 * k], 6), hours(h, '#8f95ea', '#6a74c8', '#a9a4f0'));
   form(ctx, body(ROOF), hours(h, '#5a60c2', '#8d96e4', '#5a60c2'), sh(...across(-27 * side, -3 * side, 18), dark, 0.9), sh(...across(28 * side, 8 * side, 18), warm, 0.9));
-  form(ctx, outline([...ring(ROOF[0]), ...ring(ROOF[1])]), hours(h, '#8d93ea', '#c9d0ff', '#8d93ea'), sh(...across(-25 * side, 4 * side, 17), dark, 0.85), sh(...across(27 * side, 14 * side, 17), warm, 0.8));
+  form(ctx, outline([...ring(ROOF[0]), ...ring(ROOF[1])]), hours(h, '#8d93ea', '#c9d0ff', '#8d93ea'), sh(...across(-25 * side, 4 * side, 17), dark, 0.7), sh(...across(27 * side, 14 * side, 17), warm, 0.9));
   const lamp = at(16.4, 0);
-  form(ctx, outline(ring([16.4, 26.4])), hours(h, '#2b2a80', '#525cb4', '#2b2a80'), lit > 0 && ((c) => halo(c, lamp[0], lamp[1] + 3 * k, 25 * k, '#ffb06a', 0.9 * lit, { flat: 0.5, grain: 0.5 })));
+  form(ctx, outline(ring([16.4, 26.2])), hours(h, '#2b2a80', '#525cb4', '#2b2a80'), lit > 0 && ((c) => halo(c, lamp[0], lamp[1], 25 * k, '#ffb06a', 0.9 * lit, { flat: 0.5, grain: 0.5 })));
   frosted(ctx, inside(see, [x, y + 5 - 44, z], 1), [0, 0], t, { lamp: lit });
   if (lit < 1) form(ctx, outline([...ring([5, 20.2]), ...ring([16.4, 25.4])]), rgba(hours(h, '#5c62c0', '#b9c6f6', '#6d5cb0'), 0.55 * (1 - lit)));
-  const sill = outline([...ring([4.3, 20.4]), ...ring([5.3, 20.7])]);
-  form(ctx, sill, hours(h, '#8d93ea', '#d9deff', '#9a94e6'), sh(...across(-20 * side, 2 * side, 5), dark, 0.8), sh(...across(21 * side, 6 * side, 5), warm, 0.9));
-  const [low, tip] = [see([x, y + 21, z]), see([x, y + 31, z])];
-  form(ctx, limb([low, tip].map(([px, py]) => [px, py]), [0.42 * k, 0.14 * k], 6), hours(h, '#8f95ea', '#6a74c8', '#8f95ea'));
+  form(ctx, outline([...ring([4.2, 20.9]), ...ring([5.4, 21.2])]), hours(h, '#8d93ea', '#d9deff', '#a39cf0'), sh(...across(-20 * side, 6 * side, 5), dark, 0.6), sh(...across(21 * side, 4 * side, 5), warm, 0.9));
+  const [, rim] = at(4.2, 0);
+  form(ctx, body(CONE), hours(h, '#3a3f9e', '#6670cc', '#3b3d98'), sh(0, rim - 7 * k, 0, rim + 2 * k, dark, 0.8), sh(...across(-20 * side, 2 * side, 3), dark, 0.9), sh(...across(20 * side, 10 * side, 3), warm, 0.75));
   if (lit > 0) {
-    halo(ctx, ...at(10.6, 0), 46 * k, '#ffb45e', 0.75 * lit, { flat: 0.3, grain: 0.35 });
-    halo(ctx, tip[0], tip[1], Math.max(10, 4.6 * k), P.amber, lit * (0.35 + 0.65 * clamp(Math.sin(t * 3.1) * 2.2 - 0.7)));
+    halo(ctx, ...at(11, 0), 46 * k, '#ffb45e', 0.75 * lit, { flat: 0.3, grain: 0.35 });
+    halo(ctx, tip[0], tip[1], Math.max(12, 5 * k), P.amber, lit * (0.45 + 0.55 * clamp(Math.sin(t * 3.1) * 2.2 - 0.7)));
   }
   ctx.restore();
 }

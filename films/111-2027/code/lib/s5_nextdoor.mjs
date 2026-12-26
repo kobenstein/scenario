@@ -255,12 +255,12 @@ function writing(ctx, see, t, p) {
   const [x, y] = see([STEEL.left, storeysAt(t, p) * STOREY, 0]);
   ctx.save();
   ctx.globalAlpha *= 1 - off;
-  form(ctx, (c) => c.rect(x - 40 - 520 * on, y - 3, 520 * on, 6), P.g1);
+  form(ctx, (c) => c.rect(x - 132 - 430 * on, y - 3, 430 * on, 6), P.g1); // beside the steel there is room for the cab
   ctx.save();
   ctx.globalAlpha *= on;
-  rolling(ctx, storeysAt(t, p), x - 400, y - 26, { size: 300, color: P.g0 });
+  rolling(ctx, storeysAt(t, p), x - 347, y - 24, { size: 260, color: P.g0 });
   ctx.restore();
-  if (t > p.stories - 0.12) words(ctx, t, [{ w: 'STORIES', t: p.stories }], x - 72, y + 116, { size: 118, color: P.g1, align: 'right' });
+  if (t > p.stories - 0.12) words(ctx, t, [{ w: 'STORIES', t: p.stories }], x - 142, y + 116, { size: 118, color: P.g1, align: 'right' });
   ctx.restore();
 }
 
