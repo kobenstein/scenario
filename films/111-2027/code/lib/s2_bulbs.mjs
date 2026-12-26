@@ -25,14 +25,14 @@ const CRATE = [3.2, 0.3];
 const CLOSE = { away: 0.6, from: -0.34, y: 1.058, pitch: 0.132, x: 960 };
 const BACK = { away: 4.22, from: 0.5486, y: 0.8, pitch: 0.0666, x: 320 };
 
-/** When what happens in these four rows. turns = the three turns of his hand, stops = [number of the lamp, time] on his way along the row */
+/** When what happens in these four rows. turns = the three turns of his hand in 2.10 · done = the last bulb is in, walk = he goes on towards the sun */
 export function bulbPlan(s) {
   const [first, day, years, answer, june] = [timesOf(s, '2.10', '2.11'), timesOf(s, '2.15', '2.16'), timesOf(s, '2.16', '2.17'), timesOf(s, '2.17', '2.18'), timesOf(s, '2.18', '2.19')];
   const [land, some, works] = [first.w('land'), first.w('somebody'), first.w('works')];
-  const d = day.a;
+  const done = day.w('week');
   return {
     a: first.a, turns: [[land - 0.63, land - 0.27], [land - 0.03, land + 0.33], [some - 0.36, some]], free: some + 0.04, back: [some + 0.12, some + 1.5], raise: [some + 0.95, works - 0.02], works, b: first.b,
-    day: d, stops: [[1, d - 0.6], [1, d + 0.44], [3, d + 0.82], [3, d + 1.04], [6, d + 1.4], [6, d + 1.58], [12, d + 1.96], [12, d + 2.08], [28, d + 2.56], [66, d + 3]], august: day.w('August'), gone: day.w('August') + 0.04, dayEnd: day.b,
+    day: day.a, done, walk: [done + 0.34, done + 1.95], died: day.w('died'), august: day.w('August'), gone: day.w('August') + 0.04, dayEnd: day.b,
     years: years.a, two: years.w('years'), one: years.w('one'), oneDay: years.w('day', 0), rise: years.w('results') - 0.12, landing: answer.w('answer') - 0.05,
     answer: answer.a, yes: answer.w('yes'), end: answer.b,
     fda: june.w('FDA'), until: june.w('until'), june: june.w('June'), could: june.w('could'), say: june.w('say'), no: june.w('no', 0), last: june.b,
@@ -48,22 +48,27 @@ function around(share, creep = 0) {
   return eye({ at, yaw: Math.atan2(-at[0], -at[2]) - Math.atan((x - W / 2) / 1500), pitch: mix(CLOSE.pitch, BACK.pitch, share), f: 1500 });
 }
 /**
- * The camera of 2.17 and 2.18: it goes back and rises a little while his lamps go on, so that the row opens and the crate stays in the picture. It starts where BACK stands.
- * Then it goes on backwards along the row, looks to the left while it passes the lever, and turns to it when it stands far enough away.
+ * The camera of 2.17 and 2.18. It starts where BACK stands, and as soon as the sun is in the first bulb it goes up like a crane and to the right, so that the row runs through the whole picture, from the lower left corner to the horizon.
+ * With "yes" it stands high over the meadow. Then it sinks backwards to the dark end of the row and to the lever beside it.
  */
 function risen(t, p) {
   const start = around(1);
   const [x, y, z, yaw, pitch] = glide(t, [
-    [p.yes - 0.5, [...start.at, start.yaw, start.pitch]], [p.end - 0.05, [2.5, 2.2, -6.2, -0.118, -0.0466]],
-    [p.end + 0.5, [2.05, 1.95, -11.4, -0.27, -0.022]], [p.end + 1, [1.85, 1.66, -16.2, -0.3, 0]], [p.end + 1.72, [1.8, 1.5, -18.2, 0.02, 0.0133]], [p.last + 1, [1.85, 1.46, -17.7, 0.02, 0.015]],
+    [p.landing - 0.06, [...start.at, start.yaw, start.pitch]], [p.yes + 0.2, [6.9, 5.1, -8.2, -0.21, -0.062]], [p.end + 0.2, [7, 5.2, -9, -0.21, -0.066]],
+    [p.end + 0.8, [4.6, 3.6, -14.4, -0.12, -0.04]], [p.end + 1.72, [1.8, 1.5, -18.2, 0.02, 0.0133]], [p.last + 1, [1.85, 1.46, -17.7, 0.02, 0.015]],
   ]);
   return eye({ at: [x, y, z], yaw, pitch, f: 1500 });
 }
 function camera(t, p) {
   if (t < p.day - 2) return around(s2(lin(...p.back, t)), 0.16 * smooth(p.back[1] - 0.2, p.b + 1.2, t));
-  if (t < p.yes - 0.6) return around(1);
+  if (t < p.landing - 0.06) return around(1);
   return risen(t, p);
 }
+/** His field in the blue hour, seen by the camera of 2.15 that stands still, as a picture with 80 px more on every side: what lies behind the window of 2.11 to 2.14. height = of the sun in degrees */
+export const fieldOutside = (height) => art(`the field outside his window ${height}`, W + 160, H + 160, (c) => {
+  c.translate(80, 80);
+  place(c, around(1), 0, { sky: height, left: 7, holds: (i) => (i === LAST ? null : 0) });
+});
 
 /** The colours of his coat in the low sun, and later without it. u 0..1 = how much he is only a dark shape in front of the light */
 const inThisLight = (look, u) => {
@@ -117,6 +122,8 @@ function sleeve(ctx, [wx, wy], fore, size) {
   });
 }
 
+/** How he holds the neck of the glass: the palm is behind it, the fingertips come round its left edge to us, the thumb lies across its front */
+const ROUND_THE_NECK = mixPose(POSE.phone, POSE.mug, 0.6);
 /** The first lamp from close by, with his hand: (x, y) = the middle of its socket, k = px per metre */
 function bulbInHand(ctx, t, p, see) {
   const [x, y, k] = see([0, LAMP.high, 0]);
@@ -127,22 +134,22 @@ function bulbInHand(ctx, t, p, see) {
   post(ctx, x, y, k, { ...light, part: 'back' });
   const end = y + ((BULB.thread - 64 * now.out) * k) / 1000;
   const leaving = s2(lin(p.free + 0.1, p.free + 0.62, t));
-  const size = 0.205 * k;
+  const size = 0.212 * k;
   const visible = leaving < 1 && x < W + 1200;
   let arm = null;
   if (visible) {
     const [c, n] = [Math.cos(now.angle), Math.sin(now.angle)];
     const round = ([a, b, d]) => [a * c - d * n, b, a * n + d * c]; // the hand goes round the upright axis of the bulb
-    const up = round([-0.82, -0.42, -0.3]);
-    const pose = mixPose(mixPose(POSE.mug, POSE.open, 0.12), POSE.open, 0.62 * now.open);
-    const options = { look: { ...CAST.weber, skin: ['#d9966f', '#ffd9a8', '#8c4a5c'] }, pose, side: 'right', ...turnTo(up, round([-0.5, 0.3, 0.8])), sleeve: false, l: 1, r: 0.1, top: 0.25, shade: 0.8, lines: 0.6, t };
+    const up = round([-0.9, -0.38, -0.16]);
+    const pose = mixPose(ROUND_THE_NECK, POSE.open, 0.5 * now.open);
+    const options = { look: { ...CAST.weber, skin: ['#d9966f', '#ffd9a8', '#8c4a5c'] }, pose, side: 'right', ...turnTo(up, round([-0.2, 0.2, 0.95])), sleeve: false, l: 1, r: 0.1, top: 0.25, shade: 0.8, lines: 0.6, t };
     const here = handAt(0, 0, size, options);
-    const goal = [x + (0.012 + 0.03 * now.open) * k + 0.5 * k * leaving, end - 0.128 * k + 0.012 * k * now.open + 0.3 * k * leaving];
+    const goal = [x + (0.05 * now.open - 0.02) * k + 0.56 * k * leaving, end - 0.104 * k + 0.012 * k * now.open + 0.3 * k * leaving];
     const at = [goal[0] - here.grip.x, goal[1] - here.grip.y];
     arm = { at, options, wrist: [at[0] + here.wrist[0], at[1] + here.wrist[1]], fore: Math.atan2(-up[1] + 0.1, -up[0]) };
     hand(ctx, ...at, size, { ...options, only: 'behind' });
   }
-  bulb(ctx, x, end, k, { ...light, turn: now.turned, sky: '#c9c4f2' });
+  bulb(ctx, x, end, k, { ...light, turn: now.turned, sky: '#c9c4f2', body: mix(0.34, 0.16, leaving) }); // the glass is a little milky, so that one sees what is behind it and what is in front
   post(ctx, x, y, k, { ...light, down: foot - y });
   if (arm) {
     hand(ctx, ...arm.at, size, { ...arm.options, only: 'before' });
@@ -169,7 +176,8 @@ export function place(ctx, see, t, { sky, sun = null, side = -1, snow = 0, holds
     return clamp(lit(n) * (1.2 - Math.hypot(x, z - n * LAMP.step) / 2.5));
   };
   const shine = [0, 1, 2].some((i) => lit(i) > 0) ? gold : null;
-  const blades = { height: sky, snow, grown, gust, lamp: shine };
+  const along = shining > LAMP.step ? (z) => clamp((shining + 1 - z) / 5) * clamp(1 + z / 8) * smooth(LAMP.step, 3 * LAMP.step, shining) : null; // the more lamps are lit, the further their light runs over the meadow
+  const blades = { height: sky, snow, grown, gust, lamp: shine, along };
   const itsCrate = () => {
     if (!cratesShown) return;
     const [cx, cy, k] = see([CRATE[0], 0, CRATE[1]]);
@@ -236,20 +244,11 @@ export function bulbsPicture(ctx, t, s, { arm = true } = {}) {
   });
 }
 
-// ── 2.15: the sun goes down, and he goes with it ──────────────
+// ── 2.15: the last bulb, and the sun goes down ────────────────
 
-/** How far away he is on his way along the row (metres in front of the first lamp), and whether he is working: 0..1 */
-function onHisWay(t, p) {
-  const list = p.stops;
-  let i = list.findIndex(([, time]) => time > t);
-  if (i === 0) i = 1;
-  if (i < 0) return { z: list.at(-1)[0] * LAMP.step, working: 0, step: 0 };
-  const [[from, t0], [to, t1]] = [list[i - 1], list[i]];
-  const share = s2(lin(t0, t1, t));
-  const z = Math.exp(mix(Math.log(from * LAMP.step + 4), Math.log(to * LAMP.step + 4), share)) - 4;
-  const moving = from === to ? 0 : 1;
-  return { z, working: moving ? 0 : clamp(Math.min(t - t0, t1 - t) / 0.12), step: moving };
-}
+/** The number of the last lamp that has no bulb yet, and where the sun goes down that evening, in radians from the row: exactly behind him */
+const LAST = 5;
+const SUNSET = -0.1;
 
 /** The height of the sun in degrees from 2.15 on into the first dusk of 2.16, and how much of its light is still in the sky, 0..1 */
 const evening = (t, p) => ({
@@ -257,40 +256,37 @@ const evening = (t, p) => ({
   left: 1 - smooth(p.years - 0.1, p.years + 1, t),
 });
 
+/**
+ * He, far away beside the last lamp, always whole and at his own pace: he screws its bulb in, lets his arm sink, goes a few steps on towards the light and stands still. The lower the sun, the more he is only a dark shape in front of it.
+ * What place() needs for it: { split, holds, among }
+ */
+function himself(see, t, p) {
+  const working = 1 - smooth(p.done, p.done + 0.44, t);
+  const way = 1.9 * smooth(...p.walk, t);
+  const walks = smooth(p.walk[0], p.walk[0] + 0.3, t) * (1 - smooth(p.walk[1] - 0.45, p.walk[1], t));
+  const z = LAST * LAMP.step + 0.12 + way;
+  const turning = Math.sin(2.6 * (t - p.day)) * working;
+  return {
+    split: LAST, holds: () => 0,
+    among: (c) => {
+      const [x, y, k] = see([0.56, 0, z]);
+      const h = 1.8 * k;
+      const { up } = evening(t, p);
+      const [tx, ty] = shadowTip(see, [0.56, z], 1.8, [SUNSET, Math.max(5, up)]);
+      const hand = { palm: [mix(-140, -262, working) + 4 * turning, mix(-452, -640, working)], bend: 1, how: { pose: mixPose(POSE.relaxed, POSE.mug, working), side: 'left', yaw: 170, pitch: 0, roll: mix(-172, -62, working) + 16 * turning } };
+      const pose = { t, look: inThisLight(CAST.weber, mix(0.34, 1, smooth(p.day, p.died + 0.2, t))), l: 1, r: 0.7, shade: 0.85, ph: way / 1.08, amp: 0.9 * walks, turn: -0.3 * working, wind: -4 + 3 * Math.sin(1.4 * t), left: working > 0.02 ? hand : 'down', right: 'down' };
+      if (up > 0) longShadow(c, [x, y], [tx, ty], h, (q, flat) => whiteCoat(q, 0, 0, 1000, { ...pose, look: flat }), { colour: '#120d3e', a: 0.5 * clamp(up / 3) });
+      whiteCoat(c, x, y, h, pose);
+    },
+  };
+}
+
 /** 2.15 */
 export function augustPicture(ctx, t, s) {
   const p = bulbPlan(s);
   const see = camera(t, p);
-  const { z, working, step } = onHisWay(t, p);
   const { up, left } = evening(t, p);
-  const here = 1 - smooth(p.gone - 0.24, p.gone + 0.12, t); // at the end he is only a dark speck in front of the sun, and then not even that
-  const number = Math.max(0, Math.ceil(z / LAMP.step - 0.4));
-  const sun = { az: 0, up, r: 88, low: clamp((8 - up) / 8), power: left };
-  const far = smooth(9, 40, z);
-  place(ctx, see, t, {
-    sky: up, sun, left: 7, drift: 26 * (t - p.day), split: Math.min(FAR - 1, number),
-    holds: (i) => (here <= 0 || i * LAMP.step < z - 0.6 || (Math.abs(i * LAMP.step - z) < 0.7 && working > 0.5) ? 0 : null),
-    among: (c) => {
-      const glare = far * (1 - smooth(p.gone - 0.06, p.gone + 0.6, t));
-      if (here > 0) {
-        const [x, y, k] = see([0.55, 0, z + 0.12]);
-        const h = 1.8 * k;
-        const look = inThisLight(CAST.weber, 0.2 + 0.8 * far);
-        const [tx, ty] = shadowTip(see, [0.55, z], 1.8, [0, Math.max(5, up)]);
-        const pose = { t, look, l: 1, r: 0.4, shade: 0.85, ph: 1.9 * t, amp: step * 0.9, turn: -0.3 * working, wind: -6, left: working > 0 ? { palm: [mix(-150, -300, working), mix(-480, -672, working)], bend: 1, how: { pose: POSE.mug, side: 'left', yaw: 160, pitch: 0, roll: mix(-150, -70, working) } } : 'down', right: 'down' };
-        c.save();
-        c.globalAlpha *= here;
-        if (z < 40) longShadow(c, [x, y], [tx, ty], h, (q, flat) => whiteCoat(q, 0, 0, 1000, { ...pose, look: flat }), { colour: '#120d3e', a: 0.5 * clamp(up / 3) });
-        whiteCoat(c, x, y, h, pose);
-        c.restore();
-      }
-      if (glare > 0) { // the sun behind him swallows him
-        const [sx, sy] = inTheSky(see, 0, up * RAD);
-        halo(c, sx, sy, 330, '#ffb350', 0.5 * glare, { grain: 0.2 });
-        halo(c, sx, sy, 170, '#ffe2a0', 0.9 * glare, { grain: 0 });
-      }
-    },
-  });
+  place(ctx, see, t, { sky: up, sun: { az: SUNSET, up, r: 88, low: clamp((8 - up) / 8), power: left }, left: 7, drift: 26 * (t - p.day), ...himself(see, t, p) });
   const word = 1 - smooth(p.dayEnd - 0.24, p.dayEnd - 0.01, t); // the month goes with the light, before the first year comes
   if (t < p.august - 0.1 || word <= 0) return;
   ctx.save();
@@ -339,7 +335,7 @@ const room = (wide, high) => art(`room for words ${wide} ${high}`, 2 * wide, 2 *
 export function yearsPicture(ctx, t, s) {
   const p = bulbPlan(s);
   const see = camera(t, p);
-  const [cx, cy] = inTheSky(see, 0, 0);
+  const [cx, cy] = inTheSky(see, SUNSET, 0); // the years begin where the sun went down, and there he stood: when the first ring has gone over him, he is not there any more
   const rings = [spread(t, p.years - 0.14), spread(t, p.one - 0.26)];
   /** What lies inside the ring of a year that has grown to r */
   const within = (r, draw) => {
@@ -349,7 +345,7 @@ export function yearsPicture(ctx, t, s) {
   };
   const [first, second] = rings;
   const dusk = evening(t, p);
-  if (first < 1500) place(ctx, see, t, { ...FIELD, sky: dusk.up, sun: { az: 0, up: dusk.up, r: 88, low: 1, power: dusk.left }, drift: 26 * (t - p.day) });
+  if (first < 1500) place(ctx, see, t, { ...FIELD, sky: dusk.up, sun: { az: SUNSET, up: dusk.up, r: 88, low: 1, power: dusk.left }, drift: 26 * (t - p.day), ...(first < 200 ? himself(see, t, p) : {}) });
   const winter = (seed) => (c) => {
     c.drawImage(season('winter', { snow: 1, old: 0.5 }), -80, -80);
     snow(c, t, { amount: 1, count: 110, wind: -60, seed, a: 0.8 });
@@ -392,7 +388,7 @@ export function yearsPicture(ctx, t, s) {
     layer.globalCompositeOperation = 'destination-out';
     for (const [x, y, wide, high, share] of [[1118, 212, 470, 190, lin(p.years - 0.1, p.years + 0.15, t)], [1124, 386, 330, 130, lin(p.one - 0.2, p.one, t)]]) {
       if (share <= 0) continue;
-      layer.globalAlpha = share;
+      layer.globalAlpha = 0.76 * share; // only dimmed: a ring that ends in the empty sky looks broken
       layer.drawImage(room(wide, high), 80 + x - wide, 80 + y - high, 2 * wide, 2 * high);
     }
     ctx.drawImage(sheet, -80, -80, W + 160, H + 160);
@@ -423,7 +419,7 @@ const litTo = (t, p) => {
 /** The light that rises behind the row when it is complete, and the word itself */
 export function yes(ctx, see, t, p, a = 1) {
   const [cx, cy] = inTheSky(see, 0, 0);
-  const come = rises(t, p.yes - 0.1, 0.55, xo) * a;
+  const come = smooth(p.yes - 0.26, p.yes + 0.36, t) * a;
   if (come <= 0) return;
   halo(ctx, cx, cy, 1500, '#e8805a', 0.8 * come, { flat: 0.56, grain: 0.3 });
   halo(ctx, cx, cy, 760, '#ffb350', 0.75 * come, { flat: 0.56, grain: 0.25 });
@@ -435,7 +431,7 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
   const lens = see ?? camera(t, p);
   const sun = oneDay(t, p, lens);
   place(ctx, lens, t, {
-    ...FIELD, sky: -12, grown: 0.7, old: 1, side: -1, drift: 90, from: -3, below: 0.7 * rises(t, p.yes - 0.1, 0.8, s2), lit: (i) => litAt(i, t, p), shining: litTo(t, p), ...more,
+    ...FIELD, sky: -12, grown: 0.7, old: 1, side: -1, drift: 90, from: -3, below: 0.7 * smooth(p.yes - 0.26, p.yes + 0.5, t), lit: (i) => litAt(i, t, p), shining: litTo(t, p), ...more,
     over: (c) => { if (sun.power > 0) sunDisc(c, sun.x, sun.y, sun.r, sun.power, 0.6); yes(c, lens, t, p); more.over?.(c); },
   });
   for (let i = 0; i < 9; i++) { // every lamp greets the next one with a short flash
@@ -447,7 +443,7 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
   if (t > p.yes - 0.1 && word > 0) {
     ctx.save();
     ctx.globalAlpha *= word;
-    words(ctx, t, [{ w: 'YES', t: p.yes }], 1180, 372, { size: 330, align: 'center', lead: 0.02, dur: 0.4 });
+    words(ctx, t, [{ w: 'YES', t: p.yes }], 590, 392, { size: 360, align: 'center', lead: 0.06, dur: 0.36 });
     ctx.restore();
   }
 }
@@ -485,7 +481,7 @@ export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
   const tremble = lin(p.no - 0.08, p.no + 0.7, t);
   const angle = -0.075 * Math.sin(Math.PI * Math.min(1, 1.6 * tremble)) + 0.03 * (1 - tremble) * Math.sin(46 * (t - p.no)) * (tremble > 0 ? 1 : 0);
   answerPicture(ctx, t, s, {
-    see, word: 1 - smooth(p.end - 0.02, p.end + 0.3, t),
+    see, word: 1 - smooth(p.end - 0.03, p.end + 0.17, t),
     more: {
       from: -8, split: -5,
       among: (c) => {

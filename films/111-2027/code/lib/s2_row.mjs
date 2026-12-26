@@ -67,8 +67,8 @@ const cloud = (n, i) => art(`streak of the row ${n} ${i}`, 1500, 150, (c) => {
 });
 const STREAKS = [[-0.62, 0.3, 1.05, 0], [0.05, 0.38, 0.9, 1], [0.5, 0.235, 1.1, 2], [-0.3, 0.145, 0.8, 1], [0.34, 0.1, 0.62, 0], [-0.75, 0.085, 0.6, 2], [0.86, 0.33, 0.8, 0]];
 
-/** A clump of grass, 300 wide and 260 high, its foot at (150, 256). kind: 0 day, 1 evening, 2 sunset, 3 night, 4 dead stalks in the snow */
-const BLADES = [['#1f4a46', '#a9c96c', '#5e8f58'], ['#241d4e', '#ffc27a', '#7a4a62'], ['#1b1746', '#f08c6a', '#5a3868'], ['#0b0f38', '#4b57b4', '#1a2160'], ['#3f3f86', '#aab4f4', '#565aa6']];
+/** A clump of grass, 300 wide and 260 high, its foot at (150, 256). kind: 0 day, 1 evening, 2 sunset, 3 night, 4 dead stalks in the snow, 5 at night in the light of the whole row */
+const BLADES = [['#1f4a46', '#a9c96c', '#5e8f58'], ['#241d4e', '#ffc27a', '#7a4a62'], ['#1b1746', '#f08c6a', '#5a3868'], ['#0b0f38', '#4b57b4', '#1a2160'], ['#3f3f86', '#aab4f4', '#565aa6'], ['#4a2a58', '#ffe2a0', '#d98f58']];
 const tuft = (n, kind) => art(`tuft of the row ${n} ${kind}`, 300, 260, (c) => {
   const random = prng(900 + 31 * n);
   const [dark, tip, body] = BLADES[kind];
@@ -83,6 +83,13 @@ const tuft = (n, kind) => art(`tuft of the row ${n} ${kind}`, 300, 260, (c) => {
     if (seed > 0.8 && pick > 0.3) form(c, limb([[top[0], top[1] + 16], [top[0] + 3 * bend, top[1] - 10]], [2.4, 5, 1], 10), tip);
   }
   if (kind === 4) form(c, (q) => blob(q, [[96, 262, 1], [112, 240], [150, 226], [190, 238], [206, 262, 1]]), '#c3caf8', sh(0, 262, 0, 236, '#5f6cd0', 0.8));
+  else { // its foot melts into the meadow, because the lens also looks down on it
+    const soil = c.createLinearGradient(0, 260, 0, 196);
+    for (const [at, a] of [[0, 0], [0.35, 0.2], [1, 1]]) soil.addColorStop(at, `rgba(0,0,0,${a})`);
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = soil;
+    c.fillRect(0, 0, 300, 260);
+  }
 });
 const KIND = [0, 1, 1, 2, 3, 3];
 /** A long strip of meadow, blade beside blade, its foot at the lower edge */
@@ -117,6 +124,22 @@ const gilded = (n) => art(`meadow by lamplight ${n}`, LONG, TALL, (c) => {
   c.fillRect(0, 0, LONG, TALL);
   const foot = c.createLinearGradient(0, TALL, 0, TALL - 110); // the feet of the blades stay in the dark
   for (const [at, a] of [[0, 0.1], [0.3, 0.3], [1, 1]]) foot.addColorStop(at, `rgba(0,0,0,${a})`);
+  c.fillStyle = foot;
+  c.fillRect(0, 0, LONG, TALL);
+});
+
+/** How far the light of the whole row reaches out over the grass, x = metres to the right of it */
+const reaches = (x) => 0.82 * (1 - smooth(-0.6, 8.2, x));
+/** The strip number j beside the row (0, 1, 2) in that light. When one lamp after the other goes on, it runs along the meadow with them. */
+const golden = (n, j) => art(`meadow beside the lit row ${n} ${j}`, LONG, TALL, (c) => {
+  c.drawImage(meadow(n, 5), 0, 0, LONG, TALL);
+  c.globalCompositeOperation = 'destination-in';
+  const fade = c.createLinearGradient(0, 0, LONG, 0);
+  for (let i = 0; i <= 8; i++) fade.addColorStop(i / 8, `rgba(0,0,0,${reaches(-1.3 + 2.9 * (j + i / 8)).toFixed(3)})`);
+  c.fillStyle = fade;
+  c.fillRect(0, 0, LONG, TALL);
+  const foot = c.createLinearGradient(0, TALL, 0, TALL - 120);
+  for (const [at, a] of [[0, 0.25], [0.4, 0.6], [1, 1]]) foot.addColorStop(at, `rgba(0,0,0,${a})`);
   c.fillStyle = foot;
   c.fillRect(0, 0, LONG, TALL);
 });
@@ -188,10 +211,10 @@ export function sunDisc(ctx, x, y, r, power = 1, low = 0) {
   form(ctx, circlePts(x, y, r, 90), rgba(mixHex('#fff3cc', '#ffdf9a', Math.round(low * 8) / 8), power), low > 0 && sh(x, y + r, x, y - 0.5 * r, '#ffb05a', 0.85 * low));
 }
 
-/** Low hills along the horizon and the small tower far on the right. The place where the sun goes down stays free. */
-function farAway(ctx, see, t, height, snow) {
+/** Low hills along the horizon and the small tower far on the right. The place where the sun goes down stays free. gold 0..1 = the light of the whole row reaches the tower */
+function farAway(ctx, see, t, height, snow, gold = 0) {
   farHills(ctx, see, height, snow);
-  tower(ctx, see, t, { at: [212, 640], people: 0, lit: clamp((8 - height) / 10), light: [mixHex('#e79a86', '#5f6cd0', clamp(-height / 12)), -1] });
+  tower(ctx, see, t, { at: [212, 640], people: 0, lit: clamp((8 - height) / 10), light: [mixHex(mixHex('#e79a86', '#5f6cd0', clamp(-height / 12)), '#ffb27a', Math.round(12 * gold) / 12), -1] });
 }
 /** Only the hills. height = of the sun in degrees */
 export function farHills(ctx, see, height, snow = 0) {
@@ -220,12 +243,12 @@ const strip = (see, a, b, from, to) => {
   return firm([...edge(a), ...edge(b).reverse()]);
 };
 
-/** The ground: grass, the runway at the left with its middle line and the lamps of the machines on its far side. cyan 0..1 = their light, shining = how many metres of his row are lit: their light lies on the asphalt */
+/** The ground: grass, the runway at the left with its middle line and the lamps of the machines on its far side. cyan 0..1 = their light, shining = how many metres of his row are lit: their light lies on the asphalt and on the meadow */
 export function groundOf(ctx, see, t, { height, snow = 0, cyan = 1, shining = 0 }) {
   const line = horizon(see);
   form(ctx, (c) => c.rect(-80, line, W + 160, H + 160 - line), snow ? '#6470cc' : toneAt(height, 3));
   faded(ctx, height, (i) => ctx.drawImage(groundPlate(i, snow ? 1 : 0), -80, line, WIDE, 700));
-  farAway(ctx, see, t, height, snow);
+  farAway(ctx, see, t, height, snow, smooth(60, 136, shining));
   const asphalt = strip(see, -47, -3.4, -40, 900);
   if (asphalt) form(ctx, asphalt, rgba(snow ? '#3a45a8' : '#11154c', snow ? 0.5 : 0.46), sh(0, line + 1, 0, line + 70, toneAt(height, 5), 0.5));
   const paint = rgba(mixHex(P.cream, toneAt(height, 1), 0.35), 0.62);
@@ -234,10 +257,17 @@ export function groundOf(ctx, see, t, { height, snow = 0, cyan = 1, shining = 0 
     if (points) form(ctx, points, paint);
   }
   if (shining > 0) {
-    for (let j = 0; j < 14; j++) { // many thin layers, so that the light has no edge
-      const points = strip(see, -1.2 - 0.95 * j ** 1.28, 0, 1.2 - 0.42 * j, shining);
-      if (points) form(ctx, points, rgba('#ffa45c', 0.045));
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen'; // light on dark asphalt: the blue under it stays
+    for (let j = 0; j < 18; j++) { // many thin layers, each wider than the one before and not reaching as far: so the light has no edge, and its front is round
+      const wide = 1 + 0.36 * j ** 1.36;
+      const [from, to] = [0.6 - 0.42 * j, shining + 1 - 0.5 * (wide - 1)];
+      for (const [a, b, light] of [[-wide, 0, 0.05], [0, 0.4 * wide, 0.022]]) {
+        const points = strip(see, a, b, from, to);
+        if (points) form(ctx, points, rgba('#ff9a56', light));
+      }
     }
+    ctx.restore();
   }
   for (let i = 44; i >= 0; i--) {
     const [x, y, k, deep] = see([-50, 0.8, 8 + 18 * i]);
@@ -248,9 +278,11 @@ export function groundOf(ctx, see, t, { height, snow = 0, cyan = 1, shining = 0 
   }
 }
 
-/** The meadow between two distances: only what stands at from ≤ z < to is drawn, so that people can stand in it. grown = how much higher it is than in the first summer, gust = wind, lamp(x, z) → 0..1 = golden light on it */
-export function grass(ctx, see, t, { height, from = -99, to = 99, snow = 0, grown = 0, gust = 1, lamp = null }) {
-  const blades = (x, z, picture, w, h, phase, gilt = picture(1), lights = lamp ? lamp(x + w / 2, z) : 0) => {
+/** The meadow between two distances: only what stands at from ≤ z < to is drawn, so that people can stand in it. grown = how much higher it is than in the first summer, gust = wind, lamp(x, z) → 0..1 = golden light of one lamp on it, along(z) → 0..1 = the light of the whole row at this distance */
+export function grass(ctx, see, t, { height, from = -99, to = 99, snow = 0, grown = 0, gust = 1, lamp = null, along = null }) {
+  const [now, share] = lightAt(height);
+  const [kind, next] = [KIND[now], KIND[Math.min(now + 1, KIND.length - 1)]];
+  const blades = (x, z, picture, w, h, phase, gilt = picture(1), lights = lamp ? lamp(x + w / 2, z) : 0, more = null) => {
     const [sx, sy, k, deep] = see([x, 0, z]);
     if (deep < 0.7) return;
     const [wide, high] = [w * k, h * k];
@@ -259,12 +291,16 @@ export function grass(ctx, see, t, { height, from = -99, to = 99, snow = 0, grow
     ctx.globalAlpha *= clamp((deep - 0.7) / 0.35);
     ctx.transform(1, 0, -0.08 * gust * Math.sin(1.5 * t + 0.35 * x + phase) - 0.05 * gust, 1, sx, sy + 0.03 * k);
     const at = [0, -high, wide, high * 1.02];
-    if (snow) ctx.drawImage(picture(4), ...at);
-    else faded(ctx, height, (i) => ctx.drawImage(picture(KIND[i]), ...at));
-    if (lights > 0.02) {
-      ctx.globalAlpha *= lights;
-      ctx.drawImage(gilt, ...at);
-    }
+    const there = ctx.globalAlpha;
+    const lay = (what, a) => {
+      if (a < 0.02) return;
+      ctx.globalAlpha = there * a;
+      ctx.drawImage(what, ...at);
+    };
+    lay(picture(snow ? 4 : kind), 1);
+    if (!snow && next !== kind) lay(picture(next), share);
+    if (more) lay(...more);
+    lay(gilt, lights);
     ctx.restore();
   };
   const row = ([z, size, which, phase, extra]) => {
@@ -279,12 +315,12 @@ export function grass(ctx, see, t, { height, from = -99, to = 99, snow = 0, grow
     let j = 0;
     for (let x = -1.3 + 0.25 * Math.sin(phase); x < reach; x += w * 0.93) {
       const off = Math.min(0.13 * deep, 1.2) * Math.sin(12.9 * j + 2 * phase); // no straight rows
-      blades(x, z + off, (kind) => meadow(which, kind), w, h, phase + j, gilded(which), j === 0 && lamp ? lamp(0.2, z) : 0);
+      blades(x, z + off, (light) => meadow(which, light), w, h, phase + j, gilded(which), j === 0 && lamp ? lamp(0.2, z) : 0, along && j < 3 ? [golden(which, j), along(z)] : null);
       j++;
     }
     ctx.restore();
   };
-  const clump = ([x, z, size, which, phase]) => blades(x - size * 0.55, z, (kind) => tuft(which, kind), (size * 300) / 260, size * (1 + grown) * (snow ? 0.62 : 1), phase);
+  const clump = ([x, z, size, which, phase]) => blades(x - size * 0.55, z, (light) => tuft(which, light), (size * 300) / 260, size * (1 + grown) * (snow ? 0.62 : 1), phase, tuft(which, 1), lamp ? lamp(x, z) : 0, along ? [tuft(which, 5), along(z) * reaches(x)] : null);
   const all = [...ROWS.map((one) => [one[0], row, one]), ...TUFTS.map((one) => [one[1] - 0.01, clump, one])].filter(([z]) => z >= from && z < to).sort(([one], [other]) => other - one);
   for (const [, draw, one] of all) draw(one);
 }
