@@ -22,11 +22,15 @@ Alle Agenten der Tabelle: claude-opus-5-6, Denkstufe max.
 | Teil 6 bis 10 | Nachprüfung und Reparatur | claude-opus-5-6 | max | 299.302 |
 | Teil 1 und 3, frischer Blick | Kritik | claude-opus-5-6 | max | 367.999 |
 | Beschreibung, Kapitel, Tags, Faktenstand vom Upload-Tag | Text | claude-opus-5-6 | max | 380.658 |
+| Sitzungsprotokoll für den Modell-Nachweis holen (drei Agenten) | Technik | claude-opus-5-6 | max | 954.494 |
+| Zuschauer-Kritik am fertigen Sprechtext (Wiederholung, lief am 23.12. auf Fable 5.2) | Kritik | claude-opus-5-6 | max | 337.295 |
+| Nachprüfung Text, Untertitel, Beschreibung (Wiederholung) | Prüfung | claude-opus-5-6 | max | 275.820 |
 
-**Summe gemessen: 5,00 Mio.** Nicht enthalten: die Rohfassung vom 23. und 24.12. (Hook bis Teil 7, erster Bau) und die Reparatur von Teil 1 bis 3 am 24.12., deren Zählung mit dem Nutzungslimit verloren ging. Das Skript hat vorher rund 2,6 Mio gekostet.
+**Summe gemessen: 6,57 Mio.** Nicht enthalten: die Rohfassung vom 23. und 24.12. (Hook bis Teil 7, erster Bau) und die Reparatur von Teil 1 bis 3 am 24.12., deren Zählung mit dem Nutzungslimit verloren ging. Das Skript hat vorher rund 2,6 Mio gekostet.
 Geld: rund 3 $ bei fal für Musik, keine Mirelo-Geräusche.
 
 Hebel für die nächsten Filme:
 - Kritik und Reparatur in einem Auftrag kosten halb so viel wie zwei getrennte Agenten (Teil 6 und 7: 115.279).
 - Untertitel gleich beim Bau ins Bild legen. Ihre Lesbarkeit auf hellem Grund hat hier eine eigene Runde gekostet.
 - Korngröße der gespeicherten Zeichnungen von Anfang an in einer Tabelle festhalten, sonst sehen Teilstücke von mehreren Rechnern verschieden aus.
+- Das Sitzungsprotokoll für die Modell-Sperre gleich nach jedem Bautag holen. Am Schluss waren es 534 Seiten und fast eine Million Tokens.

@@ -1,9 +1,11 @@
-# Film 123 · Stand (24.12.2026, abends)
+# Film 123 · Stand (26.12.2026)
 
-Jakob, 24.12.: Dieser Stil ist der beste, der Film wird darin fertig gebaut. Den fertigen Film nimmt er selbst ab, erst danach wird eingeplant.
+Fertig animiert, vertont und gemischt. Laufzeit 19:37 (1.177,05 s, 35.312 Bilder bei 30 fps).
 
-- Grundgerüst (`engine.mjs`, `film.mjs`, `lib/timing.mjs`, `scenes/clips123.mjs`) am 24.12. mit Opus 5.6 max neu geschrieben, Bild bitgleich zur alten Fassung.
-- Hook und Teil 1 bis 3: Muss-Listen der ersten Kritik abgearbeitet, darunter das Flackern bei 4:10. Neue Kritik folgt.
-- Teil 4 bis 7: alle Zeilen angelegt, letzter Durchgang und Kritik fehlen.
-- Teil 8 bis 10: Bildplan am 24.12. mit max neu durchgegangen, Bau folgt.
-- Render nur in Stücken, deren Nähte auf harten Schnitten liegen (Werbepausen, Clips): Der Bausatz merkt sich die Korngröße je Prozess, mitten im Shot springt sonst das Korn.
+- **Animation:** Grundgerüst, Bausatz und alle elf Teile (Hook, Teil 1 bis 10) mit Opus 5.6 max geschrieben. Nachweis in `../modell-nachweis.json`.
+- **Kritik:** letzte Noten je Teil am Ende von `motion-kritik.md`, kein Muss offen.
+- **Nähte:** An 58 Stellen, an denen ein neuer Render-Prozess beginnen kann (alle 20 s), sieht das Bild gleich aus wie im durchlaufenden Prozess. Der Render darf also überall geteilt werden. Die Korngröße jeder gespeicherten Zeichnung steht fest in einer Tabelle, dazu gehört `node korn.mjs` nach jeder Bildänderung.
+- **Harte Schnitte** nur an den fünf Werbepausen (166,49 · 402,41 · 594,55 · 777,44 · 933,07 s) und an den Interview-Clips.
+- **Clips:** Die Bilder der sieben Interview-Ausschnitte liegen nicht im Repo. `render.mjs` sucht sie unter `F123CLIPS` und bricht mit `STRICT=1` ab, wenn sie fehlen. Diese Abschnitte rendert der eigene Rechner (`home` in `render-job.json`), den Rest die GitHub-Rechner.
+
+Render, Zusammenfügen und Master: `bausatz/README.md`, Abschnitt „Endrender und Master“.

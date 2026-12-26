@@ -2569,4 +2569,8 @@ Nach den letzten Runden noch behoben und an Standbildern geprüft, ohne neue Not
 
 Bewusst offen, alles im Lauf kaum zu sehen: 3.08 (Zettel hinter dem Untertitel, vier Bilder), 3.02 (47 und 15 kurz übereinander), der Fußschatten auf hellem Papier, die Strecke mit großen Kreisen 3.06 bis 3.13.
 
-Nähte: An 57 Stellen, an denen ein neuer Render-Prozess beginnen kann (alle 20 s), ist das Bild gleich dem eines durchlaufenden Prozesses.
+Nähte: An 58 Stellen, an denen ein neuer Render-Prozess beginnen kann (alle 20 s), ist das Bild gleich dem eines durchlaufenden Prozesses.
+
+Modell-Sperre am 26.12.2026 um 10:00 Wien: FREI. 27 Dateien nachweislich mit Opus 5.6 und Denkstufe max entstanden, 44 saubere Agenten, Protokoll lückenlos ab 22.12. 21:34.
+
+Motion-Kritik ✓ – frei zum Render
