@@ -512,3 +512,8 @@ export function landing(ctx, t, s) {
   if (t < p.every - 0.04) fromAbove(ctx, t, p);
   else runway27(ctx, t, p);
 }
+/** For the scene list: the seconds in which something is so quick that it needs motion blur. Their rings sink past us, the camera lifts its look */
+export function quickInLanding(s) {
+  const p = landingPlan(s);
+  return [[p.machines - 0.36, p.years + 0.6], [p.every - 0.04, p.yours + 0.6]];
+}

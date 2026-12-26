@@ -7,7 +7,7 @@ import { callPicture } from '../lib/s6_call.mjs';
 import { everybody } from '../lib/s6_everybody.mjs';
 import { father } from '../lib/s6_father.mjs';
 import { kitchen } from '../lib/s6_kitchen.mjs';
-import { landing } from '../lib/s6_landing.mjs';
+import { landing, quickInLanding } from '../lib/s6_landing.mjs';
 import { midnight } from '../lib/s6_midnight.mjs';
 import { palm } from '../lib/s6_palm.mjs';
 import { pathPicture } from '../lib/s6_path.mjs';
@@ -28,8 +28,8 @@ export default () => [
   { id: 'S.07', draw: cab, out: { k: 'fn', lead: 0.3, dur: 1.36, fn: lampsAreRings } }, // with S.08 and S.09: one ride from the tower down to the desk on the field. Its lamps rise and are the two rings over your house
   { id: 'S.10', draw: callPicture, out: { k: 'fn', lead: 0.36, dur: 1.16, fn: sheetIsPhone } }, // with S.11. The sheet on the ring is your phone
   { id: 'S.12', draw: pathPicture, out: { k: 'fn', lead: 0.4, dur: 1.4, fn: pathIsRunway } }, // the garden path grows into the great runway
-  { id: 'S.13', draw: everybody, out: { k: 'fn', lead: 0.3, dur: 0.95, fn: keyIsSwitch } }, // with S.14 and S.15. The talk key of the microphone is the switch of the lamp beside your bed
-  { id: 'S.16', draw: awake, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: outOfTheWindow } }, // out through your window
+  { id: 'S.13', draw: everybody, out: { k: 'fn', lead: 0.3, dur: 0.75, fn: keyIsSwitch } }, // with S.14 and S.15. The talk key of the microphone is the switch of the lamp beside your bed
+  { id: 'S.16', draw: awake, out: { k: 'fn', lead: 0.2, dur: 1.25, fn: outOfTheWindow } }, // out through your window
   { id: 'S.17', draw: clarksHouseAndHand, out: { k: 'fn', lead: 0, dur: 1.36, fn: nightIsStencil } }, // the whole night is a stencil, and the light in the window is paint
   { id: 'S.18', draw: stencil, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: slatsAreLamps } }, // with S.19 and S.20: one ride along the fence. Its planks are the lamps of runway 27
   { id: 'S.21', draw: walk, out: { k: 'fn', lead: 0.2, dur: 1.1, fn: pastDecember } }, // over the last hill to the harbour that stood behind December all the time
@@ -38,5 +38,5 @@ export default () => [
   { id: 'S.25', draw: advice, out: { k: 'fn', lead: 0.5, dur: 0.6, fn: dropFalls } }, // with S.26 to S.31: one ride through the window into the attic, to him, to the tea, back to the machine outside, up to one drop. The camera falls after it into the night
   { id: 'S.32', draw: nine, out: { k: 'fn', lead: 0.43, dur: 1.4, fn: ringIsSun } }, // one of the nine rings sinks and is the sun over a school
   { id: 'S.33', draw: school, out: { k: 'fn', lead: 0.5, dur: 1.15, fn: sunIsLamp } }, // with S.34: behind him to the gate, there his father stays with us. Then we fly into the sun, and it is the lamp beside your bed
-  { id: 'S.35', draw: landing }, // with S.36 to S.38 and the end screen: one camera, from the ceiling of your room to the last of the nine that lands
+  { id: 'S.35', draw: landing, fast: quickInLanding }, // with S.36 to S.38 and the end screen: one camera, from the ceiling of your room to the last of the nine that lands
 ];
