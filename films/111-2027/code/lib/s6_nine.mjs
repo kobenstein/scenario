@@ -78,17 +78,20 @@ export function askew(ctx, see, { at, r, up, round = 2.4 }, t, { lit = 1, fresh 
   const px = r * middle[2];
   const path = (from, back) => (q) => { for (const list of [from, back.toReversed()]) { list.forEach(([x, y], i) => (i ? q.lineTo(x, y) : q.moveTo(x, y))); q.closePath(); } };
   ctx.save();
-  ctx.globalAlpha *= a;
+  const whole = ctx.globalAlpha;
+  ctx.globalAlpha = whole * a;
   // light in the air round the band
   ctx.save();
+  ctx.globalAlpha = whole;
   ctx.globalCompositeOperation = 'screen';
-  ctx.strokeStyle = rgba(base, 0.021 * lit * (1 + 0.6 * fresh));
   ctx.lineJoin = 'round';
   const centre = line(0.94 * r);
   ctx.beginPath();
   centre.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
   ctx.closePath();
-  for (let i = 1; i <= 20; i++) { ctx.lineWidth = (0.1 * px + 5) * (i / 20) ** 1.7 * 7 + 0.11 * px; ctx.stroke(); }
+  // alpha has only 255 steps: twenty strokes that all take the same step at once are a jump of the light. So they take it one after another
+  const strength = 255 * 0.021 * lit * (1 + 0.6 * fresh) * a;
+  for (let i = 1; i <= 20; i++) { ctx.strokeStyle = rgba(base, Math.floor(strength + ((0.618 * i) % 1)) / 255); ctx.lineWidth = (0.1 * px + 5) * (i / 20) ** 1.7 * 7 + 0.11 * px; ctx.stroke(); }
   ctx.restore();
   const [left, right] = [middle[0] - px, middle[0] + px];
   form(ctx, path(line(r, 0.05 * r), line(0.875 * r, 0.05 * r)), deep); // its thickness, seen from below

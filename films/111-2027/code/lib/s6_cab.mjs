@@ -259,7 +259,7 @@ export function grassLamp(c, x, y, k, lit, ground = 1, cold = 0) {
 export function fieldLamps(t, s, tilt = 0) {
   const p = cabPlan(s);
   const { see } = flight(t, p, tilt);
-  return Array.from({ length: 2 * SIGNS }, (_, i) => { const [x, y, k] = see(lampOf(i)); return [x, y, k, s2(lin(falls(i, p) + FALL - 0.07, falls(i, p) + FALL + 0.1, t))]; });
+  return Array.from({ length: 2 * SIGNS }, (_, i) => { const [x, y, k] = see(lampOf(i)); return [x, y, k, s2(lin(falls(i, p) + FALL - 0.1, falls(i, p) + FALL + 0.08, t))]; });
 }
 export const fieldHorizon = (t, s) => { const { see } = flight(t, cabPlan(s)); return see([0, see.at[1], 5000])[1]; };
 /** Her letters: up from the screen into the sky, and from there down to the ground */
@@ -281,7 +281,7 @@ function letters(c, see, t, p) {
       const [gx, gy, k] = see(lampOf(i));
       const e = down ** 2.1;
       const at = { x: mix(x, gx, s2(down) * 0.6 + 0.4 * down), y: mix(y, gy - 0.12 * k, e) - 26 * Math.sin(Math.PI * down), size: mix(1, (0.3 * k) / SIZE, s2(down)) };
-      halo(c, at.x, at.y - 40 * at.size, (110 + 60 * down) * at.size + 10, '#ffb64e', 0.75 * s2(lin(0, 0.5, down)), { grain: 0.2 });
+      halo(c, at.x, at.y - 40 * at.size, (110 + 60 * down) * at.size + 10, '#ffb64e', 0.75 * s2(lin(0, 0.5, down)) * (1 - s2(lin(0.82, 1, down))), { grain: 0.2 }); // the lamp it becomes takes its light over
       return { ...at, turn: 0.5 * down * (n % 2 ? 1 : -1), a: Math.min(1, 6 * (1 - down)) };
     });
   });

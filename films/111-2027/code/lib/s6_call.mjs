@@ -66,7 +66,8 @@ function caller(c, see, t, p) {
   const calls = s2(lin(p.ask - 0.5, p.ask - 0.02, t));
   const shout = calls * (0.5 + 0.5 * Math.sin(9 * (t - p.ask)) ** 2) * s2(lin(p.ask - 0.05, p.ask + 0.1, t)) * (1 - s2(lin(p.done, p.done + 0.25, t)));
   const looks = glide(t, [[p.circling - 0.5, 0], [p.circling + 0.2, 1], [p.house - 0.3, 1], [p.house + 0.25, 0.25], [p.treatment - 0.35, 0.3], [p.treatment + 0.15, 1], [p.permit - 0.2, 0.9], [p.permit + 0.3, 0.75], [p.ask - 0.4, 0.8], [p.ask, 1]]);
-  const body = { t, ph, amp, look: CAST.you, hair: 'short', lean: 0.12 * amp - 0.1 * (1 - amp) - 0.4 * calls - 0.12 * shout, bow: -0.04 * calls, nod: 0.2 + 0.95 * looks + 0.25 * calls, wind: 0.24 - 0.5 * amp + 0.12 * Math.sin(1.1 * t), l: 0.15, r: 1, shade: 0.85 };
+  // you lean back from the feet up. A bow would cut the coat in two at the hip, and that from one picture to the next
+  const body = { t, ph, amp, look: CAST.you, hair: 'short', lean: 0.12 * amp - 0.1 * (1 - amp) - 0.7 * calls - 0.12 * shout, nod: 0.2 + 0.95 * looks + 0.25 * calls, wind: 0.24 - 0.5 * amp + 0.12 * Math.sin(1.1 * t), l: 0.15, r: 1, shade: 0.85 };
   const on = (point) => onBody(point, body);
   const light = { sun: [0.9, -0.5], shine: 1, shade: 0.8, size: 122 };
   scaled(c, x, y, h / 1000, (q) => {

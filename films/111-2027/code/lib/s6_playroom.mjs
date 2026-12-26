@@ -335,6 +335,10 @@ export function popsicle(c, tone, { ice = 1, glow = 0.8, melt = 0 } = {}) {
   form(c, limb([[-half + 7, top + 44], [-half + 7, -stick - 30]], [1.4, 3.4, 1.4], 12), rgba('#ffffff', 0.75));
   form(c, limb([[-20, top + 12], [2, top + 7]], [1.5, 3], 8), rgba('#ffffff', 0.7));
 }
+/** One bare stick, upright: origin at its lower end, 138 px high. The end where the ice was still has a little of its colour */
+export function bareStick(c, i) {
+  form(c, (q) => q.roundRect(-7, -138, 14, 138, 7), '#dcb072', sh(10, 0, -4, 0, '#fff0c4', 0.95), sh(-10, 0, 2, 0, '#7a4a34', 0.6), sh(0, -140, 0, -96, ['#ee6f92', '#7fd3a0', '#9a7be6', '#ff9a3c'][i % 4], 0.55));
+}
 /** The glass on the counter of the toy kitchen, with the sticks that have collected in it. falling(i) = null (it lies in the glass) or { share 0..1, from: [x, y, turn] } = where the hand has let go of stick i */
 export const GLASS = { x: KITCHEN.x + 38, foot: KITCHEN.counter - 6 };
 export function glassOfSticks(ctx, count, falling = () => null) {
@@ -345,9 +349,7 @@ export function glassOfSticks(ctx, count, falling = () => null) {
     if (share <= 0) continue;
     const turn = mix(from[2], LEAN[i], s2(share));
     const [px, py] = [mix(from[0], x + 40 * LEAN[i], share), mix(from[1], foot - 8, share * share)];
-    scaled(ctx, px, py, 1, (c) => {
-      form(c, (q) => q.roundRect(-7, -138, 14, 138, 7), '#dcb072', sh(10, 0, -4, 0, '#fff0c4', 0.95), sh(-10, 0, 2, 0, '#7a4a34', 0.6), sh(0, -140, 0, -96, ['#ee6f92', '#7fd3a0', '#9a7be6', '#ff9a3c'][i % 4], 0.55));
-    }, turn);
+    scaled(ctx, px, py, 1, (c) => bareStick(c, i), turn);
   }
   const outline = [[x - 38, foot - 104, 1], [x - 32, foot - 6], [x - 26, foot, 1], [x + 26, foot, 1], [x + 32, foot - 6], [x + 38, foot - 104, 1]];
   form(ctx, (q) => blob(q, outline, { k: 0.2 }), rgba('#cfe0ff', 0.16), sh(x + 40, 0, x + 14, 0, '#ffe2ac', 0.75), sh(x - 40, 0, x - 22, 0, '#9fb0ee', 0.5));
@@ -420,15 +422,19 @@ export function room(ctx, t, cam, { more = null, onWall = null, cyan = 0, behind
   lay(sofa(), SOFA);
   tuft(ctx, t, up);
   behind?.(ctx);
+  blankets(ctx, t);
+  ctx.restore();
+}
+/** The quilt, which goes up and down with the breath of the child, and before it the arm of the sofa: from behind them the small hands come out */
+export function blankets(ctx, t) {
   const breath = 1 + 0.009 * Math.sin(1.5 * t);
   ctx.save();
   ctx.translate(0, 900);
   ctx.scale(1, breath);
   ctx.translate(0, -900);
-  lay(quilt(), QUILT);
+  ctx.drawImage(quilt(), QUILT.x, QUILT.y, QUILT.w, QUILT.h);
   ctx.restore();
   ctx.drawImage(armOfSofa(), ARM.x - 100, ARM.top - 30, 200, 400);
-  ctx.restore();
 }
 /** The toy kitchen with its lantern, in the plane of the sofa */
 export function toyKitchen(ctx, t, air = 1) {

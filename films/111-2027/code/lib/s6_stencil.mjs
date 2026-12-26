@@ -290,7 +290,6 @@ function painted(ctx, shares, x, y) {
   const [sheet, c] = memo('SOON on the fence, wet', () => canvas(BOX.wide, BOX.high));
   c.reset();
   const here = ([px, py]) => [px - BOX.x, py - BOX.y];
-  c.lineWidth = 104;
   c.lineCap = 'round';
   c.lineJoin = 'round';
   c.strokeStyle = '#ffffff';
@@ -299,6 +298,7 @@ function painted(ctx, shares, x, y) {
     const across = letter.points.map(([px]) => px - BOX.x);
     const [left, right] = [Math.min(...across), Math.max(...across)];
     c.save();
+    c.lineWidth = 104 * smooth(-40, 150, shares[i] * letter.long); // the paint needs a moment before it comes out in full
     c.beginPath();
     c.rect(left - 33, 0, right - left + 66, BOX.high); // it does not reach over to its neighbours
     c.clip();

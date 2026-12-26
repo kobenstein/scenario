@@ -1,7 +1,7 @@
 // S.26 to S.31 · The weekend in Jack Clark's attic. A bundle of blankets with a tuft of hair, and beside it a big man on a tiny stool at a toy kitchen, his knees almost at his ears.
 // Everything happens in the set of s6_playroom.mjs. The camera pans to him, comes closer for the tea and the popsicles, goes back when the machine stops outside the round window, and comes very close for one drop.
 import { blob, clamp, dress, form, glide, halo, limb, lin, mix, orb, P, rgba, s2, scaled, sh, spline, withUnit } from '../../../../bausatz/index.mjs';
-import { handAt, POSE } from '../../../../bausatz/hands.mjs';
+import { handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
 import { spin, turbine } from './machine.mjs';
 import { smooth } from './passage.mjs';
@@ -9,9 +9,9 @@ import { yearLine } from './ring.mjs';
 import { CLARK } from './s1_teile.mjs';
 import { fullArm } from './s3_teile.mjs';
 import {
-  DEEP, FLOOR, glassOfSticks, ICE, KITCHEN, LANTERN, lens, LONG, popsicle, pot, POT, rabbit, room, smallTable, steam, toyKitchen,
+  bareStick, blankets, DEEP, FLOOR, glassOfSticks, ICE, KITCHEN, LANTERN, lens, LONG, popsicle, pot, POT, rabbit, room, smallTable, steam, toyKitchen,
 } from './s6_playroom.mjs';
-import { between, typeOn, underneath, wayOf } from './s6_teile.mjs';
+import { between, layDown, page, typeOn, underneath, wayOf } from './s6_teile.mjs';
 
 const TRIP = 0.72; // the small hand: one way out to the popsicles and back under the blankets
 const OUT = 0.34; // of that, the way out
@@ -149,34 +149,52 @@ function hands(t, p) {
 const TONES = ['rose', 'lime', 'violet', 'orange'];
 const FIRST = -1.02; // the angle of the one that is offered, 0 = upright
 const STEP = 0.5;
+const TAKES = 0.02; // so long after the small hand has arrived the popsicle goes from one hand to the other
 /** Which popsicles are still in his fist: [tone, angle] */
 function fan(t, p, alone) {
-  const gone = [0, 1, 2].reduce((sum, i) => sum + s2(lin(p.first + i * TRIP + 0.08, p.first + i * TRIP + 0.42, t)), 0);
-  return TONES.map((tone, i) => ({ tone, angle: mix(FIRST + STEP * (i - gone), HELD.turn, i === 3 ? alone : 0), there: i > 2 || t < p.first + i * TRIP + 0.03 })).filter(({ there }) => there);
+  const run = t - p.first;
+  const gone = [0, 1, 2].reduce((sum, i) => sum + s2(lin(0.08, 0.42, run - i * TRIP)), 0);
+  return TONES.map((tone, i) => ({ tone, angle: mix(FIRST + STEP * (i - gone), HELD.turn, i === 3 ? alone : 0), there: i > 2 || run - i * TRIP < TAKES })).filter(({ there }) => there);
 }
 const PYJAMA = dress(['#8a80d6', '#fff0dc', '#40357f'], ['#c98f69', '#ffd9ae', '#6a4650']);
-const LETS_GO = -0.13; // when the hand is over the glass it drops the stick of the last one
-/** Its way: from deep under the blankets up beside the pillow and over the glass to the popsicle that is offered. share 0..1 */
-const smallWay = ([fx, fy]) => wayOf(spline([[1262, 752], [1352, 566], [1378, 452], [1440, 448], [1512, 500], [fx + 108 * Math.sin(FIRST), fy - 108 * Math.cos(FIRST)]], 60));
+const LETS_GO = -0.11; // when the hand is over the glass it drops the stick of the last one
+const GRIP = 108; // so far above the lower end of the stick it takes hold, just below the ice
+/** Its way: up from behind the arm of the sofa and over the glass to the popsicle that is offered. share 0..1 */
+const smallWay = ([fx, fy]) => wayOf(spline([[1372, 752], [1376, 600], [1384, 470], [1440, 448], [1512, 500], [fx + GRIP * Math.sin(FIRST), fy - GRIP * Math.cos(FIRST)]], 60));
 const shareOut = (since) => (since < 0 ? s2(lin(-OUT, 0, since)) : 1 - s2(lin(0.04, TRIP - OUT, since)));
-/** The small arm: where its hand is, what it holds. null = nothing to see of it */
+/** The small arm: where its hand is, how far it is shut, what it holds (stick = the number the stick will have in the glass). null = nothing to see of it */
 function smallArm(t, p, offer) {
   const run = t - p.first;
   const count = Math.floor((run + OUT) / TRIP);
   if (run < -OUT || count > 2) return null;
-  const since = run - count * TRIP; // −.34 it leaves … 0 it takes the popsicle … .38 it is back under the blankets, with it
+  const since = run - count * TRIP; // −.34 it leaves … 0 it has arrived … .38 it is back under the blankets, with the popsicle
   const share = shareOut(since);
   const way = smallWay(offer);
-  return { palm: way(way.long * share), share, holds: since > 0.02 ? TONES[count] : null, stick: count > 0 && since < LETS_GO, shut: s2(lin(-0.1, 0.02, since)) };
+  const shut = Math.max(s2(lin(-0.05, TAKES, since)), count > 0 ? 1 - s2(lin(LETS_GO - 0.02, LETS_GO + 0.04, since)) : 0);
+  return { palm: way(way.long * share), share, shut, holds: since >= TAKES ? TONES[count] : null, stick: count > 0 && since <= LETS_GO ? count + 3 : null };
 }
 const STICK = [4, 40, -0.5]; // how the stick lies in the small hand
 /** The sticks that fall into the glass: number i of the glass, there were four of them already */
 function falling(i, t, p, offer) {
   if (i < 4) return null;
-  const let_go = p.first + (i - 3) * TRIP + LETS_GO;
+  const since = t - p.first - (i - 3) * TRIP;
   const way = smallWay(offer);
   const [x, y] = way(way.long * shareOut(LETS_GO));
-  return { share: lin(let_go, let_go + 0.24, t), from: [x + STICK[0], y + STICK[1], STICK[2]] };
+  return { share: lin(LETS_GO, LETS_GO + 0.24, since), from: [x + STICK[0], y + STICK[1], STICK[2]] };
+}
+/** The small arm with what it holds, on a page of its own: it comes out from behind the blankets and the arm of the sofa, but then it is before the glass and the toy kitchen */
+function reachingOut(ctx, t, { palm, share, shut, holds, stick }) {
+  const lean = mix(-0.3, 0.16, smooth(0, 0.4, share)) + (FIRST - 0.16) * smooth(0.5, 1, share); // in the end exactly as he holds it
+  const elbow = glide(share, [[0, [1334, 860]], [0.5, [1350, 592]], [0.7, [1372, 556]], [1, [1438, 594]]]);
+  const roll = glide(share, [[0, 10], [0.5, 15], [0.7, 44], [1, 78]]);
+  layDown(ctx, page(ctx, 'the small arm', (c) => {
+    c.imageSmoothingQuality = 'medium';
+    if (holds) scaled(c, palm[0] - GRIP * Math.sin(lean), palm[1] + GRIP * Math.cos(lean), 1, (q) => popsicle(q, holds, { glow: 0.85 }), lean);
+    if (stick) scaled(c, palm[0] + STICK[0], palm[1] + STICK[1], 1, (q) => bareStick(q, stick), STICK[2]);
+    fullArm(c, PYJAMA, [1316, 700], palm, { pose: mixPose(POSE.open, POSE.grip, shut), side: 'right', yaw: 168, pitch: 6, roll }, { elbow, size: 82, wide: [36, 33, 25], sun: [0.8, -0.5], shine: 0.95, shade: 0.7 });
+    c.globalCompositeOperation = 'destination-out';
+    blankets(c, t);
+  }));
 }
 
 /** The man in units of his body, behind the toy kitchen and what stands on it */
@@ -213,18 +231,16 @@ function man(c, t, p, now) {
   bent(() => hem(c));
   return { nearShoulder, light };
 }
-/** His near arm with what it holds: it goes in front of the toy kitchen */
-function nearArm(c, now, { nearShoulder, light }, things) {
-  const palm = body(now.near);
+/** His near arm: it goes in front of the toy kitchen and closes round what it holds */
+function nearArm(c, now, { nearShoulder, light }) {
   const how = { pose: POSE.grip, side: 'left', yaw: 180, pitch: 8, roll: mix(-78, -92, now.lift) };
-  things?.(c, palm);
-  fullArm(c, HOME, nearShoulder, palm, how, { bend: 1, size: 122, wide: [58, 50, 34], ...light, rim: 0.12 });
+  fullArm(c, HOME, nearShoulder, body(now.near), how, { bend: 1, size: 122, wide: [58, 50, 34], ...light, rim: 0.12 });
 }
 /** The wooden spoon from its bowl at `low` to its end at `high` */
-function spoon(c, low, high, a = 1, size = 1) {
+function spoon(c, low, high, a = 1) {
   c.save();
   c.globalAlpha *= a;
-  form(c, limb([low, high], [6 * size, 5 * size], 10), '#c98a4e', sh(low[0] - 8 * size, 0, low[0] + 6 * size, 0, '#ffe9b8', 0.8));
+  form(c, limb([low, high], [6, 5], 10), '#c98a4e', sh(low[0] - 8, 0, low[0] + 6, 0, '#ffe9b8', 0.8));
   c.restore();
 }
 
@@ -342,20 +358,12 @@ export function weekend(ctx, t, s, cam) {
     snow: snowOutside(t, p), more: (c, window) => machineOutside(c, t, p, window), cyan, up: 10 * reach * (1 - pulled),
     onWall: (c) => onTheWall(c, t, cam, p),
     behind: (c) => withUnit(cam.layer(0)[0], () => {
-      if (pulled < 1) {
-        const [x, y] = [mix(1010, 1052, pulled), 476 + 150 * pulled ** 1.3];
-        rabbit(c, x, y, 0.74, { ear: 0.7 * lin(0.05, 0.4, pulled), turn: 0.34 * pulled });
-        if (reach > 0) {
-          const palm = [mix(1096, 1052, reach) + (x - 1010), mix(560, 432, reach) + (y - 476)];
-          fullArm(c, PYJAMA, [1150, 600], palm, { pose: reach < 0.9 ? POSE.reach : POSE.grip, side: 'left', yaw: 180, pitch: 6, roll: -58 }, { elbow: [1142, 520], size: 78, wide: [34, 32, 24], sun: [0.9, -0.2], shine: 0.9, shade: 0.7 });
-        }
-      }
-      if (small) {
-        const { palm, holds, share } = small;
-        if (holds) scaled(c, palm[0] + 6, palm[1] + 34, 1, (q) => popsicle(q, holds, { glow: 0.8 }), mix(-0.3, 0.16, smooth(0, 0.4, share)) + (FIRST - 0.16) * smooth(0.5, 1, share));
-        if (small.stick) scaled(c, palm[0] + STICK[0], palm[1] + STICK[1], 1, (q) => popsicle(q, 'rose', { ice: 0 }), STICK[2]);
-        fullArm(c, PYJAMA, [1326, 580], palm, { pose: small.shut > 0.5 || small.stick ? POSE.grip : POSE.open, side: 'right', yaw: 168, pitch: 6, roll: mix(14, 84, smooth(0.4, 0.9, share)) }, { bend: -1, upper: 128, fore: 126, size: 82, wide: [36, 33, 25], sun: [0.8, -0.5], shine: 0.95, shade: 0.7 });
-      }
+      if (pulled >= 1) return;
+      const [x, y] = [mix(1010, 1052, pulled), 476 + 150 * pulled ** 1.3];
+      rabbit(c, x, y, 0.74, { ear: 0.7 * lin(0.05, 0.4, pulled), turn: 0.34 * pulled });
+      if (reach <= 0) return;
+      const palm = [mix(1096, 1052, reach) + (x - 1010), mix(560, 432, reach) + (y - 476)];
+      fullArm(c, PYJAMA, [1150, 600], palm, { pose: mixPose(POSE.reach, POSE.grip, smooth(0.7, 1, reach)), side: 'left', yaw: 180, pitch: 6, roll: -58 }, { elbow: [1142, 520], size: 78, wide: [34, 32, 24], sun: [0.9, -0.2], shine: 0.9, shade: 0.7 });
     }),
   });
   on(DEEP.sofa, (c) => {
@@ -369,10 +377,12 @@ export function weekend(ctx, t, s, cam) {
     const inPot = [POT.x + 12, POT.y - 40];
     if (now.spoon > 0) spoon(c, inPot, [inPot[0] + 30, inPot[1] - 92], now.spoon);
     if (cyan > 0) halo(c, LANTERN.x, LANTERN.y - 700, 1500, P.c2, 0.16 * cyan, { grain: 0.4 });
-    scaled(c, HIM.x, FLOOR, HIM.k, (q) => nearArm(q, now, hold, (w) => {
-      if (now.holds === 'spoon' && now.spoon < 1) { const [ax, ay] = body([POT.x + 8 + 0.6 * (now.near[0] - POT.x - 16), POT.y - 34]); spoon(w, [ax, ay], [body(now.near)[0] + 6, body(now.near)[1] - 46], 1 - now.spoon, 1 / HIM.k); }
-      if (now.holds === 'popsicles') for (const { tone, angle } of fan(t, p, now.alone).toReversed()) scaled(w, ...body(now.near), 1 / HIM.k, (v) => popsicle(v, tone, { glow: 0.85, melt: tone === 'orange' ? now.alone : 0 }), angle);
-    }));
+    // what his near hand holds, then the small hand that takes one of them, last his own arm
+    const [nx, ny] = now.near;
+    if (now.holds === 'spoon' && now.spoon < 1) spoon(c, [POT.x + 8 + 0.6 * (nx - POT.x - 16), POT.y - 34], [nx + 8.4, ny - 64.4], 1 - now.spoon);
+    if (now.holds === 'popsicles') for (const { tone, angle } of fan(t, p, now.alone).toReversed()) scaled(c, nx, ny, 1, (q) => popsicle(q, tone, { glow: 0.85, melt: tone === 'orange' ? now.alone : 0 }), angle);
+    if (small) reachingOut(c, t, small);
+    scaled(c, HIM.x, FLOOR, HIM.k, (q) => nearArm(q, now, hold));
     drop(c, t, p);
   });
   on(DEEP.table, (c) => smallTable(c, t, glide(t, [[p.name, 0.16], [p.fever, 0.24], [p.fever + 0.55, 0.78], [p.spent, 0.8]])));

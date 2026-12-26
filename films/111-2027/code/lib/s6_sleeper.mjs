@@ -23,7 +23,8 @@ export function sleeperOnRunway(ctx, see, t, { glow = 1, behind = 1 } = {}) {
   const m = ([x, y, z, corner]) => { const [sx, sy] = see([x, y, z]); return [sx, sy, corner]; };
   const line = (points) => points.map(m);
   const k = see([0, TOP, 0])[2];
-  if (see([0, TOP, NEAR])[3] < 8 || m([0, 16, 0])[1] > 1130) return;
+  const highest = Math.min(...[[-HALF - 0.5, 17.4, FAR], [-HALF - 0.5, 19.1, 0], [-HALF - 0.9, 20.2, NEAR], [0, 16, FAR]].map((point) => m(point)[1])); // its head end comes into the picture first
+  if (see([0, TOP, NEAR])[3] < 8 || highest > 1100) return;
   const breath = 0.4 * Math.sin(1.9 * t - 0.6);
   const ridge = RIDGE.map(([x, y, z, lifts]) => [x, y + breath * lifts, z]);
   const [rowTop, rowEdge, rowHem, rowGround] = [m([0, 15.6, 0])[1], m([0, TOP, NEAR])[1], m([0, 3, NEAR - 0.8])[1], m([0, 0, NEAR])[1]];

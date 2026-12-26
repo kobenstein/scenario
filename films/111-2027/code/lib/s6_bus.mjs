@@ -135,8 +135,8 @@ function kids(c, i, t, p) {
   if (i !== 1) return;
   const up = s2(lin(p.go + 0.1, p.go + 0.4, t)) * (1 - s2(lin(p.end - 0.2, p.end + 0.2, t)));
   if (up <= 0) return;
-  const swing = 0.32 * Math.sin(9 * (t - p.go)) * up; // one of them waves
-  scaled(c, x + 74, y + 122 - 78 * up, 1, (q) => {
+  const swing = 0.32 * Math.sin(9 * (t - p.go)) * up; // one of them waves. The hand comes from below the window
+  scaled(c, x + 74, y + 168 - 124 * up, 1, (q) => {
     form(q, limb([[0, 90], [0, 0]], [17, 13], 8), SHADE.kid);
     form(q, circlePts(0, -10, 21, 20), SHADE.kid);
     for (let f = -2; f <= 1; f++) form(q, limb([[f * 9 + 4, -18], [f * 13 + 5, -50 + 3 * Math.abs(f)]], [6, 5], 6), SHADE.kid);

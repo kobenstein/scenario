@@ -377,7 +377,7 @@ function father(ctx, see, t, p, dad) {
   const own = ([px, py]) => [((px - x) / h) * 1000, ((py - feet) / h) * 1000];
   const lifts = s2(lin(p.day - 0.62, p.day - 0.06, t));
   const lets = p.day + 0.08; // from this moment on it hangs on its own
-  const sinks = s2(lin(p.day + 0.16, p.day + 0.78, t)); // then his arm comes down and lies on the fence like the other one
+  const sinks = s2(lin(p.day + 0.16, p.day + 0.82, t)); // then his forearm swings up over the elbow to the other side and lies down on the fence like the left one
   const swings = t < lets ? 0 : 0.36 * Math.exp(-1.3 * (t - lets)) * Math.sin(7.2 * (t - lets));
   const arrived = smooth(p.dad + 0.7, p.dad + 1.5, t);
   const step = dad.amp * Math.sin(TURN * dad.ph);
@@ -388,26 +388,24 @@ function father(ctx, see, t, p, dad) {
   const hook = own([hx, hy]);
   const HOLDS = 62; // so far below the hook his hand holds the strap
   const carried = glide(lifts, [[0, hang], [0.5, [262, -610]], [1, [hook[0], hook[1] + HOLDS]]]);
-  const palm = glide(sinks, [[0, carried], [0.45, [262, -640]], [1, [92, -604]]]);
+  const palm = glide(sinks, [[0, carried], [0.32, [246, -700]], [0.64, [150, -712]], [1, [92, -604]]]);
+  const roll = glide(sinks, [[0, mix(176, 14, lifts)], [0.32, 24], [0.64, -32], [1, -96]]);
   const joint = [mix(172, 206, Math.max(lifts, sinks)) + 6 * step, mix(mix(-606, -590, lifts), -604, sinks)];
-  const drawHelmet = () => {
+  const hanging = (draw) => { // on his hand, later on the hook
     const [mx, my] = t >= lets ? [hx, hy] : [x + (carried[0] * h) / 1000, feet + ((carried[1] - HOLDS) * h) / 1000];
-    scaled(ctx, mx, my, 1, (c) => {
-      c.rotate(swings);
-      form(c, limb([[-0.09 * hk, 0.2 * hk], [0, 0.005 * hk], [0.09 * hk, 0.2 * hk]], [0.008 * hk, 0.009 * hk, 0.008 * hk], 20), '#4a2f5e', sh(-0.1 * hk, 0, 0.02 * hk, 0, '#ffcf92', 0.8)); // the chin strap
-      helmet(c, 0, 0.3 * hk, 0.125 * hk, { back: 1, turn: -0.2, tilt: 0.05, l: 1, r: 0.25 });
-    });
+    scaled(ctx, mx, my, 1, (c) => { c.rotate(swings); draw(c); });
   };
-  const rightArm = (c) => fullArm(c, KYLE, [98 + lean, -756], palm, { pose: mixPose(POSE.hook, POSE.relaxed, sinks), side: 'right', yaw: 168, pitch: 0.6, roll: mix(mix(176, 14, lifts), 264, sinks) }, { elbow: joint, sun: [mix(0.8, -0.6, lifts), mix(-0.3, -0.7, lifts)], ...light });
+  const rightArm = (c) => fullArm(c, KYLE, [98 + lean, -756], palm, { pose: mixPose(POSE.hook, POSE.relaxed, sinks), side: 'right', yaw: 168, pitch: 0.6, roll }, { elbow: joint, sun: [mix(0.8, -0.6, lifts), mix(-0.3, -0.7, lifts)], ...light });
   scaled(ctx, x, feet, h / 1000, (c) => { // his left elbow on the fence, the forearm lies on it in front of him
     fullArm(c, KYLE, [-98 + lean, -756], [mix(-148, -64, arrived) + 8 * step, mix(-462, -618, arrived)], { pose: POSE.relaxed, side: 'left', yaw: 192, pitch: 0.6, roll: mix(184, 96, arrived) }, { bend: 1, elbow: [mix(-168, -206, arrived) + 6 * step, mix(-606, -604, arrived)], sun: [-0.8, -0.3], ...light });
     if (sinks > 0) rightArm(c);
   });
   personF(ctx, x, feet, h, { t: t + 0.7, ph: dad.ph, amp: 0.8 * dad.amp, back: 1, short: 1, look: KYLE, hair: 'short', arms: 'none', lean, ...glance(sees), nod: 0.12 * lifts * (1 - sinks), l: 1, r: 0.35, shade: 0.9 });
-  if (t < lets) drawHelmet();
+  // his fingers go round the strap, the helmet hangs before his arm: nothing changes places when he lets go
+  hanging((c) => form(c, limb([[-0.09 * hk, 0.2 * hk], [0, 0.005 * hk], [0.09 * hk, 0.2 * hk]], [0.008 * hk, 0.009 * hk, 0.008 * hk], 20), '#4a2f5e', sh(-0.1 * hk, 0, 0.02 * hk, 0, '#ffcf92', 0.8)));
   const before = 1 - s2(lin(0.12, 0.42, sinks)); // while the hand is far out at his side it goes over to the other side of his jacket
   if (before > 0) scaled(ctx, x, feet, h / 1000, (c) => { c.globalAlpha *= before; rightArm(c); });
-  if (t >= lets) drawHelmet();
+  hanging((c) => helmet(c, 0, 0.3 * hk, 0.125 * hk, { back: 1, turn: -0.2, tilt: 0.05, l: 1, r: 0.25 }));
 }
 
 // ── the picture ──
@@ -463,7 +461,8 @@ export function school(ctx, t, s, { sun = null, disc = {}, vane = 1 } = {}) {
   scaffold(ctx, see, false);
   const him = () => {
     const [bx, by, bk] = see([boy.x, 0, boy.z]);
-    if (boy.high < 1) halo(ctx, bx, by, 0.42 * bk, '#1c1248', 0.75, { flat: 0.2, op: 'source-over', grain: 0.2 });
+    const stands = 1 - smooth(0, 110, boy.high); // the dark under his shoes stays behind when he jumps
+    if (stands > 0) halo(ctx, bx, by, 0.42 * bk, '#1c1248', 0.75 * stands, { flat: 0.2, op: 'source-over', grain: 0.2 });
     const waves = smooth(p.day + 0.28, p.day + 0.62, t);
     kid(ctx, bx, by, 1.2 * bk, { t, ph: boy.ph, amp: 1 - 0.25 * waves, air: boy.air, high: boy.high, bagUp: boy.bagUp, wave: waves, waving: 0.42 * waves * Math.sin(10.5 * (t - p.day)), l: 0.6, r: 1, top: 0.7 });
   };
