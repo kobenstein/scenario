@@ -1,0 +1,87 @@
+// What several pictures of the ending share: type on any surface, a cone of light, planes in a small world, a page that opens round a thing.
+import { canvas, clamp, form, halo, memo, mix, mixHex, rgba, sh, type, widthOf, withUnit } from '../../../../bausatz/index.mjs';
+
+const BEFORE = { left: 0, center: 0.5, right: 1 };
+/**
+ * Type on any surface, letter by letter: place(s, v) → [x, y] on the screen, s = how far along the base line, v = how far above it, both in the measure of `size`.
+ * sp = space between the letters in em · there(i, share of the way) 0..1 = how much of letter i can be seen · rise = so many em it comes up from below · everything else as in type()
+ * Returns the length of the line in the measure of `size`
+ */
+export function typeOn(ctx, place, text, { size = 1, font = 'serif', weight = 600, sp = 0, align = 'center', color = '#f3efe2', a = 1, there = null, rise = 0 } = {}) {
+  const style = { size: 100, font, weight };
+  const one = size / 100;
+  const letters = [...text];
+  const wide = letters.map((letter) => (letter === ' ' ? 26 : widthOf(ctx, letter, style)) + 100 * sp);
+  const all = wide.reduce((sum, value) => sum + value, 0) - 100 * sp;
+  let gone = -all * (BEFORE[align] ?? 0);
+  letters.forEach((letter, i) => {
+    const middle = (gone + (wide[i] - 100 * sp) / 2) * one;
+    gone += wide[i];
+    if (letter === ' ') return;
+    const share = there ? clamp(there(i, i / Math.max(1, letters.length - 1))) : 1;
+    if (share <= 0) return;
+    const low = -rise * size * (1 - share);
+    const e = 0.2 * size;
+    const [left, right, foot, top] = [place(middle - e, low), place(middle + e, low), place(middle, low), place(middle, low + e)];
+    const [ax, ay] = [((right[0] - left[0]) / (2 * e)) * one, ((right[1] - left[1]) / (2 * e)) * one];
+    const [bx, by] = [((foot[0] - top[0]) / e) * one, ((foot[1] - top[1]) / e) * one];
+    if (![ax, ay, bx, by].every(Number.isFinite)) return;
+    withUnit(Math.max(1e-3, Math.hypot(ax, ay)), () => {
+      ctx.save();
+      ctx.transform(ax, ay, bx, by, foot[0], foot[1]);
+      type(ctx, letter, 0, 0, { ...style, align: 'center', color, a: a * share });
+      ctx.restore();
+    });
+  });
+  return all * one;
+}
+/** A line of points on the screen as place() for typeOn(): s in px along it, v in px to its left side (up, when it runs to the right) */
+export function wayOf(points) {
+  const far = [0];
+  for (let i = 1; i < points.length; i++) far.push(far[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  const place = (s, v = 0) => {
+    let i = 1;
+    while (i < points.length - 1 && far[i] < s) i++;
+    const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+    const long = far[i] - far[i - 1] || 1;
+    const u = (s - far[i - 1]) / long;
+    const [nx, ny] = [(y1 - y0) / long, -(x1 - x0) / long];
+    return [mix(x0, x1, u) + nx * v, mix(y0, y1, u) + ny * v];
+  };
+  return Object.assign(place, { long: far.at(-1) });
+}
+
+/** Light that one can see in the air: from the short edge a–b (at the lamp) to the wide edge c–d. Strong at the lamp, gone in grain at `reach` of the way */
+export function coneOfLight(ctx, [a, b], [c, d], colour, alpha, { reach = 1.05, hardness = 1.3 } = {}) {
+  if (alpha <= 0) return;
+  const [from, to] = [[mix(a[0], b[0], 0.5), mix(a[1], b[1], 0.5)], [mix(c[0], d[0], 0.5), mix(c[1], d[1], 0.5)]];
+  const smooth = ctx.createLinearGradient(...from, ...to);
+  smooth.addColorStop(0, rgba(colour, 0.62 * alpha));
+  smooth.addColorStop(0.35, rgba(colour, 0.3 * alpha));
+  smooth.addColorStop(1, rgba(colour, 0.05 * alpha));
+  form(ctx, [a, b, c, d], null, (q) => { q.fillStyle = smooth; q.fillRect(-4000, -4000, 9000, 9000); }, sh(...from, mix(from[0], to[0], reach), mix(from[1], to[1], reach), colour, 0.42 * alpha, hardness));
+}
+
+/** A soft dark spot that ties a thing to the ground */
+export const underneath = (ctx, x, y, r, colour = '#0a0a2a', alpha = 0.6, flat = 0.24) => halo(ctx, x, y, r, colour, alpha, { flat, op: 'source-over', grain: 0.2 });
+
+/** A page as large as the picture, wiped and ready: for a picture that is needed twice in one frame. key = one per use */
+export function page(ctx, key, draw) {
+  const { width, height } = ctx.canvas;
+  const [sheet, c] = memo(`page of the ending ${key} ${width}`, () => canvas(width, height));
+  c.reset();
+  c.setTransform(ctx.getTransform());
+  draw(c);
+  return sheet;
+}
+/** Lays a page() down pixel by pixel */
+export function layDown(ctx, sheet, a = 1) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha *= a;
+  ctx.drawImage(sheet, 0, 0);
+  ctx.restore();
+}
+
+/** A colour that changes in steps, so that the pictures of the grain are used again */
+export const inSteps = (from, to, share, steps = 12) => mixHex(from, to, Math.round(clamp(share) * steps) / steps);
