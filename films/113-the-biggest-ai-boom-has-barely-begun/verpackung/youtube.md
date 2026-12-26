@@ -82,7 +82,7 @@ ai boom, ai bubble, ai business ideas, ai for small business, ai jobs, ai opport
 - Herkunft: Startseite und andere Übersichten 85,8 %, Vorschläge 6,3 %, Suche 4,3 %, weitere YouTube-Funktionen 1,1 %, Sonstiges 2,5 %. Bei #89 kamen 1,8 % aus der Suche
 - Thumbnail-Test nach einem Tag, Anteil an der Wiedergabezeit: **B „AI OPPORTUNITY: WIDE OPEN“ 36,2 %**, C „AI BOOM: WIDE OPEN“ 34,2 %, A „4 IN 5 DON'T USE AI“ 29,6 %. Noch kein Sieger, geschätzte Restdauer 12 Tage 23 Stunden, also bis etwa 8.1.2027
 - Klicks aufs Thumbnail sind nur rund ein Viertel der Aufrufe (45.977 × 5,4 % ≈ 2.500), bringen aber mindestens die Hälfte der Wiedergabezeit (228,7 von 440,9 Stunden, Studio-Kasten „Wie Impressionen zur Wiedergabezeit führen“, der etwas nachhinkt)
-- Kommentare: 11 fremde. Der mit den meisten Likes (3) greift den Gedanken auf, dass Erfahrung schwerer zu kopieren ist als eine Funktion. Einer widerspricht der Zahl „vier von fünf“, weil vielen Gerät oder Internet fehlt. Acht Antwortvorschläge liegen in der Freigabe-Tabelle, zwei Kommentare bleiben unbeantwortet (Parteipolitik, Beschimpfung)
+- Kommentare: 11 fremde. Der mit den meisten Likes (3) greift den Gedanken auf, dass Erfahrung schwerer zu kopieren ist als eine Funktion. Einer widerspricht der Zahl „vier von fünf“, weil vielen Gerät oder Internet fehlt. Neun Antwortvorschläge liegen in der Freigabe-Tabelle, zwei Kommentare bleiben unbeantwortet (Parteipolitik, Beschimpfung)
 
 ### Einordnung
 - §15.3, 24 Stunden: nichts zu tun, weil der Film über 2.000 Aufrufen liegt. Die Treffer-Grenze für 48 Stunden (10.000) ist laut Studio schon nach einem Tag erreicht
