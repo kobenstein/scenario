@@ -48,7 +48,7 @@
 // 2.36 Die Scheibe legt alle übrigen Sprossen, das Fragezeichen wird ein Haken · Sturz auf die Leiter, sie dreht sich hochkant · WHOLE
 // 2.37 OCTOBER 6, 2026: Sie lehnt an der Tafel eines Hörsaals, er wischt SOLVED Zeile für Zeile weg · Kamera fährt zurück · TAKE DOWN
 // 2.38 Nur noch Fragen, ein letzter Tropfen, das Wasser am Boden trägt die Tafel (letztes Bild vor Mid-Roll 2) · harter Schnitt in denselben Raum am Morgen · WIPE, OWN
-import { art, H, soft, W } from '../../../../bausatz/index.mjs';
+import { art, canvas, H, soft, W } from '../../../../bausatz/index.mjs';
 import * as K from '../lib/f118_kit.mjs';
 import * as Z from '../lib/f118_s2.mjs';
 import { R, timed } from '../lib/f118_rows.mjs';
@@ -212,11 +212,14 @@ function guess(ctx, C, u, on, a = 1) {
   ctx.restore();
 }
 
-const nightSky = (ctx, C, t, up = 0) => {
-  const rim = C.q.cy - C.q.F * Math.tan(C.q.phi * Z.RAD);
+const rimOf = ({ q }) => q.cy - q.F * Math.tan(q.phi * Z.RAD);     // where the lens has the horizon, in px
+/** runs = how far the stars have moved down with the lens, in px: they go on without end. Without it they stand still */
+const nightSky = (ctx, C, t, up = 0, runs = null) => {
+  const rim = rimOf(C);
   ctx.fillStyle = grad(ctx, 0, rim - 760, 0, rim + 40, mixc('#090f36', '#050922', up), [0.55, mixc('#111d5a', '#0c1649', up)], [1, mixc('#1e358c', '#4a62b4', up)]);   // up = 1: the sky of 1.41
   ctx.fillRect(-200, -200, W + 400, H + 400);
-  K.stars(ctx, t, { a: 0.65 });
+  if (runs === null) K.stars(ctx, t, { a: 0.65 });
+  else for (const n of [-1, 0, 1]) K.stars(ctx, t, { a: 0.65, dy: (((runs % 880) + 880) % 880) + 880 * n });
 };
 
 // 2.05: all of it is a model on a table. A large hand comes from in front and pushes it over to the machine. In the numbers of the field the table and the machine
@@ -311,7 +314,7 @@ function shot201(ctx, t) {
   const trembles = t > q.some && t < q.jumps - 0.16 ? 0.012 * Math.sin(t * 74) : 0;
   const cube = { x: hop.x + trembles, y: hop.y * sinks, z: LANE, tip: hop.tip, on: lit, grow: E.back(seg(t, q.games - 0.2, q.games + 0.16)) * (1 - 0.16 * hop.squeeze) * (1 - E.sio(seg(t, q.board - 0.5, q.board - 0.1))) };
   const hot = go(t, q.some, 0.3, E.outC) - go(t, q.jumps + 0.3, 0.6, E.sio);
-  const lamp = { at: [cube.x, cube.y + 0.5, LANE], reach: 3.8 + 0.5 * hot, power: lit * (1 + 0.12 * hot + 0.02 * Math.sin(t * 9)), col: 'warm' };
+  const lamp = { at: [cube.x, cube.y + 0.5, LANE], reach: lerp(0.5, 3.8, E.sio(seg(t, q.games - 0.14, q.games + 0.34))) + 0.5 * hot, power: lit * (1 + 0.12 * hot + 0.02 * Math.sin(t * 9)), col: 'warm' };
   const show = E.sio(seg(t, q.hunch + 0.5, q.hunch + 1.25));
   const out = E.sio(seg(t, q.board - 0.55, q.board - 0.04));
   const on = lerp(0.12, 1, go(t, q.machine - 0.1, 0.45, E.sio)) * (1 - out);
@@ -331,7 +334,10 @@ function shot201(ctx, t) {
     // turned round for the second word; the thump of the first landing blows it edge-on, so nothing readable stands cut at the left edge afterwards
     const thump = q.jumps + 0.44;
     const turn = 0.1 + Math.PI * E.back(seg(t, q.noIns - 0.12, q.ins + 0.34), 1.05) - 1.07 * E.back(seg(t, thump, thump + 1.25), 1.25) + 0.02 * sway(t, 5);
-    things.push({ z: 0.2, shade: [SIGNX - 1.55, SIGNX + 1.55, 0, Math.max(0.01, y + 1.05), 0.17, 0.23], draw: () => Z.turnBoard(ctx, C, { x: SIGNX, z: 0.2, y, w: 3.1, h: 2.1, turn, words: ['RULES', 'INSTRUCTIONS'] }, lamp) });
+    const sign = () => Z.turnBoard(ctx, C, { x: SIGNX, z: 0.2, y, w: 3.1, h: 2.1, turn, words: ['RULES', 'INSTRUCTIONS'] }, lamp);
+    // it comes out of the floor: what is still below it cannot be seen
+    const [left, right] = [C.p(SIGNX - 6, 0, 0.12), C.p(SIGNX + 6, 0, 0.12)];
+    if (y + 1.05 > 0.02) things.push({ z: 0.2, shade: [SIGNX - 1.55, SIGNX + 1.55, 0, y + 1.05, 0.17, 0.23], draw: () => (y > 1.1 ? sign() : clipTo(ctx, poly([[left[0], left[1]], [right[0], right[1]], [right[0], -600], [left[0], -600]]), sign)) });
   }
   const downA = seg(t, q.press - 0.05, q.press + 0.07) - seg(t, q.press + 0.4, q.press + 0.6);
   const downB = pressed(t, PRESSES());
@@ -354,7 +360,7 @@ function shot201(ctx, t) {
     onFloor: () => {
       if (run > 0 && t < q.jumps + 0.8) runningLight(ctx, C, run, 1 - seg(t, q.jumps, q.jumps + 0.8));
       // every tile opens and is the socket of a bulb: the board that lies here stands up as the scoreboard
-      Z.sockets(ctx, (x, z) => C.p(x, 0, z), seg(t, q.board - 0.5, q.board - 0.02));
+      Z.sockets(ctx, (x, z) => C.p(x, 0, z), seg(t, q.board - 0.5, q.board - 0.02), (column, row) => lamp206(t, column, row));
     },
   });
   if (show > 0.5) {
@@ -411,7 +417,19 @@ function viewG(t) {
   return view;
 }
 
-// 2.06 the board, its light runs down over the bulbs and over the rows to you · 2.07 the one bulb that burns on one side
+/**
+ * 2.05 → 2.06: the light of your piece never goes out. It passes to the bulb of its tile and runs on from bulb to bulb over the whole board:
+ * in the right half it only flashes by, in your half it stays
+ */
+const lamp206 = (t, column, row) => {
+  const q = WB();
+  const far = Math.hypot(column - 3, row + 3);                       // the piece came to rest on this tile
+  const comes = q.board - 0.4 + 0.94 * (far / 15) ** 0.8;
+  if (t < comes) return ['off', 0];
+  if (column < 0) return ['gold', E.back(seg(t, comes, comes + 0.2), 1.6) * (0.96 + 0.04 * sway(t, column * 3 + row, 5))];
+  return ['gold', E.outC(seg(t, comes, comes + 0.1)) * (1 - E.sio(seg(t, comes + 0.12, comes + 0.42)))];
+};
+// 2.06 the board, its light runs over the bulbs and down over the rows to you · 2.07 the one bulb that burns on one side
 const ROWLIGHT = (q, row) => q.board + 0.7 + 0.74 * (row / Z.BOWL.rows) ** 0.9;
 /** You from behind, painted once for every light: still in the dark … in the light of the hundred bulbs */
 const you206 = (step) => art(`2.06 you ${step}`, 200, 280, (own) => {
@@ -425,9 +443,9 @@ function board206(ctx, t) {
   const q = WB();
   const C = Z.eye(viewB(t));
   const close = E.sio(seg(t, q.half0 - 0.02, q.half0 + 0.24));      // 0 the whole board … 1 only the bulbs in front of the lens
-  const frame = E.sio(seg(t, q.board, q.board + 0.5));
+  const frame = seg(t, q.board, q.board + 0.44);
   const table = 1 - seg(t, q.board, q.board + 0.4);
-  const gold = E.sio(seg(t, q.board + 0.4, q.board + 1.2));
+  const gold = E.sio(seg(t, q.board, q.board + 1));
   nightSky(ctx, C, t, 0.15 * gold);
   if (table > 0) {
     ctx.save();
@@ -436,8 +454,7 @@ function board206(ctx, t) {
     ctx.restore();
   }
   if (close < 1) {
-    // from the top row of bulbs to the lowest one, and from there on over the rows of seats
-    const on = (column, row) => (column < 0 ? ['gold', E.back(seg(t, q.board + 0.3 + 0.043 * (4 - row) + 0.006 * ((column * 7) & 7), q.board + 0.48 + 0.043 * (4 - row) + 0.006 * ((column * 7) & 7)), 1.6) * (0.96 + 0.04 * sway(t, column * 3 + row, 5))] : ['off', 0]);
+    const on = (column, row) => lamp206(t, column, row);
     const [hx, hy, hk] = C.p(-5, -8, -6);
     Z.shine(ctx, hx, hy, 26 * hk, '#c9763a', 0.55 * gold, { flat: 0.5 });
     Z.bulbBoard(ctx, C, { build: frame, open: 1, on, you: go(t, q.youre - 0.05, 0.22, E.outC), hundred: go(t, q.hundred - 0.05, 0.22, E.outC), spill: gold });
@@ -648,6 +665,7 @@ function garden209(ctx, t) {
   // out of focus in front of us: two of its flowers, dark against its light
   const front = seg(t, q.line - 0.2, q.line + 1.1) * (1 - E.in(seg(t, q.oursEnd - 0.12, q.oursEnd + 0.3)));
   if (front > 0) ctx.drawImage(nearFlowers209(), -190 - 420 * (1 - E.outC(front)) + 10 * sway(t, 2, 0.6), 560 + 300 * (1 - E.outC(front)), 1000, 760);
+  if (t > SWAP210() - 0.32) front210(ctx, t);
 }
 /** The ground with its two lights, the shadows of the posts, the flowers and the plant */
 function beds209(ctx, t, C, { cold, warm, disc, garden, grows, blooms, lights }) {
@@ -758,20 +776,36 @@ const wirePoint = (i, j) => {
   const d = ((Z.WIRE.high / Z.WIRE.rows) * 1500) / Z.WIRE.seen;
   return [960 + (j - 20.5) * d, 540 + (i - Z.WIRE.rows / 2) * d];
 };
-function shot210(ctx, t) {
+/** The researcher from behind: the lens, how far he has come into the picture, where his hand with the piece is and how much light it gives */
+const man210 = (t) => {
   const q = W10();
-  const u = (i, j) => E.io(clamp(seg(t, q.t0, q.t0 + 1.25) * 1.5 - 0.5 * (j / Z.NET.m)));
   const push = E.sio(seg(t, q.res, q.end));
   const close = E.sio(seg(t, q.t0, q.t0 + 1.2)) * (1 - push);
   const C = cam([960 + 15 * close, 540 - 10 * close, 1 + 0.05 * close]);
   // the block in his hand is the only lamp: it comes up, turns, and all shadows on the wall walk with it
-  const comes = E.outC(seg(t, q.t0 + 0.05, q.t0 + 0.95));
+  const comes = E.outC(seg(t, q.t0 - 0.32, q.t0 + 0.68));
   const lift = go(t, q.res - 0.25, 0.9, E.sio);
   const near = go(t, q.games - 0.2, 0.8, E.sio);
   const calm = go(t, q.say - 0.2, 0.8, E.sio);
   const [hx, hy] = [lerp(lerp(560, 640, lift), 590, near) + 9 * sway(t, 4) + 60 * (1 - comes), lerp(lerp(700, 400, lift), 470, near) + 8 * sway(t, 5) + 480 * (1 - comes) + 60 * calm];
   const [lx, ly] = C.p(hx, hy);
-  const lit = go(t, q.t0 + 0.1, 0.6, E.sio) * (1 + 0.03 * Math.sin(t * 8));
+  const lit = go(t, q.t0, 0.55, E.sio) * (1 + 0.03 * Math.sin(t * 8));
+  return { C, comes, lift, near, calm, lx, ly, lit };
+};
+/** He and his hand stand in front of everything. He comes while the garden still goes out behind the wire: the net is never alone */
+function front210(ctx, t) {
+  const { C, comes, lift, near, calm, lx, ly, lit } = man210(t);
+  if (comes <= 0) return;
+  // he himself, exactly where he sits in the clip that follows
+  const off = 1450 * (1 - comes);
+  Z.shine(ctx, lx, ly, 330 * C.z, '#ffb347', 0.8 * lit);
+  K.hand(ctx, 'pinch', lx + off * 0.6, ly + 30 * C.z, 1.05 * C.z, t, { m: LAMPSKIN, sl: LAMPSLEEVE, light: [-0.75, -0.65], close: 1, r: 1.15 + 0.06 * sway(t, 6) - 0.14 * near + 0.1 * calm, sleeveLen: 620, item: (c, k) => heldPiece(c, k.x + 30 * C.z, k.y - 22 * C.z, 58 * C.z, t, 0.16 * sway(t, 3) + 0.5 * lift - 0.35 * calm) });
+  Z.manBack(ctx, C.X(1150) + off, C.Y(496 + 4 * sway(t, 1)), 2.86 * C.z, t, { tilt: -0.05 * lift + 0.04 * near - 0.03 * calm, turn: -0.8 * lift + 0.5 * calm, raise: lift, m: { fill: '#171b48', lit: '#8a6a86', shade: '#05071f', line: '#0a1034' }, skin: LAMPSKIN, hair: { fill: '#0b0d2c', lit: '#a5705a', shade: '#03051a', line: '#3a2f5c' }, lights: [[-0.97, -0.05, '#ffcf7a', 1], [-0.6, -0.8, '#e08a4a', 0.55]] });
+}
+function shot210(ctx, t) {
+  const q = W10();
+  const u = (i, j) => E.io(clamp(seg(t, q.t0, q.t0 + 1.25) * 1.5 - 0.5 * (j / Z.NET.m)));
+  const { C, comes, lx, ly, lit } = man210(t);
   const wall = grad(ctx, 0, -60, 0, 1140, ...WALL210);
   ctx.fillStyle = wall;
   ctx.fillRect(-300, -300, W + 600, H + 600);
@@ -795,11 +829,7 @@ function shot210(ctx, t) {
   Z.net(ctx, at, { w: 5.7 * C.z, col: mixc('#d9a437', '#f0b84a', lit), a: 1 });
   for (const [x, y] of [[82, 698], [852, 208], [1474, 254], [900, 348], [1762, 28], [1290, 30]]) glow(ctx, C.X(x), C.Y(y), 16, '#c79be0', (0.4 + 0.2 * sway(t, x, 1.4)) * comes);
   rise(ctx, t, [['OCTOBER', q.oct - 0.02], ['2026', q.oct + 0.2, P.gold]], 110, 206, { size: 132 });
-  // he himself, exactly where he sits in the clip that follows
-  const off = 1450 * (1 - comes);
-  Z.shine(ctx, lx, ly, 330 * C.z, '#ffb347', 0.8 * lit);
-  K.hand(ctx, 'pinch', lx + off * 0.6, ly + 30 * C.z, 1.05 * C.z, t, { m: LAMPSKIN, sl: LAMPSLEEVE, light: [-0.75, -0.65], close: 1, r: 1.15 + 0.06 * sway(t, 6) - 0.14 * near + 0.1 * calm, sleeveLen: 620, item: (c, k) => heldPiece(c, k.x + 30 * C.z, k.y - 22 * C.z, 58 * C.z, t, 0.16 * sway(t, 3) + 0.5 * lift - 0.35 * calm) });
-  Z.manBack(ctx, C.X(1150) + off, C.Y(496 + 4 * sway(t, 1)), 2.86 * C.z, t, { tilt: -0.05 * lift + 0.04 * near - 0.03 * calm, turn: -0.8 * lift + 0.5 * calm, raise: lift, m: { fill: '#171b48', lit: '#8a6a86', shade: '#05071f', line: '#0a1034' }, skin: LAMPSKIN, hair: { fill: '#0b0d2c', lit: '#a5705a', shade: '#03051a', line: '#3a2f5c' }, lights: [[-0.97, -0.05, '#ffcf7a', 1], [-0.6, -0.8, '#e08a4a', 0.55]] });
+  front210(ctx, t);
 }
 const LAMPSKIN = { fill: '#8a5a50', lit: '#ffd9a0', shade: '#3a2348', dark: '#1d1438', line: '#331e40', nail: '#c99a80', nailLit: '#ffe9c4', rim: '#fff0c4' };
 const LAMPSLEEVE = { fill: '#1c2156', lit: '#a5785e', shade: '#070a28', dark: '#04061a', line: '#0a0e34', rim: '#ffcf7a' };
@@ -970,8 +1000,9 @@ function shot214(ctx, t) {
 
   // ---------- the crescent closes, what is left of it is the star ----------
   const closes = E.ioC(seg(t, q.nov + 0.3, q.nov + 1.0));
-  const flare = t > q.ques + 0.06 ? 1 - seg(t, q.ques + 0.06, q.ques + 1.3) : 0;
-  const burns = go(t, q.ques + 0.04, 0.25, E.outC);
+  // the light arrives from below: the star swells over eight pictures, then it calms down
+  const flare = E.sio(seg(t, q.ques - 0.06, q.ques + 0.16)) * (1 - E.outQ(seg(t, q.ques + 0.16, q.ques + 1.5)));
+  const burns = go(t, q.ques - 0.12, 0.34, E.sio);
   const [sx, sy] = [lerp(HOOK.x, sky.X(STAR14[0]), closes), lerp(HOOK.y, sky.Y(STAR14[1]), closes)];
   const front = front14(t);
   if (burns > 0) {
@@ -1034,7 +1065,9 @@ function shot214(ctx, t) {
   if (!page) {
     const drawn = E.io(seg(t, q.nov + 0.62, q.nov + 1.12));
     const height = front >= 1 ? 1e9 : Z.RIEMANN_ZEROS[0] + (26 * front) / Math.max(0.02, 1 - front);
-    Z.riemannString(ctx, S14, t, { drawn, tail: TAIL14, glow: go(t, q.ans - 0.02, 0.16), upTo: height, lit: (i) => beadLit14(t, i), skip: (i) => i === 0 });
+    // from the bead the light runs both ways: up to the star, and down past his hands to us
+    const low = Z.RIEMANN_ZEROS[0] - TAIL14 * E.outQ(seg(t, q.ans, q.ans + 0.6));
+    Z.riemannString(ctx, S14, t, { drawn, tail: TAIL14, glow: go(t, q.ans - 0.02, 0.12), upTo: height, low, soft: true, lit: (i) => beadLit14(t, i), skip: (i) => i === 0 });
   }
   if (!page) man14(ctx, t, { near, low, warm, S14, disc, holds, page });
 
@@ -1989,7 +2022,12 @@ function dayOnLines(ctx, t, C, a) {
   Z.dayBeam(ctx, C, { x0, x1, a, low: Math.round(20 * Math.abs(2 * day.late - 1) ** 1.6) / 20 });
   const strip = C.face([[x0, 0, 0], [x1, 0, 0], [x1, 9, 0], [x0, 9, 0]]);
   if (strip.length > 2) clipTo(ctx, poly(strip), () => Z.linesInSpace(ctx, C, { gold: () => 1, room: roomFor(t), from: x0 - 2.2, to: x1 + 0.2, high: 9, a: 0.9 * a }));
+  // where the light has been, the lines stay awake: somebody has seen them
+  const since = Math.min(x0, DAWN() - 12);
+  const passed = C.face([[since, 0, 0], [x0, 0, 0], [x0, 9, 0], [since, 9, 0]]);
+  if (x0 > since + 0.05 && passed.length > 2) clipTo(ctx, poly(passed), () => Z.linesInSpace(ctx, C, { gold: () => 1, room: roomFor(t), from: since - 2.2, to: x0 + 0.2, high: 9, a: 0.75 * a, tones: SEEN21 }));
 }
+const SEEN21 = [['#ffe9a8', '#ffe9a8'], ['#ffc45c', '#ffc45c'], ['#f0a040', '#f0a040']];
 /** The disc flies along the wall; where its beam has passed, the lines are gold */
 function machineReads(ctx, t, C, read) {
   const x = read;
@@ -2114,6 +2152,30 @@ function withinADay(ctx, t, C) {
     const inDay = E.sio(seg(x, day.at - 0.25, day.at + 0.3)) * (1 - E.sio(seg(x, day.at + day.day - 0.3, day.at + day.day + 0.25)));
     return { ...one, n, x, inDay, p: C.p(x, 0, one.z) };
   });
+  /** One of the three, feet at (x, y), high px tall */
+  const paint = (own, { dir, wear, hair, nods, hand, handF, rests, page, n, inDay }, x, y, high) => {
+    const nod = nodAt(t - nods);
+    const up = E.sio(seg(t, q.right + 0.1, q.right + 0.45));
+    const eased = E.io(seg(t, nods - 0.55, nods - 0.1));
+    const down = rests ? hand.map((v, i) => lerp(v, rests[i], eased)) : hand;
+    const reads = lerp(0.42, 0.06, E.io(seg(t, nods - 0.6, nods - 0.15)));
+    own.save();
+    own.translate(x, y);
+    own.rotate(dir * (0.075 * nod + 0.006 * sway(t, n * 2.1, 0.8)));
+    own.translate(-x, -y);
+    K.person(own, x, y + 0.012 * high, high, t, {
+      pose: 'stand', dir, wear, hair, ph: n * 7, skin: warmSkin(inDay), look: lerp(reads - 0.62 * nod, 0.55, up), light: [day.late < 0.5 ? -0.75 : 0.75, -0.62], rim: '#ffe0a0', rimA: 1,
+      hand: down.map((v, i) => v + (i ? 0.7 : 0.5) * sway(t, n * 3 + i, 1.1)), handF, bend: 1,
+    });
+    if (page) {
+      const [px, py] = [x + dir * 0.225 * high, y - 0.65 * high];
+      const u = high / 100;
+      const sheet = [[-9, -5], [6, -9], [10, 5], [-5, 9]].map(([a1, b1]) => [px + dir * a1 * u, py + b1 * u]);
+      fill(own, poly(sheet), '#efe0b8');
+      for (const v of [0.3, 0.5, 0.7]) line(own, [[lerp(sheet[0][0], sheet[3][0], v) + dir * 2.4 * u, lerp(sheet[0][1], sheet[3][1], v) - 0.6 * u], [lerp(sheet[1][0], sheet[2][0], v) - dir * 2.4 * u, lerp(sheet[1][1], sheet[2][1], v) + 0.6 * u]], '#8a6a52', 0.9 * u, { a: 0.7 });
+    }
+    own.restore();
+  };
   // their shadows, only where the day shines: they go round like the hand of a clock
   const [a, b] = [day.at, day.at + day.day];
   const lies = C.face([[a, 0, 0], [b, 0, 0], [b, 0, -7], [a, 0, -7]]);
@@ -2124,10 +2186,11 @@ function withinADay(ctx, t, C) {
     poly(lies)(ctx);
     poly(stands)(ctx);
     ctx.clip();
-    for (const one of people) if (one.inDay > 0.02) Z.wallShadow(ctx, C, { x: one.x, z: one.z, tall: one.tall, across: 0.5 - 1.0 * day.late, down: 0.13 + 0.1 * Math.sin(Math.PI * day.late), a: 0.66 * one.inDay * (1 - leaves) });
+    for (const one of people) if (one.inDay > 0.02) Z.wallShadow(ctx, C, one.n, { x: one.x, z: one.z, tall: one.tall, across: 0.62 - 1.14 * day.late, down: 0.13 + 0.1 * Math.sin(Math.PI * day.late), a: 0.66 * one.inDay * (1 - leaves) }, (own, x, y, high) => paint(own, one, x, y, high));
     ctx.restore();
   }
-  for (const { x, z, dir, wear, hair, tall, nods, hand, handF, rests, page, n, inDay, p: [sx, sy, k] } of people) {
+  for (const one of people) {
+    const { x, z, dir, tall, n, inDay, p: [sx, sy, k] } = one;
     if (sx < -300 || sx > W + 300 || k < 4) continue;
     const high = tall * k;
     // before the light comes, only the wall lights them: from behind, so the shadow falls towards us
@@ -2139,29 +2202,7 @@ function withinADay(ctx, t, C) {
       fill(ctx, poly([[sx - wide, sy], [sx + wide, sy], [tip[0] + wide * 2.2, tip[1]], [tip[0] - wide * 2.2, tip[1]]]), grad(ctx, sx, sy, tip[0], tip[1], rgba('#0a0b30', 0.95), [1, rgba('#0a0b30', 0)]));
       ctx.restore();
     }
-    const nod = nodAt(t - nods);
-    const up = E.sio(seg(t, q.right + 0.1, q.right + 0.45));
-    const eased = E.io(seg(t, nods - 0.55, nods - 0.1));
-    const down = rests ? hand.map((v, i) => lerp(v, rests[i], eased)) : hand;
-    const reads = lerp(0.42, 0.06, E.io(seg(t, nods - 0.6, nods - 0.15)));
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(dir * (0.075 * nod + 0.006 * sway(t, n * 2.1, 0.8)));
-    ctx.translate(-sx, -sy);
-    Z.shaded(ctx, n, [sx - 0.62 * high, sy - 1.16 * high, 1.24 * high, 1.24 * high], 0.62 * (1 - inDay), (own) => {
-      K.person(own, sx, sy + 0.012 * high, high, t, {
-        pose: 'stand', dir, wear, hair, ph: n * 7, skin: warmSkin(inDay), look: lerp(reads - 0.62 * nod, 0.55, up), light: [day.late < 0.5 ? -0.75 : 0.75, -0.62], rim: '#ffe0a0', rimA: 1,
-        hand: down.map((v, i) => v + (i ? 0.7 : 0.5) * sway(t, n * 3 + i, 1.1)), handF, bend: 1,
-      });
-      if (page) {
-        const [px, py] = [sx + dir * 0.225 * high, sy - 0.65 * high];
-        const u = high / 100;
-        const sheet = [[-9, -5], [6, -9], [10, 5], [-5, 9]].map(([a1, b1]) => [px + dir * a1 * u, py + b1 * u]);
-        fill(own, poly(sheet), '#efe0b8');
-        for (const v of [0.3, 0.5, 0.7]) line(own, [[lerp(sheet[0][0], sheet[3][0], v) + dir * 2.4 * u, lerp(sheet[0][1], sheet[3][1], v) - 0.6 * u], [lerp(sheet[1][0], sheet[2][0], v) - dir * 2.4 * u, lerp(sheet[1][1], sheet[2][1], v) + 0.6 * u]], '#8a6a52', 0.9 * u, { a: 0.7 });
-      }
-    });
-    ctx.restore();
+    Z.shaded(ctx, n, [sx - 0.66 * high, sy - 1.16 * high, 1.32 * high, 1.24 * high], 0.62 * (1 - inDay), (own) => paint(own, one, sx, sy, high));
   }
   if (t < LEAVES()) lastLine(ctx, t, C);
 }
@@ -2201,11 +2242,18 @@ function view22(t) {
   const higher = stand(x + 1.6, 37, TOWNZ - 9, 14.6, -12.5, lens);
   return eyeWay(t, PEOPLE21.near(), [[LEAVES(), 0.8, edge, IO2], [LEAVES() + 0.5, 0.86, roofs, E.sio], [q.not - 0.3, 3.75, higher, E.sio]]);
 }
-/** How near the light has come, in metres before the lens: over the far roofs in a quarter of a second, over the roof at your feet a little slower. 2000 = night, 0 = everywhere */
-const front22 = (t) => {
-  const u = seg(t, LIT() + 0.04, LIT() + 0.6);
+/** Something rolls from the horizon to our feet between two times: how near it has come, in metres before the lens. 2000 = not yet, 0 = everywhere */
+const rolls = (t, from, to, far = 1150) => {
+  const u = seg(t, from, to);
   if (u <= 0) return 2000;
-  return u >= 1 ? 0 : Math.exp(u < 0.42 ? lerp(Math.log(1150), Math.log(62), u / 0.42) : lerp(Math.log(62), Math.log(7.5), (u - 0.42) / 0.58));
+  return u >= 1 ? 0 : Math.exp(lerp(Math.log(far), Math.log(7), u));
+};
+/** The light: row after row of roofs, it reaches you on "come into the world" */
+const front22 = (t) => rolls(t, LIT() + 0.02, LIT() + 1.42);
+/** The writing in the light comes the same way: from "not one person" to "fully". Then the lines run on and on */
+const writing22 = (t) => {
+  const from = A19().not - 0.06;
+  return t < from ? null : { front: rolls(t, from, from + 1.35, 330), run: 2.1 * (t - from) };
 };
 /** How the last line hangs in the wall when it lifts off, in the lens at that moment: its middle on the screen; its ends and half its thickness there, counted from the middle in metres of that place */
 const REST22 = memo('2.22', () => {
@@ -2235,8 +2283,8 @@ function star22(t, T) {
   return {
     x, y, far, k: F / far, spark: [...at, seg(t, LEAVES() + 0.4, LEAVES() + 0.6) * (1 - E.sio(seg(far, 90, 420)))],
     line: 1 - E.sio(seg(t, LEAVES() + 0.55, flight)),
-    on: E.outC(seg(t, LIT() - 0.02, LIT() + 0.12)),
-    flare: t < LIT() - 0.02 ? 0 : (1 - E.outC(seg(t, LIT() - 0.02, LIT() + 0.75))) * 0.999,
+    on: E.sio(seg(t, LIT() - 0.14, LIT() + 0.1)),
+    flare: E.sio(seg(t, LIT() - 0.1, LIT() + 0.07)) * (1 - E.outC(seg(t, LIT() + 0.07, LIT() + 1.1))) + 0.22 * Math.sin(Math.PI * seg(t, A19().not - 0.2, A19().not + 0.9)),
   };
 }
 function scene22(ctx, t) {
@@ -2257,8 +2305,8 @@ function scene22(ctx, t) {
   const { on } = star;
   const y = horizonOf(C);
   const breath = 0.5 + 0.5 * Math.cos((TAU * (t - LIT())) / 2.6);
-  // ---------- the darkest night of the film, and one small light in it ----------
-  ctx.fillStyle = grad(ctx, 0, y - 640, 0, y + 6, '#02030f', [0.6, '#050822'], [1, '#0b1138']);
+  // ---------- a blue night in which everybody sleeps, and one small light in it. When it burns, the night turns black round it ----------
+  ctx.fillStyle = grad(ctx, 0, y - 640, 0, y + 6, mixc('#04061d', '#02030f', on), [0.6, mixc('#0a103c', '#050822', on)], [1, mixc('#1c2c78', '#0b1138', on)]);
   ctx.fillRect(-200, -200, W + 400, y + 206);
   if (nearer < 6) K.stars(ctx, t, { a: (0.5 - 0.26 * on) * (1 - seg(nearer, 1.5, 6)) });
   if (on > 0) {
@@ -2266,21 +2314,21 @@ function scene22(ctx, t) {
     Z.shine(ctx, star.x, y, 1500, '#d9b66c', (0.56 + 0.08 * breath + 0.3 * star.flare) * on, { flat: 0.12 });
   }
   // it stands behind the town: towers and roofs stay black before its light
-  if (on > 0 && nearer < 9) Z.riemannStar(ctx, star.x, star.y, (13 + 0.5 * breath + 7 * star.flare) * Math.min(3, nearer), t, { on, flare: star.flare, a: 1 - seg(nearer, 3, 9) });
-  ctx.fillStyle = grad(ctx, 0, y, 0, y + 70, mixc('#0a0e33', '#5e5068', on), [0.2, mixc('#0a0e33', '#3a2f52', on)], [1, '#04061c']);
+  if (on > 0 && nearer < 9) Z.riemannStar(ctx, star.x, star.y, (lerp(3.4, 13 + 0.5 * breath, on) + 7 * star.flare) * Math.min(3, nearer), t, { on, flare: star.flare, a: 1 - seg(nearer, 3, 9) });
+  ctx.fillStyle = grad(ctx, 0, y, 0, y + 70, mixc('#151e58', '#5e5068', on), [0.2, mixc('#0f1646', '#3a2f52', on)], [1, mixc('#070a2a', '#04061c', on)]);
   ctx.fillRect(-200, y, W + 400, H * 3);
   // ---------- the town ----------
   if (t > LEAVES() + 0.3 && nearer < 7) {
     const front = front22(t);
-    Z.town(ctx, T, { front, t, spark: on > 0 ? null : star.spark });
+    Z.town(ctx, T, { front, t, spark: on > 0 ? null : star.spark, writing: writing22(t) });
     const { you } = Z.TOWN;
     const [x, foot, k, far] = T.p(you.x, you.y, you.z);
     const high = you.h * k;
     const seen = clamp((you.z + 6 - front) / 6);
-    if (far > 1) Z.inNight(ctx, [x - high * 0.8, foot - high * 1.25, high * 1.6, high * 1.6], 0.72 * (1 - seen), (own) => K.du(own, x, foot, high, t, {
+    if (far > 1) Z.inNight(ctx, [x - high * 0.8, foot - high * 1.25, high * 1.6, high * 1.6], 0.46 * (1 - seen), (own) => K.du(own, x, foot, high, t, {
       pose: 'back', light: [0.4, -0.9], rim: '#fff3cc', rimA: lerp(0.12, 1, seen), look: lerp(0.35, 0.72, E.sio(seg(t, LIT() + 0.1, q.world))), wind: 0.6,
     }));
-    if (front <= 0) { ctx.fillStyle = rgba('#04061c', 0.075 * (1 - breath)); ctx.fillRect(0, y, W, H - y); }   // the light breathes
+    if (front <= 0) { ctx.fillStyle = rgba('#04061c', 0.075 * (1 - breath) * go(t, LIT() + 1.42, 0.8)); ctx.fillRect(0, y, W, H - y); }   // the light breathes
   }
   // ---------- the wall falls away below us, its light goes with the last line ----------
   const late = 1 - E.sio(seg(t, LEAVES() + 0.12, LEAVES() + 0.7));
@@ -2460,13 +2508,14 @@ function games223(ctx, t, A) {
   const grow = (1 - E.sio(seg(t, q.ge + 0.1, q.ge + 0.5))) * run.grow;
   const behind = () => {
     steps23(ctx, C, run.u, 1 - sinks);
+    slot23(ctx, t, C, won, 1 - sinks, false);
     trail23(ctx, C, run.u, clamp(1 - 4 * sinks) * (1 - 0.5 * seg(t, RUN23()[1] + 0.1, RUN23()[1] + 0.6)));
   };
   Z.playField(ctx, C, {
-    lamp, cube: { x: run.x, y: run.y * (1 - sinks), z: LANE, tip: run.tip, on: 1, grow, behind }, up, cold: cold.power > 0.02 ? cold : null, things, wide: 34,
+    lamp, cube: { x: run.x, y: run.y * (1 - sinks), z: LANE, tip: run.tip, on: 1, grow, behind, burns: won, size: lerp(0.74, 0.85, won) }, up, cold: cold.power > 0.02 ? cold : null, things, wide: 34,
     onFloor: () => wave23(ctx, t, C),
   });
-  slot23(ctx, t, C, won, 1 - sinks);
+  slot23(ctx, t, C, won, 1 - sinks, true);
   ring?.beam(ctx);
   if (machine > 0) {
     const [x, y, k] = C.p(...disc);
@@ -2529,8 +2578,8 @@ function trail23(ctx, C, u, a) {
   fill(ctx, poly([...left, ...right.reverse()]), grad(ctx, first[0], first[1], last[0], last[1], rgba('#ee9a3c', 0.55), [0.5, '#f8c268'], [1, '#fff4cc']));
   ctx.restore();
 }
-/** The place where the block belongs: the edges of a block, dashed. When it is in there, they burn */
-function slot23(ctx, t, C, won, a) {
+/** The place where the block belongs: the edges of a block, dashed. front = the part before the block. When it is in there it fills them and burns, and its light falls down the step */
+function slot23(ctx, t, C, won, a, front) {
   if (a <= 0) return;
   const w = 0.42;
   const { x } = Z.SLOT;
@@ -2540,15 +2589,31 @@ function slot23(ctx, t, C, won, a) {
   const middle = at(0, 0.5, 0);
   ctx.save();
   ctx.globalAlpha *= a;
-  Z.shine(ctx, middle[0], middle[1], (1.15 + 1.9 * won) * k, '#ffc65a', 0.4 + 0.6 * won);
-  const dash = won > 0.5 ? null : [0.13 * k, 0.1 * k];
-  const wide = lerp(0.045, 0.06, won) * k;
-  for (const way of [[[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1], [-1, 0, -1]], [[-1, 1, -1], [-1, 1, 1], [1, 1, 1], [1, 1, -1]], [[-1, 0, -1], [-1, 0, 1], [-1, 1, 1]]]) line(ctx, way.map((p) => at(...p)), '#fff3c4', wide, { dash, join: 'round' });
+  const edges = (...ways) => {
+    if (won >= 1) return;
+    ctx.save();
+    ctx.globalAlpha *= 1 - won;
+    for (const way of ways) line(ctx, way.map((p) => at(...p)), '#fff3c4', 0.045 * k, { dash: [0.13 * k, 0.1 * k], join: 'round' });
+    ctx.restore();
+  };
+  if (!front) {
+    Z.shine(ctx, middle[0], middle[1], (1.15 + 2.3 * won) * k, '#ffae3c', 0.4 + 0.6 * won);
+    if (won > 0) for (const step of [[[x - 0.5, y, LANE + 0.48], [x - 0.5, y, LANE - 0.48], [x - 0.5, y - 0.8, LANE - 0.48], [x - 0.5, y - 0.8, LANE + 0.48]], [[x - 0.5, y, LANE - 0.48], [x + 0.5, y, LANE - 0.48], [x + 0.5, y - 0.8, LANE - 0.48], [x - 0.5, y - 0.8, LANE - 0.48]]]) {
+      const side = C.face(step);
+      const [high, low] = [C.p(x, y, LANE), C.p(x, y - 0.8, LANE)];
+      if (side.length > 2) clipTo(ctx, poly(side), () => Z.fade(ctx, high[0], high[1], low[0], low[1], '#ffc766', 0.75 * won, 2 * k));
+    }
+    edges([[-1, 1, 1], [1, 1, 1]], [[-1, 0, 1], [-1, 1, 1]], [[-1, 0, -1], [-1, 0, 1]], [[1, 0, 1], [1, 1, 1]]);
+    ctx.restore();
+    return;
+  }
+  edges([[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1], [-1, 0, -1]], [[-1, 1, -1], [-1, 1, 1]], [[1, 1, 1], [1, 1, -1]]);
+  Z.shine(ctx, middle[0], middle[1], 1.5 * k, '#ffd98a', 0.4 * won);
   const burst = seg(t, RUN23()[1], RUN23()[1] + 0.55);
   if (burst > 0 && burst < 1) for (let i = 0; i < 14; i++) {
     const g = (i / 14) * TAU + 0.2;
     const [r0, r1] = [lerp(0.75, 1.5, E.outC(burst)) * k, lerp(0.9, 2.15, E.outC(burst)) * k];
-    line(ctx, [[middle[0] + Math.cos(g) * r0, middle[1] + Math.sin(g) * r0], [middle[0] + Math.cos(g) * r1, middle[1] + Math.sin(g) * r1]], '#ffe7a8', 0.06 * k, { a: 1 - burst });
+    line(ctx, [[middle[0] + Math.cos(g) * r0, middle[1] + Math.sin(g) * r0], [middle[0] + Math.cos(g) * r1, middle[1] + Math.sin(g) * r1]], '#ffd05c', 0.06 * k, { a: 1 - burst });
   }
   ctx.restore();
 }
@@ -2737,7 +2802,7 @@ function garden225(ctx, t, A) {
   const G = Z.eye(inTiles(A));
   const up = skyline(t);
   const rises = E.back(seg(t, CHANGE225(), CHANGE225() + 0.6), 1.1);
-  nightSky(ctx, C, t, 0);
+  nightSky(ctx, C, t, 0, t > q.me - 0.1 ? runs225(t) : null);
   Z.arenaGround(ctx, C, [], {});
   {
     const cold = { at: [11.4, GROUND + 4.6, 5], reach: 11.5, power: 1.15, col: 'cyan' };
@@ -2770,12 +2835,29 @@ function garden225(ctx, t, A) {
 function flies225(ctx, t, sister) {
   const u = seg(t, CUBEOUT(), SWAP226());
   if (u <= 0 || !sister) return;
-  const [x, y] = sister.blossom;
   const at = cubeUp(u);
   const goes = E.sio(seg(u, 0, 0.55));
-  stone2(ctx, lerp(x, at.x, goes), lerp(y, at.y, goes), lerp(2 * sister.heart, at.size, E.sio(seg(u, 0.05, 0.7))), at.turn, 1, E.sio(seg(u, 0, 0.3)));
+  const [x, y] = [lerp(sister.blossom[0], at.x, goes), lerp(sister.blossom[1], at.y, goes)];
+  const size = lerp(2 * sister.heart, at.size, E.sio(seg(u, 0.05, 0.7)));
+  // flat like the heart of the blossom at first, then a whole block that tips over
+  const block = E.sio(seg(u, 0.2, 0.46));
+  if (block > 0) Z.freeBlock(ctx, TOSSEYE(), { at: tossed(TOSSEYE(), x, y, size), size: STONE26, tilt: tips225(t), spin: -at.turn, on: block, thick: E.sio(seg(u, 0.2, 0.66)) });
+  if (block >= 1) return;
+  ctx.save();
+  ctx.globalAlpha *= 1 - block;
+  stone2(ctx, x, y, size, at.turn, 1, E.sio(seg(u, 0, 0.3)));
+  ctx.restore();
 }
-const APEX = { x: 960, y: 430, size: 190 };
+/** The lens in which the stone flies in front of the garden: the one of the sheet, so that it is the same stone on both sides of the change */
+const TOSSEYE = memo('2.25', () => Z.eye({ D: 300, F: VIEWH.sky.F, cy: VIEWH.sky.cy, near: 1 }));
+/** Where the middle of the stone has to be, so that its front stands at (x, y) on the screen, as large as size */
+const tossed = (C, x, y, size) => {
+  const [X, Y, Z0] = Z.placeAt(C, x, y, (1.05 * C.q.F * STONE26) / size);
+  return [X, Y - (STONE26 / 2) * Math.sin(C.q.phi * RAD), Z0 + (STONE26 / 2) * Math.cos(C.q.phi * RAD)];
+};
+/** How far it has tipped over on its way, seen from the lens: we look down on it from above more and more */
+const tips225 = (t) => 0.8 * Math.sin(Math.PI * seg(t, CUBEOUT() + 0.1, LANDS26()));
+const APEX = { x: 960, y: 450, size: 420 };                    // it comes so close that it is all there is
 const cubeUp = (u) => ({ ...APEX, turn: -0.5 + 0.62 * u });
 /** A stone of the game, seen from the front: cream, with an amber heart and light round it. born 0…1: from the round white heart of the blossom to the stone */
 function stone2(ctx, x, y, size, turn, on = 1, born = 1) {
@@ -2793,6 +2875,10 @@ function stone2(ctx, x, y, size, turn, on = 1, born = 1) {
   ctx.restore();
 }
 const SWAP226 = () => A23().the - 0.18;                        // only the night and the flying stone: here the garden becomes the sheet
+/** The stars run down while the lens follows the stone up, and up again as it comes down to the sheet */
+const RIM225 = memo('2.25', () => rimOf(Z.eye(view223(A23().me - 0.1))));
+const RIM226 = memo('2.26', () => RIM225() + rimOf(Z.eye(viewH(SWAP226()))) - rimOf(Z.eye(view223(SWAP226()))));
+const runs225 = (t) => (t < SWAP226() ? rimOf(Z.eye(view223(t))) - RIM225() : rimOf(Z.eye(viewH(t))) - RIM226());
 
 function shot223(ctx, t) {
   const q = A23();
@@ -2916,7 +3002,7 @@ function yourSide(ctx, t, C, flat) {
   const area = C.face([[-3000, 0, 0], [3000, 0, 0], [3000, 0, -3200], [-3000, 0, -3200]]);
   if (flat < 1 && area.length > 2 && C.at[1] > 1) {
     const deep = E.sio(seg(C.q.phi, 24, 48));                    // seen from above only a circle of light is left on the ground, and you in it
-    const flash = Math.exp(-Math.max(0, t - A26().neu) * 3.2) * (t > A26().neu - 0.03 ? 1 : 0);
+    const flash = E.sio(seg(t, A26().neu - 0.06, A26().neu + 0.14)) * Math.exp(-Math.max(0, t - A26().neu - 0.14) * 3.2);
     const circle = deep > 0 ? [{ at: [YOUAT.x, 0, YOUAT.z + 34], reach: 205 + 60 * flash, power: (0.86 + 0.14 * flash) * deep }, { at: [0, 0, 40], reach: 330, power: 0.34 * deep }] : [];
     if (deep >= 1) Z.litFloor(ctx, C, circle, CIRCLE26, { grain: 0.3, layer: 1, clip: poly(area), hole: C.face(Z.SHEET.page.map(([a, b]) => [a, b, 0])) });
     else {
@@ -2939,7 +3025,7 @@ function yourSide(ctx, t, C, flat) {
     ctx.restore();
   }
 }
-/** You, far down, seen from above: dark hair, the hood on your back, shoulders, boots, the arms a little lifted, and a long shadow that shows the whole of you on the ground */
+/** You, far down, seen from above: dark hair, the hood on your back, shoulders, boots, the arms at your sides, and a long shadow that shows the whole of you on the ground */
 function youBelow(ctx, C) {
   const { x, z, h } = YOUAT;
   const flat = (u, v) => C.p(x + (0.9 * v + 0.436 * u) * h, 0, z + (-0.436 * v + 0.9 * u) * h);
@@ -2951,7 +3037,7 @@ function youBelow(ctx, C) {
   const parts = [
     [[-0.085, 0], [-0.012, 0], [-0.012, 0.34], [-0.1, 0.34]], [[0.012, 0], [0.085, 0], [0.1, 0.34], [0.012, 0.34]],
     [[-0.2, 0.24], [0.2, 0.24], [0.135, 0.8], [-0.135, 0.8]],
-    ...[-1, 1].map((side) => Z.hull([...round(side * 0.1, 0.76, 0.05), ...round(side * 0.3, 0.55, 0.042)])),
+    ...[-1, 1].map((side) => Z.hull([...round(side * 0.12, 0.755, 0.052), ...round(side * 0.225, 0.42, 0.04)])),
     [[-0.055, 0.76], [0.055, 0.76], [0.055, 0.88], [-0.055, 0.88]], round(0, 0.9, 0.105).map(([u, v]) => [u, 0.9 + (v - 0.9) / 1.35]),
   ];
   const [near, far] = [flat(0, 0), flat(0, L)];
@@ -2992,7 +3078,7 @@ function youBelow(ctx, C) {
     ctx.restore();
   }
   for (const side of [-1, 1]) {
-    const arm = [[0.13, 0.62, 0], [0.235, 0.62, -0.03], [0.29, 0.62, -0.13], [0.3, 0.62, -0.16]].map((one, i) => inAir(...midway(one, [[0.135, 0.72, 0], [0.185, 0.56, 0], [0.205, 0.42, 0], [0.208, 0.375, 0]][i], stands).map((v, axis) => (axis ? v : v * side))));
+    const arm = [[0.13, 0.62, 0], [0.222, 0.56, 0.005], [0.238, 0.47, -0.075], [0.226, 0.44, -0.118]].map((one, i) => inAir(...midway(one, [[0.135, 0.72, 0], [0.185, 0.56, 0], [0.205, 0.42, 0], [0.208, 0.375, 0]][i], stands).map((v, axis) => (axis ? v : v * side))));
     fill(ctx, limb(arm.slice(0, 3), [0.06 * k, 0.055 * k, 0.045 * k]), side < 0 ? '#ffc93f' : '#e39a1e');
     fill(ctx, circ(...arm[3], 0.038 * k), side < 0 ? K.SKIN.you.lit : '#d99a68');
   }
@@ -3103,25 +3189,18 @@ function strike26(ctx, t, C, shadow = false) {
 function stone26(ctx, t, C) {
   const { a } = HOPS26();
   const lands = LANDS26();
-  if (t >= HITS26() + 0.02) return;
-  const [tall, top] = [STONE26, 626];
+  const sinks = seg(t, HITS26() + 0.01, HITS26() + 0.13);       // into the paper: what goes in there comes out as the check
+  if (sinks >= 1) return;
+  const [tall, top] = [STONE26 * (1 - E.sio(sinks)), 626];
   if (t < lands) {
     // it hangs in the night, then the edge comes up below it
     const u = seg(t, SWAP226(), lands);
     const falls = E.in(seg(u, 0.42, 1));
-    // its front has the place and the size of the flat one, the rest of it lies behind that
-    const tilt = lerp(-C.q.phi * RAD, 0, E.sio(seg(u, 0.3, 0.95)));
-    const front = Z.placeAt(C, APEX.x + 6 * Math.sin(u * 3), APEX.y - 30 * Math.sin(Math.PI * Math.min(1, u * 1.5)), (1.05 * C.q.F * STONE26) / APEX.size);
-    const held = [front[0], front[1] + (STONE26 / 2) * Math.sin(tilt), front[2] + (STONE26 / 2) * Math.cos(tilt)];
+    const tilt = lerp(-C.q.phi * RAD, 0, E.sio(seg(u, 0.3, 0.95))) + tips225(t);
+    const held = tossed(C, APEX.x + 6 * Math.sin(u * 3), APEX.y - 30 * Math.sin(Math.PI * Math.min(1, u * 1.5)), APEX.size);
     const rests = [HOPS26().stops[0][0] - 955, top + tall / 2, -2];
     const turn = -cubeUp(1).turn - 0.5 * u * (1 - falls);
-    Z.freeBlock(ctx, C, { at: midway(held, rests, falls), size: tall, tilt, spin: lerp(turn, 0, falls), on: seg(u, 0, 0.2), thick: E.sio(seg(u, 0, 0.34)) });
-    if (u < 0.2) {
-      ctx.save();
-      ctx.globalAlpha *= 1 - u / 0.2;
-      stone2(ctx, APEX.x + 6 * Math.sin(u * 3), APEX.y - 30 * Math.sin(Math.PI * Math.min(1, u * 1.5)), APEX.size, cubeUp(1).turn + 0.5 * u * (1 - falls), 1);
-      ctx.restore();
-    }
+    Z.freeBlock(ctx, C, { at: midway(held, rests, falls), size: tall, tilt, spin: lerp(turn, 0, falls) });
     return;
   }
   const s = stoneAt(t);
@@ -3594,9 +3673,10 @@ function months33(ctx, t, C) {
   say('FAVORITES', -28, 296, 29, q.fav - 0.06, K.P.cream, { font: 'sans', weight: 600, track: 0.05 });
   // the source leans on the wall like the months
   const from = { font: 'sans', weight: 500, track: 0.02 };
-  say('EPOCH AI, DECEMBER 2026', 0, 190, 14.2, q.mach, K.P.halo1, from);
-  const [left, there] = [-textW('EPOCH AI, DECEMBER 2026', { size: 14.2, ...from }) - 6, E.outC(seg(t, q.mach, q.mach + 0.4)) * stays];
-  if (there > 0) line(ctx, [at(left, 189), at(left, lerp(189, 201.5, there))], P.gold1, 4, { a: there, cap: 'butt' });
+  const [source, big] = ['EPOCH AI, DEC 2026', 18];             // its letters stay 28 px high: to be read on a television
+  say(source, 6, 187, big, q.mach, '#ffe0a0', from);
+  const [left, there] = [6 - textW(source, { size: big, ...from }) - 7, E.outC(seg(t, q.mach, q.mach + 0.4)) * stays];
+  if (there > 0) line(ctx, [at(left, 186), at(left, lerp(186, 201.6, there))], P.gold1, 5, { a: there, cap: 'butt' });
 }
 
 function shot226(ctx, t) {
@@ -3610,7 +3690,7 @@ function shot226(ctx, t) {
   const yaw = -C.q.yaw;
   const flat = t > HITS26() + 0.66 ? flatOf(C) : 0;            // on the way down out of the night the lens passes the level too: that is not the key picture
   if (flat < 1) {
-    nightSky(ctx, C, t, 0);
+    nightSky(ctx, C, t, 0, t < q.charm ? runs225(t) : null);
     const hy = horizonOf(C);
     if (hy < H) {
       ctx.fillStyle = grad(ctx, 0, hy, 0, hy + 420, '#0d1244', [1, '#0a0e34']);
@@ -3624,6 +3704,12 @@ function shot226(ctx, t) {
       hisThings(ctx, t, C, yaw);
     }
     yourSide(ctx, t, C, flat);
+    // the light of the page comes up over the edge of the picture before the page itself
+    const dawn = E.sio(seg(t, SWAP226() + 0.12, SWAP226() + 0.46)) * (1 - E.sio(seg(t, SWAP226() + 0.56, LANDS26() + 0.1)));
+    if (dawn > 0) {
+      const top = C.p(-10, 626, 0);
+      Z.shine(ctx, 955, top[3] > C.closest ? Math.min(top[1] + 160, H + 330) : H + 330, 1050, '#ff9438', 0.62 * dawn);
+    }
     if (yaw > 8) pageGlow(ctx, C, seg(yaw, 8, 60));
     edgeH(ctx, C);
     if (yaw < 1) Z.sheetTop(ctx, C);
@@ -3653,8 +3739,11 @@ function shot226(ctx, t) {
     answered31(ctx, t, C);
     if (t > DIVE34()) {
       const { x, y, h } = ask34(t);
-      ctx.fillStyle = rgba(NIGHT35, E.sio(seg(t, DIVE34() + 0.06, in35() - 0.04)));
+      // the light draws together round the question, and out of it the next picture opens: it is never dark
+      const [out, last] = [E.sio(seg(t, DIVE34() + 0.02, in35() - 0.1)), E.sio(seg(t, in35() - 0.14, in35() - 0.01))];
+      ctx.fillStyle = gradR(ctx, x, y, lerp(2100, 520, out), [0, rgba(NIGHT35, last)], [0.3, rgba(NIGHT35, lerp(0.25 * out, 1, last))], [1, rgba(NIGHT35, lerp(E.outC(out), 1, last))]);
       ctx.fillRect(-60, -60, W + 120, H + 120);
+      ember34(ctx, t, x, y);
       Z.burningAsk(ctx, x, y, h, t);
     }
   }
@@ -3674,7 +3763,7 @@ const A35 = memo('2.35', (L) => ({
 }));
 /** The dive into his question · from here on the far side of the abyss lies round it · the ladder over the abyss is the ladder at the board */
 const DIVE34 = () => A35().pe + 0.28;
-const in35 = () => A35().pe + 0.84;
+const in35 = () => A35().pe + 0.7;
 const sw35 = () => A35().te + 1.12;
 const NIGHT35 = '#0a1034';
 const VIEW35 = {
@@ -3705,6 +3794,8 @@ function ask34(t) {
   const u = E.ioC(seg(t, t0, t1));
   return { x: lerp(from.x, x, u), y: lerp(from.y, y, u) - 46 * Math.sin(Math.PI * u), h: Math.exp(lerp(Math.log(from.h), Math.log(k * Z.SIGN), u)) };
 }
+/** For the moment in which there is nothing but the question its light reaches further */
+const ember34 = (ctx, t, x, y) => { const u = Math.exp(-(((t - in35()) / 0.14) ** 2)); if (u > 0.01) Z.shine(ctx, x, y, 1000, '#7a3a4e', 0.8 * u); };
 /** The camera on the abyss. While we come out of the slate its lens still follows the question */
 function eye35(t) {
   const view = view35(t);
@@ -3834,22 +3925,31 @@ function abyss35(ctx, t) {
     const { x, y, h: high } = ask34(t);
     const e = seg(t, in35() - 0.02, in35() + 0.52);
     if (e < 1) {
-      const R = 220 + 3600 * e ** 1.6;
-      const shut = 1 - E.sio(seg(t, in35(), in35() + 0.18));     // at the change only the question is there
+      const R = 460 + 3400 * e ** 1.35;
+      const shut = 1 - E.sio(seg(t, in35() - 0.01, in35() + 0.13));   // at the change only the question is there
       ctx.save();
       ctx.globalAlpha *= 1 - E.sio(seg(e, 0.6, 1));
       ctx.fillStyle = gradR(ctx, x, y, R, [0, rgba(NIGHT35, shut)], [0.12, rgba(NIGHT35, shut)], [0.5, rgba(NIGHT35, lerp(0.55, 1, shut))], [1, rgba(NIGHT35, 1)]);
       ctx.fillRect(-60, -60, W + 120, H + 120);
       ctx.restore();
     }
+    ember34(ctx, t, x, y);
     Z.burningAsk(ctx, x, y, high, t);
   }
-  const d = E.sio(seg(t, sw35() - 0.4, sw35() - 0.03));
+  // the gap turns into the slate while the ladder is still on its way: it never stands before nothing
+  const d = E.sio(seg(t, sw35() - 0.52, sw35() - 0.05));
   if (d > 0) {
+    // until the lens moves again the room is one still picture, painted once
+    const rests = sw35() - 0.12;
+    const at = Math.max(t, rests);
+    if (HALLROOMAT !== at) {
+      HALLROOMCTX.reset();
+      room37(HALLROOMCTX, at, true);
+      HALLROOMAT = at;
+    }
     ctx.save();
     ctx.globalAlpha *= d;
-    ctx.fillStyle = Z.DEEP;
-    ctx.fillRect(-60, -60, W + 120, H + 120);
+    ctx.drawImage(HALLROOMPIC, 0, 0);
     ctx.restore();
     Z.abyssLadder(ctx, C, -132, reach35(t), { lit: (i) => rung35(i, t), place: blend37(t, C), hall: E.sio(seg(t, sw35() - 0.3, sw35() - 0.01)) });
   }
@@ -3949,8 +4049,23 @@ const RUNS37 = memo('2.37 runs', () => {
 });
 const LAST38 = memo('2.38 last', () => {
   const q = A35();
-  return { x: 2.7, from: Z.hallField(4, 4)[1] - 0.1, start: q.off + 0.02, edge: q.li - 0.16, falls: q.li - 0.06, lands: q.li + 0.24, z: 8.7 };
+  return { x: 2.5, from: Z.hallField(4, 4)[1] - 0.1, start: q.chk + 0.42, edge: q.own - 0.16, falls: q.own - 0.08, lands: q.li + 0.02, z: 8.62 };
 });
+/** The checks he has washed off lie on the wet floor. When he takes the last one they lose their form, one after the other; from the last drop the last one opens once more: [x, z, size, turn, order] */
+const LOST38 = [[2.95, 7.2, 0.72, 0.12, 1], [1.72, 7.75, 0.6, -0.2, 3], [0.2, 6.85, 0.74, 0.1, 2], [3.75, 6.2, 0.86, -0.1, 5], [-1.35, 7.15, 0.66, -0.12, 0], [-2.9, 6.5, 0.8, 0.16, 4], [1.35, 6.2, 0.84, 0.02, 6]];
+function lost38(t) {
+  const q = A35();
+  const last = LAST38();
+  const list = LOST38.map(([x, z, size, turn, n], i) => {
+    const t0 = q.chk + 0.16 * n;
+    const u = E.sio(seg(t, t0, t0 + 1.15));
+    const drift = t - q.me;
+    return { x: x - 0.045 * drift + 0.03 * sway(t, i * 1.7, 0.8), z: z - 0.05 * drift, size, turn: turn + 0.05 * sway(t, i * 2.3, 0.5), u, a: 1 - 0.86 * u, seed: i };
+  });
+  const opens = E.outC(seg(t, last.lands + 0.02, last.lands + 0.42));
+  if (opens > 0) list.push({ x: last.x - 0.1, z: last.z - 1.35, size: 1.2 * lerp(0.35, 1, opens), turn: 0.02 * sway(t, 5, 0.5), u: 0.5 * (1 - opens), a: opens, seed: 9 });
+  return list;
+}
 function runDown(ctx, C, { x, y, w }, long, a, head = 1) {
   if (long <= 0.004 || a <= 0) return;
   const { wall } = Z.HALL;
@@ -3958,15 +4073,20 @@ function runDown(ctx, C, { x, y, w }, long, a, head = 1) {
   const points = Array.from({ length: n + 1 }, (_, i) => { const f = i / n; return C.p(x + 0.012 * Math.sin(f * long * 9 + x * 7) * Math.min(1, f * 4), y - long * f, wall); });
   const k = points[0][2];
   const lit = Z.lampOn(x, y - long);
-  line(ctx, points, '#061222', Math.max(1.6, 0.02 * w * k), { a: 0.45 * a });
-  for (let i = 0; i < n; i++) line(ctx, [points[i], points[i + 1]], mixc('#5fa9c4', '#e9fbff', clamp(0.25 + lit)), Math.max(1.1, 0.0085 * w * k), { a: a * (0.12 + 0.62 * ((i + 1) / n) ** 2), cap: 'butt' });
+  // it carries the blue chalk of the machine down with it
+  line(ctx, points, '#061222', Math.max(1.6, 0.03 * w * k), { a: 0.4 * a });
+  for (let i = 0; i < n; i++) line(ctx, [points[i], points[i + 1]], mixc('#2f9ccb', '#8fe6ff', clamp(0.3 + lit)), Math.max(1.4, 0.017 * w * k), { a: a * (0.3 + 0.6 * ((i + 1) / n) ** 1.5), cap: 'butt' });
   if (head <= 0) return;
   const e = points[n];
-  fill(ctx, ell(e[0], e[1] - 0.008 * k, Math.max(1.8, 0.0125 * w * k), Math.max(2.4, 0.02 * w * k)), rgba('#d4f6ff', a * head));
+  Z.shine(ctx, e[0], e[1], 0.09 * w * k, '#2aa9dc', 0.6 * a * head);
+  fill(ctx, ell(e[0], e[1] - 0.008 * k, Math.max(1.8, 0.017 * w * k), Math.max(2.4, 0.027 * w * k)), rgba('#c9f5ff', a * head));
 }
 /** Chance for the ragged ends of the wet streaks */
 const RAGGED = (() => { const random = prng(377); return Array.from({ length: 1009 }, () => random()); })();
-function room37(ctx, t) {
+const [HALLROOMPIC, HALLROOMCTX] = canvas(W, H);
+let HALLROOMAT = null;                                         // the second of the film that this sheet shows
+/** empty = the room without the ladder and the man: it comes up behind the ladder over the gap */
+function room37(ctx, t, empty = false) {
   const q = A35();
   const { HALL } = Z;
   const C = Z.eye({ near: 0.2, ...view37(t) });
@@ -3988,20 +4108,17 @@ function room37(ctx, t) {
   const k = C.q.F / (deep - C.at[2]);
   const s = (1.8 * k) / Z.MANH;
   const settle = E.sio(seg(t, q.off + 0.05, q.off + 0.8));
-  const lean = -0.05 - 0.4 * reach;
-  const hip = [lerp(3.98, 3.66, reach), Z.rungY(step.body) + 0.72 - 0.05 * reach];
+  // he stands safely: the left foot at the left rail carries him, the right one is a rung higher. Leaning out, he is one straight line from foot to shoulder
+  const lean = -0.08 - 0.23 * reach;
+  const hip = [lerp(3.9, 3.57, reach), Z.rungY(step.body) + 0.82 - 0.05 * reach];
   const collar = [hip[0] + 0.69 * Math.sin(lean), hip[1] + 0.69 * Math.cos(lean)];
   const P = (x, y, z = deep) => C.p(x, y, z);
-  const footAt = (side, rung, lift) => {
-    const free = side > 0 ? 0 : reach;                         // leaning out he lets the left foot swing for balance
-    const p = P(4.03 + side * 0.13 - 0.1 * reach - 0.26 * free, Z.rungY(rung) + 0.03 + 0.05 * lift + 0.1 * free);
-    return [p[0], p[1]];
-  };
+  const footAt = (side, rung, lift) => P(side < 0 ? 3.79 : 4.13, Z.rungY(rung + (side > 0 ? 1 : 0)) + 0.03 + 0.05 * lift).slice(0, 2);
   const grip = P(lerp(4.36, 4.05, E.sio(clamp(reach * 1.6))), Z.rungY(step.body + lerp(3, 4, E.sio(clamp(reach * 1.6)))) + 0.01, 8.88);
   const pose = {
     collar: P(...collar).slice(0, 2), s, lean, hand: P(sx, sy, 8.94).slice(0, 2), grip: grip.slice(0, 2), gripBend: 1, gripBehind: true,
     feet: [footAt(-1, step.left, step.liftL), footAt(1, step.right, step.liftR)],
-    press, head: lerp(-0.1, -0.03, settle) - 0.06 * reach, turn: -0.55 - 0.25 * settle, bend: sy < collar[1] - 0.3 ? -1 : 1,
+    press, head: lerp(-0.1, -0.03, settle) - 0.06 * reach, turn: -0.55 - 0.25 * settle, bow: E.sio(seg(t, q.own, q.le + 0.1)),   // his elbow points outwards all the time: it never changes sides
   };
   const cast = {
     ...pose, flat: '#000000', s: s * grows(deep), collar: thrown(pose.collar, deep), grip: thrown(pose.grip, 8.88), feet: pose.feet.map((p) => thrown(p, 8.8)),
@@ -4013,7 +4130,10 @@ function room37(ctx, t) {
   const wet = seg(t, q.me - 0.2, q.off) * 0.92 + 0.08 * seg(t, q.off, q.mr);
   const rung = E.outQ(seg(t, last.lands, last.lands + 1.1));
   const shine = (c) => {
+    c.save();
+    c.globalAlpha *= 0.6;                                       // what swims on the water is brighter than what it mirrors
     Z.hallQuestions(c, C, { from: 3, plain: true, on });
+    c.restore();
     const [gx, gy, gk] = C.p(lx, ly, lz);
     c.fillStyle = gradR(c, gx, gy, 0.62 * gk, [0, 'rgba(255,236,176,1)'], [0.3, 'rgba(255,206,120,.85)'], [1, 'rgba(255,170,80,0)']);
     c.fillRect(gx - gk, gy - gk, 2 * gk, 2 * gk);
@@ -4021,7 +4141,7 @@ function room37(ctx, t) {
     Z.wiper(c, t, { ...pose, flat: '#120c2c' });
   };
   Z.hallLight(ctx, C, t, {
-    on, night: 0.045,
+    on, night: 0.045, floats: down ? (c) => Z.lostChecks(c, C, t, lost38(t)) : null,
     shade: (c) => { Z.hallLadder(c, C, { flat: 'rgba(0,0,0,.8)', to: (j, side) => { const p = Z.onHallLadder(C, j, side); return [...thrown(p, Z.HALLRUNGS.z), p[2]]; } }); Z.wiper(c, t, cast); },
     mirror: down ? shine : null, wet: on * wet,
     ring: t > last.lands && rung < 1 ? { x: last.x, z: last.z, r: 0.06 + 1.25 * rung, a: (1 - rung) ** 1.3 } : null,
@@ -4046,13 +4166,16 @@ function room37(ctx, t) {
     };
     const short = d < 0.6 * unit ? 0.35 : 1;                    // rubbed to and fro on one spot the water would add up to a blot
     for (let i = 0; i < 8; i++) streak(i, (i / 7 - 0.5) * 0.25, 0.085, '#081626', 0.2 * dry * short);
-    for (let i = 8; i < 13; i++) streak(i, ((i - 8) / 4 - 0.5) * 0.24, 0.05, '#7fbfd6', 0.045);
+    for (let i = 8; i < 13; i++) streak(i, ((i - 8) / 4 - 0.5) * 0.24, 0.05, '#4fc3ea', 0.085);
     for (let i = 13; i < 16; i++) streak(i, ((i - 13) / 2 - 0.5) * 0.19 + 0.01, 0.008, '#a9dcec', 0.2);
   });
+  // the ladder still glows from the gap: its light lies on the slate and on what is written there
+  const cool = 1 - E.sio(seg(t, sw35() + 0.1, sw35() + 0.8));
+  if (cool > 0) for (const j of [8, 11, 14, 17]) { const [a, b] = [Z.onHallLadder(C, j, -1), Z.onHallLadder(C, j, 1)]; Z.shine(ctx, (a[0] + b[0]) / 2, a[1], 1.7 * a[2], '#1c7fb4', 0.3 * cool); }
   Z.hallQuestions(ctx, C, { on: 0.12 + 0.88 * on });
   Z.hallMarks(ctx, C, [-1, 0, 1, 2, 3, 4], (c) => {
     for (const { points } of tracks) for (const [w, col] of [[0.4, K.pat('#000000', 6)], [0.33, '#000000']]) line(c, points, col, w * unit, { cap: 'round' });
-  }, 0.2 + 0.8 * on);
+  }, 0.2 + 0.8 * on, 0.55 * cool);
   for (const r of RUNS37()) {
     if (t < r.t0) continue;
     const u = E.outQ(seg(t, r.t0, r.t0 + r.d));
@@ -4071,23 +4194,12 @@ function room37(ctx, t) {
       fill(ctx, ell(p[0], p[1], 4.2, 6), '#f0fdff');
     }
   } else if (t >= last.lands) runDown(ctx, C, { x: last.x, y: last.from, w: 1.7 }, last.from - HALL.ledge, 1 - 0.5 * seg(t, last.lands, q.mr), 0);
+  if (empty) return;
   // ---------- in front of it
-  const cool = 1 - E.sio(seg(t, sw35() + 0.1, sw35() + 0.8));
   Z.hallLadder(ctx, C, { on: Math.max(on, cool), glowing: 0.74 * cool });
   Z.wiper(ctx, t, pose);
-  Z.hallPendant(ctx, C, 2.62, 3.06, 6.6, on);
   Z.hallTable(ctx, C, { on });
   Z.hallBenches(ctx, C);
-  // out of the dark of the gap
-  const gone = 1 - E.sio(seg(t, sw35(), sw35() + 0.45));
-  if (gone > 0) {
-    ctx.save();
-    ctx.globalAlpha *= gone;
-    ctx.fillStyle = Z.DEEP;
-    ctx.fillRect(-60, -60, W + 120, H + 120);
-    ctx.restore();
-    Z.hallLadder(ctx, C, { on: 1, glowing: 0.74 * cool });
-  }
 }
 
 /** On the way from the gap to the hall: rung i of the bridge becomes rung i − 9 at the board */
@@ -4131,7 +4243,7 @@ export default (T) => {
     { id: '2.15', pre: (R) => R['2.15'] - A15().end14 - 1.4, draw: (ctx, t) => shot215(ctx, t, 0), out: { k: 'cut' }, fast: fast(['2.15', 0.68, 1.45], ['2.15', 2.4, 3.75], ['2.16', -0.45, 1.9], ['2.17', -0.4, 0.8], ['2.18', -0.72, 0.95]) },
     { id: '2.19', pre: (R) => R['2.19'] - A15().pe + .24, draw: shot219, out: { k: 'cut' }, fast: fast(['2.19', -0.6, 1.69], ['2.20', -0.58, 4.5], ['2.21', 0.5, 2.84], ['2.22', -0.92, 0.13], ['2.22', 0.38, 1.15], ['2.23', -0.72, 0]) },
     { id: '2.23', pre: (R) => R['2.23'] - SWAP223(), draw: shot223, out: { k: 'cut' }, fast: fast(['2.23', -0.17, 1.3], ['2.24', -0.41, 0.55], ['2.25', -0.98, 1.1], ['2.26', -0.75, 0]) },
-    { id: '2.26', pre: (R) => R['2.26'] - SWAP226(), draw: shot226, out: { k: 'cut' }, fast: fast(['2.26', -0.18, 0.75], ['2.26', 2.12, 3.85], ['2.27', -0.35, 0.55], ['2.28', -0.4, 1.2], ['2.29', -0.6, 0.5], ['2.30', -0.1, 2.6], ['2.31', -0.5, 0.5], ['2.31', 0.8, 1.55], ['2.32', -0.56, 0.6], ['2.33', -0.2, 0.9], ['2.34', -0.1, 0.87], ['2.35', -0.2, 0.34]) },
-    { id: '2.35', pre: (R) => R['2.35'] - in35(), draw: (ctx, t) => shot235(ctx, t), out: { k: 'cut' }, fast: fast(['2.35', 0.34, 0.82], ['2.36', 0.1, 1.2], ['2.37', -0.45, 4.2], ['2.38', -0.6, 1.1]) },
+    { id: '2.26', pre: (R) => R['2.26'] - SWAP226(), draw: shot226, out: { k: 'cut' }, fast: fast(['2.26', -0.18, 0.75], ['2.26', 2.12, 3.85], ['2.27', -0.35, 0.55], ['2.28', -0.4, 1.2], ['2.29', -0.6, 0.5], ['2.30', -0.1, 2.6], ['2.31', -0.5, 0.5], ['2.31', 0.8, 1.55], ['2.32', -0.56, 0.6], ['2.33', -0.2, 0.9], ['2.34', -0.1, 0.87], ['2.35', -0.2, 0.2]) },
+    { id: '2.35', pre: (R) => R['2.35'] - in35(), draw: (ctx, t) => shot235(ctx, t), out: { k: 'cut' }, fast: fast(['2.35', 0.2, 0.82], ['2.36', 0.1, 1.2], ['2.37', -0.45, 4.2], ['2.38', -0.6, 1.1]) },
   ]);
 };

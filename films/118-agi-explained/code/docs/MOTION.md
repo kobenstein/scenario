@@ -213,7 +213,8 @@ Clipbilder: Bei 1.11 wechselt das Original von der Nahaufnahme in die Totale, be
 
 - **Haken:** heißt immer „Die Maschine kann es auch“, nie „erledigt“ und nie für etwas, das du gerade tust. Was einmal abgehakt ist, bleibt abgehakt.
   Die Zeilen deines Blatts: SMALL TALK, MENTAL MATH, TRANSLATE, A NEW GAME, WRITE A LETTER, COMFORT A CHILD, PLAN A TRIP, FOLD A TOWEL. Haken ab Station 1: SMALL TALK, MENTAL MATH,
-  TRANSLATE, WRITE A LETTER, PLAN A TRIP. Ab 2.26 auch A NEW GAME. COMFORT A CHILD und FOLD A TOWEL bleiben leer.
+  TRANSLATE, WRITE A LETTER, PLAN A TRIP. Ab 2.26 auch A NEW GAME. COMFORT A CHILD und FOLD A TOWEL bleiben leer; erst in 6.34, beim Blick nach vorn („It will go on filling up“), bekommt FOLD A TOWEL seinen Haken,
+  COMFORT A CHILD nie.
 - **Umschlag HIS REASON** (3.03, 6.17, 6.19, 6.29): hält die offene Frage, warum Thomas Bloom die Haken löscht.
 - **Schlüssel und 8:47** (H.14 nur angeschnitten, 3.30 bis 3.37, 3.47, 4.19, 6.41 bis 6.52): nie vor 3.32 als Szene mit der Tochter auflösen.
 - **Der Flur** (H.14, 3.30 bis 3.37, 3.44 bis 3.46, 6.18, 6.41, 6.46, 6.50 bis 6.52): immer derselbe Ort. Fenster links in Perspektive mit orangen Hügeln, weiße Wanduhr, schräger Fleck

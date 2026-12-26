@@ -4,7 +4,7 @@ import * as K from '../lib/f118_kit.mjs';
 import * as L from '../lib/f118_s4.mjs';
 import { R, timed } from '../lib/f118_rows.mjs';
 
-const { E, seg, go, lerp, clamp, sway, shake, fill, clipTo, line, wire, poly, blob, circ, ell, rrect, join, limb, solid, glow, grad, gradR, rgba, mixc, type, textW } = K;
+const { E, seg, go, lerp, clamp, sway, shake, fill, clipTo, line, wire, curveOpen, poly, blob, circ, ell, rrect, join, limb, solid, glow, grad, gradR, rgba, mixc, type, textW } = K;
 const { ease, along, flash, step, tone, rn, view, viewWay, face, wash, shadeLow, speck } = L;
 
 // ---------- times: Q('4.02').pay is the second in which the word is spoken ----------
@@ -72,7 +72,8 @@ function yourDesk(ctx, t, q) {
   const inn = ease(t, q.but + 0.02, 1.15, E.outC), rise = (1 - inn) * 1150;
   const angle = along(t, 0, [[q.open - 0.3, 0.8, 12, E.sio], [q.open + 0.3, 0.86, 105, E.sio]]), on = clamp((angle - 6) / 58), slit = E.sio(clamp(angle / 5));
   const lean = ease(t, q.its - 0.1, 1.2);
-  const V = view({ x: 0.05 * lean, y: 0.36, z: lerp(-1.13, -1.02, seg(t, q.but, q.its + 1)) + 0.12 * lean, pitch: 0.18, F: 1500 });
+  const near = E.sio(seg(t, q.laptop, q.its + 0.35)); // while the list is read we come slowly closer; the lid stays clear of MONDAY 9:00
+  const V = view({ x: 0.05 * near, y: 0.36, z: -1.14 + 0.02 * seg(t, q.but, q.laptop) + 0.16 * near + 0.06 * lean, pitch: 0.18, F: 1500, cy: 588 });
   ctx.save();
   ctx.translate(0, rise);
   L.deskTop(ctx, V, t, { on, slit, lap: LAP, posts: [-0.72 - 0.95 * (1 - inn), 1.06 + 0.95 * (1 - inn)] });
@@ -121,19 +122,20 @@ shot({ id: '4.01', pre: (R0, T) => R0['4.01'] - T.MR(3), draw: tower, out: pageT
 // =====================================================================================================================
 const QC = times('4.05', (S, at) => {
   const [b, c, d] = [at('4.06'), at('4.07'), at('4.08')];
-  return { r: S.r('4.05'), coffee: S.w('coffee'), wonder: S.w('wondering'), what: S.w('what'), fore: S.we('for'), the: b.w('The'), machine: b.w('machine'), match: b.w('match'), one: b.w('one'), forty: b.w('forty'), real: b.w('real'), projects: b.w('projects'), now: c.w('Now'), just: c.w('just'), over: c.w('over'), half: c.w('half'), that: d.w('That'), little: d.w('little'), more: d.w('more'), than: d.w('than'), year: d.w('year'), next: S.r('4.09') };
+  return { r: S.r('4.05'), coffee: S.w('coffee'), wonder: S.w('wondering'), what: S.w('what'), fore: S.we('for'), the: b.w('The'), machine: b.w('machine'), match: b.w('match'), one: b.w('one'), inn: b.w('in'), forty: b.w('forty'), real: b.w('real'), projects: b.w('projects'), now: c.w('Now'), just: c.w('just'), over: c.w('over'), half: c.w('half'), that: d.w('That'), little: d.w('little'), more: d.w('more'), than: d.w('than'), year: d.w('year'), next: S.r('4.09') };
 });
 const NEAR = [240, 584, 4.35], [MX, MY, MW, MH] = L.WALL.mine, MY_PANE = [960 + (MX - NEAR[0]) * NEAR[2], 540 + (MY - NEAR[1]) * NEAR[2], MW * NEAR[2], MH * NEAR[2]]; // the first look at your window and where its pane is in the picture
 const BOX = [284, 216, 64]; // the empty box in your window: middle and size, window units
 const SUN = [196, 104]; // the sun you draw above it
-const AGAIN = [236, 433, 3.9], SUN_AT = [960 + (MX + SUN[0] - AGAIN[0]) * AGAIN[2], 540 + (MY + SUN[1] - AGAIN[1]) * AGAIN[2]]; // the second look at your window and where the drawn sun is in it
+const AGAIN = [236, 422, 3.9], SUN_AT = [960 + (MX + SUN[0] - AGAIN[0]) * AGAIN[2], 540 + (MY + SUN[1] - AGAIN[1]) * AGAIN[2]]; // the second look at your window and where the drawn sun is in it
 function glass(ctx, t) {
-  const q = QC(), near = NEAR, wide = [962, 512, 0.955], again = AGAIN;
-  const cam = along(t, near, [[q.the - 0.28, 1.6, wide, E.sio], [q.now + 1.95, 1.3, again, E.sio]]);
-  cam[2] = Math.exp(along(t, Math.log(near[2]), [[q.the - 0.28, 1.6, Math.log(wide[2]), E.sio], [q.now + 1.95, 1.3, Math.log(again[2]), E.sio]]));
+  const q = QC(), near = NEAR, wide = [960, 512, 0.93], on2 = [957, 510, 0.955], again = AGAIN, dive = q.that; // JUST OVER HALF stands whole for a second before we go
+  const cam = along(t, near, [[q.the - 0.28, 1.6, wide, E.sio], [q.one, dive - q.one, on2, (x) => x], [dive, 1.02, again, E.sio]]); // while the number stands the front comes slowly nearer
+  cam[2] = Math.exp(along(t, Math.log(near[2]), [[q.the - 0.28, 1.6, Math.log(wide[2]), E.sio], [q.one, dive - q.one, Math.log(on2[2]), (x) => x], [dive, 1.25, Math.log(again[2]), E.sio]]));
   // the machine tries one job after the other
   const spot = (i) => { const [a, b] = L.paneAt(i); return [a + 87, b + 70]; }, home = spot(L.FIRST);
-  const route = [[q.machine - 0.25, 0.5, spot(5)], [q.machine + 0.42, 0.42, spot(14)], [q.match + 0.1, 0.42, spot(28)], [q.one - 0.42, 0.4, home]];
+  const route = [[q.machine - 0.25, 0.5, spot(5)], [q.machine + 0.42, 0.42, spot(14)], [q.match + 0.1, 0.42, spot(28)], [q.one - 0.42, 0.4, home],
+    ...[13, 30, 22, 11].map((i, k) => [q.forty + 0.3 + 0.56 * k, 0.4, spot(i)]), [q.now - 0.4, 0.4, home]]; // one worked; it goes on trying, and the others stay blind
   const at = along(t, [2060, 60], route), wave = [q.now + 0.02, q.half - 0.12];
   const clearT = (i) => { if (i === L.FIRST) return q.one; const k = L.FOLLOW.indexOf(i); return k < 0 ? 1e9 : k === L.FOLLOW.length - 1 ? q.half - 0.04 : lerp(wave[0], wave[1], k / 19) - 0.02; };
   const sweep = seg(t, wave[0], q.half), ring = t < wave[0] ? at : [lerp(home[0], spot(20)[0], sweep), home[1] - 150 * Math.sin(Math.PI * sweep)];
@@ -143,32 +145,35 @@ function glass(ctx, t) {
     over: (g) => {
       writing(g, t, q);
       const on = ease(t, q.machine - 0.3, 0.3) * (1 - ease(t, q.half + 0.35, 0.5));
-      L.cyanRing(g, ring[0], ring[1], 90, on, { w: 6, glow: 1 - 0.75 * ease(t, q.one - 0.1, 0.3) });
+      L.cyanRing(g, ring[0], ring[1], 90, on, { w: 6, glow: along(t, 1, [[q.one - 0.1, 0.3, 0.25], [q.forty + 0.3, 0.3, 0.9], [q.now - 0.4, 0.3, 0.25]]) });
     },
   });
-  // morning clouds in the glass, only from near
-  const close = seg(cam[2], 1.4, 3.6);
+  // morning clouds in the glass: from near over the whole picture, from afar only in the forty panes
+  const close = seg(cam[2], 1.4, 3.6), far = 1 - seg(cam[2], 1.1, 1.8);
+  if (far > 0) { const [wx, wy, ww, wh] = [L.WALL.x + 9, L.WALL.y + 9, 8 * L.WALL.w - 18, 5 * L.WALL.h - 18].map((v, i) => i > 1 ? v * cam[2] : (v - cam[i]) * cam[2] + [960, 540][i]); ctx.save(); ctx.beginPath(); ctx.rect(wx, wy, ww, wh); ctx.clip(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= 0.16 * far; ctx.drawImage(L.cloudPlate(), 260 - (((t - q.r) * 74) % 900), 40, 2700, 900); ctx.restore(); }
   if (close > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= 0.17 * close; const im = L.cloudPlate(); ctx.drawImage(im, 300 - ((t * 26) % 900), -120, 2700, 900); ctx.restore(); }
   shadeLow(ctx, 0.62);
 }
 // your finger: it draws the box, later the sun and the way round it. reach = 0: the hand is still at the mug
 function fingerAt(t, q) {
-  const boxU = seg(t, q.what - 0.42, q.fore + 0.12), pts = L.boxPts(...BOX, 3), sunU = seg(t, q.that + 0.16, q.little + 0.2), wayU = seg(t, q.little + 0.22, q.year + 0.44);
+  const boxU = seg(t, q.what - 0.42, q.fore + 0.12), pts = L.boxPts(...BOX, 3), sunU = seg(t, q.little - 0.06, q.little + 0.3), wayU = seg(t, q.little + 0.34, q.year + 0.46);
   // a sun like a snail shell, and a way round it: once all round, then a little further on a track of its own
   const sun = Array.from({ length: 120 }, (_, i) => polarAt(SUN, 1.5 + 17.5 * i / 119, -4.9 + 13.2 * i / 119)), way = Array.from({ length: 170 }, (_, i) => polarAt(SUN, 74 + 13 * E.sio(seg(i / 169, 0.78, 0.9)), -Math.PI / 2 + i / 169 * Math.PI * 2 * 1.167, 0.86));
   const tipAt = (p, v) => { const n = p.length - 1, x = clamp(v) * n, i = Math.min(n - 1, Math.floor(x)); return [lerp(p[i][0], p[i + 1][0], x - i), lerp(p[i][1], p[i + 1][1], x - i)]; };
   const later = t > q.now, tip = later ? (wayU > 0 ? tipAt(way, wayU) : tipAt(sun, sunU)) : tipAt(pts, boxU);
-  const come = later ? ease(t, q.that - 0.5, 0.6, E.outC) * (1 - ease(t, q.next - 0.2, 0.5, E.in)) : ease(t, q.wonder - 0.25, 0.6, E.outC) * (1 - ease(t, q.fore + 0.35, 0.6, E.in));
+  const come = later ? ease(t, q.that - 0.12, 0.5, E.outC) * (1 - ease(t, q.next - 0.2, 0.5, E.in)) : ease(t, q.wonder - 0.25, 0.6, E.outC) * (1 - ease(t, q.fore + 0.35, 0.6, E.in));
   return { tip, reach: come, boxU, sunU, wayU, pts, sun, way, later };
 }
 const fogR = (t, q) => along(t, 0, [[q.coffee - 0.15, 1.3, 130, E.outC], [q.the + 1.2, 1.2, 470, E.sio]]);
 function breathOn(g, t, q) { L.fogOn(g, ...along(t, [274, 214], [[q.the + 1.2, 1.2, [190, 250], E.sio]]), fogR(t, q)); L.fogShade(g, ...SUN, ease(t, q.the + 1.3, 1.2)); }
 function wipedOn(g, t, q, { tip, reach, boxU, sunU, wayU, pts, sun, way, later }) {
-  if (boxU > 0) { L.wiped(g, pts, 8.5, boxU); L.drops(g, t, [[BOX[0] - 30, BOX[1] + 32, 70, q.fore], [BOX[0] + 12, BOX[1] + 32, 118, q.fore + 0.25], [BOX[0] + 31, BOX[1] + 28, 44, q.fore + 0.1]]); }
+  const old = 1 - ease(t, q.the + 1.05, 0.7); // the breath grows over the box
+  if (boxU > 0 && old > 0) { g.save(); g.globalAlpha *= old; L.wiped(g, pts, 8.5, boxU); L.drops(g, t, [[BOX[0] - 30, BOX[1] + 32, 70, q.fore], [BOX[0] + 12, BOX[1] + 32, 118, q.fore + 0.25], [BOX[0] + 31, BOX[1] + 28, 44, q.fore + 0.1]]); g.restore(); }
+  score(g, t, q);
   if (later) {
     if (wayU > 0) L.wiped(g, way, 8.6, wayU);
     if (sunU > 0) { wash(g, SUN[0], SUN[1], 96, '#ffb25a', 0.55 * ease(t, q.little, 0.4)); L.wiped(g, sun, 7.4, sunU); }
-    for (let i = 0; i < 10; i++) { const u = E.back(seg(t, q.little + 0.06 + 0.012 * i, q.little + 0.36 + 0.012 * i)), a = -Math.PI / 2 + i * Math.PI / 5; if (u > 0.05) L.wiped(g, [polarAt(SUN, 29, a), polarAt(SUN, 29 + 9.5 * u, a)], 6, 1); }
+    for (let i = 0; i < 10; i++) { const u = E.back(seg(t, q.little + 0.16 + 0.012 * i, q.little + 0.46 + 0.012 * i)), a = -Math.PI / 2 + i * Math.PI / 5; if (u > 0.05) L.wiped(g, [polarAt(SUN, 29, a), polarAt(SUN, 29 + 9.5 * u, a)], 6, 1); }
     L.drops(g, t, [[SUN[0] - 40, SUN[1] + 56, 60, q.more + 0.35], [SUN[0] + 20, SUN[1] + 62, 96, q.more + 0.2]]);
   }
   if (reach > 0.9 && fogR(t, q) > 60) { // where the finger touches the glass it is clear
@@ -176,22 +181,35 @@ function wipedOn(g, t, q, { tip, reach, boxU, sunU, wayU, pts, sun, way, later }
   }
 }
 const polarAt = ([x, y], r, a, sy = 1) => [x + r * Math.cos(a), y + r * sy * Math.sin(a)];
+// the number of the sentence, written with a finger into the breath on your own window, like everything else on this front
+function score(g, t, q) {
+  const word = (str, x, y, cap, u, w, [col, lit] = ['#ffb75f', '#ffe9b4']) => { if (u > 0) for (const [d, c, k, a] of [[0.13, '#54407a', 1.16, 0.75], [0, col, 1, 1], [-0.1, lit, 0.54, 1]]) L.hwOn(g, (p, r) => [p + (d < 0 ? d * 0.4 * w : 0), r + d * w], str, x, y, cap, u, { col: c, w: k * w / cap, a }); };
+  const mid = (str, cap) => 186 - L.hwW(str, cap) / 2, one = 1 - ease(t, q.now - 0.08, 0.4), half = 1 - ease(t, q.that + 0.1, 0.26);
+  if (t > q.one - 0.02 && one > 0) {
+    const x1 = mid('1 IN', 102), x2 = mid('40', 186);
+    g.save(); g.globalAlpha *= one;
+    wash(g, 186, 236, 230, '#ff9d4a', 0.4 * ease(t, q.forty, 0.5));
+    word('1', x1, 136, 102, seg(t, q.one, q.one + 0.2), 15); word('IN', x1 + 1.03 * 102, 136, 102, seg(t, q.inn, q.inn + 0.24), 15);
+    word('40', x2, 352, 186, seg(t, q.forty, q.forty + 0.46), 18, ['#ffbf58', '#fff3cb']);
+    L.drops(g, t, [[x2 + 0.44 * 186, 358, 74, q.forty + 0.4], [x2 + 1.1 * 186, 356, 112, q.forty + 0.6], [x1 + 0.2 * 102, 140, 40, q.one + 0.5]]);
+    g.restore();
+  }
+  if (t > q.just - 0.02 && half > 0) {
+    g.save(); g.globalAlpha *= half;
+    wash(g, 186, 300, 220, '#ff9d4a', 0.5 * ease(t, q.half, 0.4));
+    word('JUST', mid('JUST', 88), 118, 88, seg(t, q.just, q.just + 0.22), 14.5); word('OVER', mid('OVER', 88), 233, 88, seg(t, q.over, q.over + 0.2), 14.5);
+    word('HALF', mid('HALF', 106), 368, 106, seg(t, q.half, q.half + 0.26), 17.5, ['#ffbf58', '#fff3cb']);
+    L.drops(g, t, [[mid('HALF', 106) + 12, 374, 60, q.half + 0.3], [mid('HALF', 106) + 224, 374, 88, q.half + 0.4]]);
+    g.restore();
+  }
+}
+// what is counted, and where it is from: on the stone above your window, with air all round
 function writing(g, t, q) {
-  const gone = q.now - 0.02, x = 68; // in the middle above your window
-  K.rise(g, t, [['1', q.one], ['IN', q.one + 0.16], ['40', q.forty]], x - 2, 130, { size: 156, gap: 0.2, col: '#fffbe6', out: gone });
-  if (t < gone + 0.4) {
-    const a = ease(t, q.real, 0.4) * (1 - ease(t, gone, 0.25)), b = ease(t, q.real + 0.4, 0.4) * (1 - ease(t, gone, 0.25));
-    type(g, 'REAL FREELANCE', x + 3, 173, { size: 34, font: 'sans', weight: 600, col: '#f1f3ff', track: 0.05, a });
-    type(g, 'PROJECTS', x + 3, 210, { size: 34, font: 'sans', weight: 600, col: '#f1f3ff', track: 0.05, a });
-    type(g, 'REMOTE LABOR INDEX,', x + 3, 247, { size: 27.6, font: 'sans', weight: 500, col: '#c3cffa', track: 0.01, a: b }); type(g, 'OCTOBER 2025', x + 3, 279, { size: 27.6, font: 'sans', weight: 500, col: '#c3cffa', track: 0.01, a: b });
-  }
-  if (t > gone) {
-    K.rise(g, t, [['JUST', q.just], ['OVER', q.over]], x, 138, { size: 96, gap: 0.22, col: '#fff3cc' });
-    K.rise(g, t, [['HALF', q.half]], x, 226, { size: 96, col: '#ffcf6f' });
-    const a = ease(t, q.half + 0.2, 0.26); // the number stands before the camera moves on
-    type(g, '21 OF 40,', x + 3, 262, { size: 28, font: 'sans', weight: 600, col: '#f1f3ff', track: 0.03, a }); type(g, 'DECEMBER 2026', x + 3, 294, { size: 28, font: 'sans', weight: 600, col: '#f1f3ff', track: 0.03, a });
-  }
-  const yearA = ease(t, q.little - 0.05, 0.4);
+  const gone = q.now - 0.08, out = q.that, x = 55, a = (t0, t1) => ease(t, t0, 0.35) * (1 - ease(t, t1, 0.25)), put = (s, y, size, al, col = '#f1f3ff', weight = 600) => type(g, s, x, y, { size, font: 'sans', weight, col, track: size > 30 ? 0.04 : 0.02, a: al });
+  put('REAL FREELANCE', 136, 41, a(q.real, gone)); put('PROJECTS', 184, 41, a(q.real, gone));
+  put('REMOTE LABOR INDEX,', 224, 28.5, a(q.real + 0.4, gone), '#c3cffa', 500); put('OCTOBER 2025', 257, 28.5, a(q.real + 0.4, gone), '#c3cffa', 500);
+  put('DECEMBER 2026', 184, 41, a(q.now + 0.06, out)); put('21 OF 40', 236, 41, a(q.over - 0.02, out), '#ffcf6f');
+  const yearA = ease(t, q.little + 0.12, 0.3);
   if (yearA > 0) { const s = 'A LITTLE MORE THAN A YEAR', size = 20.5; type(g, s, 242, 322, { size, font: 'sans', weight: 600, align: 'center', col: '#fff3cc', track: 0.05, a: yearA }); }
 }
 shot({ id: '4.05', draw: glass, get out() { return sunToTable; } });
@@ -207,11 +225,12 @@ const HALFWAY = (L.PAGE.row(3) + L.PAGE.row(4)) / 2 + 0.045;
 // one camera for 4.09 to 4.14: over the list, along its open lines towards the horizon, up to the pane in the window
 const deskCam = (t) => {
   const q = QD(), e = QE();
-  return view(viewWay(t, { x: 1.06, y: 2.0, z: -1.0, yaw: 0.13, pitch: 0.7, roll: -0.05, F: 1500, cy: 396 }, [
-    [q.r - 0.4, 2.4, { x: 1.2, y: 1.94, z: -0.9, roll: -0.035 }],
-    [q.the - 0.1, q.check - q.the - 0.05, { x: 1.2, y: 1.06, z: 0, yaw: 0.27, pitch: 0.55, roll: -0.05, F: 1080, cy: 470 }], // down to the edge of the light, slowly, until the lunch comes
-    [q.whats - 0.25, 1.55, { x: -1.0, y: 0.68, z: 0.42, yaw: 1.19, pitch: 0.21, roll: 0, F: 1150, cy: 480 }],
+  return view(viewWay(t, { x: 1.06, y: 2.04, z: -1.08, yaw: 0.13, pitch: 0.7, roll: -0.05, F: 1396, cy: 356 }, [
+    [q.r - 0.4, 2.4, { x: 1.2, y: 1.98, z: -0.98, roll: -0.035 }], // all eight lines lie above the subtitles
+    [q.the - 0.1, q.check - q.the - 0.05, { x: 1.165, y: 1.6, z: -1.02, yaw: 0.19, pitch: 0.565, roll: -0.05, F: 1300, cy: 372 }], // lower, slowly, until the lunch comes: no line leaves the picture
+    [q.whats - 0.25, 1.55, { x: -1.0, y: 0.68, z: 0.42, yaw: 1.065, pitch: 0.21, roll: 0, F: 1150, cy: 480 }], // the heading of the list stays whole at the left edge
     [q.open + 0.45, e.r - q.open + 0.5, { x: -0.6, y: 0.58 }, (x) => lerp(x, E.sio(x), 0.4)],
+    [q.right + 0.3, 1.15, { pitch: -0.135, cy: 560 }], // "or never": the look follows the last line, over the horizon and up into the dark
     [e.r - 0.04, 1.6, { x: 2.36, y: 0.98, z: 0.2, yaw: 1.47, pitch: 0.015, cy: 500 }],
     [e.r + 1.45, 2.2, { x: 2.46 }],
     [e.give - 0.45, 1.5, { x: 3.23, y: 0.93, z: 0.62, yaw: 1.4, pitch: 0.02, roll: 0.06, cy: 520 }],
@@ -222,22 +241,26 @@ const deskCam = (t) => {
 const lineIn = (i) => { const q = QD(); return [q.decide - 0.1 + (i - 4) * 0.12, q.next + 0.3 + (i - 4) * 0.14]; };
 // the light: all over the table at first, then the frame of the window cuts it off half way
 function listLook(t) {
-  const q = QD(), swap = q.the - 0.02, come = ease(t, q.r + 0.0, 1.3, E.outQ), run = seg(t, swap, q.first + 0.12);
+  const q = QD(), swap = q.the - 0.02, come = ease(t, q.r - 0.12, 1.3, E.sio), run = seg(t, swap, q.first + 0.12);
   const rowT = (i) => { const u = clamp((3.1 - (L.PAGE.row(i) + 0.05)) / (3.1 - HALFWAY)); return swap + (q.first + 0.12 - swap) * Math.acos(1 - 2 * u) / Math.PI; };
   return {
-    edge: t < swap ? lerp(-1.6, HALFWAY, come) : lerp(3.1, HALFWAY, E.sio(run)), sun: t < swap ? 1 - ease(t, swap - 0.36, 0.36) : ease(t, swap, 0.2, (x) => x),
+    edge: t < swap ? lerp(-1.15, HALFWAY, come) : lerp(3.1, HALFWAY, E.sio(run)), sun: t < swap ? 1 - ease(t, swap - 0.36, 0.36) : ease(t, swap, 0.2, (x) => x),
     blaze: (i) => Math.max(flash(t, rowT(i), { up: 0.05, down: 0.55 }), 0.8 * flash(t, q.done + i * 0.07, { up: 0.06, down: 0.4 })),
     grades: seg(t, q.grades - 0.12, q.grades + 0.62),
     lines: (i) => E.sio(seg(t, ...lineIn(i))), ran: (i) => lineIn(i)[1], lineA: 1 - ease(t, q.end - 0.05, 0.6),
-    box: seg(t, q.next - 0.06, q.next + 0.4), things: lunch,
+    box: seg(t, q.next - 0.06, q.next + 0.4), boxS: 60, boxLit: ease(t, q.right - 0.06, 0.4), things: lunch, // the light goes on in the box: now you know
     label: (g, b, vp) => {
-      type(g, 'NEXT YEAR', b[0] - 44, b[1] - 34, { size: 76, col: '#fff3cf', align: 'right', a: ease(t, q.next + 0.12, 0.35) });
-      if (t > q.right) type(g, 'NEVER', vp[0] + 154, vp[1] - 100, { size: 76, col: '#c5c1f2', a: ease(t, q.never - 0.04, 0.3) });
+      type(g, 'NEXT YEAR', b[0] - 58, b[1] - 40, { size: 96, col: '#fff3cf', align: 'right', a: ease(t, q.next + 0.1, 0.35) });
+      if (t > q.right) type(g, 'NEVER', vp[0] - 74, vp[1] - 356, { size: 182, col: '#d9d6ff', align: 'right', a: ease(t, q.never - 0.06, 0.3) });
     },
-    passes: (g, vp) => { // the other line does not stop at the horizon
-      const u = ease(t, q.right + 0.35, 1.0, E.sio), from = [vp[0], vp[1]], to = [vp[0] + 150, vp[1] - 300];
+    passes: (g, vp) => { // the last line does not stop at the horizon: it goes up into the night and gets lost there
+      const u = ease(t, q.right + 0.18, 1.35, E.sio);
       if (u <= 0) return;
-      g.strokeStyle = grad(g, ...from, ...to, '#fff3cb', [0.45, rgba('#e6c6a8', 0.8)], [1, rgba('#8a86c4', 0)]); g.lineWidth = 3; g.beginPath(); g.moveTo(...from); g.lineTo(lerp(from[0], to[0], u), lerp(from[1], to[1], u)); g.stroke();
+      K.stars(g, t, { a: 0.75 * u, dy: vp[1] - 760, hide: (X, Y) => Y > vp[1] - 330 });
+      const way = curveOpen([[0, 0], [-10, -150], [4, -300], [54, -450], [136, -600], [250, -760]], 14), n = way.length - 1, m = Math.max(1, Math.round(n * u));
+      for (const [k, col, a] of [[4.6, '#ffb050', 0.12], [2.2, '#ffc46c', 0.26], [1, '#fff3cb', 1]]) for (let i = 0; i < m; i++) { const v = i / n; line(g, [[vp[0] + way[i][0], vp[1] + way[i][1]], [vp[0] + way[i + 1][0], vp[1] + way[i + 1][1]]], mixc(col, '#b9b4ee', Math.min(1, v * 1.3)), k * lerp(5, 1.4, v), { a: a * (1 - v) ** 0.8, cap: 'butt' }); }
+      const v = u < 1 ? u : ((t - q.right - 1.53) * 0.55) % 1, i = Math.min(n, Math.floor(v * n)), a = 0.9 * (1 - v) * Math.min(1, v * 8);
+      wash(g, vp[0] + way[i][0], vp[1] + way[i][1], 70, '#ffd08a', a); fill(g, circ(vp[0] + way[i][0], vp[1] + way[i][1], lerp(8, 3, v)), rgba('#fffbe6', a));
     },
   };
 }
@@ -412,11 +435,11 @@ const QG = times('4.19', (S) => ({ r: S.r('4.19'), car: S.w('car'), hand: S.w('h
 const HANDS = 1.62, KEYS = 1.56; // size of the hand and of the key ring in the hallway
 const STICK_AT = [52 - 81 * Math.cos(52 * Math.PI / 180), 81 * Math.sin(52 * Math.PI / 180) - 62]; // from the hand to the tip of the stick, in hand units
 const handInHall = (t) => { const q = QG(), up = shake(t, q.paid - 0.02, { f: 2.6, d: 4 }); return { x: 1128 + 5 * sway(t, 2), y: 452 + 6 * sway(t, 4, 0.8) - 16 * up, s: HANDS }; };
-const pushIn = (t) => 1 + 0.05 * E.sio(seg(t, QG().r, QG().next)); // the hallway comes a little nearer
+const pushIn = (t) => { const u = seg(t, QG().r - 0.2, QG().next); return 1 + 0.062 * lerp(u, E.sio(u), 0.25); }; // the hallway comes nearer, evenly, from the moment we are in it
 const handOnScreen = (t) => { const h = handInHall(t), z = pushIn(t); return { x: 1180 + (h.x - 1180) * z, y: 520 + (h.y - 520) * z, s: h.s * z }; };
 /** The hand of the pen (thing 0) is the hand of the key (thing 1): the pen tips over, shortens, and hangs as a key from its ring */
 function handAndThing(ctx, t, x, y, s, { thing = 1, cloud = 0, wood = 0 }) {
-  const q = QG(), g = [x + 52 * s, y - 62 * s], k = KEYS * s / HANDS, out = seg(thing, 0, 0.5), inn = E.outC(seg(thing, 0.42, 1)) * (1 - E.in(seg(wood, 0, 0.5))), a = 0.9 * (1 - inn) * Math.cos(inn * 5) + 0.045 * sway(t, 3, 1.4) + 0.16 * shake(t, q.paid, { f: 2.1, d: 2.2 });
+  const q = QG(), g = [x + 52 * s, y - 62 * s], k = KEYS * s / HANDS, out = seg(thing, 0, 0.5), inn = E.outC(seg(thing, 0.42, 1)) * (1 - E.in(seg(wood, 0, 0.5))), a = 0.9 * (1 - inn) * Math.cos(inn * 5) + 0.045 * sway(t, 3, 1.4) + 0.16 * shake(t, q.paid, { f: 2.1, d: 2.2 }) + 0.1 * shake(t, q.again - 0.02, { f: 2.1, d: 2.6 });
   const o = { ...(cloud > 0 ? lookMix(LOOKS.hall, LOOKS.cloud, cloud) : lookMix(LOOKS.hall, LOOKS.yard, seg(wood, 0.1, 0.9))), sl: K.SLEEVE.coat, sleeveLen: 900 }, ks = k * lerp(0.35, 1, inn), hang = { coin: 1, swing: 0.05 * sway(t, 7, 1.7) + 0.62 * shake(t, q.paid - 0.02, { f: 2.7, d: 1.9 }), glint: Math.max(0.9 * flash(t, q.paid + 0.05, { up: 0.1, down: 0.3 }), 0.5 * flash(t, q.get, { up: 0.15, down: 0.3 })), turn: 0.35 * shake(t, q.paid, { f: 1.6, d: 1.6 }) };
   if (inn > 0) L.keyRing(ctx, g[0], g[1], ks, a, 1, hang);
   if (thing <= 0 && cloud > 0.997) L.stillHand(ctx, '4.17 pen 2', 'pinch', x, y, s, PENS, penUnderCloud());
@@ -425,11 +448,28 @@ function handAndThing(ctx, t, x, y, s, { thing = 1, cloud = 0, wood = 0 }) {
   if (inn > 0) L.keyRing(ctx, g[0], g[1], ks, a, 2, hang);
   const fl = Math.max(thing < 1 ? Math.sin(Math.PI * seg(thing, 0.25, 0.72)) : 0, wood > 0 ? Math.sin(Math.PI * seg(wood, 0.25, 0.72)) : 0); if (fl > 0) wash(ctx, g[0] - 10 * s, g[1] + 34 * s, 130 * s, '#fff0c0', 0.8 * fl);
 }
+// "again": the door opens once more, and in its light stands the shadow of your daughter, who tells you something (3.32, 3.33). "paid": this time a coin hangs on the ring, and its gold runs over the wall
+function lastTime(ctx, t, q) {
+  const u = E.outC(seg(t, q.again - 0.12, q.again + 0.42)), at = (a, b) => lerp(a, b, u);
+  const wall = [[436, 196], [at(440, 742), at(196, 222)], [at(428, 754), 868], [424, 868]], w = Math.sin(t * 5.2);
+  K.patch(ctx, wall, 0.86, { op: 'over', col: '#ffe0a2', cross: 0 });
+  fill(ctx, poly([[424, 868], [at(428, 754), 868], [at(250, 610), 1140], [246, 1140]]), grad(ctx, 0, 868, 0, 1120, rgba('#ffd295', 0.62), rgba('#ffd295', 0)));
+  clipTo(ctx, poly([...wall.slice(0, 3), [at(250, 610), 1140], [246, 1140], wall[3]]), () => {
+    L.shadowOf(ctx, '#54408c', (g) => { for (const x of [560, 588]) fill(g, poly([[x, 862], [x + 22, 862], [x - 96, 1140], [x - 140, 1140]]), '#000'); K.person(g, 588, 872, 470, t, { wear: 'plain', kid: true, hair: 'pony', pack: true, dir: 1, look: 0.5, hand: [17 + 6 * w, -62 - 13 * w], handF: [14 - 3 * w, -55 + 6 * w] }); }, 0.8);
+  });
+}
+// the coin swings, and its gold runs over the wall, over the clock, up to where she stands
+function goldOnWall(ctx, t, q) {
+  const d = t - q.paid + 0.03; if (d <= 0) return;
+  const sw = Math.exp(-0.7 * d) * Math.cos(d * 3.7), x = 700 + 300 * sw, y = 290 + 190 * Math.exp(-5 * d) - 40 * Math.sin(d * 3.7), a = Math.min(1, d * 12) * Math.exp(-0.25 * d);
+  wash(ctx, x, y, 260, '#ffae36', 0.5 * a); wash(ctx, x, y, 104, '#ffc146', 0.92 * a, { op: 'source-over', core: 0.5, sy: 0.84 }); wash(ctx, x - 8, y - 6, 46, '#fff3c0', 0.9 * a, { op: 'source-over', core: 0.3, sy: 0.84 });
+}
 function hallAgain(ctx, t) {
   const q = QG(), h = handInHall(t), g = [h.x + 52 * h.s, h.y - 62 * h.s], z = pushIn(t);
   ctx.save();
   ctx.translate(1180, 520); ctx.scale(z, z); ctx.translate(-1180, -520);
   L.morningHall(ctx, t, L.HOOKCAM, { onPatch: (c, P4) => {
+    if (t > q.again - 0.2) lastTime(c, t, q);
     if (HALL_SHADE <= 0) return;
     c.save(); c.globalAlpha *= HALL_SHADE;
     // everything you hold throws its shadow into the light on the wall
@@ -437,6 +477,7 @@ function hallAgain(ctx, t) {
     const part = (clip, col) => { c.save(); if (clip) { c.beginPath(); poly(P4)(c); c.clip(); } c.translate(d[0], d[1]); fill(c, limb([[g[0] + 1, g[1] + 60 * k], [g[0] + 15 * k, g[1] + 112 * k]], [24 * k, 25 * k]), col); fill(c, limb([[g[0] + 16 * k, g[1] + 100 * k], [g[0] + 27 * k, g[1] + 214 * k]], [9 * k, 8 * k]), col); fill(c, circ(g[0] - 24 * k - 60 * sw, g[1] + 126 * k, 37 * k), col); fill(c, limb([[g[0] + 10, g[1] + 6], [g[0] + 140, g[1] + 30], [g[0] + 320, g[1] + 62], [g[0] + 1100, g[1] + 330]], [26, 82, 124, 160]), col); c.restore(); };
     part(false, rgba('#1c1a56', 0.3)); part(true, ink4); c.restore();
   } });
+  goldOnWall(ctx, t, q);
   if (!HAND_OFF) handAndThing(ctx, t, h.x, h.y, h.s, {});
   shadeLow(ctx, 0.42);
   ctx.restore();
@@ -467,27 +508,33 @@ function slabView(t) {
   return view(viewWay(t, { x: -0.1, y: 0.34, z: 0.44, pitch: 0.19, F: 1150, cy: 520 }, [
     [q.r - 0.6, 3.2, { y: 0.38, z: 0.34, pitch: 0.21 }],
     [q.says - 0.75, 1.25, { x: 0, y: 0.8, z: 0, pitch: 0.62, cy: 545 }],
-    [q.this - 0.42, 1.3, { x: -0.3, y: 0.68, z: -0.3, pitch: 0.83, cy: 520 }],
-    [q.will - 0.42, 1.2, { x: 0.12, y: 1.14, z: -0.57, pitch: 0.92, cy: 501 }],
+    [q.says + 0.2, q.off + 1.3 - q.says - 0.2, { y: 0.768, z: 0.022 }, (x) => x], // while it is written we come a little closer, so that nothing stands dead still
+    [q.off + 1.12, 1.15, { x: -0.3, y: 0.68, z: -0.3, pitch: 1.02, cy: 520 }], // the sentence stands whole for a second; then only the name
+    [q.will - 0.42, 1.35, { x: 0.05, y: 1.32, z: -0.76, pitch: 0.86, cy: 536 }], // back again: the whole contract, the sentence and who signed it
     [q.end - 0.62, 1.35, { x: FIG.x + 0.12, y: 1150 / FIG.k, z: FIG.z + 0.118, pitch: Math.PI / 2, cy: 540 }],
   ]));
 }
 const FIG = { x: 0.93, z: 0.16, k: 1900 }; // where the little figure is scratched in, and how many pixels a metre has when we look straight down on it
-const stickHand = (t) => { const V = slabView(t), p = V.p(-0.4, 0, 1.4); return { x: p[0], y: p[1] - 14, s: 1.5 }; };
+const liftOf = (t) => 1 - ease(t, QH().sign - 0.5, 0.52, E.in); // the stick waits over the surface and goes in on "sign"
+const stickHand = (t) => { const V = slabView(t), p = V.p(-0.4, 0, 1.4), up = liftOf(t); return { x: p[0] + 34 * up, y: p[1] + 6 - 118 * up, s: 1.5 }; };
+const sentence = (ctx, V, t) => { for (const [i, w, a, b] of WORDS4(QH())) if (t >= a) L.furrow(ctx, L.onSlab(V, 0, LINES[i].z, LINES[i].st), w, wordX(LINES[i], w), 0, LINES[i].cap, seg(t, a, b)); };
 function concrete(ctx, t) {
-  const q = QH(), V = slabView(t), run = seg(t, q.r + 0.34, q.sign + 0.55), smooth = lerp(0.4, 2.7, E.sio(run));
-  L.slab(ctx, V, t, { smooth, name: ease(t, q.channel, 0.7), press: E.sio(seg(t, q.sub - 0.2, q.sub + 0.36)), gold: ease(t, q.sub + 0.3, 0.6) });
-  // the worker draws the float over the last rough strip
-  if (run < 1) { const f = L.float(ctx, V, t, smooth, 2.0 + 0.05 * Math.sin(smooth * 2), 0.5 + 0.12 * Math.sin(run * 9)), s = f.k / 760 * 0.62; L.stillHand(ctx, '4.20 worker', 'grip', f.grip[0], f.grip[1], s, 0.6, { r: -1.05, m: K.SKIN.dusk, sl: K.SLEEVE.night, light: [-0.85, -0.5], rim: '#ffdba4', sleeveLen: 2600 }); }
+  const q = QH(), V = slabView(t);
+  L.slab(ctx, V, t, { smooth: 2.3, name: ease(t, q.channel, 0.7), press: E.sio(seg(t, q.sub - 0.2, q.sub + 0.36)), gold: ease(t, q.sub + 0.3, 0.6) });
+  if (V.pitch < 0.75) L.float(ctx, V, t, 1.3, 2.95, 0.42); // whoever smoothed it has put the float down
   // the sentence, written as it is spoken
-  for (const [i, w, a, b] of WORDS4(q)) if (t >= a) L.furrow(ctx, L.onSlab(V, 0, LINES[i].z, LINES[i].st), w, wordX(LINES[i], w), 0, LINES[i].cap, seg(t, a, b));
+  sentence(ctx, V, t);
   const near5 = [-2, -1, 0, 1, 2].map((k) => stickTip(q, V, t + k / 45)), tip = [0, 1].map((k) => near5.reduce((n, p) => n + p[k], 0) / 5);
   // the stick: first in your hand, then so long that the hand stays outside the picture
   const h = stickHand(t), up = ease(t, q.says - 0.7, 0.8), gone = ease(t, q.off + 0.42, 0.55, E.in);
   if (gone < 1) {
     const T0 = [h.x, h.y], p = [0, 1].map((k) => lerp(T0[k], tip[k], ease(t, q.sup - 0.72, 0.5))), a = lerp(-52, 27, up) * Math.PI / 180, P1 = [p[0] + 900 * gone, p[1] + 520 * gone];
-    // its shadow lies flat on the ground, away from the sun
-    fill(ctx, poly([[P1[0], P1[1] - 3], [P1[0] + 1700, P1[1] + 150 + 60 * up], [P1[0] + 1700, P1[1] + 215 + 60 * up], [P1[0], P1[1] + 4]]), rgba('#1d1850', 0.4 * (1 - gone) * YARD_SHADE));
+    // its shadow lies flat on the ground, away from the sun; the higher the tip, the further off
+    const high = liftOf(t), S1 = [P1[0] + 44 * high, P1[1] + 106 * high];
+    fill(ctx, poly([[S1[0], S1[1] - 3], [S1[0] + 1700, S1[1] + 150 + 60 * up], [S1[0] + 1700, S1[1] + 215 + 60 * up], [S1[0], S1[1] + 4]]), rgba('#1d1850', 0.4 * (1 - gone) * YARD_SHADE));
+    // it goes in, and the wet mass wells up round it
+    const sink = E.outC(seg(t, q.sign - 0.02, q.sign + 0.3)) * (1 - ease(t, q.sup - 0.6, 0.3));
+    if (sink > 0) { const p0 = V.p(-0.4, 0, 1.4); fill(ctx, ell(p0[0] + 4, p0[1] + 5, 46 * sink, 17 * sink), '#ffe6bd'); fill(ctx, ell(p0[0] - 3, p0[1], 45 * sink, 16 * sink), '#8d7cb0'); fill(ctx, ell(p0[0], p0[1] + 1, 29 * sink, 9.5 * sink), '#2b2360'); }
     if (HAND_OFF) { /* the transition draws it */ } else if (up < 1) { const d = 81 * h.s + 1500 * up * up, g = [P1[0] + Math.cos(a) * d, P1[1] + Math.sin(a) * d], r = a + 52 * Math.PI / 180, o = [52 * Math.cos(r) + 62 * Math.sin(r), 52 * Math.sin(r) - 62 * Math.cos(r)]; const look = { r, ...LOOKS.yard, m: K.skinIn(LOOKS.yard.m), sl: K.SLEEVE.coat, sleeveLen: 900 }, x = g[0] - o[0] * h.s, y = g[1] - o[1] * h.s;
       if (up <= 0) L.stillHand(ctx, '4.20 stick', 'pinch', x, y, h.s, h.s, { ...look, item: (c) => L.stick(c, P1[0] - x, P1[1] - y, a, 430 * h.s, 1.25 * h.s, { grow: 1.25 }) });
       else K.hand(ctx, 'pinch', x, y, h.s, 0, { ...look, item: (c) => L.stick(c, P1[0], P1[1], a, lerp(430 * h.s, 2100, up), 1.25 * h.s, { grow: lerp(1.25, 2.2, up) }) }); }
@@ -553,7 +600,7 @@ function making(ctx, t) {
   if (t < flat) {
     // a broad brush lays a white ground over the concrete; the scratched figure is a pencil drawing where it has been
     const V = slabView(t), wet = lerp(820, -1360, E.sio(seg(t, flat - 0.68, flat - 0.12))), m = onSlabNow(V); on = (x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
-    if (wet > -1360) { L.slab(ctx, V, t, { name: 1, press: 1, gold: 1 }); scratched(ctx, t, QH(), V, w.pose, { finger: false }); }
+    if (wet > -1360) { L.slab(ctx, V, t, { smooth: 2.3, name: 1, press: 1, gold: 1 }); sentence(ctx, V, t); scratched(ctx, t, QH(), V, w.pose, { finger: false }); }
     if (wet < 820) L.primed(ctx, wet, (c) => {
       c.save(); c.transform(...m); L.makingStreet(c, t, { camX: 960, half: 1900, x: -9e3, head: pencilAt(t), brush: 980, pose: L.coatPose() }); c.restore();
       scratched(c, t, QH(), V, w.pose, { pencil: 1, finger: false });
@@ -597,8 +644,8 @@ function officeView(t) {
     [q.if - 0.5, 1.5, { x: MINE[0], y: 9.6, z: MINE[1] - 0.35, pitch: Math.PI / 2, cy: 500 }],
     [q.how - 0.2, 1.7, { y: HIGH, z: MINE[1] - 2.2, cy: 520 }],
     [q.how + 1.2, q.but - q.how - 0.9, { y: HIGH * 1.075 }],
-    [q.but - 0.12, 1.45, { x: 0.5, y: 2.7, z: -8.6, pitch: 0.05, F: 1850, cy: 490 }],
-    [q.who + 0.1, 2.4, { z: -7.2, x: 0.35 }],
+    [q.but + 0.24, 1.3, { x: -0.4, y: 2.7, z: -6.6, pitch: 0.05, F: 1850, cy: 306 }],
+    [q.who - 0.15, 2.7, { z: -3.5, x: -0.3, cy: 282 }], // up to you, as you get up
   ]));
 }
 const LOOSE = Array.from({ length: 40 }, (_, i) => ({ x: lerp(-5.75, 4.6, rn(i * 3 + 5) ** 1.35), z: lerp(8.55, 9.0, rn(i * 5 + 2)), y: 0.03 + 0.02 * rn(i), late: 0.1 + 0.7 * rn(i * 7), a: 6.28 * rn(i * 9) }));
@@ -608,14 +655,14 @@ function distant(ctx, V, t, bands, a) {
   L.farRows(ctx, V, REF, bands, t, { a, rim: '#a8ecff', light: (X, Z) => 0.5 * clamp(1.15 - (Z - REF.z) / 90) + 0.12 });
 }
 function office(ctx, t) {
-  const q = QJ(), T = L.HALL.tray, V0 = officeView(t), side = ease(t, q.but - 0.12, 1.45), rise = ease(t, q.if - 0.5, 1.5);
+  const q = QJ(), T = L.HALL.tray, V0 = officeView(t), side = ease(t, q.but + 0.24, 1.3), rise = ease(t, q.if - 0.5, 1.5);
   const start = q.empties - 0.05, tilt = along(t, 0, [[start, q.some - q.empties + 0.45, 0.2, E.sio]]) + 0.007 * Math.exp(-3 * Math.max(0, t - q.who)) * Math.sin(26 * Math.max(0, t - q.who)), V = tilt ? L.tipped(V0, tilt) : V0;
   // deep blue room; the far wall with the machine
   ctx.fillStyle = grad(ctx, 0, 0, 0, 1080, '#0a0c36', [0.5, '#141750'], '#0b0d38'); ctx.fillRect(-300, -300, 2520, 1700);
   if (rise < 1) hallShell(ctx, V, t);
   const R = lerp(8.4, 7.2, ease(t, q.how - 0.2, 1.7)), Lt = (X, Z) => { const d = Math.hypot(X - MINE[0], (Z - MINE[1] - 0.6) * 1.12); return lerp(0.5 * clamp(1.15 - (Z - V.z) / 90) + 0.12, clamp(1.45 - d / (R * 0.78)), rise); };
   const counted = [[0, 2, q.work], [1, 2, q.already], [2, 2, q.done], [1, 1, q.math]], blaze = (i, j) => { const c = counted.find((x) => x[0] === i && x[1] === j); return c ? Math.max(flash(t, c[2], { up: 0.1, down: 0.5 }), 0.55 * E.sio(seg(t, c[2] - 0.1, c[2] + 0.22))) * (1 - ease(t, q.how - 0.15, 1.1)) : 0; }; // a five that has been counted stays lit
-  const written = (c, W) => { if (t < q.nobody - 0.3) return; const M = (x, y) => W.p(MINE[0] + x / 100, 0.003, MINE[1] - 2.72 - y / 100), o = { size: 124 }, words = [['NOBODY', q.nobody], ['KNOWS', q.knows], ['YET', q.yet]]; words.reduce((x, [s, at]) => x + 34 + L.typeOn(c, M, s, x, 36, { ...o, col: '#ffd9a0', a: ease(t, at - 0.03, 0.3) * (1 - Math.min(1, side * 2.6)) }), -(words.reduce((w, [s]) => w + textW(s, o), 0) + 68) / 2); };
+  const written = (c, W) => { if (t < q.nobody - 0.3) return; const M = (x, y) => W.p(MINE[0] + x / 100, 0.003, MINE[1] - 2.48 - y / 100), o = { size: 112 }, words = [['NOBODY', q.nobody], ['KNOWS', q.knows], ['YET', q.yet]]; words.reduce((x, [s, at]) => x + 34 + L.typeOn(c, M, s, x, 36, { ...o, col: '#ffd9a0', a: ease(t, at - 0.03, 0.18) * (1 - ease(t, q.but + 0.2, 0.22)) }), -(words.reduce((w, [s]) => w + textW(s, o), 0) + 68) / 2); };
   const rim = tone('#a8ecff', '#ffe3b0', rise), full = { light: Lt, pool: rise > 0.02 ? [MINE[0], MINE[1] + 0.6, R * 1.12, 0.95 * rise] : null, floor: '#171a56', rim, i: [-4, 6], j: [0, 14] };
   // twice the camera stands still above the tables: then the floor and the people are painted once
   const held = rise < 1 || side > 0 ? '' : t < q.how - 0.2 ? '4.28' : t >= q.how + 1.5 && V0.y >= HIGH ? '4.29' : '';
@@ -639,17 +686,25 @@ function office(ctx, t) {
     if (rise < 0.8) distant(ctx, V2, t, [[10, 14], [7, 9]], 1 - seg(rise, 0.3, 0.8));
     L.officeHall(ctx, V2, t, { ...now, part: 'people', text: null, j: [0, rise < 0.8 ? 6 : 5] });
   }
+  const bin = V0.p(-6.75, -2.5, 8.9), into = E.sio(seg(side, 0.45, 1)); // the basket stands under the lower end of the floor
+  if (side > 0.3) {
+    // the ground far below: the light goes past the floor and lies round its shadow
+    ctx.save(); ctx.globalAlpha *= into; const g = V0.p(-0.2, -6, 22); ctx.translate(g[0], g[1]); ctx.scale(g[2] / 65, g[2] / 65);
+    ctx.drawImage(L.plate('4.30 ground', 2600, 900, (c) => { c.translate(1300, 380); c.fillStyle = gradR(c, 0, 0, 1000, [0, '#5a4080'], [0.5, rgba('#5b437f', 0.85)], [1, rgba('#2a2562', 0)]); c.save(); c.scale(1.25, 0.36); c.fillRect(-1300, -1300, 2600, 2700); c.restore(); c.save(); c.scale(1.25, 0.36); K.stipple(c, 0, 0, 960, '#c98a80', 0.5, { pow: 0.8, top: 0.6 }); c.restore(); c.save(); c.scale(1, 0.23); c.fillStyle = gradR(c, 30, 0, 900, [0, rgba('#15164a', 0.86)], [0.42, rgba('#15164a', 0.74)], [1, rgba('#15164a', 0)]); c.fillRect(-1000, -1000, 2100, 2100); c.restore(); }), -1300, -380); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= into; L.wasteBasket(ctx, bin[0], bin[1] + 420 * (1 - into), 2.75 * bin[2], 'back'); ctx.restore();
+  }
   if (side > 0) {
-    const lampX = V0.p(0.35, 0, 9.4)[0], end = V.p(T.x1, -T.thick / 2, T.z0), e0 = V.p(T.x1, 0, T.z0), foot = V.p(0.35, 0.1, 9.6), grip = ease(t, q.but + 0.25, 1.0, E.outC), off = 1000 * (1 - grip), turn = -Math.atan2(V.p(T.x0, 0, T.z0)[1] - e0[1], e0[0] - V.p(T.x0, 0, T.z0)[0]) ;
+    const lampX = V0.p(0.35, 0, 9.4)[0], near = V0.p(0.35, 0, 9.4)[2] / 116, end = V.p(T.x1, -T.thick / 2, T.z0), e0 = V.p(T.x1, 0, T.z0), foot = V.p(0.35, 0.1, 9.6), grip = ease(t, q.but + 0.36, 0.8, E.outC), off = 1000 * (1 - grip), turn = -Math.atan2(V.p(T.x0, 0, T.z0)[1] - e0[1], e0[0] - V.p(T.x0, 0, T.z0)[0]) ;
     const slideT = clamp(t - start - 0.25, 0, q.who - start - 0.25), run = 0.215 * slideT ** 2;
     const hx = end[0] + off * Math.cos(0.35), hy = end[1] + off * Math.sin(0.35);
     L.layer(ctx, (tray) => L.officeHall(tray, V, t, {
       only: true, above: 1, light: (X, Z) => lerp(Lt(X, Z), clamp(1.45 - Math.abs(X - 0.35 - run) / 5.2), side), i: T.i, j: T.j, floor: tone('#171a56', '#2a2464', side), rim: '#ffe3b0', slide: (seed) => run * (0.8 + 0.4 * rn(seed)), pool: [lerp(MINE[0], 0.35, side), lerp(MINE[1] + 0.6, 10.4, side), lerp(R * 1.12, 5.4, side), 0.95],
       stand: ease(t, q.who - 0.3, 0.45, E.outC), raise: ease(t, q.who - 0.08, 0.45, E.outC), front: (c, W) => { looseSheets(c, W, V0, t, start, q.who, ease(side, 0.3, 0.5)); emptyChair(c, W, t, start + 0.3, turn); }, rimOn: ease(side, 0.04, 0.3),
     }), lifted);
-    L.hangingLamp(ctx, lampX, lerp(-240, 138, ease(t, q.but + 0.2, 0.9, E.outC)), 350, [foot[0], foot[1] + 20, 5.0 * foot[2]], side);
-    const M = (x, y) => V.p(T.x0 + 1.5 + x / 100, -T.thick + 0.27 - y / 100, T.z0 - 0.001); [['WHO', q.who], ['SAYS', q.says], ['IT’S', q.work2], ['DONE?', q.done2]].reduce((x, [s, at]) => x + L.typeOn(ctx, M, s, x, 0, { size: 100, col: '#fff0cc', a: ease(t, at - 0.04, 0.28) }) + 28, 0);
+    L.hangingLamp(ctx, lampX, lerp(-240, 78 - 330 * (near - 1), ease(t, q.but + 0.5, 0.9, E.outC)), 380 * near, [foot[0], foot[1] + 20, 5.0 * foot[2]], side);
+    const M = (x, y) => V.p(T.x0 + 1.5 + x / 100, -T.thick + 0.27 - y / 100, T.z0 - 0.001); [['WHO', q.who], ['SAYS', q.says], ['IT’S', q.work2], ['DONE?', q.really + 0.12]].reduce((x, [s, at]) => x + L.typeOn(ctx, M, s, x, 0, { size: 100, col: '#fff0cc', a: ease(t, at - 0.04, 0.22) }) + 28, 0);
     L.liftHand(ctx, hx, hy, turn, T.thick * end[2], 1 - E.sio(seg(grip, 0.72, 1)));
+    if (side > 0.3) { ctx.save(); ctx.globalAlpha *= into; L.wasteBasket(ctx, bin[0], bin[1] + 420 * (1 - into), 2.75 * bin[2], 'front'); ctx.restore(); }
   }
   if (rise < 1) { stream(ctx, V, t, q, rise); signer(ctx, t, q, rise); }
   if (rise > 0.3 && side < 0.5) counting(ctx, V, t, q);
@@ -657,9 +712,9 @@ function office(ctx, t) {
 }
 // an empty chair rolls down the floor and over its edge
 function emptyChair(ctx, V, t, start, turn) {
-  const T = L.HALL.tray, Z = T.z0 + 0.5, X0 = T.x0 + 3.0, g = 0.95, u = Math.max(0, t - start), edge = Math.sqrt((X0 - T.x0) / g), f = Math.max(0, u - edge); if (f > 2) return;
+  const T = L.HALL.tray, Z = T.z0 + 0.5, X0 = T.x0 + 1.7, g = 0.95, u = Math.max(0, t - start), edge = Math.sqrt((X0 - T.x0) / g), f = Math.max(0, u - edge); if (f > 2) return;
   const roll = Math.min(u, edge), v = 2 * g * edge, p = V.p(X0 - g * roll * roll - v * 0.2 * (1 - Math.exp(-4 * f)), -1.9 * f * f / (1 + 0.45 * f), Z); if (p[3] < 0.3) return;
-  L.officeChair(ctx, p[0], p[1], p[2] * 1.3, turn - 1.9 * f * f / (0.35 + f) - 0.03 * Math.sin(u * 14) * clamp(u) * (f ? 0 : 1), 1 - Math.cos(V.pitch), clamp(f / 1.1));
+  L.officeChair(ctx, p[0], p[1], p[2] * 1.3, turn - 1.9 * f * f / (0.35 + f) - 0.03 * Math.sin(u * 14) * clamp(u) * (f ? 0 : 1), 1 - Math.cos(V.pitch), 0.55 * clamp(f / 1.6));
 }
 // loose sheets slide down the floor and over its edge. In the air each one goes its own way: outwards first, then in long swoops under the floor, some of them towards us
 function looseSheets(ctx, V, V0, t, start, stop, grown) {
@@ -671,15 +726,15 @@ function looseSheets(ctx, V, V0, t, start, stop, grown) {
     const [r1, r2, r3, r4] = [11, 17, 23, 31].map((k) => rn(i * k + 3)), loose = 1 - Math.exp(-2.4 * f), way = 6.28 * r3;
     air.push({
       f, V: L.tipped(V0, (V.tip ?? 0) * Math.exp(-4 * f)), size: 0.5,
-      X: T.x0 - Math.min(1.5, 2 * g * edge * (0.1 + 0.16 * r1)) * (1 - Math.exp(-3 * f)) + (0.5 + 3.6 * r2 * r2) * f * f / (f + 0.9) + 0.42 * loose * Math.sin(2.3 * f + way),
+      X: T.x0 - Math.min(1.5, 2 * g * edge * (0.1 + 0.16 * r1)) * (1 - Math.exp(-3 * f)) + (0.1 + 0.7 * r2 * r2) * f * f / (f + 0.9) + 0.42 * loose * Math.sin(2.3 * f + way),
       Y: s.y * Math.exp(-6 * f) - (0.95 + 0.5 * r4) * f * f / (f + 0.45) + 0.2 * loose * Math.sin(4.6 * f + 2 * way),
-      Z: s.z - (0.6 + (i % 3 ? 2.2 : 8.4) * r1) * (1 - Math.exp(-0.8 * f)),
+      Z: s.z + 0.2 - 0.9 * r1 * (1 - Math.exp(-0.8 * f)),
       turn: s.a + 0.5 * edge + f * (0.4 + 0.8 * r2) * (i % 2 ? 1 : -1), tip: Math.PI / 2 - loose * (0.75 + 0.75 * Math.sin(2.3 * f + way + 0.7)), roll: loose * 0.5 * Math.sin(3.1 * f + i),
     });
   }
   for (const a of air.sort((p, q) => q.Z - p.Z)) { // a sheet flares up when its face turns to the lamp, and it goes out as it sinks
     const to = [0.35 - a.X, 3.6 - a.Y, 9.4 - a.Z], n = [Math.sin(a.turn) * Math.cos(a.tip), -Math.sin(a.tip), Math.cos(a.turn) * Math.cos(a.tip)], lit = Math.abs(n[0] * to[0] + n[1] * to[1] + n[2] * to[2]) / Math.hypot(...to), down = E.sio(clamp(a.f / 2.3));
-    L.flyingSheet(ctx, a.V, a.X, a.Y, a.Z, a.size, a.turn, a.tip, a.roll, mixc(mixc('#ffe9c6', '#45469a', step(down, 12)), '#fff3d8', step(0.6 * lit ** 3 * (1 - 0.55 * down), 10)), { shade: tone('#c79aa8', '#33347e', clamp(a.f * 1.2)), from: 40 });
+    L.flyingSheet(ctx, a.V, a.X, a.Y, a.Z, a.size, a.turn, a.tip, a.roll, mixc(mixc('#ffe9c6', '#a99cc8', step(down, 12)), '#fff3d8', step(0.6 * lit ** 3 * (1 - 0.55 * down), 10)), { shade: tone('#c79aa8', '#6a5fa6', clamp(a.f * 1.2)), from: 40 });
   }
 }
 function hallShell(ctx, V, t) {
@@ -714,8 +769,8 @@ function signer(ctx, t, q, rise) {
     const sh = [[x - 330, y0 - 8], [x + 220, y0 - 36], [x + 340, y0 + 118], [x - 300, y0 + 150]]; fill(c, poly(sh.map(([a, b]) => [a + 16, b + 14])), rgba('#2a1838', 0.5)); fill(c, poly(sh), grad(c, sh[3][0], 0, sh[1][0], 0, '#ffe9c4', '#fff8e6'));
     line(c, [[x - 236, y0 + 98], [x + 236, y0 + 78]], '#5a4a86', 3);
   }), -300, 640 + off);
-  // the signature grows, again and again
-  const s = seg(t, q.one - 0.1, q.sign + 0.55), pts = Array.from({ length: 60 }, (_, i) => { const v = i / 59; return [x - 210 + 330 * v, y + 78 - 14 * v + 26 * Math.sin(v * 21) * (1 - v * 0.6) - 16 * Math.sin(v * 7)]; }), tip = L.ink(ctx, (a, b) => [a, b], pts, '#1b1f66', 5.5, s) ?? pts[0];
+  // the signature grows; it stays short, so that the end of the pen never covers you in the crowd
+  const s = seg(t, q.one - 0.1, q.sign + 0.55), pts = Array.from({ length: 60 }, (_, i) => { const v = i / 59; return [x - 226 + 256 * v, y + 78 - 11 * v + 26 * Math.sin(v * 21) * (1 - v * 0.6) - 16 * Math.sin(v * 7)]; }), tip = L.ink(ctx, (a, b) => [a, b], pts, '#1b1f66', 5.5, s) ?? pts[0];
   K.bustBack(ctx, 330 + sway2, 700 + off, 2.9, t, { hair: 'short', lights: [[[0.85, -0.5]], [[0.85, -0.5]]], still: 2.9, tilt: 0.05 });
   L.stillHand(ctx, '4.27 signer', 'pinch', tip[0], tip[1], 1.12, 1.12, { flip: -1, m: K.SKIN.dusk, sl: K.SLEEVE.night, light: [0.75, -0.6], rim: '#ffdca4', sleeveLen: 900, item: (c, k) => L.pen4(c, k.x, k.y, k.s, Math.PI + 52 * Math.PI / 180) });
 }
@@ -775,7 +830,7 @@ const overBay = (t) => {
 };
 const TITLE = { size: 50, font: 'sans', weight: 600, track: 0.14 };
 function inGame(ctx, t) {
-  const q = QK(), cam = overBay(t), into = ease(t, q.race + 0.02, 1.35, E.io), frame = [lerp(560, -120, into), lerp(84, -120, into), lerp(1520, 2160, into), lerp(800, 1320, into)], trip = TRIP(), night = ease(t, q.forever - 0.9, 1.5);
+  const q = QK(), cam = overBay(t), into = ease(t, q.race + 0.02, 1.35, E.io), frame = [lerp(560, -120, into), lerp(84, -120, into), lerp(1520, 2160, into), lerp(800, 1320, into)], trip = TRIP(), night = ease(t, q.forever + 0.02, 0.62);
   ctx.fillStyle = grad(ctx, 0, 0, 0, 1080, '#0b0d38', '#070824'); ctx.fillRect(-300, -300, 2520, 1700);
   // the screen lights the room
   const [fx, fy, fw, fh] = frame, shape = rrect(fx, fy, fw, fh, lerp(54, 0, into));
@@ -802,7 +857,7 @@ function sea(ctx, t, q, trip, night) {
   // targets on the course and on the round
   const words = [q.points, q.targets, q.course];
   BAY.targets.forEach(([x, y], i) => { const h = words[i] + 0.02; if (t < h) L.target(ctx, x, y, 52, 1, t, i); plus(ctx, x, y, t - h); });
-  for (let i = 0; i < 3; i++) { const [x, y] = roundAt(i), last = trip.hits.filter(([a, k]) => k === i && a <= t).pop(), up = last ? E.back(seg(t, last[0] + 0.55, last[0] + 0.95)) : ease(t, q.so + 0.5 + i * 0.1, 0.5, E.back); L.target(ctx, x, y, 50, clamp(up, 0, 1.2), t, i + 4); if (last) plus(ctx, x, y, t - last[0], 0.8, [(x - CX) / BAY.rho, (y - CY) / BAY.rho]); }
+  for (let i = 0; i < 3; i++) { const [x, y] = roundAt(i), last = trip.hits.filter(([a, k]) => k === i && a <= t).pop(), up = last ? E.back(seg(t, last[0] + 0.55, last[0] + 0.95)) : ease(t, q.so + 0.5 + i * 0.1, 0.5, E.back); L.target(ctx, x, y, 50, clamp(up, 0, 1.2), t, i + 4); if (last) plus(ctx, x, y, t - last[0], 0.8, true); }
   // the others wait at the start and then go on along the course
   [[640, 520, 470], [905, 860, 700], [1020, 560, 390]].forEach(([y0, y1, y2], i) => {
     const go2 = Math.max(0, t - q.race - 0.2 - 0.1 * i), x = 262 + (318 - 22 * i) * (go2 - 0.55 * (1 - Math.exp(-go2 / 0.55))), yy = L.glide([[262, y0], [1000 + 120 * i, y1], [1850, y2]], x), y3 = L.glide([[262, y0], [1000 + 120 * i, y1], [1850, y2]], x + 20); if (x > 2700) return;
@@ -812,19 +867,32 @@ function sea(ctx, t, q, trip, night) {
   const z = ease(t, q.none - 0.06, 0.45, E.back), za = ease(t, q.none - 0.06, 0.2) * (1 - ease(t, q.so + 0.35, 0.5)); if (za > 0) { ctx.save(); ctx.translate(2420, 640); ctx.scale(z, z); type(ctx, '0', 0, 34, { size: 330, align: 'center', col: '#fff3dc', a: za }); type(ctx, 'POINTS', 0, 96, { size: 38, font: 'sans', weight: 600, track: 0.16, align: 'center', col: '#fff3dc', a: za * ease(t, q.finishing - 0.1, 0.3) }); ctx.restore(); }
   if (night > 0) { ctx.fillStyle = rgba('#0b0f40', 0.7 * step(night, 24)); ctx.fillRect(-500, -400, 4000, 2700); }
   L.boat(ctx, L.flatView(now[0], now[1], 44, 0), 0, 0, now[2], 1, t, { machine: 1, light: [-0.7, 0.7], dark: 0.45 * night });
-  // the count
-  const ca = ease(t, trip.t0 + 0.15, 0.4) * (1 - ease(t, q.forever + 0.5, 0.45)); if (ca > 0) { const u = seg(t, trip.t0 + 0.2, q.forever + 0.75), n = Math.round(3 * Math.exp(6.4 * u ** 0.8)) * 10, s = n.toLocaleString('en-US'); type(ctx, s, CX, CY + 38, { size: 146, align: 'center', col: '#fff6e2', a: ca }); type(ctx, 'POINTS', CX, CY + 88, { size: 30, font: 'sans', weight: 600, track: 0.18, align: 'center', col: '#fff6e2', a: ca }); }
+  heap(ctx, t, q, trip);
 }
-function plus(ctx, x, y, d, s = 1, out = null) {
+/** A plus, drawn: (x, y) = its middle, s = its size */
+const plusSign = (ctx, x, y, s, a = 1, col = '#fff3dc') => { if (a <= 0.004 || s < 0.5) return; const w = 0.13 * s, h = 0.5 * s; for (const [d, c, k] of [[0.07 * s, rgba('#0b2a5a', 0.5 * a), 1.12], [0, rgba(col, a), 1]]) { ctx.beginPath(); ctx.rect(x - w * k + d, y - h * k + d, 2 * w * k, 2 * h * k); ctx.rect(x - h * k + d, y - w * k + d, (h - w) * k, 2 * w * k); ctx.rect(x + w * k + d, y - w * k + d, (h - w) * k, 2 * w * k); ctx.fillStyle = c; ctx.fill(); } };
+// every ring that is hit throws a plus into the middle of the lagoon, and there it stays: lap after lap, then all the hours after them. No number, because nobody has published one
+const HEAP = memo(() => { const q = QK(), own = TRIP().hits.filter(([a]) => a < q.forever + 0.4).map(([a, i]) => ({ a, i })), n = 84, t0 = q.picking + 0.3, t1 = q.forever + 0.55; return [...own, ...Array.from({ length: n }, (_, j) => ({ a: lerp(t0, t1, ((j + 1) / n) ** 0.62), i: -1 }))].sort((x, y) => x.a - y.a); });
+function heap(ctx, t, q, trip) {
+  const gone = 1 - ease(t, q.forever + 0.56, 0.34), all = HEAP(); if (gone <= 0 || t < all[0].a) return;
+  const come = all.map((p) => E.sio(seg(t, p.a, p.a + (p.i < 0 ? 0.24 : 0.5)))), n = come.reduce((x, y) => x + y, 0), c = Math.min(46, 138 / Math.sqrt(Math.max(1, n))), mid = [CX, CY - 40];
+  all.forEach((p, j) => {
+    const u = come[j]; if (u <= 0) return;
+    const r = c * Math.sqrt(j + 0.3), w = j * 2.39996 - 1.2, to = [mid[0] + r * Math.cos(w), mid[1] + r * Math.sin(w)], from = p.i < 0 ? to : roundAt(p.i), lift = Math.sin(Math.PI * u) * (p.i < 0 ? 0 : 46);
+    plusSign(ctx, lerp(from[0], to[0], u), lerp(from[1], to[1], u) - lift, c * 0.94 * (p.i < 0 ? E.back(u) : lerp(2.1, 1, u)), gone * Math.min(1, u * 6), p.i < 0 && j % 7 ? '#fff3dc' : '#ffd08c');
+  });
+  type(ctx, 'POINTS', CX, CY + 152, { size: 46, font: 'sans', weight: 600, track: 0.18, align: 'center', col: '#fff6e2', a: gone * ease(t, all[0].a + 0.25, 0.4) });
+}
+function plus(ctx, x, y, d, s = 1, quiet = false) { // quiet: only the water, the plus itself flies to the others
   if (d < 0 || d > 1.3) return;
-  L.splash(ctx, x, y, 44 * s, clamp(d / 0.7)); const u = E.back(clamp(d / 0.28)), a = 1 - ease(d, 0.85, 0.4); const r = 40 + 46 * E.outC(clamp(d / 0.6)); type(ctx, '+10', x + (out ? out[0] * (r + 30) : 0), y + (out ? out[1] * (r + 24) + 30 : -r), { size: 104 * s * u, align: 'center', col: '#fff3dc', a, glow: L.haze('#0b2a5a', 0.49 * a), glowR: 14 });
+  L.splash(ctx, x, y, 44 * s, clamp(d / 0.7)); if (!quiet) plusSign(ctx, x, y - 40 - 46 * E.outC(clamp(d / 0.6)), 84 * E.back(clamp(d / 0.28)), 1 - ease(d, 0.85, 0.4));
 }
 // ---------- down at the water: the fire is the only light ----------
 const REEDS = [[-1.62, 13, 1], [4.55, 15, 90]], HUMAN = 1.75, POLE = [2.72, -10.9]; // metres on the gauge; one tick is ten percent
 function nightView(t) {
-  const q = QK(), D = L.DIPLOMA, k = D.k * 35, fall = ease(t, q.forever + 0.5, 1.35, E.sio), climb = ease(t, q.on - 0.85, 1.35, E.sio);
+  const q = QK(), D = L.DIPLOMA, k = D.k * 35, fall = ease(t, q.forever + 0.66, 1.25, E.sio), climb = ease(t, q.on - 0.85, 1.35, E.sio);
   const way = viewWay(t, { x: 0, y: 1400 / 42, z: 1.64, pitch: 0.045, F: 1400, cy: 430 }, [
-    [q.forever + 0.5, 1.35, { x: -1.0, y: 1.3, z: -15.6 }],
+    [q.forever + 0.66, 1.25, { x: -1.0, y: 1.3, z: -15.6 }],
     [q.fire + 0.35, 1.3, { x: 0.3 }],
     [q.boats + 0.2, 1.2, { x: 2.1 }],
     [q.way + 0.2, 1.3, { x: 3.0, pitch: -0.055 }],
@@ -890,7 +958,7 @@ function certificate(ctx, t) {
 }
 function experiment(ctx, t) {
   const q = QK(), D = L.DIPLOMA, turn = ease(t, q.paper - 0.1, 1.1, E.sio);
-  if (turn < 1) { const down = ease(t, q.forever + 0.42, 0.3, (x) => x); if (down < 1) inGame(ctx, t); if (down > 0) L.layer(ctx, (c) => nightLagoon(c, t), down); }
+  if (turn < 1) { const down = ease(t, q.forever + 0.56, 0.3, (x) => x); if (down < 1) inGame(ctx, t); if (down > 0) L.layer(ctx, (c) => nightLagoon(c, t), down); }
   if (turn > 0) { const r = 1550 * turn; if (turn < 1) { clipTo(ctx, circ(D.x, D.y, r), () => certificate(ctx, t)); wire(ctx, circ(D.x, D.y, r), '#ffd99a', 12 * (1 - turn) + 2, 0.9); wash(ctx, D.x, D.y, r * 1.25, '#ff9a5a', 0.25 * (1 - turn), { core: 0.7 }); } else certificate(ctx, t); }
   shadeLow(ctx, turn > 0.5 ? 0.35 : 0.5);
 }
@@ -907,7 +975,7 @@ shot({ id: '4.32', draw: experiment, out: glowToWall });
 // K · 4.37 · your bedroom: the shadow stands up, wakes, leans over you. Click: your raincoat
 // =====================================================================================================================
 const QL = times('4.37', (S, at) => { const b = at('4.38'); return { r: S.r('4.37'), lose: S.w('lose'), sleep: S.w('sleep'), machines: S.w('machines'), dont: S.w("don't"), wakes: S.w('wakes'), up: S.w('up'), hates: S.w('hates'), you: S.w('you', 1), youE: S.we('you', 1), boat: b.w('boat'), working: b.w('working'), night: b.w('night'), hospital: b.w('hospital'), end: S.r('5.01') }; });
-const CLICK = () => Math.min(QL().hates + 0.62, QL().boat - 1.05);
+const CLICK = () => Math.min(QL().hates + 0.48, QL().boat - 1.17); // on "you": then the coat has almost a second
 function bedroomAt(ctx, t) {
   const q = QL(), click = CLICK(), lamp = ease(t, click, 0.1, (x) => x), up = ease(t, q.sleep - 0.1, q.dont - q.sleep + 0.35, E.sio), bend = ease(t, q.hates - 0.05, 0.42, E.io), z = 1 + 0.055 * ease(t, q.r, click - q.r) + 0.012 * shake(t, click, { f: 9, d: 9 });
   ctx.save(); ctx.translate(960, 560); ctx.scale(z, z); ctx.translate(-960, -560);
@@ -915,7 +983,7 @@ function bedroomAt(ctx, t) {
   ctx.restore(); shadeLow(ctx, 0.45);
 }
 // the circle of your lamp lies down on the floor of a hospital
-const circleToFloor = { k: 'fn', lead: 0.55, dur: 1.25, fn(ctx, u, before, after, t) {
+const circleToFloor = { k: 'fn', lead: 0.5, dur: 1.08, fn(ctx, u, before, after, t) {
   const Z = 1.055, [px, py, pr] = [960 + (L.BEDROOM.pool[0] - 960) * Z, 560 + (L.BEDROOM.pool[1] - 560) * Z, L.BEDROOM.pool[2] * Z], C = L.CORRIDOR_END, V = view(corridorCam(t)), c = V.p(C.ring.X, 0, C.ring.Z), n = V.p(0, 0, C.ring.Z - C.ring.r), f = V.p(0, 0, C.ring.Z + C.ring.r);
   const v = E.io(seg(u, 0.02, 0.7)), x = lerp(px, c[0], v), y = lerp(py, (n[1] + f[1]) / 2, v), rx = lerp(pr, C.ring.r * c[2], v), ry = lerp(pr, Math.abs(n[1] - f[1]) / 2, v), q = ell(x, y, rx, ry), open = E.sio(seg(u, 0.5, 0.95)), lit = E.sio(seg(u, 0.08, 0.46));
   if (u < 0.5) { ctx.fillStyle = '#080a2c'; ctx.fillRect(-300, -300, 2520, 1700); ctx.save(); ctx.translate(x, y); ctx.scale(rx / pr, ry / pr); ctx.translate(-px, -py); before(ctx); ctx.restore(); } else after(ctx);
@@ -933,7 +1001,7 @@ function nightShift(ctx, t) {
   const q = QL(), C = L.CORRIDOR_END, d = t - q.end;
   L.corridor(ctx, t, { ...C, cam: corridorCam(t), boat: { ...C.boat, phase: C.boat.phase + d * C.boat.speed }, calls: L.callsAt(d) });
 }
-shot({ id: '4.38', pre: (R0, T) => R0['4.38'] - T.G('boat', 0, R0['4.38'] - 0.06) - 0.1, draw: nightShift, out: { k: 'cut' } });
+shot({ id: '4.38', pre: (R0, T) => R0['4.38'] - T.G('boat', 0, R0['4.38'] - 0.06) - 0.3, draw: nightShift, out: { k: 'cut' } });
 
 export default (T) => {
   LOOK = looker(T);

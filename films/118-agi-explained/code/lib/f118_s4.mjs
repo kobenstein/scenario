@@ -229,6 +229,8 @@ export function layer(ctx, draw, a = 1) {
   ctx.drawImage(im, 0, 0);
   ctx.restore();
 }
+/** Whatever draw(ctx) draws, as one flat shadow of the given colour. a below 0.99 */
+export const shadowOf = (ctx, col, draw, a = 0.8) => layer(ctx, (g) => { draw(g); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.globalAlpha = 1; g.fillStyle = col; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore(); }, Math.min(0.99, a));
 let SHEETS4 = null;
 /** Draws something on a sheet of its own and lays the light of the room over it alone: multiply = [colour, amount], low = amount of shadeLow. For what a transition carries from one picture to the next */
 export function inRoomLight(ctx, draw, { multiply = null, low = 0 } = {}) {
@@ -283,7 +285,7 @@ const GLY = {
   R: [.58, L_([.07, 0], [.05, 1.02]), C_([.05, .03], [.36, .02], [.52, .19], [.4, .44], [.07, .51]), L_([.26, .5], [.58, 1.02])], S: [.52, C_([.49, .14], [.34, 0], [.12, .08], [.07, .28], [.28, .47], [.47, .66], [.44, .9], [.22, 1.02], [.01, .88])],
   T: [.58, L_([0, .02], [.58, -.01]), L_([.3, .01], [.28, 1.02])], U: [.62, C_([.06, -.01], [.05, .6], [.16, .95], [.42, .97], [.56, .62], [.57, -.02])], V: [.62, L_([0, 0], [.31, 1.01], [.62, -.02])], W: [.86, L_([0, 0], [.2, 1], [.43, .28], [.64, 1], [.86, -.02])],
   X: [.6, L_([.02, 0], [.58, 1.01]), L_([.56, -.02], [.02, 1.02])], Y: [.58, L_([0, 0], [.29, .5]), L_([.58, -.02], [.24, 1.03])], Z: [.58, L_([.03, .02], [.55, 0], [.02, 1], [.58, .98])],
-  0: [.6, C_([.32, 0], [.09, .22], [.05, .62], [.2, .97], [.42, .95], [.57, .58], [.5, .14], [.28, .01])], 1: [.34, L_([.02, .24], [.24, 0], [.22, 1.02])], 2: [.56, C_([.05, .2], [.2, .01], [.46, .06], [.5, .3], [.3, .64], [.03, .98]), L_([.03, .98], [.56, .97])], 3: [.52, C_([.05, .1], [.3, 0], [.47, .18], [.34, .42], [.16, .47], [.42, .52], [.51, .76], [.3, 1], [.02, .9])],
+  0: [.6, C_([.32, 0], [.09, .22], [.05, .62], [.2, .97], [.42, .95], [.57, .58], [.5, .14], [.28, .01])], 1: [.34, L_([.02, .24], [.24, 0], [.22, 1.02])], 2: [.56, C_([.05, .2], [.2, .01], [.46, .06], [.5, .3], [.3, .64], [.03, .98]), L_([.03, .98], [.56, .97])], 3: [.52, C_([.05, .1], [.3, 0], [.47, .18], [.34, .42], [.16, .47], [.42, .52], [.51, .76], [.3, 1], [.02, .9])], 4: [.6, L_([.4, 0], [.02, .67], [.62, .65]), L_([.45, .32], [.43, 1.03])],
   '.': [.14, L_([.05, .97], [.08, 1])], "'": [.14, L_([.1, -.02], [.05, .2])], '?': [.5, C_([.04, .2], [.16, .02], [.4, .04], [.47, .26], [.3, .48], [.23, .7]), L_([.22, .97], [.25, 1])],
 };
 const GAP = .19, SPACE = .5, LIFT = .34, WORDS = new Map();
@@ -682,8 +684,9 @@ export function laptop(ctx, V, t, o) {
       if (b <= 0.01) continue;
       const y0 = (ROW(i) - 31) / SCREEN[1], y1 = (ROW(i) + 31) / SCREEN[1], e = [M(66 / 1240, y0), M(1174 / 1240, y0), M(1174 / 1240, y1), M(66 / 1240, y1)];
       ctx.save(); trace(ctx, e); ctx.strokeStyle = rgba('#fff4c8', b); ctx.lineWidth = 3 + 7 * b; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
-      wash(ctx, lerp(e[0][0], e[1][0], 0.045), (e[0][1] + e[3][1]) / 2, 120, '#ff9f2c', 0.85 * b, { op: 'source-over' });
-      checkOn(ctx, FLAT, M(108 / 1240, 0)[0], (e[0][1] + e[3][1]) / 2, (e[3][1] - e[0][1]) * (0.76 + 0.7 * b), 1, { col: '#fff6d2' });
+      // the box lights up behind its check. The check itself keeps its dark ink: a pale one would look like an empty box while the flash fades
+      ctx.save(); trace(ctx, e); ctx.clip(); wash(ctx, lerp(e[0][0], e[1][0], 0.038), (e[0][1] + e[3][1]) / 2, 1.3 * (e[3][1] - e[0][1]), '#fff3c4', 0.95 * b, { op: 'source-over' }); ctx.restore(); // only its own row: the neighbours' checks and the words stay dark
+      checkOn(ctx, FLAT, M(108 / 1240, 0)[0], (e[0][1] + e[3][1]) / 2, (e[3][1] - e[0][1]) * (0.74 + 0.5 * b), 1, { col: '#8a4512' });
     }
   }
   return M;
@@ -1087,8 +1090,8 @@ export function listTable(ctx, V, t, o = {}) {
   for (let i = 0; i < 4; i++) {
     const u = o.check?.[i] ?? 1, b = o.blaze ? o.blaze(i) : 0, Z = PAGE.row(i), p = M0(PAGE.box, -Z - 0.05);
     if (u <= 0) continue;
-    if (b > 0.01) wash(ctx, p[0], p[1], 0.42 * p[2], '#ffb23e', 0.9 * b, { sy: 0.7, op: 'source-over' });
-    checkOn(ctx, (x, y) => M0(x, y - Z), PAGE.box + 0.005, -0.07, 0.2 * (1 + 0.16 * b), u, { col: mixc('#cf7614', '#fff6d0', b) });
+    if (b > 0.01) wash(ctx, p[0], p[1], 0.36 * p[2], '#ffb23e', 0.5 * b, { sy: 0.7, op: 'source-over' });
+    checkOn(ctx, (x, y) => M0(x, y - Z), PAGE.box + 0.005, -0.07, 0.2 * (1 + 0.3 * b), u, { col: '#cf6d0c' }); // never pale: what is checked off stays checked off
   }
   if (o.grades > 0) {
     const g = o.grades, Z1 = PAGE.row(0) + 0.15, Z2 = PAGE.row(3) - 0.02, x = 2.055, nose = 2.06; // the nose sits high, so that the lunch has room under the words
@@ -1121,10 +1124,12 @@ export function openLines(ctx, V, t, o) {
   }
   // far out: the box of the one, and the other that passes it
   if (o.box > 0) {
-    const b = V.p(170, 0, PAGE.row(4)), s = 34;
+    const b = V.p(170, 0, PAGE.row(4)), s = o.boxS ?? 34, lit = o.boxLit ?? 0;
     o.passes?.(ctx, vp); // the other line goes by behind it
-    fill(ctx, rrect(b[0] - s / 2, b[1] - s, s, s, 2), rgba('#1a1f5c', o.box));
-    ink(ctx, (x, y) => [b[0] + x, b[1] - s / 2 + y], boxPts(0, 0, s, 4), '#fff8df', 4.4, o.box);
+    if (lit > 0) wash(ctx, b[0], b[1] - s / 2, 4.2 * s, '#ffb75c', 0.75 * lit);
+    fill(ctx, rrect(b[0] - s / 2, b[1] - s, s, s, 3), rgba('#1a1f5c', o.box));
+    if (lit > 0) { ctx.save(); ctx.globalAlpha *= lit; fill(ctx, rrect(b[0] - s / 2, b[1] - s, s, s, 3), gradR(ctx, b[0], b[1] - s * 0.42, s * 0.8, '#fff6d4', [0.6, '#ffd98c'], [1, '#ffae54'])); ctx.restore(); }
+    ink(ctx, (x, y) => [b[0] + x, b[1] - s / 2 + y], boxPts(0, 0, s, 4), '#fff8df', Math.max(4.4, s * 0.1), o.box);
     o.label?.(ctx, b, vp);
   }
   ctx.restore();
@@ -1456,7 +1461,16 @@ export const inHall = (c) => (x, y) => [(x - c[0]) * c[2] + 960, (y - c[1]) * c[
 export const hallPatch = (c = HOOKCAM) => PAT.map(([x, y]) => inHall(c)(x, y));
 /** o: { sun 0…1, onPatch(ctx, corners) draws shadows into the light on the wall } */
 export function morningHall(ctx, t, c = HOOKCAM, o = {}) {
-  const z = c[2], Q = inHall(c), sun = o.sun ?? 1;
+  const z = c[2], Q = inHall(c), sun = o.sun ?? 1, P4 = hallPatch(c);
+  if (c === HOOKCAM && sun === 1) ctx.drawImage(plate('4.19 hall', 2520 * 1.12, 1500 * 1.12, (x) => { x.scale(1.12, 1.12); x.translate(300, 210); hallWalls(x, 586, c, sun); }), -300, -210, 2520, 1500); // nothing in it moves: painted once
+  else hallWalls(ctx, t, c, sun);
+  if (o.onPatch) o.onPatch(ctx, P4);
+  const [kx, ky] = Q(1016, 268);
+  K.clock(ctx, kx, ky, 134 * z, 8, 47, { rim: '#4a5cae', shadow: '#1d2560', sec: ((t % 60) / 60) });
+  K.shaft(ctx, WIN.map(([a, b]) => Q(a, b)), P4, t, 0.95 * sun, { n: 40 });
+}
+function hallWalls(ctx, t, c, sun) {
+  const z = c[2], Q = inHall(c);
   K.cam(ctx, c, () => K.hall(ctx, t, { floor: 872, side: { x: 470, vp: [1060, 500] } }));
   const rq = (x, y, w, h, r) => { const [a, b] = Q(x, y); return rrect(a, b, w * z, h * z, r * z); };
   solid(ctx, rq(1600, 440, 620, 34, 5), { fill: '#8a5a48', light: [-0.6, -0.8], lit: '#e8b58c', litW: 12 * z, shade: '#4a2f45', shadeW: 16 * z });
@@ -1473,10 +1487,6 @@ export function morningHall(ctx, t, c = HOOKCAM, o = {}) {
   glow(ctx, ...Q(222, 430), 620 * z, '#ffd592', 0.2 * sun, { hard: 0.4 });
   K.patch(ctx, P4, 0.92 * sun, { op: 'over', col: '#ffe9b4', cross: 1, gap: 0.022 });
   glow(ctx, (P4[0][0] + P4[2][0]) / 2, (P4[0][1] + P4[2][1]) / 2, 420 * z, '#ffc98a', 0.16 * sun, { hard: 0.4 });
-  if (o.onPatch) o.onPatch(ctx, P4);
-  const [kx, ky] = Q(1016, 268);
-  K.clock(ctx, kx, ky, 134 * z, 8, 47, { rim: '#4a5cae', shadow: '#1d2560', sec: ((t % 60) / 60) });
-  K.shaft(ctx, wq, P4, t, 0.95 * sun, { n: 40 });
 }
 /**
  * The car key from 3.32 on its ring, and beside it your coin. (x, y) = where the fingers hold the ring, s = size, a = swing of the ring.
@@ -1535,13 +1545,8 @@ export function slab(ctx, V, t, o = {}) {
     });
     ctx.fillStyle = grad(ctx, 0, Math.max(-200, hz), 0, Math.max(-200, hz) + 420, rgba('#ffd9a4', 0.6 * (1 - clamp((V.pitch - 0.3) / 0.5))), rgba('#ffd9a4', 0)); ctx.fillRect(-400, -400, 2720, 1500);
   });
-  if (V.pitch < 0.8) fenceShadow(ctx, V);
-  // where the trowel went: wide shallow arcs
-  for (let i = 0; i < 9; i++) {
-    const pts = []; for (let j = 0; j <= 16; j++) { const v = j / 16; pts.push([lerp(-1.9, 2.1, v), 0, 3.0 - i * 0.34 + 0.11 * Math.sin(v * 3.1 + i * 0.9) - 0.06 * v]); }
-    const p = pts.filter((q) => q[0] < smooth && (q[2] > SLAB.joint + 0.03 || q[0] > SLAB.split + 0.03)).map((q) => V.p(...q)).filter((q) => q[3] > 0.08);
-    if (p.length > 2) { line(ctx, p.map((q) => [q[0], q[1] - 2]), '#54488a', 2.4, { a: 0.3 }); line(ctx, p, '#fff0d4', 2, { a: 0.3 }); }
-  }
+  if (V.pitch < 0.8) { fenceShadow(ctx, V); mirror(ctx, V, t, hz); formwork(ctx, V); }
+  swings(ctx, V, smooth);
   // small stones that still stick out, each with a long shadow
   for (let i = 0; i < 230; i++) {
     const X = lerp(-2.4, 2.8, rn(i * 3 + 1)), Z = lerp(-0.4, 3.6, rn(i * 5 + 2)), old = Z < SLAB.joint && X < SLAB.split;
@@ -1591,12 +1596,52 @@ function street(ctx, V, t, hz) {
   }
   box3(ctx, V, [-9, 9, -0.02, 0.09, SLAB.far, SLAB.far + 0.05], { front: '#5a3d58', top: '#ffd8a0' });
 }
+/** The surface is wet: the fence and the evening stand on their heads in it, clearest where we look at it most flatly */
+function mirror(ctx, V, t, hz) {
+  const F = FENCE, top = V.p(V.x, 0, SLAB.far)[1], low = V.p(V.x, -F.h - 0.12, F.z)[1], wet = 0.95 - 0.75 * clamp((V.pitch - 0.2) / 0.42), sx = V.p(V.x + F.sun * 900, V.y, V.z + 900)[0]; // wet = how much of a mirror it is
+  if (low < -10) return;
+  ctx.save(); ctx.beginPath(); ctx.rect(-300, top, 2520, 1700); ctx.clip();
+  ctx.fillStyle = grad(ctx, 0, top, 0, low + 0.55 * (low - top), rgba('#ffbe8c', 0.54 * wet), [0.3, rgba('#ee9c84', 0.34 * wet)], [0.66, rgba('#8a68a6', 0.22 * wet)], rgba('#76599f', 0)); ctx.fillRect(-300, top, 2520, 1700);
+  // the sun lies in the water that stands on the concrete, broken into bars that keep trembling
+  for (let i = 0; i < 17; i++) { const v = i / 16, y = lerp(top + 4, low + 0.9 * (low - top), v ** 1.25), w = lerp(150, 26, v) * (0.7 + 0.5 * rn(i + 900)) * (1 + 0.16 * Math.sin(t * 2.3 + i * 1.9)); fill(ctx, ell(sx + 16 * Math.sin(t * 1.3 + i * 2.4) * v + 24 * (rn(i + 940) - 0.5), y, w, lerp(3.4, 7.5, v)), rgba('#ffd9b4', wet * lerp(0.85, 0.06, v))); }
+  wash(ctx, sx, top, 420, '#ff9a63', 0.5 * wet, { sy: 1.1 }); // more red than gold: gold on this violet turns green
+  const post = grad(ctx, 0, top, 0, low + 6, rgba('#2a1d52', 0.58 * wet), [0.55, rgba('#33245c', 0.34 * wet)], rgba('#3a2a66', 0.02));
+  for (const y of [0.26, 0.74]) face(ctx, V, [[-9, -y, F.z], [9, -y, F.z], [9, -y - 0.09, F.z], [-9, -y - 0.09, F.z]], rgba('#2a1d52', 0.3 * wet * (1 - y)));
+  for (let i = -26; i <= 27; i++) { const X = i * F.step, h = F.h + 0.03 * Math.sin(i * 2.3), p = V.p(X, 0, F.z)[0]; if (p < -340 || p > 2260) continue; const near = clamp(1 - Math.abs(p - sx) / 330); ctx.save(); ctx.globalAlpha *= 1 - 0.55 * near; fill(ctx, poly([[X - F.w, 0], [X - F.w, -h], [X, -h - 0.12], [X + F.w, -h], [X + F.w, 0]].map(([a, y]) => V.p(a, y, F.z))), post); ctx.restore(); }
+  ctx.restore();
+}
+/** The boards that hold the wet concrete, with their pegs, and the earth behind them: this is a sheet, and it is empty */
+const FORM = { l: -2.45, r: 2.75, h: 0.12, b: 0.07 };
+function formwork(ctx, V) {
+  const { l, r, h, b } = FORM, far = SLAB.far;
+  for (const [X, side] of [[l, -1], [r, 1]]) {
+    const out = X + side * b;
+    face(ctx, V, [[out, 0, V.z - 1], [out + side * 9, 0, V.z - 1], [out + side * 9, 0, far + 0.7], [out, 0, far + 0.7]], [[out, 0, 1], [out + side * 3, 0, far], '#33265a', '#4a3364']);
+    for (let i = 0; i < 6; i++) { const z = 0.8 + i * 0.75; box3(ctx, V, side < 0 ? [out - 0.07, out, 0, h + 0.09, z, z + 0.07] : [out, out + 0.07, 0, h + 0.09, z, z + 0.07], { front: '#4a3058', top: '#ffd8a0', left: '#7a4a58', right: '#7a4a58' }); }
+    face(ctx, V, [[X, 0, V.z - 1], [X, 0, far], [X, h, far], [X, h, V.z - 1]], side < 0 ? '#3b2752' : [[X, 0, 0], [X, 0, far], '#7d4c5a', '#e79a72']);
+    face(ctx, V, [[X, h, V.z - 1], [X, h, far], [out, h, far], [out, h, V.z - 1]], side < 0 ? '#ffdca6' : '#f6c48e');
+    face(ctx, V, [[X, 0, V.z - 1], [X, 0, far], [X, -h, far], [X, -h, V.z - 1]], rgba(side < 0 ? '#2a1d52' : '#d88c70', 0.42)); // and its picture in the wet
+  }
+}
+/** Where the steel float went: one swing beside the other, like scales. Never a straight line, or it is a floor of boards */
+function swings(ctx, V, smooth) {
+  const a = lerp(0.27, 0.12, clamp((V.pitch - 0.2) / 0.4));
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 8; c++) {
+    const X = -2.6 + c * 0.78 + (r % 2 ? 0.39 : 0), Z = 0.72 + r * 0.56, tilt = 0.5 * (rn(r * 13 + c) - 0.5); if (X > smooth) continue;
+    for (let k = 0; k < 4; k++) {
+      const R = 0.52 - 0.105 * k + 0.02 * rn(r * 7 + c * 3 + k), pts = [];
+      for (let j = 0; j <= 14; j++) { const w = tilt + Math.PI * (0.1 + 0.8 * j / 14), x = X + R * Math.cos(w), z = Z + R * 0.82 * Math.sin(w); if (z > SLAB.far - 0.04 || x < FORM.l + 0.03 || x > FORM.r - 0.03 || (z < SLAB.joint + 0.03 && x < SLAB.split + 0.03)) continue; const p = V.p(x, 0, z); if (p[3] > 0.12) pts.push(p); }
+      if (pts.length < 4 || pts.every((p) => p[1] < -30 || p[1] > 1110)) continue;
+      line(ctx, pts.map((p) => [p[0], p[1] - 1.8]), '#4a3f86', 2.2, { a: a * 0.8 }); line(ctx, pts, '#fff0d4', 1.8, { a });
+    }
+  }
+}
 /** The bars of shadow the fence throws over the ground */
 function fenceShadow(ctx, V) {
-  const F = FENCE, len = 3.1;
+  const F = FENCE, len = 2.4;
   for (let i = -26; i <= 27; i++) {
     const X = i * F.step, at = (w, l) => [X + w - F.sun * l, 0, F.z - l], a = V.p(...at(0, 0)), b = V.p(...at(0, len)); if ((a[0] < -200 && b[0] < -200) || (a[0] > 2100 && b[0] > 2100)) continue;
-    face(ctx, V, [at(-F.w, 0), at(F.w, 0), at(F.w * 1.25, len), at(-F.w * 1.25, len)], [at(0, 0), at(0, len), rgba('#2c2264', 0.72), rgba('#2c2264', 0.42), rgba('#2c2264', 0)]);
+    face(ctx, V, [at(-F.w, 0), at(F.w, 0), at(F.w * 1.25, len), at(-F.w * 1.25, len)], [at(0, 0), at(0, len), rgba('#2c2264', 0.34), rgba('#2c2264', 0.2), rgba('#2c2264', 0)]);
   }
 }
 /** The name that has been hard for a long time: units of the surface */
@@ -1965,7 +2010,8 @@ export function hangingLamp(ctx, x, y, w, foot, a) {
   ctx.save(); ctx.globalAlpha *= a;
   const [fx, fy, fr] = foot, cone = poly([[x - w * 0.46, y], [x + w * 0.46, y], [fx + fr, fy], [fx - fr, fy]]);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; clipTo(ctx, cone, () => { ctx.fillStyle = grad(ctx, 0, y, 0, fy, rgba('#ffb878', 0.5), [0.5, rgba('#d9807a', 0.22)], rgba('#8a5aa0', 0.1)); ctx.fillRect(fx - fr, y, 2 * fr, fy - y); }); ctx.restore();
-  clipTo(ctx, cone, () => { speckR(ctx, x, y, 30, (fy - y) * 1.1, '#ffd9a6', 0.42); });
+  // the grain of the light is painted once and grows with the lamp: worked out anew in every picture it takes longer than all the rest
+  const k = (fy - y) * 1.1 / 860; clipTo(ctx, cone, () => { ctx.drawImage(plate('4.30 cone', 1740, 880, (c) => { c.translate(870, 6); speckR(c, 0, 0, 30, 860, '#ffd9a6', 0.42); }), x - 870 * k, y - 6 * k, 1740 * k, 880 * k); });
   line(ctx, [[x, -400], [x, y - w * 0.36]], '#0a0b30', 9);
   const shade = blob([[x - w * 0.12, y - w * 0.4, 1], [x + w * 0.12, y - w * 0.4, 1], [x + w * 0.2, y - w * 0.26], [x + w * 0.5, y, 1], [x - w * 0.5, y, 1], [x - w * 0.2, y - w * 0.26]]);
   fill(ctx, shade, '#262a72'); clipTo(ctx, shade, () => speck(ctx, x + w * 0.5, y, x - w * 0.2, y - w * 0.3, '#0c0d38', 0.9));
@@ -1973,10 +2019,38 @@ export function hangingLamp(ctx, x, y, w, foot, a) {
   ctx.restore();
 }
 /** A hand as large as the building, from the side: one finger on the slab, the thumb and the others under it. (x, y) = the middle of the slab's right end, a = how the slab is tipped, thick = its height on the screen, open = 0…1 how far the hand has not closed yet */
-const GIANT = { S: 2.2, skin: { ...K.SKIN.dusk, fill: '#8f6a86', lit: '#ffcf9c', shade: '#3a2862', dark: '#1d1742', line: '#4a3260', nail: '#dcb0a8', nailLit: '#ffeedd', rim: '#ffe3b0' } };
+const GIANT = { S: 3.0, skin: { ...K.SKIN.dusk, fill: '#8f6a86', lit: '#ffcf9c', shade: '#3a2862', dark: '#1d1742', line: '#4a3260', nail: '#dcb0a8', nailLit: '#ffeedd', rim: '#ffe3b0' } };
 export function liftHand(ctx, x, y, a, thick, open = 0) {
   const s = thick / 52, close = -1.0, o = { m: GIANT.skin, sl: K.SLEEVE.night, light: [-0.75, -0.7], sleeveLen: 620, rimA: 0.7 }, at = [x - (88 * Math.cos(a) + 63 * Math.sin(a)) * s, y - (88 * Math.sin(a) - 63 * Math.cos(a)) * s];
   if (open > 0.002) K.hand(ctx, 'pinch', at[0], at[1], s, 0, { ...o, r: a, close: close - 1.1 * open }); else stillHand(ctx, '4.30 giant', 'pinch', at[0], at[1], s, GIANT.S, { ...o, r: a, close });
+}
+/**
+ * A waste-paper basket as large as a house, of wire. (x, y) = the middle of its opening, r = half the width of the opening.
+ * part 'back' = its inside with the paper that is in it already, 'front' = the mesh towards us and the rim, dark against the light that falls in. full 0…1 how high the paper stands
+ */
+const BIN = { R: 420, W: 1000, H: 1000, x: 500, y: 130, ry: 0.215, low: 0.76, deep: 1.95 };
+const binAt = (a, v) => { const k = lerp(1, BIN.low, v); return [BIN.x + BIN.R * k * Math.cos(a), BIN.y + BIN.R * (BIN.ry * k * Math.sin(a) + BIN.deep * v)]; }; // a = round the rim (0 = right, a quarter turn = towards us), v = 0 at the rim … 1 at the bottom
+const arcOf = (a0, a1, v, n = 28) => Array.from({ length: n + 1 }, (_, i) => binAt(lerp(a0, a1, i / n), v));
+const crumpled = (x, X, Y, q, i) => { // a ball of paper: a many-cornered outline with folds
+  const n = 9, out = Array.from({ length: n }, (_, k) => { const a = k / n * TAU + i, d = q * (0.82 + 0.3 * rn(i * 17 + k * 5)); return [X + d * Math.cos(a), Y + d * Math.sin(a) * 0.92]; }), sh = poly(out);
+  fill(x, sh, '#e7c9bb'); clipTo(x, sh, () => { speck(x, X - q, Y - q, X + q * 0.3, Y + q * 0.4, '#fff4da', 0.95); speck(x, X + q, Y + q, X - q * 0.1, Y, '#7a5f96', 0.9); for (let k = 0; k < 4; k++) { const a = rn(i * 5 + k) * TAU, b = a + 1.6 + rn(i + k * 3); line(x, [[X + q * Math.cos(a), Y + q * Math.sin(a)], [X + q * 0.25 * Math.cos(a + 2), Y + q * 0.25 * Math.sin(a + 2)], [X + q * Math.cos(b), Y + q * Math.sin(b)]], '#a487a6', 0.05 * q, { a: 0.7 }); } });
+};
+export function wasteBasket(ctx, x, y, r, part) {
+  const { R, W, H } = BIN, k = r / R, im = plate(`4.30 bin ${part}`, W * 1.3, H * 1.3, (g) => {
+    g.scale(1.3, 1.3); const rim = ell(BIN.x, BIN.y, R, R * BIN.ry);
+    if (part === 'back') {
+      fill(g, rim, grad(g, BIN.x - R, 0, BIN.x + R, 0, '#c08478', [0.35, '#7d5a86'], '#2a2563'));
+      clipTo(g, rim, () => { speck(g, BIN.x - R, BIN.y - 40, BIN.x + 20, BIN.y + 60, '#ffd9a4', 0.8); for (let i = 0; i < 26; i++) { const p = binAt(Math.PI + i / 25 * Math.PI, 0), q = binAt(Math.PI + i / 25 * Math.PI, 0.2); line(g, [p, q], '#2a2360', 3, { a: 0.55 }); } });
+      const body = poly([...arcOf(Math.PI, TAU, 0), ...arcOf(0, Math.PI, 1)]); clipTo(g, body, () => { [...Array(26)].map((_, i) => [lerp(-0.86, 0.86, rn(i * 3 + 2)), rn(i * 7 + 1), i]).sort((a, b) => a[1] - b[1]).forEach(([u, v, i]) => crumpled(g, BIN.x + u * R * 0.92, BIN.y + R * (0.1 + 0.34 * v), R * (0.13 + 0.05 * rn(i)), i + 1)); });
+      line(g, arcOf(Math.PI, TAU, 0), '#1a1a52', 20); line(g, arcOf(Math.PI, TAU, 0).map(([a, b]) => [a, b - 6]), '#ffd6a2', 5, { a: 0.9 });
+      return;
+    }
+    const wall = poly([...arcOf(0, Math.PI, 0), ...arcOf(Math.PI, 0, 1)]);
+    fill(g, wall, grad(g, BIN.x - R, 0, BIN.x + R, 0, rgba('#2b2a72', 0.74), [0.3, rgba('#141545', 0.8)], [0.75, rgba('#0e0f3a', 0.86)], rgba('#25276c', 0.78)));
+    clipTo(g, wall, () => { for (const turn of [-1, 1]) for (let i = -8; i <= 34; i++) { const a0 = i / 26 * Math.PI, pts = arcOf(0, 1, 0, 14).map((_, j) => binAt(a0 + turn * 0.62 * j / 14, j / 14)); const m = a0 + turn * 0.3; line(g, pts, mixc('#5a5cc0', '#ffc998', clamp(Math.abs(Math.cos(m)) ** 3 * 0.8)), 4.6, { a: 0.62 }); } });
+    line(g, arcOf(0, Math.PI, 0), '#15164a', 34); line(g, arcOf(0, Math.PI, 0).map(([a, b]) => [a, b - 9]), '#54509e', 13); line(g, arcOf(0, Math.PI, 0).map(([a, b]) => [a, b - 15]), '#ffe0b0', 5, { a: 0.95 });
+  });
+  ctx.drawImage(im, x - BIN.x * k, y - BIN.y * k, W * k, H * k);
 }
 /** An empty office chair from the side, it faces to the right. (x, y) = the floor under it, k = pixels per metre, a = how it is tipped, flat = 0…1 seen from the side … from above, dark = 0…1 away from the light */
 export function officeChair(ctx, x, y, k, a, flat = 0, dark = 0) {

@@ -492,7 +492,7 @@ export function joints(ctx, C, { x0 = -GAME.x, x1 = GAME.x, z0 = -GAME.z, z1 = G
   ctx.restore();
 }
 /** The glowing block itself: cream with an amber heart, and light round it. (x, y, z) = middle of its foot, tip = how far it leans in the air */
-export function glowBlock(ctx, C, { x, y, z, size = 0.74, tip = 0, on = 1, turn = 0, grow = 1 }) {
+export function glowBlock(ctx, C, { x, y, z, size = 0.74, tip = 0, on = 1, turn = 0, grow = 1, burns = 0 }) {
   const w = size / 2;
   const at = (a, b, c) => {
     const [ca, sa] = [Math.cos(tip), Math.sin(tip)];
@@ -508,10 +508,10 @@ export function glowBlock(ctx, C, { x, y, z, size = 0.74, tip = 0, on = 1, turn 
     shine(ctx, middle[0], middle[1], k * 1.7, '#ffe2a0', 0.7 * on);
   }
   const sides = [
-    [[[-1, 0, 1], [-1, 0, -1], [-1, 1, -1], [-1, 1, 1]], ['#c99a5e', '#fbe6b4']], [[[1, 0, -1], [1, 0, 1], [1, 1, 1], [1, 1, -1]], ['#c99a5e', '#fbe6b4']],
-    [[[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], ['#a97a4a', '#e8c98e']], [[[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], ['#eeddb0', '#fffef4']], [[[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]], ['#e6d3a2', '#fff9e2']],
+    [[[-1, 0, 1], [-1, 0, -1], [-1, 1, -1], [-1, 1, 1]], ['#c99a5e', '#fbe6b4', '#ffeaa2']], [[[1, 0, -1], [1, 0, 1], [1, 1, 1], [1, 1, -1]], ['#c99a5e', '#fbe6b4', '#ffeaa2']],
+    [[[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], ['#a97a4a', '#e8c98e', '#e8a23c']], [[[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], ['#eeddb0', '#fffef4', '#fffdf2']], [[[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]], ['#e6d3a2', '#fff9e2', '#fff3c4']],
   ];
-  for (const [corners, [off, lit]] of sides) {
+  for (const [corners, [off, lit, hot]] of sides) {
     const p = corners.map((c) => C.p(...corner(...c)));
     let turned = 0;
     p.forEach((one, i) => {
@@ -519,13 +519,20 @@ export function glowBlock(ctx, C, { x, y, z, size = 0.74, tip = 0, on = 1, turn 
       turned += one[0] * next[1] - next[0] * one[1];
     });
     if (turned >= 0) continue; // the corners run the other way round: we look at the back of this side
-    fill(ctx, poly(p), mixc(off, lit, on));
+    fill(ctx, poly(p), burns > 0 ? mixc(mixc(off, lit, on), hot, burns) : mixc(off, lit, on));
+    // burns 0…1: it is where it belongs and is a lamp itself now, white-hot above, amber at the foot
+    if (burns > 0 && k > 40 && corners[0][1] !== corners[2][1]) {
+      const [low, high] = [midway(p[0], p[1]), midway(p[2], p[3])];
+      clipTo(ctx, poly(p), () => fade(ctx, low[0], low[1], lerp(low[0], high[0], 0.92), lerp(low[1], high[1], 0.92), '#ff9d2e', 0.66 * burns, 2 * k));
+      line(ctx, p, '#fffbe2', 0.022 * k, { close: true, a: 0.8 * burns, join: 'round' });
+    }
   }
   const front = [[-1, 0, -1], [1, 0, -1], [1, 1, -1], [-1, 1, -1]].map((c) => C.p(...corner(...c)));
-  const heart = [(front[0][0] + front[2][0]) / 2, (front[0][1] + front[2][1]) / 2];
+  // flat on its front: seen from the side it gets as narrow as the front itself
+  const heart = poly(Array.from({ length: 30 }, (_, i) => C.p(...at(0.46 * w * Math.cos((i / 30) * TAU), size * grow * 0.5 + 0.46 * w * Math.sin((i / 30) * TAU), -w)).slice(0, 2)));
   const r = k * 0.23;
   if (r > 2 && grow > 0.8) {
-    solid(ctx, circ(heart[0], heart[1], r), { fill: mixc('#b9762f', '#f6a92f', on), light: [-0.6, -0.8], lit: '#fff0b4', litW: r * 0.8, shade: '#b5651f', shadeW: r * 0.7 });
+    solid(ctx, heart, { fill: mixc('#b9762f', '#f6a92f', on), light: [-0.6, -0.8], lit: '#fff0b4', litW: r * 0.8, shade: '#b5651f', shadeW: r * 0.7 });
     line(ctx, [front[3], front[2]], '#fffef4', Math.max(1, k * 0.03), { a: 0.9 });
   }
 }
@@ -712,13 +719,19 @@ export function turnBoard(ctx, C, { x, z, y, w, h, turn, words }, lamp) {
   });
   // the lamp: what it does not reach sinks into the blue of the night
   const light = corners.map((p) => Math.min(1, arrives(lamp, ...p, ...normal) * 1.9));
-  const [most, least] = [Math.max(...light), Math.min(...light)];
-  const [bright, dim] = [C.p(...corners[light.indexOf(most)]), C.p(...corners[light.indexOf(least)])];
+  const most = Math.max(...light);
   clipTo(ctx, face, () => {
     fill(ctx, face, rgba('#1a1c58', 0.9 * (1 - most)));
-    // always the same grain, only more or less of it: a grain that changes its size would twitch
-    ctx.globalAlpha *= clamp(1.05 * (most - least) + 0.2);
-    speck(ctx, dim[0], dim[1], lerp(dim[0], bright[0], 0.95), lerp(dim[1], bright[1], 0.95), '#2a2562', 0.72, { soft: 0.3, grain: 0.6 });
+    // every corner has its own shade, always the same grain, only more or less of it: when the lamp wanders the dark wanders with it and nothing jumps
+    corners.forEach((corner, i) => {
+      const dark = clamp(0.9 * (most - light[i]) + 0.04);
+      if (dark < 0.02) return;
+      const [from, to] = [C.p(...corner), C.p(...corners[(i + 2) % 4])];
+      ctx.save();
+      ctx.globalAlpha *= dark;
+      speck(ctx, from[0], from[1], lerp(from[0], to[0], 0.85), lerp(from[1], to[1], 0.85), '#2a2562', 0.72, { soft: 0.3, grain: 0.6 });
+      ctx.restore();
+    });
   });
 }
 
@@ -1860,17 +1873,43 @@ export function asleep(ctx, C, t, { turned = 0, breath: b = 0, part, full = 0 })
     // it hangs out of the bed; when you turn over it is lifted across you
     const arc = Math.sin(Math.PI * turned);
     const swing = 0.012 * sway(t, 3, 0.8) * (1 - turned);
-    const shoulder = [0.47, y + lerp(0.07, 0.24, turned) + 0.01 * b, lerp(ROOM12.you - 0.19, ROOM12.you - 0.04, turned)];
-    const elbow = [lerp(0.43, 0.3, turned), y + lerp(-0.02, 0.2, turned) + 0.16 * arc, lerp(-0.01, ROOM12.you + 0.1, turned)];
-    const hand = [lerp(0.47, 0.42, turned) + swing, lerp(0.38, y + 0.1, turned) + 0.3 * arc, lerp(-0.075, ROOM12.you + 0.3, turned)];
-    if (turned > 0.8) return;
+    // on the far side it sinks down in front of your chest, until your back hides it
+    const sinks = E.sio(seg(turned, 0.55, 0.99));
+    const into = (from, to) => from.map((v, i) => lerp(v, to[i], sinks));
+    const shoulder = into([0.47, y + lerp(0.07, 0.24, turned) + 0.01 * b, lerp(ROOM12.you - 0.19, ROOM12.you - 0.04, turned)], [0.46, y + 0.1, ROOM12.you]);
+    const elbow = into([lerp(0.43, 0.3, turned), y + lerp(-0.02, 0.2, turned) + 0.16 * arc, lerp(-0.01, ROOM12.you + 0.1, turned)], [0.42, y + 0.08, ROOM12.you + 0.03]);
+    const hand = into([lerp(0.47, 0.42, turned) + swing, lerp(0.44, y + 0.1, turned) + 0.3 * arc, lerp(-0.075, ROOM12.you + 0.3, turned)], [0.47, y + 0.07, ROOM12.you + 0.05]);
+    if (sinks >= 1) return;
+    const [hx, hy, hk] = at(hand);
+    const [ex, ey, ek] = at(elbow);
+    const [sx, sy] = at(shoulder);
     {
-      const [hx, hy, hk] = at(hand);
-      const [ex, ey] = at(elbow);
+      // the hand hangs loose: the thumb behind, four fingers a little bent
       const a = Math.atan2(hy - ey, hx - ex);
-      solid(ctx, blob(xf([[-2, -2.2], [2.6, -2.6], [6.4, -1.9], [8.4, 0.2], [6.2, 1.7], [1.2, 2.4], [-2, 2]], { x: hx, y: hy, s: hk * 0.0125, r: a }), 1), { fill: YOU.skin.fill, light: [-0.7, -0.75], lit: YOU.skin.lit, litW: 0.02 * hk, shade: YOU.skin.shade, shadeW: 0.03 * hk });
+      const own = (points) => xf(points, { x: hx, y: hy, s: hk * 0.0132, r: a });
+      const skin = (shape, w = 1) => solid(ctx, shape, { fill: YOU.skin.fill, light: [-0.7, -0.75], lit: YOU.skin.lit, litW: 0.013 * w * hk, shade: YOU.skin.shade, shadeW: 0.018 * w * hk });
+      const finger = (points, r) => skin(roundLimb(own(points), points.map((_, i) => r * hk * 0.0132 * (1 - 0.13 * i))), 0.7);
+      finger([[1.2, 1.5], [4.2, 3.7], [6.9, 4.1]], 1.0);
+      finger([[5.0, 1.75], [7.7, 2.2], [9.5, 1.5]], 0.86);
+      finger([[5.4, 0.55], [8.7, 0.9], [10.8, 0.15]], 0.92);
+      skin(blob(own([[-2, -1.9], [1.6, -2.5], [4.7, -2.5], [6.3, -1.4], [6.4, 1.1], [4.6, 2.3], [1.4, 2.2], [-2, 1.9]]), 0.9), 1.5);
+      finger([[5.3, -0.6], [8.9, -0.5], [11.1, -1.1]], 0.95);
+      finger([[4.8, -1.75], [8.0, -2.0], [9.8, -2.3]], 0.88);
     }
-    bone([shoulder, elbow, elbow.map((v, i) => lerp(v, hand[i], 0.92))], [0.074, 0.062, 0.05], YOU.coat, 0.04, { capB: 0.35 });
+    bone([shoulder, elbow, elbow.map((v, i) => lerp(v, hand[i], 0.86))], [0.076, 0.061, 0.047], YOU.coat, 0.04, { capB: 0.35 });
+    // the cuff, and the folds in the bend of the arm
+    bone([elbow.map((v, i) => lerp(v, hand[i], 0.82)), elbow.map((v, i) => lerp(v, hand[i], 0.95))], [0.053, 0.056], YOU.coat, 0.03, { capA: 0.3, capB: 0.35 });
+    {
+      const [toS, toH] = [Math.atan2(sy - ey, sx - ex), Math.atan2(hy - ey, hx - ex)];
+      const [mx, my] = [Math.cos(toS) + Math.cos(toH), Math.sin(toS) + Math.sin(toH)];
+      const bend = clamp(Math.hypot(mx, my));
+      const inner = Math.atan2(my, mx);
+      const r = 0.061 * ek;
+      const [c, s] = [Math.cos(inner), Math.sin(inner)];
+      // out of the crease they run into the sleeve, side by side, and get thinner
+      const spot = (along, deep) => [ex + c * r * (0.98 - deep) - s * r * along, ey + s * r * (0.98 - deep) + c * r * along];
+      for (const [a0, a1, long] of [[-0.4, -1.0, 0.62], [-0.05, -0.12, 0.95], [0.32, 0.9, 0.6]]) fill(ctx, poly([spot(a0 - 0.055, -0.02), spot(lerp(a0, a1, 0.55) - 0.05, long * 0.6), spot(a1, long), spot(lerp(a0, a1, 0.45) + 0.05, long * 0.5), spot(a0 + 0.055, -0.02)]), rgba('#c8791d', 0.9 * bend));
+    }
     return;
   }
   // the head: a ball with a hairline. It rolls from looking up to looking at the wall
@@ -1978,9 +2017,10 @@ export function riemannBead(ctx, x, y, r, lit = 1) {
 /**
  * The string of beads up to the star. S as in onRiemannString.
  * drawn 0…1 = how far it already hangs down from the star · lit(i) → 0…1 for bead i · glow 0…1 = light in the string itself, up to the height `upTo` ·
- * tail = how far it goes on below the first bead (in heights) · skip(i) = this bead is not on the string yet
+ * tail = how far it goes on below the first bead (in heights) · skip(i) = this bead is not on the string yet ·
+ * soft = for a string close to the lens: a halo without steps, and the light begins at the height `low` and runs from there in both directions
  */
-export function riemannString(ctx, S, t, { drawn = 1, lit = () => 1, glow: g = 1, upTo = 1e9, tail = 0, beads = RIEMANN_ZEROS.length, skip = () => false, width = 0.16 } = {}) {
+export function riemannString(ctx, S, t, { drawn = 1, lit = () => 1, glow: g = 1, upTo = 1e9, tail = 0, beads = RIEMANN_ZEROS.length, skip = () => false, width = 0.16, soft: gentle = false, low: lowest = null } = {}) {
   if (drawn <= 0) return;
   const [nx, ny] = (([dx, dy]) => [-dy / Math.hypot(dx, dy), dx / Math.hypot(dx, dy)])([S.to[0] - S.from[0], S.to[1] - S.from[1]]);
   const low = onRiemannString(S, RIEMANN_ZEROS[0] - tail);
@@ -1994,9 +2034,18 @@ export function riemannString(ctx, S, t, { drawn = 1, lit = () => 1, glow: g = 1
     const head = upTo > 1e8 ? star : onRiemannString(S, upTo);
     ctx.save();
     ctx.globalAlpha *= g;
-    for (const [wide, a] of [[9, 0.05], [6, 0.08], [3.6, 0.13], [2.1, 0.2]]) fill(ctx, wedge(near, head, w * wide), rgba('#ffa83a', a));
-    fill(ctx, wedge(near, head, w * 1.25), '#ffe3a2');
-    fill(ctx, wedge(near, head, w * 0.55), '#fffbe8');
+    const first = lowest === null ? near : onRiemannString(S, Math.max(lowest, RIEMANN_ZEROS[0] - tail));
+    if (gentle) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const open = lowest !== null && lowest > RIEMANN_ZEROS[0] - tail;   // while it runs down, the halo ends in a point and not in an edge
+      for (let i = 0; i < 14; i++) fill(ctx, wedge(open ? onRiemannString(S, Math.min(RIEMANN_ZEROS[0], lowest + 0.16 * i)) : first, head, w * (1.4 + 11 * ((i + 1) / 14) ** 1.7)), rgba('#ff9c34', 0.062 * (1 - 0.72 * (i / 14))));
+      // where the light has got to, it glows round
+      for (const [p, there] of [[first, lowest === null || lowest <= RIEMANN_ZEROS[0] - tail], [head, upTo > 1e8]]) if (!there) shine(ctx, p[0], p[1], Math.max(8, w * 15 * p[2]), '#ffb450', 0.9);
+      ctx.restore();
+    } else for (const [wide, a] of [[9, 0.05], [6, 0.08], [3.6, 0.13], [2.1, 0.2]]) fill(ctx, wedge(first, head, w * wide), rgba('#ffa83a', a));
+    fill(ctx, wedge(first, head, w * 1.25), '#ffe3a2');
+    fill(ctx, wedge(first, head, w * 0.55), '#fffbe8');
     // light that keeps running up the string
     for (let n = 0; n < 3; n++) {
       const u = (t * 0.55 + n / 3) % 1;
@@ -2940,27 +2989,31 @@ export function dayBeam(ctx, C, { x0, x1, high = 7.5, a = 1, low = 0 }) {
   }
   ctx.restore();
 }
-/** Outline of somebody in a coat who stands upright, as [half width, height] in parts of his height, with round shoulders and a round head */
-const UPRIGHT = [[0.05, 0], [0.075, 0.03], [0.082, 0.27], [0.175, 0.29], [0.16, 0.45], [0.142, 0.62], [0.135, 0.72], [0.118, 0.785], [0.085, 0.818], [0.052, 0.836], [0.05, 0.86]];
-const STANDS = (() => {
-  const right = [];
-  for (let i = 1; i < UPRIGHT.length; i++) for (let k = 0; k < 4; k++) right.push([0, 1].map((axis) => lerp(UPRIGHT[i - 1][axis], UPRIGHT[i][axis], k / 4)));
-  for (let k = 0; k <= 14; k++) {
-    const angle = lerp(-0.92, Math.PI / 2, k / 14);
-    right.push([0.083 * Math.cos(angle), 0.925 + 0.078 * Math.sin(angle)]);
-  }
-  return [...right, ...right.map(([w, y]) => [-w, y]).reverse()];
-})();
-/** The shadow somebody throws over the ground and up on the wall z = 0. across = how far the light drifts to the side per metre, down = how far it falls */
-export function wallShadow(ctx, C, { x, z, tall, across = 0.3, down = 0.4, col = '#4a2050', a = 0.6 }) {
+/** Half as wide as somebody in a coat stands on the ground, up to his knees: [half width, height] in parts of his height */
+const LEGLINE = [[0.07, 0], [0.085, 0.06], [0.088, 0.24], [0.16, 0.27], [0.155, 0.4]];
+const legWide = (h) => { let i = 1; while (i < LEGLINE.length - 1 && h > LEGLINE[i][1]) i++; const [[w0, h0], [w1, h1]] = [LEGLINE[i - 1], LEGLINE[i]]; return lerp(w0, w1, clamp((h - h0) / (h1 - h0))); };
+/**
+ * The shadow somebody throws over the ground and up on the wall z = 0. across = how far the light drifts to the side per metre, down = how far it falls ·
+ * draw(ctx, x, y, high) paints the person himself: on the wall one sees who it is · n = which of the people (0 … 2)
+ */
+export function wallShadow(ctx, C, n, { x, z, tall, across = 0.3, down = 0.4, col = '#4a2050', a = 0.6 }, draw) {
   if (a <= 0) return;
-  const points = STANDS.map(([w, h]) => {
-    const [X, Y] = [x + w * tall, h * tall];
-    const s = Math.min(-z, Y / down);
-    return C.p(X + across * s, Y - down * s, z + s);
-  });
-  if (points.some((p) => p[3] < C.closest)) return;
-  fill(ctx, poly(points), rgba(col, a));
+  // over the ground: his feet and the hem of his coat, drawn long
+  const high = Math.min(1, (-z * down) / tall);
+  const steps = Array.from({ length: 9 }, (_, i) => (i / 8) * high);
+  const side = (dir) => steps.map((h) => { const s = (h * tall) / down; return C.p(x + dir * legWide(h) * tall + across * s, 0, z + s); });
+  const ground = [...side(1), ...side(-1).reverse()];
+  if (ground.some((p) => p[3] < C.closest)) return;
+  // up on the wall: he himself, cut off where the ground begins
+  const X = x - across * z;
+  const [px, py, k] = C.p(X, down * z, 0);
+  const wall = C.face([[X - 1.6, 0, 0], [X + 1.6, 0, 0], [X + 1.6, 2.6, 0], [X - 1.6, 2.6, 0]]);
+  ctx.save();
+  ctx.globalAlpha *= a;
+  fill(ctx, poly(ground), col);
+  const size = tall * k;
+  if (wall.length > 2) clipTo(ctx, poly(wall), () => shaded(ctx, n + 3, [px - 0.7 * size, py - 1.16 * size, 1.4 * size, 1.2 * size], 1, (own) => draw(own, px, py, size), col));
+  ctx.restore();
 }
 /** Like inNight, but for up to four people in one picture, and sharp up to 900 px: draw(ctx), then darkened by dark 0…1 */
 const SHADEDPX = 900;
@@ -3169,19 +3222,46 @@ const cutFront = (corners, z) => corners.flatMap((a, i) => {
 });
 
 /**
- * The town. front = how near the light has come, in metres before the lens: everything further away stands in it (0 = all, 2000 = still night) ·
- * spark = [x, y, z, strength]: the golden line that flies over the roofs and lights the ridges below it
+ * The writing in the light: the same lines of code as on the wall (2.19). They lie across a roof and run on towards us with the light.
+ * place(u, z) → a corner in space or on the screen, u = 0 … 1 from the left edge of the roof to its right one · wide = metres across · column = which part of the code
+ * front = how far the writing has come (everything further away is written), run = metres it has run · add(corners) takes one word
  */
-export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
+function writingOn(place, { wide, z0, z1, column, pitch = 1.2, thick = 0.42 }, { front, run }, add) {
+  const unit = wide / 1560;
+  const last = Math.floor((z1 + run) / pitch);
+  for (let n = Math.ceil((Math.max(z0, front) - thick / 2 + run) / pitch); n <= last; n++) {
+    const z = n * pitch - run;
+    const words = LINE(column, -n);
+    if (!words) continue;
+    const written = 120 + 1500 * clamp((z - front) / (3 + 0.2 * z));   // every line is written from left to right as the light brings it
+    const [a, b] = [Math.max(z0, z - thick / 2), Math.min(z1, z + thick / 2)];
+    if (b <= a) continue;
+    for (const [x, long] of words) {
+      const [from, to] = [x * unit / wide, Math.min(x + long, written, 1500) * unit / wide];
+      if (to > from) add([place(from, a), place(to, a), place(to, b), place(from, b)]);
+    }
+  }
+}
+
+/**
+ * The town. front = how near the light has come, in metres before the lens: everything further away stands in it (0 = all, 2000 = still night) ·
+ * spark = [x, y, z, strength]: the golden line that flies over the roofs and lights the ridges below it ·
+ * writing = { front, run }: up to where there is writing in the light, and how many metres it has run on
+ */
+export function town(ctx, C, { front = 0, t = 0, spark = null, writing = null } = {}) {
   const { near, far } = townRows();
   const at = ([x, y, z]) => C.p(x, y, z);
   const { closest } = C;
   const lits = (z) => clamp((z + 8 - front) / 6 + 0.5);
+  const crest = (z) => (front > 7 && front < 1200 ? Math.exp(-(((z - front) / (5 + 0.22 * front)) ** 2)) : 0);   // where the light arrives it is brightest
+  const wrote = (z) => (writing ? clamp((z - writing.front) / (4 + 0.2 * z)) : 0);
+  const seen = (p) => p.some((q) => q[1] < H + 60) && p.some((q) => q[1] > -60) && p.some((q) => q[0] > -60) && p.some((q) => q[0] < W + 60);   // when the lens runs into the star, the roofs leave the picture
   /** Many outlines in one go */
   const path = () => {
     const shapes = [];
     return {
-      add: (corners) => { const p = C.face(corners); if (p.length > 2) shapes.push(p); },
+      add: (corners) => { const p = C.face(corners); if (p.length > 2 && seen(p)) shapes.push(p); },
+      put: (p) => { shapes.push(p); },
       fill: (col, a = 1) => {
         if (!shapes.length || a <= 0) return;
         ctx.save();
@@ -3197,7 +3277,7 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
   const strokes = () => {
     const lines = [];
     return {
-      add: (points) => { const p = points.map(at); if (p.every((q) => q[3] > closest)) lines.push(p); },
+      add: (points) => { const p = points.map(at); if (p.every((q) => q[3] > closest) && seen(p)) lines.push(p); },
       stroke: (col, w, a = 1) => {
         if (!lines.length || a <= 0) return;
         ctx.save();
@@ -3212,14 +3292,16 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
       },
     };
   };
+  // asleep: a blue night in which one can make out every roof. As soon as the star lights a roof, everything round it turns darker
   const night = (z) => {
     const [light, air] = [lits(z), clamp((z - 60) / 900) ** 0.7];
     return {
       light, air,
-      wall: mixc(mixc('#04061c', '#0a0e33', clamp(air * 1.6)), '#3a2f52', air * 0.55 * light),
-      slope: mixc(mixc('#080b28', '#0f1446', clamp(air * 2)), '#5b4560', air * 0.5 * light),
-      rim: mixc('#222b62', '#fff3cc', light),
-      edge: (light > 0 ? 0.35 + 0.65 * light : 0.42) * (1 - 0.35 * air * light),
+      wall: mixc(mixc('#060929', '#10174f', clamp(air * 1.6)), mixc(mixc('#04061c', '#0a0e33', clamp(air * 1.6)), '#3a2f52', air * 0.55), light),
+      slope: mixc(mixc('#0f1852', '#192468', clamp(air * 2)), mixc(mixc('#080b28', '#0f1446', clamp(air * 2)), '#5b4560', air * 0.5), light),
+      cast: mixc(mixc('#080b28', '#0f1446', clamp(air * 2)), '#5b4560', air * 0.5 * light),
+      rim: mixc('#5a72cc', '#fff3cc', light),
+      edge: lerp(0.6, 1 - 0.35 * air, light),
     };
   };
   const sparkOn = (h) => (spark ? spark[3] * Math.exp(-((Math.hypot((h.x0 + h.x1) / 2 - spark[0], h.z0 - spark[2]) / (24 + 0.1 * h.z0)) ** 2)) : 0);
@@ -3239,6 +3321,7 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
     const [walls, dark, pots, tops, rims] = [path(), path(), path(), path(), strokes()];
     const bright = Array.from({ length: 5 }, path);
     const gold = [];
+    const [page, glows, words] = [wrote(z), crest(z), path()];
     for (const h of houses) {
       const { x0, x1, z0, z1, wall: eaves, roof, kind } = h;
       const [m, top, mz, foot] = [(x0 + x1) / 2, eaves + roof, (z0 + z1) / 2, eaves - 9];   // further down the next row hides it
@@ -3250,8 +3333,15 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
           const x = side < 0 ? x0 : x1;
           if ((C.at[0] - m) * side <= -(C.at[1] - top) * 1.4) continue;
           const plane = [[x, eaves, z0], [m, top, z0], [m, top, z1], [x, eaves, z1]];
-          if (side === toStar && light > 0) bright[Math.min(4, Math.floor(5 * clamp((0.34 + 0.62 * h.tone) * aside(m, z))))].add(plane);
-          else dark.add(plane);
+          if (side === toStar && light > 0) {
+            bright[Math.min(4, Math.floor(5 * clamp((0.34 + 0.62 * h.tone) * aside(m, z))))].add(plane);
+            if (page > 0 && z < 470) {
+              const [a, b, c, d] = (side < 0 ? plane : [plane[1], plane[0], plane[3], plane[2]]).map(at);
+              const on = (u, zz) => { const v = (zz - z0) / (z1 - z0); return [0, 1].map((i) => lerp(lerp(a[i], b[i], u), lerp(d[i], c[i], u), v)); };
+              const pitch = Math.max(1.5, z / 78);
+              writingOn(on, { wide: Math.hypot(m - x, roof), z0, z1, column: Math.round(7 * m + z), pitch, thick: 0.42 * pitch }, writing, words.put);
+            }
+          } else dark.add(plane);
         }
         rims.add(kind === 'steps' ? stepsOf(h) : [[x0, eaves, z0], [m, top, z0], [x1, eaves, z0]]);
         walls.add(kind === 'steps' ? [[x0, foot, z0], [x1, foot, z0], ...stepsOf(h)] : [[x0, foot, z0], [x1, foot, z0], [x1, eaves, z0], [m, top, z0], [x0, eaves, z0]]);
@@ -3273,7 +3363,8 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
       if (warm > 0.04) gold.push([kind === 'eaves' ? [[x0, top, mz], [x1, top, mz]] : [[x0, eaves, z0], [m, top, z0], [x1, eaves, z0]], warm]);
     }
     dark.fill(slope);
-    bright.forEach((one, i) => { if (light < 1) one.fill(slope); one.fill(mixc(starGold(0.42 + 0.13 * i), '#c39a86', air * 0.45), light); });
+    bright.forEach((one, i) => { if (light < 1) one.fill(slope); one.fill(mixc(starGold((0.42 + 0.13 * i) * (1 - (z < 470 ? 0.4 : 0.2) * page) + 0.3 * glows), '#c39a86', air * 0.45), light); });
+    words.fill('#fff3c6', 0.95 * light * (1 - 0.35 * air));
     tops.fill(mixc('#12184a', '#ffeebc', light));
     pots.fill(wall);
     walls.fill(wall);
@@ -3289,9 +3380,9 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
     const zz = Math.max(z0, C.at[2] + 1);
     const [left, right, k] = [C.p(x0, eaves, zz)[0], C.p(x1, eaves, zz)[0], C.p(m, eaves, zz)[2]];
     if (right < -420 || left > W + 420) continue;
-    const { light, air, wall, slope, rim, edge } = night(z0);
-    const face = (corners, col) => { const p = C.face(corners); if (p.length > 2) fill(ctx, poly(p), col); return p; };
-    const lane = (points, col, w, a = 1) => { const p = points.map(at); if (a > 0 && p.every((q) => q[3] > closest)) line(ctx, p, col, w, { a, cap: 'butt' }); };
+    const { light, air, wall, slope, cast: shade, rim, edge } = night(z0);
+    const face = (corners, col) => { const p = C.face(corners); if (p.length < 3 || !seen(p)) return []; fill(ctx, poly(p), col); return p; };
+    const lane = (points, col, w, a = 1) => { const p = points.map(at); if (a > 0 && p.every((q) => q[3] > closest) && seen(p)) line(ctx, p, col, w, { a, cap: 'butt' }); };
     if (kind !== 'flat') {
       const turned = mixc(wall, '#1a1a4a', 0.2 + 0.15 * light);
       if (C.at[0] < x0) face([[x0, 0, z0], [x0, eaves, z0], [x0, eaves, z1], [x0, 0, z1]], turned);
@@ -3303,29 +3394,44 @@ export function town(ctx, C, { front = 0, t = 0, spark = null } = {}) {
       if (plane.above(C.at) <= 0) continue;
       const { corners } = plane;
       const whole = face(corners, slope);
+      if (whole.length > 2 && light < 1) {
+        // asleep: the ridge catches a little of the sky, so that every roof has a form
+        const [a, b] = kind === 'flat' ? [C.p(m, eaves, z1), C.p(m, eaves, Math.max(z0, C.at[2] + 6))] : [at(corners[2]), at(corners[1])];
+        fill(ctx, poly(whole), grad(ctx, a[0], a[1], b[0], b[1], rgba('#3247a4', 0.6 * (1 - light)), [0.5, rgba('#22328a', 0.32 * (1 - light))], [1, rgba('#141f64', 0)]));
+      }
       if (kind === 'flat' && light < 1) lane([[x0, eaves, Math.max(z0, C.at[2] + 1.5)], [x0, eaves, z1], [x1, eaves, z1], [x1, eaves, Math.max(z0, C.at[2] + 1.5)]], mixc('#222b62', '#fff3cc', light), 0.06 * k, 0.6);
       if (front >= z1 || whole.length < 3) continue;
       const open = C.face(front > z0 ? cutFront(corners, front) : corners);
       if (open.length < 3) continue;
       const flat = kind === 'flat';
-      const v = plane.light * aside(m, z0 + 40);
-      if (flat) flatRoof(ctx, C, h, open, front);
+      const page = wrote((z0 + z1) / 2);
+      const full = plane.light * aside(m, z0 + 40);
+      const v = full * (1 - 0.46 * page) + 0.25 * crest((z0 + z1) / 2);
+      const words = path();
+      if (flat) flatRoof(ctx, C, h, open, front, writing);
       else {
         const [a, b] = [at(corners[2]), at(corners[1])];
         fill(ctx, poly(open), grad(ctx, a[0], a[1], b[0], b[1], starGold(clamp(v * 1.2)), [0.4, starGold(v * 0.7)], [1, starGold(v * 0.34)]));
-        if (k > 17) clipTo(ctx, poly(open), () => speck(ctx, a[0], a[1], b[0], b[1], starGold(clamp(v * 1.5 + 0.12)), 0.75));
+        if (k > 17) clipTo(ctx, poly(open), () => speck(ctx, a[0], a[1], b[0], b[1], starGold(Math.round(16 * clamp(v * 1.5 + 0.12)) / 16), 0.75));
         // rows of tiles
         if (k > 12) {
           const n = Math.round(Math.hypot(x1 - x0, 2 * roof) / 1.8);
           const rows = strokes();
           for (let i = 1; i < n; i++) rows.add([0, 1].map((end) => corners[end].map((value, axis) => lerp(value, corners[3 - end][axis], i / n))));
-          rows.stroke('#23204c', Math.max(0.8, 0.055 * k), 0.32);
+          rows.stroke('#23204c', Math.max(0.8, 0.055 * k), 0.32 * (1 - page));
+        }
+        // the writing: every line runs from the left edge of the roof to its right one, the text goes on from roof to roof
+        if (page > 0) {
+          const [left, right] = corners[0][0] < corners[3][0] ? [corners[0], corners[3]] : [corners[3], corners[0]];
+          const place = (u, z) => [lerp(left[0], right[0], u), lerp(left[1], right[1], u), z];
+          writingOn(place, { wide: Math.hypot(right[0] - left[0], right[1] - left[1]), z0: Math.max(z0, C.at[2] + closest + 0.5), z1, column: Math.round(7 * m + z0) }, writing, words.add);
+          words.fill(starGold(clamp(full * 1.5 + 0.3)), 0.96);
         }
       }
       const cast = path();
-      plane.shadows.forEach(cast.add);
-      cast.fill(slope);
-      if (flat) yourShadow(ctx, C, slope, t);
+      for (const one of plane.shadows) cast.add(front > z0 ? cutFront(one, front) : one);
+      cast.fill(shade);
+      if (flat) clipTo(ctx, poly(open), () => yourShadow(ctx, C, shade, t));
     }
     // ---------- chimneys ----------
     for (const { box } of h.pots) {
@@ -3377,8 +3483,8 @@ function townPanes(ctx, C, h, k, light) {
   for (const off of attic) one((x0 + x1) / 2 + off, wall + roof * 0.2, 1.2, 1.9);
   if (roof > 8) one((x0 + x1) / 2, wall + roof * 0.55, 0.9, 1.3);
 }
-/** The roof you stand on: sheets of tin that carry the light from the far edge down to our feet */
-function flatRoof(ctx, C, { x0, x1, z0, z1, wall }, open, front) {
+/** The roof you stand on: sheets of tin that carry the light from the far edge down to our feet, later a page of the writing */
+function flatRoof(ctx, C, { x0, x1, z0, z1, wall }, open, front, writing) {
   const foot = (z) => lerp(TOWN.you.x, TOWN.star[0], (z - TOWN.you.z) / (TOWN.star[2] - TOWN.you.z));
   const [a, b] = [C.p(foot(z1), wall, z1), C.p(foot(12), wall, 12)];
   clipTo(ctx, poly(open), () => {
@@ -3395,6 +3501,17 @@ function flatRoof(ctx, C, { x0, x1, z0, z1, wall }, open, front) {
   }
   for (const s of seams) line(ctx, s, '#6e5548', 2.4, { a: 0.5 });
   for (const s of shine) line(ctx, s, '#fff8dc', 1.4, { a: 0.5 });
+  if (!writing || writing.front > z1) return;
+  // the light gathers in the lines of the writing, between them the roof turns darker
+  const [far, close] = [C.p(0, wall, Math.min(z1, writing.front + 9))[1], C.p(0, wall, Math.max(z0, C.at[2] + 2, writing.front))[1]];
+  clipTo(ctx, poly(open), () => {
+    ctx.fillStyle = writing.front > z0 ? grad(ctx, 0, far, 0, close, rgba('#35272f', 0.65), rgba('#35272f', 0)) : rgba('#35272f', 0.65);
+    ctx.fillRect(-300, a[1] - 60, W + 600, H - a[1] + 400);
+  });
+  ctx.fillStyle = grad(ctx, a[0], a[1], b[0], b[1], '#fffdf0', [0.5, '#fff0c0'], [1, '#e9c98c']);
+  ctx.beginPath();
+  writingOn((u, z) => C.p(lerp(x0 + 0.5, x1 - 0.3, u), wall, z), { wide: x1 - x0, z0: Math.max(z0, C.at[2] + 2), z1, column: 0 }, writing, (p) => bar(ctx, p));
+  ctx.fill();
 }
 /** Somebody who stands in the dark gets a coat of night over everything he wears. box = [x, y, w, h] on the screen, dark 0…1 */
 const [NIGHTPIC, NIGHTCTX] = canvas(520, 520);
@@ -3649,6 +3766,7 @@ export function freeBlock(ctx, C, { at: [X, Y, Z], size, tilt = 0, spin = 0, squ
   const middle = C.p(X, Y, Z);
   if (middle[3] < C.closest) return;
   const k = middle[2] * size;
+  const close = seg(k, 110, 200);
   if (cast > 0) {
     const falls = [];
     for (const a of [-w, w]) for (const b of [-w, w]) for (const c of [-w, w]) {
@@ -3669,13 +3787,18 @@ export function freeBlock(ctx, C, { at: [X, Y, Z], size, tilt = 0, spin = 0, squ
     const n = turn(...normal);
     // what looks up or to us is bright, whichever side it is
     const bright = clamp(0.52 + 0.42 * n[1] - 0.36 * n[2] - 0.12 * n[0]);
-    const glowing = mixc('#e2b46c', '#fffdf0', normal[2] === -1 ? Math.max(0.88, bright) : bright);
+    const glowing = mixc('#e2b46c', '#fffdf0', normal[2] === -1 ? Math.max(lerp(0.88, 0.62, close), bright) : bright);
     const col = deep > 0 ? mixc(glowing, mixc('#bd7a3c', '#fffdf0', clamp(0.22 + 0.78 * n[1] - 0.3 * n[2] - 0.06 * n[0])), deep) : glowing;
     const face = turn(...normal.map((v) => v * w));
     if (n[0] * (C.at[0] - X - face[0]) + n[1] * (C.at[1] - Y - face[1]) + n[2] * (C.at[2] - Z - face[2]) <= 0) continue;
     const outline = corners.map((c) => place(...c));
     fill(ctx, poly(outline), col);
     line(ctx, outline, col, Math.max(1, 0.05 * k), { close: true, join: 'round' });
+    // close to the lens every face has its own fall of light, in grain: dark below, bright above
+    if (close > 0) {
+      const [low, high] = [midway(outline[0], outline[1]), midway(outline[2], outline[3])];
+      clipTo(ctx, poly(outline), () => fade(ctx, low[0], low[1], lerp(low[0], high[0], 0.86), lerp(low[1], high[1], 0.86), '#b9713a', (0.95 - 0.62 * bright) * close, 2 * k));
+    }
     if (normal[2] !== -1) continue;
     // the heart lies flat on the front
     const heart = poly(Array.from({ length: 28 }, (_, i) => place(0.46 * Math.cos((i / 28) * TAU), 0.46 * Math.sin((i / 28) * TAU), -1)));
@@ -4514,6 +4637,7 @@ const HALLPIXELS = new Uint32Array(HALLDOTS.data.buffer);
 /** Two sheets of half size: what stands in the way of the lamp, and what shines in the wet floor. Drawn in the coordinates of the picture */
 const [, SHADECTX] = canvas(DW, DH);
 const [, MIRRORCTX] = canvas(DW, DH);
+const [, FLOATCTX] = canvas(DW, DH);
 const onSheet = (ctx, draw) => {
   ctx.reset();
   ctx.scale(1 / DOT, 1 / DOT);
@@ -4528,9 +4652,10 @@ const mixPixel = (one, two, u) => {
 };
 /**
  * Slate, wall and floor in the light of the lamp, dot by dot, with the shadow of the table and of everything that is drawn by shade(ctx).
- * on 0…1 = the lamp · wet 0…1 = how far the water has come: the floor carries the lit slate and what mirror(ctx) draws as broken streaks · ring = { x, z, r, a } where a drop has landed
+ * on 0…1 = the lamp · wet 0…1 = how far the water has come: the floor carries the lit slate and what mirror(ctx) draws as broken streaks · ring = { x, z, r, a } where a drop has landed ·
+ * floats(ctx) = what lies on the water, drawn where it is seen
  */
-export function hallLight(ctx, C, t, { on = 1, night = 0.05, shade = null, mirror = null, wet = 0, ring = null } = {}) {
+export function hallLight(ctx, C, t, { on = 1, night = 0.05, shade = null, mirror = null, wet = 0, ring = null, floats = null } = {}) {
   const { q, at } = C;
   const { floor, wall, slate, ledge, table, lamp: [lx, ly, lz] } = HALL;
   const [slateTone, wallTone, floorTone] = [tones(HALLTONES.slate), tones(HALLTONES.wall), tones(HALLTONES.floor)];
@@ -4566,6 +4691,7 @@ export function hallLight(ctx, C, t, { on = 1, night = 0.05, shade = null, mirro
     }
   }
   const lights = mirror && wet > 0 && foot < DH ? onSheet(MIRRORCTX, mirror) : null;
+  const swims = lights && floats ? onSheet(FLOATCTX, floats) : null;
   const patches = wetPatches();
   const s = (ly - table.y) / (ly - floor);
   for (let row = foot; row < DH; row++) {
@@ -4626,6 +4752,15 @@ export function hallLight(ctx, C, t, { on = 1, night = 0.05, shade = null, mirro
           }
         }
         if (crest > 0.01) pixel = mixPixel(pixel, 0xffd8f0ff, Math.min(0.85, crest * (0.3 + 0.7 * water) * (1 + dot)));
+        if (swims) {
+          const j = (row * DW + Math.max(0, Math.min(DW - 1, column + Math.round(0.24 * push)))) * 4;
+          if (swims[j + 3] > 2) {
+            // grain where the light fades out, a clean stroke in the middle
+            const a = swims[j + 3] / 255;
+            const bright = Math.min(1, a * (0.97 + 0.95 * dot * Math.min(1, 3.4 * (1 - a) + 0.2)));
+            if (bright > 0.01) pixel = mixPixel(pixel, (0xff000000 | (swims[j + 2] << 16) | (swims[j + 1] << 8) | swims[j]) >>> 0, bright);
+          }
+        }
       }
       HALLPIXELS[i] = pixel;
     }
@@ -4700,13 +4835,13 @@ export function hallQuestions(ctx, C, { from = -1, plain = false, on = 1 } = {})
 /** Check and SOLVED in the blue chalk of the machine, in the last column. fields = the rows that carry one */
 const [MARKPIC, MARKCTX] = canvas(W, H);
 export const MARKX = { box: hallField(4, 0)[0] + TICKBOX, word: hallField(4, 0)[0] + TICKBOX + 0.2, cap: 0.205 };
-export function hallMarks(ctx, C, rows, erase, on = 1) {
+export function hallMarks(ctx, C, rows, erase, on = 1, cold = 0) {
   MARKCTX.reset();
   for (const r of rows) {
     const Y = hallField(4, r)[1];
     const [x, y, k] = C.p(MARKX.box, Y, HALL.wall);
     if (y < -0.2 * k || y > H + 0.2 * k) continue;
-    const light = clamp(lampOn(MARKX.box + 0.5, Y) * 1.5 * on);
+    const light = clamp(lampOn(MARKX.box + 0.5, Y) * 1.5 * on + cold);   // cold = the light of the ladder that still glows
     const col = mixc('#6fbfe0', '#dcfaff', light);
     const side = 2 * TICKSIDE * k;
     chalk(MARKCTX, [TICK.map(([a, b]) => [x + a * side * 1.15, y + b * side * 1.15])], 0.045 * k, col, 0.75 + 0.25 * light);
@@ -4747,6 +4882,14 @@ export function hallFrame(ctx, C, { on = 1, sponge: lies = false } = {}) {
   for (const [X, l] of [[-4.6, 0.2], [-1.2, 0.14], [0.2, 0.24], [1.9, 0.12]]) { const [a, b] = [C.p(X, ledge + 0.02, wall - 0.05), C.p(X + l, ledge + 0.02, wall - 0.05)]; if (a[1] < H) line(ctx, [a, b], lampTint('#6f7fa8', '#fffbe8', lampOn(X, ledge) * on), Math.max(2, 0.042 * a[2])); }
   if (lies) { const [x, y, k] = C.p(2.79, ledge + 0.07, wall - 0.05); sponge(ctx, x, y, k * 0.0127, 0, 0); }
 }
+/** The light a glowing rung gives off, soft to all sides. wide = how far it reaches in px */
+function rungGlow(ctx, a, b, col, wide, power) {
+  const n = 9;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) line(ctx, [a, b], col, wide * (0.2 + 0.8 * ((i + 1) / n) ** 1.4), { a: 0.075 * (1 - 0.6 * (i / n)) * power });
+  ctx.restore();
+}
 /** The ladder on the wall, 17 rungs. to(j, side) → a point on it: j = rung (may be a fraction), side −1 left, 1 right. shape = another place for it on the way from the canyon */
 export const HALLRUNGS = { n: 17, y0: HALL.floor + (0.55 * 6.85) / 17, step: 6.85 / 17, z: 8.93 };
 export const rungY = (j) => HALLRUNGS.y0 + HALLRUNGS.step * j;
@@ -4760,12 +4903,7 @@ export function hallLadder(ctx, C, { on = 1, to = (j, side) => onHallLadder(C, j
     if (Math.max(a[1], b[1]) < -30 || Math.min(a[1], b[1]) > H + 30) continue;
     const k = a[2];
     if (flat) { line(ctx, [a, b], flat, 0.066 * k); continue; }
-    if (glowing > 0.02) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      for (const [w, alpha] of [[0.1, 0.2], [0.17, 0.12], [0.27, 0.07]]) line(ctx, [a, b], '#1b8fc4', w * k, { a: alpha * glowing });
-      ctx.restore();
-    }
+    if (glowing > 0.02) rungGlow(ctx, a, b, '#1b8fc4', k * 0.36, glowing);
     line(ctx, [a, b], mixc(lampTint('#2c1a3c', '#7a4636', light(j)), '#37b6e0', glowing), 0.062 * k);
     // the light comes from below on the left
     line(ctx, [[a[0], a[1] + 0.017 * k], [b[0], b[1] + 0.017 * k]], mixc(lampTint('#5a4468', '#ffc684', light(j)), '#d8f8ff', glowing), 0.02 * k, { a: 0.95 });
@@ -4816,17 +4954,69 @@ export function hallTable(ctx, C, { on = 1 } = {}) {
   readingLamp(ctx, foot[2], on);
   ctx.restore();
 }
-/** The two rows of benches before the lens: the plates of station 3 in the dark, with a thin edge of lamplight */
+/**
+ * Checks of the machine that he has washed off: they lie flat on the water and lose their form. list = [{ x, z = where, size in m, turn, u 0…1 = how far it has dissolved, a }].
+ * Drawn into the sheet `floats` of hallLight, which gives them grain and ripples
+ */
+export function lostChecks(ctx, C, t, list) {
+  const { floor } = HALL;
+  for (const { x, z, size, turn = 0, u = 0, a = 1, seed = 0 } of list) {
+    if (a <= 0.01) continue;
+    const [mx, my, k, far] = C.p(x, floor, z);
+    if (far < 0.5 || my > H + 200) continue;
+    const [c, s] = [Math.cos(turn), Math.sin(turn)];
+    // the plane of the floor: v runs away from us and is stretched, so that one still reads a check from low above the water
+    const at = (p, q) => {
+      const wave = (0.012 + 0.2 * u) * Math.sin(5.2 * q * size + 1.3 * t + 2.1 * seed) + 0.09 * u * Math.sin(13 * q * size - 2 * t + seed);
+      const [X, V] = [(p * c - q * s) * size * (1 + 0.35 * u) + wave, -(p * s + q * c) * size * 1.75];
+      return C.p(x + X, floor, z + V);
+    };
+    ctx.save();
+    ctx.globalAlpha *= a;
+    shine(ctx, mx, my, size * k * lerp(1, 1.5, u), '#1f9ed2', 0.62 * (1 - 0.55 * u), { flat: 0.42 });
+    const [p0, p1, p2] = TICK.map(([p, q]) => [p, q]);
+    const strip = (wide) => {
+      ctx.beginPath();
+      for (const [from, to] of [[p0, p1], [p1, p2]]) {
+        const d = Math.hypot(to[0] - from[0], to[1] - from[1]);
+        const [ex, ey] = [(to[0] - from[0]) / d, (to[1] - from[1]) / d];
+        const [n, half] = [12, wide / 2];
+        const edge = (side) => Array.from({ length: n + 1 }, (_, i) => { const f = lerp(-half * 0.8, d + half * 0.8, i / n); return at(from[0] + ex * f - ey * half * side, from[1] + ey * f + ex * half * side); });
+        [...edge(1), ...edge(-1).reverse()].forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+        ctx.closePath();
+      }
+    };
+    for (const [wide, col, alpha] of [[0.33, '#2aa9dc', 0.2], [0.26, '#2fb2e2', 0.34], [0.195, '#57cef0', 0.7 * (1 - 0.6 * u)], [0.145, '#8ae4fa', 0.8 * (1 - 0.7 * u)], [0.085, '#d6f8ff', 0.85 * (1 - u) ** 1.6]]) {
+      if (alpha <= 0.02) continue;
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      ctx.fillStyle = col;
+      strip(wide * (1 + 0.5 * u));
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+}
+/** The two rows of benches before the lens: the plates of station 3 in the dark, with an edge of lamplight that runs over their tops */
 const nightBench = (i) => memo(`2.38 bench ${i}`, () => {
   const { plate: make, px } = lectBenches[i];
   const day = make();
   const [pic, own] = canvas(day.width, day.height);
   own.drawImage(day, 0, 0);
-  own.globalCompositeOperation = 'source-atop';
-  own.fillStyle = 'rgba(7,5,28,.8)';
-  own.fillRect(0, 0, pic.width, pic.height);
-  own.globalCompositeOperation = 'source-over';
   const [w, bend] = [pic.width, 0.16 * px];
+  const lampX = w / 2 + HALL.lamp[0] * px;
+  own.globalCompositeOperation = 'source-atop';
+  own.fillStyle = gradR(own, lampX, 40, 2.6 * px, [0, 'rgba(7,5,28,.5)'], [0.5, 'rgba(7,5,28,.66)'], [1, 'rgba(7,5,28,.78)']);
+  own.fillRect(0, 0, pic.width, pic.height);
+  // the lamp shines over the edge of the row
+  own.save();
+  own.translate(lampX, 40 + bend);
+  own.scale(1, 0.2);
+  own.fillStyle = gradR(own, 0, 0, 1.9 * px, [0, `rgba(255,150,104,${i ? 0.2 : 0.34})`], [0.45, `rgba(214,96,110,${i ? 0.1 : 0.17})`], [1, 'rgba(150,60,120,0)']);
+  own.fillRect(-w, -4 * px, 2 * w, 12 * px);
+  own.restore();
+  own.globalCompositeOperation = 'source-over';
   const g = own.createLinearGradient(0, 0, w, 0);
   for (const [p, a] of [[0, 0.02], [0.3, 0.16], [0.56, 0.85], [0.7, 0.4], [1, 0.05]]) g.addColorStop(p, `rgba(255,190,116,${a * (i ? 0.62 : 1)})`);
   line(own, Array.from({ length: 41 }, (_, j) => [(w * j) / 40, 40 + bend * (1 - (j / 20 - 1) ** 2)]), g, 0.012 * px);
@@ -4910,7 +5100,8 @@ export function wiper(ctx, t, o) {
     const bend = ik(hip[0], hip[1], ankle[0], ankle[1], 176 * s, 172 * s, side > 0 ? -1 : 1);
     const knee = [lerp((hip[0] + ankle[0]) / 2 + side * 9 * s, bend.j[0], 0.3), bend.j[1]];
     part(limb([hip, knee, ankle], [55 * s, 43 * s, 34 * s], { capB: 0.3, n: 16 }), legs, 0.9);
-    part(blob([[foot[0] - 34 * s, foot[1] - 4 * s, 1], [foot[0] - 32 * s, foot[1] - 34 * s], [foot[0], foot[1] - 44 * s], [foot[0] + 32 * s, foot[1] - 34 * s], [foot[0] + 34 * s, foot[1] - 4 * s, 1], [foot[0], foot[1] + s]], 0.8), { fill: '#0d1238', lit: '#6a7bc0', shade: '#04061a' }, 0.6);
+    const wide = flat ? 1.5 : 1;                                 // his shadow needs shoes one can see
+    part(blob([[foot[0] - 34 * s * wide, foot[1] - 4 * s, 1], [foot[0] - 32 * s * wide, foot[1] - 34 * s], [foot[0], foot[1] - 44 * s], [foot[0] + 32 * s * wide, foot[1] - 34 * s], [foot[0] + 34 * s * wide, foot[1] - 4 * s, 1], [foot[0], foot[1] + s]], 0.8), { fill: '#0d1238', lit: '#6a7bc0', shade: '#04061a' }, 0.6);
   });
   const arm = (side, to, bend) => {
     const shoulder = body(side * 96, 52);
@@ -4969,7 +5160,8 @@ export function wiper(ctx, t, o) {
   const tilt = lean + (o.head ?? 0) * 1.4;
   const turned = (o.turn ?? 0) * 7;
   const neck = body(0, -40);
-  const skull = (points) => xf(points.map(([a, c]) => [a + turned * clamp((-c - 40) / 90), c + 40]), { x: neck[0], y: neck[1], s, r: tilt }).map(([a, c], i) => [a, c, points[i][2] ?? 0]);
+  const bow = o.bow ?? 0;                                         // he lets his head sink: from behind it gets shorter and lower
+  const skull = (points) => xf(points.map(([a, c]) => [a + turned * clamp((-c - 40) / 90), (c + 40) * (1 - 0.13 * bow) + 13 * bow]), { x: neck[0], y: neck[1], s, r: tilt }).map(([a, c], i) => [a, c, points[i][2] ?? 0]);
   const hair = blob(skull([[0, -157], [29, -151], [47, -131], [54, -103], [51, -80], [43, -63], [31, -52, 1], [0, -48], [-31, -52, 1], [-43, -63], [-51, -80], [-54, -103], [-47, -131], [-29, -151]]), 0.95);
   if (flat) {
     fill(ctx, jacket, flat);
@@ -5255,7 +5447,8 @@ export function abyssLadder(ctx, C, from, to, { shift = 0, lift = 0, lit = () =>
     const v = Math.max(gold, cyan);
     if (v < 0.03) continue;
     const k = Math.max(a[2], b[2]);
-    for (const [w, alpha] of k > 2.5 ? [[lerp(6, 6.5, hall), 0.2], [lerp(10, 11.05, hall), lerp(0.13, 0.12, hall)], [lerp(16, 17.55, hall), lerp(0.08, 0.07, hall)], [24, 0.04 * (1 - hall)]] : [[7, 0.34], [14, 0.2], [26, 0.1]]) line(ctx, [a, b], cyan > gold ? '#1b8fc4' : '#e08a24', w * k, { a: alpha * v });
+    if (k > 2.5) rungGlow(ctx, a, b, cyan > gold ? '#1b8fc4' : '#e08a24', 23.4 * k, v);
+    else for (const [w, alpha] of [[7, 0.34], [14, 0.2], [26, 0.1]]) line(ctx, [a, b], cyan > gold ? '#1b8fc4' : '#e08a24', w * k, { a: alpha * v });
   }
   ctx.restore();
   /** A rail in one piece: a strip that gets narrower with the distance. off, wide in units */

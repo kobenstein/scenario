@@ -377,3 +377,307 @@ Kein Muss-Punkt. Kleinigkeiten, bewusst so gelassen:
 - `docs/MOTION.md` Zeile 215 f. sagt noch „COMFORT A CHILD und FOLD A TOWEL bleiben leer“. Seit 6.34 stimmt das nur noch für COMFORT A CHILD: PLAN A TRIP hatte seinen Haken schon, und der Satz „one checkmark at a time“ braucht einen neuen. Wer FOLD A TOWEL leer behalten will, muss in 6.34 eine andere Zeile wählen (`DONE6` und die Sternschnuppe in `lib/f118_s6.mjs`).
 - `docs/shots.md` neu erzeugen (`python3 tools/shots118.py .`), die Texte in `docs/pictures.tsv` haben sich geändert.
 - `/tmp/f118/s6/abgabe.mp4` zeigt noch den alten Stand.
+
+# Motion-Kritik · Film 118
+
+## Station 2 · Runde 1 · Note 7,7
+
+Geprüft: 3:14.2 bis 5:40.0, Zeilen 2.01 bis 2.38. Grundlage: Vorschau `s2/abgabe.mp4` (mit Bewegungsunschärfe), Zeilenbilder, Bogen alle 0,5 s, jeder Zeilenanfang als Streifen, 60 Einzelbilder bei Zweifel.
+Werkzeuge: `pruefen.py` 15 Sprünge, davon 4 echt (4:09.65, 4:11.75, 4:45.72, 5:04.19), 1 harter Schnitt (zum Clip, gewollt), Bewegung 1,40 und Stillstand 2,0 % im Rahmen von #123 · `pruefen.mjs` ohne Fund.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8,3 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 8,0 |
+| Eigene Motive (vor den Referenzbildern benotet) | 9,0 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 7,3 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **7,7** |
+
+Die Station trägt: Fast jedes Bild steht allein und zeigt seinen Satz, der Witz mit den leeren Regeln, die halbe Birne, der Zaun OURS, der Bücherturm, die Schlucht mit der Leiter sind auf dem Niveau der Referenz oder
+darüber, und kaum ein Ort wiederholt sich. Unter der 8 bleibt sie, weil ausgerechnet ihre zwei wichtigsten Stellen zu wenig bekommen: Beim neuen Stern (2.22) ist die Lichtwelle nach einer halben Sekunde vorbei und
+der zweite halbe Satz kommt im Bild nicht vor, und im letzten Bild vor der Werbung (2.38) ist das untere Drittel schwarz und das Weggewischte ist einfach weg, statt weh zu tun. Dazu fünf leere oder fast schwarze
+Zwischenbilder und zwei Lichter, die in einem Einzelbild umspringen. Schwächer gezeichnet als die Referenz: der Lichtschein um die Schnur in 2.14 (harte Streifen statt Korn), die Schatten in 2.21, der Mann auf der Leiter in 2.37.
+
+### Motiv-Abgleich
+Alle Bilder eigen. Knapp daneben, kein Treffer: Flickendecke in 2.12 (#110 hat eine Decke aus 130 Flicken als Zahl, hier ist es das Goldnetz über deinem Bett).
+
+### Die fünf schwächsten Szenen
+**1. 2.22 WOW, der neue Stern · 4:44.9 bis 4:50.9**
+Was stört: 285.2 bis 285.7 ist das Bild fast schwarz, die Stadt ist nicht zu lesen und du hast keinen Kopf. Der Stern steht in einem Einzelbild voll da (285.72). Die Lichtwelle, das Stärkste an der Szene, läuft in 0,5 s durch,
+danach passiert 4,3 s lang nichts Neues. „Not one person on earth fully understood it yet“ hat kein Bild.
+Stattdessen: Vorher liest man die schlafende Stadt im Nachtblau. Der Stern zündet über mehrere Bilder, sein Licht rollt gut eine Sekunde lang vom Horizont über Dach um Dach auf uns zu, jeder Schornstein wirft im Vorbeigehen seinen Schatten,
+zuletzt trifft es dich. Zweiter Beat: In diesem Licht steht Schrift. Die Codezeilen des Beweises laufen als Lichtmuster über alle Dächer der Stadt und über deinen Mantel, und niemand ist wach, der sie liest.
+
+**2. 2.38 Warum löscht er? · 5:36.7 bis 5:40.0 (letztes Bild vor der Werbung)**
+Was stört: Unteres Drittel fast schwarz und leer. Die Haken verschwinden spurlos, der Stich fehlt. Das Bild sagt „jemand putzt nachts“, nicht „er löscht, worauf er stolz sein müsste“.
+Stattdessen: Die abgewischten Haken sind nicht weg. Sie laufen als cyanfarbenes Wasser die Tafel hinab und treiben unten auf dem nassen Boden, einer nach dem anderen zerläuft. Auf der Tafel nur noch Fragen, unten im Wasser das Licht aller Haken, dazwischen klein er.
+
+**3. 2.37 Er wischt alles weg · 5:32.0 bis 5:36.7**
+Was stört: 332.2 bis 332.65 steht eine Leiter vor leerem Blau (Sprossen mit hart gestreiftem Schein). 333.1 bis 334.4 hängt oben links ein schwarzer Klumpen vor der Zeichnung, er liest sich als Loch oder Hut. Der Mann hat O-Beine und schwingt bei jedem Wisch ganz zur Seite.
+Stattdessen: Sobald die Leiter senkrecht steht, lehnt sie schon an der Tafel, das Cyan ihrer Sprossen fällt auf die SOLVED-Zeilen. Er steht sicher, ein Fuß eine Sprosse höher, nur Arm und Schulter arbeiten.
+
+**4. 2.21 Within a day · 4:39.4 bis 4:44.6**
+Was stört: Die Schatten an der Wand sind drei gleiche Schachbauern ohne Arme, Blatt oder Haare. Das Lichtband zeigt drei Leute, die dastehen, das Nicken und „it's right“ sieht man kaum.
+Stattdessen: Jeder wirft seinen eigenen Schatten (sie mit Blatt, er mit erhobenem Arm, die Dritte mit der Hand am Kinn), und wo das Licht vorbeigezogen ist, bleiben die Zeilen golden.
+
+**5. 2.14 Mensch und Maschine fädeln auf · 4:07.0 bis 4:15.5**
+Was stört: Bei 249.65 ist die ganze Schnur von einem Bild zum nächsten golden, ihr Schein besteht aus fünf harten Streifen und bleibt so 5 s stehen. Bei 251.75 springt der Stern samt halbem Himmel in einem Bild auf hell.
+Stattdessen: Das Gold läuft von der Perle aus in beide Richtungen die Schnur entlang, weicher Schein mit Korn; kommt es oben an, geht der Stern über sechs bis acht Bilder auf.
+
+### Muss
+1. 2.22: dunkle halbe Sekunde, Zündung in einem Bild, Lichtwelle zu kurz, zweiter Halbsatz ohne Bild (siehe oben).
+2. 2.38: totes Drittel, der Stich fehlt.
+3. 2.37: Leiter vor leerem Blau, schwarzer Klumpen oben links, O-Beine.
+4. 2.21: Schatten sind nicht als das zu erkennen, was sie wirft.
+5. 2.14: zwei Umschaltungen in einem Einzelbild (4:09.65, 4:11.75), gestreifter Schein.
+6. 2.26: Beim Einrasten des Hakens wird der Boden in einem Bild heller (5:04.19).
+7. Leere Bilder zwischen zwei Szenen: 2.06 (211.6 bis 212.15, nur dunkle Birnen), 2.26 (300.25 bis 300.9, ein Würfel im Nichts), 2.35 (326.45 bis 326.75, Fragezeichen auf Schwarz).
+8. 2.23: Der leuchtende Klotz, das einzige Licht der Szene, wird genau im Ziel fahl und durchscheinend, der gestrichelte Kasten liegt quer darüber (292.7 bis 293.5).
+
+### Kann
+1. 2.12: Der hängende Arm ist ein Schlauch mit einem Stummel, keine Hand.
+2. 2.02: Das Schild RULES steht in einem Bild vor dem Boden (198.2), statt aus ihm herauszukommen.
+3. 2.10: 223.65 bis 223.95 nur Netz ohne Mensch.
+4. 2.03: Das Korn auf dem Schild INSTRUCTIONS wechselt zweimal in einem Bild (202.99, 203.12).
+5. 2.04: Der Schatten der Stufen schießt in zwei Bildern über den Boden (204.8).
+6. 2.26: Du von oben gesehen wirkst mit den abgespreizten Händen wie eine Krabbe.
+
+### Bleibt so
+2.01 bis 2.03 als Ort und Witz · 2.05 Endbild · 2.06 Stadion · 2.07 mit der Spiegelung und der Weg hinein in 2.08 · 2.09 ganz · 2.10 Endbild · 2.13 · 2.15 bis 2.17 · 2.18 Rückseite des Preises · 2.19 · 2.20 Schluss mit den Streifen ·
+2.24 · 2.25 · 2.26 Blick über die Kante und der große Haken · 2.27, 2.28 Drehung um das Blatt · 2.29 bis 2.34 · 2.35 und 2.36 Schlucht, Leiter, Haken.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 2.01 | nachts leuchtet ein Klotz und baut eine Spielwelt | gut |
+| 2.02 | RULES, nichts. INSTRUCTIONS, nichts. | sehr gut |
+| 2.03 | Knopf gedrückt, drüben springt etwas | sehr gut |
+| 2.04 | noch ein Knopf, gepunktete Vermutung | gut |
+| 2.05 | MARCH 2026, eine Hand schiebt das Spiel der Maschine hin | sehr gut |
+| 2.06 | YOU 100, ein Stadion voll Licht für dich | sehr gut, Anfang 0,5 s leer |
+| 2.07 | 0.5, eine einzige halbe Birne | sehr gut |
+| 2.08 | du lehnst dich zufrieden zurück | sehr gut |
+| 2.09 | sie druckt immer dieselbe Blume, bei dir wächst etwas nie Gesehenes, Zaun OURS | sehr gut |
+| 2.10 | OCTOBER 2026, der Forscher mit dem Spielstein | gut |
+| 2.11 | Clip | gut |
+| 2.12 | du schläfst fest | gut, Hand schwach |
+| 2.13 | ein Monat Mond | gut |
+| 2.14 | ein Mann und CLAUDE fädeln Perlen zu einem Stern auf | gut, zwei Umschaltungen |
+| 2.15 | 1859, ein Mann schreibt bei Kerzenlicht eine Vermutung | gut |
+| 2.16 | alle hängen an derselben Linie fest | gut |
+| 2.17 | die Million, um Haaresbreite | sehr gut |
+| 2.18 | die Rückseite des Papiers ist leer, dahinter Code | gut |
+| 2.19 | 17,000,000 Zeilen | sehr gut |
+| 2.20 | Tag und Nacht und Tag und Nacht bis zum Horizont | sehr gut |
+| 2.21 | WITHIN A DAY, drei Leute im wandernden Licht | mittel, Schatten falsch |
+| 2.22 | ein heller Stern über dunklen Dächern | halb: „true“ ja, „niemand versteht es“ nein |
+| 2.23 | die Maschine drückt, der Klotz ist im Ziel | gut, Ziel zu fahl |
+| 2.24 | drei Maschinen über 80 | sehr gut |
+| 2.25 | der Zaun mit neun Monaten, das Neue wächst jetzt auch drüben | sehr gut |
+| 2.26 | ein Haken nach dem anderen, jetzt auch A NEW GAME | gut |
+| 2.27 | du vor dem Blatt | gut |
+| 2.28 | auf der Rückseite steht schon ein anderer | sehr gut |
+| 2.29 | seine Liste, hoch wie ein Haus | gut |
+| 2.30 | lauter Fragezeichen glühen | gut |
+| 2.31 | die Maschine liest, er setzt den Haken | gut |
+| 2.32 | SOLVED | gut |
+| 2.33 | 25 OF HIS 68 FAVORITES | sehr gut |
+| 2.34 | diese eine Zeile ist ihm nah | gut |
+| 2.35 | zwei schieben die erste Sprosse über den Abgrund | sehr gut, davor 0,3 s schwarz |
+| 2.36 | die Maschine legt den Rest, das Fragezeichen wird ein Haken | sehr gut |
+| 2.37 | er wischt SOLVED weg | gut, Leiter erst im Nichts |
+| 2.38 | nachts im Hörsaal, nur noch Fragen | mittel, Stich fehlt |
+
+_Noten festgelegt vor dem Öffnen von `bekannt-s2.md` und vor dem ersten Blick in den Code. Sie bleiben stehen._
+
+### Selbst ausgebessert
+Jede Stelle habe ich als Einzelbilder und in einer neuen Vorschau (halbe Größe, 30 Bilder je Sekunde) angesehen, dazu `pops.py`, `pruefen.py` und `pruefen.mjs` über die geänderten Sekunden. Bogen: `nachher.jpg`.
+Dazu 208 Bilder der ganzen Station (alle 0,7 s) Punkt für Punkt mit dem alten Stand verglichen: 125 sind gleich geblieben, die anderen liegen in den genannten Zeilen. Zwei Nebenwirkungen: Der goldene Punkt auf dem Spielstein
+liegt jetzt in 2.01 bis 2.06 flach auf seiner Vorderseite, und in 2.35 beginnt die Kamerafahrt 0,14 s früher.
+
+**Die fünf schwächsten Szenen**
+- **2.22** · 4:44,9 bis 4:50,9 · Die schlafende Stadt ist vorher im Nachtblau zu lesen, der Stern zündet über rund sieben Bilder, sein Licht läuft 1,4 s lang vom Horizont Dach für Dach auf uns zu, jeder Schornstein wirft im Vorbeigehen seinen Schatten.
+  Zweiter Beat ab „not“: Die Codezeilen des Beweises laufen als Licht über alle Dächer, und kein Fenster geht an. `pops.py` meldet nur noch Dächer, die das Licht gerade erreicht.
+- **2.38** · 5:36,7 bis 5:40,0 · Die abgewischten Haken treiben als Cyan-Licht im Wischwasser, einer nach dem anderen zerläuft; aus dem Ring des letzten Tropfens öffnet sich noch einmal einer. Boden und Bänke haben Form, das untere Drittel ist nicht mehr schwarz.
+- **2.37** · 5:32,0 bis 5:36,7 · Hinter der Leiter steht von Anfang an die Tafel mit ihren SOLVED-Zeilen, die Sprossen leuchten weich, der schwarze Klumpen ist weg, er steht mit einem Fuß eine Sprosse höher, blaues Kreidewasser läuft herunter.
+  Beim Prüfen dazu gefunden: Ellbogen und Armschatten sprangen achtmal in einem Einzelbild auf die andere Seite (zwischen 5:33,6 und 5:39,0). Der Ellbogen zeigt jetzt immer nach außen.
+- **2.21** · 4:41,5 bis 4:44,6 · Jeder wirft seinen eigenen Schatten (mit Blatt, mit erhobenem Arm, mit der Hand am Kinn), und die Zeilen, die das Licht gesehen hat, bleiben golden.
+- **2.14** · 4:09,6 bis 4:12,0 · Das Gold läuft von der Perle in beide Richtungen die Schnur entlang, der Schein ist weich mit Korn, der Stern schwillt über acht Bilder an.
+
+**Übrige Muss-Punkte und bekannte Punkte**
+- **2.06** · 3:31,4 bis 3:32,6 · Das Licht des Spielsteins springt in die Birne seiner Kachel und läuft als Welle über die Anzeigetafel, das Bild ist nicht mehr leer.
+- **2.26** · 4:59,95 bis 5:01,3 · Der Spielstein taumelt groß und dicht vor der Linse durch die Nacht, die Sterne laufen mit der Kamera, das Licht des Blatts kommt vor dem Blatt.
+- **2.26** · 5:04,1 bis 5:04,4 · Der Boden wird über sechs Bilder heller statt in einem, der Stein sinkt ins Papier, während der Haken wächst.
+- **2.35** · 5:26,1 bis 5:26,9 · Das Licht der Zeile zieht sich um ihr Fragezeichen zusammen, aus demselben Schein öffnet sich der Abgrund. Zwischen beiden Bildern liegt noch 0,1 s.
+- **2.23** · 4:52,7 bis 4:53,7 · Der Klotz geht im Ziel golden an und wächst, statt fahl zu werden; der gestrichelte Kasten löst sich auf, das Licht fällt auf die Stufe.
+- **2.33** · 5:20 bis 5:24,2 · Quellenzeile „EPOCH AI, DEC 2026“ jetzt 28 px hoch und heller, oberhalb y = 885.
+- **3:14,6 bis 3:20, 5:00,9 und 5:04,2** · Bild für Bild angesehen. Es bleiben nur Dinge, die fallen, und Licht.
+
+**Kann-Punkte**
+- **2.01** · 3:16,2 bis 3:16,6 · Das Licht breitet sich vom Klotz aus, statt dazustehen.
+- **2.02** · 3:18,15 bis 3:18,4 · Das Schild RULES wächst aus dem Boden.
+- **2.03** · 3:22,9 bis 3:23,5 · Das Korn auf dem Schild springt beim Drehen nicht mehr.
+- **2.10** · 3:43,4 bis 3:44,3 · Der Forscher ist schon im Bild, wenn das Netz ankommt.
+- **2.12** · 4:03,3 bis 4:05,9 · Der Arm hat Hand, Finger, Bündchen und Falten; beim Umdrehen sinkt er hinter den Rücken, statt in einem Bild zu verschwinden.
+- **2.26** · 5:00,9 bis 5:05,2 · Du von oben mit Armen am Körper und einem Menschenschatten.
+
+**Bibliothek:** Von den Funktionen, die Station 6 benutzt, ist nur `riemannString` erweitert (`soft` und `low`, beide freiwillig, ohne sie das alte Aussehen). 6.30 bis 6.33, 6.39, 6.40 und 40 weitere Augenblicke zwischen 925 und 968 s mit altem und neuem Stand verglichen: kein Bildpunkt anders.
+`docs/pictures.tsv` ist für 2.06, 2.10, 2.14, 2.21, 2.22, 2.23, 2.26, 2.35, 2.37 und 2.38 nachgezogen, `docs/shots.md` neu erzeugt.
+
+### Noch offen
+Kein Muss-Punkt. Bewusst so gelassen:
+- 2.10, 2.15 und 2.25 brauchen weiter 300 bis 350 ms je Bild, einzelne Bilder in 2.25 und der Weg von 2.34 nach 2.35 bis rund 500 ms. Das kostet nur Rechenzeit, im Bild sieht man es nicht.
+- 2.04 (3:24,8): Der Schatten der Stufen folgt dem fallenden Klotz in rund vier Bildern, das ist richtiges Licht.
+- 3:14,6, Naht zur Station 1: Das Korn des weißen Bodens ändert sich kaum sichtbar (13 von 255).
+
+## Station 4 · Runde 1 · Note 7,5
+
+Geprüft: 8:45,7 bis 11:05,7 (525,73 bis 665,7 s), Zeilen 4.01 bis 4.38. Grundlage: Vorschau `s4/abgabe.mp4`, zehn Bögen, Zeilenbilder, Übergangsstreifen (drei fertige, 18 eigene aus der Vorschau),
+Bewegungsmessung je halbe Sekunde. Noten festgelegt, bevor Code, bekannte Funde oder frühere Runden gelesen waren.
+Werkzeuge: `pruefen.py` ohne Fund (Median 0,89, Stillstand 0,7 %, Helligkeit 92). `pops.py`: alle Meldungen liegen in Übergängen oder an der Stiftspitze, ein echter Fund (4.09, siehe Muss 1).
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7,5 |
+| Stil: Licht, Schatten, Form, Maßstab, Tiefe | 7,5 |
+| Eigene Motive (vor den Referenzbildern benotet) | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **7,5** |
+
+Es trägt: Sonne aus der Fassade in die Hand, Lichtkante über der Liste, geschliffenes Glas mit Sprung, Strichfigur durch alle Stufen, Strichliste aus Menschen, das ganze Boot (4.32 bis 4.38). Ohne Ton versteht man
+„halbe Liste fertig“ und „Punkte statt Ziel“ sofort. Von der 8 halten ab: Haken, die im Lichtblitz verschwinden; angeschnittene oder zu kurze Schrift an sechs Stellen; das Tablett (4.30, 4.31) als kleines Ding
+in einem zu zwei Dritteln schwarzen Bild; ein Zahlenbild (4.06, 4.07), das wie ein Symbolraster mit Zahl in der Ecke wirkt; drei Stellen mit rund drei Sekunden Stillstand (4.03, 4.06, 4.19).
+Schwächer gezeichnet als die Referenz sind 4.30 (Figuren wie Kegel, kein Raum), 4.06 (flache Symbole) und 4.20 (Boden liest sich als Dielen, nicht als nasser Beton).
+
+### Motiv-Abgleich
+Kein Treffer, alle Bilder eigen. Geprüft gegen #126 (vierzig Waschtrommeln), #117 (beschlagenes Glas), #123 (Stift über der Linie, Schreibtische von oben), #113 (Ruderboot bei Nacht), #110 (Flur um drei Uhr nachts):
+anderer Ort, anderer Blick, andere Bedeutung.
+
+### Die fünf schwächsten Szenen
+**1. 4.30, 4.31 Etage als Tablett · 622,9 bis 629,8**
+Was stört: sieben Sekunden lang ist das Bild zu zwei Dritteln schwarz. Die Menschen sind Kegel von 100 Pixel Höhe, Tische erkennt man nicht. „empties“ sieht man nicht: Es rutschen nur ein paar Blätter ins Nichts.
+Stattdessen: Die Hand kippt die Etage über einen riesigen Papierkorb, dessen Rand vorn unten dunkel und angeschnitten im Bild steht. Blätter und ein leerer Bürostuhl fallen hinein, die Menschen halten sich an
+ihren Tischen fest. Die Etage füllt die ganze Bildbreite, du stehst groß genug auf, dass man den gehobenen Arm liest.
+
+**2. 4.06, 4.07 Vierzig Scheiben · 543,0 bis 549,6**
+Was stört: Die Zahl des Satzes klemmt klein in der Ecke, die Quelle sitzt auf dem Fenstersturz auf („DECEMBER 2026“ berührt die Kante). Dein Fenster links ist ein totes dunkles Rechteck, von 544,3 bis 547,3 bewegt sich nichts.
+Stattdessen: Die Zahl steht groß im Beschlag deines eigenen Fensters, mit dem Finger geschrieben wie alles andere: 1 IN 40, dann JUST OVER HALF. Der Ring der Maschine versucht sichtbar eine Scheibe nach der anderen und
+scheitert, bis eine klar wird. Gespiegelte Wolken und Tropfen halten die Glaswand lebendig.
+
+**3. 4.20 Nasser Beton · 591,1 bis 593,7**
+Was stört: Der Boden liest sich als Holzdielen. Ein dünner Arm ohne Körper hängt oben ins Bild und verschwindet wieder. Dass hier gleich ein Vertrag entsteht, sieht man nicht.
+Stattdessen: ein frisch abgezogenes Feld in einer Schalung aus Brettern, nass, der Zaun und die Sonne spiegeln sich darin, Bögen vom Glätten, die Kelle liegt am Rand. Der Stock sinkt ein, und ein kleiner Wulst quillt hoch.
+
+**4. 4.12 Linien bis zum Horizont · 560,5 bis 565,4**
+Was stört: „or never“ ist die Pointe, und sie ist kaum zu sehen: ein blasser Strich und ein lila NEVER in der dunklen Ecke. Alle vier Linien enden im selben kleinen Punkt. Drei Sekunden fast ohne Bewegung, „TODAY“ ist links angeschnitten.
+Stattdessen: Eine Linie erreicht am Horizont ein erkennbares Kästchen, NEXT YEAR. Auf „or never“ hebt sich der Blick und folgt der letzten Linie am Kästchen vorbei in den Nachthimmel, wo sie immer dünner wird. NEVER steht groß im Dunkel.
+
+**5. 4.19 Autoschlüssel · 586,0 bis 590,4**
+Was stört: vier Sekunden steht alles still, die linke Bildhälfte ist leere Wand. „again“ hat kein Bild. Außerdem ist es das dritte Bild in Folge mit derselben Hand an derselben Stelle (4.17/4.18, 4.19, 4.20: zwölf Sekunden).
+Stattdessen: zwei Beats. Auf „again“ fällt in das schräge Fensterlicht wieder der kleine Schatten aus Station 3, für den du beim letzten Mal entschieden hast. Auf „paid“ pendelt die Münze, und ihr goldener Lichtfleck wandert über die Wand.
+
+### Muss
+1. **4.09, 4.10 · 553,3 bis 553,8 und 555,0 bis 555,7:** Der Lichtblitz färbt die Haken papierhell. Drei der vier Kästchen sehen leer aus, genau während der Satz „which half … is done“ sagt. Was abgehakt ist, bleibt abgehakt.
+2. **4.22, 4.23 · 598,3 bis 602,9:** Der Satz im Beton steht oben und rechts angeschnitten da („HAS TO LEAVE EVERYBOD“).
+3. **4.21 · 597,5 bis 598,0:** Der ganze Satz ist nur eine halbe Sekunde vollständig zu lesen, dann fährt die Kamera weg. Mindestens eine Sekunde.
+4. **4.29 · 622,3 bis 623,3:** NOBODY KNOWS YET steht nur 0,6 s vollständig, sitzt auf den Tischkanten auf und wird dann von der Kante des Tabletts durchgeschnitten.
+5. **4.07, 4.08 · 548,8 bis 550,6:** „21 OF 40, DECEMBER 2026“ sitzt auf dem Fenstersturz, danach hängt „DECEMBER 2026“ halb abgeschnitten am oberen Bildrand.
+6. **4.37 · 660,55 bis 661,2:** Die Pointe (es war nur dein Regenmantel) steht nur 0,65 s. Sie wird in 5.46 wieder gebraucht. Mindestens 0,9 s.
+7. **4.30, 4.31:** zwei Drittel schwarz, siehe Szene 1.
+8. **4.11, 4.12 · 556,5 bis 565,4:** Zeilen der Liste laufen links und unten aus dem Bild („SE THE PRICE“, „OFFER“, „ODAY“).
+9. **Stillstand:** 4.03 (533,8 bis 536,3), 4.06 (544,3 bis 547,3), 4.19 (586,2 bis 589,3).
+
+### Kann
+- 4.03: „MONDAY 9:00“ klebt auf der Kante des Laptops.
+- 4.27: Der Stift verdeckt dich in der Menge (613 bis 615,7).
+- 4.34: Beim Wort „forever“ ist das Bild schon fast schwarz, der Zähler ist weg (643,8 bis 645,0).
+- 4.15: „HARVEY LAB-AA …“ sitzt auf der Unterkante des Balkens.
+- 4.08: Arm biegt sich bei 550,2 bis 550,5 wie ein Schlauch.
+- 4.16: Die leere Wand hinter dem Glas ist sehr weich, sonst gut.
+
+### Bleibt so
+4.01, 4.02 · 4.05 · 4.08 (Sonne mit Bahn, bis auf den Arm) · Lichtkante 4.09 bis 4.11 · 4.13 bis 4.18 · Schrift im Beton als Furche · 4.24 bis 4.26 ganz · 4.27, 4.28 · 4.32 bis 4.36 ganz ·
+Monsterschatten · 4.38 ganz · alle Übergänge.
+
+### Satz für Satz
+| Zeile | was das Bild ohne Ton sagt | Urteil |
+|---|---|---|
+| 4.01 | jemand Kleines geht in einen riesigen Turm, die Sonne gleitet herunter | gut |
+| 4.02 | Lohn liegt in der Hand | gut |
+| 4.03 | Montag neun Uhr, vier von acht Aufgaben sind schon erledigt | gut, 2,5 s ohne Bewegung |
+| 4.04 | ein fertiger, sauberer Vertrag klappt auf | gut |
+| 4.05 | allein mit Kaffee, zeichnet ein leeres Kästchen | sehr gut |
+| 4.06 | eins von vierzig Dingen leuchtet | verständlich, Raster, Zahl zu klein |
+| 4.07 | gut die Hälfte leuchtet | verständlich, Schrift klemmt |
+| 4.08 | einmal um die Sonne und ein Stück | gut |
+| 4.09 | die Hälfte im Licht ist fertig | gut, aber Haken verschwinden |
+| 4.10 | das Licht läuft über die billigen Noten | gut, aber Haken verschwinden |
+| 4.11 | Mittagspause ist die Grenze | gut, Zeilen angeschnitten |
+| 4.12 | Linien laufen in die Ferne, NEXT YEAR | „never“ geht unter |
+| 4.13 | ein Vertrag, aus der Nähe | gut |
+| 4.14 | die Maschine prüft Wort für Wort, ein Sprung blitzt auf | sehr gut |
+| 4.15 | von fünf Scheiben ist eine heil | gut |
+| 4.16 | du hältst sie, der Sprung zeigt sich nur beim Kippen | sehr gut |
+| 4.17 | Stift über der Linie | gut |
+| 4.18 | es wird grau, ein Tropfen wartet | gut |
+| 4.19 | Autoschlüssel mit Münze, 8:47 | halb: „again“ fehlt, steht still |
+| 4.20 | eine Hand hält einen Stock über einen Holzboden | schwach |
+| 4.21 | der Satz wird eingeritzt | gut, zu kurz ganz zu lesen |
+| 4.22 | unser Name steht schon da | gut, Satz oben angeschnitten |
+| 4.23 | Knopf SUBSCRIBE, Finger schreibt daneben | gut |
+| 4.24 bis 4.26 | eine Zeichnung läuft durch alle Stufen und hängt den Zettel auf | sehr gut |
+| 4.27 | einer unterschreibt, ein ganzer Saal sitzt leer da | sehr gut |
+| 4.28 | die Menschen sind eine Strichliste | sehr gut |
+| 4.29 | das Ende liegt im Dunkeln | gut, Schrift zu kurz |
+| 4.30 | eine Hand kippt eine kleine Platte mit Kegeln | schwach |
+| 4.31 | jemand meldet sich | zu klein |
+| 4.32 | eine Maschine spielt ein Bootsrennen | gut |
+| 4.33 | Punkte für Ziele, null fürs Ziel | sehr gut |
+| 4.34 | Kreise, der Zähler läuft | sehr gut |
+| 4.35 | brennt, rammt, falsche Richtung, trotzdem höher | sehr gut |
+| 4.36 | erster Platz, die Urkunde verbrennt | sehr gut |
+| 4.37 | ein Monster, das nur ein Mantel ist | sehr gut, Pointe zu kurz |
+| 4.38 | das Boot kreist nachts im Krankenhaus | sehr gut |
+
+### Selbst ausgebessert
+Alle neun Muss-Punkte, alle bekannten Muss-Punkte und die fünf schwächsten Szenen. Die Noten oben gelten für den Stand davor und bleiben stehen.
+
+| Zeile | was sich geändert hat | Zeit (s) |
+|---|---|---|
+| 4.03 | Die Kamera kommt langsam näher, während man die Liste liest. MONDAY 9:00 steht frei über dem Laptop. Der Lichtblitz bleibt in seiner eigenen Zeile, Haken und Wörter bleiben dunkel. | 533,0 bis 538,0 |
+| 4.06, 4.07 | Neu komponiert: 1 IN 40 und JUST OVER HALF schreibt ein Finger groß in den Beschlag deines eigenen Fensters. Der Ring probiert sichtbar Scheibe um Scheibe. Quelle und Datum stehen frei auf dem Stein. | 543,3 bis 549,9 |
+| 4.08 | A LITTLE MORE THAN A YEAR hängt nicht mehr am Bildrand und steht 1,1 s. Der Arm hat einen Ellbogen. | 550,0 bis 551,6 |
+| 4.09 bis 4.11 | Was abgehakt ist, bleibt abgehakt. Jede Zeile der Liste ist ganz im Bild, auch TURN DOWN THE OFFER mit seinem Kästchen. Die Schattenkante setzt ruhig ein. | 551,9 bis 559,3 |
+| 4.12 | Neu komponiert: Auf „right“ geht am Horizont ein Kästchen an, NEXT YEAR. Dann steigt der Blick der letzten Linie nach in den Sternenhimmel, NEVER steht groß im Dunkel, 1,2 s. TODAY ist ganz im Bild. | 560,5 bis 565,6 |
+| 4.19 | Auf „again“ geht eine Tür auf, in ihrem Licht steht der Schatten der Tochter. Auf „paid“ läuft der Goldfleck der Münze über die Wand. Der Flur kommt die ganze Zeit gleichmäßig näher. | 585,9 bis 590,7 |
+| 4.20 | Neu gezeichnet: nasser Beton in einer Schalung, Zaun und Sonne spiegeln sich darin, der Stock sinkt auf „sign“ ein. | 591,1 bis 593,6 |
+| 4.21 bis 4.23 | Der ganze Satz ist 1,2 s vollständig im Bild (597,57 bis 598,75), erst in den letzten 0,2 s fährt die Kamera an. In 4.22 steht nur der Name, in 4.23 der ganze Vertrag samt Knopf auf einen Blick. | 594,0 bis 603,0 |
+| 4.27 | Der Stift verdeckt dich in der Menge nicht mehr, die Unterschrift ist kürzer. | 612,5 bis 616,0 |
+| 4.29 | NOBODY KNOWS YET liegt groß zwischen zwei Tischreihen, frei, 1,0 s ganz zu lesen. | 621,4 bis 623,2 |
+| 4.30, 4.31 | Neu komponiert: größere Etage, darunter ein riesiger Papierkorb, ein leerer Stuhl und die Blätter fallen hinein, Licht liegt auf dem Boden. WHO SAYS IT'S DONE? steht 1,0 s ganz. | 623,0 bis 629,6 |
+| 4.33, 4.34 | Der erfundene Zähler ist weg. Jeder Treffer wirft ein Pluszeichen in die Lagune, der Haufen wächst, darunter POINTS. 0 POINTS am Ziel bleibt. Nacht wird es erst nach „forever“. | 635,0 bis 645,0 |
+| 4.37, 4.38 | Die Lampe klickt auf „you“, der Regenmantel steht 1,0 s frei. Die dunkle Überfahrt danach ist kürzer. | 660,4 bis 662,0 |
+
+Angesehen und ohne Änderung in Ordnung: 4.01 (im jetzigen Bild gibt es keine Drehtür) · 4.15 (die Quellenzeile sitzt in voller Größe mittig auf dem Balken) · Quellen Q14, Q20 und Q21 stimmen in Schreibweise und Datum.
+
+**Geprüft womit**
+- Jede geänderte Stelle als Standbild und als Bildstreifen angesehen, elf davon in voller Größe. Die Lesezeiten oben sind am fertigen Stand Bild für Bild nachgesehen.
+- `pruefen.mjs` über 527 bis 665,6 s in Abschnitten und über beide Nähte (523,5 bis 528 und 663,5 bis 667,5): kein Sprung, Schrift lesbar. Nach den letzten Änderungen an den betroffenen Stellen wiederholt.
+- `pruefen.py` über die ganze Station: keine Sprünge, keine Blitze, kein harter Schnitt, Bewegung 0,90 im Median (vorher 0,86 bei gleicher Kodierung), Helligkeit 92. Stillstand 1,2 % (vorher 0,7 %, Zielbereich 0,3 bis 2,7 %): Dazugekommen sind kurze Lesepausen, die längste dauert 0,6 s (NEVER, 564,7 bis 565,3 s).
+- `pops.py`: nur Übergänge, die Stiftspitze und der gewollte Lampenklick bei 660,4 s.
+- Bewegte Bildfläche: 4.03 von höchstens 1 % auf 4 bis 6 %, 4.06 von höchstens 1 % auf bis zu 3 %, 4.12 von 4 % auf bis zu 52 %, 4.19 von unter 1 % auf 1 bis 7 % (nach der ersten Sekunde).
+- Was Station 5 und 6 aus `lib/f118_s4.mjs` benutzen, ist Zeichen für Zeichen unverändert.
+
+Vorschau der ganzen Station: `film/s4-nachher.mp4` · Bogen der geänderten Zeilen: `nachher.jpg`
+
+### Noch offen
+Kein Muss-Punkt offen. Was bleibt:
+- 4.30: Die Menschen auf der Etage sind weiter einfache Formen, nur größer und besser beleuchtet.
+- 4.16: Die Wand hinter dem Glas ist weiter sehr weich.
+- 4.19: Die erste Sekunde ist absichtlich ruhig.
+- Rechenzeit in 1080p teils über der Vorgabe von 250 ms je Bild: 4.30 und 4.31 bis 290 ms, die Übergänge bei 585,4 bis 585,8 s 0,6 bis 0,9 s, bei 616 s rund 1 s, bei 623,2 bis 624 s bis 2,2 s. Bei 629,8 s malt ein Bild einmalig rund 18 s vor. Das kostet nur Renderzeit, man sieht es nicht.
+- `docs/shots.md` und `data/rows.json` sind erzeugt und kennen meine letzte Korrektur an der Bildzeile 4.30 noch nicht. Einmal `python3 tools/shots118.py .` laufen lassen, wenn beide Stationen fertig sind.
