@@ -43,16 +43,10 @@ Letztes Bild von 4.51 (770,30 s, volle Größe): Schatten des Babys x 850 bis 10
 ## Einrichten auf einem anderen Rechner
 Alle Befehle und Aufträge rechnen mit diesen Orten: Repo in `/home/user/scenario`, Arbeitsordner `/tmp/claude-0/f111v7/` mit `audio/`, `clips/` und `frames/`, Hilfswerkzeuge in `/tmp/claude-0/` (`t/`, `r2/`, `blick/`, `s4/werkzeug/`, `listen/`). Ton, Musik, Clips und Hilfswerkzeuge liegen im gesicherten Arbeitsstand, nicht in diesem Repo.
 
+0. **Bausatz:** einmal `npm ci --prefix bausatz` im Repo.
 1. **Bilder der Clips** (ohne sie bleiben die Clip-Plätze schwarz, geprüft: gibt genau dieselben Bilder):
    ```
-   while read -r c a b; do mkdir -p /tmp/claude-0/f111v7/frames/$c; ffmpeg -v error -y -ss $a -to $b -i /tmp/claude-0/f111v7/clips/$c.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 /tmp/claude-0/f111v7/frames/$c/f%05d.jpg </dev/null; done <<'EOF'
-   C2 0.76 8.20
-   C3 6.80 14.40
-   C4 3.80 8.35
-   C6 4.36 9.23
-   C7 7.28 17.03
-   C8 10.47 19.14
-   EOF
+   for x in "C2 0.76 8.20" "C3 6.80 14.40" "C4 3.80 8.35" "C6 4.36 9.23" "C7 7.28 17.03" "C8 10.47 19.14"; do set -- $x; mkdir -p /tmp/claude-0/f111v7/frames/$1; ffmpeg -v error -y -ss $2 -to $3 -i /tmp/claude-0/f111v7/clips/$1.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 /tmp/claude-0/f111v7/frames/$1/f%05d.jpg </dev/null; done
    ```
    C1 hat kein Bild, nur Ton. Danach bei jedem Zeichenbefehl `CLIP_FRAMES=/tmp/claude-0/f111v7/frames` davorsetzen.
 2. **Stimme:** `python3 audio/timeline.py /tmp/claude-0/f111v7/audio` baut `vo_only.wav` und `vo_master.wav` aus den Aufnahmen in `dl/` und `clipwav/`. `timing.json` darf sich dabei nicht ändern (`git diff` muss leer bleiben).
