@@ -2,7 +2,7 @@
 // Metres: x to the right, y up, z away from us. The front of the desk stands at z = 0. Everything of his is five times as large as at the other desks.
 import { collar } from '../../../../bausatz/coat.mjs';
 import {
-  circlePts, clamp, dress, form, glide, H, halo, handShape, kf, limb, lin, mix, mixHex, orb, P, personF, prng, rgba, s2, scaled, sh, spring, type, W, words,
+  art, circlePts, clamp, dress, form, glide, H, halo, handShape, kf, limb, lin, memo, mix, mixHex, orb, P, personF, prng, rgba, s2, scaled, sh, spring, type, W, widthOf, words,
 } from '../../../../bausatz/index.mjs';
 import { breath } from '../../../../bausatz/person-parts.mjs';
 import { seenFrom } from '../../../../bausatz/slices.mjs';
@@ -181,7 +181,7 @@ export const zeroTurnsChair = {
 
 // ── 4.11 to 4.13 ──
 const VISITOR = dress(['#4350a4', '#c6f2ff', '#141a4c'], 'light', { hair: '#17132e' });
-const STANDS = [2.72, 0, -2.1];
+const STANDS = [-4.5, 0, -2.1]; // on the left: what he asks runs from him to the right, as one reads
 export function askedPlan(s) {
   return { from: s.r('4.11'), december: s.w('December'), asked: s.w('asked'), boss: s.w('boss'), anything: s.w('anything'), stuck: s.w('stuck'), twenty: s.r('4.12'), once: s.r('4.13'), out: s.r('4.14') };
 }
@@ -196,29 +196,176 @@ export function askedCamera(t, p) {
   ]);
   return eye({ at: [x, y, z], f: 1250, cy, near: 0.05 });
 }
-/** The paper that hangs over the front of the desk. It rolls further down for the question, and he pulls it up when he answers */
-function petition(ctx, see, t, p) {
-  const away = s2(lin(p.twenty - 0.5, p.twenty + 0.1, t));
-  if (away >= 1) return;
-  const [wide, x] = [6.7, -2.6];
-  const deep = 100 * mix(0.66, 1.74, s2(lin(p.anything - 0.5, p.anything - 0.06, t)));
-  const half = wide * 50;
-  onFace(ctx, toDesk(see), [0.16, BOSS.top + 0.012, x], (c) => {
-    c.save();
-    c.beginPath();
-    c.rect(-half - 30, -1.4, 2 * half + 80, 400);
-    c.clip();
-    c.translate(0, -away * (deep + 14));
-    const curl = 7 + 3 * Math.sin(1.3 * t);
-    form(c, [[-half + 9, 4], [half + 13, 4], [half + 13, deep + 10], [-half + 9, deep + 10]], rgba('#070a30', 0.55));
-    form(c, (q) => { q.moveTo(-half, -1.2); q.lineTo(half, -1.2); q.lineTo(half, deep); q.bezierCurveTo(half * 0.4, deep + curl, -half * 0.4, deep - curl * 0.4, -half, deep + 2); q.closePath(); }, '#f3ead8', sh(0, deep + 10, 0, deep * 0.35, '#b79fc4', 0.6), sh(half, 0, half * 0.2, 0, P.c1, 0.3), sh(0, 0, 0, 14, '#ffffff', 0.7));
-    type(c, 'DECEMBER', -half + 26, 46, { size: 34, font: 'sans', weight: 700, sp: 2.4, color: '#5a4fa0', a: lin(p.december - 0.02, p.december + 0.2, t) });
-    words(c, t, [{ w: 'ANYTHING', t: p.anything, e: p.anything + 0.3 }, { w: 'STUCK?', t: p.stuck, e: p.stuck + 0.3 }], -half + 24, 122, { size: 66, font: 'sans', weight: 800, sp: 0.4, color: '#1a1f66' });
-    c.restore();
-  });
+/** A calendar to tear leaves off, as large as everything of his. It stands at the back of the desk, on the left. half = half its width, high = how long a leaf is */
+const CALENDAR = { x: -5, z: 2.05, half: 1.7, high: 2.6, foot: BOSS.top + 0.42 };
+/** One leaf in cm, (0, 0) = the middle of its upper edge: the month, and under it five weeks */
+function month(c, name) {
+  const [w, h] = [CALENDAR.half * 200, CALENDAR.high * 100];
+  form(c, (q) => q.rect(-w / 2, 0, w, h), '#ddd4f0', sh(0, h, 0, h * 0.2, '#7d74bd', 0.75), sh(w / 2, 0, w * 0.1, 0, P.c1, 0.4));
+  form(c, (q) => q.rect(-w / 2, 0, w, 84), '#5046a8', sh(-w / 2, 0, w * 0.2, 0, '#2a2574', 0.8));
+  type(c, name, 0, 61, { size: 55, font: 'sans', weight: 800, sp: 1.2, align: 'center', color: '#fff4d8' });
+  for (let day = 0; day < 35; day++) form(c, (q) => q.roundRect(-w / 2 + 25 + (day % 7) * 42, 104 + 30 * Math.floor(day / 7), 34, 22, 3), day % 7 > 4 ? '#a99bd8' : '#8f86c8');
+}
+/** The two sides of a leaf as pictures: its front, and its back where the weeks shine through */
+const leafSide = (name) => art(`calendar leaf ${name ?? 'back'}`, CALENDAR.half * 200, CALENDAR.high * 100, (c) => {
+  const [w, h] = [CALENDAR.half * 200, CALENDAR.high * 100];
+  if (name) { c.translate(w / 2, 0); month(c, name); return; }
+  form(c, (q) => q.rect(0, 0, w, h), '#8f87d2', sh(0, 0, w * 0.7, h, '#5a52a8', 0.75), sh(w, h, w * 0.5, h * 0.3, '#c9c2f2', 0.5));
+  for (let day = 0; day < 35; day++) form(c, (q) => q.roundRect(25 + (day % 7) * 42, 104 + 30 * Math.floor(day / 7), 34, 22, 3), rgba('#5a52a8', 0.28));
+}, 1.4);
+/** November is over: its leaf tears off, tips forward over the desk and sails to the floor in front of the visitor. It is a bent sheet, so we never see it as a mere line. */
+function calendar(ctx, see, t, p, before) {
+  const { x, z, half, high, foot } = CALENDAR;
+  const own = t - p.from - 0.3;
+  if (before) { // it stands behind the folders
+    const to = toDesk(see);
+    const [l, top] = see([x - half - 0.12, foot + high + 0.16, z]);
+    const [r, low, k] = see([x + half + 0.12, BOSS.top, z]);
+    form(ctx, (c) => c.roundRect(l, top, r - l, low - top, 0.09 * k), '#2c3190', sh(l, 0, mix(l, r, 0.4), 0, '#141858', 0.8), sh(r, 0, mix(r, l, 0.3), 0, P.c2, 0.45));
+    onFace(ctx, to, [-z, foot + high, x], (c) => {
+      month(c, 'DECEMBER');
+      for (const side of [-1, 1]) { form(c, (q) => q.arc(side * 96, 4, 8, 0, 7), '#12164e'); form(c, (q) => q.roundRect(side * 96 - 4, -22, 8, 30, 4), '#b9b2ee', sh(side * 96 + 4, 0, side * 96 - 4, 0, '#4a45a0', 0.8)); }
+    });
+  }
+  if (before !== own < 0.18) return; // once it has left the calendar, the leaf flies in front of everything on the desk
+  const [cx, cy, cz, tip, sway, bend] = glide(Math.max(0, own), [
+    [0, [x, foot + high / 2, z - 0.02, 0, 0, 0]],
+    [0.18, [x + 0.1, foot + high / 2 + 0.28, z - 0.75, 0.2, 0.1, 0.7]],
+    [0.42, [x + 1.3, foot + high / 2 - 0.1, -0.7, 0.72, 0.04, 1.1]],
+    [0.7, [x + 3.1, 1.9, -1.5, 1.34, -0.2, 1.25]],
+    [0.98, [x + 3, 0.12, -1.6, 1.52, -0.06, 0.5]],
+    [1.25, [x + 2.95, 0.1, -1.6, 1.55, -0.03, 0.34]],
+    [4, [x + 2.95, 0.1, -1.6, 1.55, -0.03, 0.34]],
+  ]);
+  const ROWS = 12;
+  const right = [Math.cos(sway), Math.sin(sway), 0];
+  const lines = [[cx, cy, cz]]; // from its middle the sheet bends to both ends
+  const up = (row) => { const angle = tip + bend * (0.5 - (row + 0.5) / ROWS); return [-Math.sin(sway) * Math.cos(angle), Math.cos(sway) * Math.cos(angle), -Math.sin(angle)]; };
+  for (let row = ROWS / 2 - 1; row >= 0; row--) lines.unshift(lines[0].map((value, i) => value + (high / ROWS) * up(row)[i]));
+  for (let row = ROWS / 2; row < ROWS; row++) lines.push(lines.at(-1).map((value, i) => value - (high / ROWS) * up(row)[i]));
+  const ends = lines.map((middle) => [-half, half].map((across) => see(middle.map((value, i) => value + across * right[i]))));
+  if (ends.some((pair) => pair.some((point) => point[3] < 0.5))) return;
+  if (cz < 0) { // its shadow on the floor
+    const [sx, sy, sk] = see([cx, 0, cz]);
+    halo(ctx, sx, sy, 1.9 * sk, '#05082a', 0.8 * (1 - clamp(cy / 4.5)), { flat: 0.2, op: 'source-over', grain: 0.5 });
+  }
+  const rows = Array.from({ length: ROWS }, (_, row) => ({ row, a: ends[row], b: ends[row + 1] })).toSorted((one, other) => other.a[0][3] - one.a[0][3]);
+  for (const { row, a: [a, b], b: [c, d] } of rows) {
+    const shown = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0; // do we see its front
+    const picture = leafSide(shown ? 'NOVEMBER' : null);
+    const [w, h] = [picture.width, picture.height / ROWS];
+    const [mx, my] = [(a[0] + b[0] + c[0] + d[0]) / 4, (a[1] + b[1] + c[1] + d[1]) / 4];
+    ctx.save();
+    ctx.beginPath(); // every row is cut to its true outline, or the sides of the sheet would have steps
+    for (const [x0, y0] of [a, b, d, c]) { const long = Math.hypot(x0 - mx, y0 - my) || 1; ctx.lineTo(x0 + (0.5 * (x0 - mx)) / long, y0 + (y0 > my ? 0.7 : -0.7)); }
+    ctx.closePath();
+    ctx.clip();
+    ctx.transform((1.03 * (b[0] - a[0] + d[0] - c[0])) / 2 / w, (1.03 * (b[1] - a[1] + d[1] - c[1])) / 2 / w, (c[0] - a[0] + d[0] - b[0]) / 2 / h, (c[1] - a[1] + d[1] - b[1]) / 2 / h, mx, my);
+    const [from, until] = [Math.max(0, row * h - 6), Math.min(picture.height, (row + 1) * h + 6)];
+    ctx.drawImage(picture, 0, from, w, until - from, -w / 2, from - (row + 0.5) * h, w, until - from);
+    ctx.restore();
+  }
 }
 /** A way from … to that is pulled towards over, u 0..1 */
 const arched = (from, over, to, u) => from.map((value, i) => mix(mix(value, over[i], u), mix(over[i], to[i], u), u));
+/** His right wrist in the units of the body, up 0..1 = from hanging down to high above his head */
+const wrist = (up) => arched([134, -466], [380, -760], [183, -960], up);
+const raised = (t, p) => s2(lin(p.asked - 0.2, p.asked + 0.2, t)) * (1 - s2(lin(p.twenty - 0.4, p.twenty + 0.15, t)));
+/**
+ * What he asks is a strip of paper: he throws the roll up to the boss. On its way the paper grows from the size of a small human to the size of everything up there, and at the end the roll stands on the desk. When the boss answers, it is rolled up and gone.
+ * u = 0 in his hand … 1 on the desk. at(u) → [x, y, z, half its height] in metres
+ */
+const TALL = 1.74;
+const LINE = 'ANYTHING STUCK?';
+const LETTER = { font: 'sans', weight: 800 };
+const strip = (hand, until, t) => (u) => {
+  const lift = 0.85 * Math.sin(Math.PI * clamp(until)) * (u / Math.max(0.05, until)) ** 2; // the flying roll takes it along in an arc
+  const wave = 0.075 * Math.sin(8.4 * u - 2.6 * t) * Math.sin(Math.PI * clamp(u));
+  const half = mix(0.29, 0.82, clamp(u)) * mix(0.22, 1, s2(lin(-0.03, 0.09, u))); // he has gathered its beginning in his hand
+  return [mix(hand[0], 4.05, u), mix(hand[1], BOSS.top + 0.86, u) - 1.9 * u * (1 - u) + lift + wave, mix(hand[2], -0.5, u) + 0.8 * s2(lin(0.9, 1, u)), half];
+};
+const handAt = (up, t) => { const [x, y] = wrist(up); return [STANDS[0] + (x * TALL) / 1000, STANDS[1] + ((-y + 22 + breath(t)) * TALL) / 1000, STANDS[2]]; };
+/** Where every letter stands on the strip: [letter, its place u, its size in px for every px of half the strip]. The letters grow with the paper */
+const lettersOn = (ctx) => memo('letters of the question', () => {
+  const see = eye({ at: [0.05, 1.5, -10.6], f: 1250, cy: 780, near: 0.05 });
+  const place = strip(handAt(1, 0), 1, 0);
+  const lay = (size) => {
+    let u = 0.06;
+    return [...LINE].map((letter) => {
+      const [[x, y], [nx, ny, k]] = [see(place(u)), see(place(u + 0.02))];
+      const wide = ((widthOf(ctx, letter, { ...LETTER, size: 100 }) + 3) / 100) * size * place(u)[3] * k / (Math.hypot(nx - x, ny - y) / 0.02);
+      u += wide;
+      return [letter, u - wide / 2, size, u];
+    });
+  };
+  let size = 1.6;
+  for (let i = 0; i < 24; i++) size *= Math.sqrt(0.875 / (lay(size).at(-1)[3] - 0.06)); // until the line ends just before the roll
+  return lay(Math.min(size, 1.9));
+});
+function question(ctx, see, t, p) {
+  const until = glide(t, [[p.asked + 0.02, 0], [p.asked + 0.3, 0.06], [p.anything - 0.1, 0.12], [p.anything + 0.4, 0.5], [p.stuck + 0.38, 1], [p.stuck + 2, 1]]);
+  const from = s2(lin(p.twenty - 0.62, p.twenty - 0.06, t));
+  const sunk = lin(p.twenty - 0.1, p.twenty + 0.16, t) ** 2;
+  if (sunk >= 1) return;
+  const place = strip(handAt(raised(t, p), t), until, t);
+  /** A point of the strip on the screen: its middle, the direction it runs in, half its height in px */
+  const point = (u) => {
+    const [x, y, z, half] = place(u);
+    const [[sx, sy, k], [ax, ay], [bx, by]] = [see([x, y, z]), see(place(u - 0.01)), see(place(u + 0.01))];
+    const long = Math.hypot(bx - ax, by - ay) || 1;
+    return { x: sx, y: sy, dx: (bx - ax) / long, dy: (by - ay) / long, half: half * k };
+  };
+  const [first, last] = [from < until ? from : until, until];
+  if (last - first > 0.004) {
+    const spots = Array.from({ length: 49 }, (_, i) => point(mix(first, last + 0.016, i / 48))); // it goes on a little behind the roll
+    const sheet = [...spots.map(({ x, y, dx, dy, half }) => [x + dy * half, y - dx * half]), ...spots.toReversed().map(({ x, y, dx, dy, half }) => [x - dy * half, y + dx * half])];
+    ctx.save(); // its shadow on the front of the desk
+    ctx.beginPath();
+    ctx.rect(-40, see([0, BOSS.top, -0.14])[1], W + 80, see([0, 0, 0])[1] - see([0, BOSS.top, -0.14])[1]);
+    ctx.clip();
+    form(ctx, sheet.map(([x, y]) => [x + 16, y + 40]), rgba('#070a30', 0.55));
+    ctx.restore();
+    const [a, b] = [spots[0], spots.at(-1)];
+    const waves = ctx.createLinearGradient(a.x, a.y, b.x, b.y); // where the paper leans towards the light it is bright
+    for (let i = 0; i <= 14; i++) waves.addColorStop(i / 14, mixHex('#d9c9dd', '#fff6e4', clamp(0.62 + 0.55 * Math.cos(8.4 * mix(first, last, i / 14) - 2.6 * t + 0.6))));
+    ctx.save();
+    ctx.beginPath();
+    sheet.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = waves;
+    ctx.fill();
+    ctx.clip();
+    const middle = spots[24];
+    form(ctx, (c) => c.rect(-40, -40, W + 80, H + 80), null, sh(middle.x + middle.half, middle.y + 1.4 * middle.half, middle.x, middle.y - 0.1 * middle.half, '#8f7fc0', 0.5));
+    for (const [letter, u, size, end] of lettersOn(ctx)) {
+      if (end < first || end > last + 0.06) continue;
+      const { x, y, dx, dy, half } = point(u);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(dy, dx));
+      type(ctx, letter, 0, 0.36 * size * half, { ...LETTER, size: size * half, align: 'center', color: '#1a1f66' });
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  // the roll itself: it gets thinner while the paper runs off it, and thicker again when it is rolled up
+  const { x, y, dx, dy, half } = point(until);
+  const r = half * (0.42 - 0.17 * until + 0.17 * from);
+  const spin = (until - from) * 26;
+  ctx.save();
+  if (sunk > 0) { ctx.beginPath(); ctx.rect(-40, -40, W + 80, see([0, BOSS.top, -0.14])[1] + 40); ctx.clip(); } // it goes down behind the edge of the desk
+  const stood = t - p.stuck - 0.36;
+  ctx.translate(x + 0.55 * r, y + sunk * 2.6 * half);
+  ctx.rotate(mix(Math.atan2(dy, dx), 0, s2(until)) + (stood > 0 ? 0.07 * Math.exp(-5 * stood) * Math.sin(15 * stood) : 0));
+  const tall = half * 1.02;
+  if (until > 0.97) form(ctx, (c) => c.ellipse(0.5 * r, tall, 1.9 * r, 0.3 * r, 0, 0, 7), rgba('#070a30', 0.5));
+  form(ctx, (c) => { c.moveTo(-r, -tall); c.ellipse(0, -tall, r, 0.24 * r, 0, Math.PI, 2 * Math.PI); c.lineTo(r, tall); c.ellipse(0, tall, r, 0.24 * r, 0, 0, Math.PI); c.closePath(); }, '#f3ead8', sh(r, 0, -0.5 * r, 0, '#8f7fc0', 0.9), sh(-r, 0, -0.3 * r, 0, '#ffffff', 0.6));
+  for (let i = 0; i < 3; i++) { // the edge of the paper runs round with it
+    const angle = (((spin + i * 2.1) % TURN) + TURN) % TURN;
+    if (angle < Math.PI) form(ctx, (c) => c.rect(-r * Math.cos(angle) - 0.02 * r, -tall, Math.max(1, 0.05 * r * Math.sin(angle)), 2 * tall), rgba('#7d6fb4', 0.45 * Math.sin(angle)));
+  }
+  ctx.restore();
+}
 /** The arms of the visitor in the units of the body: at up = 0 they hang as the kit lets them hang, then the right hand goes up in an arc. The arm 'reach' of the kit begins with a bent elbow, that would be a jump */
 function visitorsArms(c, t, up, { l, r }) {
   const [coat, lit, dark] = VISITOR.coat;
@@ -232,36 +379,43 @@ function visitorsArms(c, t, up, { l, r }) {
   c.save();
   c.translate(0, -breath(t));
   arm(-1, [138, -606], [134, -466], 31, l, 0);
-  arm(1, arched([138, -606], [231, -713], [160, -848], up), arched([134, -466], [380, -760], [183, -960], up), mix(31, 28, up), r, -up);
+  arm(1, arched([138, -606], [231, -713], [160, -848], up), wrist(up), mix(31, 28, up), r, -up);
   collar(c, VISITOR, seenFrom(Math.PI), { l, r }); // the hood lies over his shoulders
   c.restore();
 }
-/** The visitor, seen from behind: a small bow, then he raises his hand and looks up. Where the machine looks it becomes light */
-function visitor(ctx, see, t, p, looksDown) {
-  const [x, y, k] = see(STANDS);
-  const high = 1.74 * k;
-  if (y - high > H + 40 || see(STANDS)[3] < 1) return;
+/** Where the machine looks it becomes light: a cone from its disc down to the visitor */
+function lookOnHim(ctx, see, looksDown) {
+  const [x, y, k, deep] = see(STANDS);
+  if (y - TALL * k > H + 40 || deep < 1) return;
   const [dx, dy, dk] = see([BOSS.chair[0], 6.56, 4.4]);
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
+  const side = Math.sign(STANDS[0] - BOSS.chair[0]);
   const wide = 1.35 * k;
-  const rim = Array.from({ length: 13 }, (_, i) => { const angle = mix(1.62, 0.16, i / 12); return [dx + 2.76 * dk * Math.cos(angle), dy + 2.76 * dk * Math.sin(angle)]; });
-  const beam = [...rim, [x + wide, y], [x + 0.6 * wide, y + 0.12 * wide], [x - 0.6 * wide, y + 0.12 * wide], [x - wide, y]];
-  if (looksDown > 0) form(ctx, beam, null, sh(dx, dy, x, y + 0.5 * k, '#3fa9cc', 0.62 * looksDown, 1.6));
-  ctx.restore();
+  if (looksDown > 0) {
+    const rim = Array.from({ length: 13 }, (_, i) => { const angle = mix(1.62, 0.16, i / 12); return [dx + side * 2.76 * dk * Math.cos(angle), dy + 2.76 * dk * Math.sin(angle)]; });
+    const beam = [...rim, [x + side * wide, y], [x + side * 0.6 * wide, y + 0.12 * wide], [x - side * 0.6 * wide, y + 0.12 * wide], [x - side * wide, y]];
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    form(ctx, beam, null, sh(dx, dy, x, y + 0.5 * k, '#3fa9cc', 0.62 * looksDown, 1.6));
+    ctx.restore();
+  }
   halo(ctx, x, y, 1.5 * k, P.c2, 0.35 + 0.55 * looksDown, { flat: 0.16, grain: 0.3 });
   halo(ctx, x, y - 0.95 * k, 1.5 * k, P.c2, 0.25 + 0.4 * looksDown, { grain: 0.35 });
-  longShadow(ctx, [x, y], see([3.52, 0, -4.45]), high, (c, look) => personF(c, 0, 0, 1000, { t, back: 1, hair: 'short', arms: 'down', look }), { colour: '#05082a', a: mix(0.4, 0.8, looksDown), wide: 1.05 }); // away from the disc
+}
+/** The visitor, seen from behind: a small bow, then he throws his question up to the desk and looks after it, the end of the paper in his hand */
+function visitor(ctx, see, t, p, looksDown) {
+  const [x, y, k, deep] = see(STANDS);
+  const high = TALL * k;
+  if (y - high > H + 40 || deep < 1) return;
+  longShadow(ctx, [x, y], see([STANDS[0] - 1.7, 0, STANDS[2] - 2.3]), high, (c, look) => personF(c, 0, 0, 1000, { t, back: 1, hair: 'short', arms: 'down', look }), { colour: '#05082a', a: mix(0.4, 0.8, looksDown), wide: 1.05 }); // away from the disc
   halo(ctx, x - 0.06 * k, y + 0.012 * k, 0.6 * k, '#05082a', 0.95, { flat: 0.17, op: 'source-over', grain: 0.4 });
   const bow = s2(lin(p.december - 0.1, p.december + 0.35, t)) * (1 - s2(lin(p.december + 0.6, p.asked - 0.05, t)));
-  const raise = s2(lin(p.asked - 0.12, p.asked + 0.3, t)) * (1 - s2(lin(p.stuck + 0.6, p.stuck + 1.2, t)));
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(1, 1 - 0.07 * bow);
   const u = high / 1000;
-  const light = { l: 0.9, r: 0.4 };
+  const light = { l: 0.4, r: 0.9 };
   personF(ctx, 0, 0, high, { look: VISITOR, t, back: 1, nod: mix(-0.9 * bow, 0.95, s2(lin(p.asked - 0.2, p.asked + 0.35, t))), hair: 'short', arms: 'none', ...light });
-  scaled(ctx, 0, 0, u, (c) => visitorsArms(c, t, raise, light));
+  scaled(ctx, 0, 0, u, (c) => visitorsArms(c, t, raised(t, p), light));
   const [cx, cy] = [-137 * u, -430 * u]; // the briefcase in his left hand
   form(ctx, (c) => c.roundRect(cx - 86 * u, cy + 16 * u, 172 * u, 128 * u, 12 * u), '#8f5a46', sh(cx + 80 * u, cy + 140 * u, cx - 40 * u, cy + 30 * u, '#3a2142', 0.85), sh(cx - 86 * u, cy, cx - 30 * u, cy + 40 * u, '#e0a070', 0.7));
   form(ctx, (c) => c.rect(cx - 86 * u, cy + 66 * u, 172 * u, 9 * u), '#4a2a34');
@@ -318,10 +472,13 @@ export function asked(ctx, t, s) {
       if (quote > 0) saying(c, t, s, p, quote);
     },
   });
+  calendar(ctx, see, t, p, true);
   draw(folders.filter((one) => one.share <= 0.3)); // still at their pile: we look up from below, and the edge of the desk hides what lies behind it
   desk(ctx, see, 1);
-  petition(ctx, see, t, p);
+  lookOnHim(ctx, see, looksDown);
+  question(ctx, see, t, p);
   draw(folders.filter((one) => one.share > 0.02 && one.deep <= 4.4), (one) => s2(lin(0.02, 0.28, one.share))); // they come out in front of it
+  calendar(ctx, see, t, p, false);
   visitor(ctx, see, t, p, looksDown);
 }
 /** His answer, word by word with the voice. The name stands under it from the first word on */
