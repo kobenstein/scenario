@@ -115,7 +115,12 @@ Jakob: „irgendwie is mir das zu verkopft“, weiß nicht warum. Unsere Diagnos
 
 ## Ab 2026-12-23 · wieder aktiv (Skill `good-takeoff-skript`)
 Jakobs Skript- und Hörfassungs-Feedback kommt ab jetzt wieder hierher: Datum · Film · Wortlaut · Regel. Die Montags-Lernschleife des Skills liest diesen Teil.
+
+## 2026-12-23 · #113 The Biggest AI Boom Has Barely Begun (Testfilm Skript-Skill, Hörfassung V3)
+- 17:30 Wien (Sprachanruf) Jakob: „Ich habe mir das Skript angehört. Super geworden übrigens. Top, top, top, top. Also ich glaube, wir können den Skill so belassen. Ich finde es wirklich geil. Staunen war ein bisschen zu wenig, aber das ist egal, das brauchen wir jetzt nicht einbauen.“ → Regel: Skill `good-takeoff-skript` bleibt wie er ist (inkl. Staunen-Note aus PR #133); kein Nachbessern von #113 V3, Freigabe zum Bau. Kritik-Noten vor Freigabe: Bindung 8, Neuheit 8, Staunen 6,5 (danach überarbeitet, nicht neu benotet). Lehre: Staunen bleibt die schwächste Note, bei den nächsten Skripten im Staunen-Faktenzettel und in Runde 1 gezielt darauf achten.
+
 - 23.12. · #118 AGI Explained · „AGI immer ausschreiben! Damit es im Voiceover gut klingt“ · Regel: AGI/ASI im Sprechertext ausschreiben (REGELN §5.4).
 - 23.12. · #118 AGI Explained · „he sells the product hast du sicher schon 20 mal gesagt das nervt – die zuschauer wollen nicht das immer dasselbe gesagt wird“ · Regel: keine Wendung öfter als 2× pro Skript (REGELN §5.4b, Skill „Nichts zweimal sagen“).
+- 23.12. · #111 2027 · „ok bin bei 111 ausgestiegen … werden dort auch durchbrüche vorhergesagt die 2027 kommen“ → „na mach es so mal“ (mehr konkrete Durchbrüche, Büro-Teil kürzer) · Regel: Ein Ausblick-Film lebt von konkreten, datierten Durchbrüchen mit Staunen; Alltags-/Büro-Folgen höchstens eine Station.
 - 23.12. · #118 AGI Explained · als KI-Klang markiert: „No manual, no hint at the goal.“ · „Seven lines in: three checkmarks, three halves, one blank.“ · „Soon.“ „Not yet.“ „Already here.“ · Regel: keine Stakkato-Ketten, kein aufgezählter Listenstand.
 - 23.12. · #118 AGI Explained · zum Clip von Paul Christiano: „wiederholt sich da nich mit anderen filmen?“ · Regel: Clips vor dem Einbau gegen die letzten Filme prüfen (Clip gestrichen).

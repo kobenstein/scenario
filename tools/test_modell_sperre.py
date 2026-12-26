@@ -5,6 +5,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
+sys.path.insert(0, str(HIER))
+import modell_sperre
 CFG = json.loads((HIER.parent / 'regeln/modell.json').read_text(encoding='utf-8'))
 SOLL, STUFE, ALT = CFG['modell'], CFG['denkstufe'], 'claude-opus-5-5'
 JAKOB = 'cmsg_' + '0' * 24                                                          # erfundene Nachricht für den Test der Ausnahme
@@ -48,9 +50,12 @@ class Protokoll:
 
     def schreibt(self, inhalt, modell=SOLL, teil=None): self.ruft('Write', {'file_path': 'neu', 'content': inhalt}, modell, teil)
 
-    def agent(self, name, schreibt='', liest='', modell=SOLL, **eingabe):
+    def zeigt(self, inhalt): self.ergebnis(self.ruft('Bash', {'command': 'cat a.mjs'}), inhalt)
+
+    def agent(self, name, schreibt='', liest='', modell=SOLL, tut='', **eingabe):
         id = self.ruft('Agent', {'description': name, 'prompt': 'Bau das bitte.', 'model': 'opus', 'subagent_type': 'general-purpose', **eingabe}, modell)
         if liest: self.ergebnis(self.ruft('Read', {'file_path': 'alt'}, modell, id), liest, id)
+        if tut: self.ruft('Bash', {'command': tut}, modell, id)
         self.schreibt(schreibt, modell, id); self.ergebnis(id, 'fertig', lief=modell)
 
     def holt(self, nr, **eingabe):
@@ -85,10 +90,35 @@ class Sperre(unittest.TestCase):
 
     def test_kleine_aenderung_bleibt_frei(self):
         self.p.agent('Szene bauen', code(1), effort=STUFE); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 5)); self.lauf('--anfang', sagt='FREI')
-        self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_viele_kleine_aenderungen_per_skript_sind_naehte(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); neu = code(1).replace('ctx.', 'bild.', 25); self.datei('code/scenes/a.mjs', neu); self.assertIn('Nähte', self.lauf('--anfang', '--zeige', '--nur-lesen', sagt='FREI'))
+        self.p.zeigt(neu); self.p.schreibt(neu); self.lauf('--anfang', sagt='FREI'); neu = neu.replace(' + t', ' + zeit', 25); self.datei('code/scenes/a.mjs', neu); self.lauf('--anfang', sagt='FREI')
+
+    def test_naehte_brauchen_das_ganze_protokoll(self):
+        for i in range(1, 4): self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE)
+        self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI'); [self.p.agent(f'Szene {i} bauen', code(i), effort=STUFE) for i in range(4, 12)]; self.p.misst(STUFE)
+        self.datei('code/scenes/a.mjs', code(1) + code(9)); self.lauf('--nur-lesen', fehlt=(0,), sagt='FREI')
+        self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf(fehlt=(0,), endet=3, sagt='reicht erst bis'); self.lauf('--anfang', sagt='FREI')
+
+    def test_zu_dichte_aenderungen_sind_keine_naehte(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.').replace(' + t', ' + zeit').replace(' * t', ' * zeit')); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_naht_nur_wenn_niemand_falsches_an_dateien_war(self):
+        self.p.agent('Szene bauen', code(1), effort=STUFE); self.p.agent('Namen ändern', tut="sed -i 's/ctx/bild/' a.mjs", effort='medium'); self.datei('code/scenes/a.mjs', code(1).replace('ctx.', 'bild.', 25)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
+
+    def test_alter_code_mit_kleinen_aenderungen(self):
+        neu = code(1).replace('ctx.', 'bild.', 25); self.p.agent('Szene bauen', neu, liest=code(1), effort=STUFE); self.datei('code/scenes/a.mjs', neu); self.lauf('--anfang', endet=2, sagt='nur abgeschrieben')
+
+    def test_alter_block_zwischen_sauberem_code(self):
+        self.p.agent('Szene bauen', code(1) + code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(1) + code(3) + code(2)); self.lauf('--anfang', endet=2, sagt='nirgends geschrieben')
 
     def test_agent_ohne_effort_erbt_die_hauptsitzung(self):
         self.p.agent('Szene bauen', code(1)); self.datei('code/scenes/a.mjs', code(1)); self.lauf('--anfang', sagt='FREI')
+
+    def test_nachweis_als_abstaende_und_in_der_alten_form(self):
+        werte = {modell_sperre.kurz(str(i)) for i in range(50000)}; neu = modell_sperre.packe(werte); alt = ''.join(sorted(werte))
+        self.assertEqual((modell_sperre.entpacke(neu), modell_sperre.entpacke(alt), modell_sperre.entpacke(modell_sperre.packe(set()))), (werte, werte, set())); self.assertLess(len(neu), .6 * len(alt))
 
     # ---------- wird gestoppt ----------
     def test_agent_auf_medium(self):
@@ -156,6 +186,12 @@ class Sperre(unittest.TestCase):
         self.p = Protokoll(); self.p.misst(STUFE); self.p.agent('Bausatz schreiben', code(5, 'figur'), effort=STUFE); self.lauf(*bausatz, sagt='FREI: 2 Datei(en)')
         self.p = film_thread; self.lauf('--anfang', sagt='FREI: 4 Datei(en)')
         self.datei('../../bausatz/figur.mjs', code(5, 'figur') + code(6, 'hand')); self.lauf('--anfang', endet=2, sagt='bausatz/figur.mjs (50%)')
+
+    def test_szenen_die_der_bausatz_laedt(self):
+        self.datei('../../bausatz/index.mjs', 'export const createFilm = async ({ dir, chunks }) => Promise.all(chunks.map((name) => import(new URL(`scenes/${name}.mjs`, dir))));\n')
+        self.datei('code/film.mjs', "import { createFilm } from '../../../bausatz/index.mjs';\nexport const build = () => createFilm({ dir: import.meta.url, chunks: ['a'] });\n")
+        self.datei('code/lib/alt.mjs', code(3)); self.datei('code/scenes/a.mjs', code(1)); self.p.agent('Szene bauen', code(1), effort=STUFE, modell=ALT); self.lauf('--anfang', endet=2, sagt='code/scenes/a.mjs')
+        self.p.agent('Szene neu bauen', code(2), effort=STUFE); self.datei('code/scenes/a.mjs', code(2)); self.assertIn('nicht geprüft: code/lib/alt.mjs', self.lauf('--anfang', sagt='FREI: 3 Datei(en)'))
 
     def test_ohne_sitzung_und_ohne_nachweis(self): self.datei('code/scenes/a.mjs', code(1)); self.lauf(sitzung=None, endet=3, sagt='keine Claude-Sitzung')
 

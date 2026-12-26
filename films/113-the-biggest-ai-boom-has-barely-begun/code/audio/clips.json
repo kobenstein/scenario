@@ -1,0 +1,72 @@
+{
+ "_comment": "Film 113 clip metadata (clips_json.py). placeholder true = the clip is not cut yet, its slot is silent (cues spread over the estimated length). cues = [seconds from the slot start, subtitle line <= 34 chars].",
+ "clips": [
+  {
+   "id": "C1",
+   "kind": "clip",
+   "speaker": "Sam Altman",
+   "role": "CEO of OpenAI",
+   "source": "anAmTGcewX8 ca. 25:08-25:21",
+   "url": "https://www.youtube.com/watch?v=anAmTGcewX8&t=1508s",
+   "src_start": 1508.0,
+   "src_end": 1521.0,
+   "lower_third": "ORIGINAL FOOTAGE · SAM ALTMAN · CEO, OPENAI · STANFORD GSB · 21 OCT 2026",
+   "file": "C1.mp4",
+   "placeholder": false,
+   "fallback": false,
+   "dur": 11.215,
+   "slot_start": 481.18,
+   "slot_end": 492.395,
+   "sec": "2",
+   "transcript": "My, like, chronic disappointment in MBA students is that they always want to just, like, go do the thing that was cool, like, five years ago and not do the new thing. And I think this is a great time to go do the new thing.",
+   "in": 481.18,
+   "out": 492.395,
+   "ampel": "gruen",
+   "einordnung": "Sam Altman runs OpenAI, the company behind ChatGPT. Every beginner is one more customer for him. Years into the boom, listen to what he says about timing.",
+   "burned": false,
+   "offset": 0,
+   "fade_in": 0.01,
+   "fade_out": 0.06,
+   "gain_db": 0,
+   "cues": [
+    [
+     0.24,
+     "My, like, chronic disappointment"
+    ],
+    [
+     1.48,
+     "in MBA students is"
+    ],
+    [
+     3.21,
+     "that they always want to just,"
+    ],
+    [
+     4.2,
+     "like, go do the thing"
+    ],
+    [
+     4.93,
+     "that was cool, like,"
+    ],
+    [
+     6.76,
+     "five years ago"
+    ],
+    [
+     7.58,
+     "and not do the new thing."
+    ],
+    [
+     8.83,
+     "And I think this is a great time"
+    ],
+    [
+     10.17,
+     "to go do the new thing."
+    ]
+   ],
+   "cue_end": 11.37
+  }
+ ]
+}

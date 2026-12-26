@@ -1,6 +1,6 @@
 # Kanal-Learnings · The Good Takeoff
 
-Gesammelte Erkenntnisse aus den Analysen vom 2.11. bis 30.11.2026, mit Datum und Datenstand.
+Gesammelte Erkenntnisse aus den Analysen vom 2.11. bis 30.11.2026, ergänzt am 25.12.2026, mit Datum und Datenstand.
 Was als Regel gilt, steht in `regeln/REGELN.md`. Hier steht, **woraus** die Regeln entstanden sind und wie sicher das ist.
 Offene und geprüfte Hypothesen führt `analyse/woche/logbuch.md`.
 
@@ -38,6 +38,7 @@ Umsatzzahlen stehen bewusst nicht im öffentlichen Repo.
 - **Frühsignal**: Tag 2 ÷ Tag 1 unter ~0,5 = keine zweite Welle (29.11., bestätigt an #68: 0,17). · wahrscheinlich
 - **Wer im Katalog hält** (28.11.): Woche-1-Schnitt ≥ 2.500/Tag und ein zeitloses Du-Thema. Kein Film unter 1.500/Tag in Woche 1 hielt später mehr als 50/Tag. Halter bekommen 93–96 % ihrer späten Aufrufe von der Startseite. · wahrscheinlich
 - **Alte Treffer laufen in Wellen, neue Treffer stoßen sie an** (28.11., zwei Ereignisse). · Vermutung
+- **Der typische Film ist nach einer Woche fast fertig** (25.12., 38 lange Filme, älter als 28 Tage, Tagesaufrufe aus der Analytics API): im Median 57 % aller Aufrufe in 2 Tagen, 89 % in 7, 95 % in 14. Nach Aufrufen gewichtet 72 % in 7 Tagen, weil große Treffer länger laufen. Folge: Ein Test & Compare über zwei Wochen endet für die meisten Filme zu spät, Titel und Thumbnail müssen zum Start sitzen. · belegt
 
 ## 5. Publikum und Ausspielung
 

@@ -1,276 +1,276 @@
-H.01	W	LEITBILD (Thumbnail A): riesiges leuchtendes Blatt steht wie ein Tor in der Nacht, davor winzig du im gelben Mantel; oben auf dem Blatt ein leerer Kasten, daneben die Zeile EVERYTHING YOUR MIND CAN DO	N*
+H.01	W	LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel; Titel ab Bild 1; auf „arrives“ wächst hinter dem Blatt schon ein Cyan-Schein, auf „machine“ geht dahinter die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer	N*
 H.02	E	Der leere Kasten wird zum Zifferblatt einer Stoppuhr: 5:00, der Zeiger springt an	N
 H.03	S	Küchentisch von oben bei Nacht, eine Lampe, deine Hände in Amber am Handy, eine Nachricht geht hinaus	N
-H.04	E	Eine Fremde in der Mitte (Silhouette), zwei Leitungen: links Amber (du), rechts Cyan-Scheibe; über beiden ein Fragezeichen	N
+H.04	E	Eine Fremde in der Mitte (von hinten), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe; darüber hängt das Etikett HUMAN?	N
 H.05	E	Dein Chat in drei Blasen, je auf ihr Wort: Witz, Rücken, Tippfehler „teh“ (der Tippfehler wackelt kurz)	N
-H.06	S	Dein Daumen schwebt über dem Bildschirm, das Licht des Handys ist das einzige im Raum; der Uhrzeiger läuft im Fensterglas mit	N
+H.06	S	Auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, der zum Zeiger der Stoppuhr wird	N
 H.07	E	Zifferblatt schließt sich: 0:00	B
 H.08	E	Der Finger der Fremden senkt sich auf die Cyan-Leitung, sie leuchtet voll auf	N
 H.09	E	Etikett HUMAN klebt auf der falschen Seite; dein Amber-Licht dimmt	B
 H.10	S	Weite: du allein am Tisch, die Lampe atmet	N
-H.11	E	Vier Stühle in einer Reihe, fast drei davon füllen sich mit Cyan; ALMOST 3 OF 4 PICKED THE MACHINE · Quelle der Studie klein	N
-H.12	W	Das Leitbild-Blatt aus der Nähe: Kästchen reichen bis in die Dunkelheit	N
-H.13	W	Ganz unten glimmt ein leerer Kasten	B
-H.14	S	Morgenlicht im Flur, Uhr 8:47, eine Hand greift nach etwas, das außerhalb des Bildes liegt (Schlüssel nur angeschnitten, nicht verraten)	N
-1.01	M	Stift setzt auf ein echtes Blatt am Küchentisch, Zeilen schreiben sich: SMALL TALK · MENTAL MATH · A NEW GAME · COMFORT A CHILD …	N
-1.02	E	Großaufnahme ein Kasten, der Haken wird in einem Zug gezogen (Tinte, Papierfaser)	N
-1.03	E	SMALL TALK bekommt den Haken, mehrere Zeilen darunter folgen versetzt	B
-1.04	E	Kamera gleitet zu den leeren Kästen; die letzte Zeile ist nur angefangen, die Tinte bricht ab	N
-1.05	E	Kalenderblatt TODAY fällt, kein Kreis darum	N
-1.06	E	Der ganze Kalender: kein Tag ist rot, alle Felder werden zu kleinen Kästchen	N
-1.07	W	Titelmoment: AGI, EXPLAINED · die Kästchen ordnen sich zum Leitbild-Blatt, ein Haken fällt	N*
-1.08	E	Füllstand am Blattrand als Linie, das obere Ende offen	N
-1.09	E	Zwei Hände halten dasselbe Blatt an zwei Enden, eine zeigt auf den oberen, eine auf den unteren Rand	N
-1.10	E	Namenskarte GREG BROCKMAN · CO-FOUNDER, OPENAI; ein kleines Fähnchen WE'RE HERE steckt am Blatt	N
+H.11	E	Vier Spielrunden als vier Stühle, die Cyan-Scheibe geht über ihnen auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026	N
+H.12	W	Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; der leere Kasten fällt der Kamera voraus ins Dunkel	N
+H.13	W	Ganz unten bleibt der leere Kasten liegen und glimmt	B
+H.14	S	Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47; ein gelber Ärmel kommt klein von unten links, zwei Finger heben einen Ring vom Haken (nicht verraten, was daran hängt)	N
+1.01	M	Flacher Blick über den nächtlichen Küchentisch: Das leere Blatt aus dem Flur kippt nach hinten und liegt vor uns, groß und nah. Ein riesiger Stift in deiner Hand schreibt es voll, Zeile für Zeile bis in die Tiefe: SMALL TALK · MENTAL MATH · TRANSLATE …	N
+1.02	E	Dasselbe Blatt, noch tiefer gesehen: Es wölbt sich wie ein Hügel, hinter seiner fernen Kante geht die Cyan-Scheibe auf wie ein Mond. Ihr Licht fließt die Zeilen herunter, bei MENTAL MATH fällt der erste Haken in einem Zug	N
+1.03	E	Das Licht fließt weiter: SMALL TALK bekommt seinen Haken, dann fallen TRANSLATE, WRITE A LETTER und PLAN A TRIP hintereinander wie Schritte, die näher kommen	B
+1.04	E	Drei Kästen bleiben im Schatten: A NEW GAME, COMFORT A CHILD, FOLD A TOWEL. Ganz vorn, riesig vor der Linse, zieht deine Hand hastig noch einen neunten; mitten in der Zeile reißt die Tinte ab und steht als dicker Tropfen auf dem Papier	N
+1.05	E	Der Tropfen schwillt an und ist eine gewaltige tintenblaue Gewitterwolke. Darunter winzig du im Regenmantel, die Hand nach oben offen: Kein einziger Tropfen fällt hinein	N
+1.06	E	Blick von der Seite: Die Wolke, groß wie ein Gebirge, zieht über dich und das weite Land hinweg, ohne sich zu entladen	N
+1.07	W	LEITBILD, Titelmoment AGI, EXPLAINED: Vom letzten Rand der Wolke löst sich ein einziger Tintentropfen und fällt in den ersten Kasten des riesigen goldenen Blatts; sein Spritzer ist der Haken. Ein zweiter Tropfen, ein zweiter Haken	N*
+1.08	E	Das Blatt ist ein Regenmesser, höher als das Bild: Das Gold darin steigt Zeile um Zeile, die Marke FULL rückt jedes Mal weiter hinauf	N
+1.09	E	Ganz nah an der Marke FULL: Zwei fremde Hände, eine zieht sie herunter bis auf das Gold, die andere stemmt sie wieder hoch	N
+1.10	E	Das Blatt ist weites Land aus Papierzeilen im Streiflicht: Auf dem vordersten Kamm pflanzt ein Mann die Fahne WE'RE HERE, hinter ihm laufen die Zeilen bis zum Horizont. Namenskarte GREG BROCKMAN	N
 1.11	C	Clip C7 bildfüllend, Bauchbinde Name und Rolle, Quelle a16z	C
-1.12	S	Mondoberfläche mit einem einzigen klaren Fußabdruck: 20 JULY 1969, ein Tag, ein Punkt	N
-1.13	E	Namenskarte SHANE LEGG · CHIEF AGI SCIENTIST, GOOGLE DEEPMIND; ein zweites Fähnchen NOT YET	N
-1.14	E	Eine Hochsprunglatte auf der niedrigsten Kerbe: THE LEAST	N
+1.12	S	Mond, Streiflicht von der Seite: Ein Stiefel, riesig und angeschnitten, hebt ab und geht aus dem Bild; zurück bleibt ein einziger scharfer Abdruck, 20 JULY 1969. Die Kamera sinkt in seine Rippen	N
+1.13	E	Drei Buchstaben, höher als das Bild: A und G stehen schon, ein winziger Mann richtet am Seil das I auf. Weit hinten, wo die leeren Zeilen enden, steckt die Fahne NOT YET. Namenskarte SHANE LEGG	N
+1.14	E	Das I ist der Pfosten einer Hochsprunganlage, von ganz unten gesehen: Er lässt die Latte Kerbe um Kerbe auf die unterste, THE LEAST; vorn dunkel die Hinterköpfe des Publikums	N
 1.15	C	Clip C1 bildfüllend, Quelle The Straits Times	C
-1.16	E	Die Latte liegt genau auf der Scheitelhöhe deiner Silhouette	N
-1.17	E	Du richtest dich ein wenig auf, die Latte hebt sich mit	B
-1.18	E	Das Blatt teilt sich in zwei Spalten: PAID WORK / EVERYTHING A BRAIN DOES	N
-1.19	E	Linke Spalte: Werkzeuge, Rechnung, Vertrag, jede Zeile mit einer Münze	B
-1.20	E	Rechte Spalte wird länger und länger: trösten, träumen, sich erinnern, ein Lied	N
-1.21	E	Während beide Fähnchen flattern, setzen sich darunter leise Haken	N
-1.22	S	Zurück am Küchentisch: der Haken bei SMALL TALK trägt deine Tinte	N
-1.23	E	Pokal auf einem Sockel, das Licht geht aus	N
-1.24	E	Chatblase in Kleinbuchstaben tippt zögernd: „idk lol“, löscht, tippt neu (AI PLAYING A PERSONA)	N
-1.25	E	Deine Blase wird immer länger und förmlicher, Beweise stapeln sich	N
-1.26	E	Die kurze Blase wiegt auf einer Waage schwerer als dein Stapel	N
-1.27	E	Alte Filmbühne: ein Vorhang, eine große Glocke, Jahreszahlen rollen vorbei	N
-1.28	S	Die Glocke hängt still, nur ihr Schatten schwingt	B
-1.29	S	Mittagstisch, Sandwich, das Handy liegt mit dem Bildschirm nach unten	N
-1.30	E	Von sehr nah an einer Zeile springt der Blick ein Stück zurück: es sind viele	N
-1.31	E	Drei Wörter ARTIFICIAL GENERAL INTELLIGENCE, das mittlere ist blass	N
-1.32	E	GENERAL füllt sich mit Gold und wird riesig	B*
-1.33	E	Aus dem Wort GENERAL klappt das ganze Blatt auf	N
-1.34	E	Taschenrechner im Scheinwerfer, eine Zeile leuchtet, alle anderen bleiben dunkel	N
-1.35	E	TUESDAY: ein Tagesband, auf dem alle Zeilen nacheinander aufleuchten	N
-1.36	S	Zwei Fenster: Mitternacht mit Kind auf dem Arm / Mittag mit Rechnung, ein Betrag wird umkreist	N
-1.37	S	Abend: ein Brettspiel mit fremden Figuren, vier Schatten beugen sich darüber, zwei Hände streiten	N
-1.38	E	Eine Maschine auf der Werkbank wird für jede Aufgabe umgebaut, daneben gehst du einfach weiter	N
-1.39	S	Dieselbe Silhouette als Kind, Jugendliche, Erwachsene auf einer Linie, immer in Gelb	N
-1.40	E	Bücherwand als Gebirge, eine Cyan-Scheibe liest eine Reihe nach der anderen; du unten mit einem Buch	N
-1.41	E	Letztes Buch aufgeschlagen: leere Seiten (letztes Bild vor Mid-Roll 1)	N MR
-2.01	E	Ein leeres Spielfeld aus Kacheln, ohne Titel, ohne Text (eigenes Motiv, kein Nachbau der ARC-Spiele)	N
-2.02	E	Eine Anleitung faltet sich auf: weiß	N
-2.03	E	Ein Finger drückt eine Taste, eine Form springt	N
-2.04	E	Zweite Taste, die Formen verhalten sich, eine gestrichelte Vermutung zeichnet sich ein	B
-2.05	E	MARCH 2026: die Cyan-Scheibe sitzt vor demselben Spielfeld, drückt alles gleichzeitig	N
-2.06	E	Anzeigetafel: YOU 100	N
-2.07	E	Darunter BEST MACHINE: ein halber Punkt, wörtlich ein halbierter Kreis	B
-2.08	S	Du lehnst dich im Stuhl zurück, Hände hinter dem Kopf, warmes Licht	N
-2.09	E	Ein Stempel druckt immer dasselbe Muster, die Zeile SOMETHING NEW bleibt mit OURS markiert	N
-2.10	E	Namenskarte FRANÇOIS CHOLLET · CREATOR OF THE ARC-AGI GAMES · OCTOBER 2026	N
+1.16	E	Du gehst aus dem Dunkel ins Licht und unter die Latte: Sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU	N
+1.17	E	Du stellst dich auf die Zehenspitzen, die Latte hebt sich mit	B
+1.18	E	Die Latte wird zum Horizont, und der Horizont ist ein Kopf, groß wie ein Berg: deiner, die gelbe Kapuze von hinten. Zwei winzige Männer mit ihren Fahnen darauf; beim linken leuchten nur drei Zeilen des Kopfes, beim rechten alle: PAID WORK / EVERYTHING A BRAIN DOES	N
+1.19	E	Links, ganz nah: In den drei Zeilen arbeiten winzige Leute, FIX A LEAK, SEND A BILL, WRITE A CONTRACT; in jede Zeile fällt eine Münze	N
+1.20	E	Die Kamera steigt, der ganze Kopf leuchtet auf: COMFORT, DREAM, REMEMBER, SING, TELL A JOKE, in jeder Zeile eine kleine Szene, immer mehr bis über den Bildrand, und nirgends eine Münze	N
+1.21	E	Oben auf dem Scheitel streiten die beiden, wir sehen sie von hinten; hinter ihrem Rücken laufen die Haken weiter, Zeile um Zeile über den ganzen Kopf auf uns zu	N
+1.22	S	Der Riese richtet sich auf und bist du, nachts am Küchentisch. Über deine Schulter: Deine Chatblase hüpft aus dem Telefon auf das Blatt vor dir und wird der Haken bei SMALL TALK	N
+1.23	E	Ein Pokal, so groß, dass nur sein Fuß ins Bild passt, gleißt im Scheinwerfer; auf „brilliant“ schwenkt das Licht weg und lässt ihn im Dunkeln stehen	N
+1.24	E	Hinter dem Sockel glimmt die Scheibe und wirft einen Schatten an die Wand: ein schüchterner Teenager, krummer Rücken, Telefon. Er tippt „idk“, löscht, tippt „idk lol“. Kleines Schild AI PLAYING A PERSONA	N
+1.25	E	Daneben du auf einer Leiter vor einem schwankenden Turm aus Beweisen: Ausweis, Fingerabdruck, Zeugnis, Babyfoto, das Röntgenbild deines Rückens, „teh“. Du schiebst noch einen obendrauf	N
+1.26	E	Dem Schatten rutscht das Telefon weg, er fängt es ungeschickt auf. Die Hand der Fremden hängt das Schild HUMAN an ihn, nicht an deinen Turm	N
+1.27	E	Derselbe Trick auf der großen Bühne: Die Scheibe, klein im Rampenlicht, wirft einen riesigen Menschenschatten auf den Vorhang. Darüber hängt die verstaubte Glocke in Spinnweben, Lichterkette THE BIG MOMENT	N
+1.28	S	Die Scheibe rollt einfach vorbei und von der Bühne; die Glocke hängt still, nur die Spinne schaukelt	N
+1.29	S	Mittag, die Farben werden hell: Die Glocke ist nur die Haube über deinem Sandwich; daneben summt das Telefon, Bildschirm nach unten	N
+1.30	E	Die Kamera steigt von der gestreiften Tischdecke auf: Die Streifen sind Zeilen, erst zehn, dann Hunderte bis zum Horizont. Eine einzige ist golden	N
+1.31	E	ARTIFICIAL, GENERAL, INTELLIGENCE liegen als Trittsteine in der goldenen Zeile: Alle laufen darüber und springen über das blasse mittlere Wort	N
+1.32	E	GENERAL füllt sich mit Gold und wird riesig, der nasse Boden spiegelt es	B*
+1.33	E	Unter dem Wort klappt dein ganzes Blatt auf uns zu auf, Falz um Falz: fünf Haken, drei leere Kästen, unten der abgebrochene Strich; winzige Leute sehen daran hinauf	N
+1.34	E	Aus der Zeile MENTAL MATH wächst ein nadeldünner Turm, von seinem Fuß aus gesehen: Alle, die du kennst, stehen winzig darunter und legen den Kopf in den Nacken. Die Kamera schießt an ihm hoch, ganz oben sitzt der Taschenrechner	N
+1.35	E	Blick von der Turmspitze senkrecht hinunter: Unten liegt das ganze Blatt als weites Land, der dünne Turmschatten wandert wie bei einer Sonnenuhr von Morgen bis Abend darüber. Du, ein gelber Punkt mit langem Schatten, gehst in dieser Zeit durch alle Zeilen, in jeder geht ein Kasten warm an (kein Haken): TUESDAY	N
+1.36	S	Mitternacht im Kinderzimmer: Du wiegst ein Kind am Fenster, bis es ruhig auf deiner Schulter liegt. Der Mond im Fenster wird der Teller auf einem Cafétisch am Mittag: 8 + 9 + 3 sind nicht 30, dein Stift kringelt es ein und schreibt 20	N
+1.37	S	Der Kringel ist eine Lampe, genau von oben gesehen: Darunter ein Tisch voller Leute, Hände heben den Deckel eines Spiels mit fremdem Zeichen, seltsame Figuren stehen auf. Zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft, eine im gelben Ärmel	N
+1.38	E	Von der Seite: Kinderzimmer, Café und Spieltisch sind Kulissen auf Rollen und werden hinter dir weggeschoben. Du gehst einfach weiter, unverändert	N
+1.39	S	Tiefe Sonne: Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb; ihre langen Schatten laufen zu einem zusammen	N
+1.40	E	Eine Schlucht aus Büchern, die Wände höher als das Bild: Eine Cyan-Linie rast Reihe um Reihe daran hinunter; ganz unten sitzt du mit einem einzigen Buch im Licht	N
+1.41	E	Dein Buch geht auf und ist eine schneeweiße, leere Landschaft, ganz flach gesehen. Die Scheibe zieht darüber wie eine Suchlampe und findet nichts (letztes Bild vor Mid-Roll 1)	N MR
+2.01	E	Dieselbe weiße Leere wie vor der Pause, jetzt nachts: Sie bekommt Fugen und ist ein Feld aus Kacheln. Ein Klotz glüht auf und ist das einzige Licht, andere steigen heraus und bauen ein Spiel	N
+2.02	E	Drehtafel im Spiel, du daneben: RULES, darunter nichts; sie dreht sich: INSTRUCTIONS, auch nichts	N
+2.03	E	Du drückst einen Knopf, Licht läuft durch die Fugen, drüben springt ein Klotz	N
+2.04	E	Zweiter Knopf, der Klotz hüpft; eine gepunktete Bahn zum gestrichelten Platz ist die Vermutung	B
+2.05	E	MARCH 2026: Das Spiel ist ein Modell auf einem Tisch im Dunkeln. Die Hand eines Forschers schiebt es der riesigen Cyan-Scheibe hin, in ihrem Licht werfen die Klötze lange Schatten	N
+2.06	E	Stadion bei Nacht, von tief unten zwischen den Sitzen gesehen: Eine Anzeigetafel aus Glühbirnen, groß wie ein Haus. Unter YOU gehen hundert Birnen an, 100, und tauchen die Ränge in Gold	N
+2.07	E	Daneben BEST MACHINE: Eine einzige Birne glimmt, und nur zur Hälfte. 0.5	B
+2.08	S	Umgedreht, die Tafel im Rücken der Kamera: Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf, das Goldlicht auf dem Mantel	N
+2.09	E	Die Sitzreihen sind Beete: Links druckt die Scheibe Reihe um Reihe dieselbe Blume in die Erde, rechts in deinem Garten steht eine Pflanze, die niemand je gesehen hat. Dazwischen setzt du den letzten Pfosten eines goldenen Drahtzauns, Schild OURS	N
+2.10	E	OCTOBER 2026: Das Drahtgeflecht läuft weiter und ist das Netz an der Wand hinter einem Forscher; er hebt eine kleine Spielfigur ins Licht	N
 2.11	C	Clip C4 bildfüllend, Quelle Snorkel AI	C
-2.12	S	Dunkles Schlafzimmer, eine ruhige Decke hebt und senkt sich	N
-2.13	E	Am Fenster ziehen dreißig Mondphasen vorbei	B
-2.14	E	NOVEMBER 2026: zwei Lichter, Amber und Cyan, treffen auf eine senkrechte Linie; THE RIEMANN HYPOTHESIS; LEVENT ALPÖGE + CLAUDE	N*
-2.15	S	1859: eine Feder schreibt; Primzahlen fallen wie Sterne in eine unregelmäßige Reihe	N
-2.16	S	Hinter der Feder reihen sich Schreibtische bis zum Horizont, jede Lampe geht aus	N
-2.17	S	Ein Scheck über $1,000,000 vergilbt an der Wand	N
-2.18	E	Ein leeres Blatt Papier wird weggezogen	N
-2.19	E	Dahinter fällt ein Lichtvorhang aus Codezeilen: 17,000,000 LINES	N
-2.20	E	Lesezeiger, eine Zeile pro Sekunde; der Kalender dahinter blättert mehr als sechs Monate	N
-2.21	E	Ein Prüfstrahl läuft in einem Zug durch den Vorhang, unten: CHECKED · WITHIN A DAY	N
-2.22	W	WOW Station 2: ein neuer Stern geht über einer schlafenden Stadt auf, alle Fenster dunkel, du winzig auf dem Dach	N*
-2.23	E	Das Kachelspiel taucht wieder auf, jetzt bewegt sich eine Form zielsicher	N
-2.24	E	DECEMBER: drei Balken steigen über die 80er-Linie	N
-2.25	E	Kreidelinie OURS, neun Monatsstriche, dann wischt eine Welle sie weg	N
-2.26	E	Auf dem Blatt zwei Haken nebeneinander: SMALL TALK · SOMETHING NEW	N
-2.27	W	Du vor dem Leitbild-Blatt, dein Schatten wird länger	N
-2.28	E	Namenskarte THOMAS BLOOM · KEEPS A LIST OF OPEN MATH QUESTIONS	N
-2.29	E	Eine andere Liste rollt aus, handschriftlich, voller Fragezeichen	N
-2.30	E	Die Fragezeichen leuchten einzeln wie Fenster	B
-2.31	E	Ein Fragezeichen kippt und bekommt einen Stempel	N
-2.32	E	SOLVED (Stempelabdruck groß)	B
-2.33	E	AUG → DEC: mehr als ein Drittel der Lieblingsfragen wird gestempelt, versetzt	N
-2.34	E	Eine Frage liegt für sich unter einer Leselampe	N
-2.35	E	Treppe mit einer Stufe in Amber: THE FIRST STEP	N
-2.36	E	Der Rest der Treppe baut sich in Cyan bis oben	B
-2.37	E	Eine Hand mit Radierer: SOLVED verschwindet, Zeile für Zeile, Krümel fallen	N*
-2.38	E	Die gereinigte Liste, ein letzter Radierkrümel rollt (letztes Bild vor Mid-Roll 2)	N MR
-3.01	S	Ein leerer Schreibtisch, die Lampe wird ausgeknipst	N
-3.02	S	Du legst den Stift weg, er rollt	N
-3.03	E	Ein verschlossener Umschlag mit der Aufschrift HIS REASON, er bleibt am Bildrand liegen	N
-3.04	M	Ein Handtuch liegt da wie ein Gebirge, dahinter hebt sich eine Greifhand (nur Hand und Gelenk, kein Roboterkopf)	N
-3.05	M	Wohnung im Grundriss, Türen gehen auf, ein Lichtkegel tastet sich in einen unbekannten Raum	N
-3.06	M	Drei Stationen im Raum, je auf ihr Wort: Spielzeugkiste, Handtuchstapel, Bett	N
-3.07	E	Versuchsreihe als Wäscheleine: fast jede zweite Klammer hält nichts; ALMOST EVERY OTHER TIME · BY THE MAKERS' OWN COUNT	N
-3.08	E	Das Handtuch entfaltet sich zum Blatt mit Kästchen	N
-3.09	E	Namenskarte KORAY KAVUKCUOGLU · CHIEF AI ARCHITECT, GOOGLE; eine kleine neue Zeile schreibt sich: BOOK A RESTAURANT	N
+2.12	S	Das Netz fällt von der Wand und ist die Decke über dir: du schläfst	N
+2.13	E	Im Fenster läuft der Mond durch einen Monat	B
+2.14	E	NOVEMBER 2026, Blick steil nach oben: eine leuchtende Schnur, darauf die Nullstellen wie Perlen, bis zu einem winzigen Stern. Unten hält Levent Alpöge die Schnur, daneben riesig die Scheibe von Claude; gemeinsam fädeln sie die nächste Perle auf: THE RIEMANN HYPOTHESIS	N*
+2.15	S	1859: Eine Feder zeichnet Primzahlen und eine gestrichelte Vermutung, der Mann sitzt bei Kerzenlicht	N
+2.16	S	Blick von hoch oben hinunter: Tief unten, winzig, die Kerze von 1859. An der gestrichelten Linie hängen in jeder Höhe Kletterer fest, einer rutscht ein Stück ab	N
+2.17	S	Von unten: Am Ende der Linie hängt riesig das Schild CLAY PRIZE · $1,000,000. Die oberste Hand streckt sich, die Fingerspitzen verfehlen es um Haaresbreite	N
+2.18	E	Das Schild dreht sich an der Schnur, die Rückseite ist leeres Papier. Zeilen aus Licht scheinen hindurch, das Papier fällt	N
+2.19	E	Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig davor	N
+2.20	E	Du gehst lesend an der Wand entlang, ein Schritt je Zeile. Unter deinen Füßen wechseln Tag und Nacht als helle und dunkle Streifen; die Kamera steigt, die Streifen laufen bis zum Horizont: MORE THAN HALF A YEAR	N
+2.21	E	Cyan-Licht läuft über die ganze Wand, solange unten ein einziger Streifen dauert: WITHIN A DAY. Zeile um Zeile wird golden, drei Fachleute gehen mit und nicken einander zu	N
+2.22	W	WOW Station 2: Die letzte geprüfte Zeile steigt auf und zündet als neuer Stern, so hell, dass die Dächer der schlafenden Stadt lange Schatten werfen. Winzig du auf einem Dach, in keinem einzigen Fenster geht Licht an	N*
+2.23	E	Genau von oben: wieder das Kachelfeld, der Lichtkreis des Sterns ist ein Knopf. Ein Cyan-Ring drückt ihn, der Klotz läuft ohne Zögern auf seinen Platz	N
+2.24	E	DECEMBER 2026, von ganz unten: Drei Türme aus Spielklötzen wachsen über die Linie bei 80, auf jedem eine Scheibe	N
+2.25	E	Die Türme sind Pfosten deines Zauns, zehn Stück mit den Monaten MARCH bis DECEMBER. Am letzten liegt der Draht flach, und deine nie gesehene Pflanze wächst jetzt auch drüben im Beet der Maschine	N
+2.26	E	Blick über die Oberkante des riesigen Blatts hinunter auf dich, winzig: Der Haken bei SMALL TALK glüht auf, dann hüpft die Spielfigur in den Kasten A NEW GAME und wird der nächste Haken	N
+2.27	W	Leitbild: du vor dem Blatt, dein Schatten wird länger	N
+2.28	E	Die Kamera geht um das Blatt herum. Von der Kante gesehen steht es da wie eine einzelne aufgestellte Seite: vorn golden mit dir, hinten grün wie eine Tafel, dort steht schon ein anderer. Namenskarte THOMAS BLOOM	N
+2.29	E	Seine Seite ist eine Schiefertafel, hoch wie ein Haus, mit Leiter	N
+2.30	E	Schräg an der Tafel entlang: Jede Zeile ist eine kleine Figur aus Punkten und Linien und endet in einem Fragezeichen; eins nach dem anderen glüht auf	B
+2.31	E	Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken	N
+2.32	E	SOLVED in Kreide, bildfüllend, der Staub rieselt	B
+2.33	E	AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED, die Kamera fährt dabei die Tafel hinauf	N
+2.34	E	Eine einzige Frage bleibt amber, er zeigt auf sie	N
+2.35	E	Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an	N
+2.36	E	Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen	B
+2.37	E	OCTOBER 6, 2026, das Datum rollt sichtbar zurück: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg	N*
+2.38	E	Die Tafel hat nur noch Fragen, er steht klein davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2)	N MR
+3.01	S	Wo nachts die Tafel stand, ist Morgen: Bloom knipst die Lampe auf dem leeren Tisch aus, die Schultern sinken; durchs Fenster fällt das erste flache Licht der Station	N
+3.02	E	Flacher Blick über dein Blatt: Deine Hand legt den Stift hin, Cyan-Licht läuft über die leeren Kästen, für einen Augenblick wären alle voll. Der Stift rollt über den Tisch auf uns zu	N
+3.03	E	Versiegelter Umschlag HIS REASON, dein Finger hält vor dem Siegel inne	N
+3.04	M	Ein Handtuch liegt da wie ein Gebirge im Sonnenaufgang (das Siegel wird die Sonne), eine Greifhand packt den Gipfel, er rutscht ihr weg	N
+3.05	M	Fahrt dicht über dem Boden durch drei fremde Wohnzimmer hintereinander: Dunkle Wandkanten ziehen vor der Linse vorbei, das kleine Cyan-Licht der Greifhand tastet über lauter Dinge, die sie nicht kennt	N
+3.06	M	Drei Blickwinkel, je auf ihr Wort: aus dem Spielzeugkorb nach oben, während Klötze auf uns fallen; ganz nah am Handtuch, das zur Hälfte klappt; unter dem Laken, das sich über uns bläht	N
+3.07	E	Ein langer Dielenboden, genau von oben: Versuch neben Versuch liegen Handtücher in der Reihe, die Greifhand legt eins nach dem anderen. Elf von fünfundzwanzig sind ein Knäuel. BY THE MAKERS' OWN COUNT	N
+3.08	E	Das letzte Knäuel entfaltet sich und ist dein Blatt, das über die Tischkante hängt: FOLD A TOWEL ist nur eine Zeile von vielen	N
+3.09	E	Ganz nah: Eine riesige Stiftspitze zwängt zwischen zwei Zeilen eine winzige dritte, BOOK A RESTAURANT. Namenskarte KORAY KAVUKCUOGLU	N
 3.10	C	Clip A3 bildfüllend, Quelle Google DeepMind	C
-3.11	E	Wachstumsstriche am Türrahmen: krabbeln, sprechen, rechnen, von unten nach oben	N
-3.12	E	Derselbe Türrahmen auf dem Kopf: die Maschine beginnt oben	N
-3.13	S	Halb wach: Schulter hält Telefon, Hände ziehen das Laken glatt	N
-3.14	E	Hinter den Händen öffnen sich Hände hinter Händen, eine Kette in die Tiefe	N
-3.15	E	Zwei Zeitlinien: HANDS (Millionen Jahre, aus dem Bild hinaus) gegen ALGEBRA (ein Strich)	N
-3.16	E	Zeugnis: Mathe, Schach, Vokabeln bekommen Haken	N
-3.17	E	Rückseite des Zeugnisses: Bett machen, trösten, zuhören, alles ohne Note	B
-3.18	E	Stammbaum: hinter dir viele Äste, hinter der Cyan-Scheibe nichts	N
-3.19	E	Die Scheibe beginnt zu üben: ein Ring, der sich immer wieder schließt	N
-3.20	E	Beweis als Dominoreihe; die letzte fällt oder fällt nicht, sofort ein Signal	N
-3.21	E	Dieselbe Reihe in schneller Folge die ganze Nacht, am Fenster wird es hell	B
-3.22	E	Preisschild am Versuch: NEXT TO NOTHING	N
-3.23	M	Das Handtuch kommt zurück, der Ring versucht dasselbe	N
-3.24	M	Drei Zutaten auf ihr Wort: Greifhand, Raum, Mensch, der das Tuch wieder zerknüllt	N
-3.25	E	Preisschild am Versuch, größer als das Preisschild am Handtuch	B
-3.26	E	Streudiagramm: Zeilen als Punkte, Preis der Note nach rechts, Zeit bis zum Haken nach oben; ROUGH PATTERN, keine Zahlen	N
-3.27	E	Die Punkte ordnen sich zu einem Band, billig = früh	B*
-3.28	E	Bildteilung: links der Riemann-Stern, rechts ein Wäschekorb mit einem einzelnen Amber-Fleck	N
-3.29	E	Rechts außerhalb des Diagramms: ein Punkt ohne Preis, NO GRADE	N
-3.30	S	Der Punkt wird zum Türspion im Flur	N
-3.31	S	Uhr im Flur 8:47	N
-3.32	S	Schlüssel in der Hand, dahinter unscharf eine kleine Silhouette mit Schulrucksack	N*
-3.33	S	Die Kleine erzählt, ihr Schatten an der Wand macht große Gesten	N
-3.34	S	Blick Uhr	B
-3.35	S	Blick sie (Silhouette im warmen Gegenlicht, kein Gesicht)	B
-3.36	S	Weg 1: der Schlüssel liegt auf der Kommode, ihr sitzt auf der Treppe	N
-3.37	S	Weg 2: die Haustür fällt zu, ihr Schatten bleibt im Flur	N
-3.38	E	Zurück auf dem Blatt: die abgebrochene Zeile schreibt sich zu Ende	N
-3.39	E	DECIDE WHAT MATTERS, der Kasten davor bleibt leer	B*
-3.40	S	Esstisch am Abend, ein Satz hängt als leere Sprechblase in der Luft	N
-3.41	E	Zwei Gleise, eine Stadt am Ende des einen, Weiche in deiner Hand	N
-3.42	E	Die eine Zeile dehnt sich, bis sie das Blatt füllt	N
-3.43	E	Chat: eine lange, kluge Antwort wächst	N
-3.44	E	Rückmeldepfeil sucht den Weg zurück und findet kein Ende	N
-3.45	E	Derselbe Pfeil bei dir: auch offen	B
-3.46	E	Kalender mit lauter Morgen, jedes Notenfeld leer	N
-3.47	S	Du im Türrahmen, Licht von draußen (letztes Bild vor Mid-Roll 3)	N MR
-4.01	S	Bürotür am Morgen, Glas, Spiegelung der Stadt	N
-4.02	S	Gehaltszettel gleitet aus dem Drucker	N
-4.03	M	MONDAY 9:00: Laptop auf, Aufgabenliste, die obere Hälfte ist abgehakt	N
-4.04	M	Eine der erledigten Aufgaben klappt sauber auf	B
-4.05	S	Kaffeetasse, Dampf, du im Bürostuhl, der Bildschirm wirft Cyan auf den Mantel	N
-4.06	E	Vierzig Aufträge als Kacheln, eine leuchtet: 1 IN 40 · REAL FREELANCE PROJECTS	N
-4.07	E	Dieselben vierzig, etwas mehr als die Hälfte leuchtet: JUST OVER HALF	B*
-4.08	E	Zwischen beiden Ständen ein kurzer Zeitstreifen: A LITTLE MORE THAN A YEAR	N
-4.09	M	Zurück zur Aufgabenliste, eine Lupe fährt die obere Hälfte ab	N
-4.10	E	Die Punkte des Diagramms aus Station 3 legen sich auf die Liste	N
-4.11	E	Mittagsuhr, alles davor ist prüfbar	N
-4.12	E	Untere Hälfte: Zeilen mit Sanduhren, eine ohne Boden: NEXT YEAR / NEVER	N
-4.13	M	Eine erledigte Aufgabe wird vom Stapel gezogen	N
-4.14	E	Vertragsseite, Einzelheiten haken sich in schneller Folge ab	N
-4.15	E	Fünf Verträge nebeneinander, einer ohne Fehlerpunkt: 1 IN 5	N
-4.16	E	Der Vertrag in deiner Hand, irgendwo eine Stelle, die nicht markiert ist	N
-4.17	E	Unterschriftslinie, der Stift schwebt	B
-4.18	S	Hand und Stift, Lampenlicht, dahinter die Uhr	N
-4.19	S	Aus dem Stift wird in derselben Haltung der Autoschlüssel	N
-4.20	E	Ein kurzer, heller Vertrag mit einem Satz	N
-4.21	E	SUPERINTELLIGENCE HAS TO LEAVE EVERYBODY BETTER OFF; viele kleine Fenster gehen darunter an	N
-4.22	E	Unterschrift THE GOOD TAKEOFF schreibt sich	B
-4.23	E	Freie Linie daneben, SUBSCRIBE	B
-4.24	M	Filmtisch: Skizzen, Zeitleiste, eine Szene dieses Films im Rohzustand	N
-4.25	M	Die Rohszene bekommt Farbe und Licht	B
-4.26	E	Angepinnter Zettel: WAITLIST · PINNED COMMENT	N
-4.27	S	Hochhausetage im Schnitt: viele Schreibtische, eine Unterschrift am Ende	N
-4.28	S	Du an einem dieser Schreibtische, zählst die Lampen	N
-4.29	E	Balken ohne Skala, der Rand bleibt ausgefranst: NOBODY KNOWS YET	N
-4.30	S	Jemand hat die Hand am Lichtschalter der Etage	N
-4.31	E	Eine Hand mit Lupe hält die Schalterhand auf: WHO SAYS IT'S DONE?	B
-4.32	E	Bootsrennen von oben, eigene Zeichnung: Bucht, Bojen, Ziellinie · A REAL EXPERIMENT, 2016	N
-4.33	E	Punkte an den Bojen, an der Ziellinie: 0	N
-4.34	E	Das Boot biegt in die Lagune, seine Spur wird ein Kreis	N
-4.35	E	Auf ihr Wort: Feuer, Rempler, Gegenrichtung; der Zähler steigt über HUMAN PLAYERS hinaus, +20%	N*
-4.36	E	Siegerurkunde aus Papier, dahinter brennt das Boot	N
-4.37	E	Ein Auge im Dunkeln schließt sich wieder	N
-4.38	W	Krankenhausflur nachts, der Kreis der Bootsspur leuchtet als Lichtring am Boden vor den Zimmertüren	N*
-5.01	E	Zwei gleiche Urkunden nebeneinander, eine wirft einen echten Schatten (letztes Bild vor Mid-Roll 4)	N MR
-5.02	S	Namenskarte KRISTINA LÅNG · RADIOLOGIST, LUND UNIVERSITY; Morgendämmerung, die Palette wird wärmer	N
-5.03	E	100,000+ WOMEN: ein Strom aus Lichtpunkten teilt sich durch Los in zwei Arme	N
-5.04	E	Zwei Leseplätze: Ärztin mit Cyan-Ring / zwei Ärztinnen ohne	N
-5.05	E	Erste Ergebnisse als aufgehende Balken	N
-5.06	E	MORE CANCERS FOUND · 44% LESS TO READ, Stapel schrumpft sichtbar	B
-5.07	E	Eine ungeduldige Hand mit Haken-Stempel senkt sich	N
-5.08	E	Långs Hand legt sich dazwischen; Zitat NOT ENOUGH ON THEIR OWN	N
-5.09	E	Alle Karten sind beantwortet, eine liegt verdeckt	N
-5.10	S	Eine Frau verlässt die Klinik ins Licht, ihr Schatten zögert	N
-5.11	S	Ein Wartezimmer-Stuhl, Licht wandert	N
-5.12	E	Zwei Jahreszeiten-Runden ziehen am Klinikfenster vorbei: 2 YEARS	N
-5.13	E	Die verdeckte Karte dreht sich	N
-5.14	E	Zwei Balken gleicher Höhe: MISSED CANCERS · WITH / WITHOUT: NOT MORE	B*
-5.15	S	Küchentisch, der Haken auf Papier, zwei Paar Hände (du und deine Mutter)	N
-5.16	E	Eine Karte: ein kleiner Fleck Schweden leuchtet, der Rest wartet	N
-5.17	S	Ein Prüfungsraum ohne Aufsicht, Stühle leer	N
-5.18	S	Schulbank, Bleistift, Pausenlicht	N
-5.19	E	Testbogen: leeres Feld = 0, der Bleistift kreuzt irgendetwas an	N
-5.20	E	Derselbe Bogen vor der Cyan-Scheibe: I DON'T KNOW = 0, sie kreuzt ebenfalls an	B
-5.21	E	Die Kreuze bauen ein überzeugendes, aber hohles Haus	N
-5.22	S	Jahre später: Küchentisch im Morgenlicht, ein Scan, ein kleiner Schatten darauf	N
-5.23	E	Alte Antwort: große sichere Schrift, winziger Text am unteren Rand	N
-5.24	E	Neue Antwort: der Scan wird Fläche für Fläche hell, SURE	N
-5.25	E	Nur um den Schatten bleibt ein ruhiger Ring: I DON'T KNOW	B*
-5.26	E	Ein Weg führt vom Ring zur Tür der Ärztin	N
-5.27	S	Zwei Hände auf dem Tisch, das helle Feld trägt	N
-5.28	E	Rückblende: ein einzelner Punkt wird neben I DON'T KNOW gelegt	N
-5.29	E	Eine Schale voller Punkte, wessen Hand greift hinein?	N
-5.30	E	Firmentürme halten die Schalen	N
-5.31	E	Übungsblätter laufen vom Band, eines trägt das Schild $2,000	N
-5.32	S	Du als Kind am Hausaufgabentisch, kein Preisschild	N
-5.33	E	Laufbahn von oben, auf jeder Bahn eine Stoppuhr	N
-5.34	E	Der Wartestuhl aus 5.11 steht leer neben der Bahn	B
-5.35	S	Winterabend, Schnee vor dem Bürofenster, in einem anderen Fenster verteilt jemand Punkte	N
-5.36	E	Die Schale wandert vom Turm auf einen normalen Tisch	N
-5.37	S	Nachtschwester mit Taschenlampe im Flur; der Lichtring aus 4.38 wird unter ihrem Licht zum ruhigen Weg	N*
-5.38	S	Klassenzimmer: ein Kind spricht nach, seine Blase ist nur ein Echo	N
-5.39	E	Aus beiden Szenen werden Prüfbögen, eine Eingangstür prüft sie	N
-5.40	S	Der Küchentisch wieder, die Lampe geht an	N
-5.41	M	Rollen getauscht: du sitzt auf dem Platz der Fremden, gegenüber die Cyan-Scheibe	N*
-5.42	E	TEN CASES: zehn Karten, die Namen werden geschwärzt	N
-5.43	E	Zwei Spalten: YOUR ANSWER / ITS ANSWER, Paar für Paar	N
-5.44	E	Drei Paare passen nicht zusammen, sie leuchten Amber	B
-5.45	E	Der Firmenturm von außen, das Fenster zu deinem Tisch ist dunkel	N
-5.46	S	Dein leerer Stuhl, die Scheibe spiegelt sich darin (letztes Bild vor Mid-Roll 5)	N MR
-6.01	E	Zehn Karten gegen ein Meer aus Karten	N
-6.02	S	Morgen: du wachst auf, die Scheibe steht unverändert wie gestern	N
-6.03	E	Viele Hände legen Karten auf einen gemeinsamen Stapel	N
-6.04	E	Haken setzen sich entlang eines Wegs, auf dem du gehst oder stehst	N
-6.05	E	Weg A: Nachtlicht im Krankenhausflur, geradeaus	N
-6.06	E	Weg B: der Kreis der Bootsspur	B
-6.07	W	Leitbild-Blatt, halb voll, oben verschwindet es im Himmel	N
-6.08	E	Einige Zeilen haben gar keinen Kasten	N
-6.09	E	Kavukcuoglus kleine Zeile BOOK A RESTAURANT, daneben eine Prüfung, die nicht auf das Blatt passt	N
+3.11	E	Neben dir als Kind wächst ein Baum aus der Erde, von unten nach oben, jeder Ast ein Schild: HOLD A SPOON, GET DRESSED, COUNT, READ, ganz oben ALGEBRA	N
+3.12	E	Daneben wächst ein zweiter Baum in Cyan kopfüber aus dem Himmel herunter: ALGEBRA, READ, COUNT. Dann hört er auf und hängt in der Luft, der Boden bleibt leer	N
+3.13	S	Vom Fußende deines Betts: Vorn bäumt sich das Laken wie eine Welle, dahinter du, halb wach, das Telefon zwischen Ohr und Schulter, beide Hände ziehen den Stoff glatt	N
+3.14	E	Dein Bett steht auf einem Turm aus Decken: Die Kamera sinkt an ihm hinunter, vorbei an Steppdecken, Wolldecken, gewebten Matten, Fellen, immer älter	N
+3.15	E	Der ganze Turm im Morgenlicht, sein Fuß im Nebel: HANDS · MILLIONS OF YEARS. Ganz oben liegt ein einziges dünnes Tuch: ALGEBRA · A FEW THOUSAND	N
+3.16	E	Dein Kinderzimmer: An der Wand hängen gerahmte Urkunden, ALGEBRA, SPELLING, CHESS. Cyan-Licht hebt eine nach der anderen ab, an der Tapete bleiben helle Flecken	N
+3.17	E	Dasselbe Zimmer, Kamera am Boden: Vorn riesig ein offener Schuh, ein zerknülltes Handtuch, dahinter das ungemachte Bett. Das Cyan-Licht will sie heben und rutscht ab, nichts bewegt sich	N
+3.18	E	Wiese im Gegenlicht: Hinter dir, riesig und angeschnitten im Vordergrund, stehen alle deine Vorfahren bis zur Sonne. Hinter der Scheibe ist der Weg leer	N
+3.19	E	Eine Allee aus Dominosteinen auf Tischhöhe, die Steine groß wie Türme: Die Scheibe stellt sich Stein um Stein ihren eigenen Beweis auf	N
+3.20	E	Die Reihe läuft auf uns zu und bricht an einer Lücke ab; sofort bleibt der Kasten am Ende leer	N
+3.21	E	Dieselbe Allee wieder und wieder, das Licht wandert dabei ruhig von Abend über Nacht zu Morgen; beim letzten Mal fällt der letzte Stein, Haken	B
+3.22	E	Aus dem Haken klimpert eine einzige winzige Münze auf den Tisch, so leicht, dass ein Hauch sie wegbläst: NEXT TO NOTHING	N
+3.23	M	Die Münze rollt an ein Handtuch, das groß wie ein Hügel auf einem runden Tisch liegt; die Scheibe schubst es an, es gibt nach und bleibt ein Haufen	N
+3.24	M	Der runde Tisch genau von oben, das Zimmer darum: Auf ihr Wort kommen der Arm, die vier Wände und ein Mensch dazu. Der Arm faltet, der Tisch dreht sich eine halbe Runde, der Mensch zerknüllt das Tuch wieder, und von vorn	N
+3.25	E	Jede Runde lässt eine Münze auf dem Tisch liegen, bis das Handtuch darunter verschwindet	B
+3.26	E	Ein Hang aus breiten Feldern kurz vor Sonnenaufgang: oben die billigen Noten, ganz unten im Tal die teuren, PRICE OF THE GRADE. Winzige Prüfer gehen darüber und stecken Marken in den Boden, unregelmäßig, mit Lücken. ROUGH PATTERN · METR, NOVEMBER 2026	N
+3.27	E	WOW Station 3: Die Sonne geht auf, und die Lichtkante wandert den Hang hinunter, zuerst oben über die billigen Felder. Haken um Haken leuchtet auf, das Tal bleibt noch lange im Schatten	N*
+3.28	E	Eine einzige senkrechte Fahrt: Oben im Licht reicht die Scheibe dem Stern die letzte Perle (RIEMANN HYPOTHESIS); tief unten im Schatten hält die Greifhand deinen Mantel hoch, eingelaufen auf Puppengröße (YOUR LAUNDRY)	N
+3.29	E	Hinter dem Hang, wo die Sonne nie hinkommt, steht eine leere Marke im Boden. Jemand legt Münze um Münze daneben, auf ihr erscheint nichts	N
+3.30	S	Die leere Marke ist das Zifferblatt der Uhr im Flur aus dem Hook, heute Morgen, noch ohne Zeiger; das flache Fensterlicht liegt schräg auf der Wand	N
+3.31	S	Die Zeiger springen an: 8:47	N
+3.32	S	Autoschlüssel riesig und scharf in deiner Hand, du dunkel und angeschnitten im Vordergrund; dahinter unscharf ein Kind mit Schulrucksack im Fensterlicht. Die Schärfe wandert zu ihr	N*
+3.33	S	Ihr Schatten auf der hellen Wand wird riesig und erzählt mit: Schulhaus, ein Hund, eine Freundin, Regen, eins wird aus dem anderen, immer weiter über den Bildrand hinaus	N
+3.34	S	Blick Uhr, von schräg unten	B
+3.35	S	Blick sie, vor dem Fensterlicht (kein Gesicht)	B
+3.36	S	Derselbe Flur, dieselbe Kamera: Du bist geblieben, ihr sitzt nebeneinander auf der Treppe im Licht. Ihre Geschichte ist eine Seifenblase, die auf „nothing“ platzt	N
+3.37	S	Noch einmal derselbe Flur: Du bist gegangen, die Haustür fällt zu, der Lichtstreifen wird schmal über ihr und dem Blatt in ihrer Hand, auf dem etwas Goldenes klebt. Sie lässt es sinken	N
+3.38	E	Der letzte Lichtstrich auf dem Boden ist die abgebrochene neunte Zeile auf deinem Blatt: Dein Stift zieht sie zu Ende, sie teilt sich in drei	N
+3.39	E	DECIDE WHAT MATTERS, groß, Wort für Wort; der Kasten davor bleibt leer und leuchtet warm	B*
+3.40	S	Der leere Kasten geht als Fenster auf: Abendessen, eine leere Sprechblase beugt sich über den Tisch und schwebt davon wie ein Ballon	N
+3.41	E	Du hältst den Brief mit dem Jobangebot gegen das Morgenfenster: Durch das Papier scheint die Skyline der anderen Stadt, daneben liegt draußen deine Straße	N
+3.42	E	Ganz flach am Papier: Die Tintenlinie der neunten Zeile ist der Horizont, und auf ihr steht fast dein ganzes Leben, Haus, Tisch, Fahrrad, Koffer, Wiege, Baum mit Schaukel, Boot. Du gehst daran entlang	N
+3.43	E	Küche, über deine Schulter: Du fragst dein Telefon, die Antwort liegt als fünf ordentliche Zeilen aus Licht an der ganzen Wand	N
+3.44	E	Der Flur, Stunden später, leer: Das Cyan-Licht tastet die Stelle ab, an der sie gestanden hat, den Boden, die Haken, die Tür, und findet nichts	N
+3.45	E	Abend, dieselbe Stelle, dieselbe Kamera: Jetzt stehst du davor	B
+3.46	E	Die Wand im Flur wird endlos: ein Fleck Fensterlicht neben dem anderen, jeder ein Morgen, in jedem zwei andere Schatten von dir und ihr; unter jedem ein leerer Notenkreis	N
+3.47	S	Morgen, du von hinten im Auto vor deinem Haus, der Schlüssel in der Hand, der Motor aus. Im hellen Fenster steht ihr Schatten (letztes Bild vor Mid-Roll 3)	N MR
+4.01	S	Montagmorgen vor dem Büroturm, von ganz unten gesehen: Glas bis in den Himmel, du winzig in Gelb vor dem Eingang. Die Morgensonne spiegelt sich als runde goldene Scheibe in der Fassade und gleitet Stockwerk um Stockwerk zu dir herunter	N
+4.02	S	Auf „pay“ rutscht das Spiegelbild der Sonne aus dem Glas in deine offene Hand und ist eine Goldmünze	B
+4.03	M	Die Hand schließt sich um die Münze und greift nach dem Rand des Laptops: dein Platz an der Glasfront, vorn riesig und dunkel deine gelbe Schulter. Auf „open“ klappt er auf wie ein Tor, sein Licht fällt über Tisch und Hände. Auf dem Schirm TODAY, acht Zeilen, die oberen vier sind schon golden abgehakt. MONDAY 9:00 steht draußen an der Fassade gegenüber	N
+4.04	M	Du beugst dich vor: Unter dem obersten Haken faltet sich die fertige Arbeit auf, sauber bis in die Ecken	B
+4.05	S	Von draußen durch die Glasfront: du mit dem Kaffeebecher, über dich ziehen gespiegelte Morgenwolken. Der Dampf lässt die Scheibe beschlagen, und dein Finger zeichnet ein leeres Kästchen hinein	N*
+4.06	E	Die Kamera fährt zurück: Die Glasfront hat genau vierzig Scheiben, acht mal fünf, alle beschlagen, in jede hat ein Finger einen Auftrag gezeichnet (Stuhl, Grundriss, Schriftzug, Spielfigur, Diagramm, Noten …). Auf „one in forty“ wird eine einzige klar, und die Sonne kommt durch: 1 IN 40 · REAL FREELANCE PROJECTS	N
+4.07	E	Der Beschlag läuft in einer Welle ab, 21 der 40 Scheiben sind klar, breite Lichtbahnen fallen ins Büro: JUST OVER HALF	B*
+4.08	E	In eine noch beschlagene Scheibe zeichnet der Finger eine Sonne und eine Bahn darum: einmal ganz herum und ein Stück weiter, A LITTLE MORE THAN A YEAR	B
+4.09	E	Dein Tisch, flach gesehen, die Liste riesig im Bild: Die Sonne wirft die Kante des Fensterrahmens quer darüber, oben Licht, unten Schatten. Genau an der Kante hören die Haken auf	N
+4.10	E	Wie am Hang aus Station 3 wandert die Lichtkante Zeile um Zeile hinunter, und jede Zeile im Licht bekommt ihren Haken; am hellen Rand steht CHEAP GRADES	B
+4.11	E	Auf „lunch“ legt deine Hand das Pausenbrot in seinem Papier quer auf die Mitte: Bis hierher reicht das Licht und keine Zeile weiter	B
+4.12	E	Die Zeilen darunter hören am Blattrand nicht auf: Sie laufen als lange Linien über den Tisch, durchs Glas und über die Stadt bis zum Horizont. Erst ganz hinten, winzig, steht der Kasten der einen: NEXT YEAR. Die andere läuft an ihm vorbei ins Dunkel: NEVER	N*
+4.13	E	Die Schärfe kommt vom Horizont zurück auf das Glas direkt vor uns. Darin steht eine der fertigen Arbeiten, Zeile für Zeile ins Glas geschliffen wie ein Fensterbild: REVIEW A CONTRACT, daneben der goldene Haken. Du gehst mit der Stirn ganz nah heran	N
+4.14	E	Makro über das geschliffene Glas: Ein Cyan-Ring gleitet die Zeilen entlang, und in jedem Wort geht Gold an, Detail um Detail. An einer einzigen Stelle läuft ein haarfeiner Sprung durchs Glas, er blitzt kurz bernsteinfarben und ist wieder weg	N*
+4.15	E	Fünf solche Glastafeln stehen im Gestell in der Morgensonne. Vier werfen einen gesprungenen Schatten über den Boden, eine einen heilen: 1 IN 5. Am Gestell klein die Quelle	N
+4.16	M	Dein Blick, die Hände groß: Du hältst eine der Tafeln. Kippst du sie, blitzt irgendwo der Sprung auf, kippst du weiter, ist er verschwunden	N
+4.17	M	Ganz unten die Linie mit dem X: Der Stift senkt sich und bleibt ein Haar über dem Glas stehen	B
+4.18	S	Eine Wolke zieht vor die Sonne. Im grauen Licht sieht das Glas vollkommen heil aus. An der Feder wächst ein Tropfen Tinte	B
+4.19	S	Dieselbe Hand, dieselbe Haltung: Aus dem Stift wird der Autoschlüssel, aus der Glasfront dein Flur mit dem schrägen Fensterlicht. Auf „paid“ klimpert am Schlüsselring die Goldmünze vom Morgen	N*
+4.20	E	Vor dem Büro frischer, nasser Beton in ganz flachem Morgenlicht: Die Spitze des Schlüssels ist ein Stock in deiner Hand, du kniest am Rand, eine Kelle zieht die Fläche glatt	N
+4.21	E	Der Stock schreibt den Satz in den Beton, jeder Buchstabe eine Furche mit heller und dunkler Kante: SUPERINTELLIGENCE HAS TO LEAVE EVERYBODY BETTER OFF	B*
+4.22	E	Darunter steht schon ein Name, längst hart geworden: The Good Takeoff · DAY ONE	B
+4.23	E	Daneben glättet die Kelle ein rundes Rechteck, groß wie ein Knopf: SUBSCRIBE drückt sich hinein, dein Finger setzt daneben zum Schreiben an	B
+4.24	M	Auf der glatten Stelle im Beton ist eine Strichfigur im Regenmantel eingeritzt. Sie steht auf und geht los, und alles um sie herum ist noch Bleistiftlinie: Gehsteig, Haus, Baum	N
+4.25	M	Im Gehen kommt sie durch die ganze Werkstatt: ein Stück weiter ist alles Farbe und Fläche, dann fallen Licht und Schatten, zuletzt kommt das Korn	B
+4.26	E	Fertig gemalt steckst du mit der Nadel einen Zettel an den Zaun: WAITLIST · PINNED COMMENT	B
+4.27	E	Der Bürosaal, tief in die Ferne: vorn riesig und dunkel ein Rücken, eine Hand, ein Stift. Über den Köpfen der vielen, die mit leeren Händen an ihren Tischen sitzen, strömen die Blätter aus der fernen Cyan-Scheibe wie eine Decke aus Papier zu diesem einen Stift	N*
+4.28	E	Die Kamera steigt, bis der Saal genau von oben zu sehen ist: Die Menschen an den Tischen sind eine Strichliste, fünf und fünf und fünf, du in Gelb mittendrin. Dein Bleistift zählt mit	N
+4.29	E	Die Strichliste läuft aus dem Lampenlicht hinaus ins Dunkel, niemand sieht das Ende. Am Rand des Lichts steht auf dem Boden: NOBODY KNOWS YET	B
+4.30	E	Von der Seite ist die ganze Etage ein Tablett: Eine riesige Hand hebt es an einer Kante an, Tische, Blätter und Menschen kommen ins Rutschen	N*
+4.31	E	Du stehst auf und hebst den Arm wie in der Schule. Die Hand hält inne, alles bleibt schief stehen. Vorn auf der Kante des Tabletts: WHO SAYS IT'S DONE?	B
+4.32	M	Riesig im Vordergrund ein Joystick, den niemand anfasst, nur ein Cyan-Ring liegt um den Griff und bewegt ihn. Dahinter leuchtet der Schirm: eine Bucht von oben, Boote am Start. A REAL EXPERIMENT, 2016	N
+4.33	E	Die Kamera taucht in das Spiel: Das Boot fährt durch Ziele entlang der Strecke, an jedem springen Punkte aus dem Wasser. An der Ziellinie steht 0	N
+4.34	E	Es biegt in eine runde Lagune ab und dreht Kreise. Die Ziele tauchen immer wieder auf, die Spur wird Ring um Ring, der Zähler läuft	N*
+4.35	M	Hinunter ans Wasser, Nacht: Das Boot brennt, sein Feuer ist das einzige Licht, es rammt die anderen, fährt gegen die Pfeile, jedes auf sein Wort. Am Pegelpfahl steigt der Punktestand über die Marke HUMAN PLAYERS hinaus: ABOUT +20%	N*
+4.36	E	Wieder hinauf: Die Ringe der Spur sind die Rosette auf einer Siegerurkunde, 1ST PLACE. In ihrer Mitte frisst sich Glut durchs Papier	N
+4.37	S	Dein Schlafzimmer, Nacht: An der Wand richtet sich ein riesiger Schatten auf, auf „wakes up“ öffnet sich in seinem Kopf ein Cyan-Spalt, auf „hates you“ beugt er sich über dein Bett. Klick, die Nachttischlampe: Es ist dein Regenmantel am Haken	N
+4.38	W	WOW Station 4: Der Lichtkreis der Lampe liegt auf dem Boden eines nächtlichen Krankenhausflurs. Das kleine Boot dreht darin seine Runden, Ring um Ring. Über den Zimmertüren leuchten die Ruflampen, und niemand kommt	N*
+5.01	E	Derselbe Nachtflur, der Blick hebt sich: Am Ende leuchten zwei gleiche Cyan-Scheiben. Die Kamera geht langsam zur Seite. Die eine ist nur bedrucktes Papier auf einem Ständer, mit Siegerrosette, hinter ihr bleibt es dunkel. Die andere ist eine Lampe und macht wirklich Licht (danach harter Schnitt)	N MR
+5.02	S	Morgendämmerung in einer schwedischen Klinik, hohe Fenster: Eine Ärztin im weißen Kittel, winzig vor einer Leuchtwand, groß wie ein Tor, hängt eine Aufnahme auf, zwei Halbmonde aus Licht. Namenskarte KRISTINA LÅNG · RADIOLOGIST, LUND UNIVERSITY	N
+5.03	E	Die Halbmonde werden die zwei geschwungenen Läufe einer großen Treppe, genau von vorn, in der Mitte das hohe Fenster. Unten kommt ein Strom von Frauen herein, auf dem Absatz dreht sich eine gläserne Lostrommel. Jede zieht ein Los und geht nach links oder rechts: 100,000+ WOMEN	N*
+5.04	E	Oben an den zwei Läufen zwei helle Räume: links eine Ärztin mit dem Cyan-Ring neben sich, rechts zwei Ärztinnen ohne ihn	B
+5.05	E	An den Geländern gehen Lichter an, eins für jeden gefundenen Krebs, links schneller als rechts	B
+5.06	E	Links werden es mehr: MORE CANCERS FOUND. Dann leuchten die Stufen als Aufnahmen auf, die noch zu lesen sind, und im linken Lauf klappt fast jede zweite weg: 44% LESS TO READ	B*
+5.07	E	Unten geht die Tür auf: Eine ganze Menge trägt einen riesigen goldenen Haken auf den Schultern herein, wie einen Baum, einer hält schon die Leiter bereit	N
+5.08	E	Auf dem Absatz hebt Kristina Lång die Hand. Alle bleiben mitten im Schritt stehen, der Haken schwankt nach: “NOT ENOUGH ON THEIR OWN”	B*
+5.09	S	Von der Treppe hinunter zur offenen Tür: Frauen gehen hinaus in den Wintermorgen, jede mit einem Brief in der Hand, YOU'RE FINE	N
+5.10	M	Eine von ihnen trägt unter dem Mantel ein kleines bernsteinfarbenes Licht mit sich fort. Niemand sieht es, auch sie nicht	B*
+5.11	S	Zurück in der Halle: Der goldene Haken lehnt an der Wand, die Träger sind fort. Kristina Lång setzt sich daneben auf die Stufen	N
+5.12	E	Zeitraffer um sie herum: Die Frauen kommen und gehen als weicher Strom, sie sitzt still. Im hohen Fenster ein Papierstern im Schnee, Birkengrün, wieder der Stern, wieder Grün: 2 YEARS	B*
+5.13	E	Die letzte Frau legt ihr einen Umschlag in die Hand. Sie steht auf	B
+5.14	E	An beiden Geländern gehen die Lichter für die übersehenen Fälle an, gleich viele links wie rechts: MISSED · NOT MORE	N*
+5.15	S	Jetzt wird der goldene Haken aufgerichtet, und sein Licht füllt die Halle. Du stehst mit deiner Mutter am Arm davor, winzig	B*
+5.16	E	Rückwärts in ein riesiges dunkles Archiv: eine Wand aus Hunderten Leuchtkästen, und alle sind dunkel bis auf diesen einen. Darunter drei kleine Schilder: BREAST SCANS · SWEDEN · YEARS	N
+5.17	S	Auch der eine fängt an zu flackern	B
+5.18	S	Er geht aus, und sein weißes Rechteck ist ein leeres Blatt auf einer Schulbank im Nachmittagslicht. Davor du als Kind, die Füße reichen nicht bis zum Boden	N
+5.19	E	Der Testbogen genau von oben: ein leeres Feld, daneben 0. Das Kind dreht den Bleistift wie eine Flasche, er zeigt auf B, also kreuzt es B an	N
+5.20	E	Dieselbe Bank, derselbe Bogen, jetzt im Cyan-Licht: I DON'T KNOW, daneben 0. Auch die Maschine lässt den Bleistift kreisen	B
+5.21	E	Der Bleistift hört nicht mehr auf: Am Rand zeichnet er mit sicherem Strich ein Tier, das es nicht gibt, vorn Elch, hinten Fisch, sauber beschriftet: FIG. 1	B*
+5.22	S	Jahre später, die Küche im Morgenlicht: Du und deine Mutter am Tisch. Du hältst ihre Aufnahme ans Fenster, die Sonne macht sie hell, und darin ist ein kleiner Schatten. Auf dem Fensterbrett leuchtet die Cyan-Scheibe, klein wie ein Kieselstein	N
+5.23	E	Im flachen Morgenlicht steht am Ende einer leeren Ebene ein Bogen aus Stein, hoch wie ein Stadttor, darin tief eingemeißelt: IT'S NOTHING. Die Kamera sinkt daran hinunter. Du kniest winzig am Sockel und wischst den Sand von der letzten Zeile: may contain mistakes	N*
+5.24	E	WOW Station 5: Durch den Bogen sehen wir wieder das Küchenfenster und gehen ganz in die Aufnahme hinein. Hinter ihr steigt die Sonne, und das Licht läuft durch all die feinen Verästelungen, bis das ganze Bild leuchtet: I'M SURE OF THAT	N*
+5.25	E	Jetzt steht die Sonne genau hinter dem kleinen Schatten: eine ringförmige Finsternis, die Scheibe bleibt dunkel, um sie liegt ein ruhiger Ring aus Licht: I DON'T KNOW	B*
+5.26	E	Der Ring ist das Bruststück eines Stethoskops, der Schlauch führt hinauf zu einer Ärztin im weißen Kittel	N
+5.27	S	Wieder der Küchentisch: Das Licht des Baums liegt über Tisch und Händen, deine Hand auf ihrer. Zwischen den Tassen bleibt ein kleiner runder Fleck dunkel, und ihr seht beide hin	N
+5.28	E	Der runde Fleck ist die 0 auf dem Testbogen von damals: Jemand wischt sie weg und legt neben I DON'T KNOW einen goldenen Punkt	N
+5.29	E	Der Punkt ist eine Kugel in einem Kaugummiautomaten, hoch wie ein Turm und randvoll mit goldenen Punkten. Du stehst winzig davor und siehst hinauf	N*
+5.30	E	Im Sockel brennt Licht, dort sitzt die Firma: Ihre Leute drehen selbst an der Kurbel, und die Punkte rollen in ihre eigene Cyan-Scheibe	B
+5.31	E	Oben schieben sie selbst geschriebene Übungsblätter hinein. Dann auf „buy“: ein einziges Schulblatt auf einer Staffelei im Scheinwerfer wie ein Gemälde, ringsum gehen Bieterschilder hoch: SOMETIMES $2,000	N
+5.32	S	Dasselbe Blatt hängt mit einem Magneten am Kühlschrank deiner Kindheit, du auf Zehenspitzen davor	N
+5.33	E	Boxenstopp vom Boden aus: ein Reifen, groß wie ein Haus, dahinter der Wagen mit der Cyan-Scheibe. Die Mannschaft schlägt goldene Haken auf alles, was schnell geht, Reifen, Reifen, Tank	N*
+5.34	E	Der Wagen schießt davon. Im Windstoß bleibt das Blatt liegen, das niemand angefasst hat: SAFE? · CHECK IN TWO YEARS	B
+5.35	M	Winterabend über verschneitem Land: Ein riesiger dunkler Mensch geht mit weiten Schritten und sät wie ein Bauer goldene Punkte aus der Hand, hierhin, dorthin. Vorn klein und hell deine Glasfront, du arbeitest und siehst es nicht	N*
+5.36	M	Wo die Punkte liegen, leuchtet der Schnee. Hinter dem Riesen gehen jetzt andere über das Feld, kleiner, jeder mit einem eigenen Beutel	B
+5.37	S	Eine von ihnen ist die Pflegerin in dem Nachtflur aus dem Bootsbild: Sie legt goldene Punkte von Tür zu Tür. Das Licht am Boden hört auf zu kreisen und folgt ihr als gerader Weg, über der Tür geht die Ruflampe aus	N*
+5.38	M	Klassenzimmer, über die Schulter der Lehrerin: Ein Kind sagt vor der Tafel seinen Satz auf. Sein Schatten auf der Tafel hat Schnabel und Federn eines Papageis. Den goldenen Punkt behält sie noch in der Hand	N*
+5.39	E	Vor Krankenhaus und Schule liegt dieselbe Spur aus goldenen Punkten auf dem Pflaster. Ein Verkäufer schiebt seine Cyan-Scheibe heran, über ihm bläht sich eine Sprechblase immer größer: TRUST US. Die Pflegerin an der Tür sieht gar nicht hin, sie zeigt auf die Spur: erst da entlang	N
+5.40	S	Dein Küchentisch bei Nacht, die Lampe geht an	N
+5.41	M	Das Bild aus dem Hook, umgedreht: Jetzt sitzt du auf der Seite der Prüferin, mit Stift und Stapel, und dir gegenüber wartet die Cyan-Scheibe, klein wie ein Prüfling	B*
+5.42	E	Von oben im Lampenlicht: zehn Karten, dein Filzstift zieht über jeden Namen einen schwarzen Balken: TEN CASES	N
+5.43	E	Deine Antworten bleiben unter deiner Hand. Die Karten gleiten ins Cyan-Licht, seine Antworten kommen zurück und legen sich Paar für Paar neben deine: YOURS · ITS	B
+5.44	E	Sieben Paare passen. Drei rutschen auseinander und glühen bernsteinfarben; draußen ist es Nacht, im Türrahmen tappen Kinderfüße im Schlafanzug vorbei	B*
+5.45	E	Vor deinem dunklen Küchenfenster drängen sich die Erbauer der Maschine, Planrollen unter dem Arm, und recken die Hälse nach deinem Blatt	N
+5.46	S	Dein gelber Regenmantel am Haken im Flur dreht sich langsam um. In der Kapuze leuchtet die Cyan-Scheibe (letztes Bild vor Mid-Roll 5)	N MR
+6.01	E	Ein See aus Cyan-Licht bis zum Horizont, Nacht. Zehn Karten fallen wie Blätter darauf, zehn winzige Ringe, dann ist er wieder glatt	N
+6.02	E	Dein Bett steht am Ufer. Die Sonne geht auf und trifft nur dich: Du setzt dich auf, streckst dich, dein Schatten wird lang. Der See liegt genauso da wie gestern Abend	B*
+6.03	E	Eine Schneiderpuppe mit der Cyan-Scheibe als Kopf: Einer nach dem anderen aus deinem Beruf steckt eine Karte an sie, bis daraus ein halber gelber Mantel wird. Ein Ärmel fehlt: PARTLY	N*
+6.04	E	Die goldenen Nadeln heben ab und sind Haken, geformt wie Zugvögel: Ein ganzer Schwarm zieht über den Himmel auf dich zu und über dich hinweg, ob du winkst oder nicht	N*
+6.05	M	Der Nachtflur ein drittes Mal: Du gehst voran, die Scheibe folgt dir in einer geraden Lichtlinie von Tür zu Tür, eine Ruflampe nach der anderen geht aus	N
+6.06	M	Du trittst aus dem Bild. Ihre Linie biegt ab, krümmt sich und schließt sich zum Kreis	B
+6.07	W	LEITBILD, halb voll: du vor dem riesigen Blatt, das oben in den Wolken verschwindet, die Haken reichen bis zur Mitte	N
+6.08	E	Langsam an den unteren Zeilen entlang: Vor manchen steht gar kein Kasten, nur blankes Papier	B
+6.09	E	Am Fuß des Blatts steht ein winziger Restauranttisch mit weißem Tuch und Kerze, darauf RESERVED. Ein Mann ohne Gesicht sitzt daran, sieht das Blatt hinauf und schüttelt langsam den Kopf. Namenskarte KORAY KAVUKCUOGLU	N
 6.10	C	Clip C3 bildfüllend, Quelle Google DeepMind	C
-6.11	E	Namenskarte DEMIS HASSABIS · CO-FOUNDER, GOOGLE DEEPMIND; Zitat A FEW SHORT YEARS AWAY	N
-6.12	E	Dieselbe Karte, zweite Zeile: NOBODY IN THE WORLD KNOWS FOR SURE	B
-6.13	E	Pfeile fliegen auf einen Kalender ohne Zielscheibe	N
-6.14	E	Ein Punkt wird neben I DON'T KNOW gelegt, wie in 5.28, jetzt von dir	N
-6.15	E	Schlagzeile AGI HAS ARRIVED auf einer Zeitung am Kiosk	N
-6.16	E	Zwei Fragen legen sich darüber: WHICH LINE? · WHO CHECKED IT?	B*
-6.17	E	Die leere Liste von Thomas Bloom, der Umschlag HIS REASON liegt noch da	N
-6.18	S	Die Flur-Uhr, dein Spiegelbild im Glas	N
-6.19	E	Umschlag und Schlüssel liegen nebeneinander	N
-6.20	W	Kamera steigt über die Oberkante des Blattes hinaus	N
-6.21	E	Dahinter steht eine viel größere Lichtscheibe am Horizont	N
-6.22	W	SUPERINTELLIGENCE	B*
-6.23	E	Letzte Zeile auf dem Blatt: DOES RIGHT BY EVERYBODY, Fenster einer ganzen Stadt als Kästchen	N
-6.24	S	Viele kleine Hände mit Stiften	N
-6.25	E	SUBSCRIBE	B
-6.26	M	Filmtisch wie 4.24, jetzt die fertige Szene	N
-6.27	M	Skizze und fertiges Bild übereinander	B
-6.28	E	Angepinnter Zettel WAITLIST · PINNED COMMENT	B
-6.29	E	Der Umschlag HIS REASON öffnet sich	N
-6.30	E	Die gelöschten SOLVED-Stempel erscheinen noch einmal, alle korrekt	N
-6.31	E	Unter dem Stempel erlischt jede Frage, ohne Stempel leuchtet sie weiter	N*
-6.32	S	Nachthimmel aus Fragezeichen, darunter Menschen auf einer Wiese, die hinaufschauen	N
-6.33	E	Der Himmel ordnet sich zu deinem Blatt	N
-6.34	E	Ein Haken fällt	B
-6.35	S	Kinderzimmer, ein Nachtlicht, eine Gestalt singt am Bett (keine Lippen, die Melodie als Lichtlinie)	N
-6.36	E	Neben der Melodie eine zweite in Cyan	B
-6.37	S	Die Amber-Melodie geht weiter	B
-6.38	E	Ein leeres Heft, der erste Strich	N
-6.39	S	1859: die Feder aus 2.15, der Schreibtisch leert sich, der Stern bleibt dunkel	N
-6.40	E	NOVEMBER 2026: der Stern geht an, über einem leeren Stuhl	B*
-6.41	S	Flur am Morgen, die Haustür steht offen	N
-6.42	S	Schlüssel in der Hand	B
-6.43	E	Alle Notenfelder des Kalenders aus 3.46 lösen sich auf, die Morgen bleiben	N
-6.44	E	Die Cyan-Scheibe folgt einer Spur aus Punkten	N
-6.45	S	Montag, jemand wartet an deinem Schreibtisch	N
-6.46	S	Heute Morgen, sie wartet im Flur	N
-6.47	W	Das Leitbild-Blatt wie in H.01, du davor	N
-6.48	W	Das Blatt neigt sich, wird durchscheinend	B
-6.49	W	WOW Schluss: hinter dem Blatt steht im warmen Licht deine Tochter; das Blatt war die ganze Zeit dazwischen	B*
-6.50	S	Morgen, Schlüssel, ihr Rucksack, der Schatten macht wieder große Gesten	N
-6.51	S	Blick Uhr	B
-6.52	S	Du gehst in die Hocke auf ihre Höhe; dieses Licht bleibt, es wird das Endbild	N*
+6.11	E	Abendlicht flach über Asphalt, ein Hüpfspiel aus Kreide: vier Kästchen, auf jedem ein Wort, A · FEW · SHORT · YEARS, dahinter ganz nah der goldene Halbkreis. Daneben steht einer mit der Kreide in der Hand. Namenskarte DEMIS HASSABIS · CO-FOUNDER AND CHAIR, GOOGLE DEEPMIND	N
+6.12	E	Es fängt an zu regnen. Die Tropfen waschen Kästchen um Kästchen fort, auch den goldenen Halbkreis. Auf dem nassen Boden spiegelt sich nur noch: “NOBODY IN THE WORLD KNOWS FOR SURE”	B*
+6.13	E	Ein Partyspiel an einer langen hellen Wand: Drei Leute mit verbundenen Augen tasten sich vor, und jeder steckt mit seiner Nadel ein anderes Jahr an: 2027, 2031, 2040	N
+6.14	E	Die vierte nimmt die Augenbinde ab, tritt einen Schritt zurück und steckt kein Jahr an, sondern: I DON'T KNOW. Deine Hand klebt einen goldenen Punkt daneben	B*
+6.15	M	Festumzug in einer Straßenschlucht: Die Cyan-Scheibe schwebt als Ballon heran, groß wie ein Haus, an Seilen, im Konfetti, auf dem Spruchband AGI HAS ARRIVED. Du winzig in der Menge hebst die Hand	N*
+6.16	E	Mit dem Konfetti fallen zwei Zettel in deine Hand: WHICH LINE? · WHO CHECKED IT?	B*
+6.17	S	Ein langes, schmales Bord im Halbdunkel: Hier ist es die Kreideleiste unter Thomas Blooms leerer Tafel, darauf der Umschlag HIS REASON	N
+6.18	S	Dasselbe Bord läuft nach rechts weiter und ist das Schlüsselbord in deinem Flur: der Autoschlüssel, darüber die Uhr, du davor	B
+6.19	S	Beides in einem Bild, der Umschlag und der Schlüssel	B
+6.20	W	LEITBILD: Die Kamera steigt am Blatt hoch und über seine Oberkante hinaus	N
+6.21	E	Dahinter geht am Horizont eine Scheibe auf, neben der das riesige Blatt aussieht wie ein Kassenzettel	B*
+6.22	W	SUPERINTELLIGENCE, quer über das erleuchtete Land	B*
+6.23	E	Ihr Licht fällt weit über das Land, aber hinter dem Blatt liegt ein langer Schatten, und in ihm stehen Menschen. Auf dem Boden an der Schattenkante: RIGHT BY EVERYBODY	N*
+6.24	E	Du hältst einen Handspiegel ins Licht und wirfst einen hellen Fleck zu ihnen in den Schatten	B
+6.25	E	Der helle Fleck hat die Form eines Knopfs: SUBSCRIBE	B
+6.26	M	Eine Wundertrommel dreht sich: Durch die Schlitze läuft die Figur im Regenmantel, Sprung für Sprung	N
+6.27	M	Von oben hineingesehen: Innen liegt der Papierstreifen mit den zwölf Zeichnungen, aus denen die Bewegung kommt	B
+6.28	E	Die Trommel läuft aus, außen steckt der Zettel mit der Nadel: WAITLIST · PINNED COMMENT	B
+6.29	E	Der Umschlag HIS REASON, riesig im Kerzenlicht: Das Siegel bricht, die Klappe geht auf, und die Kamera fährt hinein	N
+6.30	E	Innen steht die Schiefertafel: Die weggewischten Haken kommen als Kreidespuren zurück, einer nach dem anderen, jeder richtig	N
+6.31	E	Jede Frage auf der Tafel glüht wie ein kleines Feuer. Kommt ein Haken davor, erlischt sie, eine nach der anderen, bis es dunkel ist. Er wischt, und sie glühen wieder	B*
+6.32	S	Die Tafel ist der Nachthimmel, die Fragezeichen sind Sterne. Darunter liegen Menschen auf einer Wiese und schauen hinauf	N*
+6.33	E	Die Sterne ordnen sich: acht Zeilen mit acht Kästchen, dein Blatt als Sternbild	B*
+6.34	M	Eine Sternschnuppe zieht einen Haken in eines der Kästchen, dann ist es wieder still	B
+6.35	S	Kinderzimmer, ein Nachtlicht: Du sitzt am Bett und singst. Die Melodie kommt als fünf goldene Notenlinien aus dir und legt sich als Decke über sie	N*
+6.36	E	Neben deiner Melodie läuft jetzt eine zweite Stimme in Cyan mit	B
+6.37	E	Deine läuft weiter, breiter und wärmer, und deckt sie bis zu den Schultern zu	B
+6.38	S	Früher: Sie ist ein Jahr alt und macht auf den Dielen die ersten Schritte auf dich zu. Ihre nassen Fußspuren leuchten hinter ihr	N*
+6.39	E	Die Fußspuren sind Punkte auf einer Linie: 1859, Riemanns Feder setzt den letzten. Die Kerze brennt herunter, das Zimmer wird dunkel, das Fenster bleibt leer	N*
+6.40	E	Auf demselben Blatt geht ein Licht an: Im Fenster steht der neue Stern, NOVEMBER 2026	B*
+6.41	S	Der Himmel um den Stern wird hell, und er löst sich im Morgenlicht auf. Du stehst klein am Fenster deines Flurs und siehst hinauf: Für heute Morgen geht keiner auf	N
+6.42	S	Du siehst hinunter: Der Autoschlüssel liegt in deiner offenen Hand	B
+6.43	E	Die Wand mit den vielen Morgen aus Station 3: Unter jedem Lichtfleck löst sich der leere Notenkreis auf, die Morgen bleiben	N*
+6.44	E	Dunkle Dielen, darauf eine Spur aus goldenen Punkten: Die Scheibe rollt ihr nach und nimmt jeden mit. Wo die Spur aufhört, bleibt sie stehen	N
+6.45	S	Montag, deine Glasfront: Jemand wartet an deinem Tisch, eine Mappe an die Brust gedrückt, und richtet sich auf, als du kommst	N
+6.46	S	Genau dieselbe Stelle im Bild, heute Morgen im Flur: deine Tochter mit dem Schulranzen	B*
+6.47	W	LEITBILD wie in der ersten Sekunde: du vor dem riesigen Blatt, der letzte Kasten leer	N
+6.48	W	Dahinter wird es Morgen. Das Papier fängt an zu leuchten und wird durchscheinend	B
+6.49	W	WOW Schluss: Hinter dem Blatt steht deine Tochter im warmen Licht. Das Blatt war die ganze Zeit dazwischen	B*
+6.50	S	Morgen früh, der Flur: der Schlüssel in deiner Hand, und ihr Schatten an der Wand fängt eine neue Geschichte an	N
+6.51	S	Du siehst zur Uhr	B
+6.52	S	Du gehst in die Hocke, auf ihre Höhe. Das Licht bleibt auf euch beiden liegen, es wird das Endbild	N*

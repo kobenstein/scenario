@@ -1,0 +1,39 @@
+# #118 · Welcher Schritt lief womit
+
+Denkstufe „max“ heißt: als Parameter `effort: "max"` im Agenten-Aufruf gesetzt. Tokens stehen nur da, wo sie notiert wurden.
+
+## Skript (22. und 23.12.2026)
+
+| Schritt | Modell | Denkstufe | Tokens | Dauer |
+|---|---|---|---|---|
+| Faktenzettel | Opus 5.6 | max laut Auftrag | 145.004 | 47 min |
+| Texter, Erstfassung | Opus 5.6 | max laut Auftrag | 368.826 | 32 min |
+| Hook | Opus 5.6 | max laut Auftrag | 198.162 | 27 min |
+| Kritik 1 | Opus 5.6 | max laut Auftrag | 276.767 | 17 min |
+| Überarbeitung 1 | Opus 5.6 | max laut Auftrag | 315.832 | 22 min |
+| Kritik 2 | Opus 5.6 | max laut Auftrag | 224.973 | 11 min |
+| Überarbeitung 2 | Opus 5.6 | max laut Auftrag | 306.677 | 21 min |
+| Kritik 3 | Opus 5.6 | max laut Auftrag | 245.460 | 14 min |
+| Letzte Überarbeitung | Opus 5.6 | max laut Auftrag | 224.489 | 12 min |
+| Regel-Prüfer | Opus 5.6 | max laut Auftrag | 278.336 | 46 min |
+| Kritik 4 (Endfassung) | Opus 5.6 | max laut Auftrag | 231.729 | 11 min |
+
+## Animation (23. und 24.12.2026)
+
+| Schritt | Modell | Denkstufe | Ergebnis |
+|---|---|---|---|
+| Bausatz und Hook Runde 1 | Opus 5.6 | max (Parameter) | Note 7,2 |
+| Kritik Hook 1, 2, 3 | Opus 5.6 | max (Parameter) | 7,2 / 7,9 / 8,2 |
+| Hook Runde 2 und 3 | Opus 5.6 | max (Parameter) | 7,9 / 8,2 |
+| Station 1 Runde 1 und 2 | Opus 5.6 | max (Parameter) | 7,1, Runde 2 noch ohne Note |
+| Station 2 Runde 1 | Opus 5.6 | max (Parameter) | 7,3 |
+| Station 3 Runde 1 | Opus 5.6 | max (Parameter) | 7,7 |
+| Kritik Station 1, 2, 3 (Runde 1) | Opus 5.6 | max (Parameter) | siehe `code/docs/motion-kritik.md` |
+| Station 2 Runde 2, Station 4, Kritik Station 1 Runde 2 | Opus 5.6 | max (Parameter) | am 24.12. um 11:45 angehalten |
+| Umstieg auf den Bausatz, Hook im neuen Stil, Baupläne | Opus 5.6, Hauptsitzung | max (geprüft 24.12. 15:52 Wien) | Vorschau im Feedbackraum |
+| Station 1 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 319.021 Tokens, 2:11 h, vom Wochenlimit abgebrochen |
+| Station 2 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 283.882 Tokens, 2:08 h, vom Wochenlimit abgebrochen |
+| Station 3 Umbau | Opus 5.6 (Modell in der Fehlermeldung bestätigt) | max (Parameter) | 382.292 Tokens, 2:09 h, vom Wochenlimit abgebrochen |
+| Gerüst, Bauchbinden, Shotliste, Briefe | Opus 5.6, Hauptsitzung | unter max bis 24.12. 11:45, seitdem max | `film.mjs` und `clips118.mjs` werden neu geschrieben |
+
+Übernommener Code aus früheren Filmen: siehe `code/docs/STAND.md`.

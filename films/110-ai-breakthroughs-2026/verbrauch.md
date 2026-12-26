@@ -1,0 +1,61 @@
+# Film 110 · Verbrauch und Modell-Nachweis (REGELN §10)
+
+Stand 24.12.2026, 11:00 UTC. Geprüft in den Verbrauchsdaten und Protokollen der Sitzung.
+
+**Befund: Bis 24.12. 10:46 UTC lief in diesem Film kein Schritt auf Opus 5.6.** Die Hauptsitzung stand auf Opus 5.5, und Agenten mit `model: "opus"` erben die Version der Hauptsitzung.
+
+Summe der ganzen Sitzung vom 17.12. bis 24.12. 09:25 UTC (Ausgabe-Tokens):
+
+| Modell | Ausgabe-Tokens |
+|---|---|
+| claude-opus-5-5 | 6.069.338 |
+| claude-fable-5-2 | 1.011.219 |
+| claude-haiku-5-5 | 566.083 |
+| claude-opus-5 | 86.303 |
+| claude-opus-5-6 | 0 |
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Skript V3–V7, Hook, Kritiker, Regel-Prüfer, Faktencheck (23.12.) | je ein Agent, `model: "opus"` | nicht Opus 5.6 (Sitzungssumme), nach Einstellung Opus 5.5 | nicht einzeln belegt | nicht erfasst |
+| Ton-Skripte, Clip-Auswahl (23./24.12.) | Ton-Agent, Clip-Agent | wie oben | nicht einzeln belegt | nicht erfasst |
+| Bewegungsplan, Kit, Hook, Szenen 30–1, Schluss (24.12.) | Motion Director, Builder A/B/C | wie oben | nicht einzeln belegt | nicht erfasst |
+| Feinschliff + Render (24.12., bis 06:46) | Motion Director | claude-opus-5-5 (Protokoll) | nicht einzeln belegt | nicht erfasst |
+| Clips einbauen + Neu-Render (24.12., 09:26–10:46, gestoppt) | ein Agent | claude-opus-5-5 (Protokoll) | max (Parameter im Protokoll) | nicht erfasst |
+| Hauptsitzung umgestellt (24.12., 10:46) | – | claude-opus-5-6 (Sitzungsdaten) | max | – |
+| Modell-Test nach der Umstellung | ein Agent, `model: "opus"`, `effort: "max"` | claude-opus-5-6 | max | 86.694 |
+
+**Folge:** Das Bild wird komplett neu gebaut (code/README.md, „Status“). Skript und Kritik der Fassung V3 erfüllen die Modell-Regel ebenfalls nicht. Seit 24.12., 12:09 UTC wird der Sprechtext deshalb komplett neu geschrieben (V4), die Stimme danach neu aufgenommen.
+
+## Neues Skript V4 (ab 24.12., 12:13 UTC)
+
+Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, die Hauptsitzung steht auf claude-opus-5-6 mit max. Jeder Agent hat seine Modell-ID selbst genannt; den maschinellen Nachweis liefert `modell-nachweis.json` (Modell-Sperre).
+
+| Schritt | Agent | Modell | Denkstufe | Tokens |
+|---|---|---|---|---|
+| Kritik an V3 | Zuschauer-Kritiker #110 (Opus 5.6 max) | claude-opus-5-6 | max | 221.570 |
+| Faktenzettel und Belege V4 | Faktenschreiber #110 V4 | claude-opus-5-6 | max | 208.880 |
+| Sprechtext neu (v8) | Texter #110 V4 (frischer Text) | claude-opus-5-6 | max | 312.235 |
+| Hook-Varianten | Hook-Schreiber #110 V4 | claude-opus-5-6 | max | 202.353 |
+| Kritik Runde 1 | Zuschauer-Kritiker #110 V8 Runde 1 | claude-opus-5-6 | max | 233.654 |
+| Überarbeitung v9 | Texter #110 V9 (Kritik einarbeiten) | claude-opus-5-6 | max | 298.506 |
+| Kritik Runde 2 | Zuschauer-Kritiker #110 V9 Runde 2 | claude-opus-5-6 | max | 207.427 |
+| Überarbeitung v10 | Texter #110 V10 (Kritik 3 einarbeiten) | claude-opus-5-6 | max | 381.609 |
+| Kritik Runde 3 (v10a, alle Noten über 8) | Zuschauer-Kritiker #110 V10 Runde 3 | claude-opus-5-6 | max | 227.706 |
+| Faktencheck v10a | Faktencheck #110 V10 | claude-opus-5-6 | max | 297.235 |
+| Letzter Schliff v11 | Texter #110 V11 (letzter Schliff) | claude-opus-5-6 | max | 324.882 |
+| Pflichtteile und Regel-Check | Regel-Prüfer #110 V4 | claude-opus-5-6 | max | 156.309 |
+| Protokollseiten für die Modell-Sperre | Protokollseiten für Modell-Sperre #110 | claude-opus-5-6 | max | 158.691 |
+
+**Modell-Sperre, Schritt Stimme: FREI am 24.12., 16:09 UTC** (`modell-nachweis.json`).
+
+## Stimme, Ton und Untertitel V4 (24.12., 16:09–16:50 UTC)
+
+Alle Skripte in `code/audio/` hat die Hauptsitzung geschrieben (claude-opus-5-6, max), ohne weitere Agenten.
+
+| Posten | Menge |
+|---|---|
+| ElevenLabs v4 über fal | 60 Aufnahmen, 17.774 Zeichen, dazu 2 Wiederholungen einer Aufnahme mit je 184 Zeichen (eine davon im Film) |
+| Whisper und Scribe über fal | alle Aufnahmen einmal, die abweichende Stelle zusätzlich |
+| Musik | keine neue: die elf Tracks der Fassung V3 |
+
+**24.12., 16:40 UTC: angehalten**, bis Jakob #113 und #123 abgenommen hat. Für das Bild ist noch kein Agent gelaufen.
