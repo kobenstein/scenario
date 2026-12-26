@@ -65,13 +65,13 @@ Korn, Vignette und der Atem der Kamera kommen von `createFilm`.
 | `light` | **`sh`** gerades Licht · **`orb orbIn`** rundes Licht · `halo` Lampe · `plate` große Fläche · `memo art soft freeze` einmal malen, oft benutzen · `scaled` |
 | `shapes` | **`form`** · `blob` Kurve · `limb` Arm, Bein, Schwanz · `spline trace` · `even morph resample circlePts rrPts` Umriss A wird zu Umriss B |
 | `camera` | `stage` Kamera mit Boden in Metern · `orbitStage` dieselbe, gesteuert über das, was man sehen will · `layer` Parallaxe · `zoomTo` ein sauberer Zoom |
-| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` |
+| `type` | `type` eine Zeile · **`words` + `spoken`** Wort für Wort mit der Stimme · `typed` getippt · `widthOf` · `letTypeGlide` Schrift gleitet mit ihrem Ding, statt von Pixel zu Pixel zu rucken (für den ganzen Film: `createFilm({ typeGlides: true })`) |
 | `handwriting`, `world` | `scrawl` leuchtende Handschrift · `worldDots CITIES` Weltkarte aus Punkten |
 | `person-*` | `personF` von vorn und hinten · `personS` von der Seite · `personT` dreht sich dazwischen · `LOOK` fertige Leute · `dress` eigene: `dress('plum', 'light', { hair: '#3a2230', jaw: 0.9 })` · `hair`: `short`, `bun`, `bob`, `curl` · `flatLook` Silhouette. Was sie tragen oder halten, zeichnet der Film (`load`, `thing`) |
 | `hands` | **Hände ganz nah.** Nicht in `index.mjs`, sondern `import { hand, POSE } from '…/bausatz/hands.mjs'` · `hand` mit 33 Haltungen, frei drehbar · `mixPose` von einer Haltung zur nächsten · `aim` legt einen Finger auf einen Punkt · `handAt` sagt, wo Finger und Griff liegen · `press wave snap pat roll` Bewegungen · `handInHand` · `letGo` · `makeThing` mit `board` und `turnedBody` für alles, was sie hält |
 | `shadow` | `castShadow` langer Schatten auf dem Boden |
 | `timing` | `T.G('spoken phrase')` Beginn · `T.GE` Ende · `T.MR(1)` Werbepause · `T.clip('C2')` |
-| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus |
+| `film`, `clips` | `createFilm` Zeitleiste · `openInto closeInto` in ein echtes Interview hinein und heraus. Die Zeile danach nennt mit `screen` das Rechteck, in das es sich schließt, oder bringt mit `fromClip` einen eigenen Weg heraus mit |
 
 Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 
@@ -122,6 +122,7 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 | `node --expose-gc …/pruefen.mjs` | `KANTE` Übergang beginnt oder endet nicht im richtigen Bild · `LEER` leeres Bild · `SCHRIFT` in der Untertitelzone, angeschnitten, zu klein · `WORT` Satz, den niemand sagt. Dazu als Hinweis das `TEMPO` und jedes Bild, das zu `KURZ` steht |
 | `python3 …/pruefen.py vorschau.mp4` | `SPRUNG` in einem einzelnen Bild · `BLITZ` gefährliches Flackern · dazu Ruhe und Helligkeit neben den Werten von #123 |
 | … mit `--ausschnitte ordner/` | legt vor und nach jedem `SPRUNG` zwei Bilder nebeneinander. Alle ansehen: Bei #113 war einer von 94 echt, und den hätte sonst niemand bemerkt |
+| `python3 …/streifen.py vorschau.mp4 streifen.jpg --start 60 --from 72 --to 73.5` | nichts von selbst, aber jedes einzelne Bild einer Fahrt nebeneinander. Was nur zwei oder drei Bilder lang falsch ist, meldet kein anderes Werkzeug |
 
 Beide Prüfungen laufen auf der Vorschau jeder Station, bevor der Motion-Kritiker schaut. Er vergleicht jeden Film mit den Bildern in [`referenz/`](referenz/).
 

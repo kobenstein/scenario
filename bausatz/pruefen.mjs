@@ -24,6 +24,12 @@ const SMALLEST = 26; // px on screen
 const EVERY = 0.25; // seconds between two looks at the type
 const SHORTEST = 1.5; // seconds a picture should stand between two transitions
 
+/** Frees the pictures that nobody needs any more. The canvas library only lets go of them when the program pauses for a moment. */
+const tidyUp = () => {
+  globalThis.gc?.();
+  return new Promise((done) => setImmediate(done));
+};
+
 /** Mean colour of every 30 × 30 px block. Film grain disappears in the mean, a jumping hand does not. */
 export function blocks(picture) {
   const bytes = picture.data();
@@ -40,16 +46,18 @@ export function blocks(picture) {
   return sums.map((sum) => sum / BLOCK ** 2);
 }
 
-/** Where two pictures differ: how many blocks, how much at most (0..255), and the middle of the differing part on screen */
-export function difference(one, other, least = 7) {
+/** How much every block changes from one picture to another, 0..255 */
+const changes = (one, other) => Array.from({ length: one.length / 3 }, (_, cell) => Math.max(...[0, 1, 2].map((k) => Math.abs(one[cell * 3 + k] - other[cell * 3 + k]))));
+
+/** Where two pictures differ: how many blocks, how much at most (0..255), and the middle of the differing part on screen. usual = how much every block changes anyway */
+export function difference(one, other, least = 7, usual = null) {
   let count = 0;
   let most = 0;
   let x = 0;
   let y = 0;
-  for (let cell = 0; cell < one.length / 3; cell++) {
-    const change = Math.max(...[0, 1, 2].map((k) => Math.abs(one[cell * 3 + k] - other[cell * 3 + k])));
+  for (const [cell, change] of changes(one, other).entries()) {
+    if (change < least || (usual && change < 2 * usual[cell] + 3)) continue;
     most = Math.max(most, change);
-    if (change < least) continue;
     count++;
     x += (cell % COLUMNS) * BLOCK + BLOCK / 2;
     y += Math.floor(cell / COLUMNS) * BLOCK + BLOCK / 2;
@@ -66,6 +74,16 @@ function contrast(means) {
 
 const clock = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
 
+/** What jumps at this moment. Something fast also changes within a thousandth of a second, so only what changes much more than just before and just after counts. */
+async function seam(look, moment) {
+  const [before, after] = [await look(moment - 5e-4), await look(moment + 5e-4)];
+  const first = difference(before, after);
+  if (!first.count) return first;
+  const [earlier, later] = [await look(moment - 1.5e-3), await look(moment + 1.5e-3)];
+  const [coming, going] = [changes(earlier, before), changes(after, later)];
+  return difference(before, after, 7, coming.map((change, cell) => Math.max(change, going[cell])));
+}
+
 /** Transitions between `from` and `to` (seconds) that jump or run empty */
 export async function checkTransitions(film, from = 0, to = film.duration) {
   const found = [];
@@ -78,7 +96,7 @@ export async function checkTransitions(film, from = 0, to = film.duration) {
     if (!way || way.start < from || way.start >= to) continue;
     const name = `${shot.id} → ${way.to.id}`;
     for (const [moment, side] of [[way.start, 'Anfang'], [way.start + way.dur, 'Ende']]) {
-      const { count, most, at } = difference(await look(moment - 5e-4), await look(moment + 5e-4));
+      const { count, most, at } = await seam(look, moment);
       if (count) found.push(`KANTE    ${clock(moment)}  ${name}, ${side}: ${count} Felder springen, bis ${Math.round(most)} von 255, um x ${at[0]} y ${at[1]}`);
     }
     for (let u = 0.1; u < 0.95; u += 0.1) {
@@ -88,7 +106,7 @@ export async function checkTransitions(film, from = 0, to = film.duration) {
         break;
       }
     }
-    globalThis.gc?.();
+    await tidyUp();
   }
   return found;
 }
@@ -113,7 +131,7 @@ export async function checkType(film, from = 0, to = film.duration) {
       seen = [];
       await film.prepare(t);
       film.frame(t);
-      if (Math.round(t / EVERY) % 8 === 0) globalThis.gc?.();
+      if (Math.round(t / EVERY) % 8 === 0) await tidyUp();
       for (const { text, left, right, top, bottom, size } of seen) {
         const key = `${shot.id} ${text}`;
         const line = lines.get(key) ?? { id: shot.id, text, first: t, size: 0, low: 0, cut: 0, times: 0 };

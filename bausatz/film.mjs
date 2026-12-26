@@ -23,6 +23,7 @@ import { canvas, clamp, grain, H, vignette, W } from './base.mjs';
 import { cameraFloat } from './camera.mjs';
 import { interviewClips } from './clips.mjs';
 import { timing } from './timing.mjs';
+import { letTypeGlide } from './type.mjs';
 
 const readJson = (url) => JSON.parse(fs.readFileSync(url, 'utf8'));
 
@@ -35,6 +36,7 @@ const MOMENTS = 5;
  * chunks   names of the files in scenes/. CHUNKS=hook,s1 in the environment builds only some of them
  * clips    { C2: { row: '3.18' } }, see clips.mjs. Their frames lie in the folder CLIP_FRAMES (environment)
  * finish   what lies over every finished picture
+ * typeGlides   true: words move as smoothly as the things they stand on, see letTypeGlide() in type.mjs
  *
  * Returns { duration, T, shots, problems, complete(from, to), prepare(t), frame(t) }. Call prepare(t) before frame(t). frame returns the same canvas every time.
  * Both take { blur: true } as well: then everything quick (each transition, the `fast` seconds of a shot) gets motion blur.
@@ -45,7 +47,9 @@ export async function createFilm({
     vignette(ctx, 0.32);
     grain(ctx, t, 0.05);
   },
+  typeGlides = false,
 }) {
+  letTypeGlide(typeGlides);
   const rows = new Map(readJson(new URL('data/rows.json', dir)).map((row) => [row.id, row]));
   const T = timing(new URL('audio/timing.json', dir));
   const problems = new Set();

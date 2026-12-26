@@ -25,3 +25,12 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 24.12. | Schlusskritik, Durchgang 4 | Agent | claude-opus-5-6 | max | 265.880 |
 | 24.12. | Fundament, Gerüst v7 bis v9, Aufträge | Hauptsitzung | claude-opus-5-6 | max | |
 | 24.12. | Text r5: Punkte der Schlusskritik, 17 Sätze frisch | Hauptsitzung | claude-opus-5-6 | max | |
+| 25.12. | Motion-Kritik am Hook, Runde 1 | Agent | claude-opus-5-6 | max | 377.022 |
+| 25.12. | Station 1 gebaut (1.01 bis 1.40) | Agent | claude-opus-5-6 | max | 299.232 |
+| 25.12. | Station 3 gebaut (3.01 bis 3.53) | Agent | claude-opus-5-6 | max | 379.557 |
+| 25.12. | Protokollseiten für die Modell-Sperre, zweite Runde | Agent | claude-opus-5-6 | max | 378.616 |
+| 25.12. | Motion-Kritik mit Ausbesserung: Hook Runde 2 und Station 1 | Agent | claude-opus-5-6 | max | 225.193 |
+| 25.12. | Motion-Kritik mit Ausbesserung: Station 3 | Agent | claude-opus-5-6 | max | 163.542 |
+| 26.12. | Station 2 gebaut (2.01 bis 2.43) | Agent | claude-opus-5-6 | max | 311.953 |
+| 26.12. | Station 4 gebaut (4.01 bis 4.51) | Agent | claude-opus-5-6 | max | 337.257 |
+| 26.12. | Protokollseiten für die Modell-Sperre, dritte Runde | Agent | claude-opus-5-6 | max | 114.068 |

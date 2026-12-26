@@ -7,15 +7,34 @@
 import { canvas, clamp, mix, P, prng, rgb } from './base.mjs';
 
 // ── caches ──
-const kept = new Map();
-/** Computes a value once per key and keeps it for the whole render */
+const PICTURE_BUDGET = 160e6; // pixels of all pictures that memo() keeps. A pixel costs about 9 bytes, because the library holds each picture twice.
+const kept = new Map(); // what was used last stands at the end
+let keptPixels = 0;
+const pixelsOf = (value) => (value?.width * value?.height) || 0;
+/** Computes a value once per key and keeps it. When the pictures among them get too many, the one that nobody has used for the longest time goes and is made again if it comes back. */
 export function memo(key, make) {
-  if (!kept.has(key)) kept.set(key, make());
-  return kept.get(key);
+  if (kept.has(key)) {
+    const value = kept.get(key);
+    if (pixelsOf(value)) {
+      kept.delete(key); // back in at the young end
+      kept.set(key, value);
+    }
+    return value;
+  }
+  const value = make();
+  kept.set(key, value);
+  keptPixels += pixelsOf(value);
+  for (const [oldKey, old] of kept) {
+    if (keptPixels <= PICTURE_BUDGET) break;
+    if (!pixelsOf(old) || old === value) continue;
+    kept.delete(oldKey);
+    keptPixels -= pixelsOf(old);
+  }
+  return value;
 }
 
 // Grain sprites depend on the colour. A colour that changes over time makes new ones on every frame, so the oldest have to go.
-const SPRITE_BUDGET = 160e6; // pixels, 4 bytes each
+const SPRITE_BUDGET = 100e6; // pixels
 const sprites = new Map();
 let spritePixels = 0;
 function sprite(key, make) {
@@ -39,6 +58,14 @@ function sprite(key, make) {
 export function freeze(picture) {
   picture.encodeSync('jpeg', 1); // forces the library to take its one snapshot now
   return picture;
+}
+
+/** A finished drawing as a picture of its own. A canvas holds on to everything that was ever drawn on it: without this, a drawing with grain keeps all its sprites in memory. */
+function detached(picture) {
+  const { width, height } = picture;
+  const [copy, ctx] = canvas(width, height);
+  ctx.putImageData(picture.getContext('2d').getImageData(0, 0, width, height), 0, 0);
+  return freeze(copy);
 }
 
 // ── noise ──
@@ -255,7 +282,7 @@ export const art = (key, width, height, draw, density = 1) => memo(`art ${key}`,
   const [picture, ctx] = canvas(Math.ceil(width * density), Math.ceil(height * density));
   ctx.scale(density, density);
   draw(ctx);
-  return freeze(picture);
+  return detached(picture);
 }));
 
 /** An out-of-focus layer, for things close to the lens or far away. Painted small and blurred once: draw it with drawImage at any size. */

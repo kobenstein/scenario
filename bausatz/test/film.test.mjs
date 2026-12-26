@@ -7,7 +7,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from '../beispiel/film.mjs';
-import { createFilm, timing } from '../index.mjs';
+import { closeInto, createFilm, timing } from '../index.mjs';
 import { blocks, checkTransitions, checkType, difference, tempo } from '../pruefen.mjs';
 
 const kit = fileURLToPath(new URL('..', import.meta.url));
@@ -53,6 +53,17 @@ test('a transition that does not end on the new picture, and one that runs empty
   assert.equal(found.length, 2, found.join('\n'));
   assert.match(found[0], /KANTE.*A\.1 → A\.2, Ende: \d+ Felder/);
   assert.match(found[1], /LEER.*A\.1 → A\.2/);
+});
+
+test('something fast is no jump at the end of a transition, something that vanishes beside it is one', async () => {
+  const scenes = (more) => `export default () => {
+    const bar = (c, t) => { wall(c, P.navy); form(c, [[1300, 300], [1500, 300], [1500, 700], [1300, 700]], P.sky); const x = 800 + 4000 * (t - 2.5); form(c, [[x, 200], [x + 300, 200], [x + 300, 800], [x, 800]], P.cream); };
+    return [{ id: 'A.1', draw: bar, out: { k: 'fn', lead: .5, dur: 1, fn(c, u, before, after, t) { bar(c, t); ${more} } } }, { id: 'A.2', draw: bar }];
+  };`;
+  assert.deepEqual(await checkTransitions(await createFilm(filmFolder('schnell', scenes('')))), []);
+  const found = await checkTransitions(await createFilm(filmFolder('weg', scenes('if (u > .5) form(c, [[100, 100], [400, 100], [400, 400], [100, 400]], P.g2);'))));
+  assert.equal(found.length, 1, found.join('\n'));
+  assert.match(found[0], /KANTE.*A\.1 → A\.2, Ende/);
 });
 
 test('the tempo counts how long a picture stands without a transition', async () => {
@@ -144,6 +155,12 @@ test('clips without frames stop the final render only where they are seen', asyn
   const touching = run('--to', '1');
   assert.equal(touching.status, 3);
   assert.match(touching.stderr, /no frames of clip C1/);
+});
+
+test('a clip closes into the rectangle of the next shot, or in the way that this shot brings along', () => {
+  assert.equal(closeInto({ screen: [0, 0, 100] }).k, 'fn');
+  const own = { k: 'fn', dur: 1, fn() {} };
+  assert.equal(closeInto({ fromClip: own }), own);
 });
 
 test('phrases: case and punctuation do not matter, nth and after choose, ad breaks have a time', () => {
