@@ -115,41 +115,64 @@ function blink(t, p, clip) {
 }
 
 // ── the room ──
+const WALL = [[0, '#0c1040'], [0.4, '#1a2069'], [0.75, '#2a3189'], [1, '#3a3f9c']];
+const DARK_FIELD = [[0, '#050829'], [0.45, '#0a1145'], [1, '#13206a']];
+const GROUND = [[0, '#060a2e'], [0.5, '#0f1650'], [1, '#232c86']];
 const wall = () => art('evening wall', W + 2 * MORE, FLOOR + MORE, (c) => {
   const [w, h] = [W + 2 * MORE, FLOOR + MORE];
   const edge = FIELD + MORE;
-  c.drawImage(plate(edge, h, (x, y) => clamp(0.3 + 0.52 * (x / edge) - 0.24 * Math.abs(y / h - 0.62) + 0.03 * Math.sin(x / 140 + y / 210)), [[0, '#0c1040'], [0.4, '#1a2069'], [0.75, '#2a3189'], [1, '#3a3f9c']], { grain: 0.2, seed: 5061 }), 0, 0);
-  c.drawImage(plate(w - edge, h, (x, y) => clamp(0.74 - 0.5 * (x / (w - edge)) - 0.35 * Math.abs(y / h - 0.52) + 0.02 * Math.sin(x / 260 - y / 170)), [[0, '#050829'], [0.45, '#0a1145'], [1, '#13206a']], { grain: 0.16, seed: 5062 }), edge, 0);
+  c.drawImage(plate(edge, h, (x, y) => clamp(0.3 + 0.52 * (x / edge) - 0.24 * Math.abs(y / h - 0.62) + 0.03 * Math.sin(x / 140 + y / 210)), WALL, { grain: 0.2, seed: 5061 }), 0, 0);
+  c.drawImage(plate(w - edge, h, (x, y) => clamp(0.74 - 0.5 * (x / (w - edge)) - 0.35 * Math.abs(y / h - 0.52) + 0.02 * Math.sin(x / 260 - y / 170)), DARK_FIELD, { grain: 0.16, seed: 5062 }), edge, 0);
   form(c, (q) => q.rect(0, h - 26, edge - 10, 26), '#232a78', sh(0, h - 30, 0, h - 6, '#4a51b4', 0.7)); // skirting board
   form(c, (q) => q.rect(edge - 14, 0, 14, h), '#0a0f3c', sh(edge - 14, 0, edge - 2, 0, '#5a64c8', 0.9)); // the frame of the field
 }, 1);
-const floor = () => art('evening floor', W + 2 * MORE, H - FLOOR + MORE, (c) => {
-  c.drawImage(plate(W + 2 * MORE, H - FLOOR + MORE, (x, y) => clamp(0.62 - 0.95 * (y / 340) + 0.16 * Math.exp(-(((x - 1100) / 700) ** 2)) + 0.02 * Math.sin(x / 90)), [[0, '#060a2e'], [0.5, '#0f1650'], [1, '#232c86']], { grain: 0.3, seed: 5063 }), 0, 0);
-}, 1);
+const floorTone = (x, y) => clamp(0.62 - 0.95 * (y / 340) + 0.16 * Math.exp(-(((x - 1100) / 700) ** 2)) + 0.02 * Math.sin(x / 90));
+const floor = () => art('evening floor', W + 2 * MORE, H - FLOOR + MORE, (c) => { c.drawImage(plate(W + 2 * MORE, H - FLOOR + MORE, floorTone, GROUND, { grain: 0.3, seed: 5063 }), 0, 0); }, 1);
 const LIT = { w: 2700, h: 1560, x: 1350, y: 780 };
 const SHINE = {
   gold: [[0, '#4a2468', 0], [0.05, '#4a2468', 0.12], [0.18, '#7c3a63', 0.42], [0.36, '#c06a45', 0.66], [0.58, '#ee9f4a', 0.82], [0.8, '#ffd27a', 0.92], [1, '#fff0b8', 1]],
   ember: [[0, '#43237a', 0], [0.06, '#43237a', 0.12], [0.3, '#5c2c74', 0.42], [0.6, '#7d3a66', 0.6], [1, '#a5524f', 0.74]],
 };
+/** How light the wall is beside the cursor, (x, y) from its middle */
+const shineTone = (x, y) => {
+  const far = Math.hypot(x, Math.max(0, Math.abs(y) - 0.41 * (BAR.foot - BAR.top)));
+  return clamp(1.02 * Math.exp(-((far / 330) ** 0.8)) * (1 - smooth(900, 1300, far)));
+};
 /** The light of the cursor on the wall, transparent where it does not reach. ember = what remains of it between two blinks */
-const onWall = (kind) => art(`${kind} on the evening wall`, LIT.w, LIT.h, (c) => {
-  const half = (BAR.foot - BAR.top) / 2;
-  c.drawImage(plate(LIT.w, LIT.h, (x, y) => {
-    const far = Math.hypot(x - LIT.x, Math.max(0, Math.abs(y - LIT.y) - 0.82 * half));
-    return clamp(1.02 * Math.exp(-((far / 330) ** 0.8)) * (1 - smooth(900, 1300, far)));
-  }, SHINE[kind], { grain: 0.2, seed: 5064 }), 0, 0);
-}, 1);
+const onWall = (kind) => art(`${kind} on the evening wall`, LIT.w, LIT.h, (c) => { c.drawImage(plate(LIT.w, LIT.h, (x, y) => shineTone(x - LIT.x, y - LIT.y), SHINE[kind], { grain: 0.2, seed: 5064 }), 0, 0); }, 1);
 const paleOnWall = () => art('pale on the evening wall', 1800, 1500, (c) => {
   c.drawImage(plate(1800, 1500, (x, y) => clamp(Math.exp(-((Math.hypot((x - 900) / 0.8, y - 750) / 380) ** 1.3)) * (1 - smooth(600, 740, Math.hypot(x - 900, y - 750)))), [[0, '#3a3fa8', 0], [0.15, '#4a50c0', 0.24], [0.5, '#6f78dc', 0.46], [1, '#a4adf6', 0.62]], { grain: 0.2, seed: 5065 }), 0, 0);
 }, 1);
-const goldOnFloor = () => art('gold on the evening floor', 1900, 330, (c) => {
-  c.drawImage(plate(1900, 330, (x, y) => {
-    const beside = Math.abs(x - 950);
-    const pool = Math.exp(-((beside / (240 + 1.1 * y)) ** 1.5)) * (1 - y / 420) * 0.62;
-    const mirror = Math.exp(-((beside / (15 + 0.12 * y)) ** 2)) * (1 - y / 330) ** 0.8;
-    return clamp(Math.max(pool, mirror)) * (1 - smooth(250, 330, y));
-  }, [[0, '#4a2468', 0], [0.12, '#6b3266', 0.3], [0.36, '#b8643f', 0.6], [0.62, '#f0a94e', 0.8], [1, '#fff0b8', 0.95]], { grain: 0.34, seed: 5066 }), 0, 0);
-}, 1);
+const MIRROR = [[0, '#4a2468', 0], [0.12, '#6b3266', 0.3], [0.36, '#b8643f', 0.6], [0.62, '#f0a94e', 0.8], [1, '#fff0b8', 0.95]];
+/** The light of the cursor on the floor, x from its middle, y from the wall */
+const mirrorTone = (x, y) => {
+  const beside = Math.abs(x);
+  const pool = Math.exp(-((beside / (240 + 1.1 * y)) ** 1.5)) * (1 - y / 420) * 0.62;
+  const mirror = Math.exp(-((beside / (15 + 0.12 * y)) ** 2)) * Math.max(0, 1 - y / 330) ** 0.8;
+  return clamp(Math.max(pool, mirror)) * (1 - smooth(250, 330, y));
+};
+const goldOnFloor = () => art('gold on the evening floor', 1900, 330, (c) => { c.drawImage(plate(1900, 330, (x, y) => mirrorTone(x - 950, y), MIRROR, { grain: 0.34, seed: 5066 }), 0, 0); }, 1);
+
+// Close up, those pictures would show their grain twice as large. So for the part of the room one sees then there are two finished ones with fine grain: between two blinks, and in the light of the cursor
+const NEAR = { x: -24, y: 150, w: 1330, h: 860, fine: 2 };
+/** Lays a plate over the box [x0, y0, x1, y1] of the room, tone(x, y) in px of the room */
+function fineGrain(c, [x0, y0, x1, y1], tone, stops, options) {
+  const [a, b, d, e] = [Math.max(x0, NEAR.x), Math.max(y0, NEAR.y), Math.min(x1, NEAR.x + NEAR.w), Math.min(y1, NEAR.y + NEAR.h)];
+  c.drawImage(plate(NEAR.fine * (d - a), NEAR.fine * (e - b), (x, y) => tone(a + x / NEAR.fine, b + y / NEAR.fine), stops, options), a, b, d - a, e - b);
+}
+const nearRoom = (lit) => art(`evening room from close, ${lit ? 'lit' : 'between two blinks'}`, NEAR.w, NEAR.h, (c) => {
+  c.translate(-NEAR.x, -NEAR.y);
+  const [edge, tall] = [FIELD + MORE, FLOOR + MORE];
+  fineGrain(c, [-MORE, -MORE, FIELD, FLOOR], (px, py) => { const [x, y] = [px + MORE, py + MORE]; return clamp(0.3 + 0.52 * (x / edge) - 0.24 * Math.abs(y / tall - 0.62) + 0.03 * Math.sin(x / 140 + y / 210)); }, WALL, { grain: 0.2, seed: 5061 });
+  fineGrain(c, [FIELD, -MORE, W + MORE, FLOOR], (px, py) => { const [x, y] = [px - FIELD, py + MORE]; return clamp(0.74 - 0.5 * (x / (W + MORE - FIELD)) - 0.35 * Math.abs(y / tall - 0.52) + 0.02 * Math.sin(x / 260 - y / 170)); }, DARK_FIELD, { grain: 0.16, seed: 5062 });
+  form(c, (q) => q.rect(-MORE, FLOOR - 26, edge - 10, 26), '#232a78', sh(0, FLOOR - 30, 0, FLOOR - 6, '#4a51b4', 0.7));
+  form(c, (q) => q.rect(FIELD - 14, -MORE, 14, tall), '#0a0f3c', sh(FIELD - 14, 0, FIELD - 2, 0, '#5a64c8', 0.9));
+  fineGrain(c, [-MORE, FLOOR, W + MORE, H + MORE], (px, py) => floorTone(px + MORE, py - FLOOR), GROUND, { grain: 0.3, seed: 5063 });
+  const [cx, cy] = [BAR.from, (BAR.top + BAR.foot) / 2];
+  for (const kind of lit ? ['ember', 'gold'] : ['ember']) fineGrain(c, [-MORE, -MORE, W + MORE, FLOOR], (x, y) => shineTone(x - cx, y - cy), SHINE[kind], { grain: 0.2, seed: 5064 });
+  c.globalAlpha *= lit ? 1 : 0.33;
+  fineGrain(c, [cx - 950, FLOOR, cx + 950, FLOOR + 330], (x, y) => mirrorTone(x - cx, y - FLOOR), MIRROR, { grain: 0.34, seed: 5066 });
+}, NEAR.fine);
 
 /** The hooks beside the door: four are empty, one white coat still hangs there */
 const hooks = () => art('coat hooks', 640, 420, (c) => {
@@ -176,7 +199,7 @@ const hooks = () => art('coat hooks', 640, 420, (c) => {
     form(c, limb([[x + 4, 96], [x + 6, 200], [x + 4, 316]], [1.6, 2, 1.6], 20), rgba(dark, 0.75));
     form(c, (q) => q.roundRect(x + 14, 224, 24, 30, 4), rgba('#ffffff', 0.35));
   });
-}, 1);
+}, 1.7);
 
 const SEATED = { sit: 1, lean: 0.1, look: CAST.rebecca, hair: 'bun' };
 /** Her shadow and that of the desk on the wall behind her: thrown to the left by a light that stands beside her */
@@ -252,6 +275,19 @@ function piece(ctx, from, to, share, bend, tones) {
   ctx.stroke();
 }
 
+/** This point of the room stays where it is while we draw back */
+const STAYS = [122, 700];
+/** The way of the camera. close = first we sit beside her and see her think; until she writes we draw back, and she becomes as small as the field is large. push and drift = then it still breathes */
+function lens(t, p) {
+  const come = kf(t, [[p.wrote - 4.4, 0], [p.name + 0.6, 1], [p.end, 1.5]]);
+  return { close: Math.exp(glide(t, [[p.wrote - 3.5, Math.log(1.94)], [p.wrote - 2.1, Math.log(1.83)], [p.wrote + 0.5, 0]])), push: 1.012 + 0.03 * come, drift: 14 * Math.sin((t - p.wrote) * 0.42) };
+}
+/** Where a point of the wall lies on the screen, and how large the wall is there: [x, y, scale] */
+function onWallNow([x, y], t, p) {
+  const { close, push, drift } = lens(t, p);
+  const [wx, wy] = [760 + drift + (x - 760) * push, 560 + (y - 560) * push];
+  return [STAYS[0] + (wx - STAYS[0]) * close, STAYS[1] + (wy - STAYS[1]) * close, push * close];
+}
 /**
  * The whole room. shine 0..1 = how brightly the cursor lights it, bar 0..1 = the cursor itself, bare = without the medicine and without the type
  */
@@ -260,9 +296,11 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
   const x = cursorAt(t, p);
   const [cx, cy] = [mix(x, mail().cap[1][0], gone), mix((BAR.top + BAR.foot) / 2, mail().cap[1][1], gone)];
   const l = shine * (1 - gone);
-  const come = kf(t, [[p.wrote - 4.4, 0], [p.name + 0.6, 1], [p.end, 1.5]]);
-  const push = 1.012 + 0.03 * come;
-  const drift = 14 * Math.sin((t - p.wrote) * 0.42);
+  const { close, push, drift } = lens(t, p);
+  ctx.save();
+  ctx.translate(...STAYS);
+  ctx.scale(close, close);
+  ctx.translate(-STAYS[0], -STAYS[1]);
   const depth = (near, draw) => { // the wall stands a little farther away than the desk
     ctx.save();
     ctx.translate(760 + drift * near, 560);
@@ -285,6 +323,17 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     ctx.globalAlpha *= l ** 1.6;
     ctx.drawImage(goldOnFloor(), cx - 950, FLOOR);
     ctx.restore();
+    const near = smooth(1.12, 1.4, close); // share of the pictures with fine grain
+    if (near > 0) {
+      const gold = clamp(2 * l - 1);
+      for (const [lit, a] of [[true, 1 - (1 - near) / (1 - near * (1 - gold) || 1)], [false, near * (1 - gold)]]) { // the second lies over the first, both together have exactly the share `near`
+        if (a <= 0) continue;
+        ctx.save();
+        ctx.globalAlpha *= clamp(a);
+        ctx.drawImage(nearRoom(lit), NEAR.x, NEAR.y, NEAR.w, NEAR.h);
+        ctx.restore();
+      }
+    }
     if (gone > 0) {
       ctx.save();
       ctx.globalAlpha *= smooth(0, 1, gone);
@@ -297,7 +346,7 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     ctx.globalAlpha *= 0.3 + 0.32 * l;
     ctx.drawImage(shadowOnWall(), HER.x - 480, FLOOR - 344);
     ctx.restore();
-    ctx.drawImage(hooks(), 66, 372);
+    ctx.drawImage(hooks(), 66, 372, 640, 420);
     if (!bare) letter(ctx, t, p, x, gone);
     if (bar > 0) cursor(ctx, t, x, gone, bar);
   });
@@ -309,6 +358,7 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     her(ctx, t, p, l);
     desk(ctx, t, l, p);
   });
+  ctx.restore();
 }
 /** The words on the field, written, then on their way */
 function letter(ctx, t, p, x, gone) {
@@ -368,9 +418,10 @@ export const clipBecomesCursor = {
     const p = cursorPlan(s);
     const shut = s2(lin(0, 0.86, u));
     const low = smooth(0.3, 0.98, u);
-    const x = mix(W / 2, BAR.from, shut);
-    const y = mix(H / 2, (BAR.top + BAR.foot) / 2, low);
-    const half = [Math.exp(mix(Math.log(W / 2 + 14), Math.log(BAR.wide / 2), shut)), Math.exp(mix(Math.log(H / 2 + 14), Math.log((BAR.foot - BAR.top) / 2), low))];
+    const [bx, by, k] = onWallNow([BAR.from, (BAR.top + BAR.foot) / 2], t, p); // there the cursor stands on the wall
+    const x = mix(W / 2, bx, shut);
+    const y = mix(H / 2, by, low);
+    const half = [Math.exp(mix(Math.log(W / 2 + 14), Math.log((k * BAR.wide) / 2), shut)), Math.exp(mix(Math.log(H / 2 + 14), Math.log((k * (BAR.foot - BAR.top)) / 2), low))];
     office(ctx, t, p, { shine: smooth(0.1, 0.95, u), bar: 0 });
     const gold = smooth(0.42, 0.94, u);
     const box = (more) => (c) => c.roundRect(x - half[0] - more, y - half[1] - more, 2 * (half[0] + more), 2 * (half[1] + more), 7);

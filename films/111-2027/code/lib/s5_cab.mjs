@@ -2,7 +2,7 @@
 // His doctor kneels down before them, we see her from behind against the small lamp. What she says stands word for word on the dark glass above the three heads.
 // Then she leaves, and the two of them stand alone before a switch of their own. At last they turn to the window, and the glass clears onto the real picture.
 // Metres: x to the right, y up from the floor, z away from us. The parents stand on the line z = 0. The night outside is the airfield of s5_night.mjs, fifty metres below.
-import { clamp, form, H, halo, kf, lin, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
+import { clamp, form, H, halo, kf, limb, lin, mix, mixHex, P, prng, q4, rgba, s2, sh, spoken, trace, W, words } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
@@ -13,7 +13,7 @@ import { BACK, body, LEFT, RIGHT } from './s5_body.mjs';
 import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, stand } from './s5_family.mjs';
 import { hardestWorld } from './s5_hardest.mjs';
 import { farWood, field, mirrored, pearls, RUNWAY } from './s5_night.mjs';
-import { once, ringGlow } from './s5_teile.mjs';
+import { jersey, once, ringGlow } from './s5_teile.mjs';
 import { lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -36,7 +36,7 @@ export function cabPlan(s) {
 export function cabPose(t, p) {
   const keys = [
     [p.a - 0.7, [0, 1.42, -4.2], 0], [p.doctor - 0.4, [0.02, 1.42, -4.0], 0], [p.promise - 0.3, [0.05, 1.46, -3.2], 0], [p.promise + 0.42, [0.05, 1.46, -3.12], 0],
-    [p.quote + 0.12, [0.03, 1.34, -4.5], 0.235], [p.safe + 0.3, [0, 1.34, -4.42], 0.235], [p.rest + 0.5, [1.62, 1.42, -5.35], 0], [p.kyle - 0.1, [1.56, 1.42, -5.28], 0], [p.end - 0.4, [-0.04, 1.46, -3.5], 0], [p.end + 0.6, [-0.02, 1.46, -3.4], 0],
+    [p.quote + 0.12, [0.03, 1.34, -3.8], 0.2], [p.safe + 0.3, [0, 1.34, -3.62], 0.2], [p.rest + 0.5, [1.62, 1.42, -5.35], 0], [p.kyle - 0.1, [1.56, 1.42, -5.28], 0], [p.end - 0.4, [-0.04, 1.46, -3.5], 0], [p.end + 0.6, [-0.02, 1.46, -3.4], 0],
   ];
   const ease = (i) => (i % 2 ? s2 : q4); // slow drifts between the ways
   const at = [0, 1, 2].map((axis) => kf(t, keys.map(([time, place], i) => [time, place[axis], ease(i)])));
@@ -61,7 +61,7 @@ function night(ctx, t, pose, a) {
   if (a > 0) form(ctx, (c) => {
     for (const [x, y, size, beat] of moreStars()) {
       const [sx, sy] = [x * (W + 120) - 60, line - 90 - y * 900];
-      if (sy < -20 || (sy < 235 && sx > 480 && sx < 1440)) continue; // the words stay free
+      if (sy < -20 || (sy < 510 && sx > 380 && sx < 1540)) continue; // the words stay free
       const r = size * (0.75 + 0.25 * Math.sin(t * 1.7 + beat));
       c.moveTo(sx + r, sy);
       c.arc(sx, sy, r, 0, TURN);
@@ -77,16 +77,39 @@ function night(ctx, t, pose, a) {
   }, rgba('#ffd9a0', 0.85));
   pearls(ctx, out, { gold: () => 0 }); // the golden row waits for these two
 }
+/** The glass leans outwards, as one sees it from outside. A point on it: x metres beside its middle at the foot, y metres up */
+const onGlass = (see, x, y) => see([x * (1 + LEANS * y), y, GLASS_AT * (1 + LEANS * y)]);
+const LEANS = 0.105;
+const BARS = [-14.5, -8.7, -2.9, 2.9, 8.7, 14.5]; // the two of them, the crib and her words stand within the middle pane
+const TOP = 8;
+/** A strip of the glass from x to x + wide, `over` = so much farther to the right it stands at the top */
+const slant = (see, x, wide, over) => [onGlass(see, x, 0.16), onGlass(see, x + over, TOP), onGlass(see, x + over + wide, TOP), onGlass(see, x + wide, 0.16)].map((point) => point.slice(0, 2));
+function bars(ctx, see) {
+  for (const x of BARS) {
+    const [foot, head] = [onGlass(see, x, 0), onGlass(see, x, TOP)];
+    if (Math.min(foot[0], head[0]) > W + 100 || Math.max(foot[0], head[0]) < -100) continue;
+    const [low, high] = [0.06 * foot[2], 0.06 * head[2]];
+    const inner = x < 0 ? 1 : -1; // this edge looks at the lamp
+    form(ctx, [[foot[0] - low, foot[1]], [head[0] - high, head[1]], [head[0] + high, head[1]], [foot[0] + low, foot[1]]], '#2a2f86', sh(foot[0] - low, 0, foot[0] + 0.4 * low, 0, '#8d86dc', 0.6), sh(0, foot[1] + 40, 0, foot[1] - 420, '#c9849c', 0.35));
+    form(ctx, limb([[foot[0] + inner * low, foot[1]], [head[0] + inner * high, head[1]]], [0.012 * foot[2], 0.012 * head[2]], 4), rgba('#ffc79a', 0.4));
+  }
+}
+/** The bag with the jersey stands behind him by the glass: he has it with him, for one day */
+function bag(ctx, see) {
+  const [x, y, k] = see([-1.92, 0, 0.75]);
+  const [w, h] = [0.17 * k, 0.4 * k];
+  if (x < -3 * w || y - 1.6 * h > H) return;
+  form(ctx, [[x + 0.9 * w, y - 2], [x - w, y - 2], [x - 4.2 * w, y + 0.13 * h], [x - 1.6 * w, y + 0.16 * h]], rgba('#070a30', 0.42));
+  jersey(ctx, x + 0.12 * w, y - 1.17 * h, 1.9 * w, { hang: 0.8, l: 0.1, r: 0.9, tilt: 0.1, one: 0 });
+  const teeth = Array.from({ length: 15 }, (_, i) => [x + mix(-0.94, 0.94, i / 14) * w, y - h + (i % 2 ? 0.05 * h : 0)]);
+  form(ctx, [...teeth, [x + w, y], [x - w, y]], '#a86f52', sh(x - 1.05 * w, 0, x + 0.3 * w, 0, '#3f2450', 0.9), sh(x + 1.1 * w, 0, x + 0.2 * w, 0, '#ffd8a0', 0.9));
+  form(ctx, limb([[x + 0.3 * w, y - 0.9 * h], [x + 0.16 * w, y - 0.5 * h], [x + 0.34 * w, y - 0.08 * h]], [0.02 * w, 0.045 * w, 0.02 * w], 14), rgba('#4c2946', 0.55));
+}
 /** The glass and the floor. lamp 0..1 = how far the light of the small lamp reaches */
 function room(ctx, t, pose, see, { stars = 1, lamp = 1 } = {}) {
   night(ctx, t, pose, stars);
-  // the bars of the glass, far apart: between them nothing disturbs the sky
-  for (const x of [-9.2, -4.7, 5.35, 10]) {
-    const [foot, head] = [see([x, 0, GLASS_AT]), see([x * 1.16, 9, GLASS_AT + 0.9])];
-    if (Math.min(foot[0], head[0]) > W + 100 || Math.max(foot[0], head[0]) < -100) continue;
-    const wide = 0.055 * foot[2];
-    form(ctx, [[foot[0] - wide, foot[1]], [head[0] - wide, head[1]], [head[0] + wide, head[1]], [foot[0] + wide, foot[1]]], '#2a2f86', sh(foot[0] - wide, 0, foot[0] + 0.4 * wide, 0, '#8d86dc', 0.75));
-  }
+  for (const [x, wide, over] of [[-5.5, 0.62, 1.5], [-4.6, 0.2, 1.5], [3.3, 0.62, 1.5], [4.2, 0.2, 1.5]]) form(ctx, slant(see, x, wide, over), rgba('#cdd4ff', 0.065)); // light slides over the panes beside them
+  bars(ctx, see);
   const line = see([0, 0, GLASS_AT])[1];
   if (line > H + 60) return;
   const [, sill] = see([0, 0.16, GLASS_AT]);
@@ -171,7 +194,8 @@ export function cabWorld(ctx, t, s, { type: withType = true, behind = null, lamp
   };
   const floor = see([0, 0, 0])[1];
   if (floor < H + 40) mirrored(ctx, floor, 0.15, people, { from: floor });
-  nightLight(ctx, see, lamp);
+  bag(ctx, see);
+  nightLight(ctx, see, lamp * (1 + 0.45 * smooth(p.swears - 0.15, p.swears + 0.45, t) * (1 - smooth(p.safe + 0.6, p.rest + 0.3, t)))); // with the promise it gets a little lighter
   if (see([SWITCH_AT[0] - 1, 0, 0])[0] < W + 80) {
     const [x, y, k] = see([SWITCH_AT[0], 0, SWITCH_AT[1]]);
     halo(ctx, x, y, 1.5 * k, '#070a30', 0.6, { flat: 0.2, op: 'multiply', grain: 0.3 });
@@ -190,20 +214,22 @@ function title(ctx, t, p) {
   words(ctx, t, [{ w: 'MOM', t: p.mom }, { w: 'AND', t: p.dad - 0.18 }, { w: 'DAD', t: p.dad }], W / 2, 196, { size: 150, align: 'center' });
   ctx.restore();
 }
-const PALE = '#a3a0e2';
-/** Her sentence on the glass, word for word. Before the promise it stays pale */
+const PALE = '#b1aeec';
+const LINE = { first: 124, every: 98, size: 88 };
+/** Her sentence on the glass, word for word. Before the promise it stays pale. Each line comes right above the three heads and pushes the ones before it up */
 function quote(ctx, t, p, s, see) {
   if (t < p.quote - 0.2 || t > p.rest + 0.5) return;
   const [, y] = see([0, 3.05, GLASS_AT]); // it stands on the glass: when the camera looks down again, it leaves upwards
-  const [, still] = eye(cabPose(p.quote + 2, p))([0, 3.05, GLASS_AT]);
-  const dy = y - still;
+  const [, still] = eye(cabPose(p.safe + 0.3, p))([0, 3.05, GLASS_AT]);
+  const dy = t > p.safe + 0.3 ? y - still : 0;
   const said = (from, to, after) => spoken(s.T, from, to, after - 0.1).map(({ w, t: at }) => ({ w: /^WORK/.test(w) ? 'WORK,' : /^SAFE/.test(w) ? 'SAFE.”' : w.replace(/[.,]$/, ''), t: at }));
   const list = [
     [{ w: '“I', t: s.T.G("I don't", 0, p.quote - 0.1) }, ...said("don't", 'work', p.quote)],
     said('but', 'promise', p.quote), said('I will do', 'I can', p.quote + 1.5), said('to make', 'safe', p.quote + 2),
   ];
-  list.forEach((line, row) => words(ctx, t, line, W / 2, 168 + row * 106 + dy, { size: 94, align: 'center', color: row === 0 ? PALE : P.cream, tint: row === 1 ? (i) => (i < 2 ? PALE : P.g1) : null }));
-  words(ctx, t, [{ w: 'REBECCA', t: p.quote + 0.3 }, { w: 'AHRENS-NICKLAS', t: p.quote + 0.45 }], W / 2, 566 + dy, { size: 40, font: 'sans', weight: 700, sp: 0.06, color: '#9ed4ff', align: 'center' });
+  const waits = list.slice(1).reduce((sum, [first]) => sum + 1 - s2(lin(first.t - 0.34, first.t + 0.04, t)), 0); // so many lines are still to come
+  list.forEach((line, row) => words(ctx, t, line, W / 2, LINE.first + (row + waits) * LINE.every + dy, { size: LINE.size, align: 'center', color: row === 0 ? PALE : P.cream, tint: row === 1 ? (i) => (i < 2 ? PALE : P.g1) : null }));
+  words(ctx, t, [{ w: 'REBECCA', t: p.quote + 0.3 }, { w: 'AHRENS-NICKLAS', t: p.quote + 0.45 }], W / 2, LINE.first + 3.72 * LINE.every + dy, { size: 40, font: 'sans', weight: 700, sp: 0.06, color: '#9ed4ff', align: 'center' });
 }
 export const cab = (ctx, t, s) => cabWorld(ctx, t, s);
 
@@ -243,10 +269,7 @@ export const glassOpens = {
     const middle = { x: 975, y: 262, r: 1 }; // the free place between the two of them, above the lamp: so the lamp leaves downwards
     const now = { x: mix(middle.x, W / 2, near), y: mix(middle.y, H / 2, near), r: Math.exp(Math.log(7) * near) };
     const clear = s2(clamp(u / 0.46));
-    const frame = (c, see) => { // the pane, up to the sill, between the bars
-      const [low, high] = [see([-4.6, 0.16, GLASS_AT]), see([5.3, 0.16, GLASS_AT])];
-      trace(c, [[low[0], -200], [high[0], -200], [high[0], low[1]], [low[0], low[1]]]);
-    };
+    const frame = (c, see) => trace(c, [onGlass(see, -2.84, 0.16), onGlass(see, -2.84, TOP), onGlass(see, 2.84, TOP), onGlass(see, 2.84, 0.16)].map((point) => point.slice(0, 2))); // the middle pane, down to the sill
     through(ctx, middle, now, (c) => cabWorld(c, t, s, {
       lamp: 1 - smooth(0.24, 0.6, u), // the air in front of the clear pane is clear too
       behind: (q, see) => {

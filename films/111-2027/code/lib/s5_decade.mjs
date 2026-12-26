@@ -21,6 +21,20 @@ const NINE = [92, 133, 162, 198, 242, 296, 364, 462, 610];
 const BACK = PX / NINE[0]; // how far away the camera is then
 /** How far in front of the first year each of the others stands */
 const BEFORE = NINE.map((r) => BACK - PX / r);
+/** The third year and all after it grow out of the one before, as rings grow in a tree: seconds from “better” until each of them is there */
+const THERE_AT = [0, 0, -0.42, 0.02, 0.44, 0.68, 0.92, 1.18, 1.46];
+const GROWS = 0.42; // s
+const WIDEST = 636; // px. So none of them ever runs over the words on the left
+/** Metres in front of the first year where every year stands now, those that have not begun are missing */
+function yearsNow(t, p, away) {
+  const places = [0, BEFORE[1]];
+  for (let j = 2; j < NINE.length; j++) {
+    const u = lin(p.better + THERE_AT[j] - GROWS, p.better + THERE_AT[j], t);
+    if (u <= 0) break;
+    places.push(mix(places[j - 1], Math.max(places[j - 1], Math.min(BEFORE[j], away - PX / WIDEST)), u >= 1 ? 1 : 1 - (1 - u) ** 2.6));
+  }
+  return places;
+}
 
 export function decadePlan(s) {
   const w = (phrase, row) => s.T.G(phrase, 0, s.r(row) - 0.1);
@@ -36,7 +50,7 @@ const valvesOf = (s) => valvesPlan(timesOf(s, '5.08', '5.09'));
 // ── the way of the camera ──
 /** Metres between the camera and the first year */
 function awayAt(t, p, first) {
-  if (t < p.later + 0.9) return glide(t, [[p.start, first], [p.start + 0.32, first + 0.5], [p.a + 0.72, 15.6], [p.usually + 0.45, 19.2], [p.better + 0.4, 23.4], [p.decade - 0.05, 26.9], [p.decade + 0.55, 30], [p.falls + 0.06, BACK], [p.half + 0.14, 29.6], [p.year + 0.12, 22], [p.later + 0.18, 11.4], [p.later + 0.5, 8.5], [p.later + 0.9, 7.98]]);
+  if (t < p.later + 0.9) return glide(t, [[p.start, first], [p.start + 0.32, first + 0.5], [p.a + 0.72, 15.6], [p.usually + 0.45, 19.2], [p.better + 0.4, 23.8], [p.decade - 0.05, 27.6], [p.decade + 0.55, 30.6], [p.falls + 0.06, BACK], [p.half + 0.14, 29.6], [p.year + 0.12, 22], [p.later + 0.18, 11.4], [p.later + 0.5, 8.5], [p.later + 0.9, 7.98]]);
   return 7.98 - 0.12 * (t - p.later - 0.9);
 }
 /** 0 = we look along the years … 1 = we stand before the switch */
@@ -338,10 +352,7 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
     emptyAmpoule(ctx, { x: mix(x + (docked.x - wheel[0]) * out, x, settle), y: mix(y + (docked.y - wheel[1]) * out, y, settle), h: Math.exp(mix(Math.log(docked.h * out), Math.log(1.2 * own), settle)), turn: mix(docked.turn, TURN, settle), dark: 1 }, t);
   } else medicine(ctx, see, t, p, first);
 
-  for (let j = 1; j < NINE.length; j++) {
-    const d = away - BEFORE[j];
-    if (d > 0.5 && round <= 0) gate(ctx, [x, y], d, t, { down: fallen(t, p, j), glow: 0.1 });
-  }
+  if (round <= 0) yearsNow(t, p, away).forEach((before, j) => { if (j > 0 && away - before > 0.5) gate(ctx, [x, y], away - before, t, { down: fallen(t, p, j), glow: 0.1 }); });
   const u = t - p.yes - 0.02;
   if (u > 0 && u < 1.5) { // copper meets copper
     const [sx, sy, k] = see(SWITCH.put([0.36, HEART[1] + 0.9, -0.72]));

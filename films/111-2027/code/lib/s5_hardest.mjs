@@ -1,13 +1,13 @@
 // 5.16 · The hardest yes. The airfield at night once more: the camera stands beside the switch of the FDA with its lit YES, then flies past it towards one warm window far out in the dark.
 // It is the cabin of the tower, with the milk glass and the shadows of 4.51.
-import { clamp, flatLook, form, glide, halo, limb, mix, orb, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
+import { clamp, flatLook, form, glide, halo, limb, mix, orb, rgba, s2, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { decadePlan, theSwitch } from './s5_decade.mjs';
 import { egg, eggsPlan, FAR_EGG } from './s5_eggs.mjs';
 import { crib, father, mother } from './s5_family.mjs';
-import { farWood, field, lampRows, RUNWAY, streak } from './s5_night.mjs';
+import { farWood, field, lampRows, mirrored, RUNWAY, streak, SWITCH } from './s5_night.mjs';
 import { ringGlow } from './s5_teile.mjs';
 import { CAB, tower } from './tower.mjs';
 
@@ -16,6 +16,7 @@ const TOWER = [40, 330];
 const GLASS = CAB - 0.6; // the height of the middle of its glass
 const PANE = { low: [44, 20.2], high: [55.4, 25.4] }; // the glass of lib/tower.mjs: height and radius
 const BESIDE = [-4.6, 1.5, -7.6]; // here the camera waits beside the switch
+const PASSES = 3; // so many metres it swings out to the left, or the board would fly through the lens
 const ALL = Math.hypot(TOWER[0] - BESIDE[0], TOWER[1] - BESIDE[2]);
 /** The shadows on the milk glass are so much larger than the people who throw them */
 const THROWN = 5.2;
@@ -36,7 +37,8 @@ export function hardestEye(t, p) {
   const flown = ALL - farAt(t, p);
   const [tx, tz] = TOWER;
   const [dx, dz] = [(tx - BESIDE[0]) / ALL, (tz - BESIDE[2]) / ALL];
-  const at = [BESIDE[0] + dx * flown, mix(BESIDE[1], GLASS - 1.6, clamp(flown / (ALL - 50))), BESIDE[2] + dz * flown];
+  const aside = -PASSES * smooth(0.4, 7.2, flown);
+  const at = [BESIDE[0] + dx * flown + dz * aside, mix(BESIDE[1], GLASS - 1.6, clamp(flown / (ALL - 50))), BESIDE[2] + dz * flown - dx * aside];
   // the window begins where the egg was, on the left, and comes to the middle
   return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go), cy: mix(640, 560, go) });
 }
@@ -79,6 +81,26 @@ function milkGlass(ctx, see, t) {
   return { x: cx, y: cy, wide, outline, floor, k: THROWN * k };
 }
 
+/** On the other side the airport sleeps: a long hall with dark glass, and over its roof the fins of the planes. So in this night only one window is awake */
+const HALL = { x0: 92, x1: 384, z: 440, high: 13 };
+const FINS = [0.05, 0.165, 0.28, 0.42, 0.535, 0.65, 0.79, 0.91];
+function sleepingHall(ctx, see) {
+  const { x0, x1, z, high } = HALL;
+  const [left, foot, k] = see([x0, 0, z]);
+  if (left > W + 60) return;
+  const at = (x, y) => see([x, y, z]).slice(0, 2);
+  const block = (from, to, low, top) => [at(from, top), at(to, top), at(to, low), at(from, low)];
+  const [, roof] = at(x0, high);
+  const draw = (c) => {
+    form(c, (q) => { for (const share of FINS) { const x = mix(x0, x1, share); trace(q, [at(x - 13, high - 1.5), at(x - 9, high + 0.9), at(x - 0.4, high + 11.6), at(x + 4.6, high + 11.6), at(x + 2.4, high - 1.5)]); } }, '#443a8e', sh(0, roof - 12 * k, 0, roof - 1.5 * k, '#c9789a', 0.55));
+    form(c, [at(x0 - 3, 0), at(x0, high - 2.4), at(mix(x0, x1, 0.32), high), at(x1, high - 1.2), at(x1 + 3, 0)], '#2c2b78', sh(0, roof - k, 0, roof + 2.8 * k, '#b0688f', 0.6), sh(0, foot + k, 0, foot - 6 * k, '#14164e', 0.8));
+    form(c, block(x0 + 5, x1 - 5, 2.4, 8.6), '#1b1d60', sh(0, foot - 9 * k, 0, foot - 5 * k, '#5a4f9e', 0.6)); // the dark glass, in it the last light of the sky
+    form(c, (q) => { for (let x = x0 + 14; x < x1 - 6; x += 9) trace(q, block(x - 0.35, x + 0.35, 2.4, 8.6)); }, '#2f2e7c');
+  };
+  mirrored(ctx, foot, 0.22, draw);
+  draw(ctx);
+}
+
 /** The night with the switch, the lamps and the tower. Returns the glass of the tower: { x, y, wide = half its width, outline, floor = the height of its floor on the screen, k = px per metre of the room in its shadows } */
 export function hardestWorld(ctx, t, s) {
   const p = hardestPlan(s);
@@ -94,7 +116,8 @@ export function hardestWorld(ctx, t, s) {
   };
   // it was not up to the FDA: the golden row, which its YES had lit, goes out again, from here to the far end
   const waits = (at) => 1 - s2(clamp((t - p.wasnt - 0.12 - (at - RUNWAY.from) / 760) / 0.22));
-  lampRows(ctx, see, { cyan: () => 1, gold: waits, paint: 1, among: [[z, far], [0, (c) => theSwitch(c, see, t, decadePlan(s), { months: 0 })]] });
+  const passed = see(SWITCH.put([0, 1.7, 0]))[3] < 2.3; // then it has left the picture, and its corners behind the lens would fall across all of it
+  lampRows(ctx, see, { cyan: () => 1, gold: waits, paint: 1, among: [[HALL.z, (c) => sleepingHall(c, see)], [z, far], ...(passed ? [] : [[0, (c) => theSwitch(c, see, t, decadePlan(s), { months: 0 })]])] });
   return glass;
 }
 export const hardest = (ctx, t, s) => { hardestWorld(ctx, t, s); };
