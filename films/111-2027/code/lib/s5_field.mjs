@@ -51,7 +51,7 @@ function youAndYourShadow(ctx, see, t, p, last) {
   const size = largerAt(k);
   const lift = 1 - smooth(p.leavesRing - 0.6, p.leavesRing - 0.06, t); // your hand shields your eyes from the late sun, and sinks when it has gone
   yourShadow(ctx, see, HERE, { way: SHADE.way, long: 1.55 * (1 + 0.9 * last), size, a: 0.8 * shadowsLeft(t, p), lift });
-  youThere(ctx, see, t, HERE, { size, looksUp: looksUpAt(t, p), dusk: last, sun: 1 - last, lift });
+  youThere(ctx, see, t, HERE, { size, looksUp: looksUpAt(t, p), dusk: last, sun: 1 - last, lift, deep: depthOf({ ...EVENING, last }) });
 }
 
 // ── the evening over the meadow ──

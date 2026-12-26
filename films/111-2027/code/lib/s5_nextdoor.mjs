@@ -12,7 +12,7 @@ import { crown, lastBeams, storeysCounted } from './s5_crown.mjs';
 import { horizon, hours } from './s5_land.mjs';
 import { alley, around, craneMast, depthOf, EYE, FLOOR, hourAt, newBuilding, nextEye, nextPlan, oldClinic, STEEL, STOREY, storeysAt, tarpaulin, WINDOW } from './s5_newbuilding.mjs';
 import { bank, football, grownFrom, hardHat, softly, tube } from './s5_steel.mjs';
-import { cot, deepen, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
+import { byDay, cot, deepen, jersey, littleCap, MOM, ringGlow, step } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const MOTHER = { x: -0.62, z: 0.45, h: 1.78 };
@@ -218,7 +218,8 @@ export function rider(ctx, see, t, p, h) {
   const greets = Math.max(smooth(p.close - 0.12, p.close + 0.26, t) * (1 - smooth(p.goes + 1.7, p.goes + 2.2, t)), smooth(p.lands + 0.3, p.lands + 0.62, t));
   const w = t < p.count ? wave(t, { from: p.close + 0.1, to: p.goes + 1.8, speed: 2, wide: 19 }) : wave(t, { from: p.lands + 0.45, to: p.end + 1, speed: 2, wide: 19 });
   const turns = smooth(p.stories + 0.05, p.stories + 0.5, t);
-  const he = { t, look: CAST.kyle, short: 1, angle: LEFT, head: 1.25 * turns, lean: 0.05, tip: 0.05 * greets + 0.3 * turns, l: 1, r: 0.8, shade: 0.8, sun: [-0.85, -0.35], shine: 1, rim: 0.2, wide: [55, 51, 34], size: 126, legs: false, hat: (c, looks) => { c.scale(looks < 0 ? -1 : 1, 1); hardHat(c, { l: 1, r: 1 }); } };
+  const look = byDay(CAST.kyle, depthOf(h), 16);
+  const he = { t, look, short: 1, angle: LEFT, head: 1.25 * turns, lean: 0.05, tip: 0.05 * greets + 0.3 * turns, l: 1, r: 0.8, shade: 0.8, sun: [-0.85, -0.35], shine: 1, rim: 0.2, wide: [55, 51, 34], size: 126, legs: false, hat: (c, looks) => { c.scale(looks < 0 ? -1 : 1, 1); hardHat(c, { l: 1, r: 1 }); } };
   const right = { on: greets, at: [-176, -930], bend: 1, free: 1, pose: w.pose, turned: { yaw: 44, pitch: 4, roll: -8 + w.roll } };
   const left = { at: [58, -452], elbow: [86, -612], pose: mixPose(POSE.rest, POSE.hook, 0.35), turned: { yaw: 178, pitch: 6, roll: 186 } };
   ctx.save();
@@ -226,7 +227,7 @@ export function rider(ctx, see, t, p, h) {
   ctx.rotate(swings);
   ctx.translate(-place[0], -place[1]);
   body(ctx, ...place, { ...he, parts: 'arms', right, left: { hidden: true } });
-  scaled(ctx, place[0], place[1], place[2] / 1000, (c) => hanging(c, CAST.kyle, t));
+  scaled(ctx, place[0], place[1], place[2] / 1000, (c) => hanging(c, look, t));
   body(ctx, ...place, { ...he, parts: 'body' });
   scaled(ctx, place[0], place[1], place[2] / 1000, harness);
   body(ctx, ...place, { ...he, parts: 'arms', left, right: { hidden: true } });

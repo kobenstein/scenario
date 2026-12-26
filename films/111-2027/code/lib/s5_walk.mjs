@@ -12,7 +12,7 @@ import { BACK, body } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { kj } from './s5_kj.mjs';
 import { hall, LINE, medicineStand, shadowOf } from './s5_morning.mjs';
-import { cruise, cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
+import { byDay, cruise, cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
 import { LAST_LAMP } from './s5_yes.mjs';
 
 const TURN = 2 * Math.PI;
@@ -48,8 +48,7 @@ function walkEye(t, p) {
 const looksUp = (t, p) => 84 * smooth(p.talks + 0.7, p.jersey + 0.3, t);
 
 // ── what they wear: the light stands behind them, so what looks to us lies in the shadow ──
-const inShade = (look, share) => { const dim = (tone, a = share) => mixHex(tone, '#4a2f74', a); return { ...look, coat: [dim(look.coat[0]), look.coat[1], dim(look.coat[2], 0.6 * share)], skin: [dim(look.skin[0], 0.7 * share), look.skin[1], dim(look.skin[2], 0.5 * share)] }; };
-const KYLE = inShade(CAST.kyle, 0.2);
+const KYLE = byDay({ ...CAST.kyle, coat: ['#cc5a1c', '#ffb272', '#682816'], skin: ['#ab724c', '#ffc890', '#643a30'] }, MORNING);
 /** A work boot from behind, units of the body: heavy sole, a loop at the shaft. lift 0..1 = the heel is up */
 function workBoot(c, x, y, s, lift) {
   scaled(c, x, y, 1, (q) => {

@@ -12,7 +12,7 @@ import { stand } from './s5_family.mjs';
 import { stride } from './s5_run.mjs';
 import { openSky, pipeOnScreen, siteWorld, steamPlan, warmAir } from './s5_steam.mjs';
 import { bank, beamOf, beams, football, grownFrom, teamCap, tube } from './s5_steel.mjs';
-import { deepen, once } from './s5_teile.mjs';
+import { byDay, deepen, once } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const F = 1500;
@@ -23,6 +23,7 @@ const LAMPS = 150; // px, how wide the bank is at the end
 const HIM = { x: -1.02, z: 2.8, h: 1.96 };
 const YARDS = 4.572; // five of them
 const FIELD = { near: 5.2, far: 46 };
+const DEEP = 0.5; // how deep this evening is, see deepen()
 
 export function coachPlan(s) {
   const p = steamPlan(s);
@@ -223,7 +224,7 @@ function coach(ctx, see, t, p) {
   const far = praise > 0 ? between(FAR.waits, FAR.praises, praise, SHOULDERS.far) : between(FAR.whistles, FAR.waits, opens, SHOULDERS.far);
   const blows = smooth(p.blows - 0.06, p.blows + 0.04, t) * (1 - smooth(p.blows + 0.3, p.blows + 0.42, t));
   const him = {
-    t, look: CAST.kyle, short: 1, angle: RIGHT, lean: 0.06 * opens * (1 - holds) - 0.12 * hit, tip: 0.05 * blows + 0.09 * smooth(p.thrown, p.thrown + 0.3, t) * (1 - holds) - 0.17 * holds,
+    t, look: byDay(CAST.kyle, DEEP), short: 1, angle: RIGHT, lean: 0.06 * opens * (1 - holds) - 0.12 * hit, tip: 0.05 * blows + 0.09 * smooth(p.thrown, p.thrown + 0.3, t) * (1 - holds) - 0.17 * holds,
     l: 0.1, r: 1, shade: 0.85, sun: [0.85, -0.5], shine: 1, rim: 0.14, wide: [55, 51, 34], size: 126, hat: (c) => teamCap(c),
   };
   const units = (draw) => scaled(ctx, at[0], at[1], at[2] / 1000, draw);
@@ -266,7 +267,7 @@ export function coachWorld(ctx, t, s, { him = true } = {}) {
     ballInTheAir(ctx, see, t, p);
     coach(ctx, see, t, p);
   }
-  deepen(ctx, 0.5);
+  deepen(ctx, DEEP);
   const leaves = smooth(p.end - 0.56, p.end - 0.3, t);
   if (t > p.coaches - 0.12 && leaves < 1) {
     ctx.save();

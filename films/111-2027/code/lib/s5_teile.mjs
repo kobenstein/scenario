@@ -1,5 +1,5 @@
 // What several pictures of station 5 share: KJ's mother, his tiny jersey, the clear crib, and the brass hand wheel whose spokes are one letter.
-import { art, blob, circlePts, clamp, dress, form, H, halo, limb, memo, mix, mixHex, orb, P, rgba, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, dress, form, H, halo, limb, memo, mix, mixHex, orb, P, rgb, rgba, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { band } from './s3_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -25,6 +25,20 @@ export function deepen(ctx, share) {
   ctx.drawImage(ctx.canvas, 0, 0);
   ctx.restore();
 }
+/** The colour one has to paint so that it comes out as this one when the picture is deepened by `share` afterwards */
+export function before(colour, share) {
+  if (share <= 0.004) return colour;
+  const kept = 1 - share;
+  return `#${rgb(colour).map((value) => Math.round((255 * (Math.sqrt(kept * kept + (4 * share * value) / 255) - kept)) / (2 * share)).toString(16).padStart(2, '0')).join('')}`;
+}
+/** Somebody in a picture that is deepened by `share`: coat and skin keep their own colours. Without it an orange jacket turns red, because the picture times itself takes more from its green than from its red. In steps, so that the pictures of the grain are used again */
+export const byDay = (look, share, steps = 8) => {
+  const n = Math.round(clamp(share) * steps);
+  const own = DAYS.get(look) ?? DAYS.set(look, []).get(look);
+  own[n] ??= { ...look, coat: look.coat.map((colour) => before(colour, n / steps)), skin: look.skin.map((colour) => before(colour, n / steps)) };
+  return own[n];
+};
+const DAYS = new Map();
 /**
  * A way at an even pace, 0..1: soft for the share a of the time at its start and b at its end. With a quarter at both ends it is never faster than 4/3 of its mean.
  * So a long zoom stays under 12 % a picture (more looks like a cut), and wheels or storeys that fly by stay under four tenths of their distance a picture (more, and they seem to run backwards)

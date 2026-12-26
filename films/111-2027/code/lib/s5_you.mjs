@@ -6,6 +6,7 @@ import { outline, together } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { BACK, body } from './s5_body.mjs';
+import { byDay } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 export const TALL = 1.75;
@@ -59,7 +60,8 @@ export function yourShadow(ctx, see, [x, z], { way, long, size = 1, a = 1, colou
 const DIM = ['#d9a53a', '#f6dc9e', '#7a4a3c'];
 const STEPS = 12;
 const looks = Array.from({ length: STEPS + 1 }, (_, i) => ({ ...dress(CAST.you.coat.map((colour, n) => mixHex(colour, DIM[n], i / STEPS)), 'tan'), legs: CAST.you.legs, shoe: CAST.you.shoe }));
-export const youIn = (dusk) => looks[Math.round(clamp(dusk) * STEPS)];
+/** dusk 0..1 = no light on your coat · deep = how much the picture is deepened afterwards */
+export const youIn = (dusk, deep = 0) => byDay(looks[Math.round(clamp(dusk) * STEPS)], deep, 24);
 
 /** Your right arm from the shoulder over the elbow and the wrist to the palm, as [metres aside, height, metres in front of you]. It hangs, or its hand is over your eyes. Each time seen from far above, and with the measures of the kit */
 const HANGS = [[[0.18, 1.39, -0.01], [0.238, 1.1, -0.03], [0.242, 0.82, 0.05], [0.242, 0.76, 0.07]], [[0.165, 1.325, -0.01], [0.262, 1.05, -0.03], [0.242, 0.82, 0.05], [0.242, 0.76, 0.07]]];
@@ -108,8 +110,8 @@ function fromAbove(ctx, see, [x, z], { size, looksUp, lift, look, sun = [-0.7, -
  * You. feet = [x, z], size = how much larger you are drawn than you are · looksUp 0..1 = your head goes back · dusk 0..1 = the coat without a lamp
  * lamp 0..1 = the light from above lies on you · lift 0..1 = you hold your hand over your eyes · wind −1 … 1 pulls at your coat
  */
-export function youThere(ctx, see, t, feet, { size = 1, looksUp = 0, dusk = 0, lamp = 0, lift = 0, wind = 0, sun = 1 } = {}) {
-  const look = youIn(dusk * (1 - lamp));
+export function youThere(ctx, see, t, feet, { size = 1, looksUp = 0, dusk = 0, lamp = 0, lift = 0, wind = 0, sun = 1, deep = 0 } = {}) {
+  const look = youIn(dusk * (1 - lamp), deep);
   const near = 1 - smooth(...CLOSE, see.tip);
   if (near < 1) {
     ctx.save();

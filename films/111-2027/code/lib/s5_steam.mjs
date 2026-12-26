@@ -9,7 +9,7 @@ import { CAST } from './people.mjs';
 import { body, RIGHT } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { beam, beams, crane, grownFrom, hardHat, roundLine, steam, tube } from './s5_steel.mjs';
-import { deepen, once, step } from './s5_teile.mjs';
+import { byDay, deepen, once, step } from './s5_teile.mjs';
 import { strokeOnScreen, walkWorld } from './s5_walk.mjs';
 
 const TURN = 2 * Math.PI;
@@ -37,6 +37,8 @@ export function steamPlan(s) {
 const walksTo = (t, p) => glide(t, [[p.start - 0.3, -1.72 - 1.25 * (p.pipes - p.start + 0.3)], [p.pipes, -1.72], [p.pipes + 0.3, -1.46], [p.sites - 0.12, -0.5], [p.sites + 0.12, -0.44], [p.sites + 0.4, -0.46], [p.sites + 1, -0.86], [p.sites + 1.3, -0.88]]);
 const cycleOf = (x) => x / 1.05;
 const walking = (t, p) => 0.92 * (1 - smooth(p.pipes - 0.16, p.pipes + 0.12, t)) + 0.55 * smooth(p.pipes + 0.05, p.pipes + 0.3, t) * (1 - smooth(p.sites - 0.3, p.sites, t)) + 0.4 * smooth(p.sites + 0.3, p.sites + 0.5, t) * (1 - smooth(p.sites + 0.75, p.sites + 1.05, t));
+/** How deep the tones of this hour are, see deepen() */
+const depthAt = (dusk) => mix(0.86, 0.66, dusk);
 /** Its front end and how steeply it stands: { foot: [x, y], turn: 0 = level, a quarter turn = upright } */
 function pipeAt(t, p) {
   const x = walksTo(t, p);
@@ -281,7 +283,7 @@ function worker(ctx, see, t, p, dusk, { pose, letters }) {
   const strains = heaves * (1 - stands);
   const looksUp = smooth(p.sites + 0.35, p.sites + 0.85, t);
   const he = {
-    t, look: CAST.kyle, short: 1, angle: RIGHT, ph, amp, lean: 0.5 * strains + 0.06 - 0.3 * looksUp, bow: 0.1 * strains, nod: mix(0.45 * strains, 0.6, looksUp), tip: 0.22 * strains + 0.52 * looksUp,
+    t, look: byDay(CAST.kyle, depthAt(dusk), 16), short: 1, angle: RIGHT, ph, amp, lean: 0.5 * strains + 0.06 - 0.3 * looksUp, bow: 0.1 * strains, nod: mix(0.45 * strains, 0.6, looksUp), tip: 0.22 * strains + 0.52 * looksUp,
     l: 0.15, r: 1, shade: 0.8, sun: [0.9, -0.42], shine: 0.95, rim: 0.12, wide: [55, 51, 34], size: 126, hat: (c) => hardHat(c, { l: 0.2, r: 1 }),
   };
   const left = { at: inUnits(on(farHand), at), pose: POSE.grip, turned: fist('left', bar, 8), free: 1, bend: -1, on: 1 - smooth(p.sites + 0.3, p.sites + 0.62, t), only: 'behind' };
@@ -342,7 +344,7 @@ export function siteWorld(ctx, t, s, { pose = null } = {}) {
   const [tx, ty, tk] = see(along(pipeAt(t, p), LONG));
   steam(ctx, tx, ty, tk, t - p.sites - 0.01, { tones: [tone('#eef0ff', '#c98fb4', dusk), tone('#fffaf0', '#ffc09a', dusk), tone('#a7a6dc', '#5a4a9c', dusk)], size: 1.1, last: 1.5, seed: 1.2 });
   ctx.restore();
-  deepen(ctx, mix(0.86, 0.66, dusk));
+  deepen(ctx, depthAt(dusk));
 }
 
 // ── 5.29 → 5.30: the long stroke of the 1 comes off the jersey, grows, becomes round and falls on the shoulder of his father. His morning opens around it ──
