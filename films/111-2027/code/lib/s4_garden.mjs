@@ -135,9 +135,9 @@ const inHedge = (x, z) => {
 
 // ── light ──
 // to = towards the sun, on the ground · low = the height of the sun (its tangent) · five leaf tones from the gaps to the brightest leaf: walls in the shade, in the first weak light, in full light, clipped tops
-// lawn = grass in the shade, sunlit = in the sun, dots on it, path = the gravel in the O, shadow of the hedges, haze = the colour of the air in the distance
+// lawn = grass in the shade, sunlit = in the sun, dots on it, path = the gravel in the O, shadow of the hedges, haze = the colour of the air in the distance · quiet = the camera is close above the tops, see tops()
 export const EVENING = {
-  name: 'evening', to: [-0.95, -0.31], low: 0.3,
+  name: 'evening', quiet: true, to: [-0.95, -0.31], low: 0.3,
   shade: ['#0a0e34', '#102450', '#174062', '#22646c', '#46908a'], dim: ['#1d1756', '#472a74', '#7e3c80', '#bd577e', '#f0857e'], light: ['#64285a', '#ad4560', '#ea7056', '#ffa45c', '#ffe4a2'],
   top: ['#1b2c62', '#31527c', '#5a7492', '#cc868a', '#ffc894'], lawn: '#3a3a80', lawnDark: '#1a1c54', dots: '#7f79bd', path: '#7d6ba8', shadow: '#12134a', sunlit: '#d9717a', haze: '#7a4c9c',
 };
@@ -294,8 +294,40 @@ const CUSHIONS = (() => {
     return [best, first, clamp((second - first) / 0.75)];
   };
 })();
-/** The clipped tops of the hedges from above. from = [left, near edge], to = [right, far edge], k = px per metre. The word is brighter than the rest of the garden. No edge is a straight cut: cushions swell over it, tufts of leaves stick out, and where it looks towards the sun it has a bright seam. */
-export const tops = (mood, [x0, z0], [x1, z1], k) => art(`hedge tops ${mood.name} ${x0} ${z0} ${k}`, (x1 - x0) * k, (z1 - z0) * k, (c) => {
+/** Leaves by their tone, each [x, y, length, width, turn] in px. In portions, because one huge path is slow */
+function layLeaves(c, tones, drops) {
+  drops.forEach((list, tone) => {
+    c.fillStyle = tones[tone];
+    for (let from = 0; from < list.length; from += 4000) {
+      c.beginPath();
+      for (const [x, y, long, wide, turn] of list.slice(from, from + 4000)) leaf(c, x, y, long, wide, turn);
+      c.fill();
+    }
+  });
+}
+/** The tops for a camera close above them (4.01): a quiet cover of small leaves with a clean edge. Cushions would lie there flat like stains, and tufts would be torn into stripes. */
+function quietTops(c, mood, [x0, z0], [x1, z1], k) {
+  form(c, (q) => onPlan(q, k, x0, z1, MAZE_RINGS), mixHex(mood.top[0], mood.shade[2], 0.35));
+  form(c, (q) => onPlan(q, k, x0, z1, WORD_RINGS), mood.top[1]);
+  form(c, (q) => onPlan(q, k, x0, z1), null, (q) => {
+    const random = prng(4011);
+    const size = Math.max(0.1, 2.6 / k);
+    const count = Math.min(150000, ((x1 - x0) * (z1 - z0) * 2.4) / (size * size * 0.5));
+    const drops = mood.top.map(() => []);
+    for (let i = 0; i < count; i++) {
+      const [x, z, lie, chance] = [mix(x0, x1, random()), mix(z0, z1, random()), random(), random()];
+      const where = inHedge(x, z);
+      if (!where) continue;
+      const [far, nx, nz] = nearestEdge(x, z);
+      const facing = nx * mood.to[0] + nz * mood.to[1];
+      const light = (where === 1 ? 1.75 : 0.5) + (where === 1 ? 2.6 : 3) * clamp(1 - far / 0.46) * facing + 1.9 * (chance - 0.5);
+      drops[Math.round(clamp(light, 0, 4))].push([(x - x0) * k, (z1 - z) * k, size * k * (0.8 + 0.5 * lie), size * k * 0.45, lie * 40]);
+    }
+    layLeaves(q, mood.top, drops);
+  });
+}
+/** The tops for a camera high up (4.25, 4.26). No edge is a straight cut: cushions swell over it, tufts of leaves stick out, and where it looks towards the sun it has a bright seam. */
+function swellingTops(c, mood, [x0, z0], [x1, z1], k) {
   form(c, (q) => onPlan(q, k, x0, z1, MAZE_RINGS), mixHex(mood.top[0], mood.shade[1], 0.55));
   form(c, (q) => onPlan(q, k, x0, z1, WORD_RINGS), mixHex(mood.top[0], mood.shade[1], 0.3));
   const random = prng(4011);
@@ -331,15 +363,10 @@ export const tops = (mood, [x0, z0], [x1, z1], k) => art(`hedge tops ${mood.name
       }
     }
   }
-  drops.forEach((list, tone) => {
-    c.fillStyle = mood.top[tone];
-    for (let from = 0; from < list.length; from += 4000) { // in portions, one huge path is slow
-      c.beginPath();
-      for (const [x, y, long, wide, turn] of list.slice(from, from + 4000)) leaf(c, x, y, long, wide, turn);
-      c.fill();
-    }
-  });
-});
+  layLeaves(c, mood.top, drops);
+}
+/** The clipped tops of the hedges from above. from = [left, near edge], to = [right, far edge], k = px per metre. The word is brighter than the rest of the garden. */
+export const tops = (mood, from, to, k, quiet = mood.quiet) => art(`hedge tops ${mood.name}${quiet ? ', quiet' : ''} ${from[0]} ${from[1]} ${k}`, (to[0] - from[0]) * k, (to[1] - from[1]) * k, (c) => (quiet ? quietTops : swellingTops)(c, mood, from, to, k));
 
 // ── the camera ──
 export const horizonOf = (see) => see([see.at[0], see.at[1], see.at[2] + 1e6])[1];
@@ -425,8 +452,8 @@ function columnsOf(see, sx, wide, wall) {
 }
 
 const CROWN = HIGH + TILE.over;
-/** One upright piece of one wall. crown = with the leaves along the upper edge, body = with the wall below them, sunk = so deep it already stands in the ground */
-function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air, sunk = 0, body = true, crown = true }) {
+/** One upright piece of one wall. crown = with the leaves along the upper edge, body = with the wall below them, sunk = so deep it already stands in the ground, clear 0..1 = how much of it shows */
+function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air, sunk = 0, body = true, crown = true, clear = 1 }) {
   const [x, high, z] = see.at;
   const line = horizonOf(see);
   const deepAt = (at) => ((wall.ax - x) * wall.nx + (wall.az - z) * wall.nz) / Math.min(-1e-4, rayAt(see, at) * wall.nx + wall.nz);
@@ -444,10 +471,10 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
   /** A picture whose upper edge lies at the height `upper`, between two heights */
   const lay = (sizes, upper, a, low1, high1, part = 0, parts = 1) => {
     const [bottom, top] = [Math.max(low1, lowest), Math.min(high1, highest)];
-    if (a <= 0.003 || bottom >= top) return;
+    if (a * clear <= 0.003 || bottom >= top) return;
     const [own, picture] = sizes[level];
     const u = (((start + (spread * part) / parts) % TILE.wide) + TILE.wide) % TILE.wide;
-    ctx.globalAlpha = a;
+    ctx.globalAlpha = a * clear;
     ctx.drawImage(picture, u * own, (upper - top) * own, Math.max(0.5, (spread / parts) * own), (top - bottom) * own, sx + (wide * part) / parts, line + (high - top) * k, wide / parts + 0.7, (top - bottom) * k);
   };
   const slice = (sizes, a, low1, high1, part, parts) => lay(sizes, CROWN, a, Math.max(low1, least), high1, part, parts);
@@ -515,7 +542,7 @@ function piece(ctx, see, sx, wide, wall, { sets, lit, low, rim, haze, main, air,
   if (crown) for (const [sizes, a, part, parts] of fringes) lay(sizes, CROWN, a, HIGH - FRINGE.under, CROWN, part, parts);
 }
 
-/** The hedges between two depths, their walls and then their tops. From above, the leaves that stick out over an edge are drawn last, because they stand in front of the clipped top. */
+/** The hedges between two depths, their walls and then their tops. From above, the leaves that stand upright along an edge are drawn last, because they stand in front of the clipped top. When they sink, their leaves turn into paint on the ground. */
 function hedges(ctx, see, lines, { near = 0.1, far = 1e6, moods, plans, ...options }) {
   const sets = moods.map(([mood, share]) => ({
     mood, share, ...Object.fromEntries(['shade', 'dim', 'light'].map((name) => [name, wallSizes(mood, name)])),
@@ -535,13 +562,23 @@ function hedges(ctx, see, lines, { near = 0.1, far = 1e6, moods, plans, ...optio
   };
   walls({ crown: !above });
   if (!above) return;
+  const paint = s2((options.sunk / HIGH - 0.4) / 0.58); // 0 = leaves, 1 = paint
   for (const [mood, share] of moods) {
     if (share <= 0) continue;
-    ctx.globalAlpha = share;
-    for (const { from, to, k, near: own = 0.05, far: until = 1e6 } of plans) layFlat(ctx, see, tops(mood, from, to, k), { x0: from[0], z1: to[1], k, y: HIGH, near: Math.max(near, own), far: Math.min(far, until), strip: options.sunk > 0 || (k > 34 && see.at[1] > 9) ? 1 : 2 });
+    for (const { from, to, k, near: own = 0.05, far: until = 1e6 } of plans) {
+      const lay = (quiet, a) => {
+        if (a <= 0.003) return;
+        ctx.globalAlpha = share * a;
+        const fine = !quiet || options.sunk > 0 || (k > 34 && see.at[1] > 9); // or the tufts would have the teeth of a comb
+        layFlat(ctx, see, tops(mood, from, to, k, quiet), { x0: from[0], z1: to[1], k, y: HIGH, near: Math.max(near, own), far: Math.min(far, until), strip: fine ? 1 : 2 });
+      };
+      if (mood.quiet || paint > 0) lay(true, 1);
+      if (!mood.quiet) lay(false, 1 - paint); // over the paint, so that the ground never shines through
+    }
     ctx.globalAlpha = 1;
   }
-  walls({ body: false }, 40);
+  const upright = moods[0][0].quiet ? 1 : (1 - s2((see.at[1] - HIGH) / 0.9)) * (1 - paint); // from higher up the tufts of the tops hide the edge, and the dark leaves of the wall would draw a seam along them
+  if (upright > 0) walls({ body: false, clear: upright }, 40);
 }
 
 // ── the lawn ──
