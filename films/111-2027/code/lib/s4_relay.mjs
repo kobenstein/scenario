@@ -207,31 +207,39 @@ function days(ctx, t, p) {
   }
 }
 
-/** The whole picture */
-export function relayPicture(ctx, t, p) {
+/** Sky, sun and plain */
+function plainAndSky(ctx, t, p, { sky = true, land = 1 }) {
   const sun = sunAt(t, p);
-  const first = firstParcel(t, p);
-  const second = secondParcel(t, p);
-  const lit = crossLit(t, p);
-  const night = 1 - sun.day;
-  skyAbove(ctx, sun.day, { drift: turned(t, [[p.start, 34], [p.last - 0.3, 34], [p.last + 0.6, 7], [p.end, 7]]) });
-  if (sun.day > 0) {
+  if (sky) skyAbove(ctx, sun.day, { drift: turned(t, [[p.start, 34], [p.last - 0.3, 34], [p.last + 0.6, 7], [p.end, 7]]) });
+  if (sky && sun.day > 0) {
     halo(ctx, sun.x, Math.min(sun.y, HORIZON), 620, '#ff9e5e', 0.62 * sun.day, { grain: 0.3 });
     sunDisc(ctx, sun.x, sun.y, SUN.r);
   }
+  if (land <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= land;
   plain(ctx, sun.day);
   if (sun.day > 0) halo(ctx, sun.x, HORIZON + 24, 700, '#ff9a5c', 0.5 * sun.day, { flat: 0.16, grain: 0.3 });
+  ctx.restore();
+}
+function crossInGrass(ctx, t, p) {
   const seen = s2(lin(p.second, p.second + 0.4, t));
-  if (seen > 0) {
-    ctx.save();
-    ctx.globalAlpha *= seen;
-    crossOnScreen(ctx, CROSS.x, CROSS.y, CROSS.tall, { below: 1, up: crossUp(t, p), lit: (arm, n) => lampLit(t, p, n), glow: 0.94 + 0.06 * Math.sin(2.4 * t), rim: ['#8d7be0', -1] });
-    ctx.restore();
-  }
+  if (seen <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= seen;
+  crossOnScreen(ctx, CROSS.x, CROSS.y, CROSS.tall, { below: 1, up: crossUp(t, p), lit: (arm, n) => lampLit(t, p, n), glow: 0.94 + 0.06 * Math.sin(2.4 * t), rim: ['#8d7be0', -1] });
+  ctx.restore();
+}
+/** Everybody on the plain with shadows, words and parcels */
+function folkOnPlain(ctx, t, p) {
+  const sun = sunAt(t, p);
+  const first = firstParcel(t, p);
+  const second = secondParcel(t, p);
+  const night = 1 - sun.day;
   const people = chainPage(t, p, { sun, first, second });
   const child = childPage(t, p, { sun, first });
   shadows(ctx, 'shadows of the sun', figures(people, child), sun.x, 0.55 * sun.day);
-  shadows(ctx, 'shadow of the cross', [[people, CROSS.x, 700, 1400]], CROSS.x, 0.6 * lit);
+  shadows(ctx, 'shadow of the cross', [[people, CROSS.x, 700, 1400]], CROSS.x, 0.6 * crossLit(t, p));
   days(ctx, t, p);
   words(ctx, t, [{ w: 'SOMEBODY', t: p.somebody }, { w: 'WAS', t: p.was }, { w: 'WATCHING', t: p.watching }], CROSS.x - 60, 866, { size: 92, align: 'center', color: CREAM });
   if (first.caught) halo(ctx, ...first.at, 300, '#e8893c', 0.5 * night, { grain: 0.35 });
@@ -243,16 +251,29 @@ export function relayPicture(ctx, t, p) {
 /** At the end we slowly go nearer to her */
 const NEAR = [FOLK.at(-1).x, 800];
 const near = (t, p) => glide(t, [[p.somebody - 0.4, 1], [p.watching + 0.6, 1.05], [p.end + 0.9, 1.11]]);
-export function relay(ctx, t, s) {
-  const p = relayPlan(s);
+/** The picture as the camera sees it, or only parts of it, for the way up to the tower: back = { sky, land 0..1 } or false · sunk = how many px the X and the people have already sunk */
+export function relayPicture(ctx, t, p, { back = {}, front = true, sunk = [0, 0] } = {}) {
   const size = near(t, p);
   ctx.save();
   ctx.translate(...NEAR);
   ctx.scale(size, size);
   ctx.translate(-NEAR[0], -NEAR[1]);
-  relayPicture(ctx, t, p);
+  if (back) plainAndSky(ctx, t, p, back);
+  if (front && sunk[0] < 760) {
+    ctx.save();
+    ctx.translate(0, sunk[0] / size);
+    crossInGrass(ctx, t, p);
+    ctx.restore();
+  }
+  if (front && sunk[1] < 1000) {
+    ctx.save();
+    ctx.translate(0, sunk[1] / size);
+    folkOnPlain(ctx, t, p);
+    ctx.restore();
+  }
   ctx.restore();
 }
+export const relay = (ctx, t, s) => relayPicture(ctx, t, relayPlan(s));
 
 // ── the round table becomes the sun ──
 const QUARTER = Math.PI / 2;
@@ -294,18 +315,17 @@ export const tableIsSun = {
     }
     // plain and people come up from below
     if (world[1] < 900) {
+      const sun = { x: FIRST_SUN[0], y: FIRST_SUN[1], day: 1 };
       const page = snapshot('chain on its way up', (c) => {
-        plain(c, 1);
-        const sun = { x: FIRST_SUN[0], y: FIRST_SUN[1], day: 1 };
         const first = firstParcel(t, p);
         const people = chainPage(t, p, { sun, first, second: null, bareArm: u < 0.9 });
         const child = childPage(t, p, { sun, first });
-        halo(c, sun.x, HORIZON + 24, 700, '#ff9a5c', 0.5, { flat: 0.16, grain: 0.3 });
         shadows(c, 'shadows of the sun', figures(people, child), sun.x, 0.55);
         for (const one of [people, child]) c.drawImage(one, 0, 0, W, H);
       });
+      plain(ctx, 1, world[1]);
+      halo(ctx, sun.x, HORIZON + 24 + world[1], 700, '#ff9a5c', 0.5, { flat: 0.16, grain: 0.3 });
       ctx.drawImage(page, 0, world[1], W, H);
-      if (world[1] < 0) ctx.drawImage(page, 0, H - 2, W, 2, 0, H + world[1] - 1, W, -world[1] + 1);
     }
     if (u < 0.985) arm(ctx, u, { disc, spin, size, world });
   },
