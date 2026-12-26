@@ -98,6 +98,9 @@ Zeilenangaben = `skript-v1.md` (`cat -n`). Geprüft mit `tools/regel_check.py` (
 
 ## 8. Hinweis zum Regelwerk
 Die neuen Regeln vom 17.12. (15–25 Min, Kurs-Satz auch in der Mitte, 4 Mid-Rolls) stehen noch nicht in `regeln/REGELN.md` (§3.8 sagt weiter „Nie in der Mitte“ und „1 Treffer“, §5.5 weiter 1.300–1.500 Wörter). `regel_check.py` meldet deshalb „LÄNGE“ als Hinweis. Nach §0.2 eintragen.
+<<<<<<< HEAD
+=======
 
 ## Nachtrag 23.12.2026 – Abwechslungs-Check (REGELN §16)
 Abwechslung: geprüft gegen die §16-Muster der Good-2050-Filme (#74, #89, #95–#102) und die Abo-Sätze von #89, #99, #110 – gestrichen: Leitfrage „So who sees the new water first?“ („So who …?“-Muster) → „The new water shows itself to one kind of person first: …“. Einstieg, Abo-Sätze (schon eigene Formulierungen), Beispiele ohne Fonds/Norwegen/Anteil/Morgen-Szene: ok. Kurs-Satz unverändert.
+>>>>>>> origin/main

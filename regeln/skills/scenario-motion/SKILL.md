@@ -85,7 +85,7 @@ Jeder Beat nutzt mindestens zwei der drei Kontraste, und der Wow-Moment alle dre
   2. **Atmender Halt** (minimaler Push während der Erzähler spricht),
   3. **Rückzug** zum Maßstab-Kontrast (winzige Figur, riesige Sache), meist der Wow-Moment,
   4. **Match-Cut über eine Form** (Kreis wird Kreis: Mond → Pupille → Lampe), wenn die Szene wechselt.
-- **Jeder Szenenwechsel hat ein Träger-Element**, ohne Ausnahme. Ein Element aus Szene A trägt den Blick in Szene B: eine Form wird zur nächsten (Mond → Pupille → Lampe), eine Linie läuft weiter, die Kamera fliegt in ein Objekt und die nächste Szene liegt darin. Vor dem Bauen wird für jeden Übergang notiert: Träger, Position im Bild, Richtung. Er dauert 1,2–1,5 s und landet auf dem Wort, ohne Blende und ohne leeres Bild dazwischen. Harte Schnitte gibt es nur an Werbepausen und bei echten Clips, und auch dort reimt sich ein Träger über den Schnitt hinweg (gleiche Form, gleiche Position, gleiche Bewegungsrichtung). **Der Träger ist jedes Mal ein anderes Element aus der Szene davor, nie ein erfundenes Objekt, das immer wieder durchs Bild fliegt** (kein wandernder Lichtpunkt, Funke, Papierflieger; Jakob 2.12., REGELN §13.5a). Das gilt auch gegen Gate 4 in `motion-director-gates`.
+- **Jeder Szenenwechsel hat ein Träger-Element**, ohne Ausnahme. Ein Element aus Szene A trägt den Blick in Szene B: eine Form wird zur nächsten (Mond → Pupille → Lampe), eine Linie läuft weiter, die Kamera fliegt in ein Objekt und die nächste Szene liegt darin. Vor dem Bauen wird für jeden Übergang notiert: Träger, Position im Bild, Richtung. Er dauert 0,9–1,5 s, je weiter der Weg, desto länger, und landet auf dem Wort, ohne Blende und ohne leeres Bild dazwischen. Harte Schnitte gibt es nur an Werbepausen und bei echten Clips, und auch dort reimt sich ein Träger über den Schnitt hinweg (gleiche Form, gleiche Position, gleiche Bewegungsrichtung). **Der Träger ist jedes Mal ein anderes Element aus der Szene davor, nie ein erfundenes Objekt, das immer wieder durchs Bild fliegt** (kein wandernder Lichtpunkt, Funke, Papierflieger; Jakob 2.12., REGELN §13.5a). Das gilt auch gegen Gate 4 in `motion-director-gates`.
 
 ## 6. Timing
 
@@ -112,9 +112,9 @@ Jeder Beat nutzt mindestens zwei der drei Kontraste, und der Wow-Moment alle dre
    - Bewegt sich in jedem Frame etwas (keine eingefrorenen Abschnitte)?
    - Sind die 12 Prinzipien eingehalten, vor allem Anticipation, Slow In/Out, Arcs und Follow Through?
    - Sitzen die Akzente auf den Wörtern?
-5. **Render** in 1080p30 mit `bausatz/render.mjs --jobs 4`, erst nach dem Render-Tor (§9.6).
+5. **Render** in 1080p30 auf den GitHub-Rechnern (`bausatz/README.md`, „Endrender und Master“), erst nach dem Render-Tor (§9.6).
 6. **Musik**: Score pro Folge mit fal `fal-ai/elevenlabs/music` und `composition_plan` (Abschnitte an Szenen und VO ausgerichtet, `respect_sections_durations: true`, negative Styles „vocals“). Wow-Momente fallen framegenau auf einen Abschnittswechsel, kleine Versätze werden per ffmpeg korrigiert. Ein wiederkehrendes Kanal-Motiv erklingt am Anfang und im Wow-Moment. Lösungsteil musikalisch wärmer und heller.
-7. **Ton** (eigener Schritt): Atmosphäre per Mirelo video-to-audio mit `text_prompt` und `negative_prompt` (Standard-negativ: „music, speech, cartoon whooshes, comedic“), Akzente per Mirelo text-to-audio framegenau gesetzt, Musik darunter, Mix auf −14 LUFS.
+7. **Ton** (eigener Schritt): Geräusche per Code statt Mirelo (Jakob 24.12., REGELN §14.2). Jedes Geräusch kommt aus dem Material im Bild und sitzt framegenau auf seinem Moment, Räume bekommen eine leise eigene Atmosphäre, Musik darunter, Mix auf −14 LUFS.
 
 ## 8. Verboten
 

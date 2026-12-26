@@ -1,0 +1,41 @@
+{
+ "_comment": "Film 113 Lyria 3.5 prompts (google/lyria-3.5 via fal), recipe of film 98: prompt sent = style + ' A <len> track. ' + mood. Seven tracks: one per chapter block, changes at the hook end (cross-fade) and at the five MID-ROLL cuts (hard). Mystic, no drums, no uplift, NO choir/voices (REGELN 14.2); moods describe only music and abstract images. Every track goes through fal-ai/demucs (htdemucs, stems [vocals], wav); the vocals stem is subtracted (strip_vocals.py). Files in /tmp/claude-0/f113/audio/music, not in the repo.",
+ "style": "Instrumental underscore for a calm, mystical documentary: deep slow evolving drones, wide soft pads in long chords, sparse piano notes with long decay and gentle reverb, glass harmonica and bowed glass tones, faint airy shimmer. Slow, patient, mysterious, thoughtful. No drums, no percussion, no beat, no pulse, no ticking, no impacts, no risers, no drops. Purely instrumental: absolutely no choir, no choral pads, no humming, no wordless vocals, no 'ooh' or 'aah' voices, no lyrics, no singing, no spoken voice. Not epic, not trailer music, not triumphant, not uplifting pop, not cheesy. Quiet, narrow dynamic range, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "chapter": "H",
+   "len": "1:50",
+   "mood": "the opening: an ordinary evening, five quiet faces in a row, a vast sleeping world seen from far above, a sense that something enormous has barely started; a low drone from the first second, single clear piano notes falling into reverb, faint high glass tones; curious, still, slightly mysterious, steady, no build-up, ends on a held unresolved tone"
+  },
+  "M1": {
+   "chapter": "1 (to MID-ROLL 1)",
+   "len": "2:40",
+   "mood": "a small street at dusk, a bakery window, a van, a lit office above a shop; then wide open water under a pale sky with only a few distant boats; patient and wondering, slowly turning pad chords, a gentle three-note piano figure with long gaps, cool bowed glass, a feeling of space and possibility held quietly; even for the whole length"
+  },
+  "M2": {
+   "chapter": "2a (MID-ROLL 1 to 2)",
+   "len": "2:40",
+   "mood": "stairs up to a quiet desk, a box of old papers, a lamp, a winter morning; something changes overnight and no one notices; focused and inward, deep drone with open fifths, measured felt piano, soft glass shimmer, a thin thread of suspense that never resolves; calm concentration, even for the whole length"
+  },
+  "M3": {
+   "chapter": "2b (MID-ROLL 2 to 3)",
+   "len": "3:30",
+   "mood": "a calendar whose pages turn faster and faster, doors opening and closing in a long corridor, light moving across a wall; restless but quiet, a slow beatless pulse of low piano intervals, cold bowed glass, a drone that slowly darkens, a sense of time slipping; tense yet restrained, never loud"
+  },
+  "M4": {
+   "chapter": "2c + 3a (MID-ROLL 3 to 4)",
+   "len": "3:15",
+   "mood": "the morning after a storm, two paths, one fast river and one slow deep lake, a person sitting across a table from another; reflective and warm-cool, low pads, soft felt piano with a simple searching melody that comes and goes, faint glass harmonica; thoughtful, a little mysterious, slowly becoming steadier"
+  },
+  "M5": {
+   "chapter": "3b (MID-ROLL 4 to 5)",
+   "len": "3:25",
+   "mood": "a roof under winter rain, old hands that know their craft, a long horizon where the weather changes; grave and grounded, deep drone, slow chords with a quiet weight, clear piano, a thread of resolve that grows slightly, cool glass shimmer; calm, serious, never triumphant"
+  },
+  "M6": {
+   "chapter": "S + end screen (from MID-ROLL 5)",
+   "len": "3:00",
+   "mood": "a phone call in the evening, a warm window across the street, a notebook opened again; calm and warm, soft pads and felt piano with a gentle open chord progression, glowing glass shimmer, only slightly hopeful, never triumphant; ends on one long decaying open chord into silence"
+  }
+ }
+}

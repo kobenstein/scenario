@@ -8,7 +8,8 @@
 //   SCHRIFT   type that lies in the subtitles (below y 885), is cut by the edge of the picture, or never gets large enough to read
 //   WORT      a picture hangs on a phrase that nobody says, or a scene file is missing
 //
-// Ends with code 1 if there is anything to repair. pruefen.py does the second half on the rendered preview: jumps inside a shot, flashes, calm.
+// Ends with code 1 if there is anything to repair. Last comes the TEMPO, for the eye to judge: how long the pictures stand, and which are gone (KURZ) before anybody has read them.
+// pruefen.py does the second half on the rendered preview: jumps inside a shot, flashes, calm.
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -21,6 +22,7 @@ const ROWS = H / BLOCK;
 const SUBTITLES = 885; // type above this line only
 const SMALLEST = 26; // px on screen
 const EVERY = 0.25; // seconds between two looks at the type
+const SHORTEST = 1.5; // seconds a picture should stand between two transitions
 
 /** Mean colour of every 30 × 30 px block. Film grain disappears in the mean, a jumping hand does not. */
 export function blocks(picture) {
@@ -149,15 +151,33 @@ function place(ctx, text, x, y) {
   return { text, left: Math.min(...across), right: Math.max(...across), top: Math.min(...down), bottom: Math.max(...down), size: px * Math.hypot(c, d) };
 }
 
+/** How long each picture stands, and how much of that is free: from the landing of the way into it to the start of the way out. Real interviews do not count. */
+export function tempo(film, from = 0, to = film.duration) {
+  return film.shots.flatMap((shot, i) => {
+    if (shot.a < from || shot.a >= to || shot.chunk === 'clips') return [];
+    const into = film.transition(film.shots[i - 1]);
+    const out = film.transition(shot);
+    return [{ id: shot.id, start: shot.a, stands: shot.b - shot.a, free: (out ? out.start : shot.b) - (into ? into.start + into.dur : shot.a) }];
+  });
+}
+
+const mean = (values) => (values.reduce((sum, value) => sum + value, 0) / values.length).toFixed(1).replace('.', ',');
+
 if (import.meta.main ?? process.argv[1] === new URL(import.meta.url).pathname) {
   const { values: options } = parseArgs({ options: { film: { type: 'string', default: 'film.mjs' }, from: { type: 'string', default: '0' }, to: { type: 'string' } } });
   const { build } = await import(pathToFileURL(path.resolve(options.film)).href);
   const film = await build();
   const range = [Number(options.from), Number(options.to ?? film.duration)];
+  film.complete(...range);
   const found = [...await checkTransitions(film, ...range), ...await checkType(film, ...range)];
   found.push(...[...film.problems].map((problem) => `WORT     ${problem}`));
   found.forEach((line) => console.log(line));
   const ways = film.shots.filter((shot) => shot.a >= range[0] && shot.a < range[1] && film.transition(shot)).length;
   console.log(found.length ? `${found.length} Stellen zu reparieren` : `Alles in Ordnung: ${ways} Übergänge ohne Sprung, Schrift lesbar.`);
+  const pictures = tempo(film, ...range);
+  if (pictures.length) {
+    console.log(`TEMPO    ${pictures.length} Bilder, im Mittel ${mean(pictures.map(({ stands }) => stands))} s, davon ${mean(pictures.map(({ free }) => free))} s ohne Übergang (unter 4 s im Mittel wird es hastig)`);
+    pictures.filter(({ free }) => free < SHORTEST).forEach(({ id, start, free }) => console.log(`KURZ     ${clock(start)}  ${id}: nur ${Math.max(0, free).toFixed(1).replace('.', ',')} s ohne Übergang`));
+  }
   process.exit(found.length ? 1 : 0);
 }

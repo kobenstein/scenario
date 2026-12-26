@@ -7,6 +7,7 @@
 //                                                       --sheet sheet.jpg --cols 3      puts them on one sheet as well
 //
 // A preview is everything smaller than 1080p, every still, and everything that runs with --vorschau. CHUNKS=hook,s1 builds only these scene files.
+// --blur gives everything quick (transitions, the `fast` seconds of a shot) motion blur. It is for the final render: such a frame takes five times as long.
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import fs from 'node:fs';
@@ -34,6 +35,7 @@ const { values: options } = parseArgs({
     dir: { type: 'string', default: 'snaps' },
     sheet: { type: 'string' },
     cols: { type: 'string', default: '3' },
+    blur: { type: 'boolean', default: false },
     vorschau: { type: 'boolean', default: false },
   },
 });
@@ -47,17 +49,18 @@ const SEE_ABOVE = 'There are problems in the film, see above.';
 
 const { build } = await import(pathToFileURL(source).href);
 const film = await build();
-if (!preview && film.problems.size) stop('The film is not complete, so there is no final render.');
 
 const fps = Number(options.fps);
 const first = Math.round(Number(options.from) * fps);
 const end = Math.round(Math.min(Number(options.to ?? film.duration), film.duration) * fps);
+if (!options.snap && !film.complete(first / fps, end / fps) && !preview) stop('The film is not complete, so there is no final render.');
 // Video needs even side lengths
 const size = [W, H].map((side) => Math.round((side * scale) / 2) * 2);
 const [scaledPicture, ctx] = canvas(...size);
+const { blur } = options;
 async function pictureAt(t) {
-  await film.prepare(t);
-  const full = film.frame(t);
+  await film.prepare(t, { blur });
+  const full = film.frame(t, { blur });
   if (scale === 1) return full;
   ctx.drawImage(full, 0, 0, ...size);
   return scaledPicture;
@@ -85,6 +88,7 @@ async function stills() {
     const row = film.rows.get(name);
     const t = row ? row.start + row.dur / 2 : Number(name);
     if (!Number.isFinite(t)) throw new Error(`--snap ${name}: neither seconds nor a row of data/rows.json`);
+    film.complete(t, t);
     const file = path.join(options.dir, `${row ? `${name}-` : ''}t${t.toFixed(2).padStart(7, '0')}.jpg`);
     fs.writeFileSync(file, await (await pictureAt(t)).encode('jpeg', 88));
     files.push(file);
@@ -159,7 +163,7 @@ async function videoInParts(jobs) {
     for (let part = waiting.shift(); part; part = waiting.shift()) {
       await run(process.execPath, [
         '--expose-gc', fileURLToPath(import.meta.url), '--film', source, '--out', part.file, '--from', String(part.from / fps), '--to', String(part.to / fps),
-        '--fps', options.fps, '--scale', String(scale), '--crf', options.crf, '--preset', options.preset, ...(options.vorschau ? ['--vorschau'] : []),
+        '--fps', options.fps, '--scale', String(scale), '--crf', options.crf, '--preset', options.preset, ...['blur', 'vorschau'].filter((name) => options[name]).map((name) => `--${name}`),
       ]);
       console.log(`${parts.length - waiting.length} of ${parts.length} parts taken, done up to ${Math.round(part.to / fps)} s`);
     }

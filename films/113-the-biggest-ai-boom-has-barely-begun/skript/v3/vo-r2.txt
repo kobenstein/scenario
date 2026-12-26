@@ -1,0 +1,215 @@
+The biggest AI boom has barely begun.
+
+Test it. Think of five people you will see tomorrow, at work or at your own table. How many of them really use AI? An app sitting unopened on a phone doesn't count.
+
+Around the world, about four in five people of working age still don't use it.
+
+And yet you feel late. Maybe there's a note in your phone. An idea from your own line of work. You typed it once and never opened it again. Somebody faster has surely done it by now.
+
+So look at what being fast gets you. A small team launched podcasts made by AI. They were early. Most of a year later, Spotify launched its own. The team shut down the next day.
+
+Almost nobody has started, and being first can be over in a day. So what can you win in this boom that isn't gone the next morning?
+
+One clue. The people who build the fastest-growing companies are, on average, in the middle of their working lives.
+
+That is the opposite of the story you've been told. It arrived one headline at a time. And it goes like this.
+
+A couple of years ago, in San Francisco, there was one moment. A few young programmers were standing in the right place, and they took all of it. The end.
+
+Almost every word of that story is wrong. Even the ending.
+
+Start with its first words. A couple of years ago. For four in five people, it hasn't even started. Maybe that sounds like somewhere far away. Come closer.
+
+Even in the wealthy part of the world, most people still don't use it.
+
+Walk into work tomorrow and look around. The colleague who still types out every email herself. The manager who tried a chatbot once, got a strange answer, and never went back. People like them are the majority.
+
+Closer still. Your own street. The bakery. The plumber's van. The small accounting office above the pharmacy. Among the very smallest businesses in America, more than three out of four don't use AI.
+
+So much for San Francisco. Most of this boom is still waiting, and some of it is waiting on your street.
+
+Now look at where you stand in that picture. You know these people. Sooner or later, most of them will start. And somebody is going to show them how, or simply do it for them. Whether you run a shop like that or work in one, that somebody could be you.
+
+There is a name for a need that almost nobody is serving yet. A blue ocean. Open water, as far as you can see, and no other boats.
+
+Your phone never shows you that water. Everything on your screen was posted by the few who are already out there. So it looks crowded. You have been staring at the boats. Look at the ocean.
+
+But be honest about empty water. Sometimes it is empty for a reason. Maybe the baker doesn't use AI because a bakery simply doesn't need it.
+
+Step into her shop after closing time. Every week, dozens of messages about birthday cakes. Dates. Allergies. Prices. She answers them one by one, late at night.
+
+AI could draft every one of those replies from her own price list. She would only have to read and press send. She doesn't know that. Nobody has shown her.
+
+And where people do find out, they want more. In a few short years, the price of using AI fell by more than ninety percent. You would expect the bills to shrink. Instead, within months, the world's bill for it doubled.
+
+So the water is empty for one reason. Almost nobody has arrived yet.
+
+That is what barely begun means. Every headline you have seen so far came from the one in five. The other four are still to come.
+
+It should be the easiest time there ever was to get in. Then why did a team with most of a year's head start vanish in a single day?
+
+Because the same thing that opens a chance like theirs also closes it. And it is about to do both for you.
+
+To see it, walk up the stairs to that office above the pharmacy. Sit down at the desk. Today it is yours. You keep the books for the small businesses on your street.
+
+Every winter, the same job is waiting. One client's whole year. A shoebox of receipts, a stack of bank statements, every invoice, sorted and matched. A messy client can eat most of your week.
+
+Could AI do that job? It depends on the model. Under every AI app, there is one. The model is the part that does the thinking. The app is only the screen you talk to it through.
+
+A handful of companies build these models. People call them the labs. And the labs keep swapping in better ones.
+
+So you run a small test of your own. Whenever a new one comes out, you give it one client's year. The best of them can now finish a job that size alone. About every second time.
+
+That is astonishing. And it is useless to you. A client's books can't be right every second time. You keep doing it yourself.
+
+Then, one morning, a new model comes out. You give it the shoebox. It gets through. You check every line, the way you have for years. Every number is right. You try the next client. Right again.
+
+Nobody announces what just changed. But a job you couldn't trust to a machine on Monday, you can on Tuesday.
+
+That is new water. A whole ocean that wasn't there last week, with nobody in it, because until now nobody could be. For a few weeks, you may be the only bookkeeper in town who knows.
+
+And Tuesdays like that keep coming. Not long ago, a new top model came out of an American lab about once a month. Then the gap shrank to about eleven days.
+
+Each of them can carry more. About every three and a half months, the best of them can finish a job twice as long as before.
+
+Think how long it took you to get twice as good at your own job. Years, probably. These systems do it between one season and the next. A week of work today. If the pace holds, a month, and then a year.
+
+Every trade has its shoebox. A roofer's quote. A dentist's billing. A lawyer's first draft. For each of them, a Tuesday is coming. And in most of those trades, nobody is looking.
+
+So there was never one moment. There is a new one with every model.
+
+Who sees it first? Whoever has the newest model in their hands that week, with a real job from their own desk. If you have never used it, that is all the start you need. It is an app. You type, or you simply talk, the way you would explain a job to a new hire.
+
+Sam Altman runs OpenAI, the company behind ChatGPT. He sells this, so of course he wants you to start. But listen to how he puts it, years into the boom.
+
+[CLIP C1]
+
+A new opening every few weeks, for anyone who is looking. That sounds too easy. And it is.
+
+The two professors who named the blue ocean noticed something else about it. It never stays blue. Once the imitators arrive, the water is full of boats.
+
+That was always true. What is new is the speed.
+
+One early opening came when AI learned to write a decent paragraph. A start-up called Jasper took such a model and wrapped a simple product around it. You told it what you sell, and it wrote your ad. Seventy thousand customers signed up. All of it took less than two years.
+
+Then ChatGPT arrived, and anyone could ask for that ad themselves. Jasper cut its forecast and let people go.
+
+That is what it means when an opening closes. The head start is over. From then on, anyone can do it, or someone bigger owns it.
+
+The next opening came when AI learned to act. You hand it a whole task, and it goes and does it. People call that an agent. A start-up built one, and the money followed fast. About ten months in, Meta bought the whole company. The founders did well. But the head start now belonged to a giant.
+
+The next was a single developer, who put an agent online, free for anyone to use and to change. Programmers flocked to it. About twelve weeks later, that developer had joined OpenAI.
+
+Not quite two years. Then ten months. Then twelve weeks.
+
+And the end itself has sped up. Remember the podcast team. One announcement from Spotify, and most of a year of work was over. The next day.
+
+Some of them lost. Some got rich. Either way, the opening was gone, and each time it went sooner.
+
+Why sooner? Two things push. The first is everybody else. The model that got through your shoebox gets through every other bookkeeper's shoebox too.
+
+The second is the race between the labs. Each new release has to beat the last one. And one sure way to beat it is to build in what somebody else was selling.
+
+A weakness in a model is an opening. The next model fixes the weakness. The opening goes with it.
+
+Which puts a clock on your Tuesday above the pharmacy. By summer, every bookkeeper in town can do what you can do. Soon after, the software simply does it.
+
+And now the feeling of being late makes sense. You only ever hear about an opening once it is full. A company makes the news when the crowd has arrived, never on the quiet morning it began. By the time the story reaches your phone, the head start is spent.
+
+Every opening you ever read about really was closed. You never missed the boom. You missed the openings that had already made the news.
+
+Every new model opens an ocean. Every ocean closes faster.
+
+For most of history, being first was worth a lifetime, and the first family on good land farmed it for generations. Today, being first is worth about twelve weeks.
+
+Being first can't be the plan anymore. What can you hold on to when the twelve weeks are over?
+
+Is it size? Watch what happened to a giant called Thomson Reuters, early in twenty twenty-six. Law firms all over the world pay for its software. In a single day, it lost almost a fifth of its value.
+
+The cause was small. One of the AI labs had added a few plug-ins to its assistant. Add-ons. One of them was for legal work.
+
+Within a week, the fear had spread through the whole software industry. If a few add-ons can do that to a giant, what chance does anyone have?
+
+Look at who was growing right then. A young company called Legora works for law firms too. That spring, with the crash still fresh, it was on track for a hundred million dollars a year.
+
+One fell. One flew. What was different?
+
+Legora comes with people. Its own people sit inside the law firm, down the hall from the lawyers, and they stay.
+
+A plug-in can copy a feature overnight. It can't copy a person the client already trusts, sitting down the hall.
+
+And that is where most of the money has always been. For every dollar companies spend on software, they spend about six on services. On people who get a job done.
+
+And the young programmers who took all of it? They were fighting over the one dollar.
+
+Now turn that toward yourself. If you have a trade, you already sell the result. The roof that doesn't leak. The books that add up. The contract that holds. You have been standing in the six dollars all along.
+
+Why does that part hold, when so little else does? Because the models are still weakest in one kind of work. The kind where you only learn much later whether the answer was right.
+
+A contract that fails years after it was signed. A tax return nobody questions until the audit. In work like that, someone has to know what a good answer looks like, long before the world confirms it.
+
+That knowledge has an ordinary name. Experience. And nobody can release a new version of it every eleven days.
+
+Which brings up another word from that story. Young.
+
+Look at the fastest-growing companies of all, the very top. The average age of the people who founded them is forty-five.
+
+Take a founder at thirty. Now take one at fifty. The older one is almost twice as likely to build such a company.
+
+What age gives people is the slow things. Customers who pick up when they call. A feel for where their trade really hurts. The nerve to read a confident answer and say: that is wrong.
+
+Count your own. Who picks up when you call?
+
+Speed is becoming almost free. And when speed is free, people pay for what can't be rushed.
+
+But there is a fear under all of this, and it deserves a straight answer. The limit of what a model can do moves every season. One day it does your part too. The checking. The judging.
+
+Some of it will. Sam Altman, the same man who tells people to start, gave the warning early. Bet on the models staying weak, he told founders, and his own company will run you over. It came true.
+
+So nobody can promise you how much of your work stays, or for how long. What you can choose is which side of it you are on.
+
+Hold on to the sorting, the typing, the first drafts, and every new model is bad news. Hand those over yourself, before anyone else in your trade does. Then each new release is one more thing you can do for the people who trust you.
+
+And if you work for someone else, be the one who brings it through the door.
+
+The people closest to the models already work this way. Boris Cherny built a tool that writes software, inside one of the labs. Of course a better model helps him. But listen to how far ahead he aims.
+
+[CLIP C2]
+
+He builds for the model that is coming. Each new release finishes his work. And that habit needs no lab.
+
+Go back up the stairs, to the office above the pharmacy. It is that Tuesday. The new model just got through the shoebox.
+
+What do you do with it? The simplest thing there is. You pick up the phone and call the baker.
+
+Until now, you told her in April how last year went. There was never time for more. Now there is. From this week on, she gets one page every Monday morning. What came in. What went out. What is due.
+
+She asks only one thing. Will it be right? And you can say yes, because you check every page before it goes out.
+
+She doesn't have to understand any of it. She gets the result, from the person she has trusted with her numbers for years.
+
+And before you hang up, you tell her about those cake messages. Now somebody has shown her.
+
+Then you call the plumber. Then everyone else on your list.
+
+By summer, the head start is gone. Every bookkeeper offers a Monday page, and the software does it with one click. And it barely matters. Your clients got it from you first. When the next model takes over another piece of your week, they will get that from you too.
+
+That is what isn't gone the next morning. Your hands on the newest model, and people who trust you. With both, a new model stops being a threat. It becomes the next thing you carry to them.
+
+Now go back to that number. Four in five. Billions of people who haven't started. Who is going to bring it to them?
+
+No lab can stand behind every one of those counters. Big companies can buy help. A bakery can't.
+
+People don't take it from a stranger with an app. They take it from someone they already trust. The accountant who has done their books for years. The colleague at the next desk. You.
+
+And the last two words of that story? The end. They were the most wrong of all. The biggest boom is ahead of you. In a clinic. A workshop. A small office above a pharmacy. Wherever someone who knows the people walking in also knows the newest model.
+
+That is how a boom this size gets shared. Carried in by millions of people, one trusted conversation at a time.
+
+You felt late because you only ever heard about openings that were already full. The next one hasn't made the news yet.
+
+Tomorrow you will see those five people. Most of them haven't started. One of them could be your first call.
+
+And that note in your phone. Maybe somebody has done it by now. Or maybe it was waiting for a model that didn't exist yet.
+
+Open it.
