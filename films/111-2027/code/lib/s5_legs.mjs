@@ -6,7 +6,7 @@ import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { field, lampRows, RUNWAY } from './s5_night.mjs';
 import { ROUND, runningLegs, RUNNERS } from './s5_run.mjs';
-import { deepen, littleCap, once } from './s5_teile.mjs';
+import { cruise, deepen, littleCap, once } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 /** px per metre at zoom 1: the hip of a runner is as high as the belly of the plane above the ground */
@@ -25,9 +25,9 @@ export function legsPlan(s) {
 }
 /** The way of the camera: zoom, the place it looks at, and the height of the horizon on the screen */
 export function legsPose(t, p) {
-  const zoom = Math.exp(kf(t, [[p.a - 0.4, Math.log(1.12), q4], [p.fast - 0.1, Math.log(1), s2], [p.people + 0.1, Math.log(0.232), q4], [p.it - 0.05, Math.log(0.243), s2], [p.exception + 0.5, Math.log(0.56), q4], [p.end + 0.4, Math.log(0.6), s2]]));
-  const x = kf(t, [[p.a - 0.4, -760, q4], [p.fast - 0.1, -240, s2], [p.people + 0.1, -190, q4], [p.it - 0.05, -130, s2], [p.exception + 0.5, 0, q4], [p.end + 0.4, 0, s2]]);
-  const ground = kf(t, [[p.a - 0.4, 985, q4], [p.fast - 0.1, 968, s2], [p.people + 0.1, 892, q4], [p.it - 0.05, 896, s2], [p.exception + 0.5, 1022, q4], [p.end + 0.4, 1036, s2]]);
+  const zoom = Math.exp(kf(t, [[p.a - 0.4, Math.log(1.12), q4], [p.fast - 0.1, Math.log(1), s2], [p.people + 0.1, Math.log(0.232), cruise], [p.it - 0.05, Math.log(0.243), s2], [p.exception + 0.5, Math.log(0.56), q4], [p.end + 0.4, Math.log(0.6), s2]]));
+  const x = kf(t, [[p.a - 0.4, -760, q4], [p.fast - 0.1, -240, s2], [p.people + 0.1, -190, cruise], [p.it - 0.05, -130, s2], [p.exception + 0.5, 0, q4], [p.end + 0.4, 0, s2]]);
+  const ground = kf(t, [[p.a - 0.4, 985, q4], [p.fast - 0.1, 968, s2], [p.people + 0.1, 892, cruise], [p.it - 0.05, 896, s2], [p.exception + 0.5, 1022, q4], [p.end + 0.4, 1036, s2]]);
   return { zoom, x, ground };
 }
 const eyeOf = (t, p, { zoom, ground }) => {
@@ -217,7 +217,7 @@ export function legsWorld(ctx, t, s, { type: withType = true, closer = 1 } = {})
   if (closer < 1.3) world((c) => { c.save(); c.scale(1, -1); c.globalAlpha *= 0.22; all(c, true); c.restore(); });
   world((c) => { all(c, false); drops(c, t, view); });
   deepen(ctx, 0.55 * smooth(0.27, 0.56, zoom)); // from close the bright skin and the bright cabin fill the picture
-  if (withType) text(ctx, t, p, view);
+  if (withType) text(ctx, t, p, view, 1 - smooth(1.3, 2, closer)); // on the way to the cap the words go before the edge of the picture cuts them
 }
 /** A line of light that runs along the plane while its skin comes or goes */
 function edge(c, x, a) {
@@ -232,7 +232,8 @@ function edge(c, x, a) {
   c.fillRect(x - 170, -3200, 340, 3200);
   c.restore();
 }
-function text(ctx, t, p, view) {
+function text(ctx, t, p, view, a) {
+  if (a <= 0) return;
   const gone = 1 - s2(lin(p.it - 0.1, p.it + 0.16, t));
   if (gone > 0 && t > p.two - 0.2) {
     ctx.save();
@@ -242,7 +243,10 @@ function text(ctx, t, p, view) {
     ctx.restore();
   }
   const base = view.ground - 800 * view.zoom;
+  ctx.save();
+  ctx.globalAlpha *= a;
   words(ctx, t, [{ w: 'ONE', t: p.one }], W / 2 - 140, base, { size: 150, align: 'right', color: '#232873' });
   words(ctx, t, [{ w: 'CHILD', t: p.child }], W / 2 + 130, base, { size: 150, color: '#232873' });
+  ctx.restore();
 }
 export const legs = (ctx, t, s) => legsWorld(ctx, t, s);

@@ -12,7 +12,7 @@ import { BACK, body } from './s5_body.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { kj } from './s5_kj.mjs';
 import { hall, LINE, medicineStand, shadowOf } from './s5_morning.mjs';
-import { cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
+import { cruise, cut, deepen, GREEN, jersey, once, ringGlow } from './s5_teile.mjs';
 import { LAST_LAMP } from './s5_yes.mjs';
 
 const TURN = 2 * Math.PI;
@@ -39,9 +39,9 @@ function walked(t, p) {
 /** Our place: [x, y, how far behind him]. By his medicine, then low behind the two of them, then close to his back */
 function walkEye(t, p) {
   const [low, fold, near] = [p.walks + 0.1, p.talks + 0.66, p.jersey + 0.27];
-  const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, q4], [fold, -0.1, s2], [near, -0.587, q4], [p.end + 0.8, -0.6, s2]]);
-  const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, q4], [fold, 0.62], [near, 0.5, q4], [p.end + 0.8, 0.5]]);
-  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, q4], [fold, 3.7, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
+  const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, cruise], [fold, -0.1, s2], [near, -0.587, q4], [p.end + 0.8, -0.6, s2]]);
+  const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, cruise], [fold, 0.62], [near, 0.5, q4], [p.end + 0.8, 0.5]]);
+  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, cruise], [fold, 3.7, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
   return eye({ at: [x, y, FIRST + walked(t, p) - back], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.12 });
 }
 /** In the end we look up a little, so that his father has room above him: px */

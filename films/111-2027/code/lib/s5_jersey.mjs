@@ -187,7 +187,7 @@ export const jerseyOpens = {
     const near = s2(u);
     const [hx, hy] = heldAt(t, dadPlan(s));
     const heart = [hx, hy + 0.66 * SIZE]; // the middle of the jersey
-    const grow = Math.exp(Math.log(9.6) * near);
+    const grow = Math.exp(Math.log(8) * near); // more would be over 12 % a frame
     const [x, y] = [mix(heart[0], W / 2, near), mix(heart[1], H / 2, near)];
     through(ctx, { x: heart[0], y: heart[1], r: 1 }, { x, y, r: grow }, before);
     const k = (SIZE / 100) * grow;

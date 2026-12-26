@@ -25,6 +25,8 @@ export function deepen(ctx, share) {
   ctx.drawImage(ctx.canvas, 0, 0);
   ctx.restore();
 }
+/** A way at an even pace, 0..1: soft for a quarter of the time at both ends. It is never faster than 4/3 of its mean, so a long zoom stays under 12 % a frame, more would look like a cut */
+export const cruise = (x) => { const u = clamp(x); return u < 0.25 ? (8 / 3) * u * u : u > 0.75 ? 1 - (8 / 3) * (1 - u) ** 2 : (4 / 3) * (u - 0.125); };
 /** Moves by `way` and comes back: 0 at both ends of from … to, 1 in the middle */
 export const hump = (t, from, to) => (t <= from || t >= to ? 0 : Math.sin(Math.PI * (t - from) / (to - from)) ** 2);
 

@@ -27,7 +27,7 @@ const dive = (t, p) => q4(lin(p.end - 0.5, p.end + 0.5, t));
 export function landingEye(t, s) {
   const p = landingPlan(s);
   const from = onTheHinge(switchPose(t, decadePlan(s)));
-  const u = q4(lin(p.turns, p.there, t));
+  const u = smooth(p.turns, p.there, t);
   if (u <= 0) return from;
   const v = dive(t, p);
   const to = { at: [RUNWAY.x + 0.12 * Math.sin(t * 0.7), mix(1.12, 0.66, v) + 0.02 * Math.sin(t * 2.3) * (1 - v), -31 - 0.9 * (t - p.there) + 8 * v], yaw: 0.004 * Math.sin(t * 0.9), pitch: mix(0.047, 0.11, v) };

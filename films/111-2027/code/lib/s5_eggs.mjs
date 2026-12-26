@@ -8,7 +8,7 @@ import { lightOver, ringOfLight } from './s2_light.mjs';
 import { longArm } from './s5_arm.mjs';
 import { CAP, legsPlan, legsPose, legsWorld } from './s5_legs.mjs';
 import { bounce, ROUND, runningLegs, RUNNERS, stride } from './s5_run.mjs';
-import { once, ringGlow } from './s5_teile.mjs';
+import { cruise, once, ringGlow } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const PERIOD = 0.54;
@@ -267,14 +267,15 @@ export const capIsAnEgg = {
     if (u >= 1) return after(ctx);
     const { zoom, x, ground } = legsPose(t, legsPlan(s));
     const cap = { x: W / 2 + (CAP.x - x) * zoom, y: ground + CAP.y * zoom, r: 1 };
-    const near = q4(clamp(u / 0.6));
+    const near = cruise(u / 0.9);
     const closer = Math.exp(Math.log(6.2) * near);
-    through(ctx, cap, { x: mix(cap.x, W / 2, near), y: mix(cap.y, 560, near), r: closer }, (c) => legsWorld(c, t, s, { closer }));
-    const open = clamp((u - 0.24) / 0.76);
-    const radius = 1350 * open ** 2;
+    const [mx, my] = [mix(cap.x, W / 2, near), mix(cap.y, 560, near)]; // where the cap is now. The egg grows out of it and moves with it
+    through(ctx, cap, { x: mx, y: my, r: closer }, (c) => legsWorld(c, t, s, { closer }));
+    const open = clamp((u - 0.27) / 0.73);
+    const radius = 1350 * open ** 2.1;
     if (radius > 1) {
-      lightOver(ctx, 'the egg', (c) => eggsWorld(c, t, timesOf(s, '5.15', '5.16')), ringOfLight(W / 2, 560, 0, radius, 50 + 0.4 * radius));
-      ringGlow(ctx, W / 2, 560, radius, 70 + 0.3 * radius, '#ffe2ae', 0.5 * Math.sin(Math.PI * open));
+      lightOver(ctx, 'the egg', (c) => { c.save(); c.translate(mx - W / 2, my - 560); eggsWorld(c, t, timesOf(s, '5.15', '5.16')); c.restore(); }, ringOfLight(mx, my, 0, radius, Math.min(50, 3 * radius) + 0.4 * radius));
+      ringGlow(ctx, mx, my, radius, 70 + 0.3 * radius, '#ffe2ae', 0.5 * Math.sin(Math.PI * open));
     }
     return undefined;
   },

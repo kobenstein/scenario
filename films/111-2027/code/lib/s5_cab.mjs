@@ -13,7 +13,7 @@ import { BACK, body, LEFT, RIGHT } from './s5_body.mjs';
 import { CRIB, crib, father, inUnits, KYLE, mother, MOTHER, stand } from './s5_family.mjs';
 import { hardestWorld } from './s5_hardest.mjs';
 import { farWood, field, mirrored, pearls, RUNWAY } from './s5_night.mjs';
-import { jersey, once, ringGlow } from './s5_teile.mjs';
+import { cruise, jersey, once, ringGlow } from './s5_teile.mjs';
 import { lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -273,7 +273,7 @@ export const glassOpens = {
   fn(ctx, u, before, clip, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return clip(ctx);
-    const near = q4(clamp((u - 0.12) / 0.88));
+    const near = cruise((u - 0.04) / 0.92);
     const middle = { x: 975, y: 262, r: 1 }; // the free place between the two of them, above the lamp: so the lamp leaves downwards
     const now = { x: mix(middle.x, W / 2, near), y: mix(middle.y, H / 2, near), r: Math.exp(Math.log(7) * near) };
     const clear = s2(clamp(u / 0.46));

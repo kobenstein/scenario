@@ -7,7 +7,7 @@ import { clipped } from './s3_teile.mjs';
 import { BODY, cribCamera, cribPlan, cribPoint, cribRoom, cribWords, FOLDS, fromTheLamp, HEAD, POOL } from './s5_crib.mjs';
 import { dadBehind, dadPlan, dadScene, lookIn } from './s5_jersey.mjs';
 import { collar, elbows, flow, GOLD, pipeBack, pipeFront, streaks, track, VIOLET } from './s5_pipework.mjs';
-import { BRASS, hump, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
+import { BRASS, cruise, hump, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
 import { FRONT_VIEW, halfWords, HIS, inView, lampAt, nearTree, nightWindow, PANES, place, roofAndSky, wall, windowsPlan } from './s5_windows.mjs';
 
 const TIMES = 3;
@@ -206,7 +206,7 @@ export const throughHisWindow = {
   fn(ctx, u, before, after, t, s) {
     const [p, q] = [pipesPlan(timesOf(s, '5.02', '5.03')), windowsPlan(s)];
     const goal = lookIn(PANES[HIS]);
-    const go = smooth(0, 1, u);
+    const go = cruise(u); // twenty-two times nearer
     const size = Math.exp(mix(Math.log(FRONT_VIEW.size), Math.log(goal.size), go));
     const [wx, wy] = PANES[HIS];
     const near = smooth(0, 0.72, u);

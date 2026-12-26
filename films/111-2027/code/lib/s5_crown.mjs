@@ -26,8 +26,8 @@ const heightAt = (t, p) => {
   const after = Math.max(0, t - lands);
   return glide(t, [[p.stories - 0.08, 52], [p.stories + 0.44, 27], [lands - 0.27, 5.6], [lands - 0.05, 0.6], [lands, 0]]) + 0.42 * Math.exp(-8 * after) * Math.abs(Math.sin(15 * after));
 };
-/** The lamp behind the glass: it flickers once, then it burns */
-const lampAt = (t, p) => { const from = p.lands + 0.12; return smooth(from, from + 0.07, t) * (1 - 0.65 * smooth(from + 0.09, from + 0.12, t) * (1 - smooth(from + 0.15, from + 0.21, t))); };
+/** The lamp behind the glass: it comes on, sinks once and then burns. Slow enough that nobody takes it for a fault */
+const lampAt = (t, p) => glide(t - p.lands - 0.06, [[0, 0], [0.12, 0.56], [0.24, 0.34], [0.44, 1]]);
 
 /** The shadow on the glass, in the measures of the one in 1.40: origin on the middle of the sill, y up is negative. An empty chair, and in front of it the microphone */
 function emptyChair(c, t, p) {
