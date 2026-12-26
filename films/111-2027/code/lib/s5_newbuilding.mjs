@@ -65,11 +65,11 @@ export const storeysAt = (t, p) => glide(t, [[p.goes + 0.4, 4], [p.hospitals, 6.
 /** The light of the hour: night 1 → 0 (before the sun rises), evening 0 → 1, dusk = both, morning = the sun stands low on the right, late = low on the left */
 export function hourAt(t, p) {
   const [night, evening] = [1 - smooth(p.c + 0.3, p.building + 0.7, t), smooth(p.count + 0.15, p.tower - 0.05, t)];
-  return { night, evening, last: 0, dusk: Math.max(night, 0.72 * evening), morning: smooth(p.c + 0.2, p.c + 1.1, t) * (1 - smooth(p.up, p.up + 1, t)), late: smooth(p.count + 0.1, p.stories + 0.4, t) };
+  return { night, evening, last: 0, dusk: Math.max(night, 0.72 * evening), morning: smooth(p.c + 0.2, p.c + 1.1, t) * (1 - smooth(p.up - 0.5, p.up + 0.46, t)), late: smooth(p.count + 0.1, p.stories + 0.4, t) };
 }
 /** How deep the tones of this hour are, see deepen(). At night they are deep enough by themselves */
 export const depthOf = (h) => (1 - h.night) * mix(0.86, 0.62, h.evening) * (1 - h.last);
-/** The sun: [degrees to the right, degrees above the horizon] */
+/** The sun: [degrees to the right, degrees above the horizon]. When it changes from the morning to the afternoon, half a second after “up”, its light has to be gone, or the whole sky jumps */
 export const sunAt = (t, p) => (t < p.up + 0.5
   ? glide(t, [[p.c + 0.3, [27, -3]], [p.c + 1.4, [25, 14]], [p.up + 0.4, [21, 31]]])
   : glide(t, [[p.count + 0.1, [-23, 42]], [p.stories + 0.35, [-23, 25]], [p.tower + 0.2, [-23, 19.5]], [p.end + 1.6, [-23, 18.4]]]));

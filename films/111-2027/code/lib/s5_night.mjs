@@ -99,14 +99,16 @@ export function streak(ctx, see, [x, y, z], r, colour, a, { long = 2.4 } = {}) {
 /** One lamp beside the runway: a short post with a glass dome. Far away only its light is left */
 export function runwayLamp(ctx, see, [x, z], lit, [tone, glow]) {
   const [bx, by, k, deep] = see([x, 0, z]);
-  if (deep < 1.1 || bx < -700 || bx > W + 700) return;
+  const beside = Math.max(-bx, bx - W); // so many px it stands outside of the picture
+  if (deep < 1.1 || beside > 1900) return;
   const [hx, hy] = see([x, 0.85, z]);
-  const away = lin(0.9, 3.2, deep); // it goes out before it passes the lens
+  const away = lin(0.9, 3.2, deep) * lin(1900, 500, beside); // it goes out before it passes the lens, and far beside the picture too, or its glow would come in at once
   if (lit > 0) {
     streak(ctx, see, [x, 0.85, z], 0.55, glow, 0.62 * lit * away);
     halo(ctx, bx, by, 3.4 * k, glow, 0.42 * lit * away, { flat: 0.2, grain: k > 40 ? 0.3 : 0 });
     halo(ctx, hx, hy, Math.max(6, 2.1 * k), glow, 0.9 * lit * away, { grain: k > 60 ? 0.2 : 0 });
   }
+  if (beside > 700) return;
   const r = 0.27 * k;
   const off = '#454b9c';
   const colour = mixHex(off, mixHex(tone, '#ffffff', 0.5), Math.round(lit * 10) / 10);

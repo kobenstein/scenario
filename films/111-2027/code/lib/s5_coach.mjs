@@ -119,7 +119,8 @@ function player(ctx, [x, y], h, dir, { run = null, arms, lean = 0, number = '', 
     const arm = ([ax, ay], far) => {
       const from = [far ? 26 : -6, -770];
       const to = [from[0] + ax, from[1] + ay];
-      const elbow = joint(from, to, 160, 150, ay < 0 ? 1 : -1);
+      const [above, below] = [1, -1].map((side) => joint(from, to, 160, 150, side));
+      const elbow = above.map((value, i) => mix(value, below[i], smooth(-75, 22, ay))); // it swings over to the other side while the hand passes the shoulder
       form(c, limb([elbow, to], [33, 25], 12), far ? mixHex(skin, dark, 0.4) : skin, sh(to[0] + light * 60, 0, to[0] - light * 10, 0, dim('#ffd9ae'), 0.7));
       form(c, circlePts(...to, 34, 18), far ? mixHex(skin, dark, 0.4) : skin);
       form(c, limb([from, elbow], [58, 44], 14), far ? dark : green, sh(from[0] + light * 90, from[1] - 60, from[0], from[1], bright, 0.8));
