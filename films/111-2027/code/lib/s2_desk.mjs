@@ -9,7 +9,7 @@ import { above, DARK, landBelow, night, starsSeen } from './s2_outside.mjs';
 import { pageOn } from './s2_page.mjs';
 import { vanThatWaits, WAY } from './s2_road.mjs';
 import { box } from './solid.mjs';
-import { betweenTheRings, twoRings } from './two_rings.mjs';
+import { betweenTheRings, sheetOnRing, twoRings } from './two_rings.mjs';
 
 const TURN = 2 * Math.PI;
 export function deskPlan(s) {
@@ -131,12 +131,14 @@ const towerParts = (t, q, high) => [
 const ROWS = 14;
 const COLUMNS = 6;
 const LIT = Array.from({ length: ROWS * COLUMNS }, (_, i) => ((i * 7919 + 13) % 101) / 101); // which of its windows are lit, always the same ones
-/** Light that falls through between the sheets: the lit windows. Returns [four points as above, how bright, number] each. Around the place where you stand they are dark */
-const windowsOf = (high) => LIT.flatMap((own, i) => {
+/** When the pile has grown past a row of windows whose upper edge is `up` centimetres high */
+const passes = (up, q) => FALLS(q)[Math.ceil((up + 0.8) / PACKET) - 1]?.at ?? Infinity;
+/** Light that falls through between the sheets: the lit windows, a row comes on softly once the shadow has reached it. Returns [four points as above, how bright, number] each. Around the place where you stand they are dark */
+const windowsOf = (t, q) => LIT.flatMap((own, i) => {
   if (own > 0.72) return [];
   const [row, column] = [Math.floor(i / COLUMNS), i % COLUMNS];
   const [low, up] = [2.2 + 2.2 * row, 3.5 + 2.2 * row];
-  const there = smooth(up + 0.8, up + 2.4, high);
+  const there = smooth(0.04, 0.36, t - passes(up, q));
   if (there <= 0) return [];
   const [a, b] = [0.2, 0.8].map((u) => PILE.wide * ((column + u + 0.35) / (COLUMNS + 0.7) - 0.5));
   const [out, side] = falls((low + up) / 2, (a + b) / 2);
@@ -255,7 +257,7 @@ export function deskPicture(ctx, t, s, { shadow = 1, shaded = shadow, lamp = 1, 
     const put = ([up, side, from]) => see(onWood(...falls(up, side, from))).slice(0, 2);
     for (const { low, landed } of list) if (!landed && low < 46) form(ctx, [[low, -7.5, -20], [low, 7.5, -20], [low, 7.5, 0], [low, -7.5, 0]].map(put), rgba('#17144a', 0.2 * light * shadow * smooth(46, 34, low))); // paper in the air has its shadow too, it comes from far away
     form(ctx, (c) => { for (const part of towerParts(t, q, high)) trace(c, part.map(put)); }, rgba('#17144a', 0.94 * light * shadow));
-    for (const [points, bright] of windowsOf(high)) form(ctx, points.map(put), rgba(windowTone(bright), bright * light * shadow));
+    for (const [points, bright] of windowsOf(t, q)) form(ctx, points.map(put), rgba(windowTone(bright), bright * light * shadow));
   }
   if (under) under(ctx); // the shadow that begins to stand up still lies below you and the pile
   if (you > 0) {
@@ -319,13 +321,15 @@ export const roadIsADesk = {
 /** How far the camera has come up between the two: it waits below, and with "the wait that protects" it rises */
 const riseAt = (t, q) => 0.06 * lin(q.b, q.wait, t) * (1 - smooth(q.wait - 0.1, q.like, t)) + smooth(q.wait - 0.25, q.signature - 0.05, t);
 export const ringsLens = (t, q) => betweenTheRings(Math.min(1, riseAt(t, q)), { drift: 0.2 * Math.sin(0.4 * (t - q.b)) });
-/** sheet 0..1 = the paper on the right ring, word 0..1 = what is written over them, lit = light of both rings */
-export function ringsPicture(ctx, t, s, { sheet = 1, word = 1, lit = 1 } = {}) {
+/** Where the paper on the right ring is on the screen, as point(u, v). off 0..1 = how far it has slid over the edge */
+export const ringsSheet = (t, s, off) => sheetOnRing(ringsLens(t, deskPlan(s)), t, { off });
+/** sheet 0..1 = the paper on the right ring, off = how far it has slid over the edge, word 0..1 = what is written over them, lit = light of both rings */
+export function ringsPicture(ctx, t, s, { sheet = 1, off = 0, word = 1, lit = 1 } = {}) {
   const q = deskPlan(s);
   const see = ringsLens(t, q);
   night(ctx, see, t);
   landBelow(ctx, above(see), t);
-  twoRings(ctx, see, t, { lit: [lit, lit], there: [1, sheet], nod: -0.1 + 0.08 * Math.sin(0.8 * t), note: smooth(q.like, q.like + 0.5, t) * (0.5 + 0.5 * Math.sin(2.2 * t)) });
+  twoRings(ctx, see, t, { lit: [lit, lit], there: [1, sheet], off, nod: -0.1 + 0.08 * Math.sin(0.8 * t), note: smooth(q.like, q.like + 0.5, t) * (0.5 + 0.5 * Math.sin(2.2 * t)) });
   if (word <= 0) return;
   ctx.save();
   ctx.globalAlpha *= word;
@@ -370,7 +374,7 @@ export const shadowIsTheNight = {
         shadow: 0, shaded: 1, lamp: 1 - smooth(0.26, 0.5, u),
         under: over < 1 && ((c) => {
           tower(c, 0.94);
-          for (const [corners, bright] of windowsOf(high)) form(c, corners.map(point), rgba(windowTone(bright), bright));
+          for (const [corners, bright] of windowsOf(t, q)) form(c, corners.map(point), rgba(windowTone(bright), bright));
         }),
       });
       ctx.restore();
@@ -383,7 +387,7 @@ export const shadowIsTheNight = {
     twoRings(ctx, lens, t, { lit: [smooth(0.64, 0.96, u), smooth(0.64, 0.96, u)], a: smooth(0.6, 0.78, u) });
     // every window drifts to a star of its own
     const stars = starsSeen(lens);
-    for (const [corners, bright, i] of windowsOf(high)) {
+    for (const [corners, bright, i] of windowsOf(t, q)) {
       const late = 0.14 * LIT[(i * 13) % LIT.length];
       const drift = smooth(0.4 + late, 0.84 + late, u);
       const quad = corners.map(point);

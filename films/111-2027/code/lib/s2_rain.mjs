@@ -335,7 +335,7 @@ function drawGood(c, t, g, part) {
   const shoulder = [4, 15];
   const near = Math.round(12 * g.open) / 12;
   const look = { ...WATCHER, coat: [mixHex(COAT, '#c08c92', near), mixHex(LIT, '#ffe4b2', near), mixHex(SHADED, '#6a3f78', near)], skin: WATCHER.skin.map((tone, i) => mixHex(tone, ['#dd7f35', '#ffc777', '#7c3526'][i], 0.72 * near)) };
-  const how = { wide: [mix(36, 24, g.up), mix(34, 24, g.up), mix(25, 25, g.up)], sun: [mix(-0.5, -0.8, g.open), mix(-0.86, -0.6, g.open)] };
+  const how = { wide: [mix(36, 24, g.up), mix(34, 24, g.up), mix(25, 25, g.up)], sun: [-0.4, -0.92] }; // the light stays on the same side of the sleeve, else it would jump over in the middle of the move
   if (part === 'upper') return herArm(c, shoulder, g.elbow, g.palm, g.size, g.how, { ...how, part });
   if (part === 'behind') return herArm(c, shoulder, g.elbow, g.palm, g.size, { ...g.how, only: 'behind' }, { ...how, look, part: 'below' });
   herArm(c, shoulder, g.elbow, g.palm, g.size, g.how, { ...how, look, part: 'front' });

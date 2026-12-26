@@ -12,7 +12,7 @@ const TURN = 2 * Math.PI;
 export function roadPlan(s) {
   const row = timesOf(s, '2.37', '2.38');
   const dead = row.w('dead');
-  return { a: row.a, b: row.b, dead, time: row.w('time'), patient: row.w('patient'), treated: row.w('treated'), nothing: row.w('nothing'), tested: row.w('tested'), wave: [dead + 0.1, dead + 1.15] };
+  return { a: row.a, b: row.b, dead, time: row.w('time'), patient: row.w('patient'), treated: row.w('treated'), nothing: row.w('nothing'), tested: row.w('tested'), wave: [dead + 0.2, dead + 1.2] };
 }
 
 // ── the way ──
@@ -52,19 +52,12 @@ function layRoad(c, list, { body, side, lit, edge, dash, last = PARTS }) {
   form(c, (q) => { for (let i = 5; i + 5 <= last; i += 10) trace(q, strip(list, i, i + 5, 0.475, 0.525)); }, rgba(dash, 0.95));
 }
 const ALIVE_ROAD = { body: '#43318f', side: '#15123f', lit: '#8a6ae0', edge: '#f3efe2', dash: '#ffe3a8' };
-/** The road painted once: alive with the light of its lamps on it, or dead with cracks, weeds and dust */
+/** The road painted once: alive, or dead with cracks, weeds and dust. The light of its lamps comes later, see pools() */
 const roadPainting = (dead) => art(`road ${dead ? 'dead' : 'alive'}`, W + 120, H + 120, (c) => {
   c.translate(60, 60);
   const list = EDGES();
   if (!dead) {
     layRoad(c, list, ALIVE_ROAD);
-    c.save();
-    c.beginPath();
-    trace(c, strip(list, 0, PARTS));
-    c.clip();
-    // each lamp throws its light on the far half of the road
-    for (let i = 5; i < PARTS; i += 10) form(c, null, null, orb(mix(list[i].far[0], list[i].p[0], 0.1), mix(list[i].far[1], list[i].p[1], 0.1), 0.62 * list[i].half + 14, '#ffb03e', 0.85));
-    c.restore();
     return;
   }
   layRoad(c, list, { body: '#a5a2b8', side: '#4a4769', lit: '#d3d0de', edge: '#e2dfe9', dash: '#cbc8d8' });
@@ -247,27 +240,50 @@ function posts(ctx, grown) {
     ctx.drawImage(lampPost(), x - 0.24 * high, y - 1.14 * high * up, 0.6 * high, 1.2 * high * up);
   }
 }
-function lampLight(ctx, t, q, grown) {
+/** The lamps themselves. burns(i) 0..1 = how bright each one is */
+function lampLight(ctx, t, grown, burns) {
   const list = EDGES();
+  const headOf = (i) => {
+    const e = list[i];
+    const high = 0.62 * wideAt(e.p[1]) + 14;
+    return { high, x: e.far[0] + 5 * e.n[0] + 0.17 * high, foot: e.far[1] + 5 * e.n[1], up: high * grown(i) };
+  };
+  const whole = ctx.globalAlpha;
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   for (const i of LAMPS) {
-    const lit = (1 - greyAt(i, t, q)) * smooth(0.6, 1, grown(i));
+    const lit = burns(i);
     if (lit <= 0) continue;
-    const e = list[i];
-    const high = 0.62 * wideAt(e.p[1]) + 14;
-    const [x, y] = [e.far[0] + 5 * e.n[0] + 0.17 * high, e.far[1] + 5 * e.n[1] - 0.93 * high];
+    const { high, x, foot, up } = headOf(i);
     const r = 1.05 * high * (0.97 + 0.03 * Math.sin(2.3 * t + i));
-    ctx.globalAlpha = lit;
-    ctx.drawImage(glowSprite(), x - r, y - r, 2 * r, 2 * r);
+    ctx.globalAlpha = whole * lit;
+    ctx.drawImage(glowSprite(), x - r, foot - 0.93 * up - r, 2 * r, 2 * r);
   }
   ctx.restore();
   for (const i of LAMPS) {
-    const lit = 1 - greyAt(i, t, q);
-    const e = list[i];
-    const high = 0.62 * wideAt(e.p[1]) + 14;
-    if (grown(i) > 0.9 && lit > 0) form(ctx, (c) => c.ellipse(e.far[0] + 5 * e.n[0] + 0.17 * high, e.far[1] + 5 * e.n[1] - 0.955 * high, 0.075 * high, 0.05 * high, 0, 0, TURN), rgba('#fff3cc', lit));
+    const lit = burns(i);
+    const { high, x, foot, up } = headOf(i);
+    if (lit > 0) form(ctx, (c) => c.ellipse(x, foot - 0.955 * up, 0.075 * high, 0.05 * high, 0, 0, TURN), rgba('#fff3cc', lit));
   }
+}
+const poolSprite = () => art('light of a street lamp on the road', 160, 160, (c) => form(c, (q) => q.rect(0, 0, 160, 160), null, orb(80, 80, 78, '#ffb03e', 0.85)));
+/** The light that each lamp throws on the far half of the road. burns(i) 0..1 = how bright it is */
+function pools(ctx, burns) {
+  const list = EDGES();
+  const whole = ctx.globalAlpha;
+  ctx.save();
+  ctx.beginPath();
+  trace(ctx, strip(list, 0, PARTS));
+  ctx.clip();
+  for (const i of LAMPS) {
+    const lit = burns(i);
+    if (lit <= 0) continue;
+    const { far, p, half } = list[i];
+    const r = (0.62 * half + 14) * (80 / 78);
+    ctx.globalAlpha = whole * lit;
+    ctx.drawImage(poolSprite(), mix(far[0], p[0], 0.1) - r, mix(far[1], p[1], 0.1) - r, 2 * r, 2 * r);
+  }
+  ctx.restore();
 }
 
 const VAN = { w: 156, h: 112 };
@@ -522,16 +538,16 @@ function greyMask(t, q) {
   return picture;
 }
 /**
- * The whole picture. road 0..1 = the painted road (the passage brings its own), line = the points the vans drive on, grown(i) = the lamps, at = where the board stands,
- * film(ctx), rolled, frame as in board(), stands as in legs() · over(ctx) = something that lies on the land before the vans come
+ * The whole picture. road = whether the painted road lies there already (the passage brings its own), line = the points the vans drive on, grown(i) = how far the lamps have come out of the ground,
+ * burns(i) = how bright they are, at = where the board stands, film(ctx), rolled, frame as in board(), stands as in legs() · over(ctx) = something that lies on the land before the vans come
  */
-function countryside(ctx, t, q, { road = 1, line: points = WAY, grown = () => 1, at = BOARD, film = null, rolled = 1, stands = 1, frame = 1, over = null } = {}) {
+function countryside(ctx, t, q, { road = true, line: points = WAY, grown = () => 1, burns = () => 1, at = BOARD, film = null, rolled = 1, stands = 1, frame = 1, over = null } = {}) {
   ctx.drawImage(land(), -60, -60);
   const list = EDGES();
   const now = front(t, q);
-  if (road > 0) {
+  const lit = (i) => burns(i) * (1 - greyAt(i, t, q));
+  if (road) {
     ctx.save();
-    ctx.globalAlpha *= road;
     ctx.drawImage(roadPainting(false), -60, -60);
     if (now > DEAD) {
       ctx.beginPath();
@@ -541,6 +557,7 @@ function countryside(ctx, t, q, { road = 1, line: points = WAY, grown = () => 1,
     }
     ctx.restore();
   }
+  if (!over) pools(ctx, lit);
   trees(ctx, t);
   ctx.drawImage(lab(), 30, 340, 172, 154);
   ctx.drawImage(yourHouse(), 1722, 296, 176, 176);
@@ -553,22 +570,26 @@ function countryside(ctx, t, q, { road = 1, line: points = WAY, grown = () => 1,
   const lights = [];
   couch(ctx, 806, 716, 1.02, 1 - smooth(q.patient + 0.06, q.treated + 0.02, t));
   microscope(ctx, 1130, 724, 0.92, lin(q.nothing - 0.3, q.nothing + 0.72, t));
-  over?.(ctx);
+  if (over) {
+    over(ctx);
+    pools(ctx, lit);
+  }
   board(ctx, at, { film, rolled, frame });
   vans(ctx, t, q, points, lights);
   // the colours go out of the valley, and with them the light
   if (now > DEAD) {
     const mask = greyMask(t, q);
+    const gone = smooth(0, 0.24, lin(...q.wave, t)); // left of the road's grey part the fields lose their colour little by little
     ctx.save();
     ctx.globalCompositeOperation = 'saturation';
-    ctx.globalAlpha = 0.9;
+    ctx.globalAlpha = 0.9 * gone;
     ctx.drawImage(mask, -60, -60);
     ctx.globalCompositeOperation = 'source-over'; // and it looks dusty
-    ctx.globalAlpha = 0.16;
+    ctx.globalAlpha = 0.16 * gone;
     ctx.drawImage(mask, -60, -60);
     ctx.restore();
   }
-  lampLight(ctx, t, q, grown);
+  lampLight(ctx, t, grown, lit);
   for (const { x, y, angle, wide, a } of lights) {
     halo(ctx, x, y, 0.42 * wide, '#ffd28a', 0.9 * a, { grain: 0.05 });
     halo(ctx, x + 0.75 * wide * Math.cos(angle), y + 0.75 * wide * Math.sin(angle) + 0.1 * wide, 0.8 * wide, '#ffc060', 0.4 * a, { flat: 0.4, rot: angle, grain: 0.1 });
@@ -642,19 +663,21 @@ export const frameIsARoad = {
     const open = lin(0.36, 0.94, u);
     const points = wire(frameLine(at, 54), open);
     const wide = ([, y]) => mix(92, wideAt(y), smooth(0.4, 1, open));
-    const painted = smooth(0.9, 0.99, u);
     const seconds = q.a - 0.9 + 1.3 * u;
+    const later = (i, from, long) => smooth(0, 1, clamp((u - from - 0.06 * Math.abs(i - 200) / 200) / long)); // the middle of the road lies there first
     countryside(ctx, t, q, {
-      road: painted, line: points, at, film: clip, rolled: lin(q.dead - 0.27, q.dead + 0.2, seconds), frame: smooth(0.3, 0.5, u), stands: smooth(0.42, 0.72, u),
-      grown: (i) => smooth(0, 1, clamp((u - 0.74 - 0.12 * Math.abs(i - 200) / 200) / 0.12)),
-      over: painted < 1 ? (c) => {
+      road: open >= 1, line: points, at, film: clip, rolled: lin(q.dead - 0.27, q.dead + 0.2, seconds), frame: smooth(0.3, 0.5, u), stands: smooth(0.42, 0.72, u),
+      grown: (i) => later(i, 0.68, 0.26),
+      burns: (i) => later(i, 0.76, 0.18),
+      over: (c) => { // once it lies there, it is exactly the painted road below it
         const list = edges(points, wide);
+        const floats = 1 - smooth(0.5, 1, open);
         c.save();
-        c.globalAlpha *= 1 - smooth(0.95, 1, u);
-        for (let i = 0; i < 4; i++) form(c, (z) => trace(z, strip(list, 0, PARTS).map(([x, y]) => [x + 3 + 5 * i, y + 12 + 9 * i])), rgba('#070a2c', 0.12));
+        c.globalAlpha *= 1 - smooth(0.94, 1, u);
+        if (floats > 0) for (let i = 0; i < 4; i++) form(c, (z) => trace(z, strip(list, 0, PARTS).map(([x, y]) => [x + (3 + 5 * i) * floats, y + 9 + (3 + 9 * i) * floats])), rgba('#070a2c', 0.12));
         layRoad(c, list, ALIVE_ROAD);
         c.restore();
-      } : null,
+      },
     });
     foreground(ctx, t, smooth(0.12, 0.66, u));
   },

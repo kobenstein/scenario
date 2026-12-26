@@ -8,7 +8,7 @@ import { eye } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { plane } from './plane.mjs';
 import { circling, flightAngle, skyRing } from './ring.mjs';
-import { ringsPicture } from './s2_desk.mjs';
+import { ringsPicture, ringsSheet } from './s2_desk.mjs';
 import { DOWN, HIGH, landBeside, LAST, lastPlane, night, rolls } from './s2_outside.mjs';
 import { between, pageInTheAir, pageOn } from './s2_page.mjs';
 import { hold, SOCKET, socketPlan } from './s2_socket.mjs';
@@ -79,11 +79,11 @@ export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
     skyRing(ctx, see, { ...ring, lit: 0.75, a: left });
     circling(ctx, see, { ...ring, angle: flightAngle(k, t), size: 0.85, tail: 0.4, a: 1 - smooth(q.lands[i] - 1.15, q.lands[i] - 0.9, t) });
   }
-  // from afar its ring is as tall as a wall, so that we can see it. Beside the plane it is a flat band of light below us
+  // from afar its ring is as tall as a wall, so that we can see it. Nearer it gets flat, and once we are beside the plane it goes out: half of it lies behind the lens then
   const [x, y] = see(LAST.at);
   const alone = smooth(q.silent, q.silent + 0.8, t) * (1 - smooth(q.go, q.go + 0.5, t));
   if (alone > 0) halo(ctx, x, y, 560, '#2f8fc4', 0.42 * alone, { flat: 0.34, grain: 0.12 });
-  skyRing(ctx, see, { at: LAST.at, r: LAST.r, w: LAST.w, tall: LAST.tall * (1 - smooth(0.2, 0.62, beside)), lit: 1 });
+  skyRing(ctx, see, { at: LAST.at, r: LAST.r, w: LAST.w, tall: LAST.tall * (1 - smooth(0.2, 0.62, beside)), lit: 1, a: 1 - smooth(0.62, 0.9, beside) });
   const { where } = lastPlane(t, q.noon);
   plane(ctx, see, where, { t, lit: 1, bright: 0.45 * (1 - smooth(0.7, 1, beside)) });
   const night2 = Math.round(16 * smooth(0.86, 1, beside)) / 16; // beside it the night lies on its skin, only the hold shines
@@ -260,7 +260,7 @@ function holdingArm(ctx, t, q) {
   const elbow = [at[0] - 400 * Math.cos(0.98), at[1] + 400 * Math.sin(0.98)];
   const shoulder = [elbow[0] - 170 * Math.cos(1.1), elbow[1] + 170 * Math.sin(1.1)];
   form(ctx, limb([[palm[0] - 34, palm[1] - 60], [palm[0] - 62, palm[1] + 60], [palm[0] - 190, palm[1] + 260], [palm[0] - 460, palm[1] + 680]], [70, 78, 92, 150], 24), rgba('#2a1650', 0.36));
-  scaled(ctx, 0, 0, unit, (c) => fullArm(c, LOOK.yellow, shoulder, at, how, { elbow, wide: [104, 84, 33], sun: [0.75, -0.6], shine: 0.95, rim: 0.3, shade: 0.75 }));
+  scaled(ctx, 0, 0, unit, (c) => fullArm(c, LOOK.yellow, shoulder, at, how, { elbow, wide: [104, 84, 33], sun: [0.95, -0.3], shine: 0.95, rim: 0.25, shade: 0.75 }));
 }
 
 /** A signed page on its way out of the window, down to the place where a plane touches the ground */
@@ -369,10 +369,12 @@ export const downToYourDesk = {
     const q = signPlan(s);
     const way = 1140 + ROOF;
     const sunk = way * s2(lin(0.19, 0.95, u));
+    const off = lin(0, 0.16, u) ** 1.7; // first it slides over the edge of its ring
+    const mine = smooth(0, 0.1, u); // the page we follow lies exactly over the one on the ring, only its print is that of your papers
     if (sunk < 1140) {
       ctx.save();
       ctx.translate(0, -sunk);
-      ringsPicture(ctx, t, s, { sheet: 1 - smooth(0.02, 0.12, u) });
+      ringsPicture(ctx, t, s, { sheet: mine < 1 ? 1 : 0, off });
       ctx.restore();
     }
     const y = 1140 - sunk;
@@ -386,30 +388,34 @@ export const downToYourDesk = {
       ctx.restore();
     };
     if (y < H + 60) inHere(() => signPicture(ctx, t, s, { first: false }));
-    // the sheet: from the ring into the night, behind your roof, small beyond the glass, and in again
+    // the sheet: over the edge of its ring into the night, behind your roof, small beyond the glass, and in again
     const lies = paperAt(0, highOf(COUNT));
-    const way2 = lin(0.02, 0.93, u);
-    const stops = [[0, [1330, 760, 226]], [0.2, [1270, 690, 200]], [0.45, [1010, 560, 128]], [0.66, [830, 330, 92]], [0.84, [900, 470, 220]], [1, [960, 742, 430]]];
-    const n = Math.max(1, stops.findIndex(([at]) => at >= way2));
+    const way2 = lin(0.15, 0.93, u);
+    const hangs = ringsSheet(t, s, off);
+    const [hx, hy] = hangs(0.5, 0.5);
+    const stops = [[-0.12, [hx + 8, hy - 96, 226]], [0, [hx, hy, 226]], [0.14, [1352, 838, 212]], [0.3, [1190, 716, 176]], [0.47, [990, 540, 124]], [0.66, [830, 330, 92]], [0.84, [900, 470, 220]], [1, [960, 742, 430]]];
+    const n = Math.max(2, stops.findIndex(([at]) => at >= way2));
     const [[t0, a], [t1, b]] = [stops[n - 1], stops[n]];
-    const [p, z] = [stops[Math.max(0, n - 2)][1], stops[Math.min(stops.length - 1, n + 1)][1]];
+    const [p, z] = [stops[n - 2][1], stops[Math.min(stops.length - 1, n + 1)][1]];
     const e = (way2 - t0) / (t1 - t0);
     const [x, yy, wide] = [0, 1, 2].map((axis) => 0.5 * (2 * a[axis] + (b[axis] - p[axis]) * e + (2 * p[axis] - 5 * a[axis] + 4 * b[axis] - z[axis]) * e * e + (3 * a[axis] - p[axis] - 3 * b[axis] + z[axis]) * e ** 3));
-    const air = pageInTheAir({ x, y: yy, wide, spin: 0.14 - 0.5 * Math.sin(Math.PI * way2) + 0.2 * Math.sin(2 * TURN * way2) * (1 - way2), tilt: mix(0.2, 0.98, smooth(0.3, 0.95, way2)), roll: 0.7 * Math.sin(TURN * 1.2 * way2) * (1 - way2), bend: 0.8 * Math.sin(TURN * 1.1 * way2 + 0.3) * (1 - way2) });
-    const point = way2 > 0.78 ? between(air, lies, smooth(0.78, 1, way2)) : air;
+    const air = pageInTheAir({ x, y: yy, wide, spin: 0.19 - 0.52 * Math.sin(Math.PI * way2) + 0.2 * Math.sin(2 * TURN * way2) * (1 - way2), tilt: mix(0.2, 0.98, smooth(0.3, 0.95, way2)), roll: 0.7 * Math.sin(TURN * 1.2 * way2) * (1 - way2), bend: 0.8 * Math.sin(TURN * 1.1 * way2) * (1 - way2) });
+    const leaves = (a, b) => { const [px, py] = hangs(a, b); return [px + x - hx, py + yy - hy]; }; // still bent as it hung there
+    const point = way2 > 0.78 ? between(air, lies, smooth(0.78, 1, way2)) : between(leaves, air, smooth(0, 0.3, way2));
     const sheet = () => {
       ctx.save();
-      ctx.globalAlpha *= smooth(0.02, 0.1, u);
+      ctx.globalAlpha *= mine;
       const lands = smooth(0.8, 1, way2);
+      const free = smooth(0.05, 0.4, way2); // on its ring its foot is in the dark, later its head
       // it carries its other sheets with it, on the pile we see their edge
       const under = paperAt(0, highOf(COUNT - 1));
       if (lands > 0) paperEdge(ctx, point, (a, b) => { const [p0, p1, p2] = [point(a, b), lies(a, b), under(a, b)]; return [0, 1].map((n) => p0[n] + (p2[n] - p1[n]) * lands); }, 0, lands);
-      pageOn(ctx, point, { seed: 0, steps: 14, light: (v) => mix(0.1, 0.12, lands) - mix(0.3, 0.34, lands) * (1 - v) });
+      pageOn(ctx, point, { seed: 0, steps: 18, light: (v) => mix(0.1 - 0.38 * v, mix(0.1, 0.12, lands) - mix(0.3, 0.34, lands) * (1 - v), free) });
       if (work(t, q).now === 0) ink(ctx, point, work(t, q).w); // you begin to sign as soon as it lies there
       ctx.restore();
     };
-    const outdoors = way2 < 0.66;
-    if (outdoors) { // we only see it above the roof and through the window
+    const outdoors = way2 < 0.76;
+    if (outdoors) { // we only see it above the roof, and then below it through the window
       ctx.save();
       ctx.beginPath();
       ctx.rect(-60, -60, W + 120, y + 60 + 40);

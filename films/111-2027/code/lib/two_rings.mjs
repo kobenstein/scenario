@@ -170,36 +170,43 @@ export function watcher(ctx, x, y, h, t, { nod = -0.15, note = 0, l = 0.35, r = 
 
 // ── the sheet ──
 const PAGE = { wide: 1.12, top: 0.6, long: 1.62, bend: 0.1 };
-/** A place on the sheet that hangs over the edge: u −0.5 … 0.5 across, s = metres from the end that lies on the band. swing = how much the air moves the other end */
-function onSheet(see, middle, angle, t, { size, swing }) {
-  const { wide, top, long, bend } = PAGE;
+/** A place on the sheet that hangs over the edge: u −0.5 … 0.5 across, s = metres from the end that lies on the band. swing = how much the air moves the other end, off 0..1 = how far it has slid over the edge (1 = nothing of it lies on the band any more) */
+function onSheet(see, middle, angle, t, { size, swing, off = 0 }) {
+  const { wide, long, bend } = PAGE;
+  const lying = PAGE.top * (1 - off);
   const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
   return (u, s) => {
-    const over = Math.max(0, s - top);
+    const over = Math.max(0, s - lying);
     const turned = Math.min(Math.PI / 2, over / bend);
-    const loose = clamp(over / (long - top)) ** 1.6;
-    const out = Math.min(0, s - top) + bend * Math.sin(turned) + swing * loose * (0.07 + 0.06 * Math.sin(1.7 * t + 1.4 * u) + 0.03 * Math.sin(2.9 * t - 2.2 * u));
+    const loose = clamp(over / (long - lying)) ** 1.6;
+    const out = Math.min(0, s - lying) + bend * Math.sin(turned) + swing * loose * (0.07 + 0.06 * Math.sin(1.7 * t + 1.4 * u) + 0.03 * Math.sin(2.9 * t - 2.2 * u));
     const height = 0.02 - bend * (1 - Math.cos(turned)) - Math.max(0, over - (bend * Math.PI) / 2);
     const across = u * wide;
     return see([middle[0] + size * ((TWO.r + out) * cos - across * sin), middle[1] + size * (TWO.tall / 2 + height), middle[2] + size * ((TWO.r + out) * sin + across * cos)]);
   };
 }
+/** The surface of the sheet on the right ring, for a picture in which it leaves: returns point(u, v) → [x, y] on the screen, u 0..1 across, v 0..1 from the end on the band to the foot. Same options as twoRings() */
+export function sheetOnRing(see, t, { at = [0, 0, 0], size = 1, apart = TWO.apart, swing = 1, off = 0 } = {}) {
+  const point = onSheet(see, middles({ at, apart, size })[1], DRAPED, t, { size, swing, off });
+  return (u, v) => point(u - 0.5, v * PAGE.long).slice(0, 2);
+}
 
 /** The sheet over the edge of the right ring: a printed page, and at its foot an empty line to sign on. part 'top' = what lies on the band, 'front' = what hangs down */
-function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1 }) {
+function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1, off = 0 }) {
   const { top, long } = PAGE;
-  const point = onSheet(see, middle, DRAPED, t, { size, swing });
+  const lying = top * (1 - off);
+  const point = onSheet(see, middle, DRAPED, t, { size, swing, off });
   const patch = (u0, u1, s0, s1, steps = 1) => {
     const down = Array.from({ length: steps + 1 }, (_, i) => mix(s0, s1, i / steps));
     return [...down.map((s) => point(u0, s)), ...down.toReversed().map((s) => point(u1, s))];
   };
-  const [upper, edge, foot] = [point(0, 0), point(0, top + 0.1), point(0, long)];
+  const [upper, edge, foot] = [point(0, 0), point(0, lying + 0.1), point(0, long)];
   if (Math.min(upper[3], edge[3], foot[3]) < 0.5) return;
   if (part === 'top') {
-    form(ctx, patch(-0.5, 0.5, 0, top + 0.06, 6), '#fbf6e6', sh(upper[0], upper[1], mix(upper[0], edge[0], 0.8), mix(upper[1], edge[1], 0.8), '#b9b2da', 0.6));
+    if (lying > 0.01) form(ctx, patch(-0.5, 0.5, 0, lying + 0.06, 6), '#fbf6e6', sh(upper[0], upper[1], mix(upper[0], edge[0], 0.8), mix(upper[1], edge[1], 0.8), '#b9b2da', 0.6));
     return;
   }
-  form(ctx, patch(-0.5, 0.5, top, long, 20), '#f7f1de', // bright where it bends, darker where it hangs
+  form(ctx, patch(-0.5, 0.5, lying, long, 20), '#f7f1de', // bright where it bends, darker where it hangs
     sh(foot[0], foot[1], mix(foot[0], edge[0], 0.9), mix(foot[1], edge[1], 0.9), '#a39cc9', 0.75),
     lit > 0 && sh(foot[0], foot[1] + 6, mix(foot[0], edge[0], 0.24), mix(foot[1], edge[1], 0.24), P.c1, 0.35 * lit));
   const print = (u0, u1, s0, s1, tone, a) => form(ctx, patch(u0, u1, s0, s1), rgba(tone, a));
@@ -216,8 +223,9 @@ function sheet(ctx, see, middle, t, { part, size = 1, swing = 1, lit = 1 }) {
  * lit = [left, right] 0..1 · tone = 'cyan' | 'gold' · a = everything together
  * there = [woman, sheet] 0..1 = how much of them can be seen. Straight from below both are hidden behind the light in any case, they come out as the camera rises · nod, note = see watcher()
  * turn = angle of the gleam that runs round both rings at the same time (default: it runs with t), null = none · swing = how much the air moves the sheet
+ * off 0..1 = how far the sheet has slid over the edge of its ring, 1 = it lets go. sheetOnRing() says where it is then
  */
-export function twoRings(ctx, see, t, { at = [0, 0, 0], size = 1, apart = TWO.apart, lit = [1, 1], tone = 'cyan', there = [1, 1], nod = -0.15, note = 0, turn = -0.9 * t, swing = 1, a = 1 } = {}) {
+export function twoRings(ctx, see, t, { at = [0, 0, 0], size = 1, apart = TWO.apart, lit = [1, 1], tone = 'cyan', there = [1, 1], nod = -0.15, note = 0, turn = -0.9 * t, swing = 1, off = 0, a = 1 } = {}) {
   if (a <= 0) return;
   const both = middles({ at, apart, size });
   const over = see.at[1] - (at[1] + (TWO.tall / 2) * size);
@@ -235,7 +243,7 @@ export function twoRings(ctx, see, t, { at = [0, 0, 0], size = 1, apart = TWO.ap
     if (above) form(ctx, piece(see, both[0], TWO.r - 0.12, TWO.r - 0.72, SEAT - 0.03, SEAT + 0.13, TWO.tall / 2, size), rgba(P.c4, 0.35 * lin(0, 1.2, over))); // she stands in her own light
     upright(ctx, see, upon(both[0], TWO.r - TWO.w / 2, SEAT, TWO.tall / 2, size), 1.74 * size, (c) => watcher(c, 0, 0, 1000, t, { nod, note, l: 0.5, r: 1 }));
   });
-  const paper = (part) => shadowed(1, () => sheet(ctx, see, both[1], t, { part, size, swing, lit: lit[1] }));
+  const paper = (part) => shadowed(1, () => sheet(ctx, see, both[1], t, { part, size, swing, lit: lit[1], off }));
   ctx.save();
   ctx.globalAlpha *= a;
   light(ctx, see, both, lit, tone, size);
