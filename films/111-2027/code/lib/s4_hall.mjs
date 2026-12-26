@@ -1,7 +1,7 @@
 // 4.04 and 4.05 · A department in Tokyo at night: more than two hundred desks, and at every one sits a machine. One take from the box for complaints to the shoe rack at the other end.
 // One hall for all of it, in metres: x to the right, y up, z along the hall. The box stands at (0, 0), the first row of desks behind it, the left side is glass.
 import {
-  art, canvas, circlePts, clamp, form, freeze, glide, H, halo, limb, lin, memo, mix, mixHex, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
+  art, canvas, circlePts, clamp, form, freeze, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
@@ -208,8 +208,15 @@ function tableRow(ctx, see, t, row, on) {
 
 // ── the shoe rack at the entrance ──
 const RACK = { wide: 3.9, high: 1.56, deep: 0.36, z: 32.4, across: 8, up: 4, from: 0.16 };
-const PEOPLE = { text: '0 PEOPLE', size: 66, sp: 1.5 }; // in cm
-/** on 0..1 = the lamp above it, zero 0..1 = the line of letters that stands on it */
+const SPOT = [0.85, 2.7, 29.1]; // the lamp in front of it: x, y, z
+const PEOPLE = { text: '0 PEOPLE', style: { size: 66, font: 'sans', weight: 800, sp: 1.5 }, front: 0.4, rear: 0.19 }; // in cm · front, rear of the thick letters in metres before the back of the rack
+/** The letters of that line one by one: [letter, where its middle stands, in metres] */
+const lettersOnRack = (ctx) => memo('letters on the shoe rack', () => {
+  const { text, style } = PEOPLE;
+  const all = widthOf(ctx, text, style) - style.sp;
+  return [...text].map((letter, i) => [letter, (widthOf(ctx, text.slice(0, i), style) + (widthOf(ctx, letter, style) - style.sp - all) / 2) / 100]).filter(([letter]) => letter !== ' ');
+});
+/** on 0..1 = the lamp in front of it, zero 0..1 = the line of letters that stands on it, mirror = its reflection in the floor */
 function rack(ctx, see, t, { on, zero, mirror = false }) {
   const { wide, high, deep, z, across, up, from } = RACK;
   const to = ([out, y, right]) => see([right, mirror ? -y : y, z - out]);
@@ -217,62 +224,70 @@ function rack(ctx, see, t, { on, zero, mirror = false }) {
   const wood = (dark, lit) => mixHex(dark, lit, on);
   const [px, py, k] = to([deep, high * 0.6, 0]);
   if (k < 24) return;
-  if (!mirror) halo(ctx, px, py, 4.6 * k, '#ff9f55', 0.62 * on, { flat: 0.7, grain: 0.35 });
+  if (!mirror) halo(ctx, px, py, 4.6 * k, '#ff9f55', 0.62 * on, { flat: 0.7, grain: 0.18 });
   const half = wide / 2;
-  box(ctx, to, lens, [[0, deep], [0, high], [-half, half]], { out: [wood('#141648', '#8a4f38')], left: wood('#101242', '#5a3038'), right: wood('#101242', '#5a3038') });
+  const [lx, ly] = to([deep, 1.4, SPOT[0]]);
+  const across1 = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const face = (points, colour, ...steps) => { const q = points.map(to); form(ctx, q, colour, ...steps.map((step) => step(q))); };
+  const down = (colour, alpha) => (q) => sh(...across1(q[0], q[1]), ...across1(q[2], q[3]), colour, alpha); // a shadow from its upper edge
+  box(ctx, to, lens, [[0, deep], [0, high], [-half, half]], { out: [wood('#141648', '#7c4536'), () => orb(lx, ly, 2.1 * k, '#e8a266', 0.9 * on)], left: [wood('#101242', '#4b2739'), down(wood('#0c0e38', '#2a1534'), 0.7)], right: wood('#101242', '#5a3038') });
   const [cw, ch, board] = [(wide - 0.06) / across, (high - from - 0.05) / up, 0.028];
-  for (let row = 0; row < up; row++) for (let column = 0; column < across; column++) { // empty, every one of them
+  const [f, g] = [deep, 0.03]; // the front and the back of a compartment
+  const reach = z - SPOT[2];
+  /** Where the shadow of an edge at the front falls on the back */
+  const behind = (value, lamp) => lamp + ((value - lamp) * (reach - g)) / (reach - f);
+  for (let row = 0; row < up; row++) for (let column = 0; column < across; column++) { // empty, every one of them. The lamp shines in as far as the boards let it
     const [l, r] = [-half + 0.03 + column * cw + board, -half + 0.03 + (column + 1) * cw - board];
     const [b, h] = [from + row * ch + board, from + (row + 1) * ch - board];
-    const [f, g] = [deep, 0.03];
-    const face = (points, colour, ...steps) => { const q = points.map(to); form(ctx, q, colour, ...steps.map((step) => step(q))); };
-    const middle = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const [ll, lr, lh] = [clamp(behind(l, SPOT[0]), l, r), clamp(behind(r, SPOT[0]), l, r), clamp(behind(h, SPOT[1]), b, h)];
     face([[f, h, l], [f, h, r], [f, b, r], [f, b, l]], wood('#0a0b30', '#2a1534'));
-    face([[g, h, l], [g, h, r], [g, b, r], [g, b, l]], wood('#0d0f3a', '#4a2838'), (q) => sh(...middle(q[0], q[1]), ...middle(q[2], q[3]), wood('#080926', '#1c0f2c'), 0.9));
-    face([[g, b, l], [g, b, r], [f, b, r], [f, b, l]], wood('#191b56', '#d08a55'), (q) => sh(...middle(q[0], q[1]), ...middle(q[2], q[3]), wood('#0f113f', '#6a3a3c'), 0.85));
-    if (l > see.at[0]) face([[g, h, l], [f, h, l], [f, b, l], [g, b, l]], wood('#11134a', '#6e3f38'), (q) => sh(...middle(q[0], q[1]), ...middle(q[2], q[3]), wood('#080926', '#2a1534'), 0.8));
-    if (r < see.at[0]) face([[f, h, r], [g, h, r], [g, b, r], [f, b, r]], wood('#11134a', '#6e3f38'), (q) => sh(...middle(q[0], q[1]), ...middle(q[2], q[3]), wood('#080926', '#2a1534'), 0.8));
-    if (!mirror) { // a small sign for a name under every compartment, all of them blank
-      const [x0, y0] = to([deep + 0.004, b - board * 1.7, (l + r) / 2 - 0.05]);
-      form(ctx, (c) => c.rect(x0, y0 - 0.012 * k, 0.1 * k, 0.034 * k), wood('#23276e', '#ffe6bd'));
+    face([[g, b, r], [g, b, l], [g, h, l], [g, h, r]], wood('#0d0f3a', '#371c36'), down(wood('#0d0f3a', '#a8623f'), 0.8 * lin(0, 0.05, lr - ll))); // the lit board shines up at the back
+    if (h > lens[1]) face([[f, h, l], [f, h, r], [g, h, r], [g, h, l]], wood('#0b0c34', '#2f1833'));
+    if (b < lens[1]) {
+      face([[g, b, l], [g, b, r], [f, b, r], [f, b, l]], wood('#15174e', '#5e3340'));
+      if (on > 0) face([[g, b, ll], [g, b, lr], [f, b, r], [f, b, l]], wood('#15174e', '#e6a468'), down(wood('#15174e', '#b26c48'), 0.7));
     }
+    for (const [edge, seen, lit] of [[l, l > lens[2], l < SPOT[0]], [r, r < lens[2], r > SPOT[0]]]) {
+      if (!seen) continue;
+      face([[g, h, edge], [f, h, edge], [f, b, edge], [g, b, edge]], wood('#11134a', '#4b2739'));
+      if (lit && on > 0 && !mirror) face([[g, lh, edge], [f, h, edge], [f, b, edge], [g, b, edge]], wood('#11134a', '#cd8751'), (q) => sh(...across1(q[0], q[3]), ...across1(q[1], q[2]), wood('#11134a', '#8a4c3c'), 0.7));
+    }
+    if (!mirror) face([[f + 0.004, b - board * 0.7, (l + r) / 2 - 0.055], [f + 0.004, b - board * 0.7, (l + r) / 2 + 0.055], [f + 0.004, b - board * 2, (l + r) / 2 + 0.055], [f + 0.004, b - board * 2, (l + r) / 2 - 0.055]], wood('#23276e', '#ffe6bd')); // a small sign for a name under every compartment, all of them blank
   }
-  box(ctx, to, lens, [[-0.02, deep + 0.05], [high, high + 0.06], [-half - 0.05, half + 0.05]], { out: [wood('#1c1f62', '#e0a066'), (q) => sh(q[3][0], q[3][1], q[0][0], q[0][1], wood('#12144a', '#8a4f38'), 0.6)], top: wood('#23276e', '#f2bd84'), bottom: wood('#0d0f3a', '#5a3038') });
+  box(ctx, to, lens, [[-0.02, deep + 0.05], [high, high + 0.06], [-half - 0.05, half + 0.05]], { out: [wood('#1c1f62', '#c98652'), () => orb(lx, ly, 2 * k, '#ffd092', 0.9 * on)], left: wood('#12144a', '#5a3038'), top: wood('#23276e', '#f2bd84'), bottom: wood('#0d0f3a', '#5a3038') });
   if (mirror) return;
-  // a spider has moved in, up on the right
-  const [wl, wt] = [-half + 0.03 + (across - 2) * cw + board, from + up * ch - board];
-  const thread = to([deep * 0.8, wt, wl]);
-  for (let n = 0; n < 5; n++) { const a = (n / 4) * (Math.PI / 2); const [ex, ey] = to([deep * 0.8, wt - 0.17 * Math.sin(a), wl + 0.17 * Math.cos(a)]); form(ctx, limb([[thread[0], thread[1]], [ex, ey]], [0.8, 0.8], 2), rgba('#ffe9cf', 0.55 * on)); }
-  for (const ring of [0.06, 0.1, 0.145]) form(ctx, limb(Array.from({ length: 9 }, (_, n) => { const a = (n / 8) * (Math.PI / 2); const sag = ring * (n % 2 ? 0.93 : 1); return to([deep * 0.8, wt - sag * Math.sin(a), wl + sag * Math.cos(a)]).slice(0, 2); }), Array(9).fill(0.7), 24), rgba('#ffe9cf', 0.5 * on));
+  // a spider has moved in, in the second compartment of the uppermost row
+  const [wl, wt] = [-half + 0.03 + cw + board, from + up * ch - board];
+  const line = Math.max(0.8, 0.003 * k);
+  const web = (a, long) => to([deep * 0.8, wt - long * Math.sin(a), wl + long * Math.cos(a)]).slice(0, 2);
+  for (let n = 0; n < 5; n++) form(ctx, limb([web(0, 0), web((n / 4) * (Math.PI / 2), 0.2)], [line, line], 2), rgba('#ffe9cf', 0.6 * on));
+  for (const ring of [0.07, 0.12, 0.17]) form(ctx, limb(Array.from({ length: 9 }, (_, n) => web((n / 8) * (Math.PI / 2), ring * (n % 2 ? 0.93 : 1))), Array(9).fill(0.9 * line), 24), rgba('#ffe9cf', 0.55 * on));
   const hang = 0.17 + 0.05 * Math.sin(1.5 * t);
-  const [sx, sy] = to([deep * 0.8, wt - hang, wl + 0.2]);
-  const [sx0, sy0] = to([deep * 0.8, wt, wl + 0.2]);
-  form(ctx, limb([[sx0, sy0], [sx, sy]], [0.8, 0.8], 2), rgba('#ffe9cf', 0.7 * on));
-  form(ctx, circlePts(sx, sy, 0.017 * k, 14), wood('#0a0b30', '#1a0f2c'));
-  for (const side of [-1, 1]) for (let n = 0; n < 4; n++) form(ctx, limb([[sx, sy], [sx + side * 0.026 * k, sy + (n - 2) * 0.012 * k], [sx + side * 0.036 * k, sy + (n - 0.9) * 0.016 * k]], [1.1, 0.9, 0.6], 8), wood('#0a0b30', '#1a0f2c'));
+  const [[sx0, sy0], [sx, sy, sk]] = [to([deep * 0.8, wt, wl + 0.25]), to([deep * 0.8, wt - hang, wl + 0.25])];
+  form(ctx, limb([[sx0, sy0], [sx, sy]], [line, line], 2), rgba('#ffe9cf', 0.7 * on));
+  form(ctx, circlePts(sx, sy, 0.017 * sk, 14), wood('#0a0b30', '#1a0f2c'));
+  for (const side of [-1, 1]) for (let n = 0; n < 4; n++) form(ctx, limb([[sx, sy], [sx + side * 0.026 * sk, sy + (n - 2) * 0.012 * sk], [sx + side * 0.036 * sk, sy + (n - 0.9) * 0.016 * sk]], [1.3 * line, 1.1 * line, 0.8 * line], 8), wood('#0a0b30', '#1a0f2c'));
   if (zero <= 0) return;
-  // 0 PEOPLE stands on the rack, cut out of thick wood
-  const [ox, oy, ok] = to([0.3, high + 0.06, 0]);
-  const [, , behind] = to([0.12, high + 0.06, 0]);
+  // 0 PEOPLE stands on the rack, cut out of thick wood, every letter in its own perspective
   const rise = 1 - (1 - clamp(zero)) ** 3;
-  for (let n = 5; n >= 0; n--) {
-    const size = mix(ok, behind, n / 5) / 100;
-    scaled(ctx, ox, oy + (mix(ok, behind, n / 5) - ok) * (high + 0.06 - see.at[1]) * -1, size, (c) => {
-      c.save();
+  const LAYERS = Math.round(clamp(0.028 * k, 5, 14)); // the nearer, the finer
+  for (let n = LAYERS; n >= 0; n--) for (const [letter, x] of lettersOnRack(ctx)) {
+    const out = mix(PEOPLE.front, PEOPLE.rear, n / LAYERS);
+    const own = parallel(see, [x, high + 0.3, z - out]);
+    onFace(ctx, ([o, y, right]) => own([right, y, z - o]), [out, high + 0.06, x], (c) => {
       c.beginPath();
-      c.rect(-260, -80, 520, 80.5);
+      c.rect(-40, -80, 80, 80.5);
       c.clip();
-      type(c, PEOPLE.text, 0, PEOPLE.size * (1 - rise), { size: PEOPLE.size, font: 'sans', weight: 800, sp: PEOPLE.sp, align: 'center', color: n ? '#b5683f' : '#fff0d2' });
-      c.restore();
+      type(c, letter, 0, PEOPLE.style.size * (1 - rise), { ...PEOPLE.style, sp: 0, align: 'center', color: n ? mixHex('#a85c3c', '#6e3838', n / LAYERS) : '#fff0d2' });
     });
   }
 }
 /** The umbrella stand beside it: it is empty too */
 function entrance(ctx, see, on) {
   const lit = (dark, light) => mixHex(dark, light, on);
-  const [x, y, k] = see([2.75, 0, 32.2]);
+  const [x, y, k] = see([-2.42, 0, 32.2]);
   if (k < 40) return;
-  const [, top] = see([2.75, 0.62, 32.2]);
+  const [, top] = see([-2.42, 0.62, 32.2]);
   const wide = 0.17 * k;
   form(ctx, (c) => { c.moveTo(x - wide, top); c.lineTo(x - wide * 0.86, y); c.ellipse(x, y, wide * 0.86, wide * 0.2, 0, Math.PI, 0, true); c.lineTo(x + wide, top); c.closePath(); }, lit('#171a55', '#3f7f94'), sh(x + wide, 0, x - wide * 0.4, 0, lit('#0d0f3a', '#173a5c'), 0.85), sh(x - wide, 0, x - wide * 0.5, 0, lit('#23276e', '#a8e6ea'), 0.6));
   form(ctx, (c) => c.ellipse(x, top, wide, wide * 0.23, 0, 0, 7), lit('#0a0c33', '#0f2440'));
@@ -298,18 +313,18 @@ export function hallCamera(t, p) {
     [p.more + 0.35, [0, 1.95, 10.2, 0, -0.03]],
     [p.more + 1.2, [0, 2.15, 12.8, 0, -0.035]],
     [p.none + 0.15, [0, 1.8, 25.4, 0, -0.03]],
-    [p.none + 0.85, [0, 1.42, 27.9, 0, -0.03]],
-    [p.out - 0.6, [0, 1.4, 28.25, 0, -0.02]],
-    [p.out + 0.7, [-0.3, 1.46, 28.8, 0, 0]],
+    [p.none + 0.6, [-0.08, 1.52, 27.65, 0.05, -0.012]], // over the last desk, then a turn to the left and down in front of the rack
+    [p.none + 1.08, [-1.42, 1.08, 29.35, 0.32, 0.09]],
+    [p.out - 0.6, [-1.6, 1.03, 29.5, 0.35, 0.102]],
+    [p.out + 0.7, [-1.74, 1, 29.72, 0.37, 0.11]],
   ]);
   return eye({ at: [x, y, z], yaw: Math.abs(yaw) < 1e-4 ? 0 : yaw, pitch, f: 1250, near: 0.05 });
 }
 /** The 0 of 0 PEOPLE on the screen: its middle and half its height */
 export function zeroOnRack(ctx, t, s) {
-  const [x, y, k] = hallCamera(t, hallPlan(s))([0, RACK.high + 0.06, RACK.z - 0.3]);
-  const cm = k / 100;
-  const style = { size: PEOPLE.size, font: 'sans', weight: 800, sp: PEOPLE.sp };
-  return { x: x - (widthOf(ctx, PEOPLE.text, style) / 2 - widthOf(ctx, '0', style) / 2) * cm, y: y - 0.364 * PEOPLE.size * cm, r: 0.372 * PEOPLE.size * cm };
+  const { size } = PEOPLE.style;
+  const [x, y, k] = hallCamera(t, hallPlan(s))([lettersOnRack(ctx)[0][1], RACK.high + 0.06 + 0.00364 * size, RACK.z - PEOPLE.front]);
+  return { x, y, r: 0.00372 * size * k };
 }
 const onBox = (see) => parallel(see, [0, 0.95, 0]);
 /** The large blossom on the screen, from which the real film disappears */
