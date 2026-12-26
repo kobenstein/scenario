@@ -5,7 +5,7 @@
 "dur": 5.78,
 "text": "Artificial general intelligence arrives the day a machine can do everything your mind can do.",
 "type": "W",
-"picture": "LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel; Titel ab Bild 1; auf „arrives“ wächst hinter dem Blatt schon ein Cyan-Schein, auf „machine“ geht dahinter die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer",
+"picture": "LEITBILD (Thumbnail A): riesiges leuchtendes Blatt wie ein Tor in der Nacht, davor winzig du im gelben Mantel, vorn Gräser, am Boden goldener Dunst; Titel ab Bild 1 voll lesbar; ein cyan Funke schreibt auf „Artificial“, „general“ und „intelligence“ je einen Haken und scheitert am vierten Kasten; auf „arrives“ Cyan-Strahlen hinter dem Blatt, auf „machine“ geht dort die Cyan-Scheibe auf; EVERYTHING YOUR MIND CAN DO steht als Überschrift auf dem Blatt, ein Kasten bleibt leer",
 "mark": "N*"
 },
 {
@@ -14,7 +14,7 @@
 "dur": 2.84,
 "text": "You have five minutes to prove it isn't today.",
 "type": "E",
-"picture": "Der leere Kasten wird zum Zifferblatt einer Stoppuhr: 5:00, der Zeiger springt an",
+"picture": "Der leere Kasten wird rund, das ganze Blatt läuft in denselben Kreis zusammen: eine Stoppuhr in derselben Nacht, 5:00; auf „five minutes“ füllen sich fünf Teile des Rings, auf „prove“ springt der Zeiger an",
 "mark": "N"
 },
 {
@@ -23,7 +23,7 @@
 "dur": 2.86,
 "text": "You're at your kitchen table, texting with a stranger.",
 "type": "S",
-"picture": "Küchentisch von oben bei Nacht, eine Lampe, deine Hände in Amber am Handy, eine Nachricht geht hinaus",
+"picture": "Die Uhr ist die runde Tischplatte: Küche von oben bei Nacht mit rundem Teppich, Mondfenster auf den Dielen und leerem Stuhl, deine Hände am Handy, eine Nachricht geht hinaus",
 "mark": "N"
 },
 {
@@ -32,7 +32,7 @@
 "dur": 4.23,
 "text": "The stranger is also texting with a machine, and has to pick the human.",
 "type": "E",
-"picture": "Eine Fremde in der Mitte (von hinten), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe; darüber hängt das Etikett HUMAN?",
+"picture": "Dunstige Nacht: eine Fremde in der Mitte (von hinten, Telefon in der Hand), zwei Leitungen: links Amber (du am Tisch), rechts die Cyan-Scheibe, kleine Blasen laufen in beide Richtungen; das Etikett HUMAN? kommt an seiner Schnur herunter und pendelt aus",
 "mark": "N"
 },
 {
@@ -41,7 +41,7 @@
 "dur": 4.6,
 "text": "You tell a joke, you complain about your back, you leave in a typo on purpose.",
 "type": "E",
-"picture": "Dein Chat in drei Blasen, je auf ihr Wort: Witz, Rücken, Tippfehler „teh“ (der Tippfehler wackelt kurz)",
+"picture": "Dein Chat in drei Blasen, je auf ihr Wort: Witz, Rücken (die Blase krümmt sich), Tippfehler „teh“; ringsum bleibt dein warmer Küchentisch, Tasse und Lampenschirm unscharf angeschnitten",
 "mark": "N"
 },
 {
@@ -50,7 +50,7 @@
 "dur": 2.13,
 "text": "What do you have that it doesn't?",
 "type": "S",
-"picture": "Auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, der zum Zeiger der Stoppuhr wird",
+"picture": "Das Lampenlicht geht zurück; auf „it“ legen sich von der Cyan-Seite dieselben drei Blasen genau über deine; übrig bleibt dein blinkender Cursor im leeren Feld, und das Feld wird zum Ring der Uhr",
 "mark": "N"
 },
 {
@@ -59,7 +59,7 @@
 "dur": 0.93,
 "text": "Time's up.",
 "type": "E",
-"picture": "Zifferblatt schließt sich: 0:00",
+"picture": "Der Ring schließt sich: 0:00",
 "mark": "B"
 },
 {
@@ -68,7 +68,7 @@
 "dur": 1.91,
 "text": "The stranger picks the machine.",
 "type": "E",
-"picture": "Der Finger der Fremden senkt sich auf die Cyan-Leitung, sie leuchtet voll auf",
+"picture": "Der Finger der Fremden zögert über dir, wandert hinüber und drückt auf die Cyan-Scheibe; von seiner Spitze aus läuft das Licht über sie",
 "mark": "N"
 },
 {
@@ -77,7 +77,7 @@
 "dur": 2.17,
 "text": "You were the human, and you lost.",
 "type": "E",
-"picture": "Etikett HUMAN klebt auf der falschen Seite; dein Amber-Licht dimmt",
+"picture": "Das Etikett HUMAN senkt sich an seiner Schnur auf die falsche Seite; dein Amber-Licht geht aus",
 "mark": "B"
 },
 {
@@ -86,7 +86,7 @@
 "dur": 1.32,
 "text": "Don't take it personally.",
 "type": "S",
-"picture": "Weite: du allein am Tisch, die Lampe atmet",
+"picture": "Weite: deine Küche von der Seite, Teppich, Fenster mit Mond und Pflanze, du allein unter der Lampe, der Stuhl gegenüber leer; eine Nachricht fliegt weiter",
 "mark": "N"
 },
 {
@@ -95,7 +95,7 @@
 "dur": 5.17,
 "text": "People have really played this game, and the best machine got picked almost three times out of four.",
 "type": "E",
-"picture": "Vier Spielrunden als vier Stühle, die Cyan-Scheibe geht über ihnen auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026",
+"picture": "Vier Spielrunden: vier Leute von hinten auf ihren Stühlen, jeder sitzt anders, hinter ihnen geht die Cyan-Scheibe auf; fast drei Lehnen füllen sich mit Cyan, die vierte bleibt Amber; PICKED ALMOST 3 TIMES OUT OF 4 · PNAS, 2026",
 "mark": "N"
 },
 {
@@ -104,7 +104,7 @@
 "dur": 2.69,
 "text": "There must be something it still can't do.",
 "type": "W",
-"picture": "Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; der leere Kasten fällt der Kamera voraus ins Dunkel",
+"picture": "Die vier Lehnen werden zur Kästchen-Spalte einer endlosen Liste; das Blatt kippt und hängt in die Nacht hinunter, der leere Kasten fällt daran entlang der Kamera voraus",
 "mark": "N"
 },
 {
@@ -113,7 +113,7 @@
 "dur": 0.92,
 "text": "There is.",
 "type": "W",
-"picture": "Ganz unten bleibt der leere Kasten liegen und glimmt",
+"picture": "Ganz unten hängt der leere Kasten allein in der Nacht, und in ihm geht Licht an",
 "mark": "B"
 },
 {
@@ -122,7 +122,7 @@
 "dur": 4.67,
 "text": "You did it this morning, before nine, without even noticing.",
 "type": "S",
-"picture": "Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47; ein gelber Ärmel kommt klein von unten links, zwei Finger heben einen Ring vom Haken (nicht verraten, was daran hängt)",
+"picture": "Der Kasten ist das Fenster im Morgenflur, sein Lichtfleck liegt frei auf der Wand, Uhr 8:47, auf „before nine“ ein goldener Keil bis neun; ein gelber Ärmel kommt von unten, Daumen und Zeigefinger nehmen einen Ring vom Haken (nicht verraten, was daran hängt); die Sprossen schließen sich, der Lichtfleck wird zum Blatt",
 "mark": "N"
 },
 {
@@ -131,7 +131,7 @@
 "dur": 5.33,
 "text": "To find it, you grab a pen and fill a page with everything your mind can do.",
 "type": "M",
-"picture": "Flacher Blick über den nächtlichen Küchentisch: Das leere Blatt aus dem Flur kippt nach hinten und liegt vor uns, groß und nah. Ein riesiger Stift in deiner Hand schreibt es voll, Zeile für Zeile bis in die Tiefe: SMALL TALK · MENTAL MATH · TRANSLATE …",
+"picture": "Das leere Blatt aus dem Flur liegt auf dem nächtlichen Küchentisch. Der Tisch kippt, bis wir flach darüber hinwegsehen, groß und nah: Deine Hand schreibt SMALL TALK und MENTAL MATH, dann fährt sie einmal ruhig am linken Rand hinunter; jede Zeile beginnt an der Stiftspitze und kommt hinter der Hand hervor, bis das Blatt voll ist",
 "mark": "N"
 },
 {
@@ -149,7 +149,7 @@
 "dur": 3.96,
 "text": "Small talk gets one, like so many lines lately.",
 "type": "E",
-"picture": "Das Licht fließt weiter: SMALL TALK bekommt seinen Haken, dann fallen TRANSLATE, WRITE A LETTER und PLAN A TRIP hintereinander wie Schritte, die näher kommen",
+"picture": "Die Kamera steigt, bis die Zeile am fernen Ende gut zu lesen ist: SMALL TALK bekommt seinen Haken. Das Licht fließt weiter, dann fallen TRANSLATE, WRITE A LETTER und PLAN A TRIP hintereinander wie Schritte, die näher kommen",
 "mark": "B"
 },
 {
@@ -158,7 +158,7 @@
 "dur": 4.61,
 "text": "But a few are still empty, and one of those you almost forgot to write down.",
 "type": "E",
-"picture": "Drei Kästen bleiben im Schatten: A NEW GAME, COMFORT A CHILD, FOLD A TOWEL. Ganz vorn, riesig vor der Linse, zieht deine Hand hastig noch einen neunten; mitten in der Zeile reißt die Tinte ab und steht als dicker Tropfen auf dem Papier",
+"picture": "Die Scheibe geht unter, auf dem dunklen Blatt glimmen drei leere Kästen warm: A NEW GAME, COMFORT A CHILD, FOLD A TOWEL. Ganz vorn, riesig vor der Linse, zieht deine Hand hastig noch einen neunten; mitten in der Zeile reißt die Tinte ab und steht als dicker Tropfen auf dem Papier",
 "mark": "N"
 },
 {
@@ -167,7 +167,7 @@
 "dur": 2.39,
 "text": "So today isn't the day.",
 "type": "E",
-"picture": "Der Tropfen schwillt an und ist eine gewaltige tintenblaue Gewitterwolke. Darunter winzig du im Regenmantel, die Hand nach oben offen: Kein einziger Tropfen fällt hinein",
+"picture": "Der Tropfen schwillt an und ist eine gewaltige tintenblaue Gewitterwolke, sie hängt tief vor dem goldenen Blatt. Dicht darunter du im Regenmantel, von hinten, die Hand nach oben offen: Kein einziger Tropfen fällt hinein",
 "mark": "N"
 },
 {
@@ -176,7 +176,7 @@
 "dur": 1.82,
 "text": "And don't wait for a big one.",
 "type": "E",
-"picture": "Blick von der Seite: Die Wolke, groß wie ein Gebirge, zieht über dich und das weite Land hinweg, ohne sich zu entladen",
+"picture": "Die Kamera fliegt zurück in die Weite: Die Wolke ist ein ganzes Gebirge über dem nächtlichen Land, darunter klein Fluss, Hügel und du als gelber Punkt vor dem Blatt. Sie zieht weiter, ohne sich zu entladen",
 "mark": "N"
 },
 {
@@ -203,7 +203,7 @@
 "dur": 4.21,
 "text": "The people building the machine can't even agree on whether it already is.",
 "type": "E",
-"picture": "Ganz nah an der Marke FULL: Zwei fremde Hände, eine zieht sie herunter bis auf das Gold, die andere stemmt sie wieder hoch",
+"picture": "Ganz nah am Schild FULL: Zwei fremde Hände zerren daran, eine zieht es herunter bis auf das Gold, die andere stemmt es wieder hoch",
 "mark": "N"
 },
 {
@@ -212,7 +212,7 @@
 "dur": 6.38,
 "text": "Ask one of the founders of OpenAI, the company behind ChatGPT, and we're already there.",
 "type": "E",
-"picture": "Das Blatt ist weites Land aus Papierzeilen im Streiflicht: Auf dem vordersten Kamm pflanzt ein Mann die Fahne WE'RE HERE, hinter ihm laufen die Zeilen bis zum Horizont. Namenskarte GREG BROCKMAN",
+"picture": "Das Blatt kippt nach hinten und ist weites Land aus Papierzeilen in tiefer Sonne: Ein Mann geht auf den vordersten Kamm und pflanzt die Fahne WE'RE HERE, neben ihm liegt eine Chatblase, die Zeilen laufen bis zum Horizont. Namenskarte GREG BROCKMAN",
 "mark": "N"
 },
 {
@@ -239,7 +239,7 @@
 "dur": 5.24,
 "text": "Ask the man who helped name artificial general intelligence, and we're not there yet.",
 "type": "E",
-"picture": "Drei Buchstaben, höher als das Bild: A und G stehen schon, ein winziger Mann richtet am Seil das I auf. Weit hinten, wo die leeren Zeilen enden, steckt die Fahne NOT YET. Namenskarte SHANE LEGG",
+"picture": "Der dunkle Abdruck wird Nachthimmel, und durch das offene G geht der Mond auf: Drei Buchstaben, groß wie Häuser, im Land aus Zeilen, unter ihnen ARTIFICIAL, GENERAL, INTELLIGENCE. Auf dem G sitzt vor dem Mond ein winziger Mann mit grauem Haar und zieht am Seil das I in die Höhe. Weit hinten, wo die leeren Zeilen enden, steckt die Fahne NOT YET. Namenskarte SHANE LEGG",
 "mark": "N"
 },
 {
@@ -248,7 +248,7 @@
 "dur": 3.25,
 "text": "And this is the least he'd settle for.",
 "type": "E",
-"picture": "Das I ist der Pfosten einer Hochsprunganlage, von ganz unten gesehen: Er lässt die Latte Kerbe um Kerbe auf die unterste, THE LEAST; vorn dunkel die Hinterköpfe des Publikums",
+"picture": "Das I ist der Pfosten einer Hochsprunganlage, ringsum steigt ein Stadion mit Flutlicht auf: Oben auf dem Pfosten lässt er die Latte Kerbe um Kerbe auf die unterste, THE LEAST; vorn dunkel die Hinterköpfe des Publikums. Seine Namenskarte kommt zurück und steht bis zum Clip",
 "mark": "N"
 },
 {
@@ -266,7 +266,7 @@
 "dur": 2.43,
 "text": "So the minimum is you.",
 "type": "E",
-"picture": "Du gehst aus dem Dunkel ins Licht und unter die Latte: Sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU",
+"picture": "Dieselbe Latte, ganz nah: Du gehst aus dem Dunkel ins Licht und unter sie. Sie liegt genau auf deinem Scheitel, das Schild dreht sich zu YOU",
 "mark": "N"
 },
 {
@@ -275,7 +275,7 @@
 "dur": 1.65,
 "text": "Take it as a compliment.",
 "type": "E",
-"picture": "Du stellst dich auf die Zehenspitzen, die Latte hebt sich mit",
+"picture": "Die Ränge springen auf und werfen Blumen, du stehst mit dem Rücken zu uns unter der Latte",
 "mark": "B"
 },
 {
@@ -284,7 +284,7 @@
 "dur": 2.58,
 "text": "The two of them just count different lines.",
 "type": "E",
-"picture": "Die Latte wird zum Horizont, und der Horizont ist ein Kopf, groß wie ein Berg: deiner, die gelbe Kapuze von hinten. Zwei winzige Männer mit ihren Fahnen darauf; beim linken leuchten nur drei Zeilen des Kopfes, beim rechten alle: PAID WORK / EVERYTHING A BRAIN DOES",
+"picture": "Das Flutlicht geht aus, die dunklen Ränge werden Nachthimmel, und die Kamera fährt an deinen Hinterkopf heran, bis er groß wie ein Berg steht: Wirbel, Ohren, Haaransatz, Hals, die gelbe Kapuze. Auf dem Scheitel zwei Männer, einer mit Glatze in Indigo, einer mit grauem Haar in Pflaume, mit großen Fahnen, PAID LINES und ALL LINES. Zwischen den Haaren sind Etagen: Links leuchten drei, rechts die ganze Hälfte",
 "mark": "N"
 },
 {
@@ -293,7 +293,7 @@
 "dur": 3.76,
 "text": "The first man's company counts the work somebody gets paid for.",
 "type": "E",
-"picture": "Links, ganz nah: In den drei Zeilen arbeiten winzige Leute, FIX A LEAK, SEND A BILL, WRITE A CONTRACT; in jede Zeile fällt eine Münze",
+"picture": "Links, ganz nah zwischen den Haarsträhnen: Der erste Mann lässt sich am Seil vor die drei hellen Etagen hinab, darin arbeiten winzige Leute, SEND A BILL, FIX A LEAK, WRITE A CONTRACT. In jeden Kasten fällt eine Münze, ringsum bleibt alles dunkel",
 "mark": "N"
 },
 {
@@ -302,7 +302,7 @@
 "dur": 5.64,
 "text": "The second man wants every line a brain can manage, including everything you do for free.",
 "type": "E",
-"picture": "Die Kamera steigt, der ganze Kopf leuchtet auf: COMFORT, DREAM, REMEMBER, SING, TELL A JOKE, in jeder Zeile eine kleine Szene, immer mehr bis über den Bildrand, und nirgends eine Münze",
+"picture": "Die Kamera fährt hinüber zur rechten Hälfte und dann zurück: Etage um Etage geht an, COMFORT A FRIEND, DREAM, PLAY CHESS, SING, TELL A JOKE, WALK THE DOG, in jeder eine kleine Szene, erst fünf, dann Dutzende bis über den Bildrand, und nirgends eine Münze",
 "mark": "N"
 },
 {
@@ -311,7 +311,7 @@
 "dur": 3.3,
 "text": "And while they argue, the checkmarks keep coming.",
 "type": "E",
-"picture": "Oben auf dem Scheitel streiten die beiden, wir sehen sie von hinten; hinter ihrem Rücken laufen die Haken weiter, Zeile um Zeile über den ganzen Kopf auf uns zu",
+"picture": "Nah am Scheitel: Dein Haar ist der Hügel, auf dem die beiden groß Nase an Nase streiten, links und rechts ihre Fahnen. Unter ihnen springt in Etage um Etage ein goldener Haken auf und kommt näher, bis unter ihre Füße; keiner schaut hin",
 "mark": "N"
 },
 {
@@ -320,7 +320,7 @@
 "dur": 3.16,
 "text": "You gave one away yourself, back at the kitchen table.",
 "type": "S",
-"picture": "Der Riese richtet sich auf und bist du, nachts am Küchentisch. Über deine Schulter: Deine Chatblase hüpft aus dem Telefon auf das Blatt vor dir und wird der Haken bei SMALL TALK",
+"picture": "Der Berg sinkt und bist du, nachts am Küchentisch, über deine Schulter gesehen: Deine Chatblase hüpft aus dem Telefon auf das Blatt vor dir und wird der Haken bei SMALL TALK",
 "mark": "N"
 },
 {
@@ -329,7 +329,7 @@
 "dur": 2.66,
 "text": "The machine didn't win by being brilliant.",
 "type": "E",
-"picture": "Ein Pokal, so groß, dass nur sein Fuß ins Bild passt, gleißt im Scheinwerfer; auf „brilliant“ schwenkt das Licht weg und lässt ihn im Dunkeln stehen",
+"picture": "Aus dem Lampenkegel wird ein Scheinwerfer auf einer Theaterbühne: Ein riesiger Pokal auf dem Sockel BRILLIANT gleißt, daneben klein die Scheibe mit Medaille. Auf „brilliant“ schwenkt das Licht weg und lässt ihn im Dunkeln stehen",
 "mark": "N"
 },
 {
@@ -338,7 +338,7 @@
 "dur": 3.7,
 "text": "It played someone young and shy who writes in slang.",
 "type": "E",
-"picture": "Hinter dem Sockel glimmt die Scheibe und wirft einen Schatten an die Wand: ein schüchterner Teenager, krummer Rücken, Telefon. Er tippt „idk“, löscht, tippt „idk lol“. Kleines Schild AI PLAYING A PERSONA",
+"picture": "Das Licht trifft die Scheibe, und sie wirft einen Schatten an den Vorhang: ein schüchterner Teenager, krummer Rücken, Ranzen, Telefon. Er tippt, löscht, tippt „idk lol“. Tafel AI PLAYING A PERSONA",
 "mark": "N"
 },
 {
@@ -347,7 +347,7 @@
 "dur": 2.31,
 "text": "You were busy proving you were human.",
 "type": "E",
-"picture": "Daneben du auf einer Leiter vor einem schwankenden Turm aus Beweisen: Ausweis, Fingerabdruck, Zeugnis, Babyfoto, das Röntgenbild deines Rückens, „teh“. Du schiebst noch einen obendrauf",
+"picture": "Die Kamera tritt nur zurück, und beide stehen nebeneinander auf der Bühne, jeder in seinem Licht: links Scheibe und Schatten, rechts du hoch auf einer Leiter an einem schwankenden Turm aus Beweisen, Reisepass, Geburtsurkunde, Diplom, Röntgenbild. Du trägst noch einen hinauf, I'M NOT A ROBOT; im Kästchen dreht sich nur das Laderad",
 "mark": "N"
 },
 {
@@ -356,7 +356,7 @@
 "dur": 3.1,
 "text": "It was just awkward, and that felt more real.",
 "type": "E",
-"picture": "Dem Schatten rutscht das Telefon weg, er fängt es ungeschickt auf. Die Hand der Fremden hängt das Schild HUMAN an ihn, nicht an deinen Turm",
+"picture": "Dem Schatten rutscht das Telefon nach vorn aus der Hand ins Licht, er fängt es ungeschickt auf und tippt „oops“. Auf „more real“ geht dein Licht aus, und die Hand der Fremden hängt das Schild HUMAN von oben an ihn, nicht an deinen Turm",
 "mark": "N"
 },
 {
@@ -365,7 +365,7 @@
 "dur": 4.99,
 "text": "For decades, a machine passing for a person was going to be the big moment.",
 "type": "E",
-"picture": "Derselbe Trick auf der großen Bühne: Die Scheibe, klein im Rampenlicht, wirft einen riesigen Menschenschatten auf den Vorhang. Darüber hängt die verstaubte Glocke in Spinnweben, Lichterkette THE BIG MOMENT",
+"picture": "Derselbe Trick, jetzt mit dem ganzen Theater darum: Von oben kommen THE BIG MOMENT in Lichtern und die verstaubte Glocke herab, vorn wartet ein Dirigent voller Spinnweben mit erhobenem Stab. Der Schatten wird erwachsen, nimmt den Hut ab und verbeugt sich",
 "mark": "N"
 },
 {
@@ -374,7 +374,7 @@
 "dur": 2.43,
 "text": "When it came, no bell rang.",
 "type": "S",
-"picture": "Die Scheibe rollt einfach vorbei und von der Bühne; die Glocke hängt still, nur die Spinne schaukelt",
+"picture": "Die Lichter gehen aus, die Kamera fährt an die Glocke heran: Sie hängt still in ihren Spinnweben, nur ein Faden schaukelt",
 "mark": "N"
 },
 {
@@ -383,7 +383,7 @@
 "dur": 2.07,
 "text": "You were probably at lunch.",
 "type": "S",
-"picture": "Mittag, die Farben werden hell: Die Glocke ist nur die Haube über deinem Sandwich; daneben summt das Telefon, Bildschirm nach unten",
+"picture": "Der Vorhang geht auf, es ist Mittag im Park: Die Glocke ist nur die Haube über deinem Burger. Sie hebt sich, deine Hände nehmen ihn ruhig hoch; daneben summt das Telefon, Bildschirm nach unten",
 "mark": "N"
 },
 {
@@ -392,7 +392,7 @@
 "dur": 2.3,
 "text": "But that was only one line.",
 "type": "E",
-"picture": "Die Kamera steigt von der gestreiften Tischdecke auf: Die Streifen sind Zeilen, erst zehn, dann Hunderte bis zum Horizont. Eine einzige ist golden",
+"picture": "Die Kamera gleitet in einer Bewegung über Teller, Glas und Tuch hinweg: Die Streifen der Tischdecke werden Zeilen und laufen als Land bis zum Horizont: SING, DANCE, RIDE A BIKE, CATCH A BALL … Du stehst auf der einen, die golden ist und einen Haken hat, SMALL TALK",
 "mark": "N"
 },
 {
@@ -401,7 +401,7 @@
 "dur": 4.5,
 "text": "What counts is the middle word of the name, the one everybody skips.",
 "type": "E",
-"picture": "ARTIFICIAL, GENERAL, INTELLIGENCE liegen als Trittsteine in der goldenen Zeile: Alle laufen darüber und springen über das blasse mittlere Wort",
+"picture": "Eine riesige Treppe in tiefer Sonne, von ganz unten gesehen, auf den Stirnseiten ARTIFICIAL, GENERAL, INTELLIGENCE. Alle eilen mit zwei Stufen auf einmal hinauf und überspringen die mittlere, auf ihr liegen Staub und Laub. Dann trittst du als Erster darauf",
 "mark": "N"
 },
 {
@@ -410,7 +410,7 @@
 "dur": 1.13,
 "text": "General.",
 "type": "E",
-"picture": "GENERAL füllt sich mit Gold und wird riesig, der nasse Boden spiegelt es",
+"picture": "Unter deinem Schritt füllt sich GENERAL mit Gold und wird riesig, der nasse Boden spiegelt es",
 "mark": "B*"
 },
 {
@@ -419,7 +419,7 @@
 "dur": 2.19,
 "text": "It means the whole page.",
 "type": "E",
-"picture": "Unter dem Wort klappt dein ganzes Blatt auf uns zu auf, Falz um Falz: fünf Haken, drei leere Kästen, unten der abgebrochene Strich; winzige Leute sehen daran hinauf",
+"picture": "Unter dem Wort klappt dein ganzes Blatt wie ein Faltpaket auf uns zu auf, Falz um Falz. Das Licht von GENERAL läuft als Kante über alle Zeilen bis zum abgebrochenen Strich und weiter über den Boden, am Ende leuchtet die ganze Seite golden: fünf Haken, drei leere Kästen; winzige Leute stehen rundherum und sehen daran hinauf",
 "mark": "N"
 },
 {
@@ -428,7 +428,7 @@
 "dur": 3.88,
 "text": "A pocket calculator beats everyone you know at one line.",
 "type": "E",
-"picture": "Aus der Zeile MENTAL MATH wächst ein nadeldünner Turm, von seinem Fuß aus gesehen: Alle, die du kennst, stehen winzig darunter und legen den Kopf in den Nacken. Die Kamera schießt an ihm hoch, ganz oben sitzt der Taschenrechner",
+"picture": "Die Zeile MENTAL MATH stellt sich auf: Darauf stehen alle, die du kennst, auf ungleich hohen Podesten und rechnen, neben ihnen ein Taschenrechner. Sein Podest wächst zum Turm, die Kamera fährt mit ihm durch die Wolken; ganz oben, im tiefen Blau neben der Sonne, steht er allein, 64,864,529",
 "mark": "N"
 },
 {
@@ -437,7 +437,7 @@
 "dur": 3.18,
 "text": "You do the whole page on an ordinary Tuesday.",
 "type": "E",
-"picture": "Blick von der Turmspitze senkrecht hinunter: Unten liegt das ganze Blatt als weites Land, der dünne Turmschatten wandert wie bei einer Sonnenuhr von Morgen bis Abend darüber. Du, ein gelber Punkt mit langem Schatten, gehst in dieser Zeit durch alle Zeilen, in jeder geht ein Kasten warm an (kein Haken): TUESDAY",
+"picture": "Blick von der Turmspitze senkrecht hinunter: Unten liegt das ganze Blatt als weites Land, der Turmschatten wandert wie bei einer Sonnenuhr von Morgen bis Abend darüber. Du, von oben gesehen, gehst in einer einzigen ruhigen Linie von oben nach unten durch alle Zeilen; wo dein langer Schatten über einen leeren Kasten streicht, geht er warm an (kein Haken). Unten angekommen klappt GENERAL zu TUESDAY um",
 "mark": "N"
 },
 {
@@ -446,7 +446,7 @@
 "dur": 5.13,
 "text": "You calm a crying child at midnight, and at noon you catch the mistake in a bill.",
 "type": "S",
-"picture": "Mitternacht im Kinderzimmer: Du wiegst ein Kind am Fenster, bis es ruhig auf deiner Schulter liegt. Der Mond im Fenster wird der Teller auf einem Cafétisch am Mittag: 8 + 9 + 3 sind nicht 30, dein Stift kringelt es ein und schreibt 20",
+"picture": "Mitternacht im Kinderzimmer: Du wiegst ein Kind am Fenster, bis es ruhig auf deiner Schulter liegt. Der Mond im Fenster wird der Teller auf einem gedeckten Mittagstisch mit Suppe, Brot und Kuchen: 8 + 3 + 9 sind nicht 30, dein Stift streicht es durch und kringelt die 20 ein",
 "mark": "N"
 },
 {
@@ -455,7 +455,7 @@
 "dur": 6.49,
 "text": "In the evening somebody opens a game you've never seen, and ten minutes later you're arguing about the rules.",
 "type": "S",
-"picture": "Der Kringel ist eine Lampe, genau von oben gesehen: Darunter ein Tisch voller Leute, Hände heben den Deckel eines Spiels mit fremdem Zeichen, seltsame Figuren stehen auf. Zehn Minuten im Zeitraffer, dann streiten zwei Hände über dem Regelheft, eine im gelben Ärmel",
+"picture": "Der Rechnungszettel dreht sich um und ist der Karton eines Spiels mit fremdem Zeichen, genau von oben gesehen; aus Mittag wird Abend, die Lampe geht an. Die Kamera sinkt an den Tisch, das Spiel faltet sich auf wie eine Blüte, seltsame Figuren stehen darauf; zehn Minuten später streitest du mit deinem Gegenüber über das Blatt RULES, jeder mit seiner eigenen Lesart",
 "mark": "N"
 },
 {
@@ -464,7 +464,7 @@
 "dur": 2.63,
 "text": "Nobody had to rebuild you in between.",
 "type": "E",
-"picture": "Von der Seite: Kinderzimmer, Café und Spieltisch sind Kulissen auf Rollen und werden hinter dir weggeschoben. Du gehst einfach weiter, unverändert",
+"picture": "Ein Filmstudio von der Seite, fast ein stehendes Bild: links der Spieltisch (EVENING), rechts das Kinderzimmer (Mondsichel), beides Kulissen auf Rollen, dazwischen die Werkstatt REBUILD mit Ersatzarm und leerem Umriss. Du stehst vom Tisch auf und gehst einfach durch alles hindurch, unverändert, der Mechaniker hat nichts zu tun",
 "mark": "N"
 },
 {
@@ -473,7 +473,7 @@
 "dur": 2.44,
 "text": "You've been general all your life.",
 "type": "S",
-"picture": "Tiefe Sonne: Hinter dir gehen Jugendliche, Kind und Kleinkind im selben Schritt, alle in Gelb; ihre langen Schatten laufen zu einem zusammen",
+"picture": "Tiefe Sonne: Auf einem Hügel gehen sieben Lebensalter von dir, vom Krabbelkind bis zum alten Menschen am Stock, alle in Gelb. Jeder wirft einen Buchstaben als Schatten, zusammen GENERAL",
 "mark": "N"
 },
 {
@@ -482,7 +482,7 @@
 "dur": 5.53,
 "text": "The machine learned to talk by reading more of our words than you could in a thousand lives.",
 "type": "E",
-"picture": "Eine Schlucht aus Büchern, die Wände höher als das Bild: Eine Cyan-Linie rast Reihe um Reihe daran hinunter; ganz unten sitzt du mit einem einzigen Buch im Licht",
+"picture": "Eine Schlucht aus Büchern, die Wände höher als das Bild: Das Cyan der Scheibe läuft als Lichtringe Reihe um Reihe daran entlang, Wörter fliegen ihr zu, sie sagt Hello. Ganz unten sitzt du mit einem einzigen Buch im Licht; alles, was du in 1,000 LIVES lesen könntest, ist nur ein kleiner goldener Abschnitt der Regale",
 "mark": "N"
 },
 {
@@ -491,7 +491,7 @@
 "dur": 4.38,
 "text": "But what does it do when there's nothing to look up?",
 "type": "E",
-"picture": "Dein Buch geht auf und ist eine schneeweiße, leere Landschaft, ganz flach gesehen. Die Scheibe zieht darüber wie eine Suchlampe und findet nichts (letztes Bild vor Mid-Roll 1)",
+"picture": "Die Kamera taucht über deine Schulter in dein aufgeschlagenes Buch: Links stehen noch Zeilen, rechts ist es leer und wird eine schneeweiße Landschaft, ganz flach gesehen. Die Scheibe zieht darüber wie eine Suchlampe, findet nichts und ist weg (letztes Bild vor Mid-Roll 1)",
 "mark": "N MR"
 },
 {
@@ -536,7 +536,7 @@
 "dur": 4.08,
 "text": "In March, the best machine on earth was handed games like that.",
 "type": "E",
-"picture": "MARCH 2026: Das Spiel ist ein Modell auf einem Tisch im Dunkeln. Die Hand eines Forschers schiebt es der riesigen Cyan-Scheibe hin, in ihrem Licht werfen die Klötze lange Schatten",
+"picture": "MARCH 2026: Das Spiel ist ein Modell auf einem Tisch. Groß vorn schiebt die Hand eines Forschers es der aufgehenden Cyan-Scheibe hin, in ihrem Gegenlicht werfen die Klötze lange Schatten",
 "mark": "N"
 },
 {
@@ -545,7 +545,7 @@
 "dur": 2.32,
 "text": "On the scoreboard, you're a hundred.",
 "type": "E",
-"picture": "Stadion bei Nacht, von tief unten zwischen den Sitzen gesehen: Eine Anzeigetafel aus Glühbirnen, groß wie ein Haus. Unter YOU gehen hundert Birnen an, 100, und tauchen die Ränge in Gold",
+"picture": "Stadion bei Nacht, von hoch oben hinter einem Meer leerer Stuhlreihen, winzig du darin. Das Licht des Spielsteins springt in die Birne seiner Kachel und läuft als Welle über die Anzeigetafel, groß wie ein Haus: Unter YOU bleiben hundert Birnen an, ihr Goldlicht läuft Reihe für Reihe herunter bis zu dir",
 "mark": "N"
 },
 {
@@ -554,7 +554,7 @@
 "dur": 1.63,
 "text": "It got half a point.",
 "type": "E",
-"picture": "Daneben BEST MACHINE: Eine einzige Birne glimmt, und nur zur Hälfte. 0.5",
+"picture": "Dicht an der Tafel, Birnen groß wie Fußbälle: Alle sind tot bis auf eine, und die brennt nur zur Hälfte. BEST MACHINE 0.5. In ihrer dunklen Hälfte spiegelst du dich",
 "mark": "B"
 },
 {
@@ -563,7 +563,7 @@
 "dur": 2.17,
 "text": "Be honest, that felt good.",
 "type": "S",
-"picture": "Umgedreht, die Tafel im Rücken der Kamera: Du lehnst dich auf der leeren Tribüne zurück, Hände hinter dem Kopf, das Goldlicht auf dem Mantel",
+"picture": "Umgedreht, von unten gegen deine Schuhsohlen gesehen: Du lehnst dich auf der leeren Tribüne zurück, Füße auf der Lehne, Hände hinter dem Kopf, das Goldlicht der Tafel auf dem Mantel",
 "mark": "N"
 },
 {
@@ -581,7 +581,7 @@
 "dur": 4.92,
 "text": "Even in October, the researcher behind those games could still say this.",
 "type": "E",
-"picture": "OCTOBER 2026: Das Drahtgeflecht läuft weiter und ist das Netz an der Wand hinter einem Forscher; er hebt eine kleine Spielfigur ins Licht",
+"picture": "OCTOBER 2026: Das Drahtgeflecht läuft weiter und ist das Netz an der Wand vor einem Forscher, der schon von hinten im Bild steht; er hebt einen leuchtenden Spielstein",
 "mark": "N"
 },
 {
@@ -599,7 +599,7 @@
 "dur": 1.91,
 "text": "You could sleep well on that.",
 "type": "S",
-"picture": "Das Netz fällt von der Wand und ist die Decke über dir: du schläfst",
+"picture": "Das Netz weht von der Wand, bläht sich wie ein Segel über dem Bett und wird die Flickendecke, unter der du schläfst. Der Mond wirft das Fenster an die Wand",
 "mark": "N"
 },
 {
@@ -608,7 +608,7 @@
 "dur": 1.57,
 "text": "For about a month.",
 "type": "E",
-"picture": "Im Fenster läuft der Mond durch einen Monat",
+"picture": "Ein Monat Mond als Mehrfachbelichtung im Fenster; jede Nacht lässt einen Hauch ihres Fensterlichts an Wand und Boden stehen, eine über der anderen. Du drehst dich im Schlaf einmal um",
 "mark": "B"
 },
 {
@@ -617,7 +617,7 @@
 "dur": 8.56,
 "text": "In November, a mathematician and a machine answered the most famous open question in mathematics, the Riemann hypothesis.",
 "type": "E",
-"picture": "NOVEMBER 2026, Blick steil nach oben: eine leuchtende Schnur, darauf die Nullstellen wie Perlen, bis zu einem winzigen Stern. Unten hält Levent Alpöge die Schnur, daneben riesig die Scheibe von Claude; gemeinsam fädeln sie die nächste Perle auf: THE RIEMANN HYPOTHESIS",
+"picture": "NOVEMBER 2026, Blick steil nach oben: eine Schnur, darauf die Nullstellen wie Perlen, bis zu einem winzigen Stern. Unten hält Levent Alpöge die Schnur, daneben riesig die Scheibe von Claude; gemeinsam fädeln sie die nächste Perle auf. Von ihr läuft das Gold in beide Richtungen die Schnur entlang, und oben schwillt der Stern an: THE RIEMANN HYPOTHESIS",
 "mark": "N*"
 },
 {
@@ -635,7 +635,7 @@
 "dur": 3.71,
 "text": "The best minds in the world had been stuck on it ever since.",
 "type": "S",
-"picture": "Blick von hoch oben hinunter: Tief unten, winzig, die Kerze von 1859. An der gestrichelten Linie hängen in jeder Höhe Kletterer fest, einer rutscht ein Stück ab",
+"picture": "Blick von hoch oben in einen runden Bücherturm hinunter: Tief unten, winzig, die Kerze von 1859. An der gestrichelten Linie hängen in jeder Höhe Kletterer fest, einer rutscht ein Stück ab",
 "mark": "N"
 },
 {
@@ -653,7 +653,7 @@
 "dur": 1.84,
 "text": "The proof wasn't on paper.",
 "type": "E",
-"picture": "Das Schild dreht sich an der Schnur, die Rückseite ist leeres Papier. Zeilen aus Licht scheinen hindurch, das Papier fällt",
+"picture": "Die Bücherwand geht in der Mitte auf, dahinter steht das Licht der Codezeilen. Davor dreht sich das Preisschild im Gegenlicht: leeres Papier, sein Druck schimmert spiegelverkehrt durch. Dann reißt die Schnur, und es fällt",
 "mark": "N"
 },
 {
@@ -662,7 +662,7 @@
 "dur": 3.77,
 "text": "It was seventeen million lines of computer code.",
 "type": "E",
-"picture": "Wand aus Lichtzeilen, Rückfahrt: 17,000,000 LINES OF COMPUTER CODE; du winzig davor",
+"picture": "Die Zahl steht in der Wand, ihre Striche sind Codezeilen, die zu Gold werden: erst die 17 groß vor uns, dann laufen die Nullen von 17,000,000 an der Wand entlang in die Nacht. Unten du, winzig, vorn rollt sich das gefallene Preisblatt im Gegenlicht",
 "mark": "N"
 },
 {
@@ -680,7 +680,7 @@
 "dur": 6.21,
 "text": "A computer can check every line, so within a day, outside experts could confirm that it's right.",
 "type": "E",
-"picture": "Cyan-Licht läuft über die ganze Wand, solange unten ein einziger Streifen dauert: WITHIN A DAY. Zeile um Zeile wird golden, drei Fachleute gehen mit und nicken einander zu",
+"picture": "WITHIN A DAY: Das Licht eines einzigen Tages wandert als Band über die Wand, von einem Fachmenschen zum nächsten. Jeder liest und nickt in seinem Licht und wirft seinen eigenen Schatten an die Wand; die Zeilen, die das Licht gesehen hat, bleiben golden",
 "mark": "N"
 },
 {
@@ -689,7 +689,7 @@
 "dur": 6.25,
 "text": "Something true had come into the world, and not one person on earth fully understood it yet.",
 "type": "W",
-"picture": "WOW Station 2: Die letzte geprüfte Zeile steigt auf und zündet als neuer Stern, so hell, dass die Dächer der schlafenden Stadt lange Schatten werfen. Winzig du auf einem Dach, in keinem einzigen Fenster geht Licht an",
+"picture": "WOW Station 2: Die letzte geprüfte Zeile steigt auf und zündet als neuer Stern über einer schlafenden Stadt. Sein Licht läuft Dach für Dach auf uns zu, die Schornsteine werfen lange Schatten, winzig du auf einem Dach. Auf „not“ laufen die Codezeilen des Beweises als Licht über alle Dächer, und in keinem einzigen Fenster geht Licht an",
 "mark": "N*"
 },
 {
@@ -698,25 +698,25 @@
 "dur": 2.39,
 "text": "And those strange little games?",
 "type": "E",
-"picture": "Genau von oben: wieder das Kachelfeld, der Lichtkreis des Sterns ist ein Knopf. Ein Cyan-Ring drückt ihn, der Klotz läuft ohne Zögern auf seinen Platz",
+"picture": "Wieder das Spielfeld bei Nacht: Der Lichtkreis des Sterns ist ein riesiger Knopf vorn. Aus der Scheibe kommt ein Cyan-Ring und drückt ihn, der Klotz springt ohne Zögern die Stufen hinauf in seinen Platz, zieht ein goldenes Band hinter sich her und geht im Ziel golden an",
 "mark": "N"
 },
 {
 "id": "2.24",
 "start": 293.91,
-"dur": 3.8,
+"dur": 3.69,
 "text": "By December, three machines had scored over eighty.",
 "type": "E",
-"picture": "DECEMBER 2026, von ganz unten: Drei Türme aus Spielklötzen wachsen über die Linie bei 80, auf jedem eine Scheibe",
+"picture": "DECEMBER 2026, von ganz unten: Drei Türme aus Spielklötzen wachsen über den Golddraht mit dem Schild 80, auf jedem eine Scheibe. Der Draht reißt, das Schild fällt",
 "mark": "N"
 },
 {
 "id": "2.25",
-"start": 297.71,
-"dur": 2.84,
-"text": "Our line had held for nine months.",
+"start": 297.6,
+"dur": 2.95,
+"text": "From half a point, in nine months.",
 "type": "E",
-"picture": "Die Türme sind Pfosten deines Zauns, zehn Stück mit den Monaten MARCH bis DECEMBER. Am letzten liegt der Draht flach, und deine nie gesehene Pflanze wächst jetzt auch drüben im Beet der Maschine",
+"picture": "Rückwärts an demselben Draht entlang: Er ist dein Zaun, zehn Pfosten mit den Monaten DECEMBER bis MARCH, hinten die drei Türme. Am letzten Pfosten ist der Draht gerissen, und deine nie gesehene Pflanze wächst jetzt auch drüben im Beet der Maschine",
 "mark": "N"
 },
 {
@@ -725,7 +725,7 @@
 "dur": 4.64,
 "text": "The machine can charm a stranger, and now it can figure out something new.",
 "type": "E",
-"picture": "Blick über die Oberkante des riesigen Blatts hinunter auf dich, winzig: Der Haken bei SMALL TALK glüht auf, dann hüpft die Spielfigur in den Kasten A NEW GAME und wird der nächste Haken",
+"picture": "Der Spielstein taumelt dicht am Auge vorbei durch die Nacht, dann der Blick über die Oberkante des riesigen Blatts hinunter wie von einer Klippe: Die Zeilen stürzen in die Nacht, tief unten du als gelber Punkt mit langem Schatten. Der Haken bei SMALL TALK glüht auf, dann springt der Spielstein von Zeile zu Zeile in den Kasten A NEW GAME, sinkt ins Papier und wird der nächste Haken",
 "mark": "N"
 },
 {
@@ -770,7 +770,7 @@
 "dur": 2.52,
 "text": "When one gets answered, it gets a mark.",
 "type": "E",
-"picture": "Der Cyan-Ring schließt sich um eine Frage, eine Hand setzt mit Kreide den Haken",
+"picture": "Die Scheibe fliegt dicht an der Tafel entlang, liest eine Frage Strich für Strich und richtet ihren Strahl darauf: Das Fragezeichen erlischt, seine dunkle Hand setzt mit Kreide den Haken",
 "mark": "N"
 },
 {
@@ -779,7 +779,7 @@
 "dur": 1.18,
 "text": "Solved.",
 "type": "E",
-"picture": "SOLVED in Kreide, bildfüllend, der Staub rieselt",
+"picture": "SOLVED in Kreide, bildfüllend im Streiflicht seiner Lampe: Die Striche haben Dicke und Schatten, der Staub rieselt durch den Lichtkegel, seine Hand schreibt von uns weg",
 "mark": "B"
 },
 {
@@ -788,7 +788,7 @@
 "dur": 5.09,
 "text": "Between August and December, machines answered more than a third of his favorites.",
 "type": "E",
-"picture": "AUGUST → DECEMBER: 25 OF HIS 68 FAVORITES bekommen ihr SOLVED, die Kamera fährt dabei die Tafel hinauf",
+"picture": "AUGUST → DECEMBER: Die Scheibe steigt am Rand der Tafel hoch, neben ihr zählt es bis 25 OF HIS 68 FAVORITES, und Frage um Frage bekommt ihr SOLVED; unten er, klein",
 "mark": "N"
 },
 {
@@ -797,7 +797,7 @@
 "dur": 1.8,
 "text": "One of those was personal.",
 "type": "E",
-"picture": "Eine einzige Frage bleibt amber, er zeigt auf sie",
+"picture": "Von hinten über seine Schulter: Er legt die Hand auf seine eigene Zeile, sie fängt Feuer, alles andere versinkt; dann stürzen wir in sein Fragezeichen",
 "mark": "N"
 },
 {
@@ -806,7 +806,7 @@
 "dur": 2.9,
 "text": "He had helped prove the first step himself.",
 "type": "E",
-"picture": "Das Fragezeichen steht jenseits einer Schlucht; zwei Männer setzen das erste Stück einer Leiter an",
+"picture": "Das Licht der einen Zeile zieht sich um ihr Fragezeichen zusammen, und in seinem Schein öffnet sich der Abgrund davor. Zwei Männer auf den Knien schieben eine Leiter über die Kante, die erste Sprosse steht über dem Nichts",
 "mark": "N"
 },
 {
@@ -815,7 +815,7 @@
 "dur": 2.82,
 "text": "Then a machine proved the whole thing.",
 "type": "E",
-"picture": "Die Maschine legt alle übrigen Sprossen und schreibt den Haken über das Fragezeichen",
+"picture": "Die Scheibe läuft über den Abgrund hinaus, unter ihr liegt Sprosse um Sprosse; drüben wird aus dem Fragezeichen ein Haken, Bernstein kippt in Cyan",
 "mark": "B"
 },
 {
@@ -824,7 +824,7 @@
 "dur": 4.73,
 "text": "That same day, he announced he would take down every \"solved\" mark.",
 "type": "E",
-"picture": "OCTOBER 6, 2026, das Datum rollt sichtbar zurück: Dieselbe Leiter lehnt an der Tafel, er wischt SOLVED Zeile für Zeile mit dem Schwamm weg",
+"picture": "OCTOBER 6, 2026, das Datum springt sichtbar zurück: Wir fallen auf die Leiter, sie dreht sich hochkant und lehnt jetzt an der Tafel eines Hörsaals. Er steht auf den Sprossen, lehnt sich weit hinaus und wischt SOLVED Zeile für Zeile mit dem Schwamm weg, blaues Kreidewasser läuft die Tafel hinunter",
 "mark": "N*"
 },
 {
@@ -833,7 +833,7 @@
 "dur": 4.72,
 "text": "Why would a man wipe the checkmarks off his own list?",
 "type": "E",
-"picture": "Die Tafel hat nur noch Fragen, er steht klein davor, ein letzter Tropfen läuft hinab (letztes Bild vor Mid-Roll 2)",
+"picture": "Der Hörsaal bei Nacht, eine Leselampe brennt: Die Tafel hat nur noch Fragen, er hängt klein auf der Leiter. Unten im Wischwasser treiben die abgewischten Cyan-Haken und lösen sich einer nach dem anderen auf; der letzte Tropfen fällt, und aus seinem Ring öffnet sich noch einmal ein Haken (letztes Bild vor Mid-Roll 2)",
 "mark": "N MR"
 },
 {
@@ -860,7 +860,7 @@
 "dur": 4.68,
 "text": "But that wasn't his reason, and you'll want to hear it before this is over.",
 "type": "E",
-"picture": "Versiegelter Umschlag HIS REASON, dein Finger hält vor dem Siegel inne",
+"picture": "Versiegelter Umschlag HIS REASON, ein Streifen Morgensonne wandert darüber; dein Finger hält vor dem Siegel inne, das Siegel fängt an zu glühen",
 "mark": "N"
 },
 {
@@ -878,7 +878,7 @@
 "dur": 4.03,
 "text": "This one was a robot, let into homes it had never seen.",
 "type": "M",
-"picture": "Fahrt dicht über dem Boden durch drei fremde Wohnzimmer hintereinander: Dunkle Wandkanten ziehen vor der Linse vorbei, das kleine Cyan-Licht der Greifhand tastet über lauter Dinge, die sie nicht kennt",
+"picture": "Ruhige Fahrt dicht über dem Boden durch zwei fremde Wohnungen hintereinander, vorbei an Schuhen, Pflanze, Katze und Regenschirm: Dunkle Wandkanten ziehen vor der Linse vorbei, das kleine Cyan-Licht der Greifhand tastet über lauter Dinge, die sie nicht kennt",
 "mark": "N"
 },
 {
@@ -887,7 +887,7 @@
 "dur": 3.46,
 "text": "Put the toys away, fold the towels, make the bed.",
 "type": "M",
-"picture": "Drei Blickwinkel, je auf ihr Wort: aus dem Spielzeugkorb nach oben, während Klötze auf uns fallen; ganz nah am Handtuch, das zur Hälfte klappt; unter dem Laken, das sich über uns bläht",
+"picture": "Drei Orte, je auf ihr Wort: aus dem Spielzeugkorb nach oben, während Klötze auf uns fallen; ein langer Bauklotz fällt dicht an der Linse vorbei und gibt den Wäschetisch frei, das Handtuch klappt zur Hälfte; am Turm gefalteter Handtücher vorbei ins Schlafzimmer, dort hält die Greifhand das Laken wie ein Zelt hoch und lässt es auf das Bett fallen",
 "mark": "N"
 },
 {
@@ -896,7 +896,7 @@
 "dur": 4.7,
 "text": "By its makers' own count, something went wrong almost every other time.",
 "type": "E",
-"picture": "Ein langer Dielenboden, genau von oben: Versuch neben Versuch liegen Handtücher in der Reihe, die Greifhand legt eins nach dem anderen. Elf von fünfundzwanzig sind ein Knäuel. BY THE MAKERS' OWN COUNT",
+"picture": "Ein Dielenboden schräg von oben, fünfundzwanzig Handtücher in Reihen, Versuch neben Versuch: Die Greifhand legt das letzte dazu, die Kamera steigt, elf davon sind ein Knäuel. Auf den Dielen ein Papierstreifen: BY THE MAKERS' OWN COUNT",
 "mark": "N"
 },
 {
@@ -905,7 +905,7 @@
 "dur": 2.3,
 "text": "And it isn't only about towels.",
 "type": "E",
-"picture": "Das letzte Knäuel entfaltet sich und ist dein Blatt, das über die Tischkante hängt: FOLD A TOWEL ist nur eine Zeile von vielen",
+"picture": "Das letzte Knäuel zieht sich zusammen und ist zerknülltes Papier; es geht auf und ist dein Blatt, das über die Tischkante hängt: FOLD A TOWEL ist nur eine Zeile von vielen",
 "mark": "N"
 },
 {
@@ -914,7 +914,7 @@
 "dur": 6.77,
 "text": "At Google, the man in charge of building the machines that talk would add one small line to your page.",
 "type": "E",
-"picture": "Ganz nah: Eine riesige Stiftspitze zwängt zwischen zwei Zeilen eine winzige dritte, BOOK A RESTAURANT. Namenskarte KORAY KAVUKCUOGLU",
+"picture": "Die Kamera zieht zurück: Er hockt groß und dunkel vor deinem Blatt, den Ellbogen auf dem Knie, das Ende des Stifts an den Lippen, links im Dunkeln schweben drei Scheiben und reden (Namenskarte KORAY KAVUKCUOGLU). Dann nah: Sein Stift zwängt zwischen zwei Zeilen eine kleine dritte, BOOK A RESTAURANT",
 "mark": "N"
 },
 {
@@ -950,7 +950,7 @@
 "dur": 4.72,
 "text": "You've made a bed half asleep, with a phone wedged against your shoulder.",
 "type": "S",
-"picture": "Vom Fußende deines Betts: Vorn bäumt sich das Laken wie eine Welle, dahinter du, halb wach, das Telefon zwischen Ohr und Schulter, beide Hände ziehen den Stoff glatt",
+"picture": "Vor den zwei Bäumen fliegt ein Laken hoch, der Schatten dessen, der es wirft, steht darauf; es fällt auf dein Bett. Du von der Seite, tief darübergebeugt, halb wach, das Telefon zwischen Ohr und hochgezogener Schulter, beide Hände streichen den Stoff glatt",
 "mark": "N"
 },
 {
@@ -977,7 +977,7 @@
 "dur": 3.08,
 "text": "So the things you got good grades for went first.",
 "type": "E",
-"picture": "Dein Kinderzimmer: An der Wand hängen gerahmte Urkunden, ALGEBRA, SPELLING, CHESS. Cyan-Licht hebt eine nach der anderen ab, an der Tapete bleiben helle Flecken",
+"picture": "Dein Kinderzimmer, vorn dunkel die Schreibtischlampe und deine gelbe Kinderjacke über der Stuhllehne: An der Wand hängen gerahmte Urkunden, ALGEBRA, SPELLING, CHESS. Cyan-Licht hebt eine nach der anderen ab, an der Tapete bleiben frische Flecken",
 "mark": "N"
 },
 {
@@ -995,7 +995,7 @@
 "dur": 2.37,
 "text": "But the machine has no ancestors.",
 "type": "E",
-"picture": "Wiese im Gegenlicht: Hinter dir, riesig und angeschnitten im Vordergrund, stehen alle deine Vorfahren bis zur Sonne. Hinter der Scheibe ist der Weg leer",
+"picture": "Wiese im Gegenlicht, zwei Wege zur Sonne: Links stehst du, hinter dir alle deine Vorfahren bis zur Sonne. Rechts schwebt die Scheibe, und ihr Weg ist leer",
 "mark": "N"
 },
 {
@@ -1013,7 +1013,7 @@
 "dur": 4.59,
 "text": "It tries a proof, and right away it finds out if the proof holds.",
 "type": "E",
-"picture": "Die Reihe läuft auf uns zu und bricht an einer Lücke ab; sofort bleibt der Kasten am Ende leer",
+"picture": "Die Reihe läuft auf uns zu und bricht an einer Lücke ab; der Kasten am Ende bleibt leer, und auf „finds out“ schüttelt sich sein Schild einmal",
 "mark": "N"
 },
 {
@@ -1049,7 +1049,7 @@
 "dur": 6.04,
 "text": "But that takes a robot, a room, and somebody to crumple the towel up again after every try.",
 "type": "M",
-"picture": "Der runde Tisch genau von oben, das Zimmer darum: Auf ihr Wort kommen der Arm, die vier Wände und ein Mensch dazu. Der Arm faltet, der Tisch dreht sich eine halbe Runde, der Mensch zerknüllt das Tuch wieder, und von vorn",
+"picture": "Der runde Tisch genau von oben, das Zimmer darum, am Rand eine Karte GRADE: Der Arm zieht das Handtuch glatt, faltet es, faltet es noch einmal, die Karte bekommt ihren Haken. Der Tisch dreht sich eine halbe Runde, ein Mensch zerknüllt das Tuch wieder, der Haken verschwindet, und von vorn",
 "mark": "N"
 },
 {
@@ -1058,8 +1058,8 @@
 "dur": 3.29,
 "text": "Now each grade costs more than the towel.",
 "type": "E",
-"picture": "Jede Runde lässt eine Münze auf dem Tisch liegen, bis das Handtuch darunter verschwindet",
-"mark": "B"
+"picture": "Auf Tischhöhe: Münzen mit Haken prasseln auf das gefaltete Handtuch und werden ein goldener Berg, nur eine blau gestreifte Ecke schaut noch heraus",
+"mark": "N"
 },
 {
 "id": "3.26",
@@ -1067,7 +1067,7 @@
 "dur": 5.13,
 "text": "Independent testers have found a rough pattern in how the page has filled up so far.",
 "type": "E",
-"picture": "Ein Hang aus breiten Feldern kurz vor Sonnenaufgang: oben die billigen Noten, ganz unten im Tal die teuren, PRICE OF THE GRADE. Winzige Prüfer gehen darüber und stecken Marken in den Boden, unregelmäßig, mit Lücken. ROUGH PATTERN · METR, NOVEMBER 2026",
+"picture": "Vom Tal den Hang hinauf, kurz vor Sonnenaufgang: Am Fuß jedes Schildes liegt sein Preis in Münzen, oben eine einzige, unten bei uns hohe Stapel, PRICE OF THE GRADE. Kleine Prüfer gehen darüber und stecken Marken in den Boden, unregelmäßig, mit Lücken, die nächsten groß vor der Linse. ROUGH PATTERN · METR, NOVEMBER 2026",
 "mark": "N"
 },
 {
@@ -1076,7 +1076,7 @@
 "dur": 2.97,
 "text": "The cheaper the grade, the sooner the checkmark.",
 "type": "E",
-"picture": "WOW Station 3: Die Sonne geht auf, und die Lichtkante wandert den Hang hinunter, zuerst oben über die billigen Felder. Haken um Haken leuchtet auf, das Tal bleibt noch lange im Schatten",
+"picture": "WOW Station 3: Dieselbe Kamera, die Sonne geht auf. Die Lichtkante kommt als glühende Welle den Hang herunter auf uns zu, Schatten fliehen vor ihr, Haken um Haken springt an, der letzte groß vor der Linse. Das Tal vorn bleibt dunkel",
 "mark": "N*"
 },
 {
@@ -1094,7 +1094,7 @@
 "dur": 3.78,
 "text": "And for some things, there's no grade at any price.",
 "type": "E",
-"picture": "Hinter dem Hang, wo die Sonne nie hinkommt, steht eine leere Marke im Boden. Jemand legt Münze um Münze daneben, auf ihr erscheint nichts",
+"picture": "Über die Kuppe durch das Sonnenlicht in den Schatten dahinter: Dort steht eine leere runde Tafel, an ihrem Pfosten GRADE. Unter den Füßen eines Mannes wächst Münze um Münze ein Berg und hebt ihn ins Licht, er hält ihr noch eine hin. Auf ihr erscheint nichts",
 "mark": "N"
 },
 {
@@ -1103,7 +1103,7 @@
 "dur": 2.13,
 "text": "You could have used one this morning.",
 "type": "S",
-"picture": "Die leere Marke ist das Zifferblatt der Uhr im Flur aus dem Hook, heute Morgen, noch ohne Zeiger; das flache Fensterlicht liegt schräg auf der Wand",
+"picture": "Die leere Marke ist das Zifferblatt der Uhr im Flur aus dem Hook, heute Morgen, noch ohne Zeiger; ruhiger Schwenk über das Fensterlicht zu deinem gelben Regenmantel, der noch am Haken hängt",
 "mark": "N"
 },
 {
@@ -1112,7 +1112,7 @@
 "dur": 1.29,
 "text": "You were late.",
 "type": "S",
-"picture": "Die Zeiger springen an: 8:47",
+"picture": "Zurück zur Uhr, groß: Die Zeiger springen an, 8:47",
 "mark": "N"
 },
 {
@@ -1130,7 +1130,7 @@
 "dur": 3.57,
 "text": "It was about school, and it was going to be a long one.",
 "type": "S",
-"picture": "Ihr Schatten auf der hellen Wand wird riesig und erzählt mit: Schulhaus, ein Hund, eine Freundin, Regen, eins wird aus dem anderen, immer weiter über den Bildrand hinaus",
+"picture": "Ihr Schatten auf der hellen Wand wird riesig und erzählt mit beiden Händen; aus dem Ranzen purzeln kleine Dinge und werden zur Geschichte: Schulhaus, ein Hund, eine Freundin, Regen, eins wird aus dem anderen, immer weiter über den Bildrand hinaus",
 "mark": "N"
 },
 {
@@ -1193,7 +1193,7 @@
 "dur": 4.74,
 "text": "Tonight at dinner you'll do it again, when you say the thing or let it go.",
 "type": "S",
-"picture": "Der leere Kasten geht als Fenster auf: Abendessen, eine leere Sprechblase beugt sich über den Tisch und schwebt davon wie ein Ballon",
+"picture": "Der leere Kasten geht als Fenster auf: Abendessen, eine leere Sprechblase beugt sich über den Tisch, kehrt um und schwebt zum Fenster hinaus",
 "mark": "N"
 },
 {
@@ -1202,7 +1202,7 @@
 "dur": 2.68,
 "text": "You did it when the job in the other city came up.",
 "type": "E",
-"picture": "Du hältst den Brief mit dem Jobangebot gegen das Morgenfenster: Durch das Papier scheint die Skyline der anderen Stadt, daneben liegt draußen deine Straße",
+"picture": "Du hältst den Brief mit dem Jobangebot gegen das Morgenfenster: Durch das Papier scheint die Skyline der anderen Stadt, daneben liegt draußen deine Straße, und die Sprechblase steht als Sonne über deinem Haus",
 "mark": "N"
 },
 {
@@ -1211,7 +1211,7 @@
 "dur": 3.82,
 "text": "It's one line on your page, and it's most of your life.",
 "type": "E",
-"picture": "Ganz flach am Papier: Die Tintenlinie der neunten Zeile ist der Horizont, und auf ihr steht fast dein ganzes Leben, Haus, Tisch, Fahrrad, Koffer, Wiege, Baum mit Schaukel, Boot. Du gehst daran entlang",
+"picture": "Ganz flach am Papier: Die Tintenlinie der neunten Zeile ist der Horizont. Vor einer riesigen Sonne steht darauf fast dein ganzes Leben im Gegenlicht, Haus, Tisch, Baum, Fahrrad, Koffer, Wiege, Boot. Du gehst daran entlang zu deiner Tochter auf der Schaukel",
 "mark": "N"
 },
 {
@@ -1220,7 +1220,7 @@
 "dur": 3.98,
 "text": "Ask a machine about your morning, and you'll get a thoughtful answer.",
 "type": "E",
-"picture": "Küche, über deine Schulter: Du fragst dein Telefon, die Antwort liegt als fünf ordentliche Zeilen aus Licht an der ganzen Wand",
+"picture": "Küche, über deine Schulter: Während du dein Telefon fragst, steht dein Morgen in vier Lichtzeichen an der Wand, Uhr, Schlüssel, sie, die Tür; daraus werden fünf ordentliche Zeilen aus Licht",
 "mark": "N"
 },
 {
@@ -1229,7 +1229,7 @@
 "dur": 6.06,
 "text": "But it's further behind on this line, because nobody can tell it how a morning like that turned out.",
 "type": "E",
-"picture": "Der Flur, Stunden später, leer: Das Cyan-Licht tastet die Stelle ab, an der sie gestanden hat, den Boden, die Haken, die Tür, und findet nichts",
+"picture": "Der Flur, Stunden später, leer: Das Licht der Maschine rät den Morgen nach, als Umrisse: sie allein, du in der Tür, ihr beide auf der Treppe, über jedem ein leerer Notenkasten. Dann zerfallen sie",
 "mark": "N"
 },
 {
@@ -1247,7 +1247,7 @@
 "dur": 3.89,
 "text": "You've never once been graded for it, and you do it every day.",
 "type": "E",
-"picture": "Die Wand im Flur wird endlos: ein Fleck Fensterlicht neben dem anderen, jeder ein Morgen, in jedem zwei andere Schatten von dir und ihr; unter jedem ein leerer Notenkreis",
+"picture": "Die Wand im Flur wird endlos: ein Fleck Fensterlicht neben dem anderen, jeder ein Morgen, in jedem zwei andere Schatten von dir und ihr, darunter GRADE und ein leerer Kreis. Die Kamera dreht sich in den Gang, die Lichter gehen eins nach dem anderen aus, nur ihr Fenster am Ende bleibt hell",
 "mark": "N"
 },
 {
@@ -1256,7 +1256,7 @@
 "dur": 3.44,
 "text": "So why do you do it?",
 "type": "S",
-"picture": "Morgen, du von hinten im Auto vor deinem Haus, der Schlüssel in der Hand, der Motor aus. Im hellen Fenster steht ihr Schatten (letztes Bild vor Mid-Roll 3)",
+"picture": "Morgen, du von hinten im Auto vor deinem Haus, der Motor aus; dein Arm hält den Schlüssel ins Dunkle über dem Armaturenbrett. Im hellen Fenster steht ihr Schatten (letztes Bild vor Mid-Roll 3)",
 "mark": "N MR"
 },
 {
@@ -1283,7 +1283,7 @@
 "dur": 6.07,
 "text": "But on Monday at nine, you open your laptop, and half of today's list is already checked off.",
 "type": "M",
-"picture": "Die Hand schließt sich um die Münze und greift nach dem Rand des Laptops: dein Platz an der Glasfront, vorn riesig und dunkel deine gelbe Schulter. Auf „open“ klappt er auf wie ein Tor, sein Licht fällt über Tisch und Hände. Auf dem Schirm TODAY, acht Zeilen, die oberen vier sind schon golden abgehakt. MONDAY 9:00 steht draußen an der Fassade gegenüber",
+"picture": "Die Hand schließt sich um die Münze und greift nach dem Rand des Laptops: dein Platz an der Glasfront, vorn riesig und dunkel deine gelbe Schulter. Auf „open“ klappt er auf wie ein Tor, sein Licht fällt über Tisch und Hände. Auf dem Schirm TODAY, acht Zeilen, die oberen vier sind schon golden abgehakt; während wir lesen, kommen wir langsam näher. MONDAY 9:00 steht draußen an der Fassade gegenüber",
 "mark": "N"
 },
 {
@@ -1310,7 +1310,7 @@
 "dur": 5.53,
 "text": "The best machine used to match a professional on one in forty real freelance projects.",
 "type": "E",
-"picture": "Die Kamera fährt zurück: Die Glasfront hat genau vierzig Scheiben, acht mal fünf, alle beschlagen, in jede hat ein Finger einen Auftrag gezeichnet (Stuhl, Grundriss, Schriftzug, Spielfigur, Diagramm, Noten …). Auf „one in forty“ wird eine einzige klar, und die Sonne kommt durch: 1 IN 40 · REAL FREELANCE PROJECTS",
+"picture": "Die Kamera fährt zurück: Die Glasfront hat genau vierzig Scheiben, acht mal fünf, alle beschlagen, in jede hat ein Finger einen Auftrag gezeichnet (Stuhl, Grundriss, Schriftzug, Spielfigur, Diagramm, Noten …). Ein Cyan-Ring probiert Scheibe um Scheibe, eine einzige wird golden. Dein eigenes Fenster daneben beschlägt, und dein Finger schreibt die Quote in den Beschlag: 1 IN 40. Auf dem Stein darüber REAL FREELANCE PROJECTS und die Quelle",
 "mark": "N"
 },
 {
@@ -1319,7 +1319,7 @@
 "dur": 2.25,
 "text": "Now it's just over half.",
 "type": "E",
-"picture": "Der Beschlag läuft in einer Welle ab, 21 der 40 Scheiben sind klar, breite Lichtbahnen fallen ins Büro: JUST OVER HALF",
+"picture": "Der Beschlag läuft in einer Welle ab, 21 der 40 Scheiben sind golden, die Büsche darunter fangen ihr Licht. Dein Fenster beschlägt noch einmal, und der Finger schreibt neu: JUST OVER HALF",
 "mark": "B*"
 },
 {
@@ -1364,7 +1364,7 @@
 "dur": 5.87,
 "text": "What's still open are the decisions where you find out next year if you were right, or never.",
 "type": "E",
-"picture": "Die Zeilen darunter hören am Blattrand nicht auf: Sie laufen als lange Linien über den Tisch, durchs Glas und über die Stadt bis zum Horizont. Erst ganz hinten, winzig, steht der Kasten der einen: NEXT YEAR. Die andere läuft an ihm vorbei ins Dunkel: NEVER",
+"picture": "Die Zeilen darunter hören am Blattrand nicht auf: Sie laufen als lange Linien durchs Glas und über die Stadt bis zu einem Kasten am Horizont, in dem auf „right“ das Licht angeht: NEXT YEAR. Die letzte läuft weiter, und der Blick steigt ihr nach, über das Morgenrot hinauf in den Sternenhimmel: NEVER",
 "mark": "N*"
 },
 {
@@ -1427,7 +1427,7 @@
 "dur": 5.27,
 "text": "You've got the car keys in your hand again, only this time you get paid for it.",
 "type": "S",
-"picture": "Dieselbe Hand, dieselbe Haltung: Aus dem Stift wird der Autoschlüssel, aus der Glasfront dein Flur mit dem schrägen Fensterlicht. Auf „paid“ klimpert am Schlüsselring die Goldmünze vom Morgen",
+"picture": "Dieselbe Hand, dieselbe Haltung: Aus dem Stift wird der Autoschlüssel, aus der Glasfront dein Flur mit dem schrägen Fensterlicht. Auf „again“ geht eine Tür auf, und in ihrem Licht steht der Schatten der Tochter mit Zopf und Schulranzen. Auf „paid“ klimpert am Schlüsselring die Goldmünze vom Morgen, und ihr Lichtfleck läuft über die Wand",
 "mark": "N*"
 },
 {
@@ -1436,7 +1436,7 @@
 "dur": 2.6,
 "text": "Here's a contract that's easier to sign.",
 "type": "E",
-"picture": "Vor dem Büro frischer, nasser Beton in ganz flachem Morgenlicht: Die Spitze des Schlüssels ist ein Stock in deiner Hand, du kniest am Rand, eine Kelle zieht die Fläche glatt",
+"picture": "Frischer, nasser Beton zwischen Schalbrettern, in ganz flachem Morgenlicht: Zaun und Sonne spiegeln sich darin. Die Spitze des Schlüssels ist ein Stock in deiner Hand, auf „sign“ sinkt sie ein, und eine Mulde mit hellem Rand bleibt stehen",
 "mark": "N"
 },
 {
@@ -1454,7 +1454,7 @@
 "dur": 2.34,
 "text": "This channel signed it on day one.",
 "type": "E",
-"picture": "Darunter steht schon ein Name, längst hart geworden: The Good Takeoff · DAY ONE",
+"picture": "Darunter steht schon ein Name, längst hart geworden und ganz allein im Bild: The Good Takeoff · DAY ONE",
 "mark": "B"
 },
 {
@@ -1463,7 +1463,7 @@
 "dur": 3.11,
 "text": "Will you subscribe, and put your name next to ours?",
 "type": "E",
-"picture": "Daneben glättet die Kelle ein rundes Rechteck, groß wie ein Knopf: SUBSCRIBE drückt sich hinein, dein Finger setzt daneben zum Schreiben an",
+"picture": "Einen Schritt zurück, und der ganze Vertrag ist auf einen Blick zu lesen: oben der Satz, links die Unterschrift. Rechts daneben ein rundes Rechteck, groß wie ein Knopf: SUBSCRIBE drückt sich hinein, dein Finger setzt daneben zum Schreiben an",
 "mark": "B"
 },
 {
@@ -1526,7 +1526,7 @@
 "dur": 4.32,
 "text": "But before anybody empties that floor, somebody had better ask.",
 "type": "E",
-"picture": "Von der Seite ist die ganze Etage ein Tablett: Eine riesige Hand hebt es an einer Kante an, Tische, Blätter und Menschen kommen ins Rutschen",
+"picture": "Von der Seite ist die ganze Etage ein Tablett: Eine riesige Hand kippt sie über einen Papierkorb voller zerknüllter Blätter. Blätter und Menschen kommen ins Rutschen, ein leerer Bürostuhl fällt als Erster hinein, dann die Blätter",
 "mark": "N*"
 },
 {
@@ -1535,7 +1535,7 @@
 "dur": 2.58,
 "text": "Who says the work is really done?",
 "type": "E",
-"picture": "Du stehst auf und hebst den Arm wie in der Schule. Die Hand hält inne, alles bleibt schief stehen. Vorn auf der Kante des Tabletts: WHO SAYS IT'S DONE?",
+"picture": "Du stehst auf und hebst den Arm wie in der Schule. Die Hand hält inne, alles bleibt schief über dem Papierkorb stehen. Vorn auf der Kante des Tabletts: WHO SAYS IT'S DONE?",
 "mark": "B"
 },
 {
@@ -1553,7 +1553,7 @@
 "dur": 4.84,
 "text": "It got points for hitting targets along the course, and none for finishing.",
 "type": "E",
-"picture": "Die Kamera taucht in das Spiel: Das Boot fährt durch Ziele entlang der Strecke, an jedem springen Punkte aus dem Wasser. An der Ziellinie steht 0",
+"picture": "Die Kamera taucht in das Spiel: Das Boot fährt durch Ziele entlang der Strecke, aus jedem springt ein goldenes Plus. An der Ziellinie steht 0 POINTS",
 "mark": "N"
 },
 {
@@ -1562,7 +1562,7 @@
 "dur": 5.16,
 "text": "So it found a lagoon and drove in circles, picking up points forever.",
 "type": "E",
-"picture": "Es biegt in eine runde Lagune ab und dreht Kreise. Die Ziele tauchen immer wieder auf, die Spur wird Ring um Ring, der Zähler läuft",
+"picture": "Es biegt in eine runde Lagune ab und dreht Kreise. Die Ziele tauchen immer wieder auf, jedes wirft ein Plus in die Mitte: Aus den Pluszeichen wird ein Haufen, POINTS, aus der Spur Ring um Ring, und darüber wird es Nacht",
 "mark": "N*"
 },
 {
@@ -1616,7 +1616,7 @@
 "dur": 5.64,
 "text": "In Sweden, a doctor named Kristina Lång set out to answer that for breast scans.",
 "type": "S",
-"picture": "Morgendämmerung in einer schwedischen Klinik, hohe Fenster: Eine Ärztin im weißen Kittel, winzig vor einer Leuchtwand, groß wie ein Tor, hängt eine Aufnahme auf, zwei Halbmonde aus Licht. Namenskarte KRISTINA LÅNG · RADIOLOGIST, LUND UNIVERSITY",
+"picture": "Morgendämmerung in einer schwedischen Klinik, hohe Fenster: Eine Ärztin im weißen Kittel, winzig vor einer Leuchtwand, groß wie ein Tor. Sie zieht eine Aufnahme am Seil hinauf, Glasflächen schieben sich davor, zwei Halbmonde aus Licht gehen an. Namenskarte Kristina Lång · Associate professor, Lund University",
 "mark": "N"
 },
 {
@@ -1625,7 +1625,7 @@
 "dur": 4.31,
 "text": "A lottery split more than a hundred thousand women into two groups.",
 "type": "E",
-"picture": "Die Halbmonde werden die zwei geschwungenen Läufe einer großen Treppe, genau von vorn, in der Mitte das hohe Fenster. Unten kommt ein Strom von Frauen herein, auf dem Absatz dreht sich eine gläserne Lostrommel. Jede zieht ein Los und geht nach links oder rechts: 100,000+ WOMEN",
+"picture": "Die Halbmonde werden die zwei geschwungenen Läufe einer großen Treppe, genau von vorn, in der Mitte das hohe Fenster. Unten kommt ein Strom von Frauen herein, auf dem Absatz dreht sich eine gläserne Lostrommel mit Losen in zwei Farben. Jede zieht ein Los und geht nach links oder rechts. Auf dem Fries über den Fenstern steht in Buchstaben aus Licht: 100,000+ WOMEN",
 "mark": "N*"
 },
 {
@@ -1634,7 +1634,7 @@
 "dur": 5.53,
 "text": "One group's scans were read with the help of artificial intelligence, the other's without.",
 "type": "E",
-"picture": "Oben an den zwei Läufen zwei helle Räume: links eine Ärztin mit dem Cyan-Ring neben sich, rechts zwei Ärztinnen ohne ihn",
+"picture": "Die Kamera steigt zu den zwei Lesesälen links und rechts vom Fenster: links eine Ärztin, neben ihr die Cyan-Scheibe, darunter WITH AI; rechts kommt zur ersten eine zweite Ärztin dazu, darunter WITHOUT AI",
 "mark": "B"
 },
 {
@@ -1643,7 +1643,7 @@
 "dur": 2.02,
 "text": "The first numbers were strong.",
 "type": "E",
-"picture": "An den Geländern gehen Lichter an, eins für jeden gefundenen Krebs, links schneller als rechts",
+"picture": "An den Geländern gehen Lampen an, und goldenes Licht klettert die Stufen hinauf, links und rechts im selben Takt. Rechts bleibt es ein Stück vor dem Raum stehen, links steigt es weiter bis vor die Tür der Ärztin mit der Maschine",
 "mark": "B"
 },
 {
@@ -1652,7 +1652,7 @@
 "dur": 5.81,
 "text": "With the machine, doctors found more cancers, and they had forty-four percent less to read.",
 "type": "E",
-"picture": "Links werden es mehr: MORE CANCERS FOUND. Dann leuchten die Stufen als Aufnahmen auf, die noch zu lesen sind, und im linken Lauf klappt fast jede zweite weg: 44% LESS TO READ",
+"picture": "Auf dem Fries: MORE CANCERS FOUND. Dann leuchten die Seitenstufen als Aufnahmen auf, die noch zu lesen sind, und im linken Lauf klappt fast jede zweite weg: 44% LESS TO READ",
 "mark": "B*"
 },
 {
@@ -1661,7 +1661,7 @@
 "dur": 3.13,
 "text": "Most of us would have handed out the checkmark right there.",
 "type": "E",
-"picture": "Unten geht die Tür auf: Eine ganze Menge trägt einen riesigen goldenen Haken auf den Schultern herein, wie einen Baum, einer hält schon die Leiter bereit",
+"picture": "Unten geht seitlich eine hohe Tür auf: Eine ganze Menge trägt einen riesigen goldenen Haken an Stangen hoch über den Köpfen herein, einer hält schon die Leiter bereit",
 "mark": "N"
 },
 {
@@ -1670,7 +1670,7 @@
 "dur": 3.3,
 "text": "She called those numbers \"not enough on their own.\"",
 "type": "E",
-"picture": "Auf dem Absatz hebt Kristina Lång die Hand. Alle bleiben mitten im Schritt stehen, der Haken schwankt nach: “NOT ENOUGH ON THEIR OWN”",
+"picture": "Auf dem Absatz hebt Kristina Lång die Hand. Alle bleiben mitten im Schritt stehen, der Haken schwankt nach, auf dem Fries: “NOT ENOUGH ON THEIR OWN”",
 "mark": "B*"
 },
 {
@@ -1679,7 +1679,7 @@
 "dur": 2.43,
 "text": "They couldn't answer one question.",
 "type": "S",
-"picture": "Von der Treppe hinunter zur offenen Tür: Frauen gehen hinaus in den Wintermorgen, jede mit einem Brief in der Hand, YOU'RE FINE",
+"picture": "In einer einzigen Fahrt durch das hohe Fenster hinaus, das Fenster ist jetzt die offene Tür: Frauen gehen in den Wintermorgen, wir lesen einer von ihnen über die Schulter: YOU'RE FINE",
 "mark": "N"
 },
 {
@@ -1697,7 +1697,7 @@
 "dur": 2.43,
 "text": "You only find that out by waiting.",
 "type": "S",
-"picture": "Zurück in der Halle: Der goldene Haken lehnt an der Wand, die Träger sind fort. Kristina Lång setzt sich daneben auf die Stufen",
+"picture": "Rückwärts durch dasselbe Fenster zurück in die Halle, ihr kleines Licht ist draußen im Schnee noch zu sehen: Der goldene Haken lehnt am Treppenlauf, die Träger sind fort. Kristina Lång hockt daneben auf den Stufen",
 "mark": "N"
 },
 {
@@ -1706,7 +1706,7 @@
 "dur": 5.54,
 "text": "So she waited, until every one of those women had been followed for two years.",
 "type": "E",
-"picture": "Zeitraffer um sie herum: Die Frauen kommen und gehen als weicher Strom, sie sitzt still. Im hohen Fenster ein Papierstern im Schnee, Birkengrün, wieder der Stern, wieder Grün: 2 YEARS",
+"picture": "Zeitraffer um sie herum: Die Frauen kommen und gehen als weicher Strom, sie wartet still. Im hohen Fenster ein Papierstern im Schnee, Birkengrün, wieder der Stern, wieder Grün, die Sonne wandert über den Boden, auf dem Fries: 2 YEARS",
 "mark": "B*"
 },
 {
@@ -1724,7 +1724,7 @@
 "dur": 4.89,
 "text": "The doctors with the machine hadn't missed any more cancers than the doctors without it.",
 "type": "E",
-"picture": "An beiden Geländern gehen die Lichter für die übersehenen Fälle an, gleich viele links wie rechts: MISSED · NOT MORE",
+"picture": "An beiden Geländern gehen die Lichter für die übersehenen Fälle an, gleich viele bei WITH AI wie bei WITHOUT AI. Auf dem Fries: MISSED: NO MORE THAN WITHOUT AI",
 "mark": "N*"
 },
 {
@@ -1733,7 +1733,7 @@
 "dur": 2.21,
 "text": "That's a checkmark you could show your mother.",
 "type": "S",
-"picture": "Jetzt wird der goldene Haken aufgerichtet, und sein Licht füllt die Halle. Du stehst mit deiner Mutter am Arm davor, winzig",
+"picture": "Jetzt wird der goldene Haken aufgerichtet, und sein Licht füllt die Halle. Du und deine Mutter an deinem Arm kommt an der Kamera vorbei herein und steht klein davor",
 "mark": "B*"
 },
 {
@@ -1742,7 +1742,7 @@
 "dur": 4.47,
 "text": "It's one kind of scan, in one country, and it took years.",
 "type": "E",
-"picture": "Rückwärts in ein riesiges dunkles Archiv: eine Wand aus Hunderten Leuchtkästen, und alle sind dunkel bis auf diesen einen. Darunter drei kleine Schilder: BREAST SCANS · SWEDEN · YEARS",
+"picture": "Rückwärts: Die goldene Halle ist das Bild in einem einzigen hellen Leuchtkasten mit goldenem Haken, ringsum Hunderte dunkle mit Knochen, Zähnen, Lungen und leeren Kästchen. Kristina Lång zieht darunter drei Schilder herunter, eins je Wort: BREAST SCANS · SWEDEN · IT TOOK YEARS",
 "mark": "N"
 },
 {
@@ -1751,7 +1751,7 @@
 "dur": 2.26,
 "text": "And if nobody goes to that trouble?",
 "type": "S",
-"picture": "Auch der eine fängt an zu flackern",
+"picture": "Sie geht die Wand entlang ins Dunkel, niemand kommt nach. Auch der eine Kasten flackert und geht aus",
 "mark": "B"
 },
 {
@@ -1760,7 +1760,7 @@
 "dur": 1.72,
 "text": "You know the answer from school.",
 "type": "S",
-"picture": "Er geht aus, und sein weißes Rechteck ist ein leeres Blatt auf einer Schulbank im Nachmittagslicht. Davor du als Kind, die Füße reichen nicht bis zum Boden",
+"picture": "Aus dem erloschenen Kasten löst sich ein weißes Blatt, fliegt heran und liegt leer auf einer Schulbank im Nachmittagslicht. Davor du als Kind, die Füße reichen nicht bis zum Boden",
 "mark": "N"
 },
 {
@@ -1769,7 +1769,7 @@
 "dur": 3.11,
 "text": "When a blank gets zero points, you guess.",
 "type": "E",
-"picture": "Der Testbogen genau von oben: ein leeres Feld, daneben 0. Das Kind dreht den Bleistift wie eine Flasche, er zeigt auf B, also kreuzt es B an",
+"picture": "Der Testbogen genau von oben, Fensterlicht liegt darüber: oben ein leeres Feld, daneben 0, unten A, B, C, D, rechts ein leerer Rahmen FIG. 1. Unten im Bild du als Kind von oben, gelb. Dein Finger dreht den Bleistift wie eine Flasche, er zeigt auf B, also Kreuz bei B",
 "mark": "N"
 },
 {
@@ -1778,7 +1778,7 @@
 "dur": 4.76,
 "text": "Give a machine zero points for \"I don't know,\" and it learns to guess too.",
 "type": "E",
-"picture": "Dieselbe Bank, derselbe Bogen, jetzt im Cyan-Licht: I DON'T KNOW, daneben 0. Auch die Maschine lässt den Bleistift kreisen",
+"picture": "Dieselbe Bank, derselbe Bogen, jetzt im Cyan-Licht, und auf deinem Platz sitzt die Scheibe: I DON'T KNOW, daneben 0. Auch die Maschine lässt den Bleistift kreisen",
 "mark": "B"
 },
 {
@@ -1787,7 +1787,7 @@
 "dur": 2.5,
 "text": "That's part of why it makes things up.",
 "type": "E",
-"picture": "Der Bleistift hört nicht mehr auf: Am Rand zeichnet er mit sicherem Strich ein Tier, das es nicht gibt, vorn Elch, hinten Fisch, sauber beschriftet: FIG. 1",
+"picture": "Der Bleistift hört nicht mehr auf: In den leeren Rahmen FIG. 1 zeichnet er mit sicherem Strich ein Tier, das es nicht gibt, vorn Elch, hinten Fisch. Die 0 steht noch daneben",
 "mark": "B*"
 },
 {
@@ -1796,7 +1796,7 @@
 "dur": 6.61,
 "text": "Years from now, your mother's scan results are on the kitchen table, and you ask the machine about a shadow.",
 "type": "S",
-"picture": "Jahre später, die Küche im Morgenlicht: Du und deine Mutter am Tisch. Du hältst ihre Aufnahme ans Fenster, die Sonne macht sie hell, und darin ist ein kleiner Schatten. Auf dem Fensterbrett leuchtet die Cyan-Scheibe, klein wie ein Kieselstein",
+"picture": "Jahre später, die Küche im Morgenlicht: Das Blatt mit dem Tier wird gegen die Sonne gehoben, sie brennt sich hindurch, und es ist die Aufnahme deiner Mutter, die du ans Fenster hältst. Darin ein kleiner Schatten, sie hebt den Kopf dazu. Dann steigt die Cyan-Scheibe vom Fensterbrett auf, klein wie ein Kieselstein, und legt ihren Ring um den Schatten",
 "mark": "N"
 },
 {
@@ -1805,7 +1805,7 @@
 "dur": 5.26,
 "text": "The old ones would probably have sounded certain, with some small print at the bottom.",
 "type": "E",
-"picture": "Im flachen Morgenlicht steht am Ende einer leeren Ebene ein Bogen aus Stein, hoch wie ein Stadttor, darin tief eingemeißelt: IT'S NOTHING. Die Kamera sinkt daran hinunter. Du kniest winzig am Sockel und wischst den Sand von der letzten Zeile: may contain mistakes",
+"picture": "Das Fenster ist ein Bogen aus Stein, hoch wie ein Stadttor am Ende einer leeren Ebene, darin tief eingemeißelt: IT'S NOTHING. Die Kamera sinkt daran hinunter. Du kommst um den Sockel, kniest dich hin und wischst den Sand von der letzten Zeile: may contain mistakes",
 "mark": "N*"
 },
 {
@@ -1814,7 +1814,7 @@
 "dur": 4.27,
 "text": "This one says, \"Most of this is normal, and I'm sure of that.",
 "type": "E",
-"picture": "WOW Station 5: Durch den Bogen sehen wir wieder das Küchenfenster und gehen ganz in die Aufnahme hinein. Hinter ihr steigt die Sonne, und das Licht läuft durch all die feinen Verästelungen, bis das ganze Bild leuchtet: I'M SURE OF THAT",
+"picture": "WOW Station 5: Aus der Sonne im Tor wächst die Aufnahme deiner Mutter, groß wie der Himmel. Hinter ihr steigt die Sonne, und das Licht läuft durch all die feinen Verästelungen, bis das ganze Bild leuchtet: I'M SURE OF THAT. Auf dem Grat davor, winzig, ihr beide",
 "mark": "N*"
 },
 {
@@ -1832,7 +1832,7 @@
 "dur": 2.1,
 "text": "Ask her doctor about that one.\"",
 "type": "E",
-"picture": "Der Ring ist das Bruststück eines Stethoskops, der Schlauch führt hinauf zu einer Ärztin im weißen Kittel",
+"picture": "Eine Lichtwelle, dahinter ist es Tag: Der Ring ist das Bruststück eines Stethoskops in der Hand einer Ärztin im weißen Kittel. Der Schlauch vor dem Weiß ist ein großes Fragezeichen, der Ring sein Punkt. Sie neigt den Kopf zu deiner Mutter, die links vorn von hinten zu sehen ist",
 "mark": "N"
 },
 {
@@ -1841,7 +1841,7 @@
 "dur": 3.9,
 "text": "It told you what it doesn't know, so you can believe the rest.",
 "type": "S",
-"picture": "Wieder der Küchentisch: Das Licht des Baums liegt über Tisch und Händen, deine Hand auf ihrer. Zwischen den Tassen bleibt ein kleiner runder Fleck dunkel, und ihr seht beide hin",
+"picture": "Das Fensterlicht von der Wand schiebt sich in vier Feldern über das Bild, und darin liegt wieder der Küchentisch, jetzt von oben: Das Licht der Aufnahme liegt ruhig unter Tassen und Händen, deine Hand auf ihrer. Zwischen den Tassen ein kleiner dunkler Fleck, die Cyan-Scheibe daneben hält ihren Ring darum",
 "mark": "N"
 },
 {
@@ -1850,7 +1850,7 @@
 "dur": 3.74,
 "text": "Years ago, somebody gave it a point for \"I don't know.\"",
 "type": "E",
-"picture": "Der runde Fleck ist die 0 auf dem Testbogen von damals: Jemand wischt sie weg und legt neben I DON'T KNOW einen goldenen Punkt",
+"picture": "Der Testbogen von damals wird über den Tisch geschoben, neben I DON'T KNOW steht eingekreist die 0: Eine Hand radiert sie weg, die andere klebt einen goldenen Punkt an ihre Stelle",
 "mark": "N"
 },
 {
@@ -1859,7 +1859,7 @@
 "dur": 1.97,
 "text": "Who's giving out the points today?",
 "type": "E",
-"picture": "Der Punkt ist eine Kugel in einem Kaugummiautomaten, hoch wie ein Turm und randvoll mit goldenen Punkten. Du stehst winzig davor und siehst hinauf",
+"picture": "Goldene Punkte schütten sich über den Bogen, die Kamera geht zurück, und sie sind der Bauch eines Kaugummiautomaten, hoch wie ein Turm in freiem Land. Du stehst winzig davor und siehst hinauf",
 "mark": "N*"
 },
 {
@@ -1868,7 +1868,7 @@
 "dur": 3.03,
 "text": "Often, it's the companies building the machines.",
 "type": "E",
-"picture": "Im Sockel brennt Licht, dort sitzt die Firma: Ihre Leute drehen selbst an der Kurbel, und die Punkte rollen in ihre eigene Cyan-Scheibe",
+"picture": "Im Sockel brennt Licht hinter einer Bogentür, dort arbeitet die Firma: Ihre Leute gehen selbst um eine große Schraube, und die Punkte rollen über eine Rutsche in ihre eigene Cyan-Scheibe",
 "mark": "B"
 },
 {
@@ -1877,7 +1877,7 @@
 "dur": 6.48,
 "text": "They write the graded exercises themselves, or they buy them, sometimes for two thousand dollars apiece.",
 "type": "E",
-"picture": "Oben schieben sie selbst geschriebene Übungsblätter hinein. Dann auf „buy“: ein einziges Schulblatt auf einer Staffelei im Scheinwerfer wie ein Gemälde, ringsum gehen Bieterschilder hoch: SOMETIMES $2,000",
+"picture": "Oben auf dem Deckel schreiben sie die Übungsblätter selbst, geben sich den Punkt selbst und schieben sie hinein. Das letzte Blatt hebt ab und dreht sich um: Auf der Rückseite steht deine HOMEWORK und füllt das Bild. Dann auf „buy“ hängt sie im Goldrahmen auf einer Staffelei im Scheinwerfer, daneben der Auktionator, ringsum gehen Schilder hoch: SOMETIMES $2,000",
 "mark": "N"
 },
 {
@@ -1886,7 +1886,7 @@
 "dur": 2.53,
 "text": "You did your homework for free.",
 "type": "S",
-"picture": "Dasselbe Blatt hängt mit einem Magneten am Kühlschrank deiner Kindheit, du auf Zehenspitzen davor",
+"picture": "Die Bühne versinkt, der Vorhang geht auf, und dahinter hängt dasselbe Blatt mit einem Magneten am Kühlschrank deiner Kindheit, du auf Zehenspitzen davor. Am Ende reißt ein Windstoß es mit",
 "mark": "N"
 },
 {
@@ -1895,7 +1895,7 @@
 "dur": 4.45,
 "text": "They're in a race, and in a race you grade what's quick to grade.",
 "type": "E",
-"picture": "Boxenstopp vom Boden aus: ein Reifen, groß wie ein Haus, dahinter der Wagen mit der Cyan-Scheibe. Die Mannschaft schlägt goldene Haken auf alles, was schnell geht, Reifen, Reifen, Tank",
+"picture": "Boxenstopp vom Boden aus: ein Reifen, groß wie ein Haus, dahinter der Wagen, am Steuer die Cyan-Scheibe. Die Mannschaft mit Helmen schlägt goldene Haken auf alles, was schnell geht, Reifen, Reifen, Tank. Vorn liegt von Anfang an ein Blatt: SAFE? · TAKES TWO YEARS",
 "mark": "N*"
 },
 {
@@ -1904,7 +1904,7 @@
 "dur": 1.95,
 "text": "You don't wait two years.",
 "type": "E",
-"picture": "Der Wagen schießt davon. Im Windstoß bleibt das Blatt liegen, das niemand angefasst hat: SAFE? · CHECK IN TWO YEARS",
+"picture": "Der Wagen schießt davon, sein Fahrtwind hebt das Blatt kurz an und legt es wieder hin: SAFE? · TAKES TWO YEARS. Das Kästchen ist leer. Die Stiefel der Mannschaft rennen daran vorbei, ihre Schatten laufen darüber. Dann füllt die Frage das ganze Bild, und ihr Papier klappt nach hinten in den Winterabend",
 "mark": "B"
 },
 {
@@ -1913,7 +1913,7 @@
 "dur": 5.42,
 "text": "This winter, while you're at work, somebody is deciding what the machine gets points for.",
 "type": "M",
-"picture": "Winterabend über verschneitem Land: Ein riesiger dunkler Mensch geht mit weiten Schritten und sät wie ein Bauer goldene Punkte aus der Hand, hierhin, dorthin. Vorn klein und hell deine Glasfront, du arbeitest und siehst es nicht",
+"picture": "Winterabend über verschneitem Land: Ein riesiger dunkler Mensch mit Hut geht mit weiten Schritten über den Hügelkamm und sät wie ein Bauer goldene Punkte aus der Hand, auch auf dein Dach. Vorn klein und hell deine Glasfront, du arbeitest und siehst es nicht",
 "mark": "N*"
 },
 {
@@ -1922,7 +1922,7 @@
 "dur": 1.78,
 "text": "It doesn't have to be a lab.",
 "type": "M",
-"picture": "Wo die Punkte liegen, leuchtet der Schnee. Hinter dem Riesen gehen jetzt andere über das Feld, kleiner, jeder mit einem eigenen Beutel",
+"picture": "Wo die Punkte liegen, leuchtet der Schnee. Hinter dem Riesen kommen jetzt andere über den Kamm, kleiner, jeder mit einem eigenen Beutel",
 "mark": "B"
 },
 {
@@ -1931,7 +1931,7 @@
 "dur": 2.85,
 "text": "Nurses know what a safe night shift looks like.",
 "type": "S",
-"picture": "Eine von ihnen ist die Pflegerin in dem Nachtflur aus dem Bootsbild: Sie legt goldene Punkte von Tür zu Tür. Das Licht am Boden hört auf zu kreisen und folgt ihr als gerader Weg, über der Tür geht die Ruflampe aus",
+"picture": "Eine von ihnen ist die Pflegerin in dem Nachtflur aus dem Bootsbild: Sie kniet an der Tür und legt goldene Punkte von Tür zu Tür. Das Boot aus Licht am Boden hört auf zu kreisen und folgt ihnen geradeaus, über der Tür geht die Ruflampe aus",
 "mark": "N*"
 },
 {
@@ -1940,7 +1940,7 @@
 "dur": 3.36,
 "text": "Teachers can tell when a child is only repeating.",
 "type": "M",
-"picture": "Klassenzimmer, über die Schulter der Lehrerin: Ein Kind sagt vor der Tafel seinen Satz auf. Sein Schatten auf der Tafel hat Schnabel und Federn eines Papageis. Den goldenen Punkt behält sie noch in der Hand",
+"picture": "Klassenzimmer, über die Schulter der Lehrerin: Ein Kind sagt vor der Tafel seinen Satz auf. Sein Schatten auf der Tafel wächst zu einem Papagei mit Schnabel und Federn. Den goldenen Punkt hält sie hinter dem Rücken zurück",
 "mark": "N*"
 },
 {
@@ -1949,7 +1949,7 @@
 "dur": 5.01,
 "text": "Once that's a test, no hospital or school has to take anybody's word for it.",
 "type": "E",
-"picture": "Vor Krankenhaus und Schule liegt dieselbe Spur aus goldenen Punkten auf dem Pflaster. Ein Verkäufer schiebt seine Cyan-Scheibe heran, über ihm bläht sich eine Sprechblase immer größer: TRUST US. Die Pflegerin an der Tür sieht gar nicht hin, sie zeigt auf die Spur: erst da entlang",
+"picture": "Vor Krankenhaus und Schule liegt dieselbe Spur aus goldenen Punkten auf dem Pflaster. Ein Verkäufer schiebt seine Cyan-Scheibe auf einem Wagen heran, über ihm bläht sich eine Sprechblase immer größer: TRUST US. Die Pflegerin zeigt auf die Spur: erst da entlang. Die Blase wird schlaff",
 "mark": "N"
 },
 {
@@ -1958,7 +1958,7 @@
 "dur": 1.83,
 "text": "You don't have to, either.",
 "type": "S",
-"picture": "Dein Küchentisch bei Nacht, die Lampe geht an",
+"picture": "Der Platz wird dunkel, ein goldener Punkt bleibt und ist die Öffnung deiner Küchenlampe: dein Küchentisch, die Lampe geht an",
 "mark": "N"
 },
 {
@@ -1967,7 +1967,7 @@
 "dur": 3.5,
 "text": "Back at your kitchen table, you're the one giving the test.",
 "type": "M",
-"picture": "Das Bild aus dem Hook, umgedreht: Jetzt sitzt du auf der Seite der Prüferin, mit Stift und Stapel, und dir gegenüber wartet die Cyan-Scheibe, klein wie ein Prüfling",
+"picture": "Das Bild aus dem Hook, umgedreht: Jetzt sitzt du auf der Seite der Prüferin, den Unterarm auf dem Tisch, mit Stift und Karte TEN CASES, und dir gegenüber wartet die Cyan-Scheibe auf einem Stapel Bücher, klein wie ein Prüfling. Dein Stift tippt auf „one“ und auf „test“ auf die Karte",
 "mark": "B*"
 },
 {
@@ -1985,7 +1985,7 @@
 "dur": 3.5,
 "text": "Give them to the machine without your answers, and compare.",
 "type": "E",
-"picture": "Deine Antworten bleiben unter deiner Hand. Die Karten gleiten ins Cyan-Licht, seine Antworten kommen zurück und legen sich Paar für Paar neben deine: YOURS · ITS",
+"picture": "Deine Antworten bleiben unter deiner Hand. Die Karten gleiten ins Cyan-Licht, seine Antworten kommen zurück, und je zwei Hälften einer Zeichnung legen sich aneinander, oben AI, unten YOU",
 "mark": "B"
 },
 {
@@ -1994,7 +1994,7 @@
 "dur": 3.51,
 "text": "By bedtime, you'll know where it slips in your line of work.",
 "type": "E",
-"picture": "Sieben Paare passen. Drei rutschen auseinander und glühen bernsteinfarben; draußen ist es Nacht, im Türrahmen tappen Kinderfüße im Schlafanzug vorbei",
+"picture": "Sieben Zeichnungen passen zusammen. Drei rutschen auseinander und glühen bernsteinfarben; draußen ist es Nacht, im Türrahmen tappen Kinderfüße im Schlafanzug vorbei",
 "mark": "B*"
 },
 {
@@ -2003,7 +2003,7 @@
 "dur": 2.42,
 "text": "Not even its builders know that.",
 "type": "E",
-"picture": "Vor deinem dunklen Küchenfenster drängen sich die Erbauer der Maschine, Planrollen unter dem Arm, und recken die Hälse nach deinem Blatt",
+"picture": "An deinem dunklen Küchenfenster drängen sich die Erbauer der Maschine mit Helm und Planrolle, die Hände flach an der Scheibe, und recken die Hälse nach dem Blatt in deiner Hand, auf dem drei Paare glühen",
 "mark": "N"
 },
 {
@@ -2012,7 +2012,7 @@
 "dur": 4.5,
 "text": "But aren't you training your own replacement?",
 "type": "S",
-"picture": "Dein gelber Regenmantel am Haken im Flur dreht sich langsam um. In der Kapuze leuchtet die Cyan-Scheibe (letztes Bild vor Mid-Roll 5)",
+"picture": "Das Küchenlicht geht zurück. Dein gelber Regenmantel am Haken im Flur dreht sich langsam um. In der Kapuze leuchtet die Cyan-Scheibe (letztes Bild vor Mid-Roll 5)",
 "mark": "N MR"
 },
 {
@@ -2021,7 +2021,7 @@
 "dur": 1.95,
 "text": "Not with ten cases.",
 "type": "E",
-"picture": "Ein See aus Cyan-Licht bis zum Horizont, Nacht. Zehn Karten fallen wie Blätter darauf, zehn winzige Ringe, dann ist er wieder glatt",
+"picture": "Ein See aus Cyan-Licht bis zum Horizont, Nacht. Die Scheibe aus der Kapuze steht an derselben Stelle über dem Wasser. Zehn Karten fallen wie Blätter darauf, zehn winzige Ringe, dann ist er wieder glatt",
 "mark": "N"
 },
 {
@@ -2030,7 +2030,7 @@
 "dur": 3.37,
 "text": "You'll be wiser in the morning, and the machine won't.",
 "type": "E",
-"picture": "Dein Bett steht am Ufer. Die Sonne geht auf und trifft nur dich: Du setzt dich auf, streckst dich, dein Schatten wird lang. Der See liegt genauso da wie gestern Abend",
+"picture": "Dein Bett steht am Ufer. Hinter den Hügeln geht die Sonne auf, aber nur auf deiner Seite: Du setzt dich auf und streckst dich. Drüben bleibt es Nacht, der See liegt genauso da wie gestern Abend",
 "mark": "B*"
 },
 {
@@ -2039,7 +2039,7 @@
 "dur": 4.26,
 "text": "If your whole trade writes a test, then partly, yes.",
 "type": "E",
-"picture": "Eine Schneiderpuppe mit der Cyan-Scheibe als Kopf: Einer nach dem anderen aus deinem Beruf steckt eine Karte an sie, bis daraus ein halber gelber Mantel wird. Ein Ärmel fehlt: PARTLY",
+"picture": "Eine Schneiderpuppe mit der Cyan-Scheibe als Kopf: Leute aus deinem Beruf stecken Prüfkarten an sie, bis daraus ein halber gelber Mantel wird. Der zweite Ärmel fehlt, am Holzarm hängt das Schild PARTLY",
 "mark": "N*"
 },
 {
@@ -2048,7 +2048,7 @@
 "dur": 3.31,
 "text": "But those checkmarks are coming with you or without you.",
 "type": "E",
-"picture": "Die goldenen Nadeln heben ab und sind Haken, geformt wie Zugvögel: Ein ganzer Schwarm zieht über den Himmel auf dich zu und über dich hinweg, ob du winkst oder nicht",
+"picture": "Die goldenen Nadeln heben ab und sind Haken: Als Zugvogelkeil ziehen sie über den Abendhimmel, ob du winkst oder nicht. Ein Nachzügler kommt genau auf die Linse zu",
 "mark": "N*"
 },
 {
@@ -2057,7 +2057,7 @@
 "dur": 2.25,
 "text": "With you, it learns the night shift.",
 "type": "M",
-"picture": "Der Nachtflur ein drittes Mal: Du gehst voran, die Scheibe folgt dir in einer geraden Lichtlinie von Tür zu Tür, eine Ruflampe nach der anderen geht aus",
+"picture": "Der Klinikflur bei Nacht: Du gehst voran, die Scheibe folgt dir in einer geraden Lichtlinie von Tür zu Tür, eine Ruflampe nach der anderen geht aus",
 "mark": "N"
 },
 {
@@ -2066,7 +2066,7 @@
 "dur": 3.11,
 "text": "Without you, it learns to drive in circles.",
 "type": "M",
-"picture": "Du trittst aus dem Bild. Ihre Linie biegt ab, krümmt sich und schließt sich zum Kreis",
+"picture": "Du bist zur Seite getreten und bleibst dunkel am rechten Rand stehen, die Ruflampen gehen wieder an. Die Scheibe rollt an dir vorbei, ihre Linie biegt ab, krümmt sich und schließt sich zum Kreis",
 "mark": "B"
 },
 {
@@ -2084,7 +2084,7 @@
 "dur": 2.69,
 "text": "For some lines, there isn't even a test yet.",
 "type": "E",
-"picture": "Langsam an den unteren Zeilen entlang: Vor manchen steht gar kein Kasten, nur blankes Papier",
+"picture": "Dicht an den unteren Zeilen entlang: Vor manchen steht gar kein Kasten, nur blankes Papier. Ein goldener Haken sucht seinen Platz und findet keinen",
 "mark": "B"
 },
 {
@@ -2093,7 +2093,7 @@
 "dur": 5.86,
 "text": "The man who wants it to book a restaurant doubts there'll ever be one test for the whole page.",
 "type": "E",
-"picture": "Am Fuß des Blatts steht ein winziger Restauranttisch mit weißem Tuch und Kerze, darauf RESERVED. Ein Mann ohne Gesicht sitzt daran, sieht das Blatt hinauf und schüttelt langsam den Kopf. Namenskarte KORAY KAVUKCUOGLU",
+"picture": "Am Fuß des Blatts steht ein winziger Restauranttisch für einen, mit weißem Tuch und Kerze, darauf RESERVED. Ein Mann ohne Gesicht sitzt daran, sieht das Blatt hinauf und schüttelt langsam den Kopf. Namenskarte KORAY KAVUKCUOGLU",
 "mark": "N"
 },
 {
@@ -2111,7 +2111,7 @@
 "dur": 5.95,
 "text": "One of the men who started that same lab says it's probably only a few short years away.",
 "type": "E",
-"picture": "Abendlicht flach über Asphalt, ein Hüpfspiel aus Kreide: vier Kästchen, auf jedem ein Wort, A · FEW · SHORT · YEARS, dahinter ganz nah der goldene Halbkreis. Daneben steht einer mit der Kreide in der Hand. Namenskarte DEMIS HASSABIS · CO-FOUNDER AND CHAIR, GOOGLE DEEPMIND",
+"picture": "Abendlicht flach über Asphalt, darauf ein Hüpfspiel aus Kreide: ein Feld, zwei nebeneinander, ein Feld, und am Ende, genau so breit wie das letzte Feld, der goldene Halbkreis unter der Sonne. Der Mann am Rand wirft sein Kreidestück, es springt von Kästchen zu Kästchen und hinterlässt je ein Wort: A · FEW · SHORT · YEARS. Namenskarte DEMIS HASSABIS · CO-FOUNDER AND CHAIR, GOOGLE DEEPMIND",
 "mark": "N"
 },
 {
@@ -2120,7 +2120,7 @@
 "dur": 4.38,
 "text": "In the same essay, he admits that nobody in the world knows for sure.",
 "type": "E",
-"picture": "Es fängt an zu regnen. Die Tropfen waschen Kästchen um Kästchen fort, auch den goldenen Halbkreis. Auf dem nassen Boden spiegelt sich nur noch: “NOBODY IN THE WORLD KNOWS FOR SURE”",
+"picture": "Es fängt an zu regnen. Die Tropfen waschen Kästchen um Kästchen fort, auch den goldenen Halbkreis. Auf dem nassen Boden steht neben seinem Spiegelbild nur noch: “NOBODY IN THE WORLD KNOWS FOR SURE”",
 "mark": "B*"
 },
 {
@@ -2129,7 +2129,7 @@
 "dur": 3.01,
 "text": "So anybody who gives you a date is guessing.",
 "type": "E",
-"picture": "Ein Partyspiel an einer langen hellen Wand: Drei Leute mit verbundenen Augen tasten sich vor, und jeder steckt mit seiner Nadel ein anderes Jahr an: 2027, 2031, 2040",
+"picture": "Die Buchstaben seines Satzes steigen auf und sind die Wimpel eines Partyspiels an einer langen hellen Wand: Drei Leute mit verbundenen Augen tasten sich vor, und jeder steckt mit seiner Nadel ein anderes Jahr an: 2027, 2031, 2040",
 "mark": "N"
 },
 {
@@ -2147,7 +2147,7 @@
 "dur": 5.73,
 "text": "So when somebody tells you artificial general intelligence has arrived, you'll know what to ask.",
 "type": "M",
-"picture": "Festumzug in einer Straßenschlucht: Die Cyan-Scheibe schwebt als Ballon heran, groß wie ein Haus, an Seilen, im Konfetti, auf dem Spruchband AGI HAS ARRIVED. Du winzig in der Menge hebst die Hand",
+"picture": "Der goldene Punkt platzt zu Konfetti, und aus ihm öffnet sich eine Straßenschlucht: Die Cyan-Scheibe schwebt als Ballon heran, groß wie ein Haus, darunter rollt das Spruchband AGI HAS ARRIVED aus. Alle jubeln, du stehst winzig davor und hebst die Hand",
 "mark": "N*"
 },
 {
@@ -2156,7 +2156,7 @@
 "dur": 2.35,
 "text": "Which line, and who checked it?",
 "type": "E",
-"picture": "Mit dem Konfetti fallen zwei Zettel in deine Hand: WHICH LINE? · WHO CHECKED IT?",
+"picture": "Mit dem Konfetti fallen zwei Zettel in deine offenen Hände über dem Pflaster: WHICH LINE? · WHO CHECKED IT?",
 "mark": "B*"
 },
 {
@@ -2165,7 +2165,7 @@
 "dur": 3.39,
 "text": "That still doesn't explain a man with an empty list.",
 "type": "S",
-"picture": "Ein langes, schmales Bord im Halbdunkel: Hier ist es die Kreideleiste unter Thomas Blooms leerer Tafel, darauf der Umschlag HIS REASON",
+"picture": "Ein langes, schmales Bord im Halbdunkel: Hier ist es die Kreideleiste unter Thomas Blooms Tafel mit den leeren Kästchen, darauf der Umschlag HIS REASON, er davor. Ein Kreidestummel rollt los",
 "mark": "N"
 },
 {
@@ -2174,7 +2174,7 @@
 "dur": 2.03,
 "text": "Or you, looking at the clock.",
 "type": "S",
-"picture": "Dasselbe Bord läuft nach rechts weiter und ist das Schlüsselbord in deinem Flur: der Autoschlüssel, darüber die Uhr, du davor",
+"picture": "Der Stummel rollt dasselbe Bord entlang bis in deinen Flur und stößt an den Autoschlüssel, darüber springt die Uhr auf 8:47, du davor",
 "mark": "B"
 },
 {
@@ -2183,7 +2183,7 @@
 "dur": 1.66,
 "text": "We'll get to both.",
 "type": "S",
-"picture": "Beides in einem Bild, der Umschlag und der Schlüssel",
+"picture": "Beides in einem Bild, ein einziges Bord: er vor dem Umschlag, du vor dem Schlüssel",
 "mark": "B"
 },
 {
@@ -2192,7 +2192,7 @@
 "dur": 2.36,
 "text": "But a full page isn't the end of it.",
 "type": "W",
-"picture": "LEITBILD: Die Kamera steigt am Blatt hoch und über seine Oberkante hinaus",
+"picture": "LEITBILD: Ein Licht läuft über den Umschlag, und hinter dem Licht ist er das Blatt. Die Kamera steigt daran hoch und über seine Oberkante hinaus",
 "mark": "N"
 },
 {
@@ -2210,7 +2210,7 @@
 "dur": 1.84,
 "text": "Superintelligence.",
 "type": "W",
-"picture": "SUPERINTELLIGENCE, quer über das erleuchtete Land",
+"picture": "SUPERINTELLIGENCE, quer über das erleuchtete Land, die Buchstaben werfen ihre Schatten auf uns zu",
 "mark": "B*"
 },
 {
@@ -2219,7 +2219,7 @@
 "dur": 5.01,
 "text": "And the line this channel cares about most is whether it does right by everybody.",
 "type": "E",
-"picture": "Ihr Licht fällt weit über das Land, aber hinter dem Blatt liegt ein langer Schatten, und in ihm stehen Menschen. Auf dem Boden an der Schattenkante: RIGHT BY EVERYBODY",
+"picture": "Ihr Licht fällt weit über das Land, aber hinter dem Blatt liegt ein langer Schatten, und in ihm stehen Menschen. Auf dem Boden, quer über die Schattenkante: RIGHT BY EVERYBODY",
 "mark": "N*"
 },
 {
@@ -2246,7 +2246,7 @@
 "dur": 2.4,
 "text": "Want to learn how films like this are made?",
 "type": "M",
-"picture": "Eine Wundertrommel dreht sich: Durch die Schlitze läuft die Figur im Regenmantel, Sprung für Sprung",
+"picture": "Der helle Fleck hebt sich vom Boden, richtet sich auf und ist der Schlitz einer Wundertrommel, die mit ihm aufsteht: Sie dreht sich, und durch die Schlitze läuft die Figur im Regenmantel, Sprung für Sprung",
 "mark": "N"
 },
 {
@@ -2273,7 +2273,7 @@
 "dur": 2.76,
 "text": "And the man who wiped his own list clean?",
 "type": "E",
-"picture": "Der Umschlag HIS REASON, riesig im Kerzenlicht: Das Siegel bricht, die Klappe geht auf, und die Kamera fährt hinein",
+"picture": "Aus dem Zettel wird der Umschlag HIS REASON, aus der Nadel sein Siegel, riesig im Kerzenlicht: Das Siegel bricht, die Klappe geht auf, und die Kamera fährt hinein",
 "mark": "N"
 },
 {
@@ -2282,7 +2282,7 @@
 "dur": 2.59,
 "text": "There was nothing wrong with his checkmarks.",
 "type": "E",
-"picture": "Innen steht die Schiefertafel: Die weggewischten Haken kommen als Kreidespuren zurück, einer nach dem anderen, jeder richtig",
+"picture": "Innen steht die Schiefertafel im Kerzenlicht: Die weggewischten Haken kommen zurück, einer nach dem anderen, und jeder blitzt an der Spitze auf, jeder richtig",
 "mark": "N"
 },
 {
@@ -2291,7 +2291,7 @@
 "dur": 7.32,
 "text": "But he said they gave the wrong impression, as if a question stopped being worth anything once somebody posted a proof.",
 "type": "E",
-"picture": "Jede Frage auf der Tafel glüht wie ein kleines Feuer. Kommt ein Haken davor, erlischt sie, eine nach der anderen, bis es dunkel ist. Er wischt, und sie glühen wieder",
+"picture": "Er steht am rechten Rand, von hinten. Jede Frage auf der Tafel glüht wie ein kleines Feuer. Kommt ein Haken davor, erlischt sie, eine nach der anderen, bis es dunkel ist. Dann hebt er selbst den Arm: ein einziger Zug mit dem Schwamm über die ganze Tafel, und hinter seiner Hand glühen sie wieder",
 "mark": "B*"
 },
 {
@@ -2300,7 +2300,7 @@
 "dur": 2.86,
 "text": "He wanted people to go on wondering.",
 "type": "S",
-"picture": "Die Tafel ist der Nachthimmel, die Fragezeichen sind Sterne. Darunter liegen Menschen auf einer Wiese und schauen hinauf",
+"picture": "Die Tafel ist der Nachthimmel, die Fragezeichen sind Sterne. Darunter sitzen du, deine Tochter und andere zurückgelehnt im Gras und schauen hinauf",
 "mark": "N*"
 },
 {
@@ -2318,7 +2318,7 @@
 "dur": 3.78,
 "text": "It will go on filling up, one checkmark at a time.",
 "type": "M",
-"picture": "Eine Sternschnuppe zieht einen Haken in eines der Kästchen, dann ist es wieder still",
+"picture": "Eine Sternschnuppe zieht den Haken in das Kästchen FOLD A TOWEL, deine Tochter zeigt hinauf. Nur COMFORT A CHILD bleibt leer, dann ist es wieder still",
 "mark": "B"
 },
 {
@@ -2327,7 +2327,7 @@
 "dur": 5.91,
 "text": "Someday there may even be one next to something you love, like singing a child to sleep.",
 "type": "S",
-"picture": "Kinderzimmer, ein Nachtlicht: Du sitzt am Bett und singst. Die Melodie kommt als fünf goldene Notenlinien aus dir und legt sich als Decke über sie",
+"picture": "Durch ihr Fenster zurück ins Kinderzimmer, ein Nachtlicht: Du sitzt am Bett und singst. Die Spur der Sternschnuppe ist die erste Zeile, die Melodie kommt als fünf feine goldene Notenlinien von deinen Lippen, zieht im Bogen durch das Zimmer und legt sich als Decke über ihre Füße",
 "mark": "N*"
 },
 {
@@ -2336,7 +2336,7 @@
 "dur": 3.06,
 "text": "All it says is that a machine can do it too.",
 "type": "E",
-"picture": "Neben deiner Melodie läuft jetzt eine zweite Stimme in Cyan mit",
+"picture": "Auf dem Bord leuchtet die Scheibe auf, und neben deiner Melodie läuft jetzt eine zweite Stimme in Cyan mit",
 "mark": "B"
 },
 {
@@ -2345,7 +2345,7 @@
 "dur": 2.12,
 "text": "It doesn't say you have to stop.",
 "type": "E",
-"picture": "Deine läuft weiter, breiter und wärmer, und deckt sie bis zu den Schultern zu",
+"picture": "Deine läuft weiter, breiter und wärmer, und deckt sie über Knie und Hände bis zu den Schultern zu",
 "mark": "B"
 },
 {
@@ -2354,7 +2354,7 @@
 "dur": 2.67,
 "text": "And nobody needs a grade to start.",
 "type": "S",
-"picture": "Früher: Sie ist ein Jahr alt und macht auf den Dielen die ersten Schritte auf dich zu. Ihre nassen Fußspuren leuchten hinter ihr",
+"picture": "Früher: Sie ist ein Jahr alt und macht auf den Dielen die ersten Schritte auf deine offenen Hände zu. Ihre nassen Fußspuren leuchten hinter ihr",
 "mark": "N*"
 },
 {
@@ -2363,7 +2363,7 @@
 "dur": 6.8,
 "text": "Bernhard Riemann wrote down his famous hunch in eighteen fifty-nine, and he never found out if he was right.",
 "type": "E",
-"picture": "Die Fußspuren sind Punkte auf einer Linie: 1859, Riemanns Feder setzt den letzten. Die Kerze brennt herunter, das Zimmer wird dunkel, das Fenster bleibt leer",
+"picture": "Die Kamera sinkt auf die letzte Fußspur: Ihre Zehen werden einer nach dem anderen zu Tinte, die Sohle ist ein Blatt Papier, und da sind sie Punkte auf einer Linie. 1859, Riemanns Feder setzt den letzten. Er sieht auf, das Fenster bleibt leer. Die Kerze geht aus, ein Rauchfaden steigt auf, sein Stuhl ist leer",
 "mark": "N*"
 },
 {
@@ -2372,7 +2372,7 @@
 "dur": 2.45,
 "text": "His grade came in November.",
 "type": "E",
-"picture": "Auf demselben Blatt geht ein Licht an: Im Fenster steht der neue Stern, NOVEMBER 2026",
+"picture": "Die Nächte ziehen über den leeren Tisch: Der Mond läuft durchs Fenster, das Licht der Scheiben schwenkt wie ein Uhrzeiger über sein Blatt. Dann steht im Fenster der neue Stern, die Punktreihe läuft bis zu ihm hinauf, NOVEMBER 2026",
 "mark": "B*"
 },
 {
@@ -2381,7 +2381,7 @@
 "dur": 3.17,
 "text": "Yours, for this morning, isn't coming at all.",
 "type": "S",
-"picture": "Der Himmel um den Stern wird hell, und er löst sich im Morgenlicht auf. Du stehst klein am Fenster deines Flurs und siehst hinauf: Für heute Morgen geht keiner auf",
+"picture": "Hinaus durch sein Fenster zum Stern: Es wird Morgen, und er löst sich auf. Darunter dein Haus von außen, du klein am hellen Fenster unter einem leeren Himmel: Für heute Morgen geht keiner auf",
 "mark": "N"
 },
 {
@@ -2390,7 +2390,7 @@
 "dur": 1.73,
 "text": "So why do you do it?",
 "type": "S",
-"picture": "Du siehst hinunter: Der Autoschlüssel liegt in deiner offenen Hand",
+"picture": "Du siehst hinunter: Der Autoschlüssel liegt in deiner offenen Hand und blitzt",
 "mark": "B"
 },
 {
@@ -2399,7 +2399,7 @@
 "dur": 2.33,
 "text": "Because you were never after a grade.",
 "type": "E",
-"picture": "Die Wand mit den vielen Morgen aus Station 3: Unter jedem Lichtfleck löst sich der leere Notenkreis auf, die Morgen bleiben",
+"picture": "Sein Glanz fliegt als Fensterlicht an die Wand mit den vielen Morgen aus Station 3: Unter jedem Lichtfleck schließt sich der leere Notenkreis zu einem goldenen Punkt und fällt zu Boden, die Morgen bleiben",
 "mark": "N*"
 },
 {
@@ -2408,7 +2408,7 @@
 "dur": 4.65,
 "text": "The machine gets good wherever somebody hands out points, at least so far.",
 "type": "E",
-"picture": "Dunkle Dielen, darauf eine Spur aus goldenen Punkten: Die Scheibe rollt ihr nach und nimmt jeden mit. Wo die Spur aufhört, bleibt sie stehen",
+"picture": "Dunkle Dielen, zwei Kinderstiefel, eine Spur aus goldenen Punkten: Die Scheibe rollt ihr nach, und jeder Punkt klebt an ihrem Rand. Wo die Spur aufhört, bleibt sie stehen",
 "mark": "N"
 },
 {
@@ -2417,7 +2417,7 @@
 "dur": 4.12,
 "text": "On Monday, you'll want to get it right because somebody is counting on you.",
 "type": "S",
-"picture": "Montag, deine Glasfront: Jemand wartet an deinem Tisch, eine Mappe an die Brust gedrückt, und richtet sich auf, als du kommst",
+"picture": "Montag: Im Fahrstuhl heißen die Knöpfe MON bis FRI, seine Türen nehmen den dunklen Flur mit. An deinem Tisch vor der Glasfront wartet jemand, eine Mappe an die Brust gedrückt, richtet sich auf, als du kommst, und reicht sie dir",
 "mark": "N"
 },
 {
@@ -2426,7 +2426,7 @@
 "dur": 3.8,
 "text": "This morning, you wanted to get it right because she's your daughter.",
 "type": "S",
-"picture": "Genau dieselbe Stelle im Bild, heute Morgen im Flur: deine Tochter mit dem Schulranzen",
+"picture": "Genau dieselbe Stelle im Bild, heute Morgen im Flur: Deine Tochter mit dem Schulranzen richtet sich auf und streckt dir die Hand hin",
 "mark": "B*"
 },
 {
@@ -2435,7 +2435,7 @@
 "dur": 2.09,
 "text": "What do you have that it doesn't?",
 "type": "W",
-"picture": "LEITBILD wie in der ersten Sekunde: du vor dem riesigen Blatt, der letzte Kasten leer",
+"picture": "Das Blatt fällt als Wand aus Licht zwischen dich und ihre Hand, dann taucht die Liste darauf auf. LEITBILD wie in der ersten Sekunde: du vor dem riesigen Blatt, der letzte Kasten leer",
 "mark": "N"
 },
 {
@@ -2444,7 +2444,7 @@
 "dur": 2.88,
 "text": "You filled a whole page trying to find out.",
 "type": "W",
-"picture": "Dahinter wird es Morgen. Das Papier fängt an zu leuchten und wird durchscheinend",
+"picture": "Dahinter wird es Morgen. Das Licht kommt zuerst durch den leeren Kasten, dann leuchtet das ganze Papier, und in ihm steht ein kleiner Schatten, die Hand zu dir ausgestreckt",
 "mark": "B"
 },
 {
@@ -2453,7 +2453,7 @@
 "dur": 3.84,
 "text": "She was standing right in front of you this morning, before nine.",
 "type": "W",
-"picture": "WOW Schluss: Hinter dem Blatt steht deine Tochter im warmen Licht. Das Blatt war die ganze Zeit dazwischen",
+"picture": "WOW Schluss: Hinter dem Blatt steht deine Tochter im warmen Licht und streckt dir noch immer die Hand hin. Das Blatt war die ganze Zeit dazwischen",
 "mark": "B*"
 },
 {
@@ -2462,7 +2462,7 @@
 "dur": 4.18,
 "text": "Tomorrow the keys will be in your hand again, and she'll have another story.",
 "type": "S",
-"picture": "Morgen früh, der Flur: der Schlüssel in deiner Hand, und ihr Schatten an der Wand fängt eine neue Geschichte an",
+"picture": "Morgen früh, der Flur: Du kommst mit dem Schlüssel in der Hand herein und bleibst neben dem Lichtfeld an der Wand stehen. Darin, so groß wie der letzte Kasten, fängt ihr Schatten eine neue Geschichte an: ein Wal, darauf ein Haus, eine Leiter bis zum Mond",
 "mark": "N"
 },
 {
@@ -2471,7 +2471,7 @@
 "dur": 1.36,
 "text": "You'll look at the clock.",
 "type": "S",
-"picture": "Du siehst zur Uhr",
+"picture": "Du siehst zur Uhr über dem Lichtfeld, und ihre Hände halten inne",
 "mark": "B"
 },
 {
@@ -2480,7 +2480,7 @@
 "dur": 1.74,
 "text": "You'll look at her.",
 "type": "S",
-"picture": "Du gehst in die Hocke, auf ihre Höhe. Das Licht bleibt auf euch beiden liegen, es wird das Endbild",
+"picture": "Du siehst sie an und gehst in die Hocke, auf ihre Höhe. Im Kasten stehen nur noch eure zwei Schatten. Das Licht bleibt auf euch beiden liegen, sie erzählt weiter, die Kamera kommt ganz langsam näher: Endbild",
 "mark": "N*"
 }
 ]

@@ -62,7 +62,7 @@ The proof wasn't on paper. It was seventeen million lines of computer code. Read
 
 Something true had come into the world, and not one person on earth fully understood it yet.
 
-And those strange little games? By December, three machines had scored over eighty. Our line had held for nine months.
+And those strange little games? By December, three machines had scored over eighty. From half a point, in nine months.
 
 The machine can charm a stranger, and now it can figure out something new. Where does that leave you?
 
