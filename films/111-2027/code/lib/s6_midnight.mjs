@@ -8,6 +8,7 @@ import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { skyRing } from './ring.mjs';
 import { fullArm } from './s3_teile.mjs';
+import { glance } from './s6_teile.mjs';
 
 const BEAT = 0.5;
 const COUNT = 10;
@@ -370,7 +371,7 @@ const figure = (i, tone) => {
   const { k } = one;
   return art(`somebody on the quay ${i} ${tone}`, 560 * k, (560 + LOW) * k, (c) => {
     const look = lookOf(one, tone);
-    personF(c, 280 * k, (560 + 922) * k, 1000 * k, { t: i, back: 1, away: 1, look, hair: one.hair, arms: one.child ? 'carry' : 'down', loadW: 200, turn: one.turn, nod: 0.32, l: 0.95, r: 0.95, shade: 0.95 });
+    personF(c, 280 * k, (560 + 922) * k, 1000 * k, { t: i, back: 1, ...glance(one.turn), look, hair: one.hair, arms: one.child ? 'carry' : 'down', loadW: 200, nod: 0.32, l: 0.95, r: 0.95, shade: 0.95 });
     if (one.child) scaled(c, 280 * k, (560 + 922) * k, k, (q) => onShoulders(q, tone));
     if (one.hat) scaled(c, 280 * k, 560 * k, k, (q) => paperHat(q, one.hat, tone, 0.12 * Math.sign(one.turn || 1)));
   }, 1);

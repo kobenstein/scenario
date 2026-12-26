@@ -322,6 +322,12 @@ function drop(c, t, p) {
   form(c, (q) => q.ellipse(cx - 0.42 * r, cy - 0.28 * r, 0.16 * r, 0.3 * r, 0.5, 0, 7), rgba('#ffffff', 0.9));
 }
 
+/** "a little over a week before": the snow outside the window flies back up into the sky, then it falls again */
+function snowOutside(t, p) {
+  const clock = (when) => when - 14 * smooth(p.in + 0.3, p.name - 0.2, when);
+  return { clock: clock(t), tempo: (clock(t + 0.01) - clock(t - 0.01)) / 0.02 };
+}
+
 /** The room with everybody in it, seen by `cam` */
 export function weekend(ctx, t, s, cam) {
   const p = weekendPlan(s);
@@ -333,7 +339,7 @@ export function weekend(ctx, t, s, cam) {
   const pulled = s2(lin(p.kid + 0.42, p.kid + 0.95, t));
   const reach = s2(lin(p.kid - 0.05, p.kid + 0.36, t));
   room(ctx, t, cam, {
-    more: (c, window) => machineOutside(c, t, p, window), cyan, up: 10 * reach * (1 - pulled),
+    snow: snowOutside(t, p), more: (c, window) => machineOutside(c, t, p, window), cyan, up: 10 * reach * (1 - pulled),
     onWall: (c) => onTheWall(c, t, cam, p),
     behind: (c) => withUnit(cam.layer(0)[0], () => {
       if (pulled < 1) {

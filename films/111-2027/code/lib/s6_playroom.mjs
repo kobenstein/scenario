@@ -44,26 +44,29 @@ const night = () => art('winter night behind the attic', W + 2 * OUT.x, H + 2 * 
   for (const [x, y, high, seed] of [[80, 610, 190, 1], [250, 630, 150, 2], [500, 600, 170, 3], [640, 640, 240, 1], [1330, 610, 180, 2], [1500, 620, 250, 3], [1690, 640, 170, 1], [1860, 610, 230, 2]]) firTree(c, x, y, high, { seed, tone: '#27347f', lit: '#8fa0ec', snowy: 1, floors: 7 });
   hill([[-260, 700], [300, 664], [860, 700], [1400, 660], [2200, 700]], '#b4c0f6', '#e6ecff', '#5665be');
 }, 1);
-/** Flakes that fall behind the window, slowly */
-function flakes(ctx, t, [x, y, r], { count = 90, seed = 2609 } = {}) {
+/** Flakes behind the window. clock = their own time in seconds, tempo = how fast it runs: 1 = they fall slowly, below 0 they fly back up and draw a short tail */
+function flakes(ctx, { clock, tempo }, [x, y, r], { count = 90, seed = 2609 } = {}) {
   const random = prng(seed);
+  const back = Math.max(0, -tempo);
   ctx.save();
   ctx.fillStyle = rgba('#f2f5ff', 0.9);
   ctx.beginPath();
   for (let i = 0; i < count; i++) {
     const [u, v, near, phase] = [random(), random(), random() ** 1.6, 7 * random()];
-    const px = x - r + 2 * r * ((u + 0.006 * t * (1 + near) + 10) % 1) + 14 * Math.sin(0.7 * t + phase);
-    const py = y - r + 2 * r * ((v + 0.05 * t * (0.6 + near)) % 1);
+    const px = x - r + 2 * r * ((u + 0.006 * clock * (1 + near) + 10) % 1) + 14 * Math.sin(0.7 * clock + phase);
+    const py = y - r + 2 * r * ((v + 0.05 * clock * (0.6 + near)) % 1);
     if (Math.hypot(px - x, py - y) > r) continue;
     const size = (1.6 + 5 * near) * clamp(r / 520, 0.3, 1);
+    const tail = 2 * r * 0.05 * (0.6 + near) * back * 0.055; // so far it has come up in the last 0.055 s
     ctx.moveTo(px + size, py);
-    ctx.arc(px, py, size, 0, TURN);
+    if (tail < size) ctx.arc(px, py, size, 0, TURN);
+    else { ctx.arc(px, py, size, 0, Math.PI, true); ctx.lineTo(px - 0.3 * size, py + tail); ctx.lineTo(px + 0.3 * size, py + tail); ctx.closePath(); }
   }
   ctx.fill();
   ctx.restore();
 }
-/** What we see through the window. more(ctx, [x, y, r]) = whatever else is outside, in px of the screen */
-export function outside(ctx, t, cam, more = null) {
+/** What we see through the window. more(ctx, [x, y, r]) = whatever else is outside, in px of the screen · snow = { clock, tempo } of the flakes */
+export function outside(ctx, snow, cam, more = null) {
   const [x, y, k] = cam.on(DEEP.wall, [RING.x, RING.y]);
   const r = RING.r * k + 3;
   if (x + r < 0 || x - r > W || y + r < 0) return;
@@ -72,9 +75,9 @@ export function outside(ctx, t, cam, more = null) {
   ctx.arc(x, y, r, 0, TURN);
   ctx.clip();
   ctx.drawImage(night(), -OUT.x, -OUT.y);
-  flakes(ctx, t, [x, y, r], { count: 66 });
+  flakes(ctx, snow, [x, y, r], { count: 76 });
   more?.(ctx, [x, y, r]);
-  flakes(ctx, t, [x, y, r], { count: 24, seed: 2612 }); // some of them fall close to the window
+  flakes(ctx, snow, [x, y, r], { count: 30, seed: 2612 }); // some of them fall close to the window
   ctx.restore();
 }
 
@@ -383,10 +386,10 @@ export function smallTable(ctx, t, level) {
 /**
  * Everything of the set that stands still, from the back to the front.
  * more(ctx, [x, y, r]) = what is outside the window, onWall(ctx) = what is painted on the wall, both in px of the screen · behind(c) = what comes before the blankets, in px of the set
- * cyan 0..1 = light of a machine outside · up = px the child lifts its head
+ * cyan 0..1 = light of a machine outside · up = px the child lifts its head · snow = { clock, tempo } of the flakes outside
  */
-export function room(ctx, t, cam, { more = null, onWall = null, cyan = 0, behind = null, up = 0 } = {}) {
-  outside(ctx, t, cam, more);
+export function room(ctx, t, cam, { more = null, onWall = null, cyan = 0, behind = null, up = 0, snow = { clock: t, tempo: 1 } } = {}) {
+  outside(ctx, snow, cam, more);
   ctx.save();
   ctx.imageSmoothingQuality = 'medium';
   const w = cam.layer(DEEP.wall);
