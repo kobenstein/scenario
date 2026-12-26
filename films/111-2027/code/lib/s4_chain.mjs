@@ -127,7 +127,7 @@ export function chainPicture(ctx, t, p, { gold = (c, see) => hang(c, see, goldLi
   andDown(ctx, see, t, p.rise, t < p.there ? { keep: (i) => i < FIRST || becomes(t, p, i) <= 0, instead: drawChain } : { gone: true });
   if (t < p.there) return;
   // the sky above goes dark, the light stays at the horizon
-  const dark = s2(lin(p.there - 0.5, p.there + 0.3, t));
+  const dark = s2(lin(p.there, p.there + 0.8, t));
   form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, (c) => { c.globalCompositeOperation = 'multiply'; sh(0, -40, 0, 760, '#3f3c9a', 0.75 * dark)(c); });
   const before = (link) => { const [x, z] = wayAt(link.m - 36); return see([x, 0, z + SHADOW[1] * (HANG + 20)])[3] > 9; }; // so much of the ground lies in front of the lens
   const shade = snapshot('shadow of the chain', (c) => chainShadow(c, see, links.filter(before), wayAt, SHADOW));
@@ -138,7 +138,7 @@ export function chainPicture(ctx, t, p, { gold = (c, see) => hang(c, see, goldLi
   const page = snapshot('the chain', (c) => {
     drawChain(c);
     c.globalCompositeOperation = 'source-atop';
-    form(c, (q) => q.rect(0, 0, W, H), null, sh(-300, 0, 900, 0, '#8b5a9e', 0.62), orb(sunX, see.cy - 30, 640, '#ff8f55', 0.4)); // far away it stands in the warm air
+    form(c, (q) => q.rect(0, 0, W, H), null, sh(-300, 0, 900, 0, '#8b5a9e', 0.62 * dark), orb(sunX, see.cy - 30, 640, '#ff8f55', 0.4 * dark)); // far away it stands in the warm air
     c.globalCompositeOperation = 'source-over';
   });
   ctx.drawImage(page, 0, 0, W, H);

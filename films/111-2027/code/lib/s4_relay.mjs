@@ -62,7 +62,7 @@ const LAP = [168, -492];
 const STOP_X = 790;
 /** It comes alone out of the dark, stops at her hand, goes out and falls */
 function secondParcel(t, p) {
-  if (t < p.second - 0.1) return null;
+  if (t < p.second - 0.9) return null; // so far outside that its glow does not reach the picture yet
   const stops = p.watching + 0.08;
   const x = glide(t, [[p.second - 0.9, -420], [p.second - 0.1, -110], [stops - 0.75, 560], [stops, STOP_X]]) - 14 * ring(t - stops, 3.4, 7) * (t > stops);
   const falls = Math.max(0, t - p.trial - 0.02);
@@ -259,7 +259,7 @@ export function relayPicture(ctx, t, p, { back = {}, front = true, sunk = [0, 0]
   ctx.scale(size, size);
   ctx.translate(-NEAR[0], -NEAR[1]);
   if (back) plainAndSky(ctx, t, p, back);
-  if (front && sunk[0] < 760) {
+  if (front && sunk[0] < 1180) { // as long as its upper tips and their glow are in the picture
     ctx.save();
     ctx.translate(0, sunk[0] / size);
     crossInGrass(ctx, t, p);

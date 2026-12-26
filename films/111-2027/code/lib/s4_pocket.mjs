@@ -210,11 +210,11 @@ export function letters(ctx, t, s) {
   const taken = t > p.taken;
   const high = mix(LETTER.h, FOLD, s2(lin(0, 0.5, held.fold)));
   lettersPicture(ctx, t, p, camera, { onFront: taken && held.x < 700 ? (c, front) => shadowOfNext(c, { x: held.x, y: held.y, s: 1 }, front, 1 - lin(0, 500, held.x), high) : null });
-  if (t < p.comes - 0.05) return;
+  if (t < p.comes - 0.16) return;
   const [x, put] = [coatAt(t, p), putHeld(held)];
-  const comes = 1 - s2(lin(p.comes, p.taken - 0.04, t));
+  const comes = 1 - s2(lin(p.comes - 0.16, p.taken - 0.04, t));
   const grip = put([GRIP[0] + ARM.palm[0], GRIP[1] + ARM.palm[1]]);
-  const palm = [grip[0] + 900 * comes, grip[1] - 90 * comes];
+  const palm = [grip[0] + 1600 * comes, grip[1] - 130 * comes]; // it comes in from outside of the picture
   scaled(ctx, camera.x, camera.y, camera.z, (c) => {
     coatBody(c, x);
     coatShadows(c, x, taken ? held : null, palm);

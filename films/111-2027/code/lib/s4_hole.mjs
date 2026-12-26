@@ -24,7 +24,7 @@ const rowY = (row) => GROUND - R - row * STEP.y;
 const placeX = (row, i) => HOLE.x - 180 + (row % 2 ? STEP.x / 2 : 0) + i * STEP.x - (FEEDS.includes(row) && i >= FIRST_RIGHT ? 26 : 0);
 const ROLL = 0.42;
 /** The engine of the nearest plane, and where it ends up in the wall */
-const ENGINE = { from: [1060, 515], to: [placeX(2, 10), rowY(2)], zoom: 47 / 35 };
+const ENGINE = { from: [1061.5, 541.5], to: [placeX(2, 10), rowY(2)], zoom: 47 / 34.2 };
 
 export function holePlan(s) {
   const [open, take, somebody, say] = [s.w('open'), s.w('take it'), s.w('Somebody'), s.w('say yes')];
@@ -128,9 +128,9 @@ export function hangingSign(ctx, { drop = 0, sway = 0, written = 0, warm = 0 } =
 const everywhere = () => 1;
 /**
  * The wall, its hole, the floor and the sign, in their final place.
- * evening(c) = what is seen through the hole, null = it is there already · grown(x, y) → 0..1 = how large the disc at (x, y) already is · floor 0..1 = it has come up · drop = px the sign still hangs higher
+ * evening(c) = what is seen through the hole, null = it is there already · grown(x, y) → 0..1 = how large the disc at (x, y) already is · floor 0..1 = it has come up · dusk 0..1 = its edges lie in the dark · drop = px the sign still hangs higher
  */
-function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, drop = 0 }) {
+function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, dusk = 1, drop = 0 }) {
   const outline = outlineAt('you', HOLE.x, HOLE.y, HOLE.h);
   const candidates = p.falls.map((fall) => candidate(t, p, fall)).filter(Boolean);
   const warm = s2(lin(p.light, p.light + 0.3, t));
@@ -163,7 +163,7 @@ function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, drop =
     drawGolden(ctx, x, y, lit * (1 - s2(lin(200, 1150, far))));
   });
   for (const one of candidates) if (one.inWall) drawCandidate(ctx, one);
-  if (grown === everywhere) form(ctx, (c) => c.rect(-60, -60, W + 120, GROUND + 60), null, sh(0, -40, 0, 330, '#060a30', 0.8), sh(W + 40, 0, 1500, 0, '#060a30', 0.55), sh(-40, 0, 260, 0, '#060a30', 0.5 * (1 - 0.6 * warm)));
+  if (dusk > 0) form(ctx, (c) => c.rect(-900, -700, W + 1800, GROUND + 700), null, sh(0, -40, 0, 330, '#060a30', 0.8 * dusk), sh(W + 40, 0, 1500, 0, '#060a30', 0.55 * dusk), sh(-40, 0, 260, 0, '#060a30', 0.5 * dusk * (1 - 0.6 * warm)));
   const round = grown === everywhere ? 1 : grown(HOLE.x - 100, 420);
   halo(ctx, HOLE.x, 500, 640, '#ffb096', 0.34 * round * (1 - warm), { grain: 0.4 }); // the evening shines out of it
   if (warm > 0) {
@@ -254,7 +254,7 @@ export const engineIsWall = {
       const share = lin(start, start + 0.24, u);
       return share <= 0 ? 0 : share >= 1 ? 1 : bk(share, 0.9);
     };
-    wall(ctx, t, p, { grown, floor: s2(lin(0.38, 0.9, u)), drop: 900 * (1 - s2(lin(0.45, 0.97, u))) });
+    wall(ctx, t, p, { grown, floor: s2(lin(0.38, 0.9, u)), dusk: s2(lin(0.6, 0.98, u)), drop: 900 * (1 - s2(lin(0.45, 0.97, u))) });
     ctx.restore();
   },
 };

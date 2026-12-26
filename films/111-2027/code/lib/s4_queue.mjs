@@ -11,7 +11,7 @@ import { COVER, folder, laid } from './s4_folder.mjs';
 const LINE = 748;
 export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
 /** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance */
-const QUEUE = [[1236, 420, 880], [492, 356, 580], [214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
+const QUEUE = [[1236, 420, 880], [492, 380, 580],[214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
 /** Those who wait, in the order of the ages. You are the last */
 const ROW = [['fur', 176], ['ship', 470], ['rain', 758], ['harvest', 1054], ['call', 1352], ['you', 1688]];
 const SEAT = { y: 1022, h: 444 };
@@ -25,7 +25,8 @@ export function planeInQueue(i, t, { shift = 0, bow = 0 } = {}) {
   const deep = (40 * VIEW.f) / span;
   const at = [((sx + shift - W / 2) * deep) / VIEW.f, ((LINE - sy - 0.012 * span * Math.sin(0.9 * t + 1.7 * i)) * deep) / VIEW.f, deep];
   const flat = Math.hypot(at[0], at[2]);
-  return place({ at, heading: Math.atan2(-at[2], -at[0]) + 0.05 * Math.sin(0.5 * t + i), climb: -0.94 * Math.atan2(at[1], flat) + 0.02 * Math.sin(0.6 * t + 1.1 * i) - 0.15 * bow, bank: 0.02 + 0.03 * Math.sin(0.7 * t + 2.3 * i), size: 1 });
+  // the nose always points a little below us, so we see the wings from above and never exactly from the edge: there upper and lower side would change places in one frame
+  return place({ at, heading: Math.atan2(-at[2], -at[0]) + 0.05 * Math.sin(0.5 * t + i), climb: -Math.atan2(at[1], flat) - 0.1 + 0.014 * Math.sin(0.6 * t + 1.1 * i) - 0.13 * bow, bank: 0.02 + 0.03 * Math.sin(0.7 * t + 2.3 * i), size: 1 });
 }
 /** Two landing lights where the wings grow out of the tube. on 0..1 */
 export function landingLights(ctx, see, where, on) {
@@ -101,11 +102,11 @@ export const eveningThatWaits = (ctx, t, s) => queue(ctx, t, 0, queuePlan(s), { 
 
 /** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
 export const folderIsRock = {
-  k: 'fn', lead: 0.5, dur: 1.2,
+  k: 'fn', lead: 0.46, dur: 1.4,
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [FULL, OPEN] = [0.4, 0.5]; // here it covers everything … and here only the rock is left
+    const [FULL, OPEN] = [0.45, 0.54]; // here it covers everything … and here only the rock is left
     if (u < OPEN) {
       if (u < FULL) before(ctx);
       const near = lin(0, FULL, u);

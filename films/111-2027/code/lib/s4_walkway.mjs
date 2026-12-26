@@ -288,7 +288,9 @@ export function corridorWalk(ctx, t, s) {
   rail(ctx, see, WAY.to - 0.08);
   for (const at of lampsFrom(see).toReversed()) {
     const { shape, middle, deep } = lampOnScreen(see, at);
-    if (deep > CLIP + 0.1 && shape.length > 8) ceilingLamp(ctx, shape, middle);
+    const number = Math.round((at - LAMPS.first) / LAMPS.step); // while the view tilts down past them, the far ones burn low: a row of bright lamps would flicker
+    const lit = number < 2 ? 1 : mix(0.34, 1, smooth(p.start + 0.8, p.start + 1.6, t));
+    if (deep > CLIP + 0.1 && shape.length > 8) ceilingLamp(ctx, shape, middle, lit);
   }
   signs(ctx, see);
   youOnFoot(ctx, see, t, p);

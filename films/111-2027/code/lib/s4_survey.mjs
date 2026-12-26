@@ -80,27 +80,33 @@ function sheet(ctx, see, t, i, { from, tiles, dark }) {
   form(ctx, corners.map(([x, y]) => [x, y]), null, sh(corners[0][0], 0, mix(corners[0][0], corners[1][0], 0.34), 0, P.c1, 0.4 * (1 - dark))); // light of the water
   for (let row = 0; row < 6; row++) {
     const start = from + 0.36 * row;
+    const hop = lin(start - 0.44, start, t); // first its disc jumps up to the line from the left
+    if (hop <= 0) continue;
     const share = s2(lin(start, start + 1.05, t)) * 0.4 + 0.6 * lin(start, start + 1.05, t);
-    if (share <= 0) continue;
     const [first, last] = [200, 1560 - 170 * ((row * 5 + i * 3) % 4) / 3];
     const x = mix(first, last, share);
     const y = lineOf(row);
-    const wobble = (at) => 9 * Math.sin(at / 47 + row) + 5 * Math.sin(at / 19 + 2 * row);
-    const steps = Math.max(2, Math.round((x - first) / 34));
-    const path = Array.from({ length: steps + 1 }, (_, n) => { const at = mix(first, x, n / steps); return on(at, y + wobble(at)); });
-    if (path.some(([, , , deep]) => deep < 0.3)) continue;
-    form(ctx, limb(path.map(([px, py]) => [px, py]), path.map(([, , k]) => 9.5 * k), steps * 2), mixHex('#22b4dc', '#123a7a', dark));
+    if (share > 0) {
+      const wobble = (at) => 9 * Math.sin(at / 47 + row) + 5 * Math.sin(at / 19 + 2 * row);
+      const steps = Math.max(2, Math.round((x - first) / 34));
+      const path = Array.from({ length: steps + 1 }, (_, n) => { const at = mix(first, x, n / steps); return on(at, y + wobble(at)); });
+      if (path.some(([, , , deep]) => deep < 0.3)) continue;
+      form(ctx, limb(path.map(([px, py]) => [px, py]), path.map(([, , k]) => 9.5 * k), steps * 2), mixHex('#22b4dc', '#123a7a', dark));
+    }
     // its line is full: it rolls over the edge of the paper and falls
     const roll = 1500 * Math.max(0, t - start - 1.13) ** 2;
     const edge = SHEET.wide + 26 - last;
     const over = Math.max(0, t - start - 1.13 - Math.sqrt(edge / 1500));
-    const [dx, dy, r] = [x + 30 + (over > 0 ? edge + 520 * over : roll), y - 30 + 1700 * over * over, 64];
-    if (dy > SHEET.high) continue;
+    const [dx, dy, r] = hop < 1
+      ? [mix(-330, x + 30, hop), y - 30 + 620 * (1 - hop) ** 2 - 420 * hop * (1 - hop), 64 * s2(lin(0, 0.4, hop))]
+      : [x + 30 + (over > 0 ? edge + 520 * over : roll), y - 30 + 1700 * over * over, 64];
+    if (dy > SHEET.high || r < 2) continue;
     const [mx, my, k, deep] = on(dx, dy, 0.12);
     if (deep < 0.4 || mx < -120 || mx > W + 120 || my < -120 || my > H + 120) continue;
     const [ax, ay] = on(dx + r, dy, 0.12);
     const [bx, by] = on(dx, dy + r, 0.12);
-    if (dx < SHEET.wide) form(ctx, (c) => c.ellipse(mx + 13 * k, my + 17 * k, Math.hypot(ax - mx, ay - my), r * k, 0, 0, 7), rgba('#2a1f5c', 0.35));
+    const lies = hop < 1 ? lin(40, 200, dx) : 1; // its shadow, as soon as there is paper below it
+    if (lies > 0 && dx < SHEET.wide) form(ctx, (c) => c.ellipse(mx + 13 * k, my + 17 * k, Math.hypot(ax - mx, ay - my), r * k, 0, 0, 7), rgba('#2a1f5c', 0.35 * lies));
     turbineInto(ctx, [mx, my], [ax - mx, ay - my], [bx - mx, by - my], { turn: dx / 40, blur: 0.25, lit: 0.8 - 0.5 * dark });
   }
 }
@@ -155,7 +161,7 @@ function foil(c, t, week, p, colour) {
   c.scale(mix(1.24, 1, down), mix(1.24, 1, down));
   const [half, high] = [790, 372];
   const air = 1 - down;
-  if (air > 0.01) form(c, (q) => q.rect(-half + 60 * air, -high + 90 * air, 2 * half, 2 * high), rgba('#1c1650', 0.22 * (1 - air)));
+  if (air > 0.01) form(c, (q) => q.rect(-half + 60 * air, -high + 90 * air, 2 * half, 2 * high), rgba('#1c1650', 0.2 * Math.sin(Math.PI * air))); // its shadow is gone when it lies
   form(c, (q) => q.rect(-half, -high, 2 * half, 2 * high), rgba('#8f97e6', 0.105), sh(half, -high, half * 0.55, -high * 0.2, '#ffffff', 0.34), sh(-half, high, -half * 0.3, high * 0.1, '#4a51b4', 0.2));
   form(c, limb([[-half, -high], [half, -high]], [1.8, 1.8], 2), rgba('#ffffff', 0.8));
   form(c, limb([[half, -high], [half, high]], [1.8, 1.8], 2), rgba('#3f4aa8', 0.6));

@@ -53,7 +53,7 @@ const BOSSES = [
   ['slate', 0, 'bald', '#d8a884', 'rest', 'fist'],
   ['ink', 2, 'short', '#1f1524', 'flat', 'rest', 'cup'],
   ['plum', 1, 'short', '#6b4632', 'fist', 'fist'],
-  ['night', 3, 'curl', '#1d1322', 'rest', 'flat', 'phone'],
+  ['night', 4, 'curl', '#1d1322', 'rest', 'flat', 'phone'],
   ['sea', 1, 'short', '#2e1f2a', 'pinch3', 'flat', 'paper'],
   ['ink', 0, 'grey', '#b9b6cf', 'clasp', 'clasp'],
   ['wine', 2, 'bun', '#20131f', 'flat', 'rest', 'cup'],
@@ -62,7 +62,7 @@ const BOSSES = [
   ['plum', 4, 'short', '#140d1a', 'fist', 'rest'],
   ['sea', 2, 'bob', '#2a1826', 'clasp', 'clasp'],
   ['ink', 1, 'short', '#3d2733', 'rest', 'rest', 'cup'],
-  ['slate', 3, 'curl', '#1a1120', 'fist', 'flat'],
+  ['slate', 4, 'curl', '#1a1120', 'fist', 'flat'],
   ['wine', 0, 'short', '#7b4a34', 'flat', 'rest', 'phone'],
   ['night', 1, 'grey', '#d6d2de', 'rest', 'flat'],
 ].map(([coat, skin, hair, tone, right, left, thing], i) => ({ coat: COATS[coat], skin: SKINS[skin], shirt: SHIRTS[i % 3], hair, tone, right, left, thing }));

@@ -444,14 +444,16 @@ export const turntable = {
     const see = insurerCamera(t, old);
     carouselPicture(ctx, t, p, carouselCamera(t, p, 170 * (1 - smooth(0.34, 0.9, u))));
     const angle = 1.34 * smooth(0, 0.66, u);
-    if (angle < 1.33) counterOnRing(ctx, t, old, see, angle);
+    const push = 4.2 * smooth(0.26, 0.86, u) ** 1.4; // the more it has turned, the more it slides out to the right, until its partition is gone too
+    if (u < 0.86) counterOnRing(ctx, t, old, see, angle, push);
     const opens = smooth(0.42, 1, u);
     blocks(ctx, see, { away: [320 * opens, 270 * opens, 350 * opens], title: (c, k) => title(c, see, t, old, k) });
   },
 };
-/** The counter as a part of the carousel, seen from in front and turned by `angle` to the right */
-function counterOnRing(ctx, t, old, see, angle) {
-  const { x, half, low, high } = SLOT;
+/** The counter as a part of the carousel, seen from in front and turned by `angle` to the right. push = metres that it has slid out to the right */
+function counterOnRing(ctx, t, old, see, angle, push) {
+  const { half, low, high } = SLOT;
+  const x = SLOT.x + push;
   const [sin, cos] = [Math.sin(angle), Math.cos(angle)];
   /** across = metres to the right of its middle, deep = metres towards the axis of the carousel */
   const on = (across, y, deep = 0) => see([x + (RING - deep) * sin + across * cos, y, RING - (RING - deep) * cos + across * sin]);
@@ -469,7 +471,7 @@ function counterOnRing(ctx, t, old, see, angle) {
   board(left, half + 0.4, low - 0.7, low + 0.03);
   board(left, half + 0.4, high - 0.03, high + 0.7);
   board(left, 0.01 - half, low - 0.7, high + 0.7);
-  const [bx, by, bw, bh] = slab(see, x - half, low, x + half, high);
+  const [bx, by, bw, bh] = slab(see, SLOT.x - half, low, SLOT.x + half, high);
   const [w, h] = [Math.ceil(bw), Math.ceil(bh)];
   const picture = snapshot('the counter', (c) => { c.translate(-bx, -by); inTheSlot(c, t, old, see); }, 1540, 560);
   const at = (u, v) => on(-half + ((u * 1540) / w) * 2 * half, high - ((v * 560) / h) * (high - low)).slice(0, 2);

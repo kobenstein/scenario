@@ -109,24 +109,29 @@ function machine(ctx, see, t, x, z, i, on) {
   const r = 0.41 * k;
   if (deep < 0.5 || cx < -2 * r || cx > W + 2 * r || cy < -2 * r || cy > H + 2 * r) return;
   const near = lin(0.5, 1, deep); // beside the lens it leaves softly
-  ctx.save();
-  ctx.globalAlpha *= near;
-  if (r < 48) {
+  const angled = Math.abs(see.yaw) >= 0.03; // seen at an angle it is an ellipse, and its housing goes back from us
+  const [ax, ay] = angled ? [see([x + 0.41, 1.22, z])[0] - cx, see([x + 0.41, 1.22, z])[1] - cy] : [r, 0];
+  const own = lin(42, 56, r); // the picture for the far rows changes over to the machine itself
+  if (own < 1) {
     const size = (320 / 82) * r;
-    if (on < 1) ctx.drawImage(farDisc(0), cx - size / 2, cy - size / 2, size, size);
-    if (on > 0) { ctx.globalAlpha *= on; ctx.drawImage(farDisc(1), cx - size / 2, cy - size / 2, size, size); }
+    ctx.save();
+    ctx.globalAlpha *= near;
+    ctx.transform(ax / r, ay / r, 0, 1, cx, cy);
+    if (on < 1) ctx.drawImage(farDisc(0), -size / 2, -size / 2, size, size);
+    if (on > 0) { ctx.globalAlpha *= on; ctx.drawImage(farDisc(1), -size / 2, -size / 2, size, size); }
     ctx.restore();
-    return;
+    if (own <= 0) return;
   }
+  ctx.save();
+  ctx.globalAlpha *= near * own;
   const [bx, by] = see([x, 0.77, z]);
   const metal = mixHex('#0f1448', '#2a3a92', on);
   form(ctx, (c) => c.ellipse(bx, by, 0.2 * k, 0.2 * k * clamp((by - cy) / (0.45 * k) - 0.72, 0.05, 0.6), 0, 0, 7), metal, sh(bx - 0.2 * k, 0, bx, 0, mixHex(metal, P.c1, 0.5 * on), 0.7));
   form(ctx, (c) => c.rect(bx - 0.035 * k, cy, 0.07 * k, by - cy), metal);
   const turn = spin(t + (i % 7) * 0.7, -1000, 4.6 + 0.2 * (i % 5));
   const state = { turn: on > 0.02 ? turn : i, blur: 0.35 * on, lit: 0.04 + 0.96 * on, glow: 0.55 * on };
-  if (Math.abs(see.yaw) < 0.03) turbine(ctx, cx, cy, r, state);
-  else { // seen at an angle it is an ellipse, and its housing goes back from us
-    const [ax, ay] = [see([x + 0.41, 1.22, z])[0] - cx, see([x + 0.41, 1.22, z])[1] - cy];
+  if (!angled) turbine(ctx, cx, cy, r, state);
+  else {
     const back = see([x, 1.22, z + 0.11])[0] - cx;
     ctx.transform(ax / r, ay / r, 0, 1, cx, cy);
     turbine(ctx, 0, 0, r, { ...state, deep: (back * r) / ax });
@@ -388,13 +393,17 @@ export function hall(ctx, t, s) {
   const lamp = s2(lin(p.none - 0.3, p.none + 0.2, t));
   const off = 1 - s2(lin(p.none - 0.8, p.none - 0.4, t)); // the letters on the wall go out before the rack gets its light
   room(ctx, see, { all: all * mix(0.3, 1, off), nec: off * s2(lin(p.nec - 0.06, p.nec + 0.34, t)), many: off * s2(lin(p.more - 0.04, p.more + 0.4, t)) });
-  if (see.at[2] > 8) {
+  const reached = s2(lin(4.5, 10, see.at[2])); // far away it comes out of the dark
+  if (reached > 0) {
     ctx.save();
-    ctx.globalAlpha *= 0.3 * lamp;
+    ctx.globalAlpha *= 0.3 * lamp * reached;
     rack(ctx, see, t, { on: lamp, zero: 0, mirror: true });
     ctx.restore();
+    ctx.save();
+    ctx.globalAlpha *= reached;
     entrance(ctx, see, lamp);
     rack(ctx, see, t, { on: lamp, zero: lin(p.none - 0.02, p.none + 0.3, t) });
+    ctx.restore();
   }
   for (let row = HALL.rows - 1; row >= 0; row--) tableRow(ctx, see, t, row, (column) => on(row, column));
   if (see.at[2] < 0.6) boxScene(ctx, see, t, p);
