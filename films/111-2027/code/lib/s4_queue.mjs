@@ -48,16 +48,16 @@ const land = () => art('land under the queue', W + 1200, 420, (c) => {
   }
   form(c, (q) => blob(q, [[-620, 1200, 1], [-620, 930], [-160, 962], [420, 922], [1000, 936], [1560, 918], [2080, 950], [2560, 930, 1], [2560, 1200, 1]]), '#3b2f82', sh(0, 1090, 0, 940, '#0d0a36', 0.95), sh(0, 912, 0, 962, '#c98aa0', 0.65));
 });
-/** One of them from behind. As long as nobody moves it is a picture that breathes */
-function sitter(ctx, who, x, t, up, turn) {
+/** One of them from behind, sitting at height y. As long as nobody moves it is a picture that breathes */
+function sitter(ctx, who, x, y, up, turn) {
   const light = { l: 0.6, r: 0.85 };
   if ((up > 0 && up < 1) || turn) {
-    fromBehind(ctx, who, x, SEAT.y, SEAT.h, { t: 0, up, turn, ...light });
+    fromBehind(ctx, who, x, y, SEAT.h, { t: 0, up, turn, ...light });
     return;
   }
   const [wide, high] = [400, 420];
   const still = art(`${who} from behind ${up}`, wide, high, (c) => fromBehind(c, who, wide / 2, high - 10, SEAT.h, { t: 0, up, ...light }));
-  ctx.drawImage(still, x - wide / 2, SEAT.y - high + 10, wide, high);
+  ctx.drawImage(still, x - wide / 2, y - high + 10, wide, high);
 }
 
 /** The evening with the planes. o = px it still lies to the right, only = numbers of the planes that are drawn (null = all nine), people = with those who wait */
@@ -71,14 +71,15 @@ function queue(ctx, t, o, p, { only = null, people = true } = {}) {
     if (only && !only.includes(i)) continue;
     const bow = s2(lin(p.us - 0.12 + 0.03 * i, p.us + 0.3 + 0.03 * i, t)) * (1 - s2(lin(p.us + 0.5 + 0.03 * i, p.us + 1.1, t)));
     const where = planeInQueue(i, t, { shift: far, bow });
-    plane(ctx, VIEW, where, { t: 0.32 * t + i, lit: 0.8, bright: 0.18 });
+    plane(ctx, VIEW, where, { t: 0.32 * t + i, lit: 0, bright: 0.18 }); // no light in the windows: seen from the front it would jump from one side of the nose to the other
     const start = p.first + 0.16 * (QUEUE.length - 1 - i); // their lights go on one after the other, the nearest last
     landingLights(ctx, VIEW, where, s2(lin(start, start + 0.22, t)) * (0.92 + 0.08 * Math.sin(7 * t + 3 * i)));
   }
+  const sunk = 100 * s2(lin(p.out - 0.35, p.out + 0.6, t)); // while we fly up to the planes they stay behind below us
   if (people) ROW.forEach(([who, x], i) => {
     const up = s2(lin(p.waiting + 0.05 + 0.13 * i, p.waiting + 0.5 + 0.13 * i, t));
     const turn = who === 'you' ? glide(t, [[p.us + 0.25, 0], [p.us + 0.6, -0.75], [p.us + 1.3, -0.7]]) : 0;
-    if (x + o < W + 260) sitter(ctx, who, x + o, t, up, turn);
+    if (x + o < W + 260) sitter(ctx, who, x + o, SEAT.y + sunk, up, turn);
   });
 }
 
@@ -102,18 +103,23 @@ export const eveningThatWaits = (ctx, t, s) => queue(ctx, t, 0, queuePlan(s), { 
 
 /** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
 export const folderIsRock = {
-  k: 'fn', lead: 0.46, dur: 1.4,
+  k: 'fn', lead: 0.46, dur: 1.46,
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [FULL, OPEN] = [0.45, 0.54]; // here it covers everything … and here only the rock is left
+    const [FULL, OPEN] = [0.5, 0.58]; // here it covers everything … and here only the rock is left
     if (u < OPEN) {
       if (u < FULL) before(ctx);
       const near = lin(0, FULL, u);
       const turn = s2(lin(0.15, 1, near)); // it flies like the others, then it rears up in front of us
       const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
-      const at = glide(near, [[0, [3.5, 0.25, 3]], [0.45, [1.55, 0.02, 1.75]], [1, [0, 0, 0.62]]]);
-      const wall = laid(at, [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)], [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], 1.45);
+      const SIZE = 1.45;
+      const ahead = [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)];
+      const reach = (COVER.long * SIZE) / Math.hypot(...ahead); // from its middle to its front edge
+      const deep = glide(near, [[0, 2.1], [0.5, 1.1], [1, 0.62]]);
+      const edge = glide(near, [[0, 2150], [0.3, 1680], [0.6, 1040], [1, -120]]); // px, its front edge: it wanders over the picture evenly, about 130 px in a frame
+      const at = [((edge - W / 2) * (deep + ahead[2] * reach)) / 1400 - ahead[0] * reach, 0.25 * (1 - near) ** 2, deep];
+      const wall = laid(at, ahead, [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], SIZE);
       folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.3, 0.85, near)), thick: STUFFED, write: () => {} });
       const { long, wide, thick } = COVER;
       const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));

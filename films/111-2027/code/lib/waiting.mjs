@@ -9,6 +9,7 @@
 // chest(c), head(c) = what he wears: chest in the units of the upright person (shoulders at −768, hip at −474), head with the origin in the middle of the head, forehead to the right. Both turn with him.
 // over(c) = things right in front of him, in his units.
 // awake = { up: 0..1, hands: [x, y], nod, bow } = the waiting is over: at up 1 he sits upright and both hands are at that place, in his units (up is negative). In between everything goes over softly.
+// dangle 0..1 = the seat is too high for him: his feet do not reach the ground and swing.
 import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { blob, clamp, form, LOOK, mix, mixHex, personS, scaled, sh } from '../../../../bausatz/index.mjs';
 import { joint } from '../../../../bausatz/person-parts.mjs';
@@ -24,12 +25,12 @@ const SHORT = [[-128, SEAT_AT + 4, 1], [-130, -322], [-88, -386], [10, -396], [1
 const between = ([ax, ay], [bx, by], share) => [mix(ax, bx, share), mix(ay, by, share)];
 
 export function waiting(ctx, x, y, h, {
-  look = LOOK.yellow, hair = 'short', t = 0, flip = false, l = 0.3, r = 1, shade = 0.6, seat = null, skirt = null, knee = false, bare = false, chest = null, head = null, over = null, awake = null,
+  look = LOOK.yellow, hair = 'short', t = 0, flip = false, l = 0.3, r = 1, shade = 0.6, seat = null, skirt = null, knee = false, bare = false, chest = null, head = null, over = null, awake = null, dangle = 0,
 } = {}) {
   const { chin } = POSTURE;
   const up = awake ? clamp(awake.up) : 0;
   const [bow, nod] = [mix(POSTURE.bow, awake?.bow ?? 0.05, up), mix(POSTURE.nod, awake?.nod ?? 0.4, up)];
-  const body = { t, sit: 1, bow, nod, look, hair, l, r, shade };
+  const body = { t, sit: 1, bow, nod, look, hair, l, r, shade, amp: 0.16 * dangle, ph: 0.7 * t };
   const back = -0.2 * nod + 0.012 * Math.sin(t * 0.8) - 0.35 * bow; // the head turned back
   const held = onBody([12 + chin[0] * Math.cos(back) - chin[1] * Math.sin(back), -922 + chin[0] * Math.sin(back) + chin[1] * Math.cos(back)], body);
   const [farHand, palm] = awake ? [between([214, -336], [awake.hands[0] + 24, awake.hands[1] - 10], up), between(held, awake.hands, up)] : [[214, -336], held];

@@ -65,6 +65,8 @@ const softened = (points, rounds = 3) => (rounds === 0 ? points : softened(point
 const WING = softened([[-1.1, 4.1], [0.85, 4.05], [1.15, 5.2], [1.1, 6.9], [0.6, 8.1], [-1.1, 8.0]]);
 const ARM = softened([[-1.2, 3.28], [1.75, 3.28], [2.05, 3.67], [1.75, 4.08], [-1.2, 4.14]]);
 const SEAT = softened([[-2.35, 1.6], [2.35, 1.6], [2.5, 2.6], [2.1, 2.88], [-2.1, 2.88], [-2.5, 2.6]]);
+/** Which way round these points run on the screen: above or below 0. Their area goes through 0 exactly when we see them from their edge */
+const runs = (points) => points.reduce((sum, [x, y], i) => { const [u, v] = points[(i + 1) % points.length]; return sum + x * v - u * y; }, 0);
 
 /**
  * The chair with the machine in it, standing behind the desk (what lies below its seat is never seen). at = the point of the floor under it, size = how much larger than CHAIR
@@ -76,7 +78,7 @@ export function chair(ctx, camera, { at, size = 1, heading, turn, lit = 1, bow =
   const see = parallel(camera, middle);
   const to = (point) => see(where.put(point));
   const k = see(middle)[2] * size;
-  const [forward, sideways] = [Math.sin(heading), -Math.cos(heading)]; // how far his front and his right side point away from us
+  const forward = Math.sin(heading); // how far his front points away from us
   const leather = { side: '#46379a', face: '#54449f', light: '#a596f2', dark: '#1a1150' };
   /** A padded piece: its outline is pushed out from one end to the other, across the chair ('right') or along it ('ahead') */
   const pad = (points, [from, until], axis) => {
@@ -86,7 +88,7 @@ export function chair(ctx, camera, { at, size = 1, heading, turn, lit = 1, bow =
     const [xs, ys] = [body.map(([x]) => x), body.map(([, y]) => y)];
     const [l, r, t, b] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     form(ctx, body, leather.side, sh(0, b, 0, mix(b, t, 0.75), leather.dark, 0.75), sh(l, t, mix(l, r, 0.45), mix(t, b, 0.4), leather.light, 0.55), sh(r, 0, mix(r, l, 0.5), 0, leather.dark, 0.7));
-    const near = (axis === 'right' ? sideways : forward) < 0 ? other : one;
+    const near = runs(one) * (axis === 'right' ? -1 : 1) > 0 ? other : one; // we see one of its two ends
     form(ctx, near, leather.face, sh(0, b, 0, mix(b, t, 0.7), leather.dark, 0.7), sh(0, t, 0, mix(t, b, 0.3), leather.light, 0.6));
   };
   function shell() {

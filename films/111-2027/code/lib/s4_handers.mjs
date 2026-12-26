@@ -160,7 +160,7 @@ const satchel = () => art('satchel beside the chair', 170, 170, (c) => {
 /** She sits sideways on the chair and looks towards the chain. awake: as in waiting() · thing(c) = what lies in her arms, in her units */
 export function childOnChair(ctx, t, { awake = null, thing = null, l = 0.25, r = 1, shade = 0.65 } = {}) {
   ctx.drawImage(satchel(), SATCHEL.x - 85, FEET - 158, 170, 170);
-  waiting(ctx, CHILD.x, FEET - CHILD.lift, CHILD.h, { look: CAST.child, hair: 'short', t, flip: true, l, r, shade, seat: chair, head: (c) => plait(c, t), awake, over: thing });
+  waiting(ctx, CHILD.x, FEET - CHILD.lift, CHILD.h, { look: CAST.child, hair: 'short', t, flip: true, l, r, shade, seat: chair, head: (c) => plait(c, t), awake, over: thing, dangle: 1 });
 }
 
 // ── plain and sky ──

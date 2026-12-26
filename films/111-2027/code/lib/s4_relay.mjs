@@ -52,8 +52,11 @@ function firstParcel(t, p) {
     return { at: [mix(from[0], arrives[0], u), mix(from[1], arrives[1], u) - 520 * u * (1 - u)], tilt: 0.5 * Math.sin(2 * Math.PI * u) * (1 - u), caught: false };
   }
   const hug = s2(lin(p.home, p.home + 0.55, t));
-  return { at: fromHers([mix(CATCH[0], LAP[0], hug), mix(CATCH[1], LAP[1], hug) - 5 * Math.sin(1.5 * t) * hug]), tilt: -0.07 * hug, caught: true };
+  const rock = rocks(t, p);
+  return { at: fromHers([mix(CATCH[0], LAP[0], hug) + 90 * rock, mix(CATCH[1], LAP[1], hug) + 170 * rock]), tilt: -0.07 * hug - rock, caught: true };
 }
+/** She rocks the parcel in her arms: how far she leans forward, in radians */
+const rocks = (t, p) => 0.055 * Math.sin(2.6 * (t - p.home)) * s2(lin(p.home, p.home + 0.55, t));
 /** In her units: where she catches it, where it lies in her arms */
 const CATCH = [268, -560];
 const LAP = [168, -492];
@@ -152,7 +155,7 @@ function childPage(t, p, { sun, first }) {
     const [px, py] = inHers(first.at);
     const lap = first.caught ? 1 : 0;
     childOnChair(c, t, {
-      awake: up > 0 ? { up, hands: first.caught ? [px + 6, py + 26] : [mix(CATCH[0], px, 0.2), CATCH[1] + 30], nod: mix(1.2, -1.5, hug), bow: mix(0.1, 0.16, hug) } : null,
+      awake: up > 0 ? { up, hands: first.caught ? [px + 6, py + 26] : [mix(CATCH[0], px, 0.2), CATCH[1] + 30], nod: mix(1.2, -1.5, hug), bow: mix(0.1, 0.16, hug) + rocks(t, p) } : null,
       thing: lap ? (q) => parcel(q, px, py, { size: 1000 / CHILD.h, tilt: -first.tilt }) : null,
       l: clamp(0.25 + 0.4 * sun.day), r: clamp(0.3 + 0.7 * sun.day + 0.8 * lap), shade: 0.7,
     });
@@ -248,9 +251,9 @@ function folkOnPlain(ctx, t, p) {
   if (!first.caught) parcel(ctx, ...first.at, { tilt: first.tilt, night });
   if (second) parcel(ctx, ...second.at, { tilt: second.tilt, glow: second.glow, night: 1 });
 }
-/** At the end we slowly go nearer to her */
+/** From the last hand on we go nearer to her, slowly at first */
 const NEAR = [FOLK.at(-1).x, 800];
-const near = (t, p) => glide(t, [[p.somebody - 0.4, 1], [p.watching + 0.6, 1.05], [p.end + 0.9, 1.11]]);
+const near = (t, p) => glide(t, [[p.last - 0.2, 1], [p.gone, 1.012], [p.second, 1.032], [p.somebody - 0.4, 1.042], [p.watching + 0.6, 1.068], [p.end + 0.9, 1.095]]);
 /** The picture as the camera sees it, or only parts of it, for the way up to the tower: back = { sky, land 0..1 } or false · sunk = how many px the X and the people have already sunk */
 export function relayPicture(ctx, t, p, { back = {}, front = true, sunk = [0, 0] } = {}) {
   const size = near(t, p);

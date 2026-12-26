@@ -1,6 +1,6 @@
 // The round table of 4.30 to 4.32 and the twenty who sit at it, seen from exactly above. Here are only the parts, what happens stands in s4_round.mjs.
 // Everything in px on the screen. The table is a ring round the middle of the picture, seat 0 lies at nine o'clock, the others follow clockwise. The low sun comes through the windows from the upper left.
-import { art, circlePts, clamp, form, H, limb, orb, P, plate, prng, s2, sh, soft, trace, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, H, limb, lin, orb, P, plate, prng, s2, sh, soft, trace, W } from '../../../../bausatz/index.mjs';
 import { hand, handAt, handPath, POSE } from '../../../../bausatz/hands.mjs';
 import { hoop } from './ring.mjs';
 
@@ -310,7 +310,10 @@ export function raisedShadow(ctx, i, q) {
   const { x, y } = raisedParts(i, 1);
   const [x0, y0] = atSeat(i, palmAt(i, -1));
   const back = clamp(q, 0, 1.1) - 1;
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0.02, 0.3, q)); // close above the wood it hardly shows
   ctx.drawImage(picture, x + FAR * AWAY[0] - 380 + back * (x - x0 + FAR * AWAY[0]), y + FAR * AWAY[1] - 380 + back * (y - y0 + FAR * AWAY[1]), 760, 760);
+  ctx.restore();
 }
 
 // ── the room ──
