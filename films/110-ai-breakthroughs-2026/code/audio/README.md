@@ -9,7 +9,7 @@ W=/tmp/f110/v4
 python3 segments.py                    # nur nach einer Änderung am Skript
 python3 takes.py fetch $W              # 60 Aufnahmen, Adressen in fal_urls.txt
 python3 align.py $W                    # Wortzeiten
-bash make_clipdir.sh $W/clipsrc        # Clips über die private Liste im Projektordner
+bash make_clipdir.sh $W/clipsrc        # Clips über die private Liste, nur nötig ohne die Sicherung
 python3 clips.py $W                    # Clip-Ton, clip_cues.json, clips_cfg.json
 python3 timeline.py $W                 # timing.json, vo_only.wav, vo_master.wav
 python3 mix.py $W                      # mix.wav, mix.m4a (dauert einige Minuten)
@@ -18,9 +18,9 @@ python3 subs.py                        # subtitles.srt, subtitles.ass
 
 `mix.py` braucht dazu `$W/music/<Track>.mp3` und `$W/sfx/<Datei>.mp3`:
 - **Musik:** elf Tracks, jeweils die Aufnahme minus Gesangsspur (`music/tracks.txt`: Track, Aufnahme, Gesangsspur). Die fertigen Dateien liegen in der Sicherung.
-- **Geräusche:** `sfx-bibliothek/akzent/` im Projektordner.
+- **Geräusche:** sechs Dateien aus `sfx-bibliothek/akzent/` im Projektordner von Konto A. Sie werden durch Geräusche aus Code ersetzt, dann braucht sie niemand mehr.
 
-**Sicherung:** `/mnt/project-files/scenario/film-110-ai-breakthroughs/ton-v4/ton-v4.tar` (135 MB, sha256 `64718456e07f62ec1bc444b6e945afba8857f102e5bbe1fbff3226e7e075e4ca`) mit Aufnahmen und Wortzeiten (`dl/`), Musik, Clips und `mix.m4a`. Sie enthält Clip-Ton und bleibt deshalb privat: nichts davon ins Repo.
+**Sicherung:** privates Repo `good-takeoff-intern`, `uebergabe/110/material.tar.*`, dieselbe Datei im Projektordner von Konto A als `scenario/film-110-ai-breakthroughs/ton-v4/ton-v4.tar` (135 MB, sha256 `64718456e07f62ec1bc444b6e945afba8857f102e5bbe1fbff3226e7e075e4ca`) mit Aufnahmen und Wortzeiten (`dl/`), Musik, Clips und `mix.m4a`. Sie enthält Clip-Ton und bleibt deshalb privat: nichts davon ins Repo.
 
 Nach einer Textänderung nennt `takes.py todo` die fehlenden Aufnahmen. Vorher muss `tools/modell_sperre.py --schritt stimme` auf FREI stehen.
 

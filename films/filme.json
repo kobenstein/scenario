@@ -796,5 +796,17 @@
   ],
   "thumbnail_quelle": "films/108-ai-can-now-hear-and-see/verpackung (Bilder nicht im Repo)",
   "code_herkunft": "claude/f108-astra:films/108-ai-can-now-hear-and-see"
+ },
+ {
+  "nr": 123,
+  "ordner": "123-ai-insiders-are-quitting",
+  "titel": "AI Insiders Are Quitting to Warn You",
+  "video": "D3zu9Y29Qcw",
+  "veroeffentlicht": "2026-12-26T16:00:00Z",
+  "skript_quellen": [
+   "films/123-ai-insiders-are-quitting/skript"
+  ],
+  "thumbnail_quelle": "drive:#123/2 Thumbnails (a-quitting = Upload, b-inside-ai, c-out-of-sight)",
+  "code_herkunft": "films/123-ai-insiders-are-quitting/code"
  }
 ]

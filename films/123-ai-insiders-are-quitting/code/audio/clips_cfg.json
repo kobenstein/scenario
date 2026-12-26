@@ -1,0 +1,251 @@
+{
+ "C2": {
+  "ampel": "gruen",
+  "file": "C2.mp4",
+  "in": 0.1,
+  "out": 6.12,
+  "len": null,
+  "speaker": "Neel Nanda",
+  "role": "Then at Google DeepMind",
+  "year": "2026",
+  "src": "Palisade Research · 29 Sep 2026",
+  "transcript": "If I did not believe that my work was directly reducing these existential risks, I would quit.",
+  "cues": [
+   "If I did not believe",
+   "that my work was directly reducing",
+   "these existential risks,",
+   "I would quit."
+  ],
+  "align": [
+   "if i did not believe",
+   "that my work was directly reducing",
+   "these existential risks",
+   "i would quit"
+  ],
+  "source": "Palisade Research · 29 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=J38ot52b2-E",
+  "lower_third": "NEEL NANDA · THEN AT GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+  "src_start": "00:32:10.700",
+  "src_end": "00:32:17.200",
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C4": {
+  "ampel": "gruen",
+  "file": "C4.mp4",
+  "in": 0.13,
+  "out": 10.22,
+  "len": null,
+  "speaker": "Jacob Coxon",
+  "role": "Former OpenAI and Anthropic researcher",
+  "year": "2026",
+  "src": "Stanford · 13 Nov 2026",
+  "transcript": "They think, well, if there really was smoke or a fire, people would be, like, running out of the building rather than continuing to stay in what they consider to be a doomed fight.",
+  "cues": [
+   "They think, well, if there really",
+   "was smoke or a fire,",
+   "people would be, like,",
+   "running out of the building",
+   "rather than continuing to stay in",
+   "what they consider to be",
+   "a doomed fight."
+  ],
+  "align": [
+   "they think well if there really",
+   "was smoke or a fire",
+   "people would be like",
+   "running out of the building",
+   "rather than continuing to stay in",
+   "what they consider to be",
+   "a doomed fight"
+  ],
+  "source": "Stanford · 13 Nov 2026",
+  "url": "https://www.youtube.com/watch?v=UggJMQskOj8",
+  "lower_third": "JACOB COXON · FORMER ANTHROPIC RESEARCHER · ORIGINAL FOOTAGE",
+  "src_start": "00:08:55.100",
+  "src_end": "00:09:05.500",
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C5": {
+  "ampel": "gelb",
+  "file": "C5.mp4",
+  "in": 0.32,
+  "out": 4.38,
+  "len": null,
+  "speaker": "Arvind Narayanan",
+  "role": "Professor, Princeton University",
+  "year": "2026",
+  "src": "Plain English with Derek Thompson · 25 Sep 2026",
+  "transcript": "We don't think it's an emergency, but we do think there is urgency.",
+  "cues": [
+   "We don't think it's an emergency,",
+   "but we do think",
+   "there is urgency."
+  ],
+  "align": [
+   "we don't think it's an emergency",
+   "but we do think",
+   "there is urgency"
+  ],
+  "source": "Plain English with Derek Thompson · 25 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=8a-08uMl5Js",
+  "lower_third": "ARVIND NARAYANAN · PRINCETON · ORIGINAL FOOTAGE",
+  "src_start": "00:42:45.900",
+  "src_end": "00:42:50.500",
+  "crop": "right tile (speaker only)",
+  "starts": [
+   0.52,
+   2.42,
+   3.02
+  ],
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C10": {
+  "ampel": "gruen",
+  "file": "C10.mp4",
+  "in": 0.15,
+  "out": 7.2,
+  "len": null,
+  "speaker": "Daniel Kokotajlo",
+  "role": "Former OpenAI researcher",
+  "year": "2026",
+  "src": "US Senate hearing · 30 Sep 2026",
+  "transcript": "We don't need to slow down everything, but in particular, we need to slow down this mad scramble towards recursively self-improving AIs.",
+  "cues": [
+   "We don't need to slow down",
+   "everything, but in particular,",
+   "we need to slow down",
+   "this mad scramble towards",
+   "recursively self-improving AIs."
+  ],
+  "align": [
+   "we don't need to slow down",
+   "everything but in particular",
+   "we need to slow down",
+   "this mad scramble towards",
+   "recursively self improving ais"
+  ],
+  "source": "US Senate hearing · 30 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=kwx4Imv0dds",
+  "lower_third": "DANIEL KOKOTAJLO · US SENATE · ORIGINAL FOOTAGE",
+  "src_start": "01:06:46.400",
+  "src_end": "01:06:53.600",
+  "starts": [
+   0.05,
+   0.84,
+   2.56,
+   3.42,
+   5.46
+  ],
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C8": {
+  "ampel": "gelb",
+  "file": "C8.mp4",
+  "in": 0.0,
+  "out": 9.35,
+  "len": null,
+  "speaker": "Paul Christiano",
+  "role": "OpenAI Foundation board, speaking for himself",
+  "year": "2026",
+  "src": "Dwarkesh Patel · 16 Nov 2026",
+  "transcript": "But you're on OpenAI's board. It's very important in this conversation that I'm not speaking as an OpenAI board member. But you are on OpenAI's board. That is a true fact about the world.",
+  "cues": [
+   "But you're on OpenAI's board.",
+   "It's very important in this",
+   "conversation that I'm not speaking",
+   "as an OpenAI board member.",
+   "But you are on OpenAI's board.",
+   "That is a true fact",
+   "about the world."
+  ],
+  "align": [
+   "but you're on openai's board",
+   "it's very important in this",
+   "conversation that i'm not speaking",
+   "as an openai board member",
+   "but you are on openai's board",
+   "that is a true fact",
+   "about the world"
+  ],
+  "source": "Dwarkesh Patel · 16 Nov 2026",
+  "url": "https://www.youtube.com/watch?v=SyHM5hNPAEo",
+  "lower_third": "PAUL CHRISTIANO WITH DWARKESH PATEL · ORIGINAL FOOTAGE",
+  "src_start": "00:40:51.000",
+  "src_end": "00:41:02.200",
+  "starts": [
+   0.05,
+   3.52,
+   4.42,
+   5.58,
+   6.45,
+   7.72,
+   8.42
+  ],
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C6": {
+  "ampel": "gruen",
+  "file": "C6.mp4",
+  "in": 0.0,
+  "out": 7.65,
+  "len": null,
+  "speaker": "Jacob Coxon",
+  "role": "Former OpenAI and Anthropic researcher",
+  "year": "2026",
+  "src": "Stanford · 13 Nov 2026",
+  "transcript": "And even if we were to slam down the brakes, I think, like, present-day models would deliver tremendous benefits already.",
+  "cues": [
+   "And even if we were",
+   "to slam down the brakes,",
+   "I think, like, present-day models",
+   "would deliver tremendous",
+   "benefits."
+  ],
+  "align": [
+   "and even if we were",
+   "to slam down the brakes",
+   "i think like present day models",
+   "would deliver tremendous",
+   "benefits already"
+  ],
+  "source": "Stanford · 13 Nov 2026",
+  "url": "https://www.youtube.com/watch?v=UggJMQskOj8",
+  "lower_third": "JACOB COXON · FORMER ANTHROPIC RESEARCHER · ORIGINAL FOOTAGE",
+  "src_start": "00:16:28.900",
+  "src_end": "00:16:35.800",
+  "pic_in": 0.24,
+  "einordnung": "lead sentence in the VO before the clip"
+ },
+ "C3": {
+  "ampel": "gruen",
+  "file": "C3.mp4",
+  "in": 0.2,
+  "out": 6.75,
+  "len": null,
+  "speaker": "Neel Nanda",
+  "role": "Then at Google DeepMind",
+  "year": "2026",
+  "src": "Palisade Research · 29 Sep 2026",
+  "transcript": "But I do think that if we were able to pace things correctly, these largely seem like solvable technical problems.",
+  "cues": [
+   "But I do think that",
+   "if we were able to pace",
+   "things correctly,",
+   "these largely seem like",
+   "solvable technical problems."
+  ],
+  "align": [
+   "but i do think that",
+   "if we were able to pace",
+   "things correctly",
+   "these largely seem like",
+   "solvable technical problems"
+  ],
+  "source": "Palisade Research · 29 Sep 2026",
+  "url": "https://www.youtube.com/watch?v=J38ot52b2-E",
+  "lower_third": "NEEL NANDA · THEN AT GOOGLE DEEPMIND · ORIGINAL FOOTAGE",
+  "src_start": "00:11:19.500",
+  "src_end": "00:11:27.600",
+  "einordnung": "lead sentence in the VO before the clip"
+ }
+}

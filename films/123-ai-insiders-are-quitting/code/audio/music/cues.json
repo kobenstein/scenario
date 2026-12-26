@@ -1,0 +1,53 @@
+[
+ {
+  "f": "M0",
+  "from": 0.0,
+  "fin": 2.0
+ },
+ {
+  "f": "M1",
+  "from_word": "At Google, one of these machines",
+  "dt": -0.8,
+  "fin": 3.0
+ },
+ {
+  "f": "M7",
+  "from_word": "It's already starting",
+  "dt": -0.8,
+  "fin": 3.0
+ },
+ {
+  "f": "M2",
+  "from_word": "At Coxon's office they",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M3",
+  "from_word": "At OpenAI, they weren't",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M4",
+  "from_word": "They want time",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M5",
+  "from_word": "Somebody has, and he was",
+  "dt": -1.0,
+  "fin": 3.0
+ },
+ {
+  "f": "M6",
+  "from_word": "A few years from now, a woman",
+  "dt": -0.8,
+  "fin": 3.0,
+  "fade_end": {
+   "start_before_end": 14.0,
+   "to_before_end": 1.0
+  }
+ }
+]
