@@ -59,27 +59,32 @@ const THINGS = [
   (c) => { c.ellipse(452, -74, 62, 74, 0, 0, 7); c.rect(430, -162, 44, 30); },
   (c) => { c.rect(556, -56, 190, 56); c.rect(580, -104, 128, 48); },
 ];
-/** The dark store where the machine stands. A beam of light falls in from a small window at the top right */
-function store(ctx, m) {
-  const near = 1 + 0.42 * m.close;
+/** The dark store where the machine stands. A beam of light falls in from a small window at the top right. close 0..1 = how far we have gone to the rim */
+function paintStore(ctx, close) {
+  const near = 1 + 0.42 * close;
   form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), '#2a2264', sh(-60, H + 60, 820, 200, '#0c0a2e', 0.96), sh(W + 60, -60, 1080, 470, '#6d55a4', 0.85));
   ctx.save();
-  ctx.translate(-30 - 60 * m.close, 262 + 14 * m.close);
+  ctx.translate(-30 - 60 * close, 262 + 14 * close);
   ctx.scale(near, near);
   for (const [i, thing] of THINGS.entries()) form(ctx, thing, '#120e3c', sh([220, 350, 520, 750][i], -140, [130, 270, 440, 600][i], -20, '#7a68b8', 0.75));
   form(ctx, (c) => c.rect(-60, 0, 2100, 18), '#3a2f7a', sh(0, 0, 0, 18, '#0f0c3a', 0.95), sh(1100, 0, 300, 0, '#8d78c4', 0.6));
   for (const x of [130, 640, 1150]) form(ctx, [[x, 18], [x + 30, 18], [x + 30, 96], [x + 20, 96]], '#120e3c');
   ctx.restore();
   // the window and its light. When we stand close to the rim the window is out of the picture, only its light is left
-  const [wx, wy] = [1700 + 420 * m.close, 116 - 280 * m.close];
+  const [wx, wy] = [1700 + 420 * close, 116 - 280 * close];
   form(ctx, (c) => c.roundRect(wx - 122 * near, wy - 84 * near, 244 * near, 168 * near, 8), '#4a3f8c');
   for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) form(ctx, (c) => c.rect(wx + (-108 + 112 * i) * near, wy + (-70 + 74 * j) * near, 104 * near, 66 * near), '#ffe0b4', sh(wx + 120 * near, wy - 90 * near, wx - 60 * near, wy + 60 * near, '#fff7e2', 0.9));
   halo(ctx, wx, wy, 420 * near, '#ffb890', 0.42, { grain: 0.4 });
   for (let i = 0; i < 6; i++) { // the beam: six sleeves of light one inside the other, so that it has no edge
     const out = 1 - i / 6;
     const [a, b] = [[wx - 116 * near, wy - 84 * near - 40 * out], [wx + 100 * near, wy + 84 * near + 40 * out]];
-    form(ctx, [a, b, [mix(620, 760, m.close) + 330 * out, H + 200], [-420 - 300 * out, mix(760, 560, m.close) + 240 - 330 * out]], null, sh(wx, wy, 240, 900, '#ffc9a0', 0.13));
+    form(ctx, [a, b, [mix(620, 760, close) + 330 * out, H + 200], [-420 - 300 * out, mix(760, 560, close) + 240 - 330 * out]], null, sh(wx, wy, 240, 900, '#ffc9a0', 0.13));
   }
+}
+/** The store behind the machine. Before and after our way to the rim nothing moves in it, then it is one finished picture */
+function store(ctx, { close }) {
+  if (close > 0 && close < 1) paintStore(ctx, close);
+  else ctx.drawImage(art(`the store of the machine ${close}`, W + 120, H + 120, (c) => { c.translate(60, 60); paintStore(c, close); }), -60, -60);
 }
 
 /** Dust that floats in the light */

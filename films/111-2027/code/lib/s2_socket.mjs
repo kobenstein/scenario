@@ -4,6 +4,7 @@ import { clamp, form, halo, limb, memo, mix, mixHex, P, prng, rgba, s2, lin, sca
 import { eye, outline } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
+import { cutOut } from './s2_cutout.mjs';
 
 const TURN = 2 * Math.PI;
 /** Where the cradle sits in the plane (metres in front of its middle), its two radii, how far away we stop in front of it, and the lens we see it with */
@@ -204,20 +205,17 @@ export function hold(ctx, see, where, t, q) {
     for (let i = 0; i < 36; i++) { const a = (i / 36) * TURN; trace(c, [at(2.6, a + 0.05), at(2.6, a + 0.05 + TURN / 72), at(DOOR + 0.02, a + TURN / 72), at(DOOR + 0.02, a)]); }
   }, P.g2, sh(br[0], br[1], mid[0], mid[1], '#8a4a3a', 0.7));
   form(ctx, band(edge, deeper), '#272a80', sh(br[0], br[1], mix(br[0], mid[0], 0.8), mix(br[1], mid[1], 0.8), '#e39a72', 0.85), sh(tl[0], tl[1], mid[0], mid[1], '#10123f', 0.8));
-  ctx.save();
-  ctx.beginPath();
-  trace(ctx, deeper);
-  ctx.clip();
-  room(ctx, to, k, t);
-  cradle(ctx, to, t, q);
-  sign(ctx, to, signAngle(t, q));
-  if (k > 60) for (const { x, y, z, size, phase, tempo } of DUST()) {
-    const [px, py, own] = to([x + 0.14 * Math.sin(0.5 * tempo * t + phase), y + 0.1 * Math.sin(0.7 * tempo * t + 2 * phase), z]);
-    ctx.fillStyle = rgba('#ffe6bc', 0.35 + 0.35 * Math.sin(1.7 * tempo * t + phase));
-    ctx.beginPath();
-    ctx.arc(px, py, Math.max(0.8, size * own), 0, TURN);
-    ctx.fill();
-  }
-  ctx.restore();
+  cutOut(ctx, (c) => trace(c, deeper), (c) => {
+    room(c, to, k, t);
+    cradle(c, to, t, q);
+    sign(c, to, signAngle(t, q));
+    if (k > 60) for (const { x, y, z, size, phase, tempo } of DUST()) {
+      const [px, py, own] = to([x + 0.14 * Math.sin(0.5 * tempo * t + phase), y + 0.1 * Math.sin(0.7 * tempo * t + 2 * phase), z]);
+      c.fillStyle = rgba('#ffe6bc', 0.35 + 0.35 * Math.sin(1.7 * tempo * t + phase));
+      c.beginPath();
+      c.arc(px, py, Math.max(0.8, size * own), 0, TURN);
+      c.fill();
+    }
+  });
   workLamp(ctx, to, t);
 }

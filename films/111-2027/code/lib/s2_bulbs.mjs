@@ -9,6 +9,7 @@ import { smooth, through, timesOf, zoomBetween } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { yearRing } from './ring.mjs';
 import { BULB, bulb, crate, LAMP, post } from './s2_bulb.mjs';
+import { cutOut } from './s2_cutout.mjs';
 import { windowAt } from './s2_rope.mjs';
 import { FAR, grass, grassAtItsFoot, groundOf, inTheSky, lamps, shadowTip, skyOver, sunDisc } from './s2_row.mjs';
 import { whiteCoat } from './s2_whitecoat.mjs';
@@ -340,31 +341,27 @@ export function yearsPicture(ctx, t, s) {
   const see = camera(t, p);
   const [cx, cy] = inTheSky(see, 0, 0);
   const rings = [spread(t, p.years - 0.14), spread(t, p.one - 0.26)];
+  /** What lies inside the ring of a year that has grown to r */
   const within = (r, draw) => {
     if (r < 1) return;
-    if (r > 1500) { draw(); return; }
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, 7);
-    ctx.clip();
-    draw();
-    ctx.restore();
+    if (r > 1500) draw(ctx);
+    else cutOut(ctx, (c) => c.arc(cx, cy, r, 0, 7), draw);
   };
   const [first, second] = rings;
   const dusk = evening(t, p);
   if (first < 1500) place(ctx, see, t, { ...FIELD, sky: dusk.up, sun: { az: 0, up: dusk.up, r: 88, low: 1, power: dusk.left }, drift: 26 * (t - p.day) });
-  const winter = (seed) => {
-    ctx.drawImage(season('winter', { snow: 1, old: 0.5 }), -80, -80);
-    snow(ctx, t, { amount: 1, count: 110, wind: -60, seed, a: 0.8 });
+  const winter = (seed) => (c) => {
+    c.drawImage(season('winter', { snow: 1, old: 0.5 }), -80, -80);
+    snow(c, t, { amount: 1, count: 110, wind: -60, seed, a: 0.8 });
   };
-  if (first * 0.5 < 1500) within(first, () => winter(3));
-  if (second < 1500) within(first * 0.5, () => ctx.drawImage(season('second summer', { grown: 0.5, old: 0.6 }), -80, -80));
-  if (second * 0.5 < 1500) within(second, () => winter(8));
+  if (first * 0.5 < 1500) within(first, winter(3));
+  if (second < 1500) within(first * 0.5, (c) => c.drawImage(season('second summer', { grown: 0.5, old: 0.6 }), -80, -80));
+  if (second * 0.5 < 1500) within(second, winter(8));
   const sun = oneDay(t, p, see);
   const side = clamp((sun.x - cx) / 420, -1, 1) || 0.05;
-  within(second * 0.5, () => {
+  within(second * 0.5, (page) => {
     const lit = smooth(p.landing - 0.1, p.landing + 0.08, t);
-    place(ctx, see, t, {
+    place(page, see, t, {
       ...FIELD, sky: sun.sky, grown: 0.7, old: 1, side, drift: 90 * lin(p.rise, p.landing, t), lit: (i) => (i === 0 ? lit : 0), shining: 1.5 * lit,
       sun: null, over: (c) => { if (t > p.rise) sunDisc(c, sun.x, sun.y, sun.r, sun.power, clamp((14 - sun.sky) / 22)); },
     });
