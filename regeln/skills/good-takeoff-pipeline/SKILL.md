@@ -10,6 +10,7 @@ Bei Widerspruch gilt: neueste Aussage von Jakob > REGELN.md > Skills. Neue Regel
 Fach-Skills: `good-takeoff-thema-titel`, `good-takeoff-skript`, `good-takeoff-thumbnails`, `scenario-motion` (+ `world-class-motion-design`, `fluid-motion-design`, `motion-director-gates`), `good-takeoff-upload`, `wochenanalyse`. Gelesen wird immer die Fassung im Repo (`regeln/skills/<Name>/SKILL.md`), auch von jedem Agenten: Die installierte Kopie kann älter sein.
 
 ## Thread
+- Zuerst `films/belegung/<Nr>.json` auf main lesen: Nur das eingetragene Konto arbeitet am Film. Fehlt die Datei, eintragen und mergen (`films/belegung/README.md`). Nach jedem Schritt hochladen (REGELN §0.5).
 - Titel „#NN Film: <Titel>“. Nummern fortlaufend aus `themen/nummern-liste.md`, nie neu vergeben.
 - Checkliste mit allen Schritten posten und abhaken. Pro Film eine Notiz im Projektgedächtnis (Stand, Video-ID, Termin) und eine Zeile in der Projekt-Erinnerung.
 

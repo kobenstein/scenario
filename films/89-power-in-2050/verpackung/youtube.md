@@ -57,10 +57,10 @@
 
 ## Release-Kontrolle 24.12.2026, 17:10 bis 17:20 Wien
 - Öffentlich (API und Studio), Titel, Beschreibung, 11 Tags und englische Untertitel richtig, Thumbnail A Hände V3, Playlist Position 8
-- **Thumbnail-Test A/B/C läuft** („Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 7.1.2027). Bis dahin Titel und Thumbnail nicht von Hand oder per API ändern, sonst endet er
+- **Thumbnail-Test A/B/C gestartet** („Test wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 7.1.2027). Am 25.12. um 21:45 nach Jakobs Wahl beendet, siehe „Thumbnail C Turm festgelegt“
 - Werbung „Aktiviert“, drei Mid-Rolls ohne Warnung, automatische Platzierung aus, keine Urheberrechtsansprüche
 - Kurs-Kommentar angepinnt (`tools/check_pins.py`: 65 von 65), `tools/check_descriptions.py`: OK
-- Offen: Titel-Test (Stand im nächsten Abschnitt) und die zweite Kopie des Masters auf „Jakob - 6A“. Erledigt: Klickrate nach 24 Stunden (25.12.), voller Master in Drive „1 Film“ (24.12.)
+- Offen: Ergebnis des Titel-Tests (um den 8.1.2027, siehe letzter Abschnitt) und die zweite Kopie des Masters auf „Jakob - 6A“. Erledigt: Klickrate nach 24 Stunden (25.12.), voller Master in Drive „1 Film“ (24.12.)
 
 ## 24 Stunden nach dem Start, 25.12.2026 (Studio 17:18 bis 17:21 Wien, nur gelesen)
 - **Klickrate 4,8 %** bei 19.013 Impressionen, 4.115 Aufrufe. Studio nennt als üblichen Bereich 2.900 bis 7.800 Aufrufe
@@ -72,10 +72,10 @@
 - Einordnung: §8.10 greift (unter 6 %), die Pflicht aus §15.3 nicht (über 2.000 Aufrufe). Ein neuer Titel oder ein anderes Thumbnail würde den laufenden Test beenden. Deshalb ist Jakob gefragt, statt dass getauscht wird
 - Wann die Aufrufe kommen (Analytics API, 38 lange Filme, älter als 28 Tage): Der typische Film hat 57 % seiner bisherigen Aufrufe in den ersten 2 Tagen bekommen, 89 % in den ersten 7 und 95 % in den ersten 14 (Median). Nach Aufrufen gewichtet sind es 72 % in 7 Tagen, weil große Treffer länger laufen. Das Ergebnis eines Tests über zwei Wochen kommt für einen typischen Film also zu spät
 
-### Vorschlag an Jakob (25.12., 17:30 Wien, noch offen)
+### Vorschlag an Jakob (25.12., 17:30 Wien)
 - **Empfohlen:** Thumbnail C Turm festlegen und einen Test „Nur Titel“ starten: jetziger Titel, „Why AI Billionaires Will Have to Share“, „Why AI Billionaires Still Need You“
 - Alternative: den Thumbnail-Test bis etwa 7.1.2027 laufen lassen, der Titel bleibt so lange
-- Ohne seine Wahl ändert niemand Titel, Thumbnail oder Test
+- **Jakob wählte am 25.12. um 21:43 die Empfehlung** („Bild festlegen, Titel testen“). Umgesetzt am selben Abend, siehe die zwei letzten Abschnitte dieser Datei
 
 ### Titel-Werkstatt (Skill thema-titel, Schritte 3a bis 6a)
 Suchbegriff „ai billionaires“: 39.778 Suchen im Monat, Wettbewerb 71 (vidIQ, 25.12.). YouTube schlägt ihn beim Tippen selbst vor. 15 Titel, 5 davon mit dem Suchbegriff.
@@ -106,3 +106,18 @@ Selbstprüfung der zwei Vorschläge:
 5. Dagegen spricht: Das Wort „billionaires“ fällt im Film nicht, dort heißen sie „owners“ und „the people in power“. „Will Have to Share“ klingt sicherer als der Film, denn dort muss der Deal erst erkämpft werden. Und beide Titel beginnen wie #72.
 6. Abwechslung, geprüft gegen die Filme vom 16. bis 25.12.: kein gleiches Titelmuster und keine gleiche Jahreszahl. Am nächsten liegt „Will AI's New Cures Reach You, or Only the Rich?“ vom 21.12.
 7. Bildtext „2050: AI FOR ALL“ bleibt und ergänzt beide Titel: Das Bild sagt, was kommt, der Titel sagt, warum die Milliardäre mitmachen.
+
+## Thumbnail C Turm festgelegt, 25.12.2026, 21:45 Wien (Studio am MacBook)
+- Anlass: Jakobs Wahl „Bild festlegen, Titel testen“ um 21:43
+- Stand unmittelbar davor (21:44): Klickrate 4,7 % bei 19.775 Impressionen, 4.236 Aufrufe, im Schnitt 4:15 Minuten gesehen (37 %), 105,5 Stunden Wiedergabezeit, 3 neue Abos
+- **Endstand des Thumbnail-Tests** nach 28 Stunden und 45 Minuten (24.12. 17:00 bis 25.12. 21:45), Anteil an der Wiedergabezeit: **C Turm 39,2 %**, A Hände 32,0 %, B Tor 28,8 %. Von Hand beendet, bevor YouTube selbst ein Ergebnis nannte
+- C Turm ist jetzt für alle das Thumbnail (Studio nach dem Neuladen gelesen, dazu das öffentliche Bild mit den drei Vorlagen verglichen). Titel, Beschreibung, 11 Tags, Sichtbarkeit und Werbung sind unverändert
+- Für den Titel-Test musste der alte Test in Studio gelöscht werden („Neues Experiment starten? Dadurch wird das aktuelle Experiment gelöscht. Möchtest du fortfahren?“). Das stand nicht auf der ersten Karte, deshalb hat Jakob es um 21:56 auf einer zweiten freigegeben („Ja, Titel-Test starten“). Die Anteile oben sind die Sicherung, um 21:57 noch einmal gleich abgelesen
+
+## Titel-Test läuft seit 25.12.2026, 21:58 Wien
+- Studio, „A/B-Test“, „Nur Titel“, drei Titel in dieser Reihenfolge: „2050: Why the Powerful Finally Shared AI“ (bisheriger Titel), „Why AI Billionaires Will Have to Share“, „Why AI Billionaires Still Need You“
+- Status nach dem Neuladen: „Wird ausgeführt…“, geschätzte Restdauer 13 Tage 23 Stunden, also bis etwa 8.1.2027, 21:00. Anteile standen noch bei keinem Titel
+- Danach geprüft: Titel, Beschreibung, 11 Tags und Sichtbarkeit per API gleich wie vorher (22:00, sechsmal gelesen), Thumbnail C Turm, Werbung „Aktiviert“ mit Mid-Rolls, `tools/check_descriptions.py`: OK
+- **Bis zum Testende Titel und Thumbnail nicht ändern**, weder in Studio noch per API, sonst endet der Test. Die Beschreibung möglichst auch nicht per API: `videos.update` schickt den Titel mit, und ob das den Test beendet, ist nicht geprüft
+- Vergleichswert vor dem Start: Klickrate 4,7 % seit der Veröffentlichung (21:44)
+- YouTube wertet die Wiedergabezeit. Ohne klaren Sieger bleibt der bisherige Titel stehen. Auswertung am 9.1.2027

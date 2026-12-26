@@ -16,6 +16,8 @@ stil/       Bildstil „Editorial-Nacht“ + die Stil-Tests, aus denen er entsta
 tools/      Prüf-, Render-, Upload- und Analyse-Werkzeuge
 ```
 
+Zweites Claude-Konto: [docs/zweites-konto.md](docs/zweites-konto.md) · Wer baut gerade was: [films/belegung](films/belegung/)
+
 ## Der Ablauf eines Films
 
 | # | Schritt | Ergebnis | Regel / Werkzeug |
