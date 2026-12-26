@@ -33,3 +33,4 @@ Bis zum 24.12.2026, 11:46 (Wien) lief hier alles auf Opus 5.5 oder Fable 5.2, au
 | 25.12. | Motion-Kritik mit Ausbesserung: Station 3 | Agent | claude-opus-5-6 | max | 163.542 |
 | 26.12. | Station 2 gebaut (2.01 bis 2.43) | Agent | claude-opus-5-6 | max | 311.953 |
 | 26.12. | Station 4 gebaut (4.01 bis 4.51) | Agent | claude-opus-5-6 | max | 337.257 |
+| 26.12. | Protokollseiten für die Modell-Sperre, dritte Runde | Agent | claude-opus-5-6 | max | 114.068 |

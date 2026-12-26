@@ -62,7 +62,7 @@ Diese Dinge kommen in mehreren Stationen vor und müssen überall gleich aussehe
 
 Alle anderen Dateien `lib/hook_*.mjs`, `lib/s1_*.mjs` und `lib/s3_*.mjs` gehören nur ihrem Teil. Du darfst dort nachlesen, wie ein Bild gebaut ist (Licht als Front durchs Bild, farbiges Licht durch Stoff, Kamera genau von oben, ein Blatt, das sich faltet), aber keines davon noch einmal zeigen.
 
-**Ein Ding fehlt noch:** die Haltung des Wartens, Kinn in der Hand (4.14). Station 4 zeichnet sie in `lib/waiting.mjs`, mit Angaben für Ort, Größe und Person und einem Kommentar darüber. Der Schluss nimmt sie von dort (S.05).
+**Die Haltung des Wartens** (Kinn in der Hand, 4.14 und S.05) steht in `lib/waiting.mjs`, mit Angaben für Ort, Größe, Person und Sitz und einem Kommentar darüber.
 
 **Aus Station 2 und 4 dazugekommen** (Aufruf und Maße stehen im Kommentar über jeder Funktion):
 - Für 5.01 bis S.38 gedacht: `lib/ampoule.mjs` (die goldene Ampulle, `ampouleToBe` ist ihr leerer Umriss für 5.07, 5.08 und 5.10), `lib/closed_cross.mjs` (Landebahn mit dem Kreuz GESPERRT), `lib/two_rings.mjs` (zwei gleiche Ringe für S.11), `lib/waiting.mjs` (Haltung des Wartens für S.05).

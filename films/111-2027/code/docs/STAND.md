@@ -1,6 +1,6 @@
 # Film 111 · Stand des Baus
 
-Stand 26.12.2026, 06:30 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). Vom Bild stehen Hook und Station 1 bis 4, das sind 12:50 von 17:36 Minuten. Es läuft kein Agent, der Bau wartet auf das Startzeichen.
+Stand 26.12.2026, 10:45 Wien. Text, Stimme, Clips, Musik und Untertitel sind fertig (1.055,7 s). Vom Bild stehen Hook und Station 1 bis 4, das sind 12:50 von 17:36 Minuten. Es läuft kein Agent. Wer weiterbaut, steht in `films/belegung/111.json` auf main.
 
 | Teil | Sekunden | Datei | Gebaut | Kritik | Geräusche |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Stand 26.12.2026, 06:30 Wien. Text, Stimme, Clips, Musik und Untertitel sind fer
 3. Station 5 und Schluss bauen (zwei Agenten), danach Kritik mit Ausbesserung.
 4. Neue Kritiker benoten alle Teile noch einmal. Frei ab 8 ohne offenen Muss-Punkt, Zeile „Motion-Kritik ✓ – frei zum Render“ in `motion-kritik.md`.
 5. Geräusche je Station aus den Listen, dann `audio/mix.py` neu laufen lassen. Die Musik blendet seit der letzten Änderung vor jeder Werbung aus, mit dieser Fassung wurde noch nie gemischt.
-6. main holen, Modell-Sperre für Film und Bausatz mit frischen Seiten, Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
+6. main holen, Modell-Sperre für Film und Bausatz (siehe unten), Endrender auf den GitHub-Rechnern, Vergleich mit der Vorschau, `bausatz/master.py`, drei Standbilder mit Untertiteln ansehen.
 7. Upload, Studio-Schritte, Archiv.
 
 ## Bekannte Schwächen für die Kritik
@@ -40,4 +40,35 @@ Letztes Bild von 4.51 (770,30 s, volle Größe): Schatten des Babys x 850 bis 10
 | Kamera taucht in die Kupferbacken, ist in der Kiste | 54,72 und 56,46 | 54,92 und 56,54 |
 | Neu: Lichtwelle auf „one“ | | 6,73 bis 7,3 |
 
-Vor dem Upload frisch prüfen: FDA-Entscheidung zum Impfstoff, Gesetzentwurf in Delaware, Termin des Fusionsofens, neue Messung von METR, Zahl der Maschinen bei NEC.
+## Einrichten auf einem anderen Rechner
+Alle Befehle und Aufträge rechnen mit diesen Orten: Repo in `/home/user/scenario`, Arbeitsordner `/tmp/claude-0/f111v7/` mit `audio/`, `clips/` und `frames/`, Hilfswerkzeuge in `/tmp/claude-0/` (`t/`, `r2/`, `blick/`, `s4/werkzeug/`, `listen/`). Ton, Musik, Clips und Hilfswerkzeuge liegen im gesicherten Arbeitsstand, nicht in diesem Repo.
+
+1. **Bilder der Clips** (ohne sie bleiben die Clip-Plätze schwarz, geprüft: gibt genau dieselben Bilder):
+   ```
+   while read -r c a b; do mkdir -p /tmp/claude-0/f111v7/frames/$c; ffmpeg -v error -y -ss $a -to $b -i /tmp/claude-0/f111v7/clips/$c.mp4 -vf "fps=30,scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080" -q:v 2 /tmp/claude-0/f111v7/frames/$c/f%05d.jpg </dev/null; done <<'EOF'
+   C2 0.76 8.20
+   C3 6.80 14.40
+   C4 3.80 8.35
+   C6 4.36 9.23
+   C7 7.28 17.03
+   C8 10.47 19.14
+   EOF
+   ```
+   C1 hat kein Bild, nur Ton. Danach bei jedem Zeichenbefehl `CLIP_FRAMES=/tmp/claude-0/f111v7/frames` davorsetzen.
+2. **Stimme:** `python3 audio/timeline.py /tmp/claude-0/f111v7/audio` baut `vo_only.wav` und `vo_master.wav` aus den Aufnahmen in `dl/` und `clipwav/`. `timing.json` darf sich dabei nicht ändern (`git diff` muss leer bleiben).
+3. **Vorschauen** von Station 2 und 4 frisch rendern, weil die alten nur auf dem ersten Rechner liegen: `CLIP_FRAMES=… CHUNKS=s2 node --expose-gc ../../../bausatz/render.mjs --out s2.mp4 --scale .5 --jobs 3 --from 221 --to 382.85`, für Station 4 `CHUNKS=s4` von 580.49 bis 770.34. In Stücken von höchstens 60 s, `t/join.py` setzt sie zusammen. `r2/material.sh` macht daraus Bögen, jeden Übergang Bild für Bild und die Messwerte.
+4. **Aufträge für Agenten:** `auftraege/bau-station.md` und `auftraege/kritik-station.md`. Dazu kommt jeweils nur der Teil, der für die Station gilt: Zeiten, Dateien, fertige Teile aus `lib/`, Wow-Momente aus MOTION.md, Pfade zum Material.
+
+## Modell-Sperre
+Der Nachweis vom 26.12. deckt alle 207 Dateien des Bilds und den Bausatz (21 Dateien) ab. Unveränderter Code gilt damit überall als frei, auch ohne das Protokoll der ersten Sitzung (geprüft). Was neu dazukommt oder sich ändert, belegt die Sitzung, die es schreibt. Die Kritik darf fertige Dateien also ändern, braucht danach aber einen neuen Lauf.
+Protokollseiten sparsam holen: Ein Aufruf von `list_events` mit `kinds: ["keep_alive"]` und `limit: 97` nennt nur die nächste Grenze, derselbe Aufruf ohne `kinds` und mit `limit: 100` legt die volle Seite ab. So braucht jede Seite nur eine Runde, und benachbarte Seiten überlappen um drei Ereignisse.
+
+## Bausatz
+Er ist auf diesem Branch erweitert: Speichergrenzen, `pruefen.mjs`, `streifen.py`, gleitende Schrift (`typeGlides`) und der eigene Weg aus einem Clip (`fromClip`). Der Film braucht diese Fassung. Auf main kommt sie als eigener Pull Request samt `bausatz/modell-nachweis.json`, danach läuft die Sperre in jedem anderen Film im Bau einmal neu.
+
+## Für den Upload
+- Titel: „AI Insiders: 2027 Will Feel Like 10 Years“. Thumbnails sind freigegeben: A „AI IN 2027: 10X FASTER“ hochladen, B „WILDEST AI YEAR“ und C „2027 WILL BE CRAZY“ in Test & Compare (`verpackung/thumbs/`).
+- Auftrag vom 24.12.: durchbauen ohne weitere Abnahme und in den nächsten freien Termin um 17:00 Wien einplanen, nicht direkt neben #126. Den fertigen Film trotzdem in den Feedbackraum legen und den Termin melden. Lieber einen Tag später als schwächer.
+- Beschreibung und Schlagwörter in `verpackung/` stammen aus einer früheren Fassung und müssen an den Text v7 angepasst werden (Kapitel aus `audio/timing.json`, Clips aus `audio/clips.json`, Quellen aus `skript/ampelseite-v7.md`).
+- Werbung von Hand (Minuten:Sekunden:Bilder): 3:41:00, 6:22:26, 9:40:15, 12:50:10, 15:14:21. Der Abspann beginnt bei 17:20,7.
+- Vorher frisch prüfen: FDA-Entscheidung zum Impfstoff, Gesetzentwurf in Delaware, Termin des Fusionsofens, neue Messung von METR, Zahl der Maschinen bei NEC. Die Zeitangaben im Text („this winter“, „just before Christmas“, „next Christmas“) passen bis Anfang Jänner.
