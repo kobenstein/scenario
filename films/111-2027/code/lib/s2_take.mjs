@@ -2,7 +2,7 @@
 import { art, canvas, clamp, form, H, halo, limb, lin, LOOK, memo, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, W, xo } from '../../../../bausatz/index.mjs';
 import { aim, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { ampoule } from './ampoule.mjs';
-import { eye, place } from './eye.mjs';
+import { eye, outline, place, together } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { plane, skin } from './plane.mjs';
 import { circling } from './ring.mjs';
@@ -189,6 +189,52 @@ function bay(ctx, see, where, t, open) {
   }
 }
 
+// ── the two engines ──
+const [LOW, BESIDE] = [-3.3, 6.9]; // where they hang: below the middle of the tube and beside it
+const SHELL = [[9.66, 1.16], [9.56, 1.32], [9.4, 1.43], [9.15, 1.52], [8.8, 1.59], [8, 1.66], [6.6, 1.66], [5.6, 1.62], [4.6, 1.48]]; // [ahead, radius]
+const NOZZLE = [[4.7, 1.38], [3.8, 1.24], [2.9, 0.9]];
+const CONE = [[3.1, 0.46], [2.6, 0.34], [2.1, 0.06]];
+/**
+ * In your hand we see them close up from below and a little from behind: a bright lip in front, a seam in the metal, a dark nozzle with its cone, and the fin that holds them runs out under the wing. The shared plane ends them flat in front and round behind, here they would look like vases.
+ * light 0..1 = how much of the medicine's light falls on their inner side
+ */
+function engines(ctx, see, where, light) {
+  const [ahead, up, right] = where.local(see.at);
+  const seen = ahead < 2.4 ? smooth(0.6, 0.86, -up / Math.hypot(ahead, up, right)) : 0; // from the side the plane's own ones are right
+  if (seen <= 0) return;
+  const to = (point) => see(where.put(point));
+  const k = to([6, LOW, 0])[2] * SIZE;
+  const warm = Math.round(12 * light) / 12;
+  ctx.save();
+  ctx.globalAlpha *= seen;
+  for (const side of [-1, 1]) {
+    const at = (a, r, angle) => to([a, LOW + r * Math.sin(angle), BESIDE * side + r * Math.cos(angle)]);
+    const ring = ([a, r]) => Array.from({ length: 28 }, (_, i) => at(a, r, (i / 28) * TURN));
+    const solid = (profile) => { const rings = profile.map(ring); return together(rings.slice(1).map((one, i) => outline([...rings[i], ...one]))); };
+    const [inner, outer] = [side > 0 ? Math.PI : 0, side > 0 ? 0 : Math.PI].map((angle) => at(6.4, 1.7, angle));
+    const across = (dark, bright, much) => [
+      sh(outer[0], outer[1], mix(outer[0], inner[0], 0.75), mix(outer[1], inner[1], 0.75), dark, much),
+      sh(inner[0], inner[1], mix(inner[0], outer[0], 0.45), mix(inner[1], outer[1], 0.45), bright, much),
+    ];
+    const towards = Math.atan2(up - LOW, right - BESIDE * side); // the side that looks at us
+    const seam = (a, r, wide, tone) => form(ctx, limb(Array.from({ length: 17 }, (_, i) => at(a, r, towards + (i / 8 - 1) * 1.45).slice(0, 2)), [wide * k, wide * k], 24), tone);
+    const [metal, shine] = ['#3a41a6', mixHex('#a3abf4', '#ffcb8e', 0.7 * warm)];
+    const fin = [[3.6, -2.5], [1.6, -2.2], [-0.4, -1.8], [-1.9, -1.6], [-3.1, -1.5]].map(([a, u]) => to([a, u, (BESIDE - 0.15) * side]).slice(0, 2));
+    form(ctx, limb(fin, [0.52 * k, 0.52 * k, 0.47 * k, 0.27 * k, 0.03 * k], 24), '#262b82', ...across('#1c2170', '#5a549e', 0.6)); // it lies in the shadow of the engine
+    // from front to back, because we look at them from behind: what is painted later is nearer to us
+    form(ctx, solid(SHELL), '#c3c9fa', ...across('#5a62c2', mixHex('#ffffff', '#fff1d2', warm), 0.9));
+    form(ctx, solid(SHELL.slice(4)), '#7f87dc', ...across('#2b3196', mixHex('#e6e8ff', '#ffe2b4', 0.85 * warm), 0.92));
+    seam(8.78, 1.6, 0.045, rgba('#232a86', 0.7));
+    seam(6.2, 1.65, 0.035, rgba('#232a86', 0.5));
+    form(ctx, outline(ring(SHELL.at(-1))), '#141a5c');
+    form(ctx, solid(NOZZLE), metal, ...across('#171c62', shine, 0.88));
+    form(ctx, outline(ring(NOZZLE.at(-1))), P.c2);
+    form(ctx, outline(ring([2.9, 0.78])), '#0f1450');
+    form(ctx, solid(CONE), '#8d95ee', ...across('#3a41a6', mixHex('#d9deff', '#ffe2b4', 0.7 * warm), 0.85));
+  }
+  ctx.restore();
+}
+
 // ── your hand ──
 const CLOSED = mixPose(POSE.bottle, POSE.mug, 0.35);
 const OPEN = mixPose(POSE.reach, POSE.mug, 0.35);
@@ -236,6 +282,7 @@ export function take(ctx, t, s) {
   halo(ctx, bx, by, 19 * k * SIZE, '#ff9f45', 0.85 * (1 - open), { grain: 0.3 }); // its belly glows already, so we know which one it is
   yourArm(ctx, see, where, t, p, 'behind');
   plane(ctx, see, where, { t, who: (i, side) => (side < 0 && i === 6 ? 'somebody' : 'nobody'), bright: 0 });
+  engines(ctx, see, where, open);
   bay(ctx, see, where, t, open);
   yourArm(ctx, see, where, t, p, 'front');
 }

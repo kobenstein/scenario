@@ -244,14 +244,14 @@ function cobweb(ctx, m, t) {
 const RUB = 2.7; // strokes per second
 /** Your right arm from below: the sleeve is pulled over the back of the hand up to the knuckles and wipes along the rim */
 function yourArm(ctx, t, p, m, clean) {
-  const coming = 1 - s2(lin(p.touch - 0.5, p.touch, t));
+  const coming = 1 - s2(lin(p.touch - 0.68, p.touch, t));
   const leaving = s2(lin(p.off, p.off + 0.5, t));
   if (coming >= 1 || leaving >= 1) return;
   const rubbing = clamp((t - p.touch) * 5) * (1 - leaving) * mix(1, 0.4, clamp((t - p.first) * 2)) * mix(1, 0.6, clamp((t - p.ten) * 3));
   const stroke = Math.sin(TURN * RUB * (t - p.touch));
   const angle = TOP + (clean + 74 + 40 * rubbing * stroke) / RIM.r;
   const share = 0.93 + 0.012 * rubbing * Math.cos(TURN * RUB * (t - p.touch));
-  const [px, py] = [m.x + share * m.r * Math.cos(angle) + 560 * coming + 240 * leaving, m.y + share * m.r * Math.sin(angle) + 760 * coming + 760 * leaving];
+  const [px, py] = [m.x + share * m.r * Math.cos(angle) + 620 * coming + 240 * leaving, m.y + share * m.r * Math.sin(angle) + 1260 * coming + 760 * leaving]; // it comes from below the picture
   const fore = -2.05 + 0.34 * ((px - 900) / 900) + 0.035 * rubbing * stroke; // from the elbow up to the hand
   const [dx, dy] = [Math.cos(fore), Math.sin(fore)];
   const put = (out, aside) => [px + out * dx - aside * dy, py + out * dy + aside * dx];

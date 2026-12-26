@@ -155,8 +155,11 @@ function rig(ctx, see, { lamp, film = 0, picture, light = true }) {
   const flat = (point) => to(point).slice(0, 2);
   const warm = mixHex('#8f86dc', '#ffd9a4', on);
   const k = to([0, 1.2, 0])[2];
-  if (to([0.75, 1.4, 0])[3] < 0.12) return; // we are beside it already
-  const solid = (size, base, bright = 1) => {
+  const cut = -see.at[2] - 0.1; // we go close past it: what reaches further out towards us than this is beside the lens already
+  if (cut < 0.2) return; // by now all of it has left the picture
+  const solid = ([[back, front], ...across], base, bright = 1) => {
+    if (back > cut - 0.02) return;
+    const size = [[back, Math.min(front, cut)], ...across];
     const above = (points) => sh(0, Math.min(points[0][1], points[1][1]) - 4, 0, mix(points[0][1], points[2][1], 0.55), warm, (0.25 + 0.6 * on) * bright);
     box(ctx, to, from, size, { out: [base, above], back: base, right: [mixHex(base, '#0d0a34', 0.4), above], left: [mixHex(base, '#0d0a34', 0.3), above], top: [mixHex(base, warm, 0.25 + 0.55 * on)], bottom: '#0f0b38' });
   };
@@ -182,7 +185,7 @@ function rig(ctx, see, { lamp, film = 0, picture, light = true }) {
   form(ctx, limb([flat([0.14, 1.55, 0]), flat([0.13, 1.655, 0]), flat([-0.13, 1.655, 0]), flat([-0.16, 1.55, 0])], [0.014 * k, 0.018 * k, 0.018 * k, 0.014 * k]), '#4a4099', sh(0, flat([0, 1.69, 0])[1], 0, flat([0, 1.63, 0])[1], warm, 0.8));
   solid([[0.2, 0.38], [1.38, 1.53], [-0.075, 0.075]], '#1f1860');
   solid([[0.37, 0.52], [1.325, 1.585], [-0.16, 0.16]], '#2a2170');
-  onFace(ctx, to, [0.521, 1.585, -0.16], (c) => { // 32 wide, 26 high
+  if (cut > 0.53) onFace(ctx, to, [0.521, 1.585, -0.16], (c) => { // 32 wide, 26 high
     form(c, (q) => q.roundRect(3.4, 3.4, 25.2, 19.2, 1.6), '#0d0a34', sh(0, 23, 0, 12, '#241b66', 0.7));
     form(c, circlePts(16, 13, 8.8, 60), '#1a1454', sh(16, 3, 16, 9, warm, 0.45 + 0.4 * on));
     form(c, circlePts(16, 13, 7.6, 60), '#0a0830', orb(13.4, 9.6, 4.6, mixHex('#5a50b8', '#ffc98a', on), 0.5 + 0.35 * on, 1.4), orb(19.4, 16.4, 4.4, '#4a6ad8', 0.55, 1.4));
@@ -190,7 +193,7 @@ function rig(ctx, see, { lamp, film = 0, picture, light = true }) {
     form(c, circlePts(27.2, 23.9, 0.95, 18), mixHex('#4a3a60', '#ffb350', film));
     if (film > 0) halo(c, 27.2, 23.9, 5, '#ffb350', 0.7 * film, { grain: 0 });
   });
-  const flap = (points, share) => form(ctx, points.map(flat), mixHex('#1a1454', warm, share), sh(...flat(points[0]), ...flat(points[3]), '#120d3e', 0.5));
+  const flap = (points, share) => cut > 0.7 && form(ctx, points.map(flat), mixHex('#1a1454', warm, share), sh(...flat(points[0]), ...flat(points[3]), '#120d3e', 0.5));
   flap([[0.52, 1.585, -0.16], [0.52, 1.585, 0.16], [0.68, 1.69, 0.185], [0.68, 1.69, -0.185]], 0.2 + 0.25 * on);
   for (const way of [-1, 1]) flap([[0.52, 1.585, way * 0.16], [0.52, 1.325, way * 0.16], [0.63, 1.31, way * 0.245], [0.63, 1.6, way * 0.245]], 0.08 + 0.1 * on);
   // the headphones on their hook

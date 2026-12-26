@@ -255,26 +255,26 @@ export function scope(ctx, x, y, k, t, lit) {
 }
 
 // ── the grey stretch from near ──
-const FOG = '#cbc4d9';
-const sky = () => memo('sky over the grey stretch', () => plate(W + 120, 1120, (x, y) => clamp(y / 1100 + 0.022 * Math.sin(x / 260) + 0.014 * Math.sin(x / 97 + 2)), [[0, '#2f2c6c'], [0.36, '#544a94'], [0.62, '#8375b0'], [0.82, '#b9a9c9'], [0.93, FOG], [1, FOG]], { grain: 0.2, seed: 2374 }));
+const FOG = '#a9a0c0'; // the fog of an evening, not of a morning: the two lights have to be the brightest things down here
+const sky = () => memo('sky over the grey stretch', () => plate(W + 120, 1120, (x, y) => clamp(y / 1100 + 0.022 * Math.sin(x / 260) + 0.014 * Math.sin(x / 97 + 2)), [[0, '#25225a'], [0.36, '#40387c'], [0.62, '#635796'], [0.82, '#8f83ae'], [0.93, FOG], [1, FOG]], { grain: 0.2, seed: 2374 }));
 /** The hills at both ends of the dead stretch. The road goes on there, and its lamps burn */
 const hillsBeyond = () => art('hills beyond the grey stretch', 2700, 300, (c) => {
   const random = prng(2376);
-  form(c, (q) => blob(q, [[0, 262, 1], [0, 120], [180, 84], [430, 96], [700, 170], [980, 226], [1350, 244], [1700, 226], [1980, 160], [2240, 78], [2480, 62], [2700, 88], [2700, 262, 1]], { k: 0.5 }), '#9f94bd', sh(0, 262, 0, 120, FOG, 0.95));
-  for (const [x, y, h] of [[130, 92, 62], [170, 88, 74], [212, 90, 66], [2330, 72, 78], [2378, 68, 90], [2424, 66, 74], [2600, 74, 70]]) form(c, (q) => q.ellipse(x, y - 0.42 * h, 0.2 * h, 0.52 * h, 0, 0, TURN), '#8d82b0', sh(0, y, 0, y - 0.6 * h, '#a99dc4', 0.7));
+  form(c, (q) => blob(q, [[0, 262, 1], [0, 120], [180, 84], [430, 96], [700, 170], [980, 226], [1350, 244], [1700, 226], [1980, 160], [2240, 78], [2480, 62], [2700, 88], [2700, 262, 1]], { k: 0.5 }), '#7d72a2', sh(0, 262, 0, 120, FOG, 0.95));
+  for (const [x, y, h] of [[130, 92, 62], [170, 88, 74], [212, 90, 66], [2330, 72, 78], [2378, 68, 90], [2424, 66, 74], [2600, 74, 70]]) form(c, (q) => q.ellipse(x, y - 0.42 * h, 0.2 * h, 0.52 * h, 0, 0, TURN), '#6b6094', sh(0, y, 0, y - 0.6 * h, '#867ba8', 0.7));
   for (const [a, b, d, e] of [[[60, 116], [300, 110], [560, 160], [800, 214]], [[1880, 214], [2080, 150], [2280, 104], [2640, 92]]]) {
     const at = (u) => [0, 1].map((axis) => (1 - u) ** 3 * a[axis] + 3 * (1 - u) ** 2 * u * b[axis] + 3 * (1 - u) * u * u * d[axis] + u ** 3 * e[axis]);
     const line = Array.from({ length: 13 }, (_, i) => at(i / 12));
-    form(c, limb(line.map(([x, y]) => [x, y + 9]), [9, 7, 7, 9], 60), '#51478e', sh(0, 60, 0, 230, '#8a80b2', 0.5));
+    form(c, limb(line.map(([x, y]) => [x, y + 9]), [9, 7, 7, 9], 60), '#40377c', sh(0, 60, 0, 230, '#6c6298', 0.5));
     for (const [x, y] of line) {
-      form(c, limb([[x, y + 4], [x, y - 14]], [1.3, 1.1], 4), '#4a4088');
+      form(c, limb([[x, y + 4], [x, y - 14]], [1.3, 1.1], 4), '#3a3174');
       halo(c, x, y - 15, 25 + 6 * random(), '#ffb24e', 0.95, { op: 'source-over', grain: 0.2 });
       form(c, (q) => q.arc(x, y - 15, 3.2, 0, TURN), '#fff0c0');
     }
   }
 }, 1);
 const fogBank = () => soft('fog on the grey stretch', 1100, 260, (c) => {
-  for (const [x, y, r, flat, a] of [[330, 140, 300, 0.24, 0.6], [640, 120, 340, 0.2, 0.7], [520, 165, 220, 0.28, 0.6], [830, 150, 230, 0.22, 0.5]]) halo(c, x, y, r, '#e4deee', a, { flat, op: 'source-over', grain: 0.1 });
+  for (const [x, y, r, flat, a] of [[330, 140, 300, 0.24, 0.6], [640, 120, 340, 0.2, 0.7], [520, 165, 220, 0.28, 0.6], [830, 150, 230, 0.22, 0.5]]) halo(c, x, y, r, '#c2bad4', a, { flat, op: 'source-over', grain: 0.1 });
 }, 10, 4);
 const CRACKS = () => memo('cracks of the dead road', () => {
   const random = prng(2377);
@@ -301,23 +301,25 @@ export function asphalt(ctx, see, t) {
   const cam = see.at[0];
   const horizon = see([cam, HIGH, 5000])[1];
   const flat = (x0, x1, z0, z1) => [[x0, z1], [x1, z1], [x1, z0], [x0, z0]].map(([x, z]) => see([x, 0, z]).slice(0, 2));
-  form(ctx, (c) => c.rect(-60, horizon - 1, W + 120, H + 180 + Math.max(0, -horizon)), '#a7a0bd', sh(0, horizon, 0, horizon + 150, FOG, 1));
+  form(ctx, (c) => c.rect(-60, horizon - 1, W + 120, H + 180 + Math.max(0, -horizon)), '#8a82a8', sh(0, horizon, 0, horizon + 150, FOG, 1));
   const [far, near] = [see([cam, 0, 9.4])[1], see([cam, 0, 2.2])[1]];
-  form(ctx, flat(cam - 26, cam + 26, STANDING.kerb, 9.4), '#8a85a4', sh(0, far, 0, mix(far, near, 0.5), '#aca6c0', 0.95), sh(0, near + 60, 0, mix(far, near, 0.42), '#5b5680', 0.85), (c) => {
-    for (const [x, z, wide, tone] of [[-2.4, 6.4, 1.5, '#9d98b4'], [1.7, 3.3, 1.2, '#736e90'], [4.6, 7.2, 1.8, '#9d98b4'], [6.6, 3.7, 1.4, '#736e90'], [-0.6, 2.7, 0.9, '#77729a']]) { const [px, py, k] = see([x, 0, z]); halo(c, px, py, wide * k, tone, 0.7, { flat: clamp(HIGH / z + 0.5 * Math.abs(see.pitch)), op: 'source-over', grain: 0.5 }); }
+  form(ctx, flat(cam - 26, cam + 26, STANDING.kerb, 9.4), '#6f698e', sh(0, far, 0, mix(far, near, 0.5), '#8f88aa', 0.95), sh(0, near + 60, 0, mix(far, near, 0.42), '#454070', 0.85), (c) => {
+    for (const [x, z, wide, tone] of [[-2.4, 6.4, 1.5, '#7f799c'], [1.7, 3.3, 1.2, '#5b557c'], [4.6, 7.2, 1.8, '#7f799c'], [6.6, 3.7, 1.4, '#5b557c'], [-0.6, 2.7, 0.9, '#5f5984']]) { const [px, py, k] = see([x, 0, z]); halo(c, px, py, wide * k, tone, 0.7, { flat: clamp(HIGH / z + 0.5 * Math.abs(see.pitch)), op: 'source-over', grain: 0.5 }); }
   });
-  for (const [from, to] of [[1.06, 1.2], [8.98, 9.14]]) form(ctx, flat(cam - 26, cam + 26, from, to), rgba('#dcd7e6', 0.75));
-  for (let i = 0; i < 9; i++) { const x = -6.4 + 2.3 * i; form(ctx, flat(x, x + 1.15, 5.52, 5.7), rgba('#dcd7e6', 0.8)); }
+  for (const [from, to] of [[1.06, 1.2], [8.98, 9.14]]) form(ctx, flat(cam - 26, cam + 26, from, to), rgba('#c9c2dc', 0.7));
+  for (let i = 0; i < 9; i++) { const x = -6.4 + 2.3 * i; form(ctx, flat(x, x + 1.15, 5.52, 5.7), rgba('#c9c2dc', 0.75)); }
   for (const [i, { line, weed, wide }] of CRACKS().entries()) {
     const points = line.map(([x, z]) => see([x, 0, z]));
     if (points.some((point) => point[3] < 0.5)) continue;
-    form(ctx, limb(points.map(([x, y]) => [x, y]), points.map(([, , k], n) => Math.max(0.5, wide * k * (n === 0 || n === points.length - 1 ? 0.25 : 1) * clamp(HIGH / line[n][1] + 0.25))), 22), rgba('#474268', 0.85));
-    if (weed) tuft(ctx, see, line[2][0], line[2][1], 0.16, 40 + i, ['#5e5a80', '#77739a', '#6a668c'], t);
+    form(ctx, limb(points.map(([x, y]) => [x, y]), points.map(([, , k], n) => Math.max(0.5, wide * k * (n === 0 || n === points.length - 1 ? 0.25 : 1) * clamp(HIGH / line[n][1] + 0.25))), 22), rgba('#363158', 0.85));
+    if (weed) tuft(ctx, see, line[2][0], line[2][1], 0.16, 40 + i, ['#484370', '#5d5884', '#524d7a'], t);
   }
 }
-/** How bright the two lights are: the lamp over the couch, the one in the microscope */
-const awakeAt = (t, q) => (1 - 0.35 * smooth(q.treated, q.treated + 0.06, t) * (1 - smooth(q.treated + 0.06, q.treated + 0.14, t))) * (1 - smooth(q.treated + 0.16, q.treated + 0.46, t)); // it flickers once, then it goes out
-const litAt = (t, q) => (1 - 0.35 * smooth(q.tested + 0.02, q.tested + 0.08, t) * (1 - smooth(q.tested + 0.08, q.tested + 0.16, t))) * (1 - smooth(q.tested + 0.18, q.tested + 0.46, t));
+/** How far the two lights have gone out: the lamp over the couch, the one in the microscope */
+const outAt = (t, q) => [smooth(q.treated + 0.16, q.treated + 0.46, t), smooth(q.tested + 0.18, q.tested + 0.46, t)];
+/** How bright they are. Each of them flickers once before it goes out */
+const awakeAt = (t, q) => (1 - 0.35 * smooth(q.treated, q.treated + 0.06, t) * (1 - smooth(q.treated + 0.06, q.treated + 0.14, t))) * (1 - outAt(t, q)[0]);
+const litAt = (t, q) => (1 - 0.35 * smooth(q.tested + 0.02, q.tested + 0.08, t) * (1 - smooth(q.tested + 0.08, q.tested + 0.16, t))) * (1 - outAt(t, q)[1]);
 /** The two things that are left on the road. grown 0..1 = how far they have come out of the ground */
 export function lastLights(ctx, t, q, { see = roadLens(t, q), grown = 1 } = {}) {
   if (grown <= 0) return;
@@ -365,6 +367,9 @@ export function onTheRoad(ctx, t, q, { air = 1, clear = 1, look = {} } = {}) {
     for (const [x, up, wide, a, speed, moves] of [[-520, 150, 1500, 0.7, 20, 230], [760, 176, 1500, 0.8, 14, 230], [1900, 160, 1500, 0.7, 17, 230]]) fogAt(ctx, x + speed * (t - q.a) - moves * cam, horizon + up, wide, a);
     ctx.restore();
   }
+  // the light in front of us goes out, and the fog around it gets dark, too. Before the microscope, that still burns, it is bright again
+  const night = 0.28 * clear * mix(...outAt(t, q), smooth(...q.travel, t));
+  if (night > 0) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#17133f', night));
   lastLights(ctx, t, q, { see });
   if (clear > 0) {
     ctx.save();
@@ -376,7 +381,7 @@ export function onTheRoad(ctx, t, q, { air = 1, clear = 1, look = {} } = {}) {
 const deadPost = () => art('dead street lamp', 60, 120, (c) => {
   c.drawImage(lampPost(), 0, 0, 60, 120);
   c.globalCompositeOperation = 'source-atop';
-  c.fillStyle = rgba('#8b85a6', 0.86);
+  c.fillStyle = rgba('#6e6791', 0.86);
   c.fillRect(0, 0, 60, 120);
 }, 4);
 function fogAt(ctx, x, y, wide, a) {
