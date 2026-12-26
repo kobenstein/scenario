@@ -25,7 +25,7 @@ export function riseCamera(t, p) {
     [p.up + 0.22, at(4.3, 6.5, 262, 1080, -0.05)], // over the front hedge of the O; your feet stay in the picture
     [p.slow + 0.1, at(37, 33.8, -346, 900, -2)],
     [p.sun - 0.4, at(37.8, 34.5, -346, 900, -2)],
-    [p.sun + 0.85, at(17.6, 31.8, 172, 900, -1.4, -9.5)],
+    [p.sun + 0.85, at(18.9, 34.2, 172, 900, -1.4, -9.5)], // from here on it comes slowly nearer over the garden
     [p.next.dive, at(16.4, 30.2, 172, 900, -1.4, -9.5)],
     [p.next.low, at(LOW.height, LOW.far, LOW.cy, LOW.f, LOW.x)],
     [p.next.end + 0.6, at(LOW.height, LOW.far - 0.1, LOW.cy, LOW.f, LOW.x)],

@@ -126,7 +126,7 @@ export const folderIsRock = {
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [FULL, OPEN] = [0.5, 0.58]; // here it covers everything … and here only the rock is left
+    const [ROCK, FULL, OPEN] = [0.438, 0.5, 0.58]; // from here the grain of the rock shows … here the folder covers everything … and here only the rock is left
     if (u < OPEN) {
       if (u < FULL) before(ctx);
       const near = lin(0, FULL, u);
@@ -144,13 +144,13 @@ export const folderIsRock = {
       const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));
       form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.2, 1, near)))); // slowly it turns away from the light and takes on the colour of the rock
     }
-    if (u <= FULL) return;
+    if (u <= ROCK) return;
     const back = s2(lin(FULL, 1, u));
     const zoom = 3.1 ** (1 - back);
     const aside = (1 - 1 / zoom) / (1 - 1 / 3.1);
     const [x, y] = [mix(W / 2, 372, aside), mix(H / 2, 900, aside)]; // from the inside of the rock to the whole picture
     ctx.save();
-    ctx.globalAlpha *= s2(lin(FULL, OPEN, u));
+    ctx.globalAlpha *= s2(lin(ROCK, OPEN, u));
     ctx.translate(W / 2, H / 2);
     ctx.scale(zoom, zoom);
     ctx.translate(-x, -y);

@@ -30,7 +30,7 @@ export function holePlan(s) {
   const [open, take, somebody, say] = [s.w('open'), s.w('take it'), s.w('Somebody'), s.w('say yes')];
   const step = (take - open + 1.05) / 5;
   const falls = [[4, -1], [6, 1], [4, 1], [6, -1], [4, -1], [6, 1]].map(([row, side], i) => ({ row, side, at: open - 1.12 + i * step }));
-  return { falls, come: take - 0.72, there: somebody - 0.02, fits: say - 0.12, light: say - 0.04, words: say, out: s.r('4.19') };
+  return { start: s.r('4.17'), falls, come: take - 0.72, there: somebody - 0.02, fits: say - 0.12, light: say - 0.04, words: say, out: s.r('4.19') };
 }
 
 // ── the discs ──
@@ -219,12 +219,19 @@ function you(ctx, t, p) {
   else personF(ctx, x, y, h, { ...STANDS.you, t, nod: 0.25 * s2(lin(p.words, p.words + 0.3, t)), ...light });
 }
 
-/** 4.17 and 4.18 */
+/** 4.17 and 4.18. The camera comes slowly nearer. As soon as it flies up to the sign (signIsTable) it lets go of that again: there the sign has to hang exactly at SIGN_AT */
 export function openJob(ctx, t, s) {
   const p = holePlan(s);
   const queue = timesOf(s, '4.14', '4.17');
+  const close = glide(t, [[p.start + 0.76, 1], [p.out - 0.36, 1.07], [p.out + 0.1, 1]]);
+  const [x, y] = [975, 560];
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(close, close);
+  ctx.translate(-x, -y);
   wall(ctx, t, p, { evening: (c) => nearer(c, (q) => eveningThatWaits(q, t, queue)) });
   you(ctx, t, p);
+  ctx.restore();
 }
 /** The evening as large as it stands in the hole: its engine has become a disc of the wall */
 function nearer(ctx, picture) {
