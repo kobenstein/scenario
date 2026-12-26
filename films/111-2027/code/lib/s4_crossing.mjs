@@ -1,8 +1,8 @@
 // 4.27 · The camera comes down into the O. The hedges sink into the ground, their golden letters stay as paint, and the path widens into a taxiway. Nine huge planes roll in, nose to tail, and have to brake: a family of ducks waddles across, and behind the last duckling you.
 // Same world as the garden (s4_garden.mjs): metres, you stand at (0, 0, 0), y = 0 is the ground. The ducks: s4_ducks.mjs.
-import { art, circlePts, clamp, form, H, lin, mix, orb, personT, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, form, H, limb, lin, mix, orb, personT, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
 import { eye, outline, place, together } from './eye.mjs';
-import { CAST, mug } from './people.mjs';
+import { CAST } from './people.mjs';
 import { plane, skin } from './plane.mjs';
 import { onBody, reachS, turned } from './s1_teile.mjs';
 import { duck, groundShadowOf, twoSteps } from './s4_ducks.mjs';
@@ -204,6 +204,24 @@ function family(ctx, see, t, p) {
 const PROFILE = [[0, 0.05], [0.5, 0.08], [0.52, 0.15], [0.95, 0.17], [1.38, 0.18], [1.46, 0.08], [1.52, 0.07], [1.62, 0.11], [1.72, 0.07], [1.75, 0.02]];
 /** Your long shadow in the low sun, at = [x, z] of your feet, look = { colour, a }. In the garden it falls the same way */
 export const yourShadow = (ctx, see, at, look) => groundShadowOf(ctx, see, at, PROFILE, SHADOW, look);
+/** Your mug, for once a dark blue one: a white one could not be seen in front of the white plane. (0, 0) = its middle, size = its width */
+function blueMug(c, size, { steam = 0, t = 0 } = {}) {
+  scaled(c, 0, 0, size / 100, (q) => {
+    if (steam > 0) {
+      for (const side of [-1, 1]) {
+        const line = Array.from({ length: 8 }, (_, i) => [side * 16 + 10 * Math.sin(i * 0.85 - t * 2.6 + side), -56 - i * 19]);
+        q.save();
+        q.globalAlpha *= 0.55 * steam;
+        form(q, limb(line, [2, 6, 8, 9, 8, 6, 4, 1]), '#b9abea');
+        q.restore();
+      }
+    }
+    form(q, limb([[-40, -24], [-66, -24], [-76, -4], [-66, 17], [-40, 19]], [8, 7.5, 7, 7.5, 8]), '#24379c', sh(-80, -20, -56, -4, '#8fa6ff', 0.8));
+    form(q, (p) => { p.moveTo(-46, -46); p.lineTo(46, -46); p.lineTo(41, 40); p.quadraticCurveTo(40, 50, 30, 50); p.lineTo(-30, 50); p.quadraticCurveTo(-40, 50, -41, 40); p.closePath(); }, '#2c44b4', sh(-50, 0, -6, 6, '#16206e', 0.85), sh(50, -6, 14, 0, '#93a9ff', 0.95));
+    form(q, (p) => p.ellipse(0, -46, 46, 11, 0, 0, 7), '#cdd6ff');
+    form(q, (p) => p.ellipse(0, -44.5, 40, 8, 0, 0, 7), '#4a2716', sh(30, -48, -20, -42, '#a86a3c', 0.7));
+  });
+}
 export function youCross(ctx, see, t, p) {
   const speed = 0.42;
   const gone = turned(t, [[p.walk, 0], [p.walk + 0.35, speed]]);
@@ -226,7 +244,7 @@ export function youCross(ctx, see, t, p) {
   const [mx, my] = [x - (there[0] * h) / 1000, y + (there[1] * h) / 1000];
   reachS(ctx, x, y, h, options, {
     near: { to: [mx + 0.03 * h, my + 0.012 * h], there: up, bend: -1 },
-    held: up > 0.35 ? (c) => scaled(c, mx, mix(y - 0.45 * h, my, up), 1, (q) => mug(q, 0, 0, 0.085 * h, { steam: up, t }), 0.5 * sip, true) : null,
+    held: up > 0.35 ? (c) => scaled(c, mx, mix(y - 0.45 * h, my, up), 1, (q) => blueMug(q, 0.088 * h, { steam: up * (1 - sip), t }), -0.5 * sip) : null,
   });
 }
 

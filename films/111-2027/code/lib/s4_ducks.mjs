@@ -67,7 +67,7 @@ function gilded(ctx, path, edge, [dx, dy], ...paint) {
 const FEATHERS = (() => {
   const random = prng(427);
   const list = [];
-  for (let row = 0; row < 6; row++) for (let i = 0; i < 9; i++) list.push([-0.82 + 0.2 * i + 0.1 * (row % 2) + 0.05 * random(), -0.75 + 0.36 * row + 0.1 * random(), 0.7 + 0.5 * random()]);
+  for (let row = 0; row < 5; row++) for (let i = 0; i < 9; i++) list.push([-0.82 + 0.2 * i + 0.1 * (row % 2) + 0.05 * random(), -0.8 + 0.36 * row + 0.1 * random(), 0.7 + 0.5 * random()]); // none on the ridge of the back, there they would look like thorns
   return list;
 })();
 /** Where the light of her shadow ends: how wide she is at each height, for her long shadow on the ground */
@@ -151,7 +151,7 @@ export function duck(ctx, see, { at, heading, phase, small = false, sun = null, 
   else {
     // speckles, the folded wing, and on it the blue mirror that every mallard has
     const flank = (along, angle, out = 1) => { const wide = Math.sqrt(1 - along * along) * 0.097 * out; return [-0.012 + 0.19 * along, 0.187 + wide * Math.sin(angle), near * wide * Math.cos(angle)]; };
-    ctx.fillStyle = rgba(tone.dark, 0.5);
+    ctx.fillStyle = rgba(tone.dark, 0.4);
     ctx.beginPath();
     for (const [along, angle, big] of FEATHERS) {
       const [a, b, c] = [flank(along + 0.05, angle), flank(along - 0.035, angle + 0.16 * big), flank(along - 0.035, angle - 0.16 * big)].map(body);
@@ -164,9 +164,14 @@ export function duck(ctx, see, { at, heading, phase, small = false, sun = null, 
     const wing = [[0.075, 0.206, near * 0.07, 0.036], [-0.03, 0.207, near * 0.078, 0.047], [-0.13, 0.222, near * 0.058, 0.032], [-0.225, 0.246, near * 0.03, 0.009]];
     const [wTop, wFoot] = [body([-0.04, 0.255, near * 0.08]), body([-0.04, 0.15, near * 0.08])];
     form(ctx, chain(body, wing), mixHex(tone.base, tone.dark, 0.28), sh(wFoot[0], wFoot[1], mix(wFoot[0], wTop[0], 0.6), mix(wFoot[1], wTop[1], 0.6), tone.dark, 0.85), sh(wTop[0], wTop[1], mix(wTop[0], wFoot[0], 0.4), mix(wTop[1], wFoot[1], 0.4), tone.light, 0.7));
-    const mirror = (more) => [[-0.062, 0.187 - more, near * 0.102], [-0.128 - more, 0.198 - more, near * 0.082], [-0.146 - more, 0.225 + more, near * 0.08], [-0.08, 0.216 + more, near * 0.104]].map(body);
-    form(ctx, mirror(0.006), '#fff2dc');
-    form(ctx, mirror(0), '#4c50e0', sh(mirror(0)[1][0], mirror(0)[1][1], mirror(0)[3][0], mirror(0)[3][1], '#2a2590', 0.8));
+    // six short feathers side by side, each with a pale tip. Together they shimmer blue, and the feathers of the back cover their upper ends
+    const onWing = (along, high) => body([mix(-0.052, -0.158, along) - 0.012 * high, mix(0.186, 0.216, high) + 0.012 * along, near * mix(0.104, 0.082, along)]);
+    for (let i = 5; i >= 0; i--) {
+      const [from, until] = [i / 6, (i + 1.35) / 6];
+      const [a, b, c, d, tip] = [onWing(from, 1), onWing(until, 1), onWing(until, 0.12), onWing(from, 0.12), onWing((from + until) / 2, -0.14)];
+      const feather = (q) => { q.moveTo(a[0], a[1]); q.lineTo(b[0], b[1]); q.lineTo(c[0], c[1]); q.quadraticCurveTo(tip[0], tip[1], d[0], d[1]); q.closePath(); };
+      form(ctx, feather, mixHex('#3a3fb4', '#5a6be0', (i % 2) * 0.6), sh(a[0], a[1], mix(a[0], d[0], 0.55), mix(a[1], d[1], 0.55), tone.dark, 0.9), sh(tip[0], tip[1], mix(tip[0], a[0], 0.3), mix(tip[1], a[1], 0.3), '#ffe6c4', 0.95));
+    }
   }
 
   // ── neck, head, bill ──
@@ -174,7 +179,8 @@ export function duck(ctx, see, { at, heading, phase, small = false, sun = null, 
   const [crown, chin] = [head([ha, hu + hr, 0]), head([ha, hu - hr, 0])];
   const breast = body([shape.neck[0][0], shape.neck[0][1] - 0.4 * shape.neck[0][3], 0]);
   gilded(ctx, chain(neck, shape.neck), null, edge, tone.head,
-    sh(breast[0], breast[1], mix(breast[0], chin[0], 0.8), mix(breast[1], chin[1], 0.8), tone.base, 1), // the neck grows out of the breast without a border
+    sh(breast[0], breast[1], mix(breast[0], chin[0], 0.8), mix(breast[1], chin[1], 0.8), tone.base, 1),
+    sh(belly[0], belly[1], mix(belly[0], top[0], 0.72), mix(belly[1], top[1], 0.72), tone.dark, 0.95), // the same shadow as on the body, so the neck grows out of the breast without a border
     sh(chin[0], chin[1] - 0.2 * hr * px, chin[0], chin[1] + 0.9 * hr * px, tone.dark, 0.45)); // and lies in the shadow of the head
   const bill = chain(head, shape.bill.map(([a, u, r, radius]) => [a, u - 0.02 * nod, r, radius]), 12);
   const billFirst = head([shape.bill[1][0], shape.bill[1][1], 0])[3] > head([ha, hu, 0])[3];

@@ -2,6 +2,7 @@
 // Then we rise, and the line unfolds into curves that make no sense. We sink in behind you, you stand at a dead end, and over the edge somebody very politely hands you a bouquet.
 import { art, at, blob, clamp, form, glide, H, limb, lin, mix, personF, prng, rgba, s2, scaled, sh, spring, W } from '../../../../bausatz/index.mjs';
 import { POSE, mixPose } from '../../../../bausatz/hands.mjs';
+import { joint } from '../../../../bausatz/person-parts.mjs';
 import { eye } from './eye.mjs';
 import { CAST } from './people.mjs';
 import { CLARK, scarf } from './s1_teile.mjs';
@@ -17,7 +18,7 @@ const FLOWERS = 0.0019; // metres per unit of the bouquet
 export function lostPlan(s) {
   const politely = s.w('politely');
   const jack = s.r('4.02');
-  return { from: s.T.MR(3), insult: s.w('insult'), jack, politely, clip: s.r('4.03'), grip: jack - 0.9, rise: jack - 0.66, lift: jack - 0.36, over: jack + 0.16, low: jack + 0.76, free: politely - 0.32, caught: politely - 0.03, hat: politely + 0.02 };
+  return { from: s.T.MR(3), insult: s.w('insult'), jack, politely, clip: s.r('4.03'), grip: jack - 0.9, rise: jack - 0.66, lift: jack - 0.36, over: jack + 0.16, low: jack + 0.76, free: politely - 0.44, caught: politely - 0.05, hat: politely + 0.02 };
 }
 
 /** The camera only ever looks straight ahead and shifts its picture. The last part of the way is easier to say as: the far wall is `s` px per metre large and its upper edge lies at `top`. */
@@ -32,9 +33,10 @@ export function lostCamera(t, p) {
     [p.from + 3.75, atWall(0, 1.62, 12.3, 92, 520)],
     [p.jack - 1.05, atWall(-0.05, 1.55, 11.4, 105, 506)],
     [p.jack + 0.1, atWall(-0.2, 1.6, 6.4, 296, 424)],
-    [p.politely + 0.35, atWall(-0.1, 1.62, 6, 336, 432)],
-    [p.clip - 0.28, atWall(0.2, 1.7, 4.6, 660, 676)],
-    [p.clip + 0.7, atWall(0.21, 1.7, 4.4, 730, 700)],
+    [p.politely + 0.1, atWall(-0.1, 1.62, 6.1, 326, 352)], // lower, so that we see your arms
+    [p.politely + 0.4, atWall(-0.09, 1.62, 6, 344, 340)],
+    [p.clip - 0.28, atWall(0.2, 1.7, 4.6, 660, 378)],
+    [p.clip + 0.7, atWall(0.21, 1.7, 4.4, 730, 380)],
   ]);
   return eye({ at: [x, h, z], cy, f: Math.exp(f), near: 0.05 });
 }
@@ -48,27 +50,31 @@ function you(ctx, see, t, p) {
   const speed = (walk(t + 0.04, p) - walk(t - 0.04, p)) / 0.08;
   const [x, y, k] = see([0.14 * s2(lin(p.jack, p.free, t)), 0, z]);
   const [turn, nod] = lookRound(t, p);
-  const up = s2(lin(p.low - 0.45, p.free, t));
-  const tall = YOU * k * (1 + 0.035 * up); // on tiptoe
+  const up = s2(lin(p.low - 0.45, p.free - 0.05, t));
+  const tall = YOU * k * (1 + 0.05 * up); // on tiptoe
   const size = tall / 1000;
   const reach = up > 0.01;
-  if (reach) { // both arms reach for the stems, then the hands close round them
+  if (reach) { // both arms go up with bent elbows, the hands open towards the flowers. Then they close round the stems, one above the other, and the arms give way under the weight
     const flower = flowersAt(t, p);
     const [bx, by, bk] = see(flower.at);
     const unit = FLOWERS * bk;
-    const held = s2(lin(p.caught - 0.1, p.caught + 0.12, t));
-    for (const side of [1, -1]) { // the right hand holds higher up, the left one below it
-      const down = side > 0 ? 88 : 196;
+    const held = s2(lin(p.caught - 0.13, p.caught + 0.05, t));
+    for (const side of [-1, 1]) { // the left hand holds the ends of the stems, the right one above it
+      const down = side > 0 ? 82 : 178;
       const stem = [bx - Math.sin(flower.turn) * unit * down, by + unit * down * Math.cos(flower.turn)];
-      const wait = [x + size * side * 104, y - size * (1160 + 10 * Math.sin(3 * t + side))];
-      const low = [x + size * side * 150, y - size * 470];
-      const goal = [mix(mix(low[0], wait[0], up), stem[0], held), mix(mix(low[1], wait[1], up), stem[1], held)];
+      const wait = [x + size * (20 + side * (150 + 5 * Math.sin(2.6 * t + side))), y - size * (1048 + 12 * Math.sin(3 * t + side))];
+      const [lowX, lowY] = [mix(mix(134, 238, up), 0, up) * side, mix(-466, -690, up)]; // on their way up the hands swing out to the sides
+      const swing = [x + size * lowX, y + size * lowY];
+      const goal = [mix(mix(swing[0], wait[0], up), stem[0], held), mix(mix(swing[1], wait[1], up), stem[1], held)];
       const palm = [(goal[0] - x) / size, (goal[1] - y) / size];
-      if (goal[1] - 150 * size > H) continue; // below the picture
+      const shoulder = [side * 92, -748];
+      const bent = joint(shoulder, [palm[0] + side * 4, palm[1] + 50], 178, 146, -side); // a raised arm has its elbow outside
+      const hangs = [side * mix(138, 236, up), mix(-606, -700, up)];
+      const elbow = bent.map((value, i) => mix(hangs[i], value, s2(lin(0.45, 0.9, up))));
       const name = side < 0 ? 'left' : 'right';
-      const round = gripAround(name, -Math.PI / 2 - side * 0.5, Math.PI / 2 + flower.turn, { pose: POSE.mic, pitch: -20, name: 'mic' });
-      const how = { ...round, pose: mixPose(POSE.reach, POSE.mic, held), roll: mix(side * -12, round.roll, held), yaw: mix(180, round.yaw, held), t };
-      scaled(ctx, x, y, size, (c) => fullArm(c, CAST.you, [side * 94, -760], palm, how, { bend: side, sun: [-0.8, -0.5], shine: 0.9, rim: 0.15, shade: 0.7, upper: 184, fore: 156, size: 122 }));
+      const round = gripAround(name, -Math.PI / 2 - side * 0.6, Math.PI / 2 + flower.turn, { pose: POSE.mic, pitch: -20, name: 'mic' });
+      const how = { ...round, pose: mixPose(POSE.reach, POSE.mic, held), roll: mix(side * 10, round.roll, held), yaw: mix(180, round.yaw, held), t };
+      scaled(ctx, x, y, size, (c) => fullArm(c, CAST.you, shoulder, palm, how, { elbow, sun: [-0.8, -0.5], shine: 0.9, rim: 0.15, shade: 0.7, size: 126 }));
     }
   }
   if (y - 1.1 * tall < H) personF(ctx, x, y, tall, {
@@ -80,10 +86,10 @@ function you(ctx, see, t, p) {
 /** Where the bouquet is bound together: at = its place in the world, turn = how it leans, front = it has come over the hedge */
 export function flowersAt(t, p) {
   const [x, y, z, turn] = glide(t, [[p.lift, [0.46, 2.75, 7.85, 0.7]], [p.over - 0.06, [0.3, 3.92, 7.75, 0.5]], [p.over + 0.12, [0.28, 3.86, 7.4, 0.47]], [p.low, [0.15, 3.03, 7.15, 0.4]], [p.free, [0.15, 3.01, 7.1, 0.42]]]);
-  const drop = Math.min(0.38, 4.905 * Math.max(0, t - p.free) ** 2);
+  const drop = Math.min(0.64, 4.905 * Math.max(0, t - p.free) ** 2);
   const yours = s2(lin(p.caught + 0.2, p.caught + 1.05, t));
   const settle = t > p.caught ? -0.13 * (1 - spring(t - p.caught, 1.6, 6)) * lin(0, 0.05, t - p.caught) : 0;
-  return { at: [x + 0.03 * yours, y - drop + settle - 0.02 * yours, z - 0.45 * s2(lin(p.free, p.caught + 0.5, t))], turn: turn - 0.32 * yours + 0.012 * Math.sin(1.9 * t), front: t >= p.over };
+  return { at: [x + 0.03 * yours, y - drop + settle - 0.2 * yours, z - 0.45 * s2(lin(p.free, p.caught + 0.5, t))], turn: turn - 0.32 * yours + 0.012 * Math.sin(1.9 * t), front: t >= p.over }; // then you draw it down to you
 }
 const drawFlowers = (ctx, see, t, p) => {
   const { at: place, turn } = flowersAt(t, p);
