@@ -35,7 +35,7 @@ export default () => [
   { id: '4.22', draw: carpetNight, out: oneOfMany }, // with 4.23
   { id: '4.24', draw: corridorWalk, out: overgrown },
   { id: '4.25', draw: slowGarden }, // with 4.26 and 4.27
-  { id: '4.28', pre: 0.41, draw: chainOfPlanes, out: linkIsTable }, // with 4.29
+  { id: '4.28', pre: 0.6, draw: chainOfPlanes, out: linkIsTable }, // with 4.29
   { id: '4.30', draw: roundTable, out: tableIsSun }, // with 4.31 and 4.32
   { id: '4.33', draw: relay, out: upTheTower }, // with 4.34, 4.35 and 4.36
   { id: '4.37', draw: doves, out: stoneCloses }, // with 4.38

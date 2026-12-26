@@ -9,6 +9,7 @@ import { timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
 import { clipped, longShadow, type } from './s3_teile.mjs';
 import { CLOSER } from './s4_queue.mjs';
+import { snapshot } from './s4_tiles.mjs';
 
 export const GROUND = 905;
 export const HOLE = { x: 620, y: GROUND, h: 720 };
@@ -137,16 +138,20 @@ const personOfLight = () => soft('person of light on the floor', PATCH.wide, PAT
 function lightOnFloor(ctx, candidates, a) {
   if (a <= 0) return;
   halo(ctx, HOLE.x + 150, GROUND + 56, 560, '#ff9f66', 0.42 * a, { flat: 0.2, grain: 0.5 });
+  const light = snapshot('light on the floor before the wall', (c) => { // without translate(): together with destination-out the library loses the shapes
+    c.drawImage(personOfLight(), 0, 0, PATCH.wide, PATCH.high);
+    c.globalCompositeOperation = 'destination-out'; // what stands in the hole takes the light away, so its shadow lies nowhere but in the light
+    for (const { x, y, a: wide, b, falling } of candidates) {
+      const around = Array.from({ length: 28 }, (_, i) => { const turn = (i * Math.PI) / 14; return onFloor(x + wide * Math.cos(turn), y + b * Math.sin(turn)); });
+      form(c, around.map(([px, py]) => [px - PATCH.x, py - PATCH.y]), rgba('#000000', 0.94 * (1 - s2(lin(0, 0.3, falling)))));
+    }
+  }, PATCH.wide, PATCH.high);
   ctx.save();
   ctx.beginPath();
   ctx.rect(-W, GROUND + 4, 3 * W, 400);
   ctx.clip();
   ctx.globalAlpha *= 0.86 * a;
-  ctx.drawImage(personOfLight(), PATCH.x, PATCH.y, PATCH.wide, PATCH.high);
-  for (const { x, y, a: wide, b, falling } of candidates) { // what stands in the hole stands dark on the floor as well
-    const around = Array.from({ length: 28 }, (_, i) => { const turn = (i * Math.PI) / 14; return onFloor(x + wide * Math.cos(turn), y + b * Math.sin(turn)); });
-    form(ctx, around, rgba('#1c1f64', 0.86 * (1 - s2(lin(0, 0.3, falling)))));
-  }
+  ctx.drawImage(light, PATCH.x, PATCH.y, PATCH.wide, PATCH.high);
   ctx.restore();
 }
 

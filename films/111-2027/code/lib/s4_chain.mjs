@@ -18,7 +18,7 @@ const SHADOW = [-0.4, -0.75]; // where the shadow falls, for every metre of heig
 export function chainPlan(s) {
   const start = s.r('4.28');
   const snap = s.w('plan') - 0.05;
-  return { fly: start - 0.41, there: start + 0.56, turn: start - 0.22, run: start + 0.42, slow: s.w('slow') + 0.2, pincers: s.w('why') - 0.12, round: s.w('out of the chain') + 0.25, snap, rise: risePlan(timesOf(s, '4.25', '4.28')) };
+  return { fly: start - 0.6, there: start + 0.58, turn: start - 0.22, run: start + 0.42, slow: s.w('slow') + 0.2, pincers: s.w('why') - 0.12, round: s.w('out of the chain') + 0.25, snap, rise: risePlan(timesOf(s, '4.25', '4.28')) };
 }
 export function chainCamera(t, p) {
   const from = riseCamera(t, p.rise);

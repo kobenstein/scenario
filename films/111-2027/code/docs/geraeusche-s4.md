@@ -11,9 +11,9 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.01 · insult | +0.30 | 9:45.40 | Von hinten fasst eine Hand die Kante der Hecke: Laub gibt nach, ein Ästchen knackt | Mitte links, fern | 0,3 |
 | 4.01 · insult | +0.54 | 9:45.64 | Er taucht hinter der Hecke auf: Wolle und Laub, ein kleiner Hopser | Mitte links, fern | 0,4 |
 | 4.02 · Jack | -0.30 | 9:46.00 | Ein Blumenstrauß in Papier kommt über die Hecke: Seidenpapier, Stiele, Blätter | Mitte rechts, kommt auf uns zu | 0,5 |
-| 4.02 · puts | +0.08 | 9:47.20 | Er lässt los, der Strauß fällt ein kurzes Stück | Mitte | 0,3 |
-| 4.02 · politely | -0.03 | 9:47.49 | Du fängst ihn mit beiden Händen: Papier knüllt einmal, Stoff am Ärmel | Mitte unten, nah | 0,4 |
+| 4.02 · puts | +0.19 | 9:47.31 | Er lässt los, der Strauß fällt ein kurzes Stück | Mitte | 0,3 |
 | 4.02 · politely | +0.06 | 9:47.58 | Er lüpft die Mütze (bis 9:47.84) und setzt sie bei 9:48.3 wieder auf: Wolle, zweimal ganz leise | Mitte oben | 0,9 |
+| 4.02 · politely | +0.18 | 9:47.70 | Der Strauß fällt dir in beide Hände: Papier knüllt einmal, Stoff am Ärmel; du ziehst ihn langsam zu dir herunter (bis 9:48.75) | Mitte unten, nah | 0,4 |
 | 4.03 · Clip, Anfang * | -0.45 | 9:48.56 | Eine Blüte geht auf, bis sie das ganze Bild ist: weiches Entfalten wie Seide, danach nur noch der Raum des Clips | Mitte nach überall | 1,0 |
 | 4.03 · Clip, Ende | +0.02 | 9:53.65 | Die Blüte schließt sich um den Clip: dieselbe Seide rückwärts, der Raum des Clips reißt weich ab | überall zur Mitte | 0,85 |
 | 4.04 · the | -0.31 | 9:55.00 | Tokio, zehnter Stock, Nacht: große leere Halle, tiefer Schaufelton von sehr vielen kleinen Scheiben, die Stadt nur als Rauschen hinter Glas | überall, sehr tief | 13,0 |
@@ -26,7 +26,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.05 · more | -0.05 | 10:03.24 | Tischreihe um Tischreihe wird hell, bis ans Ende der Halle: weiche Klacks, die davonlaufen | Mitte, wird fern | 1,4 |
 | 4.05 · employees | +0.36 | 10:04.90 | Die Zahl geht aus, derselbe Klack, tiefer | Mitte | 0,3 |
 | 4.05 · and | -0.16 | 10:05.40 | Eine warme Lampe über dem leeren Schuhregal, ein Drehschalter. Der Schaufelton tritt zurück, es wird ein kleiner Eingang aus Holz | Mitte | 0,5 |
-| 4.05 · not * | -0.02 | 10:05.67 | Holzbuchstaben kommen aus dem Regal hoch: 0 PEOPLE, drei Holzklötze, trocken. Danach eine kleine peinliche Stille | Mitte | 0,4 |
+| 4.05 · not * | -0.02 | 10:05.67 | Holzbuchstaben kommen aus dem Regal hoch: 0 PEOPLE, drei Holzklötze, trocken. Danach eine kleine peinliche Stille, im leeren Fach pendelt nur eine Spinne am Faden. Der Blick geht dabei nach links hinunter, dicht vor das Regal (bis 10:06.77) | Mitte | 0,4 |
 | 4.06 · The | -0.45 | 10:07.53 | Wir fahren in die Null hinein: Luft, das Holz knarrt und wird Leder | Mitte nach überall | 1,0 |
 | 4.06 · name | -0.02 | 10:08.60 | Eine kleine Scheibe schiebt das Namensschild über den Schreibtisch: Messing auf Holz | links nach Mitte unten | 0,8 |
 | 4.06 · Osamu | +0.00 | 10:09.40 | Das Schild steht: Klack | links unten | 0,2 |
@@ -40,12 +40,13 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.09 · weeks | +0.01 | 10:21.06 | Folie um Folie legt sich darüber (10:21.06, 10:21.64, 10:22.20, 10:22.74, 10:23.26, 10:24.21, 10:24.51): große glatte Folien, jede ein Luftkissen, jede ein bisschen schwerer | Mitte, groß | 3,6 |
 | 4.10 · Too * | +0.00 | 10:24.27 | TOO SLOW: zwei satte Stempelschläge durch alle Folien hindurch, bei 10:24.27 und 10:24.57 | Mitte | 0,6 |
 | 4.11 · In | -0.42 | 10:25.53 | Der Bogen kippt nach hinten wie ein schweres Brett und wird die Schreibtischplatte: langer tiefer Luftzug, Holz | Mitte | 1,0 |
-| 4.11 · December | -0.01 | 10:26.05 | Eine kleine Verbeugung: Stoff, eine Schuhspitze auf Teppich | rechts unten | 0,3 |
-| 4.11 · asked | +0.00 | 10:27.28 | Der Besucher hebt die Hand: Ärmel | rechts unten | 0,3 |
-| 4.11 · the | -0.05 | 10:27.57 | Der Lichtkegel summt an, der Boss oben schnurrt | Mitte nach rechts unten | 0,5 |
-| 4.11 · boss | +0.20 | 10:27.87 | Ein Blatt rollt sich von der Tischkante herunter, dickes Papier | Mitte links | 0,45 |
+| 4.11 · December | -0.01 | 10:26.05 | Eine kleine Verbeugung: Stoff, eine Schuhspitze auf Teppich | links unten | 0,3 |
+| 4.11 · December | +0.19 | 10:26.25 | Das Kalenderblatt NOVEMBER reißt ab, darunter steht DECEMBER: ein langer trockener Riss, dann segelt es und legt sich bei 10:27.23 neben ihn | links oben nach links unten | 1,0 |
+| 4.11 · asked | -0.20 | 10:27.08 | Der Besucher wirft eine Papierrolle hinauf auf den Tisch: Ärmel, ein kleiner Wischer Luft (bis 10:27.48) | links unten nach Mitte | 0,4 |
+| 4.11 · the | -0.05 | 10:27.57 | Der Lichtkegel summt an, der Boss oben schnurrt | Mitte nach links unten | 0,5 |
+| 4.11 · boss | +0.60 | 10:28.27 | Das Papier rollt sich aus seiner Hand schräg nach oben auf, dick und schwer; bei 10:29.26 setzt die Rolle neben dem Boss auf dem Tisch auf, ein weicher Tupfer auf Holz | links unten nach rechts der Mitte | 1,0 |
 | 4.11 · stuck | +0.00 | 10:28.88 | Alle vier Stapel Mappen zittern: Karton auf Karton, kurz und eilig | links und rechts | 0,5 |
-| 4.11 · human | +0.49 | 10:30.75 | Das Blatt wird hochgezogen, es schnappt zusammen | Mitte links nach oben | 0,6 |
+| 4.11 · human | +0.37 | 10:30.63 | Der Streifen rollt sich nach rechts wieder ein (bis 10:31.19), dann sinkt die Rolle hinter die Tischkante | links unten nach rechts der Mitte | 0,8 |
 | 4.12 · Twenty * | -0.10 | 10:31.15 | Zwanzig Mappen heben ab, eine nach der anderen, und kreisen um den Sessel: Karton in der Luft, zwanzigmal im gleichen Takt, dann ein ruhiges Rauschen im Kreis | rechts zuerst, dann rundherum | 1,4 |
 | 4.12 · he | -0.08 | 10:32.20 | Wir steigen zwischen den Mappen zur Scheibe hinauf, sie ziehen vorn und hinten vorbei | von allen Seiten zur Mitte | 1,75 |
 | 4.14 · As | -0.38 | 10:36.40 | Eine Mappe kommt von rechts und schiebt sich vor alles: ein großer Schwung Papierwind. Bei 10:37.00 ist ihr Deckel ein Fels, ein kurzes Knirschen, dann schlagartig Weite | rechts nach überall | 0,7 |
@@ -75,10 +76,10 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.20 · doesn't | -0.02 | 11:01.08 | Hinter dem Tisch wird es Morgen und ab 11:01.94 wieder Nacht, ein einziger weicher Atem im Raumton. Der Tick bleibt gleich | hinten, überall | 1,4 |
 | 4.21 · But | -0.17 | 11:02.62 | Die gelbe Mappe rutscht: Karton auf Holz, ab 11:02.98 fällt sie, wir fallen mit | Mitte nach unten | 0,75 |
 | 4.21 · lose * | +0.21 | 11:03.38 | Sie klatscht auf den Boden, erst die Kante, bei 11:03.50 flach, ein Blatt gleitet heraus. Oben rollt der Tick ungerührt nach rechts weiter | Mitte unten | 0,3 |
-| 4.21 · either | -0.01 | 11:04.35 | Der Schatten zieht sich zu, die goldene Kante sinkt, die Mappe streckt sich und wird Stoff: Karton wird Mantel | Mitte | 1,35 |
+| 4.21 · either | +0.43 | 11:04.79 | Die goldene Tischkante sinkt von oben herunter und zieht das Kinderzimmer hinter sich her wie ein Rollo (bis 11:05.49): ein langer, weicher Zug Stoff. Die Mappe streckt sich dabei: Karton wird Mantel | oben nach Mitte | 0,9 |
 | 4.22 · when | -0.05 | 11:05.35 | Kinderzimmer, drei Uhr nachts: Teppich, eine Decke, ein kleiner Atem alle 3,9 s. Der leiseste Raum der Station | rechts, nah | 3,3 |
-| 4.22 · you * | -0.13 | 11:06.70 | Deine Hand schließt sich um die kleine: Haut, ein Hauch von Stoff | Mitte, ganz nah | 0,9 |
-| 4.22 · who | -0.06 | 11:07.54 | Der Daumen streicht darüber, alle 1,7 s, fast nichts | Mitte | 1,5 |
+| 4.22 · you * | -0.10 | 11:06.73 | Deine Hand kommt hinter dem Mantel hoch, ein Hauch von Stoff, und schließt sich von 11:07.18 bis 11:07.70 um die kleine: Haut, sonst nichts | Mitte, ganz nah | 1,0 |
+| 4.22 · who | +0.23 | 11:07.83 | Der Daumen streicht darüber, alle 1,7 s, fast nichts | Mitte | 1,2 |
 | 4.23 · That's | +0.04 | 11:08.84 | Die kleine Lampe neben dir geht an: ein kleiner Schalter, warmes Summen | links der Mitte | 0,5 |
 | 4.24 · Maybe | -0.54 | 11:10.59 | Wir tauchen in die Lampe ein, das Summen wächst | links der Mitte nach überall | 0,7 |
 | 4.24 · Maybe | +0.02 | 11:11.15 | Der Blick senkt sich an einer Lampenreihe entlang in den Flughafengang: Rollsteig, Gummi, großer heller Raum | oben nach Mitte | 1,0 |
@@ -90,7 +91,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.25 · Well * | +0.09 | 11:17.25 | Wir steigen aus dem Gang hoch in die Luft: ein langer Zug nach oben, der Wind wird weit | unten nach oben | 1,2 |
 | 4.25 · slow | +0.00 | 11:18.32 | Oben: nur noch Wind, sehr viel Himmel. Kurz fast nichts | überall | 1,0 |
 | 4.26 · And * | +0.02 | 11:19.31 | Die Sonne rollt über die Hecken von rechts oben nach links unten: ein warmes Anschwellen, dahinter wachen Vögel auf | rechts oben nach links unten | 1,5 |
-| 4.26 · the | -0.01 | 11:19.71 | Blumenbeete gehen auf und werden Wörter, viermal ein weiches Aufblühen: BEST 11:19.71, NEWS 11:20.20, OF 11:22.45, 2027 11:22.95 | unten Mitte | 0,5 |
+| 4.26 · the | -0.01 | 11:19.71 | Blumenbeete springen Blüte für Blüte auf und werden Wörter, viermal ein Rieseln aus vielen kleinen weichen Tupfern: BEST 11:19.71, NEWS 11:20.20, OF 11:22.45, 2027 11:22.95 | unten Mitte | 0,7 |
 | 4.27 · The * | -0.45 | 11:23.90 | Neun riesige Flugzeuge rollen heran, ihr Ton schwillt schnell an; bei 11:25.73 bremst das erste, kurzes tiefes Quietschen, die anderen je 0,055 s später, die Nasen nicken nach | links nach Mitte, riesig | 1,9 |
 | 4.27 · The | -0.36 | 11:23.99 | Alle Hecken sinken in den Boden: ein tiefes, weiches Rumpeln, Laub, dann glatter Beton | überall, unten | 0,75 |
 | 4.27 · The | -0.30 | 11:24.05 | Die Kamera stürzt hinunter bis auf Entenhöhe, Luft, sie fängt sich weich | oben nach unten | 1,3 |
@@ -99,7 +100,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.27 · wait | +0.09 | 11:25.70 | Die Mutter schaut hoch, ein trockenes Quak | Mitte unten | 0,2 |
 | 4.27 · is | +0.25 | 11:26.65 | Das letzte Küken rennt, damit es aufholt: Schritte doppelt so schnell | rechts nach Mitte unten | 0,8 |
 | 4.27 · decide | -0.20 | 11:27.44 | Du schaust dich um und hebst den Becher zum Piloten | Mitte | 1,0 |
-| 4.28 · But | -0.41 | 11:28.55 | Flug an den Flugzeugen entlang: ein Zug Luft; ab 11:28.74 wird Rumpf um Rumpf ein Kettenglied, schwere Metallschläge alle 0,06 s, die von fern auf uns zukommen | links hinten nach rechts vorn | 0,8 |
+| 4.28 · But | -0.60 | 11:28.36 | Flug an den Flugzeugen entlang: ein Zug Luft; ab 11:28.74 wird Rumpf um Rumpf ein Kettenglied, schwere Metallschläge alle 0,06 s, die von fern auf uns zukommen | links hinten nach rechts vorn | 1,0 |
 | 4.28 · you're * | -0.03 | 11:29.38 | Die Kette zieht sich stramm: ein tiefer Schlag wie eine riesige Saite, dann rattert sie schnell | links bis rechts | 0,5 |
 | 4.28 · slow | +0.20 | 11:29.89 | Sie bremst: Hinter dem goldenen Glied schieben sich die anderen zusammen, Klack an Klack, danach knarrt sie langsam weiter bis 11:34.0 | rechts | 4,1 |
 | 4.28 · why | -0.12 | 11:30.76 | Eine große Zange kommt von rechts ins Bild, schwerer Stahl; ab 11:31.5 öffnet sich ihr Gelenk | rechts | 1,5 |
@@ -111,6 +112,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.29 · to | +0.39 | 11:34.87 | Das Glied tanzt wie eine Münze auf der Kante, das Klingen wird schneller und tiefer und legt sich bei 11:35.4 hin: ein dumpfer Schlag, Gold wird Holz | Mitte | 0,6 |
 | 4.30 · Ask | -0.06 | 11:35.27 | Zwanzig Stühle rollen heran, von links nach beiden Seiten herum, alle 0,085 s einer: Rollen auf Teppich, Stoff, zwei Tassen klirren | rundherum | 1,7 |
 | 4.30 · big | -0.03 | 11:36.70 | Leises Gemurmel, Nachbarn nicken sich zu, Finger trommeln einmal auf Holz | rundherum | 5,5 |
+| 4.30 · companies | -0.24 | 11:36.92 | Eine kleine Scheibe kommt unter dem Tisch hervor, gleitet einmal rund durch die Mitte und ist bei 11:38.58 wieder darunter: leises Surren, das im Kreis wandert. Alle Köpfe drehen sich mit, das Gemurmel stockt kurz | unten links, dann im Uhrzeigersinn rundherum | 1,7 |
 | 4.31 · hands * | -0.04 | 11:42.66 | Acht Arme gehen hoch, einer nach dem anderen, alle 0,08 s: achtmal Ärmel | rundherum | 0,65 |
 | 4.31 · go | +0.08 | 11:43.21 | 8 OF 20 steht da: ein weicher Schlag, Mitte des Tisches | Mitte | 0,3 |
 | 4.32 · Ask | +0.06 | 11:44.16 | Die Arme gehen wieder herunter, acht Hände tippen auf Holz | rundherum | 0,7 |
@@ -118,13 +120,13 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.32 · you * | -0.02 | 11:46.56 | Ein einziger Arm geht hoch: ein Ärmel, ganz allein. 11:46.80 steht 1 OF 20 da, derselbe Schlag, kleiner | links nach Mitte | 0,4 |
 | 4.33 · Honestly | -0.27 | 11:47.55 | Der runde Teppich mit dem Tisch zieht sich zusammen, dreht sich und fängt an zu glühen: ein tiefer Schwung, der hell wird | Mitte nach links oben, wird klein | 1,1 |
 | 4.33 · Honestly | +0.18 | 11:48.00 | Ebene und Leute kommen von unten hoch, Abendwind im Gras | unten | 0,6 |
-| 4.33 · kid | +0.12 | 11:49.33 | Ihr Arm kommt herunter, das Paket geht in die nächsten Hände | links | 0,5 |
-| 4.33 · for | -0.09 | 11:49.95 | Fünfmal dasselbe, alle 0,78 s: Karton auf Handflächen, die Sonne schwillt auf und fällt ab, dann + 1 DAY als weicher Schlag (11:50.29, 11:51.07, 11:51.85, 11:52.63, 11:53.41). Jedes Mal ein bisschen müder | links nach rechts | 3,9 |
+| 4.33 · own | +0.13 | 11:49.00 | Hinten am hellen Haus gehen die Hände mit dem goldenen Päckchen los: Karton, ganz klein und fern | links der Mitte, fern | 0,5 |
+| 4.33 · for | -0.09 | 11:49.95 | Fünfmal dasselbe, alle 0,78 s, und jedes Mal ein Stück näher bei uns: Karton auf Handflächen, die Sonne schwillt auf und fällt ab, dann + 1 DAY als weicher Schlag (11:50.29, 11:51.07, 11:51.85, 11:52.63, 11:53.41). Jedes Mal ein bisschen müder; bei 11:53.85 ist es vor dem Kind | hinten links nach vorn rechts, wird nah | 3,9 |
 | 4.34 · You'd | -0.41 | 11:53.85 | Nacht, Grillen | überall | 2,0 |
-| 4.34 · You'd * | +0.02 | 11:54.28 | Vier Leute gehen aus wie Lampen, einer nach dem anderen (11:54.28, 11:54.38, 11:54.48, 11:54.58): viermal ein leiser Atem | links nach rechts | 0,7 |
-| 4.34 · gone | +0.02 | 11:54.79 | Das Paket fliegt allein weiter, ein großer Bogen, nur Luft | Mitte nach rechts | 0,8 |
+| 4.34 · You'd * | +0.02 | 11:54.28 | Vier Leute gehen aus wie Lampen, einer nach dem anderen (11:54.28, 11:54.38, 11:54.48, 11:54.58): viermal ein leiser Atem | hinten links nach vorn | 0,7 |
+| 4.34 · gone | +0.02 | 11:54.79 | Das Paket fliegt allein weiter, ein großer Bogen, nur Luft | rechts der Mitte nach rechts, nah | 0,8 |
 | 4.35 · But | -0.49 | 11:55.57 | Zwei kleine Hände fangen es: Karton, ein kleiner Schreck, dann fest an die Jacke gedrückt | rechts | 0,6 |
-| 4.35 · But | -0.06 | 11:56.00 | Ein zweites Paket kommt summend geflogen, es klingt genau gleich | links nach Mitte | 2,9 |
+| 4.35 · But | -0.27 | 11:55.79 | Ein zweites Paket kommt aus dem Haus und summend über die leere Wiese geflogen, es klingt genau gleich | hinten links nach Mitte, wird nah | 3,2 |
 | 4.35 · the | +0.05 | 11:56.54 | Zwei Stempel drücken ein haushohes X hoch: schwere Hydraulik, Stahl, bei 11:57.76 rastet es ein | rechts der Mitte, hinten, riesig | 1,2 |
 | 4.36 · had | -0.10 | 11:58.45 | Ihr Arm geht nach vorn, die Handfläche offen: Kittelstoff | rechts der Mitte | 0,55 |
 | 4.36 · watching * | +0.02 | 11:58.97 | Das X geht an, Lampe um Lampe von der Mitte nach außen: Relais, dann ein tiefes elektrisches Brummen, das stehen bleibt | rechts der Mitte, hinten, riesig | 0,7 |
@@ -134,7 +136,7 @@ Orte: Heckengarten = Wind über Laub, oben weit, unten still. Tokio = große lee
 | 4.37 · clear * | -0.08 | 12:02.94 | Das Papier bricht aus allen Fenstern: ein großes Flattern wie ein Taubenschwarm, der auffliegt, Flügelschläge zwei bis drei pro Sekunde, er kreist nach rechts oben davon bis 12:05.3 | Mitte nach rechts oben | 2,3 |
 | 4.37 · clear | +0.15 | 12:03.17 | Durch die leere Kanzel fällt Licht, der Raum dahinter ist auf einmal still und groß | Mitte | 1,2 |
 | 4.38 · How * | -0.16 | 12:05.01 | Ein letztes Blatt klatscht an das Geländer und bleibt flatternd hängen (HOW?): Papier auf Metall | links, nah | 1,2 |
-| 4.38 · you | +0.07 | 12:05.56 | Die Frau hinter der Scheibe zuckt mit den Schultern: Stoff, hinter Glas | rechts der Mitte | 0,3 |
+| 4.38 · you | +0.07 | 12:05.56 | Die Frau hinter der Scheibe zuckt mit den Schultern: Stoff, hinter Glas, hinauf bis 12:05.88 und von 12:06.12 bis 12:06.48 wieder herunter | rechts der Mitte | 0,9 |
 | 4.38 · both | +0.41 | 12:06.17 | Das Blatt löst sich, segelt und legt sich auf Stein | links nach Mitte unten | 0,75 |
 | 4.38 · both * | +0.43 | 12:06.19 | Vier Blöcke Stein schließen sich um sie, von oben, unten und den Seiten: Stein auf Stein, viermal dumpf (12:06.90, 12:06.95, 12:07.04), die Luft draußen ist abgeschnitten, eine hohe Halle antwortet | von allen Seiten zur Mitte | 0,9 |
 | 4.39 · all | +0.16 | 12:08.18 | Deine Hand schiebt das Blatt unter der Scheibe durch: Papier auf Stein | Mitte unten | 0,6 |
