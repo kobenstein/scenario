@@ -66,7 +66,6 @@ const BOSSES = [
   ['wine', 0, 'short', '#7b4a34', 'flat', 'rest', 'phone'],
   ['night', 1, 'grey', '#d6d2de', 'rest', 'flat'],
 ].map(([coat, skin, hair, tone, right, left, thing], i) => ({ coat: COATS[coat], skin: SKINS[skin], shirt: SHIRTS[i % 3], hair, tone, right, left, thing }));
-export const bossAt = (i) => BOSSES[i];
 
 /** Joints of an arm that rests on the table. side −1 = the right one. back 0..1 = the hands are drawn back from the table and lie in the lap */
 const SHOULDER = (side) => [66 * side, -124];

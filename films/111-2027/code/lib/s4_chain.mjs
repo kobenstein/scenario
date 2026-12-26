@@ -1,6 +1,6 @@
 // 4.28 and 4.29 · The camera flies along the planes that wait, and one after the other they become the links of a chain across the sky. It runs fast, until the golden link comes: YOU. Behind you they all push up against each other. From the right a pair of pincers comes. Snap, you fall, and the chain runs on without a gap.
 // Same world as the taxiway (s4_crossing.mjs, metres): link i hangs where plane i stood. The links themselves: s4_links.mjs.
-import { blob, circlePts, clamp, form, glide, H, halo, lin, mix, orb, orbIn, P, prng, rgba, ring, s2, sh, spring, W } from '../../../../bausatz/index.mjs';
+import { blob, circlePts, clamp, form, glide, H, halo, lin, mix, orb, orbIn, P, prng, ring, s2, sh, spring, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { turbine } from './machine.mjs';
 import { timesOf } from './passage.mjs';

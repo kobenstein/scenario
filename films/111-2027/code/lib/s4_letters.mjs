@@ -3,7 +3,7 @@
 import {
   art, clamp, form, glide, H, halo, limb, lin, mix, plate, rgba, s2, scaled, sh, type, W,
 } from '../../../../bausatz/index.mjs';
-import { smooth, timesOf } from './passage.mjs';
+import { smooth } from './passage.mjs';
 import { canopy, carouselCamera, carouselPlan } from './s4_carousel.mjs';
 import { glasses, profile } from './s4_profiles.mjs';
 import { snapshot } from './s4_tiles.mjs';

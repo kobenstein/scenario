@@ -1,6 +1,6 @@
 // The duck family of 4.27, solid like the planes: every duck is a few balls in metres, so that a camera on the ground sees her waddle from any side.
 // A duck puts her weight on one foot after the other: her body leans over the foot she stands on, her head stays level, her tail wags a little late.
-import { circlePts, clamp, form, limb, mix, mixHex, P, prng, rgba, s2, sh } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, form, limb, mix, mixHex, prng, rgba, s2, sh } from '../../../../bausatz/index.mjs';
 import { outline, place, together } from './eye.mjs';
 
 const TURN = 2 * Math.PI;

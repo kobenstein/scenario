@@ -1,7 +1,7 @@
 // 4.14 and 4.15 · A long ride to the right through all ages. In each of them somebody sits and waits, always in the same posture, and nobody ever sees anything in the sky.
 // One strip in px: every age is a picture of its own with its own sky, drawn as it looks when its person sits at x = 700. Between two ages stands something tall: a column, a dead tree, a post, a telephone pole.
 import {
-  art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, soft, W,
+  art, blob, circlePts, form, glide, H, halo, limb, lin, mix, mixHex, orb, P, prng, rgba, scaled, sh, W,
 } from '../../../../bausatz/index.mjs';
 import { FOLK, SEATS } from './s4_folk.mjs';
 import { waiting } from './waiting.mjs';

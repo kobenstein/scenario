@@ -1,5 +1,5 @@
 // 4.24 · A long corridor in an airport at night. On the moving walkway the discs rush past you, you go on foot. At its end some lab sits behind glass and decides. Nobody looks up, and then the blind comes down in front of you.
-// Metres: x to the right, y up, z away from us. You stop at (0, 0, 0), one metre in front of the glass. The camera is the one of the garden (gardenEye), so that the corridor can become a path between hedges.
+// Metres: x to the right, y up, z away from us. You stop at (0, 0, 0), one metre in front of the glass. The camera is the one of the garden (riseCamera in s4_rise.mjs), so that the corridor can become a path between hedges.
 import {
   art, circlePts, clamp, form, H, halo, limb, lin, mix, mixHex, morph, orb, P, personF, rgba, s2, sh, W,
 } from '../../../../bausatz/index.mjs';
@@ -136,7 +136,6 @@ export function lampOnScreen(see, z) {
   const [x, y, k, deep] = see([0, HIGH, z]);
   return { shape, middle: [x, y, k * LAMPS.r], deep };
 }
-export const FIRST_LAMP = LAMPS.first;
 
 // ── the walkway and the discs on it ──
 function walkway(ctx, see, t) {

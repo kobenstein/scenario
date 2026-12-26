@@ -138,13 +138,6 @@ export function chair(ctx, camera, { at, size = 1, heading, turn, lit = 1, bow =
   ];
   for (const [, draw] of parts.map(([there, draw]) => [where.put(there)[2], draw]).sort((one, other) => other[0] - one[0])) draw();
 }
-/** Its disc on the screen while it looks at us: { x, y, r } */
-export function discInChair(camera, at, size = 1) {
-  const middle = [at[0], CHAIR.disc[1] * size, at[2]];
-  const see = parallel(camera, middle);
-  const [x, y, k] = see([middle[0], middle[1], middle[2] - CHAIR.disc[0] * size]);
-  return { x, y, r: CHAIR.r * size * k };
-}
 /** Its back on the screen while it looks away: the middle and half the height of what stands above `from` metres */
 export function backOfChair(camera, at, size, from) {
   const see = parallel(camera, [at[0], CHAIR.disc[1] * size, at[2]]);

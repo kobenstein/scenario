@@ -1,7 +1,7 @@
 // 4.04 and 4.05 · A department in Tokyo at night: more than two hundred desks, and at every one sits a machine. One take from the box for complaints to the shoe rack at the other end.
 // One hall for all of it, in metres: x to the right, y up, z along the hall. The box stands at (0, 0), the first row of desks behind it, the left side is glass.
 import {
-  art, canvas, circlePts, clamp, form, freeze, glide, H, halo, limb, lin, memo, mix, mixHex, orb, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
+  art, canvas, circlePts, clamp, form, freeze, glide, H, halo, limb, lin, memo, mix, mixHex, P, prng, rgba, s2, scaled, sh, type, W, widthOf,
 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
@@ -9,7 +9,6 @@ import { beam, complaintBox, note, office } from './office.mjs';
 import { bouquet, filmInTheBlossom, flowers, head, HEART, inHeart } from './s4_bouquet.mjs';
 import { box, onFace } from './solid.mjs';
 
-const TURN = 2 * Math.PI;
 export const HALL = { side: 16.6, high: 7.9, first: 3.2, every: 1.9, rows: 14, columns: 16, apart: 1.95, wall: 33.4, back: -14 };
 const rowAt = (row) => HALL.first + row * HALL.every;
 const columnAt = (column) => (column - (HALL.columns - 1) / 2) * HALL.apart;

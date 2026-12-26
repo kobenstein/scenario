@@ -44,7 +44,7 @@ export function heldAt(t, p) {
 }
 
 // ── the coat ──
-const [YELLOW, DEEP_YELLOW, SHADE, DARK] = ['#f0b02c', '#d18f1f', '#9a5d17', '#6d3b12'];
+const [DEEP_YELLOW, SHADE, DARK] = ['#d18f1f', '#9a5d17', '#6d3b12'];
 export const COAT = { x: -200, y: -1300, w: 3000, h: 2700, hem: 1290 };
 const body = (c) => { c.moveTo(60, -1300); c.bezierCurveTo(0, -860, 16, -300, 0, 0); c.bezierCurveTo(-14, 420, -60, 860, -116, COAT.hem - 24); c.quadraticCurveTo(1300, COAT.hem + 70, 2790, COAT.hem - 10); c.lineTo(2790, -1300); c.closePath(); };
 const stitches = (c, points, color = rgba(DARK, 0.7)) => { // a dashed seam

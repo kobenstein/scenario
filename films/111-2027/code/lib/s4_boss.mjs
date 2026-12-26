@@ -3,7 +3,7 @@
 import {
   circlePts, clamp, dress, form, glide, H, halo, kf, lin, mix, mixHex, orb, P, personF, prng, rgba, s2, sh, spring, type, W, words,
 } from '../../../../bausatz/index.mjs';
-import { eye, place } from './eye.mjs';
+import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
 import { through, timesOf, zoomBetween } from './passage.mjs';
 import { hoop } from './ring.mjs';

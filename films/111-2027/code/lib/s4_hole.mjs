@@ -1,7 +1,7 @@
 // 4.17 and 4.18 · One job is still open. An engine of the nearest plane multiplies into a wall of two hundred discs, and only in the form of a person the evening with the waiting plane stays open.
 // The wall tries to close the hole by itself: a row rolls one step on, its first disc stands in the hole for a moment, tips over and falls out at the back. One after the other. Then you step in, and it fits.
 import {
-  art, bk, circlePts, form, glide, halo, lin, mix, personF, personS, personT, rgba, ring, s2, sh, soft, trace, W,
+  art, bk, form, glide, halo, lin, mix, personF, personS, personT, rgba, ring, s2, sh, soft, trace, W,
 } from '../../../../bausatz/index.mjs';
 import { STRIDE } from '../../../../bausatz/person-side.mjs';
 import { chance, neededSign, outlineAt, STANDS, wallDiscInto } from './needed.mjs';

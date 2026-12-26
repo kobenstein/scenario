@@ -1,6 +1,6 @@
 // 4.14 to 4.16 in one take: the ride through all ages ends behind those who wait, and now we see what they look at. Nine planes stand in the sky, all noses towards us, and wait for us.
 import {
-  art, blob, circlePts, form, glide, H, halo, lin, mix, prng, rgba, s2, scaled, sh, W,
+  art, blob, circlePts, form, glide, H, halo, lin, mix, prng, rgba, s2, sh, W,
 } from '../../../../bausatz/index.mjs';
 import { eye, place } from './eye.mjs';
 import { plane } from './plane.mjs';

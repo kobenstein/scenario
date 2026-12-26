@@ -2,7 +2,6 @@
 // One world for all of these pictures, in metres: x to the right, y up, z away from us. (0, 0) is the middle of the O, that is where you stand.
 // The camera never tilts, it looks straight ahead and shifts its picture instead. So every hedge stands upright on the screen: its walls are drawn column by column, the lawn and the clipped tops line by line.
 import { art, blob, canvas, clamp, form, freeze, H, halo, memo, mix, mixHex, plate, prng, rgba, s2, sh, W } from '../../../../bausatz/index.mjs';
-import { eye } from './eye.mjs';
 
 // ── the ground plan ──
 export const HIGH = 3.4;
@@ -283,11 +282,6 @@ export const tops = (mood, [x0, z0], [x1, z1], k) => art(`hedge tops ${mood.name
 });
 
 // ── the camera ──
-/** The lawn spot `at` [x, z] lies at screen point `px`, with k px per metre. tilt = how steeply we look down (.15 eye level … 1.2 almost from above). */
-export function gardenEye({ at = [0, 0], px = [960, 800], k = 100, tilt = 0.2, f = 1100 }) {
-  const far = f / k;
-  return eye({ at: [at[0] - (px[0] - W / 2) / k, tilt * far, at[1] - far], f, cy: px[1] - tilt * f, near: 0.05 });
-}
 export const horizonOf = (see) => see([see.at[0], see.at[1], see.at[2] + 1e6])[1];
 
 /** Lays a picture that was painted from above on the height y, line by line. picture spans from x0 to the right and from z1 (its upper edge) towards us, k px per metre. Only what lies between the depths near and far. */
@@ -575,7 +569,7 @@ function grass(ctx, see, mood, share, sun, sunk = 0) {
   ctx.globalAlpha = 1;
 }
 /** Paints the lawn with the shadows of the hedges, from above */
-function paintLawn(c, mood, { sun, low, onLawn, sunk }) {
+function paintLawn(c, mood, { sun, low, sunk }) {
   const { x0, x1, z0, z1, k } = PLOT;
   const [w, h] = [(x1 - x0) * k, (z1 - z0) * k];
   c.drawImage(lawnPicture(mood), 0, 0);
@@ -588,19 +582,18 @@ function paintLawn(c, mood, { sun, low, onLawn, sunk }) {
   c.globalAlpha = 0.84 * mix(0.5, 1, sun);
   c.drawImage(dark, 0, 0);
   c.globalAlpha = 1;
-  onLawn?.(c, { x0, z1, k });
 }
 /** The lawn on the screen. sun = 0..1, how much light reaches the ground outside of the shadows, low = height of the sun, moves = the light on it changes right now */
-function lawn(ctx, see, mood, { sun = 1, low = null, share = 1, onLawn = null, moves = false, sunk = 0 }) {
+function lawn(ctx, see, mood, { sun = 1, low = null, share = 1, moves = false, sunk = 0 }) {
   const { x0, x1, z0, z1, k } = PLOT;
   const [w, h] = [(x1 - x0) * k, (z1 - z0) * k];
   let page;
   if (moves) {
     const [own, c] = memo('garden lawn page', () => canvas(w, h));
     c.reset();
-    paintLawn(c, mood, { sun, low, onLawn, sunk });
+    paintLawn(c, mood, { sun, low, sunk });
     page = freeze(own);
-  } else page = art(`garden lawn ${mood.name} ${sun} ${low}`, w, h, (c) => paintLawn(c, mood, { sun, low, onLawn, sunk }));
+  } else page = art(`garden lawn ${mood.name} ${sun} ${low}`, w, h, (c) => paintLawn(c, mood, { sun, low, sunk }));
   ctx.save();
   ctx.globalAlpha *= share;
   layFlat(ctx, see, page, { x0, z1, k, y: sunk, strip: see.at[1] - sunk > 9 ? 1 : 2 }); // from high above the long shadows show every step
@@ -739,19 +732,19 @@ export function gardenSky(ctx, line, t, moods, { sunAt = 960, sun = null, wide =
 
 export const PLANS = [{ from: [-66, 18], to: [66, 58], k: 14 }, { from: [-60, -14], to: [57, 19.5], k: 24 }, { from: [-28, -10.5], to: [24, 10.5], k: 40 }];
 /**
- * The whole garden for a camera from gardenEye. moods = [[mood, 1], [mood, share]], among = [[z, draw(ctx, see)], …] what stands between the hedges
- * lit = sun on the walls, sun = on the lawn, low = height of the sun, rim = light along the upper edges, plans = which pictures of the tops lie where, onLawn(c, plot) paints on the lawn from above, moves = the light on the lawn changes
+ * The whole garden for a camera from eye.mjs that looks straight ahead. moods = [[mood, 1], [mood, share]], among = [[z, draw(ctx, see)], …] what stands between the hedges
+ * lit = sun on the walls, sun = on the lawn, low = height of the sun, rim = light along the upper edges, plans = which pictures of the tops lie where, moves = the light on the lawn changes
  * sunk 0 … HIGH = the hedges sink into the ground until only their golden tops lie on it. The ground then has the height `sunk`, the camera must stand higher by as much. floor(ctx) paints on the ground, under all hedges, bare = it hides the whole lawn
  * trees 1 … 0 = the trees at the horizon sink as well
  */
-export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, onLawn = null, moves = false, sunk = 0, floor = null, bare = false, trees = 1 } = {}) {
+export function garden(ctx, see, t, { moods = [[EVENING, 1]], lit = 1, rim = 0, sun = 1, low = null, haze = 1, plans = PLANS, among = [], sky = {}, moves = false, sunk = 0, floor = null, bare = false, trees = 1 } = {}) {
   const line = horizonOf(see);
   gardenSky(ctx, line, t, moods, sky);
   form(ctx, (c) => c.rect(-60, line, W + 120, H + 80 - line), mixHex(mixTone(moods, 'lawn'), mixTone(moods, 'sunlit'), 0.86 * sun), sh(0, line - 10, 0, line + 190, mixTone(moods, 'haze'), 0.8));
   floor?.(ctx);
   distance(ctx, see, moods, sunk, trees);
   const over = see.at[1] - sunk;
-  if (!bare) for (const [mood, share] of moods) if (share > 0) { lawn(ctx, see, mood, { sun, low, share, onLawn, moves, sunk }); if (over < 9) grass(ctx, see, mood, share * clamp((9 - over) / 3), sun, sunk); }
+  if (!bare) for (const [mood, share] of moods) if (share > 0) { lawn(ctx, see, mood, { sun, low, share, moves, sunk }); if (over < 9) grass(ctx, see, mood, share * clamp((9 - over) / 3), sun, sunk); }
   if (floor && !bare) { // once more over the lawn itself, which was laid on it
     ctx.save();
     ctx.beginPath();

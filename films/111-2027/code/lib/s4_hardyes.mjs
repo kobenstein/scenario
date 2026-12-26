@@ -119,7 +119,7 @@ export const lampsGoOut = {
     const since = t - q.start;
     const off = (from, long) => 1 - s2(lin(from, from + long, since));
     const title = off(0.19, 0.2);
-    const falls = lin(0.4, 0.66, since); // the light, from above to below
+    const falls = lin(0.38, 0.76, since); // the light, from above to below
     if (title > 0) {
       const lamps = [-0.42, -0.3, -0.18, -0.06].map((from) => off(from, 0.24));
       askPicture(ctx, t, p, { lamps, warm: off(-0.02, 0.22), gone: smooth(-0.45, 0.02, since) });
