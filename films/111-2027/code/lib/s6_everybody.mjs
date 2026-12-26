@@ -12,7 +12,7 @@ import { landingLights } from './s4_queue.mjs';
 import { land, sky } from './s6_cab.mjs';
 import { lamp, neighbour, standsAt } from './s6_house.mjs';
 import { gardenAtNight, grown, pathCamera, pathLight, pathPlan } from './s6_path.mjs';
-import { inSteps, layDown, page, typeOn, underneath } from './s6_teile.mjs';
+import { glance, inSteps, layDown, page, typeOn, underneath } from './s6_teile.mjs';
 
 export function everybodyPlan(s) {
   const nine = s.w('nine years');
@@ -372,7 +372,7 @@ function front(c, see, t, p) {
   stand(-3.42, 11.6, -2.9, 1.75, (q) => floorLamp(q, 1));
   stand(-2.72, 11.8, -4.0, 1.24, (q) => childF(q, 0, 0, 1000, { t: look, back: 1, turn: 0.35, nod: 0.5, l: 0.8, r: 0.9 }));
   stand(-2.0, 11.75, -4.2, 1.76, (q) => {
-    personF(q, 0, 0, 1000, { t: look, back: 1, away: 1, look: CAST.you, hair: 'short', arms: 'none', turn: 0.35, nod: 0.35, l: 0.95, r: 0.8, shade: 0.9 });
+    personF(q, 0, 0, 1000, { t: look, back: 1, look: CAST.you, hair: 'short', arms: 'none', ...glance(mix(0.7, 0.4, lift)), nod: 0.35, l: 0.95, r: 0.8, shade: 0.9 });
     const light = { shine: 0.95, rim: 0.4, shade: 0.8 };
     fullArm(q, CAST.you, [-98, -756], [-148, -470], { pose: POSE.relaxed, side: 'left', yaw: 160, pitch: 0.6, roll: 184 }, { bend: 1, elbow: [-172, -610], size: 116, sun: [-0.8, -0.3], ...light });
     const holds = [mix(196, 214, lift), mix(-900, -1046, lift) + 6 * Math.sin(1.6 * t)];
@@ -382,7 +382,7 @@ function front(c, see, t, p) {
   });
   // right: Kyle holds up his helmet with its lamp, Rebecca Ahrens-Nicklas has the lamp from her desk
   stand(2.7, 11.78, -4.0, 1.68, (q) => {
-    personF(q, 0, 0, 1000, { t: look + 2, back: 1, away: 1, look: CAST.rebecca, hair: 'bob', arms: 'none', turn: -0.4, nod: 0.3, l: 1, r: 0.3, shade: 0.9 });
+    personF(q, 0, 0, 1000, { t: look + 2, back: 1, look: CAST.rebecca, hair: 'bob', arms: 'none', ...glance(mix(-0.7, -0.5, lift)), nod: 0.3, l: 1, r: 0.3, shade: 0.9 });
     const light = { shine: 0.95, rim: 0.3, shade: 0.8 };
     fullArm(q, CAST.rebecca, [98, -756], [146, -470], { pose: POSE.relaxed, side: 'right', yaw: 168, pitch: 0.6, roll: 176 }, { bend: -1, elbow: [170, -610], size: 108, sun: [-0.8, -0.3], ...light });
     const holds = [mix(-190, -204, lift), mix(-880, -1010, lift) + 5 * Math.sin(1.5 * t + 1)];
@@ -391,7 +391,7 @@ function front(c, see, t, p) {
     fullArm(q, CAST.rebecca, [-98, -756], aim(holds, 'grip', 108, { look: CAST.rebecca, ...how, sleeve: false }), how, { elbow: [mix(-216, -222, lift), mix(-670, -780, lift)], size: 108, sun: [-0.5, -0.8], ...light });
   });
   stand(1.96, 11.72, -4.2, 1.88, (q) => {
-    personF(q, 0, 0, 1000, { t: look + 1, back: 1, short: 1, away: 1, look: CAST.kyle, hair: 'short', arms: 'none', turn: -0.35, nod: 0.35, l: 1, r: 0.6, shade: 0.92 });
+    personF(q, 0, 0, 1000, { t: look + 1, back: 1, short: 1, look: CAST.kyle, hair: 'short', arms: 'none', ...glance(mix(-0.55, -0.35, lift)), nod: 0.35, l: 1, r: 0.6, shade: 0.92 });
     const light = { shine: 0.95, rim: 0.4, shade: 0.8 };
     fullArm(q, CAST.kyle, [98, -756], [150, -468], { pose: POSE.relaxed, side: 'right', yaw: 168, pitch: 0.6, roll: 176 }, { bend: -1, elbow: [172, -610], size: 122, sun: [0.8, -0.3], ...light });
     const holds = [mix(-196, -212, lift), mix(-900, -1040, lift) + 6 * Math.sin(1.4 * t + 2)];

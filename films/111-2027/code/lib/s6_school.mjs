@@ -9,6 +9,7 @@ import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { fullArm, helmet } from './s3_teile.mjs';
 import { kid, KID_OUTLINE, PUPILS } from './s6_kid.mjs';
+import { glance } from './s6_teile.mjs';
 import { crown } from './trees.mjs';
 
 const TURN = 2 * Math.PI;
@@ -381,7 +382,7 @@ function father(ctx, see, t, p, dad) {
   const arrived = smooth(p.dad + 0.7, p.dad + 1.5, t);
   const step = dad.amp * Math.sin(TURN * dad.ph);
   const lean = 6 * step + 12 * lifts * (1 - sinks);
-  const sees = -0.42 * arrived + 0.34 * lifts * (1 - sinks); // he looks at his son, for a moment at the hook
+  const sees = mix(-0.72 * arrived, 0.5, lifts * (1 - sinks)); // he looks at his son, for a moment at the hook
   const light = { shine: 0.95, rim: 0.35, shade: 0.85, size: 122 };
   const hang = [150 + 8 * step, -452 - 10 * step];
   const hook = own([hx, hy]);
@@ -402,7 +403,7 @@ function father(ctx, see, t, p, dad) {
     fullArm(c, KYLE, [-98 + lean, -756], [mix(-148, -64, arrived) + 8 * step, mix(-462, -618, arrived)], { pose: POSE.relaxed, side: 'left', yaw: 192, pitch: 0.6, roll: mix(184, 96, arrived) }, { bend: 1, elbow: [mix(-168, -206, arrived) + 6 * step, mix(-606, -604, arrived)], sun: [-0.8, -0.3], ...light });
     if (sinks > 0) rightArm(c);
   });
-  personF(ctx, x, feet, h, { t: t + 0.7, ph: dad.ph, amp: 0.8 * dad.amp, back: 1, short: 1, away: 1, look: KYLE, hair: 'short', arms: 'none', lean, turn: sees, nod: 0.12 * lifts * (1 - sinks), l: 1, r: 0.35, shade: 0.9 });
+  personF(ctx, x, feet, h, { t: t + 0.7, ph: dad.ph, amp: 0.8 * dad.amp, back: 1, short: 1, look: KYLE, hair: 'short', arms: 'none', lean, ...glance(sees), nod: 0.12 * lifts * (1 - sinks), l: 1, r: 0.35, shade: 0.9 });
   if (t < lets) drawHelmet();
   const before = 1 - s2(lin(0.12, 0.42, sinks)); // while the hand is far out at his side it goes over to the other side of his jacket
   if (before > 0) scaled(ctx, x, feet, h / 1000, (c) => { c.globalAlpha *= before; rightArm(c); });

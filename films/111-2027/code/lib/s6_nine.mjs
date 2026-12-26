@@ -7,7 +7,7 @@ import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { standsAt, roundTree, yourHouse } from './s6_house.mjs';
-import { inSteps } from './s6_teile.mjs';
+import { glance, inSteps } from './s6_teile.mjs';
 import { dropOnScreen, weekendPlan } from './s6_weekend.mjs';
 
 const TURN = 2 * Math.PI;
@@ -200,7 +200,7 @@ export function hillAndHouse(ctx, t, see, { light, burst = -1, counts = 0, along
   // you stand beside it on the grass and count them
   const [px, py] = at([-6.7, -0.28]);
   form(ctx, [[px - 0.3 * k, py - 0.08 * k], [px + 0.3 * k, py - 0.08 * k], [px + 4.6 * k, py + 0.95 * k], [px + 3.7 * k, py + 1.2 * k]], null, sh(px, py, px + 4.4 * k, py + k, '#070a2c', 0.75 * light));
-  personF(ctx, px, py, 1.95 * k, { t, back: 1, away: 1, look: CAST.you, hair: 'short', arms: 'reach', raise: mix(0.06, 0.92, counts), turn: mix(-0.55, 0.5, along), nod: 0.55, l: 0.25 + 0.75 * light, r: 0.7, shade: 0.8 });
+  personF(ctx, px, py, 1.95 * k, { t, back: 1, look: CAST.you, hair: 'short', arms: 'reach', raise: mix(0.06, 0.92, counts), ...glance(mix(-0.55, 0.5, along)), nod: 0.55, l: 0.25 + 0.75 * light, r: 0.7, shade: 0.8 });
   // the path down the hill with its lamps, they have all said yes
   const way = [[-15.3, -0.3], [-14.6, -2.2], [-11.2, -4.4], [-9.6, -7.2], [-12.4, -10.4], [-10.2, -15]];
   form(ctx, limb(way.map(at), [0.32 * k, 0.5 * k, 0.7 * k, 0.95 * k, 1.3 * k, 1.9 * k], 50), '#34408e', sh(fx - 3 * k, fy, fx + 4 * k, fy + 6 * k, '#e0955a', 0.55 * light), sh(0, fy + 15 * k, 0, fy + 5 * k, '#12164a', 0.9));

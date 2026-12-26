@@ -7,7 +7,7 @@ import { timesOf } from './passage.mjs';
 import { CAST, childF, childHead } from './people.mjs';
 import { fullArm } from './s3_teile.mjs';
 import { cityAtMidnight, comets, flashes, midnightPlan, paperHat } from './s6_midnight.mjs';
-import { reversed, through2, typeOn, underneath } from './s6_teile.mjs';
+import { glance, reversed, through2, typeOn, underneath } from './s6_teile.mjs';
 import { weekendPlan } from './s6_weekend.mjs';
 import { blossomAt, windowOutside } from './s6_winter.mjs';
 
@@ -154,7 +154,8 @@ function both(ctx, t, p) {
       form(c, limb([[side * 162 + swing, -404], [side * 222 + swing, -404]], [8, 8], 6), '#8fe6ff', sh(0, -392, 0, -406, '#2f8fb0', 0.6));
     }
     form(c, limb([[-96, -770], [-168, -660], [-150, -500]], [66, 74, 70], 40), child.coat[0], sh(-262, 0, -170, 0, '#ffe0b0', 0.9), sh(-60, 0, -160, 0, child.coat[2], 0.8)); // her back, on the other side of you
-    personF(c, 0, 0, 1000, { t, back: 1, away: 1, look: CAST.you, hair: 'short', arms: 'carry', loadW: 318, turn: -0.42, nod: -0.12 + 0.02 * breath, l: 0.95, r: 1, shade: 0.8 });
+    const toHer = glide(t, [[p.grade + 0.5, 0], [p.bed - 0.35, 1]]); // you watch the rockets, then you turn to her: way past her bedtime
+    personF(c, 0, 0, 1000, { t, back: 1, look: CAST.you, hair: 'short', arms: 'carry', loadW: 318, ...glance(mix(0.4, -0.72, toHer)), nod: mix(0.12, -0.3, toHer) + 0.02 * breath, l: 0.95, r: 1, shade: 0.8 });
     // her other arm lies round your neck
     fullArm(c, child, [70, -806], [104, -660 + breath], { pose: POSE.relaxed, side: 'left', yaw: 180, pitch: 0.6, roll: 176 }, { elbow: [128, -756], upper: 80, fore: 60, size: 84, wide: [36, 34, 25], sun: [0.8, -0.4], ...rim });
     braid(c, [-64, -806 + breath], 176, 4 * Math.sin(0.95 * t - 0.6), 0.7);
@@ -187,8 +188,8 @@ export function insideYourRoom(ctx, t, s, { closer = 0 } = {}) {
   both(ctx, t, p);
   ctx.restore();
   if (t < p.second - 0.1) return;
-  const style = { size: 158, align: 'left', color: '#f8f0dc', rise: 0.28 };
-  for (const [text, y, from] of [['SECOND', 470, p.second], ['GRADE', 622, p.grade]]) typeOn(ctx, (x, v) => [92 + x, y - v], text, { ...style, there: (i) => s2(lin(from - 0.06 + 0.035 * i, from + 0.2 + 0.035 * i, t)) });
+  const style = { size: 148, align: 'left', color: '#f8f0dc', rise: 0.28 }; // in the middle between the edge of the picture and the window, also when the camera has come closer
+  for (const [text, y, from] of [['SECOND', 470, p.second], ['GRADE', 614, p.grade]]) typeOn(ctx, (x, v) => [134 + x, y - v], text, { ...style, there: (i) => s2(lin(from - 0.06 + 0.035 * i, from + 0.2 + 0.035 * i, t)) });
 }
 /** The camera of S.24 as a transform: slowly closer */
 export function asleepCamera(t, p) {
