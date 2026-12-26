@@ -1,0 +1,269 @@
+// 5.15 · The same people, now in full: an egg race in white coats. All of them run as fast as they can, their bodies fly up and down, and every egg lies still.
+// The camera runs beside them at the height of the eggs. So all eggs, near and far, lie exactly on the horizon: one straight line, and everything else is storm.
+import { art, blob, clamp, form, glide, H, halo, kf, lin, limb, mix, mixHex, orb, P, prng, q4, rgba, s2, sh, W, words, xo } from '../../../../bausatz/index.mjs';
+import { POSE } from '../../../../bausatz/hands.mjs';
+import { dress, handShape, headF } from '../../../../bausatz/person-parts.mjs';
+import { smooth, through, timesOf } from './passage.mjs';
+import { lightOver, ringOfLight } from './s2_light.mjs';
+import { longArm } from './s5_arm.mjs';
+import { CAP, legsPlan, legsPose, legsWorld } from './s5_legs.mjs';
+import { bounce, ROUND, runningLegs, RUNNERS } from './s5_run.mjs';
+import { once, ringGlow } from './s5_teile.mjs';
+
+const TURN = 2 * Math.PI;
+const PERIOD = 0.54;
+/** The height of all eggs on the screen = the horizon */
+export const LINE = 632;
+/** In a runner of 1000 an egg lies so high above the ground, so far in front of the hip, and is so tall */
+const EGG = { up: 742, ahead: 318, tall: 128 };
+const COAT = ['#d8d6f6', '#fff3de', '#7f7acb'];
+
+export function eggsPlan(s) {
+  const a = s.r('5.15');
+  const w = (phrase) => s.T.G(phrase, 0, a - 0.1);
+  return { a, start: a - 0.42, nobody: w('nobody'), anymore: w('anymore'), careful: w('careful'), has: w('has'), slow: w('slow'), end: s.r('5.16') };
+}
+
+const shell = (x, y, size, flat = 0) => (q) => {
+  const [w, h] = [mix(0.385, 0.62, flat) * size, mix(0.5, 0.2, flat) * size];
+  const top = mix(0.18, 0, flat); // flat 1: no egg any more but a wide window
+  q.moveTo(x, y - h); q.bezierCurveTo(x + 0.66 * w, y - h, x + w, y - top * h, x + w, y + 0.2 * h); q.bezierCurveTo(x + w, y + 0.72 * h, x + 0.52 * w, y + h, x, y + h);
+  q.bezierCurveTo(x - 0.52 * w, y + h, x - w, y + 0.72 * h, x - w, y + 0.2 * h); q.bezierCurveTo(x - w, y - top * h, x - 0.66 * w, y - h, x, y - h); q.closePath();
+};
+/** An egg, (x, y) = its middle, size = its height · window 0..1 = how far it has become a far lit window */
+export function egg(c, x, y, size, { glow = 0, window = 0 } = {}) {
+  if (glow > 0) halo(c, x, y, size * 1.5, '#ffe2ae', glow, { grain: 0.2 });
+  const [w, h] = [0.385 * size, 0.5 * size];
+  const shade = 1 - window;
+  form(c, shell(x, y, size, window), mixHex('#f4e3c4', '#ffe0a0', window),
+    shade > 0 && sh(x - 1.05 * w, y + 0.9 * h, x + 0.25 * w, y - 0.1 * h, '#b98f9c', 0.9 * shade), sh(x + 0.95 * w, y - 0.8 * h, x - 0.1 * w, y + 0.15 * h, '#fffdf4', 0.95), size > 60 && shade > 0 && orb(x + 0.36 * w, y - 0.42 * h, 0.42 * w, '#ffffff', 0.9 * shade));
+}
+/** The wooden spoon, (x, y) = the middle of the egg in it. front: only the rim in front of the egg */
+function spoon(c, x, y, hand, front) {
+  const [rx, low] = [66, y + 0.36 * EGG.tall];
+  if (front) {
+    form(c, (q) => { q.moveTo(x - rx, low); q.quadraticCurveTo(x - 0.86 * rx, low + 34, x, low + 36); q.quadraticCurveTo(x + 0.86 * rx, low + 34, x + rx, low); q.quadraticCurveTo(x, low + 15, x - rx, low); q.closePath(); }, '#c98a4c', sh(x + rx, low, x, low + 20, '#ffdc9e', 0.9), sh(x - rx, low + 30, x, low + 6, '#6e3b34', 0.9));
+    return;
+  }
+  form(c, limb([[hand[0] - 74, hand[1] + 9], [hand[0] + 40, hand[1] + 2], [x - rx + 4, low + 8]], [11, 9.5, 8], 20), '#c98a4c', sh(0, hand[1] - 12, 0, hand[1] + 6, '#ffdc9e', 0.7));
+  form(c, (q) => q.ellipse(x, low, rx, 9, 0, 0, TURN), '#8a5236');
+}
+
+/** Everybody who runs, the farthest first: height in px, what they wear, hair, when their foot comes down · way = [[time, x of the hip], …] */
+const FIELD = (p) => [
+  { h: 392, kind: 2, hair: 'bob', skin: 'deep', off: 0.62, way: [[p.start, 2010], [p.careful, 1880], [p.end + 0.6, 1800]] },
+  { h: 470, kind: 5, hair: 'short', skin: 'light', off: 0.2, way: [[p.start, 1420], [p.careful, 1318], [p.end + 0.6, 1290]] },
+  { h: 620, kind: 6, hair: 'curl', skin: 'brown', off: 0.81, way: [[p.start, 1480], [p.nobody, 1530], [p.careful, 1580], [p.slow, 1660], [p.end - 0.3, 1890], [p.end + 0.5, 2300]] },
+  { h: 880, kind: 0, hair: 'bun', skin: 'tan', off: 0.44, way: [[p.start, -560], [p.nobody, -420], [p.anymore, 30], [p.careful, 86], [p.end + 0.6, 120]] },
+  { h: 1500, kind: 3, hair: 'short', skin: 'tan', off: 0, way: [[p.start, 690], [p.nobody + 0.4, 652], [p.slow, 640], [p.end + 0.6, 610]] },
+];
+/** How close the camera is. It draws back from the egg of the nearest runner and then hardly moves */
+const zoomAt = (t, p) => Math.exp(kf(t, [[p.start, Math.log(3.1), q4], [p.nobody + 0.35, Math.log(1.0), s2], [p.end + 0.6, Math.log(1.03), s2]]));
+/** The runner on the left, whose egg becomes the far window of 5.16 */
+const GIVES = 3;
+export const FAR_EGG = (p, t) => { const { h, way } = FIELD(p)[GIVES]; const zoom = zoomAt(t, p); return { x: W / 2 + zoom * (glide(t, way) + (EGG.ahead * h) / 1000 - W / 2), y: LINE, size: (zoom * EGG.tall * h) / 1000 }; };
+
+const lookOf = (skin, far) => once(`runner ${skin} ${far}`, () => {
+  const look = dress(COAT, skin, { hair: { light: '#6b4528', tan: '#2a1c3a', brown: '#120f2c', deep: '#0c0a24' }[skin] });
+  if (!far) return look;
+  const dim = (colour) => mixHex(colour, '#1d1c5c', far);
+  return { ...look, coat: look.coat.map(dim), skin: look.skin.map(dim), hair: dim(look.hair) };
+});
+
+/** One runner with spoon and egg. x = the hip on the screen, h = height in px. Units below: 1000 = the height, the ground is 0 */
+function runner(ctx, x, h, t, { kind, hair, skin, off, far, near, bare = 0 }) {
+  const k = h / 1000;
+  const phase = t / PERIOD + off;
+  const much = near ? 34 : 26;
+  const drop = bounce(phase, much);
+  const look = lookOf(skin, far);
+  const clothes = once(`clothes ${kind}`, () => ({ ...RUNNERS[kind], coat: 'long' }));
+  const ground = LINE + EGG.up * k;
+  const swing = Math.sin(TURN * (phase + 0.06));
+  // the trunk leans into the wind and works against the legs
+  const lean = 0.13 + 0.035 * Math.sin(TURN * (phase + 0.1));
+  const [cos, sin] = [Math.cos(lean), Math.sin(lean)];
+  const on = ([px, py]) => [px * cos - (py + 500) * sin, -500 + px * sin + (py + 500) * cos + drop];
+  const units = (draw) => { ctx.save(); ctx.translate(x, ground); ctx.scale(k, k); draw(ctx); ctx.restore(); };
+  units((c) => { // the arm on the far side pumps
+    const chest = on([44, -752]);
+    const a = -0.35 - 0.95 * swing;
+    const elbow = [chest[0] + 150 * Math.sin(a), chest[1] + 150 * Math.cos(a)];
+    const wrist = [elbow[0] + 128 * Math.sin(a + 1.75), elbow[1] + 128 * Math.cos(a + 1.75)];
+    handShape(c, look, wrist[0] + 16 * Math.sin(a + 1.75), wrist[1] + 16 * Math.cos(a + 1.75), Math.PI / 2 - a - 1.75, 1, 1);
+    form(c, limb([chest, elbow, wrist], [46, 40, 29], 40), look.coat[2]);
+  });
+  runningLegs(ctx, x, ground, h, phase, clothes, { far, top: -540, sway: 0.25 * Math.sin(t * 9 + off), under: 0 });
+  units((c) => {
+    const [tone, light, dark] = look.coat;
+    const body = [[-84, -486, 1], [-94, -606], [-66, -716], [-22, -792], [34, -808], [88, -768], [104, -690], [90, -590], [86, -486, 1]].map(([px, py, hard]) => [...on([px, py]), hard]);
+    const [chestAt, backAt] = [on([116, -770]), on([-104, -560])];
+    form(c, (q) => blob(q, body), tone, sh(...chestAt, ...on([8, -680]), light, 0.9), sh(...backAt, ...on([14, -640]), dark, 0.95));
+    form(c, limb([on([58, -800]), on([80, -700]), on([72, -520])], [2, 5, 3], 20), dark); // where the coat closes
+    form(c, limb([on([-85, -508]), on([0, -499]), on([87, -508])], [11, 11, 11], 24), mixHex(tone, dark, 0.55), sh(...on([90, -520]), ...on([-10, -500]), light, 0.55)); // the belt of the coat
+    if (h > 700) { // the badge flies behind on its ribbon
+      const flies = Math.sin(t * 13 + off * 9);
+      const [neck, end] = [on([30, -800]), [on([-150, -796])[0], on([-150, -796])[1] + 20 * flies]];
+      const middle = [(neck[0] + end[0]) / 2 + 6, (neck[1] + end[1]) / 2 - 26 - 12 * Math.sin(t * 13 + off * 9 + 1.2)];
+      form(c, limb([on([72, -752]), neck, middle, end], [5, 5, 5, 4.5], 40), '#37bde0', sh(neck[0] + 20, neck[1] - 10, middle[0], middle[1] + 10, '#c8f6ff', 0.8));
+      c.save();
+      c.translate(...end);
+      c.rotate(0.24 * flies - 0.1);
+      form(c, (q) => q.roundRect(-58, -21, 62, 42, 6), '#eef0ff', sh(-58, 21, -10, -10, '#8f8ad6', 0.7));
+      form(c, (q) => { q.rect(-50, -13, 18, 24); q.rect(-26, -10, 22, 5); q.rect(-26, 1, 16, 5); }, '#7468b4');
+      c.restore();
+    }
+    c.save();
+    c.translate(...on([48, -894]));
+    c.rotate(0.1 + 0.6 * lean + 0.03 * Math.sin(TURN * 2 * phase));
+    headF(c, look, hair, 1, 0.16, { l: 0.12, r: 0.95 });
+    c.restore();
+    // spoon, egg and the arm that evens out every step
+    const at = [EGG.ahead, -EGG.up];
+    const palm = [172, -EGG.up + 0.36 * EGG.tall + 1];
+    spoon(c, ...at, palm, false);
+    if (!bare) egg(c, at[0], at[1], EGG.tall, { glow: near ? 0.35 : 0.5 });
+    spoon(c, ...at, palm, true);
+    const shoulder = on([6, -736]);
+    if (near) {
+      longArm(c, look, shoulder, palm, { side: 'right', pose: POSE.knife, yaw: 184, pitch: 4, roll: 96 }, { bend: -1, upper: 158, fore: 140, size: 112, wide: [54, 46, 31], sun: [0.75, -0.65], shine: 0.95, rim: 0.2, shade: 0.8 });
+      return;
+    }
+    const back = [palm[0] - 34, palm[1] + 4];
+    const long = Math.hypot(back[0] - shoulder[0], back[1] - shoulder[1]);
+    const bend = Math.sqrt(Math.max(0, 150 ** 2 - (long / 2) ** 2));
+    const mid = [(shoulder[0] + back[0]) / 2 - (bend * (back[1] - shoulder[1])) / long, (shoulder[1] + back[1]) / 2 + (bend * (back[0] - shoulder[0])) / long];
+    handShape(c, look, palm[0], palm[1] + 3, 0, 1, 1.05);
+    form(c, limb([shoulder, mid, back], [52, 44, 30], 40), tone, sh(mid[0] - 70, mid[1] + 40, mid[0] + 20, mid[1] - 20, dark, 0.85), sh(back[0] + 20, back[1] - 40, mid[0] + 20, mid[1] - 10, light, 0.8));
+  });
+}
+
+// ── the ground ──
+const HAZE = '#5a3d8f';
+/** The stand on the far side: a strip that repeats */
+const STAND = 2400;
+const stand = () => art('stand of the egg race', STAND, 330, (c) => {
+  const random = prng(5150);
+  form(c, (q) => q.rect(0, 70, STAND, 260), '#221f63', sh(0, 330, 0, 120, '#11103f', 0.9), sh(0, 60, 0, 170, '#5b49a4', 0.6));
+  for (let row = 0; row < 7; row++) {
+    form(c, (q) => q.rect(0, 112 + row * 27, STAND, 3), '#3b3488');
+    const people = Array.from({ length: 74 }, (_, i) => [((i + 0.5 * (row % 2) + 0.5 * random()) / 74) * STAND, random(), random()]);
+    for (const [tone, from, to] of [['#6a5cb8', 0, 0.42], ['#8f86d8', 0.42, 0.68], ['#3f8fb4', 0.68, 0.82], ['#c9c4f2', 0.82, 0.92]]) form(c, (q) => { for (const [x, pick, high] of people) if (pick >= from && pick < to) { const y = 108 + row * 27 - 7 * high; q.moveTo(x + 7, y - 9); q.arc(x, y - 9, 7, 0, TURN); q.roundRect(x - 10, y - 2, 20, 17, 7); } }, tone);
+  }
+  form(c, (q) => { q.rect(0, 40, STAND, 16); for (let x = 60; x < STAND; x += 300) q.rect(x, 50, 9, 74); }, '#3f3890', sh(0, 40, 0, 60, '#a79af0', 0.5));
+}, 1);
+const sky = () => art('sky of the egg race', W + 120, H + 120, (c) => {
+  form(c, (q) => q.rect(0, 0, W + 120, H + 120), '#12143f', sh(0, 700, 0, 120, '#7a4a9c', 0.95), sh(0, 0, 0, 420, '#0a0d38', 0.8));
+}, 0.6);
+/** Light masts behind the stand, low enough to leave the sky to the words */
+function masts(ctx, moved) {
+  for (let i = 0; i < 4; i++) {
+    const x = ((((i * 760 - moved) % 3040) + 3040) % 3040) - 460;
+    const y = LINE - 316;
+    form(ctx, (q) => q.rect(x - 7, y, 14, 220), '#2b2874');
+    halo(ctx, x, y, 330, '#ffd9a0', 0.5, { grain: 0.35 });
+    halo(ctx, x, y, 150, '#fff2d2', 0.85, { grain: 0.2 });
+    form(ctx, (q) => { for (let row = 0; row < 3; row++) for (let n = 0; n < 5; n++) q.roundRect(x - 68 + n * 28, y - 36 + row * 26, 23, 21, 5); }, '#fff9e6');
+  }
+}
+/** Distance from the horizon to the ground, for the size of a runner there */
+const floor = (h) => LINE + (EGG.up * h) / 1000;
+const EDGES = [330, 424, 536, 728, 1130, 2500]; // where the lines of the lanes run, as sizes of a runner there
+function track(ctx, run) {
+  const top = LINE + 74;
+  form(ctx, (q) => q.rect(-60, top, W + 120, 190), '#1c6f78', sh(0, top, 0, top + 120, '#0f3d66', 0.9), sh(0, top + 190, 0, top + 90, '#5fd0b4', 0.35));
+  const first = floor(EDGES[0]);
+  form(ctx, (q) => q.rect(-60, first, W + 120, H + 120 - first), '#2c4fc4', sh(0, first, 0, first + 260, '#7f6fe0', 0.75), sh(0, H + 60, 0, H - 250, '#152a86', 0.9));
+  // marks across the lanes: they show how fast it goes. Every one runs towards the point below the camera
+  const middle = W / 2;
+  const marks = [];
+  for (let i = -3; i <= 6; i++) {
+    const X = i * 1500 - (run % 1500);
+    const at = (h) => middle + (X * h) / 1000;
+    const wide = (h) => 0.05 * h;
+    for (let lane = 0; lane < EDGES.length - 1; lane++) {
+      const [far, near] = [mix(EDGES[lane], EDGES[lane + 1], 0.12), mix(EDGES[lane], EDGES[lane + 1], 0.4)];
+      if (Math.max(at(near), at(far)) > -200 && Math.min(at(near), at(far)) < W + 200) marks.push([[at(far) - wide(far), floor(far)], [at(far) + wide(far), floor(far)], [at(near) + wide(near), floor(near)], [at(near) - wide(near), floor(near)]]);
+    }
+  }
+  form(ctx, (q) => { for (const points of marks) { q.moveTo(...points[0]); for (const point of points.slice(1)) q.lineTo(...point); q.closePath(); } }, rgba('#dfe3ff', 0.5));
+  for (const h of EDGES) {
+    const [y, thick] = [floor(h), 0.012 * h];
+    form(ctx, (q) => q.rect(-60, y - thick / 2, W + 120, thick), rgba('#f0f1ff', 0.9));
+  }
+}
+const streaks = () => once('wind of the egg race', () => { const random = prng(5151); return Array.from({ length: 26 }, () => [random(), random(), random(), random()]); });
+/** Thin lines of wind, never in front of a face or an egg */
+function wind(ctx, t, p) {
+  const a = 0.5 * smooth(p.nobody, p.anymore, t);
+  if (a <= 0) return;
+  form(ctx, (q) => {
+    for (const [one, two, three, four] of streaks()) {
+      const y = one < 0.5 ? mix(250, LINE - 190, two) : mix(LINE + 230, H - 40, two);
+      const long = 160 + 320 * three;
+      const x = W + 300 - ((((t * (1500 + 1500 * four) + 4200 * two) % 2900) + 2900) % 2900);
+      q.roundRect(x, y, long, 2.5 + 3 * four, 2);
+    }
+  }, rgba('#cfd2ff', a));
+}
+
+/** Everything of 5.15. The camera draws back from the egg of the nearest runner. bare: the far egg of FAR_EGG is left out, because somebody else draws it */
+export function eggsWorld(ctx, t, s, { type: withType = true, bare = false } = {}) {
+  const p = eggsPlan(s);
+  const run = (ROUND / PERIOD) * (t - p.a);
+  const zoom = zoomAt(t, p);
+  const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way), far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1, bare: bare && i === GIVES }));
+  const first = people.at(-1);
+  const out = clamp((3.1 - zoom) / 2.1);
+  ctx.save();
+  ctx.translate(W / 2, mix(560, LINE, out));
+  ctx.scale(zoom, zoom);
+  ctx.translate(-mix(first.x + (EGG.ahead * first.h) / 1000, W / 2, out), -LINE);
+  ctx.drawImage(sky(), -60, -60, W + 120, H + 120);
+  masts(ctx, 0.05 * run);
+  const shift = (((0.16 * run) % STAND) + STAND) % STAND;
+  for (const x of [-shift, STAND - shift]) if (x < W + 60) ctx.drawImage(stand(), x, LINE - 246, STAND, 330);
+  form(ctx, (q) => q.rect(-60, LINE - 160, W + 120, 250), rgba(HAZE, 0.25));
+  track(ctx, run);
+  wind(ctx, t, p);
+  for (const one of people) {
+    const ground = floor(one.h);
+    if (ground < H + 200) form(ctx, (q) => q.ellipse(one.x - 0.05 * one.h, ground + 2, 0.24 * one.h, 0.022 * one.h, 0, 0, TURN), rgba('#0c1458', 0.42));
+    runner(ctx, one.x, one.h, t, one);
+  }
+  ctx.restore();
+  if (withType) text(ctx, t, p);
+}
+function text(ctx, t, p) {
+  const [size, y] = [142, 184];
+  words(ctx, t, [{ w: 'CAREFUL', t: p.careful }], 352, y, { size });
+  const u = xo(lin(p.has - 0.06, p.has + 0.3, t));
+  if (u > 0) { // no font has this sign
+    const [x, mid, wide] = [1064, y - 47, 104];
+    for (const dy of [-19, 19]) form(ctx, (q) => q.roundRect(x - (wide / 2) * u, mid + dy - 7, wide * u, 14, 7), P.g1);
+    const v = xo(lin(p.has + 0.16, p.has + 0.5, t));
+    if (v > 0) form(ctx, limb([[x - 33 * v, mid + 58 * v], [x + 33 * v, mid - 58 * v]], [7, 7], 6), P.g1);
+  }
+  words(ctx, t, [{ w: 'SLOW', t: p.slow }], 1166, y, { size, color: P.g1 });
+}
+export const eggs = (ctx, t, s) => eggsWorld(ctx, t, s);
+
+// ── 5.14 → 5.15: his cap becomes an egg ──
+export const capIsAnEgg = {
+  k: 'fn', lead: 0.42, dur: 1.02,
+  fn(ctx, u, before, after, t, s) {
+    if (u === 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const { zoom, x, ground } = legsPose(t, legsPlan(s));
+    const cap = { x: W / 2 + (CAP.x - x) * zoom, y: ground + CAP.y * zoom, r: 1 };
+    const near = q4(clamp(u / 0.6));
+    through(ctx, cap, { x: mix(cap.x, W / 2, near), y: mix(cap.y, 560, near), r: Math.exp(Math.log(6.2) * near) }, (c) => legsWorld(c, t, s));
+    const open = clamp((u - 0.24) / 0.76);
+    const radius = 1350 * open ** 2;
+    if (radius > 1) {
+      lightOver(ctx, 'the egg', (c) => eggsWorld(c, t, timesOf(s, '5.15', '5.16')), ringOfLight(W / 2, 560, 0, radius, 50 + 0.4 * radius));
+      ringGlow(ctx, W / 2, 560, radius, 70 + 0.3 * radius, '#ffe2ae', 0.5 * Math.sin(Math.PI * open));
+    }
+    return undefined;
+  },
+};

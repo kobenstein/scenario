@@ -1,13 +1,12 @@
 // 5.09 to 5.11 · One place, one way of the camera. The rim of the valve becomes a year; the camera draws back, and one gate after the other passes it, until almost ten years stand between us and the medicine.
 // Then they fall like dominoes. Half a year is left standing. In it the empty ampoule fills with light, and that light shows what has been standing behind it in the dark: the switch of the FDA.
 // The half ring is the way of its blade. Seven lamps on it, one for every day, then copper meets copper.
-import { circlePts, clamp, form, glide, halo, kf, lin, mix, P, prng, q4, rgba, ring, s2, scaled, trace, type, W, words } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, form, glide, halo, lin, mix, P, prng, q4, rgba, ring, s2, type, W, words } from '../../../../bausatz/index.mjs';
 import { ampoule } from './ampoule.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { hoop, sector, yearRing } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
-import { clipped } from './s3_teile.mjs';
 import { F, field, HEART, lampRows, mirrored, onTheHinge, RUNWAY, SIDEWAYS, streak, SWITCH } from './s5_night.mjs';
 import { ringGlow } from './s5_teile.mjs';
 import { emptyAmpoule, flying, ONE_WHEEL, valvesEye, valvesPlan, valvesWorld } from './s5_valves.mjs';
@@ -292,7 +291,9 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
   const warm = Math.max(0.7 * smooth(p.a, p.decade, t) * (1 - smooth(p.falls, p.later, t)), smooth(p.later, p.ready + 0.2, t));
   field(ctx, see, t, { warm });
   const machines = smooth(p.fda - 0.35, p.fda + 0.5, t); // when we turn towards the runway, the row of the machines is already lit
-  if (round > 0) lampRows(ctx, see, { cyan: () => machines, gold: (z) => (z < 4 ? s2(lin(0, 0.35, t - p.yes - 0.5 + 0.02 * z)) : s2(lin(z - 3, z + 9, lightAt))), paint: machines, among });
+  const known = smooth(p.ready + 0.06, p.fda - 0.05, t); // the light of the medicine reaches the switch
+  const board = [0, (c) => theSwitch(c, see, t, p, { months: 1 - smooth(p.fda - 0.2, p.fda + 0.25, t) })]; // it stands beside the lamps, so what comes along the runway passes in front of it or behind it
+  if (round > 0) lampRows(ctx, see, { cyan: () => machines, gold: (z) => (z < 4 ? s2(lin(0, 0.35, t - p.yes - 0.5 + 0.02 * z)) : s2(lin(z - 3, z + 9, lightAt))), paint: machines, among: known >= 1 ? [board, ...among] : among });
 
   // the wall with the valves is still there, inside the second year; it goes as the night opens behind the first one
   const d2 = away - BEFORE[1];
@@ -302,10 +303,6 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
   if (opened < 1) {
     const hole = opened * inner;
     const own = eye({ at: [0, 0, -F / (PX / away)], f: F, cx: x, cy: y });
-    clipped(ctx, (c) => {
-      c.rect(-60, -60, W + 120, 1200);
-      if (inner < 1700) { c.moveTo(x + inner, y); c.arc(x, y, inner, 0, TURN); }
-    }, () => {});
     ctx.save();
     ctx.beginPath();
     if (inner < 2300) ctx.arc(x, y, inner, 0, TURN); else ctx.rect(-60, -60, W + 120, 1200);
@@ -324,14 +321,12 @@ export function decadeWorld(ctx, t, s, { see: other = null, type: withType = tru
     if (split > 0) gate(ctx, [x, y], away, t, { part: [0.5, 1], glow: 0.6 });
     else gate(ctx, [x, y], away, t, { a: isYear, glow: 0.6 * isYear, wet: opened });
   }
-  const known = smooth(p.ready + 0.06, p.fda - 0.05, t); // the light of the medicine reaches the switch
   if (known > 0 && known < 1) {
     halfRing(ctx, see, { months: 1 });
     const radius = 1250 * known ** 1.3;
     lightOver(ctx, 'the switch', (c) => { c.save(); theSwitch(c, see, t, p, { arc: 0 }); c.restore(); }, ringOfLight(x, y, 0, radius, 80 + 0.4 * radius));
     halfRing(ctx, see, { months: 1 });
-  } else if (known >= 1) theSwitch(ctx, see, t, p, { months: 1 - smooth(p.fda - 0.2, p.fda + 0.25, t) });
-  else if (split >= 1) halfRing(ctx, see, { months: 1 });
+  } else if (known <= 0 && split >= 1) halfRing(ctx, see, { months: 1 });
 
   // the ampoule comes from the rim of the wheel into the middle
   const settle = q4(lin(p.start - 0.02, p.a + 0.62, t));
