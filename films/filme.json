@@ -808,5 +808,17 @@
   ],
   "thumbnail_quelle": "drive:#123/2 Thumbnails (a-quitting = Upload, b-inside-ai, c-out-of-sight)",
   "code_herkunft": "films/123-ai-insiders-are-quitting/code"
+ },
+ {
+  "nr": 118,
+  "ordner": "118-agi-explained",
+  "titel": "AGI, Explained in 20 Minutes",
+  "video": "LgQyfYp7Mws",
+  "veroeffentlicht": "2026-12-27T16:00:00Z",
+  "skript_quellen": [
+   "films/118-agi-explained/skript"
+  ],
+  "thumbnail_quelle": "drive:#118/2 Thumbnails (a-liste = Upload, b-haken, c-stift)",
+  "code_herkunft": "films/118-agi-explained/code"
  }
 ]

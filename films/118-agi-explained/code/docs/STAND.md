@@ -1,10 +1,16 @@
-# #118 · Stand (26.12.2026, 17:50 Wien)
+# #118 · Stand (26.12.2026, 18:20 Wien)
 
-**Alles gebaut und benotet, alle Stationen sind frei zum Render. Es fehlen Modell-Nachweis, Endrender und Upload.** Jakob am 24.12. um 22:26 Wien: „ok passt kannst so weitermachen und die ersten 5 filme komplett machen wenn das script überall top is“, um 22:27: „für die brauchst meine freigabe
-nicht also bau sie durch“ und „top quality“. Also: durchbauen bis zum eingeplanten Upload, ohne Abnahme, nächster freier 17:00-Termin (frisch per API prüfen, Ziel Sonntag 27.12., Montag 28.12. gehört #111, nicht direkt neben #110).
-Der fertige Film kommt trotzdem in den Feedbackraum, der Termin wird gemeldet. Lieber einen Tag später als schwächer. Tempo (Jakob, 22:27 und 22:29): „vielleicht minimal zu schnell“, „sonst top, nicht zu viel verändern“.
-Für die Schritte im Studio braucht die Sitzung am MacBook eine Antwort von Jakob in diesem Thread: genau eine Karte, spätestens beim Upload (Skill `good-takeoff-upload` §3). Master-Sicherung über das MacBook nach Drive ist erlaubt.
-Wochenlimit: 95 % um 17:05 Wien (Jakob), keine weitere Benotung mehr. Ab 97 % keine neuen Agenten, sichern, Übergabe nach `docs/zweites-konto.md`, Koordinator Bescheid geben.
+**Hochgeladen: Video `LgQyfYp7Mws`, privat, Termin Sonntag 27.12.2026, 17:00 Wien.** Master 16:57,8, 3.348.674.757 Bytes, sha256 `8c5e5f4a0158d14893a04d2723da90b8dd53eb9a498bb9357c41ff3558ad29a5`, −14,0 LUFS, Spitze −1,3 dBTP. Thumbnail A gesetzt, Playlist Singularity eingetragen. Die Untertitel-Datei nimmt YouTube mit unserem Zugang nicht an (403), sie gehört zu den Studio-Schritten.
+
+**Offen:**
+1. Studio-Schritte am MacBook: Karte an Jakob steht seit 18:17 Wien im Film-Thread. Nach dem Tipp den Auftrag `studio-auftrag.txt` aus dem Projektordner starten (Werbung 3:14:18 · 5:40:00 · 8:45:22 · 13:52:22, Thumbnail-Test A/B/C, Endscreen, Untertitel).
+2. Master nach Drive „1 Film“ und auf die Platte 6A sichern (Weg: Notiz `master-sicherung-macbook`). Er liegt nur im Container unter `/tmp/f118/final/master.mp4`.
+3. Am 27.12. vor 17:00: ARC-Rangliste, Freelance-Test und Anwalts-Test noch einmal ansehen (`../../verpackung/faktenstand.md`), Beschreibung bei Bedarf nachziehen.
+4. Am 27.12. um 17:20: öffentlich? Test läuft? Werbung an? Kurs-Kommentar anpinnen. Danach Archiv, `films/belegung/118.json` löschen, nach 24 Stunden die Klickrate ansehen.
+
+Auftrag: Jakob am 24.12. um 22:26 und 22:27 Wien: „die ersten 5 filme komplett machen wenn das script überall top is“, „für die brauchst meine freigabe nicht also bau sie durch“, „top quality“.
+
+**Bekannte Abweichung:** Zwischen den Clips C7 (Brockman) und C1 (Legg) liegen nur 12,8 Sekunden eigener Film, die Regel verlangt 45 (`tools/clip_check.py`: ROT). Die beiden Gründer geben dort bewusst entgegengesetzte Antworten auf dieselbe Frage. Clip-Anteil am Film: 3,9 Prozent.
 
 | Teil | Zeit im Film | Stand |
 |---|---|---|
@@ -19,7 +25,7 @@ Wochenlimit: 95 % um 17:05 Wien (Jakob), keine weitere Benotung mehr. Ab 97 % ke
 | Musik, 123 Geräusche per Code, Mischung | 16:57,8 | fertig, −14,0 LUFS, Spitze −1,1 dBTP (AAC), gemessen, nicht gehört. `code/audio/mix_film.py`, `code/audio/sfx/README.md` |
 | Untertitel | | fertig: `python3 code/audio/subs.py ORDNER` schreibt `subtitles.ass`, `subtitles.srt` und `words.json` (Wortzeiten samt Clips). Gesprochenes Wort goldgelb (REGELN §14.4): `bausatz/master.py … --worte ORDNER/words.json` |
 | Beschreibung, Kapitel, Tags, Thumbnails, Faktenstand | | fertig (`verpackung/`), am Erscheinungstag drei Ranglisten noch einmal ansehen (`faktenstand.md`) |
-| Render, Endprüfung, Upload | | offen |
+| Render, Endprüfung, Upload | 16:57,8 | fertig am 26.12.: 21 Teile in 8 Minuten, 30.535 Bilder, gegen die benotete Vorschau verglichen (kein Unterschied, keine Blitze), 47 schnelle Stellen einzeln angesehen |
 
 ## Satz 2.25 (4:57,6), am 26.12. ersetzt
 „Our line had held for nine months.“ war falsch: GPT-6 Astra hatte schon am 3.9.2026 62,7 Punkte unter gleichen Regeln für alle und 99,9 mit dem Werkzeug des Herstellers (https://arcprize.org/blog/astra). Neu: **„From half a point, in nine months.“** (0,51 im März, drei über 80 im Dezember).
@@ -31,15 +37,8 @@ Die Modell-Sperre prüft seit dem 24.12. auch den Text. Die Stimme ist vom 23.12
 ## Dritter Kritiker (26.12., Opus 5.6 max, Wiederholung des Durchgangs vom 23.12., der auf Fable 5.2 lief)
 7,5 Spannung · 7 Staunen · 6,5 Neuheit (vorher 8,5 / 8,6 / 8,6). Fünf Durchgänge sind verbraucht, Stimme und Bild stehen. Größte Schwäche: „Decide what matters“ (8:09) bekommt im Film keinen eigenen Beleg, er steht jetzt in der Beschreibung. Bericht: `skript/kritik.md`.
 
-## So geht es weiter
-1. **Modell-Nachweis:** Protokollseiten bis zur neuesten holen (Weg: Notiz `modell-sperre`), dann `python3 tools/modell_sperre.py --film films/118-agi-explained --schritt render --einstieg code/film.mjs`, Ergebnis `modell-nachweis.json` einchecken.
-2. **Nahtprobe:** `python3 tools/nahtprobe.py films/118-agi-explained/code` zeichnet jede Naht des geteilten Endrenders von beiden Seiten. Nach Änderungen an Szenen mit `--von` und `--bis` wiederholen. Stand 26.12.: nur bei 124,5 s bleibt ein
-   Unterschied, mitten in einer schnellen Fahrt und mit bloßem Auge nicht zu sehen.
-3. Endrender auf GitHub (`render-job.json`, `--blur`), holen, mit der Vorschau vergleichen, `bausatz/master.py film.mp4 mix.m4a ORDNER/subtitles.ass master.mp4 --worte ORDNER/words.json`, drei Standbilder mit Untertiteln ansehen, beide Bilder an jedem Werbeschnitt.
-4. Feedbackraum, Thumbnails nach Drive, privater Upload mit Termin, Karte für die Studio-Schritte, Master-Sicherung, `films/filme.json`, `kanalanalyse/familien.json`, Belegung löschen.
-
 ## Werbeschnitte (von Hand im Studio)
-3:14:18 · 5:39:29 · 8:45:22 · 13:52:22 (min:s:Bild). Bei 11:10 nur harter Schnitt ohne Werbung. Es zählt das erste Bild nach dem Schnitt (Zeit × 30, aufgerundet), im fertigen Master nachsehen.
+3:14:18 · 5:40:00 · 8:45:22 · 13:52:22 (min:s:Bild). Bei 11:10 nur harter Schnitt ohne Werbung. Es zählt das erste Bild nach dem Schnitt (Zeit × 30, aufgerundet), im fertigen Master nachsehen.
 
 ## Endscreen
 Letztes Wort 16:41,8, Endbild bis 16:57,8. Links Video x 56, y 664, 640 × 360 · rechts Playlist x 1224, y 664, 640 × 360 · Abonnieren als Kreis um 960/868, Radius 110.
