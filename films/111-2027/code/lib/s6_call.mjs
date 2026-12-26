@@ -33,9 +33,9 @@ function ringEye(see) {
 }
 const middleOf = (side) => [side * TWO.apart * RINGS.size, RINGS.at[1], 0];
 
-/** From the grass up over the roof, then over to the paper */
-const LOW = { at: [1.5, 0.9, -22], pitch: 0.252 };
-const DOLLY = 0.35; // so far we come closer while you call
+/** Through the grass towards you, up over the roof, then over to the paper */
+const LOW = { at: [1.5, 0.9, -23.35], pitch: 0.252 };
+const DOLLY = 1.7; // so far we come closer until you have called
 function camera(t, p) {
   const drift = glide(t, [[p.start - 1, 0], [p.done, 1]]);
   const up = smooth(p.done + 0.02, p.careful + 0.12, t);
@@ -79,15 +79,16 @@ function caller(c, see, t, p) {
     fullArm(q, CAST.you, on([-10, -756]), on(near), { pose: mixPose(POSE.relaxed, POSE.bowl, calls), side: 'right', yaw: mix(110, 168, calls), pitch: 0.6, roll: mix(176 - 26 * swing, 34, calls) }, { elbow: on([mix(-4, 84, calls) + 50 * swing, mix(-612, -640, calls)]), ...light });
   });
 }
-/** Grass and flowers right before the lens */
+/** Grass and flowers right before the lens, they part before us as we come closer */
 function meadow(c, see) {
   const low = (see.at[1] - LOW.at[1]) * 900;
   if (low > 420) return;
+  const part = 1 + 0.42 * Math.min(1, Math.max(0, (see.at[2] - LOW.at[2]) / DOLLY));
   const random = prng(93);
   for (let i = 0; i < 74; i++) {
-    const x = mix(-60, W + 60, i / 73) + 30 * (random() - 0.5);
+    const x = W / 2 + (mix(-60, W + 60, i / 73) + 30 * (random() - 0.5) - W / 2) * part;
     const middle = Math.exp(-(((x - 1080) / 420) ** 2));
-    const [high, bend, wide, flower] = [(80 + 150 * random()) * (1 - 0.62 * middle), 90 * (random() - 0.5), 5 + 6 * random(), random()];
+    const [high, bend, wide, flower] = [(80 + 150 * random()) * (1 - 0.62 * middle) * part, 90 * (random() - 0.5), (5 + 6 * random()) * part, random()];
     const y = H + 30 + low;
     const tip = [x + bend + 6 * Math.sin(1.1 * see.time + i), y - high - 20];
     form(c, limb([[x, y], [x + 0.3 * bend, y - 0.5 * high], tip], [wide, 0.7 * wide, 1], 14), '#0c0c33', sh(x + 14, 0, x - 2, 0, '#3f5fae', 0.55));
@@ -97,7 +98,7 @@ function meadow(c, see) {
 
 // ── the call ──
 const CALL = 'WHAT ARE YOU WAITING FOR?';
-const CURVE = [[466, 566], [560, 518], [690, 508], [870, 528], [1070, 549], [1270, 538], [1450, 474], [1604, 360], [1722, 226], [1794, 116]];
+const CURVE = [[452, 574], [548, 530], [684, 526], [868, 553], [1070, 580], [1276, 570], [1462, 500], [1614, 378], [1728, 236], [1796, 122]]; // out of your hands, under the ring of the permit, up into the sky
 const GROWS = 2.7; // the last letter is so many times as large as the first one
 const smoothLine = (points) => { // the points are only the bends of the way
   const out = [];
