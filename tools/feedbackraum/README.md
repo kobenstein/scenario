@@ -5,6 +5,7 @@ Artefakt „Feedbackraum · The Good Takeoff“: https://claude.ai/artifact/GELx
 ## Material einstellen (jeder Film-Thread, an jedem Stopp)
 1. Satz-Zeiten (Hörfassung oder Film): `python3 -I woerter.py <datei> w.json` (faster-whisper base.en), bei vorhandenem Skript `python3 -I skript_abgleich.py skript.md w.json a.json` (Sätze im Wortlaut des Skripts).
 2. `python3 -I feedback_room.py media <datei> --kind audio|video|thumb --film fNN --v N [--variant A|B|C] [--words a.json] [--note "…"] --out /home/user/frmedia > m.json` (Ausgabe unter /home/user, nicht /tmp).
+   **Platz:** Der Raum fasst 1 GB und war am 26.12.2026 voll. Vor einem ganzen Film `list_assets` mit `limit: 1` aufrufen und `usage` lesen. Ein Film braucht so 180 bis 240 MB, mit `--mb 90` nur 90 MB (zwei Durchgänge, 720p, rund 10 Minuten). Löschen nur eigenes Material, auf das kein `media`-Eintrag mehr zeigt. Alte Fassungen anderer Filme nur mit Jakobs Okay.
 3. Dateien aus `files` per `upload_asset` (slug oben) hochladen; im `doc` jede `parts[].file` durch `{url: "/_blob/<id>", bytes}` ersetzen, `poster` ebenso.
 4. `db_write` / `db_write_files`: `media/fNN-<kind><variant>-vN` = doc; `films/fNN` mergen: `no`, `title`, `stage` (stop1–stop4, live), `step` (1–11), `stepAt`, `updated`, `note`, `thread` (eigene Thread-id), `wait: "jakob"`, `need` (idea, title, script, thumbs, film). Antwortet Jakob, Schritt aus `need` nehmen; nichts offen → `wait`/`need` löschen.
 

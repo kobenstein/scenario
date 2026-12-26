@@ -36,6 +36,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -58,6 +59,22 @@ def probe(path):
     d = json.loads(out)
     v = next((s for s in d["streams"] if s["codec_type"] == "video"), {})
     return float(d["format"].get("duration") or 0), v.get("width"), v.get("height")
+
+
+def encode_video(src, out, mb=None):
+    """720p preview: CRF 26, or two passes that land on `mb` megabytes (grain slightly smoothed, it eats the bits)."""
+    x264 = ["-c:v", "libx264", "-tune", "animation", "-pix_fmt", "yuv420p"]
+    sound = ["-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart"]
+    if not mb:
+        return ff("-i", src, "-vf", "scale=-2:720", *x264, "-preset", "slow", "-crf", "26", *sound, out)
+    kbps = int(mb * 8000 / probe(src)[0]) - 104  # sound and container
+    if kbps < 300:
+        sys.exit(f"--mb {mb} leaves only {kbps} kbit/s for the picture, take at least 300")
+    with tempfile.TemporaryDirectory() as tmp:
+        two = ["-i", src, "-vf", "scale=-2:720:flags=lanczos,hqdn3d=1.2:1:4:4", *x264, "-preset", "medium",
+               "-b:v", f"{kbps}k", "-fps_mode", "vfr", *sound[:4], "-passlogfile", os.path.join(tmp, "pass")]
+        ff(*two, "-pass", "1", "-f", "null", os.devnull)  # with sound: both passes must see the same frames
+        ff(*two, "-pass", "2", *sound[4:], out)
 
 
 def split(path):
@@ -100,8 +117,7 @@ def media(a):
     poster = None
     if a.kind == "video":
         out = os.path.join(a.out, stem + ".mp4")
-        ff("-i", a.src, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-tune", "animation",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", out)
+        encode_video(a.src, out, a.mb)
         dur, w, h = probe(out)
         poster = os.path.join(a.out, stem + "-poster.jpg")
         ff("-ss", f"{min(1.0, dur / 10):.2f}", "-i", out, "-frames:v", "1", "-q:v", "4", poster)
@@ -493,6 +509,7 @@ def main():
     m.add_argument("--variant", choices=["A", "B", "C", "D"])
     m.add_argument("--note")
     m.add_argument("--words", help="word times for the script area (video and audio)")
+    m.add_argument("--mb", type=float, help="video: target size in MB when the room is nearly full")
     m.add_argument("--out", required=True)
     f = sub.add_parser("feed")
     f.add_argument("--film", required=True)
