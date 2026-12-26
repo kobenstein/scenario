@@ -129,9 +129,9 @@ function hands(t, p) {
   const stir = [Math.cos(5.2 * t), Math.sin(5.2 * t)];
   const leaves = p.tea + 0.02; // he lets go of the spoon and takes the popsicles out of the box beside him
   const offer = [POT.x - 54, 630];
-  const near = glide(t, [[leaves, [POT.x + 16, 624]], [leaves + 0.5, [POT.x + 76, 924]], [p.pops - 0.36, [POT.x + 86, 930]], [p.pops + 0.2, offer], [p.machine - 0.36, offer], [p.machine + 0.56, HELD.fist]]);
+  const near = glide(t, [[leaves, [POT.x + 16, 624]], [leaves + 0.5, [POT.x + 96, 1096]], [p.pops - 0.4, [POT.x + 100, 1100]], [p.pops + 0.2, offer], [p.machine - 0.36, offer], [p.machine + 0.56, HELD.fist]]); // below the edge of the picture they come into his fist
   const busy = 1 - s2(lin(leaves - 0.25, leaves, t));
-  const cup = glide(t, [[p.toy - 0.2, [1836, 470]], [p.tea - 0.34, [1842, 456]], [p.tea + 0.12, [1808, 336]], [p.pops - 0.34, [1810, 340]], [p.pops + 0.12, [1890, 556]]]);
+  const cup = glide(t, [[p.toy - 0.2, [1836, 470]], [p.tea - 0.34, [1842, 456]], [p.tea + 0.12, [1808, 336]], [p.pops - 0.34, [1810, 340]], [p.pops + 0.12, [1890, 556]], [p.pops + 0.62, [2030, 690]]]);
   return {
     near: [near[0] + 9 * busy * stir[0], near[1] + 3 * busy * stir[1]],
     offer,
@@ -188,7 +188,7 @@ function man(c, t, p, now) {
   leg(c, [-262, -338], [-262, -54], true);
   sock(c, [-262, -54], true);
   stool(c);
-  if (t < p.pops + 0.26) { // the far arm with the cup: from then on it is behind his knees and the other arm
+  { // the far arm with the cup. After the tea it rests behind his knees, one still sees a little of its sleeve
     const cup = body(now.cup);
     const how = { pose: TEACUP, side: 'right', yaw: 120, pitch: 0.6, roll: mix(-78, -62, now.raised) };
     const tips = handAt(...cup, 118, how);
@@ -254,11 +254,12 @@ function machineOutside(ctx, t, p, [x, y, r]) {
 /** Letters painted on the wall, in px of the set. They are there from their word on */
 function onTheWall(ctx, t, cam, p) {
   const place = (x, y) => (s, v) => cam.on(DEEP.wall, [x + s, y - v]).slice(0, 2);
-  const line = (text, x, y, from, style, step = 0.035) => { if (t > from - 0.08) typeOn(ctx, place(x, y), text, { color: '#f8f0dc', rise: 0.26, ...style, there: (i) => s2(lin(from - 0.08 + step * i, from + 0.18 + step * i, t)) }); };
-  if (t < p.weekend) {
-    line('JACK CLARK', -812, 10, p.name, { size: 306, align: 'left' }, 0.028);
-    line('DECEMBER 2026', -800, 172, p.name + 0.34, { size: 92, font: 'sans', weight: 600, sp: 0.13, align: 'left', color: '#f2cf9c' }, 0.02);
-  }
+  const line = (text, x, y, from, style, step = 0.035, until = Infinity) => {
+    if (t > from - 0.08 && t < until + 0.7) typeOn(ctx, place(x, y), text, { color: '#f8f0dc', rise: 0.26, ...style, there: (i) => s2(lin(from - 0.08 + step * i, from + 0.18 + step * i, t)) * (1 - s2(lin(until + 0.02 * i, until + 0.2 + 0.02 * i, t))) });
+  };
+  // his name goes letter by letter when the camera leaves for the toy kitchen, before the edge of the picture cuts it
+  line('JACK CLARK', -812, 10, p.name, { size: 306, align: 'left' }, 0.028, p.spent - 0.42);
+  line('DECEMBER 2026', -800, 172, p.name + 0.34, { size: 92, font: 'sans', weight: 600, sp: 0.13, align: 'left', color: '#f2cf9c' }, 0.02, p.spent - 0.36);
   if (t > p.machine) {
     const [left, right] = [-90, 3290];
     line('6', left, -170, p.six, { size: 860, color: P.c0 }, 0);

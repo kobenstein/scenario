@@ -234,6 +234,8 @@ function countAt(t, p) {
   const n = clamp(Math.ceil((p.one - t) / BEAT) + 1, 1, COUNT);
   return { n, since: t - p.at(n), left: n > 1 ? p.at(n - 1) - t : p.midnight - t };
 }
+/** The light when a ring has hit the next one: there within three frames, then it goes down again */
+const flare = (since) => s2(lin(-0.02, 0.075, since)) * Math.exp(-6 * Math.max(0, since - 0.05));
 /** Where ring j hangs (1 = the lowest and widest). As many levels as the number says, the uppermost holds all that have fallen */
 function ringsAt(t, p) {
   const { n, since, left } = countAt(t, p);
@@ -243,7 +245,7 @@ function ringsAt(t, p) {
     const level = Math.min(i + 1, n);
     const later = 0.035 * (n - level);
     const push = begun && n < COUNT && since > later ? Math.exp(-(since - later) * 8) * Math.sin((since - later) * 25) : 0; // the blow goes down through all of them
-    return { j: i + 1, h: heightOf(level) - (level === n ? RINGS.step * falls : 0) - 2.7 * push * 0.82 ** (n - level), light: level === n && begun && n < COUNT ? Math.exp(-since * 6) : 0 };
+    return { j: i + 1, h: heightOf(level) - (level === n ? RINGS.step * falls : 0) - 2.7 * push * 0.82 ** (n - level), light: level === n && begun && n < COUNT ? flare(since) : 0 };
   });
 }
 /** joined 0..1 = how far all of them have opened into the outermost */
@@ -462,7 +464,7 @@ function momentAt(ctx, t, p) {
   };
   const comes = begun ? lin(-0.02, 0.07, since) : 0;
   const lights = [[n, comes * (1 - lin(0, 0.12, gone))], [n + 1, begun && n < COUNT ? 1 - comes : 0]].filter(([, a]) => a > 0); // which numbers stand in the windows, and how bright
-  return { gone, gold, n, since, begun, both, all: (picture) => both(picture, (made) => lay(ctx, made)), flash: begun && n < COUNT && gone < 0 ? Math.exp(-since * 6) : 0, lights, shine: Math.max(0, ...lights.map(([, a]) => a)) };
+  return { gone, gold, n, since, begun, both, all: (picture) => both(picture, (made) => lay(ctx, made)), flash: begun && n < COUNT && gone < 0 ? flare(since) : 0, lights, shine: Math.max(0, ...lights.map(([, a]) => a)) };
 }
 export function skyAtMidnight(ctx, t, p) {
   const { gone, all } = momentAt(ctx, t, p);

@@ -157,8 +157,9 @@ export function palm(ctx, t, s, { lying = true } = {}) {
   ctx.drawImage(openHand(), hx - 640, hy - 460);
   const all = light.reduce((sum, value) => sum + value, 0) / 3;
   if (all > 0) halo(ctx, hx + 30, hy - 90, 520, '#ffbe58', 0.35 * all, { flat: 0.5 });
-  const comes = (i) => p.smaller + 0.2 + 0.1 * i;
-  const u = lin(p.smaller - 0.04, p.smaller + 0.46, t);
+  const breaksAt = p.start + 0.41; // not before the way in is over, because until then the whole receiver is drawn on top
+  const comes = (i) => breaksAt + 0.16 + 0.1 * i;
+  const u = lin(breaksAt, breaksAt + 0.46, t);
   if (lying && u < 1) breaks(ctx, hx, hy, u);
   SPOTS.forEach(([dx, dy], i) => {
     const since = t - comes(i);

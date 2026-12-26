@@ -322,11 +322,12 @@ function desk(c, see, t, p) {
     form(q, (b) => b.roundRect(-262, -474, 526, 62, 22), '#3a2358', sh(290, 0, 60, 0, '#e09a5e', 0.8), sh(0, -404, 0, -450, '#150c30', 0.7));
   });
 }
-/** Grass right before the lens, dark */
+/** Grass right before the lens, dark. It comes up from below while we come down */
 function blades(c, tilt, t, night) {
-  if (night < 0.9 || tilt > 330) return;
+  const sunk = 350 * (1 - s2(lin(0.62, 1, night)));
+  if (sunk > 345 || tilt > 330) return;
   c.save();
-  c.translate(0, 1.2 * tilt);
+  c.translate(0, 1.2 * tilt + sunk);
   const random = prng(71);
   for (let i = 0; i < 64; i++) {
     const along = (i % 32) / 31;

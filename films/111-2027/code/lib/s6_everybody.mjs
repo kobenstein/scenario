@@ -256,7 +256,7 @@ function microphone(c, t, p) {
   c.translate(0, drop);
   const size = 1 + 0.06 * near + 0.012 * down;
   const [x, y] = [KEY.x, HEAD.bottom - HEAD.high * size];
-  halo(c, x, y, 660, '#5a54cc', 0.6, { grain: 0.5 });
+  halo(c, x, y, 660, '#5a54cc', 0.6 * s2(lin(0, 0.4, comes)), { grain: 0.5 }); // its light is above the edge before it is
   if (lit > 0) { halo(c, x, y, 620, '#ff9d45', 0.5 * lit, { grain: 0.5 }); halo(c, 960, 760, 1000, '#ff9d45', 0.55 * lit, { flat: 0.5, grain: 0.5 }); }
   // its neck, ring on ring, and the golden collar in which the head turns
   form(c, (q) => q.rect(x - 38, HEAD.bottom - 30, 76, 130), '#17154a', sh(x + 40, 0, x, 0, '#7f79d6', 0.75), sh(0, 690, 0, 560, '#ffab4e', 0.75 * lit));
@@ -307,7 +307,7 @@ function farGiant(c, t, p, y, a) {
   // seventeen letters in an arch over its wings, the middle one above its forehead
   const top = ARCH.top + y - FAR.y;
   typeOn(c, (x, v) => { const angle = x / ARCH.r; return [W / 2 + (ARCH.r + v) * Math.sin(angle), top + ARCH.r - (ARCH.r + v) * Math.cos(angle)]; }, WORD, {
-    size: ARCH.size, sp: 0.012, weight: 700, color: '#fff1c8', rise: 0.3, there: (i) => s2(lin(p.word - 0.1 + 0.05 * i, p.word + 0.12 + 0.05 * i, t)),
+    size: ARCH.size, sp: 0.012, weight: 700, color: '#fff1c8', rise: 0.3, there: (i) => s2(lin(p.word - 0.1 + 0.026 * i, p.word + 0.12 + 0.026 * i, t)), // complete half a second before the microphone comes
   });
   c.restore();
 }
