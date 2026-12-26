@@ -6,12 +6,13 @@ import { callPicture } from '../lib/s6_call.mjs';
 import { everybody } from '../lib/s6_everybody.mjs';
 import { father } from '../lib/s6_father.mjs';
 import { kitchen } from '../lib/s6_kitchen.mjs';
+import { midnight } from '../lib/s6_midnight.mjs';
 import { palm } from '../lib/s6_palm.mjs';
 import { pathPicture } from '../lib/s6_path.mjs';
 import { clarksHouseAndHand, stencil } from '../lib/s6_stencil.mjs';
 import { walk } from '../lib/s6_walk.mjs';
 import {
-  barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
+  barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
@@ -26,5 +27,6 @@ export default () => [
   { id: 'S.16', draw: awake, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: outOfTheWindow } }, // out through your window
   { id: 'S.17', draw: clarksHouseAndHand, out: { k: 'fn', lead: 0, dur: 1.36, fn: nightIsStencil } }, // the whole night is a stencil, and the light in the window is paint
   { id: 'S.18', draw: stencil, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: slatsAreLamps } }, // with S.19 and S.20: one ride along the fence. Its planks are the lamps of runway 27
-  { id: 'S.21', draw: walk },
+  { id: 'S.21', draw: walk, out: { k: 'fn', lead: 0.2, dur: 1.1, fn: pastDecember } }, // over the last hill to the harbour that stood behind December all the time
+  { id: 'S.22', draw: midnight }, // with S.23
 ];

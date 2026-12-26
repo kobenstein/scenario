@@ -9,10 +9,11 @@ import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
+import { FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
-import { falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan } from './s6_walk.mjs';
+import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
 
 // ── transforms as [a, b, c, d, e, f], like ctx.transform ──
 export const joined = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
@@ -249,6 +250,7 @@ export function slatsAreLamps(ctx, u, before, after, t, s) {
   const small = (j) => smooth(0.1 + 0.036 * j, 0.5 + 0.036 * j, u);
   fence(ctx, t, s, {
     gone: smooth(0.7, 0.99, u),
+    rail: 1 - s2(lin(0, 0.3, u)),
     lamps: () => {
       monthLamps(ctx, t, next, { a: (j) => s2(lin(0.86, 1, small(j))), lamps: false, shift: x + LAMPS.pan });
       for (let j = 0; j < LAMPS.count; j++) {
@@ -260,6 +262,44 @@ export function slatsAreLamps(ctx, u, before, after, t, s) {
     },
   });
   falling(ctx, t, s2(lin(0.7, 1, u)));
+}
+
+/** S.21 → S.22 · One flight: up over the lamp of December, past you and over the last hill, and there lies the harbour with its tree of rings. Its people rise into the picture while the year sinks out of it */
+export function pastDecember(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const p = midnightPlan(timesOf(s, 'S.22', 'S.24'));
+  const year = walkPlan(s);
+  const { size, x, y } = midnightCamera(t, p);
+  const lies = [size, 0, 0, size, x * (1 - size), y * (1 - size)];
+  const share = smooth(0, 1, u);
+  const now = between(FAR_AWAY, lies, share, [960, 470]);
+  const land = joined([1, 0, 0, 1, 0, 1250 * share ** 1.5], joined(now, reversed(FAR_AWAY)));
+  const k = Math.exp(Math.log(2.2) * share); // you and the lamps are closer to us than the land: they pass us on the left and go down
+  const [ax, ay] = through2([1, 0, 0, 1, -2400 * share ** 2, 1750 * share ** 1.3], [1812, 486]);
+  const near = [k, 0, 0, k, ax - 1812 * k, ay - 486 * k];
+  const sun = sunAt(t, year);
+  yearSky(ctx, t, year, [...through2(land, sun), sun[2] * sizeOf(land)]);
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0.08, 0.7, u));
+  under(ctx, lies, (c) => skyAtMidnight(c, t, p));
+  ctx.restore();
+  ctx.save();
+  ctx.imageSmoothingQuality = 'medium';
+  under(ctx, now, (c) => housesAtMidnight(c, t, p));
+  const shore = through2(now, [960, SHORE])[1];
+  form(ctx, (q) => q.rect(0, shore + 1, W, H), '#0a0e3a'); // the water goes on below its sheet as long as that is small
+  under(ctx, [lies[0], 0, 0, now[3], lies[4], now[5]], (c) => seaAtMidnight(c, t, p));
+  ctx.restore();
+  if (u < 0.9) under(ctx, land, (c) => yearLand(c, t, year, sun));
+  if (u > 0.4) under(ctx, joined([1, 0, 0, 1, 0, 640 * (1 - smooth(0.42, 1, u))], lies), (c) => quay(c, t, p));
+  if (u > 0.92) return;
+  under(ctx, near, (c) => {
+    you(c, t, year, sun);
+    monthLamps(c, t, s);
+    atTheEdge(c);
+    falling(c, t, 1 - s2(lin(0, 0.4, u)));
+  });
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

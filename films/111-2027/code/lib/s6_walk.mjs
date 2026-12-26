@@ -2,6 +2,7 @@
 import { art, blob, circlePts, clamp, form, H, halo, limb, lin, mix, orb, personS, prng, rgba, s2, sh, type, W } from '../../../../bausatz/index.mjs';
 import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
+import { cityFarAway } from './s6_midnight.mjs';
 import { inSteps } from './s6_teile.mjs';
 import { bareTree, crown, firTree } from './trees.mjs';
 
@@ -56,8 +57,10 @@ const HILLS = [ // middle, half width, top, base, light, dark
   [800, 330, 456, '#2f7a68', '#a8e0a0', '#173f52'],
   [1440, 280, 466, '#a35a34', '#ffc46e', '#43254a'],
   [1910, 260, 450, '#a29fd8', '#f6e6f0', '#454291'],
+  [2230, 300, 468, '#8f8ccc', '#e6dcf0', '#3d3a86'],
 ];
-const land = () => art('the land of the year', W, H, (c) => {
+const BEYOND = 420; // so far the land goes on to the right of the picture, for the flight to the harbour
+const land = () => art('the land of the year', W + BEYOND, H, (c) => {
   for (const [x, wide, top, base, light, dark] of HILLS) form(c, (q) => q.ellipse(x, FAR + 30, wide, FAR + 30 - top, 0, Math.PI, 0), base, sh(x - 0.2 * wide, top - 20, x, top + 90, light, 0.7), sh(0, FAR + 20, 0, top + 60, dark, 0.95));
   const random = prng(2101);
   // rows of corn on the golden hill, patches of old snow on the second one
@@ -78,22 +81,12 @@ const land = () => art('the land of the year', W, H, (c) => {
   crown(c, 1456, 388, 98, 80, ['#6b2b3c', '#ad5030', '#e58a34', '#ffc35c', '#fff0b0'], { seed: 11, count: 900, size: 7 });
   bareTree(c, 1662, 550, 280, { seed: 14, colour: '#3a2348', lit: '#c98a80', levels: 5 });
   for (let i = 0; i < 34; i++) { const [angle, out] = [Math.PI + Math.PI * random(), 0.4 + 0.6 * random()]; form(c, circlePts(1662 + 118 * out * Math.cos(angle), 440 + 124 * out * Math.sin(angle), 3 + 2 * random(), 8), rgba(['#d97a34', '#f0a848'][i % 2], 0.9)); }
-  firTree(c, 1836, 560, 240, { seed: 2, tone: '#1c3a5c', lit: '#8fc0d6', snowy: 1 });
+  firTree(c, 1893, 560, 206, { seed: 2, tone: '#1c3a5c', lit: '#8fc0d6', snowy: 1 });
   // the runway
-  form(c, (q) => q.rect(0, FAR, W, ROW.y + 4 - FAR), '#34306e', sh(0, FAR - 6, 0, FAR + 150, '#5b4c8e', 0.7), sh(0, ROW.y + 10, 0, FAR + 130, '#1d1a4c', 0.85));
-  form(c, (q) => q.rect(0, FAR + 10, W, 5), rgba('#efe6f4', 0.75));
-  form(c, (q) => q.rect(0, ROW.y - 16, W, 9), rgba('#f3ead8', 0.85));
-  for (let i = -1; i < 9; i++) form(c, [[58 + 240 * i, 676], [184 + 240 * i, 676], [176 + 240 * i, 688], [48 + 240 * i, 688]].map(([x, y]) => [x, y, 1]), rgba('#efe6f4', 0.8));
-}, 1);
-const townAt = [[1556, 40, 74], [1592, 30, 116], [1618, 44, 88], [1668, 34, 142], [1698, 26, 176], [1730, 46, 108], [1772, 38, 150], [1806, 30, 210], [1842, 48, 124], [1886, 44, 92]];
-/** Far behind December the town, and its windows go on. on 0..1 */
-const town = (on) => art(`the town behind December ${on}`, 440, 300, (c) => {
-  c.translate(-1520, -230);
-  const random = prng(2131);
-  for (const [x, wide, high] of townAt) {
-    form(c, (q) => { q.rect(x, HORIZON - high, wide, high + 60); if (wide < 32) q.rect(x + wide / 2 - 1.5, HORIZON - high - 26, 3, 28); }, '#231f5c', sh(x - 6, 0, x + wide, 0, '#6a4a86', 0.6));
-    for (let y = HORIZON - high + 10; y < HORIZON - 8; y += 13) for (let wx = x + 7; wx < x + wide - 6; wx += 9) { const lit = random() < 0.5; if (lit && on) form(c, (q) => q.rect(wx, y, 4.5, 6.5), random() < 0.2 ? '#bdeaff' : '#ffd98c'); }
-  }
+  form(c, (q) => q.rect(0, FAR, W + BEYOND, ROW.y + 4 - FAR), '#34306e', sh(0, FAR - 6, 0, FAR + 150, '#5b4c8e', 0.7), sh(0, ROW.y + 10, 0, FAR + 130, '#1d1a4c', 0.85));
+  form(c, (q) => q.rect(0, FAR + 10, W + BEYOND, 5), rgba('#efe6f4', 0.75));
+  form(c, (q) => q.rect(0, ROW.y - 16, W + BEYOND, 9), rgba('#f3ead8', 0.85));
+  for (let i = -1; i < 10; i++) form(c, [[58 + 240 * i, 676], [184 + 240 * i, 676], [176 + 240 * i, 688], [48 + 240 * i, 688]].map(([x, y]) => [x, y, 1]), rgba('#efe6f4', 0.8));
 }, 1);
 
 // ── close to us: what grows at the edge of the runway ──
@@ -109,10 +102,10 @@ function flower(c, x, y, r, petals, base, light, heart, turn = 0) { // everythin
 }
 const GREEN = '#256a58';
 const BEFORE = 170; // so far it goes on to the left of the picture, for the ride that comes along the fence
-const near = () => art('what grows at the runway', W + BEFORE, 300, (c) => {
+const near = () => art('what grows at the runway', W + BEFORE + 240, 300, (c) => {
   c.translate(BEFORE, -(H - 300));
   const random = prng(2141);
-  form(c, (q) => q.rect(-BEFORE, ROW.y + 4, W + BEFORE, 300), '#2a4a5c', sh(0, H, 0, 900, '#141a48', 0.9));
+  form(c, (q) => q.rect(-BEFORE, ROW.y + 4, W + BEFORE + 240, 300), '#2a4a5c', sh(0, H, 0, 900, '#141a48', 0.9));
   const grass = (x0, x1, count, high, tones) => { for (let i = 0; i < count; i++) blade(c, mix(x0, x1, random()), H + 20, high * (0.6 + 0.6 * random()), 60 * (random() - 0.5), tones[i % tones.length], 5 + 4 * random()); };
   // the ground, from season to season
   mound(c, 1380, 1620, 884, '#8a4b34', '#f0a65a', '#3a2040');
@@ -120,7 +113,7 @@ const near = () => art('what grows at the runway', W + BEFORE, 300, (c) => {
   mound(c, 730, 1130, 884, '#2f7a56', '#a4dc86', '#143c44');
   mound(c, 420, 770, 886, '#3b7460', '#a9d49a', '#1b3a50');
   mound(c, 1580, 1800, 888, '#5b3b56', '#b8848c', '#2a1c44');
-  mound(c, 1740, 2010, 872, '#aeb0e4', '#fff8f4', '#4c4a9a');
+  mound(c, 1740, 2240, 872, '#aeb0e4', '#fff8f4', '#4c4a9a');
   mound(c, -420, 470, 870, '#aeb0e4', '#fff8f4', '#4c4a9a');
   // February: snowdrops look out of the snow
   for (const [x, y, high] of [[330, 1010, 96], [372, 1030, 118], [410, 1016, 88], [450, 1040, 110]]) {
@@ -199,19 +192,28 @@ export function lampLit(j, t, p) {
   return s2(lin(b, b + 0.16, t));
 }
 
-/** Everything behind the near row of lamps. sun = [x, y, r] when it is still somewhere else */
-export function walkBehind(ctx, t, s, { sun = null } = {}) {
-  const p = walkPlan(s);
+/** The sky over the year with its sun at [x, y, r] */
+export function yearSky(ctx, t, p, [x, y, r]) {
   const dark = nightAt(t, p);
   ctx.drawImage(evening(), 0, 0);
   if (dark > 0) { ctx.save(); ctx.globalAlpha *= dark; ctx.drawImage(night(), 0, 0); ctx.restore(); }
-  const [x, y, r] = sun ?? sunAt(t, p);
   halo(ctx, x, y, 4.2 * r, '#ff9a4c', 0.62 * (1 - 0.5 * dark), { grain: 0.6 });
   form(ctx, circlePts(x, y, r, 90), '#f5bd42', orb(x - 0.36 * r, y - 0.42 * r, 1.25 * r, '#fff1ba', 0.95), sh(x + r, y + 1.05 * r, x - 0.1 * r, y - 0.2 * r, '#d17a24', 0.8));
-  ctx.drawImage(town(0), 1520, 230);
-  if (dark > 0) { ctx.save(); ctx.globalAlpha *= s2(lin(0.2, 0.9, dark)); ctx.drawImage(town(1), 1520, 230); ctx.restore(); }
+}
+/** Everything behind the near row of lamps. sun = [x, y, r] when it is still somewhere else */
+export function walkBehind(ctx, t, s, { sun = null } = {}) {
+  const p = walkPlan(s);
+  const light = sun ?? sunAt(t, p);
+  yearSky(ctx, t, p, light);
+  cityFarAway(ctx, s2(lin(0.2, 0.9, nightAt(t, p))));
+  yearLand(ctx, t, p, light);
+  you(ctx, t, p, light);
+}
+/** The hills with their trees and the runway */
+export function yearLand(ctx, t, p, [x]) {
+  const dark = nightAt(t, p);
   ctx.drawImage(land(), 0, 0);
-  if (dark > 0) form(ctx, (q) => q.rect(0, HORIZON - 260, W, H), rgba('#0b0c38', 0), sh(0, H + 200, 0, HORIZON - 100, '#0b0c38', 0.75 * dark, 1.4));
+  if (dark > 0) form(ctx, (q) => q.rect(0, HORIZON - 260, W + BEYOND, H), rgba('#0b0c38', 0), sh(0, H + 200, 0, HORIZON - 100, '#0b0c38', 0.75 * dark, 1.4));
   // the sun on the asphalt
   halo(ctx, x, FAR + 120, 420, '#ff9a4c', 0.5 * (1 - dark), { flat: 0.3, grain: 0.7 });
   for (let j = 0; j < 12; j++) { // the row on the other side belongs to the machines and never goes out
@@ -219,9 +221,8 @@ export function walkBehind(ctx, t, s, { sun = null } = {}) {
     halo(ctx, lx, FAR - 6, 34, '#37bde0', 0.8, { grain: 0.3 });
     form(ctx, circlePts(lx, FAR - 7, 5, 14), '#ecfcff');
   }
-  you(ctx, t, p, [x, y]);
 }
-function you(ctx, t, p, [sunX, sunY]) {
+export function you(ctx, t, p, [sunX, sunY]) {
   const x = youAt(t, p);
   const { h, y } = YOU;
   const still = smooth(p.there - 0.5, p.there + 0.02, t);

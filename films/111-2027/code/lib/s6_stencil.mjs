@@ -327,15 +327,16 @@ function wetWord(ctx, t, p, shares, x, y) {
 }
 /** The note: where its middle is on the fence */
 export const NOTE = { x: 1922, y: 668, size: 0.98, tilt: 0.045 };
-/** The whole fence at its place in the ride. gone 0..1 = its last plank has sunk into the snow, with which the year begins · lamps() draws what stands behind the fence in the same row */
-export function fence(ctx, t, s, { gone = 0, lamps = null } = {}) {
+/** The whole fence at its place in the ride. gone 0..1 = its last plank has sunk into the snow, with which the year begins · lamps() draws what stands behind the fence in the same row · rail 1..0 = the bars go back to that last plank */
+export function fence(ctx, t, s, { gone = 0, lamps = null, rail = 1 } = {}) {
   const p = stencilPlan(s);
   const [x, y] = rideAt(t, p).near;
   const last = LAMPS.from - 1;
   const seen = (i) => i * PITCH + x > -190 && i * PITCH + x < W + 30;
-  bars(ctx, -20, Math.min(W + 20, (last + 1 - gone) * PITCH + x - 18), y);
+  bars(ctx, -20, Math.min(W + 20, mix((last + 1 - gone) * PITCH + x - 18, W + 20, rail)), y);
   if (seen(last)) plank(ctx, last, last * PITCH + x, y + 560 * gone);
   if (lamps) lamps();
+  else for (let i = last + 1; seen(i); i++) slat(ctx, i, i * PITCH + 61 + x, 0, [0, 0]);
   atTheEdge(ctx, x + LAMPS.pan);
   for (let i = 0; i < last; i++) if (seen(i)) plank(ctx, i, i * PITCH + x, y);
   const { shares } = writing(t, p.write);
