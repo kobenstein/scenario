@@ -373,7 +373,7 @@ export const strokeIsAPipe = {
     ctx.restore();
     const open = clamp((u - 0.34) / 0.66);
     const r = 1500 * open ** 1.7;
-    if (r > 0.5) grownFrom(ctx, 'the pipe of his father', (c) => siteWorld(c, t, own, { pose }), roundLine(see(along(pose, 0)), see(along(pose, long)), r, Math.min(2 * r, 0.3 * r + 60)));
+    if (r > 0.5) grownFrom(ctx, 'the pipe of his father', (c) => siteWorld(c, t, own, { pose }), roundLine(see(along(pose, 0)), see(along(pose, long)), r, Math.min(2 * r, 0.08 * r + 40)));
     return undefined;
   },
 };
