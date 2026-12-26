@@ -4,7 +4,7 @@ import { art, clamp, form, glide, H, halo, lin, mix, mixHex, P, personF, prng, r
 import { eye } from './eye.mjs';
 import { timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
-import { crossing, crossingPlan, LOW, SUN_AT, tarmac } from './s4_crossing.mjs';
+import { crossing, crossingPlan, LOW, SUN_AT, tarmac, yourShadow } from './s4_crossing.mjs';
 import { DAWN, garden, HIGH, layFlat, SUNRISE } from './s4_garden.mjs';
 import { type } from './s3_teile.mjs';
 import { snapshot } from './s4_tiles.mjs';
@@ -20,7 +20,7 @@ export function risePlan(s) {
 export function riseCamera(t, p) {
   const at = (height, far, cy, f, x = 0, z = 0) => [Math.log(height), Math.log(far), cy, f, x, z];
   const [height, far, cy, f, x, z] = glide(t, [
-    [p.back, at(1.737, 3.35, 470, 1100)],
+    [p.back, at(1.737, 3.7, 470, 1100)],
     [p.up - 0.1, at(1.8, 5.2, 470, 1100)],
     [p.up + 0.22, at(4.3, 6.5, 262, 1080, -0.05)], // over the front hedge of the O; your feet stay in the picture
     [p.slow + 0.1, at(37, 33.8, -346, 900, -2)],
@@ -87,13 +87,17 @@ function flowers(ctx, see, t, p) {
     ctx.restore();
   });
 }
-/** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it. glow, ground 0..1 = the soft light round you, the shadow under your feet */
+/** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it. glow, ground 0..1 = the soft light round you, the shadow on the ground */
 export function youInTheO(ctx, see, t, p, glow = 1, ground = 1) {
   const [x, y, k] = see([0, 0, 0]);
   const day = s2(lin(p.sun + 0.2, p.sun + 1.6, t));
   const up = s2(lin(p.sun, p.sun + 0.7, t));
   const small = s2(lin(96, 40, k)); // from far away a soft light keeps you in sight
-  if (small < 1) form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.08 * k, 0, 0, 7), rgba('#0a0b33', 0.7 * (1 - small) * ground));
+  const dark = (1 - small) * ground;
+  if (dark > 0) {
+    yourShadow(ctx, see, [0, 0], { colour: '#0a0b33', a: mix(0.42, 0.75, day) * dark });
+    halo(ctx, x, y + 0.012 * k, 0.5 * k, '#0a0b33', 0.95 * dark, { flat: 0.2, op: 'source-over', grain: 0.4 });
+  }
   if (small * glow > 0) halo(ctx, x, y - 0.9 * k, 3.2 * k, P.g1, small * glow * (0.35 + 0.3 * day), { grain: 0.2 });
   personF(ctx, x, y, TALL * k * mix(1, 1.25, lin(100, 34, k)), { t, back: 1, look: CAST.you, arms: 'down', nod: mix(-0.38, 0.8, up), l: 0.3 + 0.5 * day, r: 0.35 + 0.65 * day, shade: 0.65 });
 }
@@ -199,7 +203,7 @@ export const overgrown = {
         c.quadraticCurveTo(x + dx * 0.5 + dy * 0.34, y + dy * 0.5 - dx * 0.34, x, y);
       }, mixHex(tones[Math.floor(tone * 4.99)], tones[1], 0.6 * (1 - up)));
     }
-    youInTheO(ctx, riseCamera(t, p), t, p, 1, s2(lin(0.05, 0.4, u))); // you stand at the same place in both pictures, so from the first frame on it is this one. The shadow under your feet is there already
+    youInTheO(ctx, riseCamera(t, p), t, p, 1, 0); // you stand at the same place in both pictures, so from the first frame on it is this one, in front of the leaves. Each of the two pictures has its own shadow under your feet
     return undefined;
   },
 };

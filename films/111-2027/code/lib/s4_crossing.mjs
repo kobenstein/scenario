@@ -202,12 +202,14 @@ function family(ctx, see, t, p) {
 
 // ── you ──
 const PROFILE = [[0, 0.05], [0.5, 0.08], [0.52, 0.15], [0.95, 0.17], [1.38, 0.18], [1.46, 0.08], [1.52, 0.07], [1.62, 0.11], [1.72, 0.07], [1.75, 0.02]];
+/** Your long shadow in the low sun, at = [x, z] of your feet, look = { colour, a }. In the garden it falls the same way */
+export const yourShadow = (ctx, see, at, look) => groundShadowOf(ctx, see, at, PROFILE, SHADOW, look);
 export function youCross(ctx, see, t, p) {
   const speed = 0.42;
   const gone = turned(t, [[p.walk, 0], [p.walk + 0.35, speed]]);
   const spot = [gone * AWAY_X, gone * AWAY_Z];
   const [x, y, k] = see([spot[0], 0, spot[1]]);
-  groundShadowOf(ctx, see, spot, PROFILE, SHADOW, { a: 0.75 });
+  yourShadow(ctx, see, spot, { a: 0.75 });
   const h = TALL * k;
   const turning = s2(lin(p.turn, p.turn + 0.45, t)); // from your back to your side
   if (turning < 1) {

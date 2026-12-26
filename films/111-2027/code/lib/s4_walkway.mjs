@@ -44,7 +44,7 @@ export function yourWay(t, p) {
 export function walkwayCamera(t, p) {
   const { z } = yourWay(t, p);
   const tilt = 1 - smooth(p.start + 0.02, p.start + 1.02, t);
-  const near = mix(4.5, 3.35, s2(lin(p.start + 0.6, p.stop + 0.2, t)));
+  const near = mix(4.5, 3.7, s2(lin(p.start + 0.6, p.stop + 0.2, t)));
   if (t > p.rise.back) return riseCamera(t, p.rise);
   return eye({ at: [0, mix(1.737, 2.72, tilt), z - near], pitch: 1.3 * tilt, f: 1100, cy: 470, near: 0.05 });
 }
@@ -270,7 +270,7 @@ function youOnFoot(ctx, see, t, p) {
   const turn = -0.42 * after + 0.3 * s2(lin(p.stop - 0.2, p.stop + 0.3, t)) * (1 - shut);
   const pose = { t, back: 1, away: 1 - 0.4 * Math.abs(turn), look: CAST.you, arms: 'down', ph: gone / (STRIDE * TALL), amp, turn, nod: -0.32 + 0.3 * after + 0.3 * s2(lin(p.stop - 0.1, p.stop + 0.3, t)) - 0.36 * shut, wind: Math.min(1, wind) * 0.9, lean: 9 * wind - 4 * Math.sin(Math.PI * shut), l: 0.3 + 0.45 * light, r: 0.35 + 0.6 * light, shade: 0.65 + 0.05 * light };
   longShadow(ctx, [x, y], [x - 0.05 * k, y + 1.1 * k], h, (c, look) => personF(c, 0, 0, 1000, { ...pose, look }), { colour: '#0a0732', a: 0.62 * light, wide: 1.06 });
-  form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.07 * k, 0, 0, 7), rgba('#080528', 0.75));
+  halo(ctx, x, y + 0.012 * k, 0.5 * k, '#080528', 0.95, { flat: 0.2, op: 'source-over', grain: 0.4 });
   personF(ctx, x, y, h, pose);
 }
 

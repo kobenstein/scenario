@@ -4,7 +4,7 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { eye, place } from './eye.mjs';
 import { plane } from './plane.mjs';
-import { ages, agesPlan, airOf, pole } from './s4_ages.mjs';
+import { ages, agesPlan, airOf, pole, ROCK } from './s4_ages.mjs';
 import { fromBehind } from './s4_folk.mjs';
 import { COVER, folder, laid, STUFFED } from './s4_folder.mjs';
 
@@ -120,13 +120,15 @@ export function waitingForUs(ctx, t, s) {
 /** The same evening later on, with the second plane alone: what is left of it in the hole of the wall (4.17). s = the times of 4.14 */
 export const eveningThatWaits = (ctx, t, s) => queue(ctx, t, 0, queuePlan(s), { only: [1], people: false });
 
+/** A place in the middle of the rock by the sea, and so close to it that nothing else is in the picture */
+const INSIDE = { x: 372, y: 900, zoom: 3.1 };
 /** One of the circling folders comes so close that it is a wall, and the wall is the rock by the sea */
 export const folderIsRock = {
   k: 'fn', lead: 0.46, dur: 1.46,
   fn(ctx, u, before, after) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const [ROCK, FULL, OPEN] = [0.438, 0.5, 0.58]; // from here the grain of the rock shows … here the folder covers everything … and here only the rock is left
+    const [CRACKS, FULL, OPEN] = [0.438, 0.5, 0.58]; // from here the cracks of the rock show … here the folder covers everything … and here only the rock is left
     if (u < OPEN) {
       if (u < FULL) before(ctx);
       const near = lin(0, FULL, u);
@@ -141,16 +143,22 @@ export const folderIsRock = {
       const wall = laid(at, ahead, [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], SIZE);
       folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.1, 0.9, near)), thick: STUFFED, write: () => {} });
       const { long, wide, thick } = COVER;
-      const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));
-      form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.2, 1, near)))); // slowly it turns away from the light and takes on the colour of the rock
+      const cover = u < FULL ? [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r]))) : [[-40, -40], [W + 40, -40], [W + 40, H + 40], [-40, H + 40]];
+      const share = s2(lin(0.2, 1, near)); // slowly it turns away from the light and takes on the colour of the rock, with the same shade and grain
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(INSIDE.zoom, INSIDE.zoom);
+      ctx.translate(-INSIDE.x, -INSIDE.y);
+      form(ctx, cover.map(([px, py]) => [INSIDE.x + (px - W / 2) / INSIDE.zoom, INSIDE.y + (py - H / 2) / INSIDE.zoom]), rgba(ROCK.tone, share), ...ROCK.shade(share));
+      ctx.restore();
     }
-    if (u <= ROCK) return;
+    if (u <= CRACKS) return;
     const back = s2(lin(FULL, 1, u));
-    const zoom = 3.1 ** (1 - back);
-    const aside = (1 - 1 / zoom) / (1 - 1 / 3.1);
-    const [x, y] = [mix(W / 2, 372, aside), mix(H / 2, 900, aside)]; // from the inside of the rock to the whole picture
+    const zoom = INSIDE.zoom ** (1 - back);
+    const aside = (1 - 1 / zoom) / (1 - 1 / INSIDE.zoom);
+    const [x, y] = [mix(W / 2, INSIDE.x, aside), mix(H / 2, INSIDE.y, aside)]; // from the inside of the rock to the whole picture
     ctx.save();
-    ctx.globalAlpha *= s2(lin(ROCK, OPEN, u));
+    ctx.globalAlpha *= s2(lin(CRACKS, OPEN, u));
     ctx.translate(W / 2, H / 2);
     ctx.scale(zoom, zoom);
     ctx.translate(-x, -y);

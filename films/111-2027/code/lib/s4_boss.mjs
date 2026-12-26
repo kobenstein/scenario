@@ -10,6 +10,7 @@ import { eye } from './eye.mjs';
 import { spin, turbine } from './machine.mjs';
 import { through, timesOf, zoomBetween } from './passage.mjs';
 import { hoop } from './ring.mjs';
+import { longShadow } from './s3_teile.mjs';
 import { AWAY, backOfChair, chair, TO_US } from './s4_chair.mjs';
 import { folder, laid, STUFFED } from './s4_folder.mjs';
 import { CITY, cityPicture, zeroOnRack } from './s4_hall.mjs';
@@ -180,16 +181,16 @@ export const zeroTurnsChair = {
 
 // ── 4.11 to 4.13 ──
 const VISITOR = dress(['#4350a4', '#c6f2ff', '#141a4c'], 'light', { hair: '#17132e' });
-const STANDS = [2.72, 0, -3.1];
+const STANDS = [2.72, 0, -2.1];
 export function askedPlan(s) {
   return { from: s.r('4.11'), december: s.w('December'), asked: s.w('asked'), boss: s.w('boss'), anything: s.w('anything'), stuck: s.w('stuck'), twenty: s.r('4.12'), once: s.r('4.13'), out: s.r('4.14') };
 }
 export function askedCamera(t, p) {
   const [x, y, z, cy] = glide(t, [
-    [p.from - 0.6, [0.35, 1.5, -10, 800]],
-    [p.asked, [0.1, 1.5, -10.4, 800]],
-    [p.twenty - 0.3, [0, 1.55, -10.9, 800]],
-    [p.twenty + 0.95, [0.1, 1.7, -12.1, 852]],
+    [p.from - 0.6, [0.35, 1.5, -10, 780]],
+    [p.asked, [0.1, 1.5, -10.4, 780]],
+    [p.twenty - 0.3, [0, 1.55, -10.9, 780]],
+    [p.twenty + 0.95, [0.1, 1.7, -12.1, 808]],
     [p.once + 0.75, [0.5, 6.35, -2.75, 540]],
     [p.out + 0.6, [0.5, 6.45, -1.95, 540]],
   ]);
@@ -250,7 +251,8 @@ function visitor(ctx, see, t, p, looksDown) {
   ctx.restore();
   halo(ctx, x, y, 1.5 * k, P.c2, 0.35 + 0.55 * looksDown, { flat: 0.16, grain: 0.3 });
   halo(ctx, x, y - 0.95 * k, 1.5 * k, P.c2, 0.25 + 0.4 * looksDown, { grain: 0.35 });
-  form(ctx, (c) => c.ellipse(x - 0.1 * k, y + 0.05 * k, 0.46 * k, 0.07 * k, 0, 0, 7), rgba('#05082a', 0.75));
+  longShadow(ctx, [x, y], see([3.52, 0, -4.45]), high, (c, look) => personF(c, 0, 0, 1000, { t, back: 1, hair: 'short', arms: 'down', look }), { colour: '#05082a', a: mix(0.4, 0.8, looksDown), wide: 1.05 }); // away from the disc
+  halo(ctx, x - 0.06 * k, y + 0.012 * k, 0.6 * k, '#05082a', 0.95, { flat: 0.17, op: 'source-over', grain: 0.4 });
   const bow = s2(lin(p.december - 0.1, p.december + 0.35, t)) * (1 - s2(lin(p.december + 0.6, p.asked - 0.05, t)));
   const raise = s2(lin(p.asked - 0.12, p.asked + 0.3, t)) * (1 - s2(lin(p.stuck + 0.6, p.stuck + 1.2, t)));
   ctx.save();

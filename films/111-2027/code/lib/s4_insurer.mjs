@@ -124,7 +124,7 @@ function youInHall(ctx, see, t, p) {
   const gone = Math.hypot(2.3, 0.5) * way + through;
   const pose = { t, back: 1, away: 1 - 0.5 * Math.abs(turn), look: CAST.you, hair: 'short', arms: 'down', ph: gone / (STRIDE * YOU), amp: walks, turn, nod: 0.35 * s2(lin(p.nobody - 0.2, p.nobody + 0.2, t)) * (1 - s2(lin(p.sleep, p.sleep + 0.4, t))), l: 0.45 + 0.5 * open, r: 0.35 + 0.6 * open, shade: 0.75 };
   longShadow(ctx, [x, y], [x + 0.34 * (x - see([GATE.x, 0, 0])[0]), y + mix(0.55, 0.95, open) * k], h, (c, look) => personF(c, 0, 0, 1000, { ...pose, look }), { colour: '#04121a', a: 0.7 * mix(0.3, 1, open), wide: 1.05 });
-  form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.05 * k, 0, 0, 7), rgba('#04121a', 0.7));
+  halo(ctx, x, y + 0.012 * k, 0.5 * k, '#04121a', 0.95, { flat: 0.17, op: 'source-over', grain: 0.4 });
   personF(ctx, x, y, h, pose);
 }
 /** The light that falls out of the gate onto the floor */

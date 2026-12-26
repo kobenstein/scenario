@@ -31,10 +31,12 @@ function sea(ctx, t, { sun, tone = '#34389a', light = '#ff9f7a', deep = '#141856
     form(ctx, (c) => c.roundRect(sun + 9 * Math.sin(0.9 * t + i) - half, y, 2 * half, 4.5 + 0.7 * i, 4), rgba(glint, 0.9 - 0.035 * i));
   }
 }
+/** The skin of the rock by the sea: its colour and its shade, a 0..1 = how strong */
+export const ROCK = { tone: '#4a3a88', shade: (a = 1) => [sh(0, 1240, 0, 620, '#120e40', 0.95 * a), sh(-1300, 0, 300, 0, '#241c62', 0.9 * a)] };
 const seaRock = () => art('rock by the sea', 2500, 800, (c) => {
   c.translate(1200, -400);
   const rock = [[-1300, 1240, 1], [-1300, 430], [-900, 470], [-560, 520], [-300, 505], [-60, 560], [160, 600], [330, 588], [430, 640], [520, 690], [560, 713], [660, 715], [800, 716], [826, 752], [836, 850], [842, GROUND - 4], [930, GROUND], [1010, GROUND + 2], [1046, 950], [1100, 1010], [1190, 1050], [1230, 1240, 1]];
-  form(c, (q) => blob(q, rock, { k: 0.12 }), '#4a3a88', sh(0, 1240, 0, 620, '#120e40', 0.95), sh(-1300, 0, 300, 0, '#241c62', 0.9));
+  form(c, (q) => blob(q, rock, { k: 0.12 }), ROCK.tone, ...ROCK.shade());
   // faces that look at the sun
   for (const [face, a] of [
     [[[-300, 505], [-60, 560], [160, 600], [60, 700], [-200, 660]], 0.55], [[[330, 588], [430, 640], [520, 690], [470, 800], [360, 720]], 0.6],
