@@ -1,0 +1,126 @@
+{
+ "files": {
+  "boom": "sfx/boom_soft.mp3",
+  "shimmer": "sfx/shimmer_rings.mp3",
+  "pencil": "sfx/pencil.mp3",
+  "pages": "sfx/pages.mp3",
+  "stamp": "sfx/stamp.mp3",
+  "door": "sfx/door.mp3",
+  "glass": "sfx/glass_hum.mp3",
+  "lever": "sfx/lever_switch.mp3",
+  "rail": "sfx/rail_ping.mp3"
+ },
+ "beds": [],
+ "hits": [
+  {
+   "f": "boom",
+   "what": "MID-ROLL 1",
+   "word": "What would you do",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 2",
+   "word": "still at their desks",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 3",
+   "word": "tell us sooner",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 4",
+   "word": "guess what it is",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "boom",
+   "what": "MID-ROLL 5",
+   "word": "industry into brakes",
+   "at": "end",
+   "dt": 0.15,
+   "rel": -19,
+   "d": 1.5,
+   "fade": 0.6
+  },
+  {
+   "f": "shimmer",
+   "what": "hook ends on the thought page",
+   "word": "what the machine is thinking",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -21,
+   "d": 1.2,
+   "fade": 0.25
+  },
+  {
+   "f": "glass",
+   "what": "page goes blank",
+   "word": "when the page goes blank",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 1.3,
+   "fade": 0.25
+  },
+  {
+   "f": "door",
+   "what": "Coxon leaves",
+   "word": "And then he left anyway",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -21,
+   "d": 0.5,
+   "fade": 0.25
+  },
+  {
+   "f": "stamp",
+   "what": "ban on the ban",
+   "word": "was banned as well",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.4,
+   "fade": 0.25
+  },
+  {
+   "f": "pages",
+   "what": "page turned",
+   "word": "It didn't know whose",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -23,
+   "d": 0.4,
+   "fade": 0.25
+  },
+  {
+   "f": "rail",
+   "what": "train stops",
+   "word": "The thing can now be done",
+   "at": "end",
+   "dt": 0.08,
+   "rel": -22,
+   "d": 0.6,
+   "fade": 0.25
+  }
+ ]
+}
