@@ -55,10 +55,10 @@ function flowers(ctx, see, t, on) {
   for (let i = 0; i < 130; i++) {
     const [side, out, off, size, tone] = [random() < 0.5 ? -1 : 1, 1 + 19 * random(), 0.35 + 2.4 * random() ** 1.6, 0.05 + 0.05 * random(), Math.floor(3 * random())];
     const [x, y, k, deep] = see(HOME.put([out, 0, DOOR + side * (PATH.half + 0.3 + off)]));
-    if (deep < 1.4 || x < -40 || x > W + 40 || y > H + 60) continue;
+    const high = (0.16 + 1.6 * size) * k;
+    if (deep < 1.4 || x < -40 || x > W + 40 || y - high - size * k > H + 10) continue; // its blossom leaves the picture last
     const pair = Math.max(0, Math.min(PATH.lamps - 1, (out - PATH.first) / PATH.step));
     const light = on(Math.round(pair)) * Math.exp(-0.55 * off);
-    const high = (0.16 + 1.6 * size) * k;
     const sway = 0.012 * k * Math.sin(1.5 * t + i);
     const petal = inSteps(['#3c3c92', '#45409a', '#3a4aa0'][tone], ['#fff3d4', '#ffd9c0', '#f1e4ff'][tone], light, 6);
     form(ctx, [[x - 0.008 * k, y, 1], [x + sway, y - high, 1], [x + 0.008 * k, y, 1]], inSteps('#1b1c60', '#c98a4a', light, 6));

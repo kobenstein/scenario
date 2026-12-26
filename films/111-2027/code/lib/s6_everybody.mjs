@@ -173,6 +173,17 @@ const spot = (j) => { // where that is in the world. Those that have landed roll
 };
 /** How many places they have moved up at time t */
 const movedUp = (t, p) => 0.24 * (t - p.land);
+/** A plane that comes down until we see its wings from above. plane() changes their colour at once when we look along them, so here the upper side comes in over the lower one */
+function comingDown(c, see, pose, options) {
+  const where = place(pose);
+  const [ahead, up, right] = where.local(see.at);
+  const over = up + 1.2 - 0.08 * Math.abs(right); // metres: above 0 plane() shows the upper side
+  const share = smooth(-0.9, 0.9, over);
+  const seenFrom = (side) => (side * over > 0 ? where : place({ ...pose, climb: pose.climb + (over - 0.05 * side) / ahead })); // its nose a hair higher or lower
+  if (share < 1) plane(c, see, seenFrom(-1), options);
+  if (share >= 1) plane(c, see, where, options);
+  else if (share > 0) layDown(c, page(c, 'wings from above', (q) => plane(q, see, seenFrom(1), options)), share);
+}
 function nine(c, see, t, p) {
   for (let i = 8; i >= 0; i--) {
     const j = i - movedUp(t, p);
@@ -181,15 +192,15 @@ function nine(c, see, t, p) {
     const on = s2(lin(p.nine - 0.52 + 0.07 * i, p.nine - 0.36 + 0.07 * i, t));
     if (lights <= 0) continue;
     const down = lin(0.05, -0.1, j);
-    const where = place({ at: a, heading: Math.atan2(b[2] - a[2], b[0] - a[0]), climb: mix(0.07, 0, down), size: 1.55 });
+    const pose = { at: a, heading: Math.atan2(b[2] - a[2], b[0] - a[0]), climb: mix(0.07, 0, down), size: 1.55 };
     const [x, y, k, deep] = see(a);
     if (deep < 30) continue;
     c.save();
     c.globalAlpha *= on;
     if (down > 0) underneath(c, x, y + 3.5 * k * 1.55, 26 * k, '#05061f', 0.6 * down, 0.12);
-    if (on > 0) plane(c, see, where, { t: t + i, lit: 0, fin: ['#f6cf62', '#8fe6ff', '#c9b6ff'][i % 3] });
+    if (on > 0) comingDown(c, see, pose, { t: t + i, lit: 0, fin: ['#f6cf62', '#8fe6ff', '#c9b6ff'][i % 3] });
     c.restore();
-    landingLights(c, see, where, lights);
+    landingLights(c, see, place(pose), lights);
   }
 }
 

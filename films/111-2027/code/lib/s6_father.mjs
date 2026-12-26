@@ -1,6 +1,6 @@
 // S.04 and S.05 · Your father in his armchair, a small box on his knee. He lifts the lid, and what comes out is light: SOMETHING NEW. Then through his window over to the practice.
 // There his doctor sits next to the telephone, her chin in her hand, exactly as people have waited in all ages. This time she waits for him.
-import { art, circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, W } from '../../../../bausatz/index.mjs';
+import { art, circlePts, clamp, dress, form, glide, halo, H, limb, lin, mix, orb, P, personS, prng, rgba, s2, scaled, sh, W, withUnit } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { smooth, through, zoomBetween } from './passage.mjs';
 import { onBody } from './s1_teile.mjs';
@@ -44,22 +44,30 @@ function wall(c, t, p, open) {
   form(c, (q) => q.rect(-80, 884, W + 160, 300), '#17123f', sh(0, H + 60, 0, 900, '#0c0929', 0.9));
   form(c, (q) => q.rect(-80, 866, W + 160, 20), '#2a2260');
 }
-/** The evening behind his window. The opening of the practice is drawn by S.05 itself, only small */
-function street(c, t, s, p) {
+/** The evening sky with the houses over there, a wall and a hedge before them. Painted only twice, for far and near (fine = px per unit of its grain): so the grain does not hop while the camera comes closer */
+const EVENING = { x: VIEW.x0 - 12, y: VIEW.y0 - 12, w: 616, h: 730 };
+const evening = (fine) => art(`evening behind the window of the living room ${fine}`, EVENING.w, EVENING.h, (c) => withUnit(fine, () => {
+  c.translate(-EVENING.x, -EVENING.y);
   form(c, (q) => q.rect(VIEW.x0 - 300, VIEW.y0 - 300, 1300, 1400), '#1b2c7c', sh(0, 700, 0, 250, '#ef9a72', 0.95), sh(0, 700, 0, 460, '#ffd092', 0.75));
   form(c, [[1100, 1200], [1100, 540], [1330, 540], [1330, 474], [1392, 420], [1454, 474], [1454, 560], [1476, 560], [1476, 330], [1500, 330], [1500, 306], [1732, 306], [1732, 330], [1756, 330], [1756, 520], [1822, 452], [1888, 520], [2200, 520], [2200, 1200]], '#2a2264', sh(0, 300, 0, 560, '#5b4a9c', 0.55));
   for (const [x, y] of [[1528, 372], [1690, 372], [1528, 566], [1618, 566], [1690, 566], [1368, 512]]) form(c, (q) => q.rect(x - 17, y - 24, 34, 48), '#1a1650');
   form(c, (q) => q.rect(1592, 638, 52, 100), '#161246');
+  const random = prng(31);
+  form(c, (q) => q.rect(1100, 752, 1000, 300), '#17134a', sh(0, 740, 0, 800, '#2d2566', 0.7));
+  for (let i = 0; i < 26; i++) form(c, circlePts(1270 + 26 * i, 752 + 5 * random(), 20 + 11 * random(), 18), '#17134a');
+}), Math.max(1.5, fine));
+/** What one sees through his window. The opening of the practice is drawn by S.05 itself, only small */
+function street(c, t, s, p) {
+  const near = smooth(1.35, 2.2, 960 / p.r);
+  const lay = (picture) => c.drawImage(picture, EVENING.x, EVENING.y, EVENING.w, EVENING.h);
+  if (near < 1) lay(evening(1));
+  if (near > 0) { c.save(); c.globalAlpha *= near; lay(evening(3)); c.restore(); }
   scaled(c, ACROSS.x, ACROSS.y, ACROSS.size, (q) => {
     q.translate(-PRACTICE.middle[0], -PRACTICE.middle[1]);
     practiceWindow(q, t, s, p);
   });
   const shines = 1 - s2(lin(460, 170, p.r)); // from close by one sees into the room, not its light in the air
   if (shines > 0) halo(c, ACROSS.x, ACROSS.y, 150, '#ffc873', 0.55 * shines);
-  // a wall with a hedge before the houses
-  const random = prng(31);
-  form(c, (q) => q.rect(1100, 752, 1000, 300), '#17134a', sh(0, 740, 0, 800, '#2d2566', 0.7));
-  for (let i = 0; i < 26; i++) form(c, circlePts(1270 + 26 * i, 752 + 5 * random(), 20 + 11 * random(), 18), '#17134a');
 }
 function windowFrame(c) {
   const { x0, x1, y0, y1 } = VIEW;
