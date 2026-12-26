@@ -1,0 +1,249 @@
+// 5.08 · The empty ampoule flies head first along a wall of valves without an end. Every wheel is a letter, golden water runs behind all of them; only one row is violet and then dry.
+// It shoots past the one letter that hangs upside down, brakes, comes back, takes hold of the rim like a wrench and turns it the right way round.
+// Measures of the wall: 1 = the radius of a wheel, [x to the right, y up, z away from us], the one wheel at [0, 0, 0].
+import { art, circlePts, clamp, form, glide, H, halo, kf, lin, mix, P, prng, q4, rgba, ring, s2, scaled, trace, W } from '../../../../bausatz/index.mjs';
+import { ampouleShape, ampouleToBe } from './ampoule.mjs';
+import { eye } from './eye.mjs';
+import { smooth } from './passage.mjs';
+import { lightOver, ringOfLight } from './s2_light.mjs';
+import { cursorPlan, dashedAmpoule, EMPTY, office, THERE } from './s5_cursor.mjs';
+import { GOLD, VIOLET } from './s5_pipework.mjs';
+import { BRASS, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
+
+const TURN = 2 * Math.PI;
+const F = 1500;
+const [ACROSS, UP] = [3.1, 2.75]; // from wheel to wheel, from row to row
+const [LOW, HIGH] = [-9, 10]; // the first and the last row
+const ROWS = HIGH - LOW + 1;
+const FAR = 1150; // so far one sees along the wall
+const STUCK = -27; // from here to the wrong wheel the water stands and turns violet
+/** The one wheel in the end: its place and radius on the screen */
+export const ONE_WHEEL = { x: 960, y: 520, r: 250 };
+const NEAR = F / ONE_WHEEL.r;
+
+export function valvesPlan(s) {
+  const w = (phrase) => s.T.G(phrase, 0, s.r('5.08') - 0.1);
+  const fix = w('fix');
+  return { a: s.r('5.08'), start: s.r('5.08') - 0.56, find: w('find'), one: w('one'), letter: w('letter'), fix, docks: fix - 0.07, turned: fix + 0.44, end: s.r('5.09') };
+}
+
+// ── where the camera is ──
+/** The place of the wall in the middle of the picture: it flies by too far and comes back */
+const along = (t, p) => (t < p.one + 0.06
+  ? glide(t, [[p.start, -47], [p.start + 0.42, -43], [p.start + 0.9, -28.5], [p.find + 0.22, -9], [p.one - 0.12, 5], [p.one + 0.06, 6.6]])
+  : mix(6.6, 0, q4(lin(p.one + 0.06, p.letter + 0.16, t))));
+export function valvesEye(t, p) {
+  const face = q4(lin(p.one - 0.1, p.letter + 0.22, t)); // it turns towards the wall
+  const yaw = mix(1.012, 0, face);
+  const slow = lin(p.letter + 0.2, p.end, t);
+  const away = mix(15.5, NEAR * 1.045, face) - 0.045 * NEAR * slow;
+  return eye({ at: [along(t, p) - away * Math.tan(yaw), 0.35 * (1 - face), -away], yaw, f: F, cx: ONE_WHEEL.x, cy: ONE_WHEEL.y });
+}
+
+// ── the wheels as pictures ──
+const letters = () => once('letters of the wall', () => {
+  const random = prng(5080);
+  return Array.from({ length: 8 }, () => Array.from({ length: ROWS }, () => 'ACGT'[Math.floor(4 * random())]));
+});
+const letterAt = (column, row) => letters()[((column % 8) + 8) % 8][row - LOW];
+const PLATE = '#131a62';
+/** Where the pipe goes into the wheel: a narrow ring of brass on both sides */
+function flanges(c, x, y) {
+  for (const side of [-1, 1]) {
+    form(c, (q) => q.roundRect(x + side * 111 - 8, y - 45, 16, 90, 5), BRASS[0]);
+    form(c, (q) => q.rect(x + side * 111 - 8, y - 38, 16, 13), BRASS[1]);
+    form(c, (q) => q.roundRect(x + side * 111 - 8, y + 16, 16, 29, 5), BRASS[2]);
+  }
+}
+function valve(c, x, y, letter) {
+  flanges(c, x, y);
+  letterWheel(c, x, y, 100, letter, 0, { plate: PLATE });
+}
+const one = (letter, density) => art(`valve ${letter} ${density}`, 310, 260, (c) => valve(c, 155, 130, letter), density);
+const strip = (variant, density) => art(`strip of valves ${variant} ${density}`, 310, ROWS * UP * 100, (c) => {
+  for (let row = LOW; row <= HIGH; row++) valve(c, 155, (HIGH - row + 0.5) * UP * 100, letterAt(variant, row));
+}, density);
+
+/**
+ * The wall. full = how far the golden water has come behind the wrong wheel, clean 0..1 = the violet has gone again, wheel = [turn, lit, ill] of the one
+ */
+export function wallOfValves(ctx, see, t, { full = 0, clean = 0, wheel = [Math.PI, 0, 1], live = true } = {}) {
+  const [cos, sin] = [Math.cos(see.yaw), Math.sin(see.yaw)];
+  const away = -see.at[2];
+  const nearest = sin > 0.02 ? (0.9 - away * cos) / sin : -1e9; // what lies farther to the left is behind the camera
+  const from = see.at[0] + Math.max(nearest, -40);
+  const to = see.at[0] + (sin > 0.02 ? FAR : 44);
+  const [top, foot] = [(HIGH + 0.75) * UP, (LOW - 0.75) * UP];
+  // where the wall ends: a dark hall, its floor mirrors the gold
+  form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), '#070b34');
+  const quad = (c, x0, x1, y0, y1) => {
+    if (x1 <= x0) return;
+    trace(c, [see([x0, y1, 0]), see([x1, y1, 0]), see([x1, y0, 0]), see([x0, y0, 0])]);
+  };
+  const vanish = [see.at[0] + FAR, 0, 0];
+  const [vx, vy] = see(vanish);
+  form(ctx, (c) => quad(c, from, to, foot, top), '#1a226e');
+  // seams in the wall between the rows, and the shadow of every pipe
+  const all = Array.from({ length: ROWS }, (_, i) => LOW + i);
+  const bands = (rows, x0, x1, y0, y1, colour) => form(ctx, (c) => rows.forEach((row) => quad(c, x0, x1, row * UP + y0, row * UP + y1)), colour);
+  bands(all, from, to, UP / 2 - 0.03, UP / 2 + 0.03, '#0f1550');
+  bands(all, from, to, -0.92, -0.28, rgba('#060a38', 0.55));
+  bands(all, from, to, -0.36, 0.36, '#2a36a0');
+  bands(all, from, to, -0.3, 0.3, '#0a1048');
+  const others = all.filter((row) => row !== 0);
+  const water = (rows, x0, x1, tones) => {
+    if (x1 <= x0) return;
+    bands(rows, x0, x1, -0.28, 0.28, tones[0]);
+    bands(rows, x0, x1, -0.28, -0.1, tones[2]);
+    bands(rows, x0, x1, 0.05, 0.15, tones[1]);
+  };
+  water(others, from, to, GOLD);
+  const stuck = STUCK * (1 - clean);
+  water([0], from, Math.min(to, Math.max(from, clean >= 1 ? full : stuck)), GOLD);
+  water([0], Math.max(from, stuck), 0, VIOLET);
+  if (full > 0) water([0], Math.max(from, 0), Math.min(to, full), GOLD);
+  // light that runs along in the water
+  const run = t * 7;
+  form(ctx, (c) => {
+    for (const row of all) {
+      if (row === 0 && clean < 1) continue;
+      for (let i = 0; i < 26; i++) {
+        const x = Math.floor(from / 5.3) * 5.3 + i * 5.3 + ((run + row * 2.17) % 5.3);
+        if (x > from && x < Math.min(to, from + 140)) quad(c, x, x + 1.5 + ((row * 7 + i * 3 + 700) % 5) * 0.2, row * UP - 0.02 + 0.05 * (row & 1), row * UP + 0.045 + 0.05 * (row & 1));
+      }
+    }
+  }, '#fffbe2');
+  // the violet lights up the wall round it
+  if (clean < 1) for (const [x, size, a] of [[-20, 3.4, 0.5], [-14.5, 3.6, 0.6], [-9, 4, 0.7], [-3.6, 4.6, 0.85]]) {
+    const [sx, sy, k, deep] = see([x, 0, 0]);
+    if (deep > 1) halo(ctx, sx, sy, size * k, '#7a35e0', a * (1 - clean), { grain: 0.25 });
+  }
+  // the wheels, from the far end to us
+  const [first, last] = [Math.ceil((from + 1.2) / ACROSS), Math.floor(to / ACROSS)];
+  for (let column = last; column >= first; column--) {
+    const x = column * ACROSS;
+    const [sx, sy, k, deep] = see([x, 0, 0]);
+    if (deep < 1.6 || sx < -k * 2 - 60 || sx > W + 60 + k * 2) continue;
+    const [ax, ay] = see([x + 0.5, 0, 0]);
+    const [bx, by] = see([x - 0.5, 0, 0]);
+    const wide = [(ax - bx) / 100, (ay - by) / 100];
+    if (k < 1.4 && column % 2) continue;
+    ctx.save();
+    ctx.transform(wide[0], wide[1], 0, k / 100, sx, sy);
+    if (k < 42) {
+      const picture = strip(((column % 8) + 8) % 8, k < 12 ? 0.13 : 0.45);
+      ctx.drawImage(picture, -155, -(HIGH + 0.5) * UP * 100, 310, ROWS * UP * 100);
+    } else {
+      const reach = [Math.floor(((sy - H - 60) / k) / UP - 0.6), Math.ceil(((sy + 60) / k) / UP + 0.6)];
+      for (let row = Math.max(LOW, reach[0]); row <= Math.min(HIGH, reach[1]); row++) {
+        if (column === 0 && row === 0) continue;
+        ctx.drawImage(one(letterAt(column, row), k < 110 ? 1.1 : 2.6), -155, -row * UP * 100 - 130, 310, 260);
+      }
+    }
+    ctx.restore();
+  }
+  // the one wheel stands in its own row
+  const [sx, sy, k, deep] = see([0, 0, 0]);
+  if (live && deep > 1.6 && sx > -400 && sx < W + 400) {
+    const [ax] = see([0.5, 0, 0]);
+    const [bx] = see([-0.5, 0, 0]);
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.scale((ax - bx) / k, 1);
+    scaled(ctx, 0, 0, k / 100, (c) => flanges(c, 0, 0));
+    letterWheel(ctx, 0, 0, k, 'A', wheel[0], { lit: wheel[1], ill: wheel[2], plate: PLATE });
+    ctx.restore();
+  }
+  if (sin > 0.02) { // far away everything becomes one golden light
+    halo(ctx, vx, vy, 620, '#d9793a', 0.5 * clamp(sin * 1.3), { grain: 0.25 });
+    halo(ctx, vx, vy, 260, '#ffd889', 0.95 * clamp(sin * 1.3), { grain: 0 });
+  }
+}
+
+// ── the ampoule ──
+const [DOCK, SIZE] = [-150 * (Math.PI / 180), 352];
+/** How far it has turned the wheel, 0..1 with a little too much */
+const wrench = (t, p) => q4(lin(p.docks + 0.1, p.turned, t)) + 0.05 * ring(t - p.turned + 0.05, 2.6, 6);
+/** Where it is on the screen: { x, y, h, turn, slim } · slim = how much it is foreshortened along its axis */
+export function flying(t, p) {
+  const launch = q4(lin(p.start + 0.06, p.start + 0.82, t));
+  const back = Math.sin(Math.PI * clamp(lin(p.start - 0.02, p.start + 0.34, t))) * 0.16; // it leans back before it starts
+  const brake = smooth(p.one - 0.2, p.one + 0.04, t) * (1 - smooth(p.one + 0.06, p.letter - 0.06, t));
+  const come = q4(lin(p.one + 0.08, p.letter + 0.12, t));
+  const grip = q4(lin(p.docks - 0.14, p.docks, t));
+  const angle = DOCK + Math.PI * wrench(t, p);
+  const wheel = see0(t, p);
+  const rho = wheel.r * 0.8 + SIZE / 2 + 74 * (1 - grip) + 7 * Math.sin((t - p.letter) * 5) * (1 - grip);
+  const held = [wheel.x + rho * Math.cos(angle), wheel.y + rho * Math.sin(angle)];
+  const fly = [850 + 10 * Math.sin(t * 3.1) + 150 * brake, 372 + 9 * Math.sin(t * 4.3) - 20 * brake];
+  const way = [mix(mix(THERE.x, fly[0], launch), held[0], come), mix(mix(THERE.y, fly[1], launch) - 70 * Math.sin(Math.PI * launch), held[1], come) - 60 * Math.sin(Math.PI * come)];
+  const turnFly = 1.5 * launch - back - 0.62 * brake + 0.03 * Math.sin(t * 5);
+  const turnHeld = angle - DOCK + (120 * Math.PI) / 180;
+  return { x: way[0], y: way[1], h: Math.exp(mix(mix(Math.log(THERE.h), Math.log(430), launch), Math.log(SIZE), come)), turn: mix(turnFly, turnHeld, come), slim: 1, dark: smooth(0.1, 0.7, launch) };
+}
+function see0(t, p) {
+  const [x, y, r] = valvesEye(t, p)([0, 0, 0]);
+  return { x, y, r };
+}
+/** The empty ampoule before the bright wall: the night inside its outline makes it readable */
+export function emptyAmpoule(ctx, { x, y, h, turn, slim = 1, dark = 1 }, t, light = 0) {
+  halo(ctx, x, y, 1.05 * h, '#8f9aff', 0.6 * dark, { grain: 0.25 });
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(turn);
+  ctx.scale(1, slim);
+  if (dark > 0) form(ctx, (c) => ampouleShape(c, 0, 0, h, { more: 0.022 * h }), rgba('#0d1560', 0.8 * dark));
+  if (light > 0) ampouleToBe(ctx, 0, 0, h, t, { drawn: 1, light, tone: EMPTY });
+  dashedAmpoule(ctx, h, { thick: mix(1, 1.75, dark), tone: step(EMPTY, '#eef0ff', dark, 8) });
+  ctx.restore();
+}
+/** How the row of the wrong wheel looks */
+export function waterAt(t, p) {
+  const since = t - (p.turned - 0.1);
+  return { full: since > 0 ? 3 + 74 * since ** 1.4 : 0, clean: smooth(p.turned - 0.1, p.turned + 0.35, t), wheel: [Math.PI * (1 + wrench(t, p)), smooth(p.turned - 0.08, p.turned + 0.12, t), 1 - smooth(p.turned - 0.16, p.turned + 0.04, t)] };
+}
+/** see = another camera: 5.09 draws back from the same wall */
+export function valvesWorld(ctx, t, p, { ampoule = true, see = valvesEye(t, p) } = {}) {
+  const water = waterAt(t, p);
+  wallOfValves(ctx, see, t, water);
+  const [wx, wy, wr] = see([0, 0, 0]);
+  const place = { x: wx, y: wy, r: wr };
+  const click = t - p.turned + 0.04;
+  if (click > 0) { // the water shoots through
+    halo(ctx, place.x + 0.6 * place.r, place.y, 3.4 * place.r, P.amber, 0.75 * smooth(0, 0.1, click) * (1 - 0.5 * smooth(0.2, 0.8, click)), { grain: 0.3 });
+    const random = prng(5081);
+    for (let i = 0; i < 22; i++) {
+      const [angle, speed, size] = [random() * TURN, 260 + 520 * random(), 3 + 6 * random()];
+      const life = click / (0.4 + 0.3 * random());
+      if (life >= 1) continue;
+      const far = place.r * 0.98 + speed * click * (1 - 0.4 * life);
+      form(ctx, circlePts(place.x + far * Math.cos(angle), place.y + far * Math.sin(angle) + 520 * click * click, size * (1 - life), 12), P.g1);
+    }
+  }
+  if (ampoule) emptyAmpoule(ctx, flying(t, p), t);
+}
+export function valves(ctx, t, s) {
+  valvesWorld(ctx, t, valvesPlan(s));
+}
+
+// ── 5.07 → 5.08: the ampoule tips over and shoots off, and from it the wall with the valves spreads ──
+export const ampouleFliesOff = {
+  k: 'fn', lead: 0.56, dur: 1.06,
+  fn(ctx, u, before, after, t, s) {
+    if (u === 0) return before(ctx);
+    if (u >= 1) return after(ctx);
+    const p = valvesPlan(s);
+    const now = flying(t, p);
+    const open = lin(0.04, 0.94, u);
+    office(ctx, t, cursorPlan(s), { shine: 0, bar: 0, s, bare: true });
+    const radius = 60 + 2150 * open ** 1.9;
+    const spread = smooth(0.04, 0.3, u);
+    ctx.save();
+    ctx.globalAlpha *= spread;
+    lightOver(ctx, 'valves', (c) => valvesWorld(c, t, p, { ampoule: false }), ringOfLight(now.x, now.y, 0, radius, 40 + 0.22 * radius));
+    ctx.restore();
+    ringGlow(ctx, now.x, now.y, radius + 20, 60 + 0.12 * radius, '#b9c2ff', 0.75 * spread * (1 - smooth(0.6, 0.95, u)));
+    emptyAmpoule(ctx, now, t);
+    return undefined;
+  },
+};
