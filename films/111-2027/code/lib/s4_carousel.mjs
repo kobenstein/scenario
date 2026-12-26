@@ -140,7 +140,7 @@ const ray = (warm, long) => pixels(`ray ${warm} ${long}`, RAY, long, (x, y, nois
 /** Fills the shape with this light. from and to = where it is strong and where it is gone */
 function rayInto(ctx, points, [fx, fy], [tx, ty], warm, alpha) {
   const far = Math.hypot(tx - fx, ty - fy);
-  const long = far > 900 ? 1400 : 600; // stretched as little as possible, so that the grain stays round
+  const long = [500, 750, 1100, 1600].find((length) => far < 1.22 * length) ?? 1600; // stretched as little as possible, so that the grain stays round
   const turn = Math.atan2(ty - fy, tx - fx) - PI / 2;
   const across = points.map(([x, y]) => clamp((x - fx) * Math.cos(turn) + (y - fy) * Math.sin(turn), -2600, 2600));
   ctx.save();
@@ -390,15 +390,24 @@ function offAt(t, p) {
   const lands = go + 0.52;
   return { go, off: lin(go, lands, t), squat: s2(lin(lands - 0.12, lands + 0.05, t)) * (1 - s2(lin(lands + 0.07, lands + 0.4, t))), turns: s2(lin(p.stop - 0.42, p.stop + 0.1, t)) };
 }
-export function carouselPicture(ctx, t, p, see, { text = true } = {}) {
+/** How bright the bulbs are, and the sun on the left and the right side of everything */
+function lightAt(t, p) {
   const day = dayAt(t, p);
-  const turn = turnedAt(t, p);
-  const light = hall(ctx, see, day);
-  sunbeam(ctx, see, day, light);
   const lit = mix(0.35, 1, s2(lin(p.music - 0.12, p.music + 0.3, t)));
+  const cos = Math.cos(sunAngle(day));
+  return { day, lit, sun: [cos, -cos].map((side) => (0.35 + 0.65 * Math.max(0, side)) * s2(lin(0, 0.3, heightOf(day)))) };
+}
+/** Only the roof with the notes on it */
+export function canopy(ctx, t, p, see) {
+  notes(ctx, see, t, p, false);
+  roof(ctx, see, lightAt(t, p));
+  notes(ctx, see, t, p, true);
+}
+export function carouselPicture(ctx, t, p, see, { text = true } = {}) {
+  const { day, lit, sun } = lightAt(t, p);
+  const turn = turnedAt(t, p);
+  sunbeam(ctx, see, day, hall(ctx, see, day));
   const warm = mix(0.62, 1, Math.max(s2(lin(0.75, 1, day)), 0.35 * lit));
-  const low = heightOf(day);
-  const sun = [0.35 + 0.65 * Math.max(0, Math.cos(light.a)), 0.35 + 0.65 * Math.max(0, -Math.cos(light.a))].map((side) => side * s2(lin(0, 0.3, low)));
   deck(ctx, see, warm);
   ceiling(ctx, see, warm);
   const runs = 2.6 * s2(lin(p.start - 0.62, p.start + 2.6, t)); // at first the horses go up and down although it hardly turns
@@ -425,9 +434,7 @@ export function carouselPicture(ctx, t, p, see, { text = true } = {}) {
   for (const item of ordered) if (item.z > 0) ride(item);
   drum(ctx, see, turn, warm);
   for (const item of ordered) if (item.z <= 0) ride(item);
-  notes(ctx, see, t, p, false);
-  roof(ctx, see, { lit, sun });
-  notes(ctx, see, t, p, true);
+  canopy(ctx, t, p, see);
   if (text) says(ctx, t, p);
 }
 /** On the stone on the right: how long it took, and how long it takes */
@@ -474,7 +481,7 @@ function counterOnRing(ctx, t, old, see, angle) {
   const [sin, cos] = [Math.sin(angle), Math.cos(angle)];
   /** across = metres to the right of its middle, deep = metres towards the axis of the carousel */
   const on = (across, y, deep = 0) => see([x + (RING - deep) * sin + across * cos, y, RING - (RING - deep) * cos + across * sin]);
-  const left = -half - 0.03;
+  const left = -half - 0.09; // so far left that the pole is still hidden when everything begins to move
   const wall = (share, y) => on(left * (1 - 0.7 * share), y, 1.9 * share).slice(0, 2);
   // the partition on its left side, painted like the rest of the carousel
   const [outer, inner] = [wall(0, 1.2), wall(1, 1.2)];
@@ -483,10 +490,11 @@ function counterOnRing(ctx, t, old, see, angle) {
     form(ctx, [wall(0.16, 0.7), wall(0.84, 0.7), wall(0.84, 1.42), wall(0.5, 1.6), wall(0.16, 1.42)], BRASS);
     form(ctx, [wall(0.23, 0.76), wall(0.77, 0.76), wall(0.77, 1.39), wall(0.5, 1.53), wall(0.23, 1.39)], '#7fa7b8', sh(...wall(0.1, 0.8), ...wall(0.9, 1.4), '#3a3f78', 0.85), sh(...wall(1, 1.6), ...wall(0.4, 1.1), '#fff0cc', 0.6));
   }
-  // the booth above and below the pane, it comes into view when the counter turns
-  const board = (y0, y1) => form(ctx, [on(left, y0), on(half + 0.4, y0), on(half + 0.4, y1), on(left, y1)].map(([px, py]) => [px, py]), '#3a2160');
-  board(low - 0.7, low + 0.03);
-  board(high - 0.03, high + 0.7);
+  // the booth round the pane, it comes into view when the counter turns
+  const board = (x0, x1, y0, y1) => form(ctx, [on(x0, y0), on(x1, y0), on(x1, y1), on(x0, y1)].map(([px, py]) => [px, py]), '#3a2160');
+  board(left, half + 0.4, low - 0.7, low + 0.03);
+  board(left, half + 0.4, high - 0.03, high + 0.7);
+  board(left, 0.01 - half, low - 0.7, high + 0.7);
   const [bx, by, bw, bh] = slab(see, x - half, low, x + half, high);
   const [w, h] = [Math.ceil(bw), Math.ceil(bh)];
   const picture = snapshot('the counter', (c) => { c.translate(-bx, -by); inTheSlot(c, t, old, see); }, 1540, 560);

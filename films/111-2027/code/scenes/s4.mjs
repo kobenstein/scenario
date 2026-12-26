@@ -8,6 +8,7 @@ import { doves, upTheTower } from '../lib/s4_doves.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
 import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
 import { insurer, stoneCloses } from '../lib/s4_insurer.mjs';
+import { letters, roofIsLamp } from '../lib/s4_letters.mjs';
 import { blossomOpens, lost } from '../lib/s4_lost.mjs';
 import { folderIsRock, waitingForUs } from '../lib/s4_queue.mjs';
 import { relay, tableIsSun } from '../lib/s4_relay.mjs';
@@ -35,5 +36,6 @@ export default () => [
   { id: '4.33', draw: relay, out: upTheTower }, // with 4.34, 4.35 and 4.36
   { id: '4.37', draw: doves, out: stoneCloses }, // with 4.38
   { id: '4.39', draw: insurer, out: turntable }, // with 4.40 and 4.41
-  { id: '4.42', draw: carousel }, // with 4.43 and 4.44
+  { id: '4.42', draw: carousel, out: roofIsLamp }, // with 4.43 and 4.44
+  { id: '4.45', draw: letters }, // with 4.46 and 4.47
 ];
