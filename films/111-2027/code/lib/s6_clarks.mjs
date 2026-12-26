@@ -1,6 +1,6 @@
-// S.17 · Out of your window and over the sleeping land to Jack Clark's house, much closer than before. Only its round window is awake, and it flickers.
-import { circlePts, form, glide, halo, limb, lin, mix, prng, rgba, sh, W } from '../../../../bausatz/index.mjs';
-import { clarksHouse, flicker, roundWindow } from './clarks_house.mjs';
+// S.17 · Out of your window and over the sleeping land to Jack Clark's house, much closer than before. Only its round window is awake: he walks past it with a tray and a small teapot. (Who the tea is for, we see in S.26)
+import { circlePts, flatLook, form, glide, halo, limb, lin, mix, personS, prng, rgba, scaled, sh, STRIDE, W } from '../../../../bausatz/index.mjs';
+import { candlelight, clarksHouse, flicker, roundWindow } from './clarks_house.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { land, sky } from './s6_cab.mjs';
@@ -65,8 +65,47 @@ function hollyhocks(c, see, t) {
     form(c, path(hearts), rgba('#e0a050', 0.5 * there));
   }
 }
-/** The whole picture: the night outside. t runs through the flight. inside(c) = what we see behind the round window, see clarksHouse() */
-export function clarksNight(ctx, t, s, { inside = null } = {}) {
+// ── he is still up ──
+const DARK = flatLook('#43182f');
+/** A tray with a small teapot and a cup, dark as he is */
+function tray(c, x, y, w, h) {
+  const foot = y + h - 14;
+  form(c, (q) => q.roundRect(x - 52, foot, w + 104, 18, 9), DARK.shoe);
+  form(c, (q) => { q.ellipse(x + 62, foot - 40, 54, 44, 0, 0, 7); q.closePath(); }, DARK.shoe);
+  form(c, limb([[x + 104, foot - 34], [x + 138, foot - 48], [x + 152, foot - 84]], [17, 11, 8], 20), DARK.shoe);
+  form(c, limb([[x + 22, foot - 74], [x - 26, foot - 62], [x - 22, foot - 22], [x + 20, foot - 14]], [8, 8, 8, 8], 24), DARK.shoe);
+  form(c, circlePts(x + 62, foot - 90, 13, 16), DARK.shoe);
+  form(c, [[x + 176, foot - 46], [x + 236, foot - 46], [x + 226, foot], [x + 186, foot]], DARK.shoe);
+}
+/** On the words "Jack Clark's house" he walks past his own window, dark before the candle. In metres from the middle of the pane */
+function walksPast(c, t, p) {
+  const far = 1.3 * (t - p.name - 0.72);
+  if (Math.abs(far) > 1.62) return;
+  personS(c, -far, 1.3, 1.92, { t, flip: true, ph: far / (STRIDE * 1.92), amp: 1, bow: 0.05, nod: -0.25, look: DARK, arms: 'carry', load: tray, loadH: 130 });
+}
+/** What is behind the round window: the curtains with the candle, he himself, and his shadow that runs along over the curtains */
+function hisWindow(c, t, p) {
+  candlelight(c, t, { figure: (q) => walksPast(q, t, p) });
+  c.save();
+  c.globalAlpha *= 0.34;
+  walksPast(c, t, p);
+  c.restore();
+}
+/** The moon stands on the right: its light on the edges of the roof and the chimney, and small in the pane of the wide window. In metres, like the house */
+function moonlight(ctx, x, y, k) {
+  const cold = '#aebcff';
+  scaled(ctx, x, y, k, (c) => {
+    form(c, [[2.1, -9.6], [3.0, -9.6], [3.0, -6.36], [2.1, -7.54]], null, sh(3.04, 0, 2.66, 0, cold, 0.9)); // down to the roof, which stands before it
+    form(c, (q) => q.rect(2.0, -9.78, 1.1, 0.24), null, sh(3.14, 0, 2.6, 0, '#dfe4ff', 0.9));
+    form(c, [[0, -10.3], [5.02, -3.74], [4.98, -3.2], [0, -9.76]], null, sh(2.5, -7.04, 2.12, -6.75, '#8296f0', 0.85));
+    form(c, limb([[0.02, -10.29], [2.5, -7.03], [5.0, -3.75]], [0.02, 0.03, 0.036], 20), '#c9d2ff');
+    form(c, limb([[4.72, -4.42], [8.9, -2.94]], [0.02, 0.034], 12), cold);
+    halo(c, 2.58, -2.32, 0.34, '#8fa4f0', 0.55, { grain: 0 });
+    form(c, circlePts(2.58, -2.32, 0.1, 24), '#cdd6ff');
+  });
+}
+/** The whole picture: the night outside. t runs through the flight */
+export function clarksNight(ctx, t, s) {
   const p = clarksPlan(s);
   const see = flight(t, p);
   sky(ctx, see.horizon, 1);
@@ -81,7 +120,8 @@ export function clarksNight(ctx, t, s, { inside = null } = {}) {
     { z: 0, draw: () => {
       const [x, y, k] = see([0, 0, 0]);
       underneath(ctx, x + k, y, 9 * k, '#05061f', 0.7, 0.08);
-      clarksHouse(ctx, x, y, k, t, { inside });
+      clarksHouse(ctx, x, y, k, t, { inside: (c) => hisWindow(c, t, p) });
+      moonlight(ctx, x, y, k);
       halo(ctx, x, y + 0.6 * k, 6 * k, '#e08a4a', 0.35 * flicker(t), { flat: 0.16, grain: 0.6 });
     } },
     ...BEFORE.map(([x, z, high], i) => ({ z, draw: () => roundTree(ctx, see, [x, z], high, i % 4) })),
