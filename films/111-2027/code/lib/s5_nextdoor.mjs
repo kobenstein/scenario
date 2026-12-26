@@ -126,7 +126,7 @@ function frame(ctx, see, h) {
   const tones = ['#39429e', '#ffcf8e', '#1b2168'];
   if (see.at[0] > 0.02) {
     form(ctx, [at(0, top + 0.06), at(0, top + 0.06, deep + 0.06), at(0, top, deep + 0.06), at(0, top)], tones[0]);
-    form(ctx, [at(0, sill, 0), at(0, sill, deep + 0.06), at(0, sill - 0.09, deep + 0.06), at(0, sill - 0.09)], tones[0], sh(0, at(0, sill)[1] - 4, 0, at(0, sill - 0.09)[1], tones[1], 0.7));
+    form(ctx, [at(0, sill, 0), at(0, sill, deep + 0.06), at(0, sill - 0.09, deep + 0.06), at(0, sill - 0.09)], tones[0], sh(0, Math.min(at(0, sill)[1], at(0, sill, deep + 0.06)[1]) - 4, 0, at(0, sill - 0.09)[1], tones[1], 0.7));
     form(ctx, [at(0, top, deep), at(0, top, deep + 0.07), at(0, sill, deep + 0.07), at(0, sill, deep)], tones[0]);
   }
   form(ctx, bar(left - 0.07, 0.03, top, top + 0.07), tones[0], sh(0, at(0, top)[1] + 3, 0, at(0, top + 0.05)[1], tones[1], 0.55));
@@ -154,7 +154,9 @@ function hanging(c, look, t) {
     const [base, lit, dark] = look.legs;
     const tone = far ? mixHex(base, dark, 0.65) : base;
     scaled(c, ankle[0] + 26 * Math.cos(a), ankle[1] + 26 * Math.sin(a), 1, (q) => { q.translate(0, 14); form(q, (z) => blob(z, SHOE_SIDE.map(([x, y, corner]) => [-x, y - 4, corner])), '#7a4a3a', sh(-60, -30, -10, -20, '#ffcf9a', far ? 0.3 : 0.8), sh(10, 8, 0, -30, '#33193a', 0.7)); }, a - Math.PI / 2 - 0.16);
-    form(c, limb([knee, [mix(knee[0], ankle[0], 0.5) + 5, mix(knee[1], ankle[1], 0.5)], ankle], [49, 42, 33], 30), tone, sh(knee[0] - 62, 0, knee[0] - 14, 0, lit, far ? 0.35 : 0.8), sh(knee[0] + 60, 0, knee[0] + 8, 0, dark, 0.8));
+    const [mx, my] = [mix(knee[0], ankle[0], 0.5), mix(knee[1], ankle[1], 0.5)];
+    const across = (from, to, colour, alpha) => sh(mx - from * Math.sin(a), my + from * Math.cos(a), mx - to * Math.sin(a), my + to * Math.cos(a), colour, alpha); // light and shadow run along the shin, however it swings
+    form(c, limb([knee, [mx + 5, my], ankle], [49, 42, 33], 30), tone, across(56, 10, lit, far ? 0.35 : 0.8), across(-56, -6, dark, 0.8));
     form(c, limb([hip, [mix(hip[0], knee[0], 0.5), mix(hip[1], knee[1], 0.5) - 5], knee], [66, 58, 50], 30), tone, sh(0, hip[1] - 72, 0, hip[1] - 24, lit, far ? 0.2 : 0.55), sh(0, hip[1] + 66, 0, hip[1] + 6, dark, 0.85));
   }
 }

@@ -69,7 +69,7 @@ function outside(ctx, t, d, gold, star) {
     const cx = x + speed * (t - 875) * 1.6;
     form(ctx, (c) => { c.moveTo(cx - wide, y); c.quadraticCurveTo(cx - 0.2 * wide, y - 2 * high, cx + wide, y - 0.3 * high); c.quadraticCurveTo(cx + 0.1 * wide, y + 1.6 * high, cx - wide, y); }, mixHex('#4c3f93', '#b36f9f', d), sh(0, y + 1.1 * high, 0, y - 0.6 * high, mixHex('#6a4a9c', '#ffc98a', d), 0.9));
   }
-  for (const [n, tops] of hillsHere().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], mixHex(['#40358a', '#25286f'][n], ['#9a6a9e', '#5d4a90'][n], d), sh(0, LINE, 0, LINE - 60, mixHex('#5c4596', '#e59a86', d), n ? 0.25 : 0.6));
+  for (const [n, tops] of hillsHere().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], mixHex(['#40358a', '#25286f'][n], ['#9a6a9e', '#5d4a90'][n], d), sh(0, LINE + 9, 0, LINE - 60, mixHex('#5c4596', '#e59a86', d), n ? 0.25 : 0.6));
   const ground = ctx.createLinearGradient(0, LINE, 0, H);
   ground.addColorStop(0, mixHex('#2a2a78', '#6b5698', d));
   ground.addColorStop(0.4, mixHex('#1a1d62', '#40418e', d));

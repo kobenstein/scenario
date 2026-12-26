@@ -45,7 +45,7 @@ function siteFar(ctx, x, t) {
   form(ctx, limb([[x + 112 - 80 * turn, foot - 157], [x + 112 - 80 * turn, foot - 116]], [0.8, 0.8], 4), '#8a6a9c');
 }
 function land(ctx, t) {
-  for (const [n, tops] of hills().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], ['#c790a8', '#9a78a8'][n], sh(0, LINE, 0, LINE - 56, '#ffd0a0', n ? 0.4 : 0.8));
+  for (const [n, tops] of hills().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], ['#c790a8', '#9a78a8'][n], sh(0, LINE + 9, 0, LINE - 56, '#ffd0a0', n ? 0.4 : 0.8));
   siteFar(ctx, 1690, t);
   const g = ctx.createLinearGradient(0, LINE, 0, LINE + 300);
   for (const [at, tone] of [[0, '#d8a08e'], [0.22, '#a77f9c'], [1, '#6f64a4']]) g.addColorStop(at, tone);

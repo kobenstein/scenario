@@ -80,7 +80,7 @@ export function sky(ctx, see, h, sun, drift) {
     form(ctx, circlePts(sx, sy, 46, 60), hours(h, '#ffd49a', '#fffbe8', '#fff0c4'));
     halo(ctx, sx, sy, 230, warm, 0.9, { flat: 0.25, grain: 0 });
   }
-  for (const [n, tops] of hillsHere().entries()) form(ctx, [...spline(tops, 6).map(([x, y]) => [x, line + y]), [W + 200, line + 8], [-200, line + 8]], [hours(h, '#6a468f', '#bcb6e0', '#a868a0'), hours(h, '#3d3380', '#9d9cd6', '#70509c')][n], sh(0, line, 0, line - 60, hours(h, '#e8848a', '#ffe3bd', '#ffbe8c'), n ? 0.35 : 0.7));
+  for (const [n, tops] of hillsHere().entries()) form(ctx, [...spline(tops, 6).map(([x, y]) => [x, line + y]), [W + 200, line + 8], [-200, line + 8]], [hours(h, '#6a468f', '#bcb6e0', '#a868a0'), hours(h, '#3d3380', '#9d9cd6', '#70509c')][n], sh(0, line + 9, 0, line - 60, hours(h, '#e8848a', '#ffe3bd', '#ffbe8c'), n ? 0.35 : 0.7)); // the ramp begins below their foot, or a dark hair shows where it starts
 }
 
 // ── the land behind the buildings ──
@@ -123,7 +123,7 @@ export function land(ctx, see, t, h) {
     const [leaf, lit] = [[hours(h, '#4b3a86', '#a3a2d8', '#8a5a98'), hours(h, '#352f7c', '#8f92d0', '#67499a'), hours(h, '#252767', '#6f76c0', '#43518f')][n], hours(h, '#a85c86', above > 0.02 ? '#b9bdec' : '#dfe4ff', '#ffb08a')];
     const stands = 1 - 0.75 * above; // from above one sees round crowns, from the ground a hedge down to the grass
     const shape = (list) => (c) => { for (const [x, y, r] of list) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TURN); if (stands > 0.3) c.rect(x - 0.86 * r, y, 1.72 * r, Math.max(0, foot - y)); } };
-    if (above <= 0.02) { form(ctx, shape(seen), leaf, sh(0, foot - 9.5 * k, 0, foot - 4 * k, lit, 0.7)); continue; }
+    if (above <= 0.02) { form(ctx, shape(seen), leaf, sh(0, foot - 13.2 * k, 0, foot - 2.6 * k, lit, 0.78)); continue; } // it begins above the highest crown: inside of them one would see the line where it starts
     seen.sort((one, other) => other[3] - one[3]);
     const every = Math.ceil(seen.length / 6);
     for (let i = 0; i < seen.length; i += every) { // from the back to the front, each row with its own light

@@ -160,7 +160,7 @@ export function mate(ctx, [x, y], k, colour, helmet, [ax, ay], legs = 0) {
   form(ctx, (c) => { const [hx, hy] = at(0.02, 1.7); c.arc(hx, hy, 0.17 * k, Math.PI, 0); c.closePath(); c.rect(hx - 0.18 * k, hy - 0.02 * k, 0.42 * k, 0.05 * k); }, helmet);
 }
 function site(ctx, see, t, dusk) {
-  for (const [n, tops] of hills().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], tone(['#bcb6e0', '#a09fd8'][n], ['#6a4a96', '#4a3a86'][n], dusk), sh(0, LINE, 0, LINE - 66, tone('#ffe3bd', '#e8848a', dusk), n ? 0.4 : 0.75));
+  for (const [n, tops] of hills().entries()) form(ctx, [...spline(tops, 6), [W + 200, LINE + 8], [-200, LINE + 8]], tone(['#bcb6e0', '#a09fd8'][n], ['#6a4a96', '#4a3a86'][n], dusk), sh(0, LINE + 9, 0, LINE - 66, tone('#ffe3bd', '#e8848a', dusk), n ? 0.4 : 0.75)); // the ramp begins below their foot, or a dark hair shows where it starts
   const far = tone('#98a0de', '#4f429a', dusk);
   const [cx, , ck] = see([-9, 0, 84]);
   crane(ctx, cx, LINE + 6, ck, far, { high: 17, way: -1, turn: 0.55 + 0.2 * Math.sin(0.3 * t), rope: 5 });

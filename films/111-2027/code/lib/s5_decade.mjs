@@ -107,11 +107,9 @@ function gate(ctx, [x, y], d, t, { down = 0, marks = 1, glow = 0.5, part = null,
   ctx.restore();
 }
 /** The half year that is left, in true perspective: it becomes the way of the blade. months 0..1 = what is written on it */
-function halfRing(ctx, see, { months = 1, a = 1 } = {}) {
+function halfRing(ctx, see, { months }) {
   const plane = (px, py) => see(SWITCH.put([0.2 - (px / 500) * R, HEART[1] - (py / 500) * R, -0.72])); // one unit of the ring = R / 500
   const pieces = 26;
-  ctx.save();
-  ctx.globalAlpha *= a;
   for (let i = 0; i < pieces; i++) {
     const [from, to] = [0.5 + (0.5 * i) / pieces, 0.5 + (0.5 * (i + 1)) / pieces];
     const middle = ((from + to) / 2 - 0.25) * TURN;
@@ -131,7 +129,6 @@ function halfRing(ctx, see, { months = 1, a = 1 } = {}) {
     yearRing(ctx, 0, 0, 500, { glow: 0, marks: months });
     ctx.restore();
   }
-  ctx.restore();
 }
 
 // ── seven days ──
@@ -278,7 +275,7 @@ function text(ctx, t, p) {
 
 // ── the picture ──
 /** The switch with its half ring, its seven lamps and what is mirrored in the wet ground */
-export function theSwitch(ctx, see, t, p, { lamps = true, months = 0, arc = 1 } = {}) {
+export function theSwitch(ctx, see, t, p, { months = 0 } = {}) {
   const angle = bladeAt(t, p);
   const lit = smooth(p.yes - 0.02, p.yes + 0.14, t);
   const { at } = see;
@@ -291,8 +288,8 @@ export function theSwitch(ctx, see, t, p, { lamps = true, months = 0, arc = 1 } 
     withoutNo(ctx, () => lever(ctx, upside, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t }));
     ctx.restore();
   }
-  lever(ctx, see, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t, between: (c) => { if (arc > 0) halfRing(c, see, { months, a: arc }); } });
-  if (lamps) sevenLamps(ctx, see, t, p);
+  lever(ctx, see, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t, between: (c) => halfRing(c, see, { months }) });
+  sevenLamps(ctx, see, t, p);
 }
 /** Everything from 5.09 to 5.11. see = another camera, for the way into 5.12 · among = what is on the runway there, see lampRows() */
 export function decadeWorld(ctx, t, s, { see: other = null, type: withType = true, among = [] } = {}) {

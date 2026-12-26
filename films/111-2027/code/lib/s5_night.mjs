@@ -65,6 +65,8 @@ export function field(ctx, see, t, { stars = 1, warm = 0 } = {}) {
   const ground = (c) => c.rect(-60, line, W + 120, H + 120 - line);
   if (line > H + 60) return line;
   form(ctx, ground, '#1a1f6a', sh(0, line - 6, 0, line + 260, '#a4709f', 0.9), sh(0, line + 720, 0, line + 170, '#0a0d38', 0.95));
+  ctx.fillStyle = rgba('#a4709f', 0.9); // the horizon lies between two pixels: without this the dark ground shows as a hair
+  ctx.fillRect(-60, line - 0.5, W + 120, 2);
   // the concrete is laid in large plates
   const [cx, , cz] = see.at;
   const joints = { near: [], far: [] };
