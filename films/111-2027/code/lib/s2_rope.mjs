@@ -352,7 +352,10 @@ function youInTheWind(ctx, x, y, h, t, gust) {
 
 // ── the pictures ──────────────────────────────────────────────
 
-/** 2.07 to 2.09. round = false leaves away the rope and the old plane, for the way in */
+/** The shine of the near half of the rope in the air */
+const ropeLight = (ctx, rows, a = 1) => { for (const i of [18, 48, 78]) halo(ctx, rows[i].x, rows[i].y, 5.5 * rows[i].h, P.c2, 0.34 * a, { flat: 0.6 }); };
+
+/** 2.07 to 2.09. For the way in: round = false leaves away the rope and the old plane, 'far' paints only the half of the rope behind the house */
 export function overHome(ctx, t, s, { round = true } = {}) {
   const p = ropePlan(s);
   const see = camera(t, p);
@@ -368,14 +371,14 @@ export function overHome(ctx, t, s, { round = true } = {}) {
   for (const i of levels) skyRing(ctx, see, { at: [0, LEVELS[i].y, 0], r: LEVELS[i].r, w: 0.62, tall: 0.2, lit: 0.8, a: there(i), part: 'all' });
   if (round) rope(ctx, roundRows(see, 0, Math.PI, 72), FAR);
   const behind = Math.sin(roundOf(t, p).a) > 0;
-  if (behind && round) flyer(ctx, see, t, p);
+  if (behind && round === true) flyer(ctx, see, t, p);
   homeHill(ctx, see, t, gust, lamps);
   const [hx, hy, k] = see([0, 0, 0]);
   if (hy - 7.2 * k < H + 20) homeInSummer(ctx, hx, hy, k, t, lamps);
-  if (round) {
+  if (round === true) {
     const rows = roundRows(see, Math.PI, TURN, 96);
     if (rows.some(({ y }) => y > -120)) {
-      for (const i of [18, 48, 78]) halo(ctx, rows[i].x, rows[i].y, 5.5 * rows[i].h, P.c2, 0.34, { flat: 0.6 });
+      ropeLight(ctx, rows);
       rope(ctx, rows);
     }
     if (!behind) flyer(ctx, see, t, p);
@@ -416,8 +419,9 @@ export const rimIsTheRope = {
     const p = ropePlan(s);
     const see = camera(t, p);
     const m = machineAt(t, s);
+    const behindIt = smooth(0.78, 0.97, u); // the far half goes behind the house as soon as we can see the house
     if (u < 0.5) dust(ctx, t, s, { text: 1 - smooth(0.04, 0.28, u) });
-    else overHome(ctx, t, s, { round: false });
+    else overHome(ctx, t, s, { round: behindIt > 0 ? 'far' : false });
     form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(NIGHT, u < 0.5 ? smooth(0.08, 0.48, u) : 1 - smooth(0.5, 0.98, u)));
     // the whole circle of the rim becomes the whole round: its lower part comes up from below and is the far half
     const move = smooth(0.24, 0.94, u);
@@ -426,10 +430,15 @@ export const rimIsTheRope = {
       const angle = first + (wide * i) / (rows.length - 1);
       return { a: row.a, x: mix(m.x + share * m.r * Math.cos(angle), row.x, move), y: mix(m.y + share * m.r * Math.sin(angle), row.y, move), h: mix((m.r * (1 - INNER)) / 2, row.h, move) };
     });
+    const near = between(roundRows(see, Math.PI, TURN, 96), -Math.PI / 2 - 0.68, 1.36);
+    ctx.save();
+    ctx.globalAlpha *= smooth(0.1, 0.3, u) * (1 - behindIt);
+    if (move > 0.2 && behindIt < 1) rope(ctx, between(roundRows(see, 0, Math.PI, 72), -Math.PI / 2 + 0.68, TURN - 1.36), { ...FAR, strands: smooth(0.3, 0.66, u) });
+    ctx.restore();
     ctx.save();
     ctx.globalAlpha *= smooth(0.1, 0.3, u);
-    if (move > 0.2) rope(ctx, between(roundRows(see, 0, Math.PI, 72), -Math.PI / 2 + 0.68, TURN - 1.36), { ...FAR, strands: smooth(0.3, 0.66, u) });
-    rope(ctx, between(roundRows(see, Math.PI, TURN, 96), -Math.PI / 2 - 0.68, 1.36), { strands: smooth(0.3, 0.66, u), hairs: smooth(0.6, 1, u), shine: smooth(0.2, 0.55, u) });
+    if (u > 0.6) ropeLight(ctx, near, smooth(0.6, 1, u));
+    rope(ctx, near, { strands: smooth(0.3, 0.66, u), hairs: smooth(0.6, 1, u), shine: smooth(0.2, 0.55, u) });
     ctx.restore();
     if (u > 0.5) {
       ctx.save();

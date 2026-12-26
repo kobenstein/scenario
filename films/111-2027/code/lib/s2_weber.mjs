@@ -377,7 +377,7 @@ function focused(ctx, clip, soft) {
 function filmInTheFinder(ctx, near, finder, outside, clip, { shown, edge, soft = 0 }) {
   const grow = (from, to) => Math.exp(mix(Math.log(from), Math.log(to), near));
   const [x, y] = [mix(finder.x, W / 2, near), mix(finder.y, H / 2, near)];
-  const [w, h] = [grow(finder.w, W + 6), grow(finder.h, H + 4)];
+  const [w, h] = [grow(finder.w, W), grow(finder.h, H)];
   through(ctx, { x: finder.x, y: finder.y, r: finder.w / 2 }, { x, y, r: w / 2 }, outside);
   if (shown <= 0) return;
   const frame = (more) => (c) => c.roundRect(x - w / 2 - more, y - h / 2 - more, w + 2 * more, h + 2 * more, 0.023 * w * (1 - near));
@@ -416,7 +416,7 @@ export const finderOpens = {
 export const finderCloses = {
   k: 'fn',
   lead: 0.12,
-  dur: 1.42, // over before the frames of the real film are
+  dur: 1.2, // over before the frames of the real film are
   fn(ctx, u, clip, after, t, s) {
     if (u === 0) return clip(ctx);
     if (u >= 1) return after(ctx);
@@ -558,8 +558,8 @@ const MIDDLE = { x: (PANE.x0 + PANE.x1) / 2, y: (PANE.y0 + PANE.y1) / 2, w: PANE
 /** 2.13 → 2.14: we go up to the finder that has gone dark, and its black glass is a window at night */
 export const screenIsTheWindow = {
   k: 'fn',
-  lead: 0.7,
-  dur: 1.3,
+  lead: 0.55,
+  dur: 1.15,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
@@ -580,10 +580,11 @@ export const screenIsTheWindow = {
       through(ctx, seen, here, (c) => atTheWindow(c, t, weberPlan(s)));
       ctx.restore();
     };
+    const black = smooth(0, 0.12, u); // the glass of the finder gets quite dark, then there is something behind it
     if (u < 0.6) {
       through(ctx, { x: from.x, y: from.y, r: from.w / 2 }, here, before);
       form(ctx, full, rgba('#120c42', smooth(0.06, 0.56, u)));
-      clipped(ctx, pane, (c) => through(c, seen, here, after));
+      if (black >= 1) clipped(ctx, pane, (c) => through(c, seen, here, after));
     } else {
       through(ctx, seen, here, after);
       form(ctx, (c) => {
@@ -596,7 +597,7 @@ export const screenIsTheWindow = {
         c.closePath();
       }, rgba('#120c42', 1 - smooth(0.62, 0.99, u)));
     }
-    form(ctx, pane, rgba('#0c1042', 1 - smooth(0.2, 0.86, u)));
+    form(ctx, pane, rgba('#0c1042', black * (1 - smooth(0.2, 0.86, u))));
     if (u > 0.3) him(u < 0.6 ? smooth(0.3, 0.6, u) : 1);
     return undefined;
   },
@@ -605,8 +606,8 @@ export const screenIsTheWindow = {
 /** 2.14 → 2.15: it gets light outside, so the mirror fades. The window goes past us, and before us lies the field in August. */
 export const glassIsTheSky = {
   k: 'fn',
-  lead: 0.46,
-  dur: 1.3,
+  lead: 0.3,
+  dur: 1.2,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);

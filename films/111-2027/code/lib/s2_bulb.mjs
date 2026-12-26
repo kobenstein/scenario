@@ -1,5 +1,5 @@
 // What Dr. Weber works with in 2.10 and 2.15 to 2.18: a large glass bulb, the lamp of the golden row it is screwed into, and the crate the bulbs come from. All measures in millimetres, y up is negative.
-import { blob, circlePts, clamp, form, halo, limb, mix, mixHex, orb, P, prng, rgba, scaled, sh, type } from '../../../../bausatz/index.mjs';
+import { blob, circlePts, clamp, form, halo, limb, mix, mixHex, orb, P, prng, rgba, scaled, sh, trace } from '../../../../bausatz/index.mjs';
 import { box, onFace } from './solid.mjs';
 
 const TURN = 2 * Math.PI;
@@ -113,12 +113,29 @@ const WOOD = { front: '#8a5560', lit: '#f0a868', dark: '#3c2450', side: '#5c3a58
 const STAND = Array.from({ length: 15 }, (_, i) => [-0.3 + 0.15 * (i % 5) + (Math.floor(i / 5) % 2 ? 0.03 : -0.02), 0.17 - 0.16 * Math.floor(i / 5)]);
 /** Which of them is taken out when: the last ones in this list stay longest */
 const TAKEN = [12, 7, 3, 10, 1, 14, 5, 8, 0, 11, 4, 13, 2, 9, 6];
+/** The stencil on the front of the crate, for something that breaks easily: a glass with a crack, and two arrows that point up. In centimetres round (0, 0), wood = the colour behind it */
+function stamp(c, colour, wood) {
+  form(c, (q) => {
+    q.moveTo(-19.6, -10);
+    q.bezierCurveTo(-20, -3.4, -17.4, 1.3, -14.4, 2);
+    q.lineTo(-14.4, 7);
+    q.bezierCurveTo(-14.4, 8.3, -18.2, 8.2, -18.4, 10);
+    q.lineTo(-8.2, 10);
+    q.bezierCurveTo(-8.4, 8.2, -12.2, 8.3, -12.2, 7);
+    q.lineTo(-12.2, 2);
+    q.bezierCurveTo(-9.2, 1.3, -6.6, -3.4, -7, -10);
+    q.closePath();
+    for (const x of [6.4, 17.4]) trace(q, [[x, -10], [x + 4.6, -4], [x + 1.6, -4], [x + 1.6, 5.4], [x - 1.6, 5.4], [x - 1.6, -4], [x - 4.6, -4]]);
+    q.rect(1.4, 8, 21, 2);
+  }, colour);
+  form(c, [[-12.6, -10.4], [-11, -7], [-12.9, -5.8], [-11.2, -2.2], [-14.2, -5.6], [-12.5, -6.8], [-14.4, -10.4]], wood);
+}
 
 /**
  * The crate with his bulbs, open at the top: see = the camera, at = [x, z] on the ground, left = how many of the 15 bulbs are still in it
  * sun = the low light as for bulb(), warm = [colour, 0..1]: light of the lit row on its left side, old 0..1 = how grey the wood has become, snow 0..1 = how much snow lies on it, tone = the light
  */
-export function crate(ctx, see, [x, z], { left = 15, sun = [-1, 1], tone = '#ffcf8a', night = 0, warm = 0, old = 0, snow = 0, write = true } = {}) {
+export function crate(ctx, see, [x, z], { left = 15, sun = [-1, 1], tone = '#ffcf8a', night = 0, warm = 0, old = 0, snow = 0 } = {}) {
   const [wide, deep, high] = [0.44, 0.28, 0.4];
   const to = ([out, up, right]) => see([x + right, up, z - out]);
   const from = [z - see.at[2], see.at[1], see.at[0] - x];
@@ -152,7 +169,7 @@ export function crate(ctx, see, [x, z], { left = 15, sun = [-1, 1], tone = '#ffc
     });
   }
   for (const end of [-1, 1]) wall([[deep + 0.022, deep + 0.045], [0.0, high + 0.012], [end * wide - 0.03, end * wide + 0.03]], { out: [colour(WOOD.front), across(light, 0.8 * sun[1], 0.6)], left: [colour(WOOD.side), warm > 0 && across('#ffb45c', 0.9 * warm, 1)], right: colour(WOOD.dark), top: colour(WOOD.lit) });
-  if (write) onFace(ctx, to, [deep + 0.023, 0.165, 0], (c) => type(c, 'FRAGILE', 0, 0, { size: 13.5, font: 'sans', weight: 800, sp: 0.05, color: rgba(mixHex('#ffe3bf', '#8a8fd8', n), 0.86), align: 'center' }));
+  onFace(ctx, to, [deep + 0.023, 0.21, 0], (c) => stamp(c, rgba(mixHex('#ffe3bf', '#8a8fd8', n), 0.86), colour(WOOD.front)));
   if (snow > 0) {
     const random = prng(5);
     const [ax, ay, k] = to([deep + 0.02, high, 0]);

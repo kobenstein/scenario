@@ -1,6 +1,6 @@
 // 2.19, 2.20 · You kick a pebble against the foot of the tower. It bounces off, and up there nobody stirs. The pebble rolls on along the cyan row, which has been burning for ten years: high grass stands between its lamps, and a bird has built its nest on one of them.
 // Metres: x to the right, z away from us, y up. The lens starts just above the concrete at [0, 0.17, 0]. The tower stands on the right, the cyan row runs to the left at z = ROW. 2.21 and 2.22 (s2_watchers) happen in the same place, behind the grass.
-import { art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, mixHex, P, prng, rgba, s2, sh, W, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, P, prng, rgba, s2, sh, W, xo } from '../../../../bausatz/index.mjs';
 import { eye, outline, together } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
@@ -465,28 +465,55 @@ export function placeOfPebble(ctx, t, s, { people = null, open = 0, height = -8.
   }
 }
 
-/** Dark blades close in front of the lens. up 0..1 = how far they have risen, open 0..1 = how far they have gone apart */
-function bladesAtTheLens(ctx, t, up, open) {
-  const random = prng(218);
-  for (let i = 0; i < 34; i++) {
-    const [at, bend, thick, high, pick] = [(i + 0.8 * random()) / 34, random() - 0.5, 34 + 58 * random(), random(), random()];
-    const x0 = -160 + 2240 * ((at * 9) % 1);
-    const x = x0 + (x0 - W / 2) * 2.1 * open + Math.sign(x0 - W / 2) * 260 * open;
-    const long = 1500 + 420 * high;
-    const foot = mix(H + long - 160 * high, H + 60, up) + 140 * open;
-    const wave = 330 * bend + 30 * Math.sin(2 * t + i);
-    const wide = thick * (1 + 0.8 * open);
-    const spine = [0, 0.2, 0.4, 0.6, 0.8, 1].map((share) => [x + wave * share ** 2.2, foot - long * share]);
-    const edge = [1, 0.96, 0.8, 0.56, 0.27, 0.01].map((share) => Math.max(1, wide * share));
-    form(ctx, limb(spine, edge, 40), pick > 0.5 ? '#161c5c' : '#0d1140', sh(x - wide, 0, x + 0.3 * wide + 0.3 * wave, 0, '#070a2e', 0.7), sh(x + wide * 1.1 + 0.4 * wave, 0, x + 0.3 * wide + 0.2 * wave, 0, '#5a63c8', 0.75 * pick));
-    if (pick > 0.55) form(ctx, limb(spine.map(([px, py]) => [px - 0.1 * wide, py]), edge.map((r) => Math.max(0.4, 0.045 * r)), 30), rgba('#8f97ea', 0.4));
+/** The tall grass right in front of the lens, in metres: where a blade stands (x to the right, z away from us), how high and how wide it is, how far it leans, how much light it gets, and whether it carries an ear */
+const TALL = () => memo('tall grass at the lens', () => {
+  const random = prng(2191);
+  return Array.from({ length: 128 }, (_, i) => {
+    const z = 0.42 + 2.7 * (((i * 0.618) % 1) * 0.8 + 0.2 * random());
+    const side = i % 2 ? 1 : -1;
+    return { z, x: side * (0.03 + (0.98 * z + 0.1) * random()), high: 0.56 + 0.46 * random(), wide: 0.006 + 0.01 * random(), lean: 0.34 * (random() - 0.5) + 0.05 * side, light: random(), ear: random() > 0.76, phase: 7 * random() };
+  }).sort((one, two) => two.z - one.z);
+});
+/** We sink into this grass and push through it. eyes = metres over the ground, way = metres we have gone forward, line = height of the horizon in the picture */
+function throughTheGrass(ctx, t, eyes, way, line) {
+  for (const { z, x, high, wide, lean, light, ear, phase } of TALL()) {
+    const deep = z - way;
+    const there = smooth(0.13, 0.27, deep);
+    if (there <= 0) continue;
+    const [k, aside] = [1100 / deep, Math.sign(x) * 0.17 * (1 - smooth(0.2, 0.95, deep))]; // what stands in our way bends to the side
+    const sway = lean + 0.035 * Math.sin(2.1 * t + phase) + 1.6 * aside;
+    const at = (share) => [W / 2 + k * (x + aside + sway * Math.max(0, share) ** 2.1), line + k * (eyes - high * share)];
+    if (at(1)[1] > H + 80) continue;
+    const spine = [-0.5, 0, 0.22, 0.44, 0.64, 0.82, 1].map(at);
+    if (Math.min(...spine.map(([px]) => px)) > W + 200 || Math.max(...spine.map(([px]) => px)) < -200) continue;
+    const half = k * wide * (ear ? 0.42 : 1);
+    const far = Math.round(8 * smooth(0.5, 2.4, deep)) / 8;
+    const [px, py] = spine[4];
+    ctx.save();
+    ctx.globalAlpha *= there;
+    form(ctx, limb(spine, [1, 1, 0.98, 0.84, 0.62, 0.36, ear ? 0.3 : 0.02].map((share) => Math.max(0.6, half * share)), 44), mixHex('#0e1346', '#2f3186', far), sh(px + half, py + 0.2 * half, px - 0.2 * half, py, '#070a2e', 0.75), light > 0.35 && sh(px - 1.1 * half, py - 0.2 * half, px - 0.1 * half, py, light > 0.7 ? '#e59aa0' : '#6f78d8', 0.8 * light));
+    if (ear) {
+      const [[ax, ay], [bx, by]] = [at(0.84), at(1.02)];
+      form(ctx, limb([[ax, ay], [mix(ax, bx, 0.5), mix(ay, by, 0.5)], [bx, by]], [0.8 * half, 2.3 * half, 0.5 * half], 24), mixHex('#241a5a', '#5b3f86', far), sh(ax - 2 * half, mix(ay, by, 0.5), ax + half, mix(ay, by, 0.5), '#f0a79c', 0.8));
+    }
+    ctx.restore();
   }
 }
-/** 2.18 → 2.19: beside the lever the camera sinks to the ground, into the grass that has grown there. When the blades go apart, a pebble lies in front of us. */
+/** What stands between the blades in the middle of the grass: the last of the evening, low over the ground. line = height of the horizon, a = 0..1 how much of it there is */
+function duskInTheGrass(ctx, line, a) {
+  if (a <= 0) return;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), '#161a5c', sh(0, line, 0, line - 720, '#7b4589', 0.95, 1.5), sh(0, line, 0, line - 300, '#d68792', 0.62, 1.8), sh(0, line + 150, 0, line - 10, '#1a1c62', 1, 1.2));
+  ctx.globalAlpha *= smooth(0.45, 0.95, a); // the hard edge of the ground goes before your legs come
+  form(ctx, (c) => c.rect(-60, line, W + 120, H), '#1a1c62', sh(0, H, 0, line, '#0d1144', 0.9, 1.4));
+  ctx.restore();
+}
+/** 2.18 → 2.19: beside the lever the camera sinks to the ground, into the grass that has grown there. We push through between the blades, and behind them a pebble lies in front of your foot */
 export const downToThePebble = {
   k: 'fn',
   lead: 0.3,
-  dur: 0.96,
+  dur: 1.02,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
@@ -495,8 +522,9 @@ export const downToThePebble = {
       const down = smooth(0, 0.62, u);
       juneFirst(ctx, t, s, { see: eye({ at: [from.at[0] + 0.1 * down, mix(from.at[1], 0.42, down), from.at[2] + 0.35 * down], yaw: from.yaw + 0.04 * down, pitch: from.pitch + 0.05 * down, f: from.f }), word: 1 - smooth(0.02, 0.3, u) });
     } else after(ctx);
-    form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0a0d38', u < 0.5 ? 0.96 * smooth(0.22, 0.5, u) : 0.96 * (1 - smooth(0.5, 0.86, u))));
-    bladesAtTheLens(ctx, t, smooth(0.04, 0.5, u), smooth(0.46, 1, u));
+    const line = mix(620, 780, smooth(0.22, 0.6, u));
+    duskInTheGrass(ctx, line, u < 0.5 ? smooth(0.2, 0.48, u) : 1 - smooth(0.52, 0.86, u));
+    throughTheGrass(ctx, t, mix(2.3, 0.34, smooth(0, 0.46, u)), 3.05 * s2(lin(0.22, 1.03, u)), line);
     return undefined;
   },
 };
