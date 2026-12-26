@@ -6,7 +6,6 @@ import {
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
-import { childF } from './people.mjs';
 import { skyRing } from './ring.mjs';
 import { fullArm } from './s3_teile.mjs';
 
@@ -319,7 +318,9 @@ const SHOW = [ // where, when after midnight, how wide, colour, rays
 export function firework(ctx, t, p, a = 1) {
   SHOW.forEach(([at, later, r, colour, rays], i) => burst(ctx, at, t - p.midnight - later, r, colour, { rays, seed: i, a, life: 1.8 }));
 }
-function confetti(ctx, t, p) {
+/** The light they throw on everything: [[x, y] in px of the city, colour, strength 0..1] of all blossoms that have just opened */
+export const flashes = (t, p) => SHOW.map(([at, later, , colour]) => [at, COLOURS[colour][1], t - p.midnight - later]).filter(([, , since]) => since > 0 && since < 1.7).map(([at, colour, since]) => [at, colour, lin(0, 0.07, since) * Math.exp(-2.2 * since)]);
+export function confetti(ctx, t, p) {
   const since = t - p.midnight - 0.1;
   if (since <= 0) return;
   const random = prng(2360);
@@ -352,7 +353,7 @@ const QUAY = [ // x and height of the head, size, coat, hair, hat, turn of the h
   { x: -170, y: 980, k: 1.2, coat: 0, hair: 'short', hat: 0, turn: 0.4, near: 1 }, { x: 2104, y: 980, k: 1.2, coat: 2, hair: 'bun', hat: 0, turn: -0.4, near: 1 },
 ];
 const lookOf = (one, tone) => dress(COATS[tone][one.coat], SKIN[tone], { hair: tone === 'gold' ? '#1c1236' : '#0e1238' });
-function paperHat(c, kind, tone, tilt) { // over a head whose middle is at the origin
+export function paperHat(c, kind, tone, tilt) { // over a head whose middle is at the origin
   const [base, lit, dark] = HATS[kind];
   c.save();
   c.rotate(tilt);

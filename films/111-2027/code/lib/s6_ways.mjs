@@ -2,6 +2,7 @@
 import { form, H, halo, lin, mix, mixHex, rgba, s2, scaled, sh, trace, W, withUnit } from '../../../../bausatz/index.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
+import { asleepCamera, asleepPlan, insideYourRoom, OUTSIDE, PANE } from './s6_asleep.mjs';
 import { awake } from './s6_awake.mjs';
 import { doorAt } from './s6_bus.mjs';
 import { cab, fieldHorizon, fieldLamps, grassLamp, STRUT } from './s6_cab.mjs';
@@ -9,7 +10,7 @@ import { callHorizon, callPicture, callSheet, onCallRing } from './s6_call.mjs';
 import { everybody, everybodyPlan, finger, KEY } from './s6_everybody.mjs';
 import { eveningAt, father, receiverAt } from './s6_father.mjs';
 import { drawingInKitchen } from './s6_kitchen.mjs';
-import { FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
+import { cityAtMidnight, confetti, FAR_AWAY, housesAtMidnight, midnightCamera, midnightPlan, quay, seaAtMidnight, SHORE, skyAtMidnight } from './s6_midnight.mjs';
 import { LYING, palm, receiverAlone } from './s6_palm.mjs';
 import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
@@ -300,6 +301,23 @@ export function pastDecember(ctx, u, before, after, t, s) {
     atTheEdge(c);
     falling(c, t, 1 - s2(lin(0, 0.4, u)));
   });
+}
+
+/** S.23 → S.24 · We go back from the harbour, the crowd sinks away under us, and the firework stands behind your window */
+export function backThroughYourWindow(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const next = timesOf(s, 'S.24', 'S.25');
+  const p = asleepPlan(next);
+  const { size, x, y } = midnightCamera(t, p.show);
+  const share = smooth(0, 1, u);
+  const mine = asleepCamera(t, p);
+  const city = between([size, 0, 0, size, x * (1 - size), y * (1 - size)], joined(mine, OUTSIDE), share, [960, 640]);
+  under(ctx, city, (c) => cityAtMidnight(c, t, p.show));
+  if (u < 0.75) under(ctx, joined([1, 0, 0, 1, 0, 760 * smooth(0, 0.72, u)], city), (c) => { quay(c, t, p.show); confetti(c, t, p.show); });
+  const z = Math.exp(Math.log(4.8) * (1 - share)); // the frame of the window, its bar and the balloon come in from outside the picture
+  const [cx, cy] = [(PANE.x0 + PANE.x1) / 2, (PANE.y0 + PANE.y1) / 2];
+  under(ctx, joined(mine, [z, 0, 0, z, cx * (1 - z), cy * (1 - z)]), (c) => insideYourRoom(c, t, next, { closer: 860 * (1 - share) ** 0.8 }));
 }
 
 /** S.02 → S.03 · Down to the drawing that lies on the table. In the light of its door the real bus appears, at the same place */

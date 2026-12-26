@@ -1,4 +1,5 @@
 // The ending · "Your line", S.01 to S.38 and the end screen
+import { asleep } from '../lib/s6_asleep.mjs';
 import { awake } from '../lib/s6_awake.mjs';
 import { bus } from '../lib/s6_bus.mjs';
 import { cab } from '../lib/s6_cab.mjs';
@@ -12,7 +13,7 @@ import { pathPicture } from '../lib/s6_path.mjs';
 import { clarksHouseAndHand, stencil } from '../lib/s6_stencil.mjs';
 import { walk } from '../lib/s6_walk.mjs';
 import {
-  barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
+  backThroughYourWindow, barIsStrut, doorIsWindow, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
@@ -28,5 +29,6 @@ export default () => [
   { id: 'S.17', draw: clarksHouseAndHand, out: { k: 'fn', lead: 0, dur: 1.36, fn: nightIsStencil } }, // the whole night is a stencil, and the light in the window is paint
   { id: 'S.18', draw: stencil, out: { k: 'fn', lead: 0.5, dur: 1.3, fn: slatsAreLamps } }, // with S.19 and S.20: one ride along the fence. Its planks are the lamps of runway 27
   { id: 'S.21', draw: walk, out: { k: 'fn', lead: 0.2, dur: 1.1, fn: pastDecember } }, // over the last hill to the harbour that stood behind December all the time
-  { id: 'S.22', draw: midnight }, // with S.23
+  { id: 'S.22', draw: midnight, out: { k: 'fn', lead: 0.42, dur: 1.15, fn: backThroughYourWindow } }, // with S.23. The firework stands behind your window
+  { id: 'S.24', draw: asleep },
 ];
