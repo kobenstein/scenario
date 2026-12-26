@@ -1,4 +1,4 @@
-// 2.10 and 2.15 to 2.17 · An evening in August on the runway. Dr. Weber screws bulb after bulb into the dark golden row. Then the sun is gone, and so is he, and only his crate stands in the grass.
+// 2.10 and 2.15 to 2.17 · An evening in August on the runway. Dr. Weber screws bulb after bulb into the dark golden row and stands still when the sun is gone. The first ring of a year goes over him, and then only his crate stands in the grass.
 // Two years and one day pass over it. The sun of that one day comes down into the first bulb, and his lamps go on, one after the other, to the horizon.
 import {
   art, at as rises, blob, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, rgba, s2, sh, trace, W, words, xo,
@@ -10,6 +10,7 @@ import { CAST } from './people.mjs';
 import { yearRing } from './ring.mjs';
 import { BULB, bulb, crate, LAMP, post } from './s2_bulb.mjs';
 import { cutOut } from './s2_cutout.mjs';
+import { lightOver, ringOfLight } from './s2_light.mjs';
 import { windowAt } from './s2_rope.mjs';
 import { FAR, grass, grassAtItsFoot, groundOf, inTheSky, lamps, shadowTip, skyOver, sunDisc } from './s2_row.mjs';
 import { whiteCoat } from './s2_whitecoat.mjs';
@@ -521,12 +522,15 @@ export const windowIsTheBulb = {
     const see = camera(t, p);
     const [bx, by, bk] = see([0, LAMP.high, 0]);
     const glass = { x: bx, y: by + ((BULB.thread - 64 * screwing(t, p).out - BULB.middle) * bk) / 1000, r: 0.1 * bk };
-    const now = zoomBetween({ x: pane.x, y: pane.y, r: pane.w }, glass, smooth(0, 0.72, u));
-    if (u < 0.5) through(ctx, { x: pane.x, y: pane.y, r: pane.w }, now, before);
-    else after(ctx);
-    form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#1a1440', u < 0.5 ? smooth(0.06, 0.48, u) : 1 - smooth(0.52, 0.94, u)));
+    const now = zoomBetween({ x: pane.x, y: pane.y, r: pane.w }, glass, smooth(0, 0.66, u));
+    const open = smooth(0.3, 0.97, u); // the evening runs out of the glass in a circle, over the night
+    if (open < 1) through(ctx, { x: pane.x, y: pane.y, r: pane.w }, now, before);
+    if (open > 0) {
+      const far = mix(0.9 * now.r, 2200, open ** 1.7);
+      lightOver(ctx, 'the evening round the bulb', (c) => through(c, glass, now, after), ringOfLight(now.x, now.y, 0, 0.9 * far, 0.26 * far));
+    }
     const round = smooth(0.05, 0.62, u);
-    const there = smooth(0.02, 0.2, u) * (1 - smooth(0.62, 0.98, u));
+    const there = smooth(0.02, 0.2, u) * (1 - smooth(0.6, 0.98, u));
     const flat = pane.h / pane.w;
     const patch = Array.from({ length: 96 }, (_, i) => {
       const a = (i / 96) * 2 * Math.PI;

@@ -158,6 +158,31 @@ function beamAt(t, p) {
   return { angle: mix(GOAL + 3.7, GOAL, eased) - 0.05 * Math.sin(7 * after) * Math.exp(-4 * after), half: mix(0.25, 0.052, smooth(p.found - 0.12, p.found + 0.42, t)) };
 }
 
+/** The ampoule and its tape. early 0..1 = it is still the only thing there and stands in a quiet light from above, full = how full it is, awake = how much of the crowd is there */
+function lampAndTape(ctx, t, p, lamp, { early, full, awake }) {
+  const size = lamp.h / BOTTLE.h;
+  if (early > 0) {
+    form(ctx, [[lamp.x - 90 * size, -60], [lamp.x + 90 * size, -60], [lamp.x + 560 * size, lamp.foot], [lamp.x - 560 * size, lamp.foot]], null, sh(0, -60, 0, lamp.foot, '#4a40a8', 0.6 * early));
+    halo(ctx, lamp.x, lamp.foot, 640 * size, '#7a70e0', 0.95 * early, { flat: 0.2, grain: 0.5 });
+    halo(ctx, lamp.x, lamp.foot, 330 * size, '#d6d2ff', 0.55 * early * (1 - full), { flat: 0.17, grain: 0.4 });
+    form(ctx, (c) => c.ellipse(lamp.x + 26 * size, lamp.foot + 4 * size, 186 * size, 17 * size, 0, 0, TURN), rgba('#0b0c36', 0.55 * early));
+  }
+  const close = (draw) => {
+    ctx.save();
+    ctx.translate(lamp.x, lamp.y);
+    ctx.scale(size, size);
+    ctx.translate(-BOTTLE.x, -BOTTLE.y);
+    draw();
+    ctx.restore();
+  };
+  halo(ctx, lamp.x, lamp.foot, 0.8 * lamp.h, '#e8805a', 0.8 * full, { flat: 0.2 });
+  halo(ctx, lamp.x, lamp.y, 1.05 * lamp.h, '#e8805a', 0.4 * full * awake);
+  close(() => recipe(ctx, t, p, 'back'));
+  const printed = (i) => lin(p.top - 0.42 + 0.1 * i, p.top - 0.2 + 0.1 * i, t);
+  ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: full, shine: 0.75 * full, full: 0.04 + 0.96 * full, clear: 1 - smooth(0.15, 0.95, full), laid: laidAt(t, p), words: [printed(0), printed(1), printed(2)] });
+  close(() => recipe(ctx, t, p, 'front'));
+}
+
 /** 2.03. dark 0..1 = the crowd and the sky go out (for the way into the next picture), lamp false = without the ampoule */
 export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}) {
   const p = crowdPlan(s);
@@ -259,31 +284,8 @@ export function crowdPicture(ctx, t, s, { dark = 0, lamp: withLamp = true } = {}
     ctx.restore();
   }
   if (awake < 1) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(DARK, 1 - awake), sh(-60, 900, 1180, 400, '#3a3596', 0.75 * (1 - awake) * (1 - dark)));
-  if (!withLamp) return;
-  // the ampoule and its tape
-  const size = lamp.h / BOTTLE.h;
-  const early = (1 - awake) * (1 - dark); // as long as it is the only thing there, it stands in a quiet light from above
-  if (early > 0) {
-    form(ctx, [[lamp.x - 90 * size, -60], [lamp.x + 90 * size, -60], [lamp.x + 560 * size, lamp.foot], [lamp.x - 560 * size, lamp.foot]], null, sh(0, -60, 0, lamp.foot, '#4a40a8', 0.6 * early));
-    halo(ctx, lamp.x, lamp.foot, 640 * size, '#7a70e0', 0.95 * early, { flat: 0.2, grain: 0.5 });
-    halo(ctx, lamp.x, lamp.foot, 330 * size, '#d6d2ff', 0.55 * early * (1 - full), { flat: 0.17, grain: 0.4 });
-    form(ctx, (c) => c.ellipse(lamp.x + 26 * size, lamp.foot + 4 * size, 186 * size, 17 * size, 0, 0, TURN), rgba('#0b0c36', 0.55 * early));
-  }
-  const close = (draw) => {
-    ctx.save();
-    ctx.translate(lamp.x, lamp.y);
-    ctx.scale(size, size);
-    ctx.translate(-BOTTLE.x, -BOTTLE.y);
-    draw();
-    ctx.restore();
-  };
-  halo(ctx, lamp.x, lamp.foot, 0.8 * lamp.h, '#e8805a', 0.8 * full, { flat: 0.2 });
-  halo(ctx, lamp.x, lamp.y, 1.05 * lamp.h, '#e8805a', 0.4 * full * awake);
-  close(() => recipe(ctx, t, p, 'back'));
-  const printed = (i) => lin(p.top - 0.42 + 0.1 * i, p.top - 0.2 + 0.1 * i, t);
-  ampoule(ctx, lamp.x, lamp.y, lamp.h, t, { glow: full, shine: 0.75 * full, full: 0.04 + 0.96 * full, clear: 1 - smooth(0.15, 0.95, full), laid: laidAt(t, p), words: [printed(0), printed(1), printed(2)] });
-  close(() => recipe(ctx, t, p, 'front'));
-  if (dark < 0.5) { // the words are gone before the camera pushes them out of the picture
+  if (withLamp) lampAndTape(ctx, t, p, lamp, { early: (1 - awake) * (1 - dark), full, awake });
+  if (dark < 0.5) { // the words go out with the crowd
     ctx.save();
     ctx.globalAlpha *= 1 - 2 * dark;
     words(ctx, t, [{ w: 'FITS', t: p.text }, { w: 'ONE', t: p.text + 0.15 }, { w: 'PERSON', t: p.text + 0.3 }], 1318, 204, { size: 96, font: 'sans', weight: 800, sp: 1, gap: 0.3, lead: 0, dur: 0.34, align: 'center' });

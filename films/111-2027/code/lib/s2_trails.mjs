@@ -58,12 +58,13 @@ const feathers = () => art('ice clouds', 3400, 760, (c) => {
 const heaps = () => art('evening heaps', 3600, 600, (c) => {
   const random = prng(2292);
   for (const [layer, tone, lit, foot] of [[0, '#8a5f9f', '#ffc493', 370], [1, '#4a3d8c', '#f3a183', 480]]) {
+    form(c, (q) => q.rect(0, foot - 90, 3600, 700), null, sh(0, foot + 20, 0, foot - 90, layer ? '#4a3d8c' : '#7a5698', 1)); // haze between their feet, or the bright sky would look through under them
     for (let i = 0; i < 11 - 3 * layer; i++) {
       const count = 11 - 3 * layer;
       const [mid, half, tall] = [((i + 0.6 * random()) / count) * 3600, (170 + 150 * random()) * (1 + 0.45 * layer), (78 + 70 * random()) * (1 + 0.3 * layer)];
       const crowns = Array.from({ length: 9 }, (_, j) => { const out = (j - 4) / 4 + 0.08 * (random() - 0.5); return [mid + out * half, foot + 40 - tall * Math.max(0, 1 - out * out) * (0.72 + 0.5 * random()), (0.3 + 0.16 * random()) * half * (1.05 - 0.55 * Math.abs(out))]; });
-      const heap = (dx, dy) => (d) => { for (const [x, y, r] of crowns) { d.moveTo(x + dx + r, y + dy); d.arc(x + dx, y + dy, r, 0, TURN); } d.rect(mid - 1.08 * half + dx, foot + 40 + dy, 2.16 * half, 420); };
-      form(c, heap(0, 0), lit);
+      const heap = (dx, dy, filled = true) => (d) => { for (const [x, y, r] of crowns) { d.moveTo(x + dx + r, y + dy); d.arc(x + dx, y + dy, r, 0, TURN); if (filled) d.rect(x + dx - r, y + dy, 2 * r, 700); } }; // filled = down to the lower edge, so that nothing bright looks through between its crowns
+      form(c, heap(0, 0, false), lit);
       form(c, heap(-7 - 4 * layer, 7 + 4 * layer), tone, sh(mid + half, foot - tall, mid - 0.2 * half, foot + 0.5 * tall, lit, 0.62), sh(0, foot + 190, 0, foot - 30, layer ? '#1e1a5c' : '#5a448f', 0.95));
     }
   }
@@ -211,9 +212,9 @@ function saying(ctx, t, q, x0, a) {
     words(ctx, t, [{ w: 'NO', t: q.think + 0.26 }, { w: 'DIFFERENCE', t: q.nothing - 0.06 }], 104, 318, { size: 146, lead: 0 });
     ctx.restore();
   }
-  const name = (text, x, y, color, from) => type(ctx, text, x - x0 + 960, y, { size: 44, font: 'sans', weight: 700, sp: 2, color, a: smooth(from, from + 0.3, t), align: 'left' });
-  name('WITH IT', 170, level(170) - 64, '#ffe3a0', q.a + 0.62);
-  name('WITHOUT IT', 170, level(170) + 86, '#eee9ff', q.a + 0.82);
+  const name = (text, x, y, color, from, size = 48) => type(ctx, text, x - x0 + 960, y, { size, font: 'sans', weight: 700, sp: 2, color, a: smooth(from, from + 0.3, t), align: 'left' });
+  name('WITH IT', 170, level(170) - 66, '#ffe3a0', q.a + 0.62, 60);
+  name('WITHOUT IT', 170, level(170) + 104, '#eee9ff', q.a + 0.82, 60);
   name('WITH IT', 2290, level(2290) - 74, '#ffe3a0', q.all + 0.5);
   name('WITHOUT IT', 2020, level(2020) + 146, '#eee9ff', q.all + 0.44);
   words(ctx, t, [{ w: 'YOUR', t: q.your }], 104, 232, { size: 148, lead: 0.05 });
@@ -242,10 +243,10 @@ export const lightIsATrail = {
     if (u < 0.86) {
       if (free < 1) before(ctx);
       else rainPicture(ctx, t, s, { held: false });
-      form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d1340', smooth(0, 0.41, u))); // the light leaves her before the clouds come
+      form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0d1340', 0.52 * smooth(0, 0.45, u))); // the light leaves her, but her hands and the wet stone stay until the sky covers them
     }
     // the sky opens from the line upwards and downwards
-    const open = smooth(0.14, 0.9, u);
+    const open = smooth(0.1, 0.8, u);
     if (open > 0) {
       const [picture, c] = memo('the sky while it opens', () => canvas(W + 120, H + 120));
       c.reset();

@@ -312,23 +312,27 @@ function bendFolds(c, shoulder, elbow, wrist, half, colour, a) {
 const HAND = 31; // her open hand
 /** Where her open hand is. out 0..1 = how far she holds it out */
 const openPalm = (t, out) => [mix(-30, -76, out), mix(-10, -18, out) + 0.5 * Math.sin(1.1 * t)];
-/** The right hand, open in the rain */
-function openHand(c, t, out) {
-  if (out <= 0) return;
-  const palm = openPalm(t, out);
+/** While she crouches her arms come forward from under her onto her knees: 0 = still hidden under her back … 1 = they lie there */
+const laidDown = (crouch) => smooth(0.36, 1, crouch);
+const fromUnder = (hidden, there, laid) => there.map((value, n) => mix(hidden[n], value, laid));
+/** The right hand: it lies on her knee, then it is open in the rain */
+function openHand(c, t, out, laid) {
+  if (laid <= 0) return;
+  const palm = fromUnder([4, -9], openPalm(t, out), laid);
   const how = { side: 'right', pose: mixPose(POSE.relaxed, POSE.bowl, 0.55), yaw: mix(70, 6, s2(clamp(1.3 * out - 0.2))), pitch: 4, roll: -90 + 3 * Math.sin(0.8 * t), t };
   softly(c, (d, more) => trace(d, limb([[mix(-20, -34, out), -20], [palm[0] + 12, palm[1] + 14], [palm[0] - 9, palm[1] + 15]], [6 + 0.7 * more, 6 + 0.7 * more, 6 + 0.7 * more], 24)), 0.5 * out, 8); // its shadow on the stone
-  herArm(c, [-3, -20], [mix(-14, -39, out), mix(-27, -34, out)], palm, HAND, how, { wide: [36, 33, 25] });
+  herArm(c, [-3, -20], fromUnder([8, -17], [mix(-14, -39, out), mix(-27, -34, out)], laid), palm, HAND, how, { wide: [36, 33, 25] });
 }
 /** The left hand: first a fist on her knee, then it turns, opens and comes up to us. Returns the middle of the ampoule in centimetres, its size and how far it has come */
 function goodHand(t, q) {
   const [turn, open, up] = [s2(lin(q.good, q.good + 0.6, t)), s2(lin(q.good + 0.22, q.good + 0.74, t)), s2(lin(q.good, q.good + 1.15, t))];
   const size = mix(23, 47, up ** 1.2);
-  const palm = [mix(-33, -60, up), mix(19, 7, up) + 0.6 * Math.sin(1.3 * t) * up];
+  const laid = laidDown(herAt(t, q).crouch);
+  const palm = fromUnder([4, 8], [mix(-33, -60, up), mix(19, 7, up) + 0.6 * Math.sin(1.3 * t) * up], laid);
   const how = { side: 'left', pose: mixPose(mixPose(POSE.fist, POSE.bottle, 0.35), mixPose(POSE.bowl, POSE.open, 0.2), open), yaw: mix(196, 2, turn), pitch: mix(0, 6, turn), roll: mix(-78, -96, turn), t, shade: mix(0.8, 0.35, open), l: mix(0.55, 1, open), r: mix(0.05, 0.9, open), top: 1 };
   const { grip } = handAt(...palm, size, { ...how, pose: POSE.bottle });
   const middle = [mix(grip.x, palm[0] - 0.1 * size, open), mix(grip.y, palm[1] - 0.03 * size, open)];
-  return { turn, open, up, size, palm, how, middle, elbow: [mix(-13, -15, up), mix(38, 49, up)], tall: mix(0.36, 0.92, open) * size };
+  return { turn, open, up, size, laid, palm, how, middle, elbow: fromUnder([10, 17], [mix(-13, -15, up), mix(38, 49, up)], laid), tall: mix(0.36, 0.92, open) * size };
 }
 /** The arm that comes up to us: the nearer to the hand, the nearer to us and the wider is the sleeve. The medicine shines on it. part: 'upper' = from the shoulder to the elbow, it lies under her back · 'behind' = forearm, hand and the fingers behind the medicine · 'front' = the fingers before it */
 function drawGood(c, t, g, part) {
@@ -498,7 +502,7 @@ export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1,
   const light = smooth(q.good + 0.26, q.good + 0.95, t);
   const onHer = (draw) => onGround(ctx, see, (c) => { c.translate(her.x, her.y); c.rotate(her.facing); draw(c); });
   const goodThing = (c) => {
-    if (her.crouch < 0.5) return;
+    if (g.laid <= 0) return;
     drawGood(c, t, g, 'behind');
     if (held) withUnit(1 / see.k, () => { // the ampoule keeps its own grain
       c.save();
@@ -511,8 +515,8 @@ export function rainPicture(ctx, t, s, { opened = () => 1, ground = 1, word = 1,
   if (ground > 0.5) {
     onHer((c) => {
       fromAbove(c, her, t, (d) => {
-        if (her.crouch > 0.5) openHand(d, t, out);
-        if (her.crouch > 0.5) drawGood(d, t, g, 'upper');
+        openHand(d, t, out, g.laid);
+        if (g.laid > 0) drawGood(d, t, g, 'upper');
         if (g.up <= 0) goodThing(d);
       });
       waterInHand(c, t, out, t - q.nobody);

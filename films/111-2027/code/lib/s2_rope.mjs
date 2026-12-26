@@ -10,6 +10,7 @@ import { CAST } from './people.mjs';
 import { plane } from './plane.mjs';
 import { circling, LEVELS, skyRing, flightAngle } from './ring.mjs';
 import { dust, INNER, machineAt } from './s2_dust.mjs';
+import { lightOver, ringOfLight } from './s2_light.mjs';
 import { oldPlane } from './s2_oldplane.mjs';
 import { clipped, fullArm } from './s3_teile.mjs';
 
@@ -36,8 +37,8 @@ function camera(t, p) {
 }
 /** The lit window of your house on the screen: its middle, half its width and half its height in px */
 export function windowAt(t, s) {
-  const [x, y, k] = camera(t, ropePlan(s))([0, 3.62, 0]);
-  return { x, y, w: 1.1 * k, h: 0.62 * k };
+  const [x, foot, k] = camera(t, ropePlan(s))([0, 0, 0]); // the house stands flat on the screen, in the size of its foot
+  return { x, y: foot - 3.62 * k, w: 1.1 * k, h: 0.62 * k };
 }
 /** A direction in the sky on the screen: az to the right, el up, in radians */
 const towards = (see, az, el) => see([see.at[0] + 9000 * Math.sin(az) * Math.cos(el), see.at[1] + 9000 * Math.sin(el), see.at[2] + 9000 * Math.cos(az) * Math.cos(el)]);
@@ -254,7 +255,7 @@ function beam(ctx, lamp, end, power) {
   const reach = 0.98 * Math.hypot(end[0] - lamp[0], end[1] - lamp[1]);
   if (reach < 4 || power <= 0) return;
   for (const [wide, light] of [[1, 0.42], [0.55, 0.5]]) {
-    const cone = outline([...circlePts(lamp[0], lamp[1], 0.7 * lamp[2], 12), ...circlePts(end[0], end[1], 11 * wide * end[2], 24)].map(([x, y]) => [x, y, 1, 1]));
+    const cone = outline([...circlePts(lamp[0], lamp[1], 0.7 * lamp[2], 12), ...circlePts(end[0], end[1], 5.4 * wide * end[2], 24)].map(([x, y]) => [x, y, 1, 1]));
     form(ctx, cone, null, (c) => halo(c, lamp[0], lamp[1], reach, '#ffe9bf', light * power, { grain: 0.5 }));
   }
 }
@@ -271,10 +272,13 @@ function nine(ctx, see, t, p) {
     const at = [5 + away * Math.sin(az) * Math.cos(el), 1.9 + away * Math.sin(el), -19.6 + away * Math.cos(az) * Math.cos(el)];
     return { power: clamp(since * 8 - 0.3 * (i % 3)), where: place({ at, heading: -Math.PI / 2 - 0.9 * az, climb: 0.08 + 0.26 * (1 - u), bank: 0.05 * Math.sin(1.7 * t + 2 * i) + 0.5 * az, size: 1 }) };
   });
-  for (const { where, power } of flock) { // their beams first, so that no beam lies on a plane
+  for (const { where, power } of flock) { // their beams first, so that no beam lies on a plane. They shine down to the ground before your house, one to the left and one to the right of the nose
+    const middle = where.put([10, -2.2, 0]);
     for (const side of [-1, 1]) {
-      const [lamp, end] = [see(where.put([10, -2.2, 3.4 * side])), see(where.put([88, -20, 9 * side]))];
-      if (end[3] >= 6) beam(ctx, lamp, end, power * (1 - over));
+      const lamp = where.put([10, -2.2, 3.4 * side]);
+      const ground = [see.at[0] + 0.45 * (lamp[0] - see.at[0]) + 27 * Math.sign(lamp[0] - middle[0]), -9, see.at[2] + 42];
+      const end = see(lamp.map((value, n) => mix(value, ground[n], 0.68)));
+      if (end[3] >= 6) beam(ctx, see(lamp), end, power * (1 - over));
     }
   }
   for (const { where, power } of flock) {
@@ -404,7 +408,7 @@ export function overHome(ctx, t, s, { round = true, laid = 1 } = {}) {
     words(ctx, t, [{ w: '10', t: p.air }, { w: 'YEARS', t: p.air + 0.16 }], W / 2, 694 - 260 * smooth(p.tilt - 0.05, p.tilt + 0.5, t), { size: 196, align: 'center', lead: 0 });
     ctx.restore();
   }
-  const more = 1 - smooth(p.third - 0.25, p.third + 0.1, t);
+  const more = 1 - smooth(p.third + 0.06, p.third + 0.34, t); // it stays while the camera already goes back
   if (more > 0 && t > p.nine) {
     ctx.save();
     ctx.globalAlpha *= more;
@@ -419,7 +423,7 @@ export function overHome(ctx, t, s, { round = true, laid = 1 } = {}) {
   }
 }
 
-/** 2.06 → 2.07: the bright rim of the machine is the near half of the round. It gets thinner, its metal becomes strands, and the store is the night sky */
+/** 2.06 → 2.07: the bright rim of the machine is the near half of the round. Its metal becomes strands, and from it the evening sky opens, up through the store and down through the machine. Then it gets thinner and draws together over your house */
 export const rimIsTheRope = {
   k: 'fn',
   lead: 0.04,
@@ -433,30 +437,33 @@ export const rimIsTheRope = {
     const behindIt = smooth(0.85, 0.98, u); // the far half goes behind the house as soon as it is in its place
     const laid = smooth(0.55, 0.95, u);
     const fresh = newStrand(roundOf(t, p).a, laid);
-    if (u < 0.5) dust(ctx, t, s, { text: 1 - smooth(0.04, 0.28, u) });
-    else overHome(ctx, t, s, { round: behindIt > 0 ? 'far' : false, laid });
-    form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(NIGHT, u < 0.5 ? smooth(0.08, 0.48, u) : 1 - smooth(0.5, 0.98, u)));
+    const open = smooth(0.17, 0.66, u);
+    const night = (c) => overHome(c, t, s, { round: behindIt > 0 ? 'far' : false, laid });
+    if (open < 1) dust(ctx, t, s, { text: 1 - smooth(0.06, 0.25, u) });
+    if (open >= 1) night(ctx);
+    else if (open > 0) lightOver(ctx, 'the sky round the rope', night, ringOfLight(m.x, m.y, INNER * m.r - 620 * open, m.r + 660 * open, 16 + 150 * open));
     // the whole circle of the rim becomes the whole round: its lower part comes up from below and is the far half
-    const move = smooth(0.22, 0.87, u);
+    const move = smooth(0.25, 0.88, u);
     const share = (1 + INNER) / 2;
     const between = (rows, first, wide) => rows.map((row, i) => {
       const angle = first + (wide * i) / (rows.length - 1);
       return { a: row.a, x: mix(m.x + share * m.r * Math.cos(angle), row.x, move), y: mix(m.y + share * m.r * Math.sin(angle), row.y, move), h: mix((m.r * (1 - INNER)) / 2, row.h, move) };
     });
     const near = between(roundRows(see, Math.PI, TURN, 96), -Math.PI / 2 - 0.68, 1.36);
-    const strands = smooth(0.04, 0.42, u); // they come out of the metal while the letters are still there, so that it is never only a flat band
+    const strands = smooth(0.04, 0.36, u); // they come out of the metal while the letters are still there, so that it is never only a flat band
     ctx.save();
-    ctx.globalAlpha *= smooth(0.1, 0.32, u) * (1 - behindIt);
+    ctx.globalAlpha *= smooth(0.06, 0.24, u) * (1 - behindIt);
     if (move > 0 && behindIt < 1) rope(ctx, between(roundRows(see, 0, Math.PI, 72), -Math.PI / 2 + 0.68, TURN - 1.36), { ...FAR, strands, fresh });
     ctx.restore();
     ctx.save();
-    ctx.globalAlpha *= smooth(0.1, 0.32, u);
+    ctx.globalAlpha *= smooth(0.06, 0.24, u);
     if (u > 0.6) ropeLight(ctx, near, smooth(0.6, 1, u));
     rope(ctx, near, { strands, hairs: smooth(0.6, 1, u), shine: smooth(0.1, 0.4, u), fresh });
     ctx.restore();
-    if (u > 0.5) {
+    if (u > 0.42) {
+      const late = 1 - smooth(0.42, 0.98, u); // it comes in from the right and settles on its round
       ctx.save();
-      ctx.globalAlpha *= smooth(0.5, 0.86, u);
+      ctx.translate(820 * late, -150 * late);
       flyer(ctx, see, t, p, smooth(0.84, 0.99, u)); // the strand needs its rope, and that arrives a little later
       ctx.restore();
     }

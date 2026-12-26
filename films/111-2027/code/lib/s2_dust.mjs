@@ -4,9 +4,9 @@ import {
 } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { turbine } from './machine.mjs';
-import { smooth, through, timesOf } from './passage.mjs';
+import { smooth, timesOf } from './passage.mjs';
 import { onCircle } from './s1_teile.mjs';
-import { cabinetPicture, mirroredAt } from './s2_cabinet.mjs';
+import { ALONG, alongTheWall } from './s2_cabinet.mjs';
 import { clipped } from './s3_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -22,7 +22,7 @@ const START = -905; // the sleeve sets in here, just inside the left edge of the
 /** When what happens in 2.05 and 2.06 */
 export function dustPlan(s) {
   const row = timesOf(s, '2.05', '2.07');
-  return { a: row.a, near: row.a + 0.2, close: row.a + 1.3, touch: row.w('new') - 0.06, first: row.w('first'), done: row.w('was', 0) + 0.06, ten: row.w('ten') - 0.08, ago: row.w('ago') + 0.12, off: row.w('ago') + 0.3, end: row.b };
+  return { a: row.a, near: row.a + 0.4, close: row.a + 1.36, touch: row.w('new') - 0.06, first: row.w('first'), done: row.w('was', 0) + 0.06, ten: row.w('ten') - 0.08, ago: row.w('ago') - 0.02, off: row.w('ago') + 0.02, end: row.b };
 }
 
 /** The machine on the screen: whole at first, then we go to the upper edge of its rim. close 0..1 says how far we are */
@@ -44,7 +44,7 @@ function lettering(ctx) {
 
 /** How far the sleeve has wiped, px along the rim. The sleeve rubs to and fro, the clean piece only grows */
 function wiped(t, p, places) {
-  const keys = [[p.touch, START], [p.touch + 0.4, places.start - 140], [p.first + 0.06, places.start - 92], [p.done, places.middle - 6], [p.ten, places.middle + 20], [p.ago, places.end + 60], [p.off + 0.5, places.end + 420]];
+  const keys = [[p.touch, START], [p.touch + 0.4, places.start - 140], [p.first + 0.06, places.start - 92], [p.done, places.middle - 6], [p.ten, places.middle + 20], [p.ago, places.end + 170], [p.off + 0.5, places.end + 520]]; // with "ago" the whole line is free, and it stays free for as long as you need to read it
   if (t <= keys[0][0]) return keys[0][1];
   for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) return mix(keys[i - 1][1], keys[i][1], smooth(keys[i - 1][0], keys[i][0], t));
   return keys.at(-1)[1];
@@ -297,27 +297,30 @@ export function dust(ctx, t, s, { arm = true, text = 1 } = {}) {
   setFree(ctx, t, p, places, m);
 }
 
-/** 2.04 → 2.05: into the mirror image of the machine. The corridor goes dark, and when it is light again the machine is the real one and stands in its store */
+/** 2.04 → 2.05: in the glass of the cabinet we have seen the machine. We go to the right along the wall, past the post of the next opening, and there it stands in its store */
 export const mirrorIsTheMachine = {
   k: 'fn',
-  lead: 0.42,
-  dur: 1.05,
+  lead: 0.6,
+  dur: 1.4,
   fn(ctx, u, before, after, t, s) {
     if (u === 0) return before(ctx);
     if (u >= 1) return after(ctx);
-    const from = mirroredAt(t, s);
-    const to = machineAt(t, s);
-    const share = smooth(0, 0.96, u);
-    const r = Math.exp(mix(Math.log(from.r), Math.log(to.r), share));
-    const along = (r - from.r) / (to.r - from.r);
-    const now = { x: mix(from.x, to.x, along), y: mix(from.y, to.y, along), r };
-    if (u < 0.52) through(ctx, from, now, (c) => cabinetPicture(c, t, s));
-    else through(ctx, to, now, after);
-    form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba('#0c0a2e', u < 0.52 ? smooth(0.06, 0.5, u) : 1 - smooth(0.54, 1, u)));
-    ctx.save();
-    ctx.globalAlpha *= smooth(0.1, 0.5, u); // the mirror image becomes solid
-    clipped(ctx, circlePts(now.x, now.y, r * 1.004, 120), (c) => through(c, to, now, after));
-    ctx.restore();
+    const way = s2(u);
+    const late = 900 * (1 - way); // px: the store lies deeper than the wall, so it moves more slowly
+    alongTheWall(ctx, t, s, ALONG * way, (c, from) => {
+      if (late - 60 > Math.max(0, from)) { // to the left of our picture of it the store goes on
+        c.save();
+        c.translate(late - 60, 0);
+        c.scale(-1, 1);
+        c.translate(60, 0);
+        store(c, machineAt(t, s));
+        c.restore();
+      }
+      c.save();
+      c.translate(late, 0);
+      after(c);
+      c.restore();
+    });
     return undefined;
   },
 };

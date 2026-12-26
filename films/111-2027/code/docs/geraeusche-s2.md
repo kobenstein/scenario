@@ -23,21 +23,22 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.03 · that | -0.20 | 3:50.82 | Wir steigen rückwärts hoch und sehen die Menge bis zum Horizont: ein riesiger Raum voller Menschen, die fast nichts sagen | Mitte nach überall | 3,0 |
 | 2.03 · would | +0.02 | 3:51.18 | Das Licht geht los wie bei einem Leuchtturm: ein langes tiefes Streichen, an allen vorbei | links fern nach rechts nah | 1,9 |
 | 2.03 · on * | +0.02 | 3:53.10 | Das Licht hält an, bei einem einzigen Menschen: der warme Glaston, einmal | Mitte rechts | 0,9 |
-| 2.04 · By | -0.10 | 3:54.12 | Die Menge geht aus wie ein Saal | überall zur Mitte | 0,4 |
-| 2.04 · twenty-eighth | +0.15 | 3:54.80 | Eine schwere Glastür schwingt zu, kalte Luft wird eingesperrt | links nach rechts | 0,5 |
-| 2.04 · twenty-eighth * | +0.63 | 3:55.28 | Die Tür fällt ins Schloss, satt, danach das leise Brummen eines Kühlschranks | Mitte | 0,5 |
+| 2.04 · By | -0.10 | 3:54.12 | Die Ampulle kommt auf uns zu, die Menge geht aus wie ein Saal, und bei 3:54.5 schließt sich ein Stahlrahmen von allen Seiten um sie | Mitte, dann rundherum | 0,8 |
+| 2.04 · twenty-eighth | -0.08 | 3:54.57 | Wir gehen rückwärts aus dem Schrank in einen Krankenhausflur, seine schwere Glastür schwingt zu, kalte Luft wird eingesperrt | links nach rechts | 0,75 |
+| 2.04 · twenty-eighth * | +0.70 | 3:55.35 | Die Tür fällt ins Schloss, satt, danach das leise Brummen eines Kühlschranks | Mitte | 0,5 |
 | 2.04 · FDA | +0.00 | 3:55.67 | Das Blechschild bekommt seine Zeilen: ein Klick, bei 3:55.83 der zweite | rechts oben | 0,4 |
 | 2.04 · decide | +0.00 | 3:56.64 | Der dritte Klick: YES OR NO. Zwei Köpfe drehen sich zueinander, Kittelstoff | rechts oben, links | 0,5 |
-| 2.04 · doctors | -0.12 | 3:57.34 | Eine Ärztin zieht die Hand aus der Tasche und greift zur Klinke, Stoff | rechts der Mitte | 0,7 |
+| 2.04 · doctors | -0.12 | 3:57.34 | Eine Ärztin zieht die Hand aus der Tasche und streckt sie bis dicht vor die Klinke, Stoff | rechts der Mitte | 0,7 |
+| 2.04 · can | -0.36 | 3:57.68 | Im Glas der Tür spiegelt sich die Scheibe, die irgendwo hinter uns läuft: ihr Schaufelton, sehr leise, nur aus dem Glas | Mitte | 0,9 |
 | 2.04 · use | +0.12 | 3:58.30 | Sie lässt es. Hand wieder in die Tasche, ein kurzer Atem | rechts der Mitte | 0,6 |
-| 2.04 · it | +0.27 | 3:58.73 | Im Glas spiegelt sich die Scheibe hinter uns, ihr Schaufelton kommt erst aus dem Glas und ist dann echt | Mitte | 1,0 |
-| 2.05 · program | +0.04 | 3:59.35 | Wir gehen ganz nah an den Rand der Maschine: ein Lagerraum, der lange zu war, Staub, dumpf | Mitte | 1,1 |
+| 2.04 · it | +0.09 | 3:58.55 | Wir gehen nach rechts an der Wand entlang, Schritte auf Linoleum. Bei 3:59.2 zieht ein Pfosten dicht vorbei, dahinter ist der Schaufelton echt | Mitte, der Pfosten rechts nach links | 1,4 |
+| 2.05 · program | +0.24 | 3:59.55 | Wir gehen ganz nah an den Rand der Maschine: ein Lagerraum, der lange zu war, Staub, dumpf | Mitte | 1,0 |
 | 2.05 · new * | -0.06 | 4:00.34 | Die Hand legt sich auf staubiges Metall | links, nah | 0,3 |
 | 2.06 · first | +0.00 | 4:01.44 | Der Ärmel wischt VERSION 1 frei, Staub rieselt | links nach Mitte | 0,85 |
-| 2.06 · ten | -0.08 | 4:02.76 | Zweiter Strich, TEN YEARS AGO, das Metall klingt hell mit | Mitte nach rechts | 0,85 |
-| 2.06 · ago | +0.30 | 4:03.79 | Die Hand geht aus dem Bild | rechts | 0,4 |
-| 2.07 · That | -0.04 | 4:04.20 | Aus dem Metallrand wird ein Tau: Es knarrt wie auf einem Schiff, und um uns geht die Nacht auf | Mitte nach oben | 1,1 |
-| 2.07 · been | +0.00 | 4:05.02 | Die alte Propellermaschine, warme Kolbenmotoren, einer etwas unrund. Sie legt einen frischen Strang in das Tau | von rechts über die Mitte nach links, oben nah | 2,4 |
+| 2.06 · ten | -0.08 | 4:02.76 | Zweiter Strich, TEN YEARS AGO, das Metall klingt hell mit | Mitte nach rechts | 0,7 |
+| 2.06 · ago | +0.02 | 4:03.51 | Die Hand geht aus dem Bild | rechts | 0,4 |
+| 2.07 · That | -0.04 | 4:04.20 | Aus dem Metallrand wird ein Tau: Es knarrt wie auf einem Schiff, und von ihm aus geht nach oben und unten der Abendhimmel auf | Mitte nach oben und unten | 1,1 |
+| 2.07 · been | -0.35 | 4:04.67 | Die alte Propellermaschine kommt herein, warme Kolbenmotoren, einer etwas unrund. Sie legt einen frischen Strang in das Tau | von rechts über die Mitte nach links, oben nah | 2,75 |
 | 2.07 · air | -0.12 | 4:05.33 | 10 YEARS, das Tau strafft sich einmal | Mitte | 0,5 |
 | 2.08 · And | -0.35 | 4:06.69 | Die Kamera kippt vom Tau hinunter zum Haus | oben nach unten | 1,0 |
 | 2.08 · nine * | -0.04 | 4:07.61 | Neun Landelichter gehen hinter dem Hügel im selben Moment an: ein tiefer weicher Stoß | rechts, fern | 0,8 |
@@ -46,7 +47,7 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.08 · once * | +0.55 | 4:10.64 | Sie ziehen dicht über unsere Köpfe | vorn nach hinten oben | 1,2 |
 | 2.09 · It's | +0.05 | 4:11.07 | Neun Bahnen legen sich über das Tau, alle 0,055 s ein weiches Einrasten | links oben | 0,9 |
 | 2.09 · crowded | +0.00 | 4:11.39 | Du hältst die Kapuze fest, Stoff schlägt im Wind, die Blumen zerren | rechts, nah | 1,8 |
-| 2.10 · But | -0.44 | 4:13.17 | Der Wind fällt in sich zusammen. Dein Fenster wird eine Glühbirne: Stille, Grillen, ein warmer Abend | links nach Mitte | 1,1 |
+| 2.10 · But | -0.44 | 4:13.17 | Der Wind fällt in sich zusammen. Dein Fenster wird eine Glühbirne, und aus ihrem Glas läuft ein warmer Abend über die Nacht: Stille, Grillen | links nach Mitte, dann rundherum | 1,1 |
 | 2.10 · vaccine | +0.03 | 4:14.50 | Erste Drehung: Blechgewinde, etwas Sand darin | Mitte, sehr nah | 0,36 |
 | 2.10 · land | -0.03 | 4:15.10 | Zweite Drehung | Mitte, sehr nah | 0,36 |
 | 2.10 · somebody * | -0.36 | 4:15.62 | Dritte Drehung bis zum Anschlag: klein und fest | Mitte, sehr nah | 0,4 |
