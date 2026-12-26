@@ -5,6 +5,7 @@ import { crib } from '../lib/s5_crib.mjs';
 import { clipBecomesCursor, email } from '../lib/s5_cursor.mjs';
 import { decade, wheelIsAYear } from '../lib/s5_decade.mjs';
 import { capIsAnEgg, eggs } from '../lib/s5_eggs.mjs';
+import { field } from '../lib/s5_field.mjs';
 import { eggIsAWindow, hardest } from '../lib/s5_hardest.mjs';
 import { dad, jerseyOpens } from '../lib/s5_jersey.mjs';
 import { backOntoTheRunway, landing, underTheBelly } from '../lib/s5_landing.mjs';
@@ -33,4 +34,5 @@ export default () => [
   { id: '5.25', draw: walk, out: strokeIsAPipe },
   { id: '5.30', draw: steamfitter, out: ballIsABundle },
   { id: '5.32', draw: nextdoor },
+  { id: '5.36', pre: 0.27, draw: field }, // with 5.37. The same place and the same flight of the camera as in 5.32, so there is no cut
 ];

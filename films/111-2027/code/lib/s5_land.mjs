@@ -84,12 +84,12 @@ export function sky(ctx, see, h, sun, drift) {
 }
 
 // ── the land behind the buildings ──
-const EARTH = [[0, '#7d4c8c', '#f1d3b0', '#e0a08c'], [2.8, '#523c8e', '#cdaebf', '#a5689a'], [9.8, '#2f2f7e', '#9a90cc', '#65509e'], [19, '#1a1f5c', '#6a6cbc', '#3a3684'], [90, '#1a1f5c', '#6a6cbc', '#3a3684']];
+const EARTH = [[0, '#7d4c8c', '#f1d3b0', '#e0a08c'], [2.8, '#523c8e', '#cdaebf', '#a5689a'], [9.8, '#2f2f7e', '#9a90cc', '#65509e'], [19, '#1a1f5c', '#6a6cbc', '#4a5598'], [40, '#1a1f5c', '#6a6cbc', '#3f7486'], [90, '#1a1f5c', '#6a6cbc', '#3f7486']];
 /** Fields far out: [x0, x1, z0, z1, which tone] */
 const FIELDS = [[-900, -330, 620, 880, 0], [-300, -40, 560, 760, 1], [130, 560, 600, 800, 0], [600, 1000, 640, 900, 1], [-560, -120, 960, 1300, 1], [-60, 330, 900, 1180, 0], [420, 900, 1020, 1400, 0], [-1300, -620, 1000, 1500, 0], [-300, 260, 1420, 2100, 1], [380, 1300, 1700, 2500, 0], [-1500, -480, 1800, 2700, 1], [1000, 1700, 1050, 1500, 1]];
 const RIVER = [[-1500, 1350], [-820, 1120], [-420, 890], [-120, 830], [90, 880], [380, 860], [700, 980], [1200, 1240], [2200, 1500]];
 /** Rows of trees, each tree = [x, height, radius, metres behind the row]. From high up the farthest row is a small wood */
-const woods = () => once('trees behind the new building', () => [[5324, 240, 7.4, 90, 3, 30], [5325, 110, 5.6, 66, 1, 0], [5326, 46, 5, 74, 1, 0]].map(([seed, z, every, count, layers, deep]) => { const random = prng(seed); return { z, trees: Array.from({ length: layers }, (_, n) => Array.from({ length: count }, (_, i) => [(i - count / 2) * every + 3 * random(), 5.4 + 3.4 * random(), 2.7 + 1.5 * random(), ((layers - 1 - n) / Math.max(1, layers - 1)) * deep + 0.3 * deep * random()])).flat() }; }));
+const woods = () => once('trees behind the new building', () => [[5324, 240, 7.4, 150, 3, 30], [5325, 110, 5.6, 140, 1, 0], [5326, 46, 5, 140, 1, 0]].map(([seed, z, every, count, layers, deep]) => { const random = prng(seed); return { z, trees: Array.from({ length: layers }, (_, n) => Array.from({ length: count }, (_, i) => [(i - count / 2) * every + 3 * random(), 5.4 + 3.4 * random(), 2.7 + 1.5 * random(), ((layers - 1 - n) / Math.max(1, layers - 1)) * deep + 0.3 * deep * random()])).flat() }; }));
 /** Dark little rows far out, one sees them only from high up: [x, z] */
 const farTrees = () => once('trees far out', () => { const random = prng(5327); return [[-320, 590, 260], [560, 700, 330], [-100, 1250, 420], [-900, 960, 300], [900, 1540, 600]].flatMap(([x, z, long]) => Array.from({ length: 16 }, (_, i) => [x + (long * i) / 16 + 9 * random(), z + 60 * Math.sin(i * 0.5) * random(), 5 + 4 * random()])); });
 export function land(ctx, see, t, h) {
@@ -139,29 +139,27 @@ export function land(ctx, see, t, h) {
 export const SHADE = { way: [0.391, -0.921], long: 2.4 };
 /** The place on the ground where the shadow of something falls that is `high` metres above [x, z], and `aside` metres to the right of it */
 export const lying = ([x, z], high, aside = 0) => [x + SHADE.way[0] * SHADE.long * high - SHADE.way[1] * aside, 0, z + SHADE.way[1] * SHADE.long * high + SHADE.way[0] * aside];
-const GRASS = [[0, '#d9a392', '#a8668e'], [1.5, '#a99c92', '#64538f'], [6, '#74a596', '#3f4f90'], [16, '#5aa090', '#32568a'], [35, '#4c998c', '#2b5480'], [90, '#48958b', '#28507c']];
+const GRASS = [[0, '#e6a988', '#a8668e'], [1.5, '#c8a585', '#64538f'], [6, '#93ab86', '#3f4f90'], [16, '#6ba487', '#32568a'], [35, '#569b89', '#2b5480'], [90, '#509789', '#28507c']];
 const MOWN = [[0, 0], [1.2, 0.02], [5, 0.11], [16, 0.17], [90, 0.2]];
-export const EDGE = -15; // here the meadow begins
-/** The mown meadow, last 0..1 = the sun has gone · from = how far it reaches back · a = how much of it is there */
-export function meadow(ctx, see, { last = 0, back = EDGE, a = 1 } = {}) {
-  if (a <= 0) return;
+/** The stripes of the mower: a light one lies exactly under your feet, so all of them run towards you */
+const STRIPE = { every: 18, wide: 9, from: 3.4 };
+/** The mown meadow, last 0..1 = the sun has gone · back = how far it reaches */
+export function meadow(ctx, see, { last = 0, back = 44 } = {}) {
   const middle = see.at[0];
   const [near, wide] = [see.at[2] - 420, 1600];
   const all = piece(see, flat(middle - wide, middle + wide, near, back));
   if (!all) return;
-  ctx.save();
-  ctx.globalAlpha *= a;
   form(ctx, all, byAngle(ctx, see, GRASS.map(([angle, late, gone]) => [angle, tone(late, gone, last)])));
-  const every = 18;
-  const first = Math.floor((middle - 380) / every);
-  const lines = pieces(see, Array.from({ length: 43 }, (_, i) => flat((first + i) * every, (first + i) * every + 9, near, back)));
-  const bright = tone('#eaf6c4', '#a8b8ff', last);
+  const { every, wide: broad, from } = STRIPE;
+  const first = Math.floor((middle - 380 - from) / every) * every + from;
+  const lines = pieces(see, Array.from({ length: 43 }, (_, i) => flat(first + i * every, first + i * every + broad, near, back)));
+  const bright = tone('#f6f4be', '#a8b8ff', last);
   beams(ctx, lines, byAngle(ctx, see, MOWN.map(([angle, share]) => [angle, rgba(bright, share)])));
-  ctx.restore();
+  if (last < 1) form(ctx, all, null, sh(-320, -420, 1050, 760, '#ffd27e', 0.5 * (1 - last)), sh(2300, 1500, 1050, 620, '#2f4f92', 0.5 * (1 - last))); // the late sun comes in from the upper left
 }
 
 /** Trees on the meadow, each = [x, z, radius of the crown, height of its middle] */
-export const TREES = [[-34, -46, 4.4, 5.6], [-22, -58, 3.7, 5], [52, -34, 4.6, 6], [66, -47, 3.8, 5], [83, -52, 4.8, 6], [205, -226, 4.4, 5.8], [222, -243, 3.7, 5], [229, -262, 4.9, 6.2], [244, -283, 4, 5.2], [240, -306, 4.6, 5.9], [252, -328, 3.6, 4.9], [246, -349, 4.6, 6], [66, -331, 4.4, 5.8], [80, -350, 3.7, 5], [57, -356, 4.9, 6.1]];
+export const TREES = [[-34, -46, 4.4, 4.8], [-22, -58, 3.7, 4.1], [58, -34, 4.6, 5], [72, -47, 3.8, 4.2], [89, -52, 4.8, 5.2], [205, -226, 4.4, 4.8], [222, -243, 3.7, 4.1], [229, -262, 4.9, 5.3], [244, -283, 4, 4.4], [240, -306, 4.6, 5], [252, -328, 3.6, 4], [246, -349, 4.6, 5], [66, -331, 4.4, 4.8], [80, -350, 3.7, 4.1], [57, -356, 4.9, 5.3]];
 /** Their shadows, all in one shape. a = strength */
 export function treeShadows(ctx, see, list, a, colour = '#2a3280') {
   if (a <= 0) return;
@@ -169,14 +167,15 @@ export function treeShadows(ctx, see, list, a, colour = '#2a3280') {
   for (const [x, z, r, high] of list) {
     const crown = Array.from({ length: 26 }, (_, i) => { const turn = (i / 26) * TURN; return see(lying([x, z], high + 0.94 * r * Math.sin(turn), r * Math.cos(turn))); });
     if (crown.some(([px, py, , deep]) => deep < 2 || Math.abs(px) > 6000 || Math.abs(py) > 6000)) continue;
-    shapes.push(crown.map((point) => point.slice(0, 2)), [lying([x, z], 0, -0.32), lying([x, z], high, -0.32), lying([x, z], high, 0.32), lying([x, z], 0, 0.32)].map((point) => see(point).slice(0, 2)));
+    const trunk = [lying([x, z], 0, -0.32), lying([x, z], high, -0.32), lying([x, z], high, 0.32), lying([x, z], 0, 0.32)].map(see);
+    shapes.push(outline(crown), outline(trunk)); // outline() lets all of them run the same way round, or the trunk would cut a gap into the crown
   }
   beams(ctx, shapes, rgba(colour, 0.62 * a));
 }
 /** One tree from any side: two round crowns that catch the light on the left */
 export function trees(ctx, see, list, h) {
   const all = list.map(([x, z, r, high]) => ({ crown: see([x, high, z]), foot: see([x, 0, z]), r })).filter(({ crown: [x, y, k, deep], r }) => deep > 4 && x > -r * k - 40 && x < W + r * k + 40 && y > -r * k - 60 && y < H + r * k + 60).sort((one, other) => other.crown[3] - one.crown[3]);
-  const [leaf, lit, dark] = [hours(h, '#26306c', '#6f86b8', '#2f7a72', '#25456e'), hours(h, '#5a5aa4', '#dff0d8', '#ffdc8e', '#5a78b4'), hours(h, '#151a4c', '#3f4f94', '#1d3f6a', '#152a56')];
+  const [leaf, lit, dark] = [hours(h, '#26306c', '#6f86b8', '#3a8272', '#2c4478'), hours(h, '#5a5aa4', '#dff0d8', '#ffdc8e', '#d98496'), hours(h, '#151a4c', '#3f4f94', '#1f466c', '#1a2558')];
   for (const { crown: [x, y, k], foot, r } of all) {
     const size = r * k;
     if (foot[3] > 2) form(ctx, limb([[x, y], foot.slice(0, 2)], [0.3 * k, 0.42 * k], 6), dark);
@@ -186,14 +185,19 @@ export function trees(ctx, see, list, h) {
 
 /**
  * The shadow of a tower on the ground, as if it were cut out of cardboard. foot = [x, z], half = half the width of its stem, solid = so high it has walls, floors = [first, last, height of one] of the open steel above them,
- * profile = [[height above the last floor, half width], …], glass = [low, high] of the milk glass in it · a = strength
+ * profile = [[height above the last floor, half width], …], glass = [low, high] of the milk glass in it · beside = [x0, x1, z0, z1, height] of a plain house next to it, both shadows melt into one · a = strength
  */
-export function towerShadow(ctx, see, foot, { half, solid, floors: [first, last, storey], profile, glass, mast }, a, colour = '#2a2f7e') {
+export function towerShadow(ctx, see, foot, { half, solid, floors: [first, last, storey], profile, glass, mast, beside = null }, a, colour = '#2a2f7e') {
   if (a <= 0) return;
   const at = (high, aside) => lying(foot, high, aside);
   const across = (low, high, wide) => [at(low, -wide), at(high, -wide), at(high, wide), at(low, wide)];
   const top = last * storey;
   const shapes = [across(0, solid, half)];
+  if (beside) {
+    const [x0, x1, z0, z1, high] = beside;
+    const corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].flatMap((corner) => [lying(corner, 0), lying(corner, high)]);
+    shapes.push(outline(corners.map(([x, , z]) => [x, z])).map(([x, z]) => [x, 0, z]));
+  }
   for (let i = first; i <= last; i++) shapes.push(across(i * storey - 0.75, i * storey, half));
   for (let i = 0; i <= 5; i++) { const x = mix(-half + 0.5, half - 0.5, i / 5); shapes.push([at(solid, x - 0.42), at(top, x - 0.42), at(top, x + 0.42), at(solid, x + 0.42)]); }
   for (let i = 1; i < profile.length; i++) {
@@ -205,18 +209,16 @@ export function towerShadow(ctx, see, foot, { half, solid, floors: [first, last,
   shapes.push([at(top + roof - 1, -0.7), at(top + mast, -0.32), at(top + mast, 0.32), at(top + roof - 1, 0.7)]);
   const dark = rgba(colour, 0.8 * a);
   beams(ctx, pieces(see, [across(solid, top, half)]), rgba(colour, 0.34 * a)); // the floors let some light through
-  beams(ctx, pieces(see, shapes), dark);
-  // the milk glass throws a warm light, with the bars between its panes
+  beams(ctx, pieces(see, shapes).map((shape) => outline(shape)), dark); // all of them run the same way round, so where two overlap nothing gets lighter
+  // the milk glass lets the sun through: a warm light lies on the grass, with the bars between its panes
   const wideAt = (high) => { const i = Math.max(1, profile.findIndex(([y]) => y >= high)); const [[low, one], [up, two]] = [profile[i - 1], profile[i]]; return mix(one, two, clamp((high - low) / (up - low || 1))); };
   const [low, high] = glass;
   const pane = pieces(see, [[at(top + low, -wideAt(low)), at(top + high, -wideAt(high)), at(top + high, wideAt(high)), at(top + low, wideAt(low))]]);
-  beams(ctx, pane, rgba(colour, 0.42 * a));
-  beams(ctx, pane, rgba('#ffb27a', 0.5 * a));
-  beams(ctx, pieces(see, Array.from({ length: 9 }, (_, i) => { const share = (i - 4) / 4.5; const [x0, x1] = [share * wideAt(low), share * wideAt(high)]; return [at(top + low, x0 - 0.3), at(top + high, x1 - 0.3), at(top + high, x1 + 0.3), at(top + low, x0 + 0.3)]; })), rgba(colour, 0.7 * a));
-}
-/** The shadow of a plain block: [x0, x1, z0, z1, height] */
-export function blockShadow(ctx, see, [x0, x1, z0, z1, high], a, colour = '#2a2f7e') {
-  const corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].flatMap((corner) => [see(lying(corner, 0)), see(lying(corner, high))]);
-  if (a <= 0 || corners.some(([x, y, , deep]) => deep < 2 || Math.abs(x) > 20000 || Math.abs(y) > 20000)) return;
-  form(ctx, (c) => trace(c, outline(corners)), rgba(colour, 0.8 * a));
+  if (!pane.length) return;
+  const [sill, lintel] = [at(top + low, 0), at(top + high, 0)].map(see);
+  ctx.save();
+  ctx.globalAlpha *= a;
+  beams(ctx, pane, '#e9a878', sh(sill[0], sill[1], mix(sill[0], lintel[0], 0.9), mix(sill[1], lintel[1], 0.9), '#ffe3a8', 0.95), sh(lintel[0], lintel[1], mix(lintel[0], sill[0], 0.4), mix(lintel[1], sill[1], 0.4), '#b8708e', 0.7));
+  beams(ctx, pieces(see, Array.from({ length: 9 }, (_, i) => { const share = (i - 4) / 4.5; const [x0, x1] = [share * wideAt(low), share * wideAt(high)]; return [at(top + low, x0 - 0.22), at(top + high, x1 - 0.22), at(top + high, x1 + 0.22), at(top + low, x0 + 0.22)]; })), rgba('#7a4a86', 0.75));
+  ctx.restore();
 }
