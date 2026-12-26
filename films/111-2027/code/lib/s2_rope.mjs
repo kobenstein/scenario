@@ -147,11 +147,16 @@ function roundRows(see, a0, a1, count) {
     return { x, y, h: ROPE.thick * k, a };
   });
 }
+/** One of the three strands is new: the old plane lays it down behind itself, and it gets as dull as the others. at = where the plane is on the round. Returns a function: place on the round → how new the strand is there, 0..1 */
+const newStrand = (at, power = 1) => (a) => {
+  const back = (((a - at) % TURN) + TURN) % TURN;
+  return power * smooth(0.5, 0.66, back) * (1 - smooth(0.8, 2.7, back));
+};
 /**
  * A rope of three strands along rows { x, y, h, a }. a = its place on the round, so that the strands stay where they are.
- * strands 0..1 = how clearly its strands can be made out, tones = [base, light, dark], hairs = loose threads
+ * strands 0..1 = how clearly its strands can be made out, tones = [base, light, dark], hairs = loose threads, fresh = see newStrand()
  */
-function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'], hairs = 1, shine = 1 } = {}) {
+function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'], hairs = 1, shine = 1, fresh = () => 0 } = {}) {
   const last = rows.length - 1;
   const [a0, a1] = [rows[0].a, rows[last].a];
   const spot = (a, v, more = 0) => { // v −1 = upper edge … 1 = lower edge
@@ -175,12 +180,13 @@ function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'
   form(ctx, [...edge(-1, 1), ...edge(-0.66, -1)], rgba(light, 0.4 * shine));
   if (strands <= 0) return;
   // S-shaped lines across the rope: gaps between its strands, light on every strand, thin yarns in it
-  const [gaps, lights, yarns] = [[], [], []];
+  const [gaps, lights, yarns, laid] = [[], [], [], []];
   const first = Math.ceil(a0 / step) - 1;
   for (let i = first; i <= Math.floor(a1 / step) + 1; i++) {
     const line = (shift, low, high, wide) => {
-      const points = Array.from({ length: 7 }, (_, j) => { const v = mix(low, high, j / 6); const a = (i + shift) * step + 0.78 * step * Math.sin((v * Math.PI) / 2); return a < a0 || a > a1 ? null : spot(a, v); });
-      if (points.some((point) => !point)) return null;
+      const way = Array.from({ length: 7 }, (_, j) => { const v = mix(low, high, j / 6); return [(i + shift) * step + 0.78 * step * Math.sin((v * Math.PI) / 2), v]; });
+      if (way.every(([a]) => a <= a0) || way.every(([a]) => a >= a1)) return null;
+      const points = way.map(([a, v]) => spot(clamp(a, a0, a1), v)); // where the two halves of the round meet, a strand runs along the joint
       const h = points[3][2];
       if (points[3][0] < -80 || points[3][0] > W + 80 || points[3][1] < -80 || points[3][1] > H + 80) return null;
       return limb(points.map(([x, y]) => [x, y]), wide.map((w) => Math.max(0.25, w * h)), 9);
@@ -188,10 +194,13 @@ function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'
     gaps.push(line(0, -1.04, 1.04, [0.15, 0.075, 0.05, 0.075, 0.17]));
     lights.push(line(0.46, -0.84, 0.02, [0.02, 0.13, 0.15, 0.02]));
     for (const shift of [0.24, 0.72]) yarns.push(line(shift, -0.95, 0.95, [0.02, 0.026, 0.026, 0.02]));
+    const power = i % 3 ? 0 : Math.round(24 * fresh((i + 0.48) * step)) / 24;
+    if (power > 0) laid.push([line(0.48, -0.97, 0.97, [0.16, 0.3, 0.33, 0.3, 0.16]), power]);
   }
   const all = (list) => together(list.filter(Boolean));
   form(ctx, all(yarns), rgba(dark, 0.4 * strands));
   form(ctx, all(lights), rgba(light, 0.85 * strands * shine));
+  for (const [strand, power] of laid) if (strand) form(ctx, strand, rgba('#f6feff', power));
   form(ctx, all(gaps), rgba(dark, 0.95 * strands));
   if (hairs <= 0) return;
   const random = prng(71);
@@ -215,29 +224,18 @@ function roundOf(t, p) {
   const chased = t > p.nine + 0.5 && t < p.third + 0.6 ? Math.sin(Math.PI * lin(p.nine + 0.5, p.third + 0.6, t)) : 0; // the nine come up right under it
   return { a, chased };
 }
-/** The old plane above its rope, and the fresh thread that it lays down behind it */
-function flyer(ctx, see, t, p) {
+/** The old plane above its rope, and the fresh strand that runs from its tail down to the rope (laid 0..1 = how much of it can be seen). There it is one of the three, see newStrand() */
+function flyer(ctx, see, t, p, laid = 1) {
   const { a, chased } = roundOf(t, p);
   const [up, tip] = [1.02 + chased * (0.9 + 0.8 * Math.sin(6.1 * t)), chased * 0.62 * Math.sin(5.3 * t + 1)];
   const at = [ROPE.r * Math.cos(a), ROPE.y + up, ROPE.r * Math.sin(a)];
-  // the thread: from its tail down to the rope and round it twice
-  const thread = Array.from({ length: 64 }, (_, i) => {
-    const back = 0.27 + 0.021 * i;
-    const lies = smooth(0.27, 0.72, back);
-    const turn = 11.5 * (back - 0.5);
-    const off = lies * ROPE.thick * 1.05;
-    const [x, y, k] = see([(ROPE.r + off * Math.cos(turn)) * Math.cos(a + back), mix(at[1] + 0.2, ROPE.y, lies) + off * Math.sin(turn), (ROPE.r + off * Math.cos(turn)) * Math.sin(a + back)]);
-    const facing = Math.sin(a + back) < 0 ? Math.cos(turn) > -0.25 : Math.cos(turn) < 0.25;
-    return { x, y, r: Math.max(0.8, 0.055 * k * (1 - 0.75 * (i / 63))), front: lies < 0.6 || facing, i };
+  const strand = Array.from({ length: 15 }, (_, i) => {
+    const [u, back] = [i / 14, mix(0.27, 0.68, i / 14)];
+    const [x, y, k] = see([ROPE.r * Math.cos(a + back), mix(at[1] + 0.2, ROPE.y + 0.8 * ROPE.thick, u * u * (1.6 - 0.6 * u)), ROPE.r * Math.sin(a + back)]);
+    return { x, y, r: Math.max(0.8, k * mix(0.022, 0.066, u)) };
   });
-  let piece = [];
-  const flush = () => {
-    if (piece.length > 2) form(ctx, limb(piece.map(({ x, y }) => [x, y]), piece.map(({ r }) => r), piece.length * 2), piece[0].i < 26 ? '#ffffff' : '#d3f4ff');
-    piece = [];
-  };
-  for (const point of thread) { if (point.front) piece.push(point); else flush(); }
-  flush();
-  const [tx, ty] = [thread[0].x, thread[0].y];
+  form(ctx, limb(strand.map(({ x, y }) => [x, y]), strand.map(({ r }) => r), 40), rgba('#eefcff', laid));
+  const [tx, ty] = [strand[0].x, strand[0].y];
   halo(ctx, tx, ty, 46, P.c1, 0.8);
   oldPlane(ctx, see, place({ at, heading: a - Math.PI / 2 + 0.25 * tip, bank: 0.1 + tip, climb: 0.05 + 0.18 * chased * Math.cos(6.1 * t), size: 0.21 }), { t });
 }
@@ -355,10 +353,11 @@ function youInTheWind(ctx, x, y, h, t, gust) {
 /** The shine of the near half of the rope in the air */
 const ropeLight = (ctx, rows, a = 1) => { for (const i of [18, 48, 78]) halo(ctx, rows[i].x, rows[i].y, 5.5 * rows[i].h, P.c2, 0.34 * a, { flat: 0.6 }); };
 
-/** 2.07 to 2.09. For the way in: round = false leaves away the rope and the old plane, 'far' paints only the half of the rope behind the house */
-export function overHome(ctx, t, s, { round = true } = {}) {
+/** 2.07 to 2.09. For the way in: round = false leaves away the rope and the old plane, 'far' paints only the half of the rope behind the house, laid 0..1 = how much of the new strand can be seen already */
+export function overHome(ctx, t, s, { round = true, laid = 1 } = {}) {
   const p = ropePlan(s);
   const see = camera(t, p);
+  const fresh = newStrand(roundOf(t, p).a, laid);
   const lamps = clamp((t - p.nine) * 5) * (1 - 0.75 * smooth(p.third - 0.2, p.third + 0.9, t));
   const gust = smooth(p.third + 0.05, p.crowded + 0.35, t) * (0.82 + 0.18 * Math.sin(2.6 * t));
   sky(ctx, see, t, lamps);
@@ -369,7 +368,7 @@ export function overHome(ctx, t, s, { round = true } = {}) {
   const levels = t > p.third - 0.2 ? [9, 8, 7, 6, 5, 4, 3, 2, 1] : [];
   const there = (i) => smooth(p.third + 0.05 + 0.055 * i, p.third + 0.5 + 0.055 * i, t);
   for (const i of levels) skyRing(ctx, see, { at: [0, LEVELS[i].y, 0], r: LEVELS[i].r, w: 0.62, tall: 0.2, lit: 0.8, a: there(i), part: 'all' });
-  if (round) rope(ctx, roundRows(see, 0, Math.PI, 72), FAR);
+  if (round) rope(ctx, roundRows(see, 0, Math.PI, 72), { ...FAR, fresh });
   const behind = Math.sin(roundOf(t, p).a) > 0;
   if (behind && round === true) flyer(ctx, see, t, p);
   homeHill(ctx, see, t, gust, lamps);
@@ -379,7 +378,7 @@ export function overHome(ctx, t, s, { round = true } = {}) {
     const rows = roundRows(see, Math.PI, TURN, 96);
     if (rows.some(({ y }) => y > -120)) {
       ropeLight(ctx, rows);
-      rope(ctx, rows);
+      rope(ctx, rows, { fresh });
     }
     if (!behind) flyer(ctx, see, t, p);
   }
@@ -419,31 +418,34 @@ export const rimIsTheRope = {
     const p = ropePlan(s);
     const see = camera(t, p);
     const m = machineAt(t, s);
-    const behindIt = smooth(0.78, 0.97, u); // the far half goes behind the house as soon as we can see the house
+    const behindIt = smooth(0.85, 0.98, u); // the far half goes behind the house as soon as it is in its place
+    const laid = smooth(0.55, 0.95, u);
+    const fresh = newStrand(roundOf(t, p).a, laid);
     if (u < 0.5) dust(ctx, t, s, { text: 1 - smooth(0.04, 0.28, u) });
-    else overHome(ctx, t, s, { round: behindIt > 0 ? 'far' : false });
+    else overHome(ctx, t, s, { round: behindIt > 0 ? 'far' : false, laid });
     form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), rgba(NIGHT, u < 0.5 ? smooth(0.08, 0.48, u) : 1 - smooth(0.5, 0.98, u)));
     // the whole circle of the rim becomes the whole round: its lower part comes up from below and is the far half
-    const move = smooth(0.24, 0.94, u);
+    const move = smooth(0.22, 0.87, u);
     const share = (1 + INNER) / 2;
     const between = (rows, first, wide) => rows.map((row, i) => {
       const angle = first + (wide * i) / (rows.length - 1);
       return { a: row.a, x: mix(m.x + share * m.r * Math.cos(angle), row.x, move), y: mix(m.y + share * m.r * Math.sin(angle), row.y, move), h: mix((m.r * (1 - INNER)) / 2, row.h, move) };
     });
     const near = between(roundRows(see, Math.PI, TURN, 96), -Math.PI / 2 - 0.68, 1.36);
+    const strands = smooth(0.04, 0.42, u); // they come out of the metal while the letters are still there, so that it is never only a flat band
     ctx.save();
-    ctx.globalAlpha *= smooth(0.1, 0.3, u) * (1 - behindIt);
-    if (move > 0.2 && behindIt < 1) rope(ctx, between(roundRows(see, 0, Math.PI, 72), -Math.PI / 2 + 0.68, TURN - 1.36), { ...FAR, strands: smooth(0.3, 0.66, u) });
+    ctx.globalAlpha *= smooth(0.1, 0.32, u) * (1 - behindIt);
+    if (move > 0 && behindIt < 1) rope(ctx, between(roundRows(see, 0, Math.PI, 72), -Math.PI / 2 + 0.68, TURN - 1.36), { ...FAR, strands, fresh });
     ctx.restore();
     ctx.save();
-    ctx.globalAlpha *= smooth(0.1, 0.3, u);
+    ctx.globalAlpha *= smooth(0.1, 0.32, u);
     if (u > 0.6) ropeLight(ctx, near, smooth(0.6, 1, u));
-    rope(ctx, near, { strands: smooth(0.3, 0.66, u), hairs: smooth(0.6, 1, u), shine: smooth(0.2, 0.55, u) });
+    rope(ctx, near, { strands, hairs: smooth(0.6, 1, u), shine: smooth(0.1, 0.4, u), fresh });
     ctx.restore();
     if (u > 0.5) {
       ctx.save();
       ctx.globalAlpha *= smooth(0.5, 0.86, u);
-      flyer(ctx, see, t, p);
+      flyer(ctx, see, t, p, smooth(0.84, 0.99, u)); // the strand needs its rope, and that arrives a little later
       ctx.restore();
     }
     return undefined;

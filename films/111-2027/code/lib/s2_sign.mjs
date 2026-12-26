@@ -4,7 +4,7 @@
 import { blob, clamp, form, H, halo, limb, lin, LOOK, memo, mix, mixHex, P, prng, rgba, s2, scaled, sh, W, words, xo } from '../../../../bausatz/index.mjs';
 import { handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { ampoule } from './ampoule.mjs';
-import { eye } from './eye.mjs';
+import { eye, outline } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { plane } from './plane.mjs';
 import { circling, flightAngle, skyRing } from './ring.mjs';
@@ -54,6 +54,15 @@ function landing(i, t, q) {
   return [DOWN + way * (1 - (1 - clamp(since / ((p * way) / SPEED))) ** p), 0, 0.06 * (1 - smooth(0, 0.4, since))];
 }
 const levelOf = (k) => [LAST.at[0], LAST.at[1] - 5.8 * k, LAST.at[2]]; // the stack below the last ring, k = 1 … 7
+const LIP = [[8.94, 1.49], [9.2, 1.52], [9.42, 1.47], [9.58, 1.34], [9.66, 1.12], [9.68, 0.9]]; // the rounded front of an engine: [ahead, radius]. It hides the wheel in the opening, which we would see on edge
+/** The front of the engine on our side of the last plane. The shared plane ends there with a flat cut, and exactly beside it, where we fly past, that looks broken off */
+function engineLip(ctx, see, where) {
+  const to = (ahead, r, angle) => see(where.put([ahead, -3.3 + r * Math.sin(angle), -6.9 + r * Math.cos(angle)]));
+  const points = LIP.flatMap(([ahead, r]) => Array.from({ length: 24 }, (_, i) => to(ahead, r, (i / 24) * TURN)));
+  if (points.some((point) => point[3] < 0.3)) return;
+  const [top, foot] = [to(9.4, 1.3, TURN / 4), to(9.4, 1.3, -TURN / 4)];
+  form(ctx, outline(points), '#b7c0fa', sh(foot[0], foot[1], mix(foot[0], top[0], 0.75), mix(foot[1], top[1], 0.75), '#3b43a8', 0.9), sh(top[0], top[1], mix(top[0], foot[0], 0.5), mix(top[1], foot[1], 0.5), '#ffffff', 0.95));
+}
 /** Everything beyond the glass. see = the camera, word 0..1 = what is written there, beside 0..1 = how near we are to the last plane */
 export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
   night(ctx, see, t, { steep: 1 + 4 * clamp((see.f - 1500) / (LONG - 1500)) });
@@ -86,6 +95,7 @@ export function outside(ctx, see, t, q, { word = 1, beside = 0 } = {}) {
   skyRing(ctx, see, { at: LAST.at, r: LAST.r, w: LAST.w, tall: LAST.tall * (1 - smooth(0.2, 0.62, beside)), lit: 1, a: 1 - smooth(0.62, 0.9, beside) });
   const { where } = lastPlane(t, q.noon);
   plane(ctx, see, where, { t, lit: 1, bright: 0.45 * (1 - smooth(0.7, 1, beside)) });
+  if (beside > 0.5) engineLip(ctx, see, where);
   const night2 = Math.round(16 * smooth(0.86, 1, beside)) / 16; // beside it the night lies on its skin, only the hold shines
   if (night2 > 0) form(ctx, (c) => c.rect(-60, -60, W + 120, H + 120), null, sh(-60, 200, 700, 480, '#171a5c', 0.8 * night2), sh(W + 60, 900, 1230, 620, '#14164f', 0.9 * night2));
   hold(ctx, see, where, t, q.socket);
@@ -321,7 +331,9 @@ function flightTo(t, q) {
   const way = from.map((value, n) => mix(value / far, out[n], turn));
   const long = Math.hypot(...way);
   const away = Math.exp(mix(Math.log(far), Math.log(near), share));
-  const at = target.map((value, n) => value + (away * way[n]) / long);
+  // a hand's breadth ahead of the hold as long as the engine is in the picture: exactly beside it the light in its opening would go out all at once
+  const ahead = where.put([HOLD[0] + 0.14, HOLD[1], HOLD[2]]).map((value, n) => (value - target[n]) * turn * (1 - smooth(q.there - 0.3, q.there - 0.12, t)));
+  const at = target.map((value, n) => value + (away * way[n]) / long + ahead[n]);
   const [yaw, pitch] = lookFrom(at, target);
   const [yaw0, pitch0] = lookFrom(start.at, target);
   const left = 1 - smooth(0, 0.8, share);
