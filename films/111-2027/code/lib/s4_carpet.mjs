@@ -30,13 +30,13 @@ const YOU = dressed(CAST.you, [['#cf9133', '#f3dfae', '#5b3557'], ['#f0a92c', '#
 const KID = dressed(CAST.child, [['#54b49c', '#d4f7f0', '#1d5367'], ['#63cfa2', '#f3ffdc', '#257a60']], [['#c79788', '#f6ddd4', '#6d4260'], ['#e6ac86', '#fff0d2', '#8a5446']]);
 const NIGHT = '#0e0b36';
 
-/** A picture that stands still, a little larger than the screen, so the camera can move */
+/** A picture that stands still, a little larger than the screen, so the camera can move. Painted finer than the screen, because we come so close */
 const M = 90;
 const still = (ctx, name, draw, alpha = 1) => {
   const picture = art(`s4 carpet ${name}`, W + 2 * M, H + 2 * M, (c) => {
     c.translate(M, M);
     draw(c);
-  });
+  }, 1.2);
   if (alpha <= 0) return;
   ctx.save();
   ctx.globalAlpha *= alpha;
@@ -218,25 +218,26 @@ const warmBlanket = (ctx, g) => still(ctx, 'warm blanket', (c) => form(c, (q) =>
 // ── the picture ──
 const breathAt = (t, p) => 0.5 - 0.5 * Math.cos((2 * Math.PI * (t - p.start)) / 3.9);
 const POSES = { small: { ...POSE.pat, thumb: [34, 30, 6, 16, 18] } };
-const CLOSER = [980, 600]; // we come closer to this place all the time, very slowly
+const CLOSER = [1010, 590]; // we come closer to the two hands all the time, slowly
 function pushAt(t, p) {
   const run = clamp((t - (p.start - 0.4)) / (p.end + 0.3 - (p.start - 0.4)));
-  return 0.1 * (0.62 * run + 0.38 * s2(run));
+  return 0.2 * (0.62 * run + 0.38 * s2(run));
 }
+/** How large everything in this layer is by now. depth 1 = where you lie, less = further away */
+const zoomAt = (t, p, depth) => 1 + pushAt(t, p) * depth;
+/** Where a point of this layer has got to on the screen */
+const movedAt = (t, p, depth) => ([x, y, ...more]) => [CLOSER[0] + (x - CLOSER[0]) * zoomAt(t, p, depth), CLOSER[1] + (y - CLOSER[1]) * zoomAt(t, p, depth), ...more];
 /** Where the dome of the lamp is on the screen, as a circle */
 export function lampOnCarpet(t, p) {
-  const zoom = 1 + pushAt(t, p) * 0.85;
-  return { x: CLOSER[0] + (LAMP.x - CLOSER[0]) * zoom, y: CLOSER[1] + (LAMP.y - CLOSER[1]) * zoom, r: LAMP.r * zoom };
+  const [x, y] = movedAt(t, p, 0.85)([LAMP.x, LAMP.y]);
+  return { x, y, r: LAMP.r * zoomAt(t, p, 0.85) };
 }
 export function carpetAt(ctx, t, p) {
-  const push = pushAt(t, p);
   const layer = (depth, draw) => {
-    const zoom = 1 + push * depth;
-    const [fx, fy] = CLOSER;
+    const [zoom, [x, y]] = [zoomAt(t, p, depth), movedAt(t, p, depth)([0, 0])];
     ctx.save();
-    ctx.translate(fx, fy);
+    ctx.translate(x, y);
     ctx.scale(zoom, zoom);
-    ctx.translate(-fx, -fy);
     draw(ctx);
     ctx.restore();
   };
@@ -315,12 +316,12 @@ export const shadowIsBed = {
     ctx.save();
     ctx.globalAlpha *= s2(lin(0, 0.14, u)) * gone;
     // the edge of the table sinks and becomes the edge of the bed
-    const [y0, y1] = [mix(edge[0], EDGE, down), mix(edge[1], EDGE + 9, down)];
+    const [y0, y1] = [EDGE, EDGE + 9].map((y, i) => mix(edge[i], movedAt(t, p, 0.75)([0, y])[1], down));
     form(ctx, (c) => c.rect(-60, y0, W + 120, y1 - y0), mixHex(P.g3, '#8f89da', down), sh(0, y1 + 8, 0, mix(y0, y1, 0.2), mixHex('#7a4530', '#54479f', down), 0.85), sh(0, y0 - 6, 0, mix(y0, y1, 0.5), mixHex('#fff3c0', '#c9c5ff', down), 0.9));
     // the folder is your coat
     const share = s2(lin(0.1, 0.66, u));
     const yellow = YOU(0).coat;
-    const lying = even(torsoShape(breathAt(t, p)), 160);
+    const lying = even(torsoShape(breathAt(t, p)).map(movedAt(t, p, 1)), 160);
     form(ctx, morph(even(folder.map(([x, y]) => [x, y, 1]), 160), lying, share), mixHex('#e9a92f', yellow[0], share), sh(900, 1010, 930, 760, yellow[2], 0.85), sh(740, 640, 780, 780, yellow[1], 0.55));
     ctx.restore();
     return undefined;
