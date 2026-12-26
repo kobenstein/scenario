@@ -17,7 +17,7 @@ import { glowIsALamp, skinPicture } from '../lib/s2_skin.mjs';
 import { cradleIsABin, storePicture } from '../lib/s2_store.mjs';
 import { take } from '../lib/s2_take.mjs';
 import { lightIsATrail, trailsPicture } from '../lib/s2_trails.mjs';
-import { emptyChair, filmPicture, finderCloses, finderOpens, glassIsTheSky, glassPicture, screenIsTheWindow, sunIsTheLamp } from '../lib/s2_weber.mjs';
+import { filmPicture, finderCloses, finderOpens, glassIsTheSky, sunIsTheLamp, windowPicture } from '../lib/s2_weber.mjs';
 
 export default () => [
   { id: '2.01', pre: 1.4, draw: take, out: glowIsALamp }, // the picture changes exactly at the ad break, not at the first word
@@ -32,10 +32,10 @@ export default () => [
   { id: '2.08', draw: overHome },
   { id: '2.09', draw: overHome, out: windowIsTheBulb },
   { id: '2.10', draw: bulbsPicture, out: sunIsTheLamp },
-  // the corridor before and after the real film of Dr. Weber
+  // the corridor before and after the real film of Dr. Weber, 2.13 and 2.14 are one move through it
   { id: '2.11', draw: filmPicture, out: finderOpens },
-  { id: '2.13', pre: 0.76, draw: emptyChair, fromClip: finderCloses, out: screenIsTheWindow },
-  { id: '2.14', draw: glassPicture, out: glassIsTheSky },
+  { id: '2.13', pre: 0.76, draw: windowPicture, fromClip: finderCloses },
+  { id: '2.14', draw: windowPicture, out: glassIsTheSky },
   // 2.15 to 2.18 are one place, the camera of 2.10 stands where it stood
   { id: '2.15', draw: augustPicture },
   { id: '2.16', draw: yearsPicture },

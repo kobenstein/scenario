@@ -9,8 +9,10 @@ import { fullArm, lowElbow } from './s3_teile.mjs';
 const TURN = 2 * Math.PI;
 const mirror = (half) => [...half, ...half.toReversed().map(([x, y, ...rest]) => [-x, y, ...rest])];
 
+/** Its collar from behind */
+export const COLLAR = mirror([[0, -866], [30, -864], [50, -851], [82, -818], [58, -803], [28, -800]]);
 /** The body of the coat without its sleeves: [half its width, height] from the neck to the hem. flare = units the hem is blown to the right */
-const cut = (flare) => {
+export const cut = (flare) => {
   const right = [[40, -858, 1], [76, -838], [118, -806], [134, -758], [118, -690], [101, -596], [112, -480], [130, -372], [141, -292, 1]];
   const hem = [[72, -283], [0, -286], [-72, -283]];
   const moved = ([x, y, ...rest]) => [x + flare * clamp((y + 640) / 350) ** 1.6, y, ...rest];
@@ -146,7 +148,7 @@ export function whiteCoat(ctx, x, y, h, {
     const neck = look.flat ? look : { ...look, skin: [look.skin[0], look.skin[1], mixHex(look.skin[0], look.skin[2], 0.6)] };
     headF(c, neck, hair, turn, nod, { l, r, back: away });
     c.restore();
-    const collar = mirror([[0, -866], [30, -864], [50, -851], [82, -818], [58, -803], [28, -800]]);
+    const collar = COLLAR;
     form(c, (q) => blob(q, [[-86, -814], [-54, -797], [0, -787], [54, -797], [86, -814], [56, -842], [-56, -842]]), look.flat ? coat : rgba(dark, 0.45)); // its shadow
     form(c, (q) => blob(q, collar, { k: 0.4 }), look.flat ? coat : mixHex(coat, lit, 0.4), ...steps(l >= r ? sh(96, -830, 0, -836, dark, 0.8 * shade) : sh(-96, -830, 0, -836, dark, 0.8 * shade), sh(-94, -830, -46, -834, lit, l), sh(94, -830, 46, -834, lit, r), sh(0, -884, 0, -868, lit, 0.8)));
     c.restore();

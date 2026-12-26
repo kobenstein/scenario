@@ -281,6 +281,9 @@ function himself(see, t, p) {
   };
 }
 
+/** The sun of 2.15 on the screen at time t: [x, y] */
+export const sunOfAugust = (t, s) => inTheSky(around(1), SUNSET, evening(t, bulbPlan(s)).up * RAD).slice(0, 2);
+
 /** 2.15 */
 export function augustPicture(ctx, t, s) {
   const p = bulbPlan(s);
