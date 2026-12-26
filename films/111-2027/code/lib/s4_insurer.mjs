@@ -134,12 +134,16 @@ function lightOnFloor(ctx, see, open) {
   form(ctx, [edge(-1, far), edge(1, far), edge(1, near), edge(-1, near)], null, sh(0, edge(-1, far)[1] - 1, 0, edge(-1, near)[1], '#8fe6ff', 0.14 + 0.72 * open));
 }
 
+/** What is to be seen in the slot: the woman, the sheet and the pane with its words. z = where the sheet lies, far 0..1 = we stand far away */
+export function inTheSlot(ctx, t, p, see, z = pushed(t, p), far = 0) {
+  const pose = herPose(t, p);
+  insideSlot(ctx, see, herSide(see, t, pose, z > -PAPER.deep / 2 - 0.02 ? (c) => sheetWithHer(c, see, pose, sheetPicture(t), z) : null, far));
+  pane(ctx, see, { type: (c, size) => verdict(c, see, t, p, size) });
+}
 /** The hall with everything in it */
 export function insurerPicture(ctx, t, p, see) {
   const k = see([SLOT.x, 1, 0])[2];
-  const pose = herPose(t, p);
   const z = pushed(t, p);
-  const paper = sheetPicture(t);
   const wide = k < 640; // we see more than the counter
   const far = s2(lin(640, 300, k));
   if (wide) {
@@ -152,21 +156,21 @@ export function insurerPicture(ctx, t, p, see) {
     halo(ctx, sx, sy, 3 * k, '#f08a3e', 0.6 * far, { grain: 0.3 }); // the warm slot shines into the hall
     halo(ctx, sx, see([0, 0, -1.6])[1], 2.6 * k, '#e58a45', 0.5 * far, { flat: 0.3, grain: 0.3 });
   }
-  insideSlot(ctx, see, herSide(see, t, pose, z > -PAPER.deep / 2 - 0.02 ? (c) => sheetWithHer(c, see, pose, paper, z) : null, far));
-  pane(ctx, see, { type: (c, size) => verdict(c, see, t, p, size) });
+  inTheSlot(ctx, t, p, see, z, far);
   blocks(ctx, see, { title: (c, size) => title(c, see, t, p, size) });
   if (z < PAPER.deep / 2) { // the part of the sheet that is still on our side
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, see([0, SLOT.low, 0])[1] - 0.5, W, 1080);
     ctx.clip();
-    sheetOn(ctx, onCounter(see, { z }), paper);
+    sheetOn(ctx, onCounter(see, { z }), sheetPicture(t));
     ctx.restore();
   }
   yourHand(ctx, see, t, p);
   if (wide) youInHall(ctx, see, t, p);
 }
-function title(ctx, see, t, p, k) {
+/** HEALTH INSURANCE on the stone above the slot */
+export function title(ctx, see, t, p, k) {
   const [x, y] = see([SLOT.x, SLOT.high + 0.078, 0]);
   words(ctx, t, [{ w: 'HEALTH', t: p.health }, { w: 'INSURANCE', t: p.insurers }], x, y, { size: 0.12 * k, align: 'center', color: GOLD });
 }

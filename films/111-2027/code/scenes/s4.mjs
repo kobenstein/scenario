@@ -1,5 +1,6 @@
 // Station 4 · You feel too slow for all of this, and that is the best news of 2027
 import { asked, boss, zeroTurnsChair } from '../lib/s4_boss.mjs';
+import { carousel, turntable } from '../lib/s4_carousel.mjs';
 import { carpetNight, shadowIsBed } from '../lib/s4_carpet.mjs';
 import { chainOfPlanes } from '../lib/s4_chain.mjs';
 import { cooler, intoTheBottle } from '../lib/s4_cooler.mjs';
@@ -33,5 +34,6 @@ export default () => [
   { id: '4.30', draw: roundTable, out: tableIsSun }, // with 4.31 and 4.32
   { id: '4.33', draw: relay, out: upTheTower }, // with 4.34, 4.35 and 4.36
   { id: '4.37', draw: doves, out: stoneCloses }, // with 4.38
-  { id: '4.39', draw: insurer }, // with 4.40 and 4.41
+  { id: '4.39', draw: insurer, out: turntable }, // with 4.40 and 4.41
+  { id: '4.42', draw: carousel }, // with 4.43 and 4.44
 ];

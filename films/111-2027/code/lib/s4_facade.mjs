@@ -47,8 +47,8 @@ const wallPicture = () => art('wall of the insurance', WIDE * PX, HIGH * PX, (c)
     form(c, beam, null, sh(...at(x + 1, 11), ...at(x + 2.2, 2.6), '#c6f0dc', a));
   }
 }, 1);
-/** A half column in front of the wall, it goes on beyond the picture */
-const columnPicture = () => art('half column of the insurance', 1.5 * PX, HIGH * PX, (c) => {
+/** A half column in front of the wall, 1.5 m wide and 10 m high, it goes on beyond the picture */
+export const columnPicture = () => art('half column of the insurance', 1.5 * PX, HIGH * PX, (c) => {
   const [w, h] = [1.5 * PX, HIGH * PX];
   form(c, (q) => q.rect(0.1 * w, 0, 0.8 * w, h), '#2a6663', sh(0, 0, 0.4 * w, 0, '#aee6d3', 0.8), sh(w, 0, 0.36 * w, 0, STONE.dark, 0.95), sh(0, h + 60, 0, 0.25 * h, STONE.dark, 0.7));
   for (let n = 1; n < 6; n++) { const x = w * (0.1 + 0.8 * (0.5 - 0.5 * Math.cos((Math.PI * n) / 6))); form(c, (q) => q.rect(x - 4, 0, 8, h - 0.95 * PX), rgba(STONE.dark, 0.6), sh(x + 4, 0, x - 1, 0, '#8ccfbf', 0.6)); }

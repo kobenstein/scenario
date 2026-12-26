@@ -1,9 +1,9 @@
 // For transitions in which a whole picture bends, tips or folds: it is drawn once per frame on a canvas of its own and laid down again in small tiles.
 import { canvas, freeze, H, memo, W } from '../../../../bausatz/index.mjs';
 
-/** The picture that `draw(ctx)` paints now, as a canvas in full size. One canvas per name, it is used again in every frame */
-export function snapshot(name, draw) {
-  const [picture, c] = memo(`snapshot ${name}`, () => canvas(W, H));
+/** The picture that `draw(ctx)` paints now, as a canvas in full size (or w × h). One canvas per name, it is used again in every frame */
+export function snapshot(name, draw, w = W, h = H) {
+  const [picture, c] = memo(`snapshot ${name}`, () => canvas(w, h));
   c.reset();
   draw(c);
   return freeze(picture);
