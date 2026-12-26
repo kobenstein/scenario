@@ -6,7 +6,7 @@ import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { field, lampRows, RUNWAY } from './s5_night.mjs';
 import { ROUND, runningLegs, RUNNERS } from './s5_run.mjs';
-import { littleCap, once } from './s5_teile.mjs';
+import { deepen, littleCap, once } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 /** px per metre at zoom 1: the hip of a runner is as high as the belly of the plane above the ground */
@@ -39,7 +39,7 @@ const eyeOf = (t, p, { zoom, ground }) => {
 
 // ── the plane from the side, nose to the right ──
 const HULL = [[3060, -985], [2870, -1330], [2500, -1590], [2000, -1722], [1300, TOP], [0, TOP], [-1500, TOP], [-2700, -1728], [-3420, -1690], [-3560, -1610], [-3380, -1490], [-2700, -1070], [-1950, -640], [-1500, -492], [-1000, BELLY], [500, BELLY], [1700, BELLY], [2350, -500], [2840, -700]];
-const FIN = [[-2380, -1700, 1], [-2950, -2860], [-3040, -2990], [-3420, -2990], [-3440, -2900], [-3330, -1640, 1]];
+const FIN = [[-2380, -1700, 1], [-3020, -2990, 1], [-3440, -2990, 1], [-3330, -1640, 1]];
 const TAIL = [[-2700, -1540, 1], [-3500, -1700, 1], [-3860, -1700, 1], [-3420, -1500, 1]];
 const WING = [[760, -742, 1], [-460, -716, 1], [-1660, -862], [-1880, -1070], [-1760, -1072], [-1490, -900]];
 const POD = [[1010, -760], [960, -930], [560, -960], [120, -900], [-190, -760], [120, -620], [560, -570], [960, -600]];
@@ -216,6 +216,7 @@ export function legsWorld(ctx, t, s, { type: withType = true, closer = 1 } = {})
   };
   if (closer < 1.3) world((c) => { c.save(); c.scale(1, -1); c.globalAlpha *= 0.22; all(c, true); c.restore(); });
   world((c) => { all(c, false); drops(c, t, view); });
+  deepen(ctx, 0.55 * smooth(0.27, 0.56, zoom)); // from close the bright skin and the bright cabin fill the picture
   if (withType) text(ctx, t, p, view);
 }
 /** A line of light that runs along the plane while its skin comes or goes */

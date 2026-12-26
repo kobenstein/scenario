@@ -163,11 +163,19 @@ function doctor(ctx, t, see, { there, x, amp, angle, down, hand, head }) {
   const rim = inUnits(see([DOCTOR.x - 0.3, CRIB.rim + 0.04, -0.02]), at);
   const towards = clamp(1 - Math.abs(angle - BACK) / RIGHT); // with her back to us the lamp only draws her edges
   const [base, lit, dark] = CAST.rebecca.coat;
-  body(ctx, ...at, {
+  const her = {
     t, look: { ...CAST.rebecca, coat: [mixHex(base, dark, 0.42 * towards), lit, mixHex(dark, '#1d3a74', 0.5 * towards)] }, hair: 'bun', angle, down, head, nod: 0.45 * down, amp, ph: Math.abs(x - (x > DOCTOR.x + 0.001 && angle < BACK ? DOCTOR.x : DOCTOR.from)) / (0.6 * DOCTOR.h),
     l: mix(1, 0.85, towards), r: mix(0.3, 0.6, towards), shade: mix(0.6, 1, towards), sun: [-0.75, -0.65], shine: 0.95, rim: 0.2, size: 104,
-    left: { on: hand, at: rim, elbow: [rim[0] - 44, rim[1] + 176], up: [0.06, -0.5, 0.86], face: [0, 0.86, 0.5], pose: POSE.rest, last: true },
-  });
+  };
+  const arm = { on: hand, at: rim, elbow: [rim[0] - 44, rim[1] + 176], up: [0.06, -0.5, 0.86], face: [0, 0.86, 0.5], pose: POSE.rest };
+  if (hand <= 0) { body(ctx, ...at, { ...her, left: { ...arm, last: true } }); return; }
+  // she lifts it in front of herself: for us it goes behind her coat and behind her upper arm, and comes out over her shoulder
+  const only = (part) => body(ctx, ...at, { ...her, parts: 'arms', right: { hidden: true }, left: { ...arm, part } });
+  only('below');
+  body(ctx, ...at, { ...her, left: { hidden: true } });
+  const hangs = 1 - smooth(0.02, 0.2, hand);
+  if (hangs > 0) { ctx.save(); ctx.globalAlpha *= hangs; only('below'); ctx.restore(); }
+  only('upper');
 }
 /** Their shadows run away from the little lamp */
 function shadows(ctx, t, see) {

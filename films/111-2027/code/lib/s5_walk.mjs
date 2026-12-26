@@ -62,9 +62,10 @@ function workBoot(c, x, y, s, lift) {
 }
 
 /** His father bows his head over him, so one sees the top of his head, his ears and no face. Drawn over the head of the body, share 0..1 = how far he has bowed */
-const crownOf = (share) => (c) => {
+const crownOf = (bowed) => (c) => {
+  const share = smooth(0.3, 1, bowed); // until then one still sees his face from the side
   if (share <= 0) return;
-  const edge = (y0, y1) => mix(y0, y1, share); // the hair comes down over the forehead
+  const edge = (y0, y1) => mix(y0, y1, share ** 0.5); // the hair comes down over the forehead
   const [skin, skinLit, skinDark] = KYLE.skin;
   form(c, (q) => blob(q, [[-58, edge(-20, 16)], [0, edge(-26, 26)], [58, edge(-20, 16)], [54, 50], [0, 70], [-54, 50]]), skin, sh(0, 70, 0, 20, skinDark, 0.9));
   for (const s of [-1, 1]) form(c, (q) => q.ellipse(s * 64, edge(4, 20), 10, 18, s * 0.14, 0, TURN), skin, sh(s * 78, 16, s * 57, 22, skinLit, s > 0 ? 0.95 : 0.35), sh(0, 44, 0, 14, skinDark, 0.6));
@@ -86,7 +87,7 @@ function goesDown(c, share, wide) {
     const [x] = knee;
     form(c, limb([[s * mix(46 * wide, 56, share), mix(-470, -180, share)], knee, [s * mix(45 * wide, 146, share), mix(-64, -58, share)]], [mix(58, 66, share), mix(45, 66, share), mix(31, 56, share)], 110), KYLE.legs[0], sh(x + mix(48, 74, share), -120, x + mix(28, 20, share), -112, KYLE.legs[1], mix(0.5, 0.75, share)), sh(0, mix(-330, -20, share), 0, mix(-170, -110, share), KYLE.legs[2], mix(0.9, 0.7, share)));
   }
-  const over = 1 - smooth(0.04, 0.4, share); // as long as he stands, the shafts reach over his trousers, as they do while he walks. On his knees it is the other way round
+  const over = 1 - smooth(0.02, 0.16, share); // as long as he stands, the shafts reach over his trousers, as they do while he walks. On his knees it is the other way round
   if (over <= 0) return;
   c.save();
   c.globalAlpha *= over;
@@ -253,7 +254,7 @@ export function walkWorld(ctx, t, s, { one = 1 } = {}) {
   const rightArm = front ? { on: reach, at: palmAt(heldL, -1), bend: -1, turned: { yaw: 182, pitch: 10, roll: 124 }, pose: pinch, size } : null;
   const angle = BACK * (1 - turned);
   const down = 1.24 * kneels; // he sits on his heels
-  const bows = smooth(0.5, 0.86, turned);
+  const bows = smooth(0.47, 0.66, turned); // he bows while he comes round, so his face is never seen from the front
   const father = { t, look: KYLE, short: 1, angle, down, ph, amp: steps * (1 - turned), head: front ? 0 : -0.55 * smooth(p.b, p.walks, t) * (1 - turned), nod: mix(-0.4, -0.7, turned), bowed: bows, wide: [54, 50, 34], boots: workBoot, legs: turned <= 0, hat: crownOf(bows), ...light };
   const behind = turned > 0.35; // he is on the far side now
   const drawBoy = () => {

@@ -154,7 +154,7 @@ const mirrorTone = (x, y) => {
 const goldOnFloor = () => art('gold on the evening floor', 1900, 330, (c) => { c.drawImage(plate(1900, 330, (x, y) => mirrorTone(x - 950, y), MIRROR, { grain: 0.34, seed: 5066 }), 0, 0); }, 1);
 
 // Close up, those pictures would show their grain twice as large. So for the part of the room one sees then there are two finished ones with fine grain: between two blinks, and in the light of the cursor
-const NEAR = { x: -24, y: 150, w: 1330, h: 860, fine: 2 };
+const NEAR = { x: -24, y: 150, w: 1580, h: 860, fine: 2 }; // reaches to the edges of the picture as long as the camera is closer than 1.3
 /** Lays a plate over the box [x0, y0, x1, y1] of the room, tone(x, y) in px of the room */
 function fineGrain(c, [x0, y0, x1, y1], tone, stops, options) {
   const [a, b, d, e] = [Math.max(x0, NEAR.x), Math.max(y0, NEAR.y), Math.min(x1, NEAR.x + NEAR.w), Math.min(y1, NEAR.y + NEAR.h)];
@@ -323,7 +323,7 @@ export function office(ctx, t, p, { shine = 1, bar = 1, s = null, bare = false }
     ctx.globalAlpha *= l ** 1.6;
     ctx.drawImage(goldOnFloor(), cx - 950, FLOOR);
     ctx.restore();
-    const near = smooth(1.12, 1.4, close); // share of the pictures with fine grain
+    const near = smooth(1.3, 1.52, close); // share of the pictures with fine grain
     if (near > 0) {
       const gold = clamp(2 * l - 1);
       for (const [lit, a] of [[true, 1 - (1 - near) / (1 - near * (1 - gold) || 1)], [false, near * (1 - gold)]]) { // the second lies over the first, both together have exactly the share `near`

@@ -1,13 +1,13 @@
 // 5.15 · The same people, now in full: an egg race in white coats. All of them run as fast as they can, their bodies fly up and down, and every egg lies still.
 // The camera runs beside them at the height of the eggs. So all eggs, near and far, lie exactly on the horizon: one straight line, and everything else is storm.
-import { art, blob, clamp, form, glide, H, halo, kf, lin, limb, mix, mixHex, orb, P, prng, q4, rgba, s2, sh, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, form, glide, H, halo, kf, lin, limb, mix, mixHex, orb, P, prng, q4, rgba, s2, sh, trace, W, words, xo } from '../../../../bausatz/index.mjs';
 import { POSE } from '../../../../bausatz/hands.mjs';
 import { dress, handShape, headF } from '../../../../bausatz/person-parts.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { longArm } from './s5_arm.mjs';
 import { CAP, legsPlan, legsPose, legsWorld } from './s5_legs.mjs';
-import { bounce, ROUND, runningLegs, RUNNERS } from './s5_run.mjs';
+import { bounce, ROUND, runningLegs, RUNNERS, stride } from './s5_run.mjs';
 import { once, ringGlow } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
@@ -207,6 +207,18 @@ function wind(ctx, t, p) {
   }, rgba('#cfd2ff', a));
 }
 
+/** The shadow of a runner on the track, thrown to the left and towards us by the masts: every point of him, `up` above the ground, falls beside him. In the air it lets go of his feet */
+function castShadow(ctx, { x, h, off }, t) {
+  const ground = floor(h);
+  const phase = t / PERIOD + off;
+  const drop = bounce(phase, 26);
+  const [k, hip] = [h / 1000, -480 + drop];
+  const falls = ([px, py]) => [x + (px + 0.62 * Math.min(0, py + 40)) * k, ground + (12 - 0.17 * Math.min(0, py + 40)) * k];
+  const parts = [phase, phase + 0.5].map((own) => { const { knee, ankle } = stride(own, hip); return limb([[0, hip], knee, ankle, [ankle[0] + 60, ankle[1] + 18]], [70, 52, 38, 26], 22); });
+  parts.push(limb([[0, hip + 170], [10, hip], [60, -770 + drop]], [150, 120, 84], 22), limb([[92, -880 + drop], [104, -930 + drop]], [66, 66], 12), limb([[20, -760 + drop], [170, -640 + drop], [330, -640 + drop]], [40, 34, 44], 16));
+  form(ctx, (q) => { for (const part of parts) trace(q, part.map(falls)); }, rgba('#0c1458', 0.5));
+}
+
 /** Everything of 5.15. The camera draws back from the egg of the nearest runner */
 function eggsWorld(ctx, t, s) {
   const p = eggsPlan(s);
@@ -227,8 +239,7 @@ function eggsWorld(ctx, t, s) {
   track(ctx, run);
   wind(ctx, t, p);
   for (const one of people) {
-    const ground = floor(one.h);
-    if (ground < H + 200) form(ctx, (q) => q.ellipse(one.x - 0.05 * one.h, ground + 2, 0.24 * one.h, 0.022 * one.h, 0, 0, TURN), rgba('#0c1458', 0.42));
+    if (floor(one.h) < H + 20) castShadow(ctx, one, t);
     runner(ctx, one.x, one.h, t, one);
   }
   ctx.restore();
@@ -236,7 +247,7 @@ function eggsWorld(ctx, t, s) {
 }
 function text(ctx, t, p) {
   const [size, y] = [142, 184];
-  words(ctx, t, [{ w: 'CAREFUL', t: p.careful }], 352, y, { size });
+  words(ctx, t, [{ w: 'CAREFUL', t: p.careful }], 496, y, { size });
   const u = xo(lin(p.has - 0.06, p.has + 0.3, t));
   if (u > 0) { // no font has this sign
     const [x, mid, wide] = [1064, y - 47, 104];
