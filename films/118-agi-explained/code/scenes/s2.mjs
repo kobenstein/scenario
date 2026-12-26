@@ -32,7 +32,7 @@
 // ---- 2.23 – 2.25 Spielfeld, Türme, Zaun
 // 2.23 Ein Cyan-Ring drückt den Riesenknopf, der Klotz springt ohne Zögern in seinen Platz · Flug unter den Zaun · STRANGE
 // 2.24 DECEMBER 2026: Drei Türme wachsen über den Draht bei 80 · Türme und Pfosten in einer Reihe · THREE, EIGHTY
-// 2.25 Zehn Pfosten MARCH bis DECEMBER; am letzten liegt der Draht, deine Pflanze wächst auch drüben · ihr Herz ist ein Spielstein · HELD, NINE
+// 2.25 Zehn Pfosten MARCH bis DECEMBER; am letzten liegt der Draht, deine Pflanze wächst auch drüben · ihr Herz ist ein Spielstein · POINT, NINE
 // ---- 2.26 – 2.34 ein Blatt mit zwei Seiten
 // 2.26 Das Blatt als Klippe, unten du; der Stein springt in den Kasten A NEW GAME · Blick kippt nach vorn · CHARM, NEW
 // 2.27 Leitbild: du vor dem Blatt, dein Schatten wird länger · Kamera geht um das Blatt · YOU
@@ -2383,7 +2383,7 @@ function shot219(ctx, t) {
 const A23 = memo('2.23', (L) => ({
   and: L.w('and'), strange: L.w('strange'), little: L.w('little'), games: L.w('games'), ge: L.we('games'),
   by: L.w('by', 0, '2.24'), dec: L.w('december', 0, '2.24'), three: L.w('three', 0, '2.24'), mach: L.w('machines', 0, '2.24'), scored: L.w('scored', 0, '2.24'), over: L.w('over', 0, '2.24'), eighty: L.w('eighty', 0, '2.24'), ee: L.we('eighty', 0, '2.24'),
-  our: L.w('our', 0, '2.25'), line: L.w('line', 0, '2.25'), held: L.w('held', 0, '2.25'), nine: L.w('nine', 0, '2.25'), months: L.w('months', 0, '2.25'), me: L.we('months', 0, '2.25'), the: L.r('2.26'),
+  from: L.w('from', 0, '2.25'), held: L.w('point', 0, '2.25'), nine: L.w('nine', 0, '2.25'), months: L.w('months', 0, '2.25'), me: L.we('months', 0, '2.25'), the: L.r('2.26'),
 }));
 // ---------- the field of tiles lies behind the last two posts of the fence. One tile = 19 cm ----------
 const FIELD = { x: 11.95, y: GROUND + 0.04, z: 1, s: 0.19 };
@@ -2411,7 +2411,7 @@ const VIEWG = {
   sky: standOff(14.7, GROUND + 2.4, -18.2, -37, -12, 2.77, { F: 1300 }),
 };
 const SWAP223 = () => A19().yetEnd + 0.62;                     // star and button are the same disc of light
-const CUBEOUT = () => A23().me + 0.02;                          // the blossom lets go of its heart
+const CUBEOUT = () => A23().me - 0.08;                          // the blossom lets go of its heart as the last word fades: it needs its time in the air
 function view223(t) {
   const q = A23();
   const view = eyeWay(t, VIEWG.star, [

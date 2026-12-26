@@ -117,3 +117,58 @@ Bei einem AGI-Film sind das meine zwei ersten Fragen. Beide bleiben offen.
 ## 5. Nicht anfassen
 
 0:00 bis 0:52 (Spiel und „before nine“) · 3:07 (Taschenrechner) · 5:37 („not one person on earth“) · 7:24 bis 8:54 (rückwärts erwachsen, billige Note) · 9:01 bis 9:51 (Autoschlüssel) · 12:15 bis 12:54 (Boot) · 13:38 („told she was fine, and wasn't“) · 16:49 („With you, it learns the night shift“) · 18:25 bis 19:45 (Schluss)
+
+## Wiederholung des ersten Durchgangs mit Opus 5.6 max (26.12.2026)
+
+Geprüft: Endfassung v3 (276 Zeilen), quellen.md, Faktenstand, Beschreibung, Titel. Fünf Web-Abrufe, ein weiterer Versuch wurde abgelehnt. Frühere Kritiken nicht gelesen. Außerhalb der Leseliste geöffnet: Anfang und Clip-Zeilen von skript-v3.md (die Zeitenliste enthält die Clip-Worte nicht), sperre.txt und die Belegungsdatei.
+
+### A. Sperrt etwas den Upload?
+
+**Upload gesperrt wegen einer Zeile, bis sie stumm ist. Alles andere ist frei.**
+
+**4:57,7 (Zeile 2.25), „Our line had held for nine months“: falsch.**
+- Das Testinstitut selbst meldet am 3.9.2026 für GPT-6 Astra 62,7 Punkte unter gleichen Regeln für alle und 99,9 mit dem Werkzeug des Herstellers: https://arcprize.org/blog/astra
+- Vom Start am 25.3. bis dahin sind es 162 Tage, also gut fünf Monate statt neun. Der Satz davor („By December, three machines had scored over eighty“) stimmt.
+- Nur eng gelesen (über 80 unter gleichen Regeln) hielte der Satz. So hört ihn niemand, und der Oktober-Clip davor verstärkt den falschen Eindruck.
+- quellen.md nennt dieselbe Seite (Q3), aber ohne die Punkte. Der Faktenstand prüft nur den heutigen Wert.
+- **Lösung ohne neue Stimme:** den Satz stummschalten (4:57,7 bis 5:00,6) und die Untertitelzeile streichen. „… scored over eighty.“ und „The machine can charm a stranger …“ schließen ohne ihn an. Vorher nachsehen, ob im Bild „nine months“ steht, das müsste mit weg.
+
+**15:25 bis 15:35 (6.30 bis 6.32), Thomas Bloom: verkürzt, sperrt nicht.**
+- Der Film nennt als Grund den falschen Eindruck, eine Frage sei nach dem Beweis nichts mehr wert. Das schreibt er, aber über "the situation as it stands", nicht über die Haken.
+- Zu den Haken schreibt er: "The main point is to disincentivise people who are simply glory-chasing and copying problems into their AI to get an OPEN->SOLVED dopamine hit." Diesen Hauptgrund lässt der Film weg.
+- „There was nothing wrong with his checkmarks“ geht zu weit. Er schreibt auch: "there is a lot of subjectivity anyway in many problems as to what counts as solved".
+- Über die Beschreibung ergänzt. quellen.md Q32 ordnet das Zitat ebenfalls den Haken zu und sollte berichtigt werden.
+
+**Knapp, hält:**
+- 0:34 „something it still can't do“: Belegt ist nur ein schlechteres Urteil als bei Fachleuten (METR). Bei 8:31 sagt es der Film selbst richtig („further behind“).
+- 1:31 Shane Legg, „we're not there yet“: belegt durch seinen Aufsatz vom 16.9., dort für "full AGI". Der nächste Satz spricht aber vom Minimum. Das Interview vom 12.12. konnte ich nicht gegenlesen.
+- 9:34 Anwalts-Test: Benotet haben drei KI-Modelle, keine Anwälte. Der Film fragt „who checked it?“ und sagt das hier nicht.
+- 10:35 „none for finishing“: Im Original heißt es, das Spiel belohne den Fortschritt auf der Strecke "not directly".
+- 13:47 „Not even its builders know that“: ohne Beleg, als Satz über die eigenen zehn Fälle vertretbar.
+
+**Geprüft und richtig:** 73 %, 0,51, 17 Millionen Zeilen (197 Tage), Bestätigung binnen eines Tages, 25 von 68, 56 % beim Roboter, 2,5 % auf 52,92 %, 94,4 % und 20,8 %, 20 % mehr Punkte beim Boot, 105.934 Frauen, 44 % weniger Lesearbeit, das Zitat von Kristina Lång, 2.000 Dollar, "a few short years away". Die Titel halten ihr Versprechen.
+
+### B. Wo man den Zuschauer verliert
+
+1. **8:09 bis 8:46, „Decide what matters.“** Auf diese Zeile wartet man seit 0:34. Fast jede andere hat im Film eine Zahl, diese nicht. Der Film verlangt „Which line, and who checked it?“ und beantwortet es für seine eigene Kernzeile nicht. Ohne neue Stimme: Der Beleg steht jetzt in der Beschreibung, eine Einblendung bei 8:31 mit dem METR-Befund wäre stärker.
+2. **12:44, „so you can believe the rest“.** Falscher Schluss: Wer eine Lücke zugibt, hat beim Rest nicht automatisch recht. Das widerspricht der Regel des Films, ausgerechnet bei einem Arztbefund. „Years from now“ und „Ask her doctor“ federn es ab. Ohne neue Stimme: „YEARS FROM NOW“ über die ganze Szene einblenden, falls es nicht schon steht.
+3. **15:00 bis 15:22, zweiter Werbeblock.** 22 Sekunden direkt vor der Auflösung, die der Film seit 5:47 verspricht, der Kurs-Text Wort für Wort wie bei 10:03. Heute so lassen, ein Schnitt verschiebt Bild, Musik und Kapitel. Im nächsten Film den Kurs nur einmal nennen.
+
+### C. Geändert in beschreibung.txt (4.474 auf 4.879 Zeichen)
+
+- Kapitel 11:06: „How do you test an AI you can trust?“ war unlogisch, jetzt „When can you trust an AI?“.
+- Quelle Bloom: „clears his list“ klang nach gelöschter Liste, jetzt „drops "solved" marks“.
+- Quelle METR: „Cheap grades come first“ ist unser Satz, nicht ihrer, jetzt „AI lags where grading is costly“.
+- Neu unter GOOD TO KNOW: der Spielstand vom September mit Link, Blooms Hauptgrund, der METR-Befund zu „Decide what matters“, ein Hinweis auf Vertrauliches bei den zehn Fällen.
+- Schweden-Zeile sprachlich berichtigt. Alte Links, Reihenfolge und Zeiten sind unverändert.
+
+**Offen für Jakob:** Die Offenlegung sagt „researched and written with the help of Claude“. Sind auch die Animationen mit Claude gebaut, fehlt „animated“, denn weiter oben steht „no AI-generated images or video“. Nicht geändert, das ist seine Entscheidung.
+
+### D. Noten (Urteil ohne Zuschauerdaten)
+
+- **Spannung und Bindung 7,5:** Einstieg und 3:16 bis 5:41 halten stark, aber das Geheimnis seit 0:34 wird am Ende behauptet statt gezeigt, und vor der Auflösung steht Werbung.
+- **Staunen 7:** Riemann und „one in forty“ auf „just over half“ sitzen, Abschnitt 1 und 6 haben kaum so einen Moment, und die 99,9 Punkte vom September fehlen ganz.
+- **Neuheit 6,5:** Die Seite mit den Haken und die Frage, wer die Punkte vergibt, sind eigen, aber Riemann mit 17 Millionen Zeilen lief vor knapp fünf Wochen in #67, Bloom in #115, und das Boot ist ein bekanntes Beispiel.
+
+**Wichtigste Schwäche:** Der Film lehrt „Which line, and who checked it?“ und hält sich bei seiner wichtigsten Zeile selbst nicht daran.
+**Verpasste Chance:** Blooms Hauptgrund ist das Boot noch einmal, der Haken war selbst zum Punktestand geworden. Das wäre die stärkere Auflösung gewesen und taugt für einen Short.

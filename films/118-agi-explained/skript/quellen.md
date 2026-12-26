@@ -285,6 +285,7 @@ Diese Recherche hat Claude gemacht, ein Produkt von Anthropic. Mehrere starke Fa
 - "he offered rewards for hundreds of problems that he himself dreamed up. Amounts ranged from $25 into the thousands"
 
 **Q32 · Thomas Bloom nimmt die Haken ab** · Original gelesen
+- **Berichtigung 26.12.:** Der „falsche Eindruck“ im Zitat meint die Lage insgesamt ("the situation as it stands"), nicht nur die Haken. Als Hauptgrund für das Entfernen nennt er, Leute abzuschrecken, die nur dem Haken nachjagen ("disincentivise people who are simply glory-chasing"). Der Film umschreibt den ersten Punkt, der Hauptgrund steht in der Beschreibung.
 - Sein Beitrag auf Terence Taos Blog, 6.10.2026: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/
 - "The site will not display the statuses of any problems (e.g. open, solved, etc.)." · "The count of currently solved problems and the solved percentage will no longer be shown."
 - Grund: Der Haken "gives the wrong impression that the value of these questions ends as soon as someone posts a formal proof of their truth value". Und: "I believe Erdős intended these questions to serve as enduring beacons for human curiosity and wonder."

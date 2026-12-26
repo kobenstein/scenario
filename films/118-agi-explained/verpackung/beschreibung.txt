@@ -16,7 +16,7 @@ CHAPTERS
 5:40 Why AI does math before laundry
 7:44 The line AI still struggles with
 8:46 What AGI means for your job
-11:06 How do you test an AI you can trust?
+11:06 When can you trust an AI?
 13:31 Test the AI on your own work
 14:12 When will AGI arrive?
 15:22 What do you have that AGI doesn't?
@@ -41,11 +41,11 @@ Mathematics
 • Its author on understanding it, Nov 20: https://alpo.ge/remark.pdf
 • The prize: https://www.claymath.org/millennium-problems/
 • 68 open questions, 25 answered with AI: https://epoch.ai/benchmarks/frontiermath-erdos
-• Thomas Bloom clears his list, Oct 6: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/
+• Thomas Bloom drops "solved" marks, Oct 6: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/
 
 Towels and practice
 • Robot in 30 homes, maker's count, Sep 17: https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization
-• Cheap grades come first, METR, Nov 20: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+• AI lags where grading is costly, METR, Nov 20: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
 
 Work
 • Freelance projects, Oct 2025: https://arxiv.org/abs/2510.26787
@@ -67,7 +67,11 @@ ORIGINAL FOOTAGE
 
 GOOD TO KNOW (Dec 26, 2026)
 • OpenAI has not officially declared AGI. In the clip, Brockman speaks for himself.
+• The games: one model already had 62.7 in September, 99.9 with its maker's tools: https://arcprize.org/blog/astra
+• Bloom's main reason, not in the film: to deter people who feed problems to AI just for a "solved" mark.
+• "Decide what matters": METR finds AI appears to judge worse than experts without clear feedback.
 • In the freelance test, "just over half" is one model. The best one from another company is at 23%.
-• The Swedish study shows the scans read with AI were not worse. It doesn't show that fewer women die.
+• The Swedish study shows reading with AI was no worse. It doesn't show that fewer women die.
+• Your ten cases: check your employer's rules and leave out anything confidential.
 
 Disclosure: This film was researched and written with the help of Claude, an AI model made by Anthropic. The Riemann proof came from an Anthropic mathematician working with Claude, and Claude models hold some of the top scores in the film.

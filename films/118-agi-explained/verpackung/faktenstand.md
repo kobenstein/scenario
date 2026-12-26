@@ -5,6 +5,7 @@
 | Punkt im Film | Zeit | Stand heute | Quelle |
 |---|---|---|---|
 | „By December, three machines had scored over eighty“ | 4:54 | **stimmt.** Gleiche Regeln für alle: Claude Opus 5.6 86,56 · GPT-6.3 Astra 82,96 · Claude Fable 5.2 81,17. Mit eigenem Werkzeug der Hersteller erreichen mehrere 100, das sagt der Film nicht | https://arcprize.org/leaderboard |
+| „From half a point, in nine months“ | 4:58 | **stimmt.** Bestes Modell zum Start am 25.3.2026: 0,51 Punkte, im Dezember drei über 80. Der alte Satz („Our line had held for nine months“) ist raus: Astra stand schon am 3.9. bei 62,7 unter gleichen Regeln und bei 99,9 mit eigenem Werkzeug | https://arcprize.org/blog/astra |
 | „machines answered more than a third of his favorites“ | 5:19 | **stimmt.** 26 von 68 gelöst, bei 25 davon steht mindestens eine KI-Lösung (36,8 %) | https://epoch.ai/benchmarks/frontiermath-erdos |
 | „Now it's just over half“ (Freelance-Aufträge) | 9:07 | **stimmt.** 52,92 %, ein einziges Modell. Bestes Modell eines anderen Herstellers: 23,33 % (steht in der Beschreibung) | https://www.remotelabor.ai/ |
 | „only one in five comes back with nothing wrong“ | 9:35 | **stimmt.** 20,8 % der Aufgaben ganz ohne Fehler, 94,4 % der Einzelpunkte richtig | https://artificialanalysis.ai/evaluations/harvey-lab-aa |

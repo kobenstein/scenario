@@ -47,6 +47,10 @@ Denkstufe „max“ heißt: als Parameter `effort: "max"` im Agenten-Aufruf gese
 | Zweite Benotung Station 2, 4 und 6 (26.12.) | Opus 5.6 | max (Parameter) | 310.963 Tokens, 8,4 / 8,1 / 8,0 |
 | Zweite Benotung Hook, Station 1, 3 und 5 (26.12.) | Opus 5.6 | max (Parameter) | 334.998 Tokens, 7,9 / 7,9 / 7,9 / 7,5, danach ausgebessert |
 | 123 Geräusche per Code, Musik, Mischung (26.12.) | Opus 5.6 | max (Parameter) | 158.558 Tokens |
+| Motion-Kritik Runde 3: Hook, Station 1, 3, 5 samt Ausbessern (26.12.) | Opus 5.6 | max (Parameter) | 118.531 Tokens |
+| Protokollseiten für den Modell-Nachweis (26.12.) | Opus 5.6 | max (Parameter) | 201.290 + 129.582 + 310.152 Tokens, lückenlos zurück bis 22.12. 19:17 |
+| Skript-Kritik, Durchgang vom 23.12. (Fable 5.2) mit Opus 5.6 wiederholt (26.12.) | Opus 5.6 | max (Parameter) | 239.655 Tokens, fand den falschen Satz bei 4:58 |
+| Satz 2.25 neu: Text, Stimme (9 Fassungen, Wahl nach Messung), Ton, Untertitel, Bild | Opus 5.6, Hauptsitzung | max | |
 | Gerüst, Bauchbinden, Shotliste, Briefe | Opus 5.6, Hauptsitzung | unter max bis 24.12. 11:45, seitdem max | `film.mjs` und `clips118.mjs` werden neu geschrieben |
 
 Übernommener Code aus früheren Filmen: siehe `code/docs/STAND.md`.
