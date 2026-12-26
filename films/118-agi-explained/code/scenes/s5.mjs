@@ -34,10 +34,10 @@ shot({ id: '5.01', draw(ctx, t) {
 // =====================================================================================================================
 // B · 5.02 · the wall of light: she hoists a scan like a sail, two half moons begin to shine, then the wall opens like two doors
 // =====================================================================================================================
-const HB = times('5.02', (S) => ({ r: S.r('5.02'), doc: S.w('doctor'), name: S.w('Kristina'), set: S.w('set out'), ans: S.w('answer'), breast: S.w('breast'), scans: S.w('scans'), r3: S.r('5.03') }));
-shot({ id: '5.02', draw(ctx, t) {
+const HB = times('5.02', (S) => ({ r: S.r('5.02'), cut: S.T.MR(4), doc: S.w('doctor'), name: S.w('Kristina'), set: S.w('set out'), ans: S.w('answer'), breast: S.w('breast'), scans: S.w('scans'), r3: S.r('5.03') }));
+shot({ id: '5.02', pre: (R, T) => R['5.02'] - T.MR(4), draw(ctx, t) { // the new place is there with the first beat of the new music: the wall sleeps, a faint glow, and lights up with the first word
   const q = HB(), P5 = [q.r + 0.35, q.r + 1.15, q.name - 0.15, q.name + 0.6, q.set - 0.05], n = P5.length, up = P5.reduce((a, t0) => a + ease(t, t0, 0.62, E.sio), 0) / n, pull = P5.reduce((a, t0) => a + ease(t, t0 - 0.12, 0.74, E.sio), 0) * 0.5 + 0.25, z = OPEN5 ?? 0, push = E.sio(seg(t, q.r, q.r3 + 0.4)), s = lerp(1, 1.07, push) * Math.exp(Math.log(2.62) * E.in(z) ** 0.9);
-  L.lightWall(ctx, t, { cam: { x: 960, y: lerp(540 - 8 * push, 446, E.sio(z)), s }, on: ease(t, q.r - 0.1, 0.55, E.sio), up: clamp(up), pull, lit: [ease(t, q.breast - 0.12, 0.75, E.sio), ease(t, q.scans - 0.18, 0.75, E.sio)], open: 466 * E.sio(clamp(z * 1.18)), behind: BEHIND5, gone: 0 });
+  L.lightWall(ctx, t, { cam: { x: 960, y: lerp(540 - 8 * push, 446, E.sio(z)), s }, on: 0.34 * ease(t, q.cut + 0.05, 0.95, E.sio) + 0.66 * ease(t, q.r - 0.1, 0.55, E.sio), up: clamp(up), pull, lit: [ease(t, q.breast - 0.12, 0.75, E.sio), ease(t, q.scans - 0.18, 0.75, E.sio)], open: 466 * E.sio(clamp(z * 1.18)), behind: BEHIND5, gone: 0 });
   if (z < 0.4) { const t0 = q.name - 0.25, d = t - t0; K.nameCard(ctx, d <= 0 ? t : t0 + (d < 0.36 ? d * d / 0.72 : d - 0.18), t0, { name: 'Kristina Lång', role: 'Associate professor, Lund University', out: q.r3 - 1.08 }, 110, 712); /* her title: lunduniversity.lu.se, 30 January 2026 */ } /* it starts softly */
 }, out: { k: 'fn', lead: 0.45, dur: 1.4, fn(ctx, u, before, after) { OPEN5 = u; BEHIND5 = (c) => { const k = lerp(1.16, 1, E.sio(u)); c.save(); c.translate(960, 520); c.scale(k, k); c.translate(-960, -520); after(c); c.restore(); }; before(ctx); OPEN5 = null; BEHIND5 = null; } } });
 let OPEN5 = null, BEHIND5 = null;

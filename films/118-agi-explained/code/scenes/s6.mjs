@@ -197,9 +197,9 @@ function scene630() {
   /** When a question burns again: as soon as the sponge has been there. The lower right ones are wiped by his sleeve, when the arm stands upright before them */
   const passed = memo(() => { const p = plan(); return L.SLATE.map((f) => { if (f.col === 2 && f.row > 1) { let t = p.w0; while (t < p.w1 && way(t)[0] < 1530) t += 0.01; return t + 0.02 * (f.row - 2); } let best = p.w1, near = 9; for (let t = p.w0; t <= p.w1; t += 0.01) { const [x, y] = way(t), d = Math.hypot((x - f.box[0]) / 185, (y - f.box[1]) / 132); if (d < 1) return t; if (d < near) { near = d; best = t; } } return best; }); });
   const fire = (t, j) => { const q = H(), p = plan(), f = L.SLATE[j], on = E.outC(seg(t, q.said + f.col * 0.24 + f.row * 0.075, q.said + 0.42 + f.col * 0.24 + f.row * 0.075)), dead = E.outC(seg(t, p.mark(j) + 0.16, p.mark(j) + 0.42)), again = E.outC(seg(t, passed()[j] + 0.03, passed()[j] + 0.42)); return Math.max(on * (1 - dead), again); };
-  shot({ id: '6.30', rows: ['6.30', '6.31', '6.32', '6.33', '6.34'], creep: () => { const q = H(); return [{ at: [560, 560], from: q.r + 0.9, rate: 0.021, stop: q.r + 4.4, until: q.r32 + 0.25, back: 1.0 }, { at: [740, 720], from: q.wonder + 0.2, rate: 0.0085 }]; }, fast: () => { const q = H(), p = plan(); return [[p.w0 - 0.35, p.w1 + 0.1], [p.sky, q.wonder + 0.5], [q.r33, q.way + 0.5], [q.up - 0.1, q.one + 0.1]]; }, draw(ctx, t) {
+  shot({ id: '6.30', rows: ['6.30', '6.31', '6.32', '6.33', '6.34'], creep: () => { const q = H(); return [{ at: [560, 560], from: q.r + 0.9, rate: 0.021, stop: q.r + 4.4, until: q.r32 + 0.25, back: 1.0 }, { at: [740, 720], from: q.wonder + 0.2, rate: 0.0085 }]; }, fast: () => { const q = H(), p = plan(); return [[p.w0 - 0.35, p.w1 + 0.1], [p.sky, q.wonder + 0.5], [q.r33, q.way + 0.5], [q.up - 0.2, q.one + 0.1]]; }, draw(ctx, t) {
     const q = H(), p = plan(), W = passed(), out = E.ioC(seg(t, p.sky, q.wonder + 0.42)), gone = E.sio(seg(t, p.sky + 0.12, p.sky + 0.68)), k = (1 / 8.6) ** out, order = t - q.r33 - 0.05;
-    if (gone > 0) L.questionSky(ctx, t, { out, order: order > 0 ? order : -1, tick: { j: 7, u: E.sio(seg(t, q.one - 0.02, q.mark + 0.16)), glow: flash(t, q.mark + 0.12, { up: 0.2, down: 1.6 }) + 0.25 * seg(t, q.mark, q.mark + 0.5), fresh: 1 - E.sio(seg(t, q.mark + 0.3, q.mark + 1.3)) } });
+    if (gone > 0) L.questionSky(ctx, t, { out, order: order > 0 ? order : -1, tick: { j: 7, u: E.sio(seg(t, q.one - 0.22, q.mark + 0.06)), glow: flash(t, q.mark + 0.12, { up: 0.2, down: 1.6 }) + 0.25 * seg(t, q.mark, q.mark + 0.5), fresh: 1 - E.sio(seg(t, q.mark + 0.3, q.mark + 1.3)) } });
     if (gone < 1) L.slateByFire(ctx, t, (j) => fire(t, j) * (1 - gone), { amb: 0.9 * (1 - E.sio(seg(t, q.marks + 0.4, q.said + 0.7))) + 0.12 * (1 - seg(t, q.said, q.said + 1)), a: 1 - gone, k: 4.7 * k ** 0.4 });
     const pageDim = 1 - E.sio(seg(order, 0, 0.8)), S = 88;
     L.SLATE.forEach((f, j) => {
@@ -216,8 +216,8 @@ function scene630() {
       depth(ctx, 0, (c) => { L.himWiping(c, t, X, Y, 2.15, { sponge: lift > 0 ? [lerp(X - 275, sx, lift), lerp(Y + 843, sy, lift) + 900 * leave] : null, up: top, g, lift, r: 0.07 * top }); L.chalkFall(c, t, p.w0, p.w1, way); });
     }
     if (!BARE630 && t < q.said + 1.1) L.pocketFrame(ctx, IN630 * wide630(t) * 3 ** E.in(seg(t, q.r31 - 0.1, q.said + 1.0)));
-    const mead = E.outC(seg(t, q.goOn - 0.05, q.wonder + 0.55)); if (mead > 0) L.nightMeadow(ctx, t, { up: mead, point: E.sio(seg(t, q.one - 0.34, q.one + 0.06)) });
-    const s0 = q.up + 0.0, s1 = q.one - 0.02; if (t > s0) L.wishStar(ctx, t, s0, s1, q.mark + 0.16, q.next);
+    const mead = E.outC(seg(t, q.goOn - 0.05, q.wonder + 0.55)); if (mead > 0) L.nightMeadow(ctx, t, { up: mead, point: E.sio(seg(t, q.one - 0.52, q.one - 0.08)) });
+    const s0 = q.up - 0.1, s1 = q.one - 0.22; /* the star lands with the first stroke of the checkmark, in the breath before “one” */ if (t > s0) L.wishStar(ctx, t, s0, s1, q.mark + 0.16, q.next);
   }, out: { k: 'fn', own: true, lead: 0.42, dur: 1.5, fn(ctx, u, before, after, t, s, C) { // we go back through her window: the sky stays outside, its golden trace comes in and is the first line of the song
     if (u <= 0) return before(ctx); if (u >= 1) return after(ctx);
     const w = L.PANE35, g = E.sio(u), m0 = 5.76, m = m0 ** (1 - g), P0 = [1180, 373], off = [220 / (1 - 1 / m0), -167 / (1 - 1 / m0)], cx = 960 + off[0] - off[0] / m, cy = 540 + off[1] - off[1] / m, old = 1 - E.sio(seg(u, 0.6, 0.98));
