@@ -87,13 +87,13 @@ function flowers(ctx, see, t, p) {
     ctx.restore();
   });
 }
-/** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it */
-export function youInTheO(ctx, see, t, p, glow = 1) {
+/** You in the middle of the O. Your head hangs, then you look around, and when the sun comes you raise it. glow, ground 0..1 = the soft light round you, the shadow under your feet */
+export function youInTheO(ctx, see, t, p, glow = 1, ground = 1) {
   const [x, y, k] = see([0, 0, 0]);
   const day = s2(lin(p.sun + 0.2, p.sun + 1.6, t));
   const up = s2(lin(p.sun, p.sun + 0.7, t));
   const small = s2(lin(96, 40, k)); // from far away a soft light keeps you in sight
-  if (small < 1) form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.08 * k, 0, 0, 7), rgba('#0a0b33', 0.7 * (1 - small)));
+  if (small < 1) form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.08 * k, 0, 0, 7), rgba('#0a0b33', 0.7 * (1 - small) * ground));
   if (small * glow > 0) halo(ctx, x, y - 0.9 * k, 3.2 * k, P.g1, small * glow * (0.35 + 0.3 * day), { grain: 0.2 });
   personF(ctx, x, y, TALL * k * mix(1, 1.25, lin(100, 34, k)), { t, back: 1, look: CAST.you, arms: 'down', nod: mix(-0.38, 0.8, up), l: 0.3 + 0.5 * day, r: 0.35 + 0.65 * day, shade: 0.65 });
 }
@@ -197,7 +197,7 @@ export const overgrown = {
         c.quadraticCurveTo(x + dx * 0.5 + dy * 0.34, y + dy * 0.5 - dx * 0.34, x, y);
       }, mixHex(tones[Math.floor(tone * 4.99)], tones[1], 0.6 * (1 - up)));
     }
-    youInTheO(ctx, riseCamera(t, p), t, p);
+    youInTheO(ctx, riseCamera(t, p), t, p, 1, s2(lin(0.05, 0.4, u))); // you stand at the same place in both pictures, so from the first frame on it is this one. The shadow under your feet is there already
     return undefined;
   },
 };

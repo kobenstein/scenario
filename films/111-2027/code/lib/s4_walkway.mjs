@@ -265,10 +265,10 @@ function youOnFoot(ctx, see, t, p) {
   const h = TALL * k;
   const wind = p.passes.reduce((sum, { at, x: side }) => sum + (side > -2.1 ? 1 : 0.45) * Math.exp(-(((t - at - 0.1) / 0.2) ** 2)), 0);
   const after = s2(lin(p.slow, p.slow + 0.3, t)) * (1 - s2(lin(p.slow + 0.75, p.slow + 1.2, t))); // your head goes after the one that has just passed
-  const shut = s2(lin(p.shut + 0.3, p.shut + 0.8, t));
+  const shut = s2(lin(p.shut + 0.05, p.shut + 0.5, t)); // your head sinks. Before the hedges come (overgrown) you stand exactly as in the garden
   const light = 1 - s2(lin(p.shut, p.shut + 0.4, t));
   const turn = -0.42 * after + 0.3 * s2(lin(p.stop - 0.2, p.stop + 0.3, t)) * (1 - shut);
-  const pose = { t, back: 1, away: 1 - 0.4 * Math.abs(turn), look: CAST.you, arms: 'down', ph: gone / (STRIDE * TALL), amp, turn, nod: -0.32 + 0.3 * after + 0.3 * s2(lin(p.stop - 0.1, p.stop + 0.3, t)) - 0.36 * shut, wind: Math.min(1, wind) * 0.9, lean: 9 * wind - 4 * shut, l: 0.25 + 0.5 * light, r: 0.3 + 0.65 * light, shade: 0.7 };
+  const pose = { t, back: 1, away: 1 - 0.4 * Math.abs(turn), look: CAST.you, arms: 'down', ph: gone / (STRIDE * TALL), amp, turn, nod: -0.32 + 0.3 * after + 0.3 * s2(lin(p.stop - 0.1, p.stop + 0.3, t)) - 0.36 * shut, wind: Math.min(1, wind) * 0.9, lean: 9 * wind - 4 * Math.sin(Math.PI * shut), l: 0.3 + 0.45 * light, r: 0.35 + 0.6 * light, shade: 0.65 + 0.05 * light };
   longShadow(ctx, [x, y], [x - 0.05 * k, y + 1.1 * k], h, (c, look) => personF(c, 0, 0, 1000, { ...pose, look }), { colour: '#0a0732', a: 0.62 * light, wide: 1.06 });
   form(ctx, (c) => c.ellipse(x, y + 0.01 * k, 0.32 * k, 0.07 * k, 0, 0, 7), rgba('#080528', 0.75));
   personF(ctx, x, y, h, pose);

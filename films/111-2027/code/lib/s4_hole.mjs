@@ -128,9 +128,10 @@ export function hangingSign(ctx, { drop = 0, sway = 0, written = 0, warm = 0 } =
 const everywhere = () => 1;
 /**
  * The wall, its hole, the floor and the sign, in their final place.
- * evening(c) = what is seen through the hole, null = it is there already · grown(x, y) → 0..1 = how large the disc at (x, y) already is · floor 0..1 = it has come up · dusk 0..1 = its edges lie in the dark · drop = px the sign still hangs higher
+ * evening(c) = what is seen through the hole, null = it is there already · grown(x, y) → 0..1 = how large the disc at (x, y) already is · closed 0..1 = there is dark behind the discs everywhere, also beside the hole where one is missing
+ * floor 0..1 = it has come up · dusk 0..1 = its edges lie in the dark · drop = px the sign still hangs higher
  */
-function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, dusk = 1, drop = 0 }) {
+function wall(ctx, t, p, { evening = null, grown = everywhere, closed = 1, floor = 1, dusk = 1, drop = 0 }) {
   const outline = outlineAt('you', HOLE.x, HOLE.y, HOLE.h);
   const candidates = p.falls.map((fall) => candidate(t, p, fall)).filter(Boolean);
   const warm = s2(lin(p.light, p.light + 0.3, t));
@@ -140,8 +141,8 @@ function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, dusk =
   ctx.rect(-900, -700, W + 1800, 700 + GROUND + 400);
   trace(ctx, outline);
   ctx.clip('evenodd');
-  if (grown === everywhere) form(ctx, (c) => c.rect(-60, -60, W + 120, GROUND + 60), BACK);
-  else {
+  if (closed > 0) form(ctx, (c) => c.rect(-60, -60, W + 120, GROUND + 60), closed < 1 ? rgba(BACK, closed) : BACK);
+  if (closed < 1) {
     ctx.beginPath();
     eachDisc(t, p, (x, y) => {
       const size = grown(x, y);
@@ -192,8 +193,9 @@ function wall(ctx, t, p, { evening = null, grown = everywhere, floor = 1, dusk =
   ctx.fill('evenodd');
   ctx.restore();
 
-  ctx.drawImage(floorPlate(), -40, GROUND + 460 * (1 - floor));
-  if (floor < 1) form(ctx, (c) => c.rect(-900, GROUND + 235 + 460 * (1 - floor), W + 1800, 700), '#070a2c');
+  const below = 560 * (1 - floor);
+  for (const beside of floor < 1 ? [-1, 0, 1] : [0]) ctx.drawImage(floorPlate(), -40 + beside * (W + 80), GROUND + below); // on the way up the picture is smaller, so there is more floor to see
+  if (floor < 1) form(ctx, (c) => c.rect(-W, GROUND + 235 + below, 3 * W, 700), '#070a2c');
   const seen = 1 - s2(lin(p.there + 0.2, p.fits, t)); // when you stand in it, nothing falls through any more
   halo(ctx, HOLE.x + 30, GROUND + 74, 400, '#ff9f7a', 0.8 * floor * seen, { flat: 0.22, grain: 0.5 });
   if (warm > 0) halo(ctx, HOLE.x, GROUND + 60, 560, '#ffc766', 0.9 * warm, { flat: 0.24, grain: 0.5 });
@@ -254,7 +256,7 @@ export const engineIsWall = {
       const share = lin(start, start + 0.24, u);
       return share <= 0 ? 0 : share >= 1 ? 1 : bk(share, 0.9);
     };
-    wall(ctx, t, p, { grown, floor: s2(lin(0.38, 0.9, u)), dusk: s2(lin(0.6, 0.98, u)), drop: 900 * (1 - s2(lin(0.45, 0.97, u))) });
+    wall(ctx, t, p, { grown, closed: s2(lin(0.76, 0.97, u)), floor: s2(lin(0.38, 0.9, u)), dusk: s2(lin(0.6, 0.98, u)), drop: 900 * (1 - s2(lin(0.45, 0.97, u))) });
     ctx.restore();
   },
 };
