@@ -3,13 +3,13 @@
 import {
   art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, orb, personF, plate, prng, rgba, s2, scaled, sh, trace, W,
 } from '../../../../bausatz/index.mjs';
-import { mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { eye } from './eye.mjs';
 import { smooth } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { fullArm, helmet } from './s3_teile.mjs';
 import { kid, KID_OUTLINE, PUPILS } from './s6_kid.mjs';
-import { glance } from './s6_teile.mjs';
+import { evenGrain, glance } from './s6_teile.mjs';
 import { crown } from './trees.mjs';
 
 const TURN = 2 * Math.PI;
@@ -369,9 +369,18 @@ function dadAt(t, p) {
   return { x, z, amp: clamp(speed / 1.6), ph: Math.hypot(x - 1.92, z - 4.15) / 1.5 };
 }
 const KYLE = { ...CAST.kyle, coat: ['#c9622c', '#ffd08c', '#5f2440'] };
+/** His right arm, lit from the upper right. When the forearm swings past the direction of the light, its lit side changes over in one frame: for that moment light and shadow on it go out */
+function swingingArm(c, shoulder, joint, palm, how, { size, shine, rim, shade }) {
+  const sun = [0.8, -0.4];
+  const loose = handAt(...palm, size, { ...how, sleeve: false }).wrist;
+  const wrist = handAt(...palm, size, { ...how, sleeve: false, elbow: [mix(loose[0], joint[0], 0.62), mix(loose[1], joint[1], 0.62)] }).wrist;
+  const [dx, dy] = [wrist[0] - joint[0], wrist[1] - joint[1]];
+  const lit = smooth(0.03, 0.42, Math.abs(dx * sun[1] - dy * sun[0]) / (Math.hypot(dx, dy) || 1));
+  fullArm(c, KYLE, shoulder, palm, how, { elbow: joint, sun, size, shine, rim, shade, part: 'upper' });
+  fullArm(c, KYLE, shoulder, palm, how, { elbow: joint, sun, size, shine: shine * lit, rim: rim * lit, shade: shade * lit, part: 'below' });
+}
 function father(ctx, see, t, p, dad) {
-  const [x, feet, k, deep] = see([dad.x, 0, dad.z]);
-  if (deep < 0.35) return;
+  const [x, feet, k] = see([dad.x, 0, dad.z]);
   const h = DAD * k;
   const [hx, hy, hk] = see([HOOK, RAIL.up - 0.03, RAIL.z]); // the hook for his helmet
   const own = ([px, py]) => [((px - x) / h) * 1000, ((py - feet) / h) * 1000];
@@ -395,7 +404,7 @@ function father(ctx, see, t, p, dad) {
     const [mx, my] = t >= lets ? [hx, hy] : [x + (carried[0] * h) / 1000, feet + ((carried[1] - HOLDS) * h) / 1000];
     scaled(ctx, mx, my, 1, (c) => { c.rotate(swings); draw(c); });
   };
-  const rightArm = (c) => fullArm(c, KYLE, [98 + lean, -756], palm, { pose: mixPose(POSE.hook, POSE.relaxed, sinks), side: 'right', yaw: 168, pitch: 0.6, roll }, { elbow: joint, sun: [mix(0.8, -0.6, lifts), mix(-0.3, -0.7, lifts)], ...light });
+  const rightArm = (c) => swingingArm(c, [98 + lean, -756], joint, palm, { pose: mixPose(POSE.hook, POSE.relaxed, sinks), side: 'right', yaw: 168, pitch: 0.6, roll }, light);
   scaled(ctx, x, feet, h / 1000, (c) => { // his left elbow on the fence, the forearm lies on it in front of him
     fullArm(c, KYLE, [-98 + lean, -756], [mix(-148, -64, arrived) + 8 * step, mix(-462, -618, arrived)], { pose: POSE.relaxed, side: 'left', yaw: 192, pitch: 0.6, roll: mix(184, 96, arrived) }, { bend: 1, elbow: [mix(-168, -206, arrived) + 6 * step, mix(-606, -604, arrived)], sun: [-0.8, -0.3], ...light });
     if (sinks > 0) rightArm(c);
@@ -406,6 +415,13 @@ function father(ctx, see, t, p, dad) {
   const before = 1 - s2(lin(0.12, 0.42, sinks)); // while the hand is far out at his side it goes over to the other side of his jacket
   if (before > 0) scaled(ctx, x, feet, h / 1000, (c) => { c.globalAlpha *= before; rightArm(c); });
   hanging((c) => helmet(c, 0, 0.3 * hk, 0.125 * hk, { back: 1, turn: -0.2, tilt: 0.05, l: 1, r: 0.25 }));
+}
+const AT_THE_FENCE = 1120; // px, a little more than he ever measures there
+/** Kyle: on his way the grain follows his size, at the fence it keeps its scale although the camera still comes nearer */
+function kyle(ctx, see, t, p, dad) {
+  const [, , k, deep] = see([dad.x, 0, dad.z]);
+  if (deep < 0.35) return;
+  evenGrain(Math.max(AT_THE_FENCE, DAD * k), DAD * k, () => father(ctx, see, t, p, dad));
 }
 
 // ── the picture ──
@@ -470,6 +486,6 @@ export function school(ctx, t, s, { sun = null, disc = {}, vane = 1 } = {}) {
   scaffold(ctx, see, true);
   const [gx, gy, gk] = see([BELT, RAIL.up, RAIL.z]);
   if (gk < 2000) belt(ctx, gx, gy, gk, t);
-  if (dad) father(ctx, see, t, p, dad);
+  if (dad) kyle(ctx, see, t, p, dad);
   leaves(ctx, t, see);
 }

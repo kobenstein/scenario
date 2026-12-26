@@ -11,7 +11,7 @@ import { fullArm } from './s3_teile.mjs';
 import {
   bareStick, blankets, DEEP, FLOOR, glassOfSticks, ICE, KITCHEN, LANTERN, lens, LONG, popsicle, pot, POT, rabbit, room, smallTable, steam, toyKitchen,
 } from './s6_playroom.mjs';
-import { between, layDown, page, typeOn, underneath, wayOf } from './s6_teile.mjs';
+import { between, evenGrain, layDown, page, typeOn, underneath, wayOf } from './s6_teile.mjs';
 
 const TRIP = 0.72; // the small hand: one way out to the popsicles and back under the blankets
 const OUT = 0.34; // of that, the way out
@@ -31,17 +31,18 @@ const zoomed = ({ x, y, zoom }) => [zoom, 0, 0, zoom, 960 - zoom * x, 540 - zoom
 const looking = ([zoom, , , , e, f]) => ({ x: (960 - e) / zoom, y: (540 - f) / zoom, zoom });
 /** One zoom from one view to another, the point `on` of the set travels on a straight line */
 const viewBetween = (from, to, share, on) => (share <= 0 ? from : share >= 1 ? to : looking(between(zoomed(from), zoomed(to), share, on)));
-const VIEWS = {
-  bundle: (t, p) => { const u = lin(p.in, p.spent, t); return { x: 690 + 24 * u, y: 540, zoom: 1.1 + 0.04 * u }; },
-  him: (t, p) => { const u = lin(p.spent, p.tea, t); return { x: 1668 + 20 * u, y: 520, zoom: 0.88 + 0.03 * u }; },
-  tea: (t, p) => { const u = lin(p.tea, p.machine, t); return { x: 1590 + 10 * u, y: 436 + 6 * u, zoom: 1.6 + 0.07 * u }; },
-  machine: (t, p) => { const u = lin(p.machine, p.inside, t); return { x: 1600, y: 72, zoom: 0.62 + 0.012 * u }; },
-  drop: (t, p) => { const u = lin(p.inside, p.end, t); return { x: 1650, y: 514, zoom: 3.2 + 0.3 * u }; },
+const VIEWS = { // u 0..1 = how far the camera has drifted from one moment of the plan to the other
+  bundle: { during: ['in', 'spent'], at: (u) => ({ x: 690 + 24 * u, y: 540, zoom: 1.1 + 0.04 * u }) },
+  him: { during: ['spent', 'tea'], at: (u) => ({ x: 1668 + 20 * u, y: 520, zoom: 0.88 + 0.03 * u }) },
+  tea: { during: ['tea', 'machine'], at: (u) => ({ x: 1590 + 10 * u, y: 436 + 6 * u, zoom: 1.6 + 0.07 * u }) },
+  machine: { during: ['machine', 'inside'], at: (u) => ({ x: 1600, y: 72, zoom: 0.62 + 0.012 * u }) },
+  drop: { during: ['inside', 'end'], at: (u) => ({ x: 1650, y: 514, zoom: 3.2 + 0.3 * u }) },
 };
-/** What the camera sees at time t, inside the house */
-export function weekendView(t, p) {
-  const to = (name, share, from, on) => viewBetween(from, VIEWS[name](t, p), share, on);
-  let view = VIEWS.bundle(t, p);
+/** What the camera sees at time t, inside the house. still = without the slow drift */
+export function weekendView(t, p, still = false) {
+  const seen = (name) => { const { during: [from, until], at } = VIEWS[name]; return at(still ? 0.5 : lin(p[from], p[until], t)); };
+  const to = (name, share, from, on) => viewBetween(from, seen(name), share, on);
+  let view = seen('bundle');
   view = to('him', smooth(p.spent - 0.36, p.spent + 0.96, t), view, [1650, 540]);
   view = to('tea', smooth(p.tea - 1.0, p.tea + 0.12, t), view, [1750, 400]);
   view = to('machine', smooth(p.machine - 0.5, p.machine + 0.6, t), view, [1600, 300]);
@@ -191,7 +192,8 @@ function reachingOut(ctx, t, { palm, share, shut, holds, stick }) {
     c.imageSmoothingQuality = 'medium';
     if (holds) scaled(c, palm[0] - GRIP * Math.sin(lean), palm[1] + GRIP * Math.cos(lean), 1, (q) => popsicle(q, holds, { glow: 0.85 }), lean);
     if (stick) scaled(c, palm[0] + STICK[0], palm[1] + STICK[1], 1, (q) => bareStick(q, stick), STICK[2]);
-    fullArm(c, PYJAMA, [1316, 700], palm, { pose: mixPose(POSE.open, POSE.grip, shut), side: 'right', yaw: 168, pitch: 6, roll }, { elbow, size: 82, wide: [36, 33, 25], sun: [0.8, -0.5], shine: 0.95, shade: 0.7 });
+    // the light comes from high above: the arm never points at it, so its lit side never changes over
+    fullArm(c, PYJAMA, [1316, 700], palm, { pose: mixPose(POSE.open, POSE.grip, shut), side: 'right', yaw: 168, pitch: 6, roll }, { elbow, size: 82, wide: [36, 33, 25], sun: [0.17, -0.98], shine: 0.95, shade: 0.7 });
     c.globalCompositeOperation = 'destination-out';
     blankets(c, t);
   }));
@@ -344,9 +346,12 @@ function snowOutside(t, p) {
   return { clock: clock(t), tempo: (clock(t + 0.01) - clock(t - 0.01)) / 0.02 };
 }
 
-/** The room with everybody in it, seen by `cam` */
+/** The room with everybody in it, seen by `cam`. While the camera only drifts the grain keeps its scale */
 export function weekend(ctx, t, s, cam) {
   const p = weekendPlan(s);
+  evenGrain(weekendView(t, p, true).zoom, weekendView(t, p).zoom, () => attic(ctx, t, p, cam));
+}
+function attic(ctx, t, p, cam) {
   const now = hands(t, p);
   const on = (deep, draw) => { const m = cam.layer(deep); ctx.save(); ctx.transform(...m); withUnit(m[0], () => draw(ctx)); ctx.restore(); };
   const small = t > p.pops ? smallArm(t, p, now.offer) : null;

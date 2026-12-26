@@ -136,7 +136,7 @@ KJ und das Kind von Jack Clark sind echte Kinder: keine erfundene Kinderstimme, 
 | S.28 · tea | +0.04 | 16:50.88 | Der Löffel kippt an den Topfrand: tock | Mitte | 0,12 | 2 |
 | S.29 · There * | -0.14 | 16:51.62 | Vier Eis am Stiel, hochgehalten wie ein Blatt beim Kartenspielen: Holzstiele aneinander, Frost knistert | Mitte | 0,5 | 3 |
 | S.29 · popsicles * | +0.34 | 16:52.30 | Die kleine Hand holt sich eines nach dem anderen (1012.30, 1013.02, 1013.74): knack, und weg ist es unter der Decke | links der Mitte | 1,8 | 3 |
-| S.29 · and | -0.24 | 16:52.89 | Und bevor sie das nächste nimmt, fällt der alte Stiel ins Glas (1012.89, 1013.61): Holz in Glas, klack | Mitte links | 0,9 | 3 |
+| S.29 · and | -0.01 | 16:53.12 | Bevor sie das nächste nimmt, lässt sie den alten Stiel los, er kommt unten im Glas an (1013.12, 1013.84): Holz in Glas, klack | Mitte links | 0,9 | 3 |
 | S.30 · A * | -0.42 | 16:54.52 | Eine Turbine, so groß wie das runde Fenster, kommt draußen von oben und bleibt stehen: kühles, tiefes Glas auf As, die Scheibe summt mit, die Stiele im Glas klirren | Mitte oben | 0,8 | 4 |
 | S.30 · six * | -0.04 | 16:55.95 | Sechs Jahre rasen in sie hinein, alle 0,26 s eines (1015.95, 1016.21, .47, .73, .99, 1017.25): sechs Glastöne aufwärts, As, B, C, Es, F, As | außen nach Mitte | 1,3 | 3 |
 | S.31 · It | +0.06 | 16:58.32 | Ganz nah an das letzte Eis. Die Maschine wird leise, sie kann hier nichts ausrichten | Mitte | 1,1 | 2 |

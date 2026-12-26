@@ -25,8 +25,8 @@ export const quick = {
   clarks: rides(clarksPlan, (p) => [[p.start, p.house]]),
   // down to the fence, over to the note, along the planks
   stencil: rides(stencilPlan, (p) => [p.tilt, p.over, p.on]),
-  // in through the round window, over to him, closer for the tea, back for the machine, close to the drop, down after it
-  attic: rides(weekendPlan, (p) => [[p.in - 0.68, p.in + 0.92], [p.spent - 0.36, p.spent + 0.96], [p.tea - 0.9, p.tea + 0.05], [p.machine - 0.45, p.machine + 0.55], [p.inside + 0.1, p.inside + 1.1], [p.shorter + 0.04, p.end]]),
+  // in through the round window, over to him, closer for the tea, the small hand three times, back for the machine, close to the drop, down after it
+  attic: rides(weekendPlan, (p) => [[p.in - 0.68, p.in + 0.92], [p.spent - 0.36, p.spent + 0.96], [p.tea - 0.9, p.tea + 0.05], [p.first - 0.3, p.first + 1.78], [p.machine - 0.45, p.machine + 0.55], [p.inside + 0.1, p.inside + 1.1], [p.shorter + 0.04, p.end]]),
   // down through the nine rings
   nine: rides(ninePlan, (p) => [[p.falls, p.lands + 0.4]]),
   // his father comes past us

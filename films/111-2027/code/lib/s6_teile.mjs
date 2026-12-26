@@ -138,5 +138,8 @@ export function layDown(ctx, sheet, a = 1) {
 /** A colour that changes in steps, so that the pictures of the grain are used again */
 export const inSteps = (from, to, share, steps = 12) => mixHex(from, to, Math.round(clamp(share) * steps) / steps);
 
+/** Draws with grain of one scale: `fixed` = px per unit as the grain shall see it, `now` = as it is. When a slow camera passes a step of the kit, the pattern of a whole surface else changes in a single frame */
+export const evenGrain = (fixed, now, draw) => withUnit(fixed / now, draw);
+
 /** The head of somebody we see from behind, for personF: it turns to the side, −1 | 1, and shows us the more of a cheek the further it turns. With away: 1 alone the turn has no effect */
 export const glance = (turn) => ({ turn, away: 1 - 0.62 * Math.abs(turn) });

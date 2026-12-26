@@ -12,7 +12,7 @@ import { circling } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { BED, roomFrom, roomLying } from './s6_room.mjs';
 import { sleeperOnRunway } from './s6_sleeper.mjs';
-import { inSteps } from './s6_teile.mjs';
+import { evenGrain, inSteps } from './s6_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const [F, ABOVE, R] = [1300, 108, 25]; // focal length, height of the camera over your ring, radius of your ring
@@ -152,7 +152,8 @@ function asphalt(ctx, see, far, { a = 1, number = 1 } = {}) {
       if (!corners.every((point) => point[3] > 3)) continue;
       const [low, high] = [Math.max(...corners.map(([, y]) => y)), Math.min(...corners.map(([, y]) => y))];
       const outer = see([(i ? 1 : -1) * (gap / 2 + digitWide), 0, PAINT.near])[0];
-      form(ctx, corners, '#efe3cc', sh(0, high - 0.1 * (low - high), 0, high + 0.75 * (low - high), '#9a93c8', 0.6), sh(outer, 0, mix(outer, W / 2, 0.75), 0, '#ffd592', 0.75));
+      const tall = low - high; // 147 px when the camera has arrived, 112 in the last second
+      evenGrain(Math.max(150, tall), tall, () => form(ctx, corners, '#efe3cc', sh(0, high - 0.1 * tall, 0, high + 0.75 * tall, '#9a93c8', 0.6), sh(outer, 0, mix(outer, W / 2, 0.75), 0, '#ffd592', 0.75)));
     }
   }
   ctx.restore();
@@ -511,7 +512,8 @@ function runway27(ctx, t, p) {
   const seen = t > p.land - 0.35; // your bed comes into the picture from below
   for (const { z, draw } of things) if (z > -9.5 || !seen) draw();
   if (seen) {
-    sleeperOnRunway(ctx, see, t, { glow: 1, behind: 1 });
+    const k = see([0, 0, 0])[2]; // in the end the camera only drifts back, from 90 to 100 m behind your bed: from then on its grain keeps its scale
+    evenGrain(Math.max(k, F / 90), k, () => sleeperOnRunway(ctx, see, t, { glow: 1, behind: 1 }));
     for (const { z, draw } of things) if (z <= -9.5) draw();
   }
   for (let i = 8; i >= 0; i--) ringOnItsWay(ctx, see, i, t, p);

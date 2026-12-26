@@ -5,7 +5,7 @@ import { POSE } from '../../../../bausatz/hands.mjs';
 import { flatLook, headF } from '../../../../bausatz/person-parts.mjs';
 import { bust, CAST, childF, childHead } from './people.mjs';
 import { fullArm } from './s3_teile.mjs';
-import { glance, typeOn, underneath } from './s6_teile.mjs';
+import { evenGrain, glance, typeOn, underneath } from './s6_teile.mjs';
 
 /** The places of the bus, for the real one and for the drawn one */
 export const BUS = { left: -760, right: 1572, roof: 92, floor: 776, window: (i) => [1010 - 250 * i, 306], half: [103, 94], windows: 7, door: [1134, 1528, 160, 862], girl: [1331, 816, 580] };
@@ -293,15 +293,15 @@ export function bus(ctx, t, s) {
   const p = busPlan(s);
   const push = pushAt(t, p);
   const size = 1 + 0.13 * push;
-  scaled(ctx, 1290 + 30 * push, 560, size, (c) => {
+  evenGrain(1.06, size, () => scaled(ctx, 1290 + 30 * push, 560, size, (c) => {
     c.translate(-1290, -560);
     morning(c);
     street(c, t);
     flank(c, t, p);
     doorway(c, t);
     girl(c, t, p);
-  });
+  }));
   // you stand in front of her, close to the lens
   const near = 1 + 0.32 * push;
-  scaled(ctx, 188 - 150 * push, 356, near, (c) => personF(c, 0, 0.922 * 2060, 2060, { t, back: 1, look: CAST.you, hair: 'short', arms: 'down', l: 0.05, r: 1, shade: 0.9, ...glance(0.62) }));
+  evenGrain(1.15, near, () => scaled(ctx, 188 - 150 * push, 356, near, (c) => personF(c, 0, 0.922 * 2060, 2060, { t, back: 1, look: CAST.you, hair: 'short', arms: 'down', l: 0.05, r: 1, shade: 0.9, ...glance(0.62) })));
 }

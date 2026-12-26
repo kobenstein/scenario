@@ -12,7 +12,7 @@ import { landingLights } from './s4_queue.mjs';
 import { land, sky } from './s6_cab.mjs';
 import { lamp, neighbour, standsAt } from './s6_house.mjs';
 import { gardenAtNight, grown, pathCamera, pathLight, pathPlan } from './s6_path.mjs';
-import { glance, inSteps, layDown, page, typeOn, underneath } from './s6_teile.mjs';
+import { evenGrain, glance, inSteps, layDown, page, typeOn, underneath } from './s6_teile.mjs';
 
 export function everybodyPlan(s) {
   const nine = s.w('nine years');
@@ -274,7 +274,7 @@ function microphone(c, t, p) {
   form(c, (q) => q.rect(x - 38, HEAD.bottom - 30, 76, 130), '#17154a', sh(x + 40, 0, x, 0, '#7f79d6', 0.75), sh(0, 690, 0, 560, '#ffab4e', 0.75 * lit));
   for (let i = 0; i < 5; i++) form(c, (q) => q.rect(x - 42, HEAD.bottom + 24 + 13 * i, 84, 5), rgba('#080726', 0.75));
   form(c, (q) => q.roundRect(x - 62, HEAD.bottom - 6, 124, 24, 11), '#d79f38', sh(x - 64, 0, x + 6, 0, '#fff3c0', 0.95), sh(x + 66, 0, x + 10, 0, '#7a4a1e', 0.9));
-  microphoneHead(c, x, y, size, turn, lit);
+  evenGrain(1.06, size, () => microphoneHead(c, x, y, size, turn, lit));
   // the foot: a heavy wedge, the key lies on its slope
   const { top, foot, wide } = KEY;
   const flat = (y0, half0, y1, half1, round) => (q) => { const pts = [[960 - half0, y0], [960 + half0, y0], [960 + half1, y1], [960 - half1, y1]]; q.moveTo(mix(pts[0][0], pts[1][0], 0.5), y0); for (let i = 0; i < 4; i++) { const [a, b] = [pts[(i + 1) % 4], pts[(i + 2) % 4]]; q.arcTo(a[0], a[1], b[0], b[1], round); } q.closePath(); };
