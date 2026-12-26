@@ -51,7 +51,7 @@ function planeAt(t, p, i) {
 /** The kit's plane only flies: here are its wheels [ahead, radius, where across] and its legs [ahead, up, across] */
 const WHEELS = [[15, 0.55, [-0.36, 0.36]], [-0.6, 0.72, [-3.7, -2.9]], [-0.6, 0.72, [2.9, 3.7]], [-2.3, 0.72, [-3.7, -2.9]], [-2.3, 0.72, [2.9, 3.7]]];
 const LEGS = [[-1.45, -2.4, -3.3], [-1.45, -2.4, 3.3], [15, -2.6, 0]];
-function gear(ctx, see, where) {
+export function gear(ctx, see, where) {
   const to = (point) => see(where.put(point));
   for (const [ahead, up, side] of LEGS) {
     const [a, b] = [to([ahead, up, side]), to([ahead, -4.8, side])];

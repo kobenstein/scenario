@@ -17,6 +17,7 @@ import { folderIsRock, waitingForUs } from '../lib/s4_queue.mjs';
 import { relay, tableIsSun } from '../lib/s4_relay.mjs';
 import { overgrown, slowGarden } from '../lib/s4_rise.mjs';
 import { linkIsTable, roundTable } from '../lib/s4_round.mjs';
+import { storm, upTheLight } from '../lib/s4_storm.mjs';
 import { alongTheLight, sheetTips, survey } from '../lib/s4_survey.mjs';
 import { onAndOn, signIsTable } from '../lib/s4_table.mjs';
 import { corridorWalk, oneOfMany } from '../lib/s4_walkway.mjs';
@@ -42,5 +43,6 @@ export default () => [
   { id: '4.42', draw: carousel, out: roofIsLamp }, // with 4.43 and 4.44
   { id: '4.45', draw: letters, out: stepsAside }, // with 4.46 and 4.47
   { id: '4.48', draw: ask, out: lampsGoOut },
-  { id: '4.49', draw: hardYes },
+  { id: '4.49', draw: hardYes, out: upTheLight },
+  { id: '4.50', draw: storm }, // with 4.51
 ];
