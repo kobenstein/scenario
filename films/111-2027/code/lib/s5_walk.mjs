@@ -40,7 +40,7 @@ function walkEye(t, p) {
   const [low, fold, near] = [p.walks + 0.1, p.talks + 0.66, p.jersey + 0.27];
   const x = kf(t, [[p.start, -0.715], [p.b - 0.1, -0.69, s2], [low, -0.13, q4], [fold, -0.1, s2], [near, -0.587, q4], [p.end + 0.8, -0.6, s2]]);
   const y = kf(t, [[p.start, 1.8], [p.b - 0.1, 1.82, s2], [low, 0.62, q4], [fold, 0.62], [near, 0.5, q4], [p.end + 0.8, 0.5]]);
-  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.5, q4], [fold, 3.3, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
+  const back = kf(t, [[p.start, 0.92], [p.b - 0.1, 0.86, s2], [low, 3.88, q4], [fold, 3.7, s2], [near, 1.62, q4], [p.end + 0.8, 1.54, s2]]);
   return eye({ at: [x, y, FIRST + walked(t, p) - back], yaw: 0, pitch: 0, f: F, cx: W / 2, cy: LINE, near: 0.12 });
 }
 /** In the end we look up a little, so that his father has room above him: px */
@@ -158,7 +158,15 @@ const COLLAR = -652;
 /** Where the hands of his father hold a jersey: the tiny one by its sleeves, the bigger one by its shoulders */
 const corner = (size, side) => (size === SIZES.tiny ? [side * 0.8 * size, COLLAR + 0.4 * size] : [side * 0.46 * size, COLLAR + 0.05 * size]);
 
-export function walkWorld(ctx, t, s) {
+/** The long stroke of the 1 on the bigger jersey, on the screen: its middle, its height and width in px. It becomes the pipe of his father */
+export function strokeOnScreen(t, s) {
+  const p = walkPlan(s);
+  const [x, y, h] = stand(walkEye(t, p), { x: BOY.x, z: FIRST + walked(t, p), h: BOY.h });
+  const k = (h * SIZES.bigger) / 1e5; // px for one unit of the jersey, its 1 is 0.56 of that
+  return { x: x + 0.42 * k, y: y + looksUp(t, p) + (COLLAR * h) / 1000 + 70 * k, high: 56 * k, wide: 11.5 * k };
+}
+/** one 0..1 = how much of the 1 is still on the bigger jersey */
+export function walkWorld(ctx, t, s, { one = 1 } = {}) {
   const p = walkPlan(s);
   const see = walkEye(t, p);
   const far = FIRST + walked(t, p); // how far away he is now
@@ -247,7 +255,7 @@ export function walkWorld(ctx, t, s) {
       ...kids, left: leftHand, right: rightHand, tilt: 0.1 * smooth(p.too, p.small + 0.2, t) * (1 - smooth(p.e, p.e + 0.4, t)), ruffled: smooth(p.bigger, p.bigger + 0.2, t),
       worn: tinyHere || bigOn > 0 ? (c) => {
         if (tinyHere) jersey(c, 0, COLLAR + pull[1], tiny, { back: true, l: 0.3, r: 0.95, top: 0.3, hang: hangs(t, p, tug) });
-        if (bigOn > 0) jersey(c, ...bigPlace(heldL, heldR, bigOn), { back: true, l: 0.3, r: 0.95, top: 0.3, hang: t < p.bigger ? 0.13 : mix(0.13, 1, falls), sway: 0.25 * Math.exp(-2.4 * Math.max(0, t - p.bigger)) * Math.sin(9 * (t - p.bigger)), one: s2(clamp((t - p.bigger) / 0.1)) });
+        if (bigOn > 0) jersey(c, ...bigPlace(heldL, heldR, bigOn), { back: true, l: 0.3, r: 0.95, top: 0.3, hang: t < p.bigger ? 0.13 : mix(0.13, 1, falls), sway: 0.25 * Math.exp(-2.4 * Math.max(0, t - p.bigger)) * Math.sin(9 * (t - p.bigger)), one: one * s2(clamp((t - p.bigger) / 0.1)) });
       } : null,
     });
   };

@@ -222,13 +222,14 @@ export const throughTheGlass = {
     const [mx, my] = [x + (W / 2 - fx) * size, y + (H / 2 - fy) * size]; // the middle of the room's picture
     const open = clamp((u - 0.04) / 0.5);
     const radius = 0.86 * (H / 2) * size * s2(open) + 1500 * smooth(0.78, 1, u);
+    if (radius < 0.5) return undefined;
     lightOver(ctx, 'through the glass', (c) => {
       c.beginPath();
       trace(c, glass.outline);
       if (u < 0.9) c.clip();
       through(c, { x: fx, y: fy, r: 1 }, { x, y, r: size }, (q) => cabWorld(q, t, own));
-    }, ringOfLight(mx, my, 0, radius, 20 + 0.25 * radius));
-    ringGlow(ctx, mx, my, radius, 40 + 0.25 * radius, '#ffcf87', 0.4 * Math.sin(Math.PI * clamp(u / 0.8)));
+    }, ringOfLight(mx, my, 0, radius, Math.min(20, 2 * radius) + 0.25 * radius));
+    ringGlow(ctx, mx, my, radius, 40 + 0.25 * radius, '#ffcf87', 0.4 * smooth(0.02, 0.2, u) * Math.sin(Math.PI * clamp(u / 0.8)));
     return undefined;
   },
 };

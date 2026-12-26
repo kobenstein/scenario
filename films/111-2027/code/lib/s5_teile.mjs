@@ -1,4 +1,4 @@
-// What several pictures of station 5 share: KJ's mother, his tiny jersey, somebody seen from exactly above, and the brass hand wheel whose spokes are one letter.
+// What several pictures of station 5 share: KJ's mother, his tiny jersey, the clear crib, and the brass hand wheel whose spokes are one letter.
 import { art, blob, circlePts, clamp, dress, form, H, halo, limb, memo, mix, mixHex, orb, P, rgba, scaled, sh, trace, W } from '../../../../bausatz/index.mjs';
 import { band } from './s3_teile.mjs';
 
@@ -14,33 +14,6 @@ export const WHITES = ['#c9d2ee', '#ffffff', '#6c79b4'];
 export const step = (from, to, share, steps = 14) => mixHex(from, to, Math.round(clamp(share) * steps) / steps);
 /** Moves by `way` and comes back: 0 at both ends of from … to, 1 in the middle */
 export const hump = (t, from, to) => (t <= from || t >= to ? 0 : Math.sin(Math.PI * (t - from) / (to - from)) ** 2);
-
-/**
- * Somebody seen from exactly above. (x, y) = the middle of the shoulders, k = px per unit (100 units = the width of the shoulders), way = the direction of the face in the picture (radians)
- * light = direction in which the lamp stands (radians), arms = [left, right]: where each hand is, in units of the body (x = ahead, y = to its right), or null
- */
-export function fromAbove(ctx, x, y, k, way, look, { hair = 'short', light = way, arms = [null, null], l = 1, nod = 0 } = {}) {
-  const [coat, lit, dark] = look.coat;
-  const local = light - way;
-  const [lx, ly] = [Math.cos(local), Math.sin(local)];
-  const towards = (reach, colour, a) => sh(reach * lx, reach * ly, reach * 0.12 * lx, reach * 0.12 * ly, colour, a);
-  scaled(ctx, x, y, k, (c) => {
-    for (const side of [-1, 1]) {
-      const hand = arms[side < 0 ? 0 : 1];
-      if (!hand) continue;
-      const shoulder = [2, side * 42];
-      const elbow = [mix(shoulder[0], hand[0], 0.45) + 4, mix(shoulder[1], hand[1], 0.42) + side * 15];
-      form(c, limb([hand, [hand[0] + 9, hand[1] - side * 2]], [6.4, 5], 10), look.skin[0], sh(hand[0] + 12 * lx, hand[1] + 12 * ly, hand[0] - 3 * lx, hand[1] - 3 * ly, look.skin[1], 0.9 * l));
-      form(c, limb([shoulder, elbow, hand], [15, 12.5, 8.5], 30), coat, towards(58, lit, 0.85 * l), towards(-64, dark, 0.8));
-    }
-    form(c, (q) => blob(q, [[-17, 0], [-13, -34], [-2, -51], [12, -44], [17, -18], [19, 0], [17, 18], [12, 44], [-2, 51], [-13, 34]]), coat, towards(-40, dark, 0.9), towards(34, lit, 0.95 * l));
-    form(c, (q) => blob(q, [[-9, 0], [-4, -15], [10, -14], [15, 0], [10, 14], [-4, 15]]), dark); // collar
-    const m = 7 + 5 * nod;
-    form(c, (q) => q.ellipse(m + 13, 0, 5, 8.5, 0, 0, 7), look.skin[0], sh(m + 20, 0, m + 10, 0, look.skin[1], 0.8 * l)); // forehead and nose, seen from above
-    form(c, (q) => q.ellipse(m, 0, 16.5, 14, 0, 0, 7), look.hair, sh(m + 17 * lx, 15 * ly, m + 2 * lx, 2 * ly, mixHex(look.hair, lit, 0.6), 0.95 * l), sh(m - 18 * lx, -16 * ly, m, 0, mixHex(look.hair, '#02020f', 0.6), 0.8));
-    if (hair === 'bun') form(c, circlePts(m - 15, 0, 8, 30), look.hair, sh(m - 15 + 9 * lx, 9 * ly, m - 15, 0, mixHex(look.hair, lit, 0.6), 0.9 * l));
-  }, way);
-}
 
 // ── the jersey ──
 /** Its green: [base, lit, dark, line] */
@@ -191,6 +164,12 @@ export function ringGlow(ctx, x, y, r, wide, colour, a) {
 // ── small helpers ──
 /** The same list of numbers for every frame: make(random) runs once per key */
 export const once = (key, make) => memo(`s5 ${key}`, make);
+/** Draws a switch without the word NO: where it would only stick out of the lower edge of the picture or lie in the wet ground below the subtitles */
+export function withoutNo(ctx, draw) {
+  const { fillText } = ctx;
+  ctx.fillText = (text, ...rest) => { if (text !== 'NO') fillText.call(ctx, text, ...rest); };
+  try { draw(); } finally { delete ctx.fillText; }
+}
 /** A colour of light on dark ground that dies towards its edge, cheap: for lamps far away */
 export function glimmer(ctx, x, y, r, colour, a = 1) {
   halo(ctx, x, y, r, colour, a, { grain: 0 });

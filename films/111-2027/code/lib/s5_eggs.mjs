@@ -71,7 +71,7 @@ const lookOf = (skin, far) => once(`runner ${skin} ${far}`, () => {
 });
 
 /** One runner with spoon and egg. x = the hip on the screen, h = height in px. Units below: 1000 = the height, the ground is 0 */
-function runner(ctx, x, h, t, { kind, hair, skin, off, far, near, bare = 0 }) {
+function runner(ctx, x, h, t, { kind, hair, skin, off, far, near }) {
   const k = h / 1000;
   const phase = t / PERIOD + off;
   const much = near ? 34 : 26;
@@ -122,7 +122,7 @@ function runner(ctx, x, h, t, { kind, hair, skin, off, far, near, bare = 0 }) {
     const at = [EGG.ahead, -EGG.up];
     const palm = [172, -EGG.up + 0.36 * EGG.tall + 1];
     spoon(c, ...at, palm, false);
-    if (!bare) egg(c, at[0], at[1], EGG.tall, { glow: near ? 0.35 : 0.5 });
+    egg(c, at[0], at[1], EGG.tall, { glow: near ? 0.35 : 0.5 });
     spoon(c, ...at, palm, true);
     const shoulder = on([6, -736]);
     if (near) {
@@ -207,12 +207,12 @@ function wind(ctx, t, p) {
   }, rgba('#cfd2ff', a));
 }
 
-/** Everything of 5.15. The camera draws back from the egg of the nearest runner. bare: the far egg of FAR_EGG is left out, because somebody else draws it */
-export function eggsWorld(ctx, t, s, { type: withType = true, bare = false } = {}) {
+/** Everything of 5.15. The camera draws back from the egg of the nearest runner */
+function eggsWorld(ctx, t, s) {
   const p = eggsPlan(s);
   const run = (ROUND / PERIOD) * (t - p.a);
   const zoom = zoomAt(t, p);
-  const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way), far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1, bare: bare && i === GIVES }));
+  const people = FIELD(p).map((one, i, all) => ({ ...one, x: glide(t, one.way), far: [0.42, 0.32, 0.2, 0.08, 0][i], near: i === all.length - 1 }));
   const first = people.at(-1);
   const out = clamp((3.1 - zoom) / 2.1);
   ctx.save();
@@ -232,7 +232,7 @@ export function eggsWorld(ctx, t, s, { type: withType = true, bare = false } = {
     runner(ctx, one.x, one.h, t, one);
   }
   ctx.restore();
-  if (withType) text(ctx, t, p);
+  text(ctx, t, p);
 }
 function text(ctx, t, p) {
   const [size, y] = [142, 184];

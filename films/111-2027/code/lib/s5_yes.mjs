@@ -12,7 +12,7 @@ import { body, RIGHT } from './s5_body.mjs';
 import { sparks } from './s5_decade.mjs';
 import { inUnits, stand } from './s5_family.mjs';
 import { pearls, RUNWAY } from './s5_night.mjs';
-import { MOM, once, ringGlow } from './s5_teile.mjs';
+import { MOM, once, ringGlow, withoutNo } from './s5_teile.mjs';
 import { gripAt, lever, leverAt } from './switch.mjs';
 
 const TURN = 2 * Math.PI;
@@ -205,12 +205,6 @@ const fist = (bar, give) => {
   const own = once('fist at the lever', () => handAt(0, 0, 100, { ...base, roll: 0 }).grip.angle);
   return { ...base, roll: ((bar - own) * 180) / Math.PI + give };
 };
-/** Draws the lever without the word NO: here it would only stick out of the lower edge of the picture */
-function withoutNo(ctx, draw) {
-  const { fillText } = ctx;
-  ctx.fillText = (text, ...rest) => { if (text !== 'NO') fillText.call(ctx, text, ...rest); };
-  try { draw(); } finally { delete ctx.fillText; }
-}
 /** The two stand one behind the other, both take hold with the far arm, so their faces stay free. His other hand lies on her shoulder, hers on her heart */
 function atTheLever(ctx, see, t, p) {
   const push = pushAt(t, p);

@@ -5,7 +5,7 @@ import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { decadePlan, theSwitch } from './s5_decade.mjs';
-import { egg, eggsPlan, eggsWorld, FAR_EGG } from './s5_eggs.mjs';
+import { egg, eggsPlan, FAR_EGG } from './s5_eggs.mjs';
 import { crib, father, mother } from './s5_family.mjs';
 import { farWood, field, lampRows, RUNWAY, streak } from './s5_night.mjs';
 import { ringGlow } from './s5_teile.mjs';
@@ -38,7 +38,7 @@ export function hardestEye(t, p) {
   const [dx, dz] = [(tx - BESIDE[0]) / ALL, (tz - BESIDE[2]) / ALL];
   const at = [BESIDE[0] + dx * flown, mix(BESIDE[1], GLASS - 1.6, clamp(flown / (ALL - 50))), BESIDE[2] + dz * flown];
   // the window begins where the egg was, on the left, and comes to the middle
-  return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go), cy: mix(745, 560, go) });
+  return eye({ at, yaw: Math.atan2(dx, dz), pitch: 0, f: 1500, cx: mix(400, W / 2, go), cy: mix(640, 560, go) });
 }
 
 /** The milk glass of the tower in its warm light, and on it the shadows of two people with a crib between them */
@@ -109,21 +109,22 @@ export const eggIsAWindow = {
     const one = FAR_EGG(eggsPlan(s), t);
     const see = hardestEye(t, hardestPlan(own));
     const [wx, wy, wk] = see([TOWER[0], GLASS, TOWER[1]]);
-    const share = s2(clamp((u - 0.08) / 0.62));
+    const share = s2(clamp((u - 0.3) / 0.46)); // it flies off when the night has reached all of it, so the spoon stays behind with the runner
     const [x, y] = [mix(one.x, wx, share), mix(one.y, wy, share)];
-    eggsWorld(ctx, t, s, { bare: true });
-    const open = clamp((u - 0.1) / 0.9);
-    const radius = 2100 * open ** 1.9;
+    before(ctx);
+    const open = clamp((u - 0.06) / 0.94);
+    const radius = 2100 * open ** 1.8;
     if (radius > 1) {
-      lightOver(ctx, 'the far window', (c) => hardestWorld(c, t, own), ringOfLight(x, y, 0, radius, 50 + 0.4 * radius));
+      const left = 1 - smooth(0.62, 0.8, u); // it is as small as the glass of the tower before it lies on it
+      lightOver(ctx, 'the far window', (c) => {
+        hardestWorld(c, t, own);
+        if (left <= 0) return;
+        c.save();
+        c.globalAlpha *= left;
+        egg(c, x, y, Math.exp(mix(Math.log(one.size), Math.log(17 * wk), share)), { glow: 0.5, window: share });
+        c.restore();
+      }, ringOfLight(x, y, 0, radius, 40 + 0.4 * radius));
       ringGlow(ctx, x, y, radius, 70 + 0.3 * radius, '#ffcf87', 0.5 * Math.sin(Math.PI * open));
-    }
-    const left = 1 - smooth(0.5, 0.72, u); // it is as small as the glass of the tower before it lies on it
-    if (left > 0) {
-      ctx.save();
-      ctx.globalAlpha *= left;
-      egg(ctx, x, y, Math.exp(mix(Math.log(one.size), Math.log(17 * wk), share)), { glow: 0.5, window: share });
-      ctx.restore();
     }
     return undefined;
   },

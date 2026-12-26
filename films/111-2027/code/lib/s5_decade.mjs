@@ -8,7 +8,7 @@ import { smooth, timesOf } from './passage.mjs';
 import { hoop, sector, yearRing } from './ring.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { F, field, HEART, lampRows, mirrored, onTheHinge, RUNWAY, SIDEWAYS, streak, SWITCH } from './s5_night.mjs';
-import { ringGlow } from './s5_teile.mjs';
+import { ringGlow, withoutNo } from './s5_teile.mjs';
 import { emptyAmpoule, flying, ONE_WHEEL, valvesEye, valvesPlan, valvesWorld } from './s5_valves.mjs';
 import { lever } from './switch.mjs';
 
@@ -271,7 +271,7 @@ export function theSwitch(ctx, see, t, p, { lamps = true, months = 0, arc = 1 } 
   if (line < 1140) {
     ctx.save();
     ctx.globalAlpha *= 0.26;
-    lever(ctx, upside, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t });
+    withoutNo(ctx, () => lever(ctx, upside, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t }));
     ctx.restore();
   }
   lever(ctx, see, SWITCH, { angle, yes: lit, date: 1, dateText: ['FOR', 'KJ'], t, between: (c) => { if (arc > 0) halfRing(c, see, { months, a: arc }); } });

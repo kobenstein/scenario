@@ -25,6 +25,11 @@ const halves = (cut) => [
   [tuck(sliceAt(cut, HIP - 82)), ...cut.filter(([y]) => y > HIP - 60)],
   [...cut.filter(([y]) => y < HIP - 60), sliceAt(cut, HIP - 16), tuck(sliceAt(cut, HIP + 26))],
 ];
+/** A hand on its way from one turn to another, { yaw, pitch, roll } in degrees, always round the shorter side */
+export function turnedBetween(from, to, share) {
+  const nearer = (a, b) => a + ((((b - a) % 360) + 540) % 360) - 180;
+  return Object.fromEntries(['yaw', 'pitch', 'roll'].map((key) => [key, mix(from[key], nearer(from[key], to[key]), share)]));
+}
 /** Where a foot is while walking, phase 0..1: [forward, height, rotation]. The same step as in the kit */
 function step(phase) {
   const far = 180;
@@ -40,16 +45,16 @@ function step(phase) {
  * body(ctx, x, y, h, options): feet at (x, y), h = height in px.
  * angle   where the front looks: 0 to us, RIGHT, BACK, LEFT and everything between · short 1 = a jacket · down 0..1 = kneels, seen from behind · lean, bow (radians) = bends over, only from the side
  * ph, amp walk, ph counts two steps · boots(c, x, y, side, lift) = draws a foot instead of the shoe, seen from the front or from behind
- * head    how far the head turns further than the body, in radians · nod −1..1 · bowed 0..1 = the head sinks forward into the collar (draw the hair over the face with hat(c, looks))
+ * head    how far the head turns further than the body, in radians · nod −1..1 · tip = from the side: radians the head leans back, with everything it wears, less than 0 = down · bowed 0..1 = the head sinks forward into the collar (draw the hair over the face with hat(c, looks))
  * left, right = its own two arms: { on: 0 hangs … 1 where it has to be, at: [x, y] = the middle of the palm in units from the feet on the screen, or to: [aside to its left, y, ahead] on the body,
- *         up, face = where fingers and palm point, as [aside to its left, y down, ahead], or turned = { yaw, pitch, roll } of the hand on the screen, pose, elbow: [x, y] in units from the feet or bend,
+ *         up, face = where fingers and palm point, as [aside to its left, y down, ahead], or turned = { yaw, pitch, roll } of the hand on the screen (free: 1 = it turns into that while the arm goes up), pose, elbow: [x, y] in units from the feet or bend,
  *         only, holds, size, last: 1 = in front of the head, hidden: 1 = not drawn }
  * l, r    lit edges on the screen, shade, front as in the kit · sun = where the light on the arms comes from
  * parts   'all' | 'body' = without the two arms | 'arms' = only the arms, when something stands between them and the body
  */
 export function body(ctx, x, y, h, options) {
   const {
-    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, bowed = 0, look, hair = 'short', left = null, right = null,
+    t = 0, angle = RIGHT, down = 0, short = 0, lean = 0, bow = 0, ph = 0, amp = 0, head = 0, nod = 0, tip = 0, bowed = 0, look, hair = 'short', left = null, right = null,
     l = 1, r = 1, shade = 0.6, front = 0, sun = [0.8, -0.5], shine = 0.9, rim = 0.12, legs = true, boots = null, size = 114, wide = [50, 46, 31], wind = 0, hat = null, parts = 'all',
   } = options;
   const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
@@ -134,7 +139,8 @@ export function body(ctx, x, y, h, options) {
       const aim = own.at ?? (own.to ? moved([across(own.to)[0], own.to[1]]) : hang.palm);
       const palm = [mix(hang.palm[0], aim[0], on), mix(hang.palm[1], aim[1], on)];
       const mixed = (from, to) => (to ? from.map((value, i) => mix(value, to[i], on)) : from);
-      const turned = own.turned ?? turnTo(across(mixed(hang.up, own.up)), across(mixed(hang.face, own.face)), name);
+      const natural = () => turnTo(across(mixed(hang.up, own.up)), across(mixed(hang.face, own.face)), name);
+      const turned = !own.turned || (own.free && on <= 0) ? natural() : own.free && on < 1 ? turnedBetween(natural(), own.turned, on) : own.turned;
       const how = { pose: mixPose(POSE.relaxed, own.pose ?? POSE.relaxed, on), side: name, ...turned, only: own.only ?? null, holds: own.holds ?? null, t: t + (k > 0 ? 0 : 3) };
       const long = (own.size ?? size);
       let elbow = own.elbow ?? null;
@@ -181,6 +187,7 @@ export function body(ctx, x, y, h, options) {
       c.save();
       c.translate(12 * Math.sin(looks), -922 + 58 * bowed + 3 * amp * Math.sin(2 * cycle - 0.5));
       c.rotate(0.012 * Math.sin(t * 0.8) - 0.35 * bends - 0.06 * leaning);
+      if (tip) { c.translate(-8 * Math.sin(looks), 46); c.rotate(-tip * Math.sin(looks)); c.translate(8 * Math.sin(looks), -46); }
       headF(c, look, hair, Math.sign(looks || 1) * Math.min(1, around), nod, { l, r, back: clamp(around - 1) });
       hat?.(c, looks);
       c.restore();
