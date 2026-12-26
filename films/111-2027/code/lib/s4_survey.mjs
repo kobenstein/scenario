@@ -88,10 +88,10 @@ function sheet(ctx, see, t, i, { from, tiles, dark }) {
     const y = lineOf(row);
     if (share > 0) {
       const wobble = (at) => 9 * Math.sin(at / 47 + row) + 5 * Math.sin(at / 19 + 2 * row);
-      const steps = Math.max(2, Math.round((x - first) / 34));
+      const steps = Math.max(3, Math.round((x - first) / 18));
       const path = Array.from({ length: steps + 1 }, (_, n) => { const at = mix(first, x, n / steps); return on(at, y + wobble(at)); });
       if (path.some(([, , , deep]) => deep < 0.3)) continue;
-      form(ctx, limb(path.map(([px, py]) => [px, py]), path.map(([, , k]) => 9.5 * k), steps * 2), mixHex('#22b4dc', '#123a7a', dark));
+      form(ctx, limb(path.map(([px, py]) => [px, py]), path.map(([, , k]) => 9.5 * k), Math.round(steps * 1.5)), mixHex('#22b4dc', '#123a7a', dark));
     }
     // its line is full: it rolls over the edge of the paper and falls
     const roll = 1500 * Math.max(0, t - start - 1.13) ** 2;
@@ -178,8 +178,9 @@ export function survey(ctx, t, s) {
   const see = surveyCamera(t, p);
   hall(ctx, see);
   const later = s2(lin(p.weeks - 0.2, p.weeks + 0.8, t));
-  for (let i = 4; i >= 1; i--) sheet(ctx, see, t, i, { from: p.all - 0.5 + 0.13 * i, tiles: [Math.max(6, 18 - 4 * i), 8], dark: clamp(0.18 * i + 0.1 + 0.35 * later) });
-  sheet(ctx, see, t, 0, { from: p.all - 0.28, tiles: [40, 24], dark: 0 });
+  const straight = see.yaw === 0; // then the sheets are parallel to the picture and lie in it in one piece
+  for (let i = 4; i >= 1; i--) sheet(ctx, see, t, i, { from: p.all - 0.5 + 0.13 * i, tiles: straight ? [1, 1] : [Math.max(8, 30 - 7 * i), 14], dark: clamp(0.18 * i + 0.1 + 0.35 * later) });
+  sheet(ctx, see, t, 0, { from: p.all - 0.28, tiles: straight ? [1, 1] : [84, 48], dark: 0 });
   if (t < p.landings[0] - 0.32) return;
   // from now on we look straight at the large field. Everything on it is measured from its middle
   const on = onSheet(see, 0);

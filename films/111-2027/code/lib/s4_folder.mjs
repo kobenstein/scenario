@@ -6,6 +6,8 @@ import { outline } from './eye.mjs';
 export const FOLDER = { sand: ['#6b3a66', '#e59a78', '#ffd8b0'], you: ['#a35a1c', '#f3b62c', '#fff1ab'], blue: ['#191d63', '#5563c8', '#b4c4ff'] };
 /** Half its height (towards the tab), half its width, half its thickness, in metres before `size` of place() */
 export const COVER = { long: 0.5, wide: 0.37, thick: 0.028 };
+/** `thick` of the twenty that wait for an answer */
+export const STUFFED = 1.45;
 
 const minus = (a, b) => a.map((value, i) => value - b[i]);
 const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
@@ -56,6 +58,10 @@ export function folder(ctx, see, where, { tone = 'sand', light = [-0.35, 0.75, -
   const under = lies && side < 0;
   const body = under ? [to(-long, deep, -wide), to(-long, deep, wide), to(-long, -deep, wide), to(-long, -deep, -wide)] : outline([...quad(long, wide, deep), ...quad(long, wide, -deep)]);
   form(ctx, body, mixHex(dark, base, (under ? 0.8 : 0.45) * (1 - dim))); // the two covers from their edges
+  if (under && Math.abs(lens[2]) > wide) { // and the side that we see besides
+    const beside = Math.sign(lens[2]) * wide;
+    form(ctx, [to(-long, deep, beside), to(long, deep, beside), to(long, -deep, beside), to(-long, -deep, beside)], mixHex(dark, base, 0.4 * (1 - dim)));
+  }
   const tab = [to(long, 0, wide * 0.3), to(long + 0.075, 0, wide * 0.38), to(long + 0.075, 0, wide * 0.88), to(long, 0, wide * 0.96)];
   if (!under) form(ctx, tab, mixHex(cover, lit, 0.35 * shine));
   const [low, high, inner] = [-0.62 * deep, 0.62 * deep, 0.02];

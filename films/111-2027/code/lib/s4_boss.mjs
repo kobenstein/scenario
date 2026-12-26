@@ -8,7 +8,7 @@ import { spin, turbine } from './machine.mjs';
 import { through, timesOf, zoomBetween } from './passage.mjs';
 import { hoop } from './ring.mjs';
 import { AWAY, backOfChair, chair, TO_US } from './s4_chair.mjs';
-import { folder, laid } from './s4_folder.mjs';
+import { folder, laid, STUFFED } from './s4_folder.mjs';
 import { CITY, cityPicture, zeroOnRack } from './s4_hall.mjs';
 import { box, onFace } from './solid.mjs';
 
@@ -51,6 +51,7 @@ function desk(ctx, see, glow) {
   const { top, half, deep } = BOSS;
   const to = toDesk(see);
   const from = [-see.at[2], see.at[1], see.at[0]];
+  if (see.at[1] < top - 0.26) form(ctx, [[-half - 0.14, -0.14], [half + 0.14, -0.14], [half + 0.14, 0.05], [-half - 0.14, 0.05]].map(([x, z]) => see([x, top - 0.258, z])), '#0c1046'); // the slab stands out a little: from below
   box(ctx, to, from, [[-deep, 0], [0, top - 0.26], [-half, half]], { out: ['#262d8c', (q) => sh(...q[2].slice(0, 2), q[2][0], mix(q[2][1], q[1][1], 0.95), '#0b0f42', 0.95)], left: '#151a5a', right: '#151a5a' });
   onFace(ctx, to, [0, top - 0.26, 0], (c) => {
     form(c, (q) => q.rect(-half * 100, 0, half * 200, 16), rgba('#0a0d3a', 0.75)); // the shadow of the slab
@@ -103,15 +104,15 @@ function nameplate(ctx, see, x, z, light) {
     type(c, 'DEPARTMENT HEAD', 0, 86, { size: 25, font: 'sans', weight: 700, sp: 2, align: 'center', color: '#3b3f93' });
   }, [back / long, -high / long, 0]);
 }
-/** The twenty folders wait in four piles of five */
+/** The twenty folders wait in four piles of five, first at the back of the desk, in December at its front edge */
 const STACKS = [[-5.75, 1.3], [-4.05, 1.6], [4.5, 1.6], [6, 1.3]];
 const FOLDER_SIZE = 1.45;
-function inPile(i, shake = 0) {
+function inPile(i, { shake = 0, front = false } = {}) {
   const [x, z] = STACKS[i % 4];
   const random = prng(520 + 331 * i);
   random();
   const askew = 0.2 * (random() - 0.5);
-  return { at: [x + 0.12 * (random() - 0.5) + shake, BOSS.top + 0.05 + 0.13 * Math.floor(i / 4), z], ahead: [Math.sin(askew), 0, Math.cos(askew)], out: [0, 1, 0] };
+  return { at: [x + 0.12 * (random() - 0.5) + shake, BOSS.top + 0.06 + 0.116 * Math.floor(i / 4), front ? 0.66 : z], ahead: [Math.sin(askew), 0, Math.cos(askew)], out: [0, 1, 0] };
 }
 
 // ── 4.06 ──
@@ -138,7 +139,7 @@ export function boss(ctx, t, s) {
   windows(ctx, see, t);
   chair(ctx, see, { at: BOSS.chair, size: BOSS.size, heading: mix(AWAY, TO_US, round), turn: discTurn(t, p.machine - 0.5), glow: 0.85 + 0.15 * Math.sin(2.6 * t) });
   desk(ctx, see, 0.2 + 0.8 * facing);
-  for (let i = 0; i < 20; i++) { const { at, ahead, out } = inPile(i); folder(ctx, see, laid(at, ahead, out, FOLDER_SIZE), { dim: 0.2 }); }
+  for (let i = 0; i < 20; i++) { const { at, ahead, out } = inPile(i); folder(ctx, see, laid(at, ahead, out, FOLDER_SIZE), { dim: 0.2, thick: STUFFED }); }
   // a machine from the other desks pushes the sign along the edge. When the boss turns round, it hurries backwards and falls off the desk
   const [first, last, half, r] = [-9.4, -3.95, 2.25, 0.41];
   const push = glide(t, [[p.osamu - 0.8, first], [p.osamu - 0.42, -6.7], [p.osamu - 0.02, last], [p.osamu + 0.6, last]]);
@@ -250,7 +251,7 @@ function flying(i, t, p) {
   const [start, dur] = [p.twenty - 0.1 + 0.032 * (19 - i), 0.75];
   const share = s2(lin(start, start + dur, t));
   const rattle = s2(lin(p.stuck - 0.05, p.stuck + 0.15, t)) * (1 - s2(lin(p.stuck + 0.7, p.stuck + 1.3, t)));
-  const pile = inPile(i, 0.04 * Math.sin(34 * t + 2 * i) * rattle);
+  const pile = inPile(i, { shake: 0.04 * Math.sin(34 * t + 2 * i) * rattle, front: true });
   if (share <= 0) return { where: laid(pile.at, pile.ahead, pile.out, FOLDER_SIZE), share, deep: pile.at[2] };
   const own = (time) => (Math.floor(i / 4) / 5) * TURN + 0.4175 * (i % 4) + ring.speed * (time - p.twenty); // spread evenly a second later
   const [ux, uy] = [(pile.at[0] - MIDDLE[0]) / ring.wide, (pile.at[1] - MIDDLE[1]) / ring.under];
@@ -276,7 +277,12 @@ export function asked(ctx, t, s) {
   const number = s2(lin(p.twenty - 0.05, p.twenty + 0.28, t));
   const quote = s2(lin(p.once - 0.42, p.once - 0.12, t));
   const folders = Array.from({ length: 20 }, (_, i) => ({ i, ...flying(i, t, p) }));
-  const draw = (list) => list.sort((a, b) => b.deep - a.deep).forEach(({ where, i, share }) => folder(ctx, see, where, { dim: 0.02 * (i % 4), lies: share < 0.02 }));
+  const draw = (list, shown = () => 1) => list.sort((a, b) => b.deep - a.deep || b.i - a.i).forEach((one) => {
+    ctx.save();
+    ctx.globalAlpha *= shown(one);
+    folder(ctx, see, one.where, { dim: 0.02 * (one.i % 4), thick: STUFFED, lies: one.share < 0.02 });
+    ctx.restore();
+  });
   draw(folders.filter((one) => one.share > 0.3 && one.deep > 4.4));
   chair(ctx, see, {
     at: BOSS.chair, size: BOSS.size, heading: TO_US, turn: discTurn(t), bow: looksDown,
@@ -286,10 +292,10 @@ export function asked(ctx, t, s) {
       if (quote > 0) saying(c, t, s, p, quote);
     },
   });
+  draw(folders.filter((one) => one.share <= 0.3)); // still at their pile: we look up from below, and the edge of the desk hides what lies behind it
   desk(ctx, see, 1);
-  draw(folders.filter((one) => one.share <= 0.3));
   petition(ctx, see, t, p);
-  draw(folders.filter((one) => one.share > 0.3 && one.deep <= 4.4));
+  draw(folders.filter((one) => one.share > 0.02 && one.deep <= 4.4), (one) => s2(lin(0.02, 0.28, one.share))); // they come out in front of it
   visitor(ctx, see, t, p, looksDown);
 }
 /** His answer, word by word with the voice. The name stands under it from the first word on */

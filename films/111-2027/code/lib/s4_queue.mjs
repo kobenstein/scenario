@@ -6,12 +6,12 @@ import { eye, place } from './eye.mjs';
 import { plane } from './plane.mjs';
 import { ages, agesPlan, airOf, pole } from './s4_ages.mjs';
 import { fromBehind } from './s4_folk.mjs';
-import { COVER, folder, laid } from './s4_folder.mjs';
+import { COVER, folder, laid, STUFFED } from './s4_folder.mjs';
 
 const LINE = 748;
 export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
 /** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance */
-const QUEUE = [[1236, 420, 880], [492, 380, 580],[214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
+const QUEUE = [[1236, 420, 880], [492, 380, 580], [214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
 /** Those who wait, in the order of the ages. You are the last */
 const ROW = [['fur', 176], ['ship', 470], ['rain', 758], ['harvest', 1054], ['call', 1352], ['you', 1688]];
 const SEAT = { y: 1022, h: 444 };
@@ -114,9 +114,9 @@ export const folderIsRock = {
       const see = eye({ at: [0, 0, 0], f: 1400, near: 0.02 });
       const at = glide(near, [[0, [3.5, 0.25, 3]], [0.45, [1.55, 0.02, 1.75]], [1, [0, 0, 0.62]]]);
       const wall = laid(at, [-1, 0.14 * (1 - turn), -0.35 * (1 - turn)], [-0.2 * (1 - turn), mix(0.95, 0, turn), mix(-0.55, -1, turn)], 1.45);
-      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.3, 0.85, near)), write: () => {} });
+      folder(ctx, see, wall, { dim: 0.1 + 0.9 * s2(lin(0.3, 0.85, near)), thick: STUFFED, write: () => {} });
       const { long, wide, thick } = COVER;
-      const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, thick, r])));
+      const cover = [[long, -wide], [long, wide], [-long, wide], [-long, -wide]].map(([a, r]) => see(wall.put([a, STUFFED * thick, r])));
       form(ctx, u < FULL ? cover : (c) => c.rect(-40, -40, W + 80, H + 80), rgba('#40307c', s2(lin(0.5, 0.98, near)))); // it turns away from the light and takes on the colour of the rock
     }
     if (u <= FULL) return;
