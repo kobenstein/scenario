@@ -1,10 +1,11 @@
 // S.32 · The drop falls out of the attic into the night. The camera falls with it, past nine rings that hang in the sky, each askew in its own way. At the bottom the drop is the light in your house on the hill.
 // Metres, for a camera of eye.mjs: y = 0 is the ground your house stands on, the camera stands lower, on the slope.
 import {
-  art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, orb, P, prng, rgba, s2, sh, W,
+  art, blob, circlePts, clamp, form, glide, H, halo, limb, lin, mix, orb, P, personF, prng, rgba, s2, sh, W,
 } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
+import { CAST } from './people.mjs';
 import { standsAt, roundTree, yourHouse } from './s6_house.mjs';
 import { inSteps } from './s6_teile.mjs';
 import { dropOnScreen, weekendPlan } from './s6_weekend.mjs';
@@ -155,8 +156,8 @@ export function axisAt(ring, t, p, at = ring.at, turned = 0) {
 const TOP = { x: -12, flat: 5, r: 52 }; // a round hill, on its top there is just enough room for the house
 const down = (x) => { const away = Math.max(0, Math.abs(x - TOP.x) - TOP.flat); return away < TOP.r ? -(TOP.r - Math.sqrt(TOP.r ** 2 - away ** 2)) : -TOP.r; };
 const RIDGE = Array.from({ length: 25 }, (_, i) => { const x = TOP.x + mix(-55, 55, i / 24); return [x, 0.72 * down(x) + 0.16 * Math.sin(0.9 * x)]; });
-/** The hill with your house. light 0..1 = the lamp in it is on, burst = seconds since the drop has landed */
-export function hillAndHouse(ctx, t, see, { light, burst = -1 }) {
+/** The hill with your house, and you. light 0..1 = the lamp in it is on, burst = seconds since the drop has landed · counts 0..1 = your arm points up to them, along 0..1 = how far you have looked along the row */
+export function hillAndHouse(ctx, t, see, { light, burst = -1, counts = 0, along = 0.5 }) {
   const [fx, fy, k] = see([HOUSE.x, 0, HOUSE.z]);
   if (fy - 9 * k > H) return;
   const at = ([x, y]) => [fx + (x - HOUSE.x) * k, fy - y * k];
@@ -164,6 +165,17 @@ export function hillAndHouse(ctx, t, see, { light, burst = -1 }) {
   // behind it, much lower, the land that sleeps
   form(ctx, (q) => blob(q, [[-60, H + 700, 1], [-60, fy + 60], [380, fy + 34], [820, fy + 74], [1300, fy + 42], [1700, fy + 66], [W + 60, fy + 30], [W + 60, H + 700, 1]]), '#232a78', sh(0, fy + 20, 0, fy + 150, '#4a55b4', 0.7));
   form(ctx, (q) => blob(q, [[crest[0][0], H + 900, 1], ...crest, [crest.at(-1)[0], H + 900, 1]]), '#191d5e', sh(0, fy - 0.6 * k, 0, fy + 4.5 * k, '#3c63b4', 0.75), sh(0, fy + 16 * k, 0, fy + 5 * k, '#0a0d34', 0.95));
+  // the years of the machines shine on it too: cold patches on the grass, one below each of the large ones. They sway with them
+  ctx.save();
+  ctx.beginPath();
+  blob(ctx, [[-60, H + 700, 1], [-60, fy + 60], [380, fy + 34], [820, fy + 74], [1300, fy + 42], [1700, fy + 66], [W + 60, fy + 30], [W + 60, H + 700, 1]]);
+  crest.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.lineTo(crest.at(-1)[0], H + 900);
+  ctx.lineTo(crest[0][0], H + 900);
+  ctx.closePath();
+  ctx.clip();
+  for (const [dx, dy, r, a, i] of [[27, 7.4, 23, 0.5, 1], [-13, 8.4, 15, 0.4, 2], [13, 12.5, 16, 0.34, 3], [48, 4.6, 19, 0.42, 4]]) halo(ctx, fx + (dx + 0.5 * Math.sin(0.9 * t + i)) * k, fy + dy * k, r * k, '#2aa9d8', a, { flat: 0.24, grain: 0.8 });
+  ctx.restore();
   // the warm light on the grass before the house
   if (light > 0) {
     halo(ctx, fx + 0.6 * k, fy + 1.6 * k, 13 * k, '#e08a3c', 0.72 * light, { flat: 0.3, grain: 0.7 });
@@ -185,6 +197,10 @@ export function hillAndHouse(ctx, t, see, { light, burst = -1 }) {
   for (const [x, z, high, seed] of [[-25.5, 2, 7.4, 1], [-21.2, 3, 5, 3], [-1.6, 2, 6.6, 2], [9, 2, 4.6, 1]]) roundTree(ctx, ([px, py, pz]) => see([px, py + 0.72 * down(x) - 0.3, pz]), [x, z], high, seed);
   halo(ctx, fx, fy - 3 * k, 13 * k, '#ffa347', 0.4 * light, { grain: 0.5 });
   yourHouse(ctx, see, standsAt([HOUSE.x, HOUSE.z], 0.24, 1), t, { glow: light, on: light, sky: ['#8fe0ff', 0.55] });
+  // you stand beside it on the grass and count them
+  const [px, py] = at([-6.7, -0.28]);
+  form(ctx, [[px - 0.3 * k, py - 0.08 * k], [px + 0.3 * k, py - 0.08 * k], [px + 4.6 * k, py + 0.95 * k], [px + 3.7 * k, py + 1.2 * k]], null, sh(px, py, px + 4.4 * k, py + k, '#070a2c', 0.75 * light));
+  personF(ctx, px, py, 1.95 * k, { t, back: 1, away: 1, look: CAST.you, hair: 'short', arms: 'reach', raise: mix(0.06, 0.92, counts), turn: mix(-0.55, 0.5, along), nod: 0.55, l: 0.25 + 0.75 * light, r: 0.7, shade: 0.8 });
   // the path down the hill with its lamps, they have all said yes
   const way = [[-15.3, -0.3], [-14.6, -2.2], [-11.2, -4.4], [-9.6, -7.2], [-12.4, -10.4], [-10.2, -15]];
   form(ctx, limb(way.map(at), [0.32 * k, 0.5 * k, 0.7 * k, 0.95 * k, 1.3 * k, 1.9 * k], 50), '#34408e', sh(fx - 3 * k, fy, fx + 4 * k, fy + 6 * k, '#e0955a', 0.55 * light), sh(0, fy + 15 * k, 0, fy + 5 * k, '#12164a', 0.9));
@@ -249,7 +265,10 @@ export function nine(ctx, t, s, { instead = null, dip = 0 } = {}) {
   ctx.drawImage(sky(), 0, -LENS.f * dip);
   nineRings(ctx, t, p, see, { instead });
   dust(ctx, t, p);
-  hillAndHouse(ctx, t, see, { light: s2(lin(p.lands - 0.05, p.lands + 0.17, t)) * (1 - 0.06 * clamp(Math.sin(1.7 * t))), burst: t - p.lands });
+  hillAndHouse(ctx, t, see, {
+    light: s2(lin(p.lands - 0.05, p.lands + 0.17, t)) * (1 - 0.06 * clamp(Math.sin(1.7 * t))), burst: t - p.lands,
+    counts: smooth(p.nine - 0.3, p.nine + 0.12, t) * (1 - smooth(p.go + 0.22, p.go + 0.7, t)), along: smooth(p.nine - 0.1, p.go + 0.2, t),
+  });
   blades(ctx, t, 16 * (see.at[1] - STAND[1]) - LENS.f * dip);
   fallingDrop(ctx, t, p);
 }
