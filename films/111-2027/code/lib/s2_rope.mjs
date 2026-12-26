@@ -245,6 +245,15 @@ function flyer(ctx, see, t, p, laid = 1) {
 /** Where the nine hang in the sky at the end: to the right and up in degrees, and how far away in metres */
 const FAN = [[-29, 23.6, 196], [-17, 26, 204], [-5.2, 24, 206], [7, 26, 204], [18.8, 24, 200], [30, 25.4, 194], [1.8, 12.4, 160], [14.6, 14.4, 164], [27, 12, 156]];
 const RAD = Math.PI / 180;
+/** The light in the air before one landing light. lamp, end = two points of its axis as see() gives them, power 0..1. It is gone before its far end, so that no edge of it stands in the sky. */
+function beam(ctx, lamp, end, power) {
+  const reach = 0.98 * Math.hypot(end[0] - lamp[0], end[1] - lamp[1]);
+  if (reach < 4 || power <= 0) return;
+  for (const [wide, light] of [[1, 0.42], [0.55, 0.5]]) {
+    const cone = outline([...circlePts(lamp[0], lamp[1], 0.7 * lamp[2], 12), ...circlePts(end[0], end[1], 11 * wide * end[2], 24)].map(([x, y]) => [x, y, 1, 1]));
+    form(ctx, cone, null, (c) => halo(c, lamp[0], lamp[1], reach, '#ffe9bf', light * power, { grain: 0.5 }));
+  }
+}
 /** They switch on their landing lights behind the hill, all in the same moment, and rise */
 function nine(ctx, see, t, p) {
   const since = t - p.nine;
@@ -261,8 +270,7 @@ function nine(ctx, see, t, p) {
   for (const { where, power } of flock) { // their beams first, so that no beam lies on a plane
     for (const side of [-1, 1]) {
       const [lamp, end] = [see(where.put([10, -2.2, 3.4 * side])), see(where.put([88, -20, 9 * side]))];
-      if (end[3] < 6) continue;
-      for (const wide of [1, 0.55]) form(ctx, outline([...circlePts(lamp[0], lamp[1], 0.7 * lamp[2], 12), ...circlePts(end[0], end[1], 11 * wide * end[2], 24)].map(([x, y]) => [x, y, 1, 1])), null, sh(lamp[0], lamp[1], end[0], end[1], '#ffe9bf', 0.34 * power * (1 - over)));
+      if (end[3] >= 6) beam(ctx, lamp, end, power * (1 - over));
     }
   }
   for (const { where, power } of flock) {

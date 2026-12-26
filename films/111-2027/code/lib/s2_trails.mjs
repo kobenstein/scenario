@@ -212,8 +212,8 @@ function saying(ctx, t, q, x0, a) {
     ctx.restore();
   }
   const name = (text, x, y, color, from) => type(ctx, text, x - x0 + 960, y, { size: 44, font: 'sans', weight: 700, sp: 2, color, a: smooth(from, from + 0.3, t), align: 'left' });
-  name('WITH IT', 170, level(170) - 48, '#ffe3a0', q.a + 0.62);
-  name('WITHOUT IT', 170, level(170) + 82, '#eee9ff', q.a + 0.82);
+  name('WITH IT', 170, level(170) - 64, '#ffe3a0', q.a + 0.62);
+  name('WITHOUT IT', 170, level(170) + 86, '#eee9ff', q.a + 0.82);
   name('WITH IT', 2290, level(2290) - 74, '#ffe3a0', q.all + 0.5);
   name('WITHOUT IT', 2020, level(2020) + 146, '#eee9ff', q.all + 0.44);
   words(ctx, t, [{ w: 'YOUR', t: q.your }], 104, 232, { size: 148, lead: 0.05 });

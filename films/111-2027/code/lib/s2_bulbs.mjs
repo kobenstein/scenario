@@ -1,10 +1,10 @@
 // 2.10 and 2.15 to 2.17 · An evening in August on the runway. Dr. Weber screws bulb after bulb into the dark golden row. Then the sun is gone, and so is he, and only his crate stands in the grass.
 // Two years and one day pass over it. The sun of that one day comes down into the first bulb, and his lamps go on, one after the other, to the horizon.
 import {
-  art, at as rises, blob, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, rgba, s2, sh, W, words, xo,
+  art, at as rises, blob, canvas, circlePts, clamp, form, glide, H, halo, limb, lin, memo, mix, mixHex, rgba, s2, sh, trace, W, words, xo,
 } from '../../../../bausatz/index.mjs';
 import { hand, handAt, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
-import { eye } from './eye.mjs';
+import { eye, outline, together } from './eye.mjs';
 import { smooth, through, timesOf, zoomBetween } from './passage.mjs';
 import { CAST } from './people.mjs';
 import { yearRing } from './ring.mjs';
@@ -460,6 +460,22 @@ export function answerPicture(ctx, t, s, { see = null, word = 1, more = {} } = {
 /** The copper lever beside the dark end of the row */
 const LEVER = leverAt([4.75, -9.7], 0.4);
 
+/** The two stones under the lever and the board on them, as [[out], [up], [right]] in its own metres */
+const STONES = [[[-0.75, 0.75], [0, 0.34], [-1.62, 1.92]], [[-0.6, 0.5], [0.34, 0.42], [-1.45, 1.75]]];
+const ITS_BOARD = [[-0.2, 0], [0.42, 3.72], [-1.3, 1.6]];
+/** The stones were made for snow beside a lit row. Here it is night in the grass, so they take the dark of the meadow, and the board in front of them keeps its light. */
+function stonesAtNight(c, see) {
+  const hull = ([out, up, right]) => outline(out.flatMap((o) => up.flatMap((u) => right.map((r) => see(LEVER.put([o, u, r]))))));
+  c.save();
+  c.beginPath();
+  c.rect(-400, -400, W + 800, H + 800);
+  trace(c, hull(ITS_BOARD));
+  c.clip('evenodd');
+  c.globalCompositeOperation = 'source-atop';
+  form(c, together(STONES.map(hull)), rgba('#1b1650', 0.74));
+  c.restore();
+}
+
 /** The camera of 2.18 at time t */
 export const lensAtTheLever = (t, s) => camera(t, bulbPlan(s));
 
@@ -479,6 +495,7 @@ export function juneFirst(ctx, t, s, { see: other = null, word = 1 } = {}) {
         const [x, , k, deep] = see(LEVER.put([0, 0, 0]));
         if (deep < 1 || x > W + 2 * k) return;
         lever(c, see, LEVER, { angle, no: 0.85 * refuses, date: 1, dateText: ['BY', 'JUNE 28'], t });
+        stonesAtNight(c, see);
         const [px, py] = see(LEVER.put([0, 2.07, 0.58]));
         halo(c, px, py, 1.5 * k, '#ffb350', 0.75 * tells, { grain: 0.2 });
         for (const [px2, z, grown] of [[4.95, -10.7, 3.9], [4.7, -11.1, 3.4], [4.4, -11.5, 2.6]]) grassAtItsFoot(c, see, [px2, z], 5, { height: -12, grown }); // it has stood here for two summers
