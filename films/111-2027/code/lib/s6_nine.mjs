@@ -18,15 +18,14 @@ export function ninePlan(s) {
 // ── the camera ──
 const STAND = [0, -3, -44];
 const LENS = { pitch: 0.3, f: 1050, near: 0.5 };
-const LAST = eye({ at: STAND, ...LENS });
 const HOUSE = { x: -13.5, z: 0 };
-/** It falls 150 m, brakes, and moves a little to the side, so that your house ends up on the left */
-export function nineEye(t, p) {
+/** It falls 150 m, brakes, and moves a little to the side, so that your house ends up on the left. dip = radians it looks down again on the way out */
+export function nineEye(t, p, dip = 0) {
   const share = lin(p.falls, p.lands + 0.5, t);
   const high = 158 * (1 - share) ** 2.3;
   const aside = glide(t, [[p.falls + 0.5, 0], [p.lands + 0.34, 1]]);
   const later = lin(p.lands, p.end, t);
-  return eye({ at: [mix(HOUSE.x, STAND[0], aside), STAND[1] + high, STAND[2] + 1.6 * later], ...LENS });
+  return eye({ at: [mix(HOUSE.x, STAND[0], aside), STAND[1] + high, STAND[2] + 1.6 * later], ...LENS, pitch: LENS.pitch - dip });
 }
 
 // ── the sky ──
@@ -48,7 +47,7 @@ const NINE = [
   [[1592, 218], 396, 46, 0.42, 60, 3.1], [[352, 186], 318, 62, 0.4, 114, 2.7], [[978, 150], 226, 84, 0.34, 80, 2.3], [[1322, 562], 166, 104, 0.46, 102, 2.9], [[776, 396], 124, 128, 0.42, 64, 2.1],
   [[146, 500], 150, 116, 0.44, 72, 2.5], [[1068, 404], 84, 170, 0.42, 116, 1.9], [[1742, 640], 112, 150, 0.4, 78, 2.2], [[452, 448], 64, 210, 0.44, 96, 1.8],
 ].map(([on, half, deep, open, angle, round], i) => ({ i, at: placed(on, deep), r: (half / LENS.f) * deep, deep, open, angle: (angle * Math.PI) / 180, round }));
-export const SINKS = 3; // this one will be the sun
+const SINKS = 2; // this one will be the sun
 
 const unit = ([x, y, z]) => { const long = Math.hypot(x, y, z) || 1; return [x / long, y / long, z / long]; };
 const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d];
@@ -104,22 +103,52 @@ export function askew(ctx, see, { at, r, up, round = 2.4 }, t, { lit = 1, fresh 
   halo(ctx, tail[0][0], tail[0][1], 7 * wide, light, 0.8 * lit, { grain: 0 });
   ctx.restore();
 }
-/** Where the ring that will be the sun is on the screen, when the camera has arrived */
-export const sinkingRing = () => ({ ...NINE[SINKS], on: LAST(NINE[SINKS].at), px: NINE[SINKS].r * LAST(NINE[SINKS].at)[2] });
+/**
+ * The one ring that will be the sun, on its way out: it turns its face to us, becomes golden, fills with light and sinks to the place [x, y] on the screen, where it is a circle with the radius r
+ * share 0..1 = how far it has come, turned = how far it looks at us, gold, full 0..1. Returns where it is: [x, y, r]
+ */
+export function ringSinks(ctx, t, p, see, [x, y, r], { share, turned, gold, full }) {
+  const ring = NINE[SINKS];
+  const from = nineEye(t, p)(ring.at);
+  const deep = Math.exp(mix(Math.log(from[3]), Math.log((ring.r * LENS.f) / r), share));
+  const [sx, sy] = [mix(from[0], x, share), mix(from[1], y, share)];
+  const [c, s] = [Math.cos(see.pitch), Math.sin(see.pitch)];
+  const [px, py] = [((sx - W / 2) / LENS.f) * deep, ((H / 2 - sy) / LENS.f) * deep];
+  const at = [see.at[0] + px, see.at[1] + py * c + deep * s, see.at[2] + deep * c - py * s];
+  const now = axisAt(ring, t, p, at, turned);
+  if (full > 0) {
+    halo(ctx, sx, sy, (2.6 * ring.r * LENS.f) / deep, '#ffb04e', 0.55 * full * turned, { grain: 0.35 });
+    ctx.save();
+    ctx.globalAlpha *= full;
+    const disc = hoopOf(see, at, now, 0.9 * ring.r);
+    const [top, low] = [Math.min(...disc.map((one) => one[1])), Math.max(...disc.map((one) => one[1]))];
+    form(ctx, disc, '#ffdf98', sh(0, low + 0.2 * (low - top), 0, mix(low, top, 0.55), '#ffb35c', 0.7), sh(0, top - 0.1 * (low - top), 0, mix(top, low, 0.8), '#fffaf0', 0.95));
+    ctx.restore();
+  }
+  askew(ctx, see, { at, r: ring.r, up: now, round: ring.round }, t, { gold });
+  return [sx, sy, (ring.r * LENS.f) / deep];
+}
+/** A circle with the radius r round the axis `up` as points on the screen */
+function hoopOf(see, at, up, r, count = 84) {
+  const u = unit(cross(up, Math.abs(up[2]) > 0.95 ? [1, 0, 0] : [0, 0, 1]));
+  const v = cross(up, u);
+  return Array.from({ length: count }, (_, n) => { const a = (n / count) * TURN; return see([0, 1, 2].map((i) => at[i] + r * (u[i] * Math.cos(a) + v[i] * Math.sin(a)))); });
+}
 
-/** All of them, the far ones first. without = number of one that is drawn elsewhere */
-export function nineRings(ctx, t, p, see, { without = -1, a = 1 } = {}) {
+/** All of them, the far ones first. instead = draws the one that will be the sun, when it is its turn */
+export function nineRings(ctx, t, p, see, { instead = null, a = 1 } = {}) {
   for (const ring of [...NINE].sort((one, other) => other.deep - one.deep)) {
-    if (ring.i === without) continue;
+    if (instead && ring.i === SINKS) { instead(); continue; }
     const called = p.nine + 0.02 + 0.05 * ring.i; // at the word they light up one after the other: count them
     const fresh = smooth(called - 0.06, called + 0.05, t) * (1 - smooth(called + 0.08, called + 0.5, t));
     askew(ctx, see, { ...ring, up: axisAt(ring, t, p) }, t, { lit: mix(0.72, 1, smooth(called - 0.06, called + 0.2, t)), fresh: 0.8 * fresh, a });
   }
 }
-/** Every ring sways a little. After the question they all begin to look round for a place */
-export function axisAt(ring, t, p) {
+/** Every ring sways a little. After the question they all begin to look round for a place. turned 0..1 = it looks at us, a full circle */
+export function axisAt(ring, t, p, at = ring.at, turned = 0) {
   const asks = smooth(p.go - 0.1, p.end + 0.4, t);
-  return axisOf(ring.at, ring.open + 0.03 * Math.sin(1.1 * t + 2 * ring.i) + 0.12 * asks * (ring.i % 2 ? 1 : -0.6), ring.angle + 0.05 * Math.sin(0.7 * t + ring.i) + 0.3 * asks * (ring.i % 3 ? 1 : -1));
+  const open = ring.open + 0.03 * Math.sin(1.1 * t + 2 * ring.i) + 0.12 * asks * (ring.i % 2 ? 1 : -0.6);
+  return axisOf(at, Math.sin(mix(Math.asin(open), Math.PI / 2, turned)), ring.angle + 0.05 * Math.sin(0.7 * t + ring.i) + 0.3 * asks * (ring.i % 3 ? 1 : -1));
 }
 
 // ── the hill ──
@@ -172,6 +201,7 @@ export function hillAndHouse(ctx, t, see, { light, burst = -1 }) {
 function blades(ctx, t, low) {
   const random = prng(3211);
   form(ctx, (q) => {
+    if (low < 0) q.rect(-20, H + 12 + low, W + 40, 40 - low);
     for (let i = 0; i < 150; i++) {
       const [x, high, lean] = [W * ((i + random()) / 150), 26 + 52 * random(), 22 * (random() - 0.5) + 6 * Math.sin(1.1 * t + 0.4 * i)];
       const foot = H + 14 + low;
@@ -212,14 +242,14 @@ export function fallingDrop(ctx, t, p) {
   form(ctx, (q) => { q.moveTo(x, y - 2.3 * r); q.bezierCurveTo(x + 0.2 * r, y - 1.2 * r, x + r, y - 0.7 * r, x + r, y); q.arc(x, y, r, 0, Math.PI); q.bezierCurveTo(x - r, y - 0.7 * r, x - 0.2 * r, y - 1.2 * r, x, y - 2.3 * r); q.closePath(); }, '#ff9a3c', sh(x + r, y + 0.8 * r, x - 0.3 * r, y - 0.2 * r, '#b4481f', 0.6), orb(x - 0.2 * r, y, 1.1 * r, '#fff2c2', 0.95));
 }
 
-/** S.32. without = a ring that is drawn elsewhere: the way out takes one of them with it */
-export function nine(ctx, t, s, { without = -1 } = {}) {
+/** S.32. instead = draws the ring that will be the sun · dip = radians the camera looks down on the way out */
+export function nine(ctx, t, s, { instead = null, dip = 0 } = {}) {
   const p = ninePlan(s);
-  const see = nineEye(t, p);
-  ctx.drawImage(sky(), 0, 0);
-  nineRings(ctx, t, p, see, { without });
+  const see = nineEye(t, p, dip);
+  ctx.drawImage(sky(), 0, -LENS.f * dip);
+  nineRings(ctx, t, p, see, { instead });
   dust(ctx, t, p);
   hillAndHouse(ctx, t, see, { light: s2(lin(p.lands - 0.05, p.lands + 0.17, t)) * (1 - 0.06 * clamp(Math.sin(1.7 * t))), burst: t - p.lands });
-  blades(ctx, t, 1.6 * (see.at[1] - STAND[1]) * 10);
+  blades(ctx, t, 16 * (see.at[1] - STAND[1]) - LENS.f * dip);
   fallingDrop(ctx, t, p);
 }

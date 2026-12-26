@@ -14,8 +14,9 @@ import { clarksHouseAndHand, stencil } from '../lib/s6_stencil.mjs';
 import { walk } from '../lib/s6_walk.mjs';
 import { advice } from '../lib/s6_winter.mjs';
 import { nine } from '../lib/s6_nine.mjs';
+import { school } from '../lib/s6_school.mjs';
 import {
-  backThroughYourWindow, barIsStrut, blossomIsWindow, doorIsWindow, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, sheetIsPhone, slatsAreLamps,
+  backThroughYourWindow, barIsStrut, blossomIsWindow, doorIsWindow, dropFalls, intoTheDrawing, keyIsSwitch, lampsAreRings, nightIsStencil, outOfTheWindow, pastDecember, pathIsRunway, receiverToHand, ringIsSun, sheetIsPhone, slatsAreLamps,
 } from '../lib/s6_ways.mjs';
 
 export default () => [
@@ -34,5 +35,6 @@ export default () => [
   { id: 'S.22', draw: midnight, out: { k: 'fn', lead: 0.42, dur: 1.15, fn: backThroughYourWindow } }, // with S.23. The firework stands behind your window
   { id: 'S.24', draw: asleep, out: { k: 'fn', lead: 0.42, dur: 1.05, fn: blossomIsWindow } }, // the last golden blossom, and in the middle of it the round window of Jack Clark's house
   { id: 'S.25', draw: advice, out: { k: 'fn', lead: 0.5, dur: 0.6, fn: dropFalls } }, // with S.26 to S.31: one ride through the window into the attic, to him, to the tea, back to the machine outside, up to one drop. The camera falls after it into the night
-  { id: 'S.32', draw: nine },
+  { id: 'S.32', draw: nine, out: { k: 'fn', lead: 0.43, dur: 1.4, fn: ringIsSun } }, // one of the nine rings sinks and is the sun over a school
+  { id: 'S.33', draw: school }, // with S.34: behind him to the gate, there his father stays with us
 ];

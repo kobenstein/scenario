@@ -16,7 +16,8 @@ import { onPhone, pathPicture, phoneInHand } from './s6_path.mjs';
 import { fence, gold, goldAt, LAMPS, rideAt, sheetComesOff, slat, stencilPlan, stencilWorld } from './s6_stencil.mjs';
 import { between, joined, reversed, sizeOf, through2, under } from './s6_teile.mjs';
 import { atTheEdge, falling, lampLit, monthLamps, ROW, rowLamp, sunAt, walkBehind, walkPlan, yearLand, yearSky, you } from './s6_walk.mjs';
-import { fallingDrop, ninePlan } from './s6_nine.mjs';
+import { fallingDrop, nine, nineEye, ninePlan, ringSinks } from './s6_nine.mjs';
+import { school, schoolEye, schoolPlan, sunAt as schoolSun } from './s6_school.mjs';
 import { edgeOfFloor, weekendPlan } from './s6_weekend.mjs';
 import { blossomAt, goldToSnow, windowOutside } from './s6_winter.mjs';
 
@@ -348,6 +349,29 @@ export function dropFalls(ctx, u, before, after, t, s) {
   ctx.save();
   ctx.globalAlpha *= s2(lin(0, 0.25, u)) * (1 - s2(lin(0.8, 1, u))); // over the floor as well. In the new picture it is already there
   fallingDrop(ctx, t, ninePlan(timesOf(s, 'S.32', 'S.33')));
+  ctx.restore();
+}
+
+/** S.32 → S.33 · One of the nine turns its face to us, becomes golden, fills with light and sinks: it is the sun, and as far as its light has come it is morning over a school. The camera looks down with it */
+export function ringIsSun(ctx, u, before, after, t, s) {
+  if (u === 0) return before(ctx);
+  if (u >= 1) return after(ctx);
+  const p = ninePlan(s);
+  const next = timesOf(s, 'S.33', 'S.35');
+  const down = smooth(0.06, 0.98, u);
+  const dip = 0.27 * down;
+  const rises = 300 * (1 - down); // the new horizon comes up into the picture as the old one does
+  const goal = schoolSun(schoolEye(t, schoolPlan(next)));
+  let sun = goal;
+  const instead = () => { sun = ringSinks(ctx, t, p, nineEye(t, p, dip), goal, { share: smooth(0, 0.86, u), turned: smooth(0, 0.5, u), gold: s2(lin(0.04, 0.36, u)), full: s2(lin(0.12, 0.46, u)) }); };
+  nine(ctx, t, s, { instead, dip });
+  const open = lin(0.38, 1, u);
+  if (open <= 0) return;
+  const r = 0.86 * sun[2] + 1700 * open ** 2.1;
+  halo(ctx, sun[0], sun[1], r + 160, '#ff9a5c', 0.6 * Math.sin(Math.PI * Math.min(1, 1.15 * open)), { grain: 0.4 });
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0, 0.2, open)); // first one only sees through the disc: its light, and the tip of a tower before it
+  lightOver(ctx, 'the morning round the ring', (c) => { c.translate(0, rises); school(c, t, next, { sun: [sun[0], sun[1] - rises, sun[2]] }); }, ringOfLight(sun[0], sun[1], 0, r, 24 + 0.24 * (r - 0.86 * sun[2])));
   ctx.restore();
 }
 
