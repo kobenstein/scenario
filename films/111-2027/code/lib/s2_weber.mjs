@@ -543,11 +543,14 @@ function atTheWindow(ctx, t, p) {
   const h = 1.8 * HIM.k;
   const y = EYES + 1.45 * HIM.k;
   const up = handAtGlass(t, p);
-  const palm = [mix(137, ((TOUCH[0] - HIM.x) / h) * 1000, up), mix(-440, ((TOUCH[1] - y) / h) * 1000, up) - 60 * Math.sin(Math.PI * up)];
+  const sinks = t > p.lower[0]; // up it goes close to the body, down in a wide arc round the shoulder: so the arm never folds up
+  const [aside, lift] = sinks ? [112, 26] : [0, -60];
+  const half = Math.sin(Math.PI * up);
+  const palm = [mix(137, ((TOUCH[0] - HIM.x) / h) * 1000, up) + aside * half, mix(-440, ((TOUCH[1] - y) / h) * 1000, up) + lift * half];
   const look = { ...CAST.weber, coat: ['#c6c3ea', '#ffe9cf', '#544c9f'], skin: ['#b97f68', '#ffd9b0', '#6a4260'], hair: '#9fa3cc' };
   whiteCoat(ctx, HIM.x, y, h, {
     t, look, l: 1, r: 0.3, shade: 0.85, turn: 0.3, away: 0.9, nod: -0.08, lean: 6 * up,
-    right: { palm, bend: -1, size: 118, wide: [46, 40, mix(30, 24, up)], how: { pose: mixPose(POSE.relaxed, POSE.open, up), side: 'right', yaw: 182, pitch: 0, roll: mix(172, 6, up) } }, left: 'pocket',
+    right: { palm, bend: -1, size: 118, wide: [46, 40, mix(30, 24, up)], how: { pose: mixPose(POSE.relaxed, POSE.open, up), side: 'right', yaw: 182, pitch: 0, roll: mix(172, 6, sinks ? up ** 1.5 : up) } }, left: 'pocket',
   });
 }
 

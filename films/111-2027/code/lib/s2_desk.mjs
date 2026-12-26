@@ -5,6 +5,7 @@ import { blob, form, H, halo, limb, lin, memo, mix, mixHex, personF, prng, rgba,
 import { eye } from './eye.mjs';
 import { smooth, through, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
+import { grassOverUs } from './s2_lying.mjs';
 import { above, DARK, landBelow, night, starsSeen } from './s2_outside.mjs';
 import { pageOn } from './s2_page.mjs';
 import { vanThatWaits, WAY } from './s2_road.mjs';
@@ -321,6 +322,8 @@ export const roadIsADesk = {
 /** How far the camera has come up between the two: it waits below, and with "the wait that protects" it rises */
 const riseAt = (t, q) => 0.06 * lin(q.b, q.wait, t) * (1 - smooth(q.wait - 0.1, q.like, t)) + smooth(q.wait - 0.25, q.signature - 0.05, t);
 export const ringsLens = (t, q) => betweenTheRings(Math.min(1, riseAt(t, q)), { drift: 0.2 * Math.sin(0.4 * (t - q.b)) });
+/** "From down here": for these words we lie in the grass, and with "the wait" we get up */
+const lyingThere = (ctx, lens, t, q, lit) => grassOverUs(ctx, lens, t, { down: q.b + 0.02, up: q.wait - 0.04, lit });
 /** Where the paper on the right ring is on the screen, as point(u, v). off 0..1 = how far it has slid over the edge */
 export const ringsSheet = (t, s, off) => sheetOnRing(ringsLens(t, deskPlan(s)), t, { off });
 /** sheet 0..1 = the paper on the right ring, off = how far it has slid over the edge, word 0..1 = what is written over them, lit = light of both rings */
@@ -330,6 +333,7 @@ export function ringsPicture(ctx, t, s, { sheet = 1, off = 0, word = 1, lit = 1 
   night(ctx, see, t);
   landBelow(ctx, above(see), t);
   twoRings(ctx, see, t, { lit: [lit, lit], there: [1, sheet], off, nod: -0.1 + 0.08 * Math.sin(0.8 * t), note: smooth(q.like, q.like + 0.5, t) * (0.5 + 0.5 * Math.sin(2.2 * t)) });
+  lyingThere(ctx, see, t, q, lit);
   if (word <= 0) return;
   ctx.save();
   ctx.globalAlpha *= word;
@@ -401,5 +405,6 @@ export const shadowIsTheNight = {
       else ctx.arc(x, y, mix(4.5, star[2], smooth(0.6, 1, drift)), 0, TURN);
       ctx.fill();
     }
+    lyingThere(ctx, lens, t, q, smooth(0.64, 0.96, u));
   },
 };

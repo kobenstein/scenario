@@ -127,7 +127,8 @@ Dr. Weber (2.10 bis 2.17) = Gras, Glas, Gewinde, fast nichts. Kein trauernder Ef
 | 2.38 · paper | -0.16 | 6:02.53 | Acht Blätter fallen nacheinander auf den Stapel, jedes klingt wie ein Stockwerk, bis 6:03.67 | rechts der Mitte | 1,2 |
 | 2.38 · desk * | +0.02 | 6:03.89 | Ein Stempel schlägt obenauf, der ganze Tisch zittert | rechts der Mitte | 0,4 |
 | 2.39 · And | -0.66 | 6:04.23 | Die Lampe geht aus, der Schatten des Stapels steht als Turm auf, seine Fenster treiben auseinander und sind die Sterne | Mitte nach oben | 1,3 |
-| 2.39 · the | -0.25 | 6:05.58 | Zwei genau gleiche weiche Töne nebeneinander; wir steigen zwischen ihnen hoch | links und rechts | 3,6 |
+| 2.39 · from | +0.02 | 6:05.01 | Wir sinken ins Gras und schauen hoch: Halme rascheln dicht an den Ohren, Grillen | überall, nah | 0,9 |
+| 2.39 · the | -0.25 | 6:05.58 | Zwei genau gleiche weiche Töne nebeneinander; das Gras bleibt unter uns, wir steigen zwischen ihnen hoch | links und rechts | 3,6 |
 | 2.39 · like | +0.00 | 6:08.51 | Rechts raschelt das Blatt Papier, ein einziges Mal | rechts | 0,5 |
 | 2.40 · You | -0.56 | 6:09.95 | Das Blatt rutscht über die Kante des Rings, wir fallen durch dein Dach, es segelt draußen am Fenster vorbei, herein und auf den Stapel (6:11.1) | oben rechts nach Mitte | 1,3 |
 | 2.40 · every * | +0.10 | 6:11.16 | Siebenmal der Stift, jedes Mal kürzer (0,22 bis 0,12 s), jedes Mal fliegt ein Blatt zum Fenster hinaus | Mitte unten, nah | 1,7 |

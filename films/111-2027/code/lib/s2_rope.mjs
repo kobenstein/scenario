@@ -159,6 +159,8 @@ const newStrand = (at, power = 1) => (a) => {
 function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'], hairs = 1, shine = 1, fresh = () => 0 } = {}) {
   const last = rows.length - 1;
   const [a0, a1] = [rows[0].a, rows[last].a];
+  const middle = Math.floor(last / 2);
+  const upper = rows[middle + 1].x < rows[middle].x ? -1 : 1; // the same side all the way: at the ends of the round, where it turns back, the strands would cross otherwise
   const spot = (a, v, more = 0) => { // v −1 = upper edge … 1 = lower edge
     const at = clamp((a - a0) / (a1 - a0)) * last;
     const i = Math.min(last - 1, Math.floor(at));
@@ -166,7 +168,7 @@ function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'
     const [dx, dy] = [two.x - one.x, two.y - one.y];
     const long = Math.hypot(dx, dy) || 1;
     const h = mix(one.h, two.h, u);
-    const side = (v * h + more) * (dx < 0 ? -1 : 1);
+    const side = (v * h + more) * upper;
     return [mix(one.x, two.x, u) - (dy / long) * side, mix(one.y, two.y, u) + (dx / long) * side, h];
   };
   const step = TURN / ROPE.strands;
@@ -189,7 +191,9 @@ function rope(ctx, rows, { strands = 1, tones = ['#62bcd6', '#e9fbff', '#0f3c68'
       const points = way.map(([a, v]) => spot(clamp(a, a0, a1), v)); // where the two halves of the round meet, a strand runs along the joint
       const h = points[3][2];
       if (points[3][0] < -80 || points[3][0] > W + 80 || points[3][1] < -80 || points[3][1] > H + 80) return null;
-      return limb(points.map(([x, y]) => [x, y]), wide.map((w) => Math.max(0.25, w * h)), 9);
+      const [one, two] = [way[3][0] - step / 2, way[3][0] + step / 2].map((a) => spot(clamp(a, a0, a1), 0));
+      const room = clamp(Math.hypot(two[0] - one[0], two[1] - one[1]) / (1.1 * h), 0.28, 1); // at both ends of the round the strands stand close together, so all of them get thinner
+      return limb(points.map(([x, y]) => [x, y]), wide.map((w) => Math.max(0.25, w * h * room)), 9);
     };
     gaps.push(line(0, -1.04, 1.04, [0.15, 0.075, 0.05, 0.075, 0.17]));
     lights.push(line(0.46, -0.84, 0.02, [0.02, 0.13, 0.15, 0.02]));
