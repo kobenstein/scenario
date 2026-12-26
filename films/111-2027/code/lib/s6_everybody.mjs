@@ -1,6 +1,6 @@
 // S.13 to S.15 · Your garden path has grown into the great runway, and the whole town stands beside it, everyone with a lamp from home. Nine planes come down one behind the other. FOR EVERYBODY lies on the asphalt.
 // Then we look up: far behind them all, as large as the sky and quite calm, the one with seventeen letters on its wings. Then the microphone turns to you, and at its foot the talk button lights up: SUBSCRIBE.
-import { art, canvas, circlePts, form, freeze, glide, H, halo, lin, limb, memo, mix, orb, personF, prng, rgba, s2, scaled, sh, type, W, widthOf } from '../../../../bausatz/index.mjs';
+import { art, canvas, circlePts, form, freeze, glide, H, halo, lin, limb, memo, mix, orb, personF, prng, rgba, s2, scaled, sh, trace, type, W, widthOf } from '../../../../bausatz/index.mjs';
 import { aim, hand, POSE } from '../../../../bausatz/hands.mjs';
 import { eye, inside, place } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
@@ -194,39 +194,52 @@ function nine(c, see, t, p) {
 }
 
 // ── the microphone ──
-export const KEY = { x: 960, top: 676, foot: 846, wide: [392, 446], press: [1296, 772] };
-/** The ball of a microphone. turn 0 = it looks at us, −1.5 = to the left. warm 0..1 = light from the key under it */
-function ball(c, x, y, r, turn, warm) {
+export const KEY = { x: 960, top: 668, foot: 852, wide: [424, 482], press: [1296, 772] };
+/** Its head: half its width and half its height in px, how deep it is, and where its ribs run, in degrees round its upright axis */
+const HEAD = { half: 166, high: 232, deep: 0.62, ribs: [-66, -44, -22, 0, 22, 44, 66], bottom: 574 };
+/** The head of a classic microphone: ribs from top to bottom, round them a golden frame, across them a golden belt. turn 0 = it looks at us, −1.5 = to the left. warm 0..1 = the light that shines out of it */
+function microphoneHead(c, x, y, size, turn, warm) {
+  const [A, B, deep] = [HEAD.half * size, HEAD.high * size, HEAD.deep];
   const [sin, cos] = [Math.sin(turn), Math.cos(turn)];
-  // its body behind the ball
-  const back = (share) => [x - sin * share * r, y + 0.16 * share * r];
-  form(c, limb([back(0.3), back(1.25), back(2.1)], [0.66 * r, 0.6 * r, 0.44 * r], 12), '#1c1850', sh(0, y - 0.7 * r, 0, y, '#7f79d2', 0.8), sh(0, y + 0.9 * r, 0, y + 0.1 * r, inSteps('#0a0a30', '#8a4a24', warm), 0.8));
-  // the golden band stands out all round, so that it is a ring when the ball looks at us
-  form(c, (q) => q.ellipse(x - 0.06 * r * sin, y, 1.07 * r * Math.max(0.03, cos), 1.07 * r, 0, 0, 7), '#d79f38', sh(x - r, y - r, x, y, '#fff3c0', 0.95), sh(x + 0.5 * r, y + 1.1 * r, x, y + 0.2 * r, '#6b431b', 0.85));
-  form(c, circlePts(x, y, r, 80), '#4540a8', sh(x - r, y - 0.9 * r, x + 0.15 * r, y + 0.1 * r, '#cfceff', 0.95), sh(x + 1.05 * r, y + 0.9 * r, x - 0.1 * r, y - 0.1 * r, '#141245', 0.95), sh(x, y + 1.1 * r, x, y + 0.05 * r, '#ffb85a', 0.85 * warm));
-  // the wire of its grille: circles round the middle of its face, and lines that run to it
-  const at = (polar, round) => { const [a, b, d] = [Math.cos(polar), Math.sin(polar) * Math.cos(round), Math.sin(polar) * Math.sin(round)]; return [x + r * (sin * a + cos * b), y + r * d, cos * a - sin * b]; };
-  const wire = (points, wide) => {
-    let run = [];
-    const lay = () => { if (run.length > 2) form(c, limb(run, run.map(() => wide), 2 * run.length), rgba('#0d0c38', 0.72)); run = []; };
-    for (const [px, py, front] of points) if (front > 0.06) run.push([px, py]); else lay();
-    lay();
+  const girth = (v) => (1 - Math.min(1, Math.abs(v)) ** 3.4) ** 0.385; // half its width at height v, −1 = top, 1 = bottom: a rounded block
+  const across = (angle, out) => out * (Math.sin(angle) * cos + deep * Math.cos(angle) * sin); // where a place on its girth lies on the screen, as a share of its half width
+  const facesUs = (angle) => (Math.cos(angle) / deep) * cos - Math.sin(angle) * sin;
+  const heights = (count) => Array.from({ length: count + 1 }, (_, i) => Math.sin(mix(-Math.PI / 2, Math.PI / 2, i / count))); // closer together where it is round
+  const between = (left, right) => [...heights(44).map((v) => [x + left * A * girth(v), y + B * v]), ...heights(44).toReversed().map((v) => [x + right * A * girth(v), y + B * v])];
+  const round = Math.hypot(cos, deep * sin);
+  const DARK = inSteps('#0c0b34', '#c4631f', warm);
+  const shines = () => warm > 0 && orb(x, y, 1.15 * B, '#ffe9a8', 0.95 * warm);
+  const ribs = (behind) => {
+    const angles = HEAD.ribs.map((degrees) => ((degrees + behind) * Math.PI) / 180).filter((angle) => facesUs(angle) > 0.04).sort((one, other) => facesUs(one) - facesUs(other));
+    const lay = (from, to) => (q) => { for (const angle of angles) { const edges = [angle + from, angle + to].flatMap((a) => [across(a, 0.94), across(a, 1.03)]); trace(q, between(Math.min(...edges), Math.max(...edges))); } };
+    if (!angles.length) return;
+    const light = [sh(x - 1.05 * A, y - B, x + 0.35 * A, y + 0.15 * B, '#e6e4ff', 0.98), sh(x + 1.1 * A, y + 0.9 * B, x - 0.2 * A, y - 0.2 * B, '#1b1856', 0.95), warm > 0 && sh(x, y + 1.2 * B, x, y + 0.1 * B, '#ffb85a', 0.85 * warm)];
+    form(c, lay(-0.13, 0.13), '#5d57c0', ...light);
+    form(c, lay(0.05, 0.13), rgba('#15124c', 0.5));
   };
-  for (let i = 1; i <= 5; i++) { const all = Array.from({ length: 73 }, (_, n) => at(i * 0.255, (n / 72) * 2 * Math.PI)); wire(all, 0.012 * r); }
-  for (let i = 0; i < 16; i++) wire(Array.from({ length: 12 }, (_, n) => at(0.2 + n * 0.1, (i / 16) * 2 * Math.PI)), 0.01 * r);
-  // the golden band where ball and body meet
-  const band = [1.42, 1.6].map((polar) => Array.from({ length: 80 }, (_, n) => at(polar, (n / 80) * 2 * Math.PI)));
-  const seen = band.map((ring) => ring.filter(([, , front]) => front > -0.05));
-  if (Math.abs(sin) > 0.08 && seen.every((ring) => ring.length > 3)) {
-    const sorted = seen.map((ring) => ring.toSorted((one, other) => one[1] - other[1]));
-    form(c, (q) => { sorted[0].forEach(([px, py], i) => (i ? q.lineTo(px, py) : q.moveTo(px, py))); sorted[1].reverse().forEach(([px, py]) => q.lineTo(px, py)); q.closePath(); }, '#d79f38', sh(0, y - r, 0, y, '#fff0b8', 0.8), sh(0, y + r, 0, y, '#6b431b', 0.8));
-  }
-  // a small light in the middle of its face: it hears us
-  const [ex, ey, front] = at(0, 0);
-  if (front > 0.1) {
-    form(c, (q) => q.ellipse(ex, ey, 0.13 * r * front, 0.13 * r, 0, 0, 7), '#0d0c38');
-    form(c, (q) => q.ellipse(ex, ey, 0.082 * r * front, 0.082 * r, 0, 0, 7), inSteps('#5c5aa8', '#ffe9a6', warm));
-    if (warm > 0) halo(c, ex, ey, 0.6 * r, '#ffd27a', 0.8 * warm * front, { grain: 0.2 });
+  form(c, between(-0.97 * round, 0.97 * round), DARK, shines());
+  ribs(180);
+  // the frame that holds both halves together
+  const frame = (more, thick) => {
+    const half = (v) => Math.max(0, (A + more) * girth(v) * Math.abs(cos) + thick * Math.abs(sin));
+    return [...heights(72).map((v) => [x - half(v), y + (B + more) * v]), ...heights(72).toReversed().map((v) => [x + half(v), y + (B + more) * v])];
+  };
+  const GOLD = [sh(x - A, y - 1.1 * B, x + 0.1 * A, y - 0.1 * B, '#fff3c0', 0.98), sh(x + 1.1 * A, y + 1.1 * B, x - 0.2 * A, y + 0.1 * B, '#7a4a1e', 0.9)];
+  form(c, (q) => { trace(q, frame(0.12 * A, 0.15 * A)); trace(q, frame(-0.05 * A, -0.15 * A).reverse()); }, '#d79f38', ...GOLD);
+  const seen = Array.from({ length: 37 }, (_, i) => ((-90 + 5 * i) * Math.PI) / 180).filter((angle) => facesUs(angle) >= 0).map((angle) => across(angle, 0.95));
+  if (seen.length > 1) form(c, between(Math.min(...seen), Math.max(...seen)), DARK, shines());
+  ribs(0);
+  // its belt, and on it a small light: it hears us
+  const [half, high, bow] = [1.07 * round * A, 0.135 * B, 0.05 * B];
+  const belt = (from, to) => (q) => { q.moveTo(x - half, y + from); q.quadraticCurveTo(x, y + from - 2 * bow, x + half, y + from); q.lineTo(x + half, y + to); q.quadraticCurveTo(x, y + to - 2 * bow, x - half, y + to); q.closePath(); };
+  form(c, belt(-high, high + 9 * size), rgba('#0c0b34', 0.5));
+  form(c, belt(-high, high), '#d79f38', sh(x - half, 0, x + 0.25 * half, 0, '#fff3c0', 0.95), sh(x + 1.05 * half, 0, x + 0.05 * half, 0, '#7a4a1e', 0.9));
+  for (const at of [-0.62, 0.5]) form(c, belt(at * high, (at + 0.12) * high), rgba('#6b3f1a', 0.75));
+  if (facesUs(0) > 0.2) {
+    const [ex, ey] = [x + across(0, 1.07) * A, y - bow - 0.03 * B];
+    form(c, (q) => q.ellipse(ex, ey, 25 * size * cos, 25 * size, 0, 0, 7), '#3a1a2c');
+    form(c, (q) => q.ellipse(ex, ey, 17 * size * cos, 17 * size, 0, 0, 7), inSteps('#6a62b8', '#fff3c4', warm), sh(ex, ey + 20 * size, ex, ey - 4 * size, inSteps('#241f66', '#ffc04a', warm), 0.8));
+    if (warm > 0) halo(c, ex, ey, 0.85 * A, '#ffd98a', 0.8 * warm * cos, { grain: 0.2 });
   }
 }
 /** It comes up from below, turns to you, and at its foot lights the key with one word on it */
@@ -236,18 +249,20 @@ function microphone(c, t, p) {
   const lit = s2(lin(p.subscribe - 0.06, p.subscribe + 0.12, t));
   const down = pressed(t, p);
   const drop = 1050 * (1 - comes);
-  const turn = -1.3 * (1 - smooth(p.are - 0.08, p.are + 0.36, t));
+  const turn = -1.3 * (1 - smooth(p.are - 0.1, p.are + 0.42, t));
   const near = s2(lin(p.are + 0.1, p.are + 0.6, t));
+  form(c, (q) => q.rect(0, 0, W, H), rgba('#060820', 0.46 * s2(comes))); // everything behind it steps back
   c.save();
   c.translate(0, drop);
-  const [x, y, r] = [960 + 150 * Math.sin(turn), 330 + 22 * near + 5 * Math.sin(1.7 * t), 182 + 16 * near];
-  halo(c, x, y, 620, '#4d48b8', 0.55, { grain: 0.5 });
-  if (lit > 0) halo(c, 960, 760, 1000, '#ff9d45', 0.55 * lit, { flat: 0.5, grain: 0.5 });
-  // its neck, ring on ring
-  const neck = [[960, 720], [962, 620], [mix(960, x, 0.6), 520], [x - 0.9 * r * Math.sin(turn), y + 0.5 * r]];
-  form(c, limb(neck, [40, 32, 28, 28], 40), '#17154a', sh(1000, 0, 966, 0, '#6d68c8', 0.7), sh(0, 690, 0, 560, '#ffab4e', 0.75 * lit));
-  for (let i = 0; i < 12; i++) form(c, (q) => q.ellipse(mix(961, neck[2][0], i / 12), 690 - 15 * i, 33 - 0.4 * i, 4, 0, 0, 7), rgba('#080726', 0.75));
-  ball(c, x, y, r, turn, lit);
+  const size = 1 + 0.06 * near + 0.012 * down;
+  const [x, y] = [KEY.x, HEAD.bottom - HEAD.high * size];
+  halo(c, x, y, 660, '#5a54cc', 0.6, { grain: 0.5 });
+  if (lit > 0) { halo(c, x, y, 620, '#ff9d45', 0.5 * lit, { grain: 0.5 }); halo(c, 960, 760, 1000, '#ff9d45', 0.55 * lit, { flat: 0.5, grain: 0.5 }); }
+  // its neck, ring on ring, and the golden collar in which the head turns
+  form(c, (q) => q.rect(x - 38, HEAD.bottom - 30, 76, 130), '#17154a', sh(x + 40, 0, x, 0, '#7f79d6', 0.75), sh(0, 690, 0, 560, '#ffab4e', 0.75 * lit));
+  for (let i = 0; i < 5; i++) form(c, (q) => q.rect(x - 42, HEAD.bottom + 24 + 13 * i, 84, 5), rgba('#080726', 0.75));
+  form(c, (q) => q.roundRect(x - 62, HEAD.bottom - 6, 124, 24, 11), '#d79f38', sh(x - 64, 0, x + 6, 0, '#fff3c0', 0.95), sh(x + 66, 0, x + 10, 0, '#7a4a1e', 0.9));
+  microphoneHead(c, x, y, size, turn, lit);
   // the foot: a heavy wedge, the key lies on its slope
   const { top, foot, wide } = KEY;
   const flat = (y0, half0, y1, half1, round) => (q) => { const pts = [[960 - half0, y0], [960 + half0, y0], [960 + half1, y1], [960 - half1, y1]]; q.moveTo(mix(pts[0][0], pts[1][0], 0.5), y0); for (let i = 0; i < 4; i++) { const [a, b] = [pts[(i + 1) % 4], pts[(i + 2) % 4]]; q.arcTo(a[0], a[1], b[0], b[1], round); } q.closePath(); };
@@ -255,7 +270,7 @@ function microphone(c, t, p) {
   form(c, flat(top - 9, wide[0] + 14, foot + 14, wide[1] + 16, 34), '#0c0b32');
   const sink = 7 * down;
   form(c, flat(top + sink, wide[0], foot + sink, wide[1], 28), inSteps('#37338a', '#ffcf62', lit), sh(0, foot + 20, 0, top + 30, inSteps('#1a1852', '#d9822c', lit), 0.75), sh(0, top - 10, 0, top + 40, inSteps('#7a75d6', '#fff6cc', lit), 0.8), lit > 0 && orb(940, 760, 460, '#fff3bd', 0.65 * lit));
-  if (lit > 0) type(c, 'SUBSCRIBE', KEY.x - 62, 806 + sink, { size: 126, font: 'serif', weight: 700, sp: 0.02, align: 'center', color: '#3a1a08', a: lit });
+  if (lit > 0) type(c, 'SUBSCRIBE', KEY.x - 82, 814 + sink, { size: 158, font: 'serif', weight: 700, sp: 0.02, align: 'center', color: '#3a1a08', a: lit });
   c.restore();
 }
 /** 0..1 = how far the finger holds the key down */
