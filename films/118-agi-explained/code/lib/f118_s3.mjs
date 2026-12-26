@@ -1307,10 +1307,10 @@ const jacketBlue = () => plate('3 jacket chair blue', 760, 1900, (c) => {
   c.globalCompositeOperation = 'destination-in'; const m = plate('3 jacket chair blue mask', 760, 1900, (g) => { const body = blob([[186, 132, 0.5], [270, 62], [380, 44], [492, 62], [574, 132, 0.5], [612, 220], [640, 380], [650, 900], [560, 900], [200, 900]], 0.8); clipTo(g, body, () => speck(g, 640, 240, 470, 330, '#fff', 0.7)); clipTo(g, rrect(646, 20, 60, 1100, 0), () => speck(g, 680, 0, 640, 0, '#fff', 0.8)); clipTo(g, blob([[380, 18], [456, 28], [510, 72, 0.6], [496, 190], [446, 276], [420, 200]], 0.9), () => speck(g, 512, 100, 440, 150, '#fff', 0.8)); });
   c.drawImage(m, 0, 0); c.globalCompositeOperation = 'source-over';
 });
-/** Both, standing in space: V = the camera that sees them, blue 0 … 1 = the machine's light */
-export function beforeTheLens(ctx, V, { blue = 0 } = {}) {
+/** Both, standing in space: V = the camera that sees them, blue 0 … 1 = the machine's light, apart 0 → 1 = we dive between them, the desk goes out to the left, the chair to the right */
+export function beforeTheLens(ctx, V, { blue = 0, apart = 0 } = {}) {
   const put = (im, at, ox, oy, k0, more) => { const p = V.p(...at), s = p[2] / k0, x = p[0] - ox * s, y = p[1] - oy * s, w = im.width * s, h = im.height * s; if (p[3] < 0.2 || x > 2000 || x + w < -80 || y > 1160 || y + h < -80) return; ctx.drawImage(im, x, y, w, h); if (more && blue > 0) { ctx.save(); ctx.globalAlpha *= blue; ctx.drawImage(more, x, y, w, h); ctx.restore(); } };
-  put(deskThings(), [-1.51, 1.2, 1.46], 310, 765, 1316); put(jacketChair(), [-0.6, 1.4, 1.03], 380, 110, 1389, jacketBlue());
+  put(deskThings(), [-1.51 - 0.95 * apart, 1.2, 1.46], 310, 765, 1316); put(jacketChair(), [-0.6 + 0.75 * apart, 1.4, 1.03], 380, 110, 1389, jacketBlue());
 }
 /** V = camera; gone(i) = 0 … 1: certificate i has left its nail; sun 0 … 1 */
 export function childRoom(ctx, V, t, { gone = () => 0, glint = () => 0 } = {}) {
@@ -1956,13 +1956,14 @@ export function marker(ctx, k, t, { lit = 0, tick = 0, size = 1.5, planted = 1, 
   if (!name && tick > 0) check(ctx, 0, y, s * 0.68, tick, { col: '#241a5c' });
   ctx.restore();
 }
-/** Coins in stacks, (0, 0) = the ground under the pile, k = pixels in one metre, n coins; they are the price of a grade, never a number */
-export function coinPile(ctx, k, n, { lit = 0, r = 0.5, seed = 0, per = 6, a = 1 } = {}) {
+/** Coins in stacks, (0, 0) = the ground under the pile, k = pixels in one metre, n coins; they are the price of a grade, never a number. come 0 → 1: they drop onto their places one after the other */
+export function coinPile(ctx, k, n, { lit = 0, r = 0.5, seed = 0, per = 6, a = 1, come = 1 } = {}) {
   const h = 0.115 * k, R = r * k, cols = Math.ceil(n / per), tone = [['#b08a5c', '#ffdc84'], ['#5d3f5c', '#c47c2e'], ['#e2ba7e', '#fff6cf']].map(([a0, b0]) => mixc(a0, b0, clamp(lit)));
-  const at = Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * R * 1.75 + (rn(seed + i) - 0.5) * R * 0.4, (i % 2) * -R * 0.42, Math.min(per - (i % 3), n - i * per)]).filter((c) => c[2] > 0).sort((p, q) => p[1] - q[1]);
+  const at = Array.from({ length: cols }, (_, i) => [(i - (cols - 1) / 2) * R * 1.75 + (rn(seed + i) - 0.5) * R * 0.4, (i % 2) * -R * 0.42, Math.min(per - (i % 3), n - i * per), i * per]).filter((c) => c[2] > 0).sort((p, q) => p[1] - q[1]), slow = Math.max(1, 0.45 * n), full = r * k;
   ctx.save(); ctx.globalAlpha *= a;
-  for (const [x, y, m] of at) for (let i = 0; i < m; i++) {
-    const X = x + (rn(seed + i * 5 + x) - 0.5) * R * 0.22, Y = y - i * h, e = R * 0.4;
+  for (const [x, y, m, first] of at) for (let i = 0; i < m; i++) {
+    const part = clamp((come * (n + slow) - first - i) / slow); if (part <= 0) break; // coming down it is still small and a little above its place
+    const R = full * lerp(0.08, 1, E.sio(part)), X = x + (rn(seed + i * 5 + first * 3) - 0.5) * full * 0.22, /* how crooked it lies: never from x, that moves with the camera and the stack would jump */ Y = y - i * h - (1 - E.sio(part)) * 0.7 * full, e = R * 0.4;
     ctx.beginPath(); ctx.ellipse(X, Y, R, e, 0, 0, Math.PI); ctx.lineTo(X - R, Y - h); ctx.ellipse(X, Y - h, R, e, 0, Math.PI, 0, true); ctx.closePath(); ctx.fillStyle = tone[1]; ctx.fill();
     ctx.beginPath(); ctx.moveTo(X - R, Y - h); ctx.lineTo(X - R, Y); ctx.ellipse(X, Y, R, e, 0, Math.PI, Math.PI * 0.62, true); ctx.lineTo(X - R * 0.37, Y - h + e * 0.92); ctx.ellipse(X, Y - h, R, e, 0, Math.PI * 0.62, Math.PI); ctx.closePath(); ctx.fillStyle = tone[2]; ctx.globalAlpha *= 0.7; ctx.fill(); ctx.globalAlpha /= 0.7;
     ctx.beginPath(); ctx.ellipse(X, Y - h, R, e, 0, 0, TAU); ctx.fillStyle = tone[0]; ctx.fill();

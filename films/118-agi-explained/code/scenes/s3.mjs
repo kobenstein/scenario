@@ -243,31 +243,30 @@ const intoTheFold = (ctx, u, a, b, t) => {
 shot({ id: '3.04', draw: draw304, out: { k: 'fn', lead: 0.5, dur: 1.05, fn: intoTheFold } });
 
 // =====================================================================================================================
-// 3.05  A ride just above the floor through three strange homes: the gripper's small cyan light feels its way ahead
+// 3.05  A calm ride just above the floor through two strange homes: the gripper's small cyan light feels its way ahead
 // =====================================================================================================================
 const Q05 = times('3.05', (S) => ({
   r: S.r('3.05'), robot: S.w('robot'), into: S.w('let'), homes: S.w('homes'), never: S.w('never'), seen: S.w('seen'), next: S.r('3.06'),
 }));
-const DOORS = [0, 3, 6]; // the front door and the two walls between the rooms
+const DOORS = [0, 3]; // the front door and the wall between the two homes
 const ROOMS = [
-  { z0: 0, z1: 3, wall: ['#2a2259', '#5b437f', '#a86f82'], side: '#241c50', floor: ['#1b153f', '#3d2b5e'], warm: '#ffcf8f' },
-  { z0: 3, z1: 6, wall: ['#1d2a5e', '#39508d', '#8c7f9c'], side: '#182250', floor: ['#141a43', '#2c3468'], warm: '#ffd9a0' },
-  { z0: 6, z1: 10.4, wall: ['#3a1f55', '#7a3f70', '#c27f72'], side: '#2d194a', floor: ['#21123c', '#4d2a55'], warm: '#ffc787' },
+  { z0: 0, z1: 3, wall: ['#1d2a5e', '#39508d', '#8c7f9c'], side: '#182250', floor: ['#141a43', '#2c3468'], warm: '#ffd9a0' },
+  { z0: 3, z1: 7.4, wall: ['#3a1f55', '#7a3f70', '#c27f72'], side: '#2d194a', floor: ['#21123c', '#4d2a55'], warm: '#ffc787' },
 ];
 const HOME = { x0: -2.3, x1: 2.5, top: 2.65, door: [-0.72, 0.62], lintel: 2.12, half: 0.12, sun: [1, -0.2, 0.3] };
-const [TOYZ, RIDE] = [9.4, 9.15]; // where the basket of toys stands, and where the ride ends: over it
+const [TOYZ, RIDE] = [6.4, 6.15]; // where the basket of toys stands, and where the ride ends: over it
 /** How far the ride has come: it gathers speed in front of the door, crosses the sill on "let", then runs evenly and dips into the basket */
 const rideZ = (t) => {
   const q = Q05(), sill = q.into - 0.24;
-  if (t < sill) return lerp(-2.6, 0, E.inQ(seg(t, q.r - 0.5, sill)));
+  if (t < sill) return lerp(-1.9, 0, E.inQ(seg(t, q.r - 0.5, sill)));
   const u = seg(t, sill, q.next - 0.02);
   return RIDE * lerp(u, E.sm(u), 0.2) - 0.07 * Math.sin(u * TAU * 2.5);
 };
 const rideAt = (t) => {
-  const z = rideZ(t), dip = E.sio(seg(z, RIDE - 1.85, RIDE - 0.05));
+  const z = rideZ(t), w = z + 3, dip = E.sio(seg(z, RIDE - 1.85, RIDE - 0.05));
   return view({
-    x: 0.1 * Math.sin(z * 0.8) - 0.02, y: 0.27 + 0.05 * Math.sin(z + 1) + 0.68 * dip - 0.3 * E.in(seg(z, RIDE - 0.45, RIDE + 0.01)), z,
-    yaw: 0.05 * Math.sin(z * 0.62 + 2.4), pitch: -0.06 + 0.72 * dip + 0.62 * E.sio(seg(z, RIDE - 0.85, RIDE + 0.01)), roll: 0.02 * Math.sin(z * 0.9), F: 1080, cy: 600,
+    x: 0.1 * Math.sin(w * 0.8) - 0.02, y: 0.27 + 0.05 * Math.sin(w + 1) + 0.68 * dip - 0.3 * E.in(seg(z, RIDE - 0.45, RIDE + 0.01)), z,
+    yaw: 0.05 * Math.sin(w * 0.62 + 2.4), pitch: -0.06 + 0.72 * dip + 0.62 * E.sio(seg(z, RIDE - 0.85, RIDE + 0.01)), roll: 0.02 * Math.sin(w * 0.9), F: 1080, cy: 600,
   });
 };
 const LOW = [-1, -0.22]; // where the sun stands, seen from the front
@@ -309,7 +308,7 @@ function cat(ctx, k, t) {
   const M = inMetres(k), w = 0.05 * sway(t, 2, 2.4);
   line(ctx, curveOpen(M([[0.1, -0.03], [0.24, -0.02], [0.32, -0.1], [0.31 + w, -0.25]]), 8), '#141034', 0.045 * k);
   cloth(ctx, blob(M([[-0.14, 0, 1], [-0.15, -0.14], [-0.09, -0.29], [0, -0.34], [0.09, -0.29], [0.15, -0.14], [0.15, 0, 1]]), 0.9), k * 0.5, '#241a4e', '#ffcf96', '#0d0a2c');
-  cloth(ctx, blob(M([[-0.095, -0.36], [-0.1, -0.5, 1], [-0.045, -0.455], [0.045, -0.455], [0.1, -0.5, 1], [0.095, -0.36], [0.05, -0.3], [-0.05, -0.3]]), 0.7), k * 0.4, '#2b2058', '#ffd9a2', '#0d0a2c');
+  cloth(ctx, blob(M([[-0.1, -0.36], [-0.108, -0.44], [-0.1, -0.545, 1], [-0.052, -0.476], [0, -0.484], [0.052, -0.476], [0.1, -0.545, 1], [0.108, -0.44], [0.1, -0.36], [0.05, -0.3], [-0.05, -0.3]]), 0.7), k * 0.4, '#2b2058', '#ffd9a2', '#0d0a2c');
 }
 function umbrella(ctx, k) {
   const M = inMetres(k);
@@ -342,7 +341,7 @@ function basket(ctx, V, X, Z) {
   return { up, k, body };
 }
 function homeRoom(ctx, V, t, i) {
-  const m = ROOMS[i], { x0, x1, top, door, lintel, sun } = HOME, last = i === 2, zb = m.z1 - (last ? 0 : HOME.half);
+  const m = ROOMS[i], { x0, x1, top, door, lintel, sun } = HOME, last = i === ROOMS.length - 1, zb = m.z1 - (last ? 0 : HOME.half);
   const night = ['#120d33', '#1a1440'];
   // far wall with the next door in it
   const wall = (a, b, y0, y1) => face(ctx, V, [[a, y0, zb], [b, y0, zb], [b, y1, zb], [a, y1, zb]], [[0, top, zb], [0, 0, zb], ...m.wall], [[[x0, 1.3, zb], [x0 + 2.4, 1.5, zb], '#120d38', 0.5]]);
@@ -367,28 +366,30 @@ function homeRoom(ctx, V, t, i) {
   });
 }
 const THINGS = [ // what stands where: [room, X, Z, draw, shadow length]
-  [0, 0.95, 2.5, (ctx, k) => sofa(ctx, k), 0.9],
-  [0, -0.42, 1.25, (ctx, k) => shoe(ctx, k, 1), 0.22],
-  [0, -0.64, 0.92, (ctx, k) => shoe(ctx, k), 0.22],
-  [1, -1.12, 5.3, (ctx, k, t) => plant(ctx, k * 1.15, t), 0.8],
-  [1, 0.42, 4.7, (ctx, k, t) => cat(ctx, k, t), 0.42],
-  [2, -0.98, 7.9, (ctx, k) => umbrella(ctx, k * 1.1), 0.9],
+  [0, -1.12, 2.3, (ctx, k, t) => plant(ctx, k * 1.15, t), 0.8],
+  [0, 0.42, 1.7, (ctx, k, t) => cat(ctx, k, t), 0.42],
+  [0, -0.42, 0.86, (ctx, k) => shoe(ctx, k, 1), 0.22],
+  [0, -0.64, 0.55, (ctx, k) => shoe(ctx, k), 0.22],
+  [1, 0.92, 6.95, (ctx, k) => sofa(ctx, k), 0.9],
+  [1, -0.98, 4.9, (ctx, k) => umbrella(ctx, k * 1.1), 0.9],
 ];
 function homes(ctx, t) {
   const V = rideAt(t), q = Q05();
   ground(ctx, '#120d33');
-  for (let i = 2; i >= 0; i--) {
+  for (let i = ROOMS.length - 1; i >= 0; i--) {
     if (V.z > ROOMS[i].z1) continue;
     homeRoom(ctx, V, t, i);
-    if (i === 1) for (const [x, z] of [[0.95, 5.65], [2.05, 5.65], [0.95, 4.25], [2.05, 4.25]]) box3(ctx, V, [x, x + 0.08, 0, 0.7, z, z + 0.08], { left: '#ffcf94', front: '#4b2f58', right: '#1c133f', top: '#7a5068' });
-    if (i === 1) box3(ctx, V, [0.85, 2.25, 0.7, 0.76, 4.15, 5.8], { left: '#ffd9a0', front: '#6a4163', right: '#1c133f', top: '#b98078', under: '#20164a' });
-    if (i === 2) toys(ctx, V, t);
-    for (const [room, X, Z, draw, high] of THINGS) {
-      if (room !== i || V.depth(X, 0, Z) < 0.35) continue;
+    if (i === 0) for (const [x, z] of [[0.95, 2.65], [2.05, 2.65], [0.95, 1.25], [2.05, 1.25]]) box3(ctx, V, [x, x + 0.08, 0, 0.7, z, z + 0.08], { left: '#ffcf94', front: '#4b2f58', right: '#1c133f', top: '#7a5068' });
+    if (i === 0) box3(ctx, V, [0.85, 2.25, 0.7, 0.76, 1.15, 2.8], { left: '#ffd9a0', front: '#6a4163', right: '#1c133f', top: '#b98078', under: '#20164a' });
+    const put = (behind) => { for (const [room, X, Z, draw, high] of THINGS) {
+      if (room !== i || Z > TOYZ !== behind || V.depth(X, 0, Z) < 0.35) continue;
       const w = high * 0.45, far = high * 2.4; // its shadow runs to the right and away from us
       face(ctx, V, [[X - w * 0.3, 0, Z], [X + w, 0, Z], [X + w + far, 0, Z + far * 0.3], [X - w * 0.2 + far, 0, Z + far * 0.42]], 'rgba(20,10,52,.62)');
       stand(ctx, V, X, Z, (c, k) => draw(c, k, t));
-    }
+    } };
+    put(true);
+    if (i === 1) toys(ctx, V, t);
+    put(false);
     // the wall we go through next: its edge is lit from the left, its front lies in the dark
     const zw = DOORS[i], { door, lintel, half, x0, x1, top } = HOME;
     if (V.z < zw + half) {
@@ -421,13 +422,13 @@ function homeFront(ctx, V, t) {
     const n = V.p(...leaf(0.92, 1.02)); if (n[3] > 0.2) fill(ctx, circ(n[0], n[1], 0.028 * n[2]), '#ffd08a');
   });
 }
-const BLOCKS05 = [[-0.5, 8.3, 0.14, '#d98a3c'], [0.62, 8, 0.16, '#3f5fae'], [0.78, 8.6, 0.13, '#c0604f'], [-0.75, 9.1, 0.15, '#5a8f8a'], [0.45, 8.45, 0.1, '#e0b04a'], [-0.28, 8.65, 0.11, '#7a5aa8']];
+const BLOCKS05 = [[-0.5, 5.3, 0.14, '#d98a3c'], [0.62, 5, 0.16, '#3f5fae'], [0.78, 5.6, 0.13, '#c0604f'], [-0.75, 6.1, 0.15, '#5a8f8a'], [0.45, 5.45, 0.1, '#e0b04a'], [-0.28, 5.65, 0.11, '#7a5aa8']];
 function toys(ctx, V) {
   for (const [x, z, s, c] of [...BLOCKS05].sort((a, b) => b[1] - a[1])) if (V.z < z - 0.2) box3(ctx, V, [x, x + s, 0, s, z, z + s], { left: mixc(c, '#fff0c0', 0.55), front: mixc(c, '#1a1245', 0.45), right: mixc(c, '#0d0a2c', 0.7), top: mixc(c, '#ffd79c', 0.25) });
   basket(ctx, V, 0.02, TOYZ);
 }
 /** The gripper ahead of us, a dark shape with a small cyan light. It searches in long, calm sweeps: door, shoes, cat, umbrella, basket */
-const SEARCH = [[-0.4, 0.05, 1.15], [0.1, -0.05, 0.7], [1.2, -0.5, 0.16], [4.7, 0.42, 0.28], [7.9, -0.74, 0.5], [TOYZ, 0.02, 0.3]]; // how deep it reaches, x, y
+const SEARCH = [[-0.4, 0.05, 1.15], [0.1, -0.05, 0.7], [0.8, -0.5, 0.16], [1.7, 0.42, 0.28], [4.9, -0.74, 0.5], [TOYZ, 0.02, 0.3]]; // how deep it reaches, x, y
 function feeler(ctx, V, t) {
   const q = Q05(), z = V.z;
   const far = Math.max(Math.min(z + 2.3, TOYZ), z + 0.8), i = clamp(SEARCH.findLastIndex((p) => p[0] <= far), 0, SEARCH.length - 2), [A, B] = [SEARCH[i], SEARCH[i + 1]], w = E.sio(seg(far, A[0], B[0]));
@@ -490,7 +491,7 @@ function basketRing(ctx, x, y, z, light) {
 /** The bottom of the basket in the cyan light */
 const litBottom = (ctx, a) => { ctx.fillStyle = '#150b30'; ctx.fillRect(-400, -400, 800, 800); wash(ctx, 0, 0, 430, '#2f9fcb', 0.9 * a, { core: 0.6 }); grainLight(ctx, 0, 0, 400, '#8ceaf9', 0.9 * a, { pow: 0.8, op: 'lighter' }); };
 const DROPS = [ // when it leaves the gripper (seconds after the row starts), where it lands, size, material, spin
-  [0.02, -0.21, -0.08, 0.062, 'blue', [2.1, 1.2, 0.6]], [0.19, 0.2, 0.12, 0.066, 'cream', [1.4, -2, 1]], [0.36, -0.1, 0.17, 0.06, 'plum', [2.4, 0.8, -1.4]], [0.53, 0.17, -0.13, 0.07, 'amber', [-1.8, 1.6, 0.7]],
+  [0.02, -0.21, -0.08, 0.062, 'blue', [1.7, 1, 0.5]], [0.24, 0.2, 0.12, 0.066, 'cream', [1.1, -1.6, 0.8]], [0.46, -0.12, 0.05, 0.068, 'amber', [-1.5, 1.3, 0.6]],
 ];
 const INSIDE = [960, 470];
 function fromBasket(ctx, t) {
@@ -506,24 +507,24 @@ function fromBasket(ctx, t) {
     speck(ctx, 372, 200, -100, -60, '#3a2167', 0.8);
     if (dawn < 1) { ctx.save(); ctx.globalAlpha *= 1 - dawn; litBottom(ctx, 1); ctx.restore(); }
     // the gripper reaches over the rim and lets go of one block after the other
-    const g = q.r - 0.05, last = DROPS.reduce((n, d) => (t > g + d[0] ? n + 1 : n), 0), beat = DROPS[Math.min(last, 3)][0] + g;
+    const g = q.r - 0.05, last = DROPS.reduce((n, d) => (t > g + d[0] ? n + 1 : n), 0), beat = DROPS[Math.min(last, DROPS.length - 1)][0] + g;
     const G = [118 + 22 * sway(t, 4, 2) + 200 * (1 - dawn), -30 - 26 * sway(t, 1, 3) - 330 * E.in(seg(t, q.away - 0.1, q.away + 0.3))];
     L.gripper(ctx, G[0], G[1], 0.94, t, { r: 0.5, open: 0.2 + 0.7 * Math.exp(-(((t - beat) / 0.07) ** 2)), m: DARKGRIP, light: [-1, 0.2], arm: [G[0] + 560, G[1] - 1000], think: 1 });
   });
   const V = view({ x: 0, y: 0, z: 0, pitch: -Math.PI / 2, F: 880 * z, cx, cy, near: 0.02 });
   for (const [t0, X, Z, half, m, w] of DROPS) {
-    const fall = seg(t, q.r - 0.05 + t0, q.r + t0 + 0.52); if (fall <= 0 || fall >= 1) continue;
+    const fall = seg(t, q.r - 0.05 + t0, q.r + t0 + 0.62); if (fall <= 0 || fall >= 1) continue;
     const free = E.outQ(seg(t, q.r - 0.05 + t0, q.r + 0.11 + t0)); // out of the fingers: small at first, not there at a stroke
     toyBlock(ctx, V, [lerp(0.11, X, fall), lerp(0.92, half * 0.2 - 0.02, E.inQ(fall)), lerp(0.02, Z, fall)], half * lerp(0.2, 1, free), w.map((v) => v * (1 - fall * 0.4)), TOYS[m]);
   }
 }
 /** The last toy, a long brick, falls right past the lens. fall 0 … 1. Above the line through its middle [y on the left, y on the right] one is already in the next place */
-const BRICK = () => { const q = Q06(); return [q.away + 0.12, q.away + 0.74]; };
-const brickAt = (fall) => ({ V: view({ x: 0, y: 0, z: 0, F: 1150 }), roll: lerp(0.17, 0.04, fall), at: [0.02, lerp(0.98, -1.06, fall ** 1.18), 1.12] });
+const BRICK = () => { const q = Q06(); return [q.away + 0.04, q.away + 0.86]; };
+const brickAt = (fall) => ({ V: view({ x: 0, y: 0, z: 0, F: 1150 }), roll: lerp(0.17, 0.04, fall), at: [0.02, lerp(0.93, -0.86, fall ** 1.12), 1.12] });
 const brickLine = (fall) => { const { V, roll, at } = brickAt(fall), m = V.p(...at), k = Math.tan(roll); return [m[1] + (m[0] + 100) * k, m[1] - (2020 - m[0]) * k]; };
 function longBrick(ctx, fall) {
   const { V, roll, at } = brickAt(fall);
-  L.solidBox(ctx, V, L.boxCorners(at, [1.06, 0.27, 0.23], [lerp(0.22, -0.2, fall), 0.05, roll]), TOYS.teal, SUN06, { grain: 0.42, on: (side, q, colour) => {
+  L.solidBox(ctx, V, L.boxCorners(at, [1.06, 0.18, 0.2], [lerp(0.22, -0.2, fall), 0.05, roll]), TOYS.teal, SUN06, { grain: 0.42, on: (side, q, colour) => {
     const len = (a, b) => Math.hypot(...a.map((v, i) => v - b[i])), w = len(q[0], q[1]), h = len(q[1], q[2]), pt = (u, v) => [0, 1, 2].map((k) => lerp(lerp(q[0][k], q[1][k], u / w), lerp(q[3][k], q[2][k], u / w), v / h)), ring = (m) => [pt(m, m), pt(w - m, m), pt(w - m, h - m), pt(m, h - m)];
     face(ctx, V, ring(0.05), mixc(colour, TOYS.teal.shade, 0.34)); face(ctx, V, ring(0.075), mixc(colour, TOYS.teal.lit, 0.14)); if (Math.min(w, h) < 0.4 && Math.max(w, h) < 0.8) return;
     const wide = w > h, n = 4; for (let i = 0; i < n; i++) { const c = ((i + 0.5) / n) * Math.max(w, h), m = Math.min(w, h) / 2, r = m * 0.44, P1 = (a, b) => (wide ? pt(c + a, m + b) : pt(m + b, c + a)); face(ctx, V, i % 2 ? [P1(-r, 0), P1(0, -r), P1(r, 0), P1(0, r)] : Array.from({ length: 20 }, (_, j) => P1(r * 0.8 * Math.cos((j * TAU) / 20), r * 0.8 * Math.sin((j * TAU) / 20))), mixc(colour, i % 2 ? '#ffd9a0' : TOYS.teal.lit, 0.6)); }
@@ -569,11 +570,11 @@ function towelFold(ctx, V, t, u, o = {}) {
 }
 // ---------- the laundry room: table by the window, the pile that is done in front, the basket with all the rest behind ----------
 const LAUNDRY = { x0: -1.5, x1: 1.75, z0: -0.3, z1: 1.35, wall: 4.4, floor: -0.86 };
-const PASS = () => { const q = Q06(); return [q.make - 0.52, q.make + 0.4]; }; // the camera goes on to the right, past the pile of towels into the bedroom
+const PASS = () => { const q = Q06(); return [q.make - 0.68, q.make + 0.48]; }; // the camera goes on to the right, past the pile of towels into the bedroom
 const passAt = (t) => { const [a, b] = PASS(); return E.sio(seg(t, a, b)); };
 const towelView = (t) => {
   const q = Q06(), a = E.sio(seg(t, q.away + 0.2, q.make)), near = 1 - E.outC(seg(t, q.away + 0.4, q.away + 1.2));
-  return view({ x: lerp(0.34, 0.2, a) + 0.1 * near + 2.1 * passAt(t), y: lerp(0.62, 0.55, a) + 0.1 * near, z: lerp(-1.12, -1.02, a) - 0.12 * near, pitch: lerp(0.2, 0.17, a) + 0.05 * near, yaw: lerp(-0.02, 0.02, a), F: 1180, cy: 540, roll: 0.012 * near });
+  return view({ x: lerp(0.34, 0.2, a) + 0.1 * near + 1.86 * passAt(t), y: lerp(0.62, 0.55, a) + 0.1 * near, z: lerp(-1.12, -1.02, a) - 0.12 * near, pitch: lerp(0.2, 0.17, a) + 0.05 * near, yaw: lerp(-0.02, 0.02, a), F: 1180, cy: 540, roll: 0.012 * near });
 };
 function laundryRoom(ctx, V, t) {
   const { x0, x1, z0, z1, wall: W, floor: F } = LAUNDRY, w = [-1.95, 0.02, 0.12, 2.35], P0 = (x, y) => [x, y, W];
@@ -1156,8 +1157,9 @@ const roomWay = (t) => { const q = Q16(); return viewWay(t, { x: -1.0, y: 1.75, 
   [q.r - 0.15, q.went - q.r - 0.17, { x: -1.35, y: 1.5, z: 0.36, yaw: 0.42, F: 1250, cx: 1040, cy: 580 }, E.sio], [q.went - 0.4, q.firstE - q.went + 0.4, { x: -1.3, y: 1.52, z: 0.27, yaw: 0.4 }, E.sio],
   [q.r17 - 0.22, q.praised - q.r17 + 0.1, { x: 0.02, y: 0.185, z: -0.98, yaw: 0.02, pitch: 0.0, F: 1340, cx: 960, cy: 540 }, E.io], [q.praised, q.next - q.praised, { x: 0.1, y: 0.17, z: -0.9, yaw: 0.0 }, E.sio]]); };
 const roomCam = (t) => view(roomWay(t));
-/** Table and chair stay close to the lens: when we go down they pass it upwards, faster than the wall */
-const nearCam = (t) => { const q = Q16(), t0 = q.r17 - 0.22, w = roomWay(Math.min(t, t0)), e = E.sio(seg(t, t0, q.praised - 0.08)); return view({ ...w, y: w.y - 2.3 * e, z: w.z + 0.1 * e }); };
+/** Table and chair stay close to the lens: we dive down between them, and they are out of the picture before we could see that their legs end nowhere */
+const nearCam = (t) => { const q = Q16(), t0 = q.r17 - 0.22, w = roomWay(Math.min(t, t0)), e = E.sio(seg(t, t0, q.praised - 0.08)); return view({ ...w, y: w.y - 0.95 * e, z: w.z + 0.25 * e }); };
+const partAt = (t) => { const t0 = Q16().r17 - 0.2; return E.sio(seg(t, t0, t0 + 0.68)); };
 const SEEKER = [0.94, 2.25, 2.02];
 /** Two long bands of sun on the floor. Each: its corners far (at the window) and near, always in the order [far, far, near, near] along its two edges */
 const sunBands = (V) => [[1.36, 1.86], [1.94, 2.42]].map(([a, b]) => { const e = (z) => V.cut([[-2.5, 0.001, z], [3.4, 0.001, z - 1.5], [3.4, 0.001, z - 1.499]]).map((p) => p.slice(0, 2)), one = e(a), two = e(b); return one.length > 1 && two.length > 1 ? [one[0], two[0], two[1], one[1]] : null; }).filter(Boolean);
@@ -1185,7 +1187,7 @@ function childhood(ctx, t) {
     if (t > q.r17 + 0.3) { const at = along(t, [s[0] - 0.06 * s[2], s[1] - 0.05 * s[2]], [[q.praised + 0.62, 0.4, [h[0], h[1] - 0.12 * hk], E.sio], [q.turned + 0.5, 0.46, [b0[0] + 0.85 * k, b0[1] - 0.24 * k], E.sio]]), rr = along(t, 210, [[q.praised + 0.62, 0.4, 230], [q.turned + 0.5, 0.46, 190]]), a = E.sio(seg(t, q.nobody - 0.1, q.praised - 0.05)) * (1 - 0.75 * E.sio(seg(t, q.onesE - 0.1, q.onesE + 0.35))) * (1 + 0.1 * Math.sin(t * 37) * (t1 + t2 + t3)); L.feelLight(g, eye, [at[0] + 6 * Math.sin(t * 5), at[1]], rr, { a, sy: 0.7 }); }
     over(g, on, (c1) => K.machine(c1, eye[0], eye[1], r, t, { think: 1, on: 1 }));
   }
-  if (low < 1) L.beforeTheLens(ctx, nearCam(t), { blue: on });
+  if (partAt(t) < 1) L.beforeTheLens(ctx, nearCam(t), { blue: on, apart: partAt(t) });
   dust(ctx, t, [120, 200, 1500, 800], 34, '#ffe6b8', 0.5, 21);
   foot(ctx, 0.5);
 }
@@ -1338,7 +1340,7 @@ function coinAndWords(ctx, V, t) {
   const c = coinAt22(t); if (c.on && !c.off) L.coinInSpace(ctx, V, [c.X, c.Y, c.Z], COIN.r, { turn: c.turn, roll: c.roll, lean: c.lean, maxX: c.edge });
   const wind = seg(t, q.nothing + 0.5, q.nothingE + 0.68); if (wind > 0 && wind < 1) for (let i = 0; i < 7; i++) { const w = clamp(wind * 1.5 - i * 0.07), px = lerp(-300, 2500, E.sio(w)), py = 430 + 50 * i + 30 * Math.sin(i * 2.4); if (w > 0 && w < 1) line(ctx, Array.from({ length: 16 }, (_, j) => [px - j * 36, py + 16 * Math.sin(j * 0.5 + i + t * 3)]), '#fff2d8', 6 - (i % 3), { a: 0.6 * Math.sin(Math.PI * w), cap: 'round' }); }
 }
-shot({ id: '3.18', rows: ['3.18', '3.19', '3.20', '3.21', '3.22', '3.23', '3.24', '3.25'], draw: proofPlace, out: { k: 'fn', lead: 0.36, dur: 1.3, fn: (...a) => roomOpens.fn(...a) } });
+shot({ id: '3.18', rows: ['3.18', '3.19', '3.20', '3.21', '3.22', '3.23', '3.24', '3.25'], draw: proofPlace, get out() { return roomOpens; } });
 /** 3.17 → 3.18  The child's room goes dark, only its two bands of sun stay. They swing round and are the two ways in the meadow; the edge of the floor is the horizon */
 const bandsToWays = { k: 'fn', lead: 0.46, dur: 1.46, fn(ctx, u0, before, after, t) {
   const u = u0 * 1.46; if (u <= 0) return before(ctx); if (u >= 1) return after(ctx);
@@ -1426,9 +1428,9 @@ const whoNow = (t, at, s) => { const q = Q23(); if (t < q.some - 0.6 || t > q.gr
 /** The machine comes after the coin, pushes at the hill, once more; the hill gives way and stays a heap. Then it makes room for its arm */
 const discNow = (t) => { const q = Q23(); if (t < q.r + 0.05 || t > q.robot) return null; const push = Math.sin(Math.PI * seg(t, q.towels - 0.18, q.towels + 0.42)) + 0.5 * Math.sin(Math.PI * seg(t, q.too - 0.12, q.too + 0.26)), come = E.out(seg(t, q.r + 0.05, q.towels - 0.12)), go = E.in(seg(t, q.tooE, q.robot)); return { p: [lerp(5.1, 6.02, come) + 0.17 * push - 1.6 * go, lerp(0.95, 0.12, E.io(come)) + 0.02 * Math.sin(t * 2.2) + 0.4 * go, lerp(2.9, 2.36, come)], r: 0.13, push }; };
 /** 3.25 → 3.26  The four walls fall open, the hill lies behind them in the last dark; we rise over the heap towards it */
-const roomOpens = { k: 'fn', lead: 0.36, dur: 1.3, fn(ctx, u, before, after, t) {
+const roomOpens = { k: 'fn', lead: 0.46, dur: 1.38, fn(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx); if (u >= 1) return after(ctx);
-  const V = workCam(t), e = E.io(seg(u, 0.36, 1)), W = view({ ...V, y: V.y + 1.62 * e, z: V.z + 0.2 * e, pitch: lerp(V.pitch, -0.12, e), cy: lerp(V.cy, 540, e) });
+  const V = workCam(t), e = 0.56 * E.inQ(seg(u, 0.27, 0.84)), /* by 0.45 the last coin has sunk out of the picture */ W = view({ ...V, y: V.y + 1.62 * e, z: V.z + 0.2 * e, pitch: lerp(V.pitch, -0.12, e), cy: lerp(V.cy, 540, e) });
   const [cx, cy, cz] = RT.c, y0 = Math.min(W.p(cx, cy, cz + RT.r)[1], W.p(cx, cy + 0.62, cz + 0.1)[1]) - 12, table = () => roundPlace(ctx, W, t, { fall: E.inQ(seg(u, 0, 0.44)) }); // once the walls lie flat only the table is left, and when we have risen past it nothing of it
   after(ctx); if (u < 0.44) table(); else if (y0 < 1090) clipTo(ctx, rrect(-80, y0, 2080, 1300, 0), table); foot(ctx, 0.5 * (1 - E.sio(seg(u, 0, 0.5))));
 } };
@@ -1491,13 +1493,13 @@ function onTheSlope(ctx, V, t) { // all that stands on it, far things first
   const q = Q26(), edge = edgeAt(t), P0 = PLANT(), items = [], below = t > q.cant - 0.4; // later we look from the valley: the two markers next to the lens of 3.27 would stand in the wash
   const lit = (X, u) => E.sio(seg(u - lightAt(X, edge), -0.004, 0.012));
   for (const m of below ? [...MARKS.slice(2), ...DEAR] : MARKS) if (!CROWD.has(m.i)) items.push([m.u, (c) => {
-    const pt = m.planted < 0 ? 1 : Math.max(m.i ? 0 : 1e-3, seg(t, P0[m.planted], P0[m.planted] + 0.34)); if (pt <= 0) return;
+    const pt = m.planted < 0 ? 1 : Math.max(m.i ? 0 : 1e-3, seg(t, P0[m.planted], P0[m.planted] + (m.i ? 0.5 : 0.34))); if (pt <= 0) return;
     const [X, Y, Z] = onSlope(m.X, m.u, 0.5), dear = m.i >= 40, near = !dear && m.size * V.p(X, Y, Z)[2] > 120, t1 = dear ? 1e9 : litAt(m), early = m.tick === 2, L1 = early ? 0.55 : near ? seg(t, t1 - 0.34, t1 - 0.04) : lit(m.X, m.u), t2 = m.i === 0 ? q.check - 0.03 : near ? t1 - 0.1 : t1 + 0.02;
     longShade(c, V, m.X, m.u, 0.9, t - t1, L1);
     L.stand(c, V, X, Z, (g, k) => L.marker(g, k, t, { lit: L1, tick: early ? 1 : m.tick ? seg(t, t2, t2 + 0.42) : 0, planted: pt, grow: m.i ? lerp(0.04, 1, E.sio(clamp(pt * 2.1))) : 1, lift: m.i ? 1.1 : 0.55, seed: m.i, size: m.size, flash: early ? 0.34 + 0.05 * Math.sin(t * 2) : m.tick && t > t2 ? Math.exp(-(t - t2) * 1.7) * Math.min(1, (t - t2) * 12) : 0 }), { y: Y });
   }]);
   // the price of every grade lies at the foot of its marker: one coin on the crest, whole stacks further down
-  for (const m of MARKS) if (!CROWD.has(m.i)) { const n = priceAt(m.u), r = 0.32 + 0.004 * n, X = m.X + (m.i ? 0.3 + 0.012 * n : -0.44) * m.size, u = m.u - (m.i ? 0.0015 : 0.004), pt = m.planted < 0 ? 1 : seg(t, P0[m.planted] + 0.2, P0[m.planted] + 0.5); if (pt > 0) items.push([u, (c) => { const [x, Y, Z] = onSlope(X, u, 0.6); L.stand(c, V, x, Z, (g, k) => L.coinPile(g, k, Math.max(1, Math.round(n * pt)), { lit: m.i ? E.sio(seg(u - lightAt(X, edge), -0.01, 0.05)) : E.sio(seg(t, litAt(m) - 0.05, litAt(m) + 0.35)), r, seed: m.i + 3, per: m.i ? (m.i > 8 ? 7 : 5) : 6 }), { y: Y }); }]); }
+  for (const m of MARKS) if (!CROWD.has(m.i)) { const n = priceAt(m.u), r = 0.32 + 0.004 * n, X = m.X + (m.i ? 0.3 + 0.012 * n : -0.44) * m.size, u = m.u - (m.i ? 0.0015 : 0.004), pt = m.planted < 0 ? 1 : seg(t, P0[m.planted] + 0.25, P0[m.planted] + 0.8); if (pt > 0) items.push([u, (c) => { const [x, Y, Z] = onSlope(X, u, 0.6); L.stand(c, V, x, Z, (g, k) => L.coinPile(g, k, n, { come: pt, lit: m.i ? E.sio(seg(u - lightAt(X, edge), -0.01, 0.05)) : E.sio(seg(t, litAt(m) - 0.05, litAt(m) + 0.35)), r, seed: m.i + 3, per: m.i ? (m.i > 8 ? 7 : 5) : 6 }), { y: Y }); }]); }
   people26.forEach(([X, u, dir, wear, hair, goes], i) => items.push([u + 0.0005, (c) => {
     const walk = X + (goes ? dir * 0.5 * (t - q.check) * (1 - 0.35 * i) : 0), L1 = E.sio(seg(u - lightAt(walk, edge), -0.02, 0.05)), [x, Y, Z] = onSlope(walk, u, 0.55);
     longShade(c, V, walk, u, 0.42, t - q.sooner, L1);

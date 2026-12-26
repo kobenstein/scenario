@@ -1065,21 +1065,21 @@ const mixN = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
 const archPath = ([x0, x1, sp, top, bot], g = 0) => { const cx = (x0 + x1) / 2, rx = (x1 - x0) / 2 + g, ry = sp - top + g, p = [[x0 - g, bot + g * 0.4], [x0 - g, sp]]; for (let i = 1; i < 32; i++) { const a = Math.PI * (1 - i / 32); p.push([cx + rx * Math.cos(a), sp - ry * Math.sin(a)]); } p.push([x1 + g, sp], [x1 + g, bot + g * 0.4]); return p; };
 export const GATE5 = { kitchen: { hole: [392, 1528, 262, 66, 700], wall: [-900, 2820, -900, 1500], hz: 552, sun: [872, 452, 60] }, stone: { hole: [770, 1150, 560, 378, 884], wall: [520, 1400, 84, 886], hz: 742, sun: [960, 690, 64] } };
 /** the empty plain in the early sun. Everything on the screen through Z: (x, y) of the scene → screen */
-function plain5(ctx, t, { X, Y, k, hz, sun, wide = 1 }) {
+function plain5(ctx, t, { X, Y, k, hz, sun, wide = 1, glow = 1 }) {
   /* w: the sun at the edge of the screen. There the dark rim of every picture turns pale yellow into green, so the light becomes peach */
-  const H = Y(hz), sx = X(sun[0]), sy = Y(sun[1]), w = clamp((Math.abs(sx - 960) - 200) / 400), c = (a, b) => (w > 0 ? tone(a, b, w) : a);
+  const H = Y(hz), sx = X(sun[0]), sy = Y(sun[1]), w = clamp((Math.abs(sx - 960) - 200) / 400), gl = lerp(glow, 1, w), c = (a, b) => (w > 0 ? tone(a, b, w) : a); // glow below 1: the sun stays a disc and behind the opening lies the same land as beside it
   ctx.fillStyle = grad(ctx, 0, H - 760 * k, 0, H + 1, '#8c9ddc', [0.38, '#e6b0c8'], [0.72, c('#ffc79c', '#ffb898')], [1, c('#ffd8a4', '#ffc49c')]); ctx.fillRect(-80, -80, 2080, H + 82);
-  wash(ctx, sx, sy, 560 * k, '#ff9a70', 0.42 - 0.24 * w, { core: 0.12 }); wash(ctx, sx, sy, sun[2] * 3.4 * k, c('#ffcf9c', '#ffa97e'), 0.55 - 0.3 * w, { core: 0.3 }); fill(ctx, circ(sx, sy, sun[2] * k), c('#fffbea', '#fff2dc'));
+  wash(ctx, sx, sy, 560 * k, '#ff9a70', (0.42 - 0.24 * w) * gl, { core: 0.12 }); wash(ctx, sx, sy, sun[2] * 3.4 * k, c('#ffcf9c', '#ffa97e'), (0.55 - 0.3 * w) * gl, { core: 0.3 }); fill(ctx, circ(sx, sy, sun[2] * k), c('#fffbea', '#fff2dc'));
   // far hills, then the ground with the light on it
   for (const [y, a, l, c0, c1] of [[-26, 13, 230, '#d99fb4', '#f7c3a0'], [-9, 9, 150, '#b9809f', '#eaa98c']]) { const p = [[X(-900), H + 60 * k]]; for (let x = -900; x <= 2820; x += 60) p.push([X(x), Y(hz + y) + a * k * (Math.sin(x / l + y) + 0.5 * Math.sin(x / l * 2.3 + 2))]); p.push([X(2820), H + 60 * k]); fill(ctx, poly(p), grad(ctx, sx - 900 * k, 0, sx + 900 * k, 0, c0, [0.5, c1], [1, c0])); }
-  ctx.fillStyle = grad(ctx, 0, H, 0, H + 420 * k, c('#ffdca6', '#ffc8a0'), [0.25, '#efae86'], [1, '#a86a78']); ctx.fillRect(-80, H, 2080, 1240 - H + 80); wash(ctx, sx, H + 40 * k, 520 * k, c('#fff0c0', '#ffb488'), 0.5 - 0.28 * w, { sy: 0.3, core: 0.2 });
+  ctx.fillStyle = grad(ctx, 0, H, 0, H + 420 * k, c('#ffdca6', '#ffc8a0'), [0.25, '#efae86'], [1, '#a86a78']); ctx.fillRect(-80, H, 2080, 1240 - H + 80); wash(ctx, sx, H + 40 * k, 520 * k, c('#fff0c0', '#ffb488'), (0.5 - 0.28 * w) * gl, { sy: 0.3, core: 0.2 });
   for (let i = 0; i < 26; i++) { const u = rn(i * 3 + 1), y = hz + 14 + 330 * u * u, x = -300 + 2500 * rn(i * 7 + 2), l = (60 + 200 * rn(i)) * (0.3 + u); line(ctx, [[X(x), Y(y)], [X(x + l * 0.5), Y(y - 3 * u)], [X(x + l), Y(y)]], rgba(i % 2 ? '#fff0c8' : '#8a5468', 0.35), Math.max(1, (1 + 3 * u) * k)); } void t; void wide;
 }
 /** o: u 0 kitchen … 1 stone · cam { x, y, s } (what lies in the middle, how large) · carve 0…1 · glint · sand 0…1 wiped off · you (draws the tiny figure at the base) · disc 0…1 · front(ctx) what stands in front in the kitchen · hole(ctx, path) replaces the view */
 export function gate5(ctx, t, o = {}) {
   const u = o.u ?? 0, A = GATE5.kitchen, B = GATE5.stone, cam = o.cam ?? { x: 960, y: 540, s: 1 }, k = cam.s, X = (x) => 960 + (x - cam.x) * k, Y = (y) => 540 + (y - cam.y) * k, M = (p) => p.map(([x, y, c]) => (c ? [X(x), Y(y), 1] : [X(x), Y(y)])), hole = mixN(A.hole, B.hole, u), wall = mixN(A.wall, B.wall, E.sio(clamp(u))).map((v, i) => (i === 3 ? lerp(A.wall[3], Math.max(hole[4] + 2, B.wall[3]), clamp(u * 1.6) ** 0.7) : v)), hz = lerp(A.hz, B.hz, u), sun = mixN(A.sun, B.sun, u), [wx0, wx1, wy0, wy1] = wall, c = (a, b) => tone(a, b, step(u, 24));
   const gy = B.wall[3];
-  plain5(ctx, t, { X, Y, k: k * lerp(1.5, 1, u), hz, sun });
+  plain5(ctx, t, { X, Y, k: k * lerp(1.5, 1, u), hz, sun, glow: lerp(1, 0.42, u) });
   // the shadow of the gate falls towards us, light comes through the opening
   if (u > 0.02) { const s = 520; for (const [x0, x1] of [[wx0, hole[0]], [hole[1], wx1]]) { const f = (x) => 960 + (x - 960) * 1.62, q = M([[x0, gy], [x1, gy], [f(x1), gy + s], [f(x0), gy + s]]); fill(ctx, poly(q), grad(ctx, 0, Y(gy), 0, Y(gy + 300), rgba('#5a3560', 0.8), [1, rgba('#5a3560', 0.35)])); } }
   const near = archPath(hole), vx = sun[0], vy = lerp(sun[1], sun[1], u), dp = lerp(0.965, 0.9, u), far = near.map(([x, y], i) => [vx + (x - vx) * dp, i === 0 || i === near.length - 1 ? lerp(y, vy + (y - vy) * dp, 1) : vy + (y - vy) * dp]), rect = poly(M([[wx0, wy0], [wx1, wy0], [wx1, wy1], [wx0, wy1]])), nearS = poly(M(near)), farS = poly(M(far));

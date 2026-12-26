@@ -191,9 +191,9 @@ function shot1(ctx, t, s) {
 // ====================================================================== H.03 + H.04: your table from above, the message, the stranger between two
 // ONE table, ONE phone, ONE pair of hands, ONE app from here to H.07: youTable() draws them at every distance. World: the table lies at (960, 500), r = 430, the phone at (960, 730), scale .36.
 // The camera is a mapping, not a canvas zoom, so the grain keeps its size: Q(x, y) → screen, z = scale. Close views have their own wood, painted in the size they are seen in (tableTop near).
-const TB = { x: 960, y: 500, r: 430, py: 730 }, LDISC = { x: 404, y: 318, r: 186 }, RDISC = { x: 1516, y: 318, r: 178 }, PHS = .36, ZN = 5.2, HANDS = { ratio: .9, hy: -3, cuff: 1 }, PHB = { x: 1152, y: 628, s: .62 };
+const TB = { x: 960, y: 500, r: 430, py: 730 }, LDISC = { x: 404, y: 318, r: 186 }, RDISC = { x: 1516, y: 318, r: 178 }, PHS = .36, ZN = 4.6, HANDS = { ratio: .9, hy: -3, cuff: 1 }, PHB = { x: 1152, y: 628, s: .62 };
 const T2 = memo('H.03', (s) => ({ a: s.r('H.03'), kit: s.w('kitchen'), tab: s.w('table'), tx: s.w('texting'), st: s.w('stranger'), st2: s.w('stranger', 1), al: s.w('also'), tx2: s.w('texting', 1), ma: s.w('machine'), pk: s.w('pick'), hu: s.w('human'), n: s.r('H.05'), jk: s.w('joke') }));
-const cam2 = (t, m) => { const zf = LDISC.r / TB.r, B = [960, 731, ZN]; let c = [960, 663, .77 * (1 + .05 * seg(t, m.a, m.tx))]; const e1 = E.sio(seg(t, m.tx - .34, m.tx + .56)); c = K.camMix(c, B, e1); c[2] *= 1 + .05 * seg(t, m.tx + .3, m.st + .4); const e2 = E.sio(seg(t, m.st + .22, m.st2 + .12));
+const cam2 = (t, m) => { const zf = LDISC.r / TB.r, B = [960, 731, ZN]; let c = [960, 663, .77 * (1 + .05 * seg(t, m.a, m.tx))]; const e1 = E.sio(seg(t, m.tx - .34, m.tx + .66)); c = K.camMix(c, B, e1); c[2] *= 1 + .05 * seg(t, m.tx + .3, m.st + .4); const e2 = E.sio(seg(t, m.st + .22, m.st2 + .12));
   if (e2 > 0) { const z0 = c[2], z = Math.exp(lerp(Math.log(z0), Math.log(zf), e2)), x = lerp((TB.x - c[0]) * z0 + 960, LDISC.x, e2), y = lerp((TB.py - c[1]) * z0 + 540, LDISC.y + (TB.py - TB.y) * zf, e2); c = [TB.x - (x - 960) / z, TB.py - (y - 540) / z, z]; }   // away from the phone, on the same path dive23 comes back on: you never leave the picture
   return c; };
 // the chat app, cream like paper: the stranger writes blue, you amber. Units: 137 = width of the screen, (0, 0) = its middle. o: { up: how far the old lines have moved up, txt: typed 0 … 1, count: seconds left on the clock in the head, cur: cursor visible, hide: { field, count } }
@@ -280,7 +280,7 @@ function shot2(ctx, t, s, o = {}) {
 // 1 → 2: we look down. The night with you in it stays as it is; from below the floor of the kitchen comes up over it like the next page, with you on it, seen from above.
 // Only one thing stands in both pictures, and the edge never cuts it: the disc. It hangs before the edge, lets go of crown, hand and numbers, and its gold becomes lamp light on the wood of your table
 function tilt12(ctx, u, dA, dB, t) {
-  const m = T1(), m2 = T2(), e = E.ioC(clamp(u)), hy = lerp(H + 90, -90, E.ioC(seg(u, .02, .9))), c1 = cam1(t, m), c = cam2(t, m2), z = c[2], TX = (TB.x - c[0]) * z + 960, TY = (TB.y - c[1]) * z + 540, X = lerp(DIAL.x, TX, e), Y = lerp(DIAL.y, TY, e), R = lerp(DIAL.r * zDial(t, m), TB.r * z, e), dy = (hy + 90) * .82, k = R / TB.r;
+  const m = T1(), m2 = T2(), e = E.sio(clamp(u)), hy = lerp(H + 90, -90, E.sio(seg(u, .02, .94))), c1 = cam1(t, m), c = cam2(t, m2), z = c[2], TX = (TB.x - c[0]) * z + 960, TY = (TB.y - c[1]) * z + 540, X = lerp(DIAL.x, TX, e), Y = lerp(DIAL.y, TY, e), R = lerp(DIAL.r * zDial(t, m), TB.r * z, e), dy = (hy + 90) * .82, k = R / TB.r;
   const above = (fn) => { if (hy < -60) return; ctx.save(); ctx.beginPath(); ctx.rect(-200, -200, W + 400, hy + 200); ctx.clip(); fn(); ctx.restore(); }, below = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(-200, hy, W + 400, H + 400); ctx.clip(); fn(); ctx.restore(); };
   above(() => { night1(ctx, t, m, c1, X, Y, R); you1(ctx, t, m, c1); motes1(ctx, t); grass1(ctx, t, m, c1); });
   below(() => { ctx.save(); ctx.translate(0, dy); shot2(ctx, t, null, { floorOnly: 1 }); ctx.restore(); if (hy > 0) K.speck(ctx, 960, hy, 960, hy + 150, '#04061c', .55, { soft: .7, grain: .4 }); K.drop(ctx, K.circ(X, Y, R), 60 * R / 620, 96 * R / 620, '#04061c', .8, 7); });
@@ -342,7 +342,7 @@ function shot3(ctx, t, s, o = {}) {
     ctx.save(); ctx.beginPath(); ctx.rect(p.x - 68.5 * S, p.y - (146.5 - APP.head) * S, 137 * S, 293 * S); ctx.clip(); chatBubbles(ctx, p.x, p.y, S, t, m, { first: 1 }); ctx.restore(); knocks(ctx, p.x, p.y, S, t, m); const fc = 1 - E.sio(seg(t, m.dt + .48, m.dt + .68)); if (fc > 0) { ctx.save(); ctx.globalAlpha *= fc; cyanBubbles(ctx, p.x, p.y, S, t, m); ctx.restore(); } const lp = lamp3(t, m); if (lp > 0) shade2(ctx, t, lp * (1 - .55 * T0.dim), lerp(-430, -40, lp), lerp(-330, -130, lp)); }   // the lines go first, so that the seconds come down over an empty screen
   if (off <= 0) return;
   // what is left, still lit: the empty field and your cursor. The field closes to a circle, and the circle is the watch
-  const e = p.e, F = APP.field, r = F.h / 2 * S, g = E.sio(seg(t, m.tu - .3, m.tu + .12)), cl = E.ioC(seg(t, m.up + .16, m.up + .44)), gone = seg(t, m.up + .1, m.up + .4), [fx, fy] = p.C, cw = E.ioC(seg(e, .1, .96)), cu = cur3(t, m) / 2, w = lerp(F.w, F.h, cw) * S, bd = E.back(seg(t, m.tu - .07, m.tu + .19), 1.3), tk = go(t, m.tu - .05, .36, E.outC), ink = '#161d4c', f = FACE_FIELD.map((c, i) => mixc(mixc(c, FACE_DIM[i], off), FACE_GOLD[i], g)), face = K.rrect(fx - r, fy - r, w, 2 * r, r); void4(ctx, t, { a: off, warm: [fx, fy, .3 + .7 * g] });
+  const e = p.e, F = APP.field, r = F.h / 2 * S, g = E.sio(seg(t, m.tu - .3, m.tu + .12)), cl = E.sio(seg(t, m.up + .05, m.up + .44)), gone = seg(t, m.up + .02, m.up + .34), [fx, fy] = p.C, cw = E.ioC(seg(e, .1, .96)), cu = cur3(t, m) / 2, w = lerp(F.w, F.h, cw) * S, bd = E.back(seg(t, m.tu - .07, m.tu + .19), 1.3), tk = go(t, m.tu - .05, .36, E.outC), ink = '#161d4c', f = FACE_FIELD.map((c, i) => mixc(mixc(c, FACE_DIM[i], off), FACE_GOLD[i], g)), face = K.rrect(fx - r, fy - r, w, 2 * r, r); void4(ctx, t, { a: off, warm: [fx, fy, .3 + .7 * g] });
   glow(ctx, fx + (w - 2 * r) / 2, fy, r * lerp(2.6, 2.3, cl) + (w - 2 * r) * .4, '#e9a441', .16 * off * (1 - e) + lerp(.33, .34, cl) * g, { hard: lerp(.36, .38, cl), sy: lerp(.5, 1, cw) });
   if (cl < 1) { ctx.save(); if (cl > 0) { ctx.beginPath(); ctx.arc(fx, fy, r * lerp(1.4, 1, E.outQ(cl)), 0, Math.PI * 2); ctx.clip(); }
     if (bd > 0) { ctx.save(); ctx.translate(fx, fy); ctx.scale(lerp(.74, 1, bd), lerp(.74, 1, bd)); dial3(ctx, t, m, 0, 0, r, f, g, { gone, hand: false, ticks: 0 }); ctx.restore(); }
@@ -723,10 +723,10 @@ const open71 = (ctx, u, dA, dB, t) => {   // the patch of light is the sheet: it
 export default (T) => {
   LOOK = looker(T, R);
   const L = [
-    { id: 'H.01', draw: shot1, out: { k: 'fn', lead: .5, dur: .95, fn: tilt12 } },
+    { id: 'H.01', draw: shot1, out: { k: 'fn', lead: .68, dur: 1.14, fn: tilt12 } },
     { id: 'H.03', draw: shot2, out: { k: 'fn', lead: .6, dur: 1.1, fn: dive23 } },
     { id: 'H.05', draw: shot3, out: { k: 'cut' } },   // match cut: the ring of light is the same ring in both
-    { id: 'H.08', draw: shot4, pre: .2, out: { k: 'fn', lead: .34, dur: .86, fn: tilt45 } },
+    { id: 'H.08', draw: shot4, pre: .2, out: { k: 'fn', lead: .42, dur: 1.04, fn: tilt45 } },
     { id: 'H.10', draw: shot5, out: { k: 'fn', lead: 0, dur: .98, fn: swing56 } },   // not before "There": the number stands for a second
     { id: 'H.12', draw: shot6, out: { k: 'fn', lead: .3, dur: .9, fn: box67 } },
     { id: 'H.14', draw: shot7, out: { k: 'fn', lead: .45, dur: 1.0, fn: open71 } },
