@@ -1,4 +1,5 @@
 // Station 4 · You feel too slow for all of this, and that is the best news of 2027
+import { ask, stepsAside } from '../lib/s4_ask.mjs';
 import { asked, boss, zeroTurnsChair } from '../lib/s4_boss.mjs';
 import { carousel, turntable } from '../lib/s4_carousel.mjs';
 import { carpetNight, shadowIsBed } from '../lib/s4_carpet.mjs';
@@ -8,8 +9,9 @@ import { doves, upTheTower } from '../lib/s4_doves.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
 import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
 import { insurer, stoneCloses } from '../lib/s4_insurer.mjs';
-import { letters, roofIsLamp } from '../lib/s4_letters.mjs';
+import { roofIsLamp } from '../lib/s4_letters.mjs';
 import { blossomOpens, lost } from '../lib/s4_lost.mjs';
+import { letters } from '../lib/s4_pocket.mjs';
 import { folderIsRock, waitingForUs } from '../lib/s4_queue.mjs';
 import { relay, tableIsSun } from '../lib/s4_relay.mjs';
 import { overgrown, slowGarden } from '../lib/s4_rise.mjs';
@@ -37,5 +39,6 @@ export default () => [
   { id: '4.37', draw: doves, out: stoneCloses }, // with 4.38
   { id: '4.39', draw: insurer, out: turntable }, // with 4.40 and 4.41
   { id: '4.42', draw: carousel, out: roofIsLamp }, // with 4.43 and 4.44
-  { id: '4.45', draw: letters }, // with 4.46 and 4.47
+  { id: '4.45', draw: letters, out: stepsAside }, // with 4.46 and 4.47
+  { id: '4.48', draw: ask },
 ];

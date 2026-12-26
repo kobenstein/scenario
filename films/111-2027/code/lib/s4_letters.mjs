@@ -12,6 +12,7 @@ const { PI } = Math;
 
 export function lettersPlan(s) {
   const p = { start: s.r('4.45'), no: s.w('no goes'), goes: s.w('goes out'), somebody: s.w('somebody who'), face: s.w('face has'), look: s.w('look at it'), promise: s.w('promise'), laugh: s.w('laugh but'), hold: s.w('hold them'), them: s.w('them to it'), end: s.r('4.48') };
+  p.taken = s.r('4.47') + 0.3; // from now on the front letter is in your hand
   // when a letter drops into the slot, and who looks at it before: [who, comes, is there, goes, is gone, comes even nearer]
   p.drops = [p.goes + 0.06, p.look - 0.49, p.look + 1.19];
   p.readers = [
@@ -80,18 +81,21 @@ function desk(c) {
 /** Letter number q in the row, 0 = the one in front: where it stands, how large and how dark it is */
 const inRow = (q) => ({ x: 172 * q - 5 * q * q, y: -15 * q, s: 1 - 0.022 * q, dark: clamp(0.1 + 0.115 * q, 0, 0.82) * Math.min(1, q) });
 const ROW = 9;
-/** One letter with its light. light 0..1 = how far it stands in front, there the lamp shines on all of it */
+/** The light of the lamp on a letter, on its px between y0 and y1 */
+export function letterLight(q, dark = 0, y0 = 0, y1 = LETTER.h) {
+  if (dark > 0) form(q, (r) => r.rect(0, y0, LETTER.w, y1 - y0), rgba('#241048', dark));
+  form(q, (r) => r.rect(0, y0, LETTER.w, y1 - y0), null, sh(LETTER.w + 60, LETTER.h, 420, 520, '#b06f5c', 0.5 * (1 - dark)), sh(-10, -10, 330, 420, '#fffdf0', 0.6 * (1 - dark)));
+  form(q, (r) => r.rect(0, y0, 5, y1 - y0), rgba('#fffdf0', 0.8 * (1 - dark)));
+}
 function letter(c, { x, y, s, dark }, down = 0) {
   scaled(c, x, y + down, s, (q) => {
     q.drawImage(letterPicture(), 0, 0);
-    if (dark > 0) form(q, (r) => r.rect(0, 0, LETTER.w, LETTER.h), rgba('#241048', dark));
-    form(q, (r) => r.rect(0, 0, LETTER.w, LETTER.h), null, sh(LETTER.w + 60, LETTER.h, 420, 520, '#b06f5c', 0.5 * (1 - dark)), sh(-10, -10, 330, 420, '#fffdf0', 0.6 * (1 - dark)));
-    form(q, (r) => r.rect(0, 0, 5, LETTER.h), rgba('#fffdf0', 0.8 * (1 - dark)));
+    letterLight(q, dark);
   });
 }
 /** How many letters are already gone, and how far the row has moved up */
-const goneAt = (t, p) => p.drops.filter((drop) => t > drop + 0.5).length;
-const movedUp = (t, p) => p.drops.reduce((sum, drop) => sum + s2(lin(drop + 0.1, drop + 0.62, t)), 0);
+const goneAt = (t, p) => p.drops.filter((drop) => t > drop + 0.5).length + (t > p.taken ? 1 : 0);
+const movedUp = (t, p) => p.drops.reduce((sum, drop) => sum + s2(lin(drop + 0.1, drop + 0.62, t)), s2(lin(p.taken + 0.3, p.taken + 1, t)));
 
 // ── who looks at them ──
 const SHADOW = '#7a659f';
@@ -116,52 +120,49 @@ function reader(c, [name, comes, there, goes, gone, nearer], t) {
   c.restore();
 }
 
-/** Everything in px of the letter. bare = without the front letter (you have taken it) */
-export function lettersPicture(ctx, t, p, { x, y, z } = lettersCamera(t, p), { bare = false } = {}) {
+/** Everything in px of the letter. onFront(c, place) draws on the letter in front, what you hold in your hand throws its shadow there */
+export function lettersPicture(ctx, t, p, { x, y, z } = lettersCamera(t, p), { onFront = null } = {}) {
   scaled(ctx, x, y, z, (c) => {
     c.drawImage(roomPicture(), ROOM.x, ROOM.y, ROOM.w, ROOM.h);
     const gone = goneAt(t, p);
     const up = movedUp(t, p);
     const reads = () => { for (const one of p.readers) reader(c, one, t); };
     reads(); // on the wall
+    const drop = p.drops[gone];
+    const falls = drop && t > drop ? t - drop : 0;
+    const down = 7600 * falls * falls;
+    const placeOf = (i) => inRow(Math.max(0, i - up));
+    const front = inRow(falls ? 0 : Math.max(0, gone - up));
     for (let i = gone + ROW; i > gone; i--) {
-      const place = inRow(Math.max(0, i - up));
+      const place = placeOf(i);
       if (x + z * place.x > W + 40) continue;
-      if (i < gone + ROW) shadowOfNext(c, inRow(Math.max(0, i - 1 - up)), place);
       letter(c, place);
+      if (i - 1 === gone) shadowOfNext(c, { ...front, y: front.y + down }, place, falls ? 1 : clamp(1 - gone + up));
+      else shadowOfNext(c, placeOf(i - 1), place, clamp(2 - i + up));
     }
-    if (!bare) {
-      const drop = p.drops[gone];
-      const falls = drop && t > drop ? Math.max(0, t - drop) : 0;
-      const down = 7600 * falls * falls;
-      const front = { ...inRow(falls ? 0 : Math.max(0, gone - up)) };
-      if (down < LETTER.h + 60) {
-        shadowOfNext(c, { ...front, y: front.y + down }, inRow(1));
-        letter(c, front, down);
-        c.save();
-        c.beginPath();
-        c.rect(front.x, front.y + down, LETTER.w * front.s, LETTER.h * front.s);
-        c.clip();
-        reads(); // and on the paper
-        c.restore();
-      }
+    if (down < LETTER.h + 60) {
+      letter(c, front, down);
+      c.save();
+      c.beginPath();
+      c.rect(front.x, front.y + down, LETTER.w * front.s, LETTER.h * front.s);
+      c.clip();
+      reads(); // and on the paper
+      onFront?.(c, front);
+      c.restore();
     }
     desk(c);
   });
 }
-/** The dark that a letter throws on the one behind it: the lamp is on the left */
-function shadowOfNext(c, front, behind) {
+/** The dark that a letter throws on the one behind it: the lamp is on the left. a 0..1 = how strongly the lamp shines on it, only the front one stands in its light · high = height of the letter in front */
+export function shadowOfNext(c, front, behind, a = 1, high = LETTER.h) {
+  if (a <= 0) return;
   const edge = front.x + LETTER.w * front.s;
   c.save();
   c.beginPath();
   c.rect(behind.x, behind.y, LETTER.w * behind.s, LETTER.h * behind.s);
   c.clip();
-  form(c, (q) => q.rect(edge - 4, front.y + 12, 200, LETTER.h), null, sh(edge - 6, 0, edge + 110, 0, '#1d0c3c', 0.85));
+  form(c, (q) => q.rect(edge - 4, front.y + 12, 200, high), null, sh(edge - 6, 0, edge + 110, 0, '#1d0c3c', 0.85 * a));
   c.restore();
-}
-export function letters(ctx, t, s) {
-  const p = lettersPlan(s);
-  lettersPicture(ctx, t, p);
 }
 
 // ── the roof of the carousel becomes the lamp ──
