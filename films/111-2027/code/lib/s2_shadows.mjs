@@ -36,9 +36,14 @@ function shadowPoints({ x, h, turn }, more = 0) {
   const foot = AMPOULE.foot * k;
   return resample(ampoulePoints(more / k).map(([px, py]) => [px * k, py * k - foot]).map(([px, py]) => [x + px * cos - py * sin, REST.foot + px * sin + py * cos]), 180);
 }
+/** The soft edge of a shadow, from its outermost layer inwards: [px wider than the outline, how much of the dark this layer adds]. So many thin layers that nobody sees a step */
+const SOFT_EDGE = Array.from({ length: 16 }, (_, i) => {
+  const dark = (n) => 0.89 * s2((n + 1) / 16); // how dark it is altogether after layer n
+  return [18 - 1.3 * i, 1 - (1 - dark(i)) / (1 - dark(i - 1))];
+});
 /** Soft dark shapes on the wall, `shapes(more)` → list of outlines. Where they lie on each other they are not darker: there is only one lamp */
 export function castOnTheWall(ctx, shapes, a = 1, tone = '#28154f') {
-  for (const [more, share] of [[17, 0.14], [11, 0.2], [6, 0.3], [2, 0.42], [-2, 0.6]]) {
+  for (const [more, share] of SOFT_EDGE) {
     ctx.fillStyle = rgba(tone, share * a);
     ctx.beginPath();
     for (const points of shapes(more)) {

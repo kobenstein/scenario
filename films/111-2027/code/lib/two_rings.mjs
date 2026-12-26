@@ -98,7 +98,7 @@ function band(ctx, see, middle, { size, lit, tone, gleam }) {
   const body = mixHex(deep, base, lit);
   const shading = [
     sh(right[0], right[1], mix(right[0], left[0], 0.75), left[1], deep, 0.7),
-    sh(mix(left[0], right[0], -0.03), left[1], mix(left[0], right[0], 0.5), right[1], bright, 0.3 + 0.55 * lit)];
+    sh(mix(left[0], right[0], -0.16), left[1], mix(left[0], right[0], 0.5), right[1], bright, 0.3 + 0.55 * lit)]; // the light starts well outside the band: where it starts there is a hairline
   const hidden = away > inner ? Math.acos(clamp(inner / away)) : 0;
   form(ctx, side(see, middle, inner, towards + hidden, towards + TURN - hidden, size), mixHex(deep, base, 0.45 * lit), sh(right[0], right[1], left[0], left[1], P.c4, tone === 'cyan' ? 0.4 : 0)); // the inside
   if (Math.abs(height) > TWO.tall / 2) {

@@ -70,8 +70,8 @@ function store(ctx, m) {
   form(ctx, (c) => c.rect(-60, 0, 2100, 18), '#3a2f7a', sh(0, 0, 0, 18, '#0f0c3a', 0.95), sh(1100, 0, 300, 0, '#8d78c4', 0.6));
   for (const x of [130, 640, 1150]) form(ctx, [[x, 18], [x + 30, 18], [x + 30, 96], [x + 20, 96]], '#120e3c');
   ctx.restore();
-  // the window and its light
-  const [wx, wy] = [1700 + 330 * m.close, 116 - 190 * m.close];
+  // the window and its light. When we stand close to the rim the window is out of the picture, only its light is left
+  const [wx, wy] = [1700 + 420 * m.close, 116 - 280 * m.close];
   form(ctx, (c) => c.roundRect(wx - 122 * near, wy - 84 * near, 244 * near, 168 * near, 8), '#4a3f8c');
   for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) form(ctx, (c) => c.rect(wx + (-108 + 112 * i) * near, wy + (-70 + 74 * j) * near, 104 * near, 66 * near), '#ffe0b4', sh(wx + 120 * near, wy - 90 * near, wx - 60 * near, wy + 60 * near, '#fff7e2', 0.9));
   halo(ctx, wx, wy, 420 * near, '#ffb890', 0.42, { grain: 0.4 });
