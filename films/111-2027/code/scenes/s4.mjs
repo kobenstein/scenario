@@ -7,6 +7,7 @@ import { chainOfPlanes } from '../lib/s4_chain.mjs';
 import { cooler, intoTheBottle } from '../lib/s4_cooler.mjs';
 import { doves, upTheTower } from '../lib/s4_doves.mjs';
 import { blossomCloses, hall } from '../lib/s4_hall.mjs';
+import { hardYes, lampsGoOut } from '../lib/s4_hardyes.mjs';
 import { engineIsWall, openJob } from '../lib/s4_hole.mjs';
 import { insurer, stoneCloses } from '../lib/s4_insurer.mjs';
 import { roofIsLamp } from '../lib/s4_letters.mjs';
@@ -40,5 +41,6 @@ export default () => [
   { id: '4.39', draw: insurer, out: turntable }, // with 4.40 and 4.41
   { id: '4.42', draw: carousel, out: roofIsLamp }, // with 4.43 and 4.44
   { id: '4.45', draw: letters, out: stepsAside }, // with 4.46 and 4.47
-  { id: '4.48', draw: ask },
+  { id: '4.48', draw: ask, out: lampsGoOut },
+  { id: '4.49', draw: hardYes },
 ];

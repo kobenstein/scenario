@@ -2,11 +2,12 @@
 // The sun crosses the big window once: that is A WHOLE WORKDAY, round after round. Then the day runs back, and the same wait again: a quarter of a turn, it stops, you get off. 29 SECONDS, ONE TEST, OPTUM.
 // In metres: the middle of the carousel stands at [0, 0, 0], the wall with the window behind it. The camera never turns.
 import {
-  art, bk, clamp, dress, form, glide, H, halo, limb, lin, mix, mixHex, pixels, plate, prng, rgb, rgba, s2, scaled, sh, soft, type, W, widthOf, words,
+  art, bk, clamp, dress, form, glide, H, halo, limb, lin, mix, mixHex, plate, prng, rgba, s2, scaled, sh, soft, type, W, widthOf, words,
 } from '../../../../bausatz/index.mjs';
 import { eye, outline } from './eye.mjs';
 import { smooth, timesOf } from './passage.mjs';
 import { CAST } from './people.mjs';
+import { rayInto } from './s4_beam.mjs';
 import { blocks, columnPicture, GOLD, slab, SLOT, STONE } from './s4_facade.mjs';
 import { horse, onRing, POLE, SADDLE } from './s4_horse.mjs';
 import { insurerCamera, insurerPlan, inTheSlot, title } from './s4_insurer.mjs';
@@ -131,34 +132,6 @@ function hall(ctx, see, day) {
   if (dark > 0) form(ctx, (c) => { c.rect(-20, -20, W + 40, H + 40); c.moveTo(...opening.at(-1)); for (const point of opening.toReversed()) c.lineTo(...point); c.closePath(); }, rgba('#0a0b34', dark));
   return { opening, colour: mixHex(DAY[n][2], DAY[n + 1][2], share), a };
 }
-/** Light that gets less from above to below, in two colours: low sun and noon */
-const RAY = 800;
-const ray = (warm, long) => pixels(`ray ${warm} ${long}`, RAY, long, (x, y, noise) => {
-  const rest = 1 - y / long;
-  return [...rgb(warm ? '#ffcf78' : '#f1fff2'), clamp(rest ** 1.3 + noise * 1.1 * Math.min(1, 5 * rest * (1 - rest)))];
-});
-/** Fills the shape with this light. from and to = where it is strong and where it is gone */
-function rayInto(ctx, points, [fx, fy], [tx, ty], warm, alpha) {
-  const far = Math.hypot(tx - fx, ty - fy);
-  const long = [500, 750, 1100, 1600].find((length) => far < 1.22 * length) ?? 1600; // stretched as little as possible, so that the grain stays round
-  const turn = Math.atan2(ty - fy, tx - fx) - PI / 2;
-  const across = points.map(([x, y]) => clamp((x - fx) * Math.cos(turn) + (y - fy) * Math.sin(turn), -2600, 2600));
-  ctx.save();
-  ctx.beginPath();
-  for (const [x, y] of points) ctx.lineTo(x, y);
-  ctx.closePath();
-  ctx.clip();
-  ctx.translate(fx, fy);
-  ctx.rotate(turn);
-  ctx.scale(1, far / long);
-  const before = ctx.globalAlpha;
-  for (const [kind, share] of [[true, warm], [false, 1 - warm]]) {
-    if (share <= 0) continue;
-    ctx.globalAlpha = before * alpha * share;
-    for (let x = RAY * Math.floor(Math.min(...across) / RAY); x < Math.max(...across); x += RAY) ctx.drawImage(ray(kind, long), x, 0);
-  }
-  ctx.restore();
-}
 /** The light that falls through the window: it lies on the floor and wanders from one side to the other in the course of the day */
 function sunbeam(ctx, see, day, { colour, a }) {
   const height = heightOf(day);
@@ -170,15 +143,16 @@ function sunbeam(ctx, see, day, { colour, a }) {
   const [from, to] = [shape.map(([x, y]) => see([x, y, WALL.z])), shape.map((point) => see(lands(point)))];
   const middle = (list) => [0, 1].map((axis) => list.reduce((sum, point) => sum + point[axis], 0) / list.length);
   const [upper, lower] = [middle(from), middle(to)];
-  const warm = 1 - s2(lin(0.45, 0.95, height));
+  const low = 1 - s2(lin(0.45, 0.95, height));
+  const light = [['#ffcf78', low], ['#f1fff2', 1 - low]]; // low sun and noon
   const patch = outline(to.filter(([, y]) => y > see([0, 0, WALL.z])[1] - 2));
   if (patch.length > 2) {
     form(ctx, patch, rgba(colour, 0.24 * power));
     const [top, bottom] = [Math.min(...patch.map(([, y]) => y)), Math.max(...patch.map(([, y]) => y))];
-    rayInto(ctx, patch, [lower[0], top - 0.5 * (bottom - top)], [lower[0], bottom + 0.4 * (bottom - top)], warm, 0.62 * power);
+    rayInto(ctx, patch, [lower[0], top - 0.5 * (bottom - top)], [lower[0], bottom + 0.4 * (bottom - top)], light, 0.62 * power);
   }
   const [ahead, below] = [lower[0] - upper[0], lower[1] - upper[1]]; // begins so far above the window that its first line stays hidden
-  rayInto(ctx, outline([...from, ...to]), [upper[0] - 0.85 * ahead, upper[1] - 0.85 * below], [upper[0] + 0.95 * ahead, upper[1] + 0.95 * below], warm, 0.34 * power);
+  rayInto(ctx, outline([...from, ...to]), [upper[0] - 0.85 * ahead, upper[1] - 0.85 * below], [upper[0] + 0.95 * ahead, upper[1] + 0.95 * below], light, 0.34 * power);
 }
 
 // ── the carousel ──
