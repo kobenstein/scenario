@@ -1,6 +1,6 @@
 // The woman behind the glass: first she sits in the tower and has cleared her desk (4.38), then she is the hands behind the counter of the insurance (4.39 to 4.41, 4.48). Seen from the front, down to her hips.
 import { mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
-import { mix, personF, scaled } from '../../../../bausatz/index.mjs';
+import { blob, form, mix, personF, scaled, sh } from '../../../../bausatz/index.mjs';
 import { breath } from '../../../../bausatz/person-parts.mjs';
 import { CAST } from './people.mjs';
 import { fullArm, lowElbow } from './s3_teile.mjs';
@@ -27,27 +27,40 @@ function armOf(side, how, shoulder) {
   }
   return now;
 }
+/** What lies between her neck and the two sleeves, so that they do not hang on her like pipes. It is drawn behind her body and only shows where that ends. up = how far she lifts her shoulders */
+function yoke(c, look, up, [l, r], shade) {
+  const half = [[40, -858 - 0.2 * up], [72, -835 - 0.75 * up], [98, -817 - up], [122, -804 - up], [130, -770 - up], [92, -700]];
+  const [coat, lit, dark] = look.coat;
+  form(c, (q) => blob(q, [...half, ...half.map(([px, py]) => [-px, py]).reverse()]), coat,
+    ...(look.flat ? [] : [sh(0, -660, 0, -820 - up, dark, shade), sh(170, -800 - up, 84, -770 - up, lit, r), sh(-170, -800 - up, -100, -770 - up, lit, 0.7 * l)]));
+}
 /**
  * The woman. (x, y) = her feet, h = her height in px · right, left = what her hands do, each { shrug | fold | show | read: 0..1 }, nothing = they rest on the table · sinks = how far she bends down to the table, in her units
- * lift = [[x, y], [x, y]] moves her right and her left hand a little · turn, nod = her head · big = size of her hands · bright = [left, right] light on her edges, shade = depth of the shadow, as in the kit
+ * shoulders 0..1 = how far she lifts them, towards her ears · lift = [[x, y], [x, y]] moves her right and her left hand a little · turn, nod = her head · big = size of her hands
+ * bright = [left, right] light on her edges, shade = depth of the shadow, as in the kit · sun, shine = the light on her sleeves. The arm away from the sun only gets it from above, the rest of it lies in the shadow of her body
  * part: 'all' | 'body' | 'upper' (both upper arms) | 'lower' (forearms and hands) | 'arms' (both of them). What she holds or what lies under her hands is drawn between 'upper' and 'lower'
  */
-export function clerk(ctx, x, y, h, t, { right = {}, left = {}, sinks = 0, lift = [[0, 0], [0, 0]], part = 'all', turn = 0, nod = 0, big = 118, bright = [0.5, 0.5], shade = 0.7, look = CAST.dark, hair = 'bun', sun = [0, -1], shine = 0.7 } = {}) {
+export function clerk(ctx, x, y, h, t, { right = {}, left = {}, sinks = 0, shoulders = 0, lift = [[0, 0], [0, 0]], part = 'all', turn = 0, nod = 0, big = 118, bright = [0.5, 0.5], shade = 0.7, look = CAST.dark, hair = 'bun', sun = [0, -1], shine = 0.7 } = {}) {
   const has = (piece) => part === 'all' || part === piece || (part === 'arms' && piece !== 'body');
+  const raised = 44 * shoulders;
   scaled(ctx, x, y, h / 1000, (c) => {
     if (has('body')) {
       c.save();
       c.translate(0, sinks);
+      yoke(c, look, raised, bright, shade);
+      c.translate(0, 9 * shoulders); // her head goes down between them
       personF(c, 0, 0, 1000, { t, look, hair, arms: 'none', turn, nod, l: bright[0], r: bright[1], shade });
       c.restore();
     }
     if (part === 'body') return;
     const arms = [[1, 1], [0, -1]].map(([n, side]) => { // her right hand lies on top
       const name = side < 0 ? 'right' : 'left';
-      const shoulder = [side * 98, -768 + sinks - breath(t)];
+      const shoulder = [side * 98, -768 + sinks - raised - breath(t)];
       const { palm, pose, up, face, elbow } = armOf(side, n ? left : right, shoulder);
       const moved = ([px, py], share) => [px + share * lift[n][0], py + share * lift[n][1]];
-      return (piece) => fullArm(c, look, shoulder, moved(palm, 1), { pose, side: name, ...turnTo(up, face, name), l: bright[0], r: bright[1], top: 0.8 }, { elbow: moved(elbow, 0.4), size: big, sun, shine, shade, part: piece });
+      const away = Math.max(0, -side * sun[0]); // 0 = this arm is on the side of the sun
+      const light = { sun: [sun[0] + 1.35 * side * away, sun[1] - 0.4 * away], shine: shine * (1 - 0.45 * away), shade };
+      return (piece) => fullArm(c, look, shoulder, moved(palm, 1), { pose, side: name, ...turnTo(up, face, name), l: bright[0], r: bright[1], top: 0.8 }, { elbow: moved(elbow, 0.4), size: big, ...light, part: piece });
     });
     if (has('upper')) for (const arm of arms) arm('upper');
     if (has('lower')) for (const arm of arms) arm('below');

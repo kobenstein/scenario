@@ -112,11 +112,13 @@ function piles(ctx, see, t, p) {
 const OTHERS = [[FRONT - 0.52, 0.6, 'short'], [FRONT + 0.66, -0.8, 'curl']];
 export const KEEPER = { angle: FRONT + 0.132, radius: 19.3, floor: 44.1, tall: 4.2 };
 const DESK = 0.476 * KEEPER.tall; // the hands of the woman rest on it
-/** What the woman does: she looks after the paper, then at the sheet, then she lifts her hands: no idea */
+/** What the woman does: she looks after the paper, then at the sheet, then hands and shoulders go up: no idea. The shoulders sink again, the hands stay open */
 export function keeperPose(t, p) {
   const shrug = s2(lin(p.both - 0.2, p.both + 0.1, t));
+  const shoulders = s2(lin(p.both - 0.16, p.both + 0.12, t)) * (1 - 0.85 * s2(lin(p.both + 0.36, p.both + 0.72, t)));
   const looks = s2(lin(p.how - 0.35, p.how + 0.05, t));
-  return { right: { shrug }, left: { shrug }, turn: mix(0.35 * Math.sin(1.3 * t), -0.62, looks), nod: mix(0.5, -0.1, looks) };
+  const high = [0, -16 * shoulders];
+  return { right: { shrug }, left: { shrug }, shoulders, lift: [high, high], turn: mix(0.35 * Math.sin(1.3 * t), -0.62, looks), nod: mix(0.5, -0.1, looks) };
 }
 /** The light on her, as clerk() takes it */
 export const DAYLIGHT = { sun: [0.75, -0.6], shine: 0.85, shade: 0.75, bright: [0.25, 0.95] };

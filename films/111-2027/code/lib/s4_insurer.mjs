@@ -213,7 +213,7 @@ export const stoneCloses = {
     const calm = smooth(0.12, 0.7, u);
     const [then, now] = [keeperPose(t, old), herPose(t, p)];
     const both = { shrug: then.right.shrug * (1 - calm), fold: calm };
-    const pose = { right: both, left: both, turn: mix(then.turn, now.turn, calm), nod: mix(then.nod, now.nod, calm), sinks: now.sinks * calm };
+    const pose = { right: both, left: both, shoulders: then.shoulders * (1 - calm), lift: then.lift.map((hand) => hand.map((value) => value * (1 - calm))), turn: mix(then.turn, now.turn, calm), nod: mix(then.nod, now.nod, calm), sinks: now.sinks * calm };
     const light = (lamp) => ({ sun: DAYLIGHT.sun.map((one, i) => mix(one, lamp.sun[i], night)), shine: mix(DAYLIGHT.shine, lamp.shine, night), shade: mix(DAYLIGHT.shade, lamp.shade, night), bright: DAYLIGHT.bright.map((one, i) => mix(one, lamp.bright[i], night)) });
     const open = [620 * (1 - smooth(0.1, 0.72, u)), 520 * (1 - smooth(0.24, 0.84, u)), 760 * (1 - smooth(0.16, 0.76, u))]; // px that the blocks still have to go
     const all = [-40, W + 40, -40];
