@@ -10,10 +10,10 @@ import { COVER, folder, laid, STUFFED } from './s4_folder.mjs';
 
 const LINE = 748;
 export const VIEW = eye({ at: [0, 0, 0], f: 1500, cx: W / 2, cy: LINE, near: 1 });
-/** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance */
-const QUEUE = [[1236, 420, 880], [492, 380, 580], [214, 176, 390], [664, 118, 286], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1652, 160, 134], [1822, 268, 114]];
+/** The queue in the sky, the nearest first: [x, y, span in px]. It winds up into the distance. Through the hole of the wall (4.17) one sees x 460 to 600 of it, and there only the second one may hang */
+const QUEUE = [[1236, 420, 880], [492, 380, 580], [284, 174, 332], [676, 118, 270], [962, 208, 226], [1196, 104, 188], [1440, 92, 158], [1640, 158, 134], [1780, 250, 114]];
 /** Those who wait, in the order of the ages. You are the last */
-const ROW = [['fur', 176], ['ship', 470], ['rain', 758], ['harvest', 1054], ['call', 1352], ['you', 1688]];
+const ROW = [['fur', 202], ['ship', 486], ['rain', 766], ['harvest', 1056], ['call', 1352], ['you', 1688]];
 const SEAT = { y: 1022, h: 444 };
 
 export function queuePlan(s) {
@@ -60,8 +60,33 @@ function sitter(ctx, who, x, y, up, turn) {
   ctx.drawImage(still, x - wide / 2, y - high + 10, wide, high);
 }
 
+/** While they wait the camera comes closer, slowly: towards the engine of the nearest plane (its middle and its radius in px), through which it leaves in the end (4.17). far = how much larger the evening becomes, near = those who sit in front of it */
+export const CLOSER = { engine: [1061.5, 541.5], radius: 34.2, far: 1.055, near: 1.075 };
+const comeCloser = (t, p) => glide(t, [[p.now + 0.6, 0], [p.out + 0.2, 1]]);
+function scaledTo(ctx, [x, y], size) {
+  ctx.translate(x, y);
+  ctx.scale(size, size);
+  ctx.translate(-x, -y);
+}
 /** The evening with the planes. o = px it still lies to the right, only = numbers of the planes that are drawn (null = all nine), people = with those who wait */
 function queue(ctx, t, o, p, { only = null, people = true } = {}) {
+  const share = comeCloser(t, p);
+  ctx.save();
+  scaledTo(ctx, CLOSER.engine, mix(1, CLOSER.far, share));
+  evening(ctx, t, o, p, only);
+  ctx.restore();
+  if (!people) return;
+  const sunk = 100 * s2(lin(p.out - 0.35, p.out + 0.6, t)); // while we fly up to the planes they stay behind below us
+  ctx.save();
+  scaledTo(ctx, CLOSER.engine, mix(1, CLOSER.near, share));
+  ROW.forEach(([who, x], i) => {
+    const up = s2(lin(p.waiting + 0.05 + 0.13 * i, p.waiting + 0.5 + 0.13 * i, t));
+    const turn = who === 'you' ? glide(t, [[p.us + 0.25, 0], [p.us + 0.6, -0.75], [p.us + 1.3, -0.7]]) : 0;
+    if (x + o < W + 260) sitter(ctx, who, x + o, SEAT.y + sunk, up, turn);
+  });
+  ctx.restore();
+}
+function evening(ctx, t, o, p, only) {
   airOf(ctx, ['#0c1348', '#3b3692', '#f0a078'], 800);
   const far = 0.16 * o;
   const random = prng(31);
@@ -75,12 +100,6 @@ function queue(ctx, t, o, p, { only = null, people = true } = {}) {
     const start = p.first + 0.16 * (QUEUE.length - 1 - i); // their lights go on one after the other, the nearest last
     landingLights(ctx, VIEW, where, s2(lin(start, start + 0.22, t)) * (0.92 + 0.08 * Math.sin(7 * t + 3 * i)));
   }
-  const sunk = 100 * s2(lin(p.out - 0.35, p.out + 0.6, t)); // while we fly up to the planes they stay behind below us
-  if (people) ROW.forEach(([who, x], i) => {
-    const up = s2(lin(p.waiting + 0.05 + 0.13 * i, p.waiting + 0.5 + 0.13 * i, t));
-    const turn = who === 'you' ? glide(t, [[p.us + 0.25, 0], [p.us + 0.6, -0.75], [p.us + 1.3, -0.7]]) : 0;
-    if (x + o < W + 260) sitter(ctx, who, x + o, SEAT.y + sunk, up, turn);
-  });
 }
 
 /** 4.14 to 4.16 */

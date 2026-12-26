@@ -8,7 +8,7 @@ import { chance, neededSign, outlineAt, STANDS, wallDiscInto } from './needed.mj
 import { timesOf } from './passage.mjs';
 import { hoop } from './ring.mjs';
 import { longShadow } from './s3_teile.mjs';
-import { eveningThatWaits } from './s4_queue.mjs';
+import { CLOSER, eveningThatWaits } from './s4_queue.mjs';
 
 export const GROUND = 905;
 export const HOLE = { x: 620, y: GROUND, h: 720 };
@@ -24,7 +24,7 @@ const rowY = (row) => GROUND - R - row * STEP.y;
 const placeX = (row, i) => HOLE.x - 180 + (row % 2 ? STEP.x / 2 : 0) + i * STEP.x - (FEEDS.includes(row) && i >= FIRST_RIGHT ? 26 : 0);
 const ROLL = 0.42;
 /** The engine of the nearest plane, and where it ends up in the wall */
-const ENGINE = { from: [1061.5, 541.5], to: [placeX(2, 10), rowY(2)], zoom: 47 / 34.2 };
+const ENGINE = { from: CLOSER.engine, to: [placeX(2, 10), rowY(2)], zoom: R / (CLOSER.radius * CLOSER.far) };
 
 export function holePlan(s) {
   const [open, take, somebody, say] = [s.w('open'), s.w('take it'), s.w('Somebody'), s.w('say yes')];

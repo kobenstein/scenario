@@ -84,22 +84,35 @@ const toes = (i, side) => side * (folded(i) ? 34 : 9);
 const rollOf = (i, side) => (angleOf(i) * 180) / Math.PI - 90 + toes(i, side);
 const LIGHT = { l: 0.9, r: 0.05, top: 0.9, under: 0, shade: 0.85 };
 
+/** What belongs to a hand that lies on the table, a times visible: its shadow on the wood, and the golden link in its cuff. x, y, size, o as in hand() */
+function handShadow(c, x, y, size, o, a = 1) {
+  c.save();
+  c.globalAlpha *= 0.55 * a;
+  form(c, handPath(x + 9 * AWAY[0], y + 9 * AWAY[1], size, o), DARK);
+  c.restore();
+}
+function cuffLink(c, x, y, size, { elbow, side }, a = 1) {
+  const long = Math.hypot(elbow[0] - x, elbow[1] - y);
+  const [dx, dy, out] = [(elbow[0] - x) / long, (elbow[1] - y) / long, side === 'right' ? 10 : -10];
+  c.save();
+  c.globalAlpha *= a;
+  c.translate(x, y);
+  c.scale(size / HAND.size, size / HAND.size);
+  form(c, circlePts(49 * dx + out * dy, 49 * dy - out * dx, 3.4, 12), P.g2, sh(49 * dx + 4, 49 * dy + 4, 49 * dx - 2, 49 * dy - 2, P.g4, 0.8));
+  c.restore();
+}
 /** A hand on the table with its white cuff, 200 px, its palm in the middle of the picture. It is painted upright, the light stays where it is */
 const handPicture = (i, side) => art(`boss hand ${i} ${side}`, 200, 200, (c) => {
   const { skin, shirt, right, left } = BOSSES[i];
   const { palm, elbow } = armAt(i, side);
   const [from, to] = [atSeat(i, palm), atSeat(i, elbow)];
   const o = { pose: POSE[side < 0 ? right : left], side: side < 0 ? 'right' : 'left', yaw: 180, pitch: -8, roll: rollOf(i, side), look: { coat: shirt, skin }, sleeve: 30, elbow: [100 + to[0] - from[0], 100 + to[1] - from[1]], ...LIGHT };
-  c.save();
-  c.globalAlpha = 0.55;
-  form(c, handPath(100 + 9 * AWAY[0], 100 + 9 * AWAY[1], HAND.size, o), DARK);
-  c.restore();
+  handShadow(c, 100, 100, HAND.size, o);
   c.beginPath();
   c.arc(100, 100, 80, 0, 2 * Math.PI); // only the cuff of the shirt, not its whole sleeve: the arm may be drawn back
   c.clip();
   hand(c, 100, 100, HAND.size, o);
-  const [dx, dy] = [(to[0] - from[0]) / Math.hypot(to[0] - from[0], to[1] - from[1]), (to[1] - from[1]) / Math.hypot(to[0] - from[0], to[1] - from[1])];
-  form(c, circlePts(100 + 49 * dx - side * 10 * dy, 100 + 49 * dy + side * 10 * dx, 3.4, 12), P.g2, sh(100 + 49 * dx + 4, 100 + 49 * dy + 4, 100 + 49 * dx - 2, 100 + 49 * dy - 2, P.g4, 0.8)); // the cuff link
+  cuffLink(c, 100, 100, HAND.size, o);
 }, 1.7);
 
 /** One half of a sleeve on the screen: round at a, cut straight at b (if cut). Its long edge towards the sun shines, the other one lies in the shade */
@@ -126,7 +139,8 @@ function sleeve(c, i, points, radii) {
   tube(c, list[0], list[1], radii[0], radii[1], coat, false);
   tube(c, list[1], list[2], radii[1], radii[2], coat, true);
 }
-const sleeveOf = (c, i, side, back) => { const { elbow, cuff } = armAt(i, side, back); sleeve(c, i, [SHOULDER(side), elbow, cuff], [32, 28, 20]); };
+const SLEEVE = [32, 28, 20]; // half its width at the shoulder, the elbow and the cuff
+const sleeveOf = (c, i, side, back) => { const { elbow, cuff } = armAt(i, side, back); sleeve(c, i, [SHOULDER(side), elbow, cuff], SLEEVE); };
 /** Both sleeves at rest as one picture, 460 px */
 const sleevesPicture = (i) => art(`boss sleeves ${i}`, 460, 460, (c) => {
   const [x, y] = atSeat(i, [0, -30]);
@@ -246,9 +260,12 @@ export function boss(ctx, i, { out = 0, back = 0, look = 0, nod = 0, turn = 0, w
 // ── a raised arm ──
 const UP = { size: 176, x: 10, y: 172 };
 const RAISED = { yaw: 180, pitch: 38 };
+/** 0 = the arm still lies just as it rested on the table, 1 = it has left it: elbow, sleeve and cuff have the shape of an arm that goes up */
+const leftAt = (share) => s2(clamp(share / 0.4));
 /** The arm that goes up from seat i. q 0 = it still lies on the table, 1 = up, the hand is then close to us. sway in px */
 function raisedParts(i, q, sway = 0) {
   const share = clamp(q, 0, 1.2);
+  const left = leftAt(share);
   const size = HAND.size + (UP.size - HAND.size) * share;
   const rest = palmAt(i, -1);
   const palm = [rest[0] + (-UP.x - rest[0]) * share + sway, rest[1] + (UP.y - rest[1]) * share];
@@ -256,22 +273,23 @@ function raisedParts(i, q, sway = 0) {
   const { skin, shirt, right } = BOSSES[i];
   const open = s2(clamp(q * 1.6));
   const pose = Object.fromEntries(Object.entries(POSE.open).map(([name, to]) => [name, Array.isArray(to) && Array.isArray(POSE[right][name]) && to.every(Number.isFinite) ? to.map((value, n) => POSE[right][name][n] + (value - POSE[right][name][n]) * open) : to]));
-  const o = { pose, side: 'right', yaw: RAISED.yaw, pitch: -8 + (RAISED.pitch + 8) * share, roll: rollOf(i, -1) + 6 * share, look: { coat: shirt, skin }, sleeve: 34, elbow: atSeat(i, [-60, -70]), ...LIGHT };
-  return { x, y, size, o, share };
+  const o = { pose, side: 'right', yaw: RAISED.yaw, pitch: -8 + (RAISED.pitch + 8) * share, roll: rollOf(i, -1) + 6 * share, look: { coat: shirt, skin }, sleeve: 30 + 4 * left, elbow: atSeat(i, between(armAt(i, -1).elbow, [-60, -70], left)), ...LIGHT };
+  return { x, y, size, o, share, left };
 }
 const wristOf = ({ x, y, size, o }) => handAt(x, y, size, o).wrist;
 /** Places back from the screen to the seat, for the sleeve */
 const toSeat = (i, [px, py]) => { const [cos, sin] = [Math.cos(angleOf(i)), Math.sin(angleOf(i))]; const [dx, dy] = [px - MIDDLE[0], py - MIDDLE[1]]; return [-dx * sin + dy * cos, RING.out - dx * cos - dy * sin]; };
 /** The sleeve of that arm: shoulder, elbow and cuff in the places of the seat, and half its width at each of them */
 function raisedSleeve(i, parts) {
-  const { size, share } = parts;
+  const { size, share, left } = parts;
   const [wx, wy] = toSeat(i, wristOf(parts));
   const shoulder = [-64, -124];
   const long = Math.hypot(wx - shoulder[0], wy - shoulder[1]);
   const back = 0.32 * size;
   const cuff = [wx + ((shoulder[0] - wx) / long) * back, wy + ((shoulder[1] - wy) / long) * back];
   const elbow = [(cuff[0] + shoulder[0]) / 2 - 22 * (1 - 0.7 * share), (cuff[1] + shoulder[1]) / 2 - 12 * (1 - share)];
-  return { points: [shoulder, elbow, cuff], radii: [34, 31 + 9 * share, 20 + 22 * share] };
+  const rests = armAt(i, -1);
+  return { points: [[SHOULDER(-1), shoulder], [rests.elbow, elbow], [rests.cuff, cuff]].map(([lying, up]) => between(lying, up, left)), radii: between(SLEEVE, [34, 31 + 9 * share, 20 + 22 * share], left) };
 }
 /** Everything about the arm that is up at seat i, on the screen: the middle and the size of the hand, how it is turned, the three points of the sleeve */
 export function raisedGeometry(i) {
@@ -279,13 +297,27 @@ export function raisedGeometry(i) {
   const { points, radii } = raisedSleeve(i, parts);
   return { palm: [parts.x, parts.y], size: parts.size, how: parts.o, sleeve: points.map((point) => atSeat(i, point)), radii };
 }
-export function raisedArm(ctx, i, q, { sway = 0, still = false } = {}) {
+/** The arm that is up or on its way. out, turn, beat = as in boss(): as long as the arm still lies on the table it does what the body does */
+export function raisedArm(ctx, i, q, { sway = 0, still = false, out = 0, turn = 0, beat = 0 } = {}) {
   const draw = (c, parts) => {
-    hand(c, parts.x, parts.y, parts.size, parts.o);
+    const { x, y, size, o, left } = parts;
+    if (left < 1) handShadow(c, x, y, size, o, 1 - left);
+    hand(c, x, y, size, o);
+    if (left < 1) cuffLink(c, x, y, size, o, 1 - left);
     const { points, radii } = raisedSleeve(i, parts);
     sleeve(c, i, points, radii);
   };
-  if (!still) return draw(ctx, raisedParts(i, q, sway));
+  if (!still) {
+    const parts = raisedParts(i, q, sway);
+    const lies = 1 - parts.left;
+    const how = { ...parts.o, roll: parts.o.roll + (lies * (0.05 * beat - turn) * 180) / Math.PI };
+    const [dx, dy] = [atSeat(i, [0, -out]), atSeat(i, [0, 0])].reduce(([ax, ay], [bx, by]) => [ax - bx, ay - by]);
+    ctx.save();
+    ctx.translate(lies * dx, lies * dy);
+    draw(ctx, { ...parts, o: how });
+    ctx.restore();
+    return;
+  }
   const picture = art(`boss arm up ${i}`, 640, 640, (c) => {
     const [x, y] = atSeat(i, [0, 40]);
     c.translate(320 - x, 320 - y);
@@ -317,8 +349,8 @@ export function raisedShadow(ctx, i, q) {
 }
 
 // ── the room ──
-/** So many px the carpet reaches further than the picture on every side: enough for a camera that has turned by 0.36 */
-const MORE = [160, 340];
+/** So many px the carpet reaches further than the picture on every side: enough for a camera that has turned by 0.6 */
+const MORE = [180, 490];
 /** Dark carpet with a paler border round the table, warm where the sun falls in */
 const carpet = () => art('carpet of the boardroom', W + 2 * MORE[0], H + 2 * MORE[1], (c) => {
   c.drawImage(plate(W + 2 * MORE[0], H + 2 * MORE[1], (x, y) => {

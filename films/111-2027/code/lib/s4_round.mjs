@@ -65,26 +65,27 @@ export function onTheTable(ctx, t, p) {
   for (const i of seated(t, p)) thingOf(ctx, i, outAt(t, p, i));
   const arms = armsUp(t, p);
   if (!arms.length) return;
-  const shade = snapshot('shadows on the round table', (c) => { for (const { i, q } of arms) raisedShadow(c, i, q); });
-  ctx.save();
-  ctx.globalAlpha *= 0.55;
-  ctx.drawImage(shade, 0, 0, W, H);
-  ctx.restore();
+  const SMALLER = 0.8; // so the page also holds what a turned camera sees beyond the edge of the picture
+  const shade = snapshot('shadows on the round table', (c) => through(c, { near: SMALLER }, () => { for (const { i, q } of arms) raisedShadow(c, i, q); }));
+  through(ctx, { near: 1 / SMALLER }, () => {
+    ctx.globalAlpha *= 0.55;
+    ctx.drawImage(shade, 0, 0, W, H);
+  });
 }
 /** Everybody round the table. one = false: the single arm at the end is drawn by somebody else */
 export function bosses(ctx, t, p, { one = true } = {}) {
   const seats = seated(t, p);
   const arms = armsUp(t, p);
+  // what everybody does all the time: he breathes, sways a little, and every fifth drums with his fingers
+  const alive = (i) => { const { phase } = PERSONAL[i]; return { out: outAt(t, p, i) + 2.2 * Math.sin(1.1 * t + phase), turn: 0.025 * Math.sin(0.7 * t + phase), beat: i % 5 === 1 ? Math.max(0, Math.sin(19 * t + phase)) * s2(lin(0.1, 0.3, Math.sin(0.9 * t + phase))) : 0 }; };
   for (const i of seats) {
-    const { phase } = PERSONAL[i];
-    const drums = i % 5 === 1 ? Math.max(0, Math.sin(19 * t + phase)) * (Math.sin(0.9 * t + phase) > 0.1) : 0;
-    boss(ctx, i, { out: outAt(t, p, i) + 2.2 * Math.sin(1.1 * t + phase), back: drawnBack(t, p, i), look: lookAtOthers(t, p, i), nod: 0.5 * Math.sin(0.8 * t + 2 * phase), turn: 0.025 * Math.sin(0.7 * t + phase), beat: drums, without: arms.some((arm) => arm.i === i) ? -1 : 0 });
+    boss(ctx, i, { ...alive(i), back: drawnBack(t, p, i), look: lookAtOthers(t, p, i), nod: 0.5 * Math.sin(0.8 * t + 2 * PERSONAL[i].phase), without: arms.some((arm) => arm.i === i) ? -1 : 0 });
   }
   for (const { i, q } of arms) {
     if (i === ONE && !one) continue;
     const goes = i === ONE ? p.get - 0.1 : p.hands + 0.082 * EIGHT.indexOf(i);
     const still = Math.abs(q - 1) < 0.004 && t > goes + 0.5;
-    raisedArm(ctx, i, q, { still, sway: 2.5 * Math.sin(1.7 * t + i) * s2(lin(goes + 0.4, goes + 1, t)) });
+    raisedArm(ctx, i, q, { ...alive(i), still, sway: 2.5 * Math.sin(1.7 * t + i) * s2(lin(goes + 0.4, goes + 1, t)) });
   }
 }
 
@@ -127,7 +128,7 @@ export function roundPicture(ctx, t, p, { turn = 0, one = true } = {}) {
   tableShadow(ctx);
   layTable(ctx);
   onTheTable(ctx, t, p);
-  seen(ctx, { turn: -turn }, () => writing(ctx, t, p));
+  through(ctx, { turn: -turn }, () => writing(ctx, t, p));
   bosses(ctx, t, p, { one });
   sunStripes(ctx, t);
 }
@@ -135,10 +136,10 @@ const TOP = 2 * RING.out + 20;
 const layTable = (ctx) => ctx.drawImage(tableTop(), MIDDLE[0] - TOP / 2, MIDDLE[1] - TOP / 2, TOP, TOP);
 /** Two slow movements of the camera: down to the table while they come, and a breath up when the arms come towards us */
 export const nearness = (t, p) => glide(t, [[p.start + 0.12, 1], [p.question[0][0].t - 0.2, 1.035], [p.eight - 0.1, 1.05], [p.up + 0.1, 1.005], [p.all[1][0].t, 1.03], [p.one, 1.045], [p.out + 0.6, 1.02]]);
-/** And the swing of the fallen link goes on in it: the whole room turns, slower and slower, and stands still when the arms go up. In radians, never more than the carpet reaches */
-const turning = (t, p) => glide(t, [[p.start - 0.9, -0.36], [p.start + 1.4, -0.235], [p.hands + 0.1, 0]]);
-/** What draw() paints, seen by a camera that is so near and has turned so far round the middle of the table */
-function seen(ctx, { near = 1, turn = 0 }, draw) {
+/** And the swing of the fallen link goes on in it: the whole room turns, slower and slower, and stands still when the one arm is up. In radians, never more than the carpet reaches */
+const turning = (t, p) => glide(t, [[p.start - 0.9, -0.6], [p.start + 1.4, -0.455], [p.hands, -0.155], [p.one + 0.35, 0]]);
+/** What draw() paints, through a camera that is so near and has turned so far round the middle of the table */
+function through(ctx, { near = 1, turn = 0 }, draw) {
   ctx.save();
   ctx.translate(...MIDDLE);
   ctx.rotate(turn);
@@ -150,7 +151,7 @@ function seen(ctx, { near = 1, turn = 0 }, draw) {
 export function roundTable(ctx, t, s) {
   const p = roundPlan(s);
   const turn = turning(t, p);
-  seen(ctx, { near: nearness(t, p), turn }, () => roundPicture(ctx, t, p, { turn }));
+  through(ctx, { near: nearness(t, p), turn }, () => roundPicture(ctx, t, p, { turn }));
 }
 
 // ── the link becomes the table ──
@@ -214,11 +215,11 @@ export const linkIsTable = {
     const [near, turn] = [nearness(t, p), turning(t, p)];
     ctx.save();
     ctx.translate(0, seam);
-    seen(ctx, { near, turn }, () => layCarpet(ctx));
+    through(ctx, { near, turn }, () => layCarpet(ctx));
     ctx.restore();
     if (seam > 0) ctx.drawImage(page, 0, seam - 1080, W, H);
     form(ctx, (c) => c.rect(-20, seam, W + 40, 340), null, sh(0, seam - 2, 0, seam + 320, '#17144f', strong * (1 - smooth(0.5, 0.96, u)), 1.6));
-    pool(ctx, (0.75 + 0.25 * Math.sin(0.5 * t)) * smooth(0.6, 1, u));
+    through(ctx, { near, turn }, () => pool(ctx, (0.75 + 0.25 * Math.sin(0.5 * t)) * smooth(0.6, 1, u)));
     const at = (metres) => { const [x, z] = wayAt(link.m - metres * Math.cos(link.tilt)); return see([x, link.high + metres * Math.sin(link.tilt), z]); };
     const [[x0, y0, k], [x1, y1], [x2, y2]] = [at(0), at(-12), at(12)];
     const angle = Math.atan2(y2 - y1, x2 - x1);
@@ -269,7 +270,7 @@ export const linkIsTable = {
       goldenHoop(ctx, x, y, ((RING.out + RING.in) / 2) * now, ((RING.out + RING.in) / 2) * now * open, ((RING.out - RING.in) / 2) * now, tilt);
       ctx.restore();
     }
-    seen(ctx, { near, turn }, () => {
+    through(ctx, { near, turn }, () => {
       onTheTable(ctx, t, p);
       bosses(ctx, t, p);
       sunStripes(ctx, t, smooth(0.6, 1, u));
