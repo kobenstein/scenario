@@ -1,6 +1,6 @@
 // The airfield at night, just after rain: the place of 5.09 to 5.16. Sky, wet concrete that mirrors every light, the two rows of lamps, and the switch of the FDA beside them.
 // Metres, y up, z away from us. The runway lies along z, left the cyan row, right the golden one. The switch stands at [0, 0] and looks at the runway.
-import { circlePts, clamp, form, H, halo, lin, mix, mixHex, orb, P, prng, rgba, sh, trace, W } from '../../../../bausatz/index.mjs';
+import { circlePts, clamp, form, H, halo, lin, mix, mixHex, orb, P, prng, rgba, sh, spline, trace, W } from '../../../../bausatz/index.mjs';
 import { eye } from './eye.mjs';
 import { CYAN, GOLD } from './runway.mjs';
 import { night } from './s2_outside.mjs';
@@ -133,6 +133,26 @@ export function lampRows(ctx, see, { cyan = () => 0, gold = () => 0, paint = 1, 
     }
   }
   for (const [, draw] of waiting) draw(ctx);
+}
+
+/** Woods or hills far behind everything, always as far away from the camera, and in front of them dark ground, so that lamps and towers stand on something. rows = [[metres away, lowest top, how much more the highest, how many tops], …], the farthest first */
+export function farWood(ctx, see, rows, { tones = ['#4a3d8e', '#272a72'], ground = 0.92, deep = 210 } = {}) {
+  const { at, yaw } = see;
+  const there = (far, aside, up) => see([at[0] + far * Math.sin(yaw) + aside * Math.cos(yaw), up, at[2] + far * Math.cos(yaw) - aside * Math.sin(yaw)]);
+  const line = there(1e6, 0, at[1])[1];
+  if (line > H + 60) return;
+  for (const [n, [far, low, more, count = 150]] of rows.entries()) {
+    const tops = once(`far wood ${far} ${low} ${more}`, () => {
+      const random = prng(5161 + 7 * n);
+      return Array.from({ length: count }, (_, i) => [(i / (count - 1) - 0.5) * 2.1 * far, low + more * random() * (0.55 + 0.45 * Math.sin((i * 46) / count + far))]);
+    }).map(([aside, up]) => there(far, aside, up).slice(0, 2));
+    const foot = Math.max(line + 2, there(far, 0, 0)[1]);
+    form(ctx, [...spline(tops, 2), [W + 900, foot], [-900, foot]], tones[n], sh(0, foot, 0, foot - 40, mixHex(tones[n], '#8a5fa6', 0.3), 0.6));
+  }
+  const g = ctx.createLinearGradient(0, line + 1, 0, line + deep);
+  for (const [share, a] of [[0, 1], [0.35, 0.65], [1, 0]]) g.addColorStop(share, rgba('#1f216c', ground * a));
+  ctx.fillStyle = g;
+  ctx.fillRect(-60, line + 1, W + 120, deep);
 }
 
 /** Draws something once more upside down in the wet ground: line = the height on the screen where it touches the ground, a = how clearly the ground mirrors it */
