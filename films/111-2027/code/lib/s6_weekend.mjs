@@ -254,8 +254,12 @@ function machineOutside(ctx, t, p, [x, y, r]) {
 /** Letters painted on the wall, in px of the set. They are there from their word on */
 function onTheWall(ctx, t, cam, p) {
   const place = (x, y) => (s, v) => cam.on(DEEP.wall, [x + s, y - v]).slice(0, 2);
-  const line = (text, x, y, from, style, step = 0.035, until = Infinity) => {
-    if (t > from - 0.08 && t < until + 0.7) typeOn(ctx, place(x, y), text, { color: '#f8f0dc', rise: 0.26, ...style, there: (i) => s2(lin(from - 0.08 + step * i, from + 0.18 + step * i, t)) * (1 - s2(lin(until + 0.02 * i, until + 0.2 + 0.02 * i, t))) });
+  const STAYS = p.end + 60; // a line without an end stays longer than the picture
+  const line = (text, x, y, from, style, step = 0.035, until = STAYS) => {
+    if (t < from - 0.08 || t > until + 0.7) return;
+    const comes = (i) => s2(lin(from - 0.08 + step * i, from + 0.18 + step * i, t));
+    const goes = (i) => s2(lin(until + 0.02 * i, until + 0.2 + 0.02 * i, t));
+    typeOn(ctx, place(x, y), text, { color: '#f8f0dc', rise: 0.26, ...style, there: (i) => comes(i) * (1 - goes(i)) });
   };
   // his name goes letter by letter when the camera leaves for the toy kitchen, before the edge of the picture cuts it
   line('JACK CLARK', -812, 10, p.name, { size: 306, align: 'left' }, 0.028, p.spent - 0.42);
