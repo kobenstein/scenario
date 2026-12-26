@@ -2,11 +2,12 @@
 // The camera draws back from the window, then it rides up with the steel to the last storey, where the crane sets the cab of the tower down (s5_crown.mjs).
 // The hours run with it: it is still dark, then it gets light, noon, late sun.
 // Metres: x to the right, 0 = the corner of the old clinic · y up from the ground · z away from us, 0 = both fronts.
-import { clamp, form, glide, H, halo, limb, mix, P, prng, rgba, sh, type, W } from '../../../../bausatz/index.mjs';
+import { clamp, form, glide, H, halo, limb, lin, mix, P, prng, rgba, sh, type, W } from '../../../../bausatz/index.mjs';
 import { smooth } from './passage.mjs';
 import { hours, land, lens, lying, panel, piece, pieces, sky } from './s5_land.mjs';
 import { mate } from './s5_steam.mjs';
 import { beam, beams, crane } from './s5_steel.mjs';
+import { cruise } from './s5_teile.mjs';
 
 /** The floor of the room in which he lies, and the height of our eye */
 export const FLOOR = 16;
@@ -32,7 +33,7 @@ export function nextPlan(s) {
     f: s.r('5.37'), what: w('what if', '5.37'), somethings: w('something\'s', '5.37'), waiting: w('waiting', '5.37'), you: w('you', '5.37'), too: w('too', '5.37'), cut: s.r('S.01') - 1.4,
   };
   const leaves = p.end - 0.27;
-  return { ...p, goes: p.him + 0.3, up2: p.stories + 0.42, lands: p.tower - 0.08, leaves, above: leaves + 1.72, falls: p.ground - 0.04, there: p.ground + 2.3 };
+  return { ...p, goes: p.him + 0.3, up2: p.stories + 0.92, lands: p.tower - 0.08, leaves, above: leaves + 1.72, falls: p.ground - 0.04, there: p.ground + 2.3 };
 }
 /** The knock when the cab lands, in px: the whole picture gives a little */
 const knock = (t, p) => { const after = t - p.lands; return after <= 0 || after > 1.2 ? 0 : 8 * Math.exp(-7.5 * after) * Math.sin(34 * after); };
@@ -53,14 +54,14 @@ export function nextEye(t, p) {
   const far = p.goes + 1.36;
   const deep = Math.exp(glide(t, [[p.start, Math.log(2.55)], [p.start + 1, Math.log(2.62)], [p.next - 0.15, Math.log(3.41)], [p.goes, Math.log(3.5)], [far, Math.log(62)], [p.up - 0.1, Math.log(64.5)], [p.up2, Math.log(82)], [p.leaves, Math.log(83.5)]]));
   const x = glide(t, [[p.start, 0.446], [p.start + 1, 0.46], [p.next - 0.15, 0.73], [p.next + 1, 0.73]]) + 13.27 * clamp((deep - 3.5) / 58.5) - glide(t, [[p.building + 0.35, 0], [p.up2, 11.1]]);
-  const y = EYE + glide(t, [[p.building + 0.58, 0], [p.up + 0.15, 9.5], [p.count, 32], [p.stories - 0.1, 76], [p.up2, 86.65]]);
-  const cy = glide(t, [[p.start, 435], [p.start + 1, 442], [p.next - 0.15, 560], [p.goes, 562], [far, 600], [p.up, 640], [p.up2, 770], [p.leaves, 772], [p.above, 815]]) + knock(t, p);
+  const y = EYE + 86.65 * cruise(lin(p.building + 0.36, p.up2, t), 0.2, 0.35);
+  const cy = glide(t, [[p.start, 435], [p.start + 1, 442], [p.next - 0.15, 560], [p.goes, 562], [far, 604], [p.up, 670], [p.up2, 770], [p.leaves, 772], [p.above, 815]]) + knock(t, p);
   const back = glide(t, [[p.leaves, 0], [p.above, 1]]);
   const over = roundYou(t, p, Math.max(tip, 1.1));
   return lens({ at: [x, y, -deep].map((value, axis) => mix(value, over[axis], back)), tip, cy });
 }
-/** How many storeys stand, 4 … 26. Between two whole numbers one is just being built */
-export const storeysAt = (t, p) => glide(t, [[p.goes + 0.4, 4], [p.hospitals, 6.1], [p.fresh, 7.9], [p.up, 11.5], [p.count, 16.6], [p.stories - 0.04, ALL]]);
+/** How many storeys stand, 4 … 26. Between two whole numbers one is just being built. From "up" on they grow at an even pace, a little faster than the camera rides up */
+export const storeysAt = (t, p) => glide(t, [[p.goes + 0.4, 4], [p.hospitals, 6.1], [p.fresh, 7.8], [p.up, 10.6], [p.count, 16.6], [p.count + 0.5, 21.4], [p.stories - 0.1, 25.2], [p.stories + 0.02, ALL]]);
 /** The light of the hour: night 1 → 0 (before the sun rises), evening 0 → 1, dusk = both, morning = the sun stands low on the right, late = low on the left */
 export function hourAt(t, p) {
   const [night, evening] = [1 - smooth(p.c + 0.3, p.building + 0.7, t), smooth(p.count + 0.15, p.tower - 0.05, t)];

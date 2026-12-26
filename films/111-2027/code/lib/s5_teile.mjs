@@ -25,8 +25,15 @@ export function deepen(ctx, share) {
   ctx.drawImage(ctx.canvas, 0, 0);
   ctx.restore();
 }
-/** A way at an even pace, 0..1: soft for a quarter of the time at both ends. It is never faster than 4/3 of its mean, so a long zoom stays under 12 % a frame, more would look like a cut */
-export const cruise = (x) => { const u = clamp(x); return u < 0.25 ? (8 / 3) * u * u : u > 0.75 ? 1 - (8 / 3) * (1 - u) ** 2 : (4 / 3) * (u - 0.125); };
+/**
+ * A way at an even pace, 0..1: soft for the share a of the time at its start and b at its end. With a quarter at both ends it is never faster than 4/3 of its mean.
+ * So a long zoom stays under 12 % a picture (more looks like a cut), and wheels or storeys that fly by stay under four tenths of their distance a picture (more, and they seem to run backwards)
+ */
+export function cruise(x, a = 0.25, b = a) {
+  const [u, fast] = [clamp(x), 1 / (1 - (a + b) / 2)];
+  if (u < a) return (fast * u * u) / (2 * a);
+  return u > 1 - b ? 1 - (fast * (1 - u) ** 2) / (2 * b) : fast * (u - a / 2);
+}
 /** Moves by `way` and comes back: 0 at both ends of from … to, 1 in the middle */
 export const hump = (t, from, to) => (t <= from || t >= to ? 0 : Math.sin(Math.PI * (t - from) / (to - from)) ** 2);
 

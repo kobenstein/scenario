@@ -8,7 +8,7 @@ import { smooth } from './passage.mjs';
 import { lightOver, ringOfLight } from './s2_light.mjs';
 import { cursorPlan, dashedAmpoule, EMPTY, office, THERE } from './s5_cursor.mjs';
 import { GOLD, VIOLET } from './s5_pipework.mjs';
-import { BRASS, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
+import { BRASS, cruise, letterWheel, once, ringGlow, step } from './s5_teile.mjs';
 
 const TURN = 2 * Math.PI;
 const F = 1500;
@@ -28,12 +28,10 @@ export function valvesPlan(s) {
 }
 
 // ── where the camera is ──
-/** The place of the wall in the middle of the picture: it flies by too far and comes back */
-const along = (t, p) => (t < p.one + 0.06
-  ? glide(t, [[p.start, -47], [p.start + 0.42, -43], [p.start + 0.9, -28.5], [p.find + 0.22, -9], [p.one - 0.12, 5], [p.one + 0.06, 6.6]])
-  : mix(6.6, 0, q4(lin(p.one + 0.06, p.letter + 0.16, t))));
+/** The place of the wall in the middle of the picture: it flies by too far and comes back, at a pace at which one can still count the wheels */
+const along = (t, p) => (t < p.one + 0.06 ? mix(-38, 5.2, cruise(lin(p.start, p.one + 0.06, t), 0.31, 0.19)) : mix(5.2, 0, smooth(p.one + 0.06, p.letter + 0.2, t)));
 export function valvesEye(t, p) {
-  const face = q4(lin(p.one - 0.1, p.letter + 0.22, t)); // it turns towards the wall
+  const face = cruise(lin(p.one - 0.28, p.letter + 0.26, t), 0.35); // it turns towards the wall while it still brakes
   const yaw = mix(1.012, 0, face);
   const slow = lin(p.letter + 0.2, p.end, t);
   const away = mix(15.5, NEAR * 1.045, face) - 0.045 * NEAR * slow;
