@@ -1,8 +1,8 @@
 {
   "film": "AI Insiders: 2027 Will Feel Like 10 Years",
   "konto": "A",
-  "stand": "wartet",
+  "stand": "frei",
   "branch": "claude/project-thread-nqphuj",
   "seit": "2026-12-26",
-  "hinweis": "Übergabe an Konto B vorbereitet, siehe docs/zweites-konto.md. Vorher muss Konto A die Modell-Sperre für den fertigen Bildcode laufen lassen."
+  "hinweis": "Für Konto B. Der Modell-Nachweis für Hook, Station 1 bis 4 und den Bausatz liegt seit 26.12. auf dem Branch. Einstieg: films/111-2027/code/docs/STAND.md dort."
 }
