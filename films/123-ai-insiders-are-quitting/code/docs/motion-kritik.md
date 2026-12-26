@@ -766,3 +766,536 @@ Akzente gegen `timing.json`: Die geprüften Wörter sitzen auf 2 bis 3 Bilder ge
 ### Messung
 
 Nicht abgeschlossen.
+
+## Teil 8, Runde 1
+
+Geprüft: 12:57.4 bis 15:33.1, Zeilen 8.01 bis 8.37, in der Vorschau `/tmp/f123/teil8/s8.mp4`, zuerst ohne Ton, dazu 54 Einzelbilder in 1080p und jeder Übergang als Streifen. Der Clip 8.28 ist Originalmaterial und nur im Hinein und Hinaus bewertet.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 9 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 8 |
+| Übergänge | 8 |
+| Abwechslung | 9 |
+| **Gesamt** | **8** |
+
+Festgelegt, bevor ich die Abgabe gelesen habe.
+
+Die Bilder sind sendefähig, frei ist der Teil erst ohne die sechs Muss-Punkte. Er ist der stärkste der drei Teile: Fast jede Szene hat einen eigenen Ort, ein eigenes Licht und eine eigene Farbwelt, und fast jeder Satz ist ohne Ton zu verstehen. Was fehlt, sind Berührungen: Hebel und Lampe liegen nicht in der Hand, das Seil fasst weder Poller noch Flasche, genau dort, wo es hier ums Ziehen geht. Ist die Muss-Liste erledigt, sehe ich Teil 8 zwischen 8,5 und 9.
+
+### Die fünf schwächsten Szenen
+
+**1. 8.13 und 8.14 Die Taschenlampe · 13:45.6 bis 13:53.0**
+Was stört:
+- Die Lampe schwebt sieben Sekunden lang vor der Faust, meist 25 px, bei 13:52.2 rund 80 px (in 1080p). Sie sitzt auf dem Zielpunkt, der Arm ist dafür zu kurz: Er reicht 351 Einheiten weit, gebraucht werden 358 bis 435.
+
+Stattdessen: Die Lampe steht als Werkstattlampe am Boden neben der Schraube und wirft deren Schatten riesig an die Hallenwand, mit Gewinde und Riss. SOMETHING TO LOOK AT steht in diesem Licht, sie hockt davor, beide Hände auf den Knien. Auf „blank page“ verblasst die Schraube und mit ihr der Schatten: Die Wand ist leer. Das zeigt „nothing to look at“ noch klarer als heute. Kleine Lösung: `tip` aus der Stelle rechnen, die die Hand wirklich erreicht (`scenes/s8.mjs:413`, Figur und Lampe `:418`, `torch8` in `lib/s8_parts.mjs:289`).
+
+**2. 8.15 → 8.16 Vom Glas zu den fünf Hallen · 13:58.14 bis 13:59.49**
+Was stört:
+- Die Idee ist gut, der obere Glaskolben wird die Scheibe hinter dem Tor. Zu sehen ist sie kaum: Die Scheibe blendet als Geist im Glas ein (13:58.30 bis 13:58.53), dann öffnet sich eine weiche Kreisblende mit beiden Bildern übereinander (13:58.73 bis 13:58.97), dann reißt die Kamera in rund acht Bildern von einer Halle auf fünf zurück. `pruefen.py` zählt 13:59.00 als harten Schnitt.
+
+Stattdessen: Der Goldsand oben im Glas ordnet sich im Drehen zu Ringen und wird dabei cyan, bis er die Scheibe ist. Der Glasrand ist der Torbogen, die zwei Säulen sind die Pfosten, so steht es auch in MOTION.md. Erst wenn das Tor steht, weicht die Kamera zurück, 20 bis 25 Bilder lang und ohne Kreisblende. `scenes/s8.mjs:1035–1040`: `ins` ist der Geist, `io` die Kreisblende (`:1038–1039`), `e = q4(…)` der Ruck (`:1036`, besser `s2`).
+
+**3. 8.26 Die Hand auf dem Telefon · 14:41.8 bis 14:43.3**
+Was stört:
+- Um jeden Finger läuft eine gleich breite Cyan-Linie, auch auf der Seite, die vom Bildschirm weg zeigt. Die Hand wirkt ausgeschnitten und aufgeklebt.
+
+Stattdessen: Deine Hand deckt den Bildschirm ganz zu. Sein Licht dringt nur noch zwischen den Fingern heraus und streift dort ihre Innenkanten, außen ist keine Linie. `flat8`, `lib/s8_parts.mjs:414` (`poly(c, o, 9, '#a9f0ff', …)` je Finger).
+
+**4. 8.36 Das Zitat vor Sonnenaufgang · 15:25.3 bis 15:26.6**
+Was stört:
+- „I THINK WE GET“ kommt dunkelindigo auf dunkelviolettem Himmel. Kontrast der ersten Zeile: 1,8 : 1 bei 15:25.4, 2,5 bei 15:26.0, 3,0 erst bei 15:26.4, 4,5 bei 15:27.6. Die ersten vier Wörter hört man, bevor man sie lesen kann.
+
+Stattdessen: Auf „says“ (15:24.4) bricht das erste Licht über den Horizont und läuft als heller Keil über den Himmel, und jedes Wort steht in dem Licht, das gerade angekommen ist. Die Sonne selbst kommt wie jetzt auf „get“. Im Code reicht es, wenn `day` schon auf „I“ (15:25.3) bei 1 ist und nicht erst nach „down“ (`scenes/s8.mjs:812`, Schriftfarbe `:834`).
+
+**5. 8.34 bis 8.36 Das Seil · 15:17.6 bis 15:28.0**
+Was stört:
+- Das Seil besteht aus Stücken: Eines endet als runder Stumpf auf dem Poller über der Wicklung, das nächste beginnt mitten auf dem Holz, und am Flaschenhals liegen zwei Stümpfe nebeneinander statt einer Schlinge. Das steht rund zehn Sekunden in der Bildmitte.
+
+Stattdessen: ein einziges Seil. Es läuft rechts in die oberste Windung, links aus der untersten heraus, und am Flaschenhals liegt eine Schlinge mit Knoten, die beim Rucken mitgeht. `scenes/s8.mjs:825`: `ropeL` endet auf `px(PX + .06, 1.02)`, also über der Wicklung, richtig wäre etwa `px(PX + .16, .94)`. `:828`: Das untere Stück beginnt auf `px(PX - .10, .72)`, richtig etwa `px(PX - .16, .64)`. Die zwei Bögen am Hals (`:827`) nach den Seilen zeichnen.
+
+### Muss
+
+1. **14:33.4 bis 14:34.9 · 8.24, der Wow-Moment:** Ihre Hände greifen ins Leere. Sie enden 25 bis 30 px vor dem Griff, am deutlichsten bei 14:34.5, und der Hebel legt sich von selbst um, genau auf „works on all the companies“. Sie steht zu weit weg: Der Arm reicht 351 Einheiten, gebraucht werden dort 448 bis 524. `scenes/s8.mjs:618`, `Xm = -6.58 - .86 * st`. Nachgerechnet passen −6,14 bei pull 0, −6,41 bei .3, −6,64 bei .5, −7,05 bei .8 und −7,27 bei 1, mit Griffpunkten 250 und 276 statt 268 und 300.
+2. **13:45.6 bis 13:53.0 · 8.13, 8.14:** Taschenlampe schwebt vor der Hand, siehe Szene 1.
+3. **15:25.3 bis 15:26.6 · 8.36:** Zitat anfangs nicht lesbar, siehe Szene 4.
+4. **13:58.14 bis 13:59.49 · 8.15 → 8.16:** Geist, Kreisblende, Ruck, siehe Szene 2.
+5. **15:17.6 bis 15:28.0 · 8.34 bis 8.36:** Seilstümpfe an Poller und Flasche, siehe Szene 5.
+6. **13:17.23 · 8.06 → 8.07 (klein):** Der Schatten unter dem Monatsblatt ist in einem Bild da (x 860 bis 1360, y 810 bis 940), weil Blatt und Schatten bei u > .82 hart eingeschaltet werden, während der Schatten des Übergangs noch steht. `scenes/s8.mjs:916` (`sheet: u > .82 ? 1 : 0`) und `:196`. Den neuen Schatten gegenläufig zu `sa` (u .80 bis .95) aufblenden.
+
+### Kann
+
+- 13:03.9 · 8.02 → 8.03: grobes Korn bei der Fahrt in den Sand.
+- 13:10.6 bis 13:12.0 · 8.05: dunkel, obere Bildhälfte fast leer.
+- 13:16.6 · 8.06 → 8.07: Das Nachtbild sinkt mit gerader Kante weg.
+- 13:21.4 · 8.07: Die Klappe rechts am Leporello steht kurz seltsam.
+- 13:32.4 · 8.10: Der Propeller am letzten Apparat schwebt ohne Welle zwischen Leitwerk und Flügel.
+- 13:40 bis 13:45 · 8.12: Der Kringel (das Meckern) ist oben am Kabinenrand gerade abgeschnitten.
+- 13:46.6 bis 13:49.5 · 8.13: SOMETHING TO LOOK AT stößt oben an den Flugzeugrumpf.
+- 13:53.8 bis 13:54.7 · 8.14: Die vorderste Seite ist unscharf, die Frau steht steif und wird vom Papier abgeschnitten.
+- 13:57.2 · 8.15: Der Glasrand ist oben eckig.
+- Untertitelgrenze y 885: PAUL CHRISTIANO (8.07) reicht bis 893, TOOLS FOR SLOWING DOWN (8.23, um 14:30.9) bis 900. Beide etwas höher setzen.
+- 14:01.5 · 8.16: Das untere Drittel ist leer. 14:05.80 bis 14:06.65: REASON UNKNOWN steht nur 0,85 s frei, dann rollt die erste Scheibe darüber.
+- 14:13.7 bis 14:15.2 · 8.19, 8.20: Der Zettel hat keine Anführungszeichen. Der Absender steht da, und 2.08 ist genauso gelöst, also nur beide zusammen ändern (`scenes/s8.mjs:524`).
+- 14:36.1 bis 14:36.4 · 8.24 → 8.25: Zwei Räder schweben frei neben dem Tor.
+- 14:39.0 · 8.25: Rechts vorn wächst der Schildstock aus dem Haarknoten.
+- 14:41.8 bis 14:43.3 · 8.26: Umrisslinie der Hand, siehe Szene 3.
+- 14:55.7 · 8.28 → 8.29: 0,1 s lang liegt der Clip über den Daumen.
+- 15:09.85 bis 15:10.0 · 8.31 → 8.32: weicher Geisterrand um die Kasse.
+
+### Bleibt so
+
+- **8.18 bis 8.21:** Zwischen hunderten Scheiben hebt ein Mensch die Hand, und das warme Licht breitet sich von ihm aus. Das stärkste Bild der drei Teile.
+- **8.22** Unterschriften bis zum Horizont, **8.23** das Kapitol als Topf, **8.24** sieben Räder an einem Seil, **8.25** die Räder werden Schilder und drehen sich auf „brake“. Der ganze Bogen steigert sich von Szene zu Szene.
+- **8.01** die Standuhr als I in TIME, **8.02** PAY CUT und Goldkrug laufen als Sand in dieselbe Uhr, **8.03**, **8.04** das Zitat auf dem Zifferblatt, **8.06** die Maut-Autobahn, **8.07** ein Monat wird zehn Jahre.
+- **8.08** zweimal derselbe Kopf beim Friseur, **8.12** die vier Flugzeugsitze: der Humor sitzt.
+- **8.09**, **8.09 → 8.10:** Blütenblätter werden Tragflächen, der schönste Übergang des Teils. **8.10**, **8.11** mit der goldenen Linie zur einen Schraube.
+- **8.14** die Seiten fluten herein, TIME TO LOOK reißt mit dem Tor auseinander. **8.15** der Mann mit der Pinzette. **8.16** die Hallen im Schnee. **8.17**.
+- **8.27**, **8.29**, **8.30** die Schaukel, **8.31**, **8.32 und 8.33** bis zum Kopf, der sich zu uns dreht, **8.35**, **8.37** die sieben Lokomotiven.
+- Übergänge **8.16 → 8.17**, **8.24 → 8.25**, **8.25 → 8.26** (die Demo wird ein Video im Telefon), **8.30 → 8.31**.
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 8.21 |
+| 9 | 8.01, 8.02, 8.06, 8.08, 8.10, 8.11, 8.12, 8.17, 8.18, 8.22, 8.23, 8.25, 8.30, 8.33, 8.35, 8.37 |
+| 8,5 | 8.03, 8.04, 8.07, 8.09, 8.14, 8.15, 8.16, 8.19, 8.20, 8.24, 8.27, 8.29, 8.31, 8.32 |
+| 8 | 8.05, 8.34, 8.36 |
+| 7,5 | 8.13, 8.26 |
+| ohne | 8.28 (Originalmaterial) |
+
+Zitate, Namen und Zahlen stimmen wortgleich mit shots.md und den Fakten überein, der Grund der Pausen bleibt offen. Akzente sitzen auf ihrem Wort.
+
+Eigene Motive: Gegen die Motivliste geprüft, kein Bild gehört einem anderen Film. Das Bremsseil (8.24) ist etwas anderes als der Tempohebel aus #103, die Spur im Schnee (8.16) etwas anderes als die Schneespur von oben aus #113.
+
+### Messung
+
+- `pruefen.py`: 9 Sprünge gemeldet, alle Bild für Bild geprüft. Echt ist nur 13:17.23, der Rest sind Lichtspuren, Kamerafahrt, wachsende Glaswände, die Schreibmarke und das gewollte Hereinfluten (12:56.53 gehört zu Teil 7).
+- 2 harte Schnitte, 0,8 je Minute: 12:57.47 ist die Werbepause, 13:59.00 liegt mitten im Übergang 8.15 → 8.16.
+- Bewegung Median 1,14, p90 4,66, Stillstand 0,53 %: alles im Bereich. Helligkeit 108 statt 79 bis 90, das passt zu den wechselnden Farbwelten und ist kein Fund.
+- `flash.py`: höchstens 22,5 % (13:54.40 bis 13:56.07), ganzes Bild 1,0 Blitze je Sekunde. Beides erlaubt.
+- Eigene feinere Sprungsuche (Felder von 15 px): 49 Stellen, nichts Neues.
+- Die Abgabe nennt „kein POP“ und einen harten Schnitt. `pruefen.py` sieht zusätzlich 13:17.23 und 13:59.00.
+
+## Teil 4, Runde 1
+
+Geprüft: 6:42.4 bis 8:27.5, Zeilen 4.01 bis 4.28, in der Vorschau `/tmp/f123/pv_s45.mp4` (beginnt bei 6:42.40), zuerst ohne Ton, dazu Einzelbilder in 1080p (87 für Teil 4 und 5) und jeder Übergang als Streifen. Der Clip 4.03 ist Originalmaterial und nur im Hinein und Hinaus bewertet.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 8 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8,5 |
+| Abwechslung | 7,5 |
+| **Gesamt** | **8** |
+
+Festgelegt, bevor ich die Abgabe gelesen habe.
+
+Knapp sendefähig, frei ist der Teil erst ohne die fünf Muss-Punkte. Die Mitte von der goldenen Tür bis zum Dorf aus dem Plan (4.11 bis 4.22) ist durchgehend stark und erzählt fast ohne Ton. Der Anfang ist es nicht: Die erste Szene nach der Werbepause steht knapp vier Sekunden still. Dazu spielt fast alles in demselben Nachtblau mit Bernstein. Mit einem neuen Bild für 4.01 und erledigter Muss-Liste sehe ich Teil 4 bei etwa 8,5.
+
+### Die fünf schwächsten Szenen
+
+**1. 4.01 Das Büro · 6:42.45 bis 6:50.7, die erste Szene nach der Werbepause**
+Was stört:
+- 3,9 s Standbild (6:42.5 bis 6:46.4). Erst auf „endgame“ passiert etwas, dabei entscheidet sich genau hier, wer nach der Werbung bleibt.
+- Alle von hinten, die obere Bildhälfte leer.
+- Die hellste Figur sitzt verkehrt herum: Coxon zeigt uns den Rücken, unter seiner Lehne kommen aber Knie, Schienbeine und Schuhe auf uns zu. Bei der Kollegin rechts ist es genauso.
+
+Stattdessen: das Großraumbüro schräg von oben, wie es die eigene Vorfassung dieses Films schon hatte (`/tmp/f123/ref/alt/r0400.00.png`): Tischreihen, Gesichter vom Bildschirm beleuchtet, goldene Lampenscheiben darüber. Die Kamera fährt vom ersten Bild an die Reihe entlang. Auf „office“ (6:44.55) kommt Coxon ins Bild, auf 6:46.45 und 6:47.46 senken sich ENDGAME und CRUNCH TIME zwischen die Lampen, auf „went back“ (6:49.33) tippen alle weiter. Auf „He knows“ sinkt die Kamera hinter die Glasfront, dann stimmt auch der Weg nach 4.02 wieder. Mindestlösung: Beine unter den Tisch und Fahrt ab dem ersten Bild. `scenes/s4.mjs:20` (`cam1`), `:21–24` (`pic401`), `lib/s4_parts.mjs:76` (`seat401`).
+
+**2. 4.18 Der leere Schrank · 7:53.0 bis 7:59.2**
+Was stört:
+- Sechs Sekunden derselbe frontale Ausschnitt, und in der Mitte steht zum vierten Mal hintereinander das Schild THE PLAN (4.15, 4.16, 4.17, 4.18, danach auch 4.19).
+
+Stattdessen: Auf „what you have to see“ (7:55.5) schauen wir aus der leeren Schublade nach oben. Ihre Kanten rahmen das Bild, der Krug steht riesig am Rand, Coxon beugt sich klein mit dem Karton darüber. So ist „leer“ von innen zu sehen, das Schild bleibt einmal weg, und der Sturz in die Schublade (4.18 → 4.19) ist schon vorbereitet. `scenes/s4.mjs:203–216` (`pic418` ab `:206`).
+
+**3. 4.18 → 4.19 Der Rahmen · 7:59.23 bis 7:59.50**
+Was stört:
+- Acht Bilder lang ist der goldene Rahmen nur zur Hälfte beleuchtet: links Licht und Korn, rechts eine glatte braune Fläche, dazwischen eine harte senkrechte Kante, die nach rechts wandert. Gleichzeitig stehen zwei Schilder THE PLAN im Bild.
+
+Stattdessen: Das Schild vom Schrank löst sich, bleibt als einziges stehen und rutscht unter den Rahmen, während sich das gestrichelte Rechteck aus der Schublade zu ihm aufstellt. Die Kante kommt aus `frame4`: Obere und untere Leiste werden mit `sh(0, …)` schattiert, und `sh()` deckt nur 2048 px links und rechts seines Ankers. `lib/s4_parts.mjs:410`: `sh(cx, …)` statt `sh(0, …)`, `cx` gibt es dort schon. Schild: `scenes/s4.mjs:243–245`.
+
+**4. 4.24 und 4.25 Deine Hand und SUBSCRIBE · 8:17.4 bis 8:19.4**
+Was stört:
+- Das Bündchen am Ärmel ist ein Vieleck mit etwa elf Ecken, 190 px breit, mitten im Aufruf SUBSCRIBE. In 4.24 ist vom Bügel der Laterne nur ein Stummel links der Faust zu sehen, sie wirkt nicht genommen.
+
+Stattdessen: rundes Bündchen wie bei den anderen Figuren, und der Bügel läuft sichtbar durch die geschlossene Faust, während die Laterne am Haken noch nachschwingt. `limb(…, 6)` in `lib/s4_parts.mjs:296` (`takeHand`) und `:297` (`tapHand`) auf 18, dasselbe in `:272` (`handArm`, 4.18 bei 7:53.0 und 7:56.0).
+
+**5. 4.27 Die Seite · 8:22.4 bis 8:24.2**
+Was stört:
+- Die Seite hebt sich und ist bei gut halber Breite in einem Bild weg (8:23.03 auf 8:23.07). Das Umblättern hört in der Mitte auf.
+
+Stattdessen: Eine Seite legt sich ganz um. Sie steigt rechts hoch, legt sich links ab, ihre Rückseite ist dunkel, darunter liegt der Umschlag. SOON kommt wie jetzt auf das Wort. `scenes/s4.mjs:317–319` (`book27`): Die Seite wird nur für `op < .5` gezeichnet. Ab .5 die Rückseite nach links zeichnen, `s2` statt `q4`, Beginn auf „share“ (8:22.62).
+
+### Muss
+
+1. **6:42.45 bis 6:50.7 · 4.01:** Standbild, leere obere Hälfte, verkehrt sitzende Figuren, siehe Szene 1.
+2. **7:59.23 bis 7:59.50 · 4.18 → 4.19:** halber Rahmen und zweites Schild, siehe Szene 3.
+3. **8:22.93 bis 8:23.07 · 4.27:** Seite verschwindet in einem Bild, siehe Szene 5.
+4. **8:17.4 bis 8:19.4 · 4.24, 4.25 (klein), auch 7:53.0 und 7:56.0 in 4.18:** Vieleck-Bündchen, siehe Szene 4.
+5. **7:27.5 bis 7:32.6 · 4.09, 4.10 (klein):** Coxon trägt den Karton nach links, sein Kopf schaut im Profil nach rechts, also 180° gegen den Körper. Bei drei Vierteln anhalten, das reicht als Blick über die Schulter. `scenes/s4.mjs:75` (`pose9`, `tn` −.95 → etwa −.45).
+
+### Kann
+
+- **Farbe:** Von 4.01 bis 4.22 ist fast alles Indigo mit Bernstein bei Nacht (Helligkeit im Mittel 75,9). Am leichtesten bricht das 4.09/4.10 (7:25.1 bis 7:33.2): In der eigenen Vorfassung (`/tmp/f123/ref/alt/r0451.00.png`) stand derselbe Hebel in einer hellen, lachsfarbenen Halle vor Abendhimmel. Das ist der Hauptgrund für 7,5 bei Abwechslung.
+- 7:39.4 bis 8:03.9 · 4.14 bis 4.19: In sechs Szenen hintereinander steht das Schild THE PLAN, in fünf davon in der Bildmitte.
+- 7:52.70 bis 7:52.87 · 4.17 → 4.18: Fünf Bilder lang blendet alles um das stehende Schild herum über.
+- 7:54.2 · 4.18: JACOB COXON erscheint erst nach dem letzten Wort des Zitats. Besser mit „I’m“ (7:53.76), `scenes/s4.mjs:212`.
+- 7:20.7 bis 7:22.9 · 4.07: Die Ranken sind eckig, der Vogel verschmilzt mit der Lampenbirne.
+- 7:07 bis 7:12.5 · 4.04: 5,5 s fast dasselbe Bild.
+- 8:01.5 · 4.19, 4.20: Die Glasvitrinen am Rand erinnern an #115. Kleiner und dunkler halten.
+- 8:17.0 · 4.23 → 4.24: Das Planblatt fällt sehr schnell weg.
+- Laterne in der Hand: 4.24, 5.03 und 5.11 bis 5.13. Sie steht auf der Liste „Abgenutzt“, und kein Satz nennt sie. In einem der drei Fälle ein anderes Licht nehmen.
+
+### Bleibt so
+
+- **4.16:** alle Schubladen gehen auf, alle leer, NO GOOD PLAN. Der Wow-Moment sitzt.
+- **4.05** der Goldkrug im Keller mit dem Zitat, **4.11** die goldene Tür von innen, **4.22** das Dorf wächst aus dem Planblatt.
+- **4.02**, **4.04** das Bremspedal voller Spinnweben, **4.06** MORTGAGE und die zwei Monde, **4.08** das leuchtende Herz als Gewicht, **4.09** der lange Hebel, **4.10** das Zitat auf dem Balken.
+- **4.12 und 4.13** der Grundriss, **4.15** sieben Becher für ONE WEEK, **4.17** der Wagen auf dem brechenden Gleis, **4.19** der leere Rahmen, **4.20**, **4.21** die Tür im Freien und THE FUTURE.
+- **4.23** der Bauplan aus Filmstreifen, **4.26** die Ebenen SKY, HILLS, PEOPLE, LIGHT, **4.28**.
+- Übergänge **4.08 → 4.09**, **4.11 → 4.12**, **4.16 → 4.17** (Schubladenkanten werden Schwellen), **4.20 → 4.21**, **4.21 → 4.22** (die Tür fällt um und ist das Blatt), **4.23 → 4.24**, **4.28 → 5.01** (der Pfeil wird der Lichtteppich).
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 4.05, 4.11, 4.16, 4.22 |
+| 9 | 4.02, 4.06, 4.10, 4.12, 4.13, 4.15, 4.17, 4.20, 4.21 |
+| 8,5 | 4.04, 4.07, 4.08, 4.09, 4.14, 4.19, 4.23, 4.26, 4.28 |
+| 8 | 4.18, 4.25, 4.27 |
+| 7,5 | 4.24 |
+| 6,5 | 4.01 |
+| ohne | 4.03 (Originalmaterial) |
+
+Alle Sätze sind ohne Ton zu verstehen, 4.24 nur zusammen mit 4.25. Zitate, Namen und Beträge stimmen mit shots.md überein.
+
+Eigene Motive: Gegen die Motivliste geprüft, kein Bild gehört einem anderen Film. 4.22 ist trotz #113 kein Pop-up-Buch, das Dorf wächst aus einem flachen Blatt am Strand.
+
+### Messung
+
+- `pruefen.py` für Teil 4 und 5 zusammen: 16 Sprünge gemeldet, alle Bild für Bild geprüft. Fünf (7:02.47 bis 7:03.17) liegen im Originalclip. Echt sind 8:23.07 in Teil 4 und 9:20.67, 9:20.90, 9:24.70, 9:30.17 in Teil 5. Der Rest ist gewollt.
+- 2 harte Schnitte, 0,6 je Minute: 6:42.43 ist die Werbepause, 8:48.03 liegt im Übergang 5.03 → 5.04.
+- Der gemeldete Stillstand von 5,83 % kommt aus den zwei Originalclips. Ohne 4.03 gerechnet: Stillstand 2,40 % (Grenze 2,7), Bewegung Median 0,77 (Soll 0,8 bis 1,8), p90 5,69, Helligkeit 75,9 (Soll 79 bis 90).
+- Echte Standbilder: 6:42.5 bis 6:46.4 (4.01). 7:26.4 bis 7:28.2 (4.09, 1,8 s vor dem Hebel) ist in Ordnung.
+- `flash.py` für beide Teile: höchstens 20,3 % (9:33.70 bis 9:35.23), ganzes Bild 0,5 Blitze je Sekunde. Beides erlaubt.
+- Eigene feinere Sprungsuche: 55 Stellen in beiden Teilen, nichts Neues.
+- Die Abgabe schreibt „Alle echten Sprünge behoben“. Das stimmt nicht für 7:59.23 bis 7:59.50 und 8:23.07, in Teil 5 nicht für 9:20.6, 9:20.9, 9:24.7 und 9:30.17.
+
+## Teil 5, Runde 1
+
+Geprüft: 8:27.5 bis 9:54.5, Zeilen 5.01 bis 5.17, gleiche Grundlage wie bei Teil 4. Der Clip 5.09 ist Originalmaterial und nur im Hinein und Hinaus bewertet.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 7 |
+| Übergänge | 8 |
+| Abwechslung | 7 |
+| **Gesamt** | **7,5** |
+
+Festgelegt, bevor ich die Abgabe gelesen habe.
+
+Noch nicht sendefähig, aber nah dran. Die Einfälle sind durchweg gut, von der Neontafel, die ADVERTISING? fragt, bis zu den Händen an der beschlagenen Scheibe. Es fehlen Bewegung und Farbe: Mehrere Szenen stehen fünf bis sechs Sekunden im selben Ausschnitt, und von 5.06 bis zum Ende ist fast alles dunkelblaue Nacht. Dazu kommen drei Fehler an Figuren, einer davon ist ein einziges Vorzeichen, und ein Reißschwenk. Sind die Muss-Punkte erledigt und spielt eine Szene bei Tag, sehe ich Teil 5 bei 8 bis 8,5.
+
+### Die fünf schwächsten Szenen
+
+**1. 5.06 Die zwei Coxons · 8:58.7 bis 9:04.0**
+Was stört:
+- Von 8:59.4 bis 9:01.9 steht das Bild 2,5 s still. Der echte Coxon geht erst auf „he“ (9:01.7) los, die Monde kommen erst danach.
+- Zwei Coxons nebeneinander im Halbdunkel. Ohne Ton bleibt offen, dass der blasse nur gedacht ist.
+- Der echte trägt den Karton nach rechts, sein Kopf schaut im Profil nach links, also 180° gegen den Körper.
+
+Stattdessen: Der echte steht auf „But if“ von der Bank auf und geht vom ersten Satzteil an mit Karton und Schirm nach rechts aus dem Bild. Auf der Bank bleibt nur sein gestrichelter Umriss sitzen, mit dem Schild ANTHROPIC in der Hand. Die gestrichelte Linie steht in diesem Film schon für das, was es nicht gibt (THE PLAN). Über dem Umriss ziehen MONTH 1 und MONTH 2 vorbei, dann springt der Krug auf, und es ist niemand da, der hineingreift. Mindestlösung: `GO6` von „he“ auf „doing“ (8:59.63) vorziehen (`scenes/s5.mjs:72`), Kopf nur drei Viertel drehen (`:83`, `look = 1 - 2 * …` → `1 - 1.5 * …`). Bild: `pic506` ab `:78`, `ghost6` `:75`.
+
+**2. 5.10 Die drei, die gehen · 9:20.57 bis 9:21.1**
+Was stört:
+- Sie stehen nach zwei Bildern riesig mitten im Bild (9:20.60 und 9:20.63, dann noch einmal 9:20.87 und 9:20.90), wie hineingeschnitten. Sie starten 22 cm vor der Kamera mit 5 m/s.
+
+Stattdessen: Sie kommen aus der Tür rechts hinter Narayanan, gehen an ihm vorbei zum EXIT, und er bleibt stehen. Dann steht „he wouldn’t run“ direkt neben denen, die gehen. Mindestlösung: 8 bis 10 Bilder Anlauf vom Bildrand, Start bei z um 1,0 m und X weiter links außerhalb. `scenes/s5.mjs:105` (`run8`).
+
+**3. 5.11 und 5.11 → 5.12 Die Arme der Forscher · 9:24.70 bis 9:24.97 und 9:29.87 bis 9:30.17**
+Was stört:
+- Beiden fehlt der äußere Arm, an der Schulter bleibt ein runder Stumpf. Dann ist der Arm in einem Bild wieder da. Beim zweiten Mal füllen sie das Bild.
+
+Stattdessen: Auf „two scientists“ heben beide sichtbar den äußeren Arm und zeigen zum Himmel, und sie lassen ihn sinken, bevor die Kamera bei ihnen ankommt. Der Fehler ist ein Vorzeichen: `scenes/s5.mjs:138`, `up = HANGF(i ? -1 : 1)` nimmt den Ruhepunkt der falschen Seite, der Ärmel liegt dadurch weiß auf weiß quer vor dem Kittel. Richtig: `HANGF(i ? 1 : -1)`.
+
+**4. 5.08 Die Hand an der Wand · 9:07.9 bis 9:12.9**
+Was stört:
+- Fünf Sekunden fast dasselbe Bild. Dass die Wand kühl ist, sagt nur ein dünner Ring um 9:11.0.
+
+Stattdessen: Unter seiner Hand breitet sich Reif über die Wand aus, vom Handballen über die Türrahmen bis zum Alarm, und das FIRE-Licht wird mit ihm kühl. Auf „on fire“ (9:11.8) ist der ganze Flur blau, nur das Schild sagt noch FIRE. Das zeigt den Zweifel, ohne dass man den Satz hört. `scenes/s5.mjs:98` (`pic508`).
+
+**5. 5.03 → 5.04 Aus der Halle auf die Straße · 8:47.73 bis 8:48.20**
+Was stört:
+- Die goldene 12 wird das Warndreieck, das ist ein sehr guter Träger. Aber die Kamera rutscht in rund 13 Bildern eine ganze Bildhöhe weiter, 100 bis 145 px je Bild, und zwischen Halle und Straße läuft ein leeres dunkles Band durch, wie bei einem Filmstreifen, der springt. MOTION.md schließt Reißschwenks aus, `pruefen.py` zählt 8:48.03 als harten Schnitt.
+
+Stattdessen: Zwischen Halle und Straße liegt das Dach der Halle mit einem Oberlicht. Die 12 steigt zuerst, zieht den Blick durch das Oberlicht nach oben, und das erste Neonlicht der Straße liegt schon auf den Dachkanten. Rund 20 bis 25 Bilder statt 13. `scenes/s5.mjs:65` (`D = 1360`, `e = q4(u)` → `s2`).
+
+### Muss
+
+1. **9:24.70 bis 9:24.97 · 5.11 und 9:29.87 bis 9:30.17 · 5.11 → 5.12:** fehlende Arme, siehe Szene 3. Ein Vorzeichen in `scenes/s5.mjs:138`.
+2. **9:20.57 bis 9:20.93 · 5.10:** Figuren stehen plötzlich riesig im Bild, siehe Szene 2.
+3. **8:59.4 bis 9:01.9 · 5.06:** 2,5 s Stillstand, dazu der Kopf um 180° (8:58.5 bis 9:02.2), siehe Szene 1.
+4. **8:47.73 bis 8:48.20 · 5.03 → 5.04 (klein):** Reißschwenk mit leerem Band, siehe Szene 5.
+
+### Kann
+
+- **Farbe:** 5.06 bis 5.17 ist fast nur dunkelblaue Nacht (Helligkeit 75,9). Am leichtesten bricht das 5.07 (9:04.0 bis 9:07.3): Nach den zwei Monden geht die Sonne auf, und er geht mit offenem Schirm unter wolkenlosem Tageshimmel. „He could still be wrong“ wird damit noch klarer, und der Alarm danach wirkt stärker. Das ist der Hauptgrund für 7 bei Abwechslung.
+- 9:07.9 bis 9:12.9 · 5.08: wenig Bewegung, siehe Szene 4.
+- 9:38.4 bis 9:42.9 · 5.14: vier Sekunden derselbe Ausschnitt. Auf „nobody“ (9:40.27) könnte die Kamera unter die Ballons sinken, sodass man die losen Schnüre von unten sieht und der leere Koffer klein bleibt.
+- 9:45.6 · 5.15: Die Luftstriche kommen von der Nadelspitze, das Loch im Ballon liegt rund 200 px weiter links.
+- 9:07.3 bis 9:07.8 · 5.07 → 5.08: Der Flur öffnet sich als Rechteck in der Mitte, etwas mechanisch.
+- 8:36 bis 8:39.6 · 5.02: Am Ende stehen nur noch wenige Leute auf dem Lichtteppich.
+- 9:06.0 bis 9:06.5 · 5.07: 2 MONTHS rutscht beim Wegfahren kurz unter y 885, ist da aber längst gelesen.
+- 9:13.3 bis 9:18.3 · 5.09: Der Clip ist hochkant und steht links, die rechte Bildhälfte bleibt leer.
+- Laterne in der Hand: siehe Kann-Liste von Teil 4.
+
+### Bleibt so
+
+- **5.04** AI WARNING wird WOW! und ADVERTISING?, **5.05** DANGEROUS, POWERFUL, SOLD: die zwei klarsten Bilder zum Thema Werbung.
+- **5.17** die Hände an der beschlagenen Scheibe, ein sehr starkes letztes Bild vor der Pause. **5.16** die Lichtnadel zeichnet ein Fenster in die Mauer.
+- **5.01** der Lichtteppich von oben, **5.02** zehn Leute, drei Häuser und die Schrift am Boden, **5.03** die Papieruhr mit den verschwindenden Zeilen.
+- **5.07** Schirm bei klarem Himmel, **5.10** der offene Schaltkasten und die glühenden Leitungen.
+- **5.11** das UFO, **5.12** der dritte Ausweis SCIENTIST gehört ihm selbst, **5.13** der leere Koffer EVIDENCE, **5.14** die Ballons, **5.15** die Hand mit der Nadel.
+- Übergänge **5.01 → 5.02**, **5.02 → 5.03**, **5.05 → 5.06** (das Schild SOLD wird ANTHROPIC), **5.10 → 5.11** (an der Leitung durch die Wand), **5.11 bis 5.14** als eine Welt, **5.15 → 5.16**.
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 5.04, 5.17 |
+| 9 | 5.01, 5.02, 5.05, 5.07, 5.12, 5.16 |
+| 8,5 | 5.03, 5.11, 5.13, 5.14, 5.15 |
+| 8 | 5.08, 5.10 |
+| 7,5 | 5.06 |
+| ohne | 5.09 (Originalmaterial) |
+
+Alle Sätze sind ohne Ton zu verstehen, 5.06 nur zur Hälfte. Namen, Zahlen und Firmen stimmen mit shots.md und den Fakten überein.
+
+Eigene Motive: Gegen die Motivliste geprüft, kein Bild gehört einem anderen Film. Die Hände an der Scheibe (5.17) sind etwas anderes als die Handabdrücke in der Höhle aus #126.
+
+### Messung
+
+- Werkzeuge und Sprungliste stehen bei Teil 4. Ohne 5.09 gerechnet: Bewegung Median 0,61 (Soll 0,8 bis 1,8), p90 4,34 (Soll 4 bis 8), Stillstand 2,50 % (Grenze 2,7), Helligkeit 75,9 (Soll 79 bis 90).
+- Echte Sprünge: 9:20.67, 9:20.90, 9:24.70, 9:30.17. Geprüft und in Ordnung: 9:07.73, 9:25.77, 9:33.60, 9:33.77.
+- Längstes echtes Standbild: 8:59.4 bis 9:01.9 (5.06).
+
+## Teil 9, Runde 1
+
+Geprüft: 15:33.1 bis 18:38.6 (933,1 bis 1118,6 s), Zeilen 9.01 bis 9.44, in der Vorschau `/tmp/f123/teil910/s910.mp4`, ohne Ton, dazu Einzelbilder aus dem aktuellen Code an jeder Fundstelle und jeder Übergang als Streifen. Der Clip 9.37 ist Originalmaterial und nur im Hinein und Hinaus bewertet.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 9 |
+| Stil | 8,5 |
+| Eigene Motive | 9 |
+| Bewegung und Kamera | 8,5 |
+| Übergänge | 9 |
+| Abwechslung | 9 |
+| **Gesamt** | **8,5** |
+
+Festgelegt, bevor ich die Abgabe und die früheren Runden gelesen habe.
+
+Die Bilder sind sendefähig, frei ist der Teil erst ohne die drei Muss-Punkte. Stark ist, dass kaum etwas einfach verschwindet: Die Preistafel wird der Sargdeckel, der Strich im Brief wird der Telegrafenstreifen, die Radringe werden Bankreihen, der Sandfaden wird der Türspalt. Fast jeder Satz ist ohne Ton zu verstehen. Schwach sind zwei Stellen, an denen die Schrift genau beim Sprechen unten aus dem Bild oder in die Untertitel läuft, und eine Figur, die dem letzten Satz des Films widerspricht. Ist das erledigt, sehe ich Teil 9 zwischen 8,5 und 9.
+
+### Die fünf schwächsten Szenen
+
+**1. 9.20 FOR LIFE · 16:56.4 bis 16:59.5 (1016,4 bis 1019,5 s)**
+Was stört:
+- Auf „life“ (16:56.67) ist LIFE unten abgeschnitten. Ganz im Bild ist es erst ab etwa 16:57.2, dann auf y 795 bis 1065, also im Untertitelband. Frei steht es ab etwa 16:59.5, da reden schon die Leute aus 9.21.
+
+Stattdessen: Die Bahn rollt aus der Tür quer an der Hauswand entlang in die Tiefe statt auf uns zu. FOR LIFE steht auf seinem Wort ganz im Bild, und das Papier läuft hinten ohne Ende hinaus. Kleine Lösung: Die Kamera ist auf „life“ schon so hoch wie bei 16:59.5. `scenes/s9.mjs:380` (`cam20`, Schlüssel `k20.life`).
+
+**2. 9.23 Das Parlament · 17:11.2 bis 17:12.7 (1031,2 bis 1032,7 s)**
+Was stört:
+- NEVER steht auf y 822 bis 888, HEARD OF IT auf y 924 bis 1008, genau solange die Worte gesprochen werden. Mit Untertiteln ist die Pointe dann verdeckt. Erst ab 17:12.8, wenn „du“ ans Pult trittst, rückt sie nach oben, ist dann aber klein.
+
+Stattdessen: Das Blatt klappt auf dem Pult hoch und steht aufrecht vor dem Halbrund. Zuerst ist unter LAW nichts, alle zucken mit den Schultern, und genau das ist die Aussage. Dann stehen die Worte groß in der Bildmitte. Kleine Lösung: Pult und Blatt 130 bis 190 px höher. `scenes/s9.mjs:440` (`pic923`, das Viereck `q`), `lib/s9_parts.mjs:435` (`bill9`).
+
+**3. 9.26 Sie lachen · 17:21.1 bis 17:22.9 (1041,1 bis 1042,9 s)**
+Was stört:
+- Ohne Ton liest man Wackeln, kein Lachen. Die Körper hüpfen 6 bis 10 px, Schatten und Lampions zittern mit, aber niemand macht eine Geste: Arme, Hände und Gläser bleiben still, kein Kopf geht in den Nacken.
+
+Stattdessen: Ein Freund wirft den Kopf zurück, einer schlägt mit der flachen Hand auf den Tisch, dass die Gläser hüpfen, und der Schattenmann an der Wand verbeugt sich wie nach einem Auftritt. Auf „then“ wird es still, und alle beugen sich vor, das ist schon gebaut und gut. `scenes/s9.mjs:461` (`laugh`), `:494` (die drei Freunde, `arms: 'down'`), `:496` (`boss25`).
+
+**4. 9.18 Der Arm mit der Seite · 16:49.4 bis 16:51.1 (1009,4 bis 1011,1 s)**
+Was stört:
+- „Du“ hältst die Seite hoch, aber der Unterarm ist ganz pfirsichhell und endet in einer braunen Kugel. Das liest sich als nackter Stumpf ohne Ärmel, 1,7 s im Vordergrund.
+
+Stattdessen: ein oranger Ärmel mit schmaler Lichtkante, und die Seite so vor dem hellen Himmel, dass man die zwölf Kerben am Rand zählen kann, das ist „that time“. Ursache: `arm` in `personF` (`lib/f123_kit.mjs:306`) legt das Kantenlicht fest auf x 140 bis 206 der Figur, der gehobene Unterarm liegt ganz darin. An einer Kopie gerendert, auch beim Senken sauber: den Ärmel in `you18` (`scenes/s9.mjs:366`) selbst zeichnen und das Licht von seiner eigenen Kante rechnen, wie `arm8` in `lib/s10_parts.mjs:232`. Den Bausatz nicht ändern, an ihm hängen alle Teile.
+
+**5. 9.21 → 9.22 Die Bahn reißt · 17:02.6 bis 17:03.3 (1022,6 bis 1023,3 s)**
+Was stört:
+- Die Risskante ist falsch gezeichnet: Die Zacken überschlagen sich zu Schleifen, und zwischen Kante und Papier bleibt ein Spalt (bis 17:02.97).
+- Dann sind 0,4 s lang fast nur Himmel und ein Band zu sehen (17:02.87 bis 17:03.27).
+
+Stattdessen: Während die Bahn noch fliegt, tauchen unten schon die Oberkanten der fünf Räder auf, dann gehört der Himmel schon zum nächsten Bild. Die Zacken direkt aus der Papierkante zeichnen. `scenes/s9.mjs:389` (`zig21`, Aufruf `:395`), `:432` (`out('9.21'`).
+
+### Muss
+
+1. **17:14.5 bis 17:29.5 · 9.25 bis 9.27 und 18:02.0 bis 18:07.2 · 9.35: Die Frau aus Kapitel 10 ist vorher schon da.** Der letzte Satz des Films heißt „You've never heard of her, because she never had to quit.“ Vorher sitzt aber 15 s lang eine Frau in Rosa mit Dutt an deinem Tisch, und neben Coxons Anhänger steht 5 s lang eine in Rosa mit Dutt und Karton. Für den Zuschauer ist das dieselbe Person, und beide Hälften des Satzes stimmen nicht mehr. Rosa ist laut MOTION.md ihre Farbe, bei den Händen in 10.02 wurde es deshalb schon ersetzt (`scenes/s10.mjs:15`). An einer Kopie gerendert, passt:
+   - Tisch (`scenes/s9.mjs:484`, `FOLK25`): die dritte Figur `DAYLOOKS[0]` statt `[2]`, dafür der Freund rechts (`:496`, `boss25`) `DAYLOOKS[4]` statt `[0]`.
+   - Hügel (`scenes/s9.mjs:571`, `ROW32`): die Figur bei x −1.75, z 9.6 `DAYLOOKS[1]` mit `hair: 'short'`, die bei x 3.75, z 5.6 `DAYLOOKS[4]`. Kein Violett (Kokotajlo geht in derselben Reihe) und nicht `DAYLOOKS[3]` (das ist der Mann mit MONEY).
+   - 9.38 kann bleiben: Dort hält sie als Fremde ohne Karton das Schild TIME, das stört den Schlusssatz nicht.
+2. **16:56.7 bis 16:59.5 · 9.20 und 17:11.2 bis 17:12.7 · 9.23: Schrift im Untertitelband,** siehe Szenen 1 und 2. Im selben Zug zwei kleinere Stellen anheben: ALMOST 10 YEARS in 9.07 (16:09 bis 16:12, y 826 bis 930, `scenes/s9.mjs:170`) und 1893 in 9.14 (16:34 bis 16:37.5, y 852 bis 937, `scenes/s9.mjs:296`, `lib/s9_parts.mjs:349`). Die Abgabe sagt „nichts Lesbares im Untertitelband“, das stimmt hier nicht. `tools/textcheck.mjs` meldet die vier Stellen nicht, nachgeprüft: 9.14, 9.20 und 9.23 werden erst auf eine Zwischenfläche gezeichnet, und das Werkzeug misst deren Koordinaten. 9.07 wird Buchstabe für Buchstabe gezeichnet, und einzelne Zeichen überspringt es. Beides kann auch in anderen Teilen etwas verdecken.
+3. **16:49.4 bis 16:51.1 · 9.18: Unterarm ohne Ärmel,** siehe Szene 4.
+
+Die getesteten Änderungen zu 1 und 3 liegen zum Vergleichen in `/tmp/f123/kritik-910/probe/scenes/s9.mjs`. Geprüft sind Einzelbilder, nicht der Lauf.
+
+### Kann
+
+- 15:55.47 bis 15:55.67 · 9.04 → 9.05: kurz ein fast leeres, dunkles Bild, nur Schienen (`scenes/s9.mjs:119`).
+- 15:59.8 bis 16:00.3 · 9.05 → 9.06: Die neue Szene schiebt sich mit harter waagerechter Kante hoch, kurz stehen zwei Bilder übereinander (`:144`).
+- 16:18.97 bis 16:19.13 · 9.09 → 9.10: Der Zug liegt als Band mit harten Kanten über dem Büro (`:239`).
+- 16:24.27 · 9.11: Das Licht ist am ganzen Zug in einem einzigen Bild da. Über drei Bilder von vorn nach hinten laufen lassen (`:254`).
+- 16:27.03 bis 16:27.20 · 9.11 → 9.12: kurz dunkel und leer.
+- 16:28.0 bis 16:28.8 · 9.12: Ohne Hut ist Coffins Haar violett, davor und danach grau.
+- 17:32.0 bis 17:33.2 · 9.28: Dein Arm kommt von rechts oben, am Tisch saßest du links.
+- 17:40.67 bis 17:40.93 · 9.29: IS IT steht vor dem hellen Torbogen und ist kurz nicht lesbar (`:551`).
+- 17:43.3 bis 17:43.6 · 9.30 → 9.31: Halb durchsichtige Scheiben schieben sich über „du“.
+- 18:07.62 bis 18:07.82 · 9.35 → 9.36: sechs Bilder ganz gelb. Die Perforation des Anhängers so lange im Bild lassen (`:610`).
+- Szenen 3 und 5 oben.
+
+### Bleibt so
+
+- **9.02** zwei Finger ohne Blut, **9.03** ein Mann auf jedem Wagen und der harte Schnitt am Ende (15:51.9).
+- **9.06** das Viadukt mit beiden Zügen, **9.07** der Sarg mit seinem Namen und den Jahresringen, **9.08** die Briefe aus dem Heuboden.
+- **9.10** die Wagen als Ziehharmonika, der Bremser winkt aus dem Heu, **9.11** die Balken BEFORE und LESS THAN A FIFTH.
+- **9.13** der Setzkasten, **9.14** die Feder geht am kleinen Coffin vorbei, **9.15** der Zug fährt aus dem Gesetz.
+- **9.17** das Brett mit zehn Jahren gegen das kleine Blatt mit zwölf Monaten, **9.19** die Zugfenster als Bilder dieses Films.
+- **9.22** der Balken LAW auf fünf Rädern, **9.25** und **9.27** das Schattentheater mit der leeren Schublade: die stärksten eigenen Ideen des Teils.
+- **9.28** das Goldglas bleibt stehen, die Flasche wird zur Sanduhr. **9.32** die Menschen mit Kartons im Sonnenaufgang, **9.33 bis 9.35** die zwei Anhänger.
+- **9.38** das Dorf füllt den leeren Plan, **9.40 bis 9.42** Laterne, SUBSCRIBE und Papiertheater.
+- Übergänge **9.01 → 9.02**, **9.06 → 9.07**, **9.08 → 9.09**, **9.12 → 9.13**, **9.19 → 9.20**, **9.22 → 9.23**, **9.28 → 9.29**, **9.36 → 9.37 → 9.38**, **9.41 → 9.42**.
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 9.02, 9.22, 9.25, 9.28, 9.42 |
+| 9 | 9.01, 9.03, 9.04, 9.06, 9.07, 9.08, 9.09, 9.10, 9.11, 9.13, 9.14, 9.15, 9.17, 9.19, 9.27, 9.30, 9.32, 9.33, 9.34, 9.35, 9.36, 9.38, 9.40, 9.41, 9.43 |
+| 8,5 | 9.05, 9.12, 9.16, 9.21, 9.24, 9.29, 9.31, 9.39, 9.44 |
+| 7,5 | 9.18, 9.20, 9.23, 9.26 |
+| ohne | 9.37 (Originalmaterial) |
+
+Ohne Ton nur halb zu verstehen ist 9.26 (das Lachen), sonst trägt jedes Bild seinen Satz. Schriften, Zahlen und Namen stimmen mit shots.md überein.
+
+Eigene Motive: Gegen die Motivliste und die Bildlisten von #116, #117, #118 und #126 geprüft (#113 hat keine), kein Bild gehört einem anderen Film. Das Schattentheater (9.25) ist etwas anderes als die Schatten in #117, die drei Türen (9.29) etwas anderes als die Türenwand in #126.
+
+### Messung
+
+- Für beide Teile zusammen (15:33 bis 19:37): `pruefen.py` meldet 0 Blitze und 20 Sprünge, alle angesehen, zu beheben ist nur 16:24.27. `flash.py`: höchstens 22,7 % (bis 15:38.27, Grenze 25) und 1,5 Blitze je Sekunde, erlaubt.
+- Bewegung Median 1,19, p90 4,90, beides im Bereich. Stillstand 3,1 % (Grenze 2,7), das kommt von der Endkarte.
+- `disc.mjs` in allen 29 Übergängen: ein harter Schnitt, 15:51.90, gewollt. Die Szenenmitten habe ich damit nicht geprüft.
+- Den Ton habe ich nicht gehört. Akzente gegen die Wortzeiten in `audio/timing.json` geprüft, sie sitzen, außer LIFE in 9.20.
+- Die Satznoten habe ich nach den Teilnoten vergeben. Die Frau am Tisch (Muss 1) fand ich erst danach, die Teilnoten bleiben.
+- Für einige Sekunden liefen bei mir drei statt zwei Prozesse.
+
+## Teil 10, Runde 1
+
+Geprüft: 18:38.6 bis 19:37.05 (1118,6 bis 1177,05 s), Zeilen 10.01 bis 10.11 und die Endkarte, auf demselben Weg wie Teil 9.
+
+### Noten
+
+| | Runde 1 |
+|---|---|
+| Bild zeigt den Satz | 8,5 |
+| Stil | 8,5 |
+| Eigene Motive | 8,5 |
+| Bewegung und Kamera | 8,5 |
+| Übergänge | 9,5 |
+| Abwechslung | 8,5 |
+| **Gesamt** | **8,5** |
+
+Festgelegt, bevor ich die Abgabe und die früheren Runden gelesen habe.
+
+Teil 10 ist frei. Er löst ein, was der Film vorher aufgebaut hat: die verhängte Seite aus 1.10, die goldene Tür, das Bremsseil. Am stärksten sind die Übergänge. Damit der Schlusssatz trägt, muss aber Muss 1 aus Teil 9 erledigt sein, die Frau in Rosa vor Kapitel 10.
+
+### Die fünf schwächsten Szenen
+
+**1. 10.10 Der Fingerabdruck · 19:15.5 bis 19:17.7 (1155,5 bis 1157,7 s)**
+Was stört:
+- 2,2 s lang steht der Abdruck allein mitten auf leerem Beige. Zeilen, Risskante und Zimmer sind weg, er wirkt wie ein App-Zeichen. Die Idee dahinter ist stark: Im innersten Bogen öffnet sich eine Tür, und auf „woman“ steht sie darin.
+
+Stattdessen: Die Seite bleibt Seite. Auf „reason“ (19:15.2) hebt sich ihr Daumen im rosa Ärmel vom Ende der Zeile ab und lässt den Abdruck zurück. Blasse Nachbarzeilen und die Risskante stehen groß am Rand, und auf „woman“ (19:16.05) öffnet sich darin die Tür. `scenes/s10.mjs:86` (`cam8`), `lib/s10_parts.mjs:241` (`print10`), `:243` (`open9`).
+
+**2. 10.04 Kein Papier zum Unterschreiben · 18:51.7 bis 18:55.3 (1131,7 bis 1135,3 s)**
+Was stört:
+- „nobody gives her a paper to sign“ ist ohne Ton nicht zu sehen. Der Tisch ist leer, wie shots.md es verlangt, aber dass etwas fehlt, merkt nur, wer weiß, was dort liegen müsste.
+
+Stattdessen: Auf dem Tisch liegt der Stift mit Kappe aus 6.12. Auf „nobody“ (18:53.1) schiebt die Chefin ihn beiseite, auf „sign“ (18:54.4) greift sie zum Hebel. `scenes/s10.mjs:33` (`boss4`), `:39` (`people4`), `lib/s10_parts.mjs:130` (`table10`).
+
+**3. 10.02 Die Haken · 18:44.7 bis 18:49.3 (1124,7 bis 1129,3 s)**
+Was stört:
+- Viele Hände setzen Tintenhaken neben die Monate. Haken zeigt der Film schon in 2.26 und 3.21, und die Liste mit Tintenhaken ist das Zeichen von #118, MOTION.md nennt sie selbst als gesperrt.
+
+Stattdessen: Jede Hand malt einen Punkt in der Farbe ihres Ärmels hinter die Zahl, so wie die 12 schon orange hinterlegt ist. Am Ende steht eine bunte Spalte da, und man sieht, dass es viele Menschen waren („people took the time“). Kleine Lösung: der Tagesstrich aus shots.md. `lib/s10_parts.mjs:70` (`tick`), `scenes/s10.mjs:15` (`HANDS1`).
+
+**4. 10.07 Der Arm mit dem Telefon · 19:04.4 bis 19:06.5 (1144,4 bis 1146,5 s)**
+Was stört:
+- Der Arm mit dem Telefon ist braun statt orange, und auf der Schulter sitzt ein heller runder Ball. Vor dem hellen Fenster wirkt beides wie angesetzt.
+
+Stattdessen: Auch der hintere Ärmel ist orange, mit Schatten unten und Lichtkante vom Fenster. An einer Kopie gerendert, funktioniert: in `you7` (`lib/s10_parts.mjs:210`) den Arm nicht mit `far` zeichnen (das füllt ihn flach mit der dunkelsten Mantelfarbe, `lib/s9_parts.mjs:552`), sondern mit `form` und `limb9` in `K[0]`. Beim vorderen Arm das Licht `sh(40, -760, -60, -700, …)` weglassen, dann verschwindet der Ball. Vergleich: `/tmp/f123/kritik-910/probe/lib/s10_parts.mjs`.
+
+**5. 10.01 Der Kapiteltitel · 18:39.55 bis 18:40.25 (1119,55 bis 1120,25 s)**
+Was stört:
+- A FEW YEARS FROM NOW kommt schön auf seine Worte, steht aber nur 0,7 s ganz da, dann fliegt die Kamera durch die Schrift.
+
+Stattdessen: Die Kamera wartet bis „one of these“ (18:40.7), der Titel steht dann gut eine Sekunde. `scenes/s10.mjs:13` (`cam1`, `k1.wom - .3`).
+
+### Muss
+
+Keins.
+
+### Abspann
+
+Bestanden. Von 19:22.05 bis 19:37.05 ist das Bild 15 s lang fast ruhig: Sie geht bis etwa 19:33 zum Haus, danach stehen zwei Figuren vor der Tür, sonst bewegt sich nur das Korn. Beide Kartenflächen (x 110 bis 720 und x 1200 bis 1810, y 260 bis 610) sind leere Wand, bis auf den Türrahmen am inneren Rand, siehe Kann.
+
+### Kann
+
+- Die fünf Szenen oben, am meisten lohnt 10.10.
+- Endkarte: Die Tür steht auf x 708 bis 1205 und wandert um ±14 px. Sie ragt bis 12 px in die linke Fläche (19:22 bis 19:24, 19:34 bis 19:37) und bis 5 px in die rechte (19:28 bis 19:31). Die Tür 5 % schmaler machen oder nur ±4 px wandern lassen (`scenes/s10.mjs:99`, `cam11`).
+- 19:07.0 · 10.07 → 10.08: Deine linke Hand ist ein bis zwei Bilder lang halb eingeblendet, das nennt auch die Abgabe.
+
+### Bleibt so
+
+- **10.03** „better hide this step“ färbt sich auf „isn't right“, die Zeile, die man früher nicht gesehen hätte.
+- **10.05** eine Maschine wird repariert, vier warten, LAW erscheint auf seinem Wort. **10.06** der Teller, das warme Licht und das Kind, das sie umarmt.
+- **10.08** die Röntgentafel, **10.09** das Tuch fällt, und die Zeile „so it is the muscle“ gehört zur Antwort im Telefon: Das löst 1.10 ein.
+- **10.11** sie geht ohne Karton nach Hause, und die Tür bleibt offen. Ein starker Schluss für das Leitbild.
+- Übergänge **9.44 → 10.01** (Nadelkopf wird goldene Scheibe), **10.03 → 10.04** (die Zeile bleibt stehen, die Seite wird das Blatt in ihrer Hand), **10.04 → 10.05** (am Seil durchs Fenster), **10.05 → 10.06** (das Schild LAW wird der Teller), **10.06 → 10.07** (ein Zweig durch die Jahreszeiten), **10.10 → 10.11** (durch die Tür im Abdruck auf den Heimweg).
+
+### Satz für Satz
+
+| Note | Zeilen |
+|---|---|
+| 9,5 | 10.03, 10.06, 10.09, 10.11 |
+| 9 | 10.01, 10.05 |
+| 8,5 | 10.02, 10.07, 10.08 |
+| 7,5 | 10.04, 10.10 |
+
+Ohne Ton nicht zu verstehen ist die zweite Hälfte von 10.04, alles andere trägt. Schriften stimmen mit shots.md überein.
+
+Eigene Motive: Einziger Fund sind die Haken in 10.02 (#118), als Kann, weil der Film sie selbst schon früher zeigt. Der Hebel in 10.04 gehört zum eigenen Bremsseil aus 8.23 und 8.24.
+
+### Messung
+
+- Zusammen mit Teil 9 gemessen, die Werte stehen dort. In Teil 10 gibt es keinen harten Schnitt.
+- `textcheck.mjs` meldet nur die Monatszahlen in 10.02, die sind Beiwerk.

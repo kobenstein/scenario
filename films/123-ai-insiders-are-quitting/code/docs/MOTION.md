@@ -199,41 +199,42 @@ Die beiden großen Blöcke werden im Bau in je zwei Durchgänge geteilt (4+5 / 6
 | 5.11 | 5.15 | ein Feld, eine Kamera: Untertasse über den zwei Forschern → nah auf die Ausweise → ihr Koffer EVIDENCE, leer → aus ihm steigen die Zahlen als Ballons → die Nadel an einem davon |
 | 5.15 | 5.16 | der helle Punkt der Nadelspitze bleibt in der Bildmitte, der Himmel zieht weg, vor der Wand ist er Kreide an einer Stange |
 | 5.16 | 5.17 | eine Welt: die Kamera geht an die Scheibe heran; harter Schnitt in die Werbepause bei 594,55 s |
-| 6.01 | 6.02 | Papierband → endloser Vertrag |
-| 6.02 | 6.03 | Vertragszeile → Fußnote |
-| 6.03 | 6.04 | zwei Schwärzungsbalken → Deckelhälften des schwarzen Kastens |
-| 6.04 | 6.05 | letzte Kastenwände fallen nach außen, das Blatt schlägt auf, Kamera kippt auf Sitzhöhe |
+| 6.01 | 6.02 | das Papierband über der Tür rollt weiter und ist der endlose Vertrag auf der Wiese; eine Welt, die Kamera geht mit |
+| 6.02 | 6.03 | die Kamera taucht aus dem großen FOR LIFE in die winzige Fußnote darunter |
+| 6.03 | 6.04 | die zwei geschwärzten Zeilen bleiben stehen, die Kamera fährt zurück: sie hängen bei Nacht auf einer Plakatwand und werden mit leeren Bahnen überklebt |
+| 6.04 | 6.05 | die mittlere leere Bahn schält sich mit ihrem Stück Bild von der Plakatwand und schwingt wie fallendes Papier: hinaus nach rechts, zurück nach links, hinunter in die Mitte. Auf dem Rückweg wischt sie die Nacht weg und den Morgen frei („Now“), dann liegt sie als gefaltetes Blatt auf dem Küchentisch und klappt auf „papers“ auf |
 | 6.05 | 6.06 | das Blatt stellt sich als Papierbühne auf |
-| 6.06 | 6.07 | Schwenk zur rechten Blatthälfte, das Licht wird kalt |
-| 6.07 | 6.08 | Blatt fällt flach, Kamera um den Tisch, Abend |
-| 6.08 | 6.09 | Lampenkegel → goldener Nachmittag, die Geldtürme bleiben stehen |
-| 6.09 | 6.10 | Geldtürme → Hochhäuser, ein Fensterrahmen schließt sich davor |
-| 6.10 | 6.11 | Rückzug durchs Fenster in die dunkle Fassade |
-| 6.11 | 6.12 | dunkle Fassade → Lack des Füllers, das erleuchtete Fenster bleibt als Lichtreflex |
-| 6.12 | 6.13 | leere Unterschriftszeile → Zeitungszeilen |
-| 6.13 | 6.14 | Zeitungsspalten → Papier-Megafone |
-| 6.14 | 6.15 | abgerissenes Band fällt auf uns zu und liegt dann auf dem Küchentisch |
-| 6.15 | 6.16 | Tassendampf → Nebel |
+| 6.06 | 6.07 | eine Wolke nimmt die Morgensonne weg, mit dem Licht verschwindet der Schatten SOMEBODY ELSE |
+| 6.07 | 6.08 | das Blatt fällt flach, die Sonne kommt zurück, die Kamera geht um den Tisch; er kommt von links ins Bild, die Hand voran |
+| 6.08 | 6.09 | die Fensterscheibe hinter dem Geld öffnet sich zum ganzen Bild, die Pflanzen fahren auf dem Sims mit hinaus, die zwei Stapel bleiben stehen und sind Türme |
+| 6.09 | 6.10 | Geldtürme → Hochhäuser, der Fensterrahmen kommt von außen ins Bild, der Mond geht hinter der Stadt auf |
+| 6.10 | 6.11 | Rückzug durchs Fenster: es ist das eine helle in einer dunklen Hausfront |
+| 6.11 | 6.12 | das Zitat erlischt, die dunkle Hausfront wird glatter Lack, das helle Fenster bleibt als Lichtreflex und daneben geht das Glanzlicht auf; die Kamera geht zurück, bis der ganze Füller zu sehen ist |
+| 6.12 | 6.13 | der Stift geht aus dem Bild; die leere Unterschriftszeile bleibt stehen und ist die Linie unter NEWS, das Blatt schrumpft zur Zeitung in den Händen eines Lesers |
+| 6.13 | 6.14 | die Zeitungen rollen sich zu Megafonen, die Kamera läuft dem Lärm nach bis zur Tür mit dem Band |
+| 6.14 | 6.15 | das abgerissene Band 1 bis 6 kommt auf uns zu, füllt das Bild und liegt dann auf dem Küchentisch |
+| 6.15 | 6.16 | der Dampf der Tasse schwillt zu Wolkenbänken: die vordere rollt nach links und nimmt die Küche mit, die anderen werden weiß und bleiben als Nebel; dahinter steht er an der Kante („But“) |
 | 6.16 | 6.17 | Brückenlinie → Schwanenhals des Mikrofons |
-| 6.17 | 6.18 | Mikrofon → Senatspult |
+| 6.17 | 6.18 | das Mikrofon bleibt, um es herum geht das Licht im Senatssaal an |
 | 6.18 | 6.19 | Senatswand fliegt als Kulisse hoch, Bankbogen → Ring der ersten Maschine |
-| 6.20 | 6.21 | Bildschirm der Prüferin öffnet sich zum Clip C10 |
-| 6.21 | 6.22 | Clip schrumpft zu einem Prüfraum, von oben gesehen |
-| 6.22 | 6.23 | Riesenscheibe hebt ab → Ballon mit zehn Streifen |
-| 6.23 | 6.24 | zehn Ballonbahnen → zehn Felder |
-| 6.24 | 6.26 | Felder → Tacho |
-| 6.26 | 6.27 | Tacho → Drehtür |
-| 6.27 | 7.01 | Türflügel wischt vorbei, dahinter die goldene Tür |
-| 7.01 | 7.02 | goldene Tür schrumpft in die Tür des linken Hauses |
-| 7.02 | 7.03 | durch die rechte Tür in den Hausschnitt |
-| 7.03 | 7.04 | Firmenblock zerfällt in drei Kartons |
-| 7.04 | 7.05 | Preisschild → Goldwaage |
-| 7.05 | 7.06 | Studiomonitor öffnet sich zum Clip C8 |
+| 6.20 | 6.21 | das Auge auf dem Bildschirm der Prüferin schließt sich, der Schirm wird dunkel, darin geht der Clip C10 an und öffnet sich |
+| 6.21 | 6.22 | Clip schrumpft in einen der Prüfräume, von oben gesehen; sein Bild verblasst zu einem Prüfungsbogen, der auf „exam“ auf dem Tisch landet |
+| 6.22 | 6.23 | der Hallenboden fällt weg; die Riesenscheibe dreht sich einmal um und bläht sich auf der anderen Seite zum Ballon mit zehn Bahnen auf |
+| 6.23 | 6.24 | der Ballon füllt das Bild, dahinter wechselt die Welt; seine zehn Bahnen legen sich als zehn Felder hin |
+| 6.24 | 6.25 | die Kamera schwenkt zu denselben zehn Feldern daneben |
+| 6.25 | 6.26 | die Kamera kippt auf Augenhöhe; die dunklen Bahnen, die nur das eilige Feld hat, heben sich ab und sind eine Wand: THE HURRY |
+| 6.26 | 6.27 | je zwei Bretter der Wand drehen sich um eine Achse und sind Drehtüren, dahinter wachsen drei Firmentürme |
+| 6.27 | 7.01 | durch die mittlere Drehtür, die Hand und die Scheibe bleiben; ein Flügel wischt vorbei, dahinter steht die goldene Tür |
+| 7.01 | 7.02 | die goldene Scheibe bleibt dasselbe Ding: um sie herum wächst das Haus, Coxon tritt aus ihrem Licht in die Tür, dann öffnet sich der Abend vom Strich der Straße aus |
+| 7.02 | 7.03 | durch die rechte Tür hinein, die goldene Scheibe schrumpft auf den Bildschirm an seinem alten Platz; dann rückwärts hinaus in blaue Dämmerung, nur die Tür leuchtet; auf „board“ geht das Licht an, und das Haus ist ein Modell auf dem Rad des Vorstands |
+| 7.03 | 7.04 | das Rad dreht weiter, das Haus wird zum Karton, der Blick sinkt unter die Tischkante: Nanda trägt ihn im Arm, links und rechts die beiden anderen |
+| 7.04 | 7.05 | die drei Kartons schrumpfen zu Päckchen auf der Schale der Goldwaage, dahinter schließt sich der Studiovorhang |
+| 7.05 | 7.06 | das gezeichnete Bild auf dem Studiomonitor geht aus, der Clip C8 geht darin an und öffnet sich |
 | 7.06 | 7.07 | Clip schrumpft in den Monitor des Stellwerks |
-| 7.07 | 7.08 | selbe Szene: das Pult sinkt weg, ein zweites Signal steigt auf; danach waagerechter Signalarm → Wandlinie des Gerichtssaals |
-| 7.08 | 7.09 | Gerichtszeichnung → Seite des Bremsbuchs |
-| 7.09 | 7.10 | leere Buchseite → Schnee vor der Tür |
-| 7.10 | 7.11 | vier Fußspuren → vier Bremsseile |
+| 7.07 | 7.08 | der Raum fliegt an uns vorbei, zwei weitere Signale fallen und drehen dabei ihre Schrift nach vorn (DELAY 1, DELAY 2); das Abendbild geht zurück und hängt als Beweisstück im Gerichtssaal |
+| 7.08 | 7.09 | ins Beweisstück hinein: die Stirnwand des Zuges klappt weg, dahinter ist der Maschinenraum, die Scheibe bleibt |
+| 7.09 | 7.10 | ein Windstoß nimmt die leeren Seiten mit, jede dreht sich einmal um und ist ein Blatt Laub; sie decken den Maschinenraum zu, die Kamera steigt |
+| 7.10 | 7.11 | die Kamera richtet sich auf, Hof und Haus kippen mit und verlöschen: die vier Spuren ziehen sich zu vier Seilen zusammen, das Türlicht löst sich vom Haus und schrumpft zum goldenen Ring |
 | 7.11 | 7.12 | ein Tuch fällt über den Punkt. Endlage für 8.01: Tuch flieder #c9b8d8, Mitte x 960, Oberkante y ≈ 125, Saum y ≈ 915, Breite oben ≈ 450, unten ≈ 550, Lichtellipse darunter; Pendel schwingt mit 1,0 s Periode, Ausschlag 88 px bei y ≈ 645; Grund dunkles Petrol |
 | 7.12 | 8.01 | Werbepause, harter Schnitt bei 777,44 s: dasselbe Tuch in derselben Lage; es fällt, und unter ihm steht statt des Punktes die Uhr aus Licht |
 | 8.01 | 8.02 | die Uhr aus Licht zieht ihre Mitte ein und ist eine Sanduhr; der Boden sinkt, die zwei Simse mit Gehalt und Krug kommen hoch |
@@ -388,6 +389,25 @@ Der Satz bleibt, das Motiv ist genauer, reicher oder wäre sonst schon verbrauch
 - **5.06** der andere Coxon, der wirbt, wartet mit Schild auf der Bank, bis der Krug aufgeht; der echte ist schon gegangen. **5.07** Schirm bei klarem Himmel statt Kompass.
 - **5.08/5.10** Flur mit Alarmlicht FIRE, er fühlt die kühle Wand. Danach prüft jemand in Ruhe den Schaltkasten, die anderen gehen zum EXIT, er bleibt stehen. **5.12** Ausweise SCIENTIST, er trägt denselben. **5.13** offener Koffer EVIDENCE mit leeren Mulden.
 - **5.14** die Zahlen sind Ballons aus dem leeren Koffer. **5.16** Kreide an einer langen Stange, die Wand sinkt in der Linie weg. Narayanan trägt Graphit (Export `NARA` in `lib/s5_parts.mjs`), Blau gehört Christiano.
+
+### Teil 6 und 7: Abweichungen vom Bildplan (`docs/shots.md`)
+
+Der Satz bleibt, das Motiv zeigt ihn ohne Ton genauer oder war im Film schon verbraucht (Kasten im Kasten, leerer Stuhl, Preisschild, Tacho, Schnee).
+
+- **6.02** Drei Leute gehen auf dem Vertrag, und während er sich ausrollt, wird es Abend und ihr Haar weiß: FOR LIFE. **6.04** Plakatwand statt Kasten im Kasten: Die geschwärzten Zeilen werden leer überklebt, danach sieht niemand mehr, dass etwas fehlt.
+- **6.05 bis 6.08, 6.15** Morgenlicht von links durchs Fenster, nie Lampe. **6.06** SOMEBODY ELSE ist ein Schatten an der Wand, zu dem niemand gehört. **6.07** Die Sonne geht, das Zimmer wird kalt, ein Ärmel zieht die Reihe vom Tisch. **6.08** Dasselbe Blatt, die andere Seite des Tisches: Dort sitzt er.
+- **6.09** Zwei Geldtürme gegen zwei Menschen; der zweite Turm bleibt unter der Linie $2,000,000, in der Lücke steht ALMOST. Kokotajlos Frau trägt Moosgrün, Rosa bleibt für Kapitel 10. **6.11** Das Zitat ist eine Inschrift an der Hausfront (lesbar), klein ist das eine helle Fenster.
+- **6.12** Eine Hand hält den Füller, die andere schraubt ihn zu; auf „sign“ sitzt die Kappe, danach steht nur noch die leere Zeile da. **6.13** Mundpropaganda: ein Platz voller Leute mit derselben Zeitung, aus den Seiten werden Megafone. **6.14** Auf dem Band stehen die Tage 1 bis 6, am sechsten reißt es (17. bis 23. Mai 2024).
+- **6.15** Erst kommen die Dinge zurück, das Geld zuletzt: Er behielt es. **6.16** Die Brücke ist nur unter seinem Fuß da, hinter ihm klar, vor ihm nichts.
+- **6.19/6.20** Salzsee in der Dämmerung statt Werkbank: Jede Maschine baut die nächste größere, die Prüferin mit dem Auge auf dem Bildschirm kommt nicht nach und steht am Ende winzig zwischen zweien.
+- **6.23** Auf seinem Schild steht „– – %“, weil der Satz die Zahl noch nicht nennt. 10 %, 50 % und 90 % steigen um den Professor herum auf, die Untertasse aus 5.11 steht auf „aliens“ über ihm.
+- **6.24/6.25** Beide Male DANIEL KOKOTAJLO’S ESTIMATE, in 6.25 dazu SLOWLY, IN THE OPEN. In 6.24 sind sieben Felder und ein Teil des achten dunkel (more than 70 %), in 6.25 eines (about 10 %).
+- **6.26** Wand statt Tacho: Was nur in der Eile dunkel wird, ist die Gefahr. **6.27** Drei Firmentürme mit den Namen aus 5.02 (nur Schrift), ihre Drehtüren drehen durch, die Hand bremst nichts; kein harter Schnitt, wir gehen hindurch in 7.01.
+- **7.02** Eine Straße statt zweier Türen auf Weiß: Abend, eine Nacht zieht über ONE DAY hinweg, Morgen. Sein Name steht auf der Mauer, an der er vorbeigeht. **7.03** Modell auf einem Rad statt Organigramm: fünf Leute halten den Kranz, einer davon ist er.
+- **7.04** Aufkleber auf den Kartons statt Preisschilder: AT LEAST $1,000,000, PAY CUT, OVER 90 %, ALMOST $2,000,000, je mit Namen. Nanda steht einen Schritt vor den beiden anderen. Kokotajlo war bereit zu zahlen, er hat nicht verzichtet.
+- **7.05** Auf der einen Schale die Päckchen der drei, auf der anderen seine Worte, bis sie gleich schwer sind. **7.07** Stellwerk: Er bekommt den leeren Stuhl in der Reihe, auf „stop“ fällt der Signalarm vor dem Zug NEXT CHATGPT.
+- **7.08** NOBODY PUSHED BACK ist sinngemäß, daher ohne Anführungszeichen; am Pult steht COMMITTEE CHAIRMAN, IN COURT. **7.09** Bremse am Rad der Maschine, daneben das Buch: zwei Einträge, unter WHEN und WHY nichts.
+- **7.10** Laub statt Schnee oder Grundriss: drei Spuren vom Licht der Tür weg, eine zurück. **7.11** Vier Fäuste an vier Hebeln, jede zieht verschieden stark, alle Seile laufen in denselben Ring.
 
 ## Werbepausen (harter Schnitt genau an der Marke, mit Formreim)
 
