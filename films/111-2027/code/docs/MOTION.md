@@ -109,28 +109,26 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 2.02 | 2.03 | Die Buchstaben laufen als Papierband aus dem Fleck |
 | 2.03 | 2.04 | Eine Glasscheibe schließt sich vor der Ampulle, das Licht der Menge erlischt |
 | 2.04 | 2.05 | Im Glas spiegelt sich die Scheibe, wir drehen uns zu ihr um |
-| 2.06 | 2.07 | Der gravierte Rand wird die Flugbahn der alten Maschine |
-| 2.07 | 2.08 | Die Kamera sinkt an der Bahn entlang bis hinter den dunklen Hügel |
-| 2.09 | 2.10 | Das Licht in deinem Fenster schrumpft zu einer Glühbirne in einer Hand |
-| 2.10 | 2.11 | Die Birne wird die Lampe über der Kamera im Flur |
-| 2.13 | 2.14 | Das Fenster ist dunkel geworden und spiegelt |
-| 2.14 | 2.15 | Die Glasscheibe wird der Augusthimmel |
+| 2.06 | 2.07 | Aus dem gravierten Rand wachsen die Stränge eines Taus, es ist die Flugbahn der alten Maschine |
+| 2.07 | 2.08 | Die Kamera kippt vom Tau hinunter zu deinem Haus, dahinter gehen die neun Lichter auf |
+| 2.09 | 2.10 | Wir gehen auf dein Fenster zu, sein Licht wird rund und ist das Glas der Birne in seiner Hand |
+| 2.10 | 2.11 | Die tiefe Sonne genau hinter der Birne leuchtet weiter und ist die Kugellampe über der Filmkamera |
+| 2.13 | 2.14 | Das dunkle Glas des Suchers wird das Fenster, er kommt davor aus dem Dunkeln |
+| 2.14 | 2.15 | Draußen wird es hell, das Spiegelbild vergeht, das Fenster zieht an uns vorbei |
 | 2.15 | 2.16 | Um den Punkt, an dem die Sonne verschwand, legen sich zwei Ringe |
-| 2.16 | 2.17 | Die letzte aufgehende Sonne ist die erste Birne |
-| 2.18 | 2.19 | Die Kamera fällt am Fuß des Schalters bis auf den Boden, dort liegt der Kiesel |
-| 2.19 | 2.20 | Der Kiesel rollt weiter, an der Cyan-Reihe entlang |
-| 2.20 | 2.21 | Das hohe Gras teilt sich, dahinter sitzt die Menge |
-| 2.22 | 2.23 | Die Kamera dreht mit allen Köpfen nach rechts |
-| 2.23 | 2.24 | Die Balken des X werden die Schatten zweier Ampullen |
+| 2.16 | 2.17 | Die Sonne des einen Tages zieht einmal über den Himmel und landet in seiner ersten Birne |
+| 2.18 | 2.19 | Die Kamera sinkt ins hohe Gras und schiebt sich zwischen den Halmen hindurch zu deinem Fuß, dort liegt der Kiesel |
+| 2.19 | 2.20 | Kein Übergang, ein Flug bis 2.23: Der Kiesel rollt an der Cyan-Reihe entlang bis zu einer Thermosflasche, dahinter sitzt die Menge |
+| 2.23 | 2.24 | Die Lampen des X gehen von den Spitzen her aus, die mittlere bleibt und ist die Lampe vor der Wand mit den zwei Schatten |
 | 2.24 | 2.25 | Die zwei Schatten werden zwei Gruppen von oben |
 | 2.28 | 2.29 | Der Lichtstreif der Ampulle wird ein Kondensstreifen |
-| 2.30 | 2.31 | Das volle Band flattert davon, unter ihm liegt die Wiese |
-| 2.34 | 2.35 | Eins der Blätter landet auf dem Rednerpult |
-| 2.36 | 2.37 | Der Bildrand des Clips wird eine Landstraße |
+| 2.30 | 2.31 | Das volle Band hebt sich über uns weg, unter seiner Kante liegt die Wiese |
+| 2.34 | 2.35 | Eins der Blätter kommt auf uns zu, es wird dunkel, im Saal gehen die Lampen an, es liegt auf dem Rednerpult |
+| 2.36 | 2.37 | Der Film bleibt als Werbetafel an der Landstraße stehen, darüber rollt das nächste Plakat |
 | 2.37 | 2.38 | Die graue Strecke wird die Schreibtischplatte |
-| 2.38 | 2.39 | Der Schatten des Stapels kippt nach oben und ist der Nachthimmel |
-| 2.39 | 2.40 | Das Blatt vom zweiten Ring rutscht auf deinen Tisch |
-| 2.42 | 2.43 | Die runde Halterung wird das runde Fach in der Eisenwarenhandlung |
+| 2.38 | 2.39 | Der Schatten des Stapels richtet sich als Turm auf, seine Fenster treiben auseinander und sind die Sterne |
+| 2.39 | 2.40 | Wir sinken mit dem Blatt durch dein aufgeschnittenes Dach, es segelt durchs Fenster auf den Stapel |
+| 2.42 | 2.43 | Alles um die Halterung geht aus, dann geht das Ladenlicht an, und der Ring ist der Holzrand eines Fachs in der Eisenwarenhandlung |
 | 2.43 | 3.01 | **Werbepause**, Reim: rundes leeres Fach → Stahlring |
 | 3.01 | 3.02 | Rückfahrt, der Ring schrumpft zwischen winzige Leitern |
 | 3.02 | 3.03 | Fahrt an die rechte Seite des Rings, zwei Schnitte gehen auseinander, das Wandstück liegt mit derselben Krümmung da |
@@ -170,29 +168,29 @@ Zeilen mit der Marke B sind Beats im selben Bild und stehen nicht hier. Dasselbe
 | 4.01 | 4.02 | Über die Oberkante der Hecke kommt eine Hand |
 | 4.03 | 4.04 | Die Blüten fallen ab, die Stiele stecken im Kasten |
 | 4.04 | 4.05 | Die Kamera hebt vom Kasten ab und fliegt über die Tische |
-| 4.05 | 4.06 | Der blanke Boden vor dem Schuhregal spiegelt die große Scheibe, wir drehen uns um |
-| 4.06 | 4.07 | Das Fenster hinter ihr wölbt sich und ist die Wasserflasche |
+| 4.05 | 4.06 | Die Null von 0 PEOPLE auf dem Schuhregal wird die Lehne des Chefsessels |
+| 4.06 | 4.07 | Das ganze Zimmer wölbt sich, wir haben es durch die Wasserflasche gesehen |
 | 4.07 | 4.08 | Das Licht des Wasserspenders fällt auf den Fragebogen |
 | 4.10 | 4.11 | Das Blatt kippt nach hinten und ist die Platte des riesigen Schreibtischs |
 | 4.13 | 4.14 | Eine Mappe wird der Felsen am Meer |
-| 4.16 | 4.17 | Das größte Flugzeug kommt so nah, dass sein Bug die Wand aus Scheiben ist |
-| 4.18 | 4.19 | Die Kante des goldenen Schilds wird die Tischkante |
-| 4.21 | 4.22 | Der Schatten unter dem Tisch wird der Schatten unter dem Bett |
-| 4.23 | 4.24 | Die eine Lampe wird eine von vielen in der Decke des Gangs |
-| 4.24 | 4.25 | Der Gang wird ein Weg zwischen den Hecken |
-| 4.26 | 4.27 | Der Weg im O wird eine Rollbahn |
-| 4.27 | 4.28 | Die Reihe der Flugzeuge wird eine Kette |
-| 4.29 | 4.30 | Das fallende Glied wird der runde Tisch |
-| 4.32 | 4.33 | Der einzige Arm, der oben ist, wird die erste Hand der Kette |
-| 4.36 | 4.37 | Rückfahrt vom X durch das Fenster der Kanzel hinaus in den Tag |
-| 4.38 | 4.39 | Das letzte Blatt wird unter der Scheibe durchgeschoben |
-| 4.39 | 4.40 | Die gefalteten Hände öffnen sich und zeigen in zwei Wege |
+| 4.16 | 4.17 | Das Triebwerk des nächsten Flugzeugs ist eine der zweihundert Scheiben, um es wächst die Wand |
+| 4.18 | 4.19 | Das goldene Schild gleitet nach unten, seine Oberkante bleibt als Tischkante liegen |
+| 4.21 | 4.22 | Die gelbe Mappe streckt sich und ist dein Mantel auf dem Teppich, die Tischkante wird die Bettkante |
+| 4.23 | 4.24 | Wir tauchen in die Lampe ein und schauen an einer ganzen Reihe davon herunter, sie hängt in der Decke des Gangs |
+| 4.24 | 4.25 | Der Gang wächst zu und wird ein Weg zwischen den Hecken |
+| 4.26 | 4.27 | Kein Schnitt: Die Hecken sinken, SLOW bleibt als goldene Farbe auf einer Rollbahn liegen, die Kamera taucht auf Entenhöhe |
+| 4.27 | 4.28 | Flug an den Flugzeugen entlang, Rumpf um Rumpf öffnet sich zum Kettenglied, das neunte ist golden |
+| 4.29 | 4.30 | Das fallende Glied dreht sich wie eine Münze und liegt als Ring da, es ist der runde Konferenztisch |
+| 4.32 | 4.33 | Der runde Teppich mit dem Tisch zieht sich zusammen und ist die Sonne hinter der Menschenkette |
+| 4.36 | 4.37 | Die Kamera steigt wie ein Kran am Tower hoch, dabei wird es Tag |
+| 4.38 | 4.39 | Vier Blöcke Stein schließen sich um die Frau hinter der Scheibe bis auf den Schlitz des Schalters |
+| 4.39 | 4.40 | Eine der gefalteten Hände öffnet sich und zeigt nach links zum Tor |
 | 4.41 | 4.42 | Der Schalter dreht sich weg, er steht auf dem Karussell |
-| 4.44 | 4.45 | Das Licht des Karussells wird die Leselampe |
-| 4.47 | 4.48 | Dieselbe Hand zieht das Blatt wieder aus der Tasche und legt es hin |
-| 4.48 | 4.49 | Lampe um Lampe geht die Halle aus, nur der Schalter bleibt im Licht |
-| 4.49 | 4.50 | Der Lichtkegel wird der Strahl der Landelichter |
-| 4.50 | 4.51 | Die Landelichter streifen den Tower, die Kamera bleibt an ihm hängen |
+| 4.44 | 4.45 | Das ganze Dach des Karussells wird der Schirm der Leselampe |
+| 4.47 | 4.48 | Du trittst zur Seite wie ein Vorhang, dahinter steht der Schalter |
+| 4.48 | 4.49 | Lampe um Lampe geht die Halle aus, zuletzt glüht nur die leere Linie, und sie ist die Klinge des Kupferschalters |
+| 4.49 | 4.50 | Ein Schwenk am Lichtkegel hinauf, die Lampe war ein Licht in den Wolken |
+| 4.50 | 4.51 | Eine Einstellung: Das Flugzeug geht über uns weg, sein Strahl streift den Tower, wir fliegen hin |
 | 4.51 | 5.01 | **Werbepause**, Reim: der ganz kleine Schatten → das Bündel |
 | 5.01 | 5.02 | Das Bündel wird ein Rohrsystem |
 | 5.02 | 5.03 | Die zehn Enden der Rohre werden zehn Fenster |
