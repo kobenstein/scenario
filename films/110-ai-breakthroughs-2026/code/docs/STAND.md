@@ -46,8 +46,8 @@ Im Paket liegen alle 60 Sprachaufnahmen mit Wortzeiten, elf Musikstücke, alle I
 4. **Vier Runden mit je zwei Teilen:** 1a und 2a · 1b und 4a · 2c und 4b · 2b und 5. Die Kritik einer Runde darf neben dem Bau der nächsten laufen. Noten und Runden in `motion-kritik.md`.
 5. **Clips C1 und C8** mit `audio/clip_stage.mjs` in ihre Bühnen setzen, sobald 1a und 4b sie zeichnen. Vor dem Endrender prüfen, ob alle Clips mit Anfang und Ende in `audio/timing.json` stehen.
 6. **Geräusche aus Code** nach den Listen, Muster in `films/113-the-biggest-ai-boom-has-barely-begun/code/audio/sfx/`. Sie ersetzen die sechs Geräusche aus der Bibliothek in `audio/mix.py`. Neu mischen auf −14 LUFS, danach einmal ganz anhören.
-7. **Modell-Sperre, Endrender auf den GitHub-Rechnern, Untertitel, Master, Endkontrolle** nach `bausatz/README.md`, Abschnitt „Endrender und Master“.
-8. **Vor dem Upload** die flüchtigen Fakten neu prüfen (`../README.md`), dann der Skill `good-takeoff-upload`. Den freien Termin frisch über die YouTube-API nachsehen.
+7. **Modell-Sperre, Endrender auf den GitHub-Rechnern, Untertitel, Master, Endkontrolle** nach `bausatz/README.md`, Abschnitt „Endrender und Master“. Vorher `code/docs/LEHREN.md` von #113 und #123 lesen: Bildkorn einfrieren, damit das Bild an den Nähten der 20 Rechner nicht springt, dann die Nahtprobe.
+8. **Vor dem Upload** die flüchtigen Fakten neu prüfen (`../README.md`), dann der Skill `good-takeoff-upload`. Werbepausen auf das erste Bild nach dem Schnitt legen, also Zeit mal 30 aufrunden (Lehre aus #123). Den freien Termin frisch über die YouTube-API nachsehen.
 
 Jeder Agent läuft mit `model: "opus"` und `effort: "max"`, höchstens zwei Bau-Agenten gleichzeitig. Nach jedem Schritt einchecken und diese Datei nachziehen.
 
@@ -95,10 +95,10 @@ Ein harter Schnitt kommt nicht vor. Die Bewegung ist an den schnellen Stellen ri
 `pruefen.py` meldet dazu 22 Sprünge innerhalb der Bilder. Die größten: 0:10,8 (393 Felder um 1321, 328) · 0:33,4 und 0:33,5 (um 1100, 470) · 0:28,8 (um 819, 1012) · 0:42,2 (um 1359, 472) · 0:43,7 (um 1042, 488) · eine Reihe zwischen 0:13,1 und 0:16,2 unten in der Mitte (um 1180, 845). Manches davon kann gewollt sein, etwa ein Licht, das angeht. Niemand hat sie bisher einzeln angesehen: `--ausschnitte <ordner>` legt jedes Bild davor und danach nebeneinander.
 
 ### Teil 3, gemessen am 26.12.
-Die Bewegung passt (Mittel 0,86, 90-%-Wert 7,1, Stillstand 0,6 %), aber der Teil ist mit Helligkeit 113 deutlich heller als #123 (79 bis 90). Schnee und Bankhalle machen viel davon aus.
+Die Bewegung passt (Mittel 0,86, 90-%-Wert 7,1, Stillstand 0,6 %), aber der Teil ist mit Helligkeit 113 deutlich heller als #123 (79 bis 90). Am hellsten sind 3.03, 3.04, 3.06, 3.09, 3.16, 3.17 und 3.28 mit 139 bis 154.
 
 **Muss vor allem anderen weg:**
-- **Flackern an vier Stellen** (`BLITZ`, mehr als drei Wechsel je Sekunde). 12:43,3 (3.10) und 12:51,7 (3.11): Die Kamera rast in etwa einer halben Sekunde an hellen und dunklen Stockwerken vorbei, fast das ganze Bild wechselt. 12:55,5 (3.12): Wolkenbänder. 14:05,8 (3.29): fallende Schilder. Die Fahrten langsamer machen. Das passt auch zu Jakobs „vl minimal zu schnell“ beim Hook von #113.
+- **Flackern an vier Stellen** (`BLITZ`, drei oder mehr Blitze je Sekunde, gefährlich bei Epilepsie). 12:43,3 (3.10) und 12:51,7 (3.11): Die Kamera rast in etwa einer halben Sekunde an hellen und dunklen Stockwerken vorbei, fast das ganze Bild wechselt. 12:55,5 (3.12): Wolkenbänder. 14:05,8 (3.29): fallende Schilder. Die Fahrten langsamer machen. Das passt auch zu Jakobs „vl minimal zu schnell“ beim Hook von #113.
 - **Harter Sprung bei 14:04,9** (3.29): Der Mensch und die Wand mit der runden Sprechöffnung im Vordergrund verschwinden von einem Bild zum nächsten.
 
 Übergänge, die am Anfang oder Ende nicht im richtigen Bild landen:
